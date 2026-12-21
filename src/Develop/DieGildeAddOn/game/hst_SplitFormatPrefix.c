@@ -3,6 +3,7 @@
 /* clang-format on */
 
 /* ADDRESS: GOLDDETL 0x0049c3a0 */
+/* ADDRESS: GOLDDE 0x004adf40 */
 void hst_SplitFormatPrefix(char* src, char* out, int* consumed, int* rest)
 {
 	int dashes;

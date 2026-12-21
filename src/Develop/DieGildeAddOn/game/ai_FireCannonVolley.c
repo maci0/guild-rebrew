@@ -49,6 +49,7 @@ typedef struct {
 /* ADDRESS: GOLDTL 0x004a6550 */
 /* ADDRESS: GOLD 0x004a6ae0 */
 /* ADDRESS: GOLDDETL 0x00494f50 */
+/* ADDRESS: GOLDDE 0x004a6ae0 */
 int ai_FireCannonVolley(char* actor, char* cannon)
 {
 	char buf1[104];

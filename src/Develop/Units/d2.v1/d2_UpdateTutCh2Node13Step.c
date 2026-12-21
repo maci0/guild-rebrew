@@ -2,6 +2,7 @@ extern int* d2_TutorialState;
 extern volatile int gm_GameTicks;
 
 /* ADDRESS: GOLDDETL 0x005650e0 */
+/* ADDRESS: GOLDDE 0x00576ab0 */
 int d2_UpdateTutCh2Node13Step(int* m)
 {
 	if (m[0] == 0x19 && m[1] != 0 && d2_TutorialState[1] == 4) {

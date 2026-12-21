@@ -13,6 +13,7 @@ typedef struct Vert {
  * corners of their bounding box after the last vertex. */
 /* ADDRESS: GOLDTL 0x0044f8e0 */
 /* ADDRESS: GOLDDETL 0x00445500 */
+/* ADDRESS: GOLDDE 0x00450ec0 */
 void d3_ComputeBoundsAndBox(D3_MESH* o)
 {
 	float bb[6];

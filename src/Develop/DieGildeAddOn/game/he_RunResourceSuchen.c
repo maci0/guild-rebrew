@@ -22,6 +22,7 @@ void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, char*);
  * and updates the message-table entry it belongs to. */
 /* ADDRESS: GOLDTL 0x00572a50 */
 /* ADDRESS: GOLDDETL 0x005589e0 */
+/* ADDRESS: GOLDDE 0x0056a3d0 */
 void he_RunResourceSuchen(char* obj)
 {
 	BUILDING_RECORD* ref1;

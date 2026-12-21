@@ -40,6 +40,7 @@ int KillLocalScripts(void)
 /* ADDRESS: GOLD 0x0040b820 */
 /* ADDRESS: GOLDTL 0x0040c740 */
 /* ADDRESS: GOLDDETL 0x0040b550 */
+/* ADDRESS: GOLDDE 0x0040b820 */
 int CallUserFunction(int** pp, int** pp2)
 {
 	void* g;
@@ -56,6 +57,7 @@ int CallUserFunction(int** pp, int** pp2)
 /* ADDRESS: GOLD 0x0040b860 */
 /* ADDRESS: GOLDTL 0x0040c780 */
 /* ADDRESS: GOLDDETL 0x0040b590 */
+/* ADDRESS: GOLDDE 0x0040b860 */
 int CallUserFunctionExtended(int** pp, int** pp2, int** pp3)
 {
 	void* g;

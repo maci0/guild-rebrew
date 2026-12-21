@@ -6,6 +6,7 @@ extern float d3_ViewportCenterY;
 char d3_MatchObjectTypeMask(int, unsigned int);
 
 /* ADDRESS: GOLD 0x00438e60 */
+/* ADDRESS: GOLDDE 0x00438e60 */
 char d3_VisitSceneNodes(char* scene, char* node, unsigned int flags, void (*callback)(char*))
 {
 	char* p;
@@ -54,6 +55,7 @@ fail_1:
 #include <math.h>
 
 /* ADDRESS: GOLD 0x00438f60 */
+/* ADDRESS: GOLDDE 0x00438f60 */
 void d3_ProjectObjectVertices(char* object)
 {
 	char* mesh;

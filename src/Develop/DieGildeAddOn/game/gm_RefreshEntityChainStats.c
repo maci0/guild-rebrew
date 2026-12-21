@@ -14,6 +14,7 @@ void cm_BeginSecondaryPacketDelta(int* entity);
 int cm_AppendDesireDelta(unsigned char kind, int value);
 void cm_SendChangeDesire(void);
 /* ADDRESS: GOLD 0x004faa00 */
+/* ADDRESS: GOLDDE 0x004faa00 */
 void gm_RefreshEntityChainStats(void)
 {
 	short flag;

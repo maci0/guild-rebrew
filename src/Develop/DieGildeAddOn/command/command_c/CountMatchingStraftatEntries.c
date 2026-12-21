@@ -5,6 +5,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 /* ADDRESS: GOLDDETL 0x004e2300 */
+/* ADDRESS: GOLDDE 0x004f4130 */
 int CountMatchingStraftatEntries(int entity_id, int player_slot)
 {
 	int count;

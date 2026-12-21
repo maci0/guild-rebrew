@@ -9,6 +9,7 @@ void io_FormatTextBuffer(void*, int, void*, void*, int);
 void he_MessageBoxQuickjump(int, int, void*, int, int, int, int, int, void*);
 
 /* ADDRESS: GOLDDETL 0x00597b20 */
+/* ADDRESS: GOLDDE 0x005a9b50 */
 void he_NotifyAlchemistEssence(ENTITY_SLOT* slot, ENTITY_SLOT* actor, OBJECT_INSTANCE* building, int essenceId)
 {
 	char t;

@@ -1,5 +1,6 @@
 /* ADDRESS: GOLDTL 0x004265f0 */
 /* ADDRESS: GOLDDETL 0x004210c0 */
+/* ADDRESS: GOLDDE 0x00427dd0 */
 int evt_MatchTokenPrefix(char* a, char* b)
 {
 	int i;

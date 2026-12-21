@@ -15,6 +15,7 @@ int ai_ChooseProzessSentence(char*, int*);
 /* ADDRESS: GOLDTL 0x004dfba0 */
 /* ADDRESS: GOLD 0x004de340 */
 /* ADDRESS: GOLDDETL 0x004cc670 */
+/* ADDRESS: GOLDDE 0x004de340 */
 void cut_HandleProzessEvent(char* context, int* ev)
 {
 	char* e;

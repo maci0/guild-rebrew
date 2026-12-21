@@ -1,6 +1,7 @@
 void sb_StopVoice(void*);
 
 /* ADDRESS: GOLDDETL 0x004170b0 */
+/* ADDRESS: GOLDDE 0x00417db0 */
 void d3snd_StopObjectVoice(char* sound_obj)
 {
 	void* voice;

@@ -4,6 +4,7 @@
 
 /* Inferred: release masks and the raw geometry owned by the 64 Gold chunks. */
 /* ADDRESS: GOLD 0x00441db0 */
+/* ADDRESS: GOLDDE 0x00441db0 */
 void d3_ReleaseFloorGeometryBuffers(char* floor)
 {
 	char* chunk;

@@ -2,6 +2,7 @@ void io_FormatTextBuffer(void*, int, int);
 void he_PostEntityMessage(int, int, void*, int, int, int);
 
 /* ADDRESS: GOLDDETL 0x0055f270 */
+/* ADDRESS: GOLDDE 0x00570c70 */
 void he_DeclineDeathPactPayment(void* recipient, void* entity)
 {
 	char buf[0x400];

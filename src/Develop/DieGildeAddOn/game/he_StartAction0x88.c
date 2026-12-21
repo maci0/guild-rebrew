@@ -14,6 +14,7 @@ void gm_AddTime(pos14_7f4c00*, int, int, int);
 void gm_ModifyHealth(int, int);
 
 /* ADDRESS: GOLDDETL 0x0055e250 */
+/* ADDRESS: GOLDDE 0x0056fc50 */
 void he_StartAction0x88(char* u)
 {
 	char text[0x400];

@@ -30,6 +30,7 @@ int evt_EvaluateExpression(int a);
 /* ADDRESS: GOLD 0x0042a480 */
 /* ADDRESS: GOLDTL 0x00428d50 */
 /* ADDRESS: GOLDDETL 0x00423770 */
+/* ADDRESS: GOLDDE 0x0042a480 */
 int evt_ParseVariableAssignment(struct var_428d50* v)
 {
 	struct tok_428d50 t;

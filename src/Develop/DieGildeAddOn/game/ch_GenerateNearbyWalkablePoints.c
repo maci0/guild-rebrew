@@ -11,6 +11,7 @@ void d3_GridPointToWorld(char*, int, int, float*);
 
 /* ADDRESS: GOLDTL 0x004bc8a0 */
 /* ADDRESS: GOLDDETL 0x004aa7f0 */
+/* ADDRESS: GOLDDE 0x004bc390 */
 int ch_GenerateNearbyWalkablePoints(float* position, int count, float* out)
 {
 	int ny;

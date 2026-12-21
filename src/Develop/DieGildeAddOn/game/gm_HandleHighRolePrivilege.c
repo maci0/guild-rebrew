@@ -9,6 +9,7 @@ void io_FormatTextBuffer(void*, int, ...);
 /* ADDRESS: GOLD 0x004f7ef0 */
 /* ADDRESS: GOLDTL 0x004fa2e0 */
 /* ADDRESS: GOLDDETL 0x004e60c0 */
+/* ADDRESS: GOLDDE 0x004f7ef0 */
 int gm_HandleHighRolePrivilege(void* entity, void* params)
 {
 	char buf[0x100];

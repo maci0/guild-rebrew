@@ -9,6 +9,7 @@ void d3_SplitQuadtreeNode(unsigned int* node, unsigned int splitLimit, unsigned 
 /* ADDRESS: GOLD 0x004587a0 */
 /* ADDRESS: GOLDTL 0x004550e0 */
 /* ADDRESS: GOLDDETL 0x0044a990 */
+/* ADDRESS: GOLDDE 0x004587b0 */
 void d3_PopulateQuadtreeNode(int a1, int* n)
 {
 	int i;

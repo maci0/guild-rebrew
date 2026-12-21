@@ -48,6 +48,7 @@ typedef struct Context {
 extern unsigned char g_633450;
 
 /* ADDRESS: GOLD 0x00451e70 */
+/* ADDRESS: GOLDDE 0x00451e80 */
 void d3_RestoreItemStates(Context* context)
 {
 	Node* node;

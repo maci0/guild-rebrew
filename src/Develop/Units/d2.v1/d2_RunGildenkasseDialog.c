@@ -37,6 +37,7 @@ int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDETL 0x0058e8e0 */
+/* ADDRESS: GOLDDE 0x005a0950 */
 void d2_RunGildenkasseDialog(unsigned char* p)
 {
 	int h2;

@@ -14,6 +14,7 @@ HE_ACTION* he_StartHandlungSearch(int, ...);
 
 /* Inferred name; Gold native office-holder validation and refill routine. */
 /* ADDRESS: GOLD 0x004e9260 */
+/* ADDRESS: GOLDDE 0x004e9260 */
 void amt_ReconcileOfficeHolders(void)
 {
 	Rec18_68da68 out[7];

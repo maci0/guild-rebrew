@@ -8,6 +8,7 @@ void io_FormatTextBuffer(void*, int, ...);
 /* ADDRESS: GOLD 0x004f67c0 */
 /* ADDRESS: GOLDTL 0x004f8bb0 */
 /* ADDRESS: GOLDDETL 0x004e4990 */
+/* ADDRESS: GOLDDE 0x004f67c0 */
 int gm_HandleGegenspionagePrivilege(char* entity, int* request)
 {
 	char* target;

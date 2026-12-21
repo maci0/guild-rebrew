@@ -18,6 +18,7 @@ extern char str_cm_RequestCreateGeb_pos[40];
 /* ADDRESS: GOLDDETL 0x004b3e60 */
 /* ADDRESS: GOLD 0x004c5ae0 */
 /* ADDRESS: GOLDTL 0x004c65a0 */
+/* ADDRESS: GOLDDE 0x004c5ae0 */
 int cm_RequestCreateGeb(int entity_id, int building_kind, float* position, FLOAT3_PACK* rotation)
 {
 	char packet[0x19c];

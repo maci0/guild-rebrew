@@ -11,6 +11,7 @@ int RegisterStatusText(char*, int, int);
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
 /* ADDRESS: GOLDDETL 0x00575ff0 */
+/* ADDRESS: GOLDDE 0x00587ad0 */
 void d2_RunFriedhofInteriorHud(int a)
 {
 	int x;

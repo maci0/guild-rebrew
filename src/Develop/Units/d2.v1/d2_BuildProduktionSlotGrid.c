@@ -35,6 +35,7 @@ int d2_GetControlValue(int);
 #include "Develop/Units/d2.v1/d2_gui.h"
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0058e210 */
+/* ADDRESS: GOLDDE 0x0058e130 */
 int d2_BuildProduktionSlotGrid(char* arg0, char* arg1)
 {
 	int tbl[17][4] = {

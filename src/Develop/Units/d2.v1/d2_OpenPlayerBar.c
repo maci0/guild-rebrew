@@ -51,6 +51,7 @@ void d2_SetForm(int h, int mode);
 int d2_GetWindowListItem(int h, int a, int b);
 void d2_SetFormVisibility(int h, int v);
 
+/* ADDRESS: GOLDDE 0x00525220 */
 void d2_OpenPlayerBar(int unused, char arg)
 {
 	int owner;

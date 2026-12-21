@@ -20,6 +20,7 @@ char* strupr(char*);
 /* ADDRESS: GOLD 0x004ca8a0 */
 /* ADDRESS: GOLDTL 0x004cb450 */
 /* ADDRESS: GOLDDETL 0x004b8c30 */
+/* ADDRESS: GOLDDE 0x004ca8a0 */
 int cm_ExUseGate(char* command, char* result)
 {
 	char source_gate_name[0x80];

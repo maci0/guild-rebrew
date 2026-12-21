@@ -5,6 +5,7 @@ void d3_BuildViewMatrix(void*, char*, int, void*);
 void d3_MatrixToEulerAngles(void*, int);
 
 /* ADDRESS: GOLD 0x00458900 */
+/* ADDRESS: GOLDDE 0x00458910 */
 void d3_GetObjectEulerRotation(void* obj, int out_angles)
 {
 	char view_matrix[0x40];

@@ -44,6 +44,7 @@ int d2_ShowPersonTooltip(int*);
 #endif
 /* ADDRESS: GOLDTL 0x00590670 */
 /* ADDRESS: GOLDDETL 0x00576320 */
+/* ADDRESS: GOLDDE 0x00587e00 */
 void d2_UpdateSceneTooltip(void)
 {
 	int latched_hover_id;

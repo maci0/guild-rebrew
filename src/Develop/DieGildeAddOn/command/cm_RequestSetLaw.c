@@ -5,6 +5,7 @@
 /* ADDRESS: GOLD 0x004c5930 */
 /* ADDRESS: GOLDTL 0x004c63f0 */
 /* ADDRESS: GOLDDETL 0x004b3cb0 */
+/* ADDRESS: GOLDDE 0x004c5930 */
 void cm_RequestSetLaw(CM_SET_LAW_BODY* body)
 {
 	char buf[0x9c];

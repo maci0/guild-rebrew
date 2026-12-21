@@ -10,6 +10,7 @@ int gm_IsSlotActivePerson(int);
 void cm_RequestTransferCurrencyNoKill(int, int, int, int);
 
 /* ADDRESS: GOLDDETL 0x0049e700 */
+/* ADDRESS: GOLDDE 0x004b02a0 */
 int hst_HandleVermoegenSteuer(int sel, int id, char* arg)
 {
 	void* city;

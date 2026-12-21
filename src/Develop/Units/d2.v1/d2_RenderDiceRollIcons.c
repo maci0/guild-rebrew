@@ -7,6 +7,7 @@ unsigned short gm_RandomMod(unsigned short);
 
 /* ADDRESS: GOLDTL 0x005a0ad0 */
 /* ADDRESS: GOLDDETL 0x00585950 */
+/* ADDRESS: GOLDDE 0x00597810 */
 void d2_RenderDiceRollIcons(int a, unsigned char* p)
 {
 	int y, x, i;

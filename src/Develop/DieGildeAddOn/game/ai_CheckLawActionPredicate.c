@@ -3,6 +3,7 @@
 
 /* ADDRESS: GOLDTL 0x004a8b70 */
 /* ADDRESS: GOLDDETL 0x00496ec0 */
+/* ADDRESS: GOLDDE 0x004a8a50 */
 int ai_CheckLawActionPredicate(int unused1, int actor, char* ctx, int unused4, char* out)
 {
 	GM_LAW_ENTRY st;

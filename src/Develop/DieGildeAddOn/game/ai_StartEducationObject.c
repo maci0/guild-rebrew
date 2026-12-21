@@ -102,6 +102,7 @@ int ai_RunUseObjectAps(char* ctx, int* arg)
 
 /* ADDRESS: GOLDTL 0x0049a880 */
 /* ADDRESS: GOLDDETL 0x004892c0 */
+/* ADDRESS: GOLDDE 0x0049ae50 */
 int ai_StartEducationObject(int kind, char* e, int busy, Msg* out1, Msg* out2)
 {
 	Slot slots[4];

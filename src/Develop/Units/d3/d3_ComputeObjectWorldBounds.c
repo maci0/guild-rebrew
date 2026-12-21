@@ -14,6 +14,7 @@ void d3_SetNodePosition(char*, int*);
 void d3_SetObjectRotation(char*, int*);
 
 /* ADDRESS: GOLD 0x00413150 */
+/* ADDRESS: GOLDDE 0x00413150 */
 void d3_ComputeObjectWorldBounds(float* minBounds, float* maxBounds, char* obj)
 {
 	float* p;

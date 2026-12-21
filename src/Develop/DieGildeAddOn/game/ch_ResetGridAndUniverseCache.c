@@ -25,6 +25,7 @@
 /* ADDRESS: GOLD 0x0040af90 */
 /* ADDRESS: GOLDTL 0x0040bdc0 */
 /* ADDRESS: GOLDDETL 0x0040acc0 */
+/* ADDRESS: GOLDDE 0x0040af90 */
 void ch_ResetGridAndUniverseCache(void)
 {
 	*(int*) GRID_CACHE_X = -1;

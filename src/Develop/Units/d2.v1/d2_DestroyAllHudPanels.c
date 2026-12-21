@@ -21,6 +21,7 @@ void d2_CloseWindow(int h);
 /* ADDRESS: GOLD 0x00522400 */
 /* ADDRESS: GOLDTL 0x00527420 */
 /* ADDRESS: GOLDDETL 0x00510630 */
+/* ADDRESS: GOLDDE 0x005223c0 */
 void d2_DestroyAllHudPanels(void)
 {
 	int i;

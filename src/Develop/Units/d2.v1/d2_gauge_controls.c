@@ -110,6 +110,7 @@ extern int d2_CurrentFormIndex;
 /* ADDRESS: GOLDTL 0x005b58a0 */
 /* ADDRESS: GOLDDETL 0x005980a0 */
 /* ADDRESS: GOLD 0x005aa220 */
+/* ADDRESS: GOLDDE 0x005aa0d0 */
 void d2_CreateGauge(int x, int y, Gauge* s)
 {
 	int i;
@@ -142,6 +143,7 @@ void d2_CreateGauge(int x, int y, Gauge* s)
 
 /* ADDRESS: GOLDTL 0x005b59c0 */
 /* ADDRESS: GOLDDETL 0x005981c0 */
+/* ADDRESS: GOLDDE 0x005aa1f0 */
 void d2_UpdateGauge(int eArg, int gArg, int full)
 {
 	char buf[0x80];

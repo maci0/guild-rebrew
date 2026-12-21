@@ -16,6 +16,7 @@ __declspec(dllimport) void __stdcall AIL_set_stream_ms_position(int, int);
 __declspec(dllimport) void __stdcall AIL_stream_ms_position(int, int, int);
 
 /* ADDRESS: GOLD 0x0042bd00 */
+/* ADDRESS: GOLDDE 0x0042bd00 */
 int msx_InitSampleChecked(int sampleHandle)
 {
 	int r;
@@ -36,6 +37,7 @@ int msx_InitSampleChecked(int sampleHandle)
 }
 
 /* ADDRESS: GOLD 0x0042bd90 */
+/* ADDRESS: GOLDDE 0x0042bd90 */
 int msx_EndSampleChecked(int sampleHandle)
 {
 	int r;
@@ -56,6 +58,7 @@ int msx_EndSampleChecked(int sampleHandle)
 }
 
 /* ADDRESS: GOLD 0x0042bdc0 */
+/* ADDRESS: GOLDDE 0x0042bdc0 */
 int msx_SetSampleVolumeChecked(int sampleHandle, int volume)
 {
 	int r;
@@ -76,6 +79,7 @@ int msx_SetSampleVolumeChecked(int sampleHandle, int volume)
 }
 
 /* ADDRESS: GOLD 0x0042be00 */
+/* ADDRESS: GOLDDE 0x0042be00 */
 int msx_SetSamplePanChecked(int sampleHandle, int pan)
 {
 	int r;
@@ -96,6 +100,7 @@ int msx_SetSamplePanChecked(int sampleHandle, int pan)
 }
 
 /* ADDRESS: GOLD 0x0042be40 */
+/* ADDRESS: GOLDDE 0x0042be40 */
 int msx_SetSampleLoopCountChecked(int sampleHandle, int loopCount)
 {
 	int r;
@@ -116,6 +121,7 @@ int msx_SetSampleLoopCountChecked(int sampleHandle, int loopCount)
 }
 
 /* ADDRESS: GOLD 0x0042bfe0 */
+/* ADDRESS: GOLDDE 0x0042bfe0 */
 int msx_StartStreamChecked(int streamHandle)
 {
 	int r;
@@ -136,6 +142,7 @@ int msx_StartStreamChecked(int streamHandle)
 }
 
 /* ADDRESS: GOLD 0x0042c010 */
+/* ADDRESS: GOLDDE 0x0042c010 */
 int msx_PauseStreamChecked(int streamHandle, int paused)
 {
 	int r;
@@ -156,6 +163,7 @@ int msx_PauseStreamChecked(int streamHandle, int paused)
 }
 
 /* ADDRESS: GOLD 0x0042c050 */
+/* ADDRESS: GOLDDE 0x0042c050 */
 int msx_SetStreamVolumeChecked(int streamHandle, int volume)
 {
 	int r;
@@ -176,6 +184,7 @@ int msx_SetStreamVolumeChecked(int streamHandle, int volume)
 }
 
 /* ADDRESS: GOLD 0x0042c090 */
+/* ADDRESS: GOLDDE 0x0042c090 */
 int msx_SetStreamLoopCountChecked(int streamHandle, int loopCount)
 {
 	int r;
@@ -196,6 +205,7 @@ int msx_SetStreamLoopCountChecked(int streamHandle, int loopCount)
 }
 
 /* ADDRESS: GOLD 0x0042c0d0 */
+/* ADDRESS: GOLDDE 0x0042c0d0 */
 int msx_SetStreamPosition(int streamHandle, int positionMs)
 {
 	int result;
@@ -216,6 +226,7 @@ int msx_SetStreamPosition(int streamHandle, int positionMs)
 }
 
 /* ADDRESS: GOLD 0x0042c180 */
+/* ADDRESS: GOLDDE 0x0042c180 */
 int msx_GetStreamPosition(int streamHandle, int outPositionMs)
 {
 	int result;
@@ -236,6 +247,7 @@ int msx_GetStreamPosition(int streamHandle, int outPositionMs)
 }
 
 /* ADDRESS: GOLD 0x0042c280 */
+/* ADDRESS: GOLDDE 0x0042c280 */
 int msx_FindSampleIndex(int sample_handle)
 {
 	int driver_index;
@@ -256,6 +268,7 @@ int msx_FindSampleIndex(int sample_handle)
 }
 
 /* ADDRESS: GOLD 0x0042c2c0 */
+/* ADDRESS: GOLDDE 0x0042c2c0 */
 int msx_FindRegisteredStreamIndex(int stream_handle)
 {
 	int driver_index;

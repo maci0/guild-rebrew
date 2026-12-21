@@ -5,6 +5,7 @@ int gm_GetLawEntry(unsigned char k, GM_LAW_ENTRY* info);
 int cm_RequestSetLaw(CM_SET_LAW_BODY* body);
 
 /* ADDRESS: GOLDDETL 0x004e0920 */
+/* ADDRESS: GOLDDE 0x004f2750 */
 int gm_SetLawValue(unsigned short* entity, int lawId, int value)
 {
 	CM_SET_LAW_REQUEST request;

@@ -35,6 +35,7 @@ int io_AppendText(char*, ...);
 /* ADDRESS: GOLDTL 0x00536b10 */
 /* ADDRESS: GOLDDETL 0x0051e4d0 */
 /* ADDRESS: GOLD 0x00530130 */
+/* ADDRESS: GOLDDE 0x00530100 */
 void d2_UpdateQuickChatOverlay(void)
 {
 	/* A single pass shares the failed load and missing form return at +0x7d. */

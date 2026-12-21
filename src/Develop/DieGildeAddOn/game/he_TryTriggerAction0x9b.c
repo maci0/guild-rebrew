@@ -36,6 +36,7 @@ int he_PostEntityMessage(int, int, char*, unsigned char, int, char*);
 void cm_SendCopyEntityData(struct msg*);
 
 /* ADDRESS: GOLDDETL 0x0055d9f0 */
+/* ADDRESS: GOLDDE 0x0056f3f0 */
 int he_TryTriggerAction0x9b(int id, ENTITY_RECORD* me)
 {
 	float a;

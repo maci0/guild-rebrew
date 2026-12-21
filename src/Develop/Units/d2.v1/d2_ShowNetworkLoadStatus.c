@@ -7,6 +7,7 @@ int io_AppendText(char*, ...);
 /* ADDRESS: GOLD 0x00510e50 */
 /* ADDRESS: GOLDTL 0x00514570 */
 /* ADDRESS: GOLDDETL 0x004ff010 */
+/* ADDRESS: GOLDDE 0x00510e20 */
 void d2_ShowNetworkLoadStatus(unsigned int message)
 {
 	d2_SetForm(*&d2_LoadingScreenFormId, 2);

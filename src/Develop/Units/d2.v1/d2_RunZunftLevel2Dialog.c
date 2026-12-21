@@ -44,6 +44,7 @@ int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDETL 0x0058ec30 */
+/* ADDRESS: GOLDDE 0x005a0ca0 */
 int d2_RunZunftLevel2Dialog(int unused, char* target)
 {
 	int w2;

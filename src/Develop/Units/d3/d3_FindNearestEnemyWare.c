@@ -9,6 +9,7 @@ void d3_VisitSceneObjects(char* scene, int node, int flags, char (*callback)(cha
 void d3_TransformPoint(char*, char*, float*);
 
 /* ADDRESS: GOLDDETL 0x004c08f0 */
+/* ADDRESS: GOLDDE 0x004d25a0 */
 char* d3_FindNearestEnemyWare(ENTITY_SLOT* e)
 {
 	float best;

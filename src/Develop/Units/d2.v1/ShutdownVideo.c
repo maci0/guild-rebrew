@@ -9,6 +9,7 @@ void FreeVideoListNode(struct Node*);
 
 /* ADDRESS: GOLDTL 0x0041e650 */
 /* ADDRESS: GOLDDETL 0x0041c080 */
+/* ADDRESS: GOLDDE 0x00422d90 */
 void ShutdownVideo(void)
 {
 	char* node;

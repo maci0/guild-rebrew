@@ -6,6 +6,7 @@ void FreeVideoListNode(struct Node* node);
 
 /* ADDRESS: GOLDTL 0x0041f5f0 */
 /* ADDRESS: GOLDDETL 0x0041c820 */
+/* ADDRESS: GOLDDE 0x00423530 */
 int CloseVideo(int id)
 {
 	char* node;

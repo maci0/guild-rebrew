@@ -30,6 +30,7 @@ extern void** d2_ZOrderStack;
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00472fc0 */
+/* ADDRESS: GOLDDE 0x00472fd0 */
 void d2_BringWindowToFront(int win)
 {
 	GOLD_GUI_WINDOW* w;

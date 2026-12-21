@@ -25,6 +25,7 @@ int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 
 /* ADDRESS: GOLDTL 0x004973a0 */
 /* ADDRESS: GOLDDETL 0x00485e40 */
+/* ADDRESS: GOLDDE 0x004979d0 */
 int ai_RunBuyObject(int unused, Msg* m, Msg* ev)
 {
 	char* r;

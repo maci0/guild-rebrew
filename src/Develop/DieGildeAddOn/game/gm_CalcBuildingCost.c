@@ -3,6 +3,7 @@
 #include "Develop/DieGildeAddOn/game/game_law_record.h"
 
 /* ADDRESS: GOLDDETL 0x004f7f90 */
+/* ADDRESS: GOLDDE 0x00509dc0 */
 int gm_CalcBuildingCost(unsigned char* p, int k)
 {
 	GM_LAW_ENTRY info;

@@ -20,6 +20,7 @@ char* gm_QueryEntities(int obj, int mode, ...);
 void cm_RequestTransferCurrencyNoKill(int destination_entity_id, int source_entity_id, int slot_kind, int amount);
 
 /* ADDRESS: GOLDDETL 0x004e8130 */
+/* ADDRESS: GOLDDE 0x004f9f60 */
 int gm_CollectCityTaxOffers(unsigned short id, GM_TAX_SLOTS* s, unsigned char flags)
 {
 	GM_LAW_ENTRY offer;

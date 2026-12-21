@@ -18,6 +18,7 @@ int vfs_ReadUint32BE(int);
  * The vfs file location is a legacy reconstruction label. */
 
 /* ADDRESS: GOLDDETL 0x004170d0 */
+/* ADDRESS: GOLDDE 0x00417dd0 */
 void SetSoundControlValue(int stream, unsigned int value)
 {
 	if (value != 0) {

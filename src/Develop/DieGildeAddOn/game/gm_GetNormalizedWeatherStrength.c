@@ -12,6 +12,7 @@ float d3_ClampNormalizeFloat(float x);
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x005dbd70 */
+/* ADDRESS: GOLDDE 0x005dbc20 */
 void gm_GetNormalizedWeatherStrength(void)
 {
 	extern int g_0062de6c;

@@ -35,6 +35,7 @@ int d3_FindTextureVariant(int, int);
 /* ADDRESS: GOLD 0x00442ed0 */
 /* ADDRESS: GOLDTL 0x00440670 */
 /* ADDRESS: GOLDDETL 0x00439030 */
+/* ADDRESS: GOLDDE 0x00442ed0 */
 void d3_UpdateAnimatedFloorMaterials(unsigned int animation_time, unsigned int material_count, char* material)
 {
 	char* base_texture;

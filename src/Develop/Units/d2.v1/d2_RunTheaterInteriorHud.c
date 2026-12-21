@@ -11,6 +11,7 @@ int RegisterStatusText(char*, int, int);
 void d2_ShowBlutracheDialog(char*);
 
 /* ADDRESS: GOLDDETL 0x005c7c10 */
+/* ADDRESS: GOLDDE 0x005d9b90 */
 void d2_RunTheaterInteriorHud(int a)
 {
 	int x;

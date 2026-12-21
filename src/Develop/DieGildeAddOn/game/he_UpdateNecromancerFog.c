@@ -17,6 +17,7 @@ void evt_RequestScriptExit(char*);
 void he_FreeAction(char*);
 
 /* ADDRESS: GOLDDETL 0x00560cb0 */
+/* ADDRESS: GOLDDE 0x005726b0 */
 void he_UpdateNecromancerFog(char* u)
 {
 	float pos[4];

@@ -3,6 +3,7 @@
 /* ADDRESS: GOLD 0x004c4130 */
 /* ADDRESS: GOLDTL 0x004c4aa0 */
 /* ADDRESS: GOLDDETL 0x004b24b0 */
+/* ADDRESS: GOLDDE 0x004c4130 */
 void cm_RecycleCommandQueueNode(char* node)
 {
 	CLIENT_QUEUED_PACKET* pkt;

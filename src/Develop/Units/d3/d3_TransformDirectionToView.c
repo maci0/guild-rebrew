@@ -10,6 +10,7 @@ typedef struct Vec3 {
 
 void d3_TransformDirection(char*, Vec3*, Vec3*);
 
+/* ADDRESS: GOLDDE 0x00458950 */
 void d3_TransformDirectionToView(char* o, char* ref, Vec3* v, Vec3* out)
 {
 	float t[4];

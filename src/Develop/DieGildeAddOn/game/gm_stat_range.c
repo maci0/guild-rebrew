@@ -4,6 +4,7 @@
 /* ADDRESS: GOLD 0x00503fa0 */
 /* ADDRESS: GOLDTL 0x00506fd0 */
 /* ADDRESS: GOLDDETL 0x004f2170 */
+/* ADDRESS: GOLDDE 0x00503fa0 */
 int gm_JobToBuildingCategory(int a)
 {
 	int k;
@@ -49,6 +50,7 @@ int gm_JobToBuildingCategory(int a)
 /* ADDRESS: GOLD 0x00504290 */
 /* ADDRESS: GOLDTL 0x005072c0 */
 /* ADDRESS: GOLDDETL 0x004f2460 */
+/* ADDRESS: GOLDDE 0x00504290 */
 int gm_JobToBuildingType(int a)
 {
 	int k;

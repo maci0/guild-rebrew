@@ -6,6 +6,7 @@
 SOUND_VOICE* sb_PrepareVoice(int a, int b);
 
 /* ADDRESS: GOLDDETL 0x0040bc90 */
+/* ADDRESS: GOLDDE 0x0040bf60 */
 void PlayEntitySound(char* cmd)
 {
 	char* e;

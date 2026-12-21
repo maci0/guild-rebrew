@@ -16,6 +16,7 @@ struct Node {
 /* clang-format on */
 
 /* ADDRESS: GOLDDETL 0x0041c950 */
+/* ADDRESS: GOLDDE 0x00423660 */
 Node* AllocVideoListNode(void)
 {
 	Node* node;

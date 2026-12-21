@@ -26,6 +26,7 @@ void he_StartDeathPactPrompt(char* a0)
 }
 
 /* ADDRESS: GOLDDETL 0x0055f1f0 */
+/* ADDRESS: GOLDDE 0x00570bf0 */
 void he_AcceptDeathPactPayment(void* recipient, void* entity)
 {
 	char buf[0x400];

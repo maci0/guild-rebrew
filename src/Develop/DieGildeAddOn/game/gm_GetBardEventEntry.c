@@ -16,6 +16,7 @@ extern char gm_BardEventEntries[];
 /* ADDRESS: GOLD 0x004ac1e0 */
 /* ADDRESS: GOLDTL 0x004ac300 */
 /* ADDRESS: GOLDDETL 0x0049a640 */
+/* ADDRESS: GOLDDE 0x004ac1e0 */
 int gm_GetBardEventEntry(int a)
 {
 	unsigned short i;

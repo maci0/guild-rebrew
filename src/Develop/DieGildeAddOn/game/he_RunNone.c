@@ -7,6 +7,7 @@ int sprintf(char*, const char*, ...);
 
 /* ADDRESS: GOLD 0x0053d6d0 */
 /* ADDRESS: GOLDDETL 0x0052baa0 */
+/* ADDRESS: GOLDDE 0x0053d470 */
 void he_RunNone(void* event)
 {
 	char buf[0x100];

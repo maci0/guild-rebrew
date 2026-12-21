@@ -92,6 +92,7 @@ void d3_EndCameraAndUiMode(void);
 #define third_dice_option_aux (*(unsigned int*) (dice_frame + 0x220))
 
 /* ADDRESS: GOLD 0x00598250 */
+/* ADDRESS: GOLDDE 0x00598170 */
 void d2_ShowWirtshausDialog(void)
 {
 	int* dice_option_cursor;
@@ -604,10 +605,10 @@ void d3_EndCameraAndUiMode(void);
 
 /* SIZE 0x24 */
 typedef struct WirtDicePlayer {
-	int entity;     /* +0x00 */
-	int f_04[6];    /* +0x04 */
-	int action;     /* +0x1c */
-	int f_20;       /* +0x20 */
+	int entity;  /* +0x00 */
+	int f_04[6]; /* +0x04 */
+	int action;  /* +0x1c */
+	int f_20;    /* +0x20 */
 } WirtDicePlayer;
 
 /* SIZE 0x58 */
@@ -764,217 +765,281 @@ void d2_ShowWirtshausDialog(void)
 	}
 	d2_DestroyForm(windowId);
 	{
-	WirtDiceOption dice_options[3] = {{-1, 2, 0, {0}}, {-1, 3, 0, {0}}, {-1, 4, 0, {0}}};
-	int refresh_needed = 1;
-	io_FormatTextBuffer(dice_options[0].text, 0x1880, deal.stake);
-	io_FormatTextBuffer(dice_options[1].text, 0x1881, deal.stake);
-	io_FormatTextBuffer(dice_options[2].text, 0x1882);
-	if (local_player_entity == deal.seller.entity) {
-		local_dice_player = &deal.seller;
-		guest_dice_player = &deal.buyer;
-		local_goes_first_or_action_complete = 1;
-	}
-	else {
-		guest_dice_player = &deal.seller;
-		local_dice_player = &deal.buyer;
-		local_goes_first_or_action_complete = 0;
-	}
-	windowId = d2_LoadForm(0, 0, (char*) WIRT_GAME_FORM);
-	d2_SetForm(windowId, 0);
-	d2_InitWindowBounds((*&d2_CurrentWindowId));
-	d2_CenterDialogWindows(windowId);
-	d2_SetForm(windowId, 1);
-	d2_SetOverlayAnimation(0, 0);
-	io_AppendText((char*) (0x1874));
-	deal.seller.action = 0;
-	deal.buyer.action = 0;
-	if (local_goes_first_or_action_complete) {
-		d2_ShowWirtshausDiceStep((unsigned char*) &deal, (unsigned char*) local_dice_player, 1, windowId, 3, 0x96, 0);
-	}
-	else {
-		d2_ShowWirtshausDiceStep((unsigned char*) &deal, (unsigned char*) guest_dice_player, 1, windowId, 2, 0x96, 0);
-	}
-	if (!WIRT_LOCAL_ACTIVE) {
-		goto destroy_tavern_dialog;
-	}
-	gm_ExecuteDiceStage(&deal, deal.seller.entity, 1);
-	gm_UpdateDiceGameState(&deal);
-	if (local_goes_first_or_action_complete) {
-		d2_ShowWirtshausDiceStep((unsigned char*) &deal, (unsigned char*) local_dice_player, 1, windowId, 3, 0x14, 1);
-	}
-	else {
-		d2_ShowWirtshausDiceStep((unsigned char*) &deal, (unsigned char*) guest_dice_player, 1, windowId, 2, 0x14, 1);
-	}
-	if (!WIRT_LOCAL_ACTIVE) {
-		goto destroy_tavern_dialog;
-	}
-	if (local_goes_first_or_action_complete) {
-		d2_ShowWirtshausDiceStep((unsigned char*) &deal, (unsigned char*) guest_dice_player, 1, windowId, 2, 0x96, 0);
-	}
-	else {
-		d2_ShowWirtshausDiceStep((unsigned char*) &deal, (unsigned char*) local_dice_player, 1, windowId, 3, 0x96, 0);
-	}
-	if (!WIRT_LOCAL_ACTIVE) {
-		goto destroy_tavern_dialog;
-	}
-	gm_ExecuteDiceStage(&deal, deal.buyer.entity, 1);
-	gm_UpdateDiceGameState(&deal);
-	if (local_goes_first_or_action_complete) {
-		d2_ShowWirtshausDiceStep((unsigned char*) &deal, (unsigned char*) guest_dice_player, 1, windowId, 2, 0x14, 1);
-	}
-	else {
-		d2_ShowWirtshausDiceStep((unsigned char*) &deal, (unsigned char*) local_dice_player, 1, windowId, 3, 0x14, 1);
-	}
-	if (!WIRT_LOCAL_ACTIVE) {
-		goto destroy_tavern_dialog;
-	}
-	if ((deal.state != 5) && (deal.state != 6)) {
-		if (!local_goes_first_or_action_complete) {
-			offer_kind_dice_action_or_text_handle = ai_EvalBlackjackAction(&deal, guest_dice_player->entity);
+		WirtDiceOption dice_options[3] = {{-1, 2, 0, {0}}, {-1, 3, 0, {0}}, {-1, 4, 0, {0}}};
+		int refresh_needed = 1;
+		io_FormatTextBuffer(dice_options[0].text, 0x1880, deal.stake);
+		io_FormatTextBuffer(dice_options[1].text, 0x1881, deal.stake);
+		io_FormatTextBuffer(dice_options[2].text, 0x1882);
+		if (local_player_entity == deal.seller.entity) {
+			local_dice_player = &deal.seller;
+			guest_dice_player = &deal.buyer;
+			local_goes_first_or_action_complete = 1;
+		}
+		else {
+			guest_dice_player = &deal.seller;
+			local_dice_player = &deal.buyer;
+			local_goes_first_or_action_complete = 0;
+		}
+		windowId = d2_LoadForm(0, 0, (char*) WIRT_GAME_FORM);
+		d2_SetForm(windowId, 0);
+		d2_InitWindowBounds((*&d2_CurrentWindowId));
+		d2_CenterDialogWindows(windowId);
+		d2_SetForm(windowId, 1);
+		d2_SetOverlayAnimation(0, 0);
+		io_AppendText((char*) (0x1874));
+		deal.seller.action = 0;
+		deal.buyer.action = 0;
+		if (local_goes_first_or_action_complete) {
+			d2_ShowWirtshausDiceStep(
+				(unsigned char*) &deal,
+				(unsigned char*) local_dice_player,
+				1,
+				windowId,
+				3,
+				0x96,
+				0
+			);
+		}
+		else {
 			d2_ShowWirtshausDiceStep(
 				(unsigned char*) &deal,
 				(unsigned char*) guest_dice_player,
-				offer_kind_dice_action_or_text_handle,
+				1,
 				windowId,
 				2,
 				0x96,
 				0
 			);
-			if (!WIRT_LOCAL_ACTIVE) {
-				goto destroy_tavern_dialog;
-			}
-			gm_ExecuteDiceStage(&deal, guest_dice_player->entity, offer_kind_dice_action_or_text_handle);
-			gm_UpdateDiceGameState(&deal);
+		}
+		if (!WIRT_LOCAL_ACTIVE) {
+			goto destroy_tavern_dialog;
+		}
+		gm_ExecuteDiceStage(&deal, deal.seller.entity, 1);
+		gm_UpdateDiceGameState(&deal);
+		if (local_goes_first_or_action_complete) {
+			d2_ShowWirtshausDiceStep(
+				(unsigned char*) &deal,
+				(unsigned char*) local_dice_player,
+				1,
+				windowId,
+				3,
+				0x14,
+				1
+			);
+		}
+		else {
 			d2_ShowWirtshausDiceStep(
 				(unsigned char*) &deal,
 				(unsigned char*) guest_dice_player,
-				offer_kind_dice_action_or_text_handle,
+				1,
 				windowId,
 				2,
 				0x14,
 				1
 			);
-			if (!WIRT_LOCAL_ACTIVE) {
-				goto destroy_tavern_dialog;
-			}
 		}
-		local_goes_first_or_action_complete = 0;
-		(*&d2_DialogButtonAction) = -1;
-		do {
-			if (local_goes_first_or_action_complete) {
-				d2_DialogCloseRequested = 1;
+		if (!WIRT_LOCAL_ACTIVE) {
+			goto destroy_tavern_dialog;
+		}
+		if (local_goes_first_or_action_complete) {
+			d2_ShowWirtshausDiceStep(
+				(unsigned char*) &deal,
+				(unsigned char*) guest_dice_player,
+				1,
+				windowId,
+				2,
+				0x96,
+				0
+			);
+		}
+		else {
+			d2_ShowWirtshausDiceStep(
+				(unsigned char*) &deal,
+				(unsigned char*) local_dice_player,
+				1,
+				windowId,
+				3,
+				0x96,
+				0
+			);
+		}
+		if (!WIRT_LOCAL_ACTIVE) {
+			goto destroy_tavern_dialog;
+		}
+		gm_ExecuteDiceStage(&deal, deal.buyer.entity, 1);
+		gm_UpdateDiceGameState(&deal);
+		if (local_goes_first_or_action_complete) {
+			d2_ShowWirtshausDiceStep(
+				(unsigned char*) &deal,
+				(unsigned char*) guest_dice_player,
+				1,
+				windowId,
+				2,
+				0x14,
+				1
+			);
+		}
+		else {
+			d2_ShowWirtshausDiceStep(
+				(unsigned char*) &deal,
+				(unsigned char*) local_dice_player,
+				1,
+				windowId,
+				3,
+				0x14,
+				1
+			);
+		}
+		if (!WIRT_LOCAL_ACTIVE) {
+			goto destroy_tavern_dialog;
+		}
+		if ((deal.state != 5) && (deal.state != 6)) {
+			if (!local_goes_first_or_action_complete) {
+				offer_kind_dice_action_or_text_handle = ai_EvalBlackjackAction(&deal, guest_dice_player->entity);
+				d2_ShowWirtshausDiceStep(
+					(unsigned char*) &deal,
+					(unsigned char*) guest_dice_player,
+					offer_kind_dice_action_or_text_handle,
+					windowId,
+					2,
+					0x96,
+					0
+				);
+				if (!WIRT_LOCAL_ACTIVE) {
+					goto destroy_tavern_dialog;
+				}
+				gm_ExecuteDiceStage(&deal, guest_dice_player->entity, offer_kind_dice_action_or_text_handle);
+				gm_UpdateDiceGameState(&deal);
+				d2_ShowWirtshausDiceStep(
+					(unsigned char*) &deal,
+					(unsigned char*) guest_dice_player,
+					offer_kind_dice_action_or_text_handle,
+					windowId,
+					2,
+					0x14,
+					1
+				);
+				if (!WIRT_LOCAL_ACTIVE) {
+					goto destroy_tavern_dialog;
+				}
 			}
-			else if (refresh_needed) {
-				refresh_needed = 0;
-				d2_SetForm(windowId, 4);
-				d2_ClearWindowChildren((*&d2_CurrentWindowId), 1);
-				io_AppendText((char*) (WIRT_EMPTY_TEXT));
-				dice_option_cursor = dice_options;
-				remaining_dice_options = 3;
-				do {
-					if (gm_IsDiceStageValid(&deal, local_player_entity, dice_option_cursor->action)) {
-						offer_kind_dice_action_or_text_handle = io_AppendText(dice_option_cursor->text);
-						dice_option_cursor->item_id =
-							d2_GetWindowListItem(windowId, 4, offer_kind_dice_action_or_text_handle);
-					}
-					else {
-						dice_option_cursor->item_id = -1;
-					}
-					dice_option_cursor++;
-					remaining_dice_options -= 1;
-				} while (remaining_dice_options);
-			}
-			else if ((*&d2_DialogButtonAction) != -1) {
-				selected_item_id = (*(int*) WIRT_CHOICE_ID);
-				wealth_offer_item_or_dice_option = 0;
-				dice_option_cursor = dice_options;
-				do {
-					if (selected_item_id == dice_option_cursor->item_id) {
-						refresh_needed = 1;
-						d2_SetForm(windowId, 4);
-						io_AppendText((char*) (WIRT_EMPTY_TEXT));
-						d2_ClearWindowChildren((*&d2_CurrentWindowId), 1);
-						d2_ShowWirtshausDiceStep(
-							(unsigned char*) &deal,
-							(unsigned char*) local_dice_player,
-							dice_options[wealth_offer_item_or_dice_option].action,
-							windowId,
-							3,
-							0x96,
-							0
-						);
-						gm_ExecuteDiceStage(
-							&deal,
-							local_player_entity,
-							dice_options[wealth_offer_item_or_dice_option].action
-						);
-						gm_UpdateDiceGameState(&deal);
-						d2_ShowWirtshausDiceStep(
-							(unsigned char*) &deal,
-							(unsigned char*) local_dice_player,
-							dice_options[wealth_offer_item_or_dice_option].action,
-							windowId,
-							3,
-							0x14,
-							1
-						);
-						if ((deal.state != 5) && (deal.state != 6)) {
-							offer_kind_dice_action_or_text_handle =
-								ai_EvalBlackjackAction(&deal, guest_dice_player->entity);
+			local_goes_first_or_action_complete = 0;
+			(*&d2_DialogButtonAction) = -1;
+			do {
+				if (local_goes_first_or_action_complete) {
+					d2_DialogCloseRequested = 1;
+				}
+				else if (refresh_needed) {
+					refresh_needed = 0;
+					d2_SetForm(windowId, 4);
+					d2_ClearWindowChildren((*&d2_CurrentWindowId), 1);
+					io_AppendText((char*) (WIRT_EMPTY_TEXT));
+					dice_option_cursor = dice_options;
+					remaining_dice_options = 3;
+					do {
+						if (gm_IsDiceStageValid(&deal, local_player_entity, dice_option_cursor->action)) {
+							offer_kind_dice_action_or_text_handle = io_AppendText(dice_option_cursor->text);
+							dice_option_cursor->item_id =
+								d2_GetWindowListItem(windowId, 4, offer_kind_dice_action_or_text_handle);
+						}
+						else {
+							dice_option_cursor->item_id = -1;
+						}
+						dice_option_cursor++;
+						remaining_dice_options -= 1;
+					} while (remaining_dice_options);
+				}
+				else if ((*&d2_DialogButtonAction) != -1) {
+					selected_item_id = (*(int*) WIRT_CHOICE_ID);
+					wealth_offer_item_or_dice_option = 0;
+					dice_option_cursor = dice_options;
+					do {
+						if (selected_item_id == dice_option_cursor->item_id) {
+							refresh_needed = 1;
+							d2_SetForm(windowId, 4);
+							io_AppendText((char*) (WIRT_EMPTY_TEXT));
+							d2_ClearWindowChildren((*&d2_CurrentWindowId), 1);
 							d2_ShowWirtshausDiceStep(
 								(unsigned char*) &deal,
-								(unsigned char*) guest_dice_player,
-								offer_kind_dice_action_or_text_handle,
+								(unsigned char*) local_dice_player,
+								dice_options[wealth_offer_item_or_dice_option].action,
 								windowId,
-								2,
+								3,
 								0x96,
 								0
 							);
 							gm_ExecuteDiceStage(
 								&deal,
-								guest_dice_player->entity,
-								offer_kind_dice_action_or_text_handle
+								local_player_entity,
+								dice_options[wealth_offer_item_or_dice_option].action
 							);
 							gm_UpdateDiceGameState(&deal);
 							d2_ShowWirtshausDiceStep(
 								(unsigned char*) &deal,
-								(unsigned char*) guest_dice_player,
-								offer_kind_dice_action_or_text_handle,
+								(unsigned char*) local_dice_player,
+								dice_options[wealth_offer_item_or_dice_option].action,
 								windowId,
-								2,
+								3,
 								0x14,
 								1
 							);
 							if ((deal.state != 5) && (deal.state != 6)) {
-								break;
+								offer_kind_dice_action_or_text_handle =
+									ai_EvalBlackjackAction(&deal, guest_dice_player->entity);
+								d2_ShowWirtshausDiceStep(
+									(unsigned char*) &deal,
+									(unsigned char*) guest_dice_player,
+									offer_kind_dice_action_or_text_handle,
+									windowId,
+									2,
+									0x96,
+									0
+								);
+								gm_ExecuteDiceStage(
+									&deal,
+									guest_dice_player->entity,
+									offer_kind_dice_action_or_text_handle
+								);
+								gm_UpdateDiceGameState(&deal);
+								d2_ShowWirtshausDiceStep(
+									(unsigned char*) &deal,
+									(unsigned char*) guest_dice_player,
+									offer_kind_dice_action_or_text_handle,
+									windowId,
+									2,
+									0x14,
+									1
+								);
+								if ((deal.state != 5) && (deal.state != 6)) {
+									break;
+								}
 							}
+							local_goes_first_or_action_complete = 1;
+							break;
 						}
-						local_goes_first_or_action_complete = 1;
-						break;
-					}
-					wealth_offer_item_or_dice_option += 1;
-					dice_option_cursor++;
-				} while (wealth_offer_item_or_dice_option < 3);
-			}
-		} while (main_RunFrameLoop(WIRT_FRAME_CALLBACK, 0x777c7));
-	}
-	if (WIRT_LOCAL_ACTIVE) {
-		d2_ShowWirtshausRoundResult(&deal, windowId);
-		if (((deal.state == 5 && local_player_entity == deal.seller.entity) ||
-			 (deal.state == 6 && local_player_entity == deal.buyer.entity))) {
-			cm_RequestTransferCurrencyNoKill(
-				((ENTITY_SLOT*) local_player_entity)->entity_id.u32,
-				0xffffffff,
-				0,
-				deal.payout
-			);
+						wealth_offer_item_or_dice_option += 1;
+						dice_option_cursor++;
+					} while (wealth_offer_item_or_dice_option < 3);
+				}
+			} while (main_RunFrameLoop(WIRT_FRAME_CALLBACK, 0x777c7));
 		}
-		do {
-			if (io_RightButtonReleased) {
-				d2_DialogCloseRequested = 1;
+		if (WIRT_LOCAL_ACTIVE) {
+			d2_ShowWirtshausRoundResult(&deal, windowId);
+			if (((deal.state == 5 && local_player_entity == deal.seller.entity) ||
+				 (deal.state == 6 && local_player_entity == deal.buyer.entity))) {
+				cm_RequestTransferCurrencyNoKill(
+					((ENTITY_SLOT*) local_player_entity)->entity_id.u32,
+					0xffffffff,
+					0,
+					deal.payout
+				);
 			}
-		} while (main_RunFrameLoop(WIRT_FRAME_CALLBACK, 0x777c7));
-	}
+			do {
+				if (io_RightButtonReleased) {
+					d2_DialogCloseRequested = 1;
+				}
+			} while (main_RunFrameLoop(WIRT_FRAME_CALLBACK, 0x777c7));
+		}
 	}
 destroy_tavern_dialog:
 	d2_DestroyForm(windowId);

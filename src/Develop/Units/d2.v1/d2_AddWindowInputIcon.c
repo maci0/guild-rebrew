@@ -67,6 +67,7 @@ void d2_ReorderControlInWindow(int slot, D2_WIN_GOLD* parent);
 /* ADDRESS: GOLDTL 0x00467480 */
 /* ADDRESS: GOLDDETL 0x0045aec0 */
 /* ADDRESS: GOLD 0x0046a350 */
+/* ADDRESS: GOLDDE 0x0046a360 */
 int d2_AddWindowInputIcon(int x, int y, int width, int height, int flags, int win)
 {
 #if defined(REBREW_GOLD)

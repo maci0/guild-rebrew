@@ -3,6 +3,7 @@
 OBJECT_INSTANCE* gm_QueryEntities(int, int, int, ...);
 
 /* ADDRESS: GOLDDETL 0x004f80b0 */
+/* ADDRESS: GOLDDE 0x00509ee0 */
 int gm_GetSeasonTreasury(char* entity, char season)
 {
 	int result;

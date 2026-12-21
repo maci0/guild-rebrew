@@ -1,6 +1,7 @@
 /* ADDRESS: GOLD 0x004ecdb0 */
 /* ADDRESS: GOLDTL 0x004eebb0 */
 /* ADDRESS: GOLDDETL 0x004daf80 */
+/* ADDRESS: GOLDDE 0x004ecdb0 */
 int ahm_AccumulateClampedValue(void* a, void* b)
 {
 	float clamped_sum;

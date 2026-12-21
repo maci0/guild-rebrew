@@ -15,8 +15,9 @@ typedef struct DirtyRectGold {
 	int w;
 	int h;
 } DirtyRectGold;
-extern DirtyRectGold *g_6ed994[];
+extern DirtyRectGold* g_6ed994[];
 /* ADDRESS: GOLD 0x00468ea0 */
+/* ADDRESS: GOLDDE 0x00468eb0 */
 void d2_AddDirtyRect(int x, int y, int w, int h)
 {
 	int idx;
@@ -38,7 +39,8 @@ void d2_AddDirtyRect(int x, int y, int w, int h)
 		bottom = y + h;
 		if (bottom > g_5fed60) {
 			hh = g_5fed60 - y;
-		} else {
+		}
+		else {
 			hh = h;
 		}
 		right = x + w;

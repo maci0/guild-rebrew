@@ -14,6 +14,7 @@ void d3_UpdateObjectLighting(char*);
 
 /* ADDRESS: GOLD 0x004cb4a0 */
 
+/* ADDRESS: GOLDDE 0x004cb4a0 */
 int cm_ExReplaceCharacterModel(char* cmd, char* result)
 {
 	ENTITY_SLOT* o;

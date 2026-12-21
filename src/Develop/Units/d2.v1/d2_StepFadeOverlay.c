@@ -18,6 +18,7 @@ typedef struct {
 void d2_SetBlitParams(void* dst, void* src, void* buffer, short width, short height, short mode);
 
 /* ADDRESS: GOLD 0x00476100 */
+/* ADDRESS: GOLDDE 0x00476110 */
 void d2_StepFadeOverlay(FadeOverlay* s)
 {
 	int row;

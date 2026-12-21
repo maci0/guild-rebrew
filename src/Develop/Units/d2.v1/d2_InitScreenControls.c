@@ -36,6 +36,7 @@ char* gfx_CreateSurface(int* desc, int type);
 int d2_CreateElementAt(int a, int b, int c);
 void d2_ApplyElementEnabled(int id, int flag);
 /* ADDRESS: GOLD 0x00521eb0 */
+/* ADDRESS: GOLDDE 0x00521e70 */
 void d2_InitScreenControls(int resource_id)
 {
 	int i;

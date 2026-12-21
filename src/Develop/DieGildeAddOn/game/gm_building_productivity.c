@@ -10,6 +10,7 @@ float gm_CalcAvgEntityFavor(int k, int n, int* ids);
 /* ADDRESS: GOLDDETL 0x004f89e0 */
 /* ADDRESS: GOLD 0x0050a810 */
 /* ADDRESS: GOLDTL 0x0050dc90 */
+/* ADDRESS: GOLDDE 0x0050a810 */
 char* gm_FindBuildingOwner(int building)
 {
 	int i;
@@ -38,6 +39,7 @@ char* gm_FindBuildingOwner(int building)
 /* ADDRESS: GOLDTL 0x00510260 */
 /* ADDRESS: GOLDDETL 0x004faf30 */
 /* ADDRESS: GOLD 0x0050cdc0 */
+/* ADDRESS: GOLDDE 0x0050cdc0 */
 float gm_CalcBuildingProductivity(unsigned char* buildingData, int countArg, int idsAddress)
 {
 	float a;

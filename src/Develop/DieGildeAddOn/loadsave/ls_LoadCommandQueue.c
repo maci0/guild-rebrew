@@ -21,6 +21,7 @@ typedef struct CMD_QUEUE_NODE_99 {
 /* ADDRESS: GOLD 0x00520340 */
 /* ADDRESS: GOLDTL 0x005252d0 */
 /* ADDRESS: GOLDDETL 0x0050e5a0 */
+/* ADDRESS: GOLDDE 0x00520310 */
 int ls_LoadCommandQueue(void* queueStream)
 {
 	char* record_cursor;

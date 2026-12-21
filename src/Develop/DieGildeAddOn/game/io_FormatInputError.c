@@ -5,6 +5,7 @@ extern char str_Error_hex[];
 /* clang-format on */
 
 /* ADDRESS: GOLDDETL 0x004103e0 */
+/* ADDRESS: GOLDDE 0x004106d0 */
 void io_FormatInputError(int unused, int hr, char* fmt, ...)
 {
 	char buf[0x400];

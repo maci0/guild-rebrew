@@ -26,6 +26,7 @@ void io_FormatTextBuffer(char*, char*, ...);
 int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 
+/* ADDRESS: GOLDDE 0x005890c0 */
 void ShowPersonTooltip(ENTITY_SLOT* w)
 {
 	int h;

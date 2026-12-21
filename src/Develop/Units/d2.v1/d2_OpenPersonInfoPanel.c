@@ -72,6 +72,7 @@ extern char* g_144adb0; /* GOLD 0x0144adb0: text shown after the person count */
 
 /* ADDRESS: GOLDDETL 0x00517140 */
 /* ADDRESS: GOLD 0x00529130 */
+/* ADDRESS: GOLDDE 0x005290f0 */
 void d2_OpenPersonInfoPanel(char* e)
 {
 	char buf[512];

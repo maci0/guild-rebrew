@@ -13,6 +13,7 @@ BUILDING_RECORD* gm_StartFilteredEntitySearch(int, ...);
 BUILDING_RECORD* gm_FindNextFilteredEntity(void);
 
 /* ADDRESS: GOLDDETL 0x004a36d0 */
+/* ADDRESS: GOLDDE 0x004b5270 */
 void gm_SummarizeBuildingOwnership(int kind, stat12* out)
 {
 	BUILDING_RECORD* e;

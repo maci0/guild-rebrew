@@ -15,6 +15,7 @@ void io_FormatTextBuffer(void*, int, ...);
  * archived docs/msvc6-c-shapes.md. */
 #pragma optimize("y", off)
 /* ADDRESS: GOLDDETL 0x0049d4f0 */
+/* ADDRESS: GOLDDE 0x004af090 */
 int hst_HandleBestesWirtshaus(int mode, int tbl, int idx, char* token_text, int text_out)
 {
 	char buf[0x200];

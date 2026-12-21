@@ -14,6 +14,7 @@ void cm_SendCopyEntityData(char* msg);
 /* ADDRESS: GOLD 0x00497ed0 */
 /* ADDRESS: GOLDTL 0x004978d0 */
 /* ADDRESS: GOLDDETL 0x00486350 */
+/* ADDRESS: GOLDDE 0x00497ee0 */
 int ai_RunRepairBuilding(char* entity, char* repair_request, char* treasury_request)
 {
 	char msg[0xf8];

@@ -23,6 +23,7 @@ int cut_FindCutsceneById(int);
 void d3_WriteSceneFile(int, int);
 
 /* ADDRESS: GOLD 0x00519ad0 */
+/* ADDRESS: GOLDDE 0x00519aa0 */
 void ls_ResolveSavedSceneRefs(void)
 {
 	int saved_context_index;
@@ -61,6 +62,7 @@ void ls_ResolveSavedSceneRefs(void)
 }
 
 /* ADDRESS: GOLD 0x00519b80 */
+/* ADDRESS: GOLDDE 0x00519b50 */
 int ls_SaveSceneWithBuildingIds(int scene_stream)
 {
 	int saved_context_index;

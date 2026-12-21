@@ -42,6 +42,7 @@ int amt_fio_LoadAemter(void* stream, int version);
 unsigned int gm_RebuildLoadedReferences(void);
 
 /* ADDRESS: GOLDDETL 0x0050ee10 */
+/* ADDRESS: GOLDDE 0x00520b80 */
 int ls_WaitAndLoadNetSave(void)
 {
 	int hdr[0x3f];

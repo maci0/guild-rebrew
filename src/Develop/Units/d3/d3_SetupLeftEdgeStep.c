@@ -10,6 +10,7 @@
 /* ADDRESS: GOLD 0x00459e40 */
 /* ADDRESS: GOLDTL 0x00456400 */
 /* ADDRESS: GOLDDETL 0x0044bbc0 */
+/* ADDRESS: GOLDDE 0x00459e50 */
 void d3_SetupLeftEdgeStep(int topIdx, int botIdx)
 {
 	int dy;

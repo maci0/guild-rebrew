@@ -3,6 +3,7 @@
 /* clang-format on */
 
 /* ADDRESS: GOLDDETL 0x00410450 */
+/* ADDRESS: GOLDDE 0x00410740 */
 int io_AcquireMouse(int enable)
 {
 	INPUT_DEVICE* obj;

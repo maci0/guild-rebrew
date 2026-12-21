@@ -14,6 +14,7 @@ int d2_PopulateOwnerBuildingList(unsigned short*, int, int*);
 
 /* ADDRESS: GOLDTL 0x005c86b0 */
 /* ADDRESS: GOLDDETL 0x005aa510 */
+/* ADDRESS: GOLDDE 0x005bc6d0 */
 int d2_CreateGebaeudeListPanel(void)
 {
 	int count_label_id;

@@ -13,6 +13,7 @@ extern int d2_LastTextHeight;
 #endif
 
 /* ADDRESS: GOLDDETL 0x0051c0e0 */
+/* ADDRESS: GOLDDE 0x0052e0c0 */
 void d2_DrawStatusBannerText(void)
 {
 	int x;

@@ -10,6 +10,7 @@ extern char gm_CharacterStatRecords[];
 /* ADDRESS: GOLDTL 0x0050b750 */
 /* ADDRESS: GOLDDETL 0x004f67c0 */
 /* ADDRESS: GOLD 0x005085f0 */
+/* ADDRESS: GOLDDE 0x005085f0 */
 int gm_ConvertUnitsToAmount(int value, int index)
 {
 	unsigned short e;

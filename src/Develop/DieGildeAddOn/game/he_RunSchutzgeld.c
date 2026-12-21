@@ -48,6 +48,7 @@ void he_FreeAction(char*);
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* ADDRESS: GOLDTL 0x00553490 */
 /* ADDRESS: GOLDDETL 0x00539840 */
+/* ADDRESS: GOLDDE 0x0054b1e0 */
 void he_RunSchutzgeld(char* self)
 {
 	Msg553490 msg;

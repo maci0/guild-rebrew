@@ -7,6 +7,7 @@ void io_FormatTextBuffer(char*, int, ...);
 void he_PostEntityMessage(int, int, char*, int, int, char*);
 
 /* ADDRESS: GOLDDETL 0x00596de0 */
+/* ADDRESS: GOLDDE 0x005a8e10 */
 void he_NotifyThemaPredigt(char* preacher, char* target, int topicBuilding)
 {
 	int i;

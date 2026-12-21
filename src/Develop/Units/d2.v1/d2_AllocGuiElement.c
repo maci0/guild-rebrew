@@ -3,6 +3,7 @@ extern GuiEnt** d2_ZOrderStack;
 extern int d2_MaxAllocatedElementId;
 
 /* ADDRESS: GOLD 0x0046c9e0 */
+/* ADDRESS: GOLDDE 0x0046c9f0 */
 int d2_AllocGuiElement(void)
 {
 	int index;

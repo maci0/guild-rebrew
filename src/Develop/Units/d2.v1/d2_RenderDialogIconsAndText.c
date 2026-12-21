@@ -6,6 +6,7 @@ unsigned short gm_RandomMod(int);
 void d2_AddElementToWindow(int, int, int, int);
 
 /* ADDRESS: GOLDDETL 0x005858c0 */
+/* ADDRESS: GOLDDE 0x00597780 */
 void d2_RenderDialogIconsAndText(int a)
 {
 	int i;

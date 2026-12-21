@@ -6,6 +6,7 @@ int vfs_ReadDwordTL(void*, void*);
 
 /* ADDRESS: GOLDTL 0x0044b340 */
 /* ADDRESS: GOLDDETL 0x004417e0 */
+/* ADDRESS: GOLDDE 0x0044d1f0 */
 void d3_LoadTextureSet(char* name, char** tex, int* width, int* height)
 {
 	void* f;

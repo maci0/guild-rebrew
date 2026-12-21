@@ -11,6 +11,7 @@ unsigned short gm_RandomMod(int n);
 int ai_SelectRankedCandidates(char* e, int a, int* b, int c, float r, int* out);
 
 /* ADDRESS: GOLDDETL 0x0047cba0 */
+/* ADDRESS: GOLDDE 0x0048e730 */
 int ai_SetupSecretRoomMode1(char* e, char* action, char* target)
 {
 	int mask;

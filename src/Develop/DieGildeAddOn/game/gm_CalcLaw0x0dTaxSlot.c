@@ -20,6 +20,7 @@ void cm_RequestTransferCurrencyNoKill(int destination_entity_id, int source_enti
 int gm_AccumulateTyped2(Obj* o);
 
 /* ADDRESS: GOLDDETL 0x004e8330 */
+/* ADDRESS: GOLDDE 0x004fa160 */
 int gm_CalcLaw0x0dTaxSlot(unsigned short id, GM_TAX_SLOTS* s, unsigned char flags)
 {
 	int amt;

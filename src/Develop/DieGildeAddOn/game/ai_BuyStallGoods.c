@@ -41,6 +41,7 @@ void cm_SendCopyEntityData(void*);
 
 /* ADDRESS: GOLDDETL 0x00476420 */
 /* ADDRESS: GOLDTL 0x00487470 */
+/* ADDRESS: GOLDDE 0x00487fb0 */
 void ai_BuyStallGoods(ENTITY_SLOT* actor)
 {
 	unsigned int found;

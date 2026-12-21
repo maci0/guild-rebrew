@@ -9,6 +9,7 @@ char* gm_EntityAccumulate(char* p);
 int gm_RemoveLinkedNodeById(char* list, int id);
 
 /* ADDRESS: GOLDDETL 0x004f1680 */
+/* ADDRESS: GOLDDE 0x005034b0 */
 void gm_RemoveClientEntityLink(char* p)
 {
 	int save;

@@ -30,6 +30,7 @@ int CountMatchingStraftatEntries(int, unsigned short);
 float gm_GetEntityHealth(char*);
 
 /* ADDRESS: GOLDDETL 0x005abff0 */
+/* ADDRESS: GOLDDE 0x005be1d0 */
 int d2_BuildPersonStatusDesc(Sel* s)
 {
 	char* e;

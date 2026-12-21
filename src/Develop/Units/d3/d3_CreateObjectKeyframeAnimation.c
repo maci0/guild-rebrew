@@ -10,6 +10,7 @@ void d3_BuildAnimSplineTangents(void* animation);
 
 /* Inferred name and placement; Gold also accepts object kind at +0x21c. */
 /* ADDRESS: GOLD 0x00433d70 */
+/* ADDRESS: GOLDDE 0x00433d70 */
 int* d3_CreateObjectKeyframeAnimation(char* object, D3_ANIMATION_OPTIONS options, int frame_count, void* source_frames)
 {
 	int* animation;

@@ -6,6 +6,7 @@ extern char str_vg[];
 
 /* ADDRESS: GOLDDETL 0x0057da80 */
 /* ADDRESS: GOLD 0x0058fa00 */
+/* ADDRESS: GOLDDE 0x0058f920 */
 char lc_CollectVegetationObjects(char* obj, void* list)
 {
 	D3_OBJECT* parent;

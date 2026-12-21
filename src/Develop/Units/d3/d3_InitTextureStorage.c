@@ -19,6 +19,7 @@ extern int g_6333cc;
 void* m_alloc(int size, const char* msg);
 void d3_InitSurfaceCache(int mode);
 /* ADDRESS: GOLD 0x0045fa70 */
+/* ADDRESS: GOLDDE 0x0045fa80 */
 void d3_InitTextureStorage(int textures, int hicol, int flags, int mode)
 {
 	int zero;

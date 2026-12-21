@@ -4,6 +4,7 @@ int main_RunFrameLoop(void*, int);
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0058f700 */
+/* ADDRESS: GOLDDE 0x0058f620 */
 void d2_RunDefaultBuildingInterior(void)
 {
 	int r;

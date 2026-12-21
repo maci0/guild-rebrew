@@ -12,6 +12,7 @@ extern unsigned short gm_CollectedTradeItemCount;
 extern int gm_CollectedTradeItemIds[];
 
 /* ADDRESS: GOLDDETL 0x004eed60 */
+/* ADDRESS: GOLDDE 0x00500b90 */
 int gm_CollectTradeItemsByKind(unsigned char* p)
 {
 	Rec15* r;

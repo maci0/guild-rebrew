@@ -53,6 +53,7 @@ void he_FreeAction(char*);
 #endif
 /* ADDRESS: GOLDTL 0x0054e390 */
 /* ADDRESS: GOLDDETL 0x00534830 */
+/* ADDRESS: GOLDDE 0x005461c0 */
 void he_RunRazzia(char* e)
 {
 	int n;

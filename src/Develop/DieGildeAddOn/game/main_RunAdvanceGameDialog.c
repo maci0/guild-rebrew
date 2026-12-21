@@ -15,6 +15,7 @@ void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDETL 0x0051ebc0 */
 /* ADDRESS: GOLD 0x00530820 */
+/* ADDRESS: GOLDDE 0x005307f0 */
 void main_RunAdvanceGameDialog(void)
 {
 	int saved;

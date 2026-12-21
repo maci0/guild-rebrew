@@ -20,6 +20,7 @@ void cm_RequestChangeFloat(int, int, float);
 void io_FormatTextBuffer(char*, int, ...);
 
 /* ADDRESS: GOLDDETL 0x005bd790 */
+/* ADDRESS: GOLDDE 0x005cfb80 */
 int gm_ObjBoostEntityHealth(Ent* ent, Cmd* cmd)
 {
 	char text[0x800];

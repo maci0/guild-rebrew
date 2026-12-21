@@ -6,6 +6,7 @@ extern char str_d3s_Cache[];
 #include "Develop/Units/m_alloc/m_alloc.h"
 
 /* ADDRESS: GOLD 0x0045ab50 */
+/* ADDRESS: GOLDDE 0x0045ab60 */
 void d3s_CreateCache(int a, int b)
 {
 	*(int*) &d3s_ShadowCacheCapacity = a;

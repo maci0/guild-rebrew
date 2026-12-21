@@ -1,5 +1,6 @@
 /* ADDRESS: GOLDTL 0x00507380 */
 /* ADDRESS: GOLDDETL 0x004f2520 */
+/* ADDRESS: GOLDDE 0x00504350 */
 int gm_GetItemGuild(int k)
 {
 	if (k >= 1 && k <= 6) {

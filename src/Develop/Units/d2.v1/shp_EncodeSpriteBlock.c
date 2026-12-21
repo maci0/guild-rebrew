@@ -71,6 +71,7 @@ unsigned int d2_PackColorForPixelFormat(unsigned char r, unsigned char g, unsign
 void shp_WriteFrameOffsets(const void* src, char* hdr);
 /* ADDRESS: GOLD 0x0047a7c0 */
 /* ADDRESS: GOLDTL 0x00477e70 */
+/* ADDRESS: GOLDDE 0x0047a7d0 */
 char* shp_EncodeSpriteBlock(
 	int originX,
 	int originY,

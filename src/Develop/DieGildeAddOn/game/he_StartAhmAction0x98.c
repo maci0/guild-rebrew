@@ -7,6 +7,7 @@ extern pos14_7f4c00 gm_GameTime;
 int cm_SendSetHE(int, char*);
 
 /* ADDRESS: GOLDDETL 0x0055c330 */
+/* ADDRESS: GOLDDE 0x0056dd20 */
 void he_StartAhmAction0x98(char* o)
 {
 	pos14_7f4c00* p;

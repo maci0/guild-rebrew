@@ -10,6 +10,7 @@ void d2_SetForm(int, int);
 void io_AppendText(int);
 int main_RunFrameLoop(void*, int);
 
+/* ADDRESS: GOLDDE 0x004b58b0 */
 void d2_ShowMissionDeclineDialog(int flags)
 {
 	int h;

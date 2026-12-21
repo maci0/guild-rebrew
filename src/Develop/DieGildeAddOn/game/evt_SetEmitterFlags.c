@@ -13,6 +13,7 @@ typedef struct {
 #include "Develop/Units/m_alloc/m_alloc_checks.h"
 
 /* ADDRESS: GOLD 0x0040f5d0 */
+/* ADDRESS: GOLDDE 0x0040f5d0 */
 int evt_SetEmitterFlags(
 	char** objectRef,
 	int* scale,

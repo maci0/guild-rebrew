@@ -22,6 +22,7 @@ void io_FormatTextBuffer(char*, char*, ...);
 #include "Develop/Units/d2.v1/d2_gui.h"
 void d2_DispatchTutorialInput(int, int, int, int);
 
+/* ADDRESS: GOLDDE 0x00588c60 */
 int d2_CreatePersonTooltip(ENTITY_SLOT* entity)
 {
 	int dlg;

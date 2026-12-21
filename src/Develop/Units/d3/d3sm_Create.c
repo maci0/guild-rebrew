@@ -17,6 +17,7 @@ typedef struct D3SM {
 } D3SM;
 
 /* ADDRESS: GOLD 0x0045eea0 */
+/* ADDRESS: GOLDDE 0x0045eeb0 */
 D3SM* d3sm_Create(int src, int n, int flag)
 {
 	D3SM* sm;

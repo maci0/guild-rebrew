@@ -63,6 +63,7 @@ void gm_ObjectsAvailble(int);
 /* Inferred command name; Gold additionally inflates and relights the replacement object. */
 
 /* ADDRESS: GOLD 0x004cac40 */
+/* ADDRESS: GOLDDE 0x004cac40 */
 int cm_ExUpgradeBuilding(char* upgradeCmd, char* replyData)
 {
 	BUILDING_RECORD* upgradeBuilding;

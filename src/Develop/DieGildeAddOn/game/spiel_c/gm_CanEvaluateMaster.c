@@ -15,6 +15,7 @@ extern unsigned char gm_PlayerCount;
 
 /* ADDRESS: GOLDTL 0x0047dd60 */
 /* ADDRESS: GOLDDETL 0x0046cd20 */
+/* ADDRESS: GOLDDE 0x0047e8b0 */
 int gm_CanEvaluateMaster(ENTITY_SLOT* e)
 {
 	char* p;

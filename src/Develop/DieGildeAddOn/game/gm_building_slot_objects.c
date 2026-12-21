@@ -17,7 +17,6 @@ typedef struct {
 #pragma pack(pop)
 /* SIZE 0x24d, 0x41 */
 
-
 /* ADDRESS: GOLDTL 0x0050bec0 */
 int gm_CollectBuildingSlotObjects(unsigned char* s, int* out)
 {
@@ -46,6 +45,7 @@ int gm_CollectBuildingSlotObjects(unsigned char* s, int* out)
 /* ADDRESS: GOLD 0x00508cf0 */
 /* ADDRESS: GOLDTL 0x0050bf30 */
 /* ADDRESS: GOLDDETL 0x004f6e90 */
+/* ADDRESS: GOLDDE 0x00508cc0 */
 int gm_CollectBuildingSubObjects(unsigned char* s, unsigned short* key, int* out)
 {
 	BUILDING_SLOT_PROTO* k;

@@ -4,6 +4,7 @@
 /* ADDRESS: GOLD 0x004c5f60 */
 /* ADDRESS: GOLDTL 0x004c6ae0 */
 /* ADDRESS: GOLDDETL 0x004b42e0 */
+/* ADDRESS: GOLDDE 0x004c5f60 */
 void cm_RequestModifyHealth(int entityId, int delta)
 {
 	char buf[0x9c];

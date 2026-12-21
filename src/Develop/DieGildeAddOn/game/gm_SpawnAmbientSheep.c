@@ -9,6 +9,7 @@ void d3_TransformPoint(char*, char*, float*);
 void ch_CreateAction(char*, int, int);
 
 /* ADDRESS: GOLDDETL 0x004aa240 */
+/* ADDRESS: GOLDDE 0x004bbde0 */
 void gm_SpawnAmbientSheep(AMBIENT_ANIMAL_SLOT* s)
 {
 	float v[4];

@@ -12,6 +12,7 @@
 /* ADDRESS: GOLD 0x00410690 */
 /* ADDRESS: GOLDTL 0x00411740 */
 /* ADDRESS: GOLDDETL 0x004103a0 */
+/* ADDRESS: GOLDDE 0x00410690 */
 void io_ClearMouseAndKeyState(void)
 {
 	*(int*) ((char*) &io_RightButtonReleased + 12) = 0;

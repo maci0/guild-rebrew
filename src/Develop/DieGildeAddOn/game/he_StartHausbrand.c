@@ -18,6 +18,7 @@ void d3_TransformPoint(char*, float*, float*);
 
 /* ADDRESS: GOLDDETL 0x00552e70 */
 /* ADDRESS: GOLDTL 0x0056ce70 */
+/* ADDRESS: GOLDDE 0x00564860 */
 void he_StartHausbrand(char* obj)
 {
 	float posA[4];

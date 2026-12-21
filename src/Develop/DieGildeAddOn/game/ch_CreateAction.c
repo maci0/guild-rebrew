@@ -24,6 +24,7 @@ typedef struct {
  * the kind 0x33 checks. Those checks are two separate ifs: an else
  * would jump over the second test instead of retesting param. */
 /* ADDRESS: GOLDDETL 0x0040b020 */
+/* ADDRESS: GOLDDE 0x0040b2f0 */
 CH_ACTION* ch_CreateAction(char* e, int kind, ...)
 {
 	CH_ACTION* t;

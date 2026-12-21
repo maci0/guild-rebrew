@@ -31,6 +31,7 @@ extern unsigned short gm_RandomMod(unsigned short n);
 /* ADDRESS: GOLDTL 0x00496e60 */
 /* ADDRESS: GOLD 0x00497480 */
 /* ADDRESS: GOLDDETL 0x00485900 */
+/* ADDRESS: GOLDDE 0x00497490 */
 int ai_StartAmtsbewerbung(int actorKind, char* actor, int busy, Msg* out1, Msg* out2)
 {
 	struct {

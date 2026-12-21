@@ -20,6 +20,7 @@ char* gm_FindOrAllocHeadSet(int gender, int age);
 
 /* ADDRESS: GOLDTL 0x004f1ad0 */
 /* ADDRESS: GOLDDETL 0x004ddb90 */
+/* ADDRESS: GOLDDE 0x004ef9c0 */
 int gm_AssignBuildingResidents(BUILDING_RECORD* building, int count)
 {
 	GV_SLOT_ENTRY* hit;

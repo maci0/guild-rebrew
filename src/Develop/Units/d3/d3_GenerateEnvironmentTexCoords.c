@@ -3,6 +3,7 @@ void d3_BuildViewMatrix(char*, char*, int, float*);
 
 /* Inferred name: environment UVs from static or active morph normals. */
 /* ADDRESS: GOLD 0x00458e60 */
+/* ADDRESS: GOLDDE 0x00458e70 */
 void d3_GenerateEnvironmentTexCoords(char* object, char* mesh)
 {
 	float matrix[16];

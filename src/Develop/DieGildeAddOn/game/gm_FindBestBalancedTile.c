@@ -6,6 +6,7 @@
 /* ADDRESS: GOLDTL 0x004d31d0 */
 /* ADDRESS: GOLD 0x004d2170 */
 /* ADDRESS: GOLDDETL 0x004c04c0 */
+/* ADDRESS: GOLDDE 0x004d2170 */
 int gm_FindBestBalancedTile(
 	char* self,
 	int centerColumn,

@@ -8,6 +8,7 @@ int gm_MatchesTargetFilter(unsigned short, unsigned short, unsigned char*, int);
 /* ADDRESS: GOLD 0x005bfee0 */
 /* ADDRESS: GOLDTL 0x005cc100 */
 /* ADDRESS: GOLDDETL 0x005adb90 */
+/* ADDRESS: GOLDDE 0x005bfd90 */
 int d2_CollectPromotionPeers(char* entity, unsigned int capacity, char* results, int query)
 {
 	int n;

@@ -9,7 +9,6 @@
 #include "Develop/Units/d3/d3_animation.h"
 #include "Develop/Units/d3/d3_object.h"
 
-
 void d3_CalculateAnimNormals(char* anim, char* mesh);
 int d3_CreateObjectMesh(char* e);
 void d3_UpdateObjectAnimPose(int obj);
@@ -18,6 +17,7 @@ void d3_InvalidateSubTreeFlags(int node, int clearBit);
 /* ADDRESS: GOLD 0x004324e0 */
 /* ADDRESS: GOLDTL 0x004321a0 */
 /* ADDRESS: GOLDDETL 0x0042b7d0 */
+/* ADDRESS: GOLDDE 0x004324e0 */
 int d3_StepAnimFrame(D3_ANIMATION_OPTIONS flags, int v, int lo, int hi, int max)
 {
 	unsigned char f;
@@ -47,6 +47,7 @@ int d3_StepAnimFrame(D3_ANIMATION_OPTIONS flags, int v, int lo, int hi, int max)
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00435550 */
+/* ADDRESS: GOLDDE 0x00435550 */
 char* d3_AttachAnimationToContext(char* context, char* name, D3_ANIMATION_OPTIONS options)
 {
 	D3_ANIM* object;
@@ -241,6 +242,7 @@ char* d3_AttachAnimationToContext(char* context, char* name, D3_ANIMATION_OPTION
 /* ADDRESS: GOLD 0x00435950 */
 /* ADDRESS: GOLDTL 0x00436a00 */
 /* ADDRESS: GOLDDETL 0x0042ff20 */
+/* ADDRESS: GOLDDE 0x00435950 */
 void d3_SetAnimFrame(int object, char* animState, int index)
 {
 	char* owner;

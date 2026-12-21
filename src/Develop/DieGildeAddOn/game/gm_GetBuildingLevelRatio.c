@@ -4,8 +4,8 @@ extern unsigned char* lpGebaeudeINST;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
 
-
 /* ADDRESS: GOLDDETL 0x004e7990 */
+/* ADDRESS: GOLDDE 0x004f97c0 */
 float gm_GetBuildingLevelRatio(void)
 {
 	int s1;

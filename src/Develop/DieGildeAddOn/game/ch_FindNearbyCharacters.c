@@ -4,6 +4,7 @@
 /* clang-format on */
 
 /* ADDRESS: GOLDDETL 0x00404fa0 */
+/* ADDRESS: GOLDDE 0x00405260 */
 int ch_FindNearbyCharacters(char* self, char** out, float range)
 {
 	int count;

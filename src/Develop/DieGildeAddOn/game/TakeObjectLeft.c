@@ -7,6 +7,7 @@ void evt_LogScriptError(char* g, int h, const char* msg);
 
 /* ADDRESS: GOLDDETL 0x0040c170 */
 /* ADDRESS: GOLD 0x0040c440 */
+/* ADDRESS: GOLDDE 0x0040c440 */
 int TakeObjectLeft(char** character, char** name, int* param, char** src)
 {
 	if (evt_WaitingScriptTask != 0 && *(void**) (evt_WaitingScriptTask + 0x44) == (void*) TakeObjectLeft) {

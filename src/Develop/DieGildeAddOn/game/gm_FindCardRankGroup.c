@@ -9,6 +9,7 @@ extern Card_1007ce0 gm_CardGameSlots[24];
 /* ADDRESS: GOLD 0x004a7650 */
 /* ADDRESS: GOLDTL 0x004a7770 */
 /* ADDRESS: GOLDDETL 0x00495ac0 */
+/* ADDRESS: GOLDDE 0x004a7650 */
 int gm_FindCardRankGroup(int* h, int requireOwner, int skip, int* out)
 {
 	int counts[6];
@@ -51,6 +52,7 @@ int gm_RandomMod(int);
 
 /* ADDRESS: GOLDTL 0x004a7d40 */
 /* ADDRESS: GOLDDETL 0x00496090 */
+/* ADDRESS: GOLDDE 0x004a7c20 */
 void ai_EvaluateCardGameFold(void)
 {
 	char* p;

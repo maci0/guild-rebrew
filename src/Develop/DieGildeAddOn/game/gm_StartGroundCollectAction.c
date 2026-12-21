@@ -16,6 +16,7 @@ char* ch_CreateQueuedAction(int, void*, int, int, int);
 
 /* ADDRESS: GOLD 0x004d7000 */
 /* ADDRESS: GOLDDETL 0x004c5350 */
+/* ADDRESS: GOLDDE 0x004d7000 */
 void gm_StartGroundCollectAction(int* args)
 {
 	ENTITY_SLOT* e;

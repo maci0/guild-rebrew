@@ -8,6 +8,7 @@
 /* ADDRESS: GOLD 0x0044e080 */
 /* ADDRESS: GOLDTL 0x0044c200 */
 /* ADDRESS: GOLDDETL 0x004426a0 */
+/* ADDRESS: GOLDDE 0x0044e080 */
 int d3_LoadModel(int baseName, int altName)
 {
 	int i;

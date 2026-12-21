@@ -26,6 +26,7 @@ int ch_AllocMap(float);
 /* Allocates the character action queue and registers the action handlers. */
 /* ADDRESS: GOLDTL 0x0040bde0 */
 /* ADDRESS: GOLDDETL 0x0040ace0 */
+/* ADDRESS: GOLDDE 0x0040afb0 */
 int ch_InitActionQueue(void)
 {
 	ch_ActionQueuePool = m_alloc(0xc5440, "ch:Open:ActionQueue");

@@ -12,6 +12,7 @@ int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDETL 0x005b01a0 */
+/* ADDRESS: GOLDDE 0x005c2410 */
 void d2_RunGesetzbuchInfoDialog(int textId, int value)
 {
 	int h;

@@ -20,6 +20,7 @@ int gm_MatchesTargetFilter(unsigned short, unsigned short, unsigned char*, int);
 
 /* ADDRESS: GOLDTL 0x005cba60 */
 /* ADDRESS: GOLDDETL 0x005ad4f0 */
+/* ADDRESS: GOLDDE 0x005bf6f0 */
 int d2_CollectAction6fCandidates(unsigned short* who, unsigned int max, Action6fCandidate* out, int kind)
 {
 	unsigned short* ps[4];

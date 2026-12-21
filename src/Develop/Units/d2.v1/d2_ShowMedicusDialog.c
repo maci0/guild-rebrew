@@ -31,6 +31,7 @@ int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDETL 0x005b6800 */
+/* ADDRESS: GOLDDE 0x005c8bc0 */
 int d2_ShowMedicusDialog(unsigned char* e)
 {
 	int money;

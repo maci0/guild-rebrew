@@ -7,6 +7,7 @@ int atoi(const char* s);
 
 /* ADDRESS: GOLDDETL 0x00442f40 */
 /* ADDRESS: GOLD 0x0044e920 */
+/* ADDRESS: GOLDDE 0x0044e910 */
 void d3_ParseMatColorKeying(int unused, char* ctx)
 {
 	char v;

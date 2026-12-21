@@ -22,6 +22,7 @@ void io_FormatTextBuffer(void*, int, ...);
 int d2_OpenTargetPicker(Query*, char*, int, void*);
 
 /* ADDRESS: GOLDDETL 0x005b8920 */
+/* ADDRESS: GOLDDE 0x005cacd0 */
 int gm_HandleBecircen(char* e, char* o)
 {
 	int r;

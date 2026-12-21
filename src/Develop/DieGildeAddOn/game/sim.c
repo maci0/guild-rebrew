@@ -127,6 +127,7 @@ typedef struct {
 /* SIZE 0x28 */
 
 /* ADDRESS: GOLDDETL 0x004eaa00 */
+/* ADDRESS: GOLDDE 0x004fc820 */
 float gm_GetEntityHealth(ENTITY_HEALTH_OBJ* p)
 {
 	float x;
@@ -164,6 +165,7 @@ typedef struct {
 /* SIZE 0x24 */
 
 /* ADDRESS: GOLDDETL 0x004eaa70 */
+/* ADDRESS: GOLDDE 0x004fc890 */
 float gm_GetEntityMaxHealth(ENTITY_HEALTH_VIEW* bar)
 {
 	float v;
@@ -183,6 +185,7 @@ float gm_GetEntityMaxHealth(ENTITY_HEALTH_VIEW* bar)
 
 /* ADDRESS: GOLDTL 0x004ff040 */
 /* ADDRESS: GOLDDETL 0x004eaac0 */
+/* ADDRESS: GOLDDE 0x004fc8e0 */
 float gm_GetEntityHealthRatio(char* ent)
 {
 	ENTITY_HEALTH_VIEW* bar = (ENTITY_HEALTH_VIEW*) ent;
@@ -362,6 +365,7 @@ done2:
 /* ADDRESS: GOLDTL 0x004ffd90 */
 /* ADDRESS: GOLD 0x004fd5c0 */
 /* ADDRESS: GOLDDETL 0x004eb7a0 */
+/* ADDRESS: GOLDDE 0x004fd5c0 */
 unsigned short sim_FindAndMatchParents(unsigned int param)
 {
 	int weights[6];
@@ -471,6 +475,7 @@ int sim_IsUnderage(int slot)
 /* ADDRESS: GOLD 0x004fd7e0 */
 /* ADDRESS: GOLDTL 0x004fffb0 */
 /* ADDRESS: GOLDDETL 0x004eb9c0 */
+/* ADDRESS: GOLDDE 0x004fd7e0 */
 int gm_CheckEntityAgeLimit(int index)
 {
 	unsigned short w;
@@ -572,6 +577,7 @@ char* gm_FindAvailableResidence(int unused, int nearEntity)
 
 /* ADDRESS: GOLDDETL 0x004ebbf0 */
 /* ADDRESS: SERVERDE 0x10013e80 */
+/* ADDRESS: GOLDDE 0x004fda10 */
 void sim_PriorityUpdate(char* ctx, char* entity)
 {
 	unsigned short tmp[4];
@@ -642,6 +648,7 @@ found:
 /* ADDRESS: GOLDTL 0x00500240 */
 /* ADDRESS: GOLD 0x004fda70 */
 /* ADDRESS: GOLDDETL 0x004ebc50 */
+/* ADDRESS: GOLDDE 0x004fda70 */
 Obj* gm_FindAndReserveEntity(char* who, int kind, int group)
 {
 	int slot_index;
@@ -696,6 +703,7 @@ found:
 
 /* ADDRESS: GOLDDETL 0x004ebdf0 */
 /* ADDRESS: SERVERDE 0x10013ee0 */
+/* ADDRESS: GOLDDE 0x004fdc10 */
 unsigned short* sim_StartEntityQueryByType(unsigned char* entity)
 {
 	unsigned short* result = 0;
@@ -780,6 +788,7 @@ char* sim_NextServiceBuilding(char* entity, int* id, int* sub)
 /* ADDRESS: GOLDTL 0x00500480 */
 /* ADDRESS: GOLD 0x004fdcb0 */
 /* ADDRESS: GOLDDETL 0x004ebe90 */
+/* ADDRESS: GOLDDE 0x004fdcb0 */
 char* gm_FindFallbackPublicBuilding(char* entity, int* id, int* sub)
 {
 	char* found_ent;
@@ -1067,6 +1076,7 @@ void sim_LoadBmpShape(char* path)
 /* ADDRESS: GOLDTL 0x00500900 */
 /* ADDRESS: GOLD 0x004fde90 */
 /* ADDRESS: GOLDDETL 0x004ec070 */
+/* ADDRESS: GOLDDE 0x004fde90 */
 void init_LoadCharacterNames(void)
 {
 	char path[260];
@@ -1113,6 +1123,7 @@ void gm_FreeHeadIconTable(void)
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x004fdfb0 */
+/* ADDRESS: GOLDDE 0x004fdfb0 */
 void gm_FreeHeadIconTable(void)
 {
 	int h;
@@ -1273,6 +1284,7 @@ void sim_AdvanceGameClock(SIM_CLOCK* clock, int hours_to_add, int minutes_to_add
 /* ADDRESS: GOLD 0x004fe140 */
 /* ADDRESS: GOLDTL 0x00500bb0 */
 /* ADDRESS: GOLDDETL 0x004ec320 */
+/* ADDRESS: GOLDDE 0x004fe140 */
 void gm_AddTime(Time* clock, int hours_to_add, int minutes_to_add, int seconds_to_add)
 {
 	unsigned short* hour_field = &clock->hour;
@@ -1307,6 +1319,7 @@ void gm_AddTime(Time* clock, int hours_to_add, int minutes_to_add, int seconds_t
 /* ADDRESS: GOLD 0x004fe1e0 */
 /* ADDRESS: GOLDDETL 0x004ec3c0 */
 /* ADDRESS: SERVERDE 0x100140c0 */
+/* ADDRESS: GOLDDE 0x004fe1e0 */
 void sim_SetSyncParams(int target, unsigned char type_id, unsigned int field_6, unsigned int field_10)
 {
 	*(unsigned int*) (target + 10) = field_10 & 0xff;
@@ -1318,6 +1331,7 @@ void sim_SetSyncParams(int target, unsigned char type_id, unsigned int field_6, 
 /* ADDRESS: GOLDTL 0x00500cb0 */
 /* ADDRESS: GOLD 0x004fe210 */
 /* ADDRESS: GOLDDETL 0x004ec3f0 */
+/* ADDRESS: GOLDDE 0x004fe210 */
 int gm_CompareGameTime(Time* first_time, Time* second_time)
 {
 	int first_seconds;
@@ -1340,6 +1354,7 @@ int gm_CompareGameTime(Time* first_time, Time* second_time)
 /* ADDRESS: GOLDTL 0x00500d20 */
 /* ADDRESS: GOLD 0x004fe280 */
 /* ADDRESS: GOLDDETL 0x004ec460 */
+/* ADDRESS: GOLDDE 0x004fe280 */
 int gm_GetElapsedMinutes(Time* start, Time* end)
 {
 	return ((end->day - start->day) * 24 - start->hour + end->hour) * 60 - start->min + end->min;

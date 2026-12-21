@@ -52,6 +52,7 @@ typedef struct PathGrid {
 
 /* ADDRESS: GOLDTL 0x00421ba0 */
 /* ADDRESS: GOLDDETL 0x0041ea70 */
+/* ADDRESS: GOLDDE 0x00425780 */
 unsigned short ExpandPathNode(PathGrid* grid, unsigned short node)
 {
 	PathNode* p;

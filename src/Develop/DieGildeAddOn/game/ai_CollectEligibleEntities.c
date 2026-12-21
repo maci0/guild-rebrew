@@ -16,6 +16,7 @@ float gm_CalcEntityFavor(unsigned int, unsigned int, unsigned int);
 
 /* ADDRESS: GOLDTL 0x004a5c40 */
 /* ADDRESS: GOLDDETL 0x00494640 */
+/* ADDRESS: GOLDDE 0x004a61d0 */
 unsigned int ai_CollectEligibleEntities(
 	unsigned short* source,
 	unsigned int count,

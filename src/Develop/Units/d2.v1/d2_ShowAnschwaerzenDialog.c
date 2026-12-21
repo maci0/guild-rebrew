@@ -36,6 +36,7 @@ void cm_SendCopyEntityData(char* msg);
 void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDETL 0x005a2ed0 */
+/* ADDRESS: GOLDDE 0x005b5010 */
 void d2_ShowAnschwaerzenDialog(int selected_obj)
 {
 	int cancel_btn;

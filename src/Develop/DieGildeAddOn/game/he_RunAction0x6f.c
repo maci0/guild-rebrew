@@ -16,6 +16,7 @@ void he_RegisterApEvent(int, char*, int, int);
 /* ADDRESS: GOLD 0x0054eae0 */
 /* ADDRESS: GOLDTL 0x00556b40 */
 /* ADDRESS: GOLDDETL 0x0053cef0 */
+/* ADDRESS: GOLDDE 0x0054e890 */
 void he_RunAction0x6f(char* e)
 {
 	char buf[0x200];

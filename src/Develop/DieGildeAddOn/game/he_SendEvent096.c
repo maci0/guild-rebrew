@@ -38,6 +38,7 @@ unsigned short gm_RandomMod(int);
 void cm_SendCopyEntityData(Msg*);
 
 /* ADDRESS: GOLDDETL 0x0056b420 */
+/* ADDRESS: GOLDDE 0x0057cde0 */
 int he_SendEvent096(char* e, int* list, int idx)
 {
 	int x;

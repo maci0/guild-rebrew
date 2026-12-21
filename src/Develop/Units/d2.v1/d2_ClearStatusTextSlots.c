@@ -18,6 +18,7 @@ typedef D3_OBJECT_VIEW_TL STATUS_TEXT_VIEW;
 
 /* ADDRESS: GOLDTL 0x005338a0 */
 /* ADDRESS: GOLDDETL 0x0051c190 */
+/* ADDRESS: GOLDDE 0x0052e190 */
 void d2_ClearStatusTextSlots(void)
 {
 	int a;

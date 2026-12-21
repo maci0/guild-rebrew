@@ -11,6 +11,7 @@ int gm_eval_SlotVoll(char*, int, int);
 /* ADDRESS: GOLDTL 0x004c6f70 */
 /* ADDRESS: GOLD 0x004c63e0 */
 /* ADDRESS: GOLDDETL 0x004b4760 */
+/* ADDRESS: GOLDDE 0x004c63e0 */
 int cm_ChkClientSellObjekt(CM_SELL_OBJEKT_CMD* request)
 {
 	int owner_slot;

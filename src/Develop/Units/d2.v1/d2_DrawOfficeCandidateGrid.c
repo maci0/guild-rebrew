@@ -13,6 +13,7 @@ int gm_MatchesTargetFilter(unsigned short, unsigned short, unsigned char*, int);
 
 /* ADDRESS: GOLDTL 0x005c9f10 */
 /* ADDRESS: GOLDDETL 0x005ab9a0 */
+/* ADDRESS: GOLDDE 0x005bdb60 */
 int d2_DrawOfficeCandidateGrid(
 	int unused_window_id,
 	int layout_mode,

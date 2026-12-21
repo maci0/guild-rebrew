@@ -33,6 +33,7 @@ int vfs_fwrite(void*, int, int, int);
 
 /* ADDRESS: GOLDDETL 0x004e0aa0 */
 /* ADDRESS: GOLD 0x004f28d0 */
+/* ADDRESS: GOLDDE 0x004f28d0 */
 int ls_SaveCrimeRecords(int fp)
 {
 	int n1;

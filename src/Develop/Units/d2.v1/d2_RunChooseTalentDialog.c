@@ -30,6 +30,7 @@ void d2_FreeWindowSlot(int index);
 #define TALENT_CONTROL_STATE(id) (*(int*) ((char*) d2_Controls + (id) * sizeof(D2_CONTROL_GOLD) + 0x50))
 #define TALENT_WINDOW_WIDTH (*(short*) (d2_CurrentWindow + 8))
 /* ADDRESS: GOLD 0x00534680 */
+/* ADDRESS: GOLDDE 0x00534610 */
 int d2_RunChooseTalentDialog(void)
 {
 	int v_len;

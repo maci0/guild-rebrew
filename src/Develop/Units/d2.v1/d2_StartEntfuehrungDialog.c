@@ -30,6 +30,7 @@ void d2_ShowModalMessageBox(int, int);
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
 /* ADDRESS: GOLDDETL 0x00593360 */
+/* ADDRESS: GOLDDE 0x005a53e0 */
 void d2_StartEntfuehrungDialog(char* building)
 {
 	Req req;

@@ -37,6 +37,7 @@ unsigned short gm_RandomMod(int);
 /* ADDRESS: GOLD 0x004adff0 */
 /* ADDRESS: GOLDTL 0x004ae130 */
 /* ADDRESS: GOLDDETL 0x0049c450 */
+/* ADDRESS: GOLDDE 0x004adff0 */
 int gm_IsSlotActivePerson(unsigned short slot)
 {
 	int o;
@@ -52,6 +53,7 @@ int gm_IsSlotActivePerson(unsigned short slot)
 /* ADDRESS: GOLD 0x004ae080 */
 /* ADDRESS: GOLDTL 0x004ae1c0 */
 /* ADDRESS: GOLDDETL 0x0049c4e0 */
+/* ADDRESS: GOLDDE 0x004ae080 */
 int gm_IsSlotNpcPerson(int slot)
 {
 	unsigned char c;
@@ -75,6 +77,7 @@ int gm_IsSlotNpcPerson(int slot)
 /* ADDRESS: GOLD 0x004ae0d0 */
 /* ADDRESS: GOLDTL 0x004ae210 */
 /* ADDRESS: GOLDDETL 0x0049c530 */
+/* ADDRESS: GOLDDE 0x004ae0d0 */
 int gm_IsSlotPlayerPerson(int slot)
 {
 	unsigned char c;
@@ -95,6 +98,7 @@ int gm_IsSlotPlayerPerson(int slot)
 
 #pragma optimize("y", off)
 /* ADDRESS: GOLDDETL 0x0049c5c0 */
+/* ADDRESS: GOLDDE 0x004ae160 */
 int hst_HandleBuergermeister(int mode, int* pairs, int idx, char* text, void* out)
 {
 	char buf[0x200];
@@ -172,6 +176,7 @@ int hst_HandleBuergermeister(int mode, int* pairs, int idx, char* text, void* ou
 
 #pragma optimize("y", off)
 /* ADDRESS: GOLDDETL 0x0049c6e0 */
+/* ADDRESS: GOLDDE 0x004ae280 */
 int hst_HandleBischof(int mode, int* pairs, int idx, char* text, void* out)
 {
 	char buf[0x200];
@@ -250,6 +255,7 @@ int hst_HandleBischof(int mode, int* pairs, int idx, char* text, void* out)
 
 #pragma optimize("y", off)
 /* ADDRESS: GOLDDETL 0x0049c800 */
+/* ADDRESS: GOLDDE 0x004ae3a0 */
 int hst_HandleRndGildenmeister(int mode, int* pairs, int idx, char* text, void* out)
 {
 	char buf[0x200];
@@ -380,6 +386,7 @@ send:
 
 #pragma optimize("y", off)
 /* ADDRESS: GOLDDETL 0x0049ca60 */
+/* ADDRESS: GOLDDE 0x004ae600 */
 int hst_HandleRndAmtstraegerin(int mode, int* pairs, int idx, char* text, void* out)
 {
 	char buf[0x200];
@@ -525,6 +532,7 @@ send:
 
 #pragma optimize("y", off)
 /* ADDRESS: GOLDDETL 0x0049cd60 */
+/* ADDRESS: GOLDDE 0x004ae900 */
 int hst_HandleRndAmtstraeger(int mode, int* pairs, int idx, char* text, void* out)
 {
 	char buf[0x200];
@@ -670,6 +678,7 @@ send:
 
 #pragma optimize("y", off)
 /* ADDRESS: GOLDDETL 0x0049d060 */
+/* ADDRESS: GOLDDE 0x004aec00 */
 int hst_HandleRndAmtsperson(int mode, int* pairs, int idx, char* text, void* out)
 {
 	char buf[0x200];
@@ -819,6 +828,7 @@ send:
  * docs/msvc6-c-shapes.md. */
 #pragma optimize("y", off)
 /* ADDRESS: GOLDDETL 0x0049d610 */
+/* ADDRESS: GOLDDE 0x004af1b0 */
 int hst_HandleGeld(int mode, int pairs, int idx, char* text, int out)
 {
 	char buf[0x200];
@@ -895,6 +905,7 @@ int hst_HandleGeld(int mode, int pairs, int idx, char* text, int out)
 
 #pragma optimize("y", off)
 /* ADDRESS: GOLDDETL 0x0049d850 */
+/* ADDRESS: GOLDDE 0x004af3f0 */
 int hst_HandleRndKirchenberuf(int mode, int* pairs, int idx, char* text, void* out)
 {
 	char buf[0x200];
@@ -1034,6 +1045,7 @@ send:
 
 #pragma optimize("y", off)
 /* ADDRESS: GOLDDETL 0x0049e090 */
+/* ADDRESS: GOLDDE 0x004afc30 */
 int hst_HandleRndSpieler(int mode, int* pairs, int idx, char* text, void* out)
 {
 	char buf[0x200];
@@ -1170,6 +1182,7 @@ void cm_EnqueueStagedPacket(Msg*);
  * call; declared from another file the object is 16 bytes longer. */
 /* ADDRESS: GOLDTL 0x004b0780 */
 /* ADDRESS: GOLDDETL 0x0049eaa0 */
+/* ADDRESS: GOLDDE 0x004b0640 */
 int hst_HandleStrafeHinrichtung(int* pairs, int idx, char* text)
 {
 	int n;

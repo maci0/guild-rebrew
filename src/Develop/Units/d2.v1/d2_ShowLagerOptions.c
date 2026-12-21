@@ -94,6 +94,7 @@ extern int gm_GameTime;
 #endif
 /* ADDRESS: GOLDTL 0x005be140 */
 /* ADDRESS: GOLDDETL 0x005a05a0 */
+/* ADDRESS: GOLDDE 0x005b26b0 */
 void d2_ShowLagerOptions(unsigned char* buildingRecord, int ownerEntityId)
 {
 	unsigned int* prototype_or_next_word;

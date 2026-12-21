@@ -119,6 +119,7 @@ extern char str_MOUSE_CURSOR[];
 extern int d2_DirtyMinY;
 /* ADDRESS: GOLDTL 0x004700a0 */
 /* ADDRESS: GOLDDETL 0x004635e0 */
+/* ADDRESS: GOLDDE 0x00473c10 */
 int d2_Open(int windowHandle, int screenWidth, int screenHeight, char* projectName, char* resourceSubpath)
 {
 #if defined(REBREW_GOLD)

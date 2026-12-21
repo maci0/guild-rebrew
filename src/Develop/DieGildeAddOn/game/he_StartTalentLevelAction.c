@@ -13,6 +13,7 @@ typedef struct {
 int gm_RandomMod(int);
 
 /* ADDRESS: GOLDDETL 0x0053bdf0 */
+/* ADDRESS: GOLDDE 0x0054d790 */
 void he_StartTalentLevelAction(void* action)
 {
 	*(S14*) ((char*) action + 0x52) = *(S14*) ((char*) action + 0x44);

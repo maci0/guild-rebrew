@@ -204,6 +204,7 @@ typedef struct {
 } TRADE_PANEL_FRAME;
 
 /* ADDRESS: GOLD 0x005af320 */
+/* ADDRESS: GOLDDE 0x005af1d0 */
 int d2_RunTradeTransportPanel(int entity, int flags)
 {
 	TRADE_PANEL_FRAME f;

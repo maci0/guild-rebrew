@@ -92,6 +92,7 @@ void d2_RestoreHudAfterDialog(void);
 void d2_FreeWindowSlot(int index);
 void d3_EndCameraAndUiMode(void);
 /* ADDRESS: GOLD 0x00595ae0 */
+/* ADDRESS: GOLDDE 0x00595a00 */
 void d2_RunHandelSuchenDialog(int gebaeude, int a1)
 {
 	int i;

@@ -62,6 +62,7 @@ int gm_GetElapsedMinutes(void*, void*);
 #endif
 /* ADDRESS: GOLDTL 0x0050ee80 */
 /* ADDRESS: GOLDDETL 0x004f9bc0 */
+/* ADDRESS: GOLDDE 0x0050b9f0 */
 void d2_UpdateDependencyDiagram(unsigned char* a, OBJECT_INSTANCE* b)
 {
 	DEPENDENCY_DIAGRAM_NODE* p;

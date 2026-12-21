@@ -18,6 +18,7 @@ void he_PostEntityMessage(int, int, char*, int, int, int);
 /* ADDRESS: GOLD 0x004b84b0 */
 /* ADDRESS: GOLDTL 0x004b8860 */
 /* ADDRESS: GOLDDETL 0x004a6910 */
+/* ADDRESS: GOLDDE 0x004b84b0 */
 int gm_HandleMsg1eDamageWorker(int* request)
 {
 	char* ents[8];

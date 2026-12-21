@@ -40,6 +40,7 @@ char d3_UpdateObjectLighting(char*);
 #endif
 
 /* ADDRESS: GOLD 0x0059a3a0 */
+/* ADDRESS: GOLDDE 0x0059a2c0 */
 char* d3_SpawnCityMarkerObject(char* name)
 {
 	float pos[4];

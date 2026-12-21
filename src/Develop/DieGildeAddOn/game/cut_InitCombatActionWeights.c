@@ -6,6 +6,7 @@ extern int cut_CombatActionWeights[];
  * and clear the duplicate corners where the rows meet. */
 /* ADDRESS: GOLDTL 0x004d3800 */
 /* ADDRESS: GOLDDETL 0x004c0af0 */
+/* ADDRESS: GOLDDE 0x004d27a0 */
 void cut_InitCombatActionWeights(void)
 {
 	int i;

@@ -20,6 +20,7 @@ void d3_VisitSceneObjects(char* scene, int node, int flags, char (*callback)(int
 /* ADDRESS: GOLD 0x0040e4f0 */
 /* ADDRESS: GOLDTL 0x0040f400 */
 /* ADDRESS: GOLDDETL 0x0040e200 */
+/* ADDRESS: GOLDDE 0x0040e4f0 */
 int DetachAnimFromAll(char** args)
 {
 	struct query_40f400 q;

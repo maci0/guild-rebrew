@@ -12,6 +12,7 @@ void ReportClientMessage(const char* msg);
 int d2_CalcTextWidth(char* s, int font);
 void d2_ReorderControlInWindow(int slot, GuiWin* parent);
 
+/* ADDRESS: GOLDDE 0x00473980 */
 int d2_AppendWindowText(int x, int y, char* text, int win)
 {
 	GOLD_GUI_WINDOW* w;

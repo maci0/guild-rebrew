@@ -2,6 +2,7 @@ int gm_CalculateGebaeudeValue(int, int);
 
 /* ADDRESS: GOLDTL 0x004a48a0 */
 /* ADDRESS: GOLDDETL 0x004932a0 */
+/* ADDRESS: GOLDDE 0x004a4e30 */
 int gm_CalcBuildingRepairCost(int building, int kind)
 {
 	int n;

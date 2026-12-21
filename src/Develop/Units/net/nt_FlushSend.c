@@ -7,6 +7,7 @@ __declspec(dllimport) int __stdcall WSAGetLastError(void);
 #include "Develop/Units/net/net.h"
 
 /* ADDRESS: GOLDDETL 0x0041e160 */
+/* ADDRESS: GOLDDE 0x00424e70 */
 int nt_FlushSend(void)
 {
 	int bytes_sent;

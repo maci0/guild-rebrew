@@ -14,6 +14,7 @@ extern Slot_779d00 main_CameraBookmarks[];
 /* ADDRESS: GOLD 0x00589e00 */
 /* ADDRESS: GOLDTL 0x00592370 */
 /* ADDRESS: GOLDDETL 0x00578020 */
+/* ADDRESS: GOLDDE 0x00589b30 */
 int ls_LoadCameraBookmarks(void* saveStream)
 {
 	int slotCount;

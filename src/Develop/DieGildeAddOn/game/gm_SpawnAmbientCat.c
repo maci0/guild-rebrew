@@ -8,6 +8,7 @@ extern char str_katze_KATZE[];
 void ch_CreateAction(char*, int, int);
 
 /* ADDRESS: GOLDDETL 0x004aa130 */
+/* ADDRESS: GOLDDE 0x004bbcd0 */
 void gm_SpawnAmbientCat(AMBIENT_ANIMAL_SLOT* s)
 {
 	float v[4];

@@ -16,6 +16,7 @@ void d3_SetNodePosition(char* node, float* v);
 
 /* ADDRESS: GOLDTL 0x00431330 */
 /* ADDRESS: GOLDDETL 0x0042aa40 */
+/* ADDRESS: GOLDDE 0x00431750 */
 void d3_AccumulateAnimDelta(char* node, char* an, int t, int key, int flags)
 {
 	int cur;

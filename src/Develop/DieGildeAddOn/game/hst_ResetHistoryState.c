@@ -17,6 +17,7 @@ extern char str_historie_text_H_s[];
 int sprintf(char*, char*, ...);
 
 /* ADDRESS: GOLDDETL 0x004a02a0 */
+/* ADDRESS: GOLDDE 0x004b1e40 */
 void hst_ResetHistoryState(void)
 {
 	char buf[0x40];

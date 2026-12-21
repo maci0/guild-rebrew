@@ -27,6 +27,7 @@ int strcmp(const char* a, const char* b);
 char* strcpy(char* a, const char* b);
 
 /* Inferred name: blends bound object animation tracks into child poses. */
+/* ADDRESS: GOLDDE 0x00431ae0 */
 void d3_UpdateObjectTrackPose(int obj)
 {
 	PathRec rec[4];

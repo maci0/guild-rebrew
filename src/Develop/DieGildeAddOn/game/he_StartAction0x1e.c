@@ -21,6 +21,7 @@ void cm_RequestChangeBits(int, int, int, int, int);
 void he_FreeAction(char*);
 
 /* ADDRESS: GOLDDETL 0x00549d60 */
+/* ADDRESS: GOLDDE 0x0055b720 */
 void he_StartAction0x1e(char* e)
 {
 	BUILDING_RECORD* t;

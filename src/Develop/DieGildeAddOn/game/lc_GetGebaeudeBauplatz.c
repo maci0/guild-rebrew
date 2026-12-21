@@ -28,6 +28,7 @@ char d3_VisitSceneObjects(char* scene, char* node, unsigned int flags, char (*ca
 #define lc_SavedRender d3_CurrentContextIndex
 #endif
 /* ADDRESS: GOLDDETL 0x0057dda0 */
+/* ADDRESS: GOLDDE 0x0058fc40 */
 int lc_GetGebaeudeBauplatz(LC_GEBAEUDE_BAUPLATZ* out, unsigned char* obj)
 {
 	char buf[0x100];

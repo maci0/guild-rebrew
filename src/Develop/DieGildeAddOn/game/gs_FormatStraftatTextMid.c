@@ -16,6 +16,7 @@ ENTITY_SLOT* gm_LookupEntityRecordById(int);
 void io_FormatTextBuffer(void*, int, ...);
 
 /* ADDRESS: GOLDDETL 0x004e13a0 */
+/* ADDRESS: GOLDDE 0x004f31d0 */
 int gs_FormatStraftatTextMid(void* output, STRAFTAT_TEXT_REQ s, int b)
 {
 	unsigned short w;

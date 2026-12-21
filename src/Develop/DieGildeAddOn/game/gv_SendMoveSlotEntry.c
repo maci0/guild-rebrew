@@ -19,6 +19,7 @@ typedef struct {
 void cm_RequestMoveSlot(void*);
 
 /* ADDRESS: GOLDDETL 0x004df050 */
+/* ADDRESS: GOLDDE 0x004f0e80 */
 void gv_SendMoveSlotEntry(
 	int payer,
 	int dstWorktype,

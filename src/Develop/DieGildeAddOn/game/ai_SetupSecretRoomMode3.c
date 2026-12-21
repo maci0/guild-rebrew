@@ -16,6 +16,7 @@ int gm_SumQueryEntryValues(int a, unsigned char b);
 /* ADDRESS: GOLD 0x0048e9e0 */
 /* ADDRESS: GOLDTL 0x0048df90 */
 /* ADDRESS: GOLDDETL 0x0047ce60 */
+/* ADDRESS: GOLDDE 0x0048e9f0 */
 int ai_SetupSecretRoomMode3(Ent* e, char* firstOut, char* secondOut)
 {
 	int t;

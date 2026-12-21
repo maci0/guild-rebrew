@@ -21,6 +21,7 @@ int d2_ShowTxt(int x, int y, char* text, int window);
 void d2_AssignElementFont(int elem, int font);
 
 /* ADDRESS: GOLD 0x005bd210 */
+/* ADDRESS: GOLDDE 0x005bd0c0 */
 void d2_ShowCenteredTxt(int text, int x, int y, int w, int font)
 {
 	int r;
@@ -37,6 +38,7 @@ void d2_ShowCenteredTxt(int text, int x, int y, int w, int font)
 }
 
 /* ADDRESS: GOLD 0x005bd2e0 */
+/* ADDRESS: GOLDDE 0x005bd190 */
 void d2_ShowRightAlignedTxt(int text_address, int right_x, int y, int width, int font_id)
 {
 	int control_id;
@@ -48,6 +50,7 @@ void d2_ShowRightAlignedTxt(int text_address, int right_x, int y, int width, int
 }
 
 /* ADDRESS: GOLD 0x005bd340 */
+/* ADDRESS: GOLDDE 0x005bd1f0 */
 void d2_ShowTxtLeftAligned(int text_address, int left_x, int y, unsigned short width, int font_id)
 {
 	int control_id;

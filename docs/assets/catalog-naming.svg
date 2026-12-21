@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" xml:lang="en" width="715" height="828" viewBox="0 0 715 828" role="img" style="max-width:100%;height:auto" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="en" width="715" height="974" viewBox="0 0 715 974" role="img" style="max-width:100%;height:auto" aria-labelledby="title description">
 <title id="title">Function and data naming</title>
-<desc id="description">Europa1400Gold.exe · 3,873 / 4,456 C matches. Functions: 4,329 named, 127 generated, 0 unnamed. Europa1400Gold.exe · 3,873 / 4,456 C matches. Data: 2,671 named, 0 generated, 0 unnamed. Europa1400Gold_TL.exe · 4,799 / 5,167 C matches. Functions: 5,167 named, 0 generated, 0 unnamed. Europa1400Gold_TL.exe · 4,799 / 5,167 C matches. Data: 3,594 named, 0 generated, 0 unnamed. GildeGold_TL.exe · 4,125 / 4,687 C matches. Functions: 4,500 named, 187 generated, 0 unnamed. GildeGold_TL.exe · 4,125 / 4,687 C matches. Data: 3,252 named, 0 generated, 0 unnamed. server.dll · 251 / 251 C matches. Functions: 251 named, 0 generated, 0 unnamed. server.dll · 251 / 251 C matches. Data: 653 named, 0 generated, 0 unnamed. server_de.dll · 249 / 249 C matches. Functions: 249 named, 0 generated, 0 unnamed. server_de.dll · 249 / 249 C matches. Data: 812 named, 1 generated, 0 unnamed.</desc>
-<rect width="715" height="828" rx="2" fill="#f7f4ef"/>
+<desc id="description">Europa1400Gold.exe · 3,873 / 4,456 C matches. Functions: 4,329 named, 127 generated, 0 unnamed. Europa1400Gold.exe · 3,873 / 4,456 C matches. Data: 2,671 named, 0 generated, 0 unnamed. Europa1400Gold_TL.exe · 4,799 / 5,167 C matches. Functions: 5,167 named, 0 generated, 0 unnamed. Europa1400Gold_TL.exe · 4,799 / 5,167 C matches. Data: 3,594 named, 0 generated, 0 unnamed. GildeGold.exe · 3,865 / 4,466 C matches. Functions: 4,284 named, 182 generated, 0 unnamed. GildeGold.exe · 3,865 / 4,466 C matches. Data: 0 named, 0 generated, 0 unnamed. GildeGold_TL.exe · 4,125 / 4,687 C matches. Functions: 4,500 named, 187 generated, 0 unnamed. GildeGold_TL.exe · 4,125 / 4,687 C matches. Data: 3,252 named, 0 generated, 0 unnamed. server.dll · 251 / 251 C matches. Functions: 251 named, 0 generated, 0 unnamed. server.dll · 251 / 251 C matches. Data: 653 named, 0 generated, 0 unnamed. server_de.dll · 249 / 249 C matches. Functions: 249 named, 0 generated, 0 unnamed. server_de.dll · 249 / 249 C matches. Data: 812 named, 1 generated, 0 unnamed.</desc>
+<rect width="715" height="974" rx="2" fill="#f7f4ef"/>
 <g font-family="Arial, sans-serif">
 <text x="24" y="33" font-size="19" fill="#251814">Function and data naming</text>
 <text x="691" y="32" font-size="13" fill="#544940" text-anchor="end">2026-12-21</text>
@@ -39,48 +39,62 @@
 <rect x="40" y="332" width="635" height="10" fill="#efeae2"/>
 <rect x="40.00" y="332" width="635.00" height="10" fill="#0f7a42"/>
 <rect x="24" y="372" width="667" height="134" rx="2" fill="#fff" stroke="#6f6259"/>
-<text x="40" y="399" font-size="15" fill="#251814">GildeGold_TL.exe · 4,125 / 4,687 C matches</text>
+<text x="40" y="399" font-size="15" fill="#251814">GildeGold.exe · 3,865 / 4,466 C matches</text>
 <text x="40" y="421" font-size="14" fill="#544940" text-anchor="start">Functions</text>
-<text x="363" y="421" font-size="15" fill="#0f7a42" text-anchor="end">4,500</text>
-<text x="522" y="421" font-size="15" fill="#a67600" text-anchor="end">187</text>
+<text x="363" y="421" font-size="15" fill="#0f7a42" text-anchor="end">4,284</text>
+<text x="522" y="421" font-size="15" fill="#a67600" text-anchor="end">182</text>
 <text x="675" y="421" font-size="15" fill="#445b99" text-anchor="end">0</text>
 <rect x="40" y="430" width="635" height="10" fill="#efeae2"/>
-<rect x="40.00" y="430" width="609.67" height="10" fill="#0f7a42"/>
-<rect x="649.67" y="430" width="25.33" height="10" fill="#a67600"/>
+<rect x="40.00" y="430" width="609.12" height="10" fill="#0f7a42"/>
+<rect x="649.12" y="430" width="25.88" height="10" fill="#a67600"/>
 <text x="40" y="469" font-size="14" fill="#544940" text-anchor="start">Data</text>
-<text x="363" y="469" font-size="15" fill="#0f7a42" text-anchor="end">3,252</text>
+<text x="363" y="469" font-size="15" fill="#0f7a42" text-anchor="end">0</text>
 <text x="522" y="469" font-size="15" fill="#a67600" text-anchor="end">0</text>
 <text x="675" y="469" font-size="15" fill="#445b99" text-anchor="end">0</text>
 <rect x="40" y="478" width="635" height="10" fill="#efeae2"/>
-<rect x="40.00" y="478" width="635.00" height="10" fill="#0f7a42"/>
 <rect x="24" y="518" width="667" height="134" rx="2" fill="#fff" stroke="#6f6259"/>
-<text x="40" y="545" font-size="15" fill="#251814">server.dll · 251 / 251 C matches</text>
+<text x="40" y="545" font-size="15" fill="#251814">GildeGold_TL.exe · 4,125 / 4,687 C matches</text>
 <text x="40" y="567" font-size="14" fill="#544940" text-anchor="start">Functions</text>
-<text x="363" y="567" font-size="15" fill="#0f7a42" text-anchor="end">251</text>
-<text x="522" y="567" font-size="15" fill="#a67600" text-anchor="end">0</text>
+<text x="363" y="567" font-size="15" fill="#0f7a42" text-anchor="end">4,500</text>
+<text x="522" y="567" font-size="15" fill="#a67600" text-anchor="end">187</text>
 <text x="675" y="567" font-size="15" fill="#445b99" text-anchor="end">0</text>
 <rect x="40" y="576" width="635" height="10" fill="#efeae2"/>
-<rect x="40.00" y="576" width="635.00" height="10" fill="#0f7a42"/>
+<rect x="40.00" y="576" width="609.67" height="10" fill="#0f7a42"/>
+<rect x="649.67" y="576" width="25.33" height="10" fill="#a67600"/>
 <text x="40" y="615" font-size="14" fill="#544940" text-anchor="start">Data</text>
-<text x="363" y="615" font-size="15" fill="#0f7a42" text-anchor="end">653</text>
+<text x="363" y="615" font-size="15" fill="#0f7a42" text-anchor="end">3,252</text>
 <text x="522" y="615" font-size="15" fill="#a67600" text-anchor="end">0</text>
 <text x="675" y="615" font-size="15" fill="#445b99" text-anchor="end">0</text>
 <rect x="40" y="624" width="635" height="10" fill="#efeae2"/>
 <rect x="40.00" y="624" width="635.00" height="10" fill="#0f7a42"/>
 <rect x="24" y="664" width="667" height="134" rx="2" fill="#fff" stroke="#6f6259"/>
-<text x="40" y="691" font-size="15" fill="#251814">server_de.dll · 249 / 249 C matches</text>
+<text x="40" y="691" font-size="15" fill="#251814">server.dll · 251 / 251 C matches</text>
 <text x="40" y="713" font-size="14" fill="#544940" text-anchor="start">Functions</text>
-<text x="363" y="713" font-size="15" fill="#0f7a42" text-anchor="end">249</text>
+<text x="363" y="713" font-size="15" fill="#0f7a42" text-anchor="end">251</text>
 <text x="522" y="713" font-size="15" fill="#a67600" text-anchor="end">0</text>
 <text x="675" y="713" font-size="15" fill="#445b99" text-anchor="end">0</text>
 <rect x="40" y="722" width="635" height="10" fill="#efeae2"/>
 <rect x="40.00" y="722" width="635.00" height="10" fill="#0f7a42"/>
 <text x="40" y="761" font-size="14" fill="#544940" text-anchor="start">Data</text>
-<text x="363" y="761" font-size="15" fill="#0f7a42" text-anchor="end">812</text>
-<text x="522" y="761" font-size="15" fill="#a67600" text-anchor="end">1</text>
+<text x="363" y="761" font-size="15" fill="#0f7a42" text-anchor="end">653</text>
+<text x="522" y="761" font-size="15" fill="#a67600" text-anchor="end">0</text>
 <text x="675" y="761" font-size="15" fill="#445b99" text-anchor="end">0</text>
 <rect x="40" y="770" width="635" height="10" fill="#efeae2"/>
-<rect x="40.00" y="770" width="634.22" height="10" fill="#0f7a42"/>
-<rect x="674.22" y="770" width="0.78" height="10" fill="#a67600"/>
+<rect x="40.00" y="770" width="635.00" height="10" fill="#0f7a42"/>
+<rect x="24" y="810" width="667" height="134" rx="2" fill="#fff" stroke="#6f6259"/>
+<text x="40" y="837" font-size="15" fill="#251814">server_de.dll · 249 / 249 C matches</text>
+<text x="40" y="859" font-size="14" fill="#544940" text-anchor="start">Functions</text>
+<text x="363" y="859" font-size="15" fill="#0f7a42" text-anchor="end">249</text>
+<text x="522" y="859" font-size="15" fill="#a67600" text-anchor="end">0</text>
+<text x="675" y="859" font-size="15" fill="#445b99" text-anchor="end">0</text>
+<rect x="40" y="868" width="635" height="10" fill="#efeae2"/>
+<rect x="40.00" y="868" width="635.00" height="10" fill="#0f7a42"/>
+<text x="40" y="907" font-size="14" fill="#544940" text-anchor="start">Data</text>
+<text x="363" y="907" font-size="15" fill="#0f7a42" text-anchor="end">812</text>
+<text x="522" y="907" font-size="15" fill="#a67600" text-anchor="end">1</text>
+<text x="675" y="907" font-size="15" fill="#445b99" text-anchor="end">0</text>
+<rect x="40" y="916" width="635" height="10" fill="#efeae2"/>
+<rect x="40.00" y="916" width="634.22" height="10" fill="#0f7a42"/>
+<rect x="674.22" y="916" width="0.78" height="10" fill="#a67600"/>
 </g>
 </svg>

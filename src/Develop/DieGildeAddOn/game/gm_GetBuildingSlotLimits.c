@@ -7,6 +7,7 @@ typedef struct {
 } gm_GetBuildingSlotLimits_E;
 
 /* ADDRESS: GOLDDETL 0x004e6a60 */
+/* ADDRESS: GOLDDE 0x004f8890 */
 int gm_GetBuildingSlotLimits(int idx, int* out)
 {
 	gm_GetBuildingSlotLimits_E* t;

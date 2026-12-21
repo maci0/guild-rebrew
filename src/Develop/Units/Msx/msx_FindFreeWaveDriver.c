@@ -3,6 +3,7 @@
 /* ADDRESS: GOLDDETL 0x004254b0 */
 /* ADDRESS: GOLD 0x0042c1c0 */
 /* ADDRESS: GOLDTL 0x0042b100 */
+/* ADDRESS: GOLDDE 0x0042c1c0 */
 int msx_FindFreeWaveDriver(void)
 {
 	int i;

@@ -9,6 +9,7 @@ extern char d3_TerrainSurfaceNames[15][9];
 /* GOLD twin of GOLDTL d3sm_GetCellMaterial: the name strings sit at img + 0x1a64
  * instead of 0x7e24. */
 
+/* ADDRESS: GOLDDE 0x0045db40 */
 int d3_GetTerrainSurfaceType(int x, int y, int* img)
 {
 	int off;
@@ -37,6 +38,7 @@ int d3_GetTerrainSurfaceType(int x, int y, int* img)
 	return d3_TerrainLayerSurfaceTypes[((unsigned char*) img[5])[off]];
 }
 
+/* ADDRESS: GOLDDE 0x0045dc00 */
 void d3_ResampleTerrainSupermap(unsigned int* srcMap, int* dstMap)
 {
 	unsigned int dstW, srcW, scale, half, blocks, x, y, k;
@@ -149,6 +151,7 @@ void d3_ResampleTerrainSupermap(unsigned int* srcMap, int* dstMap)
 	}
 }
 
+/* ADDRESS: GOLDDE 0x0045e180 */
 char d3_ExpandObjectBounds(void* obj, float* bounds)
 {
 	int* mesh;
@@ -172,6 +175,7 @@ char d3_ExpandObjectBounds(void* obj, float* bounds)
 
 void d3_CalculateTriangleNormal(void*, void*, void*, float*);
 
+/* ADDRESS: GOLDDE 0x0045e210 */
 char d3_ProjectObjectToSupermap(void* obj, void* smap)
 {
 	unsigned char _mk_38 = 0x10;

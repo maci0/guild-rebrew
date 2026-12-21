@@ -7,6 +7,7 @@
 /* clang-format on */
 
 /* ADDRESS: GOLDDETL 0x004fbd10 */
+/* ADDRESS: GOLDDE 0x0050dba0 */
 int init_GetGebaeudeSceneName(int idx, char* out)
 {
 	unsigned char* t;

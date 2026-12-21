@@ -1,9 +1,9 @@
 #include "Develop/DieGildeAddOn/game/alchemy_player_prototype.h"
-
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern ALCHEMY_PLAYER_PROTOTYPE* ahm_PlayerPrototypes;
 
 /* ADDRESS: GOLDDETL 0x004d8e30 */
+/* ADDRESS: GOLDDE 0x004eac60 */
 void ahm_DealPlayerPrototypes(void)
 {
 	int i;

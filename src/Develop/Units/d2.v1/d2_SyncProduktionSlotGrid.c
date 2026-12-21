@@ -38,6 +38,7 @@ extern SyncLane g_778d4c[4];
 extern SyncSlot d2_StockUiSlots[16];
 
 /* ADDRESS: GOLD 0x0058ef10 */
+/* ADDRESS: GOLDDE 0x0058ee30 */
 int d2_SyncProduktionSlotGrid(int market_context, char* storage_panel)
 {
 	unsigned int next_slot_fill_level;

@@ -10,6 +10,7 @@ extern void gm_GenerateShuffledIndices(int a, void* p);
 /* ADDRESS: GOLD 0x00551f50 */
 /* ADDRESS: GOLDTL 0x0055a040 */
 /* ADDRESS: GOLDDETL 0x00540380 */
+/* ADDRESS: GOLDDE 0x00551d00 */
 void he_InitOfficeAudit(char* action)
 {
 	int* p;

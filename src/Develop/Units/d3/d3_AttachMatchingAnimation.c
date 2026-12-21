@@ -7,6 +7,7 @@
 /* ADDRESS: GOLD 0x0040e2b0 */
 /* ADDRESS: GOLDTL 0x0040f1c0 */
 /* ADDRESS: GOLDDETL 0x0040dfc0 */
+/* ADDRESS: GOLDDE 0x0040e2b0 */
 char d3_AttachMatchingAnimation(char* scene_object, char* motion_record)
 {
 	D3_ANIMATION_OPTIONS options;

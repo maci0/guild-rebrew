@@ -6,6 +6,7 @@ extern unsigned int gm_EntityCandidateCount;
 
 /* ADDRESS: GOLDTL 0x004a34d0 */
 /* ADDRESS: GOLDDETL 0x00491f00 */
+/* ADDRESS: GOLDDE 0x004a3a90 */
 ENTITY_CANDIDATE* gm_StepEntityCandidateRing(void)
 {
 	unsigned int n;

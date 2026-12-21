@@ -40,6 +40,7 @@ int gm_CalcEntityInventoryStats(char* e, Stats* s);
 /* ADDRESS: GOLD 0x486180 */
 /* ADDRESS: GOLDDETL 0x00474600 */
 /* ADDRESS: GOLD 0x00486180 */
+/* ADDRESS: GOLDDE 0x00486190 */
 void ai_CollectGoodsResources(ENTITY_SLOT* a, char* b)
 {
 	int i;

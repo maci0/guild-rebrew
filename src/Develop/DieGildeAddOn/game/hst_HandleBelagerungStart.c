@@ -10,6 +10,7 @@ extern pos14_7f4c00 gm_GameTime;
 void cm_SendCopyEntityData(void*);
 
 /* ADDRESS: GOLDDETL 0x0049e2e0 */
+/* ADDRESS: GOLDDE 0x004afe80 */
 int hst_HandleBelagerungStart(void)
 {
 	char m[0xf8];

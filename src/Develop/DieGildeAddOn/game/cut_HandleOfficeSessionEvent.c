@@ -15,6 +15,7 @@ int ai_SelectOfficeCandidate(char officeKey, unsigned short* referenceId, int* c
 /* ADDRESS: GOLDTL 0x004dc6e0 */
 /* ADDRESS: GOLD 0x004dae90 */
 /* ADDRESS: GOLDDETL 0x004c91b0 */
+/* ADDRESS: GOLDDE 0x004dae90 */
 void cut_HandleOfficeSessionEvent(char* obj, int* request)
 {
 	char* entity;

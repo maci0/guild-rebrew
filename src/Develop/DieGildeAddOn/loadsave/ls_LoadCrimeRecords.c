@@ -39,6 +39,7 @@ extern Pair_99f800 cm_CrimeEvidenceLinks[0x800];
 /* ADDRESS: GOLD 0x004f2b30 */
 /* ADDRESS: GOLDTL 0x004f4c40 */
 /* ADDRESS: GOLDDETL 0x004e0d00 */
+/* ADDRESS: GOLDDE 0x004f2b30 */
 int ls_LoadCrimeRecords(void* stream)
 {
 	int saveFormatVersion;

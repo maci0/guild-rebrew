@@ -29,6 +29,7 @@ void d2_ShowSchneidereiPlauschDialog(void);
  * prelude; recorded C memset probes did not emit it (archived docs/codegen-walls.md
  * section 6b). */
 /* ADDRESS: GOLDDETL 0x005c63f0 */
+/* ADDRESS: GOLDDE 0x005d8360 */
 void d2_SelectPlauschTarget(void)
 {
 	Req req;

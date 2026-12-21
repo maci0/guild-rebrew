@@ -30,6 +30,7 @@ void cm_StepCommandQueue(void);
 int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 
 /* ADDRESS: GOLDDETL 0x004fc240 */
+/* ADDRESS: GOLDDE 0x0050e0d0 */
 void gm_InitCityOfficialsAndCitizens(void)
 {
 	int flag;

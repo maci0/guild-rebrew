@@ -26,6 +26,7 @@ void cm_RequestCopyEntityData(int, int, int, int);
 void he_PostEntityMessage(int, int, char*, int, int, int);
 
 /* ADDRESS: GOLDDETL 0x005bf2a0 */
+/* ADDRESS: GOLDDE 0x005d1680 */
 int gm_ObjCreateMutualRivalry(char* e, char* request)
 {
 	Req req;

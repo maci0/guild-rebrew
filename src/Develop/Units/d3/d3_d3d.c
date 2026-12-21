@@ -22,6 +22,7 @@ extern int g_14661a4;
 
 /* Inferred name: native Direct3D pixel-format enumeration callback (RET 8). */
 /* ADDRESS: GOLD 0x004359f0 */
+/* ADDRESS: GOLDDE 0x004359f0 */
 int __stdcall d3d_SelectTexturePixelFormat(unsigned int* format, unsigned int* selection)
 {
 	unsigned int bits;
@@ -100,6 +101,7 @@ int __stdcall d3d_SelectTexturePixelFormat(unsigned int* format, unsigned int* s
 
 /* Inferred name: enumerates and publishes the selected texture pixel formats. */
 /* ADDRESS: GOLD 0x00435c50 */
+/* ADDRESS: GOLDDE 0x00435c50 */
 void d3d_ChooseTextureFormats(unsigned int bits, unsigned int fourCC, unsigned int secondaryBits)
 {
 	unsigned int* selection;
@@ -117,7 +119,11 @@ void d3d_ChooseTextureFormats(unsigned int bits, unsigned int fourCC, unsigned i
 		*(void***) device
 	)[8])(device, (void*) d3d_SelectTexturePixelFormat, selection);
 	if (d3d_LastResult != 0) {
-		d3d_LogResultError("D:\\develop\\Units\\d3\\d3_d3d.c", 0xc3, "d3d_Device->lpVtbl->EnumTextureFormats(d3d_Device, d3d_EnumTextureFormatsCallback, &d3d_UsedTexFormat)");
+		d3d_LogResultError(
+			"D:\\develop\\Units\\d3\\d3_d3d.c",
+			0xc3,
+			"d3d_Device->lpVtbl->EnumTextureFormats(d3d_Device, d3d_EnumTextureFormatsCallback, &d3d_UsedTexFormat)"
+		);
 	}
 	if (selection[1] != 0 && *(unsigned char*) 0xfe7a0e == 0) {
 		selection[1] = 0;
@@ -149,6 +155,7 @@ char d3_ParseGuid(const char*, Guid*);
 
 /* Inferred name: selects an enumerated Direct3D device and publishes its caps. */
 /* ADDRESS: GOLD 0x00435d70 */
+/* ADDRESS: GOLDDE 0x00435d70 */
 char d3d_SelectRenderDevice(int bits, HWND owner, int dialogOption)
 {
 	void* object;
@@ -168,7 +175,11 @@ char d3d_SelectRenderDevice(int bits, HWND owner, int dialogOption)
 		*(void***) object
 	)[0])(object, (void*) 0x5eeec0, (void**) 0x633414);
 	if (d3d_LastResult != 0) {
-		d3d_LogResultError("D:\\develop\\Units\\d3\\d3_d3d.c", 0xe4, "dd_DD->lpVtbl->QueryInterface(dd_DD, &IID_IDirect3D3, &d3d_D3D)");
+		d3d_LogResultError(
+			"D:\\develop\\Units\\d3\\d3_d3d.c",
+			0xe4,
+			"dd_DD->lpVtbl->QueryInterface(dd_DD, &IID_IDirect3D3, &d3d_D3D)"
+		);
 	}
 	if (d3d_LastResult != 0) {
 		return 0;
@@ -178,7 +189,11 @@ char d3d_SelectRenderDevice(int bits, HWND owner, int dialogOption)
 	d3d_LastResult =
 		((int(__stdcall*)(void*, void*, void*))(*(void***) object)[3])(object, (void*) 0x41c460, (void*) bits);
 	if (d3d_LastResult != 0) {
-		d3d_LogResultError("D:\\develop\\Units\\d3\\d3_d3d.c", 0xe9, "d3d_D3D->lpVtbl->EnumDevices(d3d_D3D, d3d_EnumDeviceCallback, (void *)bitplanes)");
+		d3d_LogResultError(
+			"D:\\develop\\Units\\d3\\d3_d3d.c",
+			0xe9,
+			"d3d_D3D->lpVtbl->EnumDevices(d3d_D3D, d3d_EnumDeviceCallback, (void *)bitplanes)"
+		);
 	}
 	if (d3d_LastResult != 0 || *(int*) 0x1464fa8 == 0) {
 		return 0;
@@ -232,6 +247,7 @@ typedef struct Vec4Words {
 typedef int(__stdcall* ObjFn)(void*, int, Vec4Words*, int, int, float, int);
 
 /* ADDRESS: GOLD 0x00435fb0 */
+/* ADDRESS: GOLDDE 0x00435fb0 */
 void d3_ClearViewport(void)
 {
 	int mr[4];
@@ -276,6 +292,7 @@ void d3_ClearViewport(void)
 
 /* Inferred name: native depth-format enumeration callback, RET 8. */
 /* ADDRESS: GOLD 0x00436070 */
+/* ADDRESS: GOLDDE 0x00436070 */
 int __stdcall d3d_SelectDepthPixelFormat(unsigned int* format, unsigned int* selection)
 {
 	unsigned int type;
@@ -345,24 +362,35 @@ void d3d_PrecacheTexture(void* t)
 }
 
 /* ADDRESS: GOLD 0x004360e0 */
+/* ADDRESS: GOLDDE 0x004360e0 */
 void d3_PrecacheTexture(void* texture)
 {
 	if (texture != 0) {
 		d3d_LastResult = ((int(__stdcall*)(void*, int, void*))(*(int**) d3d_Device)[0x98 / 4])(d3d_Device, 0, texture);
 		if (d3d_LastResult != 0) {
-			d3d_LogResultError(str_D_develop_Units_d3_d3_d3d_c, 0x167, "d3d_Device->lpVtbl->SetTexture(d3d_Device, 0, t)");
+			d3d_LogResultError(
+				str_D_develop_Units_d3_d3_d3d_c,
+				0x167,
+				"d3d_Device->lpVtbl->SetTexture(d3d_Device, 0, t)"
+			);
 		}
 		d3d_LastResult = ((int(__stdcall*)(void*, int, int, void*, int, int))(
 			*(int**) d3d_Device
 		)[0x70 / 4])(d3d_Device, 4, 0x1c4, d3d_PrecacheBuffer, 3, 0);
 		if (d3d_LastResult != 0) {
-			d3d_LogResultError(str_D_develop_Units_d3_d3_d3d_c, 0x168, "d3d_Device->lpVtbl->DrawPrimitive(d3d_Device, D3DPT_TRIANGLELIST, D3D_VERTEX_STRUCT, (void*)d3d_PrecacheBuffer, 3, 0)");
+			d3d_LogResultError(
+				str_D_develop_Units_d3_d3_d3d_c,
+				0x168,
+				"d3d_Device->lpVtbl->DrawPrimitive(d3d_Device, D3DPT_TRIANGLELIST, D3D_VERTEX_STRUCT, "
+				"(void*)d3d_PrecacheBuffer, 3, 0)"
+			);
 		}
 	}
 }
 
 /* Inferred name: creates Gold's depth surface, device and current viewport. */
 /* ADDRESS: GOLD 0x00436160 */
+/* ADDRESS: GOLDDE 0x00436160 */
 char d3d_CreateRenderDevice(unsigned int bits, unsigned int fourCC, unsigned int secondaryBits, int depthBits)
 {
 	unsigned int desc[31];
@@ -394,7 +422,12 @@ char d3d_CreateRenderDevice(unsigned int bits, unsigned int fourCC, unsigned int
 			*(void***) object
 		)[10])(object, (void*) 0xfe7680, (void*) d3d_SelectDepthPixelFormat, (void*) 0xfe7620);
 		if (d3d_LastResult != 0) {
-			d3d_LogResultError(str_D_develop_Units_d3_d3_d3d_c, 0x18d, "d3d_D3D->lpVtbl->EnumZBufferFormats(d3d_D3D, &d3d_UsedCard.Guid, d3d_EnumZBufferFormatsCallback, (void *) &d3d_UsedZBufferFormat)");
+			d3d_LogResultError(
+				str_D_develop_Units_d3_d3_d3d_c,
+				0x18d,
+				"d3d_D3D->lpVtbl->EnumZBufferFormats(d3d_D3D, &d3d_UsedCard.Guid, d3d_EnumZBufferFormatsCallback, "
+				"(void *) &d3d_UsedZBufferFormat)"
+			);
 		}
 		ptr = desc;
 		depthBits = 124;
@@ -411,7 +444,11 @@ char d3d_CreateRenderDevice(unsigned int bits, unsigned int fourCC, unsigned int
 		d3d_LastResult =
 			((int(__stdcall*)(void*, void*, void**, void*))(*(void***) object)[6])(object, desc, (void**) 0x633420, 0);
 		if (d3d_LastResult != 0) {
-			d3d_LogResultError(str_D_develop_Units_d3_d3_d3d_c, 0x195, "dd_DD->lpVtbl->CreateSurface(dd_DD, &ddsd, &d3d_ZBuffer, NULL)");
+			d3d_LogResultError(
+				str_D_develop_Units_d3_d3_d3d_c,
+				0x195,
+				"dd_DD->lpVtbl->CreateSurface(dd_DD, &ddsd, &d3d_ZBuffer, NULL)"
+			);
 			if (d3d_LastResult != 0) {
 				return 0;
 			}
@@ -420,7 +457,11 @@ char d3d_CreateRenderDevice(unsigned int bits, unsigned int fourCC, unsigned int
 		object = *(void**) 0x631208;
 		d3d_LastResult = ((int(__stdcall*)(void*, void*))(*(void***) object)[3])(object, *(void**) 0x633420);
 		if (d3d_LastResult != 0) {
-			d3d_LogResultError(str_D_develop_Units_d3_d3_d3d_c, 0x199, "dd_BackBuffer->lpVtbl->AddAttachedSurface(dd_BackBuffer, d3d_ZBuffer)");
+			d3d_LogResultError(
+				str_D_develop_Units_d3_d3_d3d_c,
+				0x199,
+				"dd_BackBuffer->lpVtbl->AddAttachedSurface(dd_BackBuffer, d3d_ZBuffer)"
+			);
 			if (d3d_LastResult != 0) {
 				return 0;
 			}
@@ -431,7 +472,11 @@ char d3d_CreateRenderDevice(unsigned int bits, unsigned int fourCC, unsigned int
 		*(void***) object
 	)[8])(object, (void*) 0xfe7680, *(void**) 0x631208, &d3d_Device, 0);
 	if (d3d_LastResult != 0) {
-		d3d_LogResultError(str_D_develop_Units_d3_d3_d3d_c, 0x19d, "d3d_D3D->lpVtbl->CreateDevice(d3d_D3D, &d3d_UsedCard.Guid, dd_BackBuffer, &d3d_Device, NULL)");
+		d3d_LogResultError(
+			str_D_develop_Units_d3_d3_d3d_c,
+			0x19d,
+			"d3d_D3D->lpVtbl->CreateDevice(d3d_D3D, &d3d_UsedCard.Guid, dd_BackBuffer, &d3d_Device, NULL)"
+		);
 		if (d3d_LastResult != 0) {
 			return 0;
 		}
@@ -439,7 +484,11 @@ char d3d_CreateRenderDevice(unsigned int bits, unsigned int fourCC, unsigned int
 	object = *(void**) 0x633414;
 	d3d_LastResult = ((int(__stdcall*)(void*, void**, void*))(*(void***) object)[6])(object, (void**) 0x63341c, 0);
 	if (d3d_LastResult != 0) {
-		d3d_LogResultError(str_D_develop_Units_d3_d3_d3d_c, 0x1a1, "d3d_D3D->lpVtbl->CreateViewport(d3d_D3D, &d3d_Viewport, NULL)");
+		d3d_LogResultError(
+			str_D_develop_Units_d3_d3_d3d_c,
+			0x1a1,
+			"d3d_D3D->lpVtbl->CreateViewport(d3d_D3D, &d3d_Viewport, NULL)"
+		);
 		if (d3d_LastResult != 0) {
 			return 0;
 		}
@@ -447,7 +496,11 @@ char d3d_CreateRenderDevice(unsigned int bits, unsigned int fourCC, unsigned int
 	object = d3d_Device;
 	d3d_LastResult = ((int(__stdcall*)(void*, void*))(*(void***) object)[5])(object, *(void**) 0x63341c);
 	if (d3d_LastResult != 0) {
-		d3d_LogResultError(str_D_develop_Units_d3_d3_d3d_c, 0x1a4, "d3d_Device->lpVtbl->AddViewport(d3d_Device, d3d_Viewport)");
+		d3d_LogResultError(
+			str_D_develop_Units_d3_d3_d3d_c,
+			0x1a4,
+			"d3d_Device->lpVtbl->AddViewport(d3d_Device, d3d_Viewport)"
+		);
 		if (d3d_LastResult != 0) {
 			return 0;
 		}
@@ -455,7 +508,11 @@ char d3d_CreateRenderDevice(unsigned int bits, unsigned int fourCC, unsigned int
 	object = d3d_Device;
 	d3d_LastResult = ((int(__stdcall*)(void*, void*))(*(void***) object)[12])(object, *(void**) 0x63341c);
 	if (d3d_LastResult != 0) {
-		d3d_LogResultError(str_D_develop_Units_d3_d3_d3d_c, 0x1a7, "d3d_Device->lpVtbl->SetCurrentViewport(d3d_Device, d3d_Viewport)");
+		d3d_LogResultError(
+			str_D_develop_Units_d3_d3_d3d_c,
+			0x1a7,
+			"d3d_Device->lpVtbl->SetCurrentViewport(d3d_Device, d3d_Viewport)"
+		);
 		if (d3d_LastResult != 0) {
 			return 0;
 		}
@@ -478,6 +535,7 @@ char d3d_CreateRenderDevice(unsigned int bits, unsigned int fourCC, unsigned int
 }
 
 /* ADDRESS: GOLD 0x004364f0 */
+/* ADDRESS: GOLDDE 0x004364f0 */
 int d3d_GetVertexBufferStorage(void** out_ptr, int* out_count)
 {
 	*out_ptr = d3d_VertexBuffer;
@@ -486,6 +544,7 @@ int d3d_GetVertexBufferStorage(void** out_ptr, int* out_count)
 }
 
 /* ADDRESS: GOLD 0x00436510 */
+/* ADDRESS: GOLDDE 0x00436510 */
 void d3d_DrawTriangleList(int a, int b, unsigned int c)
 {
 	void* obj;
@@ -499,7 +558,12 @@ void d3d_DrawTriangleList(int a, int b, unsigned int c)
 		)[0x70 / 4])(obj, 4, 0x1c4, b, c, 0x1c);
 		d3d_LastResult = result;
 		if (result) {
-			d3d_LogResultError(str_D_develop_Units_d3_d3_d3d_c, 0x1f0, "d3d_Device->lpVtbl->DrawPrimitive(d3d_Device, D3DPT_TRIANGLELIST, D3D_VERTEX_STRUCT, buf, num, D3DDP_DONOTUPDATEEXTENTS | D3DDP_DONOTCLIP | D3DDP_DONOTLIGHT)");
+			d3d_LogResultError(
+				str_D_develop_Units_d3_d3_d3d_c,
+				0x1f0,
+				"d3d_Device->lpVtbl->DrawPrimitive(d3d_Device, D3DPT_TRIANGLELIST, D3D_VERTEX_STRUCT, buf, num, "
+				"D3DDP_DONOTUPDATEEXTENTS | D3DDP_DONOTCLIP | D3DDP_DONOTLIGHT)"
+			);
 		}
 	}
 }
@@ -512,17 +576,18 @@ typedef int(__stdcall* D3D_OPTION_STAGE)(void*, unsigned int, unsigned int, unsi
 	do {                                                                                                               \
 		d3d_LastResult = ((D3D_OPTION_STATE) (*(void***) d3d_Device)[22])(d3d_Device, (state), (value));               \
 		if (d3d_LastResult != 0)                                                                                       \
-			d3d_LogResultError("D:\\develop\\Units\\d3\\d3_d3d.c", (line), (char*) (expression));                                        \
+			d3d_LogResultError("D:\\develop\\Units\\d3\\d3_d3d.c", (line), (char*) (expression));                      \
 	} while (0)
 #define OPTION_STAGE(state, value, line, expression)                                                                   \
 	do {                                                                                                               \
 		d3d_LastResult = ((D3D_OPTION_STAGE) (*(void***) d3d_Device)[40])(d3d_Device, 0, (state), (value));            \
 		if (d3d_LastResult != 0)                                                                                       \
-			d3d_LogResultError("D:\\develop\\Units\\d3\\d3_d3d.c", (line), (char*) (expression));                                        \
+			d3d_LogResultError("D:\\develop\\Units\\d3\\d3_d3d.c", (line), (char*) (expression));                      \
 	} while (0)
 
 /* Inferred name: initializes or updates the native 12-byte render-option cache. */
 /* ADDRESS: GOLD 0x00436560 */
+/* ADDRESS: GOLDDE 0x00436560 */
 void d3d_ApplyRenderOptions(unsigned char* options)
 {
 	int level;
@@ -621,7 +686,11 @@ void d3d_ApplyRenderOptions(unsigned char* options)
 		}
 		d3d_LastResult = ((D3D_OPTION_STATE) (*(void***) d3d_Device)[24])(d3d_Device, 4, 0);
 		if (d3d_LastResult != 0) {
-			d3d_LogResultError(str_D_develop_Units_d3_d3_d3d_c, 0x25d, "d3d_Device->lpVtbl->SetLightState(d3d_Device, D3DLIGHTSTATE_FOGMODE, D3DFOG_NONE)");
+			d3d_LogResultError(
+				str_D_develop_Units_d3_d3_d3d_c,
+				0x25d,
+				"d3d_Device->lpVtbl->SetLightState(d3d_Device, D3DLIGHTSTATE_FOGMODE, D3DFOG_NONE)"
+			);
 		}
 		OPTION_STATE(0x23, 0, 0x25e, 0x5f99c0);
 		if ((*opt8 & one) && (*(unsigned char*) 0xfe798c & 0x40)) {
@@ -647,6 +716,7 @@ void d3d_ApplyRenderOptions(unsigned char* options)
 
 /* Inferred name: updates the native viewport and cached projection transforms. */
 /* ADDRESS: GOLD 0x00436de0 */
+/* ADDRESS: GOLDDE 0x00436de0 */
 void d3d_SetViewportProjection(float width, float height, float x, float y, float nearClip, float farClip)
 {
 	__try {
@@ -678,7 +748,11 @@ void d3d_SetViewportProjection(float width, float height, float x, float y, floa
 			((float*) viewport)[10] = 1.0f;
 			d3d_LastResult = ((int(__stdcall*)(void*, void*))(*(void***) object)[17])(object, viewport);
 			if (d3d_LastResult != 0) {
-				d3d_LogResultError(str_D_develop_Units_d3_d3_d3d_c, 0x294, "d3d_Viewport->lpVtbl->SetViewport2(d3d_Viewport, &viewData)");
+				d3d_LogResultError(
+					str_D_develop_Units_d3_d3_d3d_c,
+					0x294,
+					"d3d_Viewport->lpVtbl->SetViewport2(d3d_Viewport, &viewData)"
+				);
 			}
 			*(float*) 0x5f9430 = width;
 			*(float*) 0x5f9434 = height;
@@ -698,18 +772,30 @@ void d3d_SetViewportProjection(float width, float height, float x, float y, floa
 			matrix[0] = 1.0f;
 			d3d_LastResult = ((int(__stdcall*)(void*, int, void*))(*(void***) d3d_Device)[25])(d3d_Device, 1, matrix);
 			if (d3d_LastResult != 0) {
-				d3d_LogResultError(str_D_develop_Units_d3_d3_d3d_c, 0x2a1, "d3d_Device->lpVtbl->SetTransform(d3d_Device, D3DTRANSFORMSTATE_WORLD, &mat)");
+				d3d_LogResultError(
+					str_D_develop_Units_d3_d3_d3d_c,
+					0x2a1,
+					"d3d_Device->lpVtbl->SetTransform(d3d_Device, D3DTRANSFORMSTATE_WORLD, &mat)"
+				);
 			}
 			d3d_LastResult = ((int(__stdcall*)(void*, int, void*))(*(void***) d3d_Device)[25])(d3d_Device, 2, matrix);
 			if (d3d_LastResult != 0) {
-				d3d_LogResultError(str_D_develop_Units_d3_d3_d3d_c, 0x2a2, "d3d_Device->lpVtbl->SetTransform(d3d_Device, D3DTRANSFORMSTATE_VIEW, &mat)");
+				d3d_LogResultError(
+					str_D_develop_Units_d3_d3_d3d_c,
+					0x2a2,
+					"d3d_Device->lpVtbl->SetTransform(d3d_Device, D3DTRANSFORMSTATE_VIEW, &mat)"
+				);
 			}
 			matrix[15] = nearClip;
 			matrix[11] = 1.0f;
 			matrix[10] = nearClip / (farClip - nearClip) + 1.0f;
 			d3d_LastResult = ((int(__stdcall*)(void*, int, void*))(*(void***) d3d_Device)[25])(d3d_Device, 3, matrix);
 			if (d3d_LastResult != 0) {
-				d3d_LogResultError(str_D_develop_Units_d3_d3_d3d_c, 0x2a6, "d3d_Device->lpVtbl->SetTransform(d3d_Device, D3DTRANSFORMSTATE_PROJECTION, &mat)");
+				d3d_LogResultError(
+					str_D_develop_Units_d3_d3_d3d_c,
+					0x2a6,
+					"d3d_Device->lpVtbl->SetTransform(d3d_Device, D3DTRANSFORMSTATE_PROJECTION, &mat)"
+				);
 			}
 			*(float*) 0x5f9440 = nearClip;
 			*(float*) 0x5f9444 = farClip;
@@ -720,6 +806,7 @@ void d3d_SetViewportProjection(float width, float height, float x, float y, floa
 }
 
 /* ADDRESS: GOLD 0x00437060 */
+/* ADDRESS: GOLDDE 0x00437060 */
 void d3_SetZEnable(unsigned char mode)
 {
 	if (d3d_Device != 0 && *(int*) 0x633420 != 0 && (*(unsigned char*) 0xfe798d & 0x10) != 0 &&
@@ -729,13 +816,18 @@ void d3_SetZEnable(unsigned char mode)
 		*(int*) 0xfe79a0 = value;
 		d3d_LastResult = ((int(__stdcall*)(void*, int, int))(*(int**) obj)[0x58 / 4])(obj, 7, value);
 		if (d3d_LastResult != 0) {
-			d3d_LogResultError(str_D_develop_Units_d3_d3_d3d_c, 0x2bb, "d3d_Device->lpVtbl->SetRenderState(d3d_Device, D3DRENDERSTATE_ZENABLE, d3d_UsedCard.info.zmode)");
+			d3d_LogResultError(
+				str_D_develop_Units_d3_d3_d3d_c,
+				0x2bb,
+				"d3d_Device->lpVtbl->SetRenderState(d3d_Device, D3DRENDERSTATE_ZENABLE, d3d_UsedCard.info.zmode)"
+			);
 		}
 		*(unsigned char*) 0x63342d = mode;
 	}
 }
 
 /* ADDRESS: GOLD 0x004370d0 */
+/* ADDRESS: GOLDDE 0x004370d0 */
 unsigned char main_ReturnTrue8000(void)
 {
 	return 1;
@@ -743,6 +835,7 @@ unsigned char main_ReturnTrue8000(void)
 
 /* Inferred name: releases Gold's depth surface, viewport and rendering device. */
 /* ADDRESS: GOLD 0x004370e0 */
+/* ADDRESS: GOLDDE 0x004370e0 */
 void d3d_ReleaseRenderDevice(void)
 {
 	void* object;
@@ -755,7 +848,11 @@ void d3d_ReleaseRenderDevice(void)
 			void* surf = *(void**) 0x631208;
 			d3d_LastResult = ((int(__stdcall*)(void*, int, void*))(*(void***) surf)[8])(surf, 0, object);
 			if (d3d_LastResult != 0) {
-				d3d_LogResultError(str_D_develop_Units_d3_d3_d3d_c, 0x2e1, "dd_BackBuffer->lpVtbl->DeleteAttachedSurface(dd_BackBuffer, 0, d3d_ZBuffer)");
+				d3d_LogResultError(
+					str_D_develop_Units_d3_d3_d3d_c,
+					0x2e1,
+					"dd_BackBuffer->lpVtbl->DeleteAttachedSurface(dd_BackBuffer, 0, d3d_ZBuffer)"
+				);
 			}
 			object = *(void**) 0x633420;
 		}
@@ -766,7 +863,11 @@ void d3d_ReleaseRenderDevice(void)
 		object = d3d_Device;
 		d3d_LastResult = ((int(__stdcall*)(void*, void*))(*(void***) object)[6])(object, *(void**) 0x63341c);
 		if (d3d_LastResult != 0) {
-			d3d_LogResultError(str_D_develop_Units_d3_d3_d3d_c, 0x2e6, "d3d_Device->lpVtbl->DeleteViewport(d3d_Device, d3d_Viewport)");
+			d3d_LogResultError(
+				str_D_develop_Units_d3_d3_d3d_c,
+				0x2e6,
+				"d3d_Device->lpVtbl->DeleteViewport(d3d_Device, d3d_Viewport)"
+			);
 		}
 		object = *(void**) 0x63341c;
 		dd_ComResult = ((int(__stdcall*)(void*))(*(void***) object)[2])(object);
@@ -792,6 +893,7 @@ void d3_ScaleSurface(unsigned int*, unsigned int*);
 #define TEX_VTBL(t) (*(int**) (t))
 
 /* ADDRESS: GOLD 0x004371d0 */
+/* ADDRESS: GOLDDE 0x004371d0 */
 void d3_BuildTextureMipMaps(void* tex, unsigned int* back)
 {
 	unsigned int ddsd_back[31];
@@ -854,7 +956,11 @@ void d3_BuildTextureMipMaps(void* tex, unsigned int* back)
 		ddsd_back[0] = 0x7c;
 		d3d_LastResult = ((int(__stdcall*)(void*, int, void*, int, int)) TEX_VTBL(surf)[25])(surf, 0, ddsd_back, 1, 0);
 		if (d3d_LastResult != 0) {
-			d3d_LogResultError(str_D_develop_Units_d3_d3_d3d_c, 0x30e, "tex->lpVtbl->Lock(tex, 0, &ddsd_back, DDLOCK_WAIT, NULL)");
+			d3d_LogResultError(
+				str_D_develop_Units_d3_d3_d3d_c,
+				0x30e,
+				"tex->lpVtbl->Lock(tex, 0, &ddsd_back, DDLOCK_WAIT, NULL)"
+			);
 		}
 		back = ddsd_back;
 		locked = 1;
@@ -900,7 +1006,11 @@ void d3_BuildTextureMipMaps(void* tex, unsigned int* back)
 	ddsd2[0] = 0x7c;
 	d3d_LastResult = ((int(__stdcall*)(void*, int, void*, int, int)) TEX_VTBL(tex)[25])(tex, 0, ddsd2, 1, 0);
 	if (d3d_LastResult != 0) {
-		d3d_LogResultError(str_D_develop_Units_d3_d3_d3d_c, 0x316, "tex2->lpVtbl->Lock(tex2, 0, &ddsd2, DDLOCK_WAIT, NULL)");
+		d3d_LogResultError(
+			str_D_develop_Units_d3_d3_d3d_c,
+			0x316,
+			"tex2->lpVtbl->Lock(tex2, 0, &ddsd2, DDLOCK_WAIT, NULL)"
+		);
 	}
 	d3_ScaleSurface(ddsd2, back);
 	d3_BuildTextureMipMaps(tex, ddsd2);
@@ -918,6 +1028,7 @@ void d3_BuildTextureMipMaps(void* tex, unsigned int* back)
 
 /* Inferred name; uploads BMP pixels and attached mip levels to DirectDraw textures. */
 /* ADDRESS: GOLD 0x00437390 */
+/* ADDRESS: GOLDDE 0x00437390 */
 void d3d_LoadTextureResources(
 	char* bitmap_path,
 	int* pixel_format_or_resize_desc,
@@ -1024,7 +1135,11 @@ void d3d_LoadTextureResources(
 			0
 		);
 		if (d3d_LastResult) {
-			d3d_LogResultError((str_D_develop_Units_d3_d3_d3d_c), 0x368, ("dd_DD->lpVtbl->CreateSurface(dd_DD, &loadddsd, &loadt, NULL)"));
+			d3d_LogResultError(
+				(str_D_develop_Units_d3_d3_d3d_c),
+				0x368,
+				("dd_DD->lpVtbl->CreateSurface(dd_DD, &loadddsd, &loadt, NULL)")
+			);
 		}
 		dd_SetSurfaceStringTag(source_surface, ("loadt8"), 0);
 		d3d_LastResult =
@@ -1036,7 +1151,11 @@ void d3d_LoadTextureResources(
 				0
 			);
 		if (d3d_LastResult) {
-			d3d_LogResultError((str_D_develop_Units_d3_d3_d3d_c), 0x36a, ("loadt->lpVtbl->Lock(loadt, 0, &loadddsd, DDLOCK_WAIT | DDLOCK_NOSYSLOCK, NULL)"));
+			d3d_LogResultError(
+				(str_D_develop_Units_d3_d3_d3d_c),
+				0x36a,
+				("loadt->lpVtbl->Lock(loadt, 0, &loadddsd, DDLOCK_WAIT | DDLOCK_NOSYSLOCK, NULL)")
+			);
 		}
 		bitmap_mode_or_error_line = 7;
 	}
@@ -1061,7 +1180,11 @@ void d3d_LoadTextureResources(
 			0
 		);
 		if (d3d_LastResult) {
-			d3d_LogResultError((str_D_develop_Units_d3_d3_d3d_c), 0x37c, ("dd_DD->lpVtbl->CreateSurface(dd_DD, &loadddsd, &loadt, NULL)"));
+			d3d_LogResultError(
+				(str_D_develop_Units_d3_d3_d3d_c),
+				0x37c,
+				("dd_DD->lpVtbl->CreateSurface(dd_DD, &loadddsd, &loadt, NULL)")
+			);
 		}
 		dd_SetSurfaceStringTag(source_surface, ("loadt24"), 0);
 		d3d_LastResult =
@@ -1073,7 +1196,11 @@ void d3d_LoadTextureResources(
 				0
 			);
 		if (d3d_LastResult) {
-			d3d_LogResultError((str_D_develop_Units_d3_d3_d3d_c), 0x37e, ("loadt->lpVtbl->Lock(loadt, 0, &loadddsd, DDLOCK_WAIT | DDLOCK_NOSYSLOCK, NULL)"));
+			d3d_LogResultError(
+				(str_D_develop_Units_d3_d3_d3d_c),
+				0x37e,
+				("loadt->lpVtbl->Lock(loadt, 0, &loadddsd, DDLOCK_WAIT | DDLOCK_NOSYSLOCK, NULL)")
+			);
 		}
 		bitmap_mode_or_error_line = 9;
 	}
@@ -1089,7 +1216,11 @@ void d3d_LoadTextureResources(
 			0
 		);
 		if (d3d_LastResult) {
-			d3d_LogResultError((str_D_develop_Units_d3_d3_d3d_c), 0x388, ("dd_DD->lpVtbl->CreateSurface(dd_DD, &dest, &stretcht, NULL)"));
+			d3d_LogResultError(
+				(str_D_develop_Units_d3_d3_d3d_c),
+				0x388,
+				("dd_DD->lpVtbl->CreateSurface(dd_DD, &dest, &stretcht, NULL)")
+			);
 		}
 		dd_SetSurfaceStringTag(source_height_or_temporary_surface, ("stretcht"), 0);
 		d3d_LastResult =
@@ -1101,7 +1232,11 @@ void d3d_LoadTextureResources(
 				0
 			);
 		if (d3d_LastResult) {
-			d3d_LogResultError((str_D_develop_Units_d3_d3_d3d_c), 0x38a, ("stretcht->lpVtbl->Lock(stretcht, 0, &dest, DDLOCK_WAIT | DDLOCK_NOSYSLOCK | DDLOCK_WRITEONLY, NULL)"));
+			d3d_LogResultError(
+				(str_D_develop_Units_d3_d3_d3d_c),
+				0x38a,
+				("stretcht->lpVtbl->Lock(stretcht, 0, &dest, DDLOCK_WAIT | DDLOCK_NOSYSLOCK | DDLOCK_WRITEONLY, NULL)")
+			);
 		}
 		d3_ScaleSurface(resizeDesc, sourceDesc);
 		d3d_LastResult = (**(int(__stdcall**)(int*, unsigned int))(*source_surface + 0x80))(source_surface, 0);
@@ -1158,7 +1293,11 @@ void d3d_LoadTextureResources(
 		0
 	);
 	if (d3d_LastResult) {
-		d3d_LogResultError((str_D_develop_Units_d3_d3_d3d_c), 0x3a3, ("dd_DD->lpVtbl->CreateSurface(dd_DD, &ddsd, surf, NULL)"));
+		d3d_LogResultError(
+			(str_D_develop_Units_d3_d3_d3d_c),
+			0x3a3,
+			("dd_DD->lpVtbl->CreateSurface(dd_DD, &ddsd, surf, NULL)")
+		);
 	}
 	destination_mip_surface = (int*) *surface_format_or_extent;
 	if (!destination_mip_surface) {
@@ -1171,7 +1310,11 @@ void d3d_LoadTextureResources(
 		(**(int(__stdcall**)(int*, unsigned int, int*)) *
 		 destination_mip_surface)(destination_mip_surface, 0x5eeeb0, texture_output_or_desc_size);
 	if (d3d_LastResult) {
-		d3d_LogResultError((str_D_develop_Units_d3_d3_d3d_c), 0x3b0, ("texture->lpVtbl->QueryInterface(texture, &IID_IDirect3DTexture2, (LPVOID *)surftext)"));
+		d3d_LogResultError(
+			(str_D_develop_Units_d3_d3_d3d_c),
+			0x3b0,
+			("texture->lpVtbl->QueryInterface(texture, &IID_IDirect3DTexture2, (LPVOID *)surftext)")
+		);
 	}
 	surface_format_or_extent = pixel_format_or_resize_desc;
 	palette_index = 0;
@@ -1203,12 +1346,21 @@ void d3d_LoadTextureResources(
 				0
 			);
 		if (d3d_LastResult) {
-			d3d_LogResultError((str_D_develop_Units_d3_d3_d3d_c), 0x3bd, ("dd_DD->lpVtbl->CreatePalette(dd_DD, DDPCAPS_8BIT | DDPCAPS_ALLOW256 | DDPCAPS_ALPHA, adw, &Palette, NULL)"));
+			d3d_LogResultError(
+				(str_D_develop_Units_d3_d3_d3d_c),
+				0x3bd,
+				("dd_DD->lpVtbl->CreatePalette(dd_DD, DDPCAPS_8BIT | DDPCAPS_ALLOW256 | DDPCAPS_ALPHA, adw, &Palette, "
+				 "NULL)")
+			);
 		}
 		d3d_LastResult =
 			(**(int(__stdcall**)(int*, int*))(*destination_mip_surface + 0x7c))(destination_mip_surface, palette);
 		if (d3d_LastResult) {
-			d3d_LogResultError((str_D_develop_Units_d3_d3_d3d_c), 0x3be, ("texture->lpVtbl->SetPalette(texture, Palette)"));
+			d3d_LogResultError(
+				(str_D_develop_Units_d3_d3_d3d_c),
+				0x3be,
+				("texture->lpVtbl->SetPalette(texture, Palette)")
+			);
 		}
 		release_interface = *(unsigned int(__stdcall**)(int*))(*palette + 8);
 		dd_ComResult = (*release_interface)(palette);
@@ -1217,7 +1369,11 @@ void d3d_LoadTextureResources(
 	d3d_LastResult =
 		(**(int(__stdcall**)(int*, unsigned int, void*))(*source_surface + 0x74))(source_surface, 8, &key[0]);
 	if (d3d_LastResult) {
-		d3d_LogResultError((str_D_develop_Units_d3_d3_d3d_c), 0x3c7, ("loadt->lpVtbl->SetColorKey(loadt, DDCKEY_SRCBLT, &ddk)"));
+		d3d_LogResultError(
+			(str_D_develop_Units_d3_d3_d3d_c),
+			0x3c7,
+			("loadt->lpVtbl->SetColorKey(loadt, DDCKEY_SRCBLT, &ddk)")
+		);
 	}
 	if (*(unsigned char*) &surface_format_or_extent[1] & 4) {
 		d3d_LastResult =
@@ -1242,7 +1398,11 @@ void d3d_LoadTextureResources(
 			&key[0]
 		);
 		if (d3d_LastResult) {
-			d3d_LogResultError((str_D_develop_Units_d3_d3_d3d_c), 0x3cd, ("texture->lpVtbl->SetColorKey(texture, DDCKEY_SRCBLT, &ddk)"));
+			d3d_LogResultError(
+				(str_D_develop_Units_d3_d3_d3d_c),
+				0x3cd,
+				("texture->lpVtbl->SetColorKey(texture, DDCKEY_SRCBLT, &ddk)")
+			);
 		}
 		d3d_LastResult =
 			(**(int(__stdcall**)(int*, unsigned int, void*, unsigned int, unsigned int))(*source_surface + 100))(
@@ -1253,7 +1413,12 @@ void d3d_LoadTextureResources(
 				0
 			);
 		if ((d3d_LastResult) &&
-			(d3d_LogResultError((str_D_develop_Units_d3_d3_d3d_c), 0x3ce, ("loadt->lpVtbl->Lock(loadt, NULL, &loadddsd, DDLOCK_WAIT | DDLOCK_NOSYSLOCK | DDLOCK_READONLY, NULL)")), d3d_LastResult)) {
+			(d3d_LogResultError(
+				 (str_D_develop_Units_d3_d3_d3d_c),
+				 0x3ce,
+				 ("loadt->lpVtbl->Lock(loadt, NULL, &loadddsd, DDLOCK_WAIT | DDLOCK_NOSYSLOCK | DDLOCK_READONLY, NULL)")
+			 ),
+			 d3d_LastResult)) {
 			goto build_attached_mipmaps;
 		}
 		d3d_LastResult =
@@ -1264,13 +1429,22 @@ void d3d_LoadTextureResources(
 				0x821,
 				0
 			);
-		if ((!d3d_LastResult) ||
-			(d3d_LogResultError((str_D_develop_Units_d3_d3_d3d_c), 0x3d1, ("texture->lpVtbl->Lock(texture, NULL, &ddsd, DDLOCK_WAIT | DDLOCK_NOSYSLOCK | DDLOCK_WRITEONLY, NULL)")), !d3d_LastResult)) {
+		if ((!d3d_LastResult) || (d3d_LogResultError(
+									  (str_D_develop_Units_d3_d3_d3d_c),
+									  0x3d1,
+									  ("texture->lpVtbl->Lock(texture, NULL, &ddsd, DDLOCK_WAIT | DDLOCK_NOSYSLOCK | "
+									   "DDLOCK_WRITEONLY, NULL)")
+								  ),
+								  !d3d_LastResult)) {
 			d3_ConvertSurfaceFormat(&mainDesc[0], 0, sourceDesc, rgba);
 			d3d_LastResult =
 				(**(int(__stdcall**)(int*, unsigned int))(*destination_mip_surface + 0x80))(destination_mip_surface, 0);
 			if (d3d_LastResult) {
-				d3d_LogResultError((str_D_develop_Units_d3_d3_d3d_c), 0x3d5, ("texture->lpVtbl->Unlock(texture, NULL)"));
+				d3d_LogResultError(
+					(str_D_develop_Units_d3_d3_d3d_c),
+					0x3d5,
+					("texture->lpVtbl->Unlock(texture, NULL)")
+				);
 			}
 		}
 		d3d_LastResult = (**(int(__stdcall**)(int*, unsigned int))(*source_surface + 0x80))(source_surface, 0);
@@ -1289,8 +1463,12 @@ build_attached_mipmaps:
 			attached_surface_caps,
 			&destination_mip_surface
 		);
-		if ((!d3d_LastResult) ||
-			(d3d_LogResultError((str_D_develop_Units_d3_d3_d3d_c), 0x3e0, ("texture->lpVtbl->GetAttachedSurface(texture, &ddscaps2, &texture)")), !d3d_LastResult)) {
+		if ((!d3d_LastResult) || (d3d_LogResultError(
+									  (str_D_develop_Units_d3_d3_d3d_c),
+									  0x3e0,
+									  ("texture->lpVtbl->GetAttachedSurface(texture, &ddscaps2, &texture)")
+								  ),
+								  !d3d_LastResult)) {
 			(**(void(__stdcall**)(int*))(*destination_mip_surface + 8))(destination_mip_surface);
 		}
 		mipmap_limit_or_level = 1;
@@ -1319,7 +1497,11 @@ build_attached_mipmaps:
 					0
 				);
 				if (d3d_LastResult) {
-					d3d_LogResultError((str_D_develop_Units_d3_d3_d3d_c), 0x3f5, ("dd_DD->lpVtbl->CreateSurface(dd_DD, &tempddsd, &tempt, NULL)"));
+					d3d_LogResultError(
+						(str_D_develop_Units_d3_d3_d3d_c),
+						0x3f5,
+						("dd_DD->lpVtbl->CreateSurface(dd_DD, &tempddsd, &tempt, NULL)")
+					);
 				}
 				dd_SetSurfaceStringTag(source_height_or_temporary_surface, ("tempt(mipmap)"), 0);
 				d3d_LastResult =
@@ -1330,9 +1512,13 @@ build_attached_mipmaps:
 						0x811,
 						0
 					);
-				if ((!d3d_LastResult) ||
-					(d3d_LogResultError((str_D_develop_Units_d3_d3_d3d_c), 0x3f8, ("loadt->lpVtbl->Lock(loadt, NULL, &loadddsd, DDLOCK_WAIT | DDLOCK_NOSYSLOCK | DDLOCK_READONLY, NULL)")),
-					 !d3d_LastResult)) {
+				if ((!d3d_LastResult) || (d3d_LogResultError(
+											  (str_D_develop_Units_d3_d3_d3d_c),
+											  0x3f8,
+											  ("loadt->lpVtbl->Lock(loadt, NULL, &loadddsd, DDLOCK_WAIT | "
+											   "DDLOCK_NOSYSLOCK | DDLOCK_READONLY, NULL)")
+										  ),
+										  !d3d_LastResult)) {
 					d3d_LastResult =
 						(**(int(__stdcall**)(int*, unsigned int, void*, unsigned int, unsigned int))(*source_height_or_temporary_surface + 100))(
 							source_height_or_temporary_surface,
@@ -1341,9 +1527,13 @@ build_attached_mipmaps:
 							0x821,
 							0
 						);
-					if ((!d3d_LastResult) ||
-						(d3d_LogResultError((str_D_develop_Units_d3_d3_d3d_c), 0x3fb, ("tempt->lpVtbl->Lock(tempt, NULL, &tempddsd, DDLOCK_WAIT | DDLOCK_NOSYSLOCK | DDLOCK_WRITEONLY, NULL)")),
-						 !d3d_LastResult)) {
+					if ((!d3d_LastResult) || (d3d_LogResultError(
+												  (str_D_develop_Units_d3_d3_d3d_c),
+												  0x3fb,
+												  ("tempt->lpVtbl->Lock(tempt, NULL, &tempddsd, DDLOCK_WAIT | "
+												   "DDLOCK_NOSYSLOCK | DDLOCK_WRITEONLY, NULL)")
+											  ),
+											  !d3d_LastResult)) {
 						d3_ScaleSurface(nextDesc, sourceDesc);
 						d3d_LastResult =
 							(**(int(__stdcall**)(int*, unsigned int))(*source_height_or_temporary_surface + 0x80))(
@@ -1351,13 +1541,21 @@ build_attached_mipmaps:
 								0
 							);
 						if (d3d_LastResult) {
-							d3d_LogResultError((str_D_develop_Units_d3_d3_d3d_c), 0x3ff, ("tempt->lpVtbl->Unlock(tempt, NULL)"));
+							d3d_LogResultError(
+								(str_D_develop_Units_d3_d3_d3d_c),
+								0x3ff,
+								("tempt->lpVtbl->Unlock(tempt, NULL)")
+							);
 						}
 					}
 					d3d_LastResult =
 						(**(int(__stdcall**)(int*, unsigned int))(*source_surface + 0x80))(source_surface, 0);
 					if (d3d_LastResult) {
-						d3d_LogResultError((str_D_develop_Units_d3_d3_d3d_c), 0x401, ("loadt->lpVtbl->Unlock(loadt, NULL)"));
+						d3d_LogResultError(
+							(str_D_develop_Units_d3_d3_d3d_c),
+							0x401,
+							("loadt->lpVtbl->Unlock(loadt, NULL)")
+						);
 					}
 				}
 				d3d_LastResult =
@@ -1367,7 +1565,11 @@ build_attached_mipmaps:
 						&key[0]
 					);
 				if (d3d_LastResult) {
-					d3d_LogResultError((str_D_develop_Units_d3_d3_d3d_c), 0x403, ("tempt->lpVtbl->SetColorKey(tempt, DDCKEY_SRCBLT, &ddk)"));
+					d3d_LogResultError(
+						(str_D_develop_Units_d3_d3_d3d_c),
+						0x403,
+						("tempt->lpVtbl->SetColorKey(tempt, DDCKEY_SRCBLT, &ddk)")
+					);
 				}
 				if ((mainDesc + 18)[2]) {
 					d3d_LastResult =
@@ -1396,7 +1598,11 @@ build_attached_mipmaps:
 						&key[0]
 					);
 					if (d3d_LastResult) {
-						d3d_LogResultError((str_D_develop_Units_d3_d3_d3d_c), 0x408, ("texture->lpVtbl->SetColorKey(texture, DDCKEY_SRCBLT, &ddk)"));
+						d3d_LogResultError(
+							(str_D_develop_Units_d3_d3_d3d_c),
+							0x408,
+							("texture->lpVtbl->SetColorKey(texture, DDCKEY_SRCBLT, &ddk)")
+						);
 					}
 					d3d_LastResult =
 						(**(int(__stdcall**)(int*, unsigned int, void*, unsigned int, unsigned int))(*destination_mip_surface + 100))(
@@ -1406,9 +1612,13 @@ build_attached_mipmaps:
 							0x821,
 							0
 						);
-					if ((!d3d_LastResult) ||
-						(d3d_LogResultError((str_D_develop_Units_d3_d3_d3d_c), 0x409, ("texture->lpVtbl->Lock(texture, NULL, &ddsd, DDLOCK_WAIT | DDLOCK_NOSYSLOCK | DDLOCK_WRITEONLY, NULL)")),
-						 !d3d_LastResult)) {
+					if ((!d3d_LastResult) || (d3d_LogResultError(
+												  (str_D_develop_Units_d3_d3_d3d_c),
+												  0x409,
+												  ("texture->lpVtbl->Lock(texture, NULL, &ddsd, DDLOCK_WAIT | "
+												   "DDLOCK_NOSYSLOCK | DDLOCK_WRITEONLY, NULL)")
+											  ),
+											  !d3d_LastResult)) {
 						d3d_LastResult =
 							(**(int(__stdcall**)(int*, unsigned int, void*, unsigned int, unsigned int))(*source_height_or_temporary_surface + 100))(
 								source_height_or_temporary_surface,
@@ -1417,9 +1627,13 @@ build_attached_mipmaps:
 								0x811,
 								0
 							);
-						if ((!d3d_LastResult) ||
-							(d3d_LogResultError((str_D_develop_Units_d3_d3_d3d_c), 0x40c, ("tempt->lpVtbl->Lock(tempt, NULL, &tempddsd, DDLOCK_WAIT | DDLOCK_NOSYSLOCK | DDLOCK_READONLY, NULL)")),
-							 !d3d_LastResult)) {
+						if ((!d3d_LastResult) || (d3d_LogResultError(
+													  (str_D_develop_Units_d3_d3_d3d_c),
+													  0x40c,
+													  ("tempt->lpVtbl->Lock(tempt, NULL, &tempddsd, DDLOCK_WAIT | "
+													   "DDLOCK_NOSYSLOCK | DDLOCK_READONLY, NULL)")
+												  ),
+												  !d3d_LastResult)) {
 							d3_ConvertSurfaceFormat(&mainDesc[0], 0, nextDesc, rgba);
 							d3d_LastResult =
 								(**(int(__stdcall**)(int*, unsigned int))(*source_height_or_temporary_surface + 0x80))(
@@ -1427,7 +1641,11 @@ build_attached_mipmaps:
 									0
 								);
 							if (d3d_LastResult) {
-								d3d_LogResultError((str_D_develop_Units_d3_d3_d3d_c), 0x410, ("tempt->lpVtbl->Unlock(tempt, NULL)"));
+								d3d_LogResultError(
+									(str_D_develop_Units_d3_d3_d3d_c),
+									0x410,
+									("tempt->lpVtbl->Unlock(tempt, NULL)")
+								);
 							}
 						}
 						d3d_LastResult = (**(int(__stdcall**)(int*, unsigned int))(*destination_mip_surface + 0x80))(
@@ -1455,9 +1673,12 @@ build_attached_mipmaps:
 						attached_surface_caps,
 						&destination_mip_surface
 					);
-					if ((!d3d_LastResult) ||
-						(d3d_LogResultError((str_D_develop_Units_d3_d3_d3d_c), 0x41e, ("texture->lpVtbl->GetAttachedSurface(texture, &ddscaps2, &texture)")),
-						 !d3d_LastResult)) {
+					if ((!d3d_LastResult) || (d3d_LogResultError(
+												  (str_D_develop_Units_d3_d3_d3d_c),
+												  0x41e,
+												  ("texture->lpVtbl->GetAttachedSurface(texture, &ddscaps2, &texture)")
+											  ),
+											  !d3d_LastResult)) {
 						(**(void(__stdcall**)(int*))(*destination_mip_surface + 8))(destination_mip_surface);
 					}
 				}
@@ -1475,6 +1696,7 @@ build_attached_mipmaps:
 
 /* Inferred name; applies an RGB palette and color key throughout a mip chain. */
 /* ADDRESS: GOLD 0x00438180 */
+/* ADDRESS: GOLDDE 0x00438180 */
 void d3d_SetTexturePaletteAndColorKey(unsigned int* desc, void* surface, unsigned int count, unsigned char* rgb)
 {
 	unsigned int localDesc[31];
@@ -1494,7 +1716,11 @@ void d3d_SetTexturePaletteAndColorKey(unsigned int* desc, void* surface, unsigne
 		localDesc[0] = 124;
 		d3d_LastResult = ((int(__stdcall*)(void*, unsigned int*)) TEX_VTBL(surface)[22])(surface, localDesc);
 		if (d3d_LastResult != 0) {
-			d3d_LogResultError(str_D_develop_Units_d3_d3_d3d_c, 0x441, "surf->lpVtbl->GetSurfaceDesc(surf, &ddsd_back)");
+			d3d_LogResultError(
+				str_D_develop_Units_d3_d3_d3d_c,
+				0x441,
+				"surf->lpVtbl->GetSurfaceDesc(surf, &ddsd_back)"
+			);
 		}
 		desc = localDesc;
 	}
@@ -1511,7 +1737,12 @@ void d3d_SetTexturePaletteAndColorKey(unsigned int* desc, void* surface, unsigne
 		d3d_LastResult =
 			((int(__stdcall*)(void*, int, void*, void**, int)) TEX_VTBL(dd)[5])(dd, 0x444, rgba, &palette, 0);
 		if (d3d_LastResult != 0) {
-			d3d_LogResultError(str_D_develop_Units_d3_d3_d3d_c, 0x452, "dd_DD->lpVtbl->CreatePalette(dd_DD, DDPCAPS_8BIT | DDPCAPS_ALLOW256 | DDPCAPS_ALPHA, adw, &Palette, NULL)");
+			d3d_LogResultError(
+				str_D_develop_Units_d3_d3_d3d_c,
+				0x452,
+				"dd_DD->lpVtbl->CreatePalette(dd_DD, DDPCAPS_8BIT | DDPCAPS_ALLOW256 | DDPCAPS_ALPHA, adw, &Palette, "
+				"NULL)"
+			);
 		}
 		d3d_LastResult = ((int(__stdcall*)(void*, void*)) TEX_VTBL(surface)[31])(surface, palette);
 		if (d3d_LastResult != 0) {
@@ -1522,13 +1753,21 @@ void d3d_SetTexturePaletteAndColorKey(unsigned int* desc, void* surface, unsigne
 	while (surface != 0) {
 		d3d_LastResult = ((int(__stdcall*)(void*, int, unsigned int*)) TEX_VTBL(surface)[29])(surface, 8, 0);
 		if (d3d_LastResult != 0) {
-			d3d_LogResultError(str_D_develop_Units_d3_d3_d3d_c, 0x45c, "surf->lpVtbl->SetColorKey(surf, DDCKEY_SRCBLT, NULL)");
+			d3d_LogResultError(
+				str_D_develop_Units_d3_d3_d3d_c,
+				0x45c,
+				"surf->lpVtbl->SetColorKey(surf, DDCKEY_SRCBLT, NULL)"
+			);
 		}
 		if (desc[21] <= 8 && (desc[19] & 0x20) != 0) {
 			if (count != 0) {
 				d3d_LastResult = ((int(__stdcall*)(void*, int, unsigned int*)) TEX_VTBL(surface)[29])(surface, 8, key);
 				if (d3d_LastResult != 0) {
-					d3d_LogResultError(str_D_develop_Units_d3_d3_d3d_c, 0x460, "surf->lpVtbl->SetColorKey(surf, DDCKEY_SRCBLT, &ddk)");
+					d3d_LogResultError(
+						str_D_develop_Units_d3_d3_d3d_c,
+						0x460,
+						"surf->lpVtbl->SetColorKey(surf, DDCKEY_SRCBLT, &ddk)"
+					);
 				}
 			}
 		}
@@ -1537,7 +1776,11 @@ void d3d_SetTexturePaletteAndColorKey(unsigned int* desc, void* surface, unsigne
 			key[1] = 0;
 			d3d_LastResult = ((int(__stdcall*)(void*, int, unsigned int*)) TEX_VTBL(surface)[29])(surface, 8, key);
 			if (d3d_LastResult != 0) {
-				d3d_LogResultError(str_D_develop_Units_d3_d3_d3d_c, 0x466, "surf->lpVtbl->SetColorKey(surf, DDCKEY_SRCBLT, &ddk)");
+				d3d_LogResultError(
+					str_D_develop_Units_d3_d3_d3d_c,
+					0x466,
+					"surf->lpVtbl->SetColorKey(surf, DDCKEY_SRCBLT, &ddk)"
+				);
 			}
 		}
 		caps[0] = 0x401000;
@@ -1550,6 +1793,7 @@ void d3d_SetTexturePaletteAndColorKey(unsigned int* desc, void* surface, unsigne
 
 /* Inferred name; creates a square DirectDraw texture with optional mip levels. */
 /* ADDRESS: GOLD 0x004383d0 */
+/* ADDRESS: GOLDDE 0x004383d0 */
 void d3d_CreateSquareTexture(
 	unsigned int size,
 	unsigned int* format,
@@ -1621,14 +1865,22 @@ void d3d_CreateSquareTexture(
 	dd = *(void**) 0x631204;
 	d3d_LastResult = ((int(__stdcall*)(void*, unsigned int*, void**, int)) TEX_VTBL(dd)[6])(dd, desc, surface, 0);
 	if (d3d_LastResult != 0) {
-		d3d_LogResultError(str_D_develop_Units_d3_d3_d3d_c, 0x4b8, "dd_DD->lpVtbl->CreateSurface(dd_DD, &ddsd, surf, NULL)");
+		d3d_LogResultError(
+			str_D_develop_Units_d3_d3_d3d_c,
+			0x4b8,
+			"dd_DD->lpVtbl->CreateSurface(dd_DD, &ddsd, surf, NULL)"
+		);
 	}
 	dd_SetSurfaceStringTag(*surface, "texture(createtexture(dyn))", 0);
 	d3d_SetTexturePaletteAndColorKey(desc, *surface, paletteCount, rgb);
 	d3d_LastResult =
 		((int(__stdcall*)(void*, void*, void**)) TEX_VTBL(*surface)[0])(*surface, (void*) 0x5eeeb0, texture);
 	if (d3d_LastResult != 0) {
-		d3d_LogResultError(str_D_develop_Units_d3_d3_d3d_c, 0x4bb, "(*surf)->lpVtbl->QueryInterface(*surf, &IID_IDirect3DTexture2, (LPVOID *) surftext)");
+		d3d_LogResultError(
+			str_D_develop_Units_d3_d3_d3d_c,
+			0x4bb,
+			"(*surf)->lpVtbl->QueryInterface(*surf, &IID_IDirect3DTexture2, (LPVOID *) surftext)"
+		);
 	}
 }
 
@@ -1642,6 +1894,7 @@ extern unsigned char g_5f9448;
 extern unsigned char g_633432;
 
 /* ADDRESS: GOLD 0x004385a0 */
+/* ADDRESS: GOLDDE 0x004385a0 */
 void d3d_BeginScene(unsigned char fog, int color, unsigned char light)
 {
 	void* device;
@@ -1659,21 +1912,33 @@ void d3d_BeginScene(unsigned char fog, int color, unsigned char light)
 	result = ((D3D_STATE_METHOD) (*(int**) device)[38])(device, 0, 0);
 	g_14661a4 = result;
 	if (result != 0) {
-		d3d_LogResultError("D:\\develop\\Units\\d3\\d3_d3d.c", 0x4cc, "d3d_Device->lpVtbl->SetTexture(d3d_Device, 0, NULL)");
+		d3d_LogResultError(
+			"D:\\develop\\Units\\d3\\d3_d3d.c",
+			0x4cc,
+			"d3d_Device->lpVtbl->SetTexture(d3d_Device, 0, NULL)"
+		);
 	}
 
 	device = g_633418;
 	result = ((D3D_STATE_METHOD) (*(int**) device)[22])(device, 0x18, 0xbf);
 	g_14661a4 = result;
 	if (result != 0) {
-		d3d_LogResultError("D:\\develop\\Units\\d3\\d3_d3d.c", 0x4cd, "d3d_Device->lpVtbl->SetRenderState(d3d_Device, D3DRENDERSTATE_ALPHAREF, 0xbf)");
+		d3d_LogResultError(
+			"D:\\develop\\Units\\d3\\d3_d3d.c",
+			0x4cd,
+			"d3d_Device->lpVtbl->SetRenderState(d3d_Device, D3DRENDERSTATE_ALPHAREF, 0xbf)"
+		);
 	}
 
 	device = g_633418;
 	result = ((D3D_STATE_METHOD) (*(int**) device)[22])(device, 0x19, 5);
 	g_14661a4 = result;
 	if (result != 0) {
-		d3d_LogResultError("D:\\develop\\Units\\d3\\d3_d3d.c", 0x4ce, "d3d_Device->lpVtbl->SetRenderState(d3d_Device, D3DRENDERSTATE_ALPHAFUNC, D3DCMP_GREATER)");
+		d3d_LogResultError(
+			"D:\\develop\\Units\\d3\\d3_d3d.c",
+			0x4ce,
+			"d3d_Device->lpVtbl->SetRenderState(d3d_Device, D3DRENDERSTATE_ALPHAFUNC, D3DCMP_GREATER)"
+		);
 	}
 
 	if (fog) {
@@ -1681,7 +1946,11 @@ void d3d_BeginScene(unsigned char fog, int color, unsigned char light)
 		result = ((D3D_STATE_METHOD) (*(int**) device)[22])(device, 0x22, color);
 		g_14661a4 = result;
 		if (result != 0) {
-			d3d_LogResultError("D:\\develop\\Units\\d3\\d3_d3d.c", 0x4d1, "d3d_Device->lpVtbl->SetRenderState(d3d_Device, D3DRENDERSTATE_FOGCOLOR, fogcol)");
+			d3d_LogResultError(
+				"D:\\develop\\Units\\d3\\d3_d3d.c",
+				0x4d1,
+				"d3d_Device->lpVtbl->SetRenderState(d3d_Device, D3DRENDERSTATE_FOGCOLOR, fogcol)"
+			);
 		}
 	}
 
@@ -1689,14 +1958,23 @@ void d3d_BeginScene(unsigned char fog, int color, unsigned char light)
 	result = ((D3D_STATE_METHOD) (*(int**) device)[22])(device, 0x1c, fog);
 	g_14661a4 = result;
 	if (result != 0) {
-		d3d_LogResultError("D:\\develop\\Units\\d3\\d3_d3d.c", 0x4d2, "d3d_Device->lpVtbl->SetRenderState(d3d_Device, D3DRENDERSTATE_FOGENABLE, fog)");
+		d3d_LogResultError(
+			"D:\\develop\\Units\\d3\\d3_d3d.c",
+			0x4d2,
+			"d3d_Device->lpVtbl->SetRenderState(d3d_Device, D3DRENDERSTATE_FOGENABLE, fog)"
+		);
 	}
 
 	device = g_633418;
 	result = ((D3D_STATE_METHOD) (*(int**) device)[22])(device, 7, light ? g_fe79a0 : 0);
 	g_14661a4 = result;
 	if (result != 0) {
-		d3d_LogResultError("D:\\develop\\Units\\d3\\d3_d3d.c", 0x4d4, "d3d_Device->lpVtbl->SetRenderState(d3d_Device, D3DRENDERSTATE_ZENABLE, zbuffer ? d3d_UsedCard.info.zmode : D3DZB_FALSE)");
+		d3d_LogResultError(
+			"D:\\develop\\Units\\d3\\d3_d3d.c",
+			0x4d4,
+			"d3d_Device->lpVtbl->SetRenderState(d3d_Device, D3DRENDERSTATE_ZENABLE, zbuffer ? d3d_UsedCard.info.zmode "
+			": D3DZB_FALSE)"
+		);
 	}
 
 	state = light && !g_63342e;
@@ -1704,7 +1982,11 @@ void d3d_BeginScene(unsigned char fog, int color, unsigned char light)
 	result = ((D3D_STATE_METHOD) (*(int**) device)[22])(device, 0xe, state);
 	g_14661a4 = result;
 	if (result != 0) {
-		d3d_LogResultError("D:\\develop\\Units\\d3\\d3_d3d.c", 0x4d5, "d3d_Device->lpVtbl->SetRenderState(d3d_Device, D3DRENDERSTATE_ZWRITEENABLE, zbuffer && !d3d_balpha)");
+		d3d_LogResultError(
+			"D:\\develop\\Units\\d3\\d3_d3d.c",
+			0x4d5,
+			"d3d_Device->lpVtbl->SetRenderState(d3d_Device, D3DRENDERSTATE_ZWRITEENABLE, zbuffer && !d3d_balpha)"
+		);
 	}
 
 	g_5f9448 = light;
@@ -1712,6 +1994,7 @@ void d3d_BeginScene(unsigned char fog, int color, unsigned char light)
 }
 
 /* ADDRESS: GOLD 0x00438780 */
+/* ADDRESS: GOLDDE 0x00438780 */
 void d3d_EndScene(void)
 {
 	int result;
@@ -1733,11 +2016,12 @@ typedef int(__stdcall* D3D_BLEND_METHOD)(void*, unsigned int, unsigned int);
 	do {                                                                                                               \
 		d3d_LastResult = ((D3D_BLEND_METHOD) (*(void***) d3d_Device)[22])(d3d_Device, (state), (value));               \
 		if (d3d_LastResult != 0)                                                                                       \
-			d3d_LogResultError("D:\\develop\\Units\\d3\\d3_d3d.c", (line), (char*) (expression));                                        \
+			d3d_LogResultError("D:\\develop\\Units\\d3\\d3_d3d.c", (line), (char*) (expression));                      \
 	} while (0)
 
 /* Inferred name: preserves Gold's cached blending and alpha-test transitions. */
 /* ADDRESS: GOLD 0x004387b0 */
+/* ADDRESS: GOLDDE 0x004387b0 */
 void d3d_SetBlendAndAlphaState(char blend, char additive, unsigned int test)
 {
 	unsigned char key;

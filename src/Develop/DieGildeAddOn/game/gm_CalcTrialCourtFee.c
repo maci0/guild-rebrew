@@ -12,6 +12,7 @@ int gm_AmountToUnits(int a, unsigned char b);
 
 /* ADDRESS: GOLDTL 0x00493dc0 */
 /* ADDRESS: GOLDDETL 0x00482c10 */
+/* ADDRESS: GOLDDE 0x004947a0 */
 int gm_CalcTrialCourtFee(unsigned short* accuser, unsigned short* accused)
 {
 	int x;

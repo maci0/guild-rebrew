@@ -20,6 +20,7 @@ void d2_RunMetalProduktionDialog(char*);
 void d2_RunWorkerTrainingDialog(unsigned char* obj);
 
 /* ADDRESS: GOLDDETL 0x00581aa0 */
+/* ADDRESS: GOLDDE 0x00593960 */
 void d2_RunSchmiedeInteriorHud(char* e)
 {
 	int d;

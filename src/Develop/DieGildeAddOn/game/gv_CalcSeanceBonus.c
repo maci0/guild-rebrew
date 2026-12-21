@@ -7,6 +7,7 @@ int gm_QueryEntities(int container_id, int arg_count, int filter_kind, int filte
 #endif
 
 /* ADDRESS: GOLDDETL 0x004e0830 */
+/* ADDRESS: GOLDDE 0x004f2660 */
 float gv_CalcSeanceBonus(char* p)
 {
 	float v;

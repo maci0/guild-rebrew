@@ -1,4 +1,5 @@
 /* ADDRESS: GOLD 0x0043ce10 */
+/* ADDRESS: GOLDDE 0x0043ce10 */
 void d3_ResetObjectAnimationContext(unsigned char* a, int b)
 {
 	unsigned char* p;

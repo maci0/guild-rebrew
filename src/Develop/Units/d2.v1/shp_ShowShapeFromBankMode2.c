@@ -33,6 +33,7 @@ void d2_BlitShape(int x, int y, int surface, char* sh);
 #define MODE2_CHECK_INDEX(index) (index)
 #endif
 /* ADDRESS: GOLDTL 0x00479d70 */
+/* ADDRESS: GOLDDE 0x0047c970 */
 int shp_ShowShapeFromBankMode2(int x, int y, int surface, Bank* bank, int idx)
 {
 	char msg[0x80];

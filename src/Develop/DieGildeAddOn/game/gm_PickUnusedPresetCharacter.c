@@ -5,6 +5,7 @@ extern double dbl_0_001;
 unsigned short gm_RandomMod(unsigned short n);
 
 /* ADDRESS: GOLDDETL 0x004db340 */
+/* ADDRESS: GOLDDE 0x004ed170 */
 char* gm_PickUnusedPresetCharacter(void)
 {
 	unsigned int idx;

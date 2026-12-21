@@ -10,6 +10,7 @@ int d3_ApplyObjectAnimation(void*, const char*, int);
 /* ADDRESS: GOLD 0x005281c0 */
 /* ADDRESS: GOLDTL 0x0052d860 */
 /* ADDRESS: GOLDDETL 0x005161f0 */
+/* ADDRESS: GOLDDE 0x00528180 */
 char d3_CreatePennantAtFlagDummy(char* e, char* o)
 {
 	float rot[3];

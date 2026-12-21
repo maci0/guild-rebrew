@@ -8,6 +8,7 @@ float gm_GetEntityHealth(char*);
 /* ADDRESS: GOLD 0x004b05e0 */
 /* ADDRESS: GOLDTL 0x004b0720 */
 /* ADDRESS: GOLDDETL 0x0049ea40 */
+/* ADDRESS: GOLDDE 0x004b05e0 */
 int hst_HandleKillPlayer(char* record, int index)
 {
 	char* p;

@@ -12,6 +12,7 @@ void d3_TransformPoint(char* object, float* position, float* result);
 
 /* ADDRESS: GOLDTL 0x00598550 */
 /* ADDRESS: GOLDDETL 0x0057dd00 */
+/* ADDRESS: GOLDDE 0x0058fba0 */
 char lc_MatchGebaeudeBauplatzNode(char* object, void* context)
 {
 	float position[4];

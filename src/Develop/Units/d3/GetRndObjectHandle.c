@@ -15,6 +15,7 @@ void d3_VisitSceneObjects(int scene, int node, int flags, void (*cb)(void), Quer
 void d3_CollectMatchingSubObjects(void);
 
 /* ADDRESS: GOLDDETL 0x0040d460 */
+/* ADDRESS: GOLDDE 0x0040d730 */
 int GetRndObjectHandle(char** name)
 {
 	Query q;

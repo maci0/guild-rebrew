@@ -15,6 +15,7 @@ void cm_RequestChangeBits(int, int, int, int, int);
 void he_FreeAction(char*);
 
 /* ADDRESS: GOLDDETL 0x00545400 */
+/* ADDRESS: GOLDDE 0x00556dc0 */
 void he_StartReparatur(char* action)
 {
 	OBJECT_INSTANCE* subentity;

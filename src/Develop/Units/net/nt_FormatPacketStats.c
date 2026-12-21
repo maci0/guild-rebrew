@@ -7,6 +7,7 @@
 
 /* ADDRESS: GOLDTL 0x00420bf0 */
 /* ADDRESS: GOLDDETL 0x0041db50 */
+/* ADDRESS: GOLDDE 0x00424860 */
 void nt_FormatPacketStats(void)
 {
 	unsigned int packetType;

@@ -20,6 +20,7 @@ typedef Card_1007ce0 Card;
 #endif
 /* ADDRESS: GOLDTL 0x004a7be0 */
 /* ADDRESS: GOLDDETL 0x00495f30 */
+/* ADDRESS: GOLDDE 0x004a7ac0 */
 void gm_EvaluateCardGameBoard(void)
 {
 	int counts[6];

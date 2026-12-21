@@ -8,6 +8,7 @@ unsigned short gm_RandomMod(int);
 
 /* ADDRESS: GOLDTL 0x004a8d40 */
 /* ADDRESS: GOLDDETL 0x00497080 */
+/* ADDRESS: GOLDDE 0x004a8c20 */
 int ai_CheckUseTrankPredicate(int unused, char* entity)
 {
 	if (*(unsigned int*) (entity + 4) % 4 == (unsigned int) ((*(int*) &gm_GameTime) % 4) &&

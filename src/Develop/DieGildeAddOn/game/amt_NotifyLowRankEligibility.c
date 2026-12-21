@@ -13,6 +13,7 @@ void io_FormatTextBuffer(void*, int, ...);
 void he_PostEntityMessage(int, int, void*, int, int, void*);
 
 /* ADDRESS: GOLDDETL 0x004d8ab0 */
+/* ADDRESS: GOLDDE 0x004ea8e0 */
 void amt_NotifyLowRankEligibility(ENTITY_SLOT* entity)
 {
 	char items[0x48];

@@ -44,6 +44,7 @@ void d2_AddRefcount(int);
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0046bdf0 */
+/* ADDRESS: GOLDDE 0x0046be00 */
 int d2_CreateTextButton(int x, int y, int resourceId, int text)
 {
 	int idx;

@@ -5,6 +5,7 @@
 extern int* d2_TutorialState;
 
 /* ADDRESS: GOLDDETL 0x00564a40 */
+/* ADDRESS: GOLDDE 0x00576410 */
 int d2_IsTutorialActionAllowed(int mask)
 {
 	char* p;

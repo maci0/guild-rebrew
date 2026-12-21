@@ -49,6 +49,7 @@ typedef struct {
 /* ADDRESS: GOLDTL 0x005dc270 */
 /* ADDRESS: GOLDDETL 0x005bd810 */
 /* ADDRESS: GOLD 0x005cfd50 */
+/* ADDRESS: GOLDDE 0x005cfc00 */
 int gm_ObjInflictTargetAffliction(char* cmd, char* action)
 {
 	int dlg[0x14];

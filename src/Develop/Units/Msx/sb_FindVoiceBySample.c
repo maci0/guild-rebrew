@@ -9,6 +9,7 @@ extern char* sb_Voices;
 /* ADDRESS: GOLD 0x004262f0 */
 /* ADDRESS: GOLDTL 0x00422760 */
 /* ADDRESS: GOLDDETL 0x0041f5e0 */
+/* ADDRESS: GOLDDE 0x004262f0 */
 VOICE_ENTRY* sb_FindVoiceBySample(int sample_slot_address, int* voice_index_inout)
 {
 	VOICE_ENTRY* result = 0;
@@ -44,6 +45,7 @@ VOICE_ENTRY* sb_FindVoiceBySample(int sample_slot_address, int* voice_index_inou
 /* ADDRESS: GOLDTL 0x004227c0 */
 /* ADDRESS: GOLDDETL 0x0041f640 */
 /* ADDRESS: GOLD 0x00426350 */
+/* ADDRESS: GOLDDE 0x00426350 */
 char* sb_FindOldestUnusedSample(void)
 {
 	SB_SAMPLE_BANK* sample_bank;
@@ -129,6 +131,7 @@ extern char str_Finished_unloading_Samplebank_s_MemUsed_after_un
 /* ADDRESS: GOLD 0x00426ba0 */
 /* ADDRESS: GOLDTL 0x004230e0 */
 /* ADDRESS: GOLDDETL 0x0041fe90 */
+/* ADDRESS: GOLDDE 0x00426ba0 */
 int sb_ReleaseSampleBank(char* bank_to_release)
 {
 	struct {
@@ -217,6 +220,7 @@ done:
 /* ADDRESS: GOLDTL 0x004232f0 */
 /* ADDRESS: GOLDDETL 0x004200a0 */
 /* ADDRESS: GOLD 0x00426db0 */
+/* ADDRESS: GOLDDE 0x00426db0 */
 void snd_ReleaseAllSampleBanks(void)
 {
 	SB_SAMPLE_BANK* bank;

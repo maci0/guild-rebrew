@@ -18,6 +18,7 @@ void d3_SelectSceneContext(int, int);
 /* clang-format on */
 
 /* ADDRESS: GOLDDETL 0x004ffcc0 */
+/* ADDRESS: GOLDDE 0x00511ad0 */
 void init_LocalData(void)
 {
 	ENTITY_RECORD** p;

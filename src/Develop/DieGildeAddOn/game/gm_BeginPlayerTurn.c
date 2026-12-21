@@ -212,6 +212,7 @@ extern char str_renovieren[11];
 /* ADDRESS: GOLD 0x00538740 */
 /* ADDRESS: GOLDTL 0x00540020 */
 /* ADDRESS: GOLDDETL 0x00526b30 */
+/* ADDRESS: GOLDDE 0x005384e0 */
 void gm_BeginPlayerTurn(void)
 {
 	int i;

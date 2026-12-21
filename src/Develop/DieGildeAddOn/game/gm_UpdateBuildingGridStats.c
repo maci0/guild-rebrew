@@ -17,6 +17,7 @@ int gm_CalculateGebaeudeValue(void* e, int k);
 
 /* ADDRESS: GOLDTL 0x004fa750 */
 /* ADDRESS: GOLDDETL 0x004e6530 */
+/* ADDRESS: GOLDDE 0x004f8360 */
 void gm_UpdateBuildingGridStats(void)
 {
 	float values[64];

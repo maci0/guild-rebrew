@@ -34,6 +34,7 @@ float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned 
 /* ADDRESS: GOLDDETL 0x0048dcc0 */
 /* ADDRESS: GOLD 0x0049f850 */
 /* ADDRESS: GOLDTL 0x0049f290 */
+/* ADDRESS: GOLDDE 0x0049f850 */
 int ai_StartStammtisch(int busy, unsigned short* self, int pending, Act* out, Act* out2)
 {
 	int sel;

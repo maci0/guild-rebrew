@@ -8,6 +8,7 @@ int init_SpawnBuildingCharacter(int, int, int, int, int);
 
 /* Inferred name; native Gold citizen creation controlled by flags. */
 /* ADDRESS: GOLD 0x004fddb0 */
+/* ADDRESS: GOLDDE 0x004fddb0 */
 char* sim_CreateCitizenFromFlags(
 	unsigned char flags,
 	int citizen_type,

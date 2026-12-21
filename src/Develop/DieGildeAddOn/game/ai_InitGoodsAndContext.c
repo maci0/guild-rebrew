@@ -16,6 +16,7 @@ extern int g_f8a0ac;
 void sim_SetSyncParams(int target, unsigned char type_id, unsigned int field_6, unsigned int field_10);
 int am_InitMethods(void);
 /* ADDRESS: GOLD 0x0047d9d0 */
+/* ADDRESS: GOLDDE 0x0047d9e0 */
 int ai_InitGoodsAndContext(void)
 {
 	g_f89580 = 0;

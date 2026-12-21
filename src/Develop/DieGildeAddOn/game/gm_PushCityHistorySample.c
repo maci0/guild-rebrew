@@ -19,6 +19,7 @@ extern int g_99f604;
 
 /* ADDRESS: GOLDDETL 0x004e6a90 */
 /* ADDRESS: GOLD 0x004f88c0 */
+/* ADDRESS: GOLDDE 0x004f88c0 */
 void gm_PushCityHistorySample(void)
 {
 	memmove(

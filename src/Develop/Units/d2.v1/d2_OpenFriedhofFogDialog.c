@@ -79,6 +79,7 @@ extern int g_14b55f8;
 #endif
 /* ADDRESS: GOLDTL 0x0058dbe0 */
 /* ADDRESS: GOLDDETL 0x005738a0 */
+/* ADDRESS: GOLDDE 0x00585380 */
 void d2_OpenFriedhofFogDialog(int building)
 {
 	int query[0x14];

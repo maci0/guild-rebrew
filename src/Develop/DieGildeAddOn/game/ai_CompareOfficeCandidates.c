@@ -5,6 +5,7 @@ int abs(int);
 
 /* ADDRESS: GOLDTL 0x004aacb0 */
 /* ADDRESS: GOLDDETL 0x00498ff0 */
+/* ADDRESS: GOLDDE 0x004aab90 */
 int ai_CompareOfficeCandidates(
 	unsigned short* subjectEntity,
 	unsigned short* candidateA,

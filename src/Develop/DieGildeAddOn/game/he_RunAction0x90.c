@@ -11,6 +11,7 @@ void he_ApplyBuildingAura(Bld57aa*, int, int, int);
 void gm_AddTime(pos14_7f4c00*, int, int, int);
 
 /* ADDRESS: GOLDDETL 0x00560bb0 */
+/* ADDRESS: GOLDDE 0x005725b0 */
 void he_RunAction0x90(char* o)
 {
 	pos14_7f4c00* p;

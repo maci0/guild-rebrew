@@ -5,6 +5,7 @@
 int tb_SetCallbackPaused(int, int);
 int ch_SetObjectAnimationPaused(void*, int);
 
+/* ADDRESS: GOLDDE 0x004e4020 */
 void gm_ResumeGameSimulation(void)
 {
 	int p;

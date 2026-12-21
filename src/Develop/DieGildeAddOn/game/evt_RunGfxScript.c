@@ -1,7 +1,7 @@
-#include "Develop/DieGildeAddOn/game/script_flags.h"
 #include "Develop/DieGildeAddOn/game/client_script_runtime.h"
 #include "Develop/DieGildeAddOn/game/evt_script_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/script_flags.h"
 
 void d3_SelectSceneContext(int, int);
 
@@ -9,6 +9,7 @@ void d3_SelectSceneContext(int, int);
  * for the duration. */
 /* ADDRESS: GOLDTL 0x00429670 */
 /* ADDRESS: GOLDDETL 0x00424090 */
+/* ADDRESS: GOLDDE 0x0042ada0 */
 void evt_RunGfxScript(char* s)
 {
 	int saved;

@@ -12,6 +12,7 @@ void gm_AddTime(pos14_7f4c00*, int, int, int);
 void sim_SetSyncParams(pos14_7f4c00*, int, int, int);
 
 /* ADDRESS: GOLDDETL 0x00561900 */
+/* ADDRESS: GOLDDE 0x005732d0 */
 void he_RunSpecialOffices(char* o)
 {
 	if (o[0x78] & 4) {

@@ -12,6 +12,7 @@ int d2_CreateOverlaySprite(int, int, int, int, int, int, int);
 void main_RunFrameLoop(int, int);
 
 /* ADDRESS: GOLD 0x004e3060 */
+/* ADDRESS: GOLDDE 0x004e3060 */
 void cut_WaitForBlackOverlay(void)
 {
 	int r;

@@ -18,6 +18,7 @@ void d3_FreeObjectAnimation(char* cam);
 void d3_AnimateObjectTransform(char* cam, float* a, float* b, int d, int e);
 
 /* ADDRESS: GOLDDETL 0x00515f10 */
+/* ADDRESS: GOLDDE 0x00527e90 */
 void d3_AnimateCameraToObject(char* entity)
 {
 	float lo;

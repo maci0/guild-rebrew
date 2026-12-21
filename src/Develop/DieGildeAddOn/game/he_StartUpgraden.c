@@ -15,6 +15,7 @@ extern pos14_7f4c00 gm_GameTime;
 /* ADDRESS: GOLDTL 0x0057a260 */
 /* ADDRESS: GOLD 0x00571dc0 */
 /* ADDRESS: GOLDDETL 0x005600c0 */
+/* ADDRESS: GOLDDE 0x00571ac0 */
 int he_StartUpgraden(char* p)
 {
 	int v;

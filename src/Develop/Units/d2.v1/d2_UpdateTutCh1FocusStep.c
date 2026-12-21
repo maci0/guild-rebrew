@@ -10,6 +10,7 @@ extern int* d2_TutorialState;
 extern volatile int gm_GameTicks;
 
 /* ADDRESS: GOLDDETL 0x00564d00 */
+/* ADDRESS: GOLDDE 0x005766d0 */
 int d2_UpdateTutCh1FocusStep(int* ev)
 {
 	char* p;

@@ -4,6 +4,7 @@ extern int cut_PlunderedAmount;
 /* ADDRESS: GOLD 0x004d6930 */
 /* ADDRESS: GOLDTL 0x004d7d30 */
 /* ADDRESS: GOLDDETL 0x004c4c80 */
+/* ADDRESS: GOLDDE 0x004d6930 */
 void cut_ResolveSimpleCombat(char* p)
 {
 	if (cut_CombatResolved != 0) {

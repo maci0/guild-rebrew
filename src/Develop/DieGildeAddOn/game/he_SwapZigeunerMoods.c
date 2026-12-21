@@ -18,6 +18,7 @@ void io_FormatTextBuffer(char*, int, ...);
 int he_PostEntityMessage(int, int, char*, unsigned char, int, char*);
 
 /* ADDRESS: GOLDDETL 0x00562110 */
+/* ADDRESS: GOLDDE 0x00573ae0 */
 void he_SwapZigeunerMoods(struct house* a, struct house* b)
 {
 	char name[0x64];

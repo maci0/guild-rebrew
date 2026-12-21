@@ -3,6 +3,7 @@
 /* clang-format on */
 
 /* ADDRESS: GOLDDETL 0x004a1eb0 */
+/* ADDRESS: GOLDDE 0x004b3a50 */
 char* gm_FindMissionByEntityId(int* query)
 {
 	int i;

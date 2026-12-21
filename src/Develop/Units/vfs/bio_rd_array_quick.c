@@ -7,6 +7,7 @@ int vfs_fseek(char* f, int off, int whence);
 int vfs_ReadData(void* buf, int size, int count, void* stream);
 
 /* ADDRESS: GOLD 0x00401380 */
+/* ADDRESS: GOLDDE 0x00401380 */
 int bio_rd_array_quick(void* f, int count, void** out)
 {
 	void* stream;

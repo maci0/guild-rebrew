@@ -18,6 +18,7 @@ void he_PostEntityMessage(int, int, void*, int, int, void*);
 
 /* ADDRESS: GOLDDETL 0x005977b0 */
 /* ADDRESS: GOLD 0x005a9930 */
+/* ADDRESS: GOLDDE 0x005a97e0 */
 void he_NotifyFriedhofEvent0x414f(void* entity, void* otherEntity, int targetPtr, int actionKind, int amount, int bonus)
 {
 	char t;

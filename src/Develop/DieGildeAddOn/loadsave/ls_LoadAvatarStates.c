@@ -10,6 +10,7 @@ extern char str_Avatar_not_found_in_savegame[];
 /* ADDRESS: GOLD 0x004ed270 */
 /* ADDRESS: GOLDTL 0x004ef0d0 */
 /* ADDRESS: GOLDDETL 0x004db440 */
+/* ADDRESS: GOLDDE 0x004ed270 */
 int ls_LoadAvatarStates(void* file)
 {
 	unsigned char savedState;

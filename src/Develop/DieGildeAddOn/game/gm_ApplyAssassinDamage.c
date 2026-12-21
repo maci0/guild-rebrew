@@ -5,6 +5,7 @@
 float gm_RandomFloat01(void);
 
 /* ADDRESS: GOLDDETL 0x0055d8e0 */
+/* ADDRESS: GOLDDE 0x0056f2e0 */
 int gm_ApplyAssassinDamage(char* a, unsigned short* b, int c)
 {
 	float fa;

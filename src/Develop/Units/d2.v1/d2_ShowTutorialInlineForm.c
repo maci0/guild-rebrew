@@ -11,6 +11,7 @@ void sb_StopVoice(int, int);
 int d3snd_PlaySoundEffect(int, int, int, int);
 
 /* ADDRESS: GOLDDETL 0x005660c0 */
+/* ADDRESS: GOLDDE 0x00577a90 */
 void d2_ShowTutorialInlineForm(void)
 {
 	if (d2_TutorialState[6] != 0 && *(int*) (d2_TutorialState[6] + 0x14) != 0) {

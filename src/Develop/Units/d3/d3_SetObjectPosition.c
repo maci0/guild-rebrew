@@ -5,6 +5,7 @@ void d3_TraverseSceneObjects(int, char*, int, void*);
 void d3_ClearAuxSlotState(void);
 
 /* ADDRESS: GOLDDETL 0x00431db0 */
+/* ADDRESS: GOLDDE 0x0043b820 */
 void d3_SetObjectPosition(char* o, int* v)
 {
 	d3_InvalidateSubTreeFlags(o, 1);

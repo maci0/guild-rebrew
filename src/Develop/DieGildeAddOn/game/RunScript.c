@@ -8,6 +8,7 @@ EVT_SCRIPT_RECORD* evt_LoadGfxScript(int);
 /* clang-format on */
 
 /* ADDRESS: GOLDDETL 0x0040b2e0 */
+/* ADDRESS: GOLDDE 0x0040b5b0 */
 char* RunScript(int* scriptName)
 {
 	EVT_SCRIPT_RECORD* p;

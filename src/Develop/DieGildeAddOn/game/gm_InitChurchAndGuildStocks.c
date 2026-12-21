@@ -12,6 +12,7 @@ int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 unsigned short gm_RandomMod(int);
 
 /* ADDRESS: GOLDDETL 0x004fd220 */
+/* ADDRESS: GOLDDE 0x0050f0b0 */
 void gm_InitChurchAndGuildStocks(void)
 {
 	int kinds[4];

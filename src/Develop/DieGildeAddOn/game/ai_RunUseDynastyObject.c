@@ -17,6 +17,7 @@ float* gm_LookupSpecialObject(int id);
 /* ADDRESS: GOLD 0x0049b6e0 */
 /* ADDRESS: GOLDTL 0x0049b120 */
 /* ADDRESS: GOLDDETL 0x00489b60 */
+/* ADDRESS: GOLDDE 0x0049b6f0 */
 int ai_RunUseDynastyObject(char* entity, int* itemReq, int* targetReq)
 {
 	float* itemProto;

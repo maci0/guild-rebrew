@@ -18,6 +18,7 @@ typedef struct {
 /* SIZE 0x38 */
 
 /* ADDRESS: GOLDDETL 0x0056f050 */
+/* ADDRESS: GOLDDE 0x00580a50 */
 void d2_ResetKanoneHitTable(void)
 {
 	KANONE_HIT_GROUP* base;

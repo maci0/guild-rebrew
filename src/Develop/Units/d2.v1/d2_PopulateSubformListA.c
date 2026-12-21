@@ -21,6 +21,7 @@ void d2_ShowCenteredTxt(char*, int, int, int, int);
 int d2_DrawPersonCard(int, int, int, int, int*, int);
 void d2_ShowRightAlignedTxt(int, int, int, int, int);
 /* ADDRESS: GOLD 0x005c0530 */
+/* ADDRESS: GOLDDE 0x005c03e0 */
 int d2_PopulateSubformListA(int dialog, int selectedForm, int textForm, unsigned int itemCount, int* items)
 {
 	char personName[256];

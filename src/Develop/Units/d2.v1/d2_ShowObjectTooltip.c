@@ -62,6 +62,7 @@ float gm_CalcBuildingProductivity(int, int, int*);
 
 /* ADDRESS: GOLDTL 0x00590b80 */
 /* ADDRESS: GOLDDETL 0x00576830 */
+/* ADDRESS: GOLDDE 0x00588310 */
 int d2_ShowObjectTooltip(int itemId)
 {
 	int arr[32];

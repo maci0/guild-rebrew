@@ -19,6 +19,7 @@ int cm_SendAdjustResourceSlots(void*);
 /* ADDRESS: GOLD 0x004eeb70 */
 /* ADDRESS: GOLDTL 0x004f0a30 */
 /* ADDRESS: GOLDDETL 0x004dcd40 */
+/* ADDRESS: GOLDDE 0x004eeb70 */
 int gm_SendCannonVolleys(
 	char* building,
 	char* payer,

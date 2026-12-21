@@ -7,6 +7,7 @@ extern pos14_7f4c00 gm_GameTime;
 double gm_GetCityStatsSummary(float*);
 
 /* ADDRESS: GOLDDETL 0x004a3220 */
+/* ADDRESS: GOLDDE 0x004b4dc0 */
 int gm_CheckEconomyCandidateLimit(int entity, int cmd, char* spec)
 {
 	float buf[10];

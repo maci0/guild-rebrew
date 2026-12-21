@@ -20,6 +20,7 @@ int d3_GetContextIndex(char*);
 
 /* The option padding is left as in the native partially initialized view. */
 /* ADDRESS: GOLDDETL 0x00403940 */
+/* ADDRESS: GOLDDE 0x00403c10 */
 void ch_FinishAni(char* obj)
 {
 	char* node;
@@ -84,6 +85,7 @@ void ch_FinishAni(char* obj)
 /* Loads each named motion of a character that is not loaded yet; walking
  * and cart pulling are loaded looping. */
 /* ADDRESS: GOLDDETL 0x00403f30 */
+/* ADDRESS: GOLDDE 0x00404200 */
 void ch_PreloadCharacterMotions(char* obj, int n, ...)
 {
 	int i;

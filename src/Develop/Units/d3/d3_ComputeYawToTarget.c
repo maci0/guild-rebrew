@@ -11,6 +11,7 @@ extern float d3_UnitAxisVectors[3];
 /* ADDRESS: GOLD 0x00448ac0 */
 /* ADDRESS: GOLDTL 0x00444700 */
 /* ADDRESS: GOLDDETL 0x0043c490 */
+/* ADDRESS: GOLDDE 0x00448ac0 */
 float d3_ComputeYawToTarget(char* obj, float* target)
 {
 	float pos[4];

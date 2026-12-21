@@ -10,6 +10,7 @@
 /* ADDRESS: GOLD 0x004c4a20 */
 /* ADDRESS: GOLDTL 0x004c53e0 */
 /* ADDRESS: GOLDDETL 0x004b2da0 */
+/* ADDRESS: GOLDDE 0x004c4a20 */
 void cm_SendChangeDesire(void)
 {
 	char buf[0x9c];

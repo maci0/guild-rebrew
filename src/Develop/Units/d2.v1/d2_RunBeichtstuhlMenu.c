@@ -11,6 +11,7 @@ int main_RunFrameLoop(void*, int);
 int RegisterStatusText(char*, int, int);
 
 /* ADDRESS: GOLDDETL 0x00590d60 */
+/* ADDRESS: GOLDDE 0x005a2de0 */
 void d2_RunBeichtstuhlMenu(int building)
 {
 	int x;

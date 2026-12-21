@@ -80,6 +80,7 @@ char* d3_LoadFloorPatch(char*);
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0044b920 */
+/* ADDRESS: GOLDDE 0x0044b920 */
 int d3_int_io_LoadFloor(void)
 {
 	/* Stub: provider restored; native behavior and full C contract unrecovered. */
@@ -90,7 +91,7 @@ int d3_int_io_LoadFloor(void)
 /* ADDRESS: GOLDDETL 0x0043f5b0 */
 int d3_int_io_LoadFloor(char* stream, unsigned int version)
 {
-    int result;
+	int result;
 	FLOOR_DESC desc;
 	char skip[0x100];
 	char flag;

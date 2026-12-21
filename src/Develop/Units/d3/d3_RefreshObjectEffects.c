@@ -3,6 +3,7 @@ void d3_VisitSceneObjectsUntilStopped(int scene, int node, int flags, int callba
 void d3_DestroyEffect(int);
 
 /* ADDRESS: GOLD 0x00447f70 */
+/* ADDRESS: GOLDDE 0x00447f70 */
 unsigned char d3_RefreshObjectEffects(int obj, int* pair)
 {
 	int p;

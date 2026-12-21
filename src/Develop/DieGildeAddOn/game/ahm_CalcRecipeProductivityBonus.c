@@ -5,6 +5,7 @@
 /* clang-format on */
 
 /* ADDRESS: GOLDDETL 0x004d9300 */
+/* ADDRESS: GOLDDE 0x004eb130 */
 float ahm_CalcRecipeProductivityBonus(char* entity, int key)
 {
 	float* e;

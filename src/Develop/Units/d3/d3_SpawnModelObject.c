@@ -10,6 +10,7 @@ void d3_RegisterSceneObject(char* obj);
 void d3_DisposeObject(char* obj);
 
 /* ADDRESS: GOLD 0x00446e10 */
+/* ADDRESS: GOLDDE 0x00446e10 */
 char* d3_SpawnModelObject(char* parent, float* pos, float* rot, char* name)
 {
 	char* obj;

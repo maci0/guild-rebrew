@@ -41,6 +41,7 @@ void gm_TryRecordCrime(int, int, int, int, int);
 void io_FormatTextBuffer(char*, int, ...);
 
 /* ADDRESS: GOLDDETL 0x005bd4b0 */
+/* ADDRESS: GOLDDE 0x005cf8a0 */
 int gm_UseSpecialObject(Ent* ent, Cmd* cmd)
 {
 	char one;

@@ -14,6 +14,7 @@ extern int d2_LastTextHeight;
 
 /* ADDRESS: GOLDTL 0x004da1b0 */
 /* ADDRESS: GOLDDETL 0x004c6ea0 */
+/* ADDRESS: GOLDDE 0x004d8b50 */
 void d2_DrawElapsedTimer(void)
 {
 	char buf[0x80];

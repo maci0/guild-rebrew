@@ -7,6 +7,7 @@ extern int io_PolledLeftButtonPressed;
 extern int io_PolledRightButtonHeld;
 extern int io_PolledRightButtonPressed;
 /* ADDRESS: GOLD 0x004115b0 */
+/* ADDRESS: GOLDDE 0x004115b0 */
 void io_ClearInputAxes(unsigned char flags)
 {
 	if (io_SwapMouseButtonsFlag) {

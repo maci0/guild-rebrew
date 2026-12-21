@@ -69,6 +69,7 @@ void d3_SetObjectRotation(View* v, Vec3* r);
 /* clang-format on */
 
 /* ADDRESS: GOLDDETL 0x00515c40 */
+/* ADDRESS: GOLDDE 0x00527bb0 */
 void d3_SnapCameraToEntity(Ent* entity)
 {
 	Vec4 q;

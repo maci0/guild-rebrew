@@ -10,6 +10,7 @@ void m_ShutdownAllocator(void);
 
 /* ADDRESS: GOLDDETL 0x0051ff90 */
 /* ADDRESS: GOLD 0x00531c80 */
+/* ADDRESS: GOLDDE 0x00531c20 */
 void main_ShutdownClientSubsystems(void)
 {
 	tb_ShutdownTimer();
@@ -43,6 +44,7 @@ void d3_SetAnimDir(int);
 
 /* Inferred: initialize the Gold renderer, display window and 2D overlay. */
 /* ADDRESS: GOLD 0x00531cb0 */
+/* ADDRESS: GOLDDE 0x00531c50 */
 int main_InitGraphicsAndUi(int mode)
 {
 	MAIN_GRAPHICS_CONFIG config;

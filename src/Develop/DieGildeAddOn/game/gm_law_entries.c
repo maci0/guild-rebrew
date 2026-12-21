@@ -9,6 +9,7 @@
 
 /* ADDRESS: GOLDTL 0x004f4830 */
 /* ADDRESS: GOLDDETL 0x004e08f0 */
+/* ADDRESS: GOLDDE 0x004f2720 */
 int gm_GetLawEntry(int idx, void* dst)
 {
 	if (idx >= 0x1d) {
@@ -28,6 +29,7 @@ void he_NotifyLawChange(char* o, char* buf);
 /* ADDRESS: GOLD 0x004f27d0 */
 /* ADDRESS: GOLDTL 0x004f48e0 */
 /* ADDRESS: GOLDDETL 0x004e09a0 */
+/* ADDRESS: GOLDDE 0x004f27d0 */
 int gm_ApplyLawChange(char* msg)
 {
 	CM_SET_LAW_BODY* body;
@@ -55,6 +57,7 @@ extern char g_9a3825[];
 /* ADDRESS: GOLD 0x004f39e0 */
 /* ADDRESS: GOLDTL 0x004f5dd0 */
 /* ADDRESS: GOLDDETL 0x004e1bb0 */
+/* ADDRESS: GOLDDE 0x004f39e0 */
 int gm_SumStraftatSeverity(int entityId)
 {
 	GM_LAW_ENTRY buf;
@@ -87,6 +90,7 @@ float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned 
 /* ADDRESS: GOLD 0x004f4d30 */
 /* ADDRESS: GOLDTL 0x004f7120 */
 /* ADDRESS: GOLDDETL 0x004e2f00 */
+/* ADDRESS: GOLDDE 0x004f4d30 */
 int gm_GetStraftatEvidenceOffer(int id, short* referenceId, int* a2, short* outEntityId, int* outCode)
 {
 	int _sr_ret;

@@ -5,6 +5,7 @@
 
 /* SetEmitterVelocity: sets a particle emitter's velocity in hundredths. */
 /* ADDRESS: GOLD 0x0040f320 */
+/* ADDRESS: GOLDDE 0x0040f320 */
 int SetEmitterVelocity(char** handle, int* x, int* y, int* z)
 {
 	char* p;

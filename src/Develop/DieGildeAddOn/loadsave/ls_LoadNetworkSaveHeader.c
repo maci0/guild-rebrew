@@ -45,6 +45,7 @@ extern int lb_NetSessionStartYear;
 /* ADDRESS: GOLD 0x00532ae0 */
 /* ADDRESS: GOLDTL 0x00539600 */
 /* ADDRESS: GOLDDETL 0x00520e00 */
+/* ADDRESS: GOLDDE 0x00532a70 */
 int ls_LoadNetworkSaveHeader(void)
 {
 	char saveHeader[0xfc];

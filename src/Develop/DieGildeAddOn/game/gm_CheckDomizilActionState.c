@@ -14,6 +14,7 @@ int gm_StartFilteredEntitySearch(int a, int b, int c, int d, int id);
 /* ADDRESS: GOLD 0x0048e060 */
 /* ADDRESS: GOLDTL 0x0048d610 */
 /* ADDRESS: GOLDDETL 0x0047c4e0 */
+/* ADDRESS: GOLDDE 0x0048e070 */
 int gm_CheckDomizilActionState(ENTITY_RECORD* entity, int* out)
 {
 	int i;

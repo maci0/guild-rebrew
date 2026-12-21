@@ -10,6 +10,7 @@ typedef struct Vert {
 } Vert;
 
 /* ADDRESS: GOLDDETL 0x00443d10 */
+/* ADDRESS: GOLDDE 0x0044f700 */
 void d3_ReadMeshVertices(void* r, char* o)
 {
 	int i;

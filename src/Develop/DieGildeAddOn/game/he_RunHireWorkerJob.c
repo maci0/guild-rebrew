@@ -35,6 +35,7 @@ int gm_RandomMod(int);
 /* ADDRESS: GOLD 0x00554570 */
 /* ADDRESS: GOLDTL 0x0055c740 */
 /* ADDRESS: GOLDDETL 0x00542990 */
+/* ADDRESS: GOLDDE 0x00554320 */
 void he_RunHireWorkerJob(char* ctx)
 {
 	char text[0x400];

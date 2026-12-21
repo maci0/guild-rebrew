@@ -15,6 +15,7 @@ extern char str_rb[3];
 #define FAST_CHUNK_ROOT vfs_RootDir
 
 /* ADDRESS: GOLDDETL 0x00444db0 */
+/* ADDRESS: GOLDDE 0x004507a0 */
 void* vfs_OpenFastChunk(char* asset_path)
 {
 	int file_header_dword;

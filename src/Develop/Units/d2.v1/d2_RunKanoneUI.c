@@ -118,6 +118,7 @@ void d3_PrecacheAllSceneTextures(int);
 #endif
 /* ADDRESS: GOLDTL 0x00586c10 */
 /* ADDRESS: GOLDDETL 0x0056c8d0 */
+/* ADDRESS: GOLDDE 0x0057e270 */
 void d2_RunKanoneUI(BUILDING_RECORD* obj)
 {
 	int flags;

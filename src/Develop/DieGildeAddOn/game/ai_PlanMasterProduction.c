@@ -58,6 +58,7 @@ typedef struct Master47de Master47de;
 
 /* ADDRESS: GOLDTL 0x00483480 */
 /* ADDRESS: GOLDDETL 0x00472430 */
+/* ADDRESS: GOLDDE 0x00483fc0 */
 void ai_PlanMasterProduction(Master47de* master)
 {
 	int entityRecord;

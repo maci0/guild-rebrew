@@ -4,6 +4,7 @@
 /* clang-format on */
 
 /* ADDRESS: GOLDDETL 0x00406f30 */
+/* ADDRESS: GOLDDE 0x00407200 */
 int ch_FindNearbyWalkers(char* self, char** out)
 {
 	int count;

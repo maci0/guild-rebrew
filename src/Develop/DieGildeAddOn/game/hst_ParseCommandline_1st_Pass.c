@@ -21,6 +21,7 @@ void hst_ResetHistoryGroup(int n);
 #if defined(REBREW_GOLD)
 extern unsigned char hst_HistoryTextActive; /* 0x006f0724 */
 
+/* ADDRESS: GOLDDE 0x004b1f90 */
 void hst_SetHistoryScrollMode(unsigned char value)
 {
 	hst_HistoryTextActive = value;
@@ -42,6 +43,7 @@ int sprintf(char*, const char*, ...);
 /* ADDRESS: GOLD 0x004b1fa0 */
 /* ADDRESS: GOLDTL 0x004b20e0 */
 /* ADDRESS: GOLDDETL 0x004a0400 */
+/* ADDRESS: GOLDDE 0x004b1fa0 */
 int hst_ParseText_Fake_1st_Pass(char* out, int id)
 {
 	char buf[0x17d0];
@@ -95,8 +97,7 @@ int hst_ParseText_Fake_1st_Pass(char* out, int id)
 	}
 	/* clang-format on */
 #endif
-	if (id < 0x4800)
-	{
+	if (id < 0x4800) {
 		p = txt_TextEntries[id];
 		if (p == 0) {
 			return 0;
@@ -107,8 +108,7 @@ int hst_ParseText_Fake_1st_Pass(char* out, int id)
 		}
 		strncpy(buf, p, 0x17c0);
 	}
-	else
-	{
+	else {
 		strcpy(buf, (char*) id);
 	}
 	p = buf;
@@ -154,6 +154,7 @@ int hst_ParseText_Fake_1st_Pass(char* out, int id)
 /* ADDRESS: GOLD 0x004b2380 */
 /* ADDRESS: GOLDTL 0x004b24c0 */
 /* ADDRESS: GOLDDETL 0x004a07e0 */
+/* ADDRESS: GOLDDE 0x004b2380 */
 Slot* hst_ParseCommandline_1st_Pass(int id)
 {
 	char buf[0x17d0];
@@ -351,6 +352,7 @@ __inline static void fill0(char* dst, int size)
 /* ADDRESS: GOLD 0x004b2530 */
 /* ADDRESS: GOLDTL 0x004b2670 */
 /* ADDRESS: GOLDDETL 0x004a0990 */
+/* ADDRESS: GOLDDE 0x004b2530 */
 int hst_ParseCommandline_2nd_Pass(int textRef)
 {
 #if defined(REBREW_GOLDDETL)

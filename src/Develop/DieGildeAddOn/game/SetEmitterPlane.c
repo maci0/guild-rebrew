@@ -16,6 +16,7 @@ extern char* evt_CurrentScript;
 
 /* ADDRESS: GOLDTL 0x00410380 */
 /* ADDRESS: GOLDDETL 0x0040f180 */
+/* ADDRESS: GOLDDE 0x0040f470 */
 int SetEmitterPlane(void** pp, int* normalX, int* normalY, int* normalZ, int* distance)
 {
 	void* obj;

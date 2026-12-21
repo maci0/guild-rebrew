@@ -72,6 +72,7 @@ int ai_StartZunftLevel3(int a1, char* e, int a3, char* out);
 
 /* ADDRESS: GOLDTL 0x004a1130 */
 /* ADDRESS: GOLDDETL 0x0048fb60 */
+/* ADDRESS: GOLDDE 0x004a16f0 */
 int am_RegisterGameMethods(char* e)
 {
 	AM_METHOD d;

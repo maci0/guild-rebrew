@@ -2,6 +2,7 @@
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
 
 /* ADDRESS: GOLDDETL 0x004b4d40 */
+/* ADDRESS: GOLDDE 0x004c69c0 */
 int cm_ChkCutsceneReady(char* command)
 {
 	int i;

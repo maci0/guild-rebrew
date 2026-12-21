@@ -6,6 +6,7 @@ ENTITY_SLOT* gm_LookupEntityRecordIn32SlotTable(int);
 
 /* ADDRESS: GOLDTL 0x004d85c0 */
 /* ADDRESS: GOLDDETL 0x004c52b0 */
+/* ADDRESS: GOLDDE 0x004d6f60 */
 void gm_CancelEntityActionQueue(int* request)
 {
 	ENTITY_SLOT* record;

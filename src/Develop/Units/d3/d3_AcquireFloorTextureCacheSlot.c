@@ -1,5 +1,6 @@
 #include "Develop/Units/d3/d3_gold_cache_views.h"
 /* ADDRESS: GOLD 0x0043faa0 */
+/* ADDRESS: GOLDDE 0x0043faa0 */
 void* d3_AcquireFloorTextureCacheSlot(void)
 {
 	char* slot;

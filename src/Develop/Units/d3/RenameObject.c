@@ -3,6 +3,7 @@
 #pragma intrinsic(strlen, strcpy, strcat)
 
 /* ADDRESS: GOLDDETL 0x0040ebd0 */
+/* ADDRESS: GOLDDE 0x0040eec0 */
 int RenameObject(int* destinationNameRef, int* sourceNameRef)
 {
 	char* destinationName;

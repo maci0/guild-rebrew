@@ -7,6 +7,7 @@
 /* ADDRESS: GOLDDETL 0x004b0770 */
 /* ADDRESS: GOLD 0x004c23f0 */
 /* ADDRESS: GOLDTL 0x004c2c50 */
+/* ADDRESS: GOLDDE 0x004c23f0 */
 void msx_OverrideMusicTrack(char* snd)
 {
 	if (msx_MusicOverrideActive == 0) {

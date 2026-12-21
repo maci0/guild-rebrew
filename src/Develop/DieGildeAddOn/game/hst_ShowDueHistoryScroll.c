@@ -8,6 +8,7 @@ void cm_RequestSysMessage(int, int*);
 void cm_StepCommandQueue(void);
 
 /* ADDRESS: GOLDDETL 0x004a1dc0 */
+/* ADDRESS: GOLDDE 0x004b3960 */
 void hst_ShowDueHistoryScroll(int mode)
 {
 	int buf[0x1f];

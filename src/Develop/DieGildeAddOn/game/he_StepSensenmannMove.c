@@ -20,6 +20,7 @@ void d3_SetNodePosition(char*, float*);
 
 /* ADDRESS: GOLDTL 0x00558680 */
 /* ADDRESS: GOLDDETL 0x0053e9e0 */
+/* ADDRESS: GOLDDE 0x00550370 */
 int he_StepSensenmannMove(HE_ACTION_RECORD* action)
 {
 	int saved;

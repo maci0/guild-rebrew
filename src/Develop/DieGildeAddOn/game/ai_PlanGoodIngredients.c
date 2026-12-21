@@ -4,11 +4,11 @@
 #include "Develop/DieGildeAddOn/game/production_goods.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
-
 int ai_PlanGoodIngredients(char* actor, int* goodsPlan);
 
 /* ADDRESS: GOLDTL 0x004868d0 */
 /* ADDRESS: GOLDDETL 0x00475880 */
+/* ADDRESS: GOLDDE 0x00487410 */
 int ai_PlanGoodIngredients(char* actor, int* goodsPlan)
 {
 	int* ingredient_request_index_ptr;

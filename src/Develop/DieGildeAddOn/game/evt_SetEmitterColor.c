@@ -1,6 +1,7 @@
 #include "Develop/DieGildeAddOn/game/client_script_runtime.h"
 #include "Develop/Units/m_alloc/m_alloc_checks.h"
 
+/* ADDRESS: GOLDDE 0x0040f560 */
 int evt_SetEmitterColor(char** a, char* r, char* g, char* b, char* al)
 {
 	char* e;

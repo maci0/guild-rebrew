@@ -4,6 +4,7 @@
 /* ADDRESS: GOLDDETL 0x0041f740 */
 /* ADDRESS: GOLD 0x00426450 */
 /* ADDRESS: GOLDTL 0x004228c0 */
+/* ADDRESS: GOLDDE 0x00426450 */
 char* sb_FindSampleBank(char* sample_slot)
 {
 	SB_SAMPLE_BANK* bank;

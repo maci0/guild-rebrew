@@ -33,6 +33,7 @@ extern int gm_GenerateLoanOffers(char*, short*, int, int*);
 /* ADDRESS: GOLD 0x0049eec0 */
 /* ADDRESS: GOLDTL 0x0049e900 */
 /* ADDRESS: GOLDDETL 0x0048d330 */
+/* ADDRESS: GOLDDE 0x0049eec0 */
 int ai_StartKreditNehmen(int code, short* target, char* ent, char* out1, char* out2)
 {
 #if defined(REBREW_GOLDDETL)

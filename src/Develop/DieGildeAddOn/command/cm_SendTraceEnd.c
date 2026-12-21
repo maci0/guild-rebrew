@@ -8,6 +8,7 @@
 /* ADDRESS: GOLD 0x004c4580 */
 /* ADDRESS: GOLDTL 0x004c4ef0 */
 /* ADDRESS: GOLDDETL 0x004b2900 */
+/* ADDRESS: GOLDDE 0x004c4580 */
 void cm_SendTraceEnd(char* source)
 {
 	char buf[0x9c];

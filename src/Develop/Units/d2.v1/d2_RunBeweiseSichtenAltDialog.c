@@ -98,6 +98,7 @@ int d2_RunBeweiseSichtenDialog(char*, char*);
 /* ADDRESS: GOLDTL 0x005da820 */
 /* ADDRESS: GOLDDETL 0x005bbdc0 */
 /* ADDRESS: GOLD 0x005ce2f0 */
+/* ADDRESS: GOLDDE 0x005ce1a0 */
 int d2_RunBeweiseSichtenAltDialog(char* e, char* request)
 {
 #if defined(REBREW_GOLD)

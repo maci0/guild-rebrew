@@ -21,6 +21,7 @@ extern s_7e2ac0 he_ActionJobNames[48];
 /* clang-format on */
 
 /* ADDRESS: GOLDDETL 0x00519430 */
+/* ADDRESS: GOLDDE 0x0052b350 */
 int he_RegisterActionMeta(int key, char* name, int a, int v, int w)
 {
 	int i;

@@ -14,6 +14,7 @@ char* gm_QueryEntities(int, int, int, int, int);
 int gm_SumQueryEntryValues(int a, char b);
 
 /* ADDRESS: GOLDDETL 0x004801f0 */
+/* ADDRESS: GOLDDE 0x00491d80 */
 int ai_EvalSteuernLaw0f(char* entity, char* unused, int* out)
 {
 	GM_LAW_ENTRY info;

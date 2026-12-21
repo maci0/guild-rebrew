@@ -19,6 +19,7 @@ extern D2_FORM_RECORD d2_Forms[];
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00475b70 */
+/* ADDRESS: GOLDDE 0x00475b80 */
 int d2_GetWindowListItem(int group, int item, int index)
 {
 	GOLD_GUI_WINDOW* p;

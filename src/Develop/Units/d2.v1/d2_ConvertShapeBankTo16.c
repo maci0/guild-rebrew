@@ -14,6 +14,7 @@ int d2_AppendShapeToBank(Shape* shape, Bank* bank);
  * header decides whether the clone is placed before or after the base region.
  * a2 == 0 frees the source. Returns 0 for a record without a payload. */
 /* ADDRESS: GOLDTL 0x00479660 */
+/* ADDRESS: GOLDDE 0x0047c410 */
 void* d2_ConvertShapeBankTo16(D2_SHAPE_BANK* bank, int mode, int keepOriginal)
 {
 	int _t312;

@@ -7,6 +7,7 @@ int* lb_GetPlayerList(void);
 int cm_RequestPreloadSceneEntry(int);
 
 /* ADDRESS: GOLDDETL 0x00579180 */
+/* ADDRESS: GOLDDE 0x0058ad20 */
 void d3_FlushLoadAndPreloadQueue(void)
 {
 	int h;

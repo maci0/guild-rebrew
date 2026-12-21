@@ -53,6 +53,7 @@ void d2_UnlockSurface(Target* t);
 #endif
 
 /* ADDRESS: GOLD 0x00479600 */
+/* ADDRESS: GOLDDE 0x00479610 */
 int d2_BlitSurfaceToTexture(int x, int y, int w, int h, Target* t, int sx, int sy, char* src)
 {
 #if defined(REBREW_GOLD)

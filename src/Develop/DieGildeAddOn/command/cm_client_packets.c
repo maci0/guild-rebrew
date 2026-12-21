@@ -9,6 +9,7 @@ typedef struct {
 /* ADDRESS: GOLDDETL 0x004b2850 */
 /* ADDRESS: GOLD 0x004c44d0 */
 /* ADDRESS: GOLDTL 0x004c4e40 */
+/* ADDRESS: GOLDDE 0x004c44d0 */
 void cm_RequestSendGameHeader(int totalBytes)
 {
 	char buf[0x9c];
@@ -21,6 +22,7 @@ void cm_RequestSendGameHeader(int totalBytes)
 /* ADDRESS: GOLD 0x004c5260 */
 /* ADDRESS: GOLDTL 0x004c5d20 */
 /* ADDRESS: GOLDDETL 0x004b35e0 */
+/* ADDRESS: GOLDDE 0x004c5260 */
 void cm_SendCreateAction0x38(int actor_id, int target_id)
 {
 	char buf[0x9c];
@@ -34,6 +36,7 @@ void cm_SendCreateAction0x38(int actor_id, int target_id)
 /* ADDRESS: GOLD 0x004c54e0 */
 /* ADDRESS: GOLDTL 0x004c5fa0 */
 /* ADDRESS: GOLDDETL 0x004b3860 */
+/* ADDRESS: GOLDDE 0x004c54e0 */
 void cm_SendSetGebUpgrade(int building_id)
 {
 	char buf[0x9c];
@@ -48,6 +51,7 @@ void cm_SendSetGebUpgrade(int building_id)
 /* ADDRESS: GOLD 0x004c61b0 */
 /* ADDRESS: GOLDTL 0x004c6d30 */
 /* ADDRESS: GOLDDETL 0x004b4530 */
+/* ADDRESS: GOLDDE 0x004c61b0 */
 void cm_RequestAhmCommand(CM_AHM_COMMAND_BODY* source)
 {
 	char buf[0x9c];

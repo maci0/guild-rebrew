@@ -4,6 +4,7 @@
 
 int gm_ReplaceCardSlot(int, int);
 
+/* ADDRESS: GOLDDE 0x004a8630 */
 void gm_ReplacePlayerCardSlot(int slotIdx)
 {
 	gm_ReplaceCardSlot(*(int*) &gm_CardGameState + 4, slotIdx);

@@ -25,6 +25,7 @@ extern D2_ANIM_SLOT_TL d2_AnimationSlots[48];
 
 /* ADDRESS: GOLDTL 0x0047a090 */
 /* ADDRESS: GOLDDETL 0x00469340 */
+/* ADDRESS: GOLDDE 0x0047cb90 */
 void d2_UpdateAnimations(void)
 {
 #if defined(REBREW_GOLD)

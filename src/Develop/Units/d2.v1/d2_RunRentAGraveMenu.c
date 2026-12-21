@@ -23,6 +23,7 @@ int d2_RunRentGraveDialog(char*, int, unsigned char);
 int main_RunFrameLoop(void*, int);
 
 /* ADDRESS: GOLDDETL 0x00572950 */
+/* ADDRESS: GOLDDE 0x00584410 */
 void d2_RunRentAGraveMenu(char* input, Req* s)
 {
 	int ids[2];

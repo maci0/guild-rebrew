@@ -50,6 +50,7 @@ typedef struct D3_CLIP_VERTEX {
 /* Clips the vertex list in the first list buffer against the planes of a0
  * (Sutherland-Hodgman), alternating the two list buffers at 0xfc4c60. */
 /* ADDRESS: GOLD 0x00439c90 */
+/* ADDRESS: GOLDDE 0x00439c90 */
 int d3_ClipVertexList(unsigned int* a0)
 {
 	unsigned int pi;
@@ -140,6 +141,7 @@ int d3_ClipVertexList(unsigned int* a0)
 
 /* Inferred name and placement; this removes a list node, not its hierarchy. */
 /* ADDRESS: GOLDDETL 0x00432a40 */
+/* ADDRESS: GOLDDE 0x0043cab0 */
 void d3_RemoveObjectFromList(D3_OBJECT* object)
 {
 	switch (object->art) {
@@ -205,6 +207,7 @@ void d3_ReleaseObjectResources(char* o)
 
 /* Inferred name and placement; native draw-part providers remain separate. */
 /* ADDRESS: GOLDDETL 0x00432c90 */
+/* ADDRESS: GOLDDE 0x0043cd80 */
 void d3_CleanupObjectDrawData(D3_OBJECT* object)
 {
 	int i;
@@ -230,6 +233,7 @@ void d3_CleanupObjectDrawData(D3_OBJECT* object)
 }
 
 /* ADDRESS: GOLDDETL 0x00432fb0 */
+/* ADDRESS: GOLDDE 0x0043d0e0 */
 void d3_UnlinkObject(D3_OBJECT* object)
 {
 	if (object->naechstes != 0) {
@@ -256,6 +260,7 @@ void d3_UnlinkObject(D3_OBJECT* object)
 }
 
 /* ADDRESS: GOLDDETL 0x0043b030 */
+/* ADDRESS: GOLDDE 0x00447190 */
 char d3_DestroyObject(D3_OBJECT* object)
 {
 	if (object != 0) {
@@ -276,6 +281,7 @@ void d3_ReleaseResourceSlot(char*);
 #else
 #endif
 /* ADDRESS: GOLDDETL 0x0044c340 */
+/* ADDRESS: GOLDDE 0x0045ccd0 */
 void d3_CleanupObjectAuxSlots(D3_OBJECT* object)
 {
 	int i;

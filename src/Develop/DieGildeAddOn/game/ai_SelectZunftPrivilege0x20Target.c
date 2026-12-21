@@ -24,6 +24,7 @@ unsigned short gm_RandomMod(int n);
 
 /* ADDRESS: GOLDTL 0x0049fe50 */
 /* ADDRESS: GOLDDETL 0x0048e880 */
+/* ADDRESS: GOLDDE 0x004a0410 */
 int ai_SelectZunftPrivilege0x20Target(char* e)
 {
 	float sum;

@@ -58,6 +58,7 @@ void io_SetMouseCursorPos(int x, int y);
 
 /* ADDRESS: GOLDTL 0x0059a340 */
 /* ADDRESS: GOLDDETL 0x0057f660 */
+/* ADDRESS: GOLDDE 0x00591520 */
 void d2_RunWorldHudLoop(void)
 {
 	int season;

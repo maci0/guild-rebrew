@@ -17,6 +17,7 @@ void sv_ClearObjectSelection(void);
 
 /* ADDRESS: GOLD 0x00594260 */
 /* ADDRESS: GOLDDETL 0x005822c0 */
+/* ADDRESS: GOLDDE 0x00594180 */
 void d2_OpenUeberfallDialog(char* a)
 {
 	if (d2_CheckOwnerBlocked(a) == 0) {

@@ -7,6 +7,7 @@ void io_FormatTextBuffer(void*, int, int);
 void d2_ShowPrivilegMessage(void*, int, int);
 
 /* ADDRESS: GOLDDETL 0x004e3ab0 */
+/* ADDRESS: GOLDDE 0x004f58e0 */
 int gm_HandleLoanCapRank6Privilege(void* entity, void* context)
 {
 	char buf[0x200];

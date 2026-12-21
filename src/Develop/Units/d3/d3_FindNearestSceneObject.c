@@ -3,6 +3,7 @@ double sqrt(double);
 void d3_TransformPoint(int, int, float*);
 
 /* ADDRESS: GOLDDETL 0x0057df70 */
+/* ADDRESS: GOLDDE 0x0058fe10 */
 int d3_FindNearestSceneObject(float* pos, int* list)
 {
 	float best;

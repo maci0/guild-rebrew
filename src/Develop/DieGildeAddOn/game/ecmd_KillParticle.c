@@ -5,6 +5,7 @@ void evt_LogScriptError(int, int, int);
 
 extern char* evt_CurrentScript;
 /* ADDRESS: GOLD 0x0040edc0 */
+/* ADDRESS: GOLDDE 0x0040edc0 */
 int ecmd_KillParticle(int* p)
 {
 	int g;
@@ -21,8 +22,8 @@ int ecmd_KillParticle(int* p)
 #else
 extern char* evt_CurrentScript;
 
-#include "Develop/Units/Error/error.h"
 #include "Develop/DieGildeAddOn/command/command_internal.h"
+#include "Develop/Units/Error/error.h"
 #include "Develop/Units/m_alloc/m_alloc_checks.h"
 int d3_FreeMeshObject(int);
 int evt_LogScriptError(void*, int, char*);

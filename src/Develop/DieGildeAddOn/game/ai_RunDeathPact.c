@@ -14,6 +14,7 @@ void cm_SendCopyEntityData(char* msg);
 /* ADDRESS: GOLD 0x004905f0 */
 /* ADDRESS: GOLDTL 0x0048fba0 */
 /* ADDRESS: GOLDDETL 0x0047ea70 */
+/* ADDRESS: GOLDDE 0x00490600 */
 int ai_RunDeathPact(char* actor, char* home, int req, char* out)
 {
 	char msg[0xf8];

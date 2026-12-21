@@ -29,6 +29,7 @@ int d2_BuildPersonStatusDesc(Action2cCandidate* s);
 int gm_MatchesTargetFilter(unsigned short, unsigned short, unsigned char*, int);
 
 /* ADDRESS: GOLDDETL 0x005ad5c0 */
+/* ADDRESS: GOLDDE 0x005bf7c0 */
 int d2_CollectAction2cCandidates(unsigned short* who, unsigned int max, Action2cCandidate* out, int kind)
 {
 	int result;

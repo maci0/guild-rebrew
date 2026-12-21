@@ -4,6 +4,7 @@
 /* clang-format on */
 
 /* ADDRESS: GOLD 0x00454060 */
+/* ADDRESS: GOLDDE 0x00454070 */
 void d3_InvertMatrix4x4(float* a, float* out)
 {
 	double p, q, r, s, t;

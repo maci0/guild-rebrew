@@ -20,6 +20,7 @@ int gm_GetTypeProductValue(int);
 /* ADDRESS: GOLD 0x0049f5c0 */
 /* ADDRESS: GOLDTL 0x0049f000 */
 /* ADDRESS: GOLDDETL 0x0048da30 */
+/* ADDRESS: GOLDDE 0x0049f5c0 */
 unsigned int ai_StartChangeProfession(int a0, char* a1, int a2, int* a3, int* a4)
 {
 	int season_treasury;

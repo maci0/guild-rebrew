@@ -31,6 +31,7 @@ void io_FormatTextBuffer(char*, int, ...);
 void he_PostEntityMessage(int, int, char*, int, int, char*);
 
 /* ADDRESS: GOLDDETL 0x00562360 */
+/* ADDRESS: GOLDDE 0x00573d30 */
 void he_SendZigeunerMsg9f(char* a, char* b)
 {
 	struct msg m;

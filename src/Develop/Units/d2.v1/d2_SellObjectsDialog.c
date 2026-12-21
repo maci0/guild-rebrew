@@ -12,6 +12,7 @@ int d2_ShowModalMessageBox(char*, int);
 void cm_RequestMoveCredits(int, int, char, int);
 
 /* ADDRESS: GOLDDETL 0x0059c4b0 */
+/* ADDRESS: GOLDDE 0x005ae570 */
 void d2_SellObjectsDialog(int n, char** items)
 {
 	char buf[0x400];

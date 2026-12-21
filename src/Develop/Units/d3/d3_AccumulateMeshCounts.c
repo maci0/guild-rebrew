@@ -1,4 +1,5 @@
 /* ADDRESS: GOLD 0x0044f5f0 */
+/* ADDRESS: GOLDDE 0x0044ecb0 */
 void d3_AccumulateMeshCounts(int unused, int* a)
 {
 	(void) unused;

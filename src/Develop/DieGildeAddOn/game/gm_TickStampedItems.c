@@ -27,6 +27,7 @@ void he_PostEntityMessage(int, int, char*, int, int, char*);
 /* ADDRESS: GOLDTL 0x005c6310 */
 /* ADDRESS: GOLDDETL 0x005a8590 */
 /* ADDRESS: GOLD 0x005ba8a0 */
+/* ADDRESS: GOLDDE 0x005ba750 */
 void gm_TickStampedItems(void)
 {
 	char text[0x400];

@@ -3,6 +3,7 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* clang-format on */
 
+/* ADDRESS: GOLDDE 0x004bf410 */
 void d2_ClearRouteMarkerSlot(int index)
 {
 	d2_DestroyGuiElement(d2_RadioSlots[index].id);

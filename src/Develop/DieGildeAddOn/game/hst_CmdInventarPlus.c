@@ -10,6 +10,7 @@ ENTITY_SLOT* gm_LookupEntityRecordById(int);
 int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 
 /* ADDRESS: GOLDDETL 0x004a00f0 */
+/* ADDRESS: GOLDDE 0x004b1c90 */
 int hst_CmdInventarPlus(char* tbl, int idx, char* arg)
 {
 	ENTITY_SLOT* e;

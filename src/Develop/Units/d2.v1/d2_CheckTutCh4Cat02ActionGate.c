@@ -7,6 +7,7 @@
 /* clang-format on */
 
 /* ADDRESS: GOLDDETL 0x00565650 */
+/* ADDRESS: GOLDDE 0x00577020 */
 int d2_CheckTutCh4Cat02ActionGate(int* m)
 {
 	if (m[0] == 0x2b && m[1] != 0 &&

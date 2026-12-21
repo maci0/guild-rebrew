@@ -32,6 +32,7 @@ void he_FreeAction(char*);
 void cm_SendCopyEntityData(struct msg*);
 
 /* ADDRESS: GOLDDETL 0x0052f790 */
+/* ADDRESS: GOLDDE 0x00541170 */
 void he_RestartAction0xa6(void)
 {
 	struct msg req_msg;

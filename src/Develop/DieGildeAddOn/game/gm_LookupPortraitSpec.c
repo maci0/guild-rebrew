@@ -14,6 +14,7 @@ typedef struct {
 } CHARACTER_PORTRAIT_SPEC;
 
 /* ADDRESS: GOLD 0x004fb390 */
+/* ADDRESS: GOLDDE 0x004fb390 */
 CHARACTER_PORTRAIT_SPEC* gm_LookupPortraitSpec(unsigned int player)
 {
 	CHARACTER_PORTRAIT_SPEC* table;

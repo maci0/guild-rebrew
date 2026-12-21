@@ -1,4 +1,5 @@
 /* ADDRESS: GOLD 0x00454030 */
+/* ADDRESS: GOLDDE 0x00454040 */
 void d3_TransposeMatrix4x4(int* src, int* dst)
 {
 	int i;

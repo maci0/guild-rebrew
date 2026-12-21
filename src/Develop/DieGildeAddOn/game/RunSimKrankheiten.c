@@ -48,6 +48,7 @@ void he_FreeAction(char*);
  * order and rolls an illness for each one. */
 /* ADDRESS: GOLDDETL 0x0053d230 */
 /* ADDRESS: GOLDTL 0x00556ed0 */
+/* ADDRESS: GOLDDE 0x0054ebd0 */
 void RunSimKrankheiten(char* s)
 {
 	float x;

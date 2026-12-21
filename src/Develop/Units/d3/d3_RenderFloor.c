@@ -3,6 +3,7 @@
 #include "Develop/Units/d3/d3_floor_gold.h"
 #include "Develop/Units/d3/d3_object.h"
 /* ADDRESS: GOLD 0x004439e0 */
+/* ADDRESS: GOLDDE 0x004439e0 */
 int d3_RenderFloor(void)
 {
 	int* fp;

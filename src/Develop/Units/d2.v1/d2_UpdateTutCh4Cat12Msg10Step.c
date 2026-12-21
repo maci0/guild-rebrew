@@ -34,6 +34,7 @@ extern int* d2_TutorialState;
 /* clang-format on */
 
 /* ADDRESS: GOLDDETL 0x005651d0 */
+/* ADDRESS: GOLDDE 0x00576ba0 */
 int d2_UpdateTutCh4Cat12Msg10Step(int* ev)
 {
 	struct item* p;

@@ -24,6 +24,7 @@ void ReportClientMessage(char*);
 
 /* ADDRESS: GOLDTL 0x00515010 */
 /* ADDRESS: GOLDDETL 0x004ffa80 */
+/* ADDRESS: GOLDDE 0x00511890 */
 void init_AssignBuildingNames(void)
 {
 	int cnt;

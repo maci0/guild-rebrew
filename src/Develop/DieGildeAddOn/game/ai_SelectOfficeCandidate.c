@@ -15,6 +15,7 @@ struct OFFICE_SLOT_INFO {
 
 /* ADDRESS: GOLDTL 0x004aae50 */
 /* ADDRESS: GOLDDETL 0x00499190 */
+/* ADDRESS: GOLDDE 0x004aad30 */
 int ai_SelectOfficeCandidate(int officeKey, unsigned short* referenceId, int* candidateIds, int* unusedOut)
 {
 	float score[4];

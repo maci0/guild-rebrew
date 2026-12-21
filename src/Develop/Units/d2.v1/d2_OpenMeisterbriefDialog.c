@@ -28,6 +28,7 @@ char* he_StartHandlungSearch(int, int, int, int, int);
 char* he_fn_Handlung(void);
 
 /* ADDRESS: GOLDDETL 0x005b0f80 */
+/* ADDRESS: GOLDDE 0x005c3200 */
 void d2_OpenMeisterbriefDialog(unsigned char* obj)
 {
 	Player* me;

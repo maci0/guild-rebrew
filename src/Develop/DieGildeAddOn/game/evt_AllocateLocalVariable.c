@@ -10,6 +10,7 @@ char* evt_RequestScriptExit(char* obj);
 /* ADDRESS: GOLDTL 0x00425ec0 */
 /* ADDRESS: GOLD 0x004276a0 */
 /* ADDRESS: GOLDDETL 0x00420990 */
+/* ADDRESS: GOLDDE 0x004276a0 */
 char* evt_AllocateLocalVariable(char* obj, int mode, int size, char* name)
 {
 	int* slot;

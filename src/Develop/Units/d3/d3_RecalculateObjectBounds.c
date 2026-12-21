@@ -30,6 +30,7 @@ typedef struct MeshBox {
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0044ce40 */
+/* ADDRESS: GOLDDE 0x0044ce40 */
 void d3_RecalculateObjectBounds(D3_MESH* object)
 {
 	float radius;

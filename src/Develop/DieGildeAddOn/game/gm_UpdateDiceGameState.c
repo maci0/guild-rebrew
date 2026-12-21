@@ -1,4 +1,5 @@
 /* ADDRESS: GOLD 0x00493a30 */
+/* ADDRESS: GOLDDE 0x00493a40 */
 void gm_UpdateDiceGameState(unsigned char* game)
 {
 	int state;

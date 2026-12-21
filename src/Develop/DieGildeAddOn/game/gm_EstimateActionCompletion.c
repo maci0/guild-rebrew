@@ -24,6 +24,7 @@ void gm_AddTime(GAME_TIMESTAMP* t, int a, int b, int c);
 
 /* Inferred name; native Gold action completion fraction and timestamp. */
 /* ADDRESS: GOLD 0x00504510 */
+/* ADDRESS: GOLDDE 0x00504510 */
 float gm_EstimateActionCompletion(int idx, GAME_TIMESTAMP* out)
 {
 	int r;

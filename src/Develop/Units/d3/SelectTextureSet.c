@@ -95,6 +95,7 @@ void d3_ReleaseTexture(Tex*);
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00446f30 */
+/* ADDRESS: GOLDDE 0x00446f30 */
 char SelectTextureSet(SelectTexEnt* e, SelectTexObj* o, unsigned char lod, char refresh)
 {
 	char ok;

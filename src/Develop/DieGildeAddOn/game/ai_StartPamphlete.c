@@ -20,6 +20,7 @@ char* gm_QueryEntities(int, int, int, int, int);
 
 /* ADDRESS: GOLDTL 0x0049cb20 */
 /* ADDRESS: GOLDDETL 0x0048b560 */
+/* ADDRESS: GOLDDE 0x0049d0f0 */
 int ai_StartPamphlete(int unused_method, char* e, int busy, Msg* out1, Msg* out2)
 {
 	Msg a;

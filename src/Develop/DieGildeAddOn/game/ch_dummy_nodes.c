@@ -16,6 +16,7 @@ int ch_CollectMatchingDummyNodes(char*, CH_DUMMY_PICKS*);
 /* ADDRESS: GOLD 0x00406340 */
 /* ADDRESS: GOLDTL 0x00406ee0 */
 /* ADDRESS: GOLDDETL 0x00406080 */
+/* ADDRESS: GOLDDE 0x00406340 */
 int ch_CollectMatchingDummyNodes(char* object, CH_DUMMY_PICKS* picks)
 {
 	char names[15][64] = {
@@ -55,6 +56,7 @@ int ch_CollectMatchingDummyNodes(char* object, CH_DUMMY_PICKS* picks)
 /* ADDRESS: GOLD 0x00406790 */
 /* ADDRESS: GOLDTL 0x00407330 */
 /* ADDRESS: GOLDDETL 0x004064d0 */
+/* ADDRESS: GOLDDE 0x00406790 */
 char* ch_SelectRandomDummy(void)
 {
 	CH_DUMMY_PICKS p;

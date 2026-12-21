@@ -15,6 +15,7 @@ typedef struct GOLD_REFRESH_PAGES {
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00411b70 */
+/* ADDRESS: GOLDDE 0x00411b70 */
 int d3_RemoveObjectAnim(char* model)
 {
 	GOLD_REFRESH_PAGES* pages;

@@ -6,6 +6,7 @@ void d3_UpdateObjectLighting(char*);
 void d3_AttachObjectBone(char*, char*);
 extern int d3_CurrentContextIndex;
 /* ADDRESS: GOLD 0x00406c60 */
+/* ADDRESS: GOLDDE 0x00406c60 */
 void ch_SetAttachedObject(char* owner, int selector, int id)
 {
 	char** slot = 0;

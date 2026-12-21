@@ -35,6 +35,7 @@ int d3_CreateObjectAnimation(char* obj, Flags4cf450 fl, int n, void* ents);
 
 /* ADDRESS: GOLDTL 0x00414d20 */
 /* ADDRESS: GOLDDETL 0x004132d0 */
+/* ADDRESS: GOLDDE 0x004136d0 */
 int d3_StartCameraFlight(int duration, int count, ...)
 {
 	Ent4cf450 keyframes[64];
@@ -211,8 +212,8 @@ int d3_StartCameraFlight(int duration, int count, ...)
 		keyframe_index++;
 	}
 	keyframes[keyframe_index].type = 0;
-	d3_ActiveCameraAnimation = d3_CreateObjectAnimation((char*) active_camera, animation_flags,
-		resolved_waypoint_count + 1, keyframes);
+	d3_ActiveCameraAnimation =
+		d3_CreateObjectAnimation((char*) active_camera, animation_flags, resolved_waypoint_count + 1, keyframes);
 	d3_CameraAnimating = 1;
 	return 1;
 }

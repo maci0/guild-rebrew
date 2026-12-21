@@ -19,6 +19,7 @@ int gm_RandomMod(int n);
 /* ADDRESS: GOLD 0x00491850 */
 /* ADDRESS: GOLDTL 0x00490e20 */
 /* ADDRESS: GOLDDETL 0x0047fcd0 */
+/* ADDRESS: GOLDDE 0x00491860 */
 int ai_EvaluateLaw0x0a(char* actor, int unused, int* outValue)
 {
 	GM_LAW_ENTRY lawInfo;

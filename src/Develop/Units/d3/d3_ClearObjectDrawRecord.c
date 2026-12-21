@@ -10,6 +10,7 @@ typedef struct GOLD_RESET_COLOR {
 void d3_ChangeObjectTransparency(void*, void*, GOLD_RESET_COLOR);
 
 /* ADDRESS: GOLD 0x0043cc90 */
+/* ADDRESS: GOLDDE 0x0043cc90 */
 void d3_ClearObjectDrawRecord(char* record)
 {
 	char* model;

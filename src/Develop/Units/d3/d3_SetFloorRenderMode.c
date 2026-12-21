@@ -5,6 +5,7 @@ void d3_InitFloorGeometryBuffers(int);
 void d3_RebuildFloorLightMask(int);
 
 /* ADDRESS: GOLD 0x00446dc0 */
+/* ADDRESS: GOLDDE 0x00446dc0 */
 void d3_SetFloorRenderMode(int obj, unsigned char tag, unsigned char flag)
 {
 	unsigned char cur;

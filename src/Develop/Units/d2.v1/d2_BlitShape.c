@@ -27,6 +27,7 @@ void d2_ClearLastSpriteSize(int, int, int, Spr*);
 void d2_ClearDrawnShapeSize(int, int, int, Spr*);
 
 /* ADDRESS: GOLDTL 0x00478fc0 */
+/* ADDRESS: GOLDDE 0x0047bd70 */
 int d2_BlitShape(int x, int y, Surf* s, Spr* spr)
 {
 	int saved;

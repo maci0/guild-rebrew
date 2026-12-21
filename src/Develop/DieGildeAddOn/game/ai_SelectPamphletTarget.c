@@ -9,6 +9,7 @@ int he_HasNoActiveAction0x88(ENTITY_RECORD* t, char* e);
 double gm_RandomFloat01(void);
 
 /* ADDRESS: GOLDDETL 0x004989e0 */
+/* ADDRESS: GOLDDE 0x004aa580 */
 int ai_SelectPamphletTarget(char* actor, char* unused, char* out)
 {
 	int cnt;

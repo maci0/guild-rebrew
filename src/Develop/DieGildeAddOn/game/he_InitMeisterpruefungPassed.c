@@ -8,6 +8,7 @@ char* gm_LookupEntityRecordById(int);
 HE_ACTION_RECORD* he_StartHandlungSearch(int, int, int, ...);
 
 /* ADDRESS: GOLDDETL 0x0054b440 */
+/* ADDRESS: GOLDDE 0x0055ce00 */
 void he_InitMeisterpruefungPassed(char* action)
 {
 	HE_ACTION_RECORD* found;

@@ -57,6 +57,7 @@ void d3_AttachCachedModelParts(Obj* o, int a, int id);
 /* ADDRESS: GOLD 0x0043d180 */
 /* ADDRESS: GOLDTL 0x0043a140 */
 /* ADDRESS: GOLDDETL 0x00433050 */
+/* ADDRESS: GOLDDE 0x0043d180 */
 Obj* d3_CloneObject(Obj* src)
 {
 	Obj* o = 0;
@@ -103,24 +104,24 @@ Obj* d3_CloneObject(Obj* src)
 			s = src->light;
 			d = o->light;
 #ifdef NOASM
-		{
-			char* copy_dst_ = (char*) (d);
-			const char* copy_src_ = (const char*) (s);
-			int copy_len_ = (int) (n);
+			{
+				char* copy_dst_ = (char*) (d);
+				const char* copy_src_ = (const char*) (s);
+				int copy_len_ = (int) (n);
 
-			while (copy_len_-- > 0) {
-				*copy_dst_++ = *copy_src_++;
+				while (copy_len_-- > 0) {
+					*copy_dst_++ = *copy_src_++;
+				}
 			}
-		}
 #else
-		/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
+			/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
 		 * destination boundary, then dwords, then the tail. Inputs: edi
 		 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
 		 * edi; the compiler saves the ebx, esi and edi it sees used. Asm
 		 * because the original likely used an inline asm copy macro, and no
 		 * MSVC 6 memcpy spelling emits this sequence (docs/handwritten-
 		 * asm.md). */
-		/* clang-format off */
+			/* clang-format off */
 		__asm {
 			mov edi, d           ; edi = destination
 			mov esi, s           ; esi = source
@@ -150,24 +151,24 @@ Obj* d3_CloneObject(Obj* src)
 			s = src->body;
 			d = o->body;
 #ifdef NOASM
-		{
-			char* copy_dst_ = (char*) (d);
-			const char* copy_src_ = (const char*) (s);
-			int copy_len_ = (int) (n);
+			{
+				char* copy_dst_ = (char*) (d);
+				const char* copy_src_ = (const char*) (s);
+				int copy_len_ = (int) (n);
 
-			while (copy_len_-- > 0) {
-				*copy_dst_++ = *copy_src_++;
+				while (copy_len_-- > 0) {
+					*copy_dst_++ = *copy_src_++;
+				}
 			}
-		}
 #else
-		/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
+			/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
 		 * destination boundary, then dwords, then the tail. Inputs: edi
 		 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
 		 * edi; the compiler saves the ebx, esi and edi it sees used. Asm
 		 * because the original likely used an inline asm copy macro, and no
 		 * MSVC 6 memcpy spelling emits this sequence (docs/handwritten-
 		 * asm.md). */
-		/* clang-format off */
+			/* clang-format off */
 		__asm {
 			mov edi, d           ; edi = destination
 			mov esi, s           ; esi = source
@@ -197,24 +198,24 @@ Obj* d3_CloneObject(Obj* src)
 			s = src->flags;
 			d = p = o->flags;
 #ifdef NOASM
-		{
-			char* copy_dst_ = (char*) (d);
-			const char* copy_src_ = (const char*) (s);
-			int copy_len_ = (int) (n);
+			{
+				char* copy_dst_ = (char*) (d);
+				const char* copy_src_ = (const char*) (s);
+				int copy_len_ = (int) (n);
 
-			while (copy_len_-- > 0) {
-				*copy_dst_++ = *copy_src_++;
+				while (copy_len_-- > 0) {
+					*copy_dst_++ = *copy_src_++;
+				}
 			}
-		}
 #else
-		/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
+			/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
 		 * destination boundary, then dwords, then the tail. Inputs: edi
 		 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
 		 * edi; the compiler saves the ebx, esi and edi it sees used. Asm
 		 * because the original likely used an inline asm copy macro, and no
 		 * MSVC 6 memcpy spelling emits this sequence (docs/handwritten-
 		 * asm.md). */
-		/* clang-format off */
+			/* clang-format off */
 		__asm {
 			mov edi, d           ; edi = destination
 			mov esi, s           ; esi = source

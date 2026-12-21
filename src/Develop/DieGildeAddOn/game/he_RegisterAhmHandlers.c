@@ -11,6 +11,7 @@ void he_StartAhmBoostEssence(void);
 void he_RunAhmAction0x98(void);
 
 /* ADDRESS: GOLDDETL 0x0055b830 */
+/* ADDRESS: GOLDDE 0x0056d220 */
 int he_RegisterAhmHandlers(void)
 {
 	if (he_RegisterHandler(0x95, (void*) he_StartAhmUnlockRecipe, (void*) he_RunAhmUnlockRecipe) != 0 ||

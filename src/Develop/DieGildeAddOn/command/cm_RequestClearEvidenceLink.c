@@ -5,6 +5,7 @@
 /* ADDRESS: GOLD 0x004c4f10 */
 /* ADDRESS: GOLDTL 0x004c58f0 */
 /* ADDRESS: GOLDDETL 0x004b3290 */
+/* ADDRESS: GOLDDE 0x004c4f10 */
 void cm_RequestClearEvidenceLink(int key, int owner, int unused)
 {
 	CM_CLEAR_EVIDENCE_LINK_CMD buf;

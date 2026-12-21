@@ -52,6 +52,7 @@ void io_FormatTextBuffer(char* buf, char* fmt, ...);
 
 /* ADDRESS: GOLDTL 0x0058bfd0 */
 /* ADDRESS: GOLDDETL 0x00571c90 */
+/* ADDRESS: GOLDDE 0x00583700 */
 void d2_RenderCandidateStatCards(int* ctx)
 {
 	int i;

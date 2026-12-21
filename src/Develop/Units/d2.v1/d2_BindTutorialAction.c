@@ -4,6 +4,7 @@ extern int* d2_TutorialState;
 /* clang-format on */
 
 /* ADDRESS: GOLDDETL 0x00566740 */
+/* ADDRESS: GOLDDE 0x00578120 */
 int d2_BindTutorialAction(int action)
 {
 	int* p;

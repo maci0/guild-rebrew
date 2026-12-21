@@ -52,6 +52,7 @@ int d3_QuantizeImageOctree(void* dst, void* src, int w, int h, int mode, int pit
 /* ADDRESS: GOLD 0x00401000 */
 /* ADDRESS: GOLDTL 0x00401000 */
 /* ADDRESS: GOLDDETL 0x00401000 */
+/* ADDRESS: GOLDDE 0x00401000 */
 unsigned int vfs_CalcCrc32(unsigned char* buf, unsigned int n)
 {
 	unsigned int crc;
@@ -68,6 +69,7 @@ unsigned int vfs_CalcCrc32(unsigned char* buf, unsigned int n)
 /* ADDRESS: GOLDDETL 0x00401040 */
 /* ADDRESS: GOLD 0x00401040 */
 /* ADDRESS: GOLDTL 0x00401040 */
+/* ADDRESS: GOLDDE 0x00401040 */
 char* StripPathAndExt(char* path)
 {
 	char* p;
@@ -92,6 +94,7 @@ char* StripPathAndExt(char* path)
 /* ADDRESS: GOLDDETL 0x00401090 */
 /* ADDRESS: GOLD 0x00401090 */
 /* ADDRESS: GOLDTL 0x00401090 */
+/* ADDRESS: GOLDDE 0x00401090 */
 int vfs_FileExists(char* path)
 {
 	/* Native code reuses the argument slot for the resolved directory. */
@@ -101,6 +104,7 @@ int vfs_FileExists(char* path)
 /* ADDRESS: GOLDDETL 0x004010b0 */
 /* ADDRESS: GOLD 0x004010b0 */
 /* ADDRESS: GOLDTL 0x004010b0 */
+/* ADDRESS: GOLDDE 0x004010b0 */
 char* vfs_ReadConfigLine(void* stream)
 {
 	int i;
@@ -131,6 +135,7 @@ char* vfs_ReadConfigLine(void* stream)
 /* ADDRESS: GOLDTL 0x00401180 */
 /* ADDRESS: GOLDDETL 0x00401180 */
 /* ADDRESS: GOLD 0x00401180 */
+/* ADDRESS: GOLDDE 0x00401180 */
 int vfs_ReadByte(void* a, void* b)
 {
 	return vfs_ReadData(b, 1, 1, a);
@@ -139,6 +144,7 @@ int vfs_ReadByte(void* a, void* b)
 /* ADDRESS: GOLDTL 0x004011a0 */
 /* ADDRESS: GOLDDETL 0x004011a0 */
 /* ADDRESS: GOLD 0x004011a0 */
+/* ADDRESS: GOLDDE 0x004011a0 */
 void vfs_ReadCString(void* a0, char* text)
 {
 	char* cursor;
@@ -153,6 +159,7 @@ void vfs_ReadCString(void* a0, char* text)
 /* ADDRESS: GOLD 0x004011d0 */
 /* ADDRESS: GOLDTL 0x004011d0 */
 /* ADDRESS: GOLDDETL 0x004011d0 */
+/* ADDRESS: GOLDDE 0x004011d0 */
 int vfs_ReadDword(void* a, void* b)
 {
 	return vfs_ReadData(b, 4, 1, a);
@@ -169,6 +176,7 @@ int vfs_ReadDwordTL(void* a, void* x)
 /* ADDRESS: GOLD 0x004011f0 */
 /* ADDRESS: GOLDTL 0x00401210 */
 /* ADDRESS: GOLDDETL 0x004011f0 */
+/* ADDRESS: GOLDDE 0x004011f0 */
 void vfs_WriteByte(int a, int b)
 {
 	vfs_fwrite(&b, 1, 1, a);
@@ -177,10 +185,20 @@ void vfs_WriteByte(int a, int b)
 /* ADDRESS: GOLDDETL 0x00401210 */
 /* ADDRESS: GOLD 0x00401210 */
 /* ADDRESS: GOLDTL 0x00401230 */
+/* ADDRESS: GOLDDE 0x00401210 */
 void vfs_WriteCString(int stream, char* text)
 {
 	vfs_fwrite(text, strlen(text) + 1, 1, stream);
 }
+
+#if defined(REBREW_GOLDDE)
+/* The German link places this writer before the vector readers. */
+/* ADDRESS: GOLDDE 0x00401240 */
+void vfs_WriteDword(int a, int b)
+{
+	vfs_fwrite(&b, 4, 1, (char*) a);
+}
+#endif
 
 /* ADDRESS: GOLDTL 0x00401260 */
 void vfs_WriteInt32(int a, int b)
@@ -191,6 +209,7 @@ void vfs_WriteInt32(int a, int b)
 /* ADDRESS: GOLDDETL 0x00401240 */
 /* ADDRESS: GOLD 0x00401240 */
 /* ADDRESS: GOLDTL 0x00401280 */
+/* ADDRESS: GOLDDE 0x00401260 */
 void vfs_ReadVec3(void* stream, void* dst)
 {
 	vfs_ReadDword(stream, dst);
@@ -201,6 +220,7 @@ void vfs_ReadVec3(void* stream, void* dst)
 /* ADDRESS: GOLDDETL 0x00401270 */
 /* ADDRESS: GOLD 0x00401270 */
 /* ADDRESS: GOLDTL 0x004012b0 */
+/* ADDRESS: GOLDDE 0x00401290 */
 void ReadVfsFourDwords(void* stream, void* dst)
 {
 	vfs_ReadDword(stream, dst);
@@ -212,6 +232,7 @@ void ReadVfsFourDwords(void* stream, void* dst)
 /* ADDRESS: GOLD 0x4012b0 */
 /* ADDRESS: GOLDDETL 0x004012b0 */
 /* ADDRESS: GOLDTL 0x004012f0 */
+/* ADDRESS: GOLDDE 0x004012d0 */
 void vfs_WriteVec3(int a1, int* values)
 {
 	vfs_WriteInt32(a1, values[0]);
@@ -222,6 +243,7 @@ void vfs_WriteVec3(int a1, int* values)
 /* ADDRESS: GOLDDETL 0x004012e0 */
 /* ADDRESS: GOLD 0x004012e0 */
 /* ADDRESS: GOLDTL 0x00401320 */
+/* ADDRESS: GOLDDE 0x00401300 */
 void vfs_WriteVec4(int stream, int* values)
 {
 	stream_write(stream, values[0]);
@@ -230,11 +252,13 @@ void vfs_WriteVec4(int stream, int* values)
 	stream_write(stream, values[3]);
 }
 
+#if !defined(REBREW_GOLDDE)
 /* ADDRESS: GOLD 0x00401320 */
 void vfs_WriteDword(int a, int b)
 {
 	vfs_fwrite(&b, 4, 1, a);
 }
+#endif
 
 /* ADDRESS: GOLDDETL 0x00401320 */
 /* ADDRESS: GOLDTL 0x00401360 */
@@ -246,6 +270,7 @@ void vfs_WriteInt(int a, int b)
 /* ADDRESS: GOLDDETL 0x00401340 */
 /* ADDRESS: GOLD 0x00401340 */
 /* ADDRESS: GOLDTL 0x00401430 */
+/* ADDRESS: GOLDDE 0x00401340 */
 int vfs_WriteArray(int stream, int size, int count, int buffer)
 {
 	vfs_WriteInt(stream, count);
@@ -256,6 +281,7 @@ int vfs_WriteArray(int stream, int size, int count, int buffer)
 /* ADDRESS: GOLDDETL 0x00401410 */
 /* ADDRESS: GOLD 0x00401410 */
 /* ADDRESS: GOLDTL 0x00401590 */
+/* ADDRESS: GOLDDE 0x00401410 */
 char vfs_ReadBmpInfo(const char* name, int* width, int* height, int* bpp)
 {
 	BITMAPINFOHEADER bih;
@@ -292,6 +318,7 @@ char vfs_ReadBmpInfo(const char* name, int* width, int* height, int* bpp)
 /* ADDRESS: GOLD 0x004014d0 */
 /* ADDRESS: GOLDTL 0x00401650 */
 /* ADDRESS: GOLDDETL 0x004014d0 */
+/* ADDRESS: GOLDDE 0x004014d0 */
 char vfs_LoadBmpBuffer(const char* name, char* buf, char* palbuf, int flags)
 {
 	BmpInfoHeader bih;
@@ -457,24 +484,24 @@ read_pixels:
 			memcpy(rowB, tmp, bpr);
 #else
 #ifdef NOASM
-            {
-            	char* copy_dst_ = (char*) (tmp);
-            	const char* copy_src_ = (const char*) (rowA);
-            	int copy_len_ = (int) (bpr);
+			{
+				char* copy_dst_ = (char*) (tmp);
+				const char* copy_src_ = (const char*) (rowA);
+				int copy_len_ = (int) (bpr);
 
-            	while (copy_len_-- > 0) {
-            		*copy_dst_++ = *copy_src_++;
-            	}
-            }
+				while (copy_len_-- > 0) {
+					*copy_dst_++ = *copy_src_++;
+				}
+			}
 #else
-            /* Block copy: copy ebx bytes from esi to edi: bytewise up to a
+			/* Block copy: copy ebx bytes from esi to edi: bytewise up to a
              * 4-byte destination boundary, then dwords, then the tail. Inputs:
              * edi destination, esi source, ebx byte count. Clobbers ebx, ecx,
              * esi and edi; the compiler saves the ebx, esi and edi it sees
              * used. Asm because the original likely used an inline asm copy
              * macro, and no MSVC 6 memcpy spelling emits this sequence
              * (docs/handwritten-asm.md). */
-            /* clang-format off */
+			/* clang-format off */
             __asm {
                 mov edi, tmp         ; edi = destination
                 mov esi, rowA        ; esi = source
@@ -492,27 +519,27 @@ read_pixels:
                 add ecx, ebx         ; ecx = remaining bytes
                 rep movsb            ; copy one byte at a time
             }
-            /* clang-format on */
+			/* clang-format on */
 #endif
 #ifdef NOASM
-            {
-            	char* copy_dst_ = (char*) (rowA);
-            	const char* copy_src_ = (const char*) (rowB);
-            	int copy_len_ = (int) (bpr);
+			{
+				char* copy_dst_ = (char*) (rowA);
+				const char* copy_src_ = (const char*) (rowB);
+				int copy_len_ = (int) (bpr);
 
-            	while (copy_len_-- > 0) {
-            		*copy_dst_++ = *copy_src_++;
-            	}
-            }
+				while (copy_len_-- > 0) {
+					*copy_dst_++ = *copy_src_++;
+				}
+			}
 #else
-            /* Block copy: copy ebx bytes from esi to edi: bytewise up to a
+			/* Block copy: copy ebx bytes from esi to edi: bytewise up to a
              * 4-byte destination boundary, then dwords, then the tail. Inputs:
              * edi destination, esi source, ebx byte count. Clobbers ebx, ecx,
              * esi and edi; the compiler saves the ebx, esi and edi it sees
              * used. Asm because the original likely used an inline asm copy
              * macro, and no MSVC 6 memcpy spelling emits this sequence
              * (docs/handwritten-asm.md). */
-            /* clang-format off */
+			/* clang-format off */
             __asm {
                 mov edi, rowA        ; edi = destination
                 mov esi, rowB        ; esi = source
@@ -530,27 +557,27 @@ read_pixels:
                 add ecx, ebx         ; ecx = remaining bytes
                 rep movsb            ; copy one byte at a time
             }
-            /* clang-format on */
+			/* clang-format on */
 #endif
 #ifdef NOASM
-            {
-            	char* copy_dst_ = (char*) (rowB);
-            	const char* copy_src_ = (const char*) (tmp);
-            	int copy_len_ = (int) (bpr);
+			{
+				char* copy_dst_ = (char*) (rowB);
+				const char* copy_src_ = (const char*) (tmp);
+				int copy_len_ = (int) (bpr);
 
-            	while (copy_len_-- > 0) {
-            		*copy_dst_++ = *copy_src_++;
-            	}
-            }
+				while (copy_len_-- > 0) {
+					*copy_dst_++ = *copy_src_++;
+				}
+			}
 #else
-            /* Block copy: copy ebx bytes from esi to edi: bytewise up to a
+			/* Block copy: copy ebx bytes from esi to edi: bytewise up to a
              * 4-byte destination boundary, then dwords, then the tail. Inputs:
              * edi destination, esi source, ebx byte count. Clobbers ebx, ecx,
              * esi and edi; the compiler saves the ebx, esi and edi it sees
              * used. Asm because the original likely used an inline asm copy
              * macro, and no MSVC 6 memcpy spelling emits this sequence
              * (docs/handwritten-asm.md). */
-            /* clang-format off */
+			/* clang-format off */
             __asm {
                 mov edi, rowB        ; edi = destination
                 mov esi, tmp         ; esi = source
@@ -568,7 +595,7 @@ read_pixels:
                 add ecx, ebx         ; ecx = remaining bytes
                 rep movsb            ; copy one byte at a time
             }
-            /* clang-format on */
+			/* clang-format on */
 #endif
 #endif
 			rowA += bpr;

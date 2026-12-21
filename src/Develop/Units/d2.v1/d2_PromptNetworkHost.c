@@ -26,6 +26,7 @@ char* d2_GetControlValue(int);
 void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDETL 0x00520fc0 */
+/* ADDRESS: GOLDDE 0x00532c30 */
 int d2_PromptNetworkHost(void)
 {
 	int ok;

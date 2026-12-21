@@ -6,6 +6,7 @@ EVT_SCRIPT_RECORD* evt_LoadGfxScript(int id);
 void evt_CallScriptFunction(char* o, int n, ...);
 
 /* ADDRESS: GOLDDETL 0x0040b3b0 */
+/* ADDRESS: GOLDDE 0x0040b610 */
 char* RunScriptInt2(int* a, int* b, int* c)
 {
 	EVT_SCRIPT_RECORD* o;

@@ -41,6 +41,7 @@ void d2_RunFriedhofSeanceMenu(void*);
  * message id, dispatches it to its handler and then restores the state. */
 /* ADDRESS: GOLDTL 0x005a86a0 */
 /* ADDRESS: GOLDDETL 0x0058d3a0 */
+/* ADDRESS: GOLDDE 0x0059f410 */
 void d2_EnterObjektInterior(void* objMessage)
 {
 	int save10;

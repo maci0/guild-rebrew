@@ -17,6 +17,7 @@ unsigned short gm_RandomMod(int);
 char* evt_LoadGfxScript(char*);
 
 /* ADDRESS: GOLDDETL 0x004c0150 */
+/* ADDRESS: GOLDDE 0x004d1e00 */
 void cut_RunGfxCutscene(void)
 {
 	int r;

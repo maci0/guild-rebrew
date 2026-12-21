@@ -27,6 +27,7 @@ typedef struct Slot {
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00475970 */
+/* ADDRESS: GOLDDE 0x00475980 */
 int d2_GetControlValue(int slot)
 {
 	GuiEnt* s;

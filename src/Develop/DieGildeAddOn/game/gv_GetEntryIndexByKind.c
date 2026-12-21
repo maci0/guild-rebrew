@@ -2,6 +2,7 @@
  * (owner + 8 + kind * 4 holds the four array bases); -1 for other kinds. */
 
 /* ADDRESS: GOLD 0x004ef6b0 */
+/* ADDRESS: GOLDDE 0x004ef6b0 */
 int gv_GetEntryIndexByKind(int owner, void* item)
 {
 	if (*(int*) item == 0) {

@@ -33,6 +33,7 @@ int ai_FindEntityInFavorRange(
 /* ADDRESS: GOLD 0x0048eb40 */
 /* ADDRESS: GOLDTL 0x0048e0f0 */
 /* ADDRESS: GOLDDETL 0x0047cfc0 */
+/* ADDRESS: GOLDDE 0x0048eb50 */
 int ai_RunSecretRoomDomizilAttack(char* actor, char* ctx, char* entry)
 {
 	int found;

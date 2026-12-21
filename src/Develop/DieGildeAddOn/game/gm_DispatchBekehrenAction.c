@@ -8,6 +8,7 @@ void gm_HandleBekehren(char*, int*);
 /* ADDRESS: GOLD 0x004f7300 */
 /* ADDRESS: GOLDTL 0x004f96f0 */
 /* ADDRESS: GOLDDETL 0x004e54d0 */
+/* ADDRESS: GOLDDE 0x004f7300 */
 int gm_DispatchBekehrenAction(char* e, int* s)
 {
 	char* p;

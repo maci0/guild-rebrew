@@ -2,6 +2,7 @@
 int he_FreeAction(int*);
 
 /* ADDRESS: GOLDDETL 0x005369a0 */
+/* ADDRESS: GOLDDE 0x00548380 */
 int he_RunAction0x52(int* action)
 {
 	int v;

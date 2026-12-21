@@ -35,6 +35,7 @@ typedef struct D3_ANIMATION_PATH_STATE {
 } D3_ANIMATION_PATH_STATE;
 
 /* Inferred name: evaluates animation displacement in object coordinates. */
+/* ADDRESS: GOLDDE 0x00432190 */
 void d3_EvaluateAnimationPosition(
 	D3_ANIMATION_CAMERA_STATE* cam,
 	D3_ANIMATION_PATH_STATE* ps,

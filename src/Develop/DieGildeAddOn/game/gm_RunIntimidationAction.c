@@ -45,6 +45,7 @@ int d2_ShowIntimidationDialog(unsigned short* target);
    scope the header stores before the e+4 load issue ahead of the push. */
 /* ADDRESS: GOLDDETL 0x005b7c40 */
 /* ADDRESS: GOLD 0x005ca140 */
+/* ADDRESS: GOLDDE 0x005c9ff0 */
 int gm_RunIntimidationAction(unsigned char* obj, char* request)
 {
 	Req req;

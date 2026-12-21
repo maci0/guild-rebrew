@@ -13,6 +13,7 @@ int main_RunFrameLoop(void* handler_fn, int flags);
 void d2_DestroyForm(int h);
 
 /* ADDRESS: GOLDDETL 0x004e63d0 */
+/* ADDRESS: GOLDDE 0x004f8200 */
 void d2_ShowPrivilegMessage(char* x, int mode, int y)
 {
 	int h;

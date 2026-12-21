@@ -35,6 +35,7 @@ int he_PostEntityMessage(int, int, char*, unsigned char, int, char*);
 int main_RunFrameLoop(void*, unsigned int);
 void d2_FreeWindowSlot(int);
 /* ADDRESS: GOLD 0x005d96f0 */
+/* ADDRESS: GOLDDE 0x005d95a0 */
 void d2_RunEhrerbietungDialog(char* entity)
 {
 	int ids[2];

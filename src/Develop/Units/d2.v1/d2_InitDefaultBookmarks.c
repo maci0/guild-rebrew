@@ -4,12 +4,12 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
 
-
 unsigned char* gm_StartFilteredEntitySearch(int, int, int);
 unsigned char* gm_AddObjekt(void);
 unsigned char* gm_FindNextFilteredEntity(void);
 
 /* ADDRESS: GOLDDETL 0x005782e0 */
+/* ADDRESS: GOLDDE 0x00589e50 */
 void d2_InitDefaultBookmarks(void)
 {
 	int i;

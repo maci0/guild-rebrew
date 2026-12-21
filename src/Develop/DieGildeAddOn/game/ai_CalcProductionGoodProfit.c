@@ -20,12 +20,12 @@ extern char* lpObjektePROT;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
 
-
 float gm_GetSeasonPrice(int id, unsigned char k);
 
 /* ADDRESS: GOLD 0x00487030 */
 /* ADDRESS: GOLDTL 0x00486500 */
 /* ADDRESS: GOLDDETL 0x004754b0 */
+/* ADDRESS: GOLDDE 0x00487040 */
 void ai_CalcProductionGoodProfit(PRODUCTION_GOODS_RECORD* good)
 {
 	GOODS_PLAN_ENTRY* ingredient;

@@ -8,6 +8,7 @@ extern float d3_UnitAxisVectors[3];
 void d3_NormalizeVector(float* v);
 void d3_SetIdentityMatrix4x4(float* m);
 /* ADDRESS: GOLD 0x00453b60 */
+/* ADDRESS: GOLDDE 0x00453b70 */
 void d3_BuildBasisMatrixFromDir(int dirArg, int angleArg, float* mat)
 {
 	float* dir = (float*) dirArg;

@@ -37,6 +37,7 @@ extern pos14_7f4c00 gm_GameTime;
 void cm_SendCopyEntityData(Msg*);
 
 /* ADDRESS: GOLDDETL 0x0056b510 */
+/* ADDRESS: GOLDDE 0x0057ced0 */
 int d2_SendAlchemyResearch(char* e, int* list)
 {
 	int x;

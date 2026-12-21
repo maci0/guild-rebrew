@@ -9,6 +9,7 @@ int main_RunFrameLoop(void*, int);
 int RegisterStatusText(char*, int, int);
 
 /* ADDRESS: GOLDDETL 0x00591930 */
+/* ADDRESS: GOLDDE 0x005a39b0 */
 void d2_RunKircheAltarMenu(int building, int msg)
 {
 	int x;

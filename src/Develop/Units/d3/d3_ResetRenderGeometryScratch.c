@@ -20,6 +20,7 @@ extern int g_fb95cc;
 extern float g_fb95d0;
 extern float g_fb95d4;
 /* ADDRESS: GOLD 0x00455620 */
+/* ADDRESS: GOLDDE 0x00455630 */
 void d3_ResetRenderGeometryScratch(void)
 {
 	g_fb98f4 = 0xfb9280;

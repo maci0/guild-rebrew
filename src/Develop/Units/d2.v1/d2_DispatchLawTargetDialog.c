@@ -15,6 +15,7 @@ int d2_ReturnEmptyLawTargetSelection(char* s, int a2, int a3, int a4)
 
 /* ADDRESS: GOLDTL 0x005d0460 */
 /* ADDRESS: GOLDDETL 0x005b1e70 */
+/* ADDRESS: GOLDDE 0x005c4100 */
 int d2_DispatchLawTargetDialog(char* s, int a2, int a3, int a4)
 {
 	char* p;

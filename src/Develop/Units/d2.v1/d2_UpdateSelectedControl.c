@@ -2,6 +2,7 @@
 #include "Develop/client_types.h"
 
 /* ADDRESS: GOLDDETL 0x004664e0 */
+/* ADDRESS: GOLDDE 0x00476c90 */
 int CountDisplayCounters(void)
 {
 	int i;
@@ -135,6 +136,7 @@ extern int d2_ActiveDragState;
 
 /* ADDRESS: GOLDTL 0x004748b0 */
 /* ADDRESS: GOLDDETL 0x004675b0 */
+/* ADDRESS: GOLDDE 0x00477ed0 */
 int d2_UpdateSelectedControl(void)
 {
 	int v7;

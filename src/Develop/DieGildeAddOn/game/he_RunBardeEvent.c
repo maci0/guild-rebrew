@@ -32,6 +32,7 @@ extern pos14_7f4c00 gm_GameTime;
 /* ADDRESS: GOLD 0x0054dcd0 */
 /* ADDRESS: GOLDTL 0x00555d30 */
 /* ADDRESS: GOLDDETL 0x0053c0e0 */
+/* ADDRESS: GOLDDE 0x0054da80 */
 void he_RunBardeEvent(char* obj)
 {
 	char buf[0x200];

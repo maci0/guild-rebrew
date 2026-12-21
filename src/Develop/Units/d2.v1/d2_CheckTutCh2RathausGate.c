@@ -4,6 +4,7 @@
 /* clang-format on */
 
 /* ADDRESS: GOLDDETL 0x00564b30 */
+/* ADDRESS: GOLDDE 0x00576500 */
 int d2_CheckTutCh2RathausGate(int* msg)
 {
 	if (msg[0] == 0x19 && msg[1] != 0) {

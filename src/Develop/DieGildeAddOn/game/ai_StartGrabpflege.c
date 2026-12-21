@@ -21,6 +21,7 @@ void cm_SendCopyEntityData(int packet);
 
 /* ADDRESS: GOLDTL 0x004831f0 */
 /* ADDRESS: GOLDDETL 0x004721a0 */
+/* ADDRESS: GOLDDE 0x00483d30 */
 void ai_StartGrabpflege(char* obj)
 {
 	char* e;

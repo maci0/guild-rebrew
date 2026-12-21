@@ -12,6 +12,7 @@ char* gm_QueryEntities(int, int, int, int);
 void gm_AddTime(pos14_7f4c00*, int, int, int);
 
 /* ADDRESS: GOLDDETL 0x0055fb50 */
+/* ADDRESS: GOLDDE 0x00571550 */
 void he_StartGrabpflege(char* o)
 {
 	unsigned short* x;

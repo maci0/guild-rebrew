@@ -12,6 +12,7 @@ void d2_DispatchTutorialInput(int, int, int, int);
 void d2_RunTradeInventoryPanel(int, int);
 
 /* ADDRESS: GOLDDETL 0x00588750 */
+/* ADDRESS: GOLDDE 0x0059a710 */
 void d2_OpenMarktstandPanel(int buildingArg, int queryTypeId)
 {
 	(*(int*) &d2_SelectedBuilding) = 0;

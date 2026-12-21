@@ -51,6 +51,7 @@ int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDETL 0x0058ddd0 */
+/* ADDRESS: GOLDDE 0x0059fe40 */
 void d2_RunBuergerrechtDialog(char* p)
 {
 	ENTITY_RECORD* ent;

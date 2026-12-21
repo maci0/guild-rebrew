@@ -46,7 +46,7 @@ filters = [
 ]
 
 flags_by_source = defaultdict(set)
-for build in ("build/consolidation-baseline-pp", "build/golddetl", "build", "build-serverde"):
+for build in ("build/consolidation-baseline-pp", "build/golddetl", "build/goldde", "build", "build-serverde"):
     database = Path(build) / "compile_commands.json"
     if not database.is_file():
         continue
@@ -108,6 +108,10 @@ def errors(output):
 
 compiler_error = re.compile(r"(.+):(\d+):\d+: error: (.+) \[(clang-diagnostic-[\w-]+)\]")
 
+def without_type_lines(message):
+    # Unnamed types are described by source position, which shifts with added lines.
+    return re.sub(r"(\((?:unnamed|anonymous)[^()]* at [^()]+?):\d+:\d+\)", r"\1)", message)
+
 def unchanged_compiler_errors(output):
     diagnostics = []
     for error in errors(output):
@@ -127,7 +131,7 @@ def unchanged_compiler_errors(output):
                 return None
             if line >= start + max(count, 1):
                 offset += old_count - count
-        diagnostics.append((path, line + offset, message, check))
+        diagnostics.append((path, line + offset, without_type_lines(message), check))
     return Counter(diagnostics)
 
 @cache
@@ -204,7 +208,7 @@ for name in filenames:
                 match = compiler_error.fullmatch(error)
                 if match:
                     file, line, message, check = match.groups()
-                    baseline_errors.append((Path(file).resolve(), int(line), message, check))
+                    baseline_errors.append((Path(file).resolve(), int(line), without_type_lines(message), check))
             if not current - Counter(baseline_errors):
                 print(f"{name}: unchanged compiler errors reproduced on HEAD. Analysis remains incomplete.")
                 continue

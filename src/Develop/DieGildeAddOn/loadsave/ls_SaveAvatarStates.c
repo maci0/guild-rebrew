@@ -5,6 +5,7 @@
 int vfs_fwrite(void* buf, int size, int count, int stream);
 
 /* ADDRESS: GOLDDETL 0x004db3b0 */
+/* ADDRESS: GOLDDE 0x004ed1e0 */
 int ls_SaveAvatarStates(int stream)
 {
 	unsigned int n;

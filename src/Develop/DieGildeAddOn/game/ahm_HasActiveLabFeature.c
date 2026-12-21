@@ -3,6 +3,7 @@
 OBJECT_INSTANCE* gm_QueryEntities(int, int, int, ...);
 
 /* ADDRESS: GOLDDETL 0x0055c3d0 */
+/* ADDRESS: GOLDDE 0x0056ddc0 */
 int ahm_HasActiveLabFeature(char* e, unsigned short t)
 {
 	OBJECT_INSTANCE* r;

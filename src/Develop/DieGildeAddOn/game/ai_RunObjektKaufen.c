@@ -8,6 +8,7 @@ int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 /* ADDRESS: GOLD 0x0049c870 */
 /* ADDRESS: GOLDTL 0x0049c2b0 */
 /* ADDRESS: GOLDDETL 0x0048acf0 */
+/* ADDRESS: GOLDDE 0x0049c880 */
 int ai_RunObjektKaufen(int* a, char* e, int* b)
 {
 	int n;

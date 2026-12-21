@@ -37,11 +37,10 @@ typedef struct {
 	int x20;                   /* +0x20 */
 } Req;                         /* 0x24 */
 
-
 extern LightState ai_MeisterDebugState;
 extern char* lpObjektePROT; /* +0x41 stride goods records: type byte, name */
-#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/client_data.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #if defined(REBREW_GOLD)
 extern unsigned short gm_GameTimeHour;
 #endif
@@ -85,6 +84,7 @@ typedef struct Master47de Master47de;
  * table can run it in the current town. */
 /* ADDRESS: GOLDTL 0x0047e270 */
 /* ADDRESS: GOLDDETL 0x0046d220 */
+/* ADDRESS: GOLDDE 0x0047edb0 */
 void ai_UpdateMeisterBuilding(Master47de* master)
 {
 	Bld* bld;

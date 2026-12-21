@@ -6,6 +6,7 @@ void gm_AddTime(pos14_7f4c00*, int, int, int);
 /* ADDRESS: GOLD 0x0056d070 */
 /* ADDRESS: GOLDTL 0x00575470 */
 /* ADDRESS: GOLDDETL 0x0055b3d0 */
+/* ADDRESS: GOLDDE 0x0056cdd0 */
 void he_StartMissionCheck(char* o)
 {
 	*(pos14_7f4c00*) (o + 0x52) = *(pos14_7f4c00*) (o + 0x44);

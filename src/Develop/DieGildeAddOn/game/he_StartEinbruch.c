@@ -14,6 +14,7 @@ void gm_AddTime(pos14_7f4c00*, int, int, int);
 /* ADDRESS: GOLD 0x00561c40 */
 /* ADDRESS: GOLDTL 0x00569f70 */
 /* ADDRESS: GOLDDETL 0x0054ffb0 */
+/* ADDRESS: GOLDDE 0x005619a0 */
 void he_StartEinbruch(char* action)
 {
 	pos14_7f4c00* clockPtr;

@@ -16,6 +16,7 @@ int d3snd_PlaySoundEffect(int, int, int, int);
 
 /* ADDRESS: GOLDTL 0x004d1790 */
 /* ADDRESS: GOLDDETL 0x004bea80 */
+/* ADDRESS: GOLDDE 0x004d0740 */
 void cut_UpdateCombatSelectionBox(int a0)
 {
 	char** q;

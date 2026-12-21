@@ -8,6 +8,7 @@ void io_FormatTextBuffer(void*, int, ...);
 /* ADDRESS: GOLD 0x004f66b0 */
 /* ADDRESS: GOLDTL 0x004f8aa0 */
 /* ADDRESS: GOLDDETL 0x004e4880 */
+/* ADDRESS: GOLDDE 0x004f66b0 */
 int gm_HandleBecircenPrivilege(char* e, int* s)
 {
 	char* p;

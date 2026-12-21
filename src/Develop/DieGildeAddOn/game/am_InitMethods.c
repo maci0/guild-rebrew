@@ -39,6 +39,7 @@ void CloseVfsStream(char* f);
 /* ADDRESS: GOLDTL 0x00494820 */
 /* ADDRESS: GOLDDETL 0x004832e0 */
 /* ADDRESS: GOLD 0x00494e60 */
+/* ADDRESS: GOLDDE 0x00494e70 */
 int am_InitMethods(void)
 {
 	AM_METHOD_DATA tmp;

@@ -13,6 +13,7 @@ char* gm_LookupEntityRecordById(int);
 void he_FreeAction(char*);
 
 /* ADDRESS: GOLDDETL 0x00554110 */
+/* ADDRESS: GOLDDE 0x00565b00 */
 void he_AllocDiePlayer(char* e)
 {
 	char* p;

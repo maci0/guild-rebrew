@@ -7,6 +7,7 @@
 /* ADDRESS: GOLD 0x004cd820 */
 /* ADDRESS: GOLDTL 0x004ce3e0 */
 /* ADDRESS: GOLDDETL 0x004bbb80 */
+/* ADDRESS: GOLDDE 0x004cd820 */
 void cm_RequestPreloadSceneEntry(int entryId)
 {
 	char buf[0x9c];

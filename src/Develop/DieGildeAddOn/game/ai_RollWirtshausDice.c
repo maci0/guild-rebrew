@@ -5,6 +5,7 @@ extern float g_6641e8[][6];
 
 /* ADDRESS: GOLDTL 0x004929e0 */
 /* ADDRESS: GOLDDETL 0x00481890 */
+/* ADDRESS: GOLDDE 0x00493420 */
 void ai_RollWirtshausDice(char* gameContext, char* playerEntity, int initialRoll)
 {
 	unsigned char* dice;

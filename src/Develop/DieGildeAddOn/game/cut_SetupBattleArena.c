@@ -103,6 +103,7 @@ void cut_ClearBuildingPickMask(void);
 #endif
 /* ADDRESS: GOLDTL 0x004d1ff0 */
 /* ADDRESS: GOLDDETL 0x004bf2e0 */
+/* ADDRESS: GOLDDE 0x004d0fa0 */
 void cut_SetupBattleArena(COMBAT_CUTSCENE_DLG* arg)
 {
 	register int cur;

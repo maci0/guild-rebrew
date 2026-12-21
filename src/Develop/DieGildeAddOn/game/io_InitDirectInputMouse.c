@@ -84,6 +84,7 @@ extern char g_5f3254[];
 
 /* ADDRESS: GOLDDETL 0x00410480 */
 /* ADDRESS: GOLD 0x00410770 */
+/* ADDRESS: GOLDDE 0x00410770 */
 int io_InitDirectInputMouse(HWND hwnd, HINSTANCE hinst, int flags)
 {
 	HRESULT hr;

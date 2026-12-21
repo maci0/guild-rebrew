@@ -6,6 +6,7 @@
 /* ADDRESS: GOLDDETL 0x0041cc90 */
 /* ADDRESS: GOLD 0x004239a0 */
 /* ADDRESS: GOLDTL 0x0041fc80 */
+/* ADDRESS: GOLDDE 0x004239a0 */
 void SetMasterVolume(int vol)
 {
 	if (msx_TrackDriver == 0) {

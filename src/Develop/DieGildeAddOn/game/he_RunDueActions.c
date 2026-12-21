@@ -11,6 +11,7 @@ int gm_CompareGameTime(char* first_time, char* second_time);
 void he_CancelInvalidBuildingAction(HE_ACTION*);
 
 /* ADDRESS: GOLDDETL 0x0052d390 */
+/* ADDRESS: GOLDDE 0x0053ed70 */
 void he_RunDueActions(void)
 {
 	int i;

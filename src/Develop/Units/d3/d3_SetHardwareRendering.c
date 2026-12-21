@@ -15,6 +15,7 @@ void UpdateSceneLighting(unsigned char);
 
 /* Inferred name; switches between hardware and software scene rendering. */
 /* ADDRESS: GOLD 0x0043bb70 */
+/* ADDRESS: GOLDDE 0x0043bb70 */
 void d3_SetHardwareRendering(int enabled)
 {
 	unsigned int old;

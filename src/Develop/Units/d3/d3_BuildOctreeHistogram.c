@@ -13,6 +13,7 @@ void d3_SiftDownOctreeHeap(unsigned int idx);
 
 /* ADDRESS: GOLDTL 0x0041bf90 */
 /* ADDRESS: GOLDDETL 0x00419c30 */
+/* ADDRESS: GOLDDE 0x00420990 */
 int d3_BuildOctreeHistogram(unsigned char* pixels, unsigned int count)
 {
 	unsigned int left;

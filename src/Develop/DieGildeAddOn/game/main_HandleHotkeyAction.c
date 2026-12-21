@@ -12,6 +12,7 @@ extern int g_14a5538;
 void d2_ShowStatusBanner(char* a);
 
 /* ADDRESS: GOLDDETL 0x00578180 */
+/* ADDRESS: GOLDDE 0x00589cf0 */
 void main_HandleHotkeyAction(void)
 {
 	int lvl;

@@ -4,6 +4,7 @@
 #include <string.h>
 
 /* ADDRESS: GOLDDETL 0x0048d180 */
+/* ADDRESS: GOLDDE 0x0049ed10 */
 int ai_StartDunkleEcke(
 	int action,
 	unsigned short* actor,

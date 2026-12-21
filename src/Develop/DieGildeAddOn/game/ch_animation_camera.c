@@ -41,6 +41,7 @@ void ch_SetAnimationPaused(unsigned char* object, int paused)
 /* Returns the camera offset and rotation for one of the four character
  * views, relative to the character's node. */
 /* ADDRESS: GOLDDETL 0x004049b0 */
+/* ADDRESS: GOLDDE 0x00404c80 */
 void ch_GetCameraView(char* obj, int view, float* pos, float* rot)
 {
 	if (obj == 0) {

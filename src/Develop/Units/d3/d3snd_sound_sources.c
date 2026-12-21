@@ -10,6 +10,7 @@
 
 /* ADDRESS: GOLD 0x00417710 */
 /* ADDRESS: GOLDDETL 0x00416a10 */
+/* ADDRESS: GOLDDE 0x00417710 */
 SOUND_SOURCE* d3snd_AttachSoundSource(char* voice, char* objekt, int volume, float range)
 {
 	SOUND_SOURCE* source = 0;
@@ -37,6 +38,7 @@ SOUND_SOURCE* d3snd_AttachSoundSource(char* voice, char* objekt, int volume, flo
 }
 
 /* ADDRESS: GOLDDETL 0x00416b00 */
+/* ADDRESS: GOLDDE 0x00417800 */
 SOUND_SOURCE* d3snd_FindFreeSource(void)
 {
 	int source_index = 0;

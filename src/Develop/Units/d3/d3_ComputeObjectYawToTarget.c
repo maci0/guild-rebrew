@@ -6,6 +6,7 @@ void d3_SelectSceneContext(int, int);
 void d3_TransformDirection(int, float*, float*);
 
 /* ADDRESS: GOLDDETL 0x0057def0 */
+/* ADDRESS: GOLDDE 0x0058fd90 */
 void d3_ComputeObjectYawToTarget(float* out, int obj)
 {
 	float v[3];

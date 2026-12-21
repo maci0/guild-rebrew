@@ -135,6 +135,7 @@ typedef D2_CONTROL_TL ResizeControl;
 
 /* ADDRESS: GOLDTL 0x0046eda0 */
 /* ADDRESS: GOLDDETL 0x004623d0 */
+/* ADDRESS: GOLDDE 0x00472800 */
 void d2_ResizeWindow(int w, int h, int win)
 {
 	D2_SURFACE_DESC d;

@@ -5,6 +5,7 @@ typedef struct SCENE_RESOURCE SCENE_RESOURCE;
 void d3_LoadTextureSurface(SCENE_RESOURCE* resource, int selector);
 typedef int(__stdcall* ReleaseFn)(void*);
 /* ADDRESS: GOLD 0x00461130 */
+/* ADDRESS: GOLDDE 0x00461140 */
 unsigned char d3_ReloadTextureSurfaces(char* p)
 {
 	void* object;

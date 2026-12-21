@@ -3,6 +3,7 @@ extern int d2_RenderSurfaceWidth;
 void d2_DarkenRect16(unsigned int*, unsigned int, int);
 
 /* ADDRESS: GOLD 0x0047ce50 */
+/* ADDRESS: GOLDDE 0x0047ce60 */
 void d2_BlitClippedRegion(int x, int y, int width, int height, char* surface)
 {
 	int saved_surface_width;

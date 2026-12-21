@@ -16,6 +16,7 @@ void he_PostEntityMessage(int, int, char*, int, int, char*);
 /* ADDRESS: GOLD 0x004972c0 */
 /* ADDRESS: GOLDTL 0x00496ca0 */
 /* ADDRESS: GOLDDETL 0x00485740 */
+/* ADDRESS: GOLDDE 0x004972d0 */
 int ai_RunBestechung(int obj, char* target_desc, int bribe_data)
 {
 	char buf[0x400];

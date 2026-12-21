@@ -15,6 +15,7 @@ void d3_SetObjectRotation(char*, int*);
 
 extern char* g_fc2dec;
 /* ADDRESS: GOLD 0x00413310 */
+/* ADDRESS: GOLDDE 0x00413310 */
 void d3_CalcObjectWorldBounds(float* minBounds, float* maxBounds, char* obj)
 {
 	float* p;

@@ -36,6 +36,7 @@ void d2_DrawPersonCard(int, int, int, int, Item*, int);
 void d2_EnableDialogItems(unsigned int, Item*);
 
 /* ADDRESS: GOLDDETL 0x005addb0 */
+/* ADDRESS: GOLDDE 0x005bffb0 */
 int d2_LayoutDynastyCandidateList(int dialogId, int stage, int textStage, unsigned int item_count, Item* items)
 {
 	int scroll_limit;

@@ -30,6 +30,7 @@ void io_FormatTextBuffer(void*, int, ...);
  * a4 in esi, so the tail adds the length in edx instead of reusing esi. */
 #pragma optimize("y", off)
 /* ADDRESS: GOLDDETL 0x0049d720 */
+/* ADDRESS: GOLDDE 0x004af2c0 */
 int hst_HandleStadtkasse(int unused1, int unused2, int unused3, char* token_text, int text_out)
 {
 	char buf[0x200];

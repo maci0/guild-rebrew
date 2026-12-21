@@ -37,6 +37,7 @@ void evt_RequestScriptExit(Vm*);
 int ecmd_Sleep();
 
 /* ADDRESS: GOLDDETL 0x00423910 */
+/* ADDRESS: GOLDDE 0x0042a620 */
 int evt_ExecuteCommand(Cmd* c)
 {
 	int result;

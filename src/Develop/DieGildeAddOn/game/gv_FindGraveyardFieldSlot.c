@@ -6,6 +6,7 @@ extern char* g_entity_type_table;
 void* gv_FindSlotEntryFiltered(void*, void*, void*, int (*)(void*, void*), int);
 
 /* ADDRESS: GOLD 0x004f2540 */
+/* ADDRESS: GOLDDE 0x004f2540 */
 int gv_FindGraveyardFieldSlot(int owner, unsigned char** out, int* result)
 {
 	unsigned char* entry;

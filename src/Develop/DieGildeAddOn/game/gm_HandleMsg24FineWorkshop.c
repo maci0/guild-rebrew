@@ -43,6 +43,7 @@ void he_PostEntityMessage(int, int, char*, int, int, int);
 
 /* ADDRESS: GOLDDETL 0x004a75e0 */
 /* ADDRESS: GOLD 0x004b9180 */
+/* ADDRESS: GOLDDE 0x004b9180 */
 int gm_HandleMsg24FineWorkshop(Cmd* cmd)
 {
 	char* shop;

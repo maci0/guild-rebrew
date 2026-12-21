@@ -13,6 +13,7 @@ void d3_UpdateEntityTextureVariant(int*);
 void ch_AssignHeadIcon(int*);
 char* strcpy(char*, const char*);
 /* ADDRESS: GOLD 0x004fbb80 */
+/* ADDRESS: GOLDDE 0x004fbb80 */
 int ch_SpawnEntityCharacter(char* entity, int sceneCtx, int* posPtr, int* rotPtr, int parentObj, int* dummyName)
 {
 	int savedContext;

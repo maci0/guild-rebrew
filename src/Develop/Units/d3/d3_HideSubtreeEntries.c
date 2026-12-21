@@ -10,6 +10,7 @@ void d3_SetSubtreeVisible(void*, int);
 
 /* ADDRESS: GOLDTL 0x004bd1a0 */
 /* ADDRESS: GOLDDETL 0x004ab020 */
+/* ADDRESS: GOLDDE 0x004bcbe0 */
 void d3_HideSubtreeEntries(SUBTREE_SLOT_ENTRY* slots)
 {
 	int i;

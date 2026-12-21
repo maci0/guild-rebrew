@@ -23,7 +23,6 @@ typedef struct Deal {
 	int x54;
 } Deal;
 
-
 double log10(double x);
 
 /* clang-format off */
@@ -36,6 +35,7 @@ float gm_RandomFloat01(void);
 /* ADDRESS: GOLD 0x004931f0 */
 /* ADDRESS: GOLDTL 0x004927c0 */
 /* ADDRESS: GOLDDETL 0x00481670 */
+/* ADDRESS: GOLDDE 0x00493200 */
 int gm_ResolveWirtshausOffer(unsigned char* e, Deal* o, int kind)
 {
 	ENTITY_TABLE_ENTRY* d;

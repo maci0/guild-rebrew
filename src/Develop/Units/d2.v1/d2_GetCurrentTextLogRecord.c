@@ -6,6 +6,7 @@ extern int lb_ChatLogWriteIndex;
 extern TEXT_LOG_RECORD lb_ChatLogRecords[15];
 
 /* ADDRESS: GOLDDETL 0x004bb7e0 */
+/* ADDRESS: GOLDDE 0x004cd480 */
 char* d2_GetCurrentTextLogRecord(void)
 {
 	if (lb_ChatLogCount != 0) {

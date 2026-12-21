@@ -38,6 +38,7 @@ int cm_RequestAssignWorker(int player, char assignment_flag, int role_id, int wo
 int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 
 /* ADDRESS: GOLDDETL 0x004ffe60 */
+/* ADDRESS: GOLDDE 0x00511c70 */
 void gm_InitStartingBuildingsAndWorkers(void)
 {
 	int i;

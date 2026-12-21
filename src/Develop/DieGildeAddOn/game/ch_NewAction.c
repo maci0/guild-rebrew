@@ -8,6 +8,7 @@
 /* clang-format on */
 
 /* ADDRESS: GOLDDETL 0x0040afa0 */
+/* ADDRESS: GOLDDE 0x0040b270 */
 CH_ACTION* ch_NewAction(char* e)
 {
 	CH_ACTION* t;

@@ -5,6 +5,7 @@
 
 /* ADDRESS: GOLDTL 0x004c7140 */
 /* ADDRESS: GOLDDETL 0x004b4930 */
+/* ADDRESS: GOLDDE 0x004c65b0 */
 int cm_ValidateAttributeDelta(unsigned char* packet)
 {
 	char* stat;

@@ -10,6 +10,7 @@
 /* ADDRESS: GOLD 0x004c60f0 */
 /* ADDRESS: GOLDTL 0x004c6c70 */
 /* ADDRESS: GOLDDETL 0x004b4470 */
+/* ADDRESS: GOLDDE 0x004c60f0 */
 void cm_RequestMoveSlot(char* source)
 {
 	char buf[0x9c];

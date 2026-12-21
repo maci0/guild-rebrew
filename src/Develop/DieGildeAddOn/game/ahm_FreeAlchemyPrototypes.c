@@ -10,6 +10,7 @@ void m_FreeTracked(int);
 /* ADDRESS: GOLD 0x004ebf60 */
 /* ADDRESS: GOLDTL 0x004edce0 */
 /* ADDRESS: GOLDDETL 0x004da130 */
+/* ADDRESS: GOLDDE 0x004ebf60 */
 void ahm_FreeAlchemyPrototypes(void)
 {
 	if (ahm_PlayerPrototypes != 0) {

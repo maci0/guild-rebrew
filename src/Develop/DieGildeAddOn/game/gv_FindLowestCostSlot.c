@@ -10,6 +10,7 @@ int gm_IsSlotEntryValid(void);
 #endif
 
 /* ADDRESS: GOLDDETL 0x004e0470 */
+/* ADDRESS: GOLDDE 0x004f22a0 */
 unsigned char* gv_FindLowestCostSlot(BUILDING_RECORD* building, unsigned char lim)
 {
 	unsigned char* best;

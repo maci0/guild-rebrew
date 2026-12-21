@@ -25,6 +25,7 @@ void d2_RestoreHudAfterDialog(void);
 /* clang-format on */
 
 /* ADDRESS: GOLDDETL 0x005920b0 */
+/* ADDRESS: GOLDDE 0x005a4130 */
 void d2_StartEinbruchTargetSelect(char* building)
 {
 	Req req;

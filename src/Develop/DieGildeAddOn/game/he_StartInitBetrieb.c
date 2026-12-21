@@ -14,6 +14,7 @@ int gm_GetRangeStatId(int, int);
 int cm_RequestAllocSpieler(int, int, int, short, int, int, int, int);
 
 /* ADDRESS: GOLDDETL 0x00553e60 */
+/* ADDRESS: GOLDDE 0x00565850 */
 void he_StartInitBetrieb(char* o)
 {
 	int x;

@@ -10,6 +10,7 @@ void evt_LogScriptError(char* g, int h, const char* msg);
 /* ADDRESS: GOLD 0x0040ee10 */
 /* ADDRESS: GOLDTL 0x0040fd20 */
 /* ADDRESS: GOLDDETL 0x0040eb20 */
+/* ADDRESS: GOLDDE 0x0040ee10 */
 int SetCameraToDummy(char** name)
 {
 	char buf[0x80];

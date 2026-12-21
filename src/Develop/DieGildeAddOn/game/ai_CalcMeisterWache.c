@@ -47,6 +47,7 @@ typedef struct Master47de Master47de;
 
 /* ADDRESS: GOLDTL 0x00480330 */
 /* ADDRESS: GOLDDETL 0x0046f2e0 */
+/* ADDRESS: GOLDDE 0x00480e70 */
 void ai_CalcMeisterWache(Master47de* master)
 {
 	char msg[0xf8];

@@ -23,6 +23,7 @@ int sb_PrepareVoice(int, char*);
 /* ADDRESS: GOLDTL 0x00419640 */
 /* ADDRESS: GOLDDETL 0x00417380 */
 /* ADDRESS: GOLD 0x00418080 */
+/* ADDRESS: GOLDDE 0x00418080 */
 unsigned int d3snd_AcquireAmbientVoice(int sampleIndex, int* cacheSlot)
 {
 	unsigned int selected_slot_address;

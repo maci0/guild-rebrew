@@ -13,6 +13,7 @@ void io_FormatTextBuffer(char*, int, ...);
 void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, char*);
 
 /* ADDRESS: GOLDDETL 0x005365f0 */
+/* ADDRESS: GOLDDE 0x00547f90 */
 void he_RunHireJourneymanAction(char* action)
 {
 	int target_id;

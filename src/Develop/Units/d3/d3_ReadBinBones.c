@@ -16,6 +16,7 @@ void vfs_ReadVec3(void* stream, void* dst);
 
 /* ADDRESS: GOLD 0x0044f7e0 */
 /* ADDRESS: GOLDDETL 0x00443e00 */
+/* ADDRESS: GOLDDE 0x0044f7f0 */
 void d3_ReadBinBones(void* stream, char* obj)
 {
 	int n;

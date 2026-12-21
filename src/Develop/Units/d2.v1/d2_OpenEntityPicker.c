@@ -19,6 +19,7 @@ typedef struct {
 int d2_ShowTabbedSelectionDialog();
 
 /* ADDRESS: GOLDDETL 0x005ac800 */
+/* ADDRESS: GOLDDE 0x005bea00 */
 void d2_OpenEntityPicker(int unused, int title)
 {
 	Desc d;

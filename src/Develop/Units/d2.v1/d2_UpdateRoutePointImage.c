@@ -13,6 +13,7 @@ enum {
 
 /* ADDRESS: GOLDTL 0x004bfbc0 */
 /* ADDRESS: GOLDDETL 0x004ad740 */
+/* ADDRESS: GOLDDE 0x004bf360 */
 void d2_UpdateRoutePointImage(D2_RADIO_SLOT* slot)
 {
 	int* control_words;

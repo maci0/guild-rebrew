@@ -25,6 +25,7 @@ void he_StartMeisterpruefung(void);
 /* clang-format on */
 
 /* ADDRESS: GOLDDETL 0x0055df80 */
+/* ADDRESS: GOLDDE 0x0056f980 */
 int he_RegisterFriedhofHandlers(void)
 {
 	if (he_RegisterHandler(0x88, (void (*)(char*)) he_StartAction0x88, (void (*)(char*)) he_RunHeimsuchung) ||

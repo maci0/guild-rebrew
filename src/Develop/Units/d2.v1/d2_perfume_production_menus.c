@@ -22,6 +22,7 @@ extern int g_14ad1f0;
 /* ADDRESS: GOLD 0x00595fb0 */
 /* ADDRESS: GOLDTL 0x0059f190 */
 /* ADDRESS: GOLDDETL 0x00584010 */
+/* ADDRESS: GOLDDE 0x00595ed0 */
 void d2_RunParfumerieProductionMenu(char* building, int searchArg)
 {
 	int prod;
@@ -76,6 +77,7 @@ void d2_RunParfumerieProductionMenu(char* building, int searchArg)
 /* ADDRESS: GOLD 0x00596200 */
 /* ADDRESS: GOLDTL 0x0059f3e0 */
 /* ADDRESS: GOLDDETL 0x00584260 */
+/* ADDRESS: GOLDDE 0x00596120 */
 void d2_RunMixingProductionMenu(char* e, int a2)
 {
 	int prod;

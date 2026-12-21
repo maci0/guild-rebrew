@@ -3,6 +3,7 @@
 /* clang-format on */
 
 /* ADDRESS: GOLDDETL 0x004a2d50 */
+/* ADDRESS: GOLDDE 0x004b48f0 */
 int gm_HasMinOwnedEntityPercent(char* entity, char* spec)
 {
 	int total;

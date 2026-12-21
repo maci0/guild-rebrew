@@ -39,6 +39,7 @@ void d2_UnlockSurface(void*);
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00475f60 */
+/* ADDRESS: GOLDDE 0x00475f70 */
 int d2_SetForm(int k, int i)
 {
 	if (k) {

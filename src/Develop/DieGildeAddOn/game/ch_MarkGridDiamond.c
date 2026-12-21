@@ -25,6 +25,7 @@ extern char tp_ch_PathGrid[];
 
 /* ADDRESS: GOLDTL 0x00405a50 */
 /* ADDRESS: GOLDDETL 0x00404cf0 */
+/* ADDRESS: GOLDDE 0x00404fc0 */
 int ch_MarkGridDiamond(int center_x, int center_y, int scene_index, int cell_type, int radius)
 {
 	Grid* grid_view;

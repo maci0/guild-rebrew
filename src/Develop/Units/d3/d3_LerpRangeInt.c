@@ -1,4 +1,5 @@
 /* ADDRESS: GOLDTL 0x0045c250 */
+/* ADDRESS: GOLDDE 0x0045fdd0 */
 int d3_LerpRangeInt(float a, float b, float c, float d)
 {
 	float t;
@@ -16,6 +17,7 @@ int d3_LerpRangeInt(float a, float b, float c, float d)
 unsigned int d3_PackSurfaceRgb(unsigned int r, unsigned int g, unsigned int b);
 void* m_alloc(int, char*);
 
+/* ADDRESS: GOLDDE 0x0045fe10 */
 unsigned char d3_AddPaletteColor(unsigned char r, unsigned char g, unsigned char b, int* entry)
 {
 	unsigned int idx;
@@ -60,6 +62,7 @@ unsigned char d3_AddPaletteColor(unsigned char r, unsigned char g, unsigned char
 	return idx;
 }
 
+/* ADDRESS: GOLDDE 0x0045ff70 */
 unsigned int d3_AllocateTexturePalette(unsigned char* colors, unsigned int colorCount, unsigned char* remap)
 {
 	unsigned int palCount;

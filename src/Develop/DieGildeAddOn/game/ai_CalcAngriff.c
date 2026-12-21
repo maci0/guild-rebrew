@@ -53,6 +53,7 @@ void cm_SendCopyEntityData(char*);
 
 /* ADDRESS: GOLDTL 0x00480c60 */
 /* ADDRESS: GOLDDETL 0x0046fc10 */
+/* ADDRESS: GOLDDE 0x004817a0 */
 int ai_CalcAngriff(ENTITY_SLOT* attackerRec, int a2)
 {
 	char msg[0xf8];

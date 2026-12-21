@@ -44,6 +44,7 @@ extern int g_14cfc20;
 /* ADDRESS: GOLDTL 0x004090d0 */
 /* ADDRESS: GOLDDETL 0x004081c0 */
 /* ADDRESS: GOLD 0x00408490 */
+/* ADDRESS: GOLDDE 0x00408490 */
 unsigned int ch_BuildWalkPathBuffer(int walk_action)
 {
 #if defined(REBREW_GOLD)
@@ -79,12 +80,20 @@ unsigned int ch_BuildWalkPathBuffer(int walk_action)
 	obj = *(char**) (walk_action + 0x14);
 	tex = (char*) d3sm_GetObjectSuperMap((int) obj);
 	if (!d3sm_3D2SuperMap(
-			(float*) tex, (float*) (*(int*) (*(int*) (walk_action + 0x14) + 0x34) + 0x4c), &startX, &startY, &floatTemp
+			(float*) tex,
+			(float*) (*(int*) (*(int*) (walk_action + 0x14) + 0x34) + 0x4c),
+			&startX,
+			&startY,
+			&floatTemp
 		)) {
 		return 0;
 	}
 	if (!d3sm_3D2SuperMap(
-			(float*) tex, (float*) (*(int*) (*(int*) (walk_action + 0x110) + 0x34) + 0x4c), &destX, &destY, &floatTemp
+			(float*) tex,
+			(float*) (*(int*) (*(int*) (walk_action + 0x110) + 0x34) + 0x4c),
+			&destX,
+			&destY,
+			&floatTemp
 		)) {
 		return 0;
 	}
@@ -104,22 +113,36 @@ unsigned int ch_BuildWalkPathBuffer(int walk_action)
 	startX = tempX;
 	startY = tempY;
 	ch_FindWalkableCell(
-		tex, (float*) (*(int*) (obj + 0x34) + 0x4c), (float*) (walk_action + 0x144), destX, destY, &tempX, &tempY, 4, 0
+		tex,
+		(float*) (*(int*) (obj + 0x34) + 0x4c),
+		(float*) (walk_action + 0x144),
+		destX,
+		destY,
+		&tempX,
+		&tempY,
+		4,
+		0
 	);
 	destX = tempX;
 	destY = tempY;
 	WALK_PATH_CELLS_PTR = &WALK_PATH_CELLS;
 	WALK_PATH_CAPACITY = 0x200;
-	if (FindPath((struct path_421350*) &WALK_PATH_COUNT, tex, startX, startY, destX, destY, *(unsigned char*) (obj + 0x240)) ==
-		0xffff) {
+	if (FindPath(
+			(struct path_421350*) &WALK_PATH_COUNT,
+			tex,
+			startX,
+			startY,
+			destX,
+			destY,
+			*(unsigned char*) (obj + 0x240)
+		) == 0xffff) {
 		return 0;
 	}
 	if (*(int*) (walk_action + 0xf4)) {
 		m_FreeTracked(*(int*) (walk_action + 0xf4));
 		*(int*) (walk_action + 0xf4) = 0;
 	}
-	if ((*(int*) (walk_action + 0xf4) = m_alloc(WALK_PATH_COUNT + WALK_PATH_COUNT, (char*) WALK_PATH_ALLOC_TAG)) ==
-		0) {
+	if ((*(int*) (walk_action + 0xf4) = m_alloc(WALK_PATH_COUNT + WALK_PATH_COUNT, (char*) WALK_PATH_ALLOC_TAG)) == 0) {
 #ifdef NOASM
 		{
 			__declspec(dllimport) void __stdcall DebugBreak(void);

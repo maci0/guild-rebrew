@@ -23,6 +23,7 @@ int sprintf(char* a0, const char* a1, ...);
 /* ADDRESS: GOLD 0x0050d550 */
 /* ADDRESS: GOLDTL 0x005109f0 */
 /* ADDRESS: GOLDDETL 0x004fb6c0 */
+/* ADDRESS: GOLDDE 0x0050d550 */
 void gm_BindBuildingSceneObjects(int sceneObject)
 {
 	char name[128];
@@ -66,11 +67,7 @@ void gm_BindBuildingSceneObjects(int sceneObject)
 					v = gm_AllocGebaeude(id, 0xffff);
 				}
 				if (v != 0) {
-					sprintf(
-						buf,
-						str_f3_init_Gebaeude_des_Typs_s_allokiert,
-						*(int*) (gm_BuildingNameTable + id * 56)
-					);
+					sprintf(buf, str_f3_init_Gebaeude_des_Typs_s_allokiert, *(int*) (gm_BuildingNameTable + id * 56));
 					((BUILDING_RECORD*) v)->scene_object.s32 = sceneObject;
 					*(int*) ((D3_OBJECT*) sceneObject)->unbekannt_nach_kinder = v;
 				}

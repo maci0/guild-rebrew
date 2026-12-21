@@ -9,6 +9,7 @@ void io_FormatTextBuffer(char*, int, ...);
 void he_PostEntityMessage(int, int, char*, int, int, char*);
 
 /* ADDRESS: GOLDDETL 0x00597a00 */
+/* ADDRESS: GOLDDE 0x005a9a30 */
 void he_NotifyHauchDesVerfalls(ENTITY_SLOT* recipient, ENTITY_SLOT* entity, unsigned short* id, int includeDetails)
 {
 	io_FormatTextBuffer(io_MessageFormatBuf, 0x40ad, 0x40a3, entity->entity_index.u16, entity->home_building.s32, *id);

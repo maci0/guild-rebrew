@@ -6,6 +6,7 @@
 /* ADDRESS: GOLDDETL 0x0041f790 */
 /* ADDRESS: GOLD 0x004264a0 */
 /* ADDRESS: GOLDTL 0x00422910 */
+/* ADDRESS: GOLDDE 0x004264a0 */
 int sb_EnsureSampleMemory(int required_bytes)
 {
 	SB_BANK_SAMPLE_SLOT* sample_slot;

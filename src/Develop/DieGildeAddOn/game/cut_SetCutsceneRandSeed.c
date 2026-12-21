@@ -5,6 +5,7 @@
 #include <stdio.h>
 /* clang-format on */
 
+/* ADDRESS: GOLDDE 0x004e52a0 */
 void cut_SetCutsceneRandSeed(int a)
 {
 	char buf[0x40];

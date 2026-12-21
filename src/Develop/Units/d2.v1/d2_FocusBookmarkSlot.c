@@ -16,6 +16,7 @@ OBJECT_INSTANCE* gm_FindRecordById(int);
 void d2_EnterBuildingObjekt(char* buildingRecord, int objektId, char* entryText);
 
 /* ADDRESS: GOLDDETL 0x005779b0 */
+/* ADDRESS: GOLDDE 0x005894d0 */
 void d2_FocusBookmarkSlot(void)
 {
 	int i;

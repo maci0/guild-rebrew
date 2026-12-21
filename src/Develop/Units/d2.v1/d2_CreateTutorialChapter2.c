@@ -57,6 +57,7 @@ void d2_UpdateTutCh2Node74Step(void);
 /* ADDRESS: GOLD 0x00579100 */
 /* ADDRESS: GOLDTL 0x005816f0 */
 /* ADDRESS: GOLDDETL 0x00567460 */
+/* ADDRESS: GOLDDE 0x00578e40 */
 int* d2_CreateTutorialChapter2(void)
 {
 	int* first;

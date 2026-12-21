@@ -9,6 +9,7 @@ extern int* d2_TutorialState;
 /* clang-format on */
 
 /* ADDRESS: GOLDDETL 0x00565960 */
+/* ADDRESS: GOLDDE 0x00577330 */
 int d2_CheckTutCh3Cat12BuyGate(int* m)
 {
 	if (d2_TutorialState[14] >= 0 && m[0] == 0x28 && m[3] == 0x155) {

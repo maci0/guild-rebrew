@@ -2,6 +2,7 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
 
 /* ADDRESS: GOLDDETL 0x0041efd0 */
+/* ADDRESS: GOLDDE 0x00425ce0 */
 void d3snd_Shutdown(void)
 {
 	snd_ReleaseAllSampleBanks();

@@ -26,6 +26,7 @@ char* gm_LookupEntityRecordById(int);
 void cm_RequestChangeBits(int, int, int, int, int);
 
 /* ADDRESS: GOLDDETL 0x005c0e90 */
+/* ADDRESS: GOLDDE 0x005d3270 */
 int gm_ObjSetEntityFlag0x400000(char* e, char* action)
 {
 	int out;

@@ -4,6 +4,7 @@
 
 int m_FreeTracked(int);
 
+/* ADDRESS: GOLDDE 0x004bb840 */
 void gm_FreeAmbientAnimals(void)
 {
 	int h;

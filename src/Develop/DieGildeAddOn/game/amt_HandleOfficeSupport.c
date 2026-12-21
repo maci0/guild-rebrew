@@ -33,6 +33,7 @@ int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDETL 0x005bc230 */
+/* ADDRESS: GOLDDE 0x005ce610 */
 int amt_HandleOfficeSupport(char* e, char* o)
 {
 	Query q;

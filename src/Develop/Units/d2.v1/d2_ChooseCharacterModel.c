@@ -55,6 +55,7 @@ int d2_ChooseCharacterModel(void);
 
 /* ADDRESS: GOLDTL 0x0053b6b0 */
 /* ADDRESS: GOLDDETL 0x00522eb0 */
+/* ADDRESS: GOLDDE 0x00534b30 */
 unsigned int d2_ChooseCharacterModel(int jobCode)
 {
 	int selected = 0;

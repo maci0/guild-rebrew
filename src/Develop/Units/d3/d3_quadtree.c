@@ -10,6 +10,7 @@ typedef struct Link {
 /* ADDRESS: GOLDDETL 0x00449ee0 */
 /* ADDRESS: GOLD 0x00457cf0 */
 /* ADDRESS: GOLDTL 0x00454630 */
+/* ADDRESS: GOLDDE 0x00457d00 */
 char* d3_CollectObjectsInBounds(char* src, float* lo, float* hi)
 {
 	char* ctx;
@@ -34,6 +35,7 @@ char* d3_CollectObjectsInBounds(char* src, float* lo, float* hi)
 /* ADDRESS: GOLDTL 0x00454850 */
 /* ADDRESS: GOLD 0x00457f10 */
 /* ADDRESS: GOLDDETL 0x0044a100 */
+/* ADDRESS: GOLDDE 0x00457f20 */
 void d3_SplitQuadtreeNode(unsigned int* node, unsigned int splitLimit, unsigned int depth, unsigned int maxDepth)
 {
 	float hi[4];

@@ -8,6 +8,7 @@
 /* ADDRESS: GOLD 0x00405d40 */
 /* ADDRESS: GOLDTL 0x004068e0 */
 /* ADDRESS: GOLDDETL 0x00405a80 */
+/* ADDRESS: GOLDDE 0x00405d40 */
 void ch_TakingObject(char* ev)
 {
 	char* obj;
@@ -51,6 +52,7 @@ void ch_TakingObject(char* ev)
 /* ADDRESS: GOLD 0x00405fb0 */
 /* ADDRESS: GOLDTL 0x00406b50 */
 /* ADDRESS: GOLDDETL 0x00405cf0 */
+/* ADDRESS: GOLDDE 0x00405fb0 */
 void ch_DroppingObject(char* ev)
 {
 	char* obj;

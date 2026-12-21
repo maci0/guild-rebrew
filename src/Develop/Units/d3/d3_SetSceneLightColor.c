@@ -5,6 +5,7 @@
 /* clang-format on */
 
 /* ADDRESS: GOLDDETL 0x0040da60 */
+/* ADDRESS: GOLDDE 0x0040dd50 */
 int d3_SetSceneLightColor(int* a, int* b, int* c)
 {
 	d3_SceneAmbientColor.x = *a;

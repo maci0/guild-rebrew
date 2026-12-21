@@ -40,6 +40,7 @@ extern char str_menu_options_game[18];
 /* ADDRESS: GOLDTL 0x005e3520 */
 /* ADDRESS: GOLD 0x005d6aa0 */
 /* ADDRESS: GOLDDETL 0x005c4a70 */
+/* ADDRESS: GOLDDE 0x005d6950 */
 void d2_ShowGameOptions(void)
 {
 	int apply_settings, accept_button_id, cancel_button_id, button_ids[2];

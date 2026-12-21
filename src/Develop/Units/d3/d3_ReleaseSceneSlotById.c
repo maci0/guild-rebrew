@@ -5,6 +5,7 @@ extern Rec7dc6e0 he_EntityMarkerSlots[64];
 void d3_FreeEventGfxSlot(Rec7dc6e0*);
 
 /* ADDRESS: GOLDDETL 0x0052d200 */
+/* ADDRESS: GOLDDE 0x0053ebe0 */
 void d3_ReleaseSceneSlotById(int k)
 {
 	int i;

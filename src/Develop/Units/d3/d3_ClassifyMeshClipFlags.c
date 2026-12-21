@@ -32,6 +32,7 @@ typedef struct ClipFace {
 } ClipFace;
 
 /* ADDRESS: GOLD 0x00439a60 */
+/* ADDRESS: GOLDDE 0x00439a60 */
 void d3_ClassifyMeshClipFlags(unsigned char mask, char* vertices, int vertex_count, char* faces, int face_count)
 {
 	ClipVertex* vertex;

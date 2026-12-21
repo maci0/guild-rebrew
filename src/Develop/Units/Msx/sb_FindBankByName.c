@@ -6,6 +6,7 @@
 /* ADDRESS: GOLDDETL 0x0041f580 */
 /* ADDRESS: GOLD 0x00426290 */
 /* ADDRESS: GOLDTL 0x00422700 */
+/* ADDRESS: GOLDDE 0x00426290 */
 int* sb_FindBankByName(int bank_name)
 {
 	SB_SAMPLE_BANK* bank;

@@ -6,6 +6,7 @@
 /* ADDRESS: GOLD 0x00413b30 */
 /* ADDRESS: GOLDTL 0x00415310 */
 /* ADDRESS: GOLDDETL 0x00413710 */
+/* ADDRESS: GOLDDE 0x00413b30 */
 int* d3_CreateRain(int count)
 {
 	int* info;

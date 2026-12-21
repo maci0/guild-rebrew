@@ -6,6 +6,7 @@
 /* ADDRESS: GOLD 0x00479cc0 */
 /* d2_SetSurfaceClipRectGold: if(e){ e[0x24]=a; e[0x28]=b; e[0x2c]=a+c; e[0x30]=b+d; }. */
 
+/* ADDRESS: GOLDDE 0x00479cd0 */
 void d2_SetSurfaceClipRectGold(int a, int b, int c, int d, char* e)
 {
 	if (e != 0) {
@@ -20,6 +21,7 @@ extern unsigned short* shp_ColorRemapTable16;
 #define shp_LightTable shp_ColorRemapTable16
 
 /* ADDRESS: GOLD 0x00479cf0 */
+/* ADDRESS: GOLDDE 0x00479d00 */
 int shp_BuildLightTable(signed char bias)
 {
 	int i;

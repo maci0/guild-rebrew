@@ -3,6 +3,7 @@
 /* clang-format on */
 
 /* ADDRESS: GOLDDETL 0x004475b0 */
+/* ADDRESS: GOLDDE 0x00454690 */
 void d3_MatrixToEulerAngles(float* m, float* e)
 {
 	float c;

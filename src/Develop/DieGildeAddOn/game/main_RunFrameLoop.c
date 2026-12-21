@@ -194,6 +194,7 @@ extern void cm_SaveGameAndWait(int, char*);
 /* ADDRESS: GOLD 0x005309d0 */
 /* ADDRESS: GOLDTL 0x005373e0 */
 /* ADDRESS: GOLDDETL 0x0051ed60 */
+/* ADDRESS: GOLDDE 0x005309a0 */
 int main_RunFrameLoop(int handler_fn, unsigned int flags)
 {
 	int result;

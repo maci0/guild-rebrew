@@ -9,6 +9,7 @@ struct pos14 {
 #pragma pack()
 
 /* ADDRESS: GOLDDETL 0x0053b280 */
+/* ADDRESS: GOLDDE 0x0054cc20 */
 void he_InitAction0x69(char* e)
 {
 	*(struct pos14*) (e + 0x52) = *(struct pos14*) (e + 0x44);

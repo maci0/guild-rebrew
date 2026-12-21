@@ -17,6 +17,7 @@ typedef struct {
 int gv_EnqueueSlotCommand(void*);
 
 /* ADDRESS: GOLDDETL 0x004def40 */
+/* ADDRESS: GOLDDE 0x004f0d70 */
 int gv_SendSpawnEntities(int building, int count)
 {
 	GV_SPAWN_ENTITIES_MSG msg;

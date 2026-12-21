@@ -8,6 +8,7 @@ extern void io_FormatTextBuffer(char* buf, int id, ...);
 /* ADDRESS: GOLD 0x004f6270 */
 /* ADDRESS: GOLDTL 0x004f8660 */
 /* ADDRESS: GOLDDETL 0x004e4440 */
+/* ADDRESS: GOLDDE 0x004f6270 */
 int gm_HandlePrivilegeSlot23(char* obj, int* msg)
 {
 	if (*msg != 3 && *msg != 1) {

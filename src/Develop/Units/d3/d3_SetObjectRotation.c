@@ -8,6 +8,7 @@ void d3_TraverseSceneObjects(int, char*, int, void*);
 void d3_ClearAuxSlotState(void);
 
 /* ADDRESS: GOLDDETL 0x00431df0 */
+/* ADDRESS: GOLDDE 0x0043b860 */
 void d3_SetObjectRotation(char* o, int* v)
 {
 	float n[4];

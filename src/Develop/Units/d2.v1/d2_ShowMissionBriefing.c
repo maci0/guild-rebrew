@@ -13,6 +13,7 @@ int sb_CheckVoicePlaying(int*);
 void sb_StopVoice(int*, int);
 
 /* ADDRESS: GOLD 0x004b5360 */
+/* ADDRESS: GOLDDE 0x004b5360 */
 void d2_ShowMissionBriefing(int id, int flags)
 {
 	char text[0x100];

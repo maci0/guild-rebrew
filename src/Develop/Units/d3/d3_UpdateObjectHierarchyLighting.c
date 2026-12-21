@@ -4,6 +4,7 @@ void d3_UpdateObjectLighting(void);
 
 int d3_VisitSceneNodes(int, int, int, int);
 
+/* ADDRESS: GOLDDE 0x00453580 */
 void d3_UpdateObjectHierarchyLighting(char* a)
 {
 	if (a != 0) {

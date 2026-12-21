@@ -20,6 +20,7 @@ typedef struct EVT_VAR_RECORD {
 /* ADDRESS: GOLD 0x00428eb0 */
 /* ADDRESS: GOLDTL 0x00427740 */
 /* ADDRESS: GOLDDETL 0x004221a0 */
+/* ADDRESS: GOLDDE 0x00428eb0 */
 int evt_AllocVariable(char* obj, int type, int count)
 {
 	int size;
@@ -55,8 +56,8 @@ int evt_AllocVariable(char* obj, int type, int count)
 #endif
 	}
 	((EVT_VAR_RECORD*) (*(int*) (obj + 0x114) * 0x30 + *(int*) (obj + 0x108)))->type_word =
-		(((EVT_VAR_RECORD*) (*(int*) (obj + 0x114) * 0x30 + *(int*) (obj + 0x108)))->type_word ^ type) & 0xf
-		^ ((EVT_VAR_RECORD*) (*(int*) (obj + 0x114) * 0x30 + *(int*) (obj + 0x108)))->type_word;
+		(((EVT_VAR_RECORD*) (*(int*) (obj + 0x114) * 0x30 + *(int*) (obj + 0x108)))->type_word ^ type) & 0xf ^
+		((EVT_VAR_RECORD*) (*(int*) (obj + 0x114) * 0x30 + *(int*) (obj + 0x108)))->type_word;
 	((EVT_VAR_RECORD*) (*(int*) (obj + 0x114) * 0x30 + *(int*) (obj + 0x108)))->data =
 		m_alloc(size * count, str_evt_var);
 	memset(((EVT_VAR_RECORD*) (*(int*) (obj + 0x114) * 0x30 + *(int*) (obj + 0x108)))->data, 0, size * count);

@@ -11,6 +11,7 @@ void vfs_WriteInt(int, int);
 void vfs_WriteCString(int, char*);
 
 /* ADDRESS: GOLDDETL 0x004344f0 */
+/* ADDRESS: GOLDDE 0x0043e900 */
 void d3_WriteEventTable(int w, Event* ev)
 {
 	int n;

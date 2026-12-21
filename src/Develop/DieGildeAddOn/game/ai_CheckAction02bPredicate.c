@@ -4,6 +4,7 @@
 
 /* ADDRESS: GOLDTL 0x004a9150 */
 /* ADDRESS: GOLDDETL 0x00497490 */
+/* ADDRESS: GOLDDE 0x004a9030 */
 int ai_CheckAction02bPredicate(int a, char* e, int b, char* out)
 {
 	int n;

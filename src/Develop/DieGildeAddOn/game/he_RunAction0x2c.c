@@ -20,6 +20,7 @@ ENTITY_SLOT* gm_LookupEntityRecordById(int id);
 /* ADDRESS: GOLD 0x00542da0 */
 /* ADDRESS: GOLDTL 0x0054ac70 */
 /* ADDRESS: GOLDDETL 0x00531150 */
+/* ADDRESS: GOLDDE 0x00542b60 */
 void he_RunAction0x2c(char* action)
 {
 	unsigned int pkt[0x45];

@@ -15,6 +15,7 @@ typedef struct CH_SUB_RECORD_VIEW {
 /* ADDRESS: GOLD 0x004cc110 */
 /* ADDRESS: GOLDTL 0x004ccc90 */
 /* ADDRESS: GOLDDETL 0x004ba470 */
+/* ADDRESS: GOLDDE 0x004cc110 */
 int cm_ExUpdateCharacterSubRecord(char* x, char* out)
 {
 	char* a;

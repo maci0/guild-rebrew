@@ -6,6 +6,7 @@ void d3_InitFloorChunkGeometry(char* chunk, unsigned int width, unsigned char lo
 
 /* Inferred: lazily allocate Gold's masks and initialize all 64 floor chunks. */
 /* ADDRESS: GOLD 0x00441ea0 */
+/* ADDRESS: GOLDDE 0x00441ea0 */
 void d3_InitFloorGeometryBuffers(D3_FLOOR_GOLD* floor)
 {
 	int i, j, side;

@@ -25,6 +25,7 @@ void cm_SendCopyEntityData(char* msg);
 /* ADDRESS: GOLDTL 0x0049dc70 */
 /* ADDRESS: GOLD 0x0049e230 */
 /* ADDRESS: GOLDDETL 0x0048c6a0 */
+/* ADDRESS: GOLDDE 0x0049e230 */
 int ai_RunBuergermeisterRathaus(unsigned char* rec, unsigned char* obj, unsigned char* out)
 {
 	char msg[0xf8];

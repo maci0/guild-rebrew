@@ -16,6 +16,7 @@ char* he_CreateEventFromRequest(CM_EVENT_REQUEST*);
 /* ADDRESS: GOLDTL 0x004c9160 */
 /* ADDRESS: GOLD 0x004c85c0 */
 /* ADDRESS: GOLDDETL 0x004b6940 */
+/* ADDRESS: GOLDDE 0x004c85c0 */
 int cm_ExCreateEvent(char* packet, char* reply)
 {
 	CM_EVENT_REQUEST m;

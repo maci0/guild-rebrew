@@ -13,6 +13,7 @@ void gm_NotifyDomizilCallback(void);
 /* ADDRESS: GOLD 0x004ed910 */
 /* ADDRESS: GOLDTL 0x004ef770 */
 /* ADDRESS: GOLDDETL 0x004dbae0 */
+/* ADDRESS: GOLDDE 0x004ed910 */
 int ls_LoadRenderSlots(void* saveStream, int saveVersion)
 {
 	int towerIndex;

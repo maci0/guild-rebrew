@@ -41,6 +41,7 @@ void cm_RequestLinkEvidence(int a, int b);
 
 /* ADDRESS: GOLDTL 0x00557460 */
 /* ADDRESS: GOLDDETL 0x0053d7c0 */
+/* ADDRESS: GOLDDE 0x0054f160 */
 void he_RunDunkleEcke(char* dlg)
 {
 	BUILDING_RECORD* hit;

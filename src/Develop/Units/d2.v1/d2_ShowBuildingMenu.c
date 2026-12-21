@@ -149,6 +149,7 @@ int d2_AssignElementFont(int, int);
 #endif
 /* ADDRESS: GOLDTL 0x00599350 */
 /* ADDRESS: GOLDDETL 0x0057eb00 */
+/* ADDRESS: GOLDDE 0x005909a0 */
 void d2_ShowBuildingMenu(void)
 {
 	int gm_CheckEntityStock(void*, int, unsigned char);

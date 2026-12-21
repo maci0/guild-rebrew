@@ -24,6 +24,7 @@ void d3_RemoveSubTreeFromCellTree(char*, int);
 
 /* ADDRESS: GOLD 0x005286e0 */
 /* ADDRESS: GOLDDETL 0x00516710 */
+/* ADDRESS: GOLDDE 0x005286a0 */
 void d3_DestroyEntityWimpelNodes(char* e)
 {
 	struct D3_WIMPEL_NODE_LIST l;

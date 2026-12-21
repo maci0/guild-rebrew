@@ -8,6 +8,7 @@ extern char str_ch_Create_Too_many_characters[];
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x004029c0 */
+/* ADDRESS: GOLDDE 0x004029c0 */
 void* ch_Create(void)
 {
 	int i = 0;

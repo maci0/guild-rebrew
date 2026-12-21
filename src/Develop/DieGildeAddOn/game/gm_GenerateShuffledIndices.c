@@ -1,6 +1,7 @@
 unsigned short gm_RandomMod(unsigned short n);
 
 /* ADDRESS: GOLDDETL 0x004f3e70 */
+/* ADDRESS: GOLDDE 0x00505ca0 */
 void gm_GenerateShuffledIndices(unsigned char n, int* arr)
 {
 	int i;

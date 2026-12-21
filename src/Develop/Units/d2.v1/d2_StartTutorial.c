@@ -14,6 +14,7 @@ void d2_SetFormVisibility(int, int);
 void d2_CenterForm(int, int);
 
 /* ADDRESS: GOLDDETL 0x005667a0 */
+/* ADDRESS: GOLDDE 0x00578180 */
 int d2_StartTutorial(void)
 {
 	char* last_tutorial_node;

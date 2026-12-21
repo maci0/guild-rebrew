@@ -4,6 +4,7 @@
 
 /* ADDRESS: GOLDTL 0x004a82b0 */
 /* ADDRESS: GOLDDETL 0x00496600 */
+/* ADDRESS: GOLDDE 0x004a8190 */
 short gm_ResolveCardGameWinner(void)
 {
 	int a[3];

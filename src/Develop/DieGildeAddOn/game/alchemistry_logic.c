@@ -92,6 +92,7 @@ unsigned short* gm_ff_Objekt(int, int, int, ...);
 
 /* ADDRESS: GOLDDETL 0x0046cdb0 */
 /* ADDRESS: SERVERDE 0x1000b030 */
+/* ADDRESS: GOLDDE 0x0047e940 */
 void ahm_ResetEntityState(void* a)
 {
 	if (*(unsigned char*) ((char*) a + 2) == 1 || *(unsigned char*) ((char*) a + 2) == 2) {
@@ -109,6 +110,7 @@ void ahm_ResetEntityState(void* a)
 
 /* ADDRESS: GOLDDETL 0x004d8ca0 */
 /* ADDRESS: SERVERDE 0x1000b080 */
+/* ADDRESS: GOLDDE 0x004eaad0 */
 int ahm_CheckFlag(void* a)
 {
 	char* rec;
@@ -166,6 +168,7 @@ int* ahm_FindRecipeSlot(char* entity, int key)
 
 /* ADDRESS: GOLDTL 0x004ec960 */
 /* ADDRESS: GOLDDETL 0x004d8db0 */
+/* ADDRESS: GOLDDE 0x004eabe0 */
 int* ahm_FindRecipeSlotImpl(char* entity, int key)
 {
 	char* slots;
@@ -606,6 +609,7 @@ unsigned int ahm_ExAllocAlchemist(int cmd_payload)
 
 /* ADDRESS: GOLDDETL 0x004dabd0 */
 /* ADDRESS: SERVERDE 0x1000b4a0 */
+/* ADDRESS: GOLDDE 0x004eca00 */
 int ahm_ApplyColorComponent(char* color_cmd, char* target)
 {
 	float val;
@@ -664,6 +668,7 @@ char* gm_QueryEntities(int container_id, int arg_count, int filter_kind, int fil
 /* ADDRESS: GOLDTL 0x004ee8c0 */
 /* ADDRESS: GOLD 0x004ecb30 */
 /* ADDRESS: GOLDDETL 0x004dad00 */
+/* ADDRESS: GOLDDE 0x004ecb30 */
 int ahm_AllocateEntitySlot(char* obj, char* tgt, char* src)
 {
 	int i;
@@ -690,6 +695,7 @@ int ahm_AllocateEntitySlot(char* obj, char* tgt, char* src)
 
 /* ADDRESS: GOLDDETL 0x004dad90 */
 /* ADDRESS: SERVERDE 0x1000b5d0 */
+/* ADDRESS: GOLDDE 0x004ecbc0 */
 int ahm_SlotClearMatch(char* data, char* target, char* src)
 {
 	int i;
@@ -929,6 +935,7 @@ int ahm_fio_SaveAhmInfo(void* file, char* obj)
 
 /* ADDRESS: GOLDDETL 0x004db210 */
 /* ADDRESS: SERVERDE 0x1000b790 */
+/* ADDRESS: GOLDDE 0x004ed040 */
 int ahm_AllocAhmInfo(void* stream, int arg2)
 {
 	char buf[0x3c];

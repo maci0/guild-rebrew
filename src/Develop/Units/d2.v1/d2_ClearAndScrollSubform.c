@@ -11,6 +11,7 @@ void d2_ClearWindowChildren(int, int);
  * adds scroll buttons and returns 0; otherwise returns the window's previous scroll limit. */
 extern char g_f8f368[];
 /* ADDRESS: GOLD 0x005c0020 */
+/* ADDRESS: GOLDDE 0x005bfed0 */
 int d2_ClearAndScrollSubform(int form, int stage, int textStage)
 {
 	int w;

@@ -113,6 +113,7 @@ char* itoa(int, char*, int);
 /* ADDRESS: GOLD 0x0059c850 */
 /* ADDRESS: GOLDTL 0x005a59d0 */
 /* ADDRESS: GOLDDETL 0x0058a6e0 */
+/* ADDRESS: GOLDDE 0x0059c700 */
 void d2_ShowMoneyExchangeDialog(BUILDING_RECORD* exchange_building)
 {
 	int offset_or_control_id;

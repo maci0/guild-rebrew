@@ -11,6 +11,7 @@ void d3_VisitSceneNodes(int a, int b, int c, void* cb);
 void d3_InflateObject(int object);
 void d3sm_Build(int a, int b);
 /* ADDRESS: GOLD 0x0043deb0 */
+/* ADDRESS: GOLDDE 0x0043deb0 */
 char d3_RefreshSceneForFlags(int flags)
 {
 	char buf[256];

@@ -13,6 +13,7 @@ extern void* g_633f08;
 #define SURFACE_FORMATS_COMPATIBLE (*(unsigned char*) 0xfe7a0d)
 
 /* ADDRESS: GOLD 0x0045f600 */
+/* ADDRESS: GOLDDE 0x0045f610 */
 void d3_InitSurfaceCache(unsigned int capacity)
 {
 	unsigned int zero;
@@ -30,6 +31,7 @@ void d3_InitSurfaceCache(unsigned int capacity)
 }
 
 /* ADDRESS: GOLD 0x0045f640 */
+/* ADDRESS: GOLDDE 0x0045f650 */
 void d3_ShutdownSurfaceCache(void)
 {
 	unsigned int slot_index;
@@ -67,6 +69,7 @@ void d3_ShutdownSurfaceCache(void)
 	SURFACE_CACHE_USED = zero;
 }
 
+/* ADDRESS: GOLDDE 0x0045f6d0 */
 void d3_StoreSurfaceCacheSlot(int* slot, void* tex)
 {
 	int* interface_ptr;
@@ -110,6 +113,7 @@ void d3_StoreSurfaceCacheSlot(int* slot, void* tex)
 	slot[1] = *(int*) (texture_bytes + 0x64);
 }
 
+/* ADDRESS: GOLDDE 0x0045f790 */
 void d3_EvictOrCacheSurface(void* tex)
 {
 	unsigned int* texture_words;
@@ -174,6 +178,7 @@ void d3_EvictOrCacheSurface(void* tex)
 	return;
 }
 
+/* ADDRESS: GOLDDE 0x0045f860 */
 void d3_AllocTextureSurface(void* tex, unsigned int paletteCount, unsigned char* rgb)
 {
 	unsigned char* texture_bytes;
@@ -210,6 +215,7 @@ void d3_AllocTextureSurface(void* tex, unsigned int paletteCount, unsigned char*
 	}
 }
 
+/* ADDRESS: GOLDDE 0x0045f8d0 */
 void d3_AcquireCachedSurface(void* tex, unsigned int paletteCount, unsigned char* rgb)
 {
 	unsigned char* texture_bytes;

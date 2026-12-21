@@ -20,6 +20,7 @@ char* evt_AllocateLocalVariable(char* obj, int mode, int size, char* name);
 /* ADDRESS: GOLD 0x004277c0 */
 /* ADDRESS: GOLDTL 0x00425fe0 */
 /* ADDRESS: GOLDDETL 0x00420ab0 */
+/* ADDRESS: GOLDDE 0x004277c0 */
 int evt_ParseSymbolDeclaration(char* g, int arg)
 {
 	struct tok_425fe0 t;

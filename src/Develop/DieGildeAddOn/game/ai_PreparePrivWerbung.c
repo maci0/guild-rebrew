@@ -16,6 +16,7 @@ float gm_RandomFloat01(void);
 
 /* ADDRESS: GOLDTL 0x004a9600 */
 /* ADDRESS: GOLDDETL 0x00497940 */
+/* ADDRESS: GOLDDE 0x004a94e0 */
 int ai_PreparePrivWerbung(int unused1, char* actor, int unused3, int unused4, char* out)
 {
 	int mask;

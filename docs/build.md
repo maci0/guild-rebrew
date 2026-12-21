@@ -162,6 +162,7 @@ Supply your own game files at these ignored paths. These are the reference hashe
 | `original/Europa1400Gold_TL.exe` | 2,850,888 | `6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45` |
 | `original/Europa1400Gold.exe` | 2,301,952 | `7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8` |
 | `original/de/GildeGold_TL.exe` | 2,494,464 | `cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0` |
+| `original/de/GildeGold.exe` | 2,301,952 | `d6f20fda136cd7ced612b96094e527a137f129543753f0fec0e357f6aecb3074` |
 
 Each server recipe uses its own edition's DLL. CMake reads the reference PE
 timestamps during configuration.
@@ -176,7 +177,7 @@ download, extraction and hash steps.
 | --- | --- | --- |
 | English server | none | |
 | German server | Platform SDK import libraries in `references/vs2003-psdk/lib/` | [Platform SDK inputs](platform-sdk-inputs.md) |
-| Gold | Miles 6.1c `references/mss-6.1c/mss32.lib` | [Miles 6.1c](../references/mss-6.1c/README.md) |
+| Gold, German Gold | Miles 6.1c `references/mss-6.1c/mss32.lib` | [Miles 6.1c](../references/mss-6.1c/README.md) |
 | GoldTL | Miles 6.1c; `d3dx8.lib` from project config, plus `ddraw.lib`, `dinput8.lib` and `d3d8.lib` added by CMake, in `references/dxsdk8/lib/`; two `d3dx8-xpsp1.lib` objects extracted at build time (`llvm-ar`); and `references/dxsdk8/supp/*.obj` | [Miles 6.1c](../references/mss-6.1c/README.md), [DirectX inputs](directx-inputs.md) |
 | German GoldTL | no CMake link; library matching reads `mss32.lib` and `d3dx8.lib` | as for GoldTL |
 
@@ -197,7 +198,7 @@ make setup
 ```
 
 Use `make setup EDITION=goldtl` to fetch only that edition's toolchain.
-The choices are `goldtl`, `gold`, `server`, `golddetl`, `serverde`, and
+The choices are `goldtl`, `gold`, `server`, `golddetl`, `goldde`, `serverde`, and
 `all` (the default). To refresh only the cache, run `make setup-toolchains`
 with the same selection.
 
@@ -244,9 +245,10 @@ there, so `rebrew status` and the commands in these recipes read the same file.
 | `build/` | `server.dll` | [server recipe](#build-the-server) | `scripts/gate.sh` |
 | `build-serverde/` | German `server.dll` | [German recipe](#build-the-german-server) | |
 | `build/consolidation-baseline-pp/` | English clients | [client recipe](../stubs/README.md#build) | |
-| `build/golddetl/` | German client | [German client recipe](#link-the-german-client) | |
+| `build/golddetl/` | German T&L client | [German client recipe](#link-the-german-client) | |
+| `build/goldde/` | German Gold client | [German Gold recipe](#link-the-german-gold-client) | |
 
-Both client trees live inside `build/`.
+The client trees live inside `build/`.
 
 ## Link the German client
 
@@ -261,6 +263,21 @@ uv run --frozen cmake --build build/golddetl --config Release --target gildegold
 ```
 
 The comparison link writes `GildeGold_TL.exe` and `GildeGold_TL.map` to `build/golddetl/`. Its unresolved game providers use the German comparison scaffold.
+
+## Link the German Gold client
+
+Supply `original/de/GildeGold.exe`. The target uses Gold's compiler image, `/ML` runtime and Miles input.
+
+```sh
+uv run --frozen cmake -G "Unix Makefiles" -S . -B build/goldde \
+  -DCMAKE_TOOLCHAIN_FILE="$PWD/cmake/toolchain-msvc-6.0-sp5-pp-docker.cmake" \
+  -DCMAKE_BUILD_TYPE=Release \
+  -DREBREW_BUILD_SERVER=OFF -DREBREW_BUILD_GOLDDE=ON
+uv run --frozen cmake --build build/goldde --config Release --target gildegold --parallel "$(nproc)"
+```
+
+The comparison link writes `GildeGold.exe` and `GildeGold.map` to `build/goldde/`, using the
+placeholders in `stubs/goldde/`.
 
 ## Build the server
 

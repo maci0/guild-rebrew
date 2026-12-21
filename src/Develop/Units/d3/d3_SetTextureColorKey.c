@@ -9,6 +9,7 @@ typedef struct D3_TEX_CK_FLAGS {
 unsigned char d3_ReloadTextureSurfaces(SCENE_RESOURCE* resource);
 
 /* ADDRESS: GOLD 0x004611a0 */
+/* ADDRESS: GOLDDE 0x004611b0 */
 unsigned char d3_SetTextureColorKey(SCENE_RESOURCE* resource, unsigned char selector)
 {
 	SCENE_RESOURCE* texture;

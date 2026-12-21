@@ -5,6 +5,7 @@ int sb_ReleaseSampleBank(char* bank_to_release);
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00538010 */
+/* ADDRESS: GOLDDE 0x00537db0 */
 void main_ReleasePreloadedSampleBanks(void)
 {
 	int p;

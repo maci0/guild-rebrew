@@ -15,6 +15,7 @@ void d3_VisitSceneObjects(int scene, int node, int flags, int (*callback)(char*,
 unsigned short gm_RandomMod(int);
 
 /* ADDRESS: GOLDDETL 0x004aa980 */
+/* ADDRESS: GOLDDE 0x004bc520 */
 char* d3_PickRandomSceneObjectByName(char* name)
 {
 	pickctx c;

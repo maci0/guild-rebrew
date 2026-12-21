@@ -59,6 +59,7 @@ void ch_PreloadCharacterMotions(char*, int, ...);
 /* ADDRESS: GOLD 0x00403070 */
 /* ADDRESS: GOLDTL 0x00403880 */
 /* ADDRESS: GOLDDETL 0x00402db0 */
+/* ADDRESS: GOLDDE 0x00403070 */
 int ch_CreateMesh(char* model, char* resource, float* position)
 {
 	float rotation[4];

@@ -12,6 +12,7 @@ char d3_SampleHeightmap(char* g, float* v, int* a, int* b, int* c);
 int d3_GetSceneContextIndex(char* p);
 char* ch_CreateAction(char* e, int kind, ...);
 
+/* ADDRESS: GOLDDE 0x0040aaf0 */
 void ch_QueueObjectWalkAndFace(char* owner, char* e)
 {
 	char* g;

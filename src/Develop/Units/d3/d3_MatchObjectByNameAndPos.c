@@ -5,6 +5,7 @@ void d3_TransformPoint(char*, char*, float*);
 #include "Develop/Units/d3/client_scene_transform.h"
 
 /* ADDRESS: GOLDDETL 0x004aba30 */
+/* ADDRESS: GOLDDE 0x004bd610 */
 char d3_MatchObjectByNameAndPos(char* e, char* obj)
 {
 	float v[4];

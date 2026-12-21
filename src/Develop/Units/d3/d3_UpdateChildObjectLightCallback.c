@@ -9,6 +9,7 @@ void d3_TransformPointToView(void* light, void* cam, void* in_pos, void* out_pos
 void d3_CollectObjectPointLighting(void* obj, D3_LIGHT_CTX* ctx);
 
 /* ADDRESS: GOLD 0x00452d80 */
+/* ADDRESS: GOLDDE 0x00452d90 */
 char d3_UpdateChildObjectLightCallback(char* light, char* obj)
 {
 	D3_LIGHT_CTX ctx;

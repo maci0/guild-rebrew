@@ -24,6 +24,7 @@ char str_d3_io_a_AGIPointBuffer[] = "d3_io_a:AGIPointBuffer";
 /* ADDRESS: GOLD 0x0043e970 */
 /* ADDRESS: GOLDTL 0x0043b7b0 */
 /* ADDRESS: GOLDDETL 0x00434560 */
+/* ADDRESS: GOLDDE 0x0043e970 */
 void d3_ReadObjectEvents(void* r, char* o)
 {
 	int n;
@@ -50,6 +51,7 @@ void d3_ReadObjectEvents(void* r, char* o)
 /* ADDRESS: GOLD 0x0044ece0 */
 /* ADDRESS: GOLDTL 0x0044d5a0 */
 /* ADDRESS: GOLDDETL 0x00443330 */
+/* ADDRESS: GOLDDE 0x0044ed00 */
 void d3_InitAGIPointBuffer(int unused, char* s)
 {
 	int n;
@@ -66,6 +68,7 @@ void d3_InitAGIPointBuffer(int unused, char* s)
 /* ADDRESS: GOLD 0x00455a10 */
 /* ADDRESS: GOLDTL 0x004526d0 */
 /* ADDRESS: GOLDDETL 0x00447f80 */
+/* ADDRESS: GOLDDE 0x00455a20 */
 void d3_SetEffectPosition(char* p, float* position)
 {
 	if (p == 0) {

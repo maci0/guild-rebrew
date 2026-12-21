@@ -2,6 +2,7 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 
 /* ADDRESS: GOLD 0x00533860 */
+/* ADDRESS: GOLDDE 0x005337f0 */
 int d2_AddStatusTextButton(int buttonIndex, int textId, int windowId)
 {
 	int r;
@@ -76,6 +77,7 @@ extern char* txt_TextEntries[];
 #pragma optimize("y", off)
 
 /* ADDRESS: GOLD 0x005338c0 */
+/* ADDRESS: GOLDDE 0x00533850 */
 void main_Menue(void)
 {
 	char selected_single_player_ini[260];

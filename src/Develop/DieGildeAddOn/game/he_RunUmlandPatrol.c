@@ -29,6 +29,7 @@ extern pos14_7f4c00 gm_GameTime;
 #endif
 /* ADDRESS: GOLDTL 0x00554170 */
 /* ADDRESS: GOLDDETL 0x0053a520 */
+/* ADDRESS: GOLDDE 0x0054bec0 */
 void he_RunUmlandPatrol(char* obj)
 {
 	int _dummy_reg_60;

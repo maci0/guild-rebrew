@@ -6,6 +6,7 @@
 extern int d2_SceneLoadProgressLastPct;
 
 /* ADDRESS: GOLDDETL 0x005261b0 */
+/* ADDRESS: GOLDDE 0x00537b60 */
 void d2_UpdateSceneLoadProgress(int mode, int a, int b)
 {
 	int v;

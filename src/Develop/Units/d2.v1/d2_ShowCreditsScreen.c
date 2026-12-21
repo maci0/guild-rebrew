@@ -26,6 +26,7 @@ void d2_CloseWindow(int);
 /* clang-format on */
 
 /* ADDRESS: GOLD 0x005d7cf0 */
+/* ADDRESS: GOLDDE 0x005d7ba0 */
 void d2_ShowCreditsScreen(void)
 {
 	unsigned char* fade;

@@ -15,6 +15,7 @@ int ai_SelectRankedCandidates(ENTITY_RECORD* e, int a, int* b, int c, float r, i
 
 /* ADDRESS: GOLDTL 0x0049fc80 */
 /* ADDRESS: GOLDDETL 0x0048e6b0 */
+/* ADDRESS: GOLDDE 0x004a0240 */
 ENTITY_RECORD* ai_PickOfficeRival(ENTITY_RECORD* subject)
 {
 	ENTITY_RECORD* list[5];

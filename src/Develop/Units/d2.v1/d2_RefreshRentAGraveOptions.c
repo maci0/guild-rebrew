@@ -48,6 +48,7 @@ typedef struct D2_CONTROL_TL {
 } D2_CONTROL_TL;
 #endif
 /* ADDRESS: GOLDDETL 0x005721b0 */
+/* ADDRESS: GOLDDE 0x00583c50 */
 void d2_RefreshRentAGraveOptions(char* a, int dlg, int mode, int* ids, int* sel)
 {
 	char* s;
@@ -83,6 +84,7 @@ void d2_RefreshRentAGraveOptions(char* a, int dlg, int mode, int* ids, int* sel)
 }
 
 /* ADDRESS: GOLDDETL 0x00572440 */
+/* ADDRESS: GOLDDE 0x00583ef0 */
 int d2_UpdateRentGraveOptions(char* building, int unlockedCount, int unused, int* controlIds, int* selectedIndex)
 {
 	int r;
@@ -132,6 +134,7 @@ void d2_DestroyForm(int);
 /* ADDRESS: GOLDTL 0x0058cae0 */
 /* ADDRESS: GOLD 0x00584520 */
 /* ADDRESS: GOLDDETL 0x005727a0 */
+/* ADDRESS: GOLDDE 0x00584260 */
 int d2_RunRentGraveDialog(char* p, int a1, int a2)
 {
 	int sel;
@@ -188,6 +191,7 @@ int d2_RunRentGraveDialog(char* p, int a1, int a2)
 
 /* ADDRESS: GOLDTL 0x0058d020 */
 /* ADDRESS: GOLDDETL 0x00572ce0 */
+/* ADDRESS: GOLDDE 0x005847a0 */
 void d2_OpenRentAGraveDialog(unsigned char* a0Arg)
 {
 	char* a0;

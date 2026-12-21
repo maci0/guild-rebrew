@@ -48,6 +48,7 @@ void gm_CheckEntityObjectSlots(char* e, int n, Slot* slots, Counts* cnt);
 int gm_RandomMod(unsigned short n);
 
 /* ADDRESS: GOLD 0x0049a380 */
+/* ADDRESS: GOLDDE 0x0049a390 */
 int ai_StartUseObjectMilitary(int methodKindArg, char* e, int busy, void* target, void* destination)
 {
 	Pos* out1 = (Pos*) target;

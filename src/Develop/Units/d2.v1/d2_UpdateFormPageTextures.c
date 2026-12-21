@@ -6,6 +6,7 @@ void d2_CaptureFormPageTextures(int index, void* a, void* b);
 void d2_RenderFormToTextures(int index);
 
 /* ADDRESS: GOLD 0x00474c90 */
+/* ADDRESS: GOLDDE 0x00474ca0 */
 int d2_UpdateFormPageTextures(int index, void* a, void* b)
 {
 	char* record;

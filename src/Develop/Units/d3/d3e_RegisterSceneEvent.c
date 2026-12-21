@@ -13,6 +13,7 @@ extern char str_d3e_RegisterSceneEvent_eventtable[35];
 /* ADDRESS: GOLD 0x0043e820 */
 /* ADDRESS: GOLDTL 0x0043b660 */
 /* ADDRESS: GOLDDETL 0x00434410 */
+/* ADDRESS: GOLDDE 0x0043e820 */
 char d3e_RegisterSceneEvent(char* scene, int idx, int id, char* name)
 {
 	D3E_SCENE_EVENT* e;

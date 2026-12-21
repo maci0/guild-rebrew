@@ -157,6 +157,7 @@ typedef struct Master47de Master47de;
 
 /* ADDRESS: GOLDTL 0x00483f20 */
 /* ADDRESS: GOLDDETL 0x00472ed0 */
+/* ADDRESS: GOLDDE 0x00484a60 */
 void ai_RunWorkshopMaster(Master47de* master)
 {
 	AI_MASTER_ENTITY* e;

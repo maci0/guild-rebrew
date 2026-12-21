@@ -16,6 +16,7 @@ int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDETL 0x0058db80 */
+/* ADDRESS: GOLDDE 0x0059fbf0 */
 void d2_ShowGildenkasseDialog(char* e)
 {
 	OBJECT_INSTANCE* r;

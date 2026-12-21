@@ -4,6 +4,7 @@ void d2_TurnBookPagesForward(int);
 void d2_TurnBookPagesBack(int);
 
 /* ADDRESS: GOLDDETL 0x00565ac0 */
+/* ADDRESS: GOLDDE 0x00577490 */
 int d2_AdvanceTutCh3BookCue(void)
 {
 	int* g;

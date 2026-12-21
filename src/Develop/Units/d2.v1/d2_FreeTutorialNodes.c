@@ -3,6 +3,7 @@
 /* ADDRESS: GOLD 0x00578700 */
 /* ADDRESS: GOLDTL 0x00580cf0 */
 /* ADDRESS: GOLDDETL 0x00566a60 */
+/* ADDRESS: GOLDDE 0x00578440 */
 void d2_FreeTutorialNodes(char* node)
 {
 	if (node != 0) {

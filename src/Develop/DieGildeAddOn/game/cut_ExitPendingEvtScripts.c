@@ -15,6 +15,7 @@ typedef struct {
 void evt_RequestScriptExit(Obj*);
 
 /* ADDRESS: GOLDDETL 0x004d1030 */
+/* ADDRESS: GOLDDE 0x004e2dc0 */
 int cut_ExitPendingEvtScripts(void)
 {
 	int i;

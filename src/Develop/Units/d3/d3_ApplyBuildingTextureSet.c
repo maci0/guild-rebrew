@@ -7,6 +7,7 @@
 void SelectTextureSet(char*, int, int, int);
 
 /* ADDRESS: GOLDDETL 0x00501060 */
+/* ADDRESS: GOLDDE 0x00512e80 */
 char d3_ApplyBuildingTextureSet(char* obj, unsigned char* ent)
 {
 	BUILDING_PROTOTYPE* proto;

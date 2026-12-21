@@ -3,6 +3,7 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
 /* ADDRESS: GOLDDETL 0x004f81c0 */
+/* ADDRESS: GOLDDE 0x00509ff0 */
 short* gm_ResolveEntityOwnerBuilding(short* entity)
 {
 	BUILDING_RECORD* dynamic_ent;

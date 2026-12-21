@@ -31,6 +31,7 @@ void d2_CheckActionBlocker(char*, int);
 void d2_OpenTargetPicker(Query*, int, int, void*);
 
 /* ADDRESS: GOLDDETL 0x0058f730 */
+/* ADDRESS: GOLDDE 0x005a17b0 */
 void d2_RunHighOfficePrivilegeDialog(void)
 {
 	Query q;

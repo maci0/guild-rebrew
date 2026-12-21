@@ -20,6 +20,7 @@ struct CITY_MAP_PANEL {
 
 /* ADDRESS: GOLDTL 0x004bfca0 */
 /* ADDRESS: GOLDDETL 0x004ad820 */
+/* ADDRESS: GOLDDE 0x004bf440 */
 void d2_UpdateRouteMapControlStates(char* list, struct CITY_MAP_PANEL* panel)
 {
 	char* out[8];

@@ -4,6 +4,7 @@
 /* clang-format on */
 
 /* ADDRESS: GOLD 0x00461080 */
+/* ADDRESS: GOLDDE 0x00461090 */
 void d3_ReloadAllTextures(int selector, SCENE_PROGRESS progress)
 {
 	SCENE_RESOURCE* r;

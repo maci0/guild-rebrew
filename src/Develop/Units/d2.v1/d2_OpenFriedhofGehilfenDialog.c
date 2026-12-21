@@ -16,6 +16,7 @@ int d2_ShowFriedhofGehilfenDialog();
 
 /* ADDRESS: GOLD 0x00587600 */
 /* ADDRESS: GOLDDETL 0x00575860 */
+/* ADDRESS: GOLDDE 0x00587340 */
 void d2_OpenFriedhofGehilfenDialog(char* e)
 {
 	if (d2_CheckOwnerBlocked(e) == 0) {

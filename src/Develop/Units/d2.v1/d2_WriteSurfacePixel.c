@@ -31,6 +31,7 @@ short d2_PackColorForPixelFormat(unsigned char r, unsigned char g, unsigned char
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x004799d0 */
+/* ADDRESS: GOLDDE 0x004799e0 */
 int d2_WriteSurfacePixel(int x, int y, unsigned char r, unsigned char g, unsigned char b, D2_PIXEL_SURFACE* s)
 {
 	int c;

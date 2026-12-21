@@ -6,6 +6,7 @@ void cm_SendRandomMarktSlotDelta(int);
  * city outputs0x7d6a60 stride0x2a90, item records through0x2a90;
  * 0x6f1bc5 current city byte, 0x1460ae0 state int. */
 /* ADDRESS: GOLD 0x004ff550 */
+/* ADDRESS: GOLDDE 0x004ff550 */
 void gm_UpdateCityMarketAndPrices(int town_index, int* time_source)
 {
 	char calendar[10];

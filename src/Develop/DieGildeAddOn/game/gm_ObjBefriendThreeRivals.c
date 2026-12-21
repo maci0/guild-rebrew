@@ -21,6 +21,7 @@ void io_FormatTextBuffer(char*, int, ...);
 void he_PostEntityMessage(int, int, char*, int, int, int);
 
 /* ADDRESS: GOLDDETL 0x005bf000 */
+/* ADDRESS: GOLDDE 0x005d13e0 */
 int gm_ObjBefriendThreeRivals(Ent* ent, int* arg)
 {
 	Ent* picks[3];

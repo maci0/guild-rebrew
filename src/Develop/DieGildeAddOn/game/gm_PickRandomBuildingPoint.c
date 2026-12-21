@@ -10,6 +10,7 @@ char* d3_FindSceneObject(int rootObj, int flags, int matchPtr, char* matchName);
 void d3_TransformPoint(char*, char*, float*);
 
 /* ADDRESS: GOLDDETL 0x004aa740 */
+/* ADDRESS: GOLDDE 0x004bc2e0 */
 int gm_PickRandomBuildingPoint(float* out)
 {
 	char* list[0x100];

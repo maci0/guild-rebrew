@@ -9,6 +9,7 @@ void d3_SetObjectRotation(char* h, float* v);
 void evt_LogScriptError(char* g, int h, const char* msg);
 
 /* ADDRESS: GOLDDETL 0x0040cc40 */
+/* ADDRESS: GOLDDE 0x0040cf10 */
 int SetCharacterToDummy(char** character, char** dummy)
 {
 	float rotation[3];

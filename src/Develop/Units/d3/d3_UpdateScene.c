@@ -61,6 +61,7 @@ typedef struct {
 /* ADDRESS: GOLD 0x0043e4d0 */
 /* ADDRESS: GOLDTL 0x0043b170 */
 /* ADDRESS: GOLDDETL 0x00433f30 */
+/* ADDRESS: GOLDDE 0x0043e4d0 */
 void d3_UpdateScene(unsigned int flags, char force, unsigned int mode, char deep)
 {
 	if (d3_SceneRenderLock < 0) {

@@ -85,6 +85,7 @@ extern char gm_SlotTableKindView[];
  * table can run it in the current town. */
 /* ADDRESS: GOLDTL 0x0047ebc0 */
 /* ADDRESS: GOLDDETL 0x0046db70 */
+/* ADDRESS: GOLDDE 0x0047f700 */
 void ai_StartMeisterProduction(Master47de* master)
 {
 	Req put;

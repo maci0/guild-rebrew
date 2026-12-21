@@ -11,6 +11,7 @@ typedef struct {
 extern Slot170_7731b8 gm_CannonTowers[8];
 
 /* ADDRESS: GOLDDETL 0x004dc0e0 */
+/* ADDRESS: GOLDDE 0x004edf10 */
 void d3_ReleaseLightSlot(int id)
 {
 	int i;

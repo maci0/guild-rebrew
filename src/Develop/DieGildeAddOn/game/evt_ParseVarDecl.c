@@ -13,6 +13,7 @@ extern int evt_ParseFunctionArgs(int script, void* rec);
 
 /* ADDRESS: GOLDTL 0x00427830 */
 /* ADDRESS: GOLDDETL 0x00422290 */
+/* ADDRESS: GOLDDE 0x00428fa0 */
 unsigned int evt_ParseVarDecl(int script, unsigned int kind)
 {
 	char name[32];

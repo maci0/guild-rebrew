@@ -8,6 +8,7 @@
 #endif
 
 /* ADDRESS: GOLDDETL 0x00413220 */
+/* ADDRESS: GOLDDE 0x00413620 */
 char d3_SetObjectColorBytes(char* object, char* rgb)
 {
 	d3_SetObjectColorRgb(object, rgb[0], rgb[1], rgb[2]);

@@ -41,6 +41,7 @@ int gm_CheckEconomyCandidateLimit(char* t, Cmd* c, Spec* s);
 /* ADDRESS: GOLD 0x004b4f00 */
 /* ADDRESS: GOLDTL 0x004b5070 */
 /* ADDRESS: GOLDDETL 0x004a3360 */
+/* ADDRESS: GOLDDE 0x004b4f00 */
 int gm_CheckMissionCondition(Cmd* c)
 {
 	Spec* s;

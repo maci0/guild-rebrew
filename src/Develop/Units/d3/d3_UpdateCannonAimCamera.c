@@ -27,6 +27,7 @@ extern int d2_GetControlValue(int);
 extern float flt_neg_twelfth_pi;
 /* ADDRESS: GOLDTL 0x00587a50 */
 /* ADDRESS: GOLDDETL 0x0056d710 */
+/* ADDRESS: GOLDDE 0x0057f0e0 */
 void d3_UpdateCannonAimCamera(D2_CANNON_STATE* o)
 {
 	float f;

@@ -17,6 +17,7 @@ void ch_PreloadCharacterMotions(char* v, int n, ...);
 void ch_SetVisible(char* v, int a);
 
 /* ADDRESS: GOLDDETL 0x004e9ef0 */
+/* ADDRESS: GOLDDE 0x004fbd10 */
 char* init_SpawnBuildingCharacter(int id, int type, int sub, int x, int y)
 {
 	int old;

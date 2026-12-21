@@ -1,6 +1,7 @@
 #include "Develop/Units/d3/d3_object.h"
 
 /* ADDRESS: GOLDDETL 0x0041a6b0 */
+/* ADDRESS: GOLDDE 0x00421410 */
 int d3_FindNearestPaletteColor(int r, int g, int b)
 {
 	unsigned int i;

@@ -26,6 +26,7 @@ extern unsigned char g_633751;
 extern char g_63373c;
 
 /* ADDRESS: GOLD 0x0043fc10 */
+/* ADDRESS: GOLDDE 0x0043fc10 */
 int d3_AcquireFloorTileTexture(
 	unsigned char* grid,
 	unsigned int dim,

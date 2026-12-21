@@ -4,6 +4,7 @@
 /* clang-format on */
 
 /* ADDRESS: GOLD 0x0042e770 */
+/* ADDRESS: GOLDDE 0x0042e770 */
 int txt_FindEntryIndex(char* name)
 {
 	char* e;

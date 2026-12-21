@@ -5,6 +5,7 @@ void io_FormatTextBuffer(void*, int, int);
 void d2_ShowStatusBanner(char* a);
 
 /* ADDRESS: GOLDDETL 0x004c54a0 */
+/* ADDRESS: GOLDDE 0x004d7150 */
 void cut_CancelActorActions(void* request)
 {
 	char buf[0x100];

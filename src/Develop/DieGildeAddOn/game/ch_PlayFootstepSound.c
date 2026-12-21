@@ -25,6 +25,7 @@ void d3snd_PlayObjectSound(char*, void*, unsigned char, float);
 /* ADDRESS: GOLD 0x00408ab0 */
 /* ADDRESS: GOLDTL 0x004098e0 */
 /* ADDRESS: GOLDDETL 0x004087e0 */
+/* ADDRESS: GOLDDE 0x00408ab0 */
 void ch_PlayFootstepSound(char* obj, int surface)
 {
 	char name[0x80];

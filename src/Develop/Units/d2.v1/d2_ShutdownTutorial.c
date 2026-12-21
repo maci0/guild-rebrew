@@ -11,6 +11,7 @@ void d2_FreeTutorialNodes(int);
 void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDETL 0x00566990 */
+/* ADDRESS: GOLDDE 0x00578370 */
 void d2_ShutdownTutorial(void)
 {
 	int i;

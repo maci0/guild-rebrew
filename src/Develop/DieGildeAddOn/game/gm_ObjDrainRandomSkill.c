@@ -28,6 +28,7 @@ void gm_GenerateShuffledIndices(int, int*);
 void he_PostEntityMessage(int, int, char*, int, int, int);
 
 /* ADDRESS: GOLDDETL 0x005bf5b0 */
+/* ADDRESS: GOLDDE 0x005d1990 */
 int gm_ObjDrainRandomSkill(unsigned char* e, char* request)
 {
 	int ids[5];

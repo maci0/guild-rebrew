@@ -2,6 +2,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
 /* ADDRESS: GOLD 0x004026c0 */
+/* ADDRESS: GOLDDE 0x004026c0 */
 int ch_CountSceneCharacters(int id, int flag)
 {
 	int n;

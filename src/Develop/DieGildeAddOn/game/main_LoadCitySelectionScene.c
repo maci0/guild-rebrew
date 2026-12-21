@@ -20,6 +20,7 @@ void ls_SaveGame(char*, char*, int);
 
 /* ADDRESS: GOLDDETL 0x00520aa0 */
 /* ADDRESS: GOLD 0x00532770 */
+/* ADDRESS: GOLDDE 0x00532700 */
 void main_LoadCitySelectionScene(char* name, int net)
 {
 	char path[0x104];

@@ -23,6 +23,7 @@ void d2_PositionWindow(int, int);
 
 /* ADDRESS: GOLDTL 0x00471db0 */
 /* ADDRESS: GOLDDETL 0x004652b0 */
+/* ADDRESS: GOLDDE 0x00475870 */
 void d2_PositionFormWindows(int groupIndex, int a1)
 {
 	char* base;

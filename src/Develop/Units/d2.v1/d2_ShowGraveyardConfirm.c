@@ -16,6 +16,7 @@ int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDETL 0x00572330 */
+/* ADDRESS: GOLDDE 0x00583de0 */
 int d2_ShowGraveyardConfirm(int building, int itemId, unsigned char slotIndex)
 {
 	int dlg;

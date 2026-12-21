@@ -1,9 +1,9 @@
 #include "Develop/DieGildeAddOn/game/ch_action.h"
+#include "Develop/DieGildeAddOn/game/ch_queue.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-#include "Develop/DieGildeAddOn/game/ch_queue.h"
-
 /* ADDRESS: GOLDDETL 0x00405420 */
+/* ADDRESS: GOLDDE 0x004056e0 */
 void ch_ExecPlayAnimation(CH_ACTION* t)
 {
 	char* e;

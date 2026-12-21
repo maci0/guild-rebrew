@@ -12,6 +12,7 @@ typedef struct {
 
 /* Inferred name; Gold4e733d..4e7369 clears n*4 bytes before initializing the 12-byte entries. */
 /* ADDRESS: GOLD 0x004e7320 */
+/* ADDRESS: GOLDDE 0x004e7320 */
 int amt_CollectRankedOffices(char* who, int n, OFFICE_PICK* picks, int* full_out)
 {
 	OFFICE_SLOT* slot;

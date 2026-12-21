@@ -25,6 +25,7 @@ D3_OBJECT_VIEW_GOLD* d3_FindSceneObjectGold(char* rootObj, int flags, char* matc
 void d3_DestroySonnenstrahlen(char*);
 
 /* ADDRESS: GOLD 0x004172e0 */
+/* ADDRESS: GOLDDE 0x004172e0 */
 void d3_UpdateSunRays(char* object)
 {
 	float position[4];

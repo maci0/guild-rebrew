@@ -11,6 +11,7 @@ extern volatile int gm_GameTicks;
 int d3_CreateSceneModelObject(int, int, float*, char*);
 
 /* ADDRESS: GOLDDETL 0x004bc5f0 */
+/* ADDRESS: GOLDDE 0x004ce290 */
 rec8* d3_SpawnBombObject(int pos)
 {
 	float v[3];

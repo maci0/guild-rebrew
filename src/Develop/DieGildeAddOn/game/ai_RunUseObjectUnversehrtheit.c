@@ -17,6 +17,7 @@ float* gm_LookupSpecialObject(int id);
 /* ADDRESS: GOLD 0x0049b2a0 */
 /* ADDRESS: GOLDTL 0x0049ace0 */
 /* ADDRESS: GOLDDETL 0x00489720 */
+/* ADDRESS: GOLDDE 0x0049b2b0 */
 int ai_RunUseObjectUnversehrtheit(char* entity, int* args)
 {
 	float* objDef;

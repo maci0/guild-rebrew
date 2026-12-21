@@ -65,6 +65,7 @@ void d3_TransformWorldToParent(Ent*, Vec4*, Mat*, Slot*, char*);
 /* ADDRESS: GOLDTL 0x004458e0 */
 /* ADDRESS: GOLD 0x00449960 */
 /* ADDRESS: GOLDDETL 0x0043d670 */
+/* ADDRESS: GOLDDE 0x00449960 */
 char d3_ReparentObject(Ent* e, Ent* parent)
 {
 	Vec3 v;

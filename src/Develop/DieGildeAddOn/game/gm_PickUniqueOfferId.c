@@ -4,6 +4,7 @@ unsigned short gm_RandomMod(unsigned short);
 
 /* ADDRESS: GOLDTL 0x005b5660 */
 /* ADDRESS: GOLDDETL 0x00597e60 */
+/* ADDRESS: GOLDDE 0x005a9e90 */
 unsigned short gm_PickUniqueOfferId(int count, unsigned short* ids)
 {
 	int offer_index;

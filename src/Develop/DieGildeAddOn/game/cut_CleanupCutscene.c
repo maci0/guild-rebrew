@@ -19,6 +19,7 @@ void d3_FreeObjectAnimation(void*);
 
 /* ADDRESS: GOLDTL 0x004e4910 */
 /* ADDRESS: GOLDDETL 0x004d12b0 */
+/* ADDRESS: GOLDDE 0x004e30c0 */
 void cut_CleanupCutscene(void)
 {
 	char* w;

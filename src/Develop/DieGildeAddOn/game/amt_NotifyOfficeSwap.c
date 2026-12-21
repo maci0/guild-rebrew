@@ -11,6 +11,7 @@ void io_FormatTextBuffer(void*, int, ...);
 void he_PostEntityMessage(int, int, void*, int, int, void*);
 
 /* ADDRESS: GOLDDETL 0x00597300 */
+/* ADDRESS: GOLDDE 0x005a9330 */
 void amt_NotifyOfficeSwap(ENTITY_SLOT* first, ENTITY_SLOT* second, ENTITY_SLOT* third)
 {
 	if (second->entity_state.c == 6) {

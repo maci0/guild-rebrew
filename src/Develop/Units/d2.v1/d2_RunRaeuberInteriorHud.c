@@ -34,6 +34,7 @@ void d2_RunWorkerTrainingDialog(unsigned char* obj);
 void d2_SelectPickpocketTarget(char*);
 
 /* ADDRESS: GOLDDETL 0x00582f90 */
+/* ADDRESS: GOLDDE 0x00594e50 */
 void d2_RunRaeuberInteriorHud(char* e)
 {
 	int a;

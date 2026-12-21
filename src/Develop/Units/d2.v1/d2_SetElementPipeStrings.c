@@ -6,6 +6,7 @@
 /* clang-format on */
 
 /* ADDRESS: GOLD 0x0046bc90 */
+/* ADDRESS: GOLDDE 0x0046bca0 */
 void d2_SetElementPipeStrings(int index, int count, ...)
 {
 	GuiEnt* p;

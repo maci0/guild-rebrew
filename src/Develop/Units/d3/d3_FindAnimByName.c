@@ -4,6 +4,7 @@ extern char d3_AnimListSentinel[356];
 #include <string.h>
 
 /* ADDRESS: GOLD 0x00433f40 */
+/* ADDRESS: GOLDDE 0x00433f40 */
 char* d3_FindAnimByName(const char* name)
 {
 	char* node;
@@ -45,6 +46,7 @@ extern char* d3_AnimListTail;
 
 /* Inferred name; C-only recovery of the native morph transition builder. */
 /* ADDRESS: GOLD 0x00433f80 */
+/* ADDRESS: GOLDDE 0x00433f80 */
 char* d3_CreateMorphTransition(
 	char* source_mesh,
 	char* source_attachment_animation,
@@ -91,7 +93,8 @@ char* d3_CreateMorphTransition(
 		name_cursor_or_delta_buffer++;
 	} while (copied_character != 0);
 
-	((D3_ANIM*) animation)->frame_data = m_alloc(((D3_ANIM*) animation)->frame_count * 0xc0, "d3_anim:CreateMorphAnimFrame");
+	((D3_ANIM*) animation)->frame_data =
+		m_alloc(((D3_ANIM*) animation)->frame_count * 0xc0, "d3_anim:CreateMorphAnimFrame");
 	*(int*) ((D3_ANIM*) animation)->frame_data = 0;
 	*(int*) (((D3_ANIM*) animation)->frame_data + 4) = transition_ticks * 3;
 	*(int*) (((D3_ANIM*) animation)->frame_data + 0x20) = *(int*) (source_frame + 0x20);
@@ -203,7 +206,8 @@ char* d3_CreateMorphTransition(
 			}
 		}
 		if (*(int*) (source_frame + 0xb4) != 0) {
-			name_cursor_or_delta_buffer = m_alloc(((D3_ANIM*) animation)->vertex_count << 4, "d3_anim:CreateMorph(TempWPoints)");
+			name_cursor_or_delta_buffer =
+				m_alloc(((D3_ANIM*) animation)->vertex_count << 4, "d3_anim:CreateMorph(TempWPoints)");
 			minx = 1e10f;
 			miny = 1e10f;
 			minz = 1e10f;

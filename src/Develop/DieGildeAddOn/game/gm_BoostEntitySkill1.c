@@ -5,6 +5,7 @@ int gm_LookupEntityRecordById(int value);
 
 /* ADDRESS: GOLDTL 0x005dd050 */
 /* ADDRESS: GOLDDETL 0x005be5f0 */
+/* ADDRESS: GOLDDE 0x005d09d0 */
 int gm_BoostEntitySkill1(void* entity, void* request)
 {
 	char buf[0x100];

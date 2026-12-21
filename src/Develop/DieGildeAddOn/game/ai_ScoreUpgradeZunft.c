@@ -5,6 +5,7 @@ unsigned short gm_RandomMod(int n);
 
 /* ADDRESS: GOLDTL 0x004a03d0 */
 /* ADDRESS: GOLDDETL 0x0048ee00 */
+/* ADDRESS: GOLDDE 0x004a0990 */
 int ai_ScoreUpgradeZunft(
 	float* o1,
 	float* o2,

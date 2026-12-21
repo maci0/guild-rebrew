@@ -30,6 +30,7 @@ void he_PostEntityMessage(int slot, int entity, char* text, int flag, int size, 
 
 /* ADDRESS: GOLDTL 0x004fbdd0 */
 /* ADDRESS: GOLDDETL 0x004e7a20 */
+/* ADDRESS: GOLDDE 0x004f9850 */
 void gm_PostPeriodicCityReport(void)
 {
 	float sum[3];

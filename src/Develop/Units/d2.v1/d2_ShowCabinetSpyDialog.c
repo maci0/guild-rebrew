@@ -83,6 +83,7 @@ void d2_ShowCabinetSpyDialog(char*, char*);
 #endif
 /* ADDRESS: GOLDTL 0x00589930 */
 /* ADDRESS: GOLDDETL 0x0056f5f0 */
+/* ADDRESS: GOLDDE 0x00581020 */
 void d2_ShowCabinetSpyDialog(char* building)
 {
 	struct CABINET_SPY_DIALOG_CONTROLS act;

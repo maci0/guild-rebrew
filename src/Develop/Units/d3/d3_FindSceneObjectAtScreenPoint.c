@@ -21,6 +21,7 @@ void d3_VisitSceneObjects(int scene, int node, int flags, void* callback, void* 
 #include "Develop/Units/d3/d3_gold_scene_visit.h"
 
 /* ADDRESS: GOLDDETL 0x0043c040 */
+/* ADDRESS: GOLDDE 0x00448630 */
 char* d3_FindSceneObjectAtScreenPoint(float a, float b, int flags, int mask)
 {
 	float best;

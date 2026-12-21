@@ -10,6 +10,7 @@ void evt_LogScriptError(int*, int, char*);
 /* clang-format on */
 
 /* ADDRESS: GOLDDETL 0x0040c910 */
+/* ADDRESS: GOLDDE 0x0040cbe0 */
 int StopCharacter(void* actorRef)
 {
 	void* actor;

@@ -6,6 +6,7 @@ extern int d2_DefaultFontSpacing;
 int d2_GetResourceData(int font);
 int d2_GetResourceBankEntry(int font_data, unsigned short character);
 /* ADDRESS: GOLD 0x0046ea00 */
+/* ADDRESS: GOLDDE 0x0046ea10 */
 int d2_CalcTextWidth(char* text, int font)
 {
 	int length;

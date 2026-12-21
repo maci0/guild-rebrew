@@ -4,7 +4,7 @@ A C89 reconstruction of Europa 1400: The Guild. The goal is to recover one
 shared source tree and reproduce the raw MSVC6 builds of the English and German
 editions. The targets are the English `server.dll`, `Europa1400Gold_TL.exe`
 (GoldTL), and `Europa1400Gold.exe` (Gold), plus the German v2.06
-`GildeGold_TL.exe` and `server_de.dll`.
+`GildeGold_TL.exe`, `GildeGold.exe` and `server_de.dll`.
 [Reconstruction objective](goal.md) · [German targets](docs/de/README.md)
 
 <a id="get-started"></a><a id="build-and-compare"></a><a id="4-build-the-compiler-images"></a><a id="5-compile-serverdll-with-cmake"></a><a id="6-compare-the-result-with-the-original"></a><a id="work-together"></a><a id="1-install-and-check-build-dependencies"></a><a id="2-clone-and-create-the-python-environment"></a><a id="3-supply-the-original-server-dll"></a><a id="reference-provenance"></a>

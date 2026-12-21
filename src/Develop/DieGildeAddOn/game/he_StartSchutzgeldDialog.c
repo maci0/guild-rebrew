@@ -8,6 +8,7 @@ void gm_AddTime(char*, int, int, int);
 /* ADDRESS: GOLDTL 0x005530d0 */
 /* ADDRESS: GOLD 0x0054b070 */
 /* ADDRESS: GOLDDETL 0x00539480 */
+/* ADDRESS: GOLDDE 0x0054ae20 */
 void he_StartSchutzgeldDialog(char* obj)
 {
 	pos14_7f4c00* p;

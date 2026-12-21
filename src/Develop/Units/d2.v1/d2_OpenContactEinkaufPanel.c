@@ -12,6 +12,7 @@ int RegisterStatusText(char*, int, int);
 void d2_OpenTransportPanel(char*);
 
 /* ADDRESS: GOLDDETL 0x0057d670 */
+/* ADDRESS: GOLDDE 0x0058f510 */
 void d2_OpenContactEinkaufPanel(char* e)
 {
 	int r;

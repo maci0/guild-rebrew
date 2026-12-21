@@ -38,6 +38,7 @@ void d2_MoveElement(int x, int y, int slot);
 #endif
 /* ADDRESS: GOLDDETL 0x0045ca10 */
 /* ADDRESS: GOLD 0x0046c1c0 */
+/* ADDRESS: GOLDDE 0x0046c1d0 */
 void d2_CenterElement(int slot)
 {
 #if defined(REBREW_GOLD)

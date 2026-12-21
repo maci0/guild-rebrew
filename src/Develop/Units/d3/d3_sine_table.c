@@ -11,6 +11,7 @@ extern float g_fb993c[];
 extern double acos(double);
 
 /* ADDRESS: GOLD 0x00453910 */
+/* ADDRESS: GOLDDE 0x00453920 */
 void d3_InitSineTable(int param_1, int param_2)
 {
 	int i;
@@ -27,6 +28,7 @@ void d3_InitSineTable(int param_1, int param_2)
 }
 
 /* ADDRESS: GOLD 0x00453980 */
+/* ADDRESS: GOLDDE 0x00453990 */
 int d3_ResetGeometryScratchState(void)
 {
 	int zero = 0;

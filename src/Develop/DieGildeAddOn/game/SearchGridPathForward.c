@@ -45,6 +45,7 @@ typedef struct PathGrid {
 
 /* Inferred Gold name; full native twin is GoldTL 421890. */
 /* ADDRESS: GOLD 0x00425470 */
+/* ADDRESS: GOLDDE 0x00425470 */
 unsigned short SearchGridPathForward(PathGrid* grid, int x, int y, int goal_x, int goal_y, int kind)
 {
 	int t;

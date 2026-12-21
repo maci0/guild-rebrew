@@ -55,6 +55,7 @@ typedef int (*Fn_5305d0)(char*, int, char*, int);
  * Auswahl wird auf die Objektliste abgebildet und neu gezeichnet. */
 /* ADDRESS: GOLDTL 0x005305d0 */
 /* ADDRESS: GOLDDETL 0x00518f50 */
+/* ADDRESS: GOLDDE 0x0052ae70 */
 void sv_HandleObjects(void)
 {
 	char buf[0x80];

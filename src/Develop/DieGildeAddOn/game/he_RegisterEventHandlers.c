@@ -87,6 +87,7 @@ void d2_ShowTitleAward(char* o);
 
 /* ADDRESS: GOLDTL 0x0055b3e0 */
 /* ADDRESS: GOLDDETL 0x00541690 */
+/* ADDRESS: GOLDDE 0x00553060 */
 int he_RegisterEventHandlers(void)
 {
 	if (he_RegisterHandler(34, (void*) he_EventCreateHandler34Noop, (void*) he_EventDispatchHandler34Noop) != 0) {

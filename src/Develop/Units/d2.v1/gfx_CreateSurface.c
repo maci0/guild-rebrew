@@ -1,4 +1,5 @@
 /* ADDRESS: GOLD 0x00478cb0 */
+/* ADDRESS: GOLDDE 0x00478cc0 */
 int gfx_CreateSurface(void)
 {
 	typedef void*(__cdecl * FnAlloc)(int, char*);
@@ -99,7 +100,11 @@ int gfx_CreateSurface(void)
 			tmp = ((FnCreate) (*(int***) tmp)[6])(tmp, (int*) (buf + 12), (int*) buf, 0);
 			*(int*) 0x63120c = tmp;
 			if (tmp != 0) {
-				(*(FnLog) 0xfffa01e0)("D:\\develop\\Units\\d2.v1\\GFX.C", 1087, "dd_DD->lpVtbl->CreateSurface( dd_DD, &ddsd, &dd_DDSOne, NULL )");
+				(*(FnLog) 0xfffa01e0)(
+					"D:\\develop\\Units\\d2.v1\\GFX.C",
+					1087,
+					"dd_DD->lpVtbl->CreateSurface( dd_DD, &ddsd, &dd_DDSOne, NULL )"
+				);
 			}
 			tmp = *(int*) buf;
 			(*(FnRelease) 0xfffa5e50)(tmp, "gfx_CreateSurface", 0);

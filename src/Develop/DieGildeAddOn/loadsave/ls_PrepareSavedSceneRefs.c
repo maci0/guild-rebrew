@@ -24,6 +24,7 @@ void d3_SelectSceneContext(int, int);
 /* ADDRESS: GOLD 0x00519a30 */
 /* ADDRESS: GOLDTL 0x0051e9d0 */
 /* ADDRESS: GOLDDETL 0x00507ca0 */
+/* ADDRESS: GOLDDE 0x00519a00 */
 void ls_PrepareSavedSceneRefs(void)
 {
 	int savedContextIndex;

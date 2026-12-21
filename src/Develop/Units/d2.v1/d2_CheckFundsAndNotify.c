@@ -3,6 +3,7 @@ void io_FormatTextBuffer(char*, int, int);
 void d2_ShowModalMessageBox(char*, int);
 
 /* ADDRESS: GOLDDETL 0x0050f330 */
+/* ADDRESS: GOLDDE 0x005210a0 */
 int d2_CheckFundsAndNotify(short* container, int account_id, int lim, int player_idx)
 {
 	char buf[0x200];

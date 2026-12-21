@@ -70,6 +70,7 @@ char* gm_GetEntityTableEntry(char*);
 /* ADDRESS: GOLDTL 0x0059aa10 */
 /* ADDRESS: GOLD 0x00591cd0 */
 /* ADDRESS: GOLDDETL 0x0057fd30 */
+/* ADDRESS: GOLDDE 0x00591bf0 */
 void d2_RunTechTreeDialog(char* a0, int a1)
 {
 	char msg[0xf8];

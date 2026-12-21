@@ -2,6 +2,7 @@
 void io_FormatTextBuffer(void*, int, int);
 
 /* ADDRESS: GOLDDETL 0x004e34b0 */
+/* ADDRESS: GOLDDE 0x004f52e0 */
 int gm_HandleIntimidationPrivilege(void* entity, void* command)
 {
 	int kind;

@@ -17,6 +17,7 @@ extern char hst_HistoryTextActive;
 /* ADDRESS: GOLD 0x00520230 */
 /* ADDRESS: GOLDTL 0x005251c0 */
 /* ADDRESS: GOLDDETL 0x0050e490 */
+/* ADDRESS: GOLDDE 0x00520200 */
 int ls_LoadHistoryState(void* file)
 {
 	int savedRelativeOffset;

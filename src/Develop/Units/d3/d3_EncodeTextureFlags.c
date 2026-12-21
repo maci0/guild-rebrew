@@ -1,6 +1,7 @@
 #include "Develop/Units/d3/d3_object.h"
 extern char* d3_TextureBank;
 /* ADDRESS: GOLD 0x00460a90 */
+/* ADDRESS: GOLDDE 0x00460aa0 */
 void d3_EncodeTextureFlags(unsigned char* texture, unsigned char* encoded_flags, unsigned char* encoded_control)
 {
 	unsigned char texture_flags;
@@ -40,6 +41,7 @@ typedef struct D3_GOLD_TEXTURE_FRAME {
 	char pad72[0xe];
 } D3_GOLD_TEXTURE_FRAME;
 
+/* ADDRESS: GOLDDE 0x00460b00 */
 char* d3_FindTextureFrame(int texture_index, char frame_index)
 {
 	D3_GOLD_TEXTURE_FRAME* candidate;

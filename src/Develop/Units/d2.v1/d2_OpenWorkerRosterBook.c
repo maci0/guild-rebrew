@@ -101,6 +101,7 @@ typedef struct {
 extern unsigned int g_entity_type_table;
 
 /* ADDRESS: GOLD 0x005aacd0 */
+/* ADDRESS: GOLDDE 0x005aab80 */
 int d2_OpenWorkerRosterBook(unsigned char* buildingRec, int modelId, int a3)
 {
 	FRAME f;

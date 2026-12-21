@@ -5,6 +5,7 @@
 /* ADDRESS: GOLD 0x0051f680 */
 /* ADDRESS: GOLDTL 0x00524610 */
 /* ADDRESS: GOLDDETL 0x0050d8e0 */
+/* ADDRESS: GOLDDE 0x0051f650 */
 int ls_LoadGameMatrices(void* stream)
 {
 	int matrixExtent;

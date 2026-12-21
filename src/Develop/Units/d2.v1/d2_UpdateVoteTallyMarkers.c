@@ -11,6 +11,7 @@ void d2_AddElementToWindow(int, int, int, int);
 /* ADDRESS: GOLD 0x004d8cb0 */
 /* Twin of GOLDTL 0x4da510 without its (short) truncation of the x argument. */
 
+/* ADDRESS: GOLDDE 0x004d8cb0 */
 void d2_UpdateVoteTallyMarkers(int a1, int resetMarkers, int voteRowIndex)
 {
 	char buf[0x40];

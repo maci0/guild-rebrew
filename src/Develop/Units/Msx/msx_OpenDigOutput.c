@@ -11,6 +11,7 @@ __declspec(dllimport) int __stdcall AIL_get_preference(int);
 
 /* ADDRESS: GOLDTL 0x0042a120 */
 /* ADDRESS: GOLDDETL 0x00424ab0 */
+/* ADDRESS: GOLDDE 0x0042b7c0 */
 int msx_OpenDigOutput(int* out, int channels, int bits, int rate)
 {
 	MSX_DIG_DRIVER* rec;

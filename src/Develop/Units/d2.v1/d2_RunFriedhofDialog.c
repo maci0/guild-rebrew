@@ -24,6 +24,7 @@ void io_FormatTextBuffer(void*, int, ...);
 void d2_ShowModalMessageBox(char*, int);
 
 /* ADDRESS: GOLDDETL 0x00572550 */
+/* ADDRESS: GOLDDE 0x00584010 */
 int d2_RunFriedhofDialog(char* entity, int a2, unsigned char a3, int choice)
 {
 	int r;

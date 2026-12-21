@@ -22,6 +22,7 @@ extern Win_1015f40 d2_Windows[0x60];
 
 /* ADDRESS: GOLDTL 0x0046f2c0 */
 /* ADDRESS: GOLDDETL 0x00462850 */
+/* ADDRESS: GOLDDE 0x00472d20 */
 int d2_ClearWindowChildren(int win, int keep)
 {
 	int i;

@@ -6,6 +6,7 @@ void d2_TurnBookPagesForward(void);
 void d2_TurnBookPagesBack(void);
 
 /* ADDRESS: GOLDDETL 0x0051d510 */
+/* ADDRESS: GOLDDE 0x0052f340 */
 void d2_HandleBookPageButton(void)
 {
 	int v;

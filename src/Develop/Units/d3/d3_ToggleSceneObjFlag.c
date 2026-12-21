@@ -5,6 +5,7 @@ extern double dbl_neg_0_3;
 double gm_RandomFloat01(void);
 
 /* ADDRESS: GOLDDETL 0x00513b20 */
+/* ADDRESS: GOLDDE 0x00525a80 */
 char d3_ToggleSceneObjFlag(char* e, int flag)
 {
 	float v;

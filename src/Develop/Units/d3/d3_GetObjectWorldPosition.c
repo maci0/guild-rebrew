@@ -8,6 +8,7 @@ void d3_SelectSceneContext(int, int);
 /* clang-format on */
 
 /* ADDRESS: GOLDDETL 0x0057dea0 */
+/* ADDRESS: GOLDDE 0x0058fd40 */
 void d3_GetObjectWorldPosition(float* result, char* object)
 {
 	float v[4];

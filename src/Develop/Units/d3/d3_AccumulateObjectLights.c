@@ -13,6 +13,7 @@ void d3_BuildViewMatrix(char* source, char* view, int flags, float* out);
 extern float d3_FloorLightFalloffTable[1024];
 
 /* ADDRESS: GOLD 0x004522a0 */
+/* ADDRESS: GOLDDE 0x004522b0 */
 char d3_AccumulateObjectLights(char* o, D3_LIGHT_ACCUM_QUERY* q)
 {
 	int* mesh;

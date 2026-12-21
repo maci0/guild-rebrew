@@ -21,6 +21,7 @@ void d2_UnlockSurface(void*);
 #if defined(REBREW_GOLD)
 
 /* ADDRESS: GOLD 0x00476210 */
+/* ADDRESS: GOLDDE 0x00476220 */
 void d2_Plot(int x, int y, int r, int g, int b)
 {
 	GOLD_GUI_WINDOW* win;

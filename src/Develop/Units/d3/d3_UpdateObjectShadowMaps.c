@@ -4,6 +4,7 @@
 int d3_UpdateNodeShadowMap(int, int, int);
 
 /* ADDRESS: GOLD 0x0045ca10 */
+/* ADDRESS: GOLDDE 0x0045ca20 */
 void d3_UpdateObjectShadowMaps(int obj)
 {
 	unsigned int i;

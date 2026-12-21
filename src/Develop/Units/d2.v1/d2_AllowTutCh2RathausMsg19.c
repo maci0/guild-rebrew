@@ -4,6 +4,7 @@
 /* clang-format on */
 
 /* ADDRESS: GOLDDETL 0x00564c30 */
+/* ADDRESS: GOLDDE 0x00576600 */
 int d2_AllowTutCh2RathausMsg19(int* msg)
 {
 	unsigned char* e;

@@ -16,6 +16,7 @@
 
 /* ADDRESS: GOLDTL 0x004dff20 */
 /* ADDRESS: GOLDDETL 0x004cc940 */
+/* ADDRESS: GOLDDE 0x004de610 */
 int gm_NextCyclicShuffledIndex(int a)
 {
 	int c;

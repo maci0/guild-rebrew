@@ -8,6 +8,7 @@ int cm_SendSetHE(int, char*);
 void he_FreeAction(char*);
 
 /* ADDRESS: GOLDDETL 0x00536890 */
+/* ADDRESS: GOLDDE 0x00548230 */
 void he_HandleAction0x4b(char* u)
 {
 	if (((HE_ACTION_RECORD*) u)->pending_command_id != -1 &&

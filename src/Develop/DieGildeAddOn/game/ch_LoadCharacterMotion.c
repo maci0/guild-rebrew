@@ -9,6 +9,7 @@
 /* ADDRESS: GOLD 0x00403b00 */
 /* ADDRESS: GOLDTL 0x00404300 */
 /* ADDRESS: GOLDDETL 0x00403830 */
+/* ADDRESS: GOLDDE 0x00403b00 */
 char* ch_LoadCharacterMotion(char* obj, char* name, char slot)
 {
 	int looped;

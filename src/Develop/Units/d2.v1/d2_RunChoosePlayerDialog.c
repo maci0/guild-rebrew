@@ -127,6 +127,7 @@ extern char str_Familienname[13];
 #endif
 /* ADDRESS: GOLDTL 0x0053d490 */
 /* ADDRESS: GOLDDETL 0x00524730 */
+/* ADDRESS: GOLDDE 0x005361d0 */
 int d2_RunChoosePlayerDialog(int a0, int a1)
 {
 	int list;

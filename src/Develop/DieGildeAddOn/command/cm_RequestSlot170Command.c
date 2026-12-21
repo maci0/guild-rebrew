@@ -3,6 +3,7 @@
 /* ADDRESS: GOLD 0x004c6230 */
 /* ADDRESS: GOLDTL 0x004c6db0 */
 /* ADDRESS: GOLDDETL 0x004b45b0 */
+/* ADDRESS: GOLDDE 0x004c6230 */
 void cm_RequestSlot170Command(int* values)
 {
 	char buf[0x9c];

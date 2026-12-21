@@ -16,6 +16,7 @@ typedef struct D3_SCENE_NODE {
 /* ADDRESS: GOLD 0x0043cb20 */
 /* ADDRESS: GOLDTL 0x00439ba0 */
 /* ADDRESS: GOLDDETL 0x00432ab0 */
+/* ADDRESS: GOLDDE 0x0043cb20 */
 void d3_AppendObjectSibling(D3_SCENE_NODE* a, D3_SCENE_NODE* b)
 {
 	D3_SCENE_NODE* p;

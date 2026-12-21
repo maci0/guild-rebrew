@@ -10,6 +10,7 @@ void d3_AddObjectDrawData(char*);
 void d3_AttachObjectTextureSet(char*, int, char*);
 
 /* ADDRESS: GOLD 0x0044c5d0 */
+/* ADDRESS: GOLDDE 0x0044c5d0 */
 char* d3_FindModelByName(char* name)
 {
 	char* e;
@@ -23,6 +24,7 @@ char* d3_FindModelByName(char* name)
 }
 
 /* ADDRESS: GOLD 0x0044cbb0 */
+/* ADDRESS: GOLDDE 0x0044cbb0 */
 void d3_AssignObjectMesh(char* object, int texture_set_destination, char* asset_name)
 {
 	char asset_name_buffer[256];
@@ -80,6 +82,7 @@ void d3_AssignObjectMesh(char* object, int texture_set_destination, char* asset_
 
 /* Inferred name; native reference count owns the stock geometry and textures. */
 /* ADDRESS: GOLD 0x0044cd40 */
+/* ADDRESS: GOLDDE 0x0044cd40 */
 void d3_ReleaseStockModel(char* model)
 {
 	unsigned char* released;

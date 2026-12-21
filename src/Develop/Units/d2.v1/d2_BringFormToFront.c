@@ -13,6 +13,7 @@ extern D2_FORM_RECORD d2_Forms[];
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00474190 */
+/* ADDRESS: GOLDDE 0x004741a0 */
 void d2_BringFormToFront(int k)
 {
 	int j;

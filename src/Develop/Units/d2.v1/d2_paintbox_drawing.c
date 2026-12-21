@@ -71,6 +71,7 @@ void d2_UnlockSurface(int surf);
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00476700 */
+/* ADDRESS: GOLDDE 0x00476710 */
 void d2_ClearPaintbox(void)
 {
 	GOLD_GUI_WINDOW* m;
@@ -88,6 +89,7 @@ void d2_ClearPaintbox(void)
 }
 
 /* ADDRESS: GOLD 0x00476750 */
+/* ADDRESS: GOLDDE 0x00476760 */
 void d2_ClearPaintboxRect(int x, int y, int width, int height)
 {
 	char* window;

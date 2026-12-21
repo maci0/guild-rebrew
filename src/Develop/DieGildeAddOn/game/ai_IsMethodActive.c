@@ -6,6 +6,7 @@ extern int ai_ActiveMethodStack[];
 /* ADDRESS: GOLD 0x00495790 */
 /* ADDRESS: GOLDTL 0x00495150 */
 /* ADDRESS: GOLDDETL 0x00483c10 */
+/* ADDRESS: GOLDDE 0x004957a0 */
 int ai_IsMethodActive(int value)
 {
 	int i;

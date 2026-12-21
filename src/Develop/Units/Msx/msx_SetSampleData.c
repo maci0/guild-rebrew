@@ -6,6 +6,7 @@ extern MSX_SET_NAMED_SAMPLE_FILE_FN msx_SetNamedSampleFileFn;
 /* ADDRESS: GOLDDETL 0x00424ee0 */
 /* ADDRESS: GOLD 0x0042bbf0 */
 /* ADDRESS: GOLDTL 0x0042a5d0 */
+/* ADDRESS: GOLDDE 0x0042bbf0 */
 int msx_SetSampleData(int sampleHandle, int fileExt, int data, int size)
 {
 	int r = 0;

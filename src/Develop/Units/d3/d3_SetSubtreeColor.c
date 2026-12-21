@@ -23,6 +23,7 @@ char d3_VisitSceneObjectsUntilStopped(
 #endif
 
 /* ADDRESS: GOLDDETL 0x00413240 */
+/* ADDRESS: GOLDDE 0x00413640 */
 void d3_SetSubtreeColor(char* e, unsigned char r, unsigned char g, unsigned char b)
 {
 	RGB_COLOR c;

@@ -87,6 +87,7 @@ typedef struct D3_MESH_HEIGHT_BOUNDS {
 void d3_InvalidateSubTreeFlags(int, int);
 
 /* ADDRESS: GOLD 0x00412800 */
+/* ADDRESS: GOLDDE 0x00412800 */
 int d3_AccumulateMeshHeightRange(D3_MESH_HEIGHT_BOUNDS* bounds, D3_MESH_HIERARCHY_NODE* node)
 {
 	int no_eligible_mesh;

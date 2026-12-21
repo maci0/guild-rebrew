@@ -9,6 +9,7 @@ extern char* txt_TextEntries[18432];
 #endif
 
 /* ADDRESS: GOLD 0x00469fd0 */
+/* ADDRESS: GOLDDE 0x00469fe0 */
 void d2_SetFieldEntryText(int index, int text_index)
 {
 	char* record;

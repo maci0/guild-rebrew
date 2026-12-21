@@ -7,6 +7,7 @@ void cm_AppendPacketFieldValue(int a, int b, int c, char* v);
 void cm_RequestChangeAttribute(void);
 
 /* ADDRESS: GOLDDETL 0x004fabc0 */
+/* ADDRESS: GOLDDE 0x0050ca50 */
 void gm_ChangeObjektZustand(int id, int delta)
 {
 	char buf[0x80];

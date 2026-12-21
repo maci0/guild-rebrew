@@ -7,6 +7,7 @@ extern unsigned int g_fbb870, g_fc0d40, g_fc2560, g_fbbd10, g_fbb874;
 extern BLIT_FN g_5fb970;
 extern unsigned char g_631220;
 /* ADDRESS: GOLD 0x0043eef0 */
+/* ADDRESS: GOLDDE 0x0043eef0 */
 void d3_BlitFloorTileCells(char* buffer, char* desc)
 {
 	int* corners[4];

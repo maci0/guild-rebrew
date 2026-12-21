@@ -14,6 +14,7 @@ struct d2_TextObj {
 extern char* d2_Controls;
 unsigned short d2_CalcTextWidth(char* text, int width);
 /* ADDRESS: GOLD 0x004734c0 */
+/* ADDRESS: GOLDDE 0x004734d0 */
 void d2_SetControlTextByIndex(int index, char* text)
 {
 	char c;

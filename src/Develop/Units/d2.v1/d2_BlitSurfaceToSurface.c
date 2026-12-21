@@ -41,6 +41,7 @@ int d2_BlitSurface(
 
 /* ADDRESS: GOLDTL 0x00476620 */
 /* ADDRESS: GOLDDETL 0x004689d0 */
+/* ADDRESS: GOLDDE 0x00479480 */
 void d2_BlitSurfaceToSurface(int src_x, int src_y, int width, int height, int src, int dst_x, int dst_y, int dst)
 {
 	d2_BlitSurface(src_x, src_y, width, height, (BlitSurf*) src, dst_x, dst_y, (BlitSurf*) dst, 0);

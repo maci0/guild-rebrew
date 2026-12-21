@@ -8,6 +8,7 @@
  * while the cache has room, otherwise it is unlinked and freed. */
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00434b70 */
+/* ADDRESS: GOLDDE 0x00434b70 */
 void d3_ReleaseAnim(char* a, char force)
 {
 	char* e;

@@ -47,6 +47,7 @@ void d2_DestroyForm(int);
 int* gm_AllocRandomMissionJob(int a, int b, int c);
 
 /* ADDRESS: GOLD 0x004b5c20 */
+/* ADDRESS: GOLDDE 0x004b5c20 */
 void d2_RunMissionDialog(int flags)
 {
 	int level;

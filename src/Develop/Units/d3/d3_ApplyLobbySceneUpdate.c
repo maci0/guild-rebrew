@@ -30,6 +30,7 @@ struct NET_SCENE_ENTRY* d3_FindFreeSceneEntry(void);
 
 /* ADDRESS: GOLDTL 0x004ce430 */
 /* ADDRESS: GOLDDETL 0x004bbbd0 */
+/* ADDRESS: GOLDDE 0x004cd870 */
 int d3_ApplyLobbySceneUpdate(char* rec, char* out)
 {
 	struct NET_CHAT_LOG_PAYLOAD tmp;

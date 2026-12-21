@@ -7,6 +7,7 @@ int cm_RequestSlot170Command(int*);
 /* ADDRESS: GOLDTL 0x004f08d0 */
 /* ADDRESS: GOLD 0x004eea70 */
 /* ADDRESS: GOLDDETL 0x004dcc40 */
+/* ADDRESS: GOLDDE 0x004eea70 */
 void cm_SendSlotAddNCta(BUILDING_RECORD* building)
 {
 	int slot_command[2];

@@ -37,6 +37,7 @@ int ahm_FindObjektByObName(char* text);
 /* ADDRESS: GOLD 0x004eb4c0 */
 /* ADDRESS: GOLDTL 0x004ed240 */
 /* ADDRESS: GOLDDETL 0x004d9690 */
+/* ADDRESS: GOLDDE 0x004eb4c0 */
 int ahm_LoadAlchemyDataIni(void)
 {
 	char path[0x104];

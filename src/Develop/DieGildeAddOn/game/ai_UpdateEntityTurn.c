@@ -34,6 +34,7 @@ int ai_RunSelectedMethod(int entity_idx);
 /* ADDRESS: GOLD 0x0047e350 */
 /* ADDRESS: GOLDTL 0x0047d810 */
 /* ADDRESS: GOLDDETL 0x0046c7d0 */
+/* ADDRESS: GOLDDE 0x0047e360 */
 void ai_UpdateEntityTurn(AI_TURN_ENTITY* entity)
 {
 	int remaining;

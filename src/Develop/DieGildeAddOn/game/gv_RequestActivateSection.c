@@ -5,6 +5,7 @@
 int gv_EnqueueSlotCommand(char*);
 
 /* ADDRESS: GOLDDETL 0x004dec60 */
+/* ADDRESS: GOLDDE 0x004f0a90 */
 int gv_RequestActivateSection(char* owner, char* entity, int fieldType)
 {
 	char buf[0x20];

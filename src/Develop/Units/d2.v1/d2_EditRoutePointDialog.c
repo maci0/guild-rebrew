@@ -65,6 +65,7 @@ void d2_ClearRoutePointSlot(int);
 #endif
 /* ADDRESS: GOLDTL 0x004bf1b0 */
 /* ADDRESS: GOLDDETL 0x004acd30 */
+/* ADDRESS: GOLDDE 0x004be940 */
 void d2_EditRoutePointDialog(ROUTING_NODE* route_point, int* ui_context)
 {
 	int counts[3] = {1, 2, 3};

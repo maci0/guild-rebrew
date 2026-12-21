@@ -7,6 +7,7 @@
 void io_FormatTextBuffer(void* p, ...);
 
 /* ADDRESS: GOLDDETL 0x004e4280 */
+/* ADDRESS: GOLDDE 0x004f60b0 */
 int gm_HandleOffice0x0bPrivilege(char* entity, int* command)
 {
 	char buf[512];

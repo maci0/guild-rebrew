@@ -9,6 +9,7 @@ void cm_RequestChangeBits(int, int, int, int, int);
 void cm_RequestTransferCurrencyNoKill(int, int, int, int);
 
 /* ADDRESS: GOLDDETL 0x00565bf0 */
+/* ADDRESS: GOLDDE 0x005775c0 */
 void d2_GrantTutorialCh5Reward(int a)
 {
 	char* p;

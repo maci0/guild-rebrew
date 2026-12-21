@@ -41,6 +41,7 @@ typedef struct D3_ANIM_OPTS_BITS {
 /* ADDRESS: GOLDTL 0x00412b10 */
 /* ADDRESS: GOLDDETL 0x004113a0 */
 /* ADDRESS: GOLD 0x00411680 */
+/* ADDRESS: GOLDDE 0x00411680 */
 unsigned int d3_AnimateObjectToTransform(
 	char* object,
 	float targetX,

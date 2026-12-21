@@ -2,6 +2,7 @@
 /* ADDRESS: GOLD 0x0042e9d0 */
 /* ADDRESS: GOLDTL 0x0042def0 */
 /* ADDRESS: GOLDDETL 0x00427cc0 */
+/* ADDRESS: GOLDDE 0x0042e9d0 */
 int tb_CloseFunction(TIMER_CALLBACK callback)
 {
 	int i;

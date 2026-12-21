@@ -20,6 +20,7 @@ void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, char*);
 void he_FreeAction(char*);
 
 /* ADDRESS: GOLDDETL 0x00561600 */
+/* ADDRESS: GOLDDE 0x00572fd0 */
 void he_RunFriedhofStealAction(char* action_record)
 {
 	char* building_primary_object;

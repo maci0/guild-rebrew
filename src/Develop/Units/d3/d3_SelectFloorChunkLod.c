@@ -13,6 +13,7 @@ typedef struct State {
 /* The b + (a + s) grouping keeps s on the FPU stack across both compares. */
 
 /* ADDRESS: GOLD 0x0043fee0 */
+/* ADDRESS: GOLDDE 0x0043fee0 */
 char d3_SelectFloorChunkLod(char* a, char* b, int unused, int n)
 {
 	float t;

@@ -34,6 +34,7 @@ extern Card_1007ce0 gm_CardGameSlots[24];
 int gm_RandomMod(int id);
 
 /* ADDRESS: GOLDDETL 0x004958a0 */
+/* ADDRESS: GOLDDE 0x004a7430 */
 int gm_ResetCardGameRound(State* game_state)
 {
 	int i;

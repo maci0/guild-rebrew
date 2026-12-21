@@ -65,9 +65,10 @@ unsigned short gm_RandomMod(int);
 void gm_SelectEntityHeadSet(int);
 void cm_RequestCopyEntityData(int, int, int, int);
 void cm_RequestMoveCredits(int, int, char, int);
-void * gm_AllocMissionJob(int entityId, int missionId);
+void* gm_AllocMissionJob(int entityId, int missionId);
 
 /* ADDRESS: GOLDDETL 0x00529e70 */
+/* ADDRESS: GOLDDE 0x0053b840 */
 void gm_CreateSetupFamily(void)
 {
 	Figure* p;

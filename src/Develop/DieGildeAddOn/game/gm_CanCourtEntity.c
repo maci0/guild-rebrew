@@ -5,6 +5,7 @@ int abs(int);
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
 
 /* ADDRESS: GOLDDETL 0x005b41b0 */
+/* ADDRESS: GOLDDE 0x005c6530 */
 int gm_CanCourtEntity(int actorId, int targetId)
 {
 	ENTITY_SLOT* actor;

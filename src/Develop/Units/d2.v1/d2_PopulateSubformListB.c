@@ -27,6 +27,7 @@ int d2_DrawPersonCard(int, int, int, int, int*, int);
 int d2_ShowRightAlignedTxt(int, int, int, int, int);
 void d2_EnableDialogItems(unsigned int, int);
 /* ADDRESS: GOLD 0x005c06a0 */
+/* ADDRESS: GOLDDE 0x005c0550 */
 int d2_PopulateSubformListB(int dialog, int selectedForm, int textForm, unsigned int itemCount, int items)
 {
 	int savedScrollLimit;

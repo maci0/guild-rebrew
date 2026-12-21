@@ -13,6 +13,7 @@ extern float g_77658c;
 /* ADDRESS: GOLD 0x005dc210 */
 /* ADDRESS: GOLDTL 0x005e8d00 */
 /* ADDRESS: GOLDDETL 0x005c9fb0 */
+/* ADDRESS: GOLDDE 0x005dc0c0 */
 int ls_LoadWeatherState(void* stream)
 {
 	if (ls_ReadVfsDataChecked(&gm_WeatherWave, 4, 1, stream) == 0) {

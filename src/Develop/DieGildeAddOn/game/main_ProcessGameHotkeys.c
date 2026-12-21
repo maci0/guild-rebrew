@@ -10,6 +10,7 @@ extern char io_LastKeyScancode;
 extern char io_ShiftKeyDown[];
 
 /* ADDRESS: GOLDDETL 0x00578120 */
+/* ADDRESS: GOLDDE 0x00589c90 */
 void main_ProcessGameHotkeys(void)
 {
 	char c;

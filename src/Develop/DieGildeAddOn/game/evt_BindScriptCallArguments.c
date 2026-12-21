@@ -47,6 +47,7 @@ typedef struct EvtSymbol {
  * their parameters by type code (1 int, 2 byte, 6 string, 7 float) and resets
  * the interpreter's depth to the function's stack size. */
 /* ADDRESS: GOLD 0x004293b0 */
+/* ADDRESS: GOLDDE 0x004293b0 */
 void evt_BindScriptCallArguments(EvtContext* context, EvtFunction* script_function)
 {
 	EvtSymbol* sym;

@@ -22,6 +22,7 @@ void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDTL 0x004dc230 */
 /* ADDRESS: GOLDDETL 0x004c8d00 */
+/* ADDRESS: GOLDDE 0x004da9e0 */
 int d2_RunCouncilVoteDialog(ENTITY_SLOT* a1, ENTITY_SLOT* a2, char* a3, int* out)
 {
 	int aux;

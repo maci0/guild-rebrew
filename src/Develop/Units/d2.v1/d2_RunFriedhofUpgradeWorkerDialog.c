@@ -41,6 +41,7 @@ void d2_SetElementEnabled(int, int);
 void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDETL 0x00575d30 */
+/* ADDRESS: GOLDDE 0x00587810 */
 void d2_RunFriedhofUpgradeWorkerDialog(char* who)
 {
 	int b2;

@@ -3,6 +3,7 @@
 /* clang-format on */
 
 /* ADDRESS: GOLD 0x0045d9e0 */
+/* ADDRESS: GOLDDE 0x0045d9f0 */
 void d3_ReplaceOwnerTexture(char* owner, const char* name)
 {
 	SCENE_RESOURCE* resource;

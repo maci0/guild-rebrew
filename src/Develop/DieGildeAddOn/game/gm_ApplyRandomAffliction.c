@@ -22,6 +22,7 @@ typedef struct {
  * packed flags fields for the chosen slot and hands the record to the pool. */
 /* ADDRESS: GOLDTL 0x005086f0 */
 /* ADDRESS: GOLDDETL 0x004f3870 */
+/* ADDRESS: GOLDDE 0x005056a0 */
 unsigned int gm_ApplyRandomAffliction(unsigned short* objectContext)
 {
 	int ids[4];

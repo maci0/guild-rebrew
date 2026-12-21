@@ -69,6 +69,7 @@ extern char str_VERSTEIGERUNG_INTRO_s[24];
 
 /* ADDRESS: GOLDTL 0x004e33a0 */
 /* ADDRESS: GOLDDETL 0x004cfdb0 */
+/* ADDRESS: GOLDDE 0x004e1a80 */
 void cut_RunAuction(int* arg)
 {
 	char temp[0x200];

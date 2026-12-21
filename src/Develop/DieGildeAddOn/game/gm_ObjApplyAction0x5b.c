@@ -28,6 +28,7 @@ int gm_HasActiveSpecialObject(char*, int);
 float gm_RandomFloat01(void);
 
 /* ADDRESS: GOLDDETL 0x005c0060 */
+/* ADDRESS: GOLDDE 0x005d2440 */
 int gm_ObjApplyAction0x5b(char* e, char* action)
 {
 	Req req;

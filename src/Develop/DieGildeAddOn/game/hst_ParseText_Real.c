@@ -10,6 +10,7 @@ void io_FormatTextBuffer(int, int, ...);
 /* ADDRESS: GOLDTL 0x004b2e20 */
 /* ADDRESS: GOLD 0x004b2ce0 */
 /* ADDRESS: GOLDDETL 0x004a1140 */
+/* ADDRESS: GOLDDE 0x004b2ce0 */
 void hst_ParseText_Real(int out, int src)
 {
 	char buf[0x17d0];
@@ -65,8 +66,7 @@ void hst_ParseText_Real(int out, int src)
 	}
 	/* clang-format on */
 #endif
-	if (src < 0x4800)
-	{
+	if (src < 0x4800) {
 		p = *(char**) (src * 4 + (int) &txt_TextEntries);
 		if (p == 0) {
 			return;
@@ -76,8 +76,7 @@ void hst_ParseText_Real(int out, int src)
 		}
 		strncpy(buf, p, 0x17c0);
 	}
-	else
-	{
+	else {
 		strcpy(buf, (char*) src);
 	}
 	scan = buf;

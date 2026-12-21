@@ -25,6 +25,7 @@ void cm_AppendPacketFieldValue(int, int, int, char*);
 void cm_RequestChangeAttribute(void);
 
 /* ADDRESS: GOLDDETL 0x00528a80 */
+/* ADDRESS: GOLDDE 0x0053a450 */
 void gm_ApplyHourlyEntityUpdates(void)
 {
 	int i;

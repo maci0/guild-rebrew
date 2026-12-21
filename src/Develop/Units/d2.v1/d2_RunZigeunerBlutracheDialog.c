@@ -90,6 +90,7 @@ void d2_DestroyForm(int);
 /* ADDRESS: GOLDTL 0x005e53b0 */
 /* ADDRESS: GOLDDETL 0x005c6670 */
 /* ADDRESS: GOLD 0x005d8730 */
+/* ADDRESS: GOLDDE 0x005d85e0 */
 void d2_RunZigeunerBlutracheDialog(void* arg)
 {
 	ITEM items[5];

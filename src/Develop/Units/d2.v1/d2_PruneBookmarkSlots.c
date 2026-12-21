@@ -11,6 +11,7 @@ int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short
 void d2_ClearBookmarkSlot(Slot*);
 
 /* ADDRESS: GOLDDETL 0x00577930 */
+/* ADDRESS: GOLDDE 0x00589450 */
 void d2_PruneBookmarkSlots(void)
 {
 	int i;

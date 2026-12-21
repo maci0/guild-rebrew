@@ -2,6 +2,7 @@ extern int d3_ActiveSky;
 
 int d3_DestroySky(int);
 
+/* ADDRESS: GOLDDE 0x0045db20 */
 void d3_DestroyActiveSky(void)
 {
 	int h;

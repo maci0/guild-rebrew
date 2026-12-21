@@ -4,6 +4,7 @@ void d2_DestroyForm(int);
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x004cefe0 */
+/* ADDRESS: GOLDDE 0x004cefe0 */
 void d2_DestroyHudForm(void)
 {
 	int h;

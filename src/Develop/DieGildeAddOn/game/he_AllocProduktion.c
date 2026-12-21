@@ -40,6 +40,7 @@ void gm_AddTime(struct pos14*, int, int, int);
 float gm_CalcAvgEntityFavor(int, int, char*);
 
 /* ADDRESS: GOLDDETL 0x005576d0 */
+/* ADDRESS: GOLDDE 0x005690c0 */
 void he_AllocProduktion(char* e)
 {
 	char buf[0x200];

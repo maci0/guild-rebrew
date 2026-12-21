@@ -5,6 +5,7 @@
 extern int d2_CityMapScrollX;
 extern int d2_CityMapScrollY;
 
+/* ADDRESS: GOLDDE 0x005a7bc0 */
 int d2_ScrollMinimapViewport(char* widget)
 {
 	int r;

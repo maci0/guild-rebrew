@@ -100,6 +100,7 @@ extern Blob g_766320;
 
 /* ADDRESS: GOLDDETL 0x005c21b0 */
 /* ADDRESS: GOLD 0x005d4720 */
+/* ADDRESS: GOLDDE 0x005d45d0 */
 int d2_RunSaveGameDialog(Blob* src)
 {
 	int i;

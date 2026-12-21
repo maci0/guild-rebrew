@@ -44,6 +44,7 @@ extern int gm_QueuedCommandCount;
 
 /* ADDRESS: GOLDTL 0x004fd780 */
 /* ADDRESS: GOLDDETL 0x004e92b0 */
+/* ADDRESS: GOLDDE 0x004fb0e0 */
 void gm_ApplyFaithLaw(void)
 {
 	GM_LAW_ENTRY info;

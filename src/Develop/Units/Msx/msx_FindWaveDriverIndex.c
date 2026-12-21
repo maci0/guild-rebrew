@@ -3,6 +3,7 @@
 /* ADDRESS: GOLDDETL 0x004254d0 */
 /* ADDRESS: GOLD 0x0042c1e0 */
 /* ADDRESS: GOLDTL 0x0042b120 */
+/* ADDRESS: GOLDDE 0x0042c1e0 */
 int msx_FindWaveDriverIndex(int wave_driver_address)
 {
 	int driver_index;

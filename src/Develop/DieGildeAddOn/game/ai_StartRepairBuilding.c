@@ -1,6 +1,6 @@
 extern unsigned char* lpGebaeudeINST;
-#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 unsigned short gm_RandomMod(int);
 int gm_GetSeasonTreasury(char*, unsigned char);
 int gm_CalcBuildingRepairCost(char*, int);
@@ -9,6 +9,7 @@ int gm_CalcBuildingRepairCost(char*, int);
 /* ADDRESS: GOLD 0x00497ce0 */
 /* ADDRESS: GOLDTL 0x004976e0 */
 /* ADDRESS: GOLDDETL 0x00486160 */
+/* ADDRESS: GOLDDE 0x00497cf0 */
 int ai_StartRepairBuilding(int unused, char* entity, int unused2, char* repair_request, char* treasury_request)
 {
 	int minv;

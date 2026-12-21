@@ -40,6 +40,7 @@ void d3d_ReleaseRenderDevice(void);
 void dd_ReleaseDisplayResources(void);
 
 /* ADDRESS: GOLD 0x0043c240 */
+/* ADDRESS: GOLDDE 0x0043c240 */
 void d3_Shutdown(void)
 {
 	int saved;

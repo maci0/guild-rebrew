@@ -74,6 +74,7 @@ void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDTL 0x0058a6b0 */
 /* ADDRESS: GOLDDETL 0x00570370 */
+/* ADDRESS: GOLDDE 0x00581db0 */
 void d2_RunSchleichendeLaehmungDialog(int gebaeudeArg)
 {
 	int tmp;

@@ -1,4 +1,5 @@
 /* ADDRESS: GOLD 0x004adec0 */
+/* ADDRESS: GOLDDE 0x004adec0 */
 void gm_AdvancePrimaryQueryCursor(void)
 {
 	int i;

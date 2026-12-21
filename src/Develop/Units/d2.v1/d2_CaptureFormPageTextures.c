@@ -37,6 +37,7 @@ void d2_BlitSurfaceToTexture(int a, int b, int c, int d, int e, int f, int g, ch
 void d2_BlitSurfaceToSurface(int src_x, int src_y, int width, int height, int src, int dst_x, int dst_y, int dst);
 
 /* ADDRESS: GOLD 0x00474d80 */
+/* ADDRESS: GOLDDE 0x00474d90 */
 void d2_CaptureFormPageTextures(int slot, char* upper, char* lower)
 {
 	ObjGold* form;

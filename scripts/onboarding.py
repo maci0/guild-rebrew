@@ -33,6 +33,11 @@ EDITIONS = {
         "0x00419250",
         "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
     ),
+    "goldde": (
+        "GildeGold.exe",
+        "0x004076B0",
+        "d6f20fda136cd7ced612b96094e527a137f129543753f0fec0e357f6aecb3074",
+    ),
     "serverde": (
         "server_de.dll",
         "0x10008CB0",

@@ -35,13 +35,13 @@ extern unsigned char gm_PlayerCount;
 #include "Develop/DieGildeAddOn/command/command.h"
 /* clang-format on */
 
-
 void gm_InitCityOfficialsAndCitizens(int);
 Player* gm_GetGuildHall(int);
 Unit* gm_QueryEntities(int, int, int, int, int);
 void cm_RequestTransferCurrencyNoKill(int, int, char, int);
 
 /* ADDRESS: GOLDDETL 0x004ff5f0 */
+/* ADDRESS: GOLDDE 0x00511400 */
 int gm_InitCityAndTradeState(int variant)
 {
 	int wares[8];

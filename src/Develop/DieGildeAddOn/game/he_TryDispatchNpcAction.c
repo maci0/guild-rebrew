@@ -30,7 +30,14 @@ extern unsigned char* lpGebaeudeINST;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
 
-unsigned int gm_FindEntityCandidatesInRange(unsigned short* actor, unsigned int requestedCount, unsigned int* queryFlags, float minimumScore, float maximumScore, unsigned short* outIds);
+unsigned int gm_FindEntityCandidatesInRange(
+	unsigned short* actor,
+	unsigned int requestedCount,
+	unsigned int* queryFlags,
+	float minimumScore,
+	float maximumScore,
+	unsigned short* outIds
+);
 int ai_FindEntityInFavorRange(
 	unsigned short* entity,
 	int kind,
@@ -47,6 +54,7 @@ unsigned short gm_RandomMod(int);
 int cm_RequestSpawnBuildingCharacter(int, int, int);
 
 /* ADDRESS: GOLDDETL 0x0053fac0 */
+/* ADDRESS: GOLDDE 0x00551440 */
 int he_TryDispatchNpcAction(char* s, int n, int m)
 {
 	int tgt;

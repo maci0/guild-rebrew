@@ -8,7 +8,6 @@ extern char* lpObjektePROT;
 extern unsigned short* lpObjekteINST;
 #endif
 
-
 int vfs_WriteFigure(int a, int b, unsigned int handle);
 int ch_GetQueueEntryIndex(int a);
 int ch_GetQueueEntryByIndex(int a);
@@ -30,6 +29,7 @@ unsigned int vfs_fwrite(void* buf, int size, int count, unsigned int handle);
 /* ADDRESS: GOLDTL 0x0051ffc0 */
 /* ADDRESS: GOLDDETL 0x00509290 */
 /* ADDRESS: GOLD 0x0051b020 */
+/* ADDRESS: GOLDDE 0x0051aff0 */
 int ls_SaveFiguresAndAnimQueue(unsigned int handle)
 {
 	CH_QUEUE_SLOT rec;
@@ -75,7 +75,7 @@ int ls_SaveFiguresAndAnimQueue(unsigned int handle)
 				return 0;
 			}
 		}
-		}
+	}
 	for (i = 0; i < 0x7d0; i++) {
 		src = ch_ActionQueuePool + i * 0x194;
 		if (src[9] != 0) {
@@ -146,7 +146,6 @@ int ls_SaveFiguresAndAnimQueue(unsigned int handle)
 				return 0;
 			}
 		}
-
 	}
 	for (i = 0; i < 0x7d0; i++) {
 		src = ch_ActionQueuePool + i * 0x194;

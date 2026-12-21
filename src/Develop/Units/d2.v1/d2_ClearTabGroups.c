@@ -17,6 +17,7 @@
 /* ADDRESS: GOLD 0x005c0a00 */
 /* ADDRESS: GOLDTL 0x005ccbe0 */
 /* ADDRESS: GOLDDETL 0x005ae670 */
+/* ADDRESS: GOLDDE 0x005c08b0 */
 void d2_ClearTabGroups(void)
 {
 	int tab_group_address;

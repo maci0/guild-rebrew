@@ -23,6 +23,7 @@ struct BUY_GOOD_MSG {
 /* ADDRESS: GOLD 0x004ab2c0 */
 /* ADDRESS: GOLDTL 0x004ab3e0 */
 /* ADDRESS: GOLDDETL 0x00499720 */
+/* ADDRESS: GOLDDE 0x004ab2c0 */
 int ai_RequestBuyGood(char* actor, char* good, char* target)
 {
 	struct BUY_GOOD_MSG msg;

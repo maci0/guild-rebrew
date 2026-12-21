@@ -10,6 +10,7 @@ int gm_RandomMod(int range);
 /* ADDRESS: GOLD 0x00541cc0 */
 /* ADDRESS: GOLDTL 0x00549b90 */
 /* ADDRESS: GOLDDETL 0x00530070 */
+/* ADDRESS: GOLDDE 0x00541a80 */
 void he_StartElectionCampaign(char* p)
 {
 	if (((HE_ACTION_RECORD*) p)->flags.u8 & 4) {

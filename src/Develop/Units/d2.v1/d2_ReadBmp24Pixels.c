@@ -12,6 +12,7 @@
 
 /* ADDRESS: GOLD 0x004789f0 */
 /* ADDRESS: GOLDTL 0x004758b0 */
+/* ADDRESS: GOLDDE 0x00478a00 */
 int d2_ReadBmp24Pixels(char* name, unsigned char* rgb_pixels)
 {
 	D2_BMP_INFO_HEADER bitmap_info;

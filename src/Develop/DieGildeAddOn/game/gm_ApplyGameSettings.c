@@ -3,6 +3,7 @@
 /* clang-format on */
 
 /* ADDRESS: GOLDDETL 0x005c3a70 */
+/* ADDRESS: GOLDDE 0x005d5e90 */
 void gm_ApplyGameSettings(void)
 {
 	io_SwapMouseButtonsFlag = 0;

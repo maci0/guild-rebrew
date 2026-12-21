@@ -8,6 +8,7 @@ extern int(__stdcall* imp_sendto)(int, int, int, int, int, int);
 #endif
 
 /* ADDRESS: GOLDDETL 0x00401cb0 */
+/* ADDRESS: GOLDDE 0x00401e70 */
 void nt_SendBroadcast(int packetBuffer, int packetLength)
 {
 	int socketHandle;

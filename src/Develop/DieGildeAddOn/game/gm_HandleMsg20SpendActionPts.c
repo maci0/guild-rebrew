@@ -13,6 +13,7 @@ void gm_ModifyHealth(int, int);
 /* ADDRESS: GOLD 0x004b8870 */
 /* ADDRESS: GOLDTL 0x004b8c20 */
 /* ADDRESS: GOLDDETL 0x004a6cd0 */
+/* ADDRESS: GOLDDE 0x004b8870 */
 int gm_HandleMsg20SpendActionPts(int* request)
 {
 	char buf[0x200];

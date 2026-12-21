@@ -48,6 +48,7 @@ void cm_SendRemoveLinkedObject(int, int, int);
 void cm_SendSetGebBesitzer(int, int, int);
 
 /* ADDRESS: GOLD 0x00506e70 */
+/* ADDRESS: GOLDDE 0x00506e70 */
 void gm_LiquidateEntityEstate(unsigned short* entity, char* outputText, int resetStats)
 {
 	char buf[0x800];

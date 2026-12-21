@@ -46,6 +46,7 @@ void he_FreeAction(char*);
  * advance the state. */
 /* ADDRESS: GOLDTL 0x00560290 */
 /* ADDRESS: GOLDDETL 0x00546460 */
+/* ADDRESS: GOLDDE 0x00557e20 */
 void he_RunKraeuter(char* action)
 {
 	char name[512];

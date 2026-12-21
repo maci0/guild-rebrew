@@ -1,4 +1,5 @@
 /* ADDRESS: GOLD 0x004ef710 */
+/* ADDRESS: GOLDDE 0x004ef710 */
 int gv_IsSameField(void* entity_record, void* grave_slot)
 {
 	unsigned short entity_slot_index;

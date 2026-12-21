@@ -20,6 +20,7 @@ unsigned int vfs_fwrite(void* buf, int size, int count, char* stream);
  * turning each linked-list pointer back into its pool index. */
 /* ADDRESS: GOLDTL 0x00521530 */
 /* ADDRESS: GOLDDETL 0x0050a800 */
+/* ADDRESS: GOLDDE 0x0051c560 */
 int ls_SaveNodePools(void* fp)
 {
 	int index;

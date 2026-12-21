@@ -5,6 +5,7 @@ extern MSX_SET_DIGITAL_MASTER_VOLUME_FN imp_AIL_set_digital_master_volume;
 /* ADDRESS: GOLDDETL 0x00424a70 */
 /* ADDRESS: GOLD 0x0042b780 */
 /* ADDRESS: GOLDTL 0x0042a0e0 */
+/* ADDRESS: GOLDDE 0x0042b780 */
 int msx_SetMasterVolume(int* audio, int value)
 {
 	int result = 0;

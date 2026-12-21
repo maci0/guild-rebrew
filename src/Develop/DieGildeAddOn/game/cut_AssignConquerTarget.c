@@ -22,6 +22,7 @@ char d3sm_3D2SuperMap(int, float*, int*, int*, int*);
 ent2c* gm_FindOrCreateEntitySlot(char*, char*);
 
 /* ADDRESS: GOLDDETL 0x004be610 */
+/* ADDRESS: GOLDDE 0x004d02d0 */
 int cut_AssignConquerTarget(char* rec, char* e, char* obj)
 {
 	float v[4];

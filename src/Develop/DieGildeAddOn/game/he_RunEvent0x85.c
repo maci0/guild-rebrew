@@ -20,6 +20,7 @@ void d2_EnterBuildingObjekt(char* buildingRecord, int objektId, char* entryText)
 void he_FreeAction(char*);
 
 /* ADDRESS: GOLDDETL 0x00556370 */
+/* ADDRESS: GOLDDE 0x00567d60 */
 void he_RunEvent0x85(char* action)
 {
 	char* candidates[0x40];

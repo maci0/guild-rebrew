@@ -1,9 +1,9 @@
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/entity_table_entry.h"
+#include "Develop/Units/d3/d3_object.h"
 #include "Develop/client_types.h"
 
 #include <string.h>
-#include "Develop/Units/d3/d3_object.h"
 extern pos14_7f4c00 gm_GameTime;
 extern int d2_CurrentWindowId, d2_DialogButtonAction, io_RightButtonReleased, d2_DialogCloseRequested,
 	d2_CurrentElementId;
@@ -111,6 +111,7 @@ typedef struct FORGE_BUILDING {
 /* ADDRESS: GOLDTL 0x00589d00 */
 /* ADDRESS: GOLDDETL 0x0056f9c0 */
 /* ADDRESS: GOLD 0x005816c0 */
+/* ADDRESS: GOLDDE 0x00581400 */
 void d2_RunBeweiseFaelschenDialog(FORGE_BUILDING* building)
 {
 	FORGE_ENTITY* selectedEntity; /* picked target */

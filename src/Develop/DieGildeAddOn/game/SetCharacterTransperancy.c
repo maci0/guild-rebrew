@@ -15,6 +15,7 @@ void d3_ChangeObjectTransparency(int a, int b, Bytes4 c);
 void evt_LogScriptError(char* g, int h, const char* msg);
 
 /* ADDRESS: GOLDDETL 0x0040ce80 */
+/* ADDRESS: GOLDDE 0x0040d150 */
 int SetCharacterTransperancy(char** character, unsigned char* transparency)
 {
 	Bytes4 color;

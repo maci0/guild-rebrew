@@ -37,6 +37,7 @@ void d2_InsertControlAfterWindow(int slot, void* parent);
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00473340 */
+/* ADDRESS: GOLDDE 0x00473350 */
 int d2_AddWindowImage(int x, int y, int image, int window_id, int context)
 {
 	GOLD_GUI_WINDOW* window;

@@ -36,6 +36,7 @@ void d3_TransformPoint(char* object, float* in, float* out);
 
 /* ADDRESS: GOLDTL 0x004d4f30 */
 /* ADDRESS: GOLDDETL 0x004c1e80 */
+/* ADDRESS: GOLDDE 0x004d3b30 */
 char* cut_ResolveCombatWinner(COMBAT_WORLD* world)
 {
 	int countA;

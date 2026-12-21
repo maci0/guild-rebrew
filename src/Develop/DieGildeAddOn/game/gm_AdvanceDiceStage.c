@@ -7,6 +7,7 @@ typedef struct {
 extern DiceStageEdge g_6641a0[];
 
 /* ADDRESS: GOLDDETL 0x00481840 */
+/* ADDRESS: GOLDDE 0x004933d0 */
 int gm_AdvanceDiceStage(char* p, int entity, int stage)
 {
 	int* slot;

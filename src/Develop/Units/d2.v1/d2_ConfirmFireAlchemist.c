@@ -20,6 +20,7 @@ int main_RunFrameLoop(int (*)(char*), int);
 void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDETL 0x0056c740 */
+/* ADDRESS: GOLDDE 0x0057e0e0 */
 int d2_ConfirmFireAlchemist(char* a, int* unused)
 {
 	int result;

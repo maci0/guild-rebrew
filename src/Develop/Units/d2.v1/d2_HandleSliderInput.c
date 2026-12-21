@@ -93,6 +93,7 @@ typedef D2_CONTROL_TL SliderControl;
 #endif
 
 /* ADDRESS: GOLDDETL 0x00466d40 */
+/* ADDRESS: GOLDDE 0x00477ba0 */
 void d2_HandleSliderInput(void)
 {
 	int flags;

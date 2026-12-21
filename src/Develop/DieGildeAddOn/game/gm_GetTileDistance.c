@@ -7,6 +7,7 @@ extern char dbl_2_9081633[];
 #pragma intrinsic(fabs, sqrt)
 
 /* ADDRESS: GOLDDETL 0x004ede60 */
+/* ADDRESS: GOLDDE 0x004ffc90 */
 double gm_GetTileDistance(int x1, int y1, int x2, int y2)
 {
 	double dx;

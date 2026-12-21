@@ -25,6 +25,7 @@ extern unsigned char g_entity_base[];
 /* ADDRESS: GOLDTL 0x005aceb0 */
 /* ADDRESS: GOLDDETL 0x005919c0 */
 /* ADDRESS: GOLD 0x005a3b90 */
+/* ADDRESS: GOLDDE 0x005a3a40 */
 void d2_RunKerkerplanDialog(int obj)
 {
 	char* entry;

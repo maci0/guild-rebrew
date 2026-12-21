@@ -1,5 +1,6 @@
 /* ADDRESS: GOLDTL 0x00426620 */
 /* ADDRESS: GOLDDETL 0x004210f0 */
+/* ADDRESS: GOLDDE 0x00427e00 */
 char* evt_FindLogicalOp(char* s, int unused, char* end)
 {
 	int i;

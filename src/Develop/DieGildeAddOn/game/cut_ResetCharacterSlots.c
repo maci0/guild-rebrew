@@ -2,6 +2,7 @@
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x004d8b30 */
+/* ADDRESS: GOLDDE 0x004d8b30 */
 void cut_ResetCharacterSlots(void)
 {
 	memset((void*) 0x92ca80, 0, 0x40);

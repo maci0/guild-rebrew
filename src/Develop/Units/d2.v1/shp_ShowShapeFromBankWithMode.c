@@ -8,6 +8,7 @@ extern char str_shp_ShowShapeFromBank_Shapenr_is_invalidate_Bank[53];
 #define WITH_MODE_CHECK_INDEX(index) (index)
 #endif
 /* ADDRESS: GOLDTL 0x00479e40 */
+/* ADDRESS: GOLDDE 0x0047ca40 */
 int shp_ShowShapeFromBankWithMode(void* x, void* y, int surface, char* record, int entryIndex)
 {
 	char buf[0x80];

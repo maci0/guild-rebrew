@@ -7,6 +7,7 @@
 void gm_ResolveHeadSetIcons(HEAD_SET*);
 
 /* ADDRESS: GOLDDETL 0x004e9500 */
+/* ADDRESS: GOLDDE 0x004fb330 */
 HEAD_SET* gm_FindOrAllocHeadSet(int which, int key)
 {
 	HEAD_SET* base;

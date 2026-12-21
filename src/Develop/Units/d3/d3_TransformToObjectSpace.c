@@ -4,6 +4,7 @@ struct Node;
 void d3_TransformPoint(struct Node*, float*, float*);
 
 /* ADDRESS: GOLDDETL 0x0044adf0 */
+/* ADDRESS: GOLDDE 0x00458c10 */
 void d3_TransformToObjectSpace(char* o, float* v, float* out)
 {
 	float t[4];

@@ -8,6 +8,7 @@ int gm_SumQueryEntryValues(int, unsigned char);
 /* ADDRESS: GOLD 0x004ef090 */
 /* ADDRESS: GOLDTL 0x004f0ff0 */
 /* ADDRESS: GOLDDETL 0x004dd260 */
+/* ADDRESS: GOLDDE 0x004ef090 */
 int gm_CanFireCannonShot(char* obj, int a1, int a2, int a3, int* out1, int* out2)
 {
 	int c1;

@@ -7,6 +7,7 @@ void main_SetScreensaverActive(int v);
 /* ADDRESS: GOLDTL 0x00538220 */
 /* ADDRESS: GOLD 0x00531780 */
 /* ADDRESS: GOLDDETL 0x0051faf0 */
+/* ADDRESS: GOLDDE 0x00531750 */
 void main_ShutdownEngine(void)
 {
 	main_ShutdownGameModules();

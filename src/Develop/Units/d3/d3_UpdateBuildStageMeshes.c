@@ -41,6 +41,7 @@ typedef struct ObjList {
  * underscore-separated numeric range contains the requested value. */
 /* ADDRESS: GOLDTL 0x00573e10 */
 /* ADDRESS: GOLDDETL 0x00559d90 */
+/* ADDRESS: GOLDDE 0x0056b780 */
 void d3_UpdateBuildStageMeshes(int action)
 {
 	ObjList list;

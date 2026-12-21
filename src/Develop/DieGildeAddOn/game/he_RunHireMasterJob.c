@@ -46,6 +46,7 @@ typedef struct S55cc80Proto {
 } S55cc80Proto;
 /* ADDRESS: GOLDTL 0x0055cc80 */
 /* ADDRESS: GOLDDETL 0x00542e90 */
+/* ADDRESS: GOLDDE 0x00554860 */
 void he_RunHireMasterJob(char* self)
 {
 	char buf[0x400];

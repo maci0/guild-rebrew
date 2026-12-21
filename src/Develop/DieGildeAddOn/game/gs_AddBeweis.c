@@ -10,6 +10,7 @@ extern char str_gs_AddBeweis_Executed_owner_i_st_id_i_slot_i[];
 int sprintf(char* buf, const char* fmt, ...);
 
 /* ADDRESS: GOLDDETL 0x004e1810 */
+/* ADDRESS: GOLDDE 0x004f3640 */
 int gs_AddBeweis(int evidence_key, int owner)
 {
 	char buf[0x200];

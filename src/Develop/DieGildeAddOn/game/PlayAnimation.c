@@ -6,6 +6,7 @@ int ch_QueuePlayAnimation(char* e, char* name, int param);
 void evt_LogScriptError(char* g, int h, const char* msg);
 
 /* ADDRESS: GOLDDETL 0x0040bbf0 */
+/* ADDRESS: GOLDDE 0x0040bec0 */
 int PlayAnimation(char** character, char** name, int* param)
 {
 	if (evt_WaitingScriptTask != 0 && *(void**) (evt_WaitingScriptTask + 0x44) == (void*) PlayAnimation) {

@@ -37,6 +37,7 @@ typedef struct UpgradeWareRecord {
 } UpgradeWareRecord;
 /* ADDRESS: GOLDTL 0x00532750 */
 /* ADDRESS: GOLDDETL 0x0051b0d0 */
+/* ADDRESS: GOLDDE 0x0052d010 */
 void d3_DrawBuildingUpgradeLabel(char* sceneNode)
 {
 	int rc[4];

@@ -7,6 +7,7 @@ int d2_ShowPrivilegMessage(void*, int, int);
 void io_FormatTextBuffer(void*, int, short);
 
 /* ADDRESS: GOLDDETL 0x004e4e30 */
+/* ADDRESS: GOLDDE 0x004f6c60 */
 int gm_HandleBaumeisterPrivilege(unsigned char* entity, int* request)
 {
 	char buf[0x800];

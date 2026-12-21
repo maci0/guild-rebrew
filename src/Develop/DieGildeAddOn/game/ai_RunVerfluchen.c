@@ -13,6 +13,7 @@ void cm_RequestChangeBits(int entityId, int offset, int size, int setMask, int c
 void cm_RequestTransferCurrencyNoKill(int destId, int srcId, char slotKind, int amount);
 void cm_SendCopyEntityData(char* packet);
 /* ADDRESS: GOLD 0x004ab9f0 */
+/* ADDRESS: GOLDDE 0x004ab9f0 */
 int ai_RunVerfluchen(char* actor, char* action)
 {
 	char msg[0xf8];

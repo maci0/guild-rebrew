@@ -4,6 +4,7 @@
 /* clang-format on */
 
 /* ADDRESS: GOLDDETL 0x00511120 */
+/* ADDRESS: GOLDDE 0x00522ec0 */
 void gm_CollectGebaeudeUpgrades(unsigned char* e)
 {
 	int t;

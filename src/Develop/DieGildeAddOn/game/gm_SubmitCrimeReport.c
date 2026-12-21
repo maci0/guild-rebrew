@@ -27,6 +27,7 @@ typedef struct {
 
 /* Inferred name; native Gold crime-report submission. */
 /* ADDRESS: GOLD 0x004f2e30 */
+/* ADDRESS: GOLDDE 0x004f2e30 */
 int gm_SubmitCrimeReport(int idx, int id, int actorId, int targetId, int locationId)
 {
 	GM_LAW_ENTRY rec;

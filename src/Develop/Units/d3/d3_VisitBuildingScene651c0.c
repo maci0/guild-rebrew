@@ -2,6 +2,7 @@ extern int d3_ActiveScene;
 extern char gm_SlotTableKindView[];
 void d3_VisitSceneObjectsUntilStopped(int scene, int node, int flags, int callback, int context);
 /* ADDRESS: GOLD 0x00528330 */
+/* ADDRESS: GOLDDE 0x005282f0 */
 void d3_VisitBuildingScene651c0(int param_1)
 {
 	unsigned short idx;

@@ -23,6 +23,7 @@ void anm_UpdateSheep(AMBIENT_ANIMAL_SLOT*);
    retires the slot at the rotating cursor g_7728ec. */
 /* ADDRESS: GOLDTL 0x004bbd70 */
 /* ADDRESS: GOLDDETL 0x004a9cc0 */
+/* ADDRESS: GOLDDE 0x004bb860 */
 void gm_UpdateAmbientAnimals(void)
 {
 	int saved;

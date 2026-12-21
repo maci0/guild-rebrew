@@ -15,6 +15,7 @@ void d2_AddElementToWindow(int, int, int, int);
 int gm_CalcBuildingCost(void*, int);
 
 /* ADDRESS: GOLDDETL 0x00576680 */
+/* ADDRESS: GOLDDE 0x00588160 */
 int d2_CreateGebaeudeTooltip(int i)
 {
 	char roman[7][4] = {"", "I", "II", "III", "IV", "V", "VI"};

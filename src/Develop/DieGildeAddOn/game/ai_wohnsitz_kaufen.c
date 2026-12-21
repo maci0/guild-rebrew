@@ -27,6 +27,7 @@ int gm_BuyBuilding(int, int, int, char*, int);
 
 /* ADDRESS: GOLDTL 0x00497990 */
 /* ADDRESS: GOLDDETL 0x00486410 */
+/* ADDRESS: GOLDDE 0x00497fa0 */
 int ai_StartWohnsitzKaufen(int a1, char* entityRec, int phaseFlag, char* decisionMsg, int a5)
 {
 	extern float flt_0_25;
@@ -247,6 +248,7 @@ ret16:
 /* ADDRESS: GOLD 0x00498460 */
 /* ADDRESS: GOLDTL 0x00497e60 */
 /* ADDRESS: GOLDDETL 0x004868e0 */
+/* ADDRESS: GOLDDE 0x00498470 */
 int ai_RunWohnsitzKaufen(int a1, char* a2)
 {
 	HE_ACTION_RECORD* t;

@@ -63,6 +63,7 @@ void d2_RunRaeuberInteriorHud(int building);
 #endif
 /* ADDRESS: GOLDTL 0x005a80d0 */
 /* ADDRESS: GOLDDETL 0x0058cdd0 */
+/* ADDRESS: GOLDDE 0x0059ee40 */
 void d2_EnterGebaeudeInterior(unsigned char* building)
 {
 	unsigned char* buildingPtr;

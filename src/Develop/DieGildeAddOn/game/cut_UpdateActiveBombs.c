@@ -56,6 +56,7 @@ double sqrt(double x);
 /* ADDRESS: GOLDTL 0x004cf180 */
 /* ADDRESS: GOLD 0x004ce300 */
 /* ADDRESS: GOLDDETL 0x004bc660 */
+/* ADDRESS: GOLDDE 0x004ce300 */
 int cut_UpdateActiveBombs(void)
 {
 	WEAPON_SPEC* r;

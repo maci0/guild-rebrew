@@ -1,6 +1,7 @@
 void cm_RequestChangeBits(int, int, int, int, int);
 
 /* ADDRESS: GOLDDETL 0x005be300 */
+/* ADDRESS: GOLDDE 0x005d06e0 */
 int gm_ObjCureFirstAffliction(char* entity)
 {
 	int afflictions;

@@ -14,6 +14,7 @@ void cm_RequestClearLagerslot(int, int);
 
 /* ADDRESS: GOLDTL 0x0047e220 */
 /* ADDRESS: GOLDDETL 0x0046d1d0 */
+/* ADDRESS: GOLDDE 0x0047ed60 */
 void ai_RequestProductionGoods(OBJECT_INSTANCE* x)
 {
 	int i;

@@ -28,6 +28,7 @@ void gm_AddTime(pos14_7f4c00*, int, int, int);
 
 /* ADDRESS: GOLDTL 0x00558d10 */
 /* ADDRESS: GOLDDETL 0x0053f070 */
+/* ADDRESS: GOLDDE 0x005509f0 */
 void he_PickNextSensenmannTarget(char* e)
 {
 	char buf[0x200];

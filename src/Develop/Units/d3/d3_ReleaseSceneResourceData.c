@@ -4,6 +4,7 @@
 void d3_EvictOrCacheSurface(void*);
 
 /* ADDRESS: GOLD 0x0045fb40 */
+/* ADDRESS: GOLDDE 0x0045fb50 */
 void d3_ReleaseSceneResourceData(char* s)
 {
 	int* p;

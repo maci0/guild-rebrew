@@ -4,6 +4,7 @@
 
 /* ADDRESS: GOLDTL 0x0041f9d0 */
 /* ADDRESS: GOLDDETL 0x0041ca30 */
+/* ADDRESS: GOLDDE 0x00423740 */
 char* FindVideoByWindow(void* hwnd)
 {
 	char* node;

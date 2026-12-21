@@ -73,6 +73,7 @@ extern WorkerRow d2_PlayerBarWorkerSlots[32];
 #define ADDR_7E30D0 (WORKER_SLOTS_BASE + 0x10)
 /* ADDRESS: GOLDTL 0x00529890 */
 /* ADDRESS: GOLDDETL 0x00512aa0 */
+/* ADDRESS: GOLDDE 0x00524990 */
 void d2_UpdateBuildingWorkerSlots(char* building)
 {
 	register unsigned char* prototype_or_building_record;

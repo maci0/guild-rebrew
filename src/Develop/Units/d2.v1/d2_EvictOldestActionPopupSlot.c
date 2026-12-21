@@ -9,6 +9,7 @@ void he_FreeAction(char*);
 
 /* ADDRESS: GOLDTL 0x005455b0 */
 /* ADDRESS: GOLDDETL 0x0052bc60 */
+/* ADDRESS: GOLDDE 0x0053d630 */
 unsigned int d2_EvictOldestActionPopupSlot(void)
 {
 	pos14_7f4c00 pos;

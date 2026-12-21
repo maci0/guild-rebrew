@@ -96,6 +96,7 @@ void d2_BuildItemList(void*, int, int, int);
 /* ADDRESS: GOLD 0x0059d730 */
 /* ADDRESS: GOLDTL 0x005a6880 */
 /* ADDRESS: GOLDDETL 0x0058b590 */
+/* ADDRESS: GOLDDE 0x0059d5e0 */
 void d2_RunGeldleiheWechselDialog(char* obj)
 {
 	int i;

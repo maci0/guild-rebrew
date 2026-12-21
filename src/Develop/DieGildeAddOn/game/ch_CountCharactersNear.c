@@ -5,6 +5,7 @@ extern char d3_Universes[];
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00402720 */
+/* ADDRESS: GOLDDE 0x00402720 */
 int ch_CountCharactersNear(int universe_index, int include_stationary, float* position, float tolerance)
 {
 	int count;

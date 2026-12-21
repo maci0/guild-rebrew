@@ -34,6 +34,7 @@ void he_StartNightWatchmanAnnouncements(char* a0)
 /* ADDRESS: GOLD 0x00566610 */
 /* ADDRESS: GOLDTL 0x0056e980 */
 /* ADDRESS: GOLDDETL 0x00554980 */
+/* ADDRESS: GOLDDE 0x00566370 */
 void he_RunNightWatchmanAnnouncements(char* action)
 {
 	int idx;

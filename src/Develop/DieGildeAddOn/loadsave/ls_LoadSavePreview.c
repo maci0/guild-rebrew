@@ -10,6 +10,7 @@ void m_FreeTracked(void*);
 /* ADDRESS: GOLD 0x005d7470 */
 /* ADDRESS: GOLDTL 0x005e3fa0 */
 /* ADDRESS: GOLDDETL 0x005c53b0 */
+/* ADDRESS: GOLDDE 0x005d7320 */
 void ls_LoadSavePreview(char* name)
 {
 	void* previewStream;

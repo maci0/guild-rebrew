@@ -20,6 +20,7 @@ int gm_GetStorageSlotCapacity(char* q, int id);
 float eval_ObjektPreis2Credits(int id, int n);
 
 /* ADDRESS: GOLDDETL 0x004f8bd0 */
+/* ADDRESS: GOLDDE 0x0050aa00 */
 int gm_CalcEntityInventoryStats(char* e, Stats* s)
 {
 	char* q;

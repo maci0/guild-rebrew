@@ -11,6 +11,7 @@ int* cm_SecondaryPacketSource;
 /* ADDRESS: GOLD 0x004c3e70 */
 /* ADDRESS: GOLDTL 0x004c47e0 */
 /* ADDRESS: GOLDDETL 0x004b21f0 */
+/* ADDRESS: GOLDDE 0x004c3e70 */
 void cm_BeginSecondaryPacketDelta(int* entity)
 {
 	int entity_id;

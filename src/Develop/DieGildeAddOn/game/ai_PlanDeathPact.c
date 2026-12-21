@@ -7,6 +7,7 @@ unsigned short gm_RandomMod(int n);
 /* ADDRESS: GOLD 0x00490560 */
 /* ADDRESS: GOLDTL 0x0048fb10 */
 /* ADDRESS: GOLDDETL 0x0047e9e0 */
+/* ADDRESS: GOLDDE 0x00490570 */
 int ai_PlanDeathPact(int unused, char* actor, char* req, char* out)
 {
 	char* worker;

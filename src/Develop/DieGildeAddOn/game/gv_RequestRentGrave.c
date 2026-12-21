@@ -20,6 +20,7 @@ typedef struct {
 int gv_EnqueueSlotCommand(void*);
 
 /* ADDRESS: GOLDDETL 0x004de600 */
+/* ADDRESS: GOLDDE 0x004f0430 */
 int gv_RequestRentGrave(int entity, BUILDING_RECORD* graveyard, int slotType, short duration, int price)
 {
 	GV_RENT_GRAVE_MSG msg;

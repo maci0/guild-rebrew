@@ -18,6 +18,7 @@ extern void** d2_ZOrderStack;
 extern GuiEnt** d2_ZOrderStack; /* 0x006ed964 */
 
 /* ADDRESS: GOLD 0x00472f40 */
+/* ADDRESS: GOLDDE 0x00472f50 */
 void d2_ReorderControlStack(int slot)
 {
 	GuiEnt* s;

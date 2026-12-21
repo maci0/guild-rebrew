@@ -10,6 +10,7 @@ extern char* evt_CurrentScript;
 void evt_LogScriptError(void*, int, char*);
 
 /* ADDRESS: GOLDDETL 0x0040c950 */
+/* ADDRESS: GOLDDE 0x0040cc20 */
 int KillCharacterAnimations(char** target)
 {
 	char* p;

@@ -16,6 +16,7 @@ void d2_DestroyForm(int);
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x005cd430 */
+/* ADDRESS: GOLDDE 0x005cd2e0 */
 int gm_HandleWunder(char* e)
 {
 	int r;

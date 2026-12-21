@@ -20,6 +20,7 @@ void d2_DispatchTutorialInput(int, int, int, int);
 void d3_AnimateObjectTransform(char*, float*, float*, int, int);
 
 /* ADDRESS: GOLDDETL 0x0057f5c0 */
+/* ADDRESS: GOLDDE 0x00591480 */
 void d3_HandleCameraLevelKey(void)
 {
 	float v[3];

@@ -81,6 +81,7 @@ int gm_ReplenishPersonFunds();
 /* ADDRESS: GOLDTL 0x00547770 */
 /* ADDRESS: GOLD 0x0053f910 */
 /* ADDRESS: GOLDDETL 0x0052dcd0 */
+/* ADDRESS: GOLDDE 0x0053f6b0 */
 void ai_SpawnRoundImmigrants(void)
 {
 	int stadt_zaehler[33];

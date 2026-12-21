@@ -52,6 +52,7 @@ void d2_DestroyForm(int h);
 void d2_UpdateDependencyDiagram(unsigned char* a, unsigned short* b);
 
 /* ADDRESS: GOLDDETL 0x004fa4c0 */
+/* ADDRESS: GOLDDE 0x0050c340 */
 int d2_OpenDependencyDiagram(int arg, unsigned char* a, unsigned short* b)
 {
 	Slot* s;

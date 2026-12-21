@@ -2,6 +2,7 @@ extern int* d2_TutorialState;
 extern volatile int gm_GameTicks;
 
 /* ADDRESS: GOLDDETL 0x00565180 */
+/* ADDRESS: GOLDDE 0x00576b50 */
 int d2_UpdateTutCh2Node74Step(int* msg)
 {
 	short* e;

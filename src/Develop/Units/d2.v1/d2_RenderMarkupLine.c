@@ -148,6 +148,7 @@ typedef int (*D2_MARKUP_DRAW)(int, int, int, char*, int);
 extern int d2_DefaultFontSpaceWidth;
 /* ADDRESS: GOLDTL 0x0046b5f0 */
 /* ADDRESS: GOLDDETL 0x0045ec70 */
+/* ADDRESS: GOLDDE 0x0046ead0 */
 void d2_RenderMarkupLine(int unused, int y, int surf, int win, int flag, int newflags, int xstart, int xlimit)
 {
 	D2_MARKUP_WINDOW* w;

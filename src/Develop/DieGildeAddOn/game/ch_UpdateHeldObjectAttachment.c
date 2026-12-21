@@ -8,6 +8,7 @@ extern char str_ob_s[];
 int* gm_GetEquippedCombatGear(char*);
 
 /* ADDRESS: GOLDDETL 0x004bc180 */
+/* ADDRESS: GOLDDE 0x004cde20 */
 void ch_UpdateHeldObjectAttachment(char* entity)
 {
 	char buf[0x80];

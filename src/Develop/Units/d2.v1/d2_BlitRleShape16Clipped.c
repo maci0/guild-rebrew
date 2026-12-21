@@ -27,6 +27,7 @@ extern unsigned int shp_HalfPixelMask32;
 #endif
 
 /* ADDRESS: GOLD 0x0047d200 */
+/* ADDRESS: GOLDDE 0x0047d210 */
 void d2_BlitRleShape16Clipped(int x, int y, int dstBase, void* shape)
 {
 #ifdef NOASM

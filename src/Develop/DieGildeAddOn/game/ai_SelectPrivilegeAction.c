@@ -47,6 +47,7 @@ int CheckGameDisc();
 
 /* ADDRESS: GOLDTL 0x004a9b20 */
 /* ADDRESS: GOLDDETL 0x00497e60 */
+/* ADDRESS: GOLDDE 0x004a9a00 */
 int ai_SelectPrivilegeAction(char* unused0, char* actorEntity, int unused2, char* ctx, int unused4)
 {
 	sel_ctx c;

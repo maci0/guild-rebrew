@@ -1,12 +1,12 @@
 #include "Develop/DieGildeAddOn/game/client_actions.h"
 #include "Develop/DieGildeAddOn/game/entity.h"
 extern char* txt_TextEntries[];
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOnServer/server_internal.h"
 
 #include <stdio.h>
 #include <string.h>
-#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern char str_empty[];
 char* txt_GetPackedStringEntry(char*, int, int);
 
@@ -16,6 +16,7 @@ char* txt_GetPackedStringEntry(char*, int, int);
 	 (x)[strlen(x) - 1] == 'x')
 
 /* ADDRESS: GOLD 0x00514400 */
+/* ADDRESS: GOLDDE 0x005143d0 */
 int gm_FormatEntityName(int entityId, int gramCase, int formatMode, char* outBuf)
 {
 	unsigned char b1[0x100];

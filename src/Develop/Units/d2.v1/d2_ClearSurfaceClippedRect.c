@@ -40,6 +40,7 @@ typedef struct tagDDBLTFX {
 
 typedef int(__stdcall* BLTPROC)(void* self, RECT* dest, void* src, RECT* srcRect, unsigned long flags, DDBLTFX* fx);
 /* ADDRESS: GOLD 0x004797c0 */
+/* ADDRESS: GOLDDE 0x004797d0 */
 int d2_ClearSurfaceClippedRect(int x, int y, int width, int height, char* surface)
 {
 	DDBLTFX fx;

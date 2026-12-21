@@ -24,6 +24,7 @@ int sprintf(char* out, char* fmt, ...);
 
 /* ADDRESS: GOLDTL 0x0053fc80 */
 /* ADDRESS: GOLDDETL 0x00526790 */
+/* ADDRESS: GOLDDE 0x00538140 */
 void main_RundenBeginn(void)
 {
 	char bufA[256];

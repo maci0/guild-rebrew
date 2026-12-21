@@ -73,6 +73,7 @@ typedef int CenterWindow;
 
 /* ADDRESS: GOLDTL 0x00471c80 */
 /* ADDRESS: GOLDDETL 0x00465180 */
+/* ADDRESS: GOLDDE 0x00475730 */
 void d2_CenterWindow(int idx, unsigned char flags)
 {
 	CenterWindow* p;

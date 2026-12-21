@@ -16,6 +16,7 @@ void he_PostEntityMessage(int, int, char*, int, int, int);
 /* ADDRESS: GOLD 0x004b9630 */
 /* ADDRESS: GOLDTL 0x004b99e0 */
 /* ADDRESS: GOLDDETL 0x004a7a90 */
+/* ADDRESS: GOLDDE 0x004b9630 */
 int gm_HandleMsg27PostTradeNews(int* request)
 {
 	char* x2;

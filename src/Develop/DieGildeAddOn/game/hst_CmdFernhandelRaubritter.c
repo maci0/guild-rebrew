@@ -11,6 +11,7 @@ void cm_SendCopyEntityData(char* msg);
 /* ADDRESS: GOLD 0x004b17c0 */
 /* ADDRESS: GOLDTL 0x004b1900 */
 /* ADDRESS: GOLDDETL 0x0049fc20 */
+/* ADDRESS: GOLDDE 0x004b17c0 */
 int hst_CmdFernhandelRaubritter(int unused1, int unused2, char* s)
 {
 	char msg[0xf8];

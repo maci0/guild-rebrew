@@ -15,6 +15,7 @@ int gm_GetBuildingTechEffect(int, int, int);
 float gm_RandomFloat01(void);
 
 /* ADDRESS: GOLDDETL 0x00563660 */
+/* ADDRESS: GOLDDE 0x00575030 */
 void he_AccumulateEvent0a1Yield(char* u, int count)
 {
 	int found;

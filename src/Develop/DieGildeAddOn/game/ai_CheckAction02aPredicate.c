@@ -8,6 +8,7 @@ int ai_SelectRankedCandidates(char* e, int a, int* b, float c, float r, unsigned
 float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned int flags);
 
 /* ADDRESS: GOLDDETL 0x00497380 */
+/* ADDRESS: GOLDDE 0x004a8f20 */
 int ai_CheckAction02aPredicate(char* unused1, char* e, char* ctx, char* unused2, char* out)
 {
 	unsigned short idx[2];

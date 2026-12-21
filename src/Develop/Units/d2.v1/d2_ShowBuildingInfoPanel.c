@@ -84,6 +84,7 @@ int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short
 
 /* ADDRESS: GOLDTL 0x0052df40 */
 /* ADDRESS: GOLDDETL 0x005168d0 */
+/* ADDRESS: GOLDDE 0x00528860 */
 void d2_ShowBuildingInfoPanel(unsigned char* building)
 {
 	unsigned char _mk_73 = -1;

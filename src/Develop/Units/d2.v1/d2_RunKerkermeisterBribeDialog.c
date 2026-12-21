@@ -55,6 +55,7 @@ typedef struct {
 /* ADDRESS: GOLDDETL 0x00591b10 */
 /* ADDRESS: GOLD 0x005a3ce0 */
 /* ADDRESS: GOLDTL 0x005ad000 */
+/* ADDRESS: GOLDDE 0x005a3b90 */
 void d2_RunKerkermeisterBribeDialog(char* building)
 {
 	int ctl2;

@@ -66,6 +66,7 @@ void ai_UpdateMeisterBuilding(Master47de*);
 void ai_StartMeisterProduction(Master47de*);
 
 /* ADDRESS: GOLDDETL 0x0046ce00 */
+/* ADDRESS: GOLDDE 0x0047e990 */
 void ai_EvaluateMeister(char* ent)
 {
 	Master47de* m = (Master47de*) ent;

@@ -34,6 +34,7 @@ void he_PostEntityMessage(int, int, char*, int, int, int);
 
 /* ADDRESS: GOLDDETL 0x004a6e70 */
 /* ADDRESS: GOLD 0x004b8a10 */
+/* ADDRESS: GOLDDE 0x004b8a10 */
 int gm_SabotageHandlungItem(int* msg)
 {
 	char val;

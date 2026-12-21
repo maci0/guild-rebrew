@@ -21,6 +21,7 @@ HE_ACTION_RECORD* he_fn_Handlung(void);
 #include "Develop/DieGildeAddOn/game/he_action.h"
 
 /* ADDRESS: GOLDDETL 0x00476d30 */
+/* ADDRESS: GOLDDE 0x004888c0 */
 void ai_CancelBlockedActions(ENTITY_SLOT* workshop_entity, int action_kind)
 {
 	HE_ACTION_RECORD* blocked_action;

@@ -30,6 +30,7 @@ double sin(double);
 int gm_GetElapsedMinutes(GAME_TIMESTAMP*, GAME_TIMESTAMP*);
 
 /* ADDRESS: GOLDDETL 0x005c9dc0 */
+/* ADDRESS: GOLDDE 0x005dbed0 */
 void gm_UpdateWeatherWave(void)
 {
 	int elapsedMinutes;

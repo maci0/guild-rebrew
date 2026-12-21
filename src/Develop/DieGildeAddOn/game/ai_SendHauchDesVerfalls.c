@@ -15,6 +15,7 @@ void cm_SendCopyEntityData(char* msg);
 /* ADDRESS: GOLD 0x004904b0 */
 /* ADDRESS: GOLDTL 0x0048fa60 */
 /* ADDRESS: GOLDDETL 0x0047e930 */
+/* ADDRESS: GOLDDE 0x004904c0 */
 int ai_SendHauchDesVerfalls(char* a1, char* a2, int a3, char* p)
 {
 	char msg[0xf8];

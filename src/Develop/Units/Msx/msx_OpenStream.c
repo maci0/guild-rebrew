@@ -11,6 +11,7 @@ extern AILLastErrorFn imp_AIL_last_error;
 /* ADDRESS: GOLDDETL 0x004251a0 */
 /* ADDRESS: GOLD 0x0042beb0 */
 /* ADDRESS: GOLDTL 0x0042abd0 */
+/* ADDRESS: GOLDDE 0x0042beb0 */
 int msx_OpenStream(int* wave_driver, int filename, int* out_handle)
 {
 	int result = 0;

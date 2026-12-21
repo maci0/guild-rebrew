@@ -4,6 +4,7 @@
 /* clang-format on */
 
 /* ADDRESS: GOLDDETL 0x005b4140 */
+/* ADDRESS: GOLDDE 0x005c64c0 */
 void gm_FindWerbungCandidates(char* e, int* count, int* out)
 {
 	unsigned short ids[10];
@@ -61,6 +62,7 @@ void d2_DestroyForm(int);
 /* ADDRESS: GOLD 0x005c6bf0 */
 /* ADDRESS: GOLDTL 0x005d2ec0 */
 /* ADDRESS: GOLDDETL 0x005b4720 */
+/* ADDRESS: GOLDDE 0x005c6aa0 */
 int d2_RunWerbungSelectDialog(char* a0)
 {
 	int count;

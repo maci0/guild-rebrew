@@ -4,6 +4,7 @@
 /* ADDRESS: GOLD 0x004c47e0 */
 /* ADDRESS: GOLDTL 0x004c5150 */
 /* ADDRESS: GOLDDETL 0x004b2b60 */
+/* ADDRESS: GOLDDE 0x004c47e0 */
 void cm_RequestMoveCredits(int destination_entity_id, int source_entity_id, char slot_kind, int amount)
 {
 	char buf[0x9c];
@@ -20,6 +21,7 @@ void cm_RequestMoveCredits(int destination_entity_id, int source_entity_id, char
 /* ADDRESS: GOLD 0x004c4830 */
 /* ADDRESS: GOLDTL 0x004c51a0 */
 /* ADDRESS: GOLDDETL 0x004b2bb0 */
+/* ADDRESS: GOLDDE 0x004c4830 */
 void cm_RequestTransferCurrencyNoKill(int destination_entity_id, int source_entity_id, char slot_kind, int amount)
 {
 	char buf[0x9c];

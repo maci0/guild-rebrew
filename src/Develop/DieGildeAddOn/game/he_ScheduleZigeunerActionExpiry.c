@@ -8,6 +8,7 @@ extern pos14_7f4c00 gm_GameTime;
 /* ADDRESS: GOLD 0x00574320 */
 /* ADDRESS: GOLDTL 0x0057c860 */
 /* ADDRESS: GOLDDETL 0x00562690 */
+/* ADDRESS: GOLDDE 0x00574060 */
 void he_ScheduleZigeunerActionExpiry(char* o)
 {
 	*(int*) (o + 0x70) = -1;

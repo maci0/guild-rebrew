@@ -4,6 +4,7 @@ int d2_OpenVerhoerDialog(void*, void*);
 void io_FormatTextBuffer(void*, int, ...);
 
 /* ADDRESS: GOLDDETL 0x004e6010 */
+/* ADDRESS: GOLDDE 0x004f7e40 */
 int gm_HandleVerhoerPrivilege(void* entity, void* request)
 {
 	int result;

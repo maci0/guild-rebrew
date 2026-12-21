@@ -7,6 +7,7 @@
 extern Tex_102d278 g_fa6158[];
 
 /* ADDRESS: GOLD 0x004760a0 */
+/* ADDRESS: GOLDDE 0x004760b0 */
 void d2_AssignElementFont(int id, int value)
 {
 	GuiEnt* s;

@@ -16,6 +16,7 @@ int ai_PrepareBuildSite(int, char*, int, void*, void*, int);
 
 /* ADDRESS: GOLDTL 0x0049d300 */
 /* ADDRESS: GOLDDETL 0x0048bd40 */
+/* ADDRESS: GOLDDE 0x0049d8d0 */
 int ai_StartBuergermeister(
 	int method_or_treasury,
 	unsigned short* actor,

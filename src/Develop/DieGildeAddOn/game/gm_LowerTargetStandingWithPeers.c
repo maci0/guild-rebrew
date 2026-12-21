@@ -16,6 +16,7 @@ int gm_LookupSpecialObjectRecord(int, char*);
 
 /* ADDRESS: GOLDTL 0x005dd5a0 */
 /* ADDRESS: GOLDDETL 0x005beb40 */
+/* ADDRESS: GOLDDE 0x005d0f20 */
 unsigned int gm_LowerTargetStandingWithPeers(ENTITY_RECORD_VIEW* actor, unsigned int* request)
 {
 	char pickerTitle[256];

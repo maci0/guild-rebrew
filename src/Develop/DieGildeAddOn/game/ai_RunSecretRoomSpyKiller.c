@@ -30,6 +30,7 @@ int ai_FindEntityInFavorRange(
 /* ADDRESS: GOLD 0x0048ef00 */
 /* ADDRESS: GOLDTL 0x0048e4b0 */
 /* ADDRESS: GOLDDETL 0x0047d380 */
+/* ADDRESS: GOLDDE 0x0048ef10 */
 int ai_RunSecretRoomSpyKiller(char* entity, char* request, char* params)
 {
 	int found;

@@ -43,6 +43,7 @@ unsigned int amt_ExecuteOfficeAction(char*, unsigned int*);
 #endif
 /* ADDRESS: GOLD 0x005a17c0 */
 /* ADDRESS: GOLDDETL 0x0058f5f0 */
+/* ADDRESS: GOLDDE 0x005a1670 */
 void d2_RunOfficeFeudDialog(int a1)
 {
 	Req s;

@@ -54,6 +54,7 @@ int gm_SameEntityId(void);
 
 /* ADDRESS: GOLDTL 0x0058ee70 */
 /* ADDRESS: GOLDDETL 0x00574b30 */
+/* ADDRESS: GOLDDE 0x00586610 */
 void d2_RunSeanceAction(char* e)
 {
 	Result_58ee70 result;

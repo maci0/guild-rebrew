@@ -5,6 +5,7 @@ extern volatile int gm_GameTicks;
 /* ADDRESS: GOLDDETL 0x00420580 */
 /* ADDRESS: GOLD 0x00427290 */
 /* ADDRESS: GOLDTL 0x004237f0 */
+/* ADDRESS: GOLDDE 0x00427290 */
 void sb_StopVoice(int* voice, int fade)
 {
 	SOUND_VOICE* voiceState;

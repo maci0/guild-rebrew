@@ -5,6 +5,7 @@
 /* ADDRESS: GOLD 0x004c4650 */
 /* ADDRESS: GOLDTL 0x004c4fc0 */
 /* ADDRESS: GOLDDETL 0x004b29d0 */
+/* ADDRESS: GOLDDE 0x004c4650 */
 int cm_RequestAllocSpieler(
 	char type,
 	int motherId,

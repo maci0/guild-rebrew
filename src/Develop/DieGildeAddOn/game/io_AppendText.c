@@ -51,6 +51,7 @@ long atoi(char*);
 #endif
 
 /* ADDRESS: GOLDTL 0x00519190 */
+/* ADDRESS: GOLDDE 0x00515960 */
 int io_AppendText(char* format_selector, ...)
 {
 	__declspec(align(8)) struct {

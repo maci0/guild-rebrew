@@ -12,6 +12,7 @@ void d2_CloseTutorialProgress(void);
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 
 /* ADDRESS: GOLDDETL 0x005663b0 */
+/* ADDRESS: GOLDDE 0x00577d90 */
 void d2_UpdateTutorialProgress(void)
 {
 	unsigned int dur;

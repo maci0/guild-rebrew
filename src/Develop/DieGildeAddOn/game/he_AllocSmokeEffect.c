@@ -11,6 +11,7 @@ char* gm_LookupSpecialObject(int);
 void gm_AddTime(pos14_7f4c00*, int, int, int);
 
 /* ADDRESS: GOLDDETL 0x0053e1b0 */
+/* ADDRESS: GOLDDE 0x0054fb50 */
 void he_AllocSmokeEffect(char* o)
 {
 	BUILDING_RECORD* e;

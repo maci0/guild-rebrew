@@ -3,6 +3,7 @@ char* evt_LoadGfxScript(int);
 void evt_CallScriptFunction(char*, int, char*);
 
 /* ADDRESS: GOLDDETL 0x00519570 */
+/* ADDRESS: GOLDDE 0x0052b490 */
 char* ch_AttachEntityGfxScript(char* ent, int script_id)
 {
 	char buf[0x80];

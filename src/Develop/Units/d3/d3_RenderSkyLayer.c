@@ -9,6 +9,7 @@ void d3d_LogResultError(const char*, int, const char*);
 void d3d_SetBlendAndAlphaState(unsigned char, unsigned char, unsigned char);
 
 /* ADDRESS: GOLD 0x0045ce50 */
+/* ADDRESS: GOLDDE 0x0045ce60 */
 char d3_RenderSkyLayer(char* dome, char* layer)
 {
 	float scale;

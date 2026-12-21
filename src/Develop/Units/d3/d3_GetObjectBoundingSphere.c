@@ -59,6 +59,7 @@ void d3_UpdateObjectCameraTransform(D3_BOUNDING_OBJ* o, int arg, int z);
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0043d860 */
+/* ADDRESS: GOLDDE 0x0043d860 */
 char d3_GetObjectBoundingSphere(D3_BOUNDING_OBJ* o, int arg, D3_SPHERE_VEC4* out, float* radius)
 {
 	D3_BOUNDING_CTX* ctx;

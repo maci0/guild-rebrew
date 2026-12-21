@@ -1,6 +1,7 @@
 #if defined(REBREW_GOLD)
 void d3_ReleaseResourceSlot(int* holder);
 /* ADDRESS: GOLD 0x0045cd50 */
+/* ADDRESS: GOLDDE 0x0045cd60 */
 char d3_ClearMatchingAuxSlot(char* this, int id)
 {
 	int i;

@@ -9,6 +9,7 @@ int msx_FindStreamIndex(int);
 /* ADDRESS: GOLDDETL 0x00425210 */
 /* ADDRESS: GOLD 0x0042bf20 */
 /* ADDRESS: GOLDTL 0x0042ac40 */
+/* ADDRESS: GOLDDE 0x0042bf20 */
 int msx_CloseStream(int stream_handle)
 {
 	int close_result = 0;

@@ -45,6 +45,7 @@ struct Building_531d20 {
 };
 /* ADDRESS: GOLDTL 0x00531d20 */
 /* ADDRESS: GOLDDETL 0x0051a6a0 */
+/* ADDRESS: GOLDDE 0x0052c5c0 */
 void d2_UpdateHoverTooltip(void)
 {
 	int id;

@@ -13,6 +13,7 @@ typedef struct {
 
 /* ADDRESS: GOLDTL 0x004ae0f0 */
 /* ADDRESS: GOLDDETL 0x0049c410 */
+/* ADDRESS: GOLDDE 0x004adfb0 */
 int hst_IsCandidateUnlisted(int id)
 {
 	int j;

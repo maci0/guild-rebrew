@@ -5,6 +5,7 @@
 void* d3_SelectObjectLod(void*);
 int d3_BuildViewMatrix(void*, int, int, void*);
 
+/* ADDRESS: GOLDDE 0x0043d7c0 */
 void d3_UpdateObjectLodMesh(void* obj)
 {
 	void* r;

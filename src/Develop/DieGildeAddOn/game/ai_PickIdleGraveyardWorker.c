@@ -18,6 +18,7 @@ unsigned short gm_RandomMod(int n);
 
 /* ADDRESS: GOLDTL 0x0048f450 */
 /* ADDRESS: GOLDDETL 0x0047e320 */
+/* ADDRESS: GOLDDE 0x0048feb0 */
 Ent* ai_PickIdleGraveyardWorker(int owner)
 {
 	unsigned short list[8];

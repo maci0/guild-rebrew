@@ -21,6 +21,7 @@ extern char str_historie_prefix[];
 
 /* ADDRESS: GOLDTL 0x004b2070 */
 /* ADDRESS: GOLDDETL 0x004a0390 */
+/* ADDRESS: GOLDDE 0x004b1f30 */
 void txt_ResetHistoryTextBanks(void)
 {
 	int j;

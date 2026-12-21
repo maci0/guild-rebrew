@@ -55,6 +55,7 @@ extern int d2_PrevSelectedCount;
 #endif
 /* ADDRESS: GOLDTL 0x0052f7b0 */
 /* ADDRESS: GOLDDETL 0x00518130 */
+/* ADDRESS: GOLDDE 0x0052a050 */
 void d2_UpdateSelectionPanels(void)
 {
 	int query[20];

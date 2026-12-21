@@ -30,6 +30,7 @@ void d2_DrawAnimationSlot(int idx, int surf);
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00474e70 */
+/* ADDRESS: GOLDDE 0x00474e80 */
 void d2_RenderFormToTextures(int slot)
 {
 	/* Stub: native provider identity restored; body not recovered. */

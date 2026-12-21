@@ -24,6 +24,7 @@ void io_FormatTextBuffer(char*, int, ...);
 void he_FreeAction(char*);
 
 /* ADDRESS: GOLDDETL 0x00559b80 */
+/* ADDRESS: GOLDDE 0x0056b570 */
 void he_AllocGebaeudeBauen(char* u)
 {
 	char text[0x80];

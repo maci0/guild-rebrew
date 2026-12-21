@@ -6,6 +6,7 @@ extern unsigned int vfs_fwrite(void* buf, int size, int count, char* stream);
 
 /* ADDRESS: GOLDTL 0x00520310 */
 /* ADDRESS: GOLDDETL 0x005095e0 */
+/* ADDRESS: GOLDDE 0x0051b340 */
 unsigned int ls_SaveMarketsAndSeasons(unsigned int stream)
 {
 	char* row;

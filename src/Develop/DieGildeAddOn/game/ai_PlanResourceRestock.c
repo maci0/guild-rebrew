@@ -23,6 +23,7 @@ Ware* gm_QueryEntities(int, int, int, int);
 /* ADDRESS: GOLD 0x0047ec10 */
 /* ADDRESS: GOLDTL 0x0047e0e0 */
 /* ADDRESS: GOLDDETL 0x0046d090 */
+/* ADDRESS: GOLDDE 0x0047ec20 */
 void ai_PlanResourceRestock(int building, char* pkt)
 {
 	float ratio;

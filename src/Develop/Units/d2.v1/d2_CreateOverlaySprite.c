@@ -21,6 +21,7 @@ void* d3_CreateSceneResource(int name, int top);
 /* GOLD twin of GOLDTL d2_StartScreenFade: passes 1, not 0, as the second
  * argument of the texture load. */
 /* ADDRESS: GOLD 0x004767c0 */
+/* ADDRESS: GOLDDE 0x004767d0 */
 Sprite* d2_CreateOverlaySprite(int x, int y, int w, int h, int textureName, int duration, int flags)
 {
 	int i;

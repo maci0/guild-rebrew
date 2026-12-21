@@ -10,6 +10,7 @@ void d3_ClearAuxSlotState(void);
 
 /* ADDRESS: GOLDTL 0x00438b40 */
 /* ADDRESS: GOLDDETL 0x00431d20 */
+/* ADDRESS: GOLDDE 0x0043b790 */
 void d3_SetNodePosition(char* p, int* v)
 {
 	if (p == (d3_ActiveCamera)) {

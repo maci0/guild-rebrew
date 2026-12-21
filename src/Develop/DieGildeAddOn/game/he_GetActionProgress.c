@@ -11,6 +11,7 @@ HE_ACTION_RECORD* he_fn_Handlung(void);
  * progress fraction (clamped to [0, 1]) and, for some kinds, its owner. */
 /* ADDRESS: GOLDTL 0x004ecf00 */
 /* ADDRESS: GOLDDETL 0x004d9350 */
+/* ADDRESS: GOLDDE 0x004eb180 */
 int he_GetActionProgress(char* e, int* owner, float* frac, int want_idle)
 {
 	HE_ACTION_RECORD* p;

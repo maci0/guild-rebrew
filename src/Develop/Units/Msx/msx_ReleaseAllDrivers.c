@@ -4,6 +4,7 @@
 /* ADDRESS: GOLDDETL 0x00424d60 */
 /* ADDRESS: GOLD 0x0042ba70 */
 /* ADDRESS: GOLDTL 0x0042a3d0 */
+/* ADDRESS: GOLDDE 0x0042ba70 */
 int msx_ReleaseAllDrivers(void)
 {
 	int r = 0;

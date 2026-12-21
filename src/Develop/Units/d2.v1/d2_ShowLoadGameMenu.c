@@ -77,6 +77,7 @@ extern char g_75e360[];
 
 /* ADDRESS: GOLDDETL 0x005c1c60 */
 /* ADDRESS: GOLD 0x005d41d0 */
+/* ADDRESS: GOLDDE 0x005d4080 */
 int d2_ShowLoadGameMenu(void)
 {
 	int result;

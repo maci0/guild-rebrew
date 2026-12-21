@@ -21,6 +21,7 @@ void d2_RunTalenteDialog(char*, int, int);
 /* clang-format on */
 
 /* ADDRESS: GOLDDETL 0x00585640 */
+/* ADDRESS: GOLDDE 0x00597500 */
 void d2_RunCharacterActionsHud(char* e, int mode)
 {
 	int handwerk;

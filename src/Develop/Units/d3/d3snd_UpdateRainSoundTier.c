@@ -40,6 +40,7 @@ char d3snd_WindNames[3][50] = {"Boehe_Leicht_s", "Boehe_Mittel_s", "Boehe_Stark_
 
 /* ADDRESS: GOLDDETL 0x004ae7f0 */
 /* ADDRESS: GOLDTL 0x004c0cd0 */
+/* ADDRESS: GOLDDE 0x004c0470 */
 void d3snd_UpdateRainSoundTier(void)
 {
 	float camera_height_above_terrain;

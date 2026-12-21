@@ -37,6 +37,7 @@ int d3_CreateObjectAnimation(char* obj, FLAGS fl, int n, FRAME* frames);
 #if defined(REBREW_GOLD)
 /* Gold C recovery; the other editions retain their separate assembly body. */
 /* ADDRESS: GOLD 0x00413960 */
+/* ADDRESS: GOLDDE 0x00413960 */
 int d3_CreateFlightAnimation(int* object, int duration, int count, void** waypoints)
 {
 	D3_FLIGHT_KEYFRAME frames[64];

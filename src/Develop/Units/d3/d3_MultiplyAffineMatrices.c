@@ -1,4 +1,5 @@
 /* ADDRESS: GOLD 0x00453ed0 */
+/* ADDRESS: GOLDDE 0x00453ee0 */
 void d3_MultiplyAffineMatrices(float* a, float* b, float* out)
 {
 	out[0] = a[0] * b[0] + a[1] * b[4] + a[2] * b[8];

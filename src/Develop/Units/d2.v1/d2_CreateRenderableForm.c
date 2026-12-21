@@ -54,6 +54,7 @@ int d2_CreateSurface(D2_FORM_TEX_DESC* d, int flags);
 /* Opens a screen page: creates it, flags its window and every child GUI entity
  * (+0x38), and builds the two 0x40-byte descriptors stored at +0x1a4/+0x1a8. */
 /* ADDRESS: GOLD 0x00474b20 */
+/* ADDRESS: GOLDDE 0x00474b30 */
 int d2_CreateRenderableForm(int x, int y, char* formName)
 {
 	int buf[0x10];

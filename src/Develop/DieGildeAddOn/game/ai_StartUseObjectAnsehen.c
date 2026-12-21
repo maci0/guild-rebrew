@@ -51,6 +51,7 @@ int ai_SelectRankedCandidates(char* e, int a, int* b, float c, float r, unsigned
 
 /* ADDRESS: GOLDTL 0x0049a0c0 */
 /* ADDRESS: GOLDDETL 0x00488b00 */
+/* ADDRESS: GOLDDE 0x0049a690 */
 int ai_StartUseObjectAnsehen(int kind, char* entity, int busy, Msg* out1, Msg* out2)
 {
 	Slot slot[12];

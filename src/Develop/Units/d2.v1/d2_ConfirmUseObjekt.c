@@ -77,6 +77,7 @@ void d2_DestroyForm(int);
 #endif
 
 /* ADDRESS: GOLDDETL 0x005a87c0 */
+/* ADDRESS: GOLDDE 0x005ba980 */
 int d2_ConfirmUseObjekt(unsigned short* item)
 {
 	Req r = {0};

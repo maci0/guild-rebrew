@@ -40,6 +40,7 @@ typedef struct {
 
 /* ADDRESS: GOLDTL 0x0058e220 */
 /* ADDRESS: GOLDDETL 0x00573ee0 */
+/* ADDRESS: GOLDDE 0x005859c0 */
 char* d2_RunSeance(char* a1, char* scriptSubjectArg)
 {
 	int h;

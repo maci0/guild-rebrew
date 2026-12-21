@@ -10,6 +10,7 @@ void cm_StepCommandQueue(void);
 
 /* ADDRESS: GOLDTL 0x004e63e0 */
 /* ADDRESS: GOLDDETL 0x004d2c30 */
+/* ADDRESS: GOLDDE 0x004e4a50 */
 int cut_CheckMaster(int* event)
 {
 	int flag;

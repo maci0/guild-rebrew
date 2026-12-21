@@ -40,6 +40,7 @@ int main_RunFrameLoop(void*, int);
 void d3_EndCameraAndUiMode(void);
 void d2_FreeWindowSlot(int);
 /* ADDRESS: GOLD 0x005a2a40 */
+/* ADDRESS: GOLDDE 0x005a28f0 */
 void d2_ShowKircheTop5(void)
 {
 	int dlg;
@@ -95,11 +96,9 @@ void d2_ShowKircheTop5(void)
 				else {
 					strcpy(buf, g_143b3f4);
 				}
-				d2_ShowTxtLeftAligned(buf, left, i * 0x4c + 0x34,
-					*(short*) (d2_CurrentWindow + 8) - left + 0x14, 0x53);
+				d2_ShowTxtLeftAligned(buf, left, i * 0x4c + 0x34, *(short*) (d2_CurrentWindow + 8) - left + 0x14, 0x53);
 				io_FormatTextBuffer(buf, 0x196e, b[i]);
-				d2_ShowTxtLeftAligned(buf, left, i * 0x4c + 0x4d,
-					*(short*) (d2_CurrentWindow + 8) - left + 0x14, 0x53);
+				d2_ShowTxtLeftAligned(buf, left, i * 0x4c + 0x4d, *(short*) (d2_CurrentWindow + 8) - left + 0x14, 0x53);
 			}
 			dirty = 0;
 		}

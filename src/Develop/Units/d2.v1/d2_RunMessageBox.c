@@ -100,6 +100,7 @@ void d2_FreeWindowSlot(int index);
 /* Modal message box: flags pick the layout, 0x80 adds a progress slider,
  * 0x40 brings the form forward each frame, 4 closes after 500 ticks. */
 /* ADDRESS: GOLD 0x005216d0 */
+/* ADDRESS: GOLDDE 0x005216a0 */
 int d2_RunMessageBox(int parent, int flags)
 {
 	int style;

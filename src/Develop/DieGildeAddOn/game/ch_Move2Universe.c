@@ -30,6 +30,7 @@ extern char str_dummy_EINGANG[];
 
 /* ADDRESS: GOLDTL 0x00407390 */
 /* ADDRESS: GOLDDETL 0x00406530 */
+/* ADDRESS: GOLDDE 0x004067f0 */
 void ch_Move2Universe(char* handlung_rec)
 {
 	char* action;

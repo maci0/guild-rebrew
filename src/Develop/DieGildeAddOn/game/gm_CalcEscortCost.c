@@ -1,6 +1,7 @@
 extern float flt_0_0;
 
 /* ADDRESS: GOLDDETL 0x004f8b40 */
+/* ADDRESS: GOLDDE 0x0050a970 */
 int gm_CalcEscortCost(int v, int mode)
 {
 	int r;

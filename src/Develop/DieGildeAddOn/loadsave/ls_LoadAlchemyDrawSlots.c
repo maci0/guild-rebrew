@@ -1,12 +1,11 @@
 #include "Develop/DieGildeAddOn/game/alchemy_player_prototype.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-
-
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"
 
 /* ADDRESS: GOLD 0x004ec140 */
 /* ADDRESS: GOLDTL 0x004edec0 */
 /* ADDRESS: GOLDDETL 0x004da310 */
+/* ADDRESS: GOLDDE 0x004ec140 */
 int ls_LoadAlchemyDrawSlots(void* file)
 {
 	int drawSlotIndex;

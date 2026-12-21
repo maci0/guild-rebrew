@@ -19,6 +19,7 @@ extern unsigned int d3_TextureBankCount;
 extern unsigned int d3_TextureCount;
 
 /* ADDRESS: GOLD 0x00460120 */
+/* ADDRESS: GOLDDE 0x00460130 */
 TexSlot* d3_AllocTextureSlot(D3_TEXTURE_SLOT_STYLE style, int* out_slot_index)
 {
 	TexSlot* slot;

@@ -21,6 +21,7 @@ void cm_EnqueueStagedPacket(void*);
 
 /* ADDRESS: GOLDTL 0x004ff490 */
 /* ADDRESS: GOLDDETL 0x004eaea0 */
+/* ADDRESS: GOLDDE 0x004fccc0 */
 void gm_UpdateEntityPregnancy(char* entity)
 {
 	ENTITY_SLOT* ent;

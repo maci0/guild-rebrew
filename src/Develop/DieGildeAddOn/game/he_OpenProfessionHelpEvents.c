@@ -17,6 +17,7 @@ extern int g_77e0a8;
 /* clang-format on */
 
 /* ADDRESS: GOLDDETL 0x00555fc0 */
+/* ADDRESS: GOLDDE 0x005679b0 */
 void he_OpenProfessionHelpEvents(char* o)
 {
 	int k;

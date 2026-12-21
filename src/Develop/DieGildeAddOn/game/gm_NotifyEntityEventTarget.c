@@ -20,6 +20,7 @@ void he_MessageBoxQuickjump(int, int, void*, int, int, int, int, int, void*);
 /* ADDRESS: GOLD 0x004bab90 */
 /* ADDRESS: GOLDTL 0x004baf60 */
 /* ADDRESS: GOLDDETL 0x004a9000 */
+/* ADDRESS: GOLDDE 0x004baba0 */
 int gm_NotifyEntityEventTarget(void* request)
 {
 	float scale;

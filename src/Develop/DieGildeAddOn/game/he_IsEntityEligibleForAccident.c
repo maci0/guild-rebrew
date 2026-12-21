@@ -3,6 +3,7 @@
 /* clang-format on */
 
 /* ADDRESS: GOLDDETL 0x0053ab70 */
+/* ADDRESS: GOLDDE 0x0054c510 */
 int he_IsEntityEligibleForAccident(unsigned short* e)
 {
 	int ok;

@@ -43,6 +43,7 @@ void evt_LogScriptError(char* g, int h, const char* msg);
 /* ADDRESS: GOLD 0x004287e0 */
 /* ADDRESS: GOLDTL 0x00427070 */
 /* ADDRESS: GOLDDETL 0x00421ad0 */
+/* ADDRESS: GOLDDE 0x004287e0 */
 int evt_ParseWhile(void)
 {
 	struct tok_427070 t;

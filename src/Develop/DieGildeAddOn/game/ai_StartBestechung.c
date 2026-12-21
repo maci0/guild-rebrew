@@ -18,6 +18,7 @@ extern double dbl_10;
 /* ADDRESS: GOLDTL 0x00496810 */
 /* ADDRESS: GOLD 0x00496e30 */
 /* ADDRESS: GOLDDETL 0x004852b0 */
+/* ADDRESS: GOLDDE 0x00496e40 */
 int ai_StartBestechung(int targetSlot, short* ent, int mode, Cmd* out1, Cmd* out2, int extra)
 {
 	Cmd c1;

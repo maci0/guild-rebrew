@@ -8,6 +8,7 @@ void cm_SendTraceEnd(char* s);
 
 /* ADDRESS: GOLDTL 0x0049c130 */
 /* ADDRESS: GOLDDETL 0x0048ab70 */
+/* ADDRESS: GOLDDE 0x0049c700 */
 int ai_RunSpionage(char* entity, char* request)
 {
 	char msg[0xf8];

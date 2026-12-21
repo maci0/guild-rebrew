@@ -167,6 +167,7 @@ unsigned char _dpad_6ab570[1424] = {
 
 /* ADDRESS: GOLDTL 0x005c5b10 */
 /* ADDRESS: GOLDDETL 0x005a7d90 */
+/* ADDRESS: GOLDDE 0x005b9f30 */
 void d2_RunGelageDialog(char* a)
 {
 	int btn2;

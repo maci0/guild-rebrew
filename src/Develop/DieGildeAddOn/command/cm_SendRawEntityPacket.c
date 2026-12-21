@@ -34,6 +34,7 @@ ENTITY_SLOT* gm_LookupEntityRecordById(int value);
 /* ADDRESS: GOLD 0x004c4bc0 */
 /* ADDRESS: GOLDTL 0x004c5580 */
 /* ADDRESS: GOLDDETL 0x004b2f40 */
+/* ADDRESS: GOLDDE 0x004c4bc0 */
 int cm_SendRawEntityPacket(char* rec, int size, char* src)
 {
 	char tmp[0x9c];

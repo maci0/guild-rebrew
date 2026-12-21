@@ -2,6 +2,7 @@
 
 int d3_InflateObject(void*);
 
+/* ADDRESS: GOLDDE 0x00413b00 */
 void d3_InflateObjectTree(void* a)
 {
 	char* p;

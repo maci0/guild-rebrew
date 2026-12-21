@@ -48,6 +48,7 @@ void d2_SendTutorialTownMsgA0(void);
 #endif
 
 /* ADDRESS: GOLDDETL 0x005694d0 */
+/* ADDRESS: GOLDDE 0x0057aeb0 */
 int* d2_CreateTutorialChapter5(void)
 {
 	int* first;

@@ -7,6 +7,7 @@ extern int d2_ScreenHalfHeight;
 void d2_MoveElement(int, int, int);
 
 /* ADDRESS: GOLD 0x004756a0 */
+/* ADDRESS: GOLDDE 0x004756b0 */
 void d2_CenterWindowAxes(int index, unsigned char flags)
 {
 	GOLD_GUI_WINDOW* window;

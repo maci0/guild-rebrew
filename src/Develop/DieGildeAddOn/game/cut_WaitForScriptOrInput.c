@@ -7,6 +7,7 @@ int main_RunFrameLoop(void*, int);
 int evt_FindScriptById(int);
 
 /* ADDRESS: GOLDDETL 0x004d0f30 */
+/* ADDRESS: GOLDDE 0x004e2cc0 */
 int cut_WaitForScriptOrInput(int id, int (*cb)(int), int arg)
 {
 	if (cut_SkipMode != 0) {

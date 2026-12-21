@@ -4,6 +4,7 @@
 /* ADDRESS: GOLD 0x004c4e90 */
 /* ADDRESS: GOLDTL 0x004c5870 */
 /* ADDRESS: GOLDDETL 0x004b3210 */
+/* ADDRESS: GOLDDE 0x004c4e90 */
 int cm_SendRemoveStraftat(int crime_id, int entity_id)
 {
 	char buf[0x9c];

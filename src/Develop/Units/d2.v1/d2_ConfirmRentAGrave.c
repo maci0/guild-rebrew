@@ -26,6 +26,7 @@ void d2_ShowModalMessageBox(char*, int);
 void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDETL 0x00572a60 */
+/* ADDRESS: GOLDDE 0x00584520 */
 int d2_ConfirmRentAGrave(char* who, int k)
 {
 	int h;

@@ -39,6 +39,7 @@ extern char g_7f4e1c[];
 extern char g_7f4e28[];
 extern int g_10162e0[][243];
 /* ADDRESS: GOLDDETL 0x00579e00 */
+/* ADDRESS: GOLDDE 0x0058bbd0 */
 void d2_ResetBuildingUiSlots(void)
 {
 	int i;

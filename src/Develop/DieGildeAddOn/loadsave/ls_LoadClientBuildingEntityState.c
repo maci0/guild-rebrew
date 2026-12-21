@@ -17,6 +17,7 @@ extern unsigned char* g_entity_ptr;
 /* ADDRESS: GOLD 0x0051d580 */
 /* ADDRESS: GOLDTL 0x00522510 */
 /* ADDRESS: GOLDDETL 0x0050b7e0 */
+/* ADDRESS: GOLDDE 0x0051d550 */
 int ls_LoadClientBuildingEntityState(void* stream)
 {
 	int entityCount;

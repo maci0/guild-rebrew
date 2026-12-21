@@ -67,6 +67,7 @@ void d2_DestroyForm(int handle);
 /* ADDRESS: GOLD 0x00599790 */
 /* ADDRESS: GOLDTL 0x005a2970 */
 /* ADDRESS: GOLDDETL 0x005877f0 */
+/* ADDRESS: GOLDDE 0x005996b0 */
 void d2_ShowDunkleEcke(char* building, char* a1)
 {
 	struct sel sel[3];

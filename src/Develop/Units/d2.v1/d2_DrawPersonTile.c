@@ -47,6 +47,7 @@ float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned 
 
 /* ADDRESS: GOLDTL 0x005caaa0 */
 /* ADDRESS: GOLDDETL 0x005ac530 */
+/* ADDRESS: GOLDDE 0x005be720 */
 int d2_DrawPersonTile(int x, int y, int win, D2_PERSON_TILE_SEL* selection)
 {
 	int cx;

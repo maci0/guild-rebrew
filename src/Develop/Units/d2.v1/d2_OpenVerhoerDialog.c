@@ -36,6 +36,7 @@ int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDETL 0x005bca00 */
+/* ADDRESS: GOLDDE 0x005cede0 */
 int d2_OpenVerhoerDialog(char* e, char* o)
 {
 	Query q;

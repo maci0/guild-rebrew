@@ -31,6 +31,7 @@ void d3_SetNodePosition(View* v, Vec4* p);
 void d3_SetObjectRotation(View* v, Vec3* r);
 
 /* ADDRESS: GOLDDETL 0x00513e70 */
+/* ADDRESS: GOLDDE 0x00525dd0 */
 void d3_SetCameraHeightFraction(float t)
 {
 	float h;

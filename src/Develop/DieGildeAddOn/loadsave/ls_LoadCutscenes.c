@@ -28,6 +28,7 @@ typedef struct CUTSCENE_SLOT_RECORD {
 /* ADDRESS: GOLD 0x00520030 */
 /* ADDRESS: GOLDTL 0x00524fc0 */
 /* ADDRESS: GOLDDETL 0x0050e290 */
+/* ADDRESS: GOLDDE 0x00520000 */
 int ls_LoadCutscenes(void* saveStream)
 {
 	char legacyStateBuffer[0x1000];

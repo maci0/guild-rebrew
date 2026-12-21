@@ -2,6 +2,7 @@
 extern float d3_ProjectionDist;
 extern float d3_ViewportCenterY;
 /* ADDRESS: GOLD 0x0045f160 */
+/* ADDRESS: GOLDDE 0x0045f170 */
 char d3_SampleHeightmap(float* tex, float* pt, int* outx, int* outy, float* out)
 {
 	int x;
@@ -43,6 +44,7 @@ void d3_TransposeMatrix4x4(float*, float*);
 
 extern float d3_ProjectionScaleY;
 
+/* ADDRESS: GOLDDE 0x0045f2b0 */
 char d3_PickSupermapCell(float* smap, int sx, int sy, int* outX, int* outY)
 {
 	float* cam;

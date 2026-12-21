@@ -23,6 +23,7 @@ int shp_BuildLightTable(signed char bias);
 /* ADDRESS: GOLDTL 0x00477520 */
 /* ADDRESS: GOLDDETL 0x00469280 */
 /* ADDRESS: GOLD 0x00479de0 */
+/* ADDRESS: GOLDDE 0x00479df0 */
 int shp_InitRenderState(int suppressDraw, int blendMode)
 {
 #if defined(REBREW_GOLD)

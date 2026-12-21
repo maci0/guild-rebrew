@@ -313,6 +313,7 @@ extern int d2_MiscResourceId;
 
 /* ADDRESS: GOLDTL 0x0046c5a0 */
 /* ADDRESS: GOLDDETL 0x0045fc20 */
+/* ADDRESS: GOLDDE 0x0046fba0 */
 void d2_RenderMarkupText(int run_arg, int fenster)
 {
 	int i;

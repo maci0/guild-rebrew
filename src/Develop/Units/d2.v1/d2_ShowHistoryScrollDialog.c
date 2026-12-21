@@ -265,6 +265,7 @@ int main_RunFrameLoop(int, unsigned int);
 
 /* Corresponding TL routine is d2_ShowHistoryScrollDialog. */
 /* ADDRESS: GOLD 0x004b36d0 */
+/* ADDRESS: GOLDDE 0x004b36d0 */
 void d2_ShowHistoryScrollDialog(int arg)
 {
 	int h;

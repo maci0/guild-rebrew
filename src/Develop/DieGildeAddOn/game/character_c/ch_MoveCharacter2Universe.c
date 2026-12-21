@@ -73,6 +73,7 @@ void ch_PreloadCharacterMotions(char*, int, ...);
 
 #undef ch_UNIVERSE_STRIDE
 /* ADDRESS: GOLDDETL 0x004030f0 */
+/* ADDRESS: GOLDDE 0x004033c0 */
 int ch_MoveCharacter2Universe(char* obj, void* universe)
 {
 	char buf[0x100];

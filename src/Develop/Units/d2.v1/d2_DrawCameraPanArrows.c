@@ -41,6 +41,7 @@ extern short d2_ViewportWidth;
 #endif
 
 /* ADDRESS: GOLD 0x004cf370 */
+/* ADDRESS: GOLDDE 0x004cf370 */
 void d2_DrawCameraPanArrows(void)
 {
 	void* rec;
@@ -99,22 +100,10 @@ void d2_DrawCameraPanArrows(void)
 	}
 	d2_SetClipRect(0, 0, ((int*) d2_ScreenSurface)[1], ((int*) d2_ScreenSurface)[2]);
 	if (c == 2) {
-		d2_DrawShapeFrame(
-			HALF_H - 0x14,
-			(d2_UiCenterScale * 525.0f - 30.0f),
-			d2_ScreenSurface,
-			rec,
-			0
-		);
+		d2_DrawShapeFrame(HALF_H - 0x14, (d2_UiCenterScale * 525.0f - 30.0f), d2_ScreenSurface, rec, 0);
 	}
 	else if (c == 1) {
-		d2_DrawShapeFrame(
-			HALF_H - 0x14,
-			(d2_UiCenterScale * 525.0f - 30.0f),
-			d2_ScreenSurface,
-			rec,
-			c
-		);
+		d2_DrawShapeFrame(HALF_H - 0x14, (d2_UiCenterScale * 525.0f - 30.0f), d2_ScreenSurface, rec, c);
 	}
 	if (b == 2) {
 		d2_DrawShapeFrame(8, HALF_W + 0x14, d2_ScreenSurface, rec, b);

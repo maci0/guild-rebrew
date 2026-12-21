@@ -56,6 +56,7 @@ void d2_DestroyForm(int);
 #endif
 
 /* ADDRESS: GOLDDETL 0x00525680 */
+/* ADDRESS: GOLDDE 0x00537040 */
 void d2_RunChooseOpponentsDialog(int n)
 {
 	int h;

@@ -20,6 +20,7 @@ extern double dbl_two_pi;
 
 /* ADDRESS: GOLDTL 0x005875c0 */
 /* ADDRESS: GOLDDETL 0x0056d280 */
+/* ADDRESS: GOLDDE 0x0057ec40 */
 void d2_UpdateKanoneCamera(char* o, float dt)
 {
 	int drow;
@@ -39,12 +40,15 @@ void d2_UpdateKanoneCamera(char* o, float dt)
 	else {
 		*(float*) (o + 0x20) = *(float*) (o + 0x20) - dt * 1.6f;
 	}
-	*(float*) (o + 0x20) =
-		(*(float*) (o + 0x20) > 1.0f ? 1.0f : *(float*) (o + 0x20)) > 0.0f ? (*(float*) (o + 0x20) > 1.0f ? 1.0f : *(float*) (o + 0x20)) : 0.0f;
+	*(float*) (o + 0x20) = (*(float*) (o + 0x20) > 1.0f ? 1.0f : *(float*) (o + 0x20)) > 0.0f
+							   ? (*(float*) (o + 0x20) > 1.0f ? 1.0f : *(float*) (o + 0x20))
+							   : 0.0f;
 	if (io_LeftButtonHeld != 0) {
-		if (io_ActiveCursorY < 0x50) goto reset_drag;
+		if (io_ActiveCursorY < 0x50) {
+			goto reset_drag;
+		}
 		if (io_ActiveCursorY > d2_ScreenHeight - 0x50) {
-reset_drag:
+		reset_drag:
 			*(int*) (o + 0x88) = 0;
 			goto tail;
 		}
@@ -58,7 +62,6 @@ reset_drag:
 			*(float*) (o + 0x54) = 0;
 			goto tail;
 		}
-
 	}
 	else if (*(int*) (o + 0x88) == 1) {
 		*(int*) (o + 0x88) = 0;

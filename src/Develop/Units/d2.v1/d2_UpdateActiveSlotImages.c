@@ -4,6 +4,7 @@
 /* clang-format on */
 
 /* ADDRESS: GOLD 0x004bf3b0 */
+/* ADDRESS: GOLDDE 0x004bf3b0 */
 void d2_UpdateActiveSlotImages(void)
 {
 	D2_RADIO_SLOT* slot;

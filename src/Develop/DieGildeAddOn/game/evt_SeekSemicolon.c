@@ -2,6 +2,7 @@
 extern char* evt_CurrentScript;
 
 /* ADDRESS: GOLDDETL 0x00420e10 */
+/* ADDRESS: GOLDDE 0x00427b20 */
 int evt_SeekSemicolon(void)
 {
 	while (((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_zeiger.p <

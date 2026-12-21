@@ -27,6 +27,7 @@ void cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
 int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 
 /* ADDRESS: GOLDDETL 0x00563a60 */
+/* ADDRESS: GOLDDE 0x00575430 */
 void he_RewardRandomItemOrGold0a4(ENTITY_SLOT* h)
 {
 	struct level lv;

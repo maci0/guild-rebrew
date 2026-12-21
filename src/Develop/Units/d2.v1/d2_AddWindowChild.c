@@ -31,6 +31,7 @@ void d2_InsertControlAfterWindow(int slot, D2_WIN* parent);
 /* ADDRESS: GOLD 0x00468ce0 */
 /* ADDRESS: GOLDTL 0x00465eb0 */
 /* ADDRESS: GOLDDETL 0x00459ae0 */
+/* ADDRESS: GOLDDE 0x00468cf0 */
 int d2_AddWindowChild(int id, int win)
 {
 #if defined(REBREW_GOLD)

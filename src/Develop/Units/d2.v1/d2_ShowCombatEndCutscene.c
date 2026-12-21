@@ -70,6 +70,7 @@ typedef struct COMBAT_CUTSCENE_DLG COMBAT_CUTSCENE_DLG;
 
 /* ADDRESS: GOLDTL 0x004d6170 */
 /* ADDRESS: GOLDDETL 0x004c30c0 */
+/* ADDRESS: GOLDDE 0x004d4d70 */
 void d2_ShowCombatEndCutscene(COMBAT_CUTSCENE_DLG* ctx)
 {
 	volatile int mode;

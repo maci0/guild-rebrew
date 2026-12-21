@@ -47,6 +47,7 @@ int gm_HasActiveSpecialObject(int, int);
 #endif
 /* ADDRESS: GOLDTL 0x004d89c0 */
 /* ADDRESS: GOLDDETL 0x004c56b0 */
+/* ADDRESS: GOLDDE 0x004d7360 */
 unsigned int cut_ExecuteCombatAttack(int ctx, unsigned int actorArg, int targetEnt)
 {
 	Ev_4d89c0 ev;

@@ -5,6 +5,7 @@
 /* ADDRESS: GOLD 0x004c59b0 */
 /* ADDRESS: GOLDTL 0x004c6470 */
 /* ADDRESS: GOLDDETL 0x004b3d30 */
+/* ADDRESS: GOLDDE 0x004c59b0 */
 void cm_RequestSetEntityLevel(int entityId, char level)
 {
 	char buf[0x9c];

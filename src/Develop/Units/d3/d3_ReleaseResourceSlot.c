@@ -3,6 +3,7 @@
 /* clang-format on */
 
 /* ADDRESS: GOLD 0x0045cc80 */
+/* ADDRESS: GOLDDE 0x0045cc90 */
 void d3_ReleaseResourceSlot(int* holder)
 {
 	int* p;

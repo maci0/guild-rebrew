@@ -61,6 +61,7 @@ void io_ClearInputAxes(int);
 #endif
 
 /* ADDRESS: GOLDDETL 0x005b4590 */
+/* ADDRESS: GOLDDE 0x005c6910 */
 int d2_RunWerbungDialog(unsigned short* target)
 {
 	Packet pkt;

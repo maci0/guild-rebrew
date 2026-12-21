@@ -9,6 +9,7 @@ char* ch_FindCharacterByName(char*);
 /* ADDRESS: GOLD 0x004c9c10 */
 /* ADDRESS: GOLDTL 0x004ca7c0 */
 /* ADDRESS: GOLDDETL 0x004b7fa0 */
+/* ADDRESS: GOLDDE 0x004c9c10 */
 int cm_ExCancelCharacterActions(CM_CANCEL_CHARACTER_ACTIONS_CMD* command, char* result)
 {
 	char buf[0x80];

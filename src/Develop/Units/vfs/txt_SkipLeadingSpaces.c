@@ -2,6 +2,7 @@
 
 /* ADDRESS: GOLDTL 0x0042b790 */
 /* ADDRESS: GOLDDETL 0x00425720 */
+/* ADDRESS: GOLDDE 0x0042c430 */
 char* txt_SkipLeadingSpaces(char* s)
 {
 	unsigned int i;

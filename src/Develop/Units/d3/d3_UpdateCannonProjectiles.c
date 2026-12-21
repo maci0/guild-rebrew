@@ -59,6 +59,7 @@ void d3_ReleaseLightSlot(int);
 
 /* ADDRESS: GOLDTL 0x004efde0 */
 /* ADDRESS: GOLDDETL 0x004dc150 */
+/* ADDRESS: GOLDDE 0x004edf80 */
 void d3_UpdateCannonProjectiles(void)
 {
 	int save;

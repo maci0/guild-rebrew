@@ -51,6 +51,7 @@ extern int d2_RadioGroupCursorInit, d2_RadioGroupLastMouseX, d2_RadioGroupLastMo
 /* ADDRESS: GOLD 0x0046c6b0 */
 /* ADDRESS: GOLDTL 0x00469630 */
 /* ADDRESS: GOLDDETL 0x0045cf50 */
+/* ADDRESS: GOLDDE 0x0046c6c0 */
 void d2_UpdateRadioGroup(int groupIndex)
 {
 	int sel;

@@ -3,6 +3,7 @@
 /* ADDRESS: GOLD 0x004c5b90 */
 /* ADDRESS: GOLDTL 0x004c6650 */
 /* ADDRESS: GOLDDETL 0x004b3f10 */
+/* ADDRESS: GOLDDE 0x004c5b90 */
 void cm_RequestCancelEntityEvent(int entity_id)
 {
 	char buf[0x9c];

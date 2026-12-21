@@ -4,6 +4,7 @@ unsigned short* gm_NextEntityQueryMatch(void);
 WEAPON_SPEC* gm_LookupWeaponSpec(int);
 
 /* ADDRESS: GOLDDETL 0x004bbe20 */
+/* ADDRESS: GOLDDE 0x004cdac0 */
 unsigned short* gm_FindEntityActiveItem(char* entity)
 {
 	unsigned short* p;

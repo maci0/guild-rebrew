@@ -23,6 +23,7 @@ void d2_SetFormVisibility(int, int);
 void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDETL 0x00521960 */
+/* ADDRESS: GOLDDE 0x005335b0 */
 int d2_ShowChooseNetworkDialog(void)
 {
 	int list;

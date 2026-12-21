@@ -30,6 +30,7 @@ char* he_StartHandlungSearch(int, int, int, ...);
 void cm_SendCopyEntityData(struct msg*);
 
 /* ADDRESS: GOLDDETL 0x0052d890 */
+/* ADDRESS: GOLDDE 0x0053f270 */
 void he_EnsureCityAction0x86And0xa2(void)
 {
 	struct msg m;

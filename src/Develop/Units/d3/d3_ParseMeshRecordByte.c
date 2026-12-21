@@ -3,6 +3,7 @@ char* strtok(char* s, const char* delim);
 int atoi(const char* s);
 
 /* ADDRESS: GOLD 0x0044e9a0 */
+/* ADDRESS: GOLDDE 0x0044e990 */
 void d3_ParseMeshRecordByte(int unused, int obj)
 {
 	char v;

@@ -16,6 +16,7 @@ char* d3_FindSceneObjectGold(char* rootObj, int flags, char* matchPtr, char* mat
 
 /* ADDRESS: GOLDTL 0x0040f7c0 */
 /* ADDRESS: GOLDDETL 0x0040e5c0 */
+/* ADDRESS: GOLDDE 0x0040e8b0 */
 int ObjectFlight(
 	int* animated_object,
 	int* script_duration,

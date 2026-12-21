@@ -17,6 +17,7 @@ typedef struct {
 int gv_EnqueueSlotCommand(void*);
 
 /* ADDRESS: GOLDDETL 0x004dedf0 */
+/* ADDRESS: GOLDDE 0x004f0c20 */
 int gv_RequestUpdateProductionProgress(int building, int slot_type, int slot_index, int delta)
 {
 	GV_PROGRESS_MSG msg;

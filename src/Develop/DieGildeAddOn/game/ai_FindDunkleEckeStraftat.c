@@ -31,6 +31,7 @@ int gm_GetStraftatEvidenceOffer(int id, short* referenceId, int* a2, short* outE
 
 /* ADDRESS: GOLDTL 0x004ab1a0 */
 /* ADDRESS: GOLDDETL 0x004994e0 */
+/* ADDRESS: GOLDDE 0x004ab080 */
 int ai_FindDunkleEckeStraftat(unsigned short* subject, AM_METHOD_RESULT* firstMessage, AM_METHOD_RESULT* secondMessage)
 {
 	Rec18 rec;

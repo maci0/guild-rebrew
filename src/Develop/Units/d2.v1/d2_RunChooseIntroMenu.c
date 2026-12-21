@@ -26,6 +26,7 @@ void d2_DestroyForm(int);
 #endif
 
 /* ADDRESS: GOLDDETL 0x005254c0 */
+/* ADDRESS: GOLDDE 0x00536e80 */
 int d2_RunChooseIntroMenu(void)
 {
 	int option1;

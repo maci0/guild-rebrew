@@ -4,6 +4,7 @@
 char* d3_LoadModelTemplate(char*, char*);
 
 /* ADDRESS: GOLD 0x0044e190 */
+/* ADDRESS: GOLDDE 0x0044e190 */
 char* d3_AcquireModelTemplate(char* name, char* path)
 {
 	char first[256];

@@ -19,6 +19,7 @@ extern struct s_7e6060 d2_HoverTooltipEntries[64];
 void d2_ClearHoverTooltipSlot(void);
 
 /* ADDRESS: GOLDDETL 0x0051a5c0 */
+/* ADDRESS: GOLDDE 0x0052c4e0 */
 void d2_SetHoverTooltip(char* obj, int text_id, char* name)
 {
 	int i;

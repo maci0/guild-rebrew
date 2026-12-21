@@ -3,6 +3,7 @@
 /* ADDRESS: GOLD 0x004c9090 */
 /* ADDRESS: GOLDTL 0x004c9c30 */
 /* ADDRESS: GOLDDETL 0x004b7410 */
+/* ADDRESS: GOLDDE 0x004c9090 */
 int cm_ExRemoveStraftat(char* request, char* output)
 {
 	switch (gs_RemoveStraftat(*(int*) (request + 0x10), *(int*) (request + 0x14))) {

@@ -5,6 +5,7 @@
 /* ADDRESS: GOLDTL 0x004c63a0 */
 /* ADDRESS: GOLD 0x004c58e0 */
 /* ADDRESS: GOLDDETL 0x004b3c60 */
+/* ADDRESS: GOLDDE 0x004c58e0 */
 int cm_SendExecuteOffice(char* data)
 {
 	char buf[0x9c];

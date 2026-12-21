@@ -8,6 +8,7 @@ int amt_CheckHighOfficeEligibility(char* e);
 /* ADDRESS: GOLD 0x004a0890 */
 /* ADDRESS: GOLDTL 0x004a02d0 */
 /* ADDRESS: GOLDDETL 0x0048ed00 */
+/* ADDRESS: GOLDDE 0x004a0890 */
 int ai_StartZunftLevel3(int a1, char* e, int a3, char* out)
 {
 	char c;

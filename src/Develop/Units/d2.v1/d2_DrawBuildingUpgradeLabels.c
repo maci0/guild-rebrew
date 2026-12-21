@@ -22,6 +22,7 @@ void d2_AddSlotDirtyRect(int x, int y, int w, int h);
 
 /* ADDRESS: GOLDDETL 0x0051b280 */
 /* ADDRESS: GOLD 0x0052d210 */
+/* ADDRESS: GOLDDE 0x0052d1e0 */
 void d2_DrawBuildingUpgradeLabels(void)
 {
 	int r[4];

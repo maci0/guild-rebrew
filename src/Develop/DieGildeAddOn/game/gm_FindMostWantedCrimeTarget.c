@@ -25,6 +25,7 @@ extern Pair_99f800 cm_CrimeEvidenceLinks[0x800];
 extern unsigned char cm_CrimeRecords[];
 unsigned char* gm_LookupEntityRecordById(int id);
 /* ADDRESS: GOLD 0x004f41b0 */
+/* ADDRESS: GOLDDE 0x004f41b0 */
 unsigned short* gm_FindMostWantedCrimeTarget(void* actor, int cap, int* out, int* out_count)
 {
 	ENTITY_SLOT* a1 = (ENTITY_SLOT*) actor;

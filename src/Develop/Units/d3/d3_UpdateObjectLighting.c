@@ -35,6 +35,7 @@ char d3_VisitSceneObjectsUntilStopped(
 );
 
 /* ADDRESS: GOLD 0x00453270 */
+/* ADDRESS: GOLDDE 0x00453280 */
 char d3_UpdateObjectLighting(char* o)
 {
 	char* mesh;

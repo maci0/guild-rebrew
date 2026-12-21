@@ -3,6 +3,7 @@
 /* ADDRESS: GOLD 0x004c3c00 */
 /* ADDRESS: GOLDTL 0x004c4570 */
 /* ADDRESS: GOLDDETL 0x004b1f80 */
+/* ADDRESS: GOLDDE 0x004c3c00 */
 int cm_AppendPacketFieldDelta(
 	unsigned char element_size,
 	unsigned char element_count,

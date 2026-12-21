@@ -28,6 +28,7 @@ int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDETL 0x005bc410 */
+/* ADDRESS: GOLDDE 0x005ce7f0 */
 int d2_ShowExpelWorkersDialog(char* e)
 {
 	Law x;

@@ -3,6 +3,7 @@ int tb_CloseFunction(void* callback);
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00520f40 */
+/* ADDRESS: GOLDDE 0x00520f10 */
 void main_CloseFrameRateTimer(void)
 {
 	tb_CloseFunction((void*) main_SampleFrameCounter);

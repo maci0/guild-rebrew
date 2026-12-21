@@ -13,6 +13,7 @@ void evt_RequestScriptExit(char*);
 
 /* ADDRESS: GOLDDETL 0x00501940 */
 /* ADDRESS: GOLD 0x005136e0 */
+/* ADDRESS: GOLDDE 0x005136b0 */
 void d3_CleanupBuildingScene(void)
 {
 	char* p;

@@ -50,6 +50,7 @@ void d2_FreeOverlaySprite(unsigned char*);
 #endif
 
 /* ADDRESS: GOLDDETL 0x00526230 */
+/* ADDRESS: GOLDDE 0x00537be0 */
 void main_FadeOutToBlack(void)
 {
 	int flags;

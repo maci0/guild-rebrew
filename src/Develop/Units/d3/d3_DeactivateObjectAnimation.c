@@ -17,6 +17,7 @@ typedef struct Ent7c {
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00435810 */
+/* ADDRESS: GOLDDE 0x00435810 */
 void d3_DeactivateObjectAnimation(char* sceneObject, char* animationName)
 {
 	char* animationSlot;

@@ -27,6 +27,7 @@ int CharacterSitsDown(char** object)
 
 /* ADDRESS: GOLDDETL 0x0040cf50 */
 /* ADDRESS: GOLD 0x0040d220 */
+/* ADDRESS: GOLDDE 0x0040d220 */
 int FindInCharacterName(char** character, int* needle)
 {
 	char* p;

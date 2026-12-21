@@ -28,6 +28,7 @@ typedef struct D3_TEXTURE_REFERENCE_RECORD {
 extern char* d3_TextureBank;
 
 /* ADDRESS: GOLDDETL 0x004512c0 */
+/* ADDRESS: GOLDDE 0x004601b0 */
 void d3_AddRefTexture(D3_TEXTURE_REFERENCE_RECORD* texture, char include_animation_frames)
 {
 	unsigned int texture_index;
@@ -56,6 +57,7 @@ void* m_alloc(int, char*);
 void m_FreeTracked(void*);
 char vfs_LoadBmpBuffer(const char* name, char* buf, char* palbuf, int flags);
 
+/* ADDRESS: GOLDDE 0x00460220 */
 void d3_LoadTexturePaletteBmp(const char* name, void* tex)
 {
 	unsigned char remap[256];

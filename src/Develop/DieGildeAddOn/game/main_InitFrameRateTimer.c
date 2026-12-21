@@ -4,6 +4,7 @@
 
 int tb_OpenFunction(int, int);
 
+/* ADDRESS: GOLDDE 0x00520ee0 */
 void main_InitFrameRateTimer(void)
 {
 	tb_OpenFunction((int) main_SampleFrameCounter, 0x47);

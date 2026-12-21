@@ -4,6 +4,7 @@ void d3_TransformPoint(char*, char*, float*);
 #include "Develop/Units/d3/client_scene_transform.h"
 
 /* ADDRESS: GOLDDETL 0x00512880 */
+/* ADDRESS: GOLDDE 0x00524770 */
 int gm_IsEntityAtBuilding(char* a, char* b)
 {
 	float pos[4];

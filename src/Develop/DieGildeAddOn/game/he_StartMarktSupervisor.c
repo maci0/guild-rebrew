@@ -8,6 +8,7 @@ extern pos14_7f4c00 gm_GameTime;
 void gm_AddTime(pos14_7f4c00*, int, int, int);
 
 /* ADDRESS: GOLDDETL 0x0054e030 */
+/* ADDRESS: GOLDDE 0x0055fa20 */
 void he_StartMarktSupervisor(char* o)
 {
 	pos14_7f4c00* p;

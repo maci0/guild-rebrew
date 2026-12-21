@@ -8,6 +8,7 @@ ENTITY_SLOT* gm_LookupEntityRecordById(int id);
  * down and reports success into the result packet. */
 /* ADDRESS: GOLDTL 0x004cd500 */
 /* ADDRESS: GOLDDETL 0x004bace0 */
+/* ADDRESS: GOLDDE 0x004cc980 */
 int cut_RemoveCutsceneCommand(int* command, unsigned char* result)
 {
 	unsigned char* cutscene;

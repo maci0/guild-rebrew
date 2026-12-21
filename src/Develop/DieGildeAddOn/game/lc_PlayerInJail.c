@@ -14,6 +14,7 @@ char* gm_QueryEntities(int, int, int, int);
 void d2_EnterBuildingObjekt(char* buildingRecord, int objektId, char* entryText);
 
 /* ADDRESS: GOLDDETL 0x0057fc10 */
+/* ADDRESS: GOLDDE 0x00591ad0 */
 void lc_PlayerInJail(void)
 {
 	char* p;

@@ -20,6 +20,7 @@ char* gm_SearchTable67(int);
 void cm_RequestChangeBits(int, int, int, int, int);
 
 /* ADDRESS: GOLDDETL 0x005c0bb0 */
+/* ADDRESS: GOLDDE 0x005d2f90 */
 int gm_ObjSetBuildingFlag0x1000(char* e, char* context)
 {
 	Req req;

@@ -10,6 +10,7 @@ void d3_UpdateObjectLighting(int model);
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00402480 */
+/* ADDRESS: GOLDDE 0x00402480 */
 void ch_SetVisible(char* character, int visible)
 {
 	if (character == 0 || *(int*) (character + 0x34) == 0) {

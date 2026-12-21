@@ -6,6 +6,7 @@ extern char str_SetLowPoly_invalid_character_or_dummy[];
 void evt_LogScriptError(void*, int, void*);
 
 /* ADDRESS: GOLDDETL 0x0040cdb0 */
+/* ADDRESS: GOLDDE 0x0040d080 */
 int SetLowPoly(char** target, int* on)
 {
 	void* script;

@@ -4,6 +4,7 @@ void d3_ReleaseSceneResourceRef(void*);
 void d3_InvalidateFloorChunks(void*);
 
 /* ADDRESS: GOLD 0x0043f990 */
+/* ADDRESS: GOLDDE 0x0043f990 */
 void d3_ResetFloorTileCache(void)
 {
 	unsigned int slot_index;

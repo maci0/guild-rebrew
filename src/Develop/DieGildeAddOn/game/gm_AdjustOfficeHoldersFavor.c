@@ -3,6 +3,7 @@
 void cm_RequestCopyEntityData(int targetId, int sourceId, int value, int mode);
 
 /* ADDRESS: GOLDDETL 0x004fab80 */
+/* ADDRESS: GOLDDE 0x0050ca10 */
 void gm_AdjustOfficeHoldersFavor(unsigned short entityId, int delta)
 {
 	int i;

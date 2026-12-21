@@ -50,6 +50,7 @@ void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDETL 0x00597f50 */
 /* ADDRESS: GOLD 0x005aa0d0 */
+/* ADDRESS: GOLDDE 0x005a9f80 */
 int d2_PromptSoeldnerAmountDialog(void)
 {
 	int timer;

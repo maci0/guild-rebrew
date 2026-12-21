@@ -21,6 +21,7 @@ void d2_SetElementEnabled(int, int);
 /* ADDRESS: GOLDTL 0x005e6ba0 */
 /* ADDRESS: GOLD 0x005d9f30 */
 /* ADDRESS: GOLDDETL 0x005c7e60 */
+/* ADDRESS: GOLDDE 0x005d9de0 */
 int d2_OpenPokerDialog(void)
 {
 	int i;

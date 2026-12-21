@@ -22,6 +22,7 @@ void init_LoadBuildingScene(int);
 
 /* Twin of GOLDTL 0x5155e0; the GOLD slot records are 0x3e0 bytes, not 0x3dc. */
 /* ADDRESS: GOLD 0x00511e90 */
+/* ADDRESS: GOLDDE 0x00511e60 */
 int init_AllocateGebaeudeSceneSlot(unsigned char* e)
 {
 	int k;

@@ -22,6 +22,7 @@ extern float gm_BuildingCloseHours[];
 int gm_GetSeason(int* stamp);
 
 /* ADDRESS: GOLDDETL 0x005194a0 */
+/* ADDRESS: GOLDDE 0x0052b3c0 */
 int he_FindActionMetaName(char* ent, int owner, char* out)
 {
 	int hour;

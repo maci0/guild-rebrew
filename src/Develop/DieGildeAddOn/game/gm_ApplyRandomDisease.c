@@ -29,6 +29,7 @@ void cm_RequestChangeAttribute(void);
 /* ADDRESS: GOLD 0x00505230 */
 /* ADDRESS: GOLDTL 0x00508280 */
 /* ADDRESS: GOLDDETL 0x004f3400 */
+/* ADDRESS: GOLDDE 0x00505230 */
 int gm_ApplyRandomDisease(char* entity, unsigned int* selectionOut, float* valueOut)
 {
 	DISEASE_FLAGS flags;

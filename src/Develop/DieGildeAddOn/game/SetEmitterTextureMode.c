@@ -21,6 +21,7 @@ void evt_LogScriptError(char* g, int h, const char* msg);
 /* ADDRESS: GOLD 0x0040f750 */
 /* ADDRESS: GOLDTL 0x00410660 */
 /* ADDRESS: GOLDDETL 0x0040f460 */
+/* ADDRESS: GOLDDE 0x0040f750 */
 int SetEmitterTextureMode(char** objectRef, unsigned char* textureMode)
 {
 	char* emitter;

@@ -5,6 +5,7 @@ void gm_PlayerActionCleanupNoop(unsigned short*);
 void amt_ClearEntityOffices(unsigned short*);
 
 /* ADDRESS: GOLDDETL 0x004f1df0 */
+/* ADDRESS: GOLDDE 0x00503c20 */
 void gm_CleanupPlayerActions(unsigned short* e)
 {
 	if (e != 0 && *e != 0xffff) {

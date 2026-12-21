@@ -8,6 +8,7 @@ extern char* d2_Controls;
 /* GOLD twin of GOLDTL d2_FindFreeElementSlot: 0x2ff slots of 0x2ec bytes here,
  * 0x3ff slots of 0x2f4 bytes in GOLDTL. */
 /* ADDRESS: GOLD 0x00468850 */
+/* ADDRESS: GOLDDE 0x00468860 */
 int d2_FindFreeElementSlot(void)
 {
 	int i;

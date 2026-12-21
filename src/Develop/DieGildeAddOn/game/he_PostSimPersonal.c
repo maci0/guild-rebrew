@@ -8,6 +8,7 @@ void cm_SendCopyEntityData(char*);
 
 /* ADDRESS: GOLDDETL 0x0052f630 */
 /* ADDRESS: GOLD 0x00541270 */
+/* ADDRESS: GOLDDE 0x00541010 */
 void he_PostSimPersonal(void)
 {
 	char msg[0xf8];

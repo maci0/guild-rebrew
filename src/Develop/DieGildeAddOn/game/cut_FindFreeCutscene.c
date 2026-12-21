@@ -1,6 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 /* ADDRESS: GOLDDETL 0x004d3300 */
+/* ADDRESS: GOLDDE 0x004e5120 */
 char* cut_FindFreeCutscene(void)
 {
 	int a;

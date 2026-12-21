@@ -96,6 +96,7 @@ extern int gm_TaskProgressCounter;
 #endif
 /* ADDRESS: GOLDTL 0x004d8d00 */
 /* ADDRESS: GOLDDETL 0x004c59f0 */
+/* ADDRESS: GOLDDE 0x004d76a0 */
 void gm_UpdateTaskProgress(char* kontext)
 {
 	char talk_buf_b[0x30];

@@ -31,6 +31,7 @@ int gm_HasActiveSpecialObject(char* e, int id);
 
 /* ADDRESS: GOLDTL 0x004a51d0 */
 /* ADDRESS: GOLDDETL 0x00493bd0 */
+/* ADDRESS: GOLDDE 0x004a5760 */
 void gm_CheckEntityObjectSlots(char* entity, int slotCount, Slot* slots, Counts* counts)
 {
 	char* it;

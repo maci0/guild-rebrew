@@ -4,6 +4,7 @@
 void cm_RequestChangeFloat(int, int, float);
 
 /* ADDRESS: GOLDDETL 0x0055e1c0 */
+/* ADDRESS: GOLDDE 0x0056fbc0 */
 void gm_IncreaseEntityStat(ENTITY_SLOT* entity, int steps)
 {
 	float f;

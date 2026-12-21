@@ -13,6 +13,7 @@ extern int d3_DefaultMipLevels;
 void d3_ShutdownSurfaceCache(void);
 
 /* ADDRESS: GOLD 0x0045fcf0 */
+/* ADDRESS: GOLDDE 0x0045fd00 */
 void d3_ReleaseAllRenderTextures(void)
 {
 	unsigned int texture_index;

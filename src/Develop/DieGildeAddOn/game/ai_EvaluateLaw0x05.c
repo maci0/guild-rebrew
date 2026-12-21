@@ -17,6 +17,7 @@ typedef struct Ent {
 
 /* ADDRESS: GOLDTL 0x00490b20 */
 /* ADDRESS: GOLDDETL 0x0047f9d0 */
+/* ADDRESS: GOLDDE 0x00491560 */
 int ai_EvaluateLaw0x05(Ent* entity, int unused, int* out)
 {
 	GM_LAW_ENTRY st;

@@ -14,6 +14,7 @@
 
 /* ADDRESS: GOLDTL 0x00413160 */
 /* ADDRESS: GOLDDETL 0x004118d0 */
+/* ADDRESS: GOLDDE 0x00411bb0 */
 int d3_FindFreeSceneContext(void)
 {
 	int i;

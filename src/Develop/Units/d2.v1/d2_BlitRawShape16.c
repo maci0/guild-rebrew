@@ -1,5 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* ADDRESS: GOLDDE 0x0047ba60 */
 void d2_BlitRawShape16(int x, int y, void* surface, void* shape)
 {
 	int srcWidth;

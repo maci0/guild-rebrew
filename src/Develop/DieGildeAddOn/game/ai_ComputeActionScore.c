@@ -10,6 +10,7 @@ int gm_SumStraftatSeverity(int);
 /* ADDRESS: GOLDTL 0x004a4680 */
 /* ADDRESS: GOLDDETL 0x00493080 */
 /* ADDRESS: GOLD 0x004a4c10 */
+/* ADDRESS: GOLDDE 0x004a4c10 */
 int ai_ComputeActionScore(
 	float* first_score,
 	float* second_score,

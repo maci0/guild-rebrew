@@ -3,6 +3,7 @@
 OBJECT_INSTANCE* gm_QueryEntities(int, int, int, ...);
 
 /* ADDRESS: GOLDDETL 0x004fb1d0 */
+/* ADDRESS: GOLDDE 0x0050d060 */
 int gm_GetBuildingBonusTier(BUILDING_RECORD* building)
 {
 	int n;

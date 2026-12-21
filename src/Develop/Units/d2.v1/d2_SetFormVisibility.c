@@ -41,6 +41,7 @@ extern D2_FORM_RECORD d2_Forms[];
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00475580 */
+/* ADDRESS: GOLDDE 0x00475590 */
 void d2_SetFormVisibility(int index, int value)
 {
 	GuiObj* object;

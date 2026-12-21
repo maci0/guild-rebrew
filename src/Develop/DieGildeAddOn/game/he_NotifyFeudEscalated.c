@@ -8,6 +8,7 @@ void io_FormatTextBuffer(void*, int, ...);
 void he_PostEntityMessage(int, int, void*, int, int, int);
 
 /* ADDRESS: GOLDDETL 0x00597020 */
+/* ADDRESS: GOLDDE 0x005a9050 */
 void he_NotifyFeudEscalated(ENTITY_SLOT* entity, ENTITY_SLOT* recipient)
 {
 	char buf[0x200];

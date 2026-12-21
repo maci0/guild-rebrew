@@ -9,6 +9,7 @@ int evt_FindScriptById(int);
 void evt_RequestScriptExit(int);
 
 /* ADDRESS: GOLDDETL 0x004bcee0 */
+/* ADDRESS: GOLDDE 0x004ceb80 */
 void evt_WaitAndCancelScript(int id)
 {
 	int r;

@@ -73,6 +73,7 @@ void d2_SetElementEnabledVisibility(int, int);
 #endif
 /* ADDRESS: GOLD 0x005a0370 */
 /* ADDRESS: GOLDDETL 0x0058e1b0 */
+/* ADDRESS: GOLDDE 0x005a0220 */
 int d2_RunAmtsbewerbungDialog(ENTITY_RECORD* who, int id)
 {
 	int d;

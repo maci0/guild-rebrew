@@ -13,6 +13,7 @@ void evt_LogScriptError(char* g, int h, const char* msg);
 
 /* ADDRESS: GOLDDETL 0x0040c450 */
 /* ADDRESS: GOLD 0x0040c720 */
+/* ADDRESS: GOLDDE 0x0040c720 */
 int DropObjectLeft(char** character, char** name, int* param, char** scene_object_name)
 {
 	if (*character == 0) {

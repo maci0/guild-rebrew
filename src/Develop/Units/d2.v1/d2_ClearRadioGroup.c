@@ -8,6 +8,7 @@
 #pragma intrinsic(memcpy, memset)
 
 /* ADDRESS: GOLDDETL 0x0045ce90 */
+/* ADDRESS: GOLDDE 0x0046c600 */
 void d2_ClearRadioGroup(int i)
 {
 	memset((d2_RadioGroups + i * 140), 0, 0x8c);

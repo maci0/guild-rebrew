@@ -28,7 +28,6 @@ typedef struct {
 
 extern int evt_NormalizeDebugOffsets[0x800];
 #include "Develop/DieGildeAddOn/game/game_data.h"
-
 #include "Develop/Units/Error/error_message.h"
 #include "Develop/Units/vfs/vfs.h"
 char* m_alloc(int, char*);
@@ -44,6 +43,7 @@ void m_FreeTracked(void*);
 #endif
 
 /* Inferred name: loads and normalizes a VFS script resource. */
+/* ADDRESS: GOLDDE 0x00428530 */
 Script* evt_LoadScriptFromVfs(char* name)
 {
 	void* f;

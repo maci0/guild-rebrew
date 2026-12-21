@@ -8,6 +8,7 @@ int strcmpi(char*, char*);
 int sprintf(char*, char*, ...);
 
 /* ADDRESS: GOLDDETL 0x004abac0 */
+/* ADDRESS: GOLDDE 0x004bd6a0 */
 char* rd_GetBKSize(char* name)
 {
 	char buf[0x40];

@@ -5,6 +5,7 @@
 /* ADDRESS: GOLD 0x0044ee20 */
 /* ADDRESS: GOLDTL 0x0044d700 */
 /* ADDRESS: GOLDDETL 0x00443470 */
+/* ADDRESS: GOLDDE 0x0044ee50 */
 void d3_ParseSpaceType(int unused, char* out)
 {
 	char* t;

@@ -3,6 +3,7 @@
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/dd_vesa/dd_vesa.h"
 
+/* ADDRESS: GOLDDE 0x0052eed0 */
 void d3_ResetSelectionBox(void)
 {
 	d3_SelectionBoxActive = 0;
@@ -28,6 +29,7 @@ int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short
 
 /* Inferred: update character highlight flags inside the active drag rectangle. */
 /* ADDRESS: GOLD 0x0052ef10 */
+/* ADDRESS: GOLDDE 0x0052eee0 */
 void d3_UpdateSelectionBoxHighlights(void)
 {
 	int screen_x, screen_y, left, top, right, bottom, character_index, vertex_index;
@@ -88,6 +90,7 @@ int gm_GetEntityControlMask(int, char*);
 
 /* Inferred: update character highlight flags inside the active drag rectangle. */
 /* ADDRESS: GOLD 0x0052f100 */
+/* ADDRESS: GOLDDE 0x0052f0d0 */
 void d3_UpdateControllableBoxHighlights(void)
 {
 	int screen_x, screen_y, left, top, right, bottom, character_index, vertex_index;
@@ -146,6 +149,7 @@ void d3_UpdateControllableBoxHighlights(void)
 
 /* Inferred: draw the four edges of the active Gold drag-selection rectangle. */
 /* ADDRESS: GOLD 0x0052f2f0 */
+/* ADDRESS: GOLDDE 0x0052f2c0 */
 void d3_DrawDragSelectionBox(void)
 {
 	if (d3_SelectionBoxActive) {

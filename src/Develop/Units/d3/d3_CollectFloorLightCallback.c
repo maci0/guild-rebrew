@@ -60,6 +60,7 @@ int d3_GetFloorHeight(
 /* ADDRESS: GOLDTL 0x0043ed30 */
 /* ADDRESS: GOLDDETL 0x00437900 */
 /* ADDRESS: GOLD 0x00441660 */
+/* ADDRESS: GOLDDE 0x00441660 */
 char d3_CollectFloorLightCallback(char* node, LightIter* it)
 {
 	float pt[4];

@@ -7,6 +7,7 @@ void sb_StartVoice(int, int, int);
 void sb_SetVoiceVolume(int, int);
 
 /* ADDRESS: GOLDDETL 0x004b0ae0 */
+/* ADDRESS: GOLDDE 0x004c2760 */
 int d3snd_PlaySoundEffect(int sound_code, int sample_bank, int sample_text, int variation)
 {
 	int voice_handle;

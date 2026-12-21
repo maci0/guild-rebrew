@@ -3,6 +3,7 @@
 /* clang-format on */
 
 /* ADDRESS: GOLDDETL 0x004bc340 */
+/* ADDRESS: GOLDDE 0x004cdfe0 */
 int gm_IsMapTileWalkable(int x, int y)
 {
 	char* m;

@@ -33,6 +33,7 @@ extern pos14_7f4c00 gm_GameTime;
 /* ADDRESS: GOLDTL 0x0056bfd0 */
 /* ADDRESS: GOLDDETL 0x00551fd0 */
 /* ADDRESS: GOLD 0x00563c60 */
+/* ADDRESS: GOLDDE 0x005639c0 */
 void he_RunAngriff(char* ent)
 {
 #if defined(REBREW_GOLD)

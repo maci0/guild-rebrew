@@ -32,6 +32,7 @@ void d2_SetElementValue(int, ...);
 /* ADDRESS: GOLD 0x0059d420 */
 /* ADDRESS: GOLDTL 0x005a6570 */
 /* ADDRESS: GOLDDETL 0x0058b280 */
+/* ADDRESS: GOLDDE 0x0059d2d0 */
 void d2_RunWechselGebuehrenDialog(char* o)
 {
 	char* dlg;

@@ -1,5 +1,6 @@
 /* Inferred from the four fixed-point floor blend channels. */
 /* ADDRESS: GOLD 0x0043f080 */
+/* ADDRESS: GOLDDE 0x0043f080 */
 void d3_BuildFloorBlendWeights(unsigned char* output, unsigned int size)
 {
 	int step;

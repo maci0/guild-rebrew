@@ -1835,6 +1835,7 @@ void srv_FormatStatDumpBegin(void)
 #if !defined(REBREW_SERVER)
 /* Name and unit inferred from the adjacent client statistic formatters. */
 /* ADDRESS: GOLDDETL 0x004d3ab0 */
+/* ADDRESS: GOLDDE 0x004e58e0 */
 void srv_FormatStatIdentity(unsigned char* entity, char* out)
 {
 	char* name;
@@ -1865,6 +1866,7 @@ void srv_FormatStatIdentity(unsigned char* entity, char* out)
 #endif
 
 /* ADDRESS: GOLDDETL 0x004d3b50 */
+/* ADDRESS: GOLDDE 0x004e5980 */
 void srv_FormatStatAttributes(char* entity, char* out)
 {
 	unsigned int f;
@@ -1901,6 +1903,7 @@ void srv_FormatStatAttributes(char* entity, char* out)
 }
 
 /* ADDRESS: GOLDDETL 0x004d3c10 */
+/* ADDRESS: GOLDDE 0x004e5a40 */
 void srv_FormatStatSkills(unsigned char* entity, char* out)
 {
 #if defined(REBREW_SERVER) && defined(REBREW_LEGACY_SERVER_LAYOUT)
@@ -1913,6 +1916,7 @@ void srv_FormatStatSkills(unsigned char* entity, char* out)
 #if !defined(REBREW_SERVER)
 /* Name and unit inferred from the adjacent client statistic formatters. */
 /* ADDRESS: GOLDDETL 0x004d3c60 */
+/* ADDRESS: GOLDDE 0x004e5a90 */
 void srv_FormatStatAemter(unsigned char* entity, char* out)
 {
 	sprintf(
@@ -1929,6 +1933,7 @@ void srv_FormatStatAemter(unsigned char* entity, char* out)
 #if !(defined(REBREW_SERVER) && defined(REBREW_LEGACY_SERVER_LAYOUT))
 /* Name and unit inferred from the adjacent client statistic formatters. */
 /* ADDRESS: GOLDDETL 0x004d3cc0 */
+/* ADDRESS: GOLDDE 0x004e5af0 */
 void srv_FormatStatTreasury(unsigned short* entity, char* out)
 {
 	int gm_AccumulateTyped2(char* entity);
@@ -1950,6 +1955,7 @@ void srv_FormatStatTreasury(unsigned short* entity, char* out)
 
 #if !defined(REBREW_SERVER)
 /* ADDRESS: GOLDDETL 0x004d3d20 */
+/* ADDRESS: GOLDDE 0x004e5b50 */
 void srv_FormatStatFamily(char* x, char* out)
 {
 	char buf[0x100];
@@ -1973,6 +1979,7 @@ void srv_FormatStatFamily(char* x, char* out)
 
 #if !defined(REBREW_SERVER)
 /* ADDRESS: GOLDDETL 0x004d3dc0 */
+/* ADDRESS: GOLDDE 0x004e5bf0 */
 void srv_FormatStatEntity(unsigned short* e)
 {
 	char buf[0x1fb8];
@@ -2241,6 +2248,7 @@ void srv_FormatStatDumpEnd(void)
 #pragma optimize("y", off)
 /* ADDRESS: GOLDDETL 0x004d3ea0 */
 /* ADDRESS: SERVERDE 0x1000a470 */
+/* ADDRESS: GOLDDE 0x004e5cd0 */
 void srv_InitBuildingTypeTable(void)
 {
 	char* slot_cursor;
@@ -2464,6 +2472,7 @@ float amt_CalcOfficeFavor(int actor, int target, unsigned int buildingQual, int 
  * srv_InitBuildingTypeTable).  Discarded, like the formatters above. */
 
 /* ADDRESS: GOLDDETL 0x004d4200 */
+/* ADDRESS: GOLDDE 0x004e6030 */
 int srv_GetEntityOfficeSlot(unsigned char* entity, void* role_out, void* slot_out)
 {
 	typedef struct {
@@ -2535,6 +2544,7 @@ int srv_GetEntityCouncilSlot(unsigned char* entity, void* role_out, void* slot_o
 }
 
 /* ADDRESS: GOLDDETL 0x004d4280 */
+/* ADDRESS: GOLDDE 0x004e60b0 */
 int amt_GetOfficeAffinity(unsigned char* entity, int role, float* out)
 {
 	extern float amt_OfficeAffinityMatrix[7][7];

@@ -5,6 +5,7 @@
 typedef int (*GM_PRIVILEGE_FN)(char*, int);
 
 /* ADDRESS: GOLDDETL 0x004e6390 */
+/* ADDRESS: GOLDDE 0x004f81c0 */
 int gm_CheckPrivilege(int index, char* a2, int a3)
 {
 	if (index >= 0x3a) {

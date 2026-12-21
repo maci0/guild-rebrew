@@ -62,6 +62,7 @@ typedef struct {
 #endif
 /* ADDRESS: GOLDTL 0x0054f600 */
 /* ADDRESS: GOLDDETL 0x00535aa0 */
+/* ADDRESS: GOLDDE 0x00547430 */
 void he_RunDuellIntro(char* o)
 {
 	char* duel_action;

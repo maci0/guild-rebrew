@@ -23,6 +23,7 @@ int gm_MatchesTargetFilter(unsigned short, unsigned short, unsigned char*, int);
 ENTITY_CANDIDATE* gm_StepEntityCandidateRing(void);
 
 /* ADDRESS: GOLDDETL 0x00493ea0 */
+/* ADDRESS: GOLDDE 0x004a5a30 */
 int gm_FindEntityCandidate(
 	unsigned short* actor,
 	int queryFlags,

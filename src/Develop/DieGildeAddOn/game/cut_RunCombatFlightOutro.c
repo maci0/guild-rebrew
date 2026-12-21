@@ -11,6 +11,7 @@ extern char str_cutscenes_kampf_Kampf_outro_flug_esc[];
 char* evt_LoadGfxScript(char*);
 
 /* ADDRESS: GOLDDETL 0x004c0200 */
+/* ADDRESS: GOLDDE 0x004d1eb0 */
 void cut_RunCombatFlightOutro(void)
 {
 	char* p;

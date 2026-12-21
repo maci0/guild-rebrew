@@ -7,6 +7,7 @@ typedef struct CM_ALLOC_ALCHEMIST_BODY {
 /* SIZE 0x24 */
 
 /* ADDRESS: GOLDDETL 0x004b44f0 */
+/* ADDRESS: GOLDDE 0x004c6170 */
 void cm_SendAllocAlchemist(CM_ALLOC_ALCHEMIST_BODY* source)
 {
 	char buf[0x9c];

@@ -7,6 +7,7 @@
 void d3_VisitSceneNodes(int obj, int a, int b, int cb);
 
 /* ADDRESS: GOLD 0x0050d6d0 */
+/* ADDRESS: GOLDDE 0x0050d6d0 */
 char d3_LoadStadtScene(int name)
 {
 	char buf[256];

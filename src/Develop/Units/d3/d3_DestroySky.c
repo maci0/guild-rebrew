@@ -2,6 +2,7 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
 
 /* ADDRESS: GOLD 0x0045da90 */
+/* ADDRESS: GOLDDE 0x0045daa0 */
 void d3_DestroySky(char* owner)
 {
 	char* node;

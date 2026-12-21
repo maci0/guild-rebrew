@@ -4,6 +4,7 @@
 void evt_LogScriptError(char* g, int h, const char* msg);
 
 /* ADDRESS: GOLDDETL 0x0040b740 */
+/* ADDRESS: GOLDDE 0x0040ba10 */
 char* CreateCharacter(char** resource, float* x, float* y, float* z)
 {
 	float position[4];

@@ -6,6 +6,7 @@ extern AM_METHOD am_Methods[];
 /* ADDRESS: GOLDTL 0x004a4550 */
 /* ADDRESS: GOLD 0x004a4ae0 */
 /* ADDRESS: GOLDDETL 0x00492f50 */
+/* ADDRESS: GOLDDE 0x004a4ae0 */
 int ai_CalculateMatchingMethodEffects(
 	float* first_score,
 	float* second_score,

@@ -34,6 +34,7 @@ void d3_RebuildSkyDomeMesh(int);
 char d3_RenderSkyLayer(char*, char*);
 
 /* ADDRESS: GOLD 0x0045d4f0 */
+/* ADDRESS: GOLDDE 0x0045d500 */
 unsigned char d3_RenderSky(D3_GOLD_SKY_DOME* dome)
 {
 	D3_GOLD_SKY_LAYER* layer;

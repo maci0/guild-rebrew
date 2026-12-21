@@ -17,6 +17,7 @@ int d3_ResolveTexturePath(char*);
 
 /* ADDRESS: GOLDTL 0x00516040 */
 /* ADDRESS: GOLDDETL 0x00500ab0 */
+/* ADDRESS: GOLDDE 0x005128d0 */
 void d3_UpdateTerrainSeasonTextures(void)
 {
 	char buf[0x80];

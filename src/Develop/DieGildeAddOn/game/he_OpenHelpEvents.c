@@ -19,6 +19,7 @@ int txt_FindEntryIndex(char*);
 int atoi(const char*);
 
 /* ADDRESS: GOLDDETL 0x00555e20 */
+/* ADDRESS: GOLDDE 0x00567810 */
 void he_OpenHelpEvents(char* name)
 {
 	char delim[2] = ":";

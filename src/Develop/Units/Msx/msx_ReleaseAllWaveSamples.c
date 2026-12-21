@@ -5,6 +5,7 @@
 /* ADDRESS: GOLDDETL 0x00424f90 */
 /* ADDRESS: GOLD 0x0042bca0 */
 /* ADDRESS: GOLDTL 0x0042a760 */
+/* ADDRESS: GOLDDE 0x0042bca0 */
 int msx_ReleaseAllWaveSamples(void)
 {
 	int release_result = 0;

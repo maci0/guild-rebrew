@@ -24,6 +24,7 @@ void gm_AddTime(pos14_7f4c00*, int, int, int);
 int cm_SendSetHE(int, char*);
 
 /* ADDRESS: GOLDDETL 0x00542110 */
+/* ADDRESS: GOLDDE 0x00553ae0 */
 int he_DetectNearbyPatrolAction(struct search* query)
 {
 	char* found;

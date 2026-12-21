@@ -43,6 +43,7 @@ enum {
 };
 
 /* ADDRESS: GOLDDETL 0x005c46a0 */
+/* ADDRESS: GOLDDE 0x005d6580 */
 void d2_ShowSoundOptions(void)
 {
 	int s2;

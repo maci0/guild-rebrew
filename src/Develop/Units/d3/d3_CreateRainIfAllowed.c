@@ -5,6 +5,7 @@
 int d3_CreateRain(int);
 
 extern int cut_SkipMode;
+/* ADDRESS: GOLDDE 0x004e33d0 */
 void d3_CreateRainIfAllowed(int a)
 {
 	if (cut_SkipMode == 0) {

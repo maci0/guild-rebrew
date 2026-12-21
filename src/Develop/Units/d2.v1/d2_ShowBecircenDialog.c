@@ -35,6 +35,7 @@ extern char g_slot_table[];
 /* ADDRESS: GOLDTL 0x005d6ea0 */
 /* ADDRESS: GOLDDETL 0x005b8700 */
 /* ADDRESS: GOLD 0x005cac00 */
+/* ADDRESS: GOLDDE 0x005caab0 */
 int d2_ShowBecircenDialog(unsigned short* target)
 {
 #if defined(REBREW_GOLD)

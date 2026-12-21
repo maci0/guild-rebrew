@@ -16,6 +16,7 @@ extern const int g_field_worker_count_wt3[4];
 
 /* ADDRESS: GOLDDETL 0x004dd6c0 */
 /* ADDRESS: SERVERDE 0x1000f350 */
+/* ADDRESS: GOLDDE 0x004ef4f0 */
 int gv_CheckSlotActive(void* slot, int type)
 {
 	if (type == 0) {
@@ -47,6 +48,7 @@ int gv_CheckSlotActive(void* slot, int type)
 
 /* ADDRESS: GOLDDETL 0x004dd740 */
 /* ADDRESS: SERVERDE 0x1000f3d0 */
+/* ADDRESS: GOLDDE 0x004ef570 */
 void* gv_GetSlotEntry(void* worker, int worktype, unsigned char job)
 {
 	if (*(int*) ((char*) worker + 4) < 1 || *(int*) ((char*) worker + 4) > 3) {
@@ -353,6 +355,7 @@ void* FindSlotEntryFiltered(void* filter_arg, void* entity, void* cursor, void* 
 #include "Develop/DieGildeAddOn/command/command.h"
 
 /* ADDRESS: GOLD 0x004ef7c0 */
+/* ADDRESS: GOLDDE 0x004ef7c0 */
 void* gv_FindSlotEntryFiltered(
 	void* predicate_context,
 	void* building_record,
@@ -510,6 +513,7 @@ extern void* memset(void* dest, int c, unsigned int count);
 
 /* ADDRESS: GOLDDETL 0x004ddde0 */
 /* ADDRESS: SERVERDE 0x1000f7e0 */
+/* ADDRESS: GOLDDE 0x004efc10 */
 int gv_AllocGraveyardField(unsigned char* field)
 {
 	unsigned char* entry;
@@ -854,6 +858,7 @@ fail:
 /* ADDRESS: GOLDTL 0x004f2060 */
 /* ADDRESS: GOLD 0x004eff50 */
 /* ADDRESS: GOLDDETL 0x004de120 */
+/* ADDRESS: GOLDDE 0x004eff50 */
 int gv_UpgradeField(unsigned char* field)
 {
 	unsigned char* entry;
@@ -1178,6 +1183,7 @@ int gv_HireProductionWorker(void* req)
 /* ADDRESS: SERVERDE 0x10010190 */
 /* ADDRESS: GOLDTL 0x004f2880 */
 /* ADDRESS: GOLDDETL 0x004de940 */
+/* ADDRESS: GOLDDE 0x004f0770 */
 unsigned int gv_ExtendProductionTime(uint32_t* building)
 {
 	void* entity;
@@ -1315,6 +1321,7 @@ int gv_SetGraveHolder(void* a)
 /* ADDRESS: GOLDTL 0x004f2a80 */
 /* ADDRESS: GOLD 0x004f0970 */
 /* ADDRESS: GOLDDETL 0x004deb40 */
+/* ADDRESS: GOLDDE 0x004f0970 */
 int gv_SetGraveHolder(void* a)
 {
 	void* rec;
@@ -1434,6 +1441,7 @@ int gv_ActivateSection(void* cmd)
 /* ADDRESS: GOLDTL 0x004f2c00 */
 /* ADDRESS: GOLD 0x004f0af0 */
 /* ADDRESS: GOLDDETL 0x004decc0 */
+/* ADDRESS: GOLDDE 0x004f0af0 */
 int gv_ActivateSection(void* cmd)
 {
 	void* entity;
@@ -1496,6 +1504,7 @@ int gv_ActivateSection(void* cmd)
 #endif
 
 /* ADDRESS: GOLDDETL 0x004dee50 */
+/* ADDRESS: GOLDDE 0x004f0c80 */
 int gv_UpdateGraveCondition(void* building)
 {
 	void* entity;
@@ -1567,6 +1576,7 @@ extern int gm_AssignBuildingResidents(void* entity, int cmd_arg);
 
 /* ADDRESS: GOLDTL 0x004f2ee0 */
 /* ADDRESS: GOLDDETL 0x004defa0 */
+/* ADDRESS: GOLDDE 0x004f0dd0 */
 int gv_ValidateEntityAction(void* cmd)
 {
 	void* entity;
@@ -1616,6 +1626,7 @@ int gm_AddObjekt(int parent_entity_id, int object_type, int amount);
 /* ADDRESS: SERVER 0x10011940 */
 /* ADDRESS: SERVERDE 0x10010710 */
 /* ADDRESS: GOLDDETL 0x004df0a0 */
+/* ADDRESS: GOLDDE 0x004f0ed0 */
 int gv_MoveSlotEntry(void* a)
 {
 #if defined(REBREW_SERVER) && !defined(REBREW_SERVERDE)
@@ -1978,6 +1989,7 @@ void ch_AssignHeadIcon(struct Figure*);
 
 /* ADDRESS: GOLDDETL 0x004df3d0 */
 /* ADDRESS: SERVERDE 0x100109b0 */
+/* ADDRESS: GOLDDE 0x004f1200 */
 uint gv_ExAllocGraveyardWorker(void* req)
 {
 	void* entry;

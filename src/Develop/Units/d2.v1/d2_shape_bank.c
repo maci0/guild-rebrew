@@ -4,6 +4,7 @@
 
 #pragma intrinsic(memcpy, memset)
 
+/* ADDRESS: GOLDDE 0x0047c5e0 */
 int d2_SetShapeBankPalette(char* bank, char* palette)
 {
 	if (bank == 0) {
@@ -42,6 +43,7 @@ extern char shp_ActivePalette[];
  * that it leaves edx alone, so `b` stays in edx across the call. */
 /* ADDRESS: GOLD 0x0047c600 */
 /* ADDRESS: GOLDTL 0x004798c0 */
+/* ADDRESS: GOLDDE 0x0047c610 */
 int d2_AppendShapeToBank(Shape* shape, Bank* bank)
 {
 	char magic[9];

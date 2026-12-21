@@ -22,6 +22,7 @@ typedef struct VfsEntry {
 void d2_Show(int resource_id, int arg);
 
 /* ADDRESS: GOLD 0x00469170 */
+/* ADDRESS: GOLDDE 0x00469180 */
 int d2_ResolveResourceData(int resource_id, void** out_data, int* out_id)
 {
 	int resolved_id;

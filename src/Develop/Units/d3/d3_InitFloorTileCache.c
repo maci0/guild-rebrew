@@ -6,6 +6,7 @@
 
 /* Inferred from the floor-cache allocation and weight-table setup. */
 /* ADDRESS: GOLD 0x0043f180 */
+/* ADDRESS: GOLDDE 0x0043f180 */
 void d3_InitFloorTileCache(unsigned int count)
 {
 	unsigned int slot_index, offset;

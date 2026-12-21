@@ -26,6 +26,7 @@ void cm_SendCopyEntityData(int);
  * clears the entity's event flag and frees its track. */
 /* ADDRESS: GOLDTL 0x00569760 */
 /* ADDRESS: GOLDDETL 0x0054f7a0 */
+/* ADDRESS: GOLDDE 0x00561190 */
 void he_RunEntfuehrungHostage(char* eventTrack)
 {
 	float anteil;

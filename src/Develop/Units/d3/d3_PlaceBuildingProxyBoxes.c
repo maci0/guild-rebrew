@@ -36,6 +36,7 @@ void d3_SetObjectRotation(char* o, float* rot);
 
 /* ADDRESS: GOLDTL 0x00513d40 */
 /* ADDRESS: GOLDDETL 0x004fe8e0 */
+/* ADDRESS: GOLDDE 0x00510770 */
 void d3_PlaceBuildingProxyBoxes(char* name)
 {
 	char* c;

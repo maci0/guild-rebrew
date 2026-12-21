@@ -8,6 +8,7 @@ typedef char GUI_GROESSE_PRUEFUNG[sizeof(GuiEnt) == 0x2ec ? 1 : -1];
 typedef char GUI_BREITE_PRUEFUNG[offsetof(GuiEnt, w) == 0x14 ? 1 : -1];
 
 /* ADDRESS: GOLD 0x0046c250 */
+/* ADDRESS: GOLDDE 0x0046c260 */
 void d2_SetElementWidth(int element, int breite)
 {
 	d2_Controls[element].w = breite;

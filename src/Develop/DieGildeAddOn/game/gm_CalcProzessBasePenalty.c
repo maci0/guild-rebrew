@@ -15,6 +15,7 @@ typedef struct Action {
 /* ADDRESS: GOLD 0x004945b0 */
 /* ADDRESS: GOLDDETL 0x00482a30 */
 /* ADDRESS: GOLDTL 0x00493be0 */
+/* ADDRESS: GOLDDE 0x004945c0 */
 int gm_CalcProzessBasePenalty(Action* action)
 {
 	float f;

@@ -7,6 +7,7 @@ int he_HasNoActiveEvent04b(char* e, ENTITY_RECORD* t);
 
 /* ADDRESS: GOLDTL 0x004a9540 */
 /* ADDRESS: GOLDDETL 0x00497880 */
+/* ADDRESS: GOLDDE 0x004a9420 */
 int ai_PreparePrivFurchtEinfloessen(int unused1, char* actor, int unused3, int unused4, char* out)
 {
 	int filterMask;

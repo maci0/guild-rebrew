@@ -7,6 +7,7 @@ float gm_RandomFloat01(void);
 void gm_TryRecordCrime(int, int, int, int, int);
 
 /* ADDRESS: GOLDDETL 0x0055d7b0 */
+/* ADDRESS: GOLDDE 0x0056f1b0 */
 int gm_RecordAssassinEvidence(char* a, ENTITY_SLOT* b, int c)
 {
 	int k;

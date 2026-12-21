@@ -14,6 +14,7 @@ int msx_AllocateSampleHandle(int h, char* slot);
 /* ADDRESS: GOLD 0x00425bc0 */
 /* ADDRESS: GOLDTL 0x00421fe0 */
 /* ADDRESS: GOLDDETL 0x0041eeb0 */
+/* ADDRESS: GOLDDE 0x00425bc0 */
 int sb_Init(int id, int count, int channels, int bits, int rate)
 {
 	int r;
@@ -73,8 +74,7 @@ int sb_Init(int id, int count, int channels, int bits, int rate)
 		}
 		/* clang-format on */
 #endif
-		for (i = 0; i < sb_VoiceCount; i++)
-		{
+		for (i = 0; i < sb_VoiceCount; i++) {
 			if (msx_AllocateSampleHandle(sb_WaveDriver, sb_Voices + i * 0x30) == -1) {
 				r = -1;
 			}

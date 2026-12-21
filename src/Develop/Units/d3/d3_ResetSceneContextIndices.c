@@ -3,6 +3,7 @@
 /* ADDRESS: GOLD 0x0050d460 */
 /* ADDRESS: GOLDTL 0x00510900 */
 /* ADDRESS: GOLDDETL 0x004fb5d0 */
+/* ADDRESS: GOLDDE 0x0050d460 */
 char d3_ResetSceneContextIndices(void)
 {
 	int i;

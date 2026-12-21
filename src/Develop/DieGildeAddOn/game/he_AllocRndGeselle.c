@@ -12,6 +12,7 @@ int cm_RequestAssignWorker(int player, char assignment_flag, int role_id, int wo
 void gm_AddTime(pos14_7f4c00*, int, int, int);
 
 /* ADDRESS: GOLDDETL 0x00536540 */
+/* ADDRESS: GOLDDE 0x00547ee0 */
 void he_AllocRndGeselle(char* o)
 {
 	unsigned char* e;

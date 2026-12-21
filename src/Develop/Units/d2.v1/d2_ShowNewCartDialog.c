@@ -41,6 +41,7 @@ extern int d2_RadioGroupItems[1];
 #endif
 /* ADDRESS: GOLDTL 0x005b9980 */
 /* ADDRESS: GOLDDETL 0x0059c180 */
+/* ADDRESS: GOLDDE 0x005ae240 */
 void d2_ShowNewCartDialog(int sourceObj)
 {
 	int choiceIndex;

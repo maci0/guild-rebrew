@@ -15,6 +15,7 @@ void d2_RunGraveyardPickerDialog(
 );
 
 /* ADDRESS: GOLDDETL 0x00575820 */
+/* ADDRESS: GOLDDE 0x00587300 */
 void d2_StartGrabpflege(int a)
 {
 	if (d2_CheckOwnerBlocked(a) == 0) {

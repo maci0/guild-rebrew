@@ -26,6 +26,7 @@ void d2_EnterBuildingObjekt(char* buildingRecord, int objektId, char* entryText)
 #endif
 
 /* ADDRESS: GOLDDETL 0x0054b250 */
+/* ADDRESS: GOLDDE 0x0055cc10 */
 void he_RunMeisterpruefungNotice(char* u)
 {
 	ENTITY_SLOT* h;

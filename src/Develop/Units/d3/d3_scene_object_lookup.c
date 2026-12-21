@@ -8,6 +8,7 @@ void d3_VisitSceneObjects(int scene, char* node, int flags, void* callback, void
 /* ADDRESS: GOLD 0x004495f0 */
 /* ADDRESS: GOLDTL 0x00445560 */
 /* ADDRESS: GOLDDETL 0x0043d2f0 */
+/* ADDRESS: GOLDDE 0x004495f0 */
 int d3_MatchSceneObjectCallback(char* obj, char** state)
 {
 	char* trimmedName;

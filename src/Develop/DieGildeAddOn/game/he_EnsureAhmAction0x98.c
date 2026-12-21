@@ -32,6 +32,7 @@ void cm_SendCopyEntityData(AHM_ACTION_0X98_MSG*);
 
 /* ADDRESS: GOLDTL 0x005473a0 */
 /* ADDRESS: GOLDDETL 0x0052d990 */
+/* ADDRESS: GOLDDE 0x0053f370 */
 void he_EnsureAhmAction0x98(void)
 {
 	AHM_ACTION_0X98_MSG msg;

@@ -6,6 +6,7 @@
 extern int* d2_TutorialState;
 
 /* ADDRESS: GOLDDETL 0x00564ff0 */
+/* ADDRESS: GOLDDE 0x005769c0 */
 int d2_UpdateTutCh2Cat0dStep(int* m)
 {
 	if (m[0] == 0x1b && m[1] != 0 && d2_TutorialState[1] == 4) {

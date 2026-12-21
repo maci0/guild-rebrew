@@ -122,6 +122,7 @@ __inline static void copy0(char* d, char* s, int n)
 /* ADDRESS: GOLD 0x004b2ed0 */
 /* ADDRESS: GOLDTL 0x004b3010 */
 /* ADDRESS: GOLDDETL 0x004a1330 */
+/* ADDRESS: GOLDDE 0x004b2ed0 */
 int hst_ParseDate(int key, int flags, int* out, char* text)
 {
 #if defined(REBREW_GOLDDETL)
@@ -207,24 +208,24 @@ int hst_ParseDate(int key, int flags, int* out, char* text)
 				n6 = strlen(buf);
 				s6 = buf;
 #ifdef NOASM
-			{
-				char* copy_dst_ = (char*) (text);
-				const char* copy_src_ = (const char*) (s6);
-				int copy_len_ = (int) (n6);
+				{
+					char* copy_dst_ = (char*) (text);
+					const char* copy_src_ = (const char*) (s6);
+					int copy_len_ = (int) (n6);
 
-				while (copy_len_-- > 0) {
-					*copy_dst_++ = *copy_src_++;
+					while (copy_len_-- > 0) {
+						*copy_dst_++ = *copy_src_++;
+					}
 				}
-			}
 #else
-			/* Block copy: copy ebx bytes from esi to edi: bytewise up to a
+				/* Block copy: copy ebx bytes from esi to edi: bytewise up to a
 			 * 4-byte destination boundary, then dwords, then the tail. Inputs:
 			 * edi destination, esi source, ebx byte count. Clobbers ebx, ecx,
 			 * esi and edi; the compiler saves the ebx, esi and edi it sees
 			 * used. Asm because the original likely used an inline asm copy
 			 * macro, and no MSVC 6 memcpy spelling emits this sequence
 			 * (docs/handwritten-asm.md). */
-			/* clang-format off */
+				/* clang-format off */
 			__asm {
 				mov edi, text        ; edi = destination
 				mov esi, s6          ; esi = source
@@ -282,23 +283,23 @@ int hst_ParseDate(int key, int flags, int* out, char* text)
 
 				n7 = 0x10;
 #ifdef NOASM
-			{
-				char* fill_dst_ = HST_DATE_CACHE_PTR;
-				int fill_len_ = (int) (n7);
+				{
+					char* fill_dst_ = HST_DATE_CACHE_PTR;
+					int fill_len_ = (int) (n7);
 
-				while (fill_len_-- > 0) {
-					*fill_dst_++ = 0;
+					while (fill_len_-- > 0) {
+						*fill_dst_++ = 0;
+					}
 				}
-			}
 #else
-			/* Block fill: zero (or, for the value variant, fill with the low
+				/* Block fill: zero (or, for the value variant, fill with the low
 			 * byte of eax) the ebx bytes at edi: bytewise up to a 4-byte
 			 * boundary, then dwords, then the tail. Inputs: edi destination,
 			 * ebx byte count. Clobbers eax, ebx, ecx and edi; the compiler
 			 * saves the ebx and edi it sees used. Asm because the original
 			 * likely used an inline asm fill macro, and no MSVC 6 memset
 			 * spelling emits this sequence (docs/handwritten-asm.md). */
-			/* clang-format off */
+				/* clang-format off */
 			__asm {
 				mov edi, HST_DATE_CACHE_ADDRESS ; edi = destination
 				mov ebx, n7                     ; ebx = byte count
@@ -321,15 +322,15 @@ int hst_ParseDate(int key, int flags, int* out, char* text)
 				n7 = 0xa;
 				s8 = buf;
 #ifdef NOASM
-			{
-				char* copy_dst_ = HST_DATE_CACHE_PTR;
-				const char* copy_src_ = (const char*) (s8);
-				int copy_len_ = (int) (n7);
+				{
+					char* copy_dst_ = HST_DATE_CACHE_PTR;
+					const char* copy_src_ = (const char*) (s8);
+					int copy_len_ = (int) (n7);
 
-				while (copy_len_-- > 0) {
-					*copy_dst_++ = *copy_src_++;
+					while (copy_len_-- > 0) {
+						*copy_dst_++ = *copy_src_++;
+					}
 				}
-			}
 #else
 			/* Block copy: copy ebx bytes from esi to edi: bytewise up to a
 			 * 4-byte destination boundary, then dwords, then the tail. Inputs:

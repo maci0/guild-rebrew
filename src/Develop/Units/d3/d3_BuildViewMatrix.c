@@ -5,6 +5,7 @@ float* __stdcall D3DXMatrixMultiply(float*, float*, float*);
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00458d90 */
+/* ADDRESS: GOLDDE 0x00458da0 */
 void d3_BuildViewMatrix(int source, char* view, int flags, float* out)
 {
 	float identity[16];

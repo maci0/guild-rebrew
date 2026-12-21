@@ -12,6 +12,7 @@
 
 /* ADDRESS: GOLDTL 0x00404f60 */
 /* ADDRESS: GOLDDETL 0x00404370 */
+/* ADDRESS: GOLDDE 0x00404640 */
 int ch_FinishAnimation(char* ev)
 {
 	char* obj;

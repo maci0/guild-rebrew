@@ -6,6 +6,7 @@ extern unsigned char g_slot_table[];
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0047da70 */
+/* ADDRESS: GOLDDE 0x0047da80 */
 void ai_UpdateAllEntityDrives(void)
 {
 	int p;

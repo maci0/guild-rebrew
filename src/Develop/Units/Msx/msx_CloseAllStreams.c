@@ -5,6 +5,7 @@ int msx_CloseStream(int);
 /* ADDRESS: GOLDDETL 0x00425270 */
 /* ADDRESS: GOLD 0x0042bf80 */
 /* ADDRESS: GOLDTL 0x0042ad00 */
+/* ADDRESS: GOLDDE 0x0042bf80 */
 int msx_CloseAllStreams(void)
 {
 	int close_result = 0;

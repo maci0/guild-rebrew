@@ -35,6 +35,7 @@ void he_SendCmdMessage(char*, char*, char*, char*);
 
 /* ADDRESS: GOLDTL 0x004d74b0 */
 /* ADDRESS: GOLDDETL 0x004c4400 */
+/* ADDRESS: GOLDDE 0x004d60b0 */
 int cut_NotifyCombatCutscene(char* event)
 {
 	int _t770;

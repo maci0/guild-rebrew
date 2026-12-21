@@ -6,6 +6,7 @@
 #include "Develop/Units/d3/object_kinds.h"
 /* clang-format on */
 /* ADDRESS: GOLDDETL 0x0043b100 */
+/* ADDRESS: GOLDDE 0x00447260 */
 char d3_SetSubObjectVisibleCallback(char* o, char on)
 {
 	char buf[0x40];

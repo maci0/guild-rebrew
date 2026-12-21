@@ -8,6 +8,7 @@
 unsigned int vfs_fwrite(void* p, int size, int n, int file);
 
 /* ADDRESS: GOLDDETL 0x004db0e0 */
+/* ADDRESS: GOLDDE 0x004ecf10 */
 int ahm_fio_SaveAhmInfo(int file, BUILDING_RECORD* obj)
 {
 	char buf[0x3c];

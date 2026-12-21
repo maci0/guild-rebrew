@@ -7,6 +7,7 @@
 
 void d3_FreeObjectAnimation(void*);
 
+/* ADDRESS: GOLDDE 0x0040eea0 */
 void d3_StopCameraFlight(void)
 {
 	d3_FreeObjectAnimation(d3_ActiveCamera);

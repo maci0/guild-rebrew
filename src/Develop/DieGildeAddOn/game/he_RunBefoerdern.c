@@ -25,6 +25,7 @@ void he_FreeAction(char*);
 
 /* ADDRESS: GOLDTL 0x00566360 */
 /* ADDRESS: GOLDDETL 0x0054c470 */
+/* ADDRESS: GOLDDE 0x0055de30 */
 void he_RunBefoerdern(char* action)
 {
 	int saved_character_link;

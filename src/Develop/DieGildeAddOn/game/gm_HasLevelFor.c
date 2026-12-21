@@ -4,6 +4,7 @@
 /* clang-format on */
 
 /* ADDRESS: GOLDDETL 0x004f72f0 */
+/* ADDRESS: GOLDDE 0x00509120 */
 int gm_HasLevelFor(unsigned char* e, unsigned char* x)
 {
 	BUILDING_PROTOTYPE* t;

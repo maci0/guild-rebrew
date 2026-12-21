@@ -14,6 +14,7 @@ int cm_RequestMoveCredits(int, int, char, int);
 void cm_StepCommandQueue(void);
 
 /* ADDRESS: GOLDDETL 0x0052dbd0 */
+/* ADDRESS: GOLDDE 0x0053f5b0 */
 void gm_ReplenishPersonFunds(void)
 {
 	int cmd_handle;

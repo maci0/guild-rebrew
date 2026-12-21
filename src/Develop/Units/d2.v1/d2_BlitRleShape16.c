@@ -16,6 +16,7 @@ extern unsigned int shp_HalfPixelMask32;
  * original is one inline assembly block inside a compiler frame
  * (docs/handwritten-asm.md). NOASM builds a C version. */
 /* ADDRESS: GOLD 0x0047cef0 */
+/* ADDRESS: GOLDDE 0x0047cf00 */
 void d2_BlitRleShape16(int x, int y, int dstBase, void* shape)
 {
 #ifdef NOASM

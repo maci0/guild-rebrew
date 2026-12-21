@@ -10,6 +10,7 @@ int d3_AppendVfsAssetPath(char*, char*);
 
 /* ADDRESS: GOLDTL 0x00449db0 */
 /* ADDRESS: GOLDDETL 0x00440490 */
+/* ADDRESS: GOLDDE 0x0044c9d0 */
 char d3_FormatModelVariantName(char* baseName, int altName, int mode, char* key, char* val)
 {
 	int i;

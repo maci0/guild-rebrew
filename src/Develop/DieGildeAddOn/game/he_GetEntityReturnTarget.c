@@ -24,6 +24,7 @@ char* gm_FindBuildingPrimarySlot(char*);
 char* gm_QueryEntities(int, int, int, int);
 
 /* ADDRESS: GOLDDETL 0x0054d070 */
+/* ADDRESS: GOLDDE 0x0055ea60 */
 int he_GetEntityReturnTarget(char* h, int* out1, int* out2)
 {
 	int id;

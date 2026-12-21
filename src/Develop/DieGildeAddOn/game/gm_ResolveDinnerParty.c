@@ -34,6 +34,7 @@ typedef BANQUET_PARTY Party;
 
 /* ADDRESS: GOLDTL 0x00494470 */
 /* ADDRESS: GOLDDETL 0x00482f30 */
+/* ADDRESS: GOLDDE 0x00494ac0 */
 int gm_ResolveDinnerParty(Party* p, int flag)
 {
 	int i;

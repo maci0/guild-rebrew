@@ -33,6 +33,7 @@ void gm_CheckEntityObjectSlots(char* e, int n, Slot* slots, Counts* cnt);
 /* ADDRESS: GOLDTL 0x0049ab50 */
 /* ADDRESS: GOLD 0x0049b110 */
 /* ADDRESS: GOLDDETL 0x00489590 */
+/* ADDRESS: GOLDDE 0x0049b120 */
 int ai_StartUseObjectUnversehrtheit(int kind, char* entity, int busy, Msg* out1, Msg* out2)
 {
 	Counts cnt;

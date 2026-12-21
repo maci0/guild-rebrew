@@ -22,6 +22,7 @@ void d2_RunCityScrollMapDialog(int, Req*, char*, void*, int);
 void sv_ClearObjectSelection(void);
 
 /* ADDRESS: GOLDDETL 0x00594170 */
+/* ADDRESS: GOLDDE 0x005a61f0 */
 void d2_OpenRazziaDialog(int e)
 {
 	Req req;

@@ -11,6 +11,7 @@ int RegisterStatusText(char*, int, int);
 
 /* ADDRESS: GOLD 0x005d9c70 */
 /* ADDRESS: GOLDDETL 0x005c7ba0 */
+/* ADDRESS: GOLDDE 0x005d9b20 */
 void d2_RunFortuneTellerHud(int a)
 {
 	int x;

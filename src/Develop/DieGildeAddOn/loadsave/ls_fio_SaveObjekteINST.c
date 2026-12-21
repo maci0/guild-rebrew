@@ -3,6 +3,7 @@ extern unsigned short* lpObjekteINST;
 unsigned int vfs_fwrite(void* p, int size, int n, void* file);
 
 /* ADDRESS: GOLDDETL 0x00507e90 */
+/* ADDRESS: GOLDDE 0x00519bf0 */
 int ls_fio_SaveObjekteINST(void* file)
 {
 	int count;

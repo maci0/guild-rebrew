@@ -11,6 +11,7 @@ extern int lb_ChatLogCount;
 /* ADDRESS: GOLD 0x004cd3c0 */
 /* ADDRESS: GOLDTL 0x004cdf40 */
 /* ADDRESS: GOLDDETL 0x004bb720 */
+/* ADDRESS: GOLDDE 0x004cd3c0 */
 void lb_AppendChatLog(int a, int b, char* s)
 {
 	char* r;

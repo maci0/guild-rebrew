@@ -12,6 +12,7 @@ void d3_UpsampleSurface32(unsigned int* destination, unsigned int* source);
  * and equal sizes copied row by row. Only 8-bit indexed, 16, 24 and 32 bit
  * formats are handled. */
 /* ADDRESS: GOLD 0x00420140 */
+/* ADDRESS: GOLDDE 0x00420140 */
 void d3_ScaleSurface(unsigned int* destination, unsigned int* source)
 {
 	unsigned int bpp;
@@ -27,7 +28,7 @@ void d3_ScaleSurface(unsigned int* destination, unsigned int* source)
 	if (bpp != destination[0x15]) {
 		return;
 	}
-	if (!(source[0x13] & 0x20) &&bpp != 16 && bpp != 24 && bpp != 32) {
+	if (!(source[0x13] & 0x20) && bpp != 16 && bpp != 24 && bpp != 32) {
 		return;
 	}
 	if (destination[3] < source[3]) {
@@ -47,7 +48,7 @@ void d3_ScaleSurface(unsigned int* destination, unsigned int* source)
 	}
 	if (destination[3] == source[3]) {
 		if (source[0x13] & 0x20) {
-			n =source[3];
+			n = source[3];
 		}
 		else if (bpp == 16) {
 			n = source[3] * 2;
@@ -99,6 +100,7 @@ void d3_ScaleSurface(unsigned int* destination, unsigned int* source)
 
 /* Inferred: expand indexed RGB palette entries to a masked 16-bit surface. */
 /* ADDRESS: GOLD 0x004202d0 */
+/* ADDRESS: GOLDDE 0x004202d0 */
 void d3_ExpandIndexedSurface16(unsigned int* destination, unsigned int* source, unsigned char* palette)
 {
 	unsigned int mask;
@@ -166,6 +168,7 @@ void d3_ExpandIndexedSurface16(unsigned int* destination, unsigned int* source, 
 
 /* Inferred: convert packed RGB24 pixels to a masked 16-bit surface. */
 /* ADDRESS: GOLD 0x00420450 */
+/* ADDRESS: GOLDDE 0x00420450 */
 void d3_ConvertSurface24To16(unsigned int* destination, unsigned int* source)
 {
 	unsigned int mask;

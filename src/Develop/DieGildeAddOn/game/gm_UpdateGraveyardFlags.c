@@ -18,6 +18,7 @@ struct s_7f4ca0 {
 char* gm_QueryEntities(int, int, int, int, int);
 
 /* ADDRESS: GOLDDETL 0x0051a500 */
+/* ADDRESS: GOLDDE 0x0052c420 */
 void gm_UpdateGraveyardFlags(void)
 {
 	char* e;

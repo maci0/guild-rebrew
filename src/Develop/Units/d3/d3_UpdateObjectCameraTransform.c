@@ -5,6 +5,7 @@ float* __stdcall D3DXMatrixMultiply(float* out, const float* a, const float* b);
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00439870 */
+/* ADDRESS: GOLDDE 0x00439870 */
 void d3_UpdateObjectCameraTransform(char* object, char* parent, int force)
 {
 	float matrix[16];

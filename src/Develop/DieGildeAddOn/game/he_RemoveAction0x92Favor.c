@@ -25,6 +25,7 @@ void gv_SendSetGraveOwner(int, unsigned char*, int, int);
 char* gm_LookupEntityRecordById(int);
 
 /* ADDRESS: GOLDDETL 0x00560fc0 */
+/* ADDRESS: GOLDDE 0x005729c0 */
 void he_RemoveAction0x92Favor(char* u)
 {
 	unsigned char* e;

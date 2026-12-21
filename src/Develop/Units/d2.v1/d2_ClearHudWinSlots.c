@@ -2,6 +2,7 @@
 
 int d2_CloseWindow(int);
 
+/* ADDRESS: GOLDDE 0x004cec00 */
 void d2_ClearHudWinSlots(void)
 {
 	int p;

@@ -9,6 +9,7 @@ void cm_RequestChangeBits(int entityId, int offset, int size, int setMask, int c
 /* ADDRESS: GOLD 0x004a1640 */
 /* ADDRESS: GOLDTL 0x004a1080 */
 /* ADDRESS: GOLDDETL 0x0048fab0 */
+/* ADDRESS: GOLDDE 0x004a1640 */
 int ai_RunStudium(char* actor, char* study_request, char* study_details)
 {
 	char packet[0xf8];

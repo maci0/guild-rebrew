@@ -19,6 +19,7 @@ float gm_RandomFloat01(void);
  * random non-empty entry. */
 /* ADDRESS: GOLDTL 0x004a48e0 */
 /* ADDRESS: GOLDDETL 0x004932e0 */
+/* ADDRESS: GOLDDE 0x004a4e70 */
 char* gm_PickRandomOrNearestBuilding(char* u, int key)
 {
 	char* list[0x100];

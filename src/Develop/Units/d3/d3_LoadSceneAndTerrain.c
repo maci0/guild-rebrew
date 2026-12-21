@@ -36,6 +36,7 @@ void d3_ApplyMatchingSceneBindings(char*);
 
 /* Gold has a smaller floor layout and explicitly refreshes texture resolution. */
 /* ADDRESS: GOLD 0x0051d300 */
+/* ADDRESS: GOLDDE 0x0051d2d0 */
 int d3_LoadSceneAndTerrain(void* stream)
 {
 	int save;

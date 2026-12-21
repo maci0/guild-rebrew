@@ -25,6 +25,7 @@ void he_FreeAction(char*);
  * class 0x14, due = start; otherwise the action is freed. */
 /* ADDRESS: GOLD 0x0055e400 */
 /* ADDRESS: GOLDDETL 0x0054c7c0 */
+/* ADDRESS: GOLDDE 0x0055e180 */
 void he_StartWorkerQuitAction(char* h)
 {
 	char* p;
@@ -46,6 +47,7 @@ void he_StartWorkerQuitAction(char* h)
 #endif
 
 /* ADDRESS: GOLDDETL 0x0054c810 */
+/* ADDRESS: GOLDDE 0x0055e1d0 */
 void he_RunWorkerQuitAction(char* u)
 {
 	int v;
@@ -85,7 +87,7 @@ void he_RunWorkerQuitAction(char* u)
 		);
 		q = gm_FindBuildingPrimarySlot(*(char**) (h + 0x16c));
 		io_FormatTextBuffer(text, 0x1bac, *(unsigned short*) h, *(char**) (h + 0x16c));
-#if defined(REBREW_GOLDDETL)
+#if defined(REBREW_GOLDDETL) || defined(REBREW_GOLDDE)
 		h = *(char**) (h + 0x16c);
 		he_MessageBoxQuickjump(
 			(&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[*(unsigned short*) (h + 0x27)])->entity_id,

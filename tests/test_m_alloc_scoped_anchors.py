@@ -3,7 +3,7 @@
 Each file binds several edition rows in rebrew-functions.toml to one
 shared definition. The source must stack an ADDRESS anchor for every
 bound edition directly above the definition (GOLD, GOLDTL, GOLDDETL,
-SERVER, SERVERDE order), so TU tooling sees the shared TU and a
+SERVER, SERVERDE, GOLDDE order), so TU tooling sees the shared TU and a
 GOLDDETL-only anchor cannot leave the English/server twins unanchored.
 VA lists mirror the rebrew-functions.toml rows for these files.
 """
@@ -22,10 +22,14 @@ EXPECTED = {
             ("GOLD", "0x00455a10"),
             ("GOLDTL", "0x004526d0"),
             ("GOLDDETL", "0x00447f80"),
+            ("GOLDDE", "0x00455a20"),
         ]
     },
     "Units/m_alloc/d3_TriggerEmitter.c": {
-        "d3_TriggerEmitter": [("GOLD", "0x0040f8a0")],
+        "d3_TriggerEmitter": [
+            ("GOLD", "0x0040f8a0"),
+            ("GOLDDE", "0x0040f8a0"),
+        ],
     },
     "Units/d3/d3s_AllocCache.c": {
         "d3s_AllocCache": [
@@ -38,6 +42,7 @@ EXPECTED = {
             ("GOLD", "0x00417ec0"),
             ("GOLDTL", "0x00419480"),
             ("GOLDDETL", "0x004171c0"),
+            ("GOLDDE", "0x00417ec0"),
         ]
     },
     "Units/d3/d3_RemoveDisplayAdapter.c": {
@@ -57,6 +62,7 @@ EXPECTED = {
             ("GOLD", "0x0043e820"),
             ("GOLDTL", "0x0043b660"),
             ("GOLDDETL", "0x00434410"),
+            ("GOLDDE", "0x0043e820"),
         ]
     },
     "Units/d3/d3sm_CreateMap.c": {
@@ -70,6 +76,7 @@ EXPECTED = {
             ("GOLD", "0x004c01b0"),
             ("GOLDTL", "0x004c09b0"),
             ("GOLDDETL", "0x004ae530"),
+            ("GOLDDE", "0x004c01b0"),
         ]
     },
     "DieGildeAddOn/game/evt_AllocVariable.c": {
@@ -77,10 +84,14 @@ EXPECTED = {
             ("GOLD", "0x00428eb0"),
             ("GOLDTL", "0x00427740"),
             ("GOLDDETL", "0x004221a0"),
+            ("GOLDDE", "0x00428eb0"),
         ]
     },
     "DieGildeAddOn/game/evt_SetEmitterFlags.c": {
-        "evt_SetEmitterFlags": [("GOLD", "0x0040f5d0")],
+        "evt_SetEmitterFlags": [
+            ("GOLD", "0x0040f5d0"),
+            ("GOLDDE", "0x0040f5d0"),
+        ],
     },
     "DieGildeAddOn/game/evt_SetEmitterSize.c": {
         "evt_SetEmitterSize": [
@@ -92,6 +103,7 @@ EXPECTED = {
         "gm_AllocAmbientAnimals": [
             ("GOLDTL", "0x004bbd20"),
             ("GOLDDETL", "0x004a9c70"),
+            ("GOLDDE", "0x004bb810"),
         ]
     },
     "Units/m_alloc/hp_UpdateProdSetting.c": {
@@ -99,16 +111,19 @@ EXPECTED = {
             ("GOLD", "0x005a84e0"),
             ("GOLDTL", "0x005b1960"),
             ("GOLDDETL", "0x00596360"),
+            ("GOLDDE", "0x005a8390"),
         ],
         "hp_UpdateProdSetting": [
             ("GOLD", "0x005a8500"),
             ("GOLDTL", "0x005b1980"),
             ("GOLDDETL", "0x00596380"),
+            ("GOLDDE", "0x005a83b0"),
         ],
         "hp_LookupProdEntry": [
             ("GOLD", "0x005a8620"),
             ("GOLDTL", "0x005b1aa0"),
             ("GOLDDETL", "0x005964a0"),
+            ("GOLDDE", "0x005a84d0"),
         ],
     },
     "Units/m_alloc/hp_prod_setting_lookup.c": {
@@ -116,16 +131,19 @@ EXPECTED = {
             ("GOLD", "0x005a8600"),
             ("GOLDTL", "0x005b1a80"),
             ("GOLDDETL", "0x00596480"),
+            ("GOLDDE", "0x005a84b0"),
         ],
         "hp_SyncProdSetting": [
             ("GOLD", "0x005a89a0"),
             ("GOLDTL", "0x005b1e20"),
             ("GOLDDETL", "0x00596820"),
+            ("GOLDDE", "0x005a8850"),
         ],
         "hp_PickWeightedProdItem": [
             ("GOLD", "0x005a89c0"),
             ("GOLDTL", "0x005b1e40"),
             ("GOLDDETL", "0x00596840"),
+            ("GOLDDE", "0x005a8870"),
         ],
     },
     "DieGildeAddOn/game/main_InitRuntime.c": {
@@ -133,6 +151,7 @@ EXPECTED = {
             ("GOLD", "0x00531c00"),
             ("GOLDTL", "0x00538710"),
             ("GOLDDETL", "0x0051ff10"),
+            ("GOLDDE", "0x00531ba0"),
         ]
     },
     "Units/m_alloc/hmt_CreateBinaryFile.c": {
@@ -140,12 +159,14 @@ EXPECTED = {
             ("GOLD", "0x004ac440"),
             ("GOLDTL", "0x004ac560"),
             ("GOLDDETL", "0x0049a8a0"),
+            ("GOLDDE", "0x004ac440"),
         ]
     },
     "Units/Msx/msx_OpenDigOutput.c": {
         "msx_OpenDigOutput": [
             ("GOLDTL", "0x0042a120"),
             ("GOLDDETL", "0x00424ab0"),
+            ("GOLDDE", "0x0042b7c0"),
         ]
     },
     "Units/Msx/msx_ReleaseWaveDriver.c": {
@@ -153,6 +174,7 @@ EXPECTED = {
             ("GOLD", "0x0042b970"),
             ("GOLDTL", "0x0042a2d0"),
             ("GOLDDETL", "0x00424c60"),
+            ("GOLDDE", "0x0042b970"),
         ]
     },
     "Units/Msx/sb_Init.c": {
@@ -160,11 +182,13 @@ EXPECTED = {
             ("GOLD", "0x00425bc0"),
             ("GOLDTL", "0x00421fe0"),
             ("GOLDDETL", "0x0041eeb0"),
+            ("GOLDDE", "0x00425bc0"),
         ]
     },
     "Units/d3/d3_UpdateParticleTimeAndAlpha.c": {
         "d3_UpdateParticleTimeAndAlpha": [
             ("GOLD", "0x0040f4f0"),
+            ("GOLDDE", "0x0040f4f0"),
         ]
     },
     "Units/m_alloc/hp_SetProdSettingScale.c": {
@@ -172,6 +196,7 @@ EXPECTED = {
             ("GOLD", "0x005a8a50"),
             ("GOLDTL", "0x005b1ed0"),
             ("GOLDDETL", "0x005968d0"),
+            ("GOLDDE", "0x005a8900"),
         ]
     },
     "DieGildeAddOn/loadsave/ls_CaptureSavePreview.c": {
@@ -196,6 +221,7 @@ EXPECTED = {
             ("GOLD", "0x004bd950"),
             ("GOLDTL", "0x004be1f0"),
             ("GOLDDETL", "0x004abd70"),
+            ("GOLDDE", "0x004bd950"),
         ]
     },
     "Units/m_alloc/m_alloc.c": {
@@ -205,11 +231,13 @@ EXPECTED = {
             ("GOLDDETL", "0x0041b660"),
             ("SERVER", "0x10006580"),
             ("SERVERDE", "0x10006190"),
+            ("GOLDDE", "0x004223c0"),
         ],
         "m_is_tracked": [
             ("GOLD", "0x004225e0"),
             ("GOLDTL", "0x0041dd90"),
             ("GOLDDETL", "0x0041b880"),
+            ("GOLDDE", "0x004225e0"),
         ],
         "m_FreeTracked": [
             ("GOLD", "0x00422620"),
@@ -217,6 +245,7 @@ EXPECTED = {
             ("GOLDDETL", "0x0041b8c0"),
             ("SERVER", "0x10006820"),
             ("SERVERDE", "0x100063b0"),
+            ("GOLDDE", "0x00422620"),
         ],
         "m_init": [
             ("GOLD", "0x004226a0"),
@@ -224,6 +253,7 @@ EXPECTED = {
             ("GOLDDETL", "0x0041b940"),
             ("SERVER", "0x100068e0"),
             ("SERVERDE", "0x10006430"),
+            ("GOLDDE", "0x004226a0"),
         ],
         "m_ReportGroupInfo": [
             ("GOLD", "0x00422750"),
@@ -231,6 +261,7 @@ EXPECTED = {
             ("GOLDDETL", "0x0041b9f0"),
             ("SERVER", "0x10006990"),
             ("SERVERDE", "0x100064e0"),
+            ("GOLDDE", "0x00422750"),
         ],
         "m_ShutdownAllocator": [
             ("GOLD", "0x00422910"),
@@ -238,6 +269,7 @@ EXPECTED = {
             ("GOLDDETL", "0x0041bbb0"),
             ("SERVER", "0x10006c00"),
             ("SERVERDE", "0x100066a0"),
+            ("GOLDDE", "0x00422910"),
         ],
         "m_PoolAlloc": [
             ("GOLD", "0x00422a20"),
@@ -245,6 +277,7 @@ EXPECTED = {
             ("GOLDDETL", "0x0041bcc0"),
             ("SERVER", "0x10006d20"),
             ("SERVERDE", "0x100067b0"),
+            ("GOLDDE", "0x00422a20"),
         ],
         "m_pool_free": [
             ("GOLD", "0x00422b30"),
@@ -252,21 +285,25 @@ EXPECTED = {
             ("GOLDDETL", "0x0041bdd0"),
             ("SERVER", "0x10006e30"),
             ("SERVERDE", "0x100068c0"),
+            ("GOLDDE", "0x00422b30"),
         ],
         "m_pool_next": [
             ("GOLD", "0x00422ba0"),
             ("GOLDTL", "0x0041e350"),
             ("GOLDDETL", "0x0041be40"),
+            ("GOLDDE", "0x00422ba0"),
         ],
         "m_pool_first": [
             ("GOLD", "0x00422c30"),
             ("GOLDTL", "0x0041e3e0"),
             ("GOLDDETL", "0x0041bed0"),
+            ("GOLDDE", "0x00422c30"),
         ],
         "m_pool_free_all": [
             ("GOLD", "0x00422c60"),
             ("GOLDTL", "0x0041e410"),
             ("GOLDDETL", "0x0041bf00"),
+            ("GOLDDE", "0x00422c60"),
         ],
         "m_pool_clear": [
             ("GOLDTL", "0x0041e440"),

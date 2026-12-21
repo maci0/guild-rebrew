@@ -42,6 +42,7 @@ void he_RunAction0x4dNoop(char*);
 #endif
 
 /* ADDRESS: GOLDDETL 0x0055b660 */
+/* ADDRESS: GOLDDE 0x0056d050 */
 int he_RegisterCoreActionHandlers(void)
 {
 	if (he_RegisterHandler(3, he_StartAbbau, he_RunAbbau) != 0) {

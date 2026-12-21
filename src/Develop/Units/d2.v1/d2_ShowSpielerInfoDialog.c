@@ -59,6 +59,7 @@ extern char str_minus[2];
 
 /* ADDRESS: GOLDTL 0x005d1790 */
 /* ADDRESS: GOLDDETL 0x005b2ff0 */
+/* ADDRESS: GOLDDE 0x005c5310 */
 void d2_ShowSpielerInfoDialog(void* raw_person, int read_only)
 {
 	char bufB[512];

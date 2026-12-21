@@ -18,6 +18,7 @@ void d2_OpenTargetPicker(Query*, char*, int, void*);
 void d2_ShowWealthOverviewDialog(void);
 
 /* ADDRESS: GOLDDETL 0x0058bea0 */
+/* ADDRESS: GOLDDE 0x0059df10 */
 void d2_SelectWealthOverviewTarget(void)
 {
 	Query q;

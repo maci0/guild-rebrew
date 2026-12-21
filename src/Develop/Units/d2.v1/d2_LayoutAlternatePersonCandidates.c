@@ -18,6 +18,7 @@ void d2_EnableDialogItems(unsigned int, Item*);
 extern char* txt_TextEntries[];
 
 /* ADDRESS: GOLD 0x005c0420 */
+/* ADDRESS: GOLDDE 0x005c02d0 */
 int d2_LayoutAlternatePersonCandidates(int dialog, int selectedForm, int alternateForm, unsigned int n, Item* items)
 {
 	int y;

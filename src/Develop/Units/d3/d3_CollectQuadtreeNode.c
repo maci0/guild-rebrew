@@ -10,6 +10,7 @@ typedef struct Link {
 } Link;
 
 /* ADDRESS: GOLD 0x00457c80 */
+/* ADDRESS: GOLDDE 0x00457c90 */
 char d3_CollectQuadtreeNode(char* e, char* ctx)
 {
 	char* d;

@@ -11,6 +11,7 @@ int gm_LookupEntityRecordById(int h);
 /* clang-format on */
 
 /* ADDRESS: GOLDDETL 0x0049b970 */
+/* ADDRESS: GOLDDE 0x004ad510 */
 void amt_VacateSpecialOffice(void)
 {
 	int info[6];

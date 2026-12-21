@@ -16,6 +16,7 @@ typedef D3_TEXTURE_TL D3_TEXTURE_BANK_ENTRY;
 
 /* ADDRESS: GOLDTL 0x0045bde0 */
 /* ADDRESS: GOLDDETL 0x00450ea0 */
+/* ADDRESS: GOLDDE 0x0045f980 */
 char* d3_FindTextureByName(const char* name)
 {
 	char texture_name[0x40];

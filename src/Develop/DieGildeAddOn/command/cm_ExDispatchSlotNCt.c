@@ -3,6 +3,7 @@
 /* ADDRESS: GOLD 0x004cd180 */
 /* ADDRESS: GOLDTL 0x004cdd00 */
 /* ADDRESS: GOLDDETL 0x004bb4e0 */
+/* ADDRESS: GOLDDE 0x004cd180 */
 int cm_ExDispatchSlotNCt(char* request, char* response)
 {
 	int result;

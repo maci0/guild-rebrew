@@ -14,6 +14,7 @@ int evt_LoadGfxScript(char*);
 void evt_CallScriptFunction(int, int, int, int, int);
 
 /* ADDRESS: GOLDDETL 0x005761b0 */
+/* ADDRESS: GOLDDE 0x00587c90 */
 void d3_TriggerFriedhofChatScript(void)
 {
 	int va;

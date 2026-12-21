@@ -29,6 +29,7 @@ OBJECT_INSTANCE* gm_FindRecordById(int id);
 /* ADDRESS: GOLD 0x004c0040 */
 /* ADDRESS: GOLDTL 0x004c0840 */
 /* ADDRESS: GOLDDETL 0x004ae3c0 */
+/* ADDRESS: GOLDDE 0x004c0040 */
 int ls_LoadRoutePoints(int streamHandle)
 {
 	LS_SAVED_ROUTE_POINT* routeRecord;

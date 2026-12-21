@@ -56,9 +56,10 @@ typedef struct {
 	char pad85[3];
 } D3_TEXTURE_CORNER_BOUNDS;
 
+/* ADDRESS: GOLDDE 0x00448c20 */
 char d3_CollectPolyScreenCorners(char* node, D3_TEXTURE_CORNER_BOUNDS* out)
 {
-    int result;
+	int result;
 	D3_TEXTURE_CORNER_BOUNDS* out_local = out;
 	char* obj;
 	char* mesh;
@@ -131,8 +132,8 @@ char d3_CollectPolyScreenCorners(char* node, D3_TEXTURE_CORNER_BOUNDS* out)
 					out_local->bottomLeftVertex[1] = poly->verts[k]->p1;
 					out_local->bottomLeftVertex[2] = poly->verts[k]->p2;
 				}
-				if (d3_ScreenHeight - y - x + d3_ScreenWidth - 2 <
-					d3_ScreenHeight - y - x + d3_ScreenWidth - 2) {
+				/* NOLINTNEXTLINE(misc-redundant-expression) */
+				if (d3_ScreenHeight - y - x + d3_ScreenWidth - 2 < d3_ScreenHeight - y - x + d3_ScreenWidth - 2) {
 					out_local->br_x = x;
 					out_local->br_y = y;
 					out_local->bottomRightUv[0] = poly->uv[k].u;
@@ -161,6 +162,7 @@ char d3_VisitSceneObjectsUntilStopped(
 
 /* Inferred: recover a texture's coordinates at a screen point from its four corners. */
 /* ADDRESS: GOLD 0x00448e60 */
+/* ADDRESS: GOLDDE 0x00448e60 */
 char d3_PickTextureCoordinates(float screenX, float screenY, char* node, int texture, float* outU, float* outV)
 {
 	D3_TEXTURE_CORNER_BOUNDS corners;
@@ -318,8 +320,8 @@ char d3_PickTextureCoordinates(float screenX, float screenY, char* node, int tex
 		return 0;
 	}
 
-	distance = (((nz * p[2] + ny * p[1]) + nx * p[0]) + ((nz + ny) + nx) * 0.0f) /
-			   ((nz * d[2] + ny * d[1]) + nx * d[0]);
+	distance =
+		(((nz * p[2] + ny * p[1]) + nx * p[0]) + ((nz + ny) + nx) * 0.0f) / ((nz * d[2] + ny * d[1]) + nx * d[0]);
 
 	inter[0] = distance * d[0];
 	inter[1] = distance * d[1];

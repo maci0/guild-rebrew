@@ -34,6 +34,7 @@ int sprintf(char*, const char*, ...);
 int d2_RenderWrappedText(int, int, int, int, char*, char*, int);
 void d2_AddDirtyRect(int, int, int, int);
 /* ADDRESS: GOLD 0x00476ca0 */
+/* ADDRESS: GOLDDE 0x00476cb0 */
 void d2_DrawSpriteGridSlot(char* obj, int x, int y)
 {
 	int had_surface;

@@ -12,6 +12,7 @@ struct EVT_SYMBOL {
 /* Frees a script with its symbol data, child scripts and buffers. */
 /* ADDRESS: GOLDTL 0x00429d30 */
 /* ADDRESS: GOLDDETL 0x00424700 */
+/* ADDRESS: GOLDDE 0x0042b410 */
 int evt_FreeScript(char* script)
 {
 	int i;

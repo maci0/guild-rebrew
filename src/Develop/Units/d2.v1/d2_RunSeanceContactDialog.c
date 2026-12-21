@@ -4,6 +4,7 @@ void d2_RunSeanceAction(int);
 
 extern int sv_ClickedObjekt;
 /* ADDRESS: GOLD 0x00587960 */
+/* ADDRESS: GOLDDE 0x005876a0 */
 void d2_RunSeanceContactDialog(int a)
 {
 	int r;

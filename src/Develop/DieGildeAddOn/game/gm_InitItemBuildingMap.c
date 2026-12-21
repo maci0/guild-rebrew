@@ -15,6 +15,7 @@
 
 /* Builds the item to building assignment tables. */
 /* ADDRESS: GOLD 0x004fe370 */
+/* ADDRESS: GOLDDE 0x004fe370 */
 void gm_InitItemBuildingMap(void)
 {
 	unsigned char* p;

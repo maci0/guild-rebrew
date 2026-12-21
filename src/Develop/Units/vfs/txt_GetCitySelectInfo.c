@@ -8,6 +8,7 @@ int sprintf(char*, const char*, ...);
 int txt_FindEntryIndex(char*);
 
 /* ADDRESS: GOLDDETL 0x00502580 */
+/* ADDRESS: GOLDDE 0x005142e0 */
 int txt_GetCitySelectInfo(char* key, char* out)
 {
 	char buf[256];

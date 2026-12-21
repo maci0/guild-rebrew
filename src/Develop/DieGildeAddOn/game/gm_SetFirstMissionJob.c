@@ -7,6 +7,7 @@ void sim_SetSyncParams(void*, int, int, int);
 
 /* ADDRESS: GOLDDETL 0x004a2030 */
 /* ADDRESS: GOLD 0x004b3bd0 */
+/* ADDRESS: GOLDDE 0x004b3bd0 */
 void gm_SetFirstMissionJob(int entityId, int missionOp)
 {
 	(*(int*) gm_MissionJobs) = missionOp;

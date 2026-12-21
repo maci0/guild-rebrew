@@ -40,6 +40,7 @@ void d3_ChangeObjectTransparency(char*, int, Col);
 /* clang-format on */
 
 /* ADDRESS: GOLDDETL 0x0040a930 */
+/* ADDRESS: GOLDDE 0x0040ac00 */
 void ch_UpdateFade(Fade* f)
 {
 	char* e;

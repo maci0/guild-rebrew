@@ -58,6 +58,7 @@ void* d2_CreateSurface(TexDesc* d, int fmt);
 
 /* ADDRESS: GOLDTL 0x00473df0 */
 /* ADDRESS: GOLDDETL 0x00466af0 */
+/* ADDRESS: GOLDDE 0x00477320 */
 void d2_InitOverlayState(void)
 {
 	TexDesc d;

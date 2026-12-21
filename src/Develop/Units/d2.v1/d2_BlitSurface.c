@@ -74,6 +74,7 @@ int d2_BlitSurface(int x, int y, int w, int h, BlitSurf* src, int sx, int sy, Bl
 /* ADDRESS: GOLD 0x00479140 */
 /* ADDRESS: GOLDTL 0x004763e0 */
 /* ADDRESS: GOLDDETL 0x00468790 */
+/* ADDRESS: GOLDDE 0x00479150 */
 int d2_BlitSurface(int x, int y, int w, int h, BlitSurf* src, int sx, int sy, BlitSurf* dst, int flags)
 {
 #if defined(REBREW_GOLD)

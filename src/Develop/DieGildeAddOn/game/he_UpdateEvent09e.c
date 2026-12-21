@@ -19,6 +19,7 @@ void he_FreeAction(Node* n);
 /* ADDRESS: GOLDTL 0x0057c7b0 */
 /* ADDRESS: GOLD 0x00574270 */
 /* ADDRESS: GOLDDETL 0x005625e0 */
+/* ADDRESS: GOLDDE 0x00573fb0 */
 void he_UpdateEvent09e(Node* o)
 {
 	int n;

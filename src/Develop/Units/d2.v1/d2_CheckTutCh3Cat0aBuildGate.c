@@ -7,6 +7,7 @@
 extern int* d2_TutorialState;
 
 /* ADDRESS: GOLDDETL 0x005657e0 */
+/* ADDRESS: GOLDDE 0x005771b0 */
 int d2_CheckTutCh3Cat0aBuildGate(int* m)
 {
 	if (d2_TutorialState[14] >= 0 && m[0] == 0x25 && m[3] == 0x155) {

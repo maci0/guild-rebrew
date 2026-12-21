@@ -22,6 +22,7 @@ char d3_FreeObjectLightNodes(char* obj, int id);
 char d3_VisitSceneObjectsUntilStopped(char* scene, char* node, unsigned int flags, char (*cb)(char*, void*), void* ctx);
 
 /* ADDRESS: GOLD 0x0043c7a0 */
+/* ADDRESS: GOLDDE 0x0043c7a0 */
 void d3_DisposeObject(D3_OBJECT_VIEW_GOLD* obj)
 {
 	char* u;

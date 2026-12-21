@@ -26,6 +26,7 @@ int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDETL 0x005a6e20 */
+/* ADDRESS: GOLDDE 0x005b8fc0 */
 void d2_ShowGebaeudeOptions(unsigned char* p)
 {
 	int h1;

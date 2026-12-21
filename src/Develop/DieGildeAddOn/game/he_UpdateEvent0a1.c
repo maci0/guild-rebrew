@@ -19,6 +19,7 @@ int gm_RandomMod(int);
 
 /* ADDRESS: GOLDTL 0x0057d0d0 */
 /* ADDRESS: GOLDDETL 0x00562f00 */
+/* ADDRESS: GOLDDE 0x005748d0 */
 void he_UpdateEvent0a1(char* entity)
 {
 	int found;

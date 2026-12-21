@@ -2,6 +2,7 @@
 int gm_StartFilteredEntitySearch(int, int, int);
 
 /* ADDRESS: GOLDDETL 0x00563610 */
+/* ADDRESS: GOLDDE 0x00574fe0 */
 int he_FindNextTargetBuilding0a1(char* e)
 {
 	int idx;

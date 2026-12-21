@@ -11,6 +11,7 @@ typedef long(__stdcall* FloatRenderStateFn)(D3D_DEVICE_VIEW*, int, float);
 /* ADDRESS: GOLD 0x0043a610 */
 /* ADDRESS: GOLDTL 0x00438840 */
 /* ADDRESS: GOLDDETL 0x00431a90 */
+/* ADDRESS: GOLDDE 0x0043a610 */
 void d3_SetFogRange(float a, float b)
 {
 	float lim;
@@ -50,6 +51,7 @@ extern unsigned char g_633450;
 extern unsigned char g_fe798d;
 
 /* ADDRESS: GOLD 0x0043a6f0 */
+/* ADDRESS: GOLDDE 0x0043a6f0 */
 void d3_SetFogParameters(float fog_start, float fog_end, int fog_color)
 {
 	char on;

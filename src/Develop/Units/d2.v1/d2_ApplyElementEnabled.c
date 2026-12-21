@@ -6,6 +6,7 @@
 /* clang-format on */
 
 /* ADDRESS: GOLD 0x00475a90 */
+/* ADDRESS: GOLDDE 0x00475aa0 */
 void d2_ApplyElementEnabled(int id, int flag)
 {
 	GuiEnt* e;

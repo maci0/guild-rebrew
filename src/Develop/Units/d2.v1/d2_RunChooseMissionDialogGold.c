@@ -22,6 +22,7 @@ int d2_ChooseMission(int);
 void d2_ClearRadioGroup(int);
 void d2_FreeWindowSlot(int);
 /* ADDRESS: GOLD 0x004b4040 */
+/* ADDRESS: GOLDDE 0x004b4040 */
 int d2_RunChooseMissionDialogGold(void)
 {
 	int dialog;

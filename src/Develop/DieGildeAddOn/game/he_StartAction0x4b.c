@@ -11,6 +11,7 @@ int he_PostEntityMessage(int, int, char*, unsigned char, int, char*);
 int cm_SendSetHE(int, char*);
 
 /* ADDRESS: GOLDDETL 0x00536770 */
+/* ADDRESS: GOLDDE 0x00548110 */
 void he_StartAction0x4b(char* u)
 {
 	char text[0x400];

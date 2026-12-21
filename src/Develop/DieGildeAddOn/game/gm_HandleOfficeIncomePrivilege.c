@@ -20,6 +20,7 @@ int d2_ShowPrivilegMessage(void*, int, int);
 
 /* ADDRESS: GOLDTL 0x004f7e70 */
 /* ADDRESS: GOLDDETL 0x004e3c50 */
+/* ADDRESS: GOLDDE 0x004f5a80 */
 int gm_HandleOfficeIncomePrivilege(unsigned char* entity, int* context)
 {
 	Info info;

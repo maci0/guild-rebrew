@@ -14,6 +14,7 @@ typedef struct D3_TERRAIN_HEIGHT_GRID {
 /* SIZE 0x2c */
 
 /* ADDRESS: GOLDDETL 0x004509e0 */
+/* ADDRESS: GOLDDE 0x0045f100 */
 char d3_GridPointToWorld(D3_TERRAIN_HEIGHT_GRID* g, int x, int z, float* out)
 {
 	if (g != 0 && x >= 0 && x < g->gridWidth && z >= 0 && z < g->gridWidth) {

@@ -18,6 +18,7 @@ int d2_GetElementResourceSize(int, int*, int*);
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00475e70 */
+/* ADDRESS: GOLDDE 0x00475e80 */
 void d2_SetElementScale(int id, int scale)
 {
 	int w;

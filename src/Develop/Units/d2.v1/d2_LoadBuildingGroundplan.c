@@ -38,6 +38,7 @@ extern char* d2_GroundplanMaskSurface;
 extern int tp_d2_GroundplanSurface;
 #endif
 /* ADDRESS: GOLD 0x005224e0 */
+/* ADDRESS: GOLDDE 0x005224a0 */
 void d2_LoadBuildingGroundplan(void)
 {
 #define GROUNDPLAN_VISITED_BUILDING ((int) &d2_VisitedBuilding)
@@ -272,7 +273,8 @@ have_surface:
 						prototype_item_cursor = (short*) (building_prototype + 0x23);
 						while (prototype_item_index < 0x40) {
 							if (*prototype_item_cursor != -1) {
-								resource_root = (char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[*prototype_item_cursor & 0x7fff].kind;
+								resource_root =
+									(char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[*prototype_item_cursor & 0x7fff].kind;
 								prototype_item_id = *prototype_item_cursor & 0x7fff;
 								if ((*resource_root == 2 || *resource_root == 6) && prototype_item_id != 0xfd) {
 									if (matching_item_index == pixel_or_color_index) {
@@ -617,7 +619,8 @@ have_surface:
 						prototype_item_cursor = (short*) (building_prototype + 0x23);
 						while (prototype_item_index < 0x40) {
 							if (*prototype_item_cursor != -1) {
-								resource_root = (char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[*prototype_item_cursor & 0x7fff].kind;
+								resource_root =
+									(char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[*prototype_item_cursor & 0x7fff].kind;
 								prototype_item_id = *prototype_item_cursor & 0x7fff;
 								if ((*resource_root == 2 || *resource_root == 6) && prototype_item_id != 0xfd) {
 									if (matching_item_index == pixel_or_color_index) {

@@ -14,6 +14,7 @@ char d3_VisitSceneObjectsUntilStopped(
 );
 
 /* ADDRESS: GOLD 0x0043c670 */
+/* ADDRESS: GOLDDE 0x0043c670 */
 void d3_CleanupObjectResources(D3_OBJECT_VIEW_GOLD* o)
 {
 	char* scene;

@@ -25,6 +25,7 @@ int gm_FindHeadIconIndex(char*);
 Name6 gm_GetStatRecord(int);
 
 /* ADDRESS: GOLDDETL 0x0056a2a0 */
+/* ADDRESS: GOLDDE 0x0057bc30 */
 void d2_InitDefaultMenueProfile(void)
 {
 	Name6 r;

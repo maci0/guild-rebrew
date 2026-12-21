@@ -5,6 +5,7 @@ void d3_UpdateObjectLighting(int);
 #endif
 
 /* ADDRESS: GOLDDETL 0x0040d660 */
+/* ADDRESS: GOLDDE 0x0040d940 */
 int CreateObjectAtDummy(int* a1, char** dummy)
 {
 	char transformedPosition[0x10];

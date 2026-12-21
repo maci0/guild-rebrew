@@ -35,6 +35,7 @@ int* gm_GetEquippedCombatGear(int);
 
 /* ADDRESS: GOLDTL 0x004d06d0 */
 /* ADDRESS: GOLDDETL 0x004bd9c0 */
+/* ADDRESS: GOLDDE 0x004cf670 */
 void cut_UpdateCombatHoverTarget(void)
 {
 	float buf[4];

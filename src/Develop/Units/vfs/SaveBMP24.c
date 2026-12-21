@@ -53,6 +53,7 @@ __inline static void fill0(char* dst, int size)
 }
 /* ADDRESS: GOLD 0x00401b90 */
 /* ADDRESS: GOLDTL 0x00401ed0 */
+/* ADDRESS: GOLDDE 0x00401b90 */
 char SaveBMP24(char* path, int width, int height, unsigned char* pixels)
 {
 	BITMAPFILEHEADER header;

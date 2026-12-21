@@ -10,6 +10,7 @@ float eval_ObjektPreis2Credits(int, int);
 #endif
 
 /* ADDRESS: GOLDDETL 0x004f6b90 */
+/* ADDRESS: GOLDDE 0x005089c0 */
 float gm_GetSeasonPrice(int id, unsigned char a)
 {
 	int i;

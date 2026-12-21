@@ -3,6 +3,7 @@
 void cm_StepCommandQueue(void);
 
 /* ADDRESS: GOLDDETL 0x004e8b80 */
+/* ADDRESS: GOLDDE 0x004fa9b0 */
 void gm_CollectAllTaxes(void)
 {
 	int buf[4];

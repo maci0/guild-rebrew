@@ -25,6 +25,7 @@ void d3_VisitSceneObjects(int scene, int node, int flags, void* callback, struct
 #endif
 
 /* ADDRESS: GOLDDETL 0x0055a0d0 */
+/* ADDRESS: GOLDDE 0x0056bac0 */
 int d3_CountBuildStageMeshes(char* action)
 {
 	int best;

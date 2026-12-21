@@ -31,6 +31,7 @@ typedef struct {
 } BUILDING_SLOTS;
 
 /* ADDRESS: GOLD 0x00502eb0 */
+/* ADDRESS: GOLDDE 0x00502eb0 */
 int gm_CollectBuildingObjectSlots(unsigned char* building, void* outArg)
 {
 	BUILDING_SLOTS* out = (BUILDING_SLOTS*) outArg;

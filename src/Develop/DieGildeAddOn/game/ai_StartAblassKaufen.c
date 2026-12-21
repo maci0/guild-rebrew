@@ -20,6 +20,7 @@ int gm_HasActiveSpecialObject(void*, int);
 
 /* ADDRESS: GOLDTL 0x0049c310 */
 /* ADDRESS: GOLDDETL 0x0048ad50 */
+/* ADDRESS: GOLDDE 0x0049c8e0 */
 int ai_StartAblassKaufen(int unused, char* e, int busy, char* out, char* kind)
 {
 	int crime_severity;

@@ -63,6 +63,7 @@ void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDETL 0x00592540 */
 /* ADDRESS: GOLD 0x005a4710 */
+/* ADDRESS: GOLDDE 0x005a45c0 */
 void d2_RunDiebesgildeInfoDialog(char* p)
 {
 	int n;

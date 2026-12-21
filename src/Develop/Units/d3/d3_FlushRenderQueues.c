@@ -11,6 +11,7 @@ void d3_RadixSortRenderEntries(int count, int short_keys);
 void d3_RenderSortedTrianglesHW(void);
 void d3_RenderSortedTrianglesSW(void);
 /* ADDRESS: GOLD 0x0043b600 */
+/* ADDRESS: GOLDDE 0x0043b600 */
 void d3_FlushRenderQueues(void)
 {
 	unsigned char flag = g_633450;

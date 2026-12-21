@@ -10,6 +10,7 @@ void d3_UpdateObjectLodMesh(void*);
 void d3_InvalidateSubTreeFlags(int, int);
 
 /* ADDRESS: GOLD 0x00413040 */
+/* ADDRESS: GOLDDE 0x00413040 */
 void d3_ExpandObjectWorldBounds(float* minBounds, float* maxBounds, char* entity)
 {
 	float* corner;

@@ -12,10 +12,10 @@ typedef struct HE_ACTION {
 	char unk_60[0x0e];
 	char unk_6e[2];
 	int unk_70;
-	void *slot;
+	void* slot;
 	unsigned char flags;
 	char unk_79[3];
-	void *data;
+	void* data;
 	int data_size;
 	int unk_84;
 	int unk_88;
@@ -37,20 +37,21 @@ extern int g_6f2620;
 extern int g_7585e4;
 extern int g_623658;
 extern HE_ACTION g_6fab40[];
-extern HE_ACTION *g_74db40[];
+extern HE_ACTION* g_74db40[];
 extern Deal g_74e1e0[];
 extern int g_758ca4[];
 void he_FreeAllActions(void);
-int ls_ReadVfsDataChecked(void *outBuffer, int elementSize, int elementCount, void *streamCtx);
-void *m_alloc(unsigned int size, const char *tag);
+int ls_ReadVfsDataChecked(void* outBuffer, int elementSize, int elementCount, void* streamCtx);
+void* m_alloc(unsigned int size, const char* tag);
 /* ADDRESS: GOLDTL 0x00524b50 */
 /* ADDRESS: GOLDDETL 0x0050de20 */
 /* ADDRESS: GOLD 0x0051fbc0 */
-int ls_LoadActionsAndEvents(void *S)
+/* ADDRESS: GOLDDE 0x0051fb90 */
+int ls_LoadActionsAndEvents(void* S)
 {
-	HE_ACTION *action;
-	Deal *deal;
-	int *p;
+	HE_ACTION* action;
+	Deal* deal;
+	int* p;
 	int cnt;
 	int c2;
 	int i;
@@ -122,13 +123,13 @@ int ls_LoadActionsAndEvents(void *S)
 			if (!ls_ReadVfsDataChecked(action->unk_ac, c2, 1, S)) {
 				return 0;
 			}
-			*(void **) (action->unk_ac + 0x10) = m_alloc(0x58, "f3_alwin_t:d");
+			*(void**) (action->unk_ac + 0x10) = m_alloc(0x58, "f3_alwin_t:d");
 		}
 		else if (action->kind == 13) {
 			if (!ls_ReadVfsDataChecked(action->unk_ac, c2, 1, S)) {
 				return 0;
 			}
-			*(int *) (action->unk_ac + 0x10) = -1;
+			*(int*) (action->unk_ac + 0x10) = -1;
 			if (action->unk_70 == 6) {
 				action->unk_ac[0x24] = 0;
 			}

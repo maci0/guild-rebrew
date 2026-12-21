@@ -9,6 +9,7 @@ extern char gm_EntitySlotTable[];
 /* ADDRESS: GOLD 0x005bf640 */
 /* ADDRESS: GOLDTL 0x005cb860 */
 /* ADDRESS: GOLDDETL 0x005ad2f0 */
+/* ADDRESS: GOLDDE 0x005bf4f0 */
 unsigned int d2_CollectHostilePersonList(char* a0, int maxCount, char* a2, unsigned char* a3)
 {
 	char* h;

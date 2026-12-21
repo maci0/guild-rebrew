@@ -24,6 +24,7 @@ extern struct CUT_STATUS_SLOT g_9b4bc0[32];
 /* ADDRESS: GOLD 0x004d08c0 */
 /* ADDRESS: GOLDTL 0x004d1910 */
 /* ADDRESS: GOLDDETL 0x004bec00 */
+/* ADDRESS: GOLDDE 0x004d08c0 */
 void cut_ClearStatusOverlaySlots(void)
 {
 	int i;

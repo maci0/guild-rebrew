@@ -12,6 +12,7 @@ typedef void(__stdcall* REGISTRY_CLOSE_FN)(int);
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00410430 */
+/* ADDRESS: GOLDDE 0x00410430 */
 void io_CloseRegistryKey(int value)
 {
 	((REGISTRY_CLOSE_FN) * (void**) 0x005eb008)(value);

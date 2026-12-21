@@ -3,6 +3,7 @@
 /* clang-format on */
 
 /* ADDRESS: GOLDDETL 0x00459eb0 */
+/* ADDRESS: GOLDDE 0x00469250 */
 void d2_SetElementImage(int element, int bild)
 {
 	D2_GUI_ITEM* eintrag;

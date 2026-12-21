@@ -8,6 +8,7 @@
 extern AM_METHOD am_Methods[];
 
 /* ADDRESS: GOLDDETL 0x00483ec0 */
+/* ADDRESS: GOLDDE 0x00495a50 */
 int ai_SelectBestMethod(int who, int idx, int arg, void* out1_p, void* out2_p)
 {
 	AM_METHOD_RESULT* out1;
@@ -279,6 +280,7 @@ typedef struct Blk24 {
 /* ADDRESS: GOLDTL 0x0049cd00 */
 /* ADDRESS: GOLD 0x0049d2c0 */
 /* ADDRESS: GOLDDETL 0x0048b740 */
+/* ADDRESS: GOLDDE 0x0049d2d0 */
 int ai_StartAnschwaerzen(int unused_method, char* ent, int selection_mode, Blk24* o1, Blk24* o2)
 {
 	Blk24 b1;

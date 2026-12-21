@@ -11,6 +11,7 @@ struct s_7f4ca0 {
 #include <string.h>
 
 /* ADDRESS: GOLDDETL 0x00519380 */
+/* ADDRESS: GOLDDE 0x0052b2a0 */
 void ch_CollectContextCharacters(char* building)
 {
 	struct s_7f4ca0** next_slot;

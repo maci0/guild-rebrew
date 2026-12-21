@@ -7,6 +7,7 @@ void dd_PresentDrawingBuffer(void);
 extern int d2_ScreenSurface;
 extern char* d2_GoldUiDrawingSurface;
 /* ADDRESS: GOLD 0x0046e980 */
+/* ADDRESS: GOLDDE 0x0046e990 */
 void d2_ResetDisplaySurface(void)
 {
 	int surface_locked;

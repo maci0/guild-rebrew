@@ -12,32 +12,34 @@ int gm_AmountToUnits(int a, unsigned char k);
 void d2_SetElementValue(int id, ...);
 void d2_ApplyElementEnabled(int id, int flag);
 /* ADDRESS: GOLD 0x005da0a0 */
+/* ADDRESS: GOLDDE 0x005d9f50 */
 void d2_UpdateCardGameBetGauge(int param_1)
 {
-    if (param_1 != 0) {
-        if (d2_CardGameBetGaugeId == -1) {
-            d2_SetForm(d2_CardGameFormId, 5);
-            d2_CardGameBetGaugeId = d2_AddWindowSlider(
-                0,
-                0,
-                d2_Windows[d2_CurrentWindowId].width - 0xb4,
-                0,
-                100,
-                0x7b,
-                2,
-                d2_CurrentWindowId
-            );
-            d2_SetElementValue(
-                d2_CardGameBetGaugeId,
-                gm_AmountToUnits(g_6f35a4, (*(char*) &gm_ActiveTownIndex)),
-                gm_AmountToUnits(g_6f35a8, (*(char*) &gm_ActiveTownIndex)),
-                gm_AmountToUnits(g_6f35a4, (*(char*) &gm_ActiveTownIndex)),
-                1
-            );
-        } else {
-            d2_ApplyElementEnabled(d2_CardGameBetGaugeId, param_1);
-        }
-    }
+	if (param_1 != 0) {
+		if (d2_CardGameBetGaugeId == -1) {
+			d2_SetForm(d2_CardGameFormId, 5);
+			d2_CardGameBetGaugeId = d2_AddWindowSlider(
+				0,
+				0,
+				d2_Windows[d2_CurrentWindowId].width - 0xb4,
+				0,
+				100,
+				0x7b,
+				2,
+				d2_CurrentWindowId
+			);
+			d2_SetElementValue(
+				d2_CardGameBetGaugeId,
+				gm_AmountToUnits(g_6f35a4, (*(char*) &gm_ActiveTownIndex)),
+				gm_AmountToUnits(g_6f35a8, (*(char*) &gm_ActiveTownIndex)),
+				gm_AmountToUnits(g_6f35a4, (*(char*) &gm_ActiveTownIndex)),
+				1
+			);
+		}
+		else {
+			d2_ApplyElementEnabled(d2_CardGameBetGaugeId, param_1);
+		}
+	}
 }
 #else
 #include "Develop/DieGildeAddOn/game/game_data.h"

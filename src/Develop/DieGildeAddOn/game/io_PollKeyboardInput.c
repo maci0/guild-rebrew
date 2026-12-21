@@ -49,6 +49,7 @@ extern int io_RepeatKeyTick;
 /* ADDRESS: GOLD 0x004112e0 */
 /* ADDRESS: GOLDTL 0x004124b0 */
 /* ADDRESS: GOLDDETL 0x00411000 */
+/* ADDRESS: GOLDDE 0x004112e0 */
 void io_PollKeyboardInput(void)
 {
 	DevData ev;

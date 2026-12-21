@@ -32,6 +32,7 @@ int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDETL 0x00590ae0 */
+/* ADDRESS: GOLDDE 0x005a2b60 */
 void d2_OpenBeichteDialog(unsigned char* e)
 {
 	int flag;

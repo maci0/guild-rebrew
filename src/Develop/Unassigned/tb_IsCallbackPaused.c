@@ -3,6 +3,7 @@
 /* ADDRESS: GOLD 0x0042ea50 */
 /* ADDRESS: GOLDTL 0x0042df70 */
 /* ADDRESS: GOLDDETL 0x00427d40 */
+/* ADDRESS: GOLDDE 0x0042ea50 */
 int tb_IsCallbackPaused(TIMER_CALLBACK cb)
 {
 	int i;

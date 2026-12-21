@@ -59,6 +59,7 @@ extern void d2_DestroyForm(int);
 /* ADDRESS: GOLD 0x005cbf50 */
 /* ADDRESS: GOLDTL 0x005d81f0 */
 /* ADDRESS: GOLDDETL 0x005b9a50 */
+/* ADDRESS: GOLDDE 0x005cbe00 */
 unsigned int d2_ShowExpelWorkerDialog(char* entity, int* action)
 {
 	ExpelWorkerReq found;
@@ -142,7 +143,7 @@ unsigned int d2_ShowExpelWorkerDialog(char* entity, int* action)
 	found.cd_lo = gm_TargetPersonTypeMask;
 	found.cd_hi = gm_TargetPersonFilter;
 	found.a = 0;
-#if defined(REBREW_GOLDDETL)
+#if defined(REBREW_GOLDDETL) || defined(REBREW_GOLDDE)
 	io_FormatTextBuffer(name, 0x1ddc); /* the German v2.06 client has its own text id here */
 #else
 	io_FormatTextBuffer(name, 0x9b);

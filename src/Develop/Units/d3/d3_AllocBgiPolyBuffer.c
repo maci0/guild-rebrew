@@ -3,6 +3,7 @@
 #include "Develop/Units/vfs/vfs.h"
 
 /* ADDRESS: GOLD 0x0044f680 */
+/* ADDRESS: GOLDDE 0x0044f6b0 */
 void d3_AllocBgiPolyBuffer(void* stream, char* object)
 {
 	int* count;

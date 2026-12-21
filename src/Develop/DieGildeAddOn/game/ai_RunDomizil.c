@@ -15,6 +15,7 @@ void cm_SendCopyEntityData(char* msg);
 int amt_ExecGebaeudeBauen(int actor, char* building_spec, char* site_spec);
 
 /* ADDRESS: GOLDDETL 0x0047c7e0 */
+/* ADDRESS: GOLDDE 0x0048e370 */
 int ai_RunDomizil(char* kontext, char* ziel, char* aktion)
 {
 	char msg[0xf8];

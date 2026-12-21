@@ -45,6 +45,7 @@ void cm_RequestChangeAttribute(void);
 /* ADDRESS: GOLD 0x0047e550 */
 /* ADDRESS: GOLDTL 0x0047da10 */
 /* ADDRESS: GOLDDETL 0x0046c9d0 */
+/* ADDRESS: GOLDDE 0x0047e560 */
 void ai_StepEntityTurns(void)
 {
 	float f;

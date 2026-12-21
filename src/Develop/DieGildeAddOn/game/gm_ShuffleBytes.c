@@ -2,6 +2,7 @@ unsigned short gm_RandomMod(unsigned short n);
 
 /* ADDRESS: GOLDTL 0x00508c30 */
 /* ADDRESS: GOLDDETL 0x004f3db0 */
+/* ADDRESS: GOLDDE 0x00505be0 */
 void gm_ShuffleBytes(unsigned char count, unsigned char* arr)
 {
 	unsigned char i;

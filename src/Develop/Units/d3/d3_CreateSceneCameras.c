@@ -24,6 +24,7 @@ void d3_RegisterSceneObjectTl(char* o);
 /* ADDRESS: GOLD 0x00448910 */
 /* ADDRESS: GOLDTL 0x00444040 */
 /* ADDRESS: GOLDDETL 0x0043c320 */
+/* ADDRESS: GOLDDE 0x00448910 */
 void d3_CreateSceneCameras(void)
 {
 	d3_MegaCamera = d3_SpawnObject(3, s_67a9ac);

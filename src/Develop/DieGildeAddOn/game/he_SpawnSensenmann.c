@@ -39,6 +39,7 @@ typedef struct {
 /* ADDRESS: GOLDTL 0x00558370 */
 /* ADDRESS: GOLDDETL 0x0053e6d0 */
 /* ADDRESS: GOLD 0x005502c0 */
+/* ADDRESS: GOLDDE 0x00550070 */
 int he_SpawnSensenmann(char* action)
 {
 	int savedContext;

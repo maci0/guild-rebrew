@@ -3,6 +3,7 @@
 void ch_SetBodyAttachment(int, int, int);
 
 /* ADDRESS: GOLDDETL 0x0040c360 */
+/* ADDRESS: GOLDDE 0x0040c630 */
 int GiveObject(int* character, int* model_name)
 {
 	if (*character == 0) {

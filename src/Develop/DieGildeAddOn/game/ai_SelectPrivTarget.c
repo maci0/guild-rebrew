@@ -31,6 +31,7 @@ extern int ai_PreparePrivWerbung(int unused, int obj, void* rec, char* request, 
 
 /* ADDRESS: GOLDTL 0x004aa240 */
 /* ADDRESS: GOLDDETL 0x00498580 */
+/* ADDRESS: GOLDDE 0x004aa120 */
 unsigned int ai_SelectPrivTarget(int unused0, int entity, int unused2, char* request, int extraOut)
 {
 	SAVE_REC rec;

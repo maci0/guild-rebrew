@@ -57,6 +57,7 @@ typedef struct {
 } RAW_MAT_SEARCH_REQ;
 
 /* ADDRESS: GOLD 0x00585030 */
+/* ADDRESS: GOLDDE 0x00584d70 */
 void d2_OpenTradeSearch(unsigned char* gebaeude)
 {
 	RAW_MAT_SEARCH_REQ req;

@@ -14,6 +14,7 @@ void ch_DroppingObject(char* ev);
 
 /* ADDRESS: GOLDDETL 0x00405eb0 */
 /* ADDRESS: GOLD 0x00406170 */
+/* ADDRESS: GOLDDE 0x00406170 */
 int ch_QueueDropObjectLeft(char* e, const char* name, const char* name2, int param)
 {
 	CH_ACTION* t;

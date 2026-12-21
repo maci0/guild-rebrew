@@ -13,6 +13,7 @@ void io_FormatTextBuffer(void*, int, ...);
  * archived docs/msvc6-c-shapes.md. */
 #pragma optimize("y", off)
 /* ADDRESS: GOLDDETL 0x0049dd30 */
+/* ADDRESS: GOLDDE 0x004af8d0 */
 int hst_HandleRndNpcEinwohner(int selectionMode, int pairs, int idx, char* text, int out)
 {
 	char buf[0x200];

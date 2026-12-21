@@ -16,6 +16,7 @@ void evt_LogScriptError(char* script, unsigned int position, const char* message
 /* ADDRESS: GOLD 0x0040e0e0 */
 /* ADDRESS: GOLDTL 0x0040eff0 */
 /* ADDRESS: GOLDDETL 0x0040ddf0 */
+/* ADDRESS: GOLDDE 0x0040e0e0 */
 int AttachAnimLooped(char** character, char** animation, int* kind)
 {
 	D3_ANIMATION_OPTIONS options;

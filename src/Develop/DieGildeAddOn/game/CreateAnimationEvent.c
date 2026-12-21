@@ -10,6 +10,7 @@
 #include "Develop/DieGildeAddOn/game/ch_action_record.h"
 /* clang-format on */
 /* ADDRESS: GOLDDETL 0x004056b0 */
+/* ADDRESS: GOLDDE 0x00405970 */
 char* CreateAnimationEvent(char* owner, char* name)
 {
 	CH_ACTION_RECORD* obj;

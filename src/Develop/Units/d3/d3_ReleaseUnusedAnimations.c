@@ -4,6 +4,7 @@
 #include "Develop/Units/d3/d3_object.h"
 
 /* ADDRESS: GOLDDETL 0x0042deb0 */
+/* ADDRESS: GOLDDE 0x00434af0 */
 char d3_ReleaseUnusedAnimations(int cache_budget, int cached_bytes)
 {
 	char* animation;

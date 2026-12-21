@@ -10,6 +10,7 @@ extern char str_d3sndw_Init[];
 /* ADDRESS: GOLD 0x00417ec0 */
 /* ADDRESS: GOLDTL 0x00419480 */
 /* ADDRESS: GOLDDETL 0x004171c0 */
+/* ADDRESS: GOLDDE 0x00417ec0 */
 int d3sndw_Init(unsigned short n)
 {
 	int cnt;
@@ -110,8 +111,7 @@ int d3sndw_Init(unsigned short n)
 					}
 					/* clang-format on */
 #endif
-					for (i = 0; i < n; i++)
-					{
+					for (i = 0; i < n; i++) {
 						d3snd_ProbeSinTable[i] = sin(a);
 						a += step;
 					}

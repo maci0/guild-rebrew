@@ -65,6 +65,7 @@ extern char d2_MenuPlayerSetup[];
 /* ADDRESS: GOLD 0x00510e80 */
 /* ADDRESS: GOLDTL 0x005145a0 */
 /* ADDRESS: GOLDDETL 0x004ff040 */
+/* ADDRESS: GOLDDE 0x00510e50 */
 int ls_StartNetworkGame(char* path)
 {
 	char text[512];

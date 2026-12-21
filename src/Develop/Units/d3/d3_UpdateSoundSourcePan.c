@@ -17,6 +17,7 @@ void sb_SetVoicePan(void*, int);
  * the direction to the emitting object. */
 /* ADDRESS: GOLDTL 0x00418fb0 */
 /* ADDRESS: GOLDDETL 0x00416cf0 */
+/* ADDRESS: GOLDDE 0x004179f0 */
 void d3_UpdateSoundSourcePan(char* src)
 {
 	float pos[4];

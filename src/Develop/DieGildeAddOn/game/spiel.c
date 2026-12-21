@@ -1038,6 +1038,7 @@ void gm_GetGameTime(struct blk14* out)
 
 /* ADDRESS: GOLDDETL 0x004ec9c0 */
 /* ADDRESS: SERVERDE 0x10014570 */
+/* ADDRESS: GOLDDE 0x004fe7f0 */
 void gm_ResetAllEntities(void)
 {
 	int i;
@@ -1060,6 +1061,7 @@ void gm_ResetAllEntities(void)
 
 /* ADDRESS: GOLDDETL 0x004eca00 */
 /* ADDRESS: SERVERDE 0x100145b0 */
+/* ADDRESS: GOLDDE 0x004fe830 */
 void gm_CleanupObjectEntities(void)
 {
 	int i;
@@ -1102,6 +1104,7 @@ void gm_CleanupObjectEntities(void)
 
 /* ADDRESS: GOLDDETL 0x004ecb50 */
 /* ADDRESS: SERVERDE 0x10014680 */
+/* ADDRESS: GOLDDE 0x004fe980 */
 Record* gm_FindRecordById(int id)
 {
 	int i;
@@ -1124,6 +1127,7 @@ Record* gm_FindRecordById(int id)
 
 /* ADDRESS: GOLDDETL 0x004ecb90 */
 /* ADDRESS: SERVERDE 0x100146c0 */
+/* ADDRESS: GOLDDE 0x004fe9c0 */
 void gm_CleanupAllEntities(void)
 {
 	int ent;
@@ -1157,6 +1161,7 @@ void gm_CleanupAllEntities(void)
 
 /* ADDRESS: GOLDDETL 0x004ecc20 */
 /* ADDRESS: SERVERDE 0x10014750 */
+/* ADDRESS: GOLDDE 0x004fea50 */
 int gm_ResolveEntityById(void** dynamic, void** existing, void** static_ptr, int entity_id)
 {
 	EntityQueryRecord* query_cursor;
@@ -1212,6 +1217,7 @@ int gm_ResolveEntityById(void** dynamic, void** existing, void** static_ptr, int
  * Gold needs the inventory initializer for the native stack slots. Both
  * servers rely on first-use order without it. See docs/msvc6-allocator.md. */
 /* ADDRESS: SERVERDE 0x10014830 */
+/* ADDRESS: GOLDDE 0x004ff190 */
 void gm_ObjectsAvailble(int season)
 {
 	unsigned int counted_item_ids[8];
@@ -1555,6 +1561,7 @@ float gm_GetObjektPrice(int season, int id)
 /* ADDRESS: SERVERDE 0x10014af0 */
 /* ADDRESS: GOLDTL 0x005027d0 */
 /* ADDRESS: GOLDDETL 0x004ede10 */
+/* ADDRESS: GOLDDE 0x004ffc40 */
 char* gm_FindSlotById(int market_table_index, int item_id)
 {
 	int slot_index;
@@ -1598,6 +1605,7 @@ double gm_GetTileDistance(int x1, int y1, int x2, int y2)
 /* ADDRESS: GOLD 0x004ffcc0 */
 /* ADDRESS: GOLDDETL 0x004ede90 */
 /* ADDRESS: SERVERDE 0x10014b40 */
+/* ADDRESS: GOLDDE 0x004ffcc0 */
 void* gm_NextEntityQueryMatch(void)
 {
 	unsigned short* current;
@@ -1958,6 +1966,7 @@ query_tail:
 /* ADDRESS: GOLD 0x004fffc0 */
 /* ADDRESS: GOLDDETL 0x004ee190 */
 /* ADDRESS: SERVERDE 0x10014e40 */
+/* ADDRESS: GOLDDE 0x004fffc0 */
 char* gm_AllocateObjectSlot(void)
 {
 	char* node;
@@ -1981,6 +1990,7 @@ char* gm_AllocateObjectSlot(void)
  * Returns 0 on success, -1 if the list is empty, -2 if the id is not found.
  * Also decrements the global query limit counter. */
 /* ADDRESS: GOLDDETL 0x004ee1c0 */
+/* ADDRESS: GOLDDE 0x004ffff0 */
 int gm_RemoveObjectByType(int a, int b)
 {
 	LinkedNode** head;
@@ -2021,6 +2031,7 @@ int gm_RemoveObjectByType(int a, int b)
 }
 /* ADDRESS: GOLDDETL 0x004ee250 */
 /* ADDRESS: SERVERDE 0x10014f00 */
+/* ADDRESS: GOLDDE 0x00500080 */
 void gm_ClearObjektResources(LinkedNode* node)
 {
 #if defined(REBREW_SERVERDE)
@@ -2045,6 +2056,7 @@ void gm_ClearObjektResources(LinkedNode* node)
 #endif
 /* ADDRESS: GOLDDETL 0x004ee290 */
 /* ADDRESS: SERVERDE 0x10014f10 */
+/* ADDRESS: GOLDDE 0x005000c0 */
 int gm_RemoveLinkedNodeById(GM_REMOVE_LINKED_NODE_PARAMS)
 {
 	LinkedNode** head;
@@ -2084,6 +2096,7 @@ int gm_RemoveLinkedNodeById(GM_REMOVE_LINKED_NODE_PARAMS)
 
 /* ADDRESS: GOLDDETL 0x004ee310 */
 /* ADDRESS: SERVERDE 0x10014f90 */
+/* ADDRESS: GOLDDE 0x00500140 */
 int gm_FreeObjectListRecursive(LinkedNode** head)
 {
 	LinkedNode* node;
@@ -2139,6 +2152,7 @@ char* d3_SpawnModelObject(char*, float*, float*, char*);
 /* ADDRESS: GOLDTL 0x00502fe0 */
 /* ADDRESS: GOLDDETL 0x004ee360 */
 /* ADDRESS: SERVERDE 0x10014fe0 */
+/* ADDRESS: GOLDDE 0x00500190 */
 char* gm_AllocObjekt(int parent_id, int type, int amount)
 {
 	void* dynamic;
@@ -2517,6 +2531,7 @@ void* gm_QueryEntities(int list, int arg_count, int filter_kind, int object_type
 /* ADDRESS: GOLDTL 0x005037c0 */
 /* ADDRESS: GOLD 0x00500970 */
 /* ADDRESS: GOLDDETL 0x004eeb40 */
+/* ADDRESS: GOLDDE 0x00500970 */
 int gm_AddObjekt(int parent_entity_id, int object_type, int amount)
 {
 	char* object_list_head;
@@ -2613,6 +2628,7 @@ int gm_SubObjekt(int parent_entity_id, int object_type, int amount)
 
 /* ADDRESS: GOLDDETL 0x004eecb0 */
 /* ADDRESS: SERVERDE 0x10015660 */
+/* ADDRESS: GOLDDE 0x00500ae0 */
 int gm_SubObjectNoKill(int parent_entity_id, int object_type, int amount)
 {
 	char* object_list_head;
@@ -2684,6 +2700,7 @@ char* gm_FindTavernServing(int item)
 }
 
 /* ADDRESS: GOLDDETL 0x004ef1d0 */
+/* ADDRESS: GOLDDE 0x00501000 */
 void* gm_FindKind47ByOwner(int owner)
 {
 	void* entry;
@@ -2728,6 +2745,7 @@ void* gm_FindKind47ByOwner(int owner)
 
 /* ADDRESS: GOLDDETL 0x004ef200 */
 /* ADDRESS: SERVERDE 0x10015710 */
+/* ADDRESS: GOLDDE 0x00501030 */
 void* gm_FindNextFilteredEntity(void)
 {
 	unsigned char* list_head;
@@ -2836,6 +2854,7 @@ void* gm_FindNextFilteredEntity(void)
  * Returns the first filtered entity. */
 /* ADDRESS: GOLDDETL 0x004ef360 */
 /* ADDRESS: SERVERDE 0x10015870 */
+/* ADDRESS: GOLDDE 0x00501190 */
 unsigned short* gm_StartFilteredEntitySearch(int arg_count, ...)
 {
 	int* arg_ptr;
@@ -2902,6 +2921,7 @@ unsigned short* gm_StartFilteredEntitySearch(int arg_count, ...)
 }
 /* ADDRESS: GOLDDETL 0x004ef480 */
 /* ADDRESS: SERVERDE 0x10015990 */
+/* ADDRESS: GOLDDE 0x005012b0 */
 char* gm_SearchStruct(void)
 {
 	EntityQueryRecord* entity_cursor;
@@ -3028,6 +3048,7 @@ void gm_AllocBuildingDefaults(unsigned char* building)
 
 /* ADDRESS: GOLDDETL 0x004ef680 */
 /* ADDRESS: SERVERDE 0x10015b60 */
+/* ADDRESS: GOLDDE 0x005014b0 */
 void gm_SetBuildingWorkerLimits(unsigned char* building)
 {
 	unsigned char* entry;
@@ -3341,6 +3362,7 @@ char* gm_AllocGebaeude(unsigned char geb_type, unsigned short owner)
 
 /* ADDRESS: GOLDDETL 0x004efeb0 */
 /* ADDRESS: SERVERDE 0x10016040 */
+/* ADDRESS: GOLDDE 0x00501ce0 */
 unsigned short* gm_SetupEntityQuery(unsigned char* entity)
 {
 	char* type_entry;
@@ -3368,6 +3390,7 @@ unsigned short* gm_SetupEntityQuery(unsigned char* entity)
 
 /* ADDRESS: GOLDDETL 0x004eff50 */
 /* ADDRESS: SERVERDE 0x100160e0 */
+/* ADDRESS: GOLDDE 0x00501d80 */
 int gm_GetBuildingTypeCategory(int building_type)
 {
 	switch (*(unsigned char*) (g_entity_type_table + building_type * 0x24d)) {
@@ -3456,6 +3479,7 @@ unsigned char* gm_FindNearestOfKind(unsigned char* self, int kind)
 
 /* ADDRESS: GOLDDETL 0x004f01f0 */
 /* ADDRESS: SERVERDE 0x100161a0 */
+/* ADDRESS: GOLDDE 0x00502020 */
 void* gm_SearchTable67(int id)
 {
 	char* query_cursor;
@@ -3510,6 +3534,7 @@ int gm_IsWarehouse(unsigned char* building)
 
 /* ADDRESS: GOLDDETL 0x004f06f0 */
 /* ADDRESS: SERVERDE 0x100161e0 */
+/* ADDRESS: GOLDDE 0x00502520 */
 int gm_CheckEntityType(unsigned char* entity_ptr)
 {
 	char* type_entry;
@@ -3698,6 +3723,7 @@ unsigned char d3_CollectEntityStageMeshNode(char* obj, char* list)
 /* ADDRESS: GOLDTL 0x005059b0 */
 /* ADDRESS: GOLD 0x00502b60 */
 /* ADDRESS: GOLDDETL 0x004f0d30 */
+/* ADDRESS: GOLDDE 0x00502b60 */
 void gm_AssignBuildingOwner(Estate* building, unsigned short owner, int slot)
 {
 	char* rec;
@@ -3792,6 +3818,7 @@ void gm_AssignBuildingOwner(Estate* building, unsigned short owner, int slot)
 
 /* ADDRESS: GOLDDETL 0x004f1380 */
 /* ADDRESS: SERVERDE 0x10016370 */
+/* ADDRESS: GOLDDE 0x005031b0 */
 char* gm_AllocRaum(char* geb, int obj_id)
 {
 	char* obj;
@@ -4164,6 +4191,7 @@ void gm_KillSpieler(int slotIndex, int removeMode)
 
 /* ADDRESS: GOLDDETL 0x004f2050 */
 /* ADDRESS: SERVERDE 0x100167e0 */
+/* ADDRESS: GOLDDE 0x00503e80 */
 void gm_KillAllSpieler(void)
 {
 	int i;
@@ -4220,6 +4248,7 @@ int gm_IsInRange(int x)
 
 /* ADDRESS: GOLDDETL 0x004f2120 */
 /* ADDRESS: SERVERDE 0x10016860 */
+/* ADDRESS: GOLDDE 0x00503f50 */
 int gm_EntityClassCheck(int type)
 {
 	switch (type) {
@@ -4552,6 +4581,7 @@ int gm_GetRangeStatId(int range, int level)
 
 /* ADDRESS: GOLDDETL 0x004f2680 */
 /* ADDRESS: SERVERDE 0x100168b0 */
+/* ADDRESS: GOLDDE 0x005044b0 */
 int gm_CheckStatLevel(int entity_idx, int stat_id)
 {
 	int idx;
@@ -4640,6 +4670,7 @@ void gm_RingGuildHallBell(int guild)
 
 /* ADDRESS: GOLDDETL 0x004f2ca0 */
 /* ADDRESS: SERVERDE 0x10016910 */
+/* ADDRESS: GOLDDE 0x00504ad0 */
 int gm_MapEntityStatRange(int stat_id)
 {
 	switch (stat_id) {
@@ -4825,6 +4856,7 @@ int gm_MapItemPairRange(unsigned int item)
  */
 /* ADDRESS: GOLDDETL 0x004f2eb0 */
 /* ADDRESS: SERVERDE 0x10016a40 */
+/* ADDRESS: GOLDDE 0x00504ce0 */
 int gm_GetOppositeStatIndex(int stat_id)
 {
 	int result;
@@ -4965,6 +4997,7 @@ void gm_ShuffleBytes(unsigned char n, unsigned char* arr)
 
 /* ADDRESS: GOLDDETL 0x004f3f70 */
 /* ADDRESS: SERVERDE 0x10016b60 */
+/* ADDRESS: GOLDDE 0x00505da0 */
 char gm_RandomStatModifier(char stat_value)
 {
 	char result;
@@ -4988,6 +5021,7 @@ char gm_RandomStatModifier(char stat_value)
  * matching entity, or 0 if not found. */
 #if defined(REBREW_SERVER) || defined(REBREW_GOLD)
 /* ADDRESS: SERVERDE 0x10016bb0 */
+/* ADDRESS: GOLDDE 0x00505df0 */
 int gm_LookupEntityRecordById(int search_id)
 {
 	char* base_cursor;
@@ -5234,6 +5268,7 @@ short* gm_GetEntityTableEntry(char* param)
 /* ADDRESS: GOLD 0x00506430 */
 /* ADDRESS: GOLDDETL 0x004f4600 */
 /* ADDRESS: SERVERDE 0x10016bf0 */
+/* ADDRESS: GOLDDE 0x00506430 */
 short* gm_GetEntityTableEntry(char* param)
 {
 	char type;
@@ -6111,6 +6146,7 @@ int gm_AmountToUnitsById(int amount, int id)
 }
 
 /* ADDRESS: GOLDDETL 0x004f6830 */
+/* ADDRESS: GOLDDE 0x00508660 */
 int gm_QueryEntitySum(int entity, unsigned int obj_type)
 {
 	short* ent;
@@ -6947,6 +6983,7 @@ int gm_GetTypeProductValue(int type_index)
 
 /* ADDRESS: GOLDDETL 0x004f8030 */
 /* ADDRESS: SERVERDE 0x10018080 */
+/* ADDRESS: GOLDDE 0x00509e60 */
 int gm_AccumulateTyped2(char* entity)
 {
 	int sum;
@@ -6967,6 +7004,7 @@ int gm_AccumulateTyped2(char* entity)
 /* Client-only treasury sums (discarded). */
 
 /* ADDRESS: GOLDDETL 0x004f8080 */
+/* ADDRESS: GOLDDE 0x00509eb0 */
 int gm_SumTreasury(char* entity)
 {
 	char* r;
@@ -7006,6 +7044,7 @@ int gm_GetSeasonTreasury(char* entity, char season)
 #endif
 
 /* ADDRESS: GOLDDETL 0x004f80f0 */
+/* ADDRESS: GOLDDE 0x00509f20 */
 int gm_SumSlotTreasury(int slot)
 {
 	char* owner;
@@ -7038,6 +7077,7 @@ int gm_SumSlotTreasury(int slot)
 
 /* ADDRESS: GOLDDETL 0x004f8150 */
 /* ADDRESS: SERVERDE 0x100180d0 */
+/* ADDRESS: GOLDDE 0x00509f80 */
 int gm_EntityQuerySum(int entity)
 {
 	int sum;
@@ -7084,6 +7124,7 @@ short* gm_ResolveEntityRecord(short* entity)
 
 /* ADDRESS: GOLDDETL 0x004f8220 */
 /* ADDRESS: SERVERDE 0x10018140 */
+/* ADDRESS: GOLDDE 0x0050a050 */
 short* gm_ResolveParentEntity(short* entity)
 {
 	void* dynamic_ent;
@@ -7126,6 +7167,7 @@ unsigned short gm_ResolveEntitySlot(short* entity)
 
 /* ADDRESS: GOLDDETL 0x004f8280 */
 /* ADDRESS: SERVERDE 0x100181a0 */
+/* ADDRESS: GOLDDE 0x0050a0b0 */
 unsigned short gm_GetEntityType(short* entity)
 {
 	void* dynamic_ent;
@@ -7145,6 +7187,7 @@ unsigned short gm_GetEntityType(short* entity)
 
 /* ADDRESS: GOLDDETL 0x004f82c0 */
 /* ADDRESS: SERVERDE 0x100181e0 */
+/* ADDRESS: GOLDDE 0x0050a0f0 */
 int gm_EntityAccumulate(void* entity)
 {
 	int result;
@@ -7176,6 +7219,7 @@ int gm_EntityAccumulate(void* entity)
 
 /* ADDRESS: GOLDDETL 0x004f8810 */
 /* ADDRESS: SERVERDE 0x10018240 */
+/* ADDRESS: GOLDDE 0x0050a640 */
 int gm_CalcPersonWealth(unsigned short raw_idx)
 {
 	unsigned short idx;
@@ -7311,6 +7355,7 @@ int gm_GetWorkshopStock(char* building, void* stock)
 
 /* ADDRESS: GOLDDETL 0x004f8cc0 */
 /* ADDRESS: SERVERDE 0x10018330 */
+/* ADDRESS: GOLDDE 0x0050aaf0 */
 int gm_GetMsgField(char* msg, char* pkt)
 {
 	unsigned short type;
@@ -7477,6 +7522,7 @@ void* gm_QueryEntities(int container_id, int arg_count, ...);
 /* ADDRESS: GOLDTL 0x0050e000 */
 /* ADDRESS: GOLD 0x0050ab80 */
 /* ADDRESS: GOLDDETL 0x004f8d50 */
+/* ADDRESS: GOLDDE 0x0050ab80 */
 int gm_eval_SlotVoll(char* obj, int item_id, int requested)
 {
 	char* pkt;
@@ -7626,6 +7672,7 @@ int gm_GetStoreRoom(char* store, int item, int limit)
  * so they all fall into `return ((cap < 0) - 1) & cap;`. */
 /* ADDRESS: GOLDDETL 0x004f8f40 */
 /* ADDRESS: SERVERDE 0x10018500 */
+/* ADDRESS: GOLDDE 0x0050ad70 */
 int gm_CheckInventoryCapacity(char* obj, int entity_index, int requested)
 {
 	int list[8];

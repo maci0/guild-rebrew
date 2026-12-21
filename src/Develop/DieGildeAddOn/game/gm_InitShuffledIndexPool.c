@@ -2,6 +2,7 @@
 
 int gm_GenerateShuffledIndices(int, int);
 
+/* ADDRESS: GOLDDE 0x004de5e0 */
 void gm_InitShuffledIndexPool(int count)
 {
 	gm_GenerateShuffledIndices(count, 0x92bcc0);

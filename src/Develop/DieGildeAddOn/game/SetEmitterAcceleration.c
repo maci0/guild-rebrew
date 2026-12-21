@@ -19,6 +19,7 @@ void evt_LogScriptError(void*, int, char*);
 /* ADDRESS: GOLDTL 0x004102a0 */
 /* ADDRESS: GOLDDETL 0x0040f0a0 */
 /* ADDRESS: GOLD 0x0040f390 */
+/* ADDRESS: GOLDDE 0x0040f390 */
 int SetEmitterAcceleration(void** emitter, int* x, int* y, int* z)
 {
 	char* p;

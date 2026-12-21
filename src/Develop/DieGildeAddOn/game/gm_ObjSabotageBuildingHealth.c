@@ -56,6 +56,7 @@ void io_FormatTextBuffer(char*, int, ...);
 void he_PostEntityMessage(int, int, char*, int, int, int);
 
 /* ADDRESS: GOLDDETL 0x005bf750 */
+/* ADDRESS: GOLDDE 0x005d1b30 */
 int gm_ObjSabotageBuildingHealth(unsigned char* obj, int* arg)
 {
 	Unit* q;

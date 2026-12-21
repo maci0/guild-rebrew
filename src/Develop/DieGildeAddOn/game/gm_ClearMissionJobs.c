@@ -9,6 +9,7 @@
 #include <string.h>
 /* clang-format on */
 
+/* ADDRESS: GOLDDE 0x004b39f0 */
 int gm_ClearMissionJobs(void)
 {
 	memset(gm_MissionJobs, 0, 0x1200);

@@ -87,6 +87,7 @@ void he_PostEntityMessage(int, int, char*, int, int, char*);
 void he_FreeAction(Order*);
 
 /* ADDRESS: GOLDDETL 0x00531de0 */
+/* ADDRESS: GOLDDE 0x005437c0 */
 void he_UpdateFest(Order* o)
 {
 	char msg[0x800];

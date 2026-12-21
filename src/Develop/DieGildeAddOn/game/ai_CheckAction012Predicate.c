@@ -48,6 +48,7 @@ unsigned short gm_RandomMod(int n);
 
 /* ADDRESS: GOLDDETL 0x00496bd0 */
 /* ADDRESS: GOLD 0x004a8760 */
+/* ADDRESS: GOLDDE 0x004a8760 */
 int ai_CheckAction012Predicate(int unused1, Ent* e, Req* req, int unused4, Order* out)
 {
 	Ent* candidate_entity;

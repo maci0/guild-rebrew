@@ -15,6 +15,7 @@ void init_SetPflanzenMap(char*, int);
 /* ADDRESS: GOLD 0x004c9520 */
 /* ADDRESS: GOLDTL 0x004ca0c0 */
 /* ADDRESS: GOLDDETL 0x004b78a0 */
+/* ADDRESS: GOLDDE 0x004c9520 */
 int plt_ExecutePlantSlotCommand(int cmd, char* result)
 {
 	char status;

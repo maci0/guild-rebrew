@@ -39,6 +39,7 @@ int d2_ShowWirtshausRoundResultTail();
 /* ADDRESS: GOLD 0x00597f50 */
 /* ADDRESS: GOLDTL 0x005a1130 */
 /* ADDRESS: GOLDDETL 0x00585fb0 */
+/* ADDRESS: GOLDDE 0x00597e70 */
 int d2_ShowWirtshausRoundResult(char* a0, int window)
 {
 	char* self;

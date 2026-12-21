@@ -4,6 +4,7 @@ extern int* d2_TutorialState;
 /* clang-format on */
 
 /* ADDRESS: GOLDDETL 0x00564a90 */
+/* ADDRESS: GOLDDE 0x00576460 */
 int d2_CanCloseWindowDuringTutorial(void)
 {
 	int* p;

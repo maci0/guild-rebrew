@@ -35,6 +35,7 @@ unsigned short* gm_FindEntityActiveItem(char* entity);
 #define HUD_CONTROL_SELECTION(id) (d2_Controls[id].f28)
 #define HUD_CONTROL_VALUE(id) (d2_Controls[id].f08)
 /* ADDRESS: GOLD 0x004cf9c0 */
+/* ADDRESS: GOLDDE 0x004cf9c0 */
 void d2_UpdateCombatUnitHud(void)
 {
 	char buf[0x100];

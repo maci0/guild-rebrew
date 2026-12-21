@@ -22,6 +22,7 @@ HE_ACTION_RECORD* he_StartHandlungSearch(int a0, int a1, int a2, int a3, int a4)
 /* ADDRESS: GOLDTL 0x0049bfa0 */
 /* ADDRESS: GOLD 0x0049c560 */
 /* ADDRESS: GOLDDETL 0x0048a9e0 */
+/* ADDRESS: GOLDDE 0x0049c570 */
 int ai_StartSpionage(int code, short* target, int zero, char* out1, char* out2)
 {
 	int mask;

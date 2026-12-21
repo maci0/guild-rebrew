@@ -3,6 +3,7 @@ unsigned short* gm_StartFilteredEntitySearch(int arg_count, ...);
 /* ADDRESS: GOLD 0x0048f240 */
 /* ADDRESS: GOLDTL 0x0048e7f0 */
 /* ADDRESS: GOLDDETL 0x0047d6c0 */
+/* ADDRESS: GOLDDE 0x0048f250 */
 int ai_CheckSculptureEligibility(char* entity, unsigned short** out)
 {
 	unsigned short* building;

@@ -4,6 +4,7 @@ void* d3_AllocTextureSlot(int c, int* out);
 
 extern int d3_TextureCount;
 
+/* ADDRESS: GOLDDE 0x004613b0 */
 int* d3_CreateHardwareTexture(
 	char* name,
 	int texSize,

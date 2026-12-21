@@ -20,6 +20,7 @@ extern void d2_DestroyForm(void* obj);
 
 /* ADDRESS: GOLDTL 0x004b5630 */
 /* ADDRESS: GOLDDETL 0x004a38c0 */
+/* ADDRESS: GOLDDE 0x004b5460 */
 void d2_RunMissionBriefingDialog(int mission, unsigned loopFlags)
 {
 	char buf[256];

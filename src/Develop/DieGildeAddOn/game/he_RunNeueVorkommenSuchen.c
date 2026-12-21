@@ -13,6 +13,7 @@ void he_FreeAction(char*);
 #endif
 
 /* ADDRESS: GOLDDETL 0x00558d20 */
+/* ADDRESS: GOLDDE 0x0056a710 */
 void he_RunNeueVorkommenSuchen(char* e)
 {
 	int id;

@@ -2,6 +2,7 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* clang-format on */
 /* ADDRESS: GOLD 0x0052ea60 */
+/* ADDRESS: GOLDDE 0x0052ea30 */
 void d2_UpdateWindowSpriteBounds(int index)
 {
 	int offset;

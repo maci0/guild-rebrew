@@ -15,6 +15,7 @@ extern struct hm_6a2900 gm_DaylightPhaseSchedule[6];
 int gm_GetSeason(int);
 
 /* ADDRESS: GOLDDETL 0x00513aa0 */
+/* ADDRESS: GOLDDE 0x00525a00 */
 void gm_UpdateDaylightSchedule(int date)
 {
 	int season;

@@ -32,6 +32,7 @@ int ai_SelectThemaPredigt(PredigtEntityRecord*, int);
 
 /* ADDRESS: GOLDTL 0x0054a6a0 */
 /* ADDRESS: GOLDDETL 0x00530b80 */
+/* ADDRESS: GOLDDE 0x00542590 */
 void he_RunPredigt(int action)
 {
 	int action_id;
@@ -137,24 +138,24 @@ void he_RunPredigt(int action)
 				((HE_ACTION_RECORD*) action_id)->pending_command_id = cm_SendSetHE(1, action_id);
 			}
 			else {
-			gm_AddTime(action_id + 0x52, 0x18, 0, 0);
-			((HE_ACTION_RECORD*) action_id)->f_56.u16 = 7;
-			((HE_ACTION_RECORD*) action_id)->pending_command_id = cm_SendSetHE(0, action_id);
+				gm_AddTime(action_id + 0x52, 0x18, 0, 0);
+				((HE_ACTION_RECORD*) action_id)->f_56.u16 = 7;
+				((HE_ACTION_RECORD*) action_id)->pending_command_id = cm_SendSetHE(0, action_id);
 			}
 		}
 		else if (preaching_object) {
 			if (ai_SelectThemaPredigt(
-				&gm_EntitySlotTable[((BUILDING_RECORD*) building_record)->slot_index.u16],
-				preaching_object
-			)) {
+					&gm_EntitySlotTable[((BUILDING_RECORD*) building_record)->slot_index.u16],
+					preaching_object
+				)) {
 				gm_AddTime(action_id + 0x52, 1, 0, 0);
 				((HE_ACTION_RECORD*) action_id)->pending_command_id = cm_SendSetHE(1, action_id);
 				return;
 			}
 			else {
-			gm_AddTime(action_id + 0x52, 0x18, 0, 0);
-			((HE_ACTION_RECORD*) action_id)->f_56.u16 = 7;
-			((HE_ACTION_RECORD*) action_id)->pending_command_id = cm_SendSetHE(0, action_id);
+				gm_AddTime(action_id + 0x52, 0x18, 0, 0);
+				((HE_ACTION_RECORD*) action_id)->f_56.u16 = 7;
+				((HE_ACTION_RECORD*) action_id)->pending_command_id = cm_SendSetHE(0, action_id);
 			}
 		}
 		else {

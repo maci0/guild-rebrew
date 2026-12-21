@@ -1,11 +1,12 @@
+#include "Develop/Units/d3/d3_animation.h"
+#include "Develop/Units/vfs/vfs.h"
+
 #include <stdarg.h>
 #include <stdio.h>
 #include <string.h>
-
-#include "Develop/Units/d3/d3_animation.h"
-#include "Develop/Units/vfs/vfs.h"
 /* ADDRESS: GOLDTL 0x00404b60 */
 /* ADDRESS: GOLDDETL 0x00404090 */
+/* ADDRESS: GOLDDE 0x00404360 */
 void d3_PreloadLowPolyAnims(char* obj, int n, ...)
 {
 	D3_ANIMATION_OPTIONS opt;
@@ -16,7 +17,8 @@ void d3_PreloadLowPolyAnims(char* obj, int n, ...)
 
 	va_start(ap, n);
 	for (i = n; i > 0; i--) {
-		char* name; char* animation;
+		char* name;
+		char* animation;
 		name = va_arg(ap, char*);
 		if (*name == 0) {
 			continue;
@@ -42,5 +44,3 @@ void d3_PreloadLowPolyAnims(char* obj, int n, ...)
 	}
 	va_end(ap);
 }
-
-

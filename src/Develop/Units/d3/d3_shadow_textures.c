@@ -53,6 +53,7 @@ extern int g_fb9260;
 /* ADDRESS: GOLD 0x0045abb0 */
 /* ADDRESS: GOLDTL 0x00456590 */
 /* ADDRESS: GOLDDETL 0x0044bd50 */
+/* ADDRESS: GOLDDE 0x0045abc0 */
 int d3_BindShadowMapTexture(Tex* t, int* owner, char flag, unsigned int id, int x8)
 {
 	Col c;
@@ -98,6 +99,7 @@ int d3_BindShadowMapTexture(Tex* t, int* owner, char flag, unsigned int id, int 
 /* ADDRESS: GOLD 0x0045ac50 */
 /* ADDRESS: GOLDTL 0x00456630 */
 /* ADDRESS: GOLDDETL 0x0044bdf0 */
+/* ADDRESS: GOLDDE 0x0045ac60 */
 int d3_AcquireCachedShadowTexture(int a, char b, unsigned int key, unsigned int stamp, int unused)
 {
 	D3_SHADOW_TEX_CACHE_SLOT* s;
@@ -146,6 +148,7 @@ extern int d3_ShadowSupermapDepth;
 extern unsigned int d3_ShadowTextureSize;
 
 /* ADDRESS: GOLD 0x0045ad70 */
+/* ADDRESS: GOLDDE 0x0045ad80 */
 void d3_InitShadowSystem(
 	unsigned int minSize,
 	unsigned int maxSize,
@@ -205,6 +208,7 @@ void d3s_FreeCache(void);
 void d3sm_Destroy(void*);
 
 /* ADDRESS: GOLD 0x0045aed0 */
+/* ADDRESS: GOLDDE 0x0045aee0 */
 void d3_ShutdownShadowSystem(void)
 {
 	g_fb91dc = 0;
@@ -224,6 +228,7 @@ void d3_ShutdownShadowSystem(void)
 	}
 }
 
+/* ADDRESS: GOLDDE 0x0045af50 */
 char d3_BuildShadowLodMesh(unsigned int* map, int* bounds, float* uv, int* outMesh, int tex, unsigned int color)
 {
 	float ox, oy, oz, sx, sy, sz;
@@ -419,6 +424,7 @@ char d3_BuildShadowLodMesh(unsigned int* map, int* bounds, float* uv, int* outMe
 	return built;
 }
 
+/* ADDRESS: GOLDDE 0x0045b510 */
 char d3_BuildShadowGridMesh(
 	int* bounds,
 	int stride,
@@ -574,6 +580,7 @@ char d3_BuildShadowGridMesh(
 	return 1;
 }
 
+/* ADDRESS: GOLDDE 0x0045b8d0 */
 char d3_SubmitShadowDecal(int* decal, void* lodMap)
 {
 	int drawData;

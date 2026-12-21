@@ -86,6 +86,7 @@ int gm_GetMsgField(char*, char*);
 /* Advances the active message of the player object through its states. */
 /* ADDRESS: GOLDTL 0x00569ff0 */
 /* ADDRESS: GOLDDETL 0x00550030 */
+/* ADDRESS: GOLDDE 0x00561a20 */
 void he_RunEinbruch(char* aktions_rec)
 {
 	int* charakter_id_cursor;

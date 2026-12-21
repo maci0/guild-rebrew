@@ -5,6 +5,7 @@
 /* clang-format on */
 
 /* ADDRESS: GOLD 0x00476850 */
+/* ADDRESS: GOLDDE 0x00476860 */
 void d2_FreeOverlaySprite(void* node)
 {
 	int i;

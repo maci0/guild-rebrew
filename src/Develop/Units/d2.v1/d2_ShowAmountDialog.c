@@ -16,6 +16,7 @@ int main_RunFrameLoop(void*, int);
 void d2_CloseWindow(int);
 
 /* ADDRESS: GOLDDETL 0x00521af0 */
+/* ADDRESS: GOLDDE 0x00533740 */
 void d2_ShowAmountDialog(void)
 {
 	int w;

@@ -6,6 +6,7 @@
 /* clang-format on */
 
 /* ADDRESS: GOLDDETL 0x00480d70 */
+/* ADDRESS: GOLDDE 0x00492900 */
 int ai_EvalStrafrechtLaw19(char* actor, int unused, int* out)
 {
 	GM_LAW_ENTRY info;

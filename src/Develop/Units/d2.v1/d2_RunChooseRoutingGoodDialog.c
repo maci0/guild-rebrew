@@ -46,6 +46,7 @@ typedef struct D2_ROUTE_NODE {
 
 /* ADDRESS: GOLDTL 0x004bea00 */
 /* ADDRESS: GOLDDETL 0x004ac580 */
+/* ADDRESS: GOLDDE 0x004be180 */
 int d2_RunChooseRoutingGoodDialog(int ctx, D2_ROUTE_NODE* list)
 {
 	D2_ROUTE_NODE* node;

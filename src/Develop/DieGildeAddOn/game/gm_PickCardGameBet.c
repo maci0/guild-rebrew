@@ -23,6 +23,7 @@ unsigned short gm_RandomMod(short);
 /* ADDRESS: GOLD 0x004a86f0 */
 /* ADDRESS: GOLDTL 0x004a8810 */
 /* ADDRESS: GOLDDETL 0x00496b60 */
+/* ADDRESS: GOLDDE 0x004a86f0 */
 void gm_PickCardGameBet(void)
 {
 	if (((CardGameState*) gm_CardGameState)->activeSlot != 0) {

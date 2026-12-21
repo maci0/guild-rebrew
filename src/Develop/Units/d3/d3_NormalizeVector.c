@@ -7,6 +7,7 @@ extern float flt_1_0;
 
 /* ADDRESS: GOLDTL 0x004518a0 */
 /* ADDRESS: GOLDDETL 0x00447480 */
+/* ADDRESS: GOLDDE 0x00454560 */
 void d3_NormalizeVector(float* v)
 {
 	float x;

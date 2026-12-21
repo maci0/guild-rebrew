@@ -23,6 +23,7 @@ int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short
 void d3_FocusCameraOnEntity();
 
 /* ADDRESS: GOLDDETL 0x0057f2b0 */
+/* ADDRESS: GOLDDE 0x00591170 */
 void d2_HandleEntityChooser(void)
 {
 	Query q;

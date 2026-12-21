@@ -3,6 +3,7 @@ int(__stdcall* f2_5eb218)(int, int);
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x005316a0 */
+/* ADDRESS: GOLDDE 0x00531670 */
 void main_DestroyGameWindow(void)
 {
 	((int(__stdcall*)(int)) * (void**) 0x5eb25c)(*(int*) 0x6f2588);

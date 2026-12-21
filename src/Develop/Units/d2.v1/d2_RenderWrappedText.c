@@ -4,6 +4,7 @@ extern int d2_SuppressTextOutput;
 extern char* d2_FileObjTable;
 
 /* ADDRESS: GOLD 0x0046f190 */
+/* ADDRESS: GOLDDE 0x0046f1a0 */
 int d2_RenderWrappedText(void)
 {
 	char lines[1536];

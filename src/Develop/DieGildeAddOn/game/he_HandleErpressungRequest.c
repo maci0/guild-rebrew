@@ -3,6 +3,7 @@
 void io_FormatTextBuffer(void*, int, int);
 
 /* ADDRESS: GOLDDETL 0x004e3360 */
+/* ADDRESS: GOLDDE 0x004f5190 */
 int he_HandleErpressungRequest(void* entity, void* request)
 {
 	int mode;

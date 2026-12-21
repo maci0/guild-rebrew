@@ -20,6 +20,7 @@ void m_FreeTracked(void* p);
  * rows. Any short read frees both tables again. */
 /* ADDRESS: GOLDTL 0x004ed800 */
 /* ADDRESS: GOLDDETL 0x004d9c50 */
+/* ADDRESS: GOLDDE 0x004eba80 */
 int ahm_LoadAlchemyData(void)
 {
 	void* f;

@@ -6,6 +6,7 @@ extern int he_AssassinActionActiveMessage;
 void d2_ShowModalMessageBox(int, int);
 
 /* ADDRESS: GOLDDETL 0x0056f5b0 */
+/* ADDRESS: GOLDDE 0x00580fe0 */
 int he_HasNoActiveAssassinAction(void* entry)
 {
 	void* match;

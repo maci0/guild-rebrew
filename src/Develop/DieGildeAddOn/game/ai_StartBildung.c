@@ -19,6 +19,7 @@ unsigned short gm_RandomMod(int);
 
 /* ADDRESS: GOLDTL 0x00495a80 */
 /* ADDRESS: GOLDDETL 0x00484520 */
+/* ADDRESS: GOLDDE 0x004960b0 */
 int ai_StartBildung(int unused, char* actorEntity, int mode, char* out1, char* out2)
 {
 	int left;
@@ -30,8 +31,13 @@ int ai_StartBildung(int unused, char* actorEntity, int mode, char* out1, char* o
 	unsigned int weight[5];
 	int buf[0x88];
 	union {
-		struct { Out495a80 extra, action; } msg;
-		struct { float ratios[6]; unsigned int count[6]; } arr;
+		struct {
+			Out495a80 extra, action;
+		} msg;
+		struct {
+			float ratios[6];
+			unsigned int count[6];
+		} arr;
 	} u;
 
 	(void) unused;
@@ -73,15 +79,20 @@ int ai_StartBildung(int unused, char* actorEntity, int mode, char* out1, char* o
 		f = (r & 2) ? (-1.0f) : 0.0f;
 		if (*(unsigned char*) (actorEntity + i + 0x80) < 0x2a) {
 			slot = 1;
-		} else if (*(unsigned char*) (actorEntity + i + 0x80) < 0x54) {
+		}
+		else if (*(unsigned char*) (actorEntity + i + 0x80) < 0x54) {
 			slot = 2;
-		} else if (*(unsigned char*) (actorEntity + i + 0x80) < 0x7e) {
+		}
+		else if (*(unsigned char*) (actorEntity + i + 0x80) < 0x7e) {
 			slot = 4;
-		} else if (*(unsigned char*) (actorEntity + i + 0x80) < 0xa8) {
+		}
+		else if (*(unsigned char*) (actorEntity + i + 0x80) < 0xa8) {
 			slot = 6;
-		} else if (*(unsigned char*) (actorEntity + i + 0x80) < 0xd2) {
+		}
+		else if (*(unsigned char*) (actorEntity + i + 0x80) < 0xd2) {
 			slot = 9;
-		} else {
+		}
+		else {
 			slot = 12;
 		}
 		/* native: fild; fadd; call _ftol (0x64d228) */
@@ -110,15 +121,20 @@ int ai_StartBildung(int unused, char* actorEntity, int mode, char* out1, char* o
 		f = (r & 2) ? (-1.0f) : 0.0f;
 		if (*(unsigned char*) (actorEntity + 0x80 + i) < 0x2a) {
 			weight[i] = 1;
-		} else if (*(unsigned char*) (actorEntity + 0x80 + i) < 0x54) {
+		}
+		else if (*(unsigned char*) (actorEntity + 0x80 + i) < 0x54) {
 			weight[i] = 2;
-		} else if (*(unsigned char*) (actorEntity + 0x80 + i) < 0x7e) {
+		}
+		else if (*(unsigned char*) (actorEntity + 0x80 + i) < 0x7e) {
 			weight[i] = 4;
-		} else if (*(unsigned char*) (actorEntity + 0x80 + i) < 0xa8) {
+		}
+		else if (*(unsigned char*) (actorEntity + 0x80 + i) < 0xa8) {
 			weight[i] = 6;
-		} else if (*(unsigned char*) (actorEntity + 0x80 + i) < 0xd2) {
+		}
+		else if (*(unsigned char*) (actorEntity + 0x80 + i) < 0xd2) {
 			weight[i] = 9;
-		} else {
+		}
+		else {
 			weight[i] = 12;
 		}
 		/* native: fild qword; fadd; call _ftol (0x64d228) */
@@ -126,12 +142,14 @@ int ai_StartBildung(int unused, char* actorEntity, int mode, char* out1, char* o
 		if (weight[i] > *(unsigned int*) (actorEntity + 0x194)) {
 			used[i] = 0;
 			left--;
-		} else {
+		}
+		else {
 			fv = (float) *(unsigned char*) (actorEntity + 0x80 + i);
 			if (fv == 252.0f) {
 				used[i] = 0;
 				left--;
-			} else {
+			}
+			else {
 				u.arr.ratios[i] = fv / (float) u.arr.count[i];
 			}
 		}
@@ -148,11 +166,13 @@ int ai_StartBildung(int unused, char* actorEntity, int mode, char* out1, char* o
 			if ((*(unsigned char*) (actorEntity + 0x1e8) & 4) == 0) {
 				return 0;
 			}
-		} else if (sel == 3) {
+		}
+		else if (sel == 3) {
 			if ((*(unsigned char*) (actorEntity + 0x1e8) & 8) == 0) {
 				return 0;
 			}
-		} else if (sel == 2) {
+		}
+		else if (sel == 2) {
 			if ((*(unsigned char*) (actorEntity + 0x1e8) & 2) == 0) {
 				return 0;
 			}
@@ -164,7 +184,8 @@ int ai_StartBildung(int unused, char* actorEntity, int mode, char* out1, char* o
 
 		if (sel == 4) {
 			slot = 0x15;
-		} else {
+		}
+		else {
 			slot = (sel == 3) ? 0x17 : 0x14;
 		}
 		if (gm_QueryEntities(*(int*) (*(char**) (actorEntity + 0x170) + 0x5d), 1, 0, slot) == 0) {

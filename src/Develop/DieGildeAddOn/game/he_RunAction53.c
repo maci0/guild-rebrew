@@ -25,6 +25,7 @@ int gm_CompareGameTime(char* first_time, pos14_7f4c00* second_time);
 void he_FreeAction(char*);
 
 /* ADDRESS: GOLDDETL 0x005329a0 */
+/* ADDRESS: GOLDDE 0x00544330 */
 void he_RunAction53(char* e)
 {
 	char* a;

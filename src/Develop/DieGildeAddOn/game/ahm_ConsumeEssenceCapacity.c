@@ -5,6 +5,7 @@ extern float flt_14400_0;
 float ahm_GetEssenceValue(char* entity, int which);
 
 /* ADDRESS: GOLDDETL 0x004d9280 */
+/* ADDRESS: GOLDDE 0x004eb0b0 */
 float ahm_ConsumeEssenceCapacity(char* entity, int which, int* cap)
 {
 	float v;

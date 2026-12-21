@@ -19,6 +19,7 @@ void d2_HideTutorialHint(void)
 
 /* ADDRESS: GOLDTL 0x005805e0 */
 /* ADDRESS: GOLDDETL 0x00566380 */
+/* ADDRESS: GOLDDE 0x00577d60 */
 void d2_CloseTutorialProgress(void)
 {
 	int dialog;
@@ -40,6 +41,7 @@ void d2_CloseTutorialProgress(void)
 
 /* ADDRESS: GOLDTL 0x005809d0 */
 /* ADDRESS: GOLDDETL 0x00566770 */
+/* ADDRESS: GOLDDE 0x00578150 */
 void d2_ResetTutorialStep(void)
 {
 	*(int*) (*(int*) TUTORIAL_STATE + 0x1c) = 0;
@@ -48,6 +50,7 @@ void d2_ResetTutorialStep(void)
 
 /* ADDRESS: GOLDTL 0x005809f0 */
 /* ADDRESS: GOLDDETL 0x00566790 */
+/* ADDRESS: GOLDDE 0x00578170 */
 int d2_IsTutorialInactive(void)
 {
 	return *(int*) &d2_TutorialActive == 0;

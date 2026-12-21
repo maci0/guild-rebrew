@@ -41,6 +41,7 @@ void cm_SendCopyEntityData(struct msg*);
 #endif
 
 /* ADDRESS: GOLDDETL 0x00536db0 */
+/* ADDRESS: GOLDDE 0x00548790 */
 void he_RunMeisterpruefungExam(char* u)
 {
 	int t;

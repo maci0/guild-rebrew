@@ -1,6 +1,5 @@
 __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 
-
 void srand(unsigned int seed);
 unsigned short gm_RandomMod(unsigned short n);
 void ahm_ShufflePlayerPrototypes(void);
@@ -16,6 +15,7 @@ int ahm_FindRecipeSlot(int p, int id);
 /* ADDRESS: GOLD 0x004ead20 */
 /* ADDRESS: GOLDTL 0x004ecaa0 */
 /* ADDRESS: GOLDDETL 0x004d8ef0 */
+/* ADDRESS: GOLDDE 0x004ead20 */
 void ahm_ResetAlchemyState(int reseed)
 {
 	if (reseed) {
@@ -35,6 +35,7 @@ void ahm_ResetAlchemyState(int reseed)
 /* ADDRESS: GOLD 0x004eadc0 */
 /* ADDRESS: GOLDTL 0x004ecb40 */
 /* ADDRESS: GOLDDETL 0x004d8f90 */
+/* ADDRESS: GOLDDE 0x004eadc0 */
 void ahm_ShufflePlayerPrototypes(void)
 {
 	int n;
@@ -58,6 +59,7 @@ void ahm_ShufflePlayerPrototypes(void)
 /* ADDRESS: GOLD 0x004eaea0 */
 /* ADDRESS: GOLDTL 0x004ecc20 */
 /* ADDRESS: GOLDDETL 0x004d9070 */
+/* ADDRESS: GOLDDE 0x004eaea0 */
 ALCHEMY_RECIPE_PROTOTYPE* ahm_PickRandomUnknownRecipe(int player)
 {
 	int step;

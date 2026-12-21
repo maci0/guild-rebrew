@@ -10,6 +10,7 @@ Res d3_CalcBoxFrustumMask(float*, float*, float*);
 typedef float* (*GOLD_BOUNDS_QUERY)(char*, char*, char*);
 
 /* ADDRESS: GOLD 0x004399e0 */
+/* ADDRESS: GOLDDE 0x004399e0 */
 Res d3_CalcObjectFrustumMask(char* object, char* model, int context)
 {
 	Res r;

@@ -23,6 +23,7 @@ void d2_SetMouseTooltip(char*);
 
 /* ADDRESS: GOLDTL 0x004d2a60 */
 /* ADDRESS: GOLDDETL 0x004bfd50 */
+/* ADDRESS: GOLDDE 0x004d1a10 */
 void cut_CleanupCombatScene(int dlg)
 {
 	int i;

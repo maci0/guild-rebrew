@@ -13,6 +13,7 @@ typedef struct {
 int gm_RandomMod(int);
 void he_FreeAction(void*);
 
+/* ADDRESS: GOLDDE 0x00548b70 */
 void he_AllocSellObjekt(void* record)
 {
 	*(S14b*) ((char*) record + 0x52) = *(S14b*) ((char*) record + 0x44);

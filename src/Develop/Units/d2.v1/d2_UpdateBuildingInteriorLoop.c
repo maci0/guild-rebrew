@@ -3,6 +3,7 @@
 void d2_ClearStatusTextSlots(void);
 int main_RunFrameLoop(void*, int);
 
+/* ADDRESS: GOLDDE 0x005a4f50 */
 void d2_UpdateBuildingInteriorLoop(void)
 {
 	int r;

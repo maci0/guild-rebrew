@@ -24,6 +24,7 @@ extern char* g_entity_type_table;
 #endif
 /* ADDRESS: GOLDTL 0x0050b840 */
 /* ADDRESS: GOLDDETL 0x004f6880 */
+/* ADDRESS: GOLDDE 0x005086b0 */
 float gm_CalcGoodBaseValue(int goodId)
 {
 	float acc;

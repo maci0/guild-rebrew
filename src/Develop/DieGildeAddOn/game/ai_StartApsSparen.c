@@ -17,6 +17,7 @@ typedef struct B18_499cc0 {
 /* ADDRESS: GOLD 0x0049a280 */
 /* ADDRESS: GOLDTL 0x00499cc0 */
 /* ADDRESS: GOLDDETL 0x00488700 */
+/* ADDRESS: GOLDDE 0x0049a290 */
 int ai_StartApsSparen(int unused, unsigned short* entity_id, int busy, B18_499cc0* out1, B18_499cc0* out2)
 {
 	B18_499cc0 b1;

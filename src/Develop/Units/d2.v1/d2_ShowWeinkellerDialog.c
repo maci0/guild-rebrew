@@ -21,6 +21,7 @@ int d2_DestroyForm(int k);
 
 /* ADDRESS: GOLDTL 0x005a06a0 */
 /* ADDRESS: GOLDDETL 0x00585520 */
+/* ADDRESS: GOLDDE 0x005973f0 */
 void d2_ShowWeinkellerDialog(void)
 {
 	char* slot;

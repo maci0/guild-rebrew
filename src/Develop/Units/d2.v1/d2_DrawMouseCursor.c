@@ -35,6 +35,7 @@ extern int io_LeftButtonHeld;
 
 /* ADDRESS: GOLDTL 0x00473a10 */
 /* ADDRESS: GOLDDETL 0x00466710 */
+/* ADDRESS: GOLDDE 0x00476f00 */
 int d2_DrawMouseCursor(int x, int y)
 {
 	int px;

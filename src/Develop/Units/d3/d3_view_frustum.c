@@ -6,6 +6,7 @@ extern float d3_FrameMinDepth;
 #include <math.h>
 
 /* ADDRESS: GOLD 0x004391d0 */
+/* ADDRESS: GOLDDE 0x004391d0 */
 void d3_UpdateViewFrustum(void)
 {
 	double angle_x;
@@ -108,6 +109,7 @@ void d3_UpdateViewFrustum(void)
 }
 
 /* ADDRESS: GOLD 0x00439650 */
+/* ADDRESS: GOLDDE 0x00439650 */
 unsigned char d3_CalcBoxFrustumMask(float* p, float* pmin, float* pmax)
 {
 	union {

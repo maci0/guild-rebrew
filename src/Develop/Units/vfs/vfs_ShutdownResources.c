@@ -62,6 +62,7 @@ extern void* g_6ed998;
 /* ADDRESS: GOLD 0x00468790 */
 /* ADDRESS: GOLDTL 0x00465850 */
 /* ADDRESS: GOLDDETL 0x00459480 */
+/* ADDRESS: GOLDDE 0x004687a0 */
 int vfs_EvictOldestCacheEntry(void)
 {
 	int i;
@@ -132,6 +133,7 @@ int vfs_EvictOldestCacheEntry(void)
 /* ADDRESS: GOLD 0x00468a80 */
 /* ADDRESS: GOLDTL 0x00465c60 */
 /* ADDRESS: GOLDDETL 0x00459890 */
+/* ADDRESS: GOLDDE 0x00468a90 */
 void vfs_ShutdownResources(void)
 {
 #if defined(REBREW_GOLD)

@@ -10,6 +10,7 @@ int sprintf(char*, char*, ...);
 /* ADDRESS: GOLD 0x004e52c0 */
 /* ADDRESS: GOLDTL 0x004e6c80 */
 /* ADDRESS: GOLDDETL 0x004d34a0 */
+/* ADDRESS: GOLDDE 0x004e52c0 */
 char* cut_GetRandSeed(void)
 {
 	char buf[0x40];

@@ -23,6 +23,7 @@ void cm_SendCopyEntityData(char* msg);
 int amt_ExecGebaeudeBauen(int actor, char* building_spec, char* site_spec);
 
 /* ADDRESS: GOLDDETL 0x0048cf00 */
+/* ADDRESS: GOLDDE 0x0049ea90 */
 int ai_RunBaumeister(char* entity, char* primary_order, char* secondary_order)
 {
 	char msg[0xf8];

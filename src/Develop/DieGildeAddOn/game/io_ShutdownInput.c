@@ -3,6 +3,7 @@
 /* clang-format on */
 
 /* ADDRESS: GOLDDETL 0x00410770 */
+/* ADDRESS: GOLDDE 0x00410a50 */
 void io_ShutdownInput(void)
 {
 	io_InputHwnd = 0;

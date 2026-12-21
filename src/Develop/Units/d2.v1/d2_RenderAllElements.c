@@ -68,6 +68,7 @@ void d2_GetElementResourceSize(int a, int* w, int* h);
 /* ADDRESS: GOLD 0x0046d3c0 */
 /* ADDRESS: GOLDTL 0x0046a110 */
 /* ADDRESS: GOLDDETL 0x0045d900 */
+/* ADDRESS: GOLDDE 0x0046d3d0 */
 void d2_RenderAllElements(int clearAll)
 {
 #if defined(REBREW_GOLD)
@@ -144,7 +145,7 @@ void d2_RenderAllElements(int clearAll)
 				child = ((D2_CONTROL_VIEW_GOLD*) e2)->parent.p;
 			}
 			if (d2_TooltipTargetElement && (((D2_CONTROL_VIEW_GOLD*) ent)->parent.s32 != d2_TooltipTargetElemId ||
-									 !*(int*) (((char*) d2_TooltipTargetElement) + 0x30))) {
+											!*(int*) (((char*) d2_TooltipTargetElement) + 0x30))) {
 				d2_SetClipRect(0, 0, d2_ViewportWidth, d2_ScreenHeight);
 				d2_DrawElementTooltip(((char*) d2_TooltipTargetElement));
 				d2_TooltipTargetElemId = ((D2_CONTROL_VIEW_GOLD*) ent)->parent.s32;

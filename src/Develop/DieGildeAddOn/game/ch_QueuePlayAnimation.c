@@ -7,6 +7,7 @@
 void ch_ExecPlayAnimation(CH_ACTION* t);
 
 /* ADDRESS: GOLDDETL 0x004054e0 */
+/* ADDRESS: GOLDDE 0x004057a0 */
 int ch_QueuePlayAnimation(char* e, const char* name, int param)
 {
 	CH_ACTION* t;

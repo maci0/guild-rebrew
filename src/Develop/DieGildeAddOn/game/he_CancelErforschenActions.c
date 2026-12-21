@@ -8,6 +8,7 @@ unsigned char* he_fn_Handlung(void);
 void cm_SendSetHE(int, unsigned char*);
 
 /* ADDRESS: GOLDDETL 0x004d95e0 */
+/* ADDRESS: GOLDDE 0x004eb410 */
 void he_CancelErforschenActions(char* object)
 {
 	unsigned char* p;

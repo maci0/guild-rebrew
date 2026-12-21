@@ -49,6 +49,7 @@ typedef struct Span14 {
 /* ADDRESS: GOLD 0x00554f00 */
 /* ADDRESS: GOLDDETL 0x005432e0 */
 /* ADDRESS: GOLDTL 0x0055d0d0 */
+/* ADDRESS: GOLDDE 0x00554cb0 */
 void he_AllocTransport(char* action)
 {
 	OBJECT_INSTANCE* query;

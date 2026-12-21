@@ -9,6 +9,7 @@ void d2_SetFormVisibility(int, int);
 int d2_OpenSeanceDialog(int, char*, int);
 
 /* ADDRESS: GOLDDETL 0x00574a80 */
+/* ADDRESS: GOLDDE 0x00586560 */
 int d2_RunSeanceMenu(int entity, char* s, int resultOut)
 {
 	int r;

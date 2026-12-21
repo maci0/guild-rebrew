@@ -7,6 +7,7 @@ unsigned short gm_RandomMod(int n);
 /* ADDRESS: GOLD 0x0049f4f0 */
 /* ADDRESS: GOLDTL 0x0049ef30 */
 /* ADDRESS: GOLDDETL 0x0048d960 */
+/* ADDRESS: GOLDDE 0x0049f4f0 */
 int ai_ScoreChangeProfession(
 	float* firstScore,
 	float* secondScore,

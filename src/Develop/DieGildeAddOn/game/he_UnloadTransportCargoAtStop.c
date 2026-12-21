@@ -24,6 +24,7 @@ int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 
 /* ADDRESS: GOLDTL 0x004c0240 */
 /* ADDRESS: GOLDDETL 0x004addc0 */
+/* ADDRESS: GOLDDE 0x004bfa40 */
 void he_UnloadTransportCargoAtStop(OBJECT_INSTANCE* transport, int town_index)
 {
 	char* route_cursor;

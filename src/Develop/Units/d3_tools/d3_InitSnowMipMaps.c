@@ -11,6 +11,7 @@ void* m_alloc(int, const char*);
 void m_FreeTracked(void*);
 
 /* ADDRESS: GOLD 0x00416980 */
+/* ADDRESS: GOLDDE 0x00416980 */
 void d3_InitSnowMipMaps(void)
 {
 	unsigned int descriptor[31];

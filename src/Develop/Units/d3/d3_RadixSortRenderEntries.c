@@ -1,6 +1,7 @@
 #include <string.h>
 
 /* ADDRESS: GOLD 0x0043b300 */
+/* ADDRESS: GOLDDE 0x0043b300 */
 void d3_RadixSortRenderEntries(unsigned int count, unsigned char short_keys)
 {
 	unsigned char* destination;

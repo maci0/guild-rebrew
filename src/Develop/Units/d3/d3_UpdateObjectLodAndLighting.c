@@ -6,6 +6,7 @@ char* d3_SelectObjectLod(char* object);
 void d3_TransformPointToView(char* object, char* camera, float* position, float* out);
 
 /* ADDRESS: GOLD 0x00452ee0 */
+/* ADDRESS: GOLDDE 0x00452ef0 */
 void d3_UpdateObjectLodAndLighting(char* o)
 {
 	float len;

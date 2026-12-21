@@ -5,10 +5,10 @@ extern char* lpObjektePROT;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
 
-
 float eval_ObjektPreis2Credits(int k, int n);
 
 /* ADDRESS: GOLDDETL 0x004f7f00 */
+/* ADDRESS: GOLDDE 0x00509d30 */
 int gm_GetTypeProductValue(int k)
 {
 	unsigned char* t;

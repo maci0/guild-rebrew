@@ -5,6 +5,7 @@ int msx_SetSamplePan(int sampleHandle, int pan);
 /* ADDRESS: GOLDDETL 0x004205e0 */
 /* ADDRESS: GOLD 0x004272f0 */
 /* ADDRESS: GOLDTL 0x00423850 */
+/* ADDRESS: GOLDDE 0x004272f0 */
 int sb_SetVoicePan(int* voice, int pan)
 {
 	SOUND_VOICE* voiceState;

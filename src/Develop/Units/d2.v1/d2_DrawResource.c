@@ -56,6 +56,7 @@ typedef int DrawResourceResult;
 
 /* ADDRESS: GOLDTL 0x00469ea0 */
 /* ADDRESS: GOLD 0x0046d030 */
+/* ADDRESS: GOLDDE 0x0046d040 */
 DrawResourceResult d2_DrawResource(
 #if defined(REBREW_GOLD)
 	DrawPosition pos,

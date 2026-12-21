@@ -27,6 +27,7 @@ void he_FreeAction(char*);
 
 /* ADDRESS: GOLDTL 0x0055fd10 */
 /* ADDRESS: GOLDDETL 0x00545ee0 */
+/* ADDRESS: GOLDDE 0x005578a0 */
 void he_RunBuildingExpansion(char* u)
 {
 	OBJECT_INSTANCE* h;

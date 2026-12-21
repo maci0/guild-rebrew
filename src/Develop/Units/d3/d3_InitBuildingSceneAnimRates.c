@@ -1,5 +1,6 @@
 /* ADDRESS: GOLDTL 0x00510bd0 */
 /* ADDRESS: GOLDDETL 0x004fb8a0 */
+/* ADDRESS: GOLDDE 0x0050d730 */
 void d3_InitBuildingSceneAnimRates(char* o)
 {
 	int i;

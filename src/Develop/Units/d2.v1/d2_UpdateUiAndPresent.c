@@ -6,6 +6,7 @@ void RunBidirectionalPathSearch(void);
 
 extern int d2_ScreenSurface;
 /* ADDRESS: GOLD 0x0046e140 */
+/* ADDRESS: GOLDDE 0x0046e150 */
 void d2_UpdateUiAndPresent(void)
 {
 	d2_FlushDirtyRects();

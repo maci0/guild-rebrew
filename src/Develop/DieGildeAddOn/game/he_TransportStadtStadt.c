@@ -36,6 +36,7 @@ extern void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, int
 
 /* ADDRESS: GOLDTL 0x0055df80 */
 /* ADDRESS: GOLDDETL 0x00544190 */
+/* ADDRESS: GOLDDE 0x00555b60 */
 void he_TransportStadtStadt(char* transportEvent)
 {
 	BUILDING_RECORD* transit_building;

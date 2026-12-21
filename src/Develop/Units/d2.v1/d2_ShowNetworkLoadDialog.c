@@ -23,6 +23,7 @@ void d2_SetFormVisibility(int, int);
 void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDETL 0x00521820 */
+/* ADDRESS: GOLDDE 0x00533470 */
 int d2_ShowNetworkLoadDialog(void)
 {
 	int radio_group;

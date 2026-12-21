@@ -108,6 +108,7 @@ typedef struct FL_OBJ {
 #pragma optimize("y", off)
 /* ADDRESS: GOLDTL 0x0044fc70 */
 /* ADDRESS: GOLDDETL 0x00445890 */
+/* ADDRESS: GOLDDE 0x00451250 */
 void d3_AddFLChunk(char* name, char flag)
 {
 	FL_INFO info;
@@ -255,22 +256,22 @@ void d3_AddFLChunk(char* name, char flag)
 		block_dst = marker;
 		block_count = info.anzahl_mat;
 #ifdef NOASM
-	{
-		char* fill_dst_ = (char*) (block_dst);
-		int fill_len_ = (int) (block_count);
+		{
+			char* fill_dst_ = (char*) (block_dst);
+			int fill_len_ = (int) (block_count);
 
-		while (fill_len_-- > 0) {
-			*fill_dst_++ = 0;
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
 		}
-	}
 #else
-	/* Block fill: zero (or, for the value variant, fill with the low byte of
+		/* Block fill: zero (or, for the value variant, fill with the low byte of
 	 * eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
 	 * dwords, then the tail. Inputs: edi destination, ebx byte count. Clobbers
 	 * eax, ebx, ecx and edi; the compiler saves the ebx and edi it sees used.
 	 * Asm because the original likely used an inline asm fill macro, and no
 	 * MSVC 6 memset spelling emits this sequence (docs/handwritten-asm.md). */
-	/* clang-format off */
+		/* clang-format off */
 	__asm {
         mov edi, block_dst      ; edi = destination
         mov ebx, block_count    ; ebx = byte count
@@ -290,8 +291,7 @@ void d3_AddFLChunk(char* name, char flag)
 	}
 	/* clang-format on */
 #endif
-		for (i = 0; i < info.anzahl_pol; i++)
-		{
+		for (i = 0; i < info.anzahl_pol; i++) {
 			material = info.pol[i].material;
 			if (material >= 0) {
 				marker[material] = 1;
@@ -418,23 +418,23 @@ void d3_AddFLChunk(char* name, char flag)
 		block_src = &tmpmat[material];
 		block_count = sizeof(FL_MAT);
 #ifdef NOASM
-	{
-		char* copy_dst_ = (char*) (block_dst);
-		const char* copy_src_ = (const char*) (block_src);
-		int copy_len_ = (int) (block_count);
+		{
+			char* copy_dst_ = (char*) (block_dst);
+			const char* copy_src_ = (const char*) (block_src);
+			int copy_len_ = (int) (block_count);
 
-		while (copy_len_-- > 0) {
-			*copy_dst_++ = *copy_src_++;
+			while (copy_len_-- > 0) {
+				*copy_dst_++ = *copy_src_++;
+			}
 		}
-	}
 #else
-	/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
+		/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
 	 * destination boundary, then dwords, then the tail. Inputs: edi
 	 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and edi;
 	 * the compiler saves the ebx, esi and edi it sees used. Asm because the
 	 * original likely used an inline asm copy macro, and no MSVC 6 memcpy
 	 * spelling emits this sequence (docs/handwritten-asm.md). */
-	/* clang-format off */
+		/* clang-format off */
 	__asm {
         mov edi, block_dst        ; edi = destination
         mov esi, block_src        ; esi = source

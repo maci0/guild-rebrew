@@ -4,6 +4,7 @@
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00407690 */
+/* ADDRESS: GOLDDE 0x00407690 */
 int ch_AllocMap(int mapValue)
 {
 	char* e;

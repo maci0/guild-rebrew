@@ -5,6 +5,7 @@
 /* clang-format on */
 /* ADDRESS: GOLDTL 0x005c7270 */
 /* ADDRESS: GOLDDETL 0x005a9110 */
+/* ADDRESS: GOLDDE 0x005bb2d0 */
 int gm_CheckBuildingCategoryForItem(ENTITY_SLOT* o, int type)
 {
 	unsigned char* p;

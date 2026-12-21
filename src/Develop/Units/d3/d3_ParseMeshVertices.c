@@ -15,6 +15,7 @@ char* strtok(char*, char*);
 double atof(char*);
 
 /* ADDRESS: GOLDDETL 0x004433d0 */
+/* ADDRESS: GOLDDE 0x0044eda0 */
 void d3_ParseMeshVertices(void* r, char* o)
 {
 	int i;

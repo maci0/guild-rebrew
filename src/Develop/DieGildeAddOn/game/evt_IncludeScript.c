@@ -13,6 +13,7 @@ void evt_LogScriptError(char* g, char* pos, const char* msg);
 int evt_RequestScriptExit(char* c);
 
 /* ADDRESS: GOLDDETL 0x00421ee0 */
+/* ADDRESS: GOLDDE 0x00428bf0 */
 void evt_IncludeScript(void)
 {
 	Token tok;

@@ -1,5 +1,6 @@
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00556850 */
+/* ADDRESS: GOLDDE 0x00556600 */
 int he_RunTransport(void)
 {
 	typedef int(__cdecl * F3)(int, int, int);

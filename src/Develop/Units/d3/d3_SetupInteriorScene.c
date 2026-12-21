@@ -41,6 +41,7 @@ void d3_UpdateTerrainSeasonTextures(void);
 #include "Develop/Units/d3/d3_object.h"
 
 /* ADDRESS: GOLDDETL 0x005016c0 */
+/* ADDRESS: GOLDDE 0x00513400 */
 void d3_SetupInteriorScene(Player* p, void* unit)
 {
 	Office* o;

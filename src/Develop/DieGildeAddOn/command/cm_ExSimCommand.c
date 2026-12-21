@@ -3,6 +3,7 @@ int amt_SwapOfficeOccupants(unsigned char*);
 /* ADDRESS: GOLD 0x004ccbd0 */
 /* ADDRESS: GOLDTL 0x004cd750 */
 /* ADDRESS: GOLDDETL 0x004baf30 */
+/* ADDRESS: GOLDDE 0x004ccbd0 */
 int cm_ExSimCommand(char* input, char* response)
 {
 	int r;

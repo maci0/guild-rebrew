@@ -9,6 +9,7 @@ extern Rec7dc6e0 he_EntityMarkerSlots[64];
 void d3_FreeEventGfxSlot(Rec7dc6e0*);
 
 /* ADDRESS: GOLDDETL 0x0052d1c0 */
+/* ADDRESS: GOLDDE 0x0053eba0 */
 void d3_PruneEventGfxSlots(void)
 {
 	int i;

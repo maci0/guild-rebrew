@@ -4,6 +4,7 @@ int d2_ShowPrivilegMessage(void*, int, int);
 void io_FormatTextBuffer(void*, int, ...);
 
 /* ADDRESS: GOLDDETL 0x004e5b60 */
+/* ADDRESS: GOLDDE 0x004f7990 */
 int gm_HandleRank9Privilege(unsigned char* entity, int* command)
 {
 	char buf[0x100];

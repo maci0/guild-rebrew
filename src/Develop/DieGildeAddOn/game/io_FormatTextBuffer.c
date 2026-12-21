@@ -100,6 +100,7 @@ int sprintf(char*, const char*, ...);
 #endif
 
 /* ADDRESS: GOLDDETL 0x00505970 */
+/* ADDRESS: GOLDDE 0x005176d0 */
 void io_FormatTextBuffer(char* output, int format_selector, ...)
 {
 	char zahl_buf[0x14];
