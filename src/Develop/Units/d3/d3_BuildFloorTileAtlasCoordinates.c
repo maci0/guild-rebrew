@@ -29,8 +29,8 @@ void d3_BuildFloorTileAtlasCoordinates(float* output)
 	extent = extent - inset;
 	prod1 = extent;
 	prod2 = extent;
-	sum1 = prod1 + inset;
 	sum2 = prod2 + inset;
+	sum1 = prod1 + inset;
 
 	out = output;
 	out[2] = inset;
@@ -147,7 +147,7 @@ void d3_BuildFloorTileAtlasCoordinates(float* output)
 		out[7] = sum2 * scale3 + y3;
 		prod1 = matrix[0] * 0.0f;
 		prod2 = matrix[8] * 0.0f;
-		sum1 = prod1 + prod2 + matrix[4];
+		{ sum1 = (prod1 + prod2); sum1 += matrix[4]; }
 		prod1 = matrix[1] * 0.0f;
 		prod2 = matrix[9] * 0.0f;
 		sum2 = prod1 + prod2 + matrix[5];

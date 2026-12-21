@@ -1,23 +1,28 @@
-#include "Develop/DieGildeAddOn/loadsave/loadsave.h"
-extern int str_SCENARIO;
-extern int g_6a23bc;
-extern char g_6a23c0;
-extern char gm_TownTable[];
-extern unsigned char gm_PlayerCount;
-extern char gm_GameTime[];
-#include "Develop/DieGildeAddOn/game/game_player.h"
-extern unsigned char gm_ActiveTownIndex;
-#include "Develop/DieGildeAddOn/game/entity_record.h"
-extern char ls_SaveSlotIndex;
-extern char gm_DifficultyLevel[];
-typedef struct {
-	int id;
-	int pad;
-} Peer;
-extern Peer ls_NetSavePeerChecksums[8];
-extern char* d2_VisitedBuilding;
-extern char* d2_InteriorBuilding;
-extern char* sv_SelectedBuilding;
+#include <string.h>
+
+extern char g_6a23b8[];
+extern int g_6a23ac;
+extern char g_6a375c;
+extern unsigned char g_773d75;
+extern unsigned short g_774970;
+extern char g_868060[];
+extern char g_7f4c00[];
+extern char g_7f4cd0[];
+extern char g_7f4ce0[];
+extern char g_7f4cac[];
+extern char g_7f4cf4[];
+extern char g_7f4e04[];
+extern char g_7f4e06[];
+extern char g_7f4cad[];
+extern char g_7f4ca9[];
+extern char g_773de8;
+extern char* g_7746c4;
+extern char* g_7746c8;
+extern char* g_7746cc;
+extern char g_7f3ac4[];
+extern unsigned short g_7ea3c0[];
+extern int g_7747b4;
+extern char g_7e2480[];
 
 char* m_alloc(int, char*);
 void m_FreeTracked(void*);
@@ -29,196 +34,169 @@ int gm_AmountToUnits(int, unsigned char);
 /* ADDRESS: GOLDTL 0x0051e490 */
 /* ADDRESS: GOLDDETL 0x00507760 */
 /* ADDRESS: GOLDDE 0x005194c0 */
-int ls_WriteSaveHeader(void* outputStream, int flags)
+int ls_WriteSaveHeader(void* f, int a1)
 {
-	char hdr[0x10];
-	char town_name[0xf0];
-	char zq[4];
-	char b0;
-	char b1;
-	char b2;
-	char b3;
-	unsigned int save_version;
-	unsigned int town_map_coordinates[2];
+    char b0;
+    char b1;
+    char b2;
+    char b3;
+    int negOne;
+    int amount;
+    int count;
+    char* buf;
+    int version;
+    char hdr[16] = "SCENARIO";
+    char header[0xfc];
+    char* base;
+    char* q;
+    char* p;
+    char* s;
+    int i;
+    int j;
+    int no_id;
 
-	unsigned int building_id;
-	unsigned int tmp;
-	char town_max_players;
-	char player_count;
-	char* preview_rgb;
-	char* town_record;
-	char* town_name_source;
-	char* p;
-	char* s;
-	unsigned int r;
-	int i;
-	int j;
-	int n;
-	int no_building_id;
+    b1 = 0;
+    b3 = 0;
+    b0 = 0;
+    b2 = 0;
+    no_id = -1;
+    negOne = no_id;
+    i = 0;
+    buf = m_alloc(0xe100, "ls:tmp");
+    version = 0x1005a;
+    g_6a23ac = 0x1005a;
+    if (vfs_fwrite(&version, 4, 1, f) <= 0) {
+        goto fail;
+    }
+    if (vfs_fwrite(&a1, 1, 1, f) <= 0) {
+        goto fail;
+    }
 
-	no_building_id = -1;
-	i = 0;
-	*(int*) hdr = str_SCENARIO;
-	*(int*) (hdr + 9) = 0;
-	*(short*) (hdr + 0xd) = 0;
-	*(int*) (hdr + 4) = g_6a23bc;
-	hdr[0xf] = 0;
-	hdr[8] = g_6a23c0;
-	b0 = b1 = b2 = b3 = 0;
-	building_id = no_building_id;
-	ls_SaveVersion = 0x1005a;
-	save_version = 0x1005a;
-	preview_rgb = m_alloc(0xe100, str_ls_tmp);
-	r = vfs_fwrite(&save_version, 4, 1, outputStream);
-	if (r <= 0) {
-		goto fail;
-	}
-	r = vfs_fwrite(&flags, 1, 1, outputStream);
-	if (r <= 0) {
-		goto fail;
-	}
-	town_record = &gm_TownTable[gm_ActiveTownIndex * 0x2f4];
-	p = town_name;
-	town_name_source = town_record;
-	do {
-		*p = *town_name_source;
-		p++;
-	} while (*town_name_source++ != 0);
-	town_map_coordinates[0] = *(unsigned int*) (town_record + 0x40);
-	tmp = *(unsigned int*) (town_record + 0x44);
-	town_max_players = town_record[0x48];
-	player_count = gm_PlayerCount;
-	town_map_coordinates[1] = tmp;
-	if (vfs_fwrite(town_name, 0x20, 1, outputStream) <= 0) {
-		goto fail;
-	}
-	if (vfs_fwrite(town_map_coordinates, 8, 1, outputStream) <= 0) {
-		goto fail;
-	}
-	if (vfs_fwrite(&town_max_players, 1, 1, outputStream) <= 0) {
-		goto fail;
-	}
-	if (vfs_fwrite(&player_count, 1, 1, outputStream) <= 0) {
-		goto fail;
-	}
-	if (vfs_fwrite(gm_GameTime, 0xe, 1, outputStream) <= 0) {
-		goto fail;
-	}
-	if (gm_LocalPlayerSlot != 0xffff) {
-		n = gm_LocalPlayerSlot;
-		p = (char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[n];
-		if (vfs_fwrite(
-				&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot].name_030,
-				0x10,
-				1,
-				outputStream
-			) <= 0) {
-			goto fail;
-		}
-		if (vfs_fwrite(
-				&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot].name_040,
-				0x10,
-				1,
-				outputStream
-			) <= 0) {
-			goto fail;
-		}
-		if (vfs_fwrite(&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot].side, 1, 1, outputStream) <= 0) {
-			goto fail;
-		}
-		if (vfs_fwrite(&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot].value_054, 4, 1, outputStream) <=
-			0) {
-			goto fail;
-		}
-		if (vfs_fwrite(
-				&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot].stat_category,
-				1,
-				1,
-				outputStream
-			) <= 0) {
-			goto fail;
-		}
-		if (vfs_fwrite(&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot].class_166, 1, 1, outputStream) <=
-			0) {
-			goto fail;
-		}
-		if (vfs_fwrite(&((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot].mode, 1, 1, outputStream) <= 0) {
-			goto fail;
-		}
-		tmp = gm_AmountToUnits(gm_CalcPersonWealth(gm_LocalPlayerSlot), gm_ActiveTownIndex);
-		if (vfs_fwrite(&tmp, 4, 1, outputStream) <= 0) {
-			goto fail;
-		}
-		s = &((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot].gender;
-	}
-	else {
-		if (vfs_fwrite(hdr, 0x10, 1, outputStream) <= 0) {
-			return 0;
-		}
-		if (vfs_fwrite(&b1, 1, 1, outputStream) <= 0) {
-			return 0;
-		}
-		if (vfs_fwrite(&b3, 1, 1, outputStream) <= 0) {
-			return 0;
-		}
-		if (vfs_fwrite(&b0, 1, 1, outputStream) <= 0) {
-			return 0;
-		}
-		if (vfs_fwrite(zq, 4, 1, outputStream) <= 0) {
-			return 0;
-		}
-		s = &b2;
-	}
-	if (vfs_fwrite(s, 1, 1, outputStream) <= 0) {
-	fail:
-		return 0;
-	}
-	if (vfs_fwrite(&ls_SaveSlotIndex, 1, 1, outputStream) <= 0) {
-		return 0;
-	}
-	if (d2_VisitedBuilding != 0) {
-		building_id = *(unsigned int*) (d2_VisitedBuilding + 1);
-	}
-	else if (d2_InteriorBuilding != 0) {
-		building_id = *(unsigned int*) (d2_InteriorBuilding + 1);
-	}
-	else {
-		building_id = no_building_id;
-	}
-	vfs_fwrite(&building_id, 4, 1, outputStream);
-	if (sv_SelectedBuilding != 0) {
-		building_id = *(unsigned int*) (sv_SelectedBuilding + 2);
-	}
-	else {
-		building_id = no_building_id;
-	}
-	vfs_fwrite(&building_id, 4, 1, outputStream);
-	p = (char*) ls_NetSavePeerChecksums + 4;
-	while ((int) p < (int) ((char*) ls_NetSavePeerChecksums + 0x44)) {
-		vfs_fwrite(p, 4, 1, outputStream);
-		p += 8;
-	}
-	tmp = 0x78;
-	do {
-		p = preview_rgb + i * 3 + 1;
-		j = 0xa0;
-		do {
-			r = ls_SavePreviewPixels[i];
-			gfx_UnpackPixelRgb(r, p - 1, p, p + 1);
-			i = i + 1;
-			p = p + 3;
-			j = j - 1;
-		} while (j != 0);
-		tmp = tmp - 1;
-	} while (tmp != 0);
-	r = vfs_fwrite(preview_rgb, 0xe100, 1, outputStream);
-	if (r <= 0) {
-		return 0;
-	}
-	if (preview_rgb != 0) {
-		m_FreeTracked(preview_rgb);
-	}
-	vfs_fwrite(gm_DifficultyLevel, 4, 1, outputStream);
-	vfs_fwrite(ls_CurrentSaveTitle, 0x60, 1, outputStream);
-	return 1;
+    base = g_868060 + g_773d75 * 0x2f4;
+    p = header + 5;
+    q = base;
+    do {
+        *p = *q;
+        p++;
+    } while (*q++ != 0);
+    *(int*)(header + 0x28) = *(int*)(base + 0x40);
+    *(int*)(header + 0x2c) = *(int*)(base + 0x44);
+    header[0x30] = base[0x48];
+    header[0x31] = g_6a375c;
+
+    if (vfs_fwrite(header + 5, 0x20, 1, f) <= 0) {
+        goto fail;
+    }
+    if (vfs_fwrite(header + 0x28, 8, 1, f) <= 0) {
+        goto fail;
+    }
+    if (vfs_fwrite(header + 0x30, 1, 1, f) <= 0) {
+        goto fail;
+    }
+    if (vfs_fwrite(header + 0x31, 1, 1, f) <= 0) {
+        goto fail;
+    }
+    if (vfs_fwrite(g_7f4c00, 0xe, 1, f) <= 0) {
+        goto fail;
+    }
+
+    if (g_774970 != 0xffff) {
+        if (vfs_fwrite(g_7f4cd0 + g_774970 * 0x21c, 0x10, 1, f) <= 0) {
+            goto fail;
+        }
+        if (vfs_fwrite(g_7f4ce0 + g_774970 * 0x21c, 0x10, 1, f) <= 0) {
+            goto fail;
+        }
+        if (vfs_fwrite(g_7f4cac + g_774970 * 0x21c, 1, 1, f) <= 0) {
+            goto fail;
+        }
+        if (vfs_fwrite(g_7f4cf4 + g_774970 * 0x21c, 4, 1, f) <= 0) {
+            goto fail;
+        }
+        if (vfs_fwrite(g_7f4e04 + g_774970 * 0x21c, 1, 1, f) <= 0) {
+            goto fail;
+        }
+        if (vfs_fwrite(g_7f4e06 + g_774970 * 0x21c, 1, 1, f) <= 0) {
+            goto fail;
+        }
+        if (vfs_fwrite(g_7f4cad + g_774970 * 0x21c, 1, 1, f) <= 0) {
+            goto fail;
+        }
+        amount = gm_AmountToUnits(gm_CalcPersonWealth(g_774970), g_773d75);
+        if (vfs_fwrite(&amount, 4, 1, f) <= 0) {
+            goto fail;
+        }
+        if (vfs_fwrite(g_7f4ca9 + g_774970 * 0x21c, 1, 1, f) <= 0) {
+fail:
+            return 0;
+        }
+    } else {
+        if (vfs_fwrite(hdr, 0x10, 1, f) <= 0) {
+            return 0;
+        }
+        if (vfs_fwrite(&b1, 1, 1, f) <= 0) {
+            return 0;
+        }
+        if (vfs_fwrite(&b3, 1, 1, f) <= 0) {
+            return 0;
+        }
+        if (vfs_fwrite(&b0, 1, 1, f) <= 0) {
+            return 0;
+        }
+        if (vfs_fwrite(&amount, 4, 1, f) <= 0) {
+            return 0;
+        }
+        if (vfs_fwrite(&b2, 1, 1, f) <= 0) {
+            return 0;
+        }
+    }
+
+    if (vfs_fwrite(&g_773de8, 1, 1, f) <= 0) {
+        return 0;
+    }
+
+    if (g_7746c4 != 0) {
+        negOne = *(int*)(g_7746c4 + 1);
+    } else if (g_7746c8 != 0) {
+        negOne = *(int*)(g_7746c8 + 1);
+    } else {
+        negOne = no_id;
+    }
+    vfs_fwrite(&negOne, 4, 1, f);
+
+    if (g_7746cc != 0) {
+        negOne = *(int*)(g_7746cc + 2);
+    } else {
+        negOne = no_id;
+    }
+    vfs_fwrite(&negOne, 4, 1, f);
+
+    q = g_7f3ac4;
+    while ((int)q < (int)(g_7f3ac4 + 0x40)) {
+        vfs_fwrite(q, 4, 1, f);
+        q += 8;
+    }
+
+    count = 0x78;
+    do {
+        p = buf + i * 3 + 1;
+        j = 0xa0;
+        do {
+            gfx_UnpackPixelRgb(g_7ea3c0[i], p - 1, p, p + 1);
+            i++;
+            p += 3;
+            j--;
+        } while (j != 0);
+        count--;
+    } while (count != 0);
+
+    if (vfs_fwrite(buf, 0xe100, 1, f) <= 0) {
+        return 0;
+    }
+    if (buf != 0) {
+        m_FreeTracked(buf);
+    }
+    vfs_fwrite(&g_7747b4, 4, 1, f);
+    vfs_fwrite(g_7e2480, 0x60, 1, f);
+    return 1;
 }

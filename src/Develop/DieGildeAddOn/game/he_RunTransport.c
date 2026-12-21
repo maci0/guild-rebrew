@@ -332,6 +332,7 @@ void he_RunTransport(char* action)
 	float condition_chance_fraction;
 	char* r;
 	int n;
+	char kind;
 	char message_buffer[1128];
 	/* One 0x14-byte frame object (esp+0xc in the reference) holds the
 	   adjusted game time and later the destination building id. */
@@ -521,8 +522,9 @@ void he_RunTransport(char* action)
 			goto ret_minus1;
 		}
 		if (gm_IsGebaeudeOpen(r, 0, 0) != 0) {
+			kind = *r;
 			TOWN_INDEX = TRANSPORT_ACTIVE_TOWN;
-			if (*r == 'G') {
+			if (kind == 'G') {
 				TOWN_INDEX = *(unsigned char*) (r + 0x65);
 			}
 			he_BuyTransportCargoAtStop(transport, TOWN_INDEX);
@@ -535,22 +537,19 @@ void he_RunTransport(char* action)
 		return;
 	case -2:
 		he_SetActionSubject(action, *TRANSPORT_CITY_ENTITY);
-		if (((HE_ACTION_RECORD*) action)->f_c4.s32 != transit_building->entity_id.s32) {
-			if (((HE_ACTION_RECORD*) action)->f_c4.s32 != destination_building->entity_id.s32) {
-				if (((HE_ACTION_RECORD*) action)->f_c4.s32 != *(int*) (q + 1)) {
-					break;
-				}
-				goto transport_success;
-			}
-			goto ret_minus1;
+		if (((HE_ACTION_RECORD*) action)->f_c4.s32 == transit_building->entity_id.s32) {
+			((HE_ACTION_RECORD*) action)->pending_command_id = cm_SendSetHE(1, action);
+			return;
 		}
-		goto transport_success;
-	transport_success:
-		((HE_ACTION_RECORD*) action)->pending_command_id = cm_SendSetHE(1, action);
-		return;
-	ret_minus1:
-		((HE_ACTION_RECORD*) action)->pending_command_id = cm_SendSetHE(-1, action);
-		return;
+		if (((HE_ACTION_RECORD*) action)->f_c4.s32 == destination_building->entity_id.s32) {
+		ret_minus1:
+			((HE_ACTION_RECORD*) action)->pending_command_id = cm_SendSetHE(-1, action);
+			return;
+		}
+		if (((HE_ACTION_RECORD*) action)->f_c4.s32 == *(int*) (q + 1)) {
+			((HE_ACTION_RECORD*) action)->pending_command_id = cm_SendSetHE(1, action);
+		}
+		break;
 	case -1:
 		r = (char*) gm_QueryEntities(0, 2, 7, 1, ((HE_ACTION_RECORD*) action)->f_ac.s32);
 		if ((((HE_ACTION_RECORD*) action)->flags.u8 & 2) != 0) {

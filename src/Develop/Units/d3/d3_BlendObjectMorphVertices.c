@@ -38,8 +38,8 @@ void d3_BlendObjectMorphVertices(char* object, char* mesh, float* matrix)
 	int i;
 
 	if (mesh[0x194] != 0) {
-		first = 1;
 		slot = mesh + 0x5c;
+		first = 1;
 		for (layer = 3; layer != 0; layer--, slot += 0x7c) {
 			if (*(char**) (slot + 0x28) != 0 && *(float*) slot != 0.0f) {
 				frames = *(char**) (*(char**) (slot + 0x28) + 0x15c);

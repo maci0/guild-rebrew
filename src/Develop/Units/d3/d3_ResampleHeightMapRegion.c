@@ -21,12 +21,12 @@ void d3_ResampleHeightMapRegion(
 	float parameter_step;
 	int wrap_mask;
 	int column_limit;
-	int row_limit;
+	int row_offset;
 	int first_sample_column;
 	int first_sample_row;
 	int sample_column;
 	int sample_row;
-	int row_offset;
+	int row_limit;
 	int rows_remaining;
 	int segment_column;
 	int image_row;
@@ -112,8 +112,8 @@ void d3_ResampleHeightMapRegion(
 			segment_column = sample_column;
 			sample_column += sample_spacing;
 			wrapped_column = segment_column & wrap_mask;
-			next_wrapped_column = sample_column & wrap_mask;
 			start_height = pixels[row_offset + wrapped_column];
+			next_wrapped_column = sample_column & wrap_mask;
 			end_height = pixels[row_offset + next_wrapped_column];
 			start_tangent =
 				(pixels[row_offset + ((wrapped_column + sample_spacing) & wrap_mask)] -

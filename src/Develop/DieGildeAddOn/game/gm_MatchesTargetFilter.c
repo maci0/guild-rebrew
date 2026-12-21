@@ -14,7 +14,7 @@ int gm_MatchesTargetFilter(unsigned int self, unsigned int candidate, unsigned c
 	unsigned int idx;
 	unsigned int flags;
 	int i;
-	short* q;
+	unsigned short* q;
 	float f;
 	int b4;
 	int b5;
@@ -24,18 +24,18 @@ int gm_MatchesTargetFilter(unsigned int self, unsigned int candidate, unsigned c
 
 	cand = candidate;
 	if ((unsigned short) self == (unsigned short) cand) {
-		return 0;
+		goto ret0;
 	}
 	idx = cand & 0xffff;
 	off = idx * 0x21c;
 	if (*(unsigned short*) (g_slot_table + off) == 0xffff) {
-		return 0;
+		goto ret0;
 	}
 	if (g_slot_table[off + 0x1b1] > 0) {
-		return 0;
+		goto ret0;
 	}
 	if ((g_slot_table + off) == (unsigned char*) gm_CityEntity) {
-		return 0;
+		goto ret0;
 	}
 	pp = p;
 	if (!pp) {
@@ -46,14 +46,14 @@ int gm_MatchesTargetFilter(unsigned int self, unsigned int candidate, unsigned c
 		goto ret1;
 	}
 	if (g_slot_table[off + 2] >= 10) {
-		return 0;
+		goto ret0;
 	}
 	if (p[0x14] & 2) {
 		i = 0;
-		q = (short*) (p + 0x1c);
+		q = (unsigned short*) (p + 0x1c);
 		do {
-			if ((unsigned short) cand == (unsigned short) *q && *q != -1) {
-				return 0;
+			if ((unsigned short) cand == (unsigned short) *q && *q != 0xffff) {
+				goto ret0;
 			}
 			i++;
 			q++;
@@ -61,88 +61,88 @@ int gm_MatchesTargetFilter(unsigned int self, unsigned int candidate, unsigned c
 	}
 	if (flags & 0x3ffff) {
 		if ((flags & 1) && g_slot_table[off + 9] == 1) {
-			return 0;
+			goto ret0;
 		}
 		if ((flags & 2) && !g_slot_table[off + 9]) {
-			return 0;
+			goto ret0;
 		}
 		if ((flags & 0x1000) && *(int*) (g_slot_table + off + 0x5c) != -1) {
 			i = gm_LookupEntityRecordById(*(int*) (g_slot_table + off + 0x5c));
 			if (i && *(unsigned char*) (i + 8) > 0) {
-				return 0;
+				goto ret0;
 			}
 		}
 		flags = *(unsigned int*) (p + 4);
 		if ((flags & 4) &&
 			*(short*) (g_slot_table + off + 0x50) != *(short*) (g_slot_table + (self & 0xffff) * 0x21c + 0x50) &&
 			*(int*) (g_slot_table + off + 0x5c) != *(int*) (g_slot_table + (self & 0xffff) * 0x21c + 4)) {
-			return 0;
+			goto ret0;
 		}
 		if (flags & 8) {
 			if (*(short*) (g_slot_table + off + 0x50) == *(short*) (g_slot_table + (self & 0xffff) * 0x21c + 0x50)) {
-				return 0;
+				goto ret0;
 			}
 			if (*(int*) (g_slot_table + off + 0x5c) == *(int*) (g_slot_table + (self & 0xffff) * 0x21c + 4)) {
-				return 0;
+				goto ret0;
 			}
 		}
 		if ((flags & 0x40) && g_slot_table[off + 2] != 1) {
-			return 0;
+			goto ret0;
 		}
 		if (flags & 0x10) {
 			if (!g_slot_table[off + 0x165]) {
-				return 0;
+				goto ret0;
 			}
 			if (g_slot_table[off + 2]) {
-				return 0;
+				goto ret0;
 			}
 		}
 		if ((flags & 0x100) && g_slot_table[off + 2] != 6 && g_slot_table[off + 2] != 7 &&
 			(g_slot_table[off + 2] != 5 && !g_slot_table[off + 0x166]) && !g_slot_table[off + 0x169]) {
-			return 0;
+			goto ret0;
 		}
 		if ((flags & 0x200) && !gm_CheckEntityAgeLimit(cand)) {
-			return 0;
+			goto ret0;
 		}
 		if ((*(unsigned int*) (pp + 4) & 0x400) && gm_CheckEntityAgeLimit(cand)) {
-			return 0;
+			goto ret0;
 		}
 		flags = *(unsigned int*) (p + 4);
 		if ((flags & 0x2000) && *(int*) (g_slot_table + off + 0x184)) {
-			return 0;
+			goto ret0;
 		}
 		if (flags & 0x4000) {
 			if (g_slot_table[off + 2] == 6) {
-				return 0;
+				goto ret0;
 			}
 			if (g_slot_table[off + 2] == 7) {
-				return 0;
+				goto ret0;
 			}
 			if (g_slot_table[off + 2] == 5) {
-				return 0;
+				goto ret0;
 			}
 		}
 		if ((flags & 0x8000) && (g_slot_table[off + 2] != 6 && g_slot_table[off + 2] != 7) &&
 			g_slot_table[off + 2] != 5) {
-			return 0;
+			goto ret0;
 		}
 		if ((flags & 0x800) && !g_slot_table[off + 0x166] && !g_slot_table[off + 0x169]) {
-			return 0;
+			goto ret0;
 		}
 		if ((flags & 0x10000) && !*(int*) (g_slot_table + off + 0x170)) {
-			return 0;
+			goto ret0;
 		}
 		if ((flags & 0x20000) && (*(unsigned int*) (g_slot_table + off + 0x1c8) & 0x800000)) {
-			return 0;
+			goto ret0;
 		}
 		if ((flags & 0x20) && (*(unsigned int*) (g_slot_table + off + 0x1c8) & 0x40000000)) {
-			return 0;
+			goto ret0;
 		}
 		if ((flags & 0x80) && !*(int*) (g_slot_table + off + 0x1f0)) {
-			return 0;
+			goto ret0;
 		}
 		if (!(flags & 0x40000) && (*(unsigned int*) (g_slot_table + off + 0x1cc) & 0x3000)) {
-			return 0;
+			goto ret0;
 		}
 	}
 	if (flags & 0xf00000) {
@@ -153,20 +153,22 @@ int gm_MatchesTargetFilter(unsigned int self, unsigned int candidate, unsigned c
 		b4 |= ((flags & 0x400000) && g_slot_table[off + 2] != 5 && gm_IsNpcEntityState(g_slot_table + off) != 0);
 		b7 = ((*(unsigned int*) (pp + 4) & 0x800000) && !g_slot_table[off + 2]);
 		if (!(b7 | b4)) {
+			goto ret0;
+		}
+	}
+	if (*(int*) (p + 0x40)) {
+		f = gm_CalcEntityFavor(self & 0xffff, idx, 1);
+		if (!(f < *(float*) (pp + 0x44))) {
+			if (!(f > *(float*) (pp + 0x48))) {
+				goto ret1;
+			}
+		ret0:
 			return 0;
 		}
+		goto retf;
 	}
-	if (!*(int*) (p + 0x40)) {
-		goto ret1;
-	}
-	f = gm_CalcEntityFavor((int) (self & 0xffff), (int) (cand & 0xffff), 1);
-	if (!(f < *(float*) (pp + 0x44))) {
-		if (!(f > *(float*) (pp + 0x48))) {
-			goto ret1;
-		}
-	}
-	return 0;
-
 ret1:
 	return 1;
+retf:
+	return 0;
 }

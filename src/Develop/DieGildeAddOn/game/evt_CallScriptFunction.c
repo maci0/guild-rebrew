@@ -27,10 +27,9 @@ int evt_CallScriptFunction(char* scriptCtx, int argCount, ...)
 {
 	int obj;
 	int i;
-	int kind;
-	int* kinds;
 	int* argp;
 	int logIndex;
+	int flags;
 
 	if (scriptCtx == 0) {
 		return 0;
@@ -48,23 +47,25 @@ int evt_CallScriptFunction(char* scriptCtx, int argCount, ...)
 		evt_RequestScriptExit((int) scriptCtx);
 		return 0;
 	}
-	argp = &argCount;
-	kinds = (int*) (obj + 0x28);
-	for (i = 0; i < *(char*) (obj + 0x24); i++) {
-		kind = *kinds;
-		if (kind == 6) {
-			strcpy((char*) (0x1460400 + i * 0x60), (char*) *++argp);
+	i = 0;
+	if (i < *(char*) (obj + 0x24)) {
+		argp = &argCount;
+		for (; i < *(char*) (obj + 0x24); i++) {
+			if (((int*) (obj + 0x28))[i] == 6) {
+				strcpy((char*) 0x1460400 + i * 0x60, (char*) *++argp);
+			}
+			else if (((int*) (obj + 0x28))[i] == 1) {
+				evt_CommandLineArgs[i] = *++argp;
+			}
+			else if (((int*) (obj + 0x28))[i] == 2) {
+				evt_CommandLineArgs[i] = *(char*) ++argp;
+			}
 		}
-		else if (kind == 1) {
-			*(int*) ((char*) evt_CommandLineArgs + ((int) kinds - obj - 0x28)) = *++argp;
-		}
-		else if (kind == 2) {
-			*(int*) ((char*) evt_CommandLineArgs + ((int) kinds - obj - 0x28)) = *(char*) ++argp;
-		}
-		kinds++;
 	}
 	evt_EnterFunction((int) scriptCtx, obj);
-	*(int*) (scriptCtx + 0x124) |= evt_SCRIPT_RUNNING;
+	flags = *(int*) (scriptCtx + 0x124);
+	flags |= evt_SCRIPT_RUNNING;
+	*(int*) (scriptCtx + 0x124) = flags;
 	*(int*) (scriptCtx + 0xc28) = (int) scriptCtx + 0x128;
 	logIndex = (evt_ScriptErrorCount << 5) + evt_ScriptErrorCount;
 	sprintf((char*) ((char*) evt_ScriptErrorLog + (logIndex << 2)) + 4, str_Run_script_s, scriptCtx);
@@ -83,12 +84,9 @@ int evt_CallScriptFunction(char* scriptCtx, int argCount, ...)
 {
 	int obj;
 	int i;
-	int kind;
-	int* kinds;
 	int* argp;
 	int logIndex;
 	int flags;
-	int stackSlots[2];
 
 	if (scriptCtx == 0) {
 		return 0;
@@ -106,32 +104,21 @@ int evt_CallScriptFunction(char* scriptCtx, int argCount, ...)
 		evt_RequestScriptExit((int) scriptCtx);
 		return 0;
 	}
-	argp = &argCount;
-	stackSlots[0] = 0;
 	i = 0;
-	kinds = (int*) (obj + 0x28);
 	if (i < *(char*) (obj + 0x24)) {
-		stackSlots[1] = ADDR_14CB540;
-		while (i < *(char*) (obj + 0x24)) {
-			kind = *kinds;
-			if (kind == 6) {
-				strcpy((char*) stackSlots[1], (char*) *(argp + 1));
-				argp++;
+		argp = &argCount;
+		for (; i < *(char*) (obj + 0x24); i++) {
+			if (((int*) (obj + 0x28))[i] == 6) {
+				strcpy((char*) ADDR_14CB540 + i * 0x60, (char*) *++argp);
 			}
-			else if (kind == 1) {
-				*(int*) ((char*) evt_CommandLineArgs + ((int) kinds - obj - 0x28)) = *(argp + 1);
-				argp++;
+			else if (((int*) (obj + 0x28))[i] == 1) {
+				evt_CommandLineArgs[i] = *++argp;
 			}
-			else if (kind == 2) {
-				*(int*) ((char*) evt_CommandLineArgs + ((int) kinds - obj - 0x28)) = *(char*) (argp + 1);
-				argp++;
+			else if (((int*) (obj + 0x28))[i] == 2) {
+				evt_CommandLineArgs[i] = *(char*) ++argp;
 			}
-			kinds++;
-			i++;
-			stackSlots[1] += 0x60;
 		}
 	}
-	stackSlots[0] = i;
 	evt_EnterFunction((int) scriptCtx, obj);
 	flags = *(int*) (scriptCtx + 0x124);
 	flags |= evt_SCRIPT_RUNNING;

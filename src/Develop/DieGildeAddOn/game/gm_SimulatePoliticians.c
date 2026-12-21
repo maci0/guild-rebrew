@@ -68,18 +68,19 @@ void gm_SimulatePoliticians(struct job* job)
 {
 	ENTITY_SLOT* entity;
 	char* list[32];
-	int divisor;
-	int found;
+	struct {
+		char* record;
+		int found;
+	} state;
 	char* candidate;
 	int value;
-	char* record;
 	int count;
 	GebProt_559aa0* prot;
 	unsigned char type;
 	unsigned int bit_lo;
 	unsigned int bit_hi;
 
-	record = 0;
+	state.record = 0;
 	value = 0;
 	entity = gm_LookupEntityRecordById(job->house);
 	if (entity == 0) {
@@ -92,17 +93,19 @@ void gm_SimulatePoliticians(struct job* job)
 		job->pada[2] = 0xff;
 		return;
 	}
-	gm_ResolveEntityById((void**) &record, 0, 0, job->item);
-	found = 0;
-	if (record != 0) {
-		count = (POLITICIAN_RAIN_EFFECT != 0 ? 2 : 0) + (POLITICIAN_SNOW_EFFECT != 0);
+	gm_ResolveEntityById((void**) &state.record, 0, 0, job->item);
+	state.found = 0;
+	if (state.record != 0) {
+		int divisor;
+
+		count =(POLITICIAN_RAIN_EFFECT != 0 ? 2 : 0) + (POLITICIAN_SNOW_EFFECT != 0);
 		divisor = (gm_RandomMod(6) & 0xffff) + count + 2;
-		if (gm_IsEntityAtBuilding(entity, record) == 0) {
+		if (gm_IsEntityAtBuilding(entity, state.record) == 0) {
 			return;
 		}
 		if (entity->character_instance.p && *(int*) (entity->character_instance.p + 0x2c) != -1 &&
 			*(int*) (entity->character_instance.p + 0x30) != -1) {
-			found = 1;
+			state.found = 1;
 			job->flags |= 0x40;
 			if (job->pada[2] == 0xff) { /* never true (signed char vs 0xff), as in the original; do not "fix" */
 				job->pada[2] = (char) POLITICIAN_GAME_HOUR;
@@ -122,9 +125,8 @@ void gm_SimulatePoliticians(struct job* job)
 			return;
 		}
 		if ((job->flags & 0x10) == 0) {
-			value = divisor / 2 + 1;
-			divisor = value;
-			if ((job->f8 + 2) % value == 0 && found == 0) {
+			divisor = divisor / 2 + 1;
+			if ((job->f8 + 2) % divisor == 0 && state.found == 0) {
 				job->f8 = job->f8 + 1;
 				ch_PlayRandomGesture((char*) entity);
 				job->flags |= 0x10;
@@ -135,6 +137,8 @@ void gm_SimulatePoliticians(struct job* job)
 	job->flags &= 0xef;
 	cm_SendCancelCharacterActions(entity->entity_id.u32);
 	if ((float) gm_RandomFloat01() > POLITICIAN_CHANCE) {
+		int pick;
+
 		candidate = gm_StartFilteredEntitySearch(1, 5, 0x16);
 		count = 0;
 		if (candidate != 0) {
@@ -148,21 +152,23 @@ void gm_SimulatePoliticians(struct job* job)
 				}
 				candidate = gm_FindNextFilteredEntity();
 			} while (candidate != 0);
-			if (count != 0 && he_PickNearestWirtshaus((char*) entity, count, (void**) list, &divisor, &found) != 0) {
-				gm_SearchTable67(divisor);
+			if (count != 0 && he_PickNearestWirtshaus((char*) entity, count, (void**) list, &pick, &state.found) != 0) {
+				gm_SearchTable67(pick);
 			}
 		}
 	}
 	else {
+		int step;
+
 		value = (unsigned char) job->pada[1];
-		found = 0x100;
-		divisor = (unsigned char) job->pada[0];
-		value = (value + divisor) % 0x100;
+		state.found = 0x100;
+		step = (unsigned char) job->pada[0];
+		value = (value + step) % 0x100;
 		do {
-			record = (char*) (POLITICIAN_BUILDING_INST + value * 0xa9);
-			if (*(char*) record != 0) {
+			state.record = (char*) (POLITICIAN_BUILDING_INST + value * 0xa9);
+			if (*(char*) state.record != 0) {
 				bit_lo = 0;
-				prot = (GebProt_559aa0*) POLITICIAN_BUILDING_PROT + (unsigned char) *record;
+				prot = (GebProt_559aa0*) POLITICIAN_BUILDING_PROT + (unsigned char) *state.record;
 				bit_hi = 0;
 				if (prot->type > 0x1f) {
 					bit_hi = 1 << (prot->type - 0x20);
@@ -170,27 +176,26 @@ void gm_SimulatePoliticians(struct job* job)
 				else {
 					bit_lo = 1 << prot->type;
 				}
-				if (*(int*) (record + 0x61) != 0) {
+				if (*(int*) (state.record + 0x61) != 0) {
 					if ((bit_lo & 0xa7f4c3a0) != 0 || (bit_hi & 1) != 0) {
 						break;
 					}
 				}
-				record = 0;
+				state.record = 0;
 			}
-			found--;
-			value = (divisor + value) % 0x100;
-		} while (found != 0);
+			state.found--;
+			value = (step + value) % 0x100;
+		} while (state.found != 0);
 	}
-	if (record == 0) {
+	if (state.record == 0) {
 		job->flags |= 4;
 		return;
 	}
 	job->pada[1] = value;
-	job->item = *(int*) (record + 1);
+	job->item = *(int*) (state.record + 1);
 	job->f8 = (job->f8 + 1);
-	candidate = (char*) (POLITICIAN_BUILDING_PROT + (unsigned char) *record * 0x24d);
-	type = *(unsigned char*) candidate;
-	if (type != 0x16 && type != 7 && type != 0x0f) {
+	prot = (GebProt_559aa0*) POLITICIAN_BUILDING_PROT + (unsigned char) *state.record;
+	if (prot->type != 0x16 && prot->type != 7 && prot->type != 0x0f) {
 		ch_StartMovement(job->house, job->item, -1, 0, 1, str_Sim_Politicians);
 	}
 	else {
