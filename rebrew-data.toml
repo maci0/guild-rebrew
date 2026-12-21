@@ -138667,3 +138667,57 @@ kind = "GLOBAL"
 note = "Four-byte volume. Initializer 127 and dword load/store. Next named slot msx_AmbientVolume at +4. Owner remains unresolved."
 updated_by = "data"
 updated_at = "2026-12-19T06:47:03+00:00"
+
+["GOLDTL.0x006905b8"]
+type = "HEAD_SET"
+name = "gm_BoyHeadSet"
+size = 68
+section = ".data"
+kind = "DATA"
+updated_by = "data"
+updated_at = "2026-12-21T04:58:58+00:00"
+
+["GOLDTL.0x00690600"]
+type = "HEAD_SET"
+name = "gm_GirlHeadSet"
+size = 68
+section = ".data"
+kind = "DATA"
+updated_by = "data"
+updated_at = "2026-12-21T04:58:58+00:00"
+
+["GOLDTL.0x0099ed60"]
+type = "HEAD_SET[8]"
+name = "gm_PortraitHeadSets"
+size = 544
+section = ".data"
+kind = "DATA"
+updated_by = "data"
+updated_at = "2026-12-21T04:58:58+00:00"
+
+["GOLDDETL.0x0063ab38"]
+type = "HEAD_SET"
+name = "gm_BoyHeadSet"
+size = 68
+section = ".data"
+kind = "DATA"
+updated_by = "data"
+updated_at = "2026-12-21T04:59:01+00:00"
+
+["GOLDDETL.0x0063ab80"]
+type = "HEAD_SET"
+name = "gm_GirlHeadSet"
+size = 68
+section = ".data"
+kind = "DATA"
+updated_by = "data"
+updated_at = "2026-12-21T04:59:01+00:00"
+
+["GOLDDETL.0x00946e00"]
+type = "HEAD_SET[8]"
+name = "gm_PortraitHeadSets"
+size = 544
+section = ".data"
+kind = "DATA"
+updated_by = "data"
+updated_at = "2026-12-21T04:59:01+00:00"
