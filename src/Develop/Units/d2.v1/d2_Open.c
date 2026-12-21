@@ -115,6 +115,8 @@ char* d3_LoadTextureWithDefaultTint(char* name, int force_full_resolution);
 #include "Develop/Units/d2.v1/d2_gui.h"
 #endif
 
+extern char str_MOUSE_CURSOR[];
+extern int d2_DirtyMinY;
 /* ADDRESS: GOLDTL 0x004700a0 */
 /* ADDRESS: GOLDDETL 0x004635e0 */
 int d2_Open(int windowHandle, int screenWidth, int screenHeight, char* projectName, char* resourceSubpath)
@@ -133,20 +135,20 @@ int d2_Open(int windowHandle, int screenWidth, int screenHeight, char* projectNa
 	*(int*) 0xf8eee0 = 0;
 	OPEN_Z_ORDER = m_alloc(0xc00, "d2:zorder");
 	d2_Controls = m_alloc(0x8c400, "d2:obj");
-	OPEN_RESOURCES = m_alloc(0x2a000, "d2:fileobj");
+	d2_FileObjTable = m_alloc(0x2a000, "d2:fileobj");
 	*(void**) 0x6ed994 = m_alloc(0x3000, "d2:d2_RedrawInfo0");
 	*(void**) 0x6ed998 = m_alloc(0x3000, (const char*) 0x5fea80);
 	*(void**) 0x6ed99c = m_alloc(0x3000, (const char*) 0x5fea6c);
 	*(void**) 0x6ed9a0 = m_alloc(0x3c00, (const char*) 0x5fea54);
 	memset((void*) 0xf8f120, 0, 0x16980);
 	*(int*) d2_Controls = 0;
-	*(int*) OPEN_RESOURCES = 0;
+	*(int*) d2_FileObjTable = 0;
 	OPEN_Z_ORDER[0] = 0;
 	*(int*) 0xfb9060 = 0;
 	*(int*) 0xfb9064 = 0;
 	*(int*) 0xfb9068 = 0;
 	memset((void*) 0xf8f0a0, 0, 0x80);
-	*(int*) 0xfb906c = 0;
+	d2_DirtyMinY = 0;
 	for (i = 0; i < 0x30; i++) {
 		*(int*) (0xfb1020 + i * 0x2ac) = i;
 	}
@@ -188,12 +190,12 @@ int d2_Open(int windowHandle, int screenWidth, int screenHeight, char* projectNa
 		return 0;
 	}
 	for (i = 0; i < OPEN_RESOURCE_COUNT; i++) {
-		fread(OPEN_RESOURCES + i * 0x54, 0x54, 1, OPEN_RESOURCE_FILE);
+		fread(d2_FileObjTable + i * 0x54, 0x54, 1, OPEN_RESOURCE_FILE);
 	}
 	fclose(OPEN_RESOURCE_FILE);
 	((void (*)(int, int)) 0x479de0)(0, 1);
 	for (i = 0; i < OPEN_RESOURCE_COUNT; i++) {
-		entry = OPEN_RESOURCES + i * 0x54;
+		entry = d2_FileObjTable + i * 0x54;
 		if ((entry[0x44] & 1) && *(int*) (entry + 0x38)) {
 			((int (*)(int, char*)) 0x4688f0)(i, 0);
 		}
@@ -263,7 +265,7 @@ int d2_Open(int windowHandle, int screenWidth, int screenHeight, char* projectNa
 	*(int*) 0x5fe744 = d2_FindResourceByName((const char*) 0x5fe9b4);
 	*(int*) 0x5fe748 = d2_FindResourceByName((const char*) 0x5fe9a0);
 	*(int*) 0x5fe74c = d2_FindResourceByName((const char*) 0x5fe998);
-	*(int*) 0x5fe750 = d2_FindResourceByName((const char*) 0x5fe988);
+	*(int*) 0x5fe750 = d2_FindResourceByName(((const char*) str_MOUSE_CURSOR));
 	*(int*) 0x5fe754 = d2_FindResourceByName("_EXTRA_SYMBOLS");
 	j = *(int*) 0x5fe754;
 	*(int*) 0x5fe758 = d2_FindResourceByName("_TEXT_CURSOR");
