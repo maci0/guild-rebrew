@@ -24,8 +24,8 @@ void d3_RasterizeShadowTriangle(char* face, unsigned char depth, int size)
 	third_vertex = ((float**) face)[2];
 	second_vertex = ((float**) face)[1];
 	first_vertex = ((float**) face)[0];
-	if (!((first_vertex[5] - third_vertex[5]) * (first_vertex[4] - second_vertex[4]) <=
-		(first_vertex[5] - second_vertex[5]) * (first_vertex[4] - third_vertex[4]))) {
+	if (!(((*(first_vertex + (5))) - third_vertex[5]) * (first_vertex[4] - second_vertex[4]) <=
+		((*(first_vertex + (5))) - second_vertex[5]) * (first_vertex[4] - third_vertex[4]))) {
 		if (!(face[0x26] & 4)) {
 			return;
 		}
