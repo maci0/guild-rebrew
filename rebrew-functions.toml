@@ -680192,38 +680192,45 @@ file = "src/Develop/Units/d2.v1/d2_DrawScaledRleSprite.c"
 symbol = "_d2_DrawScaledRleSprite"
 name = "d2_DrawScaledRleSprite"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
-status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
-similarity = 94.941634
+updated_by = "blocker"
+updated_at = "2026-12-21T05:05:21+00:00"
+status = "NEAR_MATCHING"
+blocker = "Same size after slice11 added the missing off %= zoom in the clipped-row loop (native mov edi,edx after div). Residue is a global esi/edi swap: native keeps zoom in esi and off in edi (x briefly in edi, height in edi, d2_ClipTop in esi); ours zoom in edi, off in esi, x in ebp. Also the span copy uses ax with xor edx,edx after the store (ours dx, xor later). Tried: declaration order of off/height/width, off + (*q >> 1) vs (*q >> 1) + off, clip-limit compare operand order: all byte-identical."
+similarity = 79.844961
+blocker_delta = 167
 
 ["GOLDTL.0x004789e0".verification]
-source_hash = "1eeac9a25fc7e4343b3752fd8303f878dc1cd0fcf0ce2160ac3eef120b7f8bba"
+source_hash = "7b26e88db939540224515d98cb11c1dacf2685bb6eda12dcf7d0d5582d1e2da7"
 reference_hash = "74072aea9ef99443227824bdf9309c564db00dd99776b4949abd5c9aed087379"
 reference_size = "707"
-headers_hash = "5935f7686406c69b50b3567cba3f2f83a9d5120bd704c7ea9338780b5fe5a4a6"
-compiler_hash = "fdb97a0616f9b60bb4e8b372fa03ee0ae1582046df0f89c104d3b70633e64e6d"
+headers_hash = "716763d75882cc0e8ee556cf175e7dfa4b0adf6a7bb02f155f27232e5196eff2"
+compiler_hash = "60d7a75abf50ba4e9509a82148f2aa2053d28edcc8c6fc1916b582c32931ee5e"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x4789e0"
 context_hash = ""
 defines = "(none)"
-input_hash = "8c35df980ee0c028a9577cf17b238eb191611d0c708ab95b41379226e11b4dbe"
-aligned_pairs = 244
+input_hash = "c3120fe348f522e8b2bcf5c0a01f3d193351e1d967e023ce0d67ddf83b4ea438"
+aligned_pairs = 206
 target_instructions = 258
-candidate_instructions = 256
-hunks = 10
-similarity = 94.941634
-status = "SIZE_MISMATCH"
+candidate_instructions = 258
+hunks = 38
+similarity = 79.844961
+status = "NEAR_MATCHING"
 writer = "test"
-measured_at = "2026-12-17T12:46:18+00:00"
+measured_at = "2026-12-21T05:04:56+00:00"
 
 [["GOLDTL.0x004789e0".status_history]]
 old_status = "STUB"
 new_status = "SIZE_MISMATCH"
 changed_at = "2026-10-19T04:02:36.612008+00:00"
+updated_by = "test"
+
+[["GOLDTL.0x004789e0".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "NEAR_MATCHING"
+changed_at = "2026-12-21T05:04:56.956448+00:00"
 updated_by = "test"
 ["GOLDTL.0x0045bad0"]
 size = 711
@@ -837035,18 +837042,18 @@ status = "RELOC"
 similarity = 100.0
 
 ["GOLD.0x0047b340".verification]
-source_hash = "4e8d76b202b9a01a07db2123ef2d8e1432aefafb856305491ca47b3ffa91d5c6"
+source_hash = "7b26e88db939540224515d98cb11c1dacf2685bb6eda12dcf7d0d5582d1e2da7"
 reference_hash = "7c09f15d984c3280f977337b1a0a160185d7a00c1e031a902bfde67f9f96631f"
 reference_size = "741"
 headers_hash = "716763d75882cc0e8ee556cf175e7dfa4b0adf6a7bb02f155f27232e5196eff2"
-compiler_hash = "1c29bb7481f4122f59eb671a27c1641e06d72702f0dd7523deb1a8ccb8e39a14"
+compiler_hash = "f72fb40dec0ff3ba6c33b020c022cb2f51d00f05739fceb78f62564c04834589"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x47b340"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "369d8b07ace31b664cd54bc3d3f3ee242a9a05000ec8fc73ba3814add1a72d7a"
+input_hash = "7211baad40d3dca0c3d532898e9ac364ca86472cc5c76114673a80465fd615ab"
 aligned_pairs = 270
 target_instructions = 270
 candidate_instructions = 270
@@ -837054,7 +837061,7 @@ hunks = 0
 similarity = 100.0
 status = "RELOC"
 writer = "test"
-measured_at = "2026-12-20T07:02:51+00:00"
+measured_at = "2026-12-21T05:05:04+00:00"
 
 [["GOLD.0x0047b340".binding_history]]
 action = "retire"
