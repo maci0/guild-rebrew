@@ -161,8 +161,8 @@ source_hash = "0f504733e8f98296153bf2d554e08d2158a2b48c6eb516ad0589ff3be273f23d"
 evidence = "Shared definition with GOLDTL (d3_LoadFloorPatch, GOLDDETL 0x00438580 anchor added 2026-12-01). German native body carries same reviewed fixed-EBX inline copy core at 0x438636, 0x4387e8, 0x438952 and 0x4389bd, corresponding to GOLDTL evidence sites 0x43fac6, 0x43fc78, 0x43fde2 and 0x43fe4d. Only this block is assembly; rest of definition is C. Inline __asm block unchanged; surrounding C refreshed after clang-format."
 
 [source.definitions."src/Develop/Units/m_alloc/d3_CreateFloor.c".d3_CreateFloor.GOLDTL]
-source_hash = "a9b6ee1388675d164c961d361f3b120a6fca3c142fc406fd4caba3cce5c5b5fd"
-evidence = "GoldTL native 0x440105â0x440132 uses the reviewed nonzero fill sequence: fixed EBX count, LEA(3*EDI)&3 alignment and REP stores. The inline sequence remains unchanged. The C change reorders field initialization. The assembly is unchanged. The surrounding C changed. The reviewed assembly block is unchanged."
+source_hash = "696c5f60bd65d46e34f810a8c97054dbe3564ac3df208f26a3948c3fa9bc0fe6"
+evidence = "GoldTL native 0x440105-0x440132 uses the reviewed nonzero fill sequence: fixed EBX count, LEA(3*EDI)&3 alignment and REP stores. Reviewed 2026-12-21 after slice17 C reorder (fill count computed before destination, obj[0] reloads, separate texture-name pointer): no __asm line changed, and rebrew diff 0x004400b0 shows the homing stores at +0x31..+0x3e and the fill core through +0x82 equal instruction for instruction."
 
 [source.definitions."src/Develop/DieGildeAddOn/game/ai_StartAmtsbewerbung.c".ai_StartAmtsbewerbung.GOLDTL]
 source_hash = "8bd0e42d320851aa850491c81407267b893ab435077fe3d7807b7cb714838ae5"
@@ -654726,9 +654726,9 @@ symbol = "_he_EnsureAhmAction0x98"
 name = "he_EnsureAhmAction0x98"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-21T05:08:25+00:00"
+updated_at = "2026-12-21T05:12:39+00:00"
 status = "NEAR_MATCHING"
-blocker = "Same size, 5 instrs: native loads h->entity_id before the seed store and stores msg.flag after 'push ecx'. 2026-12-21 slice17: all 12 orders tried of type/seed/id/flag/pos (struct copy and field-wise gm_GameTime copies) score <=169/188; best stays the current tsifp order. Statement order does not reach it; try declaration/type of msg (char[0xf8] + HE_MESSAGE_HEADER view as in ai_SendHauchDesVerfalls) next."
+blocker = "Same size, 5 instrs: native loads h->entity_id before the seed store and stores msg.flag after 'push ecx'. 2026-12-21 slice17: 12 orders of type/seed/id/flag/pos (struct copy, field-wise gm_GameTime copy, and char msg[0xf8] with HE_MESSAGE_HEADER fields as in ai_SendHauchDesVerfalls) all score <=169/188; the current order is best. Statement order and message typing do not reach it."
 similarity = 92.982456
 
 ["GOLDTL.0x005473a0".verification]
