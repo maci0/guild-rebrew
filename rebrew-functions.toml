@@ -640471,11 +640471,12 @@ name = "d2_AppendPlaceholderMarkup"
 file = "src/Develop/Units/d2.v1/d2_AppendPlaceholderMarkup.c"
 symbol = "_d2_AppendPlaceholderMarkup"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-12-01T04:03:02+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T11:03:17+00:00"
 status = "SIZE_MISMATCH"
-blocker = "PARKED: prologue schedule wall (native loads [0x6a23a0] before [0x6a239c]; locked compiler loads src+0 first), so divergence at offset 16 makes the score coincidence-dominated. Copy forms/done block/r fold are structurally exact and saved as variants; frame 0x3294 exact; keeping the 981 body."
+blocker = "5979 vs 6048 bytes. Native loads the directive globals in the opposite order in the prologue. Moving each prefix array to its own directive arm leaves the same extent and 877 matching bytes. Native stack-slot evidence still needs a lifetime trace before sharing scratch storage."
 similarity = 79.005081
+blocker_delta = 69
 
 ["GOLDTL.0x0051c840".verification]
 source_hash = "d8c9c7aad0b21a50adb1cfa7b309ec99161681b6f49b55a4f61b5069152cd384"
@@ -642199,13 +642200,14 @@ size = 4699
 note = "Goal70 native-only role mapping: GUI range / progress widget renderer. Original identifier and source-unit placement remain unresolved; retain the address placeholder. Loads min/max/current/range geometry from the selected GUI record; computes filled/remaining lengths; draws horizontal/vertical tiled or colored regions and optional numeric/percent captions; clears its dirty marker. The %i%% format is supporting role evidence, not a unique name. Complete executable extent 4699 bytes; inventory span 4704 bytes, with alignment kept separate. Related Gold native body 0x46a9f0 (4716 executable bytes) is supported by complete native/Kuna role comparison and paired resources; its source, full operands and selected provider remain unverified. Gold GUI records use stride0x2ec versus TL0x2f4, with compact signed-short coordinates and different field offsets. This pairing does not justify copying a TL layout or asserting exact object bytes in Gold. Kuna undefined10 return is not adopted as a C return contract. Stock LIBCMT miss is inconclusive for other libraries; partial FLIRT failure-helper collisions are rejected using the complete game/UI body. No C source, comparison verdict, storage owner or raw-link provider is registered. Evidence .scratch/goal70/no-source-large/manifest.json and REPORT.md; reviewed boundary repair is recorded separately."
 name = "d2_DrawValueGauge"
 updated_by = "blocker"
-updated_at = "2026-12-17T08:03:04+00:00"
+updated_at = "2026-12-21T11:03:12+00:00"
 file = "src/Develop/Units/d2.v1/d2_DrawValueGauge.c"
 symbol = "_d2_DrawValueGauge"
 kind = "FUNCTION"
 status = "SIZE_MISMATCH"
-blocker = "Block layout in the gauge body and icon hit-test region (native 0x4681cc to 0x468554): native orders the per-icon hit tests and their fills differently and keeps separate centred-label computations that the candidate merges, so the candidate is 76 bytes short with 1022 of 1584 instructions aligned"
+blocker = "4623 vs 4699 bytes. Moving the bank load before the second zero store gains 12 matching bytes in both GoldTL clients. Remaining control-flow residue is in the per-icon hit tests, fills and duplicated centered labels."
 similarity = 64.830642
+blocker_delta = 76
 
 ["GOLDTL.0x00467920".verification]
 source_hash = "d332311c076baa8bcf9f10fd1b0b807ec17e03c6e7e766cd46e44bb533e0d4ac"
@@ -701424,10 +701426,11 @@ symbol = "_d2_RunProductionTradeDialog"
 name = "d2_RunProductionTradeDialog"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-17T11:46:12+00:00"
+updated_at = "2026-12-21T10:53:35+00:00"
 status = "SIZE_MISMATCH"
-blocker = "1473 vs 1462 bytes. Residue: (1) the ProductionPanels row walk after the query loop: native keeps esi at the row base and zeroes row+4..+0x13 through ecx with eax=0 (memset-like), this build biases esi by -0x4c and stores ebx; memset(row+4,0,16) reproduces the stores but reallocates the whole frame (82%), acc=row+4 before the increment gives 78%. (2) push 0x742 and mov edx,0xe swapped."
+blocker = "1473 vs 1462 bytes. Residue: (1) the ProductionPanels row walk after the query loop: native keeps esi at the row base and zeroes row+4..+0x13 through ecx with eax=0 (memset-like), this build biases esi by -0x4c and stores ebx; memset(row+4,0,16) reproduces the stores but reallocates the whole frame (82%), acc=row+4 before the increment gives 78%. (2) push 0x742 and mov edx,0xe swapped. Direct int stores before the row increment reduce size to 1464 but drop matching bytes from 1232 to 457 in GoldTL and 486 in German GoldTL. Baseline retained."
 similarity = 96.723163
+blocker_delta = 12
 
 ["GOLDTL.0x0059ba40".verification]
 source_hash = "d627e00fb0f158e12569eaf4ed4061902e04fc21feebb0530364fa6edcc3c7cf"
@@ -704427,11 +704430,12 @@ file = "src/Develop/DieGildeAddOn/game/gm_GetEntityUiFlags.c"
 symbol = "_gm_GetEntityUiFlags"
 name = "gm_GetEntityUiFlags"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:24+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T11:02:45+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "1769 vs 1776 bytes. Correcting the category mapper prototype restored full-width argument preparation and gained 420 GoldTL bytes. Switch-tail layout and indexed entity-slot loads still differ."
 similarity = 89.934148
+blocker_delta = 7
 
 ["GOLDTL.0x00506380".verification]
 source_hash = "144a9eb8f1a82c08c0deed762dad042fae196677ba07db128b9cdbc8ab6819df"
@@ -705230,11 +705234,12 @@ file = "src/Develop/DieGildeAddOn/game/WinMain.c"
 symbol = "_WinMain@16"
 name = "WinMain"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-10-27T08:37:26+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T11:02:48+00:00"
 status = "SIZE_MISMATCH"
-blocker = "WinMain body is still a 5-byte return-zero stdcall stub against 1856 native bytes. Native stack frame is 0x22c, incoming instance is stored, and every exit uses ret 0x10. Game initialization and message-loop body remain unreconstructed. Contract evidence: .scratch/goal83-client-entrypoints/REPORT.md."
+blocker = "The current WinMain body emits 1866 vs 1845 bytes. Removing the redundant terminator after the module-path copy yields 1859 bytes but drops GoldTL matching bytes from 503 to 498 and German GoldTL from 491 to 489. Port scratch remains offset by 12 bytes."
 similarity = 90.606653
+blocker_delta = 21
 
 ["GOLDTL.0x00544c50".verification]
 source_hash = "c7b49d55d27bda49eafbe509a762beabdb7a4e119945437c2a952a83bd05f394"
@@ -707603,11 +707608,12 @@ file = "src/Develop/Units/d2.v1/d2_FireKanone.c"
 symbol = "_d2_FireKanone"
 name = "d2_FireKanone"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-12-02T07:16:21+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T11:02:56+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "1952 vs 2286 bytes. Native loads the first direction X component onto the x87 stack before the mode test. Component-wise direction snapshots produce 1948 bytes and drop GoldTL matching bytes from 284 to 251. Remaining particle and frame paths require native review."
 similarity = 54.885993
+blocker_delta = 334
 
 ["GOLDTL.0x00588aa0".verification]
 source_hash = "3cb3e070d4372ab297c9a851c1661ac01ffc9d0a0c5f73017f702f6ef72cb503"
@@ -709394,11 +709400,11 @@ file = "src/Develop/DieGildeAddOn/game/cut_RunAuction.c"
 symbol = "_cut_RunAuction"
 name = "cut_RunAuction"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-12-02T09:30:49+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T11:03:00+00:00"
 status = "SIZE_MISMATCH"
-blocker = "written body from pdg: 2166/2616 (450 short), 277 matched, 39 relocs. Frame/slots modeled first (no ebp frame; ebp holds the auction record, 0x354 locals, 8-slot bidder/verdict arrays). residual: the bidder-verdict loop reads native 0x9b0eb4 stride 0xd7 and the round table, the per-bidder model string pools (0x67fa48/0x68bff8/0x68bfe4 family) are collapsed to one arm, and the 0x4c4510/0x4c4570/0x4c51a0 packet path is simplified; needs a slot-level pass over 0x4e36xx-0x4e3bxx"
-blocker_delta = 450
+blocker = "2601 vs 2616 bytes. Native bidder verdict and round-table dataflow still differ. Sharing the first currency transfer between adjacent branches gains 28 matching GoldTL bytes but yields 2578 bytes and lowers alignment by 2.77 points."
+blocker_delta = 15
 similarity = 64.625407
 
 ["GOLDTL.0x004e33a0".verification]
@@ -709985,11 +709991,12 @@ file = "src/Develop/Units/d2.v1/d2_RenderProduktionStockRows.c"
 symbol = "_d2_RenderProduktionStockRows"
 name = "d2_RenderProduktionStockRows"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-12-01T03:34:05+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T11:03:03+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "2710 vs 2795 bytes. Native preserves the building category result across the initial form call and uses a precomputed selected-row address in label arguments. Neither a short-circuit action search nor an explicit selected-row pointer altered the measured results in either bound client."
 similarity = 76.332899
+blocker_delta = 85
 
 ["GOLDTL.0x00595330".verification]
 source_hash = "557cad508ccbe4338113d5f224a0425d55c9eebd2c7a9805d177408641d34dcc"
@@ -710065,11 +710072,12 @@ file = "src/Develop/Units/d3/d3_CreateMorphAnimation.c"
 symbol = "_d3_CreateMorphAnimation"
 name = "d3_CreateMorphAnimation"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-12-01T03:49:39+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T11:03:07+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "2807 vs 2824 bytes. Native has a 0x40 frame versus object 0x10. Commuting the four negated X/Y extrema comparisons yields 2811 bytes and drops GoldTL matching bytes from 868 to 856 and German GoldTL from 869 to 857."
 similarity = 78.824315
+blocker_delta = 17
 
 ["GOLDTL.0x00433be0".verification]
 source_hash = "74a0ae016177d4da6983c1a777072a950eecd49d28fc061c710ca3b3d37efb2b"
@@ -929066,11 +929074,11 @@ file = "src/Develop/Units/d3/d3sm_DrawMeshTriangles.c"
 symbol = "_d3sm_DrawMeshTriangles"
 name = "d3sm_DrawMeshTriangles"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-12-01T03:53:11+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T11:02:52+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Measured SIZE_MISMATCH: reference 2040 B, object 1820 B (-220), 148/2040 bytes equal (baseline 127/1542). Body rebuilt to the native shape: one uvs/depth copy loop with the max/min depth search, neighbour table 0x662c7c (stride 8, 3 entries) for the split, split delta 0.875*plane[0]/plane[2], ternary uv clamp min(hi, max(x,0.0f)), else-if depth clamp 1.0/254.0, char result. Remaining windows, largest first: (1) prologue/register assignment: reference saves ebx/ebp/esi then loads arg0 from [esp+0x68]; the body loads arg0 into eax before the pushes and keeps mesh in edi, so every register operand and the 0x58 frame map differ (first divergence at offset 3); (2) uv clamp codegen: reference keeps hi in an x87 register and compares st0 vs st1 (fld/fld st(1)/fcompp, 27 insns per component), the body compares hi against memory (fcom/fcomp, 16 insns), so the clamp-only path is 71 instructions short; (3) 0x451d70 test: fabs(plane[1]) < 0.05 with the area block as the else arm matches, but the flag store/cmp order still differs; (4) 0x456080 argument evaluation order differs (arity and order match). Extent 2040 not exceeded."
-blocker_delta = 220
+blocker = "2034 vs 2040 bytes, 95.50% alignment. Early flag tests and reciprocal-scale induction differ. An explicit unsigned mask and zero-based reciprocal loop produced 2028 bytes and dropped GoldTL matching bytes from 226 to 145."
+blocker_delta = 6
 similarity = 68.820678
 
 ["GOLDTL.0x0045a9d0".verification]
