@@ -1,101 +1,179 @@
-/* Collects the town buildings that stock itemId into ai_SupplyCandidates and
- * sorts them by descending season-price score. */
-#include "Develop/DieGildeAddOn/game/ai_supply_candidate.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
+#include <string.h>
 extern unsigned char* g_entity_ptr;
-char* gm_QueryEntities(int, ...);
-char* gm_FindCityItemHolder(int);
-int gm_GetStorageSlotCapacity(char*, int);
-int gm_GetMsgField(char*, char*);
+int gm_QueryEntities(int, ...);
+int gm_FindCityItemHolder(int);
+int gm_GetStorageSlotCapacity(int, int);
+int gm_GetMsgField(int, int);
 float gm_GetSeasonPrice(int id, unsigned char a);
 
+#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x4eedf0: addresses read from its body (D18) */
+#define ITEM_SUPPLIER_COUNT_VA 0x8100fc
+#elif defined(REBREW_GOLD)
+#define ITEM_SUPPLIER_COUNT_VA 0x7e3f3c
+#else
+#define ITEM_SUPPLIER_COUNT_VA 0x86805c
+#endif
+#if defined(REBREW_GOLD)
+#define SUPPLY_CANDIDATE_ENTITY_VA 0x7e4b20
+#define SUPPLY_CANDIDATE_HOLDER_RECORD_VA 0x7e4b24
+#define SUPPLY_CANDIDATE_HOLDER_SLOT_VA 0x7e4b28
+#define SUPPLY_CANDIDATE_LIMIT_VA 0x7e4b2c
+#define SUPPLY_CANDIDATE_SCORE_VA 0x7e4b30
+#define SUPPLY_CANDIDATE_DIRECT_SUPPLY_FLAG_VA 0x7e4b34
+#define SECOND_SUPPLY_CANDIDATE_VA 0x7e4b38
+#else
+#define SUPPLY_CANDIDATE_ENTITY_VA 0x868c40
+#define SUPPLY_CANDIDATE_HOLDER_RECORD_VA 0x868c44
+#define SUPPLY_CANDIDATE_HOLDER_SLOT_VA 0x868c48
+#define SUPPLY_CANDIDATE_LIMIT_VA 0x868c4c
+#define SUPPLY_CANDIDATE_SCORE_VA 0x868c50
+#define SUPPLY_CANDIDATE_DIRECT_SUPPLY_FLAG_VA 0x868c54
+#define SECOND_SUPPLY_CANDIDATE_VA 0x868c58
+#endif
 /* ADDRESS: GOLDTL 0x00503a70 */
 /* ADDRESS: GOLDDETL 0x004eedf0 */
 /* ADDRESS: GOLDDE 0x00500c20 */
 int gm_CollectItemSuppliers(int itemId)
 {
-	unsigned char* p;
-	char* holder;
-	char* slot;
-	char* building;
-	int direct;
-	int limit;
-	int i;
-	int j;
-	AI_SUPPLY_CANDIDATE tmp;
+	char* p;
+	int count;
+	int n;
+	int has_direct_supply_or_next_sort_index;
+	int sort_candidate_offset;
+	int holder_or_score_index;
+	int query_result_or_sort_cursor;
+	int candidate_limit;
+	int candidate_offset;
+	int t;
+	int tmp[6];
 
-	if (lpGebaeudePROT == 0) {
+	if (!lpGebaeudePROT) {
 		return 1;
 	}
-	gm_ItemSupplierCount = 0;
-	p = g_entity_ptr;
-	i = 0x58;
+	count = 0;
+	*(int*) ITEM_SUPPLIER_COUNT_VA = count;
+	n = 0x58;
+	p = (char*) g_entity_ptr;
 	do {
-		if (*p != 0) {
-			direct = 0;
-			ai_SupplyCandidates[gm_ItemSupplierCount].entity = 0;
-			ai_SupplyCandidates[gm_ItemSupplierCount].holder_slot = 0;
-			ai_SupplyCandidates[gm_ItemSupplierCount].unk_14 = 0;
-			if ((char*) p == gm_MarketEntity) {
-				holder = gm_FindCityItemHolder(itemId);
-				if (holder != 0 && (slot = gm_QueryEntities(*(int*) (holder + 0x14), 1, 0, itemId)) != 0) {
-					ai_SupplyCandidates[gm_ItemSupplierCount].entity = (char*) p;
-					ai_SupplyCandidates[gm_ItemSupplierCount].unk_04 = (int) holder;
-					ai_SupplyCandidates[gm_ItemSupplierCount].holder_slot = (int) slot;
-					limit = gm_GetMsgField(holder, slot) -
-							((unsigned int) (gm_GetStorageSlotCapacity(holder, *(unsigned short*) slot) *
-											 *(int*) (slot + 0x1c)) >>
-							 2);
-					ai_SupplyCandidates[gm_ItemSupplierCount].limit = limit;
-					ai_SupplyCandidates[gm_ItemSupplierCount].limit =
-						ai_SupplyCandidates[gm_ItemSupplierCount].limit < 0
-							? 0
-							: ai_SupplyCandidates[gm_ItemSupplierCount].limit;
-					gm_ItemSupplierCount++;
+		if (*p) {
+			candidate_offset = count * 0x18;
+			has_direct_supply_or_next_sort_index = 0;
+			*(int*) (candidate_offset + SUPPLY_CANDIDATE_ENTITY_VA) = 0;
+			*(int*) (candidate_offset + SUPPLY_CANDIDATE_HOLDER_SLOT_VA) = 0;
+			*(int*) (candidate_offset + SUPPLY_CANDIDATE_DIRECT_SUPPLY_FLAG_VA) = 0;
+			if (p == gm_MarketEntity) {
+				holder_or_score_index = gm_FindCityItemHolder(itemId);
+				if (holder_or_score_index) {
+					query_result_or_sort_cursor =
+						gm_QueryEntities(*(int*) (holder_or_score_index + 0x14), 1, 0, itemId);
+					if (query_result_or_sort_cursor) {
+						candidate_offset = *(int*) ITEM_SUPPLIER_COUNT_VA * 0x18;
+						*(char**) (candidate_offset + SUPPLY_CANDIDATE_ENTITY_VA) = p;
+						*(int*) (candidate_offset + SUPPLY_CANDIDATE_HOLDER_RECORD_VA) = holder_or_score_index;
+						*(void**) (candidate_offset + SUPPLY_CANDIDATE_HOLDER_SLOT_VA) =
+							(void*) query_result_or_sort_cursor;
+						candidate_limit = gm_GetMsgField(holder_or_score_index, query_result_or_sort_cursor) -
+										  ((unsigned int) (gm_GetStorageSlotCapacity(
+															   holder_or_score_index,
+															   *(unsigned short*) query_result_or_sort_cursor
+														   ) *
+														   *(int*) (query_result_or_sort_cursor + 0x1c)) >>
+										   2);
+						count = *(int*) ITEM_SUPPLIER_COUNT_VA;
+						*(volatile int*) (count * 0x18 + SUPPLY_CANDIDATE_LIMIT_VA) = candidate_limit;
+						candidate_limit = candidate_limit & (candidate_limit < 0 ? -1 : 0);
+						*(int*) (count * 0x18 + SUPPLY_CANDIDATE_LIMIT_VA) = candidate_limit;
+						count++;
+						*(int*) ITEM_SUPPLIER_COUNT_VA = count;
+					}
 				}
 			}
 			else {
-				building = gm_QueryEntities(*(int*) (p + 0x5d), 2, 6, 0, 0xff);
-				if (building != 0 && gm_QueryEntities(*(int*) (building + 0x14), 1, 0, itemId) != 0) {
-					ai_SupplyCandidates[gm_ItemSupplierCount].entity = (char*) p;
-					ai_SupplyCandidates[gm_ItemSupplierCount].unk_14 = 1;
-					direct = 1;
+				query_result_or_sort_cursor = gm_QueryEntities(*(int*) (p + 0x5d), 2, 6, 0, 0xff);
+				if (query_result_or_sort_cursor) {
+					query_result_or_sort_cursor =
+						gm_QueryEntities(*(int*) (query_result_or_sort_cursor + 0x14), 1, 0, itemId);
+					if (query_result_or_sort_cursor) {
+						candidate_offset = *(int*) ITEM_SUPPLIER_COUNT_VA * 0x18;
+						*(char**) (candidate_offset + SUPPLY_CANDIDATE_ENTITY_VA) = p;
+						*(int*) (candidate_offset + SUPPLY_CANDIDATE_DIRECT_SUPPLY_FLAG_VA) = 1;
+						has_direct_supply_or_next_sort_index = 1;
+					}
 				}
-				holder = gm_QueryEntities(*(int*) (p + 0x5d), 2, 6, 0, 0x2a);
-				if (holder != 0 && (slot = gm_QueryEntities(*(int*) (holder + 0x14), 1, 0, itemId)) != 0) {
-					ai_SupplyCandidates[gm_ItemSupplierCount].entity = (char*) p;
-					ai_SupplyCandidates[gm_ItemSupplierCount].unk_04 = (int) holder;
-					ai_SupplyCandidates[gm_ItemSupplierCount].holder_slot = (int) slot;
-					limit = gm_GetMsgField(holder, slot) -
-							((unsigned int) (gm_GetStorageSlotCapacity(holder, *(unsigned short*) slot) *
-											 *(int*) (slot + 0x1c)) >>
-							 2);
-					ai_SupplyCandidates[gm_ItemSupplierCount].limit = limit;
-					ai_SupplyCandidates[gm_ItemSupplierCount].limit =
-						ai_SupplyCandidates[gm_ItemSupplierCount].limit < 0
-							? 0
-							: ai_SupplyCandidates[gm_ItemSupplierCount].limit;
-					gm_ItemSupplierCount++;
+				holder_or_score_index = gm_QueryEntities(*(int*) (p + 0x5d), 2, 6, 0, 0x2a);
+				if (holder_or_score_index) {
+					query_result_or_sort_cursor =
+						gm_QueryEntities(*(int*) (holder_or_score_index + 0x14), 1, 0, itemId);
+					if (query_result_or_sort_cursor) {
+						candidate_offset = *(int*) ITEM_SUPPLIER_COUNT_VA * 0x18;
+						*(char**) (candidate_offset + SUPPLY_CANDIDATE_ENTITY_VA) = p;
+						*(int*) (candidate_offset + SUPPLY_CANDIDATE_HOLDER_RECORD_VA) = holder_or_score_index;
+						*(void**) (candidate_offset + SUPPLY_CANDIDATE_HOLDER_SLOT_VA) =
+							(void*) query_result_or_sort_cursor;
+						candidate_limit = gm_GetMsgField(holder_or_score_index, query_result_or_sort_cursor) -
+										  ((unsigned int) (gm_GetStorageSlotCapacity(
+															   holder_or_score_index,
+															   *(unsigned short*) query_result_or_sort_cursor
+														   ) *
+														   *(int*) (query_result_or_sort_cursor + 0x1c)) >>
+										   2);
+						count = *(int*) ITEM_SUPPLIER_COUNT_VA;
+						*(volatile int*) (count * 0x18 + SUPPLY_CANDIDATE_LIMIT_VA) = candidate_limit;
+						candidate_limit = candidate_limit & (candidate_limit < 0 ? -1 : 0);
+						*(int*) (count * 0x18 + SUPPLY_CANDIDATE_LIMIT_VA) = candidate_limit;
+						count++;
+						*(int*) ITEM_SUPPLIER_COUNT_VA = count;
+					}
+					else if (has_direct_supply_or_next_sort_index) {
+						count = *(int*) ITEM_SUPPLIER_COUNT_VA;
+						count++;
+						*(int*) ITEM_SUPPLIER_COUNT_VA = count;
+					}
 				}
-				else if (direct) {
-					gm_ItemSupplierCount++;
+				else if (has_direct_supply_or_next_sort_index) {
+					count = *(int*) ITEM_SUPPLIER_COUNT_VA;
+					count++;
+					*(int*) ITEM_SUPPLIER_COUNT_VA = count;
 				}
 			}
+			count = *(int*) ITEM_SUPPLIER_COUNT_VA;
 		}
 		p += 0xa9;
-	} while (--i);
-	for (i = 0; i < gm_ItemSupplierCount; i++) {
-		ai_SupplyCandidates[i].score =
-			gm_GetSeasonPrice(itemId, gm_ActiveTownIndex) * *(float*) (ai_SupplyCandidates[i].entity + 0x49);
+	} while (--n);
+	holder_or_score_index = 0;
+	if (count > 0) {
+		p = (char*) SUPPLY_CANDIDATE_SCORE_VA;
+		do {
+			*(float*) p = gm_GetSeasonPrice(itemId, gm_ActiveTownIndex) * *(float*) (*(int*) (p - 0x10) + 0x49);
+			holder_or_score_index++;
+			p += 0x18;
+		} while (holder_or_score_index < *(int*) ITEM_SUPPLIER_COUNT_VA);
+		count = *(int*) ITEM_SUPPLIER_COUNT_VA;
 	}
-	for (i = 0; i < gm_ItemSupplierCount; i++) {
-		for (j = i + 1; j < gm_ItemSupplierCount; j++) {
-			if (ai_SupplyCandidates[j].score > ai_SupplyCandidates[i].score) {
-				tmp = ai_SupplyCandidates[i];
-				ai_SupplyCandidates[i] = ai_SupplyCandidates[j];
-				ai_SupplyCandidates[j] = tmp;
+	if (count > 0) {
+		has_direct_supply_or_next_sort_index = 1;
+		sort_candidate_offset = 0;
+		while (has_direct_supply_or_next_sort_index - 1 < count) {
+			if (has_direct_supply_or_next_sort_index < count) {
+				query_result_or_sort_cursor = sort_candidate_offset + SECOND_SUPPLY_CANDIDATE_VA;
+				for (t = count - has_direct_supply_or_next_sort_index; t; --t) {
+					if (*(float*) (query_result_or_sort_cursor + 0x10) >
+						*(float*) (sort_candidate_offset + SUPPLY_CANDIDATE_SCORE_VA)) {
+						memcpy(tmp, (void*) (sort_candidate_offset + SUPPLY_CANDIDATE_ENTITY_VA), 0x18);
+						memcpy(
+							(void*) (sort_candidate_offset + SUPPLY_CANDIDATE_ENTITY_VA),
+							(void*) query_result_or_sort_cursor,
+							0x18
+						);
+						memcpy((void*) query_result_or_sort_cursor, tmp, 0x18);
+					}
+					query_result_or_sort_cursor += 0x18;
+				}
 			}
+			has_direct_supply_or_next_sort_index++;
+			sort_candidate_offset += 0x18;
 		}
 	}
 	return 0;
