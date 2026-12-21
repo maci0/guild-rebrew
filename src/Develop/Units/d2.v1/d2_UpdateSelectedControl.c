@@ -77,7 +77,7 @@ extern int io_RightButtonReleased;
 #else
 extern void d2_DestroyElement(int a);
 extern void d2_PositionControl(int x, int y, int slot);
-extern int d2_CreateElement(short a, short b, int c);
+extern int d2_CreateElement(int x, int y, int resourceId);
 extern void d2_SetFieldTextId(int a, int b);
 extern void d2_SetMouseTooltip(void* p);
 extern void io_ClearInputButtonFlags(int a);
