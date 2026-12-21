@@ -905796,10 +905796,11 @@ name = "cut_RunProzess"
 symbol = "_cut_RunProzess"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-19T01:43:33+00:00"
+updated_at = "2026-12-21T12:05:36+00:00"
 status = "SIZE_MISMATCH"
-blocker = "SIZE_MISMATCH 1710/8798 obj 8776 sim 91.08 aligned 2129. Nested i-clamp (short jge) + hnd[7] before hnd[6]. Missing early [esp+0x1c]/[esp+0x2c] zeros (p3c/p48; DSE). Cold i=4 in RandMod music gap. Climb 2974 false (frame 0x75c, sim 77.7) reverted."
+blocker = "8776/8798 B, 1710 positional, sim 91.08. Native zeroes frame slots 0x24 and 0x14 at entry (edi stores before and after hnd[6] = -1); 0x14 is a float accumulator (fadd/fstp, likely anklage_summe) and 0x24 a flag later set to 1 (likely folter_passiert). Entry inits of both are dead stores here (identical object); moving them to entry gives 8768 B, 1563 positional. bank_h0 is loaded only when msg.pad[6] != 0 but unloaded unconditionally at 0x4de7c9+ and tested at the end, so the source reads it uninitialised: bank_h0 = 0 at entry gives sim 91.45 and 8780 B but 1540 positional. Native also houses the cold i = 4 clamp between the music paths, and stores hnd[7] before hnd[6]."
 similarity = 91.080213
+blocker_delta = 22
 
 ["GOLDTL.0x004dcf50".verification]
 source_hash = "081070c5ac4340c9e67dfe25b70d5ec697719db784dd06a307e066bf3e4a6863"
