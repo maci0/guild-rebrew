@@ -705151,29 +705151,29 @@ updated_by = "rehome"
 updated_at = "2026-11-30T08:28:09+00:00"
 status = "SIZE_MISMATCH"
 blocker = "Application code — pending per-function decompilation"
-similarity = 74.481514
+similarity = 75.022542
 
 ["GOLDTL.0x00585030".verification]
-source_hash = "568107c2679f20a66a09359c0d882a0cbb6b0b09deaa44a7b77f9d9c04c37a13"
+source_hash = "180fa70ca2a0f5a3a146de0cc262732b6bba942b423aad81a335dd672e3636a1"
 reference_hash = "6651033534f8e7d5726bef66365263a65194524e50d8bbe9490b8013fa5ab107"
 reference_size = "1839"
-headers_hash = "4965e49c866cff9699b527ff7727a81594e6c4ffc282bda1fc962709bd3ee408"
-compiler_hash = "8b45d9356fbace57247f16397f42fcf78931d53da0b3c75f63e180c7864ea502"
+headers_hash = "3a82db600b428b3ef76d6b9282d82d99976d8cf6984f36cc27a3cee10995f869"
+compiler_hash = "84b40659ade51b1d32c61bfcdf80a27015d541d87741afcfb045ec57812843d9"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x585030"
 context_hash = ""
 defines = "(none)"
-input_hash = "d1dc2b9ca41be323c08a51f9104cd9aa9f7f9b316b4eb8af8ddcf7b4fd53ca1c"
-aligned_pairs = 413
+input_hash = "10c1ad87d7e156f66bd87c2255b90a84ab626dc71173a0fda9e456a69154c34e"
+aligned_pairs = 416
 target_instructions = 554
 candidate_instructions = 555
-hunks = 86
-similarity = 74.481514
+hunks = 87
+similarity = 75.022542
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-19T07:47:13+00:00"
+measured_at = "2026-12-21T11:58:22+00:00"
 
 [["GOLDTL.0x00585030".status_history]]
 old_status = "STUB"
@@ -887454,29 +887454,29 @@ name = "d2_ShowAlchemyFormulaBook"
 symbol = "_d2_ShowAlchemyFormulaBook"
 kind = "FUNCTION"
 status = "SIZE_MISMATCH"
-similarity = 80.355555
+similarity = 80.888888
 
 ["GOLD.0x0057c950".verification]
-source_hash = "568107c2679f20a66a09359c0d882a0cbb6b0b09deaa44a7b77f9d9c04c37a13"
+source_hash = "180fa70ca2a0f5a3a146de0cc262732b6bba942b423aad81a335dd672e3636a1"
 reference_hash = "f6d9ec4031c43d3d1f2ce73936573b38fa679cb2ee287f1982b8467f273b609e"
 reference_size = "1871"
-headers_hash = "4965e49c866cff9699b527ff7727a81594e6c4ffc282bda1fc962709bd3ee408"
-compiler_hash = "e4e431ffc627c0bb3ee1b1a04ef8ec06e0527f0089cd4b56907c4122ac6ea79c"
+headers_hash = "3a82db600b428b3ef76d6b9282d82d99976d8cf6984f36cc27a3cee10995f869"
+compiler_hash = "6ffbd5eb31811debf00379291d40afd54cca419336633e1623737f54284b48f0"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x57c950"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "a321a3b70fbd40061984e6894ef2feb3b68b63d53a186f548eeda877cf82ab7a"
-aligned_pairs = 452
+input_hash = "72773a3fc6bbe550eb6fe5aa853a3bc7918b6a351b316d1cb326f05536fa042d"
+aligned_pairs = 455
 target_instructions = 563
 candidate_instructions = 562
-hunks = 71
-similarity = 80.355555
+hunks = 72
+similarity = 80.888888
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-19T07:47:25+00:00"
+measured_at = "2026-12-21T11:58:26+00:00"
 
 [["GOLD.0x0057c950".binding_history]]
 action = "retire"
@@ -1066706,31 +1066706,31 @@ kind = "FUNCTION"
 symbol = "_d2_ShowAlchemyFormulaBook"
 size = 1839
 status = "SIZE_MISMATCH"
-similarity = 74.481514
+similarity = 75.022542
 updated_by = "rehome"
 updated_at = "2026-11-30T08:28:09+00:00"
 
 ["GOLDDETL.0x0056acf0".verification]
-source_hash = "568107c2679f20a66a09359c0d882a0cbb6b0b09deaa44a7b77f9d9c04c37a13"
+source_hash = "180fa70ca2a0f5a3a146de0cc262732b6bba942b423aad81a335dd672e3636a1"
 reference_hash = "f59c1dcd0fe603621b93a980bdae17eae59b39c01d9383afc2311f2c83ae6401"
 reference_size = "1839"
-headers_hash = "4965e49c866cff9699b527ff7727a81594e6c4ffc282bda1fc962709bd3ee408"
-compiler_hash = "8b45d9356fbace57247f16397f42fcf78931d53da0b3c75f63e180c7864ea502"
+headers_hash = "3a82db600b428b3ef76d6b9282d82d99976d8cf6984f36cc27a3cee10995f869"
+compiler_hash = "84b40659ade51b1d32c61bfcdf80a27015d541d87741afcfb045ec57812843d9"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x56acf0"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "6f25f66c307972597bb6dce2fa11f56a85fde4edd4ec0bfdc65a03ac6b4d030a"
-aligned_pairs = 413
+input_hash = "61071738b3a4262c56af3494966301d83b5afd85e8c5ab58e3068532efa8aaf4"
+aligned_pairs = 416
 target_instructions = 554
 candidate_instructions = 555
-hunks = 86
-similarity = 74.481514
+hunks = 87
+similarity = 75.022542
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-19T07:47:34+00:00"
+measured_at = "2026-12-21T11:58:33+00:00"
 
 ["GOLDDETL.0x005a2460"]
 file = "src/Develop/Units/d2.v1/d2_RunOwnBeweiseSichtenDialog.c"
@@ -1276239,31 +1276239,31 @@ kind = "FUNCTION"
 symbol = "_d2_ShowAlchemyFormulaBook"
 size = 1871
 status = "SIZE_MISMATCH"
-similarity = 80.355555
+similarity = 80.888888
 updated_by = "verify"
 updated_at = "2026-12-21T08:26:20+00:00"
 
 ["GOLDDE.0x0057c690".verification]
-source_hash = "8352e79b81a131cb8f8e49fda22258af7989004486775103b6682ff11b3c5972"
+source_hash = "180fa70ca2a0f5a3a146de0cc262732b6bba942b423aad81a335dd672e3636a1"
 reference_hash = "44c996ee37f367404b29691a35a62a53de9913ad55cd177fe1120098f37389d3"
 reference_size = "1871"
-headers_hash = "3222a35367c98d6dabdd2ad4eaa48cefa31d2531c0975b35a94005cdeea745d4"
-compiler_hash = "073be7649a00eec354983f43c3a0ecb9548218a2309cdffda4805efb16472608"
+headers_hash = "3a82db600b428b3ef76d6b9282d82d99976d8cf6984f36cc27a3cee10995f869"
+compiler_hash = "6ffbd5eb31811debf00379291d40afd54cca419336633e1623737f54284b48f0"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x57c690"
 context_hash = ""
 defines = "REBREW_GOLD\u0000REBREW_GOLDDE"
-input_hash = "541b7775f5c25997da8ec0e6bce3c19cf8b4d625a2bf71a72e9a858ee6c0e63a"
-aligned_pairs = 452
+input_hash = "f4673f8fa36efc8baec9b74cd27071d0b8708bf3d88ad233e7329f6b6db37fd1"
+aligned_pairs = 455
 target_instructions = 563
 candidate_instructions = 562
-hunks = 71
-similarity = 80.355555
-writer = "verify"
+hunks = 72
+similarity = 80.888888
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-21T08:26:20+00:00"
+writer = "test"
+measured_at = "2026-12-21T11:58:29+00:00"
 
 ["GOLDDE.0x005bd0c0"]
 file = "src/Develop/Units/d2.v1/d2_ShowAlignedText.c"
