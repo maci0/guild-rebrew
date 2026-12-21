@@ -7,10 +7,7 @@
 
 #include <string.h>
 extern float flt_0_01667;
-extern int gm_GameTime;
-extern int gm_GameTimeHour;
-extern int gm_GameTimeSliceDword;
-extern short gm_GameTimeTailWord;
+#include "Develop/DieGildeAddOn/game/game_timestamp.h"
 extern char* lpGebaeudePROT;
 typedef struct BuildingRow5797 {
 	unsigned char kind;
@@ -65,9 +62,9 @@ void he_RunRohstoffsuchen(char* event)
 	float increment;
 	float accumulated_search_yield;
 
-	handle = gm_GetSeason(&gm_GameTime);
+	handle = gm_GetSeason((int*) &gm_GameTime);
 	search = 0;
-	value = (0xffff & gm_GameTimeHour);
+	value = (0xffff & gm_GameTime.b);
 	param = 0;
 	if (!(0)) {
 		mode = 0;
@@ -135,15 +132,8 @@ void he_RunRohstoffsuchen(char* event)
 				*(float*) (event + 0xb0) = accumulated_search_yield;
 			}
 			((HE_ACTION_RECORD*) event)->f_b4.s32 = ((HE_ACTION_RECORD*) event)->f_b4.s32 - value;
-			p8c[0] = gm_GameTime;
-			p8c[1] = gm_GameTimeHour;
-			p8c[2] = gm_GameTimeSliceDword;
-			*(short*) (p8c + 3) = gm_GameTimeTailWord;
-			p8c = (unsigned int*) (event + 0x52);
-			p8c[0] = gm_GameTime;
-			*(short*) (p8c + 3) = gm_GameTimeTailWord;
-			p8c[2] = (gm_GameTimeSliceDword);
-			p8c[1] = gm_GameTimeHour;
+			*(pos14_7f4c00*) p8c = gm_GameTime;
+			*(pos14_7f4c00*) (event + 0x52) = gm_GameTime;
 			gm_AddTime(event + 0x52, 0, 5, 0);
 			if (((HE_ACTION_RECORD*) event)->f_b4.s32 < 0) {
 				*(unsigned int*) (event + 0x70) = 0xffffffff;
@@ -164,7 +154,7 @@ void he_RunRohstoffsuchen(char* event)
 				yield_contributor_count = count;
 			}
 		}
-		if (yield_contributor_count > 0 && (param != 0 && (search != 0))) {
+		if (search != 0 && param != 0 && yield_contributor_count > 0) {
 			value = gm_FindBuildingOwner(search);
 			yield_contributor_count =
 				gm_eval_SlotVoll((int) param, ((HE_ACTION_RECORD*) event)->f_ac.u16, yield_contributor_count);
@@ -215,7 +205,7 @@ void he_RunRohstoffsuchen(char* event)
 					strcpy(name, "_NACHRICHTEN_ZIGEUNER_03");
 				}
 				else {
-					io_FormatTextBuffer((unsigned int) text, 0x412f, 0x4128, 0x228, (void*) search);
+					io_FormatTextBuffer(text, 0x412f, 0x4128, 0x228, (void*) search);
 					strcpy(name, "_NACHRICHTEN_FRIEDHOF_01");
 				}
 			}
