@@ -1,7 +1,6 @@
 /* clang-format off */
 #include <string.h>
 /* clang-format on */
-extern unsigned char g_entity_base[];
 
 /* One 0x21c-byte record of the 0x7f4ca0 entity table. Only the fields this
  * body reads are named; the rest stays padding. */
@@ -49,7 +48,7 @@ Node* he_StartHandlungSearch(int, int, int);
 extern unsigned char g_slot_table[];
 
 #define DYNASTY_TABLE g_slot_table
-#define DYNASTY_TABLE_END g_entity_base
+#define DYNASTY_TABLE_END (DYNASTY_TABLE + 0x300 * sizeof(Ent))
 
 /* ADDRESS: GOLDTL 0x005cb440 */
 /* ADDRESS: GOLDDETL 0x005aced0 */
@@ -67,9 +66,6 @@ int d2_CollectDynastyCandidates(Ent* subject, int capacity, Row* rows, int filte
 	if (capacity == 0) {
 		e = (Ent*) DYNASTY_TABLE;
 		do {
-			if (e == (Ent*) DYNASTY_TABLE_END) {
-				goto next1;
-			}
 			if (e == subject) {
 				goto next1;
 			}
@@ -101,7 +97,7 @@ int d2_CollectDynastyCandidates(Ent* subject, int capacity, Row* rows, int filte
 		while (p != 0) {
 			if (p->keyac == subject->key) {
 				n++;
-				return n;
+				break;
 			}
 			p = he_fn_Handlung();
 		}

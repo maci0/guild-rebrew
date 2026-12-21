@@ -27,7 +27,7 @@ typedef int (*HST_HANDLER)(int, int*, int, char*, int*);
 /* ADDRESS: GOLDTL 0x004b2300 */
 /* ADDRESS: GOLD 0x004b21c0 */
 /* ADDRESS: GOLDDETL 0x004a0620 */
-int hst_ParseContext(char* text, int* arg, int* out)
+int hst_ParseContext(char* line, int* arg, int* out)
 {
 	int id;
 	int sel;
@@ -37,14 +37,16 @@ int hst_ParseContext(char* text, int* arg, int* out)
 	char* t;
 	int i;
 	int index;
+	char* text;
 
+	text = line;
 	id = -1;
 	sel = 4;
 	if (text == 0) {
-		return 0;
+		goto fail;
 	}
 	if (arg == 0) {
-		return 0;
+		goto fail;
 	}
 	for (i = 0, t = (char*) HST_SELECTOR_NAMES; (int) t < HST_SELECTOR_END; t += 5, i++) {
 		if (*(int*) text == *(int*) t) {
@@ -89,18 +91,21 @@ int hst_ParseContext(char* text, int* arg, int* out)
 	}
 	/* clang-format on */
 #endif
-	if (sel == 4) goto lookup;
-	if (out == 0) {
-		goto wrong_group;
-	}
-	if (*out == 0) {
-		goto wrong_group;
-	}
-	buf[0] = text[5];
-	id = atoi(buf);
-	text += 6;
-	if (id < 0 || id > 7) {
+	if (sel != 4) {
+		if (out == 0 || *out == 0) {
+			goto wrong_group;
+		}
+		buf[0] = text[5];
+		id = atoi(buf);
+		text += 6;
+		if (id >= 0 && id < 8) {
+			goto lookup;
+		}
 		sprintf(buf, (char*) HST_BAD_SLOT, id);
+		return 0;
+	wrong_group:
+		sprintf(buf, (char*) HST_WRONG_GROUP);
+	fail:
 		return 0;
 	}
 lookup:
@@ -112,33 +117,24 @@ lookup:
 		index = 0;
 		for (t = hst_ContextNames[0]; (int) t < (int) (hst_ContextNames + 15); t += 0x40, index++) {
 			if (memcmp(text, t, strlen(t)) == 0) {
-				break;
+				goto found;
 			}
 		}
-		if ((int) t >= (int) (hst_ContextNames + 15)) {
-			p = (char*) HST_BAD_CONTEXT;
-			goto error;
-		}
-		text += strlen(t);
+		sprintf(buf, (char*) HST_BAD_CONTEXT);
+		return 0;
+	found:
+		text += strlen(hst_ContextNames[index]);
 		if (sel == 0) {
 			out[id * 2 + 2] = index;
 		}
 	}
 	if (index >= 0xf) {
-		p = (char*) HST_BAD_CONTEXT;
-		goto error;
+		sprintf(buf, (char*) HST_BAD_CONTEXT);
+		return 0;
 	}
 	index = ((HST_HANDLER*) HST_HANDLERS)[index](sel, out, id, text, arg);
-	if (index != 0) {
-		return index;
-	}
-	if (out != 0) {
+	if (index == 0 && out != 0) {
 		*out = index;
 	}
-	return 0;
-wrong_group:
-	p = (char*) HST_WRONG_GROUP;
-error:
-	sprintf(buf, p);
-	return 0;
+	return index;
 }

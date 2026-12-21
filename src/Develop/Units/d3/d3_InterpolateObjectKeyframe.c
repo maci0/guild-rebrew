@@ -76,16 +76,16 @@ L:
 	dst = interpObj + 0x5c;
 	idx = 0;
 	do {
-		*(float*) ((char*) newPosition + idx) =
+		newPosition[idx] =
 			(*(float*) (nextFrame - 0x18) - *(float*) (firstFrame - 0x18)) * t + *(float*) (firstFrame - 0x18);
-		idx += 4;
 		*(float*) dst = (*(float*) nextFrame - *(float*) firstFrame) * t + *(float*) firstFrame;
-		*(float*) ((char*) newRotation + idx) =
+		newRotation[idx] =
 			(*(float*) (nextFrame - 0xc) - *(float*) (firstFrame - 0xc)) * t + *(float*) (firstFrame - 0xc);
+		idx++;
 		nextFrame += 4;
 		firstFrame += 4;
 		dst += 4;
-	} while (idx < 12);
+	} while (idx < 3);
 	d3_SetNodePosition(interpObj, newPosition);
 	d3_SetObjectRotation(interpObj, newRotation);
 	return 1;
