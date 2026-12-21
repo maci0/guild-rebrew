@@ -19,6 +19,7 @@ void evt_LogScriptError(char* g, int h, const char* msg);
 
 /* ADDRESS: GOLDDETL 0x00422960 */
 /* ADDRESS: GOLD 0x00429670 */
+/* ADDRESS: GOLDDE 0x00429670 */
 int evt_ParseScript(char* script)
 {
 	int token_words[0x19];

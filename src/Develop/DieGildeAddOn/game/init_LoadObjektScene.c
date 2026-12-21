@@ -49,6 +49,7 @@ char* strupr(char*);
 
 #define OBJ_SCENE_CHARACTER_END ((int) ch_WalkPathState)
 /* ADDRESS: GOLD 0x0050d7f0 */
+/* ADDRESS: GOLDDE 0x0050d7f0 */
 void init_LoadObjektScene(int objectTypeIndex)
 {
 	char path[0x100];

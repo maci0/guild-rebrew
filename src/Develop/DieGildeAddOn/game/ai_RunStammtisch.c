@@ -14,6 +14,7 @@ void cm_RequestJoinLeaveElection(Small3i* actor);
 void cm_RequestChangeBits(int, int, int, int, int);
 
 /* ADDRESS: GOLDDETL 0x0048dff0 */
+/* ADDRESS: GOLDDE 0x0049fb80 */
 int ai_RunStammtisch(char* actor, char* request)
 {
 	Small3i msg;

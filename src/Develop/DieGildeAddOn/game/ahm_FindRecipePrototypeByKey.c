@@ -4,6 +4,7 @@ extern int ahm_RecipePrototypeCount;
 extern ALCHEMY_RECIPE_PROTOTYPE* ahm_RecipePrototypes;
 
 /* ADDRESS: GOLDDETL 0x004d9030 */
+/* ADDRESS: GOLDDE 0x004eae60 */
 ALCHEMY_RECIPE_PROTOTYPE* ahm_FindRecipePrototypeByKey(int recipe_object_id)
 {
 	int prototype_index;
@@ -18,6 +19,7 @@ ALCHEMY_RECIPE_PROTOTYPE* ahm_FindRecipePrototypeByKey(int recipe_object_id)
 
 /* ADDRESS: GOLDTL 0x004ee0b0 */
 /* ADDRESS: GOLDDETL 0x004da4f0 */
+/* ADDRESS: GOLDDE 0x004ec320 */
 int ahm_CalcRecipeScore(ALCHEMY_DRAW_SLOT* draw_slot)
 {
 	ALCHEMY_RECIPE_PROTOTYPE* recipe_prototype;
@@ -48,6 +50,7 @@ char* ahm_GetWorkshopOwner(char*);
 
 /* ADDRESS: GOLDTL 0x004ee160 */
 /* ADDRESS: GOLDDETL 0x004da5a0 */
+/* ADDRESS: GOLDDE 0x004ec3d0 */
 int ahm_CalcWorkshopOutputScore(char* building)
 {
 	char* workshop_owner;

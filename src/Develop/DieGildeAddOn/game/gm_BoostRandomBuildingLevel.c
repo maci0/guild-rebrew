@@ -30,6 +30,7 @@ void he_PostEntityMessage(int, int, char*, int, int, int);
 /* ADDRESS: GOLD 0x004ba2c0 */
 /* ADDRESS: GOLDTL 0x004ba690 */
 /* ADDRESS: GOLDDETL 0x004a8730 */
+/* ADDRESS: GOLDDE 0x004ba2d0 */
 int gm_BoostRandomBuildingLevel(int* request)
 {
 	char* ents[8];

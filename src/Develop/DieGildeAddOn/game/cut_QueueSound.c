@@ -2,6 +2,7 @@ int d3snd_QueueSound(void);
 
 extern int cut_SkipMode;
 /* ADDRESS: GOLD 0x004e32d0 */
+/* ADDRESS: GOLDDE 0x004e32d0 */
 int cut_QueueSound(void)
 {
 	if (cut_SkipMode != 0) {

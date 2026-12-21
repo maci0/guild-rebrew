@@ -4,6 +4,7 @@
 #include <string.h>
 /* clang-format on */
 
+/* ADDRESS: GOLDDE 0x004d0a30 */
 void ch_CollectSceneContextCharacters(void)
 {
 	int self;

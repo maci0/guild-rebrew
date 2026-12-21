@@ -39,7 +39,7 @@ production overrides.
 
 ## Original toolchains and SDKs
 
-What the original developers built with, read from the five reference images
+What the original developers built with, read from the six reference images
 (`rebrew binary pe --json`: PE headers and Rich headers), from the `@comp.id`
 stamps of candidate SDK archives, and from import hints compared with import
 libraries. Checked 2026-12-02. A Rich entry is (product id, build, object
@@ -52,6 +52,7 @@ count); the linker writes one per tool and build that contributed an object.
 | `Europa1400Gold_TL.exe` | 2004-01-09 | Processor Pack, build 9044 (154 objects) | LIBCMT (`/MT`) | VS .NET 2003 subset (13 x 2179, 2 x 2067) | DirectX 8.1 SDK `d3dx8.lib` and import libraries, XP SP1 DDK D3DX8 objects, Miles 6.1c `mss32.lib`, zlib, minizip |
 | `GildeGold_TL.exe` (German) | 2003-10-01 | same Rich entries as `Europa1400Gold_TL.exe` | LIBCMT | same | same |
 | `Europa1400Gold.exe` | 2004-01-08 | Processor Pack, build 9044 (157 objects) | LIBC (`/ML`) | VS .NET 2003 subset (13 x 2179, 2 x 2067) | DirectDraw and DirectInput import libraries (Implib 7.00 9210), Miles `mss32.lib`, zlib, minizip |
+| `GildeGold.exe` (German) | 2003-10-01 | Processor Pack, build 9044 (157 objects) | LIBC (`/ML`) | VS .NET 2003 subset (13 x 2179, 2 x 2067) | same imported DLLs and functions as `Europa1400Gold.exe` |
 
 The code was compiled with VC6, not VC7. Visual Studio .NET 2003 (released
 2003-04-24) contributed only import libraries: its `Vc7\PlatformSDK\Lib` was
@@ -60,7 +61,7 @@ English server build two months later.
 
 ### Linker and image options
 
-All five images: LINK 6.00.8447 (Rich product 0x04 and optional header
+All six images: LINK 6.00.8447 (Rich product 0x04 and optional header
 6.00), subsystem Windows GUI 4.0, OS version 4.0, image version 0.0, section
 and file alignment 0x1000, stack and heap 0x100000 reserved and 0x1000
 committed, checksum 0, no DLL characteristics, line numbers and local symbols

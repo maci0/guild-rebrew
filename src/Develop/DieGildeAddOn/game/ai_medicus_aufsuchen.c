@@ -4,6 +4,7 @@ int gm_CheckPrivilege(int index, char* a2, int a3);
 
 /* ADDRESS: GOLDTL 0x00498f50 */
 /* ADDRESS: GOLDDETL 0x00487990 */
+/* ADDRESS: GOLDDE 0x00499520 */
 int ai_StartMedicusAufsuchen(int busy, char* name)
 {
 	int buf[0x88];
@@ -18,6 +19,7 @@ int ai_StartMedicusAufsuchen(int busy, char* name)
 
 /* ADDRESS: GOLDTL 0x00498fb0 */
 /* ADDRESS: GOLDDETL 0x004879f0 */
+/* ADDRESS: GOLDDE 0x00499580 */
 int ai_RunMedicusAufsuchen(char* name)
 {
 	int buf[0x88];

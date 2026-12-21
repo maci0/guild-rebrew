@@ -2,6 +2,7 @@
 
 /* ADDRESS: GOLDTL 0x005290b0 */
 /* ADDRESS: GOLDDETL 0x005122c0 */
+/* ADDRESS: GOLDDE 0x005241b0 */
 int he_CountActionActors(char* action)
 {
 	int i;

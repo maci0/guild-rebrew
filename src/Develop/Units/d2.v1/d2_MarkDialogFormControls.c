@@ -54,6 +54,7 @@ extern D2_FORM_RECORD d2_Forms[];
 
 /* ADDRESS: GOLDDETL 0x0051c5e0 */
 /* ADDRESS: GOLD 0x0052e630 */
+/* ADDRESS: GOLDDE 0x0052e600 */
 void d2_MarkDialogFormControls(int mark)
 {
 	int i;

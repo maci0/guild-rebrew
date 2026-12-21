@@ -17,6 +17,7 @@ float* gm_LookupSpecialObject(int id);
 /* ADDRESS: GOLD 0x0049a5a0 */
 /* ADDRESS: GOLDTL 0x00499fe0 */
 /* ADDRESS: GOLDDETL 0x00488a20 */
+/* ADDRESS: GOLDDE 0x0049a5b0 */
 int ai_RunUseObjectMilitary(char* e, int* p, int* q)
 {
 	float* d;

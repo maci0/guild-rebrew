@@ -2,6 +2,7 @@
 #include "Develop/Units/d3/d3_object.h"
 /* clang-format on */
 /* ADDRESS: GOLD 0x0043f8a0 */
+/* ADDRESS: GOLDDE 0x0043f8a0 */
 void d3_SetFloorTextureResolution(unsigned int n)
 {
 	unsigned int v, shift;

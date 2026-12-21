@@ -39,6 +39,7 @@ extern void d2_MoveElement(short, short, int);
 #define D2_MOVE_SLOT(r, p) d2_PositionControl((r)[1] + (p)[-4], (r)[2] + (p)[-3], *(p))
 #endif
 /* ADDRESS: GOLD 0x0058f370 */
+/* ADDRESS: GOLDDE 0x0058f290 */
 void d2_DrawProduktionSlotGrid(int win, int form, int refreshCounters, int extra, short* modePtr)
 {
 	int* r;

@@ -1,6 +1,6 @@
-#include "Develop/Units/d3/d3_object.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/hourly_weather.h"
+#include "Develop/Units/d3/d3_object.h"
 /* SIZE 0x60 */
 struct s_1041d80 {
 	float v[3];
@@ -11,6 +11,7 @@ void d3_VisitSceneObjects(char* scene, int node, int flags, void* callback, void
 #include "Develop/Units/d3/d3_gold_scene_visit.h"
 
 /* ADDRESS: GOLDDETL 0x005139e0 */
+/* ADDRESS: GOLDDE 0x00525940 */
 void d3_ApplySceneLightingPreset(void)
 {
 	float (*src)[4];

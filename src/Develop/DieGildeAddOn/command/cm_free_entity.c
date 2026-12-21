@@ -9,6 +9,7 @@
 /* ADDRESS: GOLD 0x004c4450 */
 /* ADDRESS: GOLDTL 0x004c4dc0 */
 /* ADDRESS: GOLDDETL 0x004b27d0 */
+/* ADDRESS: GOLDDE 0x004c4450 */
 int cm_ResolveSpecialEntityId(int unused_packet, int value)
 {
 	if (value == -2) {
@@ -34,6 +35,7 @@ void gm_KillSpieler(int entity_id, int flag);
 /* ADDRESS: GOLD 0x004c6ec0 */
 /* ADDRESS: GOLDTL 0x004c7a60 */
 /* ADDRESS: GOLDDETL 0x004b5240 */
+/* ADDRESS: GOLDDE 0x004c6ec0 */
 int cm_ExFreeEntity(void* e, char* flag)
 {
 	void* existing;

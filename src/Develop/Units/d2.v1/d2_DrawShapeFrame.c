@@ -4,6 +4,7 @@ extern char str_shp_ShowShapeFromBank_Shapenr_is_invalidate_Bank[53];
 void d2_BlitShape(int a, int b, int c, void* shape);
 
 /* ADDRESS: GOLD 0x0047c6e0 */
+/* ADDRESS: GOLDDE 0x0047c6f0 */
 int d2_DrawShapeFrame(int a, int b, int c, char* shape, unsigned char frame)
 {
 	char buf[0x80];

@@ -8,6 +8,7 @@ void io_FormatTextBuffer(void*, int, ...);
 /* ADDRESS: GOLD 0x004f6b40 */
 /* ADDRESS: GOLDTL 0x004f8f30 */
 /* ADDRESS: GOLDDETL 0x004e4d10 */
+/* ADDRESS: GOLDDE 0x004f6b40 */
 int gm_HandleUnterschlagungPrivilege(char* e, int* s)
 {
 	int r;

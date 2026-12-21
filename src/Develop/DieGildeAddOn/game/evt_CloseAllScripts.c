@@ -4,6 +4,7 @@
 /* clang-format on */
 
 /* ADDRESS: GOLDDETL 0x00424300 */
+/* ADDRESS: GOLDDE 0x0042b010 */
 void evt_CloseAllScripts(void)
 {
 	int o;

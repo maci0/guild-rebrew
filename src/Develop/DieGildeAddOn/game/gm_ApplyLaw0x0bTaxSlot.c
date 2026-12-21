@@ -8,6 +8,7 @@ extern int g_99f7f0;
 void cm_RequestTransferCurrencyNoKill(int destination_entity_id, int source_entity_id, int slot_kind, int amount);
 
 /* ADDRESS: GOLDDETL 0x004e85a0 */
+/* ADDRESS: GOLDDE 0x004fa3d0 */
 int gm_ApplyLaw0x0bTaxSlot(unsigned short id, unsigned char* s, unsigned char flags)
 {
 	GM_LAW_ENTRY info;

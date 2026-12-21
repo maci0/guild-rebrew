@@ -23,6 +23,7 @@ void he_RegisterApEvent(int, char*, int, int);
 
 /* ADDRESS: GOLD 0x005499c0 */
 /* ADDRESS: GOLDDETL 0x00537dd0 */
+/* ADDRESS: GOLDDE 0x00549770 */
 void he_RunApTraitAction(char* t)
 {
 	char buf[0x100];

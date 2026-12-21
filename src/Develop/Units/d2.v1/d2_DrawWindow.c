@@ -49,6 +49,7 @@ char* itoa(int, char*, int);
  * border and the hatch pattern for the selected building. */
 /* ADDRESS: GOLDTL 0x0046dff0 */
 /* ADDRESS: GOLDDETL 0x00461670 */
+/* ADDRESS: GOLDDE 0x00471a90 */
 void d2_DrawWindow(int windowIndex, int destinationSurface)
 {
 	char* b;

@@ -33,6 +33,7 @@ void cm_SendCopyEntityData(void*);
 /* clang-format on */
 /* ADDRESS: GOLDTL 0x005bf9e0 */
 /* ADDRESS: GOLDDETL 0x005a1e20 */
+/* ADDRESS: GOLDDE 0x005b3f30 */
 int d2_RunBeatupDialog(unsigned short* entity)
 {
 	unsigned int data[136];

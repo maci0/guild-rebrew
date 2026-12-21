@@ -39,6 +39,7 @@ typedef struct D3_PARTICLE_EMITTER {
 /* ADDRESS: GOLD 0x00416550 */
 /* ADDRESS: GOLDTL 0x00418210 */
 /* ADDRESS: GOLDDETL 0x00416010 */
+/* ADDRESS: GOLDDE 0x00416550 */
 int d3_UpdateRockDebrisParticles(char* obj, int now)
 {
 	int flags;

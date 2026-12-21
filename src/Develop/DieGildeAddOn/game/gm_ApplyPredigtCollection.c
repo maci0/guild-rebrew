@@ -15,6 +15,7 @@ void cm_RequestCopyEntityData(int targetId, int sourceId, int value, int mode);
 
 /* ADDRESS: GOLDTL 0x004fd4f0 */
 /* ADDRESS: GOLDDETL 0x004e9020 */
+/* ADDRESS: GOLDDE 0x004fae50 */
 int gm_ApplyPredigtCollection(BUILDING_RECORD* building, PREDIGT_RESULT* out)
 {
 	GM_LAW_ENTRY law;

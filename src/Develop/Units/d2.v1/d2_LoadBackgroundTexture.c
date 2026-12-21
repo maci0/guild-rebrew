@@ -10,6 +10,7 @@ void* d3_CreateSceneResource(const char* name, int flag);
 void ReportClientMessage(char* text);
 
 /* ADDRESS: GOLD 0x004721d0 */
+/* ADDRESS: GOLDDE 0x004721e0 */
 void d2_LoadBackgroundTexture(char* name, int index)
 {
 	char text[0x400];

@@ -17,6 +17,7 @@ char* io_SelectDelimitedString(char*, int, int);
 
 /* ADDRESS: GOLDTL 0x005186c0 */
 /* ADDRESS: GOLDDETL 0x00503130 */
+/* ADDRESS: GOLDDE 0x00514e90 */
 int io_FormatEntityNameMarkup(int entityIndex, unsigned char name_variant, unsigned char format, char* out)
 {
 	unsigned char b1[0x100];

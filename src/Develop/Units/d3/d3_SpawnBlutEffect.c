@@ -15,6 +15,7 @@ int* d3_CreateParticleSystem(int n, const char* name, Bytes4 f, float a, int b, 
 #if defined(REBREW_GOLD)
 
 /* ADDRESS: GOLD 0x00415e90 */
+/* ADDRESS: GOLDDE 0x00415e90 */
 int* d3_SpawnBlutEffect(
 	int attached_scene_object,
 	int mode,

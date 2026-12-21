@@ -50,6 +50,7 @@ char* plt_FindPlantInfo(int);
 
 /* ADDRESS: GOLDTL 0x00565ab0 */
 /* ADDRESS: GOLDDETL 0x0054bc00 */
+/* ADDRESS: GOLDDE 0x0055d5c0 */
 void he_UpdateErnten(char* harvest_action)
 {
 	char* worker_script_target;

@@ -26,6 +26,7 @@ void d2_ShowModalMessageBox(int, int);
 extern int g_144019c;
 extern int g_14401a0;
 /* ADDRESS: GOLD 0x005b83f0 */
+/* ADDRESS: GOLDDE 0x005b82a0 */
 void d2_RunFireExtinguishDialog(BUILDING_RECORD* e)
 {
 	int id;

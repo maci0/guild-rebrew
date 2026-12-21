@@ -4,6 +4,7 @@
 /* ADDRESS: GOLD 0x004c3850 */
 /* ADDRESS: GOLDTL 0x004c41c0 */
 /* ADDRESS: GOLDDETL 0x004b1bd0 */
+/* ADDRESS: GOLDDE 0x004c3850 */
 int cm_IsQueuedCommandComplete(CLIENT_QUEUED_PACKET* command)
 {
 	CLIENT_QUEUED_PACKET* candidate_fragment;
@@ -67,6 +68,7 @@ void main_ExitToFrameHandler(int);
 /* ADDRESS: GOLD 0x004c4190 */
 /* ADDRESS: GOLDTL 0x004c4b00 */
 /* ADDRESS: GOLDDETL 0x004b2510 */
+/* ADDRESS: GOLDDE 0x004c4190 */
 int cm_ExecCommand(void)
 {
 	char* node;

@@ -259,6 +259,7 @@ int gv_fio_SaveGraveyardData(void* stream_ctx, unsigned char* field)
 /* ADDRESS: GOLDDETL 0x004dfc70 */
 /* ADDRESS: SERVER 0x10012000 */
 /* ADDRESS: SERVERDE 0x10010d70 */
+/* ADDRESS: GOLDDE 0x004f1aa0 */
 int ls_LoadGraveyardData(void* stream_ctx, unsigned char* field)
 {
 	GraveyardSlot* slot;
@@ -751,6 +752,7 @@ int ls_SaveDynamicEntities(void* f)
 /* ADDRESS: GOLD 0x0051a4e0 */
 /* ADDRESS: GOLDTL 0x0051f480 */
 /* ADDRESS: GOLDDETL 0x00508750 */
+/* ADDRESS: GOLDDE 0x0051a4b0 */
 int ls_SaveEntities(void* s)
 {
 #if defined(REBREW_SERVER)
@@ -760,7 +762,9 @@ int ls_SaveEntities(void* s)
 #endif
 	int i;
 	int count;
-	struct { int none, tmp, id; } ids;
+	struct {
+		int none, tmp, id;
+	} ids;
 
 	ids.none = -1;
 #if defined(REBREW_SERVER)
@@ -1372,6 +1376,7 @@ int vfs_ReadData(char* buf, int size, int count, char* stream);
 /* ADDRESS: GOLDDETL 0x0050abc0 */
 /* ADDRESS: SERVER 0x10012440 */
 /* ADDRESS: SERVERDE 0x10011170 */
+/* ADDRESS: GOLDDE 0x0051c920 */
 int ls_ReadVfsDataChecked(void* outBuffer, int elementSize, int elementCount, void* streamCtx)
 {
 	/* vfs_ReadData wrapper: nonzero on success (unsigned > 0 carry idiom). */
@@ -1395,6 +1400,7 @@ int d2_PackColorForPixelFormat(char a, char b, char c);
 /* ADDRESS: GOLDDETL 0x0050b180 */
 /* ADDRESS: SERVER 0x10012470 */
 /* ADDRESS: SERVERDE 0x100111a0 */
+/* ADDRESS: GOLDDE 0x0051cee0 */
 int ls_LoadSavegameHeader(void* stream, char* dest)
 {
 #if defined(REBREW_SERVER)
@@ -1533,6 +1539,7 @@ void gm_CleanupObjectEntities(void);
 /* ADDRESS: GOLDDETL 0x0050b660 */
 /* ADDRESS: SERVER 0x100127d0 */
 /* ADDRESS: SERVERDE 0x10011500 */
+/* ADDRESS: GOLDDE 0x0051d3d0 */
 int ls_LoadExistingEntities(void* stream_ctx)
 {
 	int count;
@@ -1894,6 +1901,7 @@ unsigned int ls_LoadBuildingEntityState(void* stream_ctx)
 /* ADDRESS: GOLDDETL 0x0050bd90 */
 /* ADDRESS: SERVER 0x10012eb0 */
 /* ADDRESS: SERVERDE 0x10011bd0 */
+/* ADDRESS: GOLDDE 0x0051db00 */
 int ls_LoadDynamicEntities(void* file)
 {
 	int i;
@@ -2019,6 +2027,7 @@ int ls_LoadDynamicEntities(void* file)
 /* ADDRESS: GOLDDETL 0x0050c100 */
 /* ADDRESS: SERVER 0x10013230 */
 /* ADDRESS: SERVERDE 0x10011f40 */
+/* ADDRESS: GOLDDE 0x0051de70 */
 int ls_LoadEntities(void* stream_ctx)
 {
 	int entity_id;

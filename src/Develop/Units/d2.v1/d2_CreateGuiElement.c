@@ -9,6 +9,7 @@ int d2_AllocAnimSlot(int, int, void*, int);
 char* d2_GetResourceBankEntry(void*, unsigned short);
 extern int d2_ResourceCount;
 /* ADDRESS: GOLD 0x0046cb10 */
+/* ADDRESS: GOLDDE 0x0046cb20 */
 int d2_CreateGuiElement(int x, int y, int type)
 {
 	void* data;

@@ -2,6 +2,7 @@ void evt_LogScriptError(int, int, int);
 
 extern char* evt_CurrentScript;
 /* ADDRESS: GOLD 0x0040eef0 */
+/* ADDRESS: GOLDDE 0x0040eef0 */
 int ecmd_SetBlocked(int* slot, unsigned char* tag)
 {
 	int obj;

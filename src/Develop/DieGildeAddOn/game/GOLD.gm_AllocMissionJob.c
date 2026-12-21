@@ -14,7 +14,8 @@ extern char gm_MissionJobs[];
 void sim_SetSyncParams(int*, int, int, int);
 
 /* ADDRESS: GOLD 0x004b3ca0 */
-void * gm_AllocMissionJob(int entityId, int missionId)
+/* ADDRESS: GOLDDE 0x004b3ca0 */
+void* gm_AllocMissionJob(int entityId, int missionId)
 {
 	int i;
 

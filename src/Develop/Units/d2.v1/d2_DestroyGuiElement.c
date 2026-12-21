@@ -47,6 +47,7 @@ void d2_AddDirtyRect(int, int, int, int);
 void m_FreeTracked(void*);
 
 /* ADDRESS: GOLD 0x0046e700 */
+/* ADDRESS: GOLDDE 0x0046e710 */
 void d2_DestroyGuiElement(int slot)
 {
 	Control* element;

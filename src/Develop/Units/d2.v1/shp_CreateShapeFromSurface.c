@@ -24,6 +24,7 @@ Img0047b210* shp_GrabBit16(int, int, int, int, int, int, short);
 
 /* ADDRESS: GOLD 0x0047b210 */
 
+/* ADDRESS: GOLDDE 0x0047b220 */
 Img0047b210* shp_CreateShapeFromSurface(
 	int originX,
 	int originY,

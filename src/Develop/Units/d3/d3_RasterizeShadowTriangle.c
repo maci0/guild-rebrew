@@ -10,6 +10,7 @@
 
 /* Inferred: projected mesh-face coverage for the locked shadow texture. */
 /* ADDRESS: GOLD 0x0045a870 */
+/* ADDRESS: GOLDDE 0x0045a880 */
 void d3_RasterizeShadowTriangle(char* face, unsigned char depth, int size)
 {
 	float *first_vertex, *second_vertex, *third_vertex;
@@ -25,7 +26,7 @@ void d3_RasterizeShadowTriangle(char* face, unsigned char depth, int size)
 	second_vertex = ((float**) face)[1];
 	first_vertex = ((float**) face)[0];
 	if (!(((*(first_vertex + (5))) - third_vertex[5]) * (first_vertex[4] - second_vertex[4]) <=
-		((*(first_vertex + (5))) - second_vertex[5]) * (first_vertex[4] - third_vertex[4]))) {
+		  ((*(first_vertex + (5))) - second_vertex[5]) * (first_vertex[4] - third_vertex[4]))) {
 		if (!(face[0x26] & 4)) {
 			return;
 		}

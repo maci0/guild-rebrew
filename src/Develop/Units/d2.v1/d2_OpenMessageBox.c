@@ -8,6 +8,7 @@ int io_AppendText(char*, ...);
 void main_RunFrameLoop(int, int);
 
 /* ADDRESS: GOLDDETL 0x0050fb80 */
+/* ADDRESS: GOLDDE 0x00521900 */
 int d2_OpenMessageBox(int a, char flags)
 {
 	int h;

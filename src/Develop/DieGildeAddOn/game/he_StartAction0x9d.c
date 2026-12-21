@@ -9,6 +9,7 @@ ENTITY_SLOT* gm_LookupEntityRecordById(int);
 void gm_TryRecordCrime(int, int, int, int, int);
 
 /* ADDRESS: GOLDDETL 0x00561ae0 */
+/* ADDRESS: GOLDDE 0x005734b0 */
 void he_StartAction0x9d(char* o)
 {
 	ENTITY_SLOT* x;

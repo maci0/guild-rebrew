@@ -19,6 +19,7 @@ void d2_DrawWordWrappedText(int x, int y, int w, int h, int surf, char* text, in
 /* ADDRESS: GOLD 0x0046d210 */
 /* ADDRESS: GOLDTL 0x00469fd0 */
 /* ADDRESS: GOLDDETL 0x0045d7c0 */
+/* ADDRESS: GOLDDE 0x0046d220 */
 void d2_DrawElementTooltip(char* e)
 {
 #if defined(REBREW_GOLD)
@@ -47,12 +48,14 @@ void d2_DrawElementTooltip(char* e)
 		}
 		if (*(int*) (e + 0x1cc) != -1) {
 			x = *(short*) (e + 0x10) + *(int*) (e + 0x1cc);
-		} else {
+		}
+		else {
 			x = *(short*) (e + 0x10);
 		}
 		if (*(int*) (e + 0x1d0) != -1) {
 			y = *(short*) (e + 0x12) + *(int*) (e + 0x1d0);
-		} else {
+		}
+		else {
 			y = *(short*) (e + 0x12) - 0x10;
 		}
 		fnt = *(int*) (e + 0x1bc);
@@ -80,7 +83,8 @@ void d2_DrawElementTooltip(char* e)
 				name,
 				fl
 			);
-		} else {
+		}
+		else {
 			d2_RenderWrappedText(
 				x - 0x30,
 				y,

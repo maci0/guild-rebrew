@@ -96,6 +96,7 @@ void d2_DestroyForm(int);
 #endif
 
 /* ADDRESS: GOLDDETL 0x005c24f0 */
+/* ADDRESS: GOLDDE 0x005d4920 */
 int d2_ShowNetworkLoadGame(const char* preview)
 {
 	int i;

@@ -4,6 +4,7 @@ int ch_SetVisible(int, int);
 int ch_RemoveQueueEntry(void*);
 
 /* ADDRESS: GOLDDETL 0x0040a900 */
+/* ADDRESS: GOLDDE 0x0040abd0 */
 void ch_DequeueIfIdle(char* a)
 {
 	if (*(int*) (a + 0xc) != 0) {

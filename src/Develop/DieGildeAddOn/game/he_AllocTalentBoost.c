@@ -17,6 +17,7 @@ HE_ACTION* he_StartHandlungSearch(int n, ...);
 HE_ACTION* he_fn_Handlung(void);
 void gm_AddTime(Time* clock, int arg2, int arg3, int arg4);
 /* ADDRESS: GOLD 0x00549bc0 */
+/* ADDRESS: GOLDDE 0x00549970 */
 void he_AllocTalentBoost(HE_ACTION* obj)
 {
 	HE_ACTION* otherAction;

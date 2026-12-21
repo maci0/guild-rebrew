@@ -1,4 +1,5 @@
 /* ADDRESS: GOLD 0x004550d0 */
+/* ADDRESS: GOLDDE 0x004550e0 */
 int d3_RenderMirroredObject(void)
 {
 	void* local14;

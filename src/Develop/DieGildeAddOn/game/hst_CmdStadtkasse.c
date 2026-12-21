@@ -12,6 +12,7 @@ OBJECT_INSTANCE* gm_NextEntityQueryMatch(void);
 /* Native body ends at 0x4b03d6; the stored 448-byte extent adds 10 alignment NOPs. */
 /* ADDRESS: GOLDTL 0x004b0220 */
 /* ADDRESS: GOLDDETL 0x0049e540 */
+/* ADDRESS: GOLDDE 0x004b00e0 */
 int hst_CmdStadtkasse(int unused1, int unused2, char* argText)
 {
 	if (*argText != '-') {

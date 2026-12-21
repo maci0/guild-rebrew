@@ -30,6 +30,7 @@ int sprintf(char*, const char*, ...);
 
 /* ADDRESS: GOLDTL 0x004d87f0 */
 /* ADDRESS: GOLDDETL 0x004c54e0 */
+/* ADDRESS: GOLDDE 0x004d7190 */
 void d3_UpdateConquerFlag(int* orderRecord)
 {
 	char buf[0x100];

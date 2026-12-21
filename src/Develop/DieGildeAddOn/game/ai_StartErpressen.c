@@ -17,6 +17,7 @@ int ai_SelectPrivTarget(int forwarded_arg, int entity, int unused, Msg* a, Msg* 
 
 /* ADDRESS: GOLDTL 0x0049d0d0 */
 /* ADDRESS: GOLDDETL 0x0048bb10 */
+/* ADDRESS: GOLDDE 0x0049d6a0 */
 int ai_StartErpressen(int parent_method, int entity, int k, Msg* out1, Msg* out2)
 {
 	Msg a;

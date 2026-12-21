@@ -39,6 +39,7 @@ char* d3_FindSceneObjectGold(char* rootObj, int flags, char* matchPtr, char* mat
 #endif
 
 /* ADDRESS: GOLDDETL 0x00522890 */
+/* ADDRESS: GOLDDE 0x005344f0 */
 Figure* ch_CreateCharacterAtSceneObject(char* res, char* kind, int anim)
 {
 	float box[4];

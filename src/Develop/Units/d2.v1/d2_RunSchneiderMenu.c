@@ -25,6 +25,7 @@ void d2_OpenMeisterbriefDialog(char*);
 void d2_ShowHandelSearch(char*, int);
 
 /* ADDRESS: GOLDDETL 0x005c64b0 */
+/* ADDRESS: GOLDDE 0x005d8420 */
 void d2_RunSchneiderMenu(char* obj, int arg)
 {
 	int info;

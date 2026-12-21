@@ -8,6 +8,7 @@ void d2_RunBeweiseSichtenDialog(void*, void*);
 void io_FormatTextBuffer(void*, int, int);
 
 /* ADDRESS: GOLDDETL 0x004e32c0 */
+/* ADDRESS: GOLDDE 0x004f50f0 */
 int he_HandleBeweiseSichtenRequest(void* entity, void* request)
 {
 	HE_ACTION_RECORD* p;

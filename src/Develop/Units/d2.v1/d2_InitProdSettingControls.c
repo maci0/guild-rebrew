@@ -36,6 +36,7 @@ int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue,
 /* ADDRESS: GOLDTL 0x005ce800 */
 /* ADDRESS: GOLDDETL 0x005b0220 */
 /* ADDRESS: GOLD 0x005c25e0 */
+/* ADDRESS: GOLDDE 0x005c2490 */
 void d2_InitProdSettingControls(
 	int id,
 	int* out,

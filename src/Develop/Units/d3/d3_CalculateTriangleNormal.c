@@ -1,6 +1,7 @@
 #include "Develop/Units/d3/d3_object.h"
 
 /* ADDRESS: GOLDDETL 0x00447620 */
+/* ADDRESS: GOLDDE 0x00454700 */
 void d3_CalculateTriangleNormal(float* a, float* b, float* c, float* n)
 {
 	float dx;

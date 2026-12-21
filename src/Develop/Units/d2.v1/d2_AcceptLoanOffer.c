@@ -18,6 +18,7 @@ void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, int);
 void he_FreeAction(char*);
 
 /* ADDRESS: GOLDDETL 0x00589070 */
+/* ADDRESS: GOLDDE 0x0059b030 */
 void d2_AcceptLoanOffer(char* building, char* offer)
 {
 	char txt[0x200];

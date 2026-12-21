@@ -54,6 +54,7 @@ int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue,
 int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 
+/* ADDRESS: GOLDDE 0x005c82f0 */
 void d2_RunCompareDialog(void)
 {
 	int count;

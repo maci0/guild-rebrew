@@ -21,6 +21,7 @@ void d2_OpenBlutracheDialog(int);
 void d2_ShowPersonalbuch(int, char*);
 
 /* ADDRESS: GOLDDETL 0x005c7cb0 */
+/* ADDRESS: GOLDDE 0x005d9c30 */
 void d2_RunZigeunerInteriorHud(int a)
 {
 	int zig;

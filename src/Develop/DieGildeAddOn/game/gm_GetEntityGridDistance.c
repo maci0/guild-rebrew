@@ -6,6 +6,7 @@ char d3_GridPointToWorld(int g, int x, int z, float* out);
 
 /* ADDRESS: GOLDTL 0x004cf000 */
 /* ADDRESS: GOLDDETL 0x004bc560 */
+/* ADDRESS: GOLDDE 0x004ce200 */
 float gm_GetEntityGridDistance(void* entity, int gridX, int gridZ)
 {
 	float world_point[8];

@@ -25,6 +25,7 @@ typedef struct {
 int cm_RequestAhmCommand(AHM_APPLY_COLOR_MSG* m);
 
 /* ADDRESS: GOLDDETL 0x004dab10 */
+/* ADDRESS: GOLDDE 0x004ec940 */
 int ahm_RequestApplyColorComponent(ENTITY_SLOT* obj, int arg, float factor)
 {
 	AHM_APPLY_COLOR_MSG m;

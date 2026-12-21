@@ -35,12 +35,12 @@ int gm_CalcTownSlotTargetStock(int a, int b)
 	return (gm_SeasonTable[a].unk_00 * gm_SeasonTable[a].slots[b].unk_08 * dbl_0_0005);
 }
 
-
 unsigned char* gm_StartFilteredEntitySearch(int, ...);
 unsigned char* gm_FindNextFilteredEntity(void);
 
 /* ADDRESS: GOLDTL 0x005024e0 */
 /* ADDRESS: GOLDDETL 0x004edb20 */
+/* ADDRESS: GOLDDE 0x004ff950 */
 int gm_CalcTownSlotProductionSupply(int a, int b)
 {
 	char* c;

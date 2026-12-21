@@ -6,6 +6,7 @@
 int ch_FinishAnimation(CH_ACTION* t);
 
 /* ADDRESS: GOLDDETL 0x00405760 */
+/* ADDRESS: GOLDDE 0x00405a20 */
 void ch_RunStandUpAnimation(CH_ACTION* t)
 {
 	char* e;

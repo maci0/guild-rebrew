@@ -13,6 +13,7 @@ extern float d3_UnitAxisVectors[3];
 extern float d3_FrustumCornerRays[20];
 
 /* ADDRESS: GOLD 0x0045d020 */
+/* ADDRESS: GOLDDE 0x0045d030 */
 void d3_RebuildSkyDomeMesh(int self)
 {
 	unsigned char* p;

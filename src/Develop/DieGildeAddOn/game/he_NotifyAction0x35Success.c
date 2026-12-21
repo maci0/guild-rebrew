@@ -8,6 +8,7 @@ void io_FormatTextBuffer(void*, int);
 void he_PostEntityMessage(int, int, void*, int, int, void*);
 
 /* ADDRESS: GOLDDETL 0x00596d10 */
+/* ADDRESS: GOLDDE 0x005a8d40 */
 void he_NotifyAction0x35Success(ENTITY_SLOT* recipient)
 {
 	char t;

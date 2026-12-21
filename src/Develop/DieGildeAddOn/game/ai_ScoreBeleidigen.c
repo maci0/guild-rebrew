@@ -5,6 +5,7 @@
 /* ADDRESS: GOLD 0x0049d4a0 */
 /* ADDRESS: GOLDTL 0x0049cee0 */
 /* ADDRESS: GOLDDETL 0x0048b920 */
+/* ADDRESS: GOLDDE 0x0049d4b0 */
 int ai_ScoreBeleidigen(
 	float* first_score,
 	float* second_score,

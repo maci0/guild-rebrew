@@ -23,6 +23,7 @@ char* ch_CreateAction(char*, int, int);
 /* ADDRESS: GOLD 0x004c9830 */
 /* ADDRESS: GOLDTL 0x004ca3d0 */
 /* ADDRESS: GOLDDETL 0x004b7bb0 */
+/* ADDRESS: GOLDDE 0x004c9830 */
 int cm_ExChrWalkToDummy(char* command, char* result)
 {
 	int saved;

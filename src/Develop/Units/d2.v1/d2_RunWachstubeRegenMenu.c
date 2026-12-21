@@ -10,6 +10,7 @@ int RegisterStatusText(char*, int, int);
 void d2_RunWorkerTrainingDialog(unsigned char* obj);
 
 /* ADDRESS: GOLDDETL 0x00593000 */
+/* ADDRESS: GOLDDE 0x005a5080 */
 void d2_RunWachstubeRegenMenu(int building)
 {
 	int a;

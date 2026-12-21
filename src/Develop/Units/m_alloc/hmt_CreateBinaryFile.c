@@ -29,6 +29,7 @@ int hmt_WriteHistoricalDfn(HMT_HIST_PAIR* p);
 /* ADDRESS: GOLD 0x004ac440 */
 /* ADDRESS: GOLDTL 0x004ac560 */
 /* ADDRESS: GOLDDETL 0x0049a8a0 */
+/* ADDRESS: GOLDDE 0x004ac440 */
 unsigned int hmt_CreateBinaryFile(void)
 {
 	char path[0x104];

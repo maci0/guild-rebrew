@@ -45,6 +45,7 @@ void d2_FreeWindowSlot(int index);
 #define SELECT_FLAGS (*(int*) (SELECT_CONTROL + 0x1c0))
 #define SELECT_WINDOW_WIDTH (*(short*) (d2_CurrentWindow + 8))
 /* ADDRESS: GOLD 0x005d3600 */
+/* ADDRESS: GOLDDE 0x005d34b0 */
 int d2_OpenFileSelector(int wait, int mode, int title, char* a4, char* a5, char* out)
 {
 	int list;

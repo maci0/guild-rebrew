@@ -31,6 +31,7 @@ struct house {
 extern pos14_7f4c00 gm_GameTime;
 
 /* ADDRESS: GOLDDETL 0x0052d260 */
+/* ADDRESS: GOLDDE 0x0053ec40 */
 void he_CancelInvalidBuildingAction(struct unit* u)
 {
 	if (u->house == 0xffff) {

@@ -8,6 +8,7 @@ extern int d3_SceneRootSentinel;
 char d3_MatchObjectTypeMask(int type, unsigned int flags);
 
 /* ADDRESS: GOLD 0x00438d40 */
+/* ADDRESS: GOLDDE 0x00438d40 */
 char d3_VisitSceneObjectsUntilStopped(
 	char* scene,
 	char* node,

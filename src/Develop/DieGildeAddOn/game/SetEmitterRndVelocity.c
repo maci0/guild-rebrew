@@ -18,6 +18,7 @@ extern char* evt_CurrentScript;
 
 /* ADDRESS: GOLDTL 0x00410310 */
 /* ADDRESS: GOLDDETL 0x0040f110 */
+/* ADDRESS: GOLDDE 0x0040f400 */
 int SetEmitterRndVelocity(void** emitter, int* a2, int* a3, int* a4)
 {
 	char* p;

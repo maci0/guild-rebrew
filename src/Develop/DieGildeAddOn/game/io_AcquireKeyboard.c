@@ -2,6 +2,7 @@ typedef int(__stdcall* INPUT_ACQUIRE_FN)(int*);
 
 extern int io_MouseDevice;
 /* ADDRESS: GOLDDETL 0x00410420 */
+/* ADDRESS: GOLDDE 0x00410710 */
 int io_AcquireKeyboard(int acquire)
 {
 	int* obj;

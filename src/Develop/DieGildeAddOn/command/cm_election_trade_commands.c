@@ -36,6 +36,7 @@ void gm_HandleAllianceCommand(
 /* ADDRESS: GOLD 0x004cc390 */
 /* ADDRESS: GOLDTL 0x004ccf10 */
 /* ADDRESS: GOLDDETL 0x004ba6f0 */
+/* ADDRESS: GOLDDE 0x004cc390 */
 int cm_ClientExElectionOrTrade(CM_ELECTION_TRADE_CMD* cmd, char* result)
 {
 	void* entity;

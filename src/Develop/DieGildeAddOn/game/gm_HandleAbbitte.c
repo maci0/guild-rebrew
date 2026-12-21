@@ -22,6 +22,7 @@ int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDETL 0x005ba690 */
+/* ADDRESS: GOLDDE 0x005cca40 */
 int gm_HandleAbbitte(char* e, char* o)
 {
 	int ok;

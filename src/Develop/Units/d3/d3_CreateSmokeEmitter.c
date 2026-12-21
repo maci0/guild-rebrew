@@ -25,6 +25,7 @@ void d3_UpdateSmokeParticles(void);
 /* ADDRESS: GOLDTL 0x00418000 */
 /* ADDRESS: GOLDDETL 0x00415e00 */
 /* ADDRESS: GOLD 0x00416340 */
+/* ADDRESS: GOLDDE 0x00416340 */
 int* d3_CreateSmokeEmitter(
 	int attached_scene_object,
 	float* emitter_position,

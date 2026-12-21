@@ -10,6 +10,7 @@ extern char* d3_FocusedEntityObject;
 /* ADDRESS: GOLDTL 0x00530510 */
 /* ADDRESS: GOLD 0x0052ade0 */
 /* ADDRESS: GOLDDETL 0x00518e90 */
+/* ADDRESS: GOLDDE 0x0052adb0 */
 void sv_ResetSelectionState(void)
 {
 	unsigned short* entity;

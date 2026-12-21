@@ -29,6 +29,7 @@ unsigned short* gm_StartFilteredEntitySearch(int, ...);
 extern char* evt_CurrentScript;
 extern void evt_RunGfxScript(unsigned char*);
 /* ADDRESS: GOLDDETL 0x004241e0 */
+/* ADDRESS: GOLDDE 0x0042aef0 */
 void ProcessActiveContexts(void)
 {
 	int i;

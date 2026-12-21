@@ -64,6 +64,7 @@ extern int g_770ae0;
 /* ADDRESS: GOLDTL 0x005ab810 */
 /* ADDRESS: GOLDDETL 0x00590320 */
 /* ADDRESS: GOLD 0x005a24f0 */
+/* ADDRESS: GOLDDE 0x005a23a0 */
 void d2_RunTaufeDialog(char* e, int unused)
 {
 	struct house* p;

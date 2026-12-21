@@ -20,6 +20,7 @@ typedef struct GOLD_ACTION_PROTO {
 } GOLD_ACTION_PROTO;
 
 /* ADDRESS: GOLD 0x4ab3e0 */
+/* ADDRESS: GOLDDE 0x004ab3e0 */
 int ai_StartBlutrache(int action, char* actor, int busy, char* primary_request, char* additional_participants_request)
 {
 	unsigned char* building_entry;

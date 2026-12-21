@@ -35,6 +35,7 @@ int d2_CheckActionBlocker(int a, int b);
 
 /* ADDRESS: GOLDTL 0x005d6c50 */
 /* ADDRESS: GOLDDETL 0x005b84b0 */
+/* ADDRESS: GOLDDE 0x005ca860 */
 int d2_RunUnterschlagungDialog(char* entity, int* request)
 {
 	int actor = (int) entity;

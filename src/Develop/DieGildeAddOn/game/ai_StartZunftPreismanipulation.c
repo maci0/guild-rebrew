@@ -34,6 +34,7 @@ unsigned short gm_RandomMod(int);
 
 /* ADDRESS: GOLDTL 0x0049f6d0 */
 /* ADDRESS: GOLDDETL 0x0048e100 */
+/* ADDRESS: GOLDDE 0x0049fc90 */
 unsigned int ai_StartZunftPreismanipulation(
 	int parent_method,
 	unsigned short* actorEntity,

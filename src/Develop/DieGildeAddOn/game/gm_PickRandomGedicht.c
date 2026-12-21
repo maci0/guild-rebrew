@@ -3,6 +3,7 @@
 int gm_RandomMod(int);
 
 /* ADDRESS: GOLDDETL 0x0049a5b0 */
+/* ADDRESS: GOLDDE 0x004ac150 */
 void gm_PickRandomGedicht(unsigned short prev_id)
 {
 	int r;

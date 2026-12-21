@@ -48,6 +48,7 @@ void d2_AssignElementFont(int, int);
 int main_RunFrameLoop(void*, int);
 void d2_FreeWindowSlot(int);
 /* ADDRESS: GOLD 0x005db260 */
+/* ADDRESS: GOLDDE 0x005db110 */
 void d2_ShowPokerHandsDialog(void)
 {
 	int window_id, ui_index, close_button_id, spin_text_id, upper_button_id, lower_button_id, text_width;

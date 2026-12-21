@@ -8,6 +8,7 @@
 
 /* ADDRESS: GOLDTL 0x0040eed0 */
 /* ADDRESS: GOLDDETL 0x0040dcd0 */
+/* ADDRESS: GOLDDE 0x0040dfc0 */
 int PreloadAnim(char*** arg1, char** arg2)
 {
 	D3_ANIMATION_OPTIONS opt;

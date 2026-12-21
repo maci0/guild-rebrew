@@ -6,6 +6,7 @@
 extern GuiEnt** d2_ZOrderStack;
 
 /* ADDRESS: GOLD 0x004730d0 */
+/* ADDRESS: GOLDDE 0x004730e0 */
 void d2_ReorderControlInWindow(int index, char* owner)
 {
 	int i;

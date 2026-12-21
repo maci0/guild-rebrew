@@ -7,6 +7,7 @@ int gm_GetEntitySlotIndex(int d, int* s);
 /* clang-format on */
 
 /* ADDRESS: GOLDDETL 0x004df7b0 */
+/* ADDRESS: GOLDDE 0x004f15e0 */
 int gv_AssignGraveyardField(char* e)
 {
 	int* r;

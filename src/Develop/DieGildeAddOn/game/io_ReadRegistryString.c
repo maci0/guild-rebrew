@@ -2,6 +2,7 @@
 #include <windows.h>
 
 /* ADDRESS: GOLDDETL 0x00410150 */
+/* ADDRESS: GOLDDE 0x00410440 */
 int io_ReadRegistryString(HKEY key, const char* name, char* out)
 {
 	DWORD size;

@@ -27,6 +27,7 @@ int he_PostEntityMessage(int id, int arg, char* text1, unsigned char flags, int 
 
 /* ADDRESS: GOLDTL 0x0057ceb0 */
 /* ADDRESS: GOLDDETL 0x00562ce0 */
+/* ADDRESS: GOLDDE 0x005746b0 */
 void he_AwardEvent0a1Yield(char* entity)
 {
 	char message[0x200];

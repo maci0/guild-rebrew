@@ -33,6 +33,7 @@ ent2c* gm_FindOrCreateEntitySlot(char*, char*);
 int cm_SendUpdateCutsceneEntitySlot(int, ent2c*);
 
 /* ADDRESS: GOLDDETL 0x004c4cc0 */
+/* ADDRESS: GOLDDE 0x004d6970 */
 void d2_UpdateCombatFrame(char* rec)
 {
 	ent2c l;

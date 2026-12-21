@@ -9,6 +9,7 @@ extern int main_RunFrameLoop(int handler_fn, int flags);
 
 /* ADDRESS: GOLDTL 0x005ad260 */
 /* ADDRESS: GOLDDETL 0x00591d70 */
+/* ADDRESS: GOLDDE 0x005a3df0 */
 void d2_RunKerkermeisterMenu(char* obj)
 {
 	int handle;

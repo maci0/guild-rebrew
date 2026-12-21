@@ -4,6 +4,7 @@
 /* clang-format on */
 
 /* ADDRESS: GOLD 0x0045ef50 */
+/* ADDRESS: GOLDDE 0x0045ef60 */
 void d3sm_Destroy(char* object)
 {
 	if (!object) {

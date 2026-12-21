@@ -33,6 +33,7 @@ int ai_FindEntityInFavorRange(
 );
 
 /* ADDRESS: GOLDDETL 0x00548c30 */
+/* ADDRESS: GOLDDE 0x0055a5f0 */
 void he_AllocPruegelAction(char* action)
 {
 	ENTITY_SLOT* actor;

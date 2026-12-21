@@ -18,6 +18,7 @@ extern char str_empty[];
 /* Inferred source placement; registration proves the validator slot. */
 /* ADDRESS: GOLDTL 0x004dc7d0 */
 /* ADDRESS: GOLDDETL 0x004c92a0 */
+/* ADDRESS: GOLDDE 0x004daf80 */
 int cut_NotifyProzess(char* cmd)
 {
 	ENTITY_SLOT* a;

@@ -44,6 +44,7 @@ typedef struct D2_CONTROL_TL {
 } D2_CONTROL_TL;
 #endif
 /* ADDRESS: GOLDDETL 0x005984e0 */
+/* ADDRESS: GOLDDE 0x005aa520 */
 void d2_PopulateBookActionGauge(int eArg, int gArg, int a3, int a4)
 {
 	char buf[0x100];

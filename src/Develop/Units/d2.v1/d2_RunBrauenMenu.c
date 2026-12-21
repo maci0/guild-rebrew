@@ -17,6 +17,7 @@ void d2_ShowLagerOptions(unsigned char* buildingRecord, int ownerEntityId);
 void d2_OpenMeisterbriefDialog(char*);
 
 /* ADDRESS: GOLDDETL 0x00587df0 */
+/* ADDRESS: GOLDDE 0x00599cb0 */
 void d2_RunBrauenMenu(char* e)
 {
 	int prod;

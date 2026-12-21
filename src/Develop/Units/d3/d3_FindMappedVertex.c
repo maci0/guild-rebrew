@@ -1,4 +1,5 @@
 /* ADDRESS: GOLD 0x00440280 */
+/* ADDRESS: GOLDDE 0x00440280 */
 int d3_FindMappedVertex(char* p, int position, int kind, unsigned char value)
 {
 	int result;

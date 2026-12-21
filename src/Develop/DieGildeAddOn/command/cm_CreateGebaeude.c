@@ -12,6 +12,7 @@ char* gm_AllocGebaeude(unsigned char, int);
 /* ADDRESS: GOLD 0x004c6b20 */
 /* ADDRESS: GOLDTL 0x004c76c0 */
 /* ADDRESS: GOLDDETL 0x004b4ea0 */
+/* ADDRESS: GOLDDE 0x004c6b20 */
 int cm_CreateGebaeude(int cmd, char* result)
 {
 	char* building;

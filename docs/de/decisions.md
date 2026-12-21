@@ -10,7 +10,7 @@ One faithful C89 source tree that reproduces, with the original toolchains and
 nothing taken from the reference files at build time:
 
 - English: `server.dll`, `Europa1400Gold_TL.exe`, `Europa1400Gold.exe` (maci's targets)
-- German v2.06: `GildeGold_TL.exe` (D3D8) and `server.dll`; the German DX6 exe later
+- German v2.06: `GildeGold_TL.exe` (D3D8) and `server.dll`; `GildeGold.exe` (DirectDraw) since D21
 
 Readable names and types are part of the result. The non-byte-identical hybrid
 reconstruction in Lennard's work is not extended; its names, types and
@@ -40,6 +40,7 @@ behavioural knowledge are ported into this tree.
 | D18 | A German value or address mirrors the English line: a named English global needs no German branch; a raw English address gets the raw German address in the same macro, with an evidence comment. Source files are split only on evidence, e.g. rows that need another code generator than the rest of their file (O10); other differences stay edition branches in the shared definition. | maci, PR #15 |
 | D19 | Server definitions that differ between editions are one definition with edition macros instead of `#if` alternatives, so they rebind normally (no wait for rebrew issue 03). cm_ExSetGebBesitzer: the server and client alternatives merged into one definition whose log calls are compiled for REBREW_SERVER only; RELOC on all five targets (151/151 clients and German server, 206/206 English server), SERVERDE 0x1000e290 rebound. | maci, PR #15 |
 | D20 | The German server has a CMake link target, `server_de_dll` (option `REBREW_BUILD_SERVERDE`, off by default), built beside `server.dll` from the same tree: sources from `rebrew build cmake-sources --target server_de.dll`, order from `order-sources --module SERVERDE` (vendored zlib/minizip first VAs are the lowest SERVERDE row of each file), the Processor Pack compiler, the D14 forced include, `/MT`, the native link and export timestamps, and the server's link runtime (`msvc-6.0-sp5-crt`). Progress is measured on that raw link with `rebrew binary score`. | user 2026-12-02 ("get the german server.dll to 100%"); goal.md asks for the raw toolchain output |
+| D21 | The German DirectDraw client `GildeGold.exe` is a sixth target, module GOLDDE (the T&L client keeps GOLDDETL). It mirrors `Europa1400Gold.exe`: the same sources, `/ML`, libraries and link recipe, with `REBREW_GOLDDE` for German-only differences. Pairs in `map-en-de-gold.csv` come from masked native bodies (`body`), link order between them (`order`) and call sites (`review`). Decision D18 applies to its addresses. | us |
 
 ## Assumptions
 

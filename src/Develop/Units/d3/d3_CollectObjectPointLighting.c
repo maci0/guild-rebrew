@@ -12,6 +12,7 @@ void d3_TransformPointToView(char*, char*, float*, float*);
 extern float d3_FloorLightFalloffTable[1024];
 
 /* ADDRESS: GOLD 0x00452930 */
+/* ADDRESS: GOLDDE 0x00452940 */
 char d3_CollectObjectPointLighting(char* object, char* context)
 {
 	char *mesh, *light, *vertex, *node, *tail, *entry;

@@ -4,6 +4,7 @@
 int d2_AddRawWindowElement(int, int, int, int, int);
 
 /* ADDRESS: GOLD 0x0046c380 */
+/* ADDRESS: GOLDDE 0x0046c390 */
 int d2_AddWindowRawElement(int a, int b, int c, int d, int e, int i)
 {
 	int base;

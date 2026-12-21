@@ -12,6 +12,7 @@ struct Node {
 void free(void* p);
 
 /* ADDRESS: GOLDDETL 0x0041c9a0 */
+/* ADDRESS: GOLDDE 0x004236b0 */
 void FreeVideoListNode(Node* node)
 {
 	if (node == 0) {

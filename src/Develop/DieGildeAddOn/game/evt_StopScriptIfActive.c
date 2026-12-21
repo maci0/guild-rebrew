@@ -4,6 +4,7 @@ int evt_FindScriptById(int);
 void evt_RequestScriptExit(void*);
 
 /* ADDRESS: GOLDDETL 0x004d1000 */
+/* ADDRESS: GOLDDE 0x004e2d90 */
 void evt_StopScriptIfActive(int scriptId)
 {
 	void* p;

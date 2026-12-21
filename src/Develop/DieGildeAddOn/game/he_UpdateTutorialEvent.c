@@ -10,6 +10,7 @@ void main_RunGameLoop(int skipBuildingInit);
 int d2_StepTutorialStateMachine(void);
 
 /* ADDRESS: GOLDDETL 0x005411f0 */
+/* ADDRESS: GOLDDE 0x00552bc0 */
 void he_UpdateTutorialEvent(char* o)
 {
 	if (gm_InWorldHud != 0) {

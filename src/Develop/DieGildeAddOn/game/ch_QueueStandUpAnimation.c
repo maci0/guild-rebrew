@@ -7,6 +7,7 @@
 void ch_RunStandUpAnimation(void);
 
 /* ADDRESS: GOLDDETL 0x00405810 */
+/* ADDRESS: GOLDDE 0x00405ad0 */
 int ch_QueueStandUpAnimation(char* p, char* s)
 {
 	CH_ACTION_RECORD* e;

@@ -22,6 +22,7 @@ int cm_SendCopyEntityData(void* p);
 
 /* ADDRESS: GOLDTL 0x0054f910 */
 /* ADDRESS: GOLDDETL 0x00535db0 */
+/* ADDRESS: GOLDDE 0x00547750 */
 void he_StartDuellCutscene(char* action)
 {
 	ENTITY_SLOT* challenger;

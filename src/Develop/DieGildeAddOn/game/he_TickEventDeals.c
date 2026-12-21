@@ -15,6 +15,7 @@
 /* ADDRESS: GOLD 0x0053f100 */
 /* ADDRESS: GOLDTL 0x00546ed0 */
 /* ADDRESS: GOLDDETL 0x0052d4c0 */
+/* ADDRESS: GOLDDE 0x0053eea0 */
 void he_TickEventDeals(void)
 {
 	int p;

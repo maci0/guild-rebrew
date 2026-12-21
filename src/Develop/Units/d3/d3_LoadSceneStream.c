@@ -40,6 +40,7 @@ typedef struct {
 } VEC4;
 
 /* ADDRESS: GOLD 0x0044be60 */
+/* ADDRESS: GOLDDE 0x0044be60 */
 char d3_LoadSceneStream(const char* filename, void* stream, SCENE_PROGRESS progress)
 {
 	char name[256];

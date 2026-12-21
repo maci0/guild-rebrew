@@ -11,6 +11,7 @@ char* itoa(int, char*, int);
 /* ADDRESS: GOLDTL 0x0050bc10 */
 /* ADDRESS: GOLD 0x00508ab0 */
 /* ADDRESS: GOLDDETL 0x004f6c50 */
+/* ADDRESS: GOLDDE 0x00508a80 */
 void d2_FormatCurrencyString(int value, unsigned char mode, char* dst)
 {
 	int _cond_934;

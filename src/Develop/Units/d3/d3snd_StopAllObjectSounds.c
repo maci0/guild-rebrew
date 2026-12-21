@@ -7,6 +7,7 @@ void d3snd_StopSourceVoice(char*);
 
 /* ADDRESS: GOLD 0x00417990 */
 /* ADDRESS: GOLDDETL 0x00416c90 */
+/* ADDRESS: GOLDDE 0x00417990 */
 void d3snd_StopAllObjectSounds(void)
 {
 	int i;

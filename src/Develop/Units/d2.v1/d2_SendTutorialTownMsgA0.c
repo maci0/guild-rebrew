@@ -35,6 +35,7 @@ extern pos14_7f4c00 gm_GameTime;
 void cm_EnqueueStagedPacket(Msg*);
 
 /* ADDRESS: GOLDDETL 0x00565cc0 */
+/* ADDRESS: GOLDDE 0x00577690 */
 void d2_SendTutorialTownMsgA0(int a)
 {
 	Msg msg;

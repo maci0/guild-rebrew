@@ -7,6 +7,7 @@
 int cm_RequestAhmCommand(int*);
 
 /* ADDRESS: GOLDDETL 0x004dafe0 */
+/* ADDRESS: GOLDDE 0x004ece10 */
 int ahm_SendFireCommand(char* obj)
 {
 	int buf[6];

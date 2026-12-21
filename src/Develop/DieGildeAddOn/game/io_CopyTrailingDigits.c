@@ -2,6 +2,7 @@
 #include <string.h>
 
 /* ADDRESS: GOLDDETL 0x00502600 */
+/* ADDRESS: GOLDDE 0x00514360 */
 int io_CopyTrailingDigits(char* s, int end, char* out)
 {
 	int i;

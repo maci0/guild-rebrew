@@ -26,6 +26,7 @@ float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned 
 /* ADDRESS: GOLD 0x004a5ef0 */
 /* ADDRESS: GOLDTL 0x004a5960 */
 /* ADDRESS: GOLDDETL 0x00494360 */
+/* ADDRESS: GOLDDE 0x004a5ef0 */
 unsigned int gm_FindSimilarEntities(
 	unsigned short* e,
 	unsigned int max,

@@ -5,6 +5,7 @@ void d3_SetNodePosition(char*, char*);
 void evt_LogScriptError(void*, int, char*);
 
 /* ADDRESS: GOLDDETL 0x0040d760 */
+/* ADDRESS: GOLDDE 0x0040da50 */
 int ecmd_SetPos(char** objectRef, int* posX, int* posY, int* posZ)
 {
 	if (*objectRef != 0) {

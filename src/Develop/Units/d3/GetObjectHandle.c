@@ -7,6 +7,7 @@ extern char* evt_CurrentScript;
 void evt_LogScriptError(void*, int, char*);
 
 /* ADDRESS: GOLDDETL 0x0040d3b0 */
+/* ADDRESS: GOLDDE 0x0040d680 */
 int GetObjectHandle(int* id)
 {
 	char buf[0x200];

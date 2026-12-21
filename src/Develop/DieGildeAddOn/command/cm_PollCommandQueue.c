@@ -9,6 +9,7 @@ extern int cm_PolledCommandCount;
 /* ADDRESS: GOLD 0x004c3fd0 */
 /* ADDRESS: GOLDTL 0x004c4940 */
 /* ADDRESS: GOLDDETL 0x004b2350 */
+/* ADDRESS: GOLDDE 0x004c3fd0 */
 int cm_PollCommandQueue(void)
 {
 	if (nt_ClientSocket == -1) {

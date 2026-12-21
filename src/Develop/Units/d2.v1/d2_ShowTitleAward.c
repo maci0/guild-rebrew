@@ -23,6 +23,7 @@ int d2_SetForm(int, int);
 int io_AppendText(char*, ...);
 int gm_CompareGameTime(void* first_time, void* second_time);
 /* ADDRESS: GOLD 0x00552ef0 */
+/* ADDRESS: GOLDDE 0x00552ca0 */
 void d2_ShowTitleAward(char* o)
 {
 	unsigned short* slot;

@@ -19,6 +19,7 @@ HE_ACTION_RECORD* he_StartHandlungSearch(int a, int b, int c, int d, int e);
 
 /* ADDRESS: GOLDTL 0x004ab010 */
 /* ADDRESS: GOLDDETL 0x00499350 */
+/* ADDRESS: GOLDDE 0x004aaef0 */
 int ai_FindDunkleEckeTarget(unsigned short* actor, AM_METHOD_RESULT* first_out, AM_METHOD_RESULT* second_out)
 {
 	BUILDING_RECORD* building;

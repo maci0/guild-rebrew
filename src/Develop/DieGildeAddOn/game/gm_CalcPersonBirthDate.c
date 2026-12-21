@@ -11,6 +11,7 @@ typedef struct {
 
 /* ADDRESS: GOLDTL 0x00509120 */
 /* ADDRESS: GOLDDETL 0x004f42a0 */
+/* ADDRESS: GOLDDE 0x005060d0 */
 int gm_CalcPersonBirthDate(ENTITY_SLOT* person, char* outDate)
 {
 	int gameTime[4];

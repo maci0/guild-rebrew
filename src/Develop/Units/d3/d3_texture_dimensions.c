@@ -2,6 +2,7 @@
 
 /* ADDRESS: GOLDTL 0x0044cba0 */
 /* ADDRESS: GOLDDETL 0x00442b90 */
+/* ADDRESS: GOLDDE 0x0044e570 */
 unsigned char d3_IsPowerOfTwo(int value)
 {
 	int i;
@@ -25,6 +26,7 @@ char* d3_ResolveTexturePath(int tex);
 unsigned char vfs_ReadBmpInfo(char* name, int* w, int* h, int z);
 
 /* ADDRESS: GOLDDETL 0x00442bc0 */
+/* ADDRESS: GOLDDE 0x0044e5a0 */
 int d3_ValidateTextureDimensions(int tex, char verbose)
 {
 	char* name;

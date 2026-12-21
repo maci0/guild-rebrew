@@ -26,6 +26,7 @@ void cm_RequestSetEntityLevel(int, int);
 void he_FreeAction(char*);
 
 /* ADDRESS: GOLDDETL 0x0054b140 */
+/* ADDRESS: GOLDDE 0x0055cb00 */
 void he_RunMeisterpruefungFinish(char* action)
 {
 	struct msg msg;

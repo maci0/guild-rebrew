@@ -34,6 +34,7 @@ extern char s_6903e8[];
  * Objektart ein Aendern-Paket 0x69 oder die Quickjump-Meldung. */
 /* ADDRESS: GOLDTL 0x004f6d60 */
 /* ADDRESS: GOLDDETL 0x004e2b40 */
+/* ADDRESS: GOLDDE 0x004f4970 */
 void gm_AdvanceTitle(unsigned int entityIndex)
 {
 	char text[0x200];

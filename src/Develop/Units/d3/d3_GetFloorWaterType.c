@@ -9,6 +9,7 @@ typedef struct D3_WATER_TYPE_RUN {
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00446910 */
+/* ADDRESS: GOLDDE 0x00446910 */
 int d3_GetFloorWaterType(int* floor, int x, int y)
 {
 	D3_WATER_TYPE_RUN* water_run;

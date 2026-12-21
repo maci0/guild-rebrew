@@ -9,6 +9,7 @@ char* d3_ResolveTexturePath(char* name);
 
 /* Inferred: load base/_high_1/_high_2 source bitmaps for a Gold floor slot. */
 /* ADDRESS: GOLD 0x00442080 */
+/* ADDRESS: GOLDDE 0x00442080 */
 int d3_LoadFloorTextureMipmaps(char* floor, char* name, int slot)
 {
 	char path[256];

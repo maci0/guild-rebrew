@@ -4,6 +4,7 @@
 #define gm_NextHistoricalRulerId (*(int*) 0x6f071c)
 
 /* ADDRESS: GOLD 0x004ade60 */
+/* ADDRESS: GOLDDE 0x004ade60 */
 void gm_AdvanceSecondaryQueryCursor(void)
 {
 	int i;

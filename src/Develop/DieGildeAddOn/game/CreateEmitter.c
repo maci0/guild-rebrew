@@ -46,6 +46,7 @@ union word4 {
 /* ADDRESS: GOLD 0x0040ef90 */
 /* ADDRESS: GOLDTL 0x0040fea0 */
 /* ADDRESS: GOLDDETL 0x0040eca0 */
+/* ADDRESS: GOLDDE 0x0040ef90 */
 void CreateEmitter(
 	union word4 u,
 	int* emitterKind,

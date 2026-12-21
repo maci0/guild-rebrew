@@ -6,6 +6,7 @@ extern int txt_TextBankBuffers[];
 int m_FreeTracked(int);
 
 /* ADDRESS: GOLDDETL 0x00427610 */
+/* ADDRESS: GOLDDE 0x0042e320 */
 void txt_ReleaseTextBank(int bankName)
 {
 	int i;

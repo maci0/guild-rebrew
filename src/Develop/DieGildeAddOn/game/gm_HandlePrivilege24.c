@@ -8,6 +8,7 @@ int d2_ShowPrivilegMessage(void*, int, int);
 /* ADDRESS: GOLDTL 0x004f8730 */
 /* ADDRESS: GOLD 0x004f6340 */
 /* ADDRESS: GOLDDETL 0x004e4510 */
+/* ADDRESS: GOLDDE 0x004f6340 */
 int gm_HandlePrivilege24(char* dx, int* si)
 {
 	unsigned char buf[0x200];

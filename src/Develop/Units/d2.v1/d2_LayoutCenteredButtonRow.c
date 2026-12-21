@@ -24,6 +24,7 @@ typedef struct D2_CONTROL_TL {
 #endif
 /* ADDRESS: GOLDTL 0x00533bb0 */
 /* ADDRESS: GOLDDETL 0x0051c4a0 */
+/* ADDRESS: GOLDDE 0x0052e4b0 */
 void d2_LayoutCenteredButtonRow(int windowId, int y, int* button_ids, int labelCount, ...)
 {
 #ifdef REBREW_GOLD

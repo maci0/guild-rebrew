@@ -13,6 +13,7 @@ int gm_SumQueryEntryValues(int a, char b);
 /* clang-format on */
 
 /* ADDRESS: GOLDDETL 0x0047ca90 */
+/* ADDRESS: GOLDDE 0x0048e620 */
 int ai_PrepareSecretRoomAction0(char* actor, char* action_out, char* target_out)
 {
 	int mask;

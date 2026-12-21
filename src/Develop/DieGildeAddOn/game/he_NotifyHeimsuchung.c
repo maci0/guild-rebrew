@@ -9,6 +9,7 @@ void io_FormatTextBuffer(void*, int, int, int, void*, int);
 void he_PostEntityMessage(int, int, void*, int, int, void*);
 
 /* ADDRESS: GOLDDETL 0x005978e0 */
+/* ADDRESS: GOLDDE 0x005a9910 */
 void he_NotifyHeimsuchung(void* subject, void* recipient, void* target)
 {
 	switch (main_GetLanguage()) {

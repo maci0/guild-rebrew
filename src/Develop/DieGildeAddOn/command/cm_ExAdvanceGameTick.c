@@ -17,6 +17,7 @@ int gm_CompareGameTime(GAME_TIMESTAMP* first_time, GAME_TIMESTAMP* second_time);
 /* ADDRESS: GOLD 0x004c88a0 */
 /* ADDRESS: GOLDTL 0x004c9440 */
 /* ADDRESS: GOLDDETL 0x004b6c20 */
+/* ADDRESS: GOLDDE 0x004c88a0 */
 int cm_ExAdvanceGameTick(char* packet, char* result)
 {
 	int slot_index;

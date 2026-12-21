@@ -6,6 +6,7 @@
 /* Gold counterpart of d2_NormalizeWindowButtonWidths (GOLDTL 0x0046c4e0):
  * widens every button (kind 9) of the window to the widest one plus 8, at least 0x80. */
 /* ADDRESS: GOLD 0x0046fac0 */
+/* ADDRESS: GOLDDE 0x0046fad0 */
 void d2_EqualizeWindowButtonWidths(int win)
 {
 	GOLD_GUI_WINDOW* w;

@@ -26,6 +26,7 @@ int cm_SendSetHE(int, char*);
 /* ADDRESS: GOLD 0x00574680 */
 /* ADDRESS: GOLDTL 0x0057cbc0 */
 /* ADDRESS: GOLDDETL 0x005629f0 */
+/* ADDRESS: GOLDDE 0x005743c0 */
 void he_UpdateEvent0a0(char* p)
 {
 	char buf[0x400];

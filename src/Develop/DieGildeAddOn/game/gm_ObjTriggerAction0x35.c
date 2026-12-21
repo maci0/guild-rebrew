@@ -20,6 +20,7 @@ void he_NotifyAction0x35Blocked(char*, char*);
 void cm_SendSetHE(int, char*);
 
 /* ADDRESS: GOLDDETL 0x005bf450 */
+/* ADDRESS: GOLDDE 0x005d1830 */
 int gm_ObjTriggerAction0x35(char* e)
 {
 	char* p;

@@ -32,6 +32,7 @@ char* gm_LookupEntityRecordById(int id);
 void he_NotifyStraftatExpired(char* o, char* p);
 
 /* ADDRESS: GOLDDETL 0x004e1d10 */
+/* ADDRESS: GOLDDE 0x004f3b40 */
 int gs_ClearStraftatenByIds(int target, int count, int* ids)
 {
 	int n;

@@ -23,6 +23,7 @@ int io_AppendText(char*, ...);
 #endif
 
 /* ADDRESS: GOLDDETL 0x005406c0 */
+/* ADDRESS: GOLDDE 0x00552090 */
 void he_RunMeisterpruefungNoticePrompt(char* u)
 {
 	HE_ACTION_RECORD* o;

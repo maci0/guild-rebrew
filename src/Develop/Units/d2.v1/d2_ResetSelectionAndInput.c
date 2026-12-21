@@ -4,6 +4,7 @@ void io_ClearInputState(void);
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00476b60 */
+/* ADDRESS: GOLDDE 0x00476b70 */
 void d2_ResetSelectionAndInput(void)
 {
 	d2_DialogButtonAction = 0xffffffff;

@@ -19,7 +19,6 @@ struct req {
 	char pad4[0x78];
 };
 
-
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
 extern signed char gm_SelectedMissionIndex;
@@ -31,6 +30,7 @@ void gm_AddTime(pos14_7f4c00*, int, int, int);
 int cm_RequestSysMessage(int, struct req*);
 
 /* ADDRESS: GOLDDETL 0x0055b440 */
+/* ADDRESS: GOLDDE 0x0056ce40 */
 void he_RunMissionCheck(char* u)
 {
 	struct req q;

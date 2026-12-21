@@ -5,6 +5,7 @@ int strcmpi(const char*, const char*);
 /* ADDRESS: GOLD 0x00402a70 */
 /* ADDRESS: GOLDTL 0x004032b0 */
 /* ADDRESS: GOLDDETL 0x004027e0 */
+/* ADDRESS: GOLDDE 0x00402a70 */
 void* ch_FindCharacterByName(int a1)
 {
 	int i;
@@ -29,6 +30,7 @@ void* ch_FindCharacterByName(int a1)
 /* ADDRESS: GOLDTL 0x00403300 */
 /* ADDRESS: GOLD 0x00402ac0 */
 /* ADDRESS: GOLDDETL 0x00402830 */
+/* ADDRESS: GOLDDE 0x00402ac0 */
 void* ch_FindCharacterByKey(int key)
 {
 	int i;

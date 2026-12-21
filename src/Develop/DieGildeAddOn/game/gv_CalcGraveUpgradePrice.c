@@ -5,6 +5,7 @@ extern float gv_GraveOwnerShare[];
 #endif
 
 /* ADDRESS: GOLDDETL 0x004e0610 */
+/* ADDRESS: GOLDDE 0x004f2440 */
 int gv_CalcGraveUpgradePrice(int entity, int currentTier, int targetTier, int* ownerShareOut)
 {
 	int first;

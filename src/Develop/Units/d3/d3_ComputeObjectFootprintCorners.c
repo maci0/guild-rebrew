@@ -10,6 +10,7 @@ void d3_UpdateObjectCameraTransform(char*, char*, int);
 /* ADDRESS: GOLDTL 0x00413480 */
 /* ADDRESS: GOLDDETL 0x00411a30 */
 /* ADDRESS: GOLD 0x00411d10 */
+/* ADDRESS: GOLDDE 0x00411d10 */
 int d3_ComputeObjectFootprintCorners(
 	char* obj,
 	float height_limit,
@@ -25,7 +26,7 @@ int d3_ComputeObjectFootprintCorners(
 	char* m;
 	float* p;
 	float* q;
-	char*e = 0;
+	char* e = 0;
 	int n;
 	float t[4];
 	int j;

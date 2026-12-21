@@ -5,6 +5,7 @@ extern Rec7dc6e0 he_EntityMarkerSlots[64];
 void d3_SetObjectVisible(int, int);
 
 /* ADDRESS: GOLDDETL 0x0052d230 */
+/* ADDRESS: GOLDDE 0x0053ec10 */
 void he_SetGfxInfoEnabledByKey(int k, int v)
 {
 	int i;

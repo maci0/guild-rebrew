@@ -42,6 +42,7 @@ void io_FormatTextBuffer(char*, int, ...);
 
 /* ADDRESS: GOLDDETL 0x004cdd50 */
 /* ADDRESS: GOLD 0x004dfa20 */
+/* ADDRESS: GOLDDE 0x004dfa20 */
 int cut_NotifyDuell(char* event)
 {
 	Cmd* cmd;

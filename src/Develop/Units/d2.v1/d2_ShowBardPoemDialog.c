@@ -33,6 +33,7 @@ HE_ACTION_RECORD* he_StartHandlungSearch();
 
 /* ADDRESS: GOLDTL 0x005c1490 */
 /* ADDRESS: GOLDDETL 0x005a38d0 */
+/* ADDRESS: GOLDDE 0x005b5a20 */
 void d2_ShowBardPoemDialog(void)
 {
 	int h;

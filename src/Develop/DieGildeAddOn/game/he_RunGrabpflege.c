@@ -49,6 +49,7 @@ void he_FreeAction(char* action);
 /* ADDRESS: GOLD 0x00571940 */
 /* ADDRESS: GOLDTL 0x00579de0 */
 /* ADDRESS: GOLDDETL 0x0055fc40 */
+/* ADDRESS: GOLDDE 0x00571640 */
 void he_RunGrabpflege(char* action)
 {
 	Place579* place;

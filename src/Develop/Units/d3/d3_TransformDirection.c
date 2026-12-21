@@ -27,6 +27,7 @@ typedef struct D3_XFORM_VEC4 {
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00458800 */
+/* ADDRESS: GOLDDE 0x00458810 */
 void d3_TransformDirection(D3_XFORM_NODE* n, float* in, float* out)
 {
 	D3_XFORM_NODE* p;

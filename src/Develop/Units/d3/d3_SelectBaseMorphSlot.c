@@ -2,6 +2,7 @@ extern float flt_0_0;
 
 /* ADDRESS: GOLDTL 0x004356c0 */
 /* ADDRESS: GOLDDETL 0x0042ec80 */
+/* ADDRESS: GOLDDE 0x00435900 */
 char* d3_SelectBaseMorphSlot(char* a)
 {
 	float best;

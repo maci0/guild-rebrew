@@ -26,6 +26,7 @@ int ch_QueuePlayAnimation(char*, const char*, int);
 /* ADDRESS: GOLD 0x004de900 */
 /* ADDRESS: GOLDTL 0x004e0210 */
 /* ADDRESS: GOLDDETL 0x004ccc30 */
+/* ADDRESS: GOLDDE 0x004de900 */
 void cut_PlayDuelIntroMove(char* e, char* foe)
 {
 	unsigned char* d;

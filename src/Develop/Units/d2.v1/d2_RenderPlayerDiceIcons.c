@@ -8,6 +8,7 @@ int io_AppendText(char*, ...);
 void d2_AddElementToWindow(int, int, int, int);
 
 /* ADDRESS: GOLDDETL 0x00585a60 */
+/* ADDRESS: GOLDDE 0x00597920 */
 void d2_RenderPlayerDiceIcons(int text, unsigned char* player)
 {
 	int i;

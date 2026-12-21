@@ -60,6 +60,7 @@ void cm_SendCopyEntityData(char*);
 #endif
 /* ADDRESS: GOLDTL 0x00487000 */
 /* ADDRESS: GOLDDETL 0x00475fb0 */
+/* ADDRESS: GOLDDE 0x00487b40 */
 void ai_ManageMeisterWorkers(ENTITY_SLOT* meister)
 {
 	char msg[0xf8];

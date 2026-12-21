@@ -20,6 +20,7 @@ typedef struct {
 extern char* txt_TextEntries[18432];
 
 /* ADDRESS: GOLD 0x0052cf20 */
+/* ADDRESS: GOLDDE 0x0052cef0 */
 void d2_RenderFloatingMessages(void)
 {
 	MessageSlot* slots = (MessageSlot*) 0x761fc0;

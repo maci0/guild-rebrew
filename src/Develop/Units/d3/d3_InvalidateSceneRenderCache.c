@@ -12,6 +12,7 @@ char d3_VisitSceneObjectsUntilStopped(
 char d3_InvalidateObjectState(char* a, char b);
 void d3_ResetSkyDomeVertices(char*, char);
 /* ADDRESS: GOLD 0x0043b6e0 */
+/* ADDRESS: GOLDDE 0x0043b6e0 */
 void d3_InvalidateSceneRenderCache(unsigned char a)
 {
 	d3_VisitSceneObjectsUntilStopped(

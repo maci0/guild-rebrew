@@ -4,6 +4,7 @@ void d2_AddElementToWindow(int, unsigned short, int, int);
 
 /* ADDRESS: GOLD 0x004d8c70 */
 
+/* ADDRESS: GOLDDE 0x004d8c70 */
 void d2_AddPageCounterElement(int unused, void* a2)
 {
 	(void) unused;

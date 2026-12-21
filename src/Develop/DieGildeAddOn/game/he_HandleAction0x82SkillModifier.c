@@ -6,6 +6,7 @@ int cm_SendSetHE(int, char*);
 void he_FreeAction(char*);
 
 /* ADDRESS: GOLDDETL 0x00540e50 */
+/* ADDRESS: GOLDDE 0x00552820 */
 void he_HandleAction0x82SkillModifier(char* u)
 {
 	if (((HE_ACTION_RECORD*) u)->action_state != -1 && ((HE_ACTION_RECORD*) u)->action_state != -2) {

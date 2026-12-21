@@ -35,6 +35,7 @@ void gm_ModifyHealth(int id, int v);
 
 #pragma optimize("y", off)
 /* ADDRESS: GOLDDETL 0x00499410 */
+/* ADDRESS: GOLDDE 0x004aafb0 */
 int ai_DispatchDunkleEcke(char* actor, char* target, char* secondary)
 {
 	MsgF8 m;

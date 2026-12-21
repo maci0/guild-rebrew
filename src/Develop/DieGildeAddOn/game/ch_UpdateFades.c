@@ -40,6 +40,7 @@ void ch_SetVisible(char* obj, int shown);
 /* Steps every running fade: writes the alpha key and ends the fade at 0 or 255. */
 /* ADDRESS: GOLDTL 0x004027b0 */
 /* ADDRESS: GOLDDETL 0x00402120 */
+/* ADDRESS: GOLDDE 0x004022e0 */
 void ch_UpdateFades(void)
 {
 	char* obj;

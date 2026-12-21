@@ -15,6 +15,7 @@ typedef struct {
 /* clang-format on */
 
 /* ADDRESS: GOLDDETL 0x00424220 */
+/* ADDRESS: GOLDDE 0x0042af30 */
 void evt_ShutdownScripts(void)
 {
 	int i;

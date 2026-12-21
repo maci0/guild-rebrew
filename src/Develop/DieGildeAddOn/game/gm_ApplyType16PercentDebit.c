@@ -22,6 +22,7 @@ BUILDING_RECORD* gm_FindNextFilteredEntity(void);
 /* ADDRESS: GOLD 0x004b6bf0 */
 /* ADDRESS: GOLDTL 0x004b6dc0 */
 /* ADDRESS: GOLDDETL 0x004a5050 */
+/* ADDRESS: GOLDDE 0x004b6bf0 */
 int gm_ApplyType16PercentDebit(void* request)
 {
 	int arr[0xc];

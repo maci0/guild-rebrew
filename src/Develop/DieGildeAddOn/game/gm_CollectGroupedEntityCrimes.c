@@ -1,5 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
+/* ADDRESS: GOLDDE 0x004f3dd0 */
 int gm_CollectGroupedEntityCrimes(int* groupIds, int* flagCounts, int* totals, unsigned int entityIndex)
 {
 	int found[0x200];

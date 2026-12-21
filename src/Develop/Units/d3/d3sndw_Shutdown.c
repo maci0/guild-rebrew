@@ -4,6 +4,7 @@
 /* ADDRESS: GOLD 0x00418030 */
 /* ADDRESS: GOLDTL 0x004195f0 */
 /* ADDRESS: GOLDDETL 0x00417330 */
+/* ADDRESS: GOLDDE 0x00418030 */
 void d3sndw_Shutdown(void)
 {
 	if (d3snd_ProbeSinTable != 0) {

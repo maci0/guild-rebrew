@@ -19,6 +19,7 @@ void cm_SendTraceEnd(char* name);
 int amt_ExecGebaeudeBauen(int actor, char* building_spec, char* site_spec);
 /* ADDRESS: GOLDTL 0x0049d640 */
 /* ADDRESS: GOLDDETL 0x0048c080 */
+/* ADDRESS: GOLDDE 0x0049dc10 */
 int RunBuergermeister(char* objekt, char* ziel, char* aktion)
 {
 	char paket[0xf8];

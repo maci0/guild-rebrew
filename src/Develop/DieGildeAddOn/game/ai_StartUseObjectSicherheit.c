@@ -36,6 +36,7 @@ void gm_CheckEntityObjectSlots(char* e, int n, Slot* slots, Counts* cnt);
  * the reference slots; every arm keeps its own call-and-copy tail, which c2
  * cross-jumps into one call site as in the reference. */
 /* ADDRESS: GOLDDETL 0x0048a200 */
+/* ADDRESS: GOLDDE 0x0049bd90 */
 int ai_StartUseObjectSicherheit(int kind, char* entity, int busy, Msg* out1, Msg* out2)
 {
 	Slot slots[10];

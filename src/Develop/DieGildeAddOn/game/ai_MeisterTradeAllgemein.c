@@ -183,6 +183,7 @@ char* he_StartHandlungSearch(int, int, int, int, int);
 #endif
 /* ADDRESS: GOLDTL 0x0048b220 */
 /* ADDRESS: GOLDDETL 0x0047a0f0 */
+/* ADDRESS: GOLDDE 0x0048bc80 */
 int ai_MeisterTradeAllgemein(ENTITY_SLOT* besitzer, char* anfrage)
 {
 	int j;

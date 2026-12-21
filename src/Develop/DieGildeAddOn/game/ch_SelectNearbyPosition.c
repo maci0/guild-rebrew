@@ -13,6 +13,7 @@ void d3_GridPointToWorld(char*, int, int, int);
 /* ADDRESS: GOLD 0x00405160 */
 /* ADDRESS: GOLDTL 0x00405c70 */
 /* ADDRESS: GOLDDETL 0x00404ea0 */
+/* ADDRESS: GOLDDE 0x00405160 */
 int ch_SelectNearbyPosition(float* pos, int marker)
 {
 	char* map;

@@ -26,6 +26,7 @@ int gm_CalcPersonWealth(int idx);
 
 /* ADDRESS: GOLDTL 0x004fd400 */
 /* ADDRESS: GOLDDETL 0x004e8f30 */
+/* ADDRESS: GOLDDE 0x004fad60 */
 int gm_FindRichestEntity(short* out, int* value)
 {
 	int* rec;

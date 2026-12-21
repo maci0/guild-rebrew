@@ -53,6 +53,7 @@ void* sb_PlayVoice(char*, const char*, int, int, int, int, int);
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0052f740 */
+/* ADDRESS: GOLDDE 0x0052f710 */
 int d2_TurnBookPages(Book* book, signed char dir)
 {
 	char top[0x40];

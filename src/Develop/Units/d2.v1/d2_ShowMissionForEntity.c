@@ -10,6 +10,7 @@ typedef struct {
 } Entry24;
 
 /* ADDRESS: GOLDDETL 0x004a3770 */
+/* ADDRESS: GOLDDE 0x004b5310 */
 void d2_ShowMissionForEntity(int key)
 {
 	int i;

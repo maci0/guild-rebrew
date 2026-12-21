@@ -23,6 +23,7 @@ typedef struct PoolEntry5 {
 /* ADDRESS: GOLD 0x004f0240 */
 /* ADDRESS: GOLDTL 0x004f2350 */
 /* ADDRESS: GOLDDETL 0x004de410 */
+/* ADDRESS: GOLDDE 0x004f0240 */
 int gv_BuryInGrave(char* e)
 {
 	BUILDING_RECORD* p;

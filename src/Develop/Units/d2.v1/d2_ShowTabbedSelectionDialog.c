@@ -49,6 +49,7 @@ void d2_UpdateMatchAttitudeBars(int, int, void*);
 
 /* ADDRESS: GOLDTL 0x005ccca0 */
 /* ADDRESS: GOLDDETL 0x005ae730 */
+/* ADDRESS: GOLDDE 0x005c0970 */
 int d2_ShowTabbedSelectionDialog(void* ent, char* name, int tab, int callback)
 {
 	SelRow_5ccca0 rows[16];

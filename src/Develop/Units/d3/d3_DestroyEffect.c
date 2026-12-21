@@ -7,6 +7,7 @@
 /* clang-format on */
 
 /* ADDRESS: GOLD 0x00455750 */
+/* ADDRESS: GOLDDE 0x00455760 */
 void d3_DestroyEffect(char* object)
 {
 	char* owner;

@@ -19,6 +19,7 @@ extern void d3_SetObjectRotation(void*, float*);
 /* ADDRESS: GOLDTL 0x004d2c80 */
 /* ADDRESS: GOLDDETL 0x004bff70 */
 /* ADDRESS: GOLD 0x004d1c20 */
+/* ADDRESS: GOLDDE 0x004d1c20 */
 void cut_PlaceCombatTeamAtDummies(int* arr, int teamTag)
 {
 	char buf[0x100];

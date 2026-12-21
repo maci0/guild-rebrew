@@ -18,6 +18,7 @@ extern D2_RADIO_GROUP g_102cbc4[8];
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0046c550 */
+/* ADDRESS: GOLDDE 0x0046c560 */
 void d2_AddToRadioGroup(int g, int id)
 {
 	g_00fa5aa4[g].ids[g_00fa5aa4[g].count] = id;

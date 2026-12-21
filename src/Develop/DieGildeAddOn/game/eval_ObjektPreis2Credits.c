@@ -29,6 +29,7 @@ typedef struct GOLD_PRICE_PROTO {
 
 #pragma optimize("l", off)
 /* ADDRESS: GOLD 0x00508820 */
+/* ADDRESS: GOLDDE 0x005087f0 */
 float eval_ObjektPreis2Credits(int id, int percentage)
 {
 	GOLD_PRICE_RECORD* record;

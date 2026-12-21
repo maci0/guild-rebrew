@@ -17,6 +17,7 @@
 /* ADDRESS: GOLD 0x004cef80 */
 /* ADDRESS: GOLDTL 0x004cfe00 */
 /* ADDRESS: GOLDDETL 0x004bd2e0 */
+/* ADDRESS: GOLDDE 0x004cef80 */
 void d3_ResetActionTimers(void)
 {
 	int a;

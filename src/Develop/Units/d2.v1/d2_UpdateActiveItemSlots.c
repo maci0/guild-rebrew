@@ -22,6 +22,7 @@ int d2_AddWindowField(int x, int y, int def, int flags, int win);
 void* gm_NextEntityQueryMatch(void);
 int sprintf(char* buffer, const char* format, ...);
 /* ADDRESS: GOLD 0x005ba3e0 */
+/* ADDRESS: GOLDDE 0x005ba290 */
 unsigned int d2_UpdateActiveItemSlots(void)
 {
 	char* container;

@@ -6,6 +6,7 @@
 /* ADDRESS: GOLDDETL 0x0041f5b0 */
 /* ADDRESS: GOLD 0x004262c0 */
 /* ADDRESS: GOLDTL 0x00422730 */
+/* ADDRESS: GOLDDE 0x004262c0 */
 int* sb_FindBankByPath(int path_fragment)
 {
 	SB_SAMPLE_BANK* bank;

@@ -10,6 +10,7 @@ void d2_ShowPrivilegMessage(void*, int, char*);
 
 /* ADDRESS: GOLDTL 0x004f8d90 */
 /* ADDRESS: GOLDDETL 0x004e4b70 */
+/* ADDRESS: GOLDDE 0x004f69a0 */
 int gm_HandleKerkermeisterSecondaryPrivilege(char* entity, int* command)
 {
 	char buf[0x400];

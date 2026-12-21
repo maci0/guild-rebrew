@@ -20,6 +20,7 @@ int gm_IsWarehouse(unsigned char* e);
 void d3_TransformPoint(char* view, char* pos, Vec4* out);
 
 /* ADDRESS: GOLDDETL 0x004f0010 */
+/* ADDRESS: GOLDDE 0x00501e40 */
 unsigned char* gm_FindNearestBuildingByKind(BUILDING_RECORD* me, int kind)
 {
 	float best_d;

@@ -17,6 +17,7 @@ extern int d3_RasterLeftZ;
 
 /* Inferred name; native scan arithmetic wraps and carries at 32 bits. */
 /* ADDRESS: GOLD 0x00459fa0 */
+/* ADDRESS: GOLDDE 0x00459fb0 */
 void d3_RasterizeHeightRows(int rows, int stride, unsigned char flags, char capTop, int startY)
 {
 	char capped;

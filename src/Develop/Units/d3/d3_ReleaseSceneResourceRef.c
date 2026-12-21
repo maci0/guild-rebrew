@@ -3,6 +3,7 @@ extern unsigned int d3_TextureCount;
 void d3_ReleaseSceneResourceData(SCENE_RESOURCE*);
 
 /* ADDRESS: GOLD 0x0045fbb0 */
+/* ADDRESS: GOLDDE 0x0045fbc0 */
 void d3_ReleaseSceneResourceRef(SCENE_RESOURCE* resource)
 {
 	SCENE_RESOURCE* candidate;

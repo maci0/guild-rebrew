@@ -4,6 +4,7 @@
 void io_FormatTextBuffer(void*, int, int);
 
 /* ADDRESS: GOLDDETL 0x004e3520 */
+/* ADDRESS: GOLDDE 0x004f5350 */
 int gm_HandleDuelChallengeCommand(void* entity, void* params)
 {
 	int mode;

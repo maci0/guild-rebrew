@@ -3,6 +3,7 @@
 #include "Develop/Units/vfs/vfs.h"
 
 /* ADDRESS: GOLDDETL 0x004d9650 */
+/* ADDRESS: GOLDDE 0x004eb480 */
 int ahm_ReloadAlchemyPrototypes(int loadFromIni)
 {
 	if (loadFromIni != 0) {

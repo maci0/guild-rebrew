@@ -8,6 +8,7 @@ CRIME_EVIDENCE_LINK cm_CrimeEvidenceLinks[0x800];
 /* ADDRESS: GOLD 0x004f4350 */
 /* ADDRESS: GOLDTL 0x004f6740 */
 /* ADDRESS: GOLDDETL 0x004e2520 */
+/* ADDRESS: GOLDDE 0x004f4350 */
 void cm_InitCrimeRecords(void)
 {
 	int i;

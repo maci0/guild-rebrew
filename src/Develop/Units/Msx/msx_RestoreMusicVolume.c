@@ -7,6 +7,7 @@
 /* ADDRESS: GOLDTL 0x004c2d50 */
 /* ADDRESS: GOLDDETL 0x004b0800 */
 /* ADDRESS: GOLD 0x004c2480 */
+/* ADDRESS: GOLDDE 0x004c2480 */
 void msx_RestoreMusicVolume(void)
 {
 	msx_MusicOverrideActive = 0;

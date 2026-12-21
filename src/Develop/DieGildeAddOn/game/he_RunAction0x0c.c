@@ -14,6 +14,7 @@ void d3_BindEntitySceneObject(char* obj, unsigned char* ent, int kind);
 void he_FreeAction(char*);
 
 /* ADDRESS: GOLDDETL 0x00559a00 */
+/* ADDRESS: GOLDDE 0x0056b3f0 */
 void he_RunAction0x0c(char* u)
 {
 	char* x;

@@ -17,6 +17,7 @@ void d3_TransformPoint(char*, char*, float*);
 
 /* ADDRESS: GOLDTL 0x004d36e0 */
 /* ADDRESS: GOLDDETL 0x004c09d0 */
+/* ADDRESS: GOLDDE 0x004d2680 */
 char* d3_FindNearestConquerNode(char* e)
 {
 	float best;

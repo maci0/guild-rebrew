@@ -87,6 +87,7 @@ extern char g_f8f38c[];
 
 /* ADDRESS: GOLDDETL 0x00525fd0 */
 /* ADDRESS: GOLD 0x00537be0 */
+/* ADDRESS: GOLDDE 0x00537980 */
 void d2_ShowLoadingScreen(void)
 {
 	d2_SuppressOverlay = 1;

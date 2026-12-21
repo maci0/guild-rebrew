@@ -27,6 +27,7 @@ int amt_SendOfficeCommand(unsigned char, int, int, int, int);
 
 /* ADDRESS: GOLDTL 0x004f6850 */
 /* ADDRESS: GOLDDETL 0x004e2630 */
+/* ADDRESS: GOLDDE 0x004f4460 */
 void cut_ExecuteProzessPunishment(ENTITY_SLOT* entity, int action)
 {
 	char level;

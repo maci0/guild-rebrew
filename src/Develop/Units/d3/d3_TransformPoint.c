@@ -16,6 +16,7 @@ struct Node {
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00458a10 */
+/* ADDRESS: GOLDDE 0x00458a20 */
 void d3_TransformPoint(D3_OBJECT_VIEW_GOLD* obj, const float* in, float* out)
 {
 	float x;

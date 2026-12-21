@@ -3,6 +3,7 @@
 /* ADDRESS: GOLD 0x004c3600 */
 /* ADDRESS: GOLDTL 0x004c3f70 */
 /* ADDRESS: GOLDDETL 0x004b1980 */
+/* ADDRESS: GOLDDE 0x004c3600 */
 void cm_SendCommandQueueInit(void)
 {
 	char buf[0x9c];

@@ -37,6 +37,7 @@ int gv_SendSetGraveOwner(int*, char*, int, int);
 unsigned short gm_RandomMod(int);
 
 /* ADDRESS: GOLD 0x00544a90 */
+/* ADDRESS: GOLDDE 0x00544840 */
 void he_StepCourtshipAction(char* e)
 {
 	char* fill_dst;

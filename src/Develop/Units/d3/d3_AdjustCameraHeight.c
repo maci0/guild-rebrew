@@ -29,6 +29,7 @@ typedef struct {
 void d3_SetNodePosition(View* v, Vec4* p);
 
 /* ADDRESS: GOLDDETL 0x00513f80 */
+/* ADDRESS: GOLDDE 0x00525ee0 */
 void d3_AdjustCameraHeight(void)
 {
 	float step;

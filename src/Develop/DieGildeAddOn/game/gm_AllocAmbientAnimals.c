@@ -4,6 +4,7 @@
 
 /* ADDRESS: GOLDTL 0x004bbd20 */
 /* ADDRESS: GOLDDETL 0x004a9c70 */
+/* ADDRESS: GOLDDE 0x004bb810 */
 void gm_AllocAmbientAnimals(void)
 {
 	void* p;

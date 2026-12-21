@@ -7,6 +7,7 @@ extern char str_ecmd_KillObject_not_found[];
 void evt_LogScriptError(int*, int, char*);
 
 /* ADDRESS: GOLDDETL 0x0040d720 */
+/* ADDRESS: GOLDDE 0x0040da10 */
 int ecmd_KillObject(void* objectRef)
 {
 	void* p;

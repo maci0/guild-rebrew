@@ -10,6 +10,7 @@ void d2_SetForm(int, int);
 int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int win);
 
 /* ADDRESS: GOLDDETL 0x00566300 */
+/* ADDRESS: GOLDDE 0x00577cd0 */
 void d2_OpenTutorialProgress(void)
 {
 	d2_TutorialState[26] = d2_LoadForm(0, 0, str_tutorial_progress);

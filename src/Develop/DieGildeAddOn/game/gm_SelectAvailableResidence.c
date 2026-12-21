@@ -13,6 +13,7 @@ int gm_RandomMod(unsigned short);
 
 /* Inferred name; native Gold available-residence selection. */
 /* ADDRESS: GOLD 0x004fd820 */
+/* ADDRESS: GOLDDE 0x004fd820 */
 char* gm_SelectAvailableResidence(int unused, int nearEntity)
 {
 	BUILDING_RECORD* e;

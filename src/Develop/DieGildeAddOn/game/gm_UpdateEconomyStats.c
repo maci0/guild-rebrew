@@ -47,6 +47,7 @@ extern short g_91b47c;
 void gm_CollectOccupancyStats(CityStats *stats);
 void cm_RequestUpdateEconomyStats(CityUpdate *update);
 /* ADDRESS: GOLD 0x004f8ed0 */
+/* ADDRESS: GOLDDE 0x004f8ed0 */
 void gm_UpdateEconomyStats(void)
 {
     CityUpdate update;
@@ -130,31 +131,31 @@ void gm_UpdateEconomyStats(void)
 
 	gm_CollectOccupancyStats(&buf);
 	if (gm_CityPopulation == 0.0f) {
-		*(ECON_STATS *) gm_CityStatsBuffer = buf;
+		*(ECON_STATS*) gm_CityStatsBuffer = buf;
 		gm_TargetCityPopulation = buf.f14;
 		gm_CityPopulation = buf.f14 * 0.95;
 	}
 	else {
-		*(ECON_STATS *) gm_CityStatsBuffer = buf;
+		*(ECON_STATS*) gm_CityStatsBuffer = buf;
 		gm_TargetCityPopulation = (buf.f14 - gm_TargetCityPopulation) * 0.5f + gm_TargetCityPopulation;
 	}
 
-	((ECON_STATS *) gm_CityStatsBuffer)->f14 = gm_TargetCityPopulation;
+	((ECON_STATS*) gm_CityStatsBuffer)->f14 = gm_TargetCityPopulation;
 	gm_CityPopulationSlope = (gm_TargetCityPopulation - gm_CityPopulation) * 0.00073361823314063224;
-	((ECON_STATS *) gm_CityStatsBuffer)->f18 = gm_CityPopulation;
+	((ECON_STATS*) gm_CityStatsBuffer)->f18 = gm_CityPopulation;
 
-	*(pos14_7f4c00 *) gm_LastCityPopTime = gm_GameTime;
+	*(pos14_7f4c00*) gm_LastCityPopTime = gm_GameTime;
 
-	pkt.stats.f00 = ((ECON_STATS *) gm_CityStatsBuffer)->f00;
-	pkt.stats.f04 = ((ECON_STATS *) gm_CityStatsBuffer)->f04;
-	pkt.stats.f08 = ((ECON_STATS *) gm_CityStatsBuffer)->f08;
-	pkt.stats.f0c = ((ECON_STATS *) gm_CityStatsBuffer)->f0c;
-	pkt.stats.f10 = ((ECON_STATS *) gm_CityStatsBuffer)->f10;
+	pkt.stats.f00 = ((ECON_STATS*) gm_CityStatsBuffer)->f00;
+	pkt.stats.f04 = ((ECON_STATS*) gm_CityStatsBuffer)->f04;
+	pkt.stats.f08 = ((ECON_STATS*) gm_CityStatsBuffer)->f08;
+	pkt.stats.f0c = ((ECON_STATS*) gm_CityStatsBuffer)->f0c;
+	pkt.stats.f10 = ((ECON_STATS*) gm_CityStatsBuffer)->f10;
 	pkt.stats.f14 = gm_TargetCityPopulation;
 	pkt.stats.f18 = gm_CityPopulation;
-	pkt.stats.f1c = ((ECON_STATS *) gm_CityStatsBuffer)->f1c;
-	pkt.stats.f20 = ((ECON_STATS *) gm_CityStatsBuffer)->f20;
-	pkt.stats.f24 = ((ECON_STATS *) gm_CityStatsBuffer)->f24;
+	pkt.stats.f1c = ((ECON_STATS*) gm_CityStatsBuffer)->f1c;
+	pkt.stats.f20 = ((ECON_STATS*) gm_CityStatsBuffer)->f20;
+	pkt.stats.f24 = ((ECON_STATS*) gm_CityStatsBuffer)->f24;
 	pkt.slope = gm_CityPopulationSlope;
 	pkt.time = gm_GameTime;
 

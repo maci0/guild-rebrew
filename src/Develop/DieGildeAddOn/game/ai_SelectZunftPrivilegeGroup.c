@@ -26,6 +26,7 @@ unsigned short gm_RandomMod(int n);
 
 /* ADDRESS: GOLDTL 0x004a0020 */
 /* ADDRESS: GOLDDETL 0x0048ea50 */
+/* ADDRESS: GOLDDE 0x004a05e0 */
 int ai_SelectZunftPrivilegeGroup(ZUNFT_GROUP_ENTITY* entity)
 {
 	float favor_sum;

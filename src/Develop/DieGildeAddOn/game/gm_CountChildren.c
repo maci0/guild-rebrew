@@ -2,6 +2,7 @@
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
 
 /* ADDRESS: GOLDDETL 0x004f4650 */
+/* ADDRESS: GOLDDE 0x00506480 */
 int gm_CountChildren(char* e, int* out_count)
 {
 	int flag;

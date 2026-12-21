@@ -5,6 +5,7 @@
 extern int* d2_TutorialState;
 
 /* ADDRESS: GOLDDETL 0x00565900 */
+/* ADDRESS: GOLDDE 0x005772d0 */
 int d2_GetTutCh5SubStep(void)
 {
 	unsigned short* p;

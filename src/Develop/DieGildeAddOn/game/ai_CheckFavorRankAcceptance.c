@@ -5,6 +5,7 @@ float gm_RandomFloat01(void);
 
 /* ADDRESS: GOLDTL 0x004943e0 */
 /* ADDRESS: GOLDDETL 0x00482ea0 */
+/* ADDRESS: GOLDDE 0x00494a30 */
 int ai_CheckFavorRankAcceptance(ENTITY_SLOT* host, ENTITY_SLOT* guest)
 {
 	int hostRank;

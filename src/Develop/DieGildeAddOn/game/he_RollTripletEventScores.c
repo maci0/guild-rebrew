@@ -5,6 +5,7 @@ int amt_GetEffectiveRoleLevel(unsigned short, int);
 void gm_RandomizeIntArray(int, int*);
 
 /* ADDRESS: GOLDDETL 0x00532bc0 */
+/* ADDRESS: GOLDDE 0x00544550 */
 void he_RollTripletEventScores(char* action, unsigned short* first_ent, unsigned short* second_ent)
 {
 	int arr[12];

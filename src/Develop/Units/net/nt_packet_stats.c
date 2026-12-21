@@ -5,6 +5,7 @@
 #pragma intrinsic(memcpy, memset)
 
 /* ADDRESS: GOLDDETL 0x0041dad0 */
+/* ADDRESS: GOLDDE 0x004247e0 */
 void nt_ResetPacketStats(void)
 {
 	memset(nt_PacketStats, 0, sizeof(nt_PacketStats));
@@ -15,6 +16,7 @@ void nt_ResetPacketStats(void)
 }
 
 /* ADDRESS: GOLDDETL 0x0041db00 */
+/* ADDRESS: GOLDDE 0x00424810 */
 void nt_RecordPacketStats(unsigned char* packetData, unsigned int packetLength, char wasReceived)
 {
 	int packet_count_column;

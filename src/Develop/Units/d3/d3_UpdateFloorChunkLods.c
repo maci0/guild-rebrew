@@ -7,6 +7,7 @@ unsigned char d3_CalcBoxFrustumMask(float* box, float* pmin, float* pmax);
 unsigned char d3_SelectFloorChunkLod(char* floor, char* cell, float meanRadius, int count);
 
 /* ADDRESS: GOLD 0x004437f0 */
+/* ADDRESS: GOLDDE 0x004437f0 */
 unsigned char d3_UpdateFloorChunkLods(char* floor)
 {
 	char* cell;

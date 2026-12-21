@@ -15,6 +15,7 @@ typedef struct D2_SCROLL_WINDOW {
 
 #define SCROLL_WINDOWS ((D2_SCROLL_WINDOW*) d2_Windows)
 /* ADDRESS: GOLD 0x00472750 */
+/* ADDRESS: GOLDDE 0x00472760 */
 void d2_ScrollWindow(int delta, int step, int k)
 {
 	int scroll;

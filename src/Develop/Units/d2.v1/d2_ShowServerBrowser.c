@@ -102,6 +102,7 @@ extern char d2_WindowElementIdView[];
 /* ADDRESS: GOLDTL 0x00539930 */
 /* ADDRESS: GOLDDETL 0x00521130 */
 /* ADDRESS: GOLD 0x00532e10 */
+/* ADDRESS: GOLDDE 0x00532da0 */
 int d2_ShowServerBrowser(int load_saved_game)
 {
 	int server_row_controls[24];

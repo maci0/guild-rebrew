@@ -18,6 +18,7 @@ void amt_ReleaseEntityOffices(char*, int);
 /* ADDRESS: GOLD 0x004ccb10 */
 /* ADDRESS: GOLDTL 0x004cd690 */
 /* ADDRESS: GOLDDETL 0x004bae70 */
+/* ADDRESS: GOLDDE 0x004ccb10 */
 int cm_ExBlockCharacter(CM_BLOCK_CHARACTER_CMD* command, char* result)
 {
 	ENTITY_SLOT* entity_slot;

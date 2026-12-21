@@ -8,6 +8,7 @@ void d3_LoadTextureSet(char* name, char** tex, int* width, int* height);
 int d3_LoadModelTemplateInternal(char*, int, int, int, int);
 void m_FreeTracked(int);
 /* ADDRESS: GOLD 0x0044df40 */
+/* ADDRESS: GOLDDE 0x0044df40 */
 int d3_LoadModelTemplate(int model_asset_name, int texture_asset_name)
 {
 	int loaded_texture_set;

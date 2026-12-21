@@ -1,5 +1,6 @@
 /* ADDRESS: GOLDTL 0x00408270 */
 /* ADDRESS: GOLDDETL 0x00407410 */
+/* ADDRESS: GOLDDE 0x004076e0 */
 int ch_WorldToGridCoordinates(float* grid_origin, float* world_position, int* out_grid_x, int* out_grid_z)
 {
 	float position_delta[4];

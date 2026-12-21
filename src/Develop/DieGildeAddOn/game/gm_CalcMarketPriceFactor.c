@@ -8,6 +8,7 @@ float eval_ObjektPreis2Credits(int id, int percentage);
 #define gm_SEASON_TABLES ((unsigned char (*)[0x2a90]) gm_MarketStockTable)
 
 /* ADDRESS: GOLD 0x004ffa10 */
+/* ADDRESS: GOLDDE 0x004ffa10 */
 float gm_CalcMarketPriceFactor(int season, int slot)
 {
 	char* def;

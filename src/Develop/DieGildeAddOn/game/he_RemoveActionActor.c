@@ -4,6 +4,7 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 /* clang-format on */
 /* ADDRESS: GOLDDETL 0x00512270 */
+/* ADDRESS: GOLDDE 0x00524160 */
 void he_RemoveActionActor(int slot_idx, char* action)
 {
 	ENTITY_SLOT* rec;

@@ -2,6 +2,7 @@
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0047cb30 */
+/* ADDRESS: GOLDDE 0x0047cb40 */
 void d2_SetClipRect(int left, int top, int right, int bottom)
 {
 	d2_ClipLeft = left;

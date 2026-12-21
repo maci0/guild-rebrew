@@ -2,6 +2,7 @@
 #include "Develop/Units/d2.v1/client_sprites.h"
 /* clang-format on */
 
+/* ADDRESS: GOLDDE 0x00472a60 */
 void d2_TickFadeOverlays(void)
 {
 	char** p;

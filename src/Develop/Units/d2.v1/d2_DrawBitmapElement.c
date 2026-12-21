@@ -32,6 +32,7 @@ void d2_SetQuadVertexColor(void* p, int r, int g, int b);
 /* ADDRESS: GOLDTL 0x00469320 */
 /* ADDRESS: GOLDDETL 0x0045cca0 */
 /* ADDRESS: GOLD 0x0046c3e0 */
+/* ADDRESS: GOLDDE 0x0046c3f0 */
 void d2_DrawBitmapElement(int slot, int surface)
 {
 #if defined(REBREW_GOLD)

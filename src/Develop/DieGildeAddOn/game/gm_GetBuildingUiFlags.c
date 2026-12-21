@@ -9,6 +9,7 @@ extern int gm_AllEntitiesControllable;
 int gm_MapBuildingCatToGuildSlot(int);
 
 /* ADDRESS: GOLDDETL 0x00576090 */
+/* ADDRESS: GOLDDE 0x00587b70 */
 int gm_GetBuildingUiFlags(unsigned short* who, unsigned char* p, short* cmd)
 {
 	unsigned char* t;

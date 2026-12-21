@@ -7,6 +7,7 @@ void ch_SetBodyAttachment(char* e, int slot, int v);
 /* `slot` is left unset for an unknown name; the reference reads it from the
  * homed parameter slot. */
 /* ADDRESS: GOLDDETL 0x0040ce00 */
+/* ADDRESS: GOLDDE 0x0040d0d0 */
 int AttachObject(char** character, const char* name, int* model_name)
 {
 	int slot;

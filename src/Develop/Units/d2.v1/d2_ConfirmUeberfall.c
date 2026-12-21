@@ -57,6 +57,7 @@ int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDETL 0x00582080 */
+/* ADDRESS: GOLDDE 0x00593f40 */
 int d2_ConfirmUeberfall(char* name)
 {
 	int btn2;

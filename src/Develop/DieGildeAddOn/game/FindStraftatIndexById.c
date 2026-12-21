@@ -14,6 +14,7 @@
 /* ADDRESS: GOLD 0x004f36e0 */
 /* ADDRESS: GOLDTL 0x004f5810 */
 /* ADDRESS: GOLDDETL 0x004e18b0 */
+/* ADDRESS: GOLDDE 0x004f36e0 */
 int FindStraftatIndexById(int a)
 {
 	int i;
@@ -56,6 +57,7 @@ extern Pair cm_CrimeEvidenceLinks[0x800];
 
 /* ADDRESS: GOLDTL 0x004f6040 */
 /* ADDRESS: GOLDDETL 0x004e1e20 */
+/* ADDRESS: GOLDDE 0x004f3c50 */
 int gm_CollectFrequentCrimeTargets(int* ids, int* d, unsigned short k)
 {
 	int list[0x200];

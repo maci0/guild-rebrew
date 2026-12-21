@@ -21,6 +21,7 @@ char d3_VisitSceneObjectsUntilStopped(
 
 /* Inferred: release the four inflated geometry banks. */
 /* ADDRESS: GOLD 0x0043da00 */
+/* ADDRESS: GOLDDE 0x0043da00 */
 void d3_FreeObjectInflatedBanks(char* object)
 {
 	int i;

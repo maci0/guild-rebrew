@@ -28,6 +28,7 @@ void cm_RequestMoveCredits(int, int, unsigned char, int);
 void he_FreeAction(char*);
 
 /* ADDRESS: GOLDDETL 0x005495b0 */
+/* ADDRESS: GOLDDE 0x0055af70 */
 void he_StartGebVerkaufen(char* u)
 {
 	struct BUILDING_PROTOTYPE* gd;

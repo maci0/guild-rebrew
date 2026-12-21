@@ -23,6 +23,7 @@ void cm_RequestTransferCurrencyNoKill(
 /* ADDRESS: GOLDTL 0x004bb210 */
 /* ADDRESS: GOLD 0x004bae20 */
 /* ADDRESS: GOLDDETL 0x004a9280 */
+/* ADDRESS: GOLDDE 0x004bae20 */
 int gm_HandleMsg39DebitWealth(int* request)
 {
 	int v;

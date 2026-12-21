@@ -10,6 +10,7 @@ int ai_StartBlutrache(void);
 
 /* ADDRESS: GOLDTL 0x004abff0 */
 /* ADDRESS: GOLDDETL 0x0049a330 */
+/* ADDRESS: GOLDDE 0x004abed0 */
 int ai_RegisterSocialMethods(char* e)
 {
 	AM_METHOD d;

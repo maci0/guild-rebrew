@@ -6,6 +6,7 @@
 /* ADDRESS: GOLDTL 0x004c6ba0 */
 /* ADDRESS: GOLD 0x004c6020 */
 /* ADDRESS: GOLDDETL 0x004b43a0 */
+/* ADDRESS: GOLDDE 0x004c6020 */
 void cm_RequestModifyEntityLevel(int entityId, int index, int delta)
 {
 	char buf[0x9c];

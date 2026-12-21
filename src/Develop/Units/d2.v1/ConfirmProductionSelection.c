@@ -43,6 +43,7 @@ void d2_DestroyForm(int);
 
 /* Inferred name from the selection dialog and production-command packet. */
 /* ADDRESS: GOLDDETL 0x00593cf0 */
+/* ADDRESS: GOLDDE 0x005a5d70 */
 int ConfirmProductionSelection(int unused, char* a)
 {
 	int btn1;

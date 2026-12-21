@@ -19,10 +19,10 @@ struct slot {
 #include "Develop/client_types.h"
 /* clang-format on */
 
-
 void d2_CloseActionPopup(HE_ACTION*);
 
 /* ADDRESS: GOLDDETL 0x0052c810 */
+/* ADDRESS: GOLDDE 0x0053e1f0 */
 void he_FreeAction(HE_ACTION* u)
 {
 	int i;

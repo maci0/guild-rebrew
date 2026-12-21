@@ -10,6 +10,7 @@ void msx_InitSample(int sample_handle);
 /* ADDRESS: GOLDDETL 0x0041f830 */
 /* ADDRESS: GOLD 0x00426540 */
 /* ADDRESS: GOLDTL 0x004229b0 */
+/* ADDRESS: GOLDDE 0x00426540 */
 Voice* sb_AllocVoice(void)
 {
 	Voice* oldest_available_voice;

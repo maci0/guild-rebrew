@@ -12,6 +12,7 @@ char* gm_LookupSpecialObject(int);
 void gm_AddTime(pos14_7f4c00*, int, int, int);
 
 /* ADDRESS: GOLDDETL 0x0053e4e0 */
+/* ADDRESS: GOLDDE 0x0054fe80 */
 void he_AllocUnkendunk(char* o)
 {
 	char* t;

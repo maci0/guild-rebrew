@@ -5,6 +5,7 @@ void free(void* p);
 /* ADDRESS: GOLD 0x0042abc0 */
 /* ADDRESS: GOLDTL 0x00429490 */
 /* ADDRESS: GOLDDETL 0x00423eb0 */
+/* ADDRESS: GOLDDE 0x0042abc0 */
 int evt_InvokeExternalCommand(char* ctx)
 {
 	char* cb;

@@ -9,6 +9,7 @@ typedef struct {
 /* SIZE 0xe */
 
 /* ADDRESS: GOLD 0x00573260 */
+/* ADDRESS: GOLDDE 0x0055e3a0 */
 void he_ResetActionEndTime(char* a1)
 {
 	*(HE_END_TIME_REC*) (a1 + 0x52) = *(HE_END_TIME_REC*) (a1 + 0x44);

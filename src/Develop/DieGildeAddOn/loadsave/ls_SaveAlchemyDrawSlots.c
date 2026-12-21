@@ -10,6 +10,7 @@ extern int ahm_AlchemyRngSeed;
 unsigned int vfs_fwrite(void* p, int size, int n, void* file);
 
 /* ADDRESS: GOLDDETL 0x004da180 */
+/* ADDRESS: GOLDDE 0x004ebfb0 */
 int ls_SaveAlchemyDrawSlots(void* file)
 {
 	int i;

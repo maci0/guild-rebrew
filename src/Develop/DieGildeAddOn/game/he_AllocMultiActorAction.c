@@ -7,6 +7,7 @@ extern pos14_7f4c00 gm_GameTime;
 void gm_AddTime(pos14_7f4c00*, int, int, int);
 
 /* ADDRESS: GOLDDETL 0x0053a480 */
+/* ADDRESS: GOLDDE 0x0054be20 */
 void he_AllocMultiActorAction(char* action)
 {
 	if ((action[0x78] & 4) == 0) {

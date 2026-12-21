@@ -4,6 +4,7 @@
 
 /* Horizontal distance from the point a to the position held at b->member->pos. */
 /* ADDRESS: GOLD 0x004ce1b0 */
+/* ADDRESS: GOLDDE 0x004ce1b0 */
 float gm_GetCharacterDistFromTarget(char* b, char* a)
 {
 	char* p;

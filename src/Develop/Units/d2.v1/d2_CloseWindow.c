@@ -5,6 +5,7 @@ extern char d2_GoldWindowElementIdView[]; /* 0x00f8f38c */
 void d2_DestroyGuiElement(int);
 
 /* ADDRESS: GOLD 0x00472cd0 */
+/* ADDRESS: GOLDDE 0x00472ce0 */
 int d2_CloseWindow(int index)
 {
 	char* entry;

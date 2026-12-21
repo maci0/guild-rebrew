@@ -25,6 +25,7 @@ void d3_RemoveObjectAnim(char*);
 #define I32(p) (*(int*) (p))
 #define F32(p) (*(float*) (p))
 /* ADDRESS: GOLD 0x00402ba0 */
+/* ADDRESS: GOLDDE 0x00402ba0 */
 void ch_Updatelowpoly(char* character)
 {
 	D3_ANIMATION_OPTIONS opt;

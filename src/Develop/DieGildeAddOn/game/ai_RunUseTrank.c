@@ -18,6 +18,7 @@ float* gm_LookupSpecialObject(int id);
 /* ADDRESS: GOLDTL 0x0049be10 */
 /* ADDRESS: GOLD 0x0049c3d0 */
 /* ADDRESS: GOLDDETL 0x0048a850 */
+/* ADDRESS: GOLDDE 0x0049c3e0 */
 int ai_RunUseTrank(char* entity, int* args, int* ctx)
 {
 	float* d;

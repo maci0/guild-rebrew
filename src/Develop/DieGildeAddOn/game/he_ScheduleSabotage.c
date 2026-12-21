@@ -9,6 +9,7 @@ BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int);
 int cm_SendAllocCharacter(int, int, int, int, int, int, char*);
 
 /* ADDRESS: GOLDDETL 0x005474b0 */
+/* ADDRESS: GOLDDE 0x00558e70 */
 void he_ScheduleSabotage(char* e)
 {
 	BUILDING_RECORD* t;

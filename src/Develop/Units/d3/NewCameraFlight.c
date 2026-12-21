@@ -8,6 +8,7 @@ int d3_StartCameraFlight(int duration, int count, ...);
 /* ADDRESS: GOLDTL 0x0040f720 */
 /* ADDRESS: GOLDDETL 0x0040e520 */
 /* ADDRESS: GOLD 0x0040e810 */
+/* ADDRESS: GOLDDE 0x0040e810 */
 int NewCameraFlight(
 	int* script_duration,
 	int* waypoint_name_1,

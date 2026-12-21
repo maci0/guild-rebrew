@@ -18,6 +18,7 @@ extern unsigned short* gm_QueryCursor;
 void* gm_NextEntityQueryMatch(void);
 
 /* ADDRESS: GOLDDETL 0x004ee060 */
+/* ADDRESS: GOLDDE 0x004ffe90 */
 unsigned short* gm_QueryEntities(int container_id, int arg_count, ...)
 {
 	int* arg_ptr;

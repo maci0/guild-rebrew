@@ -39,6 +39,7 @@ unsigned short gm_RandomMod(int);
 #include "Develop/DieGildeAddOn/game/event_callbacks.h"
 
 /* ADDRESS: GOLDDETL 0x00527c60 */
+/* ADDRESS: GOLDDE 0x00539620 */
 void gm_ResetDynastySlot(int idx)
 {
 	int keep[3];

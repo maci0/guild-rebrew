@@ -2,7 +2,6 @@
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 /* clang-format on */
 
-
 /* clang-format off */
 extern unsigned char* lpGebaeudeINST;
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -11,6 +10,7 @@ extern unsigned char* lpGebaeudeINST;
 int gm_GetBuildingTechEffect(unsigned char* rec, int a, int b);
 
 /* ADDRESS: GOLDDETL 0x004e0f70 */
+/* ADDRESS: GOLDDE 0x004f2da0 */
 float gm_CalcCrimeReportChance(unsigned short* key)
 {
 	unsigned char* rec;

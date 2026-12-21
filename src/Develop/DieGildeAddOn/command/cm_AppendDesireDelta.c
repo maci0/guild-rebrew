@@ -3,6 +3,7 @@
 /* ADDRESS: GOLD 0x004c3eb0 */
 /* ADDRESS: GOLDTL 0x004c4820 */
 /* ADDRESS: GOLDDETL 0x004b2230 */
+/* ADDRESS: GOLDDE 0x004c3eb0 */
 int cm_AppendDesireDelta(unsigned char kind, int value)
 {
 	unsigned char* p;

@@ -10,6 +10,7 @@ void sb_LoadEntry(char*, char*);
 /* DATA TODO: 0x633194, 0x6331a8, bank state in .data; 0x1460920 log buffer, .data virtual tail. */
 
 /* ADDRESS: GOLD 0x00426950 */
+/* ADDRESS: GOLDDE 0x00426950 */
 char* sb_LoadSampleBankFromFile(char* name, int preload_samples)
 {
 	SB_SAMPLE_BANK* bank;

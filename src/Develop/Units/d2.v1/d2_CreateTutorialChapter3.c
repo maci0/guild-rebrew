@@ -231,6 +231,7 @@ void d2_FreeTutorialNodes(int*);
 /* ADDRESS: GOLD 0x00579830 */
 /* ADDRESS: GOLDTL 0x00581e20 */
 /* ADDRESS: GOLDDETL 0x00567b90 */
+/* ADDRESS: GOLDDE 0x00579570 */
 TaskNode* d2_CreateTutorialChapter3(void)
 {
 	int* first;

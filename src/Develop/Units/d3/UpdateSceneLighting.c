@@ -39,6 +39,7 @@ extern char d3_FreeObjectLightNodes(char* node, void* context);
 extern void d3_UpdateObjectLighting(char* node);
 
 /* ADDRESS: GOLD 0x00453890 */
+/* ADDRESS: GOLDDE 0x004538a0 */
 void d3_UpdateSceneLighting(byte mode)
 {
 	d3_SceneRenderLock = d3_SceneRenderLock + 1;

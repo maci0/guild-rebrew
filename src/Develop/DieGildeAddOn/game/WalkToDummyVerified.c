@@ -8,6 +8,7 @@ void evt_LogScriptError(char* g, int h, const char* msg);
 
 /* ADDRESS: GOLDDETL 0x0040bb30 */
 /* ADDRESS: GOLD 0x0040be00 */
+/* ADDRESS: GOLDDE 0x0040be00 */
 int WalkToDummyVerified(char** character, char** dummy, int* range)
 {
 	if (evt_WaitingScriptTask != 0 && *(void**) (evt_WaitingScriptTask + 0x44) == (void*) WalkToDummyVerified) {

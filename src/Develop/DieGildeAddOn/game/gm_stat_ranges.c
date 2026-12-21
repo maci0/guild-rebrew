@@ -4,6 +4,7 @@
 #include "spiel.h"
 /* clang-format on */
 
+/* ADDRESS: GOLDDE 0x00503f30 */
 int gm_CheckStatInRange(int a)
 {
 	int r;

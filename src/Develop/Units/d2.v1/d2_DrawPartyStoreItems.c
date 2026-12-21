@@ -56,6 +56,7 @@ void io_FormatTextBuffer(char*, char*, ...);
 Item* gm_NextEntityQueryMatch(void);
 
 /* ADDRESS: GOLDDETL 0x004c23e0 */
+/* ADDRESS: GOLDDE 0x004d4090 */
 int d2_DrawPartyStoreItems(int x, int y, int mode)
 {
 	int n;

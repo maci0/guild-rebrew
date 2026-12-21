@@ -59,6 +59,7 @@ void gm_AddTime(pos14_7f4c00*, int, int, int);
 
 /* ADDRESS: GOLDTL 0x00551f90 */
 /* ADDRESS: GOLDDETL 0x00538340 */
+/* ADDRESS: GOLDDE 0x00549ce0 */
 void he_RunPlagueSpread(Order_551f90* o)
 {
 	char m[0xf8];

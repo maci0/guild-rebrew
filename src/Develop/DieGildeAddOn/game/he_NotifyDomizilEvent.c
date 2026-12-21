@@ -8,6 +8,7 @@ void io_FormatTextBuffer(void*, int, void*, void*);
 void he_MessageBoxQuickjump(int, int, void*, int, int, int, int, int, void*);
 
 /* ADDRESS: GOLDDETL 0x00597cd0 */
+/* ADDRESS: GOLDDE 0x005a9d00 */
 void he_NotifyDomizilEvent(ENTITY_SLOT* recipient, int subject, BUILDING_RECORD* building)
 {
 	char t;

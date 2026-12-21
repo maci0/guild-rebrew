@@ -103,6 +103,7 @@ int SetEmitterRebirthFill();
  * argument list. DATA TODO: the name strings
  * (0x5f2cc0..0x5f30f8) and handlers (0x40d680..0x40f8f0) are raw addresses. */
 /* ADDRESS: GOLD 0x0040f960 */
+/* ADDRESS: GOLDDE 0x0040f960 */
 void evt_RegisterSceneCommands(void)
 {
 	evt_ImportCommand(str_CreateObject, (void*) CreateObject, 1, 4, 7, 7, 7, 6);

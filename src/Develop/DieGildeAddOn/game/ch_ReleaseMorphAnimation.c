@@ -9,6 +9,7 @@ int sprintf(char*, char*, ...);
 /* clang-format on */
 
 /* ADDRESS: GOLDDETL 0x00403a90 */
+/* ADDRESS: GOLDDE 0x00403d60 */
 void ch_ReleaseMorphAnimation(char* p)
 {
 	char buf[0x60];

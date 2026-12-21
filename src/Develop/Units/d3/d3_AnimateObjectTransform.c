@@ -8,6 +8,7 @@ typedef struct {
 #include "Develop/Units/d3/d3_animation.h"
 
 /* ADDRESS: GOLDDETL 0x00411580 */
+/* ADDRESS: GOLDDE 0x00411860 */
 void d3_AnimateObjectTransform(char* object, Vec3* target_position, Vec3* target_rotation, int duration, int flags)
 {
 	d3_AnimateObjectToTransform(

@@ -20,6 +20,7 @@ void he_PostEntityMessage(int, int, char*, int, int, int);
 /* ADDRESS: GOLDTL 0x004b82f0 */
 /* ADDRESS: GOLD 0x004b7f40 */
 /* ADDRESS: GOLDDETL 0x004a63a0 */
+/* ADDRESS: GOLDDE 0x004b7f40 */
 int gm_HandleMsg1aDropFavor(int* obj)
 {
 	int a;

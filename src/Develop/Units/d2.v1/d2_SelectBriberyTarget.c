@@ -21,6 +21,7 @@ void d2_ShowBriberyDialog(void);
 void d2_RunCityScrollMapDialog(int, Req*, char*, void*, int);
 
 /* ADDRESS: GOLDDETL 0x00582c50 */
+/* ADDRESS: GOLDDE 0x00594b10 */
 void d2_SelectBriberyTarget(int e)
 {
 	Req req;

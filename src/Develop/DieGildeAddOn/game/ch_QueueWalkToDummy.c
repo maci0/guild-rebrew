@@ -12,6 +12,7 @@ char* ch_CreateAction(char* e, int kind, int a, int b, int c);
 
 /* ADDRESS: GOLDDETL 0x0040a630 */
 /* ADDRESS: GOLD 0x0040a900 */
+/* ADDRESS: GOLDDE 0x0040a900 */
 char* ch_QueueWalkToDummy(char* owner, char* target_object)
 {
 #if defined(REBREW_GOLD)

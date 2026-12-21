@@ -8,7 +8,14 @@
 
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
 int gm_HasActiveSpecialObject(void*, int);
-unsigned int gm_FindEntityCandidatesInRange(unsigned short* actor, unsigned int requestedCount, unsigned int* queryFlags, float minimumScore, float maximumScore, unsigned short* outIds);
+unsigned int gm_FindEntityCandidatesInRange(
+	unsigned short* actor,
+	unsigned int requestedCount,
+	unsigned int* queryFlags,
+	float minimumScore,
+	float maximumScore,
+	unsigned short* outIds
+);
 unsigned short gm_RandomMod(int);
 void cm_RequestCopyEntityData(int, int, int, int);
 void io_FormatTextBuffer(void*, int, int, int);
@@ -17,6 +24,7 @@ void he_PostEntityMessage(int, int, void*, int, int, int);
 /* ADDRESS: GOLD 0x004b81a0 */
 /* ADDRESS: GOLDTL 0x004b8550 */
 /* ADDRESS: GOLDDETL 0x004a6600 */
+/* ADDRESS: GOLDDE 0x004b81a0 */
 int gm_HandleStenchFavorLoss(void* a1)
 {
 	char buf[0x400];

@@ -12,6 +12,7 @@ typedef struct Tag {
 /* ADDRESS: GOLD 0x00476bf0 */
 /* ADDRESS: GOLDTL 0x00473750 */
 /* ADDRESS: GOLDDETL 0x00466450 */
+/* ADDRESS: GOLDDE 0x00476c00 */
 void d2_SetDisplayCounter(int id, int val)
 {
 	int i;

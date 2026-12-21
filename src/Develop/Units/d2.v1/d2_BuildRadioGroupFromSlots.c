@@ -10,6 +10,7 @@ int d2_CreateRadioGroup(int n, ...);
 
 /* ADDRESS: GOLDTL 0x004be380 */
 /* ADDRESS: GOLDDETL 0x004abf00 */
+/* ADDRESS: GOLDDE 0x004bdae0 */
 void d2_BuildRadioGroupFromSlots(void)
 {
 	int i;

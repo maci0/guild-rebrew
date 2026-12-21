@@ -63,6 +63,7 @@ int evt_GetLoadAndRunGfxScriptFunc(void);
 void main_DrainWindowMessages(void);
 
 /* ADDRESS: GOLD 0x005321c0 */
+/* ADDRESS: GOLDDE 0x00532160 */
 int main_OpenEngine(void)
 {
 	char ini[0x104];

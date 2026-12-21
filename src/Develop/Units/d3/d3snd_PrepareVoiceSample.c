@@ -35,6 +35,7 @@ extern char gm_EntitySlotTable[];
 /* ADDRESS: GOLDTL 0x004c2de0 */
 /* ADDRESS: GOLD 0x004c2510 */
 /* ADDRESS: GOLDDETL 0x004b0890 */
+/* ADDRESS: GOLDDE 0x004c2510 */
 int d3snd_PrepareVoiceSample(int speaker_code, int bank, char* sample_name, int variation)
 {
 	if (d3snd_SoundEnabled == 0) {

@@ -24,6 +24,7 @@ char d3_CollectFackelObjects(char*, struct FACKEL_OBJ_LIST*);
 
 /* ADDRESS: GOLDDETL 0x004ff7f0 */
 /* ADDRESS: GOLD 0x00511630 */
+/* ADDRESS: GOLDDE 0x00511600 */
 void d3_ReparentFackelLights(int x)
 {
 	struct FACKEL_OBJ_LIST l;

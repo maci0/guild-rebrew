@@ -10,6 +10,7 @@ void d3_SetObjectEulerRotation(int object, int x, int y, int z);
 
 /* ADDRESS: GOLDTL 0x0040a200 */
 /* ADDRESS: GOLDDETL 0x00409100 */
+/* ADDRESS: GOLDDE 0x004093d0 */
 void ch_WalkOnPathRotation(char* obj)
 {
 	char buf[256];

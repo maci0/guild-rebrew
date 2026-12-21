@@ -3,6 +3,7 @@ extern char* gm_MarketEntity;
 char* gm_QueryEntities(int obj, int mode, ...);
 
 /* ADDRESS: GOLDDETL 0x004ef090 */
+/* ADDRESS: GOLDDE 0x00500ec0 */
 char* gm_FindCityItemHolder(int who)
 {
 	char* list[8];

@@ -4,6 +4,7 @@ void d3_SetNodePosition(char*, float*);
 void d3_SetObjectRotation(char*, float*);
 
 /* ADDRESS: GOLDDETL 0x004baa80 */
+/* ADDRESS: GOLDDE 0x004cc720 */
 void cut_SyncEntityTransform(ENTITY_SLOT* entity, float* pos, float* rot, int state)
 {
 	if (entity != 0 && entity->character_instance.p != 0) {

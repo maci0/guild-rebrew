@@ -24,6 +24,7 @@ float gm_RandomFloat01(void);
 
 /* ADDRESS: GOLDTL 0x004833a0 */
 /* ADDRESS: GOLDDETL 0x00472350 */
+/* ADDRESS: GOLDDE 0x00483ee0 */
 void gm_UpdateWorkerArrival(Ent* entity)
 {
 	Ent* found;

@@ -11,6 +11,7 @@ void main_RunFrameLoop();
 void d2_DrawSpritesWithSurfaceRestore(int arg);
 void d2_FreeOverlaySprite(void* node);
 /* ADDRESS: GOLD 0x005d70f0 */
+/* ADDRESS: GOLDDE 0x005d6fa0 */
 void d2_RunTownViewFadeIn(void)
 {
 	void* node;

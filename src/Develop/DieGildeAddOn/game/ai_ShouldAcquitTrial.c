@@ -10,6 +10,7 @@ int gm_HasActiveSpecialObject(char* entity, int objId);
 
 /* ADDRESS: GOLDTL 0x00493a30 */
 /* ADDRESS: GOLDDETL 0x00482880 */
+/* ADDRESS: GOLDDE 0x00494410 */
 int ai_ShouldAcquitTrial(unsigned short* assessor_entity, char* trial_record)
 {
 	TRIAL_EVENT_VIEW* trial_event;

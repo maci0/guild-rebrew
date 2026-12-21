@@ -6,6 +6,7 @@
 extern const float amt_OfficePayLawMultipliers[];
 
 /* ADDRESS: GOLDDETL 0x004d8b60 */
+/* ADDRESS: GOLDDE 0x004ea990 */
 int amt_CalcTotalOfficeSalaries(void)
 {
 	GM_LAW_ENTRY pay_law;

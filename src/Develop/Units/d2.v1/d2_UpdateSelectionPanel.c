@@ -55,6 +55,7 @@ int sprintf(char* buf, char* fmt, ...);
 #include "Develop/DieGildeAddOn/game/client_data.h"
 /* ADDRESS: GOLDTL 0x0052ea30 */
 /* ADDRESS: GOLDDETL 0x005173c0 */
+/* ADDRESS: GOLDDE 0x00529380 */
 void d2_UpdateSelectionPanel(void)
 {
 	char name[256];

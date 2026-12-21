@@ -1,7 +1,7 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
+
 #include <stdio.h>
 #include <windows.h>
-
-#include "Develop/DieGildeAddOn/game/game_data.h"
 
 void main_InitComMovieState(void);
 int OpenMovieWindow(char*, int, int, int, int, int, int, int);
@@ -9,6 +9,7 @@ int PlayVideo(int id);
 void main_PumpWindowMessages(void);
 
 /* ADDRESS: GOLDDETL 0x0052afe0 */
+/* ADDRESS: GOLDDE 0x0053c9b0 */
 void main_PlayIntroMovies(void)
 {
 	char path[0x104];

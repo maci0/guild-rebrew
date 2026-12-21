@@ -9,6 +9,7 @@ void d3_TransformDirection(char* src, float* v, float* out);
 void d3_SetObjectRotation(char* h, float* v);
 
 /* ADDRESS: GOLDDETL 0x004023b0 */
+/* ADDRESS: GOLDDE 0x00402640 */
 void ch_SetToDummy(char* obj, char* src)
 {
 	float v[3];

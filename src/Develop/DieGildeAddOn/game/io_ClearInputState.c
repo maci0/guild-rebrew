@@ -4,6 +4,7 @@ extern int io_ActiveInputState[];
 /* clang-format on */
 
 /* ADDRESS: GOLDDETL 0x00410330 */
+/* ADDRESS: GOLDDE 0x00410620 */
 void io_ClearInputState(void)
 {
 	((int*) &io_ActiveCursorX)[6] = 0;

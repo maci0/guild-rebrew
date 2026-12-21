@@ -33,8 +33,8 @@ typedef struct {
 } Chunk24;
 
 extern int cut_SkipMode;
-#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/event_callbacks.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/Units/d3/d3_object.h"
@@ -105,6 +105,7 @@ void cut_ResolveDuelShot(void);
 #endif
 /* ADDRESS: GOLDTL 0x004e0620 */
 /* ADDRESS: GOLDDETL 0x004cd040 */
+/* ADDRESS: GOLDDE 0x004ded10 */
 void cut_MainDuell(char* a0)
 {
 	int keepB;

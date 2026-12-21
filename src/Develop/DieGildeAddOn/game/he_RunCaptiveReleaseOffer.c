@@ -16,6 +16,7 @@ void io_FormatTextBuffer(char*, int, int, ...);
 void he_PostEntityMessage(int, int, char*, int, int, int);
 void cm_RequestCopyEntityData(int, int, int, int);
 /* ADDRESS: GOLD 0x0055ea20 */
+/* ADDRESS: GOLDDE 0x0055e730 */
 void he_RunCaptiveReleaseOffer(int action)
 {
 	char buf[256];

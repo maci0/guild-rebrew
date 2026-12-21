@@ -72,6 +72,7 @@ extern int d2_HitWindowResult;
 
 /* ADDRESS: GOLDTL 0x0046acf0 */
 /* ADDRESS: GOLDDETL 0x0045e4e0 */
+/* ADDRESS: GOLDDE 0x0046e260 */
 int d2_HitTestRenderableForm(int screenX, int screenY, int unused2, int unused3, int unused4)
 {
 	char* q;

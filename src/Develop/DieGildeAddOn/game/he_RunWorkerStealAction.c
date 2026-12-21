@@ -20,6 +20,7 @@ void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, char*);
 void he_FreeAction(char*);
 
 /* ADDRESS: GOLDDETL 0x0054c9e0 */
+/* ADDRESS: GOLDDE 0x0055e3d0 */
 void he_RunWorkerStealAction(char* e)
 {
 	char* q;

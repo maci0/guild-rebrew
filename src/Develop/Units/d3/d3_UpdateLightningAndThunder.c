@@ -21,6 +21,7 @@ int sb_PlayVoice(int, char*, int, int, int, int, int);
 /* clang-format on */
 
 /* ADDRESS: GOLDDETL 0x0051ea40 */
+/* ADDRESS: GOLDDE 0x00530670 */
 void d3_UpdateLightningAndThunder(void)
 {
 	if (d3_RainEffect != 0) {

@@ -12,6 +12,7 @@ int cm_SendSetHE(int, char*);
 void he_FreeAction(char*);
 
 /* ADDRESS: GOLDDETL 0x00531770 */
+/* ADDRESS: GOLDDE 0x00543180 */
 void he_HandleAction0x2e(char* u)
 {
 	char text[0x100];

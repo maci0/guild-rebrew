@@ -32,6 +32,7 @@ void gm_ModifyHealth(int, int);
 void gm_AddTime(pos14_7f4c00*, int, int, int);
 
 /* ADDRESS: GOLDDETL 0x00560560 */
+/* ADDRESS: GOLDDE 0x00571f60 */
 void he_StartAction0x90(char* u)
 {
 	struct msg m;

@@ -33,6 +33,7 @@ extern char str_Pruegel[7];
 /* ADDRESS: GOLDTL 0x00562ba0 */
 /* ADDRESS: GOLDDETL 0x00548d70 */
 /* ADDRESS: GOLD 0x0055a980 */
+/* ADDRESS: GOLDDE 0x0055a730 */
 void he_RunPruegel(int eventCursor)
 {
 	int eventBase;

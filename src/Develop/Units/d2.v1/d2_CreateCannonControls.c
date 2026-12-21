@@ -83,6 +83,7 @@ extern int gm_GameTicks;
 
 /* ADDRESS: GOLDTL 0x005893d0 */
 /* ADDRESS: GOLDDETL 0x0056f090 */
+/* ADDRESS: GOLDDE 0x00580a90 */
 void d2_CreateCannonControls(D2_CANNON_STATE* w, int a1)
 {
 	int width;

@@ -7,6 +7,7 @@ int d3_VisitSceneNodes(int, int, int, void*);
 int d3_BuildFloorTileTextures(int);
 
 /* ADDRESS: GOLD 0x00447860 */
+/* ADDRESS: GOLDDE 0x00447860 */
 void d3_PrecacheSceneTextures(char buildFloor)
 {
 	unsigned int i;

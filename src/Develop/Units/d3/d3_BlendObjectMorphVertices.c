@@ -3,6 +3,7 @@ void d3_CalcMorphFrameWeights(char*, float*, float*);
 
 /* Inferred name: blend position deltas, transform, then generate environment UVs. */
 /* ADDRESS: GOLD 0x004592f0 */
+/* ADDRESS: GOLDDE 0x00459300 */
 void d3_BlendObjectMorphVertices(char* object, char* mesh, float* matrix)
 {
 	char* slot;

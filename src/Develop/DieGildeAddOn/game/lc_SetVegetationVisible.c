@@ -24,6 +24,7 @@ char d3_VisitSceneObjects(char* scene, char* node, unsigned int flags, char (*ca
 char d3_SetSubtreeVisible(int, unsigned char);
 
 /* ADDRESS: GOLDDETL 0x0057dae0 */
+/* ADDRESS: GOLDDE 0x0058f980 */
 void lc_SetVegetationVisible(char* node, int flag)
 {
 	LC_OBJECT_LIST list;

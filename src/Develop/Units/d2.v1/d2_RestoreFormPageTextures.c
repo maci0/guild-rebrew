@@ -6,6 +6,7 @@ void* d3_FindTextureByName(char* name);
 int d2_BlitSurfaceClipped(int x, int y, int w, int h, char* s, int sx, int sy, int* dds);
 
 /* ADDRESS: GOLD 0x00474d00 */
+/* ADDRESS: GOLDDE 0x00474d10 */
 void d2_RestoreFormPageTextures(int slot)
 {
 	int i;

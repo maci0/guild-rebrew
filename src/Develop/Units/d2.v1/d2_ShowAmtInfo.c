@@ -12,6 +12,7 @@ int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDETL 0x005af820 */
+/* ADDRESS: GOLDDE 0x005c1a80 */
 void d2_ShowAmtInfo(int k)
 {
 	int h;
@@ -38,6 +39,7 @@ void d3_EndCameraAndUiMode(void);
 void d2_RunAmtCandidatesDialog(int office);
 
 /* ADDRESS: GOLD 0x005c1c70 */
+/* ADDRESS: GOLDDE 0x005c1b20 */
 void d2_RunModalDialogAndRestoreCamera(void)
 {
 	d2_RunAmtChamberMenu((void*) d2_RunAmtCandidatesDialog, (int) txt_TextEntries[140], 1);

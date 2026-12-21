@@ -4,6 +4,7 @@
 /* clang-format on */
 
 /* ADDRESS: GOLDDETL 0x00564ae0 */
+/* ADDRESS: GOLDDE 0x005764b0 */
 int d2_CheckTutMsg1aNotCat12Node74(int* msg)
 {
 	unsigned char* e;

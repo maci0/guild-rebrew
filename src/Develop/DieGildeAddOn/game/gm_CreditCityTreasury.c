@@ -6,6 +6,7 @@ OBJECT_INSTANCE* gm_QueryEntities(int, int, int, ...);
 void cm_RequestTransferCurrencyNoKill(int, int, char, int);
 
 /* ADDRESS: GOLDDETL 0x004fa650 */
+/* ADDRESS: GOLDDE 0x0050c4e0 */
 void gm_DebitCityTreasury(int amount)
 {
 	char* e;

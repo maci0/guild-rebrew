@@ -8,6 +8,7 @@ extern int d2_DarkenRectWidth;
  * (docs/handwritten-asm.md). NOASM builds a C version that uses the
  * width argument. */
 /* ADDRESS: GOLD 0x0047d950 */
+/* ADDRESS: GOLDDE 0x0047d960 */
 void d2_DarkenRect16(unsigned int* dst, unsigned int width, int height)
 {
 #ifdef NOASM

@@ -63,6 +63,7 @@ typedef struct SpinWindow {
 extern Control* d2_Controls;
 extern SpinWindow g_f8f368[];
 /* ADDRESS: GOLD 0x00582b80 */
+/* ADDRESS: GOLDDE 0x005828c0 */
 void d2_PopulateBuildingSlotList(char* building, DialogState* st, int type)
 {
 	int saved;

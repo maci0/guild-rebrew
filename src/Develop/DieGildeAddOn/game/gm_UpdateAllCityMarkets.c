@@ -5,6 +5,7 @@
 
 int gm_UpdateCityMarketAndPrices(int, int);
 
+/* ADDRESS: GOLDDE 0x004feb30 */
 void gm_UpdateAllCityMarkets(void)
 {
 	int i;

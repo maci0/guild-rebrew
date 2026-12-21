@@ -40,6 +40,7 @@ extern char d3_SceneFogEnd[];
 extern char d3_ShadowSupermapDepth[];
 extern char d3_ActiveCamera[];
 /* ADDRESS: GOLD 0x004478e0 */
+/* ADDRESS: GOLDDE 0x004478e0 */
 char d3_SelectSceneContext(int index, char force)
 {
 	char* camera;
@@ -83,24 +84,24 @@ char d3_SelectSceneContext(int index, char force)
 		copyPtr = d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0x128;
 		copyBytes = 0x2a0;
 #ifdef NOASM
-        {
-        	char* copy_dst_ = (char*) (copyPtr);
-        	const char* copy_src_ = (const char*) (0xfba9c0);
-        	int copy_len_ = (int) (copyBytes);
+		{
+			char* copy_dst_ = (char*) (copyPtr);
+			const char* copy_src_ = (const char*) (0xfba9c0);
+			int copy_len_ = (int) (copyBytes);
 
-        	while (copy_len_-- > 0) {
-        		*copy_dst_++ = *copy_src_++;
-        	}
-        }
+			while (copy_len_-- > 0) {
+				*copy_dst_++ = *copy_src_++;
+			}
+		}
 #else
-        /* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
+		/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
          * destination boundary, then dwords, then the tail. Inputs: edi
          * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
          * edi; the compiler saves the ebx, esi and edi it sees used. Asm
          * because the original likely used an inline asm copy macro, and no
          * MSVC 6 memcpy spelling emits this sequence (docs/handwritten-
          * asm.md). */
-        /* clang-format off */
+		/* clang-format off */
         __asm {
             mov edi, copyPtr      ; edi = destination
             mov esi, 0xfba9c0     ; esi = source
@@ -118,7 +119,7 @@ char d3_SelectSceneContext(int index, char force)
             add ecx, ebx          ; ecx = remaining bytes
             rep movsb             ; copy one byte at a time
         }
-        /* clang-format on */
+		/* clang-format on */
 #endif
 		I32(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0xd4) = I32(0x6334a0);
 		I32(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0xd8) = I32(d3_SceneFogStart);
@@ -126,24 +127,24 @@ char d3_SelectSceneContext(int index, char force)
 		copyPtr = d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0xe0;
 		copyBytes = 0x48;
 #ifdef NOASM
-        {
-        	char* copy_dst_ = (char*) (copyPtr);
-        	const char* copy_src_ = (const char*) (0xfba960);
-        	int copy_len_ = (int) (copyBytes);
+		{
+			char* copy_dst_ = (char*) (copyPtr);
+			const char* copy_src_ = (const char*) (0xfba960);
+			int copy_len_ = (int) (copyBytes);
 
-        	while (copy_len_-- > 0) {
-        		*copy_dst_++ = *copy_src_++;
-        	}
-        }
+			while (copy_len_-- > 0) {
+				*copy_dst_++ = *copy_src_++;
+			}
+		}
 #else
-        /* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
+		/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
          * destination boundary, then dwords, then the tail. Inputs: edi
          * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
          * edi; the compiler saves the ebx, esi and edi it sees used. Asm
          * because the original likely used an inline asm copy macro, and no
          * MSVC 6 memcpy spelling emits this sequence (docs/handwritten-
          * asm.md). */
-        /* clang-format off */
+		/* clang-format off */
         __asm {
             mov edi, copyPtr      ; edi = destination
             mov esi, 0xfba960     ; esi = source
@@ -161,7 +162,7 @@ char d3_SelectSceneContext(int index, char force)
             add ecx, ebx          ; ecx = remaining bytes
             rep movsb             ; copy one byte at a time
         }
-        /* clang-format on */
+		/* clang-format on */
 #endif
 		I32(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0x3cc) = I32(0x5fb5c0);
 		I32(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0x3d0) = I32(0x5fb5c4);
@@ -195,28 +196,29 @@ char d3_SelectSceneContext(int index, char force)
 		I32(0x633b20) = I32(d3_Universes + index * 0x3e0 + 0xcc);
 		I32(0x633b24) = I32(d3_Universes + index * 0x3e0 + 0xd0);
 		I32(d3_ActiveCamera) = 0;
-		F32(0x5fcc74) = F32(d3_SceneAmbientColorB) * 0.11f + F32(d3_SceneAmbientColorG) * 0.59f + F32(d3_SceneAmbientColor) * 0.3f;
+		F32(0x5fcc74) =
+			F32(d3_SceneAmbientColorB) * 0.11f + F32(d3_SceneAmbientColorG) * 0.59f + F32(d3_SceneAmbientColor) * 0.3f;
 		copyPtr = d3_Universes + index * 0x3e0 + 0xe0;
 		copyBytes = 0x48;
 #ifdef NOASM
-        {
-        	char* copy_dst_ = (char*) (0xfba960);
-        	const char* copy_src_ = (const char*) (copyPtr);
-        	int copy_len_ = (int) (copyBytes);
+		{
+			char* copy_dst_ = (char*) (0xfba960);
+			const char* copy_src_ = (const char*) (copyPtr);
+			int copy_len_ = (int) (copyBytes);
 
-        	while (copy_len_-- > 0) {
-        		*copy_dst_++ = *copy_src_++;
-        	}
-        }
+			while (copy_len_-- > 0) {
+				*copy_dst_++ = *copy_src_++;
+			}
+		}
 #else
-        /* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
+		/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
          * destination boundary, then dwords, then the tail. Inputs: edi
          * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
          * edi; the compiler saves the ebx, esi and edi it sees used. Asm
          * because the original likely used an inline asm copy macro, and no
          * MSVC 6 memcpy spelling emits this sequence (docs/handwritten-
          * asm.md). */
-        /* clang-format off */
+		/* clang-format off */
         __asm {
             mov edi, 0xfba960     ; edi = destination
             mov esi, copyPtr      ; esi = source
@@ -234,29 +236,29 @@ char d3_SelectSceneContext(int index, char force)
             add ecx, ebx          ; ecx = remaining bytes
             rep movsb             ; copy one byte at a time
         }
-        /* clang-format on */
+		/* clang-format on */
 #endif
 		copyPtr = d3_Universes + index * 0x3e0 + 0x128;
 		copyBytes = 0x2a0;
 #ifdef NOASM
-        {
-        	char* copy_dst_ = (char*) (0xfba9c0);
-        	const char* copy_src_ = (const char*) (copyPtr);
-        	int copy_len_ = (int) (copyBytes);
+		{
+			char* copy_dst_ = (char*) (0xfba9c0);
+			const char* copy_src_ = (const char*) (copyPtr);
+			int copy_len_ = (int) (copyBytes);
 
-        	while (copy_len_-- > 0) {
-        		*copy_dst_++ = *copy_src_++;
-        	}
-        }
+			while (copy_len_-- > 0) {
+				*copy_dst_++ = *copy_src_++;
+			}
+		}
 #else
-        /* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
+		/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
          * destination boundary, then dwords, then the tail. Inputs: edi
          * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
          * edi; the compiler saves the ebx, esi and edi it sees used. Asm
          * because the original likely used an inline asm copy macro, and no
          * MSVC 6 memcpy spelling emits this sequence (docs/handwritten-
          * asm.md). */
-        /* clang-format off */
+		/* clang-format off */
         __asm {
             mov edi, 0xfba9c0     ; edi = destination
             mov esi, copyPtr      ; esi = source
@@ -274,7 +276,7 @@ char d3_SelectSceneContext(int index, char force)
             add ecx, ebx          ; ecx = remaining bytes
             rep movsb             ; copy one byte at a time
         }
-        /* clang-format on */
+		/* clang-format on */
 #endif
 		d3_CurrentContextIndex = index;
 		d3_ActiveScene = (int) (d3_Universes + index * 0x3e0);

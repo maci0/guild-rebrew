@@ -24,6 +24,7 @@ void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, int);
 void gm_TryRecordCrime(int, int, int, int, int);
 
 /* ADDRESS: GOLDDETL 0x0054ab80 */
+/* ADDRESS: GOLDDE 0x0055c540 */
 void he_AllocKredit(char* e)
 {
 	ENTITY_SLOT* o;

@@ -3,6 +3,7 @@
 int d2_GetResourceData(int);
 
 /* ADDRESS: GOLD 0x004759e0 */
+/* ADDRESS: GOLDDE 0x004759f0 */
 int d2_QueryElementResourceSize(int id, int* out, int* out2)
 {
 	char* rec;

@@ -15,6 +15,7 @@ int cm_SendSetHE(int, char*);
 /* ADDRESS: GOLD 0x00542ba0 */
 /* ADDRESS: GOLDTL 0x0054aa70 */
 /* ADDRESS: GOLDDETL 0x00530f50 */
+/* ADDRESS: GOLDDE 0x00542960 */
 void he_StartCourtTrial(char* action)
 {
 	ENTITY_SLOT* accused;

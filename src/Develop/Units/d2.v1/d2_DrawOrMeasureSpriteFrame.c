@@ -12,6 +12,7 @@ extern char str_shp_ShowShapeFromBank_Shapenr_is_invalidate_Bank[]; /* 0x005feea
 int d2_DrawScaledRemappedRleSprite(int x, int y, char* surface, char* e, int s);
 int d2_DrawScaledRleSprite(int x, int y, char* surface, char* e, int s);
 
+/* ADDRESS: GOLDDE 0x0047c830 */
 int d2_DrawOrMeasureSpriteFrame(int x, int y, char* context, char* h, unsigned char idx, char scale, int alt)
 {
 	char buf[0x80];

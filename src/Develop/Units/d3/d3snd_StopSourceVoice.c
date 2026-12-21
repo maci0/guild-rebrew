@@ -3,6 +3,7 @@ void d3snd_SetVoiceFlag0x10(void*, int);
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x004177b0 */
+/* ADDRESS: GOLDDE 0x004177b0 */
 void d3snd_StopSourceVoice(char* p)
 {
 	if (*(void**) (p + 0x34) != 0) {

@@ -5,6 +5,7 @@
 /* clang-format on */
 
 /* ADDRESS: GOLDDETL 0x004abee0 */
+/* ADDRESS: GOLDDE 0x004bdac0 */
 void d2_ResetRouteRadioGroup(void)
 {
 	if (*&d2_RouteRadioGroupId != -1) {

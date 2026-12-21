@@ -17,6 +17,7 @@ float* gm_LookupSpecialObject(int id);
 /* ADDRESS: GOLD 0x0049c180 */
 /* ADDRESS: GOLDTL 0x0049bbc0 */
 /* ADDRESS: GOLDDETL 0x0048a600 */
+/* ADDRESS: GOLDDE 0x0049c190 */
 int ai_RunUseParfuem(char* actor, int* itemArgs, int* animData)
 {
 	float* props;

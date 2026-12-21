@@ -66,6 +66,7 @@ void d2_RunAlchemyDialog(int, int);
 #endif
 /* ADDRESS: GOLDTL 0x5848b0 */
 /* ADDRESS: GOLDDETL 0x0056a570 */
+/* ADDRESS: GOLDDE 0x0057bf00 */
 void d2_RunAlchemyDialog(char* a0)
 {
 	char msg[1024];

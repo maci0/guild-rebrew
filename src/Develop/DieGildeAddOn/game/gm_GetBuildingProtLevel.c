@@ -4,6 +4,7 @@
 /* clang-format on */
 /* ADDRESS: GOLDTL 0x0050c4e0 */
 /* ADDRESS: GOLDDETL 0x004f7280 */
+/* ADDRESS: GOLDDE 0x005090b0 */
 int gm_GetBuildingProtLevel(unsigned char* arg)
 {
 	BUILDING_PROTOTYPE* p;

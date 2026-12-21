@@ -3,6 +3,7 @@
 #include <string.h>
 
 /* ADDRESS: GOLD 0x005127b0 */
+/* ADDRESS: GOLDDE 0x00512780 */
 void d3_MarkGateNodes(char* e)
 {
 	if (strstr(e, "gate")) {

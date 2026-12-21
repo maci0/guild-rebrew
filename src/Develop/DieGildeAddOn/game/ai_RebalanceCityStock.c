@@ -87,6 +87,7 @@ extern char ai_ProductionGoodsPlans[];
 #endif
 /* ADDRESS: GOLDTL 0x0048cdb0 */
 /* ADDRESS: GOLDDETL 0x0047bc80 */
+/* ADDRESS: GOLDDE 0x0048d810 */
 void ai_RebalanceCityStock(ENTITY_SLOT* o, OBJECT_INSTANCE* req)
 {
 	Msg m;

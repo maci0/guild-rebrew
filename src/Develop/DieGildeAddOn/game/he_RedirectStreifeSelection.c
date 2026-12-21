@@ -44,6 +44,7 @@ void cm_SendCopyEntityData(STREIFE_REDIRECT_MSG*);
 #endif
 /* ADDRESS: GOLDTL 0x00531320 */
 /* ADDRESS: GOLDDETL 0x00519ca0 */
+/* ADDRESS: GOLDDE 0x0052bbc0 */
 void he_RedirectStreifeSelection(void)
 {
 	STREIFE_REDIRECT_MSG msg;

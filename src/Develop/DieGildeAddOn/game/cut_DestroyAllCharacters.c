@@ -4,6 +4,7 @@ extern char* cut_CutsceneSpectators[];
 
 int cut_DestroyActiveCharacter(int);
 
+/* ADDRESS: GOLDDE 0x004d8c40 */
 void cut_DestroyAllCharacters(void)
 {
 	int p;

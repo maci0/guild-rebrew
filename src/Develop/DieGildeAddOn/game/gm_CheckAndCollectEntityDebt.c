@@ -19,6 +19,7 @@ int gm_CollectPaymentOrLiquidate(int receiverId, char* ownerEntity, int requeste
 void he_PostEntityMessage(int, int, char*, int, int, char*);
 
 /* ADDRESS: GOLDDETL 0x004f8890 */
+/* ADDRESS: GOLDDE 0x0050a6c0 */
 int gm_CheckAndCollectEntityDebt(Entity* e, int extra)
 {
 	char msg[0x800];

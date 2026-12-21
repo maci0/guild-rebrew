@@ -14,6 +14,7 @@ ENTITY_SLOT* gm_LookupEntityRecordById(int);
 void gm_AddTime(struct pos14*, int, int, int);
 
 /* ADDRESS: GOLDDETL 0x00546b10 */
+/* ADDRESS: GOLDDE 0x005584d0 */
 void he_StartGetier(char* e)
 {
 	ENTITY_SLOT* p;

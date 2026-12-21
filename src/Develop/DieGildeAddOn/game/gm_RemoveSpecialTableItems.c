@@ -8,6 +8,7 @@ WEAPON_SPEC* gm_LookupWeaponSpec(int);
 int cm_SendSellObjekt(int, int, int, int, char, int);
 
 /* ADDRESS: GOLDDETL 0x004bbe80 */
+/* ADDRESS: GOLDDE 0x004cdb20 */
 void gm_RemoveSpecialTableItems(char* entity)
 {
 	OBJECT_INSTANCE* p;

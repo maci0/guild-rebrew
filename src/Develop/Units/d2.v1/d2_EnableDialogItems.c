@@ -1,6 +1,7 @@
 void d2_SetElementEnabled(int, int);
 
 /* ADDRESS: GOLDDETL 0x005add80 */
+/* ADDRESS: GOLDDE 0x005bff80 */
 void d2_EnableDialogItems(int count, char* items)
 {
 	int* ctrl_id;

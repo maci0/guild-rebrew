@@ -124,6 +124,7 @@ unsigned char _dpad_6a2be8[4] = {0xff, 0xff, 0xff, 0xff};
 /* ADDRESS: GOLDTL 0x00535570 */
 /* ADDRESS: GOLDDETL 0x0051ddd0 */
 /* ADDRESS: GOLD 0x0052fa40 */
+/* ADDRESS: GOLDDE 0x0052fa10 */
 int d2_CreateScrollPerga(void)
 {
 	if (SCROLL_CREATE_FORM != -1) {
@@ -146,6 +147,7 @@ int d2_CreateScrollPerga(void)
 /* ADDRESS: GOLDTL 0x00535630 */
 /* ADDRESS: GOLDDETL 0x0051de90 */
 /* ADDRESS: GOLD 0x0052fb00 */
+/* ADDRESS: GOLDDE 0x0052fad0 */
 void d2_UpdateScrollPerga(void)
 {
 	int v;

@@ -23,6 +23,7 @@ extern void d3_InitFloorTileCache(int count);
 extern void d3_SetFloorTextureResolution(unsigned int resolution);
 extern void d3_BuildFloorTileAtlasCoordinates(float* coords);
 /* ADDRESS: GOLD 0x0043fe00 */
+/* ADDRESS: GOLDDE 0x0043fe00 */
 void d3_InitFloorTileRenderer(int count, unsigned int resolution, unsigned char mode, unsigned char option)
 {
 	dd_BuildPixelChannelTables(g_fe79fc, g_fe7a00, g_fe7a04, &g_fbac60);

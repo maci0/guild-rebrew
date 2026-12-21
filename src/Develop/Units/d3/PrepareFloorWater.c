@@ -46,6 +46,7 @@ extern unsigned long d3_LastReleaseRefCount;
 /* ADDRESS: GOLDTL 0x0043c0d0 */
 /* ADDRESS: GOLDDETL 0x00434d90 */
 /* ADDRESS: GOLD 0x004402f0 */
+/* ADDRESS: GOLDDE 0x004402f0 */
 void d3_InterpolateByteSpan(unsigned char* buf, int x0, int x1, unsigned char c0, unsigned char c1)
 {
 	float schritt;
@@ -823,6 +824,7 @@ void d3_AddRefTexture(void* texture, char all);
 
 /* Attested name; Gold's tiles own raw geometry rather than TL's COM buffers. */
 /* ADDRESS: GOLD 0x00440360 */
+/* ADDRESS: GOLDDE 0x00440360 */
 void PrepareFloorWater(char* floor)
 {
 	char texture_slot_or_open_span;

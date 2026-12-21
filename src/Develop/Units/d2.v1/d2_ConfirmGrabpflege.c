@@ -54,6 +54,7 @@ int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDETL 0x00572e40 */
+/* ADDRESS: GOLDDE 0x00584900 */
 int d2_ConfirmGrabpflege(char* who, char* request)
 {
 	int r;

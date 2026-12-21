@@ -4,6 +4,7 @@
 extern int g_fb9598;
 
 /* ADDRESS: GOLD 0x004556d0 */
+/* ADDRESS: GOLDDE 0x004556e0 */
 void d3_UnlinkEffect(char* node)
 {
 	char* prev;

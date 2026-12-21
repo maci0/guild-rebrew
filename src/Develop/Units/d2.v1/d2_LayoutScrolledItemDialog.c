@@ -28,6 +28,7 @@ void d2_ShowCenteredText(int, int, int, int, int);
 void d2_DrawPersonCard(int, int, int, int, Item*, int);
 void d2_EnableDialogItems(unsigned int, Item*);
 
+/* ADDRESS: GOLDDE 0x005c0650 */
 int d2_LayoutScrolledItemDialog(int dialogId, int formId, int altFormId, unsigned int n, Item* items)
 {
 	int y;

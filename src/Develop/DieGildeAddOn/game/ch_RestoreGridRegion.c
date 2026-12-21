@@ -14,6 +14,7 @@ typedef struct {
 extern char tp_ch_PathGrid[];
 
 /* ADDRESS: GOLDDETL 0x00404c00 */
+/* ADDRESS: GOLDDE 0x00404ed0 */
 void ch_RestoreGridRegion(Grid* grid_view)
 {
 	int* backup_layer;

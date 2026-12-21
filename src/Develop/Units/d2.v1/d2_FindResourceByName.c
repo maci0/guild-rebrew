@@ -5,6 +5,7 @@
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00468880 */
+/* ADDRESS: GOLDDE 0x00468890 */
 int d2_FindResourceByName(const char* name)
 {
 	char* row;

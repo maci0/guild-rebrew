@@ -7,6 +7,7 @@ char* gm_FindBuildingPrimarySlot(char*);
 char* gm_SetupEntityQuery(char*);
 
 /* ADDRESS: GOLDDETL 0x00578290 */
+/* ADDRESS: GOLDDE 0x00589e00 */
 void d2_SetBookmarkSlotEntity(int idx, char* e)
 {
 	char* r;

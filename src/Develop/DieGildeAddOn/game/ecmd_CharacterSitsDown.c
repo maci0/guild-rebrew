@@ -2,6 +2,7 @@ int evt_LogScriptError(int, int, int);
 
 extern char* evt_CurrentScript;
 /* ADDRESS: GOLD 0x0040d1e0 */
+/* ADDRESS: GOLDDE 0x0040d1e0 */
 int ecmd_CharacterSitsDown(int* a)
 {
 	int e;

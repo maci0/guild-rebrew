@@ -3,6 +3,7 @@
 /* clang-format on */
 
 /* ADDRESS: GOLDDETL 0x00447300 */
+/* ADDRESS: GOLDDE 0x00453d60 */
 void d3_WrapEulerAnglesPi(float* a, float* b, float* oa, float* ob)
 {
 	int k;

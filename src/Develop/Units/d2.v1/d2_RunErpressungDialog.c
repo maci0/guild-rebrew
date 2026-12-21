@@ -79,6 +79,7 @@ void io_FormatTextBuffer(char*, int, ...);
 /* ADDRESS: GOLDTL 0x005d5930 */
 /* ADDRESS: GOLDDETL 0x005b7190 */
 /* ADDRESS: GOLD 0x005c96a0 */
+/* ADDRESS: GOLDDE 0x005c9550 */
 int d2_RunErpressungDialog(void* entity, void* request)
 {
 	unsigned char* p = entity;

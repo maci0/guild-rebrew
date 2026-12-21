@@ -31,6 +31,7 @@ typedef struct {
 
 /* ADDRESS: GOLDTL 0x004cfab0 */
 /* ADDRESS: GOLDDETL 0x004bcf90 */
+/* ADDRESS: GOLDDE 0x004cec30 */
 void d2_OpenEntityStatusPopup(int owner, Ent21c* targetEntity)
 {
 	int rect[4];

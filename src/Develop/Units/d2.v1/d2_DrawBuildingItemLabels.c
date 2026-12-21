@@ -51,6 +51,7 @@ void d2_AddDirtyRect(int, int, int, int);
 Unit* gm_NextEntityQueryMatch(void);
 
 /* ADDRESS: GOLDDETL 0x0051b320 */
+/* ADDRESS: GOLDDE 0x0052d2a0 */
 void d2_DrawBuildingItemLabels(void)
 {
 	int r[4];

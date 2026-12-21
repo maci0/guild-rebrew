@@ -44,6 +44,7 @@ int d2_AddElementToWindow(int, int, int, int);
 /* ADDRESS: GOLD 0x0058ad00 */
 /* ADDRESS: GOLDTL 0x00593200 */
 /* ADDRESS: GOLDDETL 0x00578eb0 */
+/* ADDRESS: GOLDDE 0x0058aa30 */
 void d2_DrawCityCoatOfArms(void)
 {
 	char s1[0x100];

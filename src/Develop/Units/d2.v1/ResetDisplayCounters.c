@@ -3,6 +3,7 @@
 /* clang-format on */
 
 /* ADDRESS: GOLDDETL 0x004664c0 */
+/* ADDRESS: GOLDDE 0x00476c70 */
 void ResetDisplayCounters(void)
 {
 	int i;

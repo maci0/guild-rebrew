@@ -14,7 +14,6 @@ struct log_428230 {
 	char text[0x80];
 };
 
-
 int evt_FindDefinition(char*, const char*);
 void evt_LogScriptError(char*, int, const char*);
 void evt_EnterFunction(char*, int);
@@ -23,6 +22,7 @@ void evt_EnterFunction(char*, int);
 /* ADDRESS: GOLD 0x004299a0 */
 /* ADDRESS: GOLDTL 0x00428230 */
 /* ADDRESS: GOLDDETL 0x00422c90 */
+/* ADDRESS: GOLDDE 0x004299a0 */
 int evt_RunScript(char* script)
 {
 	int entry;

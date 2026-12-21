@@ -92,6 +92,7 @@ extern char str_dollar_A[3];
 /* ADDRESS: GOLDTL 0x005d4a20 */
 /* ADDRESS: GOLDDETL 0x005b6280 */
 /* ADDRESS: GOLD 0x005c8790 */
+/* ADDRESS: GOLDDE 0x005c8640 */
 void d2_ShowPrivilegien(void)
 {
 	int mode;

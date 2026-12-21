@@ -57,6 +57,7 @@ void d2_EnterMenuScreen(void)
 /* ADDRESS: GOLD 0x005d7580 */
 /* ADDRESS: GOLDTL 0x005e40b0 */
 /* ADDRESS: GOLDDETL 0x005c54c0 */
+/* ADDRESS: GOLDDE 0x005d7430 */
 void ls_QuickSave(void)
 {
 	SaveReq s;

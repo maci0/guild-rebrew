@@ -74,6 +74,7 @@ void gm_CalcEntityInventoryStats(int a, int* out);
 
 /* ADDRESS: GOLDTL 0x00485970 */
 /* ADDRESS: GOLDDETL 0x00474920 */
+/* ADDRESS: GOLDDE 0x004864b0 */
 void ai_CollectThiefGoodsResources(ENTITY_SLOT* actor, char* buildingPtr, int skipSell)
 {
 	int building;

@@ -20,6 +20,7 @@ ent2c* gm_FindOrCreateEntitySlot(char*, char*);
 int cm_SendUpdateCutsceneEntitySlot(int, ent2c*);
 
 /* ADDRESS: GOLDDETL 0x004be7a0 */
+/* ADDRESS: GOLDDE 0x004d0460 */
 int cut_AssignGuardOrder(char* rec, char* e)
 {
 	int a;

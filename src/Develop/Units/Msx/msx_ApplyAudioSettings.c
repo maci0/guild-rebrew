@@ -12,6 +12,7 @@ void msx_SetAmbientVolume(int);
 /* ADDRESS: GOLDDETL 0x005c3af0 */
 /* ADDRESS: GOLD 0x005d6060 */
 /* ADDRESS: GOLDTL 0x005e2590 */
+/* ADDRESS: GOLDDE 0x005d5f10 */
 void msx_ApplyAudioSettings(void)
 {
 	float master_volume_scale;

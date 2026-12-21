@@ -31,6 +31,7 @@ int d2_ShowTxt(D2_TEXT_COORD x, D2_TEXT_COORD y, char* text, int win);
 void d2_AssignElementFont(int id, int value);
 void d2_SetControlText(int id, char* text);
 /* ADDRESS: GOLD 0x005aa850 */
+/* ADDRESS: GOLDDE 0x005aa700 */
 void d2_InitWorkerOverlaySlots(char* window_context, char* building)
 {
 	int worker_icons[4];

@@ -28,6 +28,7 @@ void d2_AssignElementFont(int, int);
 #endif
 
 /* ADDRESS: GOLDDETL 0x005c20a0 */
+/* ADDRESS: GOLDDE 0x005d44c0 */
 int d2_EditSlotTextInput(int input_x, int input_y, char* text)
 {
 	int result;

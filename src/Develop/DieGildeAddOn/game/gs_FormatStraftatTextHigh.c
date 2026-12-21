@@ -16,6 +16,7 @@ ENTITY_SLOT* gm_LookupEntityRecordById(int);
 void io_FormatTextBuffer(void*, int, ...);
 
 /* ADDRESS: GOLDDETL 0x004e1440 */
+/* ADDRESS: GOLDDE 0x004f3270 */
 int gs_FormatStraftatTextHigh(int output, S2d request, int count)
 {
 	char* buildingName;

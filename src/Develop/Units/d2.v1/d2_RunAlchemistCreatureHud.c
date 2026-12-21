@@ -12,6 +12,7 @@ int main_RunFrameLoop(void*, int);
 int RegisterStatusText(char*, int, int);
 
 /* ADDRESS: GOLDDETL 0x005841c0 */
+/* ADDRESS: GOLDDE 0x00596080 */
 void d2_RunAlchemistCreatureHud(int entity, int mode)
 {
 	int option;

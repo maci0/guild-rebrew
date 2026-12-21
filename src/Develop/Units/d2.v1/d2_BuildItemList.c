@@ -45,6 +45,7 @@ void io_FormatTextBuffer(void*, char*, ...);
 void d2_SetLabelText(int, char*);
 void d2_AssignElementFont(int, int);
 
+/* ADDRESS: GOLDDE 0x0059c450 */
 void d2_BuildItemList(Row* rows, int form_id, int sub_form, int mode)
 {
 	char buf[0x80];

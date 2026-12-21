@@ -41,6 +41,7 @@ void cm_SendCopyEntityData(char* msg);
 void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDETL 0x005a31d0 */
+/* ADDRESS: GOLDDE 0x005b5310 */
 int d2_RunAction0x35Dialog(unsigned short* obj)
 {
 	int res;

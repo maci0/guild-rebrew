@@ -15,6 +15,7 @@ void d2_WriteSurfacePixel(int x, int y, unsigned char r, unsigned char g, unsign
 
 /* ADDRESS: GOLD 0x00479be0 */
 /* ADDRESS: GOLDTL 0x00476f90 */
+/* ADDRESS: GOLDDE 0x00479bf0 */
 void d2_DrawSurfaceRect(int x, int y, int w, int h, unsigned char r, unsigned char g, unsigned char b, Surf* s)
 {
 	int i;

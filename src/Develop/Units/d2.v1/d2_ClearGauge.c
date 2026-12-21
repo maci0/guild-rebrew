@@ -4,6 +4,7 @@
 void d2_DestroyElement(int);
 
 /* ADDRESS: GOLDDETL 0x00598470 */
+/* ADDRESS: GOLDDE 0x005aa4b0 */
 void d2_ClearGauge(int* gauge)
 {
 	int i;

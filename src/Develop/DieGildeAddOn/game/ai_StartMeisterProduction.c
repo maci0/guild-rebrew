@@ -42,7 +42,6 @@ typedef struct {
 	int x20;   /* +0x20 */
 } Req;         /* 0x24 */
 
-
 extern LightState ai_MeisterDebugState;
 /* clang-format off */
 extern char* lpObjektePROT; /* +0x41 stride goods records: type byte, name */
@@ -86,6 +85,7 @@ extern char gm_SlotTableKindView[];
  * table can run it in the current town. */
 /* ADDRESS: GOLDTL 0x0047ebc0 */
 /* ADDRESS: GOLDDETL 0x0046db70 */
+/* ADDRESS: GOLDDE 0x0047f700 */
 void ai_StartMeisterProduction(Master47de* master)
 {
 	Req put;

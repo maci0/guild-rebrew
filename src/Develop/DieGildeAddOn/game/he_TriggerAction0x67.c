@@ -36,6 +36,7 @@ float gm_RandomFloat01(void);
 void cm_SendCopyEntityData(struct msg*);
 
 /* ADDRESS: GOLDDETL 0x0052f2b0 */
+/* ADDRESS: GOLDDE 0x00540c90 */
 void he_TriggerLeaseOffer(void)
 {
 	char* cand[3];

@@ -16,6 +16,7 @@ typedef struct {
 /* SIZE 0x21c */
 
 /* ADDRESS: GOLDDETL 0x004eb270 */
+/* ADDRESS: GOLDDE 0x004fd090 */
 int gm_IsEntityOrphaned(unsigned char* p)
 {
 	int id;

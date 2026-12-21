@@ -25,6 +25,7 @@ extern Pair_99f800 cm_CrimeEvidenceLinks[0x800];
 ENTITY_SLOT* gm_LookupEntityRecordById(int id);
 
 /* ADDRESS: GOLDDETL 0x004e21b0 */
+/* ADDRESS: GOLDDE 0x004f3fe0 */
 int gs_CollectEvidenceIndicesForTarget(int targetId, int* outIndices, unsigned short holderSlot)
 {
 	ENTITY_SLOT* holder;

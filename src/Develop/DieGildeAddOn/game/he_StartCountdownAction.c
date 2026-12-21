@@ -4,6 +4,7 @@
 /* ADDRESS: GOLD 0x00552730 */
 /* ADDRESS: GOLDTL 0x0055a820 */
 /* ADDRESS: GOLDDETL 0x00540b10 */
+/* ADDRESS: GOLDDE 0x005524e0 */
 void he_StartCountdownAction(unsigned char* e)
 {
 	if ((e[0x78] & 4) == 0) {

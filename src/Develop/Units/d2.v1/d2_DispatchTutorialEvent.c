@@ -19,6 +19,7 @@ extern int* d2_TutorialState;
 
 /* ADDRESS: GOLDTL 0x0057eba0 */
 /* ADDRESS: GOLDDETL 0x00564970 */
+/* ADDRESS: GOLDDE 0x00576340 */
 int d2_DispatchTutorialEvent(int a, int b, int c, int d)
 {
 	int buf[4];

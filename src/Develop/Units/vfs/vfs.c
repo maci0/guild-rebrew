@@ -174,6 +174,7 @@ int vfs_CompareNames(const char* a, const char* b)
 
 /* Upper-cases a name unless the file system is case-sensitive. */
 /* ADDRESS: GOLDDETL 0x00427fe0 */
+/* ADDRESS: GOLDDE 0x0042ecf0 */
 char* vfs_NormalizeCase(char* name)
 {
 	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
@@ -186,6 +187,7 @@ char* vfs_NormalizeCase(char* name)
 
 /* Turns backslashes into slashes. */
 /* ADDRESS: GOLDDETL 0x00428000 */
+/* ADDRESS: GOLDDE 0x0042ed10 */
 void vfs_ToSlashes(char* p)
 {
 	int n;
@@ -210,6 +212,7 @@ void vfs_ToSlashes(char* p)
 
 /* Turns slashes into backslashes. */
 /* ADDRESS: GOLDDETL 0x00428030 */
+/* ADDRESS: GOLDDE 0x0042ed40 */
 void vfs_ToBackslashes(char* p)
 {
 	int n;
@@ -234,6 +237,7 @@ void vfs_ToBackslashes(char* p)
 
 /* Returns parent's child directory called name, creating and appending it when missing. */
 /* ADDRESS: GOLDDETL 0x00428060 */
+/* ADDRESS: GOLDDE 0x0042ed70 */
 VFS_DIR* vfs_GetSubDir(char* name, VFS_DIR* parent)
 {
 	VFS_DIR* p;
@@ -287,6 +291,7 @@ int vfs_CompareKeyNoCase(const char* key, const char** file)
 /* ADDRESS: GOLDTL 0x0042e640 */
 /* ADDRESS: GOLD 0x0042ee10 */
 /* ADDRESS: GOLDDETL 0x00428100 */
+/* ADDRESS: GOLDDE 0x0042ee10 */
 int vfs_CompareFileKey(const char* a, const char** b)
 {
 	return strcmp(a, *b);
@@ -618,6 +623,7 @@ void vfs_AddPath(
 /* ADDRESS: GOLD 0x0042f4d0 */
 /* ADDRESS: GOLDTL 0x0042ed00 */
 /* ADDRESS: GOLDDETL 0x004287c0 */
+/* ADDRESS: GOLDDE 0x0042f4d0 */
 void vfs_AddFilePath(char* path, void* parent, int source, int stamp, int packed, int archive, int offset)
 {
 	char buf[0x100];
@@ -645,6 +651,7 @@ void vfs_AddFilePath(char* path, void* parent, int source, int stamp, int packed
 
 /* qsort comparator: orders two file entries by name. */
 /* ADDRESS: GOLDDETL 0x004288b0 */
+/* ADDRESS: GOLDDE 0x0042f5c0 */
 int vfs_CompareFiles(const char** a, const char** b)
 {
 	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
@@ -654,6 +661,7 @@ int vfs_CompareFiles(const char** a, const char** b)
 
 /* qsort comparator: orders two file entries by name, ignoring case. */
 /* ADDRESS: GOLDDETL 0x004288f0 */
+/* ADDRESS: GOLDDE 0x0042f600 */
 int vfs_CompareFilesNoCase(const void* a, const void* b)
 {
 	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
@@ -664,6 +672,7 @@ int vfs_CompareFilesNoCase(const void* a, const void* b)
 /* Turns a directory's pending items into its sorted file array, then does the same for its
  * subdirectories and following siblings when recurse is set. */
 /* ADDRESS: GOLDDETL 0x00428910 */
+/* ADDRESS: GOLDDE 0x0042f620 */
 void vfs_FinishFiles(VFS_DIR* dir, char recurse)
 {
 	VFS_ITEM* e;
@@ -764,6 +773,7 @@ VFS_DIR* vfs_FindDir(char* path, VFS_DIR* dir)
 /* ADDRESS: GOLD 0x0042f7e0 */
 /* ADDRESS: GOLDTL 0x0042f010 */
 /* ADDRESS: GOLDDETL 0x00428ad0 */
+/* ADDRESS: GOLDDE 0x0042f7e0 */
 VFS_DIR* vfs_FindPathNode(char* path, VFS_DIR* dir)
 {
 	char buf[0x100];
@@ -803,6 +813,7 @@ VFS_DIR* vfs_FindPathNode(char* path, VFS_DIR* dir)
 /* Looks a path up: resolves its directory part, then the file name, which may start with '*' to search
  * the subdirectories too; returns the file entry and stores its directory in *found_dir. */
 /* ADDRESS: GOLDDETL 0x00428be0 */
+/* ADDRESS: GOLDDE 0x0042f8f0 */
 VFS_FILE* vfs_LookupPath(char* path, VFS_DIR* root, VFS_DIR** found_dir)
 {
 	VFS_DIR* dir;
@@ -974,6 +985,7 @@ typedef struct Node {
 /* ADDRESS: GOLDTL 0x0042f420 */
 /* ADDRESS: GOLD 0x0042fbf0 */
 /* ADDRESS: GOLDDETL 0x00428ee0 */
+/* ADDRESS: GOLDDE 0x0042fbf0 */
 char* vfs_BuildDirPath(Node* n, Node* stop, char* out)
 {
 	char tmp[0x100];
@@ -1093,6 +1105,7 @@ char* vfs_BuildFilePath(unsigned int*, char*, char*, char*);
 /* ADDRESS: GOLDTL 0x0042f690 */
 /* ADDRESS: GOLD 0x0042fca0 */
 /* ADDRESS: GOLDDETL 0x00428f90 */
+/* ADDRESS: GOLDDE 0x0042fca0 */
 int vfs_ResolvePath(int path, int root, int a3, int a4)
 {
 	VFS_FILE* file;
@@ -1233,6 +1246,7 @@ VFS_DIR* vfs_ScanDir(char* path, VFS_DIR* parent)
 /* ADDRESS: GOLDTL 0x0042f6d0 */
 /* ADDRESS: GOLD 0x0042fce0 */
 /* ADDRESS: GOLDDETL 0x00428fd0 */
+/* ADDRESS: GOLDDE 0x0042fce0 */
 VFS_DIR* vfs_MountPath(char* path, VFS_DIR* parent)
 {
 	VFS_DIR* dir;
@@ -1361,6 +1375,7 @@ int unzGoToNextFile(char* file);
 
 /* Mounts every entry of a zip archive under a directory named after the archive. */
 /* ADDRESS: GOLDDETL 0x00429420 */
+/* ADDRESS: GOLDDE 0x00430130 */
 void vfs_ScanArchive(char* path, VFS_DIR* parent, unsigned int archive)
 {
 	char* zip;
@@ -1406,6 +1421,7 @@ void vfs_ScanArchive(char* path, VFS_DIR* parent, unsigned int archive)
 extern char vfs_ItemPool[];
 #endif
 /* ADDRESS: GOLDDETL 0x00429550 */
+/* ADDRESS: GOLDDE 0x00430260 */
 void vfs_FreeDirs(VFS_DIR* n)
 {
 	VFS_DIR* next;
@@ -1437,6 +1453,7 @@ void vfs_FreeDirs(VFS_DIR* n)
 /* Creates every missing directory of path below dir. */
 /* ADDRESS: GOLDDETL 0x004295d0 */
 /* ADDRESS: GOLD 0x004302e0 */
+/* ADDRESS: GOLDDE 0x004302e0 */
 char vfs_MakeDirs(char* path, VFS_DIR* dir)
 {
 	char* s;
@@ -1524,6 +1541,7 @@ char vfs_RemoveFile(char* path, VFS_DIR* root)
 /* Opens path below root (TL client 0x42ff50; its messages name it vfs:Open and vfs_Tfopen). mode letters:
  * R or W read or write, B or T binary or text, Z or N gzip or plain. A file inside a zip archive opens as
  * the archive member; a loose or new file through gzopen or fopen. */
+/* ADDRESS: GOLDDE 0x00430470 */
 void* vfs_Tfopen(char* path, char* mode, VFS_DIR* root)
 {
 	extern int unzGoToFilePos(char* file, unsigned long pos, unsigned long num);
@@ -1924,6 +1942,7 @@ void* vfs_Tfopen(char* path, char* mode, struct VFS_DIR* root)
 #endif
 
 #if defined(REBREW_SERVER) || defined(REBREW_GOLD)
+/* ADDRESS: GOLDDE 0x00430aa0 */
 int CloseVfsStream(void* stream)
 {
 	int result;
@@ -2357,6 +2376,7 @@ done:
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00430bd0 */
+/* ADDRESS: GOLDDE 0x00430bd0 */
 int vfs_ReadData(char* buffer, int size, int count, char* file)
 {
 	unsigned int bytes;
@@ -2488,6 +2508,7 @@ int vfs_fgetc(char* stream)
 /* ADDRESS: GOLD 0x00430d90 */
 /* ADDRESS: GOLDTL 0x00430870 */
 /* ADDRESS: GOLDDETL 0x0042a080 */
+/* ADDRESS: GOLDDE 0x00430d90 */
 int vfs_GetChar(void* stream)
 {
 	char c;
@@ -2501,6 +2522,7 @@ int vfs_GetChar(void* stream)
 
 /* Reads one line of at most max characters into buf, dropping the line end. */
 /* ADDRESS: GOLDDETL 0x0042a0b0 */
+/* ADDRESS: GOLDDE 0x00430dc0 */
 char* vfs_fgets(char* buf, int max, char* stream)
 {
 	int c;
@@ -2532,6 +2554,7 @@ char* vfs_fgets(char* buf, int max, char* stream)
 /* Writes count items of size bytes: into a memory stream (deflated when compressed), through gzwrite, or
  * through fwrite. Returns the bytes or items written, -1 on error. */
 /* ADDRESS: GOLDDETL 0x0042a120 */
+/* ADDRESS: GOLDDE 0x00430e30 */
 unsigned int vfs_fwrite(void* buf, int size, int count, char* stream)
 {
 	int result;
@@ -2642,6 +2665,7 @@ done:
 
 /* Seeks a plain, gzip or zip-member stream opened for reading; a zip member seeks forward by reading. */
 /* ADDRESS: GOLDDETL 0x0042a290 */
+/* ADDRESS: GOLDDE 0x00430fa0 */
 int vfs_fseek(char* s, int off, int whence)
 {
 	extern long unztell(void* file);
@@ -2774,6 +2798,7 @@ long unztell(void* file);
 
 /* ADDRESS: GOLDTL 0x00430c50 */
 /* ADDRESS: GOLDDETL 0x0042a460 */
+/* ADDRESS: GOLDDE 0x00431170 */
 long vfs_TellStream(char* a)
 {
 	void* h;
@@ -3124,6 +3149,7 @@ char vfs_ForEachFile(VFS_DIR* start, char siblings, char* ext, char (*cb)(VFS_FI
 /* Mounts the file system rooted at name; flag selects case-insensitive compares. Returns whether the
  * root was found. TL client 0x431070; getcwd is called by its old name. */
 /* ADDRESS: GOLDDETL 0x0042a780 */
+/* ADDRESS: GOLDDE 0x00431490 */
 int vfs_init(char* name, char flag)
 {
 	char cwd[0x100];
@@ -3157,6 +3183,7 @@ int vfs_init(char* name, char flag)
 #define ReportMessage ReportClientMessage
 #endif
 /* ADDRESS: GOLDDETL 0x0042a800 */
+/* ADDRESS: GOLDDE 0x00431510 */
 void vfs_exit(char verbose)
 {
 

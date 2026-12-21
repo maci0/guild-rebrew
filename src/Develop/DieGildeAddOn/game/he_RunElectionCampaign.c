@@ -29,6 +29,7 @@ void cm_SendTraceEnd(char*);
 
 /* ADDRESS: GOLDTL 0x0054a210 */
 /* ADDRESS: GOLDDETL 0x005306f0 */
+/* ADDRESS: GOLDDE 0x00542100 */
 void he_RunElectionCampaign(char* o)
 {
 	char* action;
@@ -68,7 +69,7 @@ void he_RunElectionCampaign(char* o)
 	if (*(unsigned short*) (action + 0x27) != 0xffff) {
 		rec = (char*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[*(unsigned short*) (action + 0x27)];
 		if (rec != 0 && rec != (char*) gm_CityEntity && *(char*) &((ENTITY_RECORD_VIEW*) rec)->health != 0 &&
-		*(char*) &((ENTITY_RECORD_VIEW*) rec)->entity_type != 0xf) {
+			*(char*) &((ENTITY_RECORD_VIEW*) rec)->entity_type != 0xf) {
 			if (*(int*) (o + 0xc0) == 1) {
 				gm_HandleAllianceCommand(0x6e657720, action, sel, none);
 				*(int*) (o + 0xc0) = *(int*) (o + 0xc0) - 1;

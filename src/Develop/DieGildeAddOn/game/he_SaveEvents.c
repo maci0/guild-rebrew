@@ -8,6 +8,7 @@ unsigned int vfs_fwrite(void* data, int size, int count, void* stream);
 
 /* ADDRESS: GOLDTL 0x00520d90 */
 /* ADDRESS: GOLDDETL 0x0050a060 */
+/* ADDRESS: GOLDDE 0x0051bdc0 */
 int he_SaveEvents(void* stream)
 {
 	int record_count;

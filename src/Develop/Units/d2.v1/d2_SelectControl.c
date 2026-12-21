@@ -48,6 +48,7 @@ int d2_CreateElementAt(int x, int y, int type);
 void d2_MoveElement(int x, int y, int id);
 void d2_DestroyGuiElement(int index);
 /* ADDRESS: GOLD 0x00478310 */
+/* ADDRESS: GOLDDE 0x00478320 */
 void d2_SelectControl(int slot)
 {
 	Item* it;

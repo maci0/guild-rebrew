@@ -63,6 +63,7 @@ extern void ch_PlayRandomGesture(char* entity);
 
 /* ADDRESS: GOLDTL 0x00559aa0 */
 /* ADDRESS: GOLDDETL 0x0053fe00 */
+/* ADDRESS: GOLDDE 0x00551780 */
 void gm_SimulatePoliticians(struct job* job)
 {
 	ENTITY_SLOT* entity;

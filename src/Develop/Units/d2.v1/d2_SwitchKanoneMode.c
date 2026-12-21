@@ -42,6 +42,7 @@ char d3_SetObjectVisible(char*, char);
 #endif
 /* ADDRESS: GOLDTL 0x00588710 */
 /* ADDRESS: GOLDDETL 0x0056e3d0 */
+/* ADDRESS: GOLDDE 0x0057fdd0 */
 void d2_SwitchKanoneMode(int obj, D2_CANNON_STATE* state, int res, int selectedIndex, int loopMask)
 {
 	unsigned int start = *(unsigned int*) ADDR_6B7FAC;

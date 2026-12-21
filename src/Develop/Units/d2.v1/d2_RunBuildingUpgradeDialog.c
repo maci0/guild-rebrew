@@ -63,6 +63,7 @@ void cm_SendTraceEnd(char*);
 /* ADDRESS: GOLDTL 0x005c30e0 */
 /* ADDRESS: GOLD 0x005b77e0 */
 /* ADDRESS: GOLDDETL 0x005a5520 */
+/* ADDRESS: GOLDDE 0x005b7690 */
 void d2_RunBuildingUpgradeDialog(BUILDING_RECORD* buildingEntry)
 {
 	int quotedCost;

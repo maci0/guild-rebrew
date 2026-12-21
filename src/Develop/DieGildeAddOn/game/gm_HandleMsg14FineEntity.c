@@ -18,6 +18,7 @@ void he_PostEntityMessage(int, int, char*, int, int, int);
 /* ADDRESS: GOLD 0x004b77b0 */
 /* ADDRESS: GOLDTL 0x004b7b60 */
 /* ADDRESS: GOLDDETL 0x004a5c10 */
+/* ADDRESS: GOLDDE 0x004b77b0 */
 int gm_HandleMsg14FineEntity(int* request)
 {
 	char buf[0x400];

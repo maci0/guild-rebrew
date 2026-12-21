@@ -15,6 +15,7 @@ void cm_SendCopyEntityData(char* msg);
 /* ADDRESS: GOLD 0x004900b0 */
 /* ADDRESS: GOLDTL 0x0048f660 */
 /* ADDRESS: GOLDDETL 0x0047e530 */
+/* ADDRESS: GOLDDE 0x004900c0 */
 int ai_SendHeimsuchung(char* actor, char* home, int unused, char* req)
 {
 	char msg[0xf8];

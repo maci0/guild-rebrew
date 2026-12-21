@@ -338,6 +338,7 @@ OFFICE_ROLE_TEMPLATE amt_OfficeRoleTemplates[40] = {
 /* ADDRESS: GOLDTL 0x004e7f20 */
 /* ADDRESS: GOLDDETL 0x004d4530 */
 /* ADDRESS: SERVERDE 0x1000a5f0 */
+/* ADDRESS: GOLDDE 0x004e6360 */
 int amt_ValidateOfficeCandidate(int* arg1)
 {
 	unsigned char* rec;
@@ -487,6 +488,7 @@ unsigned int amt_ValidateAndAssignOffice(unsigned int* arg1)
 /* ADDRESS: GOLD 0x004e6430 */
 /* ADDRESS: GOLDTL 0x004e7ff0 */
 /* ADDRESS: GOLDDETL 0x004d4600 */
+/* ADDRESS: GOLDDE 0x004e6430 */
 int amt_ValidateOfficeApplication(unsigned char* arg)
 {
 	unsigned char* owner;
@@ -590,6 +592,7 @@ found:
 /* ADDRESS: GOLD 0x004e65e0 */
 /* ADDRESS: GOLDTL 0x004e81a0 */
 /* ADDRESS: GOLDDETL 0x004d47b0 */
+/* ADDRESS: GOLDDE 0x004e65e0 */
 int amt_VacateOfficeSlot(unsigned char id)
 {
 	return amt_SendOfficeCommand(id, 0, 0, 3, 0xff);
@@ -600,6 +603,7 @@ int amt_VacateOfficeSlot(unsigned char id)
 /* ADDRESS: GOLD 0x004e6600 */
 /* ADDRESS: GOLDTL 0x004e81c0 */
 /* ADDRESS: GOLDDETL 0x004d47d0 */
+/* ADDRESS: GOLDDE 0x004e6600 */
 int amt_AssignEntityOfficeDefault(unsigned char* entity, unsigned char* other_entity)
 {
 	int l0[6];
@@ -619,6 +623,7 @@ int amt_AssignEntityOfficeDefault(unsigned char* entity, unsigned char* other_en
 /* ADDRESS: GOLD 0x004e6650 */
 /* ADDRESS: GOLDTL 0x004e8210 */
 /* ADDRESS: GOLDDETL 0x004d4820 */
+/* ADDRESS: GOLDDE 0x004e6650 */
 int amt_AssignOfficeHolder(int office_id, unsigned char* payload, int mode)
 {
 	if (payload == 0) {
@@ -632,6 +637,7 @@ int amt_AssignOfficeHolder(int office_id, unsigned char* payload, int mode)
 /* ADDRESS: GOLD 0x004e6680 */
 /* ADDRESS: GOLDTL 0x004e8240 */
 /* ADDRESS: GOLDDETL 0x004d4850 */
+/* ADDRESS: GOLDDE 0x004e6680 */
 int amt_SendOfficeCommand(unsigned char id, unsigned char* ea, unsigned char* eb, int x1, int x2)
 {
 	char m[0x10];
@@ -709,6 +715,7 @@ int amt_ValidateCommand(char* arg1)
 /* ADDRESS: GOLD 0x004e6710 */
 /* ADDRESS: GOLDTL 0x004e82d0 */
 /* ADDRESS: GOLDDETL 0x004d48e0 */
+/* ADDRESS: GOLDDE 0x004e6710 */
 int amt_ValidateOfficeRequest(unsigned char* m)
 {
 	int i;
@@ -992,6 +999,7 @@ after_old_clear:
 /* ADDRESS: GOLD 0x004e67a0 */
 /* ADDRESS: GOLDTL 0x004e8360 */
 /* ADDRESS: GOLDDETL 0x004d4970 */
+/* ADDRESS: GOLDDE 0x004e67a0 */
 int amt_ApplyOfficeAssignment(char* requestData)
 {
 	char* ent;
@@ -1182,6 +1190,7 @@ void amt_SetType26OfficeHolder(int val)
 /* ADDRESS: GOLD 0x004e6b40 */
 /* ADDRESS: GOLDTL 0x004e8700 */
 /* ADDRESS: GOLDDETL 0x004d4d10 */
+/* ADDRESS: GOLDDE 0x004e6b40 */
 void amt_SetType26OfficeHolder(int holder)
 {
 	int i;
@@ -1214,6 +1223,7 @@ void amt_SetOfficeType0x27Handle(int val)
 /* ADDRESS: GOLD 0x004e6b70 */
 /* ADDRESS: GOLDTL 0x004e8730 */
 /* ADDRESS: GOLDDETL 0x004d4d40 */
+/* ADDRESS: GOLDDE 0x004e6b70 */
 void amt_SetOfficeType0x27Handle(int v)
 {
 	int i;
@@ -1231,6 +1241,7 @@ void amt_SetOfficeType0x27Handle(int v)
 /* ADDRESS: GOLD 0x004e6ba0 */
 /* ADDRESS: GOLDTL 0x004e8760 */
 /* ADDRESS: GOLDDETL 0x004d4d70 */
+/* ADDRESS: GOLDDE 0x004e6ba0 */
 int amt_SendSameOfficeCommand(char* x, unsigned char* firstEntity, unsigned char* secondEntity)
 {
 	char message[0xc];
@@ -1332,6 +1343,7 @@ int amt_SwapOfficeHolders(int* arg1)
 /* ADDRESS: GOLD 0x004e6c50 */
 /* ADDRESS: GOLDTL 0x004e8810 */
 /* ADDRESS: GOLDDETL 0x004d4e20 */
+/* ADDRESS: GOLDDE 0x004e6c50 */
 int amt_SwapOfficeOccupants(unsigned char* request)
 {
 	char* e;
@@ -1390,6 +1402,7 @@ int amt_SwapOfficeOccupants(unsigned char* request)
 
 #if defined(REBREW_SERVER) || defined(REBREW_GOLD)
 /* ADDRESS: SERVER 0x1000b990 */
+/* ADDRESS: GOLDDE 0x004e6d80 */
 int amt_ClearEntityOffices(char* entity)
 {
 	OFFICE_SLOT* slot;
@@ -1585,6 +1598,7 @@ void amt_ReleaseEntityOffices(char* obj, int flag)
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x004e6e20 */
+/* ADDRESS: GOLDDE 0x004e6e20 */
 void amt_ReleaseEntityOffices(GOLDUser* p, int who)
 {
 	int a;
@@ -1648,6 +1662,7 @@ int amt_GetSlotByRole(int role, OFFICE_SLOT* out)
 /* ADDRESS: GOLD 0x004e6ec0 */
 /* ADDRESS: GOLDTL 0x004e8a80 */
 /* ADDRESS: GOLDDETL 0x004d5090 */
+/* ADDRESS: GOLDDE 0x004e6ec0 */
 int amt_FindOfficeSlotByType(int type, Rec18_68da68* out)
 {
 	int i;
@@ -1689,6 +1704,7 @@ int amt_GetOfficeGroup(int role)
 #if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)
 /* ADDRESS: GOLD 0x004e6f10 */
 /* ADDRESS: GOLDDETL 0x004d50e0 */
+/* ADDRESS: GOLDDE 0x004e6f10 */
 int amt_GetOfficeGroup(int index)
 {
 	if (index >= 0x28) {
@@ -1721,6 +1737,7 @@ int amt_GetSlotByType(unsigned char type, OFFICE_SLOT* out)
 /* ADDRESS: GOLD 0x004e6f30 */
 /* ADDRESS: GOLDTL 0x004e8af0 */
 /* ADDRESS: GOLDDETL 0x004d5100 */
+/* ADDRESS: GOLDDE 0x004e6f30 */
 int amt_FindOfficeSlotByKey(unsigned char key, void* dst)
 {
 	int i;
@@ -1749,6 +1766,7 @@ int amt_FindOfficeSlotByKey(unsigned char key, void* dst)
 /* ADDRESS: GOLD 0x004e6f80 */
 /* ADDRESS: GOLDTL 0x004e8b40 */
 /* ADDRESS: GOLDDETL 0x004d5150 */
+/* ADDRESS: GOLDDE 0x004e6f80 */
 int amt_GetRoleTemplate(int role, OFFICE_ROLE_TEMPLATE* out)
 {
 	if (role >= 0x28) {
@@ -1792,6 +1810,7 @@ int amt_ListSlotsOfGroup(int group, int max, OFFICE_SLOT* out)
 /* ADDRESS: GOLD 0x004e6fc0 */
 /* ADDRESS: GOLDTL 0x004e8b80 */
 /* ADDRESS: GOLDDETL 0x004d5190 */
+/* ADDRESS: GOLDDE 0x004e6fc0 */
 int amt_FindOfficeSlotsByKind(int kind, int max, OFFICE_SLOT* out)
 {
 	int n;
@@ -1855,6 +1874,7 @@ int amt_ListHeldSlotsOfGroup(int group, int max, OFFICE_SLOT* out)
 /* ADDRESS: GOLD 0x004e7040 */
 /* ADDRESS: GOLDTL 0x004e8c00 */
 /* ADDRESS: GOLDDETL 0x004d5210 */
+/* ADDRESS: GOLDDE 0x004e7040 */
 int amt_CollectOfficeSlotsByGroup(int group, int max, OFFICE_SLOT* out)
 {
 	int n;
@@ -1911,6 +1931,7 @@ int amt_ListCouncilSlots(int all, int max, OFFICE_SLOT* out)
 /* ADDRESS: GOLD 0x004e70f0 */
 /* ADDRESS: GOLDTL 0x004e8cb0 */
 /* ADDRESS: GOLDDETL 0x004d52c0 */
+/* ADDRESS: GOLDDE 0x004e70f0 */
 int amt_CollectOfficeGroup7(int all, int max, Rec18_68da68* out)
 {
 	int n;
@@ -2004,6 +2025,7 @@ int amt_RankOpenOffices(unsigned char* who, int n, OFFICE_PICK* picks)
 /* ADDRESS: GOLD 0x004e7150 */
 /* ADDRESS: GOLDTL 0x004e8d10 */
 /* ADDRESS: GOLDDETL 0x004d5320 */
+/* ADDRESS: GOLDDE 0x004e7150 */
 int amt_SelectOfficeCandidates(char* who, int n, OFFICE_PICK* picks)
 {
 	float score;
@@ -2338,6 +2360,7 @@ void* amt_GetRoleHolder(int role)
 /* ADDRESS: GOLD 0x004e7510 */
 /* ADDRESS: GOLDTL 0x004e90d0 */
 /* ADDRESS: GOLDDETL 0x004d56e0 */
+/* ADDRESS: GOLDDE 0x004e7510 */
 char* amt_FindOfficeHolderByType(int value)
 {
 	int index;
@@ -2376,6 +2399,7 @@ void* amt_GetSuperiorHolder(int role)
 /* ADDRESS: GOLD 0x004e7550 */
 /* ADDRESS: GOLDTL 0x004e9110 */
 /* ADDRESS: GOLDDETL 0x004d5720 */
+/* ADDRESS: GOLDDE 0x004e7550 */
 char* amt_GetOfficeOverlord(int kind)
 {
 	Rec18_68da68 r;
@@ -2433,6 +2457,7 @@ int amt_IsNextRoleStep(unsigned char* entity, int role)
 /* ADDRESS: GOLD 0x004e75c0 */
 /* ADDRESS: GOLDTL 0x004e9180 */
 /* ADDRESS: GOLDDETL 0x004d5790 */
+/* ADDRESS: GOLDDE 0x004e75c0 */
 int amt_IsNextOfficeStep(void* rec, int role)
 {
 	Rec18_68da68 r[2];
@@ -2548,6 +2573,7 @@ int amt_ListSuperiors(int role, int max, unsigned char** out)
 /* ADDRESS: GOLD 0x004e76b0 */
 /* ADDRESS: GOLDTL 0x004e9310 */
 /* ADDRESS: GOLDDETL 0x004d5880 */
+/* ADDRESS: GOLDDE 0x004e76b0 */
 int amt_CollectOfficeCandidates(int k, int max, unsigned char** out)
 {
 	Rec18_68da68 a;
@@ -2624,6 +2650,7 @@ int amt_ListPromotionRoles(unsigned char* entity, int max, int* out)
 /* ADDRESS: GOLD 0x004e7770 */
 /* ADDRESS: GOLDTL 0x004e93d0 */
 /* ADDRESS: GOLDDETL 0x004d5940 */
+/* ADDRESS: GOLDDE 0x004e7770 */
 int amt_ListPromotionOffices(unsigned char* entity, int max, int* out)
 {
 	int want;
@@ -2726,6 +2753,7 @@ int amt_FindVacantRoleBelow(int role)
 /* ADDRESS: GOLD 0x004e78a0 */
 /* ADDRESS: GOLDTL 0x004e9530 */
 /* ADDRESS: GOLDDETL 0x004d5a70 */
+/* ADDRESS: GOLDDE 0x004e78a0 */
 int amt_FindOfficeWantingApplicants(int n)
 {
 	Rec18_68da68 r;
@@ -2749,6 +2777,7 @@ int amt_FindOfficeWantingApplicants(int n)
 /* ADDRESS: GOLD 0x004e78f0 */
 /* ADDRESS: GOLDTL 0x004e9580 */
 /* ADDRESS: GOLDDETL 0x004d5ac0 */
+/* ADDRESS: GOLDDE 0x004e78f0 */
 int amt_GetRankLimits(int role, OFFICE_RANK_LIMITS* out)
 {
 	OFFICE_ROLE_TEMPLATE tmpl;
@@ -2826,6 +2855,7 @@ int amt_GetRankLimits(int role, OFFICE_RANK_LIMITS* out)
 /* ADDRESS: GOLD 0x004e7aa0 */
 /* ADDRESS: GOLDTL 0x004e9730 */
 /* ADDRESS: GOLDDETL 0x004d5c70 */
+/* ADDRESS: GOLDDE 0x004e7aa0 */
 unsigned int amt_SpawnOfficeCandidate(unsigned int role)
 {
 	OFFICE_RANK_LIMITS t;
@@ -2868,6 +2898,7 @@ unsigned int amt_SpawnOfficeCandidate(unsigned int role)
 /* ADDRESS: GOLD 0x004e7b60 */
 /* ADDRESS: GOLDTL 0x004e97f0 */
 /* ADDRESS: GOLDDETL 0x004d5d30 */
+/* ADDRESS: GOLDDE 0x004e7b60 */
 int amt_PurchaseOfficeApplication(unsigned char* entity, int office_id)
 {
 	int mode;
@@ -2950,6 +2981,7 @@ int amt_ListRolesOfLevel(int level, int max, int* out)
 /* ADDRESS: GOLD 0x004e7c40 */
 /* ADDRESS: GOLDTL 0x004e99c0 */
 /* ADDRESS: GOLDDETL 0x004d5e10 */
+/* ADDRESS: GOLDDE 0x004e7c40 */
 int amt_GetRoleLevel(int role)
 {
 	OFFICE_ROLE_TEMPLATE tmpl;
@@ -2962,6 +2994,7 @@ int amt_GetRoleLevel(int role)
 /* ADDRESS: GOLD 0x004e7c60 */
 /* ADDRESS: GOLDTL 0x004e99e0 */
 /* ADDRESS: GOLDDETL 0x004d5e30 */
+/* ADDRESS: GOLDDE 0x004e7c60 */
 void amt_ResolveOfficeApplications(int office, int count, OFFICE_SLOT* list)
 {
 	int remain;
@@ -3206,6 +3239,7 @@ void amt_ResolveOfficeApplications(int office, int count, OFFICE_SLOT* list)
 #if !defined(REBREW_SERVER)
 /* ADDRESS: GOLDTL 0x004e9ee0 */
 /* ADDRESS: GOLDDETL 0x004d6330 */
+/* ADDRESS: GOLDDE 0x004e8160 */
 int amt_ProcessOfficeElections(void)
 {
 	int flags[6] = {0, 0, 0, 0, 0, 0};
@@ -3338,6 +3372,7 @@ int amt_GetGroupVacancyFlags(int group)
 /* ADDRESS: GOLD 0x004e83b0 */
 /* ADDRESS: GOLDTL 0x004ea130 */
 /* ADDRESS: GOLDDETL 0x004d6580 */
+/* ADDRESS: GOLDDE 0x004e83b0 */
 unsigned int amt_GetOfficeGroupHumanFlags(unsigned int officeKind)
 {
 #if defined(REBREW_GOLD)
@@ -3450,6 +3485,7 @@ int amt_IsPendingAssignment(int group, char* slot)
 /* ADDRESS: GOLD 0x004e8530 */
 /* ADDRESS: GOLDTL 0x004ea2b0 */
 /* ADDRESS: GOLDDETL 0x004d6700 */
+/* ADDRESS: GOLDDE 0x004e8530 */
 int amt_IsCandidateInOffice(int kind, char* x)
 {
 	OFFICE_SLOT list[6];
@@ -3486,6 +3522,7 @@ int amt_IsCandidateInOffice(int kind, char* x)
 /* ADDRESS: GOLD 0x004e85d0 */
 /* ADDRESS: GOLDTL 0x004ea350 */
 /* ADDRESS: GOLDDETL 0x004d67a0 */
+/* ADDRESS: GOLDDE 0x004e85d0 */
 void amt_SyncAllOfficeSlots(void)
 {
 	unsigned char* r;
@@ -3562,6 +3599,7 @@ int amt_HasCouncilHolder(void)
 /* ADDRESS: GOLD 0x004e86e0 */
 /* ADDRESS: GOLDTL 0x004ea460 */
 /* ADDRESS: GOLDDETL 0x004d68b0 */
+/* ADDRESS: GOLDDE 0x004e86e0 */
 int amt_HasOccupiedOfficeType7(void)
 {
 	int n;
@@ -3591,6 +3629,7 @@ int amt_HasOccupiedOfficeType7(void)
 /* ADDRESS: GOLD 0x004e8730 */
 /* ADDRESS: GOLDTL 0x004ea4b0 */
 /* ADDRESS: GOLDDETL 0x004d6900 */
+/* ADDRESS: GOLDDE 0x004e8730 */
 void amt_NotifyOfficeAppointed(unsigned char* e, int k)
 {
 	char buf[0x200];
@@ -3615,6 +3654,7 @@ void amt_NotifyOfficeAppointed(unsigned char* e, int k)
 /* ADDRESS: GOLD 0x004e87e0 */
 /* ADDRESS: GOLDTL 0x004ea560 */
 /* ADDRESS: GOLDDETL 0x004d69b0 */
+/* ADDRESS: GOLDDE 0x004e87e0 */
 void amt_NotifyOfficeLost(void* entity, char* role)
 {
 	char buf[0x200];
@@ -3658,6 +3698,7 @@ void amt_NotifyOfficeLost(void* entity, char* role)
 /* ADDRESS: GOLD 0x004e88a0 */
 /* ADDRESS: GOLDTL 0x004ea620 */
 /* ADDRESS: GOLDDETL 0x004d6a70 */
+/* ADDRESS: GOLDDE 0x004e88a0 */
 void amt_FillOffice0x1c0x1dFromRichest(void)
 {
 	int a[6];
@@ -3828,6 +3869,7 @@ void amt_FillOffice0x1c0x1dFromRichest(void)
 /* ADDRESS: GOLD 0x004e8c20 */
 /* ADDRESS: GOLDTL 0x004ea9a0 */
 /* ADDRESS: GOLDDETL 0x004d6df0 */
+/* ADDRESS: GOLDDE 0x004e8c20 */
 void amt_FillOffice0x22FromRichest(void)
 {
 	int k;
@@ -3930,6 +3972,7 @@ extern char* g_entity_type_table;
 /* ADDRESS: GOLD 0x004e8dc0 */
 /* ADDRESS: GOLDTL 0x004eab40 */
 /* ADDRESS: GOLDDETL 0x004d6f90 */
+/* ADDRESS: GOLDDE 0x004e8dc0 */
 void amt_calc_zuenfte(unsigned int kind)
 {
 	union {
@@ -4220,6 +4263,7 @@ struct HE_ACTION* he_StartHandlungSearch(int, ...);
 /* ADDRESS: GOLD 0x004e9400 */
 /* ADDRESS: GOLDTL 0x004eb180 */
 /* ADDRESS: GOLDDETL 0x004d75d0 */
+/* ADDRESS: GOLDDE 0x004e9400 */
 int amt_CheckZunftTaxLaw(int rankRange)
 {
 	int officeType;
@@ -4327,6 +4371,7 @@ int amt_CanUpgradeBuildingTier1(char* building)
 /* ADDRESS: GOLD 0x004e94a0 */
 /* ADDRESS: GOLDTL 0x004eb220 */
 /* ADDRESS: GOLDDETL 0x004d7670 */
+/* ADDRESS: GOLDDE 0x004e94a0 */
 int gm_CheckZunftPreismanipulation(char* entity)
 {
 	unsigned char kind;
@@ -4391,6 +4436,7 @@ int amt_CanUpgradeBuildingTier2(unsigned char* building)
 /* ADDRESS: GOLD 0x004e94e0 */
 /* ADDRESS: GOLDTL 0x004eb260 */
 /* ADDRESS: GOLDDETL 0x004d76b0 */
+/* ADDRESS: GOLDDE 0x004e94e0 */
 int amt_CanUpgradeBuildingTier2(unsigned char* obj)
 {
 	unsigned char* building;
@@ -4473,6 +4519,7 @@ int amt_CanUpgradeBuildingTier3(unsigned char* building)
 /* ADDRESS: GOLD 0x004e95a0 */
 /* ADDRESS: GOLDTL 0x004eb320 */
 /* ADDRESS: GOLDDETL 0x004d7770 */
+/* ADDRESS: GOLDDE 0x004e95a0 */
 int amt_CheckHighOfficeEligibility(unsigned char* obj)
 {
 	unsigned char* r;
@@ -4515,6 +4562,7 @@ int amt_CheckHighOfficeEligibility(unsigned char* obj)
 extern GM_RECIPE_ENTRY gm_RecipeTable[37];
 /* ADDRESS: GOLDTL 0x004eb3e0 */
 /* ADDRESS: GOLDDETL 0x004d7830 */
+/* ADDRESS: GOLDDE 0x004e9660 */
 unsigned int gm_ExecZunftPreismanipulation(char* self, int* packet)
 {
 	slot80 ent;
@@ -4959,6 +5007,7 @@ unsigned int amt_HandleOfficeAction(char* e, unsigned int* target)
 /* ADDRESS: GOLD 0x004ea550 */
 /* ADDRESS: GOLDTL 0x004ec2d0 */
 /* ADDRESS: GOLDDETL 0x004d8720 */
+/* ADDRESS: GOLDDE 0x004ea550 */
 void amt_AdjustOfficeHoldersFavor(char* p, int kind, int arg)
 {
 	OFFICE_SLOT recs[6];
@@ -4981,6 +5030,7 @@ void amt_AdjustOfficeHoldersFavor(char* p, int kind, int arg)
 /* ADDRESS: GOLD 0x004ea5c0 */
 /* ADDRESS: GOLDTL 0x004ec340 */
 /* ADDRESS: GOLDDETL 0x004d8790 */
+/* ADDRESS: GOLDDE 0x004ea5c0 */
 float amt_GetOfficeAffinityScore(unsigned short* p, int kind)
 {
 	OFFICE_SLOT recs[6];
@@ -5015,6 +5065,7 @@ float amt_GetOfficeAffinityScore(unsigned short* p, int kind)
 /* ADDRESS: GOLD 0x004ea690 */
 /* ADDRESS: GOLDTL 0x004ec410 */
 /* ADDRESS: GOLDDETL 0x004d8860 */
+/* ADDRESS: GOLDDE 0x004ea690 */
 int amt_fio_SaveAemter(void* file)
 {
 	extern unsigned int vfs_fwrite(void* buf, int size, int count, char* stream);
@@ -5148,6 +5199,7 @@ int amt_fio_LoadAemter(void* streamCtx, int version)
 /* ADDRESS: GOLD 0x004ea7a0 */
 /* ADDRESS: GOLDTL 0x004ec520 */
 /* ADDRESS: GOLDDETL 0x004d8970 */
+/* ADDRESS: GOLDDE 0x004ea7a0 */
 int amt_fio_LoadAemter(void* file, int version)
 {
 	int cnt;

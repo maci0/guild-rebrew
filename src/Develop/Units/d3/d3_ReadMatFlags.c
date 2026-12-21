@@ -11,6 +11,7 @@ typedef struct {
 /* SIZE 0x14 */
 
 /* ADDRESS: GOLDDETL 0x00443880 */
+/* ADDRESS: GOLDDE 0x0044f270 */
 void d3_ReadMatFlags(void* stream, F4dRec* record)
 {
 	vfs_ReadByte(stream, (char*) &stream);

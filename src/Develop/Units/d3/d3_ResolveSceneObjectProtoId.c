@@ -8,10 +8,10 @@ extern char* lpObjektePROT;
 #include <string.h>
 /* clang-format on */
 
-
 int _strcmpi(const char* a, const char* b);
 
 /* ADDRESS: GOLDDETL 0x004fb270 */
+/* ADDRESS: GOLDDE 0x0050d100 */
 int d3_ResolveSceneObjectProtoId(char* obj)
 {
 	char tail[128];

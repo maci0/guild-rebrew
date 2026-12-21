@@ -33,6 +33,7 @@ extern short d2_GoldScreenHeight;
 
 /* ADDRESS: GOLDDETL 0x005156d0 */
 /* ADDRESS: GOLD 0x00527680 */
+/* ADDRESS: GOLDDE 0x00527640 */
 int d3_UpdateCameraController(void)
 {
 	ENTITY_TABLE_ENTRY* p;

@@ -69,6 +69,7 @@ void d2_CreateButtonRow(int, int, int*, int, ...);
 char* strcat(char* dest, const char* src);
 
 /* ADDRESS: GOLD 0x0058ac10 */
+/* ADDRESS: GOLDDE 0x0058a940 */
 void d2_ShowPlayerSelectionForm(void)
 {
 	d2_SetForm(g_62aa88, 4);
@@ -81,6 +82,7 @@ void d2_ShowPlayerSelectionForm(void)
 }
 
 /* ADDRESS: GOLD 0x0058ae70 */
+/* ADDRESS: GOLDDE 0x0058aba0 */
 void d2_ShowSceneSelectionInfo(void)
 {
 	char text[256];
@@ -123,6 +125,7 @@ void d2_ShowSceneSelectionInfo(void)
 }
 
 /* ADDRESS: GOLD 0x0058b070 */
+/* ADDRESS: GOLDDE 0x0058ada0 */
 void d2_ShowScenePlayerList(void)
 {
 	char text[256];

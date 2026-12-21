@@ -16,6 +16,7 @@ void* d2_CreateOverlaySprite(int x, int y, int w, int h, char* textureName, int 
 int main_RunFrameLoop(void* handler_fn, int flags);
 
 /* ADDRESS: GOLD 0x00524050 */
+/* ADDRESS: GOLDDE 0x00524010 */
 void d2_ShowTownOverviewOverlay(void)
 {
 	void* sprite;

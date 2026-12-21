@@ -8,6 +8,7 @@ extern unsigned short gm_GameTimeHour;
 #endif
 
 /* ADDRESS: GOLDDETL 0x0058c100 */
+/* ADDRESS: GOLDDE 0x0059e170 */
 int gm_IsGebaeudeOpen(unsigned char* p, int* lo, int* hi)
 {
 	BUILDING_PROTOTYPE* t;
@@ -56,6 +57,7 @@ void d2_ShowGreenMessageBox(char*, char*, int);
 /* ADDRESS: GOLDTL 0x005a74a0 */
 /* ADDRESS: GOLD 0x0059e360 */
 /* ADDRESS: GOLDDETL 0x0058c1a0 */
+/* ADDRESS: GOLDDE 0x0059e210 */
 int gm_CanEnterGebaeude(unsigned char* p)
 {
 	int a;

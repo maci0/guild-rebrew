@@ -6,6 +6,7 @@
 /* ADDRESS: GOLD 0x00402a30 */
 /* ADDRESS: GOLDTL 0x00403270 */
 /* ADDRESS: GOLDDETL 0x004027a0 */
+/* ADDRESS: GOLDDE 0x00402a30 */
 void* ch_AllocateCharacterSlot(int index)
 {
 	void* p;

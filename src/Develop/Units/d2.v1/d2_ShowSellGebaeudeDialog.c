@@ -40,6 +40,7 @@ void d2_ShowModalMessageBox(int, int);
 
 void d2_ShowSellGebaeudeDialog(BUILDING_RECORD* e);
 /* ADDRESS: GOLD 0x005b6aa0 */
+/* ADDRESS: GOLDDE 0x005b6950 */
 void d2_ShowSellGebaeudeDialog(BUILDING_RECORD* e)
 {
 	Msg5c23b0 m;

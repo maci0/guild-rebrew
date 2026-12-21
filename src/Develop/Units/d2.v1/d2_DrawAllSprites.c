@@ -4,6 +4,7 @@
 
 int d2_DrawAnimatedSprite(int, int);
 
+/* ADDRESS: GOLDDE 0x00476b10 */
 void d2_DrawAllSprites(void)
 {
 	int p;

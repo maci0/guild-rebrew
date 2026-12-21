@@ -8,6 +8,7 @@
 /* ADDRESS: GOLD 0x004c6060 */
 /* ADDRESS: GOLDTL 0x004c6be0 */
 /* ADDRESS: GOLDDETL 0x004b43e0 */
+/* ADDRESS: GOLDDE 0x004c6060 */
 void cm_RequestAllocWarEvent(BUILDING_RECORD* entity, char* src)
 {
 	char buf[0x9c];

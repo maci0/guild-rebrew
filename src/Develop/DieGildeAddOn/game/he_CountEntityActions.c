@@ -3,6 +3,7 @@ HE_ACTION_RECORD* he_StartHandlungSearch(int, int, int, ...);
 HE_ACTION_RECORD* he_fn_Handlung(void);
 
 /* ADDRESS: GOLDDETL 0x005423e0 */
+/* ADDRESS: GOLDDE 0x00553db0 */
 int he_CountEntityActions(unsigned short* e, char* b, int* out)
 {
 	int n;

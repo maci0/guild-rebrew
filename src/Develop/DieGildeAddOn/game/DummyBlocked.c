@@ -6,6 +6,7 @@ void d3_TransformPoint(char* src, char* pos, float* out);
 void evt_LogScriptError(char* g, int h, const char* msg);
 
 /* ADDRESS: GOLDDETL 0x0040c9b0 */
+/* ADDRESS: GOLDDE 0x0040cc80 */
 char* DummyBlocked(char** dummy, int* range)
 {
 	float dummy_position[4];

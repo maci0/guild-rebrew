@@ -21,6 +21,7 @@ extern double dbl_1_0_alt;
 /* ADDRESS: GOLDTL 0x004b8130 */
 /* ADDRESS: GOLD 0x004b7d80 */
 /* ADDRESS: GOLDDETL 0x004a61e0 */
+/* ADDRESS: GOLDDE 0x004b7d80 */
 int gm_HandleMsg19GrantBonusAndFavor(int* request)
 {
 	char buf[0x400];

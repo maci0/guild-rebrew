@@ -9,6 +9,7 @@ extern char evt_KeywordText[][16];
 void* m_alloc(int size, const char* tag);
 
 /* ADDRESS: GOLD 0x0042b050 */
+/* ADDRESS: GOLDDE 0x0042b050 */
 int evt_InitScriptEngine(void)
 {
 	int i;

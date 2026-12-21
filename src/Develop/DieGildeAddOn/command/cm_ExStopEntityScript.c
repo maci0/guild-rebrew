@@ -6,6 +6,7 @@ void evt_RequestScriptExit(int);
 /* ADDRESS: GOLD 0x004cbff0 */
 /* ADDRESS: GOLDTL 0x004ccb70 */
 /* ADDRESS: GOLDDETL 0x004ba350 */
+/* ADDRESS: GOLDDE 0x004cbff0 */
 int cm_ExStopEntityScript(char* request, char* response)
 {
 	ENTITY_SLOT* entity;

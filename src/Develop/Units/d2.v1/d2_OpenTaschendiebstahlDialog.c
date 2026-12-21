@@ -55,6 +55,7 @@ void d2_DestroyForm(int);
 
 /* ADDRESS: GOLD 0x005a4a20 */
 /* ADDRESS: GOLDDETL 0x00592850 */
+/* ADDRESS: GOLDDE 0x005a48d0 */
 int d2_OpenTaschendiebstahlDialog(int unused, char* e)
 {
 	int r;

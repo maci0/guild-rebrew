@@ -186,6 +186,7 @@ void gm_DisableDisasterState(void)
 
 /* ADDRESS: GOLDTL 0x004fbc90 */
 /* ADDRESS: GOLDDETL 0x004e78e0 */
+/* ADDRESS: GOLDDE 0x004f9710 */
 int gm_DispatchDisasterCommand(unsigned int* msg)
 {
 	int len;

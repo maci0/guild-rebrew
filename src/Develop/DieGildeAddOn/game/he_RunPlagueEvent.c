@@ -32,6 +32,7 @@ typedef struct {
 /* ADDRESS: GOLD 0x0054a270 */
 /* ADDRESS: GOLDTL 0x005522d0 */
 /* ADDRESS: GOLDDETL 0x00538680 */
+/* ADDRESS: GOLDDE 0x0054a020 */
 void he_RunPlagueEvent(char* ev)
 {
 	char buf[512];

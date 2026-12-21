@@ -13,6 +13,7 @@ extern float g_5ebb9c;
 extern double g_5eb838;
 extern double acos(double);
 /* ADDRESS: GOLD 0x004539e0 */
+/* ADDRESS: GOLDDE 0x004539f0 */
 float d3_SignedPlanarAngle(float* a, float* b)
 {
 	float first[4];

@@ -9,6 +9,7 @@ unsigned short* gm_LookupEntityRecordById(int);
 void gm_AddTime(pos14_7f4c00*, int, int, int);
 
 /* ADDRESS: GOLDDETL 0x005463b0 */
+/* ADDRESS: GOLDDE 0x00557d70 */
 void he_StartKraeuter(char* o)
 {
 	int any;

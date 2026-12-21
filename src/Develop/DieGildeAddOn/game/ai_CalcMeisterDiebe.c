@@ -84,6 +84,7 @@ extern unsigned char g_entity_base[];
 #endif
 /* ADDRESS: GOLDTL 0x004813b0 */
 /* ADDRESS: GOLDDETL 0x00470360 */
+/* ADDRESS: GOLDDE 0x00481ef0 */
 void ai_CalcMeisterDiebe(Master47de* master)
 {
 	ENTITY_SLOT* meister;

@@ -17,6 +17,7 @@ struct cut_4c9d10 {
 /* ADDRESS: GOLD 0x004c9170 */
 /* ADDRESS: GOLDTL 0x004c9d10 */
 /* ADDRESS: GOLDDETL 0x004b74f0 */
+/* ADDRESS: GOLDDE 0x004c9170 */
 int cm_ExSendCutInfo(char* cmd, char* out)
 {
 	char buf[0x100];

@@ -66,6 +66,7 @@ int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short
 #endif
 
 /* ADDRESS: GOLDDETL 0x00516be0 */
+/* ADDRESS: GOLDDE 0x00528b80 */
 void d2_ShowGebaeudeItemInfoPanel(unsigned short* item)
 {
 	unsigned char* store;

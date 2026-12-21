@@ -31,6 +31,7 @@ char* ch_CreateAction(char* e, int kind, int a, int b, int c);
 #endif
 
 /* ADDRESS: GOLDDETL 0x00405050 */
+/* ADDRESS: GOLDDE 0x00405310 */
 int ch_Update(void)
 {
 	char** p;

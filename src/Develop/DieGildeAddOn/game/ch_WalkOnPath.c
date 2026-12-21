@@ -38,6 +38,7 @@ void d3_SetNodePosition(char*, int*);
 /* ADDRESS: GOLDTL 0x0040a600 */
 /* ADDRESS: GOLDDETL 0x00409500 */
 /* ADDRESS: GOLD 0x004097d0 */
+/* ADDRESS: GOLDDE 0x004097d0 */
 void ch_WalkOnPath(char* obj)
 {
 #if defined(REBREW_GOLD)

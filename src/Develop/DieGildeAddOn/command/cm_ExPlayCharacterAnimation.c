@@ -7,6 +7,7 @@ int ch_QueuePlayAnimation(int, char*, int);
 /* ADDRESS: GOLD 0x004caa20 */
 /* ADDRESS: GOLDTL 0x004cb5d0 */
 /* ADDRESS: GOLDDETL 0x004b8db0 */
+/* ADDRESS: GOLDDE 0x004caa20 */
 int cm_ExPlayCharacterAnimation(void* s, char* out)
 {
 	char buf[0x80];

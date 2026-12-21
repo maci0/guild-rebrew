@@ -50,6 +50,7 @@ void cm_SendSetGebBesitzer(int a, int b, int c);
 /* ADDRESS: GOLD 0x0055c220 */
 /* ADDRESS: GOLDTL 0x00564460 */
 /* ADDRESS: GOLDDETL 0x0054a610 */
+/* ADDRESS: GOLDDE 0x0055bfd0 */
 void he_RunGebaeudeKaufangebot(char* e)
 {
 	float f;

@@ -2,6 +2,7 @@ void shp_ShowShapeFromBankMode2(int x, int y, int dst, void* rec, unsigned char 
 int d2_DrawShapeFrame(int x, int y, int dst, void* rec, unsigned char frame);
 
 /* ADDRESS: GOLD 0x0047cda0 */
+/* ADDRESS: GOLDDE 0x0047cdb0 */
 void d2_DrawAnimSlotFrame(int slot, int dst)
 {
 	int off;

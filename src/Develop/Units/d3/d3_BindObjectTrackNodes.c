@@ -13,6 +13,7 @@
 #define BIND_SIBLING_LINK_OFFSET 0x1f4
 #endif
 
+/* ADDRESS: GOLDDE 0x004319e0 */
 char d3_BindObjectTrackNodes(char* obj)
 {
 	char* child;

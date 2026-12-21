@@ -17,6 +17,7 @@ void d2_RunEquipmentDialog(char*);
 void d2_RunWorkerTrainingDialog(unsigned char* obj);
 
 /* ADDRESS: GOLDDETL 0x00592ef0 */
+/* ADDRESS: GOLDDE 0x005a4f70 */
 void d2_RunWachstubeMenu(char* e)
 {
 	int lager;

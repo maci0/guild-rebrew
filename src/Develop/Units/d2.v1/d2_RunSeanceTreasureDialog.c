@@ -47,6 +47,7 @@ void evt_RequestScriptExit(char*);
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 
 /* ADDRESS: GOLDDETL 0x00574450 */
+/* ADDRESS: GOLDDE 0x00585f30 */
 void d2_RunSeanceTreasureDialog(char* e, char* res)
 {
 	float f;

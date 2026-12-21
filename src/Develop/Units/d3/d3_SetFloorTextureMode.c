@@ -5,6 +5,7 @@
 void d3_ReloadFloorTextureSlot(void);
 
 /* ADDRESS: GOLD 0x0043f930 */
+/* ADDRESS: GOLDDE 0x0043f930 */
 void d3_SetFloorTextureMode(unsigned char c)
 {
 	int p;

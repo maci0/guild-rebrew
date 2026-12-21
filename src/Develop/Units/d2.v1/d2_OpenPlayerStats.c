@@ -70,6 +70,7 @@ extern char str_Panel_player_stats[19];
 #endif
 /* ADDRESS: GOLDTL 0x005c8c40 */
 /* ADDRESS: GOLDDETL 0x005aaaa0 */
+/* ADDRESS: GOLDDE 0x005bcc70 */
 void d2_OpenPlayerStats(void)
 {
 	int out[3];

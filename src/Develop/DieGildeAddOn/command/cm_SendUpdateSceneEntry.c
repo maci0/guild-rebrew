@@ -13,6 +13,7 @@
 /* ADDRESS: GOLD 0x004cd7c0 */
 /* ADDRESS: GOLDTL 0x004ce380 */
 /* ADDRESS: GOLDDETL 0x004bbb20 */
+/* ADDRESS: GOLDDE 0x004cd7c0 */
 void cm_SendUpdateSceneEntry(void* payload)
 {
 	char buf[0x9c];

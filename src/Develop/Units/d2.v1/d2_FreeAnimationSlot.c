@@ -1,6 +1,7 @@
 #include <string.h>
 
 /* ADDRESS: GOLD 0x0047ce20 */
+/* ADDRESS: GOLDDE 0x0047ce30 */
 void d2_FreeAnimationSlot(int index)
 {
 	/* 0x11-byte records at 0xf8a520 (DATA TODO: no Gold name yet). */

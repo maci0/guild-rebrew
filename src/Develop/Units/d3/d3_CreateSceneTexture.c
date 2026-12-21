@@ -3,6 +3,7 @@
 void* d3_AllocTextureSlot(int c, int* out);
 void* m_alloc(int, int);
 
+/* ADDRESS: GOLDDE 0x00461230 */
 int d3_CreateSceneTexture(
 	char* name,
 	int texSize,

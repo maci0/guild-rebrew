@@ -62,6 +62,7 @@ char d3_SampleHeightmap(float*, float*, int*, int*, float*);
 
 /* ADDRESS: GOLDTL 0x00408540 */
 /* ADDRESS: GOLDDETL 0x004076e0 */
+/* ADDRESS: GOLDDE 0x004079b0 */
 int ch_ReplanBlockedPath(int character, int blocker_count, int* blockers)
 {
 	float* path_end_position;

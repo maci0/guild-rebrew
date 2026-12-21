@@ -36,6 +36,7 @@ void d2_SetFormVisibility(int, int);
 int io_AppendText(char*, ...);
 
 /* ADDRESS: GOLDDETL 0x0056dcc0 */
+/* ADDRESS: GOLDDE 0x0057f690 */
 void d2_UpdateDealSummaryLog(char* w)
 {
 	int i;

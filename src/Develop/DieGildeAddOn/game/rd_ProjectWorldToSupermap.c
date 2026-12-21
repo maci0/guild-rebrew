@@ -5,6 +5,7 @@
 /* ADDRESS: GOLD 0x004bd710 */
 /* ADDRESS: GOLDTL 0x004bdfb0 */
 /* ADDRESS: GOLDDETL 0x004abb30 */
+/* ADDRESS: GOLDDE 0x004bd710 */
 void rd_ProjectWorldToSupermap(float* ox, float* oy, float* position, char* object, char** ctx)
 {
 	float v[4];

@@ -3,6 +3,7 @@
 
 /* ADDRESS: GOLDTL 0x005356b0 */
 /* ADDRESS: GOLDDETL 0x0051df10 */
+/* ADDRESS: GOLDDE 0x0052fb50 */
 void main_ExitToFrameHandler(int handler_fn)
 {
 	int i;

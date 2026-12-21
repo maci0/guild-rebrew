@@ -7,6 +7,7 @@
 /* Inferred name. */
 /* ADDRESS: GOLDTL 0x004c9ee0 */
 /* ADDRESS: GOLDDETL 0x004b76c0 */
+/* ADDRESS: GOLDDE 0x004c9340 */
 int cm_ExCreateCutsceneEntry(char* command, char* result)
 {
 	unsigned int payload[69];

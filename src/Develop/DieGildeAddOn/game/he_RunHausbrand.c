@@ -77,6 +77,7 @@ void cm_RequestPlayAnimation(int, char*, int);
 
 /* ADDRESS: GOLDTL 0x0056cfc0 */
 /* ADDRESS: GOLDDETL 0x00552fc0 */
+/* ADDRESS: GOLDDE 0x005649b0 */
 void he_RunHausbrand(char* action)
 {
 	BUILDING_RECORD* e;

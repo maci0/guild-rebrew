@@ -1,7 +1,7 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d2.v1/rgb.h"
-#include "Develop/Units/m_alloc/m_alloc.h"
 #include "Develop/Units/d2.v1/shp_shape_header.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 
 #include <string.h>
 
@@ -35,6 +35,7 @@ short d2_PackColorForPixelFormat(unsigned char r, unsigned char g, unsigned char
    and return a right-sized copy. */
 /* ADDRESS: GOLD 0x00479f30 */
 /* ADDRESS: GOLDTL 0x00477590 */
+/* ADDRESS: GOLDDE 0x00479f40 */
 unsigned int* shp_GrabBit24(
 	int originX,
 	int originY,
@@ -176,6 +177,7 @@ unsigned int* shp_GrabBit24(
    header and return a right-sized copy. */
 /* ADDRESS: GOLD 0x0047a450 */
 /* ADDRESS: GOLDTL 0x00477ae0 */
+/* ADDRESS: GOLDDE 0x0047a460 */
 unsigned int* shp_GrabBit24NoRS(int x, int y, int width, int height, char* pixels, char spriteMode, int stride)
 {
 	unsigned int* working_shape;
@@ -273,6 +275,7 @@ unsigned int* shp_GrabBit24NoRS(int x, int y, int width, int height, char* pixel
 
 /* ADDRESS: GOLD 0x0047ab20 */
 /* ADDRESS: GOLDTL 0x004781e0 */
+/* ADDRESS: GOLDDE 0x0047ab30 */
 unsigned int* shp_GrabBit16(int x, int y, int width, int height, int srcBuf, char flags, int srcPitch)
 {
 	char* shapeBuf;
@@ -417,6 +420,7 @@ unsigned int* shp_GrabBit16(int x, int y, int width, int height, int srcBuf, cha
 
 /* ADDRESS: GOLD 0x0047c0d0 */
 /* ADDRESS: GOLDTL 0x00479330 */
+/* ADDRESS: GOLDDE 0x0047c0e0 */
 int shp_Convert24To16(char* raw)
 {
 	register int _dummy_reg_32 = 0;

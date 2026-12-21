@@ -18,6 +18,7 @@ typedef struct {
 /* clang-format on */
 
 /* ADDRESS: GOLDDETL 0x0040b130 */
+/* ADDRESS: GOLDDE 0x0040b400 */
 CH_ACTION* ch_CreateQueuedAction(char* e, void (*done)(CH_ACTION* t), unsigned char level, int kind, ...)
 {
 	CH_ACTION* t;

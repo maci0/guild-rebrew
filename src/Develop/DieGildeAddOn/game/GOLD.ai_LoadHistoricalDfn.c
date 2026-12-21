@@ -29,6 +29,7 @@ void m_FreeTracked(void* p);
 /* Loads /gamedata/ai/historical.dfn into the two record tables; on any
  * failure both tables are freed and emptied and -1 is returned. */
 /* ADDRESS: GOLD 0x004acae0 */
+/* ADDRESS: GOLDDE 0x004acae0 */
 int ai_LoadHistoricalDfn(void* tArg)
 {
 	int magic;
@@ -73,7 +74,8 @@ int ai_LoadHistoricalDfn(void* tArg)
 	for (i = 0; i < ((Table*) tArg)->n_first; i++) {
 		if (vfs_ReadData((char*) &((Table*) tArg)->first[i].id, 4, 1, f) <= 0 ||
 			vfs_ReadData((char*) &((Table*) tArg)->first[i].begin, 4, 1, f) <= 0 ||
-			vfs_ReadData((char*) &((Table*) tArg)->first[i].end, 4, 1, f) <= 0 || vfs_ReadData(((Table*) tArg)->first[i].nname, 0x10, 1, f) <= 0 ||
+			vfs_ReadData((char*) &((Table*) tArg)->first[i].end, 4, 1, f) <= 0 ||
+			vfs_ReadData(((Table*) tArg)->first[i].nname, 0x10, 1, f) <= 0 ||
 			vfs_ReadData(((Table*) tArg)->first[i].vname, 0x10, 1, f) <= 0) {
 			goto fail_close;
 		}
@@ -82,7 +84,8 @@ int ai_LoadHistoricalDfn(void* tArg)
 		if (vfs_ReadData((char*) &((Table*) tArg)->second[i].id, 4, 1, f) <= 0 ||
 			vfs_ReadData((char*) &((Table*) tArg)->second[i].begin, 4, 1, f) <= 0 ||
 			vfs_ReadData((char*) &((Table*) tArg)->second[i].end, 4, 1, f) <= 0 ||
-			vfs_ReadData(((Table*) tArg)->second[i].nname, 0x10, 1, f) <= 0 || vfs_ReadData(((Table*) tArg)->second[i].vname, 0x10, 1, f) <= 0) {
+			vfs_ReadData(((Table*) tArg)->second[i].nname, 0x10, 1, f) <= 0 ||
+			vfs_ReadData(((Table*) tArg)->second[i].vname, 0x10, 1, f) <= 0) {
 			goto fail_close;
 		}
 	}

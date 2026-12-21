@@ -15,6 +15,7 @@ extern int g_fc2930[4];
 
 /* ADDRESS: GOLDDETL 0x0043c460 */
 /* ADDRESS: GOLD 0x00448a50 */
+/* ADDRESS: GOLDDE 0x00448a50 */
 void d3_RenderDefaultFrame(void)
 {
 	if (d3_Initialized == 0) {

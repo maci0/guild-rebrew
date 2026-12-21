@@ -33,6 +33,7 @@ void cm_RequestSysMessage(char kind, char* data);
 /* ADDRESS: GOLD 0x004c3680 */
 /* ADDRESS: GOLDTL 0x004c3ff0 */
 /* ADDRESS: GOLDDETL 0x004b1a00 */
+/* ADDRESS: GOLDDE 0x004c3680 */
 int cm_FlushCommandQueue(void)
 {
 	if (cm_ClientPacketQueueHead == 0) {
@@ -71,6 +72,7 @@ int cm_FlushCommandQueue(void)
 /* ADDRESS: GOLD 0x004c3ef0 */
 /* ADDRESS: GOLDTL 0x004c4860 */
 /* ADDRESS: GOLDDETL 0x004b2270 */
+/* ADDRESS: GOLDDE 0x004c3ef0 */
 void cm_SetGameSpeedSetting(unsigned int speed)
 {
 	char buf[0x7c];
@@ -88,6 +90,7 @@ void cm_SetGameSpeedSetting(unsigned int speed)
 /* ADDRESS: GOLD 0x004c45c0 */
 /* ADDRESS: GOLDTL 0x004c4f30 */
 /* ADDRESS: GOLDDETL 0x004b2940 */
+/* ADDRESS: GOLDDE 0x004c45c0 */
 int cm_RequestAllocRaum(unsigned char id, int value, ALLOC_RAUM_BLK* block, unsigned short extra)
 {
 	ALLOC_RAUM_MSG msg;
@@ -113,6 +116,7 @@ int cm_RequestAllocRaum(unsigned char id, int value, ALLOC_RAUM_BLK* block, unsi
 /* ADDRESS: GOLD 0x004c4880 */
 /* ADDRESS: GOLDTL 0x004c51f0 */
 /* ADDRESS: GOLDDETL 0x004b2c00 */
+/* ADDRESS: GOLDDE 0x004c4880 */
 int cm_SendSellObjekt(int targetId, int buildingId, short itemId, int amount, char marketId, int flags)
 {
 	char buf[0x9c];
@@ -130,6 +134,7 @@ int cm_SendSellObjekt(int targetId, int buildingId, short itemId, int amount, ch
 /* ADDRESS: GOLD 0x004c5510 */
 /* ADDRESS: GOLDTL 0x004c5fd0 */
 /* ADDRESS: GOLDDETL 0x004b3890 */
+/* ADDRESS: GOLDDE 0x004c5510 */
 void cm_RequestDestroyBuilding(int value)
 {
 	char buf[0x9c];
@@ -142,6 +147,7 @@ void cm_RequestDestroyBuilding(int value)
 /* ADDRESS: GOLD 0x004c6320 */
 /* ADDRESS: GOLDTL 0x004c6ea0 */
 /* ADDRESS: GOLDDETL 0x004b46a0 */
+/* ADDRESS: GOLDDE 0x004c6320 */
 void cm_SendClearObjektResources(char* source)
 {
 	char buf[0x9c];

@@ -6,6 +6,7 @@ typedef struct {
 void gm_AddTime(char*, int, int, int);
 
 /* ADDRESS: GOLDDETL 0x00542950 */
+/* ADDRESS: GOLDDE 0x00554820 */
 void he_InitAction0x07Kugel(char* e)
 {
 	*(Rec14*) (e + 0x52) = *(Rec14*) (e + 0x44);

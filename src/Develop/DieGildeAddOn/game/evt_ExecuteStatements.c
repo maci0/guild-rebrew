@@ -32,7 +32,6 @@ struct stack_4291c0 {
 	struct frame_4291c0 f[1];
 };
 
-
 void evt_LogScriptError(char* g, int h, const char* msg);
 void evt_RequestScriptExit(char* g);
 void evt_ExecuteCommand(int);
@@ -42,6 +41,7 @@ void evt_EnterFunction(char*, int);
  * the running flag at g+0x124 clears. */
 /* ADDRESS: GOLDTL 0x004291c0 */
 /* ADDRESS: GOLDDETL 0x00423be0 */
+/* ADDRESS: GOLDDE 0x0042a8f0 */
 int evt_ExecuteStatements(char* g)
 {
 	struct tok_4291c0 t;

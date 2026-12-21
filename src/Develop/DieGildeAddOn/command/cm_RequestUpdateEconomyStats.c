@@ -9,6 +9,7 @@
 /* ADDRESS: GOLD 0x004c5800 */
 /* ADDRESS: GOLDTL 0x004c62c0 */
 /* ADDRESS: GOLDDETL 0x004b3b80 */
+/* ADDRESS: GOLDDE 0x004c5800 */
 void cm_RequestUpdateEconomyStats(void* src)
 {
 	char buf[0x9c];

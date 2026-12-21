@@ -1,6 +1,7 @@
 extern unsigned short io_KeyTranslateTable[];
 
 /* ADDRESS: GOLDDETL 0x00410270 */
+/* ADDRESS: GOLDDE 0x00410560 */
 char io_TranslateKeyCode(int shift, int ctrl, int alt, char key)
 {
 	int k;

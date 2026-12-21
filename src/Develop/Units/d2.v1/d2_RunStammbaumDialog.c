@@ -78,6 +78,7 @@ extern char str_Special_Stammbaum[18];
 
 /* ADDRESS: GOLDTL 0x005d0660 */
 /* ADDRESS: GOLDDETL 0x005b1ec0 */
+/* ADDRESS: GOLDDE 0x005c4150 */
 void d2_RunStammbaumDialog(int wurzel_entity_id, int baum_anzeige_flags, int titel_text_token, int frame_loop_flags)
 {
 	char text_buf[768];

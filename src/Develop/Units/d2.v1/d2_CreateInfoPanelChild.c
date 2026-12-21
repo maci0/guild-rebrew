@@ -11,6 +11,7 @@ int d2_CreateChildWindow(short x, short y, short width, short height, unsigned i
 int d2_AddElementToWindow(short x, short y, int image, int window);
 void io_AppendText(int text);
 /* ADDRESS: GOLD 0x005ba310 */
+/* ADDRESS: GOLDDE 0x005ba1c0 */
 void d2_CreateInfoPanelChild(int parent, short x, short y, unsigned int index, int text)
 {
 	int* p;

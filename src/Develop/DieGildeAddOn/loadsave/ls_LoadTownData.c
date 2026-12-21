@@ -1,16 +1,16 @@
 extern char* txt_TextEntries[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/season_slots.h"
+#include "Develop/DieGildeAddOn/loadsave/loadsave.h"
 
 #include <string.h>
-
-#include "Develop/DieGildeAddOn/loadsave/loadsave.h"
 int sprintf(char* buf, const char* fmt, ...);
 int txt_FindEntryIndex(const char* name);
 
 /* ADDRESS: GOLD 0x0051f0b0 */
 /* ADDRESS: GOLDTL 0x00524040 */
 /* ADDRESS: GOLDDETL 0x0050d310 */
+/* ADDRESS: GOLDDE 0x0051f080 */
 int ls_LoadTownData(void* stream)
 {
 	char town_info_text_key[256];

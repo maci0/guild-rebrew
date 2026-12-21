@@ -75,6 +75,7 @@ int d2_GetControlValue(int slot);
 int main_RunFrameLoop(int a0, unsigned int flags);
 void d2_FreeWindowSlot(int index);
 /* ADDRESS: GOLD 0x005c8050 */
+/* ADDRESS: GOLDDE 0x005c7f00 */
 void d2_RunStadtStatistikDialog(void)
 {
 	unsigned char colors[15];
@@ -309,7 +310,15 @@ void d2_RunStadtStatistikDialog(void)
 		STATS_VALUE_058 = 1;
 		d2_SetElementValue(n, mask);
 		for (j = 0; j < 10; j++) {
-			((void (*)(int, int, int, int, unsigned char, unsigned char, unsigned char)) d2_DrawLine)(STATS_WINDOW_WIDTH - 1, row * 30 + 9 + j, STATS_WINDOW_WIDTH - 0xb, row * 30 + 9 + j, colors[row * 3], colors[row * 3 + 1], colors[row * 3 + 2]);
+			((void (*)(int, int, int, int, unsigned char, unsigned char, unsigned char)) d2_DrawLine)(
+				STATS_WINDOW_WIDTH - 1,
+				row * 30 + 9 + j,
+				STATS_WINDOW_WIDTH - 0xb,
+				row * 30 + 9 + j,
+				colors[row * 3],
+				colors[row * 3 + 1],
+				colors[row * 3 + 2]
+			);
 		}
 	}
 	d2_DialogButtonAction = -1;

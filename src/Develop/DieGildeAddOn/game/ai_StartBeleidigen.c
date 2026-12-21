@@ -18,6 +18,7 @@ int ai_SelectPrivTarget(int forwarded_arg, int entity, int unused, Msg* a, Msg* 
 /* ADDRESS: GOLDTL 0x0049cf80 */
 /* ADDRESS: GOLD 0x0049d540 */
 /* ADDRESS: GOLDDETL 0x0048b9c0 */
+/* ADDRESS: GOLDDE 0x0049d550 */
 int ai_StartBeleidigen(int parent_method, int entity, int k, Msg* out1, Msg* out2)
 {
 	Msg a;

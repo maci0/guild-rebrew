@@ -17,6 +17,7 @@ ENTITY_TABLE_ENTRY* gm_GetEntityTableEntry(char* entity);
 /* ADDRESS: GOLD 0x004d3d10 */
 /* ADDRESS: GOLDTL 0x004d5110 */
 /* ADDRESS: GOLDDETL 0x004c2060 */
+/* ADDRESS: GOLDDE 0x004d3d10 */
 int gm_TransferAndSellAssets(char* bld1, char* bld2, char* entity, char* otherEntity)
 {
 	char* p1;

@@ -13,6 +13,7 @@ void cut_CancelActorActions(void*);
 /* ADDRESS: GOLD 0x004cc7b0 */
 /* ADDRESS: GOLDTL 0x004cd330 */
 /* ADDRESS: GOLDDETL 0x004bab10 */
+/* ADDRESS: GOLDDE 0x004cc7b0 */
 int cm_ExDispatchCutsceneAction(unsigned char* command, char* result)
 {
 	char* e;

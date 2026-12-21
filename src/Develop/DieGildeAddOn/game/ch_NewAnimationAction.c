@@ -7,6 +7,7 @@
 void ch_ExecPlayAnimation(void);
 
 /* ADDRESS: GOLDDETL 0x00405550 */
+/* ADDRESS: GOLDDE 0x00405810 */
 char* ch_NewAnimationAction(int a1, char* s, int a3, float a4)
 {
 	CH_ACTION_RECORD* e;

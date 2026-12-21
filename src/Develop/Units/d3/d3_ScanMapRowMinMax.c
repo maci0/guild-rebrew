@@ -7,6 +7,7 @@ typedef struct {
 
 int d3_ScanMapRowMinMax(Map* map, int* lo, int* hi, int x0, int x1, int y);
 /* ADDRESS: GOLDDETL 0x00411d90 */
+/* ADDRESS: GOLDDE 0x00412000 */
 int d3_ScanMapRowMinMax(Map* map, int* lo, int* hi, int x0, int x1, int y)
 {
 	int tmp;
@@ -74,6 +75,7 @@ extern float flt_1;
 /* ADDRESS: GOLDTL 0x00413870 */
 /* ADDRESS: GOLDDETL 0x00411e20 */
 /* ADDRESS: GOLD 0x00412090 */
+/* ADDRESS: GOLDDE 0x00412090 */
 int d3_ComputeTriangleHeightRange(void* obj, void* a, void* b, void* c, void* d, void* e)
 {
 	GOLDTL_TileMap* map;
@@ -101,15 +103,15 @@ int d3_ComputeTriangleHeightRange(void* obj, void* a, void* b, void* c, void* d,
 	float dx;
 	float dy;
 
-	map = (GOLDTL_TileMap*)obj;
+	map = (GOLDTL_TileMap*) obj;
 	sx = flt_1_0 / map->cell_x;
-	l.ax = (((float*)c)[0] - map->base_x) * sx;
+	l.ax = (((float*) c)[0] - map->base_x) * sx;
 	sy = flt_1_0 / map->cell_z;
-	ay = (((float*)c)[2] - map->base_z) * sy;
-	l.bx = (((float*)d)[0] - map->base_x) * sx;
-	l.by = (((float*)d)[2] - map->base_z) * sy;
-	cx = (((float*)e)[0] - map->base_x) * sx;
-	cy = (((float*)e)[2] - map->base_z) * sy;
+	ay = (((float*) c)[2] - map->base_z) * sy;
+	l.bx = (((float*) d)[0] - map->base_x) * sx;
+	l.by = (((float*) d)[2] - map->base_z) * sy;
+	cx = (((float*) e)[0] - map->base_x) * sx;
+	cy = (((float*) e)[2] - map->base_z) * sy;
 
 	if (ay > l.by) {
 		t = l.ax;
@@ -145,50 +147,50 @@ int d3_ComputeTriangleHeightRange(void* obj, void* a, void* b, void* c, void* d,
 	if (l.ax >= map->stride && l.bx >= map->stride && cx >= map->stride) {
 		return 1;
 	}
-	*(int*)&d = 0xff;
-	*(int*)&e = 0;
+	*(int*) &d = 0xff;
+	*(int*) &e = 0;
 	if (ay == l.by) {
 		if (ay == cy) {
 			hit = ((l.ax < l.bx ? l.ax : l.bx) < cx ? (l.ax < l.bx ? l.ax : l.bx) : cx);
-			left = (float)hit;
+			left = (float) hit;
 			hit = ((l.ax > l.bx ? l.ax : l.bx) > cx ? (l.ax > l.bx ? l.ax : l.bx) : cx);
-			right = (float)hit;
-			hit = d3_ScanMapRowMinMax((Map*)map, (int*)&d, (int*)&e, left, right, ay);
+			right = (float) hit;
+			hit = d3_ScanMapRowMinMax((Map*) map, (int*) &d, (int*) &e, left, right, ay);
 		}
 		else {
-			left = (float)l.ax;
-			l.tmp = (float)l.bx;
-			hit = d3_ScanMapRowMinMax((Map*)map, (int*)&d, (int*)&e, left, l.tmp, ay);
-			dx = (float)(cx - l.ax);
-			dy = (float)(cy - ay);
+			left = (float) l.ax;
+			l.tmp = (float) l.bx;
+			hit = d3_ScanMapRowMinMax((Map*) map, (int*) &d, (int*) &e, left, l.tmp, ay);
+			dx = (float) (cx - l.ax);
+			dy = (float) (cy - ay);
 			l.slope_a = dx / dy;
 			slope_b = ((double) (cx - l.bx) / (double) (cy - l.by));
 			left += l.slope_a;
 			right = slope_b + l.tmp;
 			for (y = ay + 1; y <= cy; y++) {
-				hit &= d3_ScanMapRowMinMax((Map*)map, (int*)&d, (int*)&e, left, right, y);
+				hit &= d3_ScanMapRowMinMax((Map*) map, (int*) &d, (int*) &e, left, right, y);
 				left += l.slope_a;
 				right += slope_b;
 			}
 		}
 	}
 	else {
-		left = (float)l.ax;
-		dx = (float)(cx - l.ax);
-		dy = (float)(cy - ay);
+		left = (float) l.ax;
+		dx = (float) (cx - l.ax);
+		dy = (float) (cy - ay);
 		l.slope_a = dx / dy;
-		right = (float)l.ax;
+		right = (float) l.ax;
 		slope_b = ((double) (l.bx - l.ax) / (double) (l.by - ay));
 		hit = 1;
 		for (y = ay; y <= l.by; y++) {
-			hit &= d3_ScanMapRowMinMax((Map*)map, (int*)&d, (int*)&e, left, right, y);
+			hit &= d3_ScanMapRowMinMax((Map*) map, (int*) &d, (int*) &e, left, right, y);
 			left += l.slope_a;
 			right += slope_b;
 		}
 		slope_b = ((double) (cx - l.bx) / (double) (cy - l.by));
-		right = (float)l.bx - slope_b;
+		right = (float) l.bx - slope_b;
 		for (; y <= cy; y++) {
-			hit &= d3_ScanMapRowMinMax((Map*)map, (int*)&d, (int*)&e, left, right, y);
+			hit &= d3_ScanMapRowMinMax((Map*) map, (int*) &d, (int*) &e, left, right, y);
 			left += l.slope_a;
 			right += slope_b;
 		}
@@ -196,7 +198,7 @@ int d3_ComputeTriangleHeightRange(void* obj, void* a, void* b, void* c, void* d,
 	if (hit != 0) {
 		return hit;
 	}
-	*(float*)a = (float)(*(int*)&d) * map->height_scale + map->base_y;
-	*(float*)b = (float)(*(int*)&e) * map->height_scale + map->base_y;
+	*(float*) a = (float) (*(int*) &d) * map->height_scale + map->base_y;
+	*(float*) b = (float) (*(int*) &e) * map->height_scale + map->base_y;
 	return hit;
 }

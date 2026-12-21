@@ -10,6 +10,7 @@ int sb_StartVoice(int o, int a, int b);
 /* clang-format on */
 
 /* ADDRESS: GOLDDETL 0x0040fdc0 */
+/* ADDRESS: GOLDDE 0x004100b0 */
 int PlaySample3D(int* a, int* b, int* c, int* d)
 {
 	int o;

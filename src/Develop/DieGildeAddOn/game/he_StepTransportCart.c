@@ -56,6 +56,7 @@ void d2_RunTradeInventoryPanel(void*, int);
 
 /* ADDRESS: GOLDDETL 0x00543980 */
 /* ADDRESS: GOLD 0x005555a0 */
+/* ADDRESS: GOLDDE 0x00555350 */
 void he_StepTransportCart(char* action)
 {
 	BUILDING_RECORD* transit_building;

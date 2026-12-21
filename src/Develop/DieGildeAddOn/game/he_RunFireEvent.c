@@ -31,6 +31,7 @@ void cm_SendCopyEntityData(char*);
  * target, state 2 drops that target and reports the removal, state 3
  * re-resolves an existing target and copies its clock position. States -2
  * and -1 share the release body. */
+/* ADDRESS: GOLDDE 0x005644e0 */
 void he_RunFireEvent(char* a0)
 {
 	int zero;

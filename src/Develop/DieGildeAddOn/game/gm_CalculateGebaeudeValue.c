@@ -7,6 +7,7 @@ unsigned short* gm_QueryEntities(int container_id, int arg_count, ...);
 float eval_ObjektPreis2Credits(int, unsigned char);
 
 /* ADDRESS: GOLD 0x00509b40 */
+/* ADDRESS: GOLDDE 0x00509b10 */
 int gm_CalculateGebaeudeValue(unsigned char* building, int condition_percent)
 {
 	unsigned char* row;

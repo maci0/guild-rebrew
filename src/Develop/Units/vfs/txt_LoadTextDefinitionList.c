@@ -17,6 +17,7 @@ extern int hst_CommandlineErrorFlag;
 int txt_LoadTextPointerTable(const char*);
 
 /* ADDRESS: GOLD 0x0042c9c0 */
+/* ADDRESS: GOLDDE 0x0042c9c0 */
 int txt_LoadTextDefinitionList(const char* path)
 {
 	FILE* stream;

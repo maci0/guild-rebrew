@@ -13,6 +13,7 @@ extern char shp_ActivePalette[];
 
 /* ADDRESS: GOLDTL 0x00479110 */
 /* ADDRESS: GOLD 0x0047beb0 */
+/* ADDRESS: GOLDDE 0x0047bec0 */
 int shp_Convert8To16(char* raw)
 {
 	int* src;

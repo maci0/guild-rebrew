@@ -6,6 +6,7 @@
 /* clang-format on */
 
 /* ADDRESS: GOLDDETL 0x00402520 */
+/* ADDRESS: GOLDDE 0x004027b0 */
 void ch_UpdateCharacterObjectPositions(void)
 {
 	void** p;

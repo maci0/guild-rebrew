@@ -64,6 +64,7 @@ extern int gm_AllEntitiesControllable;
 /* ADDRESS: GOLDTL 0x0056b700 */
 /* ADDRESS: GOLDDETL 0x00551700 */
 /* ADDRESS: GOLD 0x005633d0 */
+/* ADDRESS: GOLDDE 0x005630f0 */
 void he_RunUeberfall(char* obj)
 {
 #if defined(REBREW_GOLD)

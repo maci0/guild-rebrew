@@ -11,6 +11,7 @@ void d3_InvalidateSubTreeFlags(char*, int);
 
 /* ADDRESS: GOLDDETL 0x00411820 */
 /* ADDRESS: GOLD 0x00411b00 */
+/* ADDRESS: GOLDDE 0x00411b00 */
 int d3_ClearSlotAnimation(char* sceneObject, int animationName)
 {
 	int i;

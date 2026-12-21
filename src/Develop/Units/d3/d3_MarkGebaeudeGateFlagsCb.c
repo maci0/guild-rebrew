@@ -8,6 +8,7 @@
 #include <string.h>
 /* clang-format on */
 
+/* ADDRESS: GOLDDE 0x00511700 */
 char d3_MarkGebaeudeGateFlagsCb(char* sceneObj)
 {
 	unsigned char* proto;

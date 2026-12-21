@@ -6,6 +6,7 @@
 /* ADDRESS: GOLD 0x004c5bc0 */
 /* ADDRESS: GOLDTL 0x004c6680 */
 /* ADDRESS: GOLDDETL 0x004b3f40 */
+/* ADDRESS: GOLDDE 0x004c5bc0 */
 int cm_RequestChTalkAction(char* actorName, int destX, int destY, char* targetName)
 {
 	char buf[0x9c];

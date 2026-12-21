@@ -7,6 +7,7 @@ void io_FormatTextBuffer(void*, int, ...);
 /* ADDRESS: GOLD 0x004f70f0 */
 /* ADDRESS: GOLDTL 0x004f94e0 */
 /* ADDRESS: GOLDDETL 0x004e52c0 */
+/* ADDRESS: GOLDDE 0x004f70f0 */
 int gm_HandleDrainTargetApPrivilege(char* e, int* s)
 {
 	char* p;

@@ -8,6 +8,7 @@ void io_FormatTextBuffer(void*, int, int);
 void he_PostEntityMessage(int, int, void*, int, int, void*);
 
 /* ADDRESS: GOLDDETL 0x00597140 */
+/* ADDRESS: GOLDDE 0x005a9170 */
 void he_NotifyCrimeRecorded(ENTITY_SLOT* offender, ENTITY_SLOT* recipient)
 {
 	char t;

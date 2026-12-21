@@ -17,6 +17,7 @@ void ch_TakingObject(CH_ACTION* t);
 #endif
 
 /* ADDRESS: GOLDDETL 0x00405bb0 */
+/* ADDRESS: GOLDDE 0x00405e70 */
 int ch_QueueTakeObject(char* e, const char* name, char* src, int param)
 {
 	CH_ACTION* t;

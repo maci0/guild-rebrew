@@ -32,6 +32,7 @@ __declspec(dllimport) int __stdcall WritePrivateProfileStringA(const char*, cons
 /* ADDRESS: GOLDTL 0x005e12d0 */
 /* ADDRESS: GOLDDETL 0x005c2830 */
 /* ADDRESS: GOLD 0x005d4dc0 */
+/* ADDRESS: GOLDDE 0x005d4c70 */
 void io_SaveIniSettings(void)
 {
 	char decimal_value_text[32];

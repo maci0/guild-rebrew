@@ -32,6 +32,7 @@ extern void d2_ToggleMessageFilterFlag(int, int);
 extern void d2_FreeWindowSlot(int);
 
 /* ADDRESS: GOLD 0x005d8060 */
+/* ADDRESS: GOLDDE 0x005d7f10 */
 void d2_ShowTutorialOptionsDialog(void)
 {
 	int window;

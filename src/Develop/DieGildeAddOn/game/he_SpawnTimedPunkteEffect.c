@@ -26,6 +26,7 @@ void d3_CreateObjectParticleEffect(
 
 /* ADDRESS: GOLDTL 0x00557f70 */
 /* ADDRESS: GOLDDETL 0x0053e2d0 */
+/* ADDRESS: GOLDDE 0x0054fc70 */
 void he_SpawnTimedPunkteEffect(BUILDING_RECORD* o)
 {
 	struct EFFECT_RGBA c;

@@ -12,6 +12,7 @@ typedef struct {
 extern Entry lc_BauplatzPrefixes[15];
 
 /* ADDRESS: GOLDDETL 0x0057d7a0 */
+/* ADDRESS: GOLDDE 0x0058f640 */
 int lc_GetBauplatzPrefix(int key, char* out)
 {
 	int i;

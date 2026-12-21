@@ -8,6 +8,7 @@ void gm_AddTime(char*, int, int, int);
 int cm_SendSetHE(int, char*);
 
 /* ADDRESS: GOLDDETL 0x00540df0 */
+/* ADDRESS: GOLDDE 0x005527c0 */
 void he_StartAction0x82SkillModifier(char* e)
 {
 	if ((e[0x78] & 4) == 0) {

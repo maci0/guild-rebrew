@@ -1,4 +1,5 @@
 /* ADDRESS: GOLD 0x005c6770 */
+/* ADDRESS: GOLDDE 0x005c6620 */
 int gm_ComputeWerbungSteps(void)
 {
 	float f60;

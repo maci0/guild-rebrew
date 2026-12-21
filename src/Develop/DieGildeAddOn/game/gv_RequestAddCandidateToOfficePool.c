@@ -20,6 +20,7 @@ typedef struct {
 int gv_EnqueueSlotCommand(void*);
 
 /* ADDRESS: GOLDDETL 0x004de3a0 */
+/* ADDRESS: GOLDDE 0x004f01d0 */
 int gv_RequestAddCandidateToOfficePool(int candidate, BUILDING_RECORD* building, int slot_type, int slot_index)
 {
 	GV_OFFICE_POOL_MSG msg;

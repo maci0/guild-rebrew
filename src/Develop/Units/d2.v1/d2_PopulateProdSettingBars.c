@@ -30,6 +30,7 @@ int io_AppendText(char* format_selector, ...);
 int d2_AddElementToWindow(short x, short y, int image, int window);
 int d2_AddWindowSlider(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int win_id);
 /* ADDRESS: GOLD 0x005c2b60 */
+/* ADDRESS: GOLDDE 0x005c2a10 */
 void d2_PopulateProdSettingBars(int dlg, int* rawList, int* bars, int* icons)
 {
 	int i;

@@ -11,6 +11,7 @@ typedef struct Bone {
 	float b[3];
 } Bone;
 
+/* ADDRESS: GOLDDE 0x00451180 */
 int d3_CalcModelSaveSize(char* m, char* o)
 {
 	int sz;

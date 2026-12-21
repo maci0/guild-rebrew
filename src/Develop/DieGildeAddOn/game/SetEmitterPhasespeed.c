@@ -10,6 +10,7 @@
 /* ADDRESS: GOLDTL 0x004100c0 */
 /* ADDRESS: GOLDDETL 0x0040eec0 */
 /* ADDRESS: GOLD 0x0040f1b0 */
+/* ADDRESS: GOLDDE 0x0040f1b0 */
 int SetEmitterPhasespeed(char** a, int* x, int* y, int* z, int* w, int* v)
 {
 	char* e;

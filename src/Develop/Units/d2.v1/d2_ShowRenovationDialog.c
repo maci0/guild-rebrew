@@ -35,6 +35,7 @@ int main_RunFrameLoop(void*, int);
 /* ADDRESS: GOLDDETL 0x005a49c0 */
 /* ADDRESS: GOLDTL 0x005c2580 */
 /* ADDRESS: GOLD 0x005b6c70 */
+/* ADDRESS: GOLDDE 0x005b6b20 */
 void d2_ShowRenovationDialog(unsigned char* eArg)
 {
 	char* e;

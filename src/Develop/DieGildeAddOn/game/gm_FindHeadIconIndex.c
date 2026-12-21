@@ -9,6 +9,7 @@ extern char str_s_HEAD_i_ICON_bmp[];
 int _strcmpi(const char* a, const char* b);
 
 /* ADDRESS: GOLDDETL 0x004e9940 */
+/* ADDRESS: GOLDDE 0x004fb770 */
 int gm_FindHeadIconIndex(char* name)
 {
 	char base[128];

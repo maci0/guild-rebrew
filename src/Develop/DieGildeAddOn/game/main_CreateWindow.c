@@ -21,6 +21,7 @@ LRESULT CALLBACK main_WindowProc(HWND, UINT, WPARAM, LPARAM);
 #endif
 /* ADDRESS: GOLDDETL 0x00520890 */
 /* ADDRESS: GOLD 0x00532560 */
+/* ADDRESS: GOLDDE 0x005324f0 */
 int main_CreateWindow(HINSTANCE inst, int unused, int windowed)
 {
 	RECT work;

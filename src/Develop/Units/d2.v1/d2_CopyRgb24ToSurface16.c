@@ -4,6 +4,7 @@
 unsigned int d3_PackSurfaceRgb(unsigned char r, unsigned char g, unsigned char b);
 
 /* ADDRESS: GOLD 0x00478bc0 */
+/* ADDRESS: GOLDDE 0x00478bd0 */
 void d2_CopyRgb24ToSurface16(
 	int unused1,
 	int unused2,
@@ -32,6 +33,7 @@ void d2_CopyRgb24ToSurface16(
 }
 
 /* ADDRESS: GOLD 0x00478c40 */
+/* ADDRESS: GOLDDE 0x00478c50 */
 void d2_CopySurface16ToRgb24(
 	int unused1,
 	int unused2,

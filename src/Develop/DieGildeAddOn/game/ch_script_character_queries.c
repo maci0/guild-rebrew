@@ -27,6 +27,7 @@ int CharacterSitting(char** object)
 
 /* ADDRESS: GOLDDETL 0x0040cd40 */
 /* ADDRESS: GOLD 0x0040d010 */
+/* ADDRESS: GOLDDE 0x0040d010 */
 int GetCharacterSubObjectHandle(char** character, int* selector)
 {
 	char* p;

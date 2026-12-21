@@ -28,6 +28,7 @@ void sb_StopVoice(int, int);
 int d3snd_PlaySoundEffect(int, int, int, int);
 
 /* ADDRESS: GOLDDETL 0x00565ee0 */
+/* ADDRESS: GOLDDE 0x005778b0 */
 int d2_ShowTutorialPage(void)
 {
 	int r;

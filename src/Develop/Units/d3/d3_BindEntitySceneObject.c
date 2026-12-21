@@ -13,6 +13,7 @@ void d3_SetSubtreeVisible(char*, int);
 
 /* ADDRESS: GOLD 0x0050d380 */
 /* ADDRESS: GOLDDETL 0x004fb4f0 */
+/* ADDRESS: GOLDDE 0x0050d380 */
 void d3_BindEntitySceneObject(char* obj, unsigned char* ent, int kind)
 {
 	unsigned char* t;

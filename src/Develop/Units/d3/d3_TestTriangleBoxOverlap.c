@@ -4,6 +4,7 @@
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00412640 */
+/* ADDRESS: GOLDDE 0x00412640 */
 int d3_TestTriangleBoxOverlap(float** points, float* boxMin, float* boxMax)
 {
 	float* pointA = points[0];

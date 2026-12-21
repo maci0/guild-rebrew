@@ -35,6 +35,7 @@ typedef struct {
  * emitter's track list. */
 /* ADDRESS: GOLDTL 0x00416540 */
 /* ADDRESS: GOLDDETL 0x00414940 */
+/* ADDRESS: GOLDDE 0x00414ea0 */
 void d3_UpdateSnowFlakes(Ctx_416540* self, float dt)
 {
 	float in[4];

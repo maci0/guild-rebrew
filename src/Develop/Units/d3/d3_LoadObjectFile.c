@@ -14,6 +14,7 @@ void d3_AttachSceneNode(char* object, char* child);
 extern char str_rb[3];
 /* ADDRESS: GOLDTL 0x004488e0 */
 /* ADDRESS: GOLDDETL 0x00440060 */
+/* ADDRESS: GOLDDE 0x0044c3f0 */
 int d3_LoadObjectFile(char* path, void* stream, char* parent)
 {
 	int magic;

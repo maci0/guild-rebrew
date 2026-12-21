@@ -32,6 +32,7 @@ void io_FormatTextBuffer(char*, char*, ...);
 /* clang-format on */
 
 /* ADDRESS: GOLDDETL 0x005ab2b0 */
+/* ADDRESS: GOLDDE 0x005bd470 */
 int d2_PopulateOwnerBuildingList(unsigned short* who, int n, int* arr)
 {
 	int cnt;

@@ -1,5 +1,6 @@
 /* Inferred: nearest-neighbor scaling of an 8-bit surface. */
 /* ADDRESS: GOLD 0x0041ebc0 */
+/* ADDRESS: GOLDDE 0x0041ebc0 */
 void d3_ScaleSurface8(unsigned int* destination, unsigned int* source)
 {
 	unsigned int row;

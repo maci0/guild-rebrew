@@ -14,6 +14,7 @@ extern char str_ob_STADTKASSE[];
 int RegisterStatusText(char*, int, int);
 
 /* ADDRESS: GOLDDETL 0x0058dc30 */
+/* ADDRESS: GOLDDE 0x0059fca0 */
 void d2_RunStadtkasseMenu(int building)
 {
 	int x;

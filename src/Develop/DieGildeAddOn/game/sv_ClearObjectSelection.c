@@ -20,6 +20,7 @@
 
 /* ADDRESS: GOLDTL 0x005305a0 */
 /* ADDRESS: GOLDDETL 0x00518f20 */
+/* ADDRESS: GOLDDE 0x0052ae40 */
 void sv_ClearObjectSelection(void)
 {
 	int p;

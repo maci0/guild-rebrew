@@ -16,6 +16,7 @@ void m_FreeTracked(void*);
 void d3_ApplyMaterialVertexColors();
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0043d430 */
+/* ADDRESS: GOLDDE 0x0043d430 */
 void d3_ChangeObjectTransparency(char* a, char* b, V43a3f0 c)
 {
 	int* tbl;

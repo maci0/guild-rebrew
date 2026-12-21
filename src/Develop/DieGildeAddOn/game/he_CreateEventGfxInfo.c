@@ -1,8 +1,8 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
-#include "Develop/DieGildeAddOn/game/he_action.h"
-#include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
+#include "Develop/DieGildeAddOn/game/he_action.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern int g_7f4e68[];
 extern char str_he_muenze[];
 extern char str_he_hammer_gold[];
@@ -28,6 +28,7 @@ char* d3_FindSceneObjectGold(char* rootObj, int flags, char* ptr, char* name);
 
 /* ADDRESS: GOLD 0x0053eb10 */
 /* ADDRESS: GOLDDETL 0x0052ced0 */
+/* ADDRESS: GOLDDE 0x0053e8b0 */
 void he_CreateEventGfxInfo(HE_ACTION* event)
 {
 	BUILDING_RECORD* r;

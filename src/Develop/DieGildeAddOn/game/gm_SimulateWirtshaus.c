@@ -30,6 +30,7 @@ void gm_AddTime(int*, int, int, int);
 /* ADDRESS: GOLDTL 0x00555510 */
 /* ADDRESS: GOLD 0x0054d4b0 */
 /* ADDRESS: GOLDDETL 0x0053b8c0 */
+/* ADDRESS: GOLDDE 0x0054d260 */
 void gm_SimulateWirtshaus(char* action)
 {
 	struct {

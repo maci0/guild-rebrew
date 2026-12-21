@@ -34,6 +34,7 @@ extern unsigned int d3_TextureBankCount;
 void d3_ReleaseTexture(D3_TEXTURE_DETACH_RECORD*);
 
 /* ADDRESS: GOLDDETL 0x004522d0 */
+/* ADDRESS: GOLDDE 0x00461610 */
 void* d3_DetachAndReleaseTexture(D3_TEXTURE_DETACH_RECORD* texture, char include_animation_frames)
 {
 	void* detached_texture;

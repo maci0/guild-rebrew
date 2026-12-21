@@ -4,6 +4,7 @@ extern char SelectTextureSet(void* e, void* o, unsigned char lod, char refresh);
 
 /* ADDRESS: GOLDTL 0x004fdcf0 */
 /* ADDRESS: GOLDDETL 0x004e9770 */
+/* ADDRESS: GOLDDE 0x004fb5a0 */
 void d3_UpdateEntityTextureVariant(int* entityRecord)
 {
 	char* sceneObject;

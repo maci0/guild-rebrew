@@ -45,6 +45,7 @@ void* gm_SearchTable67(int);
 int io_AppendText(char*, ...);
 
 /* ADDRESS: GOLDDETL 0x005ab170 */
+/* ADDRESS: GOLDDE 0x005bd330 */
 void d2_PopulateKreditCards(unsigned short* who, int max, Row* rows, int dlg, int n)
 {
 	char* list[9];

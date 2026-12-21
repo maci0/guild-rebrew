@@ -15,6 +15,7 @@ struct POLITICIANS_SLOT {
 /* ADDRESS: GOLD 0x00551510 */
 /* ADDRESS: GOLDTL 0x005595e0 */
 /* ADDRESS: GOLDDETL 0x0053f940 */
+/* ADDRESS: GOLDDE 0x005512c0 */
 void he_InitPoliticians(char* o)
 {
 	int i;

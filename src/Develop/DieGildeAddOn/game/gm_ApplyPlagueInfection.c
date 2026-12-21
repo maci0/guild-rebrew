@@ -8,7 +8,6 @@ typedef struct {
 } S0c;
 /* SIZE 0xc */
 
-
 int gm_GetKindRecord(int k, S0c* s);
 unsigned short gm_RandomMod(unsigned short n);
 /* clang-format off */
@@ -18,6 +17,7 @@ void cm_AppendPacketFieldDelta(int a, int b, int c, int* v);
 void cm_RequestChangeAttribute(void);
 
 /* ADDRESS: GOLDDETL 0x004f3610 */
+/* ADDRESS: GOLDDE 0x00505440 */
 float gm_ApplyPlagueInfection(char* p)
 {
 	S0c s;

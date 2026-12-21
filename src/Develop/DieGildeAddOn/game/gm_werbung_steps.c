@@ -16,6 +16,7 @@ int gm_CheckPrivilege(int, char*, int);
 /* gm_GetEntityAge: float of short [0x7f4caa + (a&0xffff)*540]. */
 /* ADDRESS: GOLDTL 0x00508e80 */
 /* ADDRESS: GOLDDETL 0x004f4000 */
+/* ADDRESS: GOLDDE 0x00505e30 */
 float gm_GetEntityAge(int a)
 {
 #ifdef REBREW_GOLD

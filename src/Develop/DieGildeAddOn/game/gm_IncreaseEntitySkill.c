@@ -7,6 +7,7 @@ extern float g_665368;
 float gm_RandomFloat01(void);
 
 /* ADDRESS: GOLDDETL 0x005be4e0 */
+/* ADDRESS: GOLDDE 0x005d08c0 */
 int gm_IncreaseEntitySkill(unsigned char* e, int idx)
 {
 	int cur;

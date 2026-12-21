@@ -11,6 +11,7 @@ void sb_LoadEntry(char* bank, char* sample);
 /* ADDRESS: GOLDDETL 0x0041f480 */
 /* ADDRESS: GOLD 0x00426190 */
 /* ADDRESS: GOLDTL 0x00422600 */
+/* ADDRESS: GOLDDE 0x00426190 */
 Voice* sb_PreparePrioritizedVoice(char* bank, const char* name, int variation_index)
 {
 	Voice* voice;

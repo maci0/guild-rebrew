@@ -29,6 +29,7 @@ extern void d2_DrawSpriteFromSet(int x, int y, int surface, int sprite_set, int 
 
 /* ADDRESS: GOLDTL 0x00532bd0 */
 /* ADDRESS: GOLDDETL 0x0051b4c0 */
+/* ADDRESS: GOLDDE 0x0052d480 */
 void d2_DrawCameraScrollArrows(void)
 {
 	int rightState = 0;

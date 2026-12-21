@@ -12,6 +12,7 @@ void cm_RequestChangeAttribute(void);
 
 /* ADDRESS: GOLDTL 0x00495890 */
 /* ADDRESS: GOLDDETL 0x00484350 */
+/* ADDRESS: GOLDDE 0x00495ee0 */
 void ai_RollNpcActionFlags(void)
 {
 	int flags;

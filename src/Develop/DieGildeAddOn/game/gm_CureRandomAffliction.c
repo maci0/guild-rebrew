@@ -6,6 +6,7 @@ void cm_AppendPacketFieldDelta(int a, int b, int off, unsigned int* v);
 void cm_RequestChangeAttribute(void);
 
 /* ADDRESS: GOLDDETL 0x004f3a10 */
+/* ADDRESS: GOLDDE 0x00505840 */
 int gm_CureRandomAffliction(char* o)
 {
 	int has[8];

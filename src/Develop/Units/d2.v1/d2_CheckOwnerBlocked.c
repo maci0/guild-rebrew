@@ -6,6 +6,7 @@ void io_FormatTextBuffer(void*, int, ...);
 int d2_ShowModalMessageBox(void*, int);
 
 /* ADDRESS: GOLDDETL 0x0050f270 */
+/* ADDRESS: GOLDDE 0x00520fe0 */
 int d2_CheckOwnerBlocked(void* entity)
 {
 	char buf[0x100];

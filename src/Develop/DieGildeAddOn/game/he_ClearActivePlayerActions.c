@@ -27,6 +27,7 @@ void he_FreeAction(char*);
 void cm_SendCopyEntityData(struct msg*);
 
 /* ADDRESS: GOLDDETL 0x0052f710 */
+/* ADDRESS: GOLDDE 0x005410f0 */
 void he_ClearActivePlayerActions(void)
 {
 	struct msg m;

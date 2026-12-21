@@ -55,6 +55,7 @@ typedef struct {
 /* ADDRESS: GOLDTL 0x00529160 */
 /* ADDRESS: GOLD 0x005242a0 */
 /* ADDRESS: GOLDDETL 0x00512370 */
+/* ADDRESS: GOLDDE 0x00524260 */
 void he_AssignActionSlot(BUILDING_RECORD* activeRec, char* sceneObj, int index, unsigned char* newShown)
 {
 	ENTITY_RECORD_VIEW* slot;

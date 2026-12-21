@@ -37,6 +37,7 @@ void cm_RequestCopyEntityData(int, int, int, int);
 void he_PostEntityMessage(int, int, char*, int, int, int);
 
 /* ADDRESS: GOLDDETL 0x005be740 */
+/* ADDRESS: GOLDDE 0x005d0b20 */
 int gm_ObjGrantAffinity25(unsigned char* obj, int* arg)
 {
 	Req req;

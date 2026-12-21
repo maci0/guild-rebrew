@@ -7,6 +7,7 @@ extern Slot170_7731b8 gm_CannonTowers[8];
 /* clang-format on */
 
 /* ADDRESS: GOLDDETL 0x004dc0a0 */
+/* ADDRESS: GOLDDE 0x004eded0 */
 int gm_LookupSlot170ByKey(int selectedKey)
 {
 	int i;

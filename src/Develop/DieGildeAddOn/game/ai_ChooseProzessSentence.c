@@ -7,6 +7,7 @@ float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned 
 
 /* ADDRESS: GOLDTL 0x00493ce0 */
 /* ADDRESS: GOLDDETL 0x00482b30 */
+/* ADDRESS: GOLDDE 0x004946c0 */
 int ai_ChooseProzessSentence(unsigned short* judge_entity, char* trial_record)
 {
 	GM_LAW_ENTRY law_entry;

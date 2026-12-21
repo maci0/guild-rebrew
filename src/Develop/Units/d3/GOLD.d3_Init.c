@@ -73,6 +73,7 @@ extern int d3_ObjectBasePathDir;
  * used an inline asm copy macro, and no MSVC 6 memcpy spelling emits this
  * sequence (docs/handwritten-asm.md). */
 /* ADDRESS: GOLD 0x0043bc20 */
+/* ADDRESS: GOLDDE 0x0043bc20 */
 char d3_Init(D3_GOLD_INIT_CONFIG* cfg, int a2, int a3)
 {
 	unsigned char* p;

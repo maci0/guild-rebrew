@@ -3,6 +3,7 @@
 int gm_QueryEntities(int, int, int, int);
 void* gm_NextEntityQueryMatch(void);
 
+/* ADDRESS: GOLDDE 0x00509e30 */
 int gm_SumContainerGold(int containerId)
 {
 	int total;

@@ -50,6 +50,7 @@ typedef struct D2_CONTROL_TL {
 #endif
 
 /* ADDRESS: GOLDDETL 0x00516de0 */
+/* ADDRESS: GOLDDE 0x00528d90 */
 void d2_OpenTransporterInfoPanel(unsigned short* e)
 {
 	unsigned short* parent;

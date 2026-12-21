@@ -14,6 +14,7 @@ void m_FreeTracked(char*);
  * nodes. */
 /* ADDRESS: GOLDTL 0x004030e0 */
 /* ADDRESS: GOLDDETL 0x00402610 */
+/* ADDRESS: GOLDDE 0x004028a0 */
 int ch_DestroyCharacter(char* obj)
 {
 	int i = 0;

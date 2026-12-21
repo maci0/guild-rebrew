@@ -46,6 +46,7 @@ void he_FreeAction(char* e);
 #endif
 /* ADDRESS: GOLDTL 0x0057b390 */
 /* ADDRESS: GOLDDETL 0x005611f0 */
+/* ADDRESS: GOLDDE 0x00572bf0 */
 void he_RunAction0x93(char* e)
 {
 	int count;

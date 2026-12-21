@@ -16,6 +16,7 @@ unsigned short gm_RandomMod(unsigned short);
 /* clang-format on */
 
 /* ADDRESS: GOLDDETL 0x005538c0 */
+/* ADDRESS: GOLDDE 0x005652b0 */
 void he_StartWeatherStorm(char* u)
 {
 	int i;

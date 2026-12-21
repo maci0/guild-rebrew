@@ -44,6 +44,7 @@ int sprintf(char*, char*, ...);
 /* ADDRESS: GOLDTL 0x00489250 */
 /* ADDRESS: GOLDDETL 0x00478120 */
 /* ADDRESS: GOLD 0x00489ca0 */
+/* ADDRESS: GOLDDE 0x00489cb0 */
 void ai_MeisterCollectTrans(ENTITY_SLOT* e)
 {
 	BUILDING_RECORD* found;

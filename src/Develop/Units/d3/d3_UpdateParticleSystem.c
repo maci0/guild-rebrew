@@ -21,6 +21,7 @@
  * update ran; P+0x20 bit 1 is set when no active particle was updated. */
 /* ADDRESS: GOLDTL 0x00416d50 */
 /* ADDRESS: GOLDDETL 0x00415150 */
+/* ADDRESS: GOLDDE 0x004156a0 */
 char d3_UpdateParticleSystem(unsigned char* P, int pos)
 {
 	unsigned char* P_local = P;
@@ -56,7 +57,8 @@ char d3_UpdateParticleSystem(unsigned char* P, int pos)
 				*(float*) E * *(float*) E + *(float*) (E + 4) * *(float*) (E + 4) +
 				*(float*) (E + 8) * *(float*) (E + 8)
 			);
-			if (!((float) sqrt(vz * vz + vy * vy + vx * vx) <= *(float*) (P_local + 0xc)) || !(nlen > *(float*) (P_local + 0x14))) {
+			if (!((float) sqrt(vz * vz + vy * vy + vx * vx) <= *(float*) (P_local + 0xc)) ||
+				!(nlen > *(float*) (P_local + 0x14))) {
 				*(float*) (E + 4) = *(float*) (E + 4) - f * *(float*) (P_local + 0x1c);
 			}
 			else {
@@ -115,10 +117,12 @@ char d3_UpdateParticleSystem(unsigned char* P, int pos)
 		}
 		*(float*) (E + 0x40) += *(float*) (P_local + 8);
 		*(float*) (E + 4) = -(*(float*) (P_local + 4) - *(float*) (P_local + 0xc));
-		*(float*) E = (rand() * 3.0518509e-05f) * ((2.0f * *(float*) (P_local + 0xc)) + (2.0f * *(float*) (P_local + 0xc))) -
-					  (2.0f * *(float*) (P_local + 0xc));
-		*(float*) (E + 8) = (rand() * 3.0518509e-05f) * ((2.0f * *(float*) (P_local + 0xc)) + (2.0f * *(float*) (P_local + 0xc))) -
-							(2.0f * *(float*) (P_local + 0xc));
+		*(float*) E =
+			(rand() * 3.0518509e-05f) * ((2.0f * *(float*) (P_local + 0xc)) + (2.0f * *(float*) (P_local + 0xc))) -
+			(2.0f * *(float*) (P_local + 0xc));
+		*(float*) (E + 8) =
+			(rand() * 3.0518509e-05f) * ((2.0f * *(float*) (P_local + 0xc)) + (2.0f * *(float*) (P_local + 0xc))) -
+			(2.0f * *(float*) (P_local + 0xc));
 		*(float*) E *= ratio;
 		*(float*) (E + 4) *= ratio;
 		*(int*) (E + 0x4c) = *(int*) (P_local + D3_PARTICLE_COLOR_OFFSET);

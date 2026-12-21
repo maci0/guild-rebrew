@@ -24,6 +24,7 @@ extern char s_67fb50[];
 
 /* ADDRESS: GOLDTL 0x004aaa60 */
 /* ADDRESS: GOLDDETL 0x00498da0 */
+/* ADDRESS: GOLDDE 0x004aa940 */
 int aip_ExecPamphlet(char* actor, int a2, char* x)
 {
 	char msg[0xf8];
@@ -55,6 +56,7 @@ int aip_ExecPamphlet(char* actor, int a2, char* x)
 
 /* ADDRESS: GOLDTL 0x004aab30 */
 /* ADDRESS: GOLDDETL 0x00498e70 */
+/* ADDRESS: GOLDDE 0x004aaa10 */
 int aip_ExecDrohen(char* actor, int a2, char* x)
 {
 	char msg[0xf8];
@@ -86,6 +88,7 @@ int aip_ExecDrohen(char* actor, int a2, char* x)
 
 /* ADDRESS: GOLDTL 0x004aac00 */
 /* ADDRESS: GOLDDETL 0x00498f40 */
+/* ADDRESS: GOLDDE 0x004aaae0 */
 int aip_ExecAnschwaerzen(char* actor, int a2, char* x)
 {
 	char msg[0xf8];

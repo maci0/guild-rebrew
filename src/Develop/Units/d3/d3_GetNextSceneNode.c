@@ -1,4 +1,5 @@
 /* ADDRESS: GOLD 0x00438c30 */
+/* ADDRESS: GOLDDE 0x00438c30 */
 char* d3_GetNextSceneNode(char* node)
 {
 	int mode;

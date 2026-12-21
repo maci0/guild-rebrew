@@ -19,6 +19,7 @@ char d3_VisitSceneObjectsUntilStopped(
 
 /* Inferred: Gold rebuilds the light mask and three levels of triangle flags. */
 /* ADDRESS: GOLD 0x00441860 */
+/* ADDRESS: GOLDDE 0x00441860 */
 void d3_RebuildFloorLightMask(D3_FLOOR_GOLD* self)
 {
 	char* context[2];

@@ -1,6 +1,7 @@
 extern char g_9a3825[];
 
 /* ADDRESS: GOLDDETL 0x004e17e0 */
+/* ADDRESS: GOLDDE 0x004f3610 */
 int gs_CollectStraftatenByState(int state, int* out)
 {
 	int count;

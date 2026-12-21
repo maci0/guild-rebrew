@@ -96,6 +96,7 @@ extern char str_Menu_CHOOSEHISTORY[19];
 extern unsigned char hst_HistoryTextActive;
 /* ADDRESS: GOLDTL 0x0053dc20 */
 /* ADDRESS: GOLDDETL 0x00524ec0 */
+/* ADDRESS: GOLDDE 0x00536980 */
 int d2_RunChooseHistoryDialog(void)
 {
 #if defined(REBREW_GOLD)

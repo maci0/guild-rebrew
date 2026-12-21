@@ -12,6 +12,7 @@ typedef struct {
 } D3_DISTANCE_VERTEX;
 
 /* ADDRESS: GOLDDETL 0x0042e970 */
+/* ADDRESS: GOLDDE 0x00434d00 */
 float d3_GetMaxVertexDistance(D3_DISTANCE_VERTEX* vertices, int vertex_count)
 {
 	float max_distance_squared;
@@ -36,6 +37,7 @@ void d3_NormalizeVector(float*);
 void d3_CalculateTriangleNormal(float*, float*, float*, float*);
 /* Inferred name; native Gold mesh layout uses full-width face indices. */
 /* ADDRESS: GOLD 0x00434d60 */
+/* ADDRESS: GOLDDE 0x00434d60 */
 void d3_BuildMorphFrameNormals(D3_ANIM* anim, D3_MESH* mesh)
 {
 	float* points;

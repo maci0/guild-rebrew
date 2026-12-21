@@ -11,6 +11,7 @@ void d2_ShowTownOverviewOverlay(void);
 void d2_MarkDialogFormControls(int);
 void main_RunFrameLoop(int, int);
 /* ADDRESS: GOLD 0x005d71d0 */
+/* ADDRESS: GOLDDE 0x005d7080 */
 void d2_RunTownViewReturn(void)
 {
 	unsigned char* node;

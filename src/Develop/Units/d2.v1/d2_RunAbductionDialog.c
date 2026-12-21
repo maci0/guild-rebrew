@@ -21,6 +21,7 @@ extern void d2_AttemptThiefRescue(char*);
 extern void ch_DestroyCharacter(int);
 
 /* ADDRESS: GOLD 0x005a5d10 */
+/* ADDRESS: GOLDDE 0x005a5bc0 */
 void d2_RunAbductionDialog(char* record, char* universe)
 {
 	char* entity;

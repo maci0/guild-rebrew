@@ -54,6 +54,7 @@ void d2_UnlockSurface(Tex* tex);
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x004796b0 */
+/* ADDRESS: GOLDDE 0x004796c0 */
 int d2_ClearSurface(char* surface)
 {
 	unsigned int effects[25];

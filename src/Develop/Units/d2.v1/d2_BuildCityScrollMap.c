@@ -139,6 +139,7 @@ extern char* d3_ActiveCamera;
 /* ADDRESS: GOLDTL 0x005b0230 */
 /* ADDRESS: GOLDDETL 0x00594c30 */
 /* ADDRESS: GOLD 0x005a6e00 */
+/* ADDRESS: GOLDDE 0x005a6cb0 */
 void d2_BuildCityScrollMap(char* town)
 {
 	ScrollSlot* slot;

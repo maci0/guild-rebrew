@@ -7,6 +7,7 @@
 
 /* Inferred Gold name; native twin is GoldTL 4210a0. */
 /* ADDRESS: GOLD 0x00424c80 */
+/* ADDRESS: GOLDDE 0x00424c80 */
 int nt_ReceivePacketFragments(void)
 {
 	unsigned int recv_result;
@@ -101,7 +102,12 @@ int nt_ReceivePacketFragments(void)
 			goto purge;
 		}
 		if ((*(char*) pkt == ' ') && (*(unsigned char*) (pkt + 0x10) == 0x0e)) {
-			sprintf(buf, "nt_Recv(): Received Sync, cmd->Count is %li, LastRequCnt is %li", aseq = *(int*) (pkt + 8), nt_LastRecvSequence);
+			sprintf(
+				buf,
+				"nt_Recv(): Received Sync, cmd->Count is %li, LastRequCnt is %li",
+				aseq = *(int*) (pkt + 8),
+				nt_LastRecvSequence
+			);
 			pkt = nt_RecvBuffer;
 			goto purge;
 		}

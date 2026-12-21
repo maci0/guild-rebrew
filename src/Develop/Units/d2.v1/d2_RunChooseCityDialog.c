@@ -122,6 +122,7 @@ extern char str_wimpel_STADTTURM[];
 #endif
 /* ADDRESS: GOLDTL 0x0053ed60 */
 /* ADDRESS: GOLDDETL 0x00525880 */
+/* ADDRESS: GOLDDE 0x00537230 */
 int d2_RunChooseCityDialog(int unused, int network)
 {
 	struct {

@@ -5,6 +5,7 @@
 int amt_ApplyForOffice(int, int);
 
 /* ADDRESS: GOLDDETL 0x00485aa0 */
+/* ADDRESS: GOLDDE 0x00497630 */
 int ai_RunAmtsbewerbung(int entity, char* request)
 {
 	if (*request != 0xa) {

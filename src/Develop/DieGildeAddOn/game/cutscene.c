@@ -6,6 +6,7 @@ extern char cut_Cutscenes[];
 char* cut_FindCutsceneById(int);
 
 /* ADDRESS: GOLDDETL 0x004d3360 */
+/* ADDRESS: GOLDDE 0x004e5180 */
 void cut_FreeCutscene(int id)
 {
 	char* cutscene;
@@ -33,6 +34,7 @@ void cut_FreeAllCutscenes(void)
 #endif
 
 /* ADDRESS: GOLDDETL 0x004d3390 */
+/* ADDRESS: GOLDDE 0x004e51b0 */
 int cut_AddParticipant(int id, int v)
 {
 	char* p;
@@ -57,6 +59,7 @@ int cut_AddParticipant(int id, int v)
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 /* ADDRESS: GOLDDETL 0x004d33f0 */
+/* ADDRESS: GOLDDE 0x004e5210 */
 int cut_RemoveParticipant(int a, int b)
 {
 	unsigned char* s;

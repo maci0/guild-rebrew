@@ -6,6 +6,7 @@ void d3_BuildViewMatrix(char*, char*, int, float*);
 
 /* Inferred name: view-space normals in native 0x50-byte vertex records. */
 /* ADDRESS: GOLD 0x004598c0 */
+/* ADDRESS: GOLDDE 0x004598d0 */
 void d3_TransformMeshNormalsToView(char* object, char* mesh)
 {
 	float matrix[16];

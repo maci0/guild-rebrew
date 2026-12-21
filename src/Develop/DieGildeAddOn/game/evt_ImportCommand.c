@@ -22,6 +22,7 @@ int evt_FindCommand(const char*);
 /* evt_ImportCommand: registers a script command with its argument types. */
 /* ADDRESS: GOLDTL 0x00429ed0 */
 /* ADDRESS: GOLDDETL 0x004248a0 */
+/* ADDRESS: GOLDDE 0x0042b5b0 */
 int evt_ImportCommand(const char* name, void* fn, int flags, int nargs, ...)
 {
 	int i;

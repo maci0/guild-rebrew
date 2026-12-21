@@ -20,6 +20,7 @@ void d2_ShowModalMessageBox(int, int);
 void d2_RunProduktionDialog(char*);
 
 /* ADDRESS: GOLDDETL 0x00570790 */
+/* ADDRESS: GOLDDE 0x005821d0 */
 void d2_RunAlchemistMenu(char* a, char* b)
 {
 	int book;

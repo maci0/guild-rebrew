@@ -21,6 +21,7 @@ void d2_OpenTargetPicker(Desc*, int, int, void*);
 void d2_RunStraftatAccuseDialog(void);
 
 /* ADDRESS: GOLDDETL 0x005a2e70 */
+/* ADDRESS: GOLDDE 0x005b4fb0 */
 void d2_OpenStraftatAccusePicker(void)
 {
 	Desc d;

@@ -7,6 +7,7 @@
 /* ADDRESS: GOLD 0x004c46d0 */
 /* ADDRESS: GOLDTL 0x004c5040 */
 /* ADDRESS: GOLDDETL 0x004b2a50 */
+/* ADDRESS: GOLDDE 0x004c46d0 */
 int cm_SendAllocClientSpieler(
 	int motherId,
 	int fatherId,

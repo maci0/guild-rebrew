@@ -21,6 +21,7 @@ void evt_RegisterVariable(const char*, void*, ...);
 /* Registers the sound script commands and constants. */
 /* ADDRESS: GOLDTL 0x00411130 */
 /* ADDRESS: GOLDDETL 0x0040ff30 */
+/* ADDRESS: GOLDDE 0x00410220 */
 void evt_RegisterSoundCommands(void)
 {
 	evt_ImportCommand("LoadSampleBank", LoadSampleBank, 1, 1, 6);

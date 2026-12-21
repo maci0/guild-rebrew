@@ -5,6 +5,7 @@
 /* ADDRESS: GOLD 0x004ae030 */
 /* ADDRESS: GOLDTL 0x004ae170 */
 /* ADDRESS: GOLDDETL 0x0049c490 */
+/* ADDRESS: GOLDDE 0x004ae030 */
 int gm_IsSlotLivingPerson(int slot)
 {
 	unsigned char c;
@@ -26,6 +27,7 @@ int gm_IsSlotLivingPerson(int slot)
 /* ADDRESS: GOLD 0x004ae120 */
 /* ADDRESS: GOLDTL 0x004ae260 */
 /* ADDRESS: GOLDDETL 0x0049c580 */
+/* ADDRESS: GOLDDE 0x004ae120 */
 int gm_IsSlotActiveBuilding(int slot)
 {
 	int o;

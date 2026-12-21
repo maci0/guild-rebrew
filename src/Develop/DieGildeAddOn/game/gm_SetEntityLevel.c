@@ -9,6 +9,7 @@ extern int d2_BuildingUiRefreshNeeded;
 /* clang-format on */
 
 /* ADDRESS: GOLDDETL 0x004f2960 */
+/* ADDRESS: GOLDDE 0x00504790 */
 void gm_SetEntityLevel(int id, int nk)
 {
 	unsigned char* o;

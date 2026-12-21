@@ -2,6 +2,7 @@
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 
 /* ADDRESS: GOLDDETL 0x005aae90 */
+/* ADDRESS: GOLDDE 0x005bd060 */
 int d2_ClampAmountToRange(int lo, int v, int n, int* out)
 {
 	int hi;

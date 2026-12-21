@@ -7,6 +7,7 @@ void he_ApplyZigeunerBetrothal(int, int);
 void he_SendZigeunerMsg9e(int, int);
 
 /* ADDRESS: GOLDDETL 0x00561d00 */
+/* ADDRESS: GOLDDE 0x005736d0 */
 void he_DispatchZigeunerEvent(int actor, int target, int kind)
 {
 	if (kind == 0) {

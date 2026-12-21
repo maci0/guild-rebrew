@@ -9,6 +9,7 @@ typedef struct D3_FLOOR_CACHE_SLOT {
 } D3_FLOOR_CACHE_SLOT;
 
 /* ADDRESS: GOLD 0x0043f270 */
+/* ADDRESS: GOLDDE 0x0043f270 */
 void d3_ShutdownFloorTileCache(void)
 {
 	unsigned int slot_index;

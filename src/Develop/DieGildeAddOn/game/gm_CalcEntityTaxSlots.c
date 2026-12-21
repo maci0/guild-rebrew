@@ -15,6 +15,7 @@ int amt_CheckZunftTaxLaw(int k);
 
 /* ADDRESS: GOLDTL 0x004fcb50 */
 /* ADDRESS: GOLDDETL 0x004e8680 */
+/* ADDRESS: GOLDDE 0x004fa4b0 */
 int gm_CalcEntityTaxSlots(unsigned short id, int* out, int flag)
 {
 	int offset;

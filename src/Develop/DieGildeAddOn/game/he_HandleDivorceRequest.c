@@ -8,6 +8,7 @@ unsigned char* gm_LookupEntityRecordById(int id);
 void io_FormatTextBuffer(void*, int, ...);
 
 /* ADDRESS: GOLDDETL 0x004e39d0 */
+/* ADDRESS: GOLDDE 0x004f5800 */
 int he_HandleDivorceRequest(unsigned char* entity, int* request)
 {
 	int i;

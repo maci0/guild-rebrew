@@ -53,6 +53,7 @@ void d3_SetObjectRotation(char*, int*);
 /* ADDRESS: GOLDTL 0x004143b0 */
 /* ADDRESS: GOLDDETL 0x00412960 */
 /* ADDRESS: GOLD 0x00412a70 */
+/* ADDRESS: GOLDDE 0x00412a70 */
 int d3_AlignObjectToTerrain(char* self, int arg1, int arg2)
 {
 	S143b0Box box;

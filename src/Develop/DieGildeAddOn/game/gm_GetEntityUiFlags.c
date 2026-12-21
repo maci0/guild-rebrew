@@ -10,6 +10,7 @@ BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int, int, int);
 /* ADDRESS: GOLDTL 0x00506380 */
 /* ADDRESS: GOLD 0x00503530 */
 /* ADDRESS: GOLDDETL 0x004f1700 */
+/* ADDRESS: GOLDDE 0x00503530 */
 int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short* object, int actor)
 {
 	unsigned char* rec;

@@ -6,6 +6,7 @@
 
 /* ADDRESS: GOLDTL 0x004907c0 */
 /* ADDRESS: GOLDDETL 0x0047f670 */
+/* ADDRESS: GOLDDE 0x00491200 */
 int ai_EvaluateConfessionLaw(char* entity, int unused, int* out)
 {
 	GM_LAW_ENTRY st;

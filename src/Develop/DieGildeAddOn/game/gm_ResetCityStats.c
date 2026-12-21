@@ -15,6 +15,7 @@ extern GRAPH_SAMPLE gm_CityHistorySamples[16];
 /* clang-format on */
 
 /* ADDRESS: GOLDDETL 0x004e6470 */
+/* ADDRESS: GOLDDE 0x004f82a0 */
 void gm_ResetCityStats(void)
 {
 	memset(&gm_DisasterState, 0, 36);

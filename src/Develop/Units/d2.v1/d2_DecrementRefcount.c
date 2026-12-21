@@ -3,6 +3,7 @@ extern char* d2_FileObjTable;
 #include "Develop/Units/Error/error_message.h"
 
 /* ADDRESS: GOLD 0x0046cab0 */
+/* ADDRESS: GOLDDE 0x0046cac0 */
 void d2_DecrementRefcount(int i)
 {
 	char* e;

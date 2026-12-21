@@ -7,6 +7,7 @@ extern char* evt_CurrentScript;
 void evt_LogScriptError(void*, int, char*);
 
 /* ADDRESS: GOLDDETL 0x0040c060 */
+/* ADDRESS: GOLDDE 0x0040c330 */
 int GetCharacterHandle(int* character_name)
 {
 	char error_message[0x80];

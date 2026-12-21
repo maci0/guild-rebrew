@@ -130,6 +130,7 @@ typedef struct Master47de Master47de;
 
 /* ADDRESS: GOLDTL 0x0047f6b0 */
 /* ADDRESS: GOLDDETL 0x0046e660 */
+/* ADDRESS: GOLDDE 0x004801f0 */
 void ai_RunResourceMaster(Master47de* master)
 {
 	register char* prod_slot;

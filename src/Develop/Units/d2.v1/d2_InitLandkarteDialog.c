@@ -39,6 +39,7 @@ int io_AppendText(char*, ...);
 
 /* ADDRESS: GOLDDETL 0x005957d0 */
 /* ADDRESS: GOLD 0x005a79f0 */
+/* ADDRESS: GOLDDE 0x005a78a0 */
 int d2_InitLandkarteDialog(MsgBox* m)
 {
 #if defined(REBREW_GOLD)

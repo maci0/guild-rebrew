@@ -65,6 +65,7 @@ int he_PickNearestWirtshaus(char*, int, char**, int*, int*);
 
 /* ADDRESS: GOLDTL 0x00567590 */
 /* ADDRESS: GOLDDETL 0x0054d5d0 */
+/* ADDRESS: GOLDDE 0x0055efc0 */
 void he_RunDailyRoutine(char* action)
 {
 	char* p;
@@ -95,8 +96,7 @@ void he_RunDailyRoutine(char* action)
 			if ((p[0x11] != 0 || p[0x10] != 0) && *(int*) (p + 0x18) != 0 && *(int*) (p + 0x30) != 0 &&
 				(*(unsigned int*) (p + 0x74) & 0x1000) == 0 && he_GetEntityReturnTarget(p - 0x154, &out1, &out2) != 0) {
 				if (out1 != *(int*) (*(int*) (p + 0x30) + 0x2c)) {
-					if (gm_CheckEntityType(*(char**) (p + 0x18)) != 0 ||
-						*(int*) (*(int*) (p + 0x18) + 0x61) == 0) {
+					if (gm_CheckEntityType(*(char**) (p + 0x18)) != 0 || *(int*) (*(int*) (p + 0x18) + 0x61) == 0) {
 						cm_RequestCancelEntityEvent(*(int*) (p - 0x150));
 						cm_RequestChrMoveToUniverse(*(int*) (p - 0x150), out1, out2, "dummy_EINGANG");
 						cm_RequestChrWalkToDummy(*(int*) (p - 0x150), out1, out2, str_empty);

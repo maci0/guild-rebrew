@@ -11,6 +11,7 @@ void d3_SetNodePosition(char*, float*);
  * the cell type. */
 /* ADDRESS: GOLDTL 0x00407610 */
 /* ADDRESS: GOLDDETL 0x004067b0 */
+/* ADDRESS: GOLDDE 0x00406a70 */
 int ch_AdjustHeightToGround(char* ev)
 {
 	char* map;
@@ -75,6 +76,7 @@ typedef struct PairRun {
 /* ADDRESS: GOLD 0x00406bc0 */
 /* ADDRESS: GOLDTL 0x00407760 */
 /* ADDRESS: GOLDDETL 0x00406900 */
+/* ADDRESS: GOLDDE 0x00406bc0 */
 int ch_DownsamplePath(char* flags, PairRun* src, PathPt* dst, char* scale)
 {
 	int n;

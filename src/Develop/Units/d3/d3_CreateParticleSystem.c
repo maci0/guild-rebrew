@@ -156,6 +156,7 @@ void d3_LoadTextureSurface(SCENE_RESOURCE* resource, int selector);
 void* m_alloc(unsigned int size, const char* file_and_line);
 void d3_InitSceneObject(char* o);
 /* ADDRESS: GOLD 0x00455820 */
+/* ADDRESS: GOLDDE 0x00455830 */
 char* d3_CreateGoldParticleSystem(
 	unsigned int entryCount,
 	char* assetName,

@@ -10,6 +10,7 @@ void d3_BuildTextureMipMaps(void*, int);
 void d3_PrecacheTexture(void*);
 
 /* ADDRESS: GOLD 0x00446180 */
+/* ADDRESS: GOLDDE 0x00446180 */
 int d3_BuildFloorTileTextures(char* object)
 {
 	int created;

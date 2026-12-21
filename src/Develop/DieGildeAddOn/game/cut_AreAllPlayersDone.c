@@ -13,6 +13,7 @@ typedef struct {
 /* clang-format on */
 
 /* ADDRESS: GOLDDETL 0x004d1940 */
+/* ADDRESS: GOLDDE 0x004e3750 */
 int cut_AreAllPlayersDone(unsigned char* cutscene)
 {
 	int i;

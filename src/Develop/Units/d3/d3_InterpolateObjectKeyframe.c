@@ -4,6 +4,7 @@ char d3_SetObjectRotation(char*, float*);
 /* ADDRESS: GOLDTL 0x00445aa0 */
 /* ADDRESS: GOLD 0x00449b20 */
 /* ADDRESS: GOLDDETL 0x0043d830 */
+/* ADDRESS: GOLDDE 0x00449b20 */
 char d3_InterpolateObjectKeyframe(char* interpObj, unsigned int keyIndex, float keyFraction)
 {
 	float newPosition[4];

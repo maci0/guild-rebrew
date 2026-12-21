@@ -14,6 +14,7 @@ CUT_ENTITY_SLOT_MSG* gm_FindOrCreateEntitySlot(char*, char*);
 void cm_SendUpdateCutsceneEntitySlot(int, CUT_ENTITY_SLOT_MSG*);
 
 /* ADDRESS: GOLDDETL 0x004be860 */
+/* ADDRESS: GOLDDE 0x004d0520 */
 void cut_SendExitSlotCommand(char* ctx, char* entity)
 {
 	CUT_ENTITY_SLOT_MSG* s;

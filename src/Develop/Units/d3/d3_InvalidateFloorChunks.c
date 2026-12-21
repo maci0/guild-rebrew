@@ -3,6 +3,7 @@
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00440140 */
+/* ADDRESS: GOLDDE 0x00440140 */
 void d3_InvalidateFloorChunks(char* obj)
 {
 	int row;

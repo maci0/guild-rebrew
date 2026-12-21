@@ -7,6 +7,7 @@
 void he_FreeAction(char*);
 
 /* ADDRESS: GOLDDETL 0x0052bbc0 */
+/* ADDRESS: GOLDDE 0x0053d590 */
 void he_FreeAllActions(void)
 {
 	int i;

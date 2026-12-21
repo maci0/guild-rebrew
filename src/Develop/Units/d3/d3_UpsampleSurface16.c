@@ -1,4 +1,5 @@
 /* ADDRESS: GOLD 0x0041f2b0 */
+/* ADDRESS: GOLDDE 0x0041f2b0 */
 void d3_UpsampleSurface16(unsigned int* destination, unsigned int* source)
 {
 	unsigned int bits;
@@ -168,6 +169,7 @@ L_65:
 
 /* Inferred: interpolation of 24-bit surface pixels. */
 /* ADDRESS: GOLD 0x0041f800 */
+/* ADDRESS: GOLDDE 0x0041f800 */
 void d3_UpsampleSurface24(unsigned int* destination, unsigned int* source)
 {
 	unsigned int row;
@@ -278,6 +280,7 @@ void d3_UpsampleSurface24(unsigned int* destination, unsigned int* source)
 
 /* Inferred: interpolation of masked 32-bit surface pixels. */
 /* ADDRESS: GOLD 0x0041fc00 */
+/* ADDRESS: GOLDDE 0x0041fc00 */
 void d3_UpsampleSurface32(unsigned int* destination, unsigned int* source)
 {
 	unsigned int bits;

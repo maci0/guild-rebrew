@@ -11,6 +11,7 @@ int d3snd_PlaySource(int, int, int, int);
 /* ADDRESS: GOLD 0x005126d0 */
 /* ADDRESS: GOLDTL 0x00515e10 */
 /* ADDRESS: GOLDDETL 0x00500880 */
+/* ADDRESS: GOLDDE 0x005126a0 */
 void d3snd_PlayNamedSceneSound(char* scene_object)
 {
 	char sample_name[0x100];

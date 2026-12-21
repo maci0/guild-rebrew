@@ -5,6 +5,7 @@
 long _ftol(double);
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x004463b0 */
+/* ADDRESS: GOLDDE 0x004463b0 */
 unsigned char d3_GetFloorHeight(
 	int* floor,
 	float* worldPos,
@@ -198,6 +199,7 @@ success:
 #include <math.h>
 /* Inferred: pick from already projected visible floor-grid vertices. */
 /* ADDRESS: GOLD 0x00446750 */
+/* ADDRESS: GOLDDE 0x00446750 */
 int d3_PickProjectedFloorPoint(char* floor, int mouseX, int mouseY, float radius, float* out)
 {
 	float radiusSquared;

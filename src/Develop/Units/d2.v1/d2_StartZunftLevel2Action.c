@@ -20,6 +20,7 @@ void d2_RunCityScrollMapDialog(int, char*, int, void (*)(void), int);
 
 #pragma optimize("y", off)
 /* ADDRESS: GOLDDETL 0x0058eea0 */
+/* ADDRESS: GOLDDE 0x005a0f10 */
 void d2_StartZunftLevel2Action(void)
 {
 	char buf[0x50];

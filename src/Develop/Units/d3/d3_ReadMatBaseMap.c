@@ -4,6 +4,7 @@ char* strrchr(char* s, int c);
 /* ADDRESS: GOLD 0x0044efd0 */
 /* ADDRESS: GOLDTL 0x0044d900 */
 /* ADDRESS: GOLDDETL 0x00443640 */
+/* ADDRESS: GOLDDE 0x0044f030 */
 void d3_ReadMatBaseMap(void* stream, char* ctx)
 {
 	char buf[0x100];

@@ -12,6 +12,7 @@ int main_RunFrameLoop(void*, int);
 int RegisterStatusText(char*, int, int);
 
 /* ADDRESS: GOLDDETL 0x0058dcc0 */
+/* ADDRESS: GOLDDE 0x0059fd30 */
 void d2_RunRathausMenu(void)
 {
 	int kauf;

@@ -13,6 +13,7 @@ void* memcpy(void* dst, const void* src, unsigned int n);
 
 /* ADDRESS: GOLDTL 0x00495690 */
 /* ADDRESS: GOLDDETL 0x00484150 */
+/* ADDRESS: GOLDDE 0x00495ce0 */
 int ai_RunSelectedMethod(int entity_idx)
 {
 	ENTITY_RECORD* entity;

@@ -5,6 +5,7 @@ char* strrchr(char*, int);
 void d3_ValidateTextureDimensions(char*, int);
 
 /* ADDRESS: GOLDDETL 0x00442d90 */
+/* ADDRESS: GOLDDE 0x0044e760 */
 void d3_ParseMatBumpMap(int unused, int* o)
 {
 	char* s;

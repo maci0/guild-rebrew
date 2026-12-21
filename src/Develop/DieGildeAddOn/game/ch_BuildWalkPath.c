@@ -49,6 +49,7 @@ typedef struct {
 /* ADDRESS: GOLD 0x00408690 */
 /* ADDRESS: GOLDTL 0x004094c0 */
 /* ADDRESS: GOLDDETL 0x004083c0 */
+/* ADDRESS: GOLDDE 0x00408690 */
 unsigned int ch_BuildWalkPath(int rec, int gridContext)
 {
 	char buf[0x60];

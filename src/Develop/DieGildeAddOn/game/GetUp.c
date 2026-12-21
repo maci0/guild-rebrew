@@ -7,6 +7,7 @@ void evt_LogScriptError(char* g, int h, const char* msg);
 
 /* ADDRESS: GOLDDETL 0x0040c640 */
 /* ADDRESS: GOLD 0x0040c910 */
+/* ADDRESS: GOLDDE 0x0040c910 */
 int GetUp(char** character, int* animation_name)
 {
 	if (evt_WaitingScriptTask != 0 && *(void**) (evt_WaitingScriptTask + 0x44) == (void*) GetUp) {

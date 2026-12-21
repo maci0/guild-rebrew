@@ -26,6 +26,7 @@ struct HISTORICAL_OFFICE_SLOT {
 /* ADDRESS: GOLD 0x004ace40 */
 /* ADDRESS: GOLDTL 0x004acf60 */
 /* ADDRESS: GOLDDETL 0x0049b2a0 */
+/* ADDRESS: GOLDDE 0x004ace40 */
 void amt_RetireExpiredRulers(void)
 {
 	int out;

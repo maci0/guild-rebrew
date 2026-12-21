@@ -15,6 +15,7 @@ struct VIDEO_COM {
 /* Releases a video's DirectShow interfaces. */
 /* ADDRESS: GOLDTL 0x0041f7f0 */
 /* ADDRESS: GOLDDETL 0x0041c850 */
+/* ADDRESS: GOLDDE 0x00423560 */
 void ReleaseVideoInterfaces(char* video)
 {
 	if (*(struct VIDEO_COM**) (video + 0x140) != 0) {

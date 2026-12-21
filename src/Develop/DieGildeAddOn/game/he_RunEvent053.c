@@ -31,6 +31,7 @@ void cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
 /* ADDRESS: GOLDTL 0x005505b0 */
 /* ADDRESS: GOLD 0x00548600 */
 /* ADDRESS: GOLDDETL 0x00536a10 */
+/* ADDRESS: GOLDDE 0x005483f0 */
 void he_RunEvent053(int a)
 {
 #if defined(REBREW_GOLDDETL)

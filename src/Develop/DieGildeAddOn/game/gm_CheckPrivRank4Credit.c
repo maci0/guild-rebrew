@@ -6,6 +6,7 @@ void io_FormatTextBuffer(void*, int, int);
 void d2_ShowPrivilegMessage(void*, int, int);
 
 /* ADDRESS: GOLDDETL 0x004e3750 */
+/* ADDRESS: GOLDDE 0x004f5580 */
 int gm_CheckPrivRank4Credit(void* entity, void* params)
 {
 	char buf[0x200];

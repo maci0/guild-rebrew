@@ -18,6 +18,7 @@ void d3_TransformPoint(char*, char*, float*);
 /* clang-format on */
 
 /* ADDRESS: GOLDDETL 0x005528f0 */
+/* ADDRESS: GOLDDE 0x005642e0 */
 void he_StartFireEvent(char* u)
 {
 	unsigned short n;

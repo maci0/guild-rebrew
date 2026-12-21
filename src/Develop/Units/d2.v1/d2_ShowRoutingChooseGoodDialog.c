@@ -37,6 +37,7 @@ unsigned int d2_ShowRoutingChooseGoodDialog(BUILDING_RECORD* building, int a1, u
 #endif
 /* ADDRESS: GOLDTL 0x004be560 */
 /* ADDRESS: GOLDDETL 0x004ac0e0 */
+/* ADDRESS: GOLDDE 0x004bdcd0 */
 unsigned int d2_ShowRoutingChooseGoodDialog(BUILDING_RECORD* building, int a1, unsigned int a2)
 {
 	int one;

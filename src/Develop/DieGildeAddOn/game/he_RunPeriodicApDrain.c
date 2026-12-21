@@ -10,6 +10,7 @@ void gm_AddTime(pos14_7f4c00*, int, int, int);
 /* ADDRESS: GOLD 0x005492d0 */
 /* ADDRESS: GOLDTL 0x00551330 */
 /* ADDRESS: GOLDDETL 0x005376e0 */
+/* ADDRESS: GOLDDE 0x00549080 */
 void he_RunPeriodicApDrain(char* e)
 {
 	switch (((HE_ACTION_RECORD*) e)->action_state) {

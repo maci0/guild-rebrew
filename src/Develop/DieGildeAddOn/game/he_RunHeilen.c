@@ -16,6 +16,7 @@ void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, char*);
 void he_FreeAction(char*);
 
 /* ADDRESS: GOLDDETL 0x00553c30 */
+/* ADDRESS: GOLDDE 0x00565620 */
 void he_RunHeilen(char* u)
 {
 	float x;

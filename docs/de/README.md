@@ -19,8 +19,10 @@ translation units, never in copies.
 | `map-exclude.csv` | EN->DE pairs `de_bind_twins.py` leaves unbound, with reasons; the binder skips that exact pair (either side may pair elsewhere) |
 | `map-server-en-de.csv`, `map-server-en-de-native.csv` | server pairs (hash/gap/dup and normalized native bodies) |
 | `map-server-en-de-callee.csv`, `map-server-en-de-review.csv` | additional server pair sources for `de_bind_twins.py` (callee ranks with native; review ranks first) |
+| `map-en-de-gold.csv` | English Gold -> `GildeGold.exe` function pairs (`method`: `body` equal native bodies with operands masked, `order` link order, `review` call-site evidence) |
 | `decisions.md` | decisions, assumptions and open questions for the German targets |
 | `../../db/inventory-GildeGold_TL.exe.json` | German function inventory |
+| `../../db/inventory-GildeGold.exe.json` | German DirectDraw client function inventory |
 
 Maps and inventory come from Lennard's work on the German build (Ghidra export, used with permission).
 `scripts/de_bind_twins.py` binds unbound twins by trying, in rank order
@@ -36,6 +38,16 @@ Historical baseline 2026-11-27 (upstream a66112fe), recorded at the time --
 not current coverage (see `docs/TODO.md` for the current snapshot): 4,141 twins bound, 3,126 byte-identical (132 EXACT, 2,994 RELOC),
 38.3 % of German `.text`. Of the English-matched twins 3,125 of 3,509 match; 364 NEAR_MATCHING and 20 STUB are
 German-specific work. The 505 SIZE_MISMATCH are unfinished in English too.
+
+## GildeGold.exe (module GOLDDE)
+
+The German DirectDraw client, SHA-256 `d6f20fda136cd7ced612b96094e527a137f129543753f0fec0e357f6aecb3074`, belongs at
+`original/de/GildeGold.exe`. It mirrors `Europa1400Gold.exe` (D21). Bind and measure with:
+
+```sh
+uv run --frozen python scripts/de_bind_twins.py --help   # mode `gold`
+uv run --frozen rebrew test --all --target GildeGold.exe
+```
 
 ## Reviewing additional twins and inventory extents
 

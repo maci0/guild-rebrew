@@ -11,6 +11,7 @@ void d3_SetSubtreeVisible(void*, int);
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x004bcb90 */
+/* ADDRESS: GOLDDE 0x004bcb90 */
 void d3_ShowPflanzenMapEntries(void* entries)
 {
 	D3_PFLANZEN_MAP_ENTRY* tab = (D3_PFLANZEN_MAP_ENTRY*) entries;

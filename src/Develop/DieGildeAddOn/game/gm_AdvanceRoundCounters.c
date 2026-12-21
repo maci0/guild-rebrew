@@ -32,6 +32,7 @@ unsigned char* gm_FindNextFilteredEntity(void);
 /* ADDRESS: GOLDTL 0x004fd280 */
 /* ADDRESS: GOLDDETL 0x004e8db0 */
 /* ADDRESS: GOLD 0x004fabe0 */
+/* ADDRESS: GOLDDE 0x004fabe0 */
 void gm_AdvanceRoundCounters(int flag)
 {
 	unsigned char* p;

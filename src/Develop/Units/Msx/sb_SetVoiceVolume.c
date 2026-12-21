@@ -5,6 +5,7 @@ int msx_SetSampleVolume(int sampleHandle, int volume);
 /* ADDRESS: GOLDDETL 0x00420620 */
 /* ADDRESS: GOLD 0x00427330 */
 /* ADDRESS: GOLDTL 0x00423890 */
+/* ADDRESS: GOLDDE 0x00427330 */
 int sb_SetVoiceVolume(int* voice, int volume)
 {
 	SOUND_VOICE* voiceState;

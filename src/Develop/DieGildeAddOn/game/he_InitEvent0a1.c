@@ -8,6 +8,7 @@ void he_FreeAction(char*);
 void gm_GenerateShuffledIndices(int, int*);
 
 /* ADDRESS: GOLDDETL 0x00562b80 */
+/* ADDRESS: GOLDDE 0x00574550 */
 void he_InitEvent0a1(char* u)
 {
 	short kinds[4];

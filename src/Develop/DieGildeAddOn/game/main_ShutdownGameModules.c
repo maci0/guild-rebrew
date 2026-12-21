@@ -14,6 +14,7 @@ void cm_InitCommandQueuePool(void);
  * 0x538220 (47 bytes) and the window procedure at 0x538250. */
 /* ADDRESS: GOLDTL 0x005381a0 */
 /* ADDRESS: GOLDDETL 0x0051fa70 */
+/* ADDRESS: GOLDDE 0x005316d0 */
 void main_ShutdownGameModules(void)
 {
 	io_SaveIniSettings();

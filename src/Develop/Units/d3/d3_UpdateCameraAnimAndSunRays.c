@@ -14,6 +14,7 @@ void d3_FreeObjectAnimation(void*);
 
 /* ADDRESS: GOLD 0x00411c10 */
 /* ADDRESS: GOLDDETL 0x00411930 */
+/* ADDRESS: GOLDDE 0x00411c10 */
 void d3_UpdateCameraAnimAndSunRays(void)
 {
 	if ((*(char**) &d3_ActiveCameraAnimation) != 0) {

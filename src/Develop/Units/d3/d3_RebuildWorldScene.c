@@ -20,6 +20,7 @@ void d3sm_Rebuild(int, int);
 #endif
 
 /* ADDRESS: GOLDDETL 0x004ff980 */
+/* ADDRESS: GOLDDE 0x00511790 */
 void d3_RebuildWorldScene(void)
 {
 	char* e;

@@ -3,6 +3,7 @@
 /* clang-format on */
 
 /* ADDRESS: GOLD 0x005a8440 */
+/* ADDRESS: GOLDDE 0x005a82f0 */
 void d2_DestroyControlPanel(int obj)
 {
 	int* p;

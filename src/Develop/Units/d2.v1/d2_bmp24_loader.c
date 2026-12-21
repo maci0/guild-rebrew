@@ -43,6 +43,7 @@ void d2_UnlockSurface(void* t);
 /* ADDRESS: GOLD 0x00478970 */
 /* ADDRESS: GOLDTL 0x00475830 */
 /* ADDRESS: GOLDDETL 0x00468000 */
+/* ADDRESS: GOLDDE 0x00478980 */
 int d2_ReadBmp24Dimensions(const char* name)
 {
 	BmpInfo bi;

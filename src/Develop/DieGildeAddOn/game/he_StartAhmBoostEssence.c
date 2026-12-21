@@ -13,6 +13,7 @@ unsigned short* gm_QueryEntities(int, int, ...);
 void he_FreeAction(char*);
 
 /* ADDRESS: GOLDDETL 0x0055bfa0 */
+/* ADDRESS: GOLDDE 0x0056d990 */
 void he_StartAhmBoostEssence(char* u)
 {
 	ENTITY_SLOT* h;

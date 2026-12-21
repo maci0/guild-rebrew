@@ -37,6 +37,7 @@ typedef struct {
 
 /* ADDRESS: GOLDTL 0x005845e0 */
 /* ADDRESS: GOLDDETL 0x0056a350 */
+/* ADDRESS: GOLDDE 0x0057bce0 */
 int d2_ChooseTutorial(void)
 {
 	char* menu;

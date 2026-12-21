@@ -10,6 +10,7 @@ void io_FormatTextBuffer(void*, int);
 void he_PostEntityMessage(int, int, void*, int, int, void*);
 
 /* ADDRESS: GOLDDETL 0x00597210 */
+/* ADDRESS: GOLDDE 0x005a9240 */
 void he_NotifyPlagueInfection(ENTITY_SLOT* recipient)
 {
 	char buf[0x40];

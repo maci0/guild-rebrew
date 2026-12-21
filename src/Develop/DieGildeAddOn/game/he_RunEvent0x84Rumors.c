@@ -14,6 +14,7 @@ void gm_AddTime(pos14_7f4c00*, int, int, int);
 void he_FreeAction(char*);
 
 /* ADDRESS: GOLDDETL 0x00556210 */
+/* ADDRESS: GOLDDE 0x00567c00 */
 void he_RunEvent0x84Rumors(char* u)
 {
 	switch (((HE_ACTION_RECORD*) u)->action_state) {

@@ -35,6 +35,7 @@ char* he_fn_Handlung(void);
 /* ADDRESS: GOLDTL 0x004964e0 */
 /* ADDRESS: GOLD 0x00496b00 */
 /* ADDRESS: GOLDDETL 0x00484f80 */
+/* ADDRESS: GOLDDE 0x00496b10 */
 int ai_ScoreBestechung(
 	float* firstScore,
 	float* secondScore,

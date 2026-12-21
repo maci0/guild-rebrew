@@ -47,6 +47,7 @@ void vfs_WriteVec4(int, int*);
 void vfs_WriteVec3(int, int*);
 
 /* ADDRESS: GOLD 0x0044a770 */
+/* ADDRESS: GOLDDE 0x0044a770 */
 void d3_SaveFloor(int stream, char* model)
 {
 	char* name;

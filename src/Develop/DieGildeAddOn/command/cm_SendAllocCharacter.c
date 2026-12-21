@@ -6,6 +6,7 @@
 /* ADDRESS: GOLDTL 0x004c64b0 */
 /* ADDRESS: GOLD 0x004c59f0 */
 /* ADDRESS: GOLDDETL 0x004b3d70 */
+/* ADDRESS: GOLDDE 0x004c59f0 */
 void cm_SendAllocCharacter(
 	char entityType,
 	int buildingId,

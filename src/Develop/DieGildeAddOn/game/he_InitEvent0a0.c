@@ -9,6 +9,7 @@ void gm_AddTime(pos14_7f4c00*, int, int, int);
 int cm_SendSetHE(int, char*);
 
 /* ADDRESS: GOLDDETL 0x00562750 */
+/* ADDRESS: GOLDDE 0x00574120 */
 void he_InitEvent0a0(char* o)
 {
 	if (o[0x78] & 4) {

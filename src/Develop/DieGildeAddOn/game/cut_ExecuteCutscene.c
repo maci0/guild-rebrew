@@ -30,6 +30,7 @@ void cm_AppendCommandSyncField(int a, int b, char* c, int* d);
 
 /* ADDRESS: GOLDTL 0x004e5a00 */
 /* ADDRESS: GOLDDETL 0x004d2250 */
+/* ADDRESS: GOLDDE 0x004e4060 */
 void cut_ExecuteCutscene(int* event)
 {
 #if defined(REBREW_GOLDDETL)

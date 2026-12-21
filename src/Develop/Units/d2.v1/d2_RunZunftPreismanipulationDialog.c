@@ -60,6 +60,7 @@ int main_RunFrameLoop(void*, int);
 /* ADDRESS: GOLD 0x005a1150 */
 /* ADDRESS: GOLDTL 0x005aa480 */
 /* ADDRESS: GOLDDETL 0x0058ef90 */
+/* ADDRESS: GOLDDE 0x005a1000 */
 void d2_RunZunftPreismanipulationDialog(int menu)
 {
 	int sel[3];

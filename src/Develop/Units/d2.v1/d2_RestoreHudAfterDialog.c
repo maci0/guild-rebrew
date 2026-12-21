@@ -12,6 +12,7 @@ void d2_DestroyForm(int);
 void d2_SetFormVisibility(int, int);
 
 /* ADDRESS: GOLDDETL 0x005134e0 */
+/* ADDRESS: GOLDDE 0x00525440 */
 void d2_RestoreHudAfterDialog(void)
 {
 	d2_DestroyForm(d2_PlayerBarFormId);

@@ -20,6 +20,7 @@ void d2_RunDomizilKabinettDialog(int, char*);
 void d2_RunBeweiseFaelschenDialog(int);
 
 /* ADDRESS: GOLDDETL 0x00570bc0 */
+/* ADDRESS: GOLDDE 0x00582600 */
 void d2_RunDomizilKabinettMenu(int entityId, char* msg)
 {
 	int k1;

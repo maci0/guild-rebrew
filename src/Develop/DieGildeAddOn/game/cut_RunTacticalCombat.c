@@ -63,6 +63,7 @@ void gm_UpdateTaskProgress(Slot*);
 
 /* ADDRESS: GOLD 0x004d88c0 */
 /* ADDRESS: GOLDDETL 0x004c6c10 */
+/* ADDRESS: GOLDDE 0x004d88c0 */
 void cut_RunTacticalCombat(int arg)
 {
 	unsigned int last;

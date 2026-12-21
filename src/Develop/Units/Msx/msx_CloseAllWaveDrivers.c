@@ -4,6 +4,7 @@
 /* ADDRESS: GOLDDETL 0x00424ce0 */
 /* ADDRESS: GOLD 0x0042b9f0 */
 /* ADDRESS: GOLDTL 0x0042a350 */
+/* ADDRESS: GOLDDE 0x0042b9f0 */
 int msx_CloseAllWaveDrivers(void)
 {
 	int r = 0;

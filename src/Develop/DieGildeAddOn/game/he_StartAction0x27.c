@@ -13,6 +13,7 @@ void gm_GetBuildingTechEffect(char*, int, int);
 void gm_AddTime(pos14_7f4c00*, int, int, int);
 
 /* ADDRESS: GOLDDETL 0x0054b950 */
+/* ADDRESS: GOLDDE 0x0055d310 */
 void he_StartAction0x27(char* o)
 {
 	char* e;

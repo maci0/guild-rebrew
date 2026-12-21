@@ -2,6 +2,7 @@
 #include "Develop/Units/d3/client_scene_resources.h"
 /* clang-format on */
 /* ADDRESS: GOLD 0x00460dd0 */
+/* ADDRESS: GOLDDE 0x00460de0 */
 void d3_PropagateTextureAliasState(SCENE_RESOURCE* obj)
 {
 	SCENE_RESOURCE* base;

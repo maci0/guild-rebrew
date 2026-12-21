@@ -41,6 +41,7 @@ void d3snd_QueueSound(int code, int bank, char* fmt, int variation, int delay);
 
 /* ADDRESS: GOLDTL 0x00555a80 */
 /* ADDRESS: GOLDDETL 0x0053be30 */
+/* ADDRESS: GOLDDE 0x0054d7d0 */
 void d2_HandleTalentLevelDialog(Panel* p)
 {
 	ENTITY_RECORD* rec;

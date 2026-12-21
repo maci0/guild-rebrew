@@ -8,6 +8,7 @@ extern int d2_ClipBottom;
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0047b340 */
+/* ADDRESS: GOLDDE 0x0047b350 */
 int d2_DrawScaledRleSprite(int x, int y, int* surface, char* sprite, int factor)
 {
 	unsigned int* line_count;

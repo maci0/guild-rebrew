@@ -108,6 +108,7 @@ extern unsigned char* lpGebaeudeINST;
 #endif
 /* ADDRESS: GOLDTL 0x005744c0 */
 /* ADDRESS: GOLDDETL 0x0055a440 */
+/* ADDRESS: GOLDDE 0x0056be30 */
 void gm_HandleHausbau(char* action_record)
 {
 	int buildAction;

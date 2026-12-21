@@ -19,6 +19,7 @@ char d3_SampleHeightmap(float*, float*, int*, int*, float*);
 /* ADDRESS: GOLDTL 0x00413d10 */
 /* ADDRESS: GOLDDETL 0x004122c0 */
 /* ADDRESS: GOLD 0x00412550 */
+/* ADDRESS: GOLDDE 0x00412550 */
 float d3_SampleAverageTerrainHeight(float* pos)
 {
 	char* world;

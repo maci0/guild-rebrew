@@ -19,6 +19,7 @@ extern char str_SetEmitterInitFill_invalid[];
 extern char str_TriggerEmitter_invalid_handle[];
 
 /* ADDRESS: GOLD 0x0040f690 */
+/* ADDRESS: GOLDDE 0x0040f690 */
 int evt_SetEmitterInitFill(EMITTER_INIT_FILL** emitterRef, char* initFillValue)
 {
 	EMITTER_INIT_FILL* emitter;
@@ -33,6 +34,7 @@ int evt_SetEmitterInitFill(EMITTER_INIT_FILL** emitterRef, char* initFillValue)
 }
 
 /* ADDRESS: GOLD 0x0040f800 */
+/* ADDRESS: GOLDDE 0x0040f800 */
 int evt_SetEmitterTriggerOnce(char** emitterRef, unsigned char* triggerOnce)
 {
 	char* emitter;
@@ -47,6 +49,7 @@ int evt_SetEmitterTriggerOnce(char** emitterRef, unsigned char* triggerOnce)
 }
 
 /* ADDRESS: GOLD 0x0040f8a0 */
+/* ADDRESS: GOLDDE 0x0040f8a0 */
 int d3_TriggerEmitter(char** emitterRef)
 {
 	char* emitter;

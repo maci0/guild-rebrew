@@ -9,6 +9,7 @@ void io_FormatTextBuffer(void*, int);
 void he_PostEntityMessage(int, int, void*, int, int, void*);
 
 /* ADDRESS: GOLDDETL 0x00597190 */
+/* ADDRESS: GOLDDE 0x005a91c0 */
 void he_BroadcastPlagueOutbreak(void)
 {
 	char buf[0x100];

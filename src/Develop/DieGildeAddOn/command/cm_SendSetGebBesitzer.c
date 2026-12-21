@@ -4,6 +4,7 @@
 /* ADDRESS: GOLD 0x004c54a0 */
 /* ADDRESS: GOLDTL 0x004c5f60 */
 /* ADDRESS: GOLDDETL 0x004b3820 */
+/* ADDRESS: GOLDDE 0x004c54a0 */
 void cm_SendSetGebBesitzer(int building_id, int new_owner_id, int previous_owner_id)
 {
 	char buf[0x9c];

@@ -18,6 +18,7 @@ void cm_RequestMoveCredits(int destination_entity_id, int source_entity_id, char
 void cm_SendCopyEntityData(char* msg);
 
 /* ADDRESS: GOLDDETL 0x0048f2d0 */
+/* ADDRESS: GOLDDE 0x004a0e60 */
 int ai_RunUpgradeZunft(char* actor, char* primary_order, char* secondary_order)
 {
 	OBJECT_INSTANCE* resolved;

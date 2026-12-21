@@ -6,6 +6,7 @@
 
 /* ADDRESS: GOLDTL 0x004b3db0 */
 /* ADDRESS: GOLDDETL 0x004a20a0 */
+/* ADDRESS: GOLDDE 0x004b3c40 */
 int gm_PickRandomMissionEntry(int key)
 {
 	int n;

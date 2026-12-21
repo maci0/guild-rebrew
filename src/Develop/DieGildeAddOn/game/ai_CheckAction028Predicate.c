@@ -23,6 +23,7 @@ char* gm_StartFilteredEntitySearch(int arg_count, int filter_kind, int id);
 
 /* ADDRESS: GOLDTL 0x004a8ed0 */
 /* ADDRESS: GOLDDETL 0x00497210 */
+/* ADDRESS: GOLDDE 0x004a8db0 */
 int ai_CheckAction028Predicate(char* unused1, char* actor, char* unused3, char* unused4, char* out)
 {
 	int found;

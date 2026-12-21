@@ -4,6 +4,7 @@ int d3_StartCameraFlight(int duration, int count, ...);
 void evt_LogScriptError(char* g, int h, const char* msg);
 
 /* ADDRESS: GOLDDETL 0x0040e460 */
+/* ADDRESS: GOLDDE 0x0040e750 */
 int CameraFlightEnhanced(
 	int* script_duration,
 	int* waypoint_name_1,

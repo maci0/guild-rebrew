@@ -62,6 +62,7 @@ void cm_SendCopyEntityData(struct ProfessionChoiceMessage* packet);
 #define PROFESSION_TEXT (PROFESSION_CONTROL + 0xbc)
 #define PROFESSION_COLOR (*(int*) (PROFESSION_CONTROL + 0x1bc))
 /* ADDRESS: GOLD 0x005cf3b0 */
+/* ADDRESS: GOLDDE 0x005cf260 */
 int d2_ShowChooseProfessionDialog2(void* actor, void* request)
 {
 	ProfessionActorView* actor_view = actor;

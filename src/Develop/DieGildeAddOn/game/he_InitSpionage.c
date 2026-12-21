@@ -45,6 +45,7 @@ int cm_SendSetHE(int, char*);
  * register, three arms give it more slot weight than `o`. */
 /* ADDRESS: GOLDDETL 0x00548360 */
 /* ADDRESS: GOLD 0x00559f70 */
+/* ADDRESS: GOLDDE 0x00559d20 */
 void he_InitSpionage(char* u)
 {
 	Query q;

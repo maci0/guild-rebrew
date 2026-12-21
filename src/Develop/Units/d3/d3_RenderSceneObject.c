@@ -1,4 +1,5 @@
 /* ADDRESS: GOLD 0x0043a160 */
+/* ADDRESS: GOLDDE 0x0043a160 */
 int d3_RenderSceneObject(void)
 {
 	int* stack;

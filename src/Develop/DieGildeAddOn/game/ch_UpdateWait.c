@@ -5,6 +5,7 @@ extern volatile int gm_GameTicks;
 /* clang-format on */
 
 /* ADDRESS: GOLDDETL 0x0040ac80 */
+/* ADDRESS: GOLDDE 0x0040af50 */
 void ch_UpdateWait(char* entry)
 {
 	if (*(int*) (entry + 0xc) == 0) {

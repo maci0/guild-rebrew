@@ -2,6 +2,7 @@ void m_FreeTracked(int);
 int m_alloc(int, int);
 
 /* ADDRESS: GOLD 0x0043cc10 */
+/* ADDRESS: GOLDDE 0x0043cc10 */
 void d3_AllocObjectGeometry(int p)
 {
 	int a;

@@ -3,6 +3,7 @@ extern int g_5fed60;
 extern unsigned short* g_6f0460;
 
 /* ADDRESS: GOLD 0x0047b630 */
+/* ADDRESS: GOLDDE 0x0047b640 */
 int d2_DrawScaledRemappedRleSprite(int x, int y, int* surface, char* sprite, int factor)
 {
 	unsigned int* line_count;

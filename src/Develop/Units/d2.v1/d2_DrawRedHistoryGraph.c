@@ -15,6 +15,7 @@ void d2_DrawLine(int, int, int, int, int, int, int);
 #define CLAMP0(v) ((v) > 0.0 ? (v) : 0.0)
 
 /* ADDRESS: GOLDDETL 0x005b5480 */
+/* ADDRESS: GOLDDE 0x005c7800 */
 void d2_DrawRedHistoryGraph(GRAPH_VALUE cur, int w, int h)
 {
 	int step;

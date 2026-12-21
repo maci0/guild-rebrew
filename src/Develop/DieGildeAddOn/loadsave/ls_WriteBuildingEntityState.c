@@ -13,6 +13,7 @@ int gv_SaveGraveyardField(char* stream, char* rec);
 
 /* ADDRESS: GOLDTL 0x0051ecf0 */
 /* ADDRESS: GOLDDETL 0x00507fc0 */
+/* ADDRESS: GOLDDE 0x00519d20 */
 int ls_WriteBuildingEntityState(char* file)
 {
 	int count;

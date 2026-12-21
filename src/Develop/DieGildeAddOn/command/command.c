@@ -1933,6 +1933,7 @@ void nt_Disconnect(void);
 
 /* ADDRESS: GOLDDETL 0x004b2740 */
 /* ADDRESS: SERVERDE 0x1000bcc0 */
+/* ADDRESS: GOLDDE 0x004c43c0 */
 int cm_CheckCommandGroup(char* cmd_payload)
 {
 	ChainNode* node;
@@ -2442,6 +2443,7 @@ int cm_ResolveSpecialEntityId(int, int);
 /* ADDRESS: GOLDTL 0x004c6ee0 */
 /* ADDRESS: GOLD 0x004c6350 */
 /* ADDRESS: GOLDDETL 0x004b46d0 */
+/* ADDRESS: GOLDDE 0x004c6350 */
 int cm_ChkMoveCredits(char* x)
 {
 	char* e1;
@@ -2728,6 +2730,7 @@ int cm_ChkChangeBits(int cmd, char* result)
 /* ADDRESS: GOLDTL 0x004c7250 */
 /* ADDRESS: GOLD 0x004c66c0 */
 /* ADDRESS: GOLDDETL 0x004b4a40 */
+/* ADDRESS: GOLDDE 0x004c66c0 */
 int cm_ChkChangeBits(char* cmd)
 {
 	char* e1;
@@ -2774,6 +2777,7 @@ int cm_ChkSetGebBesitzer(char* obj)
 /* ADDRESS: GOLDTL 0x004c72e0 */
 /* ADDRESS: GOLD 0x004c6750 */
 /* ADDRESS: GOLDDETL 0x004b4ad0 */
+/* ADDRESS: GOLDDE 0x004c6750 */
 int cm_ChkSetGebBesitzer(int* args)
 {
 	char* p;
@@ -2943,6 +2947,7 @@ cler_query:
 /* ADDRESS: GOLDTL 0x004c7400 */
 /* ADDRESS: GOLD 0x004c6870 */
 /* ADDRESS: GOLDDETL 0x004b4bf0 */
+/* ADDRESS: GOLDDE 0x004c6870 */
 int cm_ChkJoinLeaveElection(int* cmd)
 {
 	int action;
@@ -3090,6 +3095,7 @@ int cm_ChkCommandType(char* cmd, char* result)
 /* ADDRESS: GOLD 0x004c6a20 */
 /* ADDRESS: GOLDTL 0x004c75b0 */
 /* ADDRESS: GOLDDETL 0x004b4da0 */
+/* ADDRESS: GOLDDE 0x004c6a20 */
 int cm_ChkCommandType(char* p, char* out)
 {
 	char c;
@@ -3116,6 +3122,7 @@ int cm_RejectCommand(void)
 
 /* ADDRESS: GOLDDETL 0x004b4dd0 */
 /* ADDRESS: SERVERDE 0x1000c500 */
+/* ADDRESS: GOLDDE 0x004c6a50 */
 int cm_MarkAndReturn(int cmd, char* result)
 {
 	(void) cmd;
@@ -3369,6 +3376,7 @@ void gv_RequestAddCandidateToOfficePool(int h, char* obj, int v, int flag);
 /* ADDRESS: GOLD 0x004c6e10 */
 /* ADDRESS: GOLDTL 0x004c79b0 */
 /* ADDRESS: GOLDDETL 0x004b5190 */
+/* ADDRESS: GOLDDE 0x004c6e10 */
 int cm_ExChangePlayerIdentity(char* cmd, char* result)
 {
 	int source_slot;
@@ -3590,6 +3598,7 @@ int cm_ExTransferCurrencyNoKill(int cmd, char* result)
 
 /* ADDRESS: GOLDTL 0x004c7c50 */
 /* ADDRESS: GOLDDETL 0x004b5430 */
+/* ADDRESS: GOLDDE 0x004c70b0 */
 uint cm_ExSellObjekt(char* cmd, uchar* result)
 {
 #ifdef REBREW_SERVER
@@ -4918,6 +4927,7 @@ int cm_ExSetAttribute(int cmd, char* result)
 /* ADDRESS: GOLDTL 0x004c8b10 */
 /* ADDRESS: GOLD 0x004c7f70 */
 /* ADDRESS: GOLDDETL 0x004b62f0 */
+/* ADDRESS: GOLDDE 0x004c7f70 */
 int cm_ExSetAttribute(char* x, char* out)
 {
 	char* e1;
@@ -5081,6 +5091,7 @@ typedef struct {
 /* ADDRESS: GOLDTL 0x004c8bf0 */
 /* ADDRESS: GOLD 0x004c8050 */
 /* ADDRESS: GOLDDETL 0x004b63d0 */
+/* ADDRESS: GOLDDE 0x004c8050 */
 int cm_ExChangeDesire(char* x, char* out)
 {
 	char* e;
@@ -5179,6 +5190,7 @@ int cm_ExChangeBits(int cmd, char* result)
 /* ADDRESS: GOLD 0x004c81d0 */
 /* ADDRESS: GOLDTL 0x004c8d70 */
 /* ADDRESS: GOLDDETL 0x004b6550 */
+/* ADDRESS: GOLDDE 0x004c81d0 */
 int cm_ClientExChangeFloat(char* m, char* out)
 {
 	void* dyn;
@@ -5541,6 +5553,7 @@ HE_ACTION* he_StartHandlungSearch(int, ...);
 /* ADDRESS: GOLD 0x004c87a0 */
 /* ADDRESS: GOLDTL 0x004c9340 */
 /* ADDRESS: GOLDDETL 0x004b6b20 */
+/* ADDRESS: GOLDDE 0x004c87a0 */
 int cm_ExSetHE(char* cmd, char* result)
 {
 	char buf[0x100];
@@ -5632,6 +5645,7 @@ void d2_ShowStatusBanner(char* a);
 /* ADDRESS: GOLDTL 0x004c9550 */
 /* ADDRESS: GOLDDETL 0x004b6d30 */
 /* ADDRESS: GOLD 0x004c89b0 */
+/* ADDRESS: GOLDDE 0x004c89b0 */
 int cm_ExSysMessage(char* pkt, char* out)
 {
 #if defined(REBREW_GOLDDETL)
@@ -5908,6 +5922,7 @@ void he_NotifyCrimeRecorded(char*, char*);
 /* ADDRESS: GOLDTL 0x004c9a10 */
 /* ADDRESS: GOLDDETL 0x004b71f0 */
 /* ADDRESS: GOLD 0x004c8e70 */
+/* ADDRESS: GOLDDE 0x004c8e70 */
 int cm_ExAddStraftat(char* src, char* out)
 {
 	STRAFTAT_RECORD* rec;
@@ -6028,6 +6043,7 @@ int cut_NextCutsceneId = 1;
 /* ADDRESS: GOLDTL 0x004c9e20 */
 /* ADDRESS: GOLDDETL 0x004b7600 */
 /* ADDRESS: GOLD 0x004c9280 */
+/* ADDRESS: GOLDDE 0x004c9280 */
 int cm_ExAllocCutscene(int* obj, char* result)
 {
 #if defined(REBREW_GOLDDETL)
@@ -6086,6 +6102,7 @@ int cm_ExAllocCutscene(int* obj, char* result)
 
 /* ADDRESS: GOLDDETL 0x004b77d0 */
 /* ADDRESS: SERVERDE 0x1000dfe0 */
+/* ADDRESS: GOLDDE 0x004c9450 */
 int cm_ExRemoveLinkedObject(int cmd, char* status_ptr)
 {
 	char* statusOut;
@@ -6290,6 +6307,7 @@ int cm_ExAllocThemaPredigt(int cmd, char* result)
 /* ADDRESS: GOLDTL 0x004ca2e0 */
 /* ADDRESS: GOLD 0x004c9740 */
 /* ADDRESS: GOLDDETL 0x004b7ac0 */
+/* ADDRESS: GOLDDE 0x004c9740 */
 int cm_ExAllocThemaPredigt(char* x, char* out)
 {
 	char* obj;
@@ -6347,6 +6365,7 @@ int cm_ChainNoop(void)
 /* ADDRESS: GOLD 0x004caaa0 */
 /* ADDRESS: GOLDDETL 0x004b8e30 */
 /* ADDRESS: SERVERDE 0x1000e290 */
+/* ADDRESS: GOLDDE 0x004caaa0 */
 int cm_ExSetGebBesitzer(int cmd, char* result)
 {
 	ushort* building;
@@ -6538,6 +6557,7 @@ int evt_RequestScriptExit(char*);
 
 /* ADDRESS: GOLDDETL 0x004b9470 */
 /* ADDRESS: SERVERDE 0x1000e510 */
+/* ADDRESS: GOLDDE 0x004cb100 */
 int cm_ExDestroyBuilding(int cmd, char* result)
 {
 #ifndef REBREW_SERVER
@@ -6872,6 +6892,7 @@ int cm_ExKillTransporter(int cmd, char* result)
 /* ADDRESS: GOLDTL 0x004cc710 */
 /* ADDRESS: GOLD 0x004cbb90 */
 /* ADDRESS: GOLDDETL 0x004b9ef0 */
+/* ADDRESS: GOLDDE 0x004cbb90 */
 int cm_ExKillTransporter(char* input, char* response)
 {
 	char* p;
@@ -6961,6 +6982,7 @@ extern char g_7e1ae0[];
 /* ADDRESS: GOLDTL 0x004cc820 */
 /* ADDRESS: GOLDDETL 0x004ba000 */
 /* ADDRESS: GOLD 0x004cbca0 */
+/* ADDRESS: GOLDDE 0x004cbca0 */
 int cm_ExCreateGeb(char* request, char* out)
 {
 #if defined(REBREW_GOLDDETL)
@@ -7708,6 +7730,7 @@ int cm_ExAllocGraveyardWorker(int cmd, char* result)
 #else
 /* ADDRESS: GOLDDETL 0x004bb270 */
 /* ADDRESS: GOLD 0x004ccf10 */
+/* ADDRESS: GOLDDE 0x004ccf10 */
 int cm_ExAllocGraveyardWorker(int cmd, char* result)
 {
 	int id;
@@ -7941,6 +7964,7 @@ int cm_GetBuildingStatCount(uchar* cmd)
 /* ADDRESS: GOLDTL 0x004f1320 */
 /* ADDRESS: GOLD 0x004ef3c0 */
 /* ADDRESS: GOLDDETL 0x004dd590 */
+/* ADDRESS: GOLDDE 0x004ef3c0 */
 int cm_GetBuildingStatCount(uchar* cmd)
 {
 	int upgrade_data;

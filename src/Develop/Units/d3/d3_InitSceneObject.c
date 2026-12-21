@@ -28,6 +28,7 @@ void d3_SetObjectEulerRotation(char* o, int a, int b, int c);
 /* ADDRESS: GOLDTL 0x00439e70 */
 /* ADDRESS: GOLDDETL 0x00432d80 */
 /* ADDRESS: GOLD 0x0043ce60 */
+/* ADDRESS: GOLDDE 0x0043ce60 */
 void d3_InitSceneObject(char* o)
 {
 	int i;

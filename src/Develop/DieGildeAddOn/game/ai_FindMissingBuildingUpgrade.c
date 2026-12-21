@@ -15,6 +15,7 @@ OBJECT_INSTANCE* gm_NextEntityQueryMatch(void);
 /* ADDRESS: GOLDTL 0x004a4fb0 */
 /* ADDRESS: GOLDDETL 0x004939b0 */
 /* ADDRESS: GOLD 0x004a5540 */
+/* ADDRESS: GOLDDE 0x004a5540 */
 unsigned int ai_FindMissingBuildingUpgrade(unsigned int* outItem, unsigned int* outContainer, unsigned char* building)
 {
 	unsigned int result;

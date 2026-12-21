@@ -3,6 +3,7 @@ int amt_ApplyOfficeAssignment(void*);
 /* ADDRESS: GOLD 0x004cb8d0 */
 /* ADDRESS: GOLDTL 0x004cc450 */
 /* ADDRESS: GOLDDETL 0x004b9c30 */
+/* ADDRESS: GOLDDE 0x004cb8d0 */
 int cm_ClientExExecuteOffice(char* a, char* b)
 {
 	int r;

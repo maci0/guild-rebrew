@@ -6,6 +6,7 @@ ENTITY_SLOT* gm_LookupEntityRecordById(int);
 int ahm_CheckFlag(unsigned char*);
 
 /* ADDRESS: GOLDDETL 0x005122e0 */
+/* ADDRESS: GOLDDE 0x005241d0 */
 void gm_CountBuildingWorkers(char* o)
 {
 	int i;

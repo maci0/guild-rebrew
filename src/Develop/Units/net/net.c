@@ -216,6 +216,7 @@ void nt_LogWinsockError(int err_code)
 #include <stdio.h>
 
 /* ADDRESS: GOLD 0x00424510 */
+/* ADDRESS: GOLDDE 0x00424510 */
 void nt_ReportWinsockError(int errorCode)
 {
 	char errorMessage[256];

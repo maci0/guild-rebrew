@@ -6,6 +6,7 @@ int sb_StartVoice(int o, int a, int b);
 /* ADDRESS: GOLDDETL 0x0040fd10 */
 /* ADDRESS: GOLD 0x00410000 */
 /* ADDRESS: GOLDTL 0x00410f10 */
+/* ADDRESS: GOLDDE 0x00410000 */
 int PlaySampleHandle(int* bank_address, int* sample_name_address)
 {
 	int voice_handle;

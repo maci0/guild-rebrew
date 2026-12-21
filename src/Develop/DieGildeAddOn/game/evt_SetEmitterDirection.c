@@ -4,6 +4,7 @@ extern char* evt_CurrentScript;
 void evt_LogScriptError(char* g, int h, const char* msg);
 
 /* ADDRESS: GOLD 0x0040f250 */
+/* ADDRESS: GOLDDE 0x0040f250 */
 int evt_SetEmitterDirection(char** a, int* x, int* y, int* z)
 {
 	char* e;

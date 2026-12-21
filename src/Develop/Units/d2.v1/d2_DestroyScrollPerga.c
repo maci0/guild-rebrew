@@ -5,6 +5,7 @@ int d2_ScrollPergaBottomElem = 0xffffffff;
 void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDETL 0x0051de50 */
+/* ADDRESS: GOLDDE 0x0052fa90 */
 void d2_DestroyScrollPerga(void)
 {
 	if (d2_ScrollPergaForm != -1) {

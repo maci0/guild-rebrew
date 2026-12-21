@@ -6,6 +6,7 @@ void d3_UpdateScene(void*, void*, int, int);
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0043e680 */
+/* ADDRESS: GOLDDE 0x0043e680 */
 void d3_RenderFrame(int pass, int overlay, int mode)
 {
 	d3_RenderScene((void*) pass, (void*) overlay);

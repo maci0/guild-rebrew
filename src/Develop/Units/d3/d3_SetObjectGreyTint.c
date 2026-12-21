@@ -4,6 +4,7 @@
 char d3_UpdateObjectLighting(char*);
 
 /* ADDRESS: GOLD 0x004134a0 */
+/* ADDRESS: GOLDDE 0x004134a0 */
 void d3_SetObjectGreyTint(int object_address, int enabled)
 {
 	char* object;

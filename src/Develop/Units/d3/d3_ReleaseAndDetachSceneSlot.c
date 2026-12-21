@@ -5,6 +5,7 @@ extern int d3_SceneCellTree;
 int d3_ReleaseSceneSlotById(int);
 int d3_RemoveSubTreeFromCellTree(int, int);
 
+/* ADDRESS: GOLDDE 0x0050d350 */
 void d3_ReleaseAndDetachSceneSlot(int slotId)
 {
 	d3_ReleaseSceneSlotById(slotId);

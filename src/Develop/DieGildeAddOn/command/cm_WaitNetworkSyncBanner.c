@@ -10,6 +10,7 @@ void main_RunFrameLoop(int, int);
 /* ADDRESS: GOLD 0x0052fdb0 */
 /* ADDRESS: GOLDTL 0x005358e0 */
 /* ADDRESS: GOLDDETL 0x0051e140 */
+/* ADDRESS: GOLDDE 0x0052fd80 */
 void cm_WaitNetworkSyncBanner(char* name)
 {
 	char buf[0x7c];

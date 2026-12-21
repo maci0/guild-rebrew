@@ -25,6 +25,7 @@ extern short g_f8a676;
 
 void io_SetMouseCursorPos(int x, int y);
 /* ADDRESS: GOLD 0x005a7b30 */
+/* ADDRESS: GOLDDE 0x005a79e0 */
 int d2_UpdateWindowDrag(char* w)
 {
 	int dx;

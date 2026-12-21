@@ -59,6 +59,7 @@ int sprintf(char*, const char*, ...);
 
 /* ADDRESS: GOLDTL 0x00572ff0 */
 /* ADDRESS: GOLDDETL 0x00558f70 */
+/* ADDRESS: GOLDDE 0x0056a960 */
 void he_RunHandelsrouteTrade(char* a)
 {
 	Msg572ff0 msg;

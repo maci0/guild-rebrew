@@ -8,6 +8,7 @@ char* he_StartHandlungSearch(int, int, int, ...);
 char* he_fn_Handlung(void);
 
 /* ADDRESS: GOLDDETL 0x005385d0 */
+/* ADDRESS: GOLDDE 0x00549f70 */
 void he_AllocPlagueEvent(char* o)
 {
 	char* p;

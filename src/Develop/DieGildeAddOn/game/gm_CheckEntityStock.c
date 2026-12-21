@@ -3,6 +3,7 @@ void io_FormatTextBuffer(void*, int, ...);
 int d2_ShowModalMessageBox(void*, int);
 
 /* ADDRESS: GOLDDETL 0x0050f2d0 */
+/* ADDRESS: GOLDDE 0x00521040 */
 int gm_CheckEntityStock(void* entity, int amount, int item_id)
 {
 	char buf[0x40];

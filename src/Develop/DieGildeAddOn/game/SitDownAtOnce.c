@@ -5,6 +5,7 @@ extern char* evt_CurrentScript;
 void evt_LogScriptError(char* g, int h, const char* msg);
 
 /* ADDRESS: GOLDDETL 0x0040c5a0 */
+/* ADDRESS: GOLDDE 0x0040c870 */
 int SitDownAtOnce(char** character, char** animation_name)
 {
 	char* action;

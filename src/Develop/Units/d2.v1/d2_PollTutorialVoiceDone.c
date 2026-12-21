@@ -8,6 +8,7 @@ int sb_CheckVoicePlaying(int);
 void sb_StopVoice(int, int);
 
 /* ADDRESS: GOLDDETL 0x00566030 */
+/* ADDRESS: GOLDDE 0x00577a00 */
 int d2_PollTutorialVoiceDone(void)
 {
 	int o;

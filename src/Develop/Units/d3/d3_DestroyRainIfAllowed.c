@@ -5,6 +5,7 @@
 int d3_DestroyRain(int);
 
 extern int cut_SkipMode;
+/* ADDRESS: GOLDDE 0x004e33f0 */
 void d3_DestroyRainIfAllowed(void)
 {
 	if (cut_SkipMode == 0) {

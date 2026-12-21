@@ -20,6 +20,7 @@ int cm_SendSetHE(int, char*);
 void he_FreeAction(char*);
 
 /* ADDRESS: GOLDDETL 0x005401f0 */
+/* ADDRESS: GOLDDE 0x00551b70 */
 void he_RunPoliticians(char* u)
 {
 	int n;

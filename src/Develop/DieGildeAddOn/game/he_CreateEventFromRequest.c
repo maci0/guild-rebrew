@@ -39,10 +39,10 @@ extern void (*he_EventCreateHandlers[])(HE_ACTION*);
 extern char he_EventDispatchHandlers[];
 #include "Develop/client_types.h"
 
-
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
 
 /* ADDRESS: GOLDDETL 0x0052c660 */
+/* ADDRESS: GOLDDE 0x0053e040 */
 HE_ACTION* he_CreateEventFromRequest(struct spawn* t)
 {
 	ENTITY_SLOT* e;

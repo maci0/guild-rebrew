@@ -9,6 +9,7 @@ int gm_MatchesTargetFilter(unsigned short, unsigned short, unsigned char*, int);
 
 /* ADDRESS: GOLDTL 0x005cbe00 */
 /* ADDRESS: GOLDDETL 0x005ad890 */
+/* ADDRESS: GOLDDE 0x005bfa90 */
 int d2_CollectDuelOrPruegelCandidates(int* src, unsigned limit, int* out, int filterKind)
 {
 	HE_ACTION_RECORD* rec;

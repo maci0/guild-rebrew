@@ -8,6 +8,7 @@ void gm_RemoveObjectByType(void* list, unsigned int id);
 void gm_KillSpieler(unsigned int idx, int param);
 
 /* ADDRESS: GOLDDETL 0x004db030 */
+/* ADDRESS: GOLDDE 0x004ece60 */
 int ahm_HandleFireCommand(int cmd, int* ids, char* parent)
 {
 	ENTITY_SLOT* entity;

@@ -12,6 +12,7 @@ void d2_RunSoeldnerbuchDialog(int, char*);
 void d2_RunEquipmentDialog(int);
 
 /* ADDRESS: GOLDDETL 0x00580460 */
+/* ADDRESS: GOLDDE 0x00592320 */
 void d2_RunWacheInteriorHud(int a)
 {
 	int x;

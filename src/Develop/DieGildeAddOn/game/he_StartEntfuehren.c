@@ -15,6 +15,7 @@ char* gm_StartFilteredEntitySearch(int, int, int);
 void gm_AddTime(pos14_7f4c00*, int, int, int);
 
 /* ADDRESS: GOLDDETL 0x0054ee30 */
+/* ADDRESS: GOLDDE 0x00560820 */
 void he_StartEntfuehren(char* o)
 {
 	char* p;

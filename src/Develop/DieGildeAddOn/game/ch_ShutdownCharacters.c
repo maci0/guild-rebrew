@@ -15,6 +15,7 @@ char* ch_ActionQueuePool = 0;
 void ch_DestroyCharacter(char* e);
 
 /* ADDRESS: GOLDDETL 0x0040aed0 */
+/* ADDRESS: GOLDDE 0x0040b1a0 */
 void ch_ShutdownCharacters(void)
 {
 	int i;

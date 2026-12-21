@@ -4,6 +4,7 @@ extern int d3snd_ActiveAmbientVoices[];
 void sb_StopVoice(int, int);
 
 /* ADDRESS: GOLDDETL 0x00500a70 */
+/* ADDRESS: GOLDDE 0x00512890 */
 void d3snd_StopAllAmbientVoices(void)
 {
 	int voice_index;

@@ -1,6 +1,7 @@
 #include "he_tables.h"
 
 /* ADDRESS: GOLDDETL 0x0052d5a0 */
+/* ADDRESS: GOLDDE 0x0053ef80 */
 int he_SumEventValuesForSubject(int k)
 {
 	int sum;

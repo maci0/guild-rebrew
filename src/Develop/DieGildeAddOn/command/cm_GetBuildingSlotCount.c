@@ -6,6 +6,7 @@
  * with different constants. */
 
 /* ADDRESS: GOLDDETL 0x004dd640 */
+/* ADDRESS: GOLDDE 0x004ef470 */
 int cm_GetBuildingSlotCount(unsigned char* cmd)
 {
 	int upgrade_data;

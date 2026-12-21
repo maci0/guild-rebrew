@@ -84,6 +84,7 @@ extern short g_770aec;
 /* ADDRESS: GOLDTL 0x004ad6a0 */
 /* ADDRESS: GOLDDETL 0x0049b9e0 */
 /* ADDRESS: GOLD 0x004ad580 */
+/* ADDRESS: GOLDDE 0x004ad580 */
 void amt_AssignSpecialOffices(void)
 {
 	Hit4ad6a0 hits[4];

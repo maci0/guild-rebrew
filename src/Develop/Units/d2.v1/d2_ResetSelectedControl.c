@@ -6,6 +6,7 @@ extern int d2_GoldSavedMouseTopBound;
 extern int io_GoldMouseBottomBound;
 extern int io_GoldMouseTopBound;
 /* ADDRESS: GOLD 0x00477520 */
+/* ADDRESS: GOLDDE 0x00477530 */
 void d2_ResetSelectedControl(void)
 {
 	int control_index;

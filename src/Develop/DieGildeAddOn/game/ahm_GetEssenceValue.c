@@ -3,6 +3,7 @@ extern float flt_inv_252;
 int ahm_CheckFlag(char* p);
 
 /* ADDRESS: GOLDDETL 0x004d8cf0 */
+/* ADDRESS: GOLDDE 0x004eab20 */
 float ahm_GetEssenceValue(char* p, int which)
 {
 	if (ahm_CheckFlag(p)) {

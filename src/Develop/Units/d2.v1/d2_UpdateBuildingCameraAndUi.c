@@ -62,6 +62,7 @@ void gm_ChangeBuildingRoom(int, int);
 
 /* ADDRESS: GOLDTL 0x00533090 */
 /* ADDRESS: GOLDDETL 0x0051b980 */
+/* ADDRESS: GOLDDE 0x0052d940 */
 void d2_UpdateBuildingCameraAndUi(unsigned int flags)
 {
 	volatile char* d;

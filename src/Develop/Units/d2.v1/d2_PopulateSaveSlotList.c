@@ -47,6 +47,7 @@ int d2_AddWindowRawElement(int, int, int, int, void*, int);
 int d2_AddElementToWindow(short, short, int, int);
 int io_AppendText(char*, ...);
 /* ADDRESS: GOLD 0x005d3c00 */
+/* ADDRESS: GOLDDE 0x005d3ab0 */
 void d2_PopulateSaveSlotList(int a, int b, void* slots, void* files, char* path, int mode)
 {
 	SaveSlotItem* items = (SaveSlotItem*) slots;

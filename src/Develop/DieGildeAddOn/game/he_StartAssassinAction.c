@@ -16,6 +16,7 @@ void gm_AddTime(pos14_7f4c00*, int, int, int);
 int cm_SendAllocCharacter(int, int, int, int, int, int, char*);
 
 /* ADDRESS: GOLDDETL 0x0055ca70 */
+/* ADDRESS: GOLDDE 0x0056e460 */
 void he_StartAssassinAction(char* u)
 {
 	char text[0x400];

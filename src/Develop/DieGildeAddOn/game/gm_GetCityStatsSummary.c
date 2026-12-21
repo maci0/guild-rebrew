@@ -9,6 +9,7 @@
 #pragma intrinsic(memcpy, memset)
 
 /* ADDRESS: GOLDDETL 0x004e7fd0 */
+/* ADDRESS: GOLDDE 0x004f9e00 */
 float gm_GetCityStatsSummary(char* p)
 {
 	float v;

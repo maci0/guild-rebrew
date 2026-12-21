@@ -4,6 +4,7 @@ extern char d3_CurrentSeason;
 void SelectTextureSet(char*, int, char, int);
 
 /* ADDRESS: GOLDDETL 0x00501020 */
+/* ADDRESS: GOLDDE 0x00512e40 */
 char d3_ApplySeasonTextureSet(char* obj)
 {
 	int scene_kind;

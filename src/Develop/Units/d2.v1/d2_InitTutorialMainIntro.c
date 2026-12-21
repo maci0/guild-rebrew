@@ -8,6 +8,7 @@ void d2_FreeTutorialNodes(int);
 /* ADDRESS: GOLD 0x00578760 */
 /* ADDRESS: GOLDTL 0x00580d50 */
 /* ADDRESS: GOLDDETL 0x00566ac0 */
+/* ADDRESS: GOLDDE 0x005784a0 */
 int* d2_InitTutorialMainIntro(void)
 {
 	int* intro;

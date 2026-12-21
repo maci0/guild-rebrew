@@ -7,6 +7,7 @@ extern int d2_DirtyMinY;
 extern int tb_TimerTicks;
 
 /* ADDRESS: GOLD 0x00476890 */
+/* ADDRESS: GOLDDE 0x004768a0 */
 int d2_DrawAnimatedSprite(void)
 {
 	int* sprite;

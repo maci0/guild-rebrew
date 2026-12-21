@@ -13,6 +13,7 @@ int d3_LoadModel(int baseName, int altName);
 void d3_AssignObjectMesh(char* object, int texture_set_destination, char* asset_name);
 void d3_InvalidateSubTreeFlags(char* o, int flag);
 /* ADDRESS: GOLD 0x0043df60 */
+/* ADDRESS: GOLDDE 0x0043df60 */
 char d3_RefreshObjectMesh(char* object, int* state)
 {
 	char acStack_100[256];

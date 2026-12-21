@@ -30,6 +30,7 @@ void d3_SetObjectRotation(char*, float*);
 
 /* ADDRESS: GOLDTL 0x004079f0 */
 /* ADDRESS: GOLDDETL 0x00406b90 */
+/* ADDRESS: GOLDDE 0x00406e60 */
 void ch_ExecuteTurn90(char* task)
 {
 	D3_OBJ_ANIM_FRAME frames[2];

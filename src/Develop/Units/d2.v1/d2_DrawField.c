@@ -101,6 +101,7 @@ extern double dbl_1e_6;
 /* ADDRESS: GOLDTL 0x00466550 */
 /* ADDRESS: GOLDDETL 0x0045a0d0 */
 /* ADDRESS: GOLD 0x004694b0 */
+/* ADDRESS: GOLDDE 0x004694c0 */
 void d2_DrawField(int idx, int surf)
 {
 #if defined(REBREW_GOLD)

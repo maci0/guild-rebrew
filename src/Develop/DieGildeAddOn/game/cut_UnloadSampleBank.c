@@ -11,6 +11,7 @@ int sb_ReleaseSampleBank(void);
 
 /* ADDRESS: GOLD 0x004e3290 */
 /* ADDRESS: GOLDDETL 0x004d1480 */
+/* ADDRESS: GOLDDE 0x004e3290 */
 int cut_UnloadSampleBank(void)
 {
 	if (*&cut_SkipMode != 0) {

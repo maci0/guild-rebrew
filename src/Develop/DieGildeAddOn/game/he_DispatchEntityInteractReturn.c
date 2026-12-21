@@ -10,6 +10,7 @@ extern char str_locations_friedhof_schlag_FRIEDHOF_esc[];
 void cm_RequestCopyEntityData(int, int, int, int);
 
 /* ADDRESS: GOLDDETL 0x00574ce0 */
+/* ADDRESS: GOLDDE 0x005867c0 */
 void he_DispatchEntityInteractReturn(void)
 {
 	char* r;

@@ -11,6 +11,7 @@ int atoi(char*);
 void cm_SendCopyEntityData(void*);
 
 /* ADDRESS: GOLDDETL 0x0049e230 */
+/* ADDRESS: GOLDDE 0x004afdd0 */
 int hst_HandleFest(int sel, int id, char* arg)
 {
 	char m[0xf8];

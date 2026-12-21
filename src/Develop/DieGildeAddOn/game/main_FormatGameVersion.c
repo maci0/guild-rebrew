@@ -5,6 +5,7 @@
 /* clang-format on */
 
 /* ADDRESS: GOLDDETL 0x0051fd50 */
+/* ADDRESS: GOLDDE 0x00531a00 */
 void main_FormatGameVersion(char* out)
 {
 	char sep[2] = " ";
@@ -30,7 +31,7 @@ void main_FormatGameVersion(char* out)
 			break;
 		}
 	}
-#if defined(REBREW_GOLDDETL)
+#if defined(REBREW_GOLDDETL) || defined(REBREW_GOLDDE)
 	/* The German build has no language switch here. */
 	sprintf(out, "Die Gilde - Gold Edition - 2.06");
 #else

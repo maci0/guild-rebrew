@@ -5,7 +5,13 @@ void d3_ConvertSurface24To16(unsigned int* destination, unsigned int* source);
  * converting 8-bit indexed or 24-bit source pixels to 16-bit when the formats
  * differ. Other format pairs are left unchanged. */
 /* ADDRESS: GOLD 0x004205c0 */
-void d3_ConvertSurfaceFormat(unsigned int* destination, void* dstPalette, unsigned int* source, unsigned char* srcPalette)
+/* ADDRESS: GOLDDE 0x004205c0 */
+void d3_ConvertSurfaceFormat(
+	unsigned int* destination,
+	void* dstPalette,
+	unsigned int* source,
+	unsigned char* srcPalette
+)
 {
 	unsigned int width;
 	unsigned int srcBpp;

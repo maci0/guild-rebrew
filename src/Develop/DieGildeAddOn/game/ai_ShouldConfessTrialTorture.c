@@ -18,6 +18,7 @@ unsigned short gm_RandomMod(int n);
 
 /* ADDRESS: GOLDTL 0x00493640 */
 /* ADDRESS: GOLDDETL 0x00482490 */
+/* ADDRESS: GOLDDE 0x00494020 */
 int ai_ShouldConfessTrialTorture(int* trial)
 {
 	TRIAL_EVENT_VIEW* event;

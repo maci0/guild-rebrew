@@ -5,6 +5,7 @@ extern void RunBidirectionalPathSearch(void);
 #define FRONT (*(D2_SURF_VIEW**) &d2_ScreenSurface)
 #define BACK (*(D2_SURF_VIEW**) 0x6ed92c)
 /* ADDRESS: GOLD 0x0046cfc0 */
+/* ADDRESS: GOLDDE 0x0046cfd0 */
 void d2_DrawSpritesWithSurfaceRestore(int arg)
 {
 	d2_DrawResource(0, 0, arg, d2_ScreenSurface);

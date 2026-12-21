@@ -10,6 +10,7 @@ void d3_SiftDownOctreeHeap();
 
 /* ADDRESS: GOLDTL 0x0041c290 */
 /* ADDRESS: GOLDDETL 0x00419f30 */
+/* ADDRESS: GOLDDE 0x00420c90 */
 void d3_ReduceOctreeColors(unsigned int limit)
 {
 	unsigned char lvl;

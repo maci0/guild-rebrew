@@ -84,6 +84,7 @@ int sb_PlayPrioritizedVoice(char* bank, const char* name, int prio, int loop, in
 
 /* ADDRESS: GOLDTL 0x00588aa0 */
 /* ADDRESS: GOLDDETL 0x0056e760 */
+/* ADDRESS: GOLDDE 0x00580160 */
 int d2_FireKanone(Emitter* emitter, char* building)
 {
 #if defined(REBREW_GOLD)

@@ -1,6 +1,7 @@
 extern int main_MessageFilterMask;
 
 /* ADDRESS: GOLDDETL 0x00563d40 */
+/* ADDRESS: GOLDDE 0x00575710 */
 void d2_ToggleMessageFilterFlag(int id, int on)
 {
 	switch (id) {

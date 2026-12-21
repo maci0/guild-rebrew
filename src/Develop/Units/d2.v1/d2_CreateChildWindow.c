@@ -26,6 +26,7 @@ int d2_CreateWindow(int x, int y, int w, int h, int flags);
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00472a90 */
+/* ADDRESS: GOLDDE 0x00472aa0 */
 int d2_CreateChildWindow(short x, short y, short width, short height, unsigned int flags, int parent)
 {
 	GOLD_GUI_WINDOW* p;

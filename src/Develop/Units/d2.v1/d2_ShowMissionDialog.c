@@ -16,6 +16,7 @@ int main_RunFrameLoop(void (*cb)(int), int flags);
 void d2_DestroyForm(int h);
 
 /* ADDRESS: GOLDDETL 0x004a44a0 */
+/* ADDRESS: GOLDDE 0x004b6040 */
 void d2_ShowMissionDialog(int arg)
 {
 	int mode;

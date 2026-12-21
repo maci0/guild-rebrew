@@ -4,6 +4,7 @@ void main_RunGameLoop(int skipBuildingInit);
 int main_ExitToFrameHandler(int);
 
 /* ADDRESS: GOLD 0x004c8990 */
+/* ADDRESS: GOLDDE 0x004c8990 */
 int cm_ExExitToFrameLoop(int unused, char* result)
 {
 	(void) unused;

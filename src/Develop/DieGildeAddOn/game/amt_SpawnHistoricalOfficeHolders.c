@@ -12,6 +12,7 @@ char* gm_RandomMod(int);
 void cm_RequestAllocSpieler(int, int, int, char*, int, int, int, int);
 
 /* ADDRESS: GOLDDETL 0x0049b500 */
+/* ADDRESS: GOLDDE 0x004ad0a0 */
 void amt_SpawnHistoricalOfficeHolders(void)
 {
 	int kind;

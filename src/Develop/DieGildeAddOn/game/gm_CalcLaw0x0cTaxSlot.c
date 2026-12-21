@@ -21,6 +21,7 @@ char* gm_QueryEntities(int obj, int mode, ...);
 void cm_RequestTransferCurrencyNoKill(int destination_entity_id, int source_entity_id, int slot_kind, int amount);
 
 /* ADDRESS: GOLDDETL 0x004e8470 */
+/* ADDRESS: GOLDDE 0x004fa2a0 */
 int gm_CalcLaw0x0cTaxSlot(unsigned short id, GM_TAX_SLOTS* s, unsigned char flags)
 {
 	int amt;

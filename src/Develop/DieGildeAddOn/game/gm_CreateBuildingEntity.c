@@ -55,6 +55,7 @@ typedef struct {
 
 /* Inferred name; native Gold building allocation and initialization. */
 /* ADDRESS: GOLD 0x00501580 */
+/* ADDRESS: GOLDDE 0x00501580 */
 char* gm_CreateBuildingEntity(unsigned char geb_type, unsigned short owner)
 {
 	char tmp[0x100];

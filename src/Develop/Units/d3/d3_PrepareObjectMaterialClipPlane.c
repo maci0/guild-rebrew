@@ -54,6 +54,7 @@ void* d3_AllocMaterialClipBuffer(Object*, char*);
 void d3_ProjectPointsToScreen(void);
 
 /* ADDRESS: GOLD 0x004554a0 */
+/* ADDRESS: GOLDDE 0x004554b0 */
 Object* d3_PrepareObjectMaterialClipPlane(Object* object, ClipContext* context)
 {
 	Mesh* mesh;

@@ -49,6 +49,7 @@ void cm_RequestModifyHealth(int entityId, int delta);
 int main_RunFrameLoop(void* handler_fn, unsigned int flags);
 void d2_FreeWindowSlot(int index);
 /* ADDRESS: GOLD 0x005c9ae0 */
+/* ADDRESS: GOLDDE 0x005c9990 */
 int d2_ShowDuelChallengeDialog(unsigned char* e)
 {
 	int dlg;

@@ -29,6 +29,7 @@ extern CrimeCell g_0091ae6c[8][8];
 /* ADDRESS: GOLD 0x004f8920 */
 /* ADDRESS: GOLDTL 0x004fad10 */
 /* ADDRESS: GOLDDETL 0x004e6af0 */
+/* ADDRESS: GOLDDE 0x004f8920 */
 void gm_RebuildCrimeGrid(void)
 {
 	char* rec;

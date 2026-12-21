@@ -8,6 +8,7 @@ unsigned short gm_RandomMod(int);
 /* ADDRESS: GOLD 0x004a9150 */
 /* ADDRESS: GOLDTL 0x004a9270 */
 /* ADDRESS: GOLDDETL 0x004975b0 */
+/* ADDRESS: GOLDDE 0x004a9150 */
 int ai_CheckAction02dPredicate(int unused, char* actor)
 {
 	if (*(int*) (actor + 0x194) >= 8 &&

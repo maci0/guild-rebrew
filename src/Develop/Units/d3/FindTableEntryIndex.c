@@ -1,4 +1,5 @@
 /* ADDRESS: GOLDDETL 0x00443500 */
+/* ADDRESS: GOLDDE 0x0044eee0 */
 int FindTableEntryIndex(int value, int* p)
 {
 	int i;

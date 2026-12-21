@@ -6,6 +6,7 @@ void d3_AssignObjectMesh(char* object, int texture_set_destination, char* asset_
 extern void d3_ReloadAllTextures(int, int);
 extern void d3_UpdateObjectLighting(int);
 /* ADDRESS: GOLD 0x00447340 */
+/* ADDRESS: GOLDDE 0x00447340 */
 unsigned char d3_ReloadObjectModel(int object, int name)
 {
 	int iVar1;

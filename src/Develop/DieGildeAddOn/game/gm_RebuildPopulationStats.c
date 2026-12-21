@@ -19,6 +19,7 @@ float gm_GetEntityMaxHealth(void*);
 
 /* Inferred name; native Gold population statistics aggregation. */
 /* ADDRESS: GOLD 0x004fdfd0 */
+/* ADDRESS: GOLDDE 0x004fdfd0 */
 void gm_RebuildPopulationStats(void)
 {
 	char* p;

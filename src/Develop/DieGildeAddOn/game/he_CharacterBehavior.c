@@ -11,6 +11,7 @@ char d3sm_3D2SuperMap(int, float*, int*, int*, int*);
 char* ch_CreateAction(char*, int, int, int, int);
 
 /* ADDRESS: GOLDDETL 0x0052f8a0 */
+/* ADDRESS: GOLDDE 0x00541280 */
 void he_CharacterBehavior(char* u, int where)
 {
 	int* p;

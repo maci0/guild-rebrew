@@ -8,6 +8,7 @@ void d3_ReleaseSceneResourceRef(void*);
 #define SLOT(p, off) (*(void**) ((char*) (p) + (off)))
 
 /* ADDRESS: GOLD 0x0043ff90 */
+/* ADDRESS: GOLDDE 0x0043ff90 */
 void d3_DestroyFloor(char* scene)
 {
 	int i;

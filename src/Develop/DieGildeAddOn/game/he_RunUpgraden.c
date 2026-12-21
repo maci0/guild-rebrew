@@ -38,6 +38,7 @@ void he_FreeAction(char*);
 
 /* ADDRESS: GOLDDETL 0x00560230 */
 /* ADDRESS: GOLD 0x00571f30 */
+/* ADDRESS: GOLDDE 0x00571c30 */
 void he_RunUpgraden(char* e)
 {
 	char* who;

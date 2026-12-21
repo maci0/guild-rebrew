@@ -35,6 +35,7 @@ int d3_GetSceneContextIndex(char*);
 /* ADDRESS: GOLD 0x00403dc0 */
 /* ADDRESS: GOLDTL 0x004045c0 */
 /* ADDRESS: GOLDDETL 0x00403af0 */
+/* ADDRESS: GOLDDE 0x00403dc0 */
 void ch_CheckAniMorph(char* obj)
 {
 	char* entity;

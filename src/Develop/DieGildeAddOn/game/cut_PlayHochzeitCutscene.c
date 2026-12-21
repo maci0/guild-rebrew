@@ -25,6 +25,7 @@ int cut_WaitForScriptOrInput(int, void*, int*);
 
 /* ADDRESS: GOLDTL 0x004e2090 */
 /* ADDRESS: GOLDDETL 0x004ceaa0 */
+/* ADDRESS: GOLDDE 0x004e0770 */
 void cut_PlayHochzeitCutscene(int event)
 {
 	ENTITY_SLOT* entity1;

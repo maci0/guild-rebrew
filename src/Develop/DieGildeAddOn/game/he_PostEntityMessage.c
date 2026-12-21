@@ -22,6 +22,7 @@ char* gm_LookupEntityRecordById(int);
 int cm_SendRawEntityPacket(struct msg*, int, char*);
 
 /* ADDRESS: GOLDDETL 0x0052c3c0 */
+/* ADDRESS: GOLDDE 0x0053dda0 */
 int he_PostEntityMessage(int id, int arg, char* text1, unsigned char flags, int value, char* text2)
 {
 	struct msg m;

@@ -17,6 +17,7 @@ void gm_AddTime(pos14_7f4c00*, int, int, int);
 int gm_GetElapsedMinutes(pos14_7f4c00*, pos14_7f4c00*);
 
 /* ADDRESS: GOLDDETL 0x0055b9e0 */
+/* ADDRESS: GOLDDE 0x0056d3d0 */
 void he_RunAhmUnlockRecipe(char* u)
 {
 	int k;

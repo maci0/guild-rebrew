@@ -22,6 +22,7 @@ extern char str_main[5];
 #endif
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00429ab0 */
+/* ADDRESS: GOLDDE 0x00429ab0 */
 int evt_CallScriptFunction(char* scriptCtx, int argCount, ...)
 {
 	int obj;

@@ -6,6 +6,7 @@ void* gm_NextEntityQueryMatch(void);
 void d3_UpdateEntityStageMeshes(unsigned char* e, void* q, int k);
 
 /* ADDRESS: GOLDDETL 0x004f1000 */
+/* ADDRESS: GOLDDE 0x00502e30 */
 void gm_UpdateResidenceOwnerDecor(unsigned char* e)
 {
 	void* list[32];

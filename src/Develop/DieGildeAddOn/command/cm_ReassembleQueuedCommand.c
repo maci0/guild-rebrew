@@ -18,6 +18,7 @@ int cm_ReassembledCommandLen;
 /* ADDRESS: GOLD 0x004c38e0 */
 /* ADDRESS: GOLDTL 0x004c4250 */
 /* ADDRESS: GOLDDETL 0x004b1c60 */
+/* ADDRESS: GOLDDE 0x004c38e0 */
 int cm_ReassembleQueuedCommand(CLIENT_QUEUED_PACKET* request)
 {
 	CLIENT_QUEUED_PACKET* part;

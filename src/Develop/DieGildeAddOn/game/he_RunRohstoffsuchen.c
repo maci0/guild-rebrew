@@ -40,6 +40,7 @@ extern int gm_SlotTableKindView[768];
 #endif
 /* ADDRESS: GOLDTL 0x005797a0 */
 /* ADDRESS: GOLDDETL 0x0055f600 */
+/* ADDRESS: GOLDDE 0x00571000 */
 void he_RunRohstoffsuchen(char* event)
 {
 	int has_yield_contributors;

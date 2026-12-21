@@ -11,6 +11,7 @@ void d3_ApplyVegetationTextureSet(void);
 void d3_ApplySeasonTextureSet(void);
 
 /* ADDRESS: GOLDDETL 0x004d1840 */
+/* ADDRESS: GOLDDE 0x004e3650 */
 void d3_UpdateSeasonTextures(void)
 {
 	gm_GetSeason(((char*) &gm_GameTime));

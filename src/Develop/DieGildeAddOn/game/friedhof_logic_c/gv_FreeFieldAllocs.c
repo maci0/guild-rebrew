@@ -6,6 +6,7 @@
  * (0x45b790) frees belongs to a different structure. */
 
 /* ADDRESS: GOLDDETL 0x004de350 */
+/* ADDRESS: GOLDDE 0x004f0180 */
 void gv_FreeFieldAllocs(int* slot)
 {
 	if (slot == 0) {

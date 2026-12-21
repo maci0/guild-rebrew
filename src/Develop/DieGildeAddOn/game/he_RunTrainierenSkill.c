@@ -45,6 +45,7 @@ void he_FreeAction(char*);
  * selected at e+0xb0, state 1 sends the request to the selected entity. */
 /* ADDRESS: GOLDTL 0x00560eb0 */
 /* ADDRESS: GOLDDETL 0x00547080 */
+/* ADDRESS: GOLDDE 0x00558a40 */
 void he_RunTrainierenSkill(char* e)
 {
 	char* who;

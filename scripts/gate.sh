@@ -454,7 +454,8 @@ step_started=${SECONDS:-0}
 step_ran=0
 for spec in "server.dll:original/Server/server.dll" \
             "Europa1400Gold_TL.exe:original/Europa1400Gold_TL.exe" \
-            "Europa1400Gold.exe:original/Europa1400Gold.exe"; do
+            "Europa1400Gold.exe:original/Europa1400Gold.exe" \
+            "GildeGold.exe:original/de/GildeGold.exe"; do
     tgt="${spec%%:*}"; bin="${spec#*:}"
     if [ ! -f "$bin" ]; then
         step_skip "toolchain alignment $tgt" "$bin absent (gitignored reference binary)"

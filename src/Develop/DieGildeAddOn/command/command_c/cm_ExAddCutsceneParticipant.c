@@ -5,6 +5,7 @@ char* cut_FindCutsceneById(int id);
 /* ADDRESS: GOLD 0x004c93b0 */
 /* ADDRESS: GOLDTL 0x004c9f50 */
 /* ADDRESS: GOLDDETL 0x004b7730 */
+/* ADDRESS: GOLDDE 0x004c93b0 */
 int cm_ExAddCutsceneParticipant(char* command, char* result)
 {
 	if (cut_FindCutsceneById(*(int*) (command + 0x10)) == 0) {

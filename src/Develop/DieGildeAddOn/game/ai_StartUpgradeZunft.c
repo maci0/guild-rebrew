@@ -39,6 +39,7 @@ float gm_GetSeasonPrice(int, unsigned char);
 /* ADDRESS: GOLDTL 0x004a04b0 */
 /* ADDRESS: GOLD 0x004a0a70 */
 /* ADDRESS: GOLDDETL 0x0048eee0 */
+/* ADDRESS: GOLDDE 0x004a0a70 */
 int ai_StartUpgradeZunft(int container_id, char* entity, int item_id, Blk24* order1, Blk24* order2)
 {
 	Blk24 d;

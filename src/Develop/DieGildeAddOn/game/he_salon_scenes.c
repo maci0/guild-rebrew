@@ -49,6 +49,7 @@ void d3_InitUniverse(char);
 /* ADDRESS: GOLD 0x004e2860 */
 /* ADDRESS: GOLDTL 0x004e4180 */
 /* ADDRESS: GOLDDETL 0x004d0b90 */
+/* ADDRESS: GOLDDE 0x004e2860 */
 void he_RunSalonEvent(char* event)
 {
 	int* m;

@@ -1,4 +1,5 @@
 /* ADDRESS: GOLD 0x0045e610 */
+/* ADDRESS: GOLDDE 0x0045e620 */
 int d3sm_Build(void)
 {
 	/* Stub: provider restored; native behavior and full C contract unrecovered. */

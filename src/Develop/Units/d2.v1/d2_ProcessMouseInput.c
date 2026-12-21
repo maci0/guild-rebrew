@@ -133,6 +133,7 @@ typedef D2_HUD_RECT_SLOT MouseRect;
 /* ADDRESS: GOLDTL 0x00474e80 */
 /* ADDRESS: GOLDDETL 0x00467b80 */
 /* ADDRESS: GOLD 0x004784b0 */
+/* ADDRESS: GOLDDE 0x004784c0 */
 void d2_ProcessMouseInput(void)
 {
 	int v4;

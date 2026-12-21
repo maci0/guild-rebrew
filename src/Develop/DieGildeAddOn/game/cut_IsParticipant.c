@@ -5,6 +5,7 @@
 void* gm_LookupEntityRecordById(int);
 
 /* ADDRESS: GOLDDETL 0x004d2a50 */
+/* ADDRESS: GOLDDE 0x004e4870 */
 int cut_IsParticipant(int id, unsigned char* cutscene)
 {
 	int i;

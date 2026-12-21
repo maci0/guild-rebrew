@@ -45,6 +45,7 @@ void cm_RequestTransferCurrencyNoKill(int, int, char, int);
 int cm_SendCopyEntityData(char*);
 int d2_ShowModalMessageBox(int, int);
 /* ADDRESS: GOLD 0x0059aeb0 */
+/* ADDRESS: GOLDDE 0x0059ad60 */
 void d2_ChooseNewLoan(char* p)
 {
 	struct line list[3];

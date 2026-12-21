@@ -5,6 +5,7 @@ typedef struct Cell {
 } Cell;
 
 /* ADDRESS: GOLDDETL 0x00450290 */
+/* ADDRESS: GOLDDE 0x0045e560 */
 void d3_RelabelMatchingCells(char* g, int from, int to)
 {
 	int j;

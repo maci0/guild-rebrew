@@ -34,6 +34,7 @@ Slot170* gm_FindSlot170Entry(int id);
 int gm_NotifyDomizilCallback(Set* p);
 
 /* ADDRESS: GOLDDETL 0x004dd0b0 */
+/* ADDRESS: GOLDDE 0x004eeee0 */
 void gm_SetSlotCallback(int id, void* fn, void* ctx)
 {
 	Slot170* slot;

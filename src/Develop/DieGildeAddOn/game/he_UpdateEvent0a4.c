@@ -7,6 +7,7 @@ void he_GrantScaledGold0a4(char*);
 void he_FreeAction(char*);
 
 /* ADDRESS: GOLDDETL 0x005639d0 */
+/* ADDRESS: GOLDDE 0x005753a0 */
 void he_UpdateEvent0a4(char* o)
 {
 	char* x;

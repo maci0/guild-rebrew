@@ -51,6 +51,7 @@ int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDETL 0x005bc570 */
+/* ADDRESS: GOLDDE 0x005ce950 */
 int gm_HandleVerhoer(unsigned char* e, unsigned char* action)
 {
 	int result;

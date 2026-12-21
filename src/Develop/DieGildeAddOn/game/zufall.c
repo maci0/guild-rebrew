@@ -16,6 +16,7 @@ extern const float g_const_neg_1_0;
 /* Returns a random integer in [0, n), or 0 for n == 0. */
 /* ADDRESS: GOLDDETL 0x00427ef0 */
 /* ADDRESS: SERVERDE 0x10008640 */
+/* ADDRESS: GOLDDE 0x0042ec00 */
 int gm_RandomMod(unsigned short n)
 {
 	if (n) {
@@ -34,6 +35,7 @@ int gm_RandomRange(int n)
 /* Returns a random float in [0, 1): rand() scaled by 1/32767. */
 /* ADDRESS: GOLDDETL 0x00427f10 */
 /* ADDRESS: SERVERDE 0x10008660 */
+/* ADDRESS: GOLDDE 0x0042ec20 */
 double gm_RandomFloat01(void)
 {
 	return (float) rand() * gm_RandUnitScale;
@@ -41,6 +43,7 @@ double gm_RandomFloat01(void)
 
 /* ADDRESS: GOLDDETL 0x00427f30 */
 /* ADDRESS: SERVERDE 0x10008680 */
+/* ADDRESS: GOLDDE 0x0042ec40 */
 float gm_RandomQuadratic(void)
 {
 	float rand_val;
@@ -52,6 +55,7 @@ float gm_RandomQuadratic(void)
 
 /* Returns gm_RandomFloat01() squared. */
 /* ADDRESS: GOLDDETL 0x00427f60 */
+/* ADDRESS: GOLDDE 0x0042ec70 */
 double gm_RandomFloat01Squared(void)
 {
 	double v;
@@ -62,6 +66,7 @@ double gm_RandomFloat01Squared(void)
 
 /* ADDRESS: GOLDDETL 0x00427f70 */
 /* ADDRESS: SERVERDE 0x100086b0 */
+/* ADDRESS: GOLDDE 0x0042ec80 */
 void srv_SeedRandomWithTime(void)
 {
 	srand(timeGetTime());
@@ -69,6 +74,7 @@ void srv_SeedRandomWithTime(void)
 
 /* ADDRESS: GOLDDETL 0x00427f80 */
 /* ADDRESS: SERVERDE 0x100086c0 */
+/* ADDRESS: GOLDDE 0x0042ec90 */
 void srv_SeedRandom(unsigned int seed)
 {
 	srand(seed);

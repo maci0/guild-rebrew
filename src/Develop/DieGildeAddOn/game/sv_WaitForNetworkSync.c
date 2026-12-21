@@ -16,6 +16,7 @@ void main_RunFrameLoop(int, int);
 void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDETL 0x0051dfd0 */
+/* ADDRESS: GOLDDE 0x0052fc10 */
 void sv_WaitForNetworkSync(int flags)
 {
 	char buf[0x7c];

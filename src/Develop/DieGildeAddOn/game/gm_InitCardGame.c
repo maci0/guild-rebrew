@@ -60,6 +60,7 @@ int gm_AmountToUnits(int a, unsigned char b);
 int gm_ConvertUnitsToAmount(int a, unsigned char b);
 
 /* ADDRESS: GOLDDETL 0x004955b0 */
+/* ADDRESS: GOLDDE 0x004a7140 */
 int gm_InitCardGame(char* owner, Game* game)
 {
 	int i;

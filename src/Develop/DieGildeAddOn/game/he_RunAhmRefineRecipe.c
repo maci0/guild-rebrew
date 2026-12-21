@@ -19,6 +19,7 @@ void gm_AddTime(pos14_7f4c00*, int, int, int);
 int gm_GetElapsedMinutes(pos14_7f4c00*, pos14_7f4c00*);
 
 /* ADDRESS: GOLDDETL 0x0055bd40 */
+/* ADDRESS: GOLDDE 0x0056d730 */
 void he_RunAhmRefineRecipe(char* u)
 {
 	int k;

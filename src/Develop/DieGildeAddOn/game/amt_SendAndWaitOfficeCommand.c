@@ -3,6 +3,7 @@ int amt_SendSameOfficeCommand(char*, int, int);
 void cm_StepCommandQueue(void);
 
 /* ADDRESS: GOLDDETL 0x005b8e30 */
+/* ADDRESS: GOLDDE 0x005cb1e0 */
 int amt_SendAndWaitOfficeCommand(char* entity, int firstEntity, int secondEntity)
 {
 	int handle;

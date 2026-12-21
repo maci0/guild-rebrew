@@ -17,6 +17,7 @@ int d2_CreateElement(int x, int y, int resourceId);
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x004731c0 */
+/* ADDRESS: GOLDDE 0x004731d0 */
 int d2_AddElementToWindow(short x, short y, int image, int window)
 {
 	GOLD_GUI_WINDOW* owner;

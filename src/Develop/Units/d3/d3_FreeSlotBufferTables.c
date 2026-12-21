@@ -1,6 +1,7 @@
 void m_FreeTracked(int);
 
 /* ADDRESS: GOLD 0x004175c0 */
+/* ADDRESS: GOLDDE 0x004175c0 */
 void d3_FreeSlotBufferTables(void)
 {
 	int p;

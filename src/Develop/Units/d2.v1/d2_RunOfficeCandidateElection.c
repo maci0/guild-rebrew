@@ -39,6 +39,7 @@ int main_RunFrameLoop(int (*callback)(void), int flags);
 void d2_FreeWindowSlot(int handle);
 int d2_RunCouncilVoteDialog(void);
 /* ADDRESS: GOLD 0x004dab50 */
+/* ADDRESS: GOLDDE 0x004dab50 */
 int d2_RunOfficeCandidateElection(int key, unsigned short* out, int* ids, int* param_4)
 {
 	LOCALS l;

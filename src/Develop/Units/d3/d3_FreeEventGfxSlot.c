@@ -7,6 +7,7 @@ int d3_FindSceneObject(int rootObj, int flags, char* matchPtr, int matchName);
 #include "Develop/Units/d3/d3_gold_scene_lookup.h"
 
 /* ADDRESS: GOLDDETL 0x0052ce60 */
+/* ADDRESS: GOLDDE 0x0053e840 */
 void d3_FreeEventGfxSlot(int* s)
 {
 	char* h;

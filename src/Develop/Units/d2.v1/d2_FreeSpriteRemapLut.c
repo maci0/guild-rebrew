@@ -4,6 +4,7 @@ int m_FreeTracked(int);
 
 extern int shp_SuppressDraw;
 extern unsigned short* shp_ColorRemapTable16;
+/* ADDRESS: GOLDDE 0x00479ee0 */
 void d2_FreeSpriteRemapLut(void)
 {
 	int h;

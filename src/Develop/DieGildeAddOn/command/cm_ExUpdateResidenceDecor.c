@@ -6,6 +6,7 @@ void gm_UpdateResidenceOwnerDecor(unsigned char*);
 /* ADDRESS: GOLD 0x004cb850 */
 /* ADDRESS: GOLDTL 0x004cc3d0 */
 /* ADDRESS: GOLDDETL 0x004b9bb0 */
+/* ADDRESS: GOLDDE 0x004cb850 */
 int cm_ExUpdateResidenceDecor(CM_UPDATE_RESIDENCE_DECOR_CMD* command, char* result)
 {
 	ENTITY_SLOT* entity_slot;

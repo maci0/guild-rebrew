@@ -3,6 +3,7 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
 
 /* ADDRESS: GOLDDETL 0x004abe00 */
+/* ADDRESS: GOLDDE 0x004bd9e0 */
 void rt_FreeRoutePoints(char* head)
 {
 	ROUTING_NODE* point;

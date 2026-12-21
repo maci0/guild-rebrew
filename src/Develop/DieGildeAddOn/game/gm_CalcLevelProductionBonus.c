@@ -4,6 +4,7 @@
 /* clang-format on */
 /* ADDRESS: GOLDTL 0x0050bbb0 */
 /* ADDRESS: GOLDDETL 0x004f6bf0 */
+/* ADDRESS: GOLDDE 0x00508a20 */
 float gm_CalcLevelProductionBonus(int idx)
 {
 	char* p;

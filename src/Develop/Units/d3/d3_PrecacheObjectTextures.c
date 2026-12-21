@@ -23,6 +23,7 @@
 /* ADDRESS: GOLD 0x00447800 */
 /* ADDRESS: GOLDTL 0x00443270 */
 /* ADDRESS: GOLDDETL 0x0043b6c0 */
+/* ADDRESS: GOLDDE 0x00447800 */
 void d3_PrecacheObjectTextures(char* object)
 {
 	char* context;

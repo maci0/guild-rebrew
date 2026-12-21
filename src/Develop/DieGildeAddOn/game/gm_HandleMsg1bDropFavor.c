@@ -8,7 +8,14 @@
 
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
 int gm_HasActiveSpecialObject(void*, int);
-unsigned int gm_FindEntityCandidatesInRange(unsigned short* actor, unsigned int requestedCount, unsigned int* queryFlags, float minimumScore, float maximumScore, unsigned short* outIds);
+unsigned int gm_FindEntityCandidatesInRange(
+	unsigned short* actor,
+	unsigned int requestedCount,
+	unsigned int* queryFlags,
+	float minimumScore,
+	float maximumScore,
+	unsigned short* outIds
+);
 unsigned short gm_RandomMod(int);
 void cm_RequestCopyEntityData(int, int, int, int);
 void io_FormatTextBuffer(void*, int, int);
@@ -17,6 +24,7 @@ void he_PostEntityMessage(int, int, void*, int, int, int);
 /* ADDRESS: GOLD 0x004b8060 */
 /* ADDRESS: GOLDTL 0x004b8410 */
 /* ADDRESS: GOLDDETL 0x004a64c0 */
+/* ADDRESS: GOLDDE 0x004b8060 */
 int gm_HandleMsg1bDropFavor(void* request)
 {
 	char buf[0x400];

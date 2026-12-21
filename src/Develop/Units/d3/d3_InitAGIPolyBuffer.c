@@ -9,6 +9,7 @@ void* m_alloc(int size, char* tag);
 /* ADDRESS: GOLD 0x0044ed30 */
 /* ADDRESS: GOLDTL 0x0044d5f0 */
 /* ADDRESS: GOLDDETL 0x00443380 */
+/* ADDRESS: GOLDDE 0x0044ed50 */
 void d3_InitAGIPolyBuffer(int unused, char* s)
 {
 	int n;

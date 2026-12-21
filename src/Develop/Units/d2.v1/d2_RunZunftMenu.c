@@ -15,6 +15,7 @@ int amt_CheckHighOfficeEligibility(char*);
 void d2_RunGildenkasseDialog(char*);
 
 /* ADDRESS: GOLDDETL 0x0058f8e0 */
+/* ADDRESS: GOLDDE 0x005a1960 */
 void d2_RunZunftMenu(char* e)
 {
 	int a;

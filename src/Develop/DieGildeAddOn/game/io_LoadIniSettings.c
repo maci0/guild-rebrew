@@ -255,6 +255,7 @@ extern unsigned int io_IniScreenHeight;
 /* ADDRESS: GOLDDETL 0x005c3200 */
 /* ADDRESS: GOLDTL 0x005e1ca0 */
 /* ADDRESS: GOLD 0x005d5790 */
+/* ADDRESS: GOLDDE 0x005d5640 */
 void io_LoadIniSettings(void)
 {
 	unsigned char resolution_index;

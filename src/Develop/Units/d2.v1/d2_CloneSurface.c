@@ -17,6 +17,7 @@ res_small* gfx_CreateSurface(req40*, int);
 void d2_BlitSurfaceToSurface(int src_x, int src_y, int width, int height, int src, int dst_x, int dst_y, int dst);
 
 /* ADDRESS: GOLD 0x00479770 */
+/* ADDRESS: GOLDDE 0x00479780 */
 res_small* d2_CloneSurface(req40* req)
 {
 	req40 copy;

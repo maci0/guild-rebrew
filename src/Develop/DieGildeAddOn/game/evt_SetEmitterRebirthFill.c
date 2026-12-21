@@ -11,6 +11,7 @@ typedef struct {
 #include "Develop/Units/m_alloc/m_alloc_checks.h"
 void evt_LogScriptError(void*, int, char*);
 
+/* ADDRESS: GOLDDE 0x0040f6f0 */
 int evt_SetEmitterRebirthFill(S410600** objectRef, char* flag)
 {
 	S410600* p;

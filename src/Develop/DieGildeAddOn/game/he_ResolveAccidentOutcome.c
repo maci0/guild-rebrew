@@ -32,6 +32,7 @@ int evt_RequestScriptExit(char*);
 int ch_StartMovement(int who, int key, int target, char* name, int mode, char* text);
 
 /* ADDRESS: GOLDDETL 0x0052fdf0 */
+/* ADDRESS: GOLDDE 0x005417d0 */
 void he_ResolveAccidentOutcome(char* a1, char* entity, char* a3, char* a4, int a5, float value)
 {
 	int x0;

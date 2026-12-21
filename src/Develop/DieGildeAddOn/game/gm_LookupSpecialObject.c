@@ -1,6 +1,7 @@
 #include "offer.h"
 
 /* ADDRESS: GOLDDETL 0x005a8460 */
+/* ADDRESS: GOLDDE 0x005ba620 */
 char* gm_LookupSpecialObject(int id)
 {
 	int index;

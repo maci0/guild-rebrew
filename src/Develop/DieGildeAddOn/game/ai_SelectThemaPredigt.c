@@ -21,6 +21,7 @@ void cm_RequestChangeAttribute(void);
 /* ADDRESS: GOLDTL 0x00493200 */
 /* ADDRESS: GOLDDETL 0x00482050 */
 /* ADDRESS: GOLD 0x00493bd0 */
+/* ADDRESS: GOLDDE 0x00493be0 */
 int ai_SelectThemaPredigt(char* actorEntity, char* sermonObj)
 {
 	char* pick;

@@ -5,7 +5,14 @@
 /* clang-format on */
 
 int gm_LookupEntityRecordById(int);
-unsigned int gm_FindEntityCandidatesInRange(unsigned short* actor, unsigned int requestedCount, unsigned int* queryFlags, float minimumScore, float maximumScore, unsigned short* outIds);
+unsigned int gm_FindEntityCandidatesInRange(
+	unsigned short* actor,
+	unsigned int requestedCount,
+	unsigned int* queryFlags,
+	float minimumScore,
+	float maximumScore,
+	unsigned short* outIds
+);
 int gm_RandomMod(int);
 void cm_RequestCopyEntityData(int, int, int, int);
 void io_FormatTextBuffer(char*, int, ...);
@@ -14,6 +21,7 @@ void he_PostEntityMessage(int, int, char*, int, int, int);
 /* ADDRESS: GOLD 0x004b78c0 */
 /* ADDRESS: GOLDTL 0x004b7c70 */
 /* ADDRESS: GOLDDETL 0x004a5d20 */
+/* ADDRESS: GOLDDE 0x004b78c0 */
 int gm_HandleMsg15BoostFavor(int* request)
 {
 	int frame[2];

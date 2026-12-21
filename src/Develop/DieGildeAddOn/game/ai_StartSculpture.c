@@ -21,6 +21,7 @@ typedef struct Rec6 {
 
 /* ADDRESS: GOLDTL 0x0048e850 */
 /* ADDRESS: GOLDDETL 0x0047d720 */
+/* ADDRESS: GOLDDE 0x0048f2b0 */
 int ai_StartSculpture(int action, char* ent, char* opt, char* out1, char* out2)
 {
 	Rec6 rec1;

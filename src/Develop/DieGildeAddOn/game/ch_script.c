@@ -24,6 +24,7 @@ int evt_ImportCommand(const char*, void*, int, int, ...);
 /* ADDRESS: GOLDTL 0x0040cae0 */
 /* ADDRESS: GOLDDETL 0x0040b8f0 */
 /* ADDRESS: GOLD 0x0040bbc0 */
+/* ADDRESS: GOLDDE 0x0040bbc0 */
 int WalkToDummy(char** character, char** dummy)
 {
 	if (evt_WaitingScriptTask != 0 && *(void**) (evt_WaitingScriptTask + 0x44) == (void*) WalkToDummy) {
@@ -56,6 +57,7 @@ int WalkToDummy(char** character, char** dummy)
 /* ADDRESS: GOLD 0x0040ca60 */
 /* ADDRESS: GOLDTL 0x0040d980 */
 /* ADDRESS: GOLDDETL 0x0040c790 */
+/* ADDRESS: GOLDDE 0x0040ca60 */
 int MoveCharacterCamera(char** character, char** view, int* mode)
 {
 	if (*character == 0) {
@@ -92,6 +94,7 @@ int PreloadSitMesh(char** character)
 /* ADDRESS: GOLD 0x0040d270 */
 /* ADDRESS: GOLDTL 0x0040e1a0 */
 /* ADDRESS: GOLDDETL 0x0040cfa0 */
+/* ADDRESS: GOLDDE 0x0040d270 */
 void ch_RegisterScriptCommands(void)
 {
 	evt_ImportCommand("CreateCharacter", (void*) CreateCharacter, 1, 4, 6, 7, 7, 7);

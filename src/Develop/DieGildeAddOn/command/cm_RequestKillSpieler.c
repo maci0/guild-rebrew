@@ -4,6 +4,7 @@
 /* ADDRESS: GOLD 0x004c4e00 */
 /* ADDRESS: GOLDTL 0x004c57e0 */
 /* ADDRESS: GOLDDETL 0x004b3180 */
+/* ADDRESS: GOLDDE 0x004c4e00 */
 void cm_RequestKillSpieler(int entityId, int flag)
 {
 	char buf[0x9c];

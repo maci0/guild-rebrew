@@ -6,6 +6,7 @@
  * translation of m and the pivot (+0x1bc) is position - offset + base. */
 
 /* ADDRESS: GOLD 0x00458cd0 */
+/* ADDRESS: GOLDDE 0x00458ce0 */
 void d3_ComposeNodeMatrix(D3_OBJECT_VIEW_GOLD* o, int flags, float* m, float* out)
 {
 	float t[16];

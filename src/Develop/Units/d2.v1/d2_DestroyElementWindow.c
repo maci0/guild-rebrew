@@ -12,6 +12,7 @@ void d3_ReleaseSceneResource(int res);
 void d2_BlitSurfaceToSurface(int src_x, int src_y, int width, int height, int src, int dst_x, int dst_y, int dst);
 
 /* ADDRESS: GOLD 0x00472df0 */
+/* ADDRESS: GOLDDE 0x00472e00 */
 int d2_DestroyElementWindow(int win)
 {
 	GOLD_GUI_WINDOW* w;

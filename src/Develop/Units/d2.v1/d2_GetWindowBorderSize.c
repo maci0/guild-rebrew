@@ -2,6 +2,7 @@ int d2_GetResourceData(int font);
 int d2_GetResourceBankEntry(int font_data, unsigned short character);
 
 /* ADDRESS: GOLD 0x00472c70 */
+/* ADDRESS: GOLDDE 0x00472c80 */
 void d2_GetWindowBorderSize(void* context, int* width, int* height)
 {
 	int font;

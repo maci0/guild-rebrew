@@ -37,6 +37,7 @@ void he_FreeAction(char* o);
 
 /* ADDRESS: GOLD 0x0055bd20 */
 /* ADDRESS: GOLDDETL 0x0054a110 */
+/* ADDRESS: GOLDDE 0x0055bad0 */
 void he_RunSellGebaeudeObjekt(char* o)
 {
 	int kind;

@@ -12,6 +12,7 @@ void d3_DestroySky(void*);
 void d3_InitSceneCameras(void);
 
 /* ADDRESS: GOLD 0x004473f0 */
+/* ADDRESS: GOLDDE 0x004473f0 */
 void d3_ClearScene(void)
 {
 	unsigned int* p;

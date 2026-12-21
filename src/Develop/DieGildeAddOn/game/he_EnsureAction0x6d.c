@@ -35,6 +35,7 @@ int he_StartHandlungSearch(int, int, int);
 void cm_SendCopyEntityData(struct ACTION_MSG*);
 
 /* ADDRESS: GOLDDETL 0x0052d600 */
+/* ADDRESS: GOLDDE 0x0053efe0 */
 void he_EnsureAction0x6d(void)
 {
 	struct ACTION_MSG m;

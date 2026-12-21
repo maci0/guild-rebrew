@@ -89,6 +89,7 @@ void d2_DestroyForm(int);
 /* ADDRESS: GOLDTL 0x0058bb10 */
 /* ADDRESS: GOLD 0x00583500 */
 /* ADDRESS: GOLDDETL 0x005717d0 */
+/* ADDRESS: GOLDDE 0x00583240 */
 void d2_RunGraveyardPickerDialog(
 	PickResult* result,
 	char* graveyard,

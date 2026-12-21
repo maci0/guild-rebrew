@@ -14,6 +14,7 @@ void io_FormatTextBuffer(char* buf, int fmt, int arg);
 /* ADDRESS: GOLD 0x004f4e20 */
 /* ADDRESS: GOLDTL 0x004f7210 */
 /* ADDRESS: GOLDDETL 0x004e2ff0 */
+/* ADDRESS: GOLDDE 0x004f4e20 */
 int gm_HandleCourtshipCommand(int entity, int* command)
 {
 	HE_ACTION_RECORD* e;

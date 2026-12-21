@@ -51,6 +51,7 @@ void io_FormatTextBuffer(char*, char*, ...);
 
 /* ADDRESS: GOLDTL 0x005d3d90 */
 /* ADDRESS: GOLDDETL 0x005b55f0 */
+/* ADDRESS: GOLDDE 0x005c7970 */
 void d2_DrawCityHistoryCharts(unsigned short flags, Gfx g, int win)
 {
 	unsigned char saved;

@@ -68,6 +68,7 @@ extern char g_7e3f94[];
 /* ADDRESS: GOLD 0x005a1c40 */
 /* ADDRESS: GOLDTL 0x005aaf60 */
 /* ADDRESS: GOLDDETL 0x0058fa70 */
+/* ADDRESS: GOLDDE 0x005a1af0 */
 void d2_RunKircheSpendenDialog(char* gebaeude)
 {
 	char buf[512];

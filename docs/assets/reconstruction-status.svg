@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" xml:lang="en" width="715" height="1240" viewBox="0 0 715 1240" role="img" style="max-width:100%;height:auto" aria-labelledby="title description"><style>@media (forced-colors: active) { text, path { fill: CanvasText; } path.hollow { fill-rule: evenodd; } rect { fill: none; stroke: CanvasText; } }</style>
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="en" width="715" height="1456" viewBox="0 0 715 1456" role="img" style="max-width:100%;height:auto" aria-labelledby="title description"><style>@media (forced-colors: active) { text, path { fill: CanvasText; } path.hollow { fill-rule: evenodd; } rect { fill: none; stroke: CanvasText; } }</style>
 <title id="title">Reconstruction status</title>
-<desc id="description">Three bars per target: accounted virtual .text bytes including libraries and padding, C function matches excluding whole-function assembly and PROVEN verdicts, and existing raw-file bytes equal at original offsets. These are separate measures, not overall completion. server.dll: Code accounting: 141,382 / 141,382 bytes (100.0%). C function matches: 251 / 251 functions (100.0%). Raw file, original offsets: 286,720 / 286,720 bytes (100.0%). 0 assembly matches, 0 functions still to match. Raw file equals reference. Europa1400Gold_TL.exe: Code accounting: 1,890,621 / 2,491,370 bytes (75.8%). C function matches: 4,799 / 5,167 functions (92.8%). Raw file, original offsets: 118,000 / 3,010,560 bytes (3.9%). 0 assembly matches, 368 functions still to match. Raw file differs from reference. Europa1400Gold.exe: Code accounting: 1,223,048 / 2,006,532 bytes (60.9%). C function matches: 3,873 / 4,456 functions (86.9%). Raw file, original offsets: 87,855 / 2,301,952 bytes (3.8%). 32 assembly matches, 551 functions still to match. Raw file differs from reference. GildeGold_TL.exe: Code accounting: 1,555,424 / 2,176,693 bytes (71.4%). C function matches: 4,125 / 4,687 functions (88.0%). Raw file, original offsets: 82,778 / 2,813,952 bytes (2.9%). 0 assembly matches, 562 functions still to match. Raw file differs from reference. server_de.dll: Code accounting: 135,334 / 135,334 bytes (100.0%). C function matches: 249 / 249 functions (100.0%). Raw file, original offsets: 266,240 / 266,240 bytes (100.0%). 0 assembly matches, 0 functions still to match. Raw file equals reference.</desc>
-<rect width="715" height="1240" rx="2" fill="#f7f4ef"/>
+<desc id="description">Three bars per target: accounted virtual .text bytes including libraries and padding, C function matches excluding whole-function assembly and PROVEN verdicts, and existing raw-file bytes equal at original offsets. These are separate measures, not overall completion. server.dll: Code accounting: 141,382 / 141,382 bytes (100.0%). C function matches: 251 / 251 functions (100.0%). Raw file, original offsets: 286,720 / 286,720 bytes (100.0%). 0 assembly matches, 0 functions still to match. Raw file equals reference. Europa1400Gold_TL.exe: Code accounting: 1,890,621 / 2,491,370 bytes (75.8%). C function matches: 4,799 / 5,167 functions (92.8%). Raw file, original offsets: 118,000 / 3,010,560 bytes (3.9%). 0 assembly matches, 368 functions still to match. Raw file differs from reference. Europa1400Gold.exe: Code accounting: 1,223,048 / 2,006,532 bytes (60.9%). C function matches: 3,873 / 4,456 functions (86.9%). Raw file, original offsets: 87,855 / 2,301,952 bytes (3.8%). 32 assembly matches, 551 functions still to match. Raw file differs from reference. GildeGold.exe: Code accounting: 1,200,193 / 2,006,196 bytes (59.8%). C function matches: 3,865 / 4,466 functions (86.5%). Raw file, original offsets: 101,140 / 2,301,952 bytes (4.3%). 0 assembly matches, 601 functions still to match. Raw file differs from reference. GildeGold_TL.exe: Code accounting: 1,555,424 / 2,176,693 bytes (71.4%). C function matches: 4,125 / 4,687 functions (88.0%). Raw file, original offsets: 82,778 / 2,813,952 bytes (2.9%). 0 assembly matches, 562 functions still to match. Raw file differs from reference. server_de.dll: Code accounting: 135,334 / 135,334 bytes (100.0%). C function matches: 249 / 249 functions (100.0%). Raw file, original offsets: 266,240 / 266,240 bytes (100.0%). 0 assembly matches, 0 functions still to match. Raw file equals reference.</desc>
+<rect width="715" height="1456" rx="2" fill="#f7f4ef"/>
 <g font-family="Arial, sans-serif">
 <text x="24" y="33" font-size="19" fill="#251814" text-anchor="start">Reconstruction metrics</text>
 <text x="691" y="32" font-size="13" fill="#544940" text-anchor="end">2026-12-21</text>
@@ -55,39 +55,55 @@
 <text x="40" y="688" font-size="13" fill="#544940" text-anchor="start">32 assembly matches · 551 functions still to match</text>
 <text x="40" y="704" font-size="13" fill="#445b99" text-anchor="start">Raw file differs from reference</text>
 <rect x="24" y="728" width="667" height="204" rx="2" fill="#fff" stroke="#6f6259"/>
-<text x="40" y="755" font-size="15" fill="#251814" text-anchor="start">GildeGold_TL.exe</text>
-<text x="40" y="779" font-size="14" fill="#544940" text-anchor="start">Code accounting · 1,555,424 / 2,176,693 bytes</text>
-<text x="675" y="779" font-size="19" fill="#0f7a42" text-anchor="end">71.4%</text>
+<text x="40" y="755" font-size="15" fill="#251814" text-anchor="start">GildeGold.exe</text>
+<text x="40" y="779" font-size="14" fill="#544940" text-anchor="start">Code accounting · 1,200,193 / 2,006,196 bytes</text>
+<text x="675" y="779" font-size="19" fill="#0f7a42" text-anchor="end">59.8%</text>
 <rect x="40" y="788" width="635" height="10" fill="#efeae2"/>
-<rect x="40" y="788" width="453.75" height="10" fill="#0f7a42"/>
-<text x="40" y="822" font-size="14" fill="#544940" text-anchor="start">C function matches · 4,125 / 4,687 functions</text>
-<text x="675" y="822" font-size="19" fill="#00686e" text-anchor="end">88.0%</text>
+<rect x="40" y="788" width="379.88" height="10" fill="#0f7a42"/>
+<text x="40" y="822" font-size="14" fill="#544940" text-anchor="start">C function matches · 3,865 / 4,466 functions</text>
+<text x="675" y="822" font-size="19" fill="#00686e" text-anchor="end">86.5%</text>
 <rect x="40" y="831" width="635" height="10" fill="#efeae2"/>
-<rect x="40" y="831" width="558.85" height="10" fill="#00686e"/>
-<text x="40" y="865" font-size="14" fill="#544940" text-anchor="start">Raw file, original offsets · 82,778 / 2,813,952 bytes</text>
-<text x="675" y="865" font-size="19" fill="#445b99" text-anchor="end">2.9%</text>
+<rect x="40" y="831" width="549.54" height="10" fill="#00686e"/>
+<text x="40" y="865" font-size="14" fill="#544940" text-anchor="start">Raw file, original offsets · 101,140 / 2,301,952 bytes</text>
+<text x="675" y="865" font-size="19" fill="#445b99" text-anchor="end">4.3%</text>
 <rect x="40" y="874" width="635" height="10" fill="#efeae2"/>
-<rect x="40" y="874" width="18.67" height="10" fill="#445b99"/>
-<text x="40" y="904" font-size="13" fill="#544940" text-anchor="start">0 assembly matches · 562 functions still to match</text>
+<rect x="40" y="874" width="27.89" height="10" fill="#445b99"/>
+<text x="40" y="904" font-size="13" fill="#544940" text-anchor="start">0 assembly matches · 601 functions still to match</text>
 <text x="40" y="920" font-size="13" fill="#445b99" text-anchor="start">Raw file differs from reference</text>
 <rect x="24" y="944" width="667" height="204" rx="2" fill="#fff" stroke="#6f6259"/>
-<text x="40" y="971" font-size="15" fill="#251814" text-anchor="start">server_de.dll</text>
-<text x="40" y="995" font-size="14" fill="#544940" text-anchor="start">Code accounting · 135,334 / 135,334 bytes</text>
-<text x="675" y="995" font-size="19" fill="#0f7a42" text-anchor="end">100.0%</text>
+<text x="40" y="971" font-size="15" fill="#251814" text-anchor="start">GildeGold_TL.exe</text>
+<text x="40" y="995" font-size="14" fill="#544940" text-anchor="start">Code accounting · 1,555,424 / 2,176,693 bytes</text>
+<text x="675" y="995" font-size="19" fill="#0f7a42" text-anchor="end">71.4%</text>
 <rect x="40" y="1004" width="635" height="10" fill="#efeae2"/>
-<rect x="40" y="1004" width="635.00" height="10" fill="#0f7a42"/>
-<text x="40" y="1038" font-size="14" fill="#544940" text-anchor="start">C function matches · 249 / 249 functions</text>
-<text x="675" y="1038" font-size="19" fill="#00686e" text-anchor="end">100.0%</text>
+<rect x="40" y="1004" width="453.75" height="10" fill="#0f7a42"/>
+<text x="40" y="1038" font-size="14" fill="#544940" text-anchor="start">C function matches · 4,125 / 4,687 functions</text>
+<text x="675" y="1038" font-size="19" fill="#00686e" text-anchor="end">88.0%</text>
 <rect x="40" y="1047" width="635" height="10" fill="#efeae2"/>
-<rect x="40" y="1047" width="635.00" height="10" fill="#00686e"/>
-<text x="40" y="1081" font-size="14" fill="#544940" text-anchor="start">Raw file, original offsets · 266,240 / 266,240 bytes</text>
-<text x="675" y="1081" font-size="19" fill="#445b99" text-anchor="end">100.0%</text>
+<rect x="40" y="1047" width="558.85" height="10" fill="#00686e"/>
+<text x="40" y="1081" font-size="14" fill="#544940" text-anchor="start">Raw file, original offsets · 82,778 / 2,813,952 bytes</text>
+<text x="675" y="1081" font-size="19" fill="#445b99" text-anchor="end">2.9%</text>
 <rect x="40" y="1090" width="635" height="10" fill="#efeae2"/>
-<rect x="40" y="1090" width="635.00" height="10" fill="#445b99"/>
-<text x="40" y="1120" font-size="13" fill="#544940" text-anchor="start">0 assembly matches · 0 functions still to match</text>
-<text x="40" y="1136" font-size="13" fill="#0f7a42" text-anchor="start">Raw file equals reference</text>
-<text x="24" y="1170" font-size="13" fill="#544940" text-anchor="start">Code accounting includes libraries and padding.</text>
-<text x="24" y="1190" font-size="13" fill="#544940" text-anchor="start">C counts exclude whole-function assembly. PROVEN is not a byte match.</text>
-<text x="24" y="1210" font-size="13" fill="#544940" text-anchor="start">Stored verdicts and existing images; not fresh verification.</text>
+<rect x="40" y="1090" width="18.67" height="10" fill="#445b99"/>
+<text x="40" y="1120" font-size="13" fill="#544940" text-anchor="start">0 assembly matches · 562 functions still to match</text>
+<text x="40" y="1136" font-size="13" fill="#445b99" text-anchor="start">Raw file differs from reference</text>
+<rect x="24" y="1160" width="667" height="204" rx="2" fill="#fff" stroke="#6f6259"/>
+<text x="40" y="1187" font-size="15" fill="#251814" text-anchor="start">server_de.dll</text>
+<text x="40" y="1211" font-size="14" fill="#544940" text-anchor="start">Code accounting · 135,334 / 135,334 bytes</text>
+<text x="675" y="1211" font-size="19" fill="#0f7a42" text-anchor="end">100.0%</text>
+<rect x="40" y="1220" width="635" height="10" fill="#efeae2"/>
+<rect x="40" y="1220" width="635.00" height="10" fill="#0f7a42"/>
+<text x="40" y="1254" font-size="14" fill="#544940" text-anchor="start">C function matches · 249 / 249 functions</text>
+<text x="675" y="1254" font-size="19" fill="#00686e" text-anchor="end">100.0%</text>
+<rect x="40" y="1263" width="635" height="10" fill="#efeae2"/>
+<rect x="40" y="1263" width="635.00" height="10" fill="#00686e"/>
+<text x="40" y="1297" font-size="14" fill="#544940" text-anchor="start">Raw file, original offsets · 266,240 / 266,240 bytes</text>
+<text x="675" y="1297" font-size="19" fill="#445b99" text-anchor="end">100.0%</text>
+<rect x="40" y="1306" width="635" height="10" fill="#efeae2"/>
+<rect x="40" y="1306" width="635.00" height="10" fill="#445b99"/>
+<text x="40" y="1336" font-size="13" fill="#544940" text-anchor="start">0 assembly matches · 0 functions still to match</text>
+<text x="40" y="1352" font-size="13" fill="#0f7a42" text-anchor="start">Raw file equals reference</text>
+<text x="24" y="1386" font-size="13" fill="#544940" text-anchor="start">Code accounting includes libraries and padding.</text>
+<text x="24" y="1406" font-size="13" fill="#544940" text-anchor="start">C counts exclude whole-function assembly. PROVEN is not a byte match.</text>
+<text x="24" y="1426" font-size="13" fill="#544940" text-anchor="start">Stored verdicts and existing images; not fresh verification.</text>
 </g>
 </svg>

@@ -18,6 +18,7 @@ unsigned short gm_RandomMod(unsigned short);
 /* ADDRESS: GOLD 0x004abac0 */
 /* ADDRESS: GOLDTL 0x004abbe0 */
 /* ADDRESS: GOLDDETL 0x00499f20 */
+/* ADDRESS: GOLDDE 0x004abac0 */
 int ai_StartTheater(int a1, unsigned short* entity, int a3, char* action)
 {
 	int lvl;

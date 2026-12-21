@@ -60,6 +60,7 @@ extern int io_LeftButtonHeld;
 #endif
 
 /* ADDRESS: GOLD 0x00476ff0 */
+/* ADDRESS: GOLDDE 0x00477000 */
 void d2_UpdateMouseHoverAndScroll(void)
 {
 	register int ay;

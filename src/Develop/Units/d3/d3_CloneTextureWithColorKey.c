@@ -27,6 +27,7 @@ typedef struct {
 void d3_CloneTexture(unsigned char* source, char style_lo, char clone_animation_frames);
 
 /* ADDRESS: GOLD 0x00461690 */
+/* ADDRESS: GOLDDE 0x004616a0 */
 void d3_CloneTextureWithColorKey(unsigned char* source, char style_lo, char clone_animation_frames)
 {
 	/* GOLD color fields at 0x6c/0x6e; char params match the measured object. */

@@ -35,6 +35,7 @@ int gm_CompareGameTime(Time* first_time, Time* second_time);
 /* ADDRESS: GOLDTL 0x0050c830 */
 /* ADDRESS: GOLD 0x00509430 */
 /* ADDRESS: GOLDDETL 0x004f75d0 */
+/* ADDRESS: GOLDDE 0x00509400 */
 int gm_CalcElapsedWorkMinutes(Time* start, Time* end, char* building)
 {
 	float building_open_hour;

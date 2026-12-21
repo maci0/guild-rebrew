@@ -13,6 +13,7 @@
 /* clang-format on */
 
 /* ADDRESS: GOLDDETL 0x004d3330 */
+/* ADDRESS: GOLDDE 0x004e5150 */
 char* cut_AllocCutscene(void* src)
 {
 	char* p;

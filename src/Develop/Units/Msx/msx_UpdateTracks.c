@@ -12,6 +12,7 @@ extern volatile int gm_GameTicks;
 /* ADDRESS: GOLDDETL 0x0041d170 */
 /* ADDRESS: GOLD 0x00423e80 */
 /* ADDRESS: GOLDTL 0x00420210 */
+/* ADDRESS: GOLDDE 0x00423e80 */
 void msx_UpdateTracks(void)
 {
 	int track_index;

@@ -6,6 +6,7 @@ void cm_RequestChangeBits(int id, int offset, int size, int setMask, int clearMa
 /* ADDRESS: GOLD 0x0055bf70 */
 /* ADDRESS: GOLDTL 0x005641b0 */
 /* ADDRESS: GOLDDETL 0x0054a360 */
+/* ADDRESS: GOLDDE 0x0055bd20 */
 void he_StartGebAbreissen(void* event)
 {
 	BUILDING_RECORD* entity;

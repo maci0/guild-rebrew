@@ -40,6 +40,7 @@ typedef struct DLG_MSG {
 /* ADDRESS: GOLDTL 0x004b5b40 */
 /* ADDRESS: GOLD 0x004b5970 */
 /* ADDRESS: GOLDDETL 0x004a3dd0 */
+/* ADDRESS: GOLDDE 0x004b5970 */
 void d2_RunActiveHistoryMissionDialog(int mode)
 {
 	DLG_MSG m1;

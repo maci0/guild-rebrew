@@ -27,6 +27,7 @@ void he_FreeAction(char*);
 /* ADDRESS: GOLD 0x00570030 */
 /* ADDRESS: GOLDTL 0x005784d0 */
 /* ADDRESS: GOLDDETL 0x0055e3a0 */
+/* ADDRESS: GOLDDE 0x0056fda0 */
 void he_RunHeimsuchung(char* obj)
 {
 	ENTITY_SLOT* lager;

@@ -44,6 +44,7 @@ typedef struct D3_OBJECT D3_OBJECT;
 /* ADDRESS: GOLD 0x004034e0 */
 /* ADDRESS: GOLDTL 0x00403ce0 */
 /* ADDRESS: GOLDDETL 0x00403210 */
+/* ADDRESS: GOLDDE 0x004034e0 */
 void* ch_AttachTransport(char* obj, D3_OBJECT* node_arg)
 {
 	struct node_403ce0* node = (struct node_403ce0*) node_arg;

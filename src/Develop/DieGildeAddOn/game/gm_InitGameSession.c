@@ -25,6 +25,7 @@ int sb_LoadSampleBank(char*, int);
 void d3_ResetSceneContextIndices(void);
 
 /* ADDRESS: GOLDDETL 0x00526430 */
+/* ADDRESS: GOLDDE 0x00537de0 */
 void gm_InitGameSession(void)
 {
 	he_InitEventSystem();

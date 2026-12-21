@@ -3,6 +3,7 @@
 extern char str_tb_OpenFunction_Too_many_TimeBaseProcs[];
 
 /* ADDRESS: GOLDDETL 0x00427c60 */
+/* ADDRESS: GOLDDE 0x0042e970 */
 int tb_OpenFunction(TIMER_CALLBACK a, unsigned int b)
 {
 	int i;

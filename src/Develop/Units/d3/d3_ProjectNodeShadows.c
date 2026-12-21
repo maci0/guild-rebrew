@@ -54,6 +54,7 @@ void d3_UpdateNodeShadowMap(char*, char*, int, float);
 
 /* ADDRESS: GOLDTL 0x00456ef0 */
 /* ADDRESS: GOLDDETL 0x0044c6b0 */
+/* ADDRESS: GOLDDE 0x0045ca60 */
 void d3_ProjectNodeShadows(char* node)
 {
 	D3_SHADOW_PROJ_VEC4 position;

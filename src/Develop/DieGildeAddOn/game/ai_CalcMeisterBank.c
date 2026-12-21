@@ -32,6 +32,7 @@ typedef struct Master47de Master47de;
 /* ADDRESS: GOLDTL 0x00482b60 */
 /* ADDRESS: GOLDDETL 0x00471b10 */
 /* ADDRESS: GOLD 0x00483690 */
+/* ADDRESS: GOLDDE 0x004836a0 */
 void ai_CalcMeisterBank(Master47de* master)
 {
 	ENTITY_SLOT* e;

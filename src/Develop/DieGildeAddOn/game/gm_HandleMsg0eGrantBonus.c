@@ -18,6 +18,7 @@ void he_PostEntityMessage(int, int, char*, int, int, int);
 /* ADDRESS: GOLD 0x004b7200 */
 /* ADDRESS: GOLDTL 0x004b74b0 */
 /* ADDRESS: GOLDDETL 0x004a5660 */
+/* ADDRESS: GOLDDE 0x004b7200 */
 int gm_HandleMsg0eGrantBonus(int* request)
 {
 	char buf[0x100];

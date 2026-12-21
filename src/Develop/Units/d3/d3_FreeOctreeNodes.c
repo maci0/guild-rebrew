@@ -6,6 +6,7 @@ extern void* d3_OctreeAuxBuffer;
 void free(void* p);
 
 /* ADDRESS: GOLDDETL 0x00419ba0 */
+/* ADDRESS: GOLDDE 0x00420900 */
 void d3_FreeOctreeNodes(void)
 {
 	if (d3_OctreeLevels[0] != 0) {

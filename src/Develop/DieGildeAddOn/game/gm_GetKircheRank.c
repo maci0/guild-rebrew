@@ -2,6 +2,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 /* ADDRESS: GOLDDETL 0x004f9340 */
+/* ADDRESS: GOLDDE 0x0050b170 */
 int gm_GetKircheRank(int entityIdx, int add)
 {
 	int rank;

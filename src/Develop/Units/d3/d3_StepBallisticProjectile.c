@@ -32,6 +32,7 @@ char d3_SampleHeightmap(float*, float*, int*, int*, float*);
 
 /* ADDRESS: GOLDTL 0x005e9870 */
 /* ADDRESS: GOLDDETL 0x005ca390 */
+/* ADDRESS: GOLDDE 0x005dc4a0 */
 int d3_StepBallisticProjectile(Sefde0Entry* entry)
 {
 	char* obj;

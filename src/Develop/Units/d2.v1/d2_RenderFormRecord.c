@@ -1,6 +1,7 @@
 #include "Develop/Units/d2.v1/gold_window.h"
 
 /* ADDRESS: GOLD 0x004713b0 */
+/* ADDRESS: GOLDDE 0x004713c0 */
 int d2_RenderFormRecord(void)
 {
 	int* stk;

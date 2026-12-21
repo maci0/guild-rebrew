@@ -20,6 +20,7 @@ ENTITY_SLOT* gm_LookupEntityRecordById(int entityId);
 /* ADDRESS: GOLD 0x005438f0 */
 /* ADDRESS: GOLDTL 0x0054b820 */
 /* ADDRESS: GOLDDETL 0x00531cc0 */
+/* ADDRESS: GOLDDE 0x005436a0 */
 void he_StartFest(char* e)
 {
 	char buf[0xf8];

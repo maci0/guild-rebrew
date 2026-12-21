@@ -14,6 +14,7 @@ int atoi(const char* s);
 /* ADDRESS: GOLD 0x0044ec70 */
 /* ADDRESS: GOLDTL 0x0044d500 */
 /* ADDRESS: GOLDDETL 0x00443290 */
+/* ADDRESS: GOLDDE 0x0044ec60 */
 void d3_ParseMeshMaterialRef(int unused, char* ctx)
 {
 	char* tok;

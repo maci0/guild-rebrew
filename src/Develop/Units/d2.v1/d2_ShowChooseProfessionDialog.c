@@ -69,6 +69,7 @@ extern unsigned char g_75e5a3;
 #endif
 /* ADDRESS: GOLDDETL 0x00524540 */
 /* ADDRESS: GOLD 0x00536240 */
+/* ADDRESS: GOLDDE 0x0058b880 */
 int d2_ShowChooseProfessionDialog(int flags)
 {
 #if defined(REBREW_GOLD)

@@ -1,8 +1,9 @@
-#include <string.h>
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/d3_object.h"
+
+#include <string.h>
 
 /* SIZE 0x21c */
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
@@ -20,31 +21,32 @@ extern int io_RightButtonReleased;
 extern int gm_TargetPersonTypeMask;
 extern int gm_TargetPersonFilter;
 
-int d2_LoadForm(int, int, char *);
+int d2_LoadForm(int, int, char*);
 void d2_SetForm(int, int);
 void d2_InitWindowBounds(int);
 void d2_CenterDialogWindows(int);
 void d2_SetOverlayAnimation(int, int);
 int io_AppendText(char*, ...);
 int d2_GetWindowListItem(int, int, int);
-char *he_StartHandlungSearch(int, int, int);
-char *he_fn_Handlung(void);
-char *gm_LookupEntityRecordById(int);
+char* he_StartHandlungSearch(int, int, int);
+char* he_fn_Handlung(void);
+char* gm_LookupEntityRecordById(int);
 void d2_SetElementEnabled(int, int);
-void io_FormatTextBuffer(char *, int, ...);
-unsigned short *d2_OpenTargetPicker(int *, char *, char *, int);
-int d2_ShowModalMessageBox(char *, int);
-void cm_SendCopyEntityData(char *);
+void io_FormatTextBuffer(char*, int, ...);
+unsigned short* d2_OpenTargetPicker(int*, char*, char*, int);
+int d2_ShowModalMessageBox(char*, int);
+void cm_SendCopyEntityData(char*);
 void d2_SetFormVisibility(int, int);
-void d2_RunGeliebteDetailDialog(D2_RESIDENCE_ENTITY *, char *, char *);
-int main_RunFrameLoop(void *, int);
+void d2_RunGeliebteDetailDialog(D2_RESIDENCE_ENTITY*, char*, char*);
+int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 
 /* Residence ("Wohnsitz") dialog: lists the player's lovers' residences as
  * buttons and runs the dialog loop until it closes. */
 /* ADDRESS: GOLDTL 0x0059fe60 */
 /* ADDRESS: GOLDDETL 0x00584ce0 */
-void d2_ShowGeliebteDialog(char *building)
+/* ADDRESS: GOLDDE 0x00596ba0 */
+void d2_ShowGeliebteDialog(char* building)
 {
 	int item;
 	int ids[4];
@@ -58,9 +60,9 @@ void d2_ShowGeliebteDialog(char *building)
 	int dlg;
 	int n;
 	int i;
-	char *ent;
-	char *act;
-	unsigned short *sel;
+	char* ent;
+	char* act;
+	unsigned short* sel;
 
 	buttons[0] = -1;
 	buttons[1] = -1;
@@ -75,7 +77,8 @@ void d2_ShowGeliebteDialog(char *building)
 	d2_SetForm(dlg, 2);
 	if (gm_EntitySlotTable[gm_LocalPlayerSlot].b9 == 0) {
 		item = d2_GetWindowListItem(dlg, 2, io_AppendText((char*) (0x1a50)));
-	} else {
+	}
+	else {
 		item = d2_GetWindowListItem(dlg, 2, io_AppendText((char*) (0x1a51)));
 	}
 	d2_DialogButtonAction = -1;
@@ -84,14 +87,15 @@ void d2_ShowGeliebteDialog(char *building)
 		memset(ids, 0xff, sizeof(ids));
 		memset(acts, 0xff, sizeof(acts));
 		for (ent = he_StartHandlungSearch(1, 0, 0x6f); ent != 0 && n < 4; ent = he_fn_Handlung()) {
-			if (*(int *) (ent + 0xac) == gm_EntitySlotTable[gm_LocalPlayerSlot].f4) {
-				acts[n] = *(int *) (ent + 4);
-				if (*(int *) (ent + 0x70) == 0) {
+			if (*(int*) (ent + 0xac) == gm_EntitySlotTable[gm_LocalPlayerSlot].f4) {
+				acts[n] = *(int*) (ent + 4);
+				if (*(int*) (ent + 0x70) == 0) {
 					avail[n] = 1;
-				} else {
+				}
+				else {
 					avail[n] = 0;
 				}
-				ids[n] = *(int *) (ent + 0xb0);
+				ids[n] = *(int*) (ent + 0xb0);
 				n++;
 			}
 		}
@@ -104,17 +108,19 @@ void d2_ShowGeliebteDialog(char *building)
 			if (ent == 0) {
 				break;
 			}
-			buttons[i] = d2_GetWindowListItem(dlg, 1, io_AppendText((char*) (0x1a52), *(unsigned short *) ent));
+			buttons[i] = d2_GetWindowListItem(dlg, 1, io_AppendText((char*) (0x1a52), *(unsigned short*) ent));
 			d2_SetElementEnabled(buttons[i], avail[i]);
 		}
 		if (n >= 4) {
 			d2_SetElementEnabled(item, 0);
-		} else {
+		}
+		else {
 			d2_SetElementEnabled(item, 1);
 		}
 		if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;
-		} else if (d2_DialogButtonAction != -1) {
+		}
+		else if (d2_DialogButtonAction != -1) {
 			if (d2_CurrentElementId == item) {
 				memset(box, 0, sizeof(box));
 				box[4] = 6;
@@ -127,7 +133,8 @@ void d2_ShowGeliebteDialog(char *building)
 				if (sel != 0) {
 					if (gm_EntitySlotTable[gm_LocalPlayerSlot].b9 == 0) {
 						io_FormatTextBuffer(text_c, 0x1a55, *sel);
-					} else {
+					}
+					else {
 						io_FormatTextBuffer(text_c, 0x1a56, *sel);
 					}
 					if (d2_ShowModalMessageBox(text_c, 1) != 0) {
@@ -136,13 +143,14 @@ void d2_ShowGeliebteDialog(char *building)
 						msg[4] = 0x6f;
 						msg[0x36] = 2;
 						((HE_MESSAGE_HEADER*) msg)->f_8.s32 = gm_EntitySlotTable[gm_LocalPlayerSlot].f4;
-						((HE_MESSAGE_HEADER*) msg)->f_c.s32 = *(int *) (building + 1);
-						*(int *) (msg + 0x5c) = ((ENTITY_SLOT*) sel)->entity_id.s32;
-						*(int *) (msg + 0x58) = gm_EntitySlotTable[gm_LocalPlayerSlot].f4;
+						((HE_MESSAGE_HEADER*) msg)->f_c.s32 = *(int*) (building + 1);
+						*(int*) (msg + 0x5c) = ((ENTITY_SLOT*) sel)->entity_id.s32;
+						*(int*) (msg + 0x58) = gm_EntitySlotTable[gm_LocalPlayerSlot].f4;
 						cm_SendCopyEntityData(msg);
 					}
 				}
-			} else {
+			}
+			else {
 				for (i = 0; i < 4; i++) {
 					if (d2_CurrentElementId == buttons[i]) {
 						ent = gm_LookupEntityRecordById(ids[i]);
@@ -155,7 +163,7 @@ void d2_ShowGeliebteDialog(char *building)
 				}
 			}
 		}
-	} while (main_RunFrameLoop((void *) d2_ShowGeliebteDialog, 0x67fff) != 0);
+	} while (main_RunFrameLoop((void*) d2_ShowGeliebteDialog, 0x67fff) != 0);
 	d2_DestroyForm(dlg);
 	d3_EndCameraAndUiMode();
 }

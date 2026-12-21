@@ -39,6 +39,7 @@ Estate* gm_AddObjekt(void);
 Estate* gm_FindNextFilteredEntity(void);
 
 /* ADDRESS: GOLDDETL 0x004fd4b0 */
+/* ADDRESS: GOLDDE 0x0050f340 */
 void gm_InitializeShopInventory(void)
 {
 	Estate* s;

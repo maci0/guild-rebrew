@@ -352,9 +352,10 @@ parse_fail:
 #pragma optimize("y", on)
 #else
 #if defined(REBREW_GOLD)
-#include <string.h>
-#include <ctype.h>
 #include "Develop/DieGildeAddOn/game/game_data.h"
+
+#include <ctype.h>
+#include <string.h>
 typedef struct Slot {
 	int x0;
 	char pad4[0x40];
@@ -373,6 +374,7 @@ int hst_ParseContext(char*, int*, int*);
 
 /* Attested name in the native syntax diagnostic at 0x601e78. */
 /* ADDRESS: GOLD 0x004b28d0 */
+/* ADDRESS: GOLDDE 0x004b28d0 */
 int hst_ParseText_Fake_2nd_Pass(int outRef, int id)
 {
 	char buf[0x17d0], msg[0x400], label[0x100], expansion[0x100];
@@ -449,7 +451,12 @@ int hst_ParseText_Fake_2nd_Pass(int outRef, int id)
 	}
 	if (in_label != 0 && dashes < 2) {
 	syntax_error:
-		sprintf(msg, "hst_ParseText_Fake_2nd_Pass() failed: Syntax Error in Label %i < %s >", id - *(int*) 0x601038 - 1, label);
+		sprintf(
+			msg,
+			"hst_ParseText_Fake_2nd_Pass() failed: Syntax Error in Label %i < %s >",
+			id - *(int*) 0x601038 - 1,
+			label
+		);
 		return 0;
 	}
 	if (in_label == 1 && dashes == 2) {

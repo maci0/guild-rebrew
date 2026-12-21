@@ -15,6 +15,7 @@ void cm_AppendPacketFieldDelta(int, int, int, void*);
 void cm_RequestChangeAttribute(void);
 
 /* ADDRESS: GOLDDETL 0x0052f460 */
+/* ADDRESS: GOLDDE 0x00540e40 */
 void gm_RolloverBuilding0x16Stats(void)
 {
 	short zero2;

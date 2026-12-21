@@ -24,6 +24,7 @@ int d3_GetContextIndex(int);
 void SelectTextureSet(char*, int, int, int);
 
 /* ADDRESS: GOLDDETL 0x00516400 */
+/* ADDRESS: GOLDDE 0x00528390 */
 void d3_UpdateBuildingWimpelTextures(int idx)
 {
 	int save;

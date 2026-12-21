@@ -12,6 +12,7 @@ typedef struct {
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 /* ADDRESS: GOLDDETL 0x004f93b0 */
+/* ADDRESS: GOLDDE 0x0050b1e0 */
 void gm_GetKircheTop5(int* ids, int* vals)
 {
 	int i;

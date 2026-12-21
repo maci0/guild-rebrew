@@ -99,6 +99,7 @@ extern int d2_HistoryMessageBoxForm;
 #endif
 /* ADDRESS: GOLDTL 0x0053c560 */
 /* ADDRESS: GOLDDETL 0x00523d60 */
+/* ADDRESS: GOLDDE 0x005359f0 */
 int d2_RunParentProfessionSelection(void)
 {
 	int ret = 0;

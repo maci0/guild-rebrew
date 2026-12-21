@@ -2,6 +2,7 @@
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x004f39b0 */
+/* ADDRESS: GOLDDE 0x004f39b0 */
 int gm_CountStraftatenForEntity(int a)
 {
 	int p;

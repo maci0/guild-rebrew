@@ -9,6 +9,7 @@ void d3_ReleaseFloorGeometryBuffers(int p);
 void d3_VisitSceneNodes(int scene, int a, int b, int cb);
 void d3_FreeObjectInflatedBanks(char* object);
 /* ADDRESS: GOLD 0x0043db30 */
+/* ADDRESS: GOLDDE 0x0043db30 */
 char d3_SetSceneVisitFlags(int flags)
 {
 	char buf[256];

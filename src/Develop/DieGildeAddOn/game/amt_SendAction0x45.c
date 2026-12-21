@@ -35,6 +35,7 @@ extern pos14_7f4c00 gm_GameTime;
 void cm_SendCopyEntityData(Msg*);
 
 /* ADDRESS: GOLDDETL 0x005bc970 */
+/* ADDRESS: GOLDDE 0x005ced50 */
 void amt_SendAction0x45(char* owner, char* target, int mode)
 {
 	Msg msg;

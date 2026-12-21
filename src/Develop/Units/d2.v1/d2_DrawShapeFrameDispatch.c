@@ -4,6 +4,7 @@ void d2_DrawGrayscaleRleSprite(int, int, void*, int);
 extern int shp_SuppressDraw;
 extern int d2_RenderSurfaceWidth;
 extern char str_shp_ShowShapeFromBank_Shapenr_is_invalidate_Bank[53];
+/* ADDRESS: GOLDDE 0x0047c770 */
 int d2_DrawShapeFrameDispatch(int x, int y, void* surf, void* bank, unsigned int frameIdx)
 {
 	int savedPitch;

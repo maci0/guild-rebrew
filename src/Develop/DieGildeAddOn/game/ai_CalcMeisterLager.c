@@ -61,6 +61,7 @@ void ai_MeisterTradeFernEinkauf(char*, char*);
 void ai_RebalanceCityStock(char*, char*);
 
 /* ADDRESS: GOLDDETL 0x00471ed0 */
+/* ADDRESS: GOLDDE 0x00483a60 */
 void ai_CalcMeisterLager(char* meister)
 {
 	int flag;

@@ -17,6 +17,7 @@ void d3_ClearScene(void);
 void d3sm_Destroy(int);
 
 /* ADDRESS: GOLD 0x0050d490 */
+/* ADDRESS: GOLDDE 0x0050d490 */
 void d3_ClearAllSceneContexts(void)
 {
 	int i;

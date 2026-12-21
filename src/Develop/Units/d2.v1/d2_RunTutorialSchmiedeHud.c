@@ -17,6 +17,7 @@ void d2_ShowPersonalbuch(char*, char*);
 void d2_OpenMeisterbriefDialog(char*);
 
 /* ADDRESS: GOLDDETL 0x005832b0 */
+/* ADDRESS: GOLDDE 0x00595170 */
 void d2_RunTutorialSchmiedeHud(char* e)
 {
 	int lager;

@@ -9,6 +9,7 @@ OBJECT_INSTANCE* gm_QueryEntities(int, int, int, ...);
 /* ADDRESS: GOLD 0x004c7d80 */
 /* ADDRESS: GOLDTL 0x004c8920 */
 /* ADDRESS: GOLDDETL 0x004b6100 */
+/* ADDRESS: GOLDDE 0x004c7d80 */
 int cm_ExClearStorageSlot(CM_CLEAR_STORAGE_SLOT_CMD* request, char* result)
 {
 	OBJECT_INSTANCE* container_object;

@@ -10,6 +10,7 @@ float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned 
 #include "Develop/Units/d2.v1/d2_gui.h"
 
 /* ADDRESS: GOLDDETL 0x005ae690 */
+/* ADDRESS: GOLDDE 0x005c08d0 */
 void d2_UpdateMatchAttitudeBars(unsigned short* self, unsigned int n, Match* arr)
 {
 	unsigned int i;

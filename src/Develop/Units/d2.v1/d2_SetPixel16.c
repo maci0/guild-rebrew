@@ -20,6 +20,7 @@ typedef struct {
 
 /* ADDRESS: GOLD 0x00479b80 */
 /* ADDRESS: GOLDTL 0x00476ca0 */
+/* ADDRESS: GOLDDE 0x00479b90 */
 int d2_SetPixel16(int x, int y, short value, D2_GFX_SURFACE* img)
 {
 	if (x >= 0 && x < img->width && y >= 0 && y < img->height && x >= img->clip_left && x < img->clip_right &&

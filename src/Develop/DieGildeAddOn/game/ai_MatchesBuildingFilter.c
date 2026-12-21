@@ -4,6 +4,7 @@ extern short* gm_CityEntity;
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 /* ADDRESS: GOLDTL 0x005cfb00 */
 /* ADDRESS: GOLDDETL 0x005b1520 */
+/* ADDRESS: GOLDDE 0x005c37a0 */
 unsigned int ai_MatchesBuildingFilter(short* requester, int* filterSpec, unsigned char* gebaeude)
 {
 	unsigned int category_bit_low;

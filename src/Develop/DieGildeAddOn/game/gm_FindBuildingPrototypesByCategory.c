@@ -4,6 +4,7 @@
 /* clang-format on */
 /* ADDRESS: GOLDTL 0x00504ef0 */
 /* ADDRESS: GOLDDETL 0x004f0270 */
+/* ADDRESS: GOLDDE 0x005020a0 */
 int gm_FindBuildingPrototypesByCategory(int type, int* out)
 {
 	int n;

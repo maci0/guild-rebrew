@@ -4,6 +4,7 @@
 /* ADDRESS: GOLD 0x004cb730 */
 /* ADDRESS: GOLDTL 0x004cc2b0 */
 /* ADDRESS: GOLDDETL 0x004b9a90 */
+/* ADDRESS: GOLDDE 0x004cb730 */
 int cm_ExMarktSlotDelta(char* x, char* out)
 {
 	CM_MARKET_SLOT* s;

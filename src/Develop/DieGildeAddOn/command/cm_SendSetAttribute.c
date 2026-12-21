@@ -8,6 +8,7 @@
 /* ADDRESS: GOLD 0x004c49e0 */
 /* ADDRESS: GOLDTL 0x004c53a0 */
 /* ADDRESS: GOLDDETL 0x004b2d60 */
+/* ADDRESS: GOLDDE 0x004c49e0 */
 void cm_SendSetAttribute(void)
 {
 	char buf[0x9c];

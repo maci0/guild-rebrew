@@ -25,6 +25,7 @@ extern unsigned char gm_ClientModeFlags;
 
 void d2_SetFormVisibility(int, int);
 
+/* ADDRESS: GOLDDE 0x0053daf0 */
 void d2_UpdateHoverSlotDialogs(void)
 {
 	int i;

@@ -8,6 +8,7 @@ void gm_AddTime(char*, int, int, int);
 int cm_SendSetHE(int, char*);
 
 /* ADDRESS: GOLDDETL 0x0053aed0 */
+/* ADDRESS: GOLDDE 0x0054c870 */
 void he_StartPacht(char* e)
 {
 	if ((e[0x78] & 4) == 0) {

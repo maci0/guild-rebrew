@@ -1,8 +1,8 @@
 #if defined(REBREW_GOLD)
-#include <stdarg.h>
-
-#include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/client_types.h"
+
+#include <stdarg.h>
 typedef D2_RADIO_GROUP Group;
 /* SIZE 0x8c */
 
@@ -21,6 +21,7 @@ extern char s_67d4b0[];
 #include "Develop/Units/Error/error_message.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* ADDRESS: GOLD 0x0046c480 */
+/* ADDRESS: GOLDDE 0x0046c490 */
 int d2_CreateRadioGroup(int n, ...)
 {
 	int i;

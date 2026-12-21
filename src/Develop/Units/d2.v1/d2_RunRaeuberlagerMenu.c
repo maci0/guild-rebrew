@@ -34,6 +34,7 @@ void d2_ShowPersonalbuch(unsigned char*, char*);
 void d2_OpenMeisterbriefDialog(unsigned char*);
 
 /* ADDRESS: GOLDDETL 0x00592cc0 */
+/* ADDRESS: GOLDDE 0x005a4d40 */
 void d2_RunRaeuberlagerMenu(unsigned char* building)
 {
 	int a;

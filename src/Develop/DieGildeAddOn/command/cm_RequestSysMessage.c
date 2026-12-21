@@ -8,6 +8,7 @@
 /* ADDRESS: GOLD 0x004c4db0 */
 /* ADDRESS: GOLDTL 0x004c5790 */
 /* ADDRESS: GOLDDETL 0x004b3130 */
+/* ADDRESS: GOLDDE 0x004c4db0 */
 void cm_RequestSysMessage(char kind, char* data)
 {
 	char buf[0x9c];

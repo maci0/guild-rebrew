@@ -16,6 +16,7 @@ extern char hst_HistoryTextActive;
 unsigned int vfs_fwrite(void* p, int size, int n, void* file);
 
 /* ADDRESS: GOLDDETL 0x0050a6f0 */
+/* ADDRESS: GOLDDE 0x0051c450 */
 int ls_SaveHistoryState(void* file)
 {
 	int v;

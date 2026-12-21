@@ -9,6 +9,7 @@ char* he_StartHandlungSearch(int, int, int, ...);
 void gm_GenerateShuffledIndices(int, char*);
 
 /* ADDRESS: GOLDDETL 0x00556190 */
+/* ADDRESS: GOLDDE 0x00567b80 */
 void he_InitEvent0x84Rumors(char* action)
 {
 	pos14_7f4c00* ts;

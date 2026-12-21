@@ -54,6 +54,7 @@ extern unsigned char gm_EntitySlotTable[414720];
 /* ADDRESS: GOLD 0x0059bc20 */
 /* ADDRESS: GOLDTL 0x005a4e00 */
 /* ADDRESS: GOLDDETL 0x00589b10 */
+/* ADDRESS: GOLDDE 0x0059bad0 */
 void d2_RunKreditGeberDialog(char* building)
 {
 	int items[16][3];

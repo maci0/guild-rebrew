@@ -10,6 +10,7 @@ void cm_RequestChangeAttribute(void);
 /* ADDRESS: GOLDTL 0x0057a890 */
 /* ADDRESS: GOLD 0x005723f0 */
 /* ADDRESS: GOLDDETL 0x005606f0 */
+/* ADDRESS: GOLDDE 0x005720f0 */
 int he_InflictAffliction(ENTITY_SLOT* off, float chance, int kind, float* out)
 {
 	int type;

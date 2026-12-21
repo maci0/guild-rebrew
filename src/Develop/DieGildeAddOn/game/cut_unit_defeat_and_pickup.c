@@ -13,6 +13,7 @@ extern unsigned short* cut_CombatDefenderEntity;
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x004ceb70 */
+/* ADDRESS: GOLDDE 0x004ceb70 */
 int d3_GetObjectEntity(int param)
 {
 	int* ptr = (int*) (param + 0x200);
@@ -30,7 +31,6 @@ int d3_GetObjectEntity(char* p)
 /* 0x4d4790 lives in this file because it calls d3_GetObjectEntity and keeps a value
  * in edx across that call: msvc6 does that only for a callee compiled earlier in
  * the same translation unit, whose register use it has already seen. */
-
 
 void* gm_GetEquippedCombatGear(char*);
 void d3_SpawnBlutEffect(int, int, float, float, float, float);
@@ -54,6 +54,7 @@ void d2_ShowStatusBanner(char*);
 /* ADDRESS: GOLD 0x004d3390 */
 /* ADDRESS: GOLDTL 0x004d4790 */
 /* ADDRESS: GOLDDETL 0x004c16e0 */
+/* ADDRESS: GOLDDE 0x004d3390 */
 int cut_HandleUnitDefeat(char* e)
 {
 	char buf[0x100];
@@ -94,12 +95,12 @@ int cut_HandleUnitDefeat(char* e)
 	return 0;
 }
 
-
 char d3_SetSubtreeVisible(int, unsigned char);
 
 /* ADDRESS: GOLD 0x004d3ae0 */
 /* ADDRESS: GOLDTL 0x004d4ee0 */
 /* ADDRESS: GOLDDETL 0x004c1e30 */
+/* ADDRESS: GOLDDE 0x004d3ae0 */
 void cut_CollectGroundItem(char* e)
 {
 	char* q;

@@ -8,6 +8,7 @@ void io_FormatTextBuffer(void*, int, ...);
 /* ADDRESS: GOLD 0x004f7200 */
 /* ADDRESS: GOLDTL 0x004f95f0 */
 /* ADDRESS: GOLDDETL 0x004e53d0 */
+/* ADDRESS: GOLDDE 0x004f7200 */
 int gm_ObjExpelWorker(char* e, int* s)
 {
 	char* p;

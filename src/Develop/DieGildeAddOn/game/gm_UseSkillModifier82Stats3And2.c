@@ -46,6 +46,7 @@ void he_PostEntityMessage(int, int, char*, int, int, int);
    cross-jump). Each arm has its own message struct: with one shared struct,
    arm 2's b4 store written before the e+4 load issues ahead of the push. */
 /* ADDRESS: GOLDDETL 0x005bdf30 */
+/* ADDRESS: GOLDDE 0x005d0320 */
 int gm_UseSkillModifier82Stats3And2(unsigned char* obj, int* request)
 {
 	Req req;

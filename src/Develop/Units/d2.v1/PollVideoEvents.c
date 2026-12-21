@@ -16,6 +16,7 @@ struct Events {
 };
 
 /* ADDRESS: GOLDDETL 0x0041c790 */
+/* ADDRESS: GOLDDE 0x004234a0 */
 long PollVideoEvents(int id, long* event_parameter_1, long* event_parameter_2)
 {
 	char* video;

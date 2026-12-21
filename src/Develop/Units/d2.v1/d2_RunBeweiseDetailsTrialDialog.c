@@ -36,6 +36,7 @@ void d2_FreeWindowSlot(int index);
 #define str_privillegien_Beweise_Details "privillegien\\Beweise_Details"
 #endif
 /* ADDRESS: GOLD 0x005cdce0 */
+/* ADDRESS: GOLDDE 0x005cdb90 */
 int d2_RunBeweiseDetailsTrialDialog(char* actor, char* target)
 {
 	unsigned short* entity = (unsigned short*) actor;

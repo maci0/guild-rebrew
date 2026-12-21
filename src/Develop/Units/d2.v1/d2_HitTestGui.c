@@ -134,6 +134,7 @@ int d2_HitTestRenderableForm(int x, int y);
 /* ADDRESS: GOLDTL 0x0046aee0 */
 /* ADDRESS: GOLDDETL 0x0045e6d0 */
 /* ADDRESS: GOLD 0x0046e450 */
+/* ADDRESS: GOLDDE 0x0046e460 */
 int d2_HitTestGui(int x, int y)
 {
 #if defined(REBREW_GOLD)

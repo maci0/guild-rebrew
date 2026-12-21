@@ -25,6 +25,7 @@ void cm_RequestTransferCurrencyNoKill(int destination_entity_id, int source_enti
 /* ADDRESS: GOLD 0x004fa580 */
 /* ADDRESS: GOLDTL 0x004fcc20 */
 /* ADDRESS: GOLDDETL 0x004e8750 */
+/* ADDRESS: GOLDDE 0x004fa580 */
 int gm_UpdateBuildingSubsidies()
 {
 	int handle;

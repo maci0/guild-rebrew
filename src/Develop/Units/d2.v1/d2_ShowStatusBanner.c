@@ -21,6 +21,7 @@ extern volatile int gm_GameTicks;
 
 /* ADDRESS: GOLDDETL 0x0051c330 */
 /* ADDRESS: GOLD 0x0052e360 */
+/* ADDRESS: GOLDDE 0x0052e330 */
 void d2_ShowStatusBanner(char* a)
 {
 	strcpy((char*) STATUS_BANNER_TEXT, a);

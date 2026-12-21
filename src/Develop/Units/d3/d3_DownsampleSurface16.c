@@ -1,4 +1,5 @@
 /* ADDRESS: GOLD 0x0041ec50 */
+/* ADDRESS: GOLDDE 0x0041ec50 */
 void d3_DownsampleSurface16(unsigned int* destination, unsigned int* source)
 {
 	unsigned int mask;
@@ -78,6 +79,7 @@ void d3_DownsampleSurface16(unsigned int* destination, unsigned int* source)
 
 /* Inferred: box-filter downsampling of 24-bit surface channels. */
 /* ADDRESS: GOLD 0x0041ee70 */
+/* ADDRESS: GOLDDE 0x0041ee70 */
 void d3_DownsampleSurface24(unsigned int* destination, unsigned int* source)
 {
 	unsigned int row;
@@ -127,6 +129,7 @@ void d3_DownsampleSurface24(unsigned int* destination, unsigned int* source)
 
 /* Inferred: box-filter downsampling of masked 32-bit pixels. */
 /* ADDRESS: GOLD 0x0041f000 */
+/* ADDRESS: GOLDDE 0x0041f000 */
 void d3_DownsampleSurface32(unsigned int* destination, unsigned int* source)
 {
 	unsigned int mask;
@@ -205,6 +208,7 @@ void d3_DownsampleSurface32(unsigned int* destination, unsigned int* source)
 
 /* Inferred: scatter source bytes to proportionally scaled coordinates. */
 /* ADDRESS: GOLD 0x0041f220 */
+/* ADDRESS: GOLDDE 0x0041f220 */
 void d3_ScatterSurface8(unsigned int* destination, unsigned int* source)
 {
 	unsigned int row;

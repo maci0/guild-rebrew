@@ -4,6 +4,7 @@
 /* clang-format on */
 
 /* ADDRESS: GOLDDETL 0x004f9260 */
+/* ADDRESS: GOLDDE 0x0050b090 */
 int gm_GetBuildingCategorySlot(int buildingType, int* out)
 {
 	int r;

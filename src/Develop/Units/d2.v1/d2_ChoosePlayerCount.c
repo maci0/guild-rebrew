@@ -38,6 +38,7 @@ void d2_FreeWindowSlot(int);
 #endif
 /* ADDRESS: GOLDDETL 0x00520b80 */
 /* ADDRESS: GOLD 0x00532850 */
+/* ADDRESS: GOLDDE 0x005327e0 */
 int d2_ChoosePlayerCount(void)
 {
 	int result;

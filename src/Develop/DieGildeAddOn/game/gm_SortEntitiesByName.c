@@ -3,6 +3,7 @@
 void gm_FormatEntityTitleAndName(int id, int a, int b, char* out);
 
 /* ADDRESS: GOLDDETL 0x004f8a50 */
+/* ADDRESS: GOLDDE 0x0050a880 */
 void gm_SortEntitiesByName(int n, int* arr, int flag)
 {
 	char b[0x80];

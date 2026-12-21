@@ -109,6 +109,7 @@ void cm_SendCopyEntityData(char* msg);
 /* ADDRESS: GOLD 0x004ee360 */
 /* ADDRESS: GOLDTL 0x004f01c0 */
 /* ADDRESS: GOLDDETL 0x004dc530 */
+/* ADDRESS: GOLDDE 0x004ee360 */
 void gm_ApplyCannonImpact(int applyDamage, int impactId, int projectilePtr, int* resultOut)
 {
 	CANNON_HIT_RESULT out;

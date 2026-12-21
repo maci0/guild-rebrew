@@ -393,7 +393,7 @@ state machine atlas records such differences as `findings`.
 Check each checkpoint with
 `uv run --frozen rebrew metadata checkpoint --base REV --exceptions docs/checkpoint-exceptions.txt`.
 The base defaults to `HEAD`. The gate checks stored verdicts, lost bindings,
-and target-sized STUBs across all five targets. Linked EXACT requires current
+and target-sized STUBs across all six targets. Linked EXACT requires current
 image and compile evidence. Record exceptions as `MODULE 0xVA reason`.
 Use `uv run --frozen rebrew lint --warnings-as-errors --all-targets`.
 

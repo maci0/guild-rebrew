@@ -8,6 +8,7 @@
 /* ADDRESS: GOLD 0x004995c0 */
 /* ADDRESS: GOLDTL 0x00499000 */
 /* ADDRESS: GOLDDETL 0x00487a40 */
+/* ADDRESS: GOLDDE 0x004995d0 */
 int ai_ScoreSabotieren(
 	float* firstScore,
 	float* secondScore,

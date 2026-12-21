@@ -17,6 +17,7 @@ void d3_WriteEventTable(int, struct Event*);
 void CloseVfsStream(int);
 
 /* ADDRESS: GOLD 0x0044aa10 */
+/* ADDRESS: GOLDDE 0x0044aa10 */
 void d3_WriteSceneFile(char* path, int supplied)
 {
 	int stream;

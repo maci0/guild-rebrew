@@ -2,6 +2,7 @@ int strncmp(const char* a, const char* b, unsigned int n);
 void d3snd_StopSourceVoiceSafe(int a);
 
 /* ADDRESS: GOLD 0x005127f0 */
+/* ADDRESS: GOLDDE 0x005127c0 */
 void d3snd_StopNamedNodeVoice(char* s)
 {
 	int p;

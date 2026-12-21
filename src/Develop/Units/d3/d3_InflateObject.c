@@ -49,6 +49,7 @@ typedef union {
 } COLOR32;
 
 /* ADDRESS: GOLD 0x0043dbc0 */
+/* ADDRESS: GOLDDE 0x0043dbc0 */
 void d3_InflateObject(char* object)
 {
 	INFLATED_BANK* bank;
@@ -103,23 +104,23 @@ void d3_InflateObject(char* object)
 		fill = -1;
 		len = d3_TextureBankCount * 4;
 #ifdef NOASM
-        {
-        	char* fill_dst_ = (char*) (mapping);
-        	int fill_len_ = (int) (len);
+		{
+			char* fill_dst_ = (char*) (mapping);
+			int fill_len_ = (int) (len);
 
-        	while (fill_len_-- > 0) {
-        		*fill_dst_++ = (char) (fill);
-        	}
-        }
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = (char) (fill);
+			}
+		}
 #else
-        /* Block fill: zero (or, for the value variant, fill with the low byte
+		/* Block fill: zero (or, for the value variant, fill with the low byte
          * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
          * dwords, then the tail. Inputs: edi destination, ebx byte count.
          * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
          * it sees used. Asm because the original likely used an inline asm
          * fill macro, and no MSVC 6 memset spelling emits this sequence
          * (docs/handwritten-asm.md). */
-        /* clang-format off */
+		/* clang-format off */
         __asm {
             mov edi, mapping      ; edi = destination
             mov eax, fill         ; eax = fill value
@@ -142,7 +143,7 @@ void d3_InflateObject(char* object)
             add ecx, ebx          ; ecx = remaining bytes
             rep stosb             ; fill one byte at a time
         }
-        /* clang-format on */
+		/* clang-format on */
 #endif
 		next_material = 0;
 		face = bank->faces;

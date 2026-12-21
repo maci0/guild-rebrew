@@ -33,6 +33,7 @@ void d3snd_QueueSound(int, int, char*, int, int);
 #endif
 
 /* ADDRESS: GOLDDETL 0x0055f2c0 */
+/* ADDRESS: GOLDDE 0x00570cc0 */
 void he_HandleDeathPactPrompt(char* u)
 {
 	ENTITY_SLOT* h;

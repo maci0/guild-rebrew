@@ -7,6 +7,7 @@ int d2_GetWindowListItem(int, int, int);
 /* clang-format on */
 
 /* ADDRESS: GOLDDETL 0x00526140 */
+/* ADDRESS: GOLDDE 0x00537af0 */
 void d2_SetProgressPercent(int a, int pct)
 {
 	int t;

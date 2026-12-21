@@ -13,6 +13,7 @@ int RegisterStatusText(char*, int, int);
 void d2_RunTalenteDialog(int, int, int);
 
 /* ADDRESS: GOLDDETL 0x00584830 */
+/* ADDRESS: GOLDDE 0x005966f0 */
 void d2_RunSocialActionsHud(int entity, int mode)
 {
 	int x;

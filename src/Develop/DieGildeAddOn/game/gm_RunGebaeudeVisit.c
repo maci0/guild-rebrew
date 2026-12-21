@@ -93,6 +93,7 @@ void d3_ClearAuxSlotState(char*);
 #endif
 /* ADDRESS: GOLDTL 0x005a76b0 */
 /* ADDRESS: GOLDDETL 0x0058c3b0 */
+/* ADDRESS: GOLDDE 0x0059e420 */
 int gm_RunGebaeudeVisit(char* o, int p2)
 {
 	int r;

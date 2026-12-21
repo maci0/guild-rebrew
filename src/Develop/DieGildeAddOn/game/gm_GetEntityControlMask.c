@@ -10,6 +10,7 @@ extern int gm_AllEntitiesControllable;
 /* ADDRESS: GOLD 0x004ce170 */
 /* ADDRESS: GOLDTL 0x004cef70 */
 /* ADDRESS: GOLDDETL 0x004bc4d0 */
+/* ADDRESS: GOLDDE 0x004ce170 */
 int gm_GetEntityControlMask(int entityIndex, char* entityRecord)
 {
 	int r;

@@ -5,6 +5,7 @@
 /* ADDRESS: GOLD 0x00541240 */
 /* ADDRESS: GOLDTL 0x005490a0 */
 /* ADDRESS: GOLDDETL 0x0052f600 */
+/* ADDRESS: GOLDDE 0x00540fe0 */
 void he_RunDailyActionMaintenance(void)
 {
 	he_EnsureCityBuilding0x2bActions();

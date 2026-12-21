@@ -6,6 +6,7 @@
 
 /* Inferred from wrapped patch hashing and the 68-byte cache-entry scan. */
 /* ADDRESS: GOLD 0x0043fb00 */
+/* ADDRESS: GOLDDE 0x0043fb00 */
 char* d3_FindFloorTileCacheEntry(
 	unsigned char* grid,
 	unsigned int dimension,

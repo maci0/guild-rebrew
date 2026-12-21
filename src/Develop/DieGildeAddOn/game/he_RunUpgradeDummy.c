@@ -58,6 +58,7 @@ extern void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, char*, c
 #pragma optimize("y", off)
 /* ADDRESS: GOLDTL 0x0055c270 */
 /* ADDRESS: GOLDDETL 0x005424c0 */
+/* ADDRESS: GOLDDE 0x00553e90 */
 void he_RunUpgradeDummy(char* o)
 {
 	unsigned char* rec;

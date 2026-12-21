@@ -1,0 +1,2491 @@
+# GUID placeholders for `extern const GUID` in src/Develop/Units/d3/dd_SelectDeviceDialogProc.c.
+# 16 bytes is the GUID type size. Stock DXGUID.LIB in the PP image defines
+# IID_IDirectDraw2 and IID_IDirect3D2, not these two. Not a recovered allocation.
+
+[specials.IID_IDirect3D3]
+impl = """
+/* Placeholder for extern const GUID IID_IDirect3D3. 16-byte GUID type, not an image owner. */
+unsigned char IID_IDirect3D3[16] = {0};
+"""
+
+[specials.IID_IDirectDraw4]
+impl = """
+/* Placeholder for extern const GUID IID_IDirectDraw4. 16-byte GUID type, not an image owner. */
+unsigned char IID_IDirectDraw4[16] = {0};
+"""
+
+# All selected callers now name the real shared fcn_004c24c0 provider.
+# Keep the historical unresolved log intact; emit no obsolete placeholder.
+[specials.fcn_004c2d90]
+impl = ""
+
+# Explicit ABI for the existing Gold comparison stub.
+[specials.d2_AddDirtyRect]
+impl = """
+void __cdecl d2_AddDirtyRect(int a, int b, int c, int d)
+{
+}
+"""
+
+# Shared C video-list providers replace these comparison functions.
+[specials.fcn_0041f5f0]
+impl = ""
+
+[specials.fcn_0041f9b0]
+impl = ""
+
+[specials.fcn_0041f9d0]
+impl = ""
+
+# Reviewed Gold GUI callers select fcn_0046e700; the TL spelling is not a Gold provider.
+[specials.fcn_0046b2b0]
+impl = ""
+
+
+# Capacity for Gold color initialization; this is not a native owner claim.
+[specials.g_10405e0]
+impl = """
+/* Comparison-only capacity for six writes; native extent and owner remain unknown. */
+int g_10405e0[6] = {0};
+"""
+
+# Native initial values only; storage owners and full allocations remain unknown.
+
+[specials.g_6752a4]
+impl = "unsigned char g_6752a4 = 1;"
+
+[specials.ch_MorphFrameValue]
+impl = "int ch_MorphFrameValue = -1;"
+
+[specials.SonnenstrahlenStartZeit]
+impl = ""
+
+# Capacity for the declared six GUI records; not a recovered allocation or owner.
+[specials.g_9b4840]
+impl = "int g_9b4840[48] = {0};"
+
+# The recipe lookup now resolves to the shared ahm_FindRecipeSlotImpl definition.
+[specials.fcn_004ec960]
+impl = ""
+
+# All selected step-helper callers use the existing shared C provider.
+[specials.fcn_00475be0]
+impl = ""
+
+# Selected Gold source definitions provide these functions.
+[specials.amt_fio_LoadAemter]
+impl = ""
+
+[specials.fcn_0040ba30]
+impl = ""
+
+[specials.fcn_0042f6d0]
+impl = ""
+
+[specials.fcn_004c3a50]
+impl = ""
+
+# Gold callers bind the native 0x4c39c0 function as fcn_004c4330.
+[specials.fcn_004c39c0]
+impl = ""
+
+[specials.fcn_004c4090]
+impl = ""
+
+# Gold callback registrations select the shared predicate at 0x00576750.
+[specials.fcn_0057ecf0]
+impl = ""
+
+# Selected Gold source definitions supply these scalar fields.
+[specials.SonnenstrahlenAktiv]
+impl = ""
+
+[specials.SonnenstrahlenPhase]
+impl = ""
+
+[specials.g_6b5cf8]
+impl = ""
+
+[specials.g_6a9b9c]
+impl = ""
+
+[specials.g_6a2bfc]
+impl = ""
+
+[specials.g_6a2c00]
+impl = ""
+
+[specials.g_6b5c20]
+impl = ""
+
+# Comparison-only functions for reviewed Gold conditional aliases; no native implementation claim.
+[specials.fcn_00402540]
+impl = "void __cdecl fcn_00402540(char *a) {}"
+
+[specials.fcn_00447fd0]
+impl = "char __cdecl fcn_00447fd0(void *a, void *b, void *c) { return 0; }"
+
+[specials.fcn_00446e10]
+impl = ""
+
+[specials.fcn_00449690]
+impl = ""
+
+[specials.fcn_0057c950]
+impl = "void __cdecl fcn_0057c950(char *a) {}"
+
+[specials.fcn_0058fa00]
+impl = "char __cdecl fcn_0058fa00(char *a, void *b) { return 0; }"
+
+[specials.fcn_005b46e0]
+impl = "void __cdecl fcn_005b46e0(char *a) {}"
+
+# These comparison capacities cover observed accesses; native ownership and aliasing remain unknown.
+[specials.g_68b400]
+impl = "char g_68b400[0x398] = {0};"
+
+[specials.g_688118]
+impl = "int g_688118[0x702] = {0};"
+
+[specials.g_68a9cc]
+impl = "int g_68a9cc = 0;"
+
+[specials.cm_LastEntityId]
+impl = "int cm_LastEntityId = 0;"
+
+[specials.cm_LastBuildingId]
+impl = "int cm_LastBuildingId = 0;"
+
+[specials.cm_LastObjectId]
+impl = "int cm_LastObjectId = 0;"
+
+[specials.g_68ff68]
+impl = "int g_68ff68[0x105] = {0};"
+
+[specials.g_690478]
+impl = "int g_690478[0x3a] = {0};"
+
+[specials.g_68da68]
+impl = "int g_68da68[0xf0] = {0};"
+
+[specials.g_6ab570]
+impl = ""
+
+[specials.g_6ab558]
+impl = ""
+
+[specials.g_6ab50c]
+impl = ""
+
+[specials.g_6ab41c]
+impl = ""
+
+[specials.g_69037c]
+impl = ""
+
+[specials.g_68deb8]
+impl = ""
+
+[specials.g_68d6bc]
+impl = ""
+
+[specials.g_68cfec]
+impl = ""
+
+[specials.g_68cfc0]
+impl = ""
+
+[specials.g_68aec4]
+impl = ""
+
+[specials.g_68ae64]
+impl = ""
+
+[specials.g_67eab0]
+impl = ""
+
+[specials.g_67b63c]
+impl = ""
+
+[specials.g_67b624]
+impl = ""
+
+[specials.g_67b608]
+impl = ""
+
+[specials.g_6761a4]
+impl = ""
+
+[specials.g_67a470]
+impl = ""
+
+# Comparison capacities follow the native queue and influence-matrix extents.
+# Original source storage owners remain unproved.
+[specials.g_fb5760]
+impl = "unsigned char g_fb5760[0x50000] = {0};"
+
+[specials.g_869480]
+impl = "char g_869480[0x300][0x300] = {0};"
+
+[specials.g_90e0a0]
+impl = "char g_90e0a0[0x300][0x300] = {0};"
+
+[specials.g_f31161]
+impl = ""
+
+[specials.fcn_00406120]
+impl = ""
+
+# The GOLD source translation unit supplies this definition.
+[specials.fcn_005af320]
+impl = ""
+
+# The GOLD source translation unit supplies this definition.
+[specials.fcn_00438920]
+impl = ""
+
+# The GOLD source translation unit supplies this definition.
+[specials.fcn_00445600]
+impl = ""
+
+# Real Gold translation units now define these symbols; no placeholder is emitted.
+[specials.evt_LastGfxScriptId]
+impl = ""
+
+[specials.CloseVideo]
+impl = ""
+
+[specials.FindVideoById]
+impl = ""
+
+[specials.FindVideoByWindow]
+impl = ""
+
+[specials.ch_FinishAnimation]
+impl = ""
+
+[specials.ch_RunAnimationScript]
+impl = ""
+
+[specials.evt_LoadGfxScript]
+impl = ""
+
+[specials.fcn_00405180]
+impl = ""
+
+[specials.fcn_00408270]
+impl = ""
+
+[specials.fcn_00427b40]
+impl = ""
+
+[specials.fcn_00429d30]
+impl = ""
+
+[specials.fcn_00438b40]
+impl = ""
+
+[specials.fcn_00442d50]
+impl = ""
+
+[specials.fcn_004518a0]
+impl = ""
+
+[specials.fcn_004942a0]
+impl = ""
+
+[specials.fcn_004a51d0]
+impl = ""
+
+[specials.fcn_004ab010]
+impl = ""
+
+[specials.fcn_004b46c0]
+impl = ""
+
+[specials.fcn_004b4760]
+impl = ""
+
+[specials.fcn_004b47a0]
+impl = ""
+
+[specials.fcn_004b47e0]
+impl = ""
+
+[specials.fcn_004b4c10]
+impl = ""
+
+[specials.fcn_004b4c60]
+impl = ""
+
+[specials.fcn_004b4dc0]
+impl = ""
+
+[specials.fcn_004b4ec0]
+impl = ""
+
+[specials.fcn_004b5020]
+impl = ""
+
+[specials.fcn_004bac00]
+impl = ""
+
+[specials.fcn_004bc8a0]
+impl = ""
+
+[specials.fcn_004c09b0]
+impl = ""
+
+[specials.fcn_004c3fa0]
+impl = ""
+
+[specials.fcn_004c4450]
+impl = ""
+
+[specials.fcn_004c4480]
+impl = ""
+
+[specials.fcn_004c4570]
+impl = ""
+
+[specials.fcn_004e4910]
+impl = ""
+
+[specials.fcn_004e8810]
+impl = ""
+
+[specials.fcn_004e8d10]
+impl = ""
+
+[specials.fcn_004f3e60]
+impl = ""
+
+[specials.fcn_00505340]
+impl = ""
+
+[specials.fcn_00507ed0]
+impl = ""
+
+[specials.fcn_0050dfd0]
+impl = ""
+
+[specials.fcn_005356b0]
+impl = ""
+
+[specials.fcn_00557f00]
+impl = ""
+
+[specials.fcn_00557f70]
+impl = ""
+
+[specials.fcn_00573a10]
+impl = ""
+
+[specials.fcn_00577790]
+impl = ""
+
+[specials.fcn_0057eba0]
+impl = ""
+
+[specials.fcn_00598550]
+impl = ""
+
+[specials.fcn_005b1a80]
+impl = ""
+
+[specials.fcn_005b1b30]
+impl = ""
+
+[specials.fcn_005c1090]
+impl = ""
+
+[specials.init_Betrieb]
+impl = ""
+
+
+# Real Gold sources define these since the 2026-11-11 Gold twin adoptions.
+[specials.fcn_00403df0]
+impl = ""
+
+[specials.fcn_0040c120]
+impl = ""
+
+[specials.fcn_0040d0f0]
+impl = ""
+
+[specials.fcn_0040f3d0]
+impl = ""
+
+[specials.fcn_004116d0]
+impl = ""
+
+[specials.fcn_004c5480]
+impl = ""
+
+[specials.fcn_004d4ec0]
+impl = ""
+
+[specials.fcn_004e99c0]
+impl = ""
+
+[specials.fcn_00535560]
+impl = ""
+
+[specials.fcn_0057c9d0]
+impl = ""
+
+[specials.fcn_005805e0]
+impl = ""
+
+[specials.fcn_005809d0]
+impl = ""
+
+[specials.fcn_005809f0]
+impl = ""
+
+[specials.fcn_005ba8e0]
+impl = ""
+
+[specials.fcn_005ba900]
+impl = ""
+
+
+# Restored native Gold source owns this provider.
+[specials.fcn_004690a0]
+impl = ""
+
+# Restored native Gold source owns this provider.
+[specials.fcn_0046c9e0]
+impl = ""
+
+# Restored native Gold source owns this provider.
+[specials.fcn_0046cd90]
+impl = ""
+
+# Shared C bodies now provide these on Gold (twins bound 2026-11-25).
+[specials.amt_CollectOfficeSlotsByGroup]
+impl = ""
+
+[specials.ReleaseVideoInterfaces]
+impl = ""
+
+# Real Gold bodies now define these (Gold twin naming, 2026-11-26).
+[specials.d3_RemoveObjectAnimation]
+impl = ""
+
+[specials.d3_TransformPoint]
+impl = ""
+
+[specials.d3_FindAnimByName]
+impl = ""
+
+[specials.d3_ReleaseAnim]
+impl = ""
+
+[specials.d3_RemoveObjectAnim]
+impl = ""
+
+[specials.fcn_004e4680]
+impl = ""
+
+
+[specials.amt_GetRoleTemplate]
+impl = ""
+
+# command.c defines it for every target again (the n06 guard was wrong).
+[specials.cm_ExSetWohnsitz]
+impl = ""
+
+# Real Gold bodies define these again (17 Gold rows rebound 2026-11-27 after the 2026-10-24 retire).
+[specials.d2_ShowMeisterbriefDialog]
+impl = ""
+
+[specials.d2_RunZunftLevel2Menu]
+impl = ""
+
+[specials.he_NotifyDomizil01]
+impl = ""
+
+[specials.he_NotifyDomizil03]
+impl = ""
+
+[specials.vfs_FindPathNode]
+impl = ""
+
+[specials.d3_AttachAnimationToContext]
+impl = ""
+
+[specials.d3_UpdateObjectCameraTransform]
+impl = ""
+
+[specials.amt_OfficeRoleTemplates]
+impl = ""
+
+[specials.amt_OfficeAffinityMatrix]
+impl = ""
+
+[specials.ch_Create]
+impl = ""
+
+[specials.ch_SetVisible]
+impl = ""
+
+[specials.ch_Updatelowpoly]
+impl = ""
+
+[specials.d2_GetResourceData]
+impl = ""
+
+[specials.d3_LoadAnimStream]
+impl = ""
+
+[specials.txt_FindEntryIndex]
+impl = ""
+
+[specials.d2_LockSurface]
+impl = ""
+
+[specials.sb_LoadEntry]
+impl = ""
+
+[specials.d2_CloseWindow]
+impl = ""
+
+[specials.d2_SetMouseTooltip]
+impl = ""
+
+[specials.d3_ActiveScene]
+impl = ""
+
+[specials.d2_ShowBardPoemDialog]
+impl = ""
+
+[specials.he_RegisterEventHandlers]
+impl = ""
+
+[specials.d3_UpdateSoundSourcePan]
+impl = ""
+
+[specials.init_EnsureObjektSceneContext]
+impl = ""
+
+[specials.gm_CalcEntityFavor]
+impl = ""
+
+[specials.cm_StepCommandQueue]
+impl = ""
+
+[specials.d3_InitOctreeTables]
+impl = ""
+
+[specials.gm_InitChurchAndGuildStocks]
+impl = ""
+
+[specials.d2_UpdateViewportCenter]
+impl = ""
+
+[specials.d3_FindFreeSceneContext]
+impl = ""
+
+[specials.gm_StepEntityCandidateRing]
+impl = ""
+
+[specials.gm_CalcLevelProductionBonus]
+impl = ""
+
+[specials.gs_AllocEvidenceSlot]
+impl = ""
+
+[specials.io_SaveIniSettings]
+impl = ""
+
+[specials.gm_GetBuildingProtLevel]
+impl = ""
+
+[specials.gm_StepCityPopulation]
+impl = ""
+
+[specials.amt_ClearEntityLinks]
+impl = ""
+
+[specials.amt_ProcessOfficeElections]
+impl = ""
+
+[specials.d3_BuildOctreeHistogram]
+impl = ""
+
+[specials.d3_ReduceOctreeColors]
+impl = ""
+
+[specials.d2_CreateButtonRow]
+impl = ""
+
+[specials.msx_ReleaseWaveDriver]
+impl = ""
+
+[specials.tr_AllocTraceBuffer]
+impl = ""
+
+[specials.CrashDumpClientUnhandledExceptionFilter]
+impl = ""
+
+[specials.gm_ExecZunftPreismanipulation]
+impl = ""
+
+[specials.io_SetMouseCursorPos]
+impl = ""
+
+# Gold callers of the shared d2.v1 text code; the TL and German body is d2.v1/d2_MeasureTextWidth.c.
+[specials.d2_MeasureTextWidth]
+impl = "int __cdecl d2_MeasureTextWidth(char* text, int font) { return 0; }"
+
+[specials.ai_SelectBestMethod]
+impl = ""
+
+[specials.ls_SaveGame]
+impl = ""
+
+[specials.d2_SetBildArgument]
+impl = ""
+
+[specials.fcn_00430c50]
+impl = ""
+
+[specials.d3_FocusCameraOnEntity]
+impl = ""
+
+[specials.he_UpdateEvent0a1]
+impl = ""
+
+[specials.d3_InterpolateSceneFog]
+impl = ""
+
+[specials.gm_IsLocalSimEntity]
+impl = ""
+
+[specials.d2_DispatchTutorialInput]
+impl = ""
+
+[specials.rd_AllBauplatzToSupermap]
+impl = ""
+
+# Gold callers of the client disc check (main_RunGameLoop.c, gm_RunRoundUpdate.c alias gm_CheckRoundDisc); the TL and German body CheckGameDisc.c returns 1.
+[specials.CheckGameDisc]
+impl = "int __cdecl CheckGameDisc(void) { return 1; }"
+
+[specials.evt_ImportCommand]
+impl = ""
+
+[specials.ai_EvaluateMeister]
+impl = ""
+
+[specials.ch_AttachTransport]
+impl = ""
+
+[specials.d2_ClearWindowChildren]
+impl = ""
+
+[specials.d2_ShowBlutracheDialog]
+impl = ""
+
+[specials.d2_ShowTabbedSelectionDialog]
+impl = ""
+
+[specials.evt_ReadToken]
+impl = ""
+
+[specials.ob_TransportFromLager]
+impl = ""
+
+[specials.ahm_RequestApplyColorComponent]
+impl = ""
+
+[specials.he_ApplyBuildingAura]
+impl = ""
+
+[specials.gm_PickRandomOrNearestBuilding]
+impl = ""
+
+[specials.he_GetActionProgress]
+impl = ""
+
+[specials.gs_FormatStraftatTextHigh]
+impl = ""
+
+[specials.evt_InvokeExternalCommand]
+impl = ""
+
+[specials.d2_RunProdSettingsDialog]
+impl = ""
+
+[specials.gm_ApplyEntityHealthDelta]
+impl = ""
+
+[specials.gm_IsEntityHomeInLocalShard]
+impl = ""
+
+[specials.gm_LoadCityIniData]
+impl = ""
+
+[specials.d3_ApplyLobbySceneUpdate]
+impl = ""
+
+[specials.he_RegisterActionHandlers]
+impl = ""
+
+[specials.gm_InitCivicBuildings]
+impl = ""
+
+[specials.d2_RunBeatupDialog]
+impl = ""
+
+[specials.d3_UpdateDaylightPhase]
+impl = ""
+
+[specials.gm_CheckBuildingCategoryForItem]
+impl = ""
+
+[specials.he_GetEntityHomeTarget]
+impl = ""
+
+[specials.gm_CollectCardGameAnte]
+impl = ""
+
+[specials.gm_SettleCardGameRound]
+impl = ""
+
+[specials.cm_ExecCommand]
+impl = ""
+
+[specials.cut_RunAuction]
+impl = ""
+
+[specials.nt_ReportWinsockError]
+impl = ""
+
+[specials.am_RunBuergermeisterUpgrade]
+impl = ""
+
+[specials.cm_ExProdObjekt]
+impl = ""
+
+[specials.d2_CreateWindowTextButton]
+impl = ""
+
+[specials.d2_SaveScreenshot]
+impl = ""
+
+[specials.gm_EvaluateCardGameBoard]
+impl = ""
+
+[specials.hst_IsCandidateUnlisted]
+impl = ""
+
+[specials.amt_ProcessPrivilegeIncome]
+impl = ""
+
+[specials.d2_BuildProduktionSlotGrid]
+impl = ""
+
+[specials.d2_ClearAndScrollSubform]
+impl = ""
+
+[specials.gm_ConvertUnitsToAmount]
+impl = ""
+
+[specials.ai_StartBlutrache]
+impl = ""
+
+[specials.cm_ValidateGeneric]
+impl = ""
+
+[specials.d3_UpdateSunRays]
+impl = ""
+
+[specials.CharacterSitsDown]
+impl = ""
+
+[specials.CharacterSitting]
+impl = ""
+
+[specials.PlayVideo]
+impl = ""
+
+[specials.RunSimUnfall]
+impl = ""
+
+[specials.ahm_FreeAlchemyPrototypes]
+impl = ""
+
+[specials.ai_DifficultyFactor]
+impl = ""
+
+[specials.ai_DifficultyRate]
+impl = ""
+
+[specials.ai_PushActiveMethod]
+impl = ""
+
+[specials.ai_RequestAusbauUpgrade]
+impl = ""
+
+[specials.ai_RunAlchemistryItems]
+impl = ""
+
+[specials.ai_RunAnschwaerzen]
+impl = ""
+
+[specials.ai_RunBeleidigen]
+impl = ""
+
+[specials.ai_RunBerufsausbildung]
+impl = ""
+
+[specials.ai_RunCannonTower]
+impl = ""
+
+[specials.ai_RunChangeProfession]
+impl = ""
+
+[specials.ai_RunDrohen]
+impl = ""
+
+[specials.ai_RunDunkleEcke]
+impl = ""
+
+[specials.ai_RunEducationObject]
+impl = ""
+
+[specials.ai_RunErpressen]
+impl = ""
+
+[specials.ai_RunObjektKaufen]
+impl = ""
+
+[specials.ai_RunPamphlete]
+impl = ""
+
+[specials.ai_RunRaumKaufen]
+impl = ""
+
+[specials.ai_RunSecretRoomDomizilAttack]
+impl = ""
+
+[specials.ai_RunSecretRoomMode1]
+impl = ""
+
+[specials.ai_RunSecretRoomMode2]
+impl = ""
+
+[specials.ai_RunSecretRoomSpyKiller]
+impl = ""
+
+[specials.ai_RunSecurityObject]
+impl = ""
+
+[specials.ai_RunTheater]
+impl = ""
+
+[specials.ai_RunUseAmt]
+impl = ""
+
+[specials.ai_RunUseDynastyObject]
+impl = ""
+
+[specials.ai_RunUseObjectAnsehen]
+impl = ""
+
+[specials.ai_RunUseObjectMilitary]
+impl = ""
+
+[specials.ai_RunUseObjectUnversehrtheit]
+impl = ""
+
+[specials.ai_RunUseParfuem]
+impl = ""
+
+[specials.ai_RunZunftAufruhr]
+impl = ""
+
+[specials.ai_RunZunftLevel3]
+impl = ""
+
+[specials.ai_ScoreAmtsbewerbung]
+impl = ""
+
+[specials.ai_ScoreBeleidigen]
+impl = ""
+
+[specials.ai_ScoreBerufsausbildung]
+impl = ""
+
+[specials.ai_ScoreChangeProfession]
+impl = ""
+
+[specials.ai_ScoreSabotieren]
+impl = ""
+
+[specials.ai_ScoreUseParfuem]
+impl = ""
+
+[specials.ai_StartDummyBeruf]
+impl = ""
+
+[specials.ai_StartDummyFortpflanzung]
+impl = ""
+
+[specials.ai_StartDummyVergnuegen]
+impl = ""
+
+[specials.ai_StartEhrerbietung]
+impl = ""
+
+[specials.ai_StartObjektKaufen]
+impl = ""
+
+[specials.ai_StartTheater]
+impl = ""
+
+[specials.ai_StartUseParfuem]
+impl = ""
+
+[specials.ai_StartZunftLevel3]
+impl = ""
+
+[specials.ai_StepEntityTurns]
+impl = ""
+
+[specials.am_StartDummyRechtschaffenheit]
+impl = ""
+
+[specials.am_StartDummySicherheit]
+impl = ""
+
+[specials.anm_UpdateCat]
+impl = ""
+
+[specials.anm_UpdateSheep]
+impl = ""
+
+[specials.ch_AttachMotion]
+impl = ""
+
+[specials.ch_CreateMesh]
+impl = ""
+
+[specials.ch_DroppingObject]
+impl = ""
+
+[specials.ch_IsAnimationFinished]
+impl = ""
+
+[specials.ch_LoadCharacterMotion]
+impl = ""
+
+[specials.ch_ResetGridAndUniverseCache]
+impl = ""
+
+[specials.ch_RunWalkToRandomDummy]
+impl = ""
+
+[specials.ch_SelectNearbyPosition]
+impl = ""
+
+[specials.ch_SpawnAmbientLivestock]
+impl = ""
+
+[specials.ch_StartMovement]
+impl = ""
+
+[specials.ch_TakingObject]
+impl = ""
+
+[specials.cm_ExAllocCharacter]
+impl = ""
+
+[specials.cm_ExAllocClientSpieler]
+impl = ""
+
+[specials.cm_ExMoveObjekt]
+impl = ""
+
+[specials.cm_PruneCompletedStraftaten]
+impl = ""
+
+[specials.cm_SendCommandQueueInit]
+impl = ""
+
+[specials.cm_StartUseTrank]
+impl = ""
+
+[specials.cut_CutsceneReady]
+impl = ""
+
+[specials.cut_InitCutsceneRegistry]
+impl = ""
+
+[specials.cut_PlunderBuildingCarts]
+impl = ""
+
+[specials.cut_ResetEventSlots]
+impl = ""
+
+[specials.d2_CheckTutCh2RathausStepDone]
+impl = ""
+
+[specials.d2_CheckTutCh2Step3Done]
+impl = ""
+
+[specials.d2_ClearTabGroups]
+impl = ""
+
+[specials.d2_DestroySelectionPanel]
+impl = ""
+
+[specials.d2_FindLinkedRecordIndex]
+impl = ""
+
+[specials.d2_OpenSpionageTargetPicker]
+impl = ""
+
+[specials.d2_RemoveElement]
+impl = ""
+
+[specials.d2_RunGraveyardDialog]
+impl = ""
+
+[specials.d2_RunLiegeplanDialog]
+impl = ""
+
+[specials.d2_SelectClickedCombatWorker]
+impl = ""
+
+[specials.d2_SelectRadioGroup]
+impl = ""
+
+[specials.d2_ShowMeisterbriefPendingDialog]
+impl = ""
+
+[specials.d2_ShowNetworkLoadStatus]
+impl = ""
+
+[specials.d2_ShowStatusBanner]
+impl = ""
+
+[specials.d2_ShowUseObjDialog]
+impl = ""
+
+[specials.d3_AcquireCachedShadowTexture]
+impl = ""
+
+[specials.d3_AttachMatchingAnimation]
+impl = ""
+
+[specials.d3_ClearSceneObjectCache]
+impl = ""
+
+[specials.d3_CollectObjectCallback]
+impl = ""
+
+[specials.d3_DestroyEntityWimpelNodes]
+impl = ""
+
+[specials.d3_FindSceneEventId]
+impl = ""
+
+[specials.d3_MatchObjectNameCallback]
+impl = ""
+
+[specials.d3_UpdateBuildingView]
+impl = ""
+
+[specials.d3sndw_Shutdown]
+impl = ""
+
+[specials.evt_ClearScriptFlowState]
+impl = ""
+
+[specials.evt_ParseScript]
+impl = ""
+
+[specials.evt_ParseSymbolDeclaration]
+impl = ""
+
+[specials.evt_ParseVariableAssignment]
+impl = ""
+
+[specials.evt_ParseWhile]
+impl = ""
+
+[specials.evt_RunScript]
+impl = ""
+
+[specials.gm_AllocAmbientAnimalSlot]
+impl = ""
+
+[specials.gm_ApplyBardPoemEffect]
+impl = ""
+
+[specials.gm_CalcBardPoemCost]
+impl = ""
+
+[specials.gm_CalcBuildingRoundBalance]
+impl = ""
+
+[specials.gm_CalcWeightedLawFactor]
+impl = ""
+
+[specials.gm_CheckCombatGearWear]
+impl = ""
+
+[specials.gm_CollectCardGameBets]
+impl = ""
+
+[specials.gm_DealFifthCard]
+impl = ""
+
+[specials.gm_DealFourthCard]
+impl = ""
+
+[specials.gm_DealInitialCards]
+impl = ""
+
+[specials.gm_DestroyAmbientAnimal]
+impl = ""
+
+[specials.gm_FindSimilarEntities]
+impl = ""
+
+[specials.gm_FreeHistoricalTable]
+impl = ""
+
+[specials.gm_InitTownGoodsTable]
+impl = ""
+
+[specials.gm_MapBuildingCatToGuildSlot]
+impl = ""
+
+[specials.gm_MapZunftToBuildingCategory]
+impl = ""
+
+[specials.gm_NextLCGFloat]
+impl = ""
+
+[specials.gm_PickCardGameBet]
+impl = ""
+
+[specials.gm_PushCityHistorySample]
+impl = ""
+
+[specials.gm_ReplenishOfficeCandidates]
+impl = ""
+
+[specials.gm_ResolveWirtshausOffer]
+impl = ""
+
+[specials.gm_RunIntimidationAction]
+impl = ""
+
+[specials.gm_TransferAndSellAssets]
+impl = ""
+
+[specials.gm_ValidateProzessCharge]
+impl = ""
+
+[specials.gv_CalcGravePrice]
+impl = ""
+
+[specials.he_AllocAction0x7f]
+impl = ""
+
+[specials.he_HandleEntlassen]
+impl = ""
+
+[specials.he_InitOfficeAudit]
+impl = ""
+
+[specials.he_InitPoliticians]
+impl = ""
+
+[specials.he_InitSpionage]
+impl = ""
+
+[specials.he_InitTitleAward]
+impl = ""
+
+[specials.he_RunAction0x6f]
+impl = ""
+
+[specials.he_RunBuildingOfferAction]
+impl = ""
+
+[specials.he_RunDailyActionMaintenance]
+impl = ""
+
+[specials.he_RunGrabpflege]
+impl = ""
+
+[specials.he_RunKredit]
+impl = ""
+
+[specials.he_RunLevelTraining]
+impl = ""
+
+[specials.he_RunUpgraden]
+impl = ""
+
+[specials.he_ScheduleZigeunerActionExpiry]
+impl = ""
+
+[specials.he_StartAction0x2e]
+impl = ""
+
+[specials.he_StartAction0x9b]
+impl = ""
+
+[specials.he_StartCountdownAction]
+impl = ""
+
+[specials.he_StartDuellChallenge]
+impl = ""
+
+[specials.he_StartElectionCampaign]
+impl = ""
+
+[specials.he_StartUeberfall]
+impl = ""
+
+[specials.he_TickApEvents]
+impl = ""
+
+[specials.hst_LoadHistoryText]
+impl = ""
+
+[specials.ls_LoadClientBuildingEntityState]
+impl = ""
+
+[specials.ls_LoadTownData]
+impl = ""
+
+[specials.ls_SaveCityStatsAndCrimeGrid]
+impl = ""
+
+[specials.ls_SaveCrimeRecords]
+impl = ""
+
+[specials.ls_SaveRoutes]
+impl = ""
+
+[specials.msx_CountActiveWaveDrivers]
+impl = ""
+
+[specials.msx_FindGroupByKey]
+impl = ""
+
+[specials.msx_GetStreamMsPosition]
+impl = ""
+
+[specials.msx_ShutdownDrivers]
+impl = ""
+
+[specials.rd_ProjectWorldToSupermap]
+impl = ""
+
+[specials.tb_TimerCallback]
+impl = ""
+
+[specials.txt_FindTextBank]
+impl = ""
+
+[specials.txt_ReleaseTextBanks]
+impl = ""
+[specials.SelectTextureSet]
+impl = ""
+
+[specials.ch_QueueWalkToDummy]
+impl = ""
+
+# No selected Gold TU defines it (fresh 2026-12-06 link); signature kept from the
+# former naming placeholder. It does not establish the native ABI.
+[specials.init_SetPflanzenMap]
+impl = """
+void __cdecl init_SetPflanzenMap(void* slot, int mode)
+{
+}
+"""
+
+[specials.amt_ResolveOfficeApplications]
+impl = ""
+
+[specials.he_RunEntfuehren]
+impl = ""
+
+[specials.he_RunFireEvent]
+impl = ""
+
+[specials.he_RunHausbrand]
+impl = ""
+
+[specials.he_StartHausbrand]
+impl = ""
+
+[specials.he_UpdateErnten]
+impl = ""
+
+[specials.ch_AttachAni]
+impl = ""
+
+[specials.ch_CheckAniMorph]
+impl = ""
+
+[specials.amt_CheckZunftTaxLaw]
+impl = ""
+
+[specials.d3_StepBallisticProjectile]
+impl = ""
+
+[specials.d3_PreloadLowPolyAnims]
+impl = ""
+
+[specials.ch_FindWalkableCell]
+impl = ""
+
+[specials.UsingGate]
+impl = ""
+
+[specials.ch_ExecFinishAnimation]
+impl = ""
+
+[specials.ch_BuildWalkPathBuffer]
+impl = ""
+
+[specials.ch_ReplanBlockedPath]
+impl = ""
+
+[specials.ch_WalkOnPath]
+impl = ""
+
+[specials.he_RunAngriff]
+impl = ""
+
+[specials.he_RunUeberfall]
+impl = ""
+
+[specials.d2_ShowGesetzDialog]
+impl = ""
+
+[specials.ch_SceneDebugSwitch]
+impl = ""
+
+[specials.TakeObject]
+impl = ""
+
+[specials.WalkToDummyRotateVerified]
+impl = ""
+
+[specials.WalkToDummyRotate]
+impl = ""
+
+[specials.WalkToDummyVerified]
+impl = ""
+
+[specials.ch_EnsureCharacterMeshes]
+impl = ""
+
+[specials.DropObject]
+impl = ""
+
+[specials.DropObjectLeft]
+impl = ""
+
+[specials.GetUp]
+impl = ""
+
+[specials.SitDown]
+impl = ""
+
+[specials.TakeObjectLeft]
+impl = ""
+
+[specials.d2_SelectControl]
+impl = ""
+
+[specials.d2_RenderMarkupText]
+impl = ""
+
+[specials.d2_UpdateWindowScroll]
+impl = ""
+
+[specials.d2_PositionFormWindows]
+impl = ""
+
+[specials.d2_CenterWindow]
+impl = ""
+
+[specials.d3_AnimateObjectToTransform]
+impl = ""
+
+[specials.sb_FindOldestUnusedSample]
+impl = ""
+
+[specials.d2_RunAmtChamberMenu]
+impl = ""
+
+[specials.d2_RunGesetzbuchDialog]
+impl = ""
+
+[specials.d3_AlignObjectToTerrain]
+impl = ""
+
+[specials.d3_SampleAverageTerrainHeight]
+impl = ""
+
+[specials.msx_UpdateTracks]
+impl = ""
+
+[specials.io_PollMouseInput]
+impl = ""
+
+[specials.d2_InitProdSettingControls]
+impl = ""
+
+[specials.d2_PopulateProdSettingBars]
+impl = ""
+
+[specials.ai_MatchesBuildingFilter]
+impl = ""
+
+[specials.d3_ComputeObjectWorldBounds]
+impl = ""
+
+[specials.d2_ShowBecircenDialog]
+impl = ""
+
+[specials.evt_ParseIfHead]
+impl = ""
+
+[specials.ls_LoadSavegame]
+impl = ""
+
+[specials.d2_RunDivorceAction]
+impl = ""
+
+[specials.gm_ApplyMiracleEffect]
+impl = ""
+
+[specials.gm_RunDuelChallengeAction]
+impl = ""
+
+[specials.d2_RunErpressungDialog]
+impl = ""
+
+[specials.d3_InvalidateSceneRenderCache]
+impl = ""
+
+[specials.snd_ReleaseAllSampleBanks]
+impl = ""
+
+[specials.d3_LoadSceneAndTerrain]
+impl = ""
+
+[specials.d2_ConfirmTextIdMessageBox]
+impl = ""
+
+[specials.d2_ShowChooseProfessionDialog2]
+impl = ""
+
+[specials.d2_ShowGiftDialog]
+impl = ""
+
+[specials.d2_RunBeweiseSichtenAltDialog]
+impl = ""
+
+[specials.d2_RunUnterschlagungDialog]
+impl = ""
+
+[specials.ai_EvaluateCardGameFold]
+impl = ""
+
+[specials.d2_AddWindowField]
+impl = ""
+
+[specials.d2_OpenRathausGebInfo]
+impl = ""
+
+[specials.d2_EnterObjektInterior]
+impl = ""
+
+[specials.d2_AddWindowInputIcon]
+impl = ""
+
+[specials.ai_CollectThiefGoodsResources]
+impl = ""
+
+[specials.ai_MeisterCollectTrans]
+impl = ""
+
+[specials.ai_RebalanceCityStock]
+impl = ""
+
+[specials.ai_StartSculpture]
+impl = ""
+
+[specials.shp_Convert24To16]
+impl = ""
+
+[specials.shp_Convert8To16]
+impl = ""
+
+[specials.ai_CalcMeisterBank]
+impl = ""
+
+[specials.ai_CalcMeisterDiebe]
+impl = ""
+
+[specials.ai_CalcMeisterRaeuber]
+impl = ""
+
+[specials.ai_CalcMeisterWache]
+impl = ""
+
+[specials.ai_PlanMasterProduction]
+impl = ""
+
+[specials.ai_RunResourceMaster]
+impl = ""
+
+[specials.ai_RunWorkshopMaster]
+impl = ""
+
+[specials.ai_StartMeisterProduction]
+impl = ""
+
+[specials.ai_UpdateMeisterBuilding]
+impl = ""
+
+[specials.d2_OpenInputIcon]
+impl = ""
+
+[specials.ai_UpdateEntityFeud]
+impl = ""
+
+[specials.d2_UpdateRadioGroup]
+impl = ""
+
+[specials.ai_PlayCardGameTurn]
+impl = ""
+
+[specials.gm_ResolveDinnerParty]
+impl = ""
+
+[specials.ai_FindDunkleEckeStraftat]
+impl = ""
+
+[specials.gm_FindFilteredEntity]
+impl = ""
+
+[specials.ai_StartVerfluchen]
+impl = ""
+
+[specials.d2_GetBardPoemTextId]
+impl = ""
+
+[specials.gm_CalcProzessBasePenalty]
+impl = ""
+
+[specials.ai_RunBuergerrecht]
+impl = ""
+
+[specials.ai_StartChangeProfession]
+impl = ""
+
+[specials.ai_StartDrohen]
+impl = ""
+
+[specials.ai_StartRepairBuilding]
+impl = ""
+
+[specials.ai_StartWohnsitzKaufen]
+impl = ""
+
+[specials.gm_ResolveCardGameWinner]
+impl = ""
+
+[specials.ai_EvalBlackjackAction]
+impl = ""
+
+[specials.gm_ExecuteDiceStage]
+impl = ""
+
+[specials.ai_BuildActionCandidates]
+impl = ""
+
+[specials.ai_RunSelectedMethod]
+impl = ""
+
+[specials.ai_SelectEntityMethod]
+impl = ""
+
+[specials.ai_SelectZunftPrivilege0x20Target]
+impl = ""
+
+[specials.gm_PickWirtshausGuest]
+impl = ""
+
+[specials.ai_RunWohnsitzKaufen]
+impl = ""
+
+[specials.d2_OpenEntityStatusPopup]
+impl = ""
+
+[specials.cut_UpdateCombatHoverTarget]
+impl = ""
+
+[specials.cut_UpdateCombatSelectionBox]
+impl = ""
+
+[specials.d2_UpdateCombatUnitHud]
+impl = ""
+
+[specials.cut_SetupBattleArena]
+impl = ""
+
+[specials.gm_EquipDuelist]
+impl = ""
+
+[specials.cut_ClearStatusOverlaySlots]
+impl = ""
+
+[specials.cut_NextCutsceneId]
+impl = ""
+
+[specials.str_dummy_TUER]
+impl = ""
+
+[specials.cut_ExecuteCutscene]
+impl = ""
+
+[specials.ls_SaveRenderSlots]
+impl = ""
+
+[specials.ls_LoadRenderSlots]
+impl = ""
+
+[specials.d3_MoveObjectToScene]
+impl = ""
+
+[specials.ahm_CalcWorkshopOutputScore]
+impl = ""
+
+[specials.ahm_LoadAlchemyData]
+impl = ""
+
+[specials.ahm_LoadAlchemyDataIni]
+impl = ""
+
+[specials.cut_AssignCombatUnitOrder]
+impl = ""
+
+[specials.cut_GetCombatActionWeights]
+impl = ""
+
+[specials.cut_ScoreCombatUnitMode]
+impl = ""
+
+[specials.d2_DrawCombatParticipants]
+impl = ""
+
+[specials.d2_DrawPartyStoreItems]
+impl = ""
+
+[specials.gm_ApplyCannonImpact]
+impl = ""
+
+[specials.hst_ParseText_Fake_1st_Pass]
+impl = ""
+
+[specials.cut_PlaceCombatTeamAtDummies]
+impl = ""
+
+[specials.d2_ShowCombatEndCutscene]
+impl = ""
+
+[specials.gm_CalcArtilleryVolleyCost]
+impl = ""
+
+[specials.cut_MainDuell]
+impl = ""
+
+[specials.cut_StartCombatAttack]
+impl = ""
+
+[specials.d2_RunCouncilVoteDialog]
+impl = ""
+
+[specials.d2_RunDuellPromptDialog]
+impl = ""
+
+[specials.d3_UpdateConquerFlag]
+impl = ""
+
+[specials.ch_PickupAnimName]
+impl = ""
+
+[specials.cut_NotifyCombatCutscene]
+impl = ""
+
+[specials.cut_RunOfficeSessions]
+impl = ""
+
+[specials.d2_SelectFont]
+impl = "char* __cdecl d2_SelectFont(int idx) { (void) idx; return 0; }"
+
+[specials.io_ClearInputButtonFlags]
+impl = "void __cdecl io_ClearInputButtonFlags(unsigned char mask) { (void) mask; }"
+
+[specials.d3_UpdateCameraAtScreenEdges]
+impl = ""
+
+[specials.gm_TransferDynastyEstate]
+impl = ""
+
+[specials.evt_StartShopIntroScript]
+impl = ""
+
+[specials.gm_InitStartingEntitiesAndRelations]
+impl = ""
+
+[specials.gm_UpdateBuildingSmokeEffect]
+impl = ""
+
+[specials.d2_DrawSkillBar]
+impl = ""
+
+[specials.d3_UpdateTerrainSeasonTextures]
+impl = ""
+
+[specials.init_AssignBuildingNames]
+impl = ""
+
+[specials.d3_PlaceBuildingProxyBoxes]
+impl = ""
+
+[specials.ls_WriteSaveHeader]
+impl = ""
+
+[specials.d3_PanCameraFromInput]
+impl = ""
+
+[specials.d3_UpdateCameraFromMouse]
+impl = ""
+
+[specials.hst_ParseCommandline_2nd_Pass]
+impl = ""
+
+[specials.hst_ParseText_Fake_2nd_Pass]
+impl = ""
+
+[specials.ls_PrepareSavedSceneRefs]
+impl = ""
+
+[specials.ls_SaveNodePools]
+impl = ""
+
+[specials.gm_CalcWorkMinutesBetween]
+impl = ""
+
+[specials.gm_CalcPersonBirthDate]
+impl = ""
+
+[specials.d3_ResetWorldSceneState]
+impl = ""
+
+[specials.gm_ComputeCannonShotStats]
+impl = ""
+
+[specials.d2_DrawSegmentedBar]
+impl = ""
+
+[specials.gm_CalcGoodBaseValue]
+impl = ""
+
+[specials.gm_GetEntityOfficeRank]
+impl = ""
+
+[specials.lb_ExLobbyServerCommand]
+impl = ""
+
+[specials.d2_UpdateSelectionPanels]
+impl = ""
+
+[specials.d2_MarkDialogFormControls]
+impl = ""
+
+[specials.d2_ShowHistoryScrollDialog]
+impl = ""
+
+[specials.d2_CreateScrollPerga]
+impl = ""
+
+[specials.gm_UpdateBuildingSubsidies]
+impl = ""
+
+[specials.gm_UpdateDisasterState]
+impl = ""
+
+[specials.d3_ActiveCameraAnimation]
+impl = ""
+
+[specials.gm_AdvanceRoundCounters]
+impl = ""
+
+[specials.gm_RefreshEntityChainStats]
+impl = ""
+
+[specials.he_EnsureAhmAction0x98]
+impl = ""
+
+[specials.d2_ChoosePlayerCount]
+impl = ""
+
+[specials.he_RunApTraitAction]
+impl = ""
+
+[specials.he_RunDuellChallenge]
+impl = ""
+
+[specials.he_RunDuellIntro]
+impl = ""
+
+[specials.he_RunElectionCampaign]
+impl = ""
+
+[specials.he_RunMeisterpruefungExam]
+impl = ""
+
+[specials.he_RunRazzia]
+impl = ""
+
+[specials.he_ScheduleDelayedAction]
+impl = ""
+
+[specials.he_StartCourtTrial]
+impl = ""
+
+[specials.he_StartDuellCutscene]
+impl = ""
+
+[specials.he_StartPeriodicStipend]
+impl = ""
+
+[specials.gm_FindRichestEntity]
+impl = ""
+
+[specials.d2_ShowServerBrowser]
+impl = ""
+
+[specials.gm_SimulatePoliticians]
+impl = ""
+
+[specials.ls_LoadNetworkSaveHeader]
+impl = ""
+
+[specials.d2_HandleTalentLevelDialog]
+impl = ""
+
+[specials.he_AimSensenmann]
+impl = ""
+
+[specials.he_RunSideChange]
+impl = ""
+
+[specials.he_RunMeisterpruefungNoticePrompt]
+impl = ""
+
+[specials.he_SpawnSensenmann]
+impl = ""
+
+[specials.he_StepSensenmannMove]
+impl = ""
+
+[specials.he_RunHireMasterJob]
+impl = ""
+
+[specials.he_RunUpgradeDummy]
+impl = ""
+
+[specials.he_RunAbbau]
+impl = ""
+
+[specials.he_RunHandelsrouteTrade]
+impl = ""
+
+[specials.he_RunResourceSuchen]
+impl = ""
+
+[specials.he_StartHandelsrouteTrade]
+impl = ""
+
+[specials.he_RunNeueVorkommenSuchen]
+impl = ""
+
+[specials.gm_UpdateActiveEntities]
+impl = ""
+
+[specials.gm_HandleLoesegeld]
+impl = ""
+
+[specials.he_RunBefoerdern]
+impl = ""
+
+[specials.he_RunBuildingExpansion]
+impl = ""
+
+[specials.he_RunDailyRoutine]
+impl = ""
+
+[specials.he_RunEinbruch]
+impl = ""
+
+[specials.he_RunEntfuehrungHostage]
+impl = ""
+
+[specials.he_RunGebaeudeKaufangebot]
+impl = ""
+
+[specials.he_RunKraeuter]
+impl = ""
+
+[specials.he_RunLagerErweitern]
+impl = ""
+
+[specials.he_RunMarktSupervisor]
+impl = ""
+
+[specials.he_RunMeisterpruefungNotice]
+impl = ""
+
+[specials.he_RunMeisterpruefungPassed]
+impl = ""
+
+[specials.he_RunPruegel]
+impl = ""
+
+[specials.he_RunRaubzug]
+impl = ""
+
+[specials.he_RunSellGebaeudeObjekt]
+impl = ""
+
+[specials.he_RunTrainierenSkill]
+impl = ""
+
+[specials.he_StartCaptiveReleaseOffer]
+impl = ""
+
+[specials.he_StartGebaeudeReparieren]
+impl = ""
+
+[specials.he_PickRandomTransporterDummy]
+impl = ""
+
+[specials.gm_ApplyFaithLaw]
+impl = ""
+
+[specials.he_RunRouteSupervisor]
+impl = ""
+
+[specials.d2_OpenTutorialProgress]
+impl = ""
+
+[specials.d2_ShowHauntingDialog]
+impl = ""
+
+[specials.gm_HandleHausbau]
+impl = ""
+
+[specials.he_RunSpecialOffices]
+impl = ""
+
+[specials.he_TriggerAhmLabEvent]
+impl = ""
+
+[specials.d2_OpenFriedhofFogDialog]
+impl = ""
+
+[specials.d2_OpenFriedhofGehilfenDialog]
+impl = ""
+
+[specials.he_HandleDeathPactPrompt]
+impl = ""
+
+[specials.d2_RunAlternLassenDialog]
+impl = ""
+
+[specials.gm_CollectItemSuppliers]
+impl = ""
+
+[specials.gm_UpdateEntityPregnancy]
+impl = ""
+
+[specials.d2_UpdateTutorialArrow]
+impl = ""
+
+[specials.he_AwardEvent0a1Yield]
+impl = ""
+
+[specials.gm_MaintainNpcPopulation]
+impl = ""
+
+[specials.d2_RunAlchemyDialog]
+impl = ""
+
+[specials.d2_RunSpyCabinetDialog]
+impl = ""
+
+[specials.d2_ShowCabinetSpyDialog]
+impl = ""
+
+[specials.d2_RunBeweiseFaelschenDialog]
+impl = ""
+
+[specials.d2_RunSchleichendeLaehmungDialog]
+impl = ""
+
+[specials.d2_RunAlchemistryWorkshopDialog]
+impl = ""
+
+[specials.str_fmt_s]
+impl = ""
+
+[specials.d2_ConfirmUseObjekt]
+impl = ""
+
+[specials.d2_RunSeance]
+impl = ""
+
+[specials.d2_ShowFestInvitation]
+impl = ""
+
+[specials.d2_ShowNewCartDialog]
+impl = ""
+
+[specials.d2_UpdateRentGraveOptions]
+impl = ""
+
+[specials.gm_TickStampedItems]
+impl = ""
+
+[specials.d2_RunChooseCityDialog]
+impl = ""
+
+[specials.d2_RefreshRentAGraveOptions]
+impl = ""
+
+[specials.d2_RenderCandidateStatCards]
+impl = ""
+
+[specials.d2_RunGebHotkeysDialog]
+impl = ""
+
+[specials.d2_OpenRentAGraveDialog]
+impl = ""
+
+[specials.d2_CreateEventBar]
+impl = ""
+
+[specials.d2_RunAmtsbewerbungDialog]
+impl = ""
+
+[specials.d2_ShowProductionDialog]
+impl = ""
+
+[specials.d2_ShowWeinkellerDialog]
+impl = ""
+
+[specials.he_CreateEventGfxInfo]
+impl = ""
+
+[specials.d2_RunWorldHudLoop]
+impl = ""
+
+[specials.d2_ShowGeliebteDialog]
+impl = ""
+
+[specials.d2_RunHandelSuchenDialog]
+impl = ""
+
+[specials.d2_RunMeisterpruefungDialog]
+impl = ""
+
+[specials.he_CreateAnimatedEntityMarker]
+impl = ""
+
+[specials.d2_RunOfficeDiscordDialog]
+impl = ""
+
+[specials.d2_RunOfficeFeudDialog]
+impl = ""
+
+[specials.d2_RunZunftPreismanipulationDialog]
+impl = ""
+
+[specials.d2_RunKircheSpendenDialog]
+impl = ""
+
+[specials.d2_RunAblassDialog]
+impl = ""
+
+[specials.d2_RunTaufeDialog]
+impl = ""
+
+[specials.d2_RunDiebesgildeInfoDialog]
+impl = ""
+
+[specials.d2_RunChurchSermonDialog]
+impl = ""
+
+[specials.d2_RunKerkermeisterBribeDialog]
+impl = ""
+
+[specials.d2_RunKerkerplanDialog]
+impl = ""
+
+[specials.str_dollar_C]
+impl = ""
+
+[specials.d2_ShowDunkleEcke]
+impl = ""
+
+[specials.d3_SpawnCityMarkerObject]
+impl = ""
+
+[specials.he_NotifyFriedhofEvent0x414f]
+impl = ""
+
+[specials.he_NotifyFriedhofEvent08]
+impl = ""
+
+[specials.d2_RunOfficeDismissalDialog]
+impl = ""
+
+[specials.d2_RunWechselGebuehrenDialog]
+impl = ""
+
+[specials.d2_DrawPersonTile]
+impl = ""
+
+[specials.d2_PopulateOwnerBuildingList]
+impl = ""
+
+[specials.d2_DrawLawCandidateStatus]
+impl = ""
+
+# Conditional callable aliases (rebrew build symbol-stubs refuses them without an entry).
+# Each keeps the signature of the placeholder that linked before the 2026-12-06 regeneration;
+# none establishes the native ABI.
+[specials.amt_ApplyForOffice]
+impl = """
+int __cdecl amt_ApplyForOffice(int a, int b)
+{
+	return 0;
+}
+"""
+
+[specials.d2_AddWindowTextButton]
+impl = """
+int __cdecl d2_AddWindowTextButton(int a, int b, int c, int d, int e)
+{
+	return 0;
+}
+"""
+
+[specials.d2_AddWindowValueGauge]
+impl = """
+int __cdecl d2_AddWindowValueGauge(int x, int y, int w, int a, int b, int c, int d, int ctx)
+{
+	return 0;
+}
+"""
+
+[specials.d2_BlitSurfaceToSurface]
+impl = """
+void __cdecl d2_BlitSurfaceToSurface(int a1, int a2, int w, int h, void* src, int a6, int a7, void* dst)
+{
+}
+"""
+
+[specials.d2_CenterDialogWindows]
+impl = """
+void __cdecl d2_CenterDialogWindows(void* obj)
+{
+}
+"""
+
+[specials.d2_CenterForm]
+impl = """
+void __cdecl d2_CenterForm(int a, int b)
+{
+}
+"""
+
+[specials.d2_ClearRoutePointSlot]
+impl = """
+void __cdecl d2_ClearRoutePointSlot(int a)
+{
+}
+"""
+
+[specials.d2_ClearSelectedControl]
+impl = """
+void __cdecl d2_ClearSelectedControl(void)
+{
+}
+"""
+
+[specials.d2_CreateElement]
+impl = """
+int __cdecl d2_CreateElement(short a, short b, int c)
+{
+	return 0;
+}
+"""
+
+[specials.d2_CreateSurface]
+impl = """
+char* __cdecl d2_CreateSurface(void* d, int kind)
+{
+	return (void*) 0;
+}
+"""
+
+[specials.d2_CreateWindowScrollbar]
+impl = """
+void __cdecl d2_CreateWindowScrollbar(int a, int b, int c, int d)
+{
+}
+"""
+
+[specials.d2_DestroyElement]
+impl = """
+void __cdecl d2_DestroyElement(int a)
+{
+}
+"""
+
+[specials.d2_DestroyForm]
+impl = """
+int __cdecl d2_DestroyForm(void* a)
+{
+	return 0;
+}
+"""
+
+[specials.d2_DrawPanelFrame]
+impl = """
+void __cdecl d2_DrawPanelFrame(int a0, int a1, int a2)
+{
+}
+"""
+
+[specials.d2_DrawSpriteFromSet]
+impl = """
+void __cdecl d2_DrawSpriteFromSet(int a0, int a1, int a2, int a3, int a4)
+{
+}
+"""
+
+[specials.d2_GetFormWindow]
+impl = """
+int __cdecl d2_GetFormWindow(int a, int b, int c, int* d, int* e, int* f)
+{
+	return 0;
+}
+"""
+
+[specials.d2_InitPlayerBar]
+impl = """
+void __cdecl d2_InitPlayerBar(char* a, int b)
+{
+}
+"""
+
+[specials.d2_InitWindowBounds]
+impl = """
+void __cdecl d2_InitWindowBounds(int a)
+{
+}
+"""
+
+[specials.d2_PackColorForPixelFormat]
+impl = """
+int __cdecl d2_PackColorForPixelFormat(unsigned char r, unsigned char g, unsigned char b)
+{
+	return 0;
+}
+"""
+
+[specials.d2_PositionControl]
+impl = """
+void __cdecl d2_PositionControl(int a, int b, int c)
+{
+}
+"""
+
+[specials.d2_ReleaseSurface]
+impl = """
+int __cdecl d2_ReleaseSurface(void* o)
+{
+	return 0;
+}
+"""
+
+[specials.d2_ResetRouteRadioGroup]
+impl = """
+void __cdecl d2_ResetRouteRadioGroup(void)
+{
+}
+"""
+
+[specials.d2_SetElementEnabled]
+impl = """
+int __cdecl d2_SetElementEnabled(int element, int a)
+{
+	return 0;
+}
+"""
+
+[specials.d2_SetElementFont]
+impl = """
+int __cdecl d2_SetElementFont(int a, int b)
+{
+	return 0;
+}
+"""
+
+[specials.d2_SetGroupVisibility]
+impl = """
+void __cdecl d2_SetGroupVisibility(int a0, int a1)
+{
+}
+"""
+
+[specials.d2_SetSlotVisibility]
+impl = """
+int __cdecl d2_SetSlotVisibility(int slot, int flag)
+{
+	return 0;
+}
+"""
+
+[specials.d3_BindEntitySceneObject]
+impl = """
+void __cdecl d3_BindEntitySceneObject(void* a, void* b, int c)
+{
+}
+"""
+
+[specials.d3_CreateSceneModelObject]
+impl = """
+int __cdecl d3_CreateSceneModelObject(int a0, float * a1, float * a2, char * a3)
+{
+	return 0;
+}
+"""
+
+[specials.d3_VisitSceneObjects]
+impl = """
+void __cdecl d3_VisitSceneObjects(int a, int b, int c, void* d, void* e)
+{
+}
+"""
+
+[specials.d3sm_3D2SuperMap]
+impl = """
+char __cdecl d3sm_3D2SuperMap(char * a, float * b, int * c, int * d, float * e)
+{
+	return 0;
+}
+"""
+
+[specials.fcn_0050d7f0]
+impl = """
+int fcn_0050d7f0 = 0;
+"""
+
+[specials.gm_CanBuildBuildingType]
+impl = """
+int __cdecl gm_CanBuildBuildingType(int k, int id)
+{
+	return 0;
+}
+"""
+
+[specials.gm_TryRecordCrime]
+impl = """
+void __cdecl gm_TryRecordCrime(int a, int b, int c, int d, int e)
+{
+}
+"""
+
+
+# Gold indexes 16-byte HUD slots from 1 through 64.
+[specials.d2_HudRectSlots]
+impl = "int d2_HudRectSlots[65][4] = {0};"
+
+[specials.d2_HoverAnchorY]
+impl = "int d2_HoverAnchorY = -1;"
+
+# Gold's text source path occupies 256 bytes at 0x00fe7d40.
+[specials.txt_TextSourceDir]
+impl = "char txt_TextSourceDir[256] = {0};"
+
+# Scoped native extents from data rows; comparison capacities only.
+# evt_DefaultEmitterConfig: EMITTER_CONFIG 0xa4 at GOLD 0x1468620.
+[specials.evt_DefaultEmitterConfig]
+impl = "unsigned char evt_DefaultEmitterConfig[0xa4] = {0};"
+# d3_ZeroVec4: float[4] 16 bytes at GOLD 0x5ebba4.
+[specials.d3_ZeroVec4]
+impl = "float d3_ZeroVec4[4] = {0};"
+# d2_TutorialSampleBanks: int[6] 24 bytes at GOLD 0x6f2640.
+[specials.d2_TutorialSampleBanks]
+impl = "int d2_TutorialSampleBanks[6] = {0};"
+# cm_CrimeRecords: 512 records x 0x2d = 23040 bytes; element is 45 bytes packed.
+[specials.cm_CrimeRecords]
+impl = "unsigned char cm_CrimeRecords[512 * 0x2d] = {0};"
+# gm_GameTime GOLD row is alias at 0x770ae0 via gm_CurrentYear; stub keeps int view, no extent own.
+
+# The allocator follows the link at offset 36 of this comparison record.
+[specials.m_AllocRoot]
+impl = """
+#include "Develop/Units/m_alloc/group_node.h"
+struct ALLOC_GROUP_NODE m_AllocRoot = {0};
+"""
+
+[specials.g_14cc5e4]
+impl = ""
+
+[specials.g_list_head]
+impl = ""
+
+# The two weather state dwords are fields of this comparison record.
+[specials.gm_HourlyWeatherSlots]
+impl = ""
+
+[specials.gm_SnowMode]
+impl = ""
+
+[specials.gm_AppliedWeatherHour]
+impl = ""
+
+# gm_AdvanceTitle.c declares gm_SlotTableKindView as char[]; keep the
+# 768-int capacity the previous Gold placeholder had. Not a recovered allocation.
+[specials.gm_SlotTableKindView]
+impl = """
+/* Placeholder for gm_SlotTableKindView. Comparison capacity, not an image owner. */
+char gm_SlotTableKindView[3072] = {0};
+"""
+
+# Source now defines d3_CloneTextureWithColorKey; drop the Gold comparison stub.
+[specials.d3_CloneTextureWithColorKey]
+impl = ""

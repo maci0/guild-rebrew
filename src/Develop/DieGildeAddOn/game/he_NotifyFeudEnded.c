@@ -8,6 +8,7 @@ void he_PostEntityMessage(int, int, void*, int, int, void*);
 int gm_RandomMod(int);
 
 /* ADDRESS: GOLDDETL 0x00596eb0 */
+/* ADDRESS: GOLDDE 0x005a8ee0 */
 void he_NotifyFeudEnded(ENTITY_SLOT* subject, ENTITY_SLOT* recipient)
 {
 	char t;

@@ -81,6 +81,7 @@ extern double dbl_2_5;
 #endif
 /* ADDRESS: GOLDTL 0x00543080 */
 /* ADDRESS: GOLDDETL 0x00529910 */
+/* ADDRESS: GOLDDE 0x0053b2e0 */
 void gm_RunRoundUpdate(void)
 {
 	int savedSpeed;

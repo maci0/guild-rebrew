@@ -3,6 +3,7 @@
 #include "Develop/Units/d3/d3_object.h"
 /* clang-format on */
 
+/* ADDRESS: GOLDDE 0x0043fed0 */
 void d3_ShutdownFloorTiles(void)
 {
 	d3_ShutdownFloorTileCache();

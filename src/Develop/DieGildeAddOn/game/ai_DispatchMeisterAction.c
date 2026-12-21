@@ -29,6 +29,7 @@ void cm_SendCopyEntityData(char*);
 
 /* ADDRESS: GOLDTL 0x00487f90 */
 /* ADDRESS: GOLDDETL 0x00476e60 */
+/* ADDRESS: GOLDDE 0x004889f0 */
 void ai_DispatchMeisterAction(int* actionCtx)
 {
 	char m[0xf8];

@@ -14,6 +14,7 @@ char* d3_FindSceneObjectGold(char* rootObj, int flags, char* matchPtr, char* mat
 
 /* ADDRESS: GOLDTL 0x0040f910 */
 /* ADDRESS: GOLDDETL 0x0040e710 */
+/* ADDRESS: GOLDDE 0x0040ea00 */
 int ecmd_ZoomOnObject(int* duration, int* object_name)
 {
 	int handle;

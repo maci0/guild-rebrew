@@ -2,6 +2,7 @@ int d2_AddWindowTextButton(int offsetX, int offsetY, int resourceId, int text, i
 void d2_SetElementWidth(int element, int breite);
 extern struct GuiEnt* d2_Controls;
 /* ADDRESS: GOLD 0x005d7090 */
+/* ADDRESS: GOLDDE 0x005d6f40 */
 int d2_AddDialogChoiceButton(int a, int b, int c)
 {
 	int r;

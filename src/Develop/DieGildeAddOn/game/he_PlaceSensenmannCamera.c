@@ -22,6 +22,7 @@ void d3_AnimateObjectTransform(void*, float*, float*, int, int);
  * is rotated by the view direction and sent as a placement message. */
 /* ADDRESS: GOLDTL 0x00558b70 */
 /* ADDRESS: GOLDDETL 0x0053eed0 */
+/* ADDRESS: GOLDDE 0x00550850 */
 unsigned int he_PlaceSensenmannCamera(HE_ACTION_RECORD* eventRecord)
 {
 	float from[4];

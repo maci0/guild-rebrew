@@ -1,6 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern float gm_LastCityPopTime[1];
 /* ADDRESS: GOLD 0x004f9020 */
+/* ADDRESS: GOLDDE 0x004f9020 */
 int gm_UnpackEconomyStats(char* src)
 {
 	int totals[5];

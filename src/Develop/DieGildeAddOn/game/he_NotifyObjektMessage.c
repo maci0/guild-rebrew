@@ -9,6 +9,7 @@ void he_PostEntityMessage(int, int, void*, int, int, void*);
 
 /* ADDRESS: GOLD 0x005a8e50 */
 /* ADDRESS: GOLDDETL 0x00596cd0 */
+/* ADDRESS: GOLDDE 0x005a8d00 */
 void he_NotifyObjektMessage(ENTITY_SLOT* noticeEntity)
 {
 	char entityKind;

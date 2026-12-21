@@ -20,6 +20,7 @@ typedef struct tagS495F80 {
 /* ADDRESS: GOLD 0x004965a0 */
 /* ADDRESS: GOLDTL 0x00495f80 */
 /* ADDRESS: GOLDDETL 0x00484a20 */
+/* ADDRESS: GOLDDE 0x004965b0 */
 int ai_RunBildung(int* actor, int* req)
 {
 	AI_BILDUNG_MSG s;

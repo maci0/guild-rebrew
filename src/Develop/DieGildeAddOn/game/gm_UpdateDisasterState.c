@@ -39,6 +39,7 @@ extern int gm_CurrentYear;
 /* ADDRESS: GOLD 0x004f9220 */
 /* ADDRESS: GOLDTL 0x004fb7a0 */
 /* ADDRESS: GOLDDETL 0x004e73f0 */
+/* ADDRESS: GOLDDE 0x004f9220 */
 int gm_UpdateDisasterState()
 {
 	int st[9];

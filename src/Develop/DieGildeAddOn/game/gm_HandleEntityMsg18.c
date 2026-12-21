@@ -22,6 +22,7 @@ extern void cm_RequestCopyEntityData(int, int, int, int);
 /* ADDRESS: GOLDTL 0x004b7f70 */
 /* ADDRESS: GOLD 0x004b7bc0 */
 /* ADDRESS: GOLDDETL 0x004a6020 */
+/* ADDRESS: GOLDDE 0x004b7bc0 */
 int gm_HandleEntityMsg18(unsigned int* request)
 {
 	ENTITY_SLOT* ent;

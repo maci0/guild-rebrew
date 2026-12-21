@@ -9,6 +9,7 @@ typedef struct {
 
 /* ADDRESS: GOLDTL 0x004321f0 */
 /* ADDRESS: GOLDDETL 0x0042b820 */
+/* ADDRESS: GOLDDE 0x00432530 */
 void d3_ComputeSplineTangents(D3_SPLINE_KEY* previous, D3_SPLINE_KEY* current, D3_SPLINE_KEY* next)
 {
 	float d[4];

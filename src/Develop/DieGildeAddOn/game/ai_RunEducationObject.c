@@ -17,6 +17,7 @@ float* gm_LookupSpecialObject(int id);
 /* ADDRESS: GOLD 0x0049b040 */
 /* ADDRESS: GOLDTL 0x0049aa80 */
 /* ADDRESS: GOLDDETL 0x004894c0 */
+/* ADDRESS: GOLDDE 0x0049b050 */
 int ai_RunEducationObject(char* entity, int* action)
 {
 	float* objData;

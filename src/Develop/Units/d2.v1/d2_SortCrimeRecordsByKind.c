@@ -14,6 +14,7 @@ typedef struct {
 #pragma pack(pop)
 
 /* ADDRESS: GOLDDETL 0x004e2560 */
+/* ADDRESS: GOLDDE 0x004f4390 */
 void d2_SortCrimeRecordsByKind(int n, Rec2d* arr)
 {
 	Rec2d tmp;

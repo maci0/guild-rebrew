@@ -15,9 +15,8 @@ void he_SendCmdMessage(char*, char*, char*, char*);
 
 extern char io_LastKeyScancode;
 extern int tp_d2_SelectedControl;
-#include "Develop/DieGildeAddOn/game/game_data.h"
-
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 void cm_AppendPacketFieldDelta(int, int, int, void*);
 void cm_RequestChangeAttribute(void);
@@ -45,6 +44,7 @@ float gm_GetEntityHealth(char*);
 /* ADDRESS: GOLD 0x004e0e90 */
 /* ADDRESS: GOLDTL 0x004e27b0 */
 /* ADDRESS: GOLDDETL 0x004cf1c0 */
+/* ADDRESS: GOLDDE 0x004e0e90 */
 int gm_NotifyGeburt(char* event)
 {
 	char buf[0x200];
@@ -72,6 +72,7 @@ int gm_NotifyGeburt(char* event)
 
 /* ADDRESS: GOLDTL 0x004e2890 */
 /* ADDRESS: GOLDDETL 0x004cf2a0 */
+/* ADDRESS: GOLDDE 0x004e0f70 */
 void cut_PlayBirthCutscene(char* event)
 {
 	char buf[0x10];
@@ -167,6 +168,7 @@ void cut_PlayBirthCutscene(char* event)
 /* ADDRESS: GOLD 0x004e1220 */
 /* ADDRESS: GOLDTL 0x004e2b40 */
 /* ADDRESS: GOLDDETL 0x004cf550 */
+/* ADDRESS: GOLDDE 0x004e1220 */
 int cut_CheckDeathCutscene(char* event)
 {
 	if (gm_GetEntityHealth(gm_LookupEntityRecordById(*(int*) (event + 0x34))) > 0.0f) {

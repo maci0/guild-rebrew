@@ -3,6 +3,7 @@
 void io_FormatTextBuffer(void*, int, ...);
 
 /* ADDRESS: GOLDDETL 0x004e11b0 */
+/* ADDRESS: GOLDDE 0x004f2fe0 */
 int gm_FormatLawName(void* buf, int a2)
 {
 	GM_LAW_ENTRY local;

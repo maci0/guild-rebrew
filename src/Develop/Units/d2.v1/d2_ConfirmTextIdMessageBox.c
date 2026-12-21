@@ -58,6 +58,7 @@ extern char str_misc_Messagebox_Autosize[];
 #endif
 
 /* ADDRESS: GOLDDETL 0x005c1410 */
+/* ADDRESS: GOLDDE 0x005d3810 */
 int d2_ConfirmTextIdMessageBox(int arg, unsigned int flags)
 {
 	int h;

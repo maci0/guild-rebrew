@@ -1,6 +1,7 @@
-#include "Develop/Units/d2.v1/d2_gui.h"
-#include <string.h>
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
+
+#include <string.h>
 
 extern int io_LeftClickDownTick;
 extern int io_ClickOriginX;
@@ -12,7 +13,9 @@ extern int io_PolledLeftButtonClicked;
 extern int io_PolledLeftButtonHeld;
 extern int io_PolledRightButtonHeld;
 extern int g_6b7fb8;
-typedef struct { int v[19]; } IoInputSlot;
+typedef struct {
+	int v[19];
+} IoInputSlot;
 extern IoInputSlot g_14ce980[];
 extern int g_14ce9c8;
 extern int g_14cf2fc;
@@ -32,6 +35,7 @@ extern int g_1467dbc;
 /* ADDRESS: GOLD 0x00410ac0 */
 /* ADDRESS: GOLDTL 0x00411b80 */
 /* ADDRESS: GOLDDETL 0x004107e0 */
+/* ADDRESS: GOLDDE 0x00410ac0 */
 void io_UpdateMouseClickState(void)
 {
 	int t;
@@ -42,10 +46,8 @@ void io_UpdateMouseClickState(void)
 	}
 
 	if (io_LeftClickDownTick != 0) {
-		if (t - io_LeftClickDownTick > 0xf ||
-			*(short*)&io_ActiveInputState[0] < io_ClickOriginX - 3 ||
-			*(short*)&io_ActiveInputState[0] > io_ClickOriginX + 3 ||
-			io_MouseY > io_ClickOriginY + 3 ||
+		if (t - io_LeftClickDownTick > 0xf || *(short*) &io_ActiveInputState[0] < io_ClickOriginX - 3 ||
+			*(short*) &io_ActiveInputState[0] > io_ClickOriginX + 3 || io_MouseY > io_ClickOriginY + 3 ||
 			io_MouseY < io_ClickOriginY - 3) {
 			io_ActiveInputState[5] = 1;
 			io_LeftClickDownTick = 0;
@@ -64,7 +66,7 @@ void io_UpdateMouseClickState(void)
 	else {
 		if (io_ActiveInputState[4] != 0 && io_LeftClickDownTick == 0) {
 			io_LeftClickDownTick = t;
-			io_ClickOriginX = *(short*)&io_ActiveInputState[0];
+			io_ClickOriginX = *(short*) &io_ActiveInputState[0];
 			io_ClickOriginY = io_MouseY;
 		}
 		if (io_LeftDoubleClickTick != -1 && t - io_LeftDoubleClickTick > 0x28) {
@@ -91,7 +93,7 @@ void io_UpdateMouseClickState(void)
 	}
 
 	if (io_ActiveInputState[9] != 0 && io_RightClickDownTick == 0) {
-		io_ClickOriginX = *(short*)&io_ActiveInputState[0];
+		io_ClickOriginX = *(short*) &io_ActiveInputState[0];
 		io_RightClickDownTick = t;
 		io_ClickOriginY = io_MouseY;
 	}
@@ -101,9 +103,8 @@ void io_UpdateMouseClickState(void)
 				io_RightClickDownTick = 0;
 				io_ActiveInputState[10] = 1;
 			}
-			if (*(short*)&io_ActiveInputState[0] < io_ClickOriginX - 3 ||
-				*(short*)&io_ActiveInputState[0] > io_ClickOriginX + 3 ||
-				io_MouseY > io_ClickOriginY + 3 ||
+			if (*(short*) &io_ActiveInputState[0] < io_ClickOriginX - 3 ||
+				*(short*) &io_ActiveInputState[0] > io_ClickOriginX + 3 || io_MouseY > io_ClickOriginY + 3 ||
 				io_MouseY < io_ClickOriginY - 3) {
 				io_RightClickDownTick = 0;
 				io_ActiveInputState[10] = 1;
@@ -121,7 +122,7 @@ void io_UpdateMouseClickState(void)
 	}
 
 	if (io_ActiveInputState[13] != 0 && io_MiddleClickDownTick == 0) {
-		io_ClickOriginX = *(short*)&io_ActiveInputState[0];
+		io_ClickOriginX = *(short*) &io_ActiveInputState[0];
 		io_MiddleClickDownTick = t;
 		io_ClickOriginY = io_MouseY;
 	}
@@ -131,9 +132,8 @@ void io_UpdateMouseClickState(void)
 				io_ActiveInputState[14] = 1;
 				io_MiddleClickDownTick = 0;
 			}
-			if (*(short*)&io_ActiveInputState[0] < io_ClickOriginX - 3 ||
-				*(short*)&io_ActiveInputState[0] > io_ClickOriginX + 3 ||
-				io_MouseY > io_ClickOriginY + 3 ||
+			if (*(short*) &io_ActiveInputState[0] < io_ClickOriginX - 3 ||
+				*(short*) &io_ActiveInputState[0] > io_ClickOriginX + 3 || io_MouseY > io_ClickOriginY + 3 ||
 				io_MouseY < io_ClickOriginY - 3) {
 				io_MiddleClickDownTick = 0;
 				io_ActiveInputState[14] = 1;
@@ -149,18 +149,12 @@ void io_UpdateMouseClickState(void)
 		io_MiddleClickDownTick = 0;
 	}
 
-	if (io_ActiveInputState[3] != io_PolledLeftButtonClicked ||
-		io_ActiveInputState[4] != io_PolledLeftButtonHeld ||
-		io_ActiveInputState[5] != io_PolledCursorState[5] ||
-		io_ActiveInputState[7] != io_PolledCursorState[7] ||
-		io_ActiveInputState[8] != io_PolledRightButtonReleased ||
-		io_ActiveInputState[9] != io_PolledRightButtonHeld ||
-		io_ActiveInputState[10] != io_PolledCursorState[10] ||
-		io_ActiveInputState[12] != io_PolledCursorState[12] ||
-		io_ActiveInputState[13] != io_PolledCursorState[13] ||
-		io_ActiveInputState[14] != io_PolledCursorState[14] ||
-		io_ActiveInputState[17] != io_PolledCursorState[17] ||
-		io_ActiveInputState[16] != io_PolledCursorState[16]) {
+	if (io_ActiveInputState[3] != io_PolledLeftButtonClicked || io_ActiveInputState[4] != io_PolledLeftButtonHeld ||
+		io_ActiveInputState[5] != io_PolledCursorState[5] || io_ActiveInputState[7] != io_PolledCursorState[7] ||
+		io_ActiveInputState[8] != io_PolledRightButtonReleased || io_ActiveInputState[9] != io_PolledRightButtonHeld ||
+		io_ActiveInputState[10] != io_PolledCursorState[10] || io_ActiveInputState[12] != io_PolledCursorState[12] ||
+		io_ActiveInputState[13] != io_PolledCursorState[13] || io_ActiveInputState[14] != io_PolledCursorState[14] ||
+		io_ActiveInputState[17] != io_PolledCursorState[17] || io_ActiveInputState[16] != io_PolledCursorState[16]) {
 		int i;
 		int* p;
 
@@ -168,22 +162,21 @@ void io_UpdateMouseClickState(void)
 		if (g_14cf2fc == 0) {
 			p = &g_14cf2fc;
 			do {
-				p = (int*)((char*)p - 0x4c);
+				p = (int*) ((char*) p - 0x4c);
 				i--;
-				if ((int)p < (int)&g_14ce9c8) {
+				if ((int) p < (int) &g_14ce9c8) {
 					i = 0;
 					goto store_slot;
 				}
 			} while (*p == 0);
 			if (i < 0x1f) {
-store_slot:
+			store_slot:
 				i++;
-				memcpy((void*)&g_14ce980[i],
-					(void*)io_ActiveInputState, 0x4c);
+				memcpy((void*) &g_14ce980[i], (void*) io_ActiveInputState, 0x4c);
 				g_14ce980[i].v[18] = 1;
 			}
 		}
 	}
 
-	memcpy((void*)io_PolledCursorState, (void*)io_ActiveInputState, 0x4c);
+	memcpy((void*) io_PolledCursorState, (void*) io_ActiveInputState, 0x4c);
 }

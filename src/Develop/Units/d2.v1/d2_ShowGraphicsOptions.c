@@ -163,6 +163,7 @@ extern char d3_GfxDetails[];
 /* ADDRESS: GOLDTL 0x005e2b60 */
 /* ADDRESS: GOLDDETL 0x005c40b0 */
 /* ADDRESS: GOLD 0x005d6120 */
+/* ADDRESS: GOLDDE 0x005d5fd0 */
 void d2_ShowGraphicsOptions(void)
 {
 	int apply_settings, button_ids[4];

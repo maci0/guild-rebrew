@@ -37,6 +37,7 @@ void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, char*);
 void he_FreeAction(char*);
 
 /* ADDRESS: GOLDDETL 0x00558780 */
+/* ADDRESS: GOLDDE 0x0056a170 */
 void he_RunSuchen(char* e)
 {
 	BUILDING_RECORD* r;

@@ -16,6 +16,7 @@ void io_FormatTextBuffer(void*, int, ...);
 void he_PostEntityMessage(int, int, void*, int, int, void*);
 
 /* ADDRESS: GOLDDETL 0x004a4e80 */
+/* ADDRESS: GOLDDE 0x004b6a20 */
 int gm_ApplyEntityPercentDebit(void* request)
 {
 	int n;

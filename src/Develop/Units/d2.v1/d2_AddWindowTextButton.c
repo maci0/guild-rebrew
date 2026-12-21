@@ -2,6 +2,7 @@
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0046bf00 */
+/* ADDRESS: GOLDDE 0x0046bf10 */
 int d2_AddWindowTextButton(int offsetX, int offsetY, int resourceId, int text, int windowId)
 {
 	int windowOffset;

@@ -42,6 +42,7 @@ void d2_RunSabotageDialog(void);
  * prelude; recorded C memset probes did not emit it (archived docs/codegen-walls.md
  * section 6b). */
 /* ADDRESS: GOLDDETL 0x00584540 */
+/* ADDRESS: GOLDDE 0x00596400 */
 void d2_RunSabotageActionsHud(int entity, int mode)
 {
 	int a;

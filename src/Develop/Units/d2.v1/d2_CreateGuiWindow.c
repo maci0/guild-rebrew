@@ -18,6 +18,7 @@ extern char d2_CurrentWindow[];
 extern char d2_WinBorderResourceId[];
 extern char d2_WinIconsResourceId[];
 /* ADDRESS: GOLD 0x00472380 */
+/* ADDRESS: GOLDDE 0x00472390 */
 int d2_CreateGuiWindow(short x, short y, short width, short height, unsigned int flags)
 {
 	unsigned char _mk_40 = 0x10;
@@ -135,7 +136,12 @@ int d2_CreateGuiWindow(short x, short y, short width, short height, unsigned int
 	}
 	if (flags & 0x20) {
 		d2_AddElementToWindow(*(short*) (window + 8) - 0xc, 3, I32(d2_WinIconsResourceId) + 1, index);
-		d2_AddElementToWindow(*(short*) (window + 8) - 0xc, *(short*) (window + 0xa) - 10, I32(d2_WinIconsResourceId) + 2, index);
+		d2_AddElementToWindow(
+			*(short*) (window + 8) - 0xc,
+			*(short*) (window + 0xa) - 10,
+			I32(d2_WinIconsResourceId) + 2,
+			index
+		);
 	}
 	if ((flags) & 0x10) {
 		((GOLD_GUI_WINDOW*) window)->text_buffer = m_alloc(0x17d0, "d2_t:w->txt");

@@ -7,6 +7,7 @@ extern GOLD_GUI_WINDOW d2_Windows[];
 #endif
 
 /* ADDRESS: GOLD 0x0046cd90 */
+/* ADDRESS: GOLDDE 0x0046cda0 */
 void d2_MoveElement(short x, short y, int id)
 {
 	int kind;

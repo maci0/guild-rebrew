@@ -30,6 +30,7 @@ char* strupr(char*);
 /* ADDRESS: GOLD 0x004a47c0 */
 /* ADDRESS: GOLDTL 0x004a4200 */
 /* ADDRESS: GOLDDETL 0x00492c30 */
+/* ADDRESS: GOLDDE 0x004a47c0 */
 int amt_GetDesireByName(char* name)
 {
 	char buf[0x80];

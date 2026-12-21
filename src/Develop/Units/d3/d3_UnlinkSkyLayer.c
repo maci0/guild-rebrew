@@ -6,6 +6,7 @@
 /* clang-format on */
 void m_FreeTracked(void*);
 
+/* ADDRESS: GOLDDE 0x0045d800 */
 void d3_UnlinkSkyLayer(char* owner, char* n)
 {
 	char* p;
@@ -31,6 +32,7 @@ void d3_UnlinkSkyLayer(char* owner, char* n)
 
 void* m_alloc(int, int);
 
+/* ADDRESS: GOLDDE 0x0045d880 */
 void* d3_AddSkyLayer(
 	char* owner,
 	int prepend,

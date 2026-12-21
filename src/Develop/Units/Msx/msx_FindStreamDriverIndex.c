@@ -4,6 +4,7 @@
 /* ADDRESS: GOLD 0x0042c340 */
 /* ADDRESS: GOLDTL 0x0042b280 */
 /* ADDRESS: GOLDDETL 0x00425630 */
+/* ADDRESS: GOLDDE 0x0042c340 */
 int msx_FindStreamDriverIndex(int stream_handle)
 {
 	int driver_index;

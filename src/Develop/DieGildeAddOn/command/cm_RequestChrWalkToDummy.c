@@ -5,6 +5,7 @@
 /* ADDRESS: GOLD 0x004c5150 */
 /* ADDRESS: GOLDTL 0x004c5ba0 */
 /* ADDRESS: GOLDDETL 0x004b34d0 */
+/* ADDRESS: GOLDDE 0x004c5150 */
 void cm_RequestChrWalkToDummy(int charId, int gebId, int objId, char* text)
 {
 	char buf[0x9c];

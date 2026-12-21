@@ -42,6 +42,7 @@ int gm_RandomMod(int);
 void cm_SendCopyEntityData(Msg*);
 
 /* ADDRESS: GOLDDETL 0x005bb500 */
+/* ADDRESS: GOLDDE 0x005cd8c0 */
 int gs_StartCourtTrial(Ent* ent, Ent* other, int count, int flag)
 {
 	unsigned short ids[4];

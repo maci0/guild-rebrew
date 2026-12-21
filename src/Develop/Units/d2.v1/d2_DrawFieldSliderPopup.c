@@ -60,6 +60,7 @@ void d2_RenderWrappedText(int x, int y, int w, int h, int surf, char* text, int 
 /* ADDRESS: GOLDTL 0x004663e0 */
 /* ADDRESS: GOLDDETL 0x00459f60 */
 /* ADDRESS: GOLD 0x00469300 */
+/* ADDRESS: GOLDDE 0x00469310 */
 void d2_DrawFieldSliderPopup(char* f, int surf)
 {
 #if defined(REBREW_GOLD)

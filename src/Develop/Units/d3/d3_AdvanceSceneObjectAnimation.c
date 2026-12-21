@@ -26,6 +26,7 @@ void d3_FreeObjectAnimation(char*);
 #define BF(e) ((frames) + (e) * 0xc0)
 
 /* Inferred Gold scene callback; clocks, animation poses and expiry updates. */
+/* ADDRESS: GOLDDE 0x00432750 */
 char d3_AdvanceSceneObjectAnimation(char* o, void* ctx)
 {
 	char* slot;

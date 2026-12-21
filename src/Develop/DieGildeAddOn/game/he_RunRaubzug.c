@@ -61,6 +61,7 @@ int gm_GetMsgField(int, int*);
 
 /* ADDRESS: GOLDTL 0x0056ee80 */
 /* ADDRESS: GOLDDETL 0x00554e40 */
+/* ADDRESS: GOLDDE 0x00566830 */
 void he_RunRaubzug(char* actionRecord)
 {
 	char nachricht_buf[0x400];

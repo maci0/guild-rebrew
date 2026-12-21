@@ -9,6 +9,7 @@
 /* ADDRESS: GOLD 0x004c90d0 */
 /* ADDRESS: GOLDTL 0x004c9c70 */
 /* ADDRESS: GOLDDETL 0x004b7450 */
+/* ADDRESS: GOLDDE 0x004c90d0 */
 int cm_ExLinkEvidence(CM_LINK_EVIDENCE_CMD* command, char* response)
 {
 	int index;

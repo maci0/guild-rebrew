@@ -11,6 +11,7 @@ struct IO_CURSOR_STATE {
 /* ADDRESS: GOLD 0x004113f0 */
 /* ADDRESS: GOLDTL 0x004125c0 */
 /* ADDRESS: GOLDDETL 0x00411110 */
+/* ADDRESS: GOLDDE 0x004113f0 */
 void io_SetMouseCursorPos(int x, int y)
 {
 	((short*) io_PolledCursorState)[0] = x;
@@ -46,6 +47,7 @@ void io_ResetInputToCursor(void)
 
 /* ADDRESS: GOLDTL 0x00412630 */
 /* ADDRESS: GOLDDETL 0x00411160 */
+/* ADDRESS: GOLDDE 0x00411440 */
 void io_PopQueuedInputState(void)
 {
 	int i;

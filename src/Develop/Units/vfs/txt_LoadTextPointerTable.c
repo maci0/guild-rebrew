@@ -27,6 +27,7 @@ typedef struct TEXT_BANK_ENTRY {
  * next free 0x74-byte name slot at 0x1431fc0. The VFS root 0x6333fc and the
  * highest id (txt_EntryCount, 0x6333b8) has no Gold data row yet (DATA TODO). */
 /* ADDRESS: GOLD 0x0042e530 */
+/* ADDRESS: GOLDDE 0x0042e530 */
 unsigned int txt_LoadTextPointerTable(char* name)
 {
 	int i;

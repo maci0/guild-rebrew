@@ -12,6 +12,7 @@ extern char str_cm_ExChangePlayerHe_invalid_sp_id[];
 /* ADDRESS: GOLD 0x004cb940 */
 /* ADDRESS: GOLDTL 0x004cc4c0 */
 /* ADDRESS: GOLDDETL 0x004b9ca0 */
+/* ADDRESS: GOLDDE 0x004cb940 */
 int cm_ExChangePlayerHe(CM_CHANGE_PLAYER_HE_CMD* x, char* out)
 {
 	ENTITY_SLOT* e;

@@ -16,6 +16,7 @@ typedef struct Slot {
 extern volatile int gm_GameTicks;
 
 /* ADDRESS: GOLD 0x00435870 */
+/* ADDRESS: GOLDDE 0x00435870 */
 void d3_SetObjectAnimationActive(char* obj, char* name, unsigned char bit)
 {
 	char* rec;

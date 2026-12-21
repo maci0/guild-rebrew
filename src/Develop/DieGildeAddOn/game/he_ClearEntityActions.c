@@ -15,6 +15,7 @@ char* he_fn_Handlung(void);
 char* gm_LookupEntityRecordById(int);
 
 /* ADDRESS: GOLDDETL 0x00541ee0 */
+/* ADDRESS: GOLDDE 0x005538b0 */
 void he_ClearEntityActions(char* h)
 {
 	char* e;

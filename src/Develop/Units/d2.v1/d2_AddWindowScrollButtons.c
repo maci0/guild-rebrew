@@ -23,6 +23,7 @@ int d2_AddElementToWindow(int x, int y, int id, int win);
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00472260 */
+/* ADDRESS: GOLDDE 0x00472270 */
 void d2_AddWindowScrollButtons(int x, int y, int win, int target, int id)
 {
 	int wo;

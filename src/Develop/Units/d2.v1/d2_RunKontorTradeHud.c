@@ -14,6 +14,7 @@ int main_RunFrameLoop(void*, int);
 int RegisterStatusText(char*, int, int);
 
 /* ADDRESS: GOLDDETL 0x00583220 */
+/* ADDRESS: GOLDDE 0x005950e0 */
 void d2_RunKontorTradeHud(int a)
 {
 	int x;

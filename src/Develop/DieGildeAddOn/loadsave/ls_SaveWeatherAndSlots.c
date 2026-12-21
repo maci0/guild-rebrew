@@ -4,6 +4,7 @@
 #include "Develop/Units/vfs/vfs.h"
 
 /* ADDRESS: GOLDDETL 0x0050ab10 */
+/* ADDRESS: GOLDDE 0x0051c870 */
 int ls_SaveWeatherAndSlots(int stream)
 {
 	int i;

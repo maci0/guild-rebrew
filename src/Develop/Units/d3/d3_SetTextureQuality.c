@@ -15,6 +15,7 @@ extern unsigned char g_63342c;
 
 /* Inferred name; sets floor texture options, filtering and texture detail. */
 /* ADDRESS: GOLD 0x0043c4e0 */
+/* ADDRESS: GOLDDE 0x0043c4e0 */
 void d3_SetTextureQuality(
 	int floorMode,
 	unsigned int resolution,

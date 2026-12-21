@@ -19,6 +19,7 @@ char d3_GetObjectScreenRect(void*, int*);
 void d2_MoveElement(int x, int y, int slot);
 
 /* ADDRESS: GOLD 0x004cee20 */
+/* ADDRESS: GOLDDE 0x004cee20 */
 void d2_UpdateFloatingDamagePopups(void)
 {
 	int r[4];

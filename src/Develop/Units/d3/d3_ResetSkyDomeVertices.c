@@ -7,6 +7,7 @@
 #define d3_SKY_VIEWPORT ((int*) 0xfc2930)
 #define d3_SKY_CORNER_RAYS ((float (*)[4]) 0xfc2960)
 
+/* ADDRESS: GOLDDE 0x0045d690 */
 void d3_ResetSkyDomeVertices(register char* sky, char flags)
 {
 	unsigned char _mk_9 = 3;

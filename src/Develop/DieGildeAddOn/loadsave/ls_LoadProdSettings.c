@@ -11,6 +11,7 @@ char* m_alloc(int, char*);
 /* ADDRESS: GOLD 0x005a8b70 */
 /* ADDRESS: GOLDTL 0x005b1ff0 */
 /* ADDRESS: GOLDDETL 0x005969f0 */
+/* ADDRESS: GOLDDE 0x005a8a20 */
 int ls_LoadProdSettings(void* fh)
 {
 	int listEntryCount;

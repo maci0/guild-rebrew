@@ -21,6 +21,7 @@ extern pos14_7f4c00 gm_GameTime;
 int gm_GetElapsedMinutes(Blob14* a, Blob14* b);
 
 /* ADDRESS: GOLDDETL 0x004e7dd0 */
+/* ADDRESS: GOLDDE 0x004f9c00 */
 void gm_StepCityPopulation(void)
 {
 	int r;

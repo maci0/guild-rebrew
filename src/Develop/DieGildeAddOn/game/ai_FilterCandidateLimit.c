@@ -19,6 +19,7 @@ void sim_SetSyncParams(GAME_TIMESTAMP*, unsigned char, unsigned char, unsigned c
 int gm_GetElapsedMinutes(GAME_TIMESTAMP*, GAME_TIMESTAMP*);
 
 /* ADDRESS: GOLDDETL 0x004a35c0 */
+/* ADDRESS: GOLDDE 0x004b5160 */
 int ai_FilterCandidateLimit(holder* p, int flag, int limit)
 {
 	if (flag != 0) {

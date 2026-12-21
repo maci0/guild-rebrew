@@ -12,6 +12,7 @@ int main_RunFrameLoop(void*, int);
 void d2_AppendPendingPlayerNames(int);
 
 /* ADDRESS: GOLDDETL 0x004d1680 */
+/* ADDRESS: GOLDDE 0x004e3490 */
 int cut_WaitForTimeoutOrInput(int secs, int (*cb)(int), int arg)
 {
 	int start;

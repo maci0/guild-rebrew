@@ -39,10 +39,12 @@ __inline static int RandomMoneyTransfer(void* request, double increment, double 
 }
 
 /* ADDRESS: GOLDDETL 0x004a4f70 */
+/* ADDRESS: GOLDDE 0x004b6b10 */
 int gm_HandleEntityMsg06(void* request)
 {
 	return RandomMoneyTransfer(request, 1.0, 0.01);
 }
+/* ADDRESS: GOLDDE 0x004b6d30 */
 int gm_HandleEntityMsg08(void* request)
 {
 #ifdef REBREW_GOLD
@@ -52,6 +54,7 @@ int gm_HandleEntityMsg08(void* request)
 #endif
 }
 #ifdef REBREW_GOLD
+/* ADDRESS: GOLDDE 0x004b6ef0 */
 int gm_HandleEntityMsg0b(void* request)
 {
 	return RandomMoneyTransfer(request, 2.0, 1.0 / 120.0);

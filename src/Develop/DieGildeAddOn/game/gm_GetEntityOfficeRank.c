@@ -9,6 +9,7 @@ ENTITY_SLOT* gm_LookupEntityRecordById(int id);
 
 /* ADDRESS: GOLDTL 0x00508f80 */
 /* ADDRESS: GOLDDETL 0x004f4100 */
+/* ADDRESS: GOLDDE 0x00505f30 */
 int gm_GetEntityOfficeRank(unsigned short slotId, int directOnly)
 {
 	Rec18_68da68 rec;

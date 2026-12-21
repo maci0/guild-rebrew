@@ -9,6 +9,7 @@ void gm_AdjustGebaeudeCondition(char* o, int delta);
 void he_FreeAction(char* p);
 
 /* ADDRESS: GOLDDETL 0x00553a20 */
+/* ADDRESS: GOLDDE 0x00565410 */
 void he_RunWeatherStorm(char* p)
 {
 	int i;

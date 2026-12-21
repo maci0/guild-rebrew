@@ -56,6 +56,7 @@ void d2_DispatchTutorialInput(int, int, int, int);
 
 /* ADDRESS: GOLDTL 0x004da690 */
 /* ADDRESS: GOLDDETL 0x004c7160 */
+/* ADDRESS: GOLDDE 0x004d8e20 */
 void cut_RunOfficeSessions(char* event)
 {
 #if defined(REBREW_GOLDDETL)

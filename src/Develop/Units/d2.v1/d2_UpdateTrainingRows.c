@@ -37,6 +37,7 @@ void d2_AssignElementFont(int, int);
 int gm_MapEntityToCategorySlot(int);
 void d2_AddDisplayCounter(int key, int amt);
 /* ADDRESS: GOLD 0x005bafa0 */
+/* ADDRESS: GOLDDE 0x005bae50 */
 unsigned int d2_UpdateTrainingRows(unsigned int dialog, unsigned int form)
 {
 	OBJECT_INSTANCE* item;

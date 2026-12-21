@@ -62,6 +62,7 @@ int sprintf(char* buf, const char* fmt, ...);
 char* itoa(int value, char* buf, int radix);
 
 /* ADDRESS: GOLD 0x0046a9f0 */
+/* ADDRESS: GOLDDE 0x0046aa00 */
 void d2_DrawValueGauge(int slotIndex, int surfaceArg)
 {
 	void* surface;

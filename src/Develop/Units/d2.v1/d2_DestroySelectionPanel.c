@@ -17,6 +17,7 @@ void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDETL 0x005180a0 */
 /* ADDRESS: GOLD 0x00529ff0 */
+/* ADDRESS: GOLDDE 0x00529fb0 */
 void d2_DestroySelectionPanel(void)
 {
 	int i;

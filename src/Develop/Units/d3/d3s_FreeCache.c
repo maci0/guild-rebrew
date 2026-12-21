@@ -6,6 +6,7 @@ extern unsigned int d3s_ShadowCacheCapacity;
 #if defined(REBREW_GOLD)
 
 /* ADDRESS: GOLD 0x0045ab80 */
+/* ADDRESS: GOLDDE 0x0045ab90 */
 void d3s_FreeCache(void)
 {
 	void* p;

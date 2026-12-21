@@ -14,6 +14,7 @@ void he_PostEntityMessage(int, int, char*, int, int, int);
 /* ADDRESS: GOLD 0x004ba960 */
 /* ADDRESS: GOLDTL 0x004bad30 */
 /* ADDRESS: GOLDDETL 0x004a8dd0 */
+/* ADDRESS: GOLDDE 0x004ba970 */
 int gm_HandleMsg32DeductGood(int* request)
 {
 	float ratio;

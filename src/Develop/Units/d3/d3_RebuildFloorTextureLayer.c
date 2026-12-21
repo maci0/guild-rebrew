@@ -1,19 +1,20 @@
 #include "Develop/Units/d3/d3_floor_gold.h"
 #include "Develop/Units/d3/d3_floor_material.h"
+#include "Develop/Units/d3/d3_floor_spec.h"
 #include "Develop/Units/d3/d3_gold_cache_views.h"
 #include "Develop/Units/d3/d3_object.h"
-#include "Develop/Units/d3/d3_floor_spec.h"
 #include "Develop/Units/vfs/vfs.h"
 extern unsigned char d3_FogEnabled;
 extern float d3_FogInvRange;
 extern float d3_FogStart;
 extern float d3_FogStartSquared;
-extern void * d3_ObjectBasePathDir;
+extern void* d3_ObjectBasePathDir;
 extern void* vfs_RootDir;
 
 void m_FreeTracked(void*);
 int d3_LoadFloorTextureMipmaps(char* p, int a, int b);
 /* ADDRESS: GOLD 0x00442210 */
+/* ADDRESS: GOLDDE 0x00442210 */
 int d3_RebuildFloorTextureLayer(char* p, int a, int b)
 {
 	void** slot;
@@ -40,6 +41,7 @@ char* d3_ResolveTexturePath(char* name);
 
 /* Inferred: reload existing Gold floor bitmap planes without allocating storage. */
 /* ADDRESS: GOLD 0x00442280 */
+/* ADDRESS: GOLDDE 0x00442280 */
 void d3_ReloadFloorTextureMipmaps(char* floor)
 {
 	char path[256];
@@ -75,6 +77,7 @@ extern char str_empty;
 
 /* Inferred: construct a Gold floor patch from supplied maps or bitmap paths. */
 /* ADDRESS: GOLD 0x00442390 */
+/* ADDRESS: GOLDDE 0x00442390 */
 int* d3_LoadFloorPatchFromSpec(D3_FLOOR_SPEC* floorSpec)
 {
 	int width;
@@ -269,6 +272,7 @@ int* d3_LoadFloorPatchFromSpec(D3_FLOOR_SPEC* floorSpec)
 	*(float*) ((address) + 4) = *(float*) 0xfbbd04 * z + ty;                                                           \
 	*(float*) ((address) + 8) = *(float*) 0xfbbd08 * z + tz
 /* ADDRESS: GOLD 0x00442ac0 */
+/* ADDRESS: GOLDDE 0x00442ac0 */
 float* d3_BuildFloorChunkBounds(char* floor, char* chunk, int gridX, int gridY)
 {
 	int n, x0, x1, y0, y1, index, zi;
@@ -394,6 +398,7 @@ extern float d3_ViewportCenterY;
 
 /* Inferred: transform, light and queue the Gold floor chunk's water mesh. */
 /* ADDRESS: GOLD 0x004430c0 */
+/* ADDRESS: GOLDDE 0x004430c0 */
 void d3_PrepareFloorWaterBatch(char* floor, char* chunk)
 {
 	float base[3];

@@ -47,6 +47,7 @@ unsigned int amt_ExecuteOfficeAction(char*, unsigned int*);
 #endif
 /* ADDRESS: GOLD 0x005a1540 */
 /* ADDRESS: GOLDDETL 0x0058f370 */
+/* ADDRESS: GOLDDE 0x005a13f0 */
 int d2_RunOfficeDismissalDialog(unsigned short* target)
 {
 	Req s;

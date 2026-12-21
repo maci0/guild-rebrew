@@ -23,6 +23,7 @@ extern unsigned short* shp_PaletteLookup16;
 #endif
 
 /* ADDRESS: GOLD 0x0047d700 */
+/* ADDRESS: GOLDDE 0x0047d710 */
 void d2_BlitRleShapePal16(int x, int y, int dstBase, void* shape)
 {
 #ifdef NOASM

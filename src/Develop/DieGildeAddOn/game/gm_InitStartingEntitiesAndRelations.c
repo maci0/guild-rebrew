@@ -111,6 +111,7 @@ void d3_ComputeObjectYawToTarget(float*, int);
 #endif
 /* ADDRESS: GOLDTL 0x00512ee0 */
 /* ADDRESS: GOLDDETL 0x004fda80 */
+/* ADDRESS: GOLDDE 0x0050f910 */
 void gm_InitStartingEntitiesAndRelations(void)
 {
 	int i = 0;

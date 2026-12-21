@@ -114,6 +114,7 @@ void d3_RenderObjectShadowMap(
 );
 char d3_SubmitShadowDecal(D3_SHADOW_MAP_ITEM* rec, int floor);
 /* ADDRESS: GOLD 0x0045c610 */
+/* ADDRESS: GOLDDE 0x0045c620 */
 char d3_UpdateNodeShadowMap(D3_SHADOW_MAP_NODE* node, D3_SHADOW_MAP_NODE* other, char* a2)
 {
 	D3_SHADOW_MAP_MASTER* m;

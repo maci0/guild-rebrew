@@ -24,6 +24,7 @@ void d3_SetObjectEulerRotation(char*, int, float, int);
 void d2_UpdateFloatingDamagePopups(void);
 
 /* ADDRESS: GOLD 0x004cf000 */
+/* ADDRESS: GOLDDE 0x004cf000 */
 void ch_UpdateContextCharacters(void)
 {
 	OBJECT_COLOR color;

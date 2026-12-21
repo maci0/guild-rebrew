@@ -14,6 +14,7 @@ void he_PostEntityMessage(int, int, char*, int, int, int);
 /* ADDRESS: GOLD 0x004baf30 */
 /* ADDRESS: GOLDTL 0x004bb320 */
 /* ADDRESS: GOLDDETL 0x004a9390 */
+/* ADDRESS: GOLDDE 0x004baf30 */
 int gm_HandleMsg3aBoostSkill(int* request)
 {
 	char buf[0x100];

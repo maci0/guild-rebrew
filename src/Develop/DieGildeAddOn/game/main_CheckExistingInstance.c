@@ -2,6 +2,7 @@ __declspec(dllimport) void* __stdcall CreateMutexA(void*, int, const char*);
 __declspec(dllimport) unsigned long __stdcall GetLastError(void);
 
 /* ADDRESS: GOLDDETL 0x0051fea0 */
+/* ADDRESS: GOLDDE 0x00531b50 */
 int main_CheckExistingInstance(void** mutexOut)
 {
 	void* mutex;

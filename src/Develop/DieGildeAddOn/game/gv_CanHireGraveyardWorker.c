@@ -5,6 +5,7 @@
 
 /* ADDRESS: GOLDTL 0x004f3e60 */
 /* ADDRESS: GOLDDETL 0x004dff20 */
+/* ADDRESS: GOLDDE 0x004f1d50 */
 int gv_CanHireGraveyardWorker(unsigned char* building, int* count)
 {
 	BUILDING_PROTOTYPE* proto;

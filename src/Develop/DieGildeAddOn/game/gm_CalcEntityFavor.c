@@ -12,6 +12,7 @@ int gm_HasActiveSpecialObject(void*, int);
    GUI percent constant and clamped to 0..100. */
 /* ADDRESS: GOLDTL 0x0050f980 */
 /* ADDRESS: GOLDDETL 0x004fa6c0 */
+/* ADDRESS: GOLDDE 0x0050c550 */
 float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned int flags)
 {
 	unsigned int owned_building_quality;

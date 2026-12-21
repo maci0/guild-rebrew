@@ -46,6 +46,7 @@ int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDETL 0x0058d930 */
+/* ADDRESS: GOLDDE 0x0059f9a0 */
 void d2_OpenRathausGebInfo(void)
 {
 	int flag;

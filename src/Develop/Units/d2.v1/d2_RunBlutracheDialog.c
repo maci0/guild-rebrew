@@ -70,6 +70,7 @@ int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 /* ADDRESS: GOLDTL 0x005e5a50 */
 /* ADDRESS: GOLDDETL 0x005c6d10 */
+/* ADDRESS: GOLDDE 0x005d8c90 */
 void d2_RunBlutracheDialog(char* entity)
 {
 	char text[512];

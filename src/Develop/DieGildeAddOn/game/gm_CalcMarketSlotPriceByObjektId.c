@@ -4,6 +4,7 @@
 /* clang-format on */
 
 /* ADDRESS: GOLDDETL 0x004eddc0 */
+/* ADDRESS: GOLDDE 0x004ffbf0 */
 float gm_CalcMarketSlotPriceByObjektId(int a, int id)
 {
 	int i;

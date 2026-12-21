@@ -11,6 +11,7 @@ extern float d3_InvViewportZFar;
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0043a000 */
+/* ADDRESS: GOLDDE 0x0043a000 */
 char* d3_SelectObjectLod(D3_OBJECT_VIEW_GOLD* object)
 {
 	int count;

@@ -32,6 +32,7 @@ void cm_RequestMoveCredits(int destination_entity_id, int source_entity_id, char
 /* ADDRESS: GOLDTL 0x00584f00 */
 /* ADDRESS: GOLDDETL 0x0056abc0 */
 /* ADDRESS: GOLD 0x0057c820 */
+/* ADDRESS: GOLDDE 0x0057c560 */
 int d2_DispatchAlchemyOrder(char* building, ALCHEMY_DRAW_SLOT* order, int cost)
 {
 	char buf[0x200];

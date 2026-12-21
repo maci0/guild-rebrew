@@ -10,6 +10,7 @@ struct blk14 {
 void gm_AddTime(int, int, int, int);
 
 /* ADDRESS: GOLD 0x00557d80 */
+/* ADDRESS: GOLDDE 0x00557b30 */
 void he_ScheduleActionFromStartTime(char* e)
 {
 	*(struct blk14*) (e + 0x52) = *(struct blk14*) (e + 0x44);

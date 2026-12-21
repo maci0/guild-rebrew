@@ -26,6 +26,7 @@ void d2_DestroyForm(int);
 /* ADDRESS: GOLD 0x005b2680 */
 /* ADDRESS: GOLDTL 0x005bdfc0 */
 /* ADDRESS: GOLDDETL 0x005a0420 */
+/* ADDRESS: GOLDDE 0x005b2530 */
 int d2_RunRoomSlotDialog(unsigned short* room, unsigned char* building, int slotCountA, int slotCountB)
 {
 	int btn;

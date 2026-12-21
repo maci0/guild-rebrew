@@ -94,6 +94,7 @@ extern int d2_NetLobbySelectedPlayerIdx;
 
 /* ADDRESS: GOLDTL 0x005926f0 */
 /* ADDRESS: GOLDDETL 0x005783a0 */
+/* ADDRESS: GOLDDE 0x00589f10 */
 int d2_RunNetLobbySetup(void)
 {
 	char v11[0x100];
@@ -184,8 +185,7 @@ int d2_RunNetLobbySetup(void)
 	*(unsigned char*) 0x779c70 = GetPrivateProfileIntA((char*) ADDR_6A1E4C, "Geschlecht", 0, (char*) ADDR_7E22C0);
 	*(unsigned char*) 0x779c71 =
 		GetPrivateProfileIntA((char*) ADDR_6A1E4C, (char*) ADDR_6A3FF4, 0, (char*) ADDR_7E22C0);
-	*(unsigned char*) ADDR_779C6B =
-		GetPrivateProfileIntA((char*) ADDR_6A1E4C, "Beruf", 0, (char*) ADDR_7E22C0);
+	*(unsigned char*) ADDR_779C6B = GetPrivateProfileIntA((char*) ADDR_6A1E4C, "Beruf", 0, (char*) ADDR_7E22C0);
 	d = gm_MapEntityStatRange(*(unsigned char*) ADDR_779C6B);
 	*(unsigned char*) ADDR_779C6B = gm_GetRangeStatId(d, 1);
 

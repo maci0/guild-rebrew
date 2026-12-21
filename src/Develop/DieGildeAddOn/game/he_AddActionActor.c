@@ -3,6 +3,7 @@
 /* clang-format on */
 
 /* ADDRESS: GOLDDETL 0x00512210 */
+/* ADDRESS: GOLDDE 0x00524100 */
 void he_AddActionActor(int slot_idx, char* action)
 {
 	char* rec;

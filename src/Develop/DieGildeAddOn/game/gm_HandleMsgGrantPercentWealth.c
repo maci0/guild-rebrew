@@ -14,6 +14,7 @@ void he_PostEntityMessage(int, int, void*, int, int, void*);
 /* ADDRESS: GOLD 0x004bb150 */
 /* ADDRESS: GOLDTL 0x004bb540 */
 /* ADDRESS: GOLDDETL 0x004a95b0 */
+/* ADDRESS: GOLDDE 0x004bb150 */
 int gm_HandleMsgGrantPercentWealth(void* record)
 {
 	int n;

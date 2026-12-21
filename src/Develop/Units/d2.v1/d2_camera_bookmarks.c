@@ -5,6 +5,7 @@
 
 /* ADDRESS: GOLDTL 0x00591c30 */
 /* ADDRESS: GOLDDETL 0x005778e0 */
+/* ADDRESS: GOLDDE 0x00589400 */
 void d2_ClearBookmarkSlot(char* bookmark)
 {
 	*(int*) (bookmark + 4) = -1;
@@ -24,6 +25,7 @@ extern Slot_779d00 main_CameraBookmarks[];
 
 /* ADDRESS: GOLDTL 0x00591c40 */
 /* ADDRESS: GOLDDETL 0x005778f0 */
+/* ADDRESS: GOLDDE 0x00589410 */
 void d2_ResetBookmarkSlots(void)
 {
 	int i;
@@ -115,6 +117,7 @@ extern char io_LastKeyScancode;
 #endif
 /* ADDRESS: GOLDTL 0x00591ea0 */
 /* ADDRESS: GOLDDETL 0x00577b50 */
+/* ADDRESS: GOLDDE 0x00589670 */
 void d2_RunGebHotkeysDialog(void)
 {
 	int action_buttons[2];

@@ -4,6 +4,7 @@ float amt_GetOfficeAffinityScore(unsigned char*, int);
 
 /* ADDRESS: GOLDTL 0x004ad500 */
 /* ADDRESS: GOLDDETL 0x0049b840 */
+/* ADDRESS: GOLDDE 0x004ad3e0 */
 float amt_ScoreOfficeCandidate(
 	unsigned char* subjectEntity,
 	unsigned short* otherEntity,

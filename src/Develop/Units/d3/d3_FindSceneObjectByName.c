@@ -8,6 +8,7 @@ void d3_VisitSceneObjects(int scene, int node, int flags, void* callback, int co
 #endif
 
 /* ADDRESS: GOLDDETL 0x00411620 */
+/* ADDRESS: GOLDDE 0x00411900 */
 int d3_FindSceneObjectByName(int search_name, int flags)
 {
 	d3_FoundSceneObject = 0;

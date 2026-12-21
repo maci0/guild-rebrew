@@ -19,6 +19,7 @@ unsigned short gm_RandomMod(int n);
 
 /* ADDRESS: GOLDTL 0x004942a0 */
 /* ADDRESS: GOLDDETL 0x00482d60 */
+/* ADDRESS: GOLDDE 0x004948f0 */
 void gm_CalcStudiumOffers(unsigned short* entity_id, STUDIUM_OFFER* offers)
 {
 	int base_tuition_cost;

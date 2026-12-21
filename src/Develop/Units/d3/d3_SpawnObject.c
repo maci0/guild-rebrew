@@ -11,6 +11,7 @@ char* m_alloc(int size, char* tag);
 void strncpy(char* dst, char* src, int n);
 
 /* ADDRESS: GOLD 0x0043c570 */
+/* ADDRESS: GOLDDE 0x0043c570 */
 char* d3_SpawnObject(int kind, char* name)
 {
 	char* o;

@@ -24,6 +24,7 @@ extern char g_628dec[];
 /* ADDRESS: GOLDTL 0x00577e70 */
 /* ADDRESS: GOLDDETL 0x0055dd40 */
 /* ADDRESS: GOLD 0x0056f9d0 */
+/* ADDRESS: GOLDDE 0x0056f740 */
 unsigned int he_RunSpyKillerCheck(ENTITY_SLOT* assassin, char* action, char* spyAction)
 {
 	char message[1024];

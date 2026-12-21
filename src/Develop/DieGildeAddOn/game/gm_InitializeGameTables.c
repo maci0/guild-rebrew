@@ -18,6 +18,7 @@ extern unsigned char* g_entity_ptr;
 extern unsigned short* g_query_base;
 extern unsigned int gm_ProducerInitDataTable[2720];
 /* ADDRESS: GOLD 0x004fe570 */
+/* ADDRESS: GOLDDE 0x004fe570 */
 int gm_InitializeGameTables(char* prefix)
 {
 	int result;

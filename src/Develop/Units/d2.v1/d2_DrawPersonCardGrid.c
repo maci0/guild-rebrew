@@ -33,6 +33,7 @@ int gm_MatchesTargetFilter(unsigned short, unsigned short, unsigned char*, int);
 /* clang-format on */
 /* ADDRESS: GOLDTL 0x005c99a0 */
 /* ADDRESS: GOLDDETL 0x005ab430 */
+/* ADDRESS: GOLDDE 0x005bd5e0 */
 int d2_DrawPersonCardGrid(int a0, int mode, int filter, int itemCount, D2_PERSON_CARD_ITEM* items, int owner)
 {
 	D2_PERSON_CARD_ITEM* item;

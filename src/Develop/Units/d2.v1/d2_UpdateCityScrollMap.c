@@ -94,6 +94,7 @@ void d2_MoveElement(short, short, int);
 /* ADDRESS: GOLDTL 0x005b11f0 */
 /* ADDRESS: GOLDDETL 0x00595bf0 */
 /* ADDRESS: GOLD 0x005a7e20 */
+/* ADDRESS: GOLDDE 0x005a7cd0 */
 void d2_UpdateCityScrollMap(int* state)
 {
 	BOOL tmp;

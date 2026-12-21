@@ -8,6 +8,7 @@ double gm_RandomFloat01(void);
 /* ADDRESS: GOLDTL 0x00492590 */
 /* ADDRESS: GOLDDETL 0x00481440 */
 /* ADDRESS: GOLD 0x00492fc0 */
+/* ADDRESS: GOLDDE 0x00492fd0 */
 int gm_PickWirtshausGuest(int kind)
 {
 	float tab[15];

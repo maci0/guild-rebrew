@@ -16,6 +16,7 @@ typedef struct {
 /* ADDRESS: GOLD 0x004c5fe0 */
 /* ADDRESS: GOLDTL 0x004c6b60 */
 /* ADDRESS: GOLDDETL 0x004b4360 */
+/* ADDRESS: GOLDDE 0x004c5fe0 */
 void cm_SendSwapOfficeOccupants(OFFICE_SWAP_BODY* body)
 {
 	char buf[0x9c];

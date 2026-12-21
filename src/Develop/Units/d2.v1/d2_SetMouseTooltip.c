@@ -5,6 +5,7 @@
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00478860 */
+/* ADDRESS: GOLDDE 0x00478870 */
 void d2_SetMouseTooltip(char* text)
 {
 	strcpy(d2_HoverTextBuffer, text);

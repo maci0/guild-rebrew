@@ -13,6 +13,7 @@ int gm_QueryEntities(int, int, int, int, int);
 void he_FreeAction(char*);
 
 /* ADDRESS: GOLDDETL 0x0055b8e0 */
+/* ADDRESS: GOLDDE 0x0056d2d0 */
 void he_StartAhmUnlockRecipe(char* u)
 {
 	ENTITY_SLOT* h;

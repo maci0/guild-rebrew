@@ -1,4 +1,5 @@
 /* ADDRESS: GOLD 0x0044a9e0 */
+/* ADDRESS: GOLDDE 0x0044a9e0 */
 int d3_GetScenePresetCount(unsigned int a)
 {
 	if (a >= 0x3a6c00ba) {

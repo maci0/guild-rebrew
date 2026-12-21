@@ -2,6 +2,7 @@ char* vfs_ReadCString(void* stream, char* text);
 char* strrchr(char*, int);
 
 /* ADDRESS: GOLDDETL 0x004436a0 */
+/* ADDRESS: GOLDDE 0x0044f090 */
 void d3_ReadMatBumpMap(void* stream, int* material_context)
 {
 	char texture_path[0x100];

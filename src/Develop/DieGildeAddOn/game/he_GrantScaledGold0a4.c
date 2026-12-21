@@ -9,6 +9,7 @@ double gm_RandomFloat01(void);
 void cm_RequestTransferCurrencyNoKill(int, int, char, int);
 
 /* ADDRESS: GOLDDETL 0x00563ba0 */
+/* ADDRESS: GOLDDE 0x00575570 */
 void he_GrantScaledGold0a4(ENTITY_SLOT* e)
 {
 	float v;

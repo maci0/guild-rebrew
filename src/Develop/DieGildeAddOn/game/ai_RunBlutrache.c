@@ -9,6 +9,7 @@ void he_ShowZigeunerGroupMessage(void*, int, int*);
 
 /* ADDRESS: GOLDTL 0x004ab7d0 */
 /* ADDRESS: GOLDDETL 0x00499b10 */
+/* ADDRESS: GOLDDE 0x004ab6b0 */
 int ai_RunBlutrache(int actor_address, char* primary_request, char* additional_participants_request)
 {
 	int health_cost;

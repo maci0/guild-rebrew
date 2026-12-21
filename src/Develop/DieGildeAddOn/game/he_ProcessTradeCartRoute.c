@@ -52,6 +52,7 @@ typedef struct {
 
 /* ADDRESS: GOLDTL 0x005705a0 */
 /* ADDRESS: GOLDDETL 0x00556560 */
+/* ADDRESS: GOLDDE 0x00567f50 */
 void he_ProcessTradeCartRoute(int action, OBJECT_INSTANCE* rec)
 {
 	TIME_JOB job;

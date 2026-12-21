@@ -14,6 +14,7 @@ extern unsigned char d3_ReloadTextureSurfaces(void* p);
 extern void d3_ResetFloorTileCache(void);
 extern void d3_ReloadFloorTextureMipmaps(void* floor);
 /* ADDRESS: GOLD 0x00414b50 */
+/* ADDRESS: GOLDDE 0x00414b50 */
 void d3_ReleaseSceneTexturesAndFree(int scene)
 {
 	unsigned char* p;

@@ -5,6 +5,7 @@
 /* ADDRESS: GOLD 0x004e50a0 */
 /* ADDRESS: GOLDTL 0x004e6a30 */
 /* ADDRESS: GOLDDETL 0x004d3280 */
+/* ADDRESS: GOLDDE 0x004e50a0 */
 char* cut_FindCutsceneById(int a1)
 {
 	int i;

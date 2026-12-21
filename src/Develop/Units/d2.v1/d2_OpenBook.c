@@ -18,6 +18,7 @@ SOUND_VOICE* sb_PlayVoice(char*, const char*, int, int, int, int, int);
 extern int d3snd_BookSampleBank;
 
 /* ADDRESS: GOLD 0x0052f390 */
+/* ADDRESS: GOLDDE 0x0052f360 */
 char* d2_OpenBook(int model, char* parent, signed char count, ...)
 {
 	D2_BOOK_RECORD* book;
@@ -95,6 +96,7 @@ void d2_DestroyGuiElement(int);
 
 /* Inferred: close a book and release its temporary object and page resources. */
 /* ADDRESS: GOLD 0x0052f560 */
+/* ADDRESS: GOLDDE 0x0052f530 */
 void d2_CloseBook(char* book)
 {
 	int i;

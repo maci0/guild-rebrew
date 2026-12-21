@@ -6,6 +6,7 @@
 int strcmpi(const char*, const char*);
 
 /* ADDRESS: GOLDDETL 0x004f0230 */
+/* ADDRESS: GOLDDE 0x00502060 */
 int gm_FindGebaeudePrototypeByName(const char* name)
 {
 	int i;

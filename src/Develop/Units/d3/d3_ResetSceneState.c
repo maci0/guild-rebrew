@@ -23,6 +23,7 @@ extern unsigned int g_fb925c;
 extern unsigned int g_fb9220;
 
 /* ADDRESS: GOLD 0x0043e1b0 */
+/* ADDRESS: GOLDDE 0x0043e1b0 */
 void d3_ResetSceneState(char increment)
 {
 	if (increment != 0) {

@@ -10,6 +10,7 @@ void* gv_FindSlotEntryFiltered(
 );
 
 /* ADDRESS: GOLD 0x004f25d0 */
+/* ADDRESS: GOLDDE 0x004f25d0 */
 int gv_FindGraveyardWorkerSlot(void* predicate_context, void** out_slot, void** out_val)
 {
 	char* slot;

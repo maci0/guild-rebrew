@@ -16,6 +16,7 @@ void d2_TurnBookPagesBack(Panel*);
 void d2_TurnBookPagesForward(Panel*);
 
 /* ADDRESS: GOLDDETL 0x0051d9c0 */
+/* ADDRESS: GOLDDE 0x0052f600 */
 void d2_UpdatePagedPanel(Panel* panel)
 {
 	int i;

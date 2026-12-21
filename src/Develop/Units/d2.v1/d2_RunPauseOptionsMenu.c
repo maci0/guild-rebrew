@@ -36,6 +36,7 @@ void cm_StepCommandQueue(void);
 void d2_RunTownViewReturn(void);
 void d2_SetFlag0x6f2660(void);
 /* ADDRESS: GOLD 0x005d78c0 */
+/* ADDRESS: GOLDDE 0x005d7770 */
 void d2_RunPauseOptionsMenu(void)
 {
 	char message[0x200], preview[0x9600];

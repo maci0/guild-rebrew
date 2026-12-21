@@ -21,6 +21,7 @@ int msx_StartSamplePlayback(int sampleHandle);
 
 /* Inferred name: configures and starts an allocated voice. */
 /* ADDRESS: GOLD 0x00427110 */
+/* ADDRESS: GOLDDE 0x00427110 */
 int sb_InitializeVoicePlayback(int* voice, int fadeIn, int loopLimit)
 {
 	SOUND_VOICE* voiceState;

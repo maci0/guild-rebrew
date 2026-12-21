@@ -7,6 +7,7 @@
 
 /* ADDRESS: GOLDTL 0x0048f110 */
 /* ADDRESS: GOLDDETL 0x0047dfe0 */
+/* ADDRESS: GOLDDE 0x0048fb70 */
 int ai_RegisterDomizilMethods(char* e)
 {
 	AM_METHOD d;

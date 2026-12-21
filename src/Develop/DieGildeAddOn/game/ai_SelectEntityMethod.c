@@ -31,6 +31,7 @@ extern const float flt_0_0;
 
 /* ADDRESS: GOLDDETL 0x00483c40 */
 /* ADDRESS: GOLDTL 0x00495180 */
+/* ADDRESS: GOLDDE 0x004957d0 */
 int ai_SelectEntityMethod(int entityId)
 {
 	Position secondPos;

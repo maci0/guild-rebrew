@@ -74,6 +74,7 @@ char* strupr(char*);
 #endif
 /* ADDRESS: GOLDTL 0x005279f0 */
 /* ADDRESS: GOLDDETL 0x00510c00 */
+/* ADDRESS: GOLDDE 0x005229b0 */
 void d2_UpdateBuildingGroundplan(unsigned int inputFlags)
 {
 	int v9;

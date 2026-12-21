@@ -14,6 +14,7 @@ typedef struct {
 void* gm_LookupEntityRecordById(int);
 
 /* ADDRESS: GOLDDETL 0x004d8c20 */
+/* ADDRESS: GOLDDE 0x004eaa50 */
 void* ahm_GetWorkshopOwner(BUILDING_RECORD* building)
 {
 	int* idPtr;

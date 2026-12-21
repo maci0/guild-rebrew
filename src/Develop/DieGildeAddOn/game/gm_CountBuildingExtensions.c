@@ -1,6 +1,7 @@
 void* gm_QueryEntities(int, int, int, int, int);
 
 /* ADDRESS: GOLDDETL 0x004fb0d0 */
+/* ADDRESS: GOLDDE 0x0050cf60 */
 int gm_CountBuildingExtensions(char* p)
 {
 	int r;

@@ -61,6 +61,7 @@ extern char s_68a124[];
 
 /* ADDRESS: GOLDTL 0x004c16c0 */
 /* ADDRESS: GOLDDETL 0x004af1e0 */
+/* ADDRESS: GOLDDE 0x004c0e60 */
 void gm_UpdateAmbientAudio(void)
 {
 	char buf[16];

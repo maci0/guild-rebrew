@@ -10,6 +10,7 @@ ENTITY_SLOT* gm_LookupEntityRecordById(int);
 void cm_RequestChangeBits(int, int, int, int, int);
 
 /* ADDRESS: GOLDDETL 0x005bc0d0 */
+/* ADDRESS: GOLDDE 0x005ce4b0 */
 void amt_ApplyOfficeSupportEffect(unsigned short* who, char* e)
 {
 	int n;

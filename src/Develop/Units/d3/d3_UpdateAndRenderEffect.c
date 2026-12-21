@@ -8,6 +8,7 @@ void d3_ComposeObserverMatrix(char*, char*, int, float*);
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00455a80 */
+/* ADDRESS: GOLDDE 0x00455a90 */
 int d3_UpdateAndRenderEffect(void)
 {
 	/* Stub: provider restored; native behavior and full C contract unrecovered. */

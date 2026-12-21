@@ -5,6 +5,7 @@ int strcmpi(const char* a, const char* b);
 /* ADDRESS: GOLD 0x0043e6c0 */
 /* ADDRESS: GOLDTL 0x0043b500 */
 /* ADDRESS: GOLDDETL 0x004342b0 */
+/* ADDRESS: GOLDDE 0x0043e6c0 */
 int d3_FindSceneEventId(const char* name)
 {
 	unsigned int i;

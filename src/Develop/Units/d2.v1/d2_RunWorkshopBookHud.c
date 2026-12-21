@@ -10,6 +10,7 @@ void d2_OpenMeisterbriefDialog(int);
 void d2_ShowPersonalbuch(int, char*);
 
 /* ADDRESS: GOLDDETL 0x005803d0 */
+/* ADDRESS: GOLDDE 0x00592290 */
 void d2_RunWorkshopBookHud(int a)
 {
 	int x;

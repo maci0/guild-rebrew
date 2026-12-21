@@ -14,6 +14,7 @@ typedef CH_ACTION_DECLARATION Entry;
 /* clang-format on */
 
 /* ADDRESS: GOLDDETL 0x004053b0 */
+/* ADDRESS: GOLDDE 0x00405670 */
 int ch_DeclareAction(int idx, int handler, unsigned char kind, const char* name, int param)
 {
 	if (idx > 0x3f) {

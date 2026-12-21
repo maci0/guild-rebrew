@@ -42,6 +42,7 @@ extern char* d2_TradeRouteDefaultName;
 /* ADDRESS: GOLD 0x004bdaa0 */
 /* ADDRESS: GOLDTL 0x004be340 */
 /* ADDRESS: GOLDDETL 0x004abec0 */
+/* ADDRESS: GOLDDE 0x004bdaa0 */
 int rt_CountRoutePoints(char* head)
 {
 	ROUTING_NODE* point = (ROUTING_NODE*) head;

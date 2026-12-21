@@ -22,6 +22,7 @@ void d2_RunMetalProduktionDialog(char*);
 void d2_RunWorkerTrainingDialog(unsigned char* obj);
 
 /* ADDRESS: GOLDDETL 0x00581de0 */
+/* ADDRESS: GOLDDE 0x00593ca0 */
 void d2_RunSteinbruchInteriorHud(char* e)
 {
 	int gelage;

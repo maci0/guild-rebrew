@@ -17,6 +17,7 @@ void he_PostEntityMessage(int, int, void*, int, int, void*);
 
 /* ADDRESS: GOLDDETL 0x005976b0 */
 /* ADDRESS: GOLD 0x005a9830 */
+/* ADDRESS: GOLDDE 0x005a96e0 */
 void he_NotifyFriedhofEvent08(
 	char* entity,
 	ENTITY_SLOT* otherEntity,

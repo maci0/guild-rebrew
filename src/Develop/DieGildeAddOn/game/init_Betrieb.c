@@ -24,6 +24,7 @@ void ReportClientMessage(const char* msg);
 
 /* ADDRESS: GOLDTL 0x00512b40 */
 /* ADDRESS: GOLDDETL 0x004fd6e0 */
+/* ADDRESS: GOLDDE 0x0050f570 */
 void init_Betrieb(unsigned char* building)
 {
 	char* geb;

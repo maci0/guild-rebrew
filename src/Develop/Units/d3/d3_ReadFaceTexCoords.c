@@ -9,6 +9,7 @@ typedef struct Face {
 } Face;
 
 /* ADDRESS: GOLDDETL 0x00443b10 */
+/* ADDRESS: GOLDDE 0x0044f500 */
 void d3_ReadFaceTexCoords(void* r, char* o)
 {
 	float t;

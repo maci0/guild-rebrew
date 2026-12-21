@@ -61,6 +61,7 @@ int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDETL 0x00594450 */
+/* ADDRESS: GOLDDE 0x005a64d0 */
 int d2_SelectBetriebsPruefungTarget(int unused, char* e)
 {
 	int btn1;

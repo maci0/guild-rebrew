@@ -7,6 +7,7 @@ int msx_SetMasterVolume(int, int);
 /* ADDRESS: GOLDDETL 0x00420660 */
 /* ADDRESS: GOLD 0x00427370 */
 /* ADDRESS: GOLDTL 0x004238d0 */
+/* ADDRESS: GOLDDE 0x00427370 */
 void sb_SetMasterVolume(int volume)
 {
 	int driver_handle;

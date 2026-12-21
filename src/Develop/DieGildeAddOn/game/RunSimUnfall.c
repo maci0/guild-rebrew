@@ -42,6 +42,7 @@ void gm_AddTime(Clock* c, int a, int b, int d);
  * pseudo-random order and rolls an accident for each. */
 /* ADDRESS: GOLDDETL 0x0053abd0 */
 /* ADDRESS: GOLD 0x0054c7c0 */
+/* ADDRESS: GOLDDE 0x0054c570 */
 void RunSimUnfall(char* s)
 {
 	float f;

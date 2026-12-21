@@ -6,6 +6,7 @@
 
 /* ADDRESS: GOLD 0x004cb910 */
 /* ADDRESS: GOLDDETL 0x004b9c70 */
+/* ADDRESS: GOLDDE 0x004cb910 */
 int cm_ExSetLaw(int cmd, char* result)
 {
 	int found;

@@ -3,6 +3,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 int d3_DestroyEffect(int);
 
+/* ADDRESS: GOLDDE 0x004556b0 */
 void d3_DestroyAllEffects(void)
 {
 	int v;

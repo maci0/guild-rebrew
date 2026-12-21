@@ -15,6 +15,7 @@
 void cm_SendCopyEntityData(void*);
 
 /* ADDRESS: GOLDDETL 0x0049fb40 */
+/* ADDRESS: GOLDDE 0x004b16e0 */
 int hst_CmdSoeldnerMarodieren(void)
 {
 	GAME_TIMESTAMP st;

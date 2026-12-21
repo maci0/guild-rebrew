@@ -23,6 +23,7 @@ void d2_InitPlayerBar(int, int);
 void d2_RunCityScrollMapDialog(int, Req*, int, void*, int);
 
 /* ADDRESS: GOLDDETL 0x005825b0 */
+/* ADDRESS: GOLDDE 0x00594470 */
 void d2_SelectPickpocketTarget(int building)
 {
 	Req req;

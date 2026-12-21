@@ -12,6 +12,7 @@ int RegisterStatusText(char*, int, int);
 void d2_RunProductionTradeDialog(int);
 
 /* ADDRESS: GOLDDETL 0x00581a00 */
+/* ADDRESS: GOLDDE 0x005938c0 */
 void d2_RunMineInteriorHud(int a)
 {
 	int x;

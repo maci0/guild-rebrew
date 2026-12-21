@@ -25,6 +25,7 @@ void cut_HandleAuctionEvent(void);
 /* ADDRESS: GOLD 0x004e5730 */
 /* ADDRESS: GOLDTL 0x004e7160 */
 /* ADDRESS: GOLDDETL 0x004d3900 */
+/* ADDRESS: GOLDDE 0x004e5730 */
 void cut_RegisterEventCallbacks(
 	int idx,
 	EVENT_RUN runEvent,
@@ -47,6 +48,7 @@ void cut_RegisterEventCallbacks(
 /* ADDRESS: GOLD 0x004e5770 */
 /* ADDRESS: GOLDTL 0x004e71a0 */
 /* ADDRESS: GOLDDETL 0x004d3940 */
+/* ADDRESS: GOLDDE 0x004e5770 */
 void cut_InitCutsceneRegistry(void)
 {
 	int i;

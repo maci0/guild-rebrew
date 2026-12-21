@@ -15,6 +15,7 @@ typedef struct {
 /* ADDRESS: GOLD 0x004cd6a0 */
 /* ADDRESS: GOLDTL 0x004ce260 */
 /* ADDRESS: GOLDDETL 0x004bba00 */
+/* ADDRESS: GOLDDE 0x004cd6a0 */
 void lb_RequestLeaveLobby(int unused)
 {
 	LB_LEAVE_LOBBY_PACKET packet;

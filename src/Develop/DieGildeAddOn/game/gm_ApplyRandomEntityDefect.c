@@ -22,6 +22,7 @@ int cm_RequestChangeAttribute(void);
 
 /* ADDRESS: GOLDTL 0x00508540 */
 /* ADDRESS: GOLDDETL 0x004f36c0 */
+/* ADDRESS: GOLDDE 0x005054f0 */
 int gm_ApplyRandomEntityDefect(int* rec, int unused, void* out)
 {
 	int avail[4];

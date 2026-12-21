@@ -5,6 +5,7 @@ float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned 
 
 /* ADDRESS: GOLDTL 0x00490580 */
 /* ADDRESS: GOLDDETL 0x0047f430 */
+/* ADDRESS: GOLDDE 0x00490fc0 */
 int ai_EvaluateLaw0x01(char* e, int unused, int* choice)
 {
 	float y;

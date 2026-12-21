@@ -25,6 +25,7 @@ void d2_ShowThievesGuildSpyDialog(void);
 void d2_RunCityScrollMapDialog(int, Req*, char*, void*, int);
 
 /* ADDRESS: GOLDDETL 0x00592460 */
+/* ADDRESS: GOLDDE 0x005a44e0 */
 void d2_StartThievesGuildSpyPicker(unsigned char* building)
 {
 	Req req;

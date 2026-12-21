@@ -12,6 +12,7 @@ void hst_ParseText_Real(int out, int src);
 /* ADDRESS: GOLD 0x004b3280 */
 /* ADDRESS: GOLDTL 0x004b33c0 */
 /* ADDRESS: GOLDDETL 0x004a16e0 */
+/* ADDRESS: GOLDDE 0x004b3280 */
 int hst_ReadDueText(int date_text, char* textOut)
 {
 	int result;

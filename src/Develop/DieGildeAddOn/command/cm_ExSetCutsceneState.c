@@ -4,6 +4,7 @@ CUTSCENE_RECORD* cut_FindCutsceneById(int);
 /* ADDRESS: GOLD 0x004cd130 */
 /* ADDRESS: GOLDTL 0x004cdcb0 */
 /* ADDRESS: GOLDDETL 0x004bb490 */
+/* ADDRESS: GOLDDE 0x004cd130 */
 int cm_ExSetCutsceneState(char* request, char* result)
 {
 	CUTSCENE_RECORD* cutscene_record;

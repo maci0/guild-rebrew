@@ -9,6 +9,7 @@ extern LB_LOBBY_PLAYER_ID_TABLE lb_LobbyPlayerIdTable;
 extern int g_9baa24[8];
 
 /* ADDRESS: GOLDDETL 0x004bb870 */
+/* ADDRESS: GOLDDE 0x004cd510 */
 int gm_AreAllMultiplayerReady(void)
 {
 	unsigned int need;

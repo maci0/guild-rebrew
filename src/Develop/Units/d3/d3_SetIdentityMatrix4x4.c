@@ -1,4 +1,5 @@
 /* ADDRESS: GOLD 0x00454500 */
+/* ADDRESS: GOLDDE 0x00454510 */
 void d3_SetIdentityMatrix4x4(float* m)
 {
 	int n;

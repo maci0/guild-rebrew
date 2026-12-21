@@ -10,6 +10,7 @@ struct blk14 {
 extern struct blk14 gm_CurrentYear;
 
 /* ADDRESS: GOLD 0x0054c710 */
+/* ADDRESS: GOLDDE 0x0054c4c0 */
 void he_InitTimedActionState(char* p)
 {
 	int z;

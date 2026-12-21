@@ -13,6 +13,7 @@ void* gm_QueryEntities(int, int, int, int, int);
 /* ADDRESS: GOLD 0x004b46f0 */
 /* ADDRESS: GOLDTL 0x004b4860 */
 /* ADDRESS: GOLDDETL 0x004a2b50 */
+/* ADDRESS: GOLDDE 0x004b46f0 */
 int gm_HasMatureCategory2Building(ENTITY_SLOT* key, char* x)
 {
 	unsigned char* e;
@@ -31,6 +32,7 @@ int gm_HasMatureCategory2Building(ENTITY_SLOT* key, char* x)
 /* ADDRESS: GOLD 0x004b4760 */
 /* ADDRESS: GOLDTL 0x004b48d0 */
 /* ADDRESS: GOLDDETL 0x004a2bc0 */
+/* ADDRESS: GOLDDE 0x004b4760 */
 int gm_HasThreeFullyEquippedBuildings(unsigned short* a1)
 {
 	unsigned char* e;

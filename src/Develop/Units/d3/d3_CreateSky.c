@@ -4,6 +4,7 @@ void d3_ResetSkyDomeVertices(char* sky, char flags);
 extern volatile int gm_GameTicks;
 
 /* ADDRESS: GOLD 0x0045da20 */
+/* ADDRESS: GOLDDE 0x0045da30 */
 int* d3_CreateSky(float a, float b, float c)
 {
 	char* p = m_alloc(0xacc, "d3_sky:Create");

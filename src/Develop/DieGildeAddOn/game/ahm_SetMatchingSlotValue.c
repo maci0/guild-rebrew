@@ -1,5 +1,6 @@
 /* ADDRESS: GOLDTL 0x004eeb10 */
 /* ADDRESS: GOLDDETL 0x004daee0 */
+/* ADDRESS: GOLDDE 0x004ecd10 */
 int ahm_SetMatchingSlotValue(int* incoming_value, char* matching_slots)
 {
 	int slot_index;

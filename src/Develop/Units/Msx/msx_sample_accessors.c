@@ -183,6 +183,7 @@ int msx_GetSampleLoopCount(int sampleHandle, int* output)
 /* ADDRESS: GOLDTL 0x0042aaa0 */
 /* ADDRESS: GOLD 0x0042be80 */
 /* ADDRESS: GOLDDETL 0x00425170 */
+/* ADDRESS: GOLDDE 0x0042be80 */
 int msx_GetSampleStatus(int sampleHandle)
 {
 	int r = -1;

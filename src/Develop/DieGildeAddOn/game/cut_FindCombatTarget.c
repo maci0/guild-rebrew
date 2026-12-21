@@ -8,6 +8,7 @@ float gm_GetEntityHealthRatio(char*);
 /* ADDRESS: GOLD 0x004d1f10 */
 /* ADDRESS: GOLDTL 0x004d2f70 */
 /* ADDRESS: GOLDDETL 0x004c0260 */
+/* ADDRESS: GOLDDE 0x004d1f10 */
 unsigned char* cut_FindCombatTarget(char* actor)
 {
 	float best;

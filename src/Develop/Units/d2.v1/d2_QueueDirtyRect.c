@@ -4,6 +4,7 @@ extern int g_6f045c;
 extern int g_6f0458;
 extern void* d2_DirtyRects;
 /* ADDRESS: GOLD 0x00468fa0 */
+/* ADDRESS: GOLDDE 0x00468fb0 */
 void d2_QueueDirtyRect(int x, int y, int w, int h, char* obj)
 {
 	int i;

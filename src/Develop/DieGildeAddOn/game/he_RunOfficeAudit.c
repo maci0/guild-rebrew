@@ -27,6 +27,7 @@ void he_FreeAction(void*);
 
 /* ADDRESS: GOLDTL 0x0055a0b0 */
 /* ADDRESS: GOLDDETL 0x005403f0 */
+/* ADDRESS: GOLDDE 0x00551d70 */
 void he_RunOfficeAudit(char* action)
 {
 	int cnt;

@@ -30,6 +30,7 @@ int ls_SaveProdSettings(void* stream);
  * while the original keeps one inline cleanup per check. The last check carries the success tail in its else. */
 /* ADDRESS: GOLDTL 0x0051e080 */
 /* ADDRESS: GOLDDETL 0x00507350 */
+/* ADDRESS: GOLDDE 0x005190b0 */
 int ls_SaveGame(char* name, char* slot, int flags)
 {
 	void* stream;

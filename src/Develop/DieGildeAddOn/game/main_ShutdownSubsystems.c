@@ -23,6 +23,7 @@ void d3_FreeSlotBufferTables(void);
 #endif
 /* ADDRESS: GOLDDETL 0x0051fa30 */
 /* ADDRESS: GOLD 0x005316c0 */
+/* ADDRESS: GOLDDE 0x00531690 */
 void main_ShutdownSubsystems(void)
 {
 	SHUTDOWN_ACTIVE_FLAG = 0;

@@ -11,6 +11,7 @@ extern GM_SLOT_TABLE_KIND gm_SlotTableKindView[768];
 /* clang-format on */
 
 /* ADDRESS: GOLDDETL 0x005102b0 */
+/* ADDRESS: GOLDDE 0x00522040 */
 int d2_GetHudThemeResourceId(void)
 {
 	int r;

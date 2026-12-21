@@ -8,6 +8,7 @@ Recover the developers' likely readable C89 source in one tree. Each edition’s
 | `Europa1400Gold_TL.exe` | English GoldTL client | `original/Europa1400Gold_TL.exe` |
 | `Europa1400Gold.exe` | English Gold client | `original/Europa1400Gold.exe` |
 | `GildeGold_TL.exe` | German v2.06 D3D8 client | `original/de/GildeGold_TL.exe` |
+| `GildeGold.exe` | German v2.06 DirectDraw client | `original/de/GildeGold.exe` |
 | `server_de.dll` | German v2.06 server | `original/de/server.dll` |
 
 Both servers build as `server.dll` (German target `server_de.dll`).
@@ -31,5 +32,5 @@ Both servers build as `server.dll` (German target `server_de.dll`).
 
 1. Confirm the current measurement of the highest-priority unfinished [work item](docs/TODO.md).
 2. Make the smallest faithful change supported by the binary, a known library, or confirmed source. Use the evidenced compiler and flags for the whole translation unit. Preserve attested spellings and mark inferred names. [Naming conventions](docs/naming_conventions.md)
-3. Keep all five targets buildable and reverify each affected edition. Report raw-file agreement, accounted `.text` bytes, game C recovery, and data verification separately per target. Libraries and padding count toward `.text` coverage. Exclude them and whole-function assembly from game C totals. Report `RELOC` as a masked match and `PROVEN` as a bounded semantic result. [Measurement rules](docs/measure-traps.md)
-4. Record the change, reason, evidence, owner, and verification in the [provenance ledger](docs/provenance.md). Commit and push to `main` when both English clients link, the English server gate passes, all five targets lint with zero errors and warnings, and no stored function status falls. Repeat until all five targets meet the acceptance criteria. [Project rules](AGENTS.md#commits)
+3. Keep all six targets buildable and reverify each affected edition. Report raw-file agreement, accounted `.text` bytes, game C recovery, and data verification separately per target. Libraries and padding count toward `.text` coverage. Exclude them and whole-function assembly from game C totals. Report `RELOC` as a masked match and `PROVEN` as a bounded semantic result. [Measurement rules](docs/measure-traps.md)
+4. Record the change, reason, evidence, owner, and verification in the [provenance ledger](docs/provenance.md). Commit and push to `main` when both English clients link, the English server gate passes, all six targets lint with zero errors and warnings, and no stored function status falls. Repeat until all six targets meet the acceptance criteria. [Project rules](AGENTS.md#commits)

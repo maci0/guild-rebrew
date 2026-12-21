@@ -22,6 +22,7 @@ char* gm_AddObjekt(void);
 char* gm_FindNextFilteredEntity(void);
 
 /* ADDRESS: GOLDDETL 0x00588400 */
+/* ADDRESS: GOLDDE 0x0059a3c0 */
 void d3_SelectTavernCardTableCity(void)
 {
 	char* items[4];

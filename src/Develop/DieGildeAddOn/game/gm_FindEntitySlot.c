@@ -16,6 +16,7 @@ typedef struct {
 /* clang-format on */
 
 /* ADDRESS: GOLDDETL 0x004bc2e0 */
+/* ADDRESS: GOLDDE 0x004cdf80 */
 Slot2c* gm_FindEntitySlot(char* entity)
 {
 	int n;

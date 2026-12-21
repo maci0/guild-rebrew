@@ -12,6 +12,7 @@ int atoi(char* s);
 /* Splits a script call line on spaces and runs the script with up to seven
  * arguments; numeric tokens are converted, other tokens pass as text. */
 /* Inferred name: tokenizes a script command line and dispatches arguments. */
+/* ADDRESS: GOLDDE 0x00429c40 */
 void evt_RunScriptCommandLine(char* o, char* line)
 {
 	char delim[2];

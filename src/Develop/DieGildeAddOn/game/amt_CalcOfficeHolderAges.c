@@ -3,6 +3,7 @@ unsigned short gm_RandomMod(int);
 void amt_FindOfficeSlotByKey(char, char*);
 
 /* ADDRESS: GOLDDETL 0x004fc710 */
+/* ADDRESS: GOLDDE 0x0050e5a0 */
 void amt_CalcOfficeHolderAges(int n, int* dst, int* src)
 {
 	char buf[0x18];

@@ -14,6 +14,7 @@ char* gm_AddObjekt(void);
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0058f880 */
+/* ADDRESS: GOLDDE 0x0058f7a0 */
 void d3_CollectUnusedSceneObjects(int name_prefix, char** list)
 {
 	float pa[4];

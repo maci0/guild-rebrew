@@ -19,6 +19,7 @@ void gm_TryRecordCrime(int, int, int, int, int);
 void he_PostEntityMessage(int, int, char*, int, int, int);
 
 /* ADDRESS: GOLDDETL 0x005c07e0 */
+/* ADDRESS: GOLDDE 0x005d2bc0 */
 int gm_ObjTriggerMultiCrimes(char* ent, int* arg)
 {
 	int ok;

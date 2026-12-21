@@ -11,6 +11,7 @@ void cm_RequestChangeBits(int entityId, int offset, int size, int setMask, int c
 /* ADDRESS: GOLDTL 0x005de9a0 */
 /* ADDRESS: GOLDDETL 0x005bff40 */
 /* ADDRESS: GOLD 0x005d2470 */
+/* ADDRESS: GOLDDE 0x005d2320 */
 int gm_ObjSetEntityFlag0x200000(char* actor, char* action)
 {
 	char desc[0x50];

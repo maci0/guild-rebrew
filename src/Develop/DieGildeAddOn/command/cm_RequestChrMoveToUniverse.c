@@ -6,6 +6,7 @@
 /* ADDRESS: GOLD 0x004c51b0 */
 /* ADDRESS: GOLDTL 0x004c5c00 */
 /* ADDRESS: GOLDDETL 0x004b3530 */
+/* ADDRESS: GOLDDE 0x004c51b0 */
 void cm_RequestChrMoveToUniverse(
 	int character_id,
 	int first_destination_value,

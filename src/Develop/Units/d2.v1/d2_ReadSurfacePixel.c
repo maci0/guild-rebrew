@@ -16,6 +16,7 @@ typedef struct Surf {
 void d3_UnpackSurfaceRgb(int color, unsigned char* red, unsigned char* green, unsigned char* blue);
 #endif
 /* ADDRESS: GOLD 0x004798e0 */
+/* ADDRESS: GOLDDE 0x004798f0 */
 void d2_ReadSurfacePixel(int x, int y, Surf* s, unsigned char* dst)
 {
 	int n;

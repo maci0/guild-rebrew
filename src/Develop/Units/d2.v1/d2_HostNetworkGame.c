@@ -40,6 +40,7 @@ void d3_SetViewport(float, float, float, float, int, int, int, int, int);
 void d2_ClearSurface(int);
 void d2_SetBackdropResource(int);
 
+/* ADDRESS: GOLDDE 0x005328f0 */
 int d2_HostNetworkGame(void)
 {
 	if (d2_ChoosePlayerCount() != 0) {

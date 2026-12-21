@@ -24,6 +24,7 @@ void d3_ScheduleActionTimer(char*, int, int);
 /* ADDRESS: GOLDTL 0x004dff50 */
 /* ADDRESS: GOLD 0x004de640 */
 /* ADDRESS: GOLDDETL 0x004cc970 */
+/* ADDRESS: GOLDDE 0x004de640 */
 void cut_ResolveDuelShot(char* task)
 {
 	char* e;

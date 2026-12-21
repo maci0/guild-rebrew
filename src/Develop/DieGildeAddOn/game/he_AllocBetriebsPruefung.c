@@ -9,6 +9,7 @@ void gm_AddTime(pos14_7f4c00*, int, int, int);
 void cm_RequestChangeBits(int, int, int, int, int);
 
 /* ADDRESS: GOLDDETL 0x0053a010 */
+/* ADDRESS: GOLDDE 0x0054b9b0 */
 void he_AllocBetriebsPruefung(char* e)
 {
 	BUILDING_RECORD* t;

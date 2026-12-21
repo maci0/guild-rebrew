@@ -106,6 +106,7 @@ extern char str_L_s_i_R_T_A[18];
 /* ADDRESS: GOLD 0x00539ad0 */
 /* ADDRESS: GOLDTL 0x00541620 */
 /* ADDRESS: GOLDDETL 0x00527eb0 */
+/* ADDRESS: GOLDDE 0x00539870 */
 void d2_RunRoundSummaryDialog(void)
 {
 	unsigned char panel[0x114];

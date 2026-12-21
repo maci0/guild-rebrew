@@ -32,6 +32,7 @@ void d2_DestroyForm(int);
 #endif
 /* ADDRESS: GOLD 0x00536fe0 */
 /* ADDRESS: GOLDDETL 0x005253c0 */
+/* ADDRESS: GOLDDE 0x00536d80 */
 int d2_RunChooseCharacterIntroDialog(void)
 {
 	int result;

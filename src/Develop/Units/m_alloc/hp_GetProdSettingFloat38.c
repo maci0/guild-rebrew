@@ -5,6 +5,7 @@ char* hp_FindProdSetting(int);
 extern float flt_1_0;
 
 /* ADDRESS: GOLD 0x005a8a30 */
+/* ADDRESS: GOLDDE 0x005a88e0 */
 float hp_GetProdSettingFloat38(char* entity)
 {
 	int setting;

@@ -14,7 +14,7 @@ typedef struct EVT_SCRIPT_RECORD {
 		char* p;
 		int s32;
 	} skript_text_zeiger;
-	union {                    /* +0x11c */
+	union { /* +0x11c */
 		char* p;
 		int s32;
 	} skript_text_basis;
@@ -87,6 +87,7 @@ void evt_LogScriptError(char* s, unsigned int pos, const char* msg);
 int evt_RequestScriptExit(char* c);
 int evt_EvaluateScriptExpression(char* pEnd);
 /* ADDRESS: GOLD 0x00429f30 */
+/* ADDRESS: GOLDDE 0x00429f30 */
 int evt_EvaluateScriptExpression(char* pEnd)
 {
 	struct tok_428800 t;

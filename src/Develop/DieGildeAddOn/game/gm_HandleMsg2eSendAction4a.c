@@ -32,6 +32,7 @@ void cm_SendCopyEntityData(void*);
 /* ADDRESS: GOLD 0x004ba0b0 */
 /* ADDRESS: GOLDTL 0x004ba480 */
 /* ADDRESS: GOLDDETL 0x004a8520 */
+/* ADDRESS: GOLDDE 0x004ba0c0 */
 int gm_HandleMsg2eSendAction4a(int* request)
 {
 	unsigned short* e;

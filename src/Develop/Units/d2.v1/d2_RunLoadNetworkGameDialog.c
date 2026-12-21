@@ -45,6 +45,7 @@ void d2_DestroyForm(int);
 #endif
 
 /* ADDRESS: GOLDDETL 0x005c1e90 */
+/* ADDRESS: GOLDDE 0x005d42b0 */
 int d2_RunLoadNetworkGameDialog(void)
 {
 	int result;

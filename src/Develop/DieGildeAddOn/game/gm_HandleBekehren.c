@@ -44,6 +44,7 @@ int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDETL 0x005ba350 */
+/* ADDRESS: GOLDDE 0x005cc700 */
 int gm_HandleBekehren(House* e)
 {
 	int i;

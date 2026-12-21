@@ -25,6 +25,7 @@ void d3_SetupInteriorScene(unsigned char*, int);
 void d2_OpenContactEinkaufPanel(unsigned char*);
 
 /* ADDRESS: GOLDDETL 0x0057f400 */
+/* ADDRESS: GOLDDE 0x005912c0 */
 void d3_UpdateBuildingInteriorState(void)
 {
 	int x;

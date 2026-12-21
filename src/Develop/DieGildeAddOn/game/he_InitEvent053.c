@@ -6,6 +6,7 @@ typedef struct {
 int gm_RandomMod(int);
 
 /* ADDRESS: GOLDDETL 0x005369c0 */
+/* ADDRESS: GOLDDE 0x005483a0 */
 void he_InitEvent053(char* e)
 {
 	*(int*) (e + 0xb0) = -1;

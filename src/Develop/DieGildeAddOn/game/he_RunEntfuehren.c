@@ -75,6 +75,7 @@ typedef struct {
 /* ADDRESS: GOLDTL 0x00568ed0 */
 /* ADDRESS: GOLDDETL 0x0054ef10 */
 /* ADDRESS: GOLD 0x00560bf0 */
+/* ADDRESS: GOLDDE 0x00560900 */
 void he_RunEntfuehren(char* action)
 {
 	char buf[0x200];

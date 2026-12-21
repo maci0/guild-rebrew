@@ -15,6 +15,7 @@ char* d3_ComputeNodeBoundsBox(char* e, int h, char* p);
 
 /* ADDRESS: GOLDTL 0x004546e0 */
 /* ADDRESS: GOLDDETL 0x00449f90 */
+/* ADDRESS: GOLDDE 0x00457db0 */
 char d3_ComputeObjectBounds(char* e, float* lo, float* hi)
 {
 	float* q;

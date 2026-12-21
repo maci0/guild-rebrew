@@ -52,6 +52,7 @@ int ai_FindEntityInFavorRange(
 /* ADDRESS: GOLDTL 0x0049b1f0 */
 /* ADDRESS: GOLD 0x0049b7b0 */
 /* ADDRESS: GOLDDETL 0x00489c30 */
+/* ADDRESS: GOLDDE 0x0049b7c0 */
 int ai_StartUseObjectGemeinheit(int kind, char* e, int busy, Msg* out1, Msg* out2)
 {
 	Slot slot[12];

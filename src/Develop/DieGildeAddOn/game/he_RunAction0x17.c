@@ -8,6 +8,7 @@ void gm_AddTime(char*, int, int, int);
 void he_FreeAction(char*);
 
 /* ADDRESS: GOLDDETL 0x00547450 */
+/* ADDRESS: GOLDDE 0x00558e10 */
 void he_RunAction0x17(char* e)
 {
 	switch (((HE_ACTION_RECORD*) e)->action_state) {

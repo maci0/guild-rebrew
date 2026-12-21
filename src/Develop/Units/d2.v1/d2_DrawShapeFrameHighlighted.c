@@ -1,5 +1,6 @@
 int d2_BlitShape(int x, int y, int surface, char* sprite);
 /* ADDRESS: GOLD 0x0047cad0 */
+/* ADDRESS: GOLDDE 0x0047cae0 */
 int d2_DrawShapeFrameHighlighted(int a, int b, int c, char* p, unsigned char index)
 {
 	char* entry;

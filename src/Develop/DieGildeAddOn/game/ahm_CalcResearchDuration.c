@@ -5,6 +5,7 @@ extern float flt_1_0;
 extern float flt_neg_14400_0;
 
 /* ADDRESS: GOLDDETL 0x004d9120 */
+/* ADDRESS: GOLDDE 0x004eaf50 */
 int ahm_CalcResearchDuration(char* entity, char* recipe)
 {
 	int t;

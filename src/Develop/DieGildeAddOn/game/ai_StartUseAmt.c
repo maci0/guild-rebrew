@@ -15,6 +15,7 @@ extern int ai_SelectPrivilegeAction(int, int, int, void*, void*);
 /* ADDRESS: GOLD 0x0049cd20 */
 /* ADDRESS: GOLDTL 0x0049c760 */
 /* ADDRESS: GOLDDETL 0x0048b1a0 */
+/* ADDRESS: GOLDDE 0x0049cd30 */
 int ai_StartUseAmt(int a, int b, int c, int* o1, int* o2)
 {
 	struct rec9c760 first;

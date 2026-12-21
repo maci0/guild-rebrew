@@ -191,6 +191,7 @@ extern char str_BERUF[8];
 /* ADDRESS: GOLD 0x0053cf50 */
 /* ADDRESS: GOLDTL 0x00544c50 */
 /* ADDRESS: GOLDDETL 0x0052b320 */
+/* ADDRESS: GOLDDE 0x0053ccf0 */
 int WINAPI WinMain(void* instance, void* previous, char* command, int show)
 {
 	char text[0x100];

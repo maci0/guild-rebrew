@@ -25,6 +25,7 @@ int sprintf(char*, const char*, ...);
 #define ADDR_7F4E06 0x770ce6
 #define ADDR_7F4E09 0x770ce9
 /* ADDRESS: GOLD 0x00506180 */
+/* ADDRESS: GOLDDE 0x00506180 */
 void gm_RankPlayers(int* pn, void* rowsArg)
 {
 	PLAYER_RANK_ROW* rows = (PLAYER_RANK_ROW*) rowsArg;

@@ -45,6 +45,7 @@ int gm_CompareGameTime(GAME_TIMESTAMP*, GAME_TIMESTAMP*);
 
 /* ADDRESS: GOLDTL 0x004e6650 */
 /* ADDRESS: GOLDDETL 0x004d2ea0 */
+/* ADDRESS: GOLDDE 0x004e4cc0 */
 int cut_UpdateCutscenes(void)
 {
 	GAME_TIMESTAMP t;

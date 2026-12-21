@@ -29,6 +29,7 @@ void d3_SelectSceneContext(int a, int b);
 /* clang-format on */
 
 /* ADDRESS: GOLDDETL 0x004055b0 */
+/* ADDRESS: GOLDDE 0x00405870 */
 void ch_RunAnimationEvent(char* ev)
 {
 	char* obj;

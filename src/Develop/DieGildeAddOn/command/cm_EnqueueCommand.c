@@ -12,6 +12,7 @@ char* cm_CommandQueueHead;
 /* ADDRESS: GOLD 0x004c4080 */
 /* ADDRESS: GOLDTL 0x004c49f0 */
 /* ADDRESS: GOLDDETL 0x004b2400 */
+/* ADDRESS: GOLDDE 0x004c4080 */
 int cm_EnqueueCommand(char* src)
 {
 	CLIENT_QUEUED_PACKET* node;

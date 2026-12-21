@@ -10,6 +10,7 @@ extern int d3_RasterLeftX;
 
 /* Inferred: fills successive triangle spans in the selected 8/16-bit target. */
 /* ADDRESS: GOLD 0x0045a730 */
+/* ADDRESS: GOLDDE 0x0045a740 */
 void d3_FillFlatTriangleRows(int rows)
 {
 	int left, width, i, count;

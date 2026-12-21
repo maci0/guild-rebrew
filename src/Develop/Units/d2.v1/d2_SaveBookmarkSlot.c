@@ -21,6 +21,7 @@ void io_FormatTextBuffer(void*, int, ...);
 void d2_ShowStatusBanner(char*);
 
 /* ADDRESS: GOLDDETL 0x00577a50 */
+/* ADDRESS: GOLDDE 0x00589570 */
 void d2_SaveBookmarkSlot(int index)
 {
 	char buf[0x100];

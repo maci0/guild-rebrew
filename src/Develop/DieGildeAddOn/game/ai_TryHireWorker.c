@@ -17,6 +17,7 @@ unsigned short gm_RandomMod(int n);
 void gv_AssignGraveyardField(char* o);
 
 /* ADDRESS: GOLDDETL 0x00476310 */
+/* ADDRESS: GOLDDE 0x00487ea0 */
 void ai_TryHireWorker(ENTITY_SLOT* e)
 {
 	short k;

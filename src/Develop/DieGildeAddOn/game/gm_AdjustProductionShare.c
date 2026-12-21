@@ -1,10 +1,11 @@
-#include "Develop/Units/m_alloc/hp_prod_node.h"
 #include "Develop/Units/m_alloc/hp_prod_entry.h"
+#include "Develop/Units/m_alloc/hp_prod_node.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 
 #include <stdlib.h>
 /* ADDRESS: GOLDTL 0x005b1ce0 */
 /* ADDRESS: GOLDDETL 0x005966e0 */
+/* ADDRESS: GOLDDE 0x005a8710 */
 void gm_AdjustProductionShare(char* building, int entryKey, unsigned char requestedShare)
 {
 	char* p;

@@ -56,6 +56,7 @@ typedef struct D2_CONTROL_TL {
 #endif
 /* ADDRESS: GOLDTL 0x0058b440 */
 /* ADDRESS: GOLDDETL 0x00571100 */
+/* ADDRESS: GOLDDE 0x00582b40 */
 void d2_PopulateHireCandidateRows(
 	unsigned int unused_graveyard,
 	unsigned int* dialog_state,

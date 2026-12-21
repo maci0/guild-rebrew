@@ -3,6 +3,7 @@
 /* ADDRESS: GOLD 0x004bf3e0 */
 /* ADDRESS: GOLDTL 0x004bfc40 */
 /* ADDRESS: GOLDDETL 0x004ad7c0 */
+/* ADDRESS: GOLDDE 0x004bf3e0 */
 int d2_FindRadioSlotByValue(int value)
 {
 	int i;

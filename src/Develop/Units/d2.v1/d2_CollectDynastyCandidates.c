@@ -52,6 +52,7 @@ extern unsigned char g_slot_table[];
 
 /* ADDRESS: GOLDTL 0x005cb440 */
 /* ADDRESS: GOLDDETL 0x005aced0 */
+/* ADDRESS: GOLDDE 0x005bf0d0 */
 int d2_CollectDynastyCandidates(Ent* subject, int capacity, Row* rows, int filterKind)
 {
 	register int n;

@@ -34,6 +34,7 @@ float gm_GetSeasonPrice(int id, unsigned char a);
 #endif
 /* ADDRESS: GOLDTL 0x00503a70 */
 /* ADDRESS: GOLDDETL 0x004eedf0 */
+/* ADDRESS: GOLDDE 0x00500c20 */
 int gm_CollectItemSuppliers(int itemId)
 {
 	char* p;

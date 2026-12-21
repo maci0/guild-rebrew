@@ -9,6 +9,7 @@ void d3_SetFloorRenderMode(int obj, unsigned char tag, unsigned char flag);
 
 /* Gold also selects the floor tile texture resolution: 0x80 at detail step 4, else 0x40. */
 /* ADDRESS: GOLD 0x005135c0 */
+/* ADDRESS: GOLDDE 0x00513590 */
 void d3_UpdateSceneDetailLevel(char* scene, unsigned char force)
 {
 	unsigned char al;

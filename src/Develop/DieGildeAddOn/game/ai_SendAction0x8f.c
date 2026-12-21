@@ -14,6 +14,7 @@ OBJECT_INSTANCE* gm_QueryEntities(int, int, int, int, int);
 
 /* ADDRESS: GOLDTL 0x00488e10 */
 /* ADDRESS: GOLDDETL 0x00477ce0 */
+/* ADDRESS: GOLDDE 0x00489870 */
 void ai_SendAction0x8f(char* e)
 {
 	char s[0xf8];

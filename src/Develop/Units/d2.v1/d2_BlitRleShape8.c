@@ -14,6 +14,7 @@ extern int d2_RleSpriteRows;
  * used an inline asm copy macro, and no MSVC 6 memcpy spelling emits this
  * sequence (docs/handwritten-asm.md). */
 /* ADDRESS: GOLD 0x0047d5f0 */
+/* ADDRESS: GOLDDE 0x0047d600 */
 void d2_BlitRleShape8(int x, int y, int dstBase, void* shape)
 {
 #ifdef NOASM

@@ -48,6 +48,7 @@ typedef struct SV_STATUS_TEXT_CACHE {
 	char pad46[2];
 	char text[0x80];
 } SV_STATUS_TEXT_CACHE;
+/* ADDRESS: GOLDDE 0x0052a680 */
 void sv_UpdateSceneHover(void)
 {
 	char key[0x60];

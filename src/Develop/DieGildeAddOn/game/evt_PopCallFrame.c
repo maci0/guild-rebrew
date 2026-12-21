@@ -32,6 +32,7 @@ struct script_427b40 {
  * when the outermost frame ended. */
 /* ADDRESS: GOLDTL 0x00427b40 */
 /* ADDRESS: GOLDDETL 0x004225a0 */
+/* ADDRESS: GOLDDE 0x004292b0 */
 int evt_PopCallFrame(struct script_427b40* s)
 {
 	int i;

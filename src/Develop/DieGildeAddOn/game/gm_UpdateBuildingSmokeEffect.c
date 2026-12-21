@@ -23,6 +23,7 @@ void evt_RequestScriptExit(void*);
 void d3_TransformPoint(char*, float*, float*);
 /* ADDRESS: GOLDTL 0x0052db70 */
 /* ADDRESS: GOLDDETL 0x00516500 */
+/* ADDRESS: GOLDDE 0x00528490 */
 void gm_UpdateBuildingSmokeEffect(unsigned char* b)
 {
 	int season;

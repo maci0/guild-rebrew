@@ -20,6 +20,7 @@ void hp_RemoveProdEntry(int h);
 /* clang-format on */
 
 /* ADDRESS: GOLDDETL 0x004ef4b0 */
+/* ADDRESS: GOLDDE 0x005012e0 */
 int gm_FreeGebaeude(unsigned char* o)
 {
 	int i;

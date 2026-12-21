@@ -43,6 +43,7 @@ enum {
 };
 
 /* ADDRESS: GOLD 0x00413d30 */
+/* ADDRESS: GOLDDE 0x00413d30 */
 void d3_SetRainEffectOptions(int* rainEffect, int optionCount, ...)
 {
 	Rain* effect = (Rain*) rainEffect;

@@ -217,6 +217,7 @@ double gm_RandomFloat01(void);
 #endif
 /* ADDRESS: GOLDTL 0x00489a70 */
 /* ADDRESS: GOLDDETL 0x00478940 */
+/* ADDRESS: GOLDDE 0x0048a4d0 */
 int ai_MeisterTrade(char* besitzer, char* anfrage)
 {
 	OBJECT_INSTANCE* objekt_a;

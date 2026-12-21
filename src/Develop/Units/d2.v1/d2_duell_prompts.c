@@ -31,6 +31,7 @@ void d2_PromptDuellChoiceDialog(void);
 
 /* ADDRESS: GOLDTL 0x004e15c0 */
 /* ADDRESS: GOLDDETL 0x004cdfe0 */
+/* ADDRESS: GOLDDE 0x004dfcb0 */
 void d2_PromptDuellAcceptDialog(char* state)
 {
 	int h;
@@ -62,6 +63,7 @@ void d2_PromptDuellAcceptDialog(char* state)
 
 /* ADDRESS: GOLDTL 0x004e16e0 */
 /* ADDRESS: GOLDDETL 0x004ce100 */
+/* ADDRESS: GOLDDE 0x004dfdd0 */
 void d2_PromptDuellChoiceDialog(char* state, int* event)
 {
 	int b2;
@@ -122,6 +124,7 @@ void d2_PromptDuellChoiceDialog(char* state, int* event)
 /* ADDRESS: GOLD 0x004dfff0 */
 /* ADDRESS: GOLDTL 0x004e1900 */
 /* ADDRESS: GOLDDETL 0x004ce320 */
+/* ADDRESS: GOLDDE 0x004dfff0 */
 void d2_RunDuellPromptDialog(void)
 {
 	if (cut_DuelTurnCounter == 0) {

@@ -9,6 +9,7 @@ void d2_ClearSurface(int);
 void d2_SetBackdropResource(int);
 
 /* ADDRESS: GOLDDETL 0x00525f80 */
+/* ADDRESS: GOLDDE 0x00537930 */
 int d2_StartSinglePlayerChooseCity(void)
 {
 	int r;

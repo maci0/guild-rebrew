@@ -3,6 +3,7 @@ char* d3_SpawnModelObject(char* parent, float* pos, float* rot, char* name);
 char d3_UpdateObjectLighting(char* o);
 
 /* ADDRESS: GOLD 0x0040d8d0 */
+/* ADDRESS: GOLDDE 0x0040d8d0 */
 char* CreateObject(int* x, int* y, int* z, char** model)
 {
 	int pos[4];

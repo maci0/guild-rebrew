@@ -13,6 +13,7 @@ void hp_UpdateProdSetting(char*, char*);
 
 /* ADDRESS: GOLDTL 0x005b1b10 */
 /* ADDRESS: GOLDDETL 0x00596510 */
+/* ADDRESS: GOLDDE 0x005a8540 */
 char* hp_FindProdSetting(int id)
 {
 	char* p;
@@ -31,6 +32,7 @@ char* hp_FindProdSetting(int id)
  * msvc6 C memset spelling emits it (archived docs/codegen-walls.md section 6b). */
 /* ADDRESS: GOLDTL 0x005b1b30 */
 /* ADDRESS: GOLDDETL 0x00596530 */
+/* ADDRESS: GOLDDE 0x005a8560 */
 char* hp_AddProdSetting(char* a)
 {
 	char* p;

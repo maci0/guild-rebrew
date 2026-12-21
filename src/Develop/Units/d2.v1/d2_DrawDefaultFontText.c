@@ -67,6 +67,7 @@ void d2_DrawSpriteFromSet(int x, int y, int surf, char* font, int c);
 
 /* ADDRESS: GOLDTL 0x0046bbc0 */
 /* ADDRESS: GOLDDETL 0x0045f240 */
+/* ADDRESS: GOLDDE 0x0046f000 */
 void d2_DrawDefaultFontText(int x, int y, int surf, char* text, unsigned char flags)
 {
 	int x0;

@@ -21,6 +21,7 @@ extern float eval_ObjektPreis2Credits(int a, int b);
 /* ADDRESS: GOLD 0x004feb60 */
 /* ADDRESS: GOLDTL 0x005016f0 */
 /* ADDRESS: GOLDDETL 0x004ecd30 */
+/* ADDRESS: GOLDDE 0x004feb60 */
 void gm_InitTownGoodsTable(int which)
 {
 	char* def;

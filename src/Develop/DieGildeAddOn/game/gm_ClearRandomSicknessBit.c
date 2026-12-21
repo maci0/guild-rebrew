@@ -5,6 +5,7 @@ void cm_AppendPacketFieldDelta(int a, int b, int off, unsigned int* v);
 void cm_RequestChangeAttribute(void);
 
 /* ADDRESS: GOLDDETL 0x004f3ca0 */
+/* ADDRESS: GOLDDE 0x00505ad0 */
 int gm_ClearRandomSicknessBit(ENTITY_SLOT* o)
 {
 	int has[4];

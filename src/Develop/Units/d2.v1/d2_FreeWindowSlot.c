@@ -7,6 +7,7 @@ int d2_CloseWindow(int);
 void d2_DestroySurface(int);
 
 /* ADDRESS: GOLD 0x004758e0 */
+/* ADDRESS: GOLDDE 0x004758f0 */
 void d2_FreeWindowSlot(int index)
 {
 	GuiObj* object;

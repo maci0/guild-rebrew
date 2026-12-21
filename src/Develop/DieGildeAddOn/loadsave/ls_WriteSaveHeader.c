@@ -28,6 +28,7 @@ int gm_AmountToUnits(int, unsigned char);
 
 /* ADDRESS: GOLDTL 0x0051e490 */
 /* ADDRESS: GOLDDETL 0x00507760 */
+/* ADDRESS: GOLDDE 0x005194c0 */
 int ls_WriteSaveHeader(void* outputStream, int flags)
 {
 	char hdr[0x10];

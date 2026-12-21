@@ -28,6 +28,7 @@ void gm_ModifyHealth(int id, int amount);
 
 /* ADDRESS: GOLDTL 0x0049c590 */
 /* ADDRESS: GOLDDETL 0x0048afd0 */
+/* ADDRESS: GOLDDE 0x0049cb60 */
 int ai_RunAblassKaufen(int entityArg, char* purchaseReq, char* commandArg)
 {
 	BUILDING_RECORD* rec;

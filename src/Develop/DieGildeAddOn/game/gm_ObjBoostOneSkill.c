@@ -8,6 +8,7 @@ void gm_GenerateShuffledIndices(int, int*);
 void io_FormatTextBuffer(char*, int, ...);
 
 /* ADDRESS: GOLDDETL 0x005bea80 */
+/* ADDRESS: GOLDDE 0x005d0e60 */
 int gm_ObjBoostOneSkill(unsigned char* e, int* action)
 {
 	int ids[5];

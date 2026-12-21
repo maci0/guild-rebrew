@@ -14,6 +14,7 @@ int io_AppendText(char*, ...);
 int d2_GetWindowListItem(int, int, int);
 
 /* ADDRESS: GOLDDETL 0x00565d70 */
+/* ADDRESS: GOLDDE 0x00577740 */
 int d2_OpenTutorialMainDialog(void)
 {
 	int o;

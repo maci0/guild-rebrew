@@ -53,6 +53,7 @@ void ai_CalcProductionGoodProfit(PRODUCTION_GOODS_RECORD*);
 
 /* ADDRESS: GOLDTL 0x004849b0 */
 /* ADDRESS: GOLDDETL 0x00473960 */
+/* ADDRESS: GOLDDE 0x004854f0 */
 void ai_CollectBuildingGoodsPlan(ENTITY_SLOT* entity, OBJECT_INSTANCE* prod, char* craft)
 {
 	Stats st;

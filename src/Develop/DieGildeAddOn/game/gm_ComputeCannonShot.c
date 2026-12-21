@@ -51,6 +51,7 @@ extern struct {
 #endif
 /* ADDRESS: GOLDDETL 0x00494c10 */
 /* ADDRESS: GOLDTL 0x004a6210 */
+/* ADDRESS: GOLDDE 0x004a67a0 */
 int gm_ComputeCannonShot(char* actor, char* building, int targetEnt)
 {
 	struct {

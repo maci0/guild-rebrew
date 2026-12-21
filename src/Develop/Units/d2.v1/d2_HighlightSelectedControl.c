@@ -18,6 +18,7 @@ extern unsigned char** tp_d2_ActiveHudSlot;
 void d2_SetFormVisibility(int, int);
 
 /* ADDRESS: GOLDDETL 0x0052c2d0 */
+/* ADDRESS: GOLDDE 0x0053dcb0 */
 void d2_HighlightSelectedControl(struct D2_ACTIVE_HUD_SLOT* ne)
 {
 	unsigned char* e;

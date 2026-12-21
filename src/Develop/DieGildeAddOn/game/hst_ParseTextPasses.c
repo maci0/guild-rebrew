@@ -5,6 +5,7 @@ int hst_ParseText_Fake_2nd_Pass(int, int);
 
 /* ADDRESS: GOLDTL 0x004b2dd0 */
 /* ADDRESS: GOLDDETL 0x004a10f0 */
+/* ADDRESS: GOLDDE 0x004b2c90 */
 int hst_ParseTextPasses(int output_text, int cursor, int parse_commandline)
 {
 	if (hst_ParseText_Fake_1st_Pass((char*) output_text, cursor + 1) == 0) {

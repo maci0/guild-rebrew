@@ -75,6 +75,7 @@ int gm_eval_SlotVoll(char*, int, int);
 #endif
 /* ADDRESS: GOLDTL 0x00568060 */
 /* ADDRESS: GOLDDETL 0x0054e0a0 */
+/* ADDRESS: GOLDDE 0x0055fa90 */
 void he_RunMarktSupervisor(char* action)
 {
 	float umlauf_faktor;

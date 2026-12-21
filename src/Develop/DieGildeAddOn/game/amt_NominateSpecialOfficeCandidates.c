@@ -39,6 +39,7 @@ int he_PostEntityMessage(int id, int arg, char* text1, unsigned char flags, int 
 #endif
 /* ADDRESS: GOLDTL 0x004ad2e0 */
 /* ADDRESS: GOLDDETL 0x0049b620 */
+/* ADDRESS: GOLDDE 0x004ad1c0 */
 void amt_NominateSpecialOfficeCandidates(void)
 {
 	OfficeCandidateHit hits[4];

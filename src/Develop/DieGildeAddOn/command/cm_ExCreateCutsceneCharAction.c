@@ -11,6 +11,7 @@ int d3_GetContextIndex(int);
 char* ch_CreateAction(char*, int, int, int, int);
 
 /* ADDRESS: GOLDDETL 0x004ba3b0 */
+/* ADDRESS: GOLDDE 0x004cc050 */
 int cm_ExCreateCutsceneCharAction(char* x, char* out)
 {
 	char* a;

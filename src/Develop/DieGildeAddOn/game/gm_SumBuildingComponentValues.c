@@ -4,6 +4,7 @@
 /* clang-format on */
 /* ADDRESS: GOLDTL 0x0050c7d0 */
 /* ADDRESS: GOLDDETL 0x004f7570 */
+/* ADDRESS: GOLDDE 0x005093a0 */
 int gm_SumBuildingComponentValues(int idx, int type)
 {
 	BUILDING_PROTOTYPE* e;

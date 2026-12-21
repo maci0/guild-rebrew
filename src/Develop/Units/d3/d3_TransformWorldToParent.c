@@ -45,6 +45,7 @@ void* __stdcall D3DXMatrixMultiply(void* out, void* in, D3_MAT44* m);
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x004497f0 */
+/* ADDRESS: GOLDDE 0x004497f0 */
 void d3_TransformWorldToParent(
 	Obj04497f0* object,
 	Vec04497f0* worldPosition,

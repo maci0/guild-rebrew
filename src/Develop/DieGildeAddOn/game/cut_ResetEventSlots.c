@@ -8,6 +8,7 @@
 /* ADDRESS: GOLD 0x004e36a0 */
 /* ADDRESS: GOLDTL 0x004e4f10 */
 /* ADDRESS: GOLDDETL 0x004d1890 */
+/* ADDRESS: GOLDDE 0x004e36a0 */
 void cut_ResetEventSlots(int* event)
 {
 	int* slot;

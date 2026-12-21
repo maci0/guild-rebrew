@@ -27,6 +27,7 @@ void io_FormatTextBuffer(void*, int, ...);
 /* ADDRESS: GOLDTL 0x005c4ec0 */
 /* ADDRESS: GOLD 0x005b9430 */
 /* ADDRESS: GOLDDETL 0x005a7140 */
+/* ADDRESS: GOLDDE 0x005b92e0 */
 int gm_CollectPaymentOrLiquidate(int receiverId, char* ownerEntity, int requestedAmount, char* outLog)
 {
 	char buf[0x100];

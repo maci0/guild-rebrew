@@ -2,6 +2,7 @@
 void d3_InflateObject(char* object);
 
 /* ADDRESS: GOLD 0x00402540 */
+/* ADDRESS: GOLDDE 0x00402540 */
 void ch_EnsureCharacterMeshes(char* character)
 {
 	char* object;

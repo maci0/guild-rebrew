@@ -10,6 +10,7 @@ extern char str_d3_AddObjectDrawData[21];
 void d3_ResetObjectAnimationContext(unsigned char*, int);
 
 /* ADDRESS: GOLD 0x0043cfb0 */
+/* ADDRESS: GOLDDE 0x0043cfb0 */
 void d3_AddObjectDrawData(D3_OBJECT_VIEW_GOLD* o)
 {
 	int i;

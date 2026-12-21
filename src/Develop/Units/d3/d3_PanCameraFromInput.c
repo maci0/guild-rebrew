@@ -45,6 +45,7 @@ extern float d3_CameraPanVelX;
 #endif
 /* ADDRESS: GOLDTL 0x0052b720 */
 /* ADDRESS: GOLDDETL 0x00514440 */
+/* ADDRESS: GOLDDE 0x005263a0 */
 int d3_PanCameraFromInput(void)
 {
 	unsigned short mode;

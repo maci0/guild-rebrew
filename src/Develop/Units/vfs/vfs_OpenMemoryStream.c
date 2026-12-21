@@ -26,6 +26,7 @@ typedef struct {
 } vfs_mode_bits_tl;
 
 /* Inferred name: opens a plain or compressed stream over a memory buffer. */
+/* ADDRESS: GOLDDE 0x004311d0 */
 void* vfs_OpenMemoryStream(unsigned char* buf, unsigned int size, char* mode_flags)
 {
 	char* stream;

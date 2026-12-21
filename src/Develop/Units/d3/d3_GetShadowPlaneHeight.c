@@ -109,6 +109,7 @@ void d3_TransformPoint(void* o, int* p, void* out);
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0045bcc0 */
+/* ADDRESS: GOLDDE 0x0045bcd0 */
 float d3_GetShadowPlaneHeight(D3_SHADOW_OBJ* o, D3_SHADOW_CTX* ctx)
 {
 	D3_SHADOW_OBJ* p;
@@ -167,6 +168,7 @@ int d3_LockSurface(unsigned int surf, int flags);
 void d3_UnlockSurface(unsigned int surf);
 void d3_BuildTextureMipMaps(unsigned int surf, int a);
 
+/* ADDRESS: GOLDDE 0x0045be10 */
 void d3_RenderObjectShadowMap(
 	void* obj,
 	void* ctx,

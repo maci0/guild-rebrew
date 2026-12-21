@@ -13,6 +13,7 @@ int d2_CalcTextWidth(const char*, int);
 /* clang-format on */
 
 /* ADDRESS: GOLD 0x00473530 */
+/* ADDRESS: GOLDDE 0x00473540 */
 void d2_SetControlText(int id, char* text)
 {
 	GuiEnt* entry;

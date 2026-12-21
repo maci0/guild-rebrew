@@ -17,6 +17,7 @@ typedef union ResourceStyle {
 } ResourceStyle;
 
 /* ADDRESS: GOLD 0x00448200 */
+/* ADDRESS: GOLDDE 0x00448200 */
 SCENE_RESOURCE* d3_CreateSceneResource(const char* name, unsigned char flag)
 {
 	ResourceStyle style;
@@ -49,6 +50,7 @@ typedef struct D3_TEXTURE_QUAD_VERTEX {
 
 /* Inferred: draw a rotated texture quad and restore the caller's viewport. */
 /* ADDRESS: GOLD 0x00448270 */
+/* ADDRESS: GOLDDE 0x00448270 */
 char d3_DrawRotatedTextureQuad(
 	SCENE_RESOURCE* texture,
 	int centerX,
@@ -102,7 +104,11 @@ char d3_DrawRotatedTextureQuad(
 
 	d3d_LastResult = ((D3_QUAD_TEXTURE_METHOD) (*(void***) d3d_Device)[38])(d3d_Device, zero, texture->com64);
 	if (d3d_LastResult != zero) {
-		d3d_LogResultError("D:\\develop\\Units\\d3\\d3_interface.c", 0x3cd, "d3d_Device->lpVtbl->SetTexture(d3d_Device, 0, t->surftext)");
+		d3d_LogResultError(
+			"D:\\develop\\Units\\d3\\d3_interface.c",
+			0x3cd,
+			"d3d_Device->lpVtbl->SetTexture(d3d_Device, 0, t->surftext)"
+		);
 	}
 
 	blendLow = ((unsigned char*) texture)[0x6e];
@@ -149,7 +155,12 @@ char d3_DrawRotatedTextureQuad(
 
 	d3d_LastResult = ((D3_QUAD_DRAW_METHOD) (*(void***) d3d_Device)[28])(d3d_Device, 6, 0x1c4, vertices, 4, 1);
 	if (d3d_LastResult != zero) {
-		d3d_LogResultError("D:\\develop\\Units\\d3\\d3_interface.c", 0x3f0, "d3d_Device->lpVtbl->DrawPrimitive(d3d_Device, D3DPT_TRIANGLEFAN, D3D_VERTEX_STRUCT, (void*) &TurboBuffer, 4, D3DDP_WAIT)");
+		d3d_LogResultError(
+			"D:\\develop\\Units\\d3\\d3_interface.c",
+			0x3f0,
+			"d3d_Device->lpVtbl->DrawPrimitive(d3d_Device, D3DPT_TRIANGLEFAN, D3D_VERTEX_STRUCT, (void*) &TurboBuffer, "
+			"4, D3DDP_WAIT)"
+		);
 	}
 
 	d3d_EndScene();

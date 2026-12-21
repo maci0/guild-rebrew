@@ -23,6 +23,7 @@ void d2_InitPlayerBar(char*, int);
 void d2_RunCityScrollMapDialog(int, Req*, int, void*, int);
 
 /* ADDRESS: GOLDDETL 0x00593ee0 */
+/* ADDRESS: GOLDDE 0x005a5f60 */
 void d2_ShowProductionSelection(char* a)
 {
 	Req req;

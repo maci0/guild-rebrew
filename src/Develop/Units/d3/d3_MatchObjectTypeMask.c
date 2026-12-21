@@ -1,6 +1,7 @@
 #include "Develop/Units/d3/object_kinds.h"
 /* ADDRESS: GOLDTL 0x004378c0 */
 /* ADDRESS: GOLDDETL 0x00430b10 */
+/* ADDRESS: GOLDDE 0x00438c60 */
 char d3_MatchObjectTypeMask(int which, unsigned int flags)
 {
 	switch (which) {

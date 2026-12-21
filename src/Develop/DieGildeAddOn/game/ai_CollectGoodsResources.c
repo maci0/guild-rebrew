@@ -29,7 +29,6 @@ typedef struct Stats {
 #define VA_100E760 0x100e760
 #endif
 
-
 float gm_GetSeasonPrice(int id, unsigned char k);
 int gm_GetMsgObjektField(char* b, int id);
 int gm_eval_SlotVoll(char*, int, int);
@@ -41,6 +40,7 @@ int gm_CalcEntityInventoryStats(char* e, Stats* s);
 /* ADDRESS: GOLD 0x486180 */
 /* ADDRESS: GOLDDETL 0x00474600 */
 /* ADDRESS: GOLD 0x00486180 */
+/* ADDRESS: GOLDDE 0x00486190 */
 void ai_CollectGoodsResources(ENTITY_SLOT* a, char* b)
 {
 	int i;

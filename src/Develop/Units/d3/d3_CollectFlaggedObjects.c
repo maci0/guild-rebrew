@@ -3,6 +3,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 int d3_VisitSceneObjectsUntilStopped(int scene, int node, int flags, int callback, int context);
 
+/* ADDRESS: GOLDDE 0x0045c9f0 */
 void d3_CollectFlaggedObjects(void)
 {
 	int self;

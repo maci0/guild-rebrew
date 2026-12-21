@@ -36,6 +36,7 @@ extern short g_5fe73c;
 /* ADDRESS: GOLDTL 0x00466cb0 */
 /* ADDRESS: GOLDDETL 0x0045a830 */
 /* ADDRESS: GOLD 0x00469c90 */
+/* ADDRESS: GOLDDE 0x00469ca0 */
 int d2_CreateField(int x, int y, int def, unsigned char flags)
 {
 #if defined(REBREW_GOLD)

@@ -1,6 +1,7 @@
 extern void d3_BindEntitySceneObject(char* obj, unsigned char* ent, int kind);
 extern unsigned char* g_entity_ptr;
 /* ADDRESS: GOLD 0x0051d520 */
+/* ADDRESS: GOLDDE 0x0051d4f0 */
 unsigned char d3_ApplyMatchingSceneBindings(char* p)
 {
 	int offset;

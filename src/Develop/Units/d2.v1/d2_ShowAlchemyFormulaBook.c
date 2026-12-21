@@ -84,6 +84,7 @@ typedef struct D2_WIN {
 
 /* ADDRESS: GOLDTL 0x00585030 */
 /* ADDRESS: GOLDDETL 0x0056acf0 */
+/* ADDRESS: GOLDDE 0x0057c690 */
 void d2_ShowAlchemyFormulaBook(int alchemyObjectArg)
 {
 	char* e;

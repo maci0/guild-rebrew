@@ -27,6 +27,7 @@ int d3_GetContextIndex(int);
 /* ADDRESS: GOLD 0x00403950 */
 /* ADDRESS: GOLDTL 0x00404150 */
 /* ADDRESS: GOLDDETL 0x00403680 */
+/* ADDRESS: GOLDDE 0x00403950 */
 char* ch_AttachMotion(char* obj, int kind)
 {
 	D3_ANIMATION_OPTIONS opt;

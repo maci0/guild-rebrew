@@ -10,6 +10,7 @@ extern unsigned char* lpGebaeudeINST;
 /* clang-format on */
 
 /* ADDRESS: GOLDDETL 0x00480ff0 */
+/* ADDRESS: GOLDDE 0x00492b80 */
 int ai_EvaluateLaw0x08(char* e, int unused, int* out)
 {
 	GM_LAW_ENTRY info;

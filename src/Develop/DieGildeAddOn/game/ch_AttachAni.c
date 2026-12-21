@@ -20,6 +20,7 @@ int d3_GetSceneContextIndex(char*);
 
 /* ADDRESS: GOLDTL 0x00404dc0 */
 /* ADDRESS: GOLDDETL 0x004041d0 */
+/* ADDRESS: GOLDDE 0x004044a0 */
 char* ch_AttachAni(char* obj, char* name, unsigned char force)
 {
 	D3_ANIMATION_OPTIONS opt;

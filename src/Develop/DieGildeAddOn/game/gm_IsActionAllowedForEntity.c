@@ -19,6 +19,7 @@ extern char* gm_CityEntity;
 
 /* ADDRESS: GOLDTL 0x005cfd00 */
 /* ADDRESS: GOLDDETL 0x005b1720 */
+/* ADDRESS: GOLDDE 0x005c39a0 */
 int gm_IsActionAllowedForEntity(unsigned short* self, int* action, unsigned char* entity)
 {
 	BUILDING_PROTOTYPE* row;

@@ -28,6 +28,7 @@ char* gm_LookupEntityRecordById(int);
 void cm_SendCopyEntityData(char*);
 
 /* ADDRESS: GOLDDETL 0x005c0c50 */
+/* ADDRESS: GOLDDE 0x005d3030 */
 int gm_ObjSendTargetMsg0xa3(char* e, char* request)
 {
 	int out;

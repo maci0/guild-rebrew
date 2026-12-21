@@ -9,6 +9,7 @@ extern int d2_ScreenHalfWidth;  /* 0x00f8f08c */
 
 void d2_MoveElement(int x, int y, int slot);
 
+/* ADDRESS: GOLDDE 0x00475600 */
 void d2_CenterTopLevelWindows(int k)
 {
 	GuiObj* o;

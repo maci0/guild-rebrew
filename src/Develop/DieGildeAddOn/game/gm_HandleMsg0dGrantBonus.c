@@ -14,6 +14,7 @@ void cm_RequestTransferCurrencyNoKill(int, int, char, int);
 void he_PostEntityMessage(int, int, void*, int, int, int);
 
 /* ADDRESS: GOLDDETL 0x004a5560 */
+/* ADDRESS: GOLDDE 0x004b7100 */
 int gm_HandleMsg0dGrantBonus(void* request)
 {
 	char buf[0x100];

@@ -48,6 +48,7 @@ int main_RunFrameLoop(void* handler_fn, int flags);
 
 /* ADDRESS: GOLDTL 0x005d78e0 */
 /* ADDRESS: GOLDDETL 0x005b9140 */
+/* ADDRESS: GOLDDE 0x005cb4f0 */
 int d2_ShowIncitingHatredDialog(char* actor, char* request)
 {
 	Query req;

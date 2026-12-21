@@ -33,6 +33,7 @@ extern int gm_SlotTableKindView[768];
 /* ADDRESS: GOLDTL 0x005099e0 */
 /* ADDRESS: GOLD 0x00506890 */
 /* ADDRESS: GOLDDETL 0x004f4a60 */
+/* ADDRESS: GOLDDE 0x00506890 */
 void gm_TransferEntityBuildings(void* fromEntity, void* toEntity)
 {
 	BUILDING_RECORD* ent;

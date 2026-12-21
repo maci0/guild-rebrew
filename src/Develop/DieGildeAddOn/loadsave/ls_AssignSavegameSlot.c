@@ -10,6 +10,7 @@ extern char str_QUICKSAVE[]; /* 0x006a33e8 */
 /* ADDRESS: GOLD 0x005d3b50 */
 /* ADDRESS: GOLDTL 0x005e0090 */
 /* ADDRESS: GOLDDETL 0x005c15f0 */
+/* ADDRESS: GOLDDE 0x005d3a00 */
 int ls_AssignSavegameSlot(int count, unsigned char* slots, int slot, const void* record)
 {
 	const char* name = (const char*) record + 9;

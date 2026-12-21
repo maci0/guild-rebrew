@@ -33,6 +33,7 @@ void d2_OpenMeisterbriefDialog(char*);
 /* ADDRESS: GOLD 0x00587820 */
 /* ADDRESS: GOLDTL 0x0058fdc0 */
 /* ADDRESS: GOLDDETL 0x00575a80 */
+/* ADDRESS: GOLDDE 0x00587560 */
 void d2_RunFriedhofKapelleMenu(char* e)
 {
 	int r1;

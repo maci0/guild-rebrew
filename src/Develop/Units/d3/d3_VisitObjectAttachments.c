@@ -6,6 +6,7 @@ void d3_VisitSceneObjects(int scene, int node, int flags, int callback, int cont
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0043d690 */
+/* ADDRESS: GOLDDE 0x0043d690 */
 void d3_VisitObjectAttachments(int objectHandle, int callbackContext)
 {
 	if (objectHandle != 0) {

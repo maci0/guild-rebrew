@@ -8,6 +8,7 @@ void d3_RebuildFloorLightMask(char* floor);
 
 /* Inferred: allocate Gold's initial floor masks and clear/init its raw chunks. */
 /* ADDRESS: GOLD 0x00441f50 */
+/* ADDRESS: GOLDDE 0x00441f50 */
 void d3_InitializeFloorGrid(D3_FLOOR_GOLD* floor)
 {
 	unsigned int n;

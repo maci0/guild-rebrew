@@ -6,6 +6,7 @@ extern void d3_ComputeSplineTangents(int* a, int* b, int* c);
 
 /* ADDRESS: GOLDTL 0x004337c0 */
 /* ADDRESS: GOLDDETL 0x0042cd80 */
+/* ADDRESS: GOLDDE 0x00433b50 */
 void d3_BuildAnimSplineTangents(int* state)
 {
 	int i;

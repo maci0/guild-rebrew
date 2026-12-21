@@ -36,6 +36,7 @@ int main_RunFrameLoop(void*, int);
 void d3_CloseBookPagerDialog(Book*);
 
 /* ADDRESS: GOLDDETL 0x005afef0 */
+/* ADDRESS: GOLDDE 0x005c2160 */
 void d2_RunGesetzbuchDialog(int cmd)
 {
 	int base;

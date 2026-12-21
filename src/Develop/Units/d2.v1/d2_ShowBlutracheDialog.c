@@ -76,6 +76,7 @@ void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDTL 0x005e5ea0 */
 /* ADDRESS: GOLDDETL 0x005c7160 */
+/* ADDRESS: GOLDDE 0x005d90e0 */
 void d2_ShowBlutracheDialog(char* participant)
 {
 	GAME_TIMESTAMP st;

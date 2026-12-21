@@ -95,6 +95,7 @@ void d2_OpenPlayerBar(int, int);
 #endif
 /* ADDRESS: GOLDTL 0x0059b260 */
 /* ADDRESS: GOLDDETL 0x00580500 */
+/* ADDRESS: GOLDDE 0x005923c0 */
 int d2_ShowProductionDialog(char* building)
 {
 	Msg59b msg;

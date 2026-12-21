@@ -2,6 +2,7 @@
 
 /* ADDRESS: GOLDTL 0x00405180 */
 /* ADDRESS: GOLDDETL 0x00404590 */
+/* ADDRESS: GOLDDE 0x00404860 */
 void ch_ValidateActionLinks(void* owner, void* action)
 {
 	void* action_cursor;

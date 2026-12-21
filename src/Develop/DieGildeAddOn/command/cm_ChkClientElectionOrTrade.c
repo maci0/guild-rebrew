@@ -7,6 +7,7 @@ char* gm_QueryEntities(int, int, int, int, int);
 /* ADDRESS: GOLD 0x004c67c0 */
 /* ADDRESS: GOLDTL 0x004c7350 */
 /* ADDRESS: GOLDDETL 0x004b4b40 */
+/* ADDRESS: GOLDDE 0x004c67c0 */
 int cm_ChkClientElectionOrTrade(char* x)
 {
 	BUILDING_RECORD* e;

@@ -6,6 +6,7 @@ extern float flt_0_04;
 int gm_QueryEntities(int container_id, int arg_count, int filter_kind, int filter_word_2, int filter_word_3);
 
 /* ADDRESS: GOLDDETL 0x004dd430 */
+/* ADDRESS: GOLDDE 0x004ef260 */
 void gm_CalcArtillerySpread(char* p, float* o1, float* o2)
 {
 	float x;

@@ -63,6 +63,7 @@ enum {
 };
 
 /* ADDRESS: GOLD 0x00414c60 */
+/* ADDRESS: GOLDDE 0x00414c60 */
 void d3_SetSnowEffectOptions(int* effect, int optionCount, ...)
 {
 	D3_SNOW_EFFECT* snowEffect = (D3_SNOW_EFFECT*) effect;

@@ -11,6 +11,7 @@ extern float d3_FrustumCornerRays[];
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00446990 */
+/* ADDRESS: GOLDDE 0x00446990 */
 float d3_CalcFloorFogDistance(float* floor, float* camPos, float* camRot)
 {
 	float* tp;

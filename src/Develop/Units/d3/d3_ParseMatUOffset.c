@@ -7,6 +7,7 @@ double atof(const char* s);
 /* ADDRESS: GOLD 0x0044ea60 */
 /* ADDRESS: GOLDTL 0x0044d2d0 */
 /* ADDRESS: GOLDDETL 0x00443080 */
+/* ADDRESS: GOLDDE 0x0044ea50 */
 void d3_ParseMatUOffset(int unused, int ctx)
 {
 	char* base;

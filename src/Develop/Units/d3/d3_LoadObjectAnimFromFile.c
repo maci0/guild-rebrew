@@ -13,6 +13,7 @@ char* d3_AppendVfsAssetPath(char*, char*);
 int d3_StepAnimFrame(D3_ANIMATION_OPTIONS, int, int, int, int);
 
 /* ADDRESS: GOLD 0x0044e2e0 */
+/* ADDRESS: GOLDDE 0x0044e2e0 */
 char* d3_LoadObjectAnimFromFile(char* path, char* object, int flag)
 {
 	char* r;

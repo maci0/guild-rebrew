@@ -18,6 +18,7 @@ int ch_StartMovement(int who, int key, int target, char* name, int mode, char* t
 void he_FreeAction(char*);
 
 /* ADDRESS: GOLDDETL 0x00553f50 */
+/* ADDRESS: GOLDDE 0x00565940 */
 void he_RunInitBetrieb(char* u)
 {
 	int site;

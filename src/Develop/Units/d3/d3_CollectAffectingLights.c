@@ -21,6 +21,7 @@ void d3_TransformPointToView(char* object, char* camera, float* position, float*
 void d3_TransformDirectionToView(char* o, char* ref, D3_LIGHT_VEC3* v, D3_LIGHT_VEC3* out);
 
 /* ADDRESS: GOLD 0x00453100 */
+/* ADDRESS: GOLDDE 0x00453110 */
 char d3_CollectAffectingLights(char* o, D3_LIGHT_QUERY* q)
 {
 	char* ref;

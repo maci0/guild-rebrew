@@ -47,6 +47,7 @@ extern Seq* d2_TutorialState;
 extern volatile unsigned int gm_GameTicks;
 
 /* ADDRESS: GOLDDETL 0x00564670 */
+/* ADDRESS: GOLDDE 0x00576040 */
 void d2_DispatchTutorialInput(int a, int b, int c, int d)
 {
 	Msg m;

@@ -12,6 +12,7 @@ extern Slot_779d00 main_CameraBookmarks[];
 unsigned int vfs_fwrite(void*, int, int, int);
 
 /* ADDRESS: GOLDDETL 0x00577f90 */
+/* ADDRESS: GOLDDE 0x00589aa0 */
 int ls_SaveCameraBookmarks(int saveStream)
 {
 	int slotCount;

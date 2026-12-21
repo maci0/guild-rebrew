@@ -6,6 +6,7 @@ extern char* evt_CurrentScript;
 #define LEN (((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_laenge)
 
 /* ADDRESS: GOLDDETL 0x00420e80 */
+/* ADDRESS: GOLDDE 0x00427b90 */
 int evt_SkipBlock(char dir)
 {
 	int depth;

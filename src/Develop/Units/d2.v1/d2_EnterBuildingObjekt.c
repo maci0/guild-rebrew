@@ -29,6 +29,7 @@ void d2_RunWorldHudLoop(void);
 
 /* ADDRESS: GOLDTL 0x00526920 */
 /* ADDRESS: GOLDDETL 0x0050fbe0 */
+/* ADDRESS: GOLDDE 0x00521960 */
 void d2_EnterBuildingObjekt(char* buildingRecord, int objektId, char* entryText)
 {
 	register char* hit;

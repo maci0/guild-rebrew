@@ -12,6 +12,7 @@
 int d3_ResolveTexturePath(char*);
 
 /* ADDRESS: GOLD 0x00460370 */
+/* ADDRESS: GOLDDE 0x00460380 */
 void d3_LoadAnimatedTextureFrames(SCENE_RESOURCE* texture, unsigned int style, unsigned int flags, unsigned int flags2)
 {
 	typedef struct {

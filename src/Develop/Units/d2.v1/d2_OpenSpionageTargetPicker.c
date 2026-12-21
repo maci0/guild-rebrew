@@ -19,6 +19,7 @@ void d2_OpenTargetPicker(Query*, char*, int, void*);
 
 /* ADDRESS: GOLDDETL 0x005854b0 */
 /* ADDRESS: GOLD 0x00597460 */
+/* ADDRESS: GOLDDE 0x00597380 */
 void d2_OpenSpionageTargetPicker(void)
 {
 	Query q;

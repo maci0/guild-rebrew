@@ -8,6 +8,7 @@
 /* clang-format on */
 
 /* ADDRESS: GOLDDETL 0x004059f0 */
+/* ADDRESS: GOLDDE 0x00405cb0 */
 CH_ACTION* ch_UseGate(char* e, const char* name, const char* name2, int a, int b, int c)
 {
 	CH_ACTION* t;

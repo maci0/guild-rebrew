@@ -63,6 +63,7 @@ void sv_ClearObjectSelection(void);
 
 /* ADDRESS: GOLDTL 0x0058f310 */
 /* ADDRESS: GOLDDETL 0x00574fd0 */
+/* ADDRESS: GOLDDE 0x00586ab0 */
 int d2_ShowHauntingDialog(char* subject)
 {
 	int q[20];

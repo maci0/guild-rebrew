@@ -7,6 +7,7 @@ CLIENT_QUEUED_PACKET cm_RecvCommandSlot;
 
 /* ADDRESS: GOLDTL 0x004c3e30 */
 /* ADDRESS: GOLDDETL 0x004b18e0 */
+/* ADDRESS: GOLDDE 0x004c3560 */
 void cm_InitCommandQueue(void)
 {
 	int i;

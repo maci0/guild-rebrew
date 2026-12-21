@@ -5,11 +5,11 @@
 #include "Develop/DieGildeAddOn/game/production_goods.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
-
 int ai_CanProduceGood(char* building, int* goods_plan, int stock_only);
 
 /* ADDRESS: GOLDTL 0x00486640 */
 /* ADDRESS: GOLDDETL 0x004755f0 */
+/* ADDRESS: GOLDDE 0x00487180 */
 int ai_CanProduceGood(char* building, int* goods_plan, int stock_only)
 {
 	int ingredient_index;
@@ -48,10 +48,10 @@ int ai_CanProduceGood(char* building, int* goods_plan, int stock_only)
 				resource_request->goods_id != 0x1c2 && resource_request->goods_id != 0x1c3) {
 				if (resource_request->parent_index != -1) {
 					if (!ai_CanProduceGood(
-						building,
-						(int*) (ai_ProductionGoodsPlans + resource_request->parent_index),
-						0
-					)) {
+							building,
+							(int*) (ai_ProductionGoodsPlans + resource_request->parent_index),
+							0
+						)) {
 						return 0;
 					}
 				}
@@ -60,7 +60,8 @@ int ai_CanProduceGood(char* building, int* goods_plan, int stock_only)
 					found = 0;
 					for (supplier_index = 0; !found && supplier_index < gm_ItemSupplierCount; supplier_index++) {
 						if (ai_SupplyCandidates[supplier_index].entity != *(char**) (building + 0x16c) &&
-							gm_GetBuildingTypeCategory((unsigned char) *ai_SupplyCandidates[supplier_index].entity) != 2 &&
+							gm_GetBuildingTypeCategory((unsigned char) *ai_SupplyCandidates[supplier_index].entity) !=
+								2 &&
 							ai_SupplyCandidates[supplier_index].holder_slot != 0) {
 							supplier_limit = ai_SupplyCandidates[supplier_index].limit;
 							required_amount =
@@ -75,7 +76,8 @@ int ai_CanProduceGood(char* building, int* goods_plan, int stock_only)
 									if (batch_multiplier < 1) {
 										batch_multiplier = 1;
 									}
-									prototype_amount = ((OBJECT_PROTOTYPE*) lpObjektePROT)[goods_plan[0]].ingredient_amounts[supplier_index];
+									prototype_amount = ((OBJECT_PROTOTYPE*) lpObjektePROT)[goods_plan[0]]
+														   .ingredient_amounts[supplier_index];
 									requested_quantity = prototype_amount * batch_multiplier;
 									requested_quantity -= resource_request->allocated + resource_request->stock;
 

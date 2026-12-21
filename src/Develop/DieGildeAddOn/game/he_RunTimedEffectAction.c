@@ -14,6 +14,7 @@ int gm_CompareGameTime(pos14_7f4c00* first_time, char* second_time);
 void he_FreeAction(char*);
 
 /* ADDRESS: GOLDDETL 0x0053e340 */
+/* ADDRESS: GOLDDE 0x0054fce0 */
 void he_RunTimedEffectAction(char* action)
 {
 	char* target;

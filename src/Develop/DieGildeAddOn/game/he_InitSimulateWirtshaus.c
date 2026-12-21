@@ -4,6 +4,7 @@
 extern pos14_7f4c00 gm_GameTime;
 
 /* ADDRESS: GOLDDETL 0x0053b7f0 */
+/* ADDRESS: GOLDDE 0x0054d190 */
 void he_InitSimulateWirtshaus(char* e)
 {
 	*(pos14_7f4c00*) (e + 0x52) = (*&gm_GameTime);

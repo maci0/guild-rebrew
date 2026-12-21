@@ -13,6 +13,7 @@ typedef struct {
 } T40c300;
 
 /* ADDRESS: GOLDDETL 0x0040b200 */
+/* ADDRESS: GOLDDE 0x0040b4d0 */
 void ch_ClearSceneActionFinishCallbacks(int key)
 {
 	int i;

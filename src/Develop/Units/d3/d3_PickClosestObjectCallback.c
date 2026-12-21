@@ -9,6 +9,7 @@ char d3_GetObjectBoundingSphere(char*, char*, float*, float*);
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00448540 */
+/* ADDRESS: GOLDDE 0x00448540 */
 char d3_PickClosestObjectCallback(char* scene_object, char* pick_context)
 {
 	float view_center[4];

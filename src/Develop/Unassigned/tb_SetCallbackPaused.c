@@ -1,6 +1,7 @@
 #include "Develop/DieGildeAddOn/game/client_timer.h"
 
 /* ADDRESS: GOLDDETL 0x00427d00 */
+/* ADDRESS: GOLDDE 0x0042ea10 */
 int tb_SetCallbackPaused(TIMER_CALLBACK callback, int paused)
 {
 	int i;

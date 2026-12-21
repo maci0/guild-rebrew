@@ -9,6 +9,7 @@ OBJECT_INSTANCE* gm_QueryEntities(void* id, int arg_count, int filter_kind, int 
 
 /* ADDRESS: GOLDTL 0x00486c40 */
 /* ADDRESS: GOLDDETL 0x00475bf0 */
+/* ADDRESS: GOLDDE 0x00487780 */
 void ai_PlanMeisterSupplies(ENTITY_RECORD* entity, unsigned int unused, int budget)
 {
 	OBJECT_INSTANCE* q;

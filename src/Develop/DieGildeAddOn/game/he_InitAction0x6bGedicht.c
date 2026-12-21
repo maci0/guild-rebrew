@@ -8,6 +8,7 @@ extern pos14_7f4c00 gm_GameTime;
 int cm_SendSetHE(int, char*);
 
 /* ADDRESS: GOLDDETL 0x0053c080 */
+/* ADDRESS: GOLDDE 0x0054da20 */
 void he_InitAction0x6bGedicht(char* e)
 {
 	if ((e[0x78] & 4) == 0) {

@@ -10,6 +10,7 @@ struct SIM_ENTITY_ENTRY {
 
 /* ADDRESS: GOLDTL 0x00555490 */
 /* ADDRESS: GOLDDETL 0x0053b840 */
+/* ADDRESS: GOLDDE 0x0054d1e0 */
 int gm_FindMatchingSimEntry(ENTITY_SLOT* o, struct SIM_ENTITY_ENTRY* tab, int* out)
 {
 	int i;

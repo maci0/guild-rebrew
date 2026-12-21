@@ -1,7 +1,7 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d2.v1/rgb.h"
-#include "Develop/Units/m_alloc/m_alloc.h"
 #include "Develop/Units/d2.v1/shp_shape_header.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 
 #include <string.h>
 #pragma intrinsic(memcpy)
@@ -27,6 +27,7 @@ extern char str_shp_t_ShapeHeader[18];
    block and return a right-sized copy. */
 /* ADDRESS: GOLD 0x0047ad30 */
 /* ADDRESS: GOLDTL 0x00478400 */
+/* ADDRESS: GOLDDE 0x0047ad40 */
 unsigned int* d2_GrabBit8(
 	int xOffset,
 	int yOffset,

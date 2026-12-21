@@ -9,6 +9,7 @@ void d3_SetObjectRotation(char*, float*);
 
 /* Inferred Gold level initialization; object and effect lists start at sentinels. */
 /* ADDRESS: GOLD 0x004475f0 */
+/* ADDRESS: GOLDDE 0x004475f0 */
 char d3_InitializeSceneLevel(D3_UNIVERSE_VIEW_GOLD* level)
 {
 	char *slot, *camera, *dst;

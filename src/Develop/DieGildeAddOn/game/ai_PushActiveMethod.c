@@ -14,6 +14,7 @@
 /* ADDRESS: GOLD 0x00495760 */
 /* ADDRESS: GOLDTL 0x00495120 */
 /* ADDRESS: GOLDDETL 0x00483be0 */
+/* ADDRESS: GOLDDE 0x00495770 */
 void ai_PushActiveMethod(int methodType)
 {
 	int i;

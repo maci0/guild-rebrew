@@ -28,6 +28,7 @@ int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDETL 0x00570970 */
+/* ADDRESS: GOLDDE 0x005823b0 */
 void d2_RunDomizilKabinettDialog(int unused, char* p)
 {
 	int ok;

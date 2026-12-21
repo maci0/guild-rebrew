@@ -30,6 +30,7 @@ int cm_SendSellObjekt(int, int, int, int, char, int);
 /* ADDRESS: GOLD 0x004bfc60 */
 /* ADDRESS: GOLDTL 0x004c0460 */
 /* ADDRESS: GOLDDETL 0x004adfe0 */
+/* ADDRESS: GOLDDE 0x004bfc60 */
 void he_BuyTransportCargoAtStop(OBJECT_INSTANCE* transport, char town_index)
 {
 	int* cargo_order;

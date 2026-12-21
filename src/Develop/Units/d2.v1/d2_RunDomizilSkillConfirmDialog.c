@@ -48,6 +48,7 @@ unsigned short gm_RandomMod(int);
 void cm_SendCopyEntityData(struct msg*);
 
 /* ADDRESS: GOLDDETL 0x0056c2b0 */
+/* ADDRESS: GOLDDE 0x0057dc50 */
 int d2_RunDomizilSkillConfirmDialog(char* entity, int* who, int kind)
 {
 	int item_idx;

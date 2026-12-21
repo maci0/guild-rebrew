@@ -9,6 +9,7 @@ char* gm_QueryEntities(int, int, int, int);
 void d2_EnterBuildingObjekt(char* buildingRecord, int objektId, char* entryText);
 
 /* ADDRESS: GOLDDETL 0x00565b00 */
+/* ADDRESS: GOLDDE 0x005774d0 */
 void d2_FocusTutorialBuilding0x12(int a)
 {
 	char* e;

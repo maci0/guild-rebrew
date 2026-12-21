@@ -36,6 +36,7 @@ void msx_RestoreMusicIfAllowed(void);
 /* ADDRESS: GOLDTL 0x004e1b00 */
 /* ADDRESS: GOLDDETL 0x004ce510 */
 /* ADDRESS: GOLD 0x004e01e0 */
+/* ADDRESS: GOLDDE 0x004e01e0 */
 void cut_PlayHinrichtung(int eventRecord)
 {
 	unsigned int mode;

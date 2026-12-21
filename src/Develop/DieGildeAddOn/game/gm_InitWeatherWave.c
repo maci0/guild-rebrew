@@ -33,6 +33,7 @@ double fabs(double);
 #pragma intrinsic(sin, fabs)
 
 /* ADDRESS: GOLDDETL 0x005c9b20 */
+/* ADDRESS: GOLDDE 0x005dbc30 */
 void gm_InitWeatherWave(int mode, int id, Vec24* a, Vec24* b)
 {
 	int i;

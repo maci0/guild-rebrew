@@ -1,5 +1,6 @@
 /* ADDRESS: GOLDTL 0x004722c0 */
 /* ADDRESS: GOLDDETL 0x004655e0 */
+/* ADDRESS: GOLDDE 0x00475bf0 */
 int d2_GetValueStep(char* element)
 {
 	int step;

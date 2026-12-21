@@ -38,6 +38,7 @@ short d2_PackColorForPixelFormat(int, int, int);
 
 /* ADDRESS: GOLD 0x0047b8f0 */
 /* ADDRESS: GOLDTL 0x00478d50 */
+/* ADDRESS: GOLDDE 0x0047b900 */
 void d2_DrawGrayscaleRleSprite(int x, int y, Surf16* s, Block* b)
 {
 	unsigned short* base;

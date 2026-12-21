@@ -16,6 +16,7 @@ void d3_UpdateObjectAnimPose(int);
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00435740 */
+/* ADDRESS: GOLDDE 0x00435740 */
 void d3_RemoveObjectAnimation(char* o, char* name)
 {
 	int h;

@@ -13,6 +13,7 @@ typedef struct {
 /* SIZE 0x20 */
 
 /* ADDRESS: GOLDDETL 0x004a2940 */
+/* ADDRESS: GOLDDE 0x004b44e0 */
 int gm_IncrementMissionActionCount(int entity_id, int kind)
 {
 	GM_ACTION_REC* p;

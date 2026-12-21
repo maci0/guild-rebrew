@@ -43,6 +43,7 @@ extern int d2_SharedTempY;
    message task. */
 /* ADDRESS: GOLDTL 0x004d8200 */
 /* ADDRESS: GOLDDETL 0x004c4ef0 */
+/* ADDRESS: GOLDDE 0x004d6ba0 */
 void cut_StartCombatAttack(int* p)
 {
 	float height;

@@ -43,6 +43,7 @@ extern double dbl_0_5;
 /* ADDRESS: GOLD 0x00568e80 */
 /* ADDRESS: GOLDTL 0x00571240 */
 /* ADDRESS: GOLDDETL 0x005571f0 */
+/* ADDRESS: GOLDDE 0x00568be0 */
 void he_RunAbbau(char* self)
 {
 	char* node;

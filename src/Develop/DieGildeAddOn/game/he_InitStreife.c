@@ -14,6 +14,7 @@ void gm_AddTime(pos14_7f4c00*, int, int, int);
 int cm_SendSetHE(int, char*);
 
 /* ADDRESS: GOLDDETL 0x00533ce0 */
+/* ADDRESS: GOLDDE 0x00545670 */
 void he_InitStreife(char* e)
 {
 	int cand[8];

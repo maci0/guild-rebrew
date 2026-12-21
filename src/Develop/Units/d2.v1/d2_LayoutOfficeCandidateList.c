@@ -43,6 +43,7 @@ void d2_DrawPersonCard(int, int, int, int, Item*, int);
 void d2_EnableDialogItems(unsigned int, Item*);
 
 /* ADDRESS: GOLDDETL 0x005ae560 */
+/* ADDRESS: GOLDDE 0x005c0790 */
 int d2_LayoutOfficeCandidateList(int dialog, int selectedForm, int alternateForm, unsigned int n, Item* items)
 {
 	int y;

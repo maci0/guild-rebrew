@@ -12,6 +12,7 @@ int sb_StartVoice(Voice* voice, int fade_in, int loop_limit);
 /* ADDRESS: GOLDDETL 0x00420340 */
 /* ADDRESS: GOLD 0x00427050 */
 /* ADDRESS: GOLDTL 0x004235b0 */
+/* ADDRESS: GOLDDE 0x00427050 */
 Voice* sb_PlayPrioritizedVoice(
 	char* bank,
 	const char* name,

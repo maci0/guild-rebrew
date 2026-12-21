@@ -7,6 +7,7 @@ void sv_ClearObjectSelection(void);
 extern int g_14abcdc;
 
 /* ADDRESS: GOLDDETL 0x00594400 */
+/* ADDRESS: GOLDDE 0x005a6480 */
 void d2_SelectPatrolTarget(int building)
 {
 	if (d2_CheckOwnerBlocked(building) == 0 && building != 0) {

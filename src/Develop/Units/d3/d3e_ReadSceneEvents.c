@@ -13,6 +13,7 @@ char* vfs_ReadCString(void* stream, char* text);
 /* ADDRESS: GOLD 0x0043ea10 */
 /* ADDRESS: GOLDTL 0x0043b850 */
 /* ADDRESS: GOLDDETL 0x00434600 */
+/* ADDRESS: GOLDDE 0x0043ea10 */
 void d3e_ReadSceneEvents(void* r)
 {
 	int n;

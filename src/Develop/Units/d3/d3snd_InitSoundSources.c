@@ -4,6 +4,7 @@
 /* clang-format on */
 
 /* ADDRESS: GOLD 0x00417650 */
+/* ADDRESS: GOLDDE 0x00417650 */
 int d3snd_InitSoundSources(int count)
 {
 	int rc;
@@ -19,23 +20,23 @@ int d3snd_InitSoundSources(int count)
 	if (tp_SoundSources != 0) {
 		count = d3snd_SourceCount * sizeof(SOUND_SOURCE);
 #ifdef NOASM
-        {
-        	char* fill_dst_ = (char*) (tp_SoundSources);
-        	int fill_len_ = (int) (count);
+		{
+			char* fill_dst_ = (char*) (tp_SoundSources);
+			int fill_len_ = (int) (count);
 
-        	while (fill_len_-- > 0) {
-        		*fill_dst_++ = 0;
-        	}
-        }
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
+		}
 #else
-        /* Block fill: zero (or, for the value variant, fill with the low byte
+		/* Block fill: zero (or, for the value variant, fill with the low byte
          * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
          * dwords, then the tail. Inputs: edi destination, ebx byte count.
          * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
          * it sees used. Asm because the original likely used an inline asm
          * fill macro, and no MSVC 6 memset spelling emits this sequence
          * (docs/handwritten-asm.md). */
-        /* clang-format off */
+		/* clang-format off */
         __asm {
             mov edi, tp_SoundSources ; edi = destination
             mov ebx, count           ; ebx = byte count
@@ -53,7 +54,7 @@ int d3snd_InitSoundSources(int count)
             add ecx, ebx             ; ecx = remaining bytes
             rep stosb                ; fill one byte at a time
         }
-        /* clang-format on */
+		/* clang-format on */
 #endif
 		goto done;
 	}

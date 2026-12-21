@@ -1,6 +1,7 @@
 unsigned short gm_RandomMod(int);
 
 /* ADDRESS: GOLDDETL 0x00574160 */
+/* ADDRESS: GOLDDE 0x00585c40 */
 void d2_RollSeanceAudioPairs(int n, int* a, int* b, int base)
 {
 	int i;

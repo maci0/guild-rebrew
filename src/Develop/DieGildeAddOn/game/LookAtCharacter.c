@@ -7,6 +7,7 @@ char* ch_CreateAction(char* e, int kind, ...);
 void evt_LogScriptError(char* g, int h, const char* msg);
 
 /* ADDRESS: GOLDDETL 0x0040cad0 */
+/* ADDRESS: GOLDDE 0x0040cda0 */
 int LookAtCharacter(char** character, char** target_character)
 {
 	float yaw_radians;

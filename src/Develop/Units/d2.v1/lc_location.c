@@ -22,6 +22,7 @@ void d2_ShowStatusBanner(char*);
 /* ADDRESS: GOLD 0x005a3c70 */
 /* ADDRESS: GOLDTL 0x005acf90 */
 /* ADDRESS: GOLDDETL 0x00591aa0 */
+/* ADDRESS: GOLDDE 0x005a3b20 */
 void d2_RunKerkerplanHotspot(int a, void* msg)
 {
 	int x;
@@ -38,6 +39,7 @@ void d2_RunKerkerplanHotspot(int a, void* msg)
 /* ADDRESS: GOLD 0x005d7fe0 */
 /* ADDRESS: GOLDTL 0x005e4c50 */
 /* ADDRESS: GOLDDETL 0x005c5f10 */
+/* ADDRESS: GOLDDE 0x005d7e90 */
 void d2_PauseGameLoop(void)
 {
 	int flags;

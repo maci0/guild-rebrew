@@ -2,6 +2,7 @@
 int d2_AddElementToWindow(int, int, int, int);
 
 /* ADDRESS: GOLDDETL 0x00594bc0 */
+/* ADDRESS: GOLDDE 0x005a6c40 */
 void d2_AddWindowFrame(int layer, int id)
 {
 	d2_ReorderControlStack(d2_AddElementToWindow(0, 0, id, layer));

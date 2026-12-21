@@ -8,6 +8,7 @@ float gm_GetSeasonPrice(int, int);
 void d2_FormatCurrencyString(int value, unsigned char mode, char* dst);
 #include "Develop/Units/d2.v1/d2_gui.h"
 
+/* ADDRESS: GOLDDE 0x00599e00 */
 int d2_AddTradeGoodPriceTile(int x, int y, int layer, int itemId, int priceMode)
 {
 	char text[0x40];

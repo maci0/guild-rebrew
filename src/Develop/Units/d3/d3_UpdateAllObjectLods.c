@@ -5,6 +5,7 @@ void d3_UpdateObjectLodMesh(void);
 
 void d3_VisitSceneNodes(int, int, int, void*);
 
+/* ADDRESS: GOLDDE 0x0043d840 */
 void d3_UpdateAllObjectLods(void)
 {
 	d3_VisitSceneNodes(d3_ActiveScene, 0, 0x40, (void*) d3_UpdateObjectLodMesh);

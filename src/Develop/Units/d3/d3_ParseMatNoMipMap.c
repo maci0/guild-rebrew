@@ -7,6 +7,7 @@ int atoi(const char* s);
 
 /* ADDRESS: GOLDDETL 0x00442f80 */
 /* ADDRESS: GOLD 0x0044e960 */
+/* ADDRESS: GOLDDE 0x0044e950 */
 void d3_ParseMatNoMipMap(int unused, char* ctx)
 {
 	char v;

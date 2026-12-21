@@ -4,6 +4,7 @@
 
 /* ADDRESS: GOLDTL 0x00525e90 */
 /* ADDRESS: GOLDDETL 0x0050f150 */
+/* ADDRESS: GOLDDE 0x00520ec0 */
 void main_SampleFrameCounter(void)
 {
 	float f;

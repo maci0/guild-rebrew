@@ -8,6 +8,7 @@ float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned 
 /* ADDRESS: GOLD 0x004aa6a0 */
 /* ADDRESS: GOLDTL 0x004aa7c0 */
 /* ADDRESS: GOLDDETL 0x00498b00 */
+/* ADDRESS: GOLDDE 0x004aa6a0 */
 int ai_SelectDrohenTarget(char* entity, char* res, char* out)
 {
 	int d[32];

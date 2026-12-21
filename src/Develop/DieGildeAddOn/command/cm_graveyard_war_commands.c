@@ -24,6 +24,7 @@ int gv_ActivateSection(char*);
 /* ADDRESS: GOLD 0x004ccce0 */
 /* ADDRESS: GOLDTL 0x004cd860 */
 /* ADDRESS: GOLDDETL 0x004bb040 */
+/* ADDRESS: GOLDDE 0x004ccce0 */
 int cm_ExUpdateWarEvent(char* input, char* response)
 {
 	BUILDING_RECORD* e1;

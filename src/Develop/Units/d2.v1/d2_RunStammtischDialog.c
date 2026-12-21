@@ -30,6 +30,7 @@ typedef struct PersonCard {
 } PersonCard;
 
 /* ADDRESS: GOLD 0x00598c60 */
+/* ADDRESS: GOLDDE 0x00598b80 */
 void d2_RunStammtischDialog(int gebaeude, int* objekt)
 {
 	int changed;

@@ -52,6 +52,7 @@ int d2_CalcTextWidth(char* s, int font);
 /* ADDRESS: GOLDTL 0x00467240 */
 /* ADDRESS: GOLDDETL 0x0045ac80 */
 /* ADDRESS: GOLD 0x0046a100 */
+/* ADDRESS: GOLDDE 0x0046a110 */
 int d2_OpenInputIcon(int x, int y, int w, int h, unsigned char flags)
 {
 #if defined(REBREW_GOLD)

@@ -22,6 +22,7 @@ unsigned short gm_RandomMod(int);
 #endif
 
 /* ADDRESS: GOLDDETL 0x00543840 */
+/* ADDRESS: GOLDDE 0x00555210 */
 char* he_PickRandomTransporterDummy(char* o)
 {
 	struct list_55d630 l;

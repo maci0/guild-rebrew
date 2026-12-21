@@ -7,6 +7,7 @@
 
 /* ADDRESS: GOLD 0x00528180 */
 /* ADDRESS: GOLDDETL 0x005161b0 */
+/* ADDRESS: GOLDDE 0x00528140 */
 void d3_AnimateCameraToStoredTransform(void)
 {
 	d3_AnimateObjectToTransform(

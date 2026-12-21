@@ -14,6 +14,7 @@ void gm_AddTime(pos14_7f4c00*, int, int, int);
 unsigned short gm_RandomMod(int);
 
 /* ADDRESS: GOLDDETL 0x00561bb0 */
+/* ADDRESS: GOLDDE 0x00573580 */
 void he_RunAction0x9d(char* u)
 {
 	char* h2;

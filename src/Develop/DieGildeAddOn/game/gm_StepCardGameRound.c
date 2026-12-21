@@ -10,6 +10,7 @@ typedef struct Seq {
 /* clang-format on */
 
 /* ADDRESS: GOLDDETL 0x00495950 */
+/* ADDRESS: GOLDDE 0x004a74e0 */
 short gm_StepCardGameRound(void)
 {
 	switch (((Seq*) gm_CardGameState)->state) {

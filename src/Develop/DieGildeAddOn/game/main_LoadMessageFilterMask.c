@@ -24,6 +24,7 @@ typedef int(__stdcall* MAIN_FILTER_FN)(int, int, int, char*);
 
 /* ADDRESS: GOLDDETL 0x00563bf0 */
 /* ADDRESS: GOLD 0x00575880 */
+/* ADDRESS: GOLDDE 0x005755c0 */
 void main_LoadMessageFilterMask(char* text)
 {
 	strcpy((char*) FILTER_INI_ADDR, text);

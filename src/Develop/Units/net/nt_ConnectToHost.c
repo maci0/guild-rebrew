@@ -18,6 +18,7 @@ struct NtConnectLocals {
 	WSADATA startup;            /* +0x1A4 */
 };
 /* ADDRESS: GOLD 0x00424990 */
+/* ADDRESS: GOLDDE 0x00424990 */
 int nt_ConnectToHost(char* host, int port)
 {
 	struct NtConnectLocals l;

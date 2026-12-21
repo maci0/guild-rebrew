@@ -87,6 +87,7 @@ void ReportClientMessage(const char*);
 void d3_WriteEventTable(int, void*);
 
 /* ADDRESS: GOLD 0x0044a2c0 */
+/* ADDRESS: GOLDDE 0x0044a2c0 */
 void wr_object(int stream, Node* n)
 {
 	char buf[0x100];

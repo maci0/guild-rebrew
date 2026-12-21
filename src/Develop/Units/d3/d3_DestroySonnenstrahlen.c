@@ -5,6 +5,7 @@ char d3_SelectSceneContext(int, char);
 void d3_DestroyObject(void*);
 
 /* ADDRESS: GOLD 0x00417560 */
+/* ADDRESS: GOLDDE 0x00417560 */
 void d3_DestroySonnenstrahlen(void* obj)
 {
 	int found;

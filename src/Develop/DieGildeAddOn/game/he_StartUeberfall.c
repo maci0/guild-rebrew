@@ -8,6 +8,7 @@ extern pos14_7f4c00 gm_GameTime;
 /* ADDRESS: GOLD 0x00563350 */
 /* ADDRESS: GOLDTL 0x0056b680 */
 /* ADDRESS: GOLDDETL 0x00551680 */
+/* ADDRESS: GOLDDE 0x00563070 */
 void he_StartUeberfall(char* o)
 {
 	pos14_7f4c00* p;

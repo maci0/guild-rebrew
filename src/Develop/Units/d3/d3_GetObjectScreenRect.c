@@ -17,6 +17,7 @@ void d3_UpdateObjectCameraTransform(char* object, char* parent, int force);
 #if defined(REBREW_GOLD)
 
 /* ADDRESS: GOLD 0x004486e0 */
+/* ADDRESS: GOLDDE 0x004486e0 */
 unsigned char d3_GetObjectScreenRect(char* e, int* rect)
 {
 	float v[4];

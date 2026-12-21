@@ -39,6 +39,7 @@ void he_PostEntityMessage(int, int, char*, int, int, int);
 /* ADDRESS: GOLDTL 0x00554b90 */
 /* ADDRESS: GOLD 0x0054cb30 */
 /* ADDRESS: GOLDDETL 0x0053af40 */
+/* ADDRESS: GOLDDE 0x0054c8e0 */
 void he_RunPacht(char* e)
 {
 	int _dummy_reg_57;

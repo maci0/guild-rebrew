@@ -18,6 +18,7 @@ void d2_CloseActionPopup(int);
 void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDETL 0x0052bfe0 */
+/* ADDRESS: GOLDDE 0x0053d9b0 */
 void d2_ClearActionPopupSlots(void)
 {
 	int i;

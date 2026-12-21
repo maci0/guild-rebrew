@@ -42,6 +42,7 @@ void he_PostEntityMessage(int, int, char*, int, int, char*);
 
 /* ADDRESS: GOLD 0x5524c0 */
 /* ADDRESS: GOLDDETL 0x005408a0 */
+/* ADDRESS: GOLDDE 0x00552270 */
 void he_RunAction0x7f(char* u)
 {
 	float f;

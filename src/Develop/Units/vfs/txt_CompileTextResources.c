@@ -58,6 +58,7 @@ char* strncat(char* dst, char* src, int n);
 #define BANK(i) ((TextBank_42bf20*) txt_TextBanks)[i]
 
 /* Inferred name: compiles text definitions, resources and their C header. */
+/* ADDRESS: GOLDDE 0x0042cbc0 */
 int txt_CompileTextResources(char* definitionPath, char* writeHeader)
 {
 	int scan_index;

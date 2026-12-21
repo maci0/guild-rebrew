@@ -3,6 +3,7 @@ unsigned short gm_RandomMod(int);
 #include "Develop/DieGildeAddOn/command/command.h"
 
 /* ADDRESS: GOLDDETL 0x0053fd20 */
+/* ADDRESS: GOLDDE 0x005516a0 */
 void ch_PlayRandomGesture(ENTITY_SLOT* o)
 {
 	switch (gm_RandomMod(4)) {

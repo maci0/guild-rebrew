@@ -4,6 +4,7 @@ extern int d3_CollectedNodeCount;
 extern char* d3_CollectedNodes[];
 
 /* ADDRESS: GOLD 0x004d2550 */
+/* ADDRESS: GOLDDE 0x004d2550 */
 char d3_CollectMismatchedWareObjects(char* s, int b)
 {
 	unsigned short w;

@@ -50,6 +50,7 @@ int d2_ShowModalMessageBox(int, int);
 int d2_GetControlValue(int);
 void d2_DestroyForm(int);
 
+/* ADDRESS: GOLDDE 0x005bac10 */
 void d2_ShowInventoryPanel(void)
 {
 	int dlg;
