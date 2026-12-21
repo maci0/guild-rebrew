@@ -684786,33 +684786,34 @@ file = "src/Develop/DieGildeAddOn/game/gm_CollectItemSuppliers.c"
 symbol = "_gm_CollectItemSuppliers"
 name = "gm_CollectItemSuppliers"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:24+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T12:00:25+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
-similarity = 89.411764
+blocker = "675/665 B, 391 positional. Native uses ai_SupplyCandidates[gm_ItemSupplierCount] (ai_supply_candidate.h), g_entity_ptr, a do/while(--i) scan from 0x58, a double-store clamp (a.limit = limit; a.limit = a.limit < 0 ? 0 : a.limit), a score loop and a nested for(i) for(j = i + 1) struct-swap sort. That rewrite (p2-01 51bb7ef43, reverted) gives 674 B and aligned 78.8 -> 89.4 on all four targets but only 76 positional because the shifted body no longer lines up byte for byte. The current source also clamps with min(v, 0) where native clamps negatives to 0 (max)."
+similarity = 78.787878
+blocker_delta = 10
 
 ["GOLDTL.0x00503a70".verification]
-source_hash = "2d8e050b5ba190902f2867322d5d0a5581d62fd7c70bbf643d9eab19fd140e52"
+source_hash = "9063dd6c71fd666d32ef424d8a817327729cc42f4036d646448daac35b074d8c"
 reference_hash = "9630db0c68a5abca7464057091a17e2918c4800cdcd52701e0a31c2b905b6b87"
 reference_size = "665"
-headers_hash = "f7049d2d50fc15d202bb69707531e09d4394fffcdf19344b17d5aed5962ccb4b"
-compiler_hash = "c72befd35aa255932319bf43a40c60a1b1ef6e531fdbc1ed1e755b8ebf303d31"
+headers_hash = "713c1b2de88800f0e6d7fc07938261a77b4dcf9855fc4e7240ef79eecf59233d"
+compiler_hash = "2cef749409aff6d8d330693bc41a754eca47df62be6b56485635a38e9ac92e45"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x503a70"
 context_hash = ""
 defines = "(none)"
-input_hash = "4f646d9489f3a2224474092d7624808197b5e23e0fafefbe9d7787c789039af9"
-aligned_pairs = 190
+input_hash = "d87c3f786953dae232b0f2ca2863b24442c77778eab984c91cc9c8ff9f55769a"
+aligned_pairs = 169
 target_instructions = 212
-candidate_instructions = 213
-hunks = 5
-similarity = 89.411764
+candidate_instructions = 217
+hunks = 32
+similarity = 78.787878
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-21T11:55:13+00:00"
+measured_at = "2026-12-21T12:00:03+00:00"
 
 [["GOLDTL.0x00503a70".status_history]]
 old_status = "STUB"
@@ -693923,10 +693924,11 @@ symbol = "_d3_CreateGraphicsDevice"
 name = "d3_CreateGraphicsDevice"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-18T05:27:50+00:00"
+updated_at = "2026-12-21T12:10:50+00:00"
 status = "SIZE_MISMATCH"
-blocker = "byte match blocked by the hand-written alignment-copy prelude at 0x41acfe (0xd4) and 0x41ad44 (0x10), which needs inline asm with evidence (docs/handwritten-asm.md, block-fill and block-copy prelude); now 163/1031, object 1041. #pragma optimize(\"y\", off) restores the native EBP frame."
+blocker = "1041/1031 B, 163 positional, sim 67.6. The block-copy preludes are in place (__asm, docs/handwritten-asm.md). Remaining: allocation priority. Native loads slot into esi after the config loop and keeps it there, so the mode search loop has no free register and index lives at ebp-0xc (frame 0x1c, pos at ebp-0x1c); this build keeps slot in memory and index in ecx (frame 0x18, pos at ebp-0x18), and the indexCallback is held in esi instead of edi. The search loop body is otherwise instruction-identical."
 similarity = 67.567567
+blocker_delta = 10
 
 ["GOLDTL.0x0041a970".verification]
 source_hash = "8d3c7ea06a1b1e4e44a03c3f17936e5bf39ba9ff2191164cbb971aadb4b4ac27"
@@ -704318,10 +704320,11 @@ symbol = "_ai_FireCannonVolley"
 name = "ai_FireCannonVolley"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-21T10:56:43+00:00"
+updated_at = "2026-12-21T12:00:52+00:00"
 status = "SIZE_MISMATCH"
-blocker = "1598/1629 bytes, 513 positional matches. Two-shot x87 paths diverge at the Y/Z product spills. Explicit temporary products and field copies gave 1581 bytes and fewer matches in all four editions."
+blocker = "1598/1629 B, 513 positional, sim 80.1. In the two-shot path native computes the three 40*v products once, keeps X on the x87 stack, spills Y and Z (fstp esp+0x28/0x34) and stores each sum into pos and pos2 with fst. tx/ty/tz temporaries with pos and pos2 both computed from them (the kind-3 shape) give 1614 B and 688 positional but sim 73.8 (oy + ty operand order: identical); copying pos to pos2 (p2-11) gives 1581 B. Earlier measurements and experiments: 1598/1629 bytes, 513 positional matches. Two-shot x87 paths diverge at the Y/Z product spills. Explicit temporary products and field copies gave 1581 bytes and fewer matches in all four editions."
 similarity = 80.138568
+blocker_delta = 31
 
 ["GOLDTL.0x004a6550".verification]
 source_hash = "fa5803f2dbf8742a6e8f2fb6bd86990fb0047ce0b5d80ddd950e7e73c24f6ed6"
@@ -704913,10 +704916,11 @@ symbol = "_vfs_LoadBmpBuffer"
 name = "vfs_LoadBmpBuffer"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-21T10:56:57+00:00"
+updated_at = "2026-12-21T12:02:16+00:00"
 status = "SIZE_MISMATCH"
-blocker = "1584/1718 bytes, 218 positional matches. Native frame is 0x360, ours 0x354, with divergent register roles and failure epilogue placement. Splitting failed-open from the close-and-return path gave 1589 bytes and 109 matches."
+blocker = "1584/1718 B, 218 positional. Register roles are permuted from the first call: native keeps 0 in edi (pixels, pal2, the zero compares), f in ebx (also homed at ebp-0x58) and flags in esi; this build uses ebx, esi and edi for the same three. Native's frame is 0x360 (bih at ebp-0x54) vs 0x354 (ebp-0x48), and it zeroes the flag bytes through two registers (cl for bpp24/noflip, dl for flip and needpal at ebp-0x19). The bad-format close/return block is inline in native and out of line here; plain returns instead of the bad_ret goto give 1589 B and 109 positional (also found by p2-11). Earlier measurements and experiments: 1584/1718 bytes, 218 positional matches. Native frame is 0x360, ours 0x354, with divergent register roles and failure epilogue placement. Splitting failed-open from the close-and-return path gave 1589 bytes and 109 matches."
 similarity = 59.420289
+blocker_delta = 134
 
 ["GOLDTL.0x00401650".verification]
 source_hash = "791ec2e38abe6ba97c48123859e6b62291ac84c5b97bda203edfc8c2e1de5f9e"
@@ -705746,10 +705750,11 @@ symbol = "_d3_UpdateFloorLighting"
 name = "d3_UpdateFloorLighting"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-21T10:57:14+00:00"
+updated_at = "2026-12-21T12:08:09+00:00"
 status = "SIZE_MISMATCH"
-blocker = "1744/1814 bytes. Native saves EDI after the guard and reloads the light mask by ESI displacement. Giving the mask pointer a named local left the byte and instruction counts unchanged."
+blocker = "1744/1814 B, 170 positional. The 13 float-to-int conversions are an inlined hand-written helper, not C casts: native spills the destination pointer and the value (lea eax,[ebp-4]; mov [ebp-0x48],eax; fstp [ebp-0x44]; fld [ebp-0x44]; mov edx,[ebp-0x48]; fistp dword ptr [edx]) into red/grn/blu at ebp-4/-8/-0xc, where this build calls _ftol. An __inline helper with __asm { fld f; mov edx, out; fistp dword ptr [edx] } reproduces that sequence exactly (frame 0x6c vs native 0x70, 1865 B, aligned 215 -> 220, sim 38.0) but needs a docs/handwritten-asm.md entry and is not kept. Native also keeps shade in a frame float (ebp-0x14) and 0xff in ebx. The lightMask field-access spelling compiles identically. Earlier measurements and experiments: 1744/1814 bytes. Native saves EDI after the guard and reloads the light mask by ESI displacement. Giving the mask pointer a named local left the byte and instruction counts unchanged."
 similarity = 38.634321
+blocker_delta = 70
 
 ["GOLDTL.0x0043ef20".verification]
 source_hash = "76480421f965b3aa857aa4c411b27ff50f3e65236a07dfe70d9e0b72eb221152"
@@ -709338,10 +709343,11 @@ symbol = "_ai_UpdateMeisterBuilding"
 name = "ai_UpdateMeisterBuilding"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-21T10:57:50+00:00"
+updated_at = "2026-12-21T11:53:00+00:00"
 status = "SIZE_MISMATCH"
-blocker = "2394/2372 bytes. Native passes immediate zero in the first entity query, while ours carries EBP through the guard. Merging the production-flag store before the success branch kept the size and lowered alignment."
+blocker = "2394/2372 B, 223 positional. Hoisted zero register: this build puts 0 in ebp from the prologue (push ebp, cmp esi,ebp) where native pushes imm 0 and sets n=0 later; the guard spelling and nested ifs compile identically. The tracking globals are fields of ai_MeisterDebugState (count +0x18, entry counts +0x20, plans +0x40, debug records +0x1a0, entries +0x300, helper count +0x14, debug count +0x1c), so native reloads the count after each store: a file-local view of that struct reproduces the tracked block (2388 B, 229 positional) but moves n to the stack and craft to ebp (sim 89.7); the view for the helper/debug stores only gives sim 92.2 but 221 positional. The data layout splits the struct (this file owns rows 0x100dc40 and 0x100df20), so the view also needs a data-row merge. Earlier measurements and experiments: 2394/2372 bytes. Native passes immediate zero in the first entity query, while ours carries EBP through the guard. Merging the production-flag store before the success branch kept the size and lowered alignment."
 similarity = 84.726224
+blocker_delta = 22
 
 ["GOLDTL.0x0047e270".verification]
 source_hash = "f67402f0dd545ec5c8b72f5ac8ad7516a3f60cf17727b2a1a5bcbf2c82c42590"
@@ -710633,10 +710639,10 @@ symbol = "_ai_RunWorkshopMaster"
 name = "ai_RunWorkshopMaster"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-21T10:58:16+00:00"
+updated_at = "2026-12-21T11:55:45+00:00"
 status = "SIZE_MISMATCH"
-blocker = "2523/2694 bytes, 444 positional matches. Initial EBX master pointer and 0x1ac frame now agree. Jumping directly from timed production success to after_start left counts unchanged. Remaining body and branch layout still diverge."
-blocker_delta = 206
+blocker = "2523/2694 B, 444 positional. In both order[] passes native tests (type == 0x17 || type == 0x25) && stock >= 5 as one condition, keeps the success block inline before the loop increment (fall-through on test eax,eax), uses ebp as the index and borrows ebx (e) as a byte temp, reloading e from the frame at the continue target. The combined condition reproduces the compare sequence but this build then moves the index to edi and the stk pointer to ebp (2489 B, sim 72.4); if (!ai_CanProduceGood(...)) continue; leaves the success block out of line (identical). The ai_Tracked* globals are fields of ai_MeisterDebugState (see ai_UpdateMeisterBuilding). Earlier measurements and experiments: 2523/2694 bytes, 444 positional matches. Initial EBX master pointer and 0x1ac frame now agree. Jumping directly from timed production success to after_start left counts unchanged. Remaining body and branch layout still diverge."
+blocker_delta = 171
 similarity = 69.050715
 
 ["GOLDTL.0x00483f20".verification]
@@ -711959,10 +711965,11 @@ symbol = "_he_RunCourtship"
 name = "he_RunCourtship"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-21T10:58:35+00:00"
+updated_at = "2026-12-21T11:57:58+00:00"
 status = "SIZE_MISMATCH"
-blocker = "3376/3480 bytes. Native shares the format/post tail in the earlier error arm. Combining both error arms with a ternary for the format ID shrank to 3328 bytes and lowered alignment to 76.80%."
+blocker = "3376/3480 B, 240 positional. Cross-jump direction: native keeps the format/post/return tail in the -0x405 arm and the -0x406 arm jumps into it after push 0x42f7; this build keeps it in the second arm (separate ifs instead of else-if: identical; a shared ternary arm (p2-11): 3328 B). The eltern if/else tails cross-jump the same way. Frame: native puts nachricht above zeile_buf (ebp-0x128 / -0x214) and has two more dword slots (ebp-0x10, -0x14); swapping the declarations compiles identically. Earlier measurements and experiments: 3376/3480 bytes. Native shares the format/post tail in the earlier error arm. Combining both error arms with a ternary for the format ID shrank to 3328 bytes and lowered alignment to 76.80%."
 similarity = 82.765151
+blocker_delta = 104
 
 ["GOLDTL.0x0054ca10".verification]
 source_hash = "e632f7dfda1fa9fc199ffb3da7e2a3bc10eaaac4286246022ae07fabb04938ea"
@@ -712805,11 +712812,12 @@ symbol = "_PrepareFloorWater"
 name = "PrepareFloorWater"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-21T10:58:50+00:00"
+updated_at = "2026-12-21T12:09:04+00:00"
 status = "SIZE_MISMATCH"
-blocker = "4322/4544 bytes. Native uses an integer texture slot and a stride-0x40 name cursor in the initial search. Spelling that cursor explicitly gave 4330 bytes but reduced positional matches from 246 to 209."
+blocker = "4322/4544 B, 246 positional. The first tile scan lines up instruction for instruction except register roles: native keeps the floor pointer in esi and reuses ebx as a scratch (bound, then [esi+0x14], then the cell pointer), this build keeps the floor in ebx and spills the cell pointer; from the 3x3 0xff marking block on the sequence aligner loses the body (inserts of 69 and 85 instructions). A separate int slot and stride-0x40 name cursor (p2-11): 4330 B, 209 positional. Earlier measurements and experiments: 4322/4544 bytes. Native uses an integer texture slot and a stride-0x40 name cursor in the initial search. Spelling that cursor explicitly gave 4330 bytes but reduced positional matches from 246 to 209."
 similarity = 39.856957
 moved_from = "src/Develop/Units/m_alloc/PrepareFloorWater.c"
+blocker_delta = 222
 
 ["GOLDTL.0x0043db70".verification]
 source_hash = "3c3ced4b12325436e5add4deeb111561cb33f4a65474d569104471f63229c206"
@@ -836462,29 +836470,29 @@ name = "gm_CollectItemSuppliers"
 symbol = "_gm_CollectItemSuppliers"
 kind = "FUNCTION"
 status = "SIZE_MISMATCH"
-similarity = 89.411764
+similarity = 78.787878
 
 ["GOLD.0x00500c20".verification]
-source_hash = "2d8e050b5ba190902f2867322d5d0a5581d62fd7c70bbf643d9eab19fd140e52"
+source_hash = "9063dd6c71fd666d32ef424d8a817327729cc42f4036d646448daac35b074d8c"
 reference_hash = "ada904e25f46cba588b2aeb648464522bc0f02240ade1cd261801ddfae089472"
 reference_size = "665"
-headers_hash = "f7049d2d50fc15d202bb69707531e09d4394fffcdf19344b17d5aed5962ccb4b"
-compiler_hash = "71e30c47aaf7019bf6831d4ca7de4a57ecdc57219afd3f8d6ca183a2b916dfe8"
+headers_hash = "713c1b2de88800f0e6d7fc07938261a77b4dcf9855fc4e7240ef79eecf59233d"
+compiler_hash = "a9eded9182b57442f5fdd0ce12995f368402e00faa80ef3fb0958a57beafacfe"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x500c20"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "0c6cacf1e484210b1f14b63eb2baad1c50f36179f858f827ae32ba00728a1f9e"
-aligned_pairs = 190
+input_hash = "37eb8e735b63b8dec028beb9a4fd5d612b974fb5716c956e51bd55d25db5881a"
+aligned_pairs = 169
 target_instructions = 212
-candidate_instructions = 213
-hunks = 5
-similarity = 89.411764
+candidate_instructions = 217
+hunks = 32
+similarity = 78.787878
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-21T11:55:17+00:00"
+measured_at = "2026-12-21T12:00:07+00:00"
 
 [["GOLD.0x00500c20".binding_history]]
 action = "retire"
@@ -906721,10 +906729,11 @@ name = "cut_RunProzess"
 symbol = "_cut_RunProzess"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-21T10:57:25+00:00"
+updated_at = "2026-12-21T12:05:36+00:00"
 status = "SIZE_MISMATCH"
-blocker = "SIZE_MISMATCH 1710/8798, object 8776, alignment 91.08%. Native houses the cold i=4 clamp arm between the music paths. Ternary music selection gave 8775 bytes and 1610 matches. Missing early ESP+0x1c/0x2c zero stores remain. Prior climb reduced alignment and was reverted."
+blocker = "8776/8798 B, 1710 positional, sim 91.08. Native zeroes frame slots 0x24 and 0x14 at entry (edi stores before and after hnd[6] = -1); 0x14 is a float accumulator (fadd/fstp, likely anklage_summe) and 0x24 a flag later set to 1 (likely folter_passiert). Entry inits of both are dead stores here (identical object); moving them to entry gives 8768 B, 1563 positional. bank_h0 is loaded only when msg.pad[6] != 0 but unloaded unconditionally at 0x4de7c9+ and tested at the end, so the source reads it uninitialised: bank_h0 = 0 at entry gives sim 91.45 and 8780 B but 1540 positional. Native also houses the cold i = 4 clamp between the music paths, and stores hnd[7] before hnd[6]. Earlier measurements and experiments: SIZE_MISMATCH 1710/8798, object 8776, alignment 91.08%. Native houses the cold i=4 clamp arm between the music paths. Ternary music selection gave 8775 bytes and 1610 matches. Missing early ESP+0x1c/0x2c zero stores remain. Prior climb reduced alignment and was reverted."
 similarity = 91.080213
+blocker_delta = 22
 
 ["GOLDTL.0x004dcf50".verification]
 source_hash = "081070c5ac4340c9e67dfe25b70d5ec697719db784dd06a307e066bf3e4a6863"
@@ -1020318,31 +1020327,31 @@ kind = "FUNCTION"
 symbol = "_gm_CollectItemSuppliers"
 size = 665
 status = "SIZE_MISMATCH"
-similarity = 89.411764
+similarity = 78.787878
 updated_by = "verify"
 updated_at = "2026-11-28T15:52:59+00:00"
 
 ["GOLDDETL.0x004eedf0".verification]
-source_hash = "2d8e050b5ba190902f2867322d5d0a5581d62fd7c70bbf643d9eab19fd140e52"
+source_hash = "9063dd6c71fd666d32ef424d8a817327729cc42f4036d646448daac35b074d8c"
 reference_hash = "1a8b9cfe87de42a9c5376cf1e8eb91152d0a34f04820e3fbf91f4638944b4434"
 reference_size = "665"
-headers_hash = "f7049d2d50fc15d202bb69707531e09d4394fffcdf19344b17d5aed5962ccb4b"
-compiler_hash = "c72befd35aa255932319bf43a40c60a1b1ef6e531fdbc1ed1e755b8ebf303d31"
+headers_hash = "713c1b2de88800f0e6d7fc07938261a77b4dcf9855fc4e7240ef79eecf59233d"
+compiler_hash = "2cef749409aff6d8d330693bc41a754eca47df62be6b56485635a38e9ac92e45"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x4eedf0"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "ffaadb0d81d6c4b1202716a012da3430c2cbf06ac2c5af577bdf2273da05160b"
-aligned_pairs = 190
+input_hash = "8e3d2b697ead1ec76eb68ad285d2b1338da4c4f22b25aaebb3bb60a036fbf8bd"
+aligned_pairs = 169
 target_instructions = 212
-candidate_instructions = 213
-hunks = 5
-similarity = 89.411764
+candidate_instructions = 217
+hunks = 32
+similarity = 78.787878
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-21T11:55:24+00:00"
+measured_at = "2026-12-21T12:00:15+00:00"
 
 ["GOLDDETL.0x004e6cb0"]
 file = "src/Develop/DieGildeAddOn/game/gm_CollectOccupancyStats.c"
@@ -1212358,31 +1212367,31 @@ kind = "FUNCTION"
 symbol = "_gm_CollectItemSuppliers"
 size = 665
 status = "SIZE_MISMATCH"
-similarity = 89.411764
+similarity = 78.787878
 updated_by = "verify"
 updated_at = "2026-12-21T08:26:20+00:00"
 
 ["GOLDDE.0x00500c20".verification]
-source_hash = "2d8e050b5ba190902f2867322d5d0a5581d62fd7c70bbf643d9eab19fd140e52"
+source_hash = "9063dd6c71fd666d32ef424d8a817327729cc42f4036d646448daac35b074d8c"
 reference_hash = "5ced0229fdd09faada2c48ab28ae7c2f7aed24d7d2a68685ea564e8a3a500d5c"
 reference_size = "665"
-headers_hash = "f7049d2d50fc15d202bb69707531e09d4394fffcdf19344b17d5aed5962ccb4b"
-compiler_hash = "71e30c47aaf7019bf6831d4ca7de4a57ecdc57219afd3f8d6ca183a2b916dfe8"
+headers_hash = "713c1b2de88800f0e6d7fc07938261a77b4dcf9855fc4e7240ef79eecf59233d"
+compiler_hash = "a9eded9182b57442f5fdd0ce12995f368402e00faa80ef3fb0958a57beafacfe"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x500c20"
 context_hash = ""
 defines = "REBREW_GOLD\u0000REBREW_GOLDDE"
-input_hash = "2e2616ac70cdada68d940e83cd036db47b353a05888cdf8207cc02cd5f3cb3db"
-aligned_pairs = 190
+input_hash = "0bd32257721a107542fbf281e4013514ea9c10a29d8f8b4f5cd9fdf0f9f09a60"
+aligned_pairs = 169
 target_instructions = 212
-candidate_instructions = 213
-hunks = 5
-similarity = 89.411764
+candidate_instructions = 217
+hunks = 32
+similarity = 78.787878
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-21T11:55:20+00:00"
+measured_at = "2026-12-21T12:00:11+00:00"
 
 ["GOLDDE.0x004f8ae0"]
 file = "src/Develop/DieGildeAddOn/game/gm_CollectOccupancyStats.c"
