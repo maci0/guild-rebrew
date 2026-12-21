@@ -14112,3 +14112,13 @@ d3snd_UpdateAmbientSources.c.obj : error LNK2001: unresolved external symbol _d3
 d3snd_UpdateAmbientSources.c.obj : error LNK2001: unresolved external symbol _d3snd_AmbientLastUpdateTick
 d3snd_UpdateAmbientSources.c.obj : error LNK2001: unresolved external symbol _flt_0_0005
 d3snd_UpdateAmbientSources.c.obj : error LNK2001: unresolved external symbol _flt_63_0
+gm_InitItemBuildingMap.c.obj : error LNK2001: unresolved external symbol _g_875378
+gm_InitItemBuildingMap.c.obj : error LNK2001: unresolved external symbol _g_87537c
+gm_InitItemBuildingMap.c.obj : error LNK2001: unresolved external symbol _g_875380
+gm_InitItemBuildingMap.c.obj : error LNK2001: unresolved external symbol _g_875384
+gm_InitItemBuildingMap.c.obj : error LNK2001: unresolved external symbol _g_875388
+gm_InitItemBuildingMap.c.obj : error LNK2001: unresolved external symbol _g_87538c
+gm_InitItemBuildingMap.c.obj : error LNK2001: unresolved external symbol _g_875390
+gm_InitItemBuildingMap.c.obj : error LNK2001: unresolved external symbol _g_875398
+gm_InitItemBuildingMap.c.obj : error LNK2001: unresolved external symbol _g_87539c
+gm_InitItemBuildingMap.c.obj : error LNK2001: unresolved external symbol _g_8753a0

@@ -43,12 +43,12 @@ void he_RunTitleGrantEvent(char* obj)
 	char* h;
 	ENTITY_RECORD_VIEW* rec;
 	char* name;
+	int title;
 
+	rec = &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) obj)->house];
 	if (gm_LocalPlayerSlot != ((HE_ACTION_RECORD*) obj)->house) {
-		rec = &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) obj)->house];
 		return;
 	}
-	rec = &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) obj)->house];
 	if (gm_InWorldHud == 0) {
 		return;
 	}
@@ -110,12 +110,18 @@ void he_RunTitleGrantEvent(char* obj)
 				);
 			}
 			else {
+				if (p->gender == 0) {
+					title = 0x116;
+				}
+				else {
+					title = 0x120;
+				}
 				io_AppendText(
 					(char*) (0x1618),
 					&gm_CityDisplayNames[gm_ActiveTownIndex * 0x2f4],
 					name,
 					p->entity_index,
-					(p->gender == 0) ? 0x116 : 0x120
+					title
 				);
 			}
 			if (((HE_ACTION_RECORD*) obj)->f_ac.u8[0] == 2) {
@@ -164,13 +170,31 @@ void he_RunTitleGrantEvent(char* obj)
 		}
 		else {
 			if (((HE_ACTION_RECORD*) obj)->f_ac.u8[0] == 9) {
-				io_AppendText((char*) (0x42a4), p->entity_index, (p->gender == 0) ? 0x11d : 0x127, p->entity_index);
+				if (p->gender == 0) {
+					title = 0x11d;
+				}
+				else {
+					title = 0x127;
+				}
+				io_AppendText((char*) (0x42a4), p->entity_index, title, p->entity_index);
 			}
 			else if (((HE_ACTION_RECORD*) obj)->f_ac.u8[0] == 8) {
-				io_AppendText((char*) (0x42a2), p->entity_index, (p->gender == 0) ? 0x11c : 0x126, p->entity_index);
+				if (p->gender == 0) {
+					title = 0x11c;
+				}
+				else {
+					title = 0x126;
+				}
+				io_AppendText((char*) (0x42a2), p->entity_index, title, p->entity_index);
 			}
 			else if (((HE_ACTION_RECORD*) obj)->f_ac.u8[0] == 7) {
-				io_AppendText((char*) (0x42a0), p->entity_index, (p->gender == 0) ? 0x11b : 0x125, p->entity_index);
+				if (p->gender == 0) {
+					title = 0x11b;
+				}
+				else {
+					title = 0x125;
+				}
+				io_AppendText((char*) (0x42a0), p->entity_index, title, p->entity_index);
 			}
 			else if (((HE_ACTION_RECORD*) obj)->f_ac.u8[0] != 2) {
 				io_AppendText(

@@ -4,97 +4,98 @@
 #include "Develop/rebrew_globals.h"
 /* clang-format on */
 
-/* DATA TODO: native .data tables 0x875360 (25 dwords, item kind to building
- * index), 0x919f80 (732 dwords, per item best building index). */
-#define KIND_BUILDING ((int*) 0x875360)
-#define ITEM_BEST ((int*) 0x919f80)
-#define BUILDING_COUNT 0x58
-#define BUILDING_STRIDE 0x24d
-#define ITEM_STRIDE 0x41
-#define ITEM_COUNT 0x2dc
-
-/* Builds the item to building assignment tables. */
-/* ADDRESS: GOLD 0x004fe370 */
+extern int g_875380;
+extern int g_87537c;
+extern int g_875378;
+extern int g_875388;
+extern int g_875398;
+extern int g_87539c;
+extern int g_8753a0;
+extern int g_87538c;
+extern int g_875390;
+extern int g_875384;
 /* ADDRESS: GOLDDE 0x004fe370 */
+/* ADDRESS: GOLD 0x004fe370 */
 void gm_InitItemBuildingMap(void)
 {
-	unsigned char* p;
-	unsigned char* q;
+	int kind;
 	int i;
-	int j;
 	int k;
-	int last;
-	int pos;
+	int prev;
+	unsigned char* bld;
+	int count;
 	int run;
-	int key;
-	int key2;
-	int base;
-	int idx;
-	unsigned short id;
-	unsigned short* ids;
+	int type;
+	int j;
+	unsigned char* r;
+	unsigned char* t;
+	int id;
+	int tgt;
+	int cnt;
+	int n;
 
-	memset(KIND_BUILDING, 0, 25 * sizeof(int));
-	for (i = 0; i < ITEM_COUNT; i++) {
-		ITEM_BEST[i] = BUILDING_COUNT;
-	}
-	p = (unsigned char*) g_entity_type_table;
-	pos = 0;
 	run = 0;
-	KIND_BUILDING[8] = 0x2f;
-	KIND_BUILDING[7] = 0x32;
-	KIND_BUILDING[6] = 0x29;
-	KIND_BUILDING[10] = 0x21;
-	KIND_BUILDING[14] = 0x1e;
-	KIND_BUILDING[15] = 0x1f;
-	KIND_BUILDING[16] = 0x20;
-	KIND_BUILDING[11] = 0x17;
-	KIND_BUILDING[12] = 0x35;
-	KIND_BUILDING[9] = 0x14;
-	last = BUILDING_COUNT;
-	pos = 0;
-	for (i = 0; i < BUILDING_COUNT; i++, p += BUILDING_STRIDE) {
-		key = p[0];
-		if (key != last) {
-			pos = 0;
-			last = key;
+	count = 0;
+	memset((void*) 0x875360, 0, 0x64);
+	for (n = 0; n < 0x2dc; n++) {
+		((int*) 0x919f80)[n] = 0x58;
+	}
+	g_875380 = 0x2f;
+	g_87537c = 0x32;
+	g_875378 = 0x29;
+	g_875388 = 0x21;
+	g_875398 = 0x1e;
+	g_87539c = 0x1f;
+	g_8753a0 = 0x20;
+	g_87538c = 0x17;
+	g_875390 = 0x35;
+	g_875384 = 0x14;
+	prev = 0x58;
+	i = 0;
+	bld = (unsigned char*) g_entity_type_table;
+	for (; i < 0x58; i++, bld += 0x24d) {
+		type = bld[0];
+		if (type != prev) {
 			run = 0;
-			if (i < BUILDING_COUNT) {
-				for (j = i, q = p; j < BUILDING_COUNT && q[0] == key; q += BUILDING_STRIDE, run++, j++)
-					;
+			prev = type;
+			count = 0;
+			if (i < 0x58) {
+				for (j = i, r = bld; j < 0x58 && r[0] == type; j++, r += 0x24d) {
+					count++;
+				}
 			}
 		}
 		else {
-			pos++;
+			run++;
 		}
-		ids = (unsigned short*) (p + 0x23);
-		for (k = 0; k < p[0x22]; k++, ids++) {
-			id = *ids;
-			if (id == 0xffff) {
-				continue;
-			}
-			idx = id & 0x7fff;
-			base = KIND_BUILDING[(unsigned char) g_item_def_table[idx * ITEM_STRIDE + 0x21]];
-			key2 = ((unsigned char*) g_entity_type_table + base * BUILDING_STRIDE)[0];
-			key = 0;
-			if (base < BUILDING_COUNT) {
-				for (j = base, q = (unsigned char*) g_entity_type_table + base * BUILDING_STRIDE;
-					 j < BUILDING_COUNT && q[0] == key2;
-					 key++, j++, q += BUILDING_STRIDE)
-					;
-			}
-			base += key * pos / run;
-			if (base < ITEM_BEST[idx]) {
-				ITEM_BEST[idx] = base;
+		k = 0;
+		if (bld[0x22] > 0) {
+			for (r = bld + 0x23; k < (int) bld[0x22]; k++, r += 2) {
+				if (*(unsigned short*) r != 0xffff) {
+					id = *(unsigned short*) r & 0x7fff;
+					tgt = ((int*) 0x875360)[(unsigned char) g_item_def_table[id * 0x41 + 0x21]];
+					kind = ((unsigned char*) g_entity_type_table)[tgt * 0x24d];
+					cnt = 0;
+					if (tgt < 0x58) {
+						while (tgt + cnt < 0x58 && ((unsigned char*) g_entity_type_table)[(tgt + cnt) * 0x24d] == kind) {
+							cnt++;
+						}
+					}
+					tgt += cnt * run / count;
+					if (tgt < ((int*) 0x919f80)[id]) {
+						((int*) 0x919f80)[id] = tgt;
+					}
+				}
 			}
 		}
 	}
-	p = (unsigned char*) ITEM_BEST;
-	q = (unsigned char*) g_item_def_table + 0x21;
-	while ((int) p < (int) ITEM_BEST + ITEM_COUNT * sizeof(int)) {
-		if (((int*) p)[0] == BUILDING_COUNT) {
-			((int*) p)[0] = KIND_BUILDING[(unsigned char) *q];
+	r = (unsigned char*) 0x919f80;
+	t = (unsigned char*) g_item_def_table + 0x21;
+	do {
+		if (*(int*) r == 0x58) {
+			*(int*) r = ((int*) 0x875360)[*t];
 		}
-		p += sizeof(int);
-		q += ITEM_STRIDE;
-	}
+		r += 4;
+		t += 0x41;
+	} while ((int) r < 0x919f80 + 0x2dc * 4);
 }

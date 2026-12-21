@@ -301,6 +301,7 @@ void ch_AssignHeadIcon(unsigned short*);
  * Matches the reference (1002 bytes).  The inline comments at each block say
  * which spelling is load-bearing. */
 /* ADDRESS: SERVERDE 0x1000b0d0 */
+/* ADDRESS: GOLDTL 0x004ee290 */
 /* ADDRESS: GOLDDETL 0x004da6d0 */
 unsigned int ahm_ExAllocAlchemist(int cmd_payload)
 {
@@ -318,7 +319,11 @@ unsigned int ahm_ExAllocAlchemist(int cmd_payload)
 	int one;
 	int minus_one;
 	int i;
+#if defined(REBREW_SERVER)
 	unsigned short kind;
+#else
+	unsigned char kind;
+#endif
 
 	building_id = *(int*) (cmd_payload + 8);
 	gm_ResolveEntityById(&dynamic, 0, 0, building_id);
@@ -402,9 +407,14 @@ unsigned int ahm_ExAllocAlchemist(int cmd_payload)
 	 * drops below the `mov dl,1`, as at 0x1000bf09.  Through the symbol it
 	 * outranks the `1` and issues first. */
 	{
+#if defined(REBREW_SERVER)
 		int live = gm_ActiveCharacterCount + 1;
+#else
+		int live;
+#endif
 		int seq;
 		one = 1;
+#if defined(REBREW_SERVER)
 		*(unsigned short*) slot = (unsigned short) slot_index;
 		gm_ActiveCharacterCount = live;
 		*(int*) (slot + 0x170) = (int) dynamic;
@@ -413,6 +423,14 @@ unsigned int ahm_ExAllocAlchemist(int cmd_payload)
 		*(char*) (slot + 2) = 0;
 		*(int*) (slot + 4) = seq;
 		gm_NextObjectId = seq + 1;
+#else
+		*(int*) (slot + 0x170) = (int) dynamic;
+		*(int*) (slot + 0x16c) = (int) dynamic;
+		gm_ActiveCharacterCount++;
+		*(unsigned short*) slot = (unsigned short) slot_index;
+		*(int*) (slot + 4) = gm_NextObjectId;
+		*(char*) (slot + 2) = 0;
+#endif
 	}
 
 	*(int*) (slot + 0x1f0) = 0;
@@ -421,6 +439,9 @@ unsigned int ahm_ExAllocAlchemist(int cmd_payload)
 	*(char*) (slot + 0x216) = 0;
 	*(char*) (slot + 0x217) = 0;
 	*(char*) (slot + ENTITY_METHOD_ELIGIBILITY_OFFSET) = (char) one;
+#if !defined(REBREW_SERVER)
+	gm_NextObjectId++;
+#endif
 	*(int*) (slot + 0x1e4) = 0x3f800000;
 	/* The +8 store goes before the cmd_payload read: that read may alias the
 	 * slot stores, so it stays after them (`movzx cx` at 0x1000bf6e).  The
@@ -541,10 +562,7 @@ unsigned int ahm_ExAllocAlchemist(int cmd_payload)
 	/* The client re-registers the slot with the building it belongs to and then
 	 * releases the query record; the server reference has neither the query nor
 	 * the two calls, and its body is 80 bytes shorter. */
-	{
-		int building_ref = *(int*) ((char*) dynamic + 0x5d);
-		query_result = (int*) gm_ff_Objekt(building_ref, 1, 0, 0x24b);
-	}
+	query_result = (int*) gm_ff_Objekt(*(int*) ((char*) dynamic + 0x5d), 1, 0, 0x24b);
 	init_SpawnBuildingCharacter(
 		*(int*) (slot + 4),
 		*(int*) ((char*) dynamic + 1),

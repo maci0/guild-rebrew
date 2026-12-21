@@ -19,9 +19,10 @@ unsigned char* gv_FindLowestCostSlot(char* e, unsigned char lim);
 int gm_GetEntitySlotIndex(char* a, void* e);
 void cm_SendCopyEntityData(int packet);
 
+/* ADDRESS: GOLD 0x00483d20 */
+/* ADDRESS: GOLDDE 0x00483d30 */
 /* ADDRESS: GOLDTL 0x004831f0 */
 /* ADDRESS: GOLDDETL 0x004721a0 */
-/* ADDRESS: GOLDDE 0x00483d30 */
 void ai_StartGrabpflege(char* obj)
 {
 	char* e;
@@ -31,7 +32,6 @@ void ai_StartGrabpflege(char* obj)
 	char* q;
 	char* r;
 	int mode;
-	char s[0xf8];
 
 	mode = gm_GameTime.b;
 	if ((short) mode != 7 && (short) mode != 0xc && (short) mode != 0x12) {
@@ -73,6 +73,7 @@ void ai_StartGrabpflege(char* obj)
 	}
 	if (found != 0) {
 		{
+			char s[0xf8];
 			BUILDING_RECORD* c;
 
 			memset(s, 0, sizeof(s));

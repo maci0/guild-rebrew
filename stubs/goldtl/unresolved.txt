@@ -15634,3 +15634,10 @@ DINPUT.lib(dilib1.obj) : error LNK2001: unresolved external symbol _GUID_XAxis
 ai_RollWirtshausDice.c.obj : error LNK2001: unresolved external symbol _g_6641e8
 gm_FindNextQueryItem.c.obj : error LNK2001: unresolved external symbol _g_8f94fc
 gm_FindNextQueryItem.c.obj : error LNK2001: unresolved external symbol _g_8f9500
+evt_AllocScriptEngineBuffers.c.obj : error LNK2001: unresolved external symbol _g_014cb3a0
+evt_AllocScriptEngineBuffers.c.obj : error LNK2001: unresolved external symbol _g_014cb3d0
+evt_AllocScriptEngineBuffers.c.obj : error LNK2001: unresolved external symbol _g_014cb3e0
+evt_AllocScriptEngineBuffers.c.obj : error LNK2001: unresolved external symbol _g_014cb3f0
+evt_AllocScriptEngineBuffers.c.obj : error LNK2001: unresolved external symbol _g_014cb400
+evt_AllocScriptEngineBuffers.c.obj : error LNK2001: unresolved external symbol _g_014cb410
+evt_AllocScriptEngineBuffers.c.obj : error LNK2001: unresolved external symbol _g_014cb420
