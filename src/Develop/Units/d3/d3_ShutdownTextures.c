@@ -5,7 +5,7 @@
 extern char* d3_TextureBank;
 extern unsigned int d3_TextureBankCount;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int d3_TextureScrollUOffsets[32];
+extern float d3_TextureScrollUOffsets[32];
 extern int d3_NextTextureId;
 extern int d3_TextureScrollLastTick;
 extern int d3_TextureReloadResetState;
@@ -63,12 +63,10 @@ void d3_ShutdownTextures(void)
 	/* clang-format on */
 #endif
 	d3_TextureCount = 0;
-	/* The scroll offsets hold floats (d3_UpdateTextureScrollOffsets);
-	 * d3_object.h still types them int. */
-	((float*) d3_TextureScrollUOffsets)[3] = 0.0f;
-	((float*) d3_TextureScrollUOffsets)[2] = 0.0f;
-	((float*) d3_TextureScrollUOffsets)[1] = 0.0f;
-	((float*) d3_TextureScrollUOffsets)[0] = 0.0f;
+	d3_TextureScrollUOffsets[3] = 0.0f;
+	d3_TextureScrollUOffsets[2] = 0.0f;
+	d3_TextureScrollUOffsets[1] = 0.0f;
+	d3_TextureScrollUOffsets[0] = 0.0f;
 	d3_NextTextureId = 0;
 	d3_TextureScrollLastTick = gm_GameTicks;
 	d3_TextureReloadResetState = 0;
