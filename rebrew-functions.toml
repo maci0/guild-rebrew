@@ -704853,11 +704853,12 @@ file = "src/Develop/Units/d3/d3_UpdateFloorLighting.c"
 symbol = "_d3_UpdateFloorLighting"
 name = "d3_UpdateFloorLighting"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T12:08:09+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "1744/1814 B, 170 positional. The 13 float-to-int conversions are an inlined hand-written helper, not C casts: native spills the destination pointer and the value (lea eax,[ebp-4]; mov [ebp-0x48],eax; fstp [ebp-0x44]; fld [ebp-0x44]; mov edx,[ebp-0x48]; fistp dword ptr [edx]) into red/grn/blu at ebp-4/-8/-0xc, where this build calls _ftol. An __inline helper with __asm { fld f; mov edx, out; fistp dword ptr [edx] } reproduces that sequence exactly (frame 0x6c vs native 0x70, 1865 B, aligned 215 -> 220, sim 38.0) but needs a docs/handwritten-asm.md entry and is not kept. Native also keeps shade in a frame float (ebp-0x14) and 0xff in ebx. The lightMask field-access spelling compiles identically."
 similarity = 38.634321
+blocker_delta = 70
 
 ["GOLDTL.0x0043ef20".verification]
 source_hash = "76480421f965b3aa857aa4c411b27ff50f3e65236a07dfe70d9e0b72eb221152"
