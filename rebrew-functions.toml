@@ -928911,29 +928911,29 @@ updated_at = "2026-12-01T03:37:12+00:00"
 status = "SIZE_MISMATCH"
 blocker = "SIZE_MISMATCH, obj 4008 vs native 3794 (+214), match 290/4008, 9 relocs. First divergence offset 0x4c (0x5b78cc): native 'or ebp,0xffffffff' vs 'or edi,0xffffffff'. Root cause: native keeps the window handle in a callee-saved register (EDI in the header/row-fill region, ESI in the dialog loop, reloading only at 0x5b7b6b and 0x5b7d04); this build reloads f.win from its frame slot at every use, so EDI is free and takes the -1 common subexpression, and every later region inherits a different register assignment (1143 insns vs 1068). Making win a local char* makes the pointer promotable but costs 4 frame bytes (chkstk 0x1110 vs 0x110c) and lowers match. Kept: separate double for (tv+128.0)*100.0 then *1/255 (native fadd 128.0, fmul 100.0, fmul 1/255; source previously folded to one 0.39215686 fmul), unsigned char compares at 0x14cf950 (0xcd and 0xcb) and obj+0x165 (native byte compares; signed char made the 0xcd test impossible), and a dword copy into msg+0x58 (native mov eax,[obj+4]; mov [msg+0x58],eax; source stored one truncated byte)."
 blocker_delta = 214
-similarity = 58.892921
+similarity = 60.435571
 
 ["GOLDTL.0x005b7880".verification]
-source_hash = "11290c21ac313709d62b5c8e8fcbe94c0213c5477f3f381f4d4573e51b851650"
+source_hash = "b33f6d12dfe8ad171291a63d04d47042697191f57396047cee051ac39690f860"
 reference_hash = "066d956be0d2df38cf99af278fd7c9a2ffef443c532f49d0b236f55f25d3628b"
 reference_size = "3794"
-headers_hash = "32629f7e2cfbac682c9ccc7fe6fd6808bf756a38aa33882d66c97d4b3b5b084a"
-compiler_hash = "8b45d9356fbace57247f16397f42fcf78931d53da0b3c75f63e180c7864ea502"
+headers_hash = "8e3777d0fbee09d134d0bde2df6851cf6d58b9eb3487264a1e55460db788bdc2"
+compiler_hash = "eb1d666b801c94e77b6791921ac822e39d1fae0d953ff85eb03b3472dfc54dc6"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x5b7880"
 context_hash = ""
 defines = "(none)"
-input_hash = "2c7c858b939ebe43933279ee46072950d3a04ff75013178fd95e56fe4ee92bd6"
-aligned_pairs = 649
+input_hash = "51f1be97b02dce7ea91c65f168dce10261a3c85a4d2e56adcfd42899d0aa5dfa"
+aligned_pairs = 666
 target_instructions = 1068
 candidate_instructions = 1136
-hunks = 227
-similarity = 58.892921
+hunks = 222
+similarity = 60.435571
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-19T07:45:49+00:00"
+measured_at = "2026-12-21T11:01:17+00:00"
 
 ["GOLDTL.0x0054ac70"]
 size = 1209
@@ -1008312,31 +1008312,31 @@ kind = "FUNCTION"
 symbol = "_d2_RunSoeldnerbuchDialog"
 size = 3794
 status = "SIZE_MISMATCH"
-similarity = 58.892921
+similarity = 60.435571
 updated_by = "rehome"
 updated_at = "2026-12-01T03:37:12+00:00"
 
 ["GOLDDETL.0x0059a080".verification]
-source_hash = "11290c21ac313709d62b5c8e8fcbe94c0213c5477f3f381f4d4573e51b851650"
+source_hash = "b33f6d12dfe8ad171291a63d04d47042697191f57396047cee051ac39690f860"
 reference_hash = "52c594f8407a23c25c32876530dfbab1abab4a13bf649b10a51a16e7f22e119e"
 reference_size = "3794"
-headers_hash = "32629f7e2cfbac682c9ccc7fe6fd6808bf756a38aa33882d66c97d4b3b5b084a"
-compiler_hash = "8b45d9356fbace57247f16397f42fcf78931d53da0b3c75f63e180c7864ea502"
+headers_hash = "8e3777d0fbee09d134d0bde2df6851cf6d58b9eb3487264a1e55460db788bdc2"
+compiler_hash = "eb1d666b801c94e77b6791921ac822e39d1fae0d953ff85eb03b3472dfc54dc6"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x59a080"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "0256dbff64fdced008a0387659c8af54ad6e864a21f6c27103d3fadc728c56c4"
-aligned_pairs = 649
+input_hash = "25e95911111399b329549b8d2dc8adf1fa0c171ec550534f352e17ecebd78c30"
+aligned_pairs = 666
 target_instructions = 1068
 candidate_instructions = 1136
-hunks = 227
-similarity = 58.892921
+hunks = 222
+similarity = 60.435571
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-19T07:46:02+00:00"
+measured_at = "2026-12-21T11:01:28+00:00"
 
 ["GOLDDETL.0x005a19c0"]
 file = "src/Develop/Units/d2.v1/d2_RunSpionageDialog.c"
