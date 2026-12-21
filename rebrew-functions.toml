@@ -668395,33 +668395,32 @@ file = "src/Develop/DieGildeAddOn/game/ai_EvalBlackjackAction.c"
 symbol = "_ai_EvalBlackjackAction"
 name = "ai_EvalBlackjackAction"
 kind = "FUNCTION"
-updated_by = "verify"
-updated_at = "2026-12-13T04:22:21+00:00"
-status = "NEAR_MATCHING"
-blocker = "Application code — pending per-function decompilation"
-similarity = 82.550335
+updated_by = "test"
+updated_at = "2026-12-21T04:39:28+00:00"
+status = "RELOC"
+similarity = 94.630872
 
 ["GOLDTL.0x00492e50".verification]
-source_hash = "60d43f765e03482aafe3b4bb196f2fc886b2714db2b055b2bbd917e94f1dcdcf"
+source_hash = "ffa231ba10e1bb67ea1804e6b28b3a3741f10e5aee89de348e330de59b750359"
 reference_hash = "6d70b242022e7eb5b4696fc9e3975021109c40bab50de6e326abc4f184303c77"
 reference_size = "432"
 headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "25e24a11a6cd5e355db4a8659ed904f1b50526b54c1d9327a9484b03d409319e"
+compiler_hash = "0ff73dedfbfdae7275d853c0cbb30f44be1344e3a6d0f3b7014af3ded3f09394"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x492e50"
 context_hash = ""
 defines = "(none)"
-input_hash = "08a09b1c6821fae468b730c22664cb9ba746ba495c4e114416a1aca9731354ab"
-aligned_pairs = 123
+input_hash = "8c6bdd083a5bd54b8cc9cf22a0d5128b17ffc69fffe1094f1485ede67001f6f2"
+aligned_pairs = 141
 target_instructions = 149
 candidate_instructions = 149
-hunks = 16
-similarity = 82.550335
-writer = "verify"
-status = "NEAR_MATCHING"
-measured_at = "2026-12-13T04:22:21+00:00"
+hunks = 1
+similarity = 94.630872
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-21T04:39:28+00:00"
 
 [["GOLDTL.0x00492e50".status_history]]
 old_status = "STUB"
@@ -668434,6 +668433,12 @@ old_status = "SIZE_MISMATCH"
 new_status = "NEAR_MATCHING"
 changed_at = "2026-12-13T04:22:21.681072+00:00"
 updated_by = "verify"
+
+[["GOLDTL.0x00492e50".status_history]]
+old_status = "NEAR_MATCHING"
+new_status = "RELOC"
+changed_at = "2026-12-21T04:39:28.317614+00:00"
+updated_by = "test"
 ["GOLDTL.0x004f4f60"]
 size = 424
 file = "src/Develop/DieGildeAddOn/game/gm_TryRecordCrime.c"
@@ -795573,36 +795578,36 @@ symbol = "_gm_ApplyRandomEntityDefect"
 kind = "FUNCTION"
 ["GOLD.0x00493880"]
 size = 432
-updated_by = "verify"
-updated_at = "2026-12-13T04:22:26+00:00"
+updated_by = "test"
+updated_at = "2026-12-21T04:39:38+00:00"
 file = "src/Develop/DieGildeAddOn/game/ai_EvalBlackjackAction.c"
 name = "ai_EvalBlackjackAction"
 symbol = "_ai_EvalBlackjackAction"
 kind = "FUNCTION"
-status = "NEAR_MATCHING"
-similarity = 82.550335
+status = "RELOC"
+similarity = 94.630872
 
 ["GOLD.0x00493880".verification]
-source_hash = "60d43f765e03482aafe3b4bb196f2fc886b2714db2b055b2bbd917e94f1dcdcf"
+source_hash = "ffa231ba10e1bb67ea1804e6b28b3a3741f10e5aee89de348e330de59b750359"
 reference_hash = "c6677e8218a6469cddbfadb40348db86f8e033e78b498218547d9d7d6f68edb2"
 reference_size = "432"
 headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "94a7f5b485ab16f72ae9da5f6ead0300d8bbd387ac1de9dcd47cfdab0db0c8fa"
+compiler_hash = "ba799c2404ec1dbbb0272f7075408fe2eeb53e89337bf3c778619466d27ba49f"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x493880"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "f1d905fc7e9deb82e071bd251fda126cc3384ace2bc93462e7c8f32ff413bb7e"
-aligned_pairs = 123
+input_hash = "7814f99fa1f95e565e27e7ff6263f7fabe0189a58c078d28c6f0a6aa710553cd"
+aligned_pairs = 141
 target_instructions = 149
 candidate_instructions = 149
-hunks = 16
-similarity = 82.550335
-writer = "verify"
-status = "NEAR_MATCHING"
-measured_at = "2026-12-13T04:22:26+00:00"
+hunks = 1
+similarity = 94.630872
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-21T04:39:38+00:00"
 
 [["GOLD.0x00493880".binding_history]]
 action = "retire"
@@ -795675,6 +795680,12 @@ old_status = "SIZE_MISMATCH"
 new_status = "NEAR_MATCHING"
 changed_at = "2026-12-13T04:22:26.419152+00:00"
 updated_by = "verify"
+
+[["GOLD.0x00493880".status_history]]
+old_status = "NEAR_MATCHING"
+new_status = "RELOC"
+changed_at = "2026-12-21T04:39:38.780997+00:00"
+updated_by = "test"
 ["GOLD.0x0056aa50"]
 size = 423
 updated_by = "test"
@@ -976965,39 +976976,44 @@ name = "ai_EvalBlackjackAction"
 kind = "FUNCTION"
 symbol = "_ai_EvalBlackjackAction"
 size = 432
-status = "NEAR_MATCHING"
-similarity = 83.108108
-updated_by = "verify"
-updated_at = "2026-12-13T04:22:30+00:00"
+status = "RELOC"
+similarity = 95.27027
+updated_by = "test"
+updated_at = "2026-12-21T04:39:51+00:00"
 
 ["GOLDDETL.0x00481d00".verification]
-source_hash = "60d43f765e03482aafe3b4bb196f2fc886b2714db2b055b2bbd917e94f1dcdcf"
+source_hash = "ffa231ba10e1bb67ea1804e6b28b3a3741f10e5aee89de348e330de59b750359"
 reference_hash = "a7bc7ddb769ceca846f8a7ecf7d2636a613aa87a769fdcaa4f6f02dcb9ca65a9"
 reference_size = "432"
 headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "25e24a11a6cd5e355db4a8659ed904f1b50526b54c1d9327a9484b03d409319e"
+compiler_hash = "0ff73dedfbfdae7275d853c0cbb30f44be1344e3a6d0f3b7014af3ded3f09394"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x481d00"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "3394c68d4d19aaa5eabb5204bc1f564c7525bc47f9a93fb0e18d433d334bf555"
-aligned_pairs = 123
+input_hash = "40a2e883b55fccb76222e47062ee6d993967b8a53dd9fb9b31b3c5f2682b788d"
+aligned_pairs = 141
 target_instructions = 147
 candidate_instructions = 149
-hunks = 16
-similarity = 83.108108
-writer = "verify"
-status = "NEAR_MATCHING"
-measured_at = "2026-12-13T04:22:30+00:00"
-
+hunks = 1
+similarity = 95.27027
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-21T04:39:51+00:00"
 
 [["GOLDDETL.0x00481d00".status_history]]
 old_status = "SIZE_MISMATCH"
 new_status = "NEAR_MATCHING"
 changed_at = "2026-12-13T04:22:30.124914+00:00"
 updated_by = "verify"
+
+[["GOLDDETL.0x00481d00".status_history]]
+old_status = "NEAR_MATCHING"
+new_status = "RELOC"
+changed_at = "2026-12-21T04:39:51.809611+00:00"
+updated_by = "test"
 ["GOLDDETL.0x00492af0"]
 file = "src/Develop/DieGildeAddOn/game/ai_EvalRecipePriceRatios.c"
 name = "ai_EvalRecipePriceRatios"
