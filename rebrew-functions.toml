@@ -235327,13 +235327,15 @@ measured_at = "2026-12-12T00:55:26+00:00"
 ["GOLDTL.0x004c7c50"]
 size = 2061
 status = "NEAR_MATCHING"
-updated_by = "verify"
-updated_at = "2026-10-29T11:21:26+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T11:04:53+00:00"
 file = "src/Develop/DieGildeAddOn/command/command.c"
 symbol = "_cm_ExSellObjekt"
 kind = "FUNCTION"
 name = "cm_ExSellObjekt"
 similarity = 91.424521
+blocker = "Client (non-server) branch. Native lays the gm_AllocObjekt failure return inline (test ebx,ebx; jne continue; epilogue) and the AllocRaum arm's dest_existing_entity==0 test jumps back to it (je); the stored goto alloc_failed spelling puts the shared epilogue in the AllocRaum arm instead. Writing the client arm like the server (if (dest_existing_entity != 0) { AllocRaum; if (!obj) return 1; } else return 1;) and dropping alloc_failed gives the native layout: aligned 645 -> 654 of 706, but 2063 vs 2061 bytes, from three register-copy flips: native pushes dest_existing_entity directly to gm_AllocRaum (push eax; push ecx) where ours copies (mov eax,ecx; push eax); native copies dest_dynamic_entity before the 0x1db/0x1dc test (mov edx,eax; mov ax,[edx]) and not source_dynamic_entity in the notify test, ours the reverse. Inert on top of that: else-if chain instead of the goto notify_local_seller credit block, rebrew-sr decl swaps (615 compiles). Not kept because the status would fall NEAR_MATCHING -> SIZE_MISMATCH. server.dll could not be measured on the p2 VM (no msvc-6.0-sp5 image); the edit is client-only."
+blocker_delta = 2
 
 ["GOLDTL.0x004c7c50".verification]
 source_hash = "27f3ba48839a9c61b213258c93c0b281bc7a4e2ac7e215f341195b69d3c26392"
@@ -638498,32 +638500,33 @@ file = "src/Develop/DieGildeAddOn/loadsave/loadsave_c/ls_LoadCharacter.c"
 symbol = "_ls_LoadCharacter"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-18T02:44:59+00:00"
+updated_at = "2026-12-21T11:12:22+00:00"
 status = "SIZE_MISMATCH"
-blocker = "C compiles to 1909 bytes against native 1915; 346 structural and 2 register differences, first at +0x28 (native `mov dword ptr [esp + 0x34], eax`, ours `mov dword ptr [esp + 0x30], eax`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
-similarity = 95.961227
+blocker = "1917 vs 1915 after the else-if re-read fix. Remaining: (1) action-queue relink loop: native keeps the type byte in bl, indexes ch_ActionDefinitions with mov eax,ebx; and eax,0xff, keeps i in [esp+0x14] and reloads mov al,[edi+9] for the 0x33/0x2d tests after the rec[9] = 0 store; ours spills type to [esp+0x20] and compares bl. Reading *(unsigned char*)(rec+9) at the two tests (keeping type for the index and sprintf) gives 1908 with i in ebp and type fully on the stack; reading the byte everywhere gives 1900. (2) frame: total and alloc slots swapped (native total esp+0x34, alloc esp+0x20); declaration order is inert. Merging list and the last loop's i into one int iterator is inert. rebrew-sr v0.83 (size, reg-wall, nudges, source-fixes, 760 compiles) found nothing."
+similarity = 96.129032
+blocker_delta = 2
 
 ["GOLDTL.0x005238c0".verification]
-source_hash = "6c877bedbfaf0f2175070b2f7d07969d329b017b91afbc37e99d559930ff9aeb"
+source_hash = "23e0b552b60f55bab578e8357b5e952475fe13bb96347918a10ef257f55d54af"
 reference_hash = "a0af1a49fb5b441cc987bb88acb3de99a1b9c71d73735e02533d8b0b0ec562c2"
 reference_size = "1915"
-headers_hash = "1d9ddbe50511f38f2a9d8ca52382818b0a9ea8198588c8db24975588aeba5131"
-compiler_hash = "4b2eb9d7057f88570ec67d402763fb6dcf41ba105d1ea4736b7dc72aa1743e78"
+headers_hash = "59d20d09e7e5c19b1566fbd626f37f8e39071083c9affd810a751d9ee52145f0"
+compiler_hash = "70851b2e440302ec1660d3c877af6d6b87923639ef86b4ecd6eb77d5bb1b4263"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x5238c0"
 context_hash = ""
 defines = "(none)"
-input_hash = "89d675213e2e57afc5774ef111f9ab0a7ea575d76118ac121785edb444336454"
-aligned_pairs = 594
+input_hash = "61b9b37f23cc0aae240f2ad37be14a0f3e3c7af41b7699ebb8831878ae6ac80f"
+aligned_pairs = 596
 target_instructions = 621
-candidate_instructions = 617
-hunks = 24
-similarity = 95.961227
+candidate_instructions = 619
+hunks = 23
+similarity = 96.129032
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-18T00:37:03+00:00"
+measured_at = "2026-12-21T11:11:53+00:00"
 
 [["GOLDTL.0x005238c0".status_history]]
 old_status = "STUB"
@@ -887623,29 +887626,29 @@ name = "ls_LoadCharacter"
 symbol = "_ls_LoadCharacter"
 kind = "FUNCTION"
 status = "SIZE_MISMATCH"
-similarity = 95.961227
+similarity = 96.129032
 
 ["GOLD.0x0051e930".verification]
-source_hash = "6c877bedbfaf0f2175070b2f7d07969d329b017b91afbc37e99d559930ff9aeb"
+source_hash = "23e0b552b60f55bab578e8357b5e952475fe13bb96347918a10ef257f55d54af"
 reference_hash = "e6789a619c25e85c0db6bebbce6ad0a946fe6353b913ebfbee098edf304e503b"
 reference_size = "1915"
-headers_hash = "1d9ddbe50511f38f2a9d8ca52382818b0a9ea8198588c8db24975588aeba5131"
-compiler_hash = "90f29ab724033dc353d4aea7a9ff13590b28428abf379dd490a7131d7ff82849"
+headers_hash = "59d20d09e7e5c19b1566fbd626f37f8e39071083c9affd810a751d9ee52145f0"
+compiler_hash = "1f81f45e6ca5a5d6761849cf568caf4b9ce9c59e1a5c775a4eee004d9ff28bdd"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x51e930"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "1eaf31c34a442b9316aa6037532a47d731efd9c3e5a7d36e8452c802ad69bc78"
-aligned_pairs = 594
+input_hash = "856de897fcb9985b1bedd7d75a3c6d247cfcdbf14273d502db054c098dbaa80c"
+aligned_pairs = 596
 target_instructions = 621
-candidate_instructions = 617
-hunks = 24
-similarity = 95.961227
+candidate_instructions = 619
+hunks = 23
+similarity = 96.129032
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-18T00:37:32+00:00"
+measured_at = "2026-12-21T11:11:57+00:00"
 
 [["GOLD.0x0051e930".binding_history]]
 action = "retire"
@@ -902636,10 +902639,10 @@ file = "src/Develop/DieGildeAddOn/game/init_SetPflanzenMap.c"
 name = "init_SetPflanzenMap"
 symbol = "_init_SetPflanzenMap"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-12-21T08:15:22+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T11:00:46+00:00"
 status = "SIZE_MISMATCH"
-blocker = "final pos[2] block scheduling differs: call-arg pushes hoisted before fild/fadd/fstp; folded add edx,dword ptr [eax+0x10] vs native mov+add; 544 vs 546 bytes. Comma form was 564. Plain iv forms all shift pushes early. GOLDDETL twin same delta."
+blocker = "final pos[2] block scheduling differs: candidate zeroes ecx for the third height byte at the end of the pos[1] block (xor ecx,ecx before fild) and so folds add edx,dword ptr [eax+0x10]; native zeroes ecx after the add and loads the height pointer into edi (dead after imul), then keeps push edx/push ebx after the last fstp; 544 vs 546. Comma form was 564. Byte-identical (inert) on 2026-12-21: pos[2] = pos[2] + ..., operand swap float*int, a separate local for the third read, &pos[0], unsigned char* data pointer spellings (*(data + w*y + x), data[w*y + x]), a typed PLANT_MAP struct with x/y locals. rebrew-sr v0.83 unblock (size objective, nudges, source-fixes, 720 compiles) found nothing. GOLDDETL twin same delta."
 similarity = 96.338028
 blocker_delta = 2
 moved_from = "src/Develop/DieGildeAddOn/auxillary/init_SetPflanzenMap.c"
@@ -935248,11 +935251,11 @@ file = "src/Develop/Units/d3/d3_DisplaySetupDlgProc.c"
 symbol = "_d3_DisplaySetupDlgProc@16"
 name = "d3_DisplaySetupDlgProc"
 kind = "FUNCTION"
-updated_by = "verify"
-updated_at = "2026-12-13T04:22:20+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T10:56:19+00:00"
 status = "NEAR_MATCHING"
-blocker = "Dialog procedure (window-procedure slot registered at 0x41ada1). Verified dispatch: WM_CLOSE 0x10 -> 0x41b0c6, WM_INITDIALOG 0x110 -> 0x41af56, WM_COMMAND 0x111 with control ids 1 (EndDialog 0x10) and 0x66 (g_6b5dd0 stride-0x508 table walk through 0x6622d8); default returns 0. Body skeleton only: 0x41adc0-0x41b1b1 not transcribed."
-blocker_delta = 1007
+blocker = "Stored source is semantically wrong in the WM_COMMAND 0x66 mode loop: native calls d3_GetFormatBpp(fmt) with one argument (its definition takes one) and reads each 16-byte mode {w,h,?,fmt} through the pointer at adapter+0x504, i.e. sprintf(text, fmt, m[0], m[1], d3_GetFormatBpp(m[3]), d3_GetFormatName(m[3])) with m = *(char**)(table+h*0x508+0x504) + i*0x10. Native buf is char[0x100] (frame 0x304 = i + buf 0x100 + text 0x200). That corrected source (.scratch/dsd_semantic.c in hard/p2-05 notes) matches every block except the 0x66 loop and compiles to 1006 vs 1012: MSVC keeps constant 0 in ebx for the push 0 arguments and merges it with the i*0x10 induction variable (xor ebx,ebx; push ebx), where native pushes immediates, holds the iv in edi (xor edi,edi after the jbe guard) and the mode pointer in ebx. Inert: separate counter j, j+=0x10 iv, separate offset local, struct-typed mode pointer, re-deriving the GetFormatName argument (1014). Kept the stored (wrong) body because the corrected one falls NEAR_MATCHING -> SIZE_MISMATCH."
+blocker_delta = 6
 similarity = 81.931464
 
 ["GOLDTL.0x0041adc0".verification]
@@ -1058643,31 +1058646,31 @@ kind = "FUNCTION"
 symbol = "_ls_LoadCharacter"
 size = 1915
 status = "SIZE_MISMATCH"
-similarity = 95.961227
+similarity = 96.129032
 updated_by = "verify"
 updated_at = "2026-11-28T15:52:59+00:00"
 
 ["GOLDDETL.0x0050cb90".verification]
-source_hash = "6c877bedbfaf0f2175070b2f7d07969d329b017b91afbc37e99d559930ff9aeb"
+source_hash = "23e0b552b60f55bab578e8357b5e952475fe13bb96347918a10ef257f55d54af"
 reference_hash = "2244d28e49af967723869b5b04a68eb6a33da074631d9f56e982f06c3dce2c2a"
 reference_size = "1915"
-headers_hash = "1d9ddbe50511f38f2a9d8ca52382818b0a9ea8198588c8db24975588aeba5131"
-compiler_hash = "4b2eb9d7057f88570ec67d402763fb6dcf41ba105d1ea4736b7dc72aa1743e78"
+headers_hash = "59d20d09e7e5c19b1566fbd626f37f8e39071083c9affd810a751d9ee52145f0"
+compiler_hash = "70851b2e440302ec1660d3c877af6d6b87923639ef86b4ecd6eb77d5bb1b4263"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x50cb90"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "aac33c4020a17a1f5f9e1457136ad44dac040910ed1f4a46ce2d2f75358828d8"
-aligned_pairs = 594
+input_hash = "df208a800b942fcb8e606859a082fa921ccba4e3a696f10a1cc59ce2945f8beb"
+aligned_pairs = 596
 target_instructions = 621
-candidate_instructions = 617
-hunks = 24
-similarity = 95.961227
+candidate_instructions = 619
+hunks = 23
+similarity = 96.129032
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-18T00:38:00+00:00"
+measured_at = "2026-12-21T11:12:04+00:00"
 
 ["GOLDDETL.0x0050ecc0"]
 file = "src/Develop/DieGildeAddOn/loadsave/loadsave_c/ls_SendGame.c"
@@ -1249804,31 +1249807,31 @@ kind = "FUNCTION"
 symbol = "_ls_LoadCharacter"
 size = 1915
 status = "SIZE_MISMATCH"
-similarity = 95.961227
+similarity = 96.129032
 updated_by = "verify"
 updated_at = "2026-12-21T08:26:20+00:00"
 
 ["GOLDDE.0x0051e900".verification]
-source_hash = "d749d11124fa00836224d6e90c890b8d115520f188da7808823c276171c6b26b"
+source_hash = "23e0b552b60f55bab578e8357b5e952475fe13bb96347918a10ef257f55d54af"
 reference_hash = "00f4c930abba2054964571d8a553e4df7cab7a911a8fe335ff01da927ae1eaf5"
 reference_size = "1915"
-headers_hash = "c4e1a593d7c927ca31734abfd6e5e88c006310457f4b503ebb1c31e3c908f255"
-compiler_hash = "073be7649a00eec354983f43c3a0ecb9548218a2309cdffda4805efb16472608"
+headers_hash = "59d20d09e7e5c19b1566fbd626f37f8e39071083c9affd810a751d9ee52145f0"
+compiler_hash = "1f81f45e6ca5a5d6761849cf568caf4b9ce9c59e1a5c775a4eee004d9ff28bdd"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x51e900"
 context_hash = ""
 defines = "REBREW_GOLD\u0000REBREW_GOLDDE"
-input_hash = "a3338f142e5984d9eefdbabd1e49b7852e65d35c6b743c6b83ff4ffe24332d50"
-aligned_pairs = 594
+input_hash = "6b9ce2b0c991039e94c67b0d6ae6313921c5b5209c459a68c6fe22d020e2643c"
+aligned_pairs = 596
 target_instructions = 621
-candidate_instructions = 617
-hunks = 24
-similarity = 95.961227
-writer = "verify"
+candidate_instructions = 619
+hunks = 23
+similarity = 96.129032
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-21T08:26:20+00:00"
+writer = "test"
+measured_at = "2026-12-21T11:12:00+00:00"
 
 ["GOLDDE.0x00520a30"]
 file = "src/Develop/DieGildeAddOn/loadsave/loadsave_c/ls_SendGame.c"
