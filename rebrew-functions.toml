@@ -637547,10 +637547,10 @@ name = "ai_CalcMeisterWache"
 file = "src/Develop/DieGildeAddOn/game/ai_CalcMeisterWache.c"
 symbol = "_ai_CalcMeisterWache"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T22:10:34+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T11:41:45+00:00"
 status = "SIZE_MISMATCH"
-blocker = "SIZE_MISMATCH: object 2321B vs 2340B target, 294/2340 bytes exact, 23 relocs. Frame now matches the reference exactly (0x50c: idx1/idx2/dist/count/name at 0x0/0x4/0x8/0xc/0x10, msg[0xf8] at 0x14, buf[0x400] at 0x10c). Fixed against the reference: 0x502cd0 arity 5 (was 4, cleanup 0x14), 0x503fe0 arity 2 (1,6), 0x42e450 return type double and the 0.85 gate as a double with >, ids merged into the 0xf8 packet at +0x38/+0x58/+0x70 instead of a separate int[8], sprintf arities for the two-string messages (missing cand+5) and the gm_GetGebaeudeHauptraum error (no master arg), table index idx1+idx2*8, kind computed once. Residual is codegen shape: the reference keeps meister in EDI and the zero temp in EBX while this build keeps meister in EBX and the zero in EDI, and MSVC lays the city/pruefen/umland packet blocks in the opposite order (umland, pruefen, city vs city, pruefen, umland), so every operand-bearing instruction differs from the prologue on. First divergence at offset 6 (push ebp vs mov ebx,[esp+0x510])."
+blocker = "2338/2340. The first slot scan: native keeps 10 in bl through the loop (left from the earlier calls) and runs the slot pointer unbiased from gm_EntitySlotTable to g_entity_base with a signed jl. Respelling the bound as (int) p < END, an index loop over 0x300 slots, or one && condition gives the right compare but moves count into ebx, frees bl and biases the pointer by +2 (2321-2327 bytes); the current (p + 2) bound keeps bl but biases by +0x184. The bias follows the function-wide register choice, not the loop spelling."
 blocker_delta = 2178
 similarity = 77.785663
 
@@ -692448,10 +692448,10 @@ file = "src/Develop/Units/d2.v1/d2_RunChooseHistoryDialog.c"
 symbol = "_d2_RunChooseHistoryDialog"
 name = "d2_RunChooseHistoryDialog"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T11:41:49+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "1044/1016. Ours keeps constant 1 in esi and spills dlg to [esp+0x14] (frame 0x20); native keeps dlg in esi, pushes 1 as an immediate, has a 0x24 frame (one more spilled local) and tail-merges the three d2_SelectRadioGroup calls after push 2/0/1. Not attempted beyond diagnosis."
 similarity = 80.305343
 
 ["GOLDTL.0x0053dc20".verification]
@@ -695808,10 +695808,10 @@ file = "src/Develop/Units/d3/d3_UpdateAndRenderEffect.c"
 symbol = "_d3_UpdateAndRenderEffect"
 name = "d3_UpdateAndRenderEffect"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-12-01T07:22:29+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T11:41:57+00:00"
 status = "SIZE_MISMATCH"
-blocker = "first-pass semantic body from pseudo: obj 1066 vs 1139, 47/1139 bytes. residual: vtable callback call sites modeled as indirect calls with reconstructed argument lists; the two per-vertex draw branches and color packing are summarized; stack-slot model (0x60 frame, struct at arg+0x310, fields +0xd8/+0x28/+0x2c/+0x30/+0xe8/+0x2fc) is not byte-matched"
+blocker = "1146/1139. Native keeps the effect pointer cursor in [esp+0x74] and adds 0x54 per entry, tests counts against ebp=0 and reads slot pointers through [esp+0x18]; ours holds the cursor in ebx, uses test eax,eax and inlines the per-entry 0x38..0x48 copy before the loop compare. Not attempted beyond diagnosis."
 similarity = 55.647382
 
 ["GOLDTL.0x00452740".verification]
@@ -704554,10 +704554,10 @@ file = "src/Develop/Units/d2.v1/d2_RunChooseCityDialog.c"
 symbol = "_d2_RunChooseCityDialog"
 name = "d2_RunChooseCityDialog"
 kind = "FUNCTION"
-updated_by = "test"
-updated_at = "2026-12-17T03:09:48+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T11:41:41+00:00"
 status = "NEAR_MATCHING"
-blocker = "Application code — pending per-function decompilation"
+blocker = "1778/1778. Frame slots: native puts result/highlight/prev at esp+0x2c/0x30/0x34 in declaration order, ours permutes them; declaration order of the three has no effect (all 6 permutations identical). The hdr->langName fallback copy is an index loop in native (xor eax,eax; [esp+eax+0x9d] -> [esp+eax+0x58]); every C spelling tried (for(;;)/while/do-while with index, strcpy) strength-reduces to a pointer, and strcpy/do-while move the size to 1779/1776 (+3 aligned pairs but would drop NEAR to SIZE_MISMATCH)."
 similarity = 93.503937
 
 ["GOLDTL.0x0053ed60".verification]
@@ -706291,10 +706291,10 @@ file = "src/Develop/Units/d2.v1/d2_ShowProductionDialog.c"
 symbol = "_d2_ShowProductionDialog"
 name = "d2_ShowProductionDialog"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-12-02T08:55:25+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T11:41:53+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "2004/2006. Remaining residue is store scheduling of the stacked packet/record fields around 0x10162e8..0x10162f4 and the [esp+0x6c..0x9c] locals (statement order and which loads share registers), spread over about 60 hunks; no single structural cause found in this pass."
 similarity = 85.240464
 
 ["GOLDTL.0x0059b260".verification]
