@@ -674073,34 +674073,33 @@ file = "src/Develop/DieGildeAddOn/game/he_RunSideChange.c"
 symbol = "_he_RunSideChange"
 name = "he_RunSideChange"
 kind = "FUNCTION"
-updated_by = "blocker"
-updated_at = "2026-12-18T02:45:38+00:00"
-status = "NEAR_MATCHING"
-blocker = "Same size: 20 instructions differ in order or operands and 1 only in register choice, first at +0x43 (native `mov dword ptr [esp + 0x24], eax`, ours `jle 0x209`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
-similarity = 95.625
+updated_by = "test"
+updated_at = "2026-12-21T04:35:54+00:00"
+status = "RELOC"
+similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_RunAction0x81.c"
 
 ["GOLDTL.0x0055a920".verification]
-source_hash = "4df77acca56a67233818aef412610949a34e7623bf4e956e5767fc727c85d33e"
+source_hash = "687dcd76330fc542872371c1fd0b4adc4dd6f7a521c8667fbe3ffe26bdbca4de"
 reference_hash = "c19cba4ba1069ff16bb5e2b9a43f9d5a098286bace55a58a1b7c8c163532b1b3"
 reference_size = "538"
 headers_hash = "a1af53776cceb6c3ebbed6b5d6d711219657964d4d14288d3f26704f482a8e1f"
-compiler_hash = "4b2eb9d7057f88570ec67d402763fb6dcf41ba105d1ea4736b7dc72aa1743e78"
+compiler_hash = "60d7a75abf50ba4e9509a82148f2aa2053d28edcc8c6fc1916b582c32931ee5e"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x55a920"
 context_hash = ""
 defines = "(none)"
-input_hash = "8bc0319a0361e78691608f7a3023c2861470ab0a765457209f3e058eaa489b52"
-aligned_pairs = 153
+input_hash = "51303ba62181f8d5cba9bec38da2cb1c84fd79bcc6419871e392b16da37b9ff4"
+aligned_pairs = 160
 target_instructions = 160
 candidate_instructions = 160
-hunks = 8
-similarity = 95.625
-status = "NEAR_MATCHING"
+hunks = 0
+similarity = 100.0
+status = "RELOC"
 writer = "test"
-measured_at = "2026-12-18T00:34:20+00:00"
+measured_at = "2026-12-21T04:35:54+00:00"
 
 [["GOLDTL.0x0055a920".status_history]]
 old_status = "STUB"
@@ -674112,6 +674111,12 @@ updated_by = "test"
 old_status = "SIZE_MISMATCH"
 new_status = "NEAR_MATCHING"
 changed_at = "2026-12-17T11:43:51.180552+00:00"
+updated_by = "test"
+
+[["GOLDTL.0x0055a920".status_history]]
+old_status = "NEAR_MATCHING"
+new_status = "RELOC"
+changed_at = "2026-12-21T04:35:54.323299+00:00"
 updated_by = "test"
 ["GOLDTL.0x00506ab0"]
 size = 540
@@ -812400,36 +812405,36 @@ kind = "FUNCTION"
 ["GOLD.0x005527f0"]
 size = 538
 updated_by = "test"
-updated_at = "2026-12-18T00:34:59+00:00"
+updated_at = "2026-12-21T04:36:02+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_RunSideChange.c"
 name = "he_RunSideChange"
 symbol = "_he_RunSideChange"
 kind = "FUNCTION"
-status = "NEAR_MATCHING"
-similarity = 95.625
+status = "RELOC"
+similarity = 100.0
 moved_from = "src/Develop/DieGildeAddOn/game/he_RunAction0x81.c"
 
 ["GOLD.0x005527f0".verification]
-source_hash = "4df77acca56a67233818aef412610949a34e7623bf4e956e5767fc727c85d33e"
+source_hash = "687dcd76330fc542872371c1fd0b4adc4dd6f7a521c8667fbe3ffe26bdbca4de"
 reference_hash = "92afe2e6ae36e531f35e8e5f4b3e892f82c4bd3aa918660aed8356ca689c9b4c"
 reference_size = "538"
 headers_hash = "a1af53776cceb6c3ebbed6b5d6d711219657964d4d14288d3f26704f482a8e1f"
-compiler_hash = "90f29ab724033dc353d4aea7a9ff13590b28428abf379dd490a7131d7ff82849"
+compiler_hash = "f72fb40dec0ff3ba6c33b020c022cb2f51d00f05739fceb78f62564c04834589"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x5527f0"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "5447854da14c8b11c33d0da1059ca19f60b36405e7b3e9c681f41f88fc12241c"
-aligned_pairs = 153
+input_hash = "65079401023459dbcc629931b7242a24dbdbd280329ea7d41cd49b15dd1e1c46"
+aligned_pairs = 160
 target_instructions = 160
 candidate_instructions = 160
-hunks = 8
-similarity = 95.625
-status = "NEAR_MATCHING"
+hunks = 0
+similarity = 100.0
+status = "RELOC"
 writer = "test"
-measured_at = "2026-12-18T00:34:59+00:00"
+measured_at = "2026-12-21T04:36:02+00:00"
 
 [["GOLD.0x005527f0".binding_history]]
 action = "retire"
@@ -812501,6 +812506,12 @@ kind = "FUNCTION"
 old_status = "SIZE_MISMATCH"
 new_status = "NEAR_MATCHING"
 changed_at = "2026-12-18T00:34:59.938761+00:00"
+updated_by = "test"
+
+[["GOLD.0x005527f0".status_history]]
+old_status = "NEAR_MATCHING"
+new_status = "RELOC"
+changed_at = "2026-12-21T04:36:02.661703+00:00"
 updated_by = "test"
 ["GOLD.0x005489a0"]
 size = 534
@@ -1031488,39 +1031499,44 @@ name = "he_RunSideChange"
 kind = "FUNCTION"
 symbol = "_he_RunSideChange"
 size = 538
-status = "NEAR_MATCHING"
-similarity = 95.625
+status = "RELOC"
+similarity = 100.0
 updated_by = "test"
-updated_at = "2026-12-18T00:36:01+00:00"
+updated_at = "2026-12-21T04:36:08+00:00"
 moved_from = "src/Develop/DieGildeAddOn/game/he_RunAction0x81.c"
 
 ["GOLDDETL.0x00540bd0".verification]
-source_hash = "4df77acca56a67233818aef412610949a34e7623bf4e956e5767fc727c85d33e"
+source_hash = "687dcd76330fc542872371c1fd0b4adc4dd6f7a521c8667fbe3ffe26bdbca4de"
 reference_hash = "63a81ab993efdaf4c2ddb1d9aac396a05aa54731109b0aaba94497bbea97892e"
 reference_size = "538"
 headers_hash = "a1af53776cceb6c3ebbed6b5d6d711219657964d4d14288d3f26704f482a8e1f"
-compiler_hash = "4b2eb9d7057f88570ec67d402763fb6dcf41ba105d1ea4736b7dc72aa1743e78"
+compiler_hash = "60d7a75abf50ba4e9509a82148f2aa2053d28edcc8c6fc1916b582c32931ee5e"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x540bd0"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "d883845ebfb0de8865599616fc51ea61f65738030d9396e6d9cc25aa39e95ee9"
-aligned_pairs = 153
+input_hash = "be5cf791def4db83340aa9227a408e0e7daf4a64093e1d4ac8c5311e1283460e"
+aligned_pairs = 160
 target_instructions = 160
 candidate_instructions = 160
-hunks = 8
-similarity = 95.625
-status = "NEAR_MATCHING"
+hunks = 0
+similarity = 100.0
+status = "RELOC"
 writer = "test"
-measured_at = "2026-12-18T00:36:01+00:00"
-
+measured_at = "2026-12-21T04:36:08+00:00"
 
 [["GOLDDETL.0x00540bd0".status_history]]
 old_status = "SIZE_MISMATCH"
 new_status = "NEAR_MATCHING"
 changed_at = "2026-12-18T00:36:01.014047+00:00"
+updated_by = "test"
+
+[["GOLDDETL.0x00540bd0".status_history]]
+old_status = "NEAR_MATCHING"
+new_status = "RELOC"
+changed_at = "2026-12-21T04:36:08.993153+00:00"
 updated_by = "test"
 ["GOLDDETL.0x00560bb0"]
 file = "src/Develop/DieGildeAddOn/game/he_RunAction0x90.c"

@@ -6,7 +6,7 @@
 #include <math.h>
 extern pos14_7f4c00 gm_GameTime;
 
-int gm_RandomMod(int);
+unsigned short gm_RandomMod(int);
 void he_FreeAction(char*);
 void cm_BeginPacketFieldDelta(char*, int);
 void cm_AppendPacketFieldDelta(unsigned char, unsigned char, unsigned short, char*);
@@ -25,23 +25,20 @@ void he_RunSideChange(char* action_record)
 	int remaining_entity_count;
 	int target_entity_count;
 	char* candidate_entity;
-	unsigned int entity_slot_index;
+	int entity_slot_index;
 	int remaining_slots;
 
 	changed_entity_count = 0;
 	destination_side = 1 - ((HE_ACTION_RECORD*) action_record)->f_b4.s32;
-	remaining_pass_count = ((HE_ACTION_RECORD*) action_record)->f_b0;
-	remaining_entity_count = ((HE_ACTION_RECORD*) action_record)->f_ac.s32;
-	if (((HE_ACTION_RECORD*) action_record)->action_state < 0 || remaining_pass_count <= 0 ||
-		remaining_entity_count <= 0) {
+	if (((HE_ACTION_RECORD*) action_record)->action_state < 0 ||
+		(remaining_pass_count = ((HE_ACTION_RECORD*) action_record)->f_b0) <= 0 ||
+		(remaining_entity_count = ((HE_ACTION_RECORD*) action_record)->f_ac.s32) <= 0) {
 		he_FreeAction(action_record);
 		return;
 	}
 	if ((((HE_ACTION_RECORD*) action_record)->flags.u8 & 4) != 0) {
 		return;
 	}
-	remaining_pass_count = ((HE_ACTION_RECORD*) action_record)->f_b0;
-	remaining_entity_count = ((HE_ACTION_RECORD*) action_record)->f_ac.s32;
 	target_entity_count_value = remaining_entity_count;
 	if (target_entity_count_value < ceil((remaining_entity_count + remaining_pass_count))) {
 		target_entity_count_value = ((HE_ACTION_RECORD*) action_record)->f_ac.s32;
@@ -51,8 +48,9 @@ void he_RunSideChange(char* action_record)
 			ceil((((HE_ACTION_RECORD*) action_record)->f_b0 + ((HE_ACTION_RECORD*) action_record)->f_ac.s32));
 	}
 	target_entity_count = target_entity_count_value;
-	entity_slot_index = (unsigned short) gm_RandomMod(0x300);
-	for (remaining_slots = 0x300; remaining_slots > 0; remaining_slots--) {
+	entity_slot_index = gm_RandomMod(0x300);
+	remaining_slots = 0x300;
+	while (remaining_slots != 0) {
 		if (changed_entity_count >= target_entity_count) {
 			break;
 		}
@@ -66,6 +64,7 @@ void he_RunSideChange(char* action_record)
 			cm_RequestChangeAttribute();
 			changed_entity_count++;
 		}
+		remaining_slots--;
 		entity_slot_index = ((entity_slot_index + 1) % 0x300);
 	}
 	if (changed_entity_count < target_entity_count) {
