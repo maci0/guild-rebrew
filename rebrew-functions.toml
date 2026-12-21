@@ -696414,29 +696414,29 @@ updated_by = "rehome"
 updated_at = "2026-11-27T15:55:25+00:00"
 status = "SIZE_MISMATCH"
 blocker = "Application code — pending per-function decompilation"
-similarity = 79.817905
+similarity = 80.121396
 
 ["GOLDTL.0x005c3820".verification]
-source_hash = "5517d109ccfa0de6a1727240b3f7dd5cbe8fe1c5a6c5c6467864f0045bc3fe23"
+source_hash = "4033a15df7175d48cd0f36bb183216efba8d986a1c731551e6c7e3dbd630af42"
 reference_hash = "c950075191ef0726e687ed0880d322389c2c1138b86398fced1f8b9bc18f1dac"
 reference_size = "1181"
-headers_hash = "e4b8c480cffc2ee1cab5617c8fec51762c44791cafc16ae3e0475ce0be15fee7"
-compiler_hash = "8b45d9356fbace57247f16397f42fcf78931d53da0b3c75f63e180c7864ea502"
+headers_hash = "27ae27dcb48aeb33d38211b58f59199632c9c8c674a209e56219ab2423e3a502"
+compiler_hash = "536ac7b540a2b9f67c5e70bf112bd136e8e41338bb22808fcd606249f0ba65c1"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x5c3820"
 context_hash = ""
 defines = "(none)"
-input_hash = "dd6364e645051b384016bfb8a23ba5bdf9349f4359d0e13289b7732e6fe43e15"
-aligned_pairs = 263
+input_hash = "e442772005b5f87ac47abbb3bc6269b52cb8d5d889aaecdf451ca5b8a2e0dac7"
+aligned_pairs = 264
 target_instructions = 330
 candidate_instructions = 329
-hunks = 42
-similarity = 79.817905
+hunks = 41
+similarity = 80.121396
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-19T07:50:16+00:00"
+measured_at = "2026-12-21T12:07:23+00:00"
 
 [["GOLDTL.0x005c3820".status_history]]
 old_status = "STUB"
@@ -1087299,31 +1087299,31 @@ kind = "FUNCTION"
 symbol = "_d2_ShowTechTreeEffects"
 size = 1181
 status = "SIZE_MISMATCH"
-similarity = 79.817905
+similarity = 80.121396
 updated_by = "verify"
 updated_at = "2026-11-28T15:53:02+00:00"
 
 ["GOLDDETL.0x005a5c60".verification]
-source_hash = "5517d109ccfa0de6a1727240b3f7dd5cbe8fe1c5a6c5c6467864f0045bc3fe23"
+source_hash = "4033a15df7175d48cd0f36bb183216efba8d986a1c731551e6c7e3dbd630af42"
 reference_hash = "00c711f003a2b1219ce7a24433b43f8cee40c2dd562ce2ddca17989cb1660b47"
 reference_size = "1181"
-headers_hash = "e4b8c480cffc2ee1cab5617c8fec51762c44791cafc16ae3e0475ce0be15fee7"
-compiler_hash = "8b45d9356fbace57247f16397f42fcf78931d53da0b3c75f63e180c7864ea502"
+headers_hash = "27ae27dcb48aeb33d38211b58f59199632c9c8c674a209e56219ab2423e3a502"
+compiler_hash = "536ac7b540a2b9f67c5e70bf112bd136e8e41338bb22808fcd606249f0ba65c1"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x5a5c60"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "3788f0367b0dffedd27294bd6102f17a440caac61ef5696fb278130a687420b3"
-aligned_pairs = 263
+input_hash = "81a9e8b48a04c233cc0fa8b65e197e344f36b7e57066df096a053a17e7d87811"
+aligned_pairs = 264
 target_instructions = 330
 candidate_instructions = 329
-hunks = 42
-similarity = 79.817905
+hunks = 41
+similarity = 80.121396
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-19T07:50:26+00:00"
+measured_at = "2026-12-21T12:07:28+00:00"
 
 ["GOLDDETL.0x005412d0"]
 file = "src/Develop/Units/d2.v1/d2_ShowTitleAward.c"

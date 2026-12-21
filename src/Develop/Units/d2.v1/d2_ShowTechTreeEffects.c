@@ -47,7 +47,6 @@ void d2_ShowTechTreeEffects(unsigned char* building, unsigned char* a1)
 	int count;
 
 	id = *(int*) (building + 1);
-	count = 0;
 	for (i = 0; i < 0x24; i++) {
 		table[i] = i + 1;
 	}
@@ -64,6 +63,7 @@ void d2_ShowTechTreeEffects(unsigned char* building, unsigned char* a1)
 	elem = d2_GetWindowListItem(window, 3, io_AppendText((char*) (0x17e1)));
 	d2_SetForm(window, 2);
 	entry = table[0];
+	count = 0;
 	if (entry != 0) {
 		for (i = 0; entry != 0; i++) {
 			if (gm_SumBuildingComponentValues(building[0], entry) != 0) {
