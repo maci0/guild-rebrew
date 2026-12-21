@@ -687921,33 +687921,34 @@ file = "src/Develop/DieGildeAddOn/game/ai_StartBuyObjekt.c"
 symbol = "_ai_StartBuyObjekt"
 name = "ai_StartBuyObjekt"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T11:31:53+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
-similarity = 83.66013
+blocker = "864/869 bytes after the return-0 rewrite, separate bld variable and inverted actionKind test. Native reloads rec (mov ebp,[esp+0x20]) at both component-loop exits, ours only before the 0xa3 query (-4 bytes); native forms &lpObjektePROT[rec->type] with add eax,edx and reads kind through [eax], ours folds it into [eax+edx] (-1 byte). for+break loops, inline kind compares and other proto spellings do not change either."
+similarity = 98.98305
+blocker_delta = 5
 
 ["GOLDTL.0x00497030".verification]
-source_hash = "c2827b9690a65efb755ae1f87dd6dec9639118182a4ce1fafa207d1ac4677b26"
+source_hash = "3e5d7d48f8aeab9695232fbfb65f027711794ada3283af266982cd8d6b2c8a84"
 reference_hash = "5d8462eac36141d3a94434ef879a43ff8e3abeb39a10a5731877111beae31a65"
 reference_size = "869"
-headers_hash = "1b62d113b582f376bc10b667c384833c736558642a551645459d4bca9616b7d5"
-compiler_hash = "7751b113866e151b783a293f2a8198307f5b00ca72f32a360f4e7b3e74a50286"
+headers_hash = "777fecbe087825ae75bbb90d86d67b018d42bc8a8e9d224d5778ba2ca5bb17da"
+compiler_hash = "e72aafeb7138cf492666f266e2f6ef09dd3cc991e37c444dbe828a91d5bd3722"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x497030"
 context_hash = ""
 defines = "(none)"
-input_hash = "e94d81dc31e898d194fa54b98264e2e74cc410024bd4a48b54bdc13042ce431a"
-aligned_pairs = 256
+input_hash = "2c6e8fda65bf33ee72ed5250e1f09db4603438a423eb4ec5fa2f58fd1b9d3f60"
+aligned_pairs = 292
 target_instructions = 296
-candidate_instructions = 316
-hunks = 26
-similarity = 83.66013
+candidate_instructions = 294
+hunks = 4
+similarity = 98.98305
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-18T00:23:43+00:00"
+measured_at = "2026-12-21T11:32:26+00:00"
 
 [["GOLDTL.0x00497030".status_history]]
 old_status = "STUB"
@@ -854009,12 +854010,14 @@ kind = "FUNCTION"
 
 ["GOLD.0x00497650"]
 size = 869
-updated_by = "rehome"
-updated_at = "2026-12-17T23:58:51+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T11:31:57+00:00"
 file = "src/Develop/DieGildeAddOn/game/ai_StartBuyObjekt.c"
 name = "ai_StartBuyObjekt"
 symbol = "_ai_StartBuyObjekt"
 kind = "FUNCTION"
+blocker = "864/869 bytes after the return-0 rewrite, separate bld variable and inverted actionKind test. Native reloads rec (mov ebp,[esp+0x20]) at both component-loop exits, ours only before the 0xa3 query (-4 bytes); native forms &lpObjektePROT[rec->type] with add eax,edx and reads kind through [eax], ours folds it into [eax+edx] (-1 byte). for+break loops, inline kind compares and other proto spellings do not change either."
+blocker_delta = 5
 
 ["GOLD.0x00497650".verification]
 source_hash = "ddea10593735f002fe7e567f4eb3b48527d50a89717e0675a68ae90a4915783d"
@@ -993562,31 +993565,33 @@ kind = "FUNCTION"
 symbol = "_ai_StartBuyObjekt"
 size = 869
 status = "SIZE_MISMATCH"
-similarity = 83.66013
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:56+00:00"
+similarity = 98.98305
+updated_by = "blocker"
+updated_at = "2026-12-21T11:32:05+00:00"
+blocker = "864/869 bytes after the return-0 rewrite, separate bld variable and inverted actionKind test. Native reloads rec (mov ebp,[esp+0x20]) at both component-loop exits, ours only before the 0xa3 query (-4 bytes); native forms &lpObjektePROT[rec->type] with add eax,edx and reads kind through [eax], ours folds it into [eax+edx] (-1 byte). for+break loops, inline kind compares and other proto spellings do not change either."
+blocker_delta = 5
 
 ["GOLDDETL.0x00485ad0".verification]
-source_hash = "c2827b9690a65efb755ae1f87dd6dec9639118182a4ce1fafa207d1ac4677b26"
+source_hash = "3e5d7d48f8aeab9695232fbfb65f027711794ada3283af266982cd8d6b2c8a84"
 reference_hash = "c78ed76e9e990126d0d6aaeeffcef47a8eb98de9a7430d24aecb1db779a350be"
 reference_size = "869"
-headers_hash = "1b62d113b582f376bc10b667c384833c736558642a551645459d4bca9616b7d5"
-compiler_hash = "7751b113866e151b783a293f2a8198307f5b00ca72f32a360f4e7b3e74a50286"
+headers_hash = "777fecbe087825ae75bbb90d86d67b018d42bc8a8e9d224d5778ba2ca5bb17da"
+compiler_hash = "e72aafeb7138cf492666f266e2f6ef09dd3cc991e37c444dbe828a91d5bd3722"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x485ad0"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "4638a9aff7cc54b543df34181bce4116246d0886fc1984c4f19e186277c3b3a0"
-aligned_pairs = 256
+input_hash = "535366c102458255afe9058671740c060ee56b2faaabe3771f40e9b030f684b5"
+aligned_pairs = 292
 target_instructions = 296
-candidate_instructions = 316
-hunks = 26
-similarity = 83.66013
+candidate_instructions = 294
+hunks = 4
+similarity = 98.98305
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-18T00:24:07+00:00"
+measured_at = "2026-12-21T11:32:33+00:00"
 
 ["GOLDDETL.0x0047d480"]
 file = "src/Develop/DieGildeAddOn/game/ai_StartCannonTower.c"
@@ -1312859,31 +1312864,33 @@ kind = "FUNCTION"
 symbol = "_ai_StartBuyObjekt"
 size = 869
 status = "SIZE_MISMATCH"
-similarity = 83.66013
-updated_by = "verify"
-updated_at = "2026-12-21T08:29:28+00:00"
+similarity = 98.98305
+updated_by = "blocker"
+updated_at = "2026-12-21T11:32:01+00:00"
+blocker = "864/869 bytes after the return-0 rewrite, separate bld variable and inverted actionKind test. Native reloads rec (mov ebp,[esp+0x20]) at both component-loop exits, ours only before the 0xa3 query (-4 bytes); native forms &lpObjektePROT[rec->type] with add eax,edx and reads kind through [eax], ours folds it into [eax+edx] (-1 byte). for+break loops, inline kind compares and other proto spellings do not change either."
+blocker_delta = 5
 
 ["GOLDDE.0x00497660".verification]
-source_hash = "97ef771db2e942b6ff45750c84cf48cd6c48d6e96eed856670b62ba050abe3cc"
+source_hash = "3e5d7d48f8aeab9695232fbfb65f027711794ada3283af266982cd8d6b2c8a84"
 reference_hash = "a34743d5d4e17c3352d5efa10a15540d6f7664ce9785042da71357e679a5c83a"
 reference_size = "869"
-headers_hash = "32f70fa818e7af42fd5a7b52ddefc60a87e3a2a90ef1b6d5b0d48e61c223f885"
-compiler_hash = "073be7649a00eec354983f43c3a0ecb9548218a2309cdffda4805efb16472608"
+headers_hash = "777fecbe087825ae75bbb90d86d67b018d42bc8a8e9d224d5778ba2ca5bb17da"
+compiler_hash = "d09b91e5cd052fcf91dc4d9f8d3aee0d638f2e2e36ca52c2397b7149ac5e0309"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x497660"
 context_hash = ""
 defines = "REBREW_GOLD\u0000REBREW_GOLDDE"
-input_hash = "1aa2cb0ba2d6eb69b4a5832d818331c36e3a99513d31d092ca6b254afece6741"
-aligned_pairs = 256
+input_hash = "01bb47d7b8320a03530bfe0e03fc88f6679e5a05ae0b5bdf7ba56a5d397c8016"
+aligned_pairs = 292
 target_instructions = 296
-candidate_instructions = 316
-hunks = 26
-similarity = 83.66013
-writer = "verify"
+candidate_instructions = 294
+hunks = 4
+similarity = 98.98305
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-21T08:29:28+00:00"
+writer = "test"
+measured_at = "2026-12-21T11:32:30+00:00"
 
 ["GOLDDE.0x0049fc90"]
 file = "src/Develop/DieGildeAddOn/game/ai_StartZunftPreismanipulation.c"
