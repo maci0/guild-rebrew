@@ -42230,3 +42230,5 @@ Minizip owns 0x468610 and 0x468700. Removed the five obsolete anchors
 from inactive files and refreshed the two changed charts. No active input
 or binding changed. Strict lint, client image comparisons and server checks
 passed. Checkpoint findings matched main.
+
+- 2026-12-21. `he_UpdateErnten.c` declares `cm_SendChainRecordLookup` returning `int`, as `command.h` does. Reason: finishes the `cm_SendChainRecordLookup` reconciliation above now that slice04 is on main. Decision owner: user (xf-headers group B). Evidence: the `he_UpdateErnten.c` object's code sections and relocations equal the base build on Gold, GoldTL and GoldDETL. Verification: shared xf-headers checks in the type rebind entry below.

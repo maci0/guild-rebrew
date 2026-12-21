@@ -34,7 +34,7 @@ typedef struct VFS_FILE VFS_FILE;
 typedef struct VFS_DIR VFS_DIR;
 VFS_FILE* vfs_LookupPath(char*, VFS_DIR*, VFS_DIR**);
 int evt_CallScriptFunction(char*, int, ...);
-void cm_SendChainRecordLookup(
+int cm_SendChainRecordLookup(
 	int entity_id,
 	char grid_x,
 	char grid_y,
