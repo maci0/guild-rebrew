@@ -705656,9 +705656,9 @@ symbol = "_d2_RunChoosePlayerDialog"
 name = "d2_RunChoosePlayerDialog"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-21T12:42:36+00:00"
+updated_at = "2026-12-21T12:50:46+00:00"
 status = "SIZE_MISMATCH"
-blocker = "2026-12-21 p2-09/p2-19: SIZE_MISMATCH obj 1912 vs 1936, sim 90.45. Native caches io_LastKeyScancode in al across the key tests (unsigned char declaration: no change). Native passes one address-taken scratch array to both d2_CreateButtonRow calls; sharing one int row_ids[2] in C gave 1896 bytes and 933 -> 902 matched bytes (p2-19). Other frame homes and dialog tail merging still differ."
+blocker = "2026-12-21 p2-09/p2-19: SIZE_MISMATCH obj 1912 vs 1936, 933 matched, sim 90.45. Removing the TL absolute-address macro for d2_DialogCloseRequested lets io_LastKeyScancode stay in al as native (sim 94.55, 24 hunks, obj 1910) but matched bytes fall to 543: native also materialises edx = 1 at the join after the close-request if (mov edx,1; mov [d2_DialogCloseRequested],edx; and on the fall-through path) and reuses it for cmp ebx,edx and later stores. do/while loop form: no change. Native step 5 tests gm_SelectedMissionIndex (0x6a3440) before a dead load of a1; our source reads d2_MenuPlayerSetup[0], folded away either way. Shared row_ids[2] for both d2_CreateButtonRow calls: 1896 bytes, 902 matched (p2-19)."
 similarity = 90.454124
 
 ["GOLDTL.0x0053d490".verification]
@@ -705696,32 +705696,32 @@ symbol = "_d3_PickObjectSurfaceUV"
 name = "d3_PickObjectSurfaceUV"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-21T12:42:34+00:00"
+updated_at = "2026-12-21T13:02:50+00:00"
 status = "SIZE_MISMATCH"
-blocker = "2026-12-21 p2-09/p2-19: SIZE_MISMATCH obj 1784 vs 1923, sim 57.7. Native uses a 0x108-byte frame (ours 0xec) and keeps the UV minima on the x87 stack with early spills (fst [esp+0x50], fstp [esp+0x4c]). Updating fr.min directly instead of scalar mn0/mn1 gave 1780 bytes and lost 31 matched bytes in both TL editions (p2-19). rebrew-sr: x87 compare polarity and stack offsets, no win."
-similarity = 57.743785
+blocker = "2026-12-21 p2-09: SIZE_MISMATCH obj 1885 vs 1923, 438 matched (GildeGold_TL 470), sim 81.52. Native frame is separate non-address-taken locals beside the ctx struct (r/t/w reused, e1, e2, q, mn[2], ic/ib/ia, d, a, tv as float[4] arrays): one pick_frame struct made every scan store write through. Remaining: native compares a register value against a memory local as fld mem; fld st(1); fcompp where ours emits fcom mem (scan loop and mn[1]); the mn[0] update copies through fld/fstp (ours mov); native homes q at esp+0x3c and a at esp+0x70 with ax and az both on x87 (ours swaps the a/q homes and keeps only ax); declaration order and scalar a/q (mc 175) do not fix it. Ternary min forms: no change."
+similarity = 81.516587
 
 ["GOLDTL.0x00444860".verification]
-source_hash = "b5815368561265b68abae5cf7efdb1614e4d5864633e5d625cf32e835b309b9f"
+source_hash = "a339406fcef5a956a1e20b28ae6800051094726b6af150268e955ccdb1023ba4"
 reference_hash = "f86a96798544d8603ff12fcc5b06171edcc0788a92c9337a508386d3be128b7d"
 reference_size = "1923"
-headers_hash = "6a95f4ee01b48c5cea0b821dcf7d35fd01b9fb32dfc0ba8ca3e51a58e52a40bd"
-compiler_hash = "8b45d9356fbace57247f16397f42fcf78931d53da0b3c75f63e180c7864ea502"
+headers_hash = "82e2422c71482788592578e7785884dfbdc2f7f0bd0c6b709ed18ccc82fe8d31"
+compiler_hash = "6e8e0ac4283605c33902e04202805808d9a31fdddbcdd7b4afbaea10f4a649b0"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x444860"
 context_hash = ""
 defines = "(none)"
-input_hash = "62ec3215ab6b5dce4988f4ae02d6b1f4428cf8d75ff0e23f7aa00a37d901d770"
-aligned_pairs = 302
+input_hash = "2946aec47e85b213e04b3832aa0dd433d043414f1498aa93af33d03a4f76340a"
+aligned_pairs = 430
 target_instructions = 535
-candidate_instructions = 511
-hunks = 92
-similarity = 57.743785
+candidate_instructions = 520
+hunks = 49
+similarity = 81.516587
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-19T07:55:57+00:00"
+measured_at = "2026-12-21T13:02:38+00:00"
 
 [["GOLDTL.0x00444860".status_history]]
 old_status = "STUB"
@@ -1101600,31 +1101600,31 @@ kind = "FUNCTION"
 symbol = "_d3_PickObjectSurfaceUV"
 size = 1923
 status = "SIZE_MISMATCH"
-similarity = 57.743785
+similarity = 81.516587
 updated_by = "verify"
 updated_at = "2026-11-28T15:52:54+00:00"
 
 ["GOLDDETL.0x0043c5f0".verification]
-source_hash = "b5815368561265b68abae5cf7efdb1614e4d5864633e5d625cf32e835b309b9f"
+source_hash = "a339406fcef5a956a1e20b28ae6800051094726b6af150268e955ccdb1023ba4"
 reference_hash = "f2739d3f292ac45a9c548a16b0d9d0579c4748d5e71420536dd55062f6ed6c8f"
 reference_size = "1923"
-headers_hash = "6a95f4ee01b48c5cea0b821dcf7d35fd01b9fb32dfc0ba8ca3e51a58e52a40bd"
-compiler_hash = "8b45d9356fbace57247f16397f42fcf78931d53da0b3c75f63e180c7864ea502"
+headers_hash = "82e2422c71482788592578e7785884dfbdc2f7f0bd0c6b709ed18ccc82fe8d31"
+compiler_hash = "6e8e0ac4283605c33902e04202805808d9a31fdddbcdd7b4afbaea10f4a649b0"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x43c5f0"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "1d2d5f7c4fa67ba561f6cb93a9e2aff0bedefa865ed6fe99b8965ba9cb3acb82"
-aligned_pairs = 302
+input_hash = "03408f563d90156880023a917015b4c9df77b5e7705a549aa16ede745c2109b4"
+aligned_pairs = 430
 target_instructions = 535
-candidate_instructions = 511
-hunks = 92
-similarity = 57.743785
+candidate_instructions = 520
+hunks = 49
+similarity = 81.516587
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-19T07:56:06+00:00"
+measured_at = "2026-12-21T13:02:41+00:00"
 
 ["GOLDDETL.0x0043b680"]
 file = "src/Develop/Units/d3/d3_PrecacheAllSceneTextures.c"
