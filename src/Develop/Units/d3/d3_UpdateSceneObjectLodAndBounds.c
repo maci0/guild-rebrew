@@ -6,6 +6,16 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
 
+/* Object flag byte at +0x214. */
+typedef struct {
+	unsigned char b0 : 1;
+	unsigned char b1 : 1;
+	unsigned char moved : 1;
+	unsigned char moved_last : 1;
+	unsigned char force : 1;
+	unsigned char rest : 3;
+} ObjFlags214;
+
 int d3_SelectObjectLod(unsigned int a0);
 void d3_UpdateObjectCameraTransform(unsigned int a0, char* a1, int a2);
 char d3_TestObjectFrustum(unsigned int a0, int a1, int a2);
@@ -16,51 +26,43 @@ unsigned char d3_UpdateSceneObjectLodAndBounds(char* o)
 {
 	unsigned char result;
 	unsigned char sel;
-	unsigned char flags;
 	unsigned char tickFlags;
 	int transformObject;
 	int p;
-	float* dst;
-	float* src;
 	int i;
 
-	result = o[0] | 0x40;
+	/* result is never initialized: the native ORs 0x40 into the low byte of
+	   the argument slot the compiler homes it in. */
+	result |= 0x40;
 	d3_FrameUpdatedObjectCount = d3_FrameUpdatedObjectCount + 1;
 	transformObject = d3_SelectObjectLod((unsigned int) o);
 	if (transformObject != 0) {
+		p = *(int*) (o + 0x1ec);
 		d3_FrameFaceCount = d3_FrameFaceCount + ((D3_DRAW_PART_TL*) transformObject)->f_314;
 		d3_FrameVertexCount = d3_FrameVertexCount + ((D3_DRAW_PART_TL*) transformObject)->f_310;
-		p = *(int*) (o + 0x1ec);
-		sel = (*(unsigned char*) (o + 0x214) >> 2) & 1;
+		sel = ((ObjFlags214*) (o + 0x214))->moved;
 		*(int*) (o + 0x1cc) = transformObject;
-		flags = (((sel & 1) << 3) ^ (*(unsigned char*) (o + 0x214) & 0xf3));
-		*(unsigned char*) (o + 0x214) = flags;
+		((ObjFlags214*) (o + 0x214))->moved_last = sel;
+		((ObjFlags214*) (o + 0x214))->moved = 0;
 		if (*(int*) (p + 0xb0) == d3_CurrentTick) {
 			tickFlags = *(unsigned char*) (p + 0x163d) | 0x40;
 			*(unsigned char*) (p + 0x163d) = tickFlags;
 			return tickFlags;
 		}
-		if (sel != 0 || (flags & 0x10) != 0) {
+		if (sel != 0 || ((ObjFlags214*) (o + 0x214))->force != 0) {
 			d3_UpdateObjectCameraTransform((unsigned int) o, d3_ActiveCamera, 0);
 			*(unsigned char*) (p + 0x163d) =
 				d3_TestObjectFrustum((unsigned int) o, transformObject, *(int*) (o + 0x1ec) + 0x48);
 			((D3_DRAW_PART_TL*) transformObject)->f_300.s32 = 0;
 			((D3_DRAW_PART_TL*) transformObject)->f_304.s32 = 0;
 			((D3_DRAW_PART_TL*) transformObject)->f_308.s32 = 0;
-			dst = (float*) (transformObject + 0x284);
-			src = (float*) (transformObject + 8);
-			for (i = 8; i != 0; i--) {
-				dst[0] = src[-1];
-				dst[-1] = src[-2];
-				dst[1] = src[0];
-				src += 20;
-				dst += 4;
-				((D3_DRAW_PART_TL*) transformObject)->f_300.f32 =
-					src[-20] + ((D3_DRAW_PART_TL*) transformObject)->f_300.f32;
-				((D3_DRAW_PART_TL*) transformObject)->f_304.f32 =
-					dst[-4] + ((D3_DRAW_PART_TL*) transformObject)->f_304.f32;
-				((D3_DRAW_PART_TL*) transformObject)->f_308.f32 =
-					((D3_DRAW_PART_TL*) transformObject)->f_308.f32 + dst[-3];
+			for (i = 0; i < 8; i++) {
+				((float*) (transformObject + 0x284))[i * 4] = ((float*) (transformObject + 4))[i * 20];
+				((float*) (transformObject + 0x280))[i * 4] = ((float*) transformObject)[i * 20];
+				((float*) (transformObject + 0x288))[i * 4] = ((float*) (transformObject + 8))[i * 20];
+				((D3_DRAW_PART_TL*) transformObject)->f_300.f32 += ((float*) (transformObject + 0x280))[i * 4];
+				((D3_DRAW_PART_TL*) transformObject)->f_304.f32 += ((float*) (transformObject + 0x284))[i * 4];
+				((D3_DRAW_PART_TL*) transformObject)->f_308.f32 += ((float*) (transformObject + 0x288))[i * 4];
 			}
 			((D3_DRAW_PART_TL*) transformObject)->f_300.f32 = ((D3_DRAW_PART_TL*) transformObject)->f_300.f32 * 0.125f;
 			((D3_DRAW_PART_TL*) transformObject)->f_304.f32 = ((D3_DRAW_PART_TL*) transformObject)->f_304.f32 * 0.125f;
