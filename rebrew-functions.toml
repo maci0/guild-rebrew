@@ -639054,11 +639054,12 @@ name = "cm_ExChrGotoBuilding"
 file = "src/Develop/DieGildeAddOn/command/command_c/cm_ExChrGotoBuilding.c"
 symbol = "_cm_ExChrGotoBuilding"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T22:10:34+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T11:00:08+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "Replacing the first strcpy with a byte loop computing the displacement from the destination base raised matching bytes from 872 to 929 but reduced alignment from 93.76% to 87.96%. It emits SUB/ADD with DL rather than native SUB/LEA with AL and retains the wrong building-pointer slot."
 similarity = 93.759832
+blocker_delta = 31
 
 ["GOLDTL.0x004ca970".verification]
 source_hash = "4d6e69c4e8b9bb8384ef3c4dbdff767f9c39d0d37a8282ee69c0d99def3daa92"
@@ -641029,10 +641030,10 @@ file = "src/Develop/Units/d2.v1/d2_RenderMarkupText.c"
 symbol = "_d2_RenderMarkupText"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-19T01:46:39+00:00"
+updated_at = "2026-12-21T10:59:36+00:00"
 status = "SIZE_MISMATCH"
-blocker = "SIZE_MISMATCH 416/6080 obj 6160 sim 41.52 aligned 794. Safe reorders: flag 0x20 before 0x8, clip save right/left/top, MARKUP_Y+= before 0x4000 block + tmp before 0x2000. Residual: frame+regs (ebx early vs sunk; zero in esi vs edi). Full climb crosses GOLD ifdefs and was reverted."
-blocker_delta = 943
+blocker = "SIZE_MISMATCH 416/6080 obj 6160 sim 41.52 aligned 794. Safe reorders: flag 0x20 before 0x8, clip save right/left/top, MARKUP_Y+= before 0x4000 block + tmp before 0x2000. Residual: frame+regs (ebx early vs sunk; zero in esi vs edi). Full climb crosses GOLD ifdefs and was reverted. Delaying delimiter initialization retains 6160/6080 and the 0x700 frame, but lowers matching bytes from 416 to 382."
+blocker_delta = 80
 similarity = 41.516339
 
 ["GOLDTL.0x0046c5a0".verification]
@@ -708876,11 +708877,12 @@ file = "src/Develop/Units/d2.v1/d2_LoadForm.c"
 symbol = "_d2_LoadForm"
 name = "d2_LoadForm"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-12-01T03:56:07+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T10:59:23+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "Reducing form_header from 16 to 8 bytes shrank the stack frame by 8 and moved formPath, leaving body size at 2283/2307 and reducing alignment from 75.99% to 73.61%. Header, form-version and cursor slots remain displaced."
 similarity = 75.092936
+blocker_delta = 24
 
 ["GOLDTL.0x00470820".verification]
 source_hash = "58e625d9437d51570485d117258744faeb6780fa8050353253acc2b11989ec69"
@@ -709828,11 +709830,12 @@ file = "src/Develop/DieGildeAddOn/game/he_RunDunkleEcke.c"
 symbol = "_he_RunDunkleEcke"
 name = "he_RunDunkleEcke"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T10:59:47+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "A state snapshot for the terminal checks retained the same 2556/2532-byte comparison. Reordering and a separate dlg local lowered alignment from 88.99% to 80.62%. The native switch tail remains 23 bytes earlier."
 similarity = 88.985148
+blocker_delta = 24
 
 ["GOLDTL.0x00557460".verification]
 source_hash = "c50639555c055d8e9c437eb9b822e49d3eb4779ca88acd1712f62517c4995cc8"
@@ -712206,11 +712209,12 @@ file = "src/Develop/DieGildeAddOn/game/gm_InitStartingEntitiesAndRelations.c"
 symbol = "_gm_InitStartingEntitiesAndRelations"
 name = "gm_InitStartingEntitiesAndRelations"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:24+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T11:01:00+00:00"
 status = "SIZE_MISMATCH"
-blocker = "scalar pool wall: native needs i 0x00, total 0x04, inner 0x08 with frame 0x404, ours is total 0x10, count 0x14, i 0x18 with inner in a register. The low slot is claimed by address-taken-ness (native's only scalar lea is &[esp+0x14]); the merged-correct forms give frame 0x400/kinds 0x18/prefix 0x2, the done-test-at-top is the confirmed inner-spill lever but pushes i to 0x3c, and the only shape reaching i 0x10/total 0x14 (prefix 0xe9, match 405) needs a second real address-taken scalar that native's lea inventory excludes"
+blocker = "scalar pool wall: native needs i 0x00, total 0x04, inner 0x08 with frame 0x404, ours is total 0x10, count 0x14, i 0x18 with inner in a register. The low slot is claimed by address-taken-ness (native's only scalar lea is &[esp+0x14]); the merged-correct forms give frame 0x400/kinds 0x18/prefix 0x2, the done-test-at-top is the confirmed inner-spill lever but pushes i to 0x3c, and the only shape reaching i 0x10/total 0x14 (prefix 0xe9, match 405) needs a second real address-taken scalar that native's lea inventory excludes. Keeping done as a flag and storing the command handle in h retains 3633/3610 and the 0x408 frame."
 similarity = 91.764705
+blocker_delta = 23
 
 ["GOLDTL.0x00512ee0".verification]
 source_hash = "88ec90d7e398a293513e0f00b84f52dbf61c34949479e81c0768fd8677061d0a"
