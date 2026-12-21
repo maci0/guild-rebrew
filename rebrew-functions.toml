@@ -699460,30 +699460,30 @@ updated_by = "rehome"
 updated_at = "2026-12-21T07:59:16+00:00"
 status = "SIZE_MISMATCH"
 blocker = "Application code — pending per-function decompilation"
-similarity = 73.498233
+similarity = 74.440518
 moved_from = "src/Develop/Units/m_alloc/sbs_LoadSampleBanks.c"
 
 ["GOLDTL.0x00424de0".verification]
-source_hash = "3ecaa979de354c3bb8f21578636359f466dcf2d1f3a38bd822cb01bffa24bf3a"
+source_hash = "5e4b396830f4a4cc67680186fd55e61b67a5b501abf73f49d6c7d7dbe55d78fd"
 reference_hash = "b084439ffecb88742efddfb84fc4aa8e6ab00158f1d5b289ef354b92f75825f9"
 reference_size = "1317"
-headers_hash = "840b8a4d2f7a3e730f2fa6a7e6f5ba79eee9cc6db9b91ace2993c7b9af7c29de"
-compiler_hash = "9f368b817b4c2450fdca28b4408af8b2dd2572dbd66c561b97aa42cbfbca141f"
+headers_hash = "9b1d95af336faa824807dd1de946a3633e470615e0b72f28eabd2385741b9ad7"
+compiler_hash = "536ac7b540a2b9f67c5e70bf112bd136e8e41338bb22808fcd606249f0ba65c1"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x424de0"
 context_hash = ""
 defines = "(none)"
-input_hash = "b50751739c0504f8c4b99fb31130151393fa19e21b408cd39673e85e250ca3ca"
-aligned_pairs = 312
+input_hash = "955ddf04a9fd0cc9a040834db82453d0c5c25ebe0efa2c8417a7441861e4e6eb"
+aligned_pairs = 316
 target_instructions = 422
 candidate_instructions = 427
 hunks = 69
-similarity = 73.498233
+similarity = 74.440518
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-17T11:46:23+00:00"
+measured_at = "2026-12-21T12:08:36+00:00"
 
 [["GOLDTL.0x00424de0".status_history]]
 old_status = "STUB"
