@@ -16,7 +16,7 @@ int vfs_ReadData(char*, int, int, char*);
 unsigned int vfs_fwrite(void*, int, int, char*);
 int vfs_fseek(char*, int, int);
 int vfs_ftell(char*);
-void vfs_WriteByte(void*, char);
+void vfs_WriteByte(void*, unsigned char);
 void vfs_WriteCString(void*, void*);
 void vfs_WriteInt32(void*, int);
 void vfs_WriteVec3(void*, void*);
