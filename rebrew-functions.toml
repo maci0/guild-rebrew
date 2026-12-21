@@ -637870,33 +637870,33 @@ name = "ai_RebalanceCityStock"
 file = "src/Develop/DieGildeAddOn/game/ai_RebalanceCityStock.c"
 symbol = "_ai_RebalanceCityStock"
 kind = "FUNCTION"
-updated_by = "verify"
-updated_at = "2026-12-13T04:22:21+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T11:12:46+00:00"
 status = "NEAR_MATCHING"
-blocker = "Application code — pending per-function decompilation"
-similarity = 94.630872
+blocker = "Native returns int: both early exits jump to one shared xor eax,eax epilogue at the end and the loop exit returns 1 (mov eax,1). With int return plus a goto to a single return 0 the body aligns better (96.3) but grows to 2145 B: the totals loop then spills amt right after gm_GetStorageSlotCapacity and loads *(e+0x34)/ *g into registers instead of cmp mem,imm, and the goods block reloads *(unsigned short*)e (native loads it once into ax for m.ids[n] and st.goods_ids[idx]). A local id or reading m.ids[n] back moves the frame (2185/2193 B). The volatile reload of e+8 is load-bearing: plain *(int*)(e+8) is CSEd across the call (2162 B). The caller ai_CalcMeisterLager.c declares void (p2-01, 2026-12-21)."
+similarity = 95.637583
 
 ["GOLDTL.0x0048cdb0".verification]
-source_hash = "f236762cb641da339293017186af9f09f23fb2b5e7598069a62633fb81092f34"
+source_hash = "6294c8045dd336886dcf6d5e334a6a8805425ccf07157bb7f6ce05dc8e90dd0b"
 reference_hash = "11758f2b6dfc5c5d24f1fcf6d2e84eb0c7d66a4b9268b8c936f8867d2e973ed3"
 reference_size = "2131"
-headers_hash = "77479845c145e93fdf8eec39cd4a48db1f5c222cbf7c50c53092a62d9dca76fd"
-compiler_hash = "25e24a11a6cd5e355db4a8659ed904f1b50526b54c1d9327a9484b03d409319e"
+headers_hash = "18a06dce03bc259235b33fe93dc7ce391abc4470cf4eed773ffa72ddb6bcd394"
+compiler_hash = "2cef749409aff6d8d330693bc41a754eca47df62be6b56485635a38e9ac92e45"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x48cdb0"
 context_hash = ""
 defines = "(none)"
-input_hash = "74e91eb69624b74f6c32b8796ea2139a1db8cf04597fc2b3975a549966b9ee3a"
-aligned_pairs = 564
+input_hash = "b7d54a916769a4ea8fada16b275343621770d2a3d9da2f5b3d6a9a48aa9881b3"
+aligned_pairs = 570
 target_instructions = 598
 candidate_instructions = 594
-hunks = 24
-similarity = 94.630872
-writer = "verify"
+hunks = 16
+similarity = 95.637583
 status = "NEAR_MATCHING"
-measured_at = "2026-12-13T04:22:21+00:00"
+writer = "test"
+measured_at = "2026-12-21T11:12:31+00:00"
 
 [["GOLDTL.0x0048cdb0".status_history]]
 old_status = "STUB"
@@ -890423,29 +890423,29 @@ name = "ai_RebalanceCityStock"
 symbol = "_ai_RebalanceCityStock"
 kind = "FUNCTION"
 status = "NEAR_MATCHING"
-similarity = 94.630872
+similarity = 95.637583
 
 ["GOLD.0x0048d800".verification]
-source_hash = "f236762cb641da339293017186af9f09f23fb2b5e7598069a62633fb81092f34"
+source_hash = "6294c8045dd336886dcf6d5e334a6a8805425ccf07157bb7f6ce05dc8e90dd0b"
 reference_hash = "5ee87970c4b3e118249532a0b279519df20a51c0ceb184272c246badc5e0c766"
 reference_size = "2131"
-headers_hash = "77479845c145e93fdf8eec39cd4a48db1f5c222cbf7c50c53092a62d9dca76fd"
-compiler_hash = "94a7f5b485ab16f72ae9da5f6ead0300d8bbd387ac1de9dcd47cfdab0db0c8fa"
+headers_hash = "18a06dce03bc259235b33fe93dc7ce391abc4470cf4eed773ffa72ddb6bcd394"
+compiler_hash = "a9eded9182b57442f5fdd0ce12995f368402e00faa80ef3fb0958a57beafacfe"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x48d800"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "44cccdc19f86b1195b055eb58e02557648efdea39c0a5fe310b43367b8bb5018"
-aligned_pairs = 564
+input_hash = "f9ae5a96c15945f0681ca3ea654a23104d663c8d0e922dfd3c34ad7f8f51252c"
+aligned_pairs = 570
 target_instructions = 598
 candidate_instructions = 594
-hunks = 24
-similarity = 94.630872
-writer = "verify"
+hunks = 16
+similarity = 95.637583
 status = "NEAR_MATCHING"
-measured_at = "2026-12-13T04:22:26+00:00"
+writer = "test"
+measured_at = "2026-12-21T11:12:35+00:00"
 
 [["GOLD.0x0048d800".binding_history]]
 action = "retire"
@@ -989090,32 +989090,31 @@ kind = "FUNCTION"
 symbol = "_ai_RebalanceCityStock"
 size = 2131
 status = "NEAR_MATCHING"
-similarity = 94.630872
+similarity = 95.637583
 updated_by = "verify"
 updated_at = "2026-12-13T04:22:30+00:00"
 
 ["GOLDDETL.0x0047bc80".verification]
-source_hash = "f236762cb641da339293017186af9f09f23fb2b5e7598069a62633fb81092f34"
+source_hash = "6294c8045dd336886dcf6d5e334a6a8805425ccf07157bb7f6ce05dc8e90dd0b"
 reference_hash = "ce31038a0968d5f4177a527fed61da013fff7321eea9603ceb96a08a9114caef"
 reference_size = "2131"
-headers_hash = "77479845c145e93fdf8eec39cd4a48db1f5c222cbf7c50c53092a62d9dca76fd"
-compiler_hash = "25e24a11a6cd5e355db4a8659ed904f1b50526b54c1d9327a9484b03d409319e"
+headers_hash = "18a06dce03bc259235b33fe93dc7ce391abc4470cf4eed773ffa72ddb6bcd394"
+compiler_hash = "2cef749409aff6d8d330693bc41a754eca47df62be6b56485635a38e9ac92e45"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x47bc80"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "4f54fcc268085f08f784371555a20d787a82bff648fbcf00b32fb50c634e0585"
-aligned_pairs = 564
+input_hash = "3d12cedb3084f4dd765e2d3596ae3ee79e695ff388fa94b00a7b77aff804eb2d"
+aligned_pairs = 570
 target_instructions = 598
 candidate_instructions = 594
-hunks = 24
-similarity = 94.630872
-writer = "verify"
+hunks = 16
+similarity = 95.637583
 status = "NEAR_MATCHING"
-measured_at = "2026-12-13T04:22:30+00:00"
-
+writer = "test"
+measured_at = "2026-12-21T11:12:42+00:00"
 
 [["GOLDDETL.0x0047bc80".status_history]]
 old_status = "SIZE_MISMATCH"
@@ -1190163,31 +1190162,31 @@ kind = "FUNCTION"
 symbol = "_ai_RebalanceCityStock"
 size = 2131
 status = "NEAR_MATCHING"
-similarity = 95.469798
+similarity = 95.637583
 updated_by = "verify"
 updated_at = "2026-12-21T08:26:19+00:00"
 
 ["GOLDDE.0x0048d810".verification]
-source_hash = "f329c14e65b0aa8104c13d6eff37911938b93326c5d1d9118172cd6ab180f283"
+source_hash = "6294c8045dd336886dcf6d5e334a6a8805425ccf07157bb7f6ce05dc8e90dd0b"
 reference_hash = "29beeb8203f9951aca5cc5bd872704edc899d10013cf131bf964202b22509976"
 reference_size = "2131"
 headers_hash = "18a06dce03bc259235b33fe93dc7ce391abc4470cf4eed773ffa72ddb6bcd394"
-compiler_hash = "073be7649a00eec354983f43c3a0ecb9548218a2309cdffda4805efb16472608"
+compiler_hash = "a9eded9182b57442f5fdd0ce12995f368402e00faa80ef3fb0958a57beafacfe"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x48d810"
 context_hash = ""
 defines = "REBREW_GOLD\u0000REBREW_GOLDDE"
-input_hash = "b18b06e098f0042fc38181c260d65e7d85cee19d64307f42854e9857797d3930"
-aligned_pairs = 569
+input_hash = "0be5667385e2f963a02f7b08fbb10ec91d9aacea78eab0f94ef31d2be6f0f5fc"
+aligned_pairs = 570
 target_instructions = 598
 candidate_instructions = 594
-hunks = 17
-similarity = 95.469798
-writer = "verify"
+hunks = 16
+similarity = 95.637583
 status = "NEAR_MATCHING"
-measured_at = "2026-12-21T08:26:19+00:00"
+writer = "test"
+measured_at = "2026-12-21T11:12:39+00:00"
 
 ["GOLDDE.0x0048fb70"]
 file = "src/Develop/DieGildeAddOn/game/ai_RegisterDomizilMethods.c"

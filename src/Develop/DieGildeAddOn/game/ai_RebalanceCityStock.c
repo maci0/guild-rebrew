@@ -238,8 +238,8 @@ void ai_RebalanceCityStock(ENTITY_SLOT* o, OBJECT_INSTANCE* req)
 			amt = *(int*) REBALANCE_ADDR(0x100d0c0, 0xf88a40, 0xfb4c00);
 			m.ids[n] = amt;
 			m.slots[n] = *(int*) (*(int*) REBALANCE_ADDR(0x100d0d4, 0xf88a54, 0xfb4c14) + 1);
-			st.goods_ids[0] = amt;
 			n++;
+			st.goods_ids[0] = amt;
 			for (j = 1; n < 3; j++) {
 				if (j >= *(int*) REBALANCE_ADDR(0x100b0ac, 0xf86a2c, 0xfb2bec)) {
 					break;
