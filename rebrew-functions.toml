@@ -639427,10 +639427,11 @@ file = "src/Develop/Units/d2.v1/d2_RunTradeInventoryPanel.c"
 symbol = "_d2_RunTradeInventoryPanel"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-19T01:43:25+00:00"
+updated_at = "2026-12-21T12:37:47+00:00"
 status = "SIZE_MISMATCH"
-blocker = "SIZE_MISMATCH 1429/11948 obj 11944 prefix56: native mov edx,0x93 + or edi,-1 + trade_building from esi; candidate mov ecx,0x93 + mov edx,esi + xor ebx,ebx for early mov bl,[esi]. Sink byte-load into if/else frees edx/ebx but emits or edx,-1 (match 771). Aligned climb 33 moves regresses to 1107. Positional climb stuck."
+blocker = "SIZE_MISMATCH 1429/11948 obj 11944 prefix56: native mov edx,0x93 + or edi,-1 + trade_building from esi; candidate mov ecx,0x93 + mov edx,esi + xor ebx,ebx for early mov bl,[esi]. Sink byte-load into if/else frees edx/ebx but emits or edx,-1 (match 771). Aligned climb 33 moves regresses to 1107. Positional climb stuck. p2-00 (2026-12-21): 11944B, match 1433, aligned 57.6%; block-order and register-allocation residue throughout, no improving rewrite found."
 similarity = 57.55627
+blocker_delta = 4
 
 ["GOLDTL.0x005ba910".verification]
 source_hash = "33a0fd1efc30be2b8540ef97f77c07b637ba07a8a89f21a872ac319dac41d756"
@@ -644565,15 +644566,16 @@ kind = "FUNCTION"
 size = 1695
 note = "Goal73 native-only role: Terrain constructor; copies first two names inline and temporary arrays into fresh storage, with low-byte water-region count. TL ignores supplemental+8c data. Eight additional names are delegated to a helper; Gold retention remains unreviewed. Complete native frame, branches, calls, ownership and narrow flag/control forwarding review in .scratch/goal73/terrain-services/manifest.json, interfaces.json and REPORT.md. Seven existing source files retain incompatible declarations; no canonical cutover is claimed. Original identifier and TU unknown; keep address label. No source, symbol, status, verification, selected provider or storage owner is registered. Library misses remain inconclusive; no new matched bytes."
 name = "d3_LoadFloorPatch"
-updated_by = "rehome"
-updated_at = "2026-12-21T08:08:54+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T12:37:31+00:00"
 file = "src/Develop/Units/d3/d3_floor_grid.c"
 symbol = "_d3_LoadFloorPatch"
 kind = "FUNCTION"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "1696B vs native 1695B, match 214, aligned 89.4% (p2-00, 2026-12-21). Native copies spec->horizontal_cell_size and spec->height_unit_scale with fld/fstp (ours mov through a register for every C form) and walks the texture-name loop with two pointers (raw+0x7e24, spec+0xa4) while keeping the count in the dead floorSpec slot; MSVC merges them into base plus spilled difference. Mask and store rewrites tried: 1691-1699B, matches 225-263 but aligned 88.1-88.2%, not kept."
 similarity = 89.436619
 moved_from = "src/Develop/Units/m_alloc/d3_floor.c"
+blocker_delta = 1
 
 ["GOLDTL.0x0043fa10".verification]
 source_hash = "7acaa14524ab6070d3f3aa1f5f6491d6246d2abbba685ef3d568a0944a3e4000"
@@ -693427,11 +693429,12 @@ file = "src/Develop/Units/d2.v1/d2_RefreshWorkshopInventoryGrids.c"
 symbol = "_d2_RefreshWorkshopInventoryGrids"
 name = "d2_RefreshWorkshopInventoryGrids"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T12:37:25+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "1050B vs native 1043B, match 683, aligned 83.3% (p2-00, 2026-12-21). Residue is the lane loop's load order and stack slot offsets (rebrew-sr diagnoses StackSlotOffset and a 0x24 vs 0x20 constant); rebrew-sr size and aligned searches (958 compiles: memcpy struct copy, i/k merge, declaration moves, commutes) found no improving candidate."
 similarity = 83.257918
+blocker_delta = 7
 
 ["GOLDTL.0x005963f0".verification]
 source_hash = "780f0eba42b82d546c5019f1309c0379a95b81cd5f71ab8df24b543e1bdeae4c"
@@ -703994,11 +703997,12 @@ file = "src/Develop/DieGildeAddOn/game/he_RunKraeuter.c"
 symbol = "_he_RunKraeuter"
 name = "he_RunKraeuter"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T12:37:33+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "1732B vs native 1700B, match 359, aligned 83.1% (p2-00, 2026-12-21). Native keeps 0 and -1 as immediates on the closed-hours path so every gm_AddTime(action+0x52,0,n,0); return tail (cases 2, 3, 4) jumps into the entry copy; ours holds 0 in edi and -1 in esi from entry, so the copies differ and stay duplicated. nearest=0 inside case 1: 1712B but matches 160 (cross-jump goes the other way); nested hours test: identical; (unsigned)(state+2)>1: 1728B, aligned 75.8%; hoisting the yield calculation (p2-10): 1680B, aligned 78.2%."
 similarity = 88.695652
+blocker_delta = 32
 
 ["GOLDTL.0x00560290".verification]
 source_hash = "030686f4d2044211d3669f5dad9ba808c52be913268625dcf5e15b5d35c64c7f"
@@ -706865,11 +706869,12 @@ file = "src/Develop/Units/d2.v1/d2_UpdateBuildingWorkerSlots.c"
 symbol = "_d2_UpdateBuildingWorkerSlots"
 name = "d2_UpdateBuildingWorkerSlots"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T12:37:28+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "2125B vs native 2095B, match 496, aligned 89.9% (p2-00, 2026-12-21). Native gear-control update has distinct branch paths and one shared final update. Sharing the two creation calls explicitly removes 91 bytes but lowers matches 496 to 436; inverting the existing-control test grows the object 15 bytes; rebrew-sr's flip_if_else at L257 lowers aligned to 88.6%."
 similarity = 89.882352
+blocker_delta = 30
 
 ["GOLDTL.0x00529890".verification]
 source_hash = "59b8bf60b06c5518c28cda9d779408913a6e43d2395329b6e309171535fac045"
@@ -708905,11 +708910,11 @@ file = "src/Develop/DieGildeAddOn/game/he_RunCityPopulationEvent.c"
 symbol = "_he_RunCityPopulationEvent"
 name = "he_RunCityPopulationEvent"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T12:37:36+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Extent repaired to 2224 (was 2499): function returns at 0x5569ff and the 8-case switch jump table 0x556a00-0x556a1f is its trailing table; the former tail 0x556a20-0x556b32 is a separate function, now inventory row 0x556a20. Body is a faithful pdg+disassembly translation of the six switch states (start, fade-in/out float math, entity spawn 0x4c4fc0, animation-state test 0x4c4450/0x4c4480, 0x300-slot spawn scan, entity/icon attach 0x4c4570 pair, 0x7f4c00 UI snapshot copies). Measured: object 2064B vs target 2224B, 245/2224 compared bytes, SIZE_MISMATCH. Residual is codegen shape: frame/locals layout and statement schedule differ (our case 7 and float paths shorter); GA (rebrew match run) did not converge. Next: transcribe each switch arm against the disassembly with exact locals/order."
-blocker_delta = 160
+blocker = "Extent repaired to 2224 (was 2499): function returns at 0x5569ff and the 8-case switch jump table 0x556a00-0x556a1f is its trailing table; 0x556a20 is a separate function. 2228B vs native 2224B, match 452, aligned 81.7% (p2-00, 2026-12-21). Native case 1 jumps forward into case 2's inline COPY_UI; f_58++; cm_SendSetHE(7, p) tail; the gotos from cases 1, 6 and 7 make MSVC pull that block up behind case 1 instead. Writing the tail out in cases 1 and 7: 2228B, match 549, aligned 81.3%; keeping case 1's goto and writing out 6 and 7: 2248B, match 442, aligned 83.3%; other splits 2212-2272B. Native likely has a different case order or condition polarity in case 2. rebrew-sr: no improving candidate."
+blocker_delta = 4
 similarity = 81.744271
 
 ["GOLDTL.0x00556170".verification]
@@ -711267,11 +711272,12 @@ file = "src/Develop/DieGildeAddOn/game/gm_UpdateOwnerBuildings.c"
 symbol = "_gm_UpdateOwnerBuildings"
 name = "gm_UpdateOwnerBuildings"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T12:37:45+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "3505B vs native 3510B, match 277, aligned 85.8% (p2-00, 2026-12-21). Native clears the three message packets at esp+0x4c, +0x150 and +0x248 (0x104 then 0xf8 apart), so another address-taken object sits between the first two; rebrew-sr places buf_vier, kachel and several scalars 8 to 12 bytes from ours. Splitting msg[0x2e8] into three 0xf8 buffers leaves size and matches unchanged and lowers aligned to 85.2%; rebrew-sr size and aligned searches lower aligned to 80.7%."
 similarity = 85.823389
+blocker_delta = 5
 
 ["GOLDTL.0x005422c0".verification]
 source_hash = "16d8771167b49442ae055691c45b0fdee5ea96ae0dab1b4553e733dd83154128"
