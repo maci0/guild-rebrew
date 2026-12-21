@@ -83,9 +83,10 @@ void gm_CollectOccupancyStats(float* out)
 	cell = 0.0f;
 	accum = 0.0f;
 	gm_RebuildCrimeGrid();
-	rec = (char*) 0x7f4ca0;
-	do {
-		if (*(short*) rec != -1 && (*(unsigned char*) (rec + 2) == 0 || *(unsigned char*) (rec + 2) == 1)) {
+	for (n = 0; n < 0x300; n++) {
+		rec = gm_EntitySlotTable + n * 0x21c;
+		if (*(unsigned short*) rec != 0xffff &&
+			(*(unsigned char*) (rec + 2) == 0 || *(unsigned char*) (rec + 2) == 1)) {
 			ent = *(char**) (rec + 0x16c);
 			total++;
 			if (ent != 0) {
@@ -128,8 +129,7 @@ void gm_CollectOccupancyStats(float* out)
 				}
 			}
 		}
-		rec += 0x21c;
-	} while ((int) rec < 0x85a0a0);
+	}
 	sum_d = 0;
 	sum_a = 0;
 	slot0_e = 0;
@@ -137,7 +137,7 @@ void gm_CollectOccupancyStats(float* out)
 	slot1_e = 0;
 	rec = (char*) lpGebaeudeINST;
 	for (n = 0x100; n != 0; n--) {
-		if (*(unsigned char*) rec != 0 && *(unsigned char*) rec < 0x44 && *(short*) (rec + 0x27) != -1) {
+		if (*(unsigned char*) rec != 0 && *(unsigned char*) rec < 0x44 && *(unsigned short*) (rec + 0x27) != 0xffff) {
 			proto = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) rec];
 			weight_a = weight_a + gm_BuildingSlotLimits[*(unsigned char*) rec * 4];
 			weight_b = weight_b + *((unsigned short*) 0x69617c + *(unsigned char*) rec * 4);
