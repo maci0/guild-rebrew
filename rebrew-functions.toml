@@ -694949,10 +694949,10 @@ file = "src/Develop/Units/d3/d3_StepObjectBasisTransform.c"
 symbol = "_d3_StepObjectBasisTransform"
 name = "d3_StepObjectBasisTransform"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T11:20:41+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "Frame-slot and x87 scheduling. Native packs the byte flags as valid@esp+0x11, written@0x12, same@0x13 (ours written@0x20, valid@0x12); all 24 declaration orders of flag/valid/written/same compile identically. Short-vector branch: native copies dir[1] through the FPU (fld; fst t[1]; fmul m[4]) and dir[0] as an int (mov), then x = t1*m4 + t0*m0 + m8*0.0f; assigning t[0] before the products makes both int copies (1116 B, 81.8). Yaw branch: native fsin first, keeps cos with fst and multiplies directly; explicit sn/cs locals give identical bytes. Native also re-stores outA[0]/outA[2] after outA[1] += dir[2] (a 12-byte struct read-modify-write). rebrew-sr size objective only regressed (p2-01, 2026-12-21)."
 similarity = 89.533011
 
 ["GOLDTL.0x00448cc0".verification]
