@@ -102,10 +102,7 @@ int d3_int_io_LoadFloor(char* stream, unsigned int version)
 	int handle;
 
 	FLOOR_OBJ* obj;
-	char kind;
 
-	unsigned char b1;
-	unsigned char b2;
 	FLOOR_COLOR_BITS bits;
 
 	last = 0;
@@ -175,6 +172,9 @@ int d3_int_io_LoadFloor(char* stream, unsigned int version)
 
 					while (saved < desc.count) {
 						char recName[0x40];
+						char kind;
+						unsigned char b1;
+						unsigned char b2;
 						last = 0;
 
 						vfs_ReadCString(stream, recName);
