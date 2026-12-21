@@ -272112,13 +272112,14 @@ measured_at = "2026-12-12T00:55:28+00:00"
 ["GOLDTL.0x00554b90"]
 size = 826
 status = "NEAR_MATCHING"
-updated_by = "test"
-updated_at = "2026-12-17T11:43:59+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T04:59:00+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_RunPacht.c"
 symbol = "_he_RunPacht"
 kind = "FUNCTION"
 name = "he_RunPacht"
 similarity = 91.750503
+blocker = "NEAR 564/826. Behaviour gap: native stores the final count byte msg[0x30]=bl before the msg+0x0c handle; C omits it (adding it alone gives SIZE 833). Loop 2 is an index loop (i<768, strength-reduced edi=&table[i].type, cmp edi,end; jl); the pointer loop gives lea ecx,[edi-2]; cmp; jb. Native keeps the count in ebx with its home at [esp+0x10] (spilled only around loop 2, reloaded first at put:) and never stores it in loop 3. Struct L {n; ids[8]} stores L.n each loop-3 iteration; a plain int n makes MSVC spill e (ebp reload from the arg) instead of n; a separate loop-3 counter c is worse. Best probe (struct + index loop 2 + msg[0x30]) SIZE 831, 211/248 pairs; remaining: put ordering and the msg header scheduling. The _dummy_reg/_cond/register locals are no-ops (identical bytes without them)."
 
 ["GOLDTL.0x00554b90".verification]
 source_hash = "d1f8a0b34f5adb376f4da5e057613983d39e1aa4aaa433b9e5e59d49be4c02c4"
@@ -659362,9 +659363,9 @@ symbol = "_amt_SyncAllOfficeSlots"
 name = "amt_SyncAllOfficeSlots"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-19T00:01:43+00:00"
+updated_at = "2026-12-21T05:04:21+00:00"
 status = "NEAR_MATCHING"
-blocker = "NEAR 257/259: after cm_BeginPacketFieldDelta in the entity-table loop, native lea ecx,[esp+..] for &v then push ecx; compile uses eax. Same-size; pv temp probes unchanged. First loop matches."
+blocker = "NEAR 257/259: after cm_BeginPacketFieldDelta in the entity-table loop, native lea ecx,[esp+..] for &v then push ecx; compile uses eax. Same-size; pv temp probes unchanged. First loop matches. 2026-12-21 probes, all no gain: n temp for *(p-0x164); e = p-0x168 reuse; one function-scope v for both loops (253/259); separate function-scope v for loop 2 and block w for loop 1 (SIZE 263)."
 similarity = 97.802197
 
 ["GOLDTL.0x004ea350".verification]
@@ -665704,10 +665705,10 @@ file = "src/Develop/DieGildeAddOn/game/aemter.c"
 symbol = "_amt_GetOfficeGroupHumanFlags"
 name = "amt_GetOfficeGroupHumanFlags"
 kind = "FUNCTION"
-updated_by = "rename"
-updated_at = "2026-11-27T05:55:23+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:04:10+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "SIZE 371 vs 373 (118/130). Two gaps. (1) Native's strength-reduced args pointer is lea ebp,[esp+0x2c] (type at ebp-4, ref at ebp, id at ebp-0x10); C bases it on the type field (esp+0x28). Hoisting id = args[i].ref above the type test does not move it. (2) Native returns movsx eax,byte [flag]; and eax,2; shr eax,1 while flag is stored as a dword; C gives mov eax; sar; and. Tried: char flag (SIZE 363), ((unsigned)(char)flag & 2) >> 1 (mov al, 322 bytes), *(char*)&flag forms, unsigned flag with (char) cast; none gives movsx."
 similarity = 90.76923
 
 ["GOLDTL.0x004ea130".verification]
@@ -667080,10 +667081,10 @@ file = "src/Develop/DieGildeAddOn/game/gm_CalcBuildingProductivity.c"
 symbol = "_gm_CalcBuildingProductivity"
 name = "gm_CalcBuildingProductivity"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:24+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T04:48:36+00:00"
 status = "NEAR_MATCHING"
-blocker = "Application code — pending per-function decompilation"
+blocker = "NEAR 280/406. TU wall: native keeps tech*0.01+1.0 on x87 across the gm_FindBuildingOwner call, which MSVC6 does only when the callee is defined earlier in the same TU. Proven 2026-12-21: with gm_FindBuildingOwner's body placed above this function, plus a fifth float local avg=0 (first init, holds sum/count, return (bonus+avg)*f) and (float) on the ternary's rank term, GoldTL is RELOC 406/406. Without the in-unit callee those source edits give SIZE 410, so they wait for the merge (gm_FindBuildingOwner 0x50dc90 and this 0x510260 into one file in address order)."
 similarity = 83.464566
 
 ["GOLDTL.0x00510260".verification]
@@ -668518,9 +668519,9 @@ symbol = "_amt_ValidateOfficeApplication"
 name = "amt_ValidateOfficeApplication"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-18T02:45:24+00:00"
+updated_at = "2026-12-21T05:01:30+00:00"
 status = "SIZE_MISMATCH"
-blocker = "C compiles to 426 bytes against native 425; 39 structural and 2 register differences, first at +0x74 (native `je 0x162`, ours `je 0x163`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
+blocker = "SIZE 426 vs 425. In the paired-slot path native reloads c (arg[6], spilled to the arg slot [esp+0x2c]) into eax before the rec.f0 compare, so al = c when owner+0x168 is stored; C keeps the tag in eax and copies to ecx (mov ecx,eax; and ecx,0xff). Storing c instead of tag drops edi from the frame (SIZE 423, worse). First-loop key: native uses al (dead after), C uses bl; spelling arg[4]/arg[5] inline instead of want gives identical bytes. Earlier rebrew-sr unblock passes found nothing."
 similarity = 95.27559
 
 ["GOLDTL.0x004e7ff0".verification]
@@ -677340,10 +677341,10 @@ file = "src/Develop/DieGildeAddOn/game/ai_StartSculpture.c"
 symbol = "_ai_StartSculpture"
 name = "ai_StartSculpture"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:02:45+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "SIZE 606 vs 584 (173/181 pairs). Native emits the ai_StartKreditNehmen tail once: branch 1 stores out1+8 and 0x12 before the pushes; branch 2 computes need-have into ecx (mov ecx,edi; sub ecx,eax), stores out1+8 and jumps into branch 1's tail. C duplicates the call block (stores scheduled after the pushes) and both branches use sub edi,eax. Tried: shared goto label for the 0x12 store and call (MSVC duplicates it again, identical bytes); direct call without the function-pointer cast (identical)."
 similarity = 92.513368
 
 ["GOLDTL.0x0048e850".verification]
@@ -678505,10 +678506,10 @@ file = "src/Develop/DieGildeAddOn/game/gm_CalcActionCompletionTime.c"
 symbol = "_gm_CalcActionCompletionTime"
 name = "gm_CalcActionCompletionTime"
 kind = "FUNCTION"
-updated_by = "verify"
-updated_at = "2026-12-13T04:22:22+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T04:49:09+00:00"
 status = "NEAR_MATCHING"
-blocker = "Application code — pending per-function decompilation"
+blocker = "NEAR 500/632. TU wall: native holds (float)n across the second gm_GetElapsedMinutes call and the ratio across both gm_AddTime calls, which MSVC6 does only when those callees are defined earlier in the same TU. Proven 2026-12-21: with gm_GetElapsedMinutes and gm_AddTime bodies above this function, GoldTL is RELOC 632/632 using: float ratio, fd; n = elapsed(&zero,&current); fd = elapsed(&zero,&duration); ratio = n / fd; AddTime x2; copy; return ratio. Behaviour bug in current C: the second gm_AddTime must use the entity day (edi from table+0x174), not the elapsed minutes; current code reuses d. Without in-unit callees the fixed C is SIZE 646, so the fix waits for the merge (gm_AddTime 0x500bb0, gm_GetElapsedMinutes 0x500d20 before 0x507540)."
 similarity = 77.005347
 
 ["GOLDTL.0x00507540".verification]
@@ -893986,10 +893987,10 @@ file = "src/Develop/DieGildeAddOn/game/ch_ExecuteTurn90.c"
 name = "ch_ExecuteTurn90"
 symbol = "_ch_ExecuteTurn90"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:00:19+00:00"
 status = "NEAR_MATCHING"
-blocker = "Application code — pending per-function decompilation"
+blocker = "NEAR 730/915. Only the turn-frame block differs: native loads frame-0x8c (edx), frame-0x90 (ecx), fld frame-0x94 and frame-0xc0 first, then stores v[2]/v[1] to dir+8/dir+4 by integer moves, never stores dir.v[0] (fld feeds fchs directly), and memsets flags after those stores. Tried: dropping the dir.v[0] store (frames[1].drehung[0] = -*(float*)(frame-0x94)): SIZE 908; three float locals rx/ry/rz: all three go to x87, SIZE 891."
 similarity = 83.394833
 
 ["GOLDTL.0x004079f0".verification]
