@@ -928875,10 +928875,10 @@ updated_at = "2026-12-21T11:28:59+00:00"
 status = "SIZE_MISMATCH"
 blocker = "p2-02 2026-12-21: native keeps result in esi (xor esi,esi; zero args pushed from esi; sprintf epilogue mov eax,esi), name in ebx, inst and v sharing ebp; ours folds result to 0, pushes immediates, name in ebp. Falling through to the final return unfolds result but allocates it to ebx and spills it (73.09); reading *(Com**)(v+0x130) in the tail instead of a window local gives the native 0x36c frame but 72.91. rebrew-sr reg-wall on that variant: nothing."
 blocker_delta = 520
-similarity = 78.378378
+similarity = 79.19463
 
 ["GOLDTL.0x0041e680".verification]
-source_hash = "c80de6983cedf7a030790f0be7c9dee25feec54c81f60ba0de4f3cf71ff62caf"
+source_hash = "e20670c1f78142d315d25c5718de5ce3bd12454906ff9bbdff0564c14ae1a863"
 reference_hash = "1d271020c736ea76a539fea4f98821d96834197c96d0907ae23c8059188363fb"
 reference_size = "1481"
 headers_hash = "2419d0071695537b51aa06e1c024ac41d7ce9354a61304aa76cc8136ace70b90"
@@ -928889,15 +928889,15 @@ module = "GOLDTL"
 va = "0x41e680"
 context_hash = ""
 defines = "(none)"
-input_hash = "6d54122791a85bf30a9455c16a72d20eda220835edef35755fec1e38503c8ed8"
-aligned_pairs = 348
+input_hash = "9ebdf97020a42a720e0591ace5b77e5d4fa923875567c89591676d0277735a4b"
+aligned_pairs = 354
 target_instructions = 451
-candidate_instructions = 437
-hunks = 72
-similarity = 78.378378
+candidate_instructions = 443
+hunks = 74
+similarity = 79.19463
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-21T11:28:42+00:00"
+measured_at = "2026-12-21T12:02:22+00:00"
 
 [["GOLDTL.0x0041e680".status_history]]
 old_status = "STUB"
@@ -1061324,12 +1061324,12 @@ kind = "FUNCTION"
 symbol = "_OpenMovieWindow"
 size = 1481
 status = "SIZE_MISMATCH"
-similarity = 78.378378
+similarity = 79.19463
 updated_by = "rehome"
 updated_at = "2026-12-06T09:04:54+00:00"
 
 ["GOLDDETL.0x0041c0b0".verification]
-source_hash = "c80de6983cedf7a030790f0be7c9dee25feec54c81f60ba0de4f3cf71ff62caf"
+source_hash = "e20670c1f78142d315d25c5718de5ce3bd12454906ff9bbdff0564c14ae1a863"
 reference_hash = "754258a412f2992805dd1e7a2ab2b0c3f1b0f6654b0f92dccde9f27d8e0483db"
 reference_size = "1481"
 headers_hash = "2419d0071695537b51aa06e1c024ac41d7ce9354a61304aa76cc8136ace70b90"
@@ -1061340,15 +1061340,15 @@ module = "GOLDDETL"
 va = "0x41c0b0"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "b1f55f25e2bc489670e356b0e6bc037809b55ef5ea5f7c0607779722ac4e253d"
-aligned_pairs = 348
+input_hash = "f791e022c56ed121038f07b44cae8b0a0214c97ebedfed398b430bfe5664bca6"
+aligned_pairs = 354
 target_instructions = 451
-candidate_instructions = 437
-hunks = 72
-similarity = 78.378378
+candidate_instructions = 443
+hunks = 74
+similarity = 79.19463
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-21T11:28:46+00:00"
+measured_at = "2026-12-21T12:02:26+00:00"
 
 ["GOLDDETL.0x0040fd50"]
 file = "src/Develop/Units/Msx/PlaySample.c"

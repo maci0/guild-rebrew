@@ -249,8 +249,8 @@ int OpenMovieWindow(char* name, void* hwnd, void* inst, int x, int y, int w, int
 							GetClientRect(hwnd, (void*) &client);
 							rc.left = (client.right - client.left >> 1) - (w >> 1);
 							rc.top = (client.bottom - client.top >> 1) - (scaled >> 1);
-							rc.right = w + rc.left;
 							rc.bottom = scaled + rc.top;
+							rc.right = w + rc.left;
 						}
 						else {
 							rc.left = x;
