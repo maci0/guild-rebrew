@@ -42206,3 +42206,17 @@ maci requested subsystem placement. Moved 11 files. The layout table reserves rt
 Remeasured affected client functions. All three client raw links were
 unchanged and both servers matched their references. The server gate passed.
 No new lint warnings, checkpoint findings or stored status falls.
+
+## 2026-12-21 Gold evidence refresh
+
+maci requested a clean main integration. Reviewed stale Gold evidence
+against the four RLE blitters' nested register saves and the fixed-EBX
+copy and fill sequences in d3_Init, d3_SelectSceneContext and
+d3_BuildTextureMipMaps. Refreshed those seven definition hashes. Rebound
+the DirectDraw records with their observed array strides at 0x41cabb
+and 0x41ce00. Sizes and member offsets passed compiler checks.
+
+Strict lint passed all five targets with zero warnings. All client links
+matched the pre-move images. Both servers matched their references and
+the server gate passed. Checkpoint retained 206 existing overclaims,
+201 after documented exceptions. No stored status changed.

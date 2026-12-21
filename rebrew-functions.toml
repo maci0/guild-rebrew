@@ -233,7 +233,7 @@ source_hash = "cce5451bf114d9851d3f4be2c51db5c032f4eb4547faa7a058a05684b23bec0b"
 evidence = "Shared definition with GOLDTL. Gold inline cores in the function body: text copy 0x4b3130, cache fill 0x4b3224, cache copy 0x4b3259: fixed-EBX inline core (LEA ECX,[EDI+EDI*2]; AND ECX,3; SUB EBX,ECX; REP STOSB/STOSD or MOVSB/MOVSD), the documented original-assembly family; GOLDTL and GOLDDETL evidence for this definition applies. The later comment-only change leaves the instruction blocks intact."
 
 [source.definitions."src/Develop/Units/d3/d3_SelectSceneContext.c".d3_SelectSceneContext.GOLD]
-source_hash = "5157ff994e52dc2e63af3b2beb678a2096c2d866769f437d9a086ba9d6ec44f9"
+source_hash = "f30fd382991951cd8efed5bd0ffd1fd7f44e816cd05b8503c1da648d9956067e"
 evidence = "Previously reviewed original fixed-EBX inline copy provenance retained after binding the scene-render-list head to its canonical name. The four assembly blocks are unchanged. Native cores 0x447a3c..0x447a5f, 0x447aa5..0x447ac8, 0x447c6d..0x447c90 and 0x447ca5..0x447cc8 retain LEA ECX,[EDI+EDI*2], AND ECX,3 and REP MOVSB/MOVSD/MOVSB with C-local operands and the same fixed source or destination constants. The later formatting change leaves the reviewed instruction block intact."
 
 [source.definitions."src/Develop/Units/d3/d3_SetIdentityMatrix4x4.c".d3_SetIdentityMatrix4x4.GOLD]
@@ -429,19 +429,19 @@ source_hash = "37707e5645b4833812edb47ed1fe4964c6a0aa53de818fa5685bdeced76641e2"
 evidence = "Inference: very likely original inline assembly. The native body sits inside a compiler frame (push ebp; mov ebp, esp; push ebx; push esi; push edi) and then saves edi, esi, eax, ebx, edx, ecx and ebp by hand, reads its arguments from the frame before reusing ebp as a data register, and uses bt and 16-bit adds of 32-bit values; the matching pops precede the compiler epilogue. Evidence and addresses: docs/handwritten-asm.md."
 
 [source.definitions."src/Develop/Units/d2.v1/d2_BlitRleShape16.c".d2_BlitRleShape16.GOLD]
-source_hash = "2157b25e42f45eedd0c09f42232c171fac05637fb8cb40314a764e47608f47ac"
+source_hash = "e72d2e414153060bc47d71f08cf1ebcdbd990ebb77dd840b4501c63c23dc57b2"
 evidence = "Inference: very likely original inline assembly. The native body sits inside a compiler frame (push ebp; mov ebp, esp; push ebx; push esi; push edi) and then saves edi, esi, eax, ebx, edx, ecx and ebp by hand, reads its arguments from the frame before reusing ebp as a data register, and uses bt and 16-bit adds of 32-bit values; the matching pops precede the compiler epilogue. Evidence and addresses: docs/handwritten-asm.md."
 
 [source.definitions."src/Develop/Units/d2.v1/d2_BlitRleShape16Clipped.c".d2_BlitRleShape16Clipped.GOLD]
-source_hash = "a57b5541faeae5b47e0ca6466052179d6f00d9711d300b7499c6b9bc5a7e05ce"
+source_hash = "edf604f43fe9dc26c33766a9d4f7a90917bf8a35ef07c8cb7baa009361154dc7"
 evidence = "Inference: very likely original inline assembly. The native body sits inside a compiler frame (push ebp; mov ebp, esp; push ebx; push esi; push edi) and then saves edi, esi, eax, ebx, edx, ecx and ebp by hand, reads its arguments from the frame before reusing ebp as a data register, and uses bt and 16-bit adds of 32-bit values; the matching pops precede the compiler epilogue. Evidence and addresses: docs/handwritten-asm.md. The 6-byte jumps to the next instruction are spelled jz $+6, which the inline assembler keeps at full size."
 
 [source.definitions."src/Develop/Units/d2.v1/d2_BlitRleShape8.c".d2_BlitRleShape8.GOLD]
-source_hash = "36e62f6cf129ed066b24cae64e328a672aa651ffa13f67fe69a29ed49ab2cf59"
+source_hash = "e1ae13fee5a9347c76f62341756105cc14f600bb602bfaf76698f94f297acfd7"
 evidence = "Inference: very likely original inline assembly. The native body sits inside a compiler frame (push ebp; mov ebp, esp; push ebx; push esi; push edi) and then saves edi, esi, eax, ebx, edx, ecx and ebp by hand, reads its arguments from the frame before reusing ebp as a data register, and uses bt and 16-bit adds of 32-bit values; the matching pops precede the compiler epilogue. Evidence and addresses: docs/handwritten-asm.md."
 
 [source.definitions."src/Develop/Units/d2.v1/d2_BlitRleShapePal16.c".d2_BlitRleShapePal16.GOLD]
-source_hash = "e8c8681cecb63720c2c8203ab8a23cdf2f1e8b9e9b19bbcd0d9afcd9dfd3919c"
+source_hash = "75cd11137935ee83a0b788f2cf7a6560427cf8c9870357162d2cf3481face197"
 evidence = "Inference: very likely original inline assembly. The native body sits inside a compiler frame (push ebp; mov ebp, esp; push ebx; push esi; push edi) and then saves edi, esi, eax, ebx, edx, ecx and ebp by hand, reads its arguments from the frame before reusing ebp as a data register, and uses bt and 16-bit adds of 32-bit values; the matching pops precede the compiler epilogue. Evidence and addresses: docs/handwritten-asm.md. The 6-byte jumps to the next instruction are spelled jz $+6, which the inline assembler keeps at full size."
 
 [source.definitions."src/Develop/Units/d2.v1/d2_DarkenRect16.c".d2_DarkenRect16.GOLD]
@@ -449,11 +449,11 @@ source_hash = "091923985db56fb34a4847b358b3d6706f8ee90c96a8089b8ada715a05bf8791"
 evidence = "Inference: very likely original inline assembly. The native body sits inside a compiler frame (push ebp; mov ebp, esp; push ebx; push esi; push edi) and then saves edi, esi, eax, ebx, edx, ecx and ebp by hand, reads its arguments from the frame before reusing ebp as a data register, and uses bt and 16-bit adds of 32-bit values; the matching pops precede the compiler epilogue. Evidence and addresses: docs/handwritten-asm.md."
 
 [source.definitions."src/Develop/Units/d3/GOLD.d3_Init.c".d3_Init.GOLD]
-source_hash = "9862960f2658e7ad776e13d2fbafb1ddf08ceec4152e88bcbc2a4d53c10787f0"
+source_hash = "afcdd19c0371c5262c6a7616326d6d0e9144a516952b06f85633d6d90fd5941a"
 evidence = "Native Gold d3_Init 0x43bc20 has two inline cores with the same structure as GoldTL d3_Init 0x439020: a 0x60-byte copy at 0x43bc37 (fixed EBX count from [ebp-4]=0x60, lea ecx,[edi+edi*2]; and ecx,3; rep movsb/movsd/movsb) and a 0xf800-byte zero fill at 0x43c115 (count homed in the cfg parameter slot, lea ecx,[edi+edi*2]; and ecx,3; rep stosb/stosd/stosb). Byte agreement is not claimed; the function measures SIZE_MISMATCH."
 
 [source.definitions."src/Develop/Units/d3/d3_d3d.c".d3_BuildTextureMipMaps.GOLD]
-source_hash = "60afb473830397e96381715b25477e0a21e4f040ad9234ed1481b078110e1151"
+source_hash = "7cb3b9df6684b42e8ad242115ca6854f73357d7019b469189d091b1044fbbef7"
 evidence = "Gold native 0x437228 to 0x437240 and 0x4372a1 to 0x4372b9 use the reviewed fixed EBX count, LEA(3*EDI)&3 alignment and REP stores. Both inline sequences remain unchanged."
 
 [source.definitions."src/Develop/Units/Msx/msx_OpenDigOutput.c".msx_OpenDigOutput.GOLD]
