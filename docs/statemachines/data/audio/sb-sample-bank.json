@@ -9,7 +9,7 @@
   "stateVar": "bank->reference_count",
   "sources": [
     {
-      "file": "src/Develop/Units/m_alloc/sb_LoadSampleBank.c",
+      "file": "src/Develop/Units/Msx/sb_LoadSampleBank.c",
       "function": "sb_LoadSampleBank",
       "module": "GOLDTL",
       "va": "0x00422dc0",
@@ -51,7 +51,7 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/m_alloc/sb_LoadEntry.c",
+      "file": "src/Develop/Units/Msx/sb_LoadEntry.c",
       "function": "sb_LoadEntry",
       "module": "GOLDTL",
       "va": "0x00422ad0",

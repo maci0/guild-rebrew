@@ -86,8 +86,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `msx_OpenDigOutput` | native disassembly | NEAR_MATCHING | GOLDTL `0x0042a120` | [`msx_OpenDigOutput.c`](../../../../src/Develop/Units/m_alloc/msx_OpenDigOutput.c) |
-| `msx_ReleaseWaveDriver` | C source | RELOC | GOLDTL `0x0042a2d0` | [`msx_ReleaseWaveDriver.c`](../../../../src/Develop/Units/m_alloc/msx_ReleaseWaveDriver.c) |
+| `msx_OpenDigOutput` | native disassembly | NEAR_MATCHING | GOLDTL `0x0042a120` | [`msx_OpenDigOutput.c`](../../../../src/Develop/Units/Msx/msx_OpenDigOutput.c) |
+| `msx_ReleaseWaveDriver` | C source | RELOC | GOLDTL `0x0042a2d0` | [`msx_ReleaseWaveDriver.c`](../../../../src/Develop/Units/Msx/msx_ReleaseWaveDriver.c) |
 | `msx_CloseAllWaveDrivers` | C source | RELOC | GOLDTL `0x0042a350` | [`msx_CloseAllWaveDrivers.c`](../../../../src/Develop/Units/Msx/msx_CloseAllWaveDrivers.c) |
 | `msx_ReleaseDigitalHandle` | C source | RELOC | GOLDTL `0x0042a390` | [`msx_ReleaseDigitalHandle.c`](../../../../src/Develop/Units/Msx/msx_ReleaseDigitalHandle.c) |
 | `msx_ReacquireWaveDriver` | C source | RELOC | GOLDTL `0x0042a410` | [`msx_ReacquireWaveDriver.c`](../../../../src/Develop/Units/Msx/msx_ReacquireWaveDriver.c) |

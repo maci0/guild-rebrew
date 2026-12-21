@@ -80,7 +80,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `sbs_Compile` | native disassembly | SIZE_MISMATCH | GOLDTL `0x004248a0` | [`sbs_Compile.c`](../../../../src/Develop/Units/m_alloc/sbs_Compile.c) |
+| `sbs_Compile` | native disassembly | SIZE_MISMATCH | GOLDTL `0x004248a0` | [`sbs_Compile.c`](../../../../src/Develop/Units/Msx/sbs_Compile.c) |
 
 ## Sub-machines
 

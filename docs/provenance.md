@@ -42157,3 +42157,10 @@ linked without LNK2001, LNK2019 or LNK2005.
 
 The earlier comparison at 5b4f8c536 used temporary D2 placeholders.
 Dropped those during integration because main now binds both addresses.
+
+## 2026-12-21 AUDIO placement
+
+maci requested subsystem placement. Moved 14 files. The sb_, sbs_ and msx_ bindings belong with the sample bank and driver code. Preserved path-based client object order with the original sort keys.
+Remeasured affected client functions. All three client raw links were
+unchanged and both servers matched their references. The server gate passed.
+No new lint warnings, checkpoint findings or stored status falls.

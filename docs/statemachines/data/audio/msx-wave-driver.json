@@ -8,14 +8,14 @@
   "summary": "One of the 16 entries of msx_WaveDrivers (0x006b7ed0..0x006b7f0c in GOLDTL). msx_OpenDigOutput allocates the driver record, opens the wave output and allocates the per-driver sample and stream handle tables. msx_ReleaseWaveDriver closes the output and frees all three blocks.",
   "sources": [
     {
-      "file": "src/Develop/Units/m_alloc/msx_OpenDigOutput.c",
+      "file": "src/Develop/Units/Msx/msx_OpenDigOutput.c",
       "function": "msx_OpenDigOutput",
       "module": "GOLDTL",
       "va": "0x0042a120",
       "basis": "native"
     },
     {
-      "file": "src/Develop/Units/m_alloc/msx_ReleaseWaveDriver.c",
+      "file": "src/Develop/Units/Msx/msx_ReleaseWaveDriver.c",
       "function": "msx_ReleaseWaveDriver",
       "module": "GOLDTL",
       "va": "0x0042a2d0",

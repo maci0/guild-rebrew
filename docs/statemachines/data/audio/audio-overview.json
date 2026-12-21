@@ -50,7 +50,7 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/m_alloc/sb_LoadSampleBank.c",
+      "file": "src/Develop/Units/Msx/sb_LoadSampleBank.c",
       "function": "sb_LoadSampleBank",
       "module": "GOLDTL",
       "va": "0x00422dc0",

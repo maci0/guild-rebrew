@@ -97,7 +97,7 @@ stateDiagram-v2
 | `FadeMasterVolume` | C source | RELOC | GOLDTL `0x00420530` | [`FadeMasterVolume.c`](../../../../src/Develop/Units/Msx/FadeMasterVolume.c) |
 | `msx_StartTrack` | C source | RELOC | GOLDTL `0x0041fd70` | [`msx.c`](../../../../src/Develop/Units/Msx/msx.c) |
 | `sb_AllocVoice` | C source | RELOC | GOLDTL `0x004229b0` | [`sb_AllocVoice.c`](../../../../src/Develop/Units/Msx/sb_AllocVoice.c) |
-| `sb_LoadSampleBank` | C source | RELOC | GOLDTL `0x00422dc0` | [`sb_LoadSampleBank.c`](../../../../src/Develop/Units/m_alloc/sb_LoadSampleBank.c) |
+| `sb_LoadSampleBank` | C source | RELOC | GOLDTL `0x00422dc0` | [`sb_LoadSampleBank.c`](../../../../src/Develop/Units/Msx/sb_LoadSampleBank.c) |
 
 ## Sub-machines
 

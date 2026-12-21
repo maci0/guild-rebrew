@@ -44,21 +44,21 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/m_alloc/sbs_AddSample.c",
+      "file": "src/Develop/Units/Msx/sbs_AddSample.c",
       "function": "sbs_AddSample",
       "module": "GOLDTL",
       "va": "0x00424420",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/m_alloc/sbs_CreateSet.c",
+      "file": "src/Develop/Units/Msx/sbs_CreateSet.c",
       "function": "sbs_CreateSet",
       "module": "GOLDTL",
       "va": "0x00423e10",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/m_alloc/sbs_LoadSampleBanks.c",
+      "file": "src/Develop/Units/Msx/sbs_LoadSampleBanks.c",
       "function": "sbs_LoadSampleBanks",
       "module": "GOLDTL",
       "va": "0x00424de0",

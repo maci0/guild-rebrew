@@ -25346,11 +25346,12 @@ measured_at = "2026-11-03T20:26:48+00:00"
 type = "char *"
 name = "sb_Voices"
 section = ".bss"
-file = "src/Develop/Units/m_alloc/sb_Init.c"
+file = "src/Develop/Units/Msx/sb_Init.c"
 note = "Type conflict canonicalized: majority .c declaration 'char *' (6 of 7 .c files)."
-updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-21T07:59:27+00:00"
 size = 4
+moved_from = "src/Develop/Units/m_alloc/sb_Init.c"
 
 ["GOLDTL.0x006b7e88".verification]
 status = "DISPLACED"

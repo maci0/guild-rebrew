@@ -83,7 +83,7 @@
     },
     {
       "function": "sbs_Compile",
-      "file": "src/Develop/Units/m_alloc/sbs_Compile.c",
+      "file": "src/Develop/Units/Msx/sbs_Compile.c",
       "module": "GOLDTL",
       "va": "0x004248a0",
       "status": "SIZE_MISMATCH",

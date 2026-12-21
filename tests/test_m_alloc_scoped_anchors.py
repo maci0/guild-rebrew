@@ -1,4 +1,4 @@
-"""Scoped m_alloc shared definitions carry stacked edition anchors.
+"""Scoped shared definitions carry stacked edition anchors.
 
 Each file binds several edition rows in rebrew-functions.toml to one
 shared definition. The source must stack an ADDRESS anchor for every
@@ -14,87 +14,87 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-M_ALLOC = ROOT / "src/Develop/Units/m_alloc"
+DEVELOP = ROOT / "src/Develop"
 
 EXPECTED = {
-    "d3_scene_helpers.c": {
+    "Units/m_alloc/d3_scene_helpers.c": {
         "d3_SetEffectPosition": [
             ("GOLD", "0x00455a10"),
             ("GOLDTL", "0x004526d0"),
             ("GOLDDETL", "0x00447f80"),
         ]
     },
-    "d3_TriggerEmitter.c": {
+    "Units/m_alloc/d3_TriggerEmitter.c": {
         "d3_TriggerEmitter": [("GOLD", "0x0040f8a0")],
     },
-    "d3s_AllocCache.c": {
+    "Units/m_alloc/d3s_AllocCache.c": {
         "d3s_AllocCache": [
             ("GOLDTL", "0x00456530"),
             ("GOLDDETL", "0x0044bcf0"),
         ]
     },
-    "d3sndw_Init.c": {
+    "Units/m_alloc/d3sndw_Init.c": {
         "d3sndw_Init": [
             ("GOLD", "0x00417ec0"),
             ("GOLDTL", "0x00419480"),
             ("GOLDDETL", "0x004171c0"),
         ]
     },
-    "d3_RemoveDisplayAdapter.c": {
+    "Units/m_alloc/d3_RemoveDisplayAdapter.c": {
         "d3_RemoveDisplayAdapter": [
             ("GOLDTL", "0x0041a2c0"),
             ("GOLDDETL", "0x00418000"),
         ]
     },
-    "d3_SetSnowEffectOptions.c": {
+    "Units/m_alloc/d3_SetSnowEffectOptions.c": {
         "d3_SetSnowEffectOptions": [
             ("GOLDTL", "0x00416300"),
             ("GOLDDETL", "0x00414700"),
         ]
     },
-    "d3e_RegisterSceneEvent.c": {
+    "Units/m_alloc/d3e_RegisterSceneEvent.c": {
         "d3e_RegisterSceneEvent": [
             ("GOLD", "0x0043e820"),
             ("GOLDTL", "0x0043b660"),
             ("GOLDDETL", "0x00434410"),
         ]
     },
-    "d3sm_CreateMap.c": {
+    "Units/m_alloc/d3sm_CreateMap.c": {
         "d3sm_CreateMap": [
             ("GOLDTL", "0x0045b700"),
             ("GOLDDETL", "0x004507c0"),
         ]
     },
-    "d3snd_StopTrackedVoices.c": {
+    "Units/m_alloc/d3snd_StopTrackedVoices.c": {
         "d3snd_StopTrackedVoices": [
             ("GOLD", "0x004c01b0"),
             ("GOLDTL", "0x004c09b0"),
             ("GOLDDETL", "0x004ae530"),
         ]
     },
-    "evt_AllocVariable.c": {
+    "Units/m_alloc/evt_AllocVariable.c": {
         "evt_AllocVariable": [
             ("GOLD", "0x00428eb0"),
             ("GOLDTL", "0x00427740"),
             ("GOLDDETL", "0x004221a0"),
         ]
     },
-    "evt_SetEmitterFlags.c": {
+    "Units/m_alloc/evt_SetEmitterFlags.c": {
         "evt_SetEmitterFlags": [("GOLD", "0x0040f5d0")],
     },
-    "evt_SetEmitterSize.c": {
+    "Units/m_alloc/evt_SetEmitterSize.c": {
         "evt_SetEmitterSize": [
             ("GOLDTL", "0x004101d0"),
             ("GOLDDETL", "0x0040efd0"),
         ]
     },
-    "gm_AllocAmbientAnimals.c": {
+    "Units/m_alloc/gm_AllocAmbientAnimals.c": {
         "gm_AllocAmbientAnimals": [
             ("GOLDTL", "0x004bbd20"),
             ("GOLDDETL", "0x004a9c70"),
         ]
     },
-    "hp_UpdateProdSetting.c": {
+    "Units/m_alloc/hp_UpdateProdSetting.c": {
         "ls_FreeProdNodes": [
             ("GOLD", "0x005a84e0"),
             ("GOLDTL", "0x005b1960"),
@@ -111,7 +111,7 @@ EXPECTED = {
             ("GOLDDETL", "0x005964a0"),
         ],
     },
-    "hp_prod_setting_lookup.c": {
+    "Units/m_alloc/hp_prod_setting_lookup.c": {
         "hp_FindProdSettingNode": [
             ("GOLD", "0x005a8600"),
             ("GOLDTL", "0x005b1a80"),
@@ -128,77 +128,77 @@ EXPECTED = {
             ("GOLDDETL", "0x00596840"),
         ],
     },
-    "main_InitRuntime.c": {
+    "Units/m_alloc/main_InitRuntime.c": {
         "main_InitRuntime": [
             ("GOLD", "0x00531c00"),
             ("GOLDTL", "0x00538710"),
             ("GOLDDETL", "0x0051ff10"),
         ]
     },
-    "hmt_CreateBinaryFile.c": {
+    "Units/m_alloc/hmt_CreateBinaryFile.c": {
         "hmt_CreateBinaryFile": [
             ("GOLD", "0x004ac440"),
             ("GOLDTL", "0x004ac560"),
             ("GOLDDETL", "0x0049a8a0"),
         ]
     },
-    "msx_OpenDigOutput.c": {
+    "Units/Msx/msx_OpenDigOutput.c": {
         "msx_OpenDigOutput": [
             ("GOLDTL", "0x0042a120"),
             ("GOLDDETL", "0x00424ab0"),
         ]
     },
-    "msx_ReleaseWaveDriver.c": {
+    "Units/Msx/msx_ReleaseWaveDriver.c": {
         "msx_ReleaseWaveDriver": [
             ("GOLD", "0x0042b970"),
             ("GOLDTL", "0x0042a2d0"),
             ("GOLDDETL", "0x00424c60"),
         ]
     },
-    "sb_Init.c": {
+    "Units/Msx/sb_Init.c": {
         "sb_Init": [
             ("GOLD", "0x00425bc0"),
             ("GOLDTL", "0x00421fe0"),
             ("GOLDDETL", "0x0041eeb0"),
         ]
     },
-    "d3_UpdateParticleTimeAndAlpha.c": {
+    "Units/m_alloc/d3_UpdateParticleTimeAndAlpha.c": {
         "d3_UpdateParticleTimeAndAlpha": [
             ("GOLD", "0x0040f4f0"),
         ]
     },
-    "hp_SetProdSettingScale.c": {
+    "Units/m_alloc/hp_SetProdSettingScale.c": {
         "hp_SetProdSettingScale": [
             ("GOLD", "0x005a8a50"),
             ("GOLDTL", "0x005b1ed0"),
             ("GOLDDETL", "0x005968d0"),
         ]
     },
-    "ls_CaptureSavePreview.c": {
+    "Units/m_alloc/ls_CaptureSavePreview.c": {
         "ls_CaptureSavePreview": [
             ("GOLDTL", "0x005e3d20"),
             ("GOLDDETL", "0x005c5270"),
         ]
     },
-    "sb_LoadSampleBank.c": {
+    "Units/Msx/sb_LoadSampleBank.c": {
         "sb_LoadSampleBank": [
             ("GOLDTL", "0x00422dc0"),
             ("GOLDDETL", "0x0041fc40"),
         ]
     },
-    "sbs_AddSampleToSet.c": {
+    "Units/Msx/sbs_AddSampleToSet.c": {
         "sbs_AddSampleToSet": [
             ("GOLDTL", "0x00424270"),
         ]
     },
-    "rt_AllocRoutePoint.c": {
+    "Units/m_alloc/rt_AllocRoutePoint.c": {
         "rt_AllocRoutePoint": [
             ("GOLD", "0x004bd950"),
             ("GOLDTL", "0x004be1f0"),
             ("GOLDDETL", "0x004abd70"),
         ]
     },
-    "m_alloc.c": {
+    "Units/m_alloc/m_alloc.c": {
         "m_alloc": [
             ("GOLD", "0x004223c0"),
             ("GOLDTL", "0x0041db70"),
@@ -297,21 +297,21 @@ def _stack_lines(text: str, func: str) -> list[list[str]]:
     return stacks
 
 
-def test_scoped_m_alloc_definitions_stack_edition_anchors() -> None:
+def test_scoped_definitions_stack_edition_anchors() -> None:
     for name, funcs in EXPECTED.items():
-        text = (M_ALLOC / name).read_text(encoding="latin-1")
+        text = (DEVELOP / name).read_text(encoding="latin-1")
         for func, editions in funcs.items():
             expected = [f"/* ADDRESS: {mod} {va} */" for mod, va in editions]
             assert expected in _stack_lines(text, func), (name, func)
 
 
 def test_scoped_library_imports_use_sdk_declarations() -> None:
-    init = (M_ALLOC / "main_InitRuntime.c").read_text(encoding="latin-1")
+    init = (DEVELOP / "Units/m_alloc/main_InitRuntime.c").read_text(encoding="latin-1")
     assert "#include <windows.h>" in init
     assert "__declspec(dllimport) int __stdcall CreateDirectoryA" not in init
     assert "typedef void* HWND;" not in init
 
-    dig = (M_ALLOC / "msx_OpenDigOutput.c").read_text(encoding="latin-1")
+    dig = (DEVELOP / "Units/Msx/msx_OpenDigOutput.c").read_text(encoding="latin-1")
     assert "__declspec(dllimport) unsigned int __stdcall AIL_waveOutOpen" in dig
     assert "__declspec(dllimport) int __stdcall AIL_get_preference" in dig
     assert "#include <string.h>" not in dig
@@ -323,42 +323,45 @@ def test_scoped_game_bodies_call_not_copy_crt_or_miles() -> None:
     # through IAT slots. Sources must include CRT/SDK headers and must not
     # define those library symbols or cast raw library-band addresses.
     expectations = {
-        "d3_RemoveDisplayAdapter.c": ("#include <string.h>", "memmove("),
-        "d3_SetSnowEffectOptions.c": ("#include <stdlib.h>", "rand()"),
-        "d3e_RegisterSceneEvent.c": ("#include <string.h>", "strncpy("),
-        "d3sm_CreateMap.c": ("#include <stdlib.h>", "abs(n)"),
-        "evt_AllocVariable.c": ("#include <string.h>", "memset("),
-        "hmt_CreateBinaryFile.c": ("#include <windows.h>", "GetPrivateProfileStringA("),
-        "main_InitRuntime.c": ("#include <stdio.h>", "CreateDirectoryA("),
-        "rt_AllocRoutePoint.c": ("#include <string.h>", "memset("),
+        "Units/m_alloc/d3_RemoveDisplayAdapter.c": ("#include <string.h>", "memmove("),
+        "Units/m_alloc/d3_SetSnowEffectOptions.c": ("#include <stdlib.h>", "rand()"),
+        "Units/m_alloc/d3e_RegisterSceneEvent.c": ("#include <string.h>", "strncpy("),
+        "Units/m_alloc/d3sm_CreateMap.c": ("#include <stdlib.h>", "abs(n)"),
+        "Units/m_alloc/evt_AllocVariable.c": ("#include <string.h>", "memset("),
+        "Units/m_alloc/hmt_CreateBinaryFile.c": (
+            "#include <windows.h>",
+            "GetPrivateProfileStringA(",
+        ),
+        "Units/m_alloc/main_InitRuntime.c": ("#include <stdio.h>", "CreateDirectoryA("),
+        "Units/m_alloc/rt_AllocRoutePoint.c": ("#include <string.h>", "memset("),
     }
     for name, (include, call) in expectations.items():
-        text = (M_ALLOC / name).read_text(encoding="latin-1")
+        text = (DEVELOP / name).read_text(encoding="latin-1")
         assert include in text, name
         assert call in text, name
-    snow = (M_ALLOC / "d3_SetSnowEffectOptions.c").read_text(encoding="latin-1")
+    snow = (DEVELOP / "Units/m_alloc/d3_SetSnowEffectOptions.c").read_text(encoding="latin-1")
     assert "#include <string.h>" in snow
     assert "memcpy(" in snow
-    dig = (M_ALLOC / "msx_OpenDigOutput.c").read_text(encoding="latin-1")
+    dig = (DEVELOP / "Units/Msx/msx_OpenDigOutput.c").read_text(encoding="latin-1")
     assert "#pragma optimize" in dig
-    wave = (M_ALLOC / "msx_ReleaseWaveDriver.c").read_text(encoding="latin-1")
+    wave = (DEVELOP / "Units/Msx/msx_ReleaseWaveDriver.c").read_text(encoding="latin-1")
     assert "__declspec(dllimport) unsigned int __stdcall AIL_waveOutClose(int);" in wave
     assert "AIL_waveOutClose(((MSX_DIG_DRIVER*) wave_driver)->driver_handle);" in wave
     assert "0x6623a8" not in wave
-    init_sb = (M_ALLOC / "sb_Init.c").read_text(encoding="latin-1")
+    init_sb = (DEVELOP / "Units/Msx/sb_Init.c").read_text(encoding="latin-1")
     assert "#include <stdlib.h>" in init_sb
     assert "#include <time.h>" in init_sb
     assert "srand(time(0));" in init_sb
     assert "sprintf(sb_LogBuffer" in init_sb
-    bank = (M_ALLOC / "sb_LoadSampleBank.c").read_text(encoding="latin-1")
+    bank = (DEVELOP / "Units/Msx/sb_LoadSampleBank.c").read_text(encoding="latin-1")
     assert "#include <string.h>" in bank
     assert "strcpy(bank_path" in bank
     assert "strncpy(bank->bank_name" in bank
     assert "fread(&file_header" in bank
-    add = (M_ALLOC / "sbs_AddSampleToSet.c").read_text(encoding="latin-1")
+    add = (DEVELOP / "Units/Msx/sbs_AddSampleToSet.c").read_text(encoding="latin-1")
     assert "#include <string.h>" in add
     assert "strncpy(" in add
     for name in EXPECTED:
-        text = (M_ALLOC / name).read_text(encoding="latin-1")
+        text = (DEVELOP / name).read_text(encoding="latin-1")
         assert "0x5eaa" not in text, name
         assert "0x64d" not in text, name

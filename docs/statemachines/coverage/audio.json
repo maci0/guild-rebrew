@@ -190,13 +190,13 @@
     "machine": "msx-ail-lifecycle"
   },
   {
-    "file": "src/Develop/Units/m_alloc/msx_OpenDigOutput.c",
+    "file": "src/Develop/Units/Msx/msx_OpenDigOutput.c",
     "verdict": "machine",
     "machine": "msx-wave-driver",
     "reason": "Primary source of msx-wave-driver."
   },
   {
-    "file": "src/Develop/Units/m_alloc/msx_ReleaseWaveDriver.c",
+    "file": "src/Develop/Units/Msx/msx_ReleaseWaveDriver.c",
     "verdict": "part-of",
     "machine": "msx-wave-driver"
   },

@@ -40,7 +40,7 @@
     "machine": "runtime-display-setup"
   },
   {
-    "file": "src/Develop/Units/m_alloc/sbs_Compile.c",
+    "file": "src/Develop/Units/Msx/sbs_Compile.c",
     "verdict": "machine",
     "machine": "runtime-sbs-compile"
   },

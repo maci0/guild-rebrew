@@ -1,3 +1,5 @@
+include("${CMAKE_CURRENT_LIST_DIR}/client-order.cmake")
+
 # Client comparison targets, included from CMakeLists.txt.
 
 # ---------------------------------------------------------------------------
@@ -87,6 +89,7 @@ if(REBREW_BUILD_GOLD)
   # Same rule as server.dll: marker-selected, never globbed. The shared tree
   # holds SERVER/GOLDTL TUs that must not link into the GOLD client.
   rebrew_load_target_inputs("Europa1400Gold.exe" GOLD)
+  rebrew_client_path_order(GOLD_SOURCES)
   list(FILTER GOLD_SOURCES EXCLUDE REGEX "/crt_region/")
   rebrew_append_client_zlib(GOLD_SOURCES)
   rebrew_add_client_scaffolds(GOLD_SOURCES gold symbol_stubs.c ../hourly_weather.c)
@@ -433,6 +436,7 @@ endif()
 
 if(REBREW_BUILD_GOLDDETL)
   rebrew_load_target_inputs("GildeGold_TL.exe" GOLDDETL)
+  rebrew_client_path_order(GOLDDETL_SOURCES)
   list(FILTER GOLDDETL_SOURCES EXCLUDE REGEX "/crt_region/")
   rebrew_append_client_zlib(GOLDDETL_SOURCES)
   rebrew_add_client_scaffolds(GOLDDETL_SOURCES golddetl symbol_stubs.c)

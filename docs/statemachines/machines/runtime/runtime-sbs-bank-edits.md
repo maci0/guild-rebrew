@@ -101,9 +101,9 @@ stateDiagram-v2
 | `sbs_WriteSampleBank` | C source | RELOC | GOLDTL `0x00425310` | [`sbs_WriteSampleBank.c`](../../../../src/Develop/Units/Msx/sbs_WriteSampleBank.c) |
 | `sbs_RenameCurrentSet` | C source | RELOC | GOLDTL `0x00423de0` | [`sbs_set_rename.c`](../../../../src/Develop/Units/Msx/sbs_set_rename.c) |
 | `sbs_GetSBCount` | C source | RELOC | GOLDTL `0x00425850` | [`sbs_GetSBCount.c`](../../../../src/Develop/Units/Msx/sbs_GetSBCount.c) |
-| `sbs_AddSample` | C source | RELOC | GOLDTL `0x00424420` | [`sbs_AddSample.c`](../../../../src/Develop/Units/m_alloc/sbs_AddSample.c) |
-| `sbs_CreateSet` | C source | RELOC | GOLDTL `0x00423e10` | [`sbs_CreateSet.c`](../../../../src/Develop/Units/m_alloc/sbs_CreateSet.c) |
-| `sbs_LoadSampleBanks` | native disassembly | SIZE_MISMATCH | GOLDTL `0x00424de0` | [`sbs_LoadSampleBanks.c`](../../../../src/Develop/Units/m_alloc/sbs_LoadSampleBanks.c) |
+| `sbs_AddSample` | C source | RELOC | GOLDTL `0x00424420` | [`sbs_AddSample.c`](../../../../src/Develop/Units/Msx/sbs_AddSample.c) |
+| `sbs_CreateSet` | C source | RELOC | GOLDTL `0x00423e10` | [`sbs_CreateSet.c`](../../../../src/Develop/Units/Msx/sbs_CreateSet.c) |
+| `sbs_LoadSampleBanks` | native disassembly | SIZE_MISMATCH | GOLDTL `0x00424de0` | [`sbs_LoadSampleBanks.c`](../../../../src/Develop/Units/Msx/sbs_LoadSampleBanks.c) |
 
 ## Notes
 

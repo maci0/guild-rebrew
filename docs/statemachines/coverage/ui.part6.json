@@ -606,7 +606,7 @@
     "machine": "ui-d2-verhoer-mode2"
   },
   {
-    "file": "src/Develop/Units/d2.v1/msx_StartMusicIfAllowed.c",
+    "file": "src/Develop/Units/Msx/msx_StartMusicIfAllowed.c",
     "verdict": "stateless",
     "reason": "Guards two calls (stop tracked voices, override music track) with cut_SkipMode == 0. It keeps no state and dispatches nothing."
   },

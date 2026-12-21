@@ -434,49 +434,49 @@
     "reason": "Appends a zeroed route point with target -1 to a route, refusing when the route already has 8 points."
   },
   {
-    "file": "src/Develop/Units/m_alloc/sb_Init.c",
+    "file": "src/Develop/Units/Msx/sb_Init.c",
     "verdict": "part-of",
     "machine": "msx-wave-driver",
     "reason": "Opens the wave driver with msx_OpenDigOutput when none is open, sets the sample memory limit (default 0x1fffcc) and allocates the voice pool with one sample handle per voice."
   },
   {
-    "file": "src/Develop/Units/m_alloc/sbs_AddSample.c",
+    "file": "src/Develop/Units/Msx/sbs_AddSample.c",
     "verdict": "machine",
     "machine": "runtime-sbs-bank-edits",
     "reason": "Appends a root sample with its file size to the bank description and raises sbs_BankCount."
   },
   {
-    "file": "src/Develop/Units/m_alloc/sbs_AddSampleToSet.c",
+    "file": "src/Develop/Units/Msx/sbs_AddSampleToSet.c",
     "verdict": "part-of",
     "machine": "runtime-sbs-bank-edits",
     "reason": "Appends a sample to a named set, adds its file size to the set and bank totals and raises sbs_BankCount."
   },
   {
-    "file": "src/Develop/Units/m_alloc/sbs_CreateSet.c",
+    "file": "src/Develop/Units/Msx/sbs_CreateSet.c",
     "verdict": "machine",
     "machine": "runtime-sbs-bank-edits",
     "reason": "Appends a new named set to the bank description and raises sbs_BankCount."
   },
   {
-    "file": "src/Develop/Units/m_alloc/sbs_FreeSampleBank.c",
+    "file": "src/Develop/Units/Msx/sbs_FreeSampleBank.c",
     "verdict": "part-of",
     "machine": "runtime-sbs-bank-edits",
     "reason": "Removes one named set with its samples, or every set when no name is given, raising sbs_BankCount per removal."
   },
   {
-    "file": "src/Develop/Units/m_alloc/sbs_LoadSampleBanks.c",
+    "file": "src/Develop/Units/Msx/sbs_LoadSampleBanks.c",
     "verdict": "part-of",
     "machine": "runtime-sbs-bank-edits",
     "reason": "Creates sbs_BankManager from a sample list file, reading the root samples and then every set with its variations."
   },
   {
-    "file": "src/Develop/Units/m_alloc/sbs_RemoveSetSamples.c",
+    "file": "src/Develop/Units/Msx/sbs_RemoveSetSamples.c",
     "verdict": "part-of",
     "machine": "runtime-sbs-bank-edits",
     "reason": "Removes one named sample or all samples of a set, subtracting their sizes and raising sbs_BankCount."
   },
   {
-    "file": "src/Develop/Units/m_alloc/sbs_UnloadSoundBanks.c",
+    "file": "src/Develop/Units/Msx/sbs_UnloadSoundBanks.c",
     "verdict": "part-of",
     "machine": "runtime-sbs-bank-edits",
     "reason": "Removes one named root sample or all root samples of the bank description, raising sbs_BankCount per removal."
@@ -876,13 +876,13 @@
     "reason": "Sets or clears one of the 7 script event slots of the scene's +0x3c8 table, allocating the table on first set and freeing it when the last slot is cleared."
   },
   {
-    "file": "src/Develop/Units/m_alloc/sb_LoadEntry.c",
+    "file": "src/Develop/Units/Msx/sb_LoadEntry.c",
     "verdict": "machine",
     "machine": "sb-sample-bank",
     "reason": "Loads a sample's or variation group's sound data on demand, calling sb_EnsureSampleMemory when the budget is short and stamping last_play_tick."
   },
   {
-    "file": "src/Develop/Units/m_alloc/sb_LoadSampleBank.c",
+    "file": "src/Develop/Units/Msx/sb_LoadSampleBank.c",
     "verdict": "machine",
     "machine": "sb-sample-bank",
     "reason": "Returns an already loaded bank with its reference count raised or reads a new bank with count 1, adds it to MemUsed and optionally preloads all samples."

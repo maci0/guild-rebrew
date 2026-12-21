@@ -136,14 +136,6 @@ evidence = "native 0x412f6f..0x412f9c is the reviewed fixed-EBX fill core (LEA/A
 source_hash = "9c3dd0406a20a4d054cf5c29a314179f8f309528e173bd8017dd1c5f6ed9ded6"
 evidence = "Shared definition with GOLDTL. Its GOLDDETL row measures EXACT/RELOC (rebrew test 2026-11-27), so the German native bytes carry the same instruction core the GOLDTL evidence describes. GOLDTL evidence: native 0x412f6f..0x412f9c is the reviewed fixed-EBX fill core (LEA/AND/SUB then rep stosb, rep stosd, rep stosb) that MSVC6 memset never emits; same reviewed inline fill exception as fill0_42e180/fill0_5dc5e0 (r3-02, .scratch/sol/r3/02/412f10-asm.txt) The later formatting change leaves the reviewed instruction block intact."
 
-[source.definitions."src/Develop/Units/m_alloc/sbs_AddSampleToSet.c".sbs_AddSampleToSet.GOLDTL]
-source_hash = "bb824c34eca709f7ad666a8aad8592ab57590793ba8e0fcc24fc1ee0e16b344a"
-evidence = "Reviewed native fixed-EBX fill cores 0x4242e4..0x424304 and 0x424389..0x4243a9: LEA ECX,[EDI+EDI*2], AND ECX,3, SUB EBX,ECX and rep stosb/stosd. Each count is 0x108 with native destination homes at 0x4242e1 and 0x424386. The surrounding C declarations moved. The inline cores are unchanged. Evidence: .scratch/fleet/recorded/b5/native-424270.json. Reviewed 2026-12-16 at 0x4242e4 and 0x424389. Renamed C operands preserve EDI destination, EBX byte count and the fixed fill sequence. Rechecked the native fill blocks at 0x4242e4 and 0x424389 after scoping the C operands to each branch. Both counts use EBP+8. The destinations use EBP-4 and EBP-8 respectively. The EDI destination, fixed EBX count of 0x108 and aligned REP STOS sequence remain intact."
-
-[source.definitions."src/Develop/Units/m_alloc/sbs_AddSample.c".sbs_AddSample.GOLDTL]
-source_hash = "4fb803b7c0fc1dd405b4c09917f5f0c1ae49b27ec3c13a94b04b67226b612401"
-evidence = "native 0x424483..0x4244a5 and 0x424520..0x424542 are the reviewed fixed-EBX fill core (LEA ECX,[EDI+EDI*2]; AND ECX,3 then rep stos), which MSVC6 memset never emits; count 0x108 and destination homes at 0x424479/0x424480 and 0x424516/0x42451d; same reviewed inline fill exception as fcn_00423e10 (r3-06). Batch 7 replaced raw 0x6b7d68/0x6b7d6c reads with g_6b7d68/g_6b7d6c; inline core unchanged. Reviewed 2026-12-01 after the common m_alloc(0x108, ...) call moved into each branch: no __asm line changed (git diff), and rebrew diff 0x00424420 shows the whole function equal (109 exact, 18 relocation-only instructions), including both fill cores 0x424483..0x4244a5 and 0x424520..0x424542 and their homes at 0x424479/0x424480 and 0x424516/0x42451d. The surrounding C changed. The reviewed assembly block is unchanged. Reviewed 2026-12-16 at 0x424483 and 0x424520. Renamed C operands preserve EDI destination, EBX byte count and the fixed fill sequence. Rechecked the native fill blocks at 0x424483 and 0x424520 after scoping the C operands to each branch. The count and destination occupy opposite stack slots in the two branches. The EDI destination, fixed EBX count of 0x108 and aligned REP STOS sequence remain intact."
-
 [source.definitions."src/Develop/Units/m_alloc/d3_floor.c".fill0.GOLDTL]
 source_hash = "470b0aaa753518251510ef4a5475a7146be3869ec9916714b1fff80d759a3dbe"
 evidence = "Inference: very likely original inline assembly at reviewed native GOLDTL core site 0x43f76b. Positive structural evidence is fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before core; that operand homing supports family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites. Compiler controls and stock-library exclusions only corroborate structural inference. Neither unsuccessful C search nor byte agreement establishes provenance or impossibility of C spelling. No macro name, authorship, whole-function verdict, provider, layout or storage owner claimed. Inline __asm block unchanged; surrounding C refreshed after clang-format. Native checks: .scratch/goal108-assembly-provenance/native-cores.json; docs/assembly-audit.md and docs/msvc6-allocator.md."
@@ -211,10 +203,6 @@ evidence = "Shared definition with GOLDTL. Its GOLDDETL row measures EXACT/RELOC
 [source.definitions."src/Develop/Units/m_alloc/d3sndw_Init.c".d3sndw_Init.GOLD]
 source_hash = "53660e94e7dbb6d08d4c8525c88278979e7d7ad28be36246a328b22c136b5446"
 evidence = "Inference: very likely original inline assembly at the reviewed native GOLD core sites 0x417f2f, 0x417f81. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md. The later formatting change leaves the reviewed instruction block intact."
-
-[source.definitions."src/Develop/Units/m_alloc/sb_Init.c".sb_Init.GOLD]
-source_hash = "2075d7c34ec4a5ef2e330f9f22b2f69f625c22560c679cb34ed07c2051dcc07f"
-evidence = "Inference: very likely original inline assembly at the reviewed native GOLD core sites 0x425c58. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md."
 
 [source.definitions."src/Develop/Units/vfs/SaveBMP8.c".fill0.GOLDTL]
 source_hash = "a30418cc39bd0b568958dd932cd7928f545b913115e68839704eaf6af5e612ac"
@@ -536,10 +524,6 @@ evidence = "Gold native 0x4f4b00 and 0x4f4c03 are the reviewed fixed-EBX fill co
 source_hash = "7f274e64029c8b609960e02004a195192ef559b57c86f216e9cc26ddfcd56821"
 evidence = "Gold native 0x4af729 and 0x4af8f9 are the reviewed fixed-EBX fill core (LEA ECX,[EDI+EDI*2]; AND ECX,3; SUB EBX,ECX; JLE; rep stosb/stosd), which MSVC6 memset never emits; same reviewed inline fill exception as the GOLDTL m_alloc fill cores. Checked 2026-12-17 with rebrew binary asm show on the Gold image after the duplicate merge moved this Gold row onto the shared file."
 
-[source.definitions."src/Develop/Units/m_alloc/msx_OpenDigOutput.c".msx_OpenDigOutput.GOLD]
-source_hash = "9fa9b29d59b04a3ef712253dce572db28a628bda699f8c392308746d9feae377"
-evidence = "Gold native 0x42b8f2 and 0x42b92c are the reviewed fixed-EBX fill core (LEA ECX,[EDI+EDI*2]; AND ECX,3; SUB EBX,ECX; JLE; rep stosb/stosd), which MSVC6 memset never emits; same reviewed inline fill exception as the GOLDTL m_alloc fill cores. Checked 2026-12-17 with rebrew binary asm show on the Gold image after the duplicate merge moved this Gold row onto the shared file."
-
 [source.definitions."src/Develop/Units/d2.v1/d2_BlitRleSprite.c".d2_BlitRleSprite.GOLDTL]
 source_hash = "37707e5645b4833812edb47ed1fe4964c6a0aa53de818fa5685bdeced76641e2"
 evidence = "Inference: very likely original inline assembly. The native body sits inside a compiler frame (push ebp; mov ebp, esp; push ebx; push esi; push edi) and then saves edi, esi, eax, ebx, edx, ecx and ebp by hand, reads its arguments from the frame before reusing ebp as a data register, and uses bt and 16-bit adds of 32-bit values; the matching pops precede the compiler epilogue. Evidence and addresses: docs/handwritten-asm.md."
@@ -579,6 +563,22 @@ evidence = "Native Gold d3_Init 0x43bc20 has two inline cores with the same stru
 [source.definitions."src/Develop/Units/d3/d3_d3d.c".d3_BuildTextureMipMaps.GOLD]
 source_hash = "60afb473830397e96381715b25477e0a21e4f040ad9234ed1481b078110e1151"
 evidence = "Gold native 0x437228 to 0x437240 and 0x4372a1 to 0x4372b9 use the reviewed fixed EBX count, LEA(3*EDI)&3 alignment and REP stores. Both inline sequences remain unchanged."
+
+[source.definitions."src/Develop/Units/Msx/msx_OpenDigOutput.c".msx_OpenDigOutput.GOLD]
+source_hash = "9fa9b29d59b04a3ef712253dce572db28a628bda699f8c392308746d9feae377"
+evidence = "Gold native 0x42b8f2 and 0x42b92c are the reviewed fixed-EBX fill core (LEA ECX,[EDI+EDI*2]; AND ECX,3; SUB EBX,ECX; JLE; rep stosb/stosd), which MSVC6 memset never emits; same reviewed inline fill exception as the GOLDTL m_alloc fill cores. Checked 2026-12-17 with rebrew binary asm show on the Gold image after the duplicate merge moved this Gold row onto the shared file."
+
+[source.definitions."src/Develop/Units/Msx/sb_Init.c".sb_Init.GOLD]
+source_hash = "2075d7c34ec4a5ef2e330f9f22b2f69f625c22560c679cb34ed07c2051dcc07f"
+evidence = "Inference: very likely original inline assembly at the reviewed native GOLD core sites 0x425c58. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md."
+
+[source.definitions."src/Develop/Units/Msx/sbs_AddSample.c".sbs_AddSample.GOLDTL]
+source_hash = "4fb803b7c0fc1dd405b4c09917f5f0c1ae49b27ec3c13a94b04b67226b612401"
+evidence = "native 0x424483..0x4244a5 and 0x424520..0x424542 are the reviewed fixed-EBX fill core (LEA ECX,[EDI+EDI*2]; AND ECX,3 then rep stos), which MSVC6 memset never emits; count 0x108 and destination homes at 0x424479/0x424480 and 0x424516/0x42451d; same reviewed inline fill exception as fcn_00423e10 (r3-06). Batch 7 replaced raw 0x6b7d68/0x6b7d6c reads with g_6b7d68/g_6b7d6c; inline core unchanged. Reviewed 2026-12-01 after the common m_alloc(0x108, ...) call moved into each branch: no __asm line changed (git diff), and rebrew diff 0x00424420 shows the whole function equal (109 exact, 18 relocation-only instructions), including both fill cores 0x424483..0x4244a5 and 0x424520..0x424542 and their homes at 0x424479/0x424480 and 0x424516/0x42451d. The surrounding C changed. The reviewed assembly block is unchanged. Reviewed 2026-12-16 at 0x424483 and 0x424520. Renamed C operands preserve EDI destination, EBX byte count and the fixed fill sequence. Rechecked the native fill blocks at 0x424483 and 0x424520 after scoping the C operands to each branch. The count and destination occupy opposite stack slots in the two branches. The EDI destination, fixed EBX count of 0x108 and aligned REP STOS sequence remain intact."
+
+[source.definitions."src/Develop/Units/Msx/sbs_AddSampleToSet.c".sbs_AddSampleToSet.GOLDTL]
+source_hash = "bb824c34eca709f7ad666a8aad8592ab57590793ba8e0fcc24fc1ee0e16b344a"
+evidence = "Reviewed native fixed-EBX fill cores 0x4242e4..0x424304 and 0x424389..0x4243a9: LEA ECX,[EDI+EDI*2], AND ECX,3, SUB EBX,ECX and rep stosb/stosd. Each count is 0x108 with native destination homes at 0x4242e1 and 0x424386. The surrounding C declarations moved. The inline cores are unchanged. Evidence: .scratch/fleet/recorded/b5/native-424270.json. Reviewed 2026-12-16 at 0x4242e4 and 0x424389. Renamed C operands preserve EDI destination, EBX byte count and the fixed fill sequence. Rechecked the native fill blocks at 0x4242e4 and 0x424389 after scoping the C operands to each branch. Both counts use EBP+8. The destinations use EBP-4 and EBP-8 respectively. The EDI destination, fixed EBX count of 0x108 and aligned REP STOS sequence remain intact."
 
 [source.files."src/crt_region/data_restore.c".SERVER]
 purpose = "Historical raw .data gap blob for the retired postlink experiment; excluded from the current server build."
@@ -21908,12 +21908,13 @@ kind = "FUNCTION"
 size = 284
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T16:10:57+00:00"
-file = "src/Develop/Units/m_alloc/sb_Init.c"
+updated_at = "2026-12-21T07:59:20+00:00"
+file = "src/Develop/Units/Msx/sb_Init.c"
 symbol = "_sb_Init"
 kind = "FUNCTION"
 name = "sb_Init"
 similarity = 94.736842
+moved_from = "src/Develop/Units/m_alloc/sb_Init.c"
 
 ["GOLD.0x00425bc0".verification]
 source_hash = "05a68721ac211189f59a7d1821b1f137c9cc3f226da743c1fb56a8d9da5ed490"
@@ -91235,12 +91236,13 @@ measured_at = "2026-12-12T00:56:30+00:00"
 size = 20
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:14+00:00"
-file = "src/Develop/Units/d2.v1/msx_StartMusicIfAllowed.c"
+updated_at = "2026-12-21T07:59:20+00:00"
+file = "src/Develop/Units/Msx/msx_StartMusicIfAllowed.c"
 symbol = "_msx_StartMusicIfAllowed"
 kind = "FUNCTION"
 name = "msx_StartMusicIfAllowed"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/msx_StartMusicIfAllowed.c"
 
 ["GOLD.0x004e3620".verification]
 source_hash = "0e1fb4365cac6d62c96bda67514e0ac7464dd916c18ff579099c5b5f66d9e309"
@@ -166678,12 +166680,13 @@ size = 284
 status = "RELOC"
 blocker = "inline-asm block-fill prelude (codegen-walls 6b): no msvc6 C spelling emits it"
 updated_by = "rehome"
-updated_at = "2026-11-27T16:10:57+00:00"
-file = "src/Develop/Units/m_alloc/sb_Init.c"
+updated_at = "2026-12-21T07:59:16+00:00"
+file = "src/Develop/Units/Msx/sb_Init.c"
 symbol = "_sb_Init"
 kind = "FUNCTION"
 name = "sb_Init"
 similarity = 94.736842
+moved_from = "src/Develop/Units/m_alloc/sb_Init.c"
 
 ["GOLDTL.0x00421fe0".verification]
 source_hash = "05a68721ac211189f59a7d1821b1f137c9cc3f226da743c1fb56a8d9da5ed490"
@@ -168408,12 +168411,13 @@ updated_by = "verify"
 size = 305
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
-file = "src/Develop/Units/m_alloc/sbs_RemoveSetSamples.c"
+updated_at = "2026-12-21T07:59:16+00:00"
+file = "src/Develop/Units/Msx/sbs_RemoveSetSamples.c"
 symbol = "_sbs_RemoveSetSamples"
 kind = "FUNCTION"
 name = "sbs_RemoveSetSamples"
 similarity = 100.0
+moved_from = "src/Develop/Units/m_alloc/sbs_RemoveSetSamples.c"
 
 ["GOLDTL.0x00424130".verification]
 source_hash = "0f292f695337a81c79c1eff51c52c58cac2d29bc5aa8958860cde34f5e89ef26"
@@ -168441,12 +168445,13 @@ measured_at = "2026-12-16T10:20:50+00:00"
 size = 264
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
-file = "src/Develop/Units/m_alloc/sbs_UnloadSoundBanks.c"
+updated_at = "2026-12-21T07:59:16+00:00"
+file = "src/Develop/Units/Msx/sbs_UnloadSoundBanks.c"
 symbol = "_sbs_UnloadSoundBanks"
 kind = "FUNCTION"
 name = "sbs_UnloadSoundBanks"
 similarity = 100.0
+moved_from = "src/Develop/Units/m_alloc/sbs_UnloadSoundBanks.c"
 
 ["GOLDTL.0x004245b0".verification]
 source_hash = "3364b8adda28ce387e26a34deed3d74713f22c5a456261d9cdcbebfde480c6dc"
@@ -240143,12 +240148,13 @@ measured_at = "2026-12-12T00:55:26+00:00"
 size = 20
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:20+00:00"
-file = "src/Develop/Units/d2.v1/msx_StartMusicIfAllowed.c"
+updated_at = "2026-12-21T07:59:16+00:00"
+file = "src/Develop/Units/Msx/msx_StartMusicIfAllowed.c"
 symbol = "_msx_StartMusicIfAllowed"
 kind = "FUNCTION"
 name = "msx_StartMusicIfAllowed"
 similarity = 100.0
+moved_from = "src/Develop/Units/d2.v1/msx_StartMusicIfAllowed.c"
 
 ["GOLDTL.0x004e4e90".verification]
 source_hash = "0e1fb4365cac6d62c96bda67514e0ac7464dd916c18ff579099c5b5f66d9e309"
@@ -650148,14 +650154,15 @@ changed_at = "2026-12-18T03:35:20.764961+00:00"
 updated_by = "test"
 ["GOLDTL.0x0042a2d0"]
 size = 125
-file = "src/Develop/Units/m_alloc/msx_ReleaseWaveDriver.c"
+file = "src/Develop/Units/Msx/msx_ReleaseWaveDriver.c"
 symbol = "_msx_ReleaseWaveDriver"
 name = "msx_ReleaseWaveDriver"
 kind = "FUNCTION"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
+updated_at = "2026-12-21T07:59:16+00:00"
 status = "RELOC"
 similarity = 88.888888
+moved_from = "src/Develop/Units/m_alloc/msx_ReleaseWaveDriver.c"
 
 ["GOLDTL.0x0042a2d0".verification]
 source_hash = "797d4fa28027837abb314451f166f34f9c3ad113e9af22dd90a61a81fcff9533"
@@ -658284,15 +658291,16 @@ name = "UpdateVSplitAdjustments_GXSimplifyMesh_G_00_0PPPP_AAEJAAU_SEdgeCollapseC
 kind = "LIBRARY"
 ["GOLDTL.0x00424040"]
 size = 237
-file = "src/Develop/Units/m_alloc/sbs_FreeSampleBank.c"
+file = "src/Develop/Units/Msx/sbs_FreeSampleBank.c"
 symbol = "_sbs_FreeSampleBank"
 name = "sbs_FreeSampleBank"
 kind = "FUNCTION"
-updated_by = "blocker"
-updated_at = "2026-12-21T05:22:48+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-21T07:59:16+00:00"
 status = "SIZE_MISMATCH"
 blocker = "98/100 aligned, 245 vs 237: native sends the result!=0 and empty-list jumps to the pop/ret tail after the first loop (0x71); ours to the last epilogue (long jcc). Tried 2026-12-21: early return after the named branch (236 B, 90 aligned), swapped arms, return -1 in the release loop, return inside the search loop, explicit returns everywhere (compiler then folds result to 0). Separately, sbs_BankManager (game_data.h) is UNRESOLVED; native reads sbs_CurrentBank 0x6b7d68."
 similarity = 98.0
+moved_from = "src/Develop/Units/m_alloc/sbs_FreeSampleBank.c"
 
 ["GOLDTL.0x00424040".verification]
 source_hash = "a4912c61ee68bf63f7393a501a9daf6eb103a392ce3429730a77dd61e3ed51a0"
@@ -660260,15 +660268,16 @@ changed_at = "2026-12-06T17:33:11.758961+00:00"
 updated_by = "test"
 ["GOLDTL.0x00423e10"]
 size = 265
-file = "src/Develop/Units/m_alloc/sbs_CreateSet.c"
+file = "src/Develop/Units/Msx/sbs_CreateSet.c"
 symbol = "_sbs_CreateSet"
 name = "sbs_CreateSet"
 kind = "FUNCTION"
-updated_by = "blocker"
-updated_at = "2026-12-18T05:10:47+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-21T07:59:16+00:00"
 status = "RELOC"
 blocker = "inline __asm block-fill prelude (fixed-EBX lea/and/sub, then rep passes; docs/handwritten-asm.md, block-fill and block-copy prelude): MSVC 6 memset/memcpy never emit it; the rest of the body is C"
 similarity = 99.029126
+moved_from = "src/Develop/Units/m_alloc/sbs_CreateSet.c"
 
 ["GOLDTL.0x00423e10".verification]
 source_hash = "e13902b5dd5bd77a1eefe093f2192cb977849cd2b1fb2c97e63a23c9552fd066"
@@ -666891,14 +666900,15 @@ changed_at = "2026-10-19T20:05:02.815508+00:00"
 updated_by = "test"
 ["GOLDTL.0x00424420"]
 size = 389
-file = "src/Develop/Units/m_alloc/sbs_AddSample.c"
+file = "src/Develop/Units/Msx/sbs_AddSample.c"
 symbol = "_sbs_AddSample"
 name = "sbs_AddSample"
 kind = "FUNCTION"
-updated_by = "test"
-updated_at = "2026-11-30T23:02:24+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-21T07:59:16+00:00"
 status = "RELOC"
 similarity = 99.212598
+moved_from = "src/Develop/Units/m_alloc/sbs_AddSample.c"
 
 ["GOLDTL.0x00424420".verification]
 source_hash = "5a6fad49ed10c0e968a39cc0ac83400f744da4b1717299e74fcd8d18f49e0ebe"
@@ -668198,15 +668208,16 @@ measured_at = "2026-10-23T09:43:40+00:00"
 ["GOLDTL.0x005294c4".binding_history.replacement]
 ["GOLDTL.0x0042a120"]
 size = 423
-file = "src/Develop/Units/m_alloc/msx_OpenDigOutput.c"
+file = "src/Develop/Units/Msx/msx_OpenDigOutput.c"
 symbol = "_msx_OpenDigOutput"
 name = "msx_OpenDigOutput"
 kind = "FUNCTION"
-updated_by = "blocker"
-updated_at = "2026-12-21T05:21:20+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-21T07:59:16+00:00"
 status = "NEAR_MATCHING"
 blocker = "NEAR 422/423: after test ebx,ebx native jl vs compile js. Signed index<0 emits jl but swaps index (ebx) with the avg_bytes temp (edi), 408/423. Also tried with index<0: (index=f())<0, !(index>=0), 0L, self-assign, no block var, no loaded var, rate-first and channels-first products, index declared first: all 408/423. Sign-bit forms keep 422 with js. See cg-misc 4b / provenance 2026-12-19."
 similarity = 99.285714
+moved_from = "src/Develop/Units/m_alloc/msx_OpenDigOutput.c"
 
 ["GOLDTL.0x0042a120".verification]
 source_hash = "4638656b5a5d0a4ecc4448b6cafef8c2e8f4abffb103f08f48dba2f0719e5190"
@@ -668288,14 +668299,15 @@ changed_at = "2026-12-13T04:22:21.559934+00:00"
 updated_by = "verify"
 ["GOLDTL.0x00424270"]
 size = 418
-file = "src/Develop/Units/m_alloc/sbs_AddSampleToSet.c"
+file = "src/Develop/Units/Msx/sbs_AddSampleToSet.c"
 symbol = "_sbs_AddSampleToSet"
 name = "sbs_AddSampleToSet"
 kind = "FUNCTION"
-updated_by = "test"
-updated_at = "2026-12-16T09:52:48+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-21T07:59:16+00:00"
 status = "RELOC"
 similarity = 99.285714
+moved_from = "src/Develop/Units/m_alloc/sbs_AddSampleToSet.c"
 
 ["GOLDTL.0x00424270".verification]
 source_hash = "59411185ae14062c2b6a5c292d49e94e6d8f642c26e1464215b8dcf8711a0bfb"
@@ -677910,14 +677922,15 @@ changed_at = "2026-12-18T16:11:41.858117+00:00"
 updated_by = "test"
 ["GOLDTL.0x00422dc0"]
 size = 588
-file = "src/Develop/Units/m_alloc/sb_LoadSampleBank.c"
+file = "src/Develop/Units/Msx/sb_LoadSampleBank.c"
 symbol = "_sb_LoadSampleBank"
 name = "sb_LoadSampleBank"
 kind = "FUNCTION"
 updated_by = "rehome"
-updated_at = "2026-11-27T22:10:34+00:00"
+updated_at = "2026-12-21T07:59:16+00:00"
 status = "RELOC"
 similarity = 96.111111
+moved_from = "src/Develop/Units/m_alloc/sb_LoadSampleBank.c"
 
 ["GOLDTL.0x00422dc0".verification]
 source_hash = "c1463b949ba8e846bce6795a05b01fa74d7ab3da85321c82c1a77f51dd7b784b"
@@ -681222,14 +681235,15 @@ changed_at = "2026-12-14T21:44:09.612466+00:00"
 updated_by = "test"
 ["GOLDTL.0x00422ad0"]
 size = 751
-file = "src/Develop/Units/m_alloc/sb_LoadEntry.c"
+file = "src/Develop/Units/Msx/sb_LoadEntry.c"
 symbol = "_sb_LoadEntry"
 name = "sb_LoadEntry"
 kind = "FUNCTION"
-updated_by = "test"
-updated_at = "2026-12-07T21:11:09+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-21T07:59:16+00:00"
 status = "RELOC"
 similarity = 97.222222
+moved_from = "src/Develop/Units/m_alloc/sb_LoadEntry.c"
 
 ["GOLDTL.0x00422ad0".verification]
 source_hash = "af45ff9fea8efa0f18f1f7eaa05fa3cd78be297b4e24665fa10cb1b2d51f9ebe"
@@ -694665,15 +694679,16 @@ symbol = "_fcn_005e9da0"
 kind = "FUNCTION"
 ["GOLDTL.0x00424de0"]
 size = 1317
-file = "src/Develop/Units/m_alloc/sbs_LoadSampleBanks.c"
+file = "src/Develop/Units/Msx/sbs_LoadSampleBanks.c"
 symbol = "_sbs_LoadSampleBanks"
 name = "sbs_LoadSampleBanks"
 kind = "FUNCTION"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
+updated_at = "2026-12-21T07:59:16+00:00"
 status = "SIZE_MISMATCH"
 blocker = "Application code — pending per-function decompilation"
 similarity = 73.498233
+moved_from = "src/Develop/Units/m_alloc/sbs_LoadSampleBanks.c"
 
 ["GOLDTL.0x00424de0".verification]
 source_hash = "3ecaa979de354c3bb8f21578636359f466dcf2d1f3a38bd822cb01bffa24bf3a"
@@ -694793,15 +694808,16 @@ changed_at = "2026-10-19T21:32:11.381302+00:00"
 updated_by = "test"
 ["GOLDTL.0x004248a0"]
 size = 1342
-file = "src/Develop/Units/m_alloc/sbs_Compile.c"
+file = "src/Develop/Units/Msx/sbs_Compile.c"
 symbol = "_sbs_Compile"
 name = "sbs_Compile"
 kind = "FUNCTION"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
+updated_at = "2026-12-21T07:59:16+00:00"
 status = "SIZE_MISMATCH"
 blocker = "Application code — pending per-function decompilation"
 similarity = 79.448909
+moved_from = "src/Develop/Units/m_alloc/sbs_Compile.c"
 
 ["GOLDTL.0x004248a0".verification]
 source_hash = "d046dd334cea95ac979017db17803291cb162a1ad9c0287962017207a6164fc0"
@@ -740636,14 +740652,15 @@ changed_at = "2026-12-02T19:39:22.068153+00:00"
 updated_by = "test"
 ["GOLD.0x0042b970"]
 size = 125
-updated_by = "test"
-updated_at = "2026-11-29T08:42:18+00:00"
-file = "src/Develop/Units/m_alloc/msx_ReleaseWaveDriver.c"
+updated_by = "rehome"
+updated_at = "2026-12-21T07:59:20+00:00"
+file = "src/Develop/Units/Msx/msx_ReleaseWaveDriver.c"
 name = "msx_ReleaseWaveDriver"
 symbol = "_msx_ReleaseWaveDriver"
 kind = "FUNCTION"
 status = "RELOC"
 similarity = 88.888888
+moved_from = "src/Develop/Units/m_alloc/msx_ReleaseWaveDriver.c"
 
 ["GOLD.0x0042b970".verification]
 source_hash = "797d4fa28027837abb314451f166f34f9c3ad113e9af22dd90a61a81fcff9533"
@@ -796360,15 +796377,16 @@ symbol = "_d2_CollectDuelOrPruegelCandidates"
 kind = "FUNCTION"
 ["GOLD.0x0042b7c0"]
 size = 423
-updated_by = "blocker"
-updated_at = "2026-12-18T23:48:28+00:00"
-file = "src/Develop/Units/m_alloc/msx_OpenDigOutput.c"
+updated_by = "rehome"
+updated_at = "2026-12-21T07:59:20+00:00"
+file = "src/Develop/Units/Msx/msx_OpenDigOutput.c"
 name = "msx_OpenDigOutput"
 symbol = "_msx_OpenDigOutput"
 kind = "FUNCTION"
 status = "NEAR_MATCHING"
 similarity = 99.285714
 blocker = "NEAR 422/423: same jl-vs-js wall as GoldTL twin after test on free-driver index (see GOLDTL 0x42a120)."
+moved_from = "src/Develop/Units/m_alloc/msx_OpenDigOutput.c"
 
 ["GOLD.0x0042b7c0".verification]
 source_hash = "4638656b5a5d0a4ecc4448b6cafef8c2e8f4abffb103f08f48dba2f0719e5190"
@@ -836786,14 +836804,15 @@ symbol = "_d2_OpenUeberfallDialog"
 kind = "FUNCTION"
 ["GOLD.0x00426660"]
 size = 751
-updated_by = "test"
-updated_at = "2026-12-02T17:40:54+00:00"
-file = "src/Develop/Units/m_alloc/sb_LoadEntry.c"
+updated_by = "rehome"
+updated_at = "2026-12-21T07:59:20+00:00"
+file = "src/Develop/Units/Msx/sb_LoadEntry.c"
 name = "sb_LoadEntry"
 symbol = "_sb_LoadEntry"
 kind = "FUNCTION"
 status = "RELOC"
 similarity = 97.222222
+moved_from = "src/Develop/Units/m_alloc/sb_LoadEntry.c"
 
 ["GOLD.0x00426660".verification]
 source_hash = "af45ff9fea8efa0f18f1f7eaa05fa3cd78be297b4e24665fa10cb1b2d51f9ebe"
@@ -1079172,15 +1079191,16 @@ new_status = "RELOC"
 changed_at = "2026-12-04T03:04:29.403493+00:00"
 updated_by = "test"
 ["GOLDDETL.0x004d1810"]
-file = "src/Develop/Units/d2.v1/msx_StartMusicIfAllowed.c"
+file = "src/Develop/Units/Msx/msx_StartMusicIfAllowed.c"
 name = "msx_StartMusicIfAllowed"
 kind = "FUNCTION"
 symbol = "_msx_StartMusicIfAllowed"
 size = 20
 status = "RELOC"
 similarity = 100.0
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:57+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-21T07:59:24+00:00"
+moved_from = "src/Develop/Units/d2.v1/msx_StartMusicIfAllowed.c"
 
 ["GOLDDETL.0x004d1810".verification]
 source_hash = "0e1fb4365cac6d62c96bda67514e0ac7464dd916c18ff579099c5b5f66d9e309"
@@ -1103699,7 +1103719,7 @@ writer = "verify"
 status = "RELOC"
 measured_at = "2026-12-12T00:57:39+00:00"
 ["GOLDDETL.0x00424ab0"]
-file = "src/Develop/Units/m_alloc/msx_OpenDigOutput.c"
+file = "src/Develop/Units/Msx/msx_OpenDigOutput.c"
 name = "msx_OpenDigOutput"
 kind = "FUNCTION"
 symbol = "_msx_OpenDigOutput"
@@ -1103707,8 +1103727,9 @@ size = 423
 blocker = "NEAR 422/423: same jl-vs-js wall as GoldTL twin (stored RELOC was stale)."
 status = "NEAR_MATCHING"
 similarity = 99.285714
-updated_by = "blocker"
-updated_at = "2026-12-18T23:48:32+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-21T07:59:24+00:00"
+moved_from = "src/Develop/Units/m_alloc/msx_OpenDigOutput.c"
 
 ["GOLDDETL.0x00424ab0".verification]
 source_hash = "4638656b5a5d0a4ecc4448b6cafef8c2e8f4abffb103f08f48dba2f0719e5190"
@@ -1103732,15 +1103753,16 @@ status = "NEAR_MATCHING"
 writer = "test"
 measured_at = "2026-12-19T03:16:41+00:00"
 ["GOLDDETL.0x00424c60"]
-file = "src/Develop/Units/m_alloc/msx_ReleaseWaveDriver.c"
+file = "src/Develop/Units/Msx/msx_ReleaseWaveDriver.c"
 name = "msx_ReleaseWaveDriver"
 kind = "FUNCTION"
 symbol = "_msx_ReleaseWaveDriver"
 size = 125
 status = "RELOC"
 similarity = 88.888888
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-21T07:59:24+00:00"
+moved_from = "src/Develop/Units/m_alloc/msx_ReleaseWaveDriver.c"
 
 ["GOLDDETL.0x00424c60".verification]
 source_hash = "797d4fa28027837abb314451f166f34f9c3ad113e9af22dd90a61a81fcff9533"
@@ -1103828,7 +1103850,7 @@ writer = "verify"
 status = "RELOC"
 measured_at = "2026-12-12T00:57:36+00:00"
 ["GOLDDETL.0x0041eeb0"]
-file = "src/Develop/Units/m_alloc/sb_Init.c"
+file = "src/Develop/Units/Msx/sb_Init.c"
 name = "sb_Init"
 kind = "FUNCTION"
 symbol = "_sb_Init"
@@ -1103836,8 +1103858,9 @@ size = 284
 blocker = "Shared definition; GOLDTL blocker of the same definition applies: inline-asm block-fill prelude (codegen-walls 6b): no msvc6 C spelling emits it"
 status = "RELOC"
 similarity = 94.736842
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-21T07:59:24+00:00"
+moved_from = "src/Develop/Units/m_alloc/sb_Init.c"
 
 ["GOLDDETL.0x0041eeb0".verification]
 source_hash = "05a68721ac211189f59a7d1821b1f137c9cc3f226da743c1fb56a8d9da5ed490"
@@ -1103861,15 +1103884,16 @@ writer = "verify"
 status = "RELOC"
 measured_at = "2026-12-12T00:57:36+00:00"
 ["GOLDDETL.0x0041f950"]
-file = "src/Develop/Units/m_alloc/sb_LoadEntry.c"
+file = "src/Develop/Units/Msx/sb_LoadEntry.c"
 name = "sb_LoadEntry"
 kind = "FUNCTION"
 symbol = "_sb_LoadEntry"
 size = 751
 status = "RELOC"
 similarity = 97.222222
-updated_by = "test"
-updated_at = "2026-12-07T20:55:48+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-21T07:59:24+00:00"
+moved_from = "src/Develop/Units/m_alloc/sb_LoadEntry.c"
 
 ["GOLDDETL.0x0041f950".verification]
 source_hash = "af45ff9fea8efa0f18f1f7eaa05fa3cd78be297b4e24665fa10cb1b2d51f9ebe"
@@ -1103899,15 +1103923,16 @@ new_status = "RELOC"
 changed_at = "2026-12-07T20:55:48.117863+00:00"
 updated_by = "test"
 ["GOLDDETL.0x0041fc40"]
-file = "src/Develop/Units/m_alloc/sb_LoadSampleBank.c"
+file = "src/Develop/Units/Msx/sb_LoadSampleBank.c"
 name = "sb_LoadSampleBank"
 kind = "FUNCTION"
 symbol = "_sb_LoadSampleBank"
 size = 588
 status = "RELOC"
 similarity = 96.111111
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-21T07:59:24+00:00"
+moved_from = "src/Develop/Units/m_alloc/sb_LoadSampleBank.c"
 
 ["GOLDDETL.0x0041fc40".verification]
 source_hash = "c1463b949ba8e846bce6795a05b01fa74d7ab3da85321c82c1a77f51dd7b784b"
