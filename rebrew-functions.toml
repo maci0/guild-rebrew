@@ -633836,38 +633836,44 @@ name = "ai_MeisterTradeFernEinkauf"
 file = "src/Develop/DieGildeAddOn/game/ai_MeisterTradeFernEinkauf.c"
 symbol = "_ai_MeisterTradeFernEinkauf"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
-status = "SIZE_MISMATCH"
+updated_by = "test"
+updated_at = "2026-12-21T05:07:01+00:00"
+status = "NEAR_MATCHING"
 blocker = "Application code — pending per-function decompilation"
-similarity = 89.436619
+similarity = 89.357959
 
 ["GOLDTL.0x0048c5b0".verification]
-source_hash = "dfdf10f485d27a8b78ecc654b76e0bf673caf27737805ba2942a96808a9e3258"
+source_hash = "ef4503cd0b6b3ab22282dcc8889b2a66311a408531c23f624795abc197ae3663"
 reference_hash = "fbbb7f20959a5bccc55762be72a83dc92561d241c5d9c66487401a3af8f58caf"
 reference_size = "2046"
 headers_hash = "7d127c4920929f19ab889709064e0a070bf80914b79832691c153939e3d95340"
-compiler_hash = "60f9e79a24f411aec58f81582edf96c920622ee297e54ad3f0ebd3cf2044c022"
+compiler_hash = "d052b4a97b8d2bc6a5046292edd1f85956544dbc387d7821b00123a9503bfb6d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x48c5b0"
 context_hash = ""
 defines = "(none)"
-input_hash = "9fb75089ec6735ced23eb8e205a8a89c59887134a2cf45b7bf52279cacdb44cc"
+input_hash = "6a4aa279f0f6400c480deb7ed9336439f5f0de2970c0d820c484f349cdf8a762"
 aligned_pairs = 508
 target_instructions = 568
-candidate_instructions = 568
+candidate_instructions = 569
 hunks = 48
-similarity = 89.436619
-status = "SIZE_MISMATCH"
+similarity = 89.357959
+status = "NEAR_MATCHING"
 writer = "test"
-measured_at = "2026-12-17T14:14:39+00:00"
+measured_at = "2026-12-21T05:07:01+00:00"
 
 [["GOLDTL.0x0048c5b0".status_history]]
 old_status = "STUB"
 new_status = "SIZE_MISMATCH"
 changed_at = "2026-10-20T16:52:36.428470+00:00"
+updated_by = "test"
+
+[["GOLDTL.0x0048c5b0".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "NEAR_MATCHING"
+changed_at = "2026-12-21T05:07:01.307957+00:00"
 updated_by = "test"
 ["GOLDTL.0x0048cdb0"]
 size = 2131
@@ -680386,14 +680392,15 @@ changed_at = "2026-12-19T10:50:59.006763+00:00"
 updated_by = "test"
 ["GOLDTL.0x005ea4d0"]
 size = 727
-updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T04:57:28+00:00"
 file = "src/Develop/DieGildeAddOn/game/gm_SolveBallisticTrajectory.c"
 name = "gm_SolveBallisticTrajectory"
 symbol = "_gm_SolveBallisticTrajectory"
 kind = "FUNCTION"
 status = "NEAR_MATCHING"
 similarity = 94.560669
+blocker = "NEAR 675/727 same size. Residue: (1) prologue schedules the horizontal[1]=0 store (mov [esp+0x3c],ebp) after the da fld/fsub in native, before it in ours; moving sign=0 before gravity or before vector[0] is neutral. (2) direction[1]/[2]: native loads d3_BasisUpY/Z first and fmuls the local cs/sn; ours loads the local first. (3) normal[2]: native fld velocity[0], fmul direction[1]; ours the reverse. Swapping source operands, swapping the velocity/direction declarations, swapping cs/sn declarations all leave 675; assigning velocity before direction drops to 671. MSVC canonicalizes these commutative fmul operands, so the lever is elsewhere (operand storage class or expression origin)."
 
 ["GOLDTL.0x005ea4d0".verification]
 source_hash = "04d1f1605cf6e29501c1d45c8575414fb3c8e63e91375ac71c6dcba1d9806d8c"
@@ -692122,10 +692129,10 @@ file = "src/Develop/DieGildeAddOn/game/he_RunDeathPact.c"
 symbol = "_he_RunDeathPact"
 name = "he_RunDeathPact"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T04:59:12+00:00"
 status = "NEAR_MATCHING"
-blocker = "Application code — pending per-function decompilation"
+blocker = "NEAR 734/1104 same size (switch table included). Residue: (1) the gm_FindFilteredEntity failure and the case 3/4 failure sites jump to the case 1 'action_state = -1; return' copy at +0x9f in native, to the case 2 copy at +0xeb in ours; rewriting the case 2 search as 'if (...) == 0) { state = -1; return; }' without the found_one goto grows to 1112. (2) case 2 message build: native loads gm_GameTime words first and interleaves them with the msg.f08 id stores (one byte longer); moving the gm_GameTime copy before msg.f08 shrinks to 1072. Both bounded to these shapes (slice10, 2026-12-21)."
 similarity = 90.342679
 
 ["GOLDTL.0x00578ed0".verification]
@@ -693932,10 +693939,10 @@ file = "src/Develop/DieGildeAddOn/game/gm_SimulateWirtshaus.c"
 symbol = "_gm_SimulateWirtshaus"
 name = "gm_SimulateWirtshaus"
 kind = "FUNCTION"
-updated_by = "test"
-updated_at = "2026-12-03T08:29:26+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:00:53+00:00"
 status = "NEAR_MATCHING"
-blocker = "Application code — pending per-function decompilation"
+blocker = "NEAR 1305/1317 same size; residue is frame-slot assignment only. Native: fill length at ebp-0x10 (shared with the compiler's 0x180 down-counter), fill dst at ebp-0x14 (shared with mx), loop end at ebp-0x1c, w at ebp-0x20. Ours: count (fill length and loop end) at -0x14, dst/mx swapped. A separate 'end' loop bound pairs the slots like native but swaps each pair (count/counter -0x14, dst/mx -0x10, end -0x20, w -0x1c): 1300. Declaring end anywhere, assigning dst before count, mx via if/else, and block-local fill temporaries do not move the slots (slice10, 2026-12-21). Candidate for rebrew-sr allocator search."
 similarity = 94.58128
 
 ["GOLDTL.0x00555510".verification]
@@ -695764,9 +695771,9 @@ symbol = "_d3_CreateSmokeEmitter"
 name = "d3_CreateSmokeEmitter"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-18T02:46:14+00:00"
+updated_at = "2026-12-21T04:53:43+00:00"
 status = "NEAR_MATCHING"
-blocker = "Same size: 7 instructions differ in order or operands and 0 only in register choice, first at +0x1cd (native `mov ecx, eax`, ours `mov edx, dword ptr [esp + 0x10]`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
+blocker = "Same size: 7 instructions differ in order or operands and 0 only in register choice, first at +0x1cd (native `mov ecx, eax`, ours `mov edx, dword ptr [esp + 0x10]`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status. Slice10 2026-12-21: the +0x30 spawn-time sum in every operand order ((rand()&7)+delay+start, start+delay+(rand()&7), delay+(rand()&7)+start, (rand()&7)+(delay+start), start+(rand()&7)+delay, (rand()&7)+start+delay), the delay increment before ++particle_index, and replacing the delay accumulator with particle_index*spawn_interval_ticks all leave 506/527 (or 494 for the swapped increments); native loads spawn_delay before start_tick and increments the index before storing the delay."
 similarity = 98.701298
 
 ["GOLDTL.0x00418000".verification]
@@ -700801,9 +700808,9 @@ symbol = "_he_RunTransport"
 name = "he_RunTransport"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-18T03:34:19+00:00"
+updated_at = "2026-12-21T05:03:22+00:00"
 status = "NEAR_MATCHING"
-blocker = "1751/1972, size exact, frame map now native (q with the town byte at 0x00, condition_chance_percent 0x04, n 0x08, one 0x14-byte scratch at 0x0c for the adjusted time and the destination id, message buffer 0x20). Remaining: case 5 loads gm_ActiveTownIndex before the *r=='G' test where native tests first, and case -2 places the success block after the q check instead of after the transit check"
+blocker = "1751/1972, size exact, frame map now native (q with the town byte at 0x00, condition_chance_percent 0x04, n 0x08, one 0x14-byte scratch at 0x0c for the adjusted time and the destination id, message buffer 0x20). Remaining: case 5 loads gm_ActiveTownIndex before the *r=='G' test where native tests first, and case -2 places the success block after the q check instead of after the transit check. Slice10 2026-12-21: native case -2 layout is [transit cmp, jne][SetHE(1) block][dest cmp, jne][SetHE(-1) block = ret_minus1][q cmp, jne break][jmp back to the SetHE(1) block]; the switch table has no extra entry for it. Writing it as then-blocks with transport_success inside the transit branch and 'goto transport_success' last (as if/if, else-if chain, or 'if (==q) goto; break;') gives 1750: MSVC moves the labelled block after the goto and inverts the transit test. A duplicated SetHE(1) block is not tail-merged (1996 bytes). Case 5 as a ternary or if/else town select drops to 1745."
 similarity = 96.596434
 blocker_delta = 230
 
@@ -978693,32 +978700,39 @@ kind = "FUNCTION"
 symbol = "_ai_MeisterTradeFernEinkauf"
 size = 2046
 blocker = "Shared definition; GOLDTL blocker of the same definition applies: Application code — pending per-function decompilation"
-status = "SIZE_MISMATCH"
-similarity = 63.51706
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:55+00:00"
+status = "NEAR_MATCHING"
+similarity = 89.357959
+updated_by = "test"
+updated_at = "2026-12-21T05:07:12+00:00"
 
 ["GOLDDETL.0x0047b480".verification]
-source_hash = "2595c65b918fc1eaa1e699d0957c6a7f12183717aeb5fb8c202fdb1c078a69f9"
+source_hash = "ef4503cd0b6b3ab22282dcc8889b2a66311a408531c23f624795abc197ae3663"
 reference_hash = "054f647d1253266113bf2f3da8ea7c972df1493953e2e4ec886a34bfcb3895bf"
 reference_size = "2046"
-headers_hash = "22efe58f237c239ea2911243c97d03426715c9817f5a6627bae7d7f1bc00f4e4"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "7d127c4920929f19ab889709064e0a070bf80914b79832691c153939e3d95340"
+compiler_hash = "d052b4a97b8d2bc6a5046292edd1f85956544dbc387d7821b00123a9503bfb6d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x47b480"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "861e276c30cd97ca18f69cb48a4579e0e2102fb3aa5c805fd64ec237d8cf5965"
-aligned_pairs = 363
+input_hash = "16ec5bcac3f66b1f02bb569032a7f2f01a5770db40bf5d5b4ac2cd42e231cfa8"
+aligned_pairs = 508
 target_instructions = 568
-candidate_instructions = 575
-hunks = 124
-similarity = 63.51706
-writer = "verify"
-status = "SIZE_MISMATCH"
-measured_at = "2026-12-12T00:57:37+00:00"
+candidate_instructions = 569
+hunks = 48
+similarity = 89.357959
+status = "NEAR_MATCHING"
+writer = "test"
+measured_at = "2026-12-21T05:07:12+00:00"
+
+
+[["GOLDDETL.0x0047b480".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "NEAR_MATCHING"
+changed_at = "2026-12-21T05:07:12.879812+00:00"
+updated_by = "test"
 ["GOLDDETL.0x0047e320"]
 file = "src/Develop/DieGildeAddOn/game/ai_PickIdleGraveyardWorker.c"
 name = "ai_PickIdleGraveyardWorker"
