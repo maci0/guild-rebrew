@@ -703432,11 +703432,12 @@ file = "src/Develop/DieGildeAddOn/game/ai_FireCannonVolley.c"
 symbol = "_ai_FireCannonVolley"
 name = "ai_FireCannonVolley"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T12:00:52+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "1598/1629 B, 513 positional, sim 80.1. In the two-shot path native computes the three 40*v products once, keeps X on the x87 stack, spills Y and Z (fstp esp+0x28/0x34) and stores each sum into pos and pos2 with fst. tx/ty/tz temporaries with pos and pos2 both computed from them (the kind-3 shape) give 1614 B and 688 positional but sim 73.8 (oy + ty operand order: identical); copying pos to pos2 (p2-11) gives 1581 B."
 similarity = 80.138568
+blocker_delta = 31
 
 ["GOLDTL.0x004a6550".verification]
 source_hash = "fa5803f2dbf8742a6e8f2fb6bd86990fb0047ce0b5d80ddd950e7e73c24f6ed6"
