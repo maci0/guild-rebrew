@@ -81,8 +81,8 @@ char d3_SelectSceneContext(int index, char force)
 		I32(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0xc8) = I32(0x633b1c);
 		I32(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0xcc) = I32(0x633b20);
 		I32(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0xd0) = I32(0x633b24);
-		copyPtr = d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0x128;
 		copyBytes = 0x2a0;
+		copyPtr = d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0x128;
 #ifdef NOASM
 		{
 			char* copy_dst_ = (char*) (copyPtr);
@@ -321,7 +321,7 @@ char d3_SelectSceneContext(int index, char force)
 	if (U8(0x633450) != 0) {
 		ddraw = (void*) I32(0x633414);
 		if (ddraw != 0 && d3_SceneRenderLock <= 0) {
-			if (((int) (U32(0x6339dc)++ & 0xf)) <= 0) {
+			if (0 >= ((int) (U32(0x6339dc)++ & 0xf))) {
 				d3d_LastResult = (*(int(__stdcall**)(void*))(*(char**) ddraw + 0x2c))(ddraw);
 				if (d3d_LastResult != 0) {
 					d3d_LogResultError(
