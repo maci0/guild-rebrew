@@ -229,3 +229,8 @@
 .set _str_d3_fl_Water_strips, 0x5fba10
 .globl _str_d3_fl_Water_water_mask
 .set _str_d3_fl_Water_water_mask, 0x5fba84
+# d2_Open stores the icon resource at 0x5fe734 and reads the name at 0x5fe988.
+.globl _d2_WinIconsResourceId
+.set _d2_WinIconsResourceId, 0x5fe734
+.globl _str_MOUSE_CURSOR
+.set _str_MOUSE_CURSOR, 0x5fe988
