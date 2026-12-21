@@ -161,8 +161,8 @@ source_hash = "0f504733e8f98296153bf2d554e08d2158a2b48c6eb516ad0589ff3be273f23d"
 evidence = "Shared definition with GOLDTL (d3_LoadFloorPatch, GOLDDETL 0x00438580 anchor added 2026-12-01). German native body carries same reviewed fixed-EBX inline copy core at 0x438636, 0x4387e8, 0x438952 and 0x4389bd, corresponding to GOLDTL evidence sites 0x43fac6, 0x43fc78, 0x43fde2 and 0x43fe4d. Only this block is assembly; rest of definition is C. Inline __asm block unchanged; surrounding C refreshed after clang-format."
 
 [source.definitions."src/Develop/Units/m_alloc/d3_CreateFloor.c".d3_CreateFloor.GOLDTL]
-source_hash = "a9b6ee1388675d164c961d361f3b120a6fca3c142fc406fd4caba3cce5c5b5fd"
-evidence = "GoldTL native 0x440105â0x440132 uses the reviewed nonzero fill sequence: fixed EBX count, LEA(3*EDI)&3 alignment and REP stores. The inline sequence remains unchanged. The C change reorders field initialization. The assembly is unchanged. The surrounding C changed. The reviewed assembly block is unchanged."
+source_hash = "696c5f60bd65d46e34f810a8c97054dbe3564ac3df208f26a3948c3fa9bc0fe6"
+evidence = "GoldTL native 0x440105-0x440132 uses the reviewed nonzero fill sequence: fixed EBX count, LEA(3*EDI)&3 alignment and REP stores. Reviewed 2026-12-21 after slice17 C reorder (fill count computed before destination, obj[0] reloads, separate texture-name pointer): no __asm line changed, and rebrew diff 0x004400b0 shows the homing stores at +0x31..+0x3e and the fill core through +0x82 equal instruction for instruction."
 
 [source.definitions."src/Develop/DieGildeAddOn/game/ai_StartAmtsbewerbung.c".ai_StartAmtsbewerbung.GOLDTL]
 source_hash = "8bd0e42d320851aa850491c81407267b893ab435077fe3d7807b7cb714838ae5"
@@ -654900,10 +654900,10 @@ file = "src/Develop/DieGildeAddOn/game/he_EnsureAhmAction0x98.c"
 symbol = "_he_EnsureAhmAction0x98"
 name = "he_EnsureAhmAction0x98"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:12:39+00:00"
 status = "NEAR_MATCHING"
-blocker = "Application code — pending per-function decompilation"
+blocker = "Same size, 5 instrs: native loads h->entity_id before the seed store and stores msg.flag after 'push ecx'. 2026-12-21 slice17: 12 orders of type/seed/id/flag/pos (struct copy, field-wise gm_GameTime copy, and char msg[0xf8] with HE_MESSAGE_HEADER fields as in ai_SendHauchDesVerfalls) all score <=169/188; the current order is best. Statement order and message typing do not reach it."
 similarity = 92.982456
 
 ["GOLDTL.0x005473a0".verification]
@@ -655127,24 +655127,24 @@ symbol = "_d2_SetElementScale"
 name = "d2_SetElementScale"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-18T02:45:04+00:00"
+updated_at = "2026-12-21T05:07:21+00:00"
 status = "NEAR_MATCHING"
-blocker = "Same size: 3 instructions differ in order or operands and 0 only in register choice, first at +0x4b (native `sub eax, esi`, ours `mov edi, dword ptr [esp + 0x14]`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
+blocker = "Same size, 3 instrs: native schedules 'sub eax,esi' of the 0x2f4 index chain before the w/h loads; ours after. 2026-12-21 slice17: no change from Gold-style &id out-param + idx copy, h0/w0 order swaps, copies after the value_080 store (worse), direct w/h use (size drop), char*-offset, struct-index and pointer-add spellings, sizeof form. All give the same 174/184. Earlier rebrew-sr 3 passes also failed."
 similarity = 98.550724
 
 ["GOLDTL.0x00472680".verification]
 source_hash = "e3fb44429e9fe74fac478a4ddb08f5c02993b4df37da2126ad7b54fd6f894e48"
 reference_hash = "77b7d71fb587510a2c9efc4739d0b89fb54c4aa02849be61274d89699560b2d1"
 reference_size = "184"
-headers_hash = "b55be5fb7bb0a738e1af0b606b7cde37678035a7cc83b3dc34af61d0d864c711"
-compiler_hash = "4b2eb9d7057f88570ec67d402763fb6dcf41ba105d1ea4736b7dc72aa1743e78"
+headers_hash = "a6f0a5e37e6cca28271f323589761cb73b1a41eeb84cf783d7e3be9fc9900d0e"
+compiler_hash = "3364960c923fe8abaaf278549c64e42f75c37a86e1c70f9ffa230453d9487026"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x472680"
 context_hash = ""
 defines = "(none)"
-input_hash = "1198e33ab0258d13c5d215b983b67f0d3d0429f22788ce07655f2e0ae0243cd1"
+input_hash = "d9da5ce1e09e4fbaa74cb9873912339d6cfc528debd5e863bd4ed787182cf2f2"
 aligned_pairs = 68
 target_instructions = 69
 candidate_instructions = 69
@@ -655152,7 +655152,7 @@ hunks = 2
 similarity = 98.550724
 status = "NEAR_MATCHING"
 writer = "test"
-measured_at = "2026-12-18T00:45:43+00:00"
+measured_at = "2026-12-21T04:28:26+00:00"
 
 [["GOLDTL.0x00472680".status_history]]
 old_status = "STUB"
@@ -664467,10 +664467,10 @@ file = "src/Develop/DieGildeAddOn/game/sim.c"
 symbol = "_gm_CollectPopulationStats"
 name = "gm_CollectPopulationStats"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T05:22:39+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:09:17+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "Needs same-TU callees: native keeps the age-bucket index in edx across calls to gm_GetEntityHealth/gm_GetEntityMaxHealth (0x4fef80/0x4feff0, in gm_entity_health.c, native address just below sim.c's 0x4fffb0). Scratch TU with gm_entity_health.c merged into sim.c: 60 -> 252/354 (obj 357). Remaining: native computes 'lea edx,[edx*4+0x99f668]' before the max-health call; index/pointer spellings of that += line did not change it. Merge is outside slice17's files."
 similarity = 83.422459
 
 ["GOLDTL.0x00500a40".verification]
@@ -667764,38 +667764,44 @@ file = "src/Develop/Units/m_alloc/d3_CreateFloor.c"
 symbol = "_d3_CreateFloor"
 name = "d3_CreateFloor"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
-status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
-similarity = 61.648745
+updated_by = "blocker"
+updated_at = "2026-12-21T05:01:26+00:00"
+status = "NEAR_MATCHING"
+blocker = "NEAR 312/422: top through texture alloc matches (asm-fill locals p/v/n take frame -8/-4/+8 once the loop pointer is a separate variable and n is computed before p). Residue is x87/store scheduling after the texture alloc: native loads obj[0] before a5, stores renderFlags after 0x8028 and computes the textureNames lea just before the loop; ours stores flags early and hoists the lea. Flags-line position, LOD float/struct-field stores and two climb passes (aligned, positional) did not move it."
+similarity = 88.028169
 
 ["GOLDTL.0x004400b0".verification]
-source_hash = "262cc6e52075ce02e7349cc08cba20c3c823919b8afb6a97cc599692c1a49025"
+source_hash = "c48f2d6315e1de0b9dce6bf1628601290d099a64ef445de48aeefd33372a2b35"
 reference_hash = "5e2b6f85a3c823dc3e02324be9ca8238e3cf400255edd3e7d511b1b05d6aa902"
 reference_size = "422"
-headers_hash = "6d507da00186d3d9bdf163cb89e6e92a8381b69c5eb80993c2a11a48b2d087ed"
-compiler_hash = "9f368b817b4c2450fdca28b4408af8b2dd2572dbd66c561b97aa42cbfbca141f"
+headers_hash = "a0f4f0ad1021dddae30c5f06c57355a47407b4b31440b05219297face83844fc"
+compiler_hash = "3364960c923fe8abaaf278549c64e42f75c37a86e1c70f9ffa230453d9487026"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x4400b0"
 context_hash = ""
 defines = "(none)"
-input_hash = "d0e9a6432083d031a277f8ff9ba64988c4119c7b6d57dbf0f5e06747d37ed269"
-aligned_pairs = 86
+input_hash = "789d5c817c45fd55edea8a8f0397a60fc698e009b4eaad52354705fa64f0f39b"
+aligned_pairs = 125
 target_instructions = 142
-candidate_instructions = 137
-hunks = 28
-similarity = 61.648745
-status = "SIZE_MISMATCH"
+candidate_instructions = 142
+hunks = 15
+similarity = 88.028169
+status = "NEAR_MATCHING"
 writer = "test"
-measured_at = "2026-12-17T11:49:22+00:00"
+measured_at = "2026-12-21T05:01:08+00:00"
 
 [["GOLDTL.0x004400b0".status_history]]
 old_status = "STUB"
 new_status = "SIZE_MISMATCH"
 changed_at = "2026-10-19T19:17:46.558910+00:00"
+updated_by = "test"
+
+[["GOLDTL.0x004400b0".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "NEAR_MATCHING"
+changed_at = "2026-12-21T05:01:08.251349+00:00"
 updated_by = "test"
 ["GOLDTL.0x0043b170"]
 size = 424
@@ -671184,10 +671190,10 @@ file = "src/Develop/DieGildeAddOn/game/gv_BuryInGrave.c"
 symbol = "_gv_BuryInGrave"
 name = "gv_BuryInGrave"
 kind = "FUNCTION"
-updated_by = "rename"
-updated_at = "2026-11-28T14:56:13+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:09:35+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "Register assignment, same in GOLD/GOLDTL/GOLDDETL: native holds e in ebx (loaded right after push ebx), ent in edi and loads q straight into ebp; ours e->edi, ent->ebx, q via eax then 'mov ebp,eax' (+2 bytes). 2026-12-21 slice17: r=q before/inside the null test (worse 183), declaration order, int ent, dropping r (485 bytes, worse) did not help."
 similarity = 92.987012
 
 ["GOLDTL.0x004f2350".verification]
@@ -671624,10 +671630,10 @@ file = "src/Develop/DieGildeAddOn/game/sim.c"
 symbol = "_gm_FindAvailableResidence"
 name = "gm_FindAvailableResidence"
 kind = "FUNCTION"
-updated_by = "test"
-updated_at = "2026-11-30T20:30:45+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:08:47+00:00"
 status = "NEAR_MATCHING"
-blocker = "Application code — pending per-function decompilation"
+blocker = "Frame layout only (464/484). Native frame: bestd 0, selected 4..0xc, current 0xc..0x14, building_position 0x14, near_position 0x24, list 0x34; the fild int->float temp shares selected.word[0] (frame 4). Ours puts the temp at 4, current at 8, selected at 0x10. 2026-12-21 slice17: declaration order, block-scoping building/near/list, function-scope current (size grows), dropping currentExtra (worse) and building_position[4] (frame 0x78) all fail."
 similarity = 89.375
 
 ["GOLDTL.0x004ffff0".verification]
@@ -681452,10 +681458,10 @@ file = "src/Develop/DieGildeAddOn/game/ai_ScheduleLevelTraining.c"
 symbol = "_ai_ScheduleLevelTraining"
 name = "ai_ScheduleLevelTraining"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:10:03+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "Frame 0xd28 native vs 0xd24: native keeps entity_cursor memory-homed at [ebp-0x18] (flag_buffer's slot) with an edi cache, decrements edi in place for the record block, then reloads the cursor after cm_SendCopyEntityData; best_candidate reuses edi. Ours keeps the cursor in edi throughout. 2026-12-21 slice17: a separate record variable gives frame 0xd28 but strength-reduces the cursor (782 bytes, worse); sharing the asm fill variables with the cursors changes nothing (live ranges split)."
 similarity = 64.777327
 
 ["GOLDTL.0x00493f80".verification]
