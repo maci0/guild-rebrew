@@ -61,6 +61,11 @@ void d3_SetHardwareRendering(int on);
 void d3_SetViewportProjectionParams(float, float, float, float, int, int, int, unsigned int, unsigned int);
 void d3_ResetRenderGeometryScratch(void);
 
+extern char d3_SceneRootSentinel[];
+extern char d3_AnimListSentinel[];
+extern int d3_CurrentTick;
+extern char d3_ModelListSentinel[];
+extern int d3_ObjectBasePathDir;
 /* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
  * destination boundary, then dwords, then the tail. Inputs: edi destination,
  * esi source, ebx byte count. Clobbers ebx, ecx, esi and edi; the compiler
@@ -72,14 +77,13 @@ char d3_Init(D3_GOLD_INIT_CONFIG* cfg, int a2, int a3)
 {
 	unsigned char* p;
 	unsigned char* q;
-	int i;
+	int i = 0;
 	int pass;
 	unsigned char a;
 	unsigned char b;
 	unsigned char t;
 
-	GOLD_HARDWARE = 0;
-	d3_EditorModeEnabled = 0;
+	GOLD_HARDWARE = d3_EditorModeEnabled = 0;
 	{
 		int len;
 
@@ -174,26 +178,26 @@ char d3_Init(D3_GOLD_INIT_CONFIG* cfg, int a2, int a3)
 	*(void**) 0xfe75f4 = (void*) d2_NoOp;
 	*(void**) 0xfc2de0 = m_alloc(GOLD_CONFIG.polyCount * 8, "d3:PolyList1");
 	*(void**) 0xfe75c0 = m_alloc(GOLD_CONFIG.polyCount * 8, "d3:PolyList2");
-	*(void**) 0xfc2dc8 = *(void**) 0xfc2de0;
-	*(int*) 0xfc2dcc = 0;
 	*(unsigned char*) 0xfc2913 |= 8;
+	*(int*) 0xfc2dcc = 0;
 	*(unsigned char*) 0xfc5313 |= 8;
+	*(void**) 0xfc2dc8 = *(void**) 0xfc2de0;
 	d3_InitSceneObject((char*) 0xfc5100);
-	d3_InitSceneObject((char*) 0xfc2700);
-	*(int*) 0xfc52f0 = 0xfc2700;
+	d3_InitSceneObject((char*) d3_SceneRootSentinel);
+	*(int*) 0xfc52f0 = d3_SceneRootSentinel;
 	*(int*) 0xfc28f4 = 0xfc5100;
 	*(int*) 0xfc2dec = 0;
-	*(int*) 0xfc2ffc = 0xfc4a40;
+	*(int*) 0xfc2ffc = d3_ModelListSentinel;
 	*(int*) 0xfc4c3c = 0;
 	*(int*) 0xfc3000 = 0;
 	*(int*) 0xfc4c40 = 0xfc2e00;
 	*(int*) 0xfe75a0 = 0;
 	*(int*) 0xfc26e4 = 0;
-	*(int*) 0xfc26e0 = 0xfe7440;
+	*(int*) 0xfc26e0 = d3_AnimListSentinel;
 	*(int*) 0xfe75a4 = 0xfc2580;
-	*(int*) 0xfba940 = 0;
+	d3_ObjectBasePathDir = 0;
 	d3_InitSineTable(0x200, 1);
-	*(int*) 0x63343c = 0;
+	d3_CurrentTick = 0;
 	GOLD_CONFIG.f20 = 0;
 	d3_InitTextureStorage(GOLD_CONFIG.texA, 0, GOLD_CONFIG.texB, 0x40);
 	if (GOLD_HARDWARE) {
