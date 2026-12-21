@@ -243,3 +243,24 @@
 .set _d2_FileObjTable, 0x6ed918
 .globl _d2_DirtyMinY
 .set _d2_DirtyMinY, 0xfb906c
+# gm_InitItemBuildingMap stores these slots of the table at 0x875360 and reads the table by address.
+.globl _g_875378
+.set _g_875378, 0x875378
+.globl _g_87537c
+.set _g_87537c, 0x87537c
+.globl _g_875380
+.set _g_875380, 0x875380
+.globl _g_875384
+.set _g_875384, 0x875384
+.globl _g_875388
+.set _g_875388, 0x875388
+.globl _g_87538c
+.set _g_87538c, 0x87538c
+.globl _g_875390
+.set _g_875390, 0x875390
+.globl _g_875398
+.set _g_875398, 0x875398
+.globl _g_87539c
+.set _g_87539c, 0x87539c
+.globl _g_8753a0
+.set _g_8753a0, 0x8753a0
