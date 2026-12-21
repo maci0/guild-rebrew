@@ -13,5 +13,7 @@ extern HEAD_SET gm_WorkerFemaleHeadSets[35];
 extern HEAD_SET gm_MaleHeadSets[95];
 extern HEAD_SET gm_FemaleHeadSets[95];
 extern HEAD_SET gm_SpyHeadSets[3];
+extern HEAD_SET gm_BoyHeadSet;
+extern HEAD_SET gm_GirlHeadSet;
 
 #endif

@@ -42276,6 +42276,8 @@ size = 4
 section = ".data"
 updated_by = "data"
 updated_at = "2026-12-03T15:56:27+00:00"
+file = "src/Develop/DieGildeAddOn/game/gm_SelectEntityHeadSet.c"
+kind = "DATA"
 
 ["GOLDTL.0x00773dd8"]
 type = "void *"
@@ -62330,6 +62332,8 @@ size = 4
 section = ".data"
 updated_by = "data"
 updated_at = "2026-12-03T15:56:48+00:00"
+file = "src/Develop/DieGildeAddOn/game/gm_SelectEntityHeadSet.c"
+kind = "DATA"
 
 ["GOLDDETL.0x0071d0f8"]
 type = "void *"
@@ -138667,3 +138671,83 @@ kind = "GLOBAL"
 note = "Four-byte volume. Initializer 127 and dword load/store. Next named slot msx_AmbientVolume at +4. Owner remains unresolved."
 updated_by = "data"
 updated_at = "2026-12-19T06:47:03+00:00"
+
+["GOLDTL.0x006905b8"]
+type = "HEAD_SET"
+name = "gm_BoyHeadSet"
+size = 68
+section = ".data"
+kind = "DATA"
+updated_by = "data"
+updated_at = "2026-12-21T04:58:58+00:00"
+file = "src/Develop/DieGildeAddOn/game/client_tables.c"
+
+["GOLDTL.0x00690600"]
+type = "HEAD_SET"
+name = "gm_GirlHeadSet"
+size = 68
+section = ".data"
+kind = "DATA"
+updated_by = "data"
+updated_at = "2026-12-21T04:58:58+00:00"
+file = "src/Develop/DieGildeAddOn/game/client_tables.c"
+
+["GOLDTL.0x0099ed60"]
+type = "HEAD_SET[8]"
+name = "gm_PortraitHeadSets"
+size = 544
+section = ".data"
+kind = "DATA"
+updated_by = "data"
+updated_at = "2026-12-21T04:58:58+00:00"
+file = "src/Develop/DieGildeAddOn/game/gm_SelectEntityHeadSet.c"
+
+["GOLDDETL.0x0063ab38"]
+type = "HEAD_SET"
+name = "gm_BoyHeadSet"
+size = 68
+section = ".data"
+kind = "DATA"
+updated_by = "data"
+updated_at = "2026-12-21T04:59:01+00:00"
+file = "src/Develop/DieGildeAddOn/game/client_tables.c"
+
+["GOLDDETL.0x0063ab80"]
+type = "HEAD_SET"
+name = "gm_GirlHeadSet"
+size = 68
+section = ".data"
+kind = "DATA"
+updated_by = "data"
+updated_at = "2026-12-21T04:59:01+00:00"
+file = "src/Develop/DieGildeAddOn/game/client_tables.c"
+
+["GOLDDETL.0x00946e00"]
+type = "HEAD_SET[8]"
+name = "gm_PortraitHeadSets"
+size = 544
+section = ".data"
+kind = "DATA"
+updated_by = "data"
+updated_at = "2026-12-21T04:59:01+00:00"
+file = "src/Develop/DieGildeAddOn/game/gm_SelectEntityHeadSet.c"
+
+["GOLD.0x00611888"]
+file = "src/Develop/DieGildeAddOn/game/client_tables.c"
+name = "gm_BoyHeadSet"
+kind = "DATA"
+type = "HEAD_SET"
+size = 68
+section = ".data"
+updated_by = "data"
+updated_at = "2026-12-21T06:56:41+00:00"
+
+["GOLD.0x006118d0"]
+file = "src/Develop/DieGildeAddOn/game/client_tables.c"
+name = "gm_GirlHeadSet"
+kind = "DATA"
+type = "HEAD_SET"
+size = 68
+section = ".data"
+updated_by = "data"
+updated_at = "2026-12-21T06:56:41+00:00"
