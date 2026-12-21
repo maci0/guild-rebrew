@@ -85,7 +85,7 @@ int d2_CollectDynastyCandidates(Ent* subject, int capacity, Row* rows, int filte
 			if (w50 != subject->w50) {
 				goto next1;
 			}
-			if (e->b58 != subject->b58) {
+			if (subject->b58 != e->b58) {
 				goto next1;
 			}
 		matched1:
