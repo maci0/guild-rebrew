@@ -663674,10 +663674,10 @@ file = "src/Develop/DieGildeAddOn/game/gm_EvaluateCardGameBoard.c"
 symbol = "_gm_EvaluateCardGameBoard"
 name = "gm_EvaluateCardGameBoard"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:05:16+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "SIZE 348 vs 345, 157 bytes (2026-12-21 slice18). Loops match through +0x52 except duplicateRows/maxRowCount stack slots swapped ([esp+0x14]/[esp+0x18]). Tail: native holds state in ESI, constant 2 in EDI and the 0xb5 state byte as an unsigned char in DL (cmp dl,5/jae; mov eax,edx/and eax,0xff), with 1 as an immediate. This build holds state in EDX, an int stateByte in ESI and 1 in EDI. Declaring stateByte unsigned char or char, or reading state[0xb5] directly (with or without the value=2 local), moves it to BL and reshuffles all registers (14-22 bytes)."
 similarity = 78.60262
 
 ["GOLDTL.0x004a7be0".verification]
@@ -675436,9 +675436,9 @@ symbol = "_d2_LoadResourceFile"
 name = "d2_LoadResourceFile"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-18T02:45:45+00:00"
+updated_at = "2026-12-21T05:08:55+00:00"
 status = "SIZE_MISMATCH"
-blocker = "C compiles to 531 bytes against native 525; 48 structural and 2 register differences, first at +0x148 (native `jne 0x1d8`, ours `jne 0x1de`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
+blocker = "C compiles to 531 bytes against native 525; the only structural difference is the sub-entry loop (2026-12-21 slice18): this build enters it with jmp past a top-of-loop reload of the counter from [esp+0x10] and the back-edge targets that reload (+6 bytes); native has no entry jmp, keeps the counter in EAX from xor eax,eax and the bottom compare, and loops back to the FileObjTable load. Tried with no effect: guarded do-while, a separate loop counter i (packs into a different slot, still rotated), ++size inside the d2_GetBankEntry call. Earlier: rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 similarity = 99.358974
 
 ["GOLDTL.0x00473400".verification]
@@ -680070,33 +680070,33 @@ file = "src/Develop/Units/d3/d3_EmitOrientedNodeEffect.c"
 symbol = "_d3_EmitOrientedNodeEffect"
 name = "d3_EmitOrientedNodeEffect"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:23:30+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
-similarity = 71.022727
+blocker = "SIZE 715 vs 719, 348 bytes (2026-12-21 slice18; was 693, 175). Clamp spelling acos(__min(dot < -1.0 ? -1.0 : dot, 1.0)) reproduces native's three-compare clamp; remaining: native compares against -1.0 with fld st(0)/fcomp (8 bytes) where this build emits fcom (6), twice per clamp; float dot, an inline macro expression and >=/! forms did not change it. Stack layout differs: native level at +0x50, angles at +0x24, pos at +0x40 (this build: level +0x40, angles +0x50, pos +0x20); native scales s in place (s[i] *= k) before pos = base + s, but that rewrite alone dropped to 289/711."
+similarity = 73.184357
 
 ["GOLDTL.0x0052d1f0".verification]
-source_hash = "51fa2241f8dba938eed99c4214ed8145fd0340b2ab1b8538233634b963109cdf"
+source_hash = "baef64a1db8d9fbcd9e77225dac789e93190c67fc8fdd112d787aebb8e8f8681"
 reference_hash = "f63d71d34ef26e40ff73d07ffbba11dea2993ddfa777b04649e381a5966d5d93"
 reference_size = "719"
-headers_hash = "2abca24a86427981a1c25f88bac534aa81b5e90e422843ecff11f2d2e612c618"
-compiler_hash = "8ce88ad30b0c3ce503aa3d98b4abb46e5607b346319416668be0be417ee75135"
+headers_hash = "a62a6d343d5745a426094157e7d1e31a3fc824b49904ea9b629925c86e27a0c0"
+compiler_hash = "1effa47c00299adcc005836061835e0d1fb3de144b200d32819d1f01295dcc0c"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x52d1f0"
 context_hash = ""
 defines = "(none)"
-input_hash = "e21267d7318e592513e22ac1c2165bc7c8b326f176f29a3c1f744924d1a6f7e0"
-aligned_pairs = 125
+input_hash = "0b23f29092d39d7a158f37994509891ba5cc2d4c5e33fec9928277834da30e64"
+aligned_pairs = 131
 target_instructions = 181
-candidate_instructions = 171
+candidate_instructions = 177
 hunks = 37
-similarity = 71.022727
+similarity = 73.184357
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-17T11:46:06+00:00"
+measured_at = "2026-12-21T05:25:29+00:00"
 
 [["GOLDTL.0x0052d1f0".status_history]]
 old_status = "STUB"
@@ -685588,10 +685588,10 @@ file = "src/Develop/DieGildeAddOn/game/gm_TransferDynastyEstate.c"
 symbol = "_gm_TransferDynastyEstate"
 name = "gm_TransferDynastyEstate"
 kind = "FUNCTION"
-updated_by = "verify"
-updated_at = "2026-12-13T04:22:22+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:00:27+00:00"
 status = "NEAR_MATCHING"
-blocker = "Application code — pending per-function decompilation"
+blocker = "NEAR 854/953 (2026-12-21 slice18). Native diff is only the rec_a field-copy block after amt_ClearEntityOffices. Native loads p->entity_index into SI once, stores it to rec_a.entity_index and passes the same ESI to gm_CheckStatLevel after two calls (a local, e.g. idx = p->entity_index, reproduces this but drops the file to 722 because later scheduling shifts). Native also reads q->age (+0x164) as unsigned into DL, zero-extends with mov eax,edx/and eax,0xff, then stores DL into found[rank+0x74] after two calls; no C spelling tried (q->age, local unsigned char age) reuses EDX across the calls. Reading rec_a.entity_index instead of p reloads from the stack (346, SIZE)."
 similarity = 91.489361
 
 ["GOLDTL.0x00509620".verification]
@@ -688883,10 +688883,10 @@ file = "src/Develop/Units/d2.v1/d2_RenderCandidateStatCards.c"
 symbol = "_d2_RenderCandidateStatCards"
 name = "d2_RenderCandidateStatCards"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:01:41+00:00"
 status = "NEAR_MATCHING"
-blocker = "Application code — pending per-function decompilation"
+blocker = "NEAR 955/1077 (2026-12-21 slice18). Register allocation wall in the two record loops: native keeps -1 in EBP (or ebp,-1; cmp [edx],ebp; stores ebp), spills the loop counter i to [esp+0x10] (shared with the main-loop i, loaded into EBP per iteration), candidate_count in ESI, candidate_group in EBX. Candidate gives EBP to i, EBX to candidate_count, ESI to candidate_group and uses immediates for -1. Using a separate counter for the padding loop (stat_index) changed nothing. Next: rebrew-sr unblock on the allocator."
 similarity = 85.060975
 
 ["GOLDTL.0x0058bfd0".verification]
