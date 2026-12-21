@@ -689303,38 +689303,44 @@ file = "src/Develop/Units/d2.v1/d2_RunTradeRouteEditor.c"
 symbol = "_d2_RunTradeRouteEditor"
 name = "d2_RunTradeRouteEditor"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
-status = "SIZE_MISMATCH"
-blocker = "Town/entity-picker dialog; 87/1088, object 1080B. Body now covers the whole flow: 0x27dc local frame, MsgBox at loc+0x30, 8 IdSlots, node-list rebuild, event loop with 3-way id dispatch and slot scan, packet teardown and node free. Residual: the target frame is a 0x27dc chkstk local while this body declares a plain array (object 1080B, 8 short), and the two never-written header dwords at loc+4/loc+8 plus the header byte views at loc+3/+7/+0xb still need owner derivation, so frame and several slot offsets are off."
-similarity = 97.072419
+updated_by = "blocker"
+updated_at = "2026-12-21T04:58:45+00:00"
+status = "NEAR_MATCHING"
+blocker = "NEAR 998/1088, aligned 316/324. Only residue is the tail: native keeps d2_ActiveRouteListHead in edx across the rt_CountRoutePoints (0x4be340) call and pops esi/edi before the jle. A diagnostic compile with rt_CountRoutePoints defined earlier in this file gives RELOC 1088/1088: MSVC6 uses the known register kill set of an earlier function in the same TU. Fix needs the TU merge (rt_CountRoutePoints.c into this file, or both into the original routing TU), outside this file."
+similarity = 97.530864
 
 ["GOLDTL.0x004bfe00".verification]
-source_hash = "5b4d0207e1feb1ef0333cec81551123cb11717435c5bc49ad7da5963182effe6"
+source_hash = "64df050fbb2042823f560b1678d4e83e13e90273c4895af630b45990ba150a1b"
 reference_hash = "66935ea093559f66979e3888f0ad0d3515e2f4001a260c249e0efdf99fe4a02d"
 reference_size = "1088"
-headers_hash = "f1f57d9909bd65a6ed90a8e2471564e9e9ef118798c054f3c2b4d6ce787c89c8"
-compiler_hash = "fbddc00e29234c91b7f898aca495d5277b5cea9656facf584ab17f9c4cbeb4ee"
+headers_hash = "e4ba372cd6ea3a35f85411398d602744aa3b370a300ff79d5f378c138219cbf9"
+compiler_hash = "e771b384f83d90811f5add246a57092b031bcb98f9b5d0828555ee326bb9941b"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x4bfe00"
 context_hash = ""
 defines = "(none)"
-input_hash = "281536621a57adecab217ff1495304d9f3a058859e1fc5170e7823d6da93c63d"
-aligned_pairs = 315
+input_hash = "6ab323cf401d3d5c1e12f8ffe9873611a2185aaa98030a05724dcb8660ef76c2"
+aligned_pairs = 316
 target_instructions = 324
-candidate_instructions = 325
-hunks = 10
-similarity = 97.072419
-status = "SIZE_MISMATCH"
+candidate_instructions = 324
+hunks = 7
+similarity = 97.530864
+status = "NEAR_MATCHING"
 writer = "test"
-measured_at = "2026-12-18T03:31:40+00:00"
+measured_at = "2026-12-21T04:58:05+00:00"
 
 [["GOLDTL.0x004bfe00".status_history]]
 old_status = "STUB"
 new_status = "SIZE_MISMATCH"
 changed_at = "2026-10-24T04:18:57.406586+00:00"
+updated_by = "test"
+
+[["GOLDTL.0x004bfe00".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "NEAR_MATCHING"
+changed_at = "2026-12-21T04:58:05.750308+00:00"
 updated_by = "test"
 ["GOLDTL.0x0043ad20"]
 size = 1089
@@ -1070716,32 +1070722,40 @@ name = "d2_RunTradeRouteEditor"
 kind = "FUNCTION"
 symbol = "_d2_RunTradeRouteEditor"
 size = 1088
-status = "SIZE_MISMATCH"
-similarity = 97.072419
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:57+00:00"
+status = "NEAR_MATCHING"
+similarity = 97.530864
+updated_by = "blocker"
+updated_at = "2026-12-21T04:58:53+00:00"
+blocker = "NEAR 982/1088. Same tail residue as GoldTL 0x4bfe00: edx held across rt_CountRoutePoints needs that function in the same TU (diagnostic compile reaches RELOC on GoldTL)."
 
 ["GOLDDETL.0x004ad980".verification]
-source_hash = "5b4d0207e1feb1ef0333cec81551123cb11717435c5bc49ad7da5963182effe6"
+source_hash = "64df050fbb2042823f560b1678d4e83e13e90273c4895af630b45990ba150a1b"
 reference_hash = "e761d4bff5916d91cbe7e1285f87c0468cdd83960011b522c7810f3ff59276b6"
 reference_size = "1088"
-headers_hash = "f1f57d9909bd65a6ed90a8e2471564e9e9ef118798c054f3c2b4d6ce787c89c8"
-compiler_hash = "fbddc00e29234c91b7f898aca495d5277b5cea9656facf584ab17f9c4cbeb4ee"
+headers_hash = "e4ba372cd6ea3a35f85411398d602744aa3b370a300ff79d5f378c138219cbf9"
+compiler_hash = "e771b384f83d90811f5add246a57092b031bcb98f9b5d0828555ee326bb9941b"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x4ad980"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "b4a02b4e6a10a375023284f5afc996bee6d05a52c9a3903887bfeeb123d400f3"
-aligned_pairs = 315
+input_hash = "f25b558840ae2f0f86b19b8eb220c6802e0900729b1d3742b7c331346d7b5f9a"
+aligned_pairs = 316
 target_instructions = 324
-candidate_instructions = 325
-hunks = 10
-similarity = 97.072419
-status = "SIZE_MISMATCH"
+candidate_instructions = 324
+hunks = 7
+similarity = 97.530864
+status = "NEAR_MATCHING"
 writer = "test"
-measured_at = "2026-12-18T03:31:44+00:00"
+measured_at = "2026-12-21T04:58:12+00:00"
+
+
+[["GOLDDETL.0x004ad980".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "NEAR_MATCHING"
+changed_at = "2026-12-21T04:58:12.810353+00:00"
+updated_by = "test"
 ["GOLDDETL.0x005b84b0"]
 file = "src/Develop/Units/d2.v1/d2_RunUnterschlagungDialog.c"
 name = "d2_RunUnterschlagungDialog"
