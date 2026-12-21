@@ -27241,8 +27241,17 @@
   },
   {
     "va": 5554448,
-    "size": 1536,
-    "name": "fcn.0054c110"
+    "size": 1524,
+    "name": "fcn.0054c110",
+    "extent_history": [
+      {
+        "old_size": 1536,
+        "new_size": 1524,
+        "reason": "The local pipeline measured this function at 1524 bytes; the stored 1536-byte extent adds trailing padding (909090909090909090909090).",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-21T12:03:23.121021+00:00"
+      }
+    ]
   },
   {
     "va": 5555984,

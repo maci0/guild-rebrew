@@ -24,12 +24,15 @@ extern pos14_7f4c00 gm_GameTime;
 
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x53a520: addresses read from its body (D18) */
 #define ADDR_6A5C7C 0x64feec
+#elif defined(REBREW_GOLD) /* Gold twin GOLD 0x54c110: address read from its body */
+#define ADDR_6A5C7C 0x626c2c
 #else
 #define ADDR_6A5C7C 0x6a5c7c
 #endif
 /* ADDRESS: GOLDTL 0x00554170 */
-/* ADDRESS: GOLDDETL 0x0053a520 */
 /* ADDRESS: GOLDDE 0x0054bec0 */
+/* ADDRESS: GOLD 0x0054c110 */
+/* ADDRESS: GOLDDETL 0x0053a520 */
 void he_RunUmlandPatrol(char* obj)
 {
 	int _dummy_reg_60;
@@ -41,8 +44,12 @@ void he_RunUmlandPatrol(char* obj)
 	register char* found;
 	char* iter;
 	int count;
-	short idx;
+	char* act;
+	unsigned short h_found;
+	unsigned short h_obj;
 	int i;
+	int j;
+	int state;
 	int added;
 	_dummy_reg_60 = 0;
 	count ^= count;
@@ -58,14 +65,15 @@ void he_RunUmlandPatrol(char* obj)
 		((HE_ACTION_RECORD*) obj)->action_state = 5;
 		added = 1;
 	}
-	if (((HE_ACTION_RECORD*) obj)->action_state == -1) {
+	state = ((HE_ACTION_RECORD*) obj)->action_state;
+	if (state == -1) {
 		he_FreeAction(obj);
 		return;
 	}
 	if (!(((HE_ACTION_RECORD*) obj)->flags.u8 & 4)) {
 		time = (pos14_7f4c00*) (obj + 0x52);
-		*(pos14_7f4c00*) (obj + 0x52) = gm_GameTime;
-		switch (((HE_ACTION_RECORD*) obj)->action_state) {
+		*time = gm_GameTime;
+		switch (state) {
 		default:
 			return;
 		case 0:
@@ -84,7 +92,7 @@ void he_RunUmlandPatrol(char* obj)
 			return;
 		case 1:
 			iter = obj + 0x8c;
-			for (; count < 6;) {
+			do {
 				rec = gm_LookupEntityRecordById(*(int*) iter);
 				if (rec != 0 && *(int*) (rec + 0x184) != 0) {
 					if (*(int*) (*(char**) (rec + 0x184) + 0x128) != 0) {
@@ -95,7 +103,7 @@ void he_RunUmlandPatrol(char* obj)
 				}
 				count++;
 				iter += 4;
-			}
+			} while (count < 6);
 			*(pos14_7f4c00*) (obj + 0x44) = gm_GameTime;
 			gm_AddTime(time, 0, 0xa, 0);
 			((HE_ACTION_RECORD*) obj)->pending_command_id = cm_SendSetHE(2, obj);
@@ -110,60 +118,60 @@ void he_RunUmlandPatrol(char* obj)
 			}
 			found = he_StartHandlungSearch(1, 0, 0x48);
 			added = (int) found;
+			act = 0;
 			if (found != 0) {
-				for (;;) {
+				do {
 					if (strcmp(obj + 0xac, found + 0xac) == 0 &&
 						((HE_ACTION_RECORD*) obj)->house != ((HE_ACTION_RECORD*) found)->house) {
+						act = found;
 						break;
 					}
 					found = he_fn_Handlung();
 					added = (int) found;
-					if (found == 0) {
-						goto not_found;
-					}
-				}
-				if (gm_RandomMod(2) != 0 && ((HE_ACTION_RECORD*) found)->house != ((HE_ACTION_RECORD*) obj)->house) {
-					idx = ((HE_ACTION_RECORD*) obj)->house;
-					i = ((HE_ACTION_RECORD*) found)->house;
+				} while (found != 0);
+			}
+			found = act;
+			if (found != 0 && gm_RandomMod(2) != 0) {
+				h_found = ((HE_ACTION_RECORD*) found)->house;
+				h_obj = ((HE_ACTION_RECORD*) obj)->house;
+				if (h_found != h_obj) {
 					memset(msg, 0, sizeof(msg));
-					msg[0x26] = 0xa2;
 					msg[8] = 3;
+					msg[0x26] = 0xa2;
 					((CM_CUTSCENE_PACKET_03*) msg)->f_14 = -1;
-					((CM_CUTSCENE_PACKET_03*) msg)->f_c =
-						*(int*) ((unsigned int) *(unsigned short*) 0x774970 * 0x21c + 0x7f4ca4);
 					0x30 [msg] = 2;
-					((CM_CUTSCENE_PACKET_03*) msg)->f_34 = *(volatile int*) ((unsigned int) idx * 0x21c + 0x7f4ca4);
 					msg[0x7c] = 4;
-					((CM_CUTSCENE_PACKET_03*) msg)->f_38 = *(int*) ((unsigned int) i * 0x21c + 0x7f4ca4);
-					for (idx = 0; idx < 0x10; idx++) {
-						{
-							*(int*) (msg + 0xc0 + idx * 4) = -1;
-							*(int*) (msg + 0x80 + idx * 4) = -1;
-						}
+					((CM_CUTSCENE_PACKET_03*) msg)->f_c =
+						*(int*) (gm_EntitySlotTable + gm_LocalPlayerSlot * 0x21c + 4);
+					((CM_CUTSCENE_PACKET_03*) msg)->f_34 = *(int*) (gm_EntitySlotTable + h_obj * 0x21c + 4);
+					((CM_CUTSCENE_PACKET_03*) msg)->f_38 = *(int*) (gm_EntitySlotTable + h_found * 0x21c + 4);
+					for (i = 0; i < 0x10; i++) {
+						*(int*) (msg + 0xc0 + i * 4) = -1;
+						*(int*) (msg + 0x80 + i * 4) = -1;
 					}
-					for (idx = 0, i = 0; i < 8; (i)++) {
-						if (idx >= 6) {
+					for (j = 0, i = 0; i < 8; i++) {
+						if (j >= 6) {
 							break;
 						}
 						if (*(int*) ((char*) added + 0x8c + i * 4) != -1) {
-							*(int*) (idx * 4 + (msg + 0x80)) = *(int*) ((char*) added + 0x8c + i * 4);
-							idx++;
+							*(int*) (msg + 0x80 + j * 4) = *(int*) ((char*) added + 0x8c + i * 4);
+							j++;
 						}
 					}
-					for (idx = 0, i = 0; i < 6; (i)++) {
-						if (!(idx >= 6)) {
+					for (j = 0, i = 0; i < 6; i++) {
+						if (j >= 6) {
 							break;
 						}
-						if (*(int*) (obj + 0x8c + 4 * i) != -1) {
-							*(int*) (msg + 0xc0 + idx * 4) = *(int*) (obj + 0x8c + i * 4);
-							idx++;
+						if (*(int*) (obj + 0x8c + i * 4) != -1) {
+							*(int*) (msg + 0xc0 + j * 4) = *(int*) (obj + 0x8c + i * 4);
+							j++;
 						}
 					}
-					*(pos14_7f4c00*) (msg + 0x18) = gm_GameTime;
 					((CM_CUTSCENE_PACKET_03*) msg)->f_100 = -1;
-					((CM_CUTSCENE_PACKET_03*) msg)->f_10c = ((HE_ACTION_RECORD*) obj)->f_cc.s32;
-					((CM_CUTSCENE_PACKET_03*) msg)->f_108 = -1;
 					((CM_CUTSCENE_PACKET_03*) msg)->f_104 = -1;
+					((CM_CUTSCENE_PACKET_03*) msg)->f_108 = -1;
+					((CM_CUTSCENE_PACKET_03*) msg)->f_10c = ((HE_ACTION_RECORD*) obj)->f_cc.s32;
+					*(pos14_7f4c00*) (msg + 0x18) = gm_GameTime;
 					gm_AddTime((pos14_7f4c00*) (msg + 0x18), 0, 0x1e, 0);
 					((HE_ACTION_RECORD*) obj)->f_d8 = cm_EnqueueStagedPacket(msg);
 					((HE_ACTION_RECORD*) obj)->action_state = 3;
@@ -176,7 +184,7 @@ void he_RunUmlandPatrol(char* obj)
 			gm_AddTime(time, 0, 0xa, 0);
 			if (d3_CurrentContextIndex == 0) {
 				rec = d3_FindSceneObject(0, 0x140, 0, obj + 0xac);
-				if (rec != 2) {
+				if (rec != 0) {
 					float pos[4];
 
 					d3_TransformPoint(rec, rec + 0x4c, pos);
@@ -187,7 +195,7 @@ void he_RunUmlandPatrol(char* obj)
 			return;
 		case 3:
 			gm_AddTime(time, 0, 1, 0);
-			if (((int (*)(short)) cm_GetCommandStatus)(((HE_ACTION_RECORD*) obj)->f_d8) == 0) {
+			if (cm_GetCommandStatus(((HE_ACTION_RECORD*) obj)->f_d8) == 0) {
 				((HE_ACTION_RECORD*) obj)->pending_command_id = cm_SendSetHE(3, obj);
 				return;
 			}

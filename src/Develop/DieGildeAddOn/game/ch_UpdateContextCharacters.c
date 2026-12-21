@@ -23,12 +23,12 @@ char* gm_LookupEntityRecordIn32SlotTable(int);
 void d3_SetObjectEulerRotation(char*, int, float, int);
 void d2_UpdateFloatingDamagePopups(void);
 
-/* ADDRESS: GOLD 0x004cf000 */
 /* ADDRESS: GOLDDE 0x004cf000 */
+/* ADDRESS: GOLD 0x004cf000 */
 void ch_UpdateContextCharacters(void)
 {
 	OBJECT_COLOR color;
-	int i;
+	float rot;
 	char* e;
 	char* d;
 	char* o;
@@ -37,7 +37,6 @@ void ch_UpdateContextCharacters(void)
 	char** cp;
 	char** cp2;
 	char* s;
-	unsigned int num;
 	float v;
 	float best;
 	int found;
@@ -71,19 +70,18 @@ void ch_UpdateContextCharacters(void)
 	}
 	for (cp = ch_ContextCharacters; (int) cp < (int) &d3_DaylightCloudFactor; cp++) {
 		e = *cp;
-		found = 0;
-		if (e == (char*) found) {
+		if (e == 0) {
 			continue;
 		}
 		s = gm_GetEquippedCombatGear(e);
-		if (s != (char*) found && *(int*) s == 0x172) {
+		if (s != 0 && *(int*) s == 0x172) {
 			t = 0;
-			if ((*(char**) &cut_ActivePlayerEntity) != (char*) found) {
+			if ((*(char**) &cut_ActivePlayerEntity) != 0) {
 				t = gm_GetEntityControlMask(*(unsigned short*) (*(char**) &cut_ActivePlayerEntity), e);
 			}
 			o = *(char**) (e + 0x184);
 			if (t & 0x800) {
-				memset(&color, found, sizeof(color));
+				*(unsigned int*) &color = 0;
 				color.c = 0;
 				color.a = 0x80;
 				e34 = *(char**) (*(char**) (e + 0x184) + 0x34);
@@ -92,8 +90,10 @@ void ch_UpdateContextCharacters(void)
 				*(unsigned char*) (e34 + 0x212) &= 0xfd;
 				e34 = *(char**) (*(char**) (e + 0x184) + 0x34);
 				d3_ChangeObjectTransparency(e34, *(char**) (e34 + 0x1cc), color);
+				*(unsigned char*) (*(char**) (*(char**) (e + 0x184) + 0x34) + 0x212) |= 2;
 			}
 			else {
+				found = 0;
 				best = 999999.0f;
 				for (cp2 = ch_ContextCharacters; (int) cp2 < (int) &d3_DaylightCloudFactor; cp2++) {
 					g = *cp2;
@@ -106,8 +106,7 @@ void ch_UpdateContextCharacters(void)
 					if (g[8] == 0) {
 						continue;
 					}
-					i = *(int*) (g + 0x184);
-					v = gm_GetCharacterDistFromTarget(e, *(char**) (i + 0x34));
+					v = gm_GetCharacterDistFromTarget(e, *(char**) (*(char**) (g + 0x184) + 0x34));
 					if (v < flt_100_0) {
 						found = 1;
 						if (v < best) {
@@ -119,8 +118,8 @@ void ch_UpdateContextCharacters(void)
 				e34 = *(char**) (o + 0x34);
 				d3_SetSubtreeVisible((int) e34, found);
 				if (found) {
-					v = best * flt_0_01;
-					memset(&color, 0, sizeof(color));
+					v = best * 0.01f;
+					*(unsigned int*) &color = 0;
 					color.c = 0;
 					t = (int) (255.0f - v * 255.0f);
 					color.a = t;
@@ -128,19 +127,13 @@ void ch_UpdateContextCharacters(void)
 					*(unsigned char*) (e34 + 0x212) &= 0xfd;
 					e34 = *(char**) (*(char**) (e + 0x184) + 0x34);
 					d3_ChangeObjectTransparency(e34, *(char**) (e34 + 0x1cc), color);
-				}
-				else {
-					goto other_effect;
+					*(unsigned char*) (*(char**) (*(char**) (e + 0x184) + 0x34) + 0x212) |= 2;
 				}
 			}
-			o = *(char**) (e + 0x184);
-			*(unsigned char*) (*(char**) (o + 0x34) + 0x212) |= 2;
 		}
-	other_effect:
 		s = gm_FindEntitySlot(e);
 		if (s != 0 && *(int*) (s + 4) == 2 && s[0x1d] != 0) {
-			num = *(unsigned int*) (s + 0x10);
-			g = gm_LookupEntityRecordIn32SlotTable((int) num);
+			g = gm_LookupEntityRecordIn32SlotTable(*(int*) (s + 0x10));
 			if (g != 0) {
 				if (CompareVector3WithinTolerance(
 						(float*) (*(char**) (*(char**) (e + 0x184) + 0x34) + 0x4c),
@@ -155,11 +148,13 @@ void ch_UpdateContextCharacters(void)
 					s = (char*) *(int*) (o + 0x128);
 					if (s == 0 || (s[9] != 0x2d && s[9] != 0x3a)) {
 						if (0.08 < fabs(v)) {
+							rot = v * 0.25;
+							s = *(char**) (o + 0x34);
 							d3_SetObjectEulerRotation(
-								*(char**) (o + 0x34),
-								*(int*) (*(char**) (o + 0x34) + 0x84),
-								v * 0.25f + *(float*) (*(char**) (o + 0x34) + 0x88),
-								*(int*) (*(char**) (o + 0x34) + 0x8c)
+								s,
+								*(int*) (s + 0x84),
+								rot + *(float*) (s + 0x88),
+								*(int*) (s + 0x8c)
 							);
 						}
 					}
