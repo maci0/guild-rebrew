@@ -183522,26 +183522,26 @@ name = "d3_SelectDebugLightAxis"
 similarity = 100.0
 
 ["GOLDTL.0x00449600".verification]
-source_hash = "20ddd6ad4b9ad5b13b98fb8c4c210feec80bcb4c8f46cefcf584c4510ba654c6"
+source_hash = "b0766253a06732d5b9a800bb60b5633807494dad4816d983e99af5aa03748c80"
 reference_hash = "2e945c60ed494a86b3d33c118699cb42863f2c8ec747e440e664d3a4d9359eac"
 reference_size = "37"
-headers_hash = "b1b11a83372a6521f75434cca579e3061047f6bc83dc884c3aa013a649db6fc1"
-compiler_hash = "25e24a11a6cd5e355db4a8659ed904f1b50526b54c1d9327a9484b03d409319e"
+headers_hash = "467a6ba084bf749cebe793e7252c0ad4773c05e0b4b2c8a467aed14bc0048045"
+compiler_hash = "73a9f2402fdc02af9ad6120120b5d986ba692c7123ca97db1e20c406af2e4f03"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x449600"
 context_hash = ""
 defines = "(none)"
-input_hash = "f957989020c6d0f64fdb32da24eb63e750bb18cd88db46563b4a787711c39b6f"
+input_hash = "1edb7c66ce7575270af547f085bb929d7eb39eadca6e89af0df320393dc9c965"
 aligned_pairs = 15
 target_instructions = 15
 candidate_instructions = 15
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-13T04:22:21+00:00"
+writer = "test"
+measured_at = "2026-12-21T11:54:38+00:00"
 
 [["GOLDTL.0x00449600".status_history]]
 old_status = "EXACT"
@@ -695451,29 +695451,29 @@ updated_at = "2026-12-17T08:15:44+00:00"
 status = "SIZE_MISMATCH"
 blocker = "MSVC 6 x87 register allocation: 1124/1131 bytes. Native keeps f14 (initial 0.0), (float)w and both clamped scales on the x87 stack (fld 3.0; fcomp st(1); fstp st(0); fld 3.0) and homes (float)ht in r's slot; the candidate spills scale_x to memory and holds the node in esi instead of ebp. Reordering the transform blocks to native order (mega, call, other views, shared tail) reaches 1133 bytes but drops similarity to 68.2; width/height float locals turn the divisions into reciprocal multiplies. The native dead load of d3_QuadViewEnabled before the shift test has no source form yet"
 blocker_delta = 7
-similarity = 74.710743
+similarity = 75.041322
 
 ["GOLDTL.0x00449630".verification]
-source_hash = "d0933bc38be47d5b99d70fe8f3792190e94221b39f69cedf506b9bba5df1a453"
+source_hash = "b0766253a06732d5b9a800bb60b5633807494dad4816d983e99af5aa03748c80"
 reference_hash = "3b36b60cee29d5b25a576222a1e0ce91122ebed7e72a76d1d2d6c90d5970df76"
 reference_size = "1131"
-headers_hash = "5935f7686406c69b50b3567cba3f2f83a9d5120bd704c7ea9338780b5fe5a4a6"
-compiler_hash = "19ebdccf2639e352bab319dd1952a061230bba9807f20fe704541b8829a3ae57"
+headers_hash = "467a6ba084bf749cebe793e7252c0ad4773c05e0b4b2c8a467aed14bc0048045"
+compiler_hash = "73a9f2402fdc02af9ad6120120b5d986ba692c7123ca97db1e20c406af2e4f03"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x449630"
 context_hash = ""
 defines = "(none)"
-input_hash = "1f8ff639f292db91f021714e0a24cc7c062a5883ae9a02273bd56facd3aba620"
-aligned_pairs = 226
+input_hash = "d843dadbb3464b40eacb57623d4a294f968a7c1892eb08258a7ca9677ec9a57a"
+aligned_pairs = 227
 target_instructions = 301
 candidate_instructions = 304
 hunks = 55
-similarity = 74.710743
+similarity = 75.041322
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-17T08:15:41+00:00"
+measured_at = "2026-12-21T11:54:38+00:00"
 
 [["GOLDTL.0x00449630".status_history]]
 old_status = "STUB"
