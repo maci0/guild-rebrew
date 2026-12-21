@@ -6,6 +6,7 @@
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/game_timestamp.h"
 #include "Develop/Units/d2.v1/rgb.h"
 
 #include <io.h>
@@ -1312,3 +1313,116 @@ void sim_SetSyncParams(int target, unsigned char type_id, unsigned int field_6, 
 	*(unsigned short*) (target + 4) = (unsigned short) type_id;
 	*(unsigned int*) (target + 6) = field_6 & 0xff;
 }
+
+#if !defined(REBREW_SERVER)
+/* ADDRESS: GOLDTL 0x00500cb0 */
+/* ADDRESS: GOLD 0x004fe210 */
+/* ADDRESS: GOLDDETL 0x004ec3f0 */
+int gm_CompareGameTime(Time* first_time, Time* second_time)
+{
+	int first_seconds;
+	int second_seconds;
+
+	if (first_time->day < second_time->day) {
+		return -1;
+	}
+	if (first_time->day > second_time->day) {
+		return 1;
+	}
+	first_seconds = (first_time->hour * 60 + first_time->min) * 60 + first_time->sec;
+	second_seconds = (second_time->hour * 60 + second_time->min) * 60 + second_time->sec;
+	if (first_seconds < second_seconds) {
+		return -1;
+	}
+	return first_seconds > second_seconds;
+}
+
+/* ADDRESS: GOLDTL 0x00500d20 */
+/* ADDRESS: GOLD 0x004fe280 */
+/* ADDRESS: GOLDDETL 0x004ec460 */
+int gm_GetElapsedMinutes(Time* start, Time* end)
+{
+	return ((end->day - start->day) * 24 - start->hour + end->hour) * 60 - start->min + end->min;
+}
+#endif
+
+#if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
+/* Entity slot table viewed as entity records. */
+#define SIM_ENTITY(i) (((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i])
+
+/* ADDRESS: GOLDTL 0x00507540 */
+/* ADDRESS: GOLDDETL 0x004f26e0 */
+float gm_CalcActionCompletionTime(int entity_slot_index, Time* completion_time)
+{
+	int opposite_stat_index;
+	int mapped_stat_range;
+	int n;
+	int d;
+	unsigned short current_hour;
+	float skill_value;
+	float base_effort;
+	float fd;
+	float ratio;
+
+	opposite_stat_index = gm_GetOppositeStatIndex(SIM_ENTITY(entity_slot_index).stat_category);
+	if (opposite_stat_index == 0 || opposite_stat_index >= 6) {
+		return 0.0f;
+	}
+	mapped_stat_range = gm_MapEntityStatRange(SIM_ENTITY(entity_slot_index).stat_category);
+	if (mapped_stat_range == 0xb) {
+		skill_value = gm_GetEntitySkill((char*) &SIM_ENTITY(entity_slot_index), 2);
+	}
+	else if (mapped_stat_range == 0xc) { /* NOLINT(bugprone-branch-clone): keep native branches. */
+		skill_value = gm_GetEntitySkill((char*) &SIM_ENTITY(entity_slot_index), 3);
+	}
+	else if (mapped_stat_range == 0xa) {
+		skill_value = gm_GetEntitySkill((char*) &SIM_ENTITY(entity_slot_index), 3);
+	}
+	else if (mapped_stat_range == 8) {
+		skill_value = gm_GetEntitySkill((char*) &SIM_ENTITY(entity_slot_index), 0);
+	}
+	else if (mapped_stat_range == 9) {
+		skill_value = gm_GetEntitySkill((char*) &SIM_ENTITY(entity_slot_index), 4);
+	}
+	else {
+		skill_value = gm_GetEntitySkill((char*) &SIM_ENTITY(entity_slot_index), 1);
+	}
+	if (!(skill_value > 0.25f)) {
+		skill_value = 0.25f;
+	}
+	base_effort = (float) opposite_stat_index * 16.0f + 72.0f;
+	n = (base_effort / (skill_value + 1.0f));
+	{
+		Time duration_time;
+		Time current_time;
+		Time zero_time;
+		memset(&duration_time, 0, sizeof(duration_time));
+		memset(&current_time, 0, sizeof(current_time));
+		memset(&zero_time, 0, sizeof(zero_time));
+
+		duration_time.day = ((double) n * 0.041666666666666664);
+		duration_time.hour = (int) fmod(n, 24.0);
+		if ((float) duration_time.hour > 21.0f) {
+			duration_time.day++;
+			duration_time.hour = (int) ((float) duration_time.hour - 21.0f + 7.0f);
+		}
+		else if ((float) duration_time.hour < 7.0f) {
+			duration_time.hour += 6;
+		}
+		d = SIM_ENTITY(entity_slot_index).value_174;
+		current_hour = gm_GameTime.b;
+		current_time.day = d;
+		current_time.hour = current_hour;
+		if (gm_CompareGameTime(&current_time, &duration_time) < 0) {
+			n = gm_GetElapsedMinutes(&zero_time, &current_time);
+			fd = gm_GetElapsedMinutes(&zero_time, &duration_time);
+			ratio = n / fd;
+			gm_AddTime(&duration_time, gm_GameTime.a * 24 + current_hour, 0, 0);
+			gm_AddTime(&duration_time, -current_hour - d * 24, 0, 0);
+			*completion_time = duration_time;
+			return ratio;
+		}
+	}
+	return 1.0f;
+}
+#endif

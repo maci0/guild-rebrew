@@ -21,7 +21,7 @@
     "file": "src/Develop/DieGildeAddOn/game/sim.c",
     "verdict": "machine",
     "machine": "gm-game-clock",
-    "reason": "Clock carry (gm_AddTime, sim_AdvanceGameClock). Also primary source of sim-create-citizen, sim-find-and-match-parents, sim-service-building-cursor, gm-head-icon-table and gm-spieler-reserved-flag, and of the move-in transitions of gm-spieler-residence-link. gm_FindAvailableResidence, gm_CollectPopulationStats, sim_IsUnrelated and the directory walkers keep no state between calls. Also a source of server-game-loop-tick, which calls sim_AdvanceGameClock and sim_SetSyncParams."
+    "reason": "Clock carry (gm_AddTime, sim_AdvanceGameClock). Also primary source of sim-create-citizen, sim-find-and-match-parents, sim-service-building-cursor, gm-head-icon-table and gm-spieler-reserved-flag, and of the move-in transitions of gm-spieler-residence-link. gm_FindAvailableResidence, gm_CollectPopulationStats, sim_IsUnrelated and the directory walkers keep no state between calls. Also a source of server-game-loop-tick, which calls sim_AdvanceGameClock and sim_SetSyncParams. Also part of meisterpruefung-trigger through gm_CalcActionCompletionTime, its training-progress guard. The health getters, gm_CompareGameTime and gm_GetElapsedMinutes keep no state."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/spiel_c/gm_ChangePlayerIdentityImpl.c",
