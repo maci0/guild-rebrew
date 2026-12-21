@@ -314,10 +314,10 @@ void cut_SetupBattleArena(COMBAT_CUTSCENE_DLG* arg)
 		*(int*) (*&d3_ActiveScene + 0xb0) = cur;
 		cur = *(int*) (*&d3_ActiveScene + 0xb0);
 	}
-	*(float*) ((int) &cut_BattleArenaScale) = (*(float*) (cur + 0x10) * dbl_1_1);
-	*(int*) ((int) &d3_CameraPanSpeedScale) = 0x3e19999a;
+	cut_BattleArenaScale = *(float*) (cur + 0x10) * dbl_1_1;
+	d3_CameraPanSpeedScale = 0.15f;
 	cut_CameraUpdateEnabled[0] = 0;
-	*(void**) ((int) &cut_ActiveBattleContext) = arg;
+	cut_ActiveBattleContext = arg;
 	;
 	d3_CollectCombatArenaMarkers();
 	*(int*) &cut_CombatDefenderEntity = gm_LookupEntityRecordById(*(int*) ((unsigned char*) arg + 0x34));
