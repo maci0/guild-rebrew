@@ -44,9 +44,9 @@ void d3_RasterizeHeightRows(int rows, int stride, unsigned char flags, char capT
 	unsigned int step;
 	unsigned __int64 sum;
 
-	value = 0;
-	capValue = 0;
 	capped = 0;
+	capValue = 0;
+	value = 0;
 	lastX = -1;
 	mark = (flags & 5) != 0;
 	if (mark && !(flags & 1)) {
@@ -97,8 +97,8 @@ L_100:
 	}
 	span = ADD32(ROW_WIDTH, RADIUS * 2);
 	x = SUB32(left, RADIUS);
-	x = x <= 0 ? 0 : x;
 	remaining = SUB32(stride, left);
+	x = x <= 0 ? 0 : x;
 	if (span >= remaining) {
 		span = remaining;
 	}
