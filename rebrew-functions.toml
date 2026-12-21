@@ -693062,10 +693062,11 @@ symbol = "_d3_CreateGraphicsDevice"
 name = "d3_CreateGraphicsDevice"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-18T05:27:50+00:00"
+updated_at = "2026-12-21T12:10:50+00:00"
 status = "SIZE_MISMATCH"
-blocker = "byte match blocked by the hand-written alignment-copy prelude at 0x41acfe (0xd4) and 0x41ad44 (0x10), which needs inline asm with evidence (docs/handwritten-asm.md, block-fill and block-copy prelude); now 163/1031, object 1041. #pragma optimize(\"y\", off) restores the native EBP frame."
+blocker = "1041/1031 B, 163 positional, sim 67.6. The block-copy preludes are in place (__asm, docs/handwritten-asm.md). Remaining: allocation priority. Native loads slot into esi after the config loop and keeps it there, so the mode search loop has no free register and index lives at ebp-0xc (frame 0x1c, pos at ebp-0x1c); this build keeps slot in memory and index in ecx (frame 0x18, pos at ebp-0x18), and the indexCallback is held in esi instead of edi. The search loop body is otherwise instruction-identical."
 similarity = 67.567567
+blocker_delta = 10
 
 ["GOLDTL.0x0041a970".verification]
 source_hash = "8d3c7ea06a1b1e4e44a03c3f17936e5bf39ba9ff2191164cbb971aadb4b4ac27"
