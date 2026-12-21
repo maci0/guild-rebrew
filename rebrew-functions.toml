@@ -654108,10 +654108,10 @@ file = "src/Develop/DieGildeAddOn/game/gm_CalcPersonBirthDate.c"
 symbol = "_gm_CalcPersonBirthDate"
 name = "gm_CalcPersonBirthDate"
 kind = "FUNCTION"
-updated_by = "test"
-updated_at = "2026-11-30T03:03:27+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:25:33+00:00"
 status = "NEAR_MATCHING"
-blocker = "Application code — pending per-function decompilation"
+blocker = "Same size, 124/161: register swap only (native person=esi, age=edi; ours person=edi, age=esi), which also moves pop edi before the age%0x13 idiv tail. No change from: reordering declarations, int vs unsigned seed, int seed, short age, inline gameTime[0] reuse, chained age assignment, if (x) vs != 0, swapped xor operands, swapped packed[0]/[1] statements. Needs a GA or rebrew-sr --reg-wall run."
 similarity = 68.965517
 
 ["GOLDTL.0x00509120".verification]
@@ -655414,10 +655414,10 @@ file = "src/Develop/Units/d2.v1/d2_CollectAction6fCandidates.c"
 symbol = "_d2_CollectAction6fCandidates"
 name = "d2_CollectAction6fCandidates"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-12-02T07:02:19+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:26:00+00:00"
 status = "NEAR_MATCHING"
-blocker = "Application code — pending per-function decompilation"
+blocker = "Same size, 183/195: register swap only (native count=ebx, max=ebp; ours count=ebp, max=ebx), and the min ternary must then read max < count ? max : count. Swapping the ternary alone, unsigned count, and declaration order all score lower (179-182). Needs a GA or allocator search."
 similarity = 87.179487
 
 ["GOLDTL.0x005cba60".verification]
@@ -667517,9 +667517,9 @@ symbol = "_d2_RunSeanceAction"
 name = "d2_RunSeanceAction"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-18T02:45:14+00:00"
+updated_at = "2026-12-21T05:26:20+00:00"
 status = "NEAR_MATCHING"
-blocker = "Same size: 4 instructions differ in order or operands and 0 only in register choice, first at +0x4e (native `mov dword ptr [esp + 0x84], esi`, ours `mov dword ptr [esp + 0x88], edx`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
+blocker = "Same size, 407/419. Native stores dlg.rec before dlg.rec_id after pushing gm_GetEntitySlotIndex args, and loads rec->f_0 for he_GraveSlotTextIds before storing rec_state. All 39 orders of {rec_id, rec, v=call, rec_state=v, io_FormatTextBuffer} keeping call before format were measured; none beats the current order (swapping the two stores hoists rec above the f_0 load, 416 bytes). dlg.rec_id = *(int*) dlg.rec, int v and direct rec_state assignment are no better."
 similarity = 98.461538
 
 ["GOLDTL.0x0058ee70".verification]
@@ -686251,10 +686251,10 @@ file = "src/Develop/Units/d3/d3_RecalculateObjectBounds.c"
 symbol = "_d3_RecalculateObjectBounds"
 name = "d3_RecalculateObjectBounds"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:27:15+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "SIZE_MISMATCH 983/985. Native copies min_v[1], min_v[2], max_v[1] with fld/fstp where ours uses mov, and compares the enregistered max_v[2] via fld pz; fld st(1); fcompp instead of fcom [esi+8]. Rewriting the !(a > b) tests as <=/>= or swapping operands shrinks or leaves it unchanged. Gold (0x44ce40) and GoldDETL rows share the residue."
 similarity = 90.247933
 
 ["GOLDTL.0x0044a390".verification]
@@ -695192,10 +695192,10 @@ file = "src/Develop/Units/d2.v1/d2_PopulateHireCandidateRows.c"
 symbol = "_d2_PopulateHireCandidateRows"
 name = "d2_PopulateHireCandidateRows"
 kind = "FUNCTION"
-updated_by = "verify"
-updated_at = "2026-12-12T17:27:17+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:26:41+00:00"
 status = "NEAR_MATCHING"
-blocker = "Application code — pending per-function decompilation"
+blocker = "Same size, 1299/1395. Native keeps 0 in ebp (saved_scroll=0, count>0 test, second-loop zero store) then reuses ebp for the down-counter; first loop cursor is &state[0x51] with stores at -4/-0x14/-0xc. Pointer form cursor[-1]/+=3/[-5]/[-3] and indexed rowCount*3 forms rebase the cursor and grow to 1396-1397 bytes. Stack slots saved_scroll/rowIndex/rowCount differ by 4; declaration reorder has no effect."
 similarity = 95.238095
 
 ["GOLDTL.0x0058b440".verification]
