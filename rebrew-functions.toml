@@ -683557,10 +683557,10 @@ file = "src/Develop/Units/d2.v1/d2_SwitchKanoneMode.c"
 symbol = "_d2_SwitchKanoneMode"
 name = "d2_SwitchKanoneMode"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-12-02T08:57:58+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:22:02+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "848 vs 904 bytes, 311 match. In the pos block native loads both axis floats onto the x87 stack, computes factor = 100*f once, spills it with fst [esp+0x5c] and reloads it for each product, then forms pos[i] = offset + product. Ours folds factor into three fused expressions and never spills it. Splitting into copy, scale and offset statements (pos[i] = axis; pos[i] = factor * pos[i]; pos[i] = off + pos[i]) is worse (305/887): it stores every copy to memory."
 similarity = 86.974789
 
 ["GOLDTL.0x00588710".verification]
@@ -848078,14 +848078,15 @@ measured_at = "2026-12-03T11:05:00+00:00"
 ["GOLD.0x005b57e0".binding_history.replacement]
 ["GOLD.0x00580090"]
 size = 904
-updated_by = "verify"
-updated_at = "2026-12-03T07:33:02+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:22:59+00:00"
 file = "src/Develop/Units/d2.v1/d2_SwitchKanoneMode.c"
 name = "d2_SwitchKanoneMode"
 symbol = "_d2_SwitchKanoneMode"
 kind = "FUNCTION"
 status = "SIZE_MISMATCH"
 similarity = 82.352941
+blocker = "848 vs 904 bytes, 311 match. In the pos block native loads both axis floats onto the x87 stack, computes factor = 100*f once, spills it with fst [esp+0x5c] and reloads it for each product, then forms pos[i] = offset + product. Ours folds factor into three fused expressions and never spills it. Splitting into copy, scale and offset statements (pos[i] = axis; pos[i] = factor * pos[i]; pos[i] = off + pos[i]) is worse (305/887): it stores every copy to memory."
 
 ["GOLD.0x00580090".verification]
 source_hash = "433a025ae62b9e21a2cde22670e8d328bd1045b864af0858ba38f5bda9bc32b8"
@@ -999858,8 +999859,9 @@ symbol = "_d2_SwitchKanoneMode"
 size = 904
 status = "SIZE_MISMATCH"
 similarity = 82.352941
-updated_by = "rehome"
-updated_at = "2026-12-02T08:57:58+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:23:31+00:00"
+blocker = "848 vs 904 bytes, 311 match. In the pos block native loads both axis floats onto the x87 stack, computes factor = 100*f once, spills it with fst [esp+0x5c] and reloads it for each product, then forms pos[i] = offset + product. Ours folds factor into three fused expressions and never spills it. Splitting into copy, scale and offset statements (pos[i] = axis; pos[i] = factor * pos[i]; pos[i] = off + pos[i]) is worse (305/887): it stores every copy to memory."
 
 ["GOLDDETL.0x0056e3d0".verification]
 source_hash = "433a025ae62b9e21a2cde22670e8d328bd1045b864af0858ba38f5bda9bc32b8"
