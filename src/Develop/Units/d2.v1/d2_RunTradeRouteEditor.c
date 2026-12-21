@@ -41,14 +41,13 @@ extern char* d2_TradeRouteDefaultName;
 #endif
 /* ADDRESS: GOLDTL 0x004bfe00 */
 /* ADDRESS: GOLDDETL 0x004ad980 */
-int d2_RunTradeRouteEditor(char* obj)
+void d2_RunTradeRouteEditor(char* obj)
 {
 	char town[0x27ac];
 	int forms[9];
 	char changed;
 
 	char* p;
-	int* slot;
 	int head;
 	int i;
 	int j;
@@ -58,7 +57,7 @@ int d2_RunTradeRouteEditor(char* obj)
 
 	d2_SelectedRoutePointObj = 0;
 	if (obj == 0) {
-		return 0;
+		return;
 	}
 	d2_ActiveRouteListHead = rt_CloneRoutePoints(*(void**) (obj + 0x29));
 	memset(town + 0xc, 0, 0x50);
@@ -131,12 +130,11 @@ int d2_RunTradeRouteEditor(char* obj)
 			}
 		}
 		d2_UpdateCityScrollMap(town);
-		if (io_LeftButtonPressed != 0 && d2_CurrentElementId != -1 && 0 < *(int*) (town + 0x27a4)) {
+		if (io_LeftButtonPressed != 0 && d2_CurrentElementId != -1) {
 			i = 0;
 			n = *(int*) (town + 0x27a4);
-			slot = (int*) (town + 0xdc);
 			while (i < n) {
-				if (*slot == d2_CurrentElementId) {
+				if (*(int*) (town + 0xdc + i * 0x18) == d2_CurrentElementId) {
 					d2_SelectedRoutePointObj = (char*) *(int*) (town + 0xdc + i * 0x18 + 4);
 					for (j = 0; j < 8; j++) {
 						v = *(int*) (0x10058a4 + j * 8);
@@ -149,7 +147,6 @@ int d2_RunTradeRouteEditor(char* obj)
 					break;
 				}
 				i++;
-				slot += 6;
 			}
 		}
 		if (d2_SelectedRoutePointObj != 0) {
@@ -181,5 +178,4 @@ int d2_RunTradeRouteEditor(char* obj)
 		d2_RouteRadioGroupId = -1;
 	}
 	rt_FreeRoutePoints((void*) d2_ActiveRouteListHead);
-	return 0;
 }

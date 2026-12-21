@@ -146,8 +146,7 @@ void he_RunEventMessagebox(char* e)
 			d2_HighlightSelectedControl(*(int*) (e + 0x74));
 		}
 		if (((HE_ACTION_RECORD*) e)->f_f0.u8 & 0x10) {
-			str = *(char**) (e + 0x7c);
-			str = strlen(str) + str + 1;
+			str = *(char**) (e + 0x7c) + strlen(*(char**) (e + 0x7c)) + 1;
 			memcpy(text, str, strlen(str) + 1);
 			((HE_ACTION_RECORD*) e)->f_ec = d3snd_QueueSound(-7, 0, text, 0, 0x7d0);
 		}
@@ -292,7 +291,7 @@ void he_RunEventMessagebox(char* e)
 				}
 				d2_EnterBuildingObjekt(rec, ((HE_ACTION_RECORD*) e)->f_b4.s32, e + 0xbc);
 			}
-			if ((((HE_ACTION_RECORD*) e)->f_f0.u8 & mask10) && ((HE_ACTION_RECORD*) e)->f_ec != mask10) {
+			if ((((HE_ACTION_RECORD*) e)->f_f0.u8 & mask10) && ((HE_ACTION_RECORD*) e)->f_ec != 0) {
 				sb_StopVoice(*(void**) (e + 0xec), 0);
 				((HE_ACTION_RECORD*) e)->f_ec = mask10;
 			}
