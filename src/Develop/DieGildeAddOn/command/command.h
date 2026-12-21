@@ -111,11 +111,11 @@ int cm_SendAllocClientSpieler(int a, int b, short c, char d, int e, char f, char
 int cm_SendAllocCutscene(void* source);
 void cm_SendBlockCharacter(int entityId, int delta, int vacateOffices);
 void cm_SendCancelCharacterActions(int characterId);
-void cm_SendChainRecordLookup(
+int cm_SendChainRecordLookup(
 	int entity_id,
 	char grid_x,
 	char grid_y,
-	short plant_type_id,
+	int plant_type_id,
 	char lookup_mode,
 	int action_serial
 );

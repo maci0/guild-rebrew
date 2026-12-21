@@ -96,12 +96,12 @@ void ai_MeisterTrade(char*, char*);
 void ai_RequestProductionGoods(char*);
 void cm_SendCopyEntityData(char*);
 #include "Develop/DieGildeAddOn/game/he_action.h"
-void cm_SendChainRecordLookup(
+int cm_SendChainRecordLookup(
 	int entity_id,
-	int grid_x,
-	int grid_y,
+	char grid_x,
+	char grid_y,
 	int plant_type_id,
-	int lookup_mode,
+	char lookup_mode,
 	int action_serial
 );
 void* gm_eval_SlotVoll(char*, int, int);

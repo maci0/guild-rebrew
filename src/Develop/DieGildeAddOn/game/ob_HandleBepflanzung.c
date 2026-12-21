@@ -36,10 +36,10 @@ int plt_CheckZoneAvailability(int a, int b, int c, unsigned int d);
 void d3_SetSubtreeColor(int a, int b, int c, int d);
 int cm_SendChainRecordLookup(
 	int entity_id,
-	int grid_x,
-	int grid_y,
+	char grid_x,
+	char grid_y,
 	int plant_type_id,
-	int lookup_mode,
+	char lookup_mode,
 	int action_serial
 );
 int cm_GetCommandStatus(int a);

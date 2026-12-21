@@ -4,11 +4,11 @@
 /* ADDRESS: GOLD 0x004c5050 */
 /* ADDRESS: GOLDTL 0x004c5aa0 */
 /* ADDRESS: GOLDDETL 0x004b33d0 */
-void cm_SendChainRecordLookup(
+int cm_SendChainRecordLookup(
 	int entity_id,
 	char grid_x,
 	char grid_y,
-	short plant_type_id,
+	int plant_type_id,
 	char lookup_mode,
 	int action_serial
 )
@@ -22,5 +22,5 @@ void cm_SendChainRecordLookup(
 	*(short*) (packet + 0x1a) = plant_type_id;
 	packet[0x1c] = lookup_mode;
 	*(int*) (packet + 0x1d) = action_serial;
-	cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) packet);
+	return cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) packet);
 }
