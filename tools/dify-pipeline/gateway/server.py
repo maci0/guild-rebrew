@@ -21,6 +21,7 @@ requested row must be EXACT or RELOC; lint must pass with warnings as errors.
 
 from __future__ import annotations
 
+import contextlib
 import difflib
 import hmac
 import json
@@ -42,7 +43,7 @@ if TYPE_CHECKING:
     from typing import override
 else:  # typing.override needs 3.12; the worker image ships 3.11
 
-    def override(f):
+    def override(f: Callable[..., Any]) -> Callable[..., Any]:
         return f
 
 
@@ -74,7 +75,11 @@ SR_TARGETS = {"GOLDTL": "GOLDTL", "GOLD": "GOLD", "GOLDDETL": "GOLDDE"}
 SNAPSHOT_COPY = ("src", "references")
 UNBLOCK_ROOT = "src/Develop/Units/"
 UNBLOCK_MAX_BYTES = 1600
-UNBLOCK_RESERVED = {"d2_UpdateDependencyDiagram.c", "gm_GetElapsedMinutes.c", "gm_CalcActionCompletionTime.c"}
+UNBLOCK_RESERVED = {
+    "d2_UpdateDependencyDiagram.c",
+    "gm_GetElapsedMinutes.c",
+    "gm_CalcActionCompletionTime.c",
+}
 
 
 def in_unblock_scope(file: str, size: int) -> bool:
@@ -87,6 +92,8 @@ def in_unblock_scope(file: str, size: int) -> bool:
 
 @dataclass(frozen=True)
 class Target:
+    """One allowlisted target from rebrew-project.toml."""
+
     binary: str
     module: str
     cflags: str
@@ -94,6 +101,8 @@ class Target:
 
 @dataclass(frozen=True)
 class Config:
+    """Gateway settings, read from PIPELINE_* environment variables."""
+
     mode: str
     project: Path  # host: git checkout; worker: read-only snapshot
     originals: Path
@@ -111,13 +120,16 @@ class Config:
 
     @property
     def actions(self) -> tuple[str, ...]:
+        """Job actions allowed in this mode."""
         return WORKER_ACTIONS if self.mode == "worker" else HOST_ACTIONS
 
     @classmethod
     def from_env(cls) -> Config:
+        """Read and validate the configuration; exit on a bad mode or short token."""
         mode = os.environ.get("PIPELINE_MODE", "host")
         if mode not in ("host", "worker"):
-            raise SystemExit("PIPELINE_MODE must be host or worker")
+            msg = "PIPELINE_MODE must be host or worker"
+            raise SystemExit(msg)
         project = Path(os.environ["PIPELINE_PROJECT"]).resolve()
         sr = os.environ.get("PIPELINE_REBREW_SR")
         token = os.environ.get("PIPELINE_TOKEN", "")
@@ -125,7 +137,8 @@ class Config:
         if token_file:
             token = Path(token_file).read_text().strip()
         if len(token) < 24:
-            raise SystemExit("PIPELINE_TOKEN(_FILE) must hold at least 24 characters")
+            msg = "PIPELINE_TOKEN(_FILE) must hold at least 24 characters"
+            raise SystemExit(msg)
         return cls(
             mode=mode,
             project=project,
@@ -159,11 +172,13 @@ class FunctionIndex:
     """Lazy MODULE.0xVA -> {file, size, symbol} view of rebrew-functions.toml."""
 
     def __init__(self, project: Path) -> None:
+        """Index PROJECT's function tables on first lookup."""
         self.project = project
         self._rows: dict[str, JSON] | None = None
         self._lock = threading.Lock()
 
     def get(self, module: str, va: str) -> JSON | None:
+        """Row bound to MODULE at VA, or None."""
         with self._lock:
             if self._rows is None:
                 rows: dict[str, JSON] = {}
@@ -180,11 +195,13 @@ class FunctionIndex:
 
 
 class ValidationError(ValueError):
-    pass
+    """A request field failed validation."""
 
 
 @dataclass(frozen=True)
 class Job:
+    """A validated job request."""
+
     action: str
     target: str
     va: str
@@ -194,43 +211,56 @@ class Job:
 
 def parse_job(payload: object, cfg: Config) -> Job:
     if not isinstance(payload, dict):
-        raise ValidationError("body must be a JSON object")
+        msg = "body must be a JSON object"
+        raise ValidationError(msg)
     allowed = {"action", "target", "va", "source_path", "source"}
     extra = set(payload) - allowed
     if extra:
-        raise ValidationError(f"unknown fields: {sorted(extra)}")
+        msg = f"unknown fields: {sorted(extra)}"
+        raise ValidationError(msg)
     action, target, va = payload.get("action"), payload.get("target"), payload.get("va")
     if action not in cfg.actions:
-        raise ValidationError(f"action must be one of {cfg.actions}")
+        msg = f"action must be one of {cfg.actions}"
+        raise ValidationError(msg)
     if not isinstance(target, str) or target not in cfg.targets:
-        raise ValidationError(f"target must be one of {sorted(cfg.targets)}")
+        msg = f"target must be one of {sorted(cfg.targets)}"
+        raise ValidationError(msg)
     if not isinstance(va, str) or not VA_RE.match(va):
-        raise ValidationError("va must match 0x[0-9a-f]{1,8}")
+        msg = "va must match 0x[0-9a-f]{1,8}"
+        raise ValidationError(msg)
     if action == "unblock" and cfg.targets[target].module not in SR_TARGETS:
-        raise ValidationError(f"unblock supports modules {sorted(SR_TARGETS)}")
+        msg = f"unblock supports modules {sorted(SR_TARGETS)}"
+        raise ValidationError(msg)
     source_path, source = payload.get("source_path"), payload.get("source")
     if action == "candidate":
         if not isinstance(source_path, str) or not SRC_RE.match(source_path):
-            raise ValidationError("source_path must be src/<path>.c")
+            msg = "source_path must be src/<path>.c"
+            raise ValidationError(msg)
         parts = PurePosixPath(source_path).parts
         if ".." in parts or any(p.startswith(".") for p in parts):
-            raise ValidationError("source_path may not contain dot segments")
+            msg = "source_path may not contain dot segments"
+            raise ValidationError(msg)
         if not isinstance(source, str) or not source or len(source.encode()) > MAX_CANDIDATE:
-            raise ValidationError(f"source must be 1..{MAX_CANDIDATE} bytes")
+            msg = f"source must be 1..{MAX_CANDIDATE} bytes"
+            raise ValidationError(msg)
         if "\x00" in source:
-            raise ValidationError("source may not contain NUL")
+            msg = "source may not contain NUL"
+            raise ValidationError(msg)
         return Job(str(action), target, va.lower(), source_path, source)
     if source_path is not None or source is not None:
-        raise ValidationError("source fields are only valid for action=candidate")
+        msg = "source fields are only valid for action=candidate"
+        raise ValidationError(msg)
     return Job(str(action), target, va.lower())
 
 
 def parse_verify(payload: object) -> str:
     if not isinstance(payload, dict) or set(payload) != {"report_id"}:
-        raise ValidationError('body must be {"report_id": ...}')
+        msg = 'body must be {"report_id": ...}'
+        raise ValidationError(msg)
     rid = payload["report_id"]
     if not isinstance(rid, str) or not REPORT_RE.match(rid):
-        raise ValidationError("report_id has the wrong format")
+        msg = "report_id has the wrong format"
+        raise ValidationError(msg)
     return rid
 
 
@@ -242,7 +272,7 @@ def run(argv: list[str], cwd: Path, timeout: int) -> JSON:
     }
     env["NO_COLOR"] = "1"
     try:
-        p = subprocess.run(
+        p = subprocess.run(  # noqa: S603 - fixed argv built in this module, no shell
             argv,
             cwd=cwd,
             env=env,
@@ -264,10 +294,8 @@ def run(argv: list[str], cwd: Path, timeout: int) -> JSON:
         "stdout": out[-MAX_OUTPUT:],
         "stderr": err[-MAX_OUTPUT:],
     }
-    try:
+    with contextlib.suppress(ValueError):
         step["json"] = json.loads(out)
-    except ValueError:
-        pass
     return step
 
 
@@ -334,7 +362,10 @@ def measure(step: Step, wt: Path, rel: str) -> tuple[dict[str, str], list[str]]:
 
 
 class Pipeline:
+    """Runs jobs and verifications one at a time."""
+
     def __init__(self, cfg: Config) -> None:
+        """Bind CFG and its function index."""
         self.cfg = cfg
         self.lock = threading.Semaphore(1)  # one bounded job at a time
         self.functions = FunctionIndex(cfg.project)
@@ -348,9 +379,11 @@ class Pipeline:
             self.lock.release()
 
     def execute(self, job: Job) -> JSON:
+        """Run JOB and return its summary, or a busy state."""
         return self._locked(lambda: self._execute(job))
 
     def verify(self, report_id: str) -> JSON:
+        """Gate the patch of REPORT_ID and return its summary, or a busy state."""
         return self._locked(lambda: self._verify(report_id))
 
     def _stepper(self, record: JSON) -> Step:
@@ -359,7 +392,8 @@ class Pipeline:
         def step(argv: list[str], cwd: Path) -> JSON:
             left = int(deadline - time.monotonic())
             if left <= 0:
-                raise TimeoutError("job deadline exceeded")
+                msg = "job deadline exceeded"
+                raise TimeoutError(msg)
             s = run(argv, cwd, left)
             record["steps"].append(s)
             return s
@@ -402,7 +436,8 @@ class Pipeline:
     def _worker_job(self, job: Job, wt: Path, report: JSON, report_dir: Path, step: Step) -> None:
         cfg = self.cfg
         if cfg.rebrew_sr is None:
-            raise RuntimeError("rebrew-sr not configured")
+            msg = "rebrew-sr not configured"
+            raise RuntimeError(msg)
         commit = cfg.project / "SNAPSHOT_COMMIT"
         report["base_commit"] = commit.read_text().strip() if commit.is_file() else None
         target = cfg.targets[job.target]
@@ -418,10 +453,12 @@ class Pipeline:
             return
         meta = self.functions.get(target.module, job.va)
         if meta is None:
-            raise RuntimeError(f"{target.module}.{job.va} has no source binding")
+            msg = f"{target.module}.{job.va} has no source binding"
+            raise RuntimeError(msg)
         rel = str(meta["file"])
         if not SRC_RE.fullmatch(rel) or not in_unblock_scope(rel, int(meta["size"])):
-            raise RuntimeError("bound function is outside the unattended Units scope")
+            msg = "bound function is outside the unattended Units scope"
+            raise RuntimeError(msg)
         wt.mkdir(parents=True)
         for name in SNAPSHOT_COPY:
             if (cfg.project / name).is_dir():
@@ -488,13 +525,15 @@ class Pipeline:
     def _worktree(self, wt: Path, rev: str, step: Step) -> str:
         r = step(["git", "rev-parse", "--verify", rev + "^{commit}"], self.cfg.project)
         if r["rc"] != 0:
-            raise RuntimeError("base revision not found")
+            msg = "base revision not found"
+            raise RuntimeError(msg)
         commit = str(r["stdout"]).strip()
         if (
             step(["git", "worktree", "add", "--detach", str(wt), commit], self.cfg.project)["rc"]
             != 0
         ):
-            raise RuntimeError("worktree creation failed")
+            msg = "worktree creation failed"
+            raise RuntimeError(msg)
         (wt / "original").symlink_to(self.cfg.originals, target_is_directory=True)
         return commit
 
@@ -502,7 +541,8 @@ class Pipeline:
         module = self.cfg.targets[target].module
         meta = self.functions.get(module, va)
         if meta is None or not SRC_RE.match(str(meta["file"])):
-            raise RuntimeError(f"{module}.{va} has no source binding under src/")
+            msg = f"{module}.{va} has no source binding under src/"
+            raise RuntimeError(msg)
         return str(meta["file"])
 
     def _host_job(self, job: Job, wt: Path, report: JSON, report_dir: Path, step: Step) -> None:
@@ -510,7 +550,8 @@ class Pipeline:
         report["base_commit"] = self._worktree(wt, cfg.base_rev, step)
         if job.action == "lift":
             if cfg.rebrew_sr is None:
-                raise RuntimeError("rebrew-sr not configured")
+                msg = "rebrew-sr not configured"
+                raise RuntimeError(msg)
             s = step(
                 [
                     str(cfg.rebrew_sr),
@@ -536,42 +577,49 @@ class Pipeline:
         report["patch"] = "candidate.patch"
         gate(job.target, job.va, rel, patch, wt, report, step)
 
-    def _verify(self, report_id: str) -> JSON:
+    def _verify_report(self, report_id: str, out: JSON, wt: Path, step: Step) -> None:
         cfg = self.cfg
         rdir = cfg.report_root / report_id
+        src = json.loads((rdir / "report.json").read_text())
+        job = parse_job(
+            {k: src.get("job", {}).get(k) for k in ("action", "target", "va")},
+            replace(cfg, mode="worker"),
+        )
+        meta = self.functions.get(cfg.targets[job.target].module, job.va)
+        if (
+            job.action != "unblock"
+            or meta is None
+            or not in_unblock_scope(str(meta["file"]), int(meta["size"]))
+        ):
+            msg = "report is outside the unattended Units scope"
+            raise RuntimeError(msg)
+        out["job"] = job.__dict__
+        pfile = rdir / "candidate.patch"
+        if not pfile.is_file():
+            out["verdict"] = "NO_PATCH"  # worker found nothing; smoke no-op
+            return
+        if pfile.stat().st_size > MAX_PATCH:
+            msg = "patch too large"
+            raise RuntimeError(msg)
+        patch = pfile.read_text(errors="surrogateescape")
+        base = str(src.get("base_commit") or "")
+        if not SHA_RE.match(base):
+            msg = "report base_commit is not a commit id"
+            raise RuntimeError(msg)
+        if step(["git", "merge-base", "--is-ancestor", base, cfg.base_rev], cfg.project)["rc"] != 0:
+            msg = f"base_commit is not on {cfg.base_rev}"
+            raise RuntimeError(msg)
+        out["base_commit"] = self._worktree(wt, base, step)
+        gate(job.target, job.va, self._bound_file(job.target, job.va), patch, wt, out, step)
+
+    def _verify(self, report_id: str) -> JSON:
+        cfg = self.cfg
         out: JSON = {"id": report_id, "mode": "verify", "steps": []}
         verified = cfg.work_root / "results" / report_id
         wt = cfg.work_root / f"verify-{report_id}"
         step = self._stepper(out)
         try:
-            src = json.loads((rdir / "report.json").read_text())
-            job = parse_job(
-                {k: src.get("job", {}).get(k) for k in ("action", "target", "va")},
-                replace(cfg, mode="worker"),
-            )
-            meta = self.functions.get(cfg.targets[job.target].module, job.va)
-            if job.action != "unblock" or meta is None or not in_unblock_scope(
-                str(meta["file"]), int(meta["size"])
-            ):
-                raise RuntimeError("report is outside the unattended Units scope")
-            out["job"] = job.__dict__
-            pfile = rdir / "candidate.patch"
-            if not pfile.is_file():
-                out["verdict"] = "NO_PATCH"  # worker found nothing; smoke no-op
-                return summarize(out)
-            if pfile.stat().st_size > MAX_PATCH:
-                raise RuntimeError("patch too large")
-            patch = pfile.read_text(errors="surrogateescape")
-            base = str(src.get("base_commit") or "")
-            if not SHA_RE.match(base):
-                raise RuntimeError("report base_commit is not a commit id")
-            if (
-                step(["git", "merge-base", "--is-ancestor", base, cfg.base_rev], cfg.project)["rc"]
-                != 0
-            ):
-                raise RuntimeError(f"base_commit is not on {cfg.base_rev}")
-            out["base_commit"] = self._worktree(wt, base, step)
-            gate(job.target, job.va, self._bound_file(job.target, job.va), patch, wt, out, step)
+            self._verify_report(report_id, out, wt, step)
         except (RuntimeError, TimeoutError, OSError, ValueError) as e:
             out["verdict"] = "ERROR"
             out["error"] = str(e)
@@ -746,7 +794,7 @@ def make_handler(pipeline: Pipeline, server_url: str) -> type[BaseHTTPRequestHan
 
         def do_GET(self) -> None:
             if self.path == "/healthz":
-                return self._send(
+                self._send(
                     200,
                     {
                         "ok": True,
@@ -755,31 +803,40 @@ def make_handler(pipeline: Pipeline, server_url: str) -> type[BaseHTTPRequestHan
                         "targets": sorted(cfg.targets),
                     },
                 )
+                return
             if self.path == "/openapi.json":
-                return self._send(200, openapi(cfg, server_url))
+                self._send(200, openapi(cfg, server_url))
+                return
             if not self._authorized():
-                return self._send(401, {"error": "unauthorized"})
+                self._send(401, {"error": "unauthorized"})
+                return
             if m := job_id_re.match(self.path):
                 d = cfg.report_root / m.group(1)
                 if m.group(2) and (d / "candidate.patch").is_file():
-                    return self._send(200, (d / "candidate.patch").read_text(), "text/x-diff")
+                    self._send(200, (d / "candidate.patch").read_text(), "text/x-diff")
+                    return
                 if not m.group(2) and (d / "report.json").is_file():
-                    return self._send(200, json.loads((d / "report.json").read_text()))
+                    self._send(200, json.loads((d / "report.json").read_text()))
+                    return
             self._send(404, {"error": "not found"})
 
         def do_POST(self) -> None:
             if self.path not in ("/v1/jobs", "/v1/verify") or (
                 self.path == "/v1/verify" and cfg.mode != "host"
             ):
-                return self._send(404, {"error": "not found"})
+                self._send(404, {"error": "not found"})
+                return
             if not self._authorized():
-                return self._send(401, {"error": "unauthorized"})
+                self._send(401, {"error": "unauthorized"})
+                return
             try:
                 length = int(self.headers.get("Content-Length") or 0)
             except ValueError:
-                return self._send(400, {"error": "invalid Content-Length"})
+                self._send(400, {"error": "invalid Content-Length"})
+                return
             if length <= 0 or length > MAX_BODY:
-                return self._send(413, {"error": f"body must be 1..{MAX_BODY} bytes"})
+                self._send(413, {"error": f"body must be 1..{MAX_BODY} bytes"})
+                return
             try:
                 payload = json.loads(self.rfile.read(length))
                 if self.path == "/v1/verify":
@@ -787,13 +844,15 @@ def make_handler(pipeline: Pipeline, server_url: str) -> type[BaseHTTPRequestHan
                 else:
                     result = pipeline.execute(parse_job(payload, cfg))
             except ValueError as e:  # includes ValidationError and bad JSON
-                return self._send(422, {"error": str(e)})
+                self._send(422, {"error": str(e)})
+                return
             except OSError:
-                return self._send(500, {"error": "could not persist job artifacts"})
+                self._send(500, {"error": "could not persist job artifacts"})
+                return
             self._send(503 if result.get("state") == "busy" else 200, result)
 
         @override
-        def log_message(self, format: str, *args: Any) -> None:
+        def log_message(self, format: str, *args: object) -> None:  # noqa: A002 - base signature
             print(f"{self.address_string()} {format % args}", flush=True)
 
     return Handler

@@ -104,7 +104,7 @@ REBREW_EXECUTION_BACKEND=docker PIPELINE_ORIGINALS=/path/to/original \
 ## Tests
 
 ```sh
-uv run --frozen python tools/dify-pipeline/gateway/test_server.py
+uv run --frozen --extra dev python tools/dify-pipeline/gateway/test_server.py
 docker run --rm --network none -v "$PWD/tools/dify-pipeline/dify:/dsl:ro" \
   --entrypoint /app/api/.venv/bin/python langgenius/dify-api:1.21.0 /dsl/validate_dsl.py
 ```

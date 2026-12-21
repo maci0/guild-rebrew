@@ -6,7 +6,29 @@ import sys
 from pathlib import Path
 from typing import Any
 from urllib.error import HTTPError, URLError
+from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
+
+
+def build_request(url: str, key_file: Path, target: str, va: str) -> Request:
+    """Build the blocking workflow-run request; reject empty keys and non-HTTP URLs."""
+    if urlsplit(url).scheme not in ("http", "https"):
+        msg = f"--url must use http or https: {url}"
+        raise ValueError(msg)
+    key = key_file.read_text().strip()
+    if not key:
+        msg = "workflow API key is empty"
+        raise ValueError(msg)
+    payload = {
+        "inputs": {"target": target, "va": va},
+        "response_mode": "blocking",
+        "user": "rebrew-pipeline",
+    }
+    return Request(  # noqa: S310 - scheme checked above
+        url.rstrip("/") + "/v1/workflows/run",
+        data=json.dumps(payload).encode(),
+        headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
+    )
 
 
 def main() -> int:
@@ -20,20 +42,8 @@ def main() -> int:
     parser.add_argument("--timeout", type=int, default=1200)
     args = parser.parse_args()
     try:
-        key = args.key_file.read_text().strip()
-        if not key:
-            raise ValueError("workflow API key is empty")
-        payload = {
-            "inputs": {"target": args.target, "va": args.va},
-            "response_mode": "blocking",
-            "user": "rebrew-pipeline",
-        }
-        request = Request(
-            args.url.rstrip("/") + "/v1/workflows/run",
-            data=json.dumps(payload).encode(),
-            headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
-        )
-        with urlopen(request, timeout=args.timeout) as response:
+        request = build_request(args.url, args.key_file, args.target, args.va)
+        with urlopen(request, timeout=args.timeout) as response:  # noqa: S310 - http(s) only
             receipt: dict[str, Any] = json.load(response)
         print(json.dumps(receipt, indent=2))
         run = receipt.get("data", {})

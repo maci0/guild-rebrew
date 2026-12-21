@@ -9,6 +9,7 @@ import importlib
 import re
 import sys
 from pathlib import Path
+from typing import Any
 
 import yaml
 
@@ -25,7 +26,7 @@ MODELS = {
 REF = re.compile(r"\{\{#([A-Za-z0-9_]+)\.([A-Za-z0-9_]+)#\}\}")
 
 
-def model(kind: str):
+def model(kind: str) -> type[Any]:
     mod, cls = MODELS[kind].split(":")
     return getattr(importlib.import_module(mod), cls)
 
@@ -38,10 +39,12 @@ def check(path: Path) -> list[str]:
     wf = doc["workflow"]
     nodes = {n["id"]: n for n in wf["graph"]["nodes"]}
     env = {v["name"] for v in wf.get("environment_variables", [])}
-    for e in wf["graph"]["edges"]:
-        for end in ("source", "target"):
-            if e[end] not in nodes:
-                errors.append(f"edge {e['id']}: unknown {end} {e[end]}")
+    errors.extend(
+        f"edge {e['id']}: unknown {end} {e[end]}"
+        for e in wf["graph"]["edges"]
+        for end in ("source", "target")
+        if e[end] not in nodes
+    )
     for nid, n in nodes.items():
         data = n["data"]
         try:
