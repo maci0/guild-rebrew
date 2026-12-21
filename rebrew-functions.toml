@@ -700752,11 +700752,12 @@ file = "src/Develop/Units/d3/d3_CollectObjectScreenCorners.c"
 symbol = "_d3_CollectObjectScreenCorners"
 name = "d3_CollectObjectScreenCorners"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-12-01T03:49:33+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T12:06:42+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "GoldTL 1450/1379 bytes, 119 matched; frame 0x6c vs native 0x78, so nearly every esp offset differs. Native keeps i in its own slot [esp+0x10]; ours puts i in the dead selectionBounds parameter slot. The projection math divides once: native fld flt_1_0; fdiv f[2] reused for both screen coordinates, while (flt_1_0 / f[2]) written twice becomes 1.0/f[2] times flt_1_0. A float inv temp gives the native FPU sequence (1429 bytes, 131 matched) but aligned falls 222 -> 210 because of the frame; not kept. Rewriting the id search as an indexed for loop and flipping the second vertex loop test to i < count were worse (1432, 119)."
 similarity = 59.358288
+blocker_delta = 71
 
 ["GOLDTL.0x00444ff0".verification]
 source_hash = "e921618c8b3c05a2cdc841cc6d9d40152daf00b87ade94f331bc6678546fecdd"
@@ -703745,11 +703746,12 @@ file = "src/Develop/Units/d2.v1/d2_RunTechTreeDialog.c"
 symbol = "_d2_RunTechTreeDialog"
 name = "d2_RunTechTreeDialog"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T12:09:34+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "GoldTL 1588/1593 bytes, 471 matched. The name copy is strcpy(name, proto + 1) in native (inline lea edx,[name]; sub edx,eax; mov [edx+eax],cl loop); that spelling raises matched bytes to 527 but aligned falls 402 -> 395 because MSVC then keeps the prototype pointer in ebx and q on the stack, where native keeps q in ebx and the prototype pointer at [esp+0x1c]. Splitting the prototype pointer into its own local was inert. Native also keeps d2_DialogButtonAction in ebx (ours edi) and compares d2_CurrentElementId from memory inside the node search loop where ours hoists it into a register."
 similarity = 86.08137
+blocker_delta = 5
 
 ["GOLDTL.0x0059aa10".verification]
 source_hash = "fad9df9ef78316335caa896f53d48be8eeacc89ae34d8610b4dce4bdedc753bf"
@@ -706499,11 +706501,12 @@ file = "src/Develop/DieGildeAddOn/game/cut_RunTurnRound.c"
 symbol = "_cut_RunTurnRound"
 name = "cut_RunTurnRound"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-12-01T03:28:34+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T12:12:00+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "GoldTL 1952/1953 bytes, 588 matched. In the kind==1 participant loop native stores i = 0, tests the count, then initializes the ids pointer (esi, copied to [esp+0x18]) and the cut_ParticipantSlots cursor ([esp+0x10]) after the guard, which is MSVC strength reduction of indexed accesses. Writing both as ((int*)(cutscene+0x34))[i] and ((rec35c*)cut_ParticipantSlots)[i] reproduces that order (605 matched) but the two pointers land in swapped homes (rec in esi) and the body shrinks to 1946. Mixed forms (one indexed, one pointer) were worse (597, 592). A nonzero-count guard around a do/while also gave 606 at 1946 bytes."
 similarity = 90.39855
+blocker_delta = 1
 
 ["GOLDTL.0x004e51d0".verification]
 source_hash = "8ced880491457170d88cbde593337a66a596c41734a2cf65dcc1bd7b9ce73ef1"
