@@ -7,7 +7,6 @@ extern char str_d3_fl_Height[13];
 extern char str_d3_fl_Texture[14];
 
 extern char str_empty[];
-extern float flt_neg_64_0;
 
 #include "Develop/Units/m_alloc/m_alloc.h"
 void d3_LoadFloorTexture(int* obj, char* name, int flag);
@@ -20,6 +19,7 @@ int* d3_CreateFloor(int gridSize, char* a1, char* a2, char** a3, float a4, float
 {
 	int* obj;
 	char* p;
+	char* name;
 	int i;
 	int n;
 	int v;
@@ -28,10 +28,10 @@ int* d3_CreateFloor(int gridSize, char* a1, char* a2, char** a3, float a4, float
 	obj[0] = gridSize;
 	obj[2] = (gridSize * gridSize - 1) | (gridSize - 1);
 	obj[3] = gridSize - 1;
-	p = m_alloc(gridSize * gridSize, (const char*) str_d3_fl_Height);
-	obj[4] = (int) p;
+	obj[4] = (int) m_alloc(gridSize * gridSize, (const char*) str_d3_fl_Height);
 	n = obj[0] * obj[0];
 	v = 0x20;
+	p = (char*) obj[4];
 #ifdef NOASM
 	{
 		char* fill_dst_ = (char*) (p);
@@ -73,14 +73,14 @@ int* d3_CreateFloor(int gridSize, char* a1, char* a2, char** a3, float a4, float
 	}
 	/* clang-format on */
 #endif
-	obj[5] = (int) m_alloc(gridSize * gridSize, (const char*) str_d3_fl_Texture);
+	obj[5] = (int) m_alloc(obj[0] * obj[0], (const char*) str_d3_fl_Texture);
 	*(float*) (obj + 0x21) = a5;
+	*(float*) (obj + 0x14) = (float) (-obj[0]) * a4 * 0.5f;
+	obj[1] = obj[0] / 8;
 	*(float*) (obj + 0x18) = a4;
-	*(float*) (obj + 0x14) = (float) (-gridSize) * a4 * flt_0_5;
-	obj[1] = gridSize / 8;
-	*(float*) (obj + 0x15) = a5 * flt_neg_64_0;
-	obj[0x1a] = 0;
+	*(float*) (obj + 0x15) = a5 * -64.0f;
 	obj[0x19] = 0;
+	obj[0x1a] = 0;
 	obj[0x1c] = 0;
 	obj[0x1d] = 0;
 	obj[0x20] = 0;
@@ -88,15 +88,15 @@ int* d3_CreateFloor(int gridSize, char* a1, char* a2, char** a3, float a4, float
 	obj[0x2009] = 0x41a00000;
 	obj[0x200a] = 0x42200000;
 	((D3_FLOOR_TL*) obj)->renderFlags &= 0xe1;
-	*(float*) (obj + 0x16) = (float) gridSize * a4 * flt_0_5;
+	*(float*) (obj + 0x16) = (float) obj[0] * a4 * 0.5f;
 	*(float*) (obj + 0x1e) = -a4;
-	p = ((D3_FLOOR_TL*) obj)->textureNames;
+	name = ((D3_FLOOR_TL*) obj)->textureNames;
 	for (i = 0; i < 8; i++) {
-		*p = str_empty[0];
+		*name = str_empty[0];
 		if (a3[i] != 0 && a3[i][0] != 0) {
 			d3_LoadFloorTexture(obj, a3[i], -1);
 		}
-		p += 0x40;
+		name += 0x40;
 	}
 	strncpy((char*) obj + 0x7da4, a1, 0x40);
 	strncpy((char*) obj + 0x7de4, a2, 0x40);

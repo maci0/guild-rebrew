@@ -654961,15 +654961,15 @@ similarity = 98.550724
 source_hash = "e3fb44429e9fe74fac478a4ddb08f5c02993b4df37da2126ad7b54fd6f894e48"
 reference_hash = "77b7d71fb587510a2c9efc4739d0b89fb54c4aa02849be61274d89699560b2d1"
 reference_size = "184"
-headers_hash = "b55be5fb7bb0a738e1af0b606b7cde37678035a7cc83b3dc34af61d0d864c711"
-compiler_hash = "4b2eb9d7057f88570ec67d402763fb6dcf41ba105d1ea4736b7dc72aa1743e78"
+headers_hash = "a6f0a5e37e6cca28271f323589761cb73b1a41eeb84cf783d7e3be9fc9900d0e"
+compiler_hash = "3364960c923fe8abaaf278549c64e42f75c37a86e1c70f9ffa230453d9487026"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x472680"
 context_hash = ""
 defines = "(none)"
-input_hash = "1198e33ab0258d13c5d215b983b67f0d3d0429f22788ce07655f2e0ae0243cd1"
+input_hash = "d9da5ce1e09e4fbaa74cb9873912339d6cfc528debd5e863bd4ed787182cf2f2"
 aligned_pairs = 68
 target_instructions = 69
 candidate_instructions = 69
@@ -654977,7 +654977,7 @@ hunks = 2
 similarity = 98.550724
 status = "NEAR_MATCHING"
 writer = "test"
-measured_at = "2026-12-18T00:45:43+00:00"
+measured_at = "2026-12-21T04:28:26+00:00"
 
 [["GOLDTL.0x00472680".status_history]]
 old_status = "STUB"
@@ -667573,38 +667573,44 @@ file = "src/Develop/Units/m_alloc/d3_CreateFloor.c"
 symbol = "_d3_CreateFloor"
 name = "d3_CreateFloor"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
-status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
-similarity = 61.648745
+updated_by = "blocker"
+updated_at = "2026-12-21T05:01:26+00:00"
+status = "NEAR_MATCHING"
+blocker = "NEAR 312/422: top through texture alloc matches (asm-fill locals p/v/n take frame -8/-4/+8 once the loop pointer is a separate variable and n is computed before p). Residue is x87/store scheduling after the texture alloc: native loads obj[0] before a5, stores renderFlags after 0x8028 and computes the textureNames lea just before the loop; ours stores flags early and hoists the lea. Flags-line position, LOD float/struct-field stores and two climb passes (aligned, positional) did not move it."
+similarity = 88.028169
 
 ["GOLDTL.0x004400b0".verification]
-source_hash = "262cc6e52075ce02e7349cc08cba20c3c823919b8afb6a97cc599692c1a49025"
+source_hash = "c48f2d6315e1de0b9dce6bf1628601290d099a64ef445de48aeefd33372a2b35"
 reference_hash = "5e2b6f85a3c823dc3e02324be9ca8238e3cf400255edd3e7d511b1b05d6aa902"
 reference_size = "422"
-headers_hash = "6d507da00186d3d9bdf163cb89e6e92a8381b69c5eb80993c2a11a48b2d087ed"
-compiler_hash = "9f368b817b4c2450fdca28b4408af8b2dd2572dbd66c561b97aa42cbfbca141f"
+headers_hash = "a0f4f0ad1021dddae30c5f06c57355a47407b4b31440b05219297face83844fc"
+compiler_hash = "3364960c923fe8abaaf278549c64e42f75c37a86e1c70f9ffa230453d9487026"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x4400b0"
 context_hash = ""
 defines = "(none)"
-input_hash = "d0e9a6432083d031a277f8ff9ba64988c4119c7b6d57dbf0f5e06747d37ed269"
-aligned_pairs = 86
+input_hash = "789d5c817c45fd55edea8a8f0397a60fc698e009b4eaad52354705fa64f0f39b"
+aligned_pairs = 125
 target_instructions = 142
-candidate_instructions = 137
-hunks = 28
-similarity = 61.648745
-status = "SIZE_MISMATCH"
+candidate_instructions = 142
+hunks = 15
+similarity = 88.028169
+status = "NEAR_MATCHING"
 writer = "test"
-measured_at = "2026-12-17T11:49:22+00:00"
+measured_at = "2026-12-21T05:01:08+00:00"
 
 [["GOLDTL.0x004400b0".status_history]]
 old_status = "STUB"
 new_status = "SIZE_MISMATCH"
 changed_at = "2026-10-19T19:17:46.558910+00:00"
+updated_by = "test"
+
+[["GOLDTL.0x004400b0".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "NEAR_MATCHING"
+changed_at = "2026-12-21T05:01:08.251349+00:00"
 updated_by = "test"
 ["GOLDTL.0x0043b170"]
 size = 424
