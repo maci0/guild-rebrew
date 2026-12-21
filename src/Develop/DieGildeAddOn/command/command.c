@@ -5613,6 +5613,7 @@ int cm_ExSysMessage(int cmd, char* result)
 #endif
 #if !defined(REBREW_SERVER)
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/game_timestamp.h"
 /* 14-byte packed time stamp used by the set-time message. */
 #pragma pack(2)
 typedef struct {
@@ -5622,6 +5623,10 @@ typedef struct {
 	unsigned short hour;
 } Stamp;
 #pragma pack()
+extern pos14_7f4c00 gm_SyncGameTime;
+extern unsigned char gm_PlayerCount;
+extern signed char gm_SelectedMissionIndex;
+extern unsigned int main_FrameCountdownTicks;
 int tb_IsCallbackPaused(void* fn);
 int tb_SetCallbackPaused(void* fn, int flag);
 void d3_SelectSceneContext(int a, int b);
@@ -5692,18 +5697,11 @@ int cm_ExSysMessage(char* pkt, char* out)
 		if (v == 0) {
 			tb_SetCallbackPaused((void*) gm_AdvanceGameClock, 1);
 		}
-		*(int*) SYSMSG_ADDRESS(0x7f4c00, 0x79cca0, 0x770ae0) = *(int*) (buf + 0x11);
-		*(unsigned short*) SYSMSG_ADDRESS(0x7f4c04, 0x79cca4, 0x770ae4) = *(unsigned short*) (buf + 0x15);
-		*(int*) SYSMSG_ADDRESS(0x7f4c06, 0x79cca6, 0x770ae6) = *(int*) (buf + 0x17);
-		*(int*) SYSMSG_ADDRESS(0x7f4c0a, ADDR_79CCAA, 0x770aea) = *(int*) (buf + 0x1b);
-		((Stamp*) SYSMSG_ADDRESS(0x7e1f70, 0x78a2f0, 0x75e130))->day =
-			((Stamp*) SYSMSG_ADDRESS(0x7f4c00, 0x79cca0, 0x770ae0))->day;
-		((Stamp*) SYSMSG_ADDRESS(0x7e1f70, 0x78a2f0, 0x75e130))->minute =
-			((Stamp*) SYSMSG_ADDRESS(0x7f4c00, 0x79cca0, 0x770ae0))->minute;
-		((Stamp*) SYSMSG_ADDRESS(0x7e1f70, 0x78a2f0, 0x75e130))->second =
-			((Stamp*) SYSMSG_ADDRESS(0x7f4c00, 0x79cca0, 0x770ae0))->second;
-		((Stamp*) SYSMSG_ADDRESS(0x7e1f70, 0x78a2f0, 0x75e130))->hour =
-			((Stamp*) SYSMSG_ADDRESS(0x7f4c00, 0x79cca0, 0x770ae0))->hour;
+		((GAME_TIMESTAMP*) &gm_GameTime)->unit_0 = *(int*) (buf + 0x11);
+		((GAME_TIMESTAMP*) &gm_GameTime)->second = *(int*) (buf + 0x1b);
+		((GAME_TIMESTAMP*) &gm_GameTime)->minute = *(int*) (buf + 0x17);
+		((GAME_TIMESTAMP*) &gm_GameTime)->hour = *(unsigned short*) (buf + 0x15);
+		gm_SyncGameTime = gm_GameTime;
 		if (v == 0) {
 			tb_SetCallbackPaused((void*) gm_AdvanceGameClock, 0);
 		}
@@ -5728,7 +5726,7 @@ int cm_ExSysMessage(char* pkt, char* out)
 		*(int*) SYSMSG_ADDRESS(0x14cbcb4, 0x1470bb4, 0x1460af4) = *(int*) (buf + 0x11);
 		break;
 	case 6:
-		*(unsigned char*) SYSMSG_ADDRESS(0x6a375c, 0x64db2c, 0x6248a4) = (unsigned char) (cmd >> 8);
+		gm_PlayerCount = (unsigned char) (cmd >> 8);
 		break;
 	case 8:
 		if (gm_ActiveMissionEntityId != -1) {
@@ -5741,7 +5739,7 @@ int cm_ExSysMessage(char* pkt, char* out)
 		gm_ActiveMissionEntityId = v;
 		break;
 	case 9:
-		*(unsigned char*) SYSMSG_ADDRESS(0x6a3440, 0x64d810, 0x624588) = (unsigned char) (cmd >> 8);
+		gm_SelectedMissionIndex = (signed char) (cmd >> 8);
 		*(unsigned int*) SYSMSG_ADDRESS(0x7e1f60, 0x78a2e0, 0x75e120) = *(unsigned int*) (buf + 0x15);
 		break;
 	case 10:
@@ -5755,7 +5753,7 @@ int cm_ExSysMessage(char* pkt, char* out)
 		if (v == 1) {
 			main_ExitGameLoopFlag = 1;
 		}
-		if (*(char*) SYSMSG_ADDRESS(0x6a3440, 0x64d810, 0x624588) == 5) {
+		if (gm_SelectedMissionIndex == 5) {
 			gm_SetFirstMissionJob(
 				*(int*) (SYSMSG_ADDRESS(0x7f4ca4, ADDR_79CD44, 0x770b84) +
 						 (unsigned int) *(unsigned short*) SYSMSG_ADDRESS(0x774970, ADDR_71DA90, 0x6f25b8) * 0x21c),
@@ -5810,7 +5808,7 @@ int cm_ExSysMessage(char* pkt, char* out)
 		if (slot != 0xffff && (*(int*) (SYSMSG_ADDRESS(0x7f4eac, 0x79cf4c, 0x770d8c) + (unsigned int) slot * 0x21c) !=
 								   *(int*) (buf + 0x11) ||
 							   *(int*) (buf + 0x11) == -1)) {
-			(*(int*) SYSMSG_ADDRESS(0x772e84, ADDR_71C1A4, 0x6f0cd4))++;
+			main_FrameCountdownTicks++;
 		}
 	} break;
 	case 18:

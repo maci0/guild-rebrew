@@ -175,7 +175,7 @@ int ls_LoadCharacter(void* stream)
 					}
 					ch_UpdateHeldObjectAttachment(u);
 				}
-				else if (u != 0) {
+				else if (*(unsigned int**) (rec + 0x12c) != 0) {
 					d3_BindEntitySceneObject(*(char**) (rec + 0x34), u, 1);
 					sprintf(*(char**) (rec + 0x34), s_68b0d8, *(unsigned int*) ((char*) u + 2));
 					*(unsigned int*) ((char*) u + 0x3b) = (unsigned int) rec;
@@ -285,7 +285,7 @@ int ls_LoadCharacter(void* stream)
 						*(unsigned int*) ((char*) u[5] + 0x128) = (unsigned int) u;
 					}
 					else {
-						sprintf(path, s_6a2430, type);
+						sprintf(text, s_6a2430, type);
 						rec[9] = 0;
 					}
 				}
