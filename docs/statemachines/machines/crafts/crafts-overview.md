@@ -84,7 +84,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ahm_ExAllocAlchemist` | C source | NEAR_MATCHING | SERVER `0x1000bdf0` | [`alchemistry_logic.c`](../../../../src/Develop/DieGildeAddOn/game/alchemistry_logic.c) |
+| `ahm_ExAllocAlchemist` | C source | RELOC | SERVER `0x1000bdf0` | [`alchemistry_logic.c`](../../../../src/Develop/DieGildeAddOn/game/alchemistry_logic.c) |
 | `lc_UpdateBuildingVegetation` | C source | RELOC | GOLDTL `0x005983d0` | [`lc_UpdateBuildingVegetation.c`](../../../../src/Develop/DieGildeAddOn/game/lc_UpdateBuildingVegetation.c) |
 | `ahm_GetCommandPayloadSize` | C source | RELOC | GOLDTL `0x004c3a50` | [`ahm_GetCommandPayloadSize.c`](../../../../src/Develop/DieGildeAddOn/game/ahm_GetCommandPayloadSize.c) |
 | `d2_PauseGameLoop` | C source | RELOC | GOLDTL `0x005e4c50` | [`lc_location.c`](../../../../src/Develop/Units/d2.v1/lc_location.c) |

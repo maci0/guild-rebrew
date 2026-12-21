@@ -91,7 +91,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `sim_CreateCitizen` | C source | RELOC | SERVER `0x10015500` | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
+| `sim_CreateCitizen` | C source | EXACT | SERVER `0x10015500` | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
 | `sim_CreateCitizenClient` | C source | RELOC | GOLDTL `0x00500580` | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
 | `sim_CreateCitizenFromFlags` | C source | RELOC | GOLD `0x004fddb0` | [`sim_CreateCitizenFromFlags.c`](../../../../src/Develop/DieGildeAddOn/game/sim_CreateCitizenFromFlags.c) |
 

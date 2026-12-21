@@ -69,7 +69,7 @@ stateDiagram-v2
 | `gm_FindAndReserveEntity` | C source | RELOC | GOLDTL `0x00500240` | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
 | `sim_ClaimResident` | C source | UNKNOWN |  | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
 | `cm_ExEmployWorker` | C source | EXACT | SERVER `0x1000f730` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
-| `gm_ChangePlayerIdentityImpl` | C source | RELOC | SERVER `0x10018530` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
+| `gm_ChangePlayerIdentityImpl` | C source | EXACT | SERVER `0x10018530` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 
 ## Notes
 

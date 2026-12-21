@@ -74,7 +74,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ahm_ExAllocAlchemist` | C source | NEAR_MATCHING | SERVER `0x1000bdf0` | [`alchemistry_logic.c`](../../../../src/Develop/DieGildeAddOn/game/alchemistry_logic.c) |
+| `ahm_ExAllocAlchemist` | C source | RELOC | SERVER `0x1000bdf0` | [`alchemistry_logic.c`](../../../../src/Develop/DieGildeAddOn/game/alchemistry_logic.c) |
 | `ahm_HandleFireCommand` | C source | RELOC | GOLDTL `0x004eec60` | [`ahm_HandleFireCommand.c`](../../../../src/Develop/DieGildeAddOn/game/ahm_HandleFireCommand.c) |
 | `ahm_CheckFlag` | C source | RELOC | GOLDTL `0x004ec850` | [`alchemistry_logic.c`](../../../../src/Develop/DieGildeAddOn/game/alchemistry_logic.c) |
 | `ahm_DispatchCommand` | C source | RELOC | GOLDTL `0x004cdb90` | [`ahm_DispatchCommand.c`](../../../../src/Develop/DieGildeAddOn/game/ahm_DispatchCommand.c) |

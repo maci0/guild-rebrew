@@ -261,7 +261,7 @@ stateDiagram-v2
 | `hst_SendPlayerRoundNotice` | C source | RELOC | GOLDTL `0x004b19c0` | [`hst_SendPlayerRoundNotice.c`](../../../../src/Develop/DieGildeAddOn/game/hst_SendPlayerRoundNotice.c) |
 | `gm_SendPlayerMorningEvents` | C source | RELOC | GOLDTL `0x004b1a90` | [`gm_SendPlayerMorningEvents.c`](../../../../src/Develop/DieGildeAddOn/game/gm_SendPlayerMorningEvents.c) |
 | `hst_TriggerDueEvent` | C source | RELOC | GOLDTL `0x004b1b60` | [`hst_TriggerDueEvent.c`](../../../../src/Develop/DieGildeAddOn/game/hst_TriggerDueEvent.c) |
-| `gm_ParsePlagueCommand` | native disassembly | SIZE_MISMATCH | GOLDTL `0x004b1d10` | [`gm_ParsePlagueCommand.c`](../../../../src/Develop/DieGildeAddOn/game/gm_ParsePlagueCommand.c) |
+| `gm_ParsePlagueCommand` | native disassembly | RELOC | GOLDTL `0x004b1d10` | [`gm_ParsePlagueCommand.c`](../../../../src/Develop/DieGildeAddOn/game/gm_ParsePlagueCommand.c) |
 | `hst_CmdInventarPlus` | C source | RELOC | GOLDTL `0x004b1dd0` | [`hst_CmdInventarPlus.c`](../../../../src/Develop/DieGildeAddOn/game/hst_CmdInventarPlus.c) |
 
 ## Sub-machines

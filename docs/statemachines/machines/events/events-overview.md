@@ -63,7 +63,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `evt_AllocScriptEngineBuffers` | native disassembly | NEAR_MATCHING | GOLDTL `0x00429920` | [`evt_AllocScriptEngineBuffers.c`](../../../../src/Develop/DieGildeAddOn/game/evt_AllocScriptEngineBuffers.c) |
+| `evt_AllocScriptEngineBuffers` | native disassembly | RELOC | GOLDTL `0x00429920` | [`evt_AllocScriptEngineBuffers.c`](../../../../src/Develop/DieGildeAddOn/game/evt_AllocScriptEngineBuffers.c) |
 | `evt_StartShopIntroScript` | C source | RELOC | GOLDTL `0x00515c60` | [`evt_StartShopIntroScript.c`](../../../../src/Develop/DieGildeAddOn/game/evt_StartShopIntroScript.c) |
 | `hst_LoadHistoryText` | C source | RELOC | GOLDTL `0x004b1e60` | [`hst_LoadHistoryText.c`](../../../../src/Develop/DieGildeAddOn/game/hst_LoadHistoryText.c) |
 

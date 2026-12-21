@@ -118,7 +118,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_AllocSpieler` | C source | RELOC | SERVER `0x10018850` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
+| `gm_AllocSpieler` | C source | EXACT | SERVER `0x10018850` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 | `gm_AllocClientSpieler` | native disassembly | SIZE_MISMATCH | GOLDTL `0x0050a7e0` | [`gm_AllocClientSpieler.c`](../../../../src/Develop/DieGildeAddOn/game/gm_AllocClientSpieler.c) |
 
 ## Sub-machines

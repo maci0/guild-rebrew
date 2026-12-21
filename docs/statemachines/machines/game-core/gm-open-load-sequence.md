@@ -111,8 +111,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_Open` | C source | RELOC | SERVER `0x10015950` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
-| `gm_InitObjektHersteller` | C source | RELOC | SERVER `0x100156c0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
+| `gm_Open` | C source | EXACT | SERVER `0x10015950` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
+| `gm_InitObjektHersteller` | C source | EXACT | SERVER `0x100156c0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 
 ## Notes
 

@@ -154,7 +154,7 @@ stateDiagram-v2
 | `d3d_BeginScene` | C source | RELOC | GOLD `0x004385a0` | [`d3_d3d.c`](../../../../src/Develop/Units/d3/d3_d3d.c) |
 | `d3_PrepareObjectMaterialClipPlane` | C source | RELOC | GOLD `0x004554a0` | [`d3_PrepareObjectMaterialClipPlane.c`](../../../../src/Develop/Units/d3/d3_PrepareObjectMaterialClipPlane.c) |
 | `d3_SetFog` | C source | RELOC | GOLDTL `0x00438920` | [`d3_fog.c`](../../../../src/Develop/Units/d3/d3_fog.c) |
-| `d3_RenderScene` | native disassembly | SIZE_MISMATCH | GOLDTL `0x0043ad20` | [`d3_RenderScene.c`](../../../../src/Develop/Units/d3/d3_RenderScene.c) |
+| `d3_RenderScene` | native disassembly | NEAR_MATCHING | GOLDTL `0x0043ad20` | [`d3_RenderScene.c`](../../../../src/Develop/Units/d3/d3_RenderScene.c) |
 | `d3_UpdateSceneLighting` | C source | RELOC | GOLD `0x00453890` | [`UpdateSceneLighting.c`](../../../../src/Develop/Units/d3/UpdateSceneLighting.c) |
 | `d3_HasAnySceneObjectSlot` | C source | RELOC | GOLDTL `0x004463b0` | [`d3_scene_slot_scan.c`](../../../../src/Develop/Units/d3/d3_scene_slot_scan.c) |
 | `d3_UpdateScene` | C source | RELOC | GOLDTL `0x0043b170` | [`d3_UpdateScene.c`](../../../../src/Develop/Units/d3/d3_UpdateScene.c) |

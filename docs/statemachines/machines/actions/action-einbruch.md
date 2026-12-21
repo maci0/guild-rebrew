@@ -126,7 +126,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `he_StartEinbruch` | C source | RELOC | GOLDTL `0x00569f70` | [`he_StartEinbruch.c`](../../../../src/Develop/DieGildeAddOn/game/he_StartEinbruch.c) |
-| `he_RunEinbruch` | native disassembly | SIZE_MISMATCH | GOLDTL `0x00569ff0` | [`he_RunEinbruch.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunEinbruch.c) |
+| `he_RunEinbruch` | native disassembly | STUB | GOLDTL `0x00569ff0` | [`he_RunEinbruch.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunEinbruch.c) |
 
 ## Notes
 

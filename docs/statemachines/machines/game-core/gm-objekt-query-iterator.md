@@ -89,7 +89,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_ff_Objekt` | C source | RELOC | SERVER `0x10016460` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
+| `gm_ff_Objekt` | C source | EXACT | SERVER `0x10016460` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 | `gm_NextEntityQueryMatch` | C source | RELOC | GOLDTL `0x00502850` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 | `gm_NextQueryItemMatch` | C source | UNKNOWN |  | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 

@@ -99,8 +99,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_ChangePlayerIdentityImpl` | C source | RELOC | SERVER `0x10018530` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
-| `gm_ChangePlayerIdentityImpl` | C source | RELOC |  | [`gm_ChangePlayerIdentityImpl.c`](../../../../src/Develop/DieGildeAddOn/game/spiel_c/gm_ChangePlayerIdentityImpl.c) |
+| `gm_ChangePlayerIdentityImpl` | C source | EXACT | SERVER `0x10018530` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
+| `gm_ChangePlayerIdentityImpl` | C source | EXACT |  | [`gm_ChangePlayerIdentityImpl.c`](../../../../src/Develop/DieGildeAddOn/game/spiel_c/gm_ChangePlayerIdentityImpl.c) |
 
 ## Notes
 

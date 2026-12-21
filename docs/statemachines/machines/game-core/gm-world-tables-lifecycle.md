@@ -74,7 +74,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_Open` | C source | RELOC | SERVER `0x10015950` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
+| `gm_Open` | C source | EXACT | SERVER `0x10015950` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 | `gm_ResetAllEntities` | C source | RELOC | GOLDTL `0x005012b0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 | `gm_CleanupObjectEntities` | C source | RELOC | GOLDTL `0x005012f0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 | `gm_CleanupAllEntities` | C source | RELOC | GOLDTL `0x00501550` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |

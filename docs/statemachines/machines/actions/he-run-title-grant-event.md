@@ -99,7 +99,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunTitleGrantEvent` | native disassembly | SIZE_MISMATCH | GOLDTL `0x00554f00` | [`he_RunTitleGrantEvent.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunTitleGrantEvent.c) |
+| `he_RunTitleGrantEvent` | native disassembly | RELOC | GOLDTL `0x00554f00` | [`he_RunTitleGrantEvent.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunTitleGrantEvent.c) |
 
 ## Sub-machines
 

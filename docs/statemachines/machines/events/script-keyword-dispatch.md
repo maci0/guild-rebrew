@@ -90,7 +90,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `evt_ExecuteStatements` | C source | RELOC | GOLDTL `0x004291c0` | [`evt_ExecuteStatements.c`](../../../../src/Develop/DieGildeAddOn/game/evt_ExecuteStatements.c) |
-| `evt_AllocScriptEngineBuffers` | native disassembly | NEAR_MATCHING | GOLDTL `0x00429920` | [`evt_AllocScriptEngineBuffers.c`](../../../../src/Develop/DieGildeAddOn/game/evt_AllocScriptEngineBuffers.c) |
+| `evt_AllocScriptEngineBuffers` | native disassembly | RELOC | GOLDTL `0x00429920` | [`evt_AllocScriptEngineBuffers.c`](../../../../src/Develop/DieGildeAddOn/game/evt_AllocScriptEngineBuffers.c) |
 | `evt_ParseWhile` | C source | RELOC | GOLDTL `0x00427070` | [`evt_ParseWhile.c`](../../../../src/Develop/DieGildeAddOn/game/evt_ParseWhile.c) |
 | `evt_TrySkipIfFalseBlock` | C source | RELOC | GOLDTL `0x004275a0` | [`evt_TrySkipIfFalseBlock.c`](../../../../src/Develop/DieGildeAddOn/game/evt_TrySkipIfFalseBlock.c) |
 | `evt_ReturnFromFunction` | C source | RELOC | GOLDTL `0x00427530` | [`evt_ReturnFromFunction.c`](../../../../src/Develop/DieGildeAddOn/game/evt_ReturnFromFunction.c) |
