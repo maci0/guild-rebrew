@@ -710333,31 +710333,31 @@ updated_by = "blocker"
 updated_at = "2026-12-21T12:26:28+00:00"
 status = "SIZE_MISMATCH"
 blocker = "GoldTL obj 2985 vs 3131, 414/3131, aligned 51.4, 182 diff hunks. Allocator and scheduling wall from the first d3_AddFLChunk retry on: native computes the second d3_LoadFastChunk arguments after the call (mov ecx,[ebp+0x14]; mov edx,[ebp+0x10]) and keeps res at ebp-0xc; the candidate caches zero in ebx (xor ebx,ebx; cmp edi,ebx; mov [edi+0x3f],bl) where native uses test/imm8 forms, and res sits at ebp-0x10. rebrew-sr v0.83.2 --reg-wall (514 compiles) found no gain (best aligned 48.7). Native is 146 bytes longer, so some body is still missing."
-similarity = 50.26624
+similarity = 51.780967
 moved_from = "src/Develop/Units/m_alloc/d3_LoadAGF.c"
 blocker_delta = 146
 
 ["GOLDTL.0x0044b480".verification]
-source_hash = "f6714918013cfaf7119be2f3baab9d55b3638218174fe14cd332679f2cdc0fa1"
+source_hash = "4c9c03ae0a77c3f4b274f0c8263a7df52d1bd8c3a70c9a2c4a4210e5a00529ea"
 reference_hash = "6578786665050df6e7a5ffcea4b7fd673cfd495f78198271e0e1dc18a8933178"
 reference_size = "3131"
-headers_hash = "9a86323af9ba73a83270591f8e51a29c623b4539e772b334711be835c75e5e7b"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "da6d14c7755113163950acd49d8190ed43192d0ac86dba7c36b9f0210a66520a"
+compiler_hash = "56c1b5c936e39e71f0e21f497dad44287a3d9dafbc56e7f40d00b687420ed7d1"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x44b480"
 context_hash = ""
 defines = "(none)"
-input_hash = "eccae1ae4b362670f4103520e8b581c85b8a8832746453ed3b92eb8266bf473a"
-aligned_pairs = 472
+input_hash = "94b160adb6f255dd64be58be8297959f0750e50846dba99a88b75425032ac203"
+aligned_pairs = 487
 target_instructions = 950
-candidate_instructions = 928
-hunks = 188
-similarity = 50.26624
-writer = "verify"
+candidate_instructions = 931
+hunks = 185
+similarity = 51.780967
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-12T00:55:22+00:00"
+writer = "test"
+measured_at = "2026-12-21T12:34:40+00:00"
 
 [["GOLDTL.0x0044b480".status_history]]
 old_status = "STUB"
@@ -1113756,32 +1113756,32 @@ symbol = "_d3_LoadAGF"
 size = 3131
 blocker = "Shared definition; GOLDTL blocker of the same definition applies: Application code — pending per-function decompilation"
 status = "SIZE_MISMATCH"
-similarity = 50.26624
+similarity = 51.780967
 updated_by = "rehome"
 updated_at = "2026-12-21T08:09:03+00:00"
 moved_from = "src/Develop/Units/m_alloc/d3_LoadAGF.c"
 
 ["GOLDDETL.0x00441920".verification]
-source_hash = "f6714918013cfaf7119be2f3baab9d55b3638218174fe14cd332679f2cdc0fa1"
+source_hash = "4c9c03ae0a77c3f4b274f0c8263a7df52d1bd8c3a70c9a2c4a4210e5a00529ea"
 reference_hash = "d0cd0510359d0be4043cba71bda60997763bf20caa08db989634ce189db1d195"
 reference_size = "3131"
-headers_hash = "9a86323af9ba73a83270591f8e51a29c623b4539e772b334711be835c75e5e7b"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "da6d14c7755113163950acd49d8190ed43192d0ac86dba7c36b9f0210a66520a"
+compiler_hash = "56c1b5c936e39e71f0e21f497dad44287a3d9dafbc56e7f40d00b687420ed7d1"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x441920"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "d879e5b4223b5240a3c1aa0c4dfa9dccc1a0110904d80eb6da8221198922a6f4"
-aligned_pairs = 472
+input_hash = "f768e3ffefe3f12ebc0192a6b567875e9b538c5c87b4ab88c63b1bb81992d893"
+aligned_pairs = 487
 target_instructions = 950
-candidate_instructions = 928
-hunks = 188
-similarity = 50.26624
-writer = "verify"
+candidate_instructions = 931
+hunks = 185
+similarity = 51.780967
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-12T00:57:36+00:00"
+writer = "test"
+measured_at = "2026-12-21T12:34:43+00:00"
 
 ["GOLDDETL.0x00442580"]
 file = "src/Develop/Units/d3/d3_LoadCachedModel.c"
