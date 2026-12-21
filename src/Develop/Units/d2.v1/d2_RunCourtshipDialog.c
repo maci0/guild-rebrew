@@ -88,9 +88,9 @@ int d2_RunCourtshipDialog(int entity, int* request)
 		((HE_MESSAGE_HEADER*) buf)->f_8.s32 = *(int*) (entity + 4);
 		((HE_MESSAGE_HEADER*) buf)->f_c.s32 = *(int*) (entity + 4);
 		*(int*) (buf + 0x2c) = *(int*) ((char*) &gm_GameTime + 4);
-		*(int*) (buf + 0x58) = *(int*) (entity + 4);
-		*(int*) (buf + 0x30) = *(int*) ((char*) &gm_GameTime + 8);
 		*(unsigned short*) (buf + 0x34) = *(unsigned short*) ((char*) &gm_GameTime + 0xc);
+		*(int*) (buf + 0x30) = *(int*) ((char*) &gm_GameTime + 8);
+		*(int*) (buf + 0x58) = *(int*) (entity + 4);
 		buf[0x04] = 0x41;
 		buf[0x36] = 2;
 		*(int*) (buf + 0x5c) = p->entity_id.s32;
