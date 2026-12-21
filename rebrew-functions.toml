@@ -704392,33 +704392,33 @@ file = "src/Develop/Units/d2.v1/d2_ShowServerBrowser.c"
 symbol = "_d2_ShowServerBrowser"
 name = "d2_ShowServerBrowser"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T11:56:36+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
-similarity = 75.154004
+blocker = "p2-02 2026-12-21 (with p2-12 notes): native row coordinate lives at frame-top -2444 versus -2428 here. Deriving it from the host offset drops agreement from 367 to 337 and widens the size gap. Save-header statement reorder worsens GoldTL size; closer-size reorders regress Gold bytes. rebrew-sr 0.83.1 cmp flip of the version compare kept (75.36)."
+similarity = 75.359342
 
 ["GOLDTL.0x00539930".verification]
-source_hash = "76ad110c3a6a9e0b9f9cd9b24fe451e4203d372c6736bf982f7c58ac8c9bc732"
+source_hash = "b70285119aa71562bb9f2465dc109426b7e74e57afc228e41a43cdced501c22a"
 reference_hash = "9d916ff2ccaf414eed56eccf7fbc74aff7fa45d48604a77cd2f82ede0b0247e1"
 reference_size = "1771"
 headers_hash = "20928567da6d77acb082c7315b04d7e0ba2b3ea1536cb1fe57549cefbf92141d"
-compiler_hash = "36e8ae0286cfe9ec1523b8465a8ca047a448d5175eaaa306fd1b8870fc2b9767"
+compiler_hash = "2d83ba4091e1cc09296bc04853c76901feb2293ec2d121464e91729c8b93fd70"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x539930"
 context_hash = ""
 defines = "(none)"
-input_hash = "a64613f5b85aa68dbfed0765d3a93ad3d30b674a2d72a77498e2e933dd54589a"
-aligned_pairs = 366
+input_hash = "c6fdf424d1e90a6d0760ea0950ed5c609e1086c84b404bbcf12672147bd6d2d8"
+aligned_pairs = 367
 target_instructions = 486
 candidate_instructions = 488
 hunks = 79
-similarity = 75.154004
+similarity = 75.359342
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-17T11:45:37+00:00"
+measured_at = "2026-12-21T11:56:22+00:00"
 
 [["GOLDTL.0x00539930".status_history]]
 old_status = "STUB"
@@ -885353,29 +885353,29 @@ name = "d2_ShowServerBrowser"
 symbol = "_d2_ShowServerBrowser"
 kind = "FUNCTION"
 status = "SIZE_MISMATCH"
-similarity = 69.867211
+similarity = 74.157303
 
 ["GOLD.0x00532e10".verification]
-source_hash = "49f8df0c427b554c88014fd4e0cf9a5fdbbad2e4696e146a8c817aeb3193cc35"
+source_hash = "b70285119aa71562bb9f2465dc109426b7e74e57afc228e41a43cdced501c22a"
 reference_hash = "6924f81c433c35ca3b1f815f87c5c18b278ad5dc2350484a4881ce18dc036c25"
 reference_size = "1739"
 headers_hash = "20928567da6d77acb082c7315b04d7e0ba2b3ea1536cb1fe57549cefbf92141d"
-compiler_hash = "e4c740cb4c4673f838eb8e4e8f8ffe3e15d9905a7c07c5039f43dad0701f8e51"
+compiler_hash = "263ad1e3f86690f6e15e687c0720a50e585b22772f9041ed1d88e1729cf2e212"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x532e10"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "bba7d22c1615413e10ce3fd55b9ad032e7a682944d6b7e0c3464d2ecf91b9fed"
-aligned_pairs = 342
+input_hash = "84b6f84fcf64cb897ffdc4fa00ed38b2df3eb66b9ba55a552ce6d008c7dc035c"
+aligned_pairs = 363
 target_instructions = 489
 candidate_instructions = 490
-hunks = 88
-similarity = 69.867211
+hunks = 75
+similarity = 74.157303
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-17T04:04:05+00:00"
+measured_at = "2026-12-21T11:56:26+00:00"
 
 [["GOLD.0x00532e10".binding_history]]
 action = "retire"
@@ -1087054,31 +1087054,31 @@ kind = "FUNCTION"
 symbol = "_d2_ShowServerBrowser"
 size = 1771
 status = "SIZE_MISMATCH"
-similarity = 71.457905
+similarity = 75.359342
 updated_by = "verify"
 updated_at = "2026-11-28T15:53:00+00:00"
 
 ["GOLDDETL.0x00521130".verification]
-source_hash = "49f8df0c427b554c88014fd4e0cf9a5fdbbad2e4696e146a8c817aeb3193cc35"
+source_hash = "b70285119aa71562bb9f2465dc109426b7e74e57afc228e41a43cdced501c22a"
 reference_hash = "a7760d32e9a664694838c10cceab1f42832db3474f8ff08446c8f434a4160e73"
 reference_size = "1771"
 headers_hash = "20928567da6d77acb082c7315b04d7e0ba2b3ea1536cb1fe57549cefbf92141d"
-compiler_hash = "11823b8b00ded9efb721e552d6c29d5511beddf00583b5207badab107a7c1a7d"
+compiler_hash = "2d83ba4091e1cc09296bc04853c76901feb2293ec2d121464e91729c8b93fd70"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x521130"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "c3872dcfd039887f148141c216653ce8fe7df2448eae179ee65857c039c3a270"
-aligned_pairs = 348
+input_hash = "ce3fc409b71e74637cb40d4fa68c7c7836b2ecd5831ad195939b84c53dfc8300"
+aligned_pairs = 367
 target_instructions = 486
 candidate_instructions = 488
-hunks = 93
-similarity = 71.457905
+hunks = 79
+similarity = 75.359342
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-17T04:04:09+00:00"
+measured_at = "2026-12-21T11:56:33+00:00"
 
 ["GOLDDETL.0x005c46a0"]
 file = "src/Develop/Units/d2.v1/d2_ShowSoundOptions.c"
@@ -1278467,31 +1278467,31 @@ kind = "FUNCTION"
 symbol = "_d2_ShowServerBrowser"
 size = 1739
 status = "SIZE_MISMATCH"
-similarity = 73.953013
+similarity = 74.157303
 updated_by = "verify"
 updated_at = "2026-12-21T08:26:20+00:00"
 
 ["GOLDDE.0x00532da0".verification]
-source_hash = "72f3d34f70fbf04d759787810e5d147841e1975751599585ba7668dc53a90876"
+source_hash = "b70285119aa71562bb9f2465dc109426b7e74e57afc228e41a43cdced501c22a"
 reference_hash = "4cf31b5861be9cbb42260d997310a60e0b8f35f1b434a093865e09a2c9a5089d"
 reference_size = "1739"
 headers_hash = "20928567da6d77acb082c7315b04d7e0ba2b3ea1536cb1fe57549cefbf92141d"
-compiler_hash = "073be7649a00eec354983f43c3a0ecb9548218a2309cdffda4805efb16472608"
+compiler_hash = "263ad1e3f86690f6e15e687c0720a50e585b22772f9041ed1d88e1729cf2e212"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x532da0"
 context_hash = ""
 defines = "REBREW_GOLD\u0000REBREW_GOLDDE"
-input_hash = "07862b8aa7250114074244907541622046786b24ad90445196d6b26478f601e3"
-aligned_pairs = 362
+input_hash = "789110a9bc175a64c24a902720308b960d0f53e1b57d9eeef232ee7be1300ef0"
+aligned_pairs = 363
 target_instructions = 489
 candidate_instructions = 490
-hunks = 76
-similarity = 73.953013
-writer = "verify"
+hunks = 75
+similarity = 74.157303
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-21T08:26:20+00:00"
+writer = "test"
+measured_at = "2026-12-21T11:56:29+00:00"
 
 ["GOLDDE.0x005d6580"]
 file = "src/Develop/Units/d2.v1/d2_ShowSoundOptions.c"
