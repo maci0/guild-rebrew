@@ -644245,14 +644245,14 @@ size = 4632
 note = "Goal72 inferred role: Combat scene task/actor command progression. Counterpart GOLD.0x004d76a0 supported by full native structure, resources and callers, not a compiled shared-provider claim. See .scratch/goal72/large/REPORT.md and manifest.json. Native-only mapping; original TU, source spelling and selected build provider remain unresolved. No source, symbol, status, verification or storage owner is registered. Complete comparison span includes local tables/internal alignment; separately verified trailing NOPs are excluded. No new matched bytes."
 name = "gm_UpdateTaskProgress"
 updated_by = "blocker"
-updated_at = "2026-12-08T09:04:44+00:00"
+updated_at = "2026-12-21T11:39:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/gm_UpdateTaskProgress.c"
 symbol = "_gm_UpdateTaskProgress"
 kind = "FUNCTION"
 status = "SIZE_MISMATCH"
-blocker = "SIZE_MISMATCH 4608 vs 4632 (-24): prologue scheduling. Target: push ebx/ebp, xor edx,edx (i), push esi/edi, spill edx to [esp+0x68]/[esp+0x6c], ecx=base to [esp+0x1c]. Candidate: xor ebx,ebx first, pushes interleaved differently, spills at [esp+0x70]/[esp+0x18]. base-first and i-init-hoist variants unchanged (1428 structural). Verified 2026-12-08 rebrew test --source-targets: still SIZE_MISMATCH obj 4608 vs 4632, 351 matched. File header already documents ent34 tail-sharing divergence; prologue is separate residual."
+blocker = "2026-12-21 p2-09: SIZE_MISMATCH obj 4648 vs 4632, 965 matched, sim 91.57. Residue is block layout: native duplicates the waffe->f_c*0.1 fld/fmul/fcompp tail after each distance call and places the after_dist test inline after the ranged branch; ours shares one copy. Parenthesizing (w*dbl_0_01)*z reproduces native x87 order (unparenthesized, MSVC moves *0.01 to the end and tail-merges it across both branches): sim 92.11 but matched bytes 965->958, rejected. Literal 0.01, 0.01*w*z: no change."
 similarity = 91.566265
-blocker_delta = 24
+blocker_delta = 16
 
 ["GOLDTL.0x004d8d00".verification]
 source_hash = "3da10b2730b2357d5fb6f045e46ca056c1558c7641ad57e84e809287865ca7f0"
@@ -644929,37 +644929,37 @@ updated_by = "test"
 size = 1319
 note = "Goal72 Inferred terrain reader: two arguments, terrain-pointer/NULL result, borrowed stream remains open; allocations and cleanup order reviewed. Original identifier unknown. Exact native tables, version branches, callers and real Gold differences saved in .scratch/goal72/scene-deps/manifest.json and REPORT.md. Native-only mapping; original TU, source spelling and selected build provider remain unresolved. No source, symbol, status, verification or storage owner is registered. Complete comparison span includes local tables/internal alignment; separately verified trailing NOPs are excluded. No new matched bytes."
 name = "d3_int_io_LoadFloor"
-updated_by = "rehome"
-updated_at = "2026-12-21T08:08:54+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T11:54:03+00:00"
 file = "src/Develop/Units/d3/d3_int_io_LoadFloor.c"
 symbol = "_d3_int_io_LoadFloor"
 kind = "FUNCTION"
-status = "SIZE_MISMATCH"
-blocker = "GOLD twin unified with GOLDTL body (FLOOR_OBJ pad 0x90, d3_LoadTextureSurfaceTl 2 args); remaining delta same class as GOLDTL SIZE_MISMATCH: frame 0x400 vs native 0x408, desc offsets shifted by 8, flag char homed at [ebp+0xb] in native vs stack local in C"
-similarity = 74.7198
+status = "NEAR_MATCHING"
+blocker = "2026-12-21 p2-09: NEAR_MATCHING 1276/1319, every instruction equal, only small frame homes differ. Declaring kind, b1, b2 inside the record loop block fixed the 0x408 frame and all large homes (desc, skip, recName, tri, handle). Native: flag in the dead stream parameter slot [ebp+0xb], bits -4, b1 -6, b2 -5, saved -12, kind -13, unused dword at -24. Ours: flag -1, bits -8, b2 -9, b1 in the parameter slot, saved -16, kind -21. Scoping flag to the version>=0x3a6c00aa block puts flag, bits, b1, b2 and saved on native homes but drops the frame to 0x404 and swaps kind/handle (mc 1251). Declaration order, b[2] array, block-scoped tri/handle/saved: no gain."
+similarity = 91.293532
 moved_from = "src/Develop/Units/m_alloc/d3_int_io_LoadFloor.c"
 
 ["GOLDTL.0x00447e30".verification]
-source_hash = "30f78a637006ea3194cbb566b1f0bf53c7f6519ec7f798e00b7bd45eb769aef6"
+source_hash = "2987d683e390dd6fa34bda3fa764b939dd00fa6160e74de682ce123a56cb889e"
 reference_hash = "97e1941b3c545064de56f17520b8f7419995df41d4dcd2fd27a13f5c6949e670"
 reference_size = "1319"
-headers_hash = "b1b11a83372a6521f75434cca579e3061047f6bc83dc884c3aa013a649db6fc1"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "c1e78461061ea4b84e1a75fd28332f6636b455d45edc44d97ee53dc5fbe30df2"
+compiler_hash = "6e8e0ac4283605c33902e04202805808d9a31fdddbcdd7b4afbaea10f4a649b0"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x447e30"
 context_hash = ""
 defines = "(none)"
-input_hash = "6b76d8947d2df48bc5df6f2fca7583fee75af2d33bd6e49f764a4857febe5222"
-aligned_pairs = 300
+input_hash = "9404d6f51d31b2995afec44a5234d85ed418320ba2297970fed33ed0f1ec1234"
+aligned_pairs = 367
 target_instructions = 402
-candidate_instructions = 401
-hunks = 76
-similarity = 74.7198
-writer = "verify"
-status = "SIZE_MISMATCH"
-measured_at = "2026-12-12T00:55:22+00:00"
+candidate_instructions = 402
+hunks = 26
+similarity = 91.293532
+status = "NEAR_MATCHING"
+writer = "test"
+measured_at = "2026-12-21T11:53:26+00:00"
 
 [["GOLDTL.0x00447e30".status_history]]
 old_status = "STUB"
@@ -644967,6 +644967,11 @@ new_status = "SIZE_MISMATCH"
 changed_at = "2026-10-19T05:36:14.065361+00:00"
 updated_by = "test"
 
+[["GOLDTL.0x00447e30".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "NEAR_MATCHING"
+changed_at = "2026-12-21T11:53:26.983268+00:00"
+updated_by = "test"
 ["GOLD.0x0044b920"]
 size = 1330
 note = "Goal72 Inferred terrain reader: two arguments, terrain-pointer/NULL result, borrowed stream remains open; allocations and cleanup order reviewed. Original identifier unknown. Exact native tables, version branches, callers and real Gold differences saved in .scratch/goal72/scene-deps/manifest.json and REPORT.md. Native-only mapping; original TU, source spelling and selected build provider remain unresolved. No source, symbol, status, verification or storage owner is registered. Complete comparison span includes local tables/internal alignment; separately verified trailing NOPs are excluded. No new matched bytes."
@@ -644982,18 +644987,18 @@ blocker = "body not yet reconstructed: the bound C covers 3/1330 bytes of the na
 moved_from = "src/Develop/Units/m_alloc/d3_int_io_LoadFloor.c"
 
 ["GOLD.0x0044b920".verification]
-source_hash = "559ffe8b31aae75d6bc7698cb9ed4fc1801ac02e317367719c2ef6669bc2af4e"
+source_hash = "2987d683e390dd6fa34bda3fa764b939dd00fa6160e74de682ce123a56cb889e"
 reference_hash = "fcc38416bcd4766814c34387ca064e894ef28e3773368d9c1966f4cef300d3ef"
 reference_size = "1330"
-headers_hash = "4134b1a534bd539fb09fc05c96ba30e8db76d64926abcbde56bc82094db69ec2"
-compiler_hash = "7cb79745e25c516fc747cbf812a5b7ed03319caaef08b38f39f544ecc450b718"
+headers_hash = "c1e78461061ea4b84e1a75fd28332f6636b455d45edc44d97ee53dc5fbe30df2"
+compiler_hash = "ffafdb483b1a013a52894546c3184bc6332fd9fd4bb6a5dd0300c37a0a158f98"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x44b920"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "b182f06f4b94a72af1fc01a1b1e7729afe8b3f2ae6e062c322527068805dc5c4"
+input_hash = "62b8108a15aa03c3d14afb01d5e70f1c74a73fa1f4a91a6a6b4fd48d1f20168c"
 aligned_pairs = 2
 target_instructions = 403
 candidate_instructions = 2
@@ -645001,7 +645006,7 @@ hunks = 2
 similarity = 0.987654
 status = "STUB"
 writer = "test"
-measured_at = "2026-12-17T18:47:53+00:00"
+measured_at = "2026-12-21T11:53:31+00:00"
 
 [["GOLD.0x0044b920".binding_history]]
 action = "retire"
@@ -680996,11 +681001,12 @@ file = "src/Develop/DieGildeAddOn/game/init_AssignBuildingNames.c"
 symbol = "_init_AssignBuildingNames"
 name = "init_AssignBuildingNames"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T11:39:22+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "2026-12-21 p2-09: SIZE_MISMATCH obj 537 vs 561, 168 matched. Register wall: native keeps i in ebx with cnt and p on the stack; ours gives ebx to p/cnt/e (rebrew-sr FRAME_OWNERS: e and i swapped, no win). Dropping volatile from p plus a real gm_RandomMod(unsigned short) prototype gives sim 82.83 obj 548 but 161 matched, rejected. Table-expression, pointer-walk and reordering rewrites all scored lower."
 similarity = 82.739726
+blocker_delta = 24
 
 ["GOLDTL.0x00515010".verification]
 source_hash = "3795a4ba35efd009d0d57e08412740df5f7aad3a6b048ffb00adbe7f32457735"
@@ -1115807,34 +1115813,39 @@ kind = "FUNCTION"
 symbol = "_d3_int_io_LoadFloor"
 size = 1319
 blocker = "Shared definition; GOLDTL blocker of the same definition applies: Application code — pending per-function decompilation"
-status = "SIZE_MISMATCH"
-similarity = 74.7198
-updated_by = "rehome"
-updated_at = "2026-12-21T08:09:03+00:00"
+status = "NEAR_MATCHING"
+similarity = 91.293532
+updated_by = "test"
+updated_at = "2026-12-21T11:53:37+00:00"
 moved_from = "src/Develop/Units/m_alloc/d3_int_io_LoadFloor.c"
 
 ["GOLDDETL.0x0043f5b0".verification]
-source_hash = "30f78a637006ea3194cbb566b1f0bf53c7f6519ec7f798e00b7bd45eb769aef6"
+source_hash = "2987d683e390dd6fa34bda3fa764b939dd00fa6160e74de682ce123a56cb889e"
 reference_hash = "090107b16b2942f7d8d489ea634f876f45b3a6aa37ea988a9abcdaab64a9782c"
 reference_size = "1319"
-headers_hash = "b1b11a83372a6521f75434cca579e3061047f6bc83dc884c3aa013a649db6fc1"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "c1e78461061ea4b84e1a75fd28332f6636b455d45edc44d97ee53dc5fbe30df2"
+compiler_hash = "6e8e0ac4283605c33902e04202805808d9a31fdddbcdd7b4afbaea10f4a649b0"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x43f5b0"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "1230f3d35fe58c0d01161e75280828ce04710d9ee0dbabd337f5402c4af6aca0"
-aligned_pairs = 300
+input_hash = "87fc819a7c2c76786a1e400c90f9d9efeee416997330ea4485ce778a4da5c8d9"
+aligned_pairs = 367
 target_instructions = 402
-candidate_instructions = 401
-hunks = 76
-similarity = 74.7198
-writer = "verify"
-status = "SIZE_MISMATCH"
-measured_at = "2026-12-12T00:57:36+00:00"
+candidate_instructions = 402
+hunks = 26
+similarity = 91.293532
+status = "NEAR_MATCHING"
+writer = "test"
+measured_at = "2026-12-21T11:53:37+00:00"
 
+[["GOLDDETL.0x0043f5b0".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "NEAR_MATCHING"
+changed_at = "2026-12-21T11:53:37.998885+00:00"
+updated_by = "test"
 ["GOLDDETL.0x00443140"]
 file = "src/Develop/Units/d3/d3_io_a_AllocateMaterialBuffer.c"
 name = "d3_io_a_AllocateMaterialBuffer"
@@ -1315578,26 +1315589,26 @@ blocker = "body not yet reconstructed: the bound C covers 3/1330 bytes of the na
 moved_from = "src/Develop/Units/m_alloc/d3_int_io_LoadFloor.c"
 
 ["GOLDDE.0x0044b920".verification]
-source_hash = "3072d1a22d6567bea9061308856481ea30f9b50f94d6aa7dae96b050014498bd"
+source_hash = "2987d683e390dd6fa34bda3fa764b939dd00fa6160e74de682ce123a56cb889e"
 reference_hash = "227996117fb51d208315120bd1545f0d5ccf705233cf9db83225cc5f1a275d0c"
 reference_size = "1330"
-headers_hash = "aadd2264db9e924543c250ef6edc5e9ce3b6e2eda9110025ad3fd0ec2a24011e"
-compiler_hash = "073be7649a00eec354983f43c3a0ecb9548218a2309cdffda4805efb16472608"
+headers_hash = "c1e78461061ea4b84e1a75fd28332f6636b455d45edc44d97ee53dc5fbe30df2"
+compiler_hash = "ffafdb483b1a013a52894546c3184bc6332fd9fd4bb6a5dd0300c37a0a158f98"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x44b920"
 context_hash = ""
 defines = "REBREW_GOLD\u0000REBREW_GOLDDE"
-input_hash = "17591e45226d39dbb9a9b6f87e2327bddb75f64621ee87d340c2c130e8220826"
+input_hash = "d57337c53bef37fa92d883989fc784c8d7784a609ade296751acfac19b69cdcc"
 aligned_pairs = 2
 target_instructions = 403
 candidate_instructions = 2
 hunks = 2
 similarity = 0.987654
-writer = "verify"
 status = "STUB"
-measured_at = "2026-12-21T09:10:34+00:00"
+writer = "test"
+measured_at = "2026-12-21T11:53:34+00:00"
 
 ["GOLDDE.0x0042c3a0"]
 file = "src/library_mss32.h"
