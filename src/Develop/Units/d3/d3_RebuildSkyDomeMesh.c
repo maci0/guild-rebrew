@@ -211,9 +211,9 @@ void d3_RebuildSkyDomeMesh(int sky_handle)
 			else {
 				alpha_value = 0.0f;
 			}
+			visible_cell++;
 			*alpha = (unsigned char) alpha_value;
 			directions += 4;
-			visible_cell++;
 			alpha++;
 		}
 	}
