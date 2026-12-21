@@ -711043,11 +711043,12 @@ file = "src/Develop/DieGildeAddOn/game/he_RunCourtship.c"
 symbol = "_he_RunCourtship"
 name = "he_RunCourtship"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T11:57:58+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "3376/3480 B, 240 positional. Cross-jump direction: native keeps the format/post/return tail in the -0x405 arm and the -0x406 arm jumps into it after push 0x42f7; this build keeps it in the second arm (separate ifs instead of else-if: identical; a shared ternary arm (p2-11): 3328 B). The eltern if/else tails cross-jump the same way. Frame: native puts nachricht above zeile_buf (ebp-0x128 / -0x214) and has two more dword slots (ebp-0x10, -0x14); swapping the declarations compiles identically."
 similarity = 82.765151
+blocker_delta = 104
 
 ["GOLDTL.0x0054ca10".verification]
 source_hash = "e632f7dfda1fa9fc199ffb3da7e2a3bc10eaaac4286246022ae07fabb04938ea"
