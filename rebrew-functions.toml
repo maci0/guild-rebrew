@@ -709724,11 +709724,11 @@ file = "src/Develop/DieGildeAddOn/game/ai_RunWorkshopMaster.c"
 symbol = "_ai_RunWorkshopMaster"
 name = "ai_RunWorkshopMaster"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T11:55:45+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Repaired against the reference disassembly: seven defects proven and fixed. Five globals were declared as pointers but the reference addresses them as absolute arrays (g_7f4ca0, g_100d0c0, g_100b0c4, g_100b0e8, g_100dc40), so every access dropped a pointer load. can_start re-reads type_entry(p->id) at the stock compare instead of reusing the cached type. The loop guard compares the entry limit against the type limit as limit >= type_limit. The count cache was removed because the reference reloads 0x100b0ac at all 11 loop bounds. The snapshot destination index is (g_100dc40[s] + s*4)*0x40. The slot scan bound is 0x300*0x21c, not 0x600*0x21c. The slot+8 guard is an unsigned <= 0 test (jbe). Object 2445B vs 2694B, 328/2694 same-offset, frame 0x198 vs 0x1ac. Remaining 249B: the reference keeps the entity argument in ebx and this build keeps it in ebp, so the counters and the zero constant land in different registers, and the reference spills n/built to the stack where this build keeps them in registers. The reference also zero-initialises four extra frame slots before the plan loop."
-blocker_delta = 206
+blocker = "2523/2694 B, 444 positional. In both order[] passes native tests (type == 0x17 || type == 0x25) && stock >= 5 as one condition, keeps the success block inline before the loop increment (fall-through on test eax,eax), uses ebp as the index and borrows ebx (e) as a byte temp, reloading e from the frame at the continue target. The combined condition reproduces the compare sequence but this build then moves the index to edi and the stk pointer to ebp (2489 B, sim 72.4); if (!ai_CanProduceGood(...)) continue; leaves the success block out of line (identical). The ai_Tracked* globals are fields of ai_MeisterDebugState (see ai_UpdateMeisterBuilding)."
+blocker_delta = 171
 similarity = 69.050715
 
 ["GOLDTL.0x00483f20".verification]
