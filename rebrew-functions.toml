@@ -703949,11 +703949,12 @@ file = "src/Develop/Units/d3/d3_UpdateObjectAnimPose.c"
 symbol = "_d3_UpdateObjectAnimPose"
 name = "d3_UpdateObjectAnimPose"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T12:26:32+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "GoldTL obj 1663 vs 1697, 272/1697, aligned 65.4. Frame-pointer body (#pragma optimize y off): every ebp slot of the scalars differs (count at ebp-0x2c vs -0x1c, fill pointer at -0x14 vs -0x38). Native strength-reduces the four-lane loop to a pointer (lea eax,[edi+0x78]; bias -0x78-sec at ebp-0x38; lane = p + bias for the bound test) and compares the id byte as cmp al,0xff; jae before zero-extending; the candidate indexes [edi+esi+0x78] with an int id. unsigned char id, a pointer loop over sec+0x78, a cached ids = sec + 0x78 base, and *(sec + 0x78 + lane) give the same or fewer bytes; rebrew-sr v0.83.2 (481 compiles) found no gain (best aligned 59.9)."
 similarity = 65.377532
+blocker_delta = 34
 
 ["GOLDTL.0x004316c0".verification]
 source_hash = "1c41abe11d50c16a2c9da73f2c815106c75c4b6892a5284946d6e0455a210dfd"
@@ -709778,11 +709779,12 @@ file = "src/Develop/DieGildeAddOn/game/ai_PlanMasterProduction.c"
 symbol = "_ai_PlanMasterProduction"
 name = "ai_PlanMasterProduction"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T12:26:37+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Disassembly-faithful rewrite installed (2026-11-04). Frame 0x1ac, no frame pointer, a0 in ebx, matches reference prologue byte-for-byte through offset 49. Fixed: message buffer is char msg[0x100] at steady-state esp+0xbc (all four sprintf sites show lea [esp+0xc4] with two pending pushes); one order[0x20] shuffle array with the i/i-1 swap (the old order+rnd pair was wrong); fcn_00487f90 argument record 0x24 bytes at esp+0x18 (kind, owner, entry, rec, zero, k, cur, z1, z2); gm_RandomMod(0x20) replacing the bogus fcn_0064d3f8 call; two separate queue-start passes, only pass 0 sets flag 8; fcn_00503d10 result stored and reused instead of called twice. Object 2620B of 2711 (91 short), 295/2711 positional bytes. Remaining: first byte divergence offset 49 (test esi,esi vs the reference cmp esi,ebp), then a short-vs-near jle at ref offset 191 and MSVC block reordering that moves the type-6 success paths after the pass loops, so positional alignment breaks. Next probe: force the scan hit path to recompute the entry from the loop index (reference lea eax*11; shl 3) and keep the loop bound in esi so the jle distance matches."
+blocker = "GoldTL obj 2614 vs 2711, 374/2711, aligned 72.3 after the pass-2 gate fix. Remaining: the f_1bc != found test is a 16-bit cmp dx,bp natively ((short) found is byte-identical to the current int compare; (unsigned short) found gains GoldTL/GildeGold but loses Gold/GoldDETL); the humanplayer branch addresses the plan as off + ai_ProductionGoodsPlans + 0x54 (that spelling raises aligned to 73.0 but loses positional bytes on three targets); register choice through the shuffle and trade sections differs, and native is 97 bytes longer."
 similarity = 72.281583
+blocker_delta = 97
 
 ["GOLDTL.0x00483480".verification]
 source_hash = "5a412b2d94cf5b9a8c5b763843692f4e62a88db436f05328fba82162535192ea"
@@ -710327,12 +710329,13 @@ file = "src/Develop/Units/d3/d3_LoadAGF.c"
 symbol = "_d3_LoadAGF"
 name = "d3_LoadAGF"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-12-21T08:08:54+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T12:26:28+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "GoldTL obj 2985 vs 3131, 414/3131, aligned 51.4, 182 diff hunks. Allocator and scheduling wall from the first d3_AddFLChunk retry on: native computes the second d3_LoadFastChunk arguments after the call (mov ecx,[ebp+0x14]; mov edx,[ebp+0x10]) and keeps res at ebp-0xc; the candidate caches zero in ebx (xor ebx,ebx; cmp edi,ebx; mov [edi+0x3f],bl) where native uses test/imm8 forms, and res sits at ebp-0x10. rebrew-sr v0.83.2 --reg-wall (514 compiles) found no gain (best aligned 48.7). Native is 146 bytes longer, so some body is still missing."
 similarity = 50.26624
 moved_from = "src/Develop/Units/m_alloc/d3_LoadAGF.c"
+blocker_delta = 146
 
 ["GOLDTL.0x0044b480".verification]
 source_hash = "f6714918013cfaf7119be2f3baab9d55b3638218174fe14cd332679f2cdc0fa1"
@@ -711408,29 +711411,29 @@ updated_at = "2026-12-17T08:17:51+00:00"
 status = "SIZE_MISMATCH"
 blocker = "Object is 3855 bytes against 3872, 791 of 1102 instructions aligned in 200 hunks. The native slot scans keep the index in esi and mirror it to a stack slot, and later keep the action counter at 0x773d70 in ebx; this C holds the index in edx and the counter in memory, so register allocation diverges from the first scan on and the rest of the body needs statement and variable-lifetime work."
 blocker_delta = 3868
-similarity = 72.204472
+similarity = 72.387037
 
 ["GOLDTL.0x0050a7e0".verification]
-source_hash = "67d285c15d68dff966e8aa6f37238f1f6f5ceff986562dc926fab373d061fd1c"
+source_hash = "9aeab0e0d206397c9a52182941fc78be6a237620ed29f1ff441628f2b37fc33f"
 reference_hash = "eb5f5d927dfb20803364fe0ad3cd6eee86ea6eee8d269c358a906ee7367a74d3"
 reference_size = "3872"
-headers_hash = "85d5c6b5aa15a83a187cbeec660bc554cc590e47d99a3334272be8e96ef29e3e"
-compiler_hash = "8ce88ad30b0c3ce503aa3d98b4abb46e5607b346319416668be0be417ee75135"
+headers_hash = "e20dfa568986b4d6afa21a4a724440b3147f65b12278c84bb1c49d791323cc8c"
+compiler_hash = "56c1b5c936e39e71f0e21f497dad44287a3d9dafbc56e7f40d00b687420ed7d1"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x50a7e0"
 context_hash = ""
 defines = "(none)"
-input_hash = "b602f86fd2854e9249cb4893d8188994d88872d8e408fea0b54109d696f5c40a"
-aligned_pairs = 791
+input_hash = "1e6cf9f5fa282a863024d600341892aa64767f2f7bb76319bc47349513662122"
+aligned_pairs = 793
 target_instructions = 1102
 candidate_instructions = 1089
-hunks = 200
-similarity = 72.204472
+hunks = 199
+similarity = 72.387037
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-17T11:43:12+00:00"
+measured_at = "2026-12-21T12:28:56+00:00"
 
 [["GOLDTL.0x0050a7e0".status_history]]
 old_status = "STUB"
@@ -1140336,29 +1140339,29 @@ name = "gm_AllocClientSpieler"
 kind = "FUNCTION"
 symbol = "_gm_AllocClientSpieler"
 status = "SIZE_MISMATCH"
-similarity = 66.211293
+similarity = 70.920692
 
 ["GOLDDETL.0x004f5860".verification]
-source_hash = "24320f05414d265cac4c0f0c30accedbbffd08861df1775adb0c69d1d5d81caf"
+source_hash = "9aeab0e0d206397c9a52182941fc78be6a237620ed29f1ff441628f2b37fc33f"
 reference_hash = "df382784fda364e876b7fc70a3bff5a396f66da79d836495a88b7885cb0dfd4d"
 reference_size = "3872"
-headers_hash = "23772e0296c66f4dd9246210580a523a3fad5ab3c08e07c1b96e0d27dea32f04"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "e20dfa568986b4d6afa21a4a724440b3147f65b12278c84bb1c49d791323cc8c"
+compiler_hash = "56c1b5c936e39e71f0e21f497dad44287a3d9dafbc56e7f40d00b687420ed7d1"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x4f5860"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "aef961a0ef984c9515439ef2d64ff3728d9633adba582168d96f6bffcb7aa52b"
-aligned_pairs = 727
+input_hash = "d0cb32358371cc191cf901c664e457e0289007a7c16367aba990e432e985c9f8"
+aligned_pairs = 778
 target_instructions = 1102
-candidate_instructions = 1094
-hunks = 236
-similarity = 66.211293
-writer = "verify"
+candidate_instructions = 1092
+hunks = 201
+similarity = 70.920692
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-12T00:57:39+00:00"
+writer = "test"
+measured_at = "2026-12-21T12:28:59+00:00"
 
 ["SERVERDE.0x100137a0"]
 file = "src/Develop/DieGildeAddOn/command/lobbycommands.c"

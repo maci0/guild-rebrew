@@ -193,7 +193,7 @@ short gm_AllocClientSpieler(
 				for (anzahl = (int) ((float) W(slot_zeiger, 0xa) - F(slot_zeiger, 0x20)); anzahl > 0; anzahl--) {
 					decay = decay - akkumulator + akkumulator / decay;
 				}
-				if (decay <= 1.0f) {
+				if (!(decay > 1.0f)) {
 					decay = 1.0f;
 				}
 				F(slot_zeiger, 0x1c) = decay;
