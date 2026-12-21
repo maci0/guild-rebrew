@@ -96,7 +96,7 @@ char* d3_TransformMorphBoundsCorners(char* object, char* mesh, float* matrix)
 	}
 	else {
 		output = *(char**) mesh + *(int*) (mesh + 8) * 0x50;
-		for (i = 8; i != 0; i--, output += 0x50) {
+		for (i = 8; i > 0; i--, output += 0x50) {
 			point = *(float**) (output + 0x48);
 			*(float*) output = point[1] * matrix[4] + matrix[0] * point[0] + matrix[8] * point[2] + matrix[12];
 			*(float*) (output + 4) = matrix[1] * point[0] + point[1] * matrix[5] + point[2] * matrix[9] + matrix[13];
