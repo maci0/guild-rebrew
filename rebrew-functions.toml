@@ -705239,29 +705239,29 @@ updated_by = "rehome"
 updated_at = "2026-10-27T08:37:26+00:00"
 status = "SIZE_MISMATCH"
 blocker = "WinMain body is still a 5-byte return-zero stdcall stub against 1856 native bytes. Native stack frame is 0x22c, incoming instance is stored, and every exit uses ret 0x10. Game initialization and message-loop body remain unreconstructed. Contract evidence: .scratch/goal83-client-entrypoints/REPORT.md."
-similarity = 90.606653
+similarity = 90.695396
 
 ["GOLDTL.0x00544c50".verification]
-source_hash = "c7b49d55d27bda49eafbe509a762beabdb7a4e119945437c2a952a83bd05f394"
+source_hash = "a37e5225a8adc5722b12afb793b6767db657808824b888efbb61e15d7903dfb3"
 reference_hash = "3abc15c63d9ef310e52062074e110a93560cbe47fb265770e33f3a0fbdf1fb4d"
 reference_size = "1845"
-headers_hash = "5b29c7810bf60ba388ad0d3313d2c7458ad2a41edaaf22898fa12bcb763c2f7b"
-compiler_hash = "36e8ae0286cfe9ec1523b8465a8ca047a448d5175eaaa306fd1b8870fc2b9767"
+headers_hash = "c573dfe897bb073bec240d811ebb2a0c2e9e5e7957ea635d632caa5d642e5663"
+compiler_hash = "75078165072de2ab91f96f7536409aaee22566e378c3a44a8d30c317a88cfad3"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x544c50"
 context_hash = ""
 defines = "(none)"
-input_hash = "e3b22b7380720a90872cb55f09b281d675e6cbca512c4fcab36af9933dd8486c"
+input_hash = "5de6eb8482b45d38665d2290a88bb550420594acdb3a9be8bd9928c2db431620"
 aligned_pairs = 463
 target_instructions = 507
-candidate_instructions = 515
-hunks = 43
-similarity = 90.606653
+candidate_instructions = 514
+hunks = 42
+similarity = 90.695396
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-17T11:46:46+00:00"
+measured_at = "2026-12-21T12:15:12+00:00"
 
 [["GOLDTL.0x00544c50".status_history]]
 old_status = "STUB"
@@ -886999,29 +886999,29 @@ name = "WinMain"
 symbol = "_WinMain@16"
 kind = "FUNCTION"
 status = "SIZE_MISMATCH"
-similarity = 89.62818
+similarity = 90.215264
 
 ["GOLD.0x0053cf50".verification]
-source_hash = "f3554e0705b5ea37772da4cc2ffabde251bd11be7319a39af1405577be01e1ae"
+source_hash = "a37e5225a8adc5722b12afb793b6767db657808824b888efbb61e15d7903dfb3"
 reference_hash = "60ae3b0969f17eeed42341b77fb815be7299810600292cf4b16216895fd6b64c"
 reference_size = "1849"
-headers_hash = "5b29c7810bf60ba388ad0d3313d2c7458ad2a41edaaf22898fa12bcb763c2f7b"
-compiler_hash = "5cb1c4203156244ec4c5e15735c94a4d50d604b1145d1afd71a91ace8a888da0"
+headers_hash = "c573dfe897bb073bec240d811ebb2a0c2e9e5e7957ea635d632caa5d642e5663"
+compiler_hash = "42de6f5aea3c5ec75e022b694467ff4ceb83aba5ac6a8eb714d6c2d642588ed2"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x53cf50"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "6ea13e2c3c341cee2ea13e180010e2ee3eefd2ad0acbaa23fef753d21740ae3a"
-aligned_pairs = 458
+input_hash = "1f917e6aec3da04cd2106e751b5fea7d429f1c7a3f98de7f630420395755a84e"
+aligned_pairs = 461
 target_instructions = 508
 candidate_instructions = 514
-hunks = 43
-similarity = 89.62818
+hunks = 42
+similarity = 90.215264
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-17T18:44:37+00:00"
+measured_at = "2026-12-21T12:15:16+00:00"
 
 [["GOLD.0x0053cf50".binding_history]]
 action = "retire"
@@ -981820,31 +981820,31 @@ kind = "FUNCTION"
 symbol = "_WinMain@16"
 size = 1845
 status = "SIZE_MISMATCH"
-similarity = 71.316306
+similarity = 90.695396
 updated_by = "verify"
 updated_at = "2026-11-28T15:53:00+00:00"
 
 ["GOLDDETL.0x0052b320".verification]
-source_hash = "0e65217db54783226f3f589d6d8dc83566c3c3026ae800aa78d321f89021ae66"
+source_hash = "a37e5225a8adc5722b12afb793b6767db657808824b888efbb61e15d7903dfb3"
 reference_hash = "a13a70068ef5448a74e47eed428eeb63a7f46140965f41a98c90913dde1641a4"
 reference_size = "1845"
-headers_hash = "5d0d70e5fc746846f9f30013853e52b0bdeacbc8f5cf0200129f3f399a153e6d"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "c573dfe897bb073bec240d811ebb2a0c2e9e5e7957ea635d632caa5d642e5663"
+compiler_hash = "75078165072de2ab91f96f7536409aaee22566e378c3a44a8d30c317a88cfad3"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x52b320"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "5d08b2f4dd108cf7742b9228bef94ae2ac180f2e62692554a5743dc644480a5b"
-aligned_pairs = 363
+input_hash = "f69fb4de363e5da8033282f8429b71c8c52324e657ad7e63799f34ee7b267d8d"
+aligned_pairs = 463
 target_instructions = 507
-candidate_instructions = 511
-hunks = 88
-similarity = 71.316306
-writer = "verify"
+candidate_instructions = 514
+hunks = 42
+similarity = 90.695396
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-12T00:57:39+00:00"
+writer = "test"
+measured_at = "2026-12-21T12:15:23+00:00"
 
 ["GOLDDETL.0x004d4530"]
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
@@ -1183525,31 +1183525,31 @@ kind = "FUNCTION"
 symbol = "_WinMain@16"
 size = 1849
 status = "SIZE_MISMATCH"
-similarity = 89.62818
+similarity = 90.215264
 updated_by = "verify"
 updated_at = "2026-12-21T08:26:20+00:00"
 
 ["GOLDDE.0x0053ccf0".verification]
-source_hash = "2594887332c9808c7e3d74635a4215d4e9ac1ac882449f1af36c1257c1288895"
+source_hash = "a37e5225a8adc5722b12afb793b6767db657808824b888efbb61e15d7903dfb3"
 reference_hash = "d74daf56ac7af7e8231797153ec76a5fb7764170d81321d9c9007e561b412467"
 reference_size = "1849"
-headers_hash = "d7ad36a1d1c6476bd8c03e080ba064d5182073b4334c7095953c5abe8ca6ec65"
-compiler_hash = "073be7649a00eec354983f43c3a0ecb9548218a2309cdffda4805efb16472608"
+headers_hash = "c573dfe897bb073bec240d811ebb2a0c2e9e5e7957ea635d632caa5d642e5663"
+compiler_hash = "42de6f5aea3c5ec75e022b694467ff4ceb83aba5ac6a8eb714d6c2d642588ed2"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x53ccf0"
 context_hash = ""
 defines = "REBREW_GOLD\u0000REBREW_GOLDDE"
-input_hash = "20a3a17af1ab535cf660390797cc4ff2a58737ba8e32c76cf0af095c26892536"
-aligned_pairs = 458
+input_hash = "1f10d4f148dc324c82ec5cd3b56c869750a5893d93a44ca85d6a356696995d34"
+aligned_pairs = 461
 target_instructions = 508
 candidate_instructions = 514
-hunks = 43
-similarity = 89.62818
-writer = "verify"
+hunks = 42
+similarity = 90.215264
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-21T08:26:20+00:00"
+writer = "test"
+measured_at = "2026-12-21T12:15:19+00:00"
 
 ["GOLDDE.0x004e6360"]
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
