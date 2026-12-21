@@ -332,12 +332,12 @@ void he_RunMarktSupervisor(char* action)
 				ub.n = gm_GetMsgField(ent, q);
 				gewichtung = (rec.f20 * 0.0714285746f * ((double) v * dbl_inv_60));
 				rec.f2c = rec.f2c + gewichtung;
-				if (rec.f2c < flt_1_0) {
-					up.n = 0;
-				}
-				else {
+				if (rec.f2c >= flt_1_0) {
 					up.n = rec.f2c;
 					rec.f2c = rec.f2c - (float) up.n;
+				}
+				else {
+					up.n = 0;
 				}
 				if (ub.n != 0) {
 					if (up.n < ub.n) {

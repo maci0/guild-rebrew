@@ -639004,33 +639004,33 @@ name = "he_RunMarktSupervisor"
 file = "src/Develop/DieGildeAddOn/game/he_RunMarktSupervisor.c"
 symbol = "_he_RunMarktSupervisor"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T22:11:08+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T11:57:54+00:00"
 status = "SIZE_MISMATCH"
-blocker = "body complete at 572/3459; blockers: packer-chosen double slot (0x34 vs 0x2c), deferred cdecl cleanup merging, cold-block layout, x87 compare polarity"
-similarity = 87.455197
+blocker = "p2-02 2026-12-21 (with p2-12 notes): native double slot is ESP+0x2c versus ESP+0x34 here; scoping the double to the first stock loop is inert. Deferred cdecl cleanup, cold blocks and x87 compare polarity also differ. rebrew-sr 0.83.1 if/else flip of the f2c >= 1.0 split kept (88.58, 3521 bytes vs 3459)."
+similarity = 88.581669
 
 ["GOLDTL.0x00568060".verification]
-source_hash = "d03c4c99460906d63d1bc0e75ce8871af398e124e8e5e3ba8b4b814cac6cf512"
+source_hash = "c648cbd811bc710da04c3024e5f5ab4ae113c9f18fb9df899b1bde8c078aad61"
 reference_hash = "21facb03ec3648f6187e485be9b7023c41cb904e5050e185f006d331150ddeea"
 reference_size = "3459"
-headers_hash = "6fb80f1e5c1d82ea7d822fc7afaa129b59dca6981bba97d2be9c2a2b6812e275"
-compiler_hash = "36e8ae0286cfe9ec1523b8465a8ca047a448d5175eaaa306fd1b8870fc2b9767"
+headers_hash = "bf6bd1a3847879a9e259a0ea77028190c77b0b64e8dd8805d8734a386a8864bc"
+compiler_hash = "2d83ba4091e1cc09296bc04853c76901feb2293ec2d121464e91729c8b93fd70"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x568060"
 context_hash = ""
 defines = "(none)"
-input_hash = "27e7cea49c15d8c3c3b96ecc156fc9b146efa3e003c05822fbc0faeb664e82ca"
-aligned_pairs = 854
+input_hash = "f03ca2de6f63c0f4c646945442ac995b94bf11f6f4bfa6cae95f60aafa747be2"
+aligned_pairs = 865
 target_instructions = 964
 candidate_instructions = 989
-hunks = 83
-similarity = 87.455197
+hunks = 80
+similarity = 88.581669
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-17T11:49:15+00:00"
+measured_at = "2026-12-21T11:57:40+00:00"
 
 [["GOLDTL.0x00568060".status_history]]
 old_status = "STUB"
@@ -642711,29 +642711,29 @@ name = "he_RunMarktSupervisor"
 symbol = "_he_RunMarktSupervisor"
 kind = "FUNCTION"
 status = "SIZE_MISMATCH"
-similarity = 84.785972
+similarity = 88.581669
 
 ["GOLD.0x0055fd80".verification]
-source_hash = "2e118f3ded67f43b6e391a0fbcec5dd942e61fc7656dde199e79c588f748a3c6"
+source_hash = "c648cbd811bc710da04c3024e5f5ab4ae113c9f18fb9df899b1bde8c078aad61"
 reference_hash = "8c00fc503a1c087389871a78e52ffd9676e6251e69ef39108a14a93822d08358"
 reference_size = "3459"
-headers_hash = "a325f6ca599c5462a1c8d2b8f63ee3fd632a0267237494983384c97e29fe3527"
-compiler_hash = "94a7f5b485ab16f72ae9da5f6ead0300d8bbd387ac1de9dcd47cfdab0db0c8fa"
+headers_hash = "bf6bd1a3847879a9e259a0ea77028190c77b0b64e8dd8805d8734a386a8864bc"
+compiler_hash = "263ad1e3f86690f6e15e687c0720a50e585b22772f9041ed1d88e1729cf2e212"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x55fd80"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "2d12d4724a4715b338139b1c3f1c0cdf6af26ddff24c320676f80894c3b7387f"
-aligned_pairs = 822
+input_hash = "bfcf6b90bf139937a72cd9052a801fda085c457f970fac7814411746b53a02f8"
+aligned_pairs = 865
 target_instructions = 964
-candidate_instructions = 975
-hunks = 111
-similarity = 84.785972
-writer = "verify"
+candidate_instructions = 989
+hunks = 80
+similarity = 88.581669
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-13T04:22:27+00:00"
+writer = "test"
+measured_at = "2026-12-21T11:57:44+00:00"
 
 [["GOLD.0x0055fd80".binding_history]]
 action = "retire"
@@ -1044843,31 +1044843,31 @@ kind = "FUNCTION"
 symbol = "_he_RunMarktSupervisor"
 size = 3459
 status = "SIZE_MISMATCH"
-similarity = 84.785972
+similarity = 88.581669
 updated_by = "verify"
 updated_at = "2026-11-28T15:53:00+00:00"
 
 ["GOLDDETL.0x0054e0a0".verification]
-source_hash = "2e118f3ded67f43b6e391a0fbcec5dd942e61fc7656dde199e79c588f748a3c6"
+source_hash = "c648cbd811bc710da04c3024e5f5ab4ae113c9f18fb9df899b1bde8c078aad61"
 reference_hash = "4e6952b4274e262137325d159622c610ed1b044439a1e9c1f2e2a09c19303a24"
 reference_size = "3459"
-headers_hash = "a325f6ca599c5462a1c8d2b8f63ee3fd632a0267237494983384c97e29fe3527"
-compiler_hash = "25e24a11a6cd5e355db4a8659ed904f1b50526b54c1d9327a9484b03d409319e"
+headers_hash = "bf6bd1a3847879a9e259a0ea77028190c77b0b64e8dd8805d8734a386a8864bc"
+compiler_hash = "2d83ba4091e1cc09296bc04853c76901feb2293ec2d121464e91729c8b93fd70"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x54e0a0"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "9bb451fa62d4066debbeb859bc9083dedbb062a698f2be77e046ff1356367676"
-aligned_pairs = 822
+input_hash = "c2688cbdad72041eac1e819ae8e6b23b5fcd8e96fdc9cf500a12aa0cbb338188"
+aligned_pairs = 865
 target_instructions = 964
-candidate_instructions = 975
-hunks = 111
-similarity = 84.785972
-writer = "verify"
+candidate_instructions = 989
+hunks = 80
+similarity = 88.581669
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-13T04:22:31+00:00"
+writer = "test"
+measured_at = "2026-12-21T11:57:51+00:00"
 
 ["GOLDDETL.0x00536db0"]
 file = "src/Develop/DieGildeAddOn/game/he_RunMeisterpruefungExam.c"
@@ -1236882,31 +1236882,31 @@ kind = "FUNCTION"
 symbol = "_he_RunMarktSupervisor"
 size = 3459
 status = "SIZE_MISMATCH"
-similarity = 88.172043
+similarity = 88.581669
 updated_by = "verify"
 updated_at = "2026-12-21T08:26:20+00:00"
 
 ["GOLDDE.0x0055fa90".verification]
-source_hash = "0688c05a35ec119c57e16ccc77e45defefc6125955093c7f0ae7c97aa6ca9375"
+source_hash = "c648cbd811bc710da04c3024e5f5ab4ae113c9f18fb9df899b1bde8c078aad61"
 reference_hash = "945fe2e71108005875781227df402eb28f57cecc1d251936a4a85dcd2b43107a"
 reference_size = "3459"
-headers_hash = "7cde49cfca494312c6e223c86f8bab2ca36fc111360028e212a075891f7af3e1"
-compiler_hash = "073be7649a00eec354983f43c3a0ecb9548218a2309cdffda4805efb16472608"
+headers_hash = "bf6bd1a3847879a9e259a0ea77028190c77b0b64e8dd8805d8734a386a8864bc"
+compiler_hash = "263ad1e3f86690f6e15e687c0720a50e585b22772f9041ed1d88e1729cf2e212"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x55fa90"
 context_hash = ""
 defines = "REBREW_GOLD\u0000REBREW_GOLDDE"
-input_hash = "dbf90c9119c2ad84a112f79ce75ccc44c0e7a89740a298203337bf9c75ed8fdb"
-aligned_pairs = 861
+input_hash = "2cef92b063db572849fe17105108ddb990293147c5a6961e32bdcda9b25d258f"
+aligned_pairs = 865
 target_instructions = 964
 candidate_instructions = 989
-hunks = 82
-similarity = 88.172043
-writer = "verify"
+hunks = 80
+similarity = 88.581669
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-21T08:26:20+00:00"
+writer = "test"
+measured_at = "2026-12-21T11:57:48+00:00"
 
 ["GOLDDE.0x00548790"]
 file = "src/Develop/DieGildeAddOn/game/he_RunMeisterpruefungExam.c"
