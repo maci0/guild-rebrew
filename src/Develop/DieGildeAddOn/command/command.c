@@ -5613,6 +5613,7 @@ int cm_ExSysMessage(int cmd, char* result)
 #endif
 #if !defined(REBREW_SERVER)
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/game_timestamp.h"
 /* 14-byte packed time stamp used by the set-time message. */
 #pragma pack(2)
 typedef struct {
@@ -5622,6 +5623,7 @@ typedef struct {
 	unsigned short hour;
 } Stamp;
 #pragma pack()
+extern pos14_7f4c00 gm_SyncGameTime;
 int tb_IsCallbackPaused(void* fn);
 int tb_SetCallbackPaused(void* fn, int flag);
 void d3_SelectSceneContext(int a, int b);
@@ -5692,18 +5694,11 @@ int cm_ExSysMessage(char* pkt, char* out)
 		if (v == 0) {
 			tb_SetCallbackPaused((void*) gm_AdvanceGameClock, 1);
 		}
-		*(int*) SYSMSG_ADDRESS(0x7f4c00, 0x79cca0, 0x770ae0) = *(int*) (buf + 0x11);
-		*(unsigned short*) SYSMSG_ADDRESS(0x7f4c04, 0x79cca4, 0x770ae4) = *(unsigned short*) (buf + 0x15);
-		*(int*) SYSMSG_ADDRESS(0x7f4c06, 0x79cca6, 0x770ae6) = *(int*) (buf + 0x17);
-		*(int*) SYSMSG_ADDRESS(0x7f4c0a, ADDR_79CCAA, 0x770aea) = *(int*) (buf + 0x1b);
-		((Stamp*) SYSMSG_ADDRESS(0x7e1f70, 0x78a2f0, 0x75e130))->day =
-			((Stamp*) SYSMSG_ADDRESS(0x7f4c00, 0x79cca0, 0x770ae0))->day;
-		((Stamp*) SYSMSG_ADDRESS(0x7e1f70, 0x78a2f0, 0x75e130))->minute =
-			((Stamp*) SYSMSG_ADDRESS(0x7f4c00, 0x79cca0, 0x770ae0))->minute;
-		((Stamp*) SYSMSG_ADDRESS(0x7e1f70, 0x78a2f0, 0x75e130))->second =
-			((Stamp*) SYSMSG_ADDRESS(0x7f4c00, 0x79cca0, 0x770ae0))->second;
-		((Stamp*) SYSMSG_ADDRESS(0x7e1f70, 0x78a2f0, 0x75e130))->hour =
-			((Stamp*) SYSMSG_ADDRESS(0x7f4c00, 0x79cca0, 0x770ae0))->hour;
+		((GAME_TIMESTAMP*) &gm_GameTime)->unit_0 = *(int*) (buf + 0x11);
+		((GAME_TIMESTAMP*) &gm_GameTime)->second = *(int*) (buf + 0x1b);
+		((GAME_TIMESTAMP*) &gm_GameTime)->minute = *(int*) (buf + 0x17);
+		((GAME_TIMESTAMP*) &gm_GameTime)->hour = *(unsigned short*) (buf + 0x15);
+		gm_SyncGameTime = gm_GameTime;
 		if (v == 0) {
 			tb_SetCallbackPaused((void*) gm_AdvanceGameClock, 0);
 		}
