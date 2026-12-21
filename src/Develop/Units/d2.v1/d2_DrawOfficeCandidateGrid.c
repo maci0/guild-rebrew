@@ -35,6 +35,7 @@ int d2_DrawOfficeCandidateGrid(
 	int card_index;
 	char caption[256];
 
+	valid_layout = 1;
 	if (layout_mode == 1 || layout_mode == 2 || layout_mode == 3) {
 		*(int*) (candidate_grid_address + 0x80) = 0x65;
 		*(int*) (candidate_grid_address + 0x10) = 0xca;
@@ -77,7 +78,6 @@ int d2_DrawOfficeCandidateGrid(
 		goto start_candidate_cards;
 	}
 	*(int*) (candidate_grid_address + 0xbc) = 0x100;
-	valid_layout = 1;
 start_candidate_cards:
 	card_index = 0;
 	if (candidate_count <= 0) {
@@ -140,7 +140,7 @@ start_candidate_cards:
 			if (layout_mode != 8) {
 				entity = (unsigned short*) card_record_cursor[-6];
 				v1 = *(char*) ((int) entity + 9);
-				v12 = -(unsigned int) v1 & 10;
+				v12 = v1 ? 10 : 0;
 				v12 += 0x114;
 				v12 += (unsigned int) *(unsigned char*) ((int) entity + 0xd);
 				io_FormatTextBuffer(caption, (int) str_s_1N7, v12, *entity);
@@ -169,7 +169,7 @@ start_candidate_cards:
 				io_FormatTextBuffer(caption, (int) str_1N7, *(unsigned short*) card_record_cursor[-6]);
 				d2_ShowCenteredText(caption, card_center_x, card_record_cursor[-1], 0xca, 0x56);
 				v1 = *(char*) (card_record_cursor[-6] + 9);
-				v10 = -(unsigned int) v1 & 0x28;
+				v10 = v1 ? 0x28 : 0;
 				v10 += 0x253;
 				v10 += v12;
 				io_FormatTextBuffer(caption, "%s", v10);
