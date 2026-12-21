@@ -111118,33 +111118,33 @@ size = 98
 status = "RELOC"
 updated_by = "rehome"
 updated_at = "2026-11-27T22:59:24+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_FindBuildingOwner.c"
+file = "src/Develop/DieGildeAddOn/game/gm_building_productivity.c"
 symbol = "_gm_FindBuildingOwner"
 kind = "FUNCTION"
 name = "gm_FindBuildingOwner"
-similarity = 92.105263
+similarity = 100.0
 
 ["GOLD.0x0050a810".verification]
-source_hash = "13dea8f4e851f740555c8114736b9f90c9c879c6795a229a414a1f82f5ef4d37"
+source_hash = "ce5726eaf2ab9fcf99ca8562a1c28120d4fe0f3a1189c70475e88e108370c485"
 reference_hash = "7ff5a39ba51213795c8abd07f295d12dfdac3c60751d350d675ea6573389c398"
 reference_size = "98"
-headers_hash = "46b20de6a0879213d1d9992720366c9b78f4aafca8baf78f9026949f63a156e7"
-compiler_hash = "b831cda9cb9729f3b7d57bb496eca3afc22e88f0eb61b0d3de538452794b89b0"
+headers_hash = "3502d5f47cda00d3e1546871eec8b429bad1e689fa2f34986902adf9a74b60c4"
+compiler_hash = "3259762f8cb2e8d03fd6050ea09bff074cee706b069ae76552a5e6337da8cb44"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x50a810"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "bc28b54d9ab635a926477d34f04e7ea6fb3094a8a8c7a9d0fab02524f35b2449"
-aligned_pairs = 35
+input_hash = "b8829980c6017258c1e75519176ae15980a8c40f6d065e3e3f50fc0985541104"
+aligned_pairs = 38
 target_instructions = 38
 candidate_instructions = 38
-hunks = 3
-similarity = 92.105263
-writer = "verify"
+hunks = 0
+similarity = 100.0
 status = "RELOC"
-measured_at = "2026-12-12T00:56:31+00:00"
+writer = "test"
+measured_at = "2026-12-21T06:10:34+00:00"
 
 [["GOLD.0x0050a810".status_history]]
 old_status = "RELOC"
@@ -259196,33 +259196,33 @@ size = 98
 status = "RELOC"
 updated_by = "rehome"
 updated_at = "2026-11-27T22:59:30+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_FindBuildingOwner.c"
+file = "src/Develop/DieGildeAddOn/game/gm_building_productivity.c"
 symbol = "_gm_FindBuildingOwner"
 kind = "FUNCTION"
 name = "gm_FindBuildingOwner"
-similarity = 92.105263
+similarity = 100.0
 
 ["GOLDTL.0x0050dc90".verification]
-source_hash = "13dea8f4e851f740555c8114736b9f90c9c879c6795a229a414a1f82f5ef4d37"
+source_hash = "ce5726eaf2ab9fcf99ca8562a1c28120d4fe0f3a1189c70475e88e108370c485"
 reference_hash = "9af3b1e05379065e231b471faa87d0770805469f87c30333098e84859e93e93d"
 reference_size = "98"
-headers_hash = "46b20de6a0879213d1d9992720366c9b78f4aafca8baf78f9026949f63a156e7"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "3502d5f47cda00d3e1546871eec8b429bad1e689fa2f34986902adf9a74b60c4"
+compiler_hash = "898e3d6227e9ac3aa7130c32473cede467847fe3fe52fb2ea9ad6959e294c22e"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x50dc90"
 context_hash = ""
 defines = "(none)"
-input_hash = "aca38ae8c218262a81f04499077e8fe739538c63643adb3aa3e99e4f8dd0cf6b"
-aligned_pairs = 35
+input_hash = "4219e18872c52cf71d8f772457b933d2590f438e03b441744c6bb05d890403bf"
+aligned_pairs = 38
 target_instructions = 38
 candidate_instructions = 38
-hunks = 3
-similarity = 92.105263
-writer = "verify"
+hunks = 0
+similarity = 100.0
 status = "RELOC"
-measured_at = "2026-12-12T00:55:27+00:00"
+writer = "test"
+measured_at = "2026-12-21T06:10:19+00:00"
 
 ["GOLDTL.0x0050dd00"]
 size = 228
@@ -667277,37 +667277,36 @@ name = "D3DXFVFFromDeclarator"
 kind = "LIBRARY"
 ["GOLDTL.0x00510260"]
 size = 406
-file = "src/Develop/DieGildeAddOn/game/gm_CalcBuildingProductivity.c"
+file = "src/Develop/DieGildeAddOn/game/gm_building_productivity.c"
 symbol = "_gm_CalcBuildingProductivity"
 name = "gm_CalcBuildingProductivity"
 kind = "FUNCTION"
-updated_by = "blocker"
-updated_at = "2026-12-21T04:48:36+00:00"
-status = "NEAR_MATCHING"
-blocker = "NEAR 280/406. TU wall: native keeps tech*0.01+1.0 on x87 across the gm_FindBuildingOwner call, which MSVC6 does only when the callee is defined earlier in the same TU. Proven 2026-12-21: with gm_FindBuildingOwner's body placed above this function, plus a fifth float local avg=0 (first init, holds sum/count, return (bonus+avg)*f) and (float) on the ternary's rank term, GoldTL is RELOC 406/406. Without the in-unit callee those source edits give SIZE 410, so they wait for the merge (gm_FindBuildingOwner 0x50dc90 and this 0x510260 into one file in address order)."
-similarity = 83.464566
+updated_by = "test"
+updated_at = "2026-12-21T06:07:46+00:00"
+status = "RELOC"
+similarity = 100.0
 
 ["GOLDTL.0x00510260".verification]
-source_hash = "7c5431795f39680cdef09ae55bc87ad4347e0ec973a7f793fdc497e269a509bc"
+source_hash = "ce5726eaf2ab9fcf99ca8562a1c28120d4fe0f3a1189c70475e88e108370c485"
 reference_hash = "5576d1526e5d3d6f7dc211ccb4d9ee7f89ec192d87fd23dad4ccb3395145600f"
 reference_size = "406"
-headers_hash = "377dfcf9f5efea3be74efd7d1a05d60a3d3aa8315879285212bb911e2bf0d911"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "3502d5f47cda00d3e1546871eec8b429bad1e689fa2f34986902adf9a74b60c4"
+compiler_hash = "898e3d6227e9ac3aa7130c32473cede467847fe3fe52fb2ea9ad6959e294c22e"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x510260"
 context_hash = ""
 defines = "(none)"
-input_hash = "f69ad7214438938aa7858ee29aec776353013ae725dce13aa7ab9c70cf8b8644"
-aligned_pairs = 106
+input_hash = "e2ebba1f4c8c5f7de5c4d7f2784410e88addff89750f41efcfc9eeaf7025818c"
+aligned_pairs = 127
 target_instructions = 127
 candidate_instructions = 127
-hunks = 19
-similarity = 83.464566
-writer = "verify"
-status = "NEAR_MATCHING"
-measured_at = "2026-12-12T00:55:27+00:00"
+hunks = 0
+similarity = 100.0
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-21T06:10:19+00:00"
 
 [["GOLDTL.0x00510260".status_history]]
 old_status = "STUB"
@@ -667331,6 +667330,12 @@ updated_by = "test"
 old_status = "SIZE_MISMATCH"
 new_status = "NEAR_MATCHING"
 changed_at = "2026-11-17T12:33:17.235914+00:00"
+updated_by = "test"
+
+[["GOLDTL.0x00510260".status_history]]
+old_status = "NEAR_MATCHING"
+new_status = "RELOC"
+changed_at = "2026-12-21T06:07:46.752112+00:00"
 updated_by = "test"
 ["GOLDTL.0x004d3fe0"]
 size = 407
@@ -792757,35 +792762,35 @@ kind = "FUNCTION"
 ["GOLD.0x0050cdc0"]
 size = 406
 updated_by = "test"
-updated_at = "2026-12-02T23:56:20+00:00"
-file = "src/Develop/DieGildeAddOn/game/gm_CalcBuildingProductivity.c"
+updated_at = "2026-12-21T06:06:55+00:00"
+file = "src/Develop/DieGildeAddOn/game/gm_building_productivity.c"
 name = "gm_CalcBuildingProductivity"
 symbol = "_gm_CalcBuildingProductivity"
 kind = "FUNCTION"
-status = "NEAR_MATCHING"
-similarity = 83.464566
+status = "RELOC"
+similarity = 100.0
 
 ["GOLD.0x0050cdc0".verification]
-source_hash = "7c5431795f39680cdef09ae55bc87ad4347e0ec973a7f793fdc497e269a509bc"
+source_hash = "ce5726eaf2ab9fcf99ca8562a1c28120d4fe0f3a1189c70475e88e108370c485"
 reference_hash = "bf4cd1ba14172fa228551c713aa1040989380ef0fa855139d8fd4b08d607695c"
 reference_size = "406"
-headers_hash = "377dfcf9f5efea3be74efd7d1a05d60a3d3aa8315879285212bb911e2bf0d911"
-compiler_hash = "b831cda9cb9729f3b7d57bb496eca3afc22e88f0eb61b0d3de538452794b89b0"
+headers_hash = "3502d5f47cda00d3e1546871eec8b429bad1e689fa2f34986902adf9a74b60c4"
+compiler_hash = "3259762f8cb2e8d03fd6050ea09bff074cee706b069ae76552a5e6337da8cb44"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x50cdc0"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "8b487a8f8b8fd7e9206072ebd5441e648bfca0dee53aeb89e0898ba9f578a0ff"
-aligned_pairs = 106
+input_hash = "238ff40de5af528400ef81494157585bd4877ce0152f802b4ee3e6bbd8fb03ed"
+aligned_pairs = 127
 target_instructions = 127
 candidate_instructions = 127
-hunks = 19
-similarity = 83.464566
-writer = "verify"
-status = "NEAR_MATCHING"
-measured_at = "2026-12-12T00:56:31+00:00"
+hunks = 0
+similarity = 100.0
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-21T06:10:34+00:00"
 
 [["GOLD.0x0050cdc0".binding_history]]
 action = "retire"
@@ -792852,6 +792857,12 @@ file = "src/Develop/DieGildeAddOn/game/gm_CalcBuildingProductivity.c"
 name = "gm_CalcBuildingProductivity"
 symbol = "_gm_CalcBuildingProductivity"
 kind = "FUNCTION"
+
+[["GOLD.0x0050cdc0".status_history]]
+old_status = "NEAR_MATCHING"
+new_status = "RELOC"
+changed_at = "2026-12-21T06:06:55.388846+00:00"
+updated_by = "test"
 ["GOLD.0x004d2f80"]
 size = 407
 updated_by = "test"
@@ -1006939,37 +1006950,43 @@ writer = "verify"
 status = "RELOC"
 measured_at = "2026-12-12T00:57:39+00:00"
 ["GOLDDETL.0x004faf30"]
-file = "src/Develop/DieGildeAddOn/game/gm_CalcBuildingProductivity.c"
+file = "src/Develop/DieGildeAddOn/game/gm_building_productivity.c"
 name = "gm_CalcBuildingProductivity"
 kind = "FUNCTION"
 symbol = "_gm_CalcBuildingProductivity"
 size = 406
-status = "NEAR_MATCHING"
-similarity = 83.464566
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:59+00:00"
+status = "RELOC"
+similarity = 100.0
+updated_by = "test"
+updated_at = "2026-12-21T06:08:08+00:00"
 
 ["GOLDDETL.0x004faf30".verification]
-source_hash = "7c5431795f39680cdef09ae55bc87ad4347e0ec973a7f793fdc497e269a509bc"
+source_hash = "ce5726eaf2ab9fcf99ca8562a1c28120d4fe0f3a1189c70475e88e108370c485"
 reference_hash = "a1fb2d75465f4c9f8d13d28224bbd2a23469168abb5a30689a5f9bdf48119914"
 reference_size = "406"
-headers_hash = "377dfcf9f5efea3be74efd7d1a05d60a3d3aa8315879285212bb911e2bf0d911"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "3502d5f47cda00d3e1546871eec8b429bad1e689fa2f34986902adf9a74b60c4"
+compiler_hash = "898e3d6227e9ac3aa7130c32473cede467847fe3fe52fb2ea9ad6959e294c22e"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x4faf30"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "5b8edac4c7901fd66a2da8c62eaba26f03af5072658af8c486c61d566a55982a"
-aligned_pairs = 106
+input_hash = "14846d76f6ca0334a6c98f4e16ac5f344802e4f84c23e0a3081ab40c93e40aa3"
+aligned_pairs = 127
 target_instructions = 127
 candidate_instructions = 127
-hunks = 19
-similarity = 83.464566
-writer = "verify"
-status = "NEAR_MATCHING"
-measured_at = "2026-12-12T00:57:39+00:00"
+hunks = 0
+similarity = 100.0
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-21T06:10:48+00:00"
+
+[["GOLDDETL.0x004faf30".status_history]]
+old_status = "NEAR_MATCHING"
+new_status = "RELOC"
+changed_at = "2026-12-21T06:08:08.361672+00:00"
+updated_by = "test"
 ["GOLDDETL.0x004932a0"]
 file = "src/Develop/DieGildeAddOn/game/gm_CalcBuildingRepairCost.c"
 name = "gm_CalcBuildingRepairCost"
@@ -1010483,37 +1010500,37 @@ new_status = "RELOC"
 changed_at = "2026-12-03T17:28:47.549269+00:00"
 updated_by = "test"
 ["GOLDDETL.0x004f89e0"]
-file = "src/Develop/DieGildeAddOn/game/gm_FindBuildingOwner.c"
+file = "src/Develop/DieGildeAddOn/game/gm_building_productivity.c"
 name = "gm_FindBuildingOwner"
 kind = "FUNCTION"
 symbol = "_gm_FindBuildingOwner"
 size = 98
 status = "RELOC"
-similarity = 92.105263
+similarity = 100.0
 updated_by = "verify"
 updated_at = "2026-11-28T15:52:59+00:00"
 
 ["GOLDDETL.0x004f89e0".verification]
-source_hash = "13dea8f4e851f740555c8114736b9f90c9c879c6795a229a414a1f82f5ef4d37"
+source_hash = "ce5726eaf2ab9fcf99ca8562a1c28120d4fe0f3a1189c70475e88e108370c485"
 reference_hash = "7188c87374a69a6c52299bf0d395c8f97c2a7f2bc342435c6499e202b077143b"
 reference_size = "98"
-headers_hash = "46b20de6a0879213d1d9992720366c9b78f4aafca8baf78f9026949f63a156e7"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "3502d5f47cda00d3e1546871eec8b429bad1e689fa2f34986902adf9a74b60c4"
+compiler_hash = "898e3d6227e9ac3aa7130c32473cede467847fe3fe52fb2ea9ad6959e294c22e"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x4f89e0"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "e959d2b25f80c9bdfd332a4e9b8aead44e7eac5e84e9760f3896de6117355b6f"
-aligned_pairs = 35
+input_hash = "dacb42314d0415d34f6d0f1eb167881c7a55edcefab70e1c7599db4a744ad741"
+aligned_pairs = 38
 target_instructions = 38
 candidate_instructions = 38
-hunks = 3
-similarity = 92.105263
-writer = "verify"
+hunks = 0
+similarity = 100.0
 status = "RELOC"
-measured_at = "2026-12-12T00:57:39+00:00"
+writer = "test"
+measured_at = "2026-12-21T06:10:48+00:00"
 ["GOLDDETL.0x004efd20"]
 file = "src/Develop/DieGildeAddOn/game/gm_FindBuildingPrimarySlot.c"
 name = "gm_FindBuildingPrimarySlot"
