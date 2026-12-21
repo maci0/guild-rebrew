@@ -920552,34 +920552,40 @@ file = "src/Develop/Units/d2.v1/d2_LayoutEntityList.c"
 symbol = "_d2_LayoutEntityList"
 name = "d2_LayoutEntityList"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
-status = "SIZE_MISMATCH"
-blocker = "Prefix body only, 0/634: the 16-entry slot walk at entity+0x1a4 is reconstructed; 0x5a5206-0x5a5439 per-slot setup and exit not transcribed."
+updated_by = "blocker"
+updated_at = "2026-12-21T04:57:34+00:00"
+status = "NEAR_MATCHING"
+blocker = "626/634 with the full body (scan, name sort, positioning pass). Residue: native emits the y = 0 (xor esi,esi) of the positioning loop after its count guard, so the scan's count<=0 exit threads straight to the epilogue; this C puts xor esi,esi before the guard. Wrapping either loop in if (count > 0) re-colours rows to esi (147/194); y = 0 at the top spills y (3/194)."
 blocker_delta = 593
-similarity = 72.222222
+similarity = 99.484536
 
 ["GOLDTL.0x005a51c0".verification]
-source_hash = "9acde292371264e01eb704c6c3a06ad6db17e63d22d54e1a7a641637e0587a26"
+source_hash = "a7b181af05bf94af8c6a70f2de397421733bf32b217e2e07bdafc43c3f75e356"
 reference_hash = "0b014a1a6c1c4e75b85f812bc742a7a56fbce07b6b2f39429ca37428d3991def"
 reference_size = "634"
-headers_hash = "a235f287c03ad4c0c7860adbe392720a047f8430e3f12d0c22263108a2ad1b53"
-compiler_hash = "450961e86ae131b7862eb670a8d6376c58ce060882378e43b6623df751c66541"
+headers_hash = "7e5009322efc7a27de86ef605168c622be82c702887d80a7413871ff32a704ab"
+compiler_hash = "1ce452e11000475a959c8f4ac67b177c91616f610a0f75a97dd0b6694ed19930"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x5a51c0"
 context_hash = ""
 defines = "(none)"
-input_hash = "9f7a48369973d9c03000aba09c229227759f068a3c9d70ad2410a395b0e77dc3"
-aligned_pairs = 143
+input_hash = "685812fbbef4557b0a5069d8a6f1f19a0483563d7c9232903c04011393252b68"
+aligned_pairs = 193
 target_instructions = 194
-candidate_instructions = 202
-hunks = 40
-similarity = 72.222222
-status = "SIZE_MISMATCH"
+candidate_instructions = 194
+hunks = 2
+similarity = 99.484536
+status = "NEAR_MATCHING"
 writer = "test"
-measured_at = "2026-12-17T12:17:25+00:00"
+measured_at = "2026-12-21T04:58:26+00:00"
+
+[["GOLDTL.0x005a51c0".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "NEAR_MATCHING"
+changed_at = "2026-12-21T04:56:50.881059+00:00"
+updated_by = "test"
 ["GOLDTL.0x00570f75"]
 size = 171
 updated_by = "rehome"
@@ -1063875,32 +1063881,39 @@ name = "d2_LayoutEntityList"
 kind = "FUNCTION"
 symbol = "_d2_LayoutEntityList"
 size = 634
-status = "SIZE_MISMATCH"
-similarity = 67.676767
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:02+00:00"
+status = "NEAR_MATCHING"
+similarity = 99.484536
+updated_by = "blocker"
+updated_at = "2026-12-21T04:57:46+00:00"
+blocker = "Same residue as GOLDTL 0x5a51c0: y = 0 lands before the positioning loop guard (626/634)."
 
 ["GOLDDETL.0x00589ed0".verification]
-source_hash = "1709a1f6bd2bc88fdb3a602ae8b4893280b38d95911ef1e81187eb69c514d5c1"
+source_hash = "a7b181af05bf94af8c6a70f2de397421733bf32b217e2e07bdafc43c3f75e356"
 reference_hash = "0f972e79f249fe6dfa881b30946054e88da8e0783c9b6bf6e8907f13b4d7c688"
 reference_size = "634"
-headers_hash = "c672330ae7138a0689b9783ccc28d25dc0f5625eb22d06d76822413ab7a937bf"
-compiler_hash = "8ffb35b9ca6adbc4600d3b9e43378489ccf19793a65df298eb7cc09d707104a0"
+headers_hash = "7e5009322efc7a27de86ef605168c622be82c702887d80a7413871ff32a704ab"
+compiler_hash = "1ce452e11000475a959c8f4ac67b177c91616f610a0f75a97dd0b6694ed19930"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x589ed0"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "e9de0c50ec9fd78d4fe5a279fe0fc4570ec2f90e10069d425f4ba24206b33b90"
-aligned_pairs = 134
+input_hash = "e73067624d36298bf55adc7a0c88b116cf066ea12db69bb5e4b8efb0c174faef"
+aligned_pairs = 193
 target_instructions = 194
-candidate_instructions = 202
-hunks = 34
-similarity = 67.676767
-writer = "verify"
-status = "SIZE_MISMATCH"
-measured_at = "2026-12-13T13:06:46+00:00"
+candidate_instructions = 194
+hunks = 2
+similarity = 99.484536
+status = "NEAR_MATCHING"
+writer = "test"
+measured_at = "2026-12-21T04:58:39+00:00"
+
+[["GOLDDETL.0x00589ed0".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "NEAR_MATCHING"
+changed_at = "2026-12-21T04:57:05.585804+00:00"
+updated_by = "test"
 ["GOLDDETL.0x005adeb0"]
 file = "src/Develop/Units/d2.v1/d2_LayoutFavorCandidateList.c"
 name = "d2_LayoutFavorCandidateList"

@@ -6,118 +6,80 @@ extern char* d2_CurrentWindow;
 extern int d2_ObjektNameTable[];
 void d2_PositionControl(int, int, int);
 
-/* Slot scan + descending name sort + exit-loop render.
- * Return contract: int, returns 0. Native leaves EAX as leftover (no
- * xor eax on any exit); the sole observed caller at 0x005a5744 ignores
- * EAX (overwrites at 0x005a574c). Return 0 documented as scoped
- * limitation, not native-evidenced void. */
-#if defined(REBREW_GOLDDETL) /* German twins GOLDDETL 0x589ed0: paired native operands (D18) */
-#define ADDR_8680B4 0x810154
-#else
-#define ADDR_8680B4 0x8680b4
-#endif
+/* One 0x1c-byte inventory row; d2_PopulateInventoryGrid passes 16 of them. */
+typedef struct {
+	int icon;
+	int label;
+	int pad8;
+	int key;
+	int pad10;
+	int ent;
+	int count;
+} D2_ENTITY_ROW;
+
+/* Sorts the used rows by object name (the active town's own key first, empty
+ * keys last) and stacks their icon and label controls down the window. */
 /* ADDRESS: GOLDTL 0x005a51c0 */
 /* ADDRESS: GOLDDETL 0x00589ed0 */
-int d2_LayoutEntityList(unsigned char* entity)
+void d2_LayoutEntityList(D2_ENTITY_ROW* rows)
 {
-	int* p;
-	int i;
-	volatile int slot;
-	int k;
-	int j;
-	char* slot_ptr;
-	char* prev_ptr;
-	char* next_field;
-	int sort_key;
-	int slot_val;
-	unsigned char cl;
-	char name_a[0x80];
-	char name_b[0x80];
-	char tmp[0x1c];
-	int* gbase;
-	int* obj_tbl;
-	int off;
 	int count;
-	char* str;
-	int cmp;
+	int i;
+	int j;
+	int y;
+	D2_ENTITY_ROW tmp;
+	char name_b[0x80];
+	char name_a[0x80];
 
-	slot = 0;
-	p = (int*) (entity + 0x1a4);
-	i = 0xf;
-	do {
-		if (p[3] != 0 && p[0] != -1) {
-			slot = i + 1;
+	count = 0;
+	for (i = 15; i >= 0; i--) {
+		if (rows[i].key != 0 && rows[i].icon != -1) {
+			count = i + 1;
 			break;
 		}
-		i--;
-		p = (int*) ((char*) p - 0x1c);
-	} while (i >= 0);
-	if (slot > 0) {
-		slot_ptr = (char*) entity + 0xc;
-		for (k = 1; k - 1 < slot; k++, slot_ptr += 0x1c) {
-			if (k < slot) {
-				prev_ptr = slot_ptr - 0xc;
-				next_field = slot_ptr + 0x1c;
-				j = slot - k;
-				do {
-					cl = gm_ActiveTownIndex;
-					sort_key = *(unsigned short*) (ADDR_8680B4 + cl * 0x2f4);
-					slot_val = *(int*) slot_ptr;
-					if (slot_val == sort_key) {
-						strcpy(name_a, "AAAAAAAAA");
-					}
-					else if (slot_val == 0) {
-						strcpy(name_a, "ZZZZZZZZZ");
-					}
-					else {
-						str = *(char**) ((char*) d2_ObjektNameTable + slot_val * 8);
-						strcpy(name_a, str);
-					}
-					slot_val = *(int*) next_field;
-					if (slot_val == sort_key) {
-						strcpy(name_b, "AAAAAAAAA");
-					}
-					else if (slot_val == 0) {
-						strcpy(name_b, "ZZZZZZZZZ");
-					}
-					else {
-						str = *(char**) ((char*) d2_ObjektNameTable + slot_val * 8);
-						strcpy(name_b, str);
-					}
-					cmp = strcmp(name_a, name_b);
-					if (cmp == 1) {
-						memcpy(tmp, prev_ptr, 0x1c);
-						memcpy(prev_ptr, next_field - 0xc, 0x1c);
-						memcpy(next_field - 0xc, tmp, 0x1c);
-					}
-					next_field += 0x1c;
-				} while (--j);
+	}
+	for (i = 0; i < count; i++) {
+		for (j = i + 1; j < count; j++) {
+			if (rows[i].key == *(unsigned short*) (((char (*)[0x2f4]) gm_TownTable)[gm_ActiveTownIndex] + 0x54)) {
+				strcpy(name_a, "AAAAAAAAA");
+			}
+			else if (rows[i].key == 0) {
+				strcpy(name_a, "ZZZZZZZZZ");
+			}
+			else {
+				strcpy(name_a, *(char**) &d2_ObjektNameTable[rows[i].key * 2]);
+			}
+			if (rows[j].key == *(unsigned short*) (((char (*)[0x2f4]) gm_TownTable)[gm_ActiveTownIndex] + 0x54)) {
+				strcpy(name_b, "AAAAAAAAA");
+			}
+			else if (rows[j].key == 0) {
+				strcpy(name_b, "ZZZZZZZZZ");
+			}
+			else {
+				strcpy(name_b, *(char**) &d2_ObjektNameTable[rows[j].key * 2]);
+			}
+			/* NOLINTNEXTLINE(bugprone-suspicious-string-compare): native compares with 1 */
+			if (strcmp(name_a, name_b) == 1) {
+				tmp = rows[i];
+				rows[i] = rows[j];
+				rows[j] = tmp;
 			}
 		}
 	}
-	if (slot > 0) {
-		p = (int*) entity;
-		off = 0;
-		count = slot;
-		do {
-			int owner;
-			int rec1;
-			owner = p[0];
-			if (owner != -1) {
-				gbase = (int*) d2_CurrentWindow;
-				obj_tbl = (int*) d2_Controls;
-				d2_PositionControl(*&((D2_CONTROL_TL*) obj_tbl)[owner].x, *(int*) ((char*) gbase + 8) + off, owner);
-				gbase = (int*) d2_CurrentWindow;
-				obj_tbl = (int*) d2_Controls;
-				rec1 = p[1];
-				d2_PositionControl(
-					*&((D2_CONTROL_TL*) obj_tbl)[rec1].x,
-					*(int*) ((char*) gbase + 8) + off + 0x30,
-					rec1
-				);
-				off += 0x4c;
-			}
-			p = (int*) ((char*) p + 0x1c);
-		} while (--count);
+	y = 0;
+	for (i = 0; i < count; i++) {
+		if (rows[i].icon != -1) {
+			d2_PositionControl(
+				((D2_CONTROL_TL*) d2_Controls)[rows[i].icon].x,
+				*(int*) (d2_CurrentWindow + 8) + y,
+				rows[i].icon
+			);
+			d2_PositionControl(
+				((D2_CONTROL_TL*) d2_Controls)[rows[i].label].x,
+				*(int*) (d2_CurrentWindow + 8) + y + 0x30,
+				rows[i].label
+			);
+			y += 0x4c;
+		}
 	}
 }
