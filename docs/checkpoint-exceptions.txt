@@ -89,3 +89,6 @@ GOLDDETL 0x0041d160 Reviewed 2026-12-19: msx_SetFadeDuration stored EXACT measur
 GOLDTL 0x004c44b0 Reviewed 2026-12-19: cm_EndCommandSync stored EXACT measures RELOC 12/12 after the absolute command-sync addresses became symbols
 GOLDDETL 0x004b1ec0 Reviewed 2026-12-19: cm_EndCommandSync stored EXACT measures RELOC 12/12 after the absolute command-sync addresses became symbols
 GOLDTL 0x004f5910 Reviewed 2026-12-19: cm_HasStraftatEntry stored EXACT measures RELOC 45/45 after the absolute evidence-link addresses became cm_CrimeEvidenceLinks
+GOLDTL 0x00569ff0 he_RunEinbruch user-approved: same-size body below the 60% matched STUB threshold, matched bytes rose
+GOLDDETL 0x00550030 he_RunEinbruch user-approved: same-size body below the 60% matched STUB threshold, matched bytes rose
+GOLDDE 0x00561a20 he_RunEinbruch user-approved: same-size body below the 60% matched STUB threshold, matched bytes rose
