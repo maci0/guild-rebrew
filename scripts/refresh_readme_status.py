@@ -46,6 +46,21 @@ MAP_FILLS = {
     "PENDING": "#78818c",
     "COMPILE_ERROR": "#770022",
 }
+# Chart labels per target. The clients' title strings read "Gold Edition - 2.06";
+# the servers carry no version string.
+EDITIONS = {
+    "server.dll": "English server",
+    "Europa1400Gold_TL.exe": "English 2.06, T&L",
+    "Europa1400Gold.exe": "English 2.06, DirectDraw",
+    "GildeGold_TL.exe": "German 2.06, T&L",
+    "GildeGold.exe": "German 2.06, DirectDraw",
+    "server_de.dll": "German 2.06 server",
+}
+
+
+def edition_label(name: str) -> str:
+    """Return the chart label for target *name*: file name plus language and version."""
+    return f"{name} ({EDITIONS[name]})"
 
 
 def capture(*args: str) -> str:
@@ -366,9 +381,13 @@ def main() -> None:
                 patch.dict(progress_svg.MAP_COLORS, palette),
                 patch.dict(os.environ, {"SOURCE_DATE_EPOCH": "0"}),
             ):
-                progress = progress_svg.render_map(progress_svg.collect_map(report), date)
+                rows = progress_svg.collect_map(report)
+                progress = progress_svg.render_map(
+                    {edition_label(name): items for name, items in rows.items()}, date
+                )
         else:
-            progress = progress_svg.render(report, date, data=mode == "data")
+            labeled = {"targets": {edition_label(name): t for name, t in targets.items()}}
+            progress = progress_svg.render(labeled, date, data=mode == "data")
         # The upstream monospace footnotes run past the 715px viewport.
         outputs[assets / filename] = re.sub(r'<g font-family="[^"]+">', FIGURE_FONT, progress)
     for path, content in outputs.items():

@@ -188,3 +188,11 @@ def test_outstanding_svg_computes_drift_remainder() -> None:
         "5",
         "2",
     ]
+
+
+def test_edition_label_covers_every_configured_target() -> None:
+    names = re.findall(
+        r'^\[targets\."?([^"\]]+)"?\]$', Path("rebrew-project.toml").read_text(), re.MULTILINE
+    )
+    assert sorted(names) == sorted(readme.EDITIONS)
+    assert readme.edition_label("GildeGold.exe") == "GildeGold.exe (German 2.06, DirectDraw)"
