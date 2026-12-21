@@ -138,17 +138,17 @@ int d2_Open(int windowHandle, int screenWidth, int screenHeight, char* projectNa
 	d2_Controls = m_alloc(0x8c400, "d2:obj");
 	d2_FileObjTable = m_alloc(0x2a000, "d2:fileobj");
 	*(void**) 0x6ed994 = m_alloc(0x3000, "d2:d2_RedrawInfo0");
-	*(void**) 0x6ed998 = m_alloc(0x3000, (const char*) 0x5fea80);
-	*(void**) 0x6ed99c = m_alloc(0x3000, (const char*) 0x5fea6c);
-	*(void**) 0x6ed9a0 = m_alloc(0x3c00, (const char*) 0x5fea54);
+	*(void**) 0x6ed998 = m_alloc(0x3000, "d2:d2_RedrawInfo1");
+	*(void**) 0x6ed99c = m_alloc(0x3000, "d2:d2_RedrawInfo2");
+	*(void**) 0x6ed9a0 = m_alloc(0x3c00, "d2:RedrawInfoVirtual");
 	memset((void*) 0xf8f120, 0, 0x16980);
 	*(int*) d2_Controls = 0;
 	*(int*) d2_FileObjTable = 0;
 	OPEN_Z_ORDER[0] = 0;
-	*(int*) 0xfb9060 = 0;
-	*(int*) 0xfb9064 = 0;
 	*(int*) 0xfb9068 = 0;
-	memset((void*) 0xf8f0a0, 0, 0x80);
+	*(int*) 0xfb9064 = 0;
+	*(int*) 0xfb9060 = 0;
+	memset(((void*) d2_OverlaySprites), 0, 0x80);
 	d2_DirtyMinY = 0;
 	for (i = 0; i < 0x30; i++) {
 		*(int*) (0xfb1020 + i * 0x2ac) = i;
@@ -193,8 +193,8 @@ int d2_Open(int windowHandle, int screenWidth, int screenHeight, char* projectNa
 	for (i = 0; i < OPEN_RESOURCE_COUNT; i++) {
 		fread(d2_FileObjTable + i * 0x54, 0x54, 1, OPEN_RESOURCE_FILE);
 	}
-	fclose(OPEN_RESOURCE_FILE);
 	((void (*)(int, int)) 0x479de0)(0, 1);
+	fclose(OPEN_RESOURCE_FILE);
 	for (i = 0; i < OPEN_RESOURCE_COUNT; i++) {
 		entry = d2_FileObjTable + i * 0x54;
 		if ((entry[0x44] & 1) && *(int*) (entry + 0x38)) {
@@ -255,17 +255,17 @@ int d2_Open(int windowHandle, int screenWidth, int screenHeight, char* projectNa
 		d3_UnlockSurfaceHandle(OPEN_MAIN_SURFACE);
 	}
 	d2_SetCurrentFont(d2_FindResourceByName(OPEN_FONT));
-	*(SCENE_RESOURCE**) 0x6ed960 = d3_CreateSceneResource((const char*) 0x5fea18, 0);
+	*(SCENE_RESOURCE**) 0x6ed960 = d3_CreateSceneResource("BLACK", 0);
 	if (*(SCENE_RESOURCE**) 0x6ed960 == 0) {
 		ReportClientMessage("d2_Open: Could not init transparency...");
 	}
-	*(int*) 0x5fe734 = d2_FindResourceByName((const char*) 0x5fe9e4);
-	*(int*) 0x5fe738 = d2_FindResourceByName((const char*) 0x5fe9d4);
+	*(int*) 0x5fe734 = d2_FindResourceByName("_WIN_ICONS");
+	*(int*) 0x5fe738 = d2_FindResourceByName("_SLIDER_INPUT");
 	d2_DefaultFontId = d2_FindResourceByName(OPEN_FONT);
-	*(int*) 0x5fe740 = d2_FindResourceByName((const char*) 0x5fe9c0);
-	*(int*) 0x5fe744 = d2_FindResourceByName((const char*) 0x5fe9b4);
-	*(int*) 0x5fe748 = d2_FindResourceByName((const char*) 0x5fe9a0);
-	*(int*) 0x5fe74c = d2_FindResourceByName((const char*) 0x5fe998);
+	*(int*) 0x5fe740 = d2_FindResourceByName("_BUTTON_PULLDOWN");
+	*(int*) 0x5fe744 = d2_FindResourceByName("_WIN_BORDER");
+	*(int*) 0x5fe748 = d2_FindResourceByName("_WIN_BORDER_PERGA");
+	*(int*) 0x5fe74c = d2_FindResourceByName("_MISC");
 	*(int*) 0x5fe750 = d2_FindResourceByName(((const char*) str_MOUSE_CURSOR));
 	*(int*) 0x5fe754 = d2_FindResourceByName("_EXTRA_SYMBOLS");
 	j = *(int*) 0x5fe754;

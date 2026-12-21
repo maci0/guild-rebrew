@@ -43,14 +43,14 @@ void d3_UpdateCannonAimCamera(D2_CANNON_STATE* o)
 	void** p;
 	int i;
 
-	a[0] = 0.0f;
-	a[2] = 0.0f;
 	a[1] = o->f_14.f32;
+	a[2] = 0.0f;
+	a[0] = 0.0f;
 	d3_SetObjectRotation(o->f_98, a);
 
 	v[4] = o->f_10.f32;
-	v[6] = 0.0f;
 	v[5] = 0.0f;
+	v[6] = 0.0f;
 	p = (void**) (((char*) o) + 0x8c);
 	i = 3;
 	do {
@@ -58,9 +58,9 @@ void d3_UpdateCannonAimCamera(D2_CANNON_STATE* o)
 		p++;
 		i--;
 	} while (i);
+	v[6] = 0.0f;
 	v[4] = 0.0f;
 	v[5] = 0.0f;
-	v[6] = 0.0f;
 	*(int*) &v[7] = i;
 
 	p = (void**) d3_GetDefaultParticleColor();
