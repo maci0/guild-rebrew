@@ -690120,9 +690120,9 @@ symbol = "_d3_UpdateCameraAtScreenEdges"
 name = "d3_UpdateCameraAtScreenEdges"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-21T11:19:28+00:00"
+updated_at = "2026-12-21T12:16:07+00:00"
 status = "SIZE_MISMATCH"
-blocker = "p2-02 2026-12-21: native cross-jumps the horizontal idx==0 block into the identical vertical idx==0 block (jne +2; jmp) and interleaves the chains (H-1, V head, V0, H0 test, H1, V-1, V1). Current if/else chains keep two copies with different scratch registers (983). switch in both branches: 934 but 76.48; goto center: 926, 84.84; globals instead of idx: identical; reordered bound computations: 67.38. Baseline 88.70."
+blocker = "p2-02 2026-12-21: native cross-jumps the horizontal idx==0 block into the identical vertical idx==0 block (cmp eax,ebx; jne; jmp V0) with layout H-1, V head, V0, H0 test, H1, V-1, V1. Current chains (H: -1,0,1; V: 0,-1,1) keep two copies with different scratch registers (983 bytes). Same chain order in both branches makes MSVC6 merge them (926 bytes): both 0,-1,1 gives 83.96; both -1,0,1 gives 91.43 but matched bytes fall 128 -> 100 because the merged body stays in the horizontal chain. switch in both: 934, 76.48; goto center: 926, 84.84; globals instead of idx: identical; reordered bound computations: 67.38."
 similarity = 88.69936
 
 ["GOLDTL.0x0052ae80".verification]
