@@ -691598,30 +691598,30 @@ new_status = "RELOC"
 changed_at = "2026-12-20T13:04:41.308409+00:00"
 updated_by = "test"
 ["GOLDTL.0x0049b1f0"]
-size = 1168
+size = 1164
 file = "src/Develop/DieGildeAddOn/game/ai_StartUseObjectGemeinheit.c"
 symbol = "_ai_StartUseObjectGemeinheit"
 name = "ai_StartUseObjectGemeinheit"
 kind = "FUNCTION"
-updated_by = "blocker"
-updated_at = "2026-12-21T05:05:59+00:00"
+updated_by = "fix-sizes"
+updated_at = "2026-12-21T07:23:17+00:00"
 status = "SIZE_MISMATCH"
 blocker = "Inventory extent 1168 includes 4 NOP fill bytes after the switch index table (body ends 0x49b67c; GOLDDETL twin is 1164). A structured rewrite (if/else instead of gotos; no sv pointer so &slot[i] becomes the spilled CSE temp at [esp+0x5c] and ebx holds -1; colour pick as if/else-if/else, which stops the sbb if-conversion; ai_FeudTargetEntity == 0 || (call, found == -1) comma form; gm_RandomMod returning unsigned short gives the mov bp,ax / and ebp,0xffff idiom) reaches frame 0x11c and the native instruction stream, but measured 321/1184 against the stored 446: stack slot order still differs (native bottom-up found, ids, 4-byte gap, k, b, fild temp, colors, a, &slot[i] temp, cnt, slot; declaration order has no effect), and path 1 loads k and *e before its jmp, so the two ai_SelectBestMethod call sites merge only at the call (+20 bytes)."
 similarity = 80.680061
 
 ["GOLDTL.0x0049b1f0".verification]
-source_hash = "cabfec20a054f0b17833ae20abb805a75b0b20f14d3a900d85b84912c467a398"
-reference_hash = "fca80b162e7179b29099f04f856dd7692c261fc9b07842526bf7848647162b6b"
-reference_size = "1168"
-headers_hash = "f2c5c74e1c7cd0763ccd145c77fcf37cd5d32453c98237445d0509b850deb4b5"
-compiler_hash = "60f9e79a24f411aec58f81582edf96c920622ee297e54ad3f0ebd3cf2044c022"
+source_hash = "774c91d6a90d6e2b67513584dfffcf60b61ee61ab3901cd0a83cf003ad1c32cf"
+reference_hash = "f5dfd0b226f9eaa43a9dfbc96f5ddc8aa81ae0613c2ef4bd029250f1a803d841"
+reference_size = "1164"
+headers_hash = "d3fc385bae32612668e9603b57aad4f46d09626f9ef497dfa5113fc9d439cd1d"
+compiler_hash = "65ecc35f08a4f54a32f3cb89cf775f0a1b33c0f5dd5dedf61e5c8dd703289ed8"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x49b1f0"
 context_hash = ""
 defines = "(none)"
-input_hash = "3b6a72cf0af237228e1cd258500cf1dbfae322cb7ee9d61192c0c50a4559dd13"
+input_hash = "f6b38826042d434fa278f1696ddb5ef580bcfd2dc8bf611c6b630951da2c610e"
 aligned_pairs = 261
 target_instructions = 321
 candidate_instructions = 326
@@ -691629,7 +691629,7 @@ hunks = 36
 similarity = 80.680061
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-17T14:15:55+00:00"
+measured_at = "2026-12-21T08:37:03+00:00"
 
 [["GOLDTL.0x0049b1f0".status_history]]
 old_status = "STUB"
@@ -862596,37 +862596,37 @@ name = "ls_SaveRenderSlots"
 symbol = "_ls_SaveRenderSlots"
 kind = "FUNCTION"
 ["GOLD.0x0049b7b0"]
-size = 1168
-updated_by = "verify"
-updated_at = "2026-12-12T00:56:29+00:00"
+size = 1164
+updated_by = "fix-sizes"
+updated_at = "2026-12-21T07:23:21+00:00"
 file = "src/Develop/DieGildeAddOn/game/ai_StartUseObjectGemeinheit.c"
 name = "ai_StartUseObjectGemeinheit"
 symbol = "_ai_StartUseObjectGemeinheit"
 kind = "FUNCTION"
 status = "SIZE_MISMATCH"
-similarity = 79.134466
+similarity = 80.680061
 
 ["GOLD.0x0049b7b0".verification]
-source_hash = "057ddcf1dead239a0d279c7b4360b2b0052d0758174301d7774eaf92d7b5659a"
-reference_hash = "c5648f3bbb26207ed258e834a68f8d1397054a8ca577c9518d2f939adcf7045b"
-reference_size = "1168"
-headers_hash = "5c4719e58a644ac173e83d87485f85bda713ccb3bf8ad09671215f4333d215b3"
-compiler_hash = "94a7f5b485ab16f72ae9da5f6ead0300d8bbd387ac1de9dcd47cfdab0db0c8fa"
+source_hash = "774c91d6a90d6e2b67513584dfffcf60b61ee61ab3901cd0a83cf003ad1c32cf"
+reference_hash = "df620508991648c394c98f20d89677c990d43e3a5d81c366de0be5fb633e42da"
+reference_size = "1164"
+headers_hash = "d3fc385bae32612668e9603b57aad4f46d09626f9ef497dfa5113fc9d439cd1d"
+compiler_hash = "0f16275bd2f28f2400c4c4b6b942ab2072494e2991d6212924733a031a3c47a1"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x49b7b0"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "4572882dc076083b67f1b9bcf4dc0bfb38d93f13d51d41309f687bb94e610d53"
-aligned_pairs = 256
+input_hash = "2e5b10744bda35ffbd69235af2ea368f08a9c5e51e3043b4ac4d8f808b5cfd9c"
+aligned_pairs = 261
 target_instructions = 321
 candidate_instructions = 326
-hunks = 37
-similarity = 79.134466
-writer = "verify"
+hunks = 36
+similarity = 80.680061
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-13T04:22:26+00:00"
+writer = "test"
+measured_at = "2026-12-21T08:37:07+00:00"
 
 [["GOLD.0x0049b7b0".binding_history]]
 action = "retire"
@@ -985672,31 +985672,31 @@ kind = "FUNCTION"
 symbol = "_ai_StartUseObjectGemeinheit"
 size = 1164
 status = "SIZE_MISMATCH"
-similarity = 78.648233
+similarity = 80.184331
 updated_by = "fix-sizes"
 updated_at = "2026-12-02T23:05:26+00:00"
 
 ["GOLDDETL.0x00489c30".verification]
-source_hash = "057ddcf1dead239a0d279c7b4360b2b0052d0758174301d7774eaf92d7b5659a"
+source_hash = "774c91d6a90d6e2b67513584dfffcf60b61ee61ab3901cd0a83cf003ad1c32cf"
 reference_hash = "e7923339ecb949ae69469c5e8aa770e1a3d9b246594f4f704113c718bbf6a391"
 reference_size = "1164"
-headers_hash = "5c4719e58a644ac173e83d87485f85bda713ccb3bf8ad09671215f4333d215b3"
-compiler_hash = "25e24a11a6cd5e355db4a8659ed904f1b50526b54c1d9327a9484b03d409319e"
+headers_hash = "d3fc385bae32612668e9603b57aad4f46d09626f9ef497dfa5113fc9d439cd1d"
+compiler_hash = "65ecc35f08a4f54a32f3cb89cf775f0a1b33c0f5dd5dedf61e5c8dd703289ed8"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x489c30"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "04329642dbadf3d9d074763cfa819c0b5571f87b1c2fc7b56883acfe471fd703"
-aligned_pairs = 256
+input_hash = "f28be23cc56fb444a23d30ed2051a08e4917be4e3fb06a225a9f16107810b64c"
+aligned_pairs = 261
 target_instructions = 325
 candidate_instructions = 326
-hunks = 37
-similarity = 78.648233
-writer = "verify"
+hunks = 36
+similarity = 80.184331
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-13T04:22:30+00:00"
+writer = "test"
+measured_at = "2026-12-21T08:37:11+00:00"
 ["GOLDDETL.0x00488800"]
 file = "src/Develop/DieGildeAddOn/game/ai_StartUseObjectMilitary.c"
 name = "ai_StartUseObjectMilitary"

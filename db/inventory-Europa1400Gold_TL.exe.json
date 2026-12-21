@@ -37377,8 +37377,17 @@
   },
   {
     "va": 4829680,
-    "size": 1168,
-    "name": "fcn.0049b1f0"
+    "size": 1164,
+    "name": "fcn.0049b1f0",
+    "extent_history": [
+      {
+        "old_size": 1168,
+        "new_size": 1164,
+        "reason": "Last 4 bytes of the 1168-byte extent are NOP alignment after the switch table (GoldTL 0x0049b67c-0x0049b67f, Gold 0x0049bc3c-0x0049bc3f)",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-21T07:23:16.482295+00:00"
+      }
+    ]
   },
   {
     "va": 4830848,
