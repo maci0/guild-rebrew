@@ -52,7 +52,7 @@ count); the linker writes one per tool and build that contributed an object.
 | `Europa1400Gold_TL.exe` | 2004-01-09 | Processor Pack, build 9044 (154 objects) | LIBCMT (`/MT`) | VS .NET 2003 subset (13 x 2179, 2 x 2067) | DirectX 8.1 SDK `d3dx8.lib` and import libraries, XP SP1 DDK D3DX8 objects, Miles 6.1c `mss32.lib`, zlib, minizip |
 | `GildeGold_TL.exe` (German) | 2003-10-01 | same Rich entries as `Europa1400Gold_TL.exe` | LIBCMT | same | same |
 | `Europa1400Gold.exe` | 2004-01-08 | Processor Pack, build 9044 (157 objects) | LIBC (`/ML`) | VS .NET 2003 subset (13 x 2179, 2 x 2067) | DirectDraw and DirectInput import libraries (Implib 7.00 9210), Miles `mss32.lib`, zlib, minizip |
-| `GildeGold.exe` (German) | 2003-10-01 | Processor Pack, build 9044 (157 objects) | LIBC (`/ML`) | VS .NET 2003 subset (13 x 2179, 2 x 2067) | same imported DLLs and functions as `Europa1400Gold.exe` |
+| `GildeGold.exe` (German) | 2003-10-01 | Processor Pack, build 9044 (157 objects) | LIBC (`/ML`) | VS .NET 2003 subset (13 x 2179, 2 x 2067), plus three VC6 import objects of build 9049 | same imported DLLs and functions as `Europa1400Gold.exe` |
 
 The code was compiled with VC6, not VC7. Visual Studio .NET 2003 (released
 2003-04-24) contributed only import libraries: its `Vc7\PlatformSDK\Lib` was
@@ -83,7 +83,7 @@ resource section; the T&L clients also have a `.data1` section (2,272 bytes).
 | 0x0e Masm613 | MASM 6.13 | 7299 | runtime library assembler objects |
 | 0x0c AliasObj60 | alias objects | 7291 | runtime libraries |
 | 0x01 Import0 | short import members | 0 | every image (English server 126, German server 127) |
-| 0x13 Linker512 | VC6 import libraries | 8034 | English server only (x9) |
+| 0x13 Linker512 | VC6 import libraries | 8034, 9049 | English server x9 (8034); `GildeGold.exe` x3 (9049, library not identified) |
 | 0x5d Implib710 | VS .NET 2003 import libraries | 2179, 2067 | German server and all clients; `user32.lib` is the only 2067 library ([inputs](platform-sdk-inputs.md)) |
 | 0x5f Utc1310_C | VC 7.1 C | 2179 | T&L clients x1: the one C object inside that `ws2_32.lib` |
 | 0x06 Cvtres500 | CVTRES 5.00 | 1735 | clients (resources) |
@@ -128,15 +128,25 @@ libraries. The English `server.dll` comes from another. Checked 2026-12-21
 with `rebrew binary pe --json`, `rebrew toolchain detect` and the strings of
 the reference files.
 
-| Evidence | English `server.dll` | The other five images |
-| --- | --- | --- |
-| Code generator (Rich entry) | plain VC6 C, 0x0a Utc12_C build 8966 | Processor Pack C, 0x30 Utc12_2_C build 9044 |
-| x87 compare idiom in game code | plain (`fnstsw ax; test ah,0x40/0x01`), 10 sites, 0 Processor Pack | Processor Pack (German server: 9 sites, 0 plain) |
-| Windows import libraries | VC6 `VC98\Lib` (0x13 Linker512 8034, 9 objects); no named import hint matches the 2003 libraries | VS .NET 2003 Platform SDK subset (0x5d Implib710 2179 and 2067) |
-| Linker and C runtime objects | LINK 6.00.8447; LIBCMT objects 8047 | the same |
-| Linked (UTC) | 2003-12-15 | German server and both German clients 2003-10-01; English clients 2004-01-08 and 2004-01-09 |
-| Diagnostic logging | compiled in: 14 `__FILE__` paths of server and game sources | German server: compiled out ([D14](de/decisions.md)), no source paths; clients: a few Units paths only |
-| Default `GamePath` (`server.c`, `SERVER_GAME_PATH`) | `\project\DieGilde\game\` | German server: `\project\DieGildeAddon\game\` |
+| Image | Linked (UTC) | Game C compiler (Rich) | x87 compares, Processor Pack / plain | Windows import libraries (Rich) | Source paths in strings |
+| --- | --- | --- | --- | --- | --- |
+| `server.dll` (English) | 2003-12-15 09:53 | 0x0a Utc12_C 8966 x37, plain | 0 / 10 | 0x13 Linker512 8034 x9 (VC6 `VC98\Lib`) | 14 `__FILE__` paths: logging compiled in |
+| `server.dll` (German) | 2003-10-01 07:36 | 0x30 Utc12_2_C 9044 x37, Processor Pack | 9 / 0 | 0x5d Implib710 2179 x7, 2067 x2 | none: logging compiled out ([D14](de/decisions.md)) |
+| `GildeGold.exe` (German) | 2003-10-01 07:47 | 0x30 9044 x157 | 834 / 0 | 0x5d 2179 x13, 2067 x2; also 0x13 9049 x3 | 10 Units paths (`net`, `Msx`, `dd_vesa`, five `d3`, `d3_tools`, `d2.v1`) |
+| `GildeGold_TL.exe` (German) | 2003-10-01 07:52 | 0x30 9044 x154 | 797 / 0 | 0x5d 2179 x13, 2067 x2 | 2 Units paths (`net`, `Msx`) |
+| `Europa1400Gold.exe` (English) | 2004-01-08 11:04 | 0x30 9044 x157 | 834 / 0 | 0x5d 2179 x13, 2067 x2 | 10 Units paths, as `GildeGold.exe` |
+| `Europa1400Gold_TL.exe` (English) | 2004-01-09 16:09 | 0x30 9044 x154 | 849 / 0 | 0x5d 2179 x13, 2067 x2 | 2 Units paths, as `GildeGold_TL.exe`, plus its PDB path |
+
+All six share LINK 6.00.8447 and LIBCMT or LIBC objects of build 8047. The
+German server and both German clients were linked within 16 minutes of each
+other on 2003-10-01, one release build. The English clients follow three
+weeks after the English server. Compare counts come from
+`rebrew toolchain detect`, which accepts `msvc-6.0-sp5` for the English
+server only and `msvc-6.0-sp5-pp` for the other five. `GildeGold.exe`'s
+three 0x13 build 9049 import objects are not in `Europa1400Gold.exe`; their
+library is not identified. The default `GamePath` in `server.c`
+(`SERVER_GAME_PATH`) is `\project\DieGilde\game\` in the English server and
+`\project\DieGildeAddon\game\` in the German one.
 
 The English server's `__FILE__` strings name `D:\Develop\DieGildeAddOnServer\server.c`,
 `D:\Develop\DieGildeAddOn\{game,command,auxillary,loadsave}\...` and
