@@ -678262,43 +678262,49 @@ new_status = "EXACT"
 changed_at = "2026-10-25T19:23:12.496712+00:00"
 updated_by = "test"
 ["GOLDTL.0x004699c0"]
-size = 624
+size = 609
 file = "src/Develop/Units/d2.v1/d2_CreateElementCore.c"
 symbol = "_d2_CreateElementCore"
 name = "d2_CreateElementCore"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
-similarity = 84.210526
+updated_by = "blocker"
+updated_at = "2026-12-21T04:50:46+00:00"
+status = "NEAR_MATCHING"
+blocker = "592/609 after the padding extent repair. Only residue: after d2_ResolveResourceEntry native loads kind (ecx) before x (ebx) and interleaves lea/sub of kind*0x54 with the value_008 store and the early push of the d2_AddRefcount arg. Tried: kind assigned before the data store (reverses both loads, 122), resourceKindIndex used directly (46), chained value_008 = kind = ... (unchanged 592)."
+similarity = 92.746113
 
 ["GOLDTL.0x004699c0".verification]
-source_hash = "9c66407fa36ff7d34a0067169fffee40b2f947d8f0b4344781f448769b4b9c36"
-reference_hash = "d9df4aa80f1d8f31fb92038f5122d6edae7972b41f794a1a7c29c746ea3ee947"
-reference_size = "624"
-headers_hash = "57380b2ab6a2bde1988c16bddac03a7bfe78366f14d731144b27d99150eb66e2"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+source_hash = "de0bb5aff2fbf9cccc0d4a0006d902f3b9eed3325287f7ad21ea95368af7030f"
+reference_hash = "6bb0d9df9152e9f7bc57d00b6997c71825f3f354ec0b70b98bbf8f44a7853956"
+reference_size = "609"
+headers_hash = "22a1db8a8c5ec278354075ab5f72a089e9aa5f5330dca15239cd510084ace3c2"
+compiler_hash = "1ce452e11000475a959c8f4ac67b177c91616f610a0f75a97dd0b6694ed19930"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x4699c0"
 context_hash = ""
 defines = "(none)"
-input_hash = "4856c203a280fd416d02f52cea7a69a591974379e1d807b58bf21b03801a3b00"
-aligned_pairs = 168
-target_instructions = 204
-candidate_instructions = 195
-hunks = 12
-similarity = 84.210526
-writer = "verify"
-status = "SIZE_MISMATCH"
-measured_at = "2026-12-12T00:55:24+00:00"
+input_hash = "c56774b72b8bc06f78a187b661545ae3de9366c3f6d2c540e57cdea0f06d1177"
+aligned_pairs = 179
+target_instructions = 193
+candidate_instructions = 193
+hunks = 6
+similarity = 92.746113
+status = "NEAR_MATCHING"
+writer = "test"
+measured_at = "2026-12-21T04:47:01+00:00"
 
 [["GOLDTL.0x004699c0".status_history]]
 old_status = "STUB"
 new_status = "SIZE_MISMATCH"
 changed_at = "2026-10-19T20:48:48.812088+00:00"
+updated_by = "test"
+
+[["GOLDTL.0x004699c0".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "NEAR_MATCHING"
+changed_at = "2026-12-21T04:47:01.335618+00:00"
 updated_by = "test"
 ["GOLDTL.0x00495180"]
 size = 625
@@ -1059188,32 +1059194,39 @@ name = "d2_CreateElementCore"
 kind = "FUNCTION"
 symbol = "_d2_CreateElementCore"
 size = 609
-status = "SIZE_MISMATCH"
-similarity = 86.792452
-updated_by = "fix-sizes"
-updated_at = "2026-12-02T23:05:26+00:00"
+status = "NEAR_MATCHING"
+similarity = 93.224932
+updated_by = "test"
+updated_at = "2026-12-21T04:48:12+00:00"
 
 ["GOLDDETL.0x0045d2e0".verification]
-source_hash = "9c66407fa36ff7d34a0067169fffee40b2f947d8f0b4344781f448769b4b9c36"
+source_hash = "de0bb5aff2fbf9cccc0d4a0006d902f3b9eed3325287f7ad21ea95368af7030f"
 reference_hash = "01171a9d97eabe25ee19bf4b961ae60b7cca5e4951428d9a40d8619233a431e7"
 reference_size = "609"
-headers_hash = "57380b2ab6a2bde1988c16bddac03a7bfe78366f14d731144b27d99150eb66e2"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "22a1db8a8c5ec278354075ab5f72a089e9aa5f5330dca15239cd510084ace3c2"
+compiler_hash = "1ce452e11000475a959c8f4ac67b177c91616f610a0f75a97dd0b6694ed19930"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x45d2e0"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "5107ee9b33840b44a6afefbee5301c609d9431ce750606142eb65d8a3e437ce0"
-aligned_pairs = 161
+input_hash = "13aa957b6c76af077e9408edffd160aea735025467026720be870d377e321488"
+aligned_pairs = 172
 target_instructions = 176
-candidate_instructions = 195
-hunks = 10
-similarity = 86.792452
-writer = "verify"
-status = "SIZE_MISMATCH"
-measured_at = "2026-12-12T00:57:37+00:00"
+candidate_instructions = 193
+hunks = 5
+similarity = 93.224932
+status = "NEAR_MATCHING"
+writer = "test"
+measured_at = "2026-12-21T04:48:12+00:00"
+
+
+[["GOLDDETL.0x0045d2e0".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "NEAR_MATCHING"
+changed_at = "2026-12-21T04:48:12.565621+00:00"
+updated_by = "test"
 ["GOLDDETL.0x0052bf60"]
 file = "src/Develop/Units/d2.v1/d2_CreateEventBar.c"
 name = "d2_CreateEventBar"
