@@ -678080,33 +678080,33 @@ file = "src/Develop/Units/d3/d3_InterpolateObjectKeyframe.c"
 symbol = "_d3_InterpolateObjectKeyframe"
 name = "d3_InterpolateObjectKeyframe"
 kind = "FUNCTION"
-updated_by = "verify"
-updated_at = "2026-12-13T04:22:20+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T04:35:40+00:00"
 status = "NEAR_MATCHING"
-blocker = "Application code — pending per-function decompilation"
+blocker = "Tail register wall (565/599): native keeps firstFrame in ecx and walks a copy (lea eax,[ecx+0x18]) while nextFrame advances in place (add edx,0x18). Separate src walker (and src+srcNext) flips first/next registers for the whole body and rewrites dst as an offset of src (526 or 392). Indexed-field for loops drop the byte counter for a dec counter (414-433). Element-index do/while with in-place pointer walks is best."
 similarity = 91.16022
 
 ["GOLDTL.0x00445aa0".verification]
-source_hash = "f4f8d8705c5203acfcd1fdb511c1c65c7e2d0edb4645e4d099ae15ed8c3e90fa"
+source_hash = "da6b85e5c7e5538b7fca28d4add83ca3e174a7dcdeccea97bc6a2fe445d33039"
 reference_hash = "800d872cb1e4c684ec32922eb9674dd17bf0841676cf8964ea5a846e82bb588f"
 reference_size = "599"
 headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+compiler_hash = "fc7c7319600314fb0068bbfdc23ac2ab10f9dcb4a56d4d4e5b524f9c818abfe6"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x445aa0"
 context_hash = ""
 defines = "(none)"
-input_hash = "b8344c7de8ccb4e737308af582cc432859cf309b376fde7a544eae70c96f3428"
+input_hash = "17136dff41a0e5f042c7cd2575309871c535661285aae7a0483a9e839c8a2266"
 aligned_pairs = 165
 target_instructions = 181
 candidate_instructions = 181
-hunks = 13
+hunks = 12
 similarity = 91.16022
-writer = "verify"
 status = "NEAR_MATCHING"
-measured_at = "2026-12-13T04:22:20+00:00"
+writer = "test"
+measured_at = "2026-12-21T04:35:12+00:00"
 
 [["GOLDTL.0x00445aa0".status_history]]
 old_status = "STUB"
@@ -678119,6 +678119,18 @@ old_status = "SIZE_MISMATCH"
 new_status = "NEAR_MATCHING"
 changed_at = "2026-12-13T04:22:20.996353+00:00"
 updated_by = "verify"
+
+[["GOLDTL.0x00445aa0".status_history]]
+old_status = "NEAR_MATCHING"
+new_status = "SIZE_MISMATCH"
+changed_at = "2026-12-21T04:28:05.211492+00:00"
+updated_by = "test"
+
+[["GOLDTL.0x00445aa0".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "NEAR_MATCHING"
+changed_at = "2026-12-21T04:30:36.296226+00:00"
+updated_by = "test"
 ["GOLDTL.0x00605e13"]
 size = 614
 updated_by = "rehome"
@@ -821143,35 +821155,36 @@ updated_by = "test"
 ["GOLD.0x00449b20"]
 size = 599
 updated_by = "blocker"
-updated_at = "2026-12-02T01:05:43+00:00"
+updated_at = "2026-12-21T04:35:49+00:00"
 file = "src/Develop/Units/d3/d3_InterpolateObjectKeyframe.c"
 name = "d3_InterpolateObjectKeyframe"
 symbol = "_d3_InterpolateObjectKeyframe"
 kind = "FUNCTION"
 status = "NEAR_MATCHING"
 similarity = 91.16022
+blocker = "Tail register wall (565/599): native keeps firstFrame in ecx and walks a copy (lea eax,[ecx+0x18]) while nextFrame advances in place (add edx,0x18). Separate src walker (and src+srcNext) flips first/next registers for the whole body and rewrites dst as an offset of src (526 or 392). Indexed-field for loops drop the byte counter for a dec counter (414-433). Element-index do/while with in-place pointer walks is best."
 
 ["GOLD.0x00449b20".verification]
-source_hash = "f4f8d8705c5203acfcd1fdb511c1c65c7e2d0edb4645e4d099ae15ed8c3e90fa"
+source_hash = "da6b85e5c7e5538b7fca28d4add83ca3e174a7dcdeccea97bc6a2fe445d33039"
 reference_hash = "4196beb32220e56865caaa76aae0a0701c7ccb47e33a3f155502d48c1bb32e68"
 reference_size = "599"
 headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "94a7f5b485ab16f72ae9da5f6ead0300d8bbd387ac1de9dcd47cfdab0db0c8fa"
+compiler_hash = "c166bb30b973cf561d585a6fc4bd41f61de2b3a276d9237bcacb87daa6363462"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x449b20"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "648335b89dafe2fa3219398838ad0355055bc5f79d46ae69a3393641d32a3d1b"
+input_hash = "f4746fac763ef8f5ee6415ca4cf978f1a7112905ee9206d6d7410d0bdc324726"
 aligned_pairs = 165
 target_instructions = 181
 candidate_instructions = 181
-hunks = 13
+hunks = 12
 similarity = 91.16022
 status = "NEAR_MATCHING"
 writer = "test"
-measured_at = "2026-12-13T04:24:48+00:00"
+measured_at = "2026-12-21T04:35:17+00:00"
 
 [["GOLD.0x00449b20".binding_history]]
 action = "retire"
@@ -1086655,31 +1086668,31 @@ symbol = "_d3_InterpolateObjectKeyframe"
 size = 599
 status = "NEAR_MATCHING"
 similarity = 91.16022
-updated_by = "verify"
-updated_at = "2026-12-13T04:22:29+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T04:35:58+00:00"
+blocker = "Tail register wall (565/599): native keeps firstFrame in ecx and walks a copy (lea eax,[ecx+0x18]) while nextFrame advances in place (add edx,0x18). Separate src walker (and src+srcNext) flips first/next registers for the whole body and rewrites dst as an offset of src (526 or 392). Indexed-field for loops drop the byte counter for a dec counter (414-433). Element-index do/while with in-place pointer walks is best."
 
 ["GOLDDETL.0x0043d830".verification]
-source_hash = "f4f8d8705c5203acfcd1fdb511c1c65c7e2d0edb4645e4d099ae15ed8c3e90fa"
+source_hash = "da6b85e5c7e5538b7fca28d4add83ca3e174a7dcdeccea97bc6a2fe445d33039"
 reference_hash = "111aee3013a8f4d9562af4f3affd63ce831cce71678f522cca186b287e6433d3"
 reference_size = "599"
 headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "25e24a11a6cd5e355db4a8659ed904f1b50526b54c1d9327a9484b03d409319e"
+compiler_hash = "fc7c7319600314fb0068bbfdc23ac2ab10f9dcb4a56d4d4e5b524f9c818abfe6"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x43d830"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "8f98320e91933c6afa9aa0f3a474ad8880e772ff709f6b5d147eb4fdfd022645"
+input_hash = "2155b5bbc74cf68f9eb013b98080f5d8e6beb3871c5cadefe9cebbc2756bd4c6"
 aligned_pairs = 165
 target_instructions = 181
 candidate_instructions = 181
-hunks = 13
+hunks = 12
 similarity = 91.16022
-writer = "verify"
 status = "NEAR_MATCHING"
-measured_at = "2026-12-13T04:22:29+00:00"
-
+writer = "test"
+measured_at = "2026-12-21T04:35:22+00:00"
 
 [["GOLDDETL.0x0043d830".status_history]]
 old_status = "SIZE_MISMATCH"
