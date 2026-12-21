@@ -303,8 +303,8 @@ float* d3_BuildFloorChunkBounds(char* floor, char* chunk, int gridX, int gridY)
 	t[0] = *(float*) 0xfbb8e0 * fy0 + q[0];
 	t[1] = *(float*) 0xfbb8e4 * fy0 + q[1];
 	t[2] = *(float*) 0xfbb8e8 * fy0 + q[2];
-	*(float*) 0x633508 = zv[0] + t[0];
 	*(float*) 0x63350c = zv[1] + t[1];
+	*(float*) 0x633508 = zv[0] + t[0];
 	*(float*) 0x633510 = zv[2] + t[2];
 	t[0] = *(float*) 0xfbb8e0 * fy1 + q[0];
 	t[1] = *(float*) 0xfbb8e4 * fy1 + q[1];
@@ -339,8 +339,8 @@ float* d3_BuildFloorChunkBounds(char* floor, char* chunk, int gridX, int gridY)
 	t[0] = *(float*) 0xfbb8e0 * fy0 + q[0];
 	t[1] = *(float*) 0xfbb8e4 * fy0 + q[1];
 	t[2] = *(float*) 0xfbb8e8 * fy0 + q[2];
-	*(float*) 0x633648 = zv[0] + t[0];
 	*(float*) 0x63364c = zv[1] + t[1];
+	*(float*) 0x633648 = zv[0] + t[0];
 	*(float*) 0x633650 = zv[2] + t[2];
 	t[0] = *(float*) 0xfbb8e0 * fy1 + q[0];
 	t[1] = *(float*) 0xfbb8e4 * fy1 + q[1];
@@ -350,8 +350,8 @@ float* d3_BuildFloorChunkBounds(char* floor, char* chunk, int gridX, int gridY)
 	*(float*) 0x6336a0 = zv[2] + t[2];
 	t[0] = *(float*) 0xfbb8e0 * fy1 + q[0];
 	t[1] = *(float*) 0xfbb8e4 * fy1 + q[1];
-	t[2] = *(float*) 0xfbb8e8 * fy1 + q[2];
 	*(float*) 0x6336e8 = zv[0] + t[0];
+	t[2] = *(float*) 0xfbb8e8 * fy1 + q[2];
 	*(float*) 0x6336ec = zv[1] + t[1];
 	*(float*) 0x6336f0 = zv[2] + t[2];
 	return (float*) 0x6334b8;

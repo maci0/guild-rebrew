@@ -185,9 +185,9 @@ void d3_InitShadowSystem(
 	*(float*) 0xfb9210 = 0.0f;
 	*(float*) 0xfb920c = 1.0f;
 	*(float*) 0xfb9240 = 1.0f;
-	*(float*) 0xfb9214 = 0.0f;
-	*(float*) 0xfb9244 = 1.0f;
 	*(float*) 0xfb9248 = 1.0f;
+	*(float*) 0xfb9244 = 1.0f;
+	*(float*) 0xfb9214 = 0.0f;
 	*(float*) 0xfb924c = 0.0f;
 	*(float*) 0xfb9250 = 0.0f;
 	*(float*) 0xfb9254 = 0.0f;

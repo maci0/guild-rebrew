@@ -82,9 +82,9 @@ char* d3_TransformMorphBoundsCorners(char* object, char* mesh, float* matrix)
 		corners[7][2] = high[2];
 		corners[5][1] = low[1];
 		corners[6][0] = low[0];
-		corners[6][1] = high[1];
-		corners[7][0] = high[0];
 		corners[7][1] = high[1];
+		corners[7][0] = high[0];
+		corners[6][1] = high[1];
 		point = corners[0];
 		output = *(char**) mesh + *(int*) (mesh + 8) * 0x50;
 		for (i = 8; i != 0; i--, point += 4, output += 0x50) {

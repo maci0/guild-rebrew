@@ -58,6 +58,7 @@ typedef struct {
 
 char d3_CollectPolyScreenCorners(char* node, D3_TEXTURE_CORNER_BOUNDS* out)
 {
+    int result;
 	D3_TEXTURE_CORNER_BOUNDS* out_local = out;
 	char* obj;
 	char* mesh;
@@ -74,7 +75,8 @@ char d3_CollectPolyScreenCorners(char* node, D3_TEXTURE_CORNER_BOUNDS* out)
 
 	obj = *(char**) (node + 0x1cc);
 	if (obj == 0) {
-		return 1;
+		result = 1;
+		goto done;
 	}
 	mesh = *(char**) (obj + 0x10);
 	texs = *(int**) (obj + 0x14);
@@ -87,12 +89,14 @@ char d3_CollectPolyScreenCorners(char* node, D3_TEXTURE_CORNER_BOUNDS* out)
 		}
 	}
 	if (i >= count) {
-		return 1;
+		result = 1;
+		goto done;
 	}
 	n = *(int*) (obj + 0x0c);
 	poly = *(CornerPoly**) (obj + 0x04);
 	if (n <= 0) {
-		return 1;
+		result = 1;
+		goto done;
 	}
 	for (; n != 0; n--, poly++) {
 		if ((poly->flags24 & 0x80) != 0 && (poly->flags26 & 2) == 0 && poly->tex == target) {
@@ -141,7 +145,9 @@ char d3_CollectPolyScreenCorners(char* node, D3_TEXTURE_CORNER_BOUNDS* out)
 			target = saved;
 		}
 	}
-	return 1;
+	result = 1;
+done:
+	return result;
 }
 
 #include <math.h>
