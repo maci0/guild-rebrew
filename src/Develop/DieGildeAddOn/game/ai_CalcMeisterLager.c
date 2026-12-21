@@ -135,7 +135,7 @@ void ai_CalcMeisterLager(char* meister)
 			f = ((BUILDING_RECORD*) bld)->ai_budget_allowance * 3.90625e-06f;
 		}
 		f = f * 0.5f + 0.25f;
-		if (ai_ResourceCount != 0) {
+		if (ai_ResourceRequestCount != 0) {
 			if (ai_ProductionGoodsCount != 0) {
 				if (g_100b0f4 * g_100b0e0 * f > (1.0f - f) * g_100d10c * g_100d0f4) {
 					ai_MeisterTradeFernEinkauf(meister, warehouse);
@@ -152,7 +152,7 @@ void ai_CalcMeisterLager(char* meister)
 			ai_RebalanceCityStock(meister, warehouse);
 		}
 		if (ai_MeisterDebugState.owner == *(char**) (meister + 0x16c)) {
-			for (i = 0; ai_MeisterDebugState.count < 4 && i < ai_ResourceCount; i++) {
+			for (i = 0; ai_MeisterDebugState.count < 4 && i < ai_ResourceRequestCount; i++) {
 				ai_MeisterDebugState.lights[ai_MeisterDebugState.count] = ai_ResourceRequests[i];
 				ai_MeisterDebugState.count++;
 			}

@@ -31,7 +31,7 @@ void ai_PlanResourceRestock(int building, char* pkt)
 	int want;
 	int i;
 
-	for (i = 0; i < ai_ResourceCount; i++) {
+	for (i = 0; i < ai_ResourceRequestCount; i++) {
 		if ((ai_ResourceRequests[i].flags & 0x20) == 0 && (ai_ResourceRequests[i].flags & 0x200) == 0 &&
 			ai_ResourceRequests[i].allocated == 0 &&
 			ai_ResourceRequests[i].stock < gm_GetStorageSlotCapacity(pkt, ai_ResourceRequests[i].goods_id) / 4) {

@@ -133,13 +133,13 @@ void ai_CalcMeisterDiebe(Master47de* master)
 		goto common;
 	}
 	ai_ProductionGoodsCount = 0;
-	ai_ResourceCount = 0;
+	ai_ResourceRequestCount = 0;
 	ai_CollectGoodsResources((int) meister, (int) objekt_handle);
 	ai_PlanMeisterSupplies((int) meister, (int) objekt_handle, *(int*) (meister->home_building.s32 + 0x39));
 	ai_ArmMeisterWorkers((int) meister, (int) objekt_handle);
 	if (ai_MeisterDebugState.owner == meister->home_building.s32 && ai_TrackedGoodPlanCount < 4) {
 		j = 0;
-		ressourcen_zahl = ai_ResourceCount;
+		ressourcen_zahl = ai_ResourceRequestCount;
 		ressourcen_zeiger = (unsigned char*) ai_ResourceRequests;
 		do {
 			if (j >= ressourcen_zahl) {

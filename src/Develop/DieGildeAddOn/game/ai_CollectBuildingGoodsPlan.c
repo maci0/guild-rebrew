@@ -89,11 +89,11 @@ void ai_CollectBuildingGoodsPlan(ENTITY_SLOT* entity, OBJECT_INSTANCE* prod, cha
 		goodsSlot = gm_NextEntityQueryMatch();
 	}
 
-	ai_ResourceCount = 0;
+	ai_ResourceRequestCount = 0;
 	for (i = 0; i < ai_ProductionGoodsCount; i++) {
 		for (j = 0; j < 4; j++) {
 			if (((OBJECT_PROTOTYPE*) lpObjektePROT)[ai_ProductionGoodsPlans[i].goods_id].ingredient_ids[j] != 0) {
-				for (k = 0; k < ai_ResourceCount; k++) {
+				for (k = 0; k < ai_ResourceRequestCount; k++) {
 					if (ai_ResourceRequests[k].goods_id ==
 						((OBJECT_PROTOTYPE*) lpObjektePROT)[ai_ProductionGoodsPlans[i].goods_id].ingredient_ids[j]) {
 						ai_ProductionGoodsPlans[i].building_indices[j] = k;
@@ -101,23 +101,23 @@ void ai_CollectBuildingGoodsPlan(ENTITY_SLOT* entity, OBJECT_INSTANCE* prod, cha
 					}
 				}
 				if (ai_ProductionGoodsPlans[i].building_indices[j] == -1) {
-					if (ai_ResourceCount >= 0x80) {
+					if (ai_ResourceRequestCount >= 0x80) {
 						return;
 					}
-					ai_ResourceRequests[ai_ResourceCount].goods_id =
+					ai_ResourceRequests[ai_ResourceRequestCount].goods_id =
 						((OBJECT_PROTOTYPE*) lpObjektePROT)[ai_ProductionGoodsPlans[i].goods_id].ingredient_ids[j];
-					ai_ResourceRequests[ai_ResourceCount].parent_index = -1;
-					ai_ResourceRequests[ai_ResourceCount].supplier = 0;
-					ai_ResourceRequests[ai_ResourceCount].unk_10 = 0;
-					ai_ResourceRequests[ai_ResourceCount].requested = 0;
-					ai_ResourceRequests[ai_ResourceCount].unk_18 = 0;
-					ai_ResourceRequests[ai_ResourceCount].price = -1.0e10f;
-					ai_ResourceRequests[ai_ResourceCount].allocated = 0;
-					ai_ResourceRequests[ai_ResourceCount].stock = 0;
-					ai_ResourceRequests[ai_ResourceCount].state_30 = 0x21;
-					ai_ResourceRequests[ai_ResourceCount].flags = 0;
-					ai_ProductionGoodsPlans[i].building_indices[j] = ai_ResourceCount;
-					ai_ResourceCount++;
+					ai_ResourceRequests[ai_ResourceRequestCount].parent_index = -1;
+					ai_ResourceRequests[ai_ResourceRequestCount].supplier = 0;
+					ai_ResourceRequests[ai_ResourceRequestCount].unk_10 = 0;
+					ai_ResourceRequests[ai_ResourceRequestCount].requested = 0;
+					ai_ResourceRequests[ai_ResourceRequestCount].unk_18 = 0;
+					ai_ResourceRequests[ai_ResourceRequestCount].price = -1.0e10f;
+					ai_ResourceRequests[ai_ResourceRequestCount].allocated = 0;
+					ai_ResourceRequests[ai_ResourceRequestCount].stock = 0;
+					ai_ResourceRequests[ai_ResourceRequestCount].state_30 = 0x21;
+					ai_ResourceRequests[ai_ResourceRequestCount].flags = 0;
+					ai_ProductionGoodsPlans[i].building_indices[j] = ai_ResourceRequestCount;
+					ai_ResourceRequestCount++;
 				}
 			}
 		}
@@ -125,7 +125,7 @@ void ai_CollectBuildingGoodsPlan(ENTITY_SLOT* entity, OBJECT_INSTANCE* prod, cha
 
 	kind = ((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) entity->home_building.p].category;
 	if (kind == 0xe || kind == 8 || kind == 0x20) {
-		for (i = 0; i < ai_ResourceCount; i++) {
+		for (i = 0; i < ai_ResourceRequestCount; i++) {
 			if (ai_ResourceRequests[i].goods_id == 0x1c7 || ai_ResourceRequests[i].goods_id == 0x1c4 ||
 				ai_ResourceRequests[i].goods_id == 0x1c5 || ai_ResourceRequests[i].goods_id == 0x1c6 ||
 				ai_ResourceRequests[i].goods_id == 0x2af || ai_ResourceRequests[i].goods_id == 0x2b0) {
@@ -189,7 +189,7 @@ void ai_CollectBuildingGoodsPlan(ENTITY_SLOT* entity, OBJECT_INSTANCE* prod, cha
 
 	kind = ((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) entity->home_building.p].category;
 	if (kind == 0x1d || kind == 0x1f) {
-		for (i = 0; i < ai_ResourceCount; i++) {
+		for (i = 0; i < ai_ResourceRequestCount; i++) {
 			if (ai_ResourceRequests[i].goods_id == 0x225 || ai_ResourceRequests[i].goods_id == 0x226 ||
 				ai_ResourceRequests[i].goods_id == 0x227 || ai_ResourceRequests[i].goods_id == 0x293 ||
 				ai_ResourceRequests[i].goods_id == 0x294 || ai_ResourceRequests[i].goods_id == 0x295) {
@@ -220,7 +220,7 @@ void ai_CollectBuildingGoodsPlan(ENTITY_SLOT* entity, OBJECT_INSTANCE* prod, cha
 		}
 	}
 
-	for (i = 0; i < ai_ResourceCount; i++) {
+	for (i = 0; i < ai_ResourceRequestCount; i++) {
 		for (k = 0; k < ai_ProductionGoodsCount; k++) {
 			if (ai_ResourceRequests[i].goods_id == ai_ProductionGoodsPlans[k].goods_id) {
 				ai_ResourceRequests[i].parent_index = k;
@@ -240,7 +240,7 @@ void ai_CollectBuildingGoodsPlan(ENTITY_SLOT* entity, OBJECT_INSTANCE* prod, cha
 		ai_ProductionGoodsPlans[i].capacity = gm_eval_SlotVoll(craft, ai_ProductionGoodsPlans[i].goods_id, 0xf4240);
 	}
 
-	for (i = 0; i < ai_ResourceCount; i++) {
+	for (i = 0; i < ai_ResourceRequestCount; i++) {
 		goodsSlot = gm_QueryEntities(((OBJECT_INSTANCE*) craft)->children, 1, 0, ai_ResourceRequests[i].goods_id);
 		if (goodsSlot == 0) {
 			ai_ResourceRequests[i].stock = 0;
@@ -280,7 +280,7 @@ void ai_CollectBuildingGoodsPlan(ENTITY_SLOT* entity, OBJECT_INSTANCE* prod, cha
 					ai_ProductionGoodsPlans[j].amount += st.quantities[i];
 				}
 			}
-			for (j = 0; j < ai_ResourceCount; j++) {
+			for (j = 0; j < ai_ResourceRequestCount; j++) {
 				if (id == ai_ResourceRequests[j].goods_id) {
 					ai_ResourceRequests[j].allocated += st.quantities[i];
 				}
@@ -293,7 +293,7 @@ void ai_CollectBuildingGoodsPlan(ENTITY_SLOT* entity, OBJECT_INSTANCE* prod, cha
 						ai_ProductionGoodsPlans[i].amount += ((int*) (action + 0xdc))[j];
 					}
 				}
-				for (i = 0; i < ai_ResourceCount; i++) {
+				for (i = 0; i < ai_ResourceRequestCount; i++) {
 					if (((unsigned short*) (action + 0xd6))[j] == ai_ResourceRequests[i].goods_id) {
 						ai_ResourceRequests[i].allocated += ((int*) (action + 0xdc))[j];
 					}
@@ -306,7 +306,7 @@ void ai_CollectBuildingGoodsPlan(ENTITY_SLOT* entity, OBJECT_INSTANCE* prod, cha
 	if (kind == 8 || kind == 0xe) {
 		for (action = he_StartHandlungSearch(2, 0, 0x14, 3, *(int*) (entity->home_building.p + 1)); action != 0;
 			 action = he_fn_Handlung()) {
-			for (i = 0; i < ai_ResourceCount; i++) {
+			for (i = 0; i < ai_ResourceRequestCount; i++) {
 				if (ai_ResourceRequests[i].goods_id != (int) *(unsigned short*) (action + 0xae)) {
 					continue;
 				}
@@ -321,7 +321,7 @@ void ai_CollectBuildingGoodsPlan(ENTITY_SLOT* entity, OBJECT_INSTANCE* prod, cha
 	if (kind == 8) {
 		for (action = he_StartHandlungSearch(2, 0, 0x15, 3, *(int*) (entity->home_building.p + 1)); action != 0;
 			 action = he_fn_Handlung()) {
-			for (i = 0; i < ai_ResourceCount; i++) {
+			for (i = 0; i < ai_ResourceRequestCount; i++) {
 				if (ai_ResourceRequests[i].goods_id != (int) *(unsigned short*) (action + 0xae)) {
 					continue;
 				}
@@ -336,7 +336,7 @@ void ai_CollectBuildingGoodsPlan(ENTITY_SLOT* entity, OBJECT_INSTANCE* prod, cha
 	if (kind == 0x1d || kind == 0x1f) {
 		for (action = he_StartHandlungSearch(2, 0, 0x8c, 3, *(int*) (entity->home_building.p + 1)); action != 0;
 			 action = he_fn_Handlung()) {
-			for (i = 0; i < ai_ResourceCount; i++) {
+			for (i = 0; i < ai_ResourceRequestCount; i++) {
 				if (ai_ResourceRequests[i].goods_id != (int) ((HE_ACTION_RECORD*) action)->f_ac.u16) {
 					continue;
 				}
@@ -361,7 +361,7 @@ void ai_CollectBuildingGoodsPlan(ENTITY_SLOT* entity, OBJECT_INSTANCE* prod, cha
 		}
 	}
 
-	for (i = 0; i < ai_ResourceCount; i++) {
+	for (i = 0; i < ai_ResourceRequestCount; i++) {
 		if (ai_ResourceRequests[i].parent_index != -1) {
 			for (j = 0; j < ai_ProductionGoodsCount; j++) {
 				if (ai_ResourceRequests[i].goods_id == ai_ProductionGoodsPlans[j].goods_id) {

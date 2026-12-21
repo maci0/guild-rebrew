@@ -91,7 +91,7 @@ void ai_CalcMeisterRaeuber(Master47de* master)
 	res = gm_QueryEntities(*(int*) (meister->home_building.p + 0x5d), 2, 6, 0, 0x116);
 	if (res != 0) {
 		ai_ProductionGoodsCount = 0;
-		ai_ResourceCount = 0;
+		ai_ResourceRequestCount = 0;
 		ai_CollectGoodsResources((char*) meister, res);
 		ai_PlanMeisterSupplies((char*) meister, res, *(int*) (meister->home_building.p + 0x39));
 		ai_ArmMeisterWorkers((char*) meister, res);

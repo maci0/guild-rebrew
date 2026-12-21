@@ -59,7 +59,6 @@ int ai_MeisterTradeAbortFlag = 0;
 int ai_NextTurnEntityIndex = 0;
 int ai_ProductionGoodsCount = 0;
 char ai_ProductionGoodsPlans[1] = {0};
-int ai_ResourceCount = 0;
 int ai_ResourceRequestCount = 0;
 char ai_ResourceRequests[1] = {0};
 const char ai_SlotSearchStepTable[1] = {0};

@@ -74,7 +74,7 @@ extern int gm_GameTimeHour;
 extern int gm_GameTimeSliceDword;
 extern short gm_GameTimeTailWord;
 extern int ai_ProductionGoodsCount;
-extern int ai_ResourceCount;
+extern int ai_ResourceRequestCount;
 extern LightState ai_MeisterDebugState;
 extern int ai_MeisterHelperCount;
 
@@ -169,7 +169,7 @@ void ai_RunResourceMaster(Master47de* master)
 			for (i = 4; i != 0; i--) {
 				if (*(int*) q >= 0 && ai_ResourceRequests[*(int*) q].parent_index >= 0) {
 					ai_ProductionGoodsPlans[ai_ResourceRequests[*(int*) q].parent_index].flags |= 4;
-					for (j = 0; j < ai_ResourceCount; j++) {
+					for (j = 0; j < ai_ResourceRequestCount; j++) {
 						if (ai_ProductionGoodsPlans[ai_ResourceRequests[*(int*) q].parent_index].goods_id ==
 							ai_ResourceRequests[j].goods_id) {
 							ai_ResourceRequests[j].flags |= 4;

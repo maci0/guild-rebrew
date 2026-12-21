@@ -55,7 +55,8 @@ void ai_ArmMeisterWorkers(char* meister_entity, char* supply_slot)
 			worker_item_type = worker_item->type.u16;
 			*(int*) (equipment_id_cursor - 4) = worker_item_type;
 			if (worker_item_type != 0) {
-				for (request_index = 0; !request_match_found && request_index < ai_ResourceCount; request_index++) {
+				for (request_index = 0; !request_match_found && request_index < ai_ResourceRequestCount;
+					 request_index++) {
 					if (*(int*) ((int) &ai_ResourceRequests + request_index * 0x40) == *(int*) equipment_id_cursor) {
 						selected_request = request_row_cursor;
 						request_match_found = 1;
@@ -73,7 +74,8 @@ void ai_ArmMeisterWorkers(char* meister_entity, char* supply_slot)
 				worker_item_type = worker_item->type.u16;
 				*(int*) (equipment_id_cursor - 4) = worker_item_type;
 				if (worker_item_type != 0) {
-					for (request_index = 0; !request_match_found && request_index < ai_ResourceCount; request_index++) {
+					for (request_index = 0; !request_match_found && request_index < ai_ResourceRequestCount;
+						 request_index++) {
 						if (*(int*) ((int) &ai_ResourceRequests + request_index * 0x40) ==
 							*(int*) equipment_id_cursor) {
 							selected_request = request_row_cursor;

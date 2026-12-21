@@ -42,7 +42,6 @@ typedef struct {
 	int x20;   /* +0x20 */
 } Req;         /* 0x24 */
 
-
 extern LightState ai_MeisterDebugState;
 /* clang-format off */
 extern char* lpObjektePROT; /* +0x41 stride goods records: type byte, name */
@@ -343,9 +342,9 @@ done:
 			}
 		}
 	}
-	if (ai_ResourceCount > 0) {
+	if (ai_ResourceRequestCount > 0) {
 		wp = (char*) ai_ResourceRequests + 4;
-		for (i = ai_ResourceCount; i != 0; i--, wp += 0x40) {
+		for (i = ai_ResourceRequestCount; i != 0; i--, wp += 0x40) {
 			val = *(int*) (wp + 0x38);
 			if (((val & 0x20) || (val & 0x200)) && (val & 0x10) && *(int*) wp >= 0) {
 				ai_ProductionGoodsPlans[*(int*) wp].flags |= 0x10;

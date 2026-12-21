@@ -39,7 +39,7 @@ typedef struct {
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 /* clang-format on */
 
-extern char g_100b0c4[];            /* resource entry table, stride 0x40 */
+extern char g_100b0c4[]; /* resource entry table, stride 0x40 */
 extern char g_100b0e8[];
 extern LightState ai_MeisterDebugState; /* owner production building */
 /* clang-format off */
@@ -385,7 +385,7 @@ after_start:
 			prod->flags &= ~8;
 		}
 	}
-	for (i = 0; i < ai_ResourceCount; i++) {
+	for (i = 0; i < ai_ResourceRequestCount; i++) {
 		res = (Res483f20*) ((char*) g_100b0c4 + i * 0x40);
 		if ((res->flags & 0x400) != 0 && (res->flags & 0x10) != 0 && res->id >= 0) {
 			ai_ProductionGoodsPlans[res->id].flags |= 0x10;

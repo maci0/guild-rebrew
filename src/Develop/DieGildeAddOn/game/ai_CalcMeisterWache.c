@@ -74,7 +74,7 @@ void ai_CalcMeisterWache(Master47de* master)
 	res = gm_QueryEntities(*(int*) (meister->home_building.s32 + 0x5d), 2, 6, 0, 0x2a);
 	if (res != 0) {
 		ai_ProductionGoodsCount = 0;
-		ai_ResourceCount = 0;
+		ai_ResourceRequestCount = 0;
 		ai_CollectGoodsResources((char*) meister, res);
 		ai_PlanMeisterSupplies((char*) meister, res, *(int*) (meister->home_building.s32 + 0x39));
 		ai_ArmMeisterWorkers((char*) meister, res);

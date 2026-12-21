@@ -162,7 +162,7 @@ typedef struct {
 } Stock;
 
 extern unsigned char gm_ActiveTownIndex;
-extern int ai_ResourceCount, ai_ProductionGoodsCount;
+extern int ai_ResourceRequestCount, ai_ProductionGoodsCount;
 extern unsigned char* lpGebaeudePROT;
 typedef struct BuildingRow489a70 {
 	unsigned char kind;
@@ -254,7 +254,7 @@ int ai_MeisterTrade(char* besitzer, char* anfrage)
 	}
 
 	/* 0x002d-0x00b0: producer records holding more than a third of demand */
-	for (i = 0; i < ai_ResourceCount; i++) {
+	for (i = 0; i < ai_ResourceRequestCount; i++) {
 		int qty;
 		produzent = (Prod*) PRODUCER_TABLE_BASE + i;
 		if ((produzent->flags & 6) != 0) {
@@ -411,7 +411,7 @@ int ai_MeisterTrade(char* besitzer, char* anfrage)
 	gm_CollectBuildingStock(((ENTITY_SLOT*) besitzer)->home_building.p, &v.s3, 0);
 
 	/* 0x03a7-0x0420: drop producer requests already being handled */
-	for (i = 0; i < ai_ResourceCount; i++) {
+	for (i = 0; i < ai_ResourceRequestCount; i++) {
 		produzent = (Prod*) PRODUCER_TABLE_BASE + i;
 		if ((produzent->flags & 6) == 0) {
 			continue;
@@ -726,7 +726,7 @@ next_request:
 		}
 		gefunden = 0;
 		produzent = (Prod*) PRODUCER_TABLE_BASE;
-		for (j = 0; j < ai_ResourceCount && gefunden == 0; j++, produzent++) {
+		for (j = 0; j < ai_ResourceRequestCount && gefunden == 0; j++, produzent++) {
 			if (produzent->object_id == id) {
 				gefunden = 1;
 			}
@@ -790,7 +790,7 @@ next_request:
 			}
 			gefunden = 0;
 			produzent = (Prod*) PRODUCER_TABLE_BASE;
-			for (j = 0; j < ai_ResourceCount && gefunden == 0; j++, produzent++) {
+			for (j = 0; j < ai_ResourceRequestCount && gefunden == 0; j++, produzent++) {
 				if (produzent->object_id == id) {
 					gefunden = 1;
 				}
@@ -893,7 +893,7 @@ next_request:
 	}
 	if (anzahl < 3) {
 		for (i = 0; anzahl < 3; i++) {
-			if (i >= ai_ResourceCount) {
+			if (i >= ai_ResourceRequestCount) {
 				break;
 			}
 			produzent = (Prod*) PRODUCER_TABLE_BASE + i;
@@ -978,7 +978,7 @@ next_request:
 	anzahl = 0;
 	n = 0;
 	for (i = 0, produzent = (Prod*) PRODUCER_TABLE_BASE; n < 3; i++, produzent++) {
-		if (i >= ai_ResourceCount) {
+		if (i >= ai_ResourceRequestCount) {
 			break;
 		}
 		if (produzent->f14 == 0) {

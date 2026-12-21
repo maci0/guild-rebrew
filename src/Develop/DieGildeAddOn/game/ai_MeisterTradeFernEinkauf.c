@@ -8,7 +8,7 @@
 #include <stdio.h>
 #include <string.h>
 extern float g_100b0e0;
-extern int g_100b0f4, ai_TradeCartCount, ai_ResourceCount, ai_ProductionGoodsCount;
+extern int g_100b0f4, ai_TradeCartCount, ai_ResourceRequestCount, ai_ProductionGoodsCount;
 extern void* ai_TradeCartList[16];
 typedef struct {
 	int goods_count;
@@ -235,7 +235,7 @@ int ai_MeisterTradeFernEinkauf(ENTITY_SLOT* meister, OBJECT_INSTANCE* warehouse)
 		}
 		pPtr = (char*) (FERN_RESOURCE_BASE + i * 0x40 + 0x34);
 		while (1) {
-			if (i >= ai_ResourceCount) {
+			if (i >= ai_ResourceRequestCount) {
 				break;
 			}
 			if (!(*(float*) (pPtr - 0x14) <= 0.0f)) {

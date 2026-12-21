@@ -25,7 +25,7 @@ void ai_PlanMeisterSupplies(ENTITY_RECORD* entity, unsigned int unused, int budg
 			((ENTITY_RECORD*) gm_EntitySlotTable)[i].role_flags[0] != 0) {
 			q = gm_QueryEntities(((ENTITY_RECORD*) gm_EntitySlotTable)[i].object_list, 1, 4, 0xc);
 			if (q == 0) {
-				for (k = 0; k < ai_ResourceCount; k++) {
+				for (k = 0; k < ai_ResourceRequestCount; k++) {
 					if (ai_ResourceRequests[k].goods_id == ai_WeaponGoodsIds[0]) {
 						ai_ResourceRequests[k].requested++;
 						ai_ResourceRequests[k].flags |= 2;
@@ -42,7 +42,7 @@ void ai_PlanMeisterSupplies(ENTITY_RECORD* entity, unsigned int unused, int budg
 					}
 					ai_WeaponGoodsIds[j] = q->type.u16;
 					if (ai_WeaponGoodsIds[j] != 0) {
-						for (k = 0; !found && k < ai_ResourceCount; k++) {
+						for (k = 0; !found && k < ai_ResourceRequestCount; k++) {
 							if (ai_ResourceRequests[k].goods_id == ai_WeaponGoodsIds[j + 1]) {
 								ai_ResourceRequests[k].requested++;
 								ai_ResourceRequests[k].flags |= 2;
@@ -60,7 +60,7 @@ void ai_PlanMeisterSupplies(ENTITY_RECORD* entity, unsigned int unused, int budg
 						}
 						ai_ArmorGoodsIds[j] = q->type.u16;
 						if (ai_ArmorGoodsIds[j] != 0) {
-							for (k = 0; !found && k < ai_ResourceCount; k++) {
+							for (k = 0; !found && k < ai_ResourceRequestCount; k++) {
 								if (ai_ResourceRequests[k].goods_id == ai_ArmorGoodsIds[j + 1]) {
 									ai_ResourceRequests[k].requested++;
 									ai_ResourceRequests[k].flags |= 2;
@@ -74,7 +74,7 @@ void ai_PlanMeisterSupplies(ENTITY_RECORD* entity, unsigned int unused, int budg
 			}
 		}
 	}
-	for (i = 0; i < ai_ResourceCount; i++) {
+	for (i = 0; i < ai_ResourceRequestCount; i++) {
 		if (ai_ResourceRequests[i].requested != 0) {
 			found = 0;
 			k = 0;
@@ -120,7 +120,7 @@ void ai_PlanMeisterSupplies(ENTITY_RECORD* entity, unsigned int unused, int budg
 	}
 	sum = 0;
 	for (k = 0; ai_WeaponGoodsIds[k] != 0; k++) {
-		for (i = 0; i < ai_ResourceCount; i++) {
+		for (i = 0; i < ai_ResourceRequestCount; i++) {
 			if (ai_WeaponGoodsIds[k] == ai_ResourceRequests[i].goods_id && ai_ResourceRequests[i].requested != 0) {
 				while (ai_ResourceRequests[i].requested > 0 &&
 					   ai_ResourceRequests[i].requested * ai_ResourceRequests[i].price + (float) sum > (float) budget) {
@@ -131,7 +131,7 @@ void ai_PlanMeisterSupplies(ENTITY_RECORD* entity, unsigned int unused, int budg
 		}
 	}
 	for (k = 0; ai_ArmorGoodsIds[k] != 0; k++) {
-		for (i = 0; i < ai_ResourceCount; i++) {
+		for (i = 0; i < ai_ResourceRequestCount; i++) {
 			if (ai_ArmorGoodsIds[k] == ai_ResourceRequests[i].goods_id && ai_ResourceRequests[i].requested != 0) {
 				while (ai_ResourceRequests[i].requested > 0 &&
 					   ai_ResourceRequests[i].requested * ai_ResourceRequests[i].price + (float) sum > (float) budget) {
