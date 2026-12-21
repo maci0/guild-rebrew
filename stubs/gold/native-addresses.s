@@ -234,3 +234,8 @@
 .set _d2_WinIconsResourceId, 0x5fe734
 .globl _str_MOUSE_CURSOR
 .set _str_MOUSE_CURSOR, 0x5fe988
+# Gold 0x43beac stores the model sentinel. 0x447cd9 and 0x447cf7 access the selected node.
+.globl _d3_ModelListSentinel
+.set _d3_ModelListSentinel, 0xfc4a40
+.globl _d3_DebugSelectedNode
+.set _d3_DebugSelectedNode, 0xfba944
