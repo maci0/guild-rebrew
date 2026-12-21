@@ -167650,10 +167650,10 @@ measured_at = "2026-12-12T00:55:22+00:00"
 ["GOLDTL.0x00420210"]
 size = 791
 status = "SIZE_MISMATCH"
-blocker = "Induction base is track+0x110 instead of native track+0x118 (native addresses target_volume as [esi], 4 uses; this C puts fade_start_ms there, 2 uses), net +2 bytes. Not chosen by use count: removing the mode-2 block moves the base to +0x124 (next), dropping the mode-2 target_volume divide moves it to +0x10c; removing single statements elsewhere leaves +0x110. The c2 base selection rule is not derived; see .scratch/sr-patterns/cg-flow.md. Rechecked under msvc-6.0-sp5-pp (the client profile, rebrew test): the same +0x110 base and 793/791 bytes; a pointer loop (821), a counted pointer loop (804), indexed msx_Tracks[i] access and moving fade_volume = 0 above the mode-2 divide (793) do not help."
+blocker = "793/791 bytes. Only difference is the track walker bias: native esi = element+0x118 (target_volume at [esi]), ours element+0x110 (fade_start_ms at [esi]); field reference counts are identical. Pointer loops (821 B), msx_Tracks + i, and a counted pointer walk (804 B) were worse or inert."
 blocker_delta = 2
 updated_by = "blocker"
-updated_at = "2026-12-18T05:19:06+00:00"
+updated_at = "2026-12-21T12:12:02+00:00"
 file = "src/Develop/Units/Msx/msx_UpdateTracks.c"
 symbol = "_msx_UpdateTracks"
 kind = "FUNCTION"
@@ -643080,12 +643080,12 @@ size = 4389
 note = "Goal70 native-only role mapping: Interactive family-tree panel controller. Original identifier and source-unit placement remain unresolved; retain the address placeholder. Loads Special\\Stammbaum, resolves the selected person and related family IDs, builds clickable ancestor/spouse/child panels with portraits/names, draws the relationship layout, and navigates to a selected person through5d1790/Gold5c5460. The local arrays track up to6 sibling candidates and5 child candidates. Complete executable extent 4389 bytes; inventory span 4389 bytes, with alignment kept separate. Related Gold native body 0x5c42a0 (4542 executable bytes) is supported by complete native/Kuna role comparison and paired resources; its source, full operands and selected provider remain unverified. Gold has153 more executable bytes, a0x430 stack frame versus TL0x438, and compact UI coordinate/layout accesses. Complete paired native/Kuna behavior supports the counterpart, not a shared compiled-body or callee-provider proof. Stock LIBCMT miss is inconclusive for other libraries; partial FLIRT failure-helper collisions are rejected using the complete game/UI body. No C source, comparison verdict, storage owner or raw-link provider is registered. Evidence .scratch/goal70/no-source-large/manifest.json and REPORT.md; reviewed boundary repair is recorded separately."
 name = "d2_RunStammbaumDialog"
 updated_by = "blocker"
-updated_at = "2026-12-21T11:03:54+00:00"
+updated_at = "2026-12-21T12:08:46+00:00"
 file = "src/Develop/Units/d2.v1/d2_RunStammbaumDialog.c"
 symbol = "_d2_RunStammbaumDialog"
 kind = "FUNCTION"
 status = "SIZE_MISMATCH"
-blocker = "4402/4389 bytes. Native root lookup spills at +0x14, candidate at +0x10, before later tree-slot drift. Register hint leaves agreement unchanged. A branch inversion that narrows the GoldTL size gap loses German Gold bytes. Earlier measurements and experiments: Committed source measures 4402/4389 bytes (similarity 72.68). label block gate blocked after rounds 14 and 15: the object's scalar map differs from native's (n3 spill at +0x20 against native +0x0c, rows2 home +0x10 against +0x20, count +0x28 against +0x30), so the declaration set does not reproduce the reference coloring even where the instruction stream agrees. Native's roles (rows2 in ebp untouched, n3 in edi with home 0x1c, text in ebx, t0 at frame 0x00) are unreachable: plain address escapes fold, only volatile reads survive and they either leave t0 in edi and evict ebp for the id scaling or home t0 from entry and move the pre-block from 0x289 to 0x26f. Best block 0x289 len 221 at 4400; merge needs 4389"
+blocker = "4402/4389 bytes. Native lays out the ehe_flag arm with the gen_mitte[2] missing-parent call inline before gen_mitte[3]; ours places the !ehe_flag arm between them. Inverting the ehe_flag branch (flip_if_else) loses GildeGold alignment (942 -> 919). Native adds 0xfffffff0 where ours subtracts 0x10 (ADD_NEG_IMM wall). Root lookup spills at +0x14, candidate at +0x10 (p2-13). Earlier measurements and experiments: 4402/4389 bytes. Native root lookup spills at +0x14, candidate at +0x10, before later tree-slot drift. Register hint leaves agreement unchanged. A branch inversion that narrows the GoldTL size gap loses German Gold bytes. Earlier measurements and experiments: Committed source measures 4402/4389 bytes (similarity 72.68). label block gate blocked after rounds 14 and 15: the object's scalar map differs from native's (n3 spill at +0x20 against native +0x0c, rows2 home +0x10 against +0x20, count +0x28 against +0x30), so the declaration set does not reproduce the reference coloring even where the instruction stream agrees. Native's roles (rows2 in ebp untouched, n3 in edi with home 0x1c, text in ebx, t0 at frame 0x00) are unreachable: plain address escapes fold, only volatile reads survive and they either leave t0 in edi and evict ebp for the id scaling or home t0 from entry and move the pre-block from 0x289 to 0x26f. Best block 0x289 len 221 at 4400; merge needs 4389"
 similarity = 72.683319
 blocker_delta = 13
 
@@ -644094,12 +644094,12 @@ size = 4923
 note = "Goal72 inferred role: Combat outcome/results UI and post-combat settlement. Counterpart GOLD.0x004d4d70 supported by full native structure, resources and callers, not a compiled shared-provider claim. See .scratch/goal72/large/REPORT.md and manifest.json. Native-only mapping; original TU, source spelling and selected build provider remain unresolved. No source, symbol, status, verification or storage owner is registered. Complete comparison span includes local tables/internal alignment; separately verified trailing NOPs are excluded. No new matched bytes."
 name = "d2_ShowCombatEndCutscene"
 updated_by = "blocker"
-updated_at = "2026-12-21T11:03:58+00:00"
+updated_at = "2026-12-21T12:09:42+00:00"
 file = "src/Develop/Units/d2.v1/d2_ShowCombatEndCutscene.c"
 symbol = "_d2_ShowCombatEndCutscene"
 kind = "FUNCTION"
 status = "SIZE_MISMATCH"
-blocker = "4892/4923 bytes. Plain mode local shrinks the object to 4878 and loses 39 GoldTL bytes. Keep the evidenced initial two stack homes. Remaining differences include combat result branch and operand scheduling. Earlier measurements and experiments: SIZE_MISMATCH 724/4923 obj 4898 sim 82.93 aligned 1251. rec=0 before mode=0 (+2). Full climb moves LoadForm/CenterForm and SetForm/i init unsafely — reverted."
+blocker = "4892/4923 bytes. Native duplicates the done: epilogue (io_ClearInputButtonFlags(0x10); d2_DestroyForm; ret) where ours jumps to one copy, and places the settle: block inline after the first choice==2 arm; three push imm; jmp into a shared call tail (CROSS_JUMP). Commuted compares at L107/L219/L375 lose GildeGold bytes. Earlier measurements and experiments: 4892/4923 bytes. Plain mode local shrinks the object to 4878 and loses 39 GoldTL bytes. Keep the evidenced initial two stack homes. Remaining differences include combat result branch and operand scheduling. Earlier measurements and experiments: SIZE_MISMATCH 724/4923 obj 4898 sim 82.93 aligned 1251. rec=0 before mode=0 (+2). Full climb moves LoadForm/CenterForm and SetForm/i init unsafely — reverted."
 similarity = 83.344392
 blocker_delta = 31
 
@@ -644140,14 +644140,16 @@ updated_by = "test"
 ["GOLD.0x004d4d70"]
 size = 4915
 note = "Goal72 inferred role: Combat outcome/results UI and post-combat settlement. Counterpart GOLDTL.0x004d6170 supported by full native structure, resources and callers, not a compiled shared-provider claim. See .scratch/goal72/large/REPORT.md and manifest.json. Native-only mapping; original TU, source spelling and selected build provider remain unresolved. No source, symbol, status, verification or storage owner is registered. Complete comparison span includes local tables/internal alignment; separately verified trailing NOPs are excluded. No new matched bytes."
-updated_by = "verify"
-updated_at = "2026-12-02T22:32:43+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T12:09:46+00:00"
 file = "src/Develop/Units/d2.v1/d2_ShowCombatEndCutscene.c"
 name = "d2_ShowCombatEndCutscene"
 symbol = "_d2_ShowCombatEndCutscene"
 kind = "FUNCTION"
 status = "SIZE_MISMATCH"
 similarity = 83.250414
+blocker = "4892/4923 bytes. Native duplicates the done: epilogue (io_ClearInputButtonFlags(0x10); d2_DestroyForm; ret) where ours jumps to one copy, and places the settle: block inline after the first choice==2 arm; three push imm; jmp into a shared call tail (CROSS_JUMP). Commuted compares at L107/L219/L375 lose GildeGold bytes."
+blocker_delta = 31
 
 ["GOLD.0x004d4d70".verification]
 source_hash = "dd428eca897bc10d258ce25517d4c559efc085ed30a78db951582594120ad98e"
@@ -698678,33 +698680,34 @@ file = "src/Develop/Units/d3/d3_RebuildSkyDomeMesh.c"
 symbol = "_d3_RebuildSkyDomeMesh"
 name = "d3_RebuildSkyDomeMesh"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T12:18:46+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
-similarity = 74.654377
+blocker = "1265/1246 bytes. Native merges the visible_cell and alpha walkers into one IV (ebp = sky+0x60, visible = ebp + [esp+0x1c] with delta (sky+0x30)-(sky+0x60) computed at run time) and reuses that delta in the triangle loop; every spelling tried (two pointers, running index, row*8+column index, pointer walkers per row) keeps separate walkers or folds the delta to -0x30."
+similarity = 65.454545
+blocker_delta = 19
 
 ["GOLDTL.0x00459050".verification]
-source_hash = "f4c496bab6f528e7ebbba598e2cfc9bc4823b6a1e5d3964e665692094b28d6b0"
+source_hash = "da9c5a42d0a38b8a0f35ec61389eecf510d1fff6b280bb5b651aff143e14d685"
 reference_hash = "fbea757eb034a745c58f353de19a81d6cea12e9b9c39502a476b4dff908f0525"
 reference_size = "1246"
 headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "fdb97a0616f9b60bb4e8b372fa03ee0ae1582046df0f89c104d3b70633e64e6d"
+compiler_hash = "e72aafeb7138cf492666f266e2f6ef09dd3cc991e37c444dbe828a91d5bd3722"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x459050"
 context_hash = ""
 defines = "(none)"
-input_hash = "372cb279edfee55c12a4e16bea35830f8188e09eb11c098460038c12e1023590"
-aligned_pairs = 243
+input_hash = "0eeb41f16bbdec125fa1d2430b155a521447d0de8538c3e9060781ee7c04a24a"
+aligned_pairs = 216
 target_instructions = 328
-candidate_instructions = 323
-hunks = 52
-similarity = 74.654377
+candidate_instructions = 332
+hunks = 73
+similarity = 65.454545
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-17T12:46:24+00:00"
+measured_at = "2026-12-21T12:18:31+00:00"
 
 [["GOLDTL.0x00459050".status_history]]
 old_status = "STUB"
@@ -706229,33 +706232,33 @@ symbol = "_d2_DrawWindow"
 name = "d2_DrawWindow"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-21T11:03:22+00:00"
+updated_at = "2026-12-21T12:00:50+00:00"
 status = "SIZE_MISMATCH"
-blocker = "1848/1876 bytes. Native border-loop scalar homes and last-tile call tail still differ. Naming the shared tile offset leaves the candidate unchanged. Splitting the border count or indexing the active-field view independently loses GoldTL byte agreement. The statement-swap candidate loses agreement in German Gold."
-similarity = 86.089644
-blocker_delta = 28
+blocker = "Bit-15 flag test now matches native (test ah,ah; jns). Native border loop keeps vert*i in a stack home and cross-jumps only the call of the last-tile arm; ours merges the whole second call of the saved-1 arm into the else arm. y = b+8 - K + b+0x10 loads +0x10 first in every operand order (one IR). Earlier measurements and experiments: 1848/1876 bytes. Native border-loop scalar homes and last-tile call tail still differ. Naming the shared tile offset leaves the candidate unchanged. Splitting the border count or indexing the active-field view independently loses GoldTL byte agreement. The statement-swap candidate loses agreement in German Gold."
+similarity = 90.023201
+blocker_delta = 31
 
 ["GOLDTL.0x0046dff0".verification]
-source_hash = "6eee6470d0b45a2bdf7c8d2ee29dc13008643cdeafe55afbf44a578f3243cda5"
+source_hash = "ce8d78b8eb50be7a1455faecbc1f7b587962eb259640051a2b3f24415395b395"
 reference_hash = "5c5c0093c175a2be2a3693c6f192eff37e482234235742c3aa8e062559b39ee4"
 reference_size = "1876"
-headers_hash = "feb14b867bcb2a1ca7e656e643083eab50b0eec80490fe2e1985202694c18bee"
-compiler_hash = "fdb97a0616f9b60bb4e8b372fa03ee0ae1582046df0f89c104d3b70633e64e6d"
+headers_hash = "9ff8f622f74af8772888c7de76d4e7d8e8ad3618d824f3ca36ea3144842971c4"
+compiler_hash = "e72aafeb7138cf492666f266e2f6ef09dd3cc991e37c444dbe828a91d5bd3722"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x46dff0"
 context_hash = ""
 defines = "(none)"
-input_hash = "39c32baa1d24b3ca55cdbda8f6d6d058c0abea94e94bae43f404bd44ec0e558f"
-aligned_pairs = 557
+input_hash = "3c0a58f2c608e7183eccf171d91f1487cd5ec6dbe27d83031c6eadbf314b7e93"
+aligned_pairs = 582
 target_instructions = 653
-candidate_instructions = 641
-hunks = 60
-similarity = 86.089644
+candidate_instructions = 640
+hunks = 43
+similarity = 90.023201
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-17T12:27:24+00:00"
+measured_at = "2026-12-21T12:00:33+00:00"
 
 [["GOLDTL.0x0046dff0".status_history]]
 old_status = "STUB"
@@ -708910,33 +708913,33 @@ symbol = "_ai_DispatchMeisterAction"
 name = "ai_DispatchMeisterAction"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-21T11:03:32+00:00"
+updated_at = "2026-12-21T12:00:07+00:00"
 status = "SIZE_MISMATCH"
-blocker = "2336/2309 bytes. All four clients scan 768 worker slots at stride 0x21c; current bound is 0xb4200 bytes. Correcting only the bound drops one agreeing byte in German GoldTL. Rebasing induction on the worker byte as well grows the object to 2371 bytes and loses agreement. Preserve native packet-counter store order."
-similarity = 92.648108
-blocker_delta = 27
+blocker = "Worker-scan walker biased at slot+0x184 instead of native slot+0x165 (index and pointer loops, rebased pointer all tried); native cross-jumps the rec==0 send tail into the 0x15 branch (goto spelling worse); n = ctx8 + rem + quot reassociated to rem + quot then ctx8 (all spellings one IR) Earlier measurements and experiments: 2336/2309 bytes. All four clients scan 768 worker slots at stride 0x21c; current bound is 0xb4200 bytes. Correcting only the bound drops one agreeing byte in German GoldTL. Rebasing induction on the worker byte as well grows the object to 2371 bytes and loses agreement. Preserve native packet-counter store order."
+similarity = 93.629205
+blocker_delta = 21
 
 ["GOLDTL.0x00487f90".verification]
-source_hash = "5342cee6782a8f5bd191bc488a1caaa61630f9d5138b4ea8c26683c52999fcfe"
+source_hash = "f3587691691b0975dfa20b4ad8dc8ce6236b52a353f6111bc70bd0077a5b431a"
 reference_hash = "784839c2284298c2f5ac0625114ef94ea4e3aab907e304d92655b92afdb5f463"
 reference_size = "2309"
-headers_hash = "dad738406fee1a26cb4cd5d92e61b051462c6e64aee78d6c6252d483bae36e83"
-compiler_hash = "60f9e79a24f411aec58f81582edf96c920622ee297e54ad3f0ebd3cf2044c022"
+headers_hash = "62b27e1620a9fb7d4b7c518dba17ae1ce85a8507d5aa8d8ebef95e34654fa866"
+compiler_hash = "e72aafeb7138cf492666f266e2f6ef09dd3cc991e37c444dbe828a91d5bd3722"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x487f90"
 context_hash = ""
 defines = "(none)"
-input_hash = "f8189bdf5cb85aa7430eac69ee52c6da62728704f734dbaad2b76b4139039dd4"
-aligned_pairs = 649
+input_hash = "693acbb702983f6af950ad1f49fe09d8f980f8f67022dacf91165ebeabb4edd6"
+aligned_pairs = 654
 target_instructions = 692
-candidate_instructions = 709
-hunks = 45
-similarity = 92.648108
+candidate_instructions = 705
+hunks = 42
+similarity = 93.629205
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-17T14:14:10+00:00"
+measured_at = "2026-12-21T11:53:49+00:00"
 
 [["GOLDTL.0x00487f90".status_history]]
 old_status = "STUB"
@@ -711549,37 +711552,37 @@ updated_by = "test"
 ["GOLDTL.0x005e6e00"]
 size = 3436
 updated_by = "blocker"
-updated_at = "2026-12-21T11:03:50+00:00"
+updated_at = "2026-12-21T12:07:37+00:00"
 file = "src/Develop/Units/d2.v1/d2_RunCardGameDialog.c"
 name = "d2_RunCardGameDialog"
 symbol = "_d2_RunCardGameDialog"
 kind = "FUNCTION"
 status = "SIZE_MISMATCH"
-similarity = 85.567539
-blocker = "3344/3436 bytes. First x87 divergence is the load order for the chance product; commuting its operands leaves sizes and byte agreement unchanged. Search's result formatting arm inversion lowers alignment."
-blocker_delta = 92
+similarity = 87.881873
+blocker = "3384/3436 bytes. Native cases 3, 5 and 9 share one cross-jumped body (bet conversion then jmp to the shared StepCardGameRound/layout tail); ours lays them out separately. Case 6 toggle and goto set_btn blocks are ordered differently. Native holds -1 in esi for d2_DialogButtonAction tests; ours compares with an immediate. x87 chance product load order: commuting operands inert (p2-13). Earlier measurements and experiments: 3344/3436 bytes. First x87 divergence is the load order for the chance product; commuting its operands leaves sizes and byte agreement unchanged. Search's result formatting arm inversion lowers alignment."
+blocker_delta = 52
 
 ["GOLDTL.0x005e6e00".verification]
-source_hash = "081fdae0fd1adaa710d7b71c3fee671346ddd0b011dbab129b53defc34ed0326"
+source_hash = "b841316c0732f9a6335fe6ac7d275864f54af37f6c011a39901965678ae0b2d2"
 reference_hash = "787eed017674f67f3b0574a4723c8097a98b2bd361467c720c6fad63ef615e2e"
 reference_size = "3436"
-headers_hash = "a5b46253000bc1c5d35723e9dd294c638fb94fa47fef5d9438c5a00cad82a14c"
-compiler_hash = "450961e86ae131b7862eb670a8d6376c58ce060882378e43b6623df751c66541"
+headers_hash = "575f76c3c5b5492cb4473e9a0ee8f52ffdae381bff67819906a356246bcc9e07"
+compiler_hash = "e72aafeb7138cf492666f266e2f6ef09dd3cc991e37c444dbe828a91d5bd3722"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x5e6e00"
 context_hash = ""
 defines = "(none)"
-input_hash = "c4906d8ba2150e17a88b3977e989057d1dd7fa3e3b3bebce3966b35032880da8"
-aligned_pairs = 833
+input_hash = "363a79dd978501b14d0854eb8675270783e595f090f2844bbf0e099f4da50d44"
+aligned_pairs = 863
 target_instructions = 985
-candidate_instructions = 962
-hunks = 88
-similarity = 85.567539
+candidate_instructions = 979
+hunks = 72
+similarity = 87.881873
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-17T12:21:52+00:00"
+measured_at = "2026-12-21T12:07:28+00:00"
 
 [["GOLDTL.0x005e6e00".binding_history]]
 action = "retire"
@@ -848071,14 +848074,15 @@ measured_at = "2026-10-22T08:36:01+00:00"
 ["GOLD.0x00423e80"]
 size = 791
 updated_by = "blocker"
-updated_at = "2026-12-18T05:19:12+00:00"
+updated_at = "2026-12-21T12:12:08+00:00"
 file = "src/Develop/Units/Msx/msx_UpdateTracks.c"
 name = "msx_UpdateTracks"
 symbol = "_msx_UpdateTracks"
 kind = "FUNCTION"
 status = "SIZE_MISMATCH"
 similarity = 68.924302
-blocker = "Induction base is track+0x110 instead of native track+0x118 (native addresses target_volume as [esi], 4 uses; this C puts fade_start_ms there, 2 uses), net +2 bytes. Not chosen by use count: removing the mode-2 block moves the base to +0x124 (next), dropping the mode-2 target_volume divide moves it to +0x10c; removing single statements elsewhere leaves +0x110. The c2 base selection rule is not derived; see .scratch/sr-patterns/cg-flow.md. Rechecked under msvc-6.0-sp5-pp (the client profile, rebrew test): the same +0x110 base and 793/791 bytes; a pointer loop (821), a counted pointer loop (804), indexed msx_Tracks[i] access and moving fade_volume = 0 above the mode-2 divide (793) do not help."
+blocker = "793/791 bytes. Only difference is the track walker bias: native esi = element+0x118 (target_volume at [esi]), ours element+0x110 (fade_start_ms at [esi]); field reference counts are identical. Pointer loops (821 B), msx_Tracks + i, and a counted pointer walk (804 B) were worse or inert."
+blocker_delta = 2
 
 ["GOLD.0x00423e80".verification]
 source_hash = "db85ecadfdf43f30ec40dbbd20772db649db0f5c3ffe6143b1285461f45cf7e8"
@@ -872639,29 +872643,29 @@ name = "d3_RebuildSkyDomeMesh"
 symbol = "_d3_RebuildSkyDomeMesh"
 kind = "FUNCTION"
 status = "SIZE_MISMATCH"
-similarity = 35.024549
+similarity = 60.726072
 
 ["GOLD.0x0045d020".verification]
-source_hash = "34ad27b459b10cf153b42d7453383c6d1eb65a98d8f267b251d2f14cb707559a"
+source_hash = "da9c5a42d0a38b8a0f35ec61389eecf510d1fff6b280bb5b651aff143e14d685"
 reference_hash = "70b80e3704eda4581b6b15187816e9cd829a62a24343b68d92bb671689824564"
 reference_size = "1217"
 headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "b831cda9cb9729f3b7d57bb496eca3afc22e88f0eb61b0d3de538452794b89b0"
+compiler_hash = "d09b91e5cd052fcf91dc4d9f8d3aee0d638f2e2e36ca52c2397b7149ac5e0309"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x45d020"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "1a6ad1c4480772398aeb703b7dd05d13677135e3614435fef0933b1be3b4d39e"
-aligned_pairs = 107
+input_hash = "b3b6cb1dc48948ce92c6aea5e12e522f93e0fccb6eed62cce83a987656c6b330"
+aligned_pairs = 184
 target_instructions = 307
-candidate_instructions = 304
-hunks = 75
-similarity = 35.024549
-writer = "verify"
+candidate_instructions = 299
+hunks = 68
+similarity = 60.726072
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-12T00:56:28+00:00"
+writer = "test"
+measured_at = "2026-12-21T12:18:34+00:00"
 
 [["GOLD.0x0045d020".binding_history]]
 action = "retire"
@@ -888057,36 +888061,38 @@ kind = "LIBRARY"
 
 ["GOLD.0x00471a80"]
 size = 1871
-updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T12:00:54+00:00"
 file = "src/Develop/Units/d2.v1/d2_DrawWindow.c"
 name = "d2_DrawWindow"
 symbol = "_d2_DrawWindow"
 kind = "FUNCTION"
 status = "SIZE_MISMATCH"
-similarity = 49.685534
+similarity = 50.0
+blocker = "Bit-15 flag test now matches native (test ah,ah; jns). Native border loop keeps vert*i in a stack home and cross-jumps only the call of the last-tile arm; ours merges the whole second call of the saved-1 arm into the else arm. y = b+8 - K + b+0x10 loads +0x10 first in every operand order (one IR)."
+blocker_delta = 31
 
 ["GOLD.0x00471a80".verification]
-source_hash = "64370afa6730805aee3c6c877b3bdf4d9912be55f31a13942c82323cc9e03bdd"
+source_hash = "ce8d78b8eb50be7a1455faecbc1f7b587962eb259640051a2b3f24415395b395"
 reference_hash = "efd8bcaf5cbefb37fb8caa30d0e7c8d6375d3ec0864b24d818f9d7f5222dfb90"
 reference_size = "1871"
-headers_hash = "702aef8fb6ec96d825ce2f7c850c0db96975249a7d7921cb45b0f3e1f387ed7c"
-compiler_hash = "781014587af6ffba3d9a6b849c13663eb85d7a0f6d9ef7965f10a4d553b63fdd"
+headers_hash = "9ff8f622f74af8772888c7de76d4e7d8e8ad3618d824f3ca36ea3144842971c4"
+compiler_hash = "d09b91e5cd052fcf91dc4d9f8d3aee0d638f2e2e36ca52c2397b7149ac5e0309"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x471a80"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "8cedbe4573633269059625117fb6137ebbb19b4f0524829c6a371f633ee84c04"
-aligned_pairs = 316
+input_hash = "cde86c498b47c38c4fc8b9942fd6970933e7cfba307f5493e9285cfeec342612"
+aligned_pairs = 318
 target_instructions = 612
 candidate_instructions = 660
-hunks = 136
-similarity = 49.685534
-writer = "verify"
+hunks = 141
+similarity = 50.0
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-13T13:06:42+00:00"
+writer = "test"
+measured_at = "2026-12-21T12:00:37+00:00"
 
 [["GOLD.0x00471a80".binding_history]]
 action = "retire"
@@ -893018,36 +893024,38 @@ kind = "FUNCTION"
 
 ["GOLD.0x004889e0"]
 size = 2309
-updated_by = "verify"
-updated_at = "2026-12-02T19:15:45+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T12:00:11+00:00"
 file = "src/Develop/DieGildeAddOn/game/ai_DispatchMeisterAction.c"
 name = "ai_DispatchMeisterAction"
 symbol = "_ai_DispatchMeisterAction"
 kind = "FUNCTION"
 status = "SIZE_MISMATCH"
-similarity = 89.250353
+similarity = 93.629205
+blocker = "Worker-scan walker biased at slot+0x184 instead of native slot+0x165 (index and pointer loops, rebased pointer all tried); native cross-jumps the rec==0 send tail into the 0x15 branch (goto spelling worse); n = ctx8 + rem + quot reassociated to rem + quot then ctx8 (all spellings one IR)"
+blocker_delta = 21
 
 ["GOLD.0x004889e0".verification]
-source_hash = "aa490528433595659a2cf8a588ef360f2aba209b6c7434728ae0b785a0dcc523"
+source_hash = "f3587691691b0975dfa20b4ad8dc8ce6236b52a353f6111bc70bd0077a5b431a"
 reference_hash = "91b83c9032b121f6588a840bb1236bccd6eff6c2ac97fe7135542ea52ad17fbc"
 reference_size = "2309"
-headers_hash = "c3756149106ed212bb9f25e72f2e1bef83b922b632629fe47d740dbe46cac4cd"
-compiler_hash = "b831cda9cb9729f3b7d57bb496eca3afc22e88f0eb61b0d3de538452794b89b0"
+headers_hash = "62b27e1620a9fb7d4b7c518dba17ae1ce85a8507d5aa8d8ebef95e34654fa866"
+compiler_hash = "d09b91e5cd052fcf91dc4d9f8d3aee0d638f2e2e36ca52c2397b7149ac5e0309"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x4889e0"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "1c4cf9ced9c98e7534ea123dea4422669e7f6964fa1b987d556ef0244fdfd849"
-aligned_pairs = 631
+input_hash = "b0e45f710cb7cc06640f9315818d7c8dbd273fb52e1dd476b0ec607a56dc58f1"
+aligned_pairs = 654
 target_instructions = 692
-candidate_instructions = 722
-hunks = 55
-similarity = 89.250353
-writer = "verify"
+candidate_instructions = 705
+hunks = 42
+similarity = 93.629205
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-12T00:56:28+00:00"
+writer = "test"
+measured_at = "2026-12-21T11:53:53+00:00"
 
 [["GOLD.0x004889e0".binding_history]]
 action = "retire"
@@ -901803,14 +901811,16 @@ updated_by = "test"
 
 ["GOLD.0x005c42a0"]
 size = 4542
-updated_by = "verify"
-updated_at = "2026-12-02T02:31:10+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T12:08:50+00:00"
 file = "src/Develop/Units/d2.v1/d2_RunStammbaumDialog.c"
 name = "d2_RunStammbaumDialog"
 symbol = "_d2_RunStammbaumDialog"
 kind = "FUNCTION"
 status = "SIZE_MISMATCH"
 similarity = 54.358974
+blocker = "4402/4389 bytes. Native lays out the ehe_flag arm with the gen_mitte[2] missing-parent call inline before gen_mitte[3]; ours places the !ehe_flag arm between them. Inverting the ehe_flag branch (flip_if_else) loses GildeGold alignment (942 -> 919). Native adds 0xfffffff0 where ours subtracts 0x10 (ADD_NEG_IMM wall). Root lookup spills at +0x14, candidate at +0x10 (p2-13)."
+blocker_delta = 13
 
 ["GOLD.0x005c42a0".verification]
 source_hash = "543da1dc504c7b7c5376593955f684ca044f2d401b81845e22aa4496bba076f9"
@@ -929928,9 +929938,9 @@ symbol = "_ch_WalkOnPath58"
 name = "ch_WalkOnPath58"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-21T11:03:45+00:00"
+updated_at = "2026-12-21T12:03:50+00:00"
 status = "SIZE_MISMATCH"
-blocker = "3364/3370 bytes. Native keeps the object in ESI and the instance in EBP; the candidate reverses those roles and uses lower buffer offsets at the first cleanup call. Register qualifier for the instance pointer leaves byte agreement unchanged. Earlier measurements and experiments: Whole body transcribed from the reference listing. Measured 3192 B vs 3370 (-178), 717/3370 bytes equal, 105 relocs. Known divergences: (1) frame sub esp,0x188 vs 0x1a8 so every local access is 0x20 low: the reference reserves 0x28 of scalar slots (k=0 state, k=4 v/d, k=8 and k=0x20 x87 temps) while this body needs only 8; (2) block A reloads e->70 -> 0x4c/0x50/0x54/0x5c/0x74/0x6d separately, this body uses one local pointer; (3) the reference stores *(int*)(obj+0x34) at k=0 before the 0x413190 guard and passes it as the second 0x45b920 argument, here the compiler sinks the load; (4) r==0 traps compile to cmp instead of test; (5) create-branch string select uses push imm branches instead of mov/push; (6) speed-tail and x87 chains differ in a few operand forms. Kept: whole reconstruction, corrected calls 413120(1 arg), 435500(2), 404dc0(e,name,1), 43190 etc., 1.2 missed-threshold, reload of obj+0x14 for the 0x8c mask, hoisted obj+0x30/0x34."
+blocker = "3364/3370 bytes. Native obj in esi and inst in ebp (ours reversed). Frame: native buf is 0x100 bytes at esp+0x38 with scalar homes at 0x18..0x30 (floats at 0x18/0x1c/0x30), name at the same place as ours; buf[0x100] alone shrinks the frame to 0x188 and lowers alignment. Byte and-assign at +0x8c is a load/and/store in ours (char, ~8 and inst spellings inert or worse). Earlier measurements and experiments: 3364/3370 bytes. Native keeps the object in ESI and the instance in EBP; the candidate reverses those roles and uses lower buffer offsets at the first cleanup call. Register qualifier for the instance pointer leaves byte agreement unchanged. Earlier measurements and experiments: Whole body transcribed from the reference listing. Measured 3192 B vs 3370 (-178), 717/3370 bytes equal, 105 relocs. Known divergences: (1) frame sub esp,0x188 vs 0x1a8 so every local access is 0x20 low: the reference reserves 0x28 of scalar slots (k=0 state, k=4 v/d, k=8 and k=0x20 x87 temps) while this body needs only 8; (2) block A reloads e->70 -> 0x4c/0x50/0x54/0x5c/0x74/0x6d separately, this body uses one local pointer; (3) the reference stores *(int*)(obj+0x34) at k=0 before the 0x413190 guard and passes it as the second 0x45b920 argument, here the compiler sinks the load; (4) r==0 traps compile to cmp instead of test; (5) create-branch string select uses push imm branches instead of mov/push; (6) speed-tail and x87 chains differ in a few operand forms. Kept: whole reconstruction, corrected calls 413120(1 arg), 435500(2), 404dc0(e,name,1), 43190 etc., 1.2 missed-threshold, reload of obj+0x14 for the 0x8c mask, hoisted obj+0x30/0x34."
 blocker_delta = 6
 similarity = 87.351574
 
@@ -987401,31 +987411,33 @@ kind = "FUNCTION"
 symbol = "_ai_DispatchMeisterAction"
 size = 2309
 status = "SIZE_MISMATCH"
-similarity = 89.250353
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:55+00:00"
+similarity = 93.629205
+updated_by = "blocker"
+updated_at = "2026-12-21T12:00:16+00:00"
+blocker = "Worker-scan walker biased at slot+0x184 instead of native slot+0x165 (index and pointer loops, rebased pointer all tried); native cross-jumps the rec==0 send tail into the 0x15 branch (goto spelling worse); n = ctx8 + rem + quot reassociated to rem + quot then ctx8 (all spellings one IR)"
+blocker_delta = 21
 
 ["GOLDDETL.0x00476e60".verification]
-source_hash = "aa490528433595659a2cf8a588ef360f2aba209b6c7434728ae0b785a0dcc523"
+source_hash = "f3587691691b0975dfa20b4ad8dc8ce6236b52a353f6111bc70bd0077a5b431a"
 reference_hash = "c0fca6bc0c5892fb7b24955509b620c9e7534497ebf4d27f4bc433bf6bc42169"
 reference_size = "2309"
-headers_hash = "c3756149106ed212bb9f25e72f2e1bef83b922b632629fe47d740dbe46cac4cd"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "62b27e1620a9fb7d4b7c518dba17ae1ce85a8507d5aa8d8ebef95e34654fa866"
+compiler_hash = "e72aafeb7138cf492666f266e2f6ef09dd3cc991e37c444dbe828a91d5bd3722"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x476e60"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "d7f9194207a9a06f1e0b539757bf48f4bb3571ca141a33b55c9a65696d8adb83"
-aligned_pairs = 631
+input_hash = "76680009825da339470e4393cc569a35f04cf50daa68f97225bc32d661d72329"
+aligned_pairs = 654
 target_instructions = 692
-candidate_instructions = 722
-hunks = 55
-similarity = 89.250353
-writer = "verify"
+candidate_instructions = 705
+hunks = 42
+similarity = 93.629205
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-12T00:57:37+00:00"
+writer = "test"
+measured_at = "2026-12-21T11:54:00+00:00"
 
 ["GOLDDETL.0x00498890"]
 file = "src/Develop/DieGildeAddOn/game/ai_DispatchPrivilege.c"
@@ -1000044,11 +1000056,12 @@ name = "ch_WalkOnPath58"
 kind = "FUNCTION"
 symbol = "_ch_WalkOnPath58"
 size = 3370
-blocker = "Shared definition; GOLDTL blocker of the same definition applies: Whole body transcribed from the reference listing. Measured 3192 B vs 3370 (-178), 717/3370 bytes equal, 105 relocs. Known divergences: (1) frame sub esp,0x188 vs 0x1a8 so every local access is 0x20 low: the reference reserves 0x28 of scalar slots (k=0 state, k=4 v/d, k=8 and k=0x20 x87 temps) while this body needs only 8; (2) block A reloads e->70 -> 0x4c/0x50/0x54/0x5c/0x74/0x6d separately, this body uses one local pointer; (3) the reference stores *(int*)(obj+0x34) at k=0 before the 0x413190 guard and passes it as the second 0x45b920 argument, here the compiler sinks the load; (4) r==0 traps compile to cmp instead of test; (5) create-branch string select uses push imm branches instead of mov/push; (6) speed-tail and x87 chains differ in a few operand forms. Kept: whole reconstruction, corrected calls 413120(1 arg), 435500(2), 404dc0(e,name,1), 43190 etc., 1.2 missed-threshold, reload of obj+0x14 for the 0x8c mask, hoisted obj+0x30/0x34."
+blocker = "3364/3370 bytes. Native obj in esi and inst in ebp (ours reversed). Frame: native buf is 0x100 bytes at esp+0x38 with scalar homes at 0x18..0x30 (floats at 0x18/0x1c/0x30), name at the same place as ours; buf[0x100] alone shrinks the frame to 0x188 and lowers alignment. Byte and-assign at +0x8c is a load/and/store in ours (char, ~8 and inst spellings inert or worse)."
 status = "SIZE_MISMATCH"
 similarity = 72.025052
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:53+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T12:04:02+00:00"
+blocker_delta = 6
 
 ["GOLDDETL.0x00409900".verification]
 source_hash = "3ccff3f6683035ce6e6543ef640066a45af8389f77a1977b274c12e41257a5af"
@@ -1066437,8 +1066450,9 @@ size = 791
 status = "SIZE_MISMATCH"
 similarity = 78.4
 updated_by = "blocker"
-updated_at = "2026-12-18T05:19:15+00:00"
-blocker = "Induction base is track+0x110 instead of native track+0x118 (native addresses target_volume as [esi], 4 uses; this C puts fade_start_ms there, 2 uses), net +2 bytes. Not chosen by use count: removing the mode-2 block moves the base to +0x124 (next), dropping the mode-2 target_volume divide moves it to +0x10c; removing single statements elsewhere leaves +0x110. The c2 base selection rule is not derived; see .scratch/sr-patterns/cg-flow.md. Rechecked under msvc-6.0-sp5-pp (the client profile, rebrew test): the same +0x110 base and 793/791 bytes; a pointer loop (821), a counted pointer loop (804), indexed msx_Tracks[i] access and moving fade_volume = 0 above the mode-2 divide (793) do not help."
+updated_at = "2026-12-21T12:12:13+00:00"
+blocker = "793/791 bytes. Only difference is the track walker bias: native esi = element+0x118 (target_volume at [esi]), ours element+0x110 (fade_start_ms at [esi]); field reference counts are identical. Pointer loops (821 B), msx_Tracks + i, and a counted pointer walk (804 B) were worse or inert."
+blocker_delta = 2
 
 ["GOLDDETL.0x0041d170".verification]
 source_hash = "db85ecadfdf43f30ec40dbbd20772db649db0f5c3ffe6143b1285461f45cf7e8"
@@ -1074584,31 +1074598,33 @@ kind = "FUNCTION"
 symbol = "_d2_DrawWindow"
 size = 1876
 status = "SIZE_MISMATCH"
-similarity = 86.089644
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:55+00:00"
+similarity = 90.023201
+updated_by = "blocker"
+updated_at = "2026-12-21T12:00:59+00:00"
+blocker = "Bit-15 flag test now matches native (test ah,ah; jns). Native border loop keeps vert*i in a stack home and cross-jumps only the call of the last-tile arm; ours merges the whole second call of the saved-1 arm into the else arm. y = b+8 - K + b+0x10 loads +0x10 first in every operand order (one IR)."
+blocker_delta = 31
 
 ["GOLDDETL.0x00461670".verification]
-source_hash = "6eee6470d0b45a2bdf7c8d2ee29dc13008643cdeafe55afbf44a578f3243cda5"
+source_hash = "ce8d78b8eb50be7a1455faecbc1f7b587962eb259640051a2b3f24415395b395"
 reference_hash = "04d7834bba9ef3e4fa10a1ad4786a75d6e91a17f2e0355a8d3705f61a448bdb2"
 reference_size = "1876"
-headers_hash = "feb14b867bcb2a1ca7e656e643083eab50b0eec80490fe2e1985202694c18bee"
-compiler_hash = "fdb97a0616f9b60bb4e8b372fa03ee0ae1582046df0f89c104d3b70633e64e6d"
+headers_hash = "9ff8f622f74af8772888c7de76d4e7d8e8ad3618d824f3ca36ea3144842971c4"
+compiler_hash = "e72aafeb7138cf492666f266e2f6ef09dd3cc991e37c444dbe828a91d5bd3722"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x461670"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "93cb618d7879607f36893b4c84601fabdce7142d3ed172b73ce18d14aea75ec6"
-aligned_pairs = 557
+input_hash = "a80108edef265a028955e8cc100f012bf2d749c95ae8f9114711f9b6b6d03c91"
+aligned_pairs = 582
 target_instructions = 653
-candidate_instructions = 641
-hunks = 60
-similarity = 86.089644
+candidate_instructions = 640
+hunks = 43
+similarity = 90.023201
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-17T12:27:31+00:00"
+measured_at = "2026-12-21T12:00:45+00:00"
 
 ["GOLDDETL.0x004613e0"]
 file = "src/Develop/Units/d2.v1/d2_DrawWindowBackground.c"
@@ -1086516,8 +1086532,10 @@ symbol = "_d2_ShowCombatEndCutscene"
 size = 4923
 status = "SIZE_MISMATCH"
 similarity = 83.344392
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:57+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T12:09:50+00:00"
+blocker = "4892/4923 bytes. Native duplicates the done: epilogue (io_ClearInputButtonFlags(0x10); d2_DestroyForm; ret) where ours jumps to one copy, and places the settle: block inline after the first choice==2 arm; three push imm; jmp into a shared call tail (CROSS_JUMP). Commuted compares at L107/L219/L375 lose GildeGold bytes."
+blocker_delta = 31
 
 ["GOLDDETL.0x004c30c0".verification]
 source_hash = "dd428eca897bc10d258ce25517d4c559efc085ed30a78db951582594120ad98e"
@@ -1103490,31 +1103508,33 @@ kind = "FUNCTION"
 symbol = "_d3_RebuildSkyDomeMesh"
 size = 1246
 status = "SIZE_MISMATCH"
-similarity = 74.654377
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:55+00:00"
+similarity = 65.454545
+updated_by = "blocker"
+updated_at = "2026-12-21T12:18:50+00:00"
+blocker = "1265/1246 bytes. Native merges the visible_cell and alpha walkers into one IV (ebp = sky+0x60, visible = ebp + [esp+0x1c] with delta (sky+0x30)-(sky+0x60) computed at run time) and reuses that delta in the triangle loop; every spelling tried (two pointers, running index, row*8+column index, pointer walkers per row) keeps separate walkers or folds the delta to -0x30."
+blocker_delta = 19
 
 ["GOLDDETL.0x0044e810".verification]
-source_hash = "f4c496bab6f528e7ebbba598e2cfc9bc4823b6a1e5d3964e665692094b28d6b0"
+source_hash = "da9c5a42d0a38b8a0f35ec61389eecf510d1fff6b280bb5b651aff143e14d685"
 reference_hash = "eea791321064940f7c834fe9cd9f4c9fc9a4be93543a46616a656f453ea21b21"
 reference_size = "1246"
 headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "fdb97a0616f9b60bb4e8b372fa03ee0ae1582046df0f89c104d3b70633e64e6d"
+compiler_hash = "e72aafeb7138cf492666f266e2f6ef09dd3cc991e37c444dbe828a91d5bd3722"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x44e810"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "e368741853c23e46537a66a713f987ee1ec4713a84a5aed1f136b1f3df53e313"
-aligned_pairs = 243
+input_hash = "f114527e5d4b0b1cdda6681ad84cace3a663565d00399e7152459d1ccfc102ba"
+aligned_pairs = 216
 target_instructions = 328
-candidate_instructions = 323
-hunks = 52
-similarity = 74.654377
+candidate_instructions = 332
+hunks = 73
+similarity = 65.454545
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-17T12:46:30+00:00"
+measured_at = "2026-12-21T12:18:41+00:00"
 
 ["GOLDDETL.0x00440970"]
 file = "src/Develop/Units/d3/d3_RecalculateObjectBounds.c"
@@ -1139150,10 +1139170,12 @@ name = "d2_RunStammbaumDialog"
 kind = "FUNCTION"
 symbol = "_d2_RunStammbaumDialog"
 size = 4389
-updated_by = "verify"
-updated_at = "2026-12-01T08:40:54+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T12:08:54+00:00"
 status = "SIZE_MISMATCH"
 similarity = 65.885206
+blocker = "4402/4389 bytes. Native lays out the ehe_flag arm with the gen_mitte[2] missing-parent call inline before gen_mitte[3]; ours places the !ehe_flag arm between them. Inverting the ehe_flag branch (flip_if_else) loses GildeGold alignment (942 -> 919). Native adds 0xfffffff0 where ours subtracts 0x10 (ADD_NEG_IMM wall). Root lookup spills at +0x14, candidate at +0x10 (p2-13)."
+blocker_delta = 13
 
 ["GOLDDETL.0x005b1ec0".verification]
 source_hash = "543da1dc504c7b7c5376593955f684ca044f2d401b81845e22aa4496bba076f9"
@@ -1140113,10 +1140135,12 @@ name = "d2_RunCardGameDialog"
 kind = "FUNCTION"
 symbol = "_d2_RunCardGameDialog"
 status = "SIZE_MISMATCH"
-updated_by = "fix-sizes"
-updated_at = "2026-12-02T23:05:26+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T12:07:42+00:00"
 size = 3436
-similarity = 79.97957
+similarity = 88.469387
+blocker = "3384/3436 bytes. Native cases 3, 5 and 9 share one cross-jumped body (bet conversion then jmp to the shared StepCardGameRound/layout tail); ours lays them out separately. Case 6 toggle and goto set_btn blocks are ordered differently. Native holds -1 in esi for d2_DialogButtonAction tests; ours compares with an immediate. x87 chance product load order: commuting operands inert (p2-13)."
+blocker_delta = 52
 
 [["GOLDDETL.0x005c80b0".status_history]]
 old_status = "MISSING_SIZE"
@@ -1140125,26 +1140149,26 @@ changed_at = "2026-12-01T10:21:30.589349+00:00"
 updated_by = "test"
 
 ["GOLDDETL.0x005c80b0".verification]
-source_hash = "90cb9c69f6977934c0b8c3959c76d965156aeafe4b6527475ad71706a0bdca4d"
+source_hash = "b841316c0732f9a6335fe6ac7d275864f54af37f6c011a39901965678ae0b2d2"
 reference_hash = "927638914a589d500787a16b24333b72e4cda468c9106ec78d5c3413b2cbf1bd"
 reference_size = "3436"
-headers_hash = "e38720f0faf9910ea263ad8afdf00fd39bbcda5aac4933b5fd6089a00750f357"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "575f76c3c5b5492cb4473e9a0ee8f52ffdae381bff67819906a356246bcc9e07"
+compiler_hash = "e72aafeb7138cf492666f266e2f6ef09dd3cc991e37c444dbe828a91d5bd3722"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x5c80b0"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "e7f0fd541e4d986eb58e11696ddfa8dd1fa52fe6514d5a0c90d672ca2d2de0c5"
-aligned_pairs = 783
+input_hash = "3a07b7b5a8cd62d5a7f01ad3c70fc477f54b87b959d7c44b6775b16dbc0af443"
+aligned_pairs = 867
 target_instructions = 982
-candidate_instructions = 976
-hunks = 123
-similarity = 79.97957
-writer = "verify"
+candidate_instructions = 978
+hunks = 69
+similarity = 88.469387
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-12T00:57:41+00:00"
+writer = "test"
+measured_at = "2026-12-21T12:07:32+00:00"
 
 ["SERVERDE.0x10008d20"]
 file = "src/Develop/DieGildeAddOnServer/server.c"
@@ -1142209,14 +1142233,16 @@ updated_by = "test"
 
 ["GOLD.0x00409bd0"]
 size = 3370
-updated_by = "verify"
-updated_at = "2026-12-12T00:56:26+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T12:03:56+00:00"
 file = "src/Develop/DieGildeAddOn/game/ch_WalkOnPath58.c"
 name = "ch_WalkOnPath58"
 symbol = "_ch_WalkOnPath58"
 kind = "FUNCTION"
 status = "SIZE_MISMATCH"
 similarity = 71.920668
+blocker = "3364/3370 bytes. Native obj in esi and inst in ebp (ours reversed). Frame: native buf is 0x100 bytes at esp+0x38 with scalar homes at 0x18..0x30 (floats at 0x18/0x1c/0x30), name at the same place as ours; buf[0x100] alone shrinks the frame to 0x188 and lowers alignment. Byte and-assign at +0x8c is a load/and/store in ours (char, ~8 and inst spellings inert or worse)."
+blocker_delta = 6
 
 [["GOLD.0x00409bd0".binding_history]]
 action = "rebind"
@@ -1188767,31 +1188793,33 @@ kind = "FUNCTION"
 symbol = "_ai_DispatchMeisterAction"
 size = 2309
 status = "SIZE_MISMATCH"
-similarity = 92.648108
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
+similarity = 93.629205
+updated_by = "blocker"
+updated_at = "2026-12-21T12:00:21+00:00"
+blocker = "Worker-scan walker biased at slot+0x184 instead of native slot+0x165 (index and pointer loops, rebased pointer all tried); native cross-jumps the rec==0 send tail into the 0x15 branch (goto spelling worse); n = ctx8 + rem + quot reassociated to rem + quot then ctx8 (all spellings one IR)"
+blocker_delta = 21
 
 ["GOLDDE.0x004889f0".verification]
-source_hash = "009f1aa2862b4d5c5e2f9821d86fb0be7f986d7754842543c32f397ba9f36a89"
+source_hash = "f3587691691b0975dfa20b4ad8dc8ce6236b52a353f6111bc70bd0077a5b431a"
 reference_hash = "e90ed79804dd8aa3a0f2a39589a58e85d5b2da2f9380fd73a311ff4979eb0473"
 reference_size = "2309"
-headers_hash = "dad738406fee1a26cb4cd5d92e61b051462c6e64aee78d6c6252d483bae36e83"
-compiler_hash = "073be7649a00eec354983f43c3a0ecb9548218a2309cdffda4805efb16472608"
+headers_hash = "62b27e1620a9fb7d4b7c518dba17ae1ce85a8507d5aa8d8ebef95e34654fa866"
+compiler_hash = "d09b91e5cd052fcf91dc4d9f8d3aee0d638f2e2e36ca52c2397b7149ac5e0309"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x4889f0"
 context_hash = ""
 defines = "REBREW_GOLD\u0000REBREW_GOLDDE"
-input_hash = "243fd42631e65d650cd27a6c23d967ee95d28163459bbc9622f0c98bb075bbba"
-aligned_pairs = 649
+input_hash = "cfc330c60305ad2a4c18f31f66e1da578cb9563f61aa8873dd59b63492617168"
+aligned_pairs = 654
 target_instructions = 692
-candidate_instructions = 709
-hunks = 45
-similarity = 92.648108
-writer = "verify"
+candidate_instructions = 705
+hunks = 42
+similarity = 93.629205
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-21T08:26:19+00:00"
+writer = "test"
+measured_at = "2026-12-21T11:53:57+00:00"
 
 ["GOLDDE.0x004aa430"]
 file = "src/Develop/DieGildeAddOn/game/ai_DispatchPrivilege.c"
@@ -1200829,8 +1200857,10 @@ symbol = "_ch_WalkOnPath58"
 size = 3370
 status = "SIZE_MISMATCH"
 similarity = 70.904392
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:18+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T12:04:08+00:00"
+blocker = "3364/3370 bytes. Native obj in esi and inst in ebp (ours reversed). Frame: native buf is 0x100 bytes at esp+0x38 with scalar homes at 0x18..0x30 (floats at 0x18/0x1c/0x30), name at the same place as ours; buf[0x100] alone shrinks the frame to 0x188 and lowers alignment. Byte and-assign at +0x8c is a load/and/store in ours (char, ~8 and inst spellings inert or worse)."
+blocker_delta = 6
 
 ["GOLDDE.0x00409bd0".verification]
 source_hash = "87a4578ad22e7736e393c7fab2b573dad80c66394c8e781d9661a74b540a4c0d"
@@ -1255392,8 +1255422,10 @@ symbol = "_msx_UpdateTracks"
 size = 791
 status = "SIZE_MISMATCH"
 similarity = 79.2
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T12:12:19+00:00"
+blocker = "793/791 bytes. Only difference is the track walker bias: native esi = element+0x118 (target_volume at [esi]), ours element+0x110 (fade_start_ms at [esi]); field reference counts are identical. Pointer loops (821 B), msx_Tracks + i, and a counted pointer walk (804 B) were worse or inert."
+blocker_delta = 2
 
 ["GOLDDE.0x00423e80".verification]
 source_hash = "badbbb8ff15d5164ad79c194b9803b7764d1a77333243595515362952edeeb86"
@@ -1264568,31 +1264600,33 @@ kind = "FUNCTION"
 symbol = "_d2_DrawWindow"
 size = 1871
 status = "SIZE_MISMATCH"
-similarity = 52.160251
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
+similarity = 50.0
+updated_by = "blocker"
+updated_at = "2026-12-21T12:01:03+00:00"
+blocker = "Bit-15 flag test now matches native (test ah,ah; jns). Native border loop keeps vert*i in a stack home and cross-jumps only the call of the last-tile arm; ours merges the whole second call of the saved-1 arm into the else arm. y = b+8 - K + b+0x10 loads +0x10 first in every operand order (one IR)."
+blocker_delta = 31
 
 ["GOLDDE.0x00471a90".verification]
-source_hash = "373ae86aba682718c54829f82c1c9b49fba6fbccdb066d2082fd2badc1fb0886"
+source_hash = "ce8d78b8eb50be7a1455faecbc1f7b587962eb259640051a2b3f24415395b395"
 reference_hash = "b88566d89b7c8bfa1a489f02cfd54ee8e84883c07cec1b14337aa7536e3c0ebb"
 reference_size = "1871"
-headers_hash = "feb14b867bcb2a1ca7e656e643083eab50b0eec80490fe2e1985202694c18bee"
-compiler_hash = "073be7649a00eec354983f43c3a0ecb9548218a2309cdffda4805efb16472608"
+headers_hash = "9ff8f622f74af8772888c7de76d4e7d8e8ad3618d824f3ca36ea3144842971c4"
+compiler_hash = "d09b91e5cd052fcf91dc4d9f8d3aee0d638f2e2e36ca52c2397b7149ac5e0309"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x471a90"
 context_hash = ""
 defines = "REBREW_GOLD\u0000REBREW_GOLDDE"
-input_hash = "41574b24cfe5cccad64c79fdbba8807301313b129afea4739fcc91996419f778"
-aligned_pairs = 332
+input_hash = "a1e27a3e0a215672502780847fc78538254141d7ebebc3bbf06033887d11781f"
+aligned_pairs = 318
 target_instructions = 612
-candidate_instructions = 661
-hunks = 131
-similarity = 52.160251
-writer = "verify"
+candidate_instructions = 660
+hunks = 141
+similarity = 50.0
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-21T08:26:19+00:00"
+writer = "test"
+measured_at = "2026-12-21T12:00:41+00:00"
 
 ["GOLDDE.0x0052e6d0"]
 file = "src/Develop/Units/d2.v1/d2_DrawWindowFrame.c"
@@ -1274375,8 +1274409,10 @@ symbol = "_d2_RunStammbaumDialog"
 size = 4542
 status = "SIZE_MISMATCH"
 similarity = 56.974459
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:21+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T12:08:58+00:00"
+blocker = "4402/4389 bytes. Native lays out the ehe_flag arm with the gen_mitte[2] missing-parent call inline before gen_mitte[3]; ours places the !ehe_flag arm between them. Inverting the ehe_flag branch (flip_if_else) loses GildeGold alignment (942 -> 919). Native adds 0xfffffff0 where ours subtracts 0x10 (ADD_NEG_IMM wall). Root lookup spills at +0x14, candidate at +0x10 (p2-13)."
+blocker_delta = 13
 
 ["GOLDDE.0x005c4150".verification]
 source_hash = "d032b13336ac0f1bbbff0bb80f943751cb9d847fdeb124632b27ff2b4bd4dd1b"
@@ -1277675,8 +1277711,10 @@ symbol = "_d2_ShowCombatEndCutscene"
 size = 4915
 status = "SIZE_MISMATCH"
 similarity = 83.250414
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T12:09:54+00:00"
+blocker = "4892/4923 bytes. Native duplicates the done: epilogue (io_ClearInputButtonFlags(0x10); d2_DestroyForm; ret) where ours jumps to one copy, and places the settle: block inline after the first choice==2 arm; three push imm; jmp into a shared call tail (CROSS_JUMP). Commuted compares at L107/L219/L375 lose GildeGold bytes."
+blocker_delta = 31
 
 ["GOLDDE.0x004d4d70".verification]
 source_hash = "dd428eca897bc10d258ce25517d4c559efc085ed30a78db951582594120ad98e"
@@ -1295188,26 +1295226,26 @@ updated_by = "verify"
 updated_at = "2026-12-21T08:26:19+00:00"
 
 ["GOLDDE.0x0045d030".verification]
-source_hash = "21c5948d4618f3d762a16d52c8a789d626fdf9dbe49b9c9af09d40c230427499"
+source_hash = "da9c5a42d0a38b8a0f35ec61389eecf510d1fff6b280bb5b651aff143e14d685"
 reference_hash = "816e2dbf9d88b35c6dc187139f1fa312447fcd77ccb933c0824924f8a4f84389"
 reference_size = "1217"
 headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "073be7649a00eec354983f43c3a0ecb9548218a2309cdffda4805efb16472608"
+compiler_hash = "d09b91e5cd052fcf91dc4d9f8d3aee0d638f2e2e36ca52c2397b7149ac5e0309"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x45d030"
 context_hash = ""
 defines = "REBREW_GOLD\u0000REBREW_GOLDDE"
-input_hash = "e289c729cb0a7db2d2fd11510a59f4ba0bbf814fd96fc006ea200fc73aa22fa2"
+input_hash = "6ae99d4b721e5add8dbd48c9842ad45f711951338e5d8b9d474e564feabdc0ba"
 aligned_pairs = 184
 target_instructions = 307
 candidate_instructions = 299
 hunks = 68
 similarity = 60.726072
-writer = "verify"
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-21T08:26:19+00:00"
+writer = "test"
+measured_at = "2026-12-21T12:18:38+00:00"
 
 ["GOLDDE.0x00511790"]
 file = "src/Develop/Units/d3/d3_RebuildWorldScene.c"

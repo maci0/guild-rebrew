@@ -313,7 +313,7 @@ void d2_DrawWindow(int windowIndex, int destinationSurface)
 					i++;
 				} while (i < saved);
 			}
-			if ((char) (*(unsigned int*) (b + 0x14) >> 8) < 0) {
+			if (*(unsigned int*) (b + 0x14) & 0x8000) {
 				d2_DrawSpriteFromSet(*(int*) (b + 4) - 2, *(int*) (b + 8) - 2, destinationSurface, surf, 0x10);
 				d2_DrawSpriteFromSet(
 					*(int*) (b + 4) - 6 + *(int*) (b + 0xc),
