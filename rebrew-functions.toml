@@ -692405,10 +692405,10 @@ updated_by = "rehome"
 updated_at = "2026-11-27T15:55:19+00:00"
 status = "SIZE_MISMATCH"
 blocker = "Application code — pending per-function decompilation"
-similarity = 79.061976
+similarity = 84.437086
 
 ["GOLDTL.0x0049f6d0".verification]
-source_hash = "be1a32d85edac3133b8a0d8172826349c1335d262ae054af65c3b1e8ea03d2d2"
+source_hash = "253d437914ef4e558da475847d36fe4812b530a06fc601a1399378f6a9b6cdae"
 reference_hash = "1afd1d4fa8b63820c33b00035dc776876cf927ef12ca58adbc3071db2552d2b7"
 reference_size = "944"
 headers_hash = "edf4b6bcf8b866b8a37cbd86b388794f232998a05f1380d2cc3c7e2b1a5c9ba4"
@@ -692419,15 +692419,15 @@ module = "GOLDTL"
 va = "0x49f6d0"
 context_hash = ""
 defines = "(none)"
-input_hash = "d0082eb517ef7ee3100a69c9b007d054aa65d1bda1ca4fd014d3f83b67942c54"
-aligned_pairs = 236
+input_hash = "567728644469bbf0965e2baf876ce1e900c05f9f402f22906c7d664c899bcb47"
+aligned_pairs = 255
 target_instructions = 303
-candidate_instructions = 294
-hunks = 34
-similarity = 79.061976
+candidate_instructions = 301
+hunks = 23
+similarity = 84.437086
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-21T11:13:46+00:00"
+measured_at = "2026-12-21T12:05:58+00:00"
 
 [["GOLDTL.0x0049f6d0".status_history]]
 old_status = "STUB"
@@ -994974,12 +994974,12 @@ symbol = "_ai_StartZunftPreismanipulation"
 size = 944
 blocker = "Shared definition; GOLDTL blocker of the same definition applies: Application code — pending per-function decompilation"
 status = "SIZE_MISMATCH"
-similarity = 79.061976
+similarity = 84.437086
 updated_by = "verify"
 updated_at = "2026-11-28T15:52:56+00:00"
 
 ["GOLDDETL.0x0048e100".verification]
-source_hash = "be1a32d85edac3133b8a0d8172826349c1335d262ae054af65c3b1e8ea03d2d2"
+source_hash = "253d437914ef4e558da475847d36fe4812b530a06fc601a1399378f6a9b6cdae"
 reference_hash = "5c2475b1e352ff9bfd49eaf43d987a145a6e46d53b989d413e8d77c8b2e0f02e"
 reference_size = "944"
 headers_hash = "edf4b6bcf8b866b8a37cbd86b388794f232998a05f1380d2cc3c7e2b1a5c9ba4"
@@ -994990,15 +994990,15 @@ module = "GOLDDETL"
 va = "0x48e100"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "23955e57530f97f1d4299a7ee486151b083f95a8c196d307fe6d3f09de6745a0"
-aligned_pairs = 236
+input_hash = "ecafd63f94c9f9698f8db7d201c1d384dcd19a990872f10527837ad47102d66b"
+aligned_pairs = 255
 target_instructions = 303
-candidate_instructions = 294
-hunks = 34
-similarity = 79.061976
+candidate_instructions = 301
+hunks = 23
+similarity = 84.437086
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-21T11:13:53+00:00"
+measured_at = "2026-12-21T12:06:07+00:00"
 
 ["GOLDDETL.0x0046c9d0"]
 file = "src/Develop/DieGildeAddOn/game/ai_StepEntityTurns.c"
@@ -1312879,13 +1312879,13 @@ kind = "FUNCTION"
 symbol = "_ai_StartZunftPreismanipulation"
 size = 944
 status = "SIZE_MISMATCH"
-similarity = 79.061976
+similarity = 84.437086
 updated_by = "blocker"
 updated_at = "2026-12-21T08:48:28+00:00"
 blocker = "Inline __asm block-fill prelude at 0x49fcdd, 0x49fd08, 0x49fd33 (fixed-EBX LEA/AND/SUB, then REP passes; docs/handwritten-asm.md): MSVC 6 memset/memcpy never emit it. The rest of the body is unmatched (SIZE_MISMATCH), as in Gold 0x0049fc90."
 
 ["GOLDDE.0x0049fc90".verification]
-source_hash = "be1a32d85edac3133b8a0d8172826349c1335d262ae054af65c3b1e8ea03d2d2"
+source_hash = "253d437914ef4e558da475847d36fe4812b530a06fc601a1399378f6a9b6cdae"
 reference_hash = "624cdee676e2371727ef05acb806b6ecf832a5d4dec60cd96a26533382b14969"
 reference_size = "944"
 headers_hash = "edf4b6bcf8b866b8a37cbd86b388794f232998a05f1380d2cc3c7e2b1a5c9ba4"
@@ -1312896,15 +1312896,15 @@ module = "GOLDDE"
 va = "0x49fc90"
 context_hash = ""
 defines = "REBREW_GOLD\u0000REBREW_GOLDDE"
-input_hash = "c4c9d265c8b1cac5c0c650560cd8b96cdbc6920912b0ab98ed7eab9c6aa20c01"
-aligned_pairs = 236
+input_hash = "7121b61175b4861a27e5a55ac9dc6313ab4914bd631437d9bffc18ebb47bc726"
+aligned_pairs = 255
 target_instructions = 303
-candidate_instructions = 294
-hunks = 34
-similarity = 79.061976
+candidate_instructions = 301
+hunks = 23
+similarity = 84.437086
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-21T11:13:50+00:00"
+measured_at = "2026-12-21T12:06:03+00:00"
 
 ["GOLDDE.0x004e3830"]
 file = "src/Develop/DieGildeAddOn/game/cut_RunTurnRound.c"
