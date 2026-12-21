@@ -7,20 +7,18 @@
 
 typedef int (*HST_HANDLER)(int, int*, int, char*, int*);
 
-/* Attested name: hst_ParseContext (log strings at HST_BAD_CONTEXT, HST_WRONG_GROUP, HST_BAD_SLOT) */
+extern char str_hst_ParseContext_failed_Wrong_slot_reference_i[];
+extern char str_hst_ParseContext_failed_Wrong_group_reference[];
+extern char str_hst_ParseContext_failed_Unknown_Replacement[];
+
+/* Attested name: hst_ParseContext (its log strings) */
 #if defined(REBREW_GOLDDETL)
 #define HST_SELECTOR_NAMES 0x62ad88
 #define HST_SELECTOR_END 0x62ad97
-#define HST_BAD_SLOT 0x62afe0
-#define HST_BAD_CONTEXT 0x62af7c
-#define HST_WRONG_GROUP 0x62afac
 #define HST_HANDLERS 0x62ada8
 #else
 #define HST_SELECTOR_NAMES 0x680738
 #define HST_SELECTOR_END 0x680747
-#define HST_BAD_SLOT 0x680990
-#define HST_BAD_CONTEXT 0x68092c
-#define HST_WRONG_GROUP 0x68095c
 #define HST_HANDLERS 0x680758
 #endif
 
@@ -101,10 +99,10 @@ int hst_ParseContext(char* line, int* arg, int* out)
 		if (id >= 0 && id < 8) {
 			goto lookup;
 		}
-		sprintf(buf, (char*) HST_BAD_SLOT, id);
+		sprintf(buf, str_hst_ParseContext_failed_Wrong_slot_reference_i, id);
 		return 0;
 	wrong_group:
-		sprintf(buf, (char*) HST_WRONG_GROUP);
+		sprintf(buf, str_hst_ParseContext_failed_Wrong_group_reference);
 	fail:
 		return 0;
 	}
@@ -120,7 +118,7 @@ lookup:
 				goto found;
 			}
 		}
-		sprintf(buf, (char*) HST_BAD_CONTEXT);
+		sprintf(buf, str_hst_ParseContext_failed_Unknown_Replacement);
 		return 0;
 	found:
 		text += strlen(hst_ContextNames[index]);
@@ -129,7 +127,7 @@ lookup:
 		}
 	}
 	if (index >= 0xf) {
-		sprintf(buf, (char*) HST_BAD_CONTEXT);
+		sprintf(buf, str_hst_ParseContext_failed_Unknown_Replacement);
 		return 0;
 	}
 	index = ((HST_HANDLER*) HST_HANDLERS)[index](sel, out, id, text, arg);

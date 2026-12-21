@@ -169,8 +169,8 @@ source_hash = "4269b34338b6f075f46b74c9eba1b0da4b467273977e3cfeeb929ca118bc8da8"
 evidence = "Inference: very likely original inline assembly at the reviewed native GOLD core sites 0x4b1a6a, 0x4b1aa7, 0x4b1ad6. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md. The later formatting change leaves the reviewed instruction block intact."
 
 [source.definitions."src/Develop/DieGildeAddOn/game/hst_ParseContext.c".hst_ParseContext.GOLDTL]
-source_hash = "ac341b692fe3f8520b0429f7c42c2060155ec735f27d35beb2b856d63c3f19e8"
-evidence = "GOLDTL 0x430776..0x43079a homes the count in EBX and uses LEA ECX,[EDI+EDI*2], AND ECX,3 and REP MOVS. This is the reviewed fixed-EBX copy core documented with copy_43fa10 (r3-02). The named context table changes only C operands outside that core. The later formatting change leaves the reviewed instruction block intact. The slice07 restructure (block order, text copy, goto found) changes only C outside the __asm fill block; its instructions are unchanged."
+source_hash = "e43ebf90f1968043abf7337eaa476e18d4d6717b0333fe722d4c2a9945e9a0ec"
+evidence = "GOLDTL 0x430776..0x43079a homes the count in EBX and uses LEA ECX,[EDI+EDI*2], AND ECX,3 and REP MOVS. This is the reviewed fixed-EBX copy core documented with copy_43fa10 (r3-02). The named context table changes only C operands outside that core. The later formatting change leaves the reviewed instruction block intact. The slice07 restructure (block order, text copy, goto found) changes only C outside the __asm fill block; its instructions are unchanged. The xf-headers change passes the named string externs to the three sprintf calls outside the __asm fill block; its instructions are unchanged."
 
 [source.definitions."src/Develop/DieGildeAddOn/game/hst_ParseCommandline_1st_Pass.c".hst_ParseCommandline_1st_Pass.GOLD]
 source_hash = "5bd3db5f2de6bff61e58f0d97df61ae7c2f79df7209c03bbb58148b31d6ae3c2"
@@ -669395,18 +669395,18 @@ blocker = "468 vs 435 bytes, 307 match. Native tail-merges the three sprintf(buf
 similarity = 92.307692
 
 ["GOLDTL.0x004b2300".verification]
-source_hash = "be78ba9747e8c3388d5a089ed5a9b67c9f3c241e0fe71f36b5bca01d5c995f2c"
+source_hash = "17d0a010fc2b16d36ea2d5039073aa5ce265a5e28f6d80f844a07e72c54379d0"
 reference_hash = "2272f89501c60579eb5bd65fab8c61a14bdb23edad1ff4bd167ffff404993a12"
 reference_size = "435"
 headers_hash = "061dde2ed0afb783dd75687f5bf5a1829cdab7bccabaf1ce13ca9ff6e9494650"
-compiler_hash = "c72befd35aa255932319bf43a40c60a1b1ef6e531fdbc1ed1e755b8ebf303d31"
+compiler_hash = "65ecc35f08a4f54a32f3cb89cf775f0a1b33c0f5dd5dedf61e5c8dd703289ed8"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x4b2300"
 context_hash = ""
 defines = "(none)"
-input_hash = "da1964eec1e0c59521fa0868dcbea6b8dc38d07e5f35f48102bd1fdae83ac4ae"
+input_hash = "0f032f9aae85ba670129efc2c0232ff7cc0cf1af0fc3d90209c4136889770d19"
 aligned_pairs = 156
 target_instructions = 159
 candidate_instructions = 179
@@ -669414,7 +669414,7 @@ hunks = 6
 similarity = 92.307692
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-21T06:16:29+00:00"
+measured_at = "2026-12-21T08:36:35+00:00"
 
 [["GOLDTL.0x004b2300".status_history]]
 old_status = "STUB"
@@ -797941,18 +797941,18 @@ status = "SIZE_MISMATCH"
 similarity = 92.307692
 
 ["GOLD.0x004b21c0".verification]
-source_hash = "be78ba9747e8c3388d5a089ed5a9b67c9f3c241e0fe71f36b5bca01d5c995f2c"
+source_hash = "17d0a010fc2b16d36ea2d5039073aa5ce265a5e28f6d80f844a07e72c54379d0"
 reference_hash = "72443c75860b81f37433bd528c8150c12108def1663bf3f069828b56329a6ae4"
 reference_size = "435"
 headers_hash = "061dde2ed0afb783dd75687f5bf5a1829cdab7bccabaf1ce13ca9ff6e9494650"
-compiler_hash = "71e30c47aaf7019bf6831d4ca7de4a57ecdc57219afd3f8d6ca183a2b916dfe8"
+compiler_hash = "0f16275bd2f28f2400c4c4b6b942ab2072494e2991d6212924733a031a3c47a1"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x4b21c0"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "158e5672752be33e9f798c9a500eedbf568d5a820ca6ac31ced30ea799709d68"
+input_hash = "7229691a538549551239569183827ea4cec4c11380f0d1c41d8029a45e39867c"
 aligned_pairs = 156
 target_instructions = 159
 candidate_instructions = 179
@@ -797960,7 +797960,7 @@ hunks = 6
 similarity = 92.307692
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-21T06:16:34+00:00"
+measured_at = "2026-12-21T08:36:40+00:00"
 
 [["GOLD.0x004b21c0".binding_history]]
 action = "retire"
@@ -1040699,18 +1040699,18 @@ updated_by = "blocker"
 updated_at = "2026-12-21T05:04:09+00:00"
 
 ["GOLDDETL.0x004a0620".verification]
-source_hash = "be78ba9747e8c3388d5a089ed5a9b67c9f3c241e0fe71f36b5bca01d5c995f2c"
+source_hash = "17d0a010fc2b16d36ea2d5039073aa5ce265a5e28f6d80f844a07e72c54379d0"
 reference_hash = "13b7261445c579826a3e277125c9cbdb57d8a95a9044d0041d572105c85997ca"
 reference_size = "435"
 headers_hash = "061dde2ed0afb783dd75687f5bf5a1829cdab7bccabaf1ce13ca9ff6e9494650"
-compiler_hash = "c72befd35aa255932319bf43a40c60a1b1ef6e531fdbc1ed1e755b8ebf303d31"
+compiler_hash = "65ecc35f08a4f54a32f3cb89cf775f0a1b33c0f5dd5dedf61e5c8dd703289ed8"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x4a0620"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "248ebb077111a40fe911207b2218b8e7366839ab381e792b7a8a22ea11d80686"
+input_hash = "8b08769b81430a94f5a8f7d082a3b11a65067c151117f88103cee6a1ee6035ff"
 aligned_pairs = 156
 target_instructions = 159
 candidate_instructions = 179
@@ -1040718,7 +1040718,7 @@ hunks = 6
 similarity = 92.307692
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-21T06:16:37+00:00"
+measured_at = "2026-12-21T08:36:43+00:00"
 ["GOLDDETL.0x004a10f0"]
 file = "src/Develop/DieGildeAddOn/game/hst_ParseTextPasses.c"
 name = "hst_ParseTextPasses"

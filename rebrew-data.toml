@@ -138796,3 +138796,27 @@ size = 68
 section = ".data"
 updated_by = "data"
 updated_at = "2026-12-21T06:56:41+00:00"
+
+["GOLD.0x00601cc4"]
+type = "char[47]"
+name = "str_hst_ParseContext_failed_Unknown_Replacement"
+size = 47
+section = ".data"
+updated_by = "data"
+updated_at = "2026-12-21T09:12:32+00:00"
+
+["GOLD.0x00601cf4"]
+type = "char[49]"
+name = "str_hst_ParseContext_failed_Wrong_group_reference"
+size = 49
+section = ".data"
+updated_by = "data"
+updated_at = "2026-12-21T09:12:32+00:00"
+
+["GOLD.0x00601d28"]
+type = "char[51]"
+name = "str_hst_ParseContext_failed_Wrong_slot_reference_i"
+size = 51
+section = ".data"
+updated_by = "data"
+updated_at = "2026-12-21T09:12:32+00:00"
