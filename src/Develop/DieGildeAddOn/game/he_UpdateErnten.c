@@ -38,7 +38,7 @@ void cm_SendChainRecordLookup(
 	int entity_id,
 	char grid_x,
 	char grid_y,
-	short plant_type_id,
+	int plant_type_id,
 	char lookup_mode,
 	int action_serial
 );
