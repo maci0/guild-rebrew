@@ -223,7 +223,7 @@ void d3_RenderScene(char update_light_flickers, int update_animated_materials)
 		cull_mode = 3;
 		d3_SceneRenderLock = 1;
 		DEV_43ad20->vtbl->Clear(DEV_43ad20, 1, d3_ViewportRect, 3, *(int*) ADDR_6B805C, 1.0f, 0);
-		*(int*) &d3_FrameMaxDepth = 0;
+		d3_FrameMaxDepth = 0.0f;
 		*(int*) &d3_FrameMinDepth = 0x501502f9;
 		if (*(int*) &d3_CurrentFloor) {
 			d3_UpdateFloorVisibility(*(int*) &d3_CurrentFloor);
@@ -329,8 +329,8 @@ void d3_RenderScene(char update_light_flickers, int update_animated_materials)
 		lockTmp = d3_SceneRenderLock;
 		*(int*) &d3_LastRenderedVertexCount = *(int*) &d3_RenderedVertexCount;
 		*(int*) &d3_LastRenderedFaceCount = d3_RenderedFaceCount;
-		*(int*) &d3_LastSceneStat = *(int*) ADDR_1042A00;
 		*(int*) &d3_LastFrameFaceCount = d3_FrameFaceCount;
+		*(int*) &d3_LastSceneStat = *(int*) ADDR_1042A00;
 		lockTmp -= 1;
 		*(int*) &d3_LastFramePolyCount = d3_FrameVertexCount;
 		d3_AuxiliaryFrameStat = 0;
