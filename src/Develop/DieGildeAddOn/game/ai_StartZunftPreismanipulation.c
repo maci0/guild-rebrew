@@ -52,7 +52,6 @@ unsigned int ai_StartZunftPreismanipulation(
 	int off;
 	int i;
 	int kind;
-	int idx;
 	int bit_lo;
 	int bit_hi;
 	int k;
@@ -182,17 +181,16 @@ unsigned int ai_StartZunftPreismanipulation(
 	}
 	/* clang-format on */
 #endif
-	ent = lpGebaeudeINST;
-	for (off = 0; off < 0xa900; off += 0xa9, ent += 0xa9) {
+	for (off = 0; off < 0xa900; off += 0xa9) {
+		ent = lpGebaeudeINST + off;
 		if (ent[0] == 0) {
 			continue;
 		}
 		if (*(unsigned short*) (ent + 0x27) == 0xffff) {
 			continue;
 		}
-		idx = ent[0];
 		bit_lo = 0;
-		rec = &((GebProt_49f6d0*) lpGebaeudePROT)[idx];
+		rec = &((GebProt_49f6d0*) lpGebaeudePROT)[ent[0]];
 		bit_hi = 0;
 		if (rec->type > 0x1f) {
 			bit_hi = 1 << (rec->type - 0x20);
@@ -213,10 +211,10 @@ unsigned int ai_StartZunftPreismanipulation(
 		}
 		total[kind] += rec->level;
 		if (ids[kind] == 0) { /* NOLINT(bugprone-branch-clone): preserve native candidate selection order. */
-			ids[kind] = idx;
+			ids[kind] = ent[0];
 		}
 		else if (((GebProt_49f6d0*) lpGebaeudePROT)[ids[kind]].level < rec->level) {
-			ids[kind] = idx;
+			ids[kind] = ent[0];
 		}
 	}
 	k = -1;
