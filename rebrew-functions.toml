@@ -933030,7 +933030,7 @@ name = "ai_StartBildungBeruf"
 symbol = "_ai_StartBildungBeruf"
 kind = "FUNCTION"
 status = "SIZE_MISMATCH"
-similarity = 87.39255
+similarity = 87.679083
 
 [["GOLDTL.0x00495fe0".binding_history]]
 action = "retire"
@@ -933066,26 +933066,26 @@ symbol = "_fcn_00495fe0"
 kind = "FUNCTION"
 
 ["GOLDTL.0x00495fe0".verification]
-source_hash = "17bb0aaea5fde1294394cab5fd096c63bd9f4a53d7bc34057c3d030d7b5c7fa9"
+source_hash = "74d22406e61f5a06306dc956e03cddc1961b93a88b562f232ea7894ff3e8ef89"
 reference_hash = "b92040a94f69fcf61efb7451eeabbfdc63b1f852f9e12a663e60849831bf536b"
 reference_size = "1184"
 headers_hash = "3ecb7462cf45672e20ed87ddd5c0545c62fa426c0fde45d1cb3fe5c9b579dd19"
-compiler_hash = "fbddc00e29234c91b7f898aca495d5277b5cea9656facf584ab17f9c4cbeb4ee"
+compiler_hash = "2d83ba4091e1cc09296bc04853c76901feb2293ec2d121464e91729c8b93fd70"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x495fe0"
 context_hash = ""
 defines = "(none)"
-input_hash = "ff5becd946099645d6287ecaa954d5ca8f1a15d18330762fc54081ff02d89689"
-aligned_pairs = 305
+input_hash = "10ce6a38e1126dedeabd2d0e3de1b910b1ece52042c36d5df1c56cec07765fd5"
+aligned_pairs = 306
 target_instructions = 349
 candidate_instructions = 349
-hunks = 30
-similarity = 87.39255
+hunks = 27
+similarity = 87.679083
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-19T11:09:25+00:00"
+measured_at = "2026-12-21T11:13:27+00:00"
 
 ["GOLDTL.0x005e6d72"]
 updated_by = "rehome"
@@ -993344,31 +993344,31 @@ kind = "FUNCTION"
 symbol = "_ai_StartBildungBeruf"
 size = 1184
 status = "SIZE_MISMATCH"
-similarity = 87.39255
+similarity = 87.679083
 updated_by = "verify"
 updated_at = "2026-11-28T15:52:56+00:00"
 
 ["GOLDDETL.0x00484a80".verification]
-source_hash = "17bb0aaea5fde1294394cab5fd096c63bd9f4a53d7bc34057c3d030d7b5c7fa9"
+source_hash = "74d22406e61f5a06306dc956e03cddc1961b93a88b562f232ea7894ff3e8ef89"
 reference_hash = "84ad81f7b68b1e5ace013751cef3b2eb37cd19aa27d12e83f8da85338ee84bed"
 reference_size = "1184"
 headers_hash = "3ecb7462cf45672e20ed87ddd5c0545c62fa426c0fde45d1cb3fe5c9b579dd19"
-compiler_hash = "fbddc00e29234c91b7f898aca495d5277b5cea9656facf584ab17f9c4cbeb4ee"
+compiler_hash = "2d83ba4091e1cc09296bc04853c76901feb2293ec2d121464e91729c8b93fd70"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x484a80"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "fb830cf89a6b65e5275efe4dc101f5b76aeefdd0d902d17f3ce3a00b22da4170"
-aligned_pairs = 305
+input_hash = "50cf22c4bfa0d009166177a63c6f7cb6dcf66768ca67e61ed2f714e8c9461ceb"
+aligned_pairs = 306
 target_instructions = 349
 candidate_instructions = 349
-hunks = 30
-similarity = 87.39255
+hunks = 27
+similarity = 87.679083
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-19T11:09:29+00:00"
+measured_at = "2026-12-21T11:13:34+00:00"
 
 ["GOLDDETL.0x00499840"]
 file = "src/Develop/DieGildeAddOn/game/ai_StartBlutrache.c"
@@ -1312818,31 +1312818,31 @@ kind = "FUNCTION"
 symbol = "_ai_StartBildungBeruf"
 size = 1184
 status = "SIZE_MISMATCH"
-similarity = 87.39255
+similarity = 87.679083
 updated_by = "verify"
 updated_at = "2026-12-21T08:29:28+00:00"
 
 ["GOLDDE.0x00496610".verification]
-source_hash = "400b9793f9272fb150f95302807c784afc908d4752121cce31cd99a9bae34c8f"
+source_hash = "74d22406e61f5a06306dc956e03cddc1961b93a88b562f232ea7894ff3e8ef89"
 reference_hash = "02a09299cc72477164dba2c2cee9c1ea529eaa79fb337cc2061dbe88e0bce413"
 reference_size = "1184"
 headers_hash = "3ecb7462cf45672e20ed87ddd5c0545c62fa426c0fde45d1cb3fe5c9b579dd19"
-compiler_hash = "073be7649a00eec354983f43c3a0ecb9548218a2309cdffda4805efb16472608"
+compiler_hash = "263ad1e3f86690f6e15e687c0720a50e585b22772f9041ed1d88e1729cf2e212"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x496610"
 context_hash = ""
 defines = "REBREW_GOLD\u0000REBREW_GOLDDE"
-input_hash = "e0bf4922b00f2480c2df3be22444d389b207f46c12f319f054e95e8175e4223e"
-aligned_pairs = 305
+input_hash = "f4ce00badf8d53310803654a62b92c4463363fb9ec7145db454209a66a9c11fe"
+aligned_pairs = 306
 target_instructions = 349
 candidate_instructions = 349
-hunks = 30
-similarity = 87.39255
-writer = "verify"
+hunks = 27
+similarity = 87.679083
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-21T08:29:28+00:00"
+writer = "test"
+measured_at = "2026-12-21T11:13:31+00:00"
 
 ["GOLDDE.0x00497660"]
 file = "src/Develop/DieGildeAddOn/game/ai_StartBuyObjekt.c"

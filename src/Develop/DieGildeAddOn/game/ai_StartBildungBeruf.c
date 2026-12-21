@@ -1,7 +1,6 @@
 #include "Develop/DieGildeAddOn/game/client_method_registry.h"
 typedef struct {
-	unsigned int x;
-	unsigned short y;
+	unsigned char values[6];
 } AI_STAT_RECORD;
 
 typedef struct {
@@ -15,9 +14,9 @@ typedef struct {
 } AI_METHOD_OUT;
 
 #include "Develop/DieGildeAddOn/game/client_method_selector.h"
-int* gm_GetStatRecord(AI_STAT_RECORD* out, int id);
+AI_STAT_RECORD gm_GetStatRecord(int id);
 int he_StartHandlungSearch(int a, ...);
-int gm_RandomMod(unsigned short a);
+unsigned short gm_RandomMod(int a);
 int gm_GetCitySkillAverage(int a);
 int gm_CheckPrivilege(int a, char* obj, int* frame);
 int gm_QueryEntities(int container_id, int arg_count, int filter_kind, int filter_word_2);
@@ -40,7 +39,6 @@ int ai_StartBildungBeruf(int unused, char* obj, int busy, int* action_request, i
 		float ratios[5];
 	} action;
 	int best_skill_score;
-	AI_STAT_RECORD sel;
 	AI_STAT_RECORD attributes;
 	unsigned int costs[5];
 	unsigned int loop;
@@ -50,7 +48,7 @@ int ai_StartBildungBeruf(int unused, char* obj, int busy, int* action_request, i
 
 	int privilege_ids[5];
 	int skill_is_eligible[5];
-	int frame[0x87];
+	int frame[0x88];
 
 	(void) unused;
 	best_skill_score = 0;
@@ -85,9 +83,7 @@ int ai_StartBildungBeruf(int unused, char* obj, int busy, int* action_request, i
 		return r;
 	}
 
-	kind = (int) gm_GetStatRecord(&sel, (unsigned char) obj[0x164]);
-	attributes.x = ((int*) kind)[0];
-	attributes.y = *(unsigned short*) (((int*) kind) + 1);
+	attributes = gm_GetStatRecord((unsigned char) obj[0x164]);
 	if (*(int*) (obj + 0x170) == 0 && obj[2] != 3) {
 		action.msg.mode = 0;
 		action.msg.f1 = 0;
@@ -119,17 +115,17 @@ int ai_StartBildungBeruf(int unused, char* obj, int busy, int* action_request, i
 			frame[kind] = 0;
 		}
 		frame[0] = 1;
-		if ((int) ((unsigned char*) &attributes.x)[loop] > best_skill_score) {
+		if ((int) attributes.values[loop] > best_skill_score) {
 			if (best_skill_score > 0) {
 				second_best_skill_index = idx1;
 				second_best_skill_score = best_skill_score;
 			}
 			idx1 = loop;
-			best_skill_score = ((unsigned char*) &attributes.x)[loop];
+			best_skill_score = attributes.values[loop];
 		}
-		else if ((int) ((unsigned char*) &attributes.x)[loop] > second_best_skill_score) {
+		else if ((int) attributes.values[loop] > second_best_skill_score) {
 			second_best_skill_index = loop;
-			second_best_skill_score = ((unsigned char*) &attributes.x)[loop];
+			second_best_skill_score = attributes.values[loop];
 		}
 		skill_is_eligible[loop] = 1;
 		extra.values[loop] = gm_GetCitySkillAverage(loop) & 0xff;
