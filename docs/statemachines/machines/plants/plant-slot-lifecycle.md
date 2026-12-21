@@ -98,8 +98,8 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `plt_SetPlantMapSlot` | C source | RELOC | GOLDTL `0x004bcda0` | [`plt_SetPlantMapSlot.c`](../../../../src/Develop/DieGildeAddOn/auxillary/plt_SetPlantMapSlot.c) |
-| `plt_UpdatePlantStages` | C source | RELOC | GOLDTL `0x004bceb0` | [`plt_UpdatePlantStages.c`](../../../../src/Develop/Units/d3/plt_UpdatePlantStages.c) |
-| `plt_ExecutePlantSlotCommand` | C source | RELOC | GOLDTL `0x004ca0c0` | [`plt_ExecutePlantSlotCommand.c`](../../../../src/Develop/Units/d3/plt_ExecutePlantSlotCommand.c) |
+| `plt_UpdatePlantStages` | C source | RELOC | GOLDTL `0x004bceb0` | [`plt_UpdatePlantStages.c`](../../../../src/Develop/DieGildeAddOn/auxillary/plt_UpdatePlantStages.c) |
+| `plt_ExecutePlantSlotCommand` | C source | RELOC | GOLDTL `0x004ca0c0` | [`plt_ExecutePlantSlotCommand.c`](../../../../src/Develop/DieGildeAddOn/auxillary/plt_ExecutePlantSlotCommand.c) |
 | `d3_ShowPflanzenMapEntries` | C source | RELOC | GOLDTL `0x004bd150` | [`d3_ShowPflanzenMapEntries.c`](../../../../src/Develop/Units/d3/d3_ShowPflanzenMapEntries.c) |
 | `plt_SetPlantMap` | C source | EXACT | SERVER `0x100150a0` | [`plant.c`](../../../../src/Develop/DieGildeAddOn/auxillary/plant.c) |
 

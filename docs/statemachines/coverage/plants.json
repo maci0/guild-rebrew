@@ -10,12 +10,12 @@
     "machine": "plant-slot-lifecycle"
   },
   {
-    "file": "src/Develop/Units/d3/plt_UpdatePlantStages.c",
+    "file": "src/Develop/DieGildeAddOn/auxillary/plt_UpdatePlantStages.c",
     "verdict": "part-of",
     "machine": "plant-slot-lifecycle"
   },
   {
-    "file": "src/Develop/Units/d3/plt_ExecutePlantSlotCommand.c",
+    "file": "src/Develop/DieGildeAddOn/auxillary/plt_ExecutePlantSlotCommand.c",
     "verdict": "machine",
     "machine": "plant-slot-command",
     "reason": "Primary source of plant-slot-command."

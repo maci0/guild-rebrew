@@ -86,7 +86,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `plt_ExecutePlantSlotCommand` | C source | RELOC | GOLDTL `0x004ca0c0` | [`plt_ExecutePlantSlotCommand.c`](../../../../src/Develop/Units/d3/plt_ExecutePlantSlotCommand.c) |
+| `plt_ExecutePlantSlotCommand` | C source | RELOC | GOLDTL `0x004ca0c0` | [`plt_ExecutePlantSlotCommand.c`](../../../../src/Develop/DieGildeAddOn/auxillary/plt_ExecutePlantSlotCommand.c) |
 
 ## Notes
 

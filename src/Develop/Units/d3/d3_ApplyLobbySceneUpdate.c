@@ -1,7 +1,7 @@
 /* clang-format off */
 #include <string.h>
 
-#include "Develop/Units/d3/lb_lobby_player_id_table.h"
+#include "Develop/DieGildeAddOn/command/lb_lobby_player_id_table.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 /* clang-format on */
 

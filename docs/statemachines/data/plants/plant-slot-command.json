@@ -8,7 +8,7 @@
   "summary": "plt_ExecutePlantSlotCommand applies one plant command record to the plant map of the target building. The mode byte (cmd+0x1c) and the owner field (cmd+0x1d) select between claim, release and plain set, and the result record gets status 1 (done) or 2 (failed).",
   "sources": [
     {
-      "file": "src/Develop/Units/d3/plt_ExecutePlantSlotCommand.c",
+      "file": "src/Develop/DieGildeAddOn/auxillary/plt_ExecutePlantSlotCommand.c",
       "function": "plt_ExecutePlantSlotCommand",
       "module": "GOLDTL",
       "va": "0x004ca0c0",

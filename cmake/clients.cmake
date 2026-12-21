@@ -143,7 +143,7 @@ if(REBREW_BUILD_GOLD)
   # at the former GOLD.* slot (apply later slots first).
   rebrew_gold_source_before(src/Develop/Units/d3/d3_CreateParticleSystem.c
     src/Develop/Units/d3/GetRndSubObjectHandle.c)
-  rebrew_gold_source_before(src/Develop/Units/m_alloc/cm_SendRawEntityPacket.c
+  rebrew_gold_source_before(src/Develop/DieGildeAddOn/command/cm_SendRawEntityPacket.c
     src/Develop/Units/d3/d3_CreateParticleSystem.c)
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_RunKreditGeberDialog.c
     src/Develop/Units/d2.v1/d2_RunMissionDialog.c)

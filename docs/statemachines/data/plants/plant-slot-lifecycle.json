@@ -16,14 +16,14 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d3/plt_UpdatePlantStages.c",
+      "file": "src/Develop/DieGildeAddOn/auxillary/plt_UpdatePlantStages.c",
       "function": "plt_UpdatePlantStages",
       "module": "GOLDTL",
       "va": "0x004bceb0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d3/plt_ExecutePlantSlotCommand.c",
+      "file": "src/Develop/DieGildeAddOn/auxillary/plt_ExecutePlantSlotCommand.c",
       "function": "plt_ExecutePlantSlotCommand",
       "module": "GOLDTL",
       "va": "0x004ca0c0",

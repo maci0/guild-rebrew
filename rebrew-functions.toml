@@ -84323,14 +84323,15 @@ changed_at = "2026-10-22T03:45:00.889469+00:00"
 updated_by = "test"
 ["GOLD.0x004c9520"]
 size = 529
-updated_by = "test"
-updated_at = "2026-12-08T20:23:31+00:00"
-file = "src/Develop/Units/d3/plt_ExecutePlantSlotCommand.c"
+updated_by = "rehome"
+updated_at = "2026-12-21T08:22:38+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/plt_ExecutePlantSlotCommand.c"
 name = "plt_ExecutePlantSlotCommand"
 symbol = "_plt_ExecutePlantSlotCommand"
 kind = "FUNCTION"
 status = "RELOC"
 similarity = 98.969072
+moved_from = "src/Develop/Units/d3/plt_ExecutePlantSlotCommand.c"
 
 ["GOLD.0x004c9520".verification]
 source_hash = "e9f5313351b801d187079233798e49d21c726adc9fa6fd97669400055acf8ef8"
@@ -226598,12 +226599,13 @@ updated_by = "test"
 size = 104
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
-file = "src/Develop/Units/d3/plt_UpdatePlantStages.c"
+updated_at = "2026-12-21T08:22:34+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/plt_UpdatePlantStages.c"
 symbol = "_plt_UpdatePlantStages"
 kind = "FUNCTION"
 name = "plt_UpdatePlantStages"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/plt_UpdatePlantStages.c"
 
 ["GOLDTL.0x004bceb0".verification]
 source_hash = "43c166590a2ec063419889b43108a4ab41a0de4256beef012d48f48aa1a17a96"
@@ -233922,12 +233924,13 @@ updated_by = "test"
 size = 529
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:20+00:00"
-file = "src/Develop/Units/d3/plt_ExecutePlantSlotCommand.c"
+updated_at = "2026-12-21T08:22:34+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/plt_ExecutePlantSlotCommand.c"
 symbol = "_plt_ExecutePlantSlotCommand"
 kind = "FUNCTION"
 name = "plt_ExecutePlantSlotCommand"
 similarity = 98.969072
+moved_from = "src/Develop/Units/d3/plt_ExecutePlantSlotCommand.c"
 
 ["GOLDTL.0x004ca0c0".verification]
 source_hash = "e9f5313351b801d187079233798e49d21c726adc9fa6fd97669400055acf8ef8"
@@ -234363,12 +234366,13 @@ measured_at = "2026-12-12T00:55:26+00:00"
 size = 558
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:20+00:00"
-file = "src/Develop/Units/d3/cm_ExSwapEntityModel.c"
+updated_at = "2026-12-21T08:22:34+00:00"
+file = "src/Develop/DieGildeAddOn/command/cm_ExSwapEntityModel.c"
 symbol = "_cm_ExSwapEntityModel"
 kind = "FUNCTION"
 name = "cm_ExSwapEntityModel"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/cm_ExSwapEntityModel.c"
 
 ["GOLDTL.0x004cc030".verification]
 source_hash = "ecb5b06ca187a8667944c191b1afebe67814abe959145a7955910ac66a22f17d"
@@ -652924,14 +652928,15 @@ changed_at = "2026-11-30T08:25:10.036976+00:00"
 updated_by = "test"
 ["GOLDTL.0x004c5580"]
 size = 156
-file = "src/Develop/Units/m_alloc/cm_SendRawEntityPacket.c"
+file = "src/Develop/DieGildeAddOn/command/cm_SendRawEntityPacket.c"
 symbol = "_cm_SendRawEntityPacket"
 name = "cm_SendRawEntityPacket"
 kind = "FUNCTION"
-updated_by = "test"
-updated_at = "2026-12-03T21:24:59+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-21T08:22:34+00:00"
 status = "RELOC"
 similarity = 100.0
+moved_from = "src/Develop/Units/m_alloc/cm_SendRawEntityPacket.c"
 
 ["GOLDTL.0x004c5580".verification]
 source_hash = "52b8bbd4140e7b74c7a5b406c25b8a67777de132f8d9eaf2417a158c283d18ae"
@@ -749689,14 +749694,15 @@ changed_at = "2026-12-03T19:45:15.586508+00:00"
 updated_by = "test"
 ["GOLD.0x004c4bc0"]
 size = 156
-updated_by = "test"
-updated_at = "2026-12-16T13:12:06+00:00"
-file = "src/Develop/Units/m_alloc/cm_SendRawEntityPacket.c"
+updated_by = "rehome"
+updated_at = "2026-12-21T08:22:38+00:00"
+file = "src/Develop/DieGildeAddOn/command/cm_SendRawEntityPacket.c"
 name = "cm_SendRawEntityPacket"
 symbol = "_cm_SendRawEntityPacket"
 kind = "FUNCTION"
 status = "RELOC"
 similarity = 100.0
+moved_from = "src/Develop/Units/m_alloc/cm_SendRawEntityPacket.c"
 
 ["GOLD.0x004c4bc0".verification]
 source_hash = "52b8bbd4140e7b74c7a5b406c25b8a67777de132f8d9eaf2417a158c283d18ae"
@@ -832565,14 +832571,15 @@ measured_at = "2026-10-22T08:35:58+00:00"
 ["GOLD.0x00521180".binding_history.replacement]
 ["GOLD.0x004bc8d0"]
 size = 104
-updated_by = "test"
-updated_at = "2026-12-20T00:59:54+00:00"
-file = "src/Develop/Units/d3/plt_UpdatePlantStages.c"
+updated_by = "rehome"
+updated_at = "2026-12-21T08:22:38+00:00"
+file = "src/Develop/DieGildeAddOn/auxillary/plt_UpdatePlantStages.c"
 name = "plt_UpdatePlantStages"
 symbol = "_plt_UpdatePlantStages"
 kind = "FUNCTION"
 status = "RELOC"
 similarity = 100.0
+moved_from = "src/Develop/Units/d3/plt_UpdatePlantStages.c"
 
 ["GOLD.0x004bc8d0".verification]
 source_hash = "43c166590a2ec063419889b43108a4ab41a0de4256beef012d48f48aa1a17a96"
@@ -1081017,15 +1081024,16 @@ writer = "verify"
 status = "RELOC"
 measured_at = "2026-12-12T00:57:36+00:00"
 ["GOLDDETL.0x004b9810"]
-file = "src/Develop/Units/d3/cm_ExSwapEntityModel.c"
+file = "src/Develop/DieGildeAddOn/command/cm_ExSwapEntityModel.c"
 name = "cm_ExSwapEntityModel"
 kind = "FUNCTION"
 symbol = "_cm_ExSwapEntityModel"
 size = 558
 status = "RELOC"
 similarity = 100.0
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:57+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-21T08:22:42+00:00"
+moved_from = "src/Develop/Units/d3/cm_ExSwapEntityModel.c"
 
 ["GOLDDETL.0x004b9810".verification]
 source_hash = "ecb5b06ca187a8667944c191b1afebe67814abe959145a7955910ac66a22f17d"
@@ -1097314,15 +1097322,16 @@ writer = "verify"
 status = "RELOC"
 measured_at = "2026-12-12T00:57:40+00:00"
 ["GOLDDETL.0x004b78a0"]
-file = "src/Develop/Units/d3/plt_ExecutePlantSlotCommand.c"
+file = "src/Develop/DieGildeAddOn/auxillary/plt_ExecutePlantSlotCommand.c"
 name = "plt_ExecutePlantSlotCommand"
 kind = "FUNCTION"
 symbol = "_plt_ExecutePlantSlotCommand"
 size = 529
 status = "RELOC"
 similarity = 98.969072
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:57+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-21T08:22:42+00:00"
+moved_from = "src/Develop/Units/d3/plt_ExecutePlantSlotCommand.c"
 
 ["GOLDDETL.0x004b78a0".verification]
 source_hash = "e9f5313351b801d187079233798e49d21c726adc9fa6fd97669400055acf8ef8"
@@ -1097346,15 +1097355,16 @@ writer = "verify"
 status = "RELOC"
 measured_at = "2026-12-12T00:57:38+00:00"
 ["GOLDDETL.0x004aad30"]
-file = "src/Develop/Units/d3/plt_UpdatePlantStages.c"
+file = "src/Develop/DieGildeAddOn/auxillary/plt_UpdatePlantStages.c"
 name = "plt_UpdatePlantStages"
 kind = "FUNCTION"
 symbol = "_plt_UpdatePlantStages"
 size = 104
 status = "RELOC"
 similarity = 100.0
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:57+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-21T08:22:42+00:00"
+moved_from = "src/Develop/Units/d3/plt_UpdatePlantStages.c"
 
 ["GOLDDETL.0x004aad30".verification]
 source_hash = "43c166590a2ec063419889b43108a4ab41a0de4256beef012d48f48aa1a17a96"
@@ -1098858,15 +1098868,16 @@ writer = "verify"
 status = "RELOC"
 measured_at = "2026-12-12T00:57:38+00:00"
 ["GOLDDETL.0x004b2f40"]
-file = "src/Develop/Units/m_alloc/cm_SendRawEntityPacket.c"
+file = "src/Develop/DieGildeAddOn/command/cm_SendRawEntityPacket.c"
 name = "cm_SendRawEntityPacket"
 kind = "FUNCTION"
 symbol = "_cm_SendRawEntityPacket"
 size = 156
 status = "RELOC"
 similarity = 100.0
-updated_by = "test"
-updated_at = "2026-12-03T21:25:03+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-21T08:22:42+00:00"
+moved_from = "src/Develop/Units/m_alloc/cm_SendRawEntityPacket.c"
 
 ["GOLDDETL.0x004b2f40".verification]
 source_hash = "52b8bbd4140e7b74c7a5b406c25b8a67777de132f8d9eaf2417a158c283d18ae"

@@ -42185,3 +42185,10 @@ maci requested subsystem placement. Moved 63 files. Game and script bindings, em
 Remeasured affected client functions. All three client raw links were
 unchanged and both servers matched their references. The server gate passed.
 No new lint warnings, checkpoint findings or stored status falls.
+
+## 2026-12-21 COMMAND placement
+
+maci requested subsystem placement. Moved 5 files. The cm_, lb_ and plt_ prefixes identify these command, lobby and plant files. Kept the server packet include at the same position.
+Remeasured affected client functions. All three client raw links were
+unchanged and both servers matched their references. The server gate passed.
+No new lint warnings, checkpoint findings or stored status falls.

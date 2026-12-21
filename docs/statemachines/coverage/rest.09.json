@@ -365,7 +365,7 @@
     "machine": "ch-character-slot-lifecycle"
   },
   {
-    "file": "src/Develop/Units/d3/cm_ExSwapEntityModel.c",
+    "file": "src/Develop/DieGildeAddOn/command/cm_ExSwapEntityModel.c",
     "verdict": "part-of",
     "machine": "cm-command-dispatch-20-3f",
     "reason": "Command handler that replaces a character's scene model with a new one at the same position and rotation and updates its model name fields."

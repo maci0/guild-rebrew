@@ -1,5 +1,5 @@
 /* clang-format off */
-#include "Develop/Units/d3/lb_lobby_player_id_table.h"
+#include "Develop/DieGildeAddOn/command/lb_lobby_player_id_table.h"
 #include "Develop/Units/d3/d3_object.h"
 /* clang-format on */
 

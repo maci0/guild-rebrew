@@ -1856,7 +1856,7 @@
 <rect x="634" y="554" width="9" height="9" rx="1.5" fill="#e3b44b"><title>src/Develop/Units/d3/d3snd_UpdateRainSoundTier.c</title></rect>
 <rect x="645" y="554" width="9" height="9" rx="1.5" fill="#e3b44b"><title>src/Develop/Units/d3/d3snd_UpdateSoundSources.c</title></rect>
 <rect x="656" y="554" width="9" height="9" rx="1.5" fill="#e3b44b"><title>src/Develop/Units/d3/d3snd_UpdateVoiceQueue.c</title></rect>
-<rect x="667" y="554" width="9" height="9" rx="1.5" fill="#e3b44b"><title>src/Develop/Units/d3/plt_ExecutePlantSlotCommand.c</title></rect>
+<rect x="667" y="554" width="9" height="9" rx="1.5" fill="#e3b44b"><title>src/Develop/DieGildeAddOn/auxillary/plt_ExecutePlantSlotCommand.c</title></rect>
 <rect x="678" y="554" width="9" height="9" rx="1.5" fill="#e3b44b"><title>src/Develop/Units/d3/d3_CreateParticleEmitter.c</title></rect>
 <rect x="689" y="554" width="9" height="9" rx="1.5" fill="#e3b44b"><title>src/Develop/Units/d3/d3_CreateSnowEffect.c</title></rect>
 <rect x="700" y="554" width="9" height="9" rx="1.5" fill="#e3b44b"><title>src/Develop/Units/d3/d3_EnumerateDisplayAdapters.c</title></rect>
@@ -1873,7 +1873,7 @@
 <rect x="821" y="554" width="9" height="9" rx="1.5" fill="#9a7a33"><title>src/Develop/Units/d3/GOLD.d3_Init.c</title></rect>
 <rect x="832" y="554" width="9" height="9" rx="1.5" fill="#9a7a33"><title>src/Develop/Units/d3/NewCameraFlight.c</title></rect>
 <rect x="843" y="554" width="9" height="9" rx="1.5" fill="#9a7a33"><title>src/Develop/Units/d3/StartObjectTransformAnimation.c</title></rect>
-<rect x="854" y="554" width="9" height="9" rx="1.5" fill="#9a7a33"><title>src/Develop/Units/d3/cm_ExSwapEntityModel.c</title></rect>
+<rect x="854" y="554" width="9" height="9" rx="1.5" fill="#9a7a33"><title>src/Develop/DieGildeAddOn/command/cm_ExSwapEntityModel.c</title></rect>
 <rect x="865" y="554" width="9" height="9" rx="1.5" fill="#9a7a33"><title>src/Develop/Units/d3/d3_AccumulateAnimDelta.c</title></rect>
 <rect x="876" y="554" width="9" height="9" rx="1.5" fill="#9a7a33"><title>src/Develop/Units/d3/d3_AcquireFloorTextureCacheSlot.c</title></rect>
 <rect x="887" y="554" width="9" height="9" rx="1.5" fill="#9a7a33"><title>src/Develop/Units/d3/d3_AcquireFloorTileTexture.c</title></rect>
@@ -2274,7 +2274,7 @@
 <rect x="942" y="609" width="9" height="9" rx="1.5" fill="#9a7a33"><title>src/Develop/Units/d3/d3snd_sound_sources.c</title></rect>
 <rect x="953" y="609" width="9" height="9" rx="1.5" fill="#9a7a33"><title>src/Develop/DieGildeAddOn/game/gm_LoadCityMap.c</title></rect>
 <rect x="964" y="609" width="9" height="9" rx="1.5" fill="#9a7a33"><title>src/Develop/DieGildeAddOn/game/main_ReleasePreloadedSampleBanks.c</title></rect>
-<rect x="975" y="609" width="9" height="9" rx="1.5" fill="#9a7a33"><title>src/Develop/Units/d3/plt_UpdatePlantStages.c</title></rect>
+<rect x="975" y="609" width="9" height="9" rx="1.5" fill="#9a7a33"><title>src/Develop/DieGildeAddOn/auxillary/plt_UpdatePlantStages.c</title></rect>
 <rect x="986" y="609" width="9" height="9" rx="1.5" fill="#9a7a33"><title>src/Develop/Units/d3/wr_object.c</title></rect>
 <rect x="997" y="609" width="9" height="9" rx="1.5" fill="#9a7a33"><title>src/Develop/Units/d3/d3_BuildSceneQuadtree.c</title></rect>
 <rect x="150" y="620" width="9" height="9" rx="1.5" fill="#9a7a33"><title>src/Develop/Units/d3/d3_CollectActiveMeshObjects.c</title></rect>
@@ -4023,7 +4023,7 @@
 <rect x="766" y="1048" width="9" height="9" rx="1.5" fill="#9a7a33"><title>src/Develop/DieGildeAddOn/game/ahm_LoadAlchemyDataIni.c</title></rect>
 <rect x="777" y="1048" width="9" height="9" rx="1.5" fill="#9a7a33"><title>src/Develop/DieGildeAddOn/game/ch_AttachTransport.c</title></rect>
 <rect x="788" y="1048" width="9" height="9" rx="1.5" fill="#9a7a33"><title>src/Develop/DieGildeAddOn/game/ch_FreeAuxData.c</title></rect>
-<rect x="799" y="1048" width="9" height="9" rx="1.5" fill="#9a7a33"><title>src/Develop/Units/m_alloc/cm_SendRawEntityPacket.c</title></rect>
+<rect x="799" y="1048" width="9" height="9" rx="1.5" fill="#9a7a33"><title>src/Develop/DieGildeAddOn/command/cm_SendRawEntityPacket.c</title></rect>
 <rect x="810" y="1048" width="9" height="9" rx="1.5" fill="#9a7a33"><title>src/Develop/Units/d3/d3e_ReadSceneEvents.c</title></rect>
 <rect x="821" y="1048" width="9" height="9" rx="1.5" fill="#9a7a33"><title>src/Develop/Units/d3/d3s_AllocCache.c</title></rect>
 <rect x="832" y="1048" width="9" height="9" rx="1.5" fill="#9a7a33"><title>src/Develop/Units/d3/d3s_CreateCache.c</title></rect>

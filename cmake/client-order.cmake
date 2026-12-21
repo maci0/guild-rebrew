@@ -75,6 +75,13 @@ function(rebrew_client_path_order sources)
   REBREW_CLIENT_SLOTS(Units/d2.v1 Units/d3
     d3snd_PlaySoundEffectIfAllowed.c
   )
+  REBREW_CLIENT_SLOTS(Units/d3 DieGildeAddOn/auxillary
+    plt_ExecutePlantSlotCommand.c
+    plt_UpdatePlantStages.c
+  )
+  REBREW_CLIENT_SLOTS(Units/d3 DieGildeAddOn/command
+    cm_ExSwapEntityModel.c
+  )
   REBREW_CLIENT_SLOTS(Units/d3 DieGildeAddOn/game
     ch_DestroyCharacter.c
     ch_SetLowPolyMode.c
@@ -89,6 +96,9 @@ function(rebrew_client_path_order sources)
   )
   REBREW_CLIENT_SLOTS(Units/d3 Units/d3_tools
     d3_InitSnowMipMaps.c
+  )
+  REBREW_CLIENT_SLOTS(Units/m_alloc DieGildeAddOn/command
+    cm_SendRawEntityPacket.c
   )
   REBREW_CLIENT_SLOTS(Units/m_alloc DieGildeAddOn/game
     CreateEmitter.c

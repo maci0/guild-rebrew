@@ -2038,7 +2038,7 @@ int cm_ChkCutsceneReady();
 #include "cm_RequestChangeFloat.c"
 #include "cm_RequestCopyEntityData.c"
 #include "cm_SendCopyEntityData.c" /* NOLINT(readability-duplicate-include): The German server compiles this implementation here. */
-#include "../../Units/m_alloc/cm_SendRawEntityPacket.c"
+#include "cm_SendRawEntityPacket.c"
 #include "cm_RequestUpdateGameTime.c" /* NOLINT(readability-duplicate-include): The German server compiles this implementation here. */
 #include "cm_RequestSysMessage.c"
 #include "cm_SendAddStraftat.c"
