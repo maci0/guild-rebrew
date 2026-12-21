@@ -691883,11 +691883,12 @@ file = "src/Develop/DieGildeAddOn/game/gm_CollectOccupancyStats.c"
 symbol = "_gm_CollectOccupancyStats"
 name = "gm_CollectOccupancyStats"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:24+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T12:48:44+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "GoldTL obj 1000 vs 1002, 601/1002, aligned 89.9. The light-grid walker is biased +2 into the element where native points +0x16c (MSVC picks the strength-reduced bias; source bias is ignored), two float temps swap frame slots (native esp+0x18/0x30), native compares the light maximum with fld [ecx-4]; fld st(1); fcompp where the candidate emits fcom (no known spelling), and native zero-inits the x/y slots at esp+0x38/0x3c. !(cell >= x) reaches the native 1002 B and aligned 90.2 but drops positional bytes to 570 (STUB), so it was not kept."
 similarity = 89.850249
+blocker_delta = 2
 
 ["GOLDTL.0x004faed0".verification]
 source_hash = "df51d9b11de8b0cbdae8b45ef8208fc31c799430b3e1f5f160cf314d16d8a2b6"
@@ -704819,12 +704820,13 @@ file = "src/Develop/Units/d2.v1/d2_DispatchDebugHotkey.c"
 symbol = "_d2_DispatchDebugHotkey"
 name = "d2_DispatchDebugHotkey"
 kind = "FUNCTION"
-updated_by = "test"
-updated_at = "2026-12-21T11:54:12+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T12:48:48+00:00"
 status = "NEAR_MATCHING"
-blocker = "Application code — pending per-function decompilation"
+blocker = "GoldTL 1110/1808 at native size, aligned 87.9. Hotkey 0x11 splits or byte [eax+0x8d],0x10 into load/or/store with the string push interleaved (+8 B; unsigned char, char, bitfield, x = x | 0x10 spellings byte-identical), which shifts every later byte; hotkey 0x30 schedules lea/push of the packet argument before the 0x1d76/0x1d6d stores natively; hotkey 0x2e orders the f_38 store after the +0x1c time copy (moving it raises aligned to 91.6 but loses positional bytes because of the earlier shift). rebrew-sr v0.83.2 (513 compiles) found no gain."
 similarity = 87.905604
 moved_from = "src/Develop/Units/m_alloc/d2_DispatchDebugHotkey.c"
+blocker_delta = 0
 
 ["GOLDTL.0x00535ec0".verification]
 source_hash = "3fcb2c83f6257a42c0cd2d8bfd26e7fe7ec671f5df9a1f336b10cafddf697354"
@@ -710330,12 +710332,12 @@ symbol = "_d3_LoadAGF"
 name = "d3_LoadAGF"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-21T12:26:28+00:00"
+updated_at = "2026-12-21T12:48:56+00:00"
 status = "SIZE_MISMATCH"
-blocker = "GoldTL obj 2985 vs 3131, 414/3131, aligned 51.4, 182 diff hunks. Allocator and scheduling wall from the first d3_AddFLChunk retry on: native computes the second d3_LoadFastChunk arguments after the call (mov ecx,[ebp+0x14]; mov edx,[ebp+0x10]) and keeps res at ebp-0xc; the candidate caches zero in ebx (xor ebx,ebx; cmp edi,ebx; mov [edi+0x3f],bl) where native uses test/imm8 forms, and res sits at ebp-0x10. rebrew-sr v0.83.2 --reg-wall (514 compiles) found no gain (best aligned 48.7). Native is 146 bytes longer, so some body is still missing."
+blocker = "GoldTL obj 2999 vs 3131, 447/3131, aligned 51.8 (GildeGold_TL 448). Allocator and scheduling wall from the first d3_AddFLChunk retry on: native computes the second d3_LoadFastChunk arguments after the call and keeps res at ebp-0xc; the candidate caches zero in ebx (xor ebx,ebx; cmp edi,ebx; mov [edi+0x3f],bl) where native uses test/imm8 forms. In the duplicate-texture scan native keeps seen in the objectName home slot (ebp+0xc) and off at ebp-4, the candidate the reverse (declaration order inert). rebrew-sr v0.83.2 --reg-wall found no gain. Native is 132 bytes longer, so some body is still missing."
 similarity = 51.780967
 moved_from = "src/Develop/Units/m_alloc/d3_LoadAGF.c"
-blocker_delta = 146
+blocker_delta = 132
 
 ["GOLDTL.0x0044b480".verification]
 source_hash = "4c9c03ae0a77c3f4b274f0c8263a7df52d1bd8c3a70c9a2c4a4210e5a00529ea"
@@ -711407,10 +711409,10 @@ symbol = "_gm_AllocClientSpieler"
 name = "gm_AllocClientSpieler"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-17T08:17:51+00:00"
+updated_at = "2026-12-21T12:48:52+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Object is 3855 bytes against 3872, 791 of 1102 instructions aligned in 200 hunks. The native slot scans keep the index in esi and mirror it to a stack slot, and later keep the action counter at 0x773d70 in ebx; this C holds the index in edx and the counter in memory, so register allocation diverges from the first scan on and the rest of the body needs statement and variable-lifetime work."
-blocker_delta = 3868
+blocker = "Object is 3857 bytes against 3872 (461/3872, aligned 72.5; GildeGold_TL 3867/3872, 505). The native slot scans keep the index in esi and mirror it to a stack slot, and later keep the action counter at 0x773d70 in ebx; this C holds the index in edx and the counter in memory, so register allocation diverges and the first scan is emitted before the callee-saved pushes. Six frame slots differ (rebrew-sr FRAME_OWNERS: index native -1040). The second decay clamp also uses !(a > b) natively, but respelling it with the first loses positional bytes. rebrew-sr v0.83.2 --reg-wall (513 compiles) found no gain."
+blocker_delta = 15
 similarity = 72.47832
 
 ["GOLDTL.0x0050a7e0".verification]
