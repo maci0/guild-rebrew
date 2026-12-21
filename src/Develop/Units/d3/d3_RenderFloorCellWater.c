@@ -1,6 +1,7 @@
 #include "Develop/Units/d3/d3_floor_cell.h"
 #include "Develop/Units/d3/d3_floor_material.h"
 #include "Develop/Units/d3/d3_floor_tl.h"
+#include "Develop/client_types.h"
 
 #include <math.h>
 typedef struct IDev IDev;
@@ -28,6 +29,13 @@ struct IDev {
 };
 
 void d3_NormalizeVector(float* v);
+extern float d3_UnitAxisVectors[3];
+extern float flt_255_0;
+extern VECTOR3 d3_SceneAmbientColor;
+extern float d3_SceneAmbientColorG;
+extern float d3_SceneAmbientColorB;
+extern VECTOR3 d3_SceneLightingVec;
+extern void* d3_Direct3DDevice8;
 void d3_SetRenderMaterialState(int, int, int, int, int);
 
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x439230: addresses read from its body (D18) */
@@ -120,8 +128,8 @@ void d3_RenderFloorCellWater(char* o, D3_FLOOR_CELL* cell)
 	height_map_mask = *(int*) (floor + 0xc);
 	height_map = *(char**) (floor + 0x18);
 	d = 0.5f - (float) fabs(
-				   *(float*) UNIT_AXIS_Z_VA * cell_normal[2] + *(float*) UNIT_AXIS_Y_VA * cell_normal[1] +
-				   *(float*) UNIT_AXIS_X_VA * cell_normal[0]
+				   d3_UnitAxisVectors[2] * cell_normal[2] + d3_UnitAxisVectors[1] * cell_normal[1] +
+				   d3_UnitAxisVectors[0] * cell_normal[0]
 			   );
 	((IDev*) cell->vertexBuffer)->v->Lock(cell->vertexBuffer, 0, 0, (void**) &o, 0x2000);
 	water_spans = cell->waterSpanMap;
@@ -162,8 +170,8 @@ void d3_RenderFloorCellWater(char* o, D3_FLOOR_CELL* cell)
 					if (f < 0.0f) {
 						f = 0.0f;
 					}
-					else if (*(float*) WATER_COLOR_CHANNEL_MAX_VA < f) {
-						f = *(float*) WATER_COLOR_CHANNEL_MAX_VA;
+					else if (flt_255_0 < f) {
+						f = flt_255_0;
 					}
 					col = (int) f;
 					*(unsigned int*) (o + 0xc) = ((col | 0xffffff00) << 8 | (col & 0xff)) << 8 | (col & 0xff);
@@ -193,44 +201,41 @@ void d3_RenderFloorCellWater(char* o, D3_FLOOR_CELL* cell)
 					if (f < 0.0f) {
 						f = 0.0f;
 					}
-					else if (*(float*) WATER_COLOR_CHANNEL_MAX_VA < f) {
-						f = *(float*) WATER_COLOR_CHANNEL_MAX_VA;
+					else if (flt_255_0 < f) {
+						f = flt_255_0;
 					}
 					col = (int) f;
 					lighting_sample = *((unsigned char*) ((D3_FLOOR_TL*) floor)->lightMask + idx);
 					d = (float) (unsigned char) (lighting_sample & 0x7f) * 2.0f;
 					if (lighting_sample < 0) {
-						f = d * *(float*) (floor + 0x90) + *(float*) SCENE_AMBIENT_RED_VA +
-							*(float*) SCENE_LIGHTING_X_VA;
+						f = d * *(float*) (floor + 0x90) + d3_SceneAmbientColor.x + d3_SceneLightingVec.x;
 						red = (int) f;
 						if (red > 0xff) {
 							red = 0xff;
 						}
-						f = d * *(float*) (floor + 0x94) + *(float*) SCENE_AMBIENT_GREEN_VA +
-							*(float*) SCENE_LIGHTING_Y_VA;
+						f = d * *(float*) (floor + 0x94) + d3_SceneAmbientColorG + d3_SceneLightingVec.y;
 						green = (int) f;
 						if (green > 0xff) {
 							green = 0xff;
 						}
-						f = d * *(float*) (floor + 0x98) + *(float*) SCENE_AMBIENT_BLUE_VA +
-							*(float*) SCENE_LIGHTING_Z_VA;
+						f = d * *(float*) (floor + 0x98) + d3_SceneAmbientColorB + d3_SceneLightingVec.z;
 						blue = (int) f;
 						if (blue > 0xff) {
 							blue = 0xff;
 						}
 					}
 					else {
-						f = d * *(float*) (floor + 0x90) + *(float*) SCENE_AMBIENT_RED_VA;
+						f = d * *(float*) (floor + 0x90) + d3_SceneAmbientColor.x;
 						red = (int) f;
 						if (red > 0xff) {
 							red = 0xff;
 						}
-						f = d * *(float*) (floor + 0x94) + *(float*) SCENE_AMBIENT_GREEN_VA;
+						f = d * *(float*) (floor + 0x94) + d3_SceneAmbientColorG;
 						green = (int) f;
 						if (green > 0xff) {
 							green = 0xff;
 						}
-						f = d * *(float*) (floor + 0x98) + *(float*) SCENE_AMBIENT_BLUE_VA;
+						f = d * *(float*) (floor + 0x98) + d3_SceneAmbientColorB;
 						blue = (int) f;
 						if (blue > 0xff) {
 							blue = 0xff;
@@ -256,10 +261,9 @@ void d3_RenderFloorCellWater(char* o, D3_FLOOR_CELL* cell)
 	*(volatile int*) FRAME_VERTEX_COUNT_VA = a;
 	rowbase = *(volatile int*) RENDERED_VERTEX_COUNT_VA + cell->waterVertexCount;
 	*(volatile int*) RENDERED_VERTEX_COUNT_VA = rowbase;
-	((IDev*) *(void**) DIRECT3D_DEVICE_VA)->v->SetVertexShader(*(void**) DIRECT3D_DEVICE_VA, 0x142);
-	((IDev*) *(void**) DIRECT3D_DEVICE_VA)
-		->v->SetStreamSource(*(void**) DIRECT3D_DEVICE_VA, 0, cell->vertexBuffer, 0x18);
-	((IDev*) *(void**) DIRECT3D_DEVICE_VA)->v->SetIndices(*(void**) DIRECT3D_DEVICE_VA, cell->indexBuffer, 0);
+	((IDev*) d3_Direct3DDevice8)->v->SetVertexShader(d3_Direct3DDevice8, 0x142);
+	((IDev*) d3_Direct3DDevice8)->v->SetStreamSource(d3_Direct3DDevice8, 0, cell->vertexBuffer, 0x18);
+	((IDev*) d3_Direct3DDevice8)->v->SetIndices(d3_Direct3DDevice8, cell->indexBuffer, 0);
 	for (draw_index = 0; draw_index < cell->waterDrawRecordCount; draw_index++) {
 		material = *(char**) (cell->waterDrawRecords + draw_index * 0x14 + 0x10);
 		texture_record = (char*) ((D3_FLOOR_MATERIAL*) material)->active_texture;
@@ -270,12 +274,11 @@ void d3_RenderFloorCellWater(char* o, D3_FLOOR_CELL* cell)
 			(((D3_FLOOR_MATERIAL*) material)->water_render_flags >> 1) & 1,
 			0
 		);
-		((IDev*) *(void**) DIRECT3D_DEVICE_VA)->v->SetRenderState(*(void**) DIRECT3D_DEVICE_VA, 0x2f, 0);
-		((IDev*) *(void**) DIRECT3D_DEVICE_VA)
-			->v->SetTexture(*(void**) DIRECT3D_DEVICE_VA, 0, *(int*) (texture_record + 0x50));
-		((IDev*) *(void**) DIRECT3D_DEVICE_VA)
+		((IDev*) d3_Direct3DDevice8)->v->SetRenderState(d3_Direct3DDevice8, 0x2f, 0);
+		((IDev*) d3_Direct3DDevice8)->v->SetTexture(d3_Direct3DDevice8, 0, *(int*) (texture_record + 0x50));
+		((IDev*) d3_Direct3DDevice8)
 			->v->DrawIndexedPrimitive(
-				*(void**) DIRECT3D_DEVICE_VA,
+				d3_Direct3DDevice8,
 				4,
 				*(int*) (cell->waterDrawRecords + draw_index * 0x14),
 				*(int*) (cell->waterDrawRecords + draw_index * 0x14 + 4),
