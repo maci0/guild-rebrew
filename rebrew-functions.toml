@@ -640654,9 +640654,9 @@ file = "src/Develop/DieGildeAddOn/game/ai_SpawnRoundImmigrants.c"
 symbol = "_ai_SpawnRoundImmigrants"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-21T12:42:55+00:00"
+updated_at = "2026-12-21T13:26:11+00:00"
 status = "SIZE_MISMATCH"
-blocker = "SIZE_MISMATCH 1562/5595 obj 5594 sim 92.04 aligned 1614. Counter-home/shared-slot wall (rebrew-sr): n7a/sel/msk share native -292; a/r share -288; v/p1 share -284; ebx holds 0. Clamp reshape and unions drop positional match. Aligned climb moves tb init past loop (unsafe), reverted. 2026-12-21: if/else clamp gives 92.29 obj 5589 but 417 matched (p2-09); inverting the typ_zaehler[32] credit branch gains 22 matched bytes per edition but grows to 5598 and lowers alignment (p2-19). Native places the clamp-to-4 block out of line."
+blocker = "SIZE_MISMATCH 1562/5595 obj 5594 sim 92.04 aligned 1614. Counter-home/shared-slot wall (rebrew-sr): n7a/sel/msk share native -292; a/r share -288; v/p1 share -284; ebx holds 0. Clamp reshape and unions drop positional match. Aligned climb moves tb init past loop (unsafe), reverted. 2026-12-21: if/else clamp gives 92.29 obj 5589 but 417 matched (p2-09); inverting the typ_zaehler[32] credit branch gains 22 matched bytes per edition but grows to 5598 and lowers alignment (p2-19). Native places the clamp-to-4 block out of line. Block-scoping the address-taken vorrat inside the runden_slot == 0 section: sim 92.16 but 1 matched byte lost per edition; block-scoping anteil_14 in the runden_slot == 2 section: no change (p2-09)."
 blocker_delta = 1357
 similarity = 92.044482
 
