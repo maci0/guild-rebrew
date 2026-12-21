@@ -691887,10 +691887,10 @@ updated_by = "rehome"
 updated_at = "2026-11-27T15:55:24+00:00"
 status = "SIZE_MISMATCH"
 blocker = "Application code — pending per-function decompilation"
-similarity = 89.072847
+similarity = 89.850249
 
 ["GOLDTL.0x004faed0".verification]
-source_hash = "a901c9d5d8a5afcc9c676cfec7b04d2f2a9b99727f0bf67c3ad9ba8477af8bdc"
+source_hash = "df51d9b11de8b0cbdae8b45ef8208fc31c799430b3e1f5f160cf314d16d8a2b6"
 reference_hash = "fc8ddcb99efffac5be476a2370f5dc4ff8367148b234b003bf21b9db51e83238"
 reference_size = "1002"
 headers_hash = "1d706702b76870d3ce81ac8aa7460bc61b4ee86e265e9182396fd1f75387577c"
@@ -691901,15 +691901,15 @@ module = "GOLDTL"
 va = "0x4faed0"
 context_hash = ""
 defines = "(none)"
-input_hash = "7386c385f60ab5e761ba8e2b4598dec2886491ac587c63b2a40d68de008b2582"
-aligned_pairs = 269
+input_hash = "d88e4b452489157a1c1d32858adbc68add74670db67d6040858473762d1ca0e0"
+aligned_pairs = 270
 target_instructions = 301
-candidate_instructions = 303
+candidate_instructions = 300
 hunks = 27
-similarity = 89.072847
+similarity = 89.850249
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-21T11:37:32+00:00"
+measured_at = "2026-12-21T12:44:41+00:00"
 
 [["GOLDTL.0x004faed0".status_history]]
 old_status = "STUB"
@@ -707378,9 +707378,9 @@ symbol = "_he_RunUeberfall"
 name = "he_RunUeberfall"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-17T08:05:08+00:00"
+updated_at = "2026-12-21T12:37:33+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Body compiles at 2180 of 2188 bytes, 79.2% aligned. Remaining: the raid-proximity locals take different stack slots (native count at esp+0x10, door at esp+0x18; candidate swaps them) and the native keeps the building slot in ebx and door in memory, re-testing door before strstr; the native v11 value ladder falls from a failed v11==0 range test into the v11==1 compare, while MSVC threads the known v11==0 to check_r in every if/else-if or goto form tried; the native keeps count in memory and pushes the literal 1 for the second gm_EquipDuelist call."
+blocker = "Body compiles at 2180 of 2188 bytes, 79.2% aligned. Remaining: the raid-proximity locals take different stack slots (native count at esp+0x10, door at esp+0x18; candidate swaps them) and the native keeps the building slot in ebx and door in memory, re-testing door before strstr; the native v11 value ladder falls from a failed v11==0 range test into the v11==1 compare, while MSVC threads the known v11==0 to check_r in every if/else-if or goto form tried; the native keeps count in memory and pushes the literal 1 for the second gm_EquipDuelist call. Pass 2: reordering the count/door declarations is byte-identical; rebrew-sr v0.83.2 (556 compiles) found no gain and reports one native frame slot shared by count and slot, which cannot be one C variable because both are live around the raid message build."
 similarity = 79.163554
 blocker_delta = 8
 
@@ -861873,10 +861873,10 @@ name = "gm_CollectOccupancyStats"
 symbol = "_gm_CollectOccupancyStats"
 kind = "FUNCTION"
 status = "SIZE_MISMATCH"
-similarity = 88.595041
+similarity = 89.850249
 
 ["GOLD.0x004f8ae0".verification]
-source_hash = "a901c9d5d8a5afcc9c676cfec7b04d2f2a9b99727f0bf67c3ad9ba8477af8bdc"
+source_hash = "df51d9b11de8b0cbdae8b45ef8208fc31c799430b3e1f5f160cf314d16d8a2b6"
 reference_hash = "b0bfcef152dfade985aeed002dc3923b053501fbcb5670e6ada503c4dc5de2be"
 reference_size = "1002"
 headers_hash = "1d706702b76870d3ce81ac8aa7460bc61b4ee86e265e9182396fd1f75387577c"
@@ -861887,15 +861887,15 @@ module = "GOLD"
 va = "0x4f8ae0"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "ea41e84ac9ca0087a6b321afb6d424e2de7fd41b471e31e243a58952f60060ba"
-aligned_pairs = 268
+input_hash = "2684773b13815d643d6a714a5a3502372c2df772a72cbf45797af8cc40635238"
+aligned_pairs = 270
 target_instructions = 301
-candidate_instructions = 304
+candidate_instructions = 300
 hunks = 27
-similarity = 88.595041
+similarity = 89.850249
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-21T11:37:35+00:00"
+measured_at = "2026-12-21T12:44:44+00:00"
 
 [["GOLD.0x004f8ae0".binding_history]]
 action = "retire"
@@ -1019422,12 +1019422,12 @@ kind = "FUNCTION"
 symbol = "_gm_CollectOccupancyStats"
 size = 1002
 status = "SIZE_MISMATCH"
-similarity = 89.072847
+similarity = 89.850249
 updated_by = "verify"
 updated_at = "2026-11-28T15:52:58+00:00"
 
 ["GOLDDETL.0x004e6cb0".verification]
-source_hash = "a901c9d5d8a5afcc9c676cfec7b04d2f2a9b99727f0bf67c3ad9ba8477af8bdc"
+source_hash = "df51d9b11de8b0cbdae8b45ef8208fc31c799430b3e1f5f160cf314d16d8a2b6"
 reference_hash = "ff9b92e57c32ea762e0cb6decabcb27ce242ac0bdf044c809c78ad3d34e33e72"
 reference_size = "1002"
 headers_hash = "1d706702b76870d3ce81ac8aa7460bc61b4ee86e265e9182396fd1f75387577c"
@@ -1019438,15 +1019438,15 @@ module = "GOLDDETL"
 va = "0x4e6cb0"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "d04c25902327d236477a68e8e80a9222eb300af51bb36109eca7ad15730a2457"
-aligned_pairs = 269
+input_hash = "9807e30a6c46106c0bd07fcb3d08ebbf96548c934a238347cdafb13c0bd7ae76"
+aligned_pairs = 270
 target_instructions = 301
-candidate_instructions = 303
+candidate_instructions = 300
 hunks = 27
-similarity = 89.072847
+similarity = 89.850249
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-21T11:37:42+00:00"
+measured_at = "2026-12-21T12:44:51+00:00"
 
 ["GOLDDETL.0x005a7140"]
 file = "src/Develop/DieGildeAddOn/game/gm_CollectPaymentOrLiquidate.c"
@@ -1211419,12 +1211419,12 @@ kind = "FUNCTION"
 symbol = "_gm_CollectOccupancyStats"
 size = 1002
 status = "SIZE_MISMATCH"
-similarity = 88.595041
+similarity = 89.850249
 updated_by = "verify"
 updated_at = "2026-12-21T08:26:20+00:00"
 
 ["GOLDDE.0x004f8ae0".verification]
-source_hash = "a901c9d5d8a5afcc9c676cfec7b04d2f2a9b99727f0bf67c3ad9ba8477af8bdc"
+source_hash = "df51d9b11de8b0cbdae8b45ef8208fc31c799430b3e1f5f160cf314d16d8a2b6"
 reference_hash = "ecfdeb744fa2e5cf8a5a6434fab5830dbae56e6b86272dccb8d9c42b36403775"
 reference_size = "1002"
 headers_hash = "1d706702b76870d3ce81ac8aa7460bc61b4ee86e265e9182396fd1f75387577c"
@@ -1211435,15 +1211435,15 @@ module = "GOLDDE"
 va = "0x4f8ae0"
 context_hash = ""
 defines = "REBREW_GOLD\u0000REBREW_GOLDDE"
-input_hash = "953e955b32ced4c817177576614778e52935e17db7ede457a6d2841ce1e29748"
-aligned_pairs = 268
+input_hash = "cbc95caf679c04b13b9294aa3c73af512e9f17c12a7f373dd4365da40dc0bad2"
+aligned_pairs = 270
 target_instructions = 301
-candidate_instructions = 304
+candidate_instructions = 300
 hunks = 27
-similarity = 88.595041
+similarity = 89.850249
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-21T11:37:39+00:00"
+measured_at = "2026-12-21T12:44:48+00:00"
 
 ["GOLDDE.0x005b92e0"]
 file = "src/Develop/DieGildeAddOn/game/gm_CollectPaymentOrLiquidate.c"
