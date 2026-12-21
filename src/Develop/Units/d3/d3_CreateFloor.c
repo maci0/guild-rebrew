@@ -81,10 +81,10 @@ int* d3_CreateFloor(int gridSize, char* a1, char* a2, char** a3, float a4, float
 	*(float*) (obj + 0x15) = a5 * -64.0f;
 	obj[0x19] = 0;
 	obj[0x1a] = 0;
-	obj[0x1c] = 0;
-	obj[0x1d] = 0;
 	obj[0x20] = 0;
 	obj[0x22] = 0;
+	obj[0x1c] = 0;
+	obj[0x1d] = 0;
 	obj[0x2009] = 0x41a00000;
 	obj[0x200a] = 0x42200000;
 	((D3_FLOOR_TL*) obj)->renderFlags &= 0xe1;
