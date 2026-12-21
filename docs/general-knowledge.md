@@ -112,12 +112,78 @@ Established by matching, not recorded by the binaries:
 - Game code `/O2 /Gd` with the image's runtime option above; the servers' zlib
   and minizip rows match with the same default.
 - The English server uses the plain VC6 x87 compare idiom, every other image
-  the Processor Pack idiom ([configured build](#configured-build)).
+  the Processor Pack idiom ([configured build](#configured-build),
+  [why](#why-the-english-server-differs)).
 - The German server compiles diagnostic logging out
   ([D14](de/decisions.md)).
 - Function rows with other recorded `cflags` (for example `/G6`, `/Oa`,
   `/Oy-`, `/O1` on some client rows) are matching measurements, not established
   original project settings.
+
+### Why the English server differs
+
+Five of the six images come from one toolchain: VC6 SP5 with the Processor
+Pack, linked against the Visual Studio .NET 2003 Platform SDK import
+libraries. The English `server.dll` comes from another. Checked 2026-12-21
+with `rebrew binary pe --json`, `rebrew toolchain detect` and the strings of
+the reference files.
+
+| Evidence | English `server.dll` | The other five images |
+| --- | --- | --- |
+| Code generator (Rich entry) | plain VC6 C, 0x0a Utc12_C build 8966 | Processor Pack C, 0x30 Utc12_2_C build 9044 |
+| x87 compare idiom in game code | plain (`fnstsw ax; test ah,0x40/0x01`), 10 sites, 0 Processor Pack | Processor Pack (German server: 9 sites, 0 plain) |
+| Windows import libraries | VC6 `VC98\Lib` (0x13 Linker512 8034, 9 objects); no named import hint matches the 2003 libraries | VS .NET 2003 Platform SDK subset (0x5d Implib710 2179 and 2067) |
+| Linker and C runtime objects | LINK 6.00.8447; LIBCMT objects 8047 | the same |
+| Linked (UTC) | 2003-12-15 | German server and both German clients 2003-10-01; English clients 2004-01-08 and 2004-01-09 |
+| Diagnostic logging | compiled in: 14 `__FILE__` paths of server and game sources | German server: compiled out ([D14](de/decisions.md)), no source paths; clients: a few Units paths only |
+| Default `GamePath` (`server.c`, `SERVER_GAME_PATH`) | `\project\DieGilde\game\` | German server: `\project\DieGildeAddon\game\` |
+
+The English server's `__FILE__` strings name `D:\Develop\DieGildeAddOnServer\server.c`,
+`D:\Develop\DieGildeAddOn\{game,command,auxillary,loadsave}\...` and
+`D:\Develop\Units\{vfs,net,m_alloc,Error}\...`. The clients name
+`D:\develop\units\net\net.c`, `D:\develop\Units\d3\...` and, in the T&L
+client's debug directory, `D:\develop\DieGildeAddOnVc\Release\Europa1400Exp_TL.pdb`.
+All builds share one source layout, a server project beside a client
+project. Letter case varies within a single client (`units` and `Units`), so
+it reflects how projects referenced files and does not identify a machine.
+
+**What follows from the evidence.** The two code generators are installs, not
+options. The Processor Pack replaces `c2.dll` for every compile on that VC6
+installation, and no `CL.EXE` switch selects the plain generator. The import
+libraries come from the LIB path, and a default VC6 install searches its own
+`VC98\Lib`. Build 8966 is the plain SP5 generator (`msvc-6.0-sp5`
+reproduces it), and both setups share the linker build and runtime objects.
+So the English server was built on a VC6 SP5 installation without the
+Processor Pack and without the .NET 2003 libraries on its LIB path. That
+differs from the setup that built the German server and clients on
+2003-10-01 and the English clients three weeks after the server.
+
+**Why that could be (inference, not established).** Nothing in the files
+names a machine or a person. The likeliest reading is a build outside the
+release setup: a developer's own workstation (for example, whoever maintained
+the server and network code) or a separate working copy. Two further
+differences point the same way. Diagnostic logging stayed compiled in,
+where the German release compiled it out, and the default game path is the
+base game's `DieGilde`, not the add-on's `DieGildeAddon`. The server has no
+SIMD or Direct3D code, so it needs nothing the Processor Pack adds. A plain
+build behaves the same at run time, so the difference would not have been
+noticed. It is also possible that the release machine changed and the server
+was the only image relinked there. The binaries cannot separate these cases.
+
+**Ruled out.**
+
+- A compiler option: none selects between the two code generators.
+- VC6 SP6: its output equals SP5's for all 251 English server functions, but
+  its runtime formatting function is 93 bytes longer than the reference's
+  (`rebrew-project.toml`).
+- One project for all six: the German server, which has the same sources
+  apart from edition branches, carries the Processor Pack entries.
+
+**Related open item.** Two German server functions,
+`amt_ValidateAndAssignOffice` and `gm_FreeObjectListRecursive`, match only
+under plain SP5. The rest of their files match only under the Processor Pack
+([O10](de/decisions.md)). A mixed toolchain in the German release would fit a
+team that had both kinds of installation, but this is not established.
 
 ## Cross-target recovery
 
