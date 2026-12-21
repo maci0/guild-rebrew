@@ -5,7 +5,7 @@
   "parent": "action-record-lifecycle",
   "subsystem": "actions",
   "kind": "fsm",
-  "summary": "Runs action kind 129. Each pass flips the side byte (+0xc) of city entities of type 0 to 4 from side f_b4 to 1 - f_b4, starting at a random slot. A full pass schedules the next one 0x18 hours later, a short pass ends the action. Read from native code because the C body is SIZE_MISMATCH.",
+  "summary": "Runs action kind 129. Each pass flips the side byte (+0xc) of city entities of type 0 to 4 from side f_b4 to 1 - f_b4, starting at a random slot. A full pass schedules the next one 0x18 hours later, a short pass ends the action.",
   "stateVar": "((HE_ACTION_RECORD*) rec)->action_state",
   "sources": [
     {
@@ -13,7 +13,7 @@
       "function": "he_RunSideChange",
       "module": "GOLDTL",
       "va": "0x0055a920",
-      "basis": "native"
+      "basis": "source"
     },
     {
       "file": "src/Develop/DieGildeAddOn/game/he_StartSideChange.c",

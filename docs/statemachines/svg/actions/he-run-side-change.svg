@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 584 558" width="584" height="558" role="img" aria-labelledby="t d" data-machine="he-run-side-change" data-body="0 74 584 484">
-<title id="t">Side change of city entities</title><desc id="d">Runs action kind 129. Each pass flips the side byte (+0xc) of city entities of type 0 to 4 from side f_b4 to 1 - f_b4, starting at a random slot. A full pass schedules the next one 0x18 hours later, a short pass ends the action. Read from native code because the C body is SIZE_MISMATCH.</desc>
+<title id="t">Side change of city entities</title><desc id="d">Runs action kind 129. Each pass flips the side byte (+0xc) of city entities of type 0 to 4 from side f_b4 to 1 - f_b4, starting at a random slot. A full pass schedules the next one 0x18 hours later, a short pass ends the action.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

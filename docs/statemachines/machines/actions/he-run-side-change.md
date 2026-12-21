@@ -4,7 +4,7 @@ Generated from [`data/actions/he-run-side-change.json`](../../data/actions/he-ru
 
 [Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md)
 
-Runs action kind 129. Each pass flips the side byte (+0xc) of city entities of type 0 to 4 from side f_b4 to 1 - f_b4, starting at a random slot. A full pass schedules the next one 0x18 hours later, a short pass ends the action. Read from native code because the C body is SIZE_MISMATCH.
+Runs action kind 129. Each pass flips the side byte (+0xc) of city entities of type 0 to 4 from side f_b4 to 1 - f_b4, starting at a random slot. A full pass schedules the next one 0x18 hours later, a short pass ends the action.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/he-run-side-change)
 
@@ -72,7 +72,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunSideChange` | native disassembly | NEAR_MATCHING | GOLDTL `0x0055a920` | [`he_RunSideChange.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunSideChange.c) |
+| `he_RunSideChange` | C source | RELOC | GOLDTL `0x0055a920` | [`he_RunSideChange.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunSideChange.c) |
 | `he_StartSideChange` | C source | RELOC | GOLDTL `0x0055a8e0` | [`he_StartSideChange.c`](../../../../src/Develop/DieGildeAddOn/game/he_StartSideChange.c) |
 
 ## Notes

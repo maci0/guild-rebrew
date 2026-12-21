@@ -12,7 +12,7 @@
       "file": "src/Develop/DieGildeAddOn/game/ai_EvalBlackjackAction.c",
       "module": "GOLDTL",
       "va": "0x00492e50",
-      "basis": "native"
+      "basis": "source"
     }
   ],
   "variables": [

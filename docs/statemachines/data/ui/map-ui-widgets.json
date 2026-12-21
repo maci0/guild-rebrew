@@ -127,7 +127,7 @@
       "function": "d2_UpdateSelectedControl",
       "module": "GOLDTL",
       "va": "0x004748b0",
-      "basis": "native"
+      "basis": "source"
     },
     {
       "file": "src/Develop/Units/d2.v1/d2_SetElementValue.c",

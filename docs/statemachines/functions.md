@@ -76,8 +76,8 @@ Game functions cited as the source of a machine.
 | `ai_DispatchMeisterAction` | [Meister action dispatch (ai_DispatchMeisterAction)](machines/ai/ai-meister-action-dispatch.md) | native | SIZE_MISMATCH |
 | `ai_DispatchPrivilege` | [AI privilege dispatch (ai_DispatchPrivilege)](machines/ai/ai-privilege-dispatch.md) | source | RELOC |
 | `ai_DispatchWorkerRecovery` | [Meister sends workers to training](machines/ai/ai-worker-training.md) | source | RELOC |
-| `ai_EvalBlackjackAction` | [AI move in the Wirtshaus dice game (ai_EvalBlackjackAction)](machines/ai/ai-blackjack-action.md) | native | NEAR_MATCHING |
-| `ai_EvalBlackjackAction` | [Computer players overview](machines/ai/ai-overview.md) | native | NEAR_MATCHING |
+| `ai_EvalBlackjackAction` | [AI move in the Wirtshaus dice game (ai_EvalBlackjackAction)](machines/ai/ai-blackjack-action.md) | source | RELOC |
+| `ai_EvalBlackjackAction` | [Computer players overview](machines/ai/ai-overview.md) | source | RELOC |
 | `ai_EvaluateCardGameFold` | [Card game AI fold decision](machines/game-rules/card-game-ai-fold.md) | source | RELOC |
 | `ai_EvaluateLaw0x09` | [AI proposal for the tax rate laws 9 and 10](machines/ai/ai-law-rate-proposal.md) | source | RELOC |
 | `ai_EvaluateLaw0x09` | [Computer players overview](machines/ai/ai-overview.md) | source | RELOC |
@@ -110,8 +110,8 @@ Game functions cited as the source of a machine.
 | `ai_MeisterTradeAllgemein` | [Meister trade pricing pass](machines/ai/ai-meister-trade-price-pass.md) | native | SIZE_MISMATCH |
 | `ai_MeisterTradeAllgemein` | [Meister trade: unload one cart position](machines/ai/ai-meister-trade-cart-unload.md) | native | SIZE_MISMATCH |
 | `ai_MeisterTradeAllgemein` | [Trade message gate and per tick counter](machines/ai/ai-meister-trade-dispatch-counter.md) | native | SIZE_MISMATCH |
-| `ai_MeisterTradeFernEinkauf` | [Lager Meister Fern-Einkauf (long distance purchase)](machines/ai/ai-meister-trade-fern-einkauf.md) | native | SIZE_MISMATCH |
-| `ai_MeisterTradeFernEinkauf` | [Trade message gate and per tick counter](machines/ai/ai-meister-trade-dispatch-counter.md) | native | SIZE_MISMATCH |
+| `ai_MeisterTradeFernEinkauf` | [Lager Meister Fern-Einkauf (long distance purchase)](machines/ai/ai-meister-trade-fern-einkauf.md) | native | NEAR_MATCHING |
+| `ai_MeisterTradeFernEinkauf` | [Trade message gate and per tick counter](machines/ai/ai-meister-trade-dispatch-counter.md) | native | NEAR_MATCHING |
 | `ai_PlanGoodIngredients` | [Goods plan class flags](machines/ai/ai-collect-building-goods-plan-class-flags.md) | native | SIZE_MISMATCH |
 | `ai_PlanGoodIngredients` | [Goods plan flag 8: produce now](machines/ai/ai-master-production-flag-produce.md) | native | SIZE_MISMATCH |
 | `ai_PlanGoodIngredients` | [Ingredient priority rank](machines/ai/ai-plan-good-ingredients-priority-rank.md) | native | SIZE_MISMATCH |
@@ -826,7 +826,7 @@ Game functions cited as the source of a machine.
 | `d2_CloseBook` | [3D book open and close (GOLD)](machines/ui/ui-d2-book-lifecycle.md) | source | RELOC |
 | `d2_CloseWindow` | [GUI window slot lifecycle](machines/ui/ui-window-lifecycle.md) | source | RELOC |
 | `d2_ConfirmMeisterbrief` | [Meisterbrief request dialog](machines/ui/ui-d2-confirm-meisterbrief-dialog.md) | source | RELOC |
-| `d2_CreateElementCore` | [GUI control slot lifecycle by kind](machines/ui/ui-element-lifecycle.md) | native | SIZE_MISMATCH |
+| `d2_CreateElementCore` | [GUI control slot lifecycle by kind](machines/ui/ui-element-lifecycle.md) | native | NEAR_MATCHING |
 | `d2_CreateGauge` | [Person relation gauge widget](machines/ui/ui-relation-gauge.md) | source | RELOC |
 | `d2_CreateGauge` | [Windows and controls](machines/ui/map-ui-widgets.md) | source | RELOC |
 | `d2_CreateOverlaySprite` | [Full screen fade overlay](machines/ui/ui-d2-screen-fade-overlay.md) | source | RELOC |
@@ -901,7 +901,7 @@ Game functions cited as the source of a machine.
 | `d2_InitPlayerBar` | [Town view and HUD](machines/ui/map-ui-hud.md) | source | RELOC |
 | `d2_InitWorkerOverlaySlots` | [Personalbuch worker location link](machines/ui/ui-d2-worker-overlay-slot.md) | source | RELOC |
 | `d2_IsPrivilegeMessageEnabled` | [Message filter mask bits](machines/ui/ui-d2-message-filter-mask.md) | source | RELOC |
-| `d2_LayoutEntityList` | [Goods list row](machines/ui/ui-d2-goods-list-row.md) | source | SIZE_MISMATCH |
+| `d2_LayoutEntityList` | [Goods list row](machines/ui/ui-d2-goods-list-row.md) | source | NEAR_MATCHING |
 | `d2_LayoutProduktionSlotGrid` | [Ware lane header of the stock grid](machines/ui/ui-d2-produktion-ware-lane-header.md) | source | RELOC |
 | `d2_LoadForm` | [Form slot](machines/ui/ui-d2-form-slot.md) | native | SIZE_MISMATCH |
 | `d2_LoadForm` | [Windows and controls](machines/ui/map-ui-widgets.md) | native | SIZE_MISMATCH |
@@ -1212,7 +1212,7 @@ Game functions cited as the source of a machine.
 | `d2_RunSabotageDialog` | [Sabotage order dialog](machines/ui/ui-d2-sabotage-dialog.md) | source | RELOC |
 | `d2_RunSaveGameDialog` | [Save game dialog](machines/ui/ui-d2-save-game-dialog.md) | source | RELOC |
 | `d2_RunSceneChecker` | [Scene checker debug dialog](machines/ui/ui-d2-scene-checker.md) | source | RELOC |
-| `d2_RunSchleichendeLaehmungDialog` | [Schleichende Laehmung dialog](machines/ui/ui-d2-schleichende-laehmung-dialog.md) | native | SIZE_MISMATCH |
+| `d2_RunSchleichendeLaehmungDialog` | [Schleichende Laehmung dialog](machines/ui/ui-d2-schleichende-laehmung-dialog.md) | native | NEAR_MATCHING |
 | `d2_RunSchmiedeInteriorHud` | [Schmiede interior menu loop](machines/ui/ui-d2-schmiede-interior-hud.md) | source | RELOC |
 | `d2_RunSchneiderMenu` | [Schneider menu loop](machines/ui/ui-d2-schneider-menu.md) | source | RELOC |
 | `d2_RunSchreibstubeMenu` | [Schreibstube menu loop](machines/ui/ui-d2-schreibstube-menu.md) | source | RELOC |
@@ -1262,7 +1262,7 @@ Game functions cited as the source of a machine.
 | `d2_RunTradeInventoryPanel` | [Handel/Transport panel (carts, storage and trade)](machines/ui/ui-d2-trade-inventory-panel.md) | native | SIZE_MISMATCH |
 | `d2_RunTradeInventoryPanel` | [Trade panel: moving goods by click](machines/ui/ui-d2-trade-inventory-transfer.md) | native | SIZE_MISMATCH |
 | `d2_RunTradeInventoryPanel` | [Trade panel: who may move goods in which direction](machines/ui/ui-d2-trade-panel-mode.md) | native | SIZE_MISMATCH |
-| `d2_RunTradeRouteEditor` | [Trade route editor (cart route map)](machines/ui/ui-d2-trade-route-editor.md) | native | SIZE_MISMATCH |
+| `d2_RunTradeRouteEditor` | [Trade route editor (cart route map)](machines/ui/ui-d2-trade-route-editor.md) | native | NEAR_MATCHING |
 | `d2_RunTransportDialog` | [Trade transport dialog (import/export pages)](machines/ui/ui-d2-transport-dialog.md) | source | RELOC |
 | `d2_RunTutorialOfficeStep` | [New game, mission and network screens](machines/ui/map-ui-session.md) | source | RELOC |
 | `d2_RunTutorialOfficeStep` | [Tutorial office step](machines/ui/ui-d2-tutorial-office-step.md) | source | RELOC |
@@ -1473,9 +1473,9 @@ Game functions cited as the source of a machine.
 | `d2_UpdateSceneTooltip` | [Scene and element tooltip](machines/ui/ui-d2-scene-tooltip.md) | native | SIZE_MISMATCH |
 | `d2_UpdateSceneTooltip` | [Town view and HUD](machines/ui/map-ui-hud.md) | native | SIZE_MISMATCH |
 | `d2_UpdateScreenFade` | [Full screen fade overlay](machines/ui/ui-d2-screen-fade-overlay.md) | source | RELOC |
-| `d2_UpdateSelectedControl` | [Selected field control (text input, spin value, cycle field)](machines/ui/ui-selected-control.md) | native | SIZE_MISMATCH |
-| `d2_UpdateSelectedControl` | [Text caret element](machines/ui/ui-text-caret-element.md) | native | SIZE_MISMATCH |
-| `d2_UpdateSelectedControl` | [Windows and controls](machines/ui/map-ui-widgets.md) | native | SIZE_MISMATCH |
+| `d2_UpdateSelectedControl` | [Selected field control (text input, spin value, cycle field)](machines/ui/ui-selected-control.md) | source | RELOC |
+| `d2_UpdateSelectedControl` | [Text caret element](machines/ui/ui-text-caret-element.md) | source | RELOC |
+| `d2_UpdateSelectedControl` | [Windows and controls](machines/ui/map-ui-widgets.md) | source | RELOC |
 | `d2_UpdateSelectedControlDrag` | [Selected field control (text input, spin value, cycle field)](machines/ui/ui-selected-control.md) | source | RELOC |
 | `d2_UpdateSelectionPanel` | [Building panel work icon](machines/ui/ui-d2-building-panel-work-icon.md) | native | SIZE_MISMATCH |
 | `d2_UpdateSelectionPanel` | [Selection info panel content refresh](machines/ui/ui-d2-selection-panel-refresh.md) | native | SIZE_MISMATCH |
@@ -1745,7 +1745,7 @@ Game functions cited as the source of a machine.
 | `d3_Shutdown` | [3D engine initialized flag](machines/engine3d/d3-engine-init.md) | source | RELOC |
 | `d3_ShutdownShadowSystem` | [Shadow system start and stop (Gold)](machines/engine3d/d3-shadow-system-lifecycle.md) | source | RELOC |
 | `d3_ShutdownSurfaceCache` | [GOLD render surface cache](machines/engine3d/d3-gold-surface-cache.md) | source | RELOC |
-| `d3_ShutdownTextures` | [Texture bank reload and shutdown](machines/engine3d/d3-texture-bank-reload.md) | native | SIZE_MISMATCH |
+| `d3_ShutdownTextures` | [Texture bank reload and shutdown](machines/engine3d/d3-texture-bank-reload.md) | source | RELOC |
 | `d3_SpawnBombObject` | [Thrown bomb slot](machines/engine3d/cut-active-bombs.md) | source | RELOC |
 | `d3_SpawnModelObject` | [GOLD model object creation](machines/engine3d/d3-spawn-model-object.md) | source | RELOC |
 | `d3_SpawnModelObject` | [Scene object spawn and node kind](machines/engine3d/d3-object-spawn.md) | source | RELOC |
@@ -2703,7 +2703,7 @@ Game functions cited as the source of a machine.
 | `he_RunSchutzgeldDialog` | [Schutzgeld answer field (f_b8)](machines/actions/action-schutzgeld-answer.md) | source | RELOC |
 | `he_RunSellGebaeudeObjekt` | [Building room upgrade (Gebaeude = building), kind 0x1f](machines/actions/he-run-sell-gebaeude-objekt.md) | source | RELOC |
 | `he_RunSetGebUpgrade` | [Building upgrade (Gebaeude = building), kind 0x1e](machines/actions/he-run-set-geb-upgrade.md) | source | RELOC |
-| `he_RunSideChange` | [Side change of city entities](machines/actions/he-run-side-change.md) | native | NEAR_MATCHING |
+| `he_RunSideChange` | [Side change of city entities](machines/actions/he-run-side-change.md) | source | RELOC |
 | `he_RunSkillDuelEvent` | [Anschwaerzen (denigration) verdict, kind 47](machines/actions/he-run-skill-duel-event.md) | source | RELOC |
 | `he_RunSpecialOffices` | [Special offices daily cycle (Amt = office)](machines/actions/he-run-special-offices.md) | source | RELOC |
 | `he_RunSpionage` | [Spionage (spy) job](machines/actions/he-run-spionage.md) | source | RELOC |

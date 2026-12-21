@@ -100,7 +100,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunSchleichendeLaehmungDialog` | native disassembly | SIZE_MISMATCH | GOLDTL `0x0058a6b0` | [`d2_RunSchleichendeLaehmungDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunSchleichendeLaehmungDialog.c) |
+| `d2_RunSchleichendeLaehmungDialog` | native disassembly | NEAR_MATCHING | GOLDTL `0x0058a6b0` | [`d2_RunSchleichendeLaehmungDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunSchleichendeLaehmungDialog.c) |
 
 ## Notes
 

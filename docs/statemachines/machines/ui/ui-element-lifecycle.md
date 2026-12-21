@@ -96,7 +96,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_CreateElementCore` | native disassembly | SIZE_MISMATCH | GOLDTL `0x004699c0` | [`d2_CreateElementCore.c`](../../../../src/Develop/Units/d2.v1/d2_CreateElementCore.c) |
+| `d2_CreateElementCore` | native disassembly | NEAR_MATCHING | GOLDTL `0x004699c0` | [`d2_CreateElementCore.c`](../../../../src/Develop/Units/d2.v1/d2_CreateElementCore.c) |
 | `d2_DestroyGuiElement` | C source | RELOC | GOLD `0x0046e700` | [`d2_DestroyGuiElement.c`](../../../../src/Develop/Units/d2.v1/d2_DestroyGuiElement.c) |
 | `d2_AssignElementFont` | C source | RELOC | GOLD `0x004760a0` | [`d2_AssignElementFont.c`](../../../../src/Develop/Units/d2.v1/d2_AssignElementFont.c) |
 

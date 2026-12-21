@@ -109,7 +109,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_MeisterTradeFernEinkauf` | native disassembly | SIZE_MISMATCH | GOLDTL `0x0048c5b0` | [`ai_MeisterTradeFernEinkauf.c`](../../../../src/Develop/DieGildeAddOn/game/ai_MeisterTradeFernEinkauf.c) |
+| `ai_MeisterTradeFernEinkauf` | native disassembly | NEAR_MATCHING | GOLDTL `0x0048c5b0` | [`ai_MeisterTradeFernEinkauf.c`](../../../../src/Develop/DieGildeAddOn/game/ai_MeisterTradeFernEinkauf.c) |
 
 ## Notes
 

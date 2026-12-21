@@ -75,7 +75,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `d3_ReloadSceneTextureSurfaces` | C source | RELOC | GOLDTL `0x0045cfa0` | [`d3_ReloadSceneTextureSurfaces.c`](../../../../src/Develop/Units/d3/d3_ReloadSceneTextureSurfaces.c) |
 | `d3_ReloadAllTextures` | C source | RELOC | GOLD `0x00461080` | [`d3_ReloadAllTextures.c`](../../../../src/Develop/Units/d3/d3_ReloadAllTextures.c) |
-| `d3_ShutdownTextures` | native disassembly | SIZE_MISMATCH | GOLDTL `0x0045c110` | [`d3_ShutdownTextures.c`](../../../../src/Develop/Units/d3/d3_ShutdownTextures.c) |
+| `d3_ShutdownTextures` | C source | RELOC | GOLDTL `0x0045c110` | [`d3_ShutdownTextures.c`](../../../../src/Develop/Units/d3/d3_ShutdownTextures.c) |
 
 ## Sub-machines
 
@@ -86,5 +86,5 @@ stateDiagram-v2
 
 - d3_TextureReloadResetState is only ever written 0 in the reconstructed sources (these three functions); no writer of a nonzero value was found, so its meaning is open.
 - GOLD d3_ReloadAllTextures (0x00461080) is the same loop with an extra selector argument passed to d3_LoadTextureSurface. Slot size is 0x80 in GOLD and 0x70 in GOLDTL.
-- d3_ShutdownTextures is SIZE_MISMATCH in C; the release loop (while reference count at +0x40 > 0) and the eight global resets were read from GOLDTL bytes 0x0045c127 to 0x0045c1c8.
+- d3_ShutdownTextures is RELOC in C; the release loop (while reference count at +0x40 > 0) and the eight global resets were read from GOLDTL bytes 0x0045c127 to 0x0045c1c8.
 - The shutdown zeroes every slot, so a reload of a cleared bank finds no eligible slot unless textures were registered again; with slots = 0 the bank stays empty.

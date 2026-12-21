@@ -233,7 +233,7 @@ stateDiagram-v2
 | `d2_ProcessMouseInput` | C source | RELOC | GOLDTL `0x00474e80` | [`d2_ProcessMouseInput.c`](../../../../src/Develop/Units/d2.v1/d2_ProcessMouseInput.c) |
 | `d2_CreateGauge` | C source | RELOC | GOLDTL `0x005b58a0` | [`d2_gauge_controls.c`](../../../../src/Develop/Units/d2.v1/d2_gauge_controls.c) |
 | `d2_UpdateRadioGroup` | C source | RELOC | GOLDTL `0x00469630` | [`d2_UpdateRadioGroup.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateRadioGroup.c) |
-| `d2_UpdateSelectedControl` | native disassembly | SIZE_MISMATCH | GOLDTL `0x004748b0` | [`d2_UpdateSelectedControl.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateSelectedControl.c) |
+| `d2_UpdateSelectedControl` | C source | RELOC | GOLDTL `0x004748b0` | [`d2_UpdateSelectedControl.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateSelectedControl.c) |
 | `d2_SetElementValue` | C source | RELOC | GOLDTL `0x00472380` | [`d2_SetElementValue.c`](../../../../src/Develop/Units/d2.v1/d2_SetElementValue.c) |
 | `d2_AppendShapeNode` | C source | EXACT | GOLDTL `0x0047ac20` | [`d2_AppendShapeNode.c`](../../../../src/Develop/Units/d2.v1/d2_AppendShapeNode.c) |
 | `d2_HandleSliderInput` | C source | RELOC | GOLDTL `0x00474040` | [`d2_HandleSliderInput.c`](../../../../src/Develop/Units/d2.v1/d2_HandleSliderInput.c) |

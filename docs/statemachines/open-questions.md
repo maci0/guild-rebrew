@@ -4308,7 +4308,7 @@ instruction, and edition differences.
 
 - d3_TextureReloadResetState is only ever written 0 in the reconstructed sources (these three functions); no writer of a nonzero value was found, so its meaning is open.
 - GOLD d3_ReloadAllTextures (0x00461080) is the same loop with an extra selector argument passed to d3_LoadTextureSurface. Slot size is 0x80 in GOLD and 0x70 in GOLDTL.
-- d3_ShutdownTextures is SIZE_MISMATCH in C; the release loop (while reference count at +0x40 > 0) and the eight global resets were read from GOLDTL bytes 0x0045c127 to 0x0045c1c8.
+- d3_ShutdownTextures is RELOC in C; the release loop (while reference count at +0x40 > 0) and the eight global resets were read from GOLDTL bytes 0x0045c127 to 0x0045c1c8.
 - The shutdown zeroes every slot, so a reload of a cleared bank finds no eligible slot unless textures were registered again; with slots = 0 the bank stays empty.
 
 ### [Texture mip chain build (GOLD)](machines/engine3d/d3-gold-mip-chain-build.md)
@@ -8016,7 +8016,7 @@ instruction, and edition differences.
 
 ### [Selected field control (text input, spin value, cycle field)](machines/ui/ui-selected-control.md)
 
-- d2_UpdateSelectedControl has status SIZE_MISMATCH in GOLDTL, GOLDDETL and GOLD. Its transitions were read from the GOLDTL bytes at 0x004748b0 and agree with the C text. The drag start and the selection clear come from the RELOC C of d2_UpdateSelectedControlDrag and d2_ClearSelectedControl.
+- d2_UpdateSelectedControl has status RELOC in GOLDTL (100.0%). Its transitions agree with the C text. The drag start and the selection clear come from the RELOC C of d2_UpdateSelectedControlDrag and d2_ClearSelectedControl.
 - The native call order inside one frame is fixed: drag reset, latch clear, caret cleanup, selection change, latch set, repeat step, right release, idle and text input, drag, cycle step, slider input, tooltip. The model picks one transition per frame, so a frame that both repeats and cycles is shown as the first matching one.
 - d2_HandleTextInput (0x00474300, SIZE_MISMATCH) and d2_HandleSliderInput are called here but belong to other machines. In the GOLDTL listing d2_HandleTextInput writes tp_d2_SelectedControl (0x7725d0) twice: Enter (scancode 28) clears it to 0 together with 0x7725e4 and the field's +0x3c (0x00474386), and Tab (scancode 15) moves it to the next or, with Shift (0x14cf736 or 0x14cf72a), the previous kind 0x41 control whose field +0x48 is 0 in the same window's child list (0x00474426 to 0x00474537). The search starts over from the first (or last) child only when the current field is the last (or first); otherwise it stops at the end of the list and the selection stays. d2_HandleSliderInput (0x00474040, RELOC) does not write it.
 - The tooltip at the end is independent of the selection: any hovered control with bit 0x40 in byte +0x1d0 shows its text at +0xcc.
@@ -8288,7 +8288,7 @@ instruction, and edition differences.
 
 ### [Text caret element](machines/ui/ui-text-caret-element.md)
 
-- Read from the GOLDTL bytes of d2_UpdateSelectedControl (SIZE_MISMATCH C) and of d2_HandleTextInput (0x00474300, SIZE_MISMATCH). d2_UpdateSelectedControl does not move the caret while the user types; d2_HandleTextInput does, in its common tail (0x004743df to 0x00474419), and destroys or recreates it on Enter and Tab.
+- Read from the GOLDTL bytes of d2_UpdateSelectedControl (RELOC C) and of d2_HandleTextInput (0x00474300, SIZE_MISMATCH). d2_UpdateSelectedControl does not move the caret while the user types; d2_HandleTextInput does, in its common tail (0x004743df to 0x00474419), and destroys or recreates it on Enter and Tab.
 - GOLD uses the Y offset global 0x5febac and the image global 0x5fe758 instead of the constants 7 and d2_ExtraSymbolsResourceId + 8 (C text only).
 
 ### [Text line drawing tokens](machines/ui/ui-d2-markup-line-tokens.md)

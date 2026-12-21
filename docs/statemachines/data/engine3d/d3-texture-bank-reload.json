@@ -26,7 +26,7 @@
       "file": "src/Develop/Units/d3/d3_ShutdownTextures.c",
       "module": "GOLDTL",
       "va": "0x0045c110",
-      "basis": "native"
+      "basis": "source"
     }
   ],
   "variables": [
@@ -193,7 +193,7 @@
   "notes": [
     "d3_TextureReloadResetState is only ever written 0 in the reconstructed sources (these three functions); no writer of a nonzero value was found, so its meaning is open.",
     "GOLD d3_ReloadAllTextures (0x00461080) is the same loop with an extra selector argument passed to d3_LoadTextureSurface. Slot size is 0x80 in GOLD and 0x70 in GOLDTL.",
-    "d3_ShutdownTextures is SIZE_MISMATCH in C; the release loop (while reference count at +0x40 > 0) and the eight global resets were read from GOLDTL bytes 0x0045c127 to 0x0045c1c8.",
+    "d3_ShutdownTextures is RELOC in C; the release loop (while reference count at +0x40 > 0) and the eight global resets were read from GOLDTL bytes 0x0045c127 to 0x0045c1c8.",
     "The shutdown zeroes every slot, so a reload of a cleared bank finds no eligible slot unless textures were registered again; with slots = 0 the bank stays empty."
   ]
 }
