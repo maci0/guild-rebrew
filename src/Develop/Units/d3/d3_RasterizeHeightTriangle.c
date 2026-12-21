@@ -123,9 +123,9 @@ void d3_RasterizeHeightTriangle(
 		return;
 	}
 	d3_SetupRightEdgeStep(upper2, lower2);
-	ymin = (ymin + 0xffff) >> 16;
-	d3_RasterHeightGrid = grid;
 	d3_RasterHeightParam = r;
+	d3_RasterHeightGrid = grid;
+	ymin = (ymin + 0xffff) >> 16;
 	d3_RasterRowOffset = ymin * size + base;
 	flip = d3_RasterVertexY[lower1] < d3_RasterVertexY[lower2];
 	count = (((flip ? d3_RasterVertexY[lower1] : d3_RasterVertexY[lower2]) + 0xffff) >> 16) - ymin;
