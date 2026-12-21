@@ -676724,32 +676724,33 @@ symbol = "_d3_UpdateLensFlareParticles"
 name = "d3_UpdateLensFlareParticles"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-18T02:45:50+00:00"
+updated_at = "2026-12-21T05:05:31+00:00"
 status = "NEAR_MATCHING"
-blocker = "Same size: 14 instructions differ in order or operands and 0 only in register choice, first at +0xcc (native `fmul dword ptr [flt_inv_32767]`, ours `fmul dword ptr [0]`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
-similarity = 97.468354
+blocker = "561/584: only the last spawn block (+0x122..+0x138) differs. Native loads flags after fmul [flt_inv_32767] and stores tick between fmul and fadd; ours hoists mov al,[esi+0x51] above fild. Statement orders tried: tick/flags/point_size (543), point_size first then tick/flags or flags/tick (561), flags/point_size/tick (550), tick/point_size/flags (543); |= vs = | made no change. velocity_y needs flt_4 * (rand * flt_inv_32767) to keep native operand order."
+similarity = 98.101265
+blocker_delta = 23
 
 ["GOLDTL.0x004172e0".verification]
-source_hash = "36068b984fc5da5aa5c8d53d1fd33762e45ae6349fd26cf71b2099b840974a61"
+source_hash = "7c70eecb8498eebb6d407c039baa5bd8931fd76b4ba6ed150c13a2089de665e2"
 reference_hash = "92ee8a3c9e9eb7f00459b7c4354b423ca7f9eb118ee6b258897ab59d718cc79d"
 reference_size = "584"
-headers_hash = "cb94f9270e3b2287485af1e0c4264d2cad786baf00e3068d09dbdf3c292a3b39"
-compiler_hash = "4b2eb9d7057f88570ec67d402763fb6dcf41ba105d1ea4736b7dc72aa1743e78"
+headers_hash = "2b907a2dc9a616ac3fd223bf8547351b8bc984a1b91551a45a8cb3e0948c405f"
+compiler_hash = "0deb0cff031d9ec79a6a3779cd6741dac1b7b1f4962f178e8e80f8e79d9ef2be"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x4172e0"
 context_hash = ""
 defines = "(none)"
-input_hash = "62b6e219cb74f84c798442411c5f5c8e468ede44c30f01d4e801d94346015a7d"
-aligned_pairs = 154
+input_hash = "8ed2c8a360e3047f539fe7ccdba625be3e3943034df3964fd64d5a027714237c"
+aligned_pairs = 155
 target_instructions = 158
 candidate_instructions = 158
 hunks = 5
-similarity = 97.468354
+similarity = 98.101265
 status = "NEAR_MATCHING"
 writer = "test"
-measured_at = "2026-12-18T00:58:38+00:00"
+measured_at = "2026-12-21T05:05:04+00:00"
 
 [["GOLDTL.0x004172e0".status_history]]
 old_status = "STUB"
@@ -676761,6 +676762,18 @@ updated_by = "test"
 old_status = "SIZE_MISMATCH"
 new_status = "NEAR_MATCHING"
 changed_at = "2026-11-23T22:51:15.456962+00:00"
+updated_by = "test"
+
+[["GOLDTL.0x004172e0".status_history]]
+old_status = "NEAR_MATCHING"
+new_status = "SIZE_MISMATCH"
+changed_at = "2026-12-21T05:02:31.333572+00:00"
+updated_by = "test"
+
+[["GOLDTL.0x004172e0".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "NEAR_MATCHING"
+changed_at = "2026-12-21T05:02:58.220685+00:00"
 updated_by = "test"
 ["GOLDTL.0x0047a320"]
 size = 586
