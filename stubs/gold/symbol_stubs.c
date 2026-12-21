@@ -4683,9 +4683,8 @@ void __cdecl d2_RunContactMenu(void* a)
 {
 }
 
-int __cdecl d2_RunDeathPactDialog(char* gebaeude)
+void __cdecl d2_RunDeathPactDialog(char* gebaeude)
 {
-	return 0;
 }
 
 void __cdecl d2_RunDomizilKanoneMenu(int a, void* b)
@@ -4938,9 +4937,8 @@ void __cdecl d2_ShowPersonalbuch(char* a, char* b)
 {
 }
 
-int __cdecl d2_ShowTaschendiebstahlDialog(char* obj)
+void __cdecl d2_ShowTaschendiebstahlDialog(char* obj)
 {
-	return 0;
 }
 
 void __cdecl d2_ShowTechTreeEffects(int a)

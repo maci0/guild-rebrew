@@ -28,7 +28,7 @@ int io_FormatTextBuffer();
 int d2_CheckOwnerBlocked();
 int gm_CheckEntityStock();
 int d2_ShowModalMessageBox();
-int d3_EndCameraAndUiMode();
+void d3_EndCameraAndUiMode(void);
 int d2_CreateButtonRow();
 int d2_DrawPanelFrame();
 int cm_StepCommandQueue();

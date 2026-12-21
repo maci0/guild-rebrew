@@ -161,7 +161,7 @@ int he_fn_Handlung(void);
 int gm_CheckEntityType(void*);
 int _ftol(void);
 int d3_CloseBookPagerDialog(int);
-int d3_EndCameraAndUiMode(void);
+void d3_EndCameraAndUiMode(void);
 
 #define G(p) (*(int*) (p))
 
@@ -218,7 +218,7 @@ int d3_EndCameraAndUiMode(void);
 #endif
 /* ADDRESS: GOLDTL 0x005b6300 */
 /* ADDRESS: GOLDDETL 0x00598b00 */
-int d2_ShowPersonalbuch(unsigned char* entity, int page, int unused_arg)
+void d2_ShowPersonalbuch(unsigned char* entity, int page, int unused_arg)
 {
 	FRAME f;
 	char* book;
@@ -923,5 +923,5 @@ L77de:
 	cm_RequestChangeAttribute();
 	d2_DispatchTutorialInput(0x21, 0, 1, 0);
 	d3_CloseBookPagerDialog((int) f.book);
-	return d3_EndCameraAndUiMode();
+	d3_EndCameraAndUiMode();
 }

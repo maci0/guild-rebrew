@@ -197,7 +197,7 @@ void d2_SelectPlauschTarget(void);
 void d2_SetHoverTooltip(char* obj, int text_id, char* name);
 int d2_CheckTutCh4Cat02ActionGate(int* m);
 void d2_RunAlternLassenDialog(const unsigned char* entity);
-int d2_RunDeathPactDialog(char* gebaeude);
+void d2_RunDeathPactDialog(char* gebaeude);
 void d2_ShowCityTradeInfoDialog(char* building);
 
 #ifndef REBREW_SERVER
@@ -207,7 +207,7 @@ void d2_RunGraveyardDialog(unsigned char* input);
 int d2_ShowGraveyardConfirm(int building, int itemId, unsigned char slotIndex);
 void d2_ShowMeisterbriefDialog(void);
 void d2_ShowNewCartDialog(int sourceObj);
-int d2_ShowTaschendiebstahlDialog(char* obj);
+void d2_ShowTaschendiebstahlDialog(char* obj);
 void d2_StoreShapeSize(int x, int y, int surf, short* shape);
 int d2_UpdateTutCh1Cat0aStep(int* ev);
 int d2_UpdateTutCh2Node13Step(int* m);
@@ -232,7 +232,7 @@ int d2_RunStudiumOfferDialog(int unused, unsigned short* p);
 
 #ifndef REBREW_SERVER
 void d2_ShowCabinetSpyDialog(char* building);
-int d2_ShowHauntingDialog(char* subject);
+void d2_ShowHauntingDialog(char* subject);
 void d2_ShowWeinkellerDialog(void);
 #endif
 

@@ -71,7 +71,7 @@ int io_AppendText(char*, ...);
 int io_FormatTextBuffer();
 void d3_AnimateCameraToStoredTransform(void);
 void sv_ResetSelectionState(void);
-int d3_EndCameraAndUiMode();
+void d3_EndCameraAndUiMode(void);
 int d2_CreateButtonRow();
 int d2_InitWindowBounds();
 int main_RunFrameLoop();

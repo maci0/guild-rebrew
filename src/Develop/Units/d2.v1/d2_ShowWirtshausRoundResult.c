@@ -16,7 +16,7 @@ int gm_LookupEntityRecordById();
 int gm_AmountToUnits();
 int io_AppendText(char*, ...);
 int io_FormatTextBuffer();
-int d3_EndCameraAndUiMode();
+void d3_EndCameraAndUiMode(void);
 int d2_InitWindowBounds();
 int main_RunFrameLoop();
 int d2_ShowWirtshausRules();

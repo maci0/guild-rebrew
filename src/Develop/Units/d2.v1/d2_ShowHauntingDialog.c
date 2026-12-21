@@ -22,7 +22,7 @@ extern short gm_GameTimeTailWord;
 extern char gm_EntityIdField[];
 
 void* d2_OpenTargetPicker(void*, char*, int, int);
-int d3_EndCameraAndUiMode(void);
+void d3_EndCameraAndUiMode(void);
 void d2_InitPlayerBar(char*, int);
 int d2_LoadForm(int, int, char*);
 void d2_SetOverlayAnimation(int, int);
@@ -63,7 +63,7 @@ void sv_ClearObjectSelection(void);
 
 /* ADDRESS: GOLDTL 0x0058f310 */
 /* ADDRESS: GOLDDETL 0x00574fd0 */
-int d2_ShowHauntingDialog(char* subject)
+void d2_ShowHauntingDialog(char* subject)
 {
 	int q[20];
 	char req[0xf8];
@@ -91,7 +91,8 @@ int d2_ShowHauntingDialog(char* subject)
 	q[4] = 6;
 	v = d2_OpenTargetPicker(q, (char*) g_14b5574, 0, 0);
 	if (v == 0) {
-		return d3_EndCameraAndUiMode();
+		d3_EndCameraAndUiMode();
+		return;
 	}
 	d2_InitPlayerBar(subject, 0);
 	h = d2_LoadForm(0, 0, (char*) &str_Locations_Friedhof_Friedhof);
@@ -191,5 +192,5 @@ int d2_ShowHauntingDialog(char* subject)
 	d2_DestroyForm(h);
 	d2_RestoreHudAfterDialog();
 	sv_ClearObjectSelection();
-	return d3_EndCameraAndUiMode();
+	d3_EndCameraAndUiMode();
 }

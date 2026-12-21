@@ -54,7 +54,7 @@ void cm_AppendPacketFieldDelta(int, int, int, int);
 int cm_RequestChangeAttribute(int);
 int d2_GetControlValue(int);
 int main_RunFrameLoop(void*, int);
-int d3_EndCameraAndUiMode(void);
+void d3_EndCameraAndUiMode(void);
 char* itoa(int, char*, int);
 
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x58a6e0: addresses read from its body (D18) */
@@ -113,7 +113,7 @@ char* itoa(int, char*, int);
 /* ADDRESS: GOLD 0x0059c850 */
 /* ADDRESS: GOLDTL 0x005a59d0 */
 /* ADDRESS: GOLDDETL 0x0058a6e0 */
-int d2_ShowMoneyExchangeDialog(BUILDING_RECORD* exchange_building)
+void d2_ShowMoneyExchangeDialog(BUILDING_RECORD* exchange_building)
 {
 	int offset_or_control_id;
 	int exchange_units, counterpart_currency, source_currency, selected_units, trace_command_id, exchange_image_id,
@@ -480,5 +480,5 @@ int d2_ShowMoneyExchangeDialog(BUILDING_RECORD* exchange_building)
 	} while (main_RunFrameLoop(d2_ShowMoneyExchangeDialog, 0x677c7));
 	ResetDisplayCounters();
 	d2_DestroyForm(dialogId);
-	return d3_EndCameraAndUiMode();
+	d3_EndCameraAndUiMode();
 }

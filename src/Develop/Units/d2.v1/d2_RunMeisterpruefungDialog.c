@@ -26,7 +26,7 @@ void gm_AddTime(void*, int, int, int);
 void cm_SendCopyEntityData(char*);
 void io_FormatTextBuffer(char*, int, int);
 int d2_ShowModalMessageBox(char*, int);
-int d3_EndCameraAndUiMode(void);
+void d3_EndCameraAndUiMode(void);
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/gold_window.h"
 int d2_AddWindowSlider(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int windowId);
@@ -44,7 +44,7 @@ int d2_AddWindowSlider(int x, int y, int barLength, int value, int maxValue, int
 /* ADDRESS: GOLD 0x005970d0 */
 /* ADDRESS: GOLDTL 0x005a02b0 */
 /* ADDRESS: GOLDDETL 0x00585130 */
-int d2_RunMeisterpruefungDialog(void)
+void d2_RunMeisterpruefungDialog(void)
 {
 	float grade;
 	int info[4];
@@ -147,5 +147,5 @@ int d2_RunMeisterpruefungDialog(void)
 		}
 	}
 	d2_DestroyForm(h);
-	return d3_EndCameraAndUiMode();
+	d3_EndCameraAndUiMode();
 }

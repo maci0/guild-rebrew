@@ -17,11 +17,11 @@ void cm_SendCopyEntityData(int packet);
 void d3snd_PlayWorkerOrderVoice(void);
 int main_RunFrameLoop(int, int);
 void d2_DestroyForm(int);
-int d3_EndCameraAndUiMode(void);
+void d3_EndCameraAndUiMode(void);
 
 /* ADDRESS: GOLDTL 0x005ae000 */
 /* ADDRESS: GOLDDETL 0x00592b10 */
-int d2_ShowTaschendiebstahlDialog(char* obj)
+void d2_ShowTaschendiebstahlDialog(char* obj)
 {
 	char packet[0xf8];
 	int* ids;
@@ -34,7 +34,7 @@ int d2_ShowTaschendiebstahlDialog(char* obj)
 
 	r = d2_CheckOwnerBlocked(obj);
 	if (r != 0) {
-		return r;
+		return;
 	}
 	d2_InitPlayerBar(obj, 0);
 	dlg = d2_LoadForm(0, 0, "locations\\diebesgilde\\taschendiebstahl");
@@ -92,5 +92,5 @@ int d2_ShowTaschendiebstahlDialog(char* obj)
 	} while (main_RunFrameLoop((int) d2_ShowTaschendiebstahlDialog, 0x677c7) != 0);
 	d2_DestroyForm(dlg);
 	d2_RestoreHudAfterDialog();
-	return d3_EndCameraAndUiMode();
+	d3_EndCameraAndUiMode();
 }
