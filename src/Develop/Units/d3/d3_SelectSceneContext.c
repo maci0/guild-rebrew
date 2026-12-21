@@ -27,6 +27,18 @@ void d3_SetFogParameters(int, int, int);
 #define U8(p) (*(unsigned char*) (p))
 #define F32(p) (*(float*) (p))
 
+extern char d3_SceneAmbientColorB[];
+extern char d3_MegaCamera[];
+extern char d3_SceneAmbientColor[];
+extern char d3_ActiveSky[];
+extern char d3_UniverseStateFlags[];
+extern char d3_DebugSelectedNode[];
+extern char d3_SceneContextSwitched[];
+extern char d3_SceneAmbientColorG[];
+extern char d3_SceneFogStart[];
+extern char d3_SceneFogEnd[];
+extern char d3_ShadowSupermapDepth[];
+extern char d3_ActiveCamera[];
 /* ADDRESS: GOLD 0x004478e0 */
 char d3_SelectSceneContext(int index, char force)
 {
@@ -60,11 +72,11 @@ char d3_SelectSceneContext(int index, char force)
 			I32(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0xa4) = 0;
 		}
 		I32(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0xac) = d3_CurrentFloor;
-		I32(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0xb8) = I32(0x633dd4);
-		I32(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0x3d8) = I32(0x63349c);
-		I32(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0xbc) = I32(0x5fcc78);
-		I32(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0xc0) = I32(0x5fcc7c);
-		I32(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0xc4) = I32(0x5fcc80);
+		I32(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0xb8) = I32(d3_ActiveSky);
+		I32(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0x3d8) = I32(d3_UniverseStateFlags);
+		I32(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0xbc) = I32(d3_SceneAmbientColor);
+		I32(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0xc0) = I32(d3_SceneAmbientColorG);
+		I32(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0xc4) = I32(d3_SceneAmbientColorB);
 		I32(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0xc8) = I32(0x633b1c);
 		I32(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0xcc) = I32(0x633b20);
 		I32(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0xd0) = I32(0x633b24);
@@ -109,8 +121,8 @@ char d3_SelectSceneContext(int index, char force)
         /* clang-format on */
 #endif
 		I32(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0xd4) = I32(0x6334a0);
-		I32(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0xd8) = I32(0xfc29bc);
-		I32(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0xdc) = I32(0xfc5340);
+		I32(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0xd8) = I32(d3_SceneFogStart);
+		I32(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0xdc) = I32(d3_SceneFogEnd);
 		copyPtr = d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0xe0;
 		copyBytes = 0x48;
 #ifdef NOASM
@@ -154,7 +166,7 @@ char d3_SelectSceneContext(int index, char force)
 		I32(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0x3cc) = I32(0x5fb5c0);
 		I32(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0x3d0) = I32(0x5fb5c4);
 		U8(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0x3dc) = U8(0x633450);
-		camera = (char*) I32(0x6338c4);
+		camera = (char*) I32(d3_MegaCamera);
 		I32(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0x88) = (int) camera;
 		if (camera != 0) {
 			I32(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0x8c) = I32(camera + 0x4c);
@@ -169,21 +181,21 @@ char d3_SelectSceneContext(int index, char force)
 		}
 		I32(0xfb98f4) = I32(d3_Universes + index * 0x3e0 + 0xa4);
 		I32(0xfc28f4) = I32(d3_Universes + index * 0x3e0 + 0x84);
-		I32(0x633dd4) = I32(d3_Universes + index * 0x3e0 + 0xb8);
+		I32(d3_ActiveSky) = I32(d3_Universes + index * 0x3e0 + 0xb8);
 		I32(0xfc52f0) = I32(d3_Universes + index * 0x3e0 + 0x80);
-		I32(0x63349c) = I32(d3_Universes + index * 0x3e0 + 0x3d8);
+		I32(d3_UniverseStateFlags) = I32(d3_Universes + index * 0x3e0 + 0x3d8);
 		d3_CurrentFloor = I32(d3_Universes + index * 0x3e0 + 0xac);
 		I32(0x5fb5c4) = I32(d3_Universes + index * 0x3e0 + 0x3d0);
 		I32(0xfb9598) = I32(d3_Universes + index * 0x3e0 + 0xa8);
 		I32(0x5fb5c0) = I32(d3_Universes + index * 0x3e0 + 0x3cc);
-		I32(0x5fcc80) = I32(d3_Universes + index * 0x3e0 + 0xc4);
-		I32(0x5fcc7c) = I32(d3_Universes + index * 0x3e0 + 0xc0);
-		I32(0x5fcc78) = I32(d3_Universes + index * 0x3e0 + 0xbc);
+		I32(d3_SceneAmbientColorB) = I32(d3_Universes + index * 0x3e0 + 0xc4);
+		I32(d3_SceneAmbientColorG) = I32(d3_Universes + index * 0x3e0 + 0xc0);
+		I32(d3_SceneAmbientColor) = I32(d3_Universes + index * 0x3e0 + 0xbc);
 		I32(0x633b1c) = I32(d3_Universes + index * 0x3e0 + 0xc8);
 		I32(0x633b20) = I32(d3_Universes + index * 0x3e0 + 0xcc);
 		I32(0x633b24) = I32(d3_Universes + index * 0x3e0 + 0xd0);
-		I32(0xfc2dec) = 0;
-		F32(0x5fcc74) = F32(0x5fcc80) * 0.11f + F32(0x5fcc7c) * 0.59f + F32(0x5fcc78) * 0.3f;
+		I32(d3_ActiveCamera) = 0;
+		F32(0x5fcc74) = F32(d3_SceneAmbientColorB) * 0.11f + F32(d3_SceneAmbientColorG) * 0.59f + F32(d3_SceneAmbientColor) * 0.3f;
 		copyPtr = d3_Universes + index * 0x3e0 + 0xe0;
 		copyBytes = 0x48;
 #ifdef NOASM
@@ -266,15 +278,15 @@ char d3_SelectSceneContext(int index, char force)
 #endif
 		d3_CurrentContextIndex = index;
 		d3_ActiveScene = (int) (d3_Universes + index * 0x3e0);
-		if (I32(0xfba944) == I32(0x6338c4)) {
-			I32(0xfba944) = I32(d3_Universes + index * 0x3e0 + 0x88);
+		if (I32(d3_DebugSelectedNode) == I32(d3_MegaCamera)) {
+			I32(d3_DebugSelectedNode) = I32(d3_Universes + index * 0x3e0 + 0x88);
 		}
-		I32(0x6338c4) = I32(d3_Universes + index * 0x3e0 + 0x88);
-		camera = (char*) I32(0x6338c4);
+		I32(d3_MegaCamera) = I32(d3_Universes + index * 0x3e0 + 0x88);
+		camera = (char*) I32(d3_MegaCamera);
 		if (camera != 0) {
 			d3_SetNodePosition(camera, (float*) (d3_Universes + index * 0x3e0 + 0x8c));
-			d3_SetObjectRotation((char*) I32(0x6338c4), (float*) (d3_Universes + index * 0x3e0 + 0x98));
-			d3_SetActiveCamera((char*) I32(0x6338c4));
+			d3_SetObjectRotation((char*) I32(d3_MegaCamera), (float*) (d3_Universes + index * 0x3e0 + 0x98));
+			d3_SetActiveCamera((char*) I32(d3_MegaCamera));
 		}
 		if (force) {
 			return 1;
@@ -284,7 +296,7 @@ char d3_SelectSceneContext(int index, char force)
 				d3sm_Build((void*) I32(0x633df8), 0);
 			}
 			else {
-				I32(0x633df8) = (int) d3sm_Create(0, -I32(0x633dcc), 1);
+				I32(0x633df8) = (int) d3sm_Create(0, -I32(d3_ShadowSupermapDepth), 1);
 				d3_VisitSceneNodes((char*) d3_ActiveScene, 0, 0xc0, (void*) d3_ClearObjectOverlayCoords);
 			}
 		}
@@ -303,7 +315,7 @@ char d3_SelectSceneContext(int index, char force)
 	else if (force) {
 		return 1;
 	}
-	U8(0x6339db) = 0;
+	U8(d3_SceneContextSwitched) = 0;
 	if (U8(0x633450) != 0) {
 		ddraw = (void*) I32(0x633414);
 		if (ddraw != 0 && d3_SceneRenderLock <= 0) {
@@ -319,6 +331,6 @@ char d3_SelectSceneContext(int index, char force)
 			}
 		}
 	}
-	U8(0x6339db) = 1;
+	U8(d3_SceneContextSwitched) = 1;
 	return 1;
 }
