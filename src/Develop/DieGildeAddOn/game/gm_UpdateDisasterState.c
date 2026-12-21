@@ -26,9 +26,6 @@ extern int gm_GameTimeHour;
 extern int gm_GameTimeSliceDword;
 extern short gm_GameTimeTailWord;
 
-#pragma optimize("y", off)
-
-#define ADDR_99F5A0 ((int) &gm_DisasterState)
 #define ADDR_99F5BC ((int) ((char*) &gm_DisasterState + 0x1c))
 #if defined(REBREW_GOLD)
 extern int gm_CurrentYear;
@@ -42,22 +39,20 @@ extern int gm_CurrentYear;
 /* ADDRESS: GOLDDE 0x004f9220 */
 int gm_UpdateDisasterState()
 {
-	int st[9];
-	volatile int copyInfo[3];
-	volatile int sel[16];
+	Rec24_99f5a0 st;
+	int copyInfo[3];
+	int sel[16];
 	unsigned char ev[0xf8];
 	int msg[10];
 	int phase;
 	int nextPhase;
 	float f;
-	void* copyDst;
-	void* copySrc;
 	int copySize;
 
 	if (gm_DisasterState.head != 1) {
 		return;
 	}
-	memcpy(st, (void*) ADDR_99F5A0, sizeof(st));
+	st = gm_DisasterState;
 	phase = *(int*) ADDR_99F5BC;
 	if (phase > 0) {
 		if (phase == 1) {
@@ -75,26 +70,26 @@ int gm_UpdateDisasterState()
 				return;
 			}
 		}
-		st[7] = 0;
-		*(float*) (st + 5) = 0.0f;
+		st.rest[6] = 0;
+		*(float*) &st.rest[4] = 0.0f;
 		goto send_state;
 	}
-	f = gm_RandomFloat01() * *(float*) (st + 4) + *(float*) (st + 3) + *(float*) (st + 5);
-	*(float*) (st + 5) = f;
-	if (!(f > *(float*) (st + 6))) {
+	f = gm_RandomFloat01() * *(float*) &st.rest[3] + *(float*) &st.rest[2] + *(float*) &st.rest[4];
+	*(float*) &st.rest[4] = f;
+	if (!(f > *(float*) &st.rest[5])) {
 		goto send_state;
 	}
 	memset(ev, 0, sizeof(ev));
-	st[1] += 1;
-	st[2] = gm_GameTime;
+	st.rest[0] += 1;
+	st.rest[1] = gm_GameTime;
 	copySize = 2;
-	if (st[8] >= 4) {
-		*(volatile int*) &st[8] = 0;
-		st[7] = 3;
+	if (st.rest[7] >= 4) {
+		*(volatile int*) &st.rest[7] = 0;
+		st.rest[6] = 3;
 		goto state3;
 	}
-	else if (st[8] == 0) {
-		st[7] = 3;
+	else if (st.rest[7] == 0) {
+		st.rest[6] = 3;
 		goto state3;
 	}
 	sel[15] = copySize;
@@ -103,7 +98,7 @@ int gm_UpdateDisasterState()
 	sel[7] = 1;
 	sel[1] = 0;
 	sel[0] = 0;
-	if (st[8] == 1) {
+	if (st.rest[7] == 1) {
 		sel[2] = 1;
 		sel[3] = 1;
 		sel[4] = 1;
@@ -114,8 +109,9 @@ int gm_UpdateDisasterState()
 		sel[11] = copySize;
 		sel[12] = copySize;
 		sel[13] = copySize;
+		nextPhase = sel[gm_RandomMod(0x10) & 0xffff];
 	}
-	else if (st[8] == 2) {
+	else if (st.rest[7] == 2) {
 		sel[6] = 0;
 		sel[5] = 0;
 		sel[4] = 0;
@@ -126,6 +122,7 @@ int gm_UpdateDisasterState()
 		sel[11] = copySize;
 		sel[12] = copySize;
 		sel[13] = copySize;
+		nextPhase = sel[gm_RandomMod(0x10) & 0xffff];
 	}
 	else {
 		sel[6] = 0;
@@ -138,10 +135,10 @@ int gm_UpdateDisasterState()
 		sel[11] = 1;
 		sel[12] = 1;
 		sel[13] = 1;
+		nextPhase = sel[gm_RandomMod(0x10) & 0xffff];
 	}
-	nextPhase = sel[gm_RandomMod(0x10) & 0xffff];
 	nextPhase += 1;
-	st[7] = nextPhase;
+	st.rest[6] = nextPhase;
 	if (nextPhase == 1) {
 		ev[4] = 'Y';
 		((HE_MESSAGE_HEADER*) ev)->f_8.s32 = *(int*) (gm_CityEntity + 4);
@@ -220,15 +217,50 @@ int gm_UpdateDisasterState()
 		}
 		cm_SendCopyEntityData(ev);
 	}
-	st[8] = st[7];
+	st.rest[7] = st.rest[6];
 send_state:
 	copyInfo[2] = sizeof(st);
-	copyInfo[0] = (int) st;
+	copyInfo[0] = (int) &st;
 	copyInfo[1] = (int) msg;
-	copyDst = (void*) copyInfo[1];
-	copySrc = (void*) copyInfo[0];
-	copySize = copyInfo[2];
-	memcpy(copyDst, copySrc, copySize);
+	/* block-copy prelude, see archived docs/codegen-walls.md section 6b */
+#ifdef NOASM
+	{
+		char* copy_dst_ = (char*) copyInfo[1];
+		const char* copy_src_ = (const char*) copyInfo[0];
+		int copy_len_ = copyInfo[2];
+
+		while (copy_len_-- > 0) {
+			*copy_dst_++ = *copy_src_++;
+		}
+	}
+#else
+	/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
+	 * destination boundary, then dwords, then the tail. Inputs: edi
+	 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
+	 * edi; the compiler saves the ebx, esi and edi it sees used. Asm
+	 * because the original likely used an inline asm copy macro, and no
+	 * MSVC 6 memcpy spelling emits this sequence (docs/handwritten-
+	 * asm.md). */
+	/* clang-format off */
+	__asm {
+		mov edi, copyInfo[4]             ; edi = destination
+		mov esi, copyInfo[0]             ; esi = source
+		mov ebx, copyInfo[8]             ; ebx = byte count
+		lea ecx, [edi+edi*2]             ; ecx = 3 * destination
+		and ecx, 3                       ; low 2 bits: bytes up to the next 4-byte boundary
+		sub ebx, ecx                     ; bytes left after the head
+		jle short L1                     ; too short for the aligned path: do it all bytewise
+		rep movsb                        ; copy one byte at a time
+		mov ecx, ebx                     ; ecx = bytes after the head
+		and ebx, 3                       ; ebx = tail bytes
+		shr ecx, 2                       ; ecx = whole dwords
+		rep movsd                        ; copy four bytes at a time
+	L1:
+		add ecx, ebx                     ; ecx = remaining bytes
+		rep movsb                        ; copy one byte at a time
+	}
+	/* clang-format on */
+#endif
 	msg[9] = 0x73657420;
 	cm_SendRandomEventState(msg);
 }
