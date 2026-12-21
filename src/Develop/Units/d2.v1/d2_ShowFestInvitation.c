@@ -115,8 +115,8 @@ void d2_ShowFestInvitation(int venue_record, int invitation_record)
 	unsigned int form_or_guest_id;
 
 	timer = gm_GameTime;
-	memset(target_picker_query, 0, sizeof(target_picker_query));
 	first_choice_value = 6;
+	memset(target_picker_query, 0, sizeof(target_picker_query));
 	target_picker_query[4] = 6;
 	invitation_result_or_empty_guest = 0;
 	selected_guest_records[0] = 0;
