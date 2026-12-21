@@ -42,7 +42,7 @@ int d3_SelectDebugLightAxis(int a1)
 }
 
 /* ADDRESS: GOLDTL 0x00449630 */
-int d3_HandleDebugObjectInput(void)
+unsigned char d3_HandleDebugObjectInput(void)
 {
 	unsigned int w;
 	unsigned int ht;
@@ -219,8 +219,5 @@ out:
 		dirty = 1;
 	}
 	ok = d3_HandleDebugCameraHotkeys();
-	if ((ok | dirty) == 0 && changed == 0) {
-		return 0;
-	}
-	return 1;
+	return (ok | dirty) != 0 || changed != 0;
 }
