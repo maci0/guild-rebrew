@@ -14,6 +14,9 @@ int d2_AddElementToWindow(short, short, int, int);
 #define U16(p) (*(unsigned short*) (p))
 #define U8(p) (*(unsigned char*) (p))
 
+extern char d2_CurrentWindow[];
+extern char d2_WinBorderResourceId[];
+extern char d2_WinIconsResourceId[];
 /* ADDRESS: GOLD 0x00472380 */
 int d2_CreateGuiWindow(short x, short y, short width, short height, unsigned int flags)
 {
@@ -53,7 +56,7 @@ int d2_CreateGuiWindow(short x, short y, short width, short height, unsigned int
 	U8(window + 0x260) = 4;
 	I32(window + 0x264) = 0;
 	if (flags & 4) {
-		I32(window + 0x278) = I32(0x5fe744);
+		I32(window + 0x278) = I32(d2_WinBorderResourceId);
 	}
 	if (flags & 0x200) {
 		element = height;
@@ -128,16 +131,16 @@ int d2_CreateGuiWindow(short x, short y, short width, short height, unsigned int
 	I32(window + 0x3a0) = 0;
 	I32(window + 0x3a4) = 0;
 	if (flags & 8) {
-		d2_AddElementToWindow(3, 3, I32(0x5fe734), index);
+		d2_AddElementToWindow(3, 3, I32(d2_WinIconsResourceId), index);
 	}
 	if (flags & 0x20) {
-		d2_AddElementToWindow(*(short*) (window + 8) - 0xc, 3, I32(0x5fe734) + 1, index);
-		d2_AddElementToWindow(*(short*) (window + 8) - 0xc, *(short*) (window + 0xa) - 10, I32(0x5fe734) + 2, index);
+		d2_AddElementToWindow(*(short*) (window + 8) - 0xc, 3, I32(d2_WinIconsResourceId) + 1, index);
+		d2_AddElementToWindow(*(short*) (window + 8) - 0xc, *(short*) (window + 0xa) - 10, I32(d2_WinIconsResourceId) + 2, index);
 	}
 	if ((flags) & 0x10) {
 		((GOLD_GUI_WINDOW*) window)->text_buffer = m_alloc(0x17d0, "d2_t:w->txt");
 	}
-	I32(0x6ed980) = window;
+	I32(d2_CurrentWindow) = window;
 	d2_CurrentWindowId = index;
 	return index;
 ret_false:
