@@ -700205,9 +700205,9 @@ symbol = "_d2_EditRoutePointDialog"
 name = "d2_EditRoutePointDialog"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-21T05:24:53+00:00"
+updated_at = "2026-12-21T07:04:01+00:00"
 status = "NEAR_MATCHING"
-blocker = "NEAR 1268/1840. Native keeps edx live across calls to d2_ResetElementTriple (0x4bf1a0, immediately before in GoldTL, Gold and GoldDETL): MSVC6 only does this when the callee is in the same TU. Copying its definition into this file reproduces the edx loop counter. Needs d2_ResetElementTriple.c merged into this file (outside the slice); then icons/labels -1 stores (edx for icons after the GetStorageSlotCapacity call, eax for labels) remain."
+blocker = "NEAR 1268/1840. Merge tried 2026-12-21 (xf-merge): with d2_ResetElementTriple (0x4bf1a0) defined just above this function, the edx loop counter matches but the object shrinks to 1839 bytes (SIZE_MISMATCH, 420 aligned) on GoldTL, Gold (1853/1854) and GoldDETL. Native puts -1 in edx for icons[] while eax still holds the gm_GetStorageSlotCapacity result, then eax for labels[]; the merged build uses eax for both. Orders tried: value before icons[0] (432, 1839 bytes), icons[0..2] before the call (478, 1842), all six stores before the call (472, 1842). The merge stays blocked until the icons/labels stores are solved in the merged TU."
 similarity = 93.261455
 
 ["GOLDTL.0x004bf1b0".verification]
