@@ -3,15 +3,20 @@
 Dify calls this service through HTTP Request nodes or an OpenAPI custom tool.
 Requests are typed and validated; every subprocess uses a fixed argv (no
 shell, no caller-chosen commands). Jobs are time-bounded, run one at a time,
-never write project metadata, and persist `report.json` plus any patch.
+never write project metadata, and persist their reports and patches.
 
 Modes (PIPELINE_MODE):
-  worker  Container-safe. Reads a read-only source snapshot, copies it per job,
-          runs rebrew-sr (lift, unblock search with wibo + CL.EXE from the
-          pinned MSVC image). No Docker socket, no git, no rebrew.
-  host    Loopback-only. Detached git worktree per job; rebrew test/diff,
-          candidate gates. Needs the configured rebrew compile backend.
-Patches from worker jobs are verified on the host with verify.py.
+  worker  Container-safe. Copies a read-only source snapshot per job and runs
+          rebrew-sr (lift, unblock search with wibo + CL.EXE from the pinned
+          MSVC image). No Docker socket, git or rebrew.
+  host    Bridge/loopback only. Detached git worktree per job; rebrew gates for
+          `candidate` sources and `POST /v1/verify` of worker patches, which it
+          reads from the shared report directory.
+
+Gate (host): the source must be the file bound to MODULE.VA; the patch must be
+nonempty and touch only that file; `rebrew test FILE --source-targets` runs on
+the base and on the patch; every row must complete, none may fall, and the
+requested row must be EXACT or RELOC; lint must pass with warnings as errors.
 """
 
 from __future__ import annotations
@@ -27,18 +32,43 @@ import threading
 import time
 import tomllib
 import uuid
-from dataclasses import dataclass, field
+from collections.abc import Callable
+from dataclasses import dataclass, field, replace
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path, PurePosixPath
+from typing import TYPE_CHECKING, Any
+
+if TYPE_CHECKING:
+    from typing import override
+else:  # typing.override needs 3.12; the worker image ships 3.11
+
+    def override(f):
+        return f
+
+
+JSON = dict[str, Any]
+Step = Callable[[list[str], Path], JSON]
 
 WORKER_ACTIONS = ("lift", "unblock")
-HOST_ACTIONS = ("lift", "test", "diff", "candidate")
+HOST_ACTIONS = ("lift", "candidate")
 VA_RE = re.compile(r"^0x[0-9a-fA-F]{1,8}$")
 SRC_RE = re.compile(r"^src/[A-Za-z0-9_./-]{1,200}\.c$")
+REPORT_RE = re.compile(r"^[0-9]{8}T[0-9]{6}-[0-9a-f]{8}$")
+SHA_RE = re.compile(r"^[0-9a-f]{40}$")
 MAX_BODY = 128 * 1024
 MAX_CANDIDATE = 64 * 1024
+MAX_PATCH = 256 * 1024
 MAX_OUTPUT = 256 * 1024
 ACCEPT = {"EXACT", "RELOC"}
+# Byte classifications, strongest first (AGENTS.md); anything else is incomplete.
+RANK = {
+    "EXACT": 5,
+    "RELOC": 4,
+    "NEAR_MATCHING": 3,
+    "SIZE_MISMATCH": 2,
+    "STUB": 1,
+    "COMPILE_ERROR": 0,
+}
 # rebrew-sr unblock knows these client modules by its own names.
 SR_TARGETS = {"GOLDTL": "GOLDTL", "GOLD": "GOLD", "GOLDDETL": "GOLDDE"}
 SNAPSHOT_COPY = ("src", "references")
@@ -73,15 +103,18 @@ class Config:
         return WORKER_ACTIONS if self.mode == "worker" else HOST_ACTIONS
 
     @classmethod
-    def from_env(cls) -> "Config":
+    def from_env(cls) -> Config:
         mode = os.environ.get("PIPELINE_MODE", "host")
         if mode not in ("host", "worker"):
             raise SystemExit("PIPELINE_MODE must be host or worker")
         project = Path(os.environ["PIPELINE_PROJECT"]).resolve()
         sr = os.environ.get("PIPELINE_REBREW_SR")
         token = os.environ.get("PIPELINE_TOKEN", "")
+        token_file = os.environ.get("PIPELINE_TOKEN_FILE")
+        if token_file:
+            token = Path(token_file).read_text().strip()
         if len(token) < 24:
-            raise SystemExit("PIPELINE_TOKEN must be at least 24 characters")
+            raise SystemExit("PIPELINE_TOKEN(_FILE) must hold at least 24 characters")
         return cls(
             mode=mode,
             project=project,
@@ -114,15 +147,15 @@ def load_targets(path: Path) -> dict[str, Target]:
 class FunctionIndex:
     """Lazy MODULE.0xVA -> {file, size, symbol} view of rebrew-functions.toml."""
 
-    def __init__(self, project: Path):
+    def __init__(self, project: Path) -> None:
         self.project = project
-        self._rows: dict[str, dict] | None = None
+        self._rows: dict[str, JSON] | None = None
         self._lock = threading.Lock()
 
-    def get(self, module: str, va: str) -> dict | None:
+    def get(self, module: str, va: str) -> JSON | None:
         with self._lock:
             if self._rows is None:
-                self._rows = {}
+                rows: dict[str, JSON] = {}
                 paths = [self.project / "rebrew-functions.toml"]
                 frag = self.project / "rebrew-functions.d"
                 if frag.is_dir():
@@ -130,8 +163,9 @@ class FunctionIndex:
                 for p in paths:
                     for key, row in tomllib.loads(p.read_text()).items():
                         if isinstance(row, dict) and {"file", "size", "symbol"} <= row.keys():
-                            self._rows[key] = {k: row[k] for k in ("file", "size", "symbol")}
-        return self._rows.get(f"{module}.0x{int(va, 16):08x}")
+                            rows[key] = {k: row[k] for k in ("file", "size", "symbol")}
+                self._rows = rows
+            return self._rows.get(f"{module}.0x{int(va, 16):08x}")
 
 
 class ValidationError(ValueError):
@@ -157,7 +191,7 @@ def parse_job(payload: object, cfg: Config) -> Job:
     action, target, va = payload.get("action"), payload.get("target"), payload.get("va")
     if action not in cfg.actions:
         raise ValidationError(f"action must be one of {cfg.actions}")
-    if target not in cfg.targets:
+    if not isinstance(target, str) or target not in cfg.targets:
         raise ValidationError(f"target must be one of {sorted(cfg.targets)}")
     if not isinstance(va, str) or not VA_RE.match(va):
         raise ValidationError("va must match 0x[0-9a-f]{1,8}")
@@ -174,29 +208,54 @@ def parse_job(payload: object, cfg: Config) -> Job:
             raise ValidationError(f"source must be 1..{MAX_CANDIDATE} bytes")
         if "\x00" in source:
             raise ValidationError("source may not contain NUL")
-    elif source_path is not None or source is not None:
+        return Job(str(action), target, va.lower(), source_path, source)
+    if source_path is not None or source is not None:
         raise ValidationError("source fields are only valid for action=candidate")
-    return Job(action, target, va.lower(), source_path, source)
+    return Job(str(action), target, va.lower())
 
 
-def run(argv: list[str], cwd: Path, timeout: int) -> dict:
+def parse_verify(payload: object) -> str:
+    if not isinstance(payload, dict) or set(payload) != {"report_id"}:
+        raise ValidationError('body must be {"report_id": ...}')
+    rid = payload["report_id"]
+    if not isinstance(rid, str) or not REPORT_RE.match(rid):
+        raise ValidationError("report_id has the wrong format")
+    return rid
+
+
+def run(argv: list[str], cwd: Path, timeout: int) -> JSON:
     """Run a fixed argv; never through a shell."""
     started = time.monotonic()
-    env = {k: v for k, v in os.environ.items()
-           if not k.startswith("PIPELINE_") and k != "VIRTUAL_ENV"}
+    env = {
+        k: v for k, v in os.environ.items() if not k.startswith("PIPELINE_") and k != "VIRTUAL_ENV"
+    }
     env["NO_COLOR"] = "1"
     try:
-        p = subprocess.run(argv, cwd=cwd, env=env, capture_output=True, text=True,
-                           timeout=timeout, stdin=subprocess.DEVNULL, check=False)
+        p = subprocess.run(
+            argv,
+            cwd=cwd,
+            env=env,
+            capture_output=True,
+            text=True,
+            timeout=timeout,
+            stdin=subprocess.DEVNULL,
+            check=False,
+        )
         rc, out, err = p.returncode, p.stdout, p.stderr
     except subprocess.TimeoutExpired as e:
-        out = e.stdout.decode(errors="replace") if isinstance(e.stdout, bytes) else (e.stdout or "")
+        raw = e.stdout
+        out = raw.decode(errors="replace") if isinstance(raw, bytes) else (raw or "")
         rc, err = -1, "timeout"
-    step = {"argv": argv, "rc": rc, "seconds": round(time.monotonic() - started, 2),
-            "stdout": out[-MAX_OUTPUT:], "stderr": err[-MAX_OUTPUT:]}
+    step: JSON = {
+        "argv": argv,
+        "rc": rc,
+        "seconds": round(time.monotonic() - started, 2),
+        "stdout": out[-MAX_OUTPUT:],
+        "stderr": err[-MAX_OUTPUT:],
+    }
     try:
         step["json"] = json.loads(out)
-    except (ValueError, TypeError):
+    except ValueError:
         pass
     return step
 
@@ -205,63 +264,116 @@ def rebrew(*args: str) -> list[str]:
     return ["uv", "run", "--frozen", "--offline", "rebrew", "--no-input", "--no-color", *args]
 
 
-def find_status(obj: object) -> str | None:
-    """First STATUS-like verdict in rebrew JSON output."""
-    if isinstance(obj, dict):
-        for key in ("status", "STATUS", "verdict"):
-            v = obj.get(key)
-            if isinstance(v, str) and v.isupper():
-                return v
-        for v in obj.values():
-            if (s := find_status(v)) is not None:
-                return s
-    elif isinstance(obj, list):
-        for v in obj:
-            if (s := find_status(v)) is not None:
-                return s
-    return None
-
-
 def unified_patch(rel: str, before: str, after: str) -> str:
     """git-apply compatible patch for one file."""
-    lines = difflib.unified_diff(before.splitlines(keepends=True), after.splitlines(keepends=True),
-                                 f"a/{rel}", f"b/{rel}")
+    lines = difflib.unified_diff(
+        before.splitlines(keepends=True), after.splitlines(keepends=True), f"a/{rel}", f"b/{rel}"
+    )
     body = "".join(lines)
     return f"diff --git a/{rel} b/{rel}\n{body}" if body else ""
 
 
+def patch_files(patch: str) -> set[str]:
+    """Every path a patch names, including renames, modes and deletions."""
+    names: set[str] = set()
+    for line in patch.splitlines():
+        if line.startswith("diff --git "):
+            names.update(p[2:] for p in line.split()[2:4])
+        elif line.startswith(("--- ", "+++ ")):
+            p = line[4:].split("\t")[0]
+            if p != "/dev/null":
+                names.add(p[2:] if p[:2] in ("a/", "b/") else p)
+        elif line.startswith(
+            (
+                "rename ",
+                "copy ",
+                "new file",
+                "deleted file",
+                "old mode",
+                "new mode",
+                "similarity",
+                "Binary files",
+                "GIT binary",
+            )
+        ):
+            names.add("\0" + line)  # never equals a bound path
+    return names
+
+
+def measure(step: Step, wt: Path, rel: str) -> tuple[dict[str, str], list[str]]:
+    """(target:va -> status, problems) from `rebrew test FILE --source-targets --json`."""
+    s = step(rebrew("test", rel, "--source-targets", "--no-promote", "--json"), wt)
+    doc = s.get("json")
+    rows: dict[str, str] = {}
+    problems: list[str] = []
+    if not isinstance(doc, dict) or not isinstance(doc.get("targets"), dict):
+        return rows, ["rebrew test returned no per-target JSON"]
+    for name, res in doc["targets"].items():
+        entries = res.get("results") if isinstance(res, dict) and "results" in res else [res]
+        for r in entries if isinstance(entries, list) else [entries]:
+            if not isinstance(r, dict):
+                problems.append(f"{name}: malformed result")
+            elif "skipped" in r and "status" not in r:
+                continue
+            elif not isinstance(r.get("va"), str) or r.get("status") not in RANK:
+                problems.append(f"{name}: incomplete ({r.get('status')}: {r.get('message')})")
+            else:
+                rows[f"{name}:0x{int(r['va'], 16):08x}"] = r["status"]
+    return rows, problems
+
+
 class Pipeline:
-    def __init__(self, cfg: Config):
+    def __init__(self, cfg: Config) -> None:
         self.cfg = cfg
         self.lock = threading.Semaphore(1)  # one bounded job at a time
         self.functions = FunctionIndex(cfg.project)
 
-    def execute(self, job: Job) -> dict:
+    def _locked(self, fn: Callable[[], JSON]) -> JSON:
         if not self.lock.acquire(timeout=5):
             return {"state": "busy"}
         try:
-            return self._execute(job)
+            return fn()
         finally:
             self.lock.release()
 
-    def _execute(self, job: Job) -> dict:
+    def execute(self, job: Job) -> JSON:
+        return self._locked(lambda: self._execute(job))
+
+    def verify(self, report_id: str) -> JSON:
+        return self._locked(lambda: self._verify(report_id))
+
+    def _stepper(self, record: JSON) -> Step:
+        deadline = time.monotonic() + self.cfg.timeout
+
+        def step(argv: list[str], cwd: Path) -> JSON:
+            left = int(deadline - time.monotonic())
+            if left <= 0:
+                raise TimeoutError("job deadline exceeded")
+            s = run(argv, cwd, left)
+            record["steps"].append(s)
+            return s
+
+        return step
+
+    def _cleanup(self, wt: Path) -> None:
+        if wt.exists() and not self.cfg.keep_worktrees:
+            if self.cfg.mode == "host":
+                run(["git", "worktree", "remove", "--force", str(wt)], self.cfg.project, 120)
+            shutil.rmtree(wt, ignore_errors=True)
+
+    def _execute(self, job: Job) -> JSON:
         cfg = self.cfg
         job_id = time.strftime("%Y%m%dT%H%M%S") + "-" + uuid.uuid4().hex[:8]
         report_dir = cfg.report_root / job_id
         report_dir.mkdir(parents=True)
         wt = cfg.work_root / job_id
-        report: dict = {"id": job_id, "mode": cfg.mode, "job": job.__dict__ | {"source": None},
-                        "steps": []}
-        deadline = time.monotonic() + cfg.timeout
-
-        def step(argv: list[str], cwd: Path) -> dict:
-            left = int(deadline - time.monotonic())
-            if left <= 0:
-                raise TimeoutError("job deadline exceeded")
-            s = run(argv, cwd, left)
-            report["steps"].append(s)
-            return s
-
+        report: JSON = {
+            "id": job_id,
+            "mode": cfg.mode,
+            "job": {k: v for k, v in job.__dict__.items() if k != "source"},
+            "steps": [],
+        }
+        step = self._stepper(report)
         try:
             if cfg.mode == "worker":
                 self._worker_job(job, wt, report, report_dir, step)
@@ -271,15 +383,12 @@ class Pipeline:
             report["verdict"] = "ERROR"
             report["error"] = str(e)
         finally:
-            if wt.exists() and not cfg.keep_worktrees:
-                if cfg.mode == "host":
-                    run(["git", "worktree", "remove", "--force", str(wt)], cfg.project, 120)
-                shutil.rmtree(wt, ignore_errors=True)
+            self._cleanup(wt)
             (report_dir / "report.json").write_text(json.dumps(report, indent=2))
         return summarize(report)
 
     # -- worker mode -------------------------------------------------------
-    def _worker_job(self, job: Job, wt: Path, report: dict, report_dir: Path, step) -> None:
+    def _worker_job(self, job: Job, wt: Path, report: JSON, report_dir: Path, step: Step) -> None:
         cfg = self.cfg
         if cfg.rebrew_sr is None:
             raise RuntimeError("rebrew-sr not configured")
@@ -288,16 +397,18 @@ class Pipeline:
         target = cfg.targets[job.target]
         binary = cfg.originals / Path(target.binary).relative_to("original")
         if job.action == "lift":
-            s = step([str(cfg.rebrew_sr), "lift-fn", "--pe", str(binary), "--va", job.va,
-                      "--json"], cfg.work_root)
-            report["verdict"] = "LIFTED" if s.get("json", {}).get("lifted") else "NOT_LIFTED"
-            if s["rc"] != 0:
-                report["verdict"] = "FAILED"
+            s = step(
+                [str(cfg.rebrew_sr), "lift-fn", "--pe", str(binary), "--va", job.va, "--json"],
+                cfg.work_root,
+            )
+            doc = s.get("json")
+            lifted = isinstance(doc, dict) and bool(doc.get("lifted"))
+            report["verdict"] = "FAILED" if s["rc"] != 0 else "LIFTED" if lifted else "NOT_LIFTED"
             return
         meta = self.functions.get(target.module, job.va)
         if meta is None:
             raise RuntimeError(f"{target.module}.{job.va} has no source binding")
-        rel = meta["file"]
+        rel = str(meta["file"])
         if not SRC_RE.match(rel):
             raise RuntimeError("bound source is outside src/")
         wt.mkdir(parents=True)
@@ -308,95 +419,224 @@ class Pipeline:
             (wt / f.name).symlink_to(f)
         before = (wt / rel).read_text(errors="surrogateescape")
         report["function"] = meta | {"module": target.module}
-        s = step([str(cfg.rebrew_sr), "unblock", "--file", str(wt / rel), "--pe", str(binary),
-                  "--va", job.va, "--size", str(meta["size"]), "--symbol", meta["symbol"],
-                  "--project-dir", str(wt), "--target", SR_TARGETS[target.module],
-                  "--wibo", cfg.wibo, "--cl", f"{cfg.msvc}/Bin/CL.EXE",
-                  "--include-env", f"{cfg.msvc}/Include",
-                  "--cflags", f"/MT {target.cflags} /D_WIN32_WINNT=0x0400 /I{wt}/src/Develop",
-                  "--rounds", "2", "--beam", "4", "--timeout", str(cfg.unblock_timeout),
-                  "--no-verify-rebrew", "--apply-best"], wt)
+        s = step(
+            [
+                str(cfg.rebrew_sr),
+                "unblock",
+                "--file",
+                str(wt / rel),
+                "--pe",
+                str(binary),
+                "--va",
+                job.va,
+                "--size",
+                str(meta["size"]),
+                "--symbol",
+                str(meta["symbol"]),
+                "--project-dir",
+                str(wt),
+                "--target",
+                SR_TARGETS[target.module],
+                "--wibo",
+                cfg.wibo,
+                "--cl",
+                f"{cfg.msvc}/Bin/CL.EXE",
+                "--include-env",
+                f"{cfg.msvc}/Include",
+                "--cflags",
+                f"/MT {target.cflags} /D_WIN32_WINNT=0x0400 /I{wt}/src/Develop",
+                "--rounds",
+                "2",
+                "--beam",
+                "4",
+                "--timeout",
+                str(cfg.unblock_timeout),
+                "--no-verify-rebrew",
+                "--apply-best",
+            ],
+            wt,
+        )
         after = (wt / rel).read_text(errors="surrogateescape")
         patch = unified_patch(rel, before, after)
         report["search_rc"] = s["rc"]
         if patch:
             (report_dir / "candidate.patch").write_text(patch, errors="surrogateescape")
             report["patch"] = "candidate.patch"
-            report["verdict"] = "IMPROVED"  # unverified until verify.py runs on the host
+            report["verdict"] = "UNVERIFIED_PATCH"  # host /v1/verify decides
         else:
             report["verdict"] = "NO_CHANGE" if s["rc"] == 0 else "FAILED"
 
     # -- host mode ---------------------------------------------------------
-    def _host_job(self, job: Job, wt: Path, report: dict, report_dir: Path, step) -> None:
-        cfg = self.cfg
-        rev = step(["git", "rev-parse", "--verify", cfg.base_rev + "^{commit}"], cfg.project)
-        if rev["rc"] != 0:
+    def _worktree(self, wt: Path, rev: str, step: Step) -> str:
+        r = step(["git", "rev-parse", "--verify", rev + "^{commit}"], self.cfg.project)
+        if r["rc"] != 0:
             raise RuntimeError("base revision not found")
-        report["base_commit"] = rev["stdout"].strip()
-        if step(["git", "worktree", "add", "--detach", str(wt), report["base_commit"]],
-                cfg.project)["rc"] != 0:
+        commit = str(r["stdout"]).strip()
+        if (
+            step(["git", "worktree", "add", "--detach", str(wt), commit], self.cfg.project)["rc"]
+            != 0
+        ):
             raise RuntimeError("worktree creation failed")
-        (wt / "original").symlink_to(cfg.originals, target_is_directory=True)
-        binary = wt / cfg.targets[job.target].binary
+        (wt / "original").symlink_to(self.cfg.originals, target_is_directory=True)
+        return commit
+
+    def _bound_file(self, target: str, va: str) -> str:
+        module = self.cfg.targets[target].module
+        meta = self.functions.get(module, va)
+        if meta is None or not SRC_RE.match(str(meta["file"])):
+            raise RuntimeError(f"{module}.{va} has no source binding under src/")
+        return str(meta["file"])
+
+    def _host_job(self, job: Job, wt: Path, report: JSON, report_dir: Path, step: Step) -> None:
+        cfg = self.cfg
+        report["base_commit"] = self._worktree(wt, cfg.base_rev, step)
         if job.action == "lift":
             if cfg.rebrew_sr is None:
                 raise RuntimeError("rebrew-sr not configured")
-            s = step([str(cfg.rebrew_sr), "lift-fn", "--pe", str(binary), "--va", job.va,
-                      "--json"], wt)
+            s = step(
+                [
+                    str(cfg.rebrew_sr),
+                    "lift-fn",
+                    "--pe",
+                    str(wt / cfg.targets[job.target].binary),
+                    "--va",
+                    job.va,
+                    "--json",
+                ],
+                wt,
+            )
             report["verdict"] = "LIFTED" if s["rc"] == 0 else "FAILED"
             return
-        if job.action == "diff":
-            step(rebrew("diff", job.va, "--target", job.target, "--json"), wt)
-            report["verdict"] = "REPORTED"
+        rel = self._bound_file(job.target, job.va)
+        if job.source_path != rel or job.source is None:
+            report["verdict"] = "REJECTED"
+            report["error"] = f"source_path must be the bound file {rel}"
             return
-        if job.action == "candidate":
-            dest = (wt / job.source_path).resolve()
-            if not dest.is_relative_to((wt / "src").resolve()):
-                raise RuntimeError("source_path escapes src/")
-            dest.parent.mkdir(parents=True, exist_ok=True)
-            dest.write_text(job.source)
-        gate(job.target, job.va, job.source_path if job.action == "candidate" else None,
-             wt, report, report_dir, step)
+        before = (wt / rel).read_text(errors="surrogateescape")
+        patch = unified_patch(rel, before, job.source)
+        (report_dir / "candidate.patch").write_text(patch, errors="surrogateescape")
+        report["patch"] = "candidate.patch"
+        gate(job.target, job.va, rel, patch, wt, report, step)
+
+    def _verify(self, report_id: str) -> JSON:
+        cfg = self.cfg
+        rdir = cfg.report_root / report_id
+        out: JSON = {"id": report_id, "mode": "verify", "steps": []}
+        vfile = rdir / "verification.json"
+        if vfile.is_file():
+            return summarize(json.loads(vfile.read_text()))
+        wt = cfg.work_root / f"verify-{report_id}"
+        step = self._stepper(out)
+        try:
+            src = json.loads((rdir / "report.json").read_text())
+            job = parse_job(
+                {k: src.get("job", {}).get(k) for k in ("action", "target", "va")},
+                replace(cfg, mode="worker"),
+            )
+            out["job"] = job.__dict__
+            pfile = rdir / "candidate.patch"
+            if not pfile.is_file():
+                out["verdict"] = "NO_PATCH"  # worker found nothing; smoke no-op
+                return summarize(out)
+            if pfile.stat().st_size > MAX_PATCH:
+                raise RuntimeError("patch too large")
+            patch = pfile.read_text(errors="surrogateescape")
+            base = str(src.get("base_commit") or "")
+            if not SHA_RE.match(base):
+                raise RuntimeError("report base_commit is not a commit id")
+            if (
+                step(["git", "merge-base", "--is-ancestor", base, cfg.base_rev], cfg.project)["rc"]
+                != 0
+            ):
+                raise RuntimeError(f"base_commit is not on {cfg.base_rev}")
+            out["base_commit"] = self._worktree(wt, base, step)
+            gate(job.target, job.va, self._bound_file(job.target, job.va), patch, wt, out, step)
+        except (RuntimeError, TimeoutError, OSError, ValueError) as e:
+            out["verdict"] = "ERROR"
+            out["error"] = str(e)
+        finally:
+            self._cleanup(wt)
+            if out.get("verdict") not in (None, "NO_PATCH"):
+                vfile.write_text(json.dumps(out, indent=2))
+        return summarize(out)
 
 
-def gate(target: str, va: str, source_path: str | None, wt: Path, report: dict,
-         report_dir: Path | None, step) -> None:
-    """rebrew test --no-promote (+ lint and patch for changed sources)."""
-    s = step(rebrew("test", va, "--target", target, "--no-promote", "--json"), wt)
-    status = find_status(s.get("json"))
-    report["status"] = status
-    gates = {"compile_and_compare": status in ACCEPT}
-    if source_path:
-        # .agents/ is untracked; regenerate it so lint does not report W033.
-        step(rebrew("init", "--refresh-agents", "--json"), wt)
-        lint = step(rebrew("lint", "--target", target, "--warnings-as-errors", source_path), wt)
-        gates["lint"] = lint["rc"] == 0
-        if report_dir is not None:
-            patch = step(["git", "diff", "--no-color", "--", "src"], wt)["stdout"]
-            if not patch:  # new file
-                step(["git", "add", "-N", "--", source_path], wt)
-                patch = step(["git", "diff", "--no-color", "--", "src"], wt)["stdout"]
-            (report_dir / "candidate.patch").write_text(patch)
-            report["patch"] = "candidate.patch"
-    report["gates"] = gates
-    if status in (None, "NOT_RUN"):
-        report["verdict"] = "BLOCKED"  # toolchain did not run; not a verdict
+def gate(target: str, va: str, rel: str, patch: str, wt: Path, report: JSON, step: Step) -> None:
+    """Accept only a nonempty single-file patch that keeps every row and matches VA."""
+    report["bound_file"] = rel
+    if not patch:
+        report["verdict"] = "REJECTED"
+        report["error"] = "patch is empty"
+        return
+    if patch_files(patch) != {rel}:
+        report["verdict"] = "REJECTED"
+        report["error"] = f"patch must change only {rel}"
+        return
+    base_rows, base_problems = measure(step, wt, rel)
+    (wt / "candidate.patch").write_text(patch, errors="surrogateescape")
+    if step(["git", "apply", "--check", "candidate.patch"], wt)["rc"] != 0:
+        report["verdict"] = "REJECTED"
+        report["error"] = "patch does not apply"
+        return
+    step(["git", "apply", "candidate.patch"], wt)
+    (wt / "candidate.patch").unlink()
+    rows, problems = measure(step, wt, rel)
+    key = f"{target}:0x{int(va, 16):08x}"
+    report["baseline"], report["result"] = base_rows, rows
+    falls = sorted(k for k, s in base_rows.items() if RANK.get(rows.get(k, ""), 0) < RANK[s])
+    # .agents/ is untracked; regenerate it so lint does not report W033.
+    step(rebrew("init", "--refresh-agents", "--json"), wt)
+    lint = step(rebrew("lint", "--target", target, "--warnings-as-errors", rel), wt)
+    gates = {
+        "complete": not base_problems
+        and not problems
+        and key in base_rows
+        and set(rows) == set(base_rows),
+        "target_matches": rows.get(key) in ACCEPT,
+        # A patch must raise the requested row; cosmetic edits earn nothing.
+        "improves": RANK.get(rows.get(key, ""), 0) > RANK.get(base_rows.get(key, ""), 0),
+        "no_falls": not falls,
+        "lint": lint["rc"] == 0,
+    }
+    report.update(status=rows.get(key), gates=gates, falls=falls, problems=base_problems + problems)
+    if not gates["complete"]:
+        report["verdict"] = "BLOCKED"  # a check did not run; never a pass
     else:
         report["verdict"] = "ACCEPTED" if all(gates.values()) else "REJECTED"
 
 
-def summarize(report: dict) -> dict:
+def summarize(report: JSON) -> JSON:
     """Compact response for the workflow; the full report stays on disk."""
-    tail = [{"argv": s["argv"][-6:], "rc": s["rc"], "json": s.get("json"),
-             "stdout": s["stdout"][-3000:], "stderr": s["stderr"][-2000:]}
-            for s in report["steps"][-3:]]
-    keys = ("id", "mode", "verdict", "status", "gates", "patch", "function", "base_commit",
-            "error")
-    return {k: report.get(k) for k in keys} | {"steps": tail}
+    tail = [
+        {
+            "argv": s["argv"][-6:],
+            "rc": s["rc"],
+            "stdout": s["stdout"][-2000:],
+            "stderr": s["stderr"][-1000:],
+        }
+        for s in report.get("steps", [])[-2:]
+    ]
+    keys = (
+        "id",
+        "mode",
+        "verdict",
+        "status",
+        "gates",
+        "falls",
+        "problems",
+        "baseline",
+        "result",
+        "patch",
+        "bound_file",
+        "function",
+        "base_commit",
+        "error",
+    )
+    return {k: report[k] for k in keys if k in report} | {"steps": tail}
 
 
-def openapi(cfg: Config, server_url: str) -> dict:
-    props: dict = {
+def openapi(cfg: Config, server_url: str) -> JSON:
+    props: JSON = {
         "action": {"type": "string", "enum": list(cfg.actions)},
         "target": {"type": "string", "enum": sorted(cfg.targets)},
         "va": {"type": "string", "pattern": VA_RE.pattern},
@@ -404,27 +644,65 @@ def openapi(cfg: Config, server_url: str) -> dict:
     if "candidate" in cfg.actions:
         props["source_path"] = {"type": "string", "pattern": SRC_RE.pattern}
         props["source"] = {"type": "string", "maxLength": MAX_CANDIDATE}
+    obj = {"application/json": {"schema": {"type": "object"}}}
+    paths: JSON = {
+        "/v1/jobs": {
+            "post": {
+                "operationId": "run_job",
+                "summary": f"Run one bounded job: {', '.join(cfg.actions)}.",
+                "requestBody": {
+                    "required": True,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": False,
+                                "required": ["action", "target", "va"],
+                                "properties": props,
+                            }
+                        }
+                    },
+                },
+                "responses": {"200": {"description": "Job summary", "content": obj}},
+            }
+        }
+    }
+    if cfg.mode == "host":
+        paths["/v1/verify"] = {
+            "post": {
+                "operationId": "verify_report",
+                "summary": "Gate a worker patch from the shared report directory.",
+                "requestBody": {
+                    "required": True,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "additionalProperties": False,
+                                "required": ["report_id"],
+                                "properties": {
+                                    "report_id": {"type": "string", "pattern": REPORT_RE.pattern}
+                                },
+                            }
+                        }
+                    },
+                },
+                "responses": {"200": {"description": "Verification summary", "content": obj}},
+            }
+        }
     return {
         "openapi": "3.1.0",
-        "info": {"title": f"guild-rebrew pipeline ({cfg.mode})", "version": "1.1.0"},
+        "info": {"title": f"guild-rebrew pipeline ({cfg.mode})", "version": "1.2.0"},
         "servers": [{"url": server_url}],
-        "paths": {"/v1/jobs": {"post": {
-            "operationId": "run_job",
-            "summary": f"Run one bounded job: {', '.join(cfg.actions)}.",
-            "requestBody": {"required": True, "content": {"application/json": {"schema": {
-                "type": "object", "additionalProperties": False,
-                "required": ["action", "target", "va"], "properties": props}}}},
-            "responses": {"200": {"description": "Job summary",
-                                  "content": {"application/json": {"schema": {"type": "object"}}}}},
-        }}},
+        "paths": paths,
         "components": {"securitySchemes": {"bearer": {"type": "http", "scheme": "bearer"}}},
         "security": [{"bearer": []}],
     }
 
 
-def make_handler(pipeline: Pipeline, server_url: str):
+def make_handler(pipeline: Pipeline, server_url: str) -> type[BaseHTTPRequestHandler]:
     cfg = pipeline.cfg
-    job_id_re = re.compile(r"^/v1/jobs/([0-9T]{15}-[0-9a-f]{8})(/candidate\.patch)?$")
+    job_id_re = re.compile(r"^/v1/jobs/([0-9]{8}T[0-9]{6}-[0-9a-f]{8})(/candidate\.patch)?$")
 
     class Handler(BaseHTTPRequestHandler):
         def _send(self, code: int, body: object, ctype: str = "application/json") -> None:
@@ -441,8 +719,15 @@ def make_handler(pipeline: Pipeline, server_url: str):
 
         def do_GET(self) -> None:
             if self.path == "/healthz":
-                return self._send(200, {"ok": True, "mode": cfg.mode, "actions": cfg.actions,
-                                        "targets": sorted(cfg.targets)})
+                return self._send(
+                    200,
+                    {
+                        "ok": True,
+                        "mode": cfg.mode,
+                        "actions": cfg.actions,
+                        "targets": sorted(cfg.targets),
+                    },
+                )
             if self.path == "/openapi.json":
                 return self._send(200, openapi(cfg, server_url))
             if not self._authorized():
@@ -456,7 +741,9 @@ def make_handler(pipeline: Pipeline, server_url: str):
             self._send(404, {"error": "not found"})
 
         def do_POST(self) -> None:
-            if self.path != "/v1/jobs":
+            if self.path not in ("/v1/jobs", "/v1/verify") or (
+                self.path == "/v1/verify" and cfg.mode != "host"
+            ):
                 return self._send(404, {"error": "not found"})
             if not self._authorized():
                 return self._send(401, {"error": "unauthorized"})
@@ -464,14 +751,18 @@ def make_handler(pipeline: Pipeline, server_url: str):
             if length <= 0 or length > MAX_BODY:
                 return self._send(413, {"error": f"body must be 1..{MAX_BODY} bytes"})
             try:
-                job = parse_job(json.loads(self.rfile.read(length)), cfg)
-            except (ValidationError, ValueError) as e:
+                payload = json.loads(self.rfile.read(length))
+                if self.path == "/v1/verify":
+                    result = pipeline.verify(parse_verify(payload))
+                else:
+                    result = pipeline.execute(parse_job(payload, cfg))
+            except ValueError as e:  # includes ValidationError and bad JSON
                 return self._send(422, {"error": str(e)})
-            result = pipeline.execute(job)
             self._send(503 if result.get("state") == "busy" else 200, result)
 
-        def log_message(self, fmt: str, *args: object) -> None:
-            print(f"{self.address_string()} {fmt % args}", flush=True)
+        @override
+        def log_message(self, format: str, *args: Any) -> None:
+            print(f"{self.address_string()} {format % args}", flush=True)
 
     return Handler
 

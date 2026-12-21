@@ -6,8 +6,9 @@ app:
   description: >-
     No model provider needed. Lifts one function with rebrew-sr, then runs the
     rebrew-sr unblock search on its bound source in the containerized worker.
-    Improved sources come back as candidate.patch; verify them on the host with
-    gateway/verify.py before review.
+    A worker patch stays UNVERIFIED_PATCH until the host gateway's /v1/verify
+    gates it (bound file only, per-target baseline, no falls, lint); a run with
+    no patch returns NO_PATCH.
 kind: app
 version: 0.7.0
 workflow:
@@ -21,12 +22,22 @@ workflow:
       name: worker_token
       value_type: secret
       value: ""
+    - id: env-gateway-url
+      name: gateway_url
+      value_type: string
+      value: http://172.19.0.1:8765
+    - id: env-gateway-token
+      name: gateway_token
+      value_type: secret
+      value: ""
   features: {}
   graph:
     edges:
       - {id: e1, source: start, target: lift, sourceHandle: source, targetHandle: target, data: {sourceType: start, targetType: http-request}}
       - {id: e2, source: lift, target: unblock, sourceHandle: source, targetHandle: target, data: {sourceType: http-request, targetType: http-request}}
-      - {id: e3, source: unblock, target: end, sourceHandle: source, targetHandle: target, data: {sourceType: http-request, targetType: end}}
+      - {id: e3, source: unblock, target: report_id, sourceHandle: source, targetHandle: target, data: {sourceType: http-request, targetType: code}}
+      - {id: e4, source: report_id, target: verify, sourceHandle: source, targetHandle: target, data: {sourceType: code, targetType: http-request}}
+      - {id: e5, source: verify, target: end, sourceHandle: source, targetHandle: target, data: {sourceType: http-request, targetType: end}}
     nodes:
       - id: start
         position: {x: 0, y: 0}
@@ -75,12 +86,51 @@ workflow:
                 value: '{"action":"unblock","target":"{{#start.target#}}","va":"{{#start.va#}}"}'
           timeout: {max_connect_timeout: 10, max_read_timeout: 960, max_write_timeout: 60}
           retry_config: {retry_enabled: false, max_retries: 0, retry_interval: 0}
-      - id: end
+      - id: report_id
         position: {x: 900, y: 0}
+        data:
+          type: code
+          title: Report id
+          code_language: python3
+          code: |
+            import json
+
+            def main(body: str) -> dict:
+                try:
+                    rid = json.loads(body).get("id") or ""
+                except ValueError:
+                    rid = ""
+                return {"report_id": rid}
+          variables:
+            - {variable: body, value_selector: [unblock, body]}
+          outputs:
+            report_id: {type: string, children: null}
+      - id: verify
+        position: {x: 1200, y: 0}
+        data:
+          type: http-request
+          title: Host verification gate
+          method: post
+          url: "{{#env.gateway_url#}}/v1/verify"
+          authorization:
+            type: api-key
+            config: {type: bearer, api_key: "{{#env.gateway_token#}}"}
+          headers: "Content-Type:application/json"
+          params: ""
+          body:
+            type: json
+            data:
+              - type: text
+                value: '{"report_id":"{{#report_id.report_id#}}"}'
+          timeout: {max_connect_timeout: 10, max_read_timeout: 960, max_write_timeout: 60}
+          retry_config: {retry_enabled: false, max_retries: 0, retry_interval: 0}
+      - id: end
+        position: {x: 1500, y: 0}
         data:
           type: end
           title: Report
           outputs:
             - {variable: lift, value_selector: [lift, body]}
             - {variable: unblock, value_selector: [unblock, body]}
-            - {variable: status_code, value_selector: [unblock, status_code]}
+            - {variable: verification, value_selector: [verify, body]}
+            - {variable: status_code, value_selector: [verify, status_code]}

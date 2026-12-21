@@ -13,7 +13,7 @@ from pathlib import Path
 import yaml
 
 sys.path.insert(0, "/app/api")
-from constants.dsl_version import CURRENT_APP_DSL_VERSION  # noqa: E402
+from constants.dsl_version import CURRENT_APP_DSL_VERSION
 
 MODELS = {
     "start": "graphon.nodes.start.entities:StartNodeData",
@@ -46,7 +46,7 @@ def check(path: Path) -> list[str]:
         data = n["data"]
         try:
             model(data["type"]).model_validate(data)
-        except Exception as exc:  # report every model failure
+        except Exception as exc:  # noqa: BLE001 - report every model failure
             errors.append(f"node {nid}: {exc}")
         for owner, _var in REF.findall(yaml.safe_dump(data)):
             if owner not in nodes and not (owner == "env" and _var in env):

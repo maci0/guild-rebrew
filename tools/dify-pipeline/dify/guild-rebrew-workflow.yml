@@ -4,9 +4,10 @@ app:
   icon: "🧩"
   icon_background: "#E4FBCC"
   description: >-
-    One bounded pass: lift with rebrew-sr, measure the current source, ask the
-    model for a C89 candidate, then gate it with rebrew test --no-promote and lint
-    in an isolated worktree. Reports and patches persist on the gateway host.
+    One bounded pass: lift with rebrew-sr, ask the model for a C89 version of the
+    bound source file, then gate it on the host (bound file only, per-target
+    baseline, no falls, improvement, lint) in an isolated worktree. Reports and
+    patches persist on the gateway host.
 kind: app
 version: 0.7.0
 workflow:
@@ -24,8 +25,7 @@ workflow:
   graph:
     edges:
       - {id: e1, source: start, target: lift, sourceHandle: source, targetHandle: target, data: {sourceType: start, targetType: http-request}}
-      - {id: e2, source: lift, target: baseline, sourceHandle: source, targetHandle: target, data: {sourceType: http-request, targetType: http-request}}
-      - {id: e3, source: baseline, target: draft, sourceHandle: source, targetHandle: target, data: {sourceType: http-request, targetType: llm}}
+      - {id: e2, source: lift, target: draft, sourceHandle: source, targetHandle: target, data: {sourceType: http-request, targetType: llm}}
       - {id: e4, source: draft, target: build, sourceHandle: source, targetHandle: target, data: {sourceType: llm, targetType: code}}
       - {id: e5, source: build, target: gate, sourceHandle: source, targetHandle: target, data: {sourceType: code, targetType: http-request}}
       - {id: e6, source: gate, target: end, sourceHandle: source, targetHandle: target, data: {sourceType: http-request, targetType: end}}
@@ -59,16 +59,6 @@ workflow:
                 value: '{"action":"lift","target":"{{#start.target#}}","va":"{{#start.va#}}"}'
           timeout: {max_connect_timeout: 10, max_read_timeout: 960, max_write_timeout: 60}
           retry_config: {retry_enabled: false, max_retries: 0, retry_interval: 0}
-      - id: baseline
-        position: {x: 600, y: 0}
-        data:
-          <<: *http
-          title: rebrew test (current source)
-          body:
-            type: json
-            data:
-              - type: text
-                value: '{"action":"test","target":"{{#start.target#}}","va":"{{#start.va#}}"}'
       - id: draft
         position: {x: 900, y: 0}
         data:
@@ -87,8 +77,6 @@ workflow:
                 Target {{#start.target#}} function {{#start.va#}}, file {{#start.source_path#}}.
                 rebrew-sr lift:
                 {{#lift.body#}}
-                rebrew test of the current source:
-                {{#baseline.body#}}
           context: {enabled: false, variable_selector: []}
           vision: {enabled: false}
       - id: build
