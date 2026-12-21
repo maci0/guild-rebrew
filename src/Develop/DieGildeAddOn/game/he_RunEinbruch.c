@@ -120,8 +120,10 @@ void he_RunEinbruch(char* aktions_rec)
 			return;
 		}
 		{
+			int n;
+
 			charakter_id_cursor = (int*) (aktions_rec + 0x8c);
-			zustand_c0 = 8;
+			n = 8;
 			do {
 				if (*charakter_id_cursor != -1) {
 					einbrecher = gm_LookupEntityRecordById(*charakter_id_cursor);
@@ -144,7 +146,7 @@ void he_RunEinbruch(char* aktions_rec)
 					}
 				}
 				charakter_id_cursor++;
-			} while (--zustand_c0);
+			} while (--n);
 		}
 		MSG_COPY(aktions_rec + 0x52);
 		gm_AddTime(aktions_rec + 0x52, 0, 4, 0);
