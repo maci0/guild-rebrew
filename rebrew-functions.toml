@@ -701423,33 +701423,33 @@ file = "src/Develop/Units/d2.v1/d2_RunProductionTradeDialog.c"
 symbol = "_d2_RunProductionTradeDialog"
 name = "d2_RunProductionTradeDialog"
 kind = "FUNCTION"
-updated_by = "blocker"
-updated_at = "2026-12-17T11:46:12+00:00"
-status = "SIZE_MISMATCH"
+updated_by = "test"
+updated_at = "2026-12-21T11:27:44+00:00"
+status = "NEAR_MATCHING"
 blocker = "1473 vs 1462 bytes. Residue: (1) the ProductionPanels row walk after the query loop: native keeps esi at the row base and zeroes row+4..+0x13 through ecx with eax=0 (memset-like), this build biases esi by -0x4c and stores ebx; memset(row+4,0,16) reproduces the stores but reallocates the whole frame (82%), acc=row+4 before the increment gives 78%. (2) push 0x742 and mov edx,0xe swapped."
-similarity = 96.723163
+similarity = 95.485327
 
 ["GOLDTL.0x0059ba40".verification]
-source_hash = "d627e00fb0f158e12569eaf4ed4061902e04fc21feebb0530364fa6edcc3c7cf"
+source_hash = "b5a350b565f0d846ee8ae7e57ed15cd557de67fa6f4a685aee1adfee8066011e"
 reference_hash = "12a9cdd0f96f6282c4910c551f5b50133b9ef78b2bb10d59b6e92fe0c8a1f3ee"
 reference_size = "1462"
-headers_hash = "61baac48bae2483dd25cda289601dce3cb182e318b0d25fcfeaf78234c2c965f"
-compiler_hash = "8b45d9356fbace57247f16397f42fcf78931d53da0b3c75f63e180c7864ea502"
+headers_hash = "a38afcc0e8dfe6c081789faa10a404688c77e40fae9e036987beb17b758b6fb4"
+compiler_hash = "75078165072de2ab91f96f7536409aaee22566e378c3a44a8d30c317a88cfad3"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x59ba40"
 context_hash = ""
 defines = "(none)"
-input_hash = "cea95d1d7ae28d36beeef0b0bb91e3252608544e1d76d51f822a88aa6e9c1ebf"
-aligned_pairs = 428
+input_hash = "9e9ca6b17d46fe30e0e3dd470fdce4d5870ecafa0c12a570eb70bb8afc99475e"
+aligned_pairs = 423
 target_instructions = 443
-candidate_instructions = 442
-hunks = 9
-similarity = 96.723163
-status = "SIZE_MISMATCH"
+candidate_instructions = 443
+hunks = 13
+similarity = 95.485327
+status = "NEAR_MATCHING"
 writer = "test"
-measured_at = "2026-12-19T07:45:16+00:00"
+measured_at = "2026-12-21T11:27:44+00:00"
 
 [["GOLDTL.0x0059ba40".status_history]]
 old_status = "STUB"
@@ -701457,6 +701457,11 @@ new_status = "SIZE_MISMATCH"
 changed_at = "2026-10-20T00:36:36.278384+00:00"
 updated_by = "test"
 
+[["GOLDTL.0x0059ba40".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "NEAR_MATCHING"
+changed_at = "2026-12-21T11:27:44.517200+00:00"
+updated_by = "test"
 ["GOLDTL.0x005e0140"]
 size = 1462
 updated_by = "test"
@@ -1007579,34 +1007584,39 @@ name = "d2_RunProductionTradeDialog"
 kind = "FUNCTION"
 symbol = "_d2_RunProductionTradeDialog"
 size = 1462
-status = "SIZE_MISMATCH"
-similarity = 96.723163
-updated_by = "blocker"
-updated_at = "2026-12-18T02:48:27+00:00"
+status = "NEAR_MATCHING"
+similarity = 95.485327
+updated_by = "test"
+updated_at = "2026-12-21T11:27:48+00:00"
 blocker = "C compiles to 1474 bytes against native 1462; 88 structural and 6 register differences, first at +0x1c (native `jne 0x5a9`, ours `jne 0x5b5`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 
 ["GOLDDETL.0x00580ce0".verification]
-source_hash = "d627e00fb0f158e12569eaf4ed4061902e04fc21feebb0530364fa6edcc3c7cf"
+source_hash = "b5a350b565f0d846ee8ae7e57ed15cd557de67fa6f4a685aee1adfee8066011e"
 reference_hash = "8001f4ea6751c6782aa063b7cf1fad15703d309f5f7330dc9b1cfe5ab5362025"
 reference_size = "1462"
-headers_hash = "61baac48bae2483dd25cda289601dce3cb182e318b0d25fcfeaf78234c2c965f"
-compiler_hash = "8b45d9356fbace57247f16397f42fcf78931d53da0b3c75f63e180c7864ea502"
+headers_hash = "a38afcc0e8dfe6c081789faa10a404688c77e40fae9e036987beb17b758b6fb4"
+compiler_hash = "75078165072de2ab91f96f7536409aaee22566e378c3a44a8d30c317a88cfad3"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x580ce0"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "6a94a7433601056794198c6d089044d8f66d2a7aef7a44054478abc41b26dd60"
-aligned_pairs = 428
+input_hash = "5d099ddcfc77f51b35853a4bd6c0bda4e0582a883ed088a677bc2226f31bf239"
+aligned_pairs = 423
 target_instructions = 443
-candidate_instructions = 442
-hunks = 9
-similarity = 96.723163
-status = "SIZE_MISMATCH"
+candidate_instructions = 443
+hunks = 13
+similarity = 95.485327
+status = "NEAR_MATCHING"
 writer = "test"
-measured_at = "2026-12-19T07:45:29+00:00"
+measured_at = "2026-12-21T11:27:48+00:00"
 
+[["GOLDDETL.0x00580ce0".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "NEAR_MATCHING"
+changed_at = "2026-12-21T11:27:48.179083+00:00"
+updated_by = "test"
 ["GOLDDETL.0x00579f90"]
 file = "src/Develop/Units/d2.v1/d2_RunProduktionDialog.c"
 name = "d2_RunProduktionDialog"
