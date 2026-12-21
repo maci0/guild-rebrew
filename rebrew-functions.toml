@@ -711347,9 +711347,9 @@ symbol = "_he_RunEinbruch"
 name = "he_RunEinbruch"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-21T13:22:46+00:00"
+updated_at = "2026-12-21T13:33:00+00:00"
 status = "SIZE_MISMATCH"
-blocker = "2026-12-21 p2-09: SIZE_MISMATCH obj 3768 vs 3772, 378 matched (Gold 401, GildeGold 517, GildeGold_TL 384), sim 81.61. Case 0 now counts with a block-local int (the shared zustand_c0 is address-taken by gm_EvalEntityInventoryValue, so its loop copy lived in memory and grew the frame to 0x73c). Native copies the 14-byte message block as one GAME_TIMESTAMP struct assignment (one scratch register for all four moves): *(GAME_TIMESTAMP*) dst = *(GAME_TIMESTAMP*) &gm_GameTime gives sim 84.68 but obj 3776 and 298 matched; adding zeiger_q = 0 to the prologue zero-inits on top gives 543 matched (Gold 620, GildeGold 672, GildeGold_TL 550) but Gold then compiles to its exact size 3776 under 60% positional match and is classified STUB, so it was not kept. Native prologue zeroes ebx (store source), edi and ebp (ebp homed at esp+0x2c) and stores [0x34],[0x2c],[0x30],[0x1c]; ours keeps a zero register in edi for push 0 / test reg,reg through the function. Earlier note: float compare and flag store at 0x56a84e (fst, fcompp, mov 1/jmp/mov 0) not reachable from plain C."
+blocker = "2026-12-21 p2-09: SIZE_MISMATCH obj 3768 vs 3772, 378 matched (Gold 401, GildeGold 517, GildeGold_TL 384), sim 81.61. Our prologue zero-inits are 2 bytes shorter than native (native xors ebx, edi, ebp and stores [0x34],[0x2c],[0x30],[0x1c]), shifting every later byte. Adding erfolg_flag = 0 to the prologue gives obj 3772 and 645 matched (Gold 666, GildeGold 780, GildeGold_TL 645) but the three 3772-byte editions then classify as STUB (same size, under 60% positional), so it was not kept: needs a status-policy decision. Native copies the 14-byte message block as one GAME_TIMESTAMP struct assignment: sim 84.68 but obj 3776 and 298 matched; with zeiger_q = 0 added, 543 matched but Gold (3776) classifies STUB. Case 0 counts with a block-local int (zustand_c0 is address-taken by gm_EvalEntityInventoryValue). Case 1 counter-before-cursor init: sim +0.08, 2 bytes lost. Float compare and flag store at 0x56a84e (fst, fcompp, mov 1/jmp/mov 0) not reachable from plain C."
 similarity = 81.611065
 
 ["GOLDTL.0x00569ff0".verification]
