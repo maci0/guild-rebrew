@@ -643853,13 +643853,13 @@ updated_by = "test"
 size = 2753
 note = "Goal71 native-only role: Residence feast configuration and guest invitation panel. Uses locations\\wohnsitz\\fest2 for feast settings and summary, locations\\wohnsitz\\fest for guest selection, and the exact $ZZum Fest einladen literal. Finds query-type0x37 actions for the building, restores or configures location/settings, scans the existing four guest slots, computes invitation costs and issues packet/command services from confirmed selections. Two native inputs are used as byte-addressed building and companion-record views; this review adopts no C prototype, packed layout, ownership or provider claim. Original identifier and TU placement unknown; retain the address name. Complete executable extent 2753 bytes; native inventory span 2768 includes explicit alignment. Gold counterpart 0x5b5fd0 is supported by complete per-body native/resource/caller comparison, not a compiled-source or selected-provider proof. Library misses remain inconclusive. No source, symbol, status, storage owner or raw-link provider is registered. Evidence .scratch/goal71/boundary-ui/REPORT.md and manifest.json."
 name = "d2_ShowFestInvitation"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T11:02:28+00:00"
 file = "src/Develop/Units/d2.v1/d2_ShowFestInvitation.c"
 symbol = "_d2_ShowFestInvitation"
 kind = "FUNCTION"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "2782-byte object against 2753 native after recovering the choice constant scheduling across REP STOSD. Source-target comparison gains 38 GoldTL matches. Residual timer frame homes and packed timer field store widths differ."
 similarity = 75.690235
 
 ["GOLDTL.0x005c18e0".verification]
@@ -929969,10 +929969,10 @@ file = "src/Develop/Units/d2.v1/d2_RunSoeldnerbuchDialog.c"
 symbol = "_d2_RunSoeldnerbuchDialog"
 name = "d2_RunSoeldnerbuchDialog"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-12-01T03:37:12+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T11:02:40+00:00"
 status = "SIZE_MISMATCH"
-blocker = "SIZE_MISMATCH, obj 4008 vs native 3794 (+214), match 290/4008, 9 relocs. First divergence offset 0x4c (0x5b78cc): native 'or ebp,0xffffffff' vs 'or edi,0xffffffff'. Root cause: native keeps the window handle in a callee-saved register (EDI in the header/row-fill region, ESI in the dialog loop, reloading only at 0x5b7b6b and 0x5b7d04); this build reloads f.win from its frame slot at every use, so EDI is free and takes the -1 common subexpression, and every later region inherits a different register assignment (1143 insns vs 1068). Making win a local char* makes the pointer promotable but costs 4 frame bytes (chkstk 0x1110 vs 0x110c) and lowers match. Kept: separate double for (tv+128.0)*100.0 then *1/255 (native fadd 128.0, fmul 100.0, fmul 1/255; source previously folded to one 0.39215686 fmul), unsigned char compares at 0x14cf950 (0xcd and 0xcb) and obj+0x165 (native byte compares; signed char made the 0xcd test impossible), and a dword copy into msg+0x58 (native mov eax,[obj+4]; mov [msg+0x58],eax; source stored one truncated byte)."
+blocker = "SIZE_MISMATCH, obj 4008 vs native 3794 (+214), match 290/4008, 9 relocs. First divergence offset 0x4c (0x5b78cc): native 'or ebp,0xffffffff' vs 'or edi,0xffffffff'. Root cause: native keeps the window handle in a callee-saved register (EDI in the header/row-fill region, ESI in the dialog loop, reloading only at 0x5b7b6b and 0x5b7d04); this build reloads f.win from its frame slot at every use, so EDI is free and takes the -1 common subexpression, and every later region inherits a different register assignment (1143 insns vs 1068). Making win a local char* makes the pointer promotable but costs 4 frame bytes (chkstk 0x1110 vs 0x110c) and lowers match. Kept: separate double for (tv+128.0)*100.0 then *1/255 (native fadd 128.0, fmul 100.0, fmul 1/255; source previously folded to one 0.39215686 fmul), unsigned char compares at 0x14cf950 (0xcd and 0xcb) and obj+0x165 (native byte compares; signed char made the 0xcd test impossible), and a dword copy into msg+0x58 (native mov eax,[obj+4]; mov [msg+0x58],eax; source stored one truncated byte). Current baseline was 3979 bytes. Moving portrait sentinel before the GUI value store yields 3977 bytes and gains 19 GoldTL and 18 German TL matched bytes. Window handle and frame residue remains."
 blocker_delta = 214
 similarity = 60.435571
 
