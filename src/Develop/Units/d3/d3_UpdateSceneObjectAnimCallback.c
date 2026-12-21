@@ -139,8 +139,8 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 	fs = &frame;
 	old = *(int*) (o + 0x40);
 	now = (unsigned int) ctx & 0x7fffffff;
-	*(int*) (o + 0x40) = (int) now;
 	delta = (int) now - old;
+	*(int*) (o + 0x40) = (int) now;
 	if (delta == 0) {
 		return 1;
 	}
