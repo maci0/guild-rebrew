@@ -643058,13 +643058,14 @@ size = 4699
 note = "Goal70 native-only role mapping: GUI range / progress widget renderer. Original identifier and source-unit placement remain unresolved; retain the address placeholder. Loads min/max/current/range geometry from the selected GUI record; computes filled/remaining lengths; draws horizontal/vertical tiled or colored regions and optional numeric/percent captions; clears its dirty marker. The %i%% format is supporting role evidence, not a unique name. Complete executable extent 4699 bytes; inventory span 4704 bytes, with alignment kept separate. Related Gold native body 0x46a9f0 (4716 executable bytes) is supported by complete native/Kuna role comparison and paired resources; its source, full operands and selected provider remain unverified. Gold GUI records use stride0x2ec versus TL0x2f4, with compact signed-short coordinates and different field offsets. This pairing does not justify copying a TL layout or asserting exact object bytes in Gold. Kuna undefined10 return is not adopted as a C return contract. Stock LIBCMT miss is inconclusive for other libraries; partial FLIRT failure-helper collisions are rejected using the complete game/UI body. No C source, comparison verdict, storage owner or raw-link provider is registered. Evidence .scratch/goal70/no-source-large/manifest.json and REPORT.md; reviewed boundary repair is recorded separately."
 name = "d2_DrawValueGauge"
 updated_by = "blocker"
-updated_at = "2026-12-17T08:03:04+00:00"
+updated_at = "2026-12-21T11:03:12+00:00"
 file = "src/Develop/Units/d2.v1/d2_DrawValueGauge.c"
 symbol = "_d2_DrawValueGauge"
 kind = "FUNCTION"
 status = "SIZE_MISMATCH"
-blocker = "Block layout in the gauge body and icon hit-test region (native 0x4681cc to 0x468554): native orders the per-icon hit tests and their fills differently and keeps separate centred-label computations that the candidate merges, so the candidate is 76 bytes short with 1022 of 1584 instructions aligned"
+blocker = "4623 vs 4699 bytes. Moving the bank load before the second zero store gains 12 matching bytes in both GoldTL clients. Remaining control-flow residue is in the per-icon hit tests, fills and duplicated centered labels."
 similarity = 64.830642
+blocker_delta = 76
 
 ["GOLDTL.0x00467920".verification]
 source_hash = "d332311c076baa8bcf9f10fd1b0b807ec17e03c6e7e766cd46e44bb533e0d4ac"
@@ -705386,11 +705387,12 @@ file = "src/Develop/DieGildeAddOn/game/gm_GetEntityUiFlags.c"
 symbol = "_gm_GetEntityUiFlags"
 name = "gm_GetEntityUiFlags"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:24+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T11:02:45+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "1769 vs 1776 bytes. Correcting the category mapper prototype restored full-width argument preparation and gained 420 GoldTL bytes. Switch-tail layout and indexed entity-slot loads still differ."
 similarity = 89.934148
+blocker_delta = 7
 
 ["GOLDTL.0x00506380".verification]
 source_hash = "144a9eb8f1a82c08c0deed762dad042fae196677ba07db128b9cdbc8ab6819df"
