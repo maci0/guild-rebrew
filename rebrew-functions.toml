@@ -643673,29 +643673,29 @@ symbol = "_d2_ShowFestInvitation"
 kind = "FUNCTION"
 status = "SIZE_MISMATCH"
 blocker = "Application code — pending per-function decompilation"
-similarity = 76.196898
+similarity = 75.690235
 
 ["GOLDTL.0x005c18e0".verification]
-source_hash = "a76db6f507bb26837e740df0b19430e241a7a19bddc5aa45475d6fa8ccbbba3d"
+source_hash = "ec7bd7cd3a8423b48cd282436a7e3f39ea21ff6dde3d7905e0d502d257d2db9f"
 reference_hash = "fb463f66bb7a46cef62c28ff0ccaaef680ae915514943c60b93ef6700bf6d8fc"
 reference_size = "2753"
-headers_hash = "bf0e789aaec700109588707b280fe212b8969561b18524bde5140289f8e9076c"
-compiler_hash = "450961e86ae131b7862eb670a8d6376c58ce060882378e43b6623df751c66541"
+headers_hash = "99874160a41321671203fe47a5daaac3247a11a53757078f0c1bb0f584cba960"
+compiler_hash = "eb1d666b801c94e77b6791921ac822e39d1fae0d953ff85eb03b3472dfc54dc6"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x5c18e0"
 context_hash = ""
 defines = "(none)"
-input_hash = "a9f0deb0fda7964951950c3d0e47ecc690ee93b585573f3dc0dd2bb87faf8762"
-aligned_pairs = 565
+input_hash = "01c18291e77fe7dd1543f76e255d70ffd1353d38cd5f30d553241ca1cb1e26aa"
+aligned_pairs = 562
 target_instructions = 739
-candidate_instructions = 744
-hunks = 111
-similarity = 76.196898
+candidate_instructions = 746
+hunks = 113
+similarity = 75.690235
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-17T12:19:18+00:00"
+measured_at = "2026-12-21T10:58:48+00:00"
 
 [["GOLDTL.0x005c18e0".status_history]]
 old_status = "STUB"
@@ -897042,29 +897042,29 @@ name = "d2_ShowFestInvitation"
 symbol = "_d2_ShowFestInvitation"
 kind = "FUNCTION"
 status = "SIZE_MISMATCH"
-similarity = 74.578556
+similarity = 75.690235
 
 ["GOLD.0x005b5fd0".verification]
-source_hash = "58b7bd65f268bd41b738f2f2af823ab66daea169ea72cc92dafdd76c76c4ed3c"
+source_hash = "ec7bd7cd3a8423b48cd282436a7e3f39ea21ff6dde3d7905e0d502d257d2db9f"
 reference_hash = "5a8d5fd88dd107f5b4e7c12c44b34b75fe029647b353d818a17019a23f186f97"
 reference_size = "2753"
-headers_hash = "862c32664759393cd84993f063df0827c6a4d602b22661fcb590a4aa4f46a452"
-compiler_hash = "94a7f5b485ab16f72ae9da5f6ead0300d8bbd387ac1de9dcd47cfdab0db0c8fa"
+headers_hash = "99874160a41321671203fe47a5daaac3247a11a53757078f0c1bb0f584cba960"
+compiler_hash = "926759e9090c5f06ec6137276233c0afe5908c5d0f5e65be9bcd0b32e882ab59"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x5b5fd0"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "d1df995f5d44f4bc8df6b3e3fbbf8b6d7682ce87ebcb7951f9e257d621511a30"
-aligned_pairs = 553
+input_hash = "b084b21ff879ffe729e7a72916a58672ff53748afffadaafbb9dd721cfea0920"
+aligned_pairs = 562
 target_instructions = 739
-candidate_instructions = 744
-hunks = 122
-similarity = 74.578556
-writer = "verify"
+candidate_instructions = 746
+hunks = 113
+similarity = 75.690235
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-13T04:22:27+00:00"
+writer = "test"
+measured_at = "2026-12-21T10:59:03+00:00"
 
 [["GOLD.0x005b5fd0".binding_history]]
 action = "retire"
@@ -929653,29 +929653,29 @@ updated_at = "2026-12-01T03:37:12+00:00"
 status = "SIZE_MISMATCH"
 blocker = "SIZE_MISMATCH, obj 4008 vs native 3794 (+214), match 290/4008, 9 relocs. First divergence offset 0x4c (0x5b78cc): native 'or ebp,0xffffffff' vs 'or edi,0xffffffff'. Root cause: native keeps the window handle in a callee-saved register (EDI in the header/row-fill region, ESI in the dialog loop, reloading only at 0x5b7b6b and 0x5b7d04); this build reloads f.win from its frame slot at every use, so EDI is free and takes the -1 common subexpression, and every later region inherits a different register assignment (1143 insns vs 1068). Making win a local char* makes the pointer promotable but costs 4 frame bytes (chkstk 0x1110 vs 0x110c) and lowers match. Kept: separate double for (tv+128.0)*100.0 then *1/255 (native fadd 128.0, fmul 100.0, fmul 1/255; source previously folded to one 0.39215686 fmul), unsigned char compares at 0x14cf950 (0xcd and 0xcb) and obj+0x165 (native byte compares; signed char made the 0xcd test impossible), and a dword copy into msg+0x58 (native mov eax,[obj+4]; mov [msg+0x58],eax; source stored one truncated byte)."
 blocker_delta = 214
-similarity = 58.892921
+similarity = 60.435571
 
 ["GOLDTL.0x005b7880".verification]
-source_hash = "11290c21ac313709d62b5c8e8fcbe94c0213c5477f3f381f4d4573e51b851650"
+source_hash = "b33f6d12dfe8ad171291a63d04d47042697191f57396047cee051ac39690f860"
 reference_hash = "066d956be0d2df38cf99af278fd7c9a2ffef443c532f49d0b236f55f25d3628b"
 reference_size = "3794"
-headers_hash = "32629f7e2cfbac682c9ccc7fe6fd6808bf756a38aa33882d66c97d4b3b5b084a"
-compiler_hash = "8b45d9356fbace57247f16397f42fcf78931d53da0b3c75f63e180c7864ea502"
+headers_hash = "8e3777d0fbee09d134d0bde2df6851cf6d58b9eb3487264a1e55460db788bdc2"
+compiler_hash = "eb1d666b801c94e77b6791921ac822e39d1fae0d953ff85eb03b3472dfc54dc6"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x5b7880"
 context_hash = ""
 defines = "(none)"
-input_hash = "2c7c858b939ebe43933279ee46072950d3a04ff75013178fd95e56fe4ee92bd6"
-aligned_pairs = 649
+input_hash = "51f1be97b02dce7ea91c65f168dce10261a3c85a4d2e56adcfd42899d0aa5dfa"
+aligned_pairs = 666
 target_instructions = 1068
 candidate_instructions = 1136
-hunks = 227
-similarity = 58.892921
+hunks = 222
+similarity = 60.435571
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-19T07:45:49+00:00"
+measured_at = "2026-12-21T11:01:17+00:00"
 
 ["GOLDTL.0x0054ac70"]
 size = 1209
@@ -1009062,31 +1009062,31 @@ kind = "FUNCTION"
 symbol = "_d2_RunSoeldnerbuchDialog"
 size = 3794
 status = "SIZE_MISMATCH"
-similarity = 58.892921
+similarity = 60.435571
 updated_by = "rehome"
 updated_at = "2026-12-01T03:37:12+00:00"
 
 ["GOLDDETL.0x0059a080".verification]
-source_hash = "11290c21ac313709d62b5c8e8fcbe94c0213c5477f3f381f4d4573e51b851650"
+source_hash = "b33f6d12dfe8ad171291a63d04d47042697191f57396047cee051ac39690f860"
 reference_hash = "52c594f8407a23c25c32876530dfbab1abab4a13bf649b10a51a16e7f22e119e"
 reference_size = "3794"
-headers_hash = "32629f7e2cfbac682c9ccc7fe6fd6808bf756a38aa33882d66c97d4b3b5b084a"
-compiler_hash = "8b45d9356fbace57247f16397f42fcf78931d53da0b3c75f63e180c7864ea502"
+headers_hash = "8e3777d0fbee09d134d0bde2df6851cf6d58b9eb3487264a1e55460db788bdc2"
+compiler_hash = "eb1d666b801c94e77b6791921ac822e39d1fae0d953ff85eb03b3472dfc54dc6"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x59a080"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "0256dbff64fdced008a0387659c8af54ad6e864a21f6c27103d3fadc728c56c4"
-aligned_pairs = 649
+input_hash = "25e95911111399b329549b8d2dc8adf1fa0c171ec550534f352e17ecebd78c30"
+aligned_pairs = 666
 target_instructions = 1068
 candidate_instructions = 1136
-hunks = 227
-similarity = 58.892921
+hunks = 222
+similarity = 60.435571
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-19T07:46:02+00:00"
+measured_at = "2026-12-21T11:01:28+00:00"
 
 ["GOLDDETL.0x005a19c0"]
 file = "src/Develop/Units/d2.v1/d2_RunSpionageDialog.c"
@@ -1086461,31 +1086461,31 @@ kind = "FUNCTION"
 symbol = "_d2_ShowFestInvitation"
 size = 2753
 status = "SIZE_MISMATCH"
-similarity = 74.578556
+similarity = 75.690235
 updated_by = "verify"
 updated_at = "2026-11-28T15:53:02+00:00"
 
 ["GOLDDETL.0x005a3d20".verification]
-source_hash = "58b7bd65f268bd41b738f2f2af823ab66daea169ea72cc92dafdd76c76c4ed3c"
+source_hash = "ec7bd7cd3a8423b48cd282436a7e3f39ea21ff6dde3d7905e0d502d257d2db9f"
 reference_hash = "3a7eefb7da1c1a2723e0af7a785b0157a221f218ce9818c924616c584eacbf3a"
 reference_size = "2753"
-headers_hash = "862c32664759393cd84993f063df0827c6a4d602b22661fcb590a4aa4f46a452"
-compiler_hash = "25e24a11a6cd5e355db4a8659ed904f1b50526b54c1d9327a9484b03d409319e"
+headers_hash = "99874160a41321671203fe47a5daaac3247a11a53757078f0c1bb0f584cba960"
+compiler_hash = "eb1d666b801c94e77b6791921ac822e39d1fae0d953ff85eb03b3472dfc54dc6"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x5a3d20"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "ffc15a6d422e13d99220d2e2d49195321904ceed692e8f5ac745009b3a636144"
-aligned_pairs = 553
+input_hash = "60b55cad147144f72764ede5765e7c562eb78a6934348967979451a9a04fb4f0"
+aligned_pairs = 562
 target_instructions = 739
-candidate_instructions = 744
-hunks = 122
-similarity = 74.578556
-writer = "verify"
+candidate_instructions = 746
+hunks = 113
+similarity = 75.690235
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-13T04:22:32+00:00"
+writer = "test"
+measured_at = "2026-12-21T10:59:30+00:00"
 
 ["GOLDDETL.0x005730b0"]
 file = "src/Develop/Units/d2.v1/d2_ShowFriedhofGehilfenDialog.c"
@@ -1277752,31 +1277752,31 @@ kind = "FUNCTION"
 symbol = "_d2_ShowFestInvitation"
 size = 2753
 status = "SIZE_MISMATCH"
-similarity = 75.151515
+similarity = 75.690235
 updated_by = "verify"
 updated_at = "2026-12-21T08:26:20+00:00"
 
 ["GOLDDE.0x005b5e80".verification]
-source_hash = "d8ac8185a6d81c201004a73d3156758c7540f129a455d5f5b6f1f38cb0421d12"
+source_hash = "ec7bd7cd3a8423b48cd282436a7e3f39ea21ff6dde3d7905e0d502d257d2db9f"
 reference_hash = "a0e35293d34a4aa9ecb509f7f14cf98b9e759dc347aec68baab213af5100b7d7"
 reference_size = "2753"
-headers_hash = "8c1e44054a48594768bde0c742586d1ee5f09fdeb2f424deb74702a35c7a4cde"
-compiler_hash = "073be7649a00eec354983f43c3a0ecb9548218a2309cdffda4805efb16472608"
+headers_hash = "99874160a41321671203fe47a5daaac3247a11a53757078f0c1bb0f584cba960"
+compiler_hash = "926759e9090c5f06ec6137276233c0afe5908c5d0f5e65be9bcd0b32e882ab59"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x5b5e80"
 context_hash = ""
 defines = "REBREW_GOLD\u0000REBREW_GOLDDE"
-input_hash = "25b5583a9826f923e5b414177ffe71d0402e5ff8506eadc501bf95f47e2cfaf1"
-aligned_pairs = 558
+input_hash = "09ff9bdd623be65b9a0d8fd3f8564a250e680d8ef0ae7d897917589ac583d038"
+aligned_pairs = 562
 target_instructions = 739
 candidate_instructions = 746
-hunks = 115
-similarity = 75.151515
-writer = "verify"
+hunks = 113
+similarity = 75.690235
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-21T08:26:20+00:00"
+writer = "test"
+measured_at = "2026-12-21T10:59:17+00:00"
 
 ["GOLDDE.0x00584b70"]
 file = "src/Develop/Units/d2.v1/d2_ShowFriedhofGehilfenDialog.c"

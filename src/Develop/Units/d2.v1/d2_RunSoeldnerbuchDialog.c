@@ -317,8 +317,8 @@ void d2_RunSoeldnerbuchDialog(unsigned char* gebaeude, int gebaeude_id)
 			d2_ShowTxt(f.steuerwert, f.zeilen[i].row_y + 0x44, str_empty, *(int*) ((int) &d2_CurrentWindowId));
 		f.zeilen[i].entity_record = 0;
 		GUI(f.zeilen[i].value_label).width = 0xa0;
-		GUI(f.zeilen[i].value_label).value_06c = 1;
 		f.zeilen[i].portrait_element = -1;
+		GUI(f.zeilen[i].value_label).value_06c = 1;
 		f.zeilen[i].relation_gauge = -1;
 		for (anzahl_n = 0; anzahl_n < 6; anzahl_n++) {
 			((int*) f.zeilen[i].extra_element_ids)[anzahl_n] = -1;
