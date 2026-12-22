@@ -110,7 +110,7 @@
         "cm_StepCommandQueue"
       ],
       "doc": "The server has not sent the start command yet.",
-      "src": "ls_LoadNetworkGame.c:37"
+      "src": "ls_LoadNetworkGame.c:38"
     },
     {
       "from": "wait-role",
@@ -121,14 +121,14 @@
         "d2_ShowNetworkLoadStatus"
       ],
       "doc": "This client is the host and provides the server's part of the save.",
-      "src": "ls_LoadNetworkGame.c:41"
+      "src": "ls_LoadNetworkGame.c:42"
     },
     {
       "from": "wait-role",
       "to": "wait-go",
       "event": "step",
       "doc": "A joining client has nothing to upload.",
-      "src": "ls_LoadNetworkGame.c:52"
+      "src": "ls_LoadNetworkGame.c:53"
     },
     {
       "from": "upload",
@@ -142,7 +142,7 @@
         "ls_SendGame"
       ],
       "doc": "The .SRV file is missing or unreadable.",
-      "src": "ls_LoadNetworkGame.c:44"
+      "src": "ls_LoadNetworkGame.c:45"
     },
     {
       "from": "upload",
@@ -153,7 +153,7 @@
         "cm_RequestSysMessage"
       ],
       "doc": "The upload is done and the host tells everyone the player count (system message 6).",
-      "src": "ls_LoadNetworkGame.c:47"
+      "src": "ls_LoadNetworkGame.c:48"
     },
     {
       "from": "wait-go",
@@ -165,14 +165,14 @@
         "cm_StepCommandQueue"
       ],
       "doc": "The server has not released the start yet.",
-      "src": "ls_LoadNetworkGame.c:52"
+      "src": "ls_LoadNetworkGame.c:53"
     },
     {
       "from": "wait-go",
       "to": "load",
       "event": "step",
       "doc": "The server holds the world and lets the clients load.",
-      "src": "ls_LoadNetworkGame.c:56"
+      "src": "ls_LoadNetworkGame.c:57"
     },
     {
       "from": "load",
@@ -182,7 +182,7 @@
         "ls_LoadSavegame"
       ],
       "doc": "The local save is read into the client.",
-      "src": "ls_LoadNetworkGame.c:56"
+      "src": "ls_LoadNetworkGame.c:57"
     },
     {
       "from": "sync",
@@ -193,7 +193,7 @@
         "sv_WaitForNetworkSync"
       ],
       "doc": "Not every client finished loading.",
-      "src": "ls_LoadNetworkGame.c:57"
+      "src": "ls_LoadNetworkGame.c:58"
     },
     {
       "from": "sync",
@@ -207,11 +207,11 @@
         "init_LocalData"
       ],
       "doc": "All clients loaded the same save and build their local data.",
-      "src": "ls_LoadNetworkGame.c:58"
+      "src": "ls_LoadNetworkGame.c:59"
     }
   ],
   "notes": [
-    "The .SRV and .SAV files are written as a pair by ls_SaveNetworkGame with flags 6 and 5 (ls-save-network-game). Flag 4 in the uploaded header is what makes the server skip the relay (server.c:490).",
+    "The .SRV and .SAV files are written as a pair by ls_SaveNetworkGame with flags 6 and 5 (ls-save-network-game). Flag 4 in the uploaded header is what makes the server skip the relay (server.c:489).",
     "GOLD 0x00511300 and GOLDDETL 0x004ff4c0 build the same body, status RELOC."
   ]
 }

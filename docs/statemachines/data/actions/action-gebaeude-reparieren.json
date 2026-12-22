@@ -132,7 +132,7 @@
         "he_FreeAction"
       ],
       "doc": "Building is gone: free at once. The repair bit is not cleared on this path.",
-      "src": "he_RunGebaeudeReparieren.c:39"
+      "src": "he_RunGebaeudeReparieren.c:40"
     },
     {
       "from": "s0",
@@ -149,7 +149,7 @@
         "gm_AddTime"
       ],
       "doc": "Apply the points, store now in +0x60 and schedule the next call 10 minutes later.",
-      "src": "he_RunGebaeudeReparieren.c:47"
+      "src": "he_RunGebaeudeReparieren.c:48"
     },
     {
       "from": "s0",
@@ -168,7 +168,7 @@
         "he_MessageBoxQuickjump"
       ],
       "doc": "The repair is finished and a player owner is told. The work at +0xb0 is used up: format text 0x17cb, show the quickjump box (sound _NACHRICHTEN_HS_68) to a player house, set action_state = -1.",
-      "src": "he_RunGebaeudeReparieren.c:74"
+      "src": "he_RunGebaeudeReparieren.c:75"
     },
     {
       "from": "ending",
@@ -183,18 +183,18 @@
         "he_FreeAction"
       ],
       "doc": "The building no longer counts as under repair. Clear the repair bit (cm_RequestChangeBits(id, 0x5a, 2, 0, 4)) if the building still exists, then free.",
-      "src": "he_RunGebaeudeReparieren.c:81"
+      "src": "he_RunGebaeudeReparieren.c:82"
     },
     {
       "from": "s0",
       "to": "ending",
       "event": "cancel",
       "doc": "The repair is broken off; the condition gained so far stays. Other code writes -1 or -2.",
-      "src": "he_RunGebaeudeReparieren.c:33"
+      "src": "he_RunGebaeudeReparieren.c:34"
     }
   ],
   "notes": [
-    "action_state values below -2 or above 0 make the function return without doing anything (he_RunGebaeudeReparieren.c:30, :34).",
+    "action_state values below -2 or above 0 make the function return without doing anything (he_RunGebaeudeReparieren.c:31, :35).",
     "he_StartGebaeudeReparieren frees the record immediately when the building is not found; in that case the machine never starts.",
     "he_StartGebaeudeReparieren also stores an estimated end time at +0xb8, scaled by the house entity mode (0.4 for mode 9 and above, 0.6 for 8, 0.8 for 7, else 1.0). he_RunGebaeudeReparieren does not read it.",
     "GOLD 0x0055b780 and GOLDDETL 0x00549b70 are the same function, status RELOC."

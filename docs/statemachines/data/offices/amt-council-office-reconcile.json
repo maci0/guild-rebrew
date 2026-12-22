@@ -179,7 +179,7 @@
         "amt_CollectOfficeGroup7"
       ],
       "doc": "The round update starts by listing the seven council seats.",
-      "src": "aemter.c:4113"
+      "src": "aemter.c:4178"
     },
     {
       "from": "checking",
@@ -187,7 +187,7 @@
       "event": "check-slot",
       "guard": "!slot_held",
       "doc": "Nobody holds this council office, so there is nobody to check.",
-      "src": "aemter.c:4117"
+      "src": "aemter.c:4182"
     },
     {
       "from": "checking",
@@ -198,7 +198,7 @@
         "lo = role == 0x1c ? 1 : (role == 0x1d ? 0x28 : (role == 0x1e ? 0x22 : (role == 0x1f ? 0x2e : (role == 0x20 ? 0x3a : (role == 0x21 ? 0x40 : 0xd)))))"
       ],
       "doc": "The council member still has the right to the office and keeps it.",
-      "src": "aemter.c:4161"
+      "src": "aemter.c:4226"
     },
     {
       "from": "checking",
@@ -215,21 +215,21 @@
         "cm_StepCommandQueue"
       ],
       "doc": "Players are told, then a status 4 system command empties the slot. The function waits for the command.",
-      "src": "aemter.c:4168"
+      "src": "aemter.c:4233"
     },
     {
       "from": "checking",
       "to": "guild-gate",
       "event": "slots-done",
       "doc": "The holder checks are finished and the refill of the seats begins.",
-      "src": "aemter.c:4176"
+      "src": "aemter.c:4241"
     },
     {
       "from": "guild-gate",
       "to": "richest",
       "guard": "action_0x80_running",
       "doc": "The guild master step is skipped while an action of type 0x80 exists.",
-      "src": "aemter.c:4176"
+      "src": "aemter.c:4241"
     },
     {
       "from": "guild-gate",
@@ -238,7 +238,7 @@
         "amt_calc_zuenfte"
       ],
       "doc": "No action of type 0x80 is active, so the four guild master seats are refilled.",
-      "src": "aemter.c:4177"
+      "src": "aemter.c:4242"
     },
     {
       "from": "guild-masters",
@@ -248,7 +248,7 @@
         "amt_FillOffice0x1c0x1dFromRichest"
       ],
       "doc": "The guild masters are settled. The wealth based seats 0x1c and 0x1d follow.",
-      "src": "aemter.c:4182"
+      "src": "aemter.c:4247"
     },
     {
       "from": "richest",
@@ -258,20 +258,20 @@
         "amt_FillOffice0x22FromRichest"
       ],
       "doc": "Seats 0x1c and 0x1d are settled. Seat 0x22 follows.",
-      "src": "aemter.c:4183"
+      "src": "aemter.c:4248"
     },
     {
       "from": "office-22",
       "to": "done",
       "event": "step",
       "doc": "All council seats were refilled and the routine ends.",
-      "src": "aemter.c:4184"
+      "src": "aemter.c:4249"
     }
   ],
   "notes": [
     "amt_ReconcileOfficeHolders (GOLD 0x004e9260) is the Gold body of the same routine with the same switch and call order.",
-    "The switch on the role (aemter.c:4122) is a pure range table. Roles outside 0x1c to 0x22 are skipped by its default case.",
-    "amt_CheckZunftTaxLaw (aemter.c:4200, called from gm_CalcEntityTaxSlots) triggers the guild master step under the opposite condition: when an action of type 0x80 is running it calls amt_calc_zuenfte for the four guild roles and returns 0. Otherwise it maps its argument to a guild house category (1 to 0x18, 2 to 0x19, 3 to 0x1a, 4 to 0x17, 5 returns 0) and returns 1 when such a building exists and mask 1 of its byte +0x5a is clear. In Gold the cases 4 and 5 are exchanged.",
+    "The switch on the role (aemter.c:4187) is a pure range table. Roles outside 0x1c to 0x22 are skipped by its default case.",
+    "amt_CheckZunftTaxLaw (aemter.c:4266, called from gm_CalcEntityTaxSlots) triggers the guild master step under the opposite condition: when an action of type 0x80 is running it calls amt_calc_zuenfte for the four guild roles and returns 0. Otherwise it maps its argument to a guild house category (1 to 0x18, 2 to 0x19, 3 to 0x1a, 4 to 0x17, 5 returns 0) and returns 1 when such a building exists and mask 1 of its byte +0x5a is clear. In Gold the cases 4 and 5 are exchanged.",
     "amt_NotifyOfficeLost is called even when the holder record is missing. It returns at once for a null pointer."
   ]
 }

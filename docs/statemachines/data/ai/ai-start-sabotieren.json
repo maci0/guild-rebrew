@@ -213,7 +213,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartSabotieren.c:56",
+      "src": "ai_StartSabotieren.c:58",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -223,7 +223,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartSabotieren.c:56",
+      "src": "ai_StartSabotieren.c:58",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -233,7 +233,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartSabotieren.c:56",
+      "src": "ai_StartSabotieren.c:58",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -244,13 +244,13 @@
         "gm_GetSeasonTreasury"
       ],
       "returns": "0",
-      "src": "ai_StartSabotieren.c:72",
+      "src": "ai_StartSabotieren.c:74",
       "doc": "The callback was asked on behalf of another method (non-zero request code), which it does not serve."
     },
     {
       "from": "c-busy",
       "to": "c-home",
-      "src": "ai_StartSabotieren.c:74",
+      "src": "ai_StartSabotieren.c:76",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -258,14 +258,14 @@
       "to": "c-sub",
       "guard": "!has_home && !kind3",
       "doc": "Empty request, request code 1.",
-      "src": "ai_StartSabotieren.c:81"
+      "src": "ai_StartSabotieren.c:83"
     },
     {
       "from": "c-home",
       "to": "rejected",
       "guard": "kind3 && !flag_2",
       "returns": "0",
-      "src": "ai_StartSabotieren.c:90",
+      "src": "ai_StartSabotieren.c:92",
       "doc": "A kind 3 entity without mask 2 at +0x1e8 cannot sabotage."
     },
     {
@@ -276,7 +276,7 @@
         "gm_QueryEntities"
       ],
       "doc": "Buy request {type 2, object 0x14, 1, f 0.22} for {type 4, residence id, 1}, request code 1.",
-      "src": "ai_StartSabotieren.c:101"
+      "src": "ai_StartSabotieren.c:103"
     },
     {
       "from": "c-home",
@@ -284,7 +284,7 @@
       "calls": [
         "gm_GetLawEntry"
       ],
-      "src": "ai_StartSabotieren.c:108",
+      "src": "ai_StartSabotieren.c:110",
       "doc": "The actor is equipped. The law is consulted."
     },
     {
@@ -298,13 +298,13 @@
         "ai_SelectBestMethod"
       ],
       "doc": "The character first gets what it lacks: a residence, object 0x14 or, after a failed skill roll, a preparation for the sabotage. The records are copied at lines 83, 103 or 151.",
-      "src": "ai_StartSabotieren.c:82"
+      "src": "ai_StartSabotieren.c:84"
     },
     {
       "from": "c-sub",
       "to": "rejected",
       "returns": "0",
-      "src": "ai_StartSabotieren.c:86",
+      "src": "ai_StartSabotieren.c:88",
       "doc": "No method can provide the prerequisite right now, so the plan is dropped for this turn."
     },
     {
@@ -315,13 +315,13 @@
         "gm_RandomMod"
       ],
       "returns": "0",
-      "src": "ai_StartSabotieren.c:109",
+      "src": "ai_StartSabotieren.c:111",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
       "from": "c-law",
       "to": "c-req",
-      "src": "ai_StartSabotieren.c:109",
+      "src": "ai_StartSabotieren.c:111",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -329,13 +329,13 @@
       "to": "rejected",
       "guard": "out1_kind != 0",
       "returns": "0",
-      "src": "ai_StartSabotieren.c:112",
+      "src": "ai_StartSabotieren.c:114",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
       "from": "c-req",
       "to": "c-target",
-      "src": "ai_StartSabotieren.c:112",
+      "src": "ai_StartSabotieren.c:114",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -348,13 +348,13 @@
         "he_HasNoActiveAction0x88"
       ],
       "returns": "0",
-      "src": "ai_StartSabotieren.c:120",
+      "src": "ai_StartSabotieren.c:122",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
       "from": "c-target",
       "to": "c-cost",
-      "src": "ai_StartSabotieren.c:120",
+      "src": "ai_StartSabotieren.c:122",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -367,7 +367,7 @@
         "gm_CheckPrivilege"
       ],
       "returns": "0",
-      "src": "ai_StartSabotieren.c:140",
+      "src": "ai_StartSabotieren.c:142",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -377,7 +377,7 @@
         "gm_CalcSkillDuelScore",
         "gm_RandomFloat01"
       ],
-      "src": "ai_StartSabotieren.c:141",
+      "src": "ai_StartSabotieren.c:143",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -385,7 +385,7 @@
       "to": "c-sub",
       "guard": "!roll_ok",
       "doc": "Request {type 0xe, a 2, b 1, f 0}, request code 0.",
-      "src": "ai_StartSabotieren.c:149"
+      "src": "ai_StartSabotieren.c:151"
     },
     {
       "from": "c-roll",
@@ -398,7 +398,7 @@
         "he_HasNoActiveAction0x88"
       ],
       "returns": "0",
-      "src": "ai_StartSabotieren.c:156",
+      "src": "ai_StartSabotieren.c:158",
       "doc": "Another event or action already affects the target, so sabotage is pointless now."
     },
     {
@@ -409,7 +409,7 @@
       ],
       "returns": "0x17",
       "doc": "The character will have the rival's building sabotaged. out1 = {type 4, building id, 1, d cost, f law6 * 2 + 1}.",
-      "src": "ai_StartSabotieren.c:170"
+      "src": "ai_StartSabotieren.c:172"
     }
   ],
   "notes": [

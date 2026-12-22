@@ -146,7 +146,7 @@
         "d2_ClearStatusTextSlots"
       ],
       "doc": "If the character stands in another universe it is asked to walk to dummy_EINGANG_ZELLE.",
-      "src": "d2_RunAbductionDialog.c:40"
+      "src": "d2_RunAbductionDialog.c:41"
     },
     {
       "from": "open",
@@ -160,7 +160,7 @@
         "d2_StartEntfuehrungDialog"
       ],
       "doc": "The player clicks the object that starts a new abduction. The abduction planning dialog opens on top.",
-      "src": "d2_RunAbductionDialog.c:70"
+      "src": "d2_RunAbductionDialog.c:71"
     },
     {
       "from": "open",
@@ -174,7 +174,7 @@
         "d2_RunLoesegeldDialog"
       ],
       "doc": "The player clicks the object for ransom. The Loesegeld (ransom) dialog opens on top.",
-      "src": "d2_RunAbductionDialog.c:73"
+      "src": "d2_RunAbductionDialog.c:74"
     },
     {
       "from": "open",
@@ -188,7 +188,7 @@
         "d2_AttemptThiefRescue"
       ],
       "doc": "The player clicks the rescue object, offered only while the local player's own character is held. The rescue attempt runs.",
-      "src": "d2_RunAbductionDialog.c:76"
+      "src": "d2_RunAbductionDialog.c:77"
     },
     {
       "from": "open",
@@ -198,7 +198,7 @@
         "close_requested = 1"
       ],
       "doc": "The loop has no exit of its own. A sub dialog or the frame loop asks it to close.",
-      "src": "d2_RunAbductionDialog.c:59"
+      "src": "d2_RunAbductionDialog.c:60"
     },
     {
       "from": "open",
@@ -206,7 +206,7 @@
       "event": "frame",
       "guard": "close_requested",
       "doc": "The close request ends the menu loop.",
-      "src": "d2_RunAbductionDialog.c:59"
+      "src": "d2_RunAbductionDialog.c:60"
     },
     {
       "from": "open",
@@ -216,7 +216,7 @@
         "RegisterStatusText"
       ],
       "doc": "A frame without a relevant click. The hover texts on the cell objects are registered again so they stay clickable.",
-      "src": "d2_RunAbductionDialog.c:60"
+      "src": "d2_RunAbductionDialog.c:61"
     },
     {
       "from": "cleanup",
@@ -229,13 +229,13 @@
         "ch_DestroyCharacter"
       ],
       "doc": "The captive had no visible character, so a temporary one was created for the scene. It is destroyed again.",
-      "src": "d2_RunAbductionDialog.c:82"
+      "src": "d2_RunAbductionDialog.c:83"
     },
     {
       "from": "cleanup",
       "to": "closed",
       "doc": "No temporary character was created, nothing to remove.",
-      "src": "d2_RunAbductionDialog.c:86"
+      "src": "d2_RunAbductionDialog.c:87"
     }
   ],
   "notes": [

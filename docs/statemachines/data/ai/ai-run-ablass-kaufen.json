@@ -97,7 +97,7 @@
       ],
       "returns": "0",
       "doc": "The character stays burdened with its crimes, because there is no church to go to. The first order does not name a church, or the church has no owner.",
-      "src": "ai_RunAblassKaufen.c:39"
+      "src": "ai_RunAblassKaufen.c:40"
     },
     {
       "from": "*",
@@ -119,7 +119,7 @@
       ],
       "returns": "0x26",
       "doc": "The character pays for absolution: the amount is added to its wealth field and paid out, and the church owner receives amount / log10(amount). The saved drive effects of method 0x26 (am_Methods record, 0x1009b8c to 0x1009b9c) are set to its base effects times the bought weight.",
-      "src": "ai_RunAblassKaufen.c:51"
+      "src": "ai_RunAblassKaufen.c:52"
     },
     {
       "from": "*",
@@ -138,7 +138,7 @@
       ],
       "returns": "0x26",
       "doc": "The character confesses to the priest instead of paying.",
-      "src": "ai_RunAblassKaufen.c:77"
+      "src": "ai_RunAblassKaufen.c:78"
     },
     {
       "from": "*",
@@ -149,12 +149,12 @@
       ],
       "returns": "0",
       "doc": "Unknown second order, or confession without a priest.",
-      "src": "ai_RunAblassKaufen.c:84"
+      "src": "ai_RunAblassKaufen.c:85"
     }
   ],
   "notes": [
     "Order record kinds seen in this slice (first byte of the 0x18 byte record): 1 special object owned, 2 goods type and amount, 4 building id, 7 person id, 8 pending action, 0x0a office application, 0x0e study choice, 0x10 privilege or office action, 0x12 money amount, 0x13 goods offer, 0x14 credit terms, 0x17 training choice. The names are inferred from how the run routines use the fields.",
-    "Before the transfer the paid amount is added to field +0x1ac of the buyer's entity record (ai_RunAblassKaufen.c:55): cm_ExChangeAttribute (command.c:4744) adds every 4 byte packet value to the field (command.c:4810). +0x1ac is ENTITY_RECORD.wealth (entity_record.h:163), the value gm_GetWealthRank (spiel.c:7763) ranks characters by; gm_InitCityOfficialsAndCitizens.c:53 and amt_InitOfficeHolders.c:187 seed it the same way.",
+    "Before the transfer the paid amount is added to field +0x1ac of the buyer's entity record (ai_RunAblassKaufen.c:56): cm_ExChangeAttribute (command.c:4748) adds every 4 byte packet value to the field (command.c:4814). +0x1ac is ENTITY_RECORD.wealth (entity_record.h:163), the value gm_GetWealthRank (spiel.c:7830) ranks characters by; gm_InitCityOfficialsAndCitizens.c:52 and amt_InitOfficeHolders.c:188 seed it the same way.",
     "No GOLD address in the source header; functions.tsv lists GOLDTL and GOLDDETL only."
   ]
 }

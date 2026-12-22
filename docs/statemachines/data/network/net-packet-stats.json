@@ -82,7 +82,7 @@
     {
       "id": "reset",
       "label": "nt_ResetPacketStats()",
-      "doc": "First call in nt_ConnectTcp (nt_ConnectToHost in GOLD), and at every round start in main_RundenBeginn right after nt_FormatPacketStats (main_RundenBeginn.c:51-52)."
+      "doc": "First call in nt_ConnectTcp (nt_ConnectToHost in GOLD), and at every round start in main_RundenBeginn right after nt_FormatPacketStats (main_RundenBeginn.c:52-53)."
     },
     {
       "id": "record-recv",
@@ -119,7 +119,7 @@
         "recv_bytes += length"
       ],
       "doc": "A command from the server is added to its type's receive columns.",
-      "src": "nt_packet_stats.c:22"
+      "src": "nt_packet_stats.c:24"
     },
     {
       "from": "cleared",
@@ -131,7 +131,7 @@
         "sent_bytes += length"
       ],
       "doc": "A command to the server is added to its type's send columns.",
-      "src": "nt_packet_stats.c:22"
+      "src": "nt_packet_stats.c:24"
     },
     {
       "from": "counting",
@@ -143,7 +143,7 @@
         "recv_bytes += length"
       ],
       "doc": "A command from the server is added to its type's receive columns.",
-      "src": "nt_packet_stats.c:22"
+      "src": "nt_packet_stats.c:24"
     },
     {
       "from": "counting",
@@ -155,7 +155,7 @@
         "sent_bytes += length"
       ],
       "doc": "A command to the server is added to its type's send columns.",
-      "src": "nt_packet_stats.c:22"
+      "src": "nt_packet_stats.c:24"
     },
     {
       "from": "counting",
@@ -168,20 +168,20 @@
         "sent_bytes = 0"
       ],
       "doc": "A new connection attempt or the start of a new round wipes the table and the four totals.",
-      "src": "nt_packet_stats.c:10"
+      "src": "nt_packet_stats.c:11"
     },
     {
       "from": "cleared",
       "to": "cleared",
       "event": "reset",
       "doc": "The statistics are already empty, so nothing changes.",
-      "src": "nt_packet_stats.c:10"
+      "src": "nt_packet_stats.c:11"
     }
   ],
   "notes": [
-    "The guard compares the length with the type byte (packetLength > *packetData). Byte 0 of a command is its type and the word at +1 its total length including the 3 byte header: nt_Recv reads those 3 bytes first (nt_Recv.c:43-44) and nt_FlushSend counts a send as complete when the offset equals the word at +1 (nt_FlushSend.c:38). The guard therefore skips every command whose total length is not above its type number. Why it compares with the type is not visible in the code.",
+    "The guard compares the length with the type byte (packetLength > *packetData). Byte 0 of a command is its type and the word at +1 its total length including the 3 byte header: nt_Recv reads those 3 bytes first (nt_Recv.c:40-41) and nt_FlushSend counts a send as complete when the offset equals the word at +1 (nt_FlushSend.c:39). The guard therefore skips every command whose total length is not above its type number. Why it compares with the type is not visible in the code.",
     "The model shows one row. The real table has 106 rows, one per command type.",
-    "nt_ReceivedPacketCount and nt_SentPacketCount are cleared and printed but no reviewed function increments them, so nt_FormatPacketStats divides by them as they are (nt_FormatPacketStats.c:31).",
+    "nt_ReceivedPacketCount and nt_SentPacketCount are cleared and printed but no reviewed function increments them, so nt_FormatPacketStats divides by them as they are (nt_FormatPacketStats.c:32).",
     "nt_FormatPacketStats builds its lines with sprintf into a local buffer and does not pass them on in the client."
   ]
 }

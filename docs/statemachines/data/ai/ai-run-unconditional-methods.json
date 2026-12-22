@@ -154,7 +154,7 @@
       ],
       "returns": "4",
       "doc": "The character educates itself: it loses the action points named in the order and an education action (message 0x60) with the chosen subject is sent.",
-      "src": "ai_RunBildung.c:26"
+      "src": "ai_RunBildung.c:28"
     },
     {
       "from": "*",
@@ -169,7 +169,7 @@
       ],
       "returns": "5",
       "doc": "The character trains its trade skill: action point cost from the order, then message 0x60 addressed to itself.",
-      "src": "ai_RunBildungBeruf.c:12"
+      "src": "ai_RunBildungBeruf.c:13"
     },
     {
       "from": "*",
@@ -187,7 +187,7 @@
       ],
       "returns": "0x0f",
       "doc": "The owner has a building renovated (log tag renovieren): message 0x1c is sent and the cost in the order is taken from the paying entity. The cost is also added to field +0x44 of the owner's table entry.",
-      "src": "ai_RunRepairBuilding.c:22"
+      "src": "ai_RunRepairBuilding.c:23"
     },
     {
       "from": "*",
@@ -202,7 +202,7 @@
       ],
       "returns": "0x46",
       "doc": "The character stages or visits a play: it pays action points and action message 0xa0 is sent for the theatre building.",
-      "src": "ai_RunTheater.c:21"
+      "src": "ai_RunTheater.c:22"
     },
     {
       "from": "*",

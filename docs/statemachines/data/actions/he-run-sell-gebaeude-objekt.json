@@ -132,7 +132,7 @@
       "from": "*",
       "to": "cx",
       "event": "cancel",
-      "src": "he_RunSellGebaeudeObjekt.c:104",
+      "src": "he_RunSellGebaeudeObjekt.c:105",
       "doc": "Someone outside the handler asks the action to stop: the game cancels it (-1) or the entity's actions are cleared (-2)."
     },
     {
@@ -146,7 +146,7 @@
         "cm_RequestChangeBits",
         "he_FreeAction"
       ],
-      "src": "he_RunSellGebaeudeObjekt.c:106",
+      "src": "he_RunSellGebaeudeObjekt.c:107",
       "doc": "Upgrade cancelled: the building's busy mark is removed so it can be used again. No object is added."
     },
     {
@@ -163,14 +163,14 @@
         "cm_RequestChangeBits"
       ],
       "doc": "The building receives one object of type +0xb0. cm_SendSellObjekt runs with destination = building, source = -1 (nobody), count 1, the active town and price 0. Bit 0x80 is cleared.",
-      "src": "he_RunSellGebaeudeObjekt.c:64"
+      "src": "he_RunSellGebaeudeObjekt.c:65"
     },
     {
       "from": "s0",
       "to": "s1",
       "event": "step",
       "doc": "Building gone: only the state advances.",
-      "src": "he_RunSellGebaeudeObjekt.c:64"
+      "src": "he_RunSellGebaeudeObjekt.c:65"
     },
     {
       "from": "s1",
@@ -188,7 +188,7 @@
         "he_FreeAction"
       ],
       "doc": "The owner learns that the new object is in place. Message 0x1c2b with the object name goes to the acting house, icon 0x606, or 0x60b when the building is not category 6 and its owner record has type 1 with bit 0x01 at +0x1b4. For a building that passes gm_CheckEntityType a system message 4 is also requested, due 1 second later.",
-      "src": "he_RunSellGebaeudeObjekt.c:102"
+      "src": "he_RunSellGebaeudeObjekt.c:103"
     },
     {
       "from": "s1",
@@ -202,7 +202,7 @@
         "cm_RequestSysMessage",
         "he_FreeAction"
       ],
-      "src": "he_RunSellGebaeudeObjekt.c:91",
+      "src": "he_RunSellGebaeudeObjekt.c:92",
       "doc": "The new object is not in the building: the owner gets no message, but a building that passes gm_CheckEntityType still requests system message 4, due 1 second later."
     },
     {
@@ -212,7 +212,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunSellGebaeudeObjekt.c:102",
+      "src": "he_RunSellGebaeudeObjekt.c:103",
       "doc": "The building cannot be found: the action ends without a message to the owner."
     }
   ],

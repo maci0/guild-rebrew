@@ -122,7 +122,7 @@
       "event": "advance",
       "guard": "found && !is_last",
       "doc": "The pending person becomes the current one and the next list entry becomes pending.",
-      "src": "gm_AdvanceHistoricalEntry.c:21"
+      "src": "gm_AdvanceHistoricalEntry.c:20"
     },
     {
       "from": "pending",
@@ -130,28 +130,28 @@
       "event": "advance",
       "guard": "found && is_last",
       "doc": "The last person of the list becomes the current one. Nothing is pending any more.",
-      "src": "gm_AdvanceHistoricalEntry.c:24"
+      "src": "gm_AdvanceHistoricalEntry.c:23"
     },
     {
       "from": "pending",
       "to": "pending",
       "event": "advance",
       "doc": "The pending id is not in the list, so nothing changes.",
-      "src": "gm_AdvanceHistoricalEntry.c:17"
+      "src": "gm_AdvanceHistoricalEntry.c:16"
     },
     {
       "from": "exhausted",
       "to": "exhausted",
       "event": "advance",
       "doc": "With pending id -1 no entry matches and the cursor stays where it is.",
-      "src": "gm_AdvanceHistoricalEntry.c:17"
+      "src": "gm_AdvanceHistoricalEntry.c:16"
     },
     {
       "from": "*",
       "to": "pending",
       "event": "reset",
       "doc": "The first historical person of each list becomes pending; nobody is current yet after the table load.",
-      "src": "gm_historical_table.c:29"
+      "src": "gm_historical_table.c:27"
     },
     {
       "from": "*",
@@ -159,33 +159,33 @@
       "event": "load-save",
       "guard": "saved_pending",
       "doc": "The savegame continues the list where it stopped.",
-      "src": "ls_LoadHighOfficeTargets.c:14"
+      "src": "ls_LoadHighOfficeTargets.c:15"
     },
     {
       "from": "*",
       "to": "exhausted",
       "event": "load-save",
       "doc": "The savegame holds -1 as pending id or could not be read, so no further historical person appears.",
-      "src": "ls_LoadHighOfficeTargets.c:10"
+      "src": "ls_LoadHighOfficeTargets.c:11"
     },
     {
       "from": "*",
       "to": "exhausted",
       "event": "load-failed",
       "doc": "The historical list file could not be loaded at start-up. gm_LoadHistoricalTable has already set every id to -1 and leaves them there.",
-      "src": "gm_historical_table.c:27"
+      "src": "gm_historical_table.c:25"
     },
     {
       "from": "*",
       "to": "exhausted",
       "event": "free",
       "doc": "The lists are gone, so the cursor is cleared.",
-      "src": "gm_FreeHistoricalTable.c:31"
+      "src": "gm_FreeHistoricalTable.c:30"
     }
   ],
   "notes": [
     "gm_AdvanceRulerHistoricalEntry is the same code on hst_HistoricalRulerEntries, gm_CurrentHistoricalRulerId and gm_NextHistoricalRulerId (lines 17 to 26 of its file).",
     "In Gold the two functions are named gm_AdvancePrimaryQueryCursor (0x004adec0) and gm_AdvanceSecondaryQueryCursor (0x004ade60). The globals pair them: Primary uses count 0x00600f40, list 0x00600f48 and ids 0x006f0710/0x006f0714, laid out like the GoldTL office cursor (0x0067fba8, 0x0067fbb0, 0x007728c0/0x007728c4), while Secondary uses 0x00600f44, 0x00600f4c and 0x006f0718/0x006f071c like the GoldTL ruler cursor (0x0067fbac, 0x0067fbb4, 0x007728c8/0x007728cc). Primary is the office cursor, Secondary the ruler cursor.",
-    "The first pending id is written by gm_LoadHistoricalTable (gm_historical_table.c:29-30, first key of each list after a successful load), again by gm_ResetHistoricalCursors on a new game (main_Menue.c:273, d2_AddStatusTextButton.c:231), and from the savegame by ls_LoadHighOfficeTargets. amt_SpawnHistoricalOfficeHolders requests the pending person (amt_SpawnHistoricalOfficeHolders.c:30-39)."
+    "The first pending id is written by gm_LoadHistoricalTable (gm_historical_table.c:27-28, first key of each list after a successful load), again by gm_ResetHistoricalCursors on a new game (d2_AddStatusTextButton.c:694, d2_AddStatusTextButton.c:270), and from the savegame by ls_LoadHighOfficeTargets. amt_SpawnHistoricalOfficeHolders requests the pending person (amt_SpawnHistoricalOfficeHolders.c:31-40)."
   ]
 }

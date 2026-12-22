@@ -156,7 +156,7 @@
     }
   ],
   "notes": [
-    "TL shares one texture bit (0x40 at +0x54) between memory counting and precache: d3_ResetMemoryCountFlags and d3_PrecacheAllSceneTextures (line 25) both clear it, so the two passes must not interleave. GOLD precache uses bit 0x80 at +0x68 (d3_PrecacheSceneTextures.c:17, d3_PrecacheObjectTextures.c:12).",
+    "TL shares one texture bit (0x40 at +0x54) between memory counting and precache: d3_ResetMemoryCountFlags and d3_PrecacheAllSceneTextures (line 25) both clear it, so the two passes must not interleave. GOLD precache uses bit 0x80 at +0x68 (d3_PrecacheSceneTextures.c:18, d3_PrecacheObjectTextures.c:12).",
     "d3_GetTextureMemorySize also marks the alias target of an alias slot (lines 26 to 33) and returns the record size sizeof(D3_TEXTURE_TL), not the pixel data size.",
     "d3_GetSceneMemorySize clears all marks unless keep is passed (line 20) and walks objects with mask flags | 0x114."
   ]

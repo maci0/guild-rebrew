@@ -110,7 +110,7 @@
       "to": "s0",
       "event": "create",
       "guard": "replica",
-      "src": "he_StartAction0x90.c:41",
+      "src": "he_StartAction0x90.c:42",
       "doc": "This peer only mirrors the action. It waits for the driving peer to announce the next state."
     },
     {
@@ -122,7 +122,7 @@
         "he_StartHandlungSearch",
         "cm_SendSetHE"
       ],
-      "src": "he_StartAction0x90.c:47",
+      "src": "he_StartAction0x90.c:48",
       "doc": "The building is already under such an aura. The new one is refused before it costs anything."
     },
     {
@@ -139,14 +139,14 @@
         "cm_SendSetHE"
       ],
       "doc": "Levels +0xb0 and +0xb4 are clamped to 2. Cost in action points = (f_b4 + 2) * (f_b0 + 2). First pulse in 5 minutes.",
-      "src": "he_StartAction0x90.c:73"
+      "src": "he_StartAction0x90.c:74"
     },
     {
       "from": "s0",
       "to": "s0",
       "event": "tick",
       "guard": "replica",
-      "src": "he_RunAction0x90.c:22",
+      "src": "he_RunAction0x90.c:23",
       "doc": "This peer only mirrors the action. It waits for the driving peer to announce the next state."
     },
     {
@@ -157,7 +157,7 @@
       "calls": [
         "cm_SendSetHE"
       ],
-      "src": "he_RunAction0x90.c:29",
+      "src": "he_RunAction0x90.c:30",
       "doc": "The target building was torn down. The aura ends early."
     },
     {
@@ -173,7 +173,7 @@
         "gm_AddTime",
         "cm_SendSetHE"
       ],
-      "src": "he_RunAction0x90.c:44",
+      "src": "he_RunAction0x90.c:45",
       "doc": "One pulse of the aura hits the building. The next one follows in half an hour."
     },
     {
@@ -185,13 +185,13 @@
         "cm_SendSetHE"
       ],
       "doc": "The dispatch 30 minutes after the fourth pulse applies nothing more: state -1 with due_time = now + 22 hours.",
-      "src": "he_RunAction0x90.c:49"
+      "src": "he_RunAction0x90.c:50"
     },
     {
       "from": "*",
       "to": "sm2",
       "event": "cancel",
-      "src": "he_CancelInvalidBuildingAction.c:74",
+      "src": "he_CancelInvalidBuildingAction.c:75",
       "doc": "The owner of this action no longer exists or its entity slot was reused. The framework marks the action as cancelled so the handler can clean up. Kind 0x90 is not checked for a dead owner."
     },
     {
@@ -201,7 +201,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunAction0x90.c:20",
+      "src": "he_RunAction0x90.c:21",
       "doc": "The action is over. Its record is released and the slot can be reused."
     },
     {
@@ -211,11 +211,11 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunAction0x90.c:20",
+      "src": "he_RunAction0x90.c:21",
       "doc": "The action is over. Its record is released and the slot can be reused."
     }
   ],
   "notes": [
-    "he_RunAction0x90.c:19-27 has no return after he_FreeAction: the handler goes on to read flags and, on the driving peer, writes due_time into the cleared record and may call cm_SendSetHE(-1) for a record whose kind is now 0. The model stops at freed."
+    "he_RunAction0x90.c:20-28 has no return after he_FreeAction: the handler goes on to read flags and, on the driving peer, writes due_time into the cleared record and may call cm_SendSetHE(-1) for a record whose kind is now 0. The model stops at freed."
   ]
 }

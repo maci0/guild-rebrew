@@ -143,7 +143,7 @@
       "event": "step",
       "guard": "ok",
       "doc": "The DirectInput interface is available.",
-      "src": "io_InitDirectInputMouse.c:100"
+      "src": "io_InitDirectInputMouse.c:99"
     },
     {
       "from": "none",
@@ -156,7 +156,7 @@
         "io_FormatInputError"
       ],
       "doc": "DirectInput could not be created. The message tells apart a beta version, an invalid parameter, a too old version and out of memory.",
-      "src": "io_InitDirectInputMouse.c:102"
+      "src": "io_InitDirectInputMouse.c:101"
     },
     {
       "from": "dinput",
@@ -164,7 +164,7 @@
       "event": "step",
       "guard": "ok",
       "doc": "The mouse device was created and its data format set.",
-      "src": "io_InitDirectInputMouse.c:120"
+      "src": "io_InitDirectInputMouse.c:119"
     },
     {
       "from": "dinput",
@@ -177,7 +177,7 @@
         "io_FormatInputError"
       ],
       "doc": "No mouse device or data format.",
-      "src": "io_InitDirectInputMouse.c:121"
+      "src": "io_InitDirectInputMouse.c:120"
     },
     {
       "from": "mouse-device",
@@ -185,7 +185,7 @@
       "event": "step",
       "guard": "ok",
       "doc": "The mouse is configured. A failing cooperative level is only reported; setup continues.",
-      "src": "io_InitDirectInputMouse.c:147"
+      "src": "io_InitDirectInputMouse.c:146"
     },
     {
       "from": "mouse-device",
@@ -198,7 +198,7 @@
         "io_FormatInputError"
       ],
       "doc": "Event notification or buffer size could not be set.",
-      "src": "io_InitDirectInputMouse.c:148"
+      "src": "io_InitDirectInputMouse.c:147"
     },
     {
       "from": "mouse-config",
@@ -209,7 +209,7 @@
         "io_AcquireKeyboard"
       ],
       "doc": "The keyboard device was created.",
-      "src": "io_InitDirectInputMouse.c:166"
+      "src": "io_InitDirectInputMouse.c:165"
     },
     {
       "from": "mouse-config",
@@ -223,7 +223,7 @@
         "io_FormatInputError"
       ],
       "doc": "The keyboard could not be opened, so the setup fails. io_AcquireKeyboard(1) and the 200, 200 start cursor were already done before the attempt.",
-      "src": "io_InitDirectInputMouse.c:167"
+      "src": "io_InitDirectInputMouse.c:166"
     },
     {
       "from": "keyboard-device",
@@ -231,7 +231,7 @@
       "event": "step",
       "guard": "ok",
       "doc": "The keyboard is set up for the game: data format, cooperative level and event buffer were accepted.",
-      "src": "io_InitDirectInputMouse.c:171"
+      "src": "io_InitDirectInputMouse.c:170"
     },
     {
       "from": "keyboard-device",
@@ -244,7 +244,7 @@
         "io_FormatInputError"
       ],
       "doc": "Data format, cooperative level or buffer size failed. The last two fail without a message.",
-      "src": "io_InitDirectInputMouse.c:182"
+      "src": "io_InitDirectInputMouse.c:181"
     },
     {
       "from": "keyboard-config",
@@ -258,7 +258,7 @@
         "io_BuildKeyTranslateTable"
       ],
       "doc": "Mouse and keyboard now belong to the game and the player's input is read.",
-      "src": "io_InitDirectInputMouse.c:193"
+      "src": "io_InitDirectInputMouse.c:192"
     },
     {
       "from": "acquired",

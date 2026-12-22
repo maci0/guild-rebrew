@@ -192,28 +192,28 @@
         "he_NotifyCrimeRecorded"
       ],
       "doc": "The crime is stored with a new id, the neighbourhood's crime level rises, and every character whose running action of type 0x18 targets the offender (target_id) receives evidence, until gs_AddBeweis fails. When the command has an output buffer, each witness of type 6 or 7 also gets a message naming the offender.",
-      "src": "command.c:5944"
+      "src": "command.c:5949"
     },
     {
       "from": "free",
       "to": "free",
       "event": "add",
       "doc": "All 512 records are in use, so the crime is not recorded.",
-      "src": "command.c:5939"
+      "src": "command.c:5944"
     },
     {
       "from": "active",
       "to": "held",
       "event": "hold",
       "doc": "A trial starts: the crimes of the accused for which the accuser holds evidence are reserved for this trial.",
-      "src": "cm_UpdateStraftatState.c:33"
+      "src": "cm_UpdateStraftatState.c:34"
     },
     {
       "from": "held",
       "to": "active",
       "event": "unhold",
       "doc": "The trial released the crime without a verdict on it, so it is on file again.",
-      "src": "cm_UpdateStraftatState.c:45"
+      "src": "cm_UpdateStraftatState.c:46"
     },
     {
       "from": "active",
@@ -226,7 +226,7 @@
       ],
       "returns": "2",
       "doc": "Ageing: the crime loses one step of life and stays on file because some life is left.",
-      "src": "gs_RemoveStraftat.c:37"
+      "src": "gs_RemoveStraftat.c:38"
     },
     {
       "from": "active",
@@ -242,7 +242,7 @@
       ],
       "returns": "0",
       "doc": "The crime expired or the removal was forced. It is erased: the neighbourhood's crime level drops, all evidence for it is destroyed, and a local player who held evidence is told that it expired unless the removal was forced.",
-      "src": "gs_RemoveStraftat.c:59"
+      "src": "gs_RemoveStraftat.c:60"
     },
     {
       "from": "held",
@@ -255,7 +255,7 @@
       ],
       "returns": "2",
       "doc": "A crime that is being tried also ages, and stays while life is left.",
-      "src": "gs_RemoveStraftat.c:37"
+      "src": "gs_RemoveStraftat.c:38"
     },
     {
       "from": "held",
@@ -268,7 +268,7 @@
       ],
       "returns": "1",
       "doc": "The crime has run out of life but a trial holds it, so ageing cannot erase it. Only a forced removal can.",
-      "src": "gs_RemoveStraftat.c:40"
+      "src": "gs_RemoveStraftat.c:41"
     },
     {
       "from": "held",
@@ -283,7 +283,7 @@
       ],
       "returns": "0",
       "doc": "A forced removal erases the crime even during its trial, together with all evidence for it. Nobody is notified on a forced removal.",
-      "src": "gs_RemoveStraftat.c:59"
+      "src": "gs_RemoveStraftat.c:60"
     },
     {
       "from": "free",
@@ -294,7 +294,7 @@
       ],
       "returns": "3",
       "doc": "A free record has id -1, so no removal request can find it. The caller gets the code for an unknown crime id.",
-      "src": "gs_RemoveStraftat.c:31"
+      "src": "gs_RemoveStraftat.c:32"
     },
     {
       "from": "active",
@@ -304,7 +304,7 @@
         "cm_SendRemoveStraftat"
       ],
       "doc": "The sweep sends a non forced removal for every active crime, which ages it.",
-      "src": "cm_PruneCompletedStraftaten.c:19"
+      "src": "cm_PruneCompletedStraftaten.c:20"
     },
     {
       "from": "held",
@@ -312,7 +312,7 @@
       "event": "prune",
       "guard": "action_running",
       "doc": "The trial is still running, so the sweep leaves the crime alone.",
-      "src": "cm_PruneCompletedStraftaten.c:23"
+      "src": "cm_PruneCompletedStraftaten.c:24"
     },
     {
       "from": "held",
@@ -326,7 +326,7 @@
         "cm_SendRemoveStraftat"
       ],
       "doc": "The trial that held the crime is over, so the sweep has the crime erased with a forced removal.",
-      "src": "cm_PruneCompletedStraftaten.c:24"
+      "src": "cm_PruneCompletedStraftaten.c:25"
     }
   ],
   "notes": [

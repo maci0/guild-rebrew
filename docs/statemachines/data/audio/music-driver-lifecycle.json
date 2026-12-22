@@ -145,7 +145,7 @@
         "msx_OpenDigOutput"
       ],
       "doc": "A driver that did open is left open.",
-      "src": "msx_thread.c:42"
+      "src": "msx_thread.c:44"
     },
     {
       "from": "down",
@@ -159,7 +159,7 @@
         "msx_ReleaseWaveDriver"
       ],
       "doc": "Only the track driver is released. The ambient driver stays open.",
-      "src": "msx_thread.c:46"
+      "src": "msx_thread.c:48"
     },
     {
       "from": "down",
@@ -175,7 +175,7 @@
         "QueryPerformanceFrequency",
         "CreateThread"
       ],
-      "src": "msx_thread.c:49",
+      "src": "msx_thread.c:51",
       "doc": "Both drivers opened and the high resolution timer works. The music thread is started."
     },
     {
@@ -191,7 +191,7 @@
       "calls": [
         "msx_ShutdownDrivers"
       ],
-      "src": "msx_thread.c:18",
+      "src": "msx_thread.c:19",
       "doc": "The high resolution timer failed inside the thread. The thread shuts the music system down itself."
     },
     {
@@ -207,14 +207,14 @@
         "msx_UpdateTracks",
         "LeaveCriticalSection"
       ],
-      "src": "msx_thread.c:23",
+      "src": "msx_thread.c:24",
       "doc": "More than 50 ms have passed since the last update, so all music tracks are advanced once (fades, queue, end of piece)."
     },
     {
       "from": "running",
       "to": "running",
       "event": "wake",
-      "src": "msx_thread.c:26",
+      "src": "msx_thread.c:27",
       "doc": "Less than 50 ms have passed. The thread only sleeps 23 ms."
     },
     {
@@ -230,7 +230,7 @@
         "msx_CloseAllStreams",
         "msx_ReleaseWaveDriver"
       ],
-      "src": "msx_ShutdownDrivers.c:10",
+      "src": "msx_ShutdownDrivers.c:11",
       "doc": "The game closes the music system: all streams are closed and both drivers released."
     },
     {
@@ -246,7 +246,7 @@
         "msx_CloseAllStreams",
         "msx_ReleaseWaveDriver"
       ],
-      "src": "msx_ShutdownDrivers.c:10",
+      "src": "msx_ShutdownDrivers.c:11",
       "doc": "Shutdown after a failed start releases whatever driver is still open."
     },
     {
@@ -256,7 +256,7 @@
       "calls": [
         "DeleteCriticalSection"
       ],
-      "src": "msx_thread.c:28",
+      "src": "msx_thread.c:29",
       "doc": "The thread notices the stop flag, removes the track lock and ends."
     }
   ],

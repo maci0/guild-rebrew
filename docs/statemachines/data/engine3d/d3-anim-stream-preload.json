@@ -109,7 +109,7 @@
       "event": "preload",
       "guard": "!valid",
       "doc": "Without a path or without a mesh on the object there is nothing to attach to, so the request is dropped.",
-      "src": "PreloadAnim.c:24"
+      "src": "PreloadAnim.c:25"
     },
     {
       "from": "idle",
@@ -117,7 +117,7 @@
       "event": "preload",
       "guard": "cached",
       "doc": "The stream was loaded earlier and is reused.",
-      "src": "PreloadAnim.c:25"
+      "src": "PreloadAnim.c:26"
     },
     {
       "from": "idle",
@@ -131,14 +131,14 @@
         "d3_LoadAnimStream"
       ],
       "doc": "First use: the .baf file is read into the animation cache.",
-      "src": "PreloadAnim.c:26"
+      "src": "PreloadAnim.c:27"
     },
     {
       "from": "idle",
       "to": "idle",
       "event": "preload",
       "doc": "The low poly preload skips a name whose file cannot be loaded and goes on with the next name.",
-      "src": "d3_PreloadLowPolyAnims.c:38"
+      "src": "d3_PreloadLowPolyAnims.c:33"
     },
     {
       "from": "ready",
@@ -148,7 +148,7 @@
         "d3_AttachAnimationToContext"
       ],
       "doc": "The animation is put on the model with queue = 1, which also leaves it in memory for later. PreloadAnim uses layer 0x10 and loop = 1; the matching variant uses loop = 1, mode from motion record +0xc0 and layer 0x10 only for mode 1 (else 0); the low poly variant uses layer 8 and loop = 0 (option bytes at 0x00404beb-0x00404c06).",
-      "src": "PreloadAnim.c:35"
+      "src": "PreloadAnim.c:36"
     },
     {
       "from": "attached",
@@ -158,14 +158,14 @@
         "d3_RemoveObjectAnimation"
       ],
       "doc": "Preloading only wanted the side effects of attaching, so the animation is taken off the model at once. The player never sees it play.",
-      "src": "PreloadAnim.c:36"
+      "src": "PreloadAnim.c:37"
     },
     {
       "from": "attached",
       "to": "playing",
       "event": "keep",
       "doc": "The matching variant keeps the animation. With random_start the slot's current frame is set to rand() modulo (frame count - 1) and the next frame to that plus one.",
-      "src": "d3_AttachMatchingAnimation.c:53"
+      "src": "d3_AttachMatchingAnimation.c:54"
     }
   ],
   "notes": [

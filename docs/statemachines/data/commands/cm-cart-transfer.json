@@ -107,14 +107,14 @@
         "he_StartHandlungSearch",
         "he_fn_Handlung"
       ],
-      "src": "cm_DispatchCartTransfer.c:47",
+      "src": "cm_DispatchCartTransfer.c:48",
       "doc": "The player sends a cart from one building to another."
     },
     {
       "from": "cancel",
       "to": "vetoed",
       "guard": "!allowed",
-      "src": "cm_DispatchCartTransfer.c:51",
+      "src": "cm_DispatchCartTransfer.c:52",
       "doc": "The tutorial script refuses the destination."
     },
     {
@@ -124,7 +124,7 @@
         "gm_AddTime",
         "cm_SendCopyEntityData"
       ],
-      "src": "cm_DispatchCartTransfer.c:64",
+      "src": "cm_DispatchCartTransfer.c:65",
       "doc": "The trip is allowed, so the cart gets its transport order."
     },
     {
@@ -139,39 +139,39 @@
         "gm_CalcEscortCost",
         "cm_RequestTransferCurrencyNoKill"
       ],
-      "src": "cm_DispatchCartTransfer.c:68",
+      "src": "cm_DispatchCartTransfer.c:69",
       "doc": "The cart has escorts, which cost money by cart value and number of guards."
     },
     {
       "from": "requested",
       "to": "free",
-      "src": "cm_DispatchCartTransfer.c:75",
+      "src": "cm_DispatchCartTransfer.c:76",
       "doc": "The cart travels without guards, so there is nothing to pay."
     },
     {
       "from": "paid",
       "to": "idle",
       "event": "return",
-      "src": "cm_DispatchCartTransfer.c:79",
+      "src": "cm_DispatchCartTransfer.c:80",
       "doc": "The caller learns the escort fee, or 0."
     },
     {
       "from": "free",
       "to": "idle",
       "event": "return",
-      "src": "cm_DispatchCartTransfer.c:79",
+      "src": "cm_DispatchCartTransfer.c:80",
       "doc": "The caller learns the escort fee, or 0."
     },
     {
       "from": "vetoed",
       "to": "idle",
       "event": "return",
-      "src": "cm_DispatchCartTransfer.c:79",
+      "src": "cm_DispatchCartTransfer.c:80",
       "doc": "The caller learns the escort fee, or 0."
     }
   ],
   "notes": [
-    "For the local player the function also calls d2_DispatchTutorialInput(0x24, dest, 0, 0) (cm_DispatchCartTransfer.c:75-77).",
+    "For the local player the function also calls d2_DispatchTutorialInput(0x24, dest, 0, 0) (cm_DispatchCartTransfer.c:76-78).",
     "The escort count is also stored in cm_LastCartEscortCount.",
     "cm_SendCopyEntityData is an inherited name. Here it sends an action message."
   ]

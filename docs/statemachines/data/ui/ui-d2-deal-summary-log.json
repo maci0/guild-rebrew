@@ -71,7 +71,7 @@
         "d2_SetFormVisibility"
       ],
       "doc": "A pending row with targets: each building is listed with text 0x406d (with owner) or 0x406c (city owned), and wording 0x4071, 0x4072 or 0x4073 by hit kind and strength. The row is marked done with -1.",
-      "src": "d2_UpdateDealSummaryLog.c:58"
+      "src": "d2_UpdateDealSummaryLog.c:59"
     },
     {
       "from": "*",
@@ -83,7 +83,7 @@
         "d2_SetFormVisibility"
       ],
       "doc": "A pending row without any target: text 0x406e is shown and the row is marked done.",
-      "src": "d2_UpdateDealSummaryLog.c:91"
+      "src": "d2_UpdateDealSummaryLog.c:92"
     },
     {
       "from": "shown",
@@ -94,27 +94,27 @@
         "d2_SetFormVisibility"
       ],
       "doc": "Nothing is pending at the next refresh, so the box is hidden.",
-      "src": "d2_UpdateDealSummaryLog.c:100"
+      "src": "d2_UpdateDealSummaryLog.c:101"
     },
     {
       "from": "hidden",
       "to": "hidden",
       "event": "update",
       "doc": "No shot result is waiting, so the box stays hidden.",
-      "src": "d2_UpdateDealSummaryLog.c:48"
+      "src": "d2_UpdateDealSummaryLog.c:49"
     },
     {
       "from": "shown",
       "to": "shown",
       "event": "update",
       "doc": "The refresh interval has not passed, the text stays.",
-      "src": "d2_UpdateDealSummaryLog.c:48"
+      "src": "d2_UpdateDealSummaryLog.c:49"
     }
   ],
   "notes": [
     "The table name d2_KanoneHitTable and the function name disagree on what is listed (hits or deals). Wording follows the table name and the text selection by a float threshold of 25.0, which fits damage. Treat the game meaning as likely, not proven.",
     "Wording: entry kind 1 with value above 25.0 uses 0x4073, kind 1 otherwise 0x4072, other kinds 0x4071.",
     "d2_DealSummaryDirty is set while a pending row is processed and cleared before every return.",
-    "Other writers of the row state: d2_OnKanoneSlotUpdate copies a received record into row record->index (d2_OnKanoneSlotUpdate.c:20), which makes the row pending when its state field equals that index; d2_RunKanoneUI sets all three rows to -1 when the screen opens and again after every shot (d2_RunKanoneUI.c:318-320 and 349-351), so results not yet shown are dropped when the player fires again."
+    "Other writers of the row state: d2_OnKanoneSlotUpdate copies a received record into row record->index (d2_OnKanoneSlotUpdate.c:20), which makes the row pending when its state field equals that index; d2_RunKanoneUI sets all three rows to -1 when the screen opens and again after every shot (d2_RunKanoneUI.c:317-319 and 348-350), so results not yet shown are dropped when the player fires again."
   ]
 }

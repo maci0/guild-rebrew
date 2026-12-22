@@ -131,7 +131,7 @@
         "counted = 0",
         "action = 0"
       ],
-      "src": "ai_CollectBuildingGoodsPlan.c:86",
+      "src": "ai_CollectBuildingGoodsPlan.c:87",
       "doc": "Every pass starts from a fresh row without marks."
     },
     {

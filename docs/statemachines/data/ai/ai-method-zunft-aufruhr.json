@@ -203,7 +203,7 @@
         "ret = 0",
         "run_ret = 0"
       ],
-      "src": "ai_StartZunftAufruhr.c:47",
+      "src": "ai_StartZunftAufruhr.c:49",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -214,7 +214,7 @@
         "ret = 0",
         "run_ret = 0"
       ],
-      "src": "ai_StartZunftAufruhr.c:47",
+      "src": "ai_StartZunftAufruhr.c:49",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -225,7 +225,7 @@
         "ret = 0",
         "run_ret = 0"
       ],
-      "src": "ai_StartZunftAufruhr.c:47",
+      "src": "ai_StartZunftAufruhr.c:49",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -236,7 +236,7 @@
         "ret = 0",
         "run_ret = 0"
       ],
-      "src": "ai_StartZunftAufruhr.c:47",
+      "src": "ai_StartZunftAufruhr.c:49",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -247,14 +247,14 @@
         "ret = 0",
         "run_ret = 0"
       ],
-      "src": "ai_StartZunftAufruhr.c:47",
+      "src": "ai_StartZunftAufruhr.c:49",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
       "from": "selected",
       "to": "r-type",
       "event": "run",
-      "src": "ai_RunZunftAufruhr.c:6",
+      "src": "ai_RunZunftAufruhr.c:7",
       "doc": "The decision loop executes the stored method for the entity."
     },
     {
@@ -262,13 +262,13 @@
       "to": "rejected",
       "guard": "busy != 0 || a1 != 0",
       "returns": "0",
-      "src": "ai_StartZunftAufruhr.c:56",
+      "src": "ai_StartZunftAufruhr.c:58",
       "doc": "Only the top-level decision loop may start this method. A nested request from another method is refused."
     },
     {
       "from": "c-top",
       "to": "c-rank",
-      "src": "ai_StartZunftAufruhr.c:56",
+      "src": "ai_StartZunftAufruhr.c:58",
       "doc": "The call is top-level, so the actor checks its guild rank."
     },
     {
@@ -279,7 +279,7 @@
         "amt_CanUpgradeBuildingTier2"
       ],
       "returns": "0",
-      "src": "ai_StartZunftAufruhr.c:62",
+      "src": "ai_StartZunftAufruhr.c:64",
       "doc": "The actor's guild rank is too low."
     },
     {
@@ -288,7 +288,7 @@
       "calls": [
         "amt_CanUpgradeBuildingTier2"
       ],
-      "src": "ai_StartZunftAufruhr.c:62",
+      "src": "ai_StartZunftAufruhr.c:64",
       "doc": "The rank is sufficient. Next is the price."
     },
     {
@@ -300,7 +300,7 @@
         "gm_GetSeasonTreasury"
       ],
       "returns": "0",
-      "src": "ai_StartZunftAufruhr.c:66",
+      "src": "ai_StartZunftAufruhr.c:68",
       "doc": "The riot would cost more than the actor is willing to spend."
     },
     {
@@ -310,7 +310,7 @@
         "gm_CalcPersonWealth",
         "gm_GetSeasonTreasury"
       ],
-      "src": "ai_StartZunftAufruhr.c:66",
+      "src": "ai_StartZunftAufruhr.c:68",
       "doc": "The actor can afford it and looks for a target."
     },
     {
@@ -322,7 +322,7 @@
         "gm_RandomMod"
       ],
       "returns": "0",
-      "src": "ai_StartZunftAufruhr.c:72",
+      "src": "ai_StartZunftAufruhr.c:74",
       "doc": "No suitable target exists among the entities the actor knows, so the plan is dropped."
     },
     {
@@ -332,7 +332,7 @@
         "ai_FindEntityInFavorRange",
         "gm_RandomMod"
       ],
-      "src": "ai_StartZunftAufruhr.c:72",
+      "src": "ai_StartZunftAufruhr.c:74",
       "doc": "A target id was found and is now resolved to its record."
     },
     {
@@ -343,7 +343,7 @@
         "gm_ResolveEntityById"
       ],
       "returns": "0",
-      "src": "ai_StartZunftAufruhr.c:76",
+      "src": "ai_StartZunftAufruhr.c:78",
       "doc": "The target no longer exists."
     },
     {
@@ -352,7 +352,7 @@
       "calls": [
         "gm_ResolveEntityById"
       ],
-      "src": "ai_StartZunftAufruhr.c:76",
+      "src": "ai_StartZunftAufruhr.c:78",
       "doc": "The target exists. The actor checks that someone belongs to it."
     },
     {
@@ -360,7 +360,7 @@
       "to": "rejected",
       "guard": "members == 0",
       "returns": "0",
-      "src": "ai_StartZunftAufruhr.c:85",
+      "src": "ai_StartZunftAufruhr.c:87",
       "doc": "Nobody belongs to the target, so a riot would hit no one."
     },
     {
@@ -371,7 +371,7 @@
         "ret = 0x37"
       ],
       "doc": "The character will stir up a riot at the chosen building, where people work who can riot. out = {type 4, +4 target id, +0x10 cost}.",
-      "src": "ai_StartZunftAufruhr.c:88"
+      "src": "ai_StartZunftAufruhr.c:90"
     },
     {
       "from": "r-type",
@@ -385,13 +385,13 @@
       ],
       "returns": "0x37",
       "doc": "Message {2, target id, cost}.",
-      "src": "ai_RunZunftAufruhr.c:11"
+      "src": "ai_RunZunftAufruhr.c:12"
     },
     {
       "from": "r-type",
       "to": "run-failed",
       "returns": "0",
-      "src": "ai_RunZunftAufruhr.c:17",
+      "src": "ai_RunZunftAufruhr.c:18",
       "doc": "The stored request is not a riot target, so nothing is done."
     }
   ],

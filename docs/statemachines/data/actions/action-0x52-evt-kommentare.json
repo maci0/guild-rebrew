@@ -65,14 +65,14 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunAction0x52.c:11",
+      "src": "he_RunAction0x52.c:12",
       "doc": "The 24 hours are over and the marker disappears. Code that looked for it (the hover tooltip) no longer finds it."
     },
     {
       "from": "s0",
       "to": "sm2",
       "event": "cancel",
-      "src": "he_CancelInvalidBuildingAction.c:74",
+      "src": "he_CancelInvalidBuildingAction.c:75",
       "doc": "The owner of this action no longer exists or its entity slot was reused. The framework marks the action as cancelled so the handler can clean up. Kind 0x52 is not checked for a dead owner."
     },
     {
@@ -82,7 +82,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunAction0x52.c:11",
+      "src": "he_RunAction0x52.c:12",
       "doc": "The action is over. Its record is released and the slot can be reused."
     }
   ],

@@ -114,7 +114,7 @@
         "d2_ShowPrivilegien"
       ],
       "doc": "The player clicked the title button and sees the privileges of the current title.",
-      "src": "main_RunFrameLoop.c:531"
+      "src": "main_RunFrameLoop.c:666"
     },
     {
       "from": "idle",
@@ -125,7 +125,7 @@
         "d2_RunPlayerRankingDialog"
       ],
       "doc": "The player clicked the ranking button and sees how the dynasties compare.",
-      "src": "main_RunFrameLoop.c:534"
+      "src": "main_RunFrameLoop.c:686"
     },
     {
       "from": "idle",
@@ -136,7 +136,7 @@
         "d2_ShowInventoryDialog"
       ],
       "doc": "The player clicked the inventory button and sees the carried items.",
-      "src": "main_RunFrameLoop.c:537"
+      "src": "main_RunFrameLoop.c:689"
     },
     {
       "from": "idle",
@@ -147,7 +147,7 @@
         "d2_OpenPlayerStats"
       ],
       "doc": "The player clicked the statistics button and sees the own character's values.",
-      "src": "main_RunFrameLoop.c:540"
+      "src": "main_RunFrameLoop.c:692"
     },
     {
       "from": "idle",
@@ -158,7 +158,7 @@
         "d2_RunMessageFilterDialog"
       ],
       "doc": "The player clicked the filter button and chooses which messages are shown.",
-      "src": "main_RunFrameLoop.c:543"
+      "src": "main_RunFrameLoop.c:695"
     },
     {
       "from": "idle",
@@ -169,7 +169,7 @@
         "d2_RunStadtStatistikDialog"
       ],
       "doc": "The player clicked the town button and sees the town statistics.",
-      "src": "main_RunFrameLoop.c:546"
+      "src": "main_RunFrameLoop.c:698"
     },
     {
       "from": "idle",
@@ -180,7 +180,7 @@
         "d2_RunStammbaumDialog"
       ],
       "doc": "The player clicked the family tree button and sees the dynasty's ancestors and children.",
-      "src": "main_RunFrameLoop.c:549"
+      "src": "main_RunFrameLoop.c:702"
     },
     {
       "from": "idle",
@@ -191,63 +191,63 @@
         "d2_ShowStatusBanner"
       ],
       "doc": "There is no local player slot (0xffff) or the player's character is dead or dying (byte +8 is 0), and one of the six other HUD buttons was clicked, so the banner appears. The message filter button is not in that list, so it does nothing.",
-      "src": "main_RunFrameLoop.c:561"
+      "src": "main_RunFrameLoop.c:714"
     },
     {
       "from": "privileges",
       "to": "idle",
       "event": "done",
       "doc": "The privileges dialog was closed.",
-      "src": "main_RunFrameLoop.c:532"
+      "src": "main_RunFrameLoop.c:667"
     },
     {
       "from": "ranking",
       "to": "idle",
       "event": "done",
       "doc": "The ranking dialog was closed.",
-      "src": "main_RunFrameLoop.c:535"
+      "src": "main_RunFrameLoop.c:687"
     },
     {
       "from": "inventory",
       "to": "idle",
       "event": "done",
       "doc": "The inventory dialog was closed.",
-      "src": "main_RunFrameLoop.c:538"
+      "src": "main_RunFrameLoop.c:690"
     },
     {
       "from": "player-stats",
       "to": "idle",
       "event": "done",
       "doc": "The statistics dialog was closed.",
-      "src": "main_RunFrameLoop.c:541"
+      "src": "main_RunFrameLoop.c:693"
     },
     {
       "from": "message-filter",
       "to": "idle",
       "event": "done",
       "doc": "The message filter dialog was closed.",
-      "src": "main_RunFrameLoop.c:544"
+      "src": "main_RunFrameLoop.c:696"
     },
     {
       "from": "city-stats",
       "to": "idle",
       "event": "done",
       "doc": "The town statistics dialog was closed.",
-      "src": "main_RunFrameLoop.c:547"
+      "src": "main_RunFrameLoop.c:699"
     },
     {
       "from": "family-tree",
       "to": "idle",
       "event": "done",
       "doc": "The family tree dialog was closed.",
-      "src": "main_RunFrameLoop.c:550"
+      "src": "main_RunFrameLoop.c:703"
     },
     {
       "from": "banner",
       "to": "idle",
       "event": "done",
       "doc": "The banner was shown; the frame continues.",
-      "src": "main_RunFrameLoop.c:564"
+      "src": "main_RunFrameLoop.c:717"
     }
   ],
   "notes": [

@@ -121,7 +121,7 @@
         "he_FreeAction"
       ],
       "doc": "The patient no longer exists, so the treatment is dropped without a message.",
-      "src": "he_RunHeilen.c:31"
+      "src": "he_RunHeilen.c:32"
     },
     {
       "from": "s0",
@@ -139,7 +139,7 @@
         "gm_AddTime"
       ],
       "doc": "Heal, reduce the budget, schedule the next call 10 minutes later and store now in +0x60.",
-      "src": "he_RunHeilen.c:37"
+      "src": "he_RunHeilen.c:38"
     },
     {
       "from": "s0",
@@ -147,7 +147,7 @@
       "event": "tick",
       "guard": "patient_found && (budget <= 0 || step + health >= 100)",
       "doc": "Budget used up or patient would be fully healed: action_state++. No heal is applied in this call.",
-      "src": "he_RunHeilen.c:43"
+      "src": "he_RunHeilen.c:44"
     },
     {
       "from": "s1",
@@ -160,7 +160,7 @@
         "he_FreeAction"
       ],
       "doc": "The patient or the building is gone, so the record is freed without the result message.",
-      "src": "he_RunHeilen.c:51"
+      "src": "he_RunHeilen.c:52"
     },
     {
       "from": "s1",
@@ -177,7 +177,7 @@
         "he_FreeAction"
       ],
       "doc": "The treatment is over, the patient may leave and the house is told. he_AssignActionSlot(building, 0, patient, 0) releases the patient from the action; message 0x5f2; free.",
-      "src": "he_RunHeilen.c:66"
+      "src": "he_RunHeilen.c:67"
     },
     {
       "from": "ending",
@@ -189,27 +189,27 @@
         "he_FreeAction"
       ],
       "doc": "If the patient exists, he_AssignActionSlot(0, 0, patient, 0) clears its action slot; then free.",
-      "src": "he_RunHeilen.c:78"
+      "src": "he_RunHeilen.c:79"
     },
     {
       "from": "s0",
       "to": "ending",
       "event": "cancel",
       "doc": "The treatment is broken off; the health gained so far stays. Other code writes -1 or -2.",
-      "src": "he_RunHeilen.c:68"
+      "src": "he_RunHeilen.c:69"
     },
     {
       "from": "s1",
       "to": "ending",
       "event": "cancel",
       "doc": "The finished treatment is cancelled before the house is told. Other code writes -1 or -2.",
-      "src": "he_RunHeilen.c:68"
+      "src": "he_RunHeilen.c:69"
     }
   ],
   "notes": [
     "The time now + 400 that he_StartHeilen stores at +0xb4 is not read by he_RunHeilen.",
     "The budget is compared as unsigned and reduced by a float step, so it can wrap below zero in the native code; the simulator uses signed arithmetic and treats budget <= 0 as used up.",
-    "Other action_state values return without effect (he_RunHeilen.c:75).",
+    "Other action_state values return without effect (he_RunHeilen.c:76).",
     "he_RunHeilen.c carries only the GOLDDETL address annotation; functions.tsv lists GOLD 0x005658c0, GOLDDETL 0x00553c30 and GOLDTL 0x0056dc30, all RELOC."
   ]
 }

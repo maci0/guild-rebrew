@@ -110,7 +110,7 @@
         "frames++"
       ],
       "doc": "One more frame was drawn and counts towards the frame rate.",
-      "src": "main_RunFrameLoop.c:568"
+      "src": "main_RunFrameLoop.c:721"
     },
     {
       "from": "sampling",
@@ -121,7 +121,7 @@
         "frames = 0"
       ],
       "doc": "The count since the last sample becomes the current frame rate.",
-      "src": "main_SampleFrameCounter.c:11"
+      "src": "main_SampleFrameCounter.c:12"
     },
     {
       "from": "sampling",
@@ -131,7 +131,7 @@
         "tb_CloseFunction"
       ],
       "doc": "The callback is removed during shutdown (called from main_ShutdownGameModules).",
-      "src": "main_CloseFrameRateTimer.c:15"
+      "src": "main_CloseFrameRateTimer.c:16"
     }
   ],
   "notes": [

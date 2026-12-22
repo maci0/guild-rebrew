@@ -86,7 +86,7 @@
       "calls": [
         "cut_FindLowestIdFlaggedCutscene"
       ],
-      "src": "cut_RunPendingCutscenes.c:24",
+      "src": "cut_RunPendingCutscenes.c:25",
       "doc": "The round ends and waiting events are looked for."
     },
     {
@@ -98,7 +98,7 @@
         "cm_AppendCommandSyncField",
         "cm_SendSetAttribute"
       ],
-      "src": "cut_RunPendingCutscenes.c:35",
+      "src": "cut_RunPendingCutscenes.c:36",
       "doc": "Nothing is left to show."
     },
     {
@@ -109,7 +109,7 @@
         "cut_IsParticipant",
         "cut_ExecuteCutscene"
       ],
-      "src": "cut_RunPendingCutscenes.c:26",
+      "src": "cut_RunPendingCutscenes.c:27",
       "doc": "The player takes part in this event, so it is shown."
     },
     {
@@ -123,7 +123,7 @@
         "cut_FreeCutscene",
         "cut_FindLowestIdFlaggedCutscene"
       ],
-      "src": "cut_RunPendingCutscenes.c:32",
+      "src": "cut_RunPendingCutscenes.c:33",
       "doc": "The event concerns somebody else and is deleted unseen."
     },
     {
@@ -138,7 +138,7 @@
         "cut_FreeCutscene",
         "cut_FindLowestIdFlaggedCutscene"
       ],
-      "src": "cut_RunPendingCutscenes.c:30",
+      "src": "cut_RunPendingCutscenes.c:31",
       "doc": "The event is over, its entry is released and the next one follows."
     }
   ]

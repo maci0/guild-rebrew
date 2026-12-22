@@ -106,7 +106,7 @@
       ],
       "returns": "0",
       "doc": "No recipient or not a goods order.",
-      "src": "ai_RunBuyObject.c:57",
+      "src": "ai_RunBuyObject.c:58",
       "calls": [
         "gm_FindRecordById",
         "gm_SearchTable67",
@@ -123,7 +123,7 @@
       ],
       "returns": "0",
       "doc": "The guild purchase has nobody to pay for it.",
-      "src": "ai_RunBuyObject.c:66",
+      "src": "ai_RunBuyObject.c:67",
       "calls": [
         "gm_GetSeasonPrice",
         "gm_ResolveEntityById"
@@ -145,7 +145,7 @@
       ],
       "returns": "0x39",
       "doc": "The purchase is part of a guild house upgrade.",
-      "src": "ai_RunBuyObject.c:63"
+      "src": "ai_RunBuyObject.c:64"
     },
     {
       "from": "*",
@@ -160,7 +160,7 @@
       ],
       "returns": "0x0b",
       "doc": "The character buys the item it needs.",
-      "src": "ai_RunBuyObject.c:73"
+      "src": "ai_RunBuyObject.c:74"
     }
   ],
   "notes": [

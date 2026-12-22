@@ -117,7 +117,7 @@
     "gm_QueryEntities"
    ],
    "doc": "The game calls the function, which starts this dialog.",
-   "src": "d2_RunBuergerrechtDialog.c:65"
+   "src": "d2_RunBuergerrechtDialog.c:66"
   },
   {
    "from": "check",
@@ -129,7 +129,7 @@
     "d3_EndCameraAndUiMode"
    ],
    "doc": "The player owns too little, so only a refusal message appears.",
-   "src": "d2_RunBuergerrechtDialog.c:68"
+   "src": "d2_RunBuergerrechtDialog.c:69"
   },
   {
    "from": "check",
@@ -140,14 +140,14 @@
     "d2_CenterDialogWindows"
    ],
    "doc": "The town hall shows the offer with its price.",
-   "src": "d2_RunBuergerrechtDialog.c:76"
+   "src": "d2_RunBuergerrechtDialog.c:77"
   },
   {
    "from": "open",
    "to": "pay",
    "event": "click-accept",
    "doc": "The player agrees to buy the citizenship.",
-   "src": "d2_RunBuergerrechtDialog.c:87"
+   "src": "d2_RunBuergerrechtDialog.c:88"
   },
   {
    "from": "pay",
@@ -169,7 +169,7 @@
     "d2_ShowModalMessageBox"
    ],
    "doc": "Sends message type 0x69 for the buyer and for the other entities of type 6 or 7 (slots 0 to 767, at most gm_PlayerCount of them), moves 0x3e80 (slot kind 0) from the player to the town hall entity and clears mask 0x4000 in the flags at +0x1c8. Confirmation text 0x19ff and tutorial input 0x2e follow.",
-   "src": "d2_RunBuergerrechtDialog.c:87"
+   "src": "d2_RunBuergerrechtDialog.c:88"
   },
   {
    "from": "pay",
@@ -179,14 +179,14 @@
     "d2_ShowModalMessageBox"
    ],
    "doc": "The player holds less than 0x3e80 of the town currency. gm_CheckEntityStock shows text 0x75 (not enough money) and the dialog closes without a purchase.",
-   "src": "d2_RunBuergerrechtDialog.c:181"
+   "src": "d2_RunBuergerrechtDialog.c:221"
   },
   {
    "from": "open",
    "to": "closed",
    "event": "click-other",
    "doc": "The player declines with another button.",
-   "src": "d2_RunBuergerrechtDialog.c:181"
+   "src": "d2_RunBuergerrechtDialog.c:221"
   },
   {
    "from": "open",
@@ -197,7 +197,7 @@
     "d3_EndCameraAndUiMode"
    ],
    "doc": "The player right clicks, which dismisses the dialog.",
-   "src": "d2_RunBuergerrechtDialog.c:83"
+   "src": "d2_RunBuergerrechtDialog.c:84"
   }
  ],
  "notes": [

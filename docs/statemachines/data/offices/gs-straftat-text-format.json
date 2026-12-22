@@ -129,35 +129,35 @@
         "ret = 0"
       ],
       "doc": "The charge is routed by its kind.",
-      "src": "gs_FormatStraftatText.c:13"
+      "src": "gs_FormatStraftatText.c:14"
     },
     {
       "from": "route",
       "to": "low",
       "guard": "kind < 9",
       "doc": "The charge is a minor offence (kinds 0 to 8).",
-      "src": "gs_FormatStraftatText.c:13"
+      "src": "gs_FormatStraftatText.c:14"
     },
     {
       "from": "route",
       "to": "mid",
       "guard": "kind < 0x11",
       "doc": "An offence of the middle range.",
-      "src": "gs_FormatStraftatText.c:16"
+      "src": "gs_FormatStraftatText.c:17"
     },
     {
       "from": "route",
       "to": "high",
       "guard": "kind < 0x1d",
       "doc": "The charge is a serious crime (kinds 0x11 to 0x1c).",
-      "src": "gs_FormatStraftatText.c:19"
+      "src": "gs_FormatStraftatText.c:20"
     },
     {
       "from": "route",
       "to": "done",
       "returns": "0",
       "doc": "An unknown kind writes nothing and returns 0.",
-      "src": "gs_FormatStraftatText.c:22"
+      "src": "gs_FormatStraftatText.c:23"
     },
     {
       "from": "low",
@@ -169,7 +169,7 @@
       ],
       "returns": "1",
       "doc": "Kind 2. The sentence takes the culprit and a second text chosen from the record value at +0x1d, with base 0x13f9 when the dword at +4 is below 0x75 and 0x13fb otherwise.",
-      "src": "gs_FormatStraftatTextLow.c:36"
+      "src": "gs_FormatStraftatTextLow.c:37"
     },
     {
       "from": "low",
@@ -181,7 +181,7 @@
       ],
       "returns": "1",
       "doc": "Kind 3. The sentence names only the culprit.",
-      "src": "gs_FormatStraftatTextLow.c:44"
+      "src": "gs_FormatStraftatTextLow.c:45"
     },
     {
       "from": "low",
@@ -193,7 +193,7 @@
       ],
       "returns": "1",
       "doc": "Kind 4. The sentence names culprit and victim.",
-      "src": "gs_FormatStraftatTextLow.c:47"
+      "src": "gs_FormatStraftatTextLow.c:48"
     },
     {
       "from": "low",
@@ -205,14 +205,14 @@
       ],
       "returns": "1",
       "doc": "Kind 8. The sentence names only the culprit.",
-      "src": "gs_FormatStraftatTextLow.c:50"
+      "src": "gs_FormatStraftatTextLow.c:51"
     },
     {
       "from": "low",
       "to": "done",
       "returns": "0",
       "doc": "No charge exists for this kind. The buffer gets the German sentence 'Hm, das ist doch nicht verboten' (that is not forbidden).",
-      "src": "gs_FormatStraftatTextLow.c:53"
+      "src": "gs_FormatStraftatTextLow.c:54"
     },
     {
       "from": "mid",
@@ -224,7 +224,7 @@
       ],
       "returns": "1",
       "doc": "Kind 0xe. The sentence names culprit, then victim.",
-      "src": "gs_FormatStraftatTextMid.c:34"
+      "src": "gs_FormatStraftatTextMid.c:35"
     },
     {
       "from": "mid",
@@ -236,14 +236,14 @@
       ],
       "returns": "1",
       "doc": "Kind 0x10. The sentence names victim, then culprit.",
-      "src": "gs_FormatStraftatTextMid.c:37"
+      "src": "gs_FormatStraftatTextMid.c:38"
     },
     {
       "from": "mid",
       "to": "done",
       "returns": "0",
       "doc": "No charge exists for this kind. The same fallback sentence is written.",
-      "src": "gs_FormatStraftatTextMid.c:40"
+      "src": "gs_FormatStraftatTextMid.c:41"
     },
     {
       "from": "high",
@@ -253,7 +253,7 @@
       ],
       "returns": "0",
       "doc": "Each kind from 0x11 to 0x1c has its own sentence, five text ids apart. Kinds 0x11, 0x12 and 0x1b name only the culprit, 0x13, 0x16 and 0x19 name the victim first, the others the culprit first. Kind 0x18 also names a building and orders its arguments by game language.",
-      "src": "gs_FormatStraftatTextHigh.c:39"
+      "src": "gs_FormatStraftatTextHigh.c:40"
     }
   ],
   "notes": [

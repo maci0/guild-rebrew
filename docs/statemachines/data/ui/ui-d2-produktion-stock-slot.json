@@ -139,7 +139,7 @@
         "gm_GetMsgField"
       ],
       "doc": "The ware grid sync also claims the first free slot for a new stored ware type and fills x2c (capacity times the item's field +0x1c, shifted right by 2), x30 and x34 at once.",
-      "src": "d2_SyncWareProduktionSlotGrid.c:73"
+      "src": "d2_SyncWareProduktionSlotGrid.c:257"
     },
     {
       "from": "claimed",
@@ -153,7 +153,7 @@
         "gm_QueryEntities"
       ],
       "doc": "The type is no longer in storage: x0 is cleared.",
-      "src": "d2_SyncWareProduktionSlotGrid.c:119"
+      "src": "d2_SyncWareProduktionSlotGrid.c:303"
     },
     {
       "from": "claimed",
@@ -169,7 +169,7 @@
         "gm_GetMsgField"
       ],
       "doc": "The type is still stored: the sync refreshes x2c, x30 and x34.",
-      "src": "d2_SyncWareProduktionSlotGrid.c:81"
+      "src": "d2_SyncWareProduktionSlotGrid.c:265"
     },
     {
       "from": "claimed",
@@ -179,7 +179,7 @@
         "pending = 0"
       ],
       "doc": "Dialog setup clears all 16 slots and sets their element ids to -1.",
-      "src": "d2_ResetBuildingUiSlots.c:88"
+      "src": "d2_ResetBuildingUiSlots.c:89"
     }
   ],
   "notes": [

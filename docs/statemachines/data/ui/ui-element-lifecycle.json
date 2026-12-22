@@ -188,21 +188,21 @@
       "to": "live",
       "event": "set-font",
       "doc": "The font is stored in the control and, for a window (0x40) or an input field (0x41), also in the window or field record it stands for.",
-      "src": "d2_AssignElementFont.c:15"
+      "src": "d2_AssignElementFont.c:16"
     },
     {
       "from": "live",
       "to": "destroy-route",
       "event": "destroy",
       "doc": "A used control is being removed from the screen.",
-      "src": "d2_DestroyGuiElement.c:65"
+      "src": "d2_DestroyGuiElement.c:66"
     },
     {
       "from": "free",
       "to": "free",
       "event": "destroy",
       "doc": "Destroying an unused slot does nothing.",
-      "src": "d2_DestroyGuiElement.c:62"
+      "src": "d2_DestroyGuiElement.c:63"
     },
     {
       "from": "destroy-route",
@@ -215,7 +215,7 @@
         "m_FreeTracked"
       ],
       "doc": "Kind 0x43 owns a heap block in its data field, which is freed.",
-      "src": "d2_DestroyGuiElement.c:66"
+      "src": "d2_DestroyGuiElement.c:67"
     },
     {
       "from": "destroy-route",
@@ -229,7 +229,7 @@
         "d2_DecrementRefcount"
       ],
       "doc": "The animation playback slot is given back.",
-      "src": "d2_DestroyGuiElement.c:71"
+      "src": "d2_DestroyGuiElement.c:72"
     },
     {
       "from": "destroy-route",
@@ -242,7 +242,7 @@
         "d2_DestroyElementWindow"
       ],
       "doc": "The window record this control stands for is released.",
-      "src": "d2_DestroyGuiElement.c:74"
+      "src": "d2_DestroyGuiElement.c:75"
     },
     {
       "from": "destroy-route",
@@ -255,7 +255,7 @@
         "d2_DecrementRefcount"
       ],
       "doc": "The input field record is cleared. If it had the keyboard focus the focus is dropped.",
-      "src": "d2_DestroyGuiElement.c:77"
+      "src": "d2_DestroyGuiElement.c:78"
     },
     {
       "from": "destroy-route",
@@ -268,7 +268,7 @@
         "d2_DestroySurface"
       ],
       "doc": "The slider's own surface is destroyed.",
-      "src": "d2_DestroyGuiElement.c:88"
+      "src": "d2_DestroyGuiElement.c:89"
     },
     {
       "from": "destroy-route",
@@ -281,7 +281,7 @@
         "d2_DecrementRefcount"
       ],
       "doc": "Kind 9 clears the back pointer its parent keeps to it.",
-      "src": "d2_DestroyGuiElement.c:91"
+      "src": "d2_DestroyGuiElement.c:92"
     },
     {
       "from": "destroy-route",
@@ -294,7 +294,7 @@
         "m_FreeTracked"
       ],
       "doc": "Kind 0x47 owns a buffer, which is freed.",
-      "src": "d2_DestroyGuiElement.c:96"
+      "src": "d2_DestroyGuiElement.c:97"
     },
     {
       "from": "destroy-route",
@@ -305,7 +305,7 @@
         "d2_AddDirtyRect"
       ],
       "doc": "Common tail for every kind: kinds below 0x40 drop their resource reference, the control leaves its parent's child list and the z order, and its screen area is marked for redraw.",
-      "src": "d2_DestroyGuiElement.c:103"
+      "src": "d2_DestroyGuiElement.c:104"
     }
   ],
   "notes": [

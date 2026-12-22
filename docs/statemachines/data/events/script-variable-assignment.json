@@ -94,7 +94,7 @@
       "to": "nothing",
       "guard": "!is_delim",
       "doc": "The variable name is not followed by a delimiter, so there is nothing to do here.",
-      "src": "evt_ParseVariableAssignment.c:41"
+      "src": "evt_ParseVariableAssignment.c:42"
     },
     {
       "from": "start",
@@ -104,33 +104,33 @@
         "evt_EvaluateExpression"
       ],
       "doc": "An assignment: the right side is evaluated and written by variable type.",
-      "src": "evt_ParseVariableAssignment.c:48"
+      "src": "evt_ParseVariableAssignment.c:49"
     },
     {
       "from": "start",
       "to": "increment",
       "guard": "delim == 3 && (vtype == 1 || vtype == 2)",
       "doc": "The ++ operator on a counting variable.",
-      "src": "evt_ParseVariableAssignment.c:64"
+      "src": "evt_ParseVariableAssignment.c:65"
     },
     {
       "from": "start",
       "to": "decrement",
       "guard": "delim == 5 && (vtype == 1 || vtype == 2)",
       "doc": "The -- operator on a counting variable.",
-      "src": "evt_ParseVariableAssignment.c:72"
+      "src": "evt_ParseVariableAssignment.c:73"
     },
     {
       "from": "start",
       "to": "nothing",
       "doc": "Another delimiter, or ++ and -- on a string or float variable, is ignored without an error.",
-      "src": "evt_ParseVariableAssignment.c:47"
+      "src": "evt_ParseVariableAssignment.c:48"
     }
   ],
   "notes": [
     "String elements are 0x60 bytes apart; the index is not range checked in this function.",
     "The function always returns 0.",
-    "An = on a variable whose type is not 1, 2, 6 or 7 evaluates no expression; the right side is then read token by token by the statement loop (evt_ParseVariableAssignment.c:48-62).",
-    "The type test after an index is not repeated: if the token after the closing bracket is not a delimiter, the switch still reads its number field (evt_ParseVariableAssignment.c:45-47)."
+    "An = on a variable whose type is not 1, 2, 6 or 7 evaluates no expression; the right side is then read token by token by the statement loop (evt_ParseVariableAssignment.c:49-63).",
+    "The type test after an index is not repeated: if the token after the closing bracket is not a delimiter, the switch still reads its number field (evt_ParseVariableAssignment.c:46-48)."
   ]
 }

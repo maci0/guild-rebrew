@@ -165,7 +165,7 @@
         "new_delta = 0",
         "started = 0"
       ],
-      "src": "msx_StartLocationTrack.c:47",
+      "src": "msx_StartLocationTrack.c:48",
       "doc": "The player is in or at a building, so its music is prepared."
     },
     {
@@ -177,14 +177,14 @@
         "new_delta = 0",
         "started = 0"
       ],
-      "src": "msx_StartLocationTrack.c:41",
+      "src": "msx_StartLocationTrack.c:42",
       "doc": "No building is visited or entered, so there is no location to play music for."
     },
     {
       "from": "settle",
       "to": "find",
       "guard": "!prev",
-      "src": "msx_StartLocationTrack.c:71",
+      "src": "msx_StartLocationTrack.c:72",
       "doc": "No music group was active before, so there is nothing to retire."
     },
     {
@@ -195,7 +195,7 @@
         "prev_delta = -0x1e"
       ],
       "doc": "The group that played before no longer counts as active. active = 0 for the previous group in every case.",
-      "src": "msx_StartLocationTrack.c:59"
+      "src": "msx_StartLocationTrack.c:60"
     },
     {
       "from": "settle",
@@ -203,14 +203,14 @@
       "actions": [
         "prev_delta = -0x14"
       ],
-      "src": "msx_StartLocationTrack.c:64",
+      "src": "msx_StartLocationTrack.c:65",
       "doc": "The previous group was a location group with no link to the player's own buildings. It loses 20 points of interrupt score."
     },
     {
       "from": "find",
       "to": "nothing",
       "guard": "!group",
-      "src": "msx_StartLocationTrack.c:73",
+      "src": "msx_StartLocationTrack.c:74",
       "doc": "No music group covers this building category, so the building has no music of its own."
     },
     {
@@ -225,19 +225,19 @@
         "msx_StartTrack"
       ],
       "doc": "The piece that was playing on the last visit goes on. active = 1. Logs with the format at s_68a14c (\"Resuming location-track ...\").",
-      "src": "msx_StartLocationTrack.c:93"
+      "src": "msx_StartLocationTrack.c:94"
     },
     {
       "from": "find",
       "to": "table",
-      "src": "msx_StartLocationTrack.c:101",
+      "src": "msx_StartLocationTrack.c:102",
       "doc": "The group has no remembered piece. A new one must be drawn from the table."
     },
     {
       "from": "table",
       "to": "nothing",
       "guard": "!row || !name_ok",
-      "src": "msx_StartLocationTrack.c:113",
+      "src": "msx_StartLocationTrack.c:114",
       "doc": "No table row fits this building, owner and season, or the drawn name is empty. Nothing is started."
     },
     {
@@ -252,7 +252,7 @@
         "msx_StartTrack"
       ],
       "doc": "A new piece is drawn for this kind of building. The variant is names[gm_RandomMod(count)] with up to 6 names per row. The name is copied into the group, active = 1.",
-      "src": "msx_StartLocationTrack.c:132"
+      "src": "msx_StartLocationTrack.c:133"
     }
   ],
   "notes": [

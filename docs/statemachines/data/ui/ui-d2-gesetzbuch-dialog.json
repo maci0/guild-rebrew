@@ -102,7 +102,7 @@
    "to": "c-book",
    "event": "open",
    "doc": "The player clicks a law book.",
-   "src": "d2_RunGesetzbuchDialog.c:55"
+   "src": "d2_RunGesetzbuchDialog.c:56"
   },
   {
    "from": "c-book",
@@ -114,13 +114,13 @@
     "d2_GetWindowListItem"
    ],
    "doc": "The book opens with its title and law list.",
-   "src": "d2_RunGesetzbuchDialog.c:57"
+   "src": "d2_RunGesetzbuchDialog.c:58"
   },
   {
    "from": "c-book",
    "to": "closed",
    "doc": "Any other command value is ignored.",
-   "src": "d2_RunGesetzbuchDialog.c:81"
+   "src": "d2_RunGesetzbuchDialog.c:82"
   },
   {
    "from": "book",
@@ -131,14 +131,14 @@
     "d2_RunGesetzbuchInfoDialog"
    ],
    "doc": "The law's text id is base + 5 * line index; the value shown depends on law_kind.",
-   "src": "d2_RunGesetzbuchDialog.c:110"
+   "src": "d2_RunGesetzbuchDialog.c:111"
   },
   {
    "from": "in-info",
    "to": "book",
    "event": "sub-closed",
    "doc": "The nested dialog has ended and the menu reacts to clicks again.",
-   "src": "d2_RunGesetzbuchDialog.c:127"
+   "src": "d2_RunGesetzbuchDialog.c:128"
   },
   {
    "from": "book",
@@ -149,7 +149,7 @@
     "d3_EndCameraAndUiMode"
    ],
    "doc": "The player right clicks, which dismisses the dialog.",
-   "src": "d2_RunGesetzbuchDialog.c:128"
+   "src": "d2_RunGesetzbuchDialog.c:129"
   }
  ],
  "notes": [

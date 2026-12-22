@@ -29,7 +29,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "flags & 2 (+0x78): this peer created and drives the action. Set only on the peer that issued the create request. Requesters put bit 2 in the request (for example amt_SendAction0x45.c:50); cm_ExCreateEvent.c:37-40 replaces it by bit 4 (replica) on a networked client that runs the create command without a status cell, and cm_ExecCommand passes a status cell only for commands this client queued itself (cm_IsQueuedCommandComplete.c:146-151). Without a network socket (cm_ExCreateEvent.c:28) the bit stays as requested. Peers without the bit only free the record."
+      "doc": "flags & 2 (+0x78): this peer created and drives the action. Set only on the peer that issued the create request. Requesters put bit 2 in the request (for example amt_SendAction0x45.c:51); cm_ExCreateEvent.c:38-41 replaces it by bit 4 (replica) on a networked client that runs the create command without a status cell, and cm_ExecCommand passes a status cell only for commands this client queued itself (cm_IsQueuedCommandComplete.c:148-153). Without a network socket (cm_ExCreateEvent.c:29) the bit stays as requested. Peers without the bit only free the record."
     },
     {
       "name": "actor_found",
@@ -151,7 +151,7 @@
       "event": "create",
       "guard": "!authority",
       "doc": "This peer does not drive the blackmail (kind 0x45 is HE_ERPRESSUNG, blackmail, in he_ActionNames), so it marks nobody and posts nothing. Only due_time = now and action_state = 2 are written.",
-      "src": "he_StartDuellChallenge.c:43"
+      "src": "he_StartDuellChallenge.c:44"
     },
     {
       "from": "created",
@@ -164,7 +164,7 @@
         "gm_AddTime",
         "cm_SendSetHE"
       ],
-      "src": "he_StartDuellChallenge.c:53"
+      "src": "he_StartDuellChallenge.c:54"
     },
     {
       "from": "created",
@@ -185,7 +185,7 @@
         "cm_RequestChangeBits",
         "cm_RequestModifyHealth"
       ],
-      "src": "he_StartDuellChallenge.c:56"
+      "src": "he_StartDuellChallenge.c:57"
     },
     {
       "from": "created",
@@ -212,7 +212,7 @@
         "cm_RequestChangeBits",
         "cm_RequestModifyHealth"
       ],
-      "src": "he_StartDuellChallenge.c:66"
+      "src": "he_StartDuellChallenge.c:67"
     },
     {
       "from": "s2",
@@ -232,7 +232,7 @@
         "gm_AddTime",
         "cm_SendSetHE"
       ],
-      "src": "he_RunDuellChallenge.c:67"
+      "src": "he_RunDuellChallenge.c:68"
     },
     {
       "from": "s2",
@@ -240,7 +240,7 @@
       "event": "tick",
       "guard": "!authority",
       "doc": "This peer leaves the pair alone and waits for the driving peer to end the blackmail. There is no work without flags & 2.",
-      "src": "he_RunDuellChallenge.c:68"
+      "src": "he_RunDuellChallenge.c:69"
     },
     {
       "from": "sm1",
@@ -255,7 +255,7 @@
         "cm_RequestChangeBits",
         "he_FreeAction"
       ],
-      "src": "he_RunDuellChallenge.c:54"
+      "src": "he_RunDuellChallenge.c:55"
     },
     {
       "from": "sm2",
@@ -269,14 +269,14 @@
         "cm_RequestChangeBits",
         "he_FreeAction"
       ],
-      "src": "he_RunDuellChallenge.c:53",
+      "src": "he_RunDuellChallenge.c:54",
       "doc": "Cleanup after a framework cancel: the driving peer removes the pair's marker bits so both can take part in a new kind 0x45 action, then the record is freed."
     },
     {
       "from": "*",
       "to": "sm2",
       "event": "cancel",
-      "src": "he_CancelInvalidBuildingAction.c:74",
+      "src": "he_CancelInvalidBuildingAction.c:75",
       "doc": "The framework found the action's owner gone or dead and marked the record cancelled so the handler cleans up on its next call."
     }
   ],
@@ -284,7 +284,7 @@
     "No code path from this action creates the duel action (kind 0x47) or its prompt (kind 0x46); the only creator found is amt_SendAction0x45. The name Duell in the function names does not fit the kind.",
     "States 0 and 1 are not handled by he_RunDuellChallenge: the switch has cases -2, -1 and 2 only.",
     "The handler does not use pending_command_id as a gate; it only stores the cm_SendSetHE result there.",
-    "In mode 0 the follow-up message for a player actor (text 0x1d5c) is posted to the target's entity id, as written in he_RunDuellChallenge.c:98.",
+    "In mode 0 the follow-up message for a player actor (text 0x1d5c) is posted to the target's entity id, as written in he_RunDuellChallenge.c:99.",
     "cm_RequestModifyHealth changes entity field +0x194, the action points (0 to 50, main_RundenBeginn.c adds 4 plus a personal bonus each round), not the life of the character; the word Health in its name is wrong.",
     "Create handler registered for action kind 0x45; the per-step handler is he_RunDuellChallenge, which owns the states after this decision.",
     "Both armed outcomes set bit 0x100 on the first entity and bit 0x200 on the second (lines 94 and 95). The state value 2 is written directly at line 43, not sent with cm_SendSetHE."

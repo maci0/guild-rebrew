@@ -117,7 +117,7 @@
       "from": "s0",
       "to": "s1",
       "event": "tick",
-      "src": "he_RunLagerErweitern.c:39",
+      "src": "he_RunLagerErweitern.c:40",
       "doc": "The first scheduler call only arms the action; building work starts on the next call."
     },
     {
@@ -126,7 +126,7 @@
       "event": "tick",
       "guard": "!due",
       "doc": "Next update time not reached.",
-      "src": "he_RunLagerErweitern.c:51"
+      "src": "he_RunLagerErweitern.c:52"
     },
     {
       "from": "s1",
@@ -139,7 +139,7 @@
         "ReportClientMessage",
         "he_FreeAction"
       ],
-      "src": "he_RunLagerErweitern.c:112"
+      "src": "he_RunLagerErweitern.c:113"
     },
     {
       "from": "s1",
@@ -157,7 +157,7 @@
         "cm_RequestChangeAttribute",
         "gm_AddTime"
       ],
-      "src": "he_RunLagerErweitern.c:106"
+      "src": "he_RunLagerErweitern.c:107"
     },
     {
       "from": "s1",
@@ -182,7 +182,7 @@
         "he_MessageBoxQuickjump",
         "he_FreeAction"
       ],
-      "src": "he_RunLagerErweitern.c:66"
+      "src": "he_RunLagerErweitern.c:67"
     },
     {
       "from": "s1",
@@ -202,7 +202,7 @@
         "gm_StartFilteredEntitySearch",
         "he_FreeAction"
       ],
-      "src": "he_RunLagerErweitern.c:117"
+      "src": "he_RunLagerErweitern.c:118"
     },
     {
       "from": "cancelled",
@@ -211,7 +211,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunLagerErweitern.c:46",
+      "src": "he_RunLagerErweitern.c:47",
       "doc": "A cancelled extension is dropped without a message and its record is released."
     },
     {
@@ -219,14 +219,14 @@
       "to": "cancelled",
       "event": "cancel",
       "doc": "External write of -1 or -2 to action_state (not in this file).",
-      "src": "he_RunLagerErweitern.c:44"
+      "src": "he_RunLagerErweitern.c:45"
     },
     {
       "from": "s1",
       "to": "cancelled",
       "event": "cancel",
       "doc": "External write of -1 or -2 to action_state (not in this file).",
-      "src": "he_RunLagerErweitern.c:44"
+      "src": "he_RunLagerErweitern.c:45"
     }
   ],
   "notes": [

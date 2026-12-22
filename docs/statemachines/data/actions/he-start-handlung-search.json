@@ -113,7 +113,7 @@
         "he_fn_Handlung"
       ],
       "doc": "A caller starts a search while no action is running at all, so it gets nothing. All 0x400 slots are empty: the cursor is set to 0 and he_fn_Handlung returns 0 at once, before it clears init_flag.",
-      "src": "he_StartHandlungSearch.c:56"
+      "src": "he_StartHandlungSearch.c:57"
     },
     {
       "from": "*",

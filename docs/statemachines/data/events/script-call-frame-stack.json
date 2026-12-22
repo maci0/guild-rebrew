@@ -204,7 +204,7 @@
       ],
       "returns": "0",
       "doc": "The exit function is finished. evt_PopCallFrame reports 0 without touching the frame, and the caller raises the exit request that frees the script.",
-      "src": "evt_PopCallFrame.c:40"
+      "src": "evt_PopCallFrame.c:41"
     },
     {
       "from": "active",
@@ -216,7 +216,7 @@
       ],
       "returns": "1",
       "doc": "A called function returns. Its eight loop entries are cleared, its result is copied to the script, and the caller's frame and read position become current again.",
-      "src": "evt_PopCallFrame.c:56"
+      "src": "evt_PopCallFrame.c:57"
     },
     {
       "from": "active",
@@ -228,7 +228,7 @@
       ],
       "returns": "0",
       "doc": "main returns. The last frame is released and the running flag cleared; the caller then asks the script to exit, which runs the exit function if there is one.",
-      "src": "evt_PopCallFrame.c:67"
+      "src": "evt_PopCallFrame.c:68"
     },
     {
       "from": "empty",
@@ -236,7 +236,7 @@
       "event": "leave",
       "returns": "0",
       "doc": "No frame is in use, so nothing is popped; the caller treats the 0 as the end of the script and requests its exit.",
-      "src": "evt_PopCallFrame.c:48"
+      "src": "evt_PopCallFrame.c:49"
     }
   ],
   "notes": [

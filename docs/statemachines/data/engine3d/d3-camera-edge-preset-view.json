@@ -151,7 +151,7 @@
       "to": "center",
       "event": "reset",
       "doc": "Entering a building or changing room starts from the room's main view again.",
-      "src": "src/Develop/DieGildeAddOn/game/gm_ChangeBuildingRoom.c:39"
+      "src": "src/Develop/DieGildeAddOn/game/gm_ChangeBuildingRoom.c:40"
     },
     {
       "from": "center",

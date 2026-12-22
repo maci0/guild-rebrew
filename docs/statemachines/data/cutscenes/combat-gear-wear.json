@@ -66,7 +66,7 @@
     {
       "id": "combat-end",
       "label": "gm_CheckCombatGearWear(fighter)",
-      "doc": "Run when a combat ends. After a shown fight d2_ShowCombatEndCutscene checks both teams (+0x80, then +0xc0), but only on the machine that owns the cutscene (0x004d6203, calls 0x004d6231 and 0x004d625f). After an auto-resolved fight cut_RunCombatCutscene checks party two and then looks up party two's fighter again for each used slot of party one, so party one's gear is not checked there (cut_RunCombatCutscene.c:237-246)."
+      "doc": "Run when a combat ends. After a shown fight d2_ShowCombatEndCutscene checks both teams (+0x80, then +0xc0), but only on the machine that owns the cutscene (0x004d6203, calls 0x004d6231 and 0x004d625f). After an auto-resolved fight cut_RunCombatCutscene checks party two and then looks up party two's fighter again for each used slot of party one, so party one's gear is not checked there (cut_RunCombatCutscene.c:236-245)."
     }
   ],
   "initial": "idle",
@@ -111,7 +111,7 @@
       "event": "combat-end",
       "returns": "0",
       "doc": "A fighter who did not attack keeps his gear and his wear counter.",
-      "src": "gm_CheckCombatGearWear.c:39"
+      "src": "gm_CheckCombatGearWear.c:40"
     },
     {
       "from": "fought",
@@ -130,7 +130,7 @@
       ],
       "returns": "1",
       "doc": "The gear breaks: every weapon item is removed from the inventory and the counter is reset. A player owner gets message 0x1bca naming the broken weapon. The fought bit stays set.",
-      "src": "gm_CheckCombatGearWear.c:43"
+      "src": "gm_CheckCombatGearWear.c:44"
     },
     {
       "from": "fought",
@@ -146,7 +146,7 @@
       ],
       "returns": "0",
       "doc": "The gear holds but wears a little more, and the fighter is marked as not having fought.",
-      "src": "gm_CheckCombatGearWear.c:73"
+      "src": "gm_CheckCombatGearWear.c:74"
     }
   ],
   "notes": [

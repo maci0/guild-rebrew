@@ -383,7 +383,7 @@
         "hst_HandleBuergermeister"
       ],
       "doc": "The placeholder BUERGERMEISTER asks its handler for a pick.",
-      "src": "hst_person_token_handlers.c:98"
+      "src": "hst_person_token_handlers.c:102"
     },
     {
       "from": "route",
@@ -393,7 +393,7 @@
         "hst_HandleBischof"
       ],
       "doc": "The placeholder BISCHOF asks its handler for a pick.",
-      "src": "hst_person_token_handlers.c:158"
+      "src": "hst_person_token_handlers.c:180"
     },
     {
       "from": "route",
@@ -403,7 +403,7 @@
         "hst_HandleRndGildenmeister"
       ],
       "doc": "The placeholder RND_GILDENMEISTER asks its handler for a pick.",
-      "src": "hst_person_token_handlers.c:219"
+      "src": "hst_person_token_handlers.c:259"
     },
     {
       "from": "route",
@@ -413,7 +413,7 @@
         "hst_HandleRndAmtstraegerin"
       ],
       "doc": "The placeholder RND_AMTSTRAEGERIN asks its handler for a pick.",
-      "src": "hst_person_token_handlers.c:332"
+      "src": "hst_person_token_handlers.c:390"
     },
     {
       "from": "route",
@@ -423,7 +423,7 @@
         "hst_HandleRndAmtstraeger"
       ],
       "doc": "The placeholder RND_AMTSTRAEGER asks its handler for a pick.",
-      "src": "hst_person_token_handlers.c:460"
+      "src": "hst_person_token_handlers.c:536"
     },
     {
       "from": "route",
@@ -433,7 +433,7 @@
         "hst_HandleRndAmtsperson"
       ],
       "doc": "The placeholder RND_AMTSPERSON asks its handler for a pick.",
-      "src": "hst_person_token_handlers.c:588"
+      "src": "hst_person_token_handlers.c:682"
     },
     {
       "from": "route",
@@ -443,7 +443,7 @@
         "hst_SelectRichestPerson"
       ],
       "doc": "The placeholder REICHSTER_EINWOHNER asks its handler for a pick.",
-      "src": "hst_SelectRichestPerson.c:30"
+      "src": "hst_SelectRichestPerson.c:31"
     },
     {
       "from": "route",
@@ -453,7 +453,7 @@
         "hst_HandleBestesWirtshaus"
       ],
       "doc": "The placeholder BESTES_WIRTSHAUS asks its handler for a pick.",
-      "src": "hst_HandleBestesWirtshaus.c:18"
+      "src": "hst_HandleBestesWirtshaus.c:19"
     },
     {
       "from": "route",
@@ -463,7 +463,7 @@
         "hst_HandleGeld"
       ],
       "doc": "The placeholder GELD asks its handler for a pick.",
-      "src": "hst_person_token_handlers.c:720"
+      "src": "hst_person_token_handlers.c:832"
     },
     {
       "from": "route",
@@ -473,7 +473,7 @@
         "hst_HandleStadtkasse"
       ],
       "doc": "The placeholder STADTKASSE asks its handler for a pick.",
-      "src": "hst_HandleStadtkasse.c:33"
+      "src": "hst_HandleStadtkasse.c:34"
     },
     {
       "from": "route",
@@ -483,7 +483,7 @@
         "hst_HandleRndKirchenberuf"
       ],
       "doc": "The placeholder RND_KIRCHENBERUF asks its handler for a pick.",
-      "src": "hst_person_token_handlers.c:779"
+      "src": "hst_person_token_handlers.c:909"
     },
     {
       "from": "route",
@@ -493,7 +493,7 @@
         "hst_HandleRndReich"
       ],
       "doc": "The placeholder RND_REICH asks its handler for a pick.",
-      "src": "hst_HandleRndReich.c:30"
+      "src": "hst_HandleRndReich.c:31"
     },
     {
       "from": "route",
@@ -503,7 +503,7 @@
         "hst_HandleRndNpcEinwohner"
       ],
       "doc": "The placeholder RND_NPC_EINWOHNER asks its handler for a pick.",
-      "src": "hst_HandleRndNpcEinwohner.c:16"
+      "src": "hst_HandleRndNpcEinwohner.c:17"
     },
     {
       "from": "route",
@@ -513,7 +513,7 @@
         "hst_HandleRndHandelsherr"
       ],
       "doc": "The placeholder RND_HANDELSHERR asks its handler for a pick.",
-      "src": "hst_HandleRndHandelsherr.c:31"
+      "src": "hst_HandleRndHandelsherr.c:32"
     },
     {
       "from": "route",
@@ -523,7 +523,7 @@
         "hst_HandleRndSpieler"
       ],
       "doc": "The placeholder RND_SPIELER asks its handler for a pick.",
-      "src": "hst_person_token_handlers.c:901"
+      "src": "hst_person_token_handlers.c:1049"
     },
     {
       "from": "buergermeister",

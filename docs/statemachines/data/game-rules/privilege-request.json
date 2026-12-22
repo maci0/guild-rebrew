@@ -295,7 +295,7 @@
         "executed = 0"
       ],
       "doc": "A new query or use request arrives for this privilege.",
-      "src": "gm_HandleAbbittePrivilege.c:12"
+      "src": "gm_HandleAbbittePrivilege.c:13"
     },
     {
       "from": "decide",
@@ -305,14 +305,14 @@
         "tooltip = is_local"
       ],
       "doc": "Query or use in the person's own right. The local player gets the menu tooltip text before any check.",
-      "src": "gm_HandleAbbittePrivilege.c:13"
+      "src": "gm_HandleAbbittePrivilege.c:14"
     },
     {
       "from": "decide",
       "to": "proxy",
       "guard": "mode == 4 || mode == 2",
       "doc": "Query or use through the office of the blackmailed person.",
-      "src": "gm_HandleAbbittePrivilege.c:28"
+      "src": "gm_HandleAbbittePrivilege.c:29"
     },
     {
       "from": "decide",
@@ -321,7 +321,7 @@
         "ret = 1"
       ],
       "doc": "An unknown mode is answered as not available.",
-      "src": "gm_HandleAbbittePrivilege.c:44"
+      "src": "gm_HandleAbbittePrivilege.c:45"
     },
     {
       "from": "own",
@@ -331,7 +331,7 @@
         "ret = 1"
       ],
       "doc": "The person does not hold the office this privilege belongs to.",
-      "src": "gm_HandleAbbittePrivilege.c:17"
+      "src": "gm_HandleAbbittePrivilege.c:18"
     },
     {
       "from": "own",
@@ -341,7 +341,7 @@
         "ret = 9"
       ],
       "doc": "The person holds the office but is being blackmailed (mask 0x200), so the privilege is reported as blocked (9).",
-      "src": "gm_HandleAbbittePrivilege.c:20"
+      "src": "gm_HandleAbbittePrivilege.c:21"
     },
     {
       "from": "own",
@@ -355,7 +355,7 @@
         "gm_HandleAbbitte"
       ],
       "doc": "The person uses the privilege: its action runs now (here Abbitte, \"Beg forgiveness\") and the handler returns 2. The action's own result (gm_HandleAbbitte returns 1, 0 on cancel or 0x60 on a rejected AI request) is discarded, so 2 is returned even when nothing was done.",
-      "src": "gm_HandleAbbittePrivilege.c:23"
+      "src": "gm_HandleAbbittePrivilege.c:24"
     },
     {
       "from": "own",
@@ -364,7 +364,7 @@
         "ret = 2"
       ],
       "doc": "Query only: the privilege is available and the menu can offer it.",
-      "src": "gm_HandleAbbittePrivilege.c:26"
+      "src": "gm_HandleAbbittePrivilege.c:27"
     },
     {
       "from": "proxy",
@@ -374,7 +374,7 @@
         "ret = 1"
       ],
       "doc": "The person is blackmailing nobody, or no victim was passed along.",
-      "src": "gm_HandleAbbittePrivilege.c:29"
+      "src": "gm_HandleAbbittePrivilege.c:30"
     },
     {
       "from": "proxy",
@@ -384,7 +384,7 @@
         "ret = 1"
       ],
       "doc": "The blackmailed person does not hold the required office.",
-      "src": "gm_HandleAbbittePrivilege.c:32"
+      "src": "gm_HandleAbbittePrivilege.c:33"
     },
     {
       "from": "proxy",
@@ -398,7 +398,7 @@
         "gm_HandleAbbitte"
       ],
       "doc": "The person uses the privilege of its victim: the action runs for the person and the handler reports success by proxy. As in the own path, the action's result is discarded.",
-      "src": "gm_HandleAbbittePrivilege.c:35"
+      "src": "gm_HandleAbbittePrivilege.c:36"
     },
     {
       "from": "proxy",
@@ -408,7 +408,7 @@
         "ret = 10"
       ],
       "doc": "Query only: the menu can offer the privilege as one available through the blackmailed person, with its tooltip.",
-      "src": "gm_HandleAbbittePrivilege.c:39"
+      "src": "gm_HandleAbbittePrivilege.c:40"
     }
   ],
   "notes": [

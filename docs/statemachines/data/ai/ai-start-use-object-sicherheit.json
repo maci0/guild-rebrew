@@ -155,7 +155,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartUseObjectSicherheit.c:39",
+      "src": "ai_StartUseObjectSicherheit.c:40",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -165,7 +165,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartUseObjectSicherheit.c:39",
+      "src": "ai_StartUseObjectSicherheit.c:40",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -175,7 +175,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartUseObjectSicherheit.c:39",
+      "src": "ai_StartUseObjectSicherheit.c:40",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -183,13 +183,13 @@
       "to": "rejected",
       "guard": "busy != 0 || kind != 0",
       "returns": "0",
-      "src": "ai_StartUseObjectSicherheit.c:50",
+      "src": "ai_StartUseObjectSicherheit.c:51",
       "doc": "The callback was reached as a nested request (nonzero request code or parent method id), so the method is refused."
     },
     {
       "from": "c-top",
       "to": "c-slots",
-      "src": "ai_StartUseObjectSicherheit.c:50",
+      "src": "ai_StartUseObjectSicherheit.c:51",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -200,7 +200,7 @@
         "gm_CheckEntityObjectSlots"
       ],
       "returns": "0",
-      "src": "ai_StartUseObjectSicherheit.c:63",
+      "src": "ai_StartUseObjectSicherheit.c:64",
       "doc": "The inventory is full without one of the ten objects, or every one of them is blocked, so the method is refused."
     },
     {
@@ -209,7 +209,7 @@
       "calls": [
         "gm_CheckEntityObjectSlots"
       ],
-      "src": "ai_StartUseObjectSicherheit.c:64",
+      "src": "ai_StartUseObjectSicherheit.c:65",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -223,7 +223,7 @@
         "gm_RandomMod"
       ],
       "doc": "The character owns nothing that gives it safety, so it first wants to buy a random missing object. a = {type 2, object id, 1, f 0.05}, b = {type 7, actor id, 1}.",
-      "src": "ai_StartUseObjectSicherheit.c:68"
+      "src": "ai_StartUseObjectSicherheit.c:69"
     },
     {
       "from": "c-own",
@@ -233,14 +233,14 @@
         "gm_RandomMod"
       ],
       "doc": "The actor owns at least one and picks one at random.",
-      "src": "ai_StartUseObjectSicherheit.c:90"
+      "src": "ai_StartUseObjectSicherheit.c:91"
     },
     {
       "from": "c-own",
       "to": "rejected",
       "returns": "0",
       "doc": "Neither a usable object nor a free slot.",
-      "src": "ai_StartUseObjectSicherheit.c:123"
+      "src": "ai_StartUseObjectSicherheit.c:124"
     },
     {
       "from": "c-use",
@@ -250,7 +250,7 @@
         "request_code = 4"
       ],
       "doc": "Object 0x17c is offered with request code 4, the code the health method uses for its own objects 0x17e and 0x175 and the APS method for 0x173.",
-      "src": "ai_StartUseObjectSicherheit.c:102"
+      "src": "ai_StartUseObjectSicherheit.c:103"
     },
     {
       "from": "c-use",
@@ -260,7 +260,7 @@
         "request_code = 3"
       ],
       "doc": "Slots 1 to 3 are offered with request code 3.",
-      "src": "ai_StartUseObjectSicherheit.c:110"
+      "src": "ai_StartUseObjectSicherheit.c:111"
     },
     {
       "from": "c-use",
@@ -271,7 +271,7 @@
       ],
       "returns": "0x22",
       "doc": "The character will use the object that gives it safety. out1 = {type 1, object id}, out2 = {type 0, -1, -1, d 0x22}.",
-      "src": "ai_StartUseObjectSicherheit.c:117"
+      "src": "ai_StartUseObjectSicherheit.c:118"
     },
     {
       "from": "c-sub",
@@ -284,7 +284,7 @@
         "ai_SelectBestMethod"
       ],
       "doc": "A method takes the request and is returned in place of 0x22. Call sites at lines 79, 102 and 110.",
-      "src": "ai_StartUseObjectSicherheit.c:79"
+      "src": "ai_StartUseObjectSicherheit.c:80"
     },
     {
       "from": "c-sub",
@@ -294,7 +294,7 @@
       ],
       "returns": "0",
       "doc": "No method takes the request.",
-      "src": "ai_StartUseObjectSicherheit.c:84"
+      "src": "ai_StartUseObjectSicherheit.c:85"
     }
   ],
   "notes": [

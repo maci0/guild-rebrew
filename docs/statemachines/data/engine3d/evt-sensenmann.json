@@ -127,7 +127,7 @@
         "he_FreeAction"
       ],
       "doc": "Cleanup run: the reaper disappears and the plague music stops.",
-      "src": "EvtSensenmann.c:63"
+      "src": "EvtSensenmann.c:64"
     },
     {
       "from": "*",
@@ -140,7 +140,7 @@
         "msx_RestoreMusicIfAllowed"
       ],
       "doc": "The figure does not exist yet and cannot be created, so the event is dropped.",
-      "src": "EvtSensenmann.c:74"
+      "src": "EvtSensenmann.c:75"
     },
     {
       "from": "walking",
@@ -154,7 +154,7 @@
         "he_StepSensenmannMove"
       ],
       "doc": "He has not arrived yet; check again in 2 game minutes.",
-      "src": "EvtSensenmann.c:93"
+      "src": "EvtSensenmann.c:94"
     },
     {
       "from": "walking",
@@ -169,7 +169,7 @@
         "he_PlaceSensenmannCamera"
       ],
       "doc": "All visits are done: the stored start place (+0xac) becomes the last target, so he walks back out.",
-      "src": "EvtSensenmann.c:104"
+      "src": "EvtSensenmann.c:105"
     },
     {
       "from": "walking",
@@ -184,7 +184,7 @@
         "he_PlaceSensenmannCamera"
       ],
       "doc": "A next building was found by scanning up to 256 building slots in steps of +0xbc for one that is placed and whose category is in the mask 0x807c4110 or is 32. Which building kinds those categories are was not looked up.",
-      "src": "EvtSensenmann.c:145"
+      "src": "EvtSensenmann.c:146"
     },
     {
       "from": "walking",
@@ -196,7 +196,7 @@
         "delay = 2"
       ],
       "doc": "A target was chosen but the reaper or the target building has no loaded model, so he cannot be turned toward it; the event ends.",
-      "src": "EvtSensenmann.c:149"
+      "src": "EvtSensenmann.c:150"
     },
     {
       "from": "walking",
@@ -207,7 +207,7 @@
         "delay = 2"
       ],
       "doc": "On the way out the reaper or his start place has no loaded model, so he cannot be turned toward it; the event ends.",
-      "src": "EvtSensenmann.c:109"
+      "src": "EvtSensenmann.c:110"
     },
     {
       "from": "walking",
@@ -215,7 +215,7 @@
       "event": "run",
       "guard": "move == 2",
       "doc": "After the walk out (visit count below 0), or with no suitable building left, the event ends.",
-      "src": "EvtSensenmann.c:112"
+      "src": "EvtSensenmann.c:113"
     },
     {
       "from": "walking",
@@ -225,7 +225,7 @@
         "delay = 2"
       ],
       "doc": "The walk failed, so the event ends.",
-      "src": "EvtSensenmann.c:153"
+      "src": "EvtSensenmann.c:154"
     },
     {
       "from": "striking",
@@ -239,7 +239,7 @@
         "he_AimSensenmann"
       ],
       "doc": "He is turned toward the new target and starts walking.",
-      "src": "EvtSensenmann.c:158"
+      "src": "EvtSensenmann.c:159"
     },
     {
       "from": "striking",
@@ -252,7 +252,7 @@
         "he_BroadcastReaperEvent"
       ],
       "doc": "He cannot be aimed at the target (a model is missing): a plague catastrophe message (text 0x20cd or 0x20ce, sound KATASTROPHE_PEST_HS_18 or _19, chosen by gm_RandomMod(2)) is posted to every entity of type 6, and the event ends.",
-      "src": "EvtSensenmann.c:161"
+      "src": "EvtSensenmann.c:162"
     }
   ],
   "notes": [

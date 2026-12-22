@@ -189,7 +189,7 @@
       "to": "created",
       "event": "start",
       "guard": "hold",
-      "src": "he_InitStreife.c:34",
+      "src": "he_InitStreife.c:35",
       "doc": "The record is on hold (flag 4 at +0x78), so the handler leaves it untouched this call."
     },
     {
@@ -204,7 +204,7 @@
         "gm_FindNextFilteredEntity"
       ],
       "doc": "Records the start time at +0x44, collects the first eight buildings found within 950 units of the target (not the target, not the start building +0xb0, not type 0x47) and stores up to four of them in shuffled order as waypoints (+0xb4), clears +0xd8, +0xdc and +0xd4 and sends cm_SendSetHE(0).",
-      "src": "he_InitStreife.c:80"
+      "src": "he_InitStreife.c:81"
     },
     {
       "from": "s0",
@@ -774,7 +774,7 @@
     }
   ],
   "notes": [
-    "The file and function are named he_UpdateRobberyAction, but the handler is registered for kind 67 together with he_InitStreife (he_RegisterEventHandlers.c:134) and all its strings say Streife (patrol).",
+    "The file and function are named he_UpdateRobberyAction, but the handler is registered for kind 67 together with he_InitStreife (he_RegisterEventHandlers.c:135) and all its strings say Streife (patrol).",
     "A -2 abort is handled by running state 1 with a flag that frees the record before the payment. If +0xd4 is set at that moment the abort is lost: the function overwrites action_state with 0x400 first (lines 79 to 85).",
     "The source of he_InitStreife carries an ADDRESS annotation for GOLDDETL only; functions.tsv lists GOLDTL 0x0054d840 as RELOC.",
     "The sprintf calls that build GOTO_START, GOTO_TARGET and GOTO_NEXT texts have no consumer in the function."

@@ -102,7 +102,7 @@
       "from": "*",
       "to": "sm2",
       "event": "cancel",
-      "src": "he_CancelInvalidBuildingAction.c:74",
+      "src": "he_CancelInvalidBuildingAction.c:75",
       "doc": "The owning character no longer exists, so the framework calls the action off before the handler runs. Kind 0xa6 is not checked for a dead owner."
     },
     {
@@ -111,7 +111,7 @@
       "event": "tick",
       "guard": "!in_world",
       "doc": "Nothing happens outside the world view.",
-      "src": "he_ProcessTradeCartRoute.c:168"
+      "src": "he_ProcessTradeCartRoute.c:173"
     },
     {
       "from": "s0",
@@ -119,7 +119,7 @@
       "event": "tick",
       "guard": "!cmd_done",
       "doc": "A cart step stored a cm_SendSetAttribute id in +0x84; the supervisor waits for it.",
-      "src": "he_ProcessTradeCartRoute.c:171"
+      "src": "he_ProcessTradeCartRoute.c:176"
     },
     {
       "from": "s0",
@@ -136,14 +136,14 @@
         "gm_AddTime"
       ],
       "doc": "Every 15 minutes the supervisor moves each cart on a trade route one step along. he_TradeCartSearchList = gm_StartFilteredEntitySearch(1, 0, 0x44). he_ProcessTradeCartRoute is called for every entity from gm_QueryEntities(0, 2, 7, 4, 0x1d) with route_points != 0, (+0x20 & 1) == 0, (+0x13 & 0x20) == 0 and +0x33 != 0. Then due_time = now + 15 minutes.",
-      "src": "he_ProcessTradeCartRoute.c:180"
+      "src": "he_ProcessTradeCartRoute.c:185"
     },
     {
       "from": "sm2",
       "to": "sm2",
       "event": "tick",
       "guard": "!in_world || !cmd_done",
-      "src": "he_ProcessTradeCartRoute.c:168",
+      "src": "he_ProcessTradeCartRoute.c:173",
       "doc": "A command sent earlier has not been confirmed yet, so the handler waits and changes nothing."
     },
     {
@@ -153,7 +153,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_ProcessTradeCartRoute.c:196",
+      "src": "he_ProcessTradeCartRoute.c:201",
       "doc": "The ended action is removed: its data is released and the slot is cleared."
     }
   ],

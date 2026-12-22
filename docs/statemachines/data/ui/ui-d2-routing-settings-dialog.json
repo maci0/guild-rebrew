@@ -130,7 +130,7 @@
         "toggle_sent = 0",
         "gauge_sent = 0"
       ],
-      "src": "d2_RunRoutingSettingsDialog.c:60",
+      "src": "d2_RunRoutingSettingsDialog.c:61",
       "calls": [
         "d2_LoadForm",
         "d2_CenterDialogWindows",
@@ -150,7 +150,7 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunRoutingSettingsDialog.c:77",
+      "src": "d2_RunRoutingSettingsDialog.c:78",
       "doc": "The player is done with the settings."
     },
     {
@@ -160,7 +160,7 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunRoutingSettingsDialog.c:77",
+      "src": "d2_RunRoutingSettingsDialog.c:78",
       "doc": "The player leaves the dialog. Slider changes are still committed."
     },
     {
@@ -171,7 +171,7 @@
         "route_cleared = 1",
         "close_requested = 2"
       ],
-      "src": "d2_RunRoutingSettingsDialog.c:83",
+      "src": "d2_RunRoutingSettingsDialog.c:84",
       "calls": [
         "rt_FreeRoutePoints",
         "d2_ClearRoutePointSlot",
@@ -190,7 +190,7 @@
         "mode33 = !mode33",
         "toggle_sent++"
       ],
-      "src": "d2_RunRoutingSettingsDialog.c:101",
+      "src": "d2_RunRoutingSettingsDialog.c:102",
       "calls": [
         "cm_BeginPacketFieldDelta",
         "cm_AppendCommandSyncField",
@@ -203,14 +203,14 @@
       "to": "commit",
       "event": "frame",
       "guard": "close_requested != 0",
-      "src": "d2_RunRoutingSettingsDialog.c:76",
+      "src": "d2_RunRoutingSettingsDialog.c:77",
       "doc": "The dialog was asked to close and goes on to commit the slider."
     },
     {
       "from": "open",
       "to": "open",
       "event": "frame",
-      "src": "d2_RunRoutingSettingsDialog.c:76",
+      "src": "d2_RunRoutingSettingsDialog.c:77",
       "doc": "Nothing asked for a close, so the dialog stays on screen for another frame."
     },
     {
@@ -220,7 +220,7 @@
       "actions": [
         "gauge_sent = 1"
       ],
-      "src": "d2_RunRoutingSettingsDialog.c:110",
+      "src": "d2_RunRoutingSettingsDialog.c:111",
       "calls": [
         "d2_GetControlValue",
         "cm_BeginPacketFieldDelta",
@@ -234,7 +234,7 @@
     {
       "from": "commit",
       "to": "closed",
-      "src": "d2_RunRoutingSettingsDialog.c:118",
+      "src": "d2_RunRoutingSettingsDialog.c:119",
       "calls": [
         "d2_DestroyForm",
         "io_ClearInputState"

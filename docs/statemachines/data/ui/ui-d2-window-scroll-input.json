@@ -101,7 +101,7 @@
         "queued = 1"
       ],
       "doc": "The player holds the first scroll arrow.",
-      "src": "d2_UpdateMouseHoverAndScroll.c:323"
+      "src": "d2_UpdateMouseHoverAndScroll.c:328"
     },
     {
       "from": "ready",
@@ -111,7 +111,7 @@
         "queued = -1"
       ],
       "doc": "The player holds the second scroll arrow.",
-      "src": "d2_UpdateMouseHoverAndScroll.c:330"
+      "src": "d2_UpdateMouseHoverAndScroll.c:335"
     },
     {
       "from": "ready",
@@ -121,7 +121,7 @@
         "queued = 1"
       ],
       "doc": "The player turns the wheel one way.",
-      "src": "d2_UpdateMouseHoverAndScroll.c:343"
+      "src": "d2_UpdateMouseHoverAndScroll.c:348"
     },
     {
       "from": "ready",
@@ -131,7 +131,7 @@
         "queued = -1"
       ],
       "doc": "The player turns the wheel the other way.",
-      "src": "d2_UpdateMouseHoverAndScroll.c:340"
+      "src": "d2_UpdateMouseHoverAndScroll.c:345"
     },
     {
       "from": "arrow",
@@ -141,7 +141,7 @@
         "d2_ScrollWindow"
       ],
       "doc": "The list moves by one step. Holding the button repeats this, which scrolls at a steady pace.",
-      "src": "d2_UpdateMouseHoverAndScroll.c:325"
+      "src": "d2_UpdateMouseHoverAndScroll.c:330"
     },
     {
       "from": "arrow",
@@ -150,7 +150,7 @@
         "queued = 0"
       ],
       "doc": "The last step is still moving or an input field has the mouse, so nothing is added.",
-      "src": "d2_UpdateMouseHoverAndScroll.c:325"
+      "src": "d2_UpdateMouseHoverAndScroll.c:330"
     },
     {
       "from": "wheel",
@@ -160,7 +160,7 @@
         "d2_ScrollWindow"
       ],
       "doc": "The list under the cursor moves by one step.",
-      "src": "d2_UpdateMouseHoverAndScroll.c:338"
+      "src": "d2_UpdateMouseHoverAndScroll.c:343"
     },
     {
       "from": "wheel",
@@ -169,7 +169,7 @@
         "queued = 0"
       ],
       "doc": "No scrollable window is under the cursor or an input field has the mouse.",
-      "src": "d2_UpdateMouseHoverAndScroll.c:338"
+      "src": "d2_UpdateMouseHoverAndScroll.c:343"
     }
   ],
   "notes": [

@@ -130,7 +130,7 @@
       "actions": [
         "ret = xb0 ? 0x10 : 0x21"
       ],
-      "src": "gm_StepCardGameRound.c:17",
+      "src": "gm_StepCardGameRound.c:18",
       "doc": "Opens the round. The return flags tell the dialog to wait for the player to set the stake (0x21, the player opens) or to continue with a guest's stake (0x10)."
     },
     {
@@ -146,7 +146,7 @@
         "gm_EvaluateCardGameBoard",
         "gm_PickCardGameBet"
       ],
-      "src": "gm_StepCardGameRound.c:20",
+      "src": "gm_StepCardGameRound.c:21",
       "doc": "Collects every player's ante, deals the opening cards, scores the board and lets each player choose a bet. The dialog continues without waiting."
     },
     {
@@ -156,7 +156,7 @@
       "actions": [
         "ret = (xb0 ? 0 : 0x20) | 9"
       ],
-      "src": "gm_StepCardGameRound.c:27",
+      "src": "gm_StepCardGameRound.c:28",
       "doc": "Asks the dialog to present the hands. Bit 0x20 is added when the dialog must wait for input."
     },
     {
@@ -172,7 +172,7 @@
         "gm_DealFourthCard",
         "gm_CollectCardGameBets"
       ],
-      "src": "gm_StepCardGameRound.c:30",
+      "src": "gm_StepCardGameRound.c:31",
       "doc": "Scores the board, lets computer players fold, deals the fourth card and moves the bets to the pot."
     },
     {
@@ -186,7 +186,7 @@
         "gm_EvaluateCardGameBoard",
         "gm_PickCardGameBet"
       ],
-      "src": "gm_StepCardGameRound.c:37",
+      "src": "gm_StepCardGameRound.c:38",
       "doc": "Scores the board again and has every player choose a bet, then asks the dialog to present it."
     },
     {
@@ -200,7 +200,7 @@
         "ai_EvaluateCardGameFold",
         "gm_CollectCardGameBets"
       ],
-      "src": "gm_StepCardGameRound.c:42",
+      "src": "gm_StepCardGameRound.c:43",
       "doc": "Lets computer players fold and collects the second round of bets. Return 0x1c asks the dialog to redraw cards, bets and pot."
     },
     {
@@ -213,7 +213,7 @@
       "calls": [
         "ai_PlayCardGameTurn"
       ],
-      "src": "gm_StepCardGameRound.c:47",
+      "src": "gm_StepCardGameRound.c:48",
       "doc": "Runs the computer players' turn and asks the dialog to continue."
     },
     {
@@ -226,7 +226,7 @@
       "calls": [
         "gm_DealFifthCard"
       ],
-      "src": "gm_StepCardGameRound.c:51",
+      "src": "gm_StepCardGameRound.c:52",
       "doc": "Deals the fifth card. The dialog continues without waiting."
     },
     {
@@ -239,7 +239,7 @@
       "calls": [
         "gm_EvaluateCardGameBoard"
       ],
-      "src": "gm_StepCardGameRound.c:55",
+      "src": "gm_StepCardGameRound.c:56",
       "doc": "Scores the final board and asks the dialog to present it."
     },
     {
@@ -253,7 +253,7 @@
         "ai_EvaluateCardGameFold",
         "gm_CollectCardGameBets"
       ],
-      "src": "gm_StepCardGameRound.c:59",
+      "src": "gm_StepCardGameRound.c:60",
       "doc": "Lets computer players fold and collects the last bets."
     },
     {
@@ -266,7 +266,7 @@
       "calls": [
         "gm_SettleCardGameRound"
       ],
-      "src": "gm_StepCardGameRound.c:64",
+      "src": "gm_StepCardGameRound.c:65",
       "doc": "Pays out the pot and reports the round as settled."
     }
   ],

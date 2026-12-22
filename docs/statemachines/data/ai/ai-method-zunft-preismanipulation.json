@@ -265,7 +265,7 @@
       "from": "selected",
       "to": "r-type",
       "event": "run",
-      "src": "ai_StartZunftAufruhr.c:32",
+      "src": "ai_StartZunftAufruhr.c:33",
       "doc": "The decision loop executes the stored method for the entity."
     },
     {
@@ -427,18 +427,18 @@
       ],
       "returns": "0x36",
       "doc": "The order {3, guild slot, direction} is executed by the guild code.",
-      "src": "ai_StartZunftAufruhr.c:37"
+      "src": "ai_StartZunftAufruhr.c:38"
     },
     {
       "from": "r-type",
       "to": "run-failed",
       "returns": "0",
       "doc": "The stored request is not a price order.",
-      "src": "ai_StartZunftAufruhr.c:43"
+      "src": "ai_StartZunftAufruhr.c:44"
     }
   ],
   "notes": [
-    "ai_StartZunftPreismanipulation has status SIZE_MISMATCH in GOLDTL and GOLDDETL. The transitions were read from the GOLDTL decompile at 0x0049f6d0, which agrees with ai_StartZunftPreismanipulation.c:64..234.",
+    "ai_StartZunftPreismanipulation has status SIZE_MISMATCH in GOLDTL and GOLDDETL. The transitions were read from the GOLDTL decompile at 0x0049f6d0, which agrees with ai_StartZunftPreismanipulation.c:63..234.",
     "When a later trade scores below the current lowest one, the code stores index 1 in k, not the loop index (native 0x0049f6d0, C line 188). The machine treats k as given.",
     "Score per trade: (total + 1 - own) / total * (16 - own) / 15 * average price ratio, with total and own capped at 15.",
     "ai_RunZunftPreismanipulation is in ai_StartZunftAufruhr.c and has status RELOC."

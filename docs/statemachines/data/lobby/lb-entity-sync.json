@@ -89,7 +89,7 @@
       "to": "lookup",
       "event": "request",
       "doc": "A client wants to know the lobby entry of a player.",
-      "src": "lobbycommands.c:437"
+      "src": "lobbycommands.c:438"
     },
     {
       "from": "lookup",
@@ -102,7 +102,7 @@
         "srv_PutConnSCommand"
       ],
       "doc": "The sender is in no state to make lobby requests: it has not joined yet or the game already runs. The server logs 'invalid client state' and answers with a refusal (packet type 2).",
-      "src": "lobbycommands.c:439"
+      "src": "lobbycommands.c:440"
     },
     {
       "from": "lookup",
@@ -115,7 +115,7 @@
         "srv_PutConnSCommand"
       ],
       "doc": "The player exists. Its record is copied into the answer, which goes back to the sender only.",
-      "src": "lobbycommands.c:458"
+      "src": "lobbycommands.c:459"
     },
     {
       "from": "lookup",
@@ -127,21 +127,21 @@
         "srv_PutConnSCommand"
       ],
       "doc": "No player has this id, for example because it just left.",
-      "src": "lobbycommands.c:464"
+      "src": "lobbycommands.c:465"
     },
     {
       "from": "answered",
       "to": "idle",
       "event": "return",
       "doc": "The server is done with this lobby request and returns to reading the player's socket.",
-      "src": "lobbycommands.c:459"
+      "src": "lobbycommands.c:460"
     },
     {
       "from": "refused",
       "to": "idle",
       "event": "return",
       "doc": "The server is done with this lobby request and returns to reading the player's socket.",
-      "src": "lobbycommands.c:465"
+      "src": "lobbycommands.c:466"
     }
   ],
   "notes": [

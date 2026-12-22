@@ -89,7 +89,7 @@
       ],
       "returns": "0x3a",
       "doc": "The trainee is enrolled in the chosen trade.",
-      "src": "ai_RunBerufsausbildung.c:11"
+      "src": "ai_RunBerufsausbildung.c:12"
     },
     {
       "from": "*",
@@ -100,7 +100,7 @@
       ],
       "returns": "0",
       "doc": "The orders do not describe a trainee and a trade.",
-      "src": "ai_RunBerufsausbildung.c:22"
+      "src": "ai_RunBerufsausbildung.c:23"
     }
   ],
   "notes": [

@@ -114,7 +114,7 @@
       ],
       "returns": "0",
       "doc": "The game is paused or has no camera. A drag in progress is abandoned: the mouse limits go back to the full screen and the cursor is released. io_SetMouseCursorPos receives the cursor x for both coordinates (line 99), so the cursor is placed at (x, x), not at its old position.",
-      "src": "d3_UpdateCameraController.c:78"
+      "src": "d3_UpdateCameraController.c:76"
     },
     {
       "from": "*",
@@ -123,7 +123,7 @@
       "guard": "ui_busy",
       "returns": "pan_active",
       "doc": "The mouse is busy with a selection box or tooltip, so the camera keeps still this frame.",
-      "src": "d3_UpdateCameraController.c:44"
+      "src": "d3_UpdateCameraController.c:42"
     },
     {
       "from": "*",
@@ -137,7 +137,7 @@
       ],
       "returns": "pan_active",
       "doc": "The right button is down, so key and edge panning is skipped and only the mouse drag moves the camera. The pan flag of the last frame stays and still decides whether the pose is saved on the player's entity.",
-      "src": "d3_UpdateCameraController.c:49"
+      "src": "d3_UpdateCameraController.c:47"
     },
     {
       "from": "*",
@@ -154,7 +154,7 @@
       ],
       "returns": "pan_active",
       "doc": "Normal play: keys and screen edges pan the camera, the wheel changes height, and the pose is stored for the player when it moved.",
-      "src": "d3_UpdateCameraController.c:46"
+      "src": "d3_UpdateCameraController.c:44"
     }
   ],
   "notes": [

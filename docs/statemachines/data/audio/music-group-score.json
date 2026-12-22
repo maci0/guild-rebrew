@@ -108,7 +108,7 @@
       "actions": [
         "score += owned ? 0x1e : 0x14"
       ],
-      "src": "msx_StartLocationTrack.c:86",
+      "src": "msx_StartLocationTrack.c:87",
       "doc": "The group becomes the current music. It gains 30 points when it is tied to something the player owns, 20 otherwise, which makes it easier to interrupt later."
     },
     {
@@ -118,7 +118,7 @@
       "actions": [
         "score += 0x1e"
       ],
-      "src": "msx_SelectOutdoorTrack.c:39",
+      "src": "msx_SelectOutdoorTrack.c:40",
       "doc": "The outdoor group becomes the current music and gains 30 points."
     },
     {
@@ -129,7 +129,7 @@
         "score -= owned ? 0x1e : 0x14"
       ],
       "doc": "A building's music is about to start, so the current group is no longer current and gives back its start points: 30 when the player owns one of its ids, 20 otherwise. The outdoor group (first id 0x2694) always loses 30.",
-      "src": "msx_StartLocationTrack.c:59"
+      "src": "msx_StartLocationTrack.c:60"
     },
     {
       "from": "active",
@@ -138,7 +138,7 @@
       "actions": [
         "score -= 0x1e"
       ],
-      "src": "msx_SelectOutdoorTrack.c:29",
+      "src": "msx_SelectOutdoorTrack.c:30",
       "doc": "Outdoor music takes over. The group loses 30 points and is no longer current."
     },
     {
@@ -148,7 +148,7 @@
       "actions": [
         "score -= 0x1e"
       ],
-      "src": "msx_StopOutdoorTrackOnSeason.c:75",
+      "src": "msx_StopOutdoorTrackOnSeason.c:72",
       "doc": "The seasonal outdoor piece is stopped because the season changed. The outdoor group loses 30 points."
     },
     {
@@ -156,7 +156,7 @@
       "to": "inactive",
       "event": "track-ended",
       "doc": "No score change, so a group whose track plays to its end keeps the points it got at the start.",
-      "src": "msx_StopOutdoorTrackOnSeason.c:104"
+      "src": "msx_StopOutdoorTrackOnSeason.c:101"
     }
   ],
   "notes": [

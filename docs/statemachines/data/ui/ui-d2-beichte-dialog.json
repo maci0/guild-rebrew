@@ -112,14 +112,14 @@
       "to": "check",
       "event": "enter",
       "doc": "The player clicks the confessional in a church. Before anything is drawn the game looks at the church owner and the player's crime count.",
-      "src": "d2_OpenBeichteDialog.c:50"
+      "src": "d2_OpenBeichteDialog.c:51"
     },
     {
       "from": "check",
       "to": "closed",
       "guard": "!has_owner",
       "doc": "The church has no owner, so nobody can hear the confession and no dialog appears.",
-      "src": "d2_OpenBeichteDialog.c:50"
+      "src": "d2_OpenBeichteDialog.c:51"
     },
     {
       "from": "check",
@@ -130,13 +130,13 @@
         "d2_GetWindowListItem"
       ],
       "doc": "The player has open crimes. The dialog appears with a penance slider plus confess and cancel buttons.",
-      "src": "d2_OpenBeichteDialog.c:61"
+      "src": "d2_OpenBeichteDialog.c:62"
     },
     {
       "from": "check",
       "to": "open-clean",
       "doc": "The player has no crimes. The dialog only shows a text saying there is nothing to confess.",
-      "src": "d2_OpenBeichteDialog.c:69"
+      "src": "d2_OpenBeichteDialog.c:70"
     },
     {
       "from": "open-penance",
@@ -156,7 +156,7 @@
         "d2_ShowModalMessageBox"
       ],
       "doc": "The player confesses and passes the action blocker check for the chosen penance. Action points are spent, half the penance value in crimes is cleared, and a foreign church owner gains 1 action point and is notified.",
-      "src": "d2_OpenBeichteDialog.c:77"
+      "src": "d2_OpenBeichteDialog.c:78"
     },
     {
       "from": "open-penance",
@@ -167,7 +167,7 @@
         "d2_CheckActionBlocker"
       ],
       "doc": "The player has fewer action points (+0x194) than the chosen penance. d2_CheckActionBlocker shows message 0x74 and the dialog stays open; nothing is spent or cleared.",
-      "src": "d2_OpenBeichteDialog.c:80"
+      "src": "d2_OpenBeichteDialog.c:81"
     },
     {
       "from": "open-penance",
@@ -177,7 +177,7 @@
         "close_requested = 1"
       ],
       "doc": "The player presses the cancel button. Nothing is ordered and the dialog closes at the end of this frame.",
-      "src": "d2_OpenBeichteDialog.c:100"
+      "src": "d2_OpenBeichteDialog.c:101"
     },
     {
       "from": "open-penance",
@@ -187,7 +187,7 @@
         "close_requested = 1"
       ],
       "doc": "The player right-clicks to dismiss the dialog. It closes at the end of this frame.",
-      "src": "d2_OpenBeichteDialog.c:73"
+      "src": "d2_OpenBeichteDialog.c:74"
     },
     {
       "from": "open-clean",
@@ -197,7 +197,7 @@
         "close_requested = 1"
       ],
       "doc": "The player right-clicks to dismiss the dialog. It closes at the end of this frame.",
-      "src": "d2_OpenBeichteDialog.c:73"
+      "src": "d2_OpenBeichteDialog.c:74"
     },
     {
       "from": "open-penance",
@@ -208,7 +208,7 @@
         "d2_DestroyForm"
       ],
       "doc": "The frame loop sees the close request. The dialog is removed from the screen and control returns to the caller.",
-      "src": "d2_OpenBeichteDialog.c:104"
+      "src": "d2_OpenBeichteDialog.c:105"
     },
     {
       "from": "open-clean",
@@ -219,7 +219,7 @@
         "d2_DestroyForm"
       ],
       "doc": "The frame loop sees the close request. The dialog is removed from the screen and control returns to the caller.",
-      "src": "d2_OpenBeichteDialog.c:104"
+      "src": "d2_OpenBeichteDialog.c:105"
     }
   ]
 }

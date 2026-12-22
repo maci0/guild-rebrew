@@ -164,27 +164,27 @@
         "cm_SendSetHE"
       ],
       "doc": "The town gets a travelling bard who will perform again and again. +0xac = gm_GetGedichtCount() (number of poems), +0xb4 = -1, due time = now, pending_command_id = cm_SendSetHE(0).",
-      "src": "he_InitAction0x6bGedicht.c:17"
+      "src": "he_InitAction0x6bGedicht.c:18"
     },
     {
       "from": "created",
       "to": "s0",
       "event": "create",
       "doc": "Replica: the create handler does nothing.",
-      "src": "he_InitAction0x6bGedicht.c:13"
+      "src": "he_InitAction0x6bGedicht.c:14"
     },
     {
       "from": "*",
       "to": "sm2",
       "event": "cancel",
-      "src": "he_CancelInvalidBuildingAction.c:74",
+      "src": "he_CancelInvalidBuildingAction.c:75",
       "doc": "The owner entity of the action no longer exists or was replaced. The framework marks the record so the handler removes it on this dispatch. Kind 0x6b is not checked for a dead owner."
     },
     {
       "from": "*",
       "to": "sm1",
       "event": "abort",
-      "src": "command.c:5567",
+      "src": "command.c:5575",
       "doc": "Another part of the game cancels this action. The handler sees the cancel value on its next dispatch."
     },
     {
@@ -194,7 +194,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunBardeEvent.c:47",
+      "src": "he_RunBardeEvent.c:48",
       "doc": "The cancelled action is removed and its record slot released."
     },
     {
@@ -204,7 +204,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunBardeEvent.c:47",
+      "src": "he_RunBardeEvent.c:48",
       "doc": "The cancelled action is removed and its record slot released."
     },
     {
@@ -212,7 +212,7 @@
       "to": "s0",
       "event": "tick",
       "guard": "!cmd_done",
-      "src": "he_RunBardeEvent.c:52",
+      "src": "he_RunBardeEvent.c:53",
       "doc": "The last network command sent by this action is not confirmed yet, so the handler waits for it."
     },
     {
@@ -220,7 +220,7 @@
       "to": "s0",
       "event": "tick",
       "guard": "replica",
-      "src": "he_RunBardeEvent.c:58",
+      "src": "he_RunBardeEvent.c:59",
       "doc": "This peer only mirrors the action. The driving peer does the work, so nothing happens here."
     },
     {
@@ -237,14 +237,14 @@
         "cm_SendSetHE"
       ],
       "doc": "The bard chooses a poem and will perform in 3 to 6 days at 10:00. Stores poem id (+0xac) and variant (+0xae). Due time = now with the day field + gm_RandomMod(4) + 3, hour field +0x56 = 10, +0x58 = 0. cm_SendSetHE(1); pending_command_id is reset to -1.",
-      "src": "he_RunBardeEvent.c:68"
+      "src": "he_RunBardeEvent.c:69"
     },
     {
       "from": "s1",
       "to": "s1",
       "event": "tick",
       "guard": "!cmd_done",
-      "src": "he_RunBardeEvent.c:52",
+      "src": "he_RunBardeEvent.c:53",
       "doc": "The last network command sent by this action is not confirmed yet, so the handler waits for it."
     },
     {
@@ -252,7 +252,7 @@
       "to": "s1",
       "event": "tick",
       "guard": "replica",
-      "src": "he_RunBardeEvent.c:73",
+      "src": "he_RunBardeEvent.c:74",
       "doc": "This peer only mirrors the action. The driving peer does the work, so nothing happens here."
     },
     {
@@ -269,14 +269,14 @@
         "cm_SendSetHE"
       ],
       "doc": "Every player is told that the bard is in town today. Posts text 0x1e29 to every slot of type 6 or 7, due time += 5 minutes, pending_command_id = cm_SendSetHE(2).",
-      "src": "he_RunBardeEvent.c:86"
+      "src": "he_RunBardeEvent.c:87"
     },
     {
       "from": "s2",
       "to": "s2",
       "event": "tick",
       "guard": "!cmd_done",
-      "src": "he_RunBardeEvent.c:52",
+      "src": "he_RunBardeEvent.c:53",
       "doc": "The last network command sent by this action is not confirmed yet, so the handler waits for it."
     },
     {
@@ -293,7 +293,7 @@
         "gm_AddTime"
       ],
       "doc": "It is 20:00 and the bard stops performing. Asks the bard script to exit, due time = now + 10 minutes, action_state = 3 written directly.",
-      "src": "he_RunBardeEvent.c:115"
+      "src": "he_RunBardeEvent.c:116"
     },
     {
       "from": "s2",
@@ -311,7 +311,7 @@
         "d3_FreeEventGfxSlot"
       ],
       "doc": "Loads barde_create.esc in scene context 0, tags it 0x68427244, stores its id in +0xb4 and calls script function 1 with the bard entry's f_8. Due time = now + 5 minutes.",
-      "src": "he_RunBardeEvent.c:118"
+      "src": "he_RunBardeEvent.c:119"
     },
     {
       "from": "s2",
@@ -321,14 +321,14 @@
         "d3_FreeEventGfxSlot"
       ],
       "doc": "Script still alive: recheck in 5 minutes. Frees the event gfx slot when the local player slot has bit 0x20000 set at +0x1c8.",
-      "src": "he_RunBardeEvent.c:118"
+      "src": "he_RunBardeEvent.c:119"
     },
     {
       "from": "s3",
       "to": "s3",
       "event": "tick",
       "guard": "!cmd_done",
-      "src": "he_RunBardeEvent.c:52",
+      "src": "he_RunBardeEvent.c:53",
       "doc": "The last network command sent by this action is not confirmed yet, so the handler waits for it."
     },
     {
@@ -342,7 +342,7 @@
         "cm_SendSetHE"
       ],
       "doc": "The audience is released and the bard starts to plan the next performance tomorrow at 6:00. Clears bit 0x20000 at +0x1c8 of every slot that has it, due time = now with the day field + 1 and hour field 6, frees the event gfx slot, cm_SendSetHE(0).",
-      "src": "he_RunBardeEvent.c:147"
+      "src": "he_RunBardeEvent.c:148"
     },
     {
       "from": "s3",
@@ -352,12 +352,12 @@
         "d3_FreeEventGfxSlot"
       ],
       "doc": "Without flags & 2 the handler only resets the due time and frees the gfx slot. The state returns to 0 when the cm_ExSetHE packet of the driving peer arrives.",
-      "src": "he_RunBardeEvent.c:149"
+      "src": "he_RunBardeEvent.c:150"
     }
   ],
   "notes": [
-    "On a replica (flags & 4) states 0 and 1 do nothing; the state advances when the cm_ExSetHE packet of the driving peer arrives (command.c:5567). The simulator shows that as no change.",
-    "State 3 is entered by a direct write (he_RunBardeEvent.c:115), not by cm_SendSetHE, so each peer reaches it from its own clock.",
+    "On a replica (flags & 4) states 0 and 1 do nothing; the state advances when the cm_ExSetHE packet of the driving peer arrives (command.c:5575). The simulator shows that as no change.",
+    "State 3 is entered by a direct write (he_RunBardeEvent.c:116), not by cm_SendSetHE, so each peer reaches it from its own clock.",
     "he_RunBardeEvent.c (GOLD 0x0054dcd0) now shares the GoldTL body.",
     "The first field of the 14-byte time (+0x52) is treated as a day count and +0x56 as the hour because of the values written (10, 6, 0x14). The field names are not in the headers."
   ]

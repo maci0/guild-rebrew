@@ -104,7 +104,7 @@
       "from": "ready",
       "to": "look",
       "event": "click",
-      "src": "cut_DispatchTacticalOrder.c:52",
+      "src": "cut_DispatchTacticalOrder.c:53",
       "doc": "The player points at something."
     },
     {
@@ -117,7 +117,7 @@
       "calls": [
         "cut_AssignTargetOrder"
       ],
-      "src": "cut_DispatchTacticalOrder.c:58",
+      "src": "cut_DispatchTacticalOrder.c:59",
       "doc": "The fighter attacks the clicked person."
     },
     {
@@ -130,7 +130,7 @@
       "calls": [
         "gm_IssueEscapeOrder"
       ],
-      "src": "cut_DispatchTacticalOrder.c:66",
+      "src": "cut_DispatchTacticalOrder.c:67",
       "doc": "The fighter runs to the exit."
     },
     {
@@ -143,7 +143,7 @@
       "calls": [
         "cut_AssignConquerTarget"
       ],
-      "src": "cut_DispatchTacticalOrder.c:71",
+      "src": "cut_DispatchTacticalOrder.c:72",
       "doc": "The fighter takes the conquest point."
     },
     {
@@ -156,7 +156,7 @@
       "calls": [
         "he_QueueTradeWareCommand"
       ],
-      "src": "cut_DispatchTacticalOrder.c:76",
+      "src": "cut_DispatchTacticalOrder.c:77",
       "doc": "The fighter carries off the goods."
     },
     {
@@ -169,7 +169,7 @@
       "calls": [
         "cm_SendUpdateCutsceneEntitySlot"
       ],
-      "src": "cut_DispatchTacticalOrder.c:95",
+      "src": "cut_DispatchTacticalOrder.c:96",
       "doc": "The fighter walks to the clicked spot."
     },
     {
@@ -179,13 +179,13 @@
       "calls": [
         "d2_ShowStatusBanner"
       ],
-      "src": "cut_DispatchTacticalOrder.c:102",
+      "src": "cut_DispatchTacticalOrder.c:103",
       "doc": "The spot cannot be reached and a message says so."
     },
     {
       "from": "look",
       "to": "ready",
-      "src": "cut_DispatchTacticalOrder.c:106",
+      "src": "cut_DispatchTacticalOrder.c:107",
       "doc": "A friend or an unimportant object was clicked. Nothing happens."
     }
   ],

@@ -109,14 +109,14 @@
     "d2_SelectRadioGroup"
    ],
    "doc": "The game calls the function, which starts this dialog.",
-   "src": "d2_RunChooseHistoryLevelDialog.c:36"
+   "src": "d2_RunChooseHistoryLevelDialog.c:152"
   },
   {
    "from": "open",
    "to": "c-pick",
    "event": "click-accept",
    "doc": "The player confirms the highlighted entry.",
-   "src": "d2_RunChooseHistoryLevelDialog.c:73"
+   "src": "d2_RunChooseHistoryLevelDialog.c:189"
   },
   {
    "from": "c-pick",
@@ -127,7 +127,7 @@
     "ret = 0xff"
    ],
    "doc": "The player chose to go back.",
-   "src": "d2_RunChooseHistoryLevelDialog.c:74"
+   "src": "d2_RunChooseHistoryLevelDialog.c:190"
   },
   {
    "from": "c-pick",
@@ -138,7 +138,7 @@
     "ret = 0"
    ],
    "doc": "The player continues as a free game.",
-   "src": "d2_RunChooseHistoryLevelDialog.c:79"
+   "src": "d2_RunChooseHistoryLevelDialog.c:195"
   },
   {
    "from": "c-pick",
@@ -153,7 +153,7 @@
     "d2_ChooseMission"
    ],
    "doc": "The player chose a mission level and confirmed it.",
-   "src": "d2_RunChooseHistoryLevelDialog.c:101"
+   "src": "d2_RunChooseHistoryLevelDialog.c:217"
   },
   {
    "from": "c-pick",
@@ -167,7 +167,7 @@
     "d2_ChooseMission"
    ],
    "doc": "The mission was not confirmed, so the list stays, now with the free game item selected (d2_SelectRadioGroup(list, 0) runs before d2_ChooseMission).",
-   "src": "d2_RunChooseHistoryLevelDialog.c:102"
+   "src": "d2_RunChooseHistoryLevelDialog.c:218"
   }
  ],
  "notes": [

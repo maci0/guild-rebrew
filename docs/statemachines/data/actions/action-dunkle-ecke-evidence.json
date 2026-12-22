@@ -92,7 +92,7 @@
         "visits_left = visits_init",
         "evidence = 0"
       ],
-      "src": "he_InitDunkleEcke.c:38",
+      "src": "he_InitDunkleEcke.c:39",
       "doc": "A new evidence hunt starts with 5 to 8 planned building visits and no evidence."
     },
     {
@@ -121,6 +121,6 @@
     }
   ],
   "notes": [
-    "Native addresses refer to the GOLDTL function at 0x00557460; the same logic is at he_RunDunkleEcke.c:160-170."
+    "Native addresses refer to the GOLDTL function at 0x00557460; the same logic is at he_RunDunkleEcke.c:161-170."
   ]
 }

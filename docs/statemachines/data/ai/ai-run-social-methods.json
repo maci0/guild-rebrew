@@ -138,7 +138,7 @@
       ],
       "returns": "0x28",
       "doc": "The character threatens (Drohen) the chosen person.",
-      "src": "ai_RunDrohen.c:8"
+      "src": "ai_RunDrohen.c:9"
     },
     {
       "from": "*",
@@ -152,7 +152,7 @@
       ],
       "returns": "0",
       "doc": "The game refused the deed (wrong order, missing right, target protected); nothing happens.",
-      "src": "ai_RunDrohen.c:8"
+      "src": "ai_RunDrohen.c:9"
     },
     {
       "from": "*",
@@ -169,7 +169,7 @@
       ],
       "returns": "0x29",
       "doc": "The character has pamphlets (Pamphlete) printed against the chosen person. It is then marked with bit 0x100 at +0x1e8 so that it does not repeat the deed at once.",
-      "src": "ai_RunPamphlete.c:11"
+      "src": "ai_RunPamphlete.c:12"
     },
     {
       "from": "*",
@@ -183,7 +183,7 @@
       ],
       "returns": "0",
       "doc": "The game refused the deed (wrong order, missing right, target protected); nothing happens.",
-      "src": "ai_RunPamphlete.c:11"
+      "src": "ai_RunPamphlete.c:12"
     },
     {
       "from": "*",
@@ -200,7 +200,7 @@
       ],
       "returns": "0x2a",
       "doc": "The character denounces (Anschwaerzen) the chosen person to the authorities. It is then marked with bit 0x200 at +0x1e8 so that it does not repeat the deed at once.",
-      "src": "ai_RunAnschwaerzen.c:9"
+      "src": "ai_RunAnschwaerzen.c:10"
     },
     {
       "from": "*",
@@ -214,7 +214,7 @@
       ],
       "returns": "0",
       "doc": "The game refused the deed (wrong order, missing right, target protected); nothing happens.",
-      "src": "ai_RunAnschwaerzen.c:9"
+      "src": "ai_RunAnschwaerzen.c:10"
     },
     {
       "from": "*",
@@ -229,7 +229,7 @@
       ],
       "returns": "0x2b",
       "doc": "The character insults (Beleidigen) the chosen person in public, using privilege 8.",
-      "src": "ai_RunBeleidigen.c:8"
+      "src": "ai_RunBeleidigen.c:9"
     },
     {
       "from": "*",
@@ -243,7 +243,7 @@
       ],
       "returns": "0",
       "doc": "The game refused the deed (wrong order, missing right, target protected); nothing happens.",
-      "src": "ai_RunBeleidigen.c:8"
+      "src": "ai_RunBeleidigen.c:9"
     },
     {
       "from": "*",
@@ -258,7 +258,7 @@
       ],
       "returns": "0x2c",
       "doc": "The character blackmails (Erpressen) the chosen person, using privilege 4.",
-      "src": "ai_RunErpressen.c:8"
+      "src": "ai_RunErpressen.c:9"
     },
     {
       "from": "*",
@@ -272,7 +272,7 @@
       ],
       "returns": "0",
       "doc": "The game refused the deed (wrong order, missing right, target protected); nothing happens.",
-      "src": "ai_RunErpressen.c:8"
+      "src": "ai_RunErpressen.c:9"
     },
     {
       "from": "*",
@@ -287,7 +287,7 @@
       ],
       "returns": "0x27",
       "doc": "The office holder uses a power of its office (Amt).",
-      "src": "ai_RunUseAmt.c:8"
+      "src": "ai_RunUseAmt.c:9"
     },
     {
       "from": "*",
@@ -301,7 +301,7 @@
       ],
       "returns": "0",
       "doc": "The game refused the deed (wrong order, missing right, target protected); nothing happens.",
-      "src": "ai_RunUseAmt.c:8"
+      "src": "ai_RunUseAmt.c:9"
     }
   ],
   "notes": [

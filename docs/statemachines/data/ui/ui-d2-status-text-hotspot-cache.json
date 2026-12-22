@@ -107,7 +107,7 @@
       "actions": [
         "pickable = 1"
       ],
-      "src": "RegisterStatusText.c:38",
+      "src": "RegisterStatusText.c:39",
       "doc": "A name already registered is only made pickable again; its old text and cursor stay."
     },
     {
@@ -121,7 +121,7 @@
       "calls": [
         "d3_FindSceneObjectByName"
       ],
-      "src": "RegisterStatusText.c:61",
+      "src": "RegisterStatusText.c:62",
       "doc": "The object is found in the scene, the text (up to 0x7f chars), name (up to 0x3f chars) and cursor are stored and the object becomes clickable."
     },
     {
@@ -129,7 +129,7 @@
       "to": "empty",
       "event": "register",
       "guard": "!free_slot || !found",
-      "src": "RegisterStatusText.c:49",
+      "src": "RegisterStatusText.c:50",
       "doc": "With all 32 slots taken, or no object of that name in the scene, the call formats a debug message that is never shown and returns 0."
     },
     {
@@ -139,14 +139,14 @@
       "actions": [
         "pickable = 0"
       ],
-      "src": "d2_ClearStatusTextSlots.c:27",
+      "src": "d2_ClearStatusTextSlots.c:28",
       "doc": "Leaving the interior makes the object inert again and frees the slot."
     },
     {
       "from": "bound",
       "to": "empty",
       "event": "clear-cache",
-      "src": "d3_ClearSceneObjectCache.c:25",
+      "src": "d3_ClearSceneObjectCache.c:26",
       "doc": "The slot is emptied together with the scene; the object's pick mask is not reset."
     }
   ],

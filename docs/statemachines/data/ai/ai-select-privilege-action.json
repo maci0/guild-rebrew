@@ -195,7 +195,7 @@
         "gm_LookupEntityRecordById"
       ],
       "doc": "First the routine looks for an active blackmail (action 0x45, HE_ERPRESSUNG) run by the entity and resolves its victim.",
-      "src": "ai_SelectPrivilegeAction.c:66"
+      "src": "ai_SelectPrivilegeAction.c:67"
     },
     {
       "from": "done",
@@ -212,27 +212,27 @@
         "gm_LookupEntityRecordById"
       ],
       "doc": "First the routine looks for an active blackmail (action 0x45, HE_ERPRESSUNG) run by the entity and resolves its victim.",
-      "src": "ai_SelectPrivilegeAction.c:66"
+      "src": "ai_SelectPrivilegeAction.c:67"
     },
     {
       "from": "c-type",
       "to": "c-lists",
       "guard": "req_type == 0",
-      "src": "ai_SelectPrivilegeAction.c:76",
+      "src": "ai_SelectPrivilegeAction.c:77",
       "doc": "Nothing is preset, so the routine builds the lists of usable ids."
     },
     {
       "from": "c-type",
       "to": "c-preset",
       "guard": "req_type == 0x10",
-      "src": "ai_SelectPrivilegeAction.c:126",
+      "src": "ai_SelectPrivilegeAction.c:127",
       "doc": "The caller named an id, so only that one is checked."
     },
     {
       "from": "c-type",
       "to": "done",
       "returns": "0",
-      "src": "ai_SelectPrivilegeAction.c:141",
+      "src": "ai_SelectPrivilegeAction.c:142",
       "doc": "The request record has an unknown type. The routine gives up."
     },
     {
@@ -243,7 +243,7 @@
         "gm_CheckPrivilege"
       ],
       "returns": "0",
-      "src": "ai_SelectPrivilegeAction.c:102",
+      "src": "ai_SelectPrivilegeAction.c:103",
       "doc": "The actor may not use any id from the table right now."
     },
     {
@@ -256,7 +256,7 @@
       "calls": [
         "gm_RandomMod"
       ],
-      "src": "ai_SelectPrivilegeAction.c:95",
+      "src": "ai_SelectPrivilegeAction.c:96",
       "doc": "An id usable by the actor alone exists. With both lists filled a coin flip chose this one."
     },
     {
@@ -265,7 +265,7 @@
       "actions": [
         "mode = 2"
       ],
-      "src": "ai_SelectPrivilegeAction.c:104",
+      "src": "ai_SelectPrivilegeAction.c:105",
       "doc": "Only ids of the blackmailed person are usable, or the coin flip chose them."
     },
     {
@@ -277,7 +277,7 @@
         "gm_CheckPrivilege"
       ],
       "returns": "0",
-      "src": "ai_SelectPrivilegeAction.c:111",
+      "src": "ai_SelectPrivilegeAction.c:112",
       "doc": "The drawn id no longer passes the privilege check, so nothing is chosen."
     },
     {
@@ -287,7 +287,7 @@
         "sel = 3"
       ],
       "doc": "The character will use a power of its own office, if the routine for that power finds a use for it. request = {0x10, id, 3}.",
-      "src": "ai_SelectPrivilegeAction.c:122"
+      "src": "ai_SelectPrivilegeAction.c:123"
     },
     {
       "from": "c-draw2",
@@ -298,7 +298,7 @@
         "gm_CheckPrivilege"
       ],
       "returns": "0",
-      "src": "ai_SelectPrivilegeAction.c:119",
+      "src": "ai_SelectPrivilegeAction.c:120",
       "doc": "The drawn id no longer passes the privilege check, so nothing is chosen."
     },
     {
@@ -308,7 +308,7 @@
         "sel = 4"
       ],
       "doc": "The character will use an office power of the person it is blackmailing, if the routine for that power finds a use for it. request = {0x10, id, 4}.",
-      "src": "ai_SelectPrivilegeAction.c:122"
+      "src": "ai_SelectPrivilegeAction.c:123"
     },
     {
       "from": "c-preset",
@@ -321,7 +321,7 @@
       "calls": [
         "gm_CheckPrivilege"
       ],
-      "src": "ai_SelectPrivilegeAction.c:130",
+      "src": "ai_SelectPrivilegeAction.c:131",
       "doc": "The named id is usable by the actor alone."
     },
     {
@@ -335,14 +335,14 @@
       "calls": [
         "gm_CheckPrivilege"
       ],
-      "src": "ai_SelectPrivilegeAction.c:137",
+      "src": "ai_SelectPrivilegeAction.c:138",
       "doc": "The named id is usable only through the blackmailed person."
     },
     {
       "from": "c-preset",
       "to": "done",
       "returns": "0",
-      "src": "ai_SelectPrivilegeAction.c:135",
+      "src": "ai_SelectPrivilegeAction.c:136",
       "doc": "The named id is not usable in either mode."
     },
     {
@@ -355,7 +355,7 @@
       "calls": [
         "ai_CheckAction012Predicate"
       ],
-      "src": "ai_SelectPrivilegeAction.c:146",
+      "src": "ai_SelectPrivilegeAction.c:147",
       "doc": "Privilege action 0x12 (Absetzen, removing an office holder; handler gm_HandleAbsetzenPrivilege; also the Amtsbewerbung fallback): its predicate decides whether the actor may do it now and fills the request."
     },
     {
@@ -368,7 +368,7 @@
       "calls": [
         "ai_CheckLawActionPredicate"
       ],
-      "src": "ai_SelectPrivilegeAction.c:150",
+      "src": "ai_SelectPrivilegeAction.c:151",
       "doc": "Privilege action 0x13 or 0x14 (proposing a law; handlers gm_HandlePrimaryLawPrivilege and gm_HandleSecondaryLawPrivilege): its predicate decides whether the actor may do it now and fills the request."
     },
     {
@@ -381,7 +381,7 @@
       "calls": [
         "ai_CheckAction01cPredicate"
       ],
-      "src": "ai_SelectPrivilegeAction.c:153",
+      "src": "ai_SelectPrivilegeAction.c:154",
       "doc": "Privilege action 0x1c (Becircen, charming somebody; handler gm_HandleBecircenPrivilege): its predicate decides whether the actor may do it now and fills the request."
     },
     {
@@ -394,7 +394,7 @@
       "calls": [
         "ai_CheckAction01dPredicate"
       ],
-      "src": "ai_SelectPrivilegeAction.c:156",
+      "src": "ai_SelectPrivilegeAction.c:157",
       "doc": "Privilege action 0x1d (Gegenspionage, counter espionage; handler gm_HandleGegenspionagePrivilege): its predicate decides whether the actor may do it now and fills the request."
     },
     {
@@ -407,7 +407,7 @@
       "calls": [
         "ai_PrivilegeAction33AlwaysAllowed"
       ],
-      "src": "ai_SelectPrivilegeAction.c:162",
+      "src": "ai_SelectPrivilegeAction.c:163",
       "doc": "Privilege action 0x21 (Unterschlagung, embezzlement; handler gm_HandleUnterschlagungPrivilege; always allowed in GOLD and GOLDTL): its predicate decides whether the actor may do it now and fills the request."
     },
     {
@@ -420,7 +420,7 @@
       "calls": [
         "ai_CheckUseTrankPredicate"
       ],
-      "src": "ai_SelectPrivilegeAction.c:166",
+      "src": "ai_SelectPrivilegeAction.c:167",
       "doc": "Privilege action 0x24 (Gegenspionage of the senior offices; handler gm_HandleSeniorGegenspionagePrivilege; the predicate name ai_CheckUseTrankPredicate speaks of a potion): its predicate decides whether the actor may do it now and fills the request."
     },
     {
@@ -433,7 +433,7 @@
       "calls": [
         "ai_CheckAction025Predicate"
       ],
-      "src": "ai_SelectPrivilegeAction.c:169",
+      "src": "ai_SelectPrivilegeAction.c:170",
       "doc": "Privilege action 0x25: its predicate decides whether the actor may do it now and fills the request. The game meaning of ids without a name here is not established."
     },
     {
@@ -446,7 +446,7 @@
       "calls": [
         "ai_CheckAction027Predicate"
       ],
-      "src": "ai_SelectPrivilegeAction.c:172",
+      "src": "ai_SelectPrivilegeAction.c:173",
       "doc": "Privilege action 0x27 (taking action points from a person; handler gm_HandleDrainTargetApPrivilege): its predicate decides whether the actor may do it now and fills the request."
     },
     {
@@ -459,7 +459,7 @@
       "calls": [
         "ai_CheckAction028Predicate"
       ],
-      "src": "ai_SelectPrivilegeAction.c:175",
+      "src": "ai_SelectPrivilegeAction.c:176",
       "doc": "Privilege action 0x28: its predicate decides whether the actor may do it now and fills the request. The game meaning of ids without a name here is not established."
     },
     {
@@ -472,7 +472,7 @@
       "calls": [
         "ai_CheckAction029Predicate"
       ],
-      "src": "ai_SelectPrivilegeAction.c:178",
+      "src": "ai_SelectPrivilegeAction.c:179",
       "doc": "Privilege action 0x29 (Bekehren, converting people; handler gm_DispatchBekehrenAction): its predicate decides whether the actor may do it now and fills the request."
     },
     {
@@ -485,7 +485,7 @@
       "calls": [
         "ai_CheckAction02aPredicate"
       ],
-      "src": "ai_SelectPrivilegeAction.c:181",
+      "src": "ai_SelectPrivilegeAction.c:182",
       "doc": "Privilege action 0x2a (Frieden stiften, making peace; handler gm_HandleFriedenStiftenPrivilege): its predicate decides whether the actor may do it now and fills the request."
     },
     {
@@ -498,7 +498,7 @@
       "calls": [
         "ai_CheckAction02bPredicate"
       ],
-      "src": "ai_SelectPrivilegeAction.c:184",
+      "src": "ai_SelectPrivilegeAction.c:185",
       "doc": "Privilege action 0x2b (Abbitte, apology; handler gm_HandleAbbittePrivilege): its predicate decides whether the actor may do it now and fills the request."
     },
     {
@@ -511,7 +511,7 @@
       "calls": [
         "ai_CheckAction02cPredicate"
       ],
-      "src": "ai_SelectPrivilegeAction.c:187",
+      "src": "ai_SelectPrivilegeAction.c:188",
       "doc": "Privilege action 0x2c (viewing evidence for a trial; handler gm_DispatchCourtTrialAction): its predicate decides whether the actor may do it now and fills the request."
     },
     {
@@ -524,7 +524,7 @@
       "calls": [
         "ai_CheckAction02dPredicate"
       ],
-      "src": "ai_SelectPrivilegeAction.c:190",
+      "src": "ai_SelectPrivilegeAction.c:191",
       "doc": "Privilege action 0x2d (Wunder, miracle; handler gm_HandleWunderPrivilege): its predicate decides whether the actor may do it now and fills the request."
     },
     {
@@ -537,7 +537,7 @@
       "calls": [
         "ai_CheckAction031Predicate"
       ],
-      "src": "ai_SelectPrivilegeAction.c:193",
+      "src": "ai_SelectPrivilegeAction.c:194",
       "doc": "Privilege action 0x31 (office support; handler gm_HandleOfficeSupportPrivilege): its predicate decides whether the actor may do it now and fills the request."
     },
     {
@@ -550,7 +550,7 @@
       "calls": [
         "ai_CheckDunkleEckePredicate"
       ],
-      "src": "ai_SelectPrivilegeAction.c:196",
+      "src": "ai_SelectPrivilegeAction.c:197",
       "doc": "Privilege action 0x32 (Verhoer, interrogation; handler gm_DispatchVerhoerAction; the predicate name ai_CheckDunkleEckePredicate speaks of the dark corner): its predicate decides whether the actor may do it now and fills the request."
     },
     {
@@ -563,7 +563,7 @@
       "calls": [
         "ai_CheckAction035Predicate"
       ],
-      "src": "ai_SelectPrivilegeAction.c:199",
+      "src": "ai_SelectPrivilegeAction.c:200",
       "doc": "Privilege action 0x35 (Verhoer, interrogation dialog; handler gm_HandleVerhoerPrivilege): its predicate decides whether the actor may do it now and fills the request."
     },
     {
@@ -576,7 +576,7 @@
       "calls": [
         "ai_SelectAction037Target"
       ],
-      "src": "ai_SelectPrivilegeAction.c:202",
+      "src": "ai_SelectPrivilegeAction.c:203",
       "doc": "Privilege action 0x37 (Verhoer, second variant; handler gm_HandleVerhoerMode2Privilege): its predicate decides whether the actor may do it now and fills the request."
     },
     {
@@ -586,11 +586,11 @@
         "ret = 0"
       ],
       "doc": "No case for this id: returns 0.",
-      "src": "ai_SelectPrivilegeAction.c:205"
+      "src": "ai_SelectPrivilegeAction.c:206"
     }
   ],
   "notes": [
     "The id table has 19 entries (GOLDTL 0x67fa58..0x67faa4, GOLD 0x600df0..0x600e3c, GOLDDETL 0x62a0a8..0x62a0f4).",
-    "GOLDDETL calls CheckGameDisc for id 0x21 where GOLD and GOLDTL call ai_PrivilegeAction33AlwaysAllowed (ai_SelectPrivilegeAction.c:159)."
+    "GOLDDETL calls CheckGameDisc for id 0x21 where GOLD and GOLDTL call ai_PrivilegeAction33AlwaysAllowed (ai_SelectPrivilegeAction.c:160)."
   ]
 }

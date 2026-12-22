@@ -90,7 +90,7 @@
       ],
       "returns": "0x0a",
       "doc": "The character already holds an office or no candidate place is free. Nothing is sent, yet the turn counts as an executed application.",
-      "src": "ai_RunAmtsbewerbung.c:13"
+      "src": "ai_RunAmtsbewerbung.c:14"
     },
     {
       "from": "*",
@@ -105,7 +105,7 @@
       ],
       "returns": "0x0a",
       "doc": "The assign office command is queued for the server.",
-      "src": "ai_RunAmtsbewerbung.c:13"
+      "src": "ai_RunAmtsbewerbung.c:14"
     },
     {
       "from": "*",
@@ -116,7 +116,7 @@
       ],
       "returns": "0",
       "doc": "Not an application order, or the queued command got status slot 0, which the routine cannot tell apart from failure.",
-      "src": "ai_RunAmtsbewerbung.c:10"
+      "src": "ai_RunAmtsbewerbung.c:11"
     }
   ],
   "notes": [

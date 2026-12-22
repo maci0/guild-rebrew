@@ -95,7 +95,7 @@
       "event": "start",
       "guard": "!slot_available",
       "doc": "The request is dropped silently.",
-      "src": "ch_StartFade.c:35"
+      "src": "ch_StartFade.c:34"
     },
     {
       "from": "free",
@@ -110,7 +110,7 @@
         "d3_ChangeObjectTransparency"
       ],
       "doc": "Start time is ch_UpdateTime - 1 and alpha starts at 0xff.",
-      "src": "ch_StartFade.c:38"
+      "src": "ch_StartFade.c:37"
     },
     {
       "from": "fading",

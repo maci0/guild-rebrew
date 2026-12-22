@@ -107,7 +107,7 @@
       "actions": [
         "run_ret = 0"
       ],
-      "src": "ai_RunUseTrank.c:20",
+      "src": "ai_RunUseTrank.c:22",
       "doc": "The decision loop executes the stored method for the entity."
     },
     {
@@ -118,7 +118,7 @@
         "gm_QueryEntities"
       ],
       "returns": "0",
-      "src": "ai_RunUseTrank.c:27",
+      "src": "ai_RunUseTrank.c:29",
       "doc": "The object is no longer in the actor's inventory, so nothing is used."
     },
     {
@@ -129,13 +129,13 @@
         "gm_LookupSpecialObject"
       ],
       "returns": "0",
-      "src": "ai_RunUseTrank.c:31",
+      "src": "ai_RunUseTrank.c:33",
       "doc": "The object has no special object definition, so nothing is used."
     },
     {
       "from": "r-item",
       "to": "r-use",
-      "src": "ai_RunUseTrank.c:32",
+      "src": "ai_RunUseTrank.c:34",
       "doc": "Object and definition are present, so the actor uses the object."
     },
     {
@@ -146,7 +146,7 @@
         "gm_UseSpecialObject"
       ],
       "returns": "0",
-      "src": "ai_RunUseTrank.c:35",
+      "src": "ai_RunUseTrank.c:37",
       "doc": "The object could not be used, so the action fails."
     },
     {
@@ -158,7 +158,7 @@
         "effect_scale_x2 = 2"
       ],
       "returns": "0x24",
-      "src": "ai_RunUseTrank.c:36",
+      "src": "ai_RunUseTrank.c:38",
       "doc": "The use succeeded with field +0xc at 1 (every object except 0x175 on a failed roll), and the full effect value times the object strength is recorded for the desire update."
     },
     {
@@ -170,7 +170,7 @@
         "effect_scale_x2 = -1"
       ],
       "returns": "0x24",
-      "src": "ai_RunUseTrank.c:43",
+      "src": "ai_RunUseTrank.c:45",
       "doc": "Field +0xc reads -1 and minus half the effect value is recorded. No known writer produces -1, so this branch is not reached through recovered code."
     },
     {
@@ -181,7 +181,7 @@
         "effect_scale_x2 = 0"
       ],
       "returns": "0x24",
-      "src": "ai_RunUseTrank.c:49",
+      "src": "ai_RunUseTrank.c:51",
       "doc": "Object 0x175 was used but its 0.66 roll failed (field +0xc is 0). The effect globals stay unchanged and the action still counts as executed."
     },
     {
@@ -191,7 +191,7 @@
       "actions": [
         "run_ret = 0"
       ],
-      "src": "ai_RunUseTrank.c:20",
+      "src": "ai_RunUseTrank.c:22",
       "doc": "The decision loop executes the stored method for the entity."
     },
     {
@@ -201,7 +201,7 @@
       "actions": [
         "run_ret = 0"
       ],
-      "src": "ai_RunUseTrank.c:20",
+      "src": "ai_RunUseTrank.c:22",
       "doc": "The decision loop executes the stored method for the entity."
     }
   ],

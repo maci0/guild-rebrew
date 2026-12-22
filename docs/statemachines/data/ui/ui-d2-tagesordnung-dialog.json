@@ -85,7 +85,7 @@
       "to": "none",
       "event": "call",
       "guard": "slots <= 0",
-      "src": "d2_RunTagesordnungDialog.c:37",
+      "src": "d2_RunTagesordnungDialog.c:193",
       "doc": "No office seats exist for this level."
     },
     {
@@ -101,7 +101,7 @@
         "io_AppendText"
       ],
       "doc": "Window 3 lists each vacant office with up to 4 applicants whose byte +0x168 equals the office id.",
-      "src": "d2_RunTagesordnungDialog.c:75"
+      "src": "d2_RunTagesordnungDialog.c:231"
     },
     {
       "from": "entry",
@@ -116,7 +116,7 @@
         "io_AppendText"
       ],
       "doc": "Window 3 lists up to 4 holders of the special office: id 0x24 selects mask 0x8000, 0x25 mask 0x10000, any other nonzero id mask 0x4000 in entity field +0x1cc. Id 0 matches nobody and shows text 0x139d.",
-      "src": "d2_RunTagesordnungDialog.c:103"
+      "src": "d2_RunTagesordnungDialog.c:259"
     },
     {
       "from": "open",
@@ -125,7 +125,7 @@
       "calls": [
         "d2_DestroyForm"
       ],
-      "src": "d2_RunTagesordnungDialog.c:150",
+      "src": "d2_RunTagesordnungDialog.c:306",
       "doc": "The player right clicks to put the agenda away."
     }
   ],

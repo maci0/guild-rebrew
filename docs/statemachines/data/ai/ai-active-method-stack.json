@@ -94,7 +94,7 @@
         "count++"
       ],
       "doc": "The id is written at index count and the count grows.",
-      "src": "ai_PushActiveMethod.c:21"
+      "src": "ai_PushActiveMethod.c:22"
     },
     {
       "from": "nested",
@@ -104,7 +104,7 @@
         "count++"
       ],
       "doc": "A helper asks for its own prerequisite: one level deeper.",
-      "src": "ai_PushActiveMethod.c:21"
+      "src": "ai_PushActiveMethod.c:22"
     },
     {
       "from": "nested",
@@ -115,7 +115,7 @@
         "count--"
       ],
       "doc": "A nested helper has answered; the outer one is still active.",
-      "src": "ai_PopActiveMethod.c:7"
+      "src": "ai_PopActiveMethod.c:8"
     },
     {
       "from": "nested",
@@ -125,7 +125,7 @@
         "count--"
       ],
       "doc": "The outermost helper has answered.",
-      "src": "ai_PopActiveMethod.c:7"
+      "src": "ai_PopActiveMethod.c:8"
     },
     {
       "from": "empty",
@@ -136,7 +136,7 @@
       ],
       "returns": "0",
       "doc": "Nothing is active, the answer is always no.",
-      "src": "ai_IsMethodActive.c:15"
+      "src": "ai_IsMethodActive.c:16"
     },
     {
       "from": "nested",
@@ -147,7 +147,7 @@
       ],
       "returns": "found",
       "doc": "The answer is yes when the id is on the stack.",
-      "src": "ai_IsMethodActive.c:16"
+      "src": "ai_IsMethodActive.c:17"
     }
   ],
   "notes": [

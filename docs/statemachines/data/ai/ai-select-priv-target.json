@@ -195,7 +195,7 @@
         "gm_LookupEntityRecordById"
       ],
       "doc": "First the routine looks for an active blackmail (action 0x45, HE_ERPRESSUNG) run by the entity and resolves its victim.",
-      "src": "ai_SelectPrivTarget.c:52"
+      "src": "ai_SelectPrivTarget.c:53"
     },
     {
       "from": "done",
@@ -212,27 +212,27 @@
         "gm_LookupEntityRecordById"
       ],
       "doc": "First the routine looks for an active blackmail (action 0x45, HE_ERPRESSUNG) run by the entity and resolves its victim.",
-      "src": "ai_SelectPrivTarget.c:52"
+      "src": "ai_SelectPrivTarget.c:53"
     },
     {
       "from": "c-type",
       "to": "c-lists",
       "guard": "req_type == 0",
-      "src": "ai_SelectPrivTarget.c:62",
+      "src": "ai_SelectPrivTarget.c:63",
       "doc": "Nothing is preset, so the routine builds the lists of usable ids."
     },
     {
       "from": "c-type",
       "to": "c-preset",
       "guard": "req_type == 0x10",
-      "src": "ai_SelectPrivTarget.c:113",
+      "src": "ai_SelectPrivTarget.c:114",
       "doc": "The caller named an id, so only that one is checked."
     },
     {
       "from": "c-type",
       "to": "done",
       "returns": "0",
-      "src": "ai_SelectPrivTarget.c:128",
+      "src": "ai_SelectPrivTarget.c:129",
       "doc": "The request record has an unknown type. The routine gives up."
     },
     {
@@ -243,7 +243,7 @@
         "gm_CheckPrivilege"
       ],
       "returns": "0",
-      "src": "ai_SelectPrivTarget.c:88",
+      "src": "ai_SelectPrivTarget.c:89",
       "doc": "The actor may not use any id from the table right now."
     },
     {
@@ -256,7 +256,7 @@
       "calls": [
         "gm_RandomMod"
       ],
-      "src": "ai_SelectPrivTarget.c:81",
+      "src": "ai_SelectPrivTarget.c:82",
       "doc": "An id usable by the actor alone exists. With both lists filled a coin flip chose this one."
     },
     {
@@ -265,7 +265,7 @@
       "actions": [
         "mode = 2"
       ],
-      "src": "ai_SelectPrivTarget.c:90",
+      "src": "ai_SelectPrivTarget.c:91",
       "doc": "Only ids of the blackmailed person are usable, or the coin flip chose them."
     },
     {
@@ -277,7 +277,7 @@
         "gm_CheckPrivilege"
       ],
       "returns": "0",
-      "src": "ai_SelectPrivTarget.c:97",
+      "src": "ai_SelectPrivTarget.c:98",
       "doc": "The drawn id no longer passes the privilege check, so nothing is chosen."
     },
     {
@@ -287,7 +287,7 @@
         "sel = 3"
       ],
       "doc": "The character will use a privilege it holds itself, and only a target is still missing. request = {0x10, id, 3}.",
-      "src": "ai_SelectPrivTarget.c:109"
+      "src": "ai_SelectPrivTarget.c:110"
     },
     {
       "from": "c-draw2",
@@ -298,7 +298,7 @@
         "gm_CheckPrivilege"
       ],
       "returns": "0",
-      "src": "ai_SelectPrivTarget.c:105",
+      "src": "ai_SelectPrivTarget.c:106",
       "doc": "The drawn id no longer passes the privilege check, so nothing is chosen."
     },
     {
@@ -308,7 +308,7 @@
         "sel = 4"
       ],
       "doc": "The character will use a privilege of the person it is blackmailing, and only a target is still missing. request = {0x10, id, 4}.",
-      "src": "ai_SelectPrivTarget.c:109"
+      "src": "ai_SelectPrivTarget.c:110"
     },
     {
       "from": "c-preset",
@@ -321,7 +321,7 @@
       "calls": [
         "gm_CheckPrivilege"
       ],
-      "src": "ai_SelectPrivTarget.c:117",
+      "src": "ai_SelectPrivTarget.c:118",
       "doc": "The named id is usable by the actor alone."
     },
     {
@@ -335,14 +335,14 @@
       "calls": [
         "gm_CheckPrivilege"
       ],
-      "src": "ai_SelectPrivTarget.c:124",
+      "src": "ai_SelectPrivTarget.c:125",
       "doc": "The named id is usable only through the blackmailed person."
     },
     {
       "from": "c-preset",
       "to": "done",
       "returns": "0",
-      "src": "ai_SelectPrivTarget.c:122",
+      "src": "ai_SelectPrivTarget.c:123",
       "doc": "The named id is not usable in either mode."
     },
     {
@@ -355,7 +355,7 @@
       "calls": [
         "ai_PreparePrivBeleidigung"
       ],
-      "src": "ai_SelectPrivTarget.c:132",
+      "src": "ai_SelectPrivTarget.c:133",
       "doc": "Privilege id 0, Beleidigung (insult): its handler picks the target and fills the request."
     },
     {
@@ -368,7 +368,7 @@
       "calls": [
         "ai_PreparePriv0x03"
       ],
-      "src": "ai_SelectPrivTarget.c:135",
+      "src": "ai_SelectPrivTarget.c:136",
       "doc": "Privilege id 3, privilege 3 (name not established): its handler picks the target and fills the request."
     },
     {
@@ -381,7 +381,7 @@
       "calls": [
         "ai_PreparePrivErpressung"
       ],
-      "src": "ai_SelectPrivTarget.c:138",
+      "src": "ai_SelectPrivTarget.c:139",
       "doc": "Privilege id 4, Erpressung (blackmail): its handler picks the target and fills the request."
     },
     {
@@ -394,7 +394,7 @@
       "calls": [
         "ai_PreparePrivFurchtEinfloessen"
       ],
-      "src": "ai_SelectPrivTarget.c:141",
+      "src": "ai_SelectPrivTarget.c:142",
       "doc": "Privilege id 7, Furcht einfloessen (intimidate): its handler picks the target and fills the request."
     },
     {
@@ -407,7 +407,7 @@
       "calls": [
         "ai_PreparePrivWerbung"
       ],
-      "src": "ai_SelectPrivTarget.c:144",
+      "src": "ai_SelectPrivTarget.c:145",
       "doc": "Privilege id 8, Werbung (court or advertise, exact meaning not established): its handler picks the target and fills the request."
     },
     {
@@ -417,7 +417,7 @@
         "ret = 0"
       ],
       "doc": "No case for this id: returns 0.",
-      "src": "ai_SelectPrivTarget.c:147"
+      "src": "ai_SelectPrivTarget.c:148"
     }
   ],
   "notes": [

@@ -151,7 +151,7 @@
         "destroyed = 0",
         "ret = 0"
       ],
-      "src": "plt_SetPlantMapSlot.c:31",
+      "src": "plt_SetPlantMapSlot.c:33",
       "doc": "A caller asks to set the plant at a garden cell and the building has a plant table."
     },
     {
@@ -162,7 +162,7 @@
         "ret = 0"
       ],
       "doc": "The building has no plant table, so nothing can be planted there and the call returns 0.",
-      "src": "plt_SetPlantMapSlot.c:92"
+      "src": "plt_SetPlantMapSlot.c:94"
     },
     {
       "from": "done",
@@ -175,7 +175,7 @@
         "destroyed = 0",
         "ret = 0"
       ],
-      "src": "plt_SetPlantMapSlot.c:31",
+      "src": "plt_SetPlantMapSlot.c:33",
       "doc": "The next request for the same garden arrives after a successful one."
     },
     {
@@ -185,7 +185,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "plt_SetPlantMapSlot.c:92",
+      "src": "plt_SetPlantMapSlot.c:94",
       "doc": "A request arrives for a building without a plant table. Nothing can be planted there."
     },
     {
@@ -199,7 +199,7 @@
         "destroyed = 0",
         "ret = 0"
       ],
-      "src": "plt_SetPlantMapSlot.c:31",
+      "src": "plt_SetPlantMapSlot.c:33",
       "doc": "A new request arrives after a failed one and the building has a plant table."
     },
     {
@@ -209,20 +209,20 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "plt_SetPlantMapSlot.c:92",
+      "src": "plt_SetPlantMapSlot.c:94",
       "doc": "Another request for a building without a plant table fails the same way."
     },
     {
       "from": "find-cell",
       "to": "apply",
       "guard": "cell_used",
-      "src": "plt_SetPlantMapSlot.c:42",
+      "src": "plt_SetPlantMapSlot.c:44",
       "doc": "The cell already holds a plant, so that slot is reused and keeps its slot id."
     },
     {
       "from": "find-cell",
       "to": "find-free",
-      "src": "plt_SetPlantMapSlot.c:45",
+      "src": "plt_SetPlantMapSlot.c:47",
       "doc": "Nothing grows on the cell yet, so the function looks for an unused slot."
     },
     {
@@ -232,7 +232,7 @@
       "actions": [
         "new_id = 1"
       ],
-      "src": "plt_SetPlantMapSlot.c:57",
+      "src": "plt_SetPlantMapSlot.c:59",
       "doc": "An unused slot is taken for the cell and gets the next free slot id, which also names its 3D object."
     },
     {
@@ -241,7 +241,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "plt_SetPlantMapSlot.c:54",
+      "src": "plt_SetPlantMapSlot.c:56",
       "doc": "The garden is full: all 64 slots hold plants, so the new plant is refused."
     },
     {
@@ -253,7 +253,7 @@
         "ret = 1"
       ],
       "doc": "Plain planting: the cell gets the plant type as a stage 1 seedling without an owner.",
-      "src": "plt_SetPlantMapSlot.c:66"
+      "src": "plt_SetPlantMapSlot.c:68"
     },
     {
       "from": "apply",
@@ -268,7 +268,7 @@
         "d3_DestroyObject"
       ],
       "doc": "Clearing the cell: the plant is gone, its 3D model is removed and nobody owns the cell any more.",
-      "src": "plt_SetPlantMapSlot.c:69"
+      "src": "plt_SetPlantMapSlot.c:71"
     },
     {
       "from": "apply",
@@ -281,7 +281,7 @@
         "d3_DestroyObject",
         "init_SetPflanzenMap"
       ],
-      "src": "plt_SetPlantMapSlot.c:81",
+      "src": "plt_SetPlantMapSlot.c:83",
       "doc": "Worker claim: the old 3D plant is removed and the _FALL model variant is loaded. The growth stage is left as it is."
     }
   ],

@@ -128,7 +128,7 @@
       "calls": [
         "gv_BuryInGrave"
       ],
-      "src": "cm_graveyard_war_commands.c:93",
+      "src": "cm_graveyard_war_commands.c:94",
       "doc": "Client: A dead character is buried in a grave. Meaning taken from the callee name."
     },
     {
@@ -139,7 +139,7 @@
       "calls": [
         "AssignProductionSlot"
       ],
-      "src": "command.c:7650",
+      "src": "command.c:7671",
       "doc": "Server: the same slot of the server's switch. A dead character is buried in a grave. The server's callee names differ for slots 0 and 1."
     },
     {
@@ -149,7 +149,7 @@
       "actions": [
         "status = r == 0 ? 1 : 2"
       ],
-      "src": "cm_graveyard_war_commands.c:117",
+      "src": "cm_graveyard_war_commands.c:118",
       "doc": "The callee's result decides success: 0 means done, anything else means refused."
     },
     {
@@ -160,7 +160,7 @@
       "calls": [
         "gv_RentGravePlot"
       ],
-      "src": "cm_graveyard_war_commands.c:96",
+      "src": "cm_graveyard_war_commands.c:97",
       "doc": "Client: A grave plot is rented. Meaning taken from the callee name."
     },
     {
@@ -171,7 +171,7 @@
       "calls": [
         "gv_HireProductionWorker"
       ],
-      "src": "command.c:7653",
+      "src": "command.c:7674",
       "doc": "Server: the same slot of the server's switch. A grave plot is rented. The server's callee names differ for slots 0 and 1."
     },
     {
@@ -181,7 +181,7 @@
       "actions": [
         "status = r == 0 ? 1 : 2"
       ],
-      "src": "cm_graveyard_war_commands.c:117",
+      "src": "cm_graveyard_war_commands.c:118",
       "doc": "The callee's result decides success: 0 means done, anything else means refused."
     },
     {
@@ -192,7 +192,7 @@
       "calls": [
         "gv_ExtendProductionTime"
       ],
-      "src": "cm_graveyard_war_commands.c:99",
+      "src": "cm_graveyard_war_commands.c:100",
       "doc": "Client: A rental or production period is extended. The exact object is not established. Meaning taken from the callee name."
     },
     {
@@ -203,7 +203,7 @@
       "calls": [
         "gv_ExtendProductionTime"
       ],
-      "src": "command.c:7656",
+      "src": "command.c:7677",
       "doc": "Server: the same slot of the server's switch. A rental or production period is extended. The exact object is not established. The server's callee names differ for slots 0 and 1."
     },
     {
@@ -213,7 +213,7 @@
       "actions": [
         "status = r == 0 ? 1 : 2"
       ],
-      "src": "cm_graveyard_war_commands.c:117",
+      "src": "cm_graveyard_war_commands.c:118",
       "doc": "The callee's result decides success: 0 means done, anything else means refused."
     },
     {
@@ -224,7 +224,7 @@
       "calls": [
         "gv_SetGraveHolder"
       ],
-      "src": "cm_graveyard_war_commands.c:102",
+      "src": "cm_graveyard_war_commands.c:103",
       "doc": "Client: The holder of a grave is set. Meaning taken from the callee name."
     },
     {
@@ -235,7 +235,7 @@
       "calls": [
         "gv_SetGraveHolder"
       ],
-      "src": "command.c:7659",
+      "src": "command.c:7680",
       "doc": "Server: the same slot of the server's switch. The holder of a grave is set. The server's callee names differ for slots 0 and 1."
     },
     {
@@ -245,7 +245,7 @@
       "actions": [
         "status = r == 0 ? 1 : 2"
       ],
-      "src": "cm_graveyard_war_commands.c:117",
+      "src": "cm_graveyard_war_commands.c:118",
       "doc": "The callee's result decides success: 0 means done, anything else means refused."
     },
     {
@@ -256,7 +256,7 @@
       "calls": [
         "gv_ActivateSection"
       ],
-      "src": "cm_graveyard_war_commands.c:105",
+      "src": "cm_graveyard_war_commands.c:106",
       "doc": "Client: A section of the graveyard is opened for use. Meaning taken from the callee name."
     },
     {
@@ -267,7 +267,7 @@
       "calls": [
         "gv_ActivateSection"
       ],
-      "src": "command.c:7662",
+      "src": "command.c:7683",
       "doc": "Server: the same slot of the server's switch. A section of the graveyard is opened for use. The server's callee names differ for slots 0 and 1."
     },
     {
@@ -277,7 +277,7 @@
       "actions": [
         "status = r == 0 ? 1 : 2"
       ],
-      "src": "cm_graveyard_war_commands.c:117",
+      "src": "cm_graveyard_war_commands.c:118",
       "doc": "The callee's result decides success: 0 means done, anything else means refused."
     },
     {
@@ -288,7 +288,7 @@
       "calls": [
         "gv_UpdateGraveCondition"
       ],
-      "src": "cm_graveyard_war_commands.c:108",
+      "src": "cm_graveyard_war_commands.c:109",
       "doc": "Client: The condition of a grave is updated (upkeep or decay). Meaning taken from the callee name."
     },
     {
@@ -299,7 +299,7 @@
       "calls": [
         "gv_UpdateGraveCondition"
       ],
-      "src": "command.c:7665",
+      "src": "command.c:7686",
       "doc": "Server: the same slot of the server's switch. The condition of a grave is updated (upkeep or decay). The server's callee names differ for slots 0 and 1."
     },
     {
@@ -309,7 +309,7 @@
       "actions": [
         "status = r == 0 ? 1 : 2"
       ],
-      "src": "cm_graveyard_war_commands.c:117",
+      "src": "cm_graveyard_war_commands.c:118",
       "doc": "The callee's result decides success: 0 means done, anything else means refused."
     },
     {
@@ -320,7 +320,7 @@
       "calls": [
         "gv_ValidateEntityAction"
       ],
-      "src": "cm_graveyard_war_commands.c:111",
+      "src": "cm_graveyard_war_commands.c:112",
       "doc": "Client: An action on a graveyard entity is validated. Its purpose beyond the name is unknown. Meaning taken from the callee name."
     },
     {
@@ -331,7 +331,7 @@
       "calls": [
         "gv_ValidateEntityAction"
       ],
-      "src": "command.c:7668",
+      "src": "command.c:7689",
       "doc": "Server: the same slot of the server's switch. An action on a graveyard entity is validated. Its purpose beyond the name is unknown. The server's callee names differ for slots 0 and 1."
     },
     {
@@ -341,7 +341,7 @@
       "actions": [
         "status = r == 0 ? 1 : 2"
       ],
-      "src": "cm_graveyard_war_commands.c:117",
+      "src": "cm_graveyard_war_commands.c:118",
       "doc": "The callee's result decides success: 0 means done, anything else means refused."
     },
     {
@@ -352,7 +352,7 @@
       "actions": [
         "status = 2"
       ],
-      "src": "cm_graveyard_war_commands.c:115",
+      "src": "cm_graveyard_war_commands.c:116",
       "doc": "The client does not know this sub command."
     },
     {
@@ -360,21 +360,21 @@
       "to": "invalid",
       "event": "exec-server",
       "guard": "sub > 6",
-      "src": "command.c:7672",
+      "src": "command.c:7693",
       "doc": "The server does not know this sub command."
     },
     {
       "from": "invalid",
       "to": "idle",
       "event": "return",
-      "src": "cm_graveyard_war_commands.c:115",
+      "src": "cm_graveyard_war_commands.c:116",
       "doc": "No callee runs. The handler returns -1 and the client status stays at the preset 2."
     }
   ],
   "notes": [
     "The server names for sub commands 0 and 1 (AssignProductionSlot, gv_HireProductionWorker) and the function name cm_DispatchProduction are inherited labels for the same slots.",
-    "Client: online it copies the id at +0x27 into gm_NextEntityId, offline it writes rand() to +0x2b (cm_graveyard_war_commands.c:85-90). Server: writes gm_NextObjectId to +0x27 and rand() to +0x2b (command.c:7645-7647).",
-    "cm_DispatchGraveyardCommand does not exist in GOLD (cm_graveyard_war_commands.c:72). GOLD slot 0x60 points at a function without an inventory name.",
+    "Client: online it copies the id at +0x27 into gm_NextEntityId, offline it writes rand() to +0x2b (cm_graveyard_war_commands.c:86-91). Server: writes gm_NextObjectId to +0x27 and rand() to +0x2b (command.c:7666-7668).",
+    "cm_DispatchGraveyardCommand does not exist in GOLD (cm_graveyard_war_commands.c:73). GOLD slot 0x60 points at a function without an inventory name.",
     "The graveyard callees themselves belong to another slice."
   ]
 }

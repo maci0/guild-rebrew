@@ -137,14 +137,14 @@
         "d3_AddRefTexture"
       ],
       "doc": "An object attaches the cached model: it copies the model texture set (raising each texture reference) and the model count rises by one, so this object holds its own reference.",
-      "src": "d3_AttachModelPart.c:143"
+      "src": "d3_AttachModelPart.c:161"
     },
     {
       "from": "absent",
       "to": "absent",
       "event": "attach",
       "doc": "The model is not in the cache, so nothing is attached and no count changes.",
-      "src": "d3_AttachModelPart.c:106"
+      "src": "d3_AttachModelPart.c:124"
     },
     {
       "from": "cached",
@@ -174,7 +174,7 @@
     }
   ],
   "notes": [
-    "d3_ResetScene.c:79 and d3_Shutdown.c:227 call the release callback of d3_ModelListHead in a loop until the list is empty, so a model with several references is released once per remaining reference.",
+    "d3_ResetScene.c:78 and d3_Shutdown.c:227 call the release callback of d3_ModelListHead in a loop until the list is empty, so a model with several references is released once per remaining reference.",
     "Because a cache hit in d3_AcquireModel does not raise the count, several holders of one model can share a single reference. The only other code that raises +0x1e0 is d3_AttachModelPart (GOLDTL 0x00449ba0, RELOC, increment at 0x00449da4), called four times from d3_AttachCachedModelParts for the main part, the extra part and LOD parts 1 and 2; a scan of all GOLDTL functions for writes to displacement 0x1e0 finds no other model writer (d2_CreateElementCore 0x00469bc0 writes +0x1e0 of a GUI control, a different record)."
   ]
 }

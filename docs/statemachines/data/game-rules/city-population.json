@@ -155,21 +155,21 @@
         "population = max(population, target / 4)"
       ],
       "doc": "During the day people arrive or leave in proportion to the minutes that passed.",
-      "src": "gm_StepCityPopulation.c:37"
+      "src": "gm_StepCityPopulation.c:36"
     },
     {
       "from": "drift",
       "to": "drift",
       "event": "tick",
       "doc": "At night, or without a target, the population stands still. When minutes have passed the clock mark is left unchanged, so the night minutes are applied at the first step after 6:59; with no minutes passed the mark is refreshed.",
-      "src": "gm_StepCityPopulation.c:32"
+      "src": "gm_StepCityPopulation.c:31"
     },
     {
       "from": "unset",
       "to": "unset",
       "event": "tick",
       "doc": "Without a target there is nothing to move toward.",
-      "src": "gm_StepCityPopulation.c:36"
+      "src": "gm_StepCityPopulation.c:35"
     }
   ],
   "notes": [

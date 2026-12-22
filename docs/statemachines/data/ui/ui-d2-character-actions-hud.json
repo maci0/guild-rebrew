@@ -155,7 +155,7 @@
         "d2_ClearStatusTextSlots"
       ],
       "doc": "The game calls the function, which starts this dialog.",
-      "src": "d2_RunCharacterActionsHud.c:34"
+      "src": "d2_RunCharacterActionsHud.c:35"
     },
     {
       "from": "menu",
@@ -166,7 +166,7 @@
         "d2_RunTalenteDialog(e, mode, 0)"
       ],
       "doc": "The player clicks this contact in the room and its dialog opens.",
-      "src": "d2_RunCharacterActionsHud.c:56"
+      "src": "d2_RunCharacterActionsHud.c:57"
     },
     {
       "from": "menu",
@@ -177,7 +177,7 @@
         "d2_RunTalenteDialog(e, mode, 1)"
       ],
       "doc": "The player clicks this contact in the room and its dialog opens.",
-      "src": "d2_RunCharacterActionsHud.c:59"
+      "src": "d2_RunCharacterActionsHud.c:60"
     },
     {
       "from": "menu",
@@ -188,7 +188,7 @@
         "d2_RunOwnBeweiseSichtenDialog"
       ],
       "doc": "The player clicks this contact in the room and its dialog opens.",
-      "src": "d2_RunCharacterActionsHud.c:62"
+      "src": "d2_RunCharacterActionsHud.c:63"
     },
     {
       "from": "menu",
@@ -199,7 +199,7 @@
         "d2_RunMeisterpruefungDialog"
       ],
       "doc": "The player clicks this contact in the room and its dialog opens.",
-      "src": "d2_RunCharacterActionsHud.c:65"
+      "src": "d2_RunCharacterActionsHud.c:66"
     },
     {
       "from": "menu",
@@ -210,7 +210,7 @@
         "d2_OpenSpionageTargetPicker"
       ],
       "doc": "The player clicks this contact in the room and its dialog opens.",
-      "src": "d2_RunCharacterActionsHud.c:68"
+      "src": "d2_RunCharacterActionsHud.c:69"
     },
     {
       "from": "menu",
@@ -221,7 +221,7 @@
         "d2_ShowWeinkellerDialog"
       ],
       "doc": "The player clicks this contact in the room and its dialog opens.",
-      "src": "d2_RunCharacterActionsHud.c:71"
+      "src": "d2_RunCharacterActionsHud.c:72"
     },
     {
       "from": "menu",
@@ -232,63 +232,63 @@
         "d2_ShowGeliebteDialog"
       ],
       "doc": "Only tested in a frame without a clicked object.",
-      "src": "d2_RunCharacterActionsHud.c:74"
+      "src": "d2_RunCharacterActionsHud.c:75"
     },
     {
       "from": "in-verhandeln",
       "to": "menu",
       "event": "sub-closed",
       "doc": "The nested dialog has ended and the menu reacts to clicks again.",
-      "src": "d2_RunCharacterActionsHud.c:34"
+      "src": "d2_RunCharacterActionsHud.c:35"
     },
     {
       "from": "in-handwerk",
       "to": "menu",
       "event": "sub-closed",
       "doc": "The nested dialog has ended and the menu reacts to clicks again.",
-      "src": "d2_RunCharacterActionsHud.c:34"
+      "src": "d2_RunCharacterActionsHud.c:35"
     },
     {
       "from": "in-beweisbuch",
       "to": "menu",
       "event": "sub-closed",
       "doc": "The nested dialog has ended and the menu reacts to clicks again.",
-      "src": "d2_RunCharacterActionsHud.c:34"
+      "src": "d2_RunCharacterActionsHud.c:35"
     },
     {
       "from": "in-spionage",
       "to": "menu",
       "event": "sub-closed",
       "doc": "The nested dialog has ended and the menu reacts to clicks again.",
-      "src": "d2_RunCharacterActionsHud.c:34"
+      "src": "d2_RunCharacterActionsHud.c:35"
     },
     {
       "from": "in-meisterpruefung",
       "to": "menu",
       "event": "sub-closed",
       "doc": "The nested dialog has ended and the menu reacts to clicks again.",
-      "src": "d2_RunCharacterActionsHud.c:34"
+      "src": "d2_RunCharacterActionsHud.c:35"
     },
     {
       "from": "in-selbstmord",
       "to": "menu",
       "event": "sub-closed",
       "doc": "The nested dialog has ended and the menu reacts to clicks again.",
-      "src": "d2_RunCharacterActionsHud.c:34"
+      "src": "d2_RunCharacterActionsHud.c:35"
     },
     {
       "from": "in-debug",
       "to": "menu",
       "event": "sub-closed",
       "doc": "The nested dialog has ended and the menu reacts to clicks again.",
-      "src": "d2_RunCharacterActionsHud.c:34"
+      "src": "d2_RunCharacterActionsHud.c:35"
     },
     {
       "from": "menu",
       "to": "left",
       "event": "leave",
       "doc": "The frame loop ends, for example because the player left the room.",
-      "src": "d2_RunCharacterActionsHud.c:34"
+      "src": "d2_RunCharacterActionsHud.c:35"
     }
   ],
   "notes": [

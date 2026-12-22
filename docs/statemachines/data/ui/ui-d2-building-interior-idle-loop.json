@@ -101,7 +101,7 @@
         "d2_ClearStatusTextSlots"
       ],
       "doc": "Hover texts left from the previous screen are cleared.",
-      "src": "d2_UpdateBuildingInteriorLoop.c:10"
+      "src": "d2_UpdateBuildingInteriorLoop.c:11"
     },
     {
       "from": "inside",
@@ -114,14 +114,14 @@
         "main_RunFrameLoop"
       ],
       "doc": "The shared frame loop draws the scene and handles input.",
-      "src": "d2_UpdateBuildingInteriorLoop.c:12"
+      "src": "d2_UpdateBuildingInteriorLoop.c:13"
     },
     {
       "from": "inside",
       "to": "outside",
       "event": "leave",
       "doc": "The function returns to whoever opened the interior.",
-      "src": "d2_UpdateBuildingInteriorLoop.c:13"
+      "src": "d2_UpdateBuildingInteriorLoop.c:14"
     }
   ],
   "notes": [

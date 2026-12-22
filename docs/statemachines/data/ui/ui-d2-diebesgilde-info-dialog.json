@@ -98,7 +98,7 @@
     "d2_AddWindowScrollButtons"
    ],
    "doc": "The guild master opens the list; header text 0x19fb.",
-   "src": "d2_RunDiebesgildeInfoDialog.c:86"
+   "src": "d2_RunDiebesgildeInfoDialog.c:87"
   },
   {
    "from": "dirty",
@@ -112,7 +112,7 @@
     "cm_RequestFreeEntity"
    ],
    "doc": "The rows are rebuilt from the building's linked objects, at most eight. An entry whose target building is missing or has slot 0xffff is skipped, not freed: the cm_RequestFreeEntity branch at line 156 runs only if the target vanishes between the two searches of the same pass, which the first filter already excludes.",
-   "src": "d2_RunDiebesgildeInfoDialog.c:99"
+   "src": "d2_RunDiebesgildeInfoDialog.c:100"
   },
   {
    "from": "listed",
@@ -129,7 +129,7 @@
     "cm_StepCommandQueue"
    ],
    "doc": "The player removes the selected entry. The dialog waits for the server and then rebuilds the list.",
-   "src": "d2_RunDiebesgildeInfoDialog.c:165"
+   "src": "d2_RunDiebesgildeInfoDialog.c:166"
   },
   {
    "from": "listed",
@@ -141,7 +141,7 @@
     "d2_DestroyForm"
    ],
    "doc": "The player right clicks, which dismisses the dialog.",
-   "src": "d2_RunDiebesgildeInfoDialog.c:96"
+   "src": "d2_RunDiebesgildeInfoDialog.c:97"
   },
   {
    "from": "dirty",
@@ -152,7 +152,7 @@
     "d2_DestroyForm"
    ],
    "doc": "The player right clicks, which dismisses the dialog.",
-   "src": "d2_RunDiebesgildeInfoDialog.c:96"
+   "src": "d2_RunDiebesgildeInfoDialog.c:97"
   }
  ],
  "notes": [

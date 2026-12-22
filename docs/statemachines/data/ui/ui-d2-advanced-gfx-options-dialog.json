@@ -109,7 +109,7 @@
         "d2_GetWindowListItem"
       ],
       "doc": "The player opens the advanced graphics page from the options menu. The sliders show the stored values.",
-      "src": "d2_RunAdvancedGfxOptionsDialog.c:50"
+      "src": "d2_RunAdvancedGfxOptionsDialog.c:44"
     },
     {
       "from": "open",
@@ -119,7 +119,7 @@
         "close_requested = 1"
       ],
       "doc": "The player right-clicks to dismiss the dialog. The changes are discarded.",
-      "src": "d2_RunAdvancedGfxOptionsDialog.c:94"
+      "src": "d2_RunAdvancedGfxOptionsDialog.c:88"
     },
     {
       "from": "open",
@@ -129,7 +129,7 @@
         "close_requested = 1"
       ],
       "doc": "The player presses Escape. The changes are discarded and the dialog closes at the end of this frame.",
-      "src": "d2_RunAdvancedGfxOptionsDialog.c:94"
+      "src": "d2_RunAdvancedGfxOptionsDialog.c:88"
     },
     {
       "from": "open",
@@ -140,7 +140,7 @@
         "close_requested = 1"
       ],
       "doc": "The player presses OK. The slider values will be kept when the dialog closes.",
-      "src": "d2_RunAdvancedGfxOptionsDialog.c:98"
+      "src": "d2_RunAdvancedGfxOptionsDialog.c:92"
     },
     {
       "from": "open",
@@ -150,7 +150,7 @@
         "close_requested = 1"
       ],
       "doc": "The player presses the cancel button. The slider changes are discarded and the dialog closes at the end of this frame.",
-      "src": "d2_RunAdvancedGfxOptionsDialog.c:102"
+      "src": "d2_RunAdvancedGfxOptionsDialog.c:96"
     },
     {
       "from": "open",
@@ -164,7 +164,7 @@
         "d3_SetGammaParams"
       ],
       "doc": "While the left button is held, every frame recomputes the ramp from all twelve sliders, so the screen colors follow a dragged slider at once.",
-      "src": "d2_RunAdvancedGfxOptionsDialog.c:106"
+      "src": "d2_RunAdvancedGfxOptionsDialog.c:100"
     },
     {
       "from": "open",
@@ -179,7 +179,7 @@
         "d2_DestroyForm"
       ],
       "doc": "The dialog closes after OK. The twelve values are stored, written to the ini file and applied to the display.",
-      "src": "d2_RunAdvancedGfxOptionsDialog.c:117"
+      "src": "d2_RunAdvancedGfxOptionsDialog.c:111"
     },
     {
       "from": "open",
@@ -190,7 +190,7 @@
         "d2_DestroyForm"
       ],
       "doc": "The dialog closes without OK. The stored graphics options are applied again, which undoes the preview.",
-      "src": "d2_RunAdvancedGfxOptionsDialog.c:122"
+      "src": "d2_RunAdvancedGfxOptionsDialog.c:116"
     }
   ],
   "notes": [

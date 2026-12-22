@@ -126,7 +126,7 @@
       ],
       "returns": "0",
       "doc": "Too many or too few arguments in the script. The log gets Expecting ')' with a hint about the parameter count.",
-      "src": "evt_ExecuteCommand.c:80"
+      "src": "evt_ExecuteCommand.c:81"
     },
     {
       "from": "idle",
@@ -135,8 +135,8 @@
       "calls": [
         "evt_EvaluateExpression"
       ],
-      "doc": "The arguments are ready: integers and floats as 32 bit values, a byte as the low byte of a union whose upper three bytes are not cleared (evt_ExecuteCommand.c:68), strings copied into 0x60 byte buffers. The function is called with one pointer per argument.",
-      "src": "evt_ExecuteCommand.c:88"
+      "doc": "The arguments are ready: integers and floats as 32 bit values, a byte as the low byte of a union whose upper three bytes are not cleared (evt_ExecuteCommand.c:69), strings copied into 0x60 byte buffers. The function is called with one pointer per argument.",
+      "src": "evt_ExecuteCommand.c:89"
     },
     {
       "from": "invoke",
@@ -146,21 +146,21 @@
         "args_saved = 1"
       ],
       "doc": "The command waits. Its arguments are stored in the script, strings in freshly allocated copies, together with the command descriptor so the call can be repeated.",
-      "src": "evt_ExecuteCommand.c:131"
+      "src": "evt_ExecuteCommand.c:132"
     },
     {
       "from": "invoke",
       "to": "waiting",
       "guard": "wants_wait",
       "doc": "A command set the wait field outside single step mode and is not Sleep. Neither the arguments nor the descriptor are saved, so +0xc5c keeps its old value (0 after a finished or freshly reset call) and evt_InvokeExternalCommand, called by evt_RunGfxScript while +0xc60 is set, reads the descriptor through it. Whether any command sets the wait field in this case was not traced.",
-      "src": "evt_ExecuteCommand.c:118"
+      "src": "evt_ExecuteCommand.c:119"
     },
     {
       "from": "invoke",
       "to": "idle",
       "returns": "result",
       "doc": "The command finished at once. A command declared with return type 7 (float) returns the bits left in evt_NativeMathResultBits.",
-      "src": "evt_ExecuteCommand.c:133"
+      "src": "evt_ExecuteCommand.c:134"
     },
     {
       "from": "waiting",
@@ -168,7 +168,7 @@
       "event": "tick",
       "guard": "wants_wait",
       "doc": "The repeat call set the wait field again: still busy. The descriptor is kept for the next step.",
-      "src": "evt_InvokeExternalCommand.c:72"
+      "src": "evt_InvokeExternalCommand.c:73"
     },
     {
       "from": "waiting",
@@ -178,7 +178,7 @@
         "args_saved = 0"
       ],
       "doc": "The repeat call left the wait field clear: done. Saved string copies are freed, the argument slots zeroed and the script continues.",
-      "src": "evt_InvokeExternalCommand.c:66"
+      "src": "evt_InvokeExternalCommand.c:67"
     }
   ],
   "notes": [

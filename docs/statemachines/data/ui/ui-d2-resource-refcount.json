@@ -58,7 +58,7 @@
     {
       "id": "add",
       "label": "d2_AddRefcount(i)",
-      "doc": "A control or backdrop that shows this resource is created (d2_CreateElementCore, d2_CreateGuiElement, d2_CreateField, d2_CreateTextButton, d2_LoadForm, d2_SetBackdropResource and d2_gui.c:37)."
+      "doc": "A control or backdrop that shows this resource is created (d2_CreateElementCore, d2_CreateGuiElement, d2_CreateField, d2_CreateTextButton, d2_LoadForm, d2_SetBackdropResource and d2_gui.c:38)."
     },
     {
       "id": "sub",
@@ -89,7 +89,7 @@
         "refs++",
         "last_use = ticks"
       ],
-      "src": "d2_AddRefcount.c:30",
+      "src": "d2_AddRefcount.c:31",
       "doc": "The first control that uses the image takes a reference and stamps the time."
     },
     {
@@ -100,7 +100,7 @@
         "refs++",
         "last_use = ticks"
       ],
-      "src": "d2_AddRefcount.c:30",
+      "src": "d2_AddRefcount.c:31",
       "doc": "Another control uses the same image."
     },
     {
@@ -111,7 +111,7 @@
       "actions": [
         "refs--"
       ],
-      "src": "d2_DecrementRefcount.c:17",
+      "src": "d2_DecrementRefcount.c:18",
       "doc": "One of several users goes away."
     },
     {
@@ -122,14 +122,14 @@
       "actions": [
         "refs--"
       ],
-      "src": "d2_DecrementRefcount.c:17",
+      "src": "d2_DecrementRefcount.c:18",
       "doc": "The last user goes away."
     },
     {
       "from": "unused",
       "to": "unused",
       "event": "sub",
-      "src": "d2_DecrementRefcount.c:20",
+      "src": "d2_DecrementRefcount.c:21",
       "doc": "Releasing an unused resource only reports 'd2_SubRefcount: invalid refcount!' as a client message."
     }
   ],

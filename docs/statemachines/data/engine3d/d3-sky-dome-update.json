@@ -144,7 +144,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "d3_UpdateAndRenderSky.c:127",
+      "src": "d3_UpdateAndRenderSky.c:126",
       "doc": "No sky dome was passed, as in interiors: nothing is drawn."
     },
     {
@@ -159,7 +159,7 @@
       "calls": [
         "d3_RebuildSkyDomeMesh"
       ],
-      "src": "d3_UpdateAndRenderSky.c:75",
+      "src": "d3_UpdateAndRenderSky.c:74",
       "doc": "The dome was invalidated: rebuild its mesh for the current camera, then advance the cloud and weather layers."
     },
     {
@@ -170,7 +170,7 @@
       "actions": [
         "ret = 1"
       ],
-      "src": "d3_UpdateAndRenderSky.c:82",
+      "src": "d3_UpdateAndRenderSky.c:81",
       "doc": "The dome mesh is still valid: only advance the cloud and weather layers."
     },
     {
@@ -185,7 +185,7 @@
         "d3_RebuildSkyDomeMesh"
       ],
       "doc": "No layers: only the rebuild (when the dome was invalidated) and the tick bookkeeping run.",
-      "src": "d3_UpdateAndRenderSky.c:80"
+      "src": "d3_UpdateAndRenderSky.c:79"
     },
     {
       "from": "layers",
@@ -198,14 +198,14 @@
       "calls": [
         "d3_RenderSkyLayer"
       ],
-      "src": "d3_UpdateAndRenderSky.c:104",
+      "src": "d3_UpdateAndRenderSky.c:103",
       "doc": "The dome has geometry and the pass is not nested too deep: draw the sky layers back to front."
     },
     {
       "from": "layers",
       "to": "idle",
       "event": "step",
-      "src": "d3_UpdateAndRenderSky.c:104",
+      "src": "d3_UpdateAndRenderSky.c:103",
       "doc": "The dome has no vertices or the call is nested inside another pass: the layers were advanced but are not drawn."
     },
     {
@@ -213,7 +213,7 @@
       "to": "idle",
       "event": "step",
       "doc": "Render state 0x88 back to 1; Z mode restored to W buffer, Z buffer or off from d3_LightingEnabled and d3_WBufferEnabled.",
-      "src": "d3_UpdateAndRenderSky.c:122"
+      "src": "d3_UpdateAndRenderSky.c:121"
     }
   ],
   "notes": [

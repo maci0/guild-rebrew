@@ -97,14 +97,14 @@
         "CloseVideo"
       ],
       "doc": "Windows destroys the movie window, so the video that belongs to it is closed.",
-      "src": "VideoWindowProc.c:31"
+      "src": "VideoWindowProc.c:32"
     },
     {
       "from": "playing",
       "to": "playing",
       "event": "wm-destroy",
       "doc": "The window is destroyed but no video is registered for it. Nothing to close.",
-      "src": "VideoWindowProc.c:36"
+      "src": "VideoWindowProc.c:37"
     },
     {
       "from": "playing",
@@ -117,14 +117,14 @@
         "DestroyWindow"
       ],
       "doc": "The player skips the movie with Space or Escape. Method 9 of the control interface stored at node +0x120 is called first (Stop, if the interface is IMediaControl), then the video and its window are closed.",
-      "src": "VideoWindowProc.c:38"
+      "src": "VideoWindowProc.c:39"
     },
     {
       "from": "playing",
       "to": "playing",
       "event": "wm-keydown",
       "doc": "Another key, or no video for this window. The movie keeps playing.",
-      "src": "VideoWindowProc.c:48"
+      "src": "VideoWindowProc.c:49"
     },
     {
       "from": "playing",
@@ -137,7 +137,7 @@
         "DestroyWindow"
       ],
       "doc": "The playback graph reports that the movie reached its end. Video and window are closed.",
-      "src": "VideoWindowProc.c:51"
+      "src": "VideoWindowProc.c:52"
     },
     {
       "from": "playing",
@@ -147,7 +147,7 @@
         "PollVideoEvents"
       ],
       "doc": "The playback graph sent a notification that is not the end of the movie.",
-      "src": "VideoWindowProc.c:56"
+      "src": "VideoWindowProc.c:57"
     },
     {
       "from": "playing",
@@ -160,7 +160,7 @@
         "DefWindowProcA"
       ],
       "doc": "Messages the movie window does not care about get the Windows default handling.",
-      "src": "VideoWindowProc.c:58"
+      "src": "VideoWindowProc.c:59"
     }
   ],
   "notes": [

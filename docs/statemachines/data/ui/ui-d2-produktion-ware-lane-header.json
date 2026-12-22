@@ -119,7 +119,7 @@
       "from": "*",
       "to": "*",
       "event": "sync",
-      "src": "d2_SyncWareProduktionSlotGrid.c:50",
+      "src": "d2_SyncWareProduktionSlotGrid.c:234",
       "doc": "The wanted count is written from the layout tables; the header changes only on the next pass."
     },
     {
@@ -135,7 +135,7 @@
         "d2_AddElementToWindow",
         "d2_SetElementImage"
       ],
-      "src": "d2_DrawProduktionSlotGrid.c:61",
+      "src": "d2_DrawProduktionSlotGrid.c:210",
       "doc": "The header is created with image 0x743, re-imaged for the lane count because the shown count differs, positioned and shown."
     },
     {
@@ -150,7 +150,7 @@
       "calls": [
         "d2_AddElementToWindow"
       ],
-      "src": "d2_DrawProduktionSlotGrid.c:61",
+      "src": "d2_DrawProduktionSlotGrid.c:210",
       "doc": "The header is created but hidden because the lane has at most one slot."
     },
     {
@@ -164,7 +164,7 @@
       "calls": [
         "d2_SetElementImage"
       ],
-      "src": "d2_DrawProduktionSlotGrid.c:73",
+      "src": "d2_DrawProduktionSlotGrid.c:222",
       "doc": "The lane grew to two or more slots: the image is set to 0x741 + count and the header is shown."
     },
     {
@@ -175,7 +175,7 @@
       "actions": [
         "shown = wanted"
       ],
-      "src": "d2_DrawProduktionSlotGrid.c:97",
+      "src": "d2_DrawProduktionSlotGrid.c:246",
       "doc": "The header stays hidden; its image is still updated when the count changed."
     },
     {
@@ -189,7 +189,7 @@
       "calls": [
         "d2_SetElementImage"
       ],
-      "src": "d2_DrawProduktionSlotGrid.c:97",
+      "src": "d2_DrawProduktionSlotGrid.c:246",
       "doc": "The lane shrank below two slots and the header is hidden."
     },
     {
@@ -200,7 +200,7 @@
       "actions": [
         "shown = wanted"
       ],
-      "src": "d2_DrawProduktionSlotGrid.c:92",
+      "src": "d2_DrawProduktionSlotGrid.c:241",
       "doc": "The header is repositioned; it is re-imaged only when the count differs from the shown one."
     },
     {
@@ -211,7 +211,7 @@
         "header_id = -1",
         "shown = -1"
       ],
-      "src": "d2_ResetBuildingUiSlots.c:48",
+      "src": "d2_ResetBuildingUiSlots.c:49",
       "doc": "A panel opens: the lane forgets its header id so the next pass creates a new element in the new form."
     },
     {
@@ -222,7 +222,7 @@
         "header_id = -1",
         "shown = -1"
       ],
-      "src": "d2_ResetBuildingUiSlots.c:48",
+      "src": "d2_ResetBuildingUiSlots.c:49",
       "doc": "Same as from hidden; the old element is not destroyed here."
     }
   ],
@@ -230,6 +230,6 @@
     "The input lane pass in d2_DrawProduktionSlotGrid and d2_LayoutProduktionSlotGrid uses a row pitch of resource height + 0x23 and + 0x16; d2_RefreshWorkshopInventoryGrids uses + 0x16 and places the output lanes 0xb6 pixels lower.",
     "d2_ResetBuildingUiSlots sets the shown count of output lanes to 0 and of input lanes to -1, so a new output header with a wanted count of 0 keeps image 0x743 while an input header is re-imaged to 0x741.",
     "The reset only overwrites the header id; destroying the old element is left to the form teardown. That the form teardown destroys it was not traced.",
-    "The tile placement after the lane pass walks the 16 stock tiles lane by lane, skipping lanes with fewer than one slot (d2_DrawProduktionSlotGrid.c:107)."
+    "The tile placement after the lane pass walks the 16 stock tiles lane by lane, skipping lanes with fewer than one slot (d2_DrawProduktionSlotGrid.c:256)."
   ]
 }

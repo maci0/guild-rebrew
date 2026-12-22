@@ -187,7 +187,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartUseDynastyObject.c:40",
+      "src": "ai_StartUseDynastyObject.c:41",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -197,7 +197,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartUseDynastyObject.c:40",
+      "src": "ai_StartUseDynastyObject.c:41",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -207,7 +207,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartUseDynastyObject.c:40",
+      "src": "ai_StartUseDynastyObject.c:41",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -215,7 +215,7 @@
       "to": "rejected",
       "guard": "busy != 0 || kind != 0",
       "returns": "0",
-      "src": "ai_StartUseDynastyObject.c:61",
+      "src": "ai_StartUseDynastyObject.c:62",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -224,7 +224,7 @@
       "calls": [
         "gm_LookupEntityRecordById"
       ],
-      "src": "ai_StartUseDynastyObject.c:77",
+      "src": "ai_StartUseDynastyObject.c:78",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -236,7 +236,7 @@
         "object = 0x162"
       ],
       "doc": "There is a young child (or a fifth child, see young_child), so the three child objects are candidates for use on that child.",
-      "src": "ai_StartUseDynastyObject.c:86"
+      "src": "ai_StartUseDynastyObject.c:87"
     },
     {
       "from": "c-family",
@@ -244,7 +244,7 @@
       "guard": "!single",
       "returns": "0",
       "doc": "A married actor without a young child has no use for family objects.",
-      "src": "ai_StartUseDynastyObject.c:113"
+      "src": "ai_StartUseDynastyObject.c:114"
     },
     {
       "from": "c-family",
@@ -256,7 +256,7 @@
       ],
       "returns": "0",
       "doc": "The first courtship action naming the actor points to a person that no longer exists; the search stops there.",
-      "src": "ai_StartUseDynastyObject.c:97"
+      "src": "ai_StartUseDynastyObject.c:98"
     },
     {
       "from": "c-family",
@@ -272,7 +272,7 @@
         "gm_LookupEntityRecordById"
       ],
       "doc": "The actor is courting someone (action 0x41), so the courting object is the candidate.",
-      "src": "ai_StartUseDynastyObject.c:99"
+      "src": "ai_StartUseDynastyObject.c:100"
     },
     {
       "from": "c-family",
@@ -286,7 +286,7 @@
         "he_fn_Handlung"
       ],
       "doc": "The actor is single and not courting, so the partner search object is the candidate.",
-      "src": "ai_StartUseDynastyObject.c:107"
+      "src": "ai_StartUseDynastyObject.c:108"
     },
     {
       "from": "c-slots",
@@ -297,7 +297,7 @@
       ],
       "returns": "0",
       "doc": "No room for the object, or all candidates are blocked.",
-      "src": "ai_StartUseDynastyObject.c:118"
+      "src": "ai_StartUseDynastyObject.c:119"
     },
     {
       "from": "c-slots",
@@ -308,7 +308,7 @@
         "gm_RandomMod"
       ],
       "doc": "The actor owns none of the candidates and has a free slot.",
-      "src": "ai_StartUseDynastyObject.c:128"
+      "src": "ai_StartUseDynastyObject.c:129"
     },
     {
       "from": "c-slots",
@@ -318,7 +318,7 @@
         "gm_RandomMod"
       ],
       "doc": "The actor owns a candidate and picks one at random.",
-      "src": "ai_StartUseDynastyObject.c:155"
+      "src": "ai_StartUseDynastyObject.c:156"
     },
     {
       "from": "c-buy",
@@ -331,21 +331,21 @@
         "ai_SelectBestMethod"
       ],
       "doc": "A purchase method takes the request and is returned in place of 0x20.",
-      "src": "ai_StartUseDynastyObject.c:139"
+      "src": "ai_StartUseDynastyObject.c:140"
     },
     {
       "from": "c-buy",
       "to": "rejected",
       "returns": "0",
       "doc": "No method can buy the object now.",
-      "src": "ai_StartUseDynastyObject.c:142"
+      "src": "ai_StartUseDynastyObject.c:143"
     },
     {
       "from": "c-use",
       "to": "c-search",
       "guard": "object == 0x170",
       "doc": "The partner search object has no target and is handed to a sub-method with request code 3.",
-      "src": "ai_StartUseDynastyObject.c:187"
+      "src": "ai_StartUseDynastyObject.c:188"
     },
     {
       "from": "c-use",
@@ -356,14 +356,14 @@
       ],
       "returns": "0x20",
       "doc": "The object is used on the courted person or on the child (record type 7).",
-      "src": "ai_StartUseDynastyObject.c:196"
+      "src": "ai_StartUseDynastyObject.c:197"
     },
     {
       "from": "c-use",
       "to": "rejected",
       "returns": "0",
       "doc": "Default case for an unexpected object id.",
-      "src": "ai_StartUseDynastyObject.c:182"
+      "src": "ai_StartUseDynastyObject.c:183"
     },
     {
       "from": "c-search",
@@ -376,14 +376,14 @@
         "ai_SelectBestMethod"
       ],
       "doc": "A method takes the use request.",
-      "src": "ai_StartUseDynastyObject.c:188"
+      "src": "ai_StartUseDynastyObject.c:189"
     },
     {
       "from": "c-search",
       "to": "rejected",
       "returns": "0",
       "doc": "No method takes the use request.",
-      "src": "ai_StartUseDynastyObject.c:190"
+      "src": "ai_StartUseDynastyObject.c:191"
     }
   ],
   "notes": [

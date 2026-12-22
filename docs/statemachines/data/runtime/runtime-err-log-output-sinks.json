@@ -139,14 +139,14 @@
         "wrote_debugger = 0",
         "wrote_console = 0"
       ],
-      "src": "Error.c:228",
+      "src": "Error.c:229",
       "doc": "A report function hands over one finished text line together with the enabled outputs and the topic of the line."
     },
     {
       "from": "file-sink",
       "to": "debug-sink",
       "guard": "(flags & 1) == 0",
-      "src": "Error.c:230",
+      "src": "Error.c:231",
       "doc": "Log files are disabled for this line, so nothing is written to disk."
     },
     {
@@ -164,7 +164,7 @@
         "fclose"
       ],
       "doc": "Path is \"<log dir>\\<name>\", name taken from g_log_format_table + index * 32. The line and a newline are appended.",
-      "src": "Error.c:241"
+      "src": "Error.c:242"
     },
     {
       "from": "file-sink",
@@ -180,13 +180,13 @@
         "fclose"
       ],
       "doc": "Fallback to g_log_default_name (_error.log).",
-      "src": "Error.c:248"
+      "src": "Error.c:249"
     },
     {
       "from": "file-sink",
       "to": "debug-sink",
       "doc": "Neither file opens. The file sink is skipped.",
-      "src": "Error.c:250"
+      "src": "Error.c:251"
     },
     {
       "from": "debug-sink",
@@ -198,13 +198,13 @@
       "calls": [
         "OutputDebugStringA"
       ],
-      "src": "Error.c:261",
+      "src": "Error.c:262",
       "doc": "Debugger output is enabled: the line appears in the debugger's output window."
     },
     {
       "from": "debug-sink",
       "to": "console-sink",
-      "src": "Error.c:261",
+      "src": "Error.c:262",
       "doc": "Debugger output is disabled for this line."
     },
     {
@@ -217,13 +217,13 @@
       "calls": [
         "WriteConsoleA"
       ],
-      "src": "Error.c:266",
+      "src": "Error.c:267",
       "doc": "Console output is enabled: the line is printed in the console that was opened at handler start."
     },
     {
       "from": "console-sink",
       "to": "idle",
-      "src": "Error.c:266",
+      "src": "Error.c:267",
       "doc": "Console output is disabled. The line is done."
     }
   ],

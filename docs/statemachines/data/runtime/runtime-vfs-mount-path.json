@@ -162,7 +162,7 @@
         "ret = 0"
       ],
       "doc": "A path arrives, either the data root from vfs_init or a sub path from the recursion.",
-      "src": "vfs.c:1211"
+      "src": "vfs.c:1267"
     },
     {
       "from": "classify",
@@ -179,21 +179,21 @@
         "unzClose"
       ],
       "doc": "The path is a game archive. Every member with a nonzero size is entered under a directory named like the archive without its extension, with its position in the zip and its DOS date.",
-      "src": "vfs.c:1221"
+      "src": "vfs.c:1277"
     },
     {
       "from": "classify",
       "to": "idle",
       "guard": "!ends_with_slash && ext_kind == 1",
       "doc": "The archive cannot be opened as a zip file and contributes nothing to the tree.",
-      "src": "vfs.c:1332"
+      "src": "vfs.c:1389"
     },
     {
       "from": "classify",
       "to": "idle",
       "guard": "!ends_with_slash && ext_kind == 2",
       "doc": "A path with some other extension is neither archive nor folder. Nothing is mounted.",
-      "src": "vfs.c:1218"
+      "src": "vfs.c:1274"
     },
     {
       "from": "classify",
@@ -207,13 +207,13 @@
         "vfs_GetSubDir"
       ],
       "doc": "The path is a folder. Its node is found or created under the parent, named by the last path component (the full path for the root).",
-      "src": "vfs.c:1252"
+      "src": "vfs.c:1308"
     },
     {
       "from": "classify",
       "to": "idle",
       "doc": "The folder does not exist or is unreadable. No node is returned.",
-      "src": "vfs.c:1233"
+      "src": "vfs.c:1289"
     },
     {
       "from": "listing",
@@ -221,7 +221,7 @@
       "event": "entry",
       "guard": "entry_kind == 0",
       "doc": "The entries \".\" and \"..\" are skipped.",
-      "src": "vfs.c:1254"
+      "src": "vfs.c:1310"
     },
     {
       "from": "listing",
@@ -235,7 +235,7 @@
         "vfs_MountPath"
       ],
       "doc": "A sub folder is mounted below this node by a recursive call.",
-      "src": "vfs.c:1261"
+      "src": "vfs.c:1317"
     },
     {
       "from": "listing",
@@ -249,7 +249,7 @@
         "vfs_MountPath"
       ],
       "doc": "A file with an archive extension is not listed as a file. It is mounted as an archive below this node.",
-      "src": "vfs.c:1273"
+      "src": "vfs.c:1329"
     },
     {
       "from": "listing",
@@ -264,7 +264,7 @@
         "vfs_AddFile"
       ],
       "doc": "A plain file on disk is added with its last write time packed as a DOS date, which later decides between this copy and a copy inside an archive.",
-      "src": "vfs.c:1283"
+      "src": "vfs.c:1339"
     },
     {
       "from": "listing",
@@ -279,7 +279,7 @@
         "vfs_FinishFiles"
       ],
       "doc": "The outermost call is done: all pending entry lists in the tree are turned into sorted file tables, so lookups start to work.",
-      "src": "vfs.c:1299"
+      "src": "vfs.c:1355"
     },
     {
       "from": "listing",
@@ -289,12 +289,12 @@
         "FindClose"
       ],
       "doc": "A nested folder is done. Its entries stay pending until the outermost call finishes the tree.",
-      "src": "vfs.c:1295"
+      "src": "vfs.c:1351"
     }
   ],
   "notes": [
     "Archive extensions are stored 6 bytes apart in vfs_ArchiveExtensions in the order .BIN5, .BIN4, .BIN3, .BIN2, .BIN1, .BIN0, .BIN. The index in this list is the archive number stored with each packed entry (0 for .BIN5, 6 for .BIN).",
-    "vfs_ScanArchive passes the zip position as the `stamp` argument and the member's DOS date (info[4]) as the `offset` argument of the add call. The loose file branch passes the packed last write time in the same `offset` argument (vfs.c:1290, vfs.c:1354). The field named offset therefore holds a DOS date and time.",
+    "vfs_ScanArchive passes the zip position as the `stamp` argument and the member's DOS date (info[4]) as the `offset` argument of the add call. The loose file branch passes the packed last write time in the same `offset` argument (vfs.c:1346, vfs.c:1411). The field named offset therefore holds a DOS date and time.",
     "The model handles one folder level. Recursive calls are shown as calls on the entry transitions."
   ]
 }

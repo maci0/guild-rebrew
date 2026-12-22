@@ -249,13 +249,13 @@
       "to": "holder",
       "guard": "f166 != 0 || f169 != 0 || (bits & 0xe00) != 0",
       "doc": "The character holds a city office, a council seat or a title and draws an office salary.",
-      "src": "amt_ProcessPrivilegeIncome.c:59"
+      "src": "amt_ProcessPrivilegeIncome.c:60"
     },
     {
       "from": "eval",
       "to": "none",
       "doc": "The character holds nothing and gets no office salary.",
-      "src": "amt_ProcessPrivilegeIncome.c:59"
+      "src": "amt_ProcessPrivilegeIncome.c:60"
     },
     {
       "from": "*",
@@ -280,7 +280,7 @@
         "bits |= role == 0xf ? 0x40 : (role == 0x15 ? 0x80 : (role == 0x1b ? 0x100 : 0))"
       ],
       "doc": "Appointment to a city office: the character holds it, his best office is updated and a matching application ends.",
-      "src": "aemter.c:1084"
+      "src": "aemter.c:1082"
     },
     {
       "from": "*",
@@ -291,7 +291,7 @@
         "f169 = role"
       ],
       "doc": "Appointment to a council seat, stored apart from the city office so both can be held together.",
-      "src": "aemter.c:1132"
+      "src": "aemter.c:1130"
     },
     {
       "from": "*",
@@ -301,7 +301,7 @@
         "bits = (bits & ~0xe00) | (role == 0x23 ? 0x200 : (role == 0x24 ? 0x400 : (role == 0x25 ? 0x800 : 0)))"
       ],
       "doc": "A title is granted. A character carries at most one of the three titles.",
-      "src": "aemter.c:1135"
+      "src": "aemter.c:1133"
     },
     {
       "from": "*",
@@ -312,7 +312,7 @@
         "f166 = 0"
       ],
       "doc": "The character loses his city office because the seat went to somebody else.",
-      "src": "aemter.c:1045"
+      "src": "aemter.c:1043"
     },
     {
       "from": "*",
@@ -323,7 +323,7 @@
         "f169 = 0"
       ],
       "doc": "The character loses his council seat because it went to somebody else.",
-      "src": "aemter.c:1048"
+      "src": "aemter.c:1046"
     },
     {
       "from": "*",
@@ -333,7 +333,7 @@
         "bits &= ~(role == 0x23 ? 0x200 : (role == 0x24 ? 0x400 : (role == 0x25 ? 0x800 : 0)))"
       ],
       "doc": "The character loses his title because the title slot was emptied or given away.",
-      "src": "aemter.c:1051"
+      "src": "aemter.c:1049"
     },
     {
       "from": "*",
@@ -343,7 +343,7 @@
         "f166 = role"
       ],
       "doc": "Each of the two holders takes the role of the other slot. +0x167 is not updated.",
-      "src": "aemter.c:1391"
+      "src": "aemter.c:1393"
     },
     {
       "from": "*",
@@ -355,7 +355,7 @@
         "f168 = 0"
       ],
       "doc": "The title bits in +0x1cc are not touched.",
-      "src": "aemter.c:1529"
+      "src": "aemter.c:1532"
     },
     {
       "from": "*",
@@ -365,7 +365,7 @@
         "f168 = 0"
       ],
       "doc": "A blocked character stops being an applicant but keeps office and council seat.",
-      "src": "aemter.c:1584"
+      "src": "aemter.c:1587"
     },
     {
       "from": "*",
@@ -407,7 +407,7 @@
         "bits &= ~(role == 0x23 ? 0x4000 : (role == 0x24 ? 0x8000 : 0x10000))"
       ],
       "doc": "The nomination bit of one title is cleared on all characters when the title is assigned, or by amt_AssignSpecialOffices when no ruler exists.",
-      "src": "aemter.c:1154"
+      "src": "aemter.c:1152"
     },
     {
       "from": "*",
@@ -417,7 +417,7 @@
         "bits |= role == 0x26 ? 0x1000 : 0x2000"
       ],
       "doc": "The new ruler is marked as holder of ruler office 0x26 or 0x27.",
-      "src": "amt_InitRulerEntity.c:67"
+      "src": "amt_InitRulerEntity.c:68"
     },
     {
       "from": "*",
@@ -427,16 +427,16 @@
         "bits |= 0x80000"
       ],
       "doc": "The office support privilege is marked as used so it cannot be used again.",
-      "src": "amt_ApplyOfficeSupportEffect.c:46"
+      "src": "amt_ApplyOfficeSupportEffect.c:47"
     }
   ],
   "notes": [
     "Bit map of +0x1cc as used in this slice: 0x40, 0x80, 0x100 top city office of groups 4, 5, 6 (roles 0xf, 0x15, 0x1b). 0x200, 0x400, 0x800 titles 0x23, 0x24, 0x25. 0x1000, 0x2000 rulers 0x26, 0x27. 0x4000, 0x8000, 0x10000 nominated for title 0x23, 0x24, 0x25. 0x80000 office support privilege used.",
     "amt_InitOfficeHolders sets 0x80 for roles 0x18, 0x1a, 0x1b and 0x40 for roles 0x16, 0x17, 0x19 at game start (GoldTL 0x005121cb). This differs from the role to bit mapping in amt_ApplyOfficeAssignment.",
-    "amt_InitOfficeHolders also writes +0x167 by attribute change for the extra characters it spawns at game start (amt_InitOfficeHolders.c:349, 374): a random role 1 to 9 for each of the 16 extra citizens. Not modelled.",
+    "amt_InitOfficeHolders also writes +0x167 by attribute change for the extra characters it spawns at game start (amt_InitOfficeHolders.c:350, 375): a random role 1 to 9 for each of the 16 extra citizens. Not modelled.",
     "Bits 0x40, 0x80 and 0x100 are never cleared in this slice. A character keeps them after losing the office.",
     "No code in this slice clears 0x80000. ai_CheckAction031Predicate reads it.",
     "amt_ProcessPrivilegeIncome decodes the title with priority 0x1000, 0x2000, 0x800, 0x400, 0x200. amt_CalcRoleFavor (Gold only) uses the same order.",
-    "amt_ProcessPrivilegeIncome computes a salary only for a character with an entity index, type below 0xa and health above 0 besides the office test (amt_ProcessPrivilegeIncome.c:78-83). It pays only when its pay argument is nonzero, a guild hall exists and gm_QueryEntities finds an object 0x115 there. Characters of type 3 also get (random(level + 2) + level) * 6400 and gain action points equal to the level (cm_RequestModifyHealth); level is the role level of the title template fetched last (out->c), not of the city or council office."
+    "amt_ProcessPrivilegeIncome computes a salary only for a character with an entity index, type below 0xa and health above 0 besides the office test (amt_ProcessPrivilegeIncome.c:79-84). It pays only when its pay argument is nonzero, a guild hall exists and gm_QueryEntities finds an object 0x115 there. Characters of type 3 also get (random(level + 2) + level) * 6400 and gain action points equal to the level (cm_RequestModifyHealth); level is the role level of the title template fetched last (out->c), not of the city or council office."
   ]
 }

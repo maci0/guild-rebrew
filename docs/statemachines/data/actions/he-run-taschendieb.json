@@ -134,7 +134,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_StartTaschendieb.c:29",
+      "src": "he_StartTaschendieb.c:30",
       "doc": "No thief is assigned to the order, so there is nothing to run."
     },
     {
@@ -148,7 +148,7 @@
         "gm_AddTime"
       ],
       "doc": "The thieves are counted and start their round in two minutes. The six target ids at +0xac and the cursor at +0xd2 are cleared and the start time is stored at +0xc4.",
-      "src": "he_StartTaschendieb.c:38"
+      "src": "he_StartTaschendieb.c:39"
     },
     {
       "from": "s0",

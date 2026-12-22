@@ -199,8 +199,8 @@
       "actions": [
         "start_vol = cur"
       ],
-      "src": "msx.c:233",
-      "doc": "What msx_StartTrackFade(track, 1) does on a piece without a fade. The game never takes this edge: its only caller with mode 1 is msx_StartTrackInternal for a track in fade_mode 2 (msx.c:136)."
+      "src": "msx.c:241",
+      "doc": "What msx_StartTrackFade(track, 1) does on a piece without a fade. The game never takes this edge: its only caller with mode 1 is msx_StartTrackInternal for a track in fade_mode 2 (msx.c:139)."
     },
     {
       "from": "none",
@@ -209,7 +209,7 @@
       "actions": [
         "start_vol = cur"
       ],
-      "src": "msx.c:233",
+      "src": "msx.c:241",
       "doc": "A soft stop begins. The loudness at this moment is remembered so the fade length matches it."
     },
     {
@@ -219,7 +219,7 @@
       "actions": [
         "start_vol = cur"
       ],
-      "src": "msx.c:233",
+      "src": "msx.c:241",
       "doc": "A soft stop arrives in the middle of a fade in. The fade turns around from the loudness reached so far."
     },
     {
@@ -229,7 +229,7 @@
       "actions": [
         "start_vol = cur"
       ],
-      "src": "msx.c:233",
+      "src": "msx.c:241",
       "doc": "The piece is wanted again while it fades out. The fade turns around and the piece becomes louder again."
     },
     {
@@ -239,7 +239,7 @@
       "actions": [
         "start_vol = cur"
       ],
-      "src": "msx.c:233",
+      "src": "msx.c:241",
       "doc": "A second soft stop restarts the fade out from the current loudness."
     },
     {
@@ -250,7 +250,7 @@
         "cur = 0",
         "start_vol = 0"
       ],
-      "src": "msx.c:112",
+      "src": "msx.c:115",
       "doc": "A piece that was interrupted earlier is started again in the middle. It begins silent and fades in so the jump is not heard."
     },
     {
@@ -260,7 +260,7 @@
       "actions": [
         "cur = target"
       ],
-      "src": "msx.c:97",
+      "src": "msx.c:100",
       "doc": "A piece is started from its beginning. No fade is needed, it plays at target loudness at once."
     },
     {
@@ -274,7 +274,7 @@
         "msx_SetStreamVolume"
       ],
       "doc": "Applied at once only while fade_mode is 0 and the track is active.",
-      "src": "msx.c:18"
+      "src": "msx.c:19"
     },
     {
       "from": "in",

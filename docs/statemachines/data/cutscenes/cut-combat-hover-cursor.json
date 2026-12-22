@@ -166,7 +166,7 @@
       "from": "*",
       "to": "normal",
       "event": "ground",
-      "src": "cut_UpdateCombatHoverTarget.c:79",
+      "src": "cut_UpdateCombatHoverTarget.c:80",
       "doc": "The pointer leaves all targets."
     },
     {
@@ -174,7 +174,7 @@
       "to": "escape",
       "event": "exit",
       "guard": "selected > 0 && over_button == 0",
-      "src": "cut_UpdateCombatHoverTarget.c:130",
+      "src": "cut_UpdateCombatHoverTarget.c:131",
       "doc": "The selected fighters could leave the battle here."
     },
     {
@@ -182,7 +182,7 @@
       "to": "conquer",
       "event": "point",
       "guard": "selected > 0 && over_button == 0",
-      "src": "cut_UpdateCombatHoverTarget.c:133",
+      "src": "cut_UpdateCombatHoverTarget.c:134",
       "doc": "The selected fighters could take this point."
     },
     {
@@ -190,7 +190,7 @@
       "to": "loot",
       "event": "goods",
       "guard": "selected > 0 && over_button == 0",
-      "src": "cut_UpdateCombatHoverTarget.c:136",
+      "src": "cut_UpdateCombatHoverTarget.c:137",
       "doc": "The selected fighters could take these goods."
     },
     {
@@ -198,35 +198,35 @@
       "to": "weapon",
       "event": "person",
       "guard": "selected > 0 && over_button == 0 && attackable",
-      "src": "cut_UpdateCombatHoverTarget.c:145",
+      "src": "cut_UpdateCombatHoverTarget.c:146",
       "doc": "The selected fighters could attack this person."
     },
     {
       "from": "*",
       "to": "normal",
       "event": "exit",
-      "src": "cut_UpdateCombatHoverTarget.c:125",
+      "src": "cut_UpdateCombatHoverTarget.c:126",
       "doc": "Nobody is selected, or a button lies in between."
     },
     {
       "from": "*",
       "to": "normal",
       "event": "point",
-      "src": "cut_UpdateCombatHoverTarget.c:125",
+      "src": "cut_UpdateCombatHoverTarget.c:126",
       "doc": "Nobody is selected, or a button lies in between."
     },
     {
       "from": "*",
       "to": "normal",
       "event": "goods",
-      "src": "cut_UpdateCombatHoverTarget.c:125",
+      "src": "cut_UpdateCombatHoverTarget.c:126",
       "doc": "Nobody is selected, or a button lies in between."
     },
     {
       "from": "*",
       "to": "normal",
       "event": "person",
-      "src": "cut_UpdateCombatHoverTarget.c:143",
+      "src": "cut_UpdateCombatHoverTarget.c:144",
       "doc": "The person is one of the own men, or nobody is selected."
     }
   ],

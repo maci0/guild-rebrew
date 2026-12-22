@@ -134,7 +134,7 @@
         "visible = 0"
       ],
       "doc": "The first free slot gets ticks = duration / (owner float +0x1c * 0.01), the owner, speed 64.0 and arg. The ticks value is the number shown.",
-      "src": "d3_ScheduleActionTimer.c:21"
+      "src": "d3_ScheduleActionTimer.c:22"
     },
     {
       "from": "pending",
@@ -254,7 +254,7 @@
         "riseHalf = 0",
         "visible = 0"
       ],
-      "src": "d3_ClearActionTimers.c:26",
+      "src": "d3_ClearActionTimers.c:27",
       "doc": "Slot without element: ticks and owner are reset."
     },
     {
@@ -269,13 +269,13 @@
         "d2_DestroyElement"
       ],
       "doc": "All floating numbers are removed from the screen at once. For each of the 16 slots the element is destroyed if there is one, handle = -1, ticks = 0, owner = 0.",
-      "src": "d3_ClearActionTimers.c:23"
+      "src": "d3_ClearActionTimers.c:24"
     },
     {
       "from": "free",
       "to": "free",
       "event": "clear-all",
-      "src": "d3_ClearActionTimers.c:26",
+      "src": "d3_ClearActionTimers.c:27",
       "doc": "A free slot is rewritten with the same free values."
     }
   ],

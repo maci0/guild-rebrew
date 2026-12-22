@@ -5,7 +5,7 @@
   "parent": "action-0x9d-zigeuner-visit",
   "subsystem": "actions",
   "kind": "dispatcher",
-  "summary": "Routes the effect number of a Zigeuner (gypsy) service to one of six effect functions. Called when a Zigeuner visit action delivers its service and when a charge or curse is applied directly. Every effect posts its line inside text 0x41dc \"You have been cursed!\" to the target, or 0x41dd \"A curse falls back on you! The spirits are enraged because you cannot pay the tribute ...\" when actor and target are the same (he_ChargeOrCurseZigeuner.c:40 passes the payer as both).",
+  "summary": "Routes the effect number of a Zigeuner (gypsy) service to one of six effect functions. Called when a Zigeuner visit action delivers its service and when a charge or curse is applied directly. Every effect posts its line inside text 0x41dc \"You have been cursed!\" to the target, or 0x41dd \"A curse falls back on you! The spirits are enraged because you cannot pay the tribute ...\" when actor and target are the same (he_ChargeOrCurseZigeuner.c:41 passes the payer as both).",
   "sources": [
     {
       "file": "src/Develop/DieGildeAddOn/game/he_DispatchZigeunerEvent.c",
@@ -40,7 +40,7 @@
     {
       "id": "dispatch",
       "label": "he_DispatchZigeunerEvent(actor, target, effect)",
-      "doc": "Called from he_RunAction0x9d.c:41 or he_ChargeOrCurseZigeuner.c:40."
+      "doc": "Called from he_RunAction0x9d.c:42 or he_ChargeOrCurseZigeuner.c:41."
     },
     {
       "id": "done",
@@ -102,7 +102,7 @@
         "he_ShowZigeunerMessage"
       ],
       "doc": "In-game curse Curse of lingering illness (0x41c4). Effect 0, he_ShowZigeunerMessage (RELOC, GOLDTL 0x0057bf60): gm_ApplyRandomDisease on the target; only when a disease was applied, text 0x41de \"You have fallen ill as a result of evil witchery - <disease>\" is posted.",
-      "src": "he_DispatchZigeunerEvent.c:12"
+      "src": "he_DispatchZigeunerEvent.c:13"
     },
     {
       "from": "idle",
@@ -113,7 +113,7 @@
         "he_ApplyZigeunerFavorPenalty"
       ],
       "doc": "In-game curse Pestilential smell (0x41c5). Effect 1, he_ApplyZigeunerFavorPenalty (RELOC, 0x0057c020): a target with an office role calls amt_AdjustOfficeHoldersFavor(target, office, -(20..35)); another non-player, non-state-5 target calls amt_AdjustOfficeHoldersFavor(target, 1..3, 20..35); for a player or state 5 target every other player and state 5 house gets cm_RequestCopyEntityData(target, house, -(20..35), 1). Text 0x41df \"A putrid smell is clinging to you. As a result, your favour with all officials of your chamber sinks.\"",
-      "src": "he_DispatchZigeunerEvent.c:15"
+      "src": "he_DispatchZigeunerEvent.c:16"
     },
     {
       "from": "idle",
@@ -124,7 +124,7 @@
         "he_ApplyZigeunerBetrothal"
       ],
       "doc": "In-game curse Curse of betrayal (0x41c6). Effect 2, he_ApplyZigeunerBetrothal (RELOC, 0x0057c170), named wrongly: it looks for a worker (slot type 0, workplace set, no trade) of a building owned by the target and requests a kind 0x33 action (he_StartWorkerQuitAction) for him, so the worker quits. Text 0x41e0 \"<worker> from <building> quits without reason. You suspect an insidious curse...\". Nothing happens when the target has no such worker.",
-      "src": "he_DispatchZigeunerEvent.c:18"
+      "src": "he_DispatchZigeunerEvent.c:19"
     },
     {
       "from": "idle",
@@ -135,7 +135,7 @@
         "he_SwapZigeunerMoods"
       ],
       "doc": "In-game curse Curse of reversal (0x41c7). Effect 3, he_SwapZigeunerMoods (RELOC, 0x0057c2e0): swaps the target's highest and lowest of its five talents with two cm_RequestModifyEntityLevel calls. Text 0x41e1 \"Suddenly you notice that your knowledge has improved by the >X< talent. But your skills in the >Y< talent seem to have gone to waste...\". Nothing happens when all five are equal.",
-      "src": "he_DispatchZigeunerEvent.c:21"
+      "src": "he_DispatchZigeunerEvent.c:22"
     },
     {
       "from": "idle",
@@ -146,7 +146,7 @@
         "he_SendZigeunerMsg9e"
       ],
       "doc": "In-game curse Misfortune (0x41c8). Effect 4, he_SendZigeunerMsg9e (RELOC, 0x0057c420): requests a kind 0x9e action (who = actor, or -1 when actor is the target; other = target), the ill fortune effect modelled in he-update-event09e. Text 0x41e2 \"You are dogged by ill fortune! God have mercy on you...\".",
-      "src": "he_DispatchZigeunerEvent.c:24"
+      "src": "he_DispatchZigeunerEvent.c:25"
     },
     {
       "from": "idle",
@@ -156,49 +156,49 @@
         "he_SendZigeunerMsg9f"
       ],
       "doc": "In-game curse Crick in the back (0x41c9). Any other effect number, he_SendZigeunerMsg9f (RELOC, 0x0057c530): requests a kind 0x9f action for the target, the back pain effect. Text 0x41e3 \"You are afflicted by a crick in your back. This hinders you to supervise your employees properly for one year, which will reduce productivity by 10 per cent...\"; production reads it through he_HasZigeunerAction0x9f (efficiency * 0.9).",
-      "src": "he_DispatchZigeunerEvent.c:27"
+      "src": "he_DispatchZigeunerEvent.c:28"
     },
     {
       "from": "show-message",
       "to": "idle",
       "event": "done",
       "doc": "The effect has been applied and control returns to the caller.",
-      "src": "he_DispatchZigeunerEvent.c:30"
+      "src": "he_DispatchZigeunerEvent.c:31"
     },
     {
       "from": "favor-penalty",
       "to": "idle",
       "event": "done",
       "doc": "The effect has been applied and control returns to the caller.",
-      "src": "he_DispatchZigeunerEvent.c:30"
+      "src": "he_DispatchZigeunerEvent.c:31"
     },
     {
       "from": "betrothal",
       "to": "idle",
       "event": "done",
       "doc": "The effect has been applied and control returns to the caller.",
-      "src": "he_DispatchZigeunerEvent.c:30"
+      "src": "he_DispatchZigeunerEvent.c:31"
     },
     {
       "from": "swap-moods",
       "to": "idle",
       "event": "done",
       "doc": "The effect has been applied and control returns to the caller.",
-      "src": "he_DispatchZigeunerEvent.c:30"
+      "src": "he_DispatchZigeunerEvent.c:31"
     },
     {
       "from": "msg-9e",
       "to": "idle",
       "event": "done",
       "doc": "The effect has been applied and control returns to the caller.",
-      "src": "he_DispatchZigeunerEvent.c:30"
+      "src": "he_DispatchZigeunerEvent.c:31"
     },
     {
       "from": "msg-9f",
       "to": "idle",
       "event": "done",
       "doc": "The effect has been applied and control returns to the caller.",
-      "src": "he_DispatchZigeunerEvent.c:30"
+      "src": "he_DispatchZigeunerEvent.c:31"
     }
   ],
   "notes": [

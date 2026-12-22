@@ -111,7 +111,7 @@
       ],
       "returns": "0",
       "doc": "The target building is gone or the power is unknown.",
-      "src": "ai_RunGraveyardOwner.c:24"
+      "src": "ai_RunGraveyardOwner.c:25"
     },
     {
       "from": "*",
@@ -128,7 +128,7 @@
       ],
       "returns": "0x3d",
       "doc": "The graveyard owner sends a haunting.",
-      "src": "ai_RunGraveyardOwner.c:27"
+      "src": "ai_RunGraveyardOwner.c:28"
     },
     {
       "from": "*",
@@ -145,7 +145,7 @@
       ],
       "returns": "0x3d",
       "doc": "The graveyard owner calls the fog.",
-      "src": "ai_RunGraveyardOwner.c:29"
+      "src": "ai_RunGraveyardOwner.c:30"
     },
     {
       "from": "*",
@@ -162,7 +162,7 @@
       ],
       "returns": "0x3d",
       "doc": "The graveyard owner lets the building decay.",
-      "src": "ai_RunGraveyardOwner.c:31"
+      "src": "ai_RunGraveyardOwner.c:32"
     },
     {
       "from": "*",
@@ -179,7 +179,7 @@
       ],
       "returns": "0x3d",
       "doc": "The graveyard owner seals a death pact. This path cannot fail.",
-      "src": "ai_RunGraveyardOwner.c:33"
+      "src": "ai_RunGraveyardOwner.c:34"
     }
   ],
   "notes": [

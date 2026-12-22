@@ -149,7 +149,7 @@
         "progress = 100",
         "alpha = to_alpha"
       ],
-      "src": "d3_UpdateAndRenderSky.c:85",
+      "src": "d3_UpdateAndRenderSky.c:84",
       "doc": "The fade time is over: the layer sits at its target opacity, for example full cloud cover once rain has set in."
     },
     {
@@ -160,7 +160,7 @@
         "progress = progress + rate",
         "alpha = min(255, from_alpha + (to_alpha - from_alpha) * progress / 100)"
       ],
-      "src": "d3_UpdateAndRenderSky.c:90",
+      "src": "d3_UpdateAndRenderSky.c:89",
       "doc": "The fade is under way: the layer opacity moves a little toward the target, which the player sees as clouds drawing in or clearing."
     },
     {
@@ -170,7 +170,7 @@
       "actions": [
         "alpha = to_alpha"
       ],
-      "src": "d3_UpdateAndRenderSky.c:94",
+      "src": "d3_UpdateAndRenderSky.c:93",
       "doc": "No fade is running: the layer keeps its opacity."
     }
   ],

@@ -222,7 +222,7 @@
         "cm_SendSetHE"
       ],
       "doc": "The town starts to balance its population at once. Due time = now, +0xac = 0, +0xb0 = 0, cm_SendSetHE(0).",
-      "src": "he_InitAction0x6d.c:16"
+      "src": "he_InitAction0x6d.c:17"
     },
     {
       "from": "created",
@@ -230,13 +230,13 @@
       "event": "create",
       "guard": "replica",
       "doc": "Replicas keep action_state 0 from he_CreateEventFromRequest and wait for cm_ExSetHE.",
-      "src": "he_InitAction0x6d.c:12"
+      "src": "he_InitAction0x6d.c:13"
     },
     {
       "from": "*",
       "to": "sm2",
       "event": "cancel",
-      "src": "he_CancelInvalidBuildingAction.c:74",
+      "src": "he_CancelInvalidBuildingAction.c:75",
       "doc": "The framework found the owner entity of the record invalid before the dispatch and marks the action as cancelled."
     },
     {
@@ -244,7 +244,7 @@
       "to": "sm1",
       "event": "set-he-cancel",
       "doc": "No code in he_RunCityPopulationEvent sends -1. The handler only tests for it.",
-      "src": "command.c:5566"
+      "src": "command.c:5574"
     },
     {
       "from": "sm1",

@@ -143,7 +143,7 @@
       "calls": [
         "gm_AddTime"
       ],
-      "src": "he_InitDuellIntro.c:29",
+      "src": "he_InitDuellIntro.c:30",
       "doc": "The prompt starts its life with a 2 hour deadline, measured from creation until the popup is actually opened."
     },
     {
@@ -160,7 +160,7 @@
         "cm_SendSetHE",
         "he_FreeAction"
       ],
-      "src": "he_RunDuellIntro.c:143"
+      "src": "he_RunDuellIntro.c:141"
     },
     {
       "from": "s0",
@@ -177,7 +177,7 @@
         "d2_DrawPersonTile",
         "gm_AddTime"
       ],
-      "src": "he_RunDuellIntro.c:135"
+      "src": "he_RunDuellIntro.c:133"
     },
     {
       "from": "s0",
@@ -189,7 +189,7 @@
         "d2_CreateActionPopupSlot",
         "he_FreeAction"
       ],
-      "src": "he_RunDuellIntro.c:149"
+      "src": "he_RunDuellIntro.c:147"
     },
     {
       "from": "s1",
@@ -204,7 +204,7 @@
         "cm_SendSetHE",
         "he_FreeAction"
       ],
-      "src": "he_RunDuellIntro.c:143",
+      "src": "he_RunDuellIntro.c:141",
       "doc": "The duel request or one of the duelists vanished while the popup was open. The popup closes and the request, if it still exists, is ended."
     },
     {
@@ -221,14 +221,14 @@
         "d2_CloseActionPopup",
         "he_FreeAction"
       ],
-      "src": "he_RunDuellIntro.c:87"
+      "src": "he_RunDuellIntro.c:85"
     },
     {
       "from": "s1",
       "to": "s1",
       "event": "tick",
       "guard": "!prompt_active || button == -1",
-      "src": "he_RunDuellIntro.c:93",
+      "src": "he_RunDuellIntro.c:91",
       "doc": "The player has not answered yet, or another prompt currently has the input focus. Keep waiting."
     },
     {
@@ -244,7 +244,7 @@
         "d2_CloseActionPopup",
         "he_FreeAction"
       ],
-      "src": "he_RunDuellIntro.c:99",
+      "src": "he_RunDuellIntro.c:97",
       "doc": "The player accepts the duel. Both duelists are notified and the duel request moves on to the agreed state."
     },
     {
@@ -260,7 +260,7 @@
         "d2_CloseActionPopup",
         "he_FreeAction"
       ],
-      "src": "he_RunDuellIntro.c:102",
+      "src": "he_RunDuellIntro.c:100",
       "doc": "The player refuses the duel. The refusal costs the target favor with the office holders and ends the request."
     },
     {
@@ -273,13 +273,13 @@
         "d2_CloseActionPopup",
         "he_FreeAction"
       ],
-      "src": "he_RunDuellIntro.c:105"
+      "src": "he_RunDuellIntro.c:103"
     },
     {
       "from": "*",
       "to": "sm2",
       "event": "cancel",
-      "src": "he_CancelInvalidBuildingAction.c:74",
+      "src": "he_CancelInvalidBuildingAction.c:75",
       "doc": "The challenged character is gone or dead, so the framework marks the prompt as cancelled."
     },
     {
@@ -295,12 +295,12 @@
         "cm_SendSetHE",
         "he_FreeAction"
       ],
-      "src": "he_RunDuellIntro.c:143"
+      "src": "he_RunDuellIntro.c:141"
     }
   ],
   "notes": [
-    "Gold edition: accept button value is 0 instead of 2 and the popup uses the Gold control layout (he_RunDuellIntro.c:59-65). The state logic is the same.",
+    "Gold edition: accept button value is 0 instead of 2 and the popup uses the Gold control layout (he_RunDuellIntro.c:56-62). The state logic is the same.",
     "Any action_state other than 0, 1, -1, -2 returns without action (default case).",
-    "The flags value 9 comes from the create request built in he_StartDuellCutscene.c:134; bit 8 puts the record in he_ActiveActions, which he_RunQueuedActions walks without a due time check."
+    "The flags value 9 comes from the create request built in he_StartDuellCutscene.c:135; bit 8 puts the record in he_ActiveActions, which he_RunQueuedActions walks without a due time check."
   ]
 }

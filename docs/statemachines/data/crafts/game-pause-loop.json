@@ -91,7 +91,7 @@
         "d2_ShowStatusBanner"
       ],
       "doc": "The player pauses the game. The timer stops and the Pause banner appears.",
-      "src": "lc_location.c:46"
+      "src": "lc_location.c:48"
     },
     {
       "from": "paused",
@@ -102,7 +102,7 @@
         "main_RunFrameLoop"
       ],
       "doc": "The game stays paused and keeps drawing frames.",
-      "src": "lc_location.c:49"
+      "src": "lc_location.c:51"
     },
     {
       "from": "paused",
@@ -117,7 +117,7 @@
         "d2_ShowStatusBanner"
       ],
       "doc": "The frame loop ended (for example the game is being left). The pause is undone on the way out.",
-      "src": "lc_location.c:55"
+      "src": "lc_location.c:57"
     },
     {
       "from": "paused",
@@ -132,7 +132,7 @@
         "d2_ShowStatusBanner"
       ],
       "doc": "The space bar ends the pause. The banner is cleared and time runs again.",
-      "src": "lc_location.c:50"
+      "src": "lc_location.c:52"
     }
   ],
   "notes": [

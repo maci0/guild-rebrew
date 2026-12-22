@@ -130,14 +130,14 @@
         "d2_ShowLagerOptions"
       ],
       "doc": "The player clicked contact_LAGER (storage) while it is offered, so the game opens d2_ShowLagerOptions on top of the room view.",
-      "src": "d2_RunTutorialSchmiedeHud.c:71"
+      "src": "d2_RunTutorialSchmiedeHud.c:72"
     },
     {
       "from": "in-lager",
       "to": "idle",
       "event": "returned",
       "doc": "That screen has closed and the room hotspots react to clicks again.",
-      "src": "d2_RunTutorialSchmiedeHud.c:71"
+      "src": "d2_RunTutorialSchmiedeHud.c:72"
     },
     {
       "from": "idle",
@@ -153,14 +153,14 @@
         "d2_RunProduktionDialog"
       ],
       "doc": "The player clicked contact_PRODUKTION_SCHMIEDEN while it is offered, so the game opens d2_RunProduktionDialog on top of the room view.",
-      "src": "d2_RunTutorialSchmiedeHud.c:74"
+      "src": "d2_RunTutorialSchmiedeHud.c:75"
     },
     {
       "from": "in-prod",
       "to": "idle",
       "event": "returned",
       "doc": "That screen has closed and the room hotspots react to clicks again.",
-      "src": "d2_RunTutorialSchmiedeHud.c:74"
+      "src": "d2_RunTutorialSchmiedeHud.c:75"
     },
     {
       "from": "idle",
@@ -176,14 +176,14 @@
         "d2_OpenTransportPanel"
       ],
       "doc": "The player clicked contact_TRANSPORT while it is offered, so the game opens d2_OpenTransportPanel on top of the room view.",
-      "src": "d2_RunTutorialSchmiedeHud.c:77"
+      "src": "d2_RunTutorialSchmiedeHud.c:78"
     },
     {
       "from": "in-transport",
       "to": "idle",
       "event": "returned",
       "doc": "That screen has closed and the room hotspots react to clicks again.",
-      "src": "d2_RunTutorialSchmiedeHud.c:77"
+      "src": "d2_RunTutorialSchmiedeHud.c:78"
     },
     {
       "from": "idle",
@@ -199,14 +199,14 @@
         "d2_ShowPersonalbuch"
       ],
       "doc": "The player clicked ob_PERSONALBUCH (staff book) while it is offered, so the game opens d2_ShowPersonalbuch on top of the room view.",
-      "src": "d2_RunTutorialSchmiedeHud.c:80"
+      "src": "d2_RunTutorialSchmiedeHud.c:81"
     },
     {
       "from": "in-personal",
       "to": "idle",
       "event": "returned",
       "doc": "That screen has closed and the room hotspots react to clicks again.",
-      "src": "d2_RunTutorialSchmiedeHud.c:80"
+      "src": "d2_RunTutorialSchmiedeHud.c:81"
     },
     {
       "from": "idle",
@@ -222,21 +222,21 @@
         "d2_OpenMeisterbriefDialog"
       ],
       "doc": "The player clicked ob_MEISTERBRIEF (master certificate) while it is offered, so the game opens d2_OpenMeisterbriefDialog on top of the room view.",
-      "src": "d2_RunTutorialSchmiedeHud.c:83"
+      "src": "d2_RunTutorialSchmiedeHud.c:84"
     },
     {
       "from": "in-meister",
       "to": "idle",
       "event": "returned",
       "doc": "That screen has closed and the room hotspots react to clicks again.",
-      "src": "d2_RunTutorialSchmiedeHud.c:83"
+      "src": "d2_RunTutorialSchmiedeHud.c:84"
     },
     {
       "from": "idle",
       "to": "closed",
       "event": "exit",
       "doc": "The frame loop reports that the room view is finished, for example because the player walked out or another screen took over.",
-      "src": "d2_RunTutorialSchmiedeHud.c:34"
+      "src": "d2_RunTutorialSchmiedeHud.c:35"
     }
   ],
   "notes": [

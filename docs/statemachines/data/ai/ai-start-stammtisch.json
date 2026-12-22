@@ -187,7 +187,7 @@
         "op = 0"
       ],
       "doc": "The character now has a seat at the regulars' table. The model applies the selected 'join' request at once.",
-      "src": "ai_StartStammtisch.c:150"
+      "src": "ai_StartStammtisch.c:151"
     },
     {
       "from": "seated-st",
@@ -199,7 +199,7 @@
         "op = 0"
       ],
       "doc": "The character has given up its seat at the regulars' table. The model applies the selected 'leav' request at once.",
-      "src": "ai_StartStammtisch.c:115"
+      "src": "ai_StartStammtisch.c:116"
     },
     {
       "from": "away",
@@ -212,7 +212,7 @@
       "calls": [
         "gm_RandomMod"
       ],
-      "src": "ai_StartStammtisch.c:37",
+      "src": "ai_StartStammtisch.c:38",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -226,7 +226,7 @@
       "calls": [
         "gm_RandomMod"
       ],
-      "src": "ai_StartStammtisch.c:37",
+      "src": "ai_StartStammtisch.c:38",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -234,7 +234,7 @@
       "to": "c-back",
       "guard": "flag_25 || busy != 0 || pending != 0",
       "returns": "0",
-      "src": "ai_StartStammtisch.c:58",
+      "src": "ai_StartStammtisch.c:59",
       "doc": "The actor is barred or the call is nested, so nothing is offered."
     },
     {
@@ -243,7 +243,7 @@
       "calls": [
         "gm_QueryEntities"
       ],
-      "src": "ai_StartStammtisch.c:70",
+      "src": "ai_StartStammtisch.c:71",
       "doc": "The actor may think about the Stammtisch and samples up to four taverns."
     },
     {
@@ -259,21 +259,21 @@
       ],
       "returns": "0x35",
       "doc": "No table: 'noop' with probability about 0.67.",
-      "src": "ai_StartStammtisch.c:157"
+      "src": "ai_StartStammtisch.c:158"
     },
     {
       "from": "c-tables",
       "to": "c-back",
       "guard": "tables == 0",
       "returns": "0",
-      "src": "ai_StartStammtisch.c:87",
+      "src": "ai_StartStammtisch.c:88",
       "doc": "No tavern with a table was found and the roll for doing nothing failed."
     },
     {
       "from": "c-tables",
       "to": "c-seated",
       "guard": "seated",
-      "src": "ai_StartStammtisch.c:100",
+      "src": "ai_StartStammtisch.c:101",
       "doc": "The actor sits at one of the sampled tables."
     },
     {
@@ -282,7 +282,7 @@
       "calls": [
         "gm_RandomMod"
       ],
-      "src": "ai_StartStammtisch.c:133",
+      "src": "ai_StartStammtisch.c:134",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -300,7 +300,7 @@
       ],
       "returns": "0x35",
       "doc": "Alone at the table: leave with chance 1 in 4.",
-      "src": "ai_StartStammtisch.c:113"
+      "src": "ai_StartStammtisch.c:114"
     },
     {
       "from": "c-seated",
@@ -308,7 +308,7 @@
       "guard": "others == 0 || favor_pct <= 66",
       "returns": "0",
       "doc": "Mean favor at most 0.666 (or the division result for an empty table): no action.",
-      "src": "ai_StartStammtisch.c:131"
+      "src": "ai_StartStammtisch.c:132"
     },
     {
       "from": "c-seated",
@@ -323,7 +323,7 @@
       ],
       "returns": "0x35",
       "doc": "'leav' when random + 0.166667 < mean favor.",
-      "src": "ai_StartStammtisch.c:121"
+      "src": "ai_StartStammtisch.c:122"
     },
     {
       "from": "c-seated",
@@ -333,7 +333,7 @@
         "ret = 0x35"
       ],
       "returns": "0x35",
-      "src": "ai_StartStammtisch.c:126",
+      "src": "ai_StartStammtisch.c:127",
       "doc": "The roll keeps the actor at the table. A 'noop' request is returned so the method still counts as chosen."
     },
     {
@@ -341,7 +341,7 @@
       "to": "c-back",
       "guard": "!free_table",
       "returns": "0",
-      "src": "ai_StartStammtisch.c:145",
+      "src": "ai_StartStammtisch.c:146",
       "doc": "No sampled table has a free seat."
     },
     {
@@ -357,7 +357,7 @@
       ],
       "returns": "0x35",
       "doc": "The character will take a free seat at the regulars' table. out = {type 4, tavern id, 'join'}, out2 = {type 0x12, tavern owner entity id, 0}.",
-      "src": "ai_StartStammtisch.c:148"
+      "src": "ai_StartStammtisch.c:149"
     },
     {
       "from": "c-join",
@@ -367,20 +367,20 @@
         "ret = 0x35"
       ],
       "returns": "0x35",
-      "src": "ai_StartStammtisch.c:157",
+      "src": "ai_StartStammtisch.c:158",
       "doc": "The roll failed. A 'noop' request is returned."
     },
     {
       "from": "c-back",
       "to": "seated-st",
       "guard": "seated",
-      "src": "ai_StartStammtisch.c:160",
+      "src": "ai_StartStammtisch.c:161",
       "doc": "The actor is still a member of a table."
     },
     {
       "from": "c-back",
       "to": "away",
-      "src": "ai_StartStammtisch.c:160",
+      "src": "ai_StartStammtisch.c:161",
       "doc": "The actor is not a member of any sampled table."
     }
   ],

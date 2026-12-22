@@ -157,7 +157,7 @@
         "owner = -1",
         "next_slot_id++"
       ],
-      "src": "plt_SetPlantMapSlot.c:57",
+      "src": "plt_SetPlantMapSlot.c:59",
       "doc": "A plant type that has only one growth stage is planted on an empty garden cell and is fully grown at once."
     },
     {
@@ -170,7 +170,7 @@
         "next_slot_id++"
       ],
       "doc": "A seedling is planted in an empty garden cell. First free slot is taken and gets a new slot id. The stage is set to 1 at line 66. No object is loaded here. Returns 0 without a change when all 64 slots are used (line 54).",
-      "src": "plt_SetPlantMapSlot.c:57"
+      "src": "plt_SetPlantMapSlot.c:59"
     },
     {
       "from": "free",
@@ -185,8 +185,8 @@
       "calls": [
         "init_SetPflanzenMap"
       ],
-      "doc": "A worker claims an empty garden cell before anything grows on it. A free slot is allocated but line 63 skips the stage write, so +0xd stays 0xff while id, cell and object are set. plt_ExecutePlantSlotCommand.c:106 then stores the owner.",
-      "src": "plt_SetPlantMapSlot.c:81"
+      "doc": "A worker claims an empty garden cell before anything grows on it. A free slot is allocated but line 63 skips the stage write, so +0xd stays 0xff while id, cell and object are set. plt_ExecutePlantSlotCommand.c:107 then stores the owner.",
+      "src": "plt_SetPlantMapSlot.c:83"
     },
     {
       "from": "free",
@@ -196,7 +196,7 @@
         "next_slot_id++"
       ],
       "doc": "A free slot is allocated and immediately marked 0xff again. Only the slot id counter advances.",
-      "src": "plt_SetPlantMapSlot.c:69"
+      "src": "plt_SetPlantMapSlot.c:71"
     },
     {
       "from": "growing",
@@ -207,7 +207,7 @@
         "stage = 1",
         "owner = -1"
       ],
-      "src": "plt_SetPlantMapSlot.c:66",
+      "src": "plt_SetPlantMapSlot.c:68",
       "doc": "A one-stage plant type replaces a growing plant. Its stage 1 is already its last stage, so it counts as fully grown."
     },
     {
@@ -219,7 +219,7 @@
         "owner = -1"
       ],
       "doc": "Another plant is put where one already grows. The cell already has a slot (lines 33 to 42). The plant id is replaced and the stage restarts at 1. The old object is kept.",
-      "src": "plt_SetPlantMapSlot.c:66"
+      "src": "plt_SetPlantMapSlot.c:68"
     },
     {
       "from": "grown",
@@ -230,7 +230,7 @@
         "stage = 1",
         "owner = -1"
       ],
-      "src": "plt_SetPlantMapSlot.c:66",
+      "src": "plt_SetPlantMapSlot.c:68",
       "doc": "The player plants a new plant on a cell that already holds a fully grown one. The new plant starts again as a seedling."
     },
     {
@@ -241,7 +241,7 @@
         "stage = 1",
         "owner = -1"
       ],
-      "src": "plt_SetPlantMapSlot.c:66",
+      "src": "plt_SetPlantMapSlot.c:68",
       "doc": "Replanting a one-stage plant type: it stays fully grown."
     },
     {
@@ -257,7 +257,7 @@
       "calls": [
         "d3_DestroyObject"
       ],
-      "src": "plt_SetPlantMapSlot.c:69",
+      "src": "plt_SetPlantMapSlot.c:71",
       "doc": "The cell is cleared (plant removed or harvested away). The 3D plant disappears and the slot can be reused."
     },
     {
@@ -273,7 +273,7 @@
       "calls": [
         "d3_DestroyObject"
       ],
-      "src": "plt_SetPlantMapSlot.c:69",
+      "src": "plt_SetPlantMapSlot.c:71",
       "doc": "A fully grown plant is removed from the garden. The 3D plant disappears and the slot can be reused."
     },
     {
@@ -290,8 +290,8 @@
         "d3_DestroyObject",
         "init_SetPflanzenMap"
       ],
-      "doc": "A worker claims a plant that nobody else is working on. plt_ExecutePlantSlotCommand.c:55 returns 1 before this call when the slot already has an owner.",
-      "src": "plt_SetPlantMapSlot.c:81"
+      "doc": "A worker claims a plant that nobody else is working on. plt_ExecutePlantSlotCommand.c:56 returns 1 before this call when the slot already has an owner.",
+      "src": "plt_SetPlantMapSlot.c:83"
     },
     {
       "from": "grown",
@@ -307,7 +307,7 @@
         "d3_DestroyObject",
         "init_SetPflanzenMap"
       ],
-      "src": "plt_SetPlantMapSlot.c:81",
+      "src": "plt_SetPlantMapSlot.c:83",
       "doc": "A worker claims the fully grown plant: the plant shows its _FALL model, the tree while it is being felled, and the worker is recorded as its owner so no second worker takes it."
     },
     {
@@ -324,7 +324,7 @@
         "d3_DestroyObject",
         "init_SetPflanzenMap"
       ],
-      "src": "plt_ExecutePlantSlotCommand.c:74",
+      "src": "plt_ExecutePlantSlotCommand.c:75",
       "doc": "The worker that held the growing plant lets go of it. The plant shows its normal model again and can be claimed by another worker."
     },
     {
@@ -341,7 +341,7 @@
         "d3_DestroyObject",
         "init_SetPflanzenMap"
       ],
-      "src": "plt_ExecutePlantSlotCommand.c:74",
+      "src": "plt_ExecutePlantSlotCommand.c:75",
       "doc": "The worker that held the fully grown plant lets go of it. The plant shows its normal model again."
     },
     {
@@ -358,7 +358,7 @@
         "d3_DestroyObject",
         "d3_ShowPflanzenMapEntries"
       ],
-      "src": "plt_UpdatePlantStages.c:37",
+      "src": "plt_UpdatePlantStages.c:40",
       "doc": "A game round passes and the plant reaches its last growth stage. Its 3D model is reloaded for the new stage."
     },
     {
@@ -375,7 +375,7 @@
         "d3_ShowPflanzenMapEntries"
       ],
       "doc": "Every used slot loses its object and d3_ShowPflanzenMapEntries reloads it with mode 0, so the normal model comes back even when the slot showed the _FALL model.",
-      "src": "plt_UpdatePlantStages.c:37"
+      "src": "plt_UpdatePlantStages.c:40"
     },
     {
       "from": "grown",
@@ -389,14 +389,14 @@
         "d3_DestroyObject",
         "d3_ShowPflanzenMapEntries"
       ],
-      "src": "plt_UpdatePlantStages.c:36",
+      "src": "plt_UpdatePlantStages.c:39",
       "doc": "A game round passes for a fully grown plant. It does not grow further; only its 3D model is reloaded."
     }
   ],
   "notes": [
     "The owner field is modelled as a variable, not as states, because it is independent of the growth stage.",
-    "plt_ExecutePlantSlotCommand is the only caller of plt_SetPlantMapSlot. With mode 0 and a known plant type it calls it only when plt_CheckZoneAvailability returns 1, which needs the cell unused (plant.c:175), so the set-plant transitions from growing and grown are not reached through the command; they describe plt_SetPlantMapSlot alone.",
-    "Two more writers set the stage outside these transitions: building creation for type 0x1e (gm_CreateBuildingEntity.c:224-228, gm_AllocGebaeude) allocates the 64 slots and marks them all free (0xff), and ls_LoadClientBuildingEntityState.c:183 reads the stage of every slot from the save game and clears +0x14, so d3_ShowPflanzenMapEntries reloads the objects.",
+    "plt_ExecutePlantSlotCommand is the only caller of plt_SetPlantMapSlot. With mode 0 and a known plant type it calls it only when plt_CheckZoneAvailability returns 1, which needs the cell unused (plant.c:181), so the set-plant transitions from growing and grown are not reached through the command; they describe plt_SetPlantMapSlot alone.",
+    "Two more writers set the stage outside these transitions: building creation for type 0x1e (gm_CreateBuildingEntity.c:225-229, gm_AllocGebaeude) allocates the 64 slots and marks them all free (0xff), and ls_LoadClientBuildingEntityState.c:183 reads the stage of every slot from the save game and clears +0x14, so d3_ShowPflanzenMapEntries reloads the objects.",
     "has_object assumes d3_LoadObjectFile succeeds. On failure init_SetPflanzenMap leaves +0x14 at 0 (see plant-model-select).",
     "d2_HandleErnten (harvest click, GOLDDETL 0x005a7c10) only offers the harvest order when stage > 1 or gm_AllEntitiesControllable is set. It reads the slot and does not write it.",
     "GOLD has the same plt_SetPlantMapSlot body at 0x004bc7c0. The SERVER and SERVERDE builds have no 3D object: plt_SetPlantMap in plant.c performs the same slot search and the same stage writes (1 or 0xff) with the separate counter plt_NextDynamicMapEntryId and skips the stage write when its last argument is nonzero.",

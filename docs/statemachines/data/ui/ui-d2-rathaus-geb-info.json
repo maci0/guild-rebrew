@@ -110,7 +110,7 @@
         "d2_CenterDialogWindows"
       ],
       "doc": "The player opens the building sale list in the Rathaus (town hall). The empty list frame is centered on screen.",
-      "src": "d2_OpenRathausGebInfo.c:62"
+      "src": "d2_OpenRathausGebInfo.c:63"
     },
     {
       "from": "rebuild",
@@ -125,7 +125,7 @@
         "d2_GetWindowListItem"
       ],
       "doc": "The rows are filled with every building that is flagged for sale, so the list matches the current market.",
-      "src": "d2_OpenRathausGebInfo.c:75"
+      "src": "d2_OpenRathausGebInfo.c:76"
     },
     {
       "from": "listing",
@@ -135,7 +135,7 @@
         "refresh = 1"
       ],
       "doc": "A listed building changed its state, for example it was sold. The list is rebuilt so the player never sees stale rows.",
-      "src": "d2_OpenRathausGebInfo.c:109"
+      "src": "d2_OpenRathausGebInfo.c:110"
     },
     {
       "from": "listing",
@@ -150,7 +150,7 @@
         "d2_EnterBuildingObjekt"
       ],
       "doc": "The player clicks a building that belongs to someone else and has enough money for it. The game takes the player into that building.",
-      "src": "d2_OpenRathausGebInfo.c:120"
+      "src": "d2_OpenRathausGebInfo.c:121"
     },
     {
       "from": "listing",
@@ -161,14 +161,14 @@
         "gm_CheckEntityStock"
       ],
       "doc": "The player clicks a foreign building but has less money than its price (action +0xb0). gm_CheckEntityStock shows message 0x75 and the list stays.",
-      "src": "d2_OpenRathausGebInfo.c:122"
+      "src": "d2_OpenRathausGebInfo.c:123"
     },
     {
       "from": "listing",
       "to": "listing",
       "event": "row-click",
       "doc": "The player clicks one of their own buildings. Nothing happens.",
-      "src": "d2_OpenRathausGebInfo.c:121"
+      "src": "d2_OpenRathausGebInfo.c:122"
     },
     {
       "from": "listing",
@@ -181,7 +181,7 @@
         "d3_EndCameraAndUiMode"
       ],
       "doc": "The player right-clicks to leave the list. The camera and UI mode are restored and the list closes at the end of this frame.",
-      "src": "d2_OpenRathausGebInfo.c:114"
+      "src": "d2_OpenRathausGebInfo.c:115"
     },
     {
       "from": "listing",
@@ -191,7 +191,7 @@
         "d2_DestroyForm"
       ],
       "doc": "The frame loop sees the close request. The dialog is removed from the screen and control returns to the caller.",
-      "src": "d2_OpenRathausGebInfo.c:131"
+      "src": "d2_OpenRathausGebInfo.c:132"
     }
   ],
   "notes": [

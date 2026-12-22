@@ -91,7 +91,7 @@
       "calls": [
         "evt_RequestScriptExit"
       ],
-      "src": "cut_ExitPendingEvtScripts.c:25",
+      "src": "cut_ExitPendingEvtScripts.c:26",
       "doc": "The scene is over and the script may leave the stage in an orderly way."
     },
     {
@@ -102,21 +102,21 @@
       "calls": [
         "evt_RequestScriptExit"
       ],
-      "src": "evt_RequestScriptExit.c:37",
+      "src": "evt_RequestScriptExit.c:38",
       "doc": "The script has no closing part and is removed at once."
     },
     {
       "from": "waiting",
       "to": "waiting",
       "event": "cleanup",
-      "src": "cut_ExitPendingEvtScripts.c:25",
+      "src": "cut_ExitPendingEvtScripts.c:26",
       "doc": "The script is not waiting, so it is left alone."
     },
     {
       "from": "exiting",
       "to": "freed",
       "event": "exit-done",
-      "src": "evt_RequestScriptExit.c:37",
+      "src": "evt_RequestScriptExit.c:38",
       "doc": "A later evt_RequestScriptExit call for the script (from the script itself through ecmd_ExitScript, or from another stop command) finds mask 2 set and frees it."
     }
   ]

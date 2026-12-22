@@ -225,6 +225,6 @@
   "notes": [
     "The movement and attack steps of a single fighter are described in combat-unit-task, the frame update in ui-d2-combat-turn-frame.",
     "Before the loop the function rolls gm_RandomMod(100) to start ambient track Kampfathmo_1 (roll < 50) or Kampfathmo_2, refreshes the context characters, builds the combat HUD and clears the pause flag (cut_RunTacticalCombat.c:75-86). A set cut_CombatResolved ends the loop at the top of a frame before the pause key and the picture are handled (line 88).",
-    "Type 3 registers cut_SkipCombatCutscene as the human handler and no AI handler (he_consolidated.c, cut_InitCutsceneRegistry), so this loop runs only inside a human participant's turn of the second turn round; with cut_DuelTurnCounter 0 the handler calls cut_ResolveSimpleCombat instead (cut_SkipCombatCutscene.c:10)."
+    "Type 3 registers cut_SkipCombatCutscene as the human handler and no AI handler (he_consolidated.c, cut_InitCutsceneRegistry), so this loop runs only inside a human participant's turn of the second turn round; with cut_DuelTurnCounter 0 the handler calls cut_ResolveSimpleCombat instead (cut_SkipCombatCutscene.c:11)."
   ]
 }

@@ -92,7 +92,7 @@
         "AIL_startup",
         "AIL_last_error"
       ],
-      "src": "msx_InitAIL.c:19",
+      "src": "msx_InitAIL.c:20",
       "doc": "The sound library is started once at game start."
     },
     {
@@ -102,7 +102,7 @@
       "actions": [
         "ret = -1"
       ],
-      "src": "msx_InitAIL.c:22",
+      "src": "msx_InitAIL.c:23",
       "doc": "A second start request is refused because the library already runs."
     },
     {
@@ -118,7 +118,7 @@
         "msx_CloseAllWaveDrivers",
         "AIL_shutdown"
       ],
-      "src": "msx_ShutdownAIL.c:19",
+      "src": "msx_ShutdownAIL.c:20",
       "doc": "All streams, samples and wave drivers are closed and the library is shut down."
     },
     {
@@ -128,7 +128,7 @@
       "actions": [
         "ret = -1"
       ],
-      "src": "msx_ShutdownAIL.c:22",
+      "src": "msx_ShutdownAIL.c:23",
       "doc": "A shutdown without a running library is refused."
     },
     {

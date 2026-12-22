@@ -128,7 +128,7 @@
       "event": "tick",
       "guard": "!started",
       "doc": "The offer is not shown yet because the start time at +0x44 has not come.",
-      "src": "he_RunMeisterpruefungExam.c:57"
+      "src": "he_RunMeisterpruefungExam.c:58"
     },
     {
       "from": "s1",
@@ -136,7 +136,7 @@
       "event": "tick",
       "guard": "!started",
       "doc": "The popup is not serviced because the start time at +0x44 has not come.",
-      "src": "he_RunMeisterpruefungExam.c:57"
+      "src": "he_RunMeisterpruefungExam.c:58"
     },
     {
       "from": "s0",
@@ -148,7 +148,7 @@
         "d2_CreateActionPopupSlot",
         "he_FreeAction"
       ],
-      "src": "he_RunMeisterpruefungExam.c:69",
+      "src": "he_RunMeisterpruefungExam.c:70",
       "doc": "No popup could be opened, so the message is dropped and the action ends without asking the player."
     },
     {
@@ -162,7 +162,7 @@
         "d2_SetForm",
         "io_AppendText"
       ],
-      "src": "he_RunMeisterpruefungExam.c:75",
+      "src": "he_RunMeisterpruefungExam.c:76",
       "doc": "The player is offered a share in a venture for 5 percent of the house's wealth."
     },
     {
@@ -174,7 +174,7 @@
         "d2_CloseActionPopup",
         "he_FreeAction"
       ],
-      "src": "he_RunMeisterpruefungExam.c:78",
+      "src": "he_RunMeisterpruefungExam.c:79",
       "doc": "The player did not answer within three hours. The offer is withdrawn and nothing is paid."
     },
     {
@@ -183,14 +183,14 @@
       "event": "tick",
       "guard": "!slot_alive",
       "doc": "The offer popup disappeared without an answer, so the player is asked again. The slot pointer at +0x74 is 0 and the popup is reopened.",
-      "src": "he_RunMeisterpruefungExam.c:84"
+      "src": "he_RunMeisterpruefungExam.c:85"
     },
     {
       "from": "s1",
       "to": "s1",
       "event": "tick",
       "guard": "!prompt_active || button == -1",
-      "src": "he_RunMeisterpruefungExam.c:87",
+      "src": "he_RunMeisterpruefungExam.c:88",
       "doc": "The player has not answered this popup yet, or another popup has the input. The action keeps waiting."
     },
     {
@@ -207,7 +207,7 @@
         "d2_CloseActionPopup",
         "he_FreeAction"
       ],
-      "src": "he_RunMeisterpruefungExam.c:90",
+      "src": "he_RunMeisterpruefungExam.c:91",
       "doc": "The player takes the share: the stake goes from the house to the city and a kind 0x56 action (HE_EVT_BETEILIGUNG, counter 4, code 0x11) is requested that pays out the result later."
     },
     {
@@ -219,7 +219,7 @@
         "d2_CloseActionPopup",
         "he_FreeAction"
       ],
-      "src": "he_RunMeisterpruefungExam.c:110",
+      "src": "he_RunMeisterpruefungExam.c:111",
       "doc": "The player declines the offer. The popup closes and nothing else happens here."
     },
     {
@@ -227,7 +227,7 @@
       "to": "s1",
       "event": "tick",
       "doc": "Other button values are ignored.",
-      "src": "he_RunMeisterpruefungExam.c:115"
+      "src": "he_RunMeisterpruefungExam.c:116"
     },
     {
       "from": "cancelled",
@@ -237,21 +237,21 @@
         "d2_CloseActionPopup",
         "he_FreeAction"
       ],
-      "src": "he_RunMeisterpruefungExam.c:50",
+      "src": "he_RunMeisterpruefungExam.c:51",
       "doc": "The ended action is cleaned up: an open popup is closed and the record is released."
     },
     {
       "from": "s0",
       "to": "cancelled",
       "event": "cancel",
-      "src": "he_RunMeisterpruefungExam.c:50",
+      "src": "he_RunMeisterpruefungExam.c:51",
       "doc": "Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action."
     },
     {
       "from": "s1",
       "to": "cancelled",
       "event": "cancel",
-      "src": "he_RunMeisterpruefungExam.c:50",
+      "src": "he_RunMeisterpruefungExam.c:51",
       "doc": "Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action."
     }
   ],

@@ -148,7 +148,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartRepairBuilding.c:12",
+      "src": "ai_StartRepairBuilding.c:13",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -158,7 +158,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartRepairBuilding.c:12",
+      "src": "ai_StartRepairBuilding.c:13",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -168,7 +168,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartRepairBuilding.c:12",
+      "src": "ai_StartRepairBuilding.c:13",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -178,21 +178,21 @@
       "calls": [
         "gm_RandomMod"
       ],
-      "src": "ai_StartRepairBuilding.c:23",
+      "src": "ai_StartRepairBuilding.c:24",
       "doc": "No building is named, so the actor inspects its own."
     },
     {
       "from": "c-type",
       "to": "c-preset",
       "guard": "req_type == 4",
-      "src": "ai_StartRepairBuilding.c:55",
+      "src": "ai_StartRepairBuilding.c:56",
       "doc": "The caller named the building to repair."
     },
     {
       "from": "c-type",
       "to": "rejected",
       "returns": "0",
-      "src": "ai_StartRepairBuilding.c:70",
+      "src": "ai_StartRepairBuilding.c:71",
       "doc": "The request is of a type this method does not serve."
     },
     {
@@ -200,7 +200,7 @@
       "to": "rejected",
       "guard": "worst >= rnd36 + 0x23",
       "returns": "0",
-      "src": "ai_StartRepairBuilding.c:70",
+      "src": "ai_StartRepairBuilding.c:71",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -212,7 +212,7 @@
         "gm_CalcBuildingRepairCost"
       ],
       "returns": "0",
-      "src": "ai_StartRepairBuilding.c:70",
+      "src": "ai_StartRepairBuilding.c:71",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -224,14 +224,14 @@
       ],
       "returns": "0xf",
       "doc": "The character will have its most damaged building repaired. request = {type 4, building id, 1, percent, f cost}, treasury request = {type 7, entity id, budget, d 1}.",
-      "src": "ai_StartRepairBuilding.c:41"
+      "src": "ai_StartRepairBuilding.c:42"
     },
     {
       "from": "c-preset",
       "to": "rejected",
       "guard": "!preset_found",
       "returns": "0",
-      "src": "ai_StartRepairBuilding.c:70",
+      "src": "ai_StartRepairBuilding.c:71",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -239,7 +239,7 @@
       "to": "rejected",
       "guard": "preset_flags5",
       "returns": "0",
-      "src": "ai_StartRepairBuilding.c:59",
+      "src": "ai_StartRepairBuilding.c:60",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -250,7 +250,7 @@
         "gm_CalcBuildingRepairCost"
       ],
       "returns": "0",
-      "src": "ai_StartRepairBuilding.c:66",
+      "src": "ai_StartRepairBuilding.c:67",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -261,7 +261,7 @@
       ],
       "returns": "0xf",
       "doc": "Only request+0x14 (cost) is written.",
-      "src": "ai_StartRepairBuilding.c:63"
+      "src": "ai_StartRepairBuilding.c:64"
     }
   ],
   "notes": [

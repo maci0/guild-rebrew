@@ -87,7 +87,7 @@
       "actions": [
         "opened = 0"
       ],
-      "src": "d2_RunMineInteriorHud.c:20",
+      "src": "d2_RunMineInteriorHud.c:21",
       "calls": [
         "d2_ClearStatusTextSlots"
       ],
@@ -101,7 +101,7 @@
       "actions": [
         "opened = 1"
       ],
-      "src": "d2_RunMineInteriorHud.c:30",
+      "src": "d2_RunMineInteriorHud.c:31",
       "calls": [
         "d2_ShowProductionDialog"
       ],
@@ -115,7 +115,7 @@
       "actions": [
         "opened = 2"
       ],
-      "src": "d2_RunMineInteriorHud.c:33",
+      "src": "d2_RunMineInteriorHud.c:34",
       "calls": [
         "d2_RunProductionTradeDialog"
       ],
@@ -125,7 +125,7 @@
       "from": "menu",
       "to": "closed",
       "event": "loop-end",
-      "src": "d2_RunMineInteriorHud.c:23",
+      "src": "d2_RunMineInteriorHud.c:24",
       "doc": "The player leaves the room or the frame loop is ended from outside. The menu function returns to its caller."
     }
   ],

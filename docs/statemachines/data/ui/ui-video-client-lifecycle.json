@@ -210,14 +210,14 @@
         "SetWindowPos",
         "UpdateWindow"
       ],
-      "src": "PlayVideo.c:63",
+      "src": "PlayVideo.c:64",
       "doc": "The movie window comes to the front and the graph starts."
     },
     {
       "from": "paused",
       "to": "running",
       "event": "play",
-      "src": "PlayVideo.c:63",
+      "src": "PlayVideo.c:64",
       "doc": "Run resumes a paused or stopped graph."
     },
     {
@@ -243,7 +243,7 @@
         "CloseVideo",
         "DestroyWindow"
       ],
-      "src": "VideoWindowProc.c:52",
+      "src": "VideoWindowProc.c:53",
       "doc": "The movie reached its end: the client is closed and its window destroyed, which ends a modal PlayVideo loop."
     },
     {
@@ -254,7 +254,7 @@
         "CloseVideo",
         "DestroyWindow"
       ],
-      "src": "VideoWindowProc.c:43",
+      "src": "VideoWindowProc.c:44",
       "doc": "The player skips: the graph is stopped, the client closed and the window destroyed."
     },
     {
@@ -265,7 +265,7 @@
         "ReleaseVideoInterfaces",
         "FreeVideoListNode"
       ],
-      "src": "CloseVideo.c:15",
+      "src": "CloseVideo.c:16",
       "doc": "All DirectShow and DirectDraw interfaces of the node are released and the node leaves the list."
     },
     {
@@ -277,7 +277,7 @@
         "FreeVideoListNode",
         "CoUninitialize"
       ],
-      "src": "ShutdownVideo.c:19",
+      "src": "ShutdownVideo.c:20",
       "doc": "At client shutdown every remaining movie node is released."
     }
   ],

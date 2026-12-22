@@ -63,7 +63,7 @@
       "calls": [
         "d2_DestroyForm"
       ],
-      "src": "d2_RunWechselGebuehrenDialog.c:54",
+      "src": "d2_RunWechselGebuehrenDialog.c:55",
       "doc": "The player right clicks to back out. The dialog closes and nothing is sent or changed."
     },
     {
@@ -73,7 +73,7 @@
       "calls": [
         "d2_DestroyForm"
       ],
-      "src": "d2_RunWechselGebuehrenDialog.c:54",
+      "src": "d2_RunWechselGebuehrenDialog.c:55",
       "doc": "The player declines. The dialog closes without doing anything."
     },
     {
@@ -90,7 +90,7 @@
         "cm_RequestChangeAttribute",
         "d2_DestroyForm"
       ],
-      "src": "d2_RunWechselGebuehrenDialog.c:57",
+      "src": "d2_RunWechselGebuehrenDialog.c:58",
       "doc": "The player accepts the two fee values and they are stored on the building."
     }
   ],

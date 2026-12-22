@@ -184,7 +184,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartUseObjectAnsehen.c:54",
+      "src": "ai_StartUseObjectAnsehen.c:55",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -194,7 +194,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartUseObjectAnsehen.c:54",
+      "src": "ai_StartUseObjectAnsehen.c:55",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -204,7 +204,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartUseObjectAnsehen.c:54",
+      "src": "ai_StartUseObjectAnsehen.c:55",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -212,13 +212,13 @@
       "to": "rejected",
       "guard": "busy != 0 || kind != 0",
       "returns": "0",
-      "src": "ai_StartUseObjectAnsehen.c:71",
+      "src": "ai_StartUseObjectAnsehen.c:72",
       "doc": "The callback was reached as a nested request (nonzero request code or parent method id), so the method is refused."
     },
     {
       "from": "c-top",
       "to": "c-slots",
-      "src": "ai_StartUseObjectAnsehen.c:71",
+      "src": "ai_StartUseObjectAnsehen.c:72",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -229,7 +229,7 @@
         "gm_CheckEntityObjectSlots"
       ],
       "returns": "0",
-      "src": "ai_StartUseObjectAnsehen.c:90",
+      "src": "ai_StartUseObjectAnsehen.c:91",
       "doc": "The inventory is full without one of the twelve objects, or every one of them is blocked, so the method is refused."
     },
     {
@@ -238,7 +238,7 @@
       "calls": [
         "gm_CheckEntityObjectSlots"
       ],
-      "src": "ai_StartUseObjectAnsehen.c:96",
+      "src": "ai_StartUseObjectAnsehen.c:97",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -249,7 +249,7 @@
         "gm_RandomMod"
       ],
       "doc": "The actor owns at least one and picks one at random.",
-      "src": "ai_StartUseObjectAnsehen.c:140"
+      "src": "ai_StartUseObjectAnsehen.c:141"
     },
     {
       "from": "c-own",
@@ -257,7 +257,7 @@
       "guard": "cnt_total >= 6",
       "returns": "0",
       "doc": "No free slot for a purchase.",
-      "src": "ai_StartUseObjectAnsehen.c:105"
+      "src": "ai_StartUseObjectAnsehen.c:106"
     },
     {
       "from": "c-own",
@@ -266,7 +266,7 @@
         "amt_GetRoleTemplate"
       ],
       "doc": "The actor owns none and decides which one to buy.",
-      "src": "ai_StartUseObjectAnsehen.c:108"
+      "src": "ai_StartUseObjectAnsehen.c:109"
     },
     {
       "from": "c-buy",
@@ -276,7 +276,7 @@
         "buy_from = 7"
       ],
       "doc": "No office: start at object 0x16b.",
-      "src": "ai_StartUseObjectAnsehen.c:109"
+      "src": "ai_StartUseObjectAnsehen.c:110"
     },
     {
       "from": "c-buy",
@@ -286,7 +286,7 @@
         "buy_from = 0"
       ],
       "doc": "Low office: start at object 0x155.",
-      "src": "ai_StartUseObjectAnsehen.c:113"
+      "src": "ai_StartUseObjectAnsehen.c:114"
     },
     {
       "from": "c-buy",
@@ -296,7 +296,7 @@
         "buy_from = 2"
       ],
       "doc": "Middle office: start at object 0x157.",
-      "src": "ai_StartUseObjectAnsehen.c:116"
+      "src": "ai_StartUseObjectAnsehen.c:117"
     },
     {
       "from": "c-buy",
@@ -305,7 +305,7 @@
         "buy_from = 4"
       ],
       "doc": "High office: start at object 0x159.",
-      "src": "ai_StartUseObjectAnsehen.c:119"
+      "src": "ai_StartUseObjectAnsehen.c:120"
     },
     {
       "from": "c-buy-sub",
@@ -318,7 +318,7 @@
         "ai_SelectBestMethod"
       ],
       "doc": "A purchase method takes the request and is returned in place of 0x1c.",
-      "src": "ai_StartUseObjectAnsehen.c:132"
+      "src": "ai_StartUseObjectAnsehen.c:133"
     },
     {
       "from": "c-buy-sub",
@@ -328,7 +328,7 @@
       ],
       "returns": "0",
       "doc": "No method can buy the object now.",
-      "src": "ai_StartUseObjectAnsehen.c:137"
+      "src": "ai_StartUseObjectAnsehen.c:138"
     },
     {
       "from": "c-use",
@@ -340,7 +340,7 @@
       ],
       "returns": "0",
       "doc": "Nobody of the wanted gender is liked enough.",
-      "src": "ai_StartUseObjectAnsehen.c:156"
+      "src": "ai_StartUseObjectAnsehen.c:157"
     },
     {
       "from": "c-use",
@@ -355,7 +355,7 @@
       ],
       "returns": "0x1c",
       "doc": "The object is used on the chosen person. Slot 9 filters by the actor's gender byte, slot 10 by the opposite test (lines 154 and 165).",
-      "src": "ai_StartUseObjectAnsehen.c:158"
+      "src": "ai_StartUseObjectAnsehen.c:159"
     },
     {
       "from": "c-use",
@@ -368,7 +368,7 @@
         "ai_SelectBestMethod"
       ],
       "doc": "Object 0x170 is offered to the method table with request code 3 and a method takes it.",
-      "src": "ai_StartUseObjectAnsehen.c:174"
+      "src": "ai_StartUseObjectAnsehen.c:175"
     },
     {
       "from": "c-use",
@@ -379,7 +379,7 @@
       ],
       "returns": "0",
       "doc": "No method takes the use request for object 0x170.",
-      "src": "ai_StartUseObjectAnsehen.c:179"
+      "src": "ai_StartUseObjectAnsehen.c:180"
     },
     {
       "from": "c-use",
@@ -389,7 +389,7 @@
       ],
       "returns": "0x1c",
       "doc": "The object is used on the actor itself.",
-      "src": "ai_StartUseObjectAnsehen.c:181"
+      "src": "ai_StartUseObjectAnsehen.c:182"
     }
   ],
   "notes": [

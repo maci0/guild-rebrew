@@ -87,7 +87,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_UpdateEvent0a4.c:28",
+      "src": "he_UpdateEvent0a4.c:29",
       "doc": "The character who should get the reward no longer exists. Nothing is paid."
     },
     {
@@ -104,7 +104,7 @@
         "he_RewardRandomItemOrGold0a4",
         "he_FreeAction"
       ],
-      "src": "he_UpdateEvent0a4.c:19",
+      "src": "he_UpdateEvent0a4.c:20",
       "doc": "Highest roll band, one chance in five. In GoldTL the offer lookup tests text IDs against 3 through 6. All 66 records miss, so the handler passes item ID 0 to the inventory check and then takes the item or currency path."
     },
     {
@@ -121,7 +121,7 @@
         "he_GrantSmallSkillOrFavor0a4",
         "he_FreeAction"
       ],
-      "src": "he_UpdateEvent0a4.c:22",
+      "src": "he_UpdateEvent0a4.c:23",
       "doc": "Middle result, two chances in five: the owner gains 3 to 6 action points (he_GrantSmallSkillOrFavor0a4 calls gm_ModifyHealth(owner, gm_RandomMod(4) + 3); the function name is misleading)."
     },
     {
@@ -137,7 +137,7 @@
         "he_GrantScaledGold0a4",
         "he_FreeAction"
       ],
-      "src": "he_UpdateEvent0a4.c:25",
+      "src": "he_UpdateEvent0a4.c:26",
       "doc": "Common result, two chances in five: the owner gets gold worth the town's season price of object 0x2b7 times a random factor from 1 to 3."
     },
     {
@@ -147,14 +147,14 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_UpdateEvent0a4.c:28",
+      "src": "he_UpdateEvent0a4.c:29",
       "doc": "The cancelled reward is dropped."
     },
     {
       "from": "*",
       "to": "end",
       "event": "cancel",
-      "src": "he_UpdateEvent0a4.c:16",
+      "src": "he_UpdateEvent0a4.c:17",
       "doc": "Another part of the game cancels the action (the record owner no longer exists, the building is gone or the player aborted). The handler sees -1 or -2 on its next call."
     }
   ],

@@ -112,15 +112,15 @@
       "to": "collecting",
       "event": "packet",
       "guard": "type == 5",
-      "doc": "A group start arrives. From here on commands are held back. Server twin: server.c:1653.",
-      "src": "cm_IsQueuedCommandComplete.c:115"
+      "doc": "A group start arrives. From here on commands are held back. Server twin: server.c:1652.",
+      "src": "cm_IsQueuedCommandComplete.c:117"
     },
     {
       "from": "no-group",
       "to": "no-group",
       "event": "packet",
       "guard": "type != 5",
-      "src": "cm_IsQueuedCommandComplete.c:131",
+      "src": "cm_IsQueuedCommandComplete.c:133",
       "doc": "An ordinary command outside any group. It runs on its own."
     },
     {
@@ -131,16 +131,16 @@
       "calls": [
         "cm_CheckCommandGroup"
       ],
-      "doc": "The group end arrives, so the group is complete and can be judged. Server twin: server.c:1658.",
-      "src": "cm_IsQueuedCommandComplete.c:120"
+      "doc": "The group end arrives, so the group is complete and can be judged. Server twin: server.c:1657.",
+      "src": "cm_IsQueuedCommandComplete.c:122"
     },
     {
       "from": "collecting",
       "to": "collecting",
       "event": "packet",
       "guard": "type != 6",
-      "doc": "One more command of the group arrives and waits, because the group runs as a whole or not at all. pass = 0. Server twin: server.c:1667.",
-      "src": "cm_IsQueuedCommandComplete.c:129"
+      "doc": "One more command of the group arrives and waits, because the group runs as a whole or not at all. pass = 0. Server twin: server.c:1666.",
+      "src": "cm_IsQueuedCommandComplete.c:131"
     },
     {
       "from": "checking",
@@ -168,14 +168,14 @@
       "to": "no-group",
       "event": "resume",
       "doc": "The walker resumes at the head. Type 1 dispatches to cm_MarkAndReturn, then each member runs through its normal handler, then the terminator (type 1).",
-      "src": "cm_IsQueuedCommandComplete.c:126"
+      "src": "cm_IsQueuedCommandComplete.c:128"
     },
     {
       "from": "rejected",
       "to": "no-group",
       "event": "resume",
-      "doc": "Every packet of the group now dispatches to slot 2, cm_RejectCommand, which returns 1. On the server that sends the packet back to its sender only (server.c:1731).",
-      "src": "cm_IsQueuedCommandComplete.c:126"
+      "doc": "Every packet of the group now dispatches to slot 2, cm_RejectCommand, which returns 1. On the server that sends the packet back to its sender only (server.c:1730).",
+      "src": "cm_IsQueuedCommandComplete.c:128"
     }
   ],
   "notes": [

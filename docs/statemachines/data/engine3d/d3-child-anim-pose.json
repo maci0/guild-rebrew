@@ -110,7 +110,7 @@
         "d3_BindAnimTrackNodes",
         "d3_UpdateObjectAnimPose"
       ],
-      "src": "d3_StartChildAnimByName.c:69",
+      "src": "d3_StartChildAnimByName.c:70",
       "doc": "The parent model has an attach point of that name: the child is bound to it and placed at once."
     },
     {
@@ -122,7 +122,7 @@
         "ret = 0"
       ],
       "doc": "The old name is cleared before the lookup.",
-      "src": "d3_StartChildAnimByName.c:58"
+      "src": "d3_StartChildAnimByName.c:59"
     },
     {
       "from": "unbound",
@@ -131,7 +131,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "d3_StartChildAnimByName.c:77",
+      "src": "d3_StartChildAnimByName.c:78",
       "doc": "Missing child, name or model data: nothing is bound."
     },
     {
@@ -142,7 +142,7 @@
         "ret = 0"
       ],
       "doc": "Invalid arguments leave the binding untouched.",
-      "src": "d3_StartChildAnimByName.c:77"
+      "src": "d3_StartChildAnimByName.c:78"
     },
     {
       "from": "bound",

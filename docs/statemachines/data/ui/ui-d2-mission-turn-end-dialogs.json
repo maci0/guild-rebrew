@@ -137,7 +137,7 @@
       "from": "idle",
       "to": "route",
       "event": "turn-end",
-      "src": "d2_mission_dialogs.c:49",
+      "src": "d2_mission_dialogs.c:52",
       "doc": "A mission turn ended while the world HUD is shown."
     },
     {
@@ -147,7 +147,7 @@
       "calls": [
         "d2_FinishHistoryMissionDialog"
       ],
-      "src": "d2_mission_dialogs.c:57",
+      "src": "d2_mission_dialogs.c:60",
       "doc": "In single player the history mission dialog is finished directly."
     },
     {
@@ -157,7 +157,7 @@
       "calls": [
         "d2_RunActiveHistoryMissionDialog"
       ],
-      "src": "d2_mission_dialogs.c:30",
+      "src": "d2_mission_dialogs.c:31",
       "doc": "The holder of the history mission chooses a follow up mission, continues, or leaves."
     },
     {
@@ -167,7 +167,7 @@
       "calls": [
         "d2_RunMissionDialog"
       ],
-      "src": "d2_mission_dialogs.c:32",
+      "src": "d2_mission_dialogs.c:33",
       "doc": "The holder of an ordinary mission gets the mission dialog."
     },
     {
@@ -184,7 +184,7 @@
         "d2_RunMissionBriefingDialog",
         "io_AppendText"
       ],
-      "src": "d2_mission_dialogs.c:41",
+      "src": "d2_mission_dialogs.c:43",
       "doc": "Other players of the history mission see the briefing in the special_mission form and wait (d2_WaitHistoryMissionDialog.c:38-48)."
     },
     {
@@ -193,7 +193,7 @@
       "calls": [
         "d2_ShowMissionDialog"
       ],
-      "src": "d2_mission_dialogs.c:43",
+      "src": "d2_mission_dialogs.c:45",
       "doc": "Other players of an ordinary mission only see the mission briefing."
     },
     {
@@ -281,12 +281,12 @@
       "from": "done",
       "to": "route",
       "event": "turn-end",
-      "src": "d2_mission_dialogs.c:49",
+      "src": "d2_mission_dialogs.c:52",
       "doc": "The frame loop calls again on a later frame while gm_ActiveMissionEntityId is still set."
     }
   ],
   "notes": [
-    "The frame loop condition is main_RunFrameLoop.c:589: gm_ActiveMissionEntityId != -1, gm_InWorldHud set and main_HudOverlayTriggered clear; it passes 0x65fff as flags.",
+    "The frame loop condition is main_RunFrameLoop.c:742: gm_ActiveMissionEntityId != -1, gm_InWorldHud set and main_HudOverlayTriggered clear; it passes 0x65fff as flags.",
     "d2_WaitHistoryMissionDialog clears masks 1 and 8 of the flags and sets 0x100 for the briefing and follow up dialogs (line 44), and adds 0x80 for its own frame loop (line 59).",
     "In GOLD the dispatch functions exist (0x004b5ef0, 0x004b60f0, 0x004b62a0) but d2_WaitHistoryMissionDialog has no GOLD address in the source; which GOLD function the briefing dispatch reaches for index 5 is not checked here."
   ]

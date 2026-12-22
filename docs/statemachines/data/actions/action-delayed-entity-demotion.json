@@ -109,13 +109,13 @@
       "to": "s0",
       "event": "create",
       "doc": "The character's promotion is scheduled for the time given in the request. Copies the 14-byte time at +0x44 to the due time at +0x52.",
-      "src": "he_ResetActionEndTime.c:14"
+      "src": "he_ResetActionEndTime.c:15"
     },
     {
       "from": "s0",
       "to": "sm2",
       "event": "cancel",
-      "src": "he_CancelInvalidBuildingAction.c:74",
+      "src": "he_CancelInvalidBuildingAction.c:75",
       "doc": "The owner of the action no longer exists, so the framework marks the action as cancelled. Kind 0x24 is not checked for a dead owner."
     },
     {
@@ -125,7 +125,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunDelayedEntityDemotion.c:37",
+      "src": "he_RunDelayedEntityDemotion.c:38",
       "doc": "Cleanup of a cancelled action: the record is released without further effect."
     },
     {
@@ -137,7 +137,7 @@
         "counter--"
       ],
       "doc": "Not expired yet, or the character no longer exists. In the second case the record is never freed by this handler.",
-      "src": "he_RunDelayedEntityDemotion.c:42"
+      "src": "he_RunDelayedEntityDemotion.c:43"
     },
     {
       "from": "s0",
@@ -154,7 +154,7 @@
         "cm_RequestSetEntityLevel",
         "he_FreeAction"
       ],
-      "src": "he_RunDelayedEntityDemotion.c:51",
+      "src": "he_RunDelayedEntityDemotion.c:52",
       "doc": "The delay is over for a human player's character: the certificate popup (request 0x26) is ordered and the character gets the next higher rank."
     },
     {
@@ -169,7 +169,7 @@
         "cm_RequestSetEntityLevel",
         "he_FreeAction"
       ],
-      "src": "he_RunDelayedEntityDemotion.c:53",
+      "src": "he_RunDelayedEntityDemotion.c:54",
       "doc": "The delay is over for a computer controlled character: it gets the next higher rank without a notice."
     }
   ],

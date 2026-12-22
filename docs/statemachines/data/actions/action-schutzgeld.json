@@ -238,7 +238,7 @@
         "cm_SendSetHE"
       ],
       "doc": "A house sends out a collector to demand Schutzgeld (protection money). f_b8 is set to -1 (no answer yet) and +0x52 two minutes ahead; state 1 is set and sent with cm_SendSetHE.",
-      "src": "he_InitSchutzgeld.c:17"
+      "src": "he_InitSchutzgeld.c:18"
     },
     {
       "from": "sm1",

@@ -250,7 +250,7 @@
         "shown = 0"
       ],
       "doc": "The privilege list or an AI planner asks about this privilege.",
-      "src": "gm_HandleRank8Privilege.c:7"
+      "src": "gm_HandleRank8Privilege.c:8"
     },
     {
       "from": "done",
@@ -260,7 +260,7 @@
         "shown = 0"
       ],
       "doc": "The privilege is asked about again.",
-      "src": "gm_HandleRank8Privilege.c:7"
+      "src": "gm_HandleRank8Privilege.c:8"
     },
     {
       "from": "mode-check",
@@ -271,13 +271,13 @@
       ],
       "returns": "1",
       "doc": "A passive privilege cannot be used through a proxy, so modes 2 and 4 report not available.",
-      "src": "gm_HandleRank8Privilege.c:11"
+      "src": "gm_HandleRank8Privilege.c:12"
     },
     {
       "from": "mode-check",
       "to": "qualify",
       "doc": "The caller wants to know whether the person holds the privilege (mode 1) or to see its description (mode 3), so the title rank, office or flag is checked.",
-      "src": "gm_HandleRank8Privilege.c:14"
+      "src": "gm_HandleRank8Privilege.c:15"
     },
     {
       "from": "qualify",
@@ -288,7 +288,7 @@
       ],
       "returns": "4",
       "doc": "The person has risen past the exact rank this privilege belongs to; code 4 tells the list it is superseded. Only gm_HandleResidence3Privilege, gm_HandleSkill3Rank4Privilege, gm_HandleRank8Privilege and gm_HandleRankBelow3Privilege do this.",
-      "src": "gm_HandleRank8Privilege.c:15"
+      "src": "gm_HandleRank8Privilege.c:16"
     },
     {
       "from": "qualify",
@@ -299,13 +299,13 @@
       ],
       "returns": "1",
       "doc": "The person lacks the rank or office, so the privilege is not available.",
-      "src": "gm_HandleRank8Privilege.c:17"
+      "src": "gm_HandleRank8Privilege.c:18"
     },
     {
       "from": "qualify",
       "to": "respond",
       "doc": "The person has the title rank, office or flag that grants this privilege.",
-      "src": "gm_HandleRank8Privilege.c:20"
+      "src": "gm_HandleRank8Privilege.c:21"
     },
     {
       "from": "respond",
@@ -337,7 +337,7 @@
       ],
       "returns": "2",
       "doc": "The privilege list is being built: the name of the privilege is written into the request for display.",
-      "src": "gm_HandleRank8Privilege.c:26"
+      "src": "gm_HandleRank8Privilege.c:27"
     },
     {
       "from": "respond",
@@ -347,7 +347,7 @@
       ],
       "returns": "2",
       "doc": "For AI persons the privilege is reported as held without any text.",
-      "src": "gm_HandleRank8Privilege.c:28"
+      "src": "gm_HandleRank8Privilege.c:29"
     }
   ],
   "notes": [

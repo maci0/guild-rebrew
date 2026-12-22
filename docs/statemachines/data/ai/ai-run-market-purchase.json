@@ -97,7 +97,7 @@
       ],
       "returns": "0x0c",
       "doc": "The character pays the season price for the goods.",
-      "src": "ai_RunObjektKaufen.c:18"
+      "src": "ai_RunObjektKaufen.c:19"
     },
     {
       "from": "*",
@@ -108,7 +108,7 @@
       ],
       "returns": "0",
       "doc": "The order is not a goods order.",
-      "src": "ai_RunObjektKaufen.c:15"
+      "src": "ai_RunObjektKaufen.c:16"
     },
     {
       "from": "*",
@@ -125,7 +125,7 @@
       ],
       "returns": "0x0e",
       "doc": "The owner buys a room extension for the building.",
-      "src": "ai_RunRaumKaufen.c:22"
+      "src": "ai_RunRaumKaufen.c:23"
     },
     {
       "from": "*",
@@ -136,7 +136,7 @@
       ],
       "returns": "0",
       "doc": "The building is gone or the order is not a goods order.",
-      "src": "ai_RunRaumKaufen.c:16"
+      "src": "ai_RunRaumKaufen.c:17"
     }
   ],
   "notes": [

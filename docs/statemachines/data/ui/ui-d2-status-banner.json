@@ -71,14 +71,14 @@
       "event": "show",
       "guard": "text_empty",
       "doc": "An empty text replaces the announcement, so the banner disappears at once.",
-      "src": "d2_ShowStatusBanner.c:26"
+      "src": "d2_ShowStatusBanner.c:27"
     },
     {
       "from": "*",
       "to": "shown",
       "event": "show",
       "doc": "The new announcement replaces any older one and its display time starts again.",
-      "src": "d2_ShowStatusBanner.c:26"
+      "src": "d2_ShowStatusBanner.c:27"
     },
     {
       "from": "shown",
@@ -90,7 +90,7 @@
         "d2_DrawWordWrappedText"
       ],
       "doc": "The announcement is drawn one last time and then removed because its display time is over.",
-      "src": "d2_DrawStatusBannerText.c:34"
+      "src": "d2_DrawStatusBannerText.c:36"
     },
     {
       "from": "shown",
@@ -101,7 +101,7 @@
         "d2_DrawWordWrappedText"
       ],
       "doc": "The player can read the announcement.",
-      "src": "d2_DrawStatusBannerText.c:30"
+      "src": "d2_DrawStatusBannerText.c:32"
     }
   ],
   "notes": [

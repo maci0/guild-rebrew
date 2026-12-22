@@ -1109,7 +1109,7 @@
     "file": "src/Develop/DieGildeAddOn/game/ExpandPathNode.c",
     "verdict": "part-of",
     "machine": "grid-path-search",
-    "reason": "Expands one node of the path search into its eight neighbours, updating g, h, f, parent and the sorted open list. Native GOLDTL 0x00421ba0 (SIZE_MISMATCH) computes the step cost as cost[type] times a direction factor (0x678c30) plus the parent's g and sums the column and row offset tables; the current C (ExpandPathNode.c:80-91) does the same, so the machine needs no finding."
+    "reason": "Expands one node of the path search into its eight neighbours, updating g, h, f, parent and the sorted open list. Native GOLDTL 0x00421ba0 (SIZE_MISMATCH) computes the step cost as cost[type] times a direction factor (0x678c30) plus the parent's g and sums the column and row offset tables; the current C (ExpandPathNode.c:60-69) does the same, so the machine needs no finding."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/FindPath.c",

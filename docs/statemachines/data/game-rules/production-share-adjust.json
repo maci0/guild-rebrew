@@ -135,28 +135,28 @@
         "hp_FindProdSettingNode"
       ],
       "doc": "A new share is requested for one product of the building.",
-      "src": "gm_AdjustProductionShare.c:19"
+      "src": "gm_AdjustProductionShare.c:20"
     },
     {
       "from": "check",
       "to": "idle",
       "guard": "key == 0",
       "doc": "No product was named. Nothing changes.",
-      "src": "gm_AdjustProductionShare.c:22"
+      "src": "gm_AdjustProductionShare.c:23"
     },
     {
       "from": "check",
       "to": "idle",
       "guard": "requested > avail || free_products < 2",
       "doc": "The request exceeds what the locked products leave over, or no second unlocked product exists to balance against. The slider change is ignored.",
-      "src": "gm_AdjustProductionShare.c:37"
+      "src": "gm_AdjustProductionShare.c:38"
     },
     {
       "from": "check",
       "to": "idle",
       "guard": "!product_found || requested == current",
       "doc": "The product is not made here or already has that share.",
-      "src": "gm_AdjustProductionShare.c:44"
+      "src": "gm_AdjustProductionShare.c:45"
     },
     {
       "from": "check",
@@ -166,7 +166,7 @@
         "delta = requested - current"
       ],
       "doc": "The product gets more, so each point must be taken from another product (step -1).",
-      "src": "gm_AdjustProductionShare.c:47"
+      "src": "gm_AdjustProductionShare.c:48"
     },
     {
       "from": "check",
@@ -175,7 +175,7 @@
         "delta = current - requested"
       ],
       "doc": "The product gets less, so each point is handed to another product (step +1).",
-      "src": "gm_AdjustProductionShare.c:47"
+      "src": "gm_AdjustProductionShare.c:48"
     },
     {
       "from": "spread",
@@ -187,7 +187,7 @@
         "cursor = (cursor + 1) % 7"
       ],
       "doc": "The last point is moved. The product receives its requested share and the cursor position is saved for the next call.",
-      "src": "gm_AdjustProductionShare.c:60"
+      "src": "gm_AdjustProductionShare.c:61"
     },
     {
       "from": "spread",
@@ -199,7 +199,7 @@
         "cursor = (cursor + 1) % 7"
       ],
       "doc": "One point is moved to or from the product under the cursor, then the cursor steps on.",
-      "src": "gm_AdjustProductionShare.c:54"
+      "src": "gm_AdjustProductionShare.c:55"
     },
     {
       "from": "spread",
@@ -209,7 +209,7 @@
         "cursor = (cursor + 1) % 7"
       ],
       "doc": "The slot under the cursor is empty, locked, the product itself or at its limit. It is skipped.",
-      "src": "gm_AdjustProductionShare.c:58"
+      "src": "gm_AdjustProductionShare.c:59"
     }
   ],
   "notes": [

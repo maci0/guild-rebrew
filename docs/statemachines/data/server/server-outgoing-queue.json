@@ -104,7 +104,7 @@
         "ahm_GetCommandPayloadSize"
       ],
       "doc": "The node becomes the head. Its length word at +1 is set from ahm_GetCommandPayloadSize.",
-      "src": "server.c:1577"
+      "src": "server.c:1576"
     },
     {
       "from": "pending",
@@ -120,7 +120,7 @@
         "ahm_GetCommandPayloadSize"
       ],
       "doc": "The list is walked to its tail and the node is appended.",
-      "src": "server.c:1568"
+      "src": "server.c:1567"
     },
     {
       "from": "pending",
@@ -130,7 +130,7 @@
         "ret = -1"
       ],
       "doc": "Too many commands already wait for this player, so the new one is refused. Log \"Commandbuffer full!\".",
-      "src": "server.c:1560"
+      "src": "server.c:1559"
     },
     {
       "from": "pending",
@@ -144,7 +144,7 @@
       "calls": [
         "list_unlink_relink"
       ],
-      "src": "server.c:1496",
+      "src": "server.c:1495",
       "doc": "The last waiting command moves into the send buffer and the queue is empty."
     },
     {
@@ -159,7 +159,7 @@
       "calls": [
         "list_unlink_relink"
       ],
-      "src": "server.c:1496",
+      "src": "server.c:1495",
       "doc": "The oldest waiting command moves into the send buffer."
     },
     {
@@ -167,11 +167,11 @@
       "to": "pending",
       "event": "pump",
       "doc": "The previous command is still on its way to the player, so the waiting ones stay in the queue.",
-      "src": "server.c:1489"
+      "src": "server.c:1488"
     }
   ],
   "notes": [
     "Node links: previous at +0x91, next at +0x95.",
-    "A -1 result ends the server thread in every caller except two: the savegame relay logs \"Error is not critical!\" and retries the chunk (server.c:521), and the refusal to the overflow slot ignores the result (server.c:1451)."
+    "A -1 result ends the server thread in every caller except two: the savegame relay logs \"Error is not critical!\" and retries the chunk (server.c:520), and the refusal to the overflow slot ignores the result (server.c:1450)."
   ]
 }

@@ -128,7 +128,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartEducationObject.c:105",
+      "src": "ai_StartEducationObject.c:106",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -138,7 +138,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartEducationObject.c:105",
+      "src": "ai_StartEducationObject.c:106",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -148,7 +148,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartEducationObject.c:105",
+      "src": "ai_StartEducationObject.c:106",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -156,13 +156,13 @@
       "to": "rejected",
       "guard": "busy != 0",
       "returns": "0",
-      "src": "ai_StartEducationObject.c:116",
+      "src": "ai_StartEducationObject.c:117",
       "doc": "The callback was asked on behalf of another method (non-zero request code), which it does not serve."
     },
     {
       "from": "c-busy",
       "to": "c-slots",
-      "src": "ai_StartEducationObject.c:116",
+      "src": "ai_StartEducationObject.c:117",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -173,7 +173,7 @@
         "gm_CheckEntityObjectSlots"
       ],
       "returns": "0",
-      "src": "ai_StartEducationObject.c:123",
+      "src": "ai_StartEducationObject.c:124",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -182,7 +182,7 @@
       "calls": [
         "gm_CheckEntityObjectSlots"
       ],
-      "src": "ai_StartEducationObject.c:124",
+      "src": "ai_StartEducationObject.c:125",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -197,7 +197,7 @@
       ],
       "returns": "0x1e",
       "doc": "The character will use an object it owns for its education (Bildung). out1 = {type 1, object entity id of a random owned slot, 1}, out2 = {type 0, -1, -1, d 0x1e}.",
-      "src": "ai_StartEducationObject.c:126"
+      "src": "ai_StartEducationObject.c:127"
     },
     {
       "from": "c-own",
@@ -206,14 +206,14 @@
       "calls": [
         "gm_RandomMod"
       ],
-      "src": "ai_StartEducationObject.c:143",
+      "src": "ai_StartEducationObject.c:144",
       "doc": "The actor owns none and has a free slot, so it plans to buy one."
     },
     {
       "from": "c-own",
       "to": "rejected",
       "returns": "0",
-      "src": "ai_StartEducationObject.c:163",
+      "src": "ai_StartEducationObject.c:164",
       "doc": "No free slot for a purchase."
     },
     {
@@ -226,7 +226,7 @@
       "calls": [
         "ai_SelectBestMethod"
       ],
-      "src": "ai_StartEducationObject.c:154",
+      "src": "ai_StartEducationObject.c:155",
       "doc": "Another method can provide the prerequisite. That method and its request records are returned in place of this one."
     },
     {
@@ -236,7 +236,7 @@
         "ai_SelectBestMethod"
       ],
       "returns": "0",
-      "src": "ai_StartEducationObject.c:159",
+      "src": "ai_StartEducationObject.c:160",
       "doc": "No method can obtain the missing object right now, so the plan is dropped for this turn."
     }
   ],

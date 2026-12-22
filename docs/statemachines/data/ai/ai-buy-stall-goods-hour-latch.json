@@ -73,7 +73,7 @@
       "actions": [
         "ran = 0"
       ],
-      "src": "ai_BuyStallGoods.c:67",
+      "src": "ai_BuyStallGoods.c:68",
       "doc": "The master is done for this round; the latch is not touched."
     },
     {
@@ -84,7 +84,7 @@
       "actions": [
         "ran = 0"
       ],
-      "src": "ai_BuyStallGoods.c:67",
+      "src": "ai_BuyStallGoods.c:68",
       "doc": "The master is done for this round; the latch is not touched."
     },
     {
@@ -95,7 +95,7 @@
       "actions": [
         "ran = 0"
       ],
-      "src": "ai_BuyStallGoods.c:71",
+      "src": "ai_BuyStallGoods.c:72",
       "doc": "Outside 07:00, 12:00 and 18:00 the latch is released."
     },
     {
@@ -105,7 +105,7 @@
       "actions": [
         "ran = 0"
       ],
-      "src": "ai_BuyStallGoods.c:74",
+      "src": "ai_BuyStallGoods.c:75",
       "doc": "The check already ran in this hour."
     },
     {
@@ -115,7 +115,7 @@
       "actions": [
         "ran = 1"
       ],
-      "src": "ai_BuyStallGoods.c:78",
+      "src": "ai_BuyStallGoods.c:79",
       "doc": "The first call in a purchase hour runs the check and sets the latch."
     }
   ],

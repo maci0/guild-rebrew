@@ -214,7 +214,7 @@
         "ret = 0",
         "run_ret = 0"
       ],
-      "src": "ai_StartVerfluchen.c:25",
+      "src": "ai_StartVerfluchen.c:26",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -225,7 +225,7 @@
         "ret = 0",
         "run_ret = 0"
       ],
-      "src": "ai_StartVerfluchen.c:25",
+      "src": "ai_StartVerfluchen.c:26",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -236,7 +236,7 @@
         "ret = 0",
         "run_ret = 0"
       ],
-      "src": "ai_StartVerfluchen.c:25",
+      "src": "ai_StartVerfluchen.c:26",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -247,14 +247,14 @@
         "ret = 0",
         "run_ret = 0"
       ],
-      "src": "ai_StartVerfluchen.c:25",
+      "src": "ai_StartVerfluchen.c:26",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
       "from": "selected",
       "to": "r-exec",
       "event": "run",
-      "src": "ai_RunVerfluchen.c:14",
+      "src": "ai_RunVerfluchen.c:55",
       "doc": "The decision loop executes the stored method for the entity."
     },
     {
@@ -262,13 +262,13 @@
       "to": "rejected",
       "guard": "flag_0x10",
       "returns": "0",
-      "src": "ai_StartVerfluchen.c:43",
+      "src": "ai_StartVerfluchen.c:44",
       "doc": "The actor has already cursed someone this round, so it cannot curse again until the round changes."
     },
     {
       "from": "c-flag",
       "to": "c-action",
-      "src": "ai_StartVerfluchen.c:43",
+      "src": "ai_StartVerfluchen.c:44",
       "doc": "No curse is running, so the actor may consider one."
     },
     {
@@ -276,13 +276,13 @@
       "to": "rejected",
       "guard": "action != 0x45 && action != 0",
       "returns": "0",
-      "src": "ai_StartVerfluchen.c:46",
+      "src": "ai_StartVerfluchen.c:47",
       "doc": "Another method asked, and cursing serves no other method."
     },
     {
       "from": "c-action",
       "to": "c-pre",
-      "src": "ai_StartVerfluchen.c:46",
+      "src": "ai_StartVerfluchen.c:47",
       "doc": "The character thinks of cursing someone on its own account, not for another method, so its own abilities are checked next."
     },
     {
@@ -293,7 +293,7 @@
         "gm_CheckStatLevel"
       ],
       "returns": "0",
-      "src": "ai_StartVerfluchen.c:49",
+      "src": "ai_StartVerfluchen.c:50",
       "doc": "The actor lacks the skill, is the wrong kind of entity or was asked on behalf of another method."
     },
     {
@@ -302,7 +302,7 @@
       "calls": [
         "gm_CheckStatLevel"
       ],
-      "src": "ai_StartVerfluchen.c:49",
+      "src": "ai_StartVerfluchen.c:50",
       "doc": "The actor is able to curse. It now needs a place to do it."
     },
     {
@@ -314,7 +314,7 @@
         "gm_GetBuildingSlotCapacity"
       ],
       "returns": "0",
-      "src": "ai_StartVerfluchen.c:70",
+      "src": "ai_StartVerfluchen.c:71",
       "doc": "The actor owns no building with the curse object 0x28a, so it cannot curse."
     },
     {
@@ -324,7 +324,7 @@
         "gm_QueryEntities",
         "gm_GetBuildingSlotCapacity"
       ],
-      "src": "ai_StartVerfluchen.c:70",
+      "src": "ai_StartVerfluchen.c:71",
       "doc": "A suitable building exists. Its slot capacity limits the curse strength."
     },
     {
@@ -336,7 +336,7 @@
         "gm_RandomMod"
       ],
       "returns": "0",
-      "src": "ai_StartVerfluchen.c:74",
+      "src": "ai_StartVerfluchen.c:75",
       "doc": "No suitable target exists among the entities the actor knows, so the plan is dropped."
     },
     {
@@ -351,7 +351,7 @@
         "gm_SumQueryEntryValues",
         "gm_CalcPersonWealth"
       ],
-      "src": "ai_StartVerfluchen.c:80",
+      "src": "ai_StartVerfluchen.c:81",
       "doc": "A victim is chosen. The strength is now lowered until the actor can pay for it."
     },
     {
@@ -359,14 +359,14 @@
       "to": "rejected",
       "guard": "n <= 0",
       "returns": "0",
-      "src": "ai_StartVerfluchen.c:86",
+      "src": "ai_StartVerfluchen.c:87",
       "doc": "Even the weakest curse is too expensive, so the plan is dropped."
     },
     {
       "from": "c-tier",
       "to": "c-roll",
       "guard": "money > max(n, 1) * 32000",
-      "src": "ai_StartVerfluchen.c:81",
+      "src": "ai_StartVerfluchen.c:82",
       "doc": "A quarter of the actor's stock value covers this strength (32000 per tier)."
     },
     {
@@ -375,7 +375,7 @@
       "actions": [
         "n--"
       ],
-      "src": "ai_StartVerfluchen.c:80",
+      "src": "ai_StartVerfluchen.c:81",
       "doc": "Too expensive at this strength, so the actor tries one tier lower."
     },
     {
@@ -391,7 +391,7 @@
       ],
       "returns": "0x45",
       "doc": "Victim, strength and price of the curse are fixed, so the curse can be cast. out = {type 7, +4 target entity id, +0xc n, +0x10 cost}.",
-      "src": "ai_StartVerfluchen.c:88"
+      "src": "ai_StartVerfluchen.c:89"
     },
     {
       "from": "r-exec",
@@ -407,12 +407,12 @@
       ],
       "returns": "0x45",
       "doc": "Requests bit 0x10 at +0x1cc, transfers -action[0x10] currency and sends message 0x9d with subtype 2.",
-      "src": "ai_RunVerfluchen.c:18"
+      "src": "ai_RunVerfluchen.c:59"
     }
   ],
   "notes": [
     "The run callback has no failure path: it always returns 0x45.",
     "GOLD.ai_RunVerfluchen.c is the GOLD edition variant of the run callback.",
-    "The bit (0x10 of +0x1cc) is requested through cm_RequestChangeBits, so the local flag changes when the server applies the request. It is cleared at every round change: gm_RunRoundUpdate (RELOC, gm_RunRoundUpdate.c:111) masks +0x1cc with 0x3d31ffc7, which drops bit 0x10 (see game-rules/round-entity-flag-reset). ai_StartVerfluchen tests it at ai_StartVerfluchen.c:43, so a character curses at most once per round."
+    "The bit (0x10 of +0x1cc) is requested through cm_RequestChangeBits, so the local flag changes when the server applies the request. It is cleared at every round change: gm_RunRoundUpdate (RELOC, gm_RunRoundUpdate.c:106) masks +0x1cc with 0x3d31ffc7, which drops bit 0x10 (see game-rules/round-entity-flag-reset). ai_StartVerfluchen tests it at ai_StartVerfluchen.c:44, so a character curses at most once per round."
   ]
 }

@@ -135,14 +135,14 @@
         "gm_CheckEntityStock"
       ],
       "doc": "The dialog asks to hire the selected alchemist.",
-      "src": "d2_DispatchAlchemyOrder.c:41"
+      "src": "d2_DispatchAlchemyOrder.c:42"
     },
     {
       "from": "check",
       "to": "not-placed",
       "guard": "!can_pay",
       "doc": "The player cannot pay the price. gm_CheckEntityStock shows message box text 0x75 with the amount, and the function returns 0 without asking.",
-      "src": "d2_DispatchAlchemyOrder.c:42"
+      "src": "d2_DispatchAlchemyOrder.c:43"
     },
     {
       "from": "check",
@@ -152,7 +152,7 @@
         "d2_ShowModalMessageBox"
       ],
       "doc": "The country seat (building class 0x1e) already has an alchemist bound through its field +0x65.",
-      "src": "d2_DispatchAlchemyOrder.c:45"
+      "src": "d2_DispatchAlchemyOrder.c:46"
     },
     {
       "from": "check",
@@ -162,14 +162,14 @@
         "d2_ShowModalMessageBox"
       ],
       "doc": "Hiring is possible, so the player is asked to confirm it.",
-      "src": "d2_DispatchAlchemyOrder.c:48"
+      "src": "d2_DispatchAlchemyOrder.c:49"
     },
     {
       "from": "busy-notice",
       "to": "not-placed",
       "event": "answered",
       "doc": "The player closed the notice.",
-      "src": "d2_DispatchAlchemyOrder.c:72"
+      "src": "d2_DispatchAlchemyOrder.c:73"
     },
     {
       "from": "confirm",
@@ -177,7 +177,7 @@
       "event": "answered",
       "guard": "!confirmed",
       "doc": "The player answered no, so nobody is hired and nothing is charged.",
-      "src": "d2_DispatchAlchemyOrder.c:54"
+      "src": "d2_DispatchAlchemyOrder.c:55"
     },
     {
       "from": "confirm",
@@ -188,14 +188,14 @@
         "ahm_DispatchAlchemistCommand"
       ],
       "doc": "The player answered yes and the hiring command was queued.",
-      "src": "d2_DispatchAlchemyOrder.c:55"
+      "src": "d2_DispatchAlchemyOrder.c:56"
     },
     {
       "from": "confirm",
       "to": "not-placed",
       "event": "answered",
       "doc": "The command could not be queued (id -1). The status of id -1 is then read once; the model assumes it is not 1.",
-      "src": "d2_DispatchAlchemyOrder.c:59"
+      "src": "d2_DispatchAlchemyOrder.c:60"
     },
     {
       "from": "waiting",
@@ -207,7 +207,7 @@
         "cm_GetCommandStatus"
       ],
       "doc": "The command has no answer yet.",
-      "src": "d2_DispatchAlchemyOrder.c:57"
+      "src": "d2_DispatchAlchemyOrder.c:58"
     },
     {
       "from": "waiting",
@@ -222,14 +222,14 @@
         "cm_RequestMoveCredits"
       ],
       "doc": "The command was accepted. The player pays the fee.",
-      "src": "d2_DispatchAlchemyOrder.c:60"
+      "src": "d2_DispatchAlchemyOrder.c:61"
     },
     {
       "from": "waiting",
       "to": "not-placed",
       "event": "frame",
       "doc": "The game refused the hiring. Nobody is hired and the player keeps the money.",
-      "src": "d2_DispatchAlchemyOrder.c:72"
+      "src": "d2_DispatchAlchemyOrder.c:73"
     }
   ],
   "notes": [

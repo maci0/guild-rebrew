@@ -208,7 +208,7 @@
         "he_FreeAction"
       ],
       "doc": "A cancelled raid on an instance that does not drive it is simply dropped; the driving instance handles the actors.",
-      "src": "he_RunRazzia.c:67"
+      "src": "he_RunRazzia.c:68"
     },
     {
       "from": "sm2",
@@ -219,7 +219,7 @@
         "freed_after_cancel = 1"
       ],
       "doc": "The raid was cancelled while a command was still open, so the clean-up has to wait. The code writes action_state = 1 before the pending-command test, so the record actually sits in state 1 with the local n lost; see notes.",
-      "src": "he_RunRazzia.c:75"
+      "src": "he_RunRazzia.c:76"
     },
     {
       "from": "sm2",
@@ -233,7 +233,7 @@
         "he_FreeAction"
       ],
       "doc": "The cancelled raid sends its men home and ends. The state is forced to 1, and the record is freed in the same call.",
-      "src": "he_RunRazzia.c:164"
+      "src": "he_RunRazzia.c:165"
     },
     {
       "from": "sm2",
@@ -244,7 +244,7 @@
         "cm_SendSetHE"
       ],
       "doc": "The raid was cancelled but the men have no home building to return to. The state is forced to 1; +0x52 = now + 1 minute, SetHE(-1).",
-      "src": "he_RunRazzia.c:420"
+      "src": "he_RunRazzia.c:421"
     },
     {
       "from": "s0",
@@ -255,7 +255,7 @@
         "cm_GetCommandStatus"
       ],
       "doc": "A command is still in flight: nothing happens.",
-      "src": "he_RunRazzia.c:75"
+      "src": "he_RunRazzia.c:76"
     },
     {
       "from": "s1",
@@ -266,7 +266,7 @@
         "cm_GetCommandStatus"
       ],
       "doc": "A command is still in flight: nothing happens.",
-      "src": "he_RunRazzia.c:75"
+      "src": "he_RunRazzia.c:76"
     },
     {
       "from": "s2",
@@ -277,7 +277,7 @@
         "cm_GetCommandStatus"
       ],
       "doc": "A command is still in flight: nothing happens.",
-      "src": "he_RunRazzia.c:75"
+      "src": "he_RunRazzia.c:76"
     },
     {
       "from": "s3",
@@ -288,7 +288,7 @@
         "cm_GetCommandStatus"
       ],
       "doc": "A command is still in flight: nothing happens.",
-      "src": "he_RunRazzia.c:75"
+      "src": "he_RunRazzia.c:76"
     },
     {
       "from": "s4",
@@ -299,7 +299,7 @@
         "cm_GetCommandStatus"
       ],
       "doc": "A command is still in flight: nothing happens.",
-      "src": "he_RunRazzia.c:75"
+      "src": "he_RunRazzia.c:76"
     },
     {
       "from": "s5",
@@ -310,7 +310,7 @@
         "cm_GetCommandStatus"
       ],
       "doc": "A command is still in flight: nothing happens.",
-      "src": "he_RunRazzia.c:75"
+      "src": "he_RunRazzia.c:76"
     },
     {
       "from": "sm1",
@@ -321,7 +321,7 @@
         "cm_GetCommandStatus"
       ],
       "doc": "A command is still in flight: nothing happens.",
-      "src": "he_RunRazzia.c:75"
+      "src": "he_RunRazzia.c:76"
     },
     {
       "from": "s0",
@@ -334,7 +334,7 @@
         "cm_SendSetHE"
       ],
       "doc": "The target building is gone or has no owner, so the men do not march out. +0x52 = now + 1 minute, SetHE(-1).",
-      "src": "he_RunRazzia.c:91"
+      "src": "he_RunRazzia.c:92"
     },
     {
       "from": "s0",
@@ -349,7 +349,7 @@
         "cm_SendSetHE"
       ],
       "doc": "Each live actor is bound to the action slot, has its actions cancelled and starts walking to the target building. Dead ids are set to -1. +0x52 = now + 2 minutes, SetHE(2).",
-      "src": "he_RunRazzia.c:119"
+      "src": "he_RunRazzia.c:120"
     },
     {
       "from": "s1",
@@ -357,7 +357,7 @@
       "event": "tick",
       "guard": "!driver",
       "doc": "Only the driving instance sends the actors home; other instances wait for its SetHE command.",
-      "src": "he_RunRazzia.c:124"
+      "src": "he_RunRazzia.c:125"
     },
     {
       "from": "s1",
@@ -368,7 +368,7 @@
         "cm_SendSetHE"
       ],
       "doc": "The men's home building is gone, so the raid ends without a return march. +0x52 = now + 1 minute, SetHE(-1).",
-      "src": "he_RunRazzia.c:134"
+      "src": "he_RunRazzia.c:135"
     },
     {
       "from": "s1",
@@ -383,7 +383,7 @@
         "cm_SendSetHE"
       ],
       "doc": "Actors with health above 0 walk back to the home building (to its object 0x146); the others are dropped from the list. +0x52 = now + 2 minutes, SetHE(-1).",
-      "src": "he_RunRazzia.c:167"
+      "src": "he_RunRazzia.c:168"
     },
     {
       "from": "s2",
@@ -395,7 +395,7 @@
         "cm_SendSetHE"
       ],
       "doc": "Some of the men are still marching to the target. +0x52 = now + 2 minutes, SetHE(2).",
-      "src": "he_RunRazzia.c:204"
+      "src": "he_RunRazzia.c:205"
     },
     {
       "from": "s2",
@@ -407,7 +407,7 @@
         "cm_SendSetHE"
       ],
       "doc": "Everyone arrived: +0x52 = now + 2 minutes, SetHE(3).",
-      "src": "he_RunRazzia.c:201"
+      "src": "he_RunRazzia.c:202"
     },
     {
       "from": "s3",
@@ -415,7 +415,7 @@
       "event": "tick",
       "guard": "!driver",
       "doc": "Only the driving instance rolls for the raid; other instances wait for its result.",
-      "src": "he_RunRazzia.c:209"
+      "src": "he_RunRazzia.c:210"
     },
     {
       "from": "s3",
@@ -430,7 +430,7 @@
         "gm_AddTime"
       ],
       "doc": "The men get in and meet defenders, so a fight is arranged. A staged packet (type 3, code 0xa2) with up to 6 attackers and up to 6 defenders is due in 30 minutes. Its command id goes to +0xb4, +0x52 = now + 1 second and action_state = 4 is written directly.",
-      "src": "he_RunRazzia.c:287"
+      "src": "he_RunRazzia.c:288"
     },
     {
       "from": "s3",
@@ -446,7 +446,7 @@
         "he_PostEntityMessage"
       ],
       "doc": "Nobody to fight: gm_TransferAndSellAssets moves the target's goods, text 0x1c54 goes to the target's owner and 0x1c55 to the raiding house (player types 6 and 7 only). Direct write of state 1, +0x52 = now + 1 second.",
-      "src": "he_RunRazzia.c:327"
+      "src": "he_RunRazzia.c:328"
     },
     {
       "from": "s3",
@@ -462,7 +462,7 @@
         "he_MessageBoxQuickjump"
       ],
       "doc": "Raid fails: text 0x114b to the raiding house, 0x1c56 to the target's owner. Direct write of state -1.",
-      "src": "he_RunRazzia.c:356"
+      "src": "he_RunRazzia.c:357"
     },
     {
       "from": "s4",
@@ -470,7 +470,7 @@
       "event": "tick",
       "guard": "!fight_cmd_done",
       "doc": "The fight has not been created yet; the action keeps waiting.",
-      "src": "he_RunRazzia.c:366"
+      "src": "he_RunRazzia.c:367"
     },
     {
       "from": "s4",
@@ -483,7 +483,7 @@
         "gm_AddTime"
       ],
       "doc": "The fight at the target building has been created and is now watched until it ends. The command result (cutscene id) goes to +0xb8, +0x52 = now + 1 minute.",
-      "src": "he_RunRazzia.c:364"
+      "src": "he_RunRazzia.c:365"
     },
     {
       "from": "s5",
@@ -495,7 +495,7 @@
         "gm_AddTime"
       ],
       "doc": "Raiders and defenders are still fighting. The next check is 5 minutes from now (+0x52).",
-      "src": "he_RunRazzia.c:371"
+      "src": "he_RunRazzia.c:372"
     },
     {
       "from": "s5",
@@ -503,7 +503,7 @@
       "event": "tick",
       "guard": "!cutscene_alive",
       "doc": "Fight over: +0x52 = now + 1 second, direct write of state 1.",
-      "src": "he_RunRazzia.c:375"
+      "src": "he_RunRazzia.c:376"
     },
     {
       "from": "sm1",
@@ -514,7 +514,7 @@
         "he_FreeAction"
       ],
       "doc": "The raid has ended on an instance that does not drive it, so the record is released without moving anyone.",
-      "src": "he_RunRazzia.c:415"
+      "src": "he_RunRazzia.c:416"
     },
     {
       "from": "sm1",
@@ -529,64 +529,64 @@
         "he_FreeAction"
       ],
       "doc": "Every listed actor that still exists is sent to the home building and unbound from the action slot, then the record is freed.",
-      "src": "he_RunRazzia.c:415"
+      "src": "he_RunRazzia.c:416"
     },
     {
       "from": "s0",
       "to": "sm2",
       "event": "cancel",
       "doc": "The owning house was removed or replaced while the action ran, so the scheduler marks the record cancelled before its handler is called.",
-      "src": "he_CancelInvalidBuildingAction.c:74"
+      "src": "he_CancelInvalidBuildingAction.c:75"
     },
     {
       "from": "s1",
       "to": "sm2",
       "event": "cancel",
       "doc": "The owning house was removed or replaced while the action ran, so the scheduler marks the record cancelled before its handler is called.",
-      "src": "he_CancelInvalidBuildingAction.c:74"
+      "src": "he_CancelInvalidBuildingAction.c:75"
     },
     {
       "from": "s2",
       "to": "sm2",
       "event": "cancel",
       "doc": "The owning house was removed or replaced while the action ran, so the scheduler marks the record cancelled before its handler is called.",
-      "src": "he_CancelInvalidBuildingAction.c:74"
+      "src": "he_CancelInvalidBuildingAction.c:75"
     },
     {
       "from": "s3",
       "to": "sm2",
       "event": "cancel",
       "doc": "The owning house was removed or replaced while the action ran, so the scheduler marks the record cancelled before its handler is called.",
-      "src": "he_CancelInvalidBuildingAction.c:74"
+      "src": "he_CancelInvalidBuildingAction.c:75"
     },
     {
       "from": "s4",
       "to": "sm2",
       "event": "cancel",
       "doc": "The owning house was removed or replaced while the action ran, so the scheduler marks the record cancelled before its handler is called.",
-      "src": "he_CancelInvalidBuildingAction.c:74"
+      "src": "he_CancelInvalidBuildingAction.c:75"
     },
     {
       "from": "s5",
       "to": "sm2",
       "event": "cancel",
       "doc": "The owning house was removed or replaced while the action ran, so the scheduler marks the record cancelled before its handler is called.",
-      "src": "he_CancelInvalidBuildingAction.c:74"
+      "src": "he_CancelInvalidBuildingAction.c:75"
     },
     {
       "from": "sm1",
       "to": "sm2",
       "event": "cancel",
       "doc": "The owning house was removed or replaced while the action ran, so the scheduler marks the record cancelled before its handler is called.",
-      "src": "he_CancelInvalidBuildingAction.c:74"
+      "src": "he_CancelInvalidBuildingAction.c:75"
     }
   ],
   "notes": [
-    "cm_SendSetHE(n, e) queues packet 0x1d; cm_ExSetHE (command.c:5549, GOLDTL 0x004c9340) later writes action_state = n and copies the times and the 0xa0 payload bytes. Transitions that send SetHE are drawn as immediate; in the game the new state appears when the command runs, and the pending-command test blocks calls until then.",
+    "cm_SendSetHE(n, e) queues packet 0x1d; cm_ExSetHE (command.c:5557, GOLDTL 0x004c9340) later writes action_state = n and copies the times and the 0xa0 payload bytes. Transitions that send SetHE are drawn as immediate; in the game the new state appears when the command runs, and the pending-command test blocks calls until then.",
     "Cases 0 and 2 test `!e[0x78] & 2`, which is always 0, so non-driver instances also run those cases. Cases 1, 3 and -1 test `!(e[0x78] & 2)` correctly. This matches the native code (status RELOC).",
     "On a cancelled driver record the code overwrites -2 with 1 before the pending-command test. If a command is pending, that call returns with state 1 stored and the local n lost, so the later state 1 call sends SetHE(-1) instead of freeing directly. The sm2 self loop approximates this.",
     "States 4 and 5 are not guarded by the driver flag.",
-    "he_RunDueActions (he_RunDueActions.c:22) calls a handler only when gm_GameTime is past the due time at +0x52; the +0x52 writes listed in the transitions are the delays until the next tick. That gate is not modelled here.",
+    "he_RunDueActions (he_RunDueActions.c:23) calls a handler only when gm_GameTime is past the due time at +0x52; the +0x52 writes listed in the transitions are the delays until the next tick. That gate is not modelled here.",
     "he_StartRazzia (creation handler): on the driver, when the target building is missing it sends SetHE(-1) and then still sends SetHE(0); pending_command_id keeps only the second command id.",
     "In state 3 the target building pointer is used without a null check.",
     "GOLD 0x00546410 and GOLDDETL 0x00534830 have the same size (2676) and status RELOC. The C reads gm_AllEntitiesControllable in all editions."

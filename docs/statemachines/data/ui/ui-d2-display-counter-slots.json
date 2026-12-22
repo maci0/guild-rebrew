@@ -119,7 +119,7 @@
       "actions": [
         "amount = amount + n"
       ],
-      "src": "d2_AddDisplayCounter.c:32",
+      "src": "d2_AddDisplayCounter.c:33",
       "doc": "The player picks up the first units of a good; a free slot takes the key. The slot's old value (0 after a reset) is added to."
     },
     {
@@ -127,7 +127,7 @@
       "to": "free",
       "event": "add",
       "guard": "n == 0 || !free_slot",
-      "src": "d2_AddDisplayCounter.c:29",
+      "src": "d2_AddDisplayCounter.c:30",
       "doc": "A zero amount is ignored, and with all 6 slots taken the seventh good is not shown."
     },
     {
@@ -138,7 +138,7 @@
       "actions": [
         "amount = amount + n"
       ],
-      "src": "d2_AddDisplayCounter.c:33",
+      "src": "d2_AddDisplayCounter.c:34",
       "doc": "More of the same good is picked up. The slot is kept even if the sum reaches 0."
     },
     {
@@ -171,7 +171,7 @@
       "actions": [
         "amount = n"
       ],
-      "src": "d2_SetDisplayCounter.c:35",
+      "src": "d2_SetDisplayCounter.c:36",
       "doc": "A dialog sets the carried amount directly."
     },
     {
@@ -182,7 +182,7 @@
       "actions": [
         "amount = n"
       ],
-      "src": "d2_SetDisplayCounter.c:35",
+      "src": "d2_SetDisplayCounter.c:36",
       "doc": "The carried amount is replaced."
     },
     {
@@ -193,7 +193,7 @@
       "actions": [
         "amount = 0"
       ],
-      "src": "d2_SetDisplayCounter.c:37",
+      "src": "d2_SetDisplayCounter.c:38",
       "doc": "Setting 0 frees the slot."
     },
     {
@@ -203,7 +203,7 @@
       "actions": [
         "amount = 0"
       ],
-      "src": "ResetDisplayCounters.c:10",
+      "src": "ResetDisplayCounters.c:11",
       "doc": "All carried goods are dropped from the cursor."
     }
   ],
@@ -212,6 +212,6 @@
     "d2_DrawCursorAndCounters draws up to 6 held slots in rows of 3 beside the cursor, skipping it all while d2_SuppressOverlay is set.",
     "Which callers own which keys (goods ids, worker ids) is not modelled here; see the dialog machines that test CountDisplayCounters, such as ui-d2-equipment-dialog.",
     "The GOLDTL address of ResetDisplayCounters comes from functions.tsv; the source file annotates only GOLDDETL 0x004664c0.",
-    "d2_InitOverlayState.c:90 also clears all slots at overlay start."
+    "d2_InitOverlayState.c:91 also clears all slots at overlay start."
   ]
 }

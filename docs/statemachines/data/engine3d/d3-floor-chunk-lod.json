@@ -130,7 +130,7 @@
       "actions": [
         "ret = forced"
       ],
-      "src": "d3_SelectFloorChunkLod.c:60",
+      "src": "d3_SelectFloorChunkLod.c:61",
       "doc": "A debug or option override forces one detail step for all terrain; distance is ignored."
     },
     {
@@ -141,7 +141,7 @@
       "actions": [
         "ret = forced"
       ],
-      "src": "d3_SelectFloorChunkLod.c:60",
+      "src": "d3_SelectFloorChunkLod.c:61",
       "doc": "The override also wins while a change was pending."
     },
     {
@@ -152,7 +152,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "d3_SelectFloorChunkLod.c:63",
+      "src": "d3_SelectFloorChunkLod.c:64",
       "doc": "The floor has no height data loaded: the chunk is not drawn."
     },
     {
@@ -163,7 +163,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "d3_SelectFloorChunkLod.c:63",
+      "src": "d3_SelectFloorChunkLod.c:64",
       "doc": "No height data: the chunk is not drawn, pending change or not."
     },
     {
@@ -177,7 +177,7 @@
         "frames = 1",
         "ret = prev"
       ],
-      "src": "d3_SelectFloorChunkLod.c:79",
+      "src": "d3_SelectFloorChunkLod.c:80",
       "doc": "The camera moved so the chunk now wants another detail step. The old step is kept for now to avoid visible popping while the camera hovers at a boundary."
     },
     {
@@ -189,7 +189,7 @@
         "frames = 0",
         "ret = want"
       ],
-      "src": "d3_SelectFloorChunkLod.c:83",
+      "src": "d3_SelectFloorChunkLod.c:84",
       "doc": "The wanted step equals the current one, or the chunk had no step yet: it is used at once."
     },
     {
@@ -203,7 +203,7 @@
         "frames++",
         "ret = prev"
       ],
-      "src": "d3_SelectFloorChunkLod.c:79",
+      "src": "d3_SelectFloorChunkLod.c:80",
       "doc": "The other step is still wanted; the chunk keeps counting calls and still draws the old step."
     },
     {
@@ -216,7 +216,7 @@
         "ret = want"
       ],
       "doc": "Ninth consecutive call with a different step, or the wanted step equals the old one again.",
-      "src": "d3_SelectFloorChunkLod.c:83"
+      "src": "d3_SelectFloorChunkLod.c:84"
     }
   ],
   "notes": [

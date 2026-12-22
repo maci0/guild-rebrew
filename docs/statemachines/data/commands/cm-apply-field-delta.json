@@ -154,7 +154,7 @@
         "cm_ResolveSpecialEntityId",
         "gm_ResolveEntityById"
       ],
-      "src": "cm_ApplyFieldDeltaPacket.c:21",
+      "src": "cm_ApplyFieldDeltaPacket.c:22",
       "doc": "An attribute command arrives."
     },
     {
@@ -164,7 +164,7 @@
       "actions": [
         "ret = 1"
       ],
-      "src": "cm_ApplyFieldDeltaPacket.c:31",
+      "src": "cm_ApplyFieldDeltaPacket.c:32",
       "doc": "The person, building or object to change does not exist, so nothing is changed. The server logs \"Invalid Id\"; the client returns silently.",
       "calls": [
         "LogMessageInternal"
@@ -173,7 +173,7 @@
     {
       "from": "resolve",
       "to": "walk",
-      "src": "cm_ApplyFieldDeltaPacket.c:44",
+      "src": "cm_ApplyFieldDeltaPacket.c:45",
       "doc": "The target exists. Start with the first field."
     },
     {
@@ -183,34 +183,34 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "cm_ApplyFieldDeltaPacket.c:75",
+      "src": "cm_ApplyFieldDeltaPacket.c:76",
       "doc": "Every listed field has its new value."
     },
     {
       "from": "walk",
       "to": "w1",
       "guard": "width == 1",
-      "src": "cm_ApplyFieldDeltaPacket.c:52",
+      "src": "cm_ApplyFieldDeltaPacket.c:53",
       "doc": "The entry describes byte values."
     },
     {
       "from": "walk",
       "to": "w2",
       "guard": "width == 2",
-      "src": "cm_ApplyFieldDeltaPacket.c:59",
+      "src": "cm_ApplyFieldDeltaPacket.c:60",
       "doc": "The entry describes 16 bit values."
     },
     {
       "from": "walk",
       "to": "w4",
       "guard": "width == 4",
-      "src": "cm_ApplyFieldDeltaPacket.c:66",
+      "src": "cm_ApplyFieldDeltaPacket.c:67",
       "doc": "The entry describes 32 bit values."
     },
     {
       "from": "walk",
       "to": "other",
-      "src": "cm_ApplyFieldDeltaPacket.c:51",
+      "src": "cm_ApplyFieldDeltaPacket.c:52",
       "doc": "The entry has a size the handler does not know."
     },
     {
@@ -220,7 +220,7 @@
       "actions": [
         "i++"
       ],
-      "src": "cm_ApplyFieldDeltaPacket.c:45",
+      "src": "cm_ApplyFieldDeltaPacket.c:46",
       "doc": "The byte values are applied. On to the next field."
     },
     {
@@ -230,7 +230,7 @@
       "actions": [
         "i++"
       ],
-      "src": "cm_ApplyFieldDeltaPacket.c:45",
+      "src": "cm_ApplyFieldDeltaPacket.c:46",
       "doc": "The 16 bit values are applied. On to the next field."
     },
     {
@@ -240,7 +240,7 @@
       "actions": [
         "i++"
       ],
-      "src": "cm_ApplyFieldDeltaPacket.c:45",
+      "src": "cm_ApplyFieldDeltaPacket.c:46",
       "doc": "The 32 bit values are applied. On to the next field."
     },
     {
@@ -250,28 +250,28 @@
       "actions": [
         "i++"
       ],
-      "src": "cm_ApplyFieldDeltaPacket.c:45",
+      "src": "cm_ApplyFieldDeltaPacket.c:46",
       "doc": "The entry is skipped. Later entries are read from the wrong place."
     },
     {
       "from": "rejected",
       "to": "idle",
       "event": "next",
-      "src": "cm_ApplyFieldDeltaPacket.c:31",
+      "src": "cm_ApplyFieldDeltaPacket.c:32",
       "doc": "The handler returns and the queue walker goes on to the next queued command."
     },
     {
       "from": "done",
       "to": "idle",
       "event": "next",
-      "src": "cm_ApplyFieldDeltaPacket.c:78",
+      "src": "cm_ApplyFieldDeltaPacket.c:79",
       "doc": "The handler returns and the queue walker goes on to the next queued command."
     }
   ],
   "notes": [
-    "Line references follow the client handler of command 0x16. The other three functions have the same structure: cm_ExSetAttribute client at command.c:4926, server cm_ExChangeAttribute at command.c:4744 and server cm_ExSetAttribute at command.c:4839.",
+    "Line references follow the client handler of command 0x16. The other three functions have the same structure: cm_ExSetAttribute client at command.c:4931, server cm_ExChangeAttribute at command.c:4748 and server cm_ExSetAttribute at command.c:4843.",
     "The id is first passed through cm_ResolveSpecialEntityId (client) or gm_GetFieldByType (server), so -2, -3 and -4 refer to the record created earlier in the same batch.",
-    "The value count of a descriptor is a signed byte compared as unsigned: a count of 0x80 or more becomes a loop of about four billion steps (cm_ApplyFieldDeltaPacket.c:47,53; command.c:4787,4793).",
+    "The value count of a descriptor is a signed byte compared as unsigned: a count of 0x80 or more becomes a loop of about four billion steps (cm_ApplyFieldDeltaPacket.c:48,54; command.c:4791,4797).",
     "The handler return value matters only on the server: 0 relays the packet to all players, 1 sends it back to the sender as type 0x02. The client ignores it; *done = 1 marks the request's status slot."
   ]
 }

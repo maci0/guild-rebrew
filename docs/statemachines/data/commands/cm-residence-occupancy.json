@@ -85,7 +85,7 @@
         "occ++",
         "ret = 0"
       ],
-      "src": "command.c:6461",
+      "src": "command.c:6469",
       "doc": "A character moves in and takes the last free place."
     },
     {
@@ -97,7 +97,7 @@
         "occ++",
         "ret = 0"
       ],
-      "src": "command.c:6461",
+      "src": "command.c:6469",
       "doc": "A character moves in and places remain."
     },
     {
@@ -108,7 +108,7 @@
         "ret = 0"
       ],
       "doc": "The building is not a counted residence type, so there is no limit to enforce. Buildings of another class are not counted.",
-      "src": "command.c:6470"
+      "src": "command.c:6478"
     },
     {
       "from": "full",
@@ -119,7 +119,7 @@
         "ret = 1"
       ],
       "doc": "A character tries to move into a full house and is refused. Logs 'cm_ExSetWohnsitz(): Residence is full'.",
-      "src": "command.c:6459"
+      "src": "command.c:6467"
     },
     {
       "from": "full",
@@ -129,7 +129,7 @@
       "actions": [
         "occ--"
       ],
-      "src": "command.c:6467",
+      "src": "command.c:6475",
       "doc": "A resident moves to another home, which frees a place."
     },
     {
@@ -140,15 +140,15 @@
       "actions": [
         "occ--"
       ],
-      "src": "command.c:6467",
+      "src": "command.c:6475",
       "doc": "A resident moves to another home."
     }
   ],
   "notes": [
-    "Before the count is touched the handler returns 1 without a change when the building id is unknown ('Could not find geb', command.c:6428-6435) or the resident id is unknown and not -1 ('Could not find player_id', command.c:6439-6446). These failures are not modelled as transitions.",
-    "A character who moves into the residence he already has is counted in and then out again (command.c:6461 and command.c:6467), so the count does not change; when that house is full he is refused.",
-    "The old residence loses one occupant only if it is also class 1 and its count is above 0 (command.c:6464-6467).",
-    "The handler dereferences the resident record even when the id was -1 and no record was found (command.c:6439 and command.c:6464).",
+    "Before the count is touched the handler returns 1 without a change when the building id is unknown ('Could not find geb', command.c:6436-6443) or the resident id is unknown and not -1 ('Could not find player_id', command.c:6447-6454). These failures are not modelled as transitions.",
+    "A character who moves into the residence he already has is counted in and then out again (command.c:6469 and command.c:6475), so the count does not change; when that house is full he is refused.",
+    "The old residence loses one occupant only if it is also class 1 and its count is above 0 (command.c:6472-6475).",
+    "The handler dereferences the resident record even when the id was -1 and no record was found (command.c:6447 and command.c:6472).",
     "Client handler: cm_ExAssignResidence.c (GOLDTL 0x004cb6f0), not a candidate of this slice."
   ]
 }

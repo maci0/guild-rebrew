@@ -217,7 +217,7 @@
         "AIL_waveOutClose",
         "m_FreeTracked"
       ],
-      "src": "msx_ReleaseWaveDriver.c:28",
+      "src": "msx_ReleaseWaveDriver.c:29",
       "doc": "The output device is closed and its record and handle tables are freed."
     },
     {
@@ -232,7 +232,7 @@
         "AIL_waveOutClose",
         "m_FreeTracked"
       ],
-      "src": "msx_ReleaseWaveDriver.c:28",
+      "src": "msx_ReleaseWaveDriver.c:29",
       "doc": "The output device is closed while its sound card handle was given away. Record and tables are freed."
     },
     {
@@ -242,7 +242,7 @@
       "actions": [
         "ret = -1"
       ],
-      "src": "msx_ReleaseWaveDriver.c:31",
+      "src": "msx_ReleaseWaveDriver.c:32",
       "doc": "Releasing a driver that is not registered fails with -1."
     },
     {
@@ -257,7 +257,7 @@
         "AIL_digital_handle_release"
       ],
       "doc": "The game window lost the focus, so the sound output is suspended until the player returns. Returns -1 when AIL reports 0.",
-      "src": "msx_ReleaseDigitalHandle.c:16"
+      "src": "msx_ReleaseDigitalHandle.c:17"
     },
     {
       "from": "suspended",
@@ -268,7 +268,7 @@
         "AIL_digital_handle_reacquire"
       ],
       "doc": "The player is back in the game, so the sound card is taken back.",
-      "src": "msx_ReacquireWaveDriver.c:12"
+      "src": "msx_ReacquireWaveDriver.c:13"
     },
     {
       "from": "suspended",
@@ -280,7 +280,7 @@
         "PostMessageA"
       ],
       "doc": "The sound card is still busy (reacquire returned 0). The function posts the given window message to the game window; main_WindowProc answers WM_PRIVATE_7E7 by calling msx_ReacquireWaveDriver again, so the game retries until it succeeds.",
-      "src": "msx_ReacquireWaveDriver.c:13"
+      "src": "msx_ReacquireWaveDriver.c:14"
     }
   ],
   "notes": [

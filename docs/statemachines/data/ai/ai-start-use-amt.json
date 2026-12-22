@@ -93,7 +93,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartUseAmt.c:18",
+      "src": "ai_StartUseAmt.c:19",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -103,7 +103,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartUseAmt.c:18",
+      "src": "ai_StartUseAmt.c:19",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -113,7 +113,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartUseAmt.c:18",
+      "src": "ai_StartUseAmt.c:19",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -121,13 +121,13 @@
       "to": "rejected",
       "guard": "a != 0 || c != 0",
       "returns": "0",
-      "src": "ai_StartUseAmt.c:23-28",
+      "src": "ai_StartUseAmt.c:24-29",
       "doc": "The callback was reached as a nested request (nonzero parent method or request code), so the method is refused."
     },
     {
       "from": "c-top",
       "to": "c-action",
-      "src": "ai_StartUseAmt.c:29",
+      "src": "ai_StartUseAmt.c:30",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -139,7 +139,7 @@
       ],
       "returns": "0",
       "doc": "The actor holds no office action it can use now.",
-      "src": "ai_StartUseAmt.c:33"
+      "src": "ai_StartUseAmt.c:34"
     },
     {
       "from": "c-action",
@@ -152,7 +152,7 @@
       ],
       "returns": "0x27",
       "doc": "An office action and its target are stored for the run callback.",
-      "src": "ai_StartUseAmt.c:35"
+      "src": "ai_StartUseAmt.c:36"
     }
   ]
 }

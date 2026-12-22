@@ -123,7 +123,7 @@
       "actions": [
         "opened = 0"
       ],
-      "src": "d2_RunSchneiderMenu.c:45",
+      "src": "d2_RunSchneiderMenu.c:46",
       "calls": [
         "d2_ClearStatusTextSlots"
       ],
@@ -137,7 +137,7 @@
       "actions": [
         "opened = 1"
       ],
-      "src": "d2_RunSchneiderMenu.c:60",
+      "src": "d2_RunSchneiderMenu.c:61",
       "calls": [
         "d2_ShowLagerOptions"
       ],
@@ -151,7 +151,7 @@
       "actions": [
         "opened = 2"
       ],
-      "src": "d2_RunSchneiderMenu.c:63",
+      "src": "d2_RunSchneiderMenu.c:64",
       "calls": [
         "d2_RunProduktionDialog"
       ],
@@ -165,7 +165,7 @@
       "actions": [
         "opened = 3"
       ],
-      "src": "d2_RunSchneiderMenu.c:66",
+      "src": "d2_RunSchneiderMenu.c:67",
       "calls": [
         "d2_OpenTransportPanel"
       ],
@@ -179,7 +179,7 @@
       "actions": [
         "opened = 4"
       ],
-      "src": "d2_RunSchneiderMenu.c:69",
+      "src": "d2_RunSchneiderMenu.c:70",
       "calls": [
         "d2_ShowPersonalbuch"
       ],
@@ -193,7 +193,7 @@
       "actions": [
         "opened = 5"
       ],
-      "src": "d2_RunSchneiderMenu.c:72",
+      "src": "d2_RunSchneiderMenu.c:73",
       "calls": [
         "d2_OpenMeisterbriefDialog"
       ],
@@ -207,7 +207,7 @@
       "actions": [
         "opened = 6"
       ],
-      "src": "d2_RunSchneiderMenu.c:75",
+      "src": "d2_RunSchneiderMenu.c:76",
       "calls": [
         "d2_ShowHandelSearch"
       ],
@@ -221,7 +221,7 @@
       "actions": [
         "opened = 7"
       ],
-      "src": "d2_RunSchneiderMenu.c:78",
+      "src": "d2_RunSchneiderMenu.c:79",
       "calls": [
         "d2_SelectPlauschTarget"
       ],
@@ -231,7 +231,7 @@
       "from": "menu",
       "to": "closed",
       "event": "loop-end",
-      "src": "d2_RunSchneiderMenu.c:83",
+      "src": "d2_RunSchneiderMenu.c:84",
       "calls": [
         "d2_ClearStatusTextSlots"
       ],

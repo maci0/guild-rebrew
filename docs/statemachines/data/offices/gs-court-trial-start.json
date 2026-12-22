@@ -174,7 +174,7 @@
         "gm_FindNextFilteredEntity"
       ],
       "doc": "The town is searched for a court building.",
-      "src": "gs_StartCourtTrial.c:61"
+      "src": "gs_StartCourtTrial.c:60"
     },
     {
       "from": "court",
@@ -185,13 +185,13 @@
       ],
       "returns": "0x10",
       "doc": "Without a court the accusation is silently dropped.",
-      "src": "gs_StartCourtTrial.c:67"
+      "src": "gs_StartCourtTrial.c:66"
     },
     {
       "from": "court",
       "to": "judge-pick",
       "doc": "The trial message is prepared with accuser, accused and the local player as recipient.",
-      "src": "gs_StartCourtTrial.c:73"
+      "src": "gs_StartCourtTrial.c:72"
     },
     {
       "from": "judge-pick",
@@ -201,7 +201,7 @@
         "judge = 1"
       ],
       "doc": "The holder of city office 13, the Judge, presides.",
-      "src": "gs_StartCourtTrial.c:83"
+      "src": "gs_StartCourtTrial.c:82"
     },
     {
       "from": "judge-pick",
@@ -214,7 +214,7 @@
         "gm_RandomMod"
       ],
       "doc": "Nobody holds the judge's office, so gm_RichterKatholisch or gm_RichterEvangelisch (catholic or protestant judge) is drawn at random.",
-      "src": "gs_StartCourtTrial.c:90"
+      "src": "gs_StartCourtTrial.c:89"
     },
     {
       "from": "judge-pick",
@@ -223,7 +223,7 @@
         "judge = 3"
       ],
       "doc": "In the alternative mode the church judge follows the accuser's byte at +0xc: 0 gives the catholic judge, otherwise the protestant one. The C body names the byte female. Its use here suggests confession.",
-      "src": "gs_StartCourtTrial.c:101"
+      "src": "gs_StartCourtTrial.c:100"
     },
     {
       "from": "office-11",
@@ -233,13 +233,13 @@
         "extra_seat = 1"
       ],
       "doc": "With more than two charges the holder of office 0x11 gets the fourth seat of the trial.",
-      "src": "gs_StartCourtTrial.c:107"
+      "src": "gs_StartCourtTrial.c:106"
     },
     {
       "from": "office-11",
       "to": "jurors",
       "doc": "The holder of office 0x11, if any and not a party, is only excluded from the participant search and gets no seat.",
-      "src": "gs_StartCourtTrial.c:105"
+      "src": "gs_StartCourtTrial.c:104"
     },
     {
       "from": "jurors",
@@ -253,7 +253,7 @@
       ],
       "returns": "0x40",
       "doc": "Too few characters are near the accuser to hold a trial.",
-      "src": "gs_StartCourtTrial.c:116"
+      "src": "gs_StartCourtTrial.c:115"
     },
     {
       "from": "jurors",
@@ -267,13 +267,13 @@
       ],
       "returns": "0x10",
       "doc": "Two participants were found and the trial request goes out.",
-      "src": "gs_StartCourtTrial.c:129"
+      "src": "gs_StartCourtTrial.c:128"
     }
   ],
   "notes": [
     "Callers: d2_RunBeweiseSichtenDialog and d2_RunBeweiseDetailsTrialDialog with mode 0, d2_RunBeweiseSichtenAltDialog and d2_RunBeweiseDetailsAltTrialDialog with mode 1.",
-    "Office 0x11 is the jailer (Kerkermeister, 'Dungeon Master' in the English text): d2_RunKerkermeisterBribeDialog looks up the holder of office 0x11 and sends action 0x39, HE_KERKER_MEISTER_BESTECHEN (bribe the jailer) in he_ActionNames (d2_RunKerkermeisterBribeDialog.c:70-100), and gm_HandleKerkermeisterPrivilege requires office 0x11 (line 18). Office 13 presides as judge here, and gm_RichterKatholisch or gm_RichterEvangelisch replaces it when vacant. The displayed office names come from the game text through amt_OfficeNames (text 0x253 + office): 13 is 'Judge' and 0x11 'Dungeon Master', read from the game's text data; what the jailer does during the trial is decided in cut_RunProzess (cutscenes slice).",
-    "The second participant search always excludes the first result: it goes to exclusion list entry 2 when no holder of office 0x11 was entered there, otherwise to entry 3 (gs_StartCourtTrial.c:118-123).",
+    "Office 0x11 is the jailer (Kerkermeister, 'Dungeon Master' in the English text): d2_RunKerkermeisterBribeDialog looks up the holder of office 0x11 and sends action 0x39, HE_KERKER_MEISTER_BESTECHEN (bribe the jailer) in he_ActionNames (d2_RunKerkermeisterBribeDialog.c:71-101), and gm_HandleKerkermeisterPrivilege requires office 0x11 (line 18). Office 13 presides as judge here, and gm_RichterKatholisch or gm_RichterEvangelisch replaces it when vacant. The displayed office names come from the game text through amt_OfficeNames (text 0x253 + office): 13 is 'Judge' and 0x11 'Dungeon Master', read from the game's text data; what the jailer does during the trial is decided in cut_RunProzess (cutscenes slice).",
+    "The second participant search always excludes the first result: it goes to exclusion list entry 2 when no holder of office 0x11 was entered there, otherwise to entry 3 (gs_StartCourtTrial.c:117-122).",
     "The trial itself is cut_RunProzess in the cutscenes slice and he-start-court-trial in the actions slice."
   ]
 }

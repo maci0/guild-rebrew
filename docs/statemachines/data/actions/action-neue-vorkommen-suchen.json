@@ -96,7 +96,7 @@
         "d2_SetForm",
         "io_AppendText"
       ],
-      "src": "he_RunNeueVorkommenSuchen.c:26",
+      "src": "he_RunNeueVorkommenSuchen.c:27",
       "doc": "The player is shown the message that a deposit of the named resource was found."
     },
     {
@@ -109,13 +109,13 @@
         "he_FreeAction"
       ],
       "doc": "The player pressed button 2, so the popup closes and the record is released in the same tick, by the same code as the cancel case.",
-      "src": "he_RunNeueVorkommenSuchen.c:37"
+      "src": "he_RunNeueVorkommenSuchen.c:38"
     },
     {
       "from": "s1",
       "to": "s1",
       "event": "tick",
-      "src": "he_RunNeueVorkommenSuchen.c:29",
+      "src": "he_RunNeueVorkommenSuchen.c:30",
       "doc": "The player has not dismissed the message yet, so it stays open."
     },
     {
@@ -126,21 +126,21 @@
         "d2_CloseActionPopup",
         "he_FreeAction"
       ],
-      "src": "he_RunNeueVorkommenSuchen.c:34",
+      "src": "he_RunNeueVorkommenSuchen.c:35",
       "doc": "The ended action is cleaned up: an open popup is closed and the record is released."
     },
     {
       "from": "s0",
       "to": "cancelled",
       "event": "cancel",
-      "src": "he_RunNeueVorkommenSuchen.c:34",
+      "src": "he_RunNeueVorkommenSuchen.c:35",
       "doc": "Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action."
     },
     {
       "from": "s1",
       "to": "cancelled",
       "event": "cancel",
-      "src": "he_RunNeueVorkommenSuchen.c:34",
+      "src": "he_RunNeueVorkommenSuchen.c:35",
       "doc": "Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action."
     }
   ],

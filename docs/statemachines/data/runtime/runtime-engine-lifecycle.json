@@ -120,7 +120,7 @@
       "calls": [
         "InitializeLogAndErrorHandler"
       ],
-      "src": "main_InitRuntime.c:23",
+      "src": "main_InitRuntime.c:24",
       "doc": "Client start: logging and the crash dump filter come first so that every later start step can report problems."
     },
     {
@@ -129,7 +129,7 @@
       "calls": [
         "m_init"
       ],
-      "src": "main_InitRuntime.c:29",
+      "src": "main_InitRuntime.c:30",
       "doc": "The game gets a memory manager that notices forgotten memory. It has room for 48000 live blocks."
     },
     {
@@ -138,7 +138,7 @@
       "calls": [
         "tr_AllocTraceBuffer"
       ],
-      "src": "main_InitRuntime.c:30",
+      "src": "main_InitRuntime.c:31",
       "doc": "Reserves the 128 frame stack on which game code notes what it is doing, for the tracker log."
     },
     {
@@ -148,7 +148,7 @@
         "CreateDirectoryA",
         "vfs_init"
       ],
-      "src": "main_InitRuntime.c:33",
+      "src": "main_InitRuntime.c:34",
       "doc": "Creates the Screenshots folder and indexes the game data tree and its archives, so that later code can open game files by name."
     },
     {
@@ -160,7 +160,7 @@
       "calls": [
         "tb_StartTimer"
       ],
-      "src": "main_InitRuntime.c:34",
+      "src": "main_InitRuntime.c:35",
       "doc": "Starts the 14 ms clock that drives game ticks and timed callbacks. The start function reports success from here."
     },
     {
@@ -170,7 +170,7 @@
       "calls": [
         "tb_ShutdownTimer"
       ],
-      "src": "main_ShutdownClientSubsystems.c:15",
+      "src": "main_ShutdownClientSubsystems.c:16",
       "doc": "Client exit begins by stopping the game clock so nothing ticks during teardown."
     },
     {
@@ -179,7 +179,7 @@
       "calls": [
         "vfs_exit"
       ],
-      "src": "main_ShutdownClientSubsystems.c:16",
+      "src": "main_ShutdownClientSubsystems.c:17",
       "doc": "The game files are closed, with a warning about any file that was left open."
     },
     {
@@ -188,7 +188,7 @@
       "calls": [
         "tr_FreeStartupBuffer"
       ],
-      "src": "main_ShutdownClientSubsystems.c:17",
+      "src": "main_ShutdownClientSubsystems.c:18",
       "doc": "Releases the error context stack, which must be empty at this point."
     },
     {
@@ -197,7 +197,7 @@
       "calls": [
         "m_ShutdownAllocator"
       ],
-      "src": "main_ShutdownClientSubsystems.c:18",
+      "src": "main_ShutdownClientSubsystems.c:19",
       "doc": "Reports memory that the game never freed and releases it together with the allocator tables."
     },
     {
@@ -206,7 +206,7 @@
       "calls": [
         "ShutdownClientLogAndErrorHandler"
       ],
-      "src": "main_ShutdownClientSubsystems.c:19",
+      "src": "main_ShutdownClientSubsystems.c:20",
       "doc": "The logs get their closing line and the error handler stops."
     },
     {
@@ -215,7 +215,7 @@
       "calls": [
         "ShutdownVideo"
       ],
-      "src": "main_ShutdownClientSubsystems.c:20",
+      "src": "main_ShutdownClientSubsystems.c:21",
       "doc": "Releases the video subsystem as the last step before the process ends."
     }
   ],

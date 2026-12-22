@@ -143,14 +143,14 @@
     "gm_CollectEntityCarts",
     "d2_ShowModalMessageBox"
    ],
-   "src": "d2_ShowNewCartDialog.c:59",
+   "src": "d2_ShowNewCartDialog.c:60",
    "doc": "The business already owns three carts, so the purchase is refused with a message."
   },
   {
    "from": "msg-max",
    "to": "rejected",
    "event": "ok",
-   "src": "d2_ShowNewCartDialog.c:62",
+   "src": "d2_ShowNewCartDialog.c:63",
    "doc": "The player closes the message."
   },
   {
@@ -169,7 +169,7 @@
     "d2_CreateRadioGroup",
     "d2_SelectRadioGroup"
    ],
-   "src": "d2_ShowNewCartDialog.c:64",
+   "src": "d2_ShowNewCartDialog.c:65",
    "doc": "Fewer than three carts exist, so the three cart types are offered."
   },
   {
@@ -179,7 +179,7 @@
    "actions": [
     "choice = 0"
    ],
-   "src": "d2_ShowNewCartDialog.c:82",
+   "src": "d2_ShowNewCartDialog.c:83",
    "doc": "The player selects the first cart type."
   },
   {
@@ -189,7 +189,7 @@
    "actions": [
     "choice = 1"
    ],
-   "src": "d2_ShowNewCartDialog.c:82",
+   "src": "d2_ShowNewCartDialog.c:83",
    "doc": "The player selects the second cart type."
   },
   {
@@ -199,7 +199,7 @@
    "actions": [
     "choice = 2"
    ],
-   "src": "d2_ShowNewCartDialog.c:82",
+   "src": "d2_ShowNewCartDialog.c:83",
    "doc": "The player selects the third cart type."
   },
   {
@@ -214,7 +214,7 @@
     "io_FormatTextBuffer",
     "d2_ShowModalMessageBox"
    ],
-   "src": "d2_ShowNewCartDialog.c:95",
+   "src": "d2_ShowNewCartDialog.c:96",
    "doc": "The player can pay for the chosen cart and is asked to confirm."
   },
   {
@@ -226,7 +226,7 @@
     "gm_CheckEntityStock"
    ],
    "doc": "Not enough money: nothing visible happens in this function.",
-   "src": "d2_ShowNewCartDialog.c:96"
+   "src": "d2_ShowNewCartDialog.c:97"
   },
   {
    "from": "confirm",
@@ -244,14 +244,14 @@
     "d2_ClearRadioGroup"
    ],
    "doc": "The player confirms: the price is moved from the player to the town, added to the player table entry field +0x50, the cart of the chosen type is requested for the business and the dialog closes.",
-   "src": "d2_ShowNewCartDialog.c:110"
+   "src": "d2_ShowNewCartDialog.c:111"
   },
   {
    "from": "confirm",
    "to": "open",
    "event": "answer",
    "guard": "!yes",
-   "src": "d2_ShowNewCartDialog.c:109",
+   "src": "d2_ShowNewCartDialog.c:110",
    "doc": "The player answers no and returns to the cart selection."
   },
   {
@@ -262,7 +262,7 @@
     "d2_DestroyForm",
     "d2_ClearRadioGroup"
    ],
-   "src": "d2_ShowNewCartDialog.c:138",
+   "src": "d2_ShowNewCartDialog.c:139",
    "doc": "The player right clicks to leave without buying."
   }
  ],

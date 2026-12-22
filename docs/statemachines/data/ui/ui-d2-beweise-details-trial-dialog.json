@@ -134,7 +134,7 @@
       "to": "check",
       "event": "enter",
       "doc": "The player clicked a person in the evidence overview.",
-      "src": "d2_RunBeweiseDetailsTrialDialog.c:177"
+      "src": "d2_RunBeweiseDetailsTrialDialog.c:178"
     },
     {
       "from": "check",
@@ -144,7 +144,7 @@
         "ret = 0"
       ],
       "doc": "The person has no dynasty slot, so there is nobody to accuse. Nothing is shown.",
-      "src": "d2_RunBeweiseDetailsTrialDialog.c:177"
+      "src": "d2_RunBeweiseDetailsTrialDialog.c:178"
     },
     {
       "from": "check",
@@ -154,7 +154,7 @@
         "ret = 0x60"
       ],
       "doc": "The actor holds no evidence against this person. The caller is told there is no case.",
-      "src": "d2_RunBeweiseDetailsTrialDialog.c:181"
+      "src": "d2_RunBeweiseDetailsTrialDialog.c:182"
     },
     {
       "from": "check",
@@ -170,7 +170,7 @@
         "gm_GetLawEntry"
       ],
       "doc": "The person is immune from prosecution through an office privilege. The list is shown with a notice in place of the accuse button.",
-      "src": "d2_RunBeweiseDetailsTrialDialog.c:213"
+      "src": "d2_RunBeweiseDetailsTrialDialog.c:214"
     },
     {
       "from": "check",
@@ -187,7 +187,7 @@
         "d2_SetElementEnabled"
       ],
       "doc": "The evidence list is shown. The accuse button is greyed out unless at least one proof is usable in court.",
-      "src": "d2_RunBeweiseDetailsTrialDialog.c:217"
+      "src": "d2_RunBeweiseDetailsTrialDialog.c:218"
     },
     {
       "from": "open",
@@ -202,7 +202,7 @@
         "gs_StartCourtTrial"
       ],
       "doc": "The player presses accuse. The court trial starts, and the special close value 3 also closes the evidence overview behind this dialog.",
-      "src": "d2_RunBeweiseDetailsTrialDialog.c:228"
+      "src": "d2_RunBeweiseDetailsTrialDialog.c:229"
     },
     {
       "from": "open",
@@ -212,7 +212,7 @@
         "close_requested = 1"
       ],
       "doc": "The player right-clicks to go back to the evidence overview without accusing.",
-      "src": "d2_RunBeweiseDetailsTrialDialog.c:224"
+      "src": "d2_RunBeweiseDetailsTrialDialog.c:225"
     },
     {
       "from": "open",
@@ -222,7 +222,7 @@
         "d2_DestroyForm"
       ],
       "doc": "The evidence list is removed from the screen.",
-      "src": "d2_RunBeweiseDetailsTrialDialog.c:233"
+      "src": "d2_RunBeweiseDetailsTrialDialog.c:234"
     }
   ],
   "notes": [

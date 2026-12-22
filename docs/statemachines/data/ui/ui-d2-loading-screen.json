@@ -219,14 +219,14 @@
         "d2_RenderAndPresentFrame"
       ],
       "doc": "The bar is set to the reported percentage and a frame is presented so the player sees it move during the blocking load.",
-      "src": "d2_SetProgressPercent.c:14"
+      "src": "d2_SetProgressPercent.c:15"
     },
     {
       "from": "none",
       "to": "none",
       "event": "progress",
       "doc": "Before any loading screen the handle is 0, which passes the -1 test, so the update goes to form 0.",
-      "src": "d2_SetProgressPercent.c:14",
+      "src": "d2_SetProgressPercent.c:15",
       "calls": [
         "d2_SetElementValue",
         "d2_RenderAndPresentFrame"
@@ -240,7 +240,7 @@
       "to": "failed",
       "event": "progress",
       "doc": "With the -1 handle of a failed load the report is dropped.",
-      "src": "d2_SetProgressPercent.c:14"
+      "src": "d2_SetProgressPercent.c:15"
     },
     {
       "from": "destroyed",
@@ -251,7 +251,7 @@
         "d2_RenderAndPresentFrame"
       ],
       "doc": "The stale handle passes the -1 test, so the update is applied to whatever the handle now refers to.",
-      "src": "d2_SetProgressPercent.c:14"
+      "src": "d2_SetProgressPercent.c:15"
     },
     {
       "from": "shown",
@@ -263,7 +263,7 @@
         "d2_RenderAndPresentFrame"
       ],
       "doc": "The status window is cleared and the network load message is written into it.",
-      "src": "d2_ShowNetworkLoadStatus.c:12"
+      "src": "d2_ShowNetworkLoadStatus.c:13"
     },
     {
       "from": "*",
@@ -275,7 +275,7 @@
         "d2_RenderAndPresentFrame"
       ],
       "doc": "d2_ShowNetworkLoadStatus does not test the handle, so outside a shown loading screen the text goes to window 2 of whatever form the stored handle names (form 0, -1 or a destroyed form).",
-      "src": "d2_ShowNetworkLoadStatus.c:12"
+      "src": "d2_ShowNetworkLoadStatus.c:13"
     },
     {
       "from": "shown",
@@ -292,7 +292,7 @@
         "d2_ClearSurface"
       ],
       "doc": "The loading timer stops, the screen fades to black, then the form and the backdrop are removed and the overlay is allowed again.",
-      "src": "main_FadeOutToBlack.c:67"
+      "src": "main_FadeOutToBlack.c:68"
     },
     {
       "from": "failed",
@@ -306,7 +306,7 @@
         "d2_ClearSurface"
       ],
       "doc": "After a failed load the fade still runs and d2_DestroyForm is called with handle -1; the handle stays -1.",
-      "src": "main_FadeOutToBlack.c:67"
+      "src": "main_FadeOutToBlack.c:68"
     },
     {
       "from": "destroyed",
@@ -320,7 +320,7 @@
         "d2_ClearSurface"
       ],
       "doc": "A second fade without a new loading screen destroys the stale handle again; nothing resets it.",
-      "src": "main_FadeOutToBlack.c:67"
+      "src": "main_FadeOutToBlack.c:68"
     }
   ],
   "notes": [

@@ -112,7 +112,7 @@
         "emitted = 0",
         "ret = 0"
       ],
-      "src": "Error.c:1109",
+      "src": "Error.c:1112",
       "doc": "The crash address belongs to no known game function (for example it lies in a Windows DLL), so nothing can be listed yet."
     },
     {
@@ -128,7 +128,7 @@
         "WriteFile"
       ],
       "doc": "st[4] = start address of the matched function. Line format: function name, a space and the module record name when present, CR LF.",
-      "src": "Error.c:1122"
+      "src": "Error.c:1125"
     },
     {
       "from": "tracking",
@@ -139,7 +139,7 @@
         "emitted = 0",
         "ret = 0"
       ],
-      "src": "Error.c:1109",
+      "src": "Error.c:1112",
       "doc": "The stack value points outside all known game functions and is skipped."
     },
     {
@@ -156,7 +156,7 @@
         "WriteFile"
       ],
       "doc": "Confirmed link: st[4] moves to this function and st[6] is incremented.",
-      "src": "Error.c:1125"
+      "src": "Error.c:1128"
     },
     {
       "from": "tracking",
@@ -172,7 +172,7 @@
         "WriteFile"
       ],
       "doc": "Unconfirmed link accepted against the budget: st[4] moves to this function.",
-      "src": "Error.c:1131"
+      "src": "Error.c:1134"
     },
     {
       "from": "tracking",
@@ -187,7 +187,7 @@
         "WriteFile"
       ],
       "doc": "Printed as uncertain. st[4] keeps its value.",
-      "src": "Error.c:1129"
+      "src": "Error.c:1132"
     },
     {
       "from": "tracking",
@@ -197,7 +197,7 @@
         "emitted = 0",
         "ret = 0"
       ],
-      "src": "Error.c:1137",
+      "src": "Error.c:1140",
       "doc": "The stack value looks like a return address but is not a proven caller, and the full listing option is off, so it is left out of the crash log."
     }
   ],

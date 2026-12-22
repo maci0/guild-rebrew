@@ -113,7 +113,7 @@
       ],
       "returns": "0",
       "doc": "Not a bribe order, or the person is gone.",
-      "src": "ai_RunBestechung.c:27"
+      "src": "ai_RunBestechung.c:28"
     },
     {
       "from": "*",
@@ -132,7 +132,7 @@
       ],
       "returns": "9",
       "doc": "The briber hands over the money. A human player reads who bribed them and how much (text 0x1751).",
-      "src": "ai_RunBestechung.c:37"
+      "src": "ai_RunBestechung.c:38"
     }
   ],
   "notes": [

@@ -51,7 +51,7 @@
       "role": "output",
       "type": "int",
       "init": 0,
-      "doc": "Return value of gm_HandleAbbitte: 1 when the player carried out the apology, 0 otherwise, 0x60 for a rejected AI request. The caller gm_HandleAbbittePrivilege.c:24,36 discards it."
+      "doc": "Return value of gm_HandleAbbitte: 1 when the player carried out the apology, 0 otherwise, 0x60 for a rejected AI request. The caller gm_HandleAbbittePrivilege.c:25,37 discards it."
     },
     {
       "name": "amount",
@@ -125,7 +125,7 @@
         "result = 0"
       ],
       "doc": "An office holder starts an Abbitte (apology).",
-      "src": "gm_HandleAbbitte.c:25"
+      "src": "gm_HandleAbbitte.c:26"
     },
     {
       "from": "branch",
@@ -135,7 +135,7 @@
         "ret = 0x60"
       ],
       "doc": "The AI asked for fewer than 1, more than 9, or more action points than the person has. Nothing is spent and 0x60 is returned, but the only caller, gm_HandleAbbittePrivilege, discards the value and still reports the privilege as used (2 or 10).",
-      "src": "gm_HandleAbbitte.c:39"
+      "src": "gm_HandleAbbitte.c:40"
     },
     {
       "from": "branch",
@@ -150,7 +150,7 @@
         "cm_RequestModifyHealth"
       ],
       "doc": "The AI person apologises: one active crime record (state 1) naming the person as target is removed per point spent, oldest slot first, and witnesses linked to a removed record are told it expired.",
-      "src": "gm_HandleAbbitte.c:42"
+      "src": "gm_HandleAbbitte.c:43"
     },
     {
       "from": "branch",
@@ -160,7 +160,7 @@
         "d2_SetElementValue"
       ],
       "doc": "The player sees the Abbitte form (privillegien\\abbitte) with a slider from 1 to 9 action points.",
-      "src": "gm_HandleAbbitte.c:47"
+      "src": "gm_HandleAbbitte.c:48"
     },
     {
       "from": "dialog",
@@ -177,21 +177,21 @@
         "d2_ShowModalMessageBox"
       ],
       "doc": "The player confirms: the chosen points are spent, up to that many active crime records against the player are removed, and a message box (text 0x1deb) shows how many were removed.",
-      "src": "gm_HandleAbbitte.c:59"
+      "src": "gm_HandleAbbitte.c:60"
     },
     {
       "from": "dialog",
       "to": "closed",
       "event": "cancel",
       "doc": "The player backs out with the cancel button. Nothing is spent.",
-      "src": "gm_HandleAbbitte.c:69"
+      "src": "gm_HandleAbbitte.c:70"
     },
     {
       "from": "dialog",
       "to": "closed",
       "event": "right-click",
       "doc": "A right click closes the dialog like cancel. Nothing is spent.",
-      "src": "gm_HandleAbbitte.c:73"
+      "src": "gm_HandleAbbitte.c:74"
     },
     {
       "from": "closed",
@@ -203,11 +203,11 @@
         "d2_DestroyForm"
       ],
       "doc": "The form is removed and 1 (carried out) or 0 (cancelled) is returned. gm_HandleAbbittePrivilege ignores this value and returns 2 or 10 either way.",
-      "src": "gm_HandleAbbitte.c:77"
+      "src": "gm_HandleAbbitte.c:78"
     }
   ],
   "notes": [
-    "OK with a failing d2_CheckActionBlocker leaves the dialog open (gm_HandleAbbitte.c:61).",
-    "gs_ClearTargetStraftaten (GoldTL 0x004f5e20, RELOC) removes at most `max` records: it walks the 512 crime records in slot order and sends cm_SendRemoveStraftat for each with target_id equal to the actor and state 1, so one point clears one Straftat. Characters of entity type 6 or 7 owned by someone else that hold an evidence link to a removed record get he_NotifyStraftatExpired (gs_ClearTargetStraftaten.c:40-66). It returns the count, which the player's message shows."
+    "OK with a failing d2_CheckActionBlocker leaves the dialog open (gm_HandleAbbitte.c:62).",
+    "gs_ClearTargetStraftaten (GoldTL 0x004f5e20, RELOC) removes at most `max` records: it walks the 512 crime records in slot order and sends cm_SendRemoveStraftat for each with target_id equal to the actor and state 1, so one point clears one Straftat. Characters of entity type 6 or 7 owned by someone else that hold an evidence link to a removed record get he_NotifyStraftatExpired (gs_ClearTargetStraftaten.c:41-67). It returns the count, which the player's message shows."
   ]
 }

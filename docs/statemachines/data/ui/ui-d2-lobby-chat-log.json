@@ -75,7 +75,7 @@
     {
       "id": "reset",
       "label": "d2_ResetTextLog()",
-      "doc": "Called once when d2_RunNetLobbySetup opens the lobby (d2_RunNetLobbySetup.c:103)."
+      "doc": "Called once when d2_RunNetLobbySetup opens the lobby (d2_RunNetLobbySetup.c:109)."
     },
     {
       "id": "append",
@@ -122,7 +122,7 @@
         "write = 0",
         "count = 0"
       ],
-      "src": "d2_ResetTextLog.c:7",
+      "src": "d2_ResetTextLog.c:8",
       "doc": "The ring is emptied; the record contents stay in memory."
     },
     {
@@ -133,7 +133,7 @@
         "write = 1",
         "count = 1"
       ],
-      "src": "lb_AppendChatLog.c:28",
+      "src": "lb_AppendChatLog.c:29",
       "doc": "The first line goes into record 0."
     },
     {
@@ -145,7 +145,7 @@
         "write++",
         "count++"
       ],
-      "src": "lb_AppendChatLog.c:28",
+      "src": "lb_AppendChatLog.c:29",
       "doc": "Another line is stored at the write index."
     },
     {
@@ -157,7 +157,7 @@
         "write = 0",
         "count = 15"
       ],
-      "src": "lb_AppendChatLog.c:29",
+      "src": "lb_AppendChatLog.c:30",
       "doc": "The 15th line fills record 14 and the write index wraps to 0."
     },
     {
@@ -167,14 +167,14 @@
       "actions": [
         "write = write == 14 ? 0 : write + 1"
       ],
-      "src": "lb_AppendChatLog.c:29",
+      "src": "lb_AppendChatLog.c:30",
       "doc": "The oldest line is overwritten and the count stays at 15."
     },
     {
       "from": "empty",
       "to": "empty",
       "event": "first",
-      "src": "d2_GetCurrentTextLogRecord.c:18",
+      "src": "d2_GetCurrentTextLogRecord.c:19",
       "doc": "Returns 0 and leaves the cursor alone."
     },
     {
@@ -184,7 +184,7 @@
       "actions": [
         "cursor = 0"
       ],
-      "src": "d2_GetCurrentTextLogRecord.c:12",
+      "src": "d2_GetCurrentTextLogRecord.c:13",
       "doc": "write - count is 0, so reading starts at record 0, the oldest line."
     },
     {
@@ -194,7 +194,7 @@
       "actions": [
         "cursor = write + 1"
       ],
-      "src": "d2_GetCurrentTextLogRecord.c:14",
+      "src": "d2_GetCurrentTextLogRecord.c:15",
       "doc": "write - 15 is negative, so reading starts one past the write index, which skips the oldest line at the write index. With write 14 the cursor becomes 15, one record past the 15 record array."
     },
     {
@@ -205,7 +205,7 @@
       "actions": [
         "cursor++"
       ],
-      "src": "d2_NextTextLogRecord.c:19",
+      "src": "d2_NextTextLogRecord.c:20",
       "doc": "Moves to the next record and returns it, or returns 0 when the cursor reached the write index."
     },
     {
@@ -216,7 +216,7 @@
       "actions": [
         "cursor = cursor + 1 == 15 ? 0 : cursor + 1"
       ],
-      "src": "d2_NextTextLogRecord.c:19",
+      "src": "d2_NextTextLogRecord.c:20",
       "doc": "Moves to the next record, wrapping from 15 to 0. The stop test runs before the wrap, so with write 0 the cursor passes 15, wraps and returns record 0 as a last line."
     },
     {
@@ -224,7 +224,7 @@
       "to": "*",
       "event": "next",
       "guard": "cursor == write",
-      "src": "d2_NextTextLogRecord.c:16",
+      "src": "d2_NextTextLogRecord.c:17",
       "doc": "The reader has reached the write index and gets 0."
     }
   ],

@@ -223,7 +223,7 @@
         "ret = 0",
         "run_ret = 0"
       ],
-      "src": "ai_StartUseObjectAps.c:35",
+      "src": "ai_StartUseObjectAps.c:37",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -234,7 +234,7 @@
         "ret = 0",
         "run_ret = 0"
       ],
-      "src": "ai_StartUseObjectAps.c:35",
+      "src": "ai_StartUseObjectAps.c:37",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -245,7 +245,7 @@
         "ret = 0",
         "run_ret = 0"
       ],
-      "src": "ai_StartUseObjectAps.c:35",
+      "src": "ai_StartUseObjectAps.c:37",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -256,7 +256,7 @@
         "ret = 0",
         "run_ret = 0"
       ],
-      "src": "ai_StartUseObjectAps.c:35",
+      "src": "ai_StartUseObjectAps.c:37",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -267,7 +267,7 @@
         "ret = 0",
         "run_ret = 0"
       ],
-      "src": "ai_StartUseObjectAps.c:35",
+      "src": "ai_StartUseObjectAps.c:37",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -282,13 +282,13 @@
       "to": "rejected",
       "guard": "busy != 0",
       "returns": "0",
-      "src": "ai_StartUseObjectAps.c:48",
+      "src": "ai_StartUseObjectAps.c:50",
       "doc": "The callback was asked on behalf of another method (non-zero request code), which it does not serve."
     },
     {
       "from": "c-busy",
       "to": "c-slots",
-      "src": "ai_StartUseObjectAps.c:48",
+      "src": "ai_StartUseObjectAps.c:50",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -299,7 +299,7 @@
         "gm_CheckEntityObjectSlots"
       ],
       "returns": "0",
-      "src": "ai_StartUseObjectAps.c:53",
+      "src": "ai_StartUseObjectAps.c:55",
       "doc": "The inventory is full without one of the two objects, or both are blocked, so the method is refused."
     },
     {
@@ -308,7 +308,7 @@
       "calls": [
         "gm_CheckEntityObjectSlots"
       ],
-      "src": "ai_StartUseObjectAps.c:54",
+      "src": "ai_StartUseObjectAps.c:56",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -318,7 +318,7 @@
       "calls": [
         "gm_RandomMod"
       ],
-      "src": "ai_StartUseObjectAps.c:55",
+      "src": "ai_StartUseObjectAps.c:57",
       "doc": "The actor owns none and has a free slot, so it plans to buy one."
     },
     {
@@ -328,14 +328,14 @@
       "calls": [
         "gm_RandomMod"
       ],
-      "src": "ai_StartUseObjectAps.c:74",
+      "src": "ai_StartUseObjectAps.c:76",
       "doc": "The actor owns a usable object and picks one at random."
     },
     {
       "from": "c-own",
       "to": "rejected",
       "returns": "0",
-      "src": "ai_StartUseObjectAps.c:99",
+      "src": "ai_StartUseObjectAps.c:101",
       "doc": "Neither a usable object nor a free slot."
     },
     {
@@ -348,7 +348,7 @@
       "calls": [
         "ai_SelectBestMethod"
       ],
-      "src": "ai_StartUseObjectAps.c:66",
+      "src": "ai_StartUseObjectAps.c:68",
       "doc": "Another method can provide the prerequisite. That method and its request records are returned in place of this one."
     },
     {
@@ -358,7 +358,7 @@
         "ai_SelectBestMethod"
       ],
       "returns": "0",
-      "src": "ai_StartUseObjectAps.c:71",
+      "src": "ai_StartUseObjectAps.c:73",
       "doc": "No method can obtain the missing object right now, so the plan is dropped for this turn."
     },
     {
@@ -370,7 +370,7 @@
       ],
       "returns": "0x1d",
       "doc": "Object 0x15b is used directly.",
-      "src": "ai_StartUseObjectAps.c:95"
+      "src": "ai_StartUseObjectAps.c:97"
     },
     {
       "from": "c-use",
@@ -383,7 +383,7 @@
         "ai_SelectBestMethod"
       ],
       "doc": "Object 0x173 goes through a sub-method with request code 4.",
-      "src": "ai_StartUseObjectAps.c:86"
+      "src": "ai_StartUseObjectAps.c:88"
     },
     {
       "from": "c-use",
@@ -392,7 +392,7 @@
         "ai_SelectBestMethod"
       ],
       "returns": "0",
-      "src": "ai_StartUseObjectAps.c:91",
+      "src": "ai_StartUseObjectAps.c:93",
       "doc": "No method takes the use request for object 0x173."
     },
     {

@@ -96,7 +96,7 @@
         "d2_SetElementEnabled"
       ],
       "doc": "The player picked a skill action in the residence.",
-      "src": "d2_RunDomizilSkillConfirmDialog.c:62"
+      "src": "d2_RunDomizilSkillConfirmDialog.c:63"
     },
     {
       "from": "ask",
@@ -111,21 +111,21 @@
         "cm_SendCopyEntityData"
       ],
       "doc": "The player starts the action. The request asks for 1000 to 2439 minutes of work: the value becomes the countdown of action 0x97 (+0xbc, copied to +0xb8 by he_StartAhmBoostEssence), not a delay before the start. ahm_ConsumeEssenceCapacity can lower it to the remaining essence capacity first.",
-      "src": "d2_RunDomizilSkillConfirmDialog.c:91"
+      "src": "d2_RunDomizilSkillConfirmDialog.c:92"
     },
     {
       "from": "ask",
       "to": "closed",
       "event": "click-no",
       "doc": "The player declines, so the action is not started.",
-      "src": "d2_RunDomizilSkillConfirmDialog.c:103"
+      "src": "d2_RunDomizilSkillConfirmDialog.c:104"
     },
     {
       "from": "ask",
       "to": "closed",
       "event": "right-click",
       "doc": "The player right clicks, which dismisses the dialog.",
-      "src": "d2_RunDomizilSkillConfirmDialog.c:86"
+      "src": "d2_RunDomizilSkillConfirmDialog.c:87"
     }
   ],
   "notes": [

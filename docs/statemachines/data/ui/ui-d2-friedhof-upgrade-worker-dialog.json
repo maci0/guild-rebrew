@@ -153,14 +153,14 @@
         "he_StartHandlungSearch"
       ],
       "doc": "The owner clicks the improve helpers contact.",
-      "src": "d2_RunFriedhofUpgradeWorkerDialog.c:58"
+      "src": "d2_RunFriedhofUpgradeWorkerDialog.c:59"
     },
     {
       "from": "c-pre",
       "to": "refused",
       "guard": "owner_blocked",
       "doc": "The building's master runs the business, so the function returns at once: no message box and no end of the camera mode.",
-      "src": "d2_RunFriedhofUpgradeWorkerDialog.c:59"
+      "src": "d2_RunFriedhofUpgradeWorkerDialog.c:60"
     },
     {
       "from": "c-pre",
@@ -171,7 +171,7 @@
         "d3_EndCameraAndUiMode"
       ],
       "doc": "Wrong season (message 0x413b, skipped when gm_AllEntitiesControllable is set) or an upgrade action 0x8f already runs for this building (message 0x413c). The message is shown and the camera mode ends.",
-      "src": "d2_RunFriedhofUpgradeWorkerDialog.c:62"
+      "src": "d2_RunFriedhofUpgradeWorkerDialog.c:63"
     },
     {
       "from": "c-pre",
@@ -181,7 +181,7 @@
         "d2_InitPlayerBar"
       ],
       "doc": "Owner, season and running action allow it, so the player can pick a helper and a skill to improve.",
-      "src": "d2_RunFriedhofUpgradeWorkerDialog.c:74"
+      "src": "d2_RunFriedhofUpgradeWorkerDialog.c:75"
     },
     {
       "from": "ask",
@@ -192,7 +192,7 @@
         "d2_ShowModalMessageBox"
       ],
       "doc": "No helper is selected; a message asks for one.",
-      "src": "d2_RunFriedhofUpgradeWorkerDialog.c:131"
+      "src": "d2_RunFriedhofUpgradeWorkerDialog.c:132"
     },
     {
       "from": "ask",
@@ -203,7 +203,7 @@
         "d2_ShowModalMessageBox"
       ],
       "doc": "No helper is selected; a message asks for one.",
-      "src": "d2_RunFriedhofUpgradeWorkerDialog.c:131"
+      "src": "d2_RunFriedhofUpgradeWorkerDialog.c:132"
     },
     {
       "from": "ask",
@@ -214,7 +214,7 @@
         "d2_ShowModalMessageBox"
       ],
       "doc": "No helper is selected; a message asks for one.",
-      "src": "d2_RunFriedhofUpgradeWorkerDialog.c:131"
+      "src": "d2_RunFriedhofUpgradeWorkerDialog.c:132"
     },
     {
       "from": "ask",
@@ -228,7 +228,7 @@
         "d2_SendFriedhofUpgradeWorkerCmd"
       ],
       "doc": "The first skill of the helper is raised.",
-      "src": "d2_RunFriedhofUpgradeWorkerDialog.c:133"
+      "src": "d2_RunFriedhofUpgradeWorkerDialog.c:134"
     },
     {
       "from": "ask",
@@ -242,7 +242,7 @@
         "d2_SendFriedhofUpgradeWorkerCmd"
       ],
       "doc": "The second skill of the helper is raised.",
-      "src": "d2_RunFriedhofUpgradeWorkerDialog.c:133"
+      "src": "d2_RunFriedhofUpgradeWorkerDialog.c:134"
     },
     {
       "from": "ask",
@@ -256,14 +256,14 @@
         "d2_SendFriedhofUpgradeWorkerCmd"
       ],
       "doc": "The third skill of the helper is raised.",
-      "src": "d2_RunFriedhofUpgradeWorkerDialog.c:133"
+      "src": "d2_RunFriedhofUpgradeWorkerDialog.c:134"
     },
     {
       "from": "ask",
       "to": "closed",
       "event": "right-click",
       "doc": "The player right clicks, which dismisses the dialog.",
-      "src": "d2_RunFriedhofUpgradeWorkerDialog.c:88"
+      "src": "d2_RunFriedhofUpgradeWorkerDialog.c:89"
     }
   ],
   "notes": [

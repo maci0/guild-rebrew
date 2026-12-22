@@ -123,14 +123,14 @@
       "to": "check",
       "event": "start",
       "doc": "An action entry point is called for a building.",
-      "src": "d2_StartEinbruchTargetSelect.c:33"
+      "src": "d2_StartEinbruchTargetSelect.c:34"
     },
     {
       "from": "check",
       "to": "idle",
       "guard": "blocked || !has_building",
       "doc": "The owner is blocked or no building was given, so nothing opens.",
-      "src": "d2_StartEinbruchTargetSelect.c:33"
+      "src": "d2_StartEinbruchTargetSelect.c:34"
     },
     {
       "from": "check",
@@ -143,7 +143,7 @@
         "d2_ConfirmEinbruch"
       ],
       "doc": "Einbruch: buildings matching filter 0xa07443b4 can be picked, title text 0x19e2, and the pick goes to d2_ConfirmEinbruch.",
-      "src": "d2_StartEinbruchTargetSelect.c:47"
+      "src": "d2_StartEinbruchTargetSelect.c:48"
     },
     {
       "from": "check",
@@ -156,7 +156,7 @@
         "d2_OpenRaubzugDialog"
       ],
       "doc": "Raubzug: buildings matching filter 0xa07443a0 can be picked, title text 0x1a83, and the pick opens d2_OpenRaubzugDialog.",
-      "src": "d2_StartRaubzugTargetSelect.c:43"
+      "src": "d2_StartRaubzugTargetSelect.c:44"
     },
     {
       "from": "check",
@@ -169,7 +169,7 @@
         "d2_ShowThievesGuildSpyDialog"
       ],
       "doc": "Spy from a town watch building (category 0x13): filter 0x90010 without the extra flag, title text 0x19f6 'Which building do you want to scout?', then d2_ShowThievesGuildSpyDialog.",
-      "src": "d2_StartThievesGuildSpyPicker.c:41"
+      "src": "d2_StartThievesGuildSpyPicker.c:42"
     },
     {
       "from": "check",
@@ -182,7 +182,7 @@
         "d2_ShowThievesGuildSpyDialog"
       ],
       "doc": "Spy from another building: filter 0xa7fd43b4 with category 0x20 in the extra word, title text 0x19f6, then d2_ShowThievesGuildSpyDialog.",
-      "src": "d2_StartThievesGuildSpyPicker.c:45"
+      "src": "d2_StartThievesGuildSpyPicker.c:46"
     },
     {
       "from": "check",
@@ -194,7 +194,7 @@
         "d2_SelectBetriebsPruefungTarget"
       ],
       "doc": "Zollkasse: filter 0xa0744300, any size, and the pick goes to d2_SelectBetriebsPruefungTarget (business audit target).",
-      "src": "d2_StartZollkasseTargetSelect.c:33"
+      "src": "d2_StartZollkasseTargetSelect.c:34"
     },
     {
       "from": "check",
@@ -205,13 +205,13 @@
         "d2_ConfirmGrabpflege"
       ],
       "doc": "Grabpflege: the graveyard picker opens in mode 1 and the pick goes to d2_ConfirmGrabpflege.",
-      "src": "d2_StartGrabpflege.c:21"
+      "src": "d2_StartGrabpflege.c:22"
     },
     {
       "from": "check",
       "to": "idle",
       "doc": "Unknown action value: nothing opens.",
-      "src": "d2_StartEinbruchTargetSelect.c:33"
+      "src": "d2_StartEinbruchTargetSelect.c:34"
     },
     {
       "from": "city-map",
@@ -222,7 +222,7 @@
         "sv_ClearObjectSelection"
       ],
       "doc": "The HUD is restored and the object selection is cleared.",
-      "src": "d2_StartEinbruchTargetSelect.c:48"
+      "src": "d2_StartEinbruchTargetSelect.c:49"
     },
     {
       "from": "graveyard",
@@ -232,7 +232,7 @@
         "d3_EndCameraAndUiMode"
       ],
       "doc": "Camera and UI mode are ended.",
-      "src": "d2_StartGrabpflege.c:28"
+      "src": "d2_StartGrabpflege.c:29"
     }
   ],
   "notes": [

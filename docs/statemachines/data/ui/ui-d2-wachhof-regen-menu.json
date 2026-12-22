@@ -81,21 +81,21 @@
         "d2_RunWorkerTrainingDialog"
       ],
       "doc": "The player clicked ob_ZIELSCHEIBE, contact_NACHT or contact_REGENERATION while it is offered, so the game opens d2_RunWorkerTrainingDialog on top of the room view.",
-      "src": "d2_RunWachhofRegenMenu.c:37"
+      "src": "d2_RunWachhofRegenMenu.c:38"
     },
     {
       "from": "in-any",
       "to": "idle",
       "event": "returned",
       "doc": "That screen has closed and the room hotspots react to clicks again.",
-      "src": "d2_RunWachhofRegenMenu.c:37"
+      "src": "d2_RunWachhofRegenMenu.c:38"
     },
     {
       "from": "idle",
       "to": "closed",
       "event": "exit",
       "doc": "The frame loop reports that the room view is finished, for example because the player walked out or another screen took over.",
-      "src": "d2_RunWachhofRegenMenu.c:29"
+      "src": "d2_RunWachhofRegenMenu.c:30"
     }
   ]
 }

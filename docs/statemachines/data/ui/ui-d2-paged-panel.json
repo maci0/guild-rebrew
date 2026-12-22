@@ -97,7 +97,7 @@
         "d2_RenderFormToTextures"
       ],
       "doc": "The left page is rendered to its texture and the toggle flips.",
-      "src": "d2_UpdatePagedPanel.c:41"
+      "src": "d2_UpdatePagedPanel.c:42"
     },
     {
       "from": "right-next",
@@ -108,7 +108,7 @@
         "d2_RenderFormToTextures"
       ],
       "doc": "The right page is rendered, if it exists, and the toggle flips.",
-      "src": "d2_UpdatePagedPanel.c:41"
+      "src": "d2_UpdatePagedPanel.c:42"
     },
     {
       "from": "*",
@@ -126,14 +126,14 @@
         "sb_PlayVoice"
       ],
       "doc": "The player leafs back: finished turn animations and a backward turn that is still playing are removed, then the page turns with its sound and the previous pair is shown. A quick second click back therefore cuts the running back turn short.",
-      "src": "d2_TurnBookPages.c:158"
+      "src": "d2_TurnBookPages.c:159"
     },
     {
       "from": "*",
       "to": "*",
       "event": "click-back",
       "doc": "The book is at its first pair or a forward turn is still playing, so the click does nothing.",
-      "src": "d2_TurnBookPages.c:143"
+      "src": "d2_TurnBookPages.c:144"
     },
     {
       "from": "*",
@@ -151,19 +151,19 @@
         "sb_PlayVoice"
       ],
       "doc": "The player leafs forward: the page turns with its sound and the next pair is shown.",
-      "src": "d2_TurnBookPages.c:188"
+      "src": "d2_TurnBookPages.c:189"
     },
     {
       "from": "*",
       "to": "*",
       "event": "click-forward",
       "doc": "The book is at its last pair or a turn in either direction is still playing, so the click does nothing.",
-      "src": "d2_TurnBookPages.c:139"
+      "src": "d2_TurnBookPages.c:140"
     }
   ],
   "notes": [
     "The page turn clicks are handled inside the same update call and do not change the render toggle.",
     "The toggle is one global byte shared by all paged panels.",
-    "An unfinished turn animation blocks a forward turn (d2_TurnBookPages.c:150-153, 159-160, 165-168) and blocks a backward turn only when it is a forward animation: an unfinished backward animation is removed for a backward turn (line 158-162) and the new turn starts. Finished animations are removed first. While turning, up to five neighbouring pages keep their textures bound."
+    "An unfinished turn animation blocks a forward turn (d2_TurnBookPages.c:151-154, 160-161, 166-169) and blocks a backward turn only when it is a forward animation: an unfinished backward animation is removed for a backward turn (line 158-162) and the new turn starts. Finished animations are removed first. While turning, up to five neighbouring pages keep their textures bound."
   ]
 }

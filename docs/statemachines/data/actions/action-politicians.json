@@ -121,7 +121,7 @@
       "to": "day",
       "event": "tick",
       "guard": "suspended || cmd_pending",
-      "src": "he_RunPoliticians.c:29",
+      "src": "he_RunPoliticians.c:30",
       "doc": "The action is on hold (hold flag set, or its last command has not been confirmed yet), so nothing happens this tick. What sets the hold flag was not traced."
     },
     {
@@ -129,7 +129,7 @@
       "to": "evening",
       "event": "tick",
       "guard": "suspended || cmd_pending",
-      "src": "he_RunPoliticians.c:29",
+      "src": "he_RunPoliticians.c:30",
       "doc": "The action is on hold (hold flag set, or its last command has not been confirmed yet), so nothing happens this tick. What sets the hold flag was not traced."
     },
     {
@@ -145,7 +145,7 @@
         "he_ReturnPoliticianFromJob",
         "cm_SendSetHE"
       ],
-      "src": "he_RunPoliticians.c:40",
+      "src": "he_RunPoliticians.c:41",
       "doc": "The working day is over. The politicians are called back, and some are still on the way."
     },
     {
@@ -161,7 +161,7 @@
         "cm_SendSetHE"
       ],
       "doc": "The working day is over and no politician is out, so the simulation rests until the next day. Hour = 0 and day (f_52) + 1.",
-      "src": "he_RunPoliticians.c:48"
+      "src": "he_RunPoliticians.c:49"
     },
     {
       "from": "day",
@@ -178,7 +178,7 @@
         "cm_SendSetHE"
       ],
       "doc": "The count of slots with flag 1 is passed to he_TryDispatchNpcAction; the first slot that yields a command stops the loop and its id becomes pending_command_id.",
-      "src": "he_RunPoliticians.c:66"
+      "src": "he_RunPoliticians.c:67"
     },
     {
       "from": "evening",
@@ -192,7 +192,7 @@
         "he_ReturnPoliticianFromJob",
         "cm_SendSetHE"
       ],
-      "src": "he_RunPoliticians.c:40",
+      "src": "he_RunPoliticians.c:41",
       "doc": "Some politicians are still on their way back, so the action keeps calling them in."
     },
     {
@@ -208,7 +208,7 @@
         "cm_SendSetHE"
       ],
       "doc": "The last politicians have come back, so the simulation rests until the next day. Hour = 0 and day (f_52) + 1.",
-      "src": "he_RunPoliticians.c:48"
+      "src": "he_RunPoliticians.c:49"
     },
     {
       "from": "evening",
@@ -222,7 +222,7 @@
         "he_TryDispatchNpcAction",
         "cm_SendSetHE"
       ],
-      "src": "he_RunPoliticians.c:66",
+      "src": "he_RunPoliticians.c:67",
       "doc": "The due hour is before 17:00 again, so the normal daytime simulation of the politicians resumes."
     },
     {
@@ -232,21 +232,21 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunPoliticians.c:76",
+      "src": "he_RunPoliticians.c:77",
       "doc": "The ended action is cleaned up and its record is released."
     },
     {
       "from": "day",
       "to": "cancelled",
       "event": "cancel",
-      "src": "he_RunPoliticians.c:28",
+      "src": "he_RunPoliticians.c:29",
       "doc": "Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action."
     },
     {
       "from": "evening",
       "to": "cancelled",
       "event": "cancel",
-      "src": "he_RunPoliticians.c:28",
+      "src": "he_RunPoliticians.c:29",
       "doc": "Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action."
     }
   ],

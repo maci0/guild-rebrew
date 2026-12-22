@@ -159,7 +159,7 @@
         "gm_AddTime"
       ],
       "doc": "Cemetery closed: store now in +0xbc, push +0x52 by 5 and return.",
-      "src": "he_RunGrabpflege.c:70"
+      "src": "he_RunGrabpflege.c:71"
     },
     {
       "from": "s0",
@@ -170,7 +170,7 @@
         "he_FreeAction"
       ],
       "doc": "The record has no house or no owner, so it is freed at once. Why such a record would exist is not clear from the code.",
-      "src": "he_RunGrabpflege.c:76"
+      "src": "he_RunGrabpflege.c:77"
     },
     {
       "from": "s0",
@@ -185,7 +185,7 @@
         "he_FreeAction"
       ],
       "doc": "The gravedigger is gone, but the care already given still counts for the grave. action_state = -1 (line 83), book the collected care, free without a message.",
-      "src": "he_RunGrabpflege.c:122"
+      "src": "he_RunGrabpflege.c:123"
     },
     {
       "from": "s0",
@@ -197,7 +197,7 @@
         "he_FreeAction"
       ],
       "doc": "The grave is gone, or the gravedigger is gone before any care was given, so nothing is gained. action_state = -1 at lines 83, 87 or 91. Release the worker if it exists, free.",
-      "src": "he_RunGrabpflege.c:147"
+      "src": "he_RunGrabpflege.c:148"
     },
     {
       "from": "s0",
@@ -215,7 +215,7 @@
         "gm_AddTime"
       ],
       "doc": "The gravedigger tends the grave and its condition improves a little. Add care, schedule the next call 5 minutes later, store now in +0xbc.",
-      "src": "he_RunGrabpflege.c:100"
+      "src": "he_RunGrabpflege.c:101"
     },
     {
       "from": "s0",
@@ -237,7 +237,7 @@
         "he_FreeAction"
       ],
       "doc": "The work on the grave is finished and the house is told. The time budget is used up (line 106) or the grave is full (line 109): action_state = -1, then the end block books the care when it is above 0, informs the house, releases the worker and frees.",
-      "src": "he_RunGrabpflege.c:106"
+      "src": "he_RunGrabpflege.c:107"
     },
     {
       "from": "ending",
@@ -254,18 +254,18 @@
         "he_FreeAction"
       ],
       "doc": "External -1 or -2: the opening hours test is skipped; the end block runs as above.",
-      "src": "he_RunGrabpflege.c:147"
+      "src": "he_RunGrabpflege.c:148"
     },
     {
       "from": "s0",
       "to": "ending",
       "event": "cancel",
       "doc": "The grave care is broken off from outside. Other code writes -1 or -2; the next call still books the care given so far.",
-      "src": "he_RunGrabpflege.c:69"
+      "src": "he_RunGrabpflege.c:70"
     }
   ],
   "notes": [
-    "The function keeps going after a failed building search: gv_GetSlotEntry at he_RunGrabpflege.c:89 dereferences the null building pointer. The machine folds building and slot into grave_found.",
+    "The function keeps going after a failed building search: gv_GetSlotEntry at he_RunGrabpflege.c:90 dereferences the null building pointer. The machine folds building and slot into grave_found.",
     "he_StartGrabpflege frees the record at once when the worker or the building is missing.",
     "he_HasActiveGrabpflege scans active kind 0x8d actions for the same grave (+0xb0, +0xb4) and is the duplicate check used before a new action starts; it does not change state.",
     "action_state values below -2 or above 0 make the call return after the per-call checks (lines 112 to 117).",

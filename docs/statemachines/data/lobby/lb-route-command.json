@@ -123,7 +123,7 @@
       "to": "route",
       "event": "request",
       "doc": "A player has written a chat line.",
-      "src": "lobbycommands.c:474"
+      "src": "lobbycommands.c:475"
     },
     {
       "from": "route",
@@ -134,7 +134,7 @@
         "recipients = 0"
       ],
       "doc": "The sender is in no state to make lobby requests: it has not joined yet or the game already runs. The server logs 'invalid client state' and answers with a refusal (packet type 2).",
-      "src": "lobbycommands.c:476"
+      "src": "lobbycommands.c:477"
     },
     {
       "from": "route",
@@ -147,8 +147,8 @@
       "calls": [
         "srv_PutConnSCommand"
       ],
-      "doc": "The message names a player id that a connection slot holds. It goes to that slot, and a copy returns to the sender so the sender sees its own line, unless the sender named itself (lobbycommands.c:481-496). The slot's state flags are not checked.",
-      "src": "lobbycommands.c:486"
+      "doc": "The message names a player id that a connection slot holds. It goes to that slot, and a copy returns to the sender so the sender sees its own line, unless the sender named itself (lobbycommands.c:482-497). The slot's state flags are not checked.",
+      "src": "lobbycommands.c:487"
     },
     {
       "from": "route",
@@ -159,7 +159,7 @@
         "recipients = 0"
       ],
       "doc": "No connection slot holds the named id.",
-      "src": "lobbycommands.c:497"
+      "src": "lobbycommands.c:498"
     },
     {
       "from": "route",
@@ -172,33 +172,33 @@
         "srv_PutConnSCommand"
       ],
       "doc": "No target: the line is sent to everybody in the lobby.",
-      "src": "lobbycommands.c:500"
+      "src": "lobbycommands.c:501"
     },
     {
       "from": "whisper",
       "to": "idle",
       "event": "return",
       "doc": "The server is done with this lobby request and returns to reading the player's socket.",
-      "src": "lobbycommands.c:496"
+      "src": "lobbycommands.c:497"
     },
     {
       "from": "broadcast",
       "to": "idle",
       "event": "return",
       "doc": "The server is done with this lobby request and returns to reading the player's socket.",
-      "src": "lobbycommands.c:513"
+      "src": "lobbycommands.c:514"
     },
     {
       "from": "refused",
       "to": "idle",
       "event": "return",
       "doc": "The server is done with this lobby request and returns to reading the player's socket.",
-      "src": "lobbycommands.c:498"
+      "src": "lobbycommands.c:499"
     }
   ],
   "notes": [
     "The function is named cm_RouteCommand but lives in lobbycommands.c and only serves lobby request 6. It is not the game command dispatcher; that is documented in the commands slice (cm-command-dispatch).",
-    "That the payload is chat text follows from the client side: d3_ApplyLobbySceneUpdate case 6 passes it to lb_AppendChatLog (d3_ApplyLobbySceneUpdate.c:84-86). The server does not look at the text.",
-    "A player who whispers to itself receives the line once (lobbycommands.c:489-491)."
+    "That the payload is chat text follows from the client side: d3_ApplyLobbySceneUpdate case 6 passes it to lb_AppendChatLog (d3_ApplyLobbySceneUpdate.c:85-87). The server does not look at the text.",
+    "A player who whispers to itself receives the line once (lobbycommands.c:490-492)."
   ]
 }

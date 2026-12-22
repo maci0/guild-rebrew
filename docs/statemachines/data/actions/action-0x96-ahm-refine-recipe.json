@@ -128,7 +128,7 @@
         "d3snd_PlayWorkerOrderVoice"
       ],
       "doc": "The alchemist goes to the lab and starts to improve a recipe already known. Stores the result and duration, stamps the time and attaches the record to the alchemist with he_AssignActionSlot.",
-      "src": "he_StartAhmRefineRecipe.c:31"
+      "src": "he_StartAhmRefineRecipe.c:32"
     },
     {
       "from": "created",
@@ -140,7 +140,7 @@
         "ahm_CalcResearchStep",
         "he_FreeAction"
       ],
-      "src": "he_StartAhmRefineRecipe.c:43",
+      "src": "he_StartAhmRefineRecipe.c:44",
       "doc": "The alchemist is missing, the recipe key +0xb0 has no prototype, or the research step is not positive, so the research order is dropped at once."
     },
     {
@@ -148,7 +148,7 @@
       "to": "sm2",
       "event": "tick",
       "guard": "!valid",
-      "src": "he_RunAhmRefineRecipe.c:35",
+      "src": "he_RunAhmRefineRecipe.c:36",
       "doc": "The alchemist left the profession or the subject of the research disappeared. The order is abandoned."
     },
     {
@@ -156,7 +156,7 @@
       "to": "sm2",
       "event": "tick",
       "guard": "!valid",
-      "src": "he_RunAhmRefineRecipe.c:35",
+      "src": "he_RunAhmRefineRecipe.c:36",
       "doc": "The alchemist left the profession or the subject of the research disappeared before the result was applied. The work is lost."
     },
     {
@@ -165,7 +165,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunAhmRefineRecipe.c:76",
+      "src": "he_RunAhmRefineRecipe.c:77",
       "doc": "The abandoned order is removed in the same handler call."
     },
     {
@@ -177,7 +177,7 @@
         "gm_AddTime"
       ],
       "doc": "Closed: restamp and retry in 1 hour.",
-      "src": "he_RunAhmRefineRecipe.c:73"
+      "src": "he_RunAhmRefineRecipe.c:74"
     },
     {
       "from": "s1",
@@ -187,7 +187,7 @@
       "calls": [
         "gm_AddTime"
       ],
-      "src": "he_RunAhmRefineRecipe.c:73",
+      "src": "he_RunAhmRefineRecipe.c:74",
       "doc": "The work is finished but the lab is closed. The result is handed over when it opens again."
     },
     {
@@ -199,7 +199,7 @@
         "gm_AddTime"
       ],
       "doc": "Restamp and retry in 15 minutes.",
-      "src": "he_RunAhmRefineRecipe.c:42"
+      "src": "he_RunAhmRefineRecipe.c:43"
     },
     {
       "from": "s1",
@@ -210,7 +210,7 @@
         "gm_AddTime"
       ],
       "doc": "Restamp and retry in 15 minutes.",
-      "src": "he_RunAhmRefineRecipe.c:42"
+      "src": "he_RunAhmRefineRecipe.c:43"
     },
     {
       "from": "s1",
@@ -227,7 +227,7 @@
         "he_FreeAction"
       ],
       "doc": "Notify the owner, apply the result, detach the alchemist, free.",
-      "src": "he_RunAhmRefineRecipe.c:57"
+      "src": "he_RunAhmRefineRecipe.c:58"
     },
     {
       "from": "s0",
@@ -241,7 +241,7 @@
         "gm_GetElapsedMinutes",
         "gm_AddTime"
       ],
-      "src": "he_RunAhmRefineRecipe.c:68",
+      "src": "he_RunAhmRefineRecipe.c:69",
       "doc": "The last minutes of work are done. The result will be applied on the next dispatch."
     },
     {
@@ -255,7 +255,7 @@
         "gm_GetElapsedMinutes",
         "gm_AddTime"
       ],
-      "src": "he_RunAhmRefineRecipe.c:63",
+      "src": "he_RunAhmRefineRecipe.c:64",
       "doc": "Five more minutes of lab work are counted off the remaining time."
     }
   ],

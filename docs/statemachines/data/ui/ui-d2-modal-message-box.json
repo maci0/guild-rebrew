@@ -115,7 +115,7 @@
     "d2_SelectRadioGroup",
     "d2_AddWindowValueGauge"
    ],
-   "src": "d2_ShowModalMessageBox.c:84",
+   "src": "d2_ShowModalMessageBox.c:80",
    "doc": "A message or question is put in front of the player and the game waits for the answer."
   },
   {
@@ -124,7 +124,7 @@
    "event": "call",
    "guard": "locked",
    "doc": "Only reachable from code that runs inside the box frame loop.",
-   "src": "d2_ShowModalMessageBox.c:66"
+   "src": "d2_ShowModalMessageBox.c:62"
   },
   {
    "from": "open",
@@ -138,7 +138,7 @@
     "d2_ClearRadioGroup",
     "d2_DestroyForm"
    ],
-   "src": "d2_ShowModalMessageBox.c:120",
+   "src": "d2_ShowModalMessageBox.c:116",
    "doc": "The player confirms. The caller gets the chosen button number, so any nonzero value means yes."
   },
   {
@@ -153,7 +153,7 @@
     "d2_ClearRadioGroup",
     "d2_DestroyForm"
    ],
-   "src": "d2_ShowModalMessageBox.c:124",
+   "src": "d2_ShowModalMessageBox.c:120",
    "doc": "The player cancels with the cancel button or Escape; the caller gets 0, meaning no."
   },
   {
@@ -168,7 +168,7 @@
     "d2_DestroyForm"
    ],
    "doc": "The result keeps its value, 0 unless a button fired in the same frame.",
-   "src": "d2_ShowModalMessageBox.c:128"
+   "src": "d2_ShowModalMessageBox.c:124"
   },
   {
    "from": "open",
@@ -182,7 +182,7 @@
     "d2_ClearRadioGroup",
     "d2_DestroyForm"
    ],
-   "src": "d2_ShowModalMessageBox.c:134",
+   "src": "d2_ShowModalMessageBox.c:130",
    "doc": "The box was opened with the auto close flag and its 500 game ticks are over, so it disappears by itself."
   }
  ],

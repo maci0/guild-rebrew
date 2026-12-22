@@ -145,7 +145,7 @@
         "he_FreeAction"
       ],
       "doc": "No mission selected: the action is freed in any state.",
-      "src": "he_RunMissionCheck.c:42"
+      "src": "he_RunMissionCheck.c:41"
     },
     {
       "from": "s0",
@@ -158,7 +158,7 @@
       "calls": [
         "gm_AddTime"
       ],
-      "src": "he_RunMissionCheck.c:53",
+      "src": "he_RunMissionCheck.c:52",
       "doc": "The house has no mission job right now. The check is tried again in 30 minutes."
     },
     {
@@ -172,7 +172,7 @@
       "calls": [
         "gm_AddTime"
       ],
-      "src": "he_RunMissionCheck.c:53",
+      "src": "he_RunMissionCheck.c:52",
       "doc": "The house has no mission job right now. The check is tried again in 30 minutes."
     },
     {
@@ -186,7 +186,7 @@
       "calls": [
         "gm_AddTime"
       ],
-      "src": "he_RunMissionCheck.c:53",
+      "src": "he_RunMissionCheck.c:52",
       "doc": "The house has no mission job right now. The check is tried again in 30 minutes."
     },
     {
@@ -201,7 +201,7 @@
         "gm_AddTime"
       ],
       "doc": "The job lookup runs before the state switch, so a cancelled action without a job is not freed.",
-      "src": "he_RunMissionCheck.c:53"
+      "src": "he_RunMissionCheck.c:52"
     },
     {
       "from": "s0",
@@ -216,7 +216,7 @@
         "gm_CheckMissionCondition",
         "gm_AddTime"
       ],
-      "src": "he_RunMissionCheck.c:62",
+      "src": "he_RunMissionCheck.c:61",
       "doc": "The house has just fulfilled its mission condition. The job is marked so the result can be announced."
     },
     {
@@ -229,7 +229,7 @@
       "calls": [
         "gm_AddTime"
       ],
-      "src": "he_RunMissionCheck.c:65",
+      "src": "he_RunMissionCheck.c:64",
       "doc": "The mission condition is not fulfilled yet (or it is too late in the day). The action looks again in 10 minutes."
     },
     {
@@ -245,7 +245,7 @@
         "cm_RequestSysMessage"
       ],
       "doc": "The house has met its mission condition and the result is now announced. cm_RequestSysMessage(8, {job entity}) is sent and its command id stored in +0xac.",
-      "src": "he_RunMissionCheck.c:73"
+      "src": "he_RunMissionCheck.c:72"
     },
     {
       "from": "s1",
@@ -258,7 +258,7 @@
         "gm_AddTime"
       ],
       "doc": "The mission result cannot be announced yet, because it is 22:00 or later or another mission message is active. The next try is 1 hour and 1 minute later (1 minute is added first, then 1 hour).",
-      "src": "he_RunMissionCheck.c:77"
+      "src": "he_RunMissionCheck.c:76"
     },
     {
       "from": "s2",
@@ -272,7 +272,7 @@
         "cm_GetCommandStatus",
         "gm_AddTime"
       ],
-      "src": "he_RunMissionCheck.c:82",
+      "src": "he_RunMissionCheck.c:81",
       "doc": "The result message has not been handled yet. The action asks again in a minute."
     },
     {
@@ -288,7 +288,7 @@
         "gm_AddTime"
       ],
       "doc": "Status 1: back to watching, next check 24 hours later.",
-      "src": "he_RunMissionCheck.c:86"
+      "src": "he_RunMissionCheck.c:85"
     },
     {
       "from": "s2",
@@ -302,7 +302,7 @@
         "gm_AddTime"
       ],
       "doc": "Any other status: retry the message in 30 minutes.",
-      "src": "he_RunMissionCheck.c:90"
+      "src": "he_RunMissionCheck.c:89"
     },
     {
       "from": "cancelled",
@@ -311,28 +311,28 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunMissionCheck.c:93",
+      "src": "he_RunMissionCheck.c:92",
       "doc": "The ended action is cleaned up and its record is released."
     },
     {
       "from": "s0",
       "to": "cancelled",
       "event": "cancel",
-      "src": "he_RunMissionCheck.c:93",
+      "src": "he_RunMissionCheck.c:92",
       "doc": "Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action."
     },
     {
       "from": "s1",
       "to": "cancelled",
       "event": "cancel",
-      "src": "he_RunMissionCheck.c:93",
+      "src": "he_RunMissionCheck.c:92",
       "doc": "Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action."
     },
     {
       "from": "s2",
       "to": "cancelled",
       "event": "cancel",
-      "src": "he_RunMissionCheck.c:93",
+      "src": "he_RunMissionCheck.c:92",
       "doc": "Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action."
     }
   ],

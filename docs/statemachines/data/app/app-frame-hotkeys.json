@@ -195,7 +195,7 @@
         "d2_RunPauseOptionsMenu"
       ],
       "doc": "Esc opens the pause and options menu; the sound is turned down while it is open.",
-      "src": "main_RunFrameLoop.c:483"
+      "src": "main_RunFrameLoop.c:614"
     },
     {
       "from": "idle",
@@ -206,7 +206,7 @@
         "d2_RunChatConsole"
       ],
       "doc": "Enter opens the chat console, only in a network game and when no text field has the focus.",
-      "src": "main_RunFrameLoop.c:496"
+      "src": "main_RunFrameLoop.c:627"
     },
     {
       "from": "idle",
@@ -218,7 +218,7 @@
         "main_ExitToFrameHandler"
       ],
       "doc": "End (or a click on the HUD clock) ends the round or starts the fast-forward. Not available in network games, and ignored while the fast-forward dialog is already open (main_AdvanceDialogActive).",
-      "src": "main_RunFrameLoop.c:500"
+      "src": "main_RunFrameLoop.c:635"
     },
     {
       "from": "idle",
@@ -229,7 +229,7 @@
         "d2_PauseGameLoop"
       ],
       "doc": "Space pauses a single player game, unless the pause menu is already open.",
-      "src": "main_RunFrameLoop.c:513"
+      "src": "main_RunFrameLoop.c:648"
     },
     {
       "from": "idle",
@@ -275,7 +275,7 @@
         "d2_FocusBookmarkSlot"
       ],
       "doc": "F12 shows the list of building shortcuts.",
-      "src": "main_ProcessGameHotkeys.c:21"
+      "src": "main_ProcessGameHotkeys.c:22"
     },
     {
       "from": "idle",
@@ -287,35 +287,35 @@
         "d2_SaveBookmarkSlot"
       ],
       "doc": "Any other key is tried as a camera bookmark: it jumps to the stored view, or stores the view when Shift is held.",
-      "src": "main_ProcessGameHotkeys.c:24"
+      "src": "main_ProcessGameHotkeys.c:25"
     },
     {
       "from": "pause-menu",
       "to": "idle",
       "event": "done",
       "doc": "The pause menu closed; the previous volume is restored.",
-      "src": "main_RunFrameLoop.c:490"
+      "src": "main_RunFrameLoop.c:621"
     },
     {
       "from": "chat",
       "to": "idle",
       "event": "done",
       "doc": "The chat line has closed and keys work as shortcuts again.",
-      "src": "main_RunFrameLoop.c:497"
+      "src": "main_RunFrameLoop.c:631"
     },
     {
       "from": "end-round",
       "to": "idle",
       "event": "done",
       "doc": "The round end was requested or the fast-forward dialog closed.",
-      "src": "main_RunFrameLoop.c:510"
+      "src": "main_RunFrameLoop.c:645"
     },
     {
       "from": "pause",
       "to": "idle",
       "event": "done",
       "doc": "The player resumed the game.",
-      "src": "main_RunFrameLoop.c:515"
+      "src": "main_RunFrameLoop.c:650"
     },
     {
       "from": "screenshot",
@@ -343,14 +343,14 @@
       "to": "idle",
       "event": "done",
       "doc": "The shortcut list was closed.",
-      "src": "main_ProcessGameHotkeys.c:22"
+      "src": "main_ProcessGameHotkeys.c:23"
     },
     {
       "from": "bookmark",
       "to": "idle",
       "event": "done",
       "doc": "The bookmark was applied or stored.",
-      "src": "main_ProcessGameHotkeys.c:31"
+      "src": "main_ProcessGameHotkeys.c:32"
     }
   ],
   "notes": [

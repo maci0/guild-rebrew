@@ -152,7 +152,7 @@
       ],
       "returns": "0",
       "doc": "The character has not planned to use an office power: the first order is not of kind 0x10. Nothing happens and the routine returns 0.",
-      "src": "ai_ExecuteAmtAction.c:29"
+      "src": "ai_ExecuteAmtAction.c:30"
     },
     {
       "from": "*",
@@ -169,7 +169,7 @@
       ],
       "returns": "0",
       "doc": "A blackmailer (f_1c8 bit 0x100) wants to use the office of its victim (variant 4), but the blackmail action (0x45, HE_ERPRESSUNG) that names the victim was not found.",
-      "src": "ai_ExecuteAmtAction.c:40"
+      "src": "ai_ExecuteAmtAction.c:41"
     },
     {
       "from": "*",
@@ -185,7 +185,7 @@
       ],
       "returns": "1",
       "doc": "Office actions 0x13 and 0x14 take two values from the second order. The game accepts the action.",
-      "src": "ai_ExecuteAmtAction.c:50"
+      "src": "ai_ExecuteAmtAction.c:51"
     },
     {
       "from": "*",
@@ -201,7 +201,7 @@
       ],
       "returns": "0",
       "doc": "Office actions 0x13 and 0x14 take two values from the second order. The game blocks it (result bits 0x60).",
-      "src": "ai_ExecuteAmtAction.c:86"
+      "src": "ai_ExecuteAmtAction.c:87"
     },
     {
       "from": "*",
@@ -217,7 +217,7 @@
       ],
       "returns": "1",
       "doc": "Office action 0x1c takes a target and a value. The game accepts the action.",
-      "src": "ai_ExecuteAmtAction.c:54"
+      "src": "ai_ExecuteAmtAction.c:55"
     },
     {
       "from": "*",
@@ -233,7 +233,7 @@
       ],
       "returns": "0",
       "doc": "Office action 0x1c takes a target and a value. The game blocks it (result bits 0x60).",
-      "src": "ai_ExecuteAmtAction.c:86"
+      "src": "ai_ExecuteAmtAction.c:87"
     },
     {
       "from": "*",
@@ -249,7 +249,7 @@
       ],
       "returns": "1",
       "doc": "These office actions take one target from the second order. The game accepts the action.",
-      "src": "ai_ExecuteAmtAction.c:58"
+      "src": "ai_ExecuteAmtAction.c:59"
     },
     {
       "from": "*",
@@ -265,7 +265,7 @@
       ],
       "returns": "0",
       "doc": "These office actions take one target from the second order. The game blocks it (result bits 0x60).",
-      "src": "ai_ExecuteAmtAction.c:86"
+      "src": "ai_ExecuteAmtAction.c:87"
     },
     {
       "from": "*",
@@ -281,7 +281,7 @@
       ],
       "returns": "1",
       "doc": "These office actions take two targets. The game accepts the action.",
-      "src": "ai_ExecuteAmtAction.c:63"
+      "src": "ai_ExecuteAmtAction.c:64"
     },
     {
       "from": "*",
@@ -297,7 +297,7 @@
       ],
       "returns": "0",
       "doc": "These office actions take two targets. The game blocks it (result bits 0x60).",
-      "src": "ai_ExecuteAmtAction.c:86"
+      "src": "ai_ExecuteAmtAction.c:87"
     },
     {
       "from": "*",
@@ -313,7 +313,7 @@
       ],
       "returns": "1",
       "doc": "Office action 0x2b takes its value from the first order itself. The game accepts the action.",
-      "src": "ai_ExecuteAmtAction.c:67"
+      "src": "ai_ExecuteAmtAction.c:68"
     },
     {
       "from": "*",
@@ -329,7 +329,7 @@
       ],
       "returns": "0",
       "doc": "Office action 0x2b takes its value from the first order itself. The game blocks it (result bits 0x60).",
-      "src": "ai_ExecuteAmtAction.c:86"
+      "src": "ai_ExecuteAmtAction.c:87"
     },
     {
       "from": "*",
@@ -345,7 +345,7 @@
       ],
       "returns": "1",
       "doc": "These office actions need no argument. The game accepts the action.",
-      "src": "ai_ExecuteAmtAction.c:82"
+      "src": "ai_ExecuteAmtAction.c:83"
     },
     {
       "from": "*",
@@ -361,7 +361,7 @@
       ],
       "returns": "0",
       "doc": "These office actions need no argument. The game blocks it (result bits 0x60).",
-      "src": "ai_ExecuteAmtAction.c:86"
+      "src": "ai_ExecuteAmtAction.c:87"
     },
     {
       "from": "*",
@@ -373,7 +373,7 @@
       ],
       "returns": "0",
       "doc": "The action number is not one the AI knows how to fill in.",
-      "src": "ai_ExecuteAmtAction.c:84"
+      "src": "ai_ExecuteAmtAction.c:85"
     }
   ],
   "notes": [

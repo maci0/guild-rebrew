@@ -38,12 +38,12 @@
     {
       "id": "mark",
       "label": "d2_MarkDialogFormControls(1)",
-      "doc": "Called from dialog_5e3b.c:49, d2_UpdateProgressOverlay.c:106 and d2_RunTownViewFadeIn.c:29."
+      "doc": "Called from dialog_5e3b.c:49, d2_UpdateProgressOverlay.c:104 and d2_RunTownViewFadeIn.c:30."
     },
     {
       "id": "restore",
       "label": "d2_MarkDialogFormControls(0)",
-      "doc": "Called from d2_UpdateProgressOverlay.c:129, d2_RestoreHudAfterPause.c:46 and d2_RunTownViewReturn.c:38."
+      "doc": "Called from d2_UpdateProgressOverlay.c:127, d2_RestoreHudAfterPause.c:46 and d2_RunTownViewReturn.c:39."
     }
   ],
   "initial": "none",
@@ -74,7 +74,7 @@
       "actions": [
         "marked = visible_controls"
       ],
-      "src": "d2_MarkDialogFormControls.c:90",
+      "src": "d2_MarkDialogFormControls.c:91",
       "doc": "The list is restarted and every matching control is hidden and remembered. Controls that were already hidden are not remembered, so a restore leaves them hidden."
     },
     {
@@ -85,28 +85,28 @@
       "actions": [
         "marked = 0"
       ],
-      "src": "d2_MarkDialogFormControls.c:90",
+      "src": "d2_MarkDialogFormControls.c:91",
       "doc": "No form control is visible; the list is emptied. A second mark before a restore also ends here when the first mark hid everything, which drops the ids the first mark remembered."
     },
     {
       "from": "hidden",
       "to": "restored",
       "event": "restore",
-      "src": "d2_MarkDialogFormControls.c:106",
+      "src": "d2_MarkDialogFormControls.c:107",
       "doc": "Every remembered control's hide flag is cleared."
     },
     {
       "from": "restored",
       "to": "restored",
       "event": "restore",
-      "src": "d2_MarkDialogFormControls.c:106",
+      "src": "d2_MarkDialogFormControls.c:107",
       "doc": "The same ids are shown again; ids that now belong to other controls are shown too."
     },
     {
       "from": "none",
       "to": "none",
       "event": "restore",
-      "src": "d2_MarkDialogFormControls.c:106",
+      "src": "d2_MarkDialogFormControls.c:107",
       "doc": "Nothing is remembered."
     }
   ],

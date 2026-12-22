@@ -145,7 +145,7 @@
       "to": "branch",
       "event": "start",
       "doc": "An office holder starts Becircen (charm).",
-      "src": "gm_HandleBecircen.c:25"
+      "src": "gm_HandleBecircen.c:26"
     },
     {
       "from": "branch",
@@ -155,7 +155,7 @@
         "ret = 0x60"
       ],
       "doc": "The AI asked for fewer than 1, more than 5, or more action points than the person has. Nothing is spent and 0x60 is returned. The only caller, gm_HandleBecircenPrivilege (lines 26 and 38), discards the value and returns 2 or 10.",
-      "src": "gm_HandleBecircen.c:35"
+      "src": "gm_HandleBecircen.c:36"
     },
     {
       "from": "branch",
@@ -165,7 +165,7 @@
         "ret = 0x60"
       ],
       "doc": "The person the AI wanted to charm no longer exists. Nothing is spent and 0x60 is returned. The only caller, gm_HandleBecircenPrivilege (lines 26 and 38), discards the value and returns 2 or 10.",
-      "src": "gm_HandleBecircen.c:39"
+      "src": "gm_HandleBecircen.c:40"
     },
     {
       "from": "branch",
@@ -181,7 +181,7 @@
         "cm_RequestCopyEntityData"
       ],
       "doc": "The AI person charms the target: the points are spent and the favor between the two rises by the computed amount (effective role level difference + 10, times the points). 0x10 is returned. The only caller, gm_HandleBecircenPrivilege (lines 26 and 38), discards the value and returns 2 or 10.",
-      "src": "gm_HandleBecircen.c:43"
+      "src": "gm_HandleBecircen.c:44"
     },
     {
       "from": "branch",
@@ -190,7 +190,7 @@
         "d2_OpenTargetPicker"
       ],
       "doc": "The human player is shown the list of persons to pick a target.",
-      "src": "gm_HandleBecircen.c:62"
+      "src": "gm_HandleBecircen.c:63"
     },
     {
       "from": "picker",
@@ -203,7 +203,7 @@
         "d2_ShowBecircenDialog"
       ],
       "doc": "The player chose a target and the picker calls d2_ShowBecircenDialog for it. gm_HandleBecircen returns 1 when the picker returns nonzero.",
-      "src": "gm_HandleBecircen.c:63"
+      "src": "gm_HandleBecircen.c:64"
     },
     {
       "from": "dialog",
@@ -214,7 +214,7 @@
         "d2_ShowModalMessageBox"
       ],
       "doc": "The chosen person has the player's gender. A message box (text 0x1db1 with 0x1db2 or 0x1db3 by gender) refuses the charm and nothing is spent.",
-      "src": "d2_ShowBecircenDialog.c:116"
+      "src": "d2_ShowBecircenDialog.c:117"
     },
     {
       "from": "dialog",
@@ -231,21 +231,21 @@
         "d2_ShowModalMessageBox"
       ],
       "doc": "The player confirms: the chosen points are spent, the target's favor toward the player rises by the amount gm_CalcBecircenFavor computes, and a message (text 0x1db5) names the target.",
-      "src": "d2_ShowBecircenDialog.c:135"
+      "src": "d2_ShowBecircenDialog.c:136"
     },
     {
       "from": "dialog",
       "to": "done",
       "event": "cancel",
       "doc": "The player backs out with the cancel button. Nothing is spent.",
-      "src": "d2_ShowBecircenDialog.c:162"
+      "src": "d2_ShowBecircenDialog.c:163"
     },
     {
       "from": "dialog",
       "to": "done",
       "event": "right-click",
       "doc": "A right click closes the dialog like cancel. Nothing is spent.",
-      "src": "d2_ShowBecircenDialog.c:166"
+      "src": "d2_ShowBecircenDialog.c:167"
     },
     {
       "from": "picker",
@@ -255,10 +255,10 @@
         "ret = 0"
       ],
       "doc": "The player left the picker. Nothing happens.",
-      "src": "gm_HandleBecircen.c:66"
+      "src": "gm_HandleBecircen.c:67"
     }
   ],
   "notes": [
-    "d2_ShowBecircenDialog (GoldTL 0x005d6ea0, RELOC) was read. OK with a failing d2_CheckActionBlocker leaves the dialog open (d2_ShowBecircenDialog.c:137). Whether d2_OpenTargetPicker (SIZE_MISMATCH) passes the callback's result back as its return value was not traced, so ret = 1 is set when the picker reports a pick."
+    "d2_ShowBecircenDialog (GoldTL 0x005d6ea0, RELOC) was read. OK with a failing d2_CheckActionBlocker leaves the dialog open (d2_ShowBecircenDialog.c:138). Whether d2_OpenTargetPicker (SIZE_MISMATCH) passes the callback's result back as its return value was not traced, so ret = 1 is set when the picker reports a pick."
   ]
 }

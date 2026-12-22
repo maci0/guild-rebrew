@@ -163,21 +163,21 @@
       "actions": [
         "vote = -1"
       ],
-      "src": "cut_HandleOfficeSessionStep.c:25",
+      "src": "cut_HandleOfficeSessionStep.c:26",
       "doc": "The vote is called."
     },
     {
       "from": "entitled",
       "to": "done",
       "guard": "guest || holds_office == 0 || blocked",
-      "src": "cut_HandleOfficeSessionStep.c:29",
+      "src": "cut_HandleOfficeSessionStep.c:30",
       "doc": "Guests, people whose record is gone, people without office and blocked people have no vote; both answer fields stay -1."
     },
     {
       "from": "entitled",
       "to": "done",
       "guard": "request == 1 && parties_exist == 0",
-      "src": "cut_HandleOfficeSessionStep.c:35",
+      "src": "cut_HandleOfficeSessionStep.c:36",
       "doc": "One of the two people concerned is gone."
     },
     {
@@ -187,7 +187,7 @@
       "calls": [
         "d2_RunCouncilVoteDialog"
       ],
-      "src": "cut_HandleOfficeSessionStep.c:38",
+      "src": "cut_HandleOfficeSessionStep.c:39",
       "doc": "The player decides about the office holder."
     },
     {
@@ -197,7 +197,7 @@
       "calls": [
         "ai_CompareOfficeCandidates"
       ],
-      "src": "cut_HandleOfficeSessionEvent.c:47",
+      "src": "cut_HandleOfficeSessionEvent.c:48",
       "doc": "The computer character decides about the office holder."
     },
     {
@@ -207,7 +207,7 @@
       "calls": [
         "amt_IsNextOfficeStep"
       ],
-      "src": "cut_HandleOfficeSessionStep.c:44",
+      "src": "cut_HandleOfficeSessionStep.c:45",
       "doc": "The own office does not entitle to vote on this one."
     },
     {
@@ -217,7 +217,7 @@
       "calls": [
         "cut_ShowSessionDialog"
       ],
-      "src": "cut_HandleOfficeSessionStep.c:47",
+      "src": "cut_HandleOfficeSessionStep.c:48",
       "doc": "The player elects."
     },
     {
@@ -227,13 +227,13 @@
       "calls": [
         "ai_SelectOfficeCandidate"
       ],
-      "src": "cut_HandleOfficeSessionEvent.c:64",
+      "src": "cut_HandleOfficeSessionEvent.c:65",
       "doc": "The computer character elects."
     },
     {
       "from": "entitled",
       "to": "done",
-      "src": "cut_HandleOfficeSessionStep.c:52",
+      "src": "cut_HandleOfficeSessionStep.c:53",
       "doc": "Nothing to vote on."
     },
     {
@@ -243,7 +243,7 @@
       "actions": [
         "vote = choice"
       ],
-      "src": "cut_HandleOfficeSessionStep.c:39",
+      "src": "cut_HandleOfficeSessionStep.c:40",
       "doc": "The vote is stored and will be read out."
     },
     {
@@ -253,7 +253,7 @@
       "actions": [
         "vote = choice"
       ],
-      "src": "cut_HandleOfficeSessionEvent.c:53",
+      "src": "cut_HandleOfficeSessionEvent.c:54",
       "doc": "The vote is stored and will be read out."
     },
     {
@@ -263,7 +263,7 @@
       "actions": [
         "vote = choice"
       ],
-      "src": "cut_HandleOfficeSessionStep.c:48",
+      "src": "cut_HandleOfficeSessionStep.c:49",
       "doc": "The vote is stored and will be read out."
     },
     {
@@ -273,7 +273,7 @@
       "actions": [
         "vote = choice"
       ],
-      "src": "cut_HandleOfficeSessionEvent.c:65",
+      "src": "cut_HandleOfficeSessionEvent.c:66",
       "doc": "The vote is stored and will be read out."
     }
   ],

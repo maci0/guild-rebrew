@@ -135,7 +135,7 @@
       "event": "turn",
       "guard": "count == 0",
       "doc": "Without candidate prototypes nothing is dealt.",
-      "src": "ahm_DealPlayerPrototypes.c:17"
+      "src": "ahm_DealPlayerPrototypes.c:12"
     },
     {
       "from": "*",
@@ -147,7 +147,7 @@
         "offered = 3"
       ],
       "doc": "Three new candidates replace the old offer. The list position wraps around with a modulo, and this deal reached the end of the list.",
-      "src": "ahm_DealPlayerPrototypes.c:21"
+      "src": "ahm_DealPlayerPrototypes.c:16"
     },
     {
       "from": "*",
@@ -158,7 +158,7 @@
         "offered = 3"
       ],
       "doc": "Three new candidates replace the old offer. Each gets its first and last name index from the two cursors, which advance by fixed steps modulo 25.",
-      "src": "ahm_DealPlayerPrototypes.c:22"
+      "src": "ahm_DealPlayerPrototypes.c:17"
     },
     {
       "from": "reshuffle",
@@ -174,7 +174,7 @@
         "gm_RandomMod"
       ],
       "doc": "A new seed is taken from the system clock, the list is shuffled again and the two name cursors and their steps are drawn anew.",
-      "src": "ahm_alchemy_recipe_state.c:39"
+      "src": "ahm_alchemy_recipe_state.c:31"
     },
     {
       "from": "offer",
@@ -190,7 +190,7 @@
         "cm_RequestMoveCredits"
       ],
       "doc": "The player hires a candidate. The hire command is sent with the candidate's essences, recipe and two name indexes, and the candidate disappears from the offer.",
-      "src": "ahm_ClearDrawSlot.c:10"
+      "src": "ahm_ClearDrawSlot.c:11"
     },
     {
       "from": "offer",
@@ -206,14 +206,14 @@
         "cm_RequestMoveCredits"
       ],
       "doc": "The last candidate on offer is hired.",
-      "src": "ahm_ClearDrawSlot.c:10"
+      "src": "ahm_ClearDrawSlot.c:11"
     },
     {
       "from": "offer",
       "to": "offer",
       "event": "hire",
       "doc": "The candidate's recipe is not in the recipe table, or the order is refused (not enough money, the workshop already has an alchemist, the player says no, or the server rejects it), so the candidate stays.",
-      "src": "ahm_DispatchAlchemistCommand.c:30"
+      "src": "ahm_DispatchAlchemistCommand.c:31"
     },
     {
       "from": "none",
@@ -224,7 +224,7 @@
         "ahm_ShufflePlayerPrototypes"
       ],
       "doc": "Loading reseeds with the saved seed and shuffles, which rebuilds the same candidate order as before the save. Cursors and list position come from the save.",
-      "src": "ahm_alchemy_recipe_state.c:32"
+      "src": "ahm_alchemy_recipe_state.c:24"
     },
     {
       "from": "offer",
@@ -235,7 +235,7 @@
         "ahm_ShufflePlayerPrototypes"
       ],
       "doc": "Loading reseeds with the saved seed and shuffles, which rebuilds the same candidate order as before the save.",
-      "src": "ahm_alchemy_recipe_state.c:32"
+      "src": "ahm_alchemy_recipe_state.c:24"
     }
   ],
   "notes": [

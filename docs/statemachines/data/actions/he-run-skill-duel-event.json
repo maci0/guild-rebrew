@@ -139,7 +139,7 @@
       "from": "*",
       "to": "ab",
       "event": "abort",
-      "src": "he_RunSkillDuelEvent.c:38",
+      "src": "he_RunSkillDuelEvent.c:167",
       "doc": "The game aborts the event, for example because a participant's actions were cleared."
     },
     {
@@ -150,7 +150,7 @@
         "he_FreeAction",
         "d2_CloseActionPopup"
       ],
-      "src": "he_RunSkillDuelEvent.c:40",
+      "src": "he_RunSkillDuelEvent.c:169",
       "doc": "Aborted: the record is released and an open popup is closed. No relation changes."
     },
     {
@@ -158,7 +158,7 @@
       "to": "s2",
       "event": "cancel",
       "doc": "The next call rewrites -1 to 2 before the switch.",
-      "src": "he_RunSkillDuelEvent.c:48"
+      "src": "he_RunSkillDuelEvent.c:177"
     },
     {
       "from": "s0",
@@ -168,7 +168,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunSkillDuelEvent.c:40",
+      "src": "he_RunSkillDuelEvent.c:169",
       "doc": "One of the three characters no longer exists, so the matter is dropped before a popup opens."
     },
     {
@@ -180,7 +180,7 @@
         "he_FreeAction",
         "d2_CloseActionPopup"
       ],
-      "src": "he_RunSkillDuelEvent.c:40",
+      "src": "he_RunSkillDuelEvent.c:169",
       "doc": "One of the three characters vanished while the popup was open: popup closed, no result."
     },
     {
@@ -191,7 +191,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunSkillDuelEvent.c:40",
+      "src": "he_RunSkillDuelEvent.c:169",
       "doc": "One of the three characters vanished before the roll: no result."
     },
     {
@@ -210,7 +210,7 @@
         "he_FreeAction"
       ],
       "doc": "A computer decider does not get a popup and the dice favor the denigrator, so the denigrated loses 20 favor points with the decider. State is forced to 2 and resolved in the same call.",
-      "src": "he_RunSkillDuelEvent.c:136"
+      "src": "he_RunSkillDuelEvent.c:265"
     },
     {
       "from": "s0",
@@ -227,7 +227,7 @@
         "cm_RequestCopyEntityData",
         "he_FreeAction"
       ],
-      "src": "he_RunSkillDuelEvent.c:136",
+      "src": "he_RunSkillDuelEvent.c:265",
       "doc": "A computer decider does not get a popup. The dice went against the denigrator: denigrator and decider lose 15 favor points toward each other."
     },
     {
@@ -239,7 +239,7 @@
         "d2_CreateActionPopupSlot",
         "he_FreeAction"
       ],
-      "src": "he_RunSkillDuelEvent.c:54",
+      "src": "he_RunSkillDuelEvent.c:183",
       "doc": "The popup could not be opened, so the event ends without a decision."
     },
     {
@@ -254,7 +254,7 @@
         "d3snd_PlaySoundEffect"
       ],
       "doc": "The deciding player is asked. Popup with text 0x1763, deadline 24 hours, sound _NACHRICHTEN_HS_20.",
-      "src": "he_RunSkillDuelEvent.c:63"
+      "src": "he_RunSkillDuelEvent.c:192"
     },
     {
       "from": "s1",
@@ -271,7 +271,7 @@
         "cm_RequestCopyEntityData",
         "he_FreeAction"
       ],
-      "src": "he_RunSkillDuelEvent.c:136",
+      "src": "he_RunSkillDuelEvent.c:265",
       "doc": "The decider stopped being a human player while the popup was open; the dice decide for the denigrator."
     },
     {
@@ -289,7 +289,7 @@
         "cm_RequestCopyEntityData",
         "he_FreeAction"
       ],
-      "src": "he_RunSkillDuelEvent.c:136",
+      "src": "he_RunSkillDuelEvent.c:265",
       "doc": "The decider stopped being a human player while the popup was open; the dice decide against the denigrator."
     },
     {
@@ -300,7 +300,7 @@
       "calls": [
         "d2_CloseActionPopup"
       ],
-      "src": "he_RunSkillDuelEvent.c:68",
+      "src": "he_RunSkillDuelEvent.c:197",
       "doc": "The player did not answer in time. The popup closes and the next call lets the dice decide."
     },
     {
@@ -308,7 +308,7 @@
       "to": "s1",
       "event": "step",
       "guard": "!prompt_active || button == -1",
-      "src": "he_RunSkillDuelEvent.c:71",
+      "src": "he_RunSkillDuelEvent.c:200",
       "doc": "The popup is open but the player has not pressed a button yet."
     },
     {
@@ -325,7 +325,7 @@
         "d2_CloseActionPopup",
         "he_FreeAction"
       ],
-      "src": "he_RunSkillDuelEvent.c:72",
+      "src": "he_RunSkillDuelEvent.c:201",
       "doc": "The player believes the denigrator: the denigrator is told (text 0x1764) and the decider's favor toward the denigrated drops by 20."
     },
     {
@@ -342,7 +342,7 @@
         "d2_CloseActionPopup",
         "he_FreeAction"
       ],
-      "src": "he_RunSkillDuelEvent.c:89",
+      "src": "he_RunSkillDuelEvent.c:218",
       "doc": "The player does not believe the denigrator: the denigrator is told (text 0x1765) and denigrator and decider lose 15 favor points toward each other."
     },
     {
@@ -354,7 +354,7 @@
         "he_FreeAction"
       ],
       "doc": "Other button values close without a result.",
-      "src": "he_RunSkillDuelEvent.c:107"
+      "src": "he_RunSkillDuelEvent.c:236"
     },
     {
       "from": "s2",
@@ -371,7 +371,7 @@
         "cm_RequestCopyEntityData",
         "he_FreeAction"
       ],
-      "src": "he_RunSkillDuelEvent.c:114",
+      "src": "he_RunSkillDuelEvent.c:243",
       "doc": "The roll plus the skill score reaches 1.0: decided for the denigrator, same effects as the player's button 2."
     },
     {
@@ -388,7 +388,7 @@
         "cm_RequestCopyEntityData",
         "he_FreeAction"
       ],
-      "src": "he_RunSkillDuelEvent.c:125",
+      "src": "he_RunSkillDuelEvent.c:254",
       "doc": "The roll falls short: decided against the denigrator, same effects as the player's button 1."
     }
   ],

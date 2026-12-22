@@ -307,7 +307,7 @@
       "calls": [
         "msx_InitSample"
       ],
-      "src": "sb_AllocVoice.c:39",
+      "src": "sb_AllocVoice.c:40",
       "doc": "The game needs a voice for a new sound and takes this unused one. All settings are reset."
     },
     {
@@ -322,7 +322,7 @@
       "calls": [
         "msx_InitSample"
       ],
-      "src": "sb_AllocVoice.c:39",
+      "src": "sb_AllocVoice.c:40",
       "doc": "A voice that was stopped earlier is reused for a new sound."
     },
     {
@@ -338,7 +338,7 @@
         "msx_InitSample"
       ],
       "doc": "A voice that waits for its repeat is not playing, so the pool may reuse it.",
-      "src": "sb_AllocVoice.c:39"
+      "src": "sb_AllocVoice.c:40"
     },
     {
       "from": "ready",
@@ -389,7 +389,7 @@
       "actions": [
         "flags |= 2"
       ],
-      "src": "sb_StopVoice.c:14",
+      "src": "sb_StopVoice.c:15",
       "doc": "The game asks the sound to fade away, for example an ambience loop when the player leaves."
     },
     {
@@ -399,7 +399,7 @@
       "actions": [
         "flags |= 2"
       ],
-      "src": "sb_StopVoice.c:14",
+      "src": "sb_StopVoice.c:15",
       "doc": "A fade out is requested while the sound is still fading in. It ends when the fade time is over."
     },
     {
@@ -412,7 +412,7 @@
       "calls": [
         "msx_EndSample"
       ],
-      "src": "sb_StopVoice.c:19",
+      "src": "sb_StopVoice.c:20",
       "doc": "The sound is cut off at once."
     },
     {
@@ -426,7 +426,7 @@
         "msx_EndSample"
       ],
       "doc": "The sound is cut off while it was still fading in. The fade bits of the voice are not cleared here.",
-      "src": "sb_StopVoice.c:19"
+      "src": "sb_StopVoice.c:20"
     },
     {
       "from": "fade-out",
@@ -438,7 +438,7 @@
       "calls": [
         "msx_EndSample"
       ],
-      "src": "sb_StopVoice.c:19",
+      "src": "sb_StopVoice.c:20",
       "doc": "The rest of the fade out is skipped and the sound is cut off."
     },
     {
@@ -491,7 +491,7 @@
       "calls": [
         "msx_SetSampleVolume"
       ],
-      "src": "sb_UpdateVoices.c:70",
+      "src": "sb_UpdateVoices.c:71",
       "doc": "The fade in time is over. The sound now plays at its full set loudness."
     },
     {
@@ -501,7 +501,7 @@
       "calls": [
         "msx_SetSampleVolume"
       ],
-      "src": "sb_UpdateVoices.c:47",
+      "src": "sb_UpdateVoices.c:48",
       "doc": "The fade in continues: the loudness is raised in proportion to the time since the start."
     },
     {
@@ -515,7 +515,7 @@
       "calls": [
         "msx_EndSample"
       ],
-      "src": "sb_UpdateVoices.c:63",
+      "src": "sb_UpdateVoices.c:64",
       "doc": "The fade out time is over. The sound is ended and the voice can be reused."
     },
     {
@@ -525,7 +525,7 @@
       "calls": [
         "msx_SetSampleVolume"
       ],
-      "src": "sb_UpdateVoices.c:54",
+      "src": "sb_UpdateVoices.c:55",
       "doc": "The fade out continues: the loudness is lowered in proportion to the time since the stop request."
     },
     {
@@ -533,7 +533,7 @@
       "to": "repeat-wait",
       "event": "sample-done",
       "guard": "repeat_interval != 0 && loop_count != 1 && (flags & 0xe) == 0",
-      "src": "sb_UpdateVoices.c:76",
+      "src": "sb_UpdateVoices.c:77",
       "doc": "The sample finished and the voice has a repeat interval, so it waits to play again. Used for sounds that recur at intervals."
     },
     {
@@ -544,14 +544,14 @@
         "has_callback = 0"
       ],
       "doc": "On the next update the callback, if set, is called once and cleared.",
-      "src": "sb_UpdateVoices.c:93"
+      "src": "sb_UpdateVoices.c:94"
     },
     {
       "from": "fade-in",
       "to": "repeat-wait",
       "event": "sample-done",
       "guard": "repeat_interval != 0 && loop_count != 1 && (flags & 0xe) == 0",
-      "src": "sb_UpdateVoices.c:76",
+      "src": "sb_UpdateVoices.c:77",
       "doc": "A repeating sound that ends during its fade in also waits for its repeat: mask 1 is not part of the 0xe test. The fade in bit stays set and is cleared on the first update after the restart."
     },
     {
@@ -561,7 +561,7 @@
       "actions": [
         "has_callback = 0"
       ],
-      "src": "sb_UpdateVoices.c:93",
+      "src": "sb_UpdateVoices.c:94",
       "doc": "The sample finished while fading in. The end callback is called and the voice returns to the pool."
     },
     {
@@ -571,7 +571,7 @@
       "actions": [
         "has_callback = 0"
       ],
-      "src": "sb_UpdateVoices.c:93",
+      "src": "sb_UpdateVoices.c:94",
       "doc": "The sample finished before its fade out was over. The end callback is called and the voice returns to the pool."
     },
     {
@@ -582,7 +582,7 @@
       "actions": [
         "has_callback = 0"
       ],
-      "src": "sb_UpdateVoices.c:93",
+      "src": "sb_UpdateVoices.c:94",
       "doc": "A voice stopped by the game is not playing, and mask 8 blocks the repeat, so the next update still calls its end callback once and clears it."
     },
     {
@@ -596,14 +596,14 @@
       "calls": [
         "sb_StartVoice"
       ],
-      "src": "sb_UpdateVoices.c:86",
+      "src": "sb_UpdateVoices.c:87",
       "doc": "The repeat interval has passed. The sample plays again and one repeat is used up."
     },
     {
       "from": "repeat-wait",
       "to": "repeat-wait",
       "event": "tick",
-      "src": "sb_UpdateVoices.c:81",
+      "src": "sb_UpdateVoices.c:82",
       "doc": "The repeat interval is still running. The voice stays silent."
     },
     {
@@ -666,7 +666,7 @@
       "calls": [
         "msx_ResumeSample"
       ],
-      "src": "sb_ResumeOrStartVoice.c:18",
+      "src": "sb_ResumeOrStartVoice.c:19",
       "doc": "The halted sound continues from where it stopped."
     },
     {
@@ -682,7 +682,7 @@
         "sb_StartVoice"
       ],
       "doc": "The payload was unloaded in the meantime, so the voice is started again from the beginning.",
-      "src": "sb_ResumeOrStartVoice.c:15"
+      "src": "sb_ResumeOrStartVoice.c:16"
     },
     {
       "from": "playing",
@@ -696,7 +696,7 @@
         "msx_SetSampleVolume"
       ],
       "doc": "Out of range or unchanged values are ignored. sb_SetVoicePan follows the same rule for pan.",
-      "src": "sb_SetVoiceVolume.c:19"
+      "src": "sb_SetVoiceVolume.c:20"
     },
     {
       "from": "ready",
@@ -709,7 +709,7 @@
       "calls": [
         "msx_SetSampleVolume"
       ],
-      "src": "sb_SetVoiceVolume.c:19",
+      "src": "sb_SetVoiceVolume.c:20",
       "doc": "The loudness of a prepared voice is set before it starts."
     },
     {
@@ -739,8 +739,8 @@
     "No writer of flag mask 0x10 was found under src/Develop. sb_PreparePrioritizedVoice and sb_PlayPrioritizedVoice set mask 4.",
     "playing_query is declared for sb_CheckVoicePlaying, which only reads the AIL status. The simulator does not update it.",
     "sb_SetVoiceLoopCount stores loop_count and forwards it to msx_SetSampleLoopCount without a range check.",
-    "sb_AllocVoice takes any voice whose AIL status is not 4 and whose mask 0x10 is clear, so a halted voice (after sb_ResetVoice) or an allocated voice that was never started can also be handed out again (sb_AllocVoice.c:24).",
-    "A halted voice is not status 4 either, so sb_UpdateVoices treats it like a finished one: its repeat runs when the repeat test passes, otherwise its callback is called (sb_UpdateVoices.c:76-95). The halted state does not model that.",
+    "sb_AllocVoice takes any voice whose AIL status is not 4 and whose mask 0x10 is clear, so a halted voice (after sb_ResetVoice) or an allocated voice that was never started can also be handed out again (sb_AllocVoice.c:25).",
+    "A halted voice is not status 4 either, so sb_UpdateVoices treats it like a finished one: its repeat runs when the repeat test passes, otherwise its callback is called (sb_UpdateVoices.c:77-96). The halted state does not model that.",
     "sb_StopAllVoices with a nonzero duration is modelled in voice-stop-all-fade."
   ]
 }

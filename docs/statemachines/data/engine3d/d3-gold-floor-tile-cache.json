@@ -166,7 +166,7 @@
         "d3_CreateHardwareTexture"
       ],
       "doc": "Miss: the first entry without a texture is stamped, gets the patch, key and position, and a new texture named after the extent.",
-      "src": "d3_AcquireFloorTextureCacheSlot.c:18"
+      "src": "d3_AcquireFloorTextureCacheSlot.c:19"
     },
     {
       "from": "full",
@@ -177,7 +177,7 @@
         "d3_AcquireFloorTextureCacheSlot"
       ],
       "doc": "Miss on a full cache: the entry with the oldest tick is taken, its texture's +0x58 is cleared and the texture is renamed and refilled for the new patch.",
-      "src": "d3_AcquireFloorTextureCacheSlot.c:27"
+      "src": "d3_AcquireFloorTextureCacheSlot.c:28"
     },
     {
       "from": "full",
@@ -185,20 +185,20 @@
       "event": "request",
       "returns": "0",
       "doc": "Every entry was used in this tick, so no texture is returned for the tile.",
-      "src": "d3_AcquireFloorTileTexture.c:95"
+      "src": "d3_AcquireFloorTileTexture.c:96"
     },
     {
       "from": "after-fill",
       "to": "full",
       "guard": "filled >= capacity",
       "doc": "The last empty entry was filled.",
-      "src": "d3_AcquireFloorTextureCacheSlot.c:18"
+      "src": "d3_AcquireFloorTextureCacheSlot.c:19"
     },
     {
       "from": "after-fill",
       "to": "has-empty",
       "doc": "Empty entries remain.",
-      "src": "d3_AcquireFloorTextureCacheSlot.c:18"
+      "src": "d3_AcquireFloorTextureCacheSlot.c:19"
     },
     {
       "from": "has-empty",
@@ -212,7 +212,7 @@
         "d3_InvalidateFloorChunks"
       ],
       "doc": "Every * texture is released until unreferenced, every entry is cleared, and all floors are marked dirty so tiles are requested again.",
-      "src": "d3_ResetFloorTileCache.c:16"
+      "src": "d3_ResetFloorTileCache.c:17"
     },
     {
       "from": "full",
@@ -226,13 +226,13 @@
         "d3_InvalidateFloorChunks"
       ],
       "doc": "Every * texture is released until unreferenced, every entry is cleared, and all floors are marked dirty so tiles are requested again.",
-      "src": "d3_ResetFloorTileCache.c:16"
+      "src": "d3_ResetFloorTileCache.c:17"
     }
   ],
   "notes": [
     "Entry layout: +0 texture, +4 last use tick, +8 extent, +0xc key, +0x10 arg6, +0x14 x, +0x18 y, +0x1c texture size, +0x20 extent, +0x24 5x5 patch, +0x40 built flag (cleared on fill).",
     "The key is vfs_CalcCrc32 of the patch plus d3_CurrentContextIndex (0x633444), so the same patch in another scene context gets its own entry.",
-    "An entry's texture records its entry at texture+0x4c (d3_AcquireFloorTileTexture.c:91).",
+    "An entry's texture records its entry at texture+0x4c (d3_AcquireFloorTileTexture.c:92).",
     "d3_InitFloorTileCache and d3_FindFloorTileCacheEntry were read from native code (0x0043f180, 0x0043fb00); both follow the C bodies. Native init stores the 16-bit row blitter 0x43ed70 and replaces it with 0x43eab0 when byte 0x631220 is 0."
   ]
 }

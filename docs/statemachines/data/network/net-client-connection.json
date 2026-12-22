@@ -72,12 +72,12 @@
     {
       "id": "connect-none",
       "label": "nt_ConnectTcp(0, 0)",
-      "doc": "The game starts without a server (main_RunGameLoop.c:278)."
+      "doc": "The game starts without a server (main_RunGameLoop.c:277)."
     },
     {
       "id": "connect-host",
       "label": "nt_ConnectTcp(host, port)",
-      "doc": "The game starts a network session and connects to nt_IniHostName and nt_ServerPort (main_RunGameLoop.c:274)."
+      "doc": "The game starts a network session and connects to nt_IniHostName and nt_ServerPort (main_RunGameLoop.c:273)."
     },
     {
       "id": "peer-closed",
@@ -219,7 +219,7 @@
         "nt_LogWinsockError",
         "nt_CloseClientConnection"
       ],
-      "doc": "The network failed. The error text is logged and the socket is shut. nt_FlushSend does the same at nt_FlushSend.c:32.",
+      "doc": "The network failed. The error text is logged and the socket is shut. nt_FlushSend does the same at nt_FlushSend.c:33.",
       "src": "0x0042117a"
     },
     {
@@ -232,7 +232,7 @@
         "wsa = 0"
       ],
       "doc": "The game leaves the session on purpose: shutdown(2), closesocket, WSACleanup.",
-      "src": "nt_CloseClientConnection.c:12"
+      "src": "nt_CloseClientConnection.c:13"
     },
     {
       "from": "offline",
@@ -242,7 +242,7 @@
         "wsa = 0"
       ],
       "doc": "Without a socket only WSACleanup runs.",
-      "src": "nt_CloseClientConnection.c:18"
+      "src": "nt_CloseClientConnection.c:19"
     },
     {
       "from": "lost",
@@ -252,12 +252,12 @@
         "wsa = 0"
       ],
       "doc": "A second close only calls WSACleanup again.",
-      "src": "nt_CloseClientConnection.c:18"
+      "src": "nt_CloseClientConnection.c:19"
     }
   ],
   "notes": [
     "nt_ConnectTcp overwrites nt_ClientSocket with -1 at its start without closing an open socket (nt_ConnectTcp.c:77).",
-    "Readers of nt_ConnectionClosed outside this unit: cm_IsQueuedCommandComplete.c:86, cm_EnqueueClientPacket.c:32, cm_FlushPendingDataPackets.c:34, hst_ShowDueHistoryScroll.c:20.",
+    "Readers of nt_ConnectionClosed outside this unit: cm_IsQueuedCommandComplete.c:88, cm_EnqueueClientPacket.c:33, cm_FlushPendingDataPackets.c:34, hst_ShowDueHistoryScroll.c:20.",
     "GOLD builds the connect function as nt_ConnectToHost (nt_ConnectToHost.c, 0x00424990, RELOC) and the receive function as nt_ReceivePacketFragments. GOLDDETL nt_ConnectTcp (0x0041dc80, NEAR_MATCHING) and GOLD nt_ConnectToHost (0x00424990) are instruction for instruction equal to GOLDTL nt_ConnectTcp (0x00420db0, RELOC) once addresses are masked; the calls go to the same functions under edition names (nt_LogWinsockError in GOLDTL and GOLDDETL, nt_ReportWinsockError in GOLD) and only the trailing padding differs.",
     "net.c holds the server build's copies (nt_Connect, nt_Disconnect, nt_Recv, nt_Send). The linker discards them from server.dll because nothing calls them (net.c:1)."
   ]

@@ -153,7 +153,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartPamphlete.c:23",
+      "src": "ai_StartPamphlete.c:24",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -163,7 +163,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartPamphlete.c:23",
+      "src": "ai_StartPamphlete.c:24",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -173,7 +173,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartPamphlete.c:23",
+      "src": "ai_StartPamphlete.c:24",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -181,13 +181,13 @@
       "to": "rejected",
       "guard": "busy != 0",
       "returns": "0",
-      "src": "ai_StartPamphlete.c:31",
+      "src": "ai_StartPamphlete.c:32",
       "doc": "The callback was asked on behalf of another method (non-zero request code), which it does not serve."
     },
     {
       "from": "c-busy",
       "to": "c-cool",
-      "src": "ai_StartPamphlete.c:31",
+      "src": "ai_StartPamphlete.c:32",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -198,13 +198,13 @@
         "gm_RandomMod"
       ],
       "returns": "0",
-      "src": "ai_StartPamphlete.c:35",
+      "src": "ai_StartPamphlete.c:36",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
       "from": "c-cool",
       "to": "c-home",
-      "src": "ai_StartPamphlete.c:39",
+      "src": "ai_StartPamphlete.c:40",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -212,14 +212,14 @@
       "to": "c-sub",
       "guard": "!has_home && !kind3",
       "doc": "Request {type 5, a 4, b 1} under parent id 0x28, request code 1.",
-      "src": "ai_StartPamphlete.c:46"
+      "src": "ai_StartPamphlete.c:47"
     },
     {
       "from": "c-home",
       "to": "rejected",
       "guard": "kind3 && !flag_4",
       "returns": "0",
-      "src": "ai_StartPamphlete.c:55",
+      "src": "ai_StartPamphlete.c:56",
       "doc": "A kind 3 entity without mask 4 at +0x1e8 cannot spread pamphlets."
     },
     {
@@ -230,12 +230,12 @@
         "gm_QueryEntities"
       ],
       "doc": "Buy request {type 2, object 0x15, 1, f 0.44} for {type 4, residence id, 1} under parent id 0x29, request code 1.",
-      "src": "ai_StartPamphlete.c:66"
+      "src": "ai_StartPamphlete.c:67"
     },
     {
       "from": "c-home",
       "to": "c-target",
-      "src": "ai_StartPamphlete.c:73",
+      "src": "ai_StartPamphlete.c:74",
       "doc": "The actor is equipped and chooses a victim."
     },
     {
@@ -249,13 +249,13 @@
         "ai_SelectBestMethod"
       ],
       "doc": "The character first gets what it lacks: a residence, or object 0x15 to make pamphlets with. The records are copied at lines 48 or 68.",
-      "src": "ai_StartPamphlete.c:47"
+      "src": "ai_StartPamphlete.c:48"
     },
     {
       "from": "c-sub",
       "to": "rejected",
       "returns": "0",
-      "src": "ai_StartPamphlete.c:51",
+      "src": "ai_StartPamphlete.c:52",
       "doc": "No method can provide the prerequisite right now, so the plan is dropped for this turn."
     },
     {
@@ -269,14 +269,14 @@
         "ai_SelectPamphletTarget"
       ],
       "returns": "0x29",
-      "src": "ai_StartPamphlete.c:76",
+      "src": "ai_StartPamphlete.c:77",
       "doc": "A victim was found and the pamphlet campaign is selected."
     },
     {
       "from": "c-target",
       "to": "rejected",
       "returns": "0",
-      "src": "ai_StartPamphlete.c:80",
+      "src": "ai_StartPamphlete.c:81",
       "doc": "ai_SelectPamphletTarget refuses: the actor has no action point left (+0x194 < 1), no ranked candidate is found, he_CountEntityActions or he_HasNoActiveAction0x88 rejects the candidate, more than 3 actions already concern the candidate, or a random roll below count * 0.25 fails."
     }
   ],

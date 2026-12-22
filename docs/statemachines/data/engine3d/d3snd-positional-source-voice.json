@@ -125,7 +125,7 @@
         "d3_UpdateSoundSourcePan"
       ],
       "doc": "The camera came close enough: a voice is prepared, reserved and started with the source's loop settings.",
-      "src": "d3_UpdateSoundSourceVolume.c:56"
+      "src": "d3_UpdateSoundSourceVolume.c:57"
     },
     {
       "from": "sounding",
@@ -137,7 +137,7 @@
         "d3snd_SetVoiceFlag0x10"
       ],
       "doc": "The player is in another scene (for example went indoors), so the sound is cut and its voice given back.",
-      "src": "d3snd_UpdateSoundSources.c:41"
+      "src": "d3snd_UpdateSoundSources.c:42"
     },
     {
       "from": "sounding",
@@ -148,7 +148,7 @@
         "sb_StopVoice"
       ],
       "doc": "The player is in another scene. The sound is cut but the voice stays with the source.",
-      "src": "d3snd_UpdateSoundSources.c:41"
+      "src": "d3snd_UpdateSoundSources.c:42"
     },
     {
       "from": "sounding",
@@ -161,7 +161,7 @@
         "d3snd_SetVoiceFlag0x10"
       ],
       "doc": "The camera moved out of earshot, so the sound is stopped and its voice given back.",
-      "src": "d3_UpdateSoundSourceVolume.c:67"
+      "src": "d3_UpdateSoundSourceVolume.c:68"
     },
     {
       "from": "sounding",
@@ -173,7 +173,7 @@
         "sb_StopVoice"
       ],
       "doc": "The camera moved out of earshot. The sound is stopped but the voice is kept.",
-      "src": "d3_UpdateSoundSourceVolume.c:67"
+      "src": "d3_UpdateSoundSourceVolume.c:68"
     },
     {
       "from": "sounding",
@@ -188,7 +188,7 @@
         "d3_UpdateSoundSourcePan"
       ],
       "doc": "The sound keeps playing and follows the camera: louder when near, panned to its side.",
-      "src": "d3_UpdateSoundSourceVolume.c:44"
+      "src": "d3_UpdateSoundSourceVolume.c:45"
     },
     {
       "from": "sounding",
@@ -204,7 +204,7 @@
         "d3_UpdateSoundSourcePan"
       ],
       "doc": "A one-shot sample has ended while the source is audible, so it is started again. With the replay field set, only the voice's hold flag 8 is cleared instead.",
-      "src": "d3_UpdateSoundSourceVolume.c:45"
+      "src": "d3_UpdateSoundSourceVolume.c:46"
     },
     {
       "from": "sounding",
@@ -215,7 +215,7 @@
         "d3snd_StopSourceVoice"
       ],
       "doc": "A looping source has been silent for more than 500 updates, so its voice is closed. This path is not taken when the source keeps its voice.",
-      "src": "d3snd_UpdateSoundSources.c:55"
+      "src": "d3snd_UpdateSoundSources.c:56"
     },
     {
       "from": "sounding",
@@ -225,7 +225,7 @@
         "idle++"
       ],
       "doc": "A looping source is audible but its voice is not playing. The silence is counted.",
-      "src": "d3snd_UpdateSoundSources.c:54"
+      "src": "d3snd_UpdateSoundSources.c:55"
     },
     {
       "from": "parked",
@@ -240,7 +240,7 @@
         "d3snd_PlaySource"
       ],
       "doc": "The source is audible again and its kept one-shot voice is restarted (with the replay field set only hold flag 8 is cleared instead of calling d3snd_PlaySource).",
-      "src": "d3_UpdateSoundSourceVolume.c:45"
+      "src": "d3_UpdateSoundSourceVolume.c:46"
     },
     {
       "from": "parked",
@@ -250,8 +250,8 @@
       "calls": [
         "sb_SetVoiceVolume"
       ],
-      "doc": "The source is audible again. The kept voice gets its volume back. A looping kept voice that was stopped is not restarted by this code (d3_UpdateSoundSourceVolume.c:45 requires playbackControl 0), and the keep flag blocks the idle release, so it stays silent while it holds the voice.",
-      "src": "d3_UpdateSoundSourceVolume.c:44"
+      "doc": "The source is audible again. The kept voice gets its volume back. A looping kept voice that was stopped is not restarted by this code (d3_UpdateSoundSourceVolume.c:46 requires playbackControl 0), and the keep flag blocks the idle release, so it stays silent while it holds the voice.",
+      "src": "d3_UpdateSoundSourceVolume.c:45"
     }
   ],
   "notes": [

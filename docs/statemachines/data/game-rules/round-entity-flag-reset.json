@@ -111,7 +111,7 @@
         "flags_1c8 |= 8"
       ],
       "doc": "An AI dynasty bought building slots and may not do so again this round.",
-      "src": "gm_TryAutoUpgradeBuildingSlots.c:138"
+      "src": "gm_TryAutoUpgradeBuildingSlots.c:139"
     },
     {
       "from": "latched",
@@ -121,7 +121,7 @@
         "flags_1c8 |= 8"
       ],
       "doc": "Another latch was already set; the slot upgrade bit is added.",
-      "src": "gm_TryAutoUpgradeBuildingSlots.c:138"
+      "src": "gm_TryAutoUpgradeBuildingSlots.c:139"
     },
     {
       "from": "latched",
@@ -132,7 +132,7 @@
         "flags_1cc &= 0x3d31ffc7"
       ],
       "doc": "The round change clears every per round bit and keeps the permanent ones.",
-      "src": "gm_RunRoundUpdate.c:110"
+      "src": "gm_RunRoundUpdate.c:105"
     },
     {
       "from": "clear",
@@ -143,7 +143,7 @@
         "flags_1cc &= 0x3d31ffc7"
       ],
       "doc": "Nothing was latched; the masks still run.",
-      "src": "gm_RunRoundUpdate.c:111"
+      "src": "gm_RunRoundUpdate.c:106"
     }
   ],
   "notes": [

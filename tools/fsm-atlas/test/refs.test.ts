@@ -1,8 +1,35 @@
 import { expect, test } from "bun:test";
-import { moveLine, moveRefs, parseDiff } from "../src/refs";
+import { enclosingFunction, mapInFunction, moveLine, moveRefs, parseDiff } from "../src/refs";
 
 const changes = parseDiff(
-  ["--- a/src/x/foo.c", "+++ b/src/x/foo.c", "@@ -5,0 +6,2 @@ f", "@@ -10,3 +12 @@ f", "--- a/src/x/gone.c", "+++ /dev/null", "@@ -1,9 +0,0 @@"].join("\n"),
+  [
+    "diff --git a/src/x/foo.c b/src/x/foo.c",
+    "--- a/src/x/foo.c",
+    "+++ b/src/x/foo.c",
+    "@@ -5,0 +6,2 @@ f",
+    "@@ -10,3 +12 @@ f",
+    "diff --git a/src/x/gone.c b/src/x/gone.c",
+    "deleted file mode 100644",
+    "--- a/src/x/gone.c",
+    "+++ /dev/null",
+    "@@ -1,9 +0,0 @@",
+    "diff --git a/src/x/fresh.c b/src/x/fresh.c",
+    "new file mode 100644",
+    "--- /dev/null",
+    "+++ b/src/x/fresh.c",
+    "@@ -0,0 +1,40 @@",
+    "diff --git a/src/x/moved.c b/src/y/moved.c",
+    "similarity index 100%",
+    "rename from src/x/moved.c",
+    "rename to src/y/moved.c",
+    "diff --git a/src/x/old_name.c b/src/x/new_name.c",
+    "similarity index 90%",
+    "rename from src/x/old_name.c",
+    "rename to src/x/new_name.c",
+    "--- a/src/x/old_name.c",
+    "+++ b/src/x/new_name.c",
+    "@@ -3,0 +4,1 @@",
+  ].join("\n"),
 );
 const foo = changes.get("foo.c") ?? [];
 
@@ -21,4 +48,60 @@ test("a reference to an edited line is kept inside the new text and reported", (
 test("ranges and lists move, other editions and addresses do not", () => {
   expect(moveRefs("foo.c:6-9, 13 (0x00401234)", changes)).toBe("foo.c:8-11, 13 (0x00401234)");
   expect(moveRefs("GOLD.foo.c:6", changes)).toBe("GOLD.foo.c:6");
+});
+
+test("a reference into a deleted file is kept and reported", () => {
+  const edited: string[] = [];
+  expect(moveRefs("gone.c:4", changes, edited)).toBe("gone.c:4");
+  expect(edited).toEqual(["gone.c:4 (the file was deleted)"]);
+});
+
+test("an added file shifts no other file's references", () => {
+  expect(changes.has("fresh.c")).toBe(false);
+  expect(moveRefs("foo.c:13", changes)).toBe("foo.c:13");
+});
+
+test("references follow moves and renames", () => {
+  expect(moveRefs("moved.c:7", changes)).toBe("moved.c:7");
+  expect(moveRefs("old_name.c:2, 9", changes)).toBe("new_name.c:2, 10");
+});
+
+test("a name shared by several changed files is not moved", () => {
+  const twin = parseDiff(
+    ["diff --git a/a/dup.c b/a/dup.c", "@@ -1,0 +2,3 @@", "diff --git a/b/dup.c b/b/dup.c", "@@ -1,0 +2,1 @@"].join("\n"),
+  );
+  const edited: string[] = [];
+  expect(moveRefs("dup.c:9", twin, edited)).toBe("dup.c:9");
+  expect(edited).toEqual(["dup.c:9 (several changed files have this name)"]);
+});
+
+test("a reference into a deleted file follows its function when relocated", () => {
+  const gone = parseDiff(["diff --git a/x/merged.c b/x/merged.c", "deleted file mode 100644", "@@ -1,9 +0,0 @@"].join("\n"));
+  const change = gone.get("merged.c");
+  if (!change) throw new Error("missing");
+  change.relocate = (line) => (line > 2 ? { file: "host.c", line: line + 100 } : undefined);
+  const edited: string[] = [];
+  expect(moveRefs("merged.c:4-6 and merged.c:1", gone, edited)).toBe("host.c:104-106 and merged.c:1");
+  expect(edited).toEqual(["merged.c:4-6 -> host.c:104-106 (the file was deleted; moved with its function)", "merged.c:1 (the file was deleted)"]);
+});
+
+test("the enclosing function is the nearest definition above the line", () => {
+  const c = ["#include <x.h>", "static int helper(int a)", "{", "\tif (a) {", "\t\treturn foo(a);", "\t}", "}", "void __cdecl d3_Lock(char* p,", "\tint n)", "{", "\treturn;"].join("\n");
+  expect(enclosingFunction(c, 5)).toEqual({ name: "helper", line: 2 });
+  expect(enclosingFunction(c, 11)).toEqual({ name: "d3_Lock", line: 8 });
+  expect(enclosingFunction(c, 1)).toBeUndefined();
+});
+
+test("a line keeps its statement when its function moves and is reformatted", () => {
+  const oldText = ["int f(int a)", "{", "\tint b;", "\tb = a  +  1;", "\treturn b;", "}"].join("\n");
+  const newText = ["/* other */", "}", "", "int f(int a)", "{", "\tint b;", "", "\tb = a + 1;", "\treturn b;", "}"].join("\n");
+  expect(mapInFunction(oldText, 1, newText, 4, 4)).toBe(8);
+  expect(mapInFunction(oldText, 1, newText, 4, 5)).toBe(9);
+});
+
+test("a line rewritten in the moved function is not relocated", () => {
+  const oldText = ["int f(int a)", "{", "\treturn a;", "}"].join("\n");
+  const newText = ["int f(int a)", "{", "\treturn a * 2;", "}"].join("\n");
+  expect(mapInFunction(oldText, 1, newText, 1, 3)).toBeUndefined();
+  expect(mapInFunction(oldText, 1, newText, 1, 2)).toBe(2);
 });

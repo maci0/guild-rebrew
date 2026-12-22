@@ -172,7 +172,7 @@
       ],
       "returns": "1",
       "doc": "The same person as in an earlier placeholder is named again.",
-      "src": "hst_person_token_handlers.c:264"
+      "src": "hst_person_token_handlers.c:321"
     },
     {
       "from": "idle",
@@ -181,7 +181,7 @@
       "guard": "mode == 1",
       "returns": "0",
       "doc": "The remembered person has died or lost the office since.",
-      "src": "hst_person_token_handlers.c:261"
+      "src": "hst_person_token_handlers.c:318"
     },
     {
       "from": "idle",
@@ -195,7 +195,7 @@
         "gm_RandomMod"
       ],
       "doc": "A random starting point in the list is drawn.",
-      "src": "hst_person_token_handlers.c:268"
+      "src": "hst_person_token_handlers.c:325"
     },
     {
       "from": "search",
@@ -203,7 +203,7 @@
       "event": "next-person",
       "guard": "fits && who == 0",
       "doc": "Anybody may be picked and this person fits.",
-      "src": "hst_person_token_handlers.c:271"
+      "src": "hst_person_token_handlers.c:328"
     },
     {
       "from": "search",
@@ -211,7 +211,7 @@
       "event": "next-person",
       "guard": "fits && who == 1 && !is_player",
       "doc": "Only computer characters are wanted and this one fits.",
-      "src": "hst_person_token_handlers.c:285"
+      "src": "hst_person_token_handlers.c:342"
     },
     {
       "from": "search",
@@ -219,7 +219,7 @@
       "event": "next-person",
       "guard": "fits && who == 2 && is_player",
       "doc": "A player with the wanted office was found; players are preferred here.",
-      "src": "hst_person_token_handlers.c:305"
+      "src": "hst_person_token_handlers.c:362"
     },
     {
       "from": "search",
@@ -231,7 +231,7 @@
         "left = left - 1"
       ],
       "doc": "A suitable computer character is kept in reserve in case no player fits.",
-      "src": "hst_person_token_handlers.c:302"
+      "src": "hst_person_token_handlers.c:359"
     },
     {
       "from": "search",
@@ -242,7 +242,7 @@
         "left = left - 1"
       ],
       "doc": "This person does not fit and the search goes on.",
-      "src": "hst_person_token_handlers.c:276"
+      "src": "hst_person_token_handlers.c:333"
     },
     {
       "from": "search",
@@ -253,7 +253,7 @@
         "left = 0"
       ],
       "doc": "The whole list was searched without a fitting player, so the reserve computer character is used.",
-      "src": "hst_person_token_handlers.c:315"
+      "src": "hst_person_token_handlers.c:372"
     },
     {
       "from": "search",
@@ -264,7 +264,7 @@
       ],
       "returns": "0",
       "doc": "Nobody in town fits the placeholder.",
-      "src": "hst_person_token_handlers.c:318"
+      "src": "hst_person_token_handlers.c:375"
     },
     {
       "from": "picked",
@@ -278,7 +278,7 @@
       ],
       "returns": "1",
       "doc": "The person is remembered in the slot so that later text and commands can refer to him.",
-      "src": "hst_person_token_handlers.c:322"
+      "src": "hst_person_token_handlers.c:379"
     },
     {
       "from": "picked",
@@ -288,7 +288,7 @@
       ],
       "returns": "1",
       "doc": "The person is named once and not remembered.",
-      "src": "hst_person_token_handlers.c:325"
+      "src": "hst_person_token_handlers.c:382"
     }
   ],
   "notes": [
@@ -296,6 +296,6 @@
     "Tests: guild master office field +0x169 in 0x1e to 0x21; office holders field +0x166 above 0 and not 0xf, 0x15 or 0x1a, plus sex 1 (Amtstraegerin) or 0 (Amtstraeger); church professions class 0xd to 0x12.",
     "hst_HandleRndGildenmeister does not test whether the person is already in a group; the other four handlers do.",
     "hst_HandleRndAmtsperson returns 0 for mode 2; the other four handlers search for mode 2 as for a pick without remembering.",
-    "For _USE, hst_HandleRndKirchenberuf only checks that the remembered person is still active, not that he still has a church profession (hst_person_token_handlers.c:822); the others test the office byte (+0x169 or +0x166)."
+    "For _USE, hst_HandleRndKirchenberuf only checks that the remembered person is still active, not that he still has a church profession (hst_person_token_handlers.c:969); the others test the office byte (+0x169 or +0x166)."
   ]
 }

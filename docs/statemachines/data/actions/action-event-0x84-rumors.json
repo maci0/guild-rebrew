@@ -97,7 +97,7 @@
       "calls": [
         "gm_AddTime"
       ],
-      "src": "he_RunEvent0x84Rumors.c:42"
+      "src": "he_RunEvent0x84Rumors.c:43"
     },
     {
       "from": "s0",
@@ -114,7 +114,7 @@
         "gm_RandomMod",
         "gm_AddTime"
       ],
-      "src": "he_RunEvent0x84Rumors.c:34"
+      "src": "he_RunEvent0x84Rumors.c:35"
     },
     {
       "from": "s0",
@@ -131,7 +131,7 @@
         "gm_RandomMod",
         "gm_AddTime"
       ],
-      "src": "he_RunEvent0x84Rumors.c:36"
+      "src": "he_RunEvent0x84Rumors.c:37"
     },
     {
       "from": "cancelled",
@@ -140,27 +140,27 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunEvent0x84Rumors.c:22",
+      "src": "he_RunEvent0x84Rumors.c:23",
       "doc": "The cancelled action is released on its next call; nothing else happens."
     },
     {
       "from": "s0",
       "to": "cancelled",
       "event": "cancel",
-      "src": "he_RunEvent0x84Rumors.c:20",
+      "src": "he_RunEvent0x84Rumors.c:21",
       "doc": "Code outside this handler cancels the action by writing -1 or -2 to action_state."
     },
     {
       "from": "s1",
       "to": "cancelled",
       "event": "cancel",
-      "src": "he_RunEvent0x84Rumors.c:20",
+      "src": "he_RunEvent0x84Rumors.c:21",
       "doc": "Code outside this handler cancels the action by writing -1 or -2 to action_state."
     }
   ],
   "notes": [
     "GOLD 0x00567ea0, GOLDTL 0x00570250 and GOLDDETL 0x00556210 are RELOC with the same size.",
-    "he_InitEvent0x84Rumors shuffles the order with gm_GenerateShuffledIndices(0x1a, he_RumorMessageOrder) and sets the first call to 8:00 today, or 8:00 four days later when a kind 0x83 action exists (he_InitEvent0x84Rumors.c:19). The shuffle fills entries 0 to 0x19 only (gm_GenerateShuffledIndices.c, RELOC), while the run handler posts entries 0 through 0x1a. he_RumorMessageOrder is int[26] at GOLDTL 0x0077e020 in zero-filled data; entry 0x1a (0x0077e088) has no reference in the binary, so it reads 0 and the last post repeats rumor text g_14ad590[0]. A player sees 27 rumors, one of them twice.",
+    "he_InitEvent0x84Rumors shuffles the order with gm_GenerateShuffledIndices(0x1a, he_RumorMessageOrder) and sets the first call to 8:00 today, or 8:00 four days later when a kind 0x83 action exists (he_InitEvent0x84Rumors.c:20). The shuffle fills entries 0 to 0x19 only (gm_GenerateShuffledIndices.c, RELOC), while the run handler posts entries 0 through 0x1a. he_RumorMessageOrder is int[26] at GOLDTL 0x0077e020 in zero-filled data; entry 0x1a (0x0077e088) has no reference in the binary, so it reads 0 and the last post repeats rumor text g_14ad590[0]. A player sees 27 rumors, one of them twice.",
     "The writer of -1 / -2 is outside this function."
   ]
 }

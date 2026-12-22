@@ -124,7 +124,7 @@
       "from": "*",
       "to": "sm2",
       "event": "cancel",
-      "src": "he_CancelInvalidBuildingAction.c:74",
+      "src": "he_CancelInvalidBuildingAction.c:75",
       "doc": "The owning character no longer exists, so the framework calls the action off before the handler runs. Kind 0x31 is not checked for a dead owner."
     },
     {
@@ -133,7 +133,7 @@
       "event": "tick",
       "guard": "!worker_ok",
       "doc": "The worker no longer exists or is dead, so there is nobody to dismiss. The action marks itself ended and is removed on the next dispatch.",
-      "src": "he_HandleEntlassen.c:34"
+      "src": "he_HandleEntlassen.c:35"
     },
     {
       "from": "s0",
@@ -157,7 +157,7 @@
         "he_FreeAction"
       ],
       "doc": "The worker loses the job. Clears the worker's home_building (+0x16c) by attribute command. If the relation to the employer is above -30 it requests the difference down to -30. Then clears the assigned action, cancels the entity event and starts the walk tagged 'Entlassen'.",
-      "src": "he_HandleEntlassen.c:38"
+      "src": "he_HandleEntlassen.c:39"
     },
     {
       "from": "s0",
@@ -175,7 +175,7 @@
         "he_FreeAction"
       ],
       "doc": "The worker has no workplace on record, so only the current task is cancelled and the worker walks off to a public building.",
-      "src": "he_HandleEntlassen.c:62"
+      "src": "he_HandleEntlassen.c:63"
     },
     {
       "from": "sm1",
@@ -184,7 +184,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_HandleEntlassen.c:83",
+      "src": "he_HandleEntlassen.c:84",
       "doc": "The ended action is removed: its data is released and the slot is cleared."
     },
     {
@@ -194,7 +194,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_HandleEntlassen.c:83",
+      "src": "he_HandleEntlassen.c:84",
       "doc": "The ended action is removed: its data is released and the slot is cleared."
     }
   ],

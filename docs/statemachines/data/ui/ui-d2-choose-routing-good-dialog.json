@@ -103,7 +103,7 @@
     "d2_AddElementToWindow"
    ],
    "doc": "The game calls the function, which starts this dialog.",
-   "src": "d2_RunChooseRoutingGoodDialog.c:77"
+   "src": "d2_RunChooseRoutingGoodDialog.c:78"
   },
   {
    "from": "open",
@@ -113,7 +113,7 @@
     "ret = good"
    ],
    "doc": "The player picks a good for the route.",
-   "src": "d2_RunChooseRoutingGoodDialog.c:106"
+   "src": "d2_RunChooseRoutingGoodDialog.c:107"
   },
   {
    "from": "open",
@@ -123,28 +123,28 @@
     "ret = 0"
    ],
    "doc": "The empty entry carries value 0, so it does not close the dialog.",
-   "src": "d2_RunChooseRoutingGoodDialog.c:106"
+   "src": "d2_RunChooseRoutingGoodDialog.c:107"
   },
   {
    "from": "picked",
    "to": "closed",
    "event": "frame",
    "doc": "The pick is taken over and the picker closes.",
-   "src": "d2_RunChooseRoutingGoodDialog.c:99"
+   "src": "d2_RunChooseRoutingGoodDialog.c:100"
   },
   {
    "from": "open",
    "to": "closed",
    "event": "click-ok",
    "doc": "The player closes the picker without a good.",
-   "src": "d2_RunChooseRoutingGoodDialog.c:100"
+   "src": "d2_RunChooseRoutingGoodDialog.c:101"
   },
   {
    "from": "open",
    "to": "closed",
    "event": "right-click",
    "doc": "The player right clicks, which dismisses the dialog.",
-   "src": "d2_RunChooseRoutingGoodDialog.c:99"
+   "src": "d2_RunChooseRoutingGoodDialog.c:100"
   }
  ],
  "notes": [

@@ -81,7 +81,7 @@
         "d2_ClearStatusTextSlots"
       ],
       "doc": "The game calls the function, which starts this dialog.",
-      "src": "d2_RunFortuneTellerHud.c:19"
+      "src": "d2_RunFortuneTellerHud.c:20"
     },
     {
       "from": "menu",
@@ -91,21 +91,21 @@
         "d2_RunBlutracheDialog"
       ],
       "doc": "The player clicks this contact in the room and its dialog opens.",
-      "src": "d2_RunFortuneTellerHud.c:22"
+      "src": "d2_RunFortuneTellerHud.c:23"
     },
     {
       "from": "in-fluch",
       "to": "menu",
       "event": "sub-closed",
       "doc": "The nested dialog has ended and the menu reacts to clicks again.",
-      "src": "d2_RunFortuneTellerHud.c:19"
+      "src": "d2_RunFortuneTellerHud.c:20"
     },
     {
       "from": "menu",
       "to": "left",
       "event": "leave",
       "doc": "The frame loop ends, for example because the player left the room.",
-      "src": "d2_RunFortuneTellerHud.c:19"
+      "src": "d2_RunFortuneTellerHud.c:20"
     }
   ],
   "notes": [

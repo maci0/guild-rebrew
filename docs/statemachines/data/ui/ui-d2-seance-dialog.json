@@ -121,7 +121,7 @@
         "outcome = -1",
         "close_requested = 0"
       ],
-      "src": "d2_RunSeanceDialog.c:40",
+      "src": "d2_RunSeanceDialog.c:41",
       "calls": [
         "d3snd_SelectVoiceCode",
         "d2_RunSeance"
@@ -132,7 +132,7 @@
       "from": "ritual",
       "to": "resolve",
       "event": "ritual-done",
-      "src": "d2_RunSeanceDialog.c:42",
+      "src": "d2_RunSeanceDialog.c:43",
       "calls": [
         "gm_FindMostWantedCrimeTarget",
         "gv_CalcSeanceBonus",
@@ -148,7 +148,7 @@
       "actions": [
         "outcome = 2"
       ],
-      "src": "d2_RunSeanceDialog.c:81",
+      "src": "d2_RunSeanceDialog.c:82",
       "calls": [
         "io_AppendText",
         "d3snd_QueueSound"
@@ -162,7 +162,7 @@
       "actions": [
         "outcome = 0"
       ],
-      "src": "d2_RunSeanceDialog.c:62",
+      "src": "d2_RunSeanceDialog.c:63",
       "calls": [
         "cm_RequestLinkEvidence",
         "gm_IncreaseEntityStat",
@@ -177,7 +177,7 @@
       "actions": [
         "outcome = 1"
       ],
-      "src": "d2_RunSeanceDialog.c:70",
+      "src": "d2_RunSeanceDialog.c:71",
       "calls": [
         "cm_RequestMoveCredits",
         "io_AppendText",
@@ -192,7 +192,7 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunSeanceDialog.c:85",
+      "src": "d2_RunSeanceDialog.c:86",
       "doc": "The player dismisses the result with the right mouse button."
     },
     {
@@ -200,7 +200,7 @@
       "to": "closed",
       "event": "frame",
       "guard": "close_requested && script_running",
-      "src": "d2_RunSeanceDialog.c:89",
+      "src": "d2_RunSeanceDialog.c:90",
       "calls": [
         "d2_DestroyForm",
         "evt_RequestScriptExit"
@@ -212,7 +212,7 @@
       "to": "closed",
       "event": "frame",
       "guard": "close_requested",
-      "src": "d2_RunSeanceDialog.c:89",
+      "src": "d2_RunSeanceDialog.c:90",
       "calls": [
         "d2_DestroyForm"
       ],
@@ -222,7 +222,7 @@
       "from": "shown",
       "to": "shown",
       "event": "frame",
-      "src": "d2_RunSeanceDialog.c:88",
+      "src": "d2_RunSeanceDialog.c:89",
       "doc": "Nothing was decided in this frame, so the dialog stays open."
     }
   ],

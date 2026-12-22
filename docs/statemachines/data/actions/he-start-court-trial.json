@@ -23,7 +23,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "flags & 2 at +0x78 of the action record: this peer created the action. Set only on the peer that issued the create request. Requesters put bit 2 in the request (for example amt_SendAction0x45.c:50); cm_ExCreateEvent.c:37-40 replaces it by bit 4 (replica) on a networked client that runs the create command without a status cell, and cm_ExecCommand passes a status cell only for commands this client queued itself (cm_IsQueuedCommandComplete.c:146-151). Without a network socket (cm_ExCreateEvent.c:28) the bit stays as requested. Only records with this bit run the decision part of the handler."
+      "doc": "flags & 2 at +0x78 of the action record: this peer created the action. Set only on the peer that issued the create request. Requesters put bit 2 in the request (for example amt_SendAction0x45.c:51); cm_ExCreateEvent.c:38-41 replaces it by bit 4 (replica) on a networked client that runs the create command without a status cell, and cm_ExecCommand passes a status cell only for commands this client queued itself (cm_IsQueuedCommandComplete.c:148-153). Without a network socket (cm_ExCreateEvent.c:29) the bit stays as requested. Only records with this bit run the decision part of the handler."
     },
     {
       "name": "same_accuser_trial",
@@ -58,7 +58,7 @@
     {
       "id": "create",
       "label": "create handler call",
-      "doc": "he_CreateEventFromRequest calls the kind's create handler once, right after it fills the new record (he_CreateEventFromRequest.c:118)."
+      "doc": "he_CreateEventFromRequest calls the kind's create handler once, right after it fills the new record (he_CreateEventFromRequest.c:114)."
     }
   ],
   "initial": "created",
@@ -100,7 +100,7 @@
         "gm_LookupEntityRecordById",
         "gm_AddTime"
       ],
-      "src": "he_StartCourtTrial.c:34",
+      "src": "he_StartCourtTrial.c:35",
       "doc": "This side does not own the decision for the action, so it only keeps the seeded defaults."
     },
     {
@@ -120,7 +120,7 @@
         "he_PostEntityMessage",
         "cm_SendSetHE"
       ],
-      "src": "he_StartCourtTrial.c:44",
+      "src": "he_StartCourtTrial.c:45",
       "doc": "The same accuser already has a case at this court; the game refuses a second one and informs the accuser."
     },
     {
@@ -141,7 +141,7 @@
         "cm_SendSetHE"
       ],
       "doc": "Other trials are already booked at this court, so this one is scheduled one day after the latest of them. Each later trial found pushes the stamp to that trial's stamp plus another 24 hours.",
-      "src": "he_StartCourtTrial.c:54"
+      "src": "he_StartCourtTrial.c:55"
     },
     {
       "from": "created",
@@ -158,7 +158,7 @@
         "cm_RequestUpdateStraftatState",
         "cm_SendSetHE"
       ],
-      "src": "he_StartCourtTrial.c:59",
+      "src": "he_StartCourtTrial.c:60",
       "doc": "The court is free: the trial keeps its default date of tomorrow at hour 10."
     }
   ],

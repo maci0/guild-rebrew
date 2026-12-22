@@ -168,14 +168,14 @@
       "to": "c-owner",
       "event": "open",
       "doc": "The game calls the function, which starts this dialog.",
-      "src": "d2_RunChurchSermonDialog.c:157"
+      "src": "d2_RunChurchSermonDialog.c:155"
     },
     {
       "from": "c-owner",
       "to": "not-opened",
       "guard": "!is_owner",
       "doc": "The church belongs to someone else.",
-      "src": "d2_RunChurchSermonDialog.c:157"
+      "src": "d2_RunChurchSermonDialog.c:155"
     },
     {
       "from": "c-owner",
@@ -188,14 +188,14 @@
         "d2_LoadForm"
       ],
       "doc": "A missing sermon object (entity kind 0x1b5 in the building inventory) is allocated first and a missing Handlung of type 0x2b is requested; both waits pump the command queue.",
-      "src": "d2_RunChurchSermonDialog.c:166"
+      "src": "d2_RunChurchSermonDialog.c:164"
     },
     {
       "from": "c-state",
       "to": "s0",
       "guard": "!prepared",
       "doc": "No Predigt (sermon) is prepared yet, so the dialog offers to prepare one.",
-      "src": "d2_RunChurchSermonDialog.c:195"
+      "src": "d2_RunChurchSermonDialog.c:193"
     },
     {
       "from": "c-state",
@@ -205,13 +205,13 @@
         "gm_LookupEntityRecordById"
       ],
       "doc": "A sermon against a person is already planned.",
-      "src": "d2_RunChurchSermonDialog.c:198"
+      "src": "d2_RunChurchSermonDialog.c:196"
     },
     {
       "from": "c-state",
       "to": "s1",
       "doc": "A sermon is prepared but has no target.",
-      "src": "d2_RunChurchSermonDialog.c:202"
+      "src": "d2_RunChurchSermonDialog.c:200"
     },
     {
       "from": "s0",
@@ -226,7 +226,7 @@
         "cm_RequestChangeAttribute"
       ],
       "doc": "Costs 1 action point and writes 1 to object byte +0x22. Waits for the command with main_RunFrameLoop(0, 0x677c7).",
-      "src": "d2_RunChurchSermonDialog.c:310"
+      "src": "d2_RunChurchSermonDialog.c:308"
     },
     {
       "from": "s1",
@@ -239,7 +239,7 @@
         "cm_RequestChangeAttribute"
       ],
       "doc": "Picker filter type 0x400 with prompt 0x19a2. Writes the target id to +0x1e and two random values below 8 to +0x1c and +0x1d.",
-      "src": "d2_RunChurchSermonDialog.c:332"
+      "src": "d2_RunChurchSermonDialog.c:330"
     },
     {
       "from": "s2",
@@ -250,7 +250,7 @@
         "cm_RequestChangeAttribute"
       ],
       "doc": "The player withdraws the target, so the sermon stays prepared but is aimed at nobody. Writes -1 to +0x1e, +0x1c and +0x1d.",
-      "src": "d2_RunChurchSermonDialog.c:364"
+      "src": "d2_RunChurchSermonDialog.c:362"
     },
     {
       "from": "s0",
@@ -258,7 +258,7 @@
       "event": "tick",
       "guard": "!object_ok",
       "doc": "The sermon or the church was lost while the dialog was open.",
-      "src": "d2_RunChurchSermonDialog.c:217"
+      "src": "d2_RunChurchSermonDialog.c:215"
     },
     {
       "from": "s1",
@@ -266,7 +266,7 @@
       "event": "tick",
       "guard": "!object_ok",
       "doc": "The sermon or the church was lost while the dialog was open.",
-      "src": "d2_RunChurchSermonDialog.c:217"
+      "src": "d2_RunChurchSermonDialog.c:215"
     },
     {
       "from": "s2",
@@ -274,7 +274,7 @@
       "event": "tick",
       "guard": "!object_ok",
       "doc": "The sermon or the church was lost while the dialog was open.",
-      "src": "d2_RunChurchSermonDialog.c:217"
+      "src": "d2_RunChurchSermonDialog.c:215"
     },
     {
       "from": "s1",
@@ -282,7 +282,7 @@
       "event": "tick",
       "guard": "!prepared",
       "doc": "The sermon was held or reset elsewhere.",
-      "src": "d2_RunChurchSermonDialog.c:222"
+      "src": "d2_RunChurchSermonDialog.c:220"
     },
     {
       "from": "s2",
@@ -290,7 +290,7 @@
       "event": "tick",
       "guard": "!prepared",
       "doc": "The sermon was held or reset elsewhere.",
-      "src": "d2_RunChurchSermonDialog.c:222"
+      "src": "d2_RunChurchSermonDialog.c:220"
     },
     {
       "from": "s0",
@@ -298,7 +298,7 @@
       "event": "tick",
       "guard": "prepared && has_target",
       "doc": "The object now shows a prepared sermon with a target.",
-      "src": "d2_RunChurchSermonDialog.c:228"
+      "src": "d2_RunChurchSermonDialog.c:226"
     },
     {
       "from": "s1",
@@ -306,7 +306,7 @@
       "event": "tick",
       "guard": "has_target",
       "doc": "The object now shows a target.",
-      "src": "d2_RunChurchSermonDialog.c:228"
+      "src": "d2_RunChurchSermonDialog.c:226"
     },
     {
       "from": "s0",
@@ -314,27 +314,27 @@
       "event": "tick",
       "guard": "prepared",
       "doc": "Line 231 applies when the target id is set but does not resolve. With an unset target the refresh leaves the state unchanged.",
-      "src": "d2_RunChurchSermonDialog.c:231"
+      "src": "d2_RunChurchSermonDialog.c:229"
     },
     {
       "from": "s3",
       "to": "closed",
       "doc": "The dialog closes itself because there is nothing left to plan.",
-      "src": "d2_RunChurchSermonDialog.c:305"
+      "src": "d2_RunChurchSermonDialog.c:303"
     },
     {
       "from": "*",
       "to": "closed",
       "event": "click-cancel",
       "doc": "The player presses the cancel button.",
-      "src": "d2_RunChurchSermonDialog.c:379"
+      "src": "d2_RunChurchSermonDialog.c:377"
     },
     {
       "from": "*",
       "to": "closed",
       "event": "right-click",
       "doc": "The player right clicks, which dismisses the dialog.",
-      "src": "d2_RunChurchSermonDialog.c:305"
+      "src": "d2_RunChurchSermonDialog.c:303"
     }
   ],
   "notes": [

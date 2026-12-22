@@ -88,7 +88,7 @@
         "cm_RequestChangeAttribute",
         "cut_SpawnBombThrow"
       ],
-      "src": "cut_FinishPotThrow.c:32",
+      "src": "cut_FinishPotThrow.c:33",
       "doc": "The pot grenade leaves the hand and the host counts one less."
     },
     {
@@ -99,7 +99,7 @@
       "calls": [
         "cut_SpawnBombThrow"
       ],
-      "src": "cut_FinishPotThrow.c:32",
+      "src": "cut_FinishPotThrow.c:33",
       "doc": "The pot grenade leaves the hand."
     },
     {

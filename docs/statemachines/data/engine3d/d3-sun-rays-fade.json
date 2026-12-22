@@ -146,7 +146,7 @@
         "d3_UpdateSunRays"
       ],
       "doc": "The sun comes out: the model sonnenstrahlen is created at the camera, facing like the scene light, and starts invisible.",
-      "src": "sonnenstrahlen.c:55"
+      "src": "sonnenstrahlen.c:57"
     },
     {
       "from": "fading-in",
@@ -194,7 +194,7 @@
         "d3_ChangeObjectTransparency"
       ],
       "doc": "The rays are a little more visible than in the last frame.",
-      "src": "d3_UpdateSunRays.c:171"
+      "src": "d3_UpdateSunRays.c:168"
     },
     {
       "from": "fading-out",
@@ -223,7 +223,7 @@
         "d3_ChangeObjectTransparency"
       ],
       "doc": "The rays are a little weaker than in the last frame.",
-      "src": "d3_UpdateSunRays.c:177"
+      "src": "d3_UpdateSunRays.c:174"
     },
     {
       "from": "shown",
@@ -239,7 +239,7 @@
         "d3_ChangeObjectTransparency"
       ],
       "doc": "The rays follow the camera and turn toward the light by 0.0002 rad per update.",
-      "src": "d3_UpdateSunRays.c:186"
+      "src": "d3_UpdateSunRays.c:183"
     }
   ],
   "notes": [

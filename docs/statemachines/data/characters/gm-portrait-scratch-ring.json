@@ -67,7 +67,7 @@
       "from": "idle",
       "to": "pick",
       "event": "select",
-      "src": "gm_SelectEntityHeadSet.c:38",
+      "src": "gm_SelectEntityHeadSet.c:45",
       "doc": "Code that draws or spawns a character asks for its head set."
     },
     {
@@ -83,7 +83,7 @@
     {
       "from": "pick",
       "to": "idle",
-      "src": "gm_SelectEntityHeadSet.c:73",
+      "src": "gm_SelectEntityHeadSet.c:74",
       "doc": "Characters of kind 0x11 get one of three fixed head sets at random; characters selected by the entity bytes +0x164 or +0x165 and all others get an entry of the fixed head set tables, and the ring is not touched. What the bytes +0x164 and +0x165 stand for is not named in the code."
     }
   ],

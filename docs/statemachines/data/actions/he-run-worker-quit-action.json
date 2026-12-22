@@ -102,7 +102,7 @@
       "event": "start",
       "guard": "person_ok",
       "doc": "The employee exists and is of a class that can quit, so the notice takes effect right away. Due time +0x52 = start time +0x44.",
-      "src": "he_RunWorkerQuitAction.c:33"
+      "src": "he_RunWorkerQuitAction.c:34"
     },
     {
       "from": "new",
@@ -111,14 +111,14 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunWorkerQuitAction.c:37",
+      "src": "he_RunWorkerQuitAction.c:38",
       "doc": "The person is gone or of a class that cannot quit, so nothing happens."
     },
     {
       "from": "s0",
       "to": "neg",
       "event": "cancel",
-      "src": "he_RunWorkerQuitAction.c:130",
+      "src": "he_RunWorkerQuitAction.c:132",
       "doc": "The action is cancelled from outside before it finished its work."
     },
     {
@@ -128,7 +128,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunWorkerQuitAction.c:133",
+      "src": "he_RunWorkerQuitAction.c:135",
       "doc": "A cancelled action is dropped without doing anything more."
     },
     {
@@ -154,7 +154,7 @@
         "he_FreeAction"
       ],
       "doc": "The employee quits: the job is given up, the person walks off to a public building, likes the employer a little less, and the employer is told. Clears the person's action and event, writes 0 to the workplace field +0x16c, walks the person to a fallback public building (tag \"Entlassen\"), changes the relation by -5 and posts text 0x1bac (code 0x5f2, _NACHRICHTEN_HS_01) to the employer.",
-      "src": "he_RunWorkerQuitAction.c:66"
+      "src": "he_RunWorkerQuitAction.c:68"
     },
     {
       "from": "s0",
@@ -164,11 +164,11 @@
         "he_FreeAction"
       ],
       "doc": "The employee is gone, has no job, or is not unhappy enough any more, so nobody quits. Person gone, unemployed or relation better than -26.",
-      "src": "he_RunWorkerQuitAction.c:64"
+      "src": "he_RunWorkerQuitAction.c:66"
     }
   ],
   "notes": [
-    "Editions: GOLD 0x0055e450 and GOLDTL 0x00566700 are 531 bytes and fall back to he_PostEntityMessage when the workplace has no primary slot. GOLDDETL 0x0054c810 is 458 bytes and always calls he_MessageBoxQuickjump with the primary slot (he_RunWorkerQuitAction.c:88)."
+    "Editions: GOLD 0x0055e450 and GOLDTL 0x00566700 are 531 bytes and fall back to he_PostEntityMessage when the workplace has no primary slot. GOLDDETL 0x0054c810 is 458 bytes and always calls he_MessageBoxQuickjump with the primary slot (he_RunWorkerQuitAction.c:90)."
   ],
   "subsystem": "actions"
 }

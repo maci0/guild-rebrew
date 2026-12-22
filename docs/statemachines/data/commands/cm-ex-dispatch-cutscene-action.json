@@ -135,7 +135,7 @@
       "actions": [
         "ret = 1"
       ],
-      "src": "cm_ExDispatchCutsceneAction.c:20",
+      "src": "cm_ExDispatchCutsceneAction.c:21",
       "doc": "The cutscene named in the packet is not the one running here."
     },
     {
@@ -149,14 +149,14 @@
       "calls": [
         "cut_QueueHideCharacter"
       ],
-      "src": "cm_ExDispatchCutsceneAction.c:47",
+      "src": "cm_ExDispatchCutsceneAction.c:48",
       "doc": "The actor is hidden, for example when it leaves the scene."
     },
     {
       "from": "a1",
       "to": "idle",
       "event": "return",
-      "src": "cm_ExDispatchCutsceneAction.c:77",
+      "src": "cm_ExDispatchCutsceneAction.c:78",
       "doc": "The handler returns and the queue walker goes on to the next queued command."
     },
     {
@@ -171,14 +171,14 @@
         "cut_SyncEntityTransform",
         "cut_StartCombatAttack"
       ],
-      "src": "cm_ExDispatchCutsceneAction.c:25",
+      "src": "cm_ExDispatchCutsceneAction.c:26",
       "doc": "The actor attacks, as in a duel or robbery scene. It is first put at the exact position the sending machine had."
     },
     {
       "from": "a2",
       "to": "idle",
       "event": "return",
-      "src": "cm_ExDispatchCutsceneAction.c:77",
+      "src": "cm_ExDispatchCutsceneAction.c:78",
       "doc": "The handler returns and the queue walker goes on to the next queued command."
     },
     {
@@ -193,14 +193,14 @@
         "cut_SyncEntityTransform",
         "d3_UpdateConquerFlag"
       ],
-      "src": "cm_ExDispatchCutsceneAction.c:65",
+      "src": "cm_ExDispatchCutsceneAction.c:66",
       "doc": "The flag that shows a building as conquered is updated at the actor's position."
     },
     {
       "from": "a3",
       "to": "idle",
       "event": "return",
-      "src": "cm_ExDispatchCutsceneAction.c:77",
+      "src": "cm_ExDispatchCutsceneAction.c:78",
       "doc": "The handler returns and the queue walker goes on to the next queued command."
     },
     {
@@ -214,14 +214,14 @@
       "calls": [
         "gm_StartGroundCollectAction"
       ],
-      "src": "cm_ExDispatchCutsceneAction.c:52",
+      "src": "cm_ExDispatchCutsceneAction.c:53",
       "doc": "The actor starts collecting something from the ground."
     },
     {
       "from": "a4",
       "to": "idle",
       "event": "return",
-      "src": "cm_ExDispatchCutsceneAction.c:77",
+      "src": "cm_ExDispatchCutsceneAction.c:78",
       "doc": "The handler returns and the queue walker goes on to the next queued command."
     },
     {
@@ -235,14 +235,14 @@
       "calls": [
         "gm_StartGroundPickupAnimation"
       ],
-      "src": "cm_ExDispatchCutsceneAction.c:57",
+      "src": "cm_ExDispatchCutsceneAction.c:58",
       "doc": "The actor plays the animation of picking something up."
     },
     {
       "from": "a5",
       "to": "idle",
       "event": "return",
-      "src": "cm_ExDispatchCutsceneAction.c:77",
+      "src": "cm_ExDispatchCutsceneAction.c:78",
       "doc": "The handler returns and the queue walker goes on to the next queued command."
     },
     {
@@ -257,14 +257,14 @@
         "cut_SyncEntityTransform",
         "gm_CancelEntityActionQueue"
       ],
-      "src": "cm_ExDispatchCutsceneAction.c:36",
+      "src": "cm_ExDispatchCutsceneAction.c:37",
       "doc": "Everything the actor still had queued is cancelled, after its position is corrected."
     },
     {
       "from": "a6",
       "to": "idle",
       "event": "return",
-      "src": "cm_ExDispatchCutsceneAction.c:77",
+      "src": "cm_ExDispatchCutsceneAction.c:78",
       "doc": "The handler returns and the queue walker goes on to the next queued command."
     },
     {
@@ -278,14 +278,14 @@
       "calls": [
         "cut_CancelActorActions"
       ],
-      "src": "cm_ExDispatchCutsceneAction.c:62",
+      "src": "cm_ExDispatchCutsceneAction.c:63",
       "doc": "All actions of the actor are cancelled, even when it is no longer active."
     },
     {
       "from": "a7",
       "to": "idle",
       "event": "return",
-      "src": "cm_ExDispatchCutsceneAction.c:77",
+      "src": "cm_ExDispatchCutsceneAction.c:78",
       "doc": "The handler returns and the queue walker goes on to the next queued command."
     },
     {
@@ -295,28 +295,28 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "cm_ExDispatchCutsceneAction.c:76",
+      "src": "cm_ExDispatchCutsceneAction.c:77",
       "doc": "The kind is unknown or the actor is no longer active. Nothing is shown."
     },
     {
       "from": "skipped",
       "to": "idle",
       "event": "return",
-      "src": "cm_ExDispatchCutsceneAction.c:77",
+      "src": "cm_ExDispatchCutsceneAction.c:78",
       "doc": "The handler returns and the queue walker goes on to the next queued command."
     },
     {
       "from": "stale",
       "to": "idle",
       "event": "return",
-      "src": "cm_ExDispatchCutsceneAction.c:21",
+      "src": "cm_ExDispatchCutsceneAction.c:22",
       "doc": "The handler returns and the queue walker goes on to the next queued command."
     }
   ],
   "notes": [
     "Kinds 2, 3 and 6 first move the actor to the position and rotation carried in the packet (cut_SyncEntityTransform).",
     "The enum names in cutscene_action_ids.h are inferred from the callees.",
-    "The actor record is looked up before the switch and dereferenced without a null test (cm_ExDispatchCutsceneAction.c:23-26).",
+    "The actor record is looked up before the switch and dereferenced without a null test (cm_ExDispatchCutsceneAction.c:24-27).",
     "The server relays command 0x55 through cm_InitDefaultResponse without looking at it."
   ]
 }

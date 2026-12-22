@@ -59,7 +59,7 @@
       "event": "frame",
       "guard": "picked || on_route",
       "doc": "The building was picked or became a stop, so its marker lights up.",
-      "src": "d2_UpdateRouteMapControlStates.c:62"
+      "src": "d2_UpdateRouteMapControlStates.c:63"
     },
     {
       "from": "lit",
@@ -67,14 +67,14 @@
       "event": "frame",
       "guard": "!picked && !on_route",
       "doc": "The stop was removed or another building was picked, so the marker goes back to normal.",
-      "src": "d2_UpdateRouteMapControlStates.c:37"
+      "src": "d2_UpdateRouteMapControlStates.c:38"
     },
     {
       "from": "lit",
       "to": "lit",
       "event": "frame",
       "doc": "The building is still picked or a stop of the route, so its marker stays lit.",
-      "src": "d2_UpdateRouteMapControlStates.c:46"
+      "src": "d2_UpdateRouteMapControlStates.c:47"
     },
     {
       "from": "plain",
@@ -82,7 +82,7 @@
       "event": "frame",
       "guard": "!picked && !on_route",
       "doc": "The building is neither picked nor a stop of the route, so its marker stays plain.",
-      "src": "d2_UpdateRouteMapControlStates.c:37"
+      "src": "d2_UpdateRouteMapControlStates.c:38"
     }
   ],
   "notes": [

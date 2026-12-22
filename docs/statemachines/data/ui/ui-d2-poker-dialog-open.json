@@ -74,7 +74,7 @@
         "d2_SetElementEnabled"
       ],
       "doc": "The form Locations\\zigeuner\\poker is loaded, centered and its id stored. A second global (0x6ad580) is reset to -1, the slot records of sub windows 2, 3 and 6 are reset, a row of five buttons is created in window 6 and the third button (0x6ad574) starts disabled.",
-      "src": "d2_OpenPokerDialog.c:31"
+      "src": "d2_OpenPokerDialog.c:32"
     },
     {
       "from": "closed",
@@ -87,7 +87,7 @@
         "d2_LoadForm"
       ],
       "doc": "The form cannot be loaded. The id stays -1 and the card game gets 0.",
-      "src": "d2_OpenPokerDialog.c:32"
+      "src": "d2_OpenPokerDialog.c:33"
     },
     {
       "from": "open",
@@ -97,7 +97,7 @@
         "ret = 0"
       ],
       "doc": "The dialog is already on screen, so the call is refused with 0.",
-      "src": "d2_OpenPokerDialog.c:28"
+      "src": "d2_OpenPokerDialog.c:29"
     }
   ],
   "notes": [

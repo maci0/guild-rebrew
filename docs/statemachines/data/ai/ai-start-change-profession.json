@@ -176,7 +176,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartChangeProfession.c:23",
+      "src": "ai_StartChangeProfession.c:24",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -186,7 +186,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartChangeProfession.c:23",
+      "src": "ai_StartChangeProfession.c:24",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -196,7 +196,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartChangeProfession.c:23",
+      "src": "ai_StartChangeProfession.c:24",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -207,7 +207,7 @@
         "gm_GetEntityTableEntry"
       ],
       "returns": "0",
-      "src": "ai_StartChangeProfession.c:38",
+      "src": "ai_StartChangeProfession.c:39",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -216,7 +216,7 @@
       "calls": [
         "gm_GetEntityTableEntry"
       ],
-      "src": "ai_StartChangeProfession.c:38",
+      "src": "ai_StartChangeProfession.c:39",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -224,13 +224,13 @@
       "to": "rejected",
       "guard": "x194 < 4",
       "returns": "0",
-      "src": "ai_StartChangeProfession.c:41",
+      "src": "ai_StartChangeProfession.c:42",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
       "from": "c-x194",
       "to": "c-entry",
-      "src": "ai_StartChangeProfession.c:41",
+      "src": "ai_StartChangeProfession.c:42",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -238,13 +238,13 @@
       "to": "rejected",
       "guard": "!entry_found",
       "returns": "0",
-      "src": "ai_StartChangeProfession.c:44",
+      "src": "ai_StartChangeProfession.c:45",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
       "from": "c-entry",
       "to": "c-treasury",
-      "src": "ai_StartChangeProfession.c:44",
+      "src": "ai_StartChangeProfession.c:45",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -255,7 +255,7 @@
         "gm_GetSeasonTreasury"
       ],
       "returns": "0",
-      "src": "ai_StartChangeProfession.c:48",
+      "src": "ai_StartChangeProfession.c:49",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -264,7 +264,7 @@
       "calls": [
         "gm_GetSeasonTreasury"
       ],
-      "src": "ai_StartChangeProfession.c:48",
+      "src": "ai_StartChangeProfession.c:49",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -276,7 +276,7 @@
         "he_fn_Handlung"
       ],
       "returns": "0",
-      "src": "ai_StartChangeProfession.c:53",
+      "src": "ai_StartChangeProfession.c:54",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -286,7 +286,7 @@
         "he_StartHandlungSearch",
         "he_fn_Handlung"
       ],
-      "src": "ai_StartChangeProfession.c:53",
+      "src": "ai_StartChangeProfession.c:54",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -299,7 +299,7 @@
         "gm_RandomMod"
       ],
       "returns": "0",
-      "src": "ai_StartChangeProfession.c:108",
+      "src": "ai_StartChangeProfession.c:109",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -310,7 +310,7 @@
         "gm_MapBuildingCatToGuildSlot",
         "gm_RandomMod"
       ],
-      "src": "ai_StartChangeProfession.c:108",
+      "src": "ai_StartChangeProfession.c:109",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -322,7 +322,7 @@
         "gm_JobToBuildingType"
       ],
       "returns": "0",
-      "src": "ai_StartChangeProfession.c:84",
+      "src": "ai_StartChangeProfession.c:85",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -332,7 +332,7 @@
         "gm_GetRangeStatId",
         "gm_JobToBuildingType"
       ],
-      "src": "ai_StartChangeProfession.c:84",
+      "src": "ai_StartChangeProfession.c:85",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -343,7 +343,7 @@
         "ai_PrepareBuildSite"
       ],
       "returns": "0",
-      "src": "ai_StartChangeProfession.c:94",
+      "src": "ai_StartChangeProfession.c:95",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -352,7 +352,7 @@
       "calls": [
         "ai_PrepareBuildSite"
       ],
-      "src": "ai_StartChangeProfession.c:94",
+      "src": "ai_StartChangeProfession.c:95",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -363,7 +363,7 @@
         "gm_GetTypeProductValue"
       ],
       "returns": "0",
-      "src": "ai_StartChangeProfession.c:97",
+      "src": "ai_StartChangeProfession.c:98",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -376,7 +376,7 @@
         "gm_GetTypeProductValue"
       ],
       "doc": "The dynasty will start a new trade by building its first workshop. a3 = {type 5, building type, 1, +0x10 stat id}, a4 = site record.",
-      "src": "ai_StartChangeProfession.c:100"
+      "src": "ai_StartChangeProfession.c:101"
     }
   ],
   "notes": [

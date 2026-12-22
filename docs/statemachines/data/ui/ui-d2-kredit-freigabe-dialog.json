@@ -107,7 +107,7 @@
         "close_requested = 0",
         "pending_shown = 1"
       ],
-      "src": "d2_RunKreditFreigabeDialog.c:59",
+      "src": "d2_RunKreditFreigabeDialog.c:94",
       "calls": [
         "d2_LoadForm",
         "d2_CenterDialogWindows",
@@ -124,7 +124,7 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunKreditFreigabeDialog.c:73",
+      "src": "d2_RunKreditFreigabeDialog.c:108",
       "doc": "The player right clicks to dismiss the dialog. Nothing is sent; the loop ends on the next frame."
     },
     {
@@ -134,7 +134,7 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunKreditFreigabeDialog.c:73",
+      "src": "d2_RunKreditFreigabeDialog.c:108",
       "doc": "The lender presses cancel and keeps the old settings."
     },
     {
@@ -146,7 +146,7 @@
         "moved = 1",
         "close_requested = 1"
       ],
-      "src": "d2_RunKreditFreigabeDialog.c:82",
+      "src": "d2_RunKreditFreigabeDialog.c:117",
       "calls": [
         "cm_RequestMoveCredits",
         "cm_BeginPacketFieldDelta",
@@ -163,7 +163,7 @@
         "moved = 2",
         "close_requested = 1"
       ],
-      "src": "d2_RunKreditFreigabeDialog.c:91",
+      "src": "d2_RunKreditFreigabeDialog.c:126",
       "calls": [
         "cm_RequestMoveCredits",
         "cm_BeginPacketFieldDelta",
@@ -180,7 +180,7 @@
       "actions": [
         "pending_shown = 0"
       ],
-      "src": "d2_RunKreditFreigabeDialog.c:105",
+      "src": "d2_RunKreditFreigabeDialog.c:140",
       "calls": [
         "d2_DestroyForm"
       ],
@@ -190,7 +190,7 @@
       "from": "open",
       "to": "open",
       "event": "frame",
-      "src": "d2_RunKreditFreigabeDialog.c:72",
+      "src": "d2_RunKreditFreigabeDialog.c:107",
       "doc": "A frame passes with no close request. The dialog stays on screen."
     }
   ],

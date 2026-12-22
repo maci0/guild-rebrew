@@ -114,7 +114,7 @@
         "d2_RunMissionBriefingDialog"
       ],
       "doc": "A history mission ended. All pending mission jobs are cleared and the mission's closing briefing is shown first.",
-      "src": "d2_RunActiveHistoryMissionDialog.c:64"
+      "src": "d2_RunActiveHistoryMissionDialog.c:66"
     },
     {
       "from": "briefing",
@@ -124,7 +124,7 @@
         "d2_GetWindowListItem"
       ],
       "doc": "The briefing text was read and closed. The three choice dialog appears.",
-      "src": "d2_RunActiveHistoryMissionDialog.c:70"
+      "src": "d2_RunActiveHistoryMissionDialog.c:72"
     },
     {
       "from": "open",
@@ -141,7 +141,7 @@
         "cm_StepCommandQueue"
       ],
       "doc": "The player takes a follow up mission. A random mission job is created, the server is told and the game waits for the reply.",
-      "src": "d2_RunActiveHistoryMissionDialog.c:81"
+      "src": "d2_RunActiveHistoryMissionDialog.c:83"
     },
     {
       "from": "open",
@@ -156,7 +156,7 @@
         "cm_StepCommandQueue"
       ],
       "doc": "The player continues without a mission. The selected mission is cleared, the server is told and the game waits for the reply.",
-      "src": "d2_RunActiveHistoryMissionDialog.c:93"
+      "src": "d2_RunActiveHistoryMissionDialog.c:95"
     },
     {
       "from": "open",
@@ -172,7 +172,7 @@
         "cm_StepCommandQueue"
       ],
       "doc": "The player ends the session. The selected mission is cleared, the server is told with the end flag set and the game waits for the reply.",
-      "src": "d2_RunActiveHistoryMissionDialog.c:104"
+      "src": "d2_RunActiveHistoryMissionDialog.c:106"
     },
     {
       "from": "open",
@@ -182,7 +182,7 @@
         "d2_DestroyForm"
       ],
       "doc": "A choice was made, so the choice dialog is removed from the screen.",
-      "src": "d2_RunActiveHistoryMissionDialog.c:117"
+      "src": "d2_RunActiveHistoryMissionDialog.c:119"
     },
     {
       "from": "after",
@@ -196,7 +196,7 @@
         "sb_ReleaseSampleBank"
       ],
       "doc": "A follow up mission was taken. Its mission description dialog is shown next, then the mission voice samples are freed.",
-      "src": "d2_RunActiveHistoryMissionDialog.c:119"
+      "src": "d2_RunActiveHistoryMissionDialog.c:121"
     },
     {
       "from": "after",
@@ -210,7 +210,7 @@
         "sb_ReleaseSampleBank"
       ],
       "doc": "The player chose to leave. main_ExitToGameLoop sets main_ExitGameLoopFlag so the game loop ends, and the mission voice samples are freed.",
-      "src": "d2_RunActiveHistoryMissionDialog.c:122"
+      "src": "d2_RunActiveHistoryMissionDialog.c:124"
     },
     {
       "from": "after",
@@ -219,7 +219,7 @@
         "sb_ReleaseSampleBank"
       ],
       "doc": "The player plays on without a mission. Only the mission voice samples are freed.",
-      "src": "d2_RunActiveHistoryMissionDialog.c:125"
+      "src": "d2_RunActiveHistoryMissionDialog.c:127"
     }
   ],
   "notes": [

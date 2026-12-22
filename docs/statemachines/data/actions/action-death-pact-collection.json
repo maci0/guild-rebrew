@@ -119,13 +119,13 @@
         "gm_AddTime"
       ],
       "doc": "The debtor of the Pakt mit dem Tod (pact with death) has three days before the debt is collected. due = now + 72 hours, action_state = 0.",
-      "src": "he_StartAction0x8e.c:13"
+      "src": "he_StartAction0x8e.c:14"
     },
     {
       "from": "s0",
       "to": "sm2",
       "event": "cancel",
-      "src": "he_CancelInvalidBuildingAction.c:74",
+      "src": "he_CancelInvalidBuildingAction.c:75",
       "doc": "The owner of the action no longer exists, so the framework marks the action as cancelled. Kind 0x8e is not checked for a dead owner."
     },
     {

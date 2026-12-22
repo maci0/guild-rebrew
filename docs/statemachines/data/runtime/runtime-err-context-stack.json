@@ -238,7 +238,7 @@
         "trap = 0"
       ],
       "doc": "The game notes what it is about to do. Stores line at +0x70, up to 0x2f bytes of msg at +0xe and of module at +0x3e.",
-      "src": "ErrorContext.c:16"
+      "src": "ErrorContext.c:30"
     },
     {
       "from": "unallocated",
@@ -247,7 +247,7 @@
       "actions": [
         "trap = 1"
       ],
-      "src": "ErrorContext.c:55",
+      "src": "ErrorContext.c:88",
       "doc": "A pop without any stack is a programming error and stops in the debugger."
     },
     {
@@ -260,7 +260,7 @@
         "trap = 0"
       ],
       "doc": "The noted step went well, so its note is erased. Clears the two text fields and the line of the popped frame.",
-      "src": "ErrorContext.c:49"
+      "src": "ErrorContext.c:82"
     },
     {
       "from": "ready",
@@ -269,7 +269,7 @@
       "actions": [
         "trap = 1"
       ],
-      "src": "ErrorContext.c:55",
+      "src": "ErrorContext.c:88",
       "doc": "A pop without a matching push is a programming error and stops in the debugger."
     },
     {
@@ -280,7 +280,7 @@
         "dumped = 0",
         "trap = 0"
       ],
-      "src": "ErrorContext.c:65",
+      "src": "ErrorContext.c:112",
       "doc": "With no stack there is nothing to write to the tracker log."
     },
     {
@@ -295,7 +295,7 @@
         "LogMessageInternal"
       ],
       "doc": "Walks from the top frame down to the base and logs each one at severity 0x400 (___tracker.log).",
-      "src": "ErrorContext.c:67"
+      "src": "ErrorContext.c:114"
     },
     {
       "from": "unallocated",

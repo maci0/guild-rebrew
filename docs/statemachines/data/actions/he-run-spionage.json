@@ -171,7 +171,7 @@
       "from": "*",
       "to": "cx",
       "event": "cancel",
-      "src": "he_RunSpionage.c:56",
+      "src": "he_RunSpionage.c:57",
       "doc": "Someone outside the handler asks the action to stop: the game cancels it (-1) or the entity's actions are cleared (-2). The handler also sends -1 to itself to end the job."
     },
     {
@@ -187,7 +187,7 @@
         "cm_RequestKillSpieler",
         "he_FreeAction"
       ],
-      "src": "he_RunSpionage.c:61",
+      "src": "he_RunSpionage.c:62",
       "doc": "The job ends on the client that created the spy: the spy stops what it is doing and is removed from the game."
     },
     {
@@ -197,7 +197,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunSpionage.c:64",
+      "src": "he_RunSpionage.c:65",
       "doc": "The job ends without a spy to remove (other client, or the spy was never spawned)."
     },
     {
@@ -205,7 +205,7 @@
       "to": "s0",
       "event": "step",
       "guard": "hold || !cmd_done",
-      "src": "he_RunSpionage.c:67",
+      "src": "he_RunSpionage.c:68",
       "doc": "The record is on hold or the last state change command has not been confirmed yet, so the job does not advance this call."
     },
     {
@@ -213,7 +213,7 @@
       "to": "s1",
       "event": "step",
       "guard": "hold || !cmd_done",
-      "src": "he_RunSpionage.c:67",
+      "src": "he_RunSpionage.c:68",
       "doc": "The record is on hold or the last state change command has not been confirmed yet, so the job does not advance this call."
     },
     {
@@ -221,7 +221,7 @@
       "to": "s2",
       "event": "step",
       "guard": "hold || !cmd_done",
-      "src": "he_RunSpionage.c:67",
+      "src": "he_RunSpionage.c:68",
       "doc": "The record is on hold or the last state change command has not been confirmed yet, so the job does not advance this call."
     },
     {
@@ -229,7 +229,7 @@
       "to": "s3",
       "event": "step",
       "guard": "hold || !cmd_done",
-      "src": "he_RunSpionage.c:67",
+      "src": "he_RunSpionage.c:68",
       "doc": "The record is on hold or the last state change command has not been confirmed yet, so the job does not advance this call."
     },
     {
@@ -237,7 +237,7 @@
       "to": "s4",
       "event": "step",
       "guard": "hold || !cmd_done",
-      "src": "he_RunSpionage.c:67",
+      "src": "he_RunSpionage.c:68",
       "doc": "The record is on hold or the last state change command has not been confirmed yet, so the job does not advance this call."
     },
     {
@@ -256,7 +256,7 @@
         "cm_SendSetHE"
       ],
       "doc": "The spy exists, is paid for and starts work for the house. f_d8 becomes the spy's entity id, the fee f_e4 is charged and added to the house statistic at +0x28, and the spy is bound to this record.",
-      "src": "he_RunSpionage.c:96"
+      "src": "he_RunSpionage.c:97"
     },
     {
       "from": "s0",
@@ -266,7 +266,7 @@
         "cm_SendSetHE"
       ],
       "doc": "No spy could be created, so the job only waits for its end and no fee is charged. f_d8 = -1, due time = job end time.",
-      "src": "he_RunSpionage.c:101"
+      "src": "he_RunSpionage.c:102"
     },
     {
       "from": "s1",
@@ -278,7 +278,7 @@
         "cm_SendSetHE"
       ],
       "doc": "There is no building in town the spy could visit, so the job ends. cm_SendSetHE(-1) one minute ahead.",
-      "src": "he_RunSpionage.c:134"
+      "src": "he_RunSpionage.c:135"
     },
     {
       "from": "s1",
@@ -289,7 +289,7 @@
         "gm_AddTime",
         "cm_SendSetHE"
       ],
-      "src": "he_RunSpionage.c:148",
+      "src": "he_RunSpionage.c:149",
       "doc": "The spy character no longer exists, so the job is ended a minute later."
     },
     {
@@ -305,7 +305,7 @@
         "cm_SendSetHE"
       ],
       "doc": "The spy walks to the building; its id is kept in f_b4. The scan cursor f_bc advances by the stride f_c0 modulo 256.",
-      "src": "he_RunSpionage.c:144"
+      "src": "he_RunSpionage.c:145"
     },
     {
       "from": "s2",
@@ -315,7 +315,7 @@
       "calls": [
         "cm_SendSetHE"
       ],
-      "src": "he_RunSpionage.c:155",
+      "src": "he_RunSpionage.c:156",
       "doc": "The building the spy was walking to no longer exists; the job is ended."
     },
     {
@@ -327,7 +327,7 @@
         "gm_AddTime",
         "cm_SendSetHE"
       ],
-      "src": "he_RunSpionage.c:161",
+      "src": "he_RunSpionage.c:162",
       "doc": "The spy disappeared on the way; the job is ended with the due time 6 minutes after the previous one (5 added at the start of the step, 1 here)."
     },
     {
@@ -340,7 +340,7 @@
         "cm_SendSetHE"
       ],
       "doc": "Not there yet: check again 10 minutes after the previous due time, because the 5 minutes added at the start of the step are added again.",
-      "src": "he_RunSpionage.c:167"
+      "src": "he_RunSpionage.c:168"
     },
     {
       "from": "s2",
@@ -350,7 +350,7 @@
       "calls": [
         "cm_SendSetHE"
       ],
-      "src": "he_RunSpionage.c:181",
+      "src": "he_RunSpionage.c:182",
       "doc": "The watched house was destroyed or lost its owner; there is nobody to report on, so the job ends."
     },
     {
@@ -368,7 +368,7 @@
         "cm_SendSetHE"
       ],
       "doc": "Job time over: walk to the watched house. The due time is 5 minutes after the previous one.",
-      "src": "he_RunSpionage.c:175"
+      "src": "he_RunSpionage.c:176"
     },
     {
       "from": "s2",
@@ -382,7 +382,7 @@
         "cm_SendSetHE"
       ],
       "doc": "Time left: pick the next building, due 5 minutes after the previous due time.",
-      "src": "he_RunSpionage.c:178"
+      "src": "he_RunSpionage.c:179"
     },
     {
       "from": "s3",
@@ -392,7 +392,7 @@
       "calls": [
         "cm_SendSetHE"
       ],
-      "src": "he_RunSpionage.c:207",
+      "src": "he_RunSpionage.c:208",
       "doc": "The watched house is gone before the spy got there; the job ends without a report."
     },
     {
@@ -404,7 +404,7 @@
         "gm_AddTime",
         "cm_SendSetHE"
       ],
-      "src": "he_RunSpionage.c:191",
+      "src": "he_RunSpionage.c:192",
       "doc": "The spy is still walking to the watched house; look again 10 minutes after the previous due time (5 at the start of the step, 5 more here)."
     },
     {
@@ -420,7 +420,7 @@
         "cm_SendSetHE"
       ],
       "doc": "Report 0x1734 about the entity in f_c4 goes to the hiring house, then cm_SendSetHE(-1) ends the job. The message is skipped if f_c4 does not resolve.",
-      "src": "he_RunSpionage.c:207"
+      "src": "he_RunSpionage.c:208"
     },
     {
       "from": "s4",
@@ -430,7 +430,7 @@
         "gm_AddTime",
         "cm_SendSetHE"
       ],
-      "src": "he_RunSpionage.c:211",
+      "src": "he_RunSpionage.c:212",
       "doc": "No spy could be created. The record idles until the job's end time and then ends without a fee or report."
     }
   ],

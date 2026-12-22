@@ -202,7 +202,7 @@
         "used = 0"
       ],
       "doc": "A new round begins: the mask 0x3d31ffc7 on +0x1cc clears mask 0x40000, so the person may interrogate again.",
-      "src": "gm_RunRoundUpdate.c:111"
+      "src": "gm_RunRoundUpdate.c:106"
     },
     {
       "from": "entry",
@@ -411,6 +411,6 @@
     "The player branch looks the office up from the picked person without testing that the person holds an office.",
     "The source names the cost call gm_ModifyHealth, but the command changes the action points at +0x194, the field the AI branch tests against 8 first.",
     "gm_HandleVerhoerPrivilege tests flag 0x40000 at +0x1c8, while this function sets 0x40000 at +0x1cc. Both offsets are as written in the source.",
-    "The office command removes the target from his seat. gm_HandleVerhoer sends amt_SendOfficeCommand(seat, 0, 0, 3 or 0xff, 0xff) with no new holder and no setter. amt_ApplyOfficeAssignment (aemter.c:1005, GoldTL 0x004e8360 RELOC) then clears the seat's office from the holder's byte +0x166 or +0x169 (or bits 0x200, 0x400, 0x800 of +0x1cc for seats 0x23 to 0x25), sets the seat holder and setter to -1 and its state byte to 3 (before hour 14) or 0xff, with countdown 0 for state 3. The last argument 0xff makes the server skip amt_ValidateCommand (aemter.c:680)."
+    "The office command removes the target from his seat. gm_HandleVerhoer sends amt_SendOfficeCommand(seat, 0, 0, 3 or 0xff, 0xff) with no new holder and no setter. amt_ApplyOfficeAssignment (aemter.c:1003, GoldTL 0x004e8360 RELOC) then clears the seat's office from the holder's byte +0x166 or +0x169 (or bits 0x200, 0x400, 0x800 of +0x1cc for seats 0x23 to 0x25), sets the seat holder and setter to -1 and its state byte to 3 (before hour 14) or 0xff, with countdown 0 for state 3. The last argument 0xff makes the server skip amt_ValidateCommand (aemter.c:676)."
   ]
 }

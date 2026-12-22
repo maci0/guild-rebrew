@@ -145,7 +145,7 @@
       "to": "created",
       "event": "create",
       "guard": "replica",
-      "src": "he_StartPamphlet.c:32",
+      "src": "he_StartPamphlet.c:31",
       "doc": "This peer only mirrors the action. It waits for the driving peer to announce the next state."
     },
     {
@@ -156,7 +156,7 @@
       "calls": [
         "cm_SendSetHE"
       ],
-      "src": "he_StartPamphlet.c:40",
+      "src": "he_StartPamphlet.c:39",
       "doc": "The person the pamphlet should attack no longer exists, so the campaign is cancelled at once."
     },
     {
@@ -168,7 +168,7 @@
         "cm_SendSetHE",
         "he_NotifyObjektMessage"
       ],
-      "src": "he_StartPamphlet.c:51",
+      "src": "he_StartPamphlet.c:50",
       "doc": "Four pamphlet campaigns already exist besides this one (the count includes the new record, so at most four run at once). The new one is refused before it costs anything and its owner is told."
     },
     {
@@ -186,7 +186,7 @@
         "he_NotifyAction0x35Blocked"
       ],
       "doc": "The owner still pays 1 action point and crime 3 is recorded.",
-      "src": "he_StartPamphlet.c:92"
+      "src": "he_StartPamphlet.c:91"
     },
     {
       "from": "created",
@@ -201,7 +201,7 @@
         "he_NotifyAction0x35Success",
         "cm_SendSetHE"
       ],
-      "src": "he_StartPamphlet.c:98",
+      "src": "he_StartPamphlet.c:97",
       "doc": "The pamphlets go out. The author loses 1 action point, the deed is recorded as a crime and the victim's side is told a campaign started."
     },
     {
@@ -209,7 +209,7 @@
       "to": "s0",
       "event": "tick",
       "guard": "replica || !cmd_done",
-      "src": "he_RunAction53.c:45",
+      "src": "he_RunAction53.c:46",
       "doc": "Either this peer only mirrors the action, or the last state change is still on its way through the network. Nothing happens."
     },
     {
@@ -221,7 +221,7 @@
         "gm_AddTime",
         "cm_SendSetHE"
       ],
-      "src": "he_RunAction53.c:55",
+      "src": "he_RunAction53.c:56",
       "doc": "The victim died or left during the campaign. The campaign ends."
     },
     {
@@ -237,7 +237,7 @@
         "gm_AddTime",
         "cm_SendSetHE"
       ],
-      "src": "he_RunAction53.c:91",
+      "src": "he_RunAction53.c:92",
       "doc": "The 24 hours are over. A last group of townspeople is reached and the campaign ends."
     },
     {
@@ -256,7 +256,7 @@
         "gm_AddTime"
       ],
       "doc": "The pamphlet reaches up to 16 more townspeople, who now like the victim less. For each person the favor delta = (int)(-gm_BlendWeights(owner skill, person skill 4) * 10 + 1) * mult, with mult = 2 when the owner holds special object 0x2c5. The loop stops after 16 slots; due_time = now + 1 hour is written, see notes.",
-      "src": "he_RunAction53.c:87"
+      "src": "he_RunAction53.c:88"
     },
     {
       "from": "s0",
@@ -266,14 +266,14 @@
         "gm_AddTime"
       ],
       "doc": "Everybody in town has been reached, but the 24 hours are not over. The campaign sleeps for 1 hour and checks again.",
-      "src": "he_RunAction53.c:87"
+      "src": "he_RunAction53.c:88"
     },
     {
       "from": "*",
       "to": "sm2",
       "event": "cancel",
       "doc": "The author of the pamphlet is gone or dead, so the campaign stops. Kind 0x35 is in the list of kinds also cancelled when the owner's health is <= 0.",
-      "src": "he_CancelInvalidBuildingAction.c:74"
+      "src": "he_CancelInvalidBuildingAction.c:75"
     },
     {
       "from": "sm1",
@@ -282,7 +282,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunAction53.c:42",
+      "src": "he_RunAction53.c:43",
       "doc": "The action is over. Its record is released and the slot can be reused."
     },
     {
@@ -292,12 +292,12 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunAction53.c:42",
+      "src": "he_RunAction53.c:43",
       "doc": "The action is over. Its record is released and the slot can be reused."
     }
   ],
   "notes": [
-    "The first dispatch comes 1 minute after creation. After each batch he_RunAction53.c:85-88 sets due_time = now + 1 hour while the end time has not passed, so about 25 * 16 = 400 of the 768 slots are reached before the 24 hours end. This reading is from the matched C (RELOC) and was not cross-checked in the binary.",
+    "The first dispatch comes 1 minute after creation. After each batch he_RunAction53.c:86-89 sets due_time = now + 1 hour while the end time has not passed, so about 25 * 16 = 400 of the 768 slots are reached before the 24 hours end. This reading is from the matched C (RELOC) and was not cross-checked in the binary.",
     "On a replica the create handler initialises nothing; the state stays 0 from he_CreateEventFromRequest and the handler returns at line 45 until cm_ExSetHE delivers -1."
   ]
 }

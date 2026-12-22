@@ -163,7 +163,7 @@
         "he_FreeAction"
       ],
       "doc": "The victim or the kidnapper no longer exists, so the demand is dropped.",
-      "src": "gm_HandleLoesegeld.c:254"
+      "src": "gm_HandleLoesegeld.c:255"
     },
     {
       "from": "s0",
@@ -171,7 +171,7 @@
       "event": "tick",
       "guard": "!victim_is_player && due",
       "doc": "An AI victim gets no popup. The same call goes on with the decision step; fire tick again to run it.",
-      "src": "gm_HandleLoesegeld.c:57"
+      "src": "gm_HandleLoesegeld.c:58"
     },
     {
       "from": "s0",
@@ -183,7 +183,7 @@
         "io_AppendText"
       ],
       "doc": "The human victim gets the popup Diebesgilde_Loesegeld_Msg with text 0x19cb naming the amount.",
-      "src": "gm_HandleLoesegeld.c:62"
+      "src": "gm_HandleLoesegeld.c:63"
     },
     {
       "from": "s1",
@@ -208,7 +208,7 @@
         "gm_GetEntityTableEntry"
       ],
       "doc": "The player pays: the +0xb0 entity gets message 0x19d4, the money goes to it, the victim is unblocked and walks home when it has a character and a home target. When the guild building exists its fields +0x65 (cleared to -1), +0x69 and +0x4d and the receiver's table entry +0x20 record the ransom. The code writes state 3 and then -1 before it returns (lines 140 and 163), so this path never runs state 3.",
-      "src": "gm_HandleLoesegeld.c:74"
+      "src": "gm_HandleLoesegeld.c:75"
     },
     {
       "from": "s1",
@@ -223,7 +223,7 @@
         "he_FreeAction"
       ],
       "doc": "The player refuses and the thieves guild building is gone, so the action ends without a message.",
-      "src": "gm_HandleLoesegeld.c:145"
+      "src": "gm_HandleLoesegeld.c:146"
     },
     {
       "from": "s1",
@@ -236,7 +236,7 @@
         "he_MessageBoxQuickjump"
       ],
       "doc": "The player refuses to pay (button 1) and the +0xb0 entity gets message box 0x19d5 with a jump to the guild building. Any other button value ends the demand without a message.",
-      "src": "gm_HandleLoesegeld.c:163"
+      "src": "gm_HandleLoesegeld.c:164"
     },
     {
       "from": "s2",
@@ -252,7 +252,7 @@
         "he_FreeAction"
       ],
       "doc": "The AI victim would pay, but the thieves guild building is gone. The action ends.",
-      "src": "gm_HandleLoesegeld.c:169"
+      "src": "gm_HandleLoesegeld.c:170"
     },
     {
       "from": "s2",
@@ -278,7 +278,7 @@
         "gm_GetEntityTableEntry"
       ],
       "doc": "The AI victim pays (79 of 100 rolls): the +0xb0 entity gets message 0x19d4 and the money, the guild building records the ransom, and the victim is unblocked and walks home when it has a character and a home target.",
-      "src": "gm_HandleLoesegeld.c:225"
+      "src": "gm_HandleLoesegeld.c:226"
     },
     {
       "from": "s2",
@@ -294,7 +294,7 @@
         "he_FreeAction"
       ],
       "doc": "The AI victim refuses (21 of 100 rolls). The +0xb0 entity gets refusal message 0x19d5.",
-      "src": "gm_HandleLoesegeld.c:231"
+      "src": "gm_HandleLoesegeld.c:232"
     },
     {
       "from": "s3",
@@ -311,7 +311,7 @@
         "he_FreeAction"
       ],
       "doc": "A kidnapping action (type 0x3d) with the same victim exists. The ransom action sends state -1 for itself (cm_SendSetHE(-1, this action)) and is freed in the same call; the kidnapping action is not touched.",
-      "src": "gm_HandleLoesegeld.c:244"
+      "src": "gm_HandleLoesegeld.c:245"
     },
     {
       "from": "s3",
@@ -326,7 +326,7 @@
         "he_FreeAction"
       ],
       "doc": "No kidnapping action with the same victim exists. The ransom action is freed without a command.",
-      "src": "gm_HandleLoesegeld.c:241"
+      "src": "gm_HandleLoesegeld.c:242"
     },
     {
       "from": "sm1",
@@ -339,7 +339,7 @@
         "he_FreeAction"
       ],
       "doc": "The settled demand is cleaned up.",
-      "src": "gm_HandleLoesegeld.c:248"
+      "src": "gm_HandleLoesegeld.c:249"
     }
   ],
   "notes": [

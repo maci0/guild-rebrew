@@ -94,7 +94,7 @@
       "to": "pick",
       "event": "show",
       "doc": "A step is requested with a duration in game ticks.",
-      "src": "d2_ShowWirtshausDiceStep.c:29"
+      "src": "d2_ShowWirtshausDiceStep.c:27"
     },
     {
       "from": "pick",
@@ -106,14 +106,14 @@
         "d2_RenderPlayerDiceIcons"
       ],
       "doc": "Fast display, or mode 3 or 4: the result dice are drawn once.",
-      "src": "d2_ShowWirtshausDiceStep.c:66"
+      "src": "d2_ShowWirtshausDiceStep.c:64"
     },
     {
       "from": "pick",
       "to": "rolling-text",
       "guard": "mode == 1",
       "doc": "The game announces who rolls the dice. Mode 1, text 0x1883.",
-      "src": "d2_ShowWirtshausDiceStep.c:33",
+      "src": "d2_ShowWirtshausDiceStep.c:31",
       "calls": [
         "io_FormatTextBuffer"
       ]
@@ -123,7 +123,7 @@
       "to": "rolling-dice",
       "guard": "mode == 2",
       "doc": "The dice roll on the table. Mode 2, text 0x1884.",
-      "src": "d2_ShowWirtshausDiceStep.c:50",
+      "src": "d2_ShowWirtshausDiceStep.c:48",
       "calls": [
         "io_FormatTextBuffer"
       ]
@@ -132,7 +132,7 @@
       "from": "pick",
       "to": "idle",
       "doc": "Any other mode shows nothing.",
-      "src": "d2_ShowWirtshausDiceStep.c:31"
+      "src": "d2_ShowWirtshausDiceStep.c:29"
     },
     {
       "from": "rolling-text",
@@ -140,7 +140,7 @@
       "event": "frame",
       "guard": "time_up || player_gone",
       "doc": "The time is over or the player left the game.",
-      "src": "d2_ShowWirtshausDiceStep.c:36"
+      "src": "d2_ShowWirtshausDiceStep.c:34"
     },
     {
       "from": "rolling-text",
@@ -152,7 +152,7 @@
         "d2_RenderDialogIconsAndText"
       ],
       "doc": "When the current interval has passed the text is redrawn and the interval grows by half.",
-      "src": "d2_ShowWirtshausDiceStep.c:41"
+      "src": "d2_ShowWirtshausDiceStep.c:39"
     },
     {
       "from": "rolling-dice",
@@ -160,7 +160,7 @@
       "event": "frame",
       "guard": "time_up || player_gone",
       "doc": "The time is over or the player left the game.",
-      "src": "d2_ShowWirtshausDiceStep.c:53"
+      "src": "d2_ShowWirtshausDiceStep.c:51"
     },
     {
       "from": "rolling-dice",
@@ -172,7 +172,7 @@
         "d2_RenderDiceRollIcons"
       ],
       "doc": "When the current interval has passed the dice are redrawn and the interval grows by half.",
-      "src": "d2_ShowWirtshausDiceStep.c:58"
+      "src": "d2_ShowWirtshausDiceStep.c:56"
     },
     {
       "from": "still",
@@ -180,14 +180,14 @@
       "event": "frame",
       "guard": "time_up || player_gone",
       "doc": "The time is over or the player left the game.",
-      "src": "d2_ShowWirtshausDiceStep.c:72"
+      "src": "d2_ShowWirtshausDiceStep.c:70"
     },
     {
       "from": "still",
       "to": "still",
       "event": "frame",
       "doc": "The result stays on screen while frames run.",
-      "src": "d2_ShowWirtshausDiceStep.c:76",
+      "src": "d2_ShowWirtshausDiceStep.c:74",
       "calls": [
         "main_RunFrameLoop"
       ]

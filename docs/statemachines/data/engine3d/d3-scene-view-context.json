@@ -114,14 +114,14 @@
         "d3_PrecacheAllSceneTextures"
       ],
       "doc": "The town view is restored. The camera goes back to the pose saved for the player (or a default height of one third), the season is applied to plants and terrain, and fog density follows the options.",
-      "src": "d3_ResetWorldSceneState.c:143"
+      "src": "d3_ResetWorldSceneState.c:140"
     },
     {
       "from": "*",
       "to": "*",
       "event": "reset-world",
       "doc": "Another scene context is current, so the town setup must not run.",
-      "src": "d3_ResetWorldSceneState.c:94"
+      "src": "d3_ResetWorldSceneState.c:91"
     },
     {
       "from": "*",
@@ -144,7 +144,7 @@
         "ch_PlaceOnGround"
       ],
       "doc": "A room of the building is shown: interior light, no terrain fog, furniture according to what is installed, and only the people who are in this building.",
-      "src": "d3_UpdateBuildingView.c:105"
+      "src": "d3_UpdateBuildingView.c:102"
     },
     {
       "from": "*",
@@ -167,7 +167,7 @@
         "ch_PlaceOnGround"
       ],
       "doc": "The building's own scene is shown with exterior light. Up to 4 (category 1) or 8 employees are made visible; other characters of the scene are hidden.",
-      "src": "d3_UpdateBuildingView.c:105"
+      "src": "d3_UpdateBuildingView.c:102"
     },
     {
       "from": "*",
@@ -181,7 +181,7 @@
         "d3_SetInteriorLightingDefaults"
       ],
       "doc": "The building is not the one on screen. Only the lighting defaults were switched before the early return; nothing visible is rearranged.",
-      "src": "d3_UpdateBuildingView.c:75"
+      "src": "d3_UpdateBuildingView.c:72"
     },
     {
       "from": "*",
@@ -194,7 +194,7 @@
         "d3_SetExteriorLightingDefaults"
       ],
       "doc": "Same early return for a main building record: exterior defaults are set and the call ends.",
-      "src": "d3_UpdateBuildingView.c:75"
+      "src": "d3_UpdateBuildingView.c:72"
     }
   ],
   "notes": [

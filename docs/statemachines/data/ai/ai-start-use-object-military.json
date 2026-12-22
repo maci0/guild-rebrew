@@ -157,7 +157,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartUseObjectMilitary.c:51",
+      "src": "ai_StartUseObjectMilitary.c:184",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -167,7 +167,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartUseObjectMilitary.c:51",
+      "src": "ai_StartUseObjectMilitary.c:184",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -177,7 +177,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartUseObjectMilitary.c:51",
+      "src": "ai_StartUseObjectMilitary.c:184",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -185,13 +185,13 @@
       "to": "rejected",
       "guard": "busy != 0 || kind != 0",
       "returns": "0",
-      "src": "ai_StartUseObjectMilitary.c:69",
+      "src": "ai_StartUseObjectMilitary.c:202",
       "doc": "The callback was reached as a nested request (nonzero request code or parent method id), so the method is refused."
     },
     {
       "from": "c-top",
       "to": "c-building",
-      "src": "ai_StartUseObjectMilitary.c:69",
+      "src": "ai_StartUseObjectMilitary.c:202",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -203,7 +203,7 @@
         "gm_ResolveEntityById"
       ],
       "returns": "0",
-      "src": "ai_StartUseObjectMilitary.c:73",
+      "src": "ai_StartUseObjectMilitary.c:206",
       "doc": "No own building (owner filter kind 4, category mask 0x90010) was found, or its id does not resolve."
     },
     {
@@ -213,7 +213,7 @@
         "ai_FindEntityInFavorRange",
         "gm_ResolveEntityById"
       ],
-      "src": "ai_StartUseObjectMilitary.c:73",
+      "src": "ai_StartUseObjectMilitary.c:206",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -224,7 +224,7 @@
         "gm_RandomMod"
       ],
       "returns": "0",
-      "src": "ai_StartUseObjectMilitary.c:87",
+      "src": "ai_StartUseObjectMilitary.c:220",
       "doc": "The attached entities average too low a byte +0x59 even with the random bonus of 0..3, so the object is not used."
     },
     {
@@ -233,7 +233,7 @@
       "calls": [
         "gm_RandomMod"
       ],
-      "src": "ai_StartUseObjectMilitary.c:87",
+      "src": "ai_StartUseObjectMilitary.c:220",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -244,7 +244,7 @@
         "gm_CheckEntityObjectSlots"
       ],
       "returns": "0",
-      "src": "ai_StartUseObjectMilitary.c:91",
+      "src": "ai_StartUseObjectMilitary.c:224",
       "doc": "The inventory is full without object 0x161, or the object is blocked, so the method is refused."
     },
     {
@@ -253,7 +253,7 @@
       "calls": [
         "gm_CheckEntityObjectSlots"
       ],
-      "src": "ai_StartUseObjectMilitary.c:92",
+      "src": "ai_StartUseObjectMilitary.c:225",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -267,7 +267,7 @@
         "ai_SelectBestMethod"
       ],
       "doc": "A purchase method takes the request for object 0x161 (request code 2).",
-      "src": "ai_StartUseObjectMilitary.c:102"
+      "src": "ai_StartUseObjectMilitary.c:235"
     },
     {
       "from": "c-own",
@@ -278,7 +278,7 @@
       ],
       "returns": "0",
       "doc": "No method can buy the object now.",
-      "src": "ai_StartUseObjectMilitary.c:107"
+      "src": "ai_StartUseObjectMilitary.c:240"
     },
     {
       "from": "c-own",
@@ -289,14 +289,14 @@
       ],
       "returns": "0x1b",
       "doc": "The character will use its military object on the chosen building of its own. out1 = {type 1, object id}, out2 = {type 4, building id, d 0x1b}.",
-      "src": "ai_StartUseObjectMilitary.c:119"
+      "src": "ai_StartUseObjectMilitary.c:252"
     },
     {
       "from": "c-own",
       "to": "rejected",
       "returns": "0",
       "doc": "Neither the object nor a free slot.",
-      "src": "ai_StartUseObjectMilitary.c:128"
+      "src": "ai_StartUseObjectMilitary.c:261"
     }
   ],
   "notes": [

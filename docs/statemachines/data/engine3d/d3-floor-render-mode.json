@@ -83,14 +83,14 @@
         "d3_ReleaseFloorGeometryBuffers",
         "d3_InitFloorGeometryBuffers"
       ],
-      "src": "d3_SetFloorRenderMode.c:16",
+      "src": "d3_SetFloorRenderMode.c:17",
       "doc": "The detail setting changed: the terrain buffers are thrown away and built again for the new mode."
     },
     {
       "from": "steady",
       "to": "steady",
       "event": "set",
-      "src": "d3_SetFloorRenderMode.c:13",
+      "src": "d3_SetFloorRenderMode.c:14",
       "doc": "The same mode is requested again: nothing to rebuild."
     },
     {
@@ -100,13 +100,13 @@
       "calls": [
         "d3_RebuildFloorLightMask"
       ],
-      "src": "d3_SetFloorRenderMode.c:19",
+      "src": "d3_SetFloorRenderMode.c:20",
       "doc": "The caller wants terrain lighting recomputed for the new buffers."
     },
     {
       "from": "rebuild",
       "to": "steady",
-      "src": "d3_SetFloorRenderMode.c:21",
+      "src": "d3_SetFloorRenderMode.c:22",
       "doc": "The caller will relight the terrain itself later."
     }
   ],

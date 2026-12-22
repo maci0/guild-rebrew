@@ -67,7 +67,7 @@
     {
       "id": "create",
       "label": "create handler call",
-      "doc": "he_CreateEventFromRequest calls the kind's create handler once, right after it fills the new record (he_CreateEventFromRequest.c:118)."
+      "doc": "he_CreateEventFromRequest calls the kind's create handler once, right after it fills the new record (he_CreateEventFromRequest.c:114)."
     }
   ],
   "initial": "created",
@@ -105,7 +105,7 @@
       "to": "untouched",
       "event": "create",
       "guard": "hold",
-      "src": "he_StartPamphlet.c:32",
+      "src": "he_StartPamphlet.c:31",
       "doc": "The record is flagged as on hold, so this side skips the whole setup."
     },
     {
@@ -120,7 +120,7 @@
         "gm_LookupEntityRecordById",
         "cm_SendSetHE"
       ],
-      "src": "he_StartPamphlet.c:37",
+      "src": "he_StartPamphlet.c:36",
       "doc": "The character to be smeared no longer exists, so the campaign is cancelled."
     },
     {
@@ -138,7 +138,7 @@
         "cm_SendSetHE",
         "he_NotifyObjektMessage"
       ],
-      "src": "he_StartPamphlet.c:48",
+      "src": "he_StartPamphlet.c:47",
       "doc": "Too many pamphlet campaigns are active at once; this one is cancelled and the actor is notified."
     },
     {
@@ -164,7 +164,7 @@
         "he_NotifyAction0x35Blocked"
       ],
       "doc": "The target owns an item that protects against pamphlets. The actor has already paid and committed the crime, but the campaign is cancelled and both sides are notified.",
-      "src": "he_StartPamphlet.c:90"
+      "src": "he_StartPamphlet.c:89"
     },
     {
       "from": "created",
@@ -187,7 +187,7 @@
         "he_NotifyAction0x35Success",
         "cm_SendSetHE"
       ],
-      "src": "he_StartPamphlet.c:97",
+      "src": "he_StartPamphlet.c:96",
       "doc": "The actor pays 1 action point, the smear is logged as a crime and the campaign starts with a random starting point for its walk through the characters."
     }
   ],

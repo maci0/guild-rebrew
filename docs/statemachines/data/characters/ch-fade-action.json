@@ -123,7 +123,7 @@
       "calls": [
         "ch_RemoveQueueEntry"
       ],
-      "src": "ch_UpdateFade.c:53",
+      "src": "ch_UpdateFade.c:54",
       "doc": "The character has no model to fade, so the action is dropped."
     },
     {
@@ -138,7 +138,7 @@
         "ch_SetVisible",
         "ch_RemoveQueueEntry"
       ],
-      "src": "ch_UpdateFade.c:58",
+      "src": "ch_UpdateFade.c:59",
       "doc": "The character is not on screen and still belongs to the scene, so it is hidden at once without a fade."
     },
     {
@@ -153,7 +153,7 @@
         "ch_SetVisible",
         "ch_RemoveQueueEntry"
       ],
-      "src": "ch_UpdateFade.c:61",
+      "src": "ch_UpdateFade.c:62",
       "doc": "The character is not on screen, so it is shown or hidden at once without a fade."
     },
     {
@@ -169,7 +169,7 @@
         "d3_ChangeObjectTransparency"
       ],
       "doc": "Start time is ch_UpdateTime - 1. Flag 0x4000 is cleared. The first alpha step follows in the same call.",
-      "src": "ch_UpdateFade.c:66"
+      "src": "ch_UpdateFade.c:67"
     },
     {
       "from": "fading",
@@ -181,7 +181,7 @@
         "ch_InsertAction"
       ],
       "doc": "The start time is reset, the found character gets flag 0x4000 and a wait action (kind 0x3b, 0x4b ticks) is inserted in front of this entry.",
-      "src": "ch_UpdateFade.c:91"
+      "src": "ch_UpdateFade.c:92"
     },
     {
       "from": "fading",
@@ -198,7 +198,7 @@
         "ch_RemoveQueueEntry"
       ],
       "doc": "Alpha is reset to 0xff on all three models before the final visibility is set.",
-      "src": "ch_UpdateFade.c:107"
+      "src": "ch_UpdateFade.c:108"
     },
     {
       "from": "fading",
@@ -207,19 +207,19 @@
       "calls": [
         "d3_ChangeObjectTransparency"
       ],
-      "src": "ch_UpdateFade.c:99",
+      "src": "ch_UpdateFade.c:100",
       "doc": "One fade step: the transparency moves toward the target."
     },
     {
       "from": "crowd-wait",
       "to": "fading",
       "event": "wait-done",
-      "src": "ch_UpdateWait.c:15",
+      "src": "ch_UpdateWait.c:16",
       "doc": "The place is free again and the fade in starts."
     }
   ],
   "notes": [
     "Alpha is progress for a fade in and 1 - progress for a fade out, clamped to 0..1 and scaled to 255.",
-    "The end test is alpha == 0 or alpha == 255, so a fade in whose computed alpha is exactly 0 would also end and hide the character (ch_UpdateFade.c:118). The start offset of one tick avoids that on the first call."
+    "The end test is alpha == 0 or alpha == 255, so a fade in whose computed alpha is exactly 0 would also end and hide the character (ch_UpdateFade.c:119). The start offset of one tick avoids that on the first call."
   ]
 }

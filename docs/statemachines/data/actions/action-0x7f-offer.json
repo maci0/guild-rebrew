@@ -36,7 +36,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "f_b0 (+0xb0): set to 1 by he_RunMeisterpruefungNoticePrompt.c:61 on the record found by house and serial."
+      "doc": "f_b0 (+0xb0): set to 1 by he_RunMeisterpruefungNoticePrompt.c:62 on the record found by house and serial."
     },
     {
       "name": "paid",
@@ -102,7 +102,7 @@
         "gm_AddTime"
       ],
       "doc": "Request for a kind 0x7e action: owner +0xac, code 9, due in 2 hours, this serial as link.",
-      "src": "he_RunAction0x7f.c:67"
+      "src": "he_RunAction0x7f.c:68"
     },
     {
       "from": "s1",
@@ -121,7 +121,7 @@
         "he_FreeAction"
       ],
       "doc": "The offer was accepted and earns money at the cost of health; more of skill 3 means more money and less damage. f = max(skill 3, 0.1). Health delta of the owner = -(health * (1 - f) * 0.5). Amount = wealth * f * 0.06, credited to the entity at +0xac and named in message 0x10ba.",
-      "src": "he_RunAction0x7f.c:87"
+      "src": "he_RunAction0x7f.c:88"
     },
     {
       "from": "s1",
@@ -135,14 +135,14 @@
         "he_PostEntityMessage",
         "he_FreeAction"
       ],
-      "src": "he_RunAction0x7f.c:93",
+      "src": "he_RunAction0x7f.c:94",
       "doc": "The player did not accept within 8 hours (or refused). The entity gets the refusal text 0x10bb and nothing is paid."
     },
     {
       "from": "*",
       "to": "sm2",
       "event": "cancel",
-      "src": "he_CancelInvalidBuildingAction.c:74",
+      "src": "he_CancelInvalidBuildingAction.c:75",
       "doc": "The owner of this action no longer exists or its entity slot was reused. The framework marks the action as cancelled so the handler can clean up. Kind 0x7f is not checked for a dead owner."
     },
     {
@@ -153,7 +153,7 @@
         "he_FreeAction"
       ],
       "doc": "Any state outside 0..1 frees the record.",
-      "src": "he_RunAction0x7f.c:93"
+      "src": "he_RunAction0x7f.c:94"
     }
   ],
   "notes": [

@@ -103,7 +103,7 @@
     {
       "id": "closed",
       "label": "Connection gone",
-      "doc": "The player has lost the connection to the server and no command goes out any more. nt_CloseClientConnection ran. Later calls return 1 because nt_ClientSocket is -1 (nt_FlushSend.c:15).",
+      "doc": "The player has lost the connection to the server and no command goes out any more. nt_CloseClientConnection ran. Later calls return 1 because nt_ClientSocket is -1 (nt_FlushSend.c:16).",
       "kind": "final"
     }
   ],
@@ -116,7 +116,7 @@
         "ret = 0"
       ],
       "doc": "Nothing is queued for the server.",
-      "src": "nt_FlushSend.c:18"
+      "src": "nt_FlushSend.c:19"
     },
     {
       "from": "idle",
@@ -137,7 +137,7 @@
         "ret = 0"
       ],
       "doc": "The socket is full right now. The same bytes are tried again later.",
-      "src": "nt_FlushSend.c:29"
+      "src": "nt_FlushSend.c:30"
     },
     {
       "from": "sending",
@@ -152,7 +152,7 @@
         "nt_CloseClientConnection"
       ],
       "doc": "A network error is logged and the connection is shut.",
-      "src": "nt_FlushSend.c:32"
+      "src": "nt_FlushSend.c:33"
     },
     {
       "from": "sending",
@@ -168,7 +168,7 @@
         "nt_RecordPacketStats"
       ],
       "doc": "The whole command went out and is counted in the statistics.",
-      "src": "nt_FlushSend.c:38"
+      "src": "nt_FlushSend.c:39"
     },
     {
       "from": "sending",
@@ -179,12 +179,12 @@
         "ret = 0"
       ],
       "doc": "Only part of the command went out.",
-      "src": "nt_FlushSend.c:36"
+      "src": "nt_FlushSend.c:37"
     }
   ],
   "notes": [
     "cm_FlushCommandQueue (cm_client_request_packets.c:37) first finishes a partly sent command, then hands over queued commands one by one until the queue is empty or a send stays incomplete.",
-    "nt_SentBytes grows by every send result (nt_FlushSend.c:37).",
-    "The server build's nt_Send (net.c:548) has the same flow and is discarded at link time."
+    "nt_SentBytes grows by every send result (nt_FlushSend.c:38).",
+    "The server build's nt_Send (net.c:689) has the same flow and is discarded at link time."
   ]
 }

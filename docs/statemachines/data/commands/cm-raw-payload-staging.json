@@ -99,7 +99,7 @@
         "len = size + 2",
         "ok = 1"
       ],
-      "src": "cm_StageRawPacketPayload.c:17",
+      "src": "cm_StageRawPacketPayload.c:18",
       "doc": "Game code deposits data that is too long for one packet. It will be attached to the next command."
     },
     {
@@ -110,7 +110,7 @@
       "actions": [
         "ok = 0"
       ],
-      "src": "cm_StageRawPacketPayload.c:15",
+      "src": "cm_StageRawPacketPayload.c:16",
       "doc": "The data is larger than the buffer of 0x3fe bytes and is refused."
     },
     {
@@ -121,7 +121,7 @@
         "ok = 0"
       ],
       "doc": "A second payload is refused until the first one is flushed.",
-      "src": "cm_StageRawPacketPayload.c:12"
+      "src": "cm_StageRawPacketPayload.c:13"
     },
     {
       "from": "staged",

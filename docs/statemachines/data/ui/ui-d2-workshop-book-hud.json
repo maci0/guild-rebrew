@@ -83,14 +83,14 @@
         "d2_OpenMeisterbriefDialog"
       ],
       "doc": "The player clicked ob_MEISTERBRIEF (master certificate) while it is offered, so the game opens d2_OpenMeisterbriefDialog on top of the room view.",
-      "src": "d2_RunWorkshopBookHud.c:24"
+      "src": "d2_RunWorkshopBookHud.c:25"
     },
     {
       "from": "in-meister",
       "to": "idle",
       "event": "returned",
       "doc": "That screen has closed and the room hotspots react to clicks again.",
-      "src": "d2_RunWorkshopBookHud.c:24"
+      "src": "d2_RunWorkshopBookHud.c:25"
     },
     {
       "from": "idle",
@@ -103,21 +103,21 @@
         "d2_ShowPersonalbuch"
       ],
       "doc": "The player clicked ob_PERSONALBUCH (staff book) while it is offered, so the game opens d2_ShowPersonalbuch on top of the room view.",
-      "src": "d2_RunWorkshopBookHud.c:27"
+      "src": "d2_RunWorkshopBookHud.c:28"
     },
     {
       "from": "in-personal",
       "to": "idle",
       "event": "returned",
       "doc": "That screen has closed and the room hotspots react to clicks again.",
-      "src": "d2_RunWorkshopBookHud.c:27"
+      "src": "d2_RunWorkshopBookHud.c:28"
     },
     {
       "from": "idle",
       "to": "closed",
       "event": "exit",
       "doc": "The frame loop reports that the room view is finished, for example because the player walked out or another screen took over.",
-      "src": "d2_RunWorkshopBookHud.c:19"
+      "src": "d2_RunWorkshopBookHud.c:20"
     }
   ]
 }

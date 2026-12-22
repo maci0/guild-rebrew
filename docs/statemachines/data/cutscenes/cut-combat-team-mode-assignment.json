@@ -133,14 +133,14 @@
       "calls": [
         "cut_GetCombatActionWeights"
       ],
-      "src": "cut_AssignCombatTeamOrders.c:55",
+      "src": "cut_AssignCombatTeamOrders.c:56",
       "doc": "The party gathers its men."
     },
     {
       "from": "idle",
       "to": "done",
       "event": "plan",
-      "src": "cut_AssignCombatTeamOrders.c:55",
+      "src": "cut_AssignCombatTeamOrders.c:56",
       "doc": "There is nobody left to command."
     },
     {
@@ -155,7 +155,7 @@
       "calls": [
         "cut_ScoreCombatUnitMode"
       ],
-      "src": "cut_AssignCombatTeamOrders.c:76",
+      "src": "cut_AssignCombatTeamOrders.c:77",
       "doc": "The best man takes the task and is out of the choice for the next one."
     },
     {
@@ -169,14 +169,14 @@
       "calls": [
         "cut_ScoreCombatUnitMode"
       ],
-      "src": "cut_AssignCombatTeamOrders.c:80",
+      "src": "cut_AssignCombatTeamOrders.c:81",
       "doc": "The best man keeps his old task, so this draw is wasted."
     },
     {
       "from": "draw",
       "to": "orders",
       "guard": "left <= 0",
-      "src": "cut_AssignCombatTeamOrders.c:83",
+      "src": "cut_AssignCombatTeamOrders.c:84",
       "doc": "All draws are used up."
     },
     {
@@ -186,7 +186,7 @@
       "calls": [
         "cut_AssignCombatUnitOrder"
       ],
-      "src": "cut_AssignCombatTeamOrders.c:85",
+      "src": "cut_AssignCombatTeamOrders.c:86",
       "doc": "Every man of the party has been told what to do."
     }
   ],

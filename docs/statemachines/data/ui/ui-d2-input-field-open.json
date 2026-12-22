@@ -101,7 +101,7 @@
       "to": "slot",
       "event": "enter",
       "doc": "The game looks for an unused entry in the field table.",
-      "src": "d2_OpenInputIcon.c:133"
+      "src": "d2_OpenInputIcon.c:134"
     },
     {
       "from": "slot",
@@ -114,7 +114,7 @@
         "ReportClientMessage"
       ],
       "doc": "All 127 usable slots are taken. An error message is reported.",
-      "src": "d2_OpenInputIcon.c:140"
+      "src": "d2_OpenInputIcon.c:141"
     },
     {
       "from": "slot",
@@ -128,7 +128,7 @@
         "d2_MeasureTextWidth"
       ],
       "doc": "The slot gets its defaults: three digits, step 1, default font, no default value. A number field is made as wide as its largest number. A new control is bound to the field.",
-      "src": "d2_OpenInputIcon.c:194"
+      "src": "d2_OpenInputIcon.c:195"
     }
   ],
   "notes": [

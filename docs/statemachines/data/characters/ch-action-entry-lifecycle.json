@@ -162,7 +162,7 @@
       "calls": [
         "ReportClientMessage"
       ],
-      "src": "character.c:152",
+      "src": "character.c:156",
       "doc": "All pool entries are in use, so the new action is dropped and the game reports an error message."
     },
     {
@@ -180,7 +180,7 @@
         "ch_RemoveQueueEntry"
       ],
       "doc": "A walk target outside the map removes the entry given as insert position instead of the new one. The new walk entry stays linked in the queue and will run, but the caller gets 0.",
-      "src": "character.c:198"
+      "src": "character.c:202"
     },
     {
       "from": "free",
@@ -195,7 +195,7 @@
         "ch_RemoveQueueEntry"
       ],
       "doc": "The fresh entry is linked first and removed again when the kind specific check fails. Kind 0x33 also reports an error message.",
-      "src": "character.c:175"
+      "src": "character.c:179"
     },
     {
       "from": "free",
@@ -210,7 +210,7 @@
         "ch_GetFreeQueueEntry",
         "ch_ValidateActionLinks"
       ],
-      "src": "character.c:156",
+      "src": "character.c:160",
       "doc": "A free pool entry is taken and linked into the character's queue as a new pending action."
     },
     {
@@ -220,7 +220,7 @@
       "actions": [
         "zustand++"
       ],
-      "src": "character.c:269",
+      "src": "character.c:275",
       "doc": "The action reaches the head of the queue and its handler runs for the first time."
     },
     {
@@ -230,7 +230,7 @@
       "actions": [
         "zustand++"
       ],
-      "src": "character.c:270",
+      "src": "character.c:276",
       "doc": "The handler runs again on a later frame because the action is not finished."
     },
     {
@@ -246,7 +246,7 @@
         "ch_QueueStandUpAnimation"
       ],
       "doc": "Only the head entry is flagged. All entries behind it are removed.",
-      "src": "character.c:297"
+      "src": "character.c:302"
     },
     {
       "from": "running",
@@ -260,7 +260,7 @@
         "ch_RemoveQueueEntry",
         "ch_QueueStandUpAnimation"
       ],
-      "src": "character.c:297",
+      "src": "character.c:302",
       "doc": "A cancel marks the running action so that its handler can stop cleanly. A sitting character also gets a stand up action queued."
     },
     {
@@ -271,7 +271,7 @@
         "zustand = 0",
         "cancel_requested = 0"
       ],
-      "src": "character.c:109",
+      "src": "character.c:111",
       "doc": "A queued action is removed before it ever ran and the pool entry becomes free again."
     },
     {
@@ -282,13 +282,13 @@
         "zustand = 0",
         "cancel_requested = 0"
       ],
-      "src": "character.c:109",
+      "src": "character.c:111",
       "doc": "The running action finished or was removed and the pool entry becomes free again."
     }
   ],
   "notes": [
-    "ch_InsertAction returns 0 without taking an entry when the insert position is null (character.c:144). An unregistered kind is stored as kind 0 with the requested kind as its first parameter.",
-    "ch_ClearActionQueue frees the waypoint buffer (+0xf4) of kind 0x2d entries before removing them (character.c:122).",
-    "For kind 0x2d with a supermap on the owner's scene, a target cell beyond the universe size removes the entry passed as insert position, not the new entry (character.c:198)."
+    "ch_InsertAction returns 0 without taking an entry when the insert position is null (character.c:148). An unregistered kind is stored as kind 0 with the requested kind as its first parameter.",
+    "ch_ClearActionQueue frees the waypoint buffer (+0xf4) of kind 0x2d entries before removing them (character.c:125).",
+    "For kind 0x2d with a supermap on the owner's scene, a target cell beyond the universe size removes the entry passed as insert position, not the new entry (character.c:202)."
   ]
 }

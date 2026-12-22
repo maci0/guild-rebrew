@@ -68,7 +68,7 @@
       "id": "v2",
       "label": "2 Stand-ins on (option 0)",
       "value": "2",
-      "doc": "Every character has a low poly stand-in. ch_Updatelowpoly treats values other than 1 differently from 1 (ch_Updatelowpoly.c:281); the exact visual difference was not read."
+      "doc": "Every character has a low poly stand-in. ch_Updatelowpoly treats values other than 1 differently from 1 (ch_Updatelowpoly.c:280); the exact visual difference was not read."
     },
     {
       "id": "v1",
@@ -95,7 +95,7 @@
         "ch_Updatelowpoly"
       ],
       "doc": "Lowest character detail: each character without a stand-in gets one built in its own scene context.",
-      "src": "ch_SetLowPolyMode.c:34"
+      "src": "ch_SetLowPolyMode.c:35"
     },
     {
       "from": "*",
@@ -108,7 +108,7 @@
         "ch_Updatelowpoly"
       ],
       "doc": "Medium character detail: stand-ins are built the same way, only the stored mode differs.",
-      "src": "ch_SetLowPolyMode.c:34"
+      "src": "ch_SetLowPolyMode.c:35"
     },
     {
       "from": "*",
@@ -121,7 +121,7 @@
         "d3_DestroyObject"
       ],
       "doc": "Highest character detail: each character's stand-in object (+0x22c) loses its animation and is destroyed.",
-      "src": "ch_SetLowPolyMode.c:27"
+      "src": "ch_SetLowPolyMode.c:28"
     },
     {
       "from": "v2",
@@ -189,7 +189,7 @@
   ],
   "notes": [
     "The function loops over all 0x300 character slots, selects each character's scene context quietly and restores the previous context at the end.",
-    "ch_LowPolyMode (0x006b5c34) lies in the initialized part of .data with the value 0, so before the first call characters have no stand-ins. Besides ch_SetLowPolyMode only cut_ExecuteCutscene writes it: 0 at 0x004e5cbf (cut_ExecuteCutscene.c:312) and the value read at entry back at 0x004e5ee3 (cut_ExecuteCutscene.c:394), skipped when the cutscene leaves through the jump at 0x004e5ed5.",
+    "ch_LowPolyMode (0x006b5c34) lies in the initialized part of .data with the value 0, so before the first call characters have no stand-ins. Besides ch_SetLowPolyMode only cut_ExecuteCutscene writes it: 0 at 0x004e5cbf (cut_ExecuteCutscene.c:332) and the value read at entry back at 0x004e5ee3 (cut_ExecuteCutscene.c:414), skipped when the cutscene leaves through the jump at 0x004e5ed5.",
     "For an argument above 2 no stand-in work is done but 2 - mode is still stored."
   ]
 }

@@ -127,7 +127,7 @@
         "d3snd_PlayWorkerOrderVoice"
       ],
       "doc": "The alchemist goes to the lab and starts to strengthen one essence. Stores the result and duration, stamps the time and attaches the record to the alchemist with he_AssignActionSlot.",
-      "src": "he_StartAhmBoostEssence.c:29"
+      "src": "he_StartAhmBoostEssence.c:30"
     },
     {
       "from": "created",
@@ -138,7 +138,7 @@
         "ahm_ConsumeEssenceCapacity",
         "he_FreeAction"
       ],
-      "src": "he_StartAhmBoostEssence.c:40",
+      "src": "he_StartAhmBoostEssence.c:41",
       "doc": "The alchemist is missing or there is nothing to gain, so the research order is dropped at once."
     },
     {
@@ -146,7 +146,7 @@
       "to": "sm2",
       "event": "tick",
       "guard": "!valid",
-      "src": "he_RunAhmBoostEssence.c:35",
+      "src": "he_RunAhmBoostEssence.c:36",
       "doc": "The alchemist left the profession or the subject of the research disappeared. The order is abandoned."
     },
     {
@@ -154,7 +154,7 @@
       "to": "sm2",
       "event": "tick",
       "guard": "!valid",
-      "src": "he_RunAhmBoostEssence.c:35",
+      "src": "he_RunAhmBoostEssence.c:36",
       "doc": "The alchemist left the profession or the subject of the research disappeared before the result was applied. The work is lost."
     },
     {
@@ -163,7 +163,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunAhmBoostEssence.c:72",
+      "src": "he_RunAhmBoostEssence.c:73",
       "doc": "The abandoned order is removed in the same handler call."
     },
     {
@@ -175,7 +175,7 @@
         "gm_AddTime"
       ],
       "doc": "Closed: restamp and retry in 1 hour.",
-      "src": "he_RunAhmBoostEssence.c:69"
+      "src": "he_RunAhmBoostEssence.c:70"
     },
     {
       "from": "s1",
@@ -185,7 +185,7 @@
       "calls": [
         "gm_AddTime"
       ],
-      "src": "he_RunAhmBoostEssence.c:69",
+      "src": "he_RunAhmBoostEssence.c:70",
       "doc": "The work is finished but the lab is closed. The result is handed over when it opens again."
     },
     {
@@ -203,7 +203,7 @@
         "he_FreeAction"
       ],
       "doc": "Notify the owner, apply the result, detach the alchemist, free.",
-      "src": "he_RunAhmBoostEssence.c:48"
+      "src": "he_RunAhmBoostEssence.c:49"
     },
     {
       "from": "s0",
@@ -214,7 +214,7 @@
         "gm_AddTime"
       ],
       "doc": "Restamp and retry in 15 minutes.",
-      "src": "he_RunAhmBoostEssence.c:53"
+      "src": "he_RunAhmBoostEssence.c:54"
     },
     {
       "from": "s0",
@@ -228,7 +228,7 @@
         "gm_GetElapsedMinutes",
         "gm_AddTime"
       ],
-      "src": "he_RunAhmBoostEssence.c:64",
+      "src": "he_RunAhmBoostEssence.c:65",
       "doc": "The last minutes of work are done. The result will be applied on the next dispatch."
     },
     {
@@ -242,7 +242,7 @@
         "gm_GetElapsedMinutes",
         "gm_AddTime"
       ],
-      "src": "he_RunAhmBoostEssence.c:59",
+      "src": "he_RunAhmBoostEssence.c:60",
       "doc": "Five more minutes of lab work are counted off the remaining time."
     }
   ],

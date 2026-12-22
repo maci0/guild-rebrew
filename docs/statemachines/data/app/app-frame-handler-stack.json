@@ -141,7 +141,7 @@
         "result = 1"
       ],
       "doc": "The loop that is already on top asks for another frame and may go on.",
-      "src": "main_RunFrameLoop.c:255"
+      "src": "main_RunFrameLoop.c:296"
     },
     {
       "from": "running",
@@ -155,7 +155,7 @@
         "ReportClientMessage"
       ],
       "doc": "Reports \"MASTER: Function already registrated\".",
-      "src": "main_RunFrameLoop.c:266"
+      "src": "main_RunFrameLoop.c:307"
     },
     {
       "from": "running",
@@ -166,7 +166,7 @@
         "result = 1"
       ],
       "doc": "A dialog or other modal loop opens on top of the current one.",
-      "src": "main_RunFrameLoop.c:272"
+      "src": "main_RunFrameLoop.c:313"
     },
     {
       "from": "*",
@@ -177,7 +177,7 @@
         "result = 1"
       ],
       "doc": "A fade or loading loop without handler runs a frame; it is never closed through the stack.",
-      "src": "main_RunFrameLoop.c:286"
+      "src": "main_RunFrameLoop.c:327"
     },
     {
       "from": "*",
@@ -187,7 +187,7 @@
         "result = 1"
       ],
       "doc": "A handler-less frame never pops.",
-      "src": "main_RunFrameLoop.c:286"
+      "src": "main_RunFrameLoop.c:327"
     },
     {
       "from": "running",
@@ -242,7 +242,7 @@
         "main_ExitToFrameHandler"
       ],
       "doc": "The player leaves the running game, so every open window and dialog above the game loop closes. main_RunGameLoop sits at level 1, so everything above it unwinds.",
-      "src": "main_ExitToGameLoop.c:10"
+      "src": "main_ExitToGameLoop.c:12"
     },
     {
       "from": "running",
@@ -252,7 +252,7 @@
         "exit_game_loop = 1"
       ],
       "doc": "Only the game loop is on the stack; it will end by its own check of the exit flag.",
-      "src": "main_ExitToGameLoop.c:10"
+      "src": "main_ExitToGameLoop.c:12"
     },
     {
       "from": "unwinding",
@@ -264,7 +264,7 @@
         "close_req = 0"
       ],
       "doc": "The game loop is on top while a close is pending; main_ExitToFrameHandler sets the count to 0, so nothing more closes and the game loop ends by its exit flag.",
-      "src": "main_ExitToGameLoop.c:10"
+      "src": "main_ExitToGameLoop.c:12"
     },
     {
       "from": "unwinding",
@@ -274,7 +274,7 @@
         "exit_game_loop = 1"
       ],
       "doc": "The game loop is not on the stack while loops are already closing; the pending count is kept.",
-      "src": "main_ExitToGameLoop.c:10"
+      "src": "main_ExitToGameLoop.c:12"
     },
     {
       "from": "running",
@@ -284,7 +284,7 @@
         "close_req = 1"
       ],
       "doc": "The top loop is asked to end, for example a dialog after its button was pressed.",
-      "src": "main_RunFrameLoop.c:587"
+      "src": "main_RunFrameLoop.c:740"
     },
     {
       "from": "unwinding",
@@ -294,7 +294,7 @@
         "close_req = 1"
       ],
       "doc": "Another close request arrives while unwinding; the pending count becomes 1.",
-      "src": "main_RunFrameLoop.c:587"
+      "src": "main_RunFrameLoop.c:740"
     },
     {
       "from": "unwinding",
@@ -306,7 +306,7 @@
         "result = 0"
       ],
       "doc": "The stack slot is zeroed before the depth drops.",
-      "src": "main_RunFrameLoop.c:276"
+      "src": "main_RunFrameLoop.c:317"
     },
     {
       "from": "unwinding",
@@ -316,20 +316,20 @@
         "result = 0"
       ],
       "doc": "A new handler is refused while a close is pending and nothing is popped.",
-      "src": "main_RunFrameLoop.c:258"
+      "src": "main_RunFrameLoop.c:299"
     },
     {
       "from": "popped",
       "to": "running",
       "guard": "close_req == 0",
       "doc": "All requested loops are closed; the loop now on top continues normally.",
-      "src": "main_RunFrameLoop.c:277"
+      "src": "main_RunFrameLoop.c:318"
     },
     {
       "from": "popped",
       "to": "unwinding",
       "doc": "More loops must close; the next one ends on its next frame.",
-      "src": "main_RunFrameLoop.c:277"
+      "src": "main_RunFrameLoop.c:318"
     }
   ],
   "notes": [

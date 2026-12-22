@@ -31,7 +31,7 @@
       "init": 48,
       "min": 0,
       "max": 65535,
-      "doc": "Requested number of slots. The engine start passes 0x30 (main_OpenEngine.c:123)."
+      "doc": "Requested number of slots. The engine start passes 0x30 (main_OpenEngine.c:119)."
     },
     {
       "name": "fail_alloc",
@@ -211,14 +211,14 @@
         "m_FreeTracked"
       ],
       "doc": "The three tables are freed and their pointers cleared.",
-      "src": "d3sndw_Shutdown.c:10"
+      "src": "d3sndw_Shutdown.c:11"
     },
     {
       "from": "down",
       "to": "down",
       "event": "shutdown",
       "doc": "The water sounds were never set up, so there is nothing to free.",
-      "src": "d3sndw_Shutdown.c:9"
+      "src": "d3sndw_Shutdown.c:10"
     }
   ],
   "notes": [

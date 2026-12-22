@@ -113,7 +113,7 @@
       "calls": [
         "he_PostEntityMessage"
       ],
-      "src": "he_RunEvent0x83TextQueue.c:48",
+      "src": "he_RunEvent0x83TextQueue.c:49",
       "doc": "The last help text of the script was shown (when help is on), so the queue stops and the record idles."
     },
     {
@@ -129,7 +129,7 @@
       "calls": [
         "he_PostEntityMessage"
       ],
-      "src": "he_RunEvent0x83TextQueue.c:47"
+      "src": "he_RunEvent0x83TextQueue.c:48"
     },
     {
       "from": "cancelled",
@@ -138,21 +138,21 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunEvent0x83TextQueue.c:32",
+      "src": "he_RunEvent0x83TextQueue.c:33",
       "doc": "The cancelled action is released on its next call; nothing else happens."
     },
     {
       "from": "s0",
       "to": "cancelled",
       "event": "cancel",
-      "src": "he_RunEvent0x83TextQueue.c:30",
+      "src": "he_RunEvent0x83TextQueue.c:31",
       "doc": "Code outside this handler cancels the action by writing -1 or -2 to action_state."
     },
     {
       "from": "s1",
       "to": "cancelled",
       "event": "cancel",
-      "src": "he_RunEvent0x83TextQueue.c:30",
+      "src": "he_RunEvent0x83TextQueue.c:31",
       "doc": "Code outside this handler cancels the action by writing -1 or -2 to action_state."
     }
   ],

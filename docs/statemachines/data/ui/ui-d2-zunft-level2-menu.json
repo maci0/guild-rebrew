@@ -81,21 +81,21 @@
         "d2_StartZunftLevel2Action"
       ],
       "doc": "The player clicked contact_ZUNFTLEVEL2 while it is offered, so the game opens d2_StartZunftLevel2Action on top of the room view.",
-      "src": "d2_RunZunftLevel2Menu.c:32"
+      "src": "d2_RunZunftLevel2Menu.c:33"
     },
     {
       "from": "in-level2",
       "to": "idle",
       "event": "returned",
       "doc": "That screen has closed and the room hotspots react to clicks again.",
-      "src": "d2_RunZunftLevel2Menu.c:32"
+      "src": "d2_RunZunftLevel2Menu.c:33"
     },
     {
       "from": "idle",
       "to": "closed",
       "event": "exit",
       "doc": "The frame loop reports that the room view is finished, for example because the player walked out or another screen took over.",
-      "src": "d2_RunZunftLevel2Menu.c:26"
+      "src": "d2_RunZunftLevel2Menu.c:27"
     }
   ],
   "notes": [

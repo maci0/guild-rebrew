@@ -93,7 +93,7 @@
         "opened = 0",
         "ui_mode_ended = 0"
       ],
-      "src": "d2_RunSocialActionsHud.c:22",
+      "src": "d2_RunSocialActionsHud.c:23",
       "calls": [
         "d2_ClearStatusTextSlots"
       ],
@@ -106,7 +106,7 @@
       "actions": [
         "opened = 1"
       ],
-      "src": "d2_RunSocialActionsHud.c:29",
+      "src": "d2_RunSocialActionsHud.c:30",
       "calls": [
         "d2_ShowFestInvitation"
       ],
@@ -119,7 +119,7 @@
       "actions": [
         "opened = 2"
       ],
-      "src": "d2_RunSocialActionsHud.c:32",
+      "src": "d2_RunSocialActionsHud.c:33",
       "calls": [
         "d2_RunTalenteDialog"
       ],
@@ -133,7 +133,7 @@
         "opened = 3",
         "ui_mode_ended = 1"
       ],
-      "src": "d2_RunSocialActionsHud.c:35",
+      "src": "d2_RunSocialActionsHud.c:36",
       "calls": [
         "d2_ShowAnschwaerzenDialog",
         "d3_EndCameraAndUiMode"
@@ -144,7 +144,7 @@
       "from": "menu",
       "to": "closed",
       "event": "loop-end",
-      "src": "d2_RunSocialActionsHud.c:23",
+      "src": "d2_RunSocialActionsHud.c:24",
       "doc": "The player leaves the social actions."
     }
   ],

@@ -90,7 +90,7 @@
         "FindSlotEntryFiltered"
       ],
       "doc": "The player clicks the grave object.",
-      "src": "d2_RunGraveyardDialog.c:41"
+      "src": "d2_RunGraveyardDialog.c:42"
     },
     {
       "from": "c-where",
@@ -103,7 +103,7 @@
         "d2_RunRentAGraveMenu"
       ],
       "doc": "The dynasty rents a grave in this cemetery.",
-      "src": "d2_RunGraveyardDialog.c:54"
+      "src": "d2_RunGraveyardDialog.c:55"
     },
     {
       "from": "c-where",
@@ -115,7 +115,7 @@
         "d2_CreateRentAGraveDialog"
       ],
       "doc": "The grave form could not be created; the function returns without ending camera and UI mode.",
-      "src": "d2_RunGraveyardDialog.c:59"
+      "src": "d2_RunGraveyardDialog.c:60"
     },
     {
       "from": "c-where",
@@ -126,7 +126,7 @@
         "d2_OpenRentAGraveDialog"
       ],
       "doc": "The dynasty has no grave yet.",
-      "src": "d2_RunGraveyardDialog.c:66"
+      "src": "d2_RunGraveyardDialog.c:67"
     },
     {
       "from": "c-where",
@@ -136,7 +136,7 @@
         "d2_ShowModalMessageBox"
       ],
       "doc": "The dynasty already has a grave in another cemetery; a message says so.",
-      "src": "d2_RunGraveyardDialog.c:70"
+      "src": "d2_RunGraveyardDialog.c:71"
     },
     {
       "from": "in-menu",
@@ -147,7 +147,7 @@
         "d3_EndCameraAndUiMode"
       ],
       "doc": "The grave menu has ended; the grave form is destroyed, camera and UI mode end and the function returns.",
-      "src": "d2_RunGraveyardDialog.c:55"
+      "src": "d2_RunGraveyardDialog.c:56"
     },
     {
       "from": "in-rent",
@@ -157,7 +157,7 @@
         "d3_EndCameraAndUiMode"
       ],
       "doc": "The rent offer has ended; camera and UI mode end and the function returns.",
-      "src": "d2_RunGraveyardDialog.c:67"
+      "src": "d2_RunGraveyardDialog.c:68"
     }
   ],
   "notes": [

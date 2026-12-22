@@ -207,7 +207,7 @@
         "d3_SelectObjectLod",
         "d3_BuildViewMatrix"
       ],
-      "src": "d3_UpdateObjectLodMesh.c:17",
+      "src": "d3_UpdateObjectLodMesh.c:18",
       "doc": "The fresh object gets its first mesh page and its view matrix."
     },
     {
@@ -222,7 +222,7 @@
         "d3_SelectObjectLod",
         "d3_BuildViewMatrix"
       ],
-      "src": "d3_UpdateObjectLodMesh.c:17",
+      "src": "d3_UpdateObjectLodMesh.c:18",
       "doc": "The mesh update stores the newly selected page, so the object now shows the coarser or finer mesh."
     },
     {
@@ -234,7 +234,7 @@
         "d3_BuildViewMatrix"
       ],
       "doc": "Mesh callback +0x1f0 of the page runs and bit 2 of +0x210 is set whenever a page was returned.",
-      "src": "d3_UpdateObjectLodMesh.c:20"
+      "src": "d3_UpdateObjectLodMesh.c:21"
     },
     {
       "from": "no-page",

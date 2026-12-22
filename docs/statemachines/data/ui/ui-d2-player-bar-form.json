@@ -126,7 +126,7 @@
         "d2_UpdateSelectionPanels"
       ],
       "doc": "The pick dialog ends. The bar is destroyed, the info panel returns and the selection panels are refreshed.",
-      "src": "d2_RestoreHudAfterDialog.c:17"
+      "src": "d2_RestoreHudAfterDialog.c:18"
     },
     {
       "from": "absent",
@@ -142,7 +142,7 @@
         "d2_UpdateSelectionPanels"
       ],
       "doc": "Restore without a bar still runs the same calls. d2_DestroyForm receives -1.",
-      "src": "d2_RestoreHudAfterDialog.c:17"
+      "src": "d2_RestoreHudAfterDialog.c:18"
     }
   ],
   "notes": [

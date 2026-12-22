@@ -194,13 +194,13 @@
         "started = 0"
       ],
       "doc": "The active group, if any, loses 0x1e score and its active flag first.",
-      "src": "msx_SelectOutdoorTrack.c:27"
+      "src": "msx_SelectOutdoorTrack.c:28"
     },
     {
       "from": "find",
       "to": "none",
       "guard": "!group",
-      "src": "msx_SelectOutdoorTrack.c:34",
+      "src": "msx_SelectOutdoorTrack.c:35",
       "doc": "No outdoor group exists in the table. The function gives up without starting music."
     },
     {
@@ -215,19 +215,19 @@
         "msx_StartTrack"
       ],
       "doc": "The outdoor piece starts. The outdoor group becomes active and its score rises by 30, so the next change of place is more likely to interrupt it.",
-      "src": "msx_SelectOutdoorTrack.c:38"
+      "src": "msx_SelectOutdoorTrack.c:39"
     },
     {
       "from": "find",
       "to": "season",
-      "src": "msx_SelectOutdoorTrack.c:46",
+      "src": "msx_SelectOutdoorTrack.c:47",
       "doc": "No remembered piece: go on to the seasonal draw."
     },
     {
       "from": "season",
       "to": "s0",
       "guard": "season == 0",
-      "src": "msx_SelectOutdoorTrack.c:47",
+      "src": "msx_SelectOutdoorTrack.c:48",
       "doc": "The calendar season is spring."
     },
     {
@@ -237,7 +237,7 @@
       "actions": [
         "track = 1"
       ],
-      "src": "msx_SelectOutdoorTrack.c:49",
+      "src": "msx_SelectOutdoorTrack.c:50",
       "doc": "The first roll picked the season's featured piece, the herbal piece KraeuterUndPhiolen (chance 4 in 11)."
     },
     {
@@ -247,7 +247,7 @@
       "actions": [
         "track = 2"
       ],
-      "src": "msx_SelectOutdoorTrack.c:53",
+      "src": "msx_SelectOutdoorTrack.c:54",
       "doc": "The second roll came up 0 (30 in 117): Burgfraeulein is chosen."
     },
     {
@@ -257,7 +257,7 @@
       "actions": [
         "track = 3"
       ],
-      "src": "msx_SelectOutdoorTrack.c:56",
+      "src": "msx_SelectOutdoorTrack.c:57",
       "doc": "The second roll came up 1 (29 in 117): ImFruehling is chosen."
     },
     {
@@ -266,14 +266,14 @@
       "actions": [
         "track = 4"
       ],
-      "src": "msx_SelectOutdoorTrack.c:59",
+      "src": "msx_SelectOutdoorTrack.c:60",
       "doc": "The second roll came up 2 or 3 (58 in 117): Crescendo is chosen."
     },
     {
       "from": "season",
       "to": "s1",
       "guard": "season == 1",
-      "src": "msx_SelectOutdoorTrack.c:64",
+      "src": "msx_SelectOutdoorTrack.c:65",
       "doc": "The calendar season is summer."
     },
     {
@@ -283,7 +283,7 @@
       "actions": [
         "track = 5"
       ],
-      "src": "msx_SelectOutdoorTrack.c:66",
+      "src": "msx_SelectOutdoorTrack.c:67",
       "doc": "The first roll picked the season's featured piece, Heldenglanz (chance 3 in 11)."
     },
     {
@@ -293,7 +293,7 @@
       "actions": [
         "track = 2"
       ],
-      "src": "msx_SelectOutdoorTrack.c:70",
+      "src": "msx_SelectOutdoorTrack.c:71",
       "doc": "The second roll came up 0 (30 in 117): Burgfraeulein is chosen."
     },
     {
@@ -303,7 +303,7 @@
       "actions": [
         "track = 6"
       ],
-      "src": "msx_SelectOutdoorTrack.c:73",
+      "src": "msx_SelectOutdoorTrack.c:74",
       "doc": "The second roll came up 1 (29 in 117): ZurSommerzeit is chosen."
     },
     {
@@ -312,14 +312,14 @@
       "actions": [
         "track = 7"
       ],
-      "src": "msx_SelectOutdoorTrack.c:76",
+      "src": "msx_SelectOutdoorTrack.c:77",
       "doc": "The second roll came up 2 or 3 (58 in 117): MitFlinkemStich is chosen."
     },
     {
       "from": "season",
       "to": "s2",
       "guard": "season == 2",
-      "src": "msx_SelectOutdoorTrack.c:81",
+      "src": "msx_SelectOutdoorTrack.c:82",
       "doc": "The calendar season is autumn."
     },
     {
@@ -329,7 +329,7 @@
       "actions": [
         "track = 8"
       ],
-      "src": "msx_SelectOutdoorTrack.c:83",
+      "src": "msx_SelectOutdoorTrack.c:84",
       "doc": "The first roll picked the season's featured piece, DerStolzenTraum (chance 3 in 11)."
     },
     {
@@ -339,7 +339,7 @@
       "actions": [
         "track = 9"
       ],
-      "src": "msx_SelectOutdoorTrack.c:87",
+      "src": "msx_SelectOutdoorTrack.c:88",
       "doc": "The second roll came up 0 (30 in 117): AufDenStrassen is chosen."
     },
     {
@@ -349,7 +349,7 @@
       "actions": [
         "track = 10"
       ],
-      "src": "msx_SelectOutdoorTrack.c:90",
+      "src": "msx_SelectOutdoorTrack.c:91",
       "doc": "The second roll came up 1 (29 in 117): ImHerbst is chosen."
     },
     {
@@ -358,14 +358,14 @@
       "actions": [
         "track = 11"
       ],
-      "src": "msx_SelectOutdoorTrack.c:93",
+      "src": "msx_SelectOutdoorTrack.c:94",
       "doc": "The second roll came up 2 or 3 (58 in 117): BurgUndFeste is chosen."
     },
     {
       "from": "season",
       "to": "s3",
       "guard": "season == 3",
-      "src": "msx_SelectOutdoorTrack.c:98",
+      "src": "msx_SelectOutdoorTrack.c:99",
       "doc": "The calendar season is winter."
     },
     {
@@ -375,7 +375,7 @@
       "actions": [
         "track = 12"
       ],
-      "src": "msx_SelectOutdoorTrack.c:100",
+      "src": "msx_SelectOutdoorTrack.c:101",
       "doc": "The first roll picked the season's featured piece, SchmerzlichErinnerung (chance 4 in 11)."
     },
     {
@@ -385,7 +385,7 @@
       "actions": [
         "track = 9"
       ],
-      "src": "msx_SelectOutdoorTrack.c:104",
+      "src": "msx_SelectOutdoorTrack.c:105",
       "doc": "The second roll came up 0 (30 in 117): AufDenStrassen is chosen."
     },
     {
@@ -395,7 +395,7 @@
       "actions": [
         "track = 13"
       ],
-      "src": "msx_SelectOutdoorTrack.c:107",
+      "src": "msx_SelectOutdoorTrack.c:108",
       "doc": "The second roll came up 1 (29 in 117): InkalterNovembernacht is chosen."
     },
     {
@@ -404,14 +404,14 @@
       "actions": [
         "track = 14"
       ],
-      "src": "msx_SelectOutdoorTrack.c:110",
+      "src": "msx_SelectOutdoorTrack.c:111",
       "doc": "The second roll came up 2 or 3 (58 in 117): ImmerKalt is chosen."
     },
     {
       "from": "check",
       "to": "reroll",
       "guard": "same_as_last",
-      "src": "msx_SelectOutdoorTrack.c:121",
+      "src": "msx_SelectOutdoorTrack.c:122",
       "doc": "The draw produced the same piece that played last, so it is thrown away and drawn again."
     },
     {
@@ -424,13 +424,13 @@
         "msx_StartTrack"
       ],
       "doc": "The drawn seasonal piece starts as the new outdoor music. The name was written into the outdoor group's name field, so a later call resumes it until the season changes or the piece ends within 20 s of its length. score += 0x1e, msx_LastOutdoorTrackName cleared, active = 1.",
-      "src": "msx_SelectOutdoorTrack.c:125"
+      "src": "msx_SelectOutdoorTrack.c:126"
     },
     {
       "from": "reroll",
       "to": "season",
       "event": "reroll",
-      "src": "msx_SelectOutdoorTrack.c:45",
+      "src": "msx_SelectOutdoorTrack.c:46",
       "doc": "A fresh pair of random numbers is drawn for the season."
     }
   ],

@@ -82,7 +82,7 @@
         "applied = 0",
         "close_requested = 0"
       ],
-      "src": "d2_RunMessageFilterDialog.c:32",
+      "src": "d2_RunMessageFilterDialog.c:29",
       "calls": [
         "d2_LoadForm",
         "d2_CenterDialogWindows",
@@ -100,7 +100,7 @@
         "close_requested = 1",
         "applied = 1"
       ],
-      "src": "d2_RunMessageFilterDialog.c:48",
+      "src": "d2_RunMessageFilterDialog.c:45",
       "calls": [
         "d2_ToggleMessageFilterFlag"
       ],
@@ -114,7 +114,7 @@
         "close_requested = 1",
         "applied = 1"
       ],
-      "src": "d2_RunMessageFilterDialog.c:48",
+      "src": "d2_RunMessageFilterDialog.c:45",
       "calls": [
         "d2_ToggleMessageFilterFlag"
       ],
@@ -125,7 +125,7 @@
       "to": "closed",
       "event": "frame",
       "guard": "close_requested",
-      "src": "d2_RunMessageFilterDialog.c:52",
+      "src": "d2_RunMessageFilterDialog.c:49",
       "calls": [
         "d2_DestroyForm"
       ],
@@ -135,7 +135,7 @@
       "from": "open",
       "to": "open",
       "event": "frame",
-      "src": "d2_RunMessageFilterDialog.c:47",
+      "src": "d2_RunMessageFilterDialog.c:44",
       "doc": "A frame passes with no close request. The dialog stays on screen."
     }
   ],

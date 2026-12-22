@@ -122,7 +122,7 @@
     {
       "id": "failed",
       "label": "Not started",
-      "doc": "The script did not parse or has no main. Missing main is logged as No entrypoint(main) found. A parse failure frees the script on the evt_RunScript path (evt_RunScript.c:37) but not on the evt_CallScriptFunction path (0x0042835e returns 0 with no free).",
+      "doc": "The script did not parse or has no main. Missing main is logged as No entrypoint(main) found. A parse failure frees the script on the evt_RunScript path (evt_RunScript.c:35) but not on the evt_CallScriptFunction path (0x0042835e returns 0 with no free).",
       "kind": "final"
     },
     {

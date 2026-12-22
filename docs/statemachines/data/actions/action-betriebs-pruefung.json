@@ -137,20 +137,20 @@
         "cm_RequestChangeBits"
       ],
       "doc": "Due time = now + 2 minutes. Sets bit 0x800 at building+0x5a when the building exists.",
-      "src": "he_AllocBetriebsPruefung.c:18"
+      "src": "he_AllocBetriebsPruefung.c:19"
     },
     {
       "from": "*",
       "to": "sm2",
       "event": "cancel",
-      "src": "he_CancelInvalidBuildingAction.c:74",
+      "src": "he_CancelInvalidBuildingAction.c:75",
       "doc": "The owner entity of the action no longer exists or was replaced. The framework marks the record so the handler removes it on this dispatch. Kind 0x64 is not checked for a dead owner."
     },
     {
       "from": "*",
       "to": "sm1",
       "event": "abort",
-      "src": "command.c:5567",
+      "src": "command.c:5575",
       "doc": "Another part of the game cancels this action. The handler sees the cancel value on its next dispatch."
     },
     {

@@ -80,7 +80,7 @@
     "evt_FindScriptById",
     "evt_RequestScriptExit"
    ],
-   "src": "d2_RunWorldHudLoop.c:127",
+   "src": "d2_RunWorldHudLoop.c:126",
    "doc": "The hour is outside opening hours, so the smoke script of every building that has one is ended and its id cleared to -1."
   },
   {
@@ -95,7 +95,7 @@
     "gm_StartFilteredEntitySearch",
     "gm_UpdateBuildingSmokeEffect"
    ],
-   "src": "d2_RunWorldHudLoop.c:144",
+   "src": "d2_RunWorldHudLoop.c:143",
    "doc": "Opening time has come, so gm_UpdateBuildingSmokeEffect runs for every building without a smoke script."
   },
   {
@@ -111,7 +111,7 @@
     "evt_FindScriptById",
     "evt_RequestScriptExit"
    ],
-   "src": "d2_RunWorldHudLoop.c:157",
+   "src": "d2_RunWorldHudLoop.c:156",
    "doc": "Closing time has come again and the smoke is switched off for good in this visit."
   }
  ],

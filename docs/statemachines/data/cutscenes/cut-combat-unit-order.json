@@ -142,14 +142,14 @@
       "to": "route",
       "event": "order",
       "guard": "fit",
-      "src": "cut_AssignCombatUnitOrder.c:31",
+      "src": "cut_AssignCombatUnitOrder.c:32",
       "doc": "The fighter is able to act."
     },
     {
       "from": "wait",
       "to": "kept",
       "event": "order",
-      "src": "cut_AssignCombatUnitOrder.c:31",
+      "src": "cut_AssignCombatUnitOrder.c:32",
       "doc": "The fighter is dead or lies on the ground."
     },
     {
@@ -159,7 +159,7 @@
       "calls": [
         "gm_GetEquippedCombatGear"
       ],
-      "src": "cut_AssignCombatUnitOrder.c:33",
+      "src": "cut_AssignCombatUnitOrder.c:34",
       "doc": "Task: attack."
     },
     {
@@ -173,7 +173,7 @@
         "d3_FindNearestEscapeNode",
         "gm_IssueEscapeOrder"
       ],
-      "src": "cut_AssignCombatUnitOrder.c:74",
+      "src": "cut_AssignCombatUnitOrder.c:75",
       "doc": "Task: run for the nearest exit."
     },
     {
@@ -187,7 +187,7 @@
         "d3_FindNearestEnemyWare",
         "he_QueueTradeWareCommand"
       ],
-      "src": "cut_AssignCombatUnitOrder.c:81",
+      "src": "cut_AssignCombatUnitOrder.c:82",
       "doc": "Task: carry off the nearest goods of the enemy."
     },
     {
@@ -201,7 +201,7 @@
         "d3_FindNearestConquerNode",
         "cut_AssignConquerTarget"
       ],
-      "src": "cut_AssignCombatUnitOrder.c:88",
+      "src": "cut_AssignCombatUnitOrder.c:89",
       "doc": "Task: take the nearest conquest point."
     },
     {
@@ -214,7 +214,7 @@
       "calls": [
         "cut_AssignGuardOrder"
       ],
-      "src": "cut_AssignCombatUnitOrder.c:93",
+      "src": "cut_AssignCombatUnitOrder.c:94",
       "doc": "Task: guard. The fighter steps back (order 7) to a good place near the current position."
     },
     {
@@ -227,20 +227,20 @@
       "calls": [
         "cut_SendExitSlotCommand"
       ],
-      "src": "cut_AssignCombatUnitOrder.c:96",
+      "src": "cut_AssignCombatUnitOrder.c:97",
       "doc": "Task: cheer. The fighter gets order 8 and cheers."
     },
     {
       "from": "route",
       "to": "kept",
-      "src": "cut_AssignCombatUnitOrder.c:77",
+      "src": "cut_AssignCombatUnitOrder.c:78",
       "doc": "There is no exit, no goods, no conquest point or no tile to guard within reach. A guard order is not sent when gm_FindBestBalancedTile finds no tile (cut_AssignGuardOrder returns -1)."
     },
     {
       "from": "attack",
       "to": "kept",
       "guard": "weapon != 0 && ammo <= 0",
-      "src": "cut_AssignCombatUnitOrder.c:36",
+      "src": "cut_AssignCombatUnitOrder.c:37",
       "doc": "The weapon is empty."
     },
     {
@@ -254,7 +254,7 @@
         "gm_FindBestCombatCell",
         "cut_AssignTargetOrder"
       ],
-      "src": "cut_AssignCombatUnitOrder.c:58",
+      "src": "cut_AssignCombatUnitOrder.c:59",
       "doc": "A thrown weapon is aimed at the nearby cell with the most enemies and the fewest comrades close to it."
     },
     {
@@ -268,19 +268,19 @@
         "cut_FindCombatTarget",
         "cut_AssignTargetOrder"
       ],
-      "src": "cut_AssignCombatUnitOrder.c:66",
+      "src": "cut_AssignCombatUnitOrder.c:67",
       "doc": "The fighter goes for a chosen enemy."
     },
     {
       "from": "attack",
       "to": "kept",
-      "src": "cut_AssignCombatUnitOrder.c:70",
+      "src": "cut_AssignCombatUnitOrder.c:71",
       "doc": "No worthwhile target was found."
     }
   ],
   "notes": [
     "Task 3 gives order 8, cheer; order 7 is step back. The function name says that the fighter leaves his order slot, which the order codes do not support.",
-    "gm_FindBestCombatCell (RELOC, gm_FindBestCombatCell.c:42) walks the grid cells in a diamond around the thrower, skips empty cells (0) and border cells (0xd), and scores each with gm_ScorePositionBalance (RELOC): plus 70/d for every living enemy and minus 70/d for every living comrade other than the thrower within twice the search radius (d = distance to the cell). It returns the best cell, and reports success only when its score exceeds 5, so a throw that would hit friends as much as foes is not made.",
+    "gm_FindBestCombatCell (RELOC, gm_FindBestCombatCell.c:43) walks the grid cells in a diamond around the thrower, skips empty cells (0) and border cells (0xd), and scores each with gm_ScorePositionBalance (RELOC): plus 70/d for every living enemy and minus 70/d for every living comrade other than the thrower within twice the search radius (d = distance to the cell). It returns the best cell, and reports success only when its score exceeds 5, so a throw that would hit friends as much as foes is not made.",
     "The test at line 30 is wide: a fighter without a character object also passes it and would be read through a null pointer at line 40."
   ]
 }

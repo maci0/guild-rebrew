@@ -91,7 +91,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartApsSparen.c:20",
+      "src": "ai_StartApsSparen.c:21",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -101,7 +101,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartApsSparen.c:20",
+      "src": "ai_StartApsSparen.c:21",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -111,7 +111,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartApsSparen.c:20",
+      "src": "ai_StartApsSparen.c:21",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -119,7 +119,7 @@
       "to": "rejected",
       "guard": "busy != 0",
       "returns": "0",
-      "src": "ai_StartApsSparen.c:29",
+      "src": "ai_StartApsSparen.c:30",
       "doc": "The callback was asked on behalf of another method (non-zero request code), which it does not serve."
     },
     {
@@ -128,7 +128,7 @@
       "calls": [
         "ai_SelectBestMethod"
       ],
-      "src": "ai_StartApsSparen.c:37",
+      "src": "ai_StartApsSparen.c:38",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -139,7 +139,7 @@
         "ret = 0x1a"
       ],
       "returns": "0x1a",
-      "src": "ai_StartApsSparen.c:54",
+      "src": "ai_StartApsSparen.c:55",
       "doc": "No other method wants the points, so the actor simply saves them."
     },
     {
@@ -151,7 +151,7 @@
       ],
       "returns": "0x1a",
       "doc": "The best other method has a negative effect of type 0 in effects[] or other_effects[], so the actor saves instead of spending on it. The output records are left as the caller passed them.",
-      "src": "ai_StartApsSparen.c:42"
+      "src": "ai_StartApsSparen.c:43"
     },
     {
       "from": "c-sub",
@@ -160,7 +160,7 @@
         "ret = sub_ret"
       ],
       "doc": "out1, out2 take the sub-method records.",
-      "src": "ai_StartApsSparen.c:52"
+      "src": "ai_StartApsSparen.c:53"
     }
   ],
   "notes": [

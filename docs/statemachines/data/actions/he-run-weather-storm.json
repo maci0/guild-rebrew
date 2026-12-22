@@ -108,13 +108,13 @@
         "CompareVector3WithinTolerance"
       ],
       "doc": "The storm picks a center building and the neighbours within its radius as the buildings it will damage. Collects Gebaeude that are not excluded by gm_CheckEntityType, are no warehouse and have a scene object. The center id at +0xac is kept or drawn at random; up to 15 more ids within the radius stored at +0xf0 are written to +0xb0 and following. +0x100 = 0, +0x104 = 0, due = now.",
-      "src": "he_StartWeatherStorm.c:30"
+      "src": "he_StartWeatherStorm.c:31"
     },
     {
       "from": "*",
       "to": "neg",
       "event": "cancel",
-      "src": "he_RunWeatherStorm.c:43",
+      "src": "he_RunWeatherStorm.c:44",
       "doc": "The action is cancelled from outside before it finished its work."
     },
     {
@@ -124,7 +124,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunWeatherStorm.c:45",
+      "src": "he_RunWeatherStorm.c:46",
       "doc": "A cancelled action is dropped without doing anything more."
     },
     {
@@ -132,7 +132,7 @@
       "to": "s1",
       "event": "step",
       "doc": "The storm breaks: the weather turns to a strong storm for the next three hours. Hourly weather slots hour+1..hour+3 get strength 1000 and variant 3. The due time's hour word (+0x56) = hour + 2 and +0x58 = 0. action_state is incremented directly.",
-      "src": "he_RunWeatherStorm.c:20"
+      "src": "he_RunWeatherStorm.c:21"
     },
     {
       "from": "s1",
@@ -149,7 +149,7 @@
         "he_FreeAction"
       ],
       "doc": "In the middle of the storm each building in its path loses some condition. Each listed Gebaeude that still resolves loses gm_RandomMod(5) + 5 condition; +0xec is cleared.",
-      "src": "he_RunWeatherStorm.c:29"
+      "src": "he_RunWeatherStorm.c:30"
     },
     {
       "from": "s1",
@@ -158,7 +158,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunWeatherStorm.c:41",
+      "src": "he_RunWeatherStorm.c:42",
       "doc": "The storm ends without damage, because this machine is not the one that applies it or the damage was already applied."
     }
   ],

@@ -173,8 +173,8 @@
         "d2_DestroyElement",
         "d2_DestroyWindow"
       ],
-      "doc": "The window is closed by destroying its control. The kind 0x40 branch of the control destructor releases the window record (d2_DestroyElement.c:48 calls d2_DestroyWindow; GOLD d2_DestroyGuiElement.c:75 calls d2_DestroyElementWindow).",
-      "src": "d2_CloseWindow.c:32"
+      "doc": "The window is closed by destroying its control. The kind 0x40 branch of the control destructor releases the window record (d2_DestroyElement.c:48 calls d2_DestroyWindow; GOLD d2_DestroyGuiElement.c:76 calls d2_DestroyElementWindow).",
+      "src": "d2_CloseWindow.c:33"
     },
     {
       "from": "free",
@@ -184,7 +184,7 @@
         "ret = 0"
       ],
       "doc": "Closing a window that is not in use does nothing and reports 0.",
-      "src": "d2_CloseWindow.c:36"
+      "src": "d2_CloseWindow.c:37"
     },
     {
       "from": "open",

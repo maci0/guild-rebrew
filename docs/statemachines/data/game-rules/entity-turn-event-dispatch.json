@@ -67,7 +67,7 @@
       "init": 0,
       "min": 0,
       "max": 255,
-      "doc": "Entity byte +0x1b1: rounds the person is still away (in jail, kidnapped or held for ransom), 0 while present. Command 0x5B (cm_ExModifyStamina, command.c:7462) adds to it, clamped to 0..255, and each round start takes one off. Any value above 0 blocks the event."
+      "doc": "Entity byte +0x1b1: rounds the person is still away (in jail, kidnapped or held for ransom), 0 while present. Command 0x5B (cm_ExModifyStamina, command.c:7483) adds to it, clamped to 0..255, and each round start takes one off. Any value above 0 blocks the event."
     },
     {
       "name": "op",
@@ -185,7 +185,7 @@
         "cm_SendCopyEntityData"
       ],
       "doc": "At the start of a turn the game rolls how many random events (0 to maxExtra) hit this person and queues each as an action 0x42 with a random opcode below 0x45.",
-      "src": "gm_entity_turn_events.c:60"
+      "src": "gm_entity_turn_events.c:62"
     },
     {
       "from": "done",
@@ -199,21 +199,21 @@
         "cm_SendCopyEntityData"
       ],
       "doc": "Same roll on a later turn: a new batch of random events is queued for the person.",
-      "src": "gm_entity_turn_events.c:60"
+      "src": "gm_entity_turn_events.c:62"
     },
     {
       "from": "idle",
       "to": "gate",
       "event": "dispatch",
       "doc": "A queued random event comes due and is examined.",
-      "src": "gm_entity_turn_events.c:31"
+      "src": "gm_entity_turn_events.c:32"
     },
     {
       "from": "done",
       "to": "gate",
       "event": "dispatch",
       "doc": "The next queued random event comes due and is examined.",
-      "src": "gm_entity_turn_events.c:31"
+      "src": "gm_entity_turn_events.c:32"
     },
     {
       "from": "gate",
@@ -224,7 +224,7 @@
       ],
       "returns": "0",
       "doc": "Grace period: no random events strike during the first 8 rounds (two years), so the event is silently dropped.",
-      "src": "gm_entity_turn_events.c:35"
+      "src": "gm_entity_turn_events.c:36"
     },
     {
       "from": "gate",
@@ -235,7 +235,7 @@
       ],
       "returns": "-1",
       "doc": "Defensive check: a missing event record is reported as error -1.",
-      "src": "gm_entity_turn_events.c:38"
+      "src": "gm_entity_turn_events.c:39"
     },
     {
       "from": "gate",
@@ -246,28 +246,28 @@
       ],
       "returns": "0x400",
       "doc": "The person no longer exists or is exempt (still away for some rounds, byte +0x1b1 above 0), so the event is declined with code 0x400.",
-      "src": "gm_entity_turn_events.c:42"
+      "src": "gm_entity_turn_events.c:43"
     },
     {
       "from": "gate",
       "to": "handler-low",
       "guard": "op < 0x1c",
       "doc": "Event numbers 0x00 to 0x1b select a money or favor handler from the table.",
-      "src": "gm_entity_turn_events.c:45"
+      "src": "gm_entity_turn_events.c:46"
     },
     {
       "from": "gate",
       "to": "handler-mid",
       "guard": "(op >= 0x1d && op <= 0x2c) || op == 0x31 || (op >= 0x36 && op <= 0x38)",
       "doc": "Event numbers 0x1d to 0x2c, 0x31 and 0x36 to 0x38 select a worker, transport or building handler.",
-      "src": "gm_entity_turn_events.c:45"
+      "src": "gm_entity_turn_events.c:46"
     },
     {
       "from": "gate",
       "to": "handler-high",
       "guard": "op < 0x45",
       "doc": "The remaining valid event numbers, 0x1c and 0x2d to 0x44, select a staff, goods, skill or news handler.",
-      "src": "gm_entity_turn_events.c:45"
+      "src": "gm_entity_turn_events.c:46"
     },
     {
       "from": "gate",
@@ -277,7 +277,7 @@
       ],
       "returns": "-2",
       "doc": "An event number outside the table is rejected with error -2.",
-      "src": "gm_entity_turn_events.c:48"
+      "src": "gm_entity_turn_events.c:49"
     },
     {
       "from": "handler-low",
@@ -289,7 +289,7 @@
         "gm_EntityTurnEventHandlers[op]"
       ],
       "doc": "The handler reports whether the event took effect (0), the person was missing (1) or the event did not fit and was declined (0x400).",
-      "src": "gm_entity_turn_events.c:46"
+      "src": "gm_entity_turn_events.c:47"
     },
     {
       "from": "handler-mid",
@@ -301,7 +301,7 @@
         "gm_EntityTurnEventHandlers[op]"
       ],
       "doc": "The handler reports whether the event took effect (0), the person was missing (1) or the event did not fit and was declined (0x400).",
-      "src": "gm_entity_turn_events.c:46"
+      "src": "gm_entity_turn_events.c:47"
     },
     {
       "from": "handler-high",
@@ -313,14 +313,14 @@
         "gm_EntityTurnEventHandlers[op]"
       ],
       "doc": "The handler reports whether the event took effect (0), the person was missing (1) or the event did not fit and was declined (0x400).",
-      "src": "gm_entity_turn_events.c:46"
+      "src": "gm_entity_turn_events.c:47"
     }
   ],
   "notes": [
     "Handler table read from the GoldTL image at 0x006811b8 (69 pointers): 0x00 gm_HandleMsg00DebitWealth, 0x01 gm_HandleMsg01DebitWealth, 0x02 gm_HandleMsg02PayOfficeHolder, 0x03 gm_HandleMsg03DebitWealth, 0x04 gm_HandleMsg04DebitWealth, 0x05 gm_ApplyEntityPercentDebit, 0x06 gm_HandleEntityMsg06, 0x07 gm_ApplyType16PercentDebit, 0x08 gm_HandleEntityMsg08, 0x09 gm_HandleDebitPercentMsg, 0x0a gm_HandleMsg0aGrantBonus, 0x0b gm_HandleMsg0bGrantBonus, 0x0c gm_HandleEntityMsg0c, 0x0d gm_HandleMsg0dGrantBonus, 0x0e gm_HandleMsg0eGrantBonus, 0x0f gm_ApplyEntityPercentCredit, 0x10 gm_ApplyOfficePercentCredit, 0x11 gm_HandleMsg11GrantBonus, 0x12 gm_ApplyWealthPercentCredit, 0x13 gm_ApplyWealthPercentDebit, 0x14 gm_HandleMsg14FineEntity, 0x15 gm_HandleMsg15BoostFavor, 0x16 gm_HandleMsg16BoostFavor, 0x17 gm_HandleEntityMsg17, 0x18 gm_HandleEntityMsg18, 0x19 gm_HandleMsg19GrantBonusAndFavor, 0x1a gm_HandleMsg1aDropFavor, 0x1b gm_HandleMsg1bDropFavor, 0x1c gm_HandleStenchFavorLoss, 0x1d gm_HandleDrainWorkerHealthMsg, 0x1e gm_HandleMsg1eDamageWorker, 0x1f gm_HandleMsg1fDrainHealth, 0x20 gm_HandleMsg20SpendActionPts, 0x21 gm_HandleMsg21ModifyHealth, 0x22 gm_SabotageHandlungItem, 0x23 gm_SabotageHandlungShipment, 0x24 gm_HandleMsg24PostHandlungNews, 0x25 gm_HandleMsg24FineWorkshop, 0x26 gm_HandleEntityMsg26, 0x27 gm_HandleMsg27PostTradeNews, 0x28 gm_HandleLocalTransportTheft, 0x29 gm_HandleLostLongDistanceTransport, 0x2a gm_PostRepairBuildingMessage, 0x2b gm_HandleMsg2aSendAction31, 0x2c gm_HandleMsg2cPostWorkerNews, 0x2d gm_HandleStaffRiot, 0x2e gm_HandleMsg2eSendAction4a, 0x2f gm_BoostRandomBuildingLevel, 0x30 gm_HandleMsg30DamageWorker, 0x31 gm_DamageRandomBuilding, 0x32 gm_HandleMsg32DeductGood, 0x33 gm_HandleMsg33DeductBuildingGood, 0x34 gm_NotifyEntityEventTarget, 0x35 gm_HandleMsgReturnUnsupported, 0x36 gm_HandleLeisureBuildingStockEvent, 0x37 gm_HandleBuildingFireEvent, 0x38 gm_HandleEntityMsg38, 0x39 gm_HandleMsg39DebitWealth, 0x3a gm_HandleMsg3aBoostSkill, 0x3b gm_HandleMsg3bReduceSkill, 0x3c gm_HandleMsgGrantPercentWealth, 0x3d gm_HandlePostSpouseSeasonMsg, 0x3e gm_HandleMsg3eGrantBonus, 0x3f gm_HandleMsg3fCheckState, 0x40 gm_HandleMsg40ConsumeSlotBit, 0x41 gm_HandleMsg41ClearSickness, 0x42 gm_HandleMsg42PostNews, 0x43 gm_HandleMsg43PostNews, 0x44 gm_HandleMsg44PostNews.",
     "The code makes one indexed call. The three handler states exist only so that each opcode range links the machine that documents it.",
     "gm_NextRandMod is a linear congruential generator on gm_LocalPrngState: state = state * 0x41c64e6d + 0x3039, result = (high word % 0x7fff) % n, and 0 when n is 0.",
-    "Entity byte +0x1b1 counts the rounds the person is still away (jail, kidnapped, held for ransom); the dispatcher only tests it for being above 0. Command 0x5B (cm_ExModifyStamina, command.c:7462) adds to it, clamped to 0..255; each round start takes one off.",
+    "Entity byte +0x1b1 counts the rounds the person is still away (jail, kidnapped, held for ransom); the dispatcher only tests it for being above 0. Command 0x5B (cm_ExModifyStamina, command.c:7483) adds to it, clamped to 0..255; each round start takes one off.",
     "gm_HandleMsg42PostNews has no GOLDDETL address in its source file; the GOLDDETL table was not dumped."
   ]
 }

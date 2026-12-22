@@ -127,7 +127,7 @@
         "d2_AddToRadioGroup"
       ],
       "doc": "The mission menu appears with the free game entry preselected.",
-      "src": "d2_RunChooseMissionDialogGold.c:41"
+      "src": "d2_RunChooseMissionDialogGold.c:42"
     },
     {
       "from": "open",
@@ -138,7 +138,7 @@
         "close_requested = 1"
       ],
       "doc": "The player backs out of the mission menu. The caller receives 0xff, which means no choice.",
-      "src": "d2_RunChooseMissionDialogGold.c:71"
+      "src": "d2_RunChooseMissionDialogGold.c:72"
     },
     {
       "from": "open",
@@ -150,7 +150,7 @@
         "close_requested = 1"
       ],
       "doc": "The player picks the free game without a mission. Mission index -1 stands for no mission.",
-      "src": "d2_RunChooseMissionDialogGold.c:76"
+      "src": "d2_RunChooseMissionDialogGold.c:77"
     },
     {
       "from": "open",
@@ -167,7 +167,7 @@
         "d2_ChooseMission"
       ],
       "doc": "The player picks a mission. The mission briefing (d2_ChooseMission) runs; if the player backs out of it the menu stays open, otherwise it closes with the briefing result.",
-      "src": "d2_RunChooseMissionDialogGold.c:81"
+      "src": "d2_RunChooseMissionDialogGold.c:82"
     },
     {
       "from": "open",
@@ -179,7 +179,7 @@
         "d2_FreeWindowSlot"
       ],
       "doc": "The menu closes and its radio group and window are released.",
-      "src": "d2_RunChooseMissionDialogGold.c:110"
+      "src": "d2_RunChooseMissionDialogGold.c:111"
     },
     {
       "from": "open",
@@ -189,12 +189,12 @@
         "d2_UpdateRadioGroup"
       ],
       "doc": "A frame without a decision. The highlighted entry follows mouse and keyboard.",
-      "src": "d2_RunChooseMissionDialogGold.c:108"
+      "src": "d2_RunChooseMissionDialogGold.c:109"
     }
   ],
   "notes": [
     "GOLD only (0x004b4040, RELOC). The add-on editions use d2_RunChooseMissionDialog (machine ui-d2-choose-mission-dialog).",
-    "The back entry is text 0x7e \"%in[Back]\", read from the game's text data, so its action comes from the text markup and not from the form: the form Menu\\CHOOSEHISTORY in the game's form data holds only a background picture and a font. The markup letter n sets flag 0x10 on the inline text button (d2_RenderMarkupText.c:554-556), and in GOLD d2_UpdateRadioGroup turns that flag into action 1 for such a button (d2_UpdateRadioGroup.c:55), while the a entries of 0x1ac5/0x1ac6 give action 0. So the back entry cancels, as the machine models. Both functions are SIZE_MISMATCH, so this rests on their C bodies; it agrees with the combat start dialog, where the %ia answer is action 0 in GOLD and 2 in the add-on editions and %in is action 1.",
+    "The back entry is text 0x7e \"%in[Back]\", read from the game's text data, so its action comes from the text markup and not from the form: the form Menu\\CHOOSEHISTORY in the game's form data holds only a background picture and a font. The markup letter n sets flag 0x10 on the inline text button (d2_RenderMarkupText.c:576-578), and in GOLD d2_UpdateRadioGroup turns that flag into action 1 for such a button (d2_UpdateRadioGroup.c:56), while the a entries of 0x1ac5/0x1ac6 give action 0. So the back entry cancels, as the machine models. Both functions are SIZE_MISMATCH, so this rests on their C bodies; it agrees with the combat start dialog, where the %ia answer is action 0 in GOLD and 2 in the add-on editions and %in is action 1.",
     "If button action 0 arrives on a control that matches none of the seven ids, the else branch at line 80 still calls d2_ChooseMission with the previous gm_SelectedMissionIndex."
   ]
 }

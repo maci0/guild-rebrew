@@ -157,14 +157,14 @@
       "actions": [
         "bid = 0"
       ],
-      "src": "cut_HandleAuctionEvent.c:18",
+      "src": "cut_HandleAuctionEvent.c:19",
       "doc": "A new round begins."
     },
     {
       "from": "may-bid",
       "to": "passes",
       "guard": "listed == 0 || dropped_out || !record_found",
-      "src": "cut_HandleAuctionEvent.c:23",
+      "src": "cut_HandleAuctionEvent.c:24",
       "doc": "He is not a bidder, has already given up, or his record cannot be found."
     },
     {
@@ -176,21 +176,21 @@
       "calls": [
         "gm_AccumulateTyped2"
       ],
-      "src": "cut_HandleAuctionEvent.c:36",
+      "src": "cut_HandleAuctionEvent.c:37",
       "doc": "He works out his limit."
     },
     {
       "from": "budget-check",
       "to": "passes",
       "guard": "budget < price",
-      "src": "cut_HandleAuctionEvent.c:41",
+      "src": "cut_HandleAuctionEvent.c:42",
       "doc": "The price is above his limit."
     },
     {
       "from": "budget-check",
       "to": "passes",
       "guard": "roll <= price / max(1, budget / 100)",
-      "src": "cut_HandleAuctionEvent.c:44",
+      "src": "cut_HandleAuctionEvent.c:45",
       "doc": "The price is close to his limit and he loses interest."
     },
     {
@@ -199,7 +199,7 @@
       "actions": [
         "bid = price + (min(budget, price * 2) - price) / 100 * spread * counter / 10"
       ],
-      "src": "cut_HandleAuctionEvent.c:52",
+      "src": "cut_HandleAuctionEvent.c:53",
       "doc": "He raises the price, but never to more than about double."
     }
   ],

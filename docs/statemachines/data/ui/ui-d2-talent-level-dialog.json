@@ -116,7 +116,7 @@
       "event": "tick",
       "guard": "!(is_local && in_world && due)",
       "doc": "Only the local player in the world view gets the popup, and only once the action is due.",
-      "src": "d2_HandleTalentLevelDialog.c:52"
+      "src": "d2_HandleTalentLevelDialog.c:53"
     },
     {
       "from": "s1",
@@ -124,7 +124,7 @@
       "event": "tick",
       "guard": "!(is_local && in_world && due)",
       "doc": "Not the right moment to handle the popup.",
-      "src": "d2_HandleTalentLevelDialog.c:52"
+      "src": "d2_HandleTalentLevelDialog.c:53"
     },
     {
       "from": "s0",
@@ -138,7 +138,7 @@
         "he_FreeAction"
       ],
       "doc": "The action was cancelled or its character is gone before the popup appeared.",
-      "src": "d2_HandleTalentLevelDialog.c:126"
+      "src": "d2_HandleTalentLevelDialog.c:127"
     },
     {
       "from": "s1",
@@ -153,7 +153,7 @@
         "he_FreeAction"
       ],
       "doc": "The action was cancelled or its character is gone. The popup is removed.",
-      "src": "d2_HandleTalentLevelDialog.c:127"
+      "src": "d2_HandleTalentLevelDialog.c:128"
     },
     {
       "from": "s0",
@@ -168,7 +168,7 @@
         "he_FreeAction"
       ],
       "doc": "No popup slot could be created (all 16 in use), so the notice is dropped.",
-      "src": "d2_HandleTalentLevelDialog.c:102"
+      "src": "d2_HandleTalentLevelDialog.c:103"
     },
     {
       "from": "s0",
@@ -182,7 +182,7 @@
         "d3snd_QueueSound"
       ],
       "doc": "The popup is created. A fanfare plays, the talent is named by voice (_TALENT_MAIN) and the level line follows (_TALENT_STUFE below level 6, _TALENT_MAX at the top level).",
-      "src": "d2_HandleTalentLevelDialog.c:99"
+      "src": "d2_HandleTalentLevelDialog.c:100"
     },
     {
       "from": "s1",
@@ -190,7 +190,7 @@
       "event": "tick",
       "guard": "!popup_ok",
       "doc": "The popup slot was lost. The notice starts over.",
-      "src": "d2_HandleTalentLevelDialog.c:75"
+      "src": "d2_HandleTalentLevelDialog.c:76"
     },
     {
       "from": "s1",
@@ -198,7 +198,7 @@
       "event": "tick",
       "guard": "!touched",
       "doc": "The player has not interacted with the popup.",
-      "src": "d2_HandleTalentLevelDialog.c:79"
+      "src": "d2_HandleTalentLevelDialog.c:80"
     },
     {
       "from": "s1",
@@ -213,7 +213,7 @@
         "he_FreeAction"
       ],
       "doc": "The player pressed the accept button of the popup.",
-      "src": "d2_HandleTalentLevelDialog.c:83"
+      "src": "d2_HandleTalentLevelDialog.c:84"
     },
     {
       "from": "s1",
@@ -228,14 +228,14 @@
         "he_FreeAction"
       ],
       "doc": "The popup was shown as a modal notice and the player dismissed it. The modal marker is cleared.",
-      "src": "d2_HandleTalentLevelDialog.c:94"
+      "src": "d2_HandleTalentLevelDialog.c:95"
     },
     {
       "from": "s1",
       "to": "s1",
       "event": "tick",
       "doc": "Some other button or popup was involved. This one keeps waiting.",
-      "src": "d2_HandleTalentLevelDialog.c:88"
+      "src": "d2_HandleTalentLevelDialog.c:89"
     }
   ],
   "notes": [

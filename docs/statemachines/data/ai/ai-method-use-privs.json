@@ -196,7 +196,7 @@
       "from": "selected",
       "to": "r-dispatch",
       "event": "run",
-      "src": "ai_RunUsePrivs.c:4",
+      "src": "ai_RunUsePrivs.c:5",
       "doc": "The decision loop executes the stored method for the entity."
     },
     {
@@ -248,7 +248,7 @@
         "ai_DispatchPrivilege"
       ],
       "returns": "0x2d",
-      "src": "ai_RunUsePrivs.c:6",
+      "src": "ai_RunUsePrivs.c:7",
       "doc": "The privilege was carried out. The method counts as executed."
     },
     {
@@ -258,7 +258,7 @@
         "ai_DispatchPrivilege"
       ],
       "returns": "0",
-      "src": "ai_RunUsePrivs.c:6",
+      "src": "ai_RunUsePrivs.c:7",
       "doc": "The dispatcher refused the stored request, so nothing happens."
     }
   ],

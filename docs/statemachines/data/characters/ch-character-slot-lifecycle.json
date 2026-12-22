@@ -142,7 +142,7 @@
       "calls": [
         "m_alloc"
       ],
-      "src": "ch_Create.c:46",
+      "src": "ch_Create.c:47",
       "doc": "The zeroed record goes into the first free slot and its first field gets the slot index."
     },
     {
@@ -156,7 +156,7 @@
       "calls": [
         "m_alloc"
       ],
-      "src": "ch_Create.c:46",
+      "src": "ch_Create.c:47",
       "doc": "The zeroed record goes into the first free slot and its first field gets the slot index."
     },
     {
@@ -170,7 +170,7 @@
       "calls": [
         "m_alloc"
       ],
-      "src": "ch_Create.c:46",
+      "src": "ch_Create.c:47",
       "doc": "The last free slot is taken."
     },
     {
@@ -181,7 +181,7 @@
         "m_FreeTracked",
         "ReportClientMessage"
       ],
-      "src": "ch_Create.c:50",
+      "src": "ch_Create.c:51",
       "doc": "No slot is free: the new record is freed again, a too many characters message is reported and 0 is returned."
     },
     {
@@ -196,7 +196,7 @@
         "ch_Create",
         "ch_CreateMesh"
       ],
-      "src": "ch_CreateAtPosition.c:13",
+      "src": "ch_CreateAtPosition.c:14",
       "doc": "A record is created and its model loads, so the character stays in its slot."
     },
     {
@@ -209,7 +209,7 @@
         "ch_CreateMesh",
         "ch_DestroyCharacter"
       ],
-      "src": "ch_CreateAtPosition.c:15",
+      "src": "ch_CreateAtPosition.c:16",
       "doc": "The model fails to load, so the new character is destroyed again and 0 is returned; the slot count is unchanged."
     },
     {
@@ -224,7 +224,7 @@
         "ch_Create",
         "ch_CreateMesh"
       ],
-      "src": "ch_CreateAtPosition.c:13",
+      "src": "ch_CreateAtPosition.c:14",
       "doc": "The first character is created with its model."
     },
     {
@@ -239,7 +239,7 @@
         "ch_Create",
         "ch_CreateMesh"
       ],
-      "src": "ch_CreateAtPosition.c:13",
+      "src": "ch_CreateAtPosition.c:14",
       "doc": "The character created with its model takes the last free slot."
     },
     {
@@ -252,7 +252,7 @@
         "ch_CreateMesh",
         "ch_DestroyCharacter"
       ],
-      "src": "ch_CreateAtPosition.c:15",
+      "src": "ch_CreateAtPosition.c:16",
       "doc": "The model fails to load, so the new character is destroyed again and 0 is returned."
     },
     {
@@ -264,7 +264,7 @@
         "ch_CreateMesh",
         "ch_DestroyCharacter"
       ],
-      "src": "ch_CreateAtPosition.c:15",
+      "src": "ch_CreateAtPosition.c:16",
       "doc": "ch_Create finds no free slot and reports too many characters; ch_CreateMesh and ch_DestroyCharacter return at once for the null record and 0 is returned."
     },
     {
@@ -275,7 +275,7 @@
       "actions": [
         "used = used + 1"
       ],
-      "src": "ch_AllocateCharacterSlot.c:18",
+      "src": "ch_AllocateCharacterSlot.c:19",
       "doc": "The saved character gets back its old slot index."
     },
     {
@@ -286,7 +286,7 @@
       "actions": [
         "used = used + 1"
       ],
-      "src": "ch_AllocateCharacterSlot.c:18",
+      "src": "ch_AllocateCharacterSlot.c:19",
       "doc": "The saved character gets back its old slot index."
     },
     {
@@ -297,7 +297,7 @@
       "actions": [
         "used = 768"
       ],
-      "src": "ch_AllocateCharacterSlot.c:18",
+      "src": "ch_AllocateCharacterSlot.c:19",
       "doc": "The saved character gets back its old slot index, which was the last free one."
     },
     {
@@ -305,14 +305,14 @@
       "to": "populated",
       "event": "load-slot",
       "guard": "!slot_free",
-      "src": "ch_AllocateCharacterSlot.c:16",
+      "src": "ch_AllocateCharacterSlot.c:17",
       "doc": "The requested slot is taken, so 0 is returned; the record allocated before the test is not freed."
     },
     {
       "from": "full",
       "to": "full",
       "event": "load-slot",
-      "src": "ch_AllocateCharacterSlot.c:16",
+      "src": "ch_AllocateCharacterSlot.c:17",
       "doc": "Every slot is taken, so 0 is returned; the record allocated before the test is not freed."
     },
     {
@@ -330,7 +330,7 @@
         "ch_FreeAuxData",
         "m_FreeTracked"
       ],
-      "src": "ch_DestroyCharacter.c:27",
+      "src": "ch_DestroyCharacter.c:28",
       "doc": "The last character is removed: its slot is cleared, its index set to -1, its queued actions dropped, its model and extra objects destroyed in the scene context they belong to, and the record freed."
     },
     {
@@ -348,7 +348,7 @@
         "ch_FreeAuxData",
         "m_FreeTracked"
       ],
-      "src": "ch_DestroyCharacter.c:27",
+      "src": "ch_DestroyCharacter.c:28",
       "doc": "A character is removed and its slot becomes free."
     },
     {
@@ -365,7 +365,7 @@
         "ch_FreeAuxData",
         "m_FreeTracked"
       ],
-      "src": "ch_DestroyCharacter.c:27",
+      "src": "ch_DestroyCharacter.c:28",
       "doc": "A character is removed from the full table, freeing one slot."
     },
     {
@@ -378,7 +378,7 @@
       "calls": [
         "ch_DestroyCharacter"
       ],
-      "src": "ch_ClearCharacters.c:14",
+      "src": "ch_ClearCharacters.c:15",
       "doc": "Every occupied slot is destroyed. ch_ShutdownCharacters (ch_ShutdownCharacters.c:40) does the same after freeing the path grid map and the walk path buffers, and then frees the action pool."
     }
   ],
@@ -386,8 +386,8 @@
     "ch_DestroyCharacter returns 0 and does nothing when the pointer is null or not found in the table.",
     "ch_DestroyCharacter calls the record's callback at +0x228 before destroying the model, and switches to the record's scene context (+0x88) while it destroys the 3D objects when that is not the active scene.",
     "ch_ClearCharacters also writes 0 into each slot after ch_DestroyCharacter has already cleared it.",
-    "When slot 0 is used, the search loop in ch_Create pre-increments the index before the bound test, so with all slots up to 767 in use it reads entry 0x300, one pointer past the end of the 768 entry table (ch_Create.c:42); the following i < 0x300 test then rejects it.",
-    "ch_AllocateCharacterSlot allocates and zeroes the record before it checks the slot, and leaks it when the slot is already taken (ch_AllocateCharacterSlot.c:13-16).",
+    "When slot 0 is used, the search loop in ch_Create pre-increments the index before the bound test, so with all slots up to 767 in use it reads entry 0x300, one pointer past the end of the 768 entry table (ch_Create.c:43); the following i < 0x300 test then rejects it.",
+    "ch_AllocateCharacterSlot allocates and zeroes the record before it checks the slot, and leaks it when the slot is already taken (ch_AllocateCharacterSlot.c:14-17).",
     "ch_SpawnEntityCharacter stores the result of ch_CreateAtPosition at entity +0x184, names the model sp_<entity id> and links the model back to the entity.",
     "ch_ClearCharacters.c carries only the GOLDDETL address 0x0040af70; the GOLDTL address is taken from functions.tsv."
   ]

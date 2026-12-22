@@ -74,7 +74,7 @@
       ],
       "returns": "1",
       "doc": "The blast is still running: every fragment is placed at its direction times the eased progress (plus the track's vertical lift on y), grows from 1 to 1.4 times the base size and fades its intensity byte from 255 toward 0. The offsets are relative to the effect node, no start point is added.",
-      "src": "d3_UpdateExplosionParticles.c:48"
+      "src": "d3_UpdateExplosionParticles.c:49"
     },
     {
       "from": "expanding",
@@ -85,7 +85,7 @@
       ],
       "returns": "0",
       "doc": "The current tick has reached start time plus duration, which ends the explosion.",
-      "src": "d3_UpdateExplosionParticles.c:59"
+      "src": "d3_UpdateExplosionParticles.c:60"
     }
   ],
   "notes": [

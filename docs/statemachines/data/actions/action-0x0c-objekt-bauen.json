@@ -115,13 +115,13 @@
         "cm_SendSellObjekt"
       ],
       "doc": "The start delay is over and the new object is ordered from the server. cm_SendSellObjekt(+0xac, -1, +0xb4, 1, gm_ActiveTownIndex, 0) asks for one object of type +0xb4 in the container +0xac, without a seller (-1).",
-      "src": "he_RunAction0x0c.c:26"
+      "src": "he_RunAction0x0c.c:27"
     },
     {
       "from": "s0",
       "to": "s0",
       "event": "tick",
-      "src": "he_RunAction0x0c.c:23",
+      "src": "he_RunAction0x0c.c:24",
       "doc": "Still inside the one minute start delay. Nothing happens."
     },
     {
@@ -132,7 +132,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunAction0x0c.c:40",
+      "src": "he_RunAction0x0c.c:41",
       "doc": "The server refused to create the object, so the order is dropped without result."
     },
     {
@@ -144,14 +144,14 @@
         "cm_GetCommandResult",
         "gm_AddTime"
       ],
-      "src": "he_RunAction0x0c.c:43",
+      "src": "he_RunAction0x0c.c:44",
       "doc": "The object now exists. The action remembers its id and starts checking its build progress once per minute."
     },
     {
       "from": "s1",
       "to": "s1",
       "event": "tick",
-      "src": "he_RunAction0x0c.c:37",
+      "src": "he_RunAction0x0c.c:38",
       "doc": "The create request is still travelling to the server and back."
     },
     {
@@ -167,7 +167,7 @@
         "d3_BindEntitySceneObject",
         "he_FreeAction"
       ],
-      "src": "he_RunAction0x0c.c:57",
+      "src": "he_RunAction0x0c.c:58",
       "doc": "The build counter passed its limit of 0x20 (32). The finished object would be shown in the scene and the order would end, but no code raises the counter, so this never happens."
     },
     {
@@ -178,13 +178,13 @@
         "gm_AddTime"
       ],
       "doc": "The object is still under construction. The action looks again one game minute later: due_time advances by 1 minute per loop pass.",
-      "src": "he_RunAction0x0c.c:56"
+      "src": "he_RunAction0x0c.c:57"
     },
     {
       "from": "*",
       "to": "sm2",
       "event": "cancel",
-      "src": "he_CancelInvalidBuildingAction.c:74",
+      "src": "he_CancelInvalidBuildingAction.c:75",
       "doc": "The owner of this action no longer exists or its entity slot was reused. The framework marks the action as cancelled so the handler can clean up. Kind 0x0c is not checked for a dead owner."
     },
     {
@@ -194,7 +194,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunAction0x0c.c:67",
+      "src": "he_RunAction0x0c.c:68",
       "doc": "The action is over. Its record is released and the slot can be reused."
     }
   ],

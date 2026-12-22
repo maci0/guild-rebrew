@@ -79,7 +79,7 @@
         "d2_CreateElement"
       ],
       "doc": "A visible character in town whose employer (the related object's field +0x16c) is a house of kind 5, 6 or 7 gets that house's emblem on the map.",
-      "src": "d2_UpdateCityScrollMap.c:212"
+      "src": "d2_UpdateCityScrollMap.c:204"
     },
     {
       "from": "none",
@@ -92,7 +92,7 @@
         "d2_CreateElement"
       ],
       "doc": "A figure that stands for something else (field +0x124 set) is shown, hidden or not, when gm_ResolveParentEntity finds an owner of kind 5, 6 or 7; that owner's emblem is used.",
-      "src": "d2_UpdateCityScrollMap.c:230"
+      "src": "d2_UpdateCityScrollMap.c:222"
     },
     {
       "from": "shown",
@@ -103,7 +103,7 @@
         "d2_DestroyElement"
       ],
       "doc": "The person went into a building or is hidden, so the emblem is removed.",
-      "src": "d2_UpdateCityScrollMap.c:265"
+      "src": "d2_UpdateCityScrollMap.c:257"
     },
     {
       "from": "shown",
@@ -115,21 +115,21 @@
         "d2_PositionControl"
       ],
       "doc": "The emblem follows the person and the scrolled map.",
-      "src": "d2_UpdateCityScrollMap.c:257"
+      "src": "d2_UpdateCityScrollMap.c:249"
     },
     {
       "from": "shown",
       "to": "shown",
       "event": "frame",
       "doc": "The figure's owner left the town scene in a way that keeps the emblem at its last place.",
-      "src": "d2_UpdateCityScrollMap.c:168"
+      "src": "d2_UpdateCityScrollMap.c:160"
     },
     {
       "from": "none",
       "to": "none",
       "event": "frame",
       "doc": "The character is not in town, is hidden or belongs to nobody who is shown.",
-      "src": "d2_UpdateCityScrollMap.c:170"
+      "src": "d2_UpdateCityScrollMap.c:162"
     }
   ],
   "notes": [

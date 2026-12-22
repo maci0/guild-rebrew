@@ -84,7 +84,7 @@
       "actions": [
         "opened = 0"
       ],
-      "src": "d2_RunKerkermeisterMenu.c:18",
+      "src": "d2_RunKerkermeisterMenu.c:19",
       "calls": [
         "d2_ClearStatusTextSlots"
       ],
@@ -98,7 +98,7 @@
       "actions": [
         "opened = 1"
       ],
-      "src": "d2_RunKerkermeisterMenu.c:29",
+      "src": "d2_RunKerkermeisterMenu.c:30",
       "calls": [
         "d2_RunKerkermeisterBribeDialog"
       ],
@@ -108,7 +108,7 @@
       "from": "menu",
       "to": "closed",
       "event": "loop-end",
-      "src": "d2_RunKerkermeisterMenu.c:32",
+      "src": "d2_RunKerkermeisterMenu.c:33",
       "doc": "The player leaves the room or the frame loop is ended from outside. The menu function returns to its caller."
     }
   ]

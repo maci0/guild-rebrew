@@ -140,7 +140,7 @@
         "ret = 1"
       ],
       "doc": "First entry whose function is 0. Period stored, pause flag cleared.",
-      "src": "tb_OpenFunction.c:18"
+      "src": "tb_OpenFunction.c:19"
     },
     {
       "from": "active",
@@ -151,7 +151,7 @@
         "ret = 1"
       ],
       "doc": "With no empty entry the search index ends at 32, the error test i > 32 is false and entry 31 is overwritten.",
-      "src": "tb_OpenFunction.c:17"
+      "src": "tb_OpenFunction.c:18"
     },
     {
       "from": "paused",
@@ -161,7 +161,7 @@
       "actions": [
         "ret = 1"
       ],
-      "src": "tb_OpenFunction.c:20",
+      "src": "tb_OpenFunction.c:21",
       "doc": "Same overflow case for a paused entry: the new routine replaces it and runs unpaused."
     },
     {
@@ -172,7 +172,7 @@
         "ret = 1"
       ],
       "doc": "Only the function pointer is cleared.",
-      "src": "tb_CloseFunction.c:13"
+      "src": "tb_CloseFunction.c:14"
     },
     {
       "from": "paused",
@@ -181,7 +181,7 @@
       "actions": [
         "ret = 1"
       ],
-      "src": "tb_CloseFunction.c:13",
+      "src": "tb_CloseFunction.c:14",
       "doc": "A paused routine is removed from the table."
     },
     {
@@ -192,7 +192,7 @@
         "ret = 0"
       ],
       "doc": "The routine to stop was not registered, so nothing changes.",
-      "src": "tb_CloseFunction.c:17"
+      "src": "tb_CloseFunction.c:18"
     },
     {
       "from": "active",
@@ -201,7 +201,7 @@
       "actions": [
         "ret = 1"
       ],
-      "src": "tb_SetCallbackPaused.c:12",
+      "src": "tb_SetCallbackPaused.c:13",
       "doc": "The owner suspends its routine without giving up the table entry."
     },
     {
@@ -211,7 +211,7 @@
       "actions": [
         "ret = 1"
       ],
-      "src": "tb_SetCallbackPaused.c:12",
+      "src": "tb_SetCallbackPaused.c:13",
       "doc": "The owner lets its routine run again."
     },
     {
@@ -221,7 +221,7 @@
       "actions": [
         "ret = 1"
       ],
-      "src": "tb_SetCallbackPaused.c:12",
+      "src": "tb_SetCallbackPaused.c:13",
       "doc": "Pausing a routine that is already paused stores the flag again and reports success."
     },
     {
@@ -231,7 +231,7 @@
       "actions": [
         "ret = 1"
       ],
-      "src": "tb_SetCallbackPaused.c:12",
+      "src": "tb_SetCallbackPaused.c:13",
       "doc": "Resuming a routine that is not paused stores the flag again and reports success."
     },
     {
@@ -241,7 +241,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "tb_SetCallbackPaused.c:16",
+      "src": "tb_SetCallbackPaused.c:17",
       "doc": "The routine is not registered, so nothing is paused and the call returns 0."
     },
     {
@@ -251,7 +251,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "tb_SetCallbackPaused.c:16",
+      "src": "tb_SetCallbackPaused.c:17",
       "doc": "The routine is not registered, so nothing is resumed and the call returns 0."
     },
     {
@@ -262,7 +262,7 @@
       "actions": [
         "called = 1"
       ],
-      "src": "tb_TimerCallback.c:50",
+      "src": "tb_TimerCallback.c:51",
       "doc": "The game tick is a multiple of the routine's period, so the routine runs now."
     },
     {
@@ -272,7 +272,7 @@
       "actions": [
         "called = 0"
       ],
-      "src": "tb_TimerCallback.c:48",
+      "src": "tb_TimerCallback.c:49",
       "doc": "Not this routine's turn: the game tick is not a multiple of its period."
     },
     {
@@ -282,7 +282,7 @@
       "actions": [
         "called = 0"
       ],
-      "src": "tb_TimerCallback.c:49",
+      "src": "tb_TimerCallback.c:50",
       "doc": "A paused routine is skipped on every tick."
     },
     {
@@ -292,12 +292,12 @@
       "actions": [
         "called = 0"
       ],
-      "src": "tb_TimerCallback.c:48",
+      "src": "tb_TimerCallback.c:49",
       "doc": "An unused entry is skipped on every tick."
     }
   ],
   "notes": [
-    "The message \"tb_OpenFunction: Too many TimeBaseProcs\" cannot be reached: the loop stops at i == 32 and the test is i > 32 (tb_OpenFunction.c:11 to tb_OpenFunction.c:13).",
+    "The message \"tb_OpenFunction: Too many TimeBaseProcs\" cannot be reached: the loop stops at i == 32 and the test is i > 32 (tb_OpenFunction.c:12 to tb_OpenFunction.c:14).",
     "tb_CloseFunction leaves the pause flag as it is. tb_OpenFunction clears it when the entry is reused.",
     "tb_OpenFunction.c carries only a GOLDDETL address annotation. functions.tsv lists the GOLDTL copy at 0x0042de90 with status RELOC.",
     "tb_CloseFunction.c and tb_SetCallbackPaused.c live under DieGildeAddOn/game and are used here because they write the same table."

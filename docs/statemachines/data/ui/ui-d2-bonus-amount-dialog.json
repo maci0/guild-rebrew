@@ -111,14 +111,14 @@
         "gm_CheckEntityStock"
       ],
       "doc": "The game calls the function, which starts this dialog.",
-      "src": "d2_RunBonusAmountDialog.c:35"
+      "src": "d2_RunBonusAmountDialog.c:36"
     },
     {
       "from": "check",
       "to": "cancelled",
       "guard": "!can_pay",
       "doc": "The player holds less than 0x140 of the town currency. gm_CheckEntityStock shows text 0x75 (not enough money) in a message box, no form is created and 0 is returned.",
-      "src": "d2_RunBonusAmountDialog.c:40"
+      "src": "d2_RunBonusAmountDialog.c:41"
     },
     {
       "from": "check",
@@ -130,7 +130,7 @@
         "main_RunFrameLoop"
       ],
       "doc": "The player has enough money, so the slider box appears.",
-      "src": "d2_RunBonusAmountDialog.c:43"
+      "src": "d2_RunBonusAmountDialog.c:44"
     },
     {
       "from": "open",
@@ -145,7 +145,7 @@
         "d2_DestroyForm"
       ],
       "doc": "The player confirms the amount shown on the slider.",
-      "src": "d2_RunBonusAmountDialog.c:80"
+      "src": "d2_RunBonusAmountDialog.c:81"
     },
     {
       "from": "open",
@@ -158,7 +158,7 @@
         "d2_DestroyForm"
       ],
       "doc": "The player presses the cancel button.",
-      "src": "d2_RunBonusAmountDialog.c:69"
+      "src": "d2_RunBonusAmountDialog.c:70"
     },
     {
       "from": "open",
@@ -171,7 +171,7 @@
         "d2_DestroyForm"
       ],
       "doc": "The player presses Esc (key byte at io_RightButtonReleased + 0x1070 equals scancode 1). The dialog closes and no bonus is paid.",
-      "src": "d2_RunBonusAmountDialog.c:72"
+      "src": "d2_RunBonusAmountDialog.c:73"
     },
     {
       "from": "open",
@@ -181,7 +181,7 @@
         "d2_DestroyForm"
       ],
       "doc": "The player right clicks, which dismisses the dialog.",
-      "src": "d2_RunBonusAmountDialog.c:84"
+      "src": "d2_RunBonusAmountDialog.c:85"
     }
   ],
   "notes": [

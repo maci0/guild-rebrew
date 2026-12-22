@@ -44,7 +44,7 @@
     {
       "id": "create",
       "label": "create handler call",
-      "doc": "he_CreateEventFromRequest calls the kind's create handler once, right after it fills the new record (he_CreateEventFromRequest.c:118)."
+      "doc": "he_CreateEventFromRequest calls the kind's create handler once, right after it fills the new record (he_CreateEventFromRequest.c:114)."
     }
   ],
   "initial": "created",
@@ -82,7 +82,7 @@
       "to": "untouched",
       "event": "create",
       "guard": "hold",
-      "src": "he_StartAction0x90.c:41",
+      "src": "he_StartAction0x90.c:42",
       "doc": "The record is flagged as on hold, so this side skips the whole setup."
     },
     {
@@ -98,7 +98,7 @@
         "he_fn_Handlung",
         "cm_SendSetHE"
       ],
-      "src": "he_StartAction0x90.c:45",
+      "src": "he_StartAction0x90.c:46",
       "doc": "Only one action of this kind may run per building; the newcomer is cancelled."
     },
     {
@@ -117,7 +117,7 @@
         "cm_SendSetHE"
       ],
       "doc": "The cast goes ahead: the companion action that he_UpdateNecromancerFog runs is spawned and the caster pays action points. The exact spell name is not confirmed. The request sent with cm_SendCopyEntityData has kind 0x91 (the action run by he_UpdateNecromancerFog), code 0xa, this action's serial and f_b0.",
-      "src": "he_StartAction0x90.c:51"
+      "src": "he_StartAction0x90.c:52"
     }
   ],
   "notes": [

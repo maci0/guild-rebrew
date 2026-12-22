@@ -87,7 +87,7 @@
         "he_FreeAction"
       ],
       "doc": "The character suffers the last of the daily losses and the sentence ends. One more loss of f_ac action points is booked and the counter f_b0 is used up.",
-      "src": "he_RunPeriodicApDrain.c:18"
+      "src": "he_RunPeriodicApDrain.c:19"
     },
     {
       "from": "s0",
@@ -103,7 +103,7 @@
         "gm_AddTime"
       ],
       "doc": "The character loses f_ac action points and the next day follows: due time = now + 24 hours.",
-      "src": "he_RunPeriodicApDrain.c:27"
+      "src": "he_RunPeriodicApDrain.c:28"
     },
     {
       "from": "cancelled",
@@ -119,7 +119,7 @@
       "from": "s0",
       "to": "cancelled",
       "event": "cancel",
-      "src": "he_RunPeriodicApDrain.c:16",
+      "src": "he_RunPeriodicApDrain.c:17",
       "doc": "Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action."
     }
   ],
@@ -127,6 +127,6 @@
     "The loop ends when the decremented counter equals 0, so a start value of 0 or less never ends by itself.",
     "Nothing in this function writes -1 or -2; the cancel event stands for an outside writer.",
     "GOLD 0x005492d0 and GOLDDETL 0x005376e0 have the same size (137 bytes).",
-    "The third argument of he_RegisterApEvent is the change of action points, the fourth the money. This handler passes (-f_ac, 0), so the pillory costs no money. The sum is applied at the start of the round (main_RundenBeginn.c:145)."
+    "The third argument of he_RegisterApEvent is the change of action points, the fourth the money. This handler passes (-f_ac, 0), so the pillory costs no money. The sum is applied at the start of the round (main_RundenBeginn.c:146)."
   ]
 }

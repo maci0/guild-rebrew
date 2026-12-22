@@ -213,7 +213,7 @@
         "cm_SendRandomEventState"
       ],
       "doc": "The state is created: base step 1.0, random part 0.5, and a threshold of 10 - 2.5 * (4 - gm_DifficultyLevel), so lower levels (which also give more starting money) get disasters more often.",
-      "src": "gm_RunRoundUpdate.c:237"
+      "src": "gm_RunRoundUpdate.c:232"
     },
     {
       "from": "charging",
@@ -370,7 +370,7 @@
         "enabled = 0"
       ],
       "doc": "Disasters are switched off on every machine.",
-      "src": "gm_disaster_state.c:141"
+      "src": "gm_disaster_state.c:199"
     },
     {
       "from": "off",
@@ -380,7 +380,7 @@
         "enabled = 1"
       ],
       "doc": "Disasters are switched on again; the meter keeps its old value.",
-      "src": "gm_disaster_state.c:138"
+      "src": "gm_disaster_state.c:196"
     },
     {
       "from": "off",

@@ -118,7 +118,7 @@
       "actions": [
         "path = 0"
       ],
-      "src": "d2_SetElementValue.c:42",
+      "src": "d2_SetElementValue.c:43",
       "doc": "The control handle is invalid, so the write is dropped."
     },
     {
@@ -129,7 +129,7 @@
       "actions": [
         "path = 1"
       ],
-      "src": "d2_SetElementValue.c:49",
+      "src": "d2_SetElementValue.c:50",
       "doc": "The control is a text field and receives the new string."
     },
     {
@@ -143,7 +143,7 @@
       "calls": [
         "d2_GetValueStep"
       ],
-      "src": "d2_SetElementValue.c:68",
+      "src": "d2_SetElementValue.c:69",
       "doc": "The control is a number field that only allows multiples of a step, so the range and value are rounded to that step."
     },
     {
@@ -154,7 +154,7 @@
       "actions": [
         "path = 2"
       ],
-      "src": "d2_SetElementValue.c:59",
+      "src": "d2_SetElementValue.c:60",
       "doc": "The control is a plain number field and receives range and value."
     },
     {
@@ -165,7 +165,7 @@
       "actions": [
         "path = 4"
       ],
-      "src": "d2_SetElementValue.c:88",
+      "src": "d2_SetElementValue.c:89",
       "doc": "The control is a slider or gauge and receives range and value."
     },
     {
@@ -176,7 +176,7 @@
       "actions": [
         "path = 5"
       ],
-      "src": "d2_SetElementValue.c:100",
+      "src": "d2_SetElementValue.c:101",
       "doc": "Any other element that tracks a state gets that state byte."
     },
     {
@@ -186,7 +186,7 @@
       "actions": [
         "path = 0"
       ],
-      "src": "d2_SetElementValue.c:100",
+      "src": "d2_SetElementValue.c:101",
       "doc": "The element holds no value at all."
     }
   ],

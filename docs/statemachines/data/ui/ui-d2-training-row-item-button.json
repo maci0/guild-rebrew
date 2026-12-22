@@ -98,7 +98,7 @@
         "d2_AddDisplayCounter"
       ],
       "doc": "A held item type without a button takes the first free slot of the row.",
-      "src": "d2_UpdateTrainingRows.c:117"
+      "src": "d2_UpdateTrainingRows.c:326"
     },
     {
       "from": "shown",
@@ -114,7 +114,7 @@
         "d2_DestroyElement"
       ],
       "doc": "The unit no longer holds the type: destroy the button and clear the slot.",
-      "src": "d2_UpdateTrainingRows.c:86"
+      "src": "d2_UpdateTrainingRows.c:295"
     },
     {
       "from": "shown",
@@ -130,7 +130,7 @@
         "d2_AddDisplayCounter"
       ],
       "doc": "The unit still holds this item, so its button follows the amount. The range is set to 0..quantity and a nonzero value is reported.",
-      "src": "d2_UpdateTrainingRows.c:122"
+      "src": "d2_UpdateTrainingRows.c:331"
     }
   ],
   "notes": [

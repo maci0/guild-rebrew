@@ -136,7 +136,7 @@
         "gm_AdvanceDiceStage"
       ],
       "doc": "The player joins the game: the opening stake goes into the pot and the dice are rolled for the first time. Allowed by table edge 0 at 0x006641a0.",
-      "src": "gm_ExecuteDiceStage.c:14"
+      "src": "gm_ExecuteDiceStage.c:15"
     },
     {
       "from": "st1",
@@ -153,7 +153,7 @@
         "gm_AdvanceDiceStage"
       ],
       "doc": "The player pays the second stake into the pot and rolls again. Allowed by table edge 1 at 0x006641a8.",
-      "src": "gm_ExecuteDiceStage.c:22"
+      "src": "gm_ExecuteDiceStage.c:23"
     },
     {
       "from": "st1",
@@ -169,7 +169,7 @@
         "gm_AdvanceDiceStage"
       ],
       "doc": "The player pays the second stake and keeps the dice as they are. Allowed by table edge 2 at 0x006641b0.",
-      "src": "gm_ExecuteDiceStage.c:30"
+      "src": "gm_ExecuteDiceStage.c:31"
     },
     {
       "from": "st1",
@@ -183,7 +183,7 @@
         "gm_AdvanceDiceStage"
       ],
       "doc": "The player gives up the game without paying or rolling. Allowed by table edge 3 at 0x006641b8.",
-      "src": "gm_ExecuteDiceStage.c:37"
+      "src": "gm_ExecuteDiceStage.c:38"
     },
     {
       "from": "st2",
@@ -200,7 +200,7 @@
         "gm_AdvanceDiceStage"
       ],
       "doc": "The player pays the second stake into the pot and rolls again. Allowed by table edge 4 at 0x006641c0.",
-      "src": "gm_ExecuteDiceStage.c:22"
+      "src": "gm_ExecuteDiceStage.c:23"
     },
     {
       "from": "st2",
@@ -216,7 +216,7 @@
         "gm_AdvanceDiceStage"
       ],
       "doc": "The player pays the second stake and keeps the dice as they are. Allowed by table edge 5 at 0x006641c8.",
-      "src": "gm_ExecuteDiceStage.c:30"
+      "src": "gm_ExecuteDiceStage.c:31"
     },
     {
       "from": "st2",
@@ -230,7 +230,7 @@
         "gm_AdvanceDiceStage"
       ],
       "doc": "The player gives up the game without paying or rolling. Allowed by table edge 6 at 0x006641d0.",
-      "src": "gm_ExecuteDiceStage.c:37"
+      "src": "gm_ExecuteDiceStage.c:38"
     },
     {
       "from": "st3",
@@ -246,7 +246,7 @@
         "gm_AdvanceDiceStage"
       ],
       "doc": "The player pays the second stake and keeps the dice as they are. Allowed by table edge 7 at 0x006641d8.",
-      "src": "gm_ExecuteDiceStage.c:30"
+      "src": "gm_ExecuteDiceStage.c:31"
     },
     {
       "from": "st3",
@@ -260,7 +260,7 @@
         "gm_AdvanceDiceStage"
       ],
       "doc": "The player gives up the game without paying or rolling. Allowed by table edge 8 at 0x006641e0.",
-      "src": "gm_ExecuteDiceStage.c:37"
+      "src": "gm_ExecuteDiceStage.c:38"
     },
     {
       "from": "st0",
@@ -270,7 +270,7 @@
         "ret = 0"
       ],
       "doc": "The requested move is not allowed from this stage, so nothing happens and the caller is told no.",
-      "src": "gm_ExecuteDiceStage.c:10"
+      "src": "gm_ExecuteDiceStage.c:11"
     },
     {
       "from": "st1",
@@ -280,7 +280,7 @@
         "ret = 0"
       ],
       "doc": "The requested move is not allowed from this stage, so nothing happens and the caller is told no.",
-      "src": "gm_ExecuteDiceStage.c:10"
+      "src": "gm_ExecuteDiceStage.c:11"
     },
     {
       "from": "st2",
@@ -290,7 +290,7 @@
         "ret = 0"
       ],
       "doc": "The requested move is not allowed from this stage, so nothing happens and the caller is told no.",
-      "src": "gm_ExecuteDiceStage.c:10"
+      "src": "gm_ExecuteDiceStage.c:11"
     },
     {
       "from": "st3",
@@ -300,7 +300,7 @@
         "ret = 0"
       ],
       "doc": "The requested move is not allowed from this stage, so nothing happens and the caller is told no.",
-      "src": "gm_ExecuteDiceStage.c:10"
+      "src": "gm_ExecuteDiceStage.c:11"
     },
     {
       "from": "st4",
@@ -310,13 +310,13 @@
         "ret = 0"
       ],
       "doc": "The requested move is not allowed from this stage, so nothing happens and the caller is told no.",
-      "src": "gm_ExecuteDiceStage.c:10"
+      "src": "gm_ExecuteDiceStage.c:11"
     }
   ],
   "notes": [
     "The edge table was read from GoldTL 0x006641a0 as nine pairs of dwords: (0,1) (1,2) (1,3) (1,4) (2,2) (2,3) (2,4) (3,3) (3,4). gm_ValidDiceStages is declared 4 bytes into it.",
     "When the player's kind byte +2 is 6 the stake is transferred with cm_RequestTransferCurrencyNoKill(-1, player id, 0, stake).",
-    "Stage 3 means standing and stage 4 giving up, as gm_UpdateDiceGameState (GoldTL 0x00493000, EXACT) uses them: a side at stage 4 loses to the other side, a side whose dice sum exceeds 17 loses, and when both sides are at stage 3 the higher sum wins, a tie going to the second player (gm_UpdateDiceGameState.c:47-68). The dialog texts confirm this (game's text data, keys _WS_*): the game is called '17' (0x1876), and d2_ShowWirtshausDialog offers stage 2, 3 and 4 with buttons 0x1880 'Raise by %T and throw again', 0x1881 'My dice are good - raise by %T' and 0x1882 'I quit...' (d2_ShowWirtshausDialog.c:222-241). The stake choice offers 0x187a 'Play for little money', 0x187b 'Risk something' and 0x187c 'Bet the house'; d2_ShowWirtshausRoundResult shows 0x1887 (the player wins the pot) or 0x1888 (the player loses).",
+    "Stage 3 means standing and stage 4 giving up, as gm_UpdateDiceGameState (GoldTL 0x00493000, EXACT) uses them: a side at stage 4 loses to the other side, a side whose dice sum exceeds 17 loses, and when both sides are at stage 3 the higher sum wins, a tie going to the second player (gm_UpdateDiceGameState.c:48-69). The dialog texts confirm this (game's text data, keys _WS_*): the game is called '17' (0x1876), and d2_ShowWirtshausDialog offers stage 2, 3 and 4 with buttons 0x1880 'Raise by %T and throw again', 0x1881 'My dice are good - raise by %T' and 0x1882 'I quit...' (d2_ShowWirtshausDialog.c:218-237). The stake choice offers 0x187a 'Play for little money', 0x187b 'Risk something' and 0x187c 'Bet the house'; d2_ShowWirtshausRoundResult shows 0x1887 (the player wins the pot) or 0x1888 (the player loses).",
     "gm_AdvanceDiceStage and gm_ExecuteDiceStage return 0 when the entity is neither of the two players."
   ]
 }

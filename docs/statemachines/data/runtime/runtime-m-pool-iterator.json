@@ -117,7 +117,7 @@
         "index = 0",
         "remaining = 0"
       ],
-      "src": "m_alloc.c:1349",
+      "src": "m_alloc.c:1419",
       "doc": "The caller starts a walk at the first block of the pool."
     },
     {
@@ -129,7 +129,7 @@
         "index = 0",
         "remaining = 0"
       ],
-      "src": "m_alloc.c:1349",
+      "src": "m_alloc.c:1419",
       "doc": "The caller restarts the walk from the first block."
     },
     {
@@ -141,14 +141,14 @@
         "index = 0",
         "remaining = 0"
       ],
-      "src": "m_alloc.c:1349",
+      "src": "m_alloc.c:1419",
       "doc": "The caller restarts a finished walk from the first block."
     },
     {
       "from": "at-item",
       "to": "stepping",
       "event": "next",
-      "src": "m_alloc.c:1310",
+      "src": "m_alloc.c:1379",
       "doc": "The caller asks for the record after the current one."
     },
     {
@@ -158,7 +158,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "m_alloc.c:1310",
+      "src": "m_alloc.c:1379",
       "doc": "The walk is over, so the caller gets nothing."
     },
     {
@@ -168,7 +168,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "m_alloc.c:1336",
+      "src": "m_alloc.c:1405",
       "doc": "No blocks are left to look at. The walk ends."
     },
     {
@@ -179,7 +179,7 @@
         "blocks_left--"
       ],
       "doc": "Block without used items: move to its successor.",
-      "src": "m_alloc.c:1333"
+      "src": "m_alloc.c:1402"
     },
     {
       "from": "stepping",
@@ -189,7 +189,7 @@
         "remaining = used_per_block"
       ],
       "doc": "Entering a block: load its used count.",
-      "src": "m_alloc.c:1315"
+      "src": "m_alloc.c:1384"
     },
     {
       "from": "stepping",
@@ -202,7 +202,7 @@
         "ret = 1"
       ],
       "doc": "Last used item of the block: the iterator already points at the next block.",
-      "src": "m_alloc.c:1321"
+      "src": "m_alloc.c:1390"
     },
     {
       "from": "stepping",
@@ -213,11 +213,11 @@
         "ret = 1"
       ],
       "doc": "Free slots (header 0) are skipped. The returned pointer is slot + 4.",
-      "src": "m_alloc.c:1326"
+      "src": "m_alloc.c:1395"
     }
   ],
   "notes": [
-    "it[1] is set from a local that was loaded once on entry and counted up per scanned slot, so it is the index after the returned slot (m_alloc.c:1326).",
-    "vfs_exit uses this pair to close every stream that is still in the pool at vfs_ServerStreamPool (vfs.c:3053)."
+    "it[1] is set from a local that was loaded once on entry and counted up per scanned slot, so it is the index after the returned slot (m_alloc.c:1395).",
+    "vfs_exit uses this pair to close every stream that is still in the pool at vfs_ServerStreamPool (vfs.c:3207)."
   ]
 }

@@ -105,7 +105,7 @@
         "d3_SetAnimFrame"
       ],
       "doc": "The clip is stored in +0x70 and in the seat slot +0x74.",
-      "src": "ch_RunAnimationEvent.c:43"
+      "src": "ch_RunAnimationEvent.c:44"
     },
     {
       "from": "new",
@@ -118,7 +118,7 @@
       "calls": [
         "ch_AttachAni"
       ],
-      "src": "ch_RunAnimationEvent.c:49",
+      "src": "ch_RunAnimationEvent.c:50",
       "doc": "The named clip is attached into +0x70 and the seat slot +0x74 and the character is marked as busy with an animation event. The attached clip then gets started = 1, its flag mask 3 cleared and its loop bit set."
     },
     {
@@ -126,7 +126,7 @@
       "to": "playing",
       "event": "tick",
       "doc": "The character keeps the animation it already has, because the action names no clip or the model has an animation block of its own. An existing clip in +0x70 gets started = 1 and its loop bit.",
-      "src": "ch_RunAnimationEvent.c:54"
+      "src": "ch_RunAnimationEvent.c:55"
     },
     {
       "from": "playing",
@@ -142,7 +142,7 @@
         "d3_SelectSceneContext",
         "ch_RemoveQueueEntry"
       ],
-      "src": "ch_RunAnimationEvent.c:60",
+      "src": "ch_RunAnimationEvent.c:61",
       "doc": "The clip ended. The character now counts as sitting and the action is removed."
     },
     {
@@ -152,7 +152,7 @@
       "calls": [
         "ch_FinishAnimation"
       ],
-      "src": "ch_RunAnimationEvent.c:60",
+      "src": "ch_RunAnimationEvent.c:61",
       "doc": "The character is still sitting down, because the clip has not ended."
     }
   ],

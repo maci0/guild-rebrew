@@ -102,7 +102,7 @@
       ],
       "returns": "0x35",
       "doc": "The character takes a seat at the table.",
-      "src": "ai_RunStammtisch.c:21"
+      "src": "ai_RunStammtisch.c:22"
     },
     {
       "from": "*",
@@ -120,7 +120,7 @@
       ],
       "returns": "0x35",
       "doc": "The character leaves the table.",
-      "src": "ai_RunStammtisch.c:31"
+      "src": "ai_RunStammtisch.c:32"
     },
     {
       "from": "*",
@@ -137,7 +137,7 @@
       ],
       "returns": "0x35",
       "doc": "The character considered the Stammtisch and keeps its current seat.",
-      "src": "ai_RunStammtisch.c:41"
+      "src": "ai_RunStammtisch.c:42"
     },
     {
       "from": "*",
@@ -149,7 +149,7 @@
       ],
       "returns": "0",
       "doc": "The character does nothing about the regulars' table, because the order holds an operation code other than join, leave or stay.",
-      "src": "ai_RunStammtisch.c:45"
+      "src": "ai_RunStammtisch.c:46"
     }
   ],
   "notes": [

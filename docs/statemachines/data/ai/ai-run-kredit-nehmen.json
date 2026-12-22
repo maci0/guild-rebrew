@@ -118,7 +118,7 @@
       ],
       "returns": "0",
       "doc": "The character borrows money (log tag AI_Kredit) and the principal is added to the purchase budget of the building named in the order. Because 0 is returned, its drives are not relieved and the next turn may plan again.",
-      "src": "ai_RunKreditNehmen.c:59"
+      "src": "ai_RunKreditNehmen.c:60"
     },
     {
       "from": "*",
@@ -139,7 +139,7 @@
       ],
       "returns": "0",
       "doc": "The character borrows money (log tag AI_Kredit), but the building to be funded no longer resolves, so no budget is raised. The loan is still paid out and 0 is returned.",
-      "src": "ai_RunKreditNehmen.c:66"
+      "src": "ai_RunKreditNehmen.c:67"
     },
     {
       "from": "*",
@@ -152,12 +152,12 @@
       ],
       "returns": "0",
       "doc": "Not a loan order or the lender is gone.",
-      "src": "ai_RunKreditNehmen.c:74"
+      "src": "ai_RunKreditNehmen.c:75"
     }
   ],
   "notes": [
     "Order record kinds seen in this slice (first byte of the 0x18 byte record): 1 special object owned, 2 goods type and amount, 4 building id, 7 person id, 8 pending action, 0x0a office application, 0x0e study choice, 0x10 privilege or office action, 0x12 money amount, 0x13 goods offer, 0x14 credit terms, 0x17 training choice. The names are inferred from how the run routines use the fields.",
     "Returning 0 on success is in the matched code (RELOC in all three editions; GOLD 0x0049f370, GOLDDETL 0x0048d7e0).",
-    "Field +0x39 of the second building is BUILDING_RECORD.ai_budget_allowance (building_record.h:35); the principal is added to it (ai_RunKreditNehmen.c:68, the attribute packet adds its value, command.c:4810). gm_BeginPlayerTurn.c:569..608 sets this budget each turn from the owner's money by building class, and the Meister routines pass it to ai_PlanMeisterSupplies as the spending limit for supplies (ai_CalcMeisterDiebe.c:140, ai_CalcMeisterWache.c:81, ai_CalcMeisterRaeuber.c:96). The loan therefore raises the building's purchase budget until gm_BeginPlayerTurn sets it again."
+    "Field +0x39 of the second building is BUILDING_RECORD.ai_budget_allowance (building_record.h:35); the principal is added to it (ai_RunKreditNehmen.c:69, the attribute packet adds its value, command.c:4814). gm_BeginPlayerTurn.c:578..617 sets this budget each turn from the owner's money by building class, and the Meister routines pass it to ai_PlanMeisterSupplies as the spending limit for supplies (ai_CalcMeisterDiebe.c:132, ai_CalcMeisterWache.c:80, ai_CalcMeisterRaeuber.c:97). The loan therefore raises the building's purchase budget until gm_BeginPlayerTurn sets it again."
   ]
 }

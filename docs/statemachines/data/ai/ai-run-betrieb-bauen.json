@@ -114,7 +114,7 @@
       ],
       "returns": "0x13",
       "doc": "The character takes over a business offered for sale.",
-      "src": "ai_RunBetriebBauen.c:27"
+      "src": "ai_RunBetriebBauen.c:28"
     },
     {
       "from": "*",
@@ -126,7 +126,7 @@
       ],
       "returns": "0",
       "doc": "The sale was withdrawn or completed by someone else.",
-      "src": "ai_RunBetriebBauen.c:29",
+      "src": "ai_RunBetriebBauen.c:30",
       "calls": [
         "he_StartHandlungSearch"
       ]
@@ -148,7 +148,7 @@
       ],
       "returns": "0x13",
       "doc": "The character extends an existing business.",
-      "src": "ai_RunBetriebBauen.c:41"
+      "src": "ai_RunBetriebBauen.c:42"
     },
     {
       "from": "*",
@@ -165,7 +165,7 @@
       ],
       "returns": "0x13",
       "doc": "The character builds a new business on the chosen site.",
-      "src": "ai_RunBetriebBauen.c:63"
+      "src": "ai_RunBetriebBauen.c:64"
     },
     {
       "from": "*",
@@ -176,7 +176,7 @@
       ],
       "returns": "0",
       "doc": "The character gets no new business, because the chosen site cannot be used. The routine returns 0.",
-      "src": "ai_RunBetriebBauen.c:68",
+      "src": "ai_RunBetriebBauen.c:69",
       "calls": [
         "amt_ExecGebaeudeBauen"
       ]

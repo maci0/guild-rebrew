@@ -36,7 +36,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "flags & 2 (+0x78): this peer created the action. Set only on the peer that issued the create request. Requesters put bit 2 in the request (for example amt_SendAction0x45.c:50); cm_ExCreateEvent.c:37-40 replaces it by bit 4 (replica) on a networked client that runs the create command without a status cell, and cm_ExecCommand passes a status cell only for commands this client queued itself (cm_IsQueuedCommandComplete.c:146-151). Without a network socket (cm_ExCreateEvent.c:28) the bit stays as requested. The handlers post messages and send state changes only when it is set."
+      "doc": "flags & 2 (+0x78): this peer created the action. Set only on the peer that issued the create request. Requesters put bit 2 in the request (for example amt_SendAction0x45.c:51); cm_ExCreateEvent.c:38-41 replaces it by bit 4 (replica) on a networked client that runs the create command without a status cell, and cm_ExecCommand passes a status cell only for commands this client queued itself (cm_IsQueuedCommandComplete.c:148-153). Without a network socket (cm_ExCreateEvent.c:29) the bit stays as requested. The handlers post messages and send state changes only when it is set."
     },
     {
       "name": "cmd_done",
@@ -137,7 +137,7 @@
       "event": "create",
       "guard": "!flag2",
       "doc": "This peer did not create the threat (kind 0x2e is HE_DROHEN, to threaten, in he_ActionNames), so it applies no penalty and records no crime. Without flags & 2 the create handler only sets pending_command_id = -1. The record stays in state 0 with the due time from the request.",
-      "src": "he_StartAction0x2e.c:41"
+      "src": "he_StartAction0x2e.c:42"
     },
     {
       "from": "unborn",
@@ -156,7 +156,7 @@
         "gm_TryRecordCrime"
       ],
       "doc": "The threat takes effect at creation: the victim (+0xac) likes the threatener (+0xb0) 20 points less, crime 0x13 is put on record and the follow-up notice is scheduled 48 hours ahead. Posts message 0x175a to the victim when its entity_state is 6 or 7.",
-      "src": "he_StartAction0x2e.c:48"
+      "src": "he_StartAction0x2e.c:49"
     },
     {
       "from": "unborn",
@@ -167,14 +167,14 @@
         "cm_SendSetHE"
       ],
       "doc": "One of the two characters no longer exists, so the action is called off at once (due_time = now, cm_SendSetHE(-1)). The code does not return here and continues into the normal path with a null entity pointer; see notes.",
-      "src": "he_StartAction0x2e.c:44"
+      "src": "he_StartAction0x2e.c:45"
     },
     {
       "from": "*",
       "to": "sm2",
       "event": "cancel",
       "doc": "The owner of the threat is gone or dead, so the threatener gets no notice.",
-      "src": "he_CancelInvalidBuildingAction.c:74"
+      "src": "he_CancelInvalidBuildingAction.c:75"
     },
     {
       "from": "sm1",
@@ -183,7 +183,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_HandleAction0x2e.c:49",
+      "src": "he_HandleAction0x2e.c:50",
       "doc": "The ended action is removed: its data is released and the slot is cleared."
     },
     {
@@ -193,7 +193,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_HandleAction0x2e.c:49",
+      "src": "he_HandleAction0x2e.c:50",
       "doc": "The ended action is removed: its data is released and the slot is cleared."
     },
     {
@@ -202,7 +202,7 @@
       "event": "tick",
       "guard": "replica",
       "doc": "This peer only holds a copy of the threat. It posts no notice and waits for the driving peer to end it.",
-      "src": "he_HandleAction0x2e.c:22"
+      "src": "he_HandleAction0x2e.c:23"
     },
     {
       "from": "s0",
@@ -210,7 +210,7 @@
       "event": "tick",
       "guard": "!cmd_done",
       "doc": "Waits for the pending command.",
-      "src": "he_HandleAction0x2e.c:25"
+      "src": "he_HandleAction0x2e.c:26"
     },
     {
       "from": "s0",
@@ -221,7 +221,7 @@
         "cm_SendSetHE"
       ],
       "doc": "One of the two characters has vanished since creation, so the action is called off without the notice.",
-      "src": "he_HandleAction0x2e.c:32"
+      "src": "he_HandleAction0x2e.c:33"
     },
     {
       "from": "s0",
@@ -238,7 +238,7 @@
         "cm_SendSetHE"
       ],
       "doc": "The waiting time is over. The threatener gets the notice, text 0x175d (icon 0x5fa), and the action ends; due_time = now + 1 minute, cm_SendSetHE(-1).",
-      "src": "he_HandleAction0x2e.c:40"
+      "src": "he_HandleAction0x2e.c:41"
     },
     {
       "from": "s0",
@@ -249,12 +249,12 @@
         "cm_SendSetHE"
       ],
       "doc": "The waiting time is over and the action ends. This peer does not post the notice because flags & 2 is clear.",
-      "src": "he_HandleAction0x2e.c:44"
+      "src": "he_HandleAction0x2e.c:45"
     }
   ],
   "notes": [
-    "The name comes from he_ActionNames (client_tables.c:1145), index 46. he_CancelInvalidBuildingAction lists 0x2e among the kinds cancelled when the owner's health is 0 or less.",
-    "he_StartAction0x2e.c:44-47 sends cm_SendSetHE(-1) when an entity is missing but has no return, so it also sends cm_SendSetHE(0) and reads the missing entity. The machine models the -1 as the result; the real outcome with a null entity is not defined by the source.",
+    "The name comes from he_ActionNames (client_tables.c:1155), index 46. he_CancelInvalidBuildingAction lists 0x2e among the kinds cancelled when the owner's health is 0 or less.",
+    "he_StartAction0x2e.c:45-48 sends cm_SendSetHE(-1) when an entity is missing but has no return, so it also sends cm_SendSetHE(0) and reads the missing entity. The machine models the -1 as the result; the real outcome with a null entity is not defined by the source.",
     "cm_SendSetHE changes action_state on every peer through cm_ExSetHE after the command round trip. The machine applies it at once.",
     "Create handler registered for action kind 0x2e; the per-step handler is he_HandleAction0x2e, which owns the states after this decision.",
     "Lines 44 to 51: after cm_SendSetHE(-1) for a missing entity there is no return, so cm_SendSetHE(0) is sent as well and the entity pointers are read while one is null. The function status is RELOC in all three clients, so this is the shipped behavior."

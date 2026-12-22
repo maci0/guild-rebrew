@@ -146,7 +146,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartWohnsitzUpgraden.c:22",
+      "src": "ai_StartWohnsitzUpgraden.c:24",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -156,7 +156,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartWohnsitzUpgraden.c:22",
+      "src": "ai_StartWohnsitzUpgraden.c:24",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -166,7 +166,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartWohnsitzUpgraden.c:22",
+      "src": "ai_StartWohnsitzUpgraden.c:24",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -174,13 +174,13 @@
       "to": "rejected",
       "guard": "kind3 || !has_home || out1_type != 0",
       "returns": "0",
-      "src": "ai_StartWohnsitzUpgraden.c:29",
+      "src": "ai_StartWohnsitzUpgraden.c:31",
       "doc": "The actor is of kind 3, has no residence, or the caller preset a request, so the method is refused."
     },
     {
       "from": "c-pre",
       "to": "c-upgrade",
-      "src": "ai_StartWohnsitzUpgraden.c:29",
+      "src": "ai_StartWohnsitzUpgraden.c:31",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -191,7 +191,7 @@
         "ai_FindMissingBuildingUpgrade"
       ],
       "returns": "0",
-      "src": "ai_StartWohnsitzUpgraden.c:31",
+      "src": "ai_StartWohnsitzUpgraden.c:33",
       "doc": "The residence lacks nothing the search looks for, so there is nothing to buy."
     },
     {
@@ -200,7 +200,7 @@
       "calls": [
         "ai_FindMissingBuildingUpgrade"
       ],
-      "src": "ai_StartWohnsitzUpgraden.c:32",
+      "src": "ai_StartWohnsitzUpgraden.c:34",
       "doc": "Something is missing. A purchase request for it is built."
     },
     {
@@ -210,7 +210,7 @@
       "actions": [
         "target_type = 1"
       ],
-      "src": "ai_StartWohnsitzUpgraden.c:36",
+      "src": "ai_StartWohnsitzUpgraden.c:38",
       "doc": "The item belongs into a known container (room) of the residence, so the request names that container."
     },
     {
@@ -219,7 +219,7 @@
       "actions": [
         "target_type = 4"
       ],
-      "src": "ai_StartWohnsitzUpgraden.c:40",
+      "src": "ai_StartWohnsitzUpgraden.c:42",
       "doc": "The missing item has no container (-1), so the request names the home building itself (record type 4)."
     },
     {
@@ -233,7 +233,7 @@
         "ai_SelectBestMethod"
       ],
       "doc": "The missing piece for the residence will be bought by the method that answered the request. The order records are out1 = b and out2 = a.",
-      "src": "ai_StartWohnsitzUpgraden.c:45"
+      "src": "ai_StartWohnsitzUpgraden.c:47"
     },
     {
       "from": "c-sub",
@@ -242,7 +242,7 @@
         "ai_SelectBestMethod"
       ],
       "returns": "0",
-      "src": "ai_StartWohnsitzUpgraden.c:52",
+      "src": "ai_StartWohnsitzUpgraden.c:54",
       "doc": "No method can provide the prerequisite right now, so the plan is dropped for this turn."
     }
   ],

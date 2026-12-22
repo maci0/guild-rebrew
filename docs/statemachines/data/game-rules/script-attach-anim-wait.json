@@ -93,7 +93,7 @@
         "d3_AttachAnimationToContext"
       ],
       "doc": "The .baf animation is loaded if needed and queued on the character. Because the script is in blocking mode it goes to sleep until the animation ends.",
-      "src": "AttachAnim.c:64"
+      "src": "AttachAnim.c:65"
     },
     {
       "from": "running",
@@ -108,7 +108,7 @@
         "d3_AttachAnimationToContext"
       ],
       "doc": "The animation is queued on the character and the script carries on at once.",
-      "src": "AttachAnim.c:61"
+      "src": "AttachAnim.c:62"
     },
     {
       "from": "waiting",
@@ -116,19 +116,19 @@
       "event": "poll",
       "guard": "slots_busy",
       "doc": "The character is still animating, so the wait function is registered again and the script stays asleep.",
-      "src": "AttachAnim.c:34"
+      "src": "AttachAnim.c:35"
     },
     {
       "from": "waiting",
       "to": "running",
       "event": "poll",
       "doc": "All three animation slots are empty. The wait is not renewed and the script resumes with its next command.",
-      "src": "AttachAnim.c:38"
+      "src": "AttachAnim.c:39"
     }
   ],
   "notes": [
-    "AttachAnim sets layer bit 0x10, plus 0x08 when kind is 0, with queue 1 and loop 1. AttachAnimLooped sets layer 0x10 only when kind is 1, passes kind as mode, and logs 'AttachAnimLooped(): Could not find animation-file...' when the attach fails (AttachAnimLooped.c:72).",
-    "The poll branch is taken when evt_WaitingScriptTask is set and its field +0x44 equals the function itself (AttachAnim.c:28).",
-    "AttachAnimLooped also tests the draw data pointer for null in the poll loop (AttachAnimLooped.c:42)."
+    "AttachAnim sets layer bit 0x10, plus 0x08 when kind is 0, with queue 1 and loop 1. AttachAnimLooped sets layer 0x10 only when kind is 1, passes kind as mode, and logs 'AttachAnimLooped(): Could not find animation-file...' when the attach fails (AttachAnimLooped.c:73).",
+    "The poll branch is taken when evt_WaitingScriptTask is set and its field +0x44 equals the function itself (AttachAnim.c:29).",
+    "AttachAnimLooped also tests the draw data pointer for null in the poll loop (AttachAnimLooped.c:43)."
   ]
 }

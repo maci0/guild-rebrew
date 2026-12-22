@@ -372,7 +372,7 @@
         "d2_ShutdownTutorial"
       ],
       "doc": "The tutorial is closed and both run flags are cleared.",
-      "src": "d2_ShutdownTutorial.c:38"
+      "src": "d2_ShutdownTutorial.c:39"
     },
     {
       "from": "ended",
@@ -512,7 +512,7 @@
         "resume = 10"
       ],
       "doc": "The lesson names 10 as its follow up: start the completion countdown.",
-      "src": "d2_DispatchTutorialInput.c:83"
+      "src": "d2_DispatchTutorialInput.c:84"
     },
     {
       "from": "next-choice",
@@ -521,7 +521,7 @@
         "resume = 11"
       ],
       "doc": "The lesson names 11 (or a value not modelled) as its follow up: linger, then advance.",
-      "src": "d2_DispatchTutorialInput.c:83"
+      "src": "d2_DispatchTutorialInput.c:84"
     },
     {
       "from": "*",
@@ -563,7 +563,7 @@
         "d2_DispatchTutorialInput"
       ],
       "doc": "A lesson whose input type is 3 completes by time alone: after lesson +0x44 ticks it moves to the state named by the lesson. The completion flag state[0xb] is set at the same time, so no completion banner or voice line follows.",
-      "src": "d2_DispatchTutorialInput.c:72",
+      "src": "d2_DispatchTutorialInput.c:73",
       "actions": [
         "banner_shown = 1"
       ]
@@ -601,7 +601,7 @@
         "resume = 5"
       ],
       "doc": "Kind 2 lesson before its cues: the expected input arrived, so the cue chain starts on the next step.",
-      "src": "d2_DispatchTutorialInput.c:102"
+      "src": "d2_DispatchTutorialInput.c:103"
     },
     {
       "from": "s4",
@@ -612,7 +612,7 @@
         "resume = 9"
       ],
       "doc": "Kind 2 lesson after its cues: the player began the taught action, the prompt and arrow appear.",
-      "src": "d2_DispatchTutorialInput.c:155"
+      "src": "d2_DispatchTutorialInput.c:156"
     },
     {
       "from": "s4",
@@ -620,7 +620,7 @@
       "event": "input-press",
       "guard": "node_kind != 2",
       "doc": "Simple lesson: the expected input arrived, the lesson moves to the state it names.",
-      "src": "d2_DispatchTutorialInput.c:83"
+      "src": "d2_DispatchTutorialInput.c:84"
     },
     {
       "from": "s4",
@@ -631,7 +631,7 @@
         "resume = 11"
       ],
       "doc": "Simple lesson: the expected input arrived with the release flag, the lesson goes straight to linger.",
-      "src": "d2_DispatchTutorialInput.c:86"
+      "src": "d2_DispatchTutorialInput.c:87"
     },
     {
       "from": "s4",
@@ -773,7 +773,7 @@
         "resume = 10"
       ],
       "doc": "The player used the control the arrow pointed at. The lesson goal is reached.",
-      "src": "d2_DispatchTutorialInput.c:125"
+      "src": "d2_DispatchTutorialInput.c:126"
     },
     {
       "from": "s9",
@@ -788,7 +788,7 @@
         "d2_UpdateTutorialArrow"
       ],
       "doc": "The player left the action without finishing it. Prompt and arrow are removed and the lesson waits again.",
-      "src": "d2_DispatchTutorialInput.c:134"
+      "src": "d2_DispatchTutorialInput.c:135"
     },
     {
       "from": "s10",
@@ -838,7 +838,7 @@
         "resume = 11"
       ],
       "doc": "The player closed the taught action during the countdown, which ends it early.",
-      "src": "d2_DispatchTutorialInput.c:147"
+      "src": "d2_DispatchTutorialInput.c:148"
     },
     {
       "from": "s10",
@@ -849,7 +849,7 @@
         "resume = 11"
       ],
       "doc": "Simple lesson in its countdown: the expected input arrives with the release flag, which sends the lesson straight to linger.",
-      "src": "d2_DispatchTutorialInput.c:86"
+      "src": "d2_DispatchTutorialInput.c:87"
     },
     {
       "from": "s10",
@@ -857,7 +857,7 @@
       "event": "input-press",
       "guard": "node_kind != 2",
       "doc": "Simple lesson in its countdown: the expected input arrives again and the lesson moves to the state it names.",
-      "src": "d2_DispatchTutorialInput.c:83"
+      "src": "d2_DispatchTutorialInput.c:84"
     },
     {
       "from": "s11",
@@ -940,7 +940,7 @@
     "State 8 has no handler: jump table entry 0x0057e844 points at the common return 0x0057e822, and no code that was read assigns 8. It is left out of the state list.",
     "No GOLD row exists for d2_StepTutorialStateMachine in functions.tsv.",
     "The lesson event filter at lesson +0x3c is called by d2_DispatchTutorialEvent without any state test (only the clock pause blocks it), and the three filters write state 11 to state[0] and state[1] directly. So the completing event ends the lesson from any state while a lesson exists, not only from state 4 as modelled.",
-    "A lesson with an input callback at lesson +0x38 hands every d2_DispatchTutorialInput call to that callback instead of the key, timer and release tests (d2_DispatchTutorialInput.c:65, 95); the input transitions here model lessons without it.",
+    "A lesson with an input callback at lesson +0x38 hands every d2_DispatchTutorialInput call to that callback instead of the key, timer and release tests (d2_DispatchTutorialInput.c:66, 96); the input transitions here model lessons without it.",
     "The refocus test at 0x0057e0dd runs before the d2_TutorialPaused test, so with the page popup focused and no camera flight or building transition the state becomes 3 even while d2_TutorialPaused is 0; can_run in the guard of that transition is stricter than the code."
   ]
 }

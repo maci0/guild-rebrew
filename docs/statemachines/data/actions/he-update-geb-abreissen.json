@@ -105,14 +105,14 @@
         "cm_RequestChangeBits"
       ],
       "doc": "The owner has ordered the demolition and the building is marked for it. Bit 0x400 is set in the building word at +0x5a when the building exists; due time is now. action_state keeps its allocation value 0.",
-      "src": "he_StartGebAbreissen.c:17"
+      "src": "he_StartGebAbreissen.c:18"
     },
     {
       "from": "s0",
       "to": "s0",
       "event": "step",
       "guard": "!bld_found",
-      "src": "he_UpdateGebAbreissen.c:53",
+      "src": "he_UpdateGebAbreissen.c:54",
       "doc": "The building cannot be found right now, so the eviction waits."
     },
     {
@@ -127,7 +127,7 @@
         "gm_AddTime"
       ],
       "doc": "For each of the 768 entity slots whose +0x16c points at the building: cancels its running event when it has one, and when gm_FindFallbackPublicBuilding returns a place starts a movement named GebAbreissen to it (an occupant without a fallback stays where it is). Next call after 5 minutes.",
-      "src": "he_UpdateGebAbreissen.c:72"
+      "src": "he_UpdateGebAbreissen.c:73"
     },
     {
       "from": "s1",
@@ -144,7 +144,7 @@
         "he_FreeAction"
       ],
       "doc": "Message 0x1c52 to every player slot (type 6 or 7) other than the owner, then the destroy request. Skipped when the building is gone or of category 0xf.",
-      "src": "he_UpdateGebAbreissen.c:94"
+      "src": "he_UpdateGebAbreissen.c:95"
     },
     {
       "from": "end",
@@ -153,20 +153,20 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_UpdateGebAbreissen.c:98",
+      "src": "he_UpdateGebAbreissen.c:99",
       "doc": "The demolition was called off; the record is removed and the building stays."
     },
     {
       "from": "*",
       "to": "end",
       "event": "cancel",
-      "src": "he_UpdateGebAbreissen.c:96",
+      "src": "he_UpdateGebAbreissen.c:97",
       "doc": "Another part of the game cancels the action (the record owner no longer exists, the building is gone or the player aborted). The handler sees -1 or -2 on its next call."
     }
   ],
   "notes": [
     "The cancel path does not clear bit 0x400 that the start handler set.",
     "The source file carries an ADDRESS annotation for GOLDDETL only; functions.tsv lists GOLDTL 0x00564210 as RELOC.",
-    "Registered in he_RegisterActionHandlers.c:164."
+    "Registered in he_RegisterActionHandlers.c:165."
   ]
 }

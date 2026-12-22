@@ -102,7 +102,7 @@
         "cut_ClearStatusOverlaySlots",
         "d3_BeginSelectionBox"
       ],
-      "src": "cut_UpdateCombatSelectionBox.c:35",
+      "src": "cut_UpdateCombatSelectionBox.c:33",
       "doc": "The player starts a frame."
     },
     {
@@ -117,7 +117,7 @@
         "cut_ClearStatusOverlaySlots",
         "d3_BeginSelectionBox"
       ],
-      "src": "cut_UpdateCombatSelectionBox.c:34",
+      "src": "cut_UpdateCombatSelectionBox.c:32",
       "doc": "A new frame replaces the old selection."
     },
     {
@@ -131,7 +131,7 @@
       "calls": [
         "d3_ClearSelectionBox"
       ],
-      "src": "cut_UpdateCombatSelectionBox.c:29",
+      "src": "cut_UpdateCombatSelectionBox.c:27",
       "doc": "The fighters inside the frame are selected."
     },
     {
@@ -141,7 +141,7 @@
       "calls": [
         "d3_ClearSelectionBox"
       ],
-      "src": "cut_UpdateCombatSelectionBox.c:29",
+      "src": "cut_UpdateCombatSelectionBox.c:27",
       "doc": "The frame was empty."
     },
     {
@@ -158,14 +158,14 @@
         "d3snd_PlaySoundEffect",
         "d3_SetObjectGreyTint"
       ],
-      "src": "cut_UpdateCombatSelectionBox.c:57",
+      "src": "cut_UpdateCombatSelectionBox.c:55",
       "doc": "All selected fighters take the order, acknowledge it and become deselected. In GoldTL the colour can stay grey when the mesh flag is clear."
     },
     {
       "from": "chosen",
       "to": "chosen",
       "event": "click",
-      "src": "cut_UpdateCombatSelectionBox.c:58",
+      "src": "cut_UpdateCombatSelectionBox.c:56",
       "doc": "The target makes no sense, so the selection stays."
     },
     {
@@ -178,7 +178,7 @@
       "calls": [
         "cut_ClearStatusOverlaySlots"
       ],
-      "src": "cut_UpdateCombatSelectionBox.c:112",
+      "src": "cut_UpdateCombatSelectionBox.c:110",
       "doc": "The player drops the selection."
     }
   ],

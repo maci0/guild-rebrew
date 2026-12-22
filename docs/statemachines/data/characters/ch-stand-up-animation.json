@@ -104,7 +104,7 @@
       "to": "waiting",
       "event": "tick",
       "guard": "busy",
-      "src": "ch_RunStandUpAnimation.c:16",
+      "src": "ch_RunStandUpAnimation.c:17",
       "doc": "The character still plays or blends another animation, so standing up has to wait."
     },
     {
@@ -118,7 +118,7 @@
       "calls": [
         "ch_RemoveQueueEntry"
       ],
-      "src": "ch_RunStandUpAnimation.c:22",
+      "src": "ch_RunStandUpAnimation.c:23",
       "doc": "The character does not sit, so there is nothing to do."
     },
     {
@@ -133,7 +133,7 @@
         "ch_AttachAni",
         "ch_RemoveQueueEntry"
       ],
-      "src": "ch_RunStandUpAnimation.c:28",
+      "src": "ch_RunStandUpAnimation.c:29",
       "doc": "The stand up clip could not be attached, so the action is dropped."
     },
     {
@@ -146,7 +146,7 @@
       "calls": [
         "ch_AttachAni"
       ],
-      "src": "ch_RunStandUpAnimation.c:25",
+      "src": "ch_RunStandUpAnimation.c:26",
       "doc": "The character begins to stand up, because the stand up clip could be attached."
     },
     {
@@ -163,7 +163,7 @@
         "ch_RemoveQueueEntry"
       ],
       "doc": "The character has stood up and no longer counts as sitting. ch_ClearSitting also removes the seat clip held in +0x74.",
-      "src": "ch_RunStandUpAnimation.c:36"
+      "src": "ch_RunStandUpAnimation.c:37"
     },
     {
       "from": "playing",
@@ -172,7 +172,7 @@
       "calls": [
         "ch_FinishAnimation"
       ],
-      "src": "ch_RunStandUpAnimation.c:36",
+      "src": "ch_RunStandUpAnimation.c:37",
       "doc": "The stand up clip is still playing."
     }
   ],

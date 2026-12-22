@@ -113,7 +113,7 @@
         "outcome = -1",
         "close_requested = 0"
       ],
-      "src": "d2_RunSeanceTreasureDialog.c:61",
+      "src": "d2_RunSeanceTreasureDialog.c:62",
       "calls": [
         "d3snd_SelectVoiceCode",
         "d2_RunSeance"
@@ -124,7 +124,7 @@
       "from": "ritual",
       "to": "resolve",
       "event": "ritual-done",
-      "src": "d2_RunSeanceTreasureDialog.c:63",
+      "src": "d2_RunSeanceTreasureDialog.c:64",
       "calls": [
         "gv_CalcSeanceBonus",
         "gm_RandomFloat01"
@@ -138,7 +138,7 @@
       "actions": [
         "outcome = 2"
       ],
-      "src": "d2_RunSeanceTreasureDialog.c:65",
+      "src": "d2_RunSeanceTreasureDialog.c:66",
       "calls": [
         "d2_LoadForm",
         "d3snd_QueueSound",
@@ -152,7 +152,7 @@
       "actions": [
         "outcome = 0"
       ],
-      "src": "d2_RunSeanceTreasureDialog.c:70",
+      "src": "d2_RunSeanceTreasureDialog.c:71",
       "calls": [
         "gm_CalcPersonWealth",
         "cm_RequestMoveCredits",
@@ -171,7 +171,7 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunSeanceTreasureDialog.c:106",
+      "src": "d2_RunSeanceTreasureDialog.c:107",
       "doc": "The player dismisses the result with the right mouse button."
     },
     {
@@ -179,7 +179,7 @@
       "to": "closed",
       "event": "frame",
       "guard": "close_requested",
-      "src": "d2_RunSeanceTreasureDialog.c:110",
+      "src": "d2_RunSeanceTreasureDialog.c:111",
       "calls": [
         "d2_DestroyForm",
         "evt_RequestScriptExit"
@@ -190,7 +190,7 @@
       "from": "shown",
       "to": "shown",
       "event": "frame",
-      "src": "d2_RunSeanceTreasureDialog.c:109",
+      "src": "d2_RunSeanceTreasureDialog.c:110",
       "doc": "Nothing was decided in this frame, so the dialog stays open."
     }
   ],

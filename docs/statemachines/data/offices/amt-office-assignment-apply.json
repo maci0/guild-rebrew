@@ -202,7 +202,7 @@
       "to": "resolve",
       "event": "execute",
       "doc": "Execution of the office command starts by resolving its ids.",
-      "src": "aemter.c:1020"
+      "src": "aemter.c:1018"
     },
     {
       "from": "resolve",
@@ -213,7 +213,7 @@
       ],
       "returns": "0",
       "doc": "A named character does not exist any more, so the command does nothing.",
-      "src": "aemter.c:1023"
+      "src": "aemter.c:1021"
     },
     {
       "from": "resolve",
@@ -224,53 +224,53 @@
       ],
       "returns": "0",
       "doc": "The office id does not exist, so the command does nothing.",
-      "src": "aemter.c:1040"
+      "src": "aemter.c:1038"
     },
     {
       "from": "resolve",
       "to": "old-holder",
       "doc": "All ids are valid. The previous holder of the office is handled next.",
-      "src": "aemter.c:1042"
+      "src": "aemter.c:1040"
     },
     {
       "from": "old-holder",
       "to": "route",
       "guard": "old_holder_other",
       "doc": "Previous holder: if his city office byte equals the role it is set to 0, else if his council byte equals the role it is set to 0, else for roles 0x23, 0x24, 0x25 the title bit 0x200, 0x400 or 0x800 is cleared.",
-      "src": "aemter.c:1043"
+      "src": "aemter.c:1041"
     },
     {
       "from": "old-holder",
       "to": "route",
       "doc": "The office was empty or the same character keeps it, so nobody loses the office.",
-      "src": "aemter.c:1061"
+      "src": "aemter.c:1059"
     },
     {
       "from": "route",
       "to": "write",
       "guard": "!has_entity",
       "doc": "No new holder: only the slot is written.",
-      "src": "aemter.c:1061"
+      "src": "aemter.c:1059"
     },
     {
       "from": "route",
       "to": "city",
       "guard": "role <= 0x1b",
       "doc": "The office is one of the 30 elected city offices.",
-      "src": "aemter.c:1062"
+      "src": "aemter.c:1060"
     },
     {
       "from": "route",
       "to": "council",
       "guard": "role <= 0x22",
       "doc": "The office is one of the 7 council seats given by wealth or guild rank.",
-      "src": "aemter.c:1119"
+      "src": "aemter.c:1117"
     },
     {
       "from": "route",
       "to": "title",
       "doc": "The office is a title granted by a ruler or a ruler slot.",
-      "src": "aemter.c:1134"
+      "src": "aemter.c:1132"
     },
     {
       "from": "city",
@@ -279,13 +279,13 @@
         "set_bits = role == 0xf ? 0x40 : (role == 0x15 ? 0x80 : (role == 0x1b ? 0x100 : 0))"
       ],
       "doc": "If the character already holds a city office, his old slot is emptied (holder -1, setter -1, status 4, count 0). The highest office byte +0x167 takes the role when its rank is not lower than the old one. +0x166 takes the role. +0x168 is cleared when it equals the role. Roles 0xf, 0x15 and 0x1b set bits 0x40, 0x80 and 0x100. For a role with two seats the other seat, if it has status 3 and a nonzero count, loses one applicant and closes (status 4) when its count reaches 0.",
-      "src": "aemter.c:1084"
+      "src": "aemter.c:1082"
     },
     {
       "from": "council",
       "to": "write",
       "doc": "If the character holds a council office, every council slot with that role and his id loses its holder. +0x169 takes the new role.",
-      "src": "aemter.c:1132"
+      "src": "aemter.c:1130"
     },
     {
       "from": "title",
@@ -295,7 +295,7 @@
         "nomination_cleared = role == 0x23 ? 0x4000 : (role == 0x24 ? 0x8000 : (role == 0x25 ? 0x10000 : 0))"
       ],
       "doc": "Bits 0xe00 are cleared, then the bit of the new title is set. The matching nomination bit is cleared on every character. Roles 0x26 and 0x27 set no bit here.",
-      "src": "aemter.c:1135"
+      "src": "aemter.c:1133"
     },
     {
       "from": "write",
@@ -309,7 +309,7 @@
       ],
       "returns": "1",
       "doc": "Slot holder, setter and status are written. Status 3 also zeroes the applicant count. The local player is told when the request named a second character.",
-      "src": "aemter.c:1166"
+      "src": "aemter.c:1164"
     },
     {
       "from": "write",
@@ -319,11 +319,11 @@
       ],
       "returns": "1",
       "doc": "The office is updated without a notification, for example when it is vacated or filled by the system.",
-      "src": "aemter.c:1160"
+      "src": "aemter.c:1158"
     }
   ],
   "notes": [
-    "The server body (SERVER 0x1000b4d0, aemter.c:755) performs the same updates and never calls he_NotifyOfficeAction.",
+    "The server body (SERVER 0x1000b4d0, aemter.c:752) performs the same updates and never calls he_NotifyOfficeAction.",
     "The old holder is found through the slot before the new holder is written. If the old holder's id equals the first id of the request, nothing is stripped.",
     "The emptied old city slot gets status 4, not 3, so it does not accept applications until the next daily synchronisation.",
     "Ruler flags 0x1000 and 0x2000 are set by amt_InitRulerEntity, not here."

@@ -144,7 +144,7 @@
       "actions": [
         "result = 0"
       ],
-      "src": "d2_RunStraftatAccuseDialog.c:54",
+      "src": "d2_RunStraftatAccuseDialog.c:53",
       "doc": "There is no valid target, the target is the player, or the player lacks the 2 action points."
     },
     {
@@ -158,7 +158,7 @@
       "calls": [
         "d2_ShowModalMessageBox"
       ],
-      "src": "d2_RunStraftatAccuseDialog.c:66",
+      "src": "d2_RunStraftatAccuseDialog.c:65",
       "doc": "A court action against the target is already running."
     },
     {
@@ -172,7 +172,7 @@
       "calls": [
         "d2_ShowModalMessageBox"
       ],
-      "src": "d2_RunStraftatAccuseDialog.c:76",
+      "src": "d2_RunStraftatAccuseDialog.c:75",
       "doc": "The player holds no evidence for any crime of this person."
     },
     {
@@ -184,7 +184,7 @@
         "d2_DrawLawCandidateStatus"
       ],
       "doc": "d2_CheckActionBlocker is tested a second time at line 81 and returns 0 on failure.",
-      "src": "d2_RunStraftatAccuseDialog.c:85"
+      "src": "d2_RunStraftatAccuseDialog.c:84"
     },
     {
       "from": "msg-busy",
@@ -193,7 +193,7 @@
       "actions": [
         "result = 0"
       ],
-      "src": "d2_RunStraftatAccuseDialog.c:70",
+      "src": "d2_RunStraftatAccuseDialog.c:69",
       "doc": "The player closes the notice."
     },
     {
@@ -203,7 +203,7 @@
       "actions": [
         "result = 0"
       ],
-      "src": "d2_RunStraftatAccuseDialog.c:79",
+      "src": "d2_RunStraftatAccuseDialog.c:78",
       "doc": "The player closes the notice."
     },
     {
@@ -213,7 +213,7 @@
       "calls": [
         "d2_DestroyForm"
       ],
-      "src": "d2_RunStraftatAccuseDialog.c:102",
+      "src": "d2_RunStraftatAccuseDialog.c:101",
       "doc": "The player right clicks to back out. The dialog closes and nothing is sent or changed."
     },
     {
@@ -231,7 +231,7 @@
         "d2_ShowModalMessageBox"
       ],
       "doc": "Sends command type 0x2e with flag 2 against the target.",
-      "src": "d2_RunStraftatAccuseDialog.c:109"
+      "src": "d2_RunStraftatAccuseDialog.c:108"
     },
     {
       "from": "open",
@@ -246,7 +246,7 @@
         "cm_RequestModifyHealth",
         "d2_ShowModalMessageBox"
       ],
-      "src": "d2_RunStraftatAccuseDialog.c:120",
+      "src": "d2_RunStraftatAccuseDialog.c:119",
       "doc": "The player accuses but loses the skill duel on skill 4 (gm_CalcSkillDuelScore kind 4, its name is not shown in the code), so no accusation is sent. The action points are spent anyway."
     },
     {
@@ -256,7 +256,7 @@
       "calls": [
         "d2_DestroyForm"
       ],
-      "src": "d2_RunStraftatAccuseDialog.c:127",
+      "src": "d2_RunStraftatAccuseDialog.c:126",
       "doc": "The player declines. The dialog closes without doing anything."
     },
     {
@@ -266,7 +266,7 @@
       "calls": [
         "d2_DestroyForm"
       ],
-      "src": "d2_RunStraftatAccuseDialog.c:123",
+      "src": "d2_RunStraftatAccuseDialog.c:122",
       "doc": "The player closes the result message and the scroll disappears."
     }
   ],

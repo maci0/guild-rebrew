@@ -119,7 +119,7 @@
         "attempts = 0"
       ],
       "doc": "A suitable adult accepted by the family size roll becomes the first parent.",
-      "src": "sim.c:307"
+      "src": "sim.c:408"
     },
     {
       "from": "pick-a",
@@ -130,7 +130,7 @@
       ],
       "guard": "attempts >= 0xf && slot_used && !eligible",
       "doc": "The sixteenth try hit an unsuitable person, so there is no first parent.",
-      "src": "sim.c:316"
+      "src": "sim.c:417"
     },
     {
       "from": "pick-a",
@@ -144,7 +144,7 @@
         "attempts = 0"
       ],
       "doc": "The tries ran out on an empty slot or a failed roll. The code keeps that last pick as first parent anyway, a quirk of the original.",
-      "src": "sim.c:289"
+      "src": "sim.c:390"
     },
     {
       "from": "pick-a",
@@ -159,7 +159,7 @@
         "limit = limit * 3 / 4"
       ],
       "doc": "An empty slot: the search range shrinks towards the low, populated slots.",
-      "src": "sim.c:293"
+      "src": "sim.c:394"
     },
     {
       "from": "pick-a",
@@ -172,7 +172,7 @@
         "attempts++"
       ],
       "doc": "The candidate is unsuitable or lost the roll, try again.",
-      "src": "sim.c:311"
+      "src": "sim.c:412"
     },
     {
       "from": "pick-b",
@@ -183,7 +183,7 @@
       ],
       "guard": "slot_used && eligible && roll_ok",
       "doc": "A suitable adult becomes the second parent.",
-      "src": "sim.c:338"
+      "src": "sim.c:439"
     },
     {
       "from": "pick-b",
@@ -194,7 +194,7 @@
       ],
       "guard": "attempts >= 0xf && slot_used && !eligible",
       "doc": "The sixteenth try hit an unsuitable person, so there is no second parent.",
-      "src": "sim.c:347"
+      "src": "sim.c:448"
     },
     {
       "from": "pick-b",
@@ -205,7 +205,7 @@
       ],
       "guard": "attempts >= 0xf",
       "doc": "The tries ran out. The last pick is used anyway.",
-      "src": "sim.c:320"
+      "src": "sim.c:421"
     },
     {
       "from": "pick-b",
@@ -220,7 +220,7 @@
         "limit = limit * 3 / 4"
       ],
       "doc": "An empty slot shrinks the search range.",
-      "src": "sim.c:324"
+      "src": "sim.c:425"
     },
     {
       "from": "pick-b",
@@ -233,7 +233,7 @@
         "attempts++"
       ],
       "doc": "The candidate is unsuitable or lost the roll, try again.",
-      "src": "sim.c:342"
+      "src": "sim.c:443"
     },
     {
       "from": "allocate",
@@ -246,12 +246,12 @@
         "gm_AllocSpieler"
       ],
       "doc": "The child is created. If a pick was an empty slot its id is -1 and the allocator falls back to a parentless person.",
-      "src": "sim.c:351"
+      "src": "sim.c:452"
     }
   ],
   "notes": [
     "Nothing prevents both picks from being the same slot, and gender is not tested.",
-    "Line numbers refer to the client body (sim.c:268..361). The server body is sim.c:171..259 and differs only in calling gm_AllocSpieler.",
+    "Line numbers refer to the client body (sim.c:369..462). The server body is sim.c:271..359 and differs only in calling gm_AllocSpieler.",
     "GoldTL reachability: the only direct caller of sim_CreateCitizenClient passes flags 6 at 0x004cbe8f. The parent branch requires bit 0 (0x00500585), so GoldTL employment bypasses it."
   ]
 }

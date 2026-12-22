@@ -85,7 +85,7 @@
         "ret = 1"
       ],
       "doc": "The player opened the view the lesson talks about.",
-      "src": "d2_UpdateTutCh1FocusStep.c:18"
+      "src": "d2_UpdateTutCh1FocusStep.c:19"
     },
     {
       "from": "opened",
@@ -95,7 +95,7 @@
         "ret = 1"
       ],
       "doc": "The player closed the view without doing the step, so the lesson waits again.",
-      "src": "d2_UpdateTutCh1FocusStep.c:25"
+      "src": "d2_UpdateTutCh1FocusStep.c:26"
     },
     {
       "from": "opened",
@@ -106,7 +106,7 @@
         "ret = 1"
       ],
       "doc": "The player opened the tooltip of a person whose entity state byte is 5. The code does not check that the tooltip belongs to the ranking dialog; any person tooltip counts while the lesson is in state 9.",
-      "src": "d2_UpdateTutCh1FocusStep.c:41"
+      "src": "d2_UpdateTutCh1FocusStep.c:42"
     },
     {
       "from": "done-inside",
@@ -116,7 +116,7 @@
         "ret = 1"
       ],
       "doc": "The player closed the view after doing the step, which completes the lesson.",
-      "src": "d2_UpdateTutCh1FocusStep.c:31"
+      "src": "d2_UpdateTutCh1FocusStep.c:32"
     }
   ],
   "notes": [

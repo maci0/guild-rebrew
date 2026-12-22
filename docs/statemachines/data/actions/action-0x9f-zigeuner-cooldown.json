@@ -37,7 +37,7 @@
       "id": "sm1",
       "label": "-1 Marker active",
       "value": "-1",
-      "doc": "Written by he_ScheduleZigeunerActionExpiry.c:13. due_time = creation + 24 hours."
+      "doc": "Written by he_ScheduleZigeunerActionExpiry.c:14. due_time = creation + 24 hours."
     },
     {
       "id": "freed",
@@ -54,11 +54,11 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunAction0x9f.c:11",
+      "src": "he_RunAction0x9f.c:12",
       "doc": "A day has passed. The house is no longer marked and may use the Zigeuner again."
     }
   ],
   "notes": [
-    "State -2 is freed the same way (he_RunAction0x9f.c:10). Any other state would leave the record in place; no writer of another state was found."
+    "State -2 is freed the same way (he_RunAction0x9f.c:11). Any other state would leave the record in place; no writer of another state was found."
   ]
 }

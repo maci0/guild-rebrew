@@ -140,7 +140,7 @@
         "tooltip_set = 0",
         "dialog_opened = 0"
       ],
-      "src": "he_HandleMedicusRequest.c:14",
+      "src": "he_HandleMedicusRequest.c:15",
       "doc": "The request is neither a query nor an execute order, so the handler reports the action as not offered."
     },
     {
@@ -153,7 +153,7 @@
         "tooltip_set = 0",
         "dialog_opened = 0"
       ],
-      "src": "he_HandleMedicusRequest.c:28",
+      "src": "he_HandleMedicusRequest.c:29",
       "doc": "The character does not meet the action's condition, so the action is reported as not offered and nothing opens."
     },
     {
@@ -166,7 +166,7 @@
         "tooltip_set = 0",
         "dialog_opened = 0"
       ],
-      "src": "he_HandleMedicusRequest.c:28",
+      "src": "he_HandleMedicusRequest.c:29",
       "doc": "The character does not meet the action's condition, so the action is reported as not offered and nothing opens."
     },
     {
@@ -182,7 +182,7 @@
         "io_FormatTextBuffer"
       ],
       "doc": "Text ids: Medicus 0x1d3a, Beweise sichten 0x1d44, Erpressung 0x1d54, divorce 0x1d8e, expel workers 0x1e23.",
-      "src": "he_HandleMedicusRequest.c:22"
+      "src": "he_HandleMedicusRequest.c:23"
     },
     {
       "from": "*",
@@ -201,14 +201,14 @@
         "d2_ShowExpelWorkersDialog"
       ],
       "doc": "Medicus, divorce and expel workers return the dialog function's result; Beweise sichten and Erpressung return 2.",
-      "src": "he_HandleMedicusRequest.c:19"
+      "src": "he_HandleMedicusRequest.c:20"
     }
   ],
   "notes": [
     "No state persists between calls. The machine shows the routing of one call; every event may fire from any state.",
-    "Preconditions. Medicus (doctor), he_HandleMedicusRequest.c:15-17: entity flag 0x40 at +0x1c8 clear, and the int at +0x24 below -20 or any bit above the low four set at +0x2c. Beweise sichten (review evidence), he_HandleBeweiseSichtenRequest.c:18-27: the public office byte +0x166 is not 0xd and no kind 0x2c action record has +0xac equal to this entity id. Erpressung (blackmail), he_HandleErpressungRequest.c:14: entity flag 0x100 at +0x1c8 clear. Divorce, he_HandleDivorceRequest.c:20-42: title level entity[0xd] >= 5, spouse id at +0x5c is not -1, the spouse record exists and its byte +8 is not 0, and a scan of the entity table ends before slot 0x300. Expel workers, he_HandleExpelWorkersRequest.c:14: the person holds public office 1 to 0x1b (+0x166).",
+    "Preconditions. Medicus (doctor), he_HandleMedicusRequest.c:16-18: entity flag 0x40 at +0x1c8 clear, and the int at +0x24 below -20 or any bit above the low four set at +0x2c. Beweise sichten (review evidence), he_HandleBeweiseSichtenRequest.c:19-28: the public office byte +0x166 is not 0xd and no kind 0x2c action record has +0xac equal to this entity id. Erpressung (blackmail), he_HandleErpressungRequest.c:15: entity flag 0x100 at +0x1c8 clear. Divorce, he_HandleDivorceRequest.c:21-43: title level entity[0xd] >= 5, spouse id at +0x5c is not -1, the spouse record exists and its byte +8 is not 0, and a scan of the entity table ends before slot 0x300. Expel workers, he_HandleExpelWorkersRequest.c:15: the person holds public office 1 to 0x1b (+0x166).",
     "he_HandleExpelWorkersRequest opens its dialog only when entity[2] == 6; for other entities mode 3 returns 2 without a dialog.",
-    "The loop condition in he_HandleDivorceRequest.c:23-28 is true for every used slot (class != 0x12 || class <= 0x15), so the scan stops at the first used slot. It is quoted as written.",
+    "The loop condition in he_HandleDivorceRequest.c:24-29 is true for every used slot (class != 0x12 || class <= 0x15), so the scan stops at the first used slot. It is quoted as written.",
     "Callers: the handlers are rows of the privilege panel's evaluator table; he_HandleMedicusRequest (0x004f7460) and he_HandleBeweiseSichtenRequest (0x004f74e0) are rows 2 and 3, pointers at 0x00690480 and 0x00690484 (the only references to them in GoldTL). Panel return values: 2 offered, 9 shown but disabled, 10 offered on the extorted page, 4 replaced by a higher title's row."
   ]
 }

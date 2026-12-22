@@ -94,7 +94,7 @@
         "CreateSonnenstrahlen"
       ],
       "doc": "The weather is clearing and the roll succeeded: the player sees sun rays appear over the town.",
-      "src": "d3_UpdateLightningAndThunder.c:58"
+      "src": "d3_UpdateLightningAndThunder.c:54"
     },
     {
       "from": "*",
@@ -102,7 +102,7 @@
       "event": "frame",
       "guard": "town && clearing",
       "doc": "The weather is clearing but no rays were created this frame (roll failed or they exist already). The hour is remembered anyway.",
-      "src": "d3_UpdateLightningAndThunder.c:60"
+      "src": "d3_UpdateLightningAndThunder.c:56"
     },
     {
       "from": "marked",
@@ -113,26 +113,26 @@
         "StopSonnenstrahlen"
       ],
       "doc": "An hour has passed since the clearing and the window is closed. When a rays object exists, StopSonnenstrahlen(obj, 1) only starts its fade-out; the object stays and is faded by d3_UpdateSunRays (see d3-sun-rays-fade), so rays stays set here.",
-      "src": "d3_UpdateLightningAndThunder.c:65"
+      "src": "d3_UpdateLightningAndThunder.c:61"
     },
     {
       "from": "marked",
       "to": "marked",
       "event": "frame",
       "doc": "Still inside the window, or the player is looking at another scene: nothing changes.",
-      "src": "d3_UpdateLightningAndThunder.c:62"
+      "src": "d3_UpdateLightningAndThunder.c:58"
     },
     {
       "from": "none",
       "to": "none",
       "event": "frame",
       "doc": "No clearing weather, or not on the town map.",
-      "src": "d3_UpdateLightningAndThunder.c:53"
+      "src": "d3_UpdateLightningAndThunder.c:49"
     }
   ],
   "notes": [
     "The table is named gm_SnowProbability in the reconstruction but is read here for any season, so it is described as precipitation.",
     "While the object exists and belongs to the active scene, d3_UpdateCameraAnimAndSunRays calls d3_UpdateSunRays for it every frame (line 28).",
-    "StopSonnenstrahlen sets SonnenstrahlenAktiv to -1 with a start tick and phase 1 and does not destroy the object (sonnenstrahlen.c:14 to 19); d3-sun-rays-fade covers the fade and the release."
+    "StopSonnenstrahlen sets SonnenstrahlenAktiv to -1 with a start tick and phase 1 and does not destroy the object (sonnenstrahlen.c:13 to 19); d3-sun-rays-fade covers the fade and the release."
   ]
 }

@@ -134,7 +134,7 @@
       "id": "multi",
       "label": "Multi step",
       "value": "2",
-      "doc": "A whole stretch of script runs in one frame, so nothing is seen of the steps in between. evt_RunGfxScript calls the statement loop again and again while the mode stays 2 and the script is running. The wait field is tested only once before the loop, so a command that sets it during multi step (Sleep, for example) does not stop the following statements of the same step (evt_RunGfxScript.c:43-46)."
+      "doc": "A whole stretch of script runs in one frame, so nothing is seen of the steps in between. evt_RunGfxScript calls the statement loop again and again while the mode stays 2 and the script is running. The wait field is tested only once before the loop, so a command that sets it during multi step (Sleep, for example) does not stop the following statements of the same step (evt_RunGfxScript.c:42-45)."
     }
   ],
   "transitions": [
@@ -148,7 +148,7 @@
         "loops_in_step = 0"
       ],
       "doc": "A fresh start resets the pace to normal.",
-      "src": "evt_RunScript.c:47"
+      "src": "evt_RunScript.c:45"
     },
     {
       "from": "*",
@@ -163,7 +163,7 @@
         "evt_SetScriptFlowState1"
       ],
       "doc": "The script wants each action to finish before the next statement, the usual mode for acted scenes.",
-      "src": "evt_SetScriptFlowState1.c:6"
+      "src": "evt_SetScriptFlowState1.c:7"
     },
     {
       "from": "*",
@@ -178,7 +178,7 @@
         "evt_ClearScriptFlowState"
       ],
       "doc": "The script returns to the default pace.",
-      "src": "evt_ClearScriptFlowState.c:8"
+      "src": "evt_ClearScriptFlowState.c:9"
     },
     {
       "from": "*",
@@ -193,7 +193,7 @@
         "evt_SetScriptFlowState2"
       ],
       "doc": "The script wants to run a batch of statements at once, for example set-up code.",
-      "src": "evt_SetScriptFlowState2.c:7"
+      "src": "evt_SetScriptFlowState2.c:8"
     },
     {
       "from": "*",
@@ -206,7 +206,7 @@
         "loops_in_step = 1"
       ],
       "doc": "The exit function always runs in multi step mode so the clean-up finishes quickly.",
-      "src": "evt_RequestScriptExit.c:25"
+      "src": "evt_RequestScriptExit.c:26"
     }
   ],
   "notes": [

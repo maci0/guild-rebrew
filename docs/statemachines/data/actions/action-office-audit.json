@@ -139,7 +139,7 @@
         "gm_AddTime"
       ],
       "doc": "Text 0x10bc (audit_kind 0) or 0x10be goes to every house of kind 6 or 7. Next tick one hour later.",
-      "src": "he_RunOfficeAudit.c:60"
+      "src": "he_RunOfficeAudit.c:61"
     },
     {
       "from": "s0",
@@ -160,7 +160,7 @@
         "gm_AddTime"
       ],
       "doc": "Audits up to 6 holders of office kind +0xb0[0]. Next tick one hour later.",
-      "src": "he_RunOfficeAudit.c:112"
+      "src": "he_RunOfficeAudit.c:113"
     },
     {
       "from": "s1",
@@ -181,7 +181,7 @@
         "gm_AddTime"
       ],
       "doc": "Audits up to 6 holders of office kind +0xb0[1]. Next tick one hour later.",
-      "src": "he_RunOfficeAudit.c:112"
+      "src": "he_RunOfficeAudit.c:113"
     },
     {
       "from": "s2",
@@ -202,7 +202,7 @@
         "gm_AddTime"
       ],
       "doc": "Audits up to 6 holders of office kind +0xb0[2]. Next tick one hour later.",
-      "src": "he_RunOfficeAudit.c:112"
+      "src": "he_RunOfficeAudit.c:113"
     },
     {
       "from": "s3",
@@ -223,7 +223,7 @@
         "gm_AddTime"
       ],
       "doc": "Audits up to 6 holders of office kind +0xb0[3]. Next tick one hour later.",
-      "src": "he_RunOfficeAudit.c:112"
+      "src": "he_RunOfficeAudit.c:113"
     },
     {
       "from": "s4",
@@ -244,7 +244,7 @@
         "gm_AddTime"
       ],
       "doc": "Audits up to 6 holders of office kind +0xb0[4]. Next tick one hour later.",
-      "src": "he_RunOfficeAudit.c:112"
+      "src": "he_RunOfficeAudit.c:113"
     },
     {
       "from": "s5",
@@ -265,7 +265,7 @@
         "gm_AddTime"
       ],
       "doc": "Audits up to 6 holders of office kind +0xb0[5]. Next tick one hour later.",
-      "src": "he_RunOfficeAudit.c:112"
+      "src": "he_RunOfficeAudit.c:113"
     },
     {
       "from": "s6",
@@ -274,7 +274,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunOfficeAudit.c:116",
+      "src": "he_RunOfficeAudit.c:117",
       "doc": "All six office kinds have been audited. The event is over and its record is released."
     },
     {
@@ -284,56 +284,56 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunOfficeAudit.c:116",
+      "src": "he_RunOfficeAudit.c:117",
       "doc": "The ended action is cleaned up and its record is released."
     },
     {
       "from": "s12",
       "to": "cancelled",
       "event": "cancel",
-      "src": "he_RunOfficeAudit.c:65",
+      "src": "he_RunOfficeAudit.c:66",
       "doc": "Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action."
     },
     {
       "from": "s0",
       "to": "cancelled",
       "event": "cancel",
-      "src": "he_RunOfficeAudit.c:65",
+      "src": "he_RunOfficeAudit.c:66",
       "doc": "Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action."
     },
     {
       "from": "s1",
       "to": "cancelled",
       "event": "cancel",
-      "src": "he_RunOfficeAudit.c:65",
+      "src": "he_RunOfficeAudit.c:66",
       "doc": "Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action."
     },
     {
       "from": "s2",
       "to": "cancelled",
       "event": "cancel",
-      "src": "he_RunOfficeAudit.c:65",
+      "src": "he_RunOfficeAudit.c:66",
       "doc": "Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action."
     },
     {
       "from": "s3",
       "to": "cancelled",
       "event": "cancel",
-      "src": "he_RunOfficeAudit.c:65",
+      "src": "he_RunOfficeAudit.c:66",
       "doc": "Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action."
     },
     {
       "from": "s4",
       "to": "cancelled",
       "event": "cancel",
-      "src": "he_RunOfficeAudit.c:65",
+      "src": "he_RunOfficeAudit.c:66",
       "doc": "Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action."
     },
     {
       "from": "s5",
       "to": "cancelled",
       "event": "cancel",
-      "src": "he_RunOfficeAudit.c:65",
+      "src": "he_RunOfficeAudit.c:66",
       "doc": "Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action."
     }
   ],

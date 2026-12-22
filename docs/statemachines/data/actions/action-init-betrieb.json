@@ -132,7 +132,7 @@
         "cm_GetCommandStatus"
       ],
       "doc": "The request for the new master has not completed yet; keep waiting.",
-      "src": "he_RunInitBetrieb.c:32"
+      "src": "he_RunInitBetrieb.c:33"
     },
     {
       "from": "s0",
@@ -145,7 +145,7 @@
         "he_FreeAction"
       ],
       "doc": "No character was created or the building is gone, so the business stays unstaffed and the record is freed.",
-      "src": "he_RunInitBetrieb.c:38"
+      "src": "he_RunInitBetrieb.c:39"
     },
     {
       "from": "s0",
@@ -162,7 +162,7 @@
         "he_FreeAction"
       ],
       "doc": "The business gets its new master and the master gets starting money. An existing owner stays owner with the new character as second id, otherwise the new character takes both places. gm_ConvertUnitsToAmount(0xbb8, town) credits go to the new character.",
-      "src": "he_RunInitBetrieb.c:57"
+      "src": "he_RunInitBetrieb.c:58"
     },
     {
       "from": "s0",
@@ -184,7 +184,7 @@
         "he_FreeAction"
       ],
       "doc": "As above, then credit +0xbc to the owner slot entity, set the new character as owner in both ids and send it to its return target (movement tag from str_InitBetrieb). Falls through into the free.",
-      "src": "he_RunInitBetrieb.c:84"
+      "src": "he_RunInitBetrieb.c:85"
     },
     {
       "from": "ending",
@@ -194,19 +194,19 @@
         "he_FreeAction"
       ],
       "doc": "The action was cancelled from outside; the record is freed without changing ownership.",
-      "src": "he_RunInitBetrieb.c:84"
+      "src": "he_RunInitBetrieb.c:85"
     },
     {
       "from": "s0",
       "to": "ending",
       "event": "cancel",
       "doc": "Staffing the business is called off while the new master is still being created. Code outside this function writes -1 or -2; the scheduler writes -2 when the acting house is gone.",
-      "src": "he_RunInitBetrieb.c:81"
+      "src": "he_RunInitBetrieb.c:82"
     }
   ],
   "notes": [
     "he_StartInitBetrieb frees the record at once when gm_SearchTable67(+0xb4) finds no building.",
-    "The owner slot pointer at he_RunInitBetrieb.c:59 is computed from owner_slot_index even when it is 0xffff; the null test on line 60 cannot fail. The machine does not model that out-of-range read.",
+    "The owner slot pointer at he_RunInitBetrieb.c:60 is computed from owner_slot_index even when it is 0xffff; the null test on line 60 cannot fail. The machine does not model that out-of-range read.",
     "he_RunInitBetrieb.c carries only the GOLDDETL annotation; functions.tsv lists GOLD 0x00565be0, GOLDDETL 0x00553f50, GOLDTL 0x0056df50, all RELOC."
   ]
 }

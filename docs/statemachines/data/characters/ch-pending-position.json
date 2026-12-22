@@ -156,7 +156,7 @@
       "calls": [
         "ch_SetPosition"
       ],
-      "src": "character_c/ch_UpdatePendingPositions.c:101",
+      "src": "character_c/ch_UpdatePendingPositions.c:102",
       "doc": "The standing character is moved by the stored push."
     },
     {
@@ -168,20 +168,20 @@
         "applied = 0"
       ],
       "doc": "A walking character drops the offset.",
-      "src": "character_c/ch_UpdatePendingPositions.c:103"
+      "src": "character_c/ch_UpdatePendingPositions.c:104"
     },
     {
       "from": "pending",
       "to": "pending",
       "event": "apply",
-      "src": "character_c/ch_UpdatePendingPositions.c:87",
+      "src": "character_c/ch_UpdatePendingPositions.c:88",
       "doc": "The character is not in the visible scene, so the push keeps waiting."
     },
     {
       "from": "clear",
       "to": "clear",
       "event": "apply",
-      "src": "character_c/ch_UpdatePendingPositions.c:87",
+      "src": "character_c/ch_UpdatePendingPositions.c:88",
       "doc": "No push is stored, so the character stays where it is."
     },
     {
@@ -193,20 +193,20 @@
         "d3_SetObjectPosition"
       ],
       "doc": "The character is drawn a little aside while the push still waits. The offset is written as the node's local offset and is not cleared.",
-      "src": "ch_UpdateCharacterObjectPositions.c:18"
+      "src": "ch_UpdateCharacterObjectPositions.c:19"
     },
     {
       "from": "pending",
       "to": "pending",
       "event": "sync",
-      "src": "ch_UpdateCharacterObjectPositions.c:17",
+      "src": "ch_UpdateCharacterObjectPositions.c:18",
       "doc": "The position copy does not touch the stored push."
     },
     {
       "from": "clear",
       "to": "clear",
       "event": "sync",
-      "src": "ch_UpdateCharacterObjectPositions.c:17",
+      "src": "ch_UpdateCharacterObjectPositions.c:18",
       "doc": "The position copy runs with no push stored."
     }
   ],

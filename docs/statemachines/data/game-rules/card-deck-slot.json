@@ -154,7 +154,7 @@
         "face_up = 0"
       ],
       "doc": "The card is drawn for a seat. With more than 10 cards left the pick is random, otherwise the first free card is taken.",
-      "src": "gm_DrawCard.c:37"
+      "src": "gm_DrawCard.c:38"
     },
     {
       "from": "held",
@@ -164,7 +164,7 @@
         "face_up = 1"
       ],
       "doc": "The third card of the initial deal and the fourth and fifth cards are dealt face up for all to see.",
-      "src": "gm_DealInitialCards.c:25"
+      "src": "gm_DealInitialCards.c:26"
     },
     {
       "from": "held",
@@ -178,7 +178,7 @@
         "gm_DrawCard"
       ],
       "doc": "The seat exchanges one of its two hidden cards: this card is discarded and a replacement is drawn face down for the same seat.",
-      "src": "gm_ReplaceCardSlot.c:25"
+      "src": "gm_ReplaceCardSlot.c:26"
     },
     {
       "from": "held",
@@ -190,7 +190,7 @@
         "face_up = 0"
       ],
       "doc": "The table is reset and the card goes back into the deck.",
-      "src": "gm_ResetCardGameRound.c:52"
+      "src": "gm_ResetCardGameRound.c:53"
     },
     {
       "from": "discarded",
@@ -201,7 +201,7 @@
         "face_up = 0"
       ],
       "doc": "The table is reset and the discarded card goes back into the deck.",
-      "src": "gm_ResetCardGameRound.c:52"
+      "src": "gm_ResetCardGameRound.c:53"
     },
     {
       "from": "deck",
@@ -212,7 +212,7 @@
         "face_up = 0"
       ],
       "doc": "A reset leaves an undrawn card in the deck and refills the counter.",
-      "src": "gm_ResetCardGameRound.c:45"
+      "src": "gm_ResetCardGameRound.c:46"
     },
     {
       "from": "held",
@@ -222,7 +222,7 @@
         "holder = -1",
         "face_up = 0"
       ],
-      "src": "gm_card_game_settlement.c:65",
+      "src": "gm_card_game_settlement.c:67",
       "doc": "After the pot is paid the card is marked as in the deck again. The deck counter keeps its value until the next gm_ResetCardGameRound."
     },
     {
@@ -232,7 +232,7 @@
       "actions": [
         "face_up = 0"
       ],
-      "src": "gm_card_game_settlement.c:65",
+      "src": "gm_card_game_settlement.c:67",
       "doc": "After the pot is paid the discarded card is marked as in the deck again. The deck counter keeps its value."
     }
   ],

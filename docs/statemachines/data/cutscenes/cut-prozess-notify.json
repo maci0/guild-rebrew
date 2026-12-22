@@ -132,7 +132,7 @@
       "from": "idle",
       "to": "checking",
       "event": "check",
-      "src": "cut_NotifyProzess.c:35",
+      "src": "cut_NotifyProzess.c:36",
       "doc": "The list is opened."
     },
     {
@@ -143,7 +143,7 @@
       "calls": [
         "gm_LookupEntityRecordById"
       ],
-      "src": "cut_NotifyProzess.c:55",
+      "src": "cut_NotifyProzess.c:56",
       "doc": "The next party is looked up."
     },
     {
@@ -153,7 +153,7 @@
       "calls": [
         "he_SendCmdMessage"
       ],
-      "src": "cut_NotifyProzess.c:156",
+      "src": "cut_NotifyProzess.c:157",
       "doc": "All can come and the summonses go out."
     },
     {
@@ -167,7 +167,7 @@
         "he_PostEntityMessage",
         "cm_RequestUpdateStraftatState"
       ],
-      "src": "cut_NotifyProzess.c:189",
+      "src": "cut_NotifyProzess.c:190",
       "doc": "This party is gone, dead (health 0) or in entity state 15, so the trial cannot go ahead."
     },
     {
@@ -182,7 +182,7 @@
         "he_PostEntityMessage",
         "cm_RequestUpdateStraftatState"
       ],
-      "src": "cut_NotifyProzess.c:65",
+      "src": "cut_NotifyProzess.c:66",
       "doc": "This party cannot come because kidnappers hold it (action 0x3d)."
     },
     {
@@ -196,7 +196,7 @@
         "he_PostEntityMessage",
         "cm_RequestUpdateStraftatState"
       ],
-      "src": "cut_NotifyProzess.c:61",
+      "src": "cut_NotifyProzess.c:62",
       "doc": "This party is blocked."
     },
     {
@@ -205,12 +205,12 @@
       "actions": [
         "party++"
       ],
-      "src": "cut_NotifyProzess.c:76",
+      "src": "cut_NotifyProzess.c:77",
       "doc": "This party can come."
     }
   ],
   "notes": [
-    "The check of the defendant looks at the blocked byte of the accuser by mistake (cut_NotifyProzess.c:59). A blocked defendant is therefore not noticed. The shipped code does the same.",
+    "The check of the defendant looks at the blocked byte of the accuser by mistake (cut_NotifyProzess.c:60). A blocked defendant is therefore not noticed. The shipped code does the same.",
     "The text 0x11d7 is appended to every summons."
   ]
 }

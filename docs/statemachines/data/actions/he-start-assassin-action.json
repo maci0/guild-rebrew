@@ -51,7 +51,7 @@
     {
       "id": "create",
       "label": "create handler call",
-      "doc": "he_CreateEventFromRequest calls the kind's create handler once, right after it fills the new record (he_CreateEventFromRequest.c:118)."
+      "doc": "he_CreateEventFromRequest calls the kind's create handler once, right after it fills the new record (he_CreateEventFromRequest.c:114)."
     }
   ],
   "initial": "created",
@@ -89,7 +89,7 @@
       "to": "untouched",
       "event": "create",
       "guard": "hold",
-      "src": "he_StartAssassinAction.c:24",
+      "src": "he_StartAssassinAction.c:25",
       "doc": "The record is flagged as on hold, so this side skips the whole setup."
     },
     {
@@ -109,7 +109,7 @@
         "cm_SendSetHE",
         "he_FreeAction"
       ],
-      "src": "he_StartAssassinAction.c:28",
+      "src": "he_StartAssassinAction.c:29",
       "doc": "Each house may have only one assassin contract at a time; the extra one is refused with a message."
     },
     {
@@ -126,7 +126,7 @@
         "cm_SendAllocCharacter",
         "cm_SendSetHE"
       ],
-      "src": "he_StartAssassinAction.c:43",
+      "src": "he_StartAssassinAction.c:44",
       "doc": "The contract is accepted and the game asks for the assassin character to be created."
     }
   ],

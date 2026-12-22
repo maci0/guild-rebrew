@@ -116,14 +116,14 @@
         "saved = ambient",
         "ambient = 0"
       ],
-      "src": "msx_OverrideMusicTrack.c:15",
+      "src": "msx_OverrideMusicTrack.c:16",
       "doc": "A scene takes over the music. The ambient sound setting is saved and ambient sound is switched off."
     },
     {
       "from": "override",
       "to": "apply",
       "event": "override",
-      "src": "msx_OverrideMusicTrack.c:17",
+      "src": "msx_OverrideMusicTrack.c:18",
       "doc": "A second override request during an override only changes the piece or ducks again. The saved ambient setting is kept."
     },
     {
@@ -138,7 +138,7 @@
         "msx_StartTrack"
       ],
       "doc": "The current track is stopped with a fade and the new track becomes tp_msx_CurrentTrack and tp_msx_MusicTrack.",
-      "src": "msx_OverrideMusicTrack.c:22"
+      "src": "msx_OverrideMusicTrack.c:23"
     },
     {
       "from": "apply",
@@ -150,13 +150,13 @@
       "calls": [
         "msx_FadeMasterVolumeIfTrackActive"
       ],
-      "src": "msx_OverrideMusicTrack.c:25",
+      "src": "msx_OverrideMusicTrack.c:26",
       "doc": "No piece was named: the running music is turned down to 40 percent over 2 seconds."
     },
     {
       "from": "apply",
       "to": "override",
-      "src": "msx_OverrideMusicTrack.c:17",
+      "src": "msx_OverrideMusicTrack.c:18",
       "doc": "Music is switched off in the options, so only the ambient sound was silenced."
     },
     {
@@ -171,7 +171,7 @@
       "calls": [
         "msx_FadeMasterVolumeIfTrackActive"
       ],
-      "src": "msx_RestoreMusicVolume.c:15",
+      "src": "msx_RestoreMusicVolume.c:16",
       "doc": "The scene ends without an override piece playing: ambient sound comes back and the music returns to full loudness over 3 seconds."
     },
     {
@@ -181,7 +181,7 @@
       "actions": [
         "ambient = saved"
       ],
-      "src": "msx_RestoreMusicVolume.c:12",
+      "src": "msx_RestoreMusicVolume.c:13",
       "doc": "The scene ends while its own piece is still the current music (or music is off): ambient sound comes back and the loudness is left alone."
     },
     {
@@ -197,7 +197,7 @@
         "msx_FadeMasterVolumeIfTrackActive"
       ],
       "doc": "A restore without an override still copies msx_SavedTrackState into d3snd_AmbientEnabled and fades the music back to full loudness over 3 seconds.",
-      "src": "msx_RestoreMusicVolume.c:15"
+      "src": "msx_RestoreMusicVolume.c:16"
     },
     {
       "from": "normal",
@@ -207,7 +207,7 @@
         "ambient = saved"
       ],
       "doc": "A restore without an override still copies msx_SavedTrackState into d3snd_AmbientEnabled.",
-      "src": "msx_RestoreMusicVolume.c:12"
+      "src": "msx_RestoreMusicVolume.c:13"
     }
   ],
   "notes": [

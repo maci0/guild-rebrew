@@ -241,7 +241,7 @@
         "ReportClientMessage",
         "he_FreeAction"
       ],
-      "src": "he_AllocKillPlayer.c:25",
+      "src": "he_AllocKillPlayer.c:26",
       "doc": "The entity that should die does not exist. The request is logged and dropped."
     },
     {
@@ -254,27 +254,27 @@
         "he_FreeAction"
       ],
       "doc": "Another kind 0x72 record already targets this entity.",
-      "src": "he_AllocKillPlayer.c:30"
+      "src": "he_AllocKillPlayer.c:31"
     },
     {
       "from": "created",
       "to": "s0",
       "event": "create",
       "doc": "A character is about to die and the steps from collapse to inheritance are prepared. +0xb4 = -1, +0xb0 = -1, pending_command_id = -1, due time = start time (+0x44).",
-      "src": "he_AllocKillPlayer.c:37"
+      "src": "he_AllocKillPlayer.c:38"
     },
     {
       "from": "*",
       "to": "sm2",
       "event": "cancel",
-      "src": "he_CancelInvalidBuildingAction.c:74",
+      "src": "he_CancelInvalidBuildingAction.c:75",
       "doc": "The owner entity of the action no longer exists or was replaced. The framework marks the record so the handler removes it on this dispatch. Kind 0x72 is not checked for a dead owner."
     },
     {
       "from": "*",
       "to": "sm1",
       "event": "abort",
-      "src": "command.c:5567",
+      "src": "command.c:5575",
       "doc": "Another part of the game cancels this action. The handler sees the cancel value on its next dispatch."
     },
     {

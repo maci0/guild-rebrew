@@ -114,7 +114,7 @@
         "selected = -1",
         "close_requested = 0"
       ],
-      "src": "d2_RunSeanceMenu.c:17",
+      "src": "d2_RunSeanceMenu.c:18",
       "doc": "The grave list becomes interactive."
     },
     {
@@ -124,7 +124,7 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunSeanceMenu.c:20",
+      "src": "d2_RunSeanceMenu.c:21",
       "doc": "The player backs out of the seance with the right mouse button."
     },
     {
@@ -134,7 +134,7 @@
       "actions": [
         "selected = entry"
       ],
-      "src": "d2_RunSeanceMenu.c:25",
+      "src": "d2_RunSeanceMenu.c:26",
       "calls": [
         "d2_SetFormVisibility",
         "d2_OpenSeanceDialog"
@@ -149,7 +149,7 @@
         "ret = 1",
         "close_requested = 1"
       ],
-      "src": "d2_RunSeanceMenu.c:33",
+      "src": "d2_RunSeanceMenu.c:34",
       "calls": [
         "d2_SetFormVisibility"
       ],
@@ -159,7 +159,7 @@
       "from": "ritual",
       "to": "menu",
       "event": "ritual-cancelled",
-      "src": "d2_RunSeanceMenu.c:29",
+      "src": "d2_RunSeanceMenu.c:30",
       "calls": [
         "d2_SetFormVisibility"
       ],
@@ -170,14 +170,14 @@
       "to": "closed",
       "event": "frame",
       "guard": "close_requested",
-      "src": "d2_RunSeanceMenu.c:39",
+      "src": "d2_RunSeanceMenu.c:40",
       "doc": "The close request takes effect and the return value goes back to the caller. This function does not destroy the form; d2_RunSeanceAction does that after it returns."
     },
     {
       "from": "menu",
       "to": "menu",
       "event": "frame",
-      "src": "d2_RunSeanceMenu.c:38",
+      "src": "d2_RunSeanceMenu.c:39",
       "doc": "Nothing was decided in this frame, so the dialog stays open."
     }
   ],

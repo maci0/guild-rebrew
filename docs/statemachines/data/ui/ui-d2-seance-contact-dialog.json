@@ -70,7 +70,7 @@
       "actions": [
         "started = 0"
       ],
-      "src": "d2_RunSeanceContactDialog.c:12",
+      "src": "d2_RunSeanceContactDialog.c:13",
       "doc": "The player comes to the seance spot and can click it."
     },
     {
@@ -80,7 +80,7 @@
       "actions": [
         "started++"
       ],
-      "src": "d2_RunSeanceContactDialog.c:19",
+      "src": "d2_RunSeanceContactDialog.c:20",
       "calls": [
         "d2_RunSeanceAction"
       ],
@@ -90,7 +90,7 @@
       "from": "menu",
       "to": "closed",
       "event": "loop-end",
-      "src": "d2_RunSeanceContactDialog.c:21",
+      "src": "d2_RunSeanceContactDialog.c:22",
       "doc": "The player leaves the spot."
     }
   ],

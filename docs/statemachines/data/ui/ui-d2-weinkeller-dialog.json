@@ -89,7 +89,7 @@
         "d2_DestroyForm",
         "d3_EndCameraAndUiMode"
       ],
-      "src": "d2_RunWeinkellerDialog.c:58",
+      "src": "d2_RunWeinkellerDialog.c:59",
       "doc": "The player right clicks to back out. The dialog closes and nothing is sent or changed."
     },
     {
@@ -100,7 +100,7 @@
         "d2_DestroyForm",
         "d3_EndCameraAndUiMode"
       ],
-      "src": "d2_RunWeinkellerDialog.c:58",
+      "src": "d2_RunWeinkellerDialog.c:59",
       "doc": "The player declines. The dialog closes without doing anything."
     },
     {
@@ -116,7 +116,7 @@
         "d2_DestroyForm",
         "d3_EndCameraAndUiMode"
       ],
-      "src": "d2_RunWeinkellerDialog.c:63",
+      "src": "d2_RunWeinkellerDialog.c:64",
       "doc": "The player raised the amount above what is stored, so the difference is paid in from the player's money."
     },
     {
@@ -132,7 +132,7 @@
         "d3_EndCameraAndUiMode"
       ],
       "doc": "Also taken when the slider equals the stock; the request then carries amount 0.",
-      "src": "d2_RunWeinkellerDialog.c:72"
+      "src": "d2_RunWeinkellerDialog.c:73"
     }
   ]
 }

@@ -123,7 +123,7 @@
         "result = 0"
       ],
       "doc": "A church office holder starts Bekehren (conversion of others to the own faith).",
-      "src": "gm_HandleBekehren.c:47"
+      "src": "gm_HandleBekehren.c:48"
     },
     {
       "from": "branch",
@@ -133,7 +133,7 @@
         "ret = 0x20"
       ],
       "doc": "The AI person has fewer than the 6 action points needed. The AI person cannot afford the action. Code 0x20 reports that to the AI caller; the exact meaning of the bit was not established.",
-      "src": "gm_HandleBekehren.c:58"
+      "src": "gm_HandleBekehren.c:59"
     },
     {
       "from": "branch",
@@ -143,7 +143,7 @@
         "ret = 0x20"
       ],
       "doc": "The AI person cannot pay 6 percent of its wealth. The AI person cannot afford the action. Code 0x20 reports that to the AI caller; the exact meaning of the bit was not established.",
-      "src": "gm_HandleBekehren.c:62"
+      "src": "gm_HandleBekehren.c:63"
     },
     {
       "from": "branch",
@@ -164,7 +164,7 @@
         "cm_RequestChangeAttribute"
       ],
       "doc": "The AI person pays and preaches: every AI character of another faith whose resistance roll fails takes the actor's faith. Human players are skipped. Code 0x10 tells the AI caller the action was carried out.",
-      "src": "gm_HandleBekehren.c:65"
+      "src": "gm_HandleBekehren.c:66"
     },
     {
       "from": "branch",
@@ -176,7 +176,7 @@
         "d2_GetWindowListItem"
       ],
       "doc": "The player sees a confirmation form whose text 0x1de1 names the price.",
-      "src": "gm_HandleBekehren.c:98"
+      "src": "gm_HandleBekehren.c:99"
     },
     {
       "from": "dialog",
@@ -200,7 +200,7 @@
         "d2_ShowModalMessageBox"
       ],
       "doc": "The player confirms and can pay: money and 6 action points are spent, characters who fail the roll take the player's faith and message 0x1de2 reports how many converted.",
-      "src": "gm_HandleBekehren.c:108"
+      "src": "gm_HandleBekehren.c:109"
     },
     {
       "from": "dialog",
@@ -213,21 +213,21 @@
         "d2_ShowModalMessageBox"
       ],
       "doc": "The player confirms but has fewer than 6 action points or not enough money: a message box says so (text 0x74 or 0x75), nothing is spent and the form stays open.",
-      "src": "gm_HandleBekehren.c:112"
+      "src": "gm_HandleBekehren.c:113"
     },
     {
       "from": "dialog",
       "to": "closed",
       "event": "cancel",
       "doc": "The player backs out with the cancel button. Nothing is spent.",
-      "src": "gm_HandleBekehren.c:133"
+      "src": "gm_HandleBekehren.c:134"
     },
     {
       "from": "dialog",
       "to": "closed",
       "event": "right-click",
       "doc": "A right click closes the dialog like cancel. Nothing is spent.",
-      "src": "gm_HandleBekehren.c:137"
+      "src": "gm_HandleBekehren.c:138"
     },
     {
       "from": "closed",
@@ -239,11 +239,11 @@
         "d2_DestroyForm"
       ],
       "doc": "The form is removed and the privilege handler learns whether the action was carried out.",
-      "src": "gm_HandleBekehren.c:141"
+      "src": "gm_HandleBekehren.c:142"
     }
   ],
   "notes": [
-    "The player path does not exclude kinds 6 and 7 from conversion (gm_HandleBekehren.c:118), the NPC path does (line 68).",
+    "The player path does not exclude kinds 6 and 7 from conversion (gm_HandleBekehren.c:119), the NPC path does (line 68).",
     "Both paths loop over all 768 entity slots and only touch kinds below 10."
   ]
 }

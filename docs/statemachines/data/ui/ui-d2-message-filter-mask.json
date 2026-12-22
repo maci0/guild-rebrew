@@ -144,7 +144,7 @@
       "to": "apply",
       "event": "set",
       "doc": "The dialog reports one check box state for a message type.",
-      "src": "d2_ToggleMessageFilterFlag.c:6"
+      "src": "d2_ToggleMessageFilterFlag.c:7"
     },
     {
       "from": "apply",
@@ -154,13 +154,13 @@
         "mask = on ? (mask | (1 << (id - 0x605))) : (mask & ~(1 << (id - 0x605)))"
       ],
       "doc": "The id is one of the nine known types: its bit is set when the box is ticked and cleared otherwise.",
-      "src": "d2_ToggleMessageFilterFlag.c:7"
+      "src": "d2_ToggleMessageFilterFlag.c:8"
     },
     {
       "from": "apply",
       "to": "idle",
       "doc": "The id is none of the nine message types that can be filtered, so no setting changes.",
-      "src": "d2_ToggleMessageFilterFlag.c:79"
+      "src": "d2_ToggleMessageFilterFlag.c:80"
     },
     {
       "from": "idle",
@@ -180,7 +180,7 @@
         "mask = ini_value"
       ],
       "doc": "The saved filter settings replace the whole mask, 0 (no type set) when the ini has no entry.",
-      "src": "main_LoadMessageFilterMask.c:30"
+      "src": "main_LoadMessageFilterMask.c:31"
     },
     {
       "from": "idle",

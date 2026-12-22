@@ -128,7 +128,7 @@
       "from": "idle",
       "to": "check",
       "event": "enqueue",
-      "src": "cm_EnqueueClientPacket.c:32",
+      "src": "cm_EnqueueClientPacket.c:33",
       "doc": "Game code hands in a filled command packet."
     },
     {
@@ -138,7 +138,7 @@
       "actions": [
         "ret = -1"
       ],
-      "src": "cm_EnqueueClientPacket.c:33",
+      "src": "cm_EnqueueClientPacket.c:34",
       "doc": "The connection is already lost, so no further requests are accepted."
     },
     {
@@ -148,8 +148,8 @@
       "actions": [
         "ret = -1"
       ],
-      "doc": "The place this request would take still holds an older packet that has not left yet. The ring of 0x8000 places has wrapped onto unsent data. Also cm_EnqueueClientPacket.c:43 for a slot still in the outgoing list.",
-      "src": "cm_EnqueueClientPacket.c:39"
+      "doc": "The place this request would take still holds an older packet that has not left yet. The ring of 0x8000 places has wrapped onto unsent data. Also cm_EnqueueClientPacket.c:44 for a slot still in the outgoing list.",
+      "src": "cm_EnqueueClientPacket.c:40"
     },
     {
       "from": "check",
@@ -162,7 +162,7 @@
       "calls": [
         "ahm_GetCommandPayloadSize"
       ],
-      "src": "cm_EnqueueClientPacket.c:46",
+      "src": "cm_EnqueueClientPacket.c:47",
       "doc": "The request gets the next command number, and its handle is marked pending so the caller can wait for the outcome."
     },
     {
@@ -175,34 +175,34 @@
       "calls": [
         "cm_FlushPendingDataPackets"
       ],
-      "src": "cm_EnqueueClientPacket.c:72",
+      "src": "cm_EnqueueClientPacket.c:73",
       "doc": "An attachment was staged before this call. It is cut into pieces and sent right behind the request."
     },
     {
       "from": "stored",
       "to": "queued",
-      "src": "cm_EnqueueClientPacket.c:74",
+      "src": "cm_EnqueueClientPacket.c:75",
       "doc": "A request without attachment is complete as it is."
     },
     {
       "from": "rejected",
       "to": "idle",
       "event": "return",
-      "src": "cm_EnqueueClientPacket.c:33",
+      "src": "cm_EnqueueClientPacket.c:34",
       "doc": "The caller is told the request was refused."
     },
     {
       "from": "queued",
       "to": "idle",
       "event": "return",
-      "src": "cm_EnqueueClientPacket.c:74",
+      "src": "cm_EnqueueClientPacket.c:75",
       "doc": "The caller receives the handle of the request."
     },
     {
       "from": "queued-with-fragments",
       "to": "idle",
       "event": "return",
-      "src": "cm_EnqueueClientPacket.c:74",
+      "src": "cm_EnqueueClientPacket.c:75",
       "doc": "The caller receives the handle. The pieces of the attachment have handles of their own."
     }
   ],

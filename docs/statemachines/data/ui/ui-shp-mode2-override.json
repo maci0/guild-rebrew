@@ -94,7 +94,7 @@
         "ret = 0",
         "mode = origMode"
       ],
-      "src": "shp_ShowShapeFromBankMode2.c:42",
+      "src": "shp_ShowShapeFromBankMode2.c:43",
       "doc": "There is no shape bank, so nothing is drawn. Returns 0."
     },
     {
@@ -110,7 +110,7 @@
         "sprintf"
       ],
       "doc": "An error text with the bank name is formatted and dropped.",
-      "src": "shp_ShowShapeFromBankMode2.c:45"
+      "src": "shp_ShowShapeFromBankMode2.c:46"
     },
     {
       "from": "idle",
@@ -124,7 +124,7 @@
         "d2_BlitShape"
       ],
       "doc": "The shape is found through the offset table at bank +0x45 + idx * 4.",
-      "src": "shp_ShowShapeFromBankMode2.c:59"
+      "src": "shp_ShowShapeFromBankMode2.c:60"
     },
     {
       "from": "forced",
@@ -133,7 +133,7 @@
         "mode = saved",
         "ret = 1"
       ],
-      "src": "shp_ShowShapeFromBankMode2.c:63",
+      "src": "shp_ShowShapeFromBankMode2.c:64",
       "doc": "The shape is drawn and gets its own mode back, so later draws look normal. The saved mode byte is written back and the call returns 1."
     }
   ],

@@ -108,7 +108,7 @@
         "main_RunFrameLoop"
       ],
       "doc": "The game starts leaving the 3D view. The screen fades to black while frames keep running without hotkeys.",
-      "src": "d2_RunTownViewFadeIn.c:20"
+      "src": "d2_RunTownViewFadeIn.c:21"
     },
     {
       "from": "fading-to-town",
@@ -127,7 +127,7 @@
         "d2_CreateOverlaySprite"
       ],
       "doc": "The dirty rectangle is set to the whole screen.",
-      "src": "d2_RunTownViewFadeIn.c:24"
+      "src": "d2_RunTownViewFadeIn.c:25"
     },
     {
       "from": "town-view",
@@ -138,7 +138,7 @@
         "main_RunFrameLoop"
       ],
       "doc": "The options menu loop has ended. The screen fades to black again.",
-      "src": "d2_RunTownViewReturn.c:19"
+      "src": "d2_RunTownViewReturn.c:20"
     },
     {
       "from": "fading-to-hud",
@@ -153,7 +153,7 @@
         "d2_FreeOverlaySprite"
       ],
       "doc": "The game is shutting down during the fade, so the HUD is not restored and rendering is skipped for six frames.",
-      "src": "d2_RunTownViewReturn.c:24"
+      "src": "d2_RunTownViewReturn.c:25"
     },
     {
       "from": "fading-to-hud",
@@ -171,7 +171,7 @@
         "d2_CreateOverlaySprite"
       ],
       "doc": "The dirty rectangle is set to the 3D viewport.",
-      "src": "d2_RunTownViewReturn.c:31"
+      "src": "d2_RunTownViewReturn.c:32"
     }
   ],
   "notes": [

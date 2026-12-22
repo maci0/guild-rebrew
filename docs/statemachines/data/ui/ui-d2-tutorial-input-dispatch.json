@@ -212,7 +212,7 @@
         "ticks++"
       ],
       "doc": "The step has its own input handler, which receives the four arguments and decides by itself.",
-      "src": "d2_DispatchTutorialInput.c:65"
+      "src": "d2_DispatchTutorialInput.c:66"
     },
     {
       "from": "w4",
@@ -223,7 +223,7 @@
         "done = 1"
       ],
       "doc": "A timed step (expected key 3) has waited long enough. The tutorial advances to the step's follow up state by itself.",
-      "src": "d2_DispatchTutorialInput.c:71"
+      "src": "d2_DispatchTutorialInput.c:72"
     },
     {
       "from": "w4",
@@ -231,7 +231,7 @@
       "event": "input",
       "guard": "active && cfg_kind != 2 && key_is_timer",
       "doc": "A timed step that has not waited long enough ignores all input.",
-      "src": "d2_DispatchTutorialInput.c:77"
+      "src": "d2_DispatchTutorialInput.c:78"
     },
     {
       "from": "w4",
@@ -242,7 +242,7 @@
         "ticks++"
       ],
       "doc": "The player did what the step asked for. The tutorial moves to the step's follow up state.",
-      "src": "d2_DispatchTutorialInput.c:83"
+      "src": "d2_DispatchTutorialInput.c:84"
     },
     {
       "from": "w4",
@@ -253,7 +253,7 @@
         "ticks++"
       ],
       "doc": "The expected input arrived with a nonzero third argument, which sends the step to state 0xb instead. The meaning of that argument is unknown.",
-      "src": "d2_DispatchTutorialInput.c:86"
+      "src": "d2_DispatchTutorialInput.c:87"
     },
     {
       "from": "w4",
@@ -264,7 +264,7 @@
         "ticks++"
       ],
       "doc": "Some other input. It is only counted.",
-      "src": "d2_DispatchTutorialInput.c:79"
+      "src": "d2_DispatchTutorialInput.c:80"
     },
     {
       "from": "w10",
@@ -275,7 +275,7 @@
         "ticks++"
       ],
       "doc": "The step has its own input handler, which receives the four arguments and decides by itself.",
-      "src": "d2_DispatchTutorialInput.c:65"
+      "src": "d2_DispatchTutorialInput.c:66"
     },
     {
       "from": "w10",
@@ -286,7 +286,7 @@
         "done = 1"
       ],
       "doc": "A timed step (expected key 3) has waited long enough. The tutorial advances to the step's follow up state by itself.",
-      "src": "d2_DispatchTutorialInput.c:71"
+      "src": "d2_DispatchTutorialInput.c:72"
     },
     {
       "from": "w10",
@@ -294,7 +294,7 @@
       "event": "input",
       "guard": "active && cfg_kind != 2 && key_is_timer",
       "doc": "A timed step that has not waited long enough ignores all input.",
-      "src": "d2_DispatchTutorialInput.c:77"
+      "src": "d2_DispatchTutorialInput.c:78"
     },
     {
       "from": "w10",
@@ -305,7 +305,7 @@
         "ticks++"
       ],
       "doc": "The player did what the step asked for. The tutorial moves to the step's follow up state.",
-      "src": "d2_DispatchTutorialInput.c:83"
+      "src": "d2_DispatchTutorialInput.c:84"
     },
     {
       "from": "w10",
@@ -316,7 +316,7 @@
         "ticks++"
       ],
       "doc": "The expected input arrived with a nonzero third argument, which sends the step to state 0xb instead. The meaning of that argument is unknown.",
-      "src": "d2_DispatchTutorialInput.c:86"
+      "src": "d2_DispatchTutorialInput.c:87"
     },
     {
       "from": "w10",
@@ -327,7 +327,7 @@
         "ticks++"
       ],
       "doc": "Some other input. It is only counted.",
-      "src": "d2_DispatchTutorialInput.c:79"
+      "src": "d2_DispatchTutorialInput.c:80"
     },
     {
       "from": "w4",
@@ -335,7 +335,7 @@
       "event": "input",
       "guard": "active && cfg_kind == 2 && has_callback",
       "doc": "The step has its own input handler, which receives the arguments.",
-      "src": "d2_DispatchTutorialInput.c:96"
+      "src": "d2_DispatchTutorialInput.c:97"
     },
     {
       "from": "w4",
@@ -347,7 +347,7 @@
         "ticks++"
       ],
       "doc": "The player started the action the tutorial step asks for, so the step goes on. This is a mode 1 step; a nonzero second argument is remembered for it.",
-      "src": "d2_DispatchTutorialInput.c:102"
+      "src": "d2_DispatchTutorialInput.c:103"
     },
     {
       "from": "w4",
@@ -362,7 +362,7 @@
         "d2_UpdateTutorialArrow"
       ],
       "doc": "The player undid or closed the expected action, so the step waits for it again. This is a mode 1 step; the prompt is hidden and the arrow is updated.",
-      "src": "d2_DispatchTutorialInput.c:110"
+      "src": "d2_DispatchTutorialInput.c:111"
     },
     {
       "from": "w4",
@@ -373,7 +373,7 @@
         "ticks++"
       ],
       "doc": "The player did something the tutorial step did not ask for, so the step keeps waiting. This is a mode 1 step; the input is only counted.",
-      "src": "d2_DispatchTutorialInput.c:116"
+      "src": "d2_DispatchTutorialInput.c:117"
     },
     {
       "from": "w9",
@@ -381,7 +381,7 @@
       "event": "input",
       "guard": "active && cfg_kind == 2 && has_callback",
       "doc": "The step has its own input handler, which receives the arguments.",
-      "src": "d2_DispatchTutorialInput.c:96"
+      "src": "d2_DispatchTutorialInput.c:97"
     },
     {
       "from": "w9",
@@ -393,7 +393,7 @@
         "ticks++"
       ],
       "doc": "The player started the action the tutorial step asks for while the step was in state 9, so the step goes on. This is a mode 1 step; a nonzero second argument is remembered for it.",
-      "src": "d2_DispatchTutorialInput.c:102"
+      "src": "d2_DispatchTutorialInput.c:103"
     },
     {
       "from": "w9",
@@ -408,7 +408,7 @@
         "d2_UpdateTutorialArrow"
       ],
       "doc": "The player undid or closed the expected action while the step was in state 9, so the step waits for it again. This is a mode 1 step; the prompt is hidden and the arrow is updated.",
-      "src": "d2_DispatchTutorialInput.c:110"
+      "src": "d2_DispatchTutorialInput.c:111"
     },
     {
       "from": "w9",
@@ -419,7 +419,7 @@
         "ticks++"
       ],
       "doc": "The player did something the tutorial step did not ask for, so the step stays in state 9. This is a mode 1 step; the input is only counted.",
-      "src": "d2_DispatchTutorialInput.c:116"
+      "src": "d2_DispatchTutorialInput.c:117"
     },
     {
       "from": "w10",
@@ -427,7 +427,7 @@
       "event": "input",
       "guard": "active && cfg_kind == 2 && has_callback",
       "doc": "The step has its own input handler, which receives the arguments.",
-      "src": "d2_DispatchTutorialInput.c:96"
+      "src": "d2_DispatchTutorialInput.c:97"
     },
     {
       "from": "w10",
@@ -439,7 +439,7 @@
         "ticks++"
       ],
       "doc": "The player started the action the tutorial step asks for while the step was in state 10, so the step goes on. This is a mode 1 step; a nonzero second argument is remembered for it.",
-      "src": "d2_DispatchTutorialInput.c:102"
+      "src": "d2_DispatchTutorialInput.c:103"
     },
     {
       "from": "w10",
@@ -454,7 +454,7 @@
         "d2_UpdateTutorialArrow"
       ],
       "doc": "The player undid or closed the expected action while the step was in state 10, so the step waits for it again. This is a mode 1 step; the prompt is hidden and the arrow is updated.",
-      "src": "d2_DispatchTutorialInput.c:110"
+      "src": "d2_DispatchTutorialInput.c:111"
     },
     {
       "from": "w10",
@@ -465,7 +465,7 @@
         "ticks++"
       ],
       "doc": "The player did something the tutorial step did not ask for, so the step stays in state 10. This is a mode 1 step; the input is only counted.",
-      "src": "d2_DispatchTutorialInput.c:116"
+      "src": "d2_DispatchTutorialInput.c:117"
     },
     {
       "from": "w9",
@@ -476,7 +476,7 @@
         "ticks++"
       ],
       "doc": "The player used the alternative input of the tutorial step while the requested window was open. This is a mode 3 step; a close now finishes it.",
-      "src": "d2_DispatchTutorialInput.c:125"
+      "src": "d2_DispatchTutorialInput.c:126"
     },
     {
       "from": "w9",
@@ -491,7 +491,7 @@
         "d2_UpdateTutorialArrow"
       ],
       "doc": "The player closed the window the tutorial had asked for before using the alternative input, so the step waits for it again. This is a mode 3 step; the prompt is hidden and the arrow is updated.",
-      "src": "d2_DispatchTutorialInput.c:134"
+      "src": "d2_DispatchTutorialInput.c:135"
     },
     {
       "from": "w10",
@@ -502,7 +502,7 @@
         "ticks++"
       ],
       "doc": "The player used the alternative input and then closed the window, so the tutorial step is done. This is a mode 3 step; it reaches state 0xb.",
-      "src": "d2_DispatchTutorialInput.c:147"
+      "src": "d2_DispatchTutorialInput.c:148"
     },
     {
       "from": "w4",
@@ -513,7 +513,7 @@
         "ticks++"
       ],
       "doc": "The player opened the window the tutorial step asked for. This is a mode 3 step; it now waits for the close.",
-      "src": "d2_DispatchTutorialInput.c:155"
+      "src": "d2_DispatchTutorialInput.c:156"
     },
     {
       "from": "w4",
@@ -524,7 +524,7 @@
         "ticks++"
       ],
       "doc": "Input that fits no rule of the step is only counted.",
-      "src": "d2_DispatchTutorialInput.c:160"
+      "src": "d2_DispatchTutorialInput.c:161"
     },
     {
       "from": "w9",
@@ -535,7 +535,7 @@
         "ticks++"
       ],
       "doc": "Input that fits no rule of the step is only counted.",
-      "src": "d2_DispatchTutorialInput.c:160"
+      "src": "d2_DispatchTutorialInput.c:161"
     },
     {
       "from": "w10",
@@ -546,28 +546,28 @@
         "ticks++"
       ],
       "doc": "Input that fits no rule of the step is only counted.",
-      "src": "d2_DispatchTutorialInput.c:160"
+      "src": "d2_DispatchTutorialInput.c:161"
     },
     {
       "from": "w5",
       "to": "w5",
       "event": "input",
       "doc": "In this state the dispatcher ignores input. d2_StepTutorialStateMachine moves the step on.",
-      "src": "d2_DispatchTutorialInput.c:62"
+      "src": "d2_DispatchTutorialInput.c:63"
     },
     {
       "from": "w11",
       "to": "w11",
       "event": "input",
       "doc": "In this state the dispatcher ignores input. d2_StepTutorialStateMachine moves the step on.",
-      "src": "d2_DispatchTutorialInput.c:62"
+      "src": "d2_DispatchTutorialInput.c:63"
     },
     {
       "from": "wnext",
       "to": "wnext",
       "event": "input",
       "doc": "In this state the dispatcher ignores input. d2_StepTutorialStateMachine moves the step on.",
-      "src": "d2_DispatchTutorialInput.c:62"
+      "src": "d2_DispatchTutorialInput.c:63"
     },
     {
       "from": "w9",
@@ -575,7 +575,7 @@
       "event": "input",
       "guard": "active && cfg_kind != 2",
       "doc": "The step in state 9 is of another kind, so the player's input is ignored. State 9 accepts input only for steps of kind 2.",
-      "src": "d2_DispatchTutorialInput.c:62"
+      "src": "d2_DispatchTutorialInput.c:63"
     },
     {
       "from": "w4",
@@ -585,7 +585,7 @@
         "allow = (!active) ? 1 : (paused ? 0 : (has_filter ? filter_result : 1))"
       ],
       "doc": "Game code asks whether an action is allowed during the tutorial. Without a tutorial or a filter it is allowed, while the timer is paused it is refused, otherwise the step's filter decides.",
-      "src": "d2_DispatchTutorialEvent.c:26"
+      "src": "d2_DispatchTutorialEvent.c:27"
     },
     {
       "from": "w5",
@@ -595,7 +595,7 @@
         "allow = (!active) ? 1 : (paused ? 0 : (has_filter ? filter_result : 1))"
       ],
       "doc": "Game code asks whether an action is allowed during the tutorial. Without a tutorial or a filter it is allowed, while the timer is paused it is refused, otherwise the step's filter decides.",
-      "src": "d2_DispatchTutorialEvent.c:26"
+      "src": "d2_DispatchTutorialEvent.c:27"
     },
     {
       "from": "w9",
@@ -605,7 +605,7 @@
         "allow = (!active) ? 1 : (paused ? 0 : (has_filter ? filter_result : 1))"
       ],
       "doc": "Game code asks whether an action is allowed during the tutorial. Without a tutorial or a filter it is allowed, while the timer is paused it is refused, otherwise the step's filter decides.",
-      "src": "d2_DispatchTutorialEvent.c:26"
+      "src": "d2_DispatchTutorialEvent.c:27"
     },
     {
       "from": "w10",
@@ -615,7 +615,7 @@
         "allow = (!active) ? 1 : (paused ? 0 : (has_filter ? filter_result : 1))"
       ],
       "doc": "Game code asks whether an action is allowed during the tutorial. Without a tutorial or a filter it is allowed, while the timer is paused it is refused, otherwise the step's filter decides.",
-      "src": "d2_DispatchTutorialEvent.c:26"
+      "src": "d2_DispatchTutorialEvent.c:27"
     },
     {
       "from": "w11",
@@ -625,7 +625,7 @@
         "allow = (!active) ? 1 : (paused ? 0 : (has_filter ? filter_result : 1))"
       ],
       "doc": "Game code asks whether an action is allowed during the tutorial. Without a tutorial or a filter it is allowed, while the timer is paused it is refused, otherwise the step's filter decides.",
-      "src": "d2_DispatchTutorialEvent.c:26"
+      "src": "d2_DispatchTutorialEvent.c:27"
     },
     {
       "from": "wnext",
@@ -635,7 +635,7 @@
         "allow = (!active) ? 1 : (paused ? 0 : (has_filter ? filter_result : 1))"
       ],
       "doc": "Game code asks whether an action is allowed during the tutorial. Without a tutorial or a filter it is allowed, while the timer is paused it is refused, otherwise the step's filter decides.",
-      "src": "d2_DispatchTutorialEvent.c:26"
+      "src": "d2_DispatchTutorialEvent.c:27"
     }
   ],
   "notes": [

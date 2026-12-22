@@ -122,7 +122,7 @@
         "count = 0"
       ],
       "doc": "The bank is allocated with 0x308 bytes per entry and the count is cleared.",
-      "src": "d3_InitTextureStorage.c:30"
+      "src": "d3_InitTextureStorage.c:31"
     },
     {
       "from": "partial",
@@ -132,7 +132,7 @@
         "count = 0"
       ],
       "doc": "Storage is set up again and the count is cleared.",
-      "src": "d3_InitTextureStorage.c:30"
+      "src": "d3_InitTextureStorage.c:31"
     },
     {
       "from": "full",
@@ -142,7 +142,7 @@
         "count = 0"
       ],
       "doc": "Storage is set up again and the count is cleared.",
-      "src": "d3_InitTextureStorage.c:30"
+      "src": "d3_InitTextureStorage.c:31"
     },
     {
       "from": "empty",
@@ -190,7 +190,7 @@
       "guard": "too_many",
       "returns": "0",
       "doc": "The pool is full and the early check fails, so the texture gets no palette.",
-      "src": "d3_LerpRangeInt.c:84"
+      "src": "d3_LerpRangeInt.c:87"
     },
     {
       "from": "full",
@@ -222,13 +222,13 @@
       "to": "full",
       "guard": "count == capacity",
       "doc": "The last entry of the bank was opened.",
-      "src": "d3_LerpRangeInt.c:137"
+      "src": "d3_LerpRangeInt.c:140"
     },
     {
       "from": "opened",
       "to": "partial",
       "doc": "Entries remain for later textures.",
-      "src": "d3_LerpRangeInt.c:137"
+      "src": "d3_LerpRangeInt.c:140"
     },
     {
       "from": "partial",
@@ -238,7 +238,7 @@
         "count = 0"
       ],
       "doc": "Each entry's shade table is freed, then the bank, and the count is reset.",
-      "src": "d3_ReleaseAllRenderTextures.c:29"
+      "src": "d3_ReleaseAllRenderTextures.c:30"
     },
     {
       "from": "full",
@@ -248,11 +248,11 @@
         "count = 0"
       ],
       "doc": "Each entry's shade table is freed, then the bank, and the count is reset.",
-      "src": "d3_ReleaseAllRenderTextures.c:29"
+      "src": "d3_ReleaseAllRenderTextures.c:30"
     }
   ],
   "notes": [
-    "The full check (d3_LerpRangeInt.c:82) reads the free count of entry[count], the first entry not yet opened, not of an open entry. When it passes on a full pool and no open entry fits, the code opens entry[capacity], one past the bank. The native code (0x0045ff60) does the same.",
+    "The full check (d3_LerpRangeInt.c:85) reads the free count of entry[count], the first entry not yet opened, not of an open entry. When it passes on a full pool and no open entry fits, the code opens entry[capacity], one past the bank. The native code (0x0045ff60) does the same.",
     "The search counts matches over every pair of texture color and entry color, so duplicate colors in the entry raise the match count.",
     "d3_AddPaletteColor stores the packed color and 63 shade levels (lerp from black) for each new color and decrements the free count at entry+0x304.",
     "d3_AllocateTexturePalette and d3_AddPaletteColor were read from native code (0x0045ff60, 0x0045fe00); both follow the C bodies."

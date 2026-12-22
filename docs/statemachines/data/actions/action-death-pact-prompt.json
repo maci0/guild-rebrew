@@ -142,7 +142,7 @@
     {
       "id": "tick",
       "label": "he_HandleDeathPactPrompt()",
-      "doc": "One dispatch from he_RunQueuedActions (he_RunQueuedActions.c:17), which steps every record in he_ActiveActions regardless of the due time."
+      "doc": "One dispatch from he_RunQueuedActions (he_RunQueuedActions.c:18), which steps every record in he_ActiveActions regardless of the due time."
     },
     {
       "id": "cancel",
@@ -214,14 +214,14 @@
       "from": "s0",
       "to": "sm2",
       "event": "cancel",
-      "src": "he_CancelInvalidBuildingAction.c:74",
+      "src": "he_CancelInvalidBuildingAction.c:75",
       "doc": "The owner of the action no longer exists, so the framework marks the action as cancelled. Kind 0x8b is not checked for a dead owner."
     },
     {
       "from": "s1",
       "to": "sm2",
       "event": "cancel",
-      "src": "he_CancelInvalidBuildingAction.c:74",
+      "src": "he_CancelInvalidBuildingAction.c:75",
       "doc": "The owner of the action no longer exists, so the framework marks the action as cancelled. Kind 0x8b is not checked for a dead owner."
     },
     {
@@ -236,7 +236,7 @@
         "he_FreeAction"
       ],
       "doc": "The demand is withdrawn and disappears from the screen. Closes the popup if +0x74 is set, then frees the record.",
-      "src": "he_HandleDeathPactPrompt.c:46"
+      "src": "he_HandleDeathPactPrompt.c:47"
     },
     {
       "from": "s0",
@@ -250,7 +250,7 @@
         "he_FreeAction"
       ],
       "doc": "The collector no longer exists or the player has already paid a pact, so the question is withdrawn: the handler writes -2 and frees the record in the same call.",
-      "src": "he_HandleDeathPactPrompt.c:43"
+      "src": "he_HandleDeathPactPrompt.c:44"
     },
     {
       "from": "s0",
@@ -264,7 +264,7 @@
         "d2_CreateActionPopupSlot",
         "he_FreeAction"
       ],
-      "src": "he_HandleDeathPactPrompt.c:59",
+      "src": "he_HandleDeathPactPrompt.c:60",
       "doc": "No popup slot could be created for the demand, so the record is freed without asking."
     },
     {
@@ -279,7 +279,7 @@
         "d3snd_QueueSound"
       ],
       "doc": "Opens the popup with text 0x40fd (collector, amount at +0xb8) and plays NACHRICHTEN_FRIEDHOF_09.",
-      "src": "he_HandleDeathPactPrompt.c:67"
+      "src": "he_HandleDeathPactPrompt.c:68"
     },
     {
       "from": "s1",
@@ -293,7 +293,7 @@
         "d2_CloseActionPopup",
         "he_FreeAction"
       ],
-      "src": "he_HandleDeathPactPrompt.c:43",
+      "src": "he_HandleDeathPactPrompt.c:44",
       "doc": "The collector vanished or the pact got paid elsewhere while the popup was open; the popup is closed without an answer."
     },
     {
@@ -309,7 +309,7 @@
         "d2_CloseActionPopup",
         "he_FreeAction"
       ],
-      "src": "he_HandleDeathPactPrompt.c:70",
+      "src": "he_HandleDeathPactPrompt.c:71",
       "doc": "The player did not answer in time. This counts as a refusal and the collector's owner is told so."
     },
     {
@@ -318,7 +318,7 @@
       "event": "tick",
       "guard": "popup_lost",
       "doc": "The popup slot is gone; state 0 recreates it on the next tick.",
-      "src": "he_HandleDeathPactPrompt.c:77"
+      "src": "he_HandleDeathPactPrompt.c:78"
     },
     {
       "from": "s1",
@@ -326,7 +326,7 @@
       "event": "tick",
       "guard": "!prompt_active || button == -1",
       "doc": "The player has not decided yet, or another popup is active. The demand stays open.",
-      "src": "he_HandleDeathPactPrompt.c:80"
+      "src": "he_HandleDeathPactPrompt.c:81"
     },
     {
       "from": "s1",
@@ -342,7 +342,7 @@
         "he_FreeAction"
       ],
       "doc": "The player pays and will not be asked for a pact again. cm_RequestTransferCurrencyNoKill pays the amount, cm_RequestChangeBits sets flag bit 0x1 of the payer's byte +0x1cc, message 0x40fe is posted.",
-      "src": "he_HandleDeathPactPrompt.c:83"
+      "src": "he_HandleDeathPactPrompt.c:84"
     },
     {
       "from": "s1",
@@ -358,14 +358,14 @@
         "he_FreeAction"
       ],
       "doc": "The player refuses and pays nothing. Message 0x40ff reports the refusal.",
-      "src": "he_HandleDeathPactPrompt.c:89"
+      "src": "he_HandleDeathPactPrompt.c:90"
     },
     {
       "from": "s1",
       "to": "s1",
       "event": "tick",
       "doc": "Any other button value is ignored.",
-      "src": "he_HandleDeathPactPrompt.c:94"
+      "src": "he_HandleDeathPactPrompt.c:95"
     }
   ],
   "notes": [

@@ -141,20 +141,20 @@
         "gestation = 0"
       ],
       "doc": "A couple starts trying for a child, with no chance built up yet. action_state = 0, +0xac = 0.",
-      "src": "he_InitAction0x5d.c:6"
+      "src": "he_InitAction0x5d.c:7"
     },
     {
       "from": "*",
       "to": "sm2",
       "event": "cancel",
-      "src": "he_CancelInvalidBuildingAction.c:74",
+      "src": "he_CancelInvalidBuildingAction.c:75",
       "doc": "The owner entity of the action no longer exists or was replaced. The framework marks the record so the handler removes it on this dispatch. Kind 0x5d is not checked for a dead owner."
     },
     {
       "from": "*",
       "to": "sm1",
       "event": "abort",
-      "src": "command.c:5567",
+      "src": "command.c:5575",
       "doc": "Another part of the game cancels this action. The handler sees the cancel value on its next dispatch."
     },
     {

@@ -110,7 +110,7 @@
       "calls": [
         "d2_DestroyForm"
       ],
-      "src": "d2_RunTheatreCutscenePicker.c:57",
+      "src": "d2_RunTheatreCutscenePicker.c:56",
       "doc": "The tester right clicks to close the list."
     },
     {
@@ -124,7 +124,7 @@
       "calls": [
         "cut_ExecuteCutscene"
       ],
-      "src": "d2_RunTheatreCutscenePicker.c:106",
+      "src": "d2_RunTheatreCutscenePicker.c:105",
       "doc": "Plays the wedding cutscene with the player."
     },
     {
@@ -138,7 +138,7 @@
       "calls": [
         "cut_ExecuteCutscene"
       ],
-      "src": "d2_RunTheatreCutscenePicker.c:127",
+      "src": "d2_RunTheatreCutscenePicker.c:126",
       "doc": "Plays the death cutscene of the player character."
     },
     {
@@ -152,7 +152,7 @@
       "calls": [
         "cut_ExecuteCutscene"
       ],
-      "src": "d2_RunTheatreCutscenePicker.c:118",
+      "src": "d2_RunTheatreCutscenePicker.c:117",
       "doc": "Plays the bankruptcy cutscene."
     },
     {
@@ -166,7 +166,7 @@
       "calls": [
         "cm_EnqueueStagedPacket"
       ],
-      "src": "d2_RunTheatreCutscenePicker.c:63",
+      "src": "d2_RunTheatreCutscenePicker.c:62",
       "doc": "Schedules a public execution scene half an hour ahead."
     },
     {
@@ -180,7 +180,7 @@
       "calls": [
         "cm_EnqueueStagedPacket"
       ],
-      "src": "d2_RunTheatreCutscenePicker.c:150",
+      "src": "d2_RunTheatreCutscenePicker.c:149",
       "doc": "Schedules a lease auction for a random free business half an hour ahead."
     },
     {
@@ -194,7 +194,7 @@
       "calls": [
         "cut_ExecuteCutscene"
       ],
-      "src": "d2_RunTheatreCutscenePicker.c:137",
+      "src": "d2_RunTheatreCutscenePicker.c:136",
       "doc": "Plays the birth cutscene."
     },
     {
@@ -208,7 +208,7 @@
       "calls": [
         "cm_SendCopyEntityData"
       ],
-      "src": "d2_RunTheatreCutscenePicker.c:178",
+      "src": "d2_RunTheatreCutscenePicker.c:177",
       "doc": "Orders a plague outbreak in the town."
     },
     {
@@ -222,7 +222,7 @@
       "calls": [
         "cm_SendCopyEntityData"
       ],
-      "src": "d2_RunTheatreCutscenePicker.c:195",
+      "src": "d2_RunTheatreCutscenePicker.c:194",
       "doc": "Orders a fire in the town."
     },
     {
@@ -236,7 +236,7 @@
       "calls": [
         "cm_SendCopyEntityData"
       ],
-      "src": "d2_RunTheatreCutscenePicker.c:212",
+      "src": "d2_RunTheatreCutscenePicker.c:211",
       "doc": "Orders a storm over the town."
     },
     {
@@ -251,7 +251,7 @@
         "cm_EnqueueStagedPacket",
         "d2_DestroyForm"
       ],
-      "src": "d2_RunTheatreCutscenePicker.c:228",
+      "src": "d2_RunTheatreCutscenePicker.c:227",
       "doc": "Schedules a duel between the player and another character and closes the list."
     }
   ],

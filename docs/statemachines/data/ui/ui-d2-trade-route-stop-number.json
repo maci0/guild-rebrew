@@ -113,13 +113,13 @@
         "d2_SetElementImage"
       ],
       "doc": "The stop moved up or down in the route, so the badge gets its new number.",
-      "src": "d2_UpdateRoutePointImage.c:29"
+      "src": "d2_UpdateRoutePointImage.c:30"
     },
     {
       "from": "compare",
       "to": "current",
       "doc": "The number is still right and the picture is left alone.",
-      "src": "d2_UpdateRoutePointImage.c:29"
+      "src": "d2_UpdateRoutePointImage.c:30"
     }
   ],
   "notes": [

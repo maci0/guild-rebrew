@@ -133,7 +133,7 @@
       "to": "s1",
       "event": "tick",
       "doc": "The first scheduler call does no work; the search only starts counting from the second call.",
-      "src": "he_RunResourceSuchen.c:43"
+      "src": "he_RunResourceSuchen.c:42"
     },
     {
       "from": "s1",
@@ -144,7 +144,7 @@
         "he_FreeAction"
       ],
       "doc": "Both worker counts are 0: frees the record at once without releasing slots.",
-      "src": "he_RunResourceSuchen.c:126"
+      "src": "he_RunResourceSuchen.c:125"
     },
     {
       "from": "s1",
@@ -155,7 +155,7 @@
         "gm_CompareGameTime"
       ],
       "doc": "The workers are still searching. The due time is not reached.",
-      "src": "he_RunResourceSuchen.c:47"
+      "src": "he_RunResourceSuchen.c:46"
     },
     {
       "from": "s1",
@@ -166,7 +166,7 @@
         "gm_ResolveEntityById"
       ],
       "doc": "Building id at +0xac no longer resolves.",
-      "src": "he_RunResourceSuchen.c:52"
+      "src": "he_RunResourceSuchen.c:51"
     },
     {
       "from": "s1",
@@ -189,7 +189,7 @@
         "he_FreeAction"
       ],
       "doc": "Sells one unit of the found item out of the storage, sells 3 of every collected trade item whose ingredients are all present with at least 2 units, then credits (rand(v*30) + v*30) * (f_14 + f_18) units of the found item (v = prototype value_036) to the object at +0xb4 and shows text 0x1bb8.",
-      "src": "he_RunResourceSuchen.c:64"
+      "src": "he_RunResourceSuchen.c:63"
     },
     {
       "from": "s1",
@@ -204,7 +204,7 @@
         "he_FreeAction"
       ],
       "doc": "Nothing to find: releases the slots and frees the record without a message.",
-      "src": "he_RunResourceSuchen.c:117"
+      "src": "he_RunResourceSuchen.c:116"
     },
     {
       "from": "sm1",
@@ -218,26 +218,26 @@
         "he_FreeAction"
       ],
       "doc": "The search was broken off and the workers are free for other work. The action slot of every entity that points at this record is cleared, then the record is freed.",
-      "src": "he_RunResourceSuchen.c:129"
+      "src": "he_RunResourceSuchen.c:128"
     },
     {
       "from": "s0",
       "to": "sm1",
       "event": "cancel",
       "doc": "External write of -1 or -2 to action_state (not in this file).",
-      "src": "he_RunResourceSuchen.c:127"
+      "src": "he_RunResourceSuchen.c:126"
     },
     {
       "from": "s1",
       "to": "sm1",
       "event": "cancel",
       "doc": "External write of -1 or -2 to action_state (not in this file).",
-      "src": "he_RunResourceSuchen.c:127"
+      "src": "he_RunResourceSuchen.c:126"
     }
   ],
   "notes": [
     "The comment above he_RunResourceSuchen in the C file describes a message action; the body is the search action described here.",
-    "The storage object id at +0xb0 is resolved without a null check (he_RunResourceSuchen.c:55).",
+    "The storage object id at +0xb0 is resolved without a null check (he_RunResourceSuchen.c:54).",
     "The code that writes -2 into action_state is outside this function; the cancel event stands for it.",
     "The slot release loop walks gm_GameTime+0xa0 to gm_GameTime+0x654a0 in 0x21c byte steps, which is the entity slot table.",
     "he_StartResourceSuchen exists in GOLD (0x0056a600), GOLDTL and GOLDDETL (0x00558970). he_RunResourceSuchen has ADDRESS annotations for GOLDTL and GOLDDETL (0x005589e0); functions.tsv also lists GOLD 0x0056a670, status RELOC in all three."

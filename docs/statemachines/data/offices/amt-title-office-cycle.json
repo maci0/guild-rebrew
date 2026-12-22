@@ -230,14 +230,14 @@
         "amt_SendOfficeCommand"
       ],
       "doc": "Status 1 system command without a character empties the title slot. amt_ApplyOfficeAssignment clears the title bit of the old holder.",
-      "src": "amt_VacateSpecialOffice.c:26"
+      "src": "amt_VacateSpecialOffice.c:27"
     },
     {
       "from": "nominated",
       "to": "vacated",
       "event": "vacate",
       "doc": "The title slot is already empty or the year has no title, so nothing is removed.",
-      "src": "amt_VacateSpecialOffice.c:20"
+      "src": "amt_VacateSpecialOffice.c:21"
     },
     {
       "from": "vacated",
@@ -253,7 +253,7 @@
         "amt_SendSpecialOfficeSlot"
       ],
       "doc": "No ruler: the nomination bit is cleared on every nominee and index -1 is sent.",
-      "src": "amt_AssignSpecialOffices.c:131"
+      "src": "amt_AssignSpecialOffices.c:130"
     },
     {
       "from": "vacated",
@@ -272,7 +272,7 @@
         "amt_SendSpecialOfficeSlot"
       ],
       "doc": "The nominee with the highest score gets the title by a status 1 system command. If he has type 5, 6 or 7, message 0xa5 goes to him and to every player. The apply step clears the nomination bit on all characters.",
-      "src": "amt_AssignSpecialOffices.c:148"
+      "src": "amt_AssignSpecialOffices.c:147"
     },
     {
       "from": "vacated",
@@ -285,30 +285,30 @@
         "amt_SendSpecialOfficeSlot"
       ],
       "doc": "Nobody was nominated, so the title stays vacant and the selection is reset.",
-      "src": "amt_AssignSpecialOffices.c:177"
+      "src": "amt_AssignSpecialOffices.c:176"
     },
     {
       "from": "idle",
       "to": "idle",
       "event": "assign",
       "doc": "Index 3 or above, read as unsigned, returns at once. This covers -1.",
-      "src": "amt_AssignSpecialOffices.c:104"
+      "src": "amt_AssignSpecialOffices.c:103"
     },
     {
       "from": "idle",
       "to": "idle",
       "event": "vacate",
       "doc": "No title is selected this year, so the vacate step does nothing.",
-      "src": "amt_VacateSpecialOffice.c:20"
+      "src": "amt_VacateSpecialOffice.c:21"
     }
   ],
   "notes": [
     "Tables read from the GoldTL data at 0x00664e0c: title by year modulo 4 is 0x23, 0x24, 0x25 for 1, 2, 3. Required bits are 0x40, 0x80, 0x100 (top city office of groups 4, 5, 6). The excluded mask is 0x3e00 for all three. Nomination bits are 0x4000, 0x8000, 0x10000.",
-    "The index is not written directly. amt_SendSpecialOfficeSlot sends system message 0x14 and the command handler (command.c:5828) calls amt_SetSpecialOfficeIndex on every machine.",
+    "The index is not written directly. amt_SendSpecialOfficeSlot sends system message 0x14 and the command handler (command.c:5830) calls amt_SetSpecialOfficeIndex on every machine.",
     "he_RunSpecialOffices (actions slice) drives the cycle: its steps 0 and 1 handle the historical rulers, steps 2, 3, 4 call the three functions modelled here, with timed waits between them.",
     "amt_VacateSpecialOffice derives the title from the year again and does not read the selected index.",
     "amt_ScoreOfficeCandidate adds relation to the ruler times 0.01 (doubled in the assign step), 0.2 times (byte +0xd + 1), and for the held and the highest city office the average relation to the other holders of that group weighted by the office level divided by the level of role 0x1b.",
-    "amt_SelectedSpecialOfficeIdx (GoldTL 0x007728d0) is 0 in the executable image, but every game sets it before use: gm_LoadHistoricalTable writes -1 (gm_historical_table.c:26, 0x004acbcc), gm_FreeHistoricalTable writes -1 (0x004acf56), and ls_LoadHighOfficeTargets reads the saved value or writes -1 on a read error (ls_LoadHighOfficeTargets.c:29-33, 0x004adc02 and 0x004adc2b). The model therefore starts with -1.",
+    "amt_SelectedSpecialOfficeIdx (GoldTL 0x007728d0) is 0 in the executable image, but every game sets it before use: gm_LoadHistoricalTable writes -1 (gm_historical_table.c:24, 0x004acbcc), gm_FreeHistoricalTable writes -1 (0x004acf56), and ls_LoadHighOfficeTargets reads the saved value or writes -1 on a read error (ls_LoadHighOfficeTargets.c:30-34, 0x004adc02 and 0x004adc2b). The model therefore starts with -1.",
     "In the nominate step a missing ruler returns after the index was sent, so the index stays selected with no nominees until the assign step resets it."
   ]
 }

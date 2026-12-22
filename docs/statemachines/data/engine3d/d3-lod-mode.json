@@ -112,7 +112,7 @@
         "mode = 1"
       ],
       "doc": "The registry asks for distance based switching.",
-      "src": "d3_ReadRegistryConfig.c:96"
+      "src": "d3_ReadRegistryConfig.c:115"
     },
     {
       "from": "*",
@@ -123,7 +123,7 @@
         "mode = 2"
       ],
       "doc": "The registry asks for low detail models.",
-      "src": "d3_ReadRegistryConfig.c:99"
+      "src": "d3_ReadRegistryConfig.c:118"
     },
     {
       "from": "*",
@@ -134,7 +134,7 @@
         "mode = 4"
       ],
       "doc": "The registry asks for high detail models.",
-      "src": "d3_ReadRegistryConfig.c:102"
+      "src": "d3_ReadRegistryConfig.c:121"
     },
     {
       "from": "*",
@@ -150,7 +150,7 @@
         "d3_ReloadSceneResources"
       ],
       "doc": "The player chose the low model detail option. If that is a change, the world scene reloads its models.",
-      "src": "d3_ApplyGraphicsOptions.c:82"
+      "src": "d3_ApplyGraphicsOptions.c:75"
     },
     {
       "from": "*",
@@ -166,7 +166,7 @@
         "d3_ReloadSceneResources"
       ],
       "doc": "The player chose the high model detail option. If that is a change, the world scene reloads its models.",
-      "src": "d3_ApplyGraphicsOptions.c:85"
+      "src": "d3_ApplyGraphicsOptions.c:78"
     },
     {
       "from": "*",
@@ -181,13 +181,13 @@
         "d3_ReloadSceneResources"
       ],
       "doc": "Any other option value leaves the local default 0, which is stored like the others.",
-      "src": "d3_ApplyGraphicsOptions.c:87"
+      "src": "d3_ApplyGraphicsOptions.c:80"
     }
   ],
   "notes": [
     "The start value 2 comes from main_CreateGameWindowAndDevice.c:148 (seen by grep only; that file is not part of this slice part).",
     "A missing or unrecognized registry string leaves the mode unchanged. The registry values are only read when 'd3_registry_version' is 3.",
-    "Bit 0x80 of the mode is tested by d3_FormatModelVariantName.c:18; no writer of that bit was found in the files read here.",
+    "Bit 0x80 of the mode is tested by d3_FormatModelVariantName.c:19; no writer of that bit was found in the files read here.",
     "d3_ReadRegistryConfig has only a GOLDTL address."
   ]
 }

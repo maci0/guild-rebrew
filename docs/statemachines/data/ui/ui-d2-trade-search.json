@@ -132,14 +132,14 @@
         "good_count = level >= 2 ? 3 : 2"
       ],
       "doc": "The player opens the raw material search in a trade building. A building of level 2 or higher offers three goods, lower levels two.",
-      "src": "d2_OpenTradeSearch.c:79"
+      "src": "d2_OpenTradeSearch.c:80"
     },
     {
       "from": "check",
       "to": "closed",
       "guard": "owner_blocked",
       "doc": "The owner is blocked from giving orders in this building, so no dialog appears.",
-      "src": "d2_OpenTradeSearch.c:99"
+      "src": "d2_OpenTradeSearch.c:100"
     },
     {
       "from": "check",
@@ -151,7 +151,7 @@
         "d2_AddElementToWindow"
       ],
       "doc": "The dialog appears with one button per raw good, and the HUD switches to the player bar so workers can be selected.",
-      "src": "d2_OpenTradeSearch.c:121"
+      "src": "d2_OpenTradeSearch.c:122"
     },
     {
       "from": "open",
@@ -165,7 +165,7 @@
         "cm_SendCopyEntityData"
       ],
       "doc": "The player picks a good with workers selected. The search order is sent and the dialog waits for the server to accept it.",
-      "src": "d2_OpenTradeSearch.c:234"
+      "src": "d2_OpenTradeSearch.c:235"
     },
     {
       "from": "open",
@@ -179,7 +179,7 @@
         "sv_ClearObjectSelection"
       ],
       "doc": "The player picks a good without any worker selected. A message box says nobody is selected and the dialog stays open.",
-      "src": "d2_OpenTradeSearch.c:247"
+      "src": "d2_OpenTradeSearch.c:248"
     },
     {
       "from": "waiting",
@@ -189,7 +189,7 @@
         "sv_ClearObjectSelection"
       ],
       "doc": "The server processed the search order. The worker selection is cleared and the dialog takes input again.",
-      "src": "d2_OpenTradeSearch.c:238"
+      "src": "d2_OpenTradeSearch.c:239"
     },
     {
       "from": "open",
@@ -199,7 +199,7 @@
         "close_requested = 1"
       ],
       "doc": "The player right-clicks to dismiss the dialog. It closes at the end of this frame.",
-      "src": "d2_OpenTradeSearch.c:253"
+      "src": "d2_OpenTradeSearch.c:254"
     },
     {
       "from": "open",
@@ -212,7 +212,7 @@
         "d3_EndCameraAndUiMode"
       ],
       "doc": "The dialog is removed, the worker selection is cleared and the normal HUD and camera come back.",
-      "src": "d2_OpenTradeSearch.c:151"
+      "src": "d2_OpenTradeSearch.c:152"
     }
   ],
   "notes": [

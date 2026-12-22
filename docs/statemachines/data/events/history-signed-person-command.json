@@ -117,7 +117,7 @@
       ],
       "returns": "0",
       "doc": "The person is gone or the command word is written wrongly.",
-      "src": "hst_HandleVermoegen.c:23"
+      "src": "hst_HandleVermoegen.c:24"
     },
     {
       "from": "check",
@@ -147,7 +147,7 @@
       ],
       "returns": "1",
       "doc": "The person loses a share of his cash; the money goes to nobody (counterpart id -1).",
-      "src": "hst_HandleVermoegen.c:50"
+      "src": "hst_HandleVermoegen.c:51"
     },
     {
       "from": "check",
@@ -161,7 +161,7 @@
       ],
       "returns": "1",
       "doc": "The person receives new money in proportion to the cash he already has.",
-      "src": "hst_HandleVermoegen.c:53"
+      "src": "hst_HandleVermoegen.c:54"
     }
   ],
   "notes": [

@@ -81,7 +81,7 @@
         "gm_AddTime",
         "cm_SendSetHE"
       ],
-      "src": "he_RunAction0x5a.c:23",
+      "src": "he_RunAction0x5a.c:24",
       "doc": "The four days are over. The peer that created the marker tells everyone to drop it."
     },
     {
@@ -89,13 +89,13 @@
       "to": "s0",
       "event": "tick",
       "doc": "Other peers wait for the creating peer's cm_SendSetHE(-1).",
-      "src": "he_RunAction0x5a.c:20"
+      "src": "he_RunAction0x5a.c:21"
     },
     {
       "from": "*",
       "to": "sm2",
       "event": "cancel",
-      "src": "he_CancelInvalidBuildingAction.c:74",
+      "src": "he_CancelInvalidBuildingAction.c:75",
       "doc": "The owner of this action no longer exists or its entity slot was reused. The framework marks the action as cancelled so the handler can clean up. Kind 0x5a is not checked for a dead owner."
     },
     {
@@ -105,7 +105,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunAction0x5a.c:28",
+      "src": "he_RunAction0x5a.c:29",
       "doc": "The action is over. Its record is released and the slot can be reused."
     },
     {
@@ -115,7 +115,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunAction0x5a.c:28",
+      "src": "he_RunAction0x5a.c:29",
       "doc": "The action is over. Its record is released and the slot can be reused."
     }
   ],

@@ -157,7 +157,7 @@
         "gm_QueryEntities",
         "gm_NextEntityQueryMatch"
       ],
-      "src": "ai_CollectBuildingGoodsPlan.c:70",
+      "src": "ai_CollectBuildingGoodsPlan.c:71",
       "doc": "The plan table is emptied and refilled from the production list. Goods with quantity 1 or less are left out and the list stops at 0x20 rows."
     },
     {
@@ -167,14 +167,14 @@
       "actions": [
         "request_count = min(distinct_ingredients, 0x80)"
       ],
-      "src": "ai_CollectBuildingGoodsPlan.c:92",
+      "src": "ai_CollectBuildingGoodsPlan.c:93",
       "doc": "The request table is emptied. Each recipe ingredient is looked up and appended when it is new."
     },
     {
       "from": "requests-built",
       "to": "idle",
       "guard": "distinct_ingredients > 0x80",
-      "src": "ai_CollectBuildingGoodsPlan.c:105",
+      "src": "ai_CollectBuildingGoodsPlan.c:106",
       "doc": "The request table is full at 0x80 rows. The function returns at once, leaving stock, rank and links unset for this call."
     },
     {
@@ -184,7 +184,7 @@
       "actions": [
         "plan_count += special_missing"
       ],
-      "src": "ai_CollectBuildingGoodsPlan.c:127",
+      "src": "ai_CollectBuildingGoodsPlan.c:128",
       "doc": "Category 0x0e, 0x08 or 0x20: ingredients 0x1c4 to 0x1c7, 0x2af and 0x2b0 get flags 0x24, ingredients 0x1c1 to 0x1c3 get 0x204. A missing plan row is appended with the same flags."
     },
     {
@@ -194,20 +194,20 @@
       "actions": [
         "plan_count += special_missing"
       ],
-      "src": "ai_CollectBuildingGoodsPlan.c:191",
+      "src": "ai_CollectBuildingGoodsPlan.c:192",
       "doc": "Category 0x1d or 0x1f: ingredients 0x225 to 0x227 and 0x293 to 0x295 get flags 0x404. A missing plan row is appended with the same flags."
     },
     {
       "from": "requests-built",
       "to": "classified",
-      "src": "ai_CollectBuildingGoodsPlan.c:223",
+      "src": "ai_CollectBuildingGoodsPlan.c:224",
       "doc": "Other buildings have no special goods, so no class flag is set."
     },
     {
       "from": "classified",
       "to": "linked",
       "event": "step",
-      "src": "ai_CollectBuildingGoodsPlan.c:226",
+      "src": "ai_CollectBuildingGoodsPlan.c:227",
       "doc": "Each request is matched by goods id against the plan rows."
     },
     {
@@ -220,7 +220,7 @@
         "gm_eval_SlotVoll",
         "cm_RequestClearLagerslot"
       ],
-      "src": "ai_CollectBuildingGoodsPlan.c:232",
+      "src": "ai_CollectBuildingGoodsPlan.c:233",
       "doc": "Stock is read from the craft store. A request whose storage slot exists but is empty asks the game to clear that slot."
     },
     {
@@ -233,7 +233,7 @@
         "gm_FindRecordById",
         "gm_CalcEntityInventoryStats"
       ],
-      "src": "ai_CollectBuildingGoodsPlan.c:257",
+      "src": "ai_CollectBuildingGoodsPlan.c:258",
       "doc": "For each kind 0x0b action of the building the carrier's cargo is added, except goods listed at +0xd0 of the action. The three ordered goods at +0xd6 with amounts at +0xdc are added too."
     },
     {
@@ -245,7 +245,7 @@
         "he_fn_Handlung",
         "gm_GetBuildingTechEffect"
       ],
-      "src": "ai_CollectBuildingGoodsPlan.c:305",
+      "src": "ai_CollectBuildingGoodsPlan.c:306",
       "doc": "Running actions of kind 0x14 (categories 8 and 0x0e), 0x15 (category 8) and 0x8c (categories 0x1d and 0x1f) each add (1 + tech effect 0x0b / 100) * 7.5 to the allocated amount of their good."
     },
     {
@@ -255,7 +255,7 @@
       "calls": [
         "ai_CalcProductionGoodProfit"
       ],
-      "src": "ai_CollectBuildingGoodsPlan.c:350",
+      "src": "ai_CollectBuildingGoodsPlan.c:351",
       "doc": "The master learns which good earns most. ai_CalcProductionGoodProfit prices every plan row, and the rows are sorted by descending slope (+0x34)."
     },
     {
@@ -265,7 +265,7 @@
       "actions": [
         "ranked = 1"
       ],
-      "src": "ai_CollectBuildingGoodsPlan.c:364",
+      "src": "ai_CollectBuildingGoodsPlan.c:365",
       "doc": "After the sort the request links are rebuilt, linked rows get flag 0x40 on both sides and every plan row stores its rank in plan_index."
     }
   ],
@@ -274,6 +274,6 @@
     "The rows appended for special goods (lines 143, 170, 204) have no row limit, unlike the first loop's 0x20. ai_ProductionGoodsPlans has room for exactly 0x20 rows (GOLDTL 0x0100d0c0..0x0100dbc0); the next global is ai_TradeCartList at 0x0100dbc0. A building whose production list fills all 0x20 rows and also needs a special good that is not in the list would write past the table. Whether any building prototype comes that close depends on the prototype data, which is not in the repository.",
     "Line 84 zeroes plan field +0x44 (unk_44), which ai-meister-trade-sell-quantity refers to.",
     "Special goods ids, from A_Obj.dat (lpObjektePROT, 0x41 bytes per object, name at +1) and English name text id*2+0x9a8 in Text_E_Objekte.res: 0x1c1 Toad Eye, 0x1c2 Bat's Blood, 0x1c3 Spider's Leg, 0x1c4 Lavender, 0x1c5 Jasmin, 0x1c6 Wild Rose, 0x1c7 Musk, 0x2af Flax, 0x2b0 Vegetable Dye; 0x225 Bone, 0x226 Skull, 0x227 Shroud; 0x293 Willow Wood, 0x294 Hare, 0x295 Rowan Berry. Known uses: the 0x1d group is fetched with action kind 0x8c in ai_PlanMasterProduction, and the first group (0x1c1 to 0x1c7, 0x2af, 0x2b0) is exempt from theft in a burglary (actions/action-einbruch).",
-    "gm_eval_SlotVoll(store, good, 1000000) (RELOC, GOLDTL 0x0050e000, spiel.c:7462) returns how many more units of the good the store can take, at most 1000000: the free room of the slot that already holds the good, otherwise a full slot (gm_GetStorageSlotCapacity) when the store still has a free slot of the good's class, otherwise 0. Store bytes +0x1c and +0x1d are the slot limits: for a store of kind 0x2a +0x1c counts slots for raw goods (object kind 0x17, and 0x25 outside category 2 buildings) and +0x1d slots for the other goods; other stores use +0x1c for all slots. The constant in the job step is 7.5 (GOLDTL 0x00664124, read at 0x00485377) and the tech factor 0.01 (0x00662910)."
+    "gm_eval_SlotVoll(store, good, 1000000) (RELOC, GOLDTL 0x0050e000, spiel.c:7528) returns how many more units of the good the store can take, at most 1000000: the free room of the slot that already holds the good, otherwise a full slot (gm_GetStorageSlotCapacity) when the store still has a free slot of the good's class, otherwise 0. Store bytes +0x1c and +0x1d are the slot limits: for a store of kind 0x2a +0x1c counts slots for raw goods (object kind 0x17, and 0x25 outside category 2 buildings) and +0x1d slots for the other goods; other stores use +0x1c for all slots. The constant in the job step is 7.5 (GOLDTL 0x00664124, read at 0x00485377) and the tech factor 0.01 (0x00662910)."
   ]
 }

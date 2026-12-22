@@ -142,7 +142,7 @@
         "d3_VisitSceneNodes",
         "d3_FreeObjectInflatedBanks"
       ],
-      "doc": "GOLDTL and GOLDDETL: with a floor, bit 2 calls d3_UniverseCleanupNoop and d3_ReleaseTerrainSurfaces always runs. GOLD: bit 2 with a floor calls d3_ReleaseFloorGeometryBuffers, bit 1 visits all nodes (mask 0x1ff) with d3_FreeObjectInflatedBanks (d3_SetSceneVisitFlags.c:25-31). The argument is stored unmasked.",
+      "doc": "GOLDTL and GOLDDETL: with a floor, bit 2 calls d3_UniverseCleanupNoop and d3_ReleaseTerrainSurfaces always runs. GOLD: bit 2 with a floor calls d3_ReleaseFloorGeometryBuffers, bit 1 visits all nodes (mask 0x1ff) with d3_FreeObjectInflatedBanks (d3_SetSceneVisitFlags.c:26-32). The argument is stored unmasked.",
       "src": "d3_DeinitUniverse.c:45"
     },
     {
@@ -161,7 +161,7 @@
         "d3_InflateObject",
         "d3sm_Build"
       ],
-      "doc": "GOLDTL and GOLDDETL: with a floor d3_RebuildFloorMeshes runs and bit 2 adds d3_UniverseFloorInitNoop. GOLD: bit 2 with a floor calls d3_InitFloorGeometryBuffers, bit 1 visits all nodes with d3_InflateObject (d3_RefreshSceneForFlags.c:28-36). If the result is 0, a supermap exists and there is no floor, the supermap is rebuilt (d3sm_Rebuild in GOLDTL and GOLDDETL, d3sm_Build in GOLD, d3_RefreshSceneForFlags.c:38-39).",
+      "doc": "GOLDTL and GOLDDETL: with a floor d3_RebuildFloorMeshes runs and bit 2 adds d3_UniverseFloorInitNoop. GOLD: bit 2 with a floor calls d3_InitFloorGeometryBuffers, bit 1 visits all nodes with d3_InflateObject (d3_RefreshSceneForFlags.c:29-37). If the result is 0, a supermap exists and there is no floor, the supermap is rebuilt (d3sm_Rebuild in GOLDTL and GOLDDETL, d3sm_Build in GOLD, d3_RefreshSceneForFlags.c:39-40).",
       "src": "d3_InitUniverse.c:32"
     },
     {
@@ -171,8 +171,8 @@
       "actions": [
         "f = 0"
       ],
-      "doc": "Also d3_DisposeSceneContext.c:74.",
-      "src": "d3_ClearSceneState.c:137"
+      "doc": "Also d3_DisposeSceneContext.c:75.",
+      "src": "d3_ClearSceneState.c:154"
     },
     {
       "from": "route",

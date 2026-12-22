@@ -430,7 +430,7 @@
         "clearing--"
       ],
       "doc": "One plant has finished its removal script: the callback moves it by 1.47 units on x and counts it off.",
-      "src": "d3_AnimateBuildStage.c:21",
+      "src": "d3_AnimateBuildStage.c:22",
       "calls": [
         "d3_AnimateObjectTransform"
       ]

@@ -988,7 +988,7 @@
   {
     "file": "src/Develop/Units/d2.v1/d2_ReleaseRenderToSurface.c",
     "verdict": "stateless",
-    "reason": "Releases the d2_RenderToSurface COM object at resource shutdown (vfs_ShutdownResources.c:315), stores the returned reference count in d3_LastReleaseRefCount and clears the pointer."
+    "reason": "Releases the d2_RenderToSurface COM object at resource shutdown (vfs_ShutdownResources.c:317), stores the returned reference count in d3_LastReleaseRefCount and clears the pointer."
   },
   {
     "file": "src/Develop/Units/d2.v1/d2_ReleaseSurface.c",
@@ -1079,7 +1079,7 @@
     "file": "src/Develop/Units/d2.v1/d2_ResetDrawState.c",
     "verdict": "part-of",
     "machine": "ui-d2-quad-queue",
-    "reason": "Called once per frame from main_RunFrameLoop.c:469, it sets d2_DrawDepthIndex back to 0 and unbinds the quad vertex buffer through d2_ResetQuadDeviceState."
+    "reason": "Called once per frame from main_RunFrameLoop.c:599, it sets d2_DrawDepthIndex back to 0 and unbinds the quad vertex buffer through d2_ResetQuadDeviceState."
   },
   {
     "file": "src/Develop/Units/d2.v1/d2_ResetElementTriple.c",

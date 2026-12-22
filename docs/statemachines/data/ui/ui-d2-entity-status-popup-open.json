@@ -74,21 +74,21 @@
         "d3_GetObjectScreenRect"
       ],
       "doc": "The game asks where the character is on screen.",
-      "src": "d2_OpenEntityStatusPopup.c:43"
+      "src": "d2_OpenEntityStatusPopup.c:44"
     },
     {
       "from": "place",
       "to": "none",
       "guard": "!on_screen",
       "doc": "The character is not visible on screen, so there is nowhere to put a popup.",
-      "src": "d2_OpenEntityStatusPopup.c:44"
+      "src": "d2_OpenEntityStatusPopup.c:45"
     },
     {
       "from": "place",
       "to": "none",
       "guard": "!free_slot",
       "doc": "All 32 popup slots are in use. The request is dropped without a message.",
-      "src": "d2_OpenEntityStatusPopup.c:70"
+      "src": "d2_OpenEntityStatusPopup.c:71"
     },
     {
       "from": "place",
@@ -101,7 +101,7 @@
         "d2_AddWindowValueGauge"
       ],
       "doc": "A window is created over the character with two corner pieces, the skill bar and the health gauge, and its id is stored in the free slot.",
-      "src": "d2_OpenEntityStatusPopup.c:59"
+      "src": "d2_OpenEntityStatusPopup.c:60"
     }
   ]
 }

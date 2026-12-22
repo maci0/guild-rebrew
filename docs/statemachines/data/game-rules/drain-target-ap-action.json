@@ -161,7 +161,7 @@
       "actions": [
         "ret = 0x20"
       ],
-      "doc": "The AI person has fewer than the 2 action points needed. Code 0x20 is a failure bit: AI callers treat any result with a bit of 0x60 set as not carried out (ai_DispatchPrivilege.c:69, ai_ExecuteAmtAction.c:86).",
+      "doc": "The AI person has fewer than the 2 action points needed. Code 0x20 is a failure bit: AI callers treat any result with a bit of 0x60 set as not carried out (ai_DispatchPrivilege.c:73, ai_ExecuteAmtAction.c:87).",
       "src": "gm_HandleDrainTargetAP.c:55"
     },
     {
@@ -315,7 +315,7 @@
     }
   ],
   "notes": [
-    "Return code 0x81 goes to the privilege panel d2_ShowPrivilegien: bit 0x80 tells it the privilege state changed, so it rebuilds its list, and it keeps only bits 0xa of the code as the entry's state (d2_ShowPrivilegien.c:257-261), here 0. In the list, 2 marks a usable entry and 9 a greyed one (d2_ShowPrivilegien.c:216-232). Result 2 (cancel) leaves the panel unchanged.",
+    "Return code 0x81 goes to the privilege panel d2_ShowPrivilegien: bit 0x80 tells it the privilege state changed, so it rebuilds its list, and it keeps only bits 0xa of the code as the entry's state (d2_ShowPrivilegien.c:254-258), here 0. In the list, 2 marks a usable entry and 9 a greyed one (d2_ShowPrivilegien.c:213-229). Result 2 (cancel) leaves the panel unchanged.",
     "Texts used (game's text data): 0x1dd7 asks whom to interrogate, 0x1dd8 is the confirmation dialog with the cost, 0x1dd9 tells the actor the target lost the points, 0x1dda tells the target 'You are being interrogated!' and that it cost him points."
   ]
 }

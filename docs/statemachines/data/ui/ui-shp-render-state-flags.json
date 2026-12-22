@@ -98,7 +98,7 @@
         "initialized = 1"
       ],
       "doc": "Also writes the 16 bit mask 0xbdef to 0x100eb6c (GOLDDETL 0xfb66a0). Returns 1.",
-      "src": "shp_InitRenderState.c:55"
+      "src": "shp_InitRenderState.c:56"
     },
     {
       "from": "*",
@@ -108,7 +108,7 @@
         "blendMode = blendArg",
         "initialized = 1"
       ],
-      "src": "shp_InitRenderState.c:55",
+      "src": "shp_InitRenderState.c:56",
       "doc": "suppressDraw argument 0: drawing is enabled."
     },
     {

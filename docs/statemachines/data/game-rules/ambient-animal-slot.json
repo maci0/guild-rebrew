@@ -179,14 +179,14 @@
         "ch_SpawnAmbientLivestock"
       ],
       "doc": "A new animal appears. The spawn roll gets harder the more animals already exist, and nothing spawns in winter.",
-      "src": "gm_UpdateAmbientAnimals.c:47"
+      "src": "gm_UpdateAmbientAnimals.c:45"
     },
     {
       "from": "free",
       "to": "free",
       "event": "tick",
       "doc": "No spawn this call: not due, unlucky roll, winter, or kind 5 was rolled.",
-      "src": "gm_UpdateAmbientAnimals.c:71"
+      "src": "gm_UpdateAmbientAnimals.c:69"
     },
     {
       "from": "roaming",
@@ -194,7 +194,7 @@
       "event": "cursor",
       "guard": "season == 3",
       "doc": "The animal gets its movement update and is marked to leave because it is winter.",
-      "src": "gm_UpdateAmbientAnimals.c:92",
+      "src": "gm_UpdateAmbientAnimals.c:90",
       "calls": [
         "anm_UpdateCat",
         "anm_UpdateSheep",
@@ -207,7 +207,7 @@
       "event": "cursor",
       "guard": "age > 0x834 && retire_roll",
       "doc": "After movement, the age test can mark the animal to leave once the game clock exceeds twice the sum of its creation tick and 2100. The unsigned integer quotient is then zero and the random draw must exceed zero.",
-      "src": "gm_UpdateAmbientAnimals.c:98",
+      "src": "gm_UpdateAmbientAnimals.c:96",
       "calls": [
         "anm_UpdateCat",
         "anm_UpdateSheep",
@@ -224,7 +224,7 @@
         "gm_InitAmbientBirds"
       ],
       "doc": "The animal gets its movement update and stays.",
-      "src": "gm_UpdateAmbientAnimals.c:75"
+      "src": "gm_UpdateAmbientAnimals.c:73"
     },
     {
       "from": "retire-check",
@@ -238,13 +238,13 @@
         "ch_DestroyCharacter"
       ],
       "doc": "The marked animal is removed: it is not visible, it is winter, or there are more animals than the detail setting allows.",
-      "src": "gm_UpdateAmbientAnimals.c:110"
+      "src": "gm_UpdateAmbientAnimals.c:108"
     },
     {
       "from": "retire-check",
       "to": "retiring",
       "doc": "The marked animal is still visible and within the budget, so it stays until a later cursor visit.",
-      "src": "gm_UpdateAmbientAnimals.c:101"
+      "src": "gm_UpdateAmbientAnimals.c:99"
     },
     {
       "from": "retiring",
@@ -256,7 +256,7 @@
         "gm_InitAmbientBirds"
       ],
       "doc": "A marked animal still gets its movement update on each cursor visit, then the removal test runs again.",
-      "src": "gm_UpdateAmbientAnimals.c:75"
+      "src": "gm_UpdateAmbientAnimals.c:73"
     }
   ],
   "notes": [

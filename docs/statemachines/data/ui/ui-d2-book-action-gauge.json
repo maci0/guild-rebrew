@@ -72,7 +72,7 @@
         "d2_SetLabelText"
       ],
       "doc": "The building has a running action of the asked type with this slot in use. The label shows the busy text (g_14abbb0) instead of a name.",
-      "src": "d2_PopulateBookActionGauge.c:68"
+      "src": "d2_PopulateBookActionGauge.c:66"
     },
     {
       "from": "empty",
@@ -84,7 +84,7 @@
         "d2_SetLabelText"
       ],
       "doc": "A person is assigned to the slot. The label shows title and name and becomes clickable.",
-      "src": "d2_PopulateBookActionGauge.c:80"
+      "src": "d2_PopulateBookActionGauge.c:78"
     },
     {
       "from": "empty",
@@ -95,7 +95,7 @@
         "d2_SetLabelText"
       ],
       "doc": "Nobody is assigned. The gauge is cleared, the label shows the 'no name' text and the icon loses its person.",
-      "src": "d2_PopulateBookActionGauge.c:88"
+      "src": "d2_PopulateBookActionGauge.c:86"
     },
     {
       "from": "assigned",
@@ -107,7 +107,7 @@
         "d2_SetLabelText"
       ],
       "doc": "The building has a running action of the asked type with this slot in use. The label shows the busy text (g_14abbb0) instead of a name.",
-      "src": "d2_PopulateBookActionGauge.c:68"
+      "src": "d2_PopulateBookActionGauge.c:66"
     },
     {
       "from": "assigned",
@@ -119,7 +119,7 @@
         "d2_SetLabelText"
       ],
       "doc": "A person is assigned to the slot. The label shows title and name and becomes clickable.",
-      "src": "d2_PopulateBookActionGauge.c:80"
+      "src": "d2_PopulateBookActionGauge.c:78"
     },
     {
       "from": "assigned",
@@ -130,7 +130,7 @@
         "d2_SetLabelText"
       ],
       "doc": "Nobody is assigned. The gauge is cleared, the label shows the 'no name' text and the icon loses its person.",
-      "src": "d2_PopulateBookActionGauge.c:88"
+      "src": "d2_PopulateBookActionGauge.c:86"
     },
     {
       "from": "busy",
@@ -142,7 +142,7 @@
         "d2_SetLabelText"
       ],
       "doc": "The building has a running action of the asked type with this slot in use. The label shows the busy text (g_14abbb0) instead of a name.",
-      "src": "d2_PopulateBookActionGauge.c:68"
+      "src": "d2_PopulateBookActionGauge.c:66"
     },
     {
       "from": "busy",
@@ -154,7 +154,7 @@
         "d2_SetLabelText"
       ],
       "doc": "A person is assigned to the slot. The label shows title and name and becomes clickable.",
-      "src": "d2_PopulateBookActionGauge.c:80"
+      "src": "d2_PopulateBookActionGauge.c:78"
     },
     {
       "from": "busy",
@@ -165,7 +165,7 @@
         "d2_SetLabelText"
       ],
       "doc": "Nobody is assigned. The gauge is cleared, the label shows the 'no name' text and the icon loses its person.",
-      "src": "d2_PopulateBookActionGauge.c:88"
+      "src": "d2_PopulateBookActionGauge.c:86"
     }
   ],
   "notes": [

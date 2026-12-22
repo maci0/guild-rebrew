@@ -189,7 +189,7 @@
         "he_FreeAction"
       ],
       "doc": "Duplicate curse: text 0x40a2 as message 0x5fa to the house when the victim exists, cm_SendSetHE(-1), free.",
-      "src": "he_StartHauchDesVerfalls.c:45"
+      "src": "he_StartHauchDesVerfalls.c:46"
     },
     {
       "from": "created",
@@ -200,7 +200,7 @@
         "he_FreeAction"
       ],
       "doc": "The agent does not exist, so the curse is never started.",
-      "src": "he_StartHauchDesVerfalls.c:50"
+      "src": "he_StartHauchDesVerfalls.c:51"
     },
     {
       "from": "created",
@@ -216,7 +216,7 @@
         "gm_TryRecordCrime"
       ],
       "doc": "The house orders the curse, pays for it with action points and has committed a crime. First call at now + 1 minute, the house entity loses +0xb8 action points, action_state = 0, crime type 0x1b is recorded against the house.",
-      "src": "he_StartHauchDesVerfalls.c:60"
+      "src": "he_StartHauchDesVerfalls.c:61"
     },
     {
       "from": "ending",

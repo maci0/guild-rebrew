@@ -158,7 +158,7 @@
       "to": "s1",
       "event": "tick",
       "doc": "The first call only moves the action into its waiting state.",
-      "src": "he_RunHireWorkerJob.c:55"
+      "src": "he_RunHireWorkerJob.c:57"
     },
     {
       "from": "s1",
@@ -166,7 +166,7 @@
       "event": "tick",
       "guard": "!due",
       "doc": "The hiring delay has not passed yet.",
-      "src": "he_RunHireWorkerJob.c:58"
+      "src": "he_RunHireWorkerJob.c:60"
     },
     {
       "from": "s1",
@@ -178,7 +178,7 @@
         "he_FreeAction"
       ],
       "doc": "The building no longer exists, so the hire is dropped.",
-      "src": "he_RunHireWorkerJob.c:63"
+      "src": "he_RunHireWorkerJob.c:65"
     },
     {
       "from": "s1",
@@ -196,7 +196,7 @@
         "he_FreeAction"
       ],
       "doc": "Quickjump message 0x5f2 with text 0x1a40 to the building slot entity.",
-      "src": "he_RunHireWorkerJob.c:81"
+      "src": "he_RunHireWorkerJob.c:83"
     },
     {
       "from": "s1",
@@ -207,7 +207,7 @@
         "he_FreeAction"
       ],
       "doc": "No hire is wanted any more, so the action ends.",
-      "src": "he_RunHireWorkerJob.c:92"
+      "src": "he_RunHireWorkerJob.c:94"
     },
     {
       "from": "s1",
@@ -219,7 +219,7 @@
         "gm_AddTime"
       ],
       "doc": "The building asks for one new worker. cm_RequestAssignWorker(building, 0, byte +0xac, 0) is sent and its command id stored in +0xe4. The next call is one second later: gm_AddTime(t, 0, 0, 1).",
-      "src": "he_RunHireWorkerJob.c:97"
+      "src": "he_RunHireWorkerJob.c:99"
     },
     {
       "from": "s2",
@@ -230,7 +230,7 @@
         "cm_GetCommandStatus"
       ],
       "doc": "The new worker has not been created yet; keep waiting.",
-      "src": "he_RunHireWorkerJob.c:102"
+      "src": "he_RunHireWorkerJob.c:104"
     },
     {
       "from": "s2",
@@ -246,7 +246,7 @@
         "he_FreeAction"
       ],
       "doc": "Message 0x5f2 with the string at s_6a625c to the house.",
-      "src": "he_RunHireWorkerJob.c:117"
+      "src": "he_RunHireWorkerJob.c:119"
     },
     {
       "from": "s2",
@@ -257,7 +257,7 @@
         "he_FreeAction"
       ],
       "doc": "The worker was created but the building is gone, so the action ends without paying.",
-      "src": "he_RunHireWorkerJob.c:123"
+      "src": "he_RunHireWorkerJob.c:125"
     },
     {
       "from": "s2",
@@ -270,7 +270,7 @@
         "gm_AddTime"
       ],
       "doc": "The new worker exists and goes into the building. The character id is stored at +0xe8. If the target object +0xe0 is -1 it becomes the building's primary slot. The next call is one second later: (0, 0, 1).",
-      "src": "he_RunHireWorkerJob.c:137"
+      "src": "he_RunHireWorkerJob.c:139"
     },
     {
       "from": "s3",
@@ -281,7 +281,7 @@
         "he_FreeAction"
       ],
       "doc": "The building no longer exists, so the action ends without paying.",
-      "src": "he_RunHireWorkerJob.c:145"
+      "src": "he_RunHireWorkerJob.c:147"
     },
     {
       "from": "s3",
@@ -303,7 +303,7 @@
         "gm_AddTime"
       ],
       "doc": "The house pays the new worker and the building wants more. The first nonzero counter goes down by one. A player house gets text 0x1bab (message 0x60c when the building owner has bit 0 of +0x1b4 set, see character-script-flag, else 0x5f2). The wage goes from the house to the worker and is added to +0x4c of the house table entry. The next hire follows after gm_RandomMod(10) + 0x1e minutes.",
-      "src": "he_RunHireWorkerJob.c:216"
+      "src": "he_RunHireWorkerJob.c:218"
     },
     {
       "from": "s3",
@@ -324,7 +324,7 @@
         "he_FreeAction"
       ],
       "doc": "Last hire: the same payment, report and +0x4c bookkeeping as above, then free.",
-      "src": "he_RunHireWorkerJob.c:210"
+      "src": "he_RunHireWorkerJob.c:212"
     },
     {
       "from": "s3",
@@ -336,7 +336,7 @@
         "gm_AddTime"
       ],
       "doc": "Worker record not found: nothing is paid and no counter changes; retry from state 1.",
-      "src": "he_RunHireWorkerJob.c:216"
+      "src": "he_RunHireWorkerJob.c:218"
     },
     {
       "from": "s3",
@@ -347,7 +347,7 @@
         "he_FreeAction"
       ],
       "doc": "The worker record is missing and no hire is wanted any more, so the action ends.",
-      "src": "he_RunHireWorkerJob.c:210"
+      "src": "he_RunHireWorkerJob.c:212"
     },
     {
       "from": "ending",
@@ -357,40 +357,40 @@
         "he_FreeAction"
       ],
       "doc": "The hire was cancelled from outside; the record is freed.",
-      "src": "he_RunHireWorkerJob.c:224"
+      "src": "he_RunHireWorkerJob.c:226"
     },
     {
       "from": "s0",
       "to": "ending",
       "event": "cancel",
       "doc": "The hire is called off before it starts. Code outside this function writes -1 or -2; the scheduler writes -2 when the acting house is gone.",
-      "src": "he_RunHireWorkerJob.c:218"
+      "src": "he_RunHireWorkerJob.c:220"
     },
     {
       "from": "s1",
       "to": "ending",
       "event": "cancel",
       "doc": "The hire is called off while the building waits to request the next worker. Code outside this function writes -1 or -2; the scheduler writes -2 when the acting house is gone.",
-      "src": "he_RunHireWorkerJob.c:218"
+      "src": "he_RunHireWorkerJob.c:220"
     },
     {
       "from": "s2",
       "to": "ending",
       "event": "cancel",
       "doc": "The hire is called off while the requested worker is being created. Code outside this function writes -1 or -2; the scheduler writes -2 when the acting house is gone.",
-      "src": "he_RunHireWorkerJob.c:218"
+      "src": "he_RunHireWorkerJob.c:220"
     },
     {
       "from": "s3",
       "to": "ending",
       "event": "cancel",
       "doc": "The hire is called off after the worker was sent to the building but before the wage was paid. Code outside this function writes -1 or -2; the scheduler writes -2 when the acting house is gone.",
-      "src": "he_RunHireWorkerJob.c:218"
+      "src": "he_RunHireWorkerJob.c:220"
     }
   ],
   "notes": [
     "he_RunHireWorkerJob.c (GOLD 0x00554570, RELOC) now shares the GoldTL body.",
-    "State 2 returns without waiting when +0xe4 is -1 (he_RunHireWorkerJob.c:101); nothing in this function writes -1 there.",
+    "State 2 returns without waiting when +0xe4 is -1 (he_RunHireWorkerJob.c:103); nothing in this function writes -1 there.",
     "The twelve counters are folded into one to_hire total; which counter is decremented does not change the control flow.",
     "GOLDDETL 0x00542990 is the same function, status RELOC."
   ]

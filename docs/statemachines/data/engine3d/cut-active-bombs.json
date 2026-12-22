@@ -78,7 +78,7 @@
         "d3_CreateSceneModelObject"
       ],
       "doc": "A bomb model is created at the given place in the first free slot and the current tick is stored as fuse start.",
-      "src": "d3_SpawnBombObject.c:24"
+      "src": "d3_SpawnBombObject.c:25"
     },
     {
       "from": "armed",
@@ -89,7 +89,7 @@
         "alive += 1"
       ],
       "doc": "The fuse of 0x15e (350) ticks has not run out; the bomb is counted as alive.",
-      "src": "cut_UpdateActiveBombs.c:81"
+      "src": "cut_UpdateActiveBombs.c:82"
     },
     {
       "from": "armed",
@@ -109,14 +109,14 @@
         "d3_DestroyObject"
       ],
       "doc": "The bomb explodes: a sound plays and smoke, debris and a fireball appear. Each active fighter closer than 170 units loses hit points, a random value in the range of weapon spec 0x174 scaled by the fighter's percentage at +0x1c and falling off linearly with distance. Survivors play the 'Explosion_s' animation. The model is destroyed.",
-      "src": "cut_UpdateActiveBombs.c:146"
+      "src": "cut_UpdateActiveBombs.c:147"
     },
     {
       "from": "empty",
       "to": "empty",
       "event": "update",
       "doc": "No bomb lies here, so nothing can explode.",
-      "src": "cut_UpdateActiveBombs.c:79"
+      "src": "cut_UpdateActiveBombs.c:80"
     }
   ],
   "notes": [

@@ -146,7 +146,7 @@
       "actions": [
         "result = 0"
       ],
-      "src": "cut_RandMod.c:13",
+      "src": "cut_RandMod.c:14",
       "doc": "A draw over an empty range returns 0 and leaves the seed alone."
     },
     {
@@ -158,7 +158,7 @@
         "raw15 = ((seed >> 16) & 0xffff) % 0x7fff",
         "result = raw15 % n"
       ],
-      "src": "cut_RandMod.c:16",
+      "src": "cut_RandMod.c:17",
       "doc": "The seed advances one step and the caller gets a number below n taken from its high half."
     },
     {
@@ -169,7 +169,7 @@
         "seed = seed * 0x41c64e6d + 0x3039",
         "raw15 = ((seed >> 16) & 0xffff) % 0x7fff"
       ],
-      "src": "cut_RandFloat.c:14",
+      "src": "cut_RandFloat.c:15",
       "doc": "The seed advances one step and the caller gets raw15 / 32767 as a fraction."
     },
     {
@@ -179,12 +179,12 @@
       "actions": [
         "result = seed"
       ],
-      "src": "cut_GetRandSeed.c:18",
+      "src": "cut_GetRandSeed.c:19",
       "doc": "The current seed is handed out unchanged so it can be restored later."
     }
   ],
   "notes": [
-    "Callers that seed: cut_ExecuteCutscene.c:384 (from cutscene record +0x78); cut_RunTurnRound.c:260 and cut_RunCombatCutscene.c:166 restore a saved seed.",
+    "Callers that seed: cut_ExecuteCutscene.c:404 (from cutscene record +0x78); cut_RunTurnRound.c:261 and cut_RunCombatCutscene.c:165 restore a saved seed.",
     "Every draw and the seed calls format a debug string with sprintf into a local buffer that is never shown.",
     "cut_SetCutsceneRandSeed (Gold 0x4e52a0) has the same body as cut_SetRandSeed; GoldTL and GoldDeTL list only cut_SetRandSeed."
   ]

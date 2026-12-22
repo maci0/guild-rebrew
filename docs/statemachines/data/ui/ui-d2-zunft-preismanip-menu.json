@@ -81,21 +81,21 @@
         "d2_RunZunftPreismanipulationDialog"
       ],
       "doc": "The player clicked contact_ZUNFTLEVEL1 while it is offered, so the game opens d2_RunZunftPreismanipulationDialog on top of the room view.",
-      "src": "d2_RunZunftPreismanipMenu.c:31"
+      "src": "d2_RunZunftPreismanipMenu.c:32"
     },
     {
       "from": "in-level1",
       "to": "idle",
       "event": "returned",
       "doc": "That screen has closed and the room hotspots react to clicks again.",
-      "src": "d2_RunZunftPreismanipMenu.c:31"
+      "src": "d2_RunZunftPreismanipMenu.c:32"
     },
     {
       "from": "idle",
       "to": "closed",
       "event": "exit",
       "doc": "The frame loop reports that the room view is finished, for example because the player walked out or another screen took over.",
-      "src": "d2_RunZunftPreismanipMenu.c:25"
+      "src": "d2_RunZunftPreismanipMenu.c:26"
     }
   ],
   "notes": [

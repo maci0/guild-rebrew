@@ -51,7 +51,7 @@
     {
       "id": "create",
       "label": "create handler call",
-      "doc": "he_CreateEventFromRequest calls the kind's create handler once, right after it fills the new record (he_CreateEventFromRequest.c:118)."
+      "doc": "he_CreateEventFromRequest calls the kind's create handler once, right after it fills the new record (he_CreateEventFromRequest.c:114)."
     }
   ],
   "initial": "created",
@@ -89,7 +89,7 @@
       "to": "untouched",
       "event": "create",
       "guard": "hold",
-      "src": "he_StartAction0x88.c:22",
+      "src": "he_StartAction0x88.c:23",
       "doc": "The record is flagged as on hold, so this side skips the whole setup."
     },
     {
@@ -108,7 +108,7 @@
         "he_PostEntityMessage"
       ],
       "doc": "The house is already haunting this target, so the second cast is refused and the house is told (text 0x4096). Text 0x4096 goes to the acting house.",
-      "src": "he_StartAction0x88.c:26"
+      "src": "he_StartAction0x88.c:27"
     },
     {
       "from": "created",
@@ -124,7 +124,7 @@
         "gm_AddTime",
         "cm_SendSetHE"
       ],
-      "src": "he_StartAction0x88.c:43",
+      "src": "he_StartAction0x88.c:44",
       "doc": "The request carries no f_b4 reference (what it identifies is unknown), so the cast is cancelled."
     },
     {
@@ -141,7 +141,7 @@
         "cm_SendSetHE",
         "gm_ModifyHealth"
       ],
-      "src": "he_StartAction0x88.c:47",
+      "src": "he_StartAction0x88.c:48",
       "doc": "The haunting begins: the caster pays f_b8 action points and the first step is due in a minute."
     }
   ],

@@ -127,7 +127,7 @@
         "voices = 0",
         "sample = 0"
       ],
-      "src": "ch_Update.c:52",
+      "src": "ch_Update.c:48",
       "doc": "A new character update pass starts, so the limit of three footstep voices per pass is reset. The latch byte +0x100 is not touched."
     },
     {
@@ -138,7 +138,7 @@
       "actions": [
         "sample = 0"
       ],
-      "src": "ch_PlayFootstepSound.c:36",
+      "src": "ch_PlayFootstepSound.c:37",
       "doc": "The sound is suppressed, or the animation is still on the frame that already sounded."
     },
     {
@@ -149,7 +149,7 @@
       "actions": [
         "sample = 0"
       ],
-      "src": "ch_PlayFootstepSound.c:49",
+      "src": "ch_PlayFootstepSound.c:50",
       "doc": "The sound is suppressed, or the animation is still on the frame that already sounded."
     },
     {
@@ -161,7 +161,7 @@
         "sample = 0"
       ],
       "doc": "The latch keeps the old frame.",
-      "src": "ch_PlayFootstepSound.c:52"
+      "src": "ch_PlayFootstepSound.c:53"
     },
     {
       "from": "waiting",
@@ -171,7 +171,7 @@
       "actions": [
         "sample = 0"
       ],
-      "src": "ch_PlayFootstepSound.c:52",
+      "src": "ch_PlayFootstepSound.c:53",
       "doc": "The walk animation is between footfalls, so no sound plays."
     },
     {
@@ -188,7 +188,7 @@
         "sb_PrepareVoice",
         "d3snd_PlayObjectSound"
       ],
-      "src": "ch_PlayFootstepSound.c:78",
+      "src": "ch_PlayFootstepSound.c:79",
       "doc": "A foot touches down where no floor surface is known, so the default step sample plays."
     },
     {
@@ -205,7 +205,7 @@
         "sb_PrepareVoice",
         "d3snd_PlayObjectSound"
       ],
-      "src": "ch_PlayFootstepSound.c:55",
+      "src": "ch_PlayFootstepSound.c:56",
       "doc": "A foot touches down and the sample is chosen by the floor surface under the character."
     },
     {
@@ -217,11 +217,11 @@
         "last = frame"
       ],
       "doc": "Inaudible or the voice limit is reached. The frame is latched without a sound.",
-      "src": "ch_PlayFootstepSound.c:85"
+      "src": "ch_PlayFootstepSound.c:86"
     }
   ],
   "notes": [
-    "The voice counter only grows when sb_PrepareVoice returned a voice (ch_PlayFootstepSound.c:80).",
+    "The voice counter only grows when sb_PrepareVoice returned a voice (ch_PlayFootstepSound.c:81).",
     "The sound plays at volume 0x28 with range 500.0.",
     "ch_WalkOnPath58 contains an inlined copy of this logic (0x0040ae09 onward)."
   ]

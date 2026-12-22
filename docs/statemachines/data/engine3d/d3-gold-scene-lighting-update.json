@@ -58,7 +58,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "d3_CurrentFloor is set. Every update calls d3_RebuildFloorLightMask only when it is; with no floor that call listed in calls is skipped (GOLD.d3_UpdateSceneLighting.c:52)."
+      "doc": "d3_CurrentFloor is set. Every update calls d3_RebuildFloorLightMask only when it is; with no floor that call listed in calls is skipped (UpdateSceneLighting.c:62)."
     },
     {
       "name": "updates",
@@ -109,7 +109,7 @@
         "d3_RebuildFloorLightMask"
       ],
       "doc": "A light was added, moved or removed: the cached light node lists of all objects (visit mask 2) are freed and the pending flag is set, spreading the relight over the next drawn frames.",
-      "src": "GOLD.d3_UpdateSceneLighting.c:49"
+      "src": "UpdateSceneLighting.c:59"
     },
     {
       "from": "clean",
@@ -125,7 +125,7 @@
         "d3_RebuildFloorLightMask"
       ],
       "doc": "Immediate mode: every model node (mask 0x40) is relit inside this call, used when the result must be visible at once.",
-      "src": "GOLD.d3_UpdateSceneLighting.c:44"
+      "src": "UpdateSceneLighting.c:54"
     },
     {
       "from": "pending",
@@ -141,7 +141,7 @@
         "d3_RebuildFloorLightMask"
       ],
       "doc": "Immediate relight of all model nodes; the pending flag is not touched.",
-      "src": "GOLD.d3_UpdateSceneLighting.c:44"
+      "src": "UpdateSceneLighting.c:54"
     },
     {
       "from": "clean",
@@ -154,7 +154,7 @@
         "d3_RebuildFloorLightMask"
       ],
       "doc": "The objects keep their light; only the light on the ground is worked out again. This is mode 0 outside the editor, which rebuilds the floor light mask.",
-      "src": "GOLD.d3_UpdateSceneLighting.c:40"
+      "src": "UpdateSceneLighting.c:50"
     },
     {
       "from": "pending",
@@ -167,14 +167,14 @@
         "d3_RebuildFloorLightMask"
       ],
       "doc": "The objects wait for their new light until they are drawn; only the light on the ground is worked out again. This is mode 0 outside the editor, which rebuilds the floor light mask.",
-      "src": "GOLD.d3_UpdateSceneLighting.c:40"
+      "src": "UpdateSceneLighting.c:50"
     },
     {
       "from": "*",
       "to": "clean",
       "event": "scene-update-end",
       "doc": "The scene update has run; the per-frame state is reset, which ends the deferred relight.",
-      "src": "d3_ResetSceneState.c:31"
+      "src": "d3_ResetSceneState.c:32"
     }
   ],
   "notes": [

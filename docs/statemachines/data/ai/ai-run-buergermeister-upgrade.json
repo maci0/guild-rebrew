@@ -119,7 +119,7 @@
       ],
       "returns": "0",
       "doc": "Only the mayor may spend the treasury on the dungeon.",
-      "src": "ai_RunBuergermeisterKerker.c:26",
+      "src": "ai_RunBuergermeisterKerker.c:27",
       "calls": [
         "gm_FindPublicTreasury"
       ]
@@ -141,7 +141,7 @@
       ],
       "returns": "0x3c",
       "doc": "The mayor orders the dungeon upgrade (log tag upgr_kerker).",
-      "src": "ai_RunBuergermeisterKerker.c:35"
+      "src": "ai_RunBuergermeisterKerker.c:36"
     },
     {
       "from": "*",
@@ -154,7 +154,7 @@
       ],
       "returns": "0",
       "doc": "Only the mayor may spend the treasury on the town hall.",
-      "src": "ai_RunBuergermeisterRathaus.c:33",
+      "src": "ai_RunBuergermeisterRathaus.c:35",
       "calls": [
         "gm_FindPublicTreasury"
       ]
@@ -176,7 +176,7 @@
       ],
       "returns": "0x31",
       "doc": "The mayor orders the town hall upgrade (log tag upgr_rathaus).",
-      "src": "ai_RunBuergermeisterRathaus.c:42"
+      "src": "ai_RunBuergermeisterRathaus.c:44"
     }
   ],
   "notes": [

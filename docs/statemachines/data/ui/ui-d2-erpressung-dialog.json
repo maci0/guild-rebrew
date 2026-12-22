@@ -151,7 +151,7 @@
         "ret = 0x20"
       ],
       "doc": "A character starts a blackmail.",
-      "src": "d2_RunErpressungDialog.c:104"
+      "src": "d2_RunErpressungDialog.c:105"
     },
     {
       "from": "c-who",
@@ -161,7 +161,7 @@
         "gm_LookupEntityRecordById"
       ],
       "doc": "The character is computer controlled.",
-      "src": "d2_RunErpressungDialog.c:105"
+      "src": "d2_RunErpressungDialog.c:106"
     },
     {
       "from": "c-who",
@@ -173,7 +173,7 @@
         "d2_DrawPersonCard"
       ],
       "doc": "The player sees who can be blackmailed.",
-      "src": "d2_RunErpressungDialog.c:136"
+      "src": "d2_RunErpressungDialog.c:137"
     },
     {
       "from": "c-ai",
@@ -183,7 +183,7 @@
         "ret = 0x60"
       ],
       "doc": "The person to be blackmailed does not exist, so the computer character's attempt ends at once.",
-      "src": "d2_RunErpressungDialog.c:107"
+      "src": "d2_RunErpressungDialog.c:108"
     },
     {
       "from": "c-ai",
@@ -198,8 +198,8 @@
         "gm_AddTime",
         "cm_SendCopyEntityData"
       ],
-      "doc": "Enough evidence: action 0x45, HE_ERPRESSUNG (blackmail), is requested with the current game time. The dialog also computes now + 96 hours with gm_AddTime but never uses it; the 96-hour wait comes from the action's start handler he_StartDuellChallenge (he_StartDuellChallenge.c:65).",
-      "src": "d2_RunErpressungDialog.c:128"
+      "doc": "Enough evidence: action 0x45, HE_ERPRESSUNG (blackmail), is requested with the current game time. The dialog also computes now + 96 hours with gm_AddTime but never uses it; the 96-hour wait comes from the action's start handler he_StartDuellChallenge (he_StartDuellChallenge.c:66).",
+      "src": "d2_RunErpressungDialog.c:129"
     },
     {
       "from": "c-ai",
@@ -211,7 +211,7 @@
         "cm_RequestCopyEntityData"
       ],
       "doc": "Too little evidence: the attempt only costs 0x1a favour with the victim.",
-      "src": "d2_RunErpressungDialog.c:132"
+      "src": "d2_RunErpressungDialog.c:133"
     },
     {
       "from": "list",
@@ -219,7 +219,7 @@
       "event": "click-person",
       "guard": "!can_act",
       "doc": "The player lacks the 2 action points; nothing happens.",
-      "src": "d2_RunErpressungDialog.c:183"
+      "src": "d2_RunErpressungDialog.c:184"
     },
     {
       "from": "list",
@@ -230,7 +230,7 @@
         "d2_ShowModalMessageBox"
       ],
       "doc": "This person cannot be blackmailed right now; text 0x1d52.",
-      "src": "d2_RunErpressungDialog.c:185"
+      "src": "d2_RunErpressungDialog.c:186"
     },
     {
       "from": "list",
@@ -241,7 +241,7 @@
         "d2_ShowModalMessageBox"
       ],
       "doc": "Fewer than three pieces of evidence are not enough; a message says so.",
-      "src": "d2_RunErpressungDialog.c:189"
+      "src": "d2_RunErpressungDialog.c:190"
     },
     {
       "from": "list",
@@ -255,7 +255,7 @@
         "gm_HandleErpressung"
       ],
       "doc": "The blackmail is carried out and the list closes.",
-      "src": "d2_RunErpressungDialog.c:193"
+      "src": "d2_RunErpressungDialog.c:194"
     },
     {
       "from": "list",
@@ -268,18 +268,18 @@
         "gm_HandleErpressung"
       ],
       "doc": "The attempt was made but the handler asks to keep the list open.",
-      "src": "d2_RunErpressungDialog.c:196"
+      "src": "d2_RunErpressungDialog.c:197"
     },
     {
       "from": "list",
       "to": "closed",
       "event": "right-click",
       "doc": "The player right clicks, which dismisses the dialog.",
-      "src": "d2_RunErpressungDialog.c:203"
+      "src": "d2_RunErpressungDialog.c:204"
     }
   ],
   "notes": [
     "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
-    "Mask 0x200 at +0x1c8 marks a person who is already being blackmailed (set on the victim by he_StartDuellChallenge, the start handler registered for action 0x45 at he_RegisterEventHandlers.c:141). GOLD differs by 3 bytes in size and uses ERPRESSUNG_ macros for form and message. Loop flags 0x657c7."
+    "Mask 0x200 at +0x1c8 marks a person who is already being blackmailed (set on the victim by he_StartDuellChallenge, the start handler registered for action 0x45 at he_RegisterEventHandlers.c:142). GOLD differs by 3 bytes in size and uses ERPRESSUNG_ macros for form and message. Loop flags 0x657c7."
   ]
 }

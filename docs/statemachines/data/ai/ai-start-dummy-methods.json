@@ -106,7 +106,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartDummyBeruf.c:4",
+      "src": "ai_StartDummyBeruf.c:5",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -116,7 +116,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartDummyBeruf.c:4",
+      "src": "ai_StartDummyBeruf.c:5",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -126,7 +126,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartDummyBeruf.c:4",
+      "src": "ai_StartDummyBeruf.c:5",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -134,8 +134,8 @@
       "to": "rejected",
       "guard": "action != 0 || busy != 0",
       "returns": "0",
-      "doc": "A nested call (nonzero parent method id or request code) is refused, so the placeholder is only offered to the top-level loop. Same test at ai_StartDummyVergnuegen.c:6 and ai_StartDummyFortpflanzung.c:6.",
-      "src": "ai_StartDummyBeruf.c:7"
+      "doc": "A nested call (nonzero parent method id or request code) is refused, so the placeholder is only offered to the top-level loop. Same test at ai_StartDummyVergnuegen.c:7 and ai_StartDummyFortpflanzung.c:7.",
+      "src": "ai_StartDummyBeruf.c:8"
     },
     {
       "from": "c-top",
@@ -145,7 +145,7 @@
         "ret = 2"
       ],
       "returns": "2",
-      "src": "ai_StartDummyBeruf.c:9",
+      "src": "ai_StartDummyBeruf.c:10",
       "doc": "DummyBeruf offers itself. Its drive keeps the actor busy with its profession."
     },
     {
@@ -156,7 +156,7 @@
         "ret = 3"
       ],
       "returns": "3",
-      "src": "ai_StartDummyVergnuegen.c:9",
+      "src": "ai_StartDummyVergnuegen.c:10",
       "doc": "DummyVergnuegen offers itself. Its drive is amusement."
     },
     {
@@ -166,7 +166,7 @@
         "ret = 8"
       ],
       "returns": "8",
-      "src": "ai_StartDummyFortpflanzung.c:9",
+      "src": "ai_StartDummyFortpflanzung.c:10",
       "doc": "DummyFortpflanzung offers itself. Its drive is having children."
     }
   ]

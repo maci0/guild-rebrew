@@ -124,7 +124,7 @@
         "ret = -4"
       ],
       "doc": "The tutorial is not running, so there is nothing to attach a popup to.",
-      "src": "d2_OpenTutorialMainDialog.c:24"
+      "src": "d2_OpenTutorialMainDialog.c:25"
     },
     {
       "from": "closed",
@@ -134,7 +134,7 @@
         "d2_CreateActionPopupSlot"
       ],
       "doc": "The tutorial asks for its explanation popup.",
-      "src": "d2_OpenTutorialMainDialog.c:29"
+      "src": "d2_OpenTutorialMainDialog.c:30"
     },
     {
       "from": "create",
@@ -144,7 +144,7 @@
         "ret = -1"
       ],
       "doc": "The popup could not be created. The script gets -1.",
-      "src": "d2_OpenTutorialMainDialog.c:32"
+      "src": "d2_OpenTutorialMainDialog.c:33"
     },
     {
       "from": "create",
@@ -159,7 +159,7 @@
         "d2_GetWindowListItem"
       ],
       "doc": "The popup is centered on screen and the continue button is added and remembered.",
-      "src": "d2_OpenTutorialMainDialog.c:41"
+      "src": "d2_OpenTutorialMainDialog.c:42"
     },
     {
       "from": "waiting",
@@ -169,7 +169,7 @@
         "ret = -4"
       ],
       "doc": "A popup is already shown. A second one is refused.",
-      "src": "d2_OpenTutorialMainDialog.c:27"
+      "src": "d2_OpenTutorialMainDialog.c:28"
     },
     {
       "from": "closed",
@@ -179,7 +179,7 @@
         "ret = -4"
       ],
       "doc": "There is no popup to wait for.",
-      "src": "d2_PollTutorialVoiceDone.c:21"
+      "src": "d2_PollTutorialVoiceDone.c:22"
     },
     {
       "from": "waiting",
@@ -189,7 +189,7 @@
         "ret = 0"
       ],
       "doc": "Nothing was pressed, or another HUD than the tutorial HUD is active. The script keeps waiting.",
-      "src": "d2_PollTutorialVoiceDone.c:46"
+      "src": "d2_PollTutorialVoiceDone.c:47"
     },
     {
       "from": "waiting",
@@ -204,7 +204,7 @@
         "sb_StopVoice"
       ],
       "doc": "The player clicked continue. A voice line that is still playing is cut off.",
-      "src": "d2_PollTutorialVoiceDone.c:33"
+      "src": "d2_PollTutorialVoiceDone.c:34"
     },
     {
       "from": "waiting",
@@ -214,7 +214,7 @@
         "ret = 0"
       ],
       "doc": "The click came while another HUD is active and is ignored.",
-      "src": "d2_PollTutorialVoiceDone.c:46"
+      "src": "d2_PollTutorialVoiceDone.c:47"
     },
     {
       "from": "waiting",
@@ -229,7 +229,7 @@
         "sb_StopVoice"
       ],
       "doc": "The player pressed Enter instead of clicking. A voice line that is still playing is cut off.",
-      "src": "d2_PollTutorialVoiceDone.c:43"
+      "src": "d2_PollTutorialVoiceDone.c:44"
     },
     {
       "from": "waiting",
@@ -239,7 +239,7 @@
         "ret = 0"
       ],
       "doc": "Enter was pressed while another HUD is active and is ignored.",
-      "src": "d2_PollTutorialVoiceDone.c:46"
+      "src": "d2_PollTutorialVoiceDone.c:47"
     }
   ],
   "notes": [

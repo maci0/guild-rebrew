@@ -132,7 +132,7 @@
     {
       "id": "arm",
       "label": "Buffer provided",
-      "doc": "cm_PollCommandQueue sets nt_RecvBuffer to its command slot (cm_PollCommandQueue.c:28)."
+      "doc": "cm_PollCommandQueue sets nt_RecvBuffer to its command slot (cm_PollCommandQueue.c:29)."
     },
     {
       "id": "call",
@@ -196,7 +196,7 @@
         "rx = 0"
       ],
       "doc": "The command layer wants the next server command.",
-      "src": "cm_PollCommandQueue.c:28"
+      "src": "cm_PollCommandQueue.c:29"
     },
     {
       "from": "header",

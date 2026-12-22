@@ -191,7 +191,7 @@
         "cm_RecycleCommandQueueNode",
         "main_ExitToFrameHandler"
       ],
-      "src": "cm_IsQueuedCommandComplete.c:86",
+      "src": "cm_IsQueuedCommandComplete.c:88",
       "doc": "The connection is lost. Every waiting request is answered with failure and the game leaves the running session."
     },
     {
@@ -199,35 +199,35 @@
       "to": "idle",
       "event": "next",
       "doc": "The queue is empty after the drain, so the walk does nothing.",
-      "src": "cm_IsQueuedCommandComplete.c:109"
+      "src": "cm_IsQueuedCommandComplete.c:111"
     },
     {
       "from": "idle",
       "to": "scan",
       "event": "call",
       "guard": "nodes > 0",
-      "src": "cm_IsQueuedCommandComplete.c:110",
+      "src": "cm_IsQueuedCommandComplete.c:112",
       "doc": "The game loop asks for the ready commands to be applied."
     },
     {
       "from": "idle",
       "to": "idle",
       "event": "call",
-      "src": "cm_IsQueuedCommandComplete.c:109",
+      "src": "cm_IsQueuedCommandComplete.c:111",
       "doc": "No command is waiting, so nothing in the world changes."
     },
     {
       "from": "scan",
       "to": "group",
       "guard": "in_group || type == 5",
-      "src": "cm_IsQueuedCommandComplete.c:114",
+      "src": "cm_IsQueuedCommandComplete.c:116",
       "doc": "The command is the start of an all-or-nothing group, or such a group is still being collected."
     },
     {
       "from": "scan",
       "to": "skipped",
       "guard": "type == 7 || !complete",
-      "src": "cm_IsQueuedCommandComplete.c:131",
+      "src": "cm_IsQueuedCommandComplete.c:133",
       "doc": "The command is an attachment piece or still waits for pieces. It stays where it is."
     },
     {
@@ -236,21 +236,21 @@
       "calls": [
         "cm_ReassembleQueuedCommand"
       ],
-      "src": "cm_IsQueuedCommandComplete.c:132",
+      "src": "cm_IsQueuedCommandComplete.c:134",
       "doc": "The command may run. It leaves the queue and its attachment is put together."
     },
     {
       "from": "unlinked",
       "to": "dropped",
       "guard": "type >= 0x6a",
-      "src": "cm_IsQueuedCommandComplete.c:145",
+      "src": "cm_IsQueuedCommandComplete.c:147",
       "doc": "The packet names a command the game does not have (id 0x6a or above) and is thrown away."
     },
     {
       "from": "unlinked",
       "to": "no-handle",
       "guard": "handle == -1",
-      "src": "cm_IsQueuedCommandComplete.c:147",
+      "src": "cm_IsQueuedCommandComplete.c:149",
       "doc": "Somebody else issued this command."
     },
     {
@@ -259,7 +259,7 @@
       "actions": [
         "status = 2"
       ],
-      "src": "cm_IsQueuedCommandComplete.c:151",
+      "src": "cm_IsQueuedCommandComplete.c:153",
       "doc": "This client issued the command and is waiting for the answer."
     },
     {
@@ -270,7 +270,7 @@
         "last_requ = seq",
         "lost = 0"
       ],
-      "src": "cm_IsQueuedCommandComplete.c:157",
+      "src": "cm_IsQueuedCommandComplete.c:159",
       "doc": "The command is the next one this client sent, in order. Nothing was lost on the way."
     },
     {
@@ -280,14 +280,14 @@
         "last_requ = seq",
         "lost = 1"
       ],
-      "doc": "Any other count. Two cases only format a log line and leave cm_LastRequCount alone: count equal to cm_LastSyncCount (cm_IsQueuedCommandComplete.c:159) and a sync packet, type 0x20 sub type 0xe (cm_IsQueuedCommandComplete.c:168). The simulator does not model those two.",
-      "src": "cm_IsQueuedCommandComplete.c:183"
+      "doc": "Any other count. Two cases only format a log line and leave cm_LastRequCount alone: count equal to cm_LastSyncCount (cm_IsQueuedCommandComplete.c:161) and a sync packet, type 0x20 sub type 0xe (cm_IsQueuedCommandComplete.c:170). The simulator does not model those two.",
+      "src": "cm_IsQueuedCommandComplete.c:185"
     },
     {
       "from": "no-handle",
       "to": "dispatch",
       "event": "next",
-      "src": "cm_IsQueuedCommandComplete.c:186",
+      "src": "cm_IsQueuedCommandComplete.c:188",
       "doc": "The handler is called without a result record."
     },
     {
@@ -298,7 +298,7 @@
       "actions": [
         "nodes--"
       ],
-      "src": "cm_IsQueuedCommandComplete.c:192",
+      "src": "cm_IsQueuedCommandComplete.c:194",
       "doc": "More commands are waiting in the queue. The walker looks at the next one."
     },
     {
@@ -308,7 +308,7 @@
       "actions": [
         "nodes = 0"
       ],
-      "src": "cm_IsQueuedCommandComplete.c:195",
+      "src": "cm_IsQueuedCommandComplete.c:197",
       "doc": "That was the last queued command. The pass is over."
     },
     {
@@ -319,7 +319,7 @@
       "actions": [
         "nodes--"
       ],
-      "src": "cm_IsQueuedCommandComplete.c:192",
+      "src": "cm_IsQueuedCommandComplete.c:194",
       "doc": "More commands are waiting in the queue. The walker looks at the next one."
     },
     {
@@ -329,7 +329,7 @@
       "actions": [
         "nodes = 0"
       ],
-      "src": "cm_IsQueuedCommandComplete.c:195",
+      "src": "cm_IsQueuedCommandComplete.c:197",
       "doc": "That was the last queued command. The pass is over."
     },
     {
@@ -340,7 +340,7 @@
       "actions": [
         "nodes--"
       ],
-      "src": "cm_IsQueuedCommandComplete.c:192",
+      "src": "cm_IsQueuedCommandComplete.c:194",
       "doc": "More commands are waiting in the queue. The walker looks at the next one."
     },
     {
@@ -350,7 +350,7 @@
       "actions": [
         "nodes = 0"
       ],
-      "src": "cm_IsQueuedCommandComplete.c:195",
+      "src": "cm_IsQueuedCommandComplete.c:197",
       "doc": "That was the last queued command. The pass is over."
     },
     {
@@ -361,7 +361,7 @@
       "actions": [
         "nodes--"
       ],
-      "src": "cm_IsQueuedCommandComplete.c:192",
+      "src": "cm_IsQueuedCommandComplete.c:194",
       "doc": "More commands are waiting in the queue. The walker looks at the next one."
     },
     {
@@ -371,7 +371,7 @@
       "actions": [
         "nodes = 0"
       ],
-      "src": "cm_IsQueuedCommandComplete.c:195",
+      "src": "cm_IsQueuedCommandComplete.c:197",
       "doc": "That was the last queued command. The pass is over."
     }
   ],

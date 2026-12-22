@@ -133,7 +133,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartDunkleEcke.c:7",
+      "src": "ai_StartDunkleEcke.c:8",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -143,7 +143,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartDunkleEcke.c:7",
+      "src": "ai_StartDunkleEcke.c:8",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -153,7 +153,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartDunkleEcke.c:7",
+      "src": "ai_StartDunkleEcke.c:8",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -164,7 +164,7 @@
         "gm_CheckStatLevel"
       ],
       "returns": "0",
-      "src": "ai_StartDunkleEcke.c:20",
+      "src": "ai_StartDunkleEcke.c:21",
       "doc": "The parent method is not 0 (the top-level loop), 0x25 (Spionage) or 0x32 (this method), or a request code is pending. The method is not offered."
     },
     {
@@ -173,7 +173,7 @@
       "calls": [
         "gm_GetOppositeStatIndex"
       ],
-      "src": "ai_StartDunkleEcke.c:23",
+      "src": "ai_StartDunkleEcke.c:24",
       "doc": "The parent method is 0, 0x25 or 0x32 and no request code is pending, so the stat checks follow."
     },
     {
@@ -185,7 +185,7 @@
       ],
       "returns": "0x32",
       "doc": "Preset request is accepted unchanged.",
-      "src": "ai_StartDunkleEcke.c:25"
+      "src": "ai_StartDunkleEcke.c:26"
     },
     {
       "from": "c-skill",
@@ -198,13 +198,13 @@
         "ai_FindDunkleEckeTarget"
       ],
       "returns": "0x32",
-      "src": "ai_StartDunkleEcke.c:28",
+      "src": "ai_StartDunkleEcke.c:29",
       "doc": "The actor is skilled and can send an informant out from its own tavern."
     },
     {
       "from": "c-skill",
       "to": "c-crime",
-      "src": "ai_StartDunkleEcke.c:33",
+      "src": "ai_StartDunkleEcke.c:34",
       "doc": "No informant can be sent, so the actor looks for evidence on sale instead."
     },
     {
@@ -218,14 +218,14 @@
         "ai_FindDunkleEckeStraftat"
       ],
       "returns": "0x32",
-      "src": "ai_StartDunkleEcke.c:34",
+      "src": "ai_StartDunkleEcke.c:35",
       "doc": "The character found a Dunkle Ecke (dark corner) in somebody else's tavern. Half of the time it will buy the evidence of a crime offered there, otherwise it only notes the visit."
     },
     {
       "from": "c-crime",
       "to": "rejected",
       "returns": "0",
-      "src": "ai_StartDunkleEcke.c:39",
+      "src": "ai_StartDunkleEcke.c:40",
       "doc": "Neither an informant nor evidence on sale is available."
     }
   ],

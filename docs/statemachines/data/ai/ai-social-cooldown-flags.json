@@ -151,7 +151,7 @@
         "cm_RequestChangeBits"
       ],
       "doc": "The character is remembered as a pamphleteer.",
-      "src": "ai_RunPamphlete.c:12"
+      "src": "ai_RunPamphlete.c:13"
     },
     {
       "from": "*",
@@ -164,7 +164,7 @@
         "cm_RequestChangeBits"
       ],
       "doc": "The character is remembered as a denouncer.",
-      "src": "ai_RunAnschwaerzen.c:10"
+      "src": "ai_RunAnschwaerzen.c:11"
     },
     {
       "from": "*",
@@ -177,7 +177,7 @@
         "cm_RequestChangeBits"
       ],
       "doc": "The character is remembered as a briber.",
-      "src": "ai_RunBestechung.c:52"
+      "src": "ai_RunBestechung.c:53"
     },
     {
       "from": "*",
@@ -190,7 +190,7 @@
         "gm_RandomMod"
       ],
       "doc": "A recent pamphleteer goes on only when the roll is 0 (1 in 4).",
-      "src": "ai_StartPamphlete.c:35"
+      "src": "ai_StartPamphlete.c:36"
     },
     {
       "from": "*",
@@ -203,7 +203,7 @@
         "gm_RandomMod"
       ],
       "doc": "A denouncer tries again only when the roll is 0 (1 in 8).",
-      "src": "ai_SelectBestMethod.c:289"
+      "src": "ai_SelectBestMethod.c:291"
     },
     {
       "from": "*",
@@ -216,7 +216,7 @@
         "gm_RandomMod"
       ],
       "doc": "A briber who is inside a building tries again only when the roll is 0 (1 in 8). A character in no building (and not of kind 3) skips this test and is handed to ai_SelectBestMethod(9) instead.",
-      "src": "ai_StartBestechung.c:51"
+      "src": "ai_StartBestechung.c:52"
     }
   ],
   "notes": [

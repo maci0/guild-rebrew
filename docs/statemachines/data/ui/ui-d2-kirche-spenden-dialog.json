@@ -139,35 +139,35 @@
         "donated = 0",
         "close_requested = 0"
       ],
-      "src": "d2_RunKircheSpendenDialog.c:113",
+      "src": "d2_RunKircheSpendenDialog.c:109",
       "doc": "The player clicked the donation box in a church."
     },
     {
       "from": "precheck",
       "to": "rejected",
       "guard": "!building_ok",
-      "src": "d2_RunKircheSpendenDialog.c:117",
+      "src": "d2_RunKircheSpendenDialog.c:113",
       "doc": "There is no church record or the church has no owner, so there is nobody to donate to."
     },
     {
       "from": "precheck",
       "to": "rejected",
       "guard": "!foreign",
-      "src": "d2_RunKircheSpendenDialog.c:123",
+      "src": "d2_RunKircheSpendenDialog.c:119",
       "doc": "The church belongs to the player. Donating to yourself is not allowed."
     },
     {
       "from": "precheck",
       "to": "rejected",
       "guard": "!priest_found",
-      "src": "d2_RunKircheSpendenDialog.c:127",
+      "src": "d2_RunKircheSpendenDialog.c:123",
       "doc": "No object of type 0xe8 was found in the church to receive the money (its exact role is unknown)."
     },
     {
       "from": "precheck",
       "to": "refused",
       "guard": "!can_afford",
-      "src": "d2_RunKircheSpendenDialog.c:147",
+      "src": "d2_RunKircheSpendenDialog.c:143",
       "calls": [
         "d2_LoadForm",
         "d2_CenterDialogWindows",
@@ -178,7 +178,7 @@
     {
       "from": "precheck",
       "to": "open",
-      "src": "d2_RunKircheSpendenDialog.c:155",
+      "src": "d2_RunKircheSpendenDialog.c:151",
       "calls": [
         "d2_LoadForm",
         "d2_CenterDialogWindows",
@@ -195,7 +195,7 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunKircheSpendenDialog.c:177",
+      "src": "d2_RunKircheSpendenDialog.c:173",
       "doc": "The player right clicks to dismiss the dialog. Nothing is sent; the loop ends on the next frame."
     },
     {
@@ -203,7 +203,7 @@
       "to": "closed",
       "event": "frame",
       "guard": "close_requested",
-      "src": "d2_RunKircheSpendenDialog.c:222",
+      "src": "d2_RunKircheSpendenDialog.c:218",
       "calls": [
         "d2_DestroyForm",
         "d3_EndCameraAndUiMode"
@@ -214,7 +214,7 @@
       "from": "refused",
       "to": "refused",
       "event": "frame",
-      "src": "d2_RunKircheSpendenDialog.c:222",
+      "src": "d2_RunKircheSpendenDialog.c:218",
       "doc": "A frame passes with no close request. The dialog stays on screen."
     },
     {
@@ -224,7 +224,7 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunKircheSpendenDialog.c:177",
+      "src": "d2_RunKircheSpendenDialog.c:173",
       "doc": "The player right clicks to dismiss the dialog. Nothing is sent; the loop ends on the next frame."
     },
     {
@@ -236,7 +236,7 @@
         "donated = 1",
         "close_requested = 1"
       ],
-      "src": "d2_RunKircheSpendenDialog.c:184",
+      "src": "d2_RunKircheSpendenDialog.c:180",
       "calls": [
         "d2_GetControlValue",
         "gm_ConvertUnitsToAmount",
@@ -252,7 +252,7 @@
       "from": "open",
       "to": "open",
       "event": "donate",
-      "src": "d2_RunKircheSpendenDialog.c:184",
+      "src": "d2_RunKircheSpendenDialog.c:180",
       "calls": [
         "d2_GetControlValue",
         "gm_ConvertUnitsToAmount",
@@ -267,7 +267,7 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunKircheSpendenDialog.c:218",
+      "src": "d2_RunKircheSpendenDialog.c:214",
       "doc": "The player presses cancel and leaves without donating."
     },
     {
@@ -275,7 +275,7 @@
       "to": "closed",
       "event": "frame",
       "guard": "close_requested",
-      "src": "d2_RunKircheSpendenDialog.c:222",
+      "src": "d2_RunKircheSpendenDialog.c:218",
       "calls": [
         "d2_DestroyForm",
         "d3_EndCameraAndUiMode"
@@ -286,7 +286,7 @@
       "from": "open",
       "to": "open",
       "event": "frame",
-      "src": "d2_RunKircheSpendenDialog.c:222",
+      "src": "d2_RunKircheSpendenDialog.c:218",
       "doc": "A frame passes with no close request. The dialog stays on screen."
     }
   ],

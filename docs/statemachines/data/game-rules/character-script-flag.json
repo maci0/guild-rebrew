@@ -246,7 +246,7 @@
         "ahm_ResetEntityState"
       ],
       "doc": "A new master starts out running the business. ahm_ResetEntityState clears the word block again, sets +0x1c0 to -1 and sets bit 0 for kind 1 or 2 slots with the master byte.",
-      "src": "alchemistry_logic.c:101"
+      "src": "alchemistry_logic.c:102"
     },
     {
       "from": "*",
@@ -270,7 +270,7 @@
         "ahm_ResetEntityState"
       ],
       "doc": "The new employee takes over the master settings the building remembers from the last Meisterbrief, including 'allowed to meddle'. The bit set by ahm_ResetEntityState just before is overwritten.",
-      "src": "cm_ClientExEmployWorker.c:135"
+      "src": "cm_ClientExEmployWorker.c:136"
     },
     {
       "from": "*",
@@ -280,7 +280,7 @@
         "flag = 0"
       ],
       "doc": "The building's stored settings say the master stays out of the business.",
-      "src": "cm_ClientExEmployWorker.c:135"
+      "src": "cm_ClientExEmployWorker.c:136"
     },
     {
       "from": "*",
@@ -296,7 +296,7 @@
         "d2_InitProdSettingControls"
       ],
       "doc": "The player lets the master run the business. The word is sent as an attribute change for master+0x1b4 and again for building+0x99.",
-      "src": "d2_RunProdSettingsDialog.c:268"
+      "src": "d2_RunProdSettingsDialog.c:269"
     },
     {
       "from": "*",
@@ -312,7 +312,7 @@
         "d2_InitProdSettingControls"
       ],
       "doc": "The player takes the business back from the master.",
-      "src": "d2_RunProdSettingsDialog.c:284"
+      "src": "d2_RunProdSettingsDialog.c:285"
     },
     {
       "from": "clear",
@@ -339,7 +339,7 @@
         "flag = 0"
       ],
       "doc": "When a dynasty takes over the building, the character found for it loses its role byte +0x165 and stops running the business; for building classes 5 and 9 its +0x16c link is also cleared.",
-      "src": "spiel.c:3724"
+      "src": "spiel.c:3770"
     },
     {
       "from": "clear",
@@ -384,7 +384,7 @@
         "he_SetEntityScriptFlag"
       ],
       "doc": "At a shift hour one idling assistant (role 0x1c, kind 0x14) working at the household's home may be put back to work, one time in four.",
-      "src": "gm_UpdateWorkerArrival.c:51"
+      "src": "gm_UpdateWorkerArrival.c:52"
     },
     {
       "from": "set",
@@ -401,7 +401,7 @@
         "ch_AttachEntityGfxScript"
       ],
       "doc": "The player thrashes the idling assistant: the flag is cleared, a copy-entity request with code -5 goes out and the FRIEDHOF schlag gfx script is attached to him.",
-      "src": "he_DispatchEntityInteractReturn.c:17"
+      "src": "he_DispatchEntityInteractReturn.c:18"
     },
     {
       "from": "set",
@@ -412,14 +412,14 @@
         "he_SetEntityScriptFlag"
       ],
       "doc": "In GOLDTL and GOLD the clear is refused for a character that owns its own building: he_SetEntityScriptFlag returns before it requests the script exit, so the thrash script still plays but the flag stays.",
-      "src": "he_SetEntityScriptFlag.c:14"
+      "src": "he_SetEntityScriptFlag.c:15"
     },
     {
       "from": "*",
       "to": "*",
       "event": "load",
       "doc": "The saved word block replaces the current one; the bit keeps its saved value.",
-      "src": "loadsave.c:2211"
+      "src": "loadsave.c:2260"
     }
   ],
   "notes": [

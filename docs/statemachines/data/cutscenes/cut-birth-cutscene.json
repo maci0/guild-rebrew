@@ -138,7 +138,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "cut_birth_death_events.c:59",
+      "src": "cut_birth_death_events.c:58",
       "doc": "Parent or child is missing."
     },
     {
@@ -152,7 +152,7 @@
       "calls": [
         "cm_RequestKillSpieler"
       ],
-      "src": "cut_birth_death_events.c:63",
+      "src": "cut_birth_death_events.c:62",
       "doc": "The parent has no spouse or the spouse has kind 0xf, so the child is removed with cm_RequestKillSpieler."
     },
     {
@@ -167,7 +167,7 @@
         "io_FormatTextBuffer",
         "he_SendCmdMessage"
       ],
-      "src": "cut_birth_death_events.c:66",
+      "src": "cut_birth_death_events.c:65",
       "doc": "The birth stands; parents of kind 6 or 7 are sent message 0x11c1."
     },
     {
@@ -285,7 +285,7 @@
     }
   ],
   "notes": [
-    "cut_CheckDeathCutscene returns 1 when gm_GetEntityHealth of the event's first entity is 0 or less, else 0 (cut_birth_death_events.c:173). It has no state of its own.",
+    "cut_CheckDeathCutscene returns 1 when gm_GetEntityHealth of the event's first entity is 0 or less, else 0 (cut_birth_death_events.c:174). It has no state of its own.",
     "The waits in the scene part pass no callback, so a right click only makes them return 1; the code then skips to the naming form instead of tearing down.",
     "The name edit field gets limit argument 15 through d2_SetBildArgument, matching the 16 byte buffer.",
     "When the frame loop ends or he_Event0x85Enabled is set before a name was confirmed, the name buffer holds an empty string if an empty name was tried before, otherwise uninitialised stack bytes, and that buffer is sent as the child's name (cut_birth_death_events.c:142-154).",

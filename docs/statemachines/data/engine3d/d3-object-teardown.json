@@ -123,7 +123,7 @@
       "to": "detached",
       "event": "unlink",
       "doc": "The siblings are joined around the object. If it was the first child, the parent's child pointer moves to the next sibling.",
-      "src": "d3_object.c:234"
+      "src": "d3_object.c:237"
     },
     {
       "from": "linked",
@@ -133,7 +133,7 @@
         "camera_cleared = is_camera"
       ],
       "doc": "For object kinds 1 to 8 the neighbours are joined; other kinds only lose mask 2. If the removed object is the active camera, the engine is left without a camera. The object's own sibling pointers are not cleared.",
-      "src": "d3_object.c:144"
+      "src": "d3_object.c:145"
     },
     {
       "from": "linked",
@@ -147,7 +147,7 @@
         "m_FreeTracked"
       ],
       "doc": "The model parts are released: transparency reset, textures and animations given back, model released. The object stays in the tree without anything to draw.",
-      "src": "d3_object.c:209"
+      "src": "d3_object.c:211"
     },
     {
       "from": "detached",
@@ -161,7 +161,7 @@
         "m_FreeTracked"
       ],
       "doc": "The draw data of an already detached object is released.",
-      "src": "d3_object.c:209"
+      "src": "d3_object.c:211"
     },
     {
       "from": "linked",
@@ -172,7 +172,7 @@
         "d3_DisposeObject"
       ],
       "doc": "The object is unlinked and disposed in one call, which returns 1.",
-      "src": "d3_object.c:263"
+      "src": "d3_object.c:267"
     },
     {
       "from": "detached",
@@ -183,7 +183,7 @@
         "d3_DisposeObject"
       ],
       "doc": "A detached object is disposed. The unlink step runs again: harmless on pointers cleared by d3_UnlinkObject, but after d3_RemoveObjectFromList the old sibling pointers are still set and are written through again.",
-      "src": "d3_object.c:263"
+      "src": "d3_object.c:267"
     }
   ],
   "notes": [

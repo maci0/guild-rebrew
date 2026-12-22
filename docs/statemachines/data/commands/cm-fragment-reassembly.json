@@ -119,8 +119,8 @@
       "actions": [
         "ret = 1"
       ],
-      "doc": "Type 7 nodes report complete but cm_ExecCommand never runs them (cm_IsQueuedCommandComplete.c:131).",
-      "src": "cm_IsQueuedCommandComplete.c:14"
+      "doc": "Type 7 nodes report complete but cm_ExecCommand never runs them (cm_IsQueuedCommandComplete.c:133).",
+      "src": "cm_IsQueuedCommandComplete.c:15"
     },
     {
       "from": "pending",
@@ -130,8 +130,8 @@
       "actions": [
         "ret = 0"
       ],
-      "doc": "First fragment missing, or a later link missing (cm_IsQueuedCommandComplete.c:38).",
-      "src": "cm_IsQueuedCommandComplete.c:25"
+      "doc": "First fragment missing, or a later link missing (cm_IsQueuedCommandComplete.c:39).",
+      "src": "cm_IsQueuedCommandComplete.c:26"
     },
     {
       "from": "pending",
@@ -140,7 +140,7 @@
       "actions": [
         "ret = 1"
       ],
-      "src": "cm_IsQueuedCommandComplete.c:42",
+      "src": "cm_IsQueuedCommandComplete.c:43",
       "doc": "All pieces are already there on the first look."
     },
     {
@@ -150,7 +150,7 @@
       "actions": [
         "present++"
       ],
-      "src": "cm_EnqueueCommand.c:28",
+      "src": "cm_EnqueueCommand.c:29",
       "doc": "Another piece of the attachment arrives from the network."
     },
     {
@@ -160,7 +160,7 @@
       "actions": [
         "present++"
       ],
-      "src": "cm_EnqueueCommand.c:28",
+      "src": "cm_EnqueueCommand.c:29",
       "doc": "Another piece arrives while the command is waiting."
     },
     {
@@ -171,7 +171,7 @@
       "actions": [
         "ret = 1"
       ],
-      "src": "cm_IsQueuedCommandComplete.c:42",
+      "src": "cm_IsQueuedCommandComplete.c:43",
       "doc": "The last missing piece has arrived, so the command may run on this pass."
     },
     {
@@ -181,7 +181,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "cm_IsQueuedCommandComplete.c:25",
+      "src": "cm_IsQueuedCommandComplete.c:26",
       "doc": "Still not all pieces. The command stays in the queue for the next step."
     },
     {
@@ -189,14 +189,14 @@
       "to": "ready",
       "event": "reassemble",
       "doc": "The command has no attachment, so it can run at once. Returns 0 when next_fragment_tick is 0.",
-      "src": "cm_ReassembleQueuedCommand.c:28"
+      "src": "cm_ReassembleQueuedCommand.c:29"
     },
     {
       "from": "complete-chain",
       "to": "ready",
       "event": "reassemble",
       "doc": "Length from the first 2 bytes of the first fragment, 126 bytes from it, then 128 bytes per fragment until the length is covered.",
-      "src": "cm_ReassembleQueuedCommand.c:46"
+      "src": "cm_ReassembleQueuedCommand.c:47"
     }
   ],
   "notes": [

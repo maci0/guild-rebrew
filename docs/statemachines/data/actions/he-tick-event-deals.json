@@ -56,7 +56,7 @@
       "actions": [
         "countdown--"
       ],
-      "src": "he_TickEventDeals.c:23",
+      "src": "he_TickEventDeals.c:24",
       "doc": "The deal's last round is over. Its id field is zeroed, which marks the offer as gone."
     },
     {
@@ -66,7 +66,7 @@
       "actions": [
         "countdown--"
       ],
-      "src": "he_TickEventDeals.c:22",
+      "src": "he_TickEventDeals.c:23",
       "doc": "A round passes and the deal offer stays valid for one round less."
     },
     {
@@ -78,7 +78,7 @@
         "countdown--"
       ],
       "doc": "The byte keeps counting down below zero; nothing is cleared.",
-      "src": "he_TickEventDeals.c:22"
+      "src": "he_TickEventDeals.c:23"
     }
   ],
   "notes": [

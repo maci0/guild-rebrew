@@ -172,20 +172,20 @@
         "gm_RandomMod"
       ],
       "doc": "Due time = now + 1 hour + (gm_RandomMod(0x1e) - 0x14) minutes.",
-      "src": "he_StartCaptiveReleaseOffer.c:11"
+      "src": "he_StartCaptiveReleaseOffer.c:12"
     },
     {
       "from": "*",
       "to": "sm2",
       "event": "cancel",
-      "src": "he_CancelInvalidBuildingAction.c:74",
+      "src": "he_CancelInvalidBuildingAction.c:75",
       "doc": "The owner entity of the action no longer exists or was replaced. The framework marks the record so the handler removes it on this dispatch. Kind 0x39 is not checked for a dead owner."
     },
     {
       "from": "*",
       "to": "sm1",
       "event": "abort",
-      "src": "command.c:5567",
+      "src": "command.c:5575",
       "doc": "Another part of the game cancels this action. The handler sees the cancel value on its next dispatch."
     },
     {
@@ -196,7 +196,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunCaptiveReleaseOffer.c:33",
+      "src": "he_RunCaptiveReleaseOffer.c:132",
       "doc": "The prisoner or the jailer no longer exists, so the bribe is dropped."
     },
     {
@@ -205,14 +205,14 @@
       "event": "tick",
       "guard": "!b_is_player && due",
       "doc": "The response time has passed, so the computer controlled jailer decides now. Every state value, including -1 and -2, is replaced by 2.",
-      "src": "he_RunCaptiveReleaseOffer.c:40"
+      "src": "he_RunCaptiveReleaseOffer.c:139"
     },
     {
       "from": "s0",
       "to": "s0",
       "event": "tick",
       "guard": "!b_is_player",
-      "src": "he_RunCaptiveReleaseOffer.c:38",
+      "src": "he_RunCaptiveReleaseOffer.c:137",
       "doc": "A computer controlled jailer takes his time: nothing happens until the response time has passed."
     },
     {
@@ -220,7 +220,7 @@
       "to": "s1",
       "event": "tick",
       "guard": "!b_is_player",
-      "src": "he_RunCaptiveReleaseOffer.c:38",
+      "src": "he_RunCaptiveReleaseOffer.c:137",
       "doc": "A computer controlled jailer takes his time: nothing happens until the response time has passed."
     },
     {
@@ -228,7 +228,7 @@
       "to": "sm1",
       "event": "tick",
       "guard": "!b_is_player",
-      "src": "he_RunCaptiveReleaseOffer.c:38",
+      "src": "he_RunCaptiveReleaseOffer.c:137",
       "doc": "A computer controlled jailer takes his time: nothing happens until the response time has passed."
     },
     {
@@ -236,7 +236,7 @@
       "to": "sm2",
       "event": "tick",
       "guard": "!b_is_player",
-      "src": "he_RunCaptiveReleaseOffer.c:38",
+      "src": "he_RunCaptiveReleaseOffer.c:137",
       "doc": "A computer controlled jailer takes his time: nothing happens until the response time has passed."
     },
     {
@@ -252,7 +252,7 @@
         "cm_SendBlockCharacter",
         "he_FreeAction"
       ],
-      "src": "he_RunCaptiveReleaseOffer.c:86",
+      "src": "he_RunCaptiveReleaseOffer.c:189",
       "doc": "The jailer takes the bribe. The prisoner A gets text 0x19b3 and walks free: cm_SendBlockCharacter(A, -f_1b1) brings the block counter down to 0."
     },
     {
@@ -268,7 +268,7 @@
         "he_FreeAction"
       ],
       "doc": "The jailer refuses the bribe. The prisoner A gets text 0x19b4 and stays locked up. cm_RequestCopyEntityData(A, B, 10, 1) also changes the favor between the two by 10.",
-      "src": "he_RunCaptiveReleaseOffer.c:91"
+      "src": "he_RunCaptiveReleaseOffer.c:194"
     },
     {
       "from": "s0",
@@ -280,14 +280,14 @@
         "io_AppendText"
       ],
       "doc": "Creates the popup (form Berufe Messagebox Meisterpruefung, type 0x5ec) with text 0x19b2.",
-      "src": "he_RunCaptiveReleaseOffer.c:49"
+      "src": "he_RunCaptiveReleaseOffer.c:148"
     },
     {
       "from": "s1",
       "to": "s1",
       "event": "tick",
       "guard": "!prompt_active || selection == -1",
-      "src": "he_RunCaptiveReleaseOffer.c:53",
+      "src": "he_RunCaptiveReleaseOffer.c:152",
       "doc": "The player has not pressed a button of this popup yet."
     },
     {
@@ -305,7 +305,7 @@
         "he_FreeAction"
       ],
       "doc": "The player B, the jailer who was offered a bribe (kind 0x39 is HE_KERKER_MEISTER_BESTECHEN, bribe the jailer, in he_ActionNames), accepts. A is told with text 0x19b3 and walks free: cm_SendBlockCharacter(A, -f_1b1) brings A's block counter +0x1b1 down to 0. GoldTL and GoldDETL test selection == 2, GOLD tests selection == 0 here.",
-      "src": "he_RunCaptiveReleaseOffer.c:62"
+      "src": "he_RunCaptiveReleaseOffer.c:165"
     },
     {
       "from": "s1",
@@ -321,7 +321,7 @@
         "he_FreeAction"
       ],
       "doc": "The jailer, a human player, refuses the bribe. Only text 0x19b4 is sent; no cm_RequestCopyEntityData on this path.",
-      "src": "he_RunCaptiveReleaseOffer.c:66"
+      "src": "he_RunCaptiveReleaseOffer.c:169"
     },
     {
       "from": "s1",
@@ -334,7 +334,7 @@
         "d2_CloseActionPopup",
         "he_FreeAction"
       ],
-      "src": "he_RunCaptiveReleaseOffer.c:69",
+      "src": "he_RunCaptiveReleaseOffer.c:172",
       "doc": "The popup was closed with a button that is neither accept nor refuse. The bribe ends without any message."
     },
     {
@@ -345,7 +345,7 @@
         "d2_CloseActionPopup",
         "he_FreeAction"
       ],
-      "src": "he_RunCaptiveReleaseOffer.c:74",
+      "src": "he_RunCaptiveReleaseOffer.c:177",
       "doc": "The cancelled action is removed and its record slot released."
     },
     {
@@ -356,7 +356,7 @@
         "d2_CloseActionPopup",
         "he_FreeAction"
       ],
-      "src": "he_RunCaptiveReleaseOffer.c:74",
+      "src": "he_RunCaptiveReleaseOffer.c:177",
       "doc": "The cancelled action is removed and its record slot released."
     }
   ],

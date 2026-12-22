@@ -180,7 +180,7 @@
         "offY = startOffY + cursorY - startCursorY"
       ],
       "doc": "The player grabs the map. The cursor is limited so that the map cannot be pulled past its edges. The press call does not return early: it falls through to the offset update, so the map already follows the polled cursor in this frame.",
-      "src": "d2_UpdateWindowDrag.c:111"
+      "src": "d2_UpdateWindowDrag.c:112"
     },
     {
       "from": "idle",
@@ -189,7 +189,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "d2_UpdateWindowDrag.c:140",
+      "src": "d2_UpdateWindowDrag.c:141",
       "doc": "The player is not dragging, so the view stays where it is."
     },
     {
@@ -211,7 +211,7 @@
         "io_SetMouseCursorPos"
       ],
       "doc": "The player lets go. The map stays where it is and the cursor returns to a stored position.",
-      "src": "d2_UpdateWindowDrag.c:128"
+      "src": "d2_UpdateWindowDrag.c:129"
     },
     {
       "from": "dragging",
@@ -223,7 +223,7 @@
         "offY = startOffY + cursorY - startCursorY"
       ],
       "doc": "The map moves with the mouse.",
-      "src": "d2_UpdateWindowDrag.c:142"
+      "src": "d2_UpdateWindowDrag.c:143"
     }
   ],
   "notes": [

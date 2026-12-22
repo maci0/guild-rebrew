@@ -73,7 +73,7 @@
       ],
       "returns": "0x34",
       "doc": "The character starts over in a new trade.",
-      "src": "ai_RunChangeProfession.c:11"
+      "src": "ai_RunChangeProfession.c:12"
     },
     {
       "from": "*",
@@ -84,7 +84,7 @@
       ],
       "returns": "0",
       "doc": "No building could be placed.",
-      "src": "ai_RunChangeProfession.c:17",
+      "src": "ai_RunChangeProfession.c:18",
       "calls": [
         "amt_ExecGebaeudeBauen"
       ]

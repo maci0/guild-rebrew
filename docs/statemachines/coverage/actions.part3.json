@@ -368,7 +368,7 @@
     "file": "src/Develop/DieGildeAddOn/game/he_StartFriedhofStealAction.c",
     "verdict": "part-of",
     "machine": "action-friedhof-steal",
-    "reason": "Create handler of kind 0x94, called once by he_CreateEventFromRequest. due = created stamp. action_state stays 0. Registered for kind 0x94 in he_RegisterFriedhofHandlers.c:50."
+    "reason": "Create handler of kind 0x94, called once by he_CreateEventFromRequest. due = created stamp. action_state stays 0. Registered for kind 0x94 in he_RegisterFriedhofHandlers.c:51."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_StartGebAbreissen.c",

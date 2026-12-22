@@ -107,7 +107,7 @@
       ],
       "returns": "0x40",
       "doc": "The dynasty extends its residence.",
-      "src": "ai_RunDomizil.c:22"
+      "src": "ai_RunDomizil.c:23"
     },
     {
       "from": "*",
@@ -123,7 +123,7 @@
       ],
       "returns": "0x40",
       "doc": "The dynasty builds its residence.",
-      "src": "ai_RunDomizil.c:44"
+      "src": "ai_RunDomizil.c:45"
     },
     {
       "from": "*",
@@ -135,7 +135,7 @@
       ],
       "returns": "0",
       "doc": "The residence cannot be built here.",
-      "src": "ai_RunDomizil.c:44",
+      "src": "ai_RunDomizil.c:45",
       "calls": [
         "amt_ExecGebaeudeBauen"
       ]
@@ -157,7 +157,7 @@
       ],
       "returns": "0x43",
       "doc": "The character has its sculpture enlarged and pays 30 percent of the type value. Action 0x1e (HE_GEB_UPGRADEN) is sent.",
-      "src": "ai_RunSculpture.c:22"
+      "src": "ai_RunSculpture.c:23"
     },
     {
       "from": "*",
@@ -173,7 +173,7 @@
       ],
       "returns": "0x43",
       "doc": "The character puts up a new sculpture on the chosen site. amt_ExecGebaeudeBauen placed it.",
-      "src": "ai_RunSculpture.c:44"
+      "src": "ai_RunSculpture.c:45"
     },
     {
       "from": "*",
@@ -185,7 +185,7 @@
       ],
       "returns": "0",
       "doc": "The sculpture cannot be placed here.",
-      "src": "ai_RunSculpture.c:44",
+      "src": "ai_RunSculpture.c:45",
       "calls": [
         "amt_ExecGebaeudeBauen"
       ]

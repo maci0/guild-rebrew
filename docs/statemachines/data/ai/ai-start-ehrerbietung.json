@@ -167,7 +167,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartEhrerbietung.c:18",
+      "src": "ai_StartEhrerbietung.c:19",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -177,7 +177,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartEhrerbietung.c:18",
+      "src": "ai_StartEhrerbietung.c:19",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -187,7 +187,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartEhrerbietung.c:18",
+      "src": "ai_StartEhrerbietung.c:19",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -198,13 +198,13 @@
         "gm_CheckStatLevel"
       ],
       "returns": "0",
-      "src": "ai_StartEhrerbietung.c:30",
+      "src": "ai_StartEhrerbietung.c:31",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
       "from": "c-flag",
       "to": "c-x194",
-      "src": "ai_StartEhrerbietung.c:30",
+      "src": "ai_StartEhrerbietung.c:31",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -212,13 +212,13 @@
       "to": "rejected",
       "guard": "x194 < 2",
       "returns": "0",
-      "src": "ai_StartEhrerbietung.c:33",
+      "src": "ai_StartEhrerbietung.c:34",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
       "from": "c-x194",
       "to": "c-parent",
-      "src": "ai_StartEhrerbietung.c:33",
+      "src": "ai_StartEhrerbietung.c:34",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -226,13 +226,13 @@
       "to": "rejected",
       "guard": "a1 != 0x47 && a1 != 0",
       "returns": "0",
-      "src": "ai_StartEhrerbietung.c:36",
+      "src": "ai_StartEhrerbietung.c:37",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
       "from": "c-parent",
       "to": "c-pre",
-      "src": "ai_StartEhrerbietung.c:36",
+      "src": "ai_StartEhrerbietung.c:37",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -240,13 +240,13 @@
       "to": "rejected",
       "guard": "busy != 0 || stat_level == 0 || kind3",
       "returns": "0",
-      "src": "ai_StartEhrerbietung.c:39",
+      "src": "ai_StartEhrerbietung.c:40",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
       "from": "c-pre",
       "to": "c-building",
-      "src": "ai_StartEhrerbietung.c:39",
+      "src": "ai_StartEhrerbietung.c:40",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -257,13 +257,13 @@
         "gm_QueryEntities"
       ],
       "returns": "0",
-      "src": "ai_StartEhrerbietung.c:67",
+      "src": "ai_StartEhrerbietung.c:68",
       "doc": "The actor does not own the building this action needs."
     },
     {
       "from": "c-building",
       "to": "c-target",
-      "src": "ai_StartEhrerbietung.c:67",
+      "src": "ai_StartEhrerbietung.c:68",
       "doc": "A suitable building exists and a recipient is looked for."
     },
     {
@@ -275,7 +275,7 @@
         "gm_RandomMod"
       ],
       "returns": "0",
-      "src": "ai_StartEhrerbietung.c:48",
+      "src": "ai_StartEhrerbietung.c:49",
       "doc": "No suitable target exists among the entities the actor knows, so the plan is dropped."
     },
     {
@@ -289,11 +289,11 @@
         "gm_RandomMod"
       ],
       "doc": "The character will pay homage to the chosen person and stake some of its points. result = {type 7, +4 target id, +0xc 0, +0x10 stake}.",
-      "src": "ai_StartEhrerbietung.c:60"
+      "src": "ai_StartEhrerbietung.c:61"
     }
   ],
   "notes": [
-    "The callback returns 0x45, the id of Verfluchen, while it accepts parent id 0x47 (line 36 against line 64). It is registered in ai_RegisterSocialMethods.c:155 with ai_RunEhrerbietung. With saved_method 0x45 ai_RunSelectedMethod would call the run callback of method 0x45. This is what the matched code does.",
+    "The callback returns 0x45, the id of Verfluchen, while it accepts parent id 0x47 (line 36 against line 64). It is registered in ai_RegisterSocialMethods.c:228 with ai_RunEhrerbietung. With saved_method 0x45 ai_RunSelectedMethod would call the run callback of method 0x45. This is what the matched code does.",
     "The target search runs for the first matching building only; a failed search returns 0 without trying other buildings."
   ]
 }

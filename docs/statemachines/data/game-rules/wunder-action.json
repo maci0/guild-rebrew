@@ -131,7 +131,7 @@
         "ret = 0"
       ],
       "doc": "The office holder invokes the miracle privilege.",
-      "src": "gm_HandleWunder.c:66"
+      "src": "gm_HandleWunder.c:67"
     },
     {
       "from": "done",
@@ -142,7 +142,7 @@
         "ret = 0"
       ],
       "doc": "The miracle privilege is invoked again.",
-      "src": "gm_HandleWunder.c:66"
+      "src": "gm_HandleWunder.c:67"
     },
     {
       "from": "entry",
@@ -153,7 +153,7 @@
       ],
       "returns": "0x20",
       "doc": "An AI person with fewer than 4 points cannot afford the miracle; 0x20 tells the AI planner it failed.",
-      "src": "gm_HandleWunder.c:73"
+      "src": "gm_HandleWunder.c:74"
     },
     {
       "from": "entry",
@@ -171,7 +171,7 @@
       ],
       "returns": "0x10",
       "doc": "An AI person pays 4 points and a random miracle effect is applied; 0x10 reports the action as carried out.",
-      "src": "gm_HandleWunder.c:77"
+      "src": "gm_HandleWunder.c:78"
     },
     {
       "from": "entry",
@@ -183,7 +183,7 @@
         "io_AppendText"
       ],
       "doc": "The local player is shown the miracle dialog with its cost.",
-      "src": "gm_HandleWunder.c:34"
+      "src": "gm_HandleWunder.c:35"
     },
     {
       "from": "entry",
@@ -193,7 +193,7 @@
       ],
       "returns": "0",
       "doc": "For a remote human player (state 7) nothing happens on this machine.",
-      "src": "gm_HandleWunder.c:108"
+      "src": "gm_HandleWunder.c:109"
     },
     {
       "from": "dialog",
@@ -214,14 +214,14 @@
       ],
       "returns": "1",
       "doc": "The player confirms and can afford it: 4 points are spent, a random miracle happens and the dialog closes.",
-      "src": "gm_HandleWunder.c:93"
+      "src": "gm_HandleWunder.c:94"
     },
     {
       "from": "dialog",
       "to": "dialog",
       "event": "click-ok",
       "doc": "The player confirms with fewer than 4 points: message 0x74 says so and the dialog stays open.",
-      "src": "gm_HandleWunder.c:90",
+      "src": "gm_HandleWunder.c:91",
       "guard": "!blocker_ok",
       "calls": [
         "d2_CheckActionBlocker",
@@ -240,7 +240,7 @@
       ],
       "returns": "0",
       "doc": "The player cancels; no points are spent.",
-      "src": "gm_HandleWunder.c:97"
+      "src": "gm_HandleWunder.c:98"
     },
     {
       "from": "dialog",
@@ -254,7 +254,7 @@
       ],
       "returns": "0",
       "doc": "A right click dismisses the dialog without a miracle.",
-      "src": "gm_HandleWunder.c:101"
+      "src": "gm_HandleWunder.c:102"
     }
   ],
   "notes": [

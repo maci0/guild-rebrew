@@ -163,7 +163,7 @@
       "actions": [
         "ret = 1"
       ],
-      "doc": "A person can have only one lover. Setting the flag a second time is refused. Server log: 'Invalid action on player flags <<pef_GELIEBTE already set>>' (command.c:2721). Geliebte means lover.",
+      "doc": "A person can have only one lover. Setting the flag a second time is refused. Server log: 'Invalid action on player flags <<pef_GELIEBTE already set>>' (command.c:2720). Geliebte means lover.",
       "src": "command.c:2748"
     },
     {
@@ -179,7 +179,7 @@
       "from": "idle",
       "to": "apply",
       "event": "exec",
-      "src": "cm_ExModifyEntityFieldBits.c:18",
+      "src": "cm_ExModifyEntityFieldBits.c:19",
       "doc": "A flag command arrives for execution."
     },
     {
@@ -189,7 +189,7 @@
       "actions": [
         "ret = 1"
       ],
-      "src": "cm_ExModifyEntityFieldBits.c:20",
+      "src": "cm_ExModifyEntityFieldBits.c:21",
       "doc": "The person, building or object whose flags should change does not exist."
     },
     {
@@ -199,7 +199,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "cm_ExModifyEntityFieldBits.c:25",
+      "src": "cm_ExModifyEntityFieldBits.c:26",
       "doc": "The flags sit in a one byte field."
     },
     {
@@ -209,7 +209,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "cm_ExModifyEntityFieldBits.c:29",
+      "src": "cm_ExModifyEntityFieldBits.c:30",
       "doc": "The field is two bytes wide."
     },
     {
@@ -219,7 +219,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "cm_ExModifyEntityFieldBits.c:33",
+      "src": "cm_ExModifyEntityFieldBits.c:34",
       "doc": "The field is four bytes wide."
     },
     {
@@ -228,7 +228,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "cm_ExModifyEntityFieldBits.c:38",
+      "src": "cm_ExModifyEntityFieldBits.c:39",
       "doc": "The size is none of 1, 2 or 4."
     },
     {
@@ -249,32 +249,32 @@
       "from": "w1",
       "to": "idle",
       "event": "return",
-      "src": "cm_ExModifyEntityFieldBits.c:41",
+      "src": "cm_ExModifyEntityFieldBits.c:42",
       "doc": "The handler returns and the queue walker goes on to the next queued command."
     },
     {
       "from": "w2",
       "to": "idle",
       "event": "return",
-      "src": "cm_ExModifyEntityFieldBits.c:41",
+      "src": "cm_ExModifyEntityFieldBits.c:42",
       "doc": "The handler returns and the queue walker goes on to the next queued command."
     },
     {
       "from": "w4",
       "to": "idle",
       "event": "return",
-      "src": "cm_ExModifyEntityFieldBits.c:41",
+      "src": "cm_ExModifyEntityFieldBits.c:42",
       "doc": "The handler returns and the queue walker goes on to the next queued command."
     },
     {
       "from": "none",
       "to": "idle",
       "event": "return",
-      "src": "cm_ExModifyEntityFieldBits.c:41",
+      "src": "cm_ExModifyEntityFieldBits.c:42",
       "doc": "The handler returns and the queue walker goes on to the next queued command."
     }
   ],
   "notes": [
-    "Server twins: cm_ChkChangeBits at command.c:2695 and cm_ExChangeBits at command.c:5132."
+    "Server twins: cm_ChkChangeBits at command.c:2694 and cm_ExChangeBits at command.c:5138."
   ]
 }

@@ -84,7 +84,7 @@
         "gm_QueryEntities"
       ],
       "doc": "The game looks up the Dunkle Ecke (dark corner) object of this room.",
-      "src": "d2_OpenDunkleEcke.c:12"
+      "src": "d2_OpenDunkleEcke.c:13"
     },
     {
       "from": "route",
@@ -94,7 +94,7 @@
         "d3_EndCameraAndUiMode"
       ],
       "doc": "The room has no usable Dunkle Ecke (dark corner) right now. Only the camera mode is ended.",
-      "src": "d2_OpenDunkleEcke.c:21"
+      "src": "d2_OpenDunkleEcke.c:22"
     },
     {
       "from": "route",
@@ -104,7 +104,7 @@
         "d2_RunDunkleEckeOwnerDialog"
       ],
       "doc": "The player owns the tavern and gets the owner's dialog.",
-      "src": "d2_OpenDunkleEcke.c:15"
+      "src": "d2_OpenDunkleEcke.c:16"
     },
     {
       "from": "route",
@@ -113,7 +113,7 @@
         "d2_ShowDunkleEcke"
       ],
       "doc": "The player is a guest in a foreign tavern and gets the guest dialog.",
-      "src": "d2_OpenDunkleEcke.c:18"
+      "src": "d2_OpenDunkleEcke.c:19"
     },
     {
       "from": "owner",
@@ -123,7 +123,7 @@
         "d3_EndCameraAndUiMode"
       ],
       "doc": "The owner dialog closed. The camera returns to the room.",
-      "src": "d2_OpenDunkleEcke.c:21"
+      "src": "d2_OpenDunkleEcke.c:22"
     },
     {
       "from": "guest",
@@ -133,7 +133,7 @@
         "d3_EndCameraAndUiMode"
       ],
       "doc": "The guest dialog closed. The camera returns to the room.",
-      "src": "d2_OpenDunkleEcke.c:21"
+      "src": "d2_OpenDunkleEcke.c:22"
     }
   ]
 }

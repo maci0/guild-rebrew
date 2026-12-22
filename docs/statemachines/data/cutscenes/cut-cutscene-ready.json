@@ -147,7 +147,7 @@
       "calls": [
         "gm_LookupEntityRecordById"
       ],
-      "src": "cut_CutsceneReady.c:37",
+      "src": "cut_CutsceneReady.c:38",
       "doc": "The check starts with the guest list."
     },
     {
@@ -157,7 +157,7 @@
       "actions": [
         "result = 0"
       ],
-      "src": "cut_CutsceneReady.c:63",
+      "src": "cut_CutsceneReady.c:64",
       "doc": "An essential player is still in another scene, so this event has to wait."
     },
     {
@@ -167,20 +167,20 @@
       "calls": [
         "cm_RequestRemoveCutsceneParticipant"
       ],
-      "src": "cut_CutsceneReady.c:44",
+      "src": "cut_CutsceneReady.c:45",
       "doc": "The event can do without this person, who is missing or busy elsewhere."
     },
     {
       "from": "attendees",
       "to": "host",
-      "src": "cut_CutsceneReady.c:68",
+      "src": "cut_CutsceneReady.c:69",
       "doc": "Everybody on the list is available."
     },
     {
       "from": "strike",
       "to": "host",
       "event": "reply",
-      "src": "cut_CutsceneReady.c:50",
+      "src": "cut_CutsceneReady.c:51",
       "doc": "The shortened guest list is valid on all machines."
     },
     {
@@ -190,7 +190,7 @@
       "calls": [
         "cm_RequestSetCutsceneMaster"
       ],
-      "src": "cut_CheckMaster.c:36",
+      "src": "cut_CheckMaster.c:37",
       "doc": "The host is not part of the event any more and somebody else can lead it."
     },
     {
@@ -199,7 +199,7 @@
       "calls": [
         "cm_RequestCutsceneReady"
       ],
-      "src": "cut_CutsceneReady.c:74",
+      "src": "cut_CutsceneReady.c:75",
       "doc": "The host is fine, or nobody better was found, and the final confirmation goes out."
     },
     {
@@ -209,7 +209,7 @@
       "actions": [
         "result = -1"
       ],
-      "src": "cut_CheckMaster.c:42",
+      "src": "cut_CheckMaster.c:43",
       "doc": "The new host is known everywhere. The scheduler has to ask again later."
     },
     {
@@ -219,7 +219,7 @@
       "actions": [
         "result = status != 2 ? 1 : 0"
       ],
-      "src": "cut_CutsceneReady.c:79",
+      "src": "cut_CutsceneReady.c:80",
       "doc": "The session has replied and the scheduler learns whether the event may start."
     }
   ]

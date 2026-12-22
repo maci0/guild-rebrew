@@ -118,14 +118,14 @@
       "calls": [
         "gm_GetEntitySkill"
       ],
-      "src": "cut_HandleDuellOfficeLoss.c:107",
+      "src": "cut_HandleDuellOfficeLoss.c:108",
       "doc": "Both are on record."
     },
     {
       "from": "idle",
       "to": "done",
       "event": "compute",
-      "src": "cut_HandleDuellOfficeLoss.c:107",
+      "src": "cut_HandleDuellOfficeLoss.c:108",
       "doc": "One of them is gone."
     },
     {
@@ -135,7 +135,7 @@
       "actions": [
         "loser = 2"
       ],
-      "src": "cut_HandleDuellOfficeLoss.c:108",
+      "src": "cut_HandleDuellOfficeLoss.c:109",
       "doc": "The first duellist is better and the second one loses."
     },
     {
@@ -144,7 +144,7 @@
       "actions": [
         "loser = 1"
       ],
-      "src": "cut_HandleDuellOfficeLoss.c:110",
+      "src": "cut_HandleDuellOfficeLoss.c:111",
       "doc": "The first duellist loses."
     },
     {
@@ -155,13 +155,13 @@
         "amt_SendOfficeCommand",
         "he_PostEntityMessage"
       ],
-      "src": "cut_HandleDuellOfficeLoss.c:115",
+      "src": "cut_HandleDuellOfficeLoss.c:116",
       "doc": "The loser has to give up his office."
     },
     {
       "from": "consequence",
       "to": "done",
-      "src": "cut_HandleDuellOfficeLoss.c:112",
+      "src": "cut_HandleDuellOfficeLoss.c:113",
       "doc": "The loser has no office, or another machine takes care of it."
     }
   ]

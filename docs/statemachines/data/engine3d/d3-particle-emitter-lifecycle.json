@@ -194,7 +194,7 @@
         "d3_SetEffectDirection"
       ],
       "doc": "A one-time effect is created and primed for a single burst. 0xa4 bytes of settings are copied to system+0x34 first.",
-      "src": "d3_CreateParticleEmitter.c:89"
+      "src": "d3_CreateParticleEmitter.c:110"
     },
     {
       "from": "select",

@@ -133,7 +133,7 @@
         "d2_SetOverlayAnimation"
       ],
       "doc": "The player opens the office overview, for example to see candidates or the Tagesordnung (agenda).",
-      "src": "d2_RunAmtChamberMenu.c:47"
+      "src": "d2_RunAmtChamberMenu.c:48"
     },
     {
       "from": "open",
@@ -147,7 +147,7 @@
         "d2_SetFormVisibility"
       ],
       "doc": "The player clicks an office building. The overview is hidden and the caller's dialog for that office group opens.",
-      "src": "d2_RunAmtChamberMenu.c:110"
+      "src": "d2_RunAmtChamberMenu.c:111"
     },
     {
       "from": "callback",
@@ -157,7 +157,7 @@
         "d2_SetFormVisibility"
       ],
       "doc": "The office dialog closed. The overview is shown again so another building can be chosen.",
-      "src": "d2_RunAmtChamberMenu.c:113"
+      "src": "d2_RunAmtChamberMenu.c:114"
     },
     {
       "from": "open",
@@ -167,7 +167,7 @@
         "close_requested = 1"
       ],
       "doc": "The player right-clicks to dismiss the dialog. It closes at the end of this frame.",
-      "src": "d2_RunAmtChamberMenu.c:99"
+      "src": "d2_RunAmtChamberMenu.c:100"
     },
     {
       "from": "open",
@@ -177,11 +177,11 @@
         "d2_DestroyForm"
       ],
       "doc": "The overview is removed from the screen and the caller restores the camera.",
-      "src": "d2_RunAmtChamberMenu.c:116"
+      "src": "d2_RunAmtChamberMenu.c:117"
     }
   ],
   "notes": [
-    "Button 0 gets its clickable fields only when enableFirst is nonzero (line 65). d2_RunAmtCandidatesMenu, d2_OpenTagesordnungDialog, d2_ShowAmtInfo and d2_RunAmtChamberMenuEntry pass 1; d2_RunHighOfficePrivilegeDialog passes 0 with d2_RunOfficeDiscordDialog (levels 0x1f, 0x21) or d2_RunOfficeFeudDialog as callback (d2_RunHighOfficePrivilegeDialog.c:58-61). The title text is the second argument, or text 0xa2 when it is 0 (line 50).",
+    "Button 0 gets its clickable fields only when enableFirst is nonzero (line 65). d2_RunAmtCandidatesMenu, d2_OpenTagesordnungDialog, d2_ShowAmtInfo and d2_RunAmtChamberMenuEntry pass 1; d2_RunHighOfficePrivilegeDialog passes 0 with d2_RunOfficeDiscordDialog (levels 0x1f, 0x21) or d2_RunOfficeFeudDialog as callback (d2_RunHighOfficePrivilegeDialog.c:59-62). The title text is the second argument, or text 0xa2 when it is 0 (line 50).",
     "d2_RunAmtCandidatesMenu (d2_RunAmtCandidatesMenu.c:10) and d2_OpenTagesordnungDialog (d2_OpenTagesordnungDialog.c:10) call d3_EndCameraAndUiMode after the menu returns.",
     "The callback state links to the candidates dialog. With d2_RunTagesordnungDialog as callback another dialog runs in that state."
   ]

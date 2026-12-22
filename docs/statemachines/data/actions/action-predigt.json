@@ -163,7 +163,7 @@
       "to": "created",
       "event": "start",
       "guard": "suspended",
-      "src": "he_AllocPredigt.c:31",
+      "src": "he_AllocPredigt.c:32",
       "doc": "The record is on hold when it is created, so no sermon cycle is set up. What sets the hold flag was not traced."
     },
     {
@@ -175,7 +175,7 @@
         "gm_ResolveEntityById",
         "cm_SendSetHE"
       ],
-      "src": "he_AllocPredigt.c:40",
+      "src": "he_AllocPredigt.c:41",
       "doc": "The church building does not exist, so the sermon cycle ends before it begins."
     },
     {
@@ -189,7 +189,7 @@
         "cm_SendSetHE"
       ],
       "doc": "Due the next day at 7. Creates the sermon object when the church has none. cm_SendSetHE(0).",
-      "src": "he_AllocPredigt.c:50"
+      "src": "he_AllocPredigt.c:51"
     },
     {
       "from": "s0",

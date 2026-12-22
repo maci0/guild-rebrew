@@ -115,7 +115,7 @@
         "evt_FindScriptById",
         "he_FreeAction"
       ],
-      "src": "he_UpdateNecromancerFog.c:38",
+      "src": "he_UpdateNecromancerFog.c:39",
       "doc": "The tower or the necromancer action that owns the fog is gone before any fog was shown. The keeper ends."
     },
     {
@@ -133,13 +133,13 @@
         "evt_CallScriptFunction"
       ],
       "doc": "Tags the script with 'sPgf' and the building id, starts it 500 units above the building position and stores its id in +0xb0.",
-      "src": "he_UpdateNecromancerFog.c:71"
+      "src": "he_UpdateNecromancerFog.c:72"
     },
     {
       "from": "no-fx",
       "to": "no-fx",
       "event": "step",
-      "src": "he_UpdateNecromancerFog.c:60",
+      "src": "he_UpdateNecromancerFog.c:61",
       "doc": "The fog script could not be loaded this time. The keeper tries again on its next call."
     },
     {
@@ -155,7 +155,7 @@
         "evt_RequestScriptExit",
         "he_FreeAction"
       ],
-      "src": "he_UpdateNecromancerFog.c:38",
+      "src": "he_UpdateNecromancerFog.c:39",
       "doc": "The tower or the owning necromancer action is gone, so the fog is switched off and the keeper ends."
     },
     {
@@ -163,7 +163,7 @@
       "to": "fx",
       "event": "step",
       "guard": "script_alive",
-      "src": "he_UpdateNecromancerFog.c:45",
+      "src": "he_UpdateNecromancerFog.c:46",
       "doc": "The fog is still drifting over the tower. Nothing to do."
     },
     {
@@ -181,13 +181,13 @@
         "evt_CallScriptFunction"
       ],
       "doc": "Script lost: a new one is loaded in the same call.",
-      "src": "he_UpdateNecromancerFog.c:71"
+      "src": "he_UpdateNecromancerFog.c:72"
     },
     {
       "from": "fx",
       "to": "no-fx",
       "event": "step",
-      "src": "he_UpdateNecromancerFog.c:60",
+      "src": "he_UpdateNecromancerFog.c:61",
       "doc": "The fog script vanished and could not be reloaded. The keeper tries again on its next call."
     }
   ],
@@ -195,6 +195,6 @@
     "action_state is written once (0) and never read by this handler; the working state is the script id in +0xb0.",
     "When the stored id resolves to a script with a different tag or owner, +0xb0 is reset to -1 before reloading. When the id does not resolve at all, +0xb0 keeps the stale id until a load succeeds.",
     "The source file carries an ADDRESS annotation for GOLDDETL only; functions.tsv lists GOLDTL 0x0057ae50 as RELOC.",
-    "Registered in he_RegisterFriedhofHandlers.c:48."
+    "Registered in he_RegisterFriedhofHandlers.c:49."
   ]
 }

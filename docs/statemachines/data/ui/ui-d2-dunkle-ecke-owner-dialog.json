@@ -122,14 +122,14 @@
     "cm_SendCopyEntityData"
    ],
    "doc": "The owner orders a new search for evidence.",
-   "src": "d2_RunDunkleEckeOwnerDialog.c:193"
+   "src": "d2_RunDunkleEckeOwnerDialog.c:213"
   },
   {
    "from": "shown",
    "to": "closed",
    "event": "right-click",
    "doc": "The player right clicks, which dismisses the dialog.",
-   "src": "d2_RunDunkleEckeOwnerDialog.c:206"
+   "src": "d2_RunDunkleEckeOwnerDialog.c:226"
   }
  ],
  "notes": [

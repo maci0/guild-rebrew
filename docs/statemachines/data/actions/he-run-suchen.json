@@ -98,7 +98,7 @@
       "from": "*",
       "to": "cx",
       "event": "cancel",
-      "src": "he_RunSuchen.c:96",
+      "src": "he_RunSuchen.c:97",
       "doc": "Someone outside the handler asks the action to stop: the game cancels it (-1) or the entity's actions are cleared (-2)."
     },
     {
@@ -109,14 +109,14 @@
         "he_AssignActionSlot",
         "he_FreeAction"
       ],
-      "src": "he_RunSuchen.c:108",
+      "src": "he_RunSuchen.c:109",
       "doc": "Search cancelled: the workers go back to being free and nothing is credited."
     },
     {
       "from": "s0",
       "to": "s1",
       "event": "step",
-      "src": "he_RunSuchen.c:50",
+      "src": "he_RunSuchen.c:51",
       "doc": "First call after creation: the search begins."
     },
     {
@@ -128,14 +128,14 @@
         "he_FreeAction"
       ],
       "doc": "No workers: freed without releasing slots.",
-      "src": "he_RunSuchen.c:53"
+      "src": "he_RunSuchen.c:54"
     },
     {
       "from": "s1",
       "to": "s1",
       "event": "step",
       "guard": "!due",
-      "src": "he_RunSuchen.c:56",
+      "src": "he_RunSuchen.c:57",
       "doc": "The workers are still searching; the due time has not come."
     },
     {
@@ -147,7 +147,7 @@
         "gm_ResolveEntityById"
       ],
       "doc": "The workers' building no longer exists, so the search ends without goods. action_state = -1, handled on the next call.",
-      "src": "he_RunSuchen.c:61"
+      "src": "he_RunSuchen.c:62"
     },
     {
       "from": "s1",
@@ -166,7 +166,7 @@
         "he_FreeAction"
       ],
       "doc": "The workers come back with goods and the owner is told. Amount = (random below v + v) * workers with v = 40 * prototype field +0x36 of object f_ac. Message 0x1bb8, icon 0x5f1, sound _NACHRICHTEN_HS_08. The workers are reassigned to the building.",
-      "src": "he_RunSuchen.c:94"
+      "src": "he_RunSuchen.c:95"
     }
   ],
   "notes": [

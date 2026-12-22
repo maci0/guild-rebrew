@@ -104,7 +104,7 @@
         "d3_InvalidateSceneRenderCache"
       ],
       "doc": "Fog is switched on. The current far plane is saved as the cutoff, the far plane is moved to the fog end when that is nearer, the scene cache is dropped and (TL) render states 0x24 and 0x25 get the fog start and end.",
-      "src": "d3_fog.c:113"
+      "src": "d3_fog.c:97"
     },
     {
       "from": "on",
@@ -117,7 +117,7 @@
         "d3_InvalidateSceneRenderCache"
       ],
       "doc": "A new fog range while fog is on: when it changed, the far plane is compared with the saved cutoff (not the current far plane) and moved to the new fog end when that is nearer.",
-      "src": "d3_fog.c:43"
+      "src": "d3_fog.c:26"
     },
     {
       "from": "on",
@@ -131,7 +131,7 @@
         "d3_SetViewport"
       ],
       "doc": "Fog is switched off and the far plane is restored to the saved cutoff.",
-      "src": "d3_fog.c:125"
+      "src": "d3_fog.c:109"
     },
     {
       "from": "off",
@@ -139,7 +139,7 @@
       "event": "set-fog",
       "guard": "gold_hw && !start_lt_end",
       "doc": "An empty range while fog is off only records the scene fog values and colour.",
-      "src": "d3_fog.c:120"
+      "src": "d3_fog.c:104"
     },
     {
       "from": "*",
@@ -147,12 +147,12 @@
       "event": "set-fog",
       "guard": "!gold_hw",
       "doc": "Gold without hardware rendering or fog caps ignores the request.",
-      "src": "d3_fog.c:75"
+      "src": "d3_fog.c:59"
     }
   ],
   "notes": [
-    "The far plane change in d3_SetFogRange (d3_fog.c:50) and the scene cache invalidation (line 63) are skipped when the range equals the stored one (line 36).",
-    "The Gold d3_SetFogParameters does not set render states 0x24 and 0x25; the TL d3_SetFog does (d3_fog.c:118 to 121).",
+    "The far plane change in d3_SetFogRange (d3_fog.c:33) and the scene cache invalidation (line 63) are skipped when the range equals the stored one (line 36).",
+    "The Gold d3_SetFogParameters does not set render states 0x24 and 0x25; the TL d3_SetFog does (d3_fog.c:102 to 121).",
     "d3_SceneFogStart and d3_SceneFogEnd are stored in both branches; d3_FogColor is stored on every accepted call."
   ],
   "findings": []

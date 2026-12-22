@@ -96,7 +96,7 @@
         "RegOpenKeyExA"
       ],
       "doc": "The settings key exists and is opened with KEY_READ.",
-      "src": "io_OpenRegistryKey.c:15"
+      "src": "io_OpenRegistryKey.c:16"
     },
     {
       "from": "closed",
@@ -110,7 +110,7 @@
         "RegCreateKeyExA"
       ],
       "doc": "The settings key is opened or created with KEY_WRITE.",
-      "src": "io_OpenRegistryKey.c:18"
+      "src": "io_OpenRegistryKey.c:19"
     },
     {
       "from": "closed",
@@ -120,7 +120,7 @@
         "ret = -1"
       ],
       "doc": "The key is missing on a first start, the call failed, or the mode is neither 1 nor 2. The caller gets -1 and falls back to defaults.",
-      "src": "io_OpenRegistryKey.c:27"
+      "src": "io_OpenRegistryKey.c:28"
     },
     {
       "from": "open-read",
@@ -130,7 +130,7 @@
         "RegCloseKey"
       ],
       "doc": "The display settings have been read and the registry key is closed.",
-      "src": "io_CloseRegistryKey.c:24"
+      "src": "io_CloseRegistryKey.c:25"
     },
     {
       "from": "open-write",
@@ -140,7 +140,7 @@
         "RegCloseKey"
       ],
       "doc": "The display settings have been stored and the registry key is closed.",
-      "src": "io_CloseRegistryKey.c:24"
+      "src": "io_CloseRegistryKey.c:25"
     }
   ],
   "notes": [

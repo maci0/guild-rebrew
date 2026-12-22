@@ -137,14 +137,14 @@
         "d2_OpenTargetPicker"
       ],
       "doc": "The player orders forged evidence in the Domizil cabinet. The prices are worked out from wealth and the target picker opens.",
-      "src": "d2_RunBeweiseFaelschenDialog.c:140"
+      "src": "d2_RunBeweiseFaelschenDialog.c:139"
     },
     {
       "from": "pick",
       "to": "closed",
       "guard": "!picked",
       "doc": "The player left the picker without a target. Nothing is ordered.",
-      "src": "d2_RunBeweiseFaelschenDialog.c:141"
+      "src": "d2_RunBeweiseFaelschenDialog.c:140"
     },
     {
       "from": "pick",
@@ -156,7 +156,7 @@
         "d2_GetWindowListItem"
       ],
       "doc": "A target was picked. The dialog appears with a three step quality gauge showing price and action point cost.",
-      "src": "d2_RunBeweiseFaelschenDialog.c:152"
+      "src": "d2_RunBeweiseFaelschenDialog.c:151"
     },
     {
       "from": "open",
@@ -177,7 +177,7 @@
         "cm_SendCopyEntityData"
       ],
       "doc": "The player confirms, can pay money and action points, and no forgery order from this building is still running. The price is added to field +0x28 of the player's entity table entry and paid, the action points are taken and the order is sent. Its second person (+0x58) comes from target +0x170, else +0x16c, else an ai_FindEntityInFavorRange search around the player.",
-      "src": "d2_RunBeweiseFaelschenDialog.c:195"
+      "src": "d2_RunBeweiseFaelschenDialog.c:194"
     },
     {
       "from": "waiting",
@@ -190,7 +190,7 @@
         "d3snd_PlaySoundEffect"
       ],
       "doc": "The server processed the order. A sound confirms it and the dialog closes.",
-      "src": "d2_RunBeweiseFaelschenDialog.c:262"
+      "src": "d2_RunBeweiseFaelschenDialog.c:261"
     },
     {
       "from": "open",
@@ -200,7 +200,7 @@
         "close_requested = 1"
       ],
       "doc": "The player presses the cancel button. Nothing is ordered and the dialog closes at the end of this frame.",
-      "src": "d2_RunBeweiseFaelschenDialog.c:266"
+      "src": "d2_RunBeweiseFaelschenDialog.c:265"
     },
     {
       "from": "open",
@@ -210,7 +210,7 @@
         "close_requested = 1"
       ],
       "doc": "The player right-clicks to dismiss the dialog. It closes at the end of this frame.",
-      "src": "d2_RunBeweiseFaelschenDialog.c:187"
+      "src": "d2_RunBeweiseFaelschenDialog.c:186"
     },
     {
       "from": "open",
@@ -221,7 +221,7 @@
         "d3_EndCameraAndUiMode"
       ],
       "doc": "The dialog is removed and the camera returns to the cabinet room.",
-      "src": "d2_RunBeweiseFaelschenDialog.c:270"
+      "src": "d2_RunBeweiseFaelschenDialog.c:269"
     }
   ],
   "notes": [

@@ -88,7 +88,7 @@
       "actions": [
         "tick++"
       ],
-      "src": "cut_UpdateClock.c:9",
+      "src": "cut_UpdateClock.c:10",
       "doc": "The last moment of the turn has passed."
     },
     {
@@ -98,7 +98,7 @@
       "actions": [
         "tick++"
       ],
-      "src": "cut_UpdateClock.c:10",
+      "src": "cut_UpdateClock.c:11",
       "doc": "Another moment passes."
     },
     {
@@ -108,7 +108,7 @@
       "actions": [
         "tick++"
       ],
-      "src": "cut_UpdateClock.c:9",
+      "src": "cut_UpdateClock.c:10",
       "doc": "Time goes on although the turn is over."
     },
     {
