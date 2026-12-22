@@ -872552,29 +872552,29 @@ name = "d3_ResampleTerrainSupermap"
 symbol = "_d3_ResampleTerrainSupermap"
 kind = "FUNCTION"
 status = "SIZE_MISMATCH"
-similarity = 53.652968
+similarity = 52.868852
 
 ["GOLD.0x0045dbf0".verification]
 source_hash = "c2465f8e214024f8c42c0d7059242ea1d783689c697df9068c6ad7acb139d5eb"
-reference_hash = "1ebafe101505a82dee61488f3448505aabe2b41cd4226c98fd6e6513a883a818"
-reference_size = "1119"
+reference_hash = "e144c689efbf2824e4b272a5adccdcd0d96a8a07aa49860abfeddd29e00a36b0"
+reference_size = "1394"
 headers_hash = "373a9ff511cc2efde62cb516cab2cdc7b32ae5f6ac96b94f2309ce3f1fb27784"
-compiler_hash = "f4a49f8e6f4918ecd80f33e87065e7a40011f37cb117b66ba05c4d51cf918fbc"
+compiler_hash = "e059d6fa5f482f52b1bc8efeb3c2e09f7bb23bca0346560420ed94a1e86d3b9d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x45dbf0"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "c006626741feb28124bfe9e462c92d89e33554bcb0c3dde14f9ba36e550194bb"
-aligned_pairs = 235
-target_instructions = 387
+input_hash = "7cbf7bc30c90c4288e1bfca7add1860bf5ed4030e61cc82261d29955a7aa8735"
+aligned_pairs = 258
+target_instructions = 487
 candidate_instructions = 489
-hunks = 84
-similarity = 53.652968
+hunks = 98
+similarity = 52.868852
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-22T11:51:53+00:00"
+measured_at = "2026-12-22T13:22:43+00:00"
 
 [["GOLD.0x0045dbf0".binding_history]]
 action = "retire"
@@ -1297975,31 +1297975,31 @@ kind = "FUNCTION"
 symbol = "_d3_ResampleTerrainSupermap"
 size = 1394
 status = "SIZE_MISMATCH"
-similarity = 53.652968
+similarity = 52.868852
 updated_by = "fix-sizes"
 updated_at = "2026-12-22T12:29:58+00:00"
 
 ["GOLDDE.0x0045dc00".verification]
 source_hash = "c2465f8e214024f8c42c0d7059242ea1d783689c697df9068c6ad7acb139d5eb"
-reference_hash = "599dfae3dc9d14cad521f85eecda306edfa186614ba488324dfe47d19aea5e62"
-reference_size = "1119"
+reference_hash = "32df2e8a15696ab9664d238d627a689548bd3e75a025c62054979df206b5123f"
+reference_size = "1394"
 headers_hash = "373a9ff511cc2efde62cb516cab2cdc7b32ae5f6ac96b94f2309ce3f1fb27784"
-compiler_hash = "f4a49f8e6f4918ecd80f33e87065e7a40011f37cb117b66ba05c4d51cf918fbc"
+compiler_hash = "e059d6fa5f482f52b1bc8efeb3c2e09f7bb23bca0346560420ed94a1e86d3b9d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x45dc00"
 context_hash = ""
 defines = "REBREW_GOLD\u0000REBREW_GOLDDE"
-input_hash = "5e1c9c5717b57f4a6ba75b427fddef08bc359991d68bad1952f40a1d20184883"
-aligned_pairs = 235
-target_instructions = 387
+input_hash = "3addd1cf8afe20a56023b5a2cc54bb4361526400a736b11fdc209dbe561de9c3"
+aligned_pairs = 258
+target_instructions = 487
 candidate_instructions = 489
-hunks = 84
-similarity = 53.652968
+hunks = 98
+similarity = 52.868852
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-22T11:52:02+00:00"
+measured_at = "2026-12-22T13:23:09+00:00"
 
 ["GOLDDE.0x0045e180"]
 file = "src/Develop/Units/d3/d3_GetTerrainSurfaceType.c"
@@ -1321553,31 +1321553,31 @@ kind = "FUNCTION"
 symbol = "_d2_RunWorkerTrainingDialog"
 size = 1776
 status = "SIZE_MISMATCH"
-similarity = 98.470363
+similarity = 99.229287
 updated_by = "fix-sizes"
 updated_at = "2026-12-22T13:11:41+00:00"
 
 ["GOLDDE.0x005bba00".verification]
 source_hash = "49a35d32d709bd93cbc2f2be180b81a5c03bde4ecdf3df0a5d4f367f98e47687"
-reference_hash = "56aa1d51342f9dc3db13b25e06b7a4984e889364aef5e4ad2379fbdc935d800a"
-reference_size = "1805"
-headers_hash = "07a9d491782bb29ca072983c581e207d7632e59c4b985b516e4889eef1b4252c"
-compiler_hash = "073be7649a00eec354983f43c3a0ecb9548218a2309cdffda4805efb16472608"
+reference_hash = "a7847cab476e1d22f3ea7a1d96dacfa649897b9463e7e9051e5aab289abd4e51"
+reference_size = "1776"
+headers_hash = "47213d72a45526b3fbc2f45558952f895598dd7d27b4a05fb83b9eb2bbe73dd1"
+compiler_hash = "e059d6fa5f482f52b1bc8efeb3c2e09f7bb23bca0346560420ed94a1e86d3b9d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x5bba00"
 context_hash = ""
 defines = "REBREW_GOLD\u0000REBREW_GOLDDE"
-input_hash = "c51a370367287e7ae1860274711b2f0fda35adfbd0f1fbbcc9b7f8e4aac225e8"
+input_hash = "90258f01e8bf743cf1dcb321aae202a701526867fe22b953227df4a45a60c3e0"
 aligned_pairs = 515
-target_instructions = 529
+target_instructions = 521
 candidate_instructions = 517
 hunks = 3
-similarity = 98.470363
-writer = "verify"
+similarity = 99.229287
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-21T08:29:29+00:00"
+writer = "test"
+measured_at = "2026-12-22T13:23:21+00:00"
 
 ["GOLDDE.0x005b26b0"]
 file = "src/Develop/Units/d2.v1/d2_ShowLagerOptions.c"
@@ -1322232,31 +1322232,31 @@ kind = "FUNCTION"
 symbol = "_d3d_LogResultError"
 size = 12096
 status = "SIZE_MISMATCH"
-similarity = 4.152712
+similarity = 1.786652
 updated_by = "fix-sizes"
 updated_at = "2026-12-22T12:29:54+00:00"
 
 ["GOLDDE.0x00418e90".verification]
 source_hash = "b868b93d753c693f94ebd18f402ced4f96c30b70b2a32f01b3926660f4f3dc3e"
-reference_hash = "75a5514ffc0c15b053700b6fea189d2421b83e30991ba576403ea888d4830f80"
-reference_size = "5017"
+reference_hash = "456cc745f402f79a0285bb12c6d52af096645d7e0809a4381370ae1c628f72fe"
+reference_size = "12096"
 headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "e559e8f5de2564e6bd55f642864d0aa370601d05a3371627b031575c430dcd8b"
+compiler_hash = "e059d6fa5f482f52b1bc8efeb3c2e09f7bb23bca0346560420ed94a1e86d3b9d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x418e90"
 context_hash = ""
 defines = "REBREW_GOLD\u0000REBREW_GOLDDE"
-input_hash = "f998860261687ee853b15f1236b46c22e7f7a0297ece1aca3c07a216a8540316"
-aligned_pairs = 31
-target_instructions = 1438
+input_hash = "b9d10a3ed401fcf00ad0285c09308d8a388eb0712da04ac9c1d96bd93c783f8e"
+aligned_pairs = 34
+target_instructions = 3751
 candidate_instructions = 55
-hunks = 32
-similarity = 4.152712
+hunks = 34
+similarity = 1.786652
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-21T17:06:38+00:00"
+measured_at = "2026-12-22T13:22:58+00:00"
 
 ["GOLDDE.0x0045e620"]
 file = "src/Develop/Units/d3/d3sm_Build.c"
