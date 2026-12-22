@@ -24,7 +24,7 @@
       "status": "SIZE_MISMATCH"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/sv_ClearObjectSelection.c",
+      "file": "src/Develop/DieGildeAddOn/game/sv_HandleObjects.c",
       "function": "sv_ClearObjectSelection",
       "module": "GOLDTL",
       "va": "0x005305a0",

@@ -30,7 +30,7 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d2.v1/d2_UpdateDependencyDiagram.c",
+      "file": "src/Develop/DieGildeAddOn/game/sim.c",
       "function": "d2_UpdateDependencyDiagram",
       "module": "GOLDTL",
       "va": "0x0050ee80",

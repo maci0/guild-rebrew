@@ -24,7 +24,7 @@
     },
     {
       "function": "gm_TransferDynastyEstate",
-      "file": "src/Develop/DieGildeAddOn/game/gm_TransferDynastyEstate.c",
+      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
       "module": "GOLDTL",
       "va": "0x00509620",
       "basis": "native"
