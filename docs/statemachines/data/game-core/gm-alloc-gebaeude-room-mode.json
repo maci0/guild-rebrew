@@ -189,6 +189,6 @@
     }
   ],
   "notes": [
-    "Client lines: spiel_c/gm_AllocGebaeude.c:210..231 (room_mode). Native GOLDTL: the loop is at 0x005046db..0x00504735."
+    "Client lines: spiel_c/gm_AllocGebaeude.c:207..227 (room_mode). Native GOLDTL: the loop is at 0x005046db..0x00504735."
   ]
 }

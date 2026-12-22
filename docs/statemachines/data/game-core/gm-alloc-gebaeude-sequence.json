@@ -178,7 +178,7 @@
         "hp_AddProdSetting"
       ],
       "doc": "The client calls hp_AddProdSetting here when the owner slot's state byte is 6 (0x005044c6).",
-      "src": "gm_AllocGebaeude.c:124"
+      "src": "gm_AllocGebaeude.c:123"
     },
     {
       "from": "base-defaults",
@@ -196,7 +196,7 @@
         "gm_RandomMod"
       ],
       "doc": "The building has its display name, a random unused one from the prototype's list when there is one.",
-      "src": "gm_AllocGebaeude.c:208"
+      "src": "gm_AllocGebaeude.c:205"
     },
     {
       "from": "components",
