@@ -114,7 +114,7 @@
     "d2_SelectRadioGroup"
    ],
    "doc": "The game calls the function, which starts this dialog.",
-   "src": "d2_RunChooseIntroMenu.c:43"
+   "src": "d2_RunChooseIntroMenu.c:41"
   },
   {
    "from": "open",
@@ -125,7 +125,7 @@
     "ret = 1"
    ],
    "doc": "The player confirms the highlighted difficulty.",
-   "src": "d2_RunChooseIntroMenu.c:60"
+   "src": "d2_RunChooseIntroMenu.c:58"
   },
   {
    "from": "open",
@@ -136,28 +136,28 @@
     "ret = 1"
    ],
    "doc": "The player confirms the highlighted difficulty with Enter.",
-   "src": "d2_RunChooseIntroMenu.c:60"
+   "src": "d2_RunChooseIntroMenu.c:58"
   },
   {
    "from": "open",
    "to": "cancelled",
    "event": "click-cancel",
    "doc": "The player presses the cancel button.",
-   "src": "d2_RunChooseIntroMenu.c:79"
+   "src": "d2_RunChooseIntroMenu.c:77"
   },
   {
    "from": "open",
    "to": "cancelled",
    "event": "key-esc",
    "doc": "The player presses Esc to leave the dialog.",
-   "src": "d2_RunChooseIntroMenu.c:56"
+   "src": "d2_RunChooseIntroMenu.c:54"
   },
   {
    "from": "open",
    "to": "cancelled",
    "event": "right-click",
    "doc": "The player right clicks, which dismisses the dialog.",
-   "src": "d2_RunChooseIntroMenu.c:56"
+   "src": "d2_RunChooseIntroMenu.c:54"
   }
  ],
  "notes": [

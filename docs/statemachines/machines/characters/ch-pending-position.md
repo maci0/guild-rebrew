@@ -51,10 +51,10 @@ stateDiagram-v2
 | 2 | Offset pending | separate | `neighbors` | No offset pending | The flag is set and cleared again because the target cell is not walkable. |  |  | `0x00402fcd` |
 | 3 | No offset pending | separate |  | No offset pending | Nobody is too close, or the push would lead into a blocked cell, so nothing is stored. |  |  | `0x00402d17` |
 | 4 | Offset pending | separate |  | Offset pending | Nobody is too close, or the push would lead into a blocked cell. The older push stays stored. |  |  | `0x00402d17` |
-| 5 | Offset pending | apply | `in_active_scene && !walking` | No offset pending | The standing character is moved by the stored push. | `applied = 1` | `ch_SetPosition` | `character_c/ch_UpdatePendingPositions.c:102` |
-| 6 | Offset pending | apply | `in_active_scene` | No offset pending | A walking character drops the offset. | `applied = 0` |  | `character_c/ch_UpdatePendingPositions.c:104` |
-| 7 | Offset pending | apply |  | Offset pending | The character is not in the visible scene, so the push keeps waiting. |  |  | `character_c/ch_UpdatePendingPositions.c:88` |
-| 8 | No offset pending | apply |  | No offset pending | No push is stored, so the character stays where it is. |  |  | `character_c/ch_UpdatePendingPositions.c:88` |
+| 5 | Offset pending | apply | `in_active_scene && !walking` | No offset pending | The standing character is moved by the stored push. | `applied = 1` | `ch_SetPosition` | `character_c/ch_UpdatePendingPositions.c:96` |
+| 6 | Offset pending | apply | `in_active_scene` | No offset pending | A walking character drops the offset. | `applied = 0` |  | `character_c/ch_UpdatePendingPositions.c:98` |
+| 7 | Offset pending | apply |  | Offset pending | The character is not in the visible scene, so the push keeps waiting. |  |  | `character_c/ch_UpdatePendingPositions.c:82` |
+| 8 | No offset pending | apply |  | No offset pending | No push is stored, so the character stays where it is. |  |  | `character_c/ch_UpdatePendingPositions.c:82` |
 | 9 | Offset pending | sync | `in_active_scene` | Offset pending | The character is drawn a little aside while the push still waits. The offset is written as the node's local offset and is not cleared. |  | `d3_SetObjectPosition` | `ch_UpdateCharacterObjectPositions.c:19` |
 | 10 | Offset pending | sync |  | Offset pending | The position copy does not touch the stored push. |  |  | `ch_UpdateCharacterObjectPositions.c:18` |
 | 11 | No offset pending | sync |  | No offset pending | The position copy runs with no push stored. |  |  | `ch_UpdateCharacterObjectPositions.c:18` |

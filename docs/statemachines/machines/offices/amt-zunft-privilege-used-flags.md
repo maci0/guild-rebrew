@@ -39,9 +39,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | use-tier1 |  | At least one privilege used | Price manipulation is marked as used for this character. | `bits \|= 0x4000000` | `cm_RequestChangeBits` | `aemter.c:4674` |
-| 1 | any state | use-tier2 |  | At least one privilege used | The unrest privilege is marked as used for this character. | `bits \|= 0x8000000` | `cm_RequestChangeBits` | `aemter.c:4752` |
-| 2 | any state | use-tier3 |  | At least one privilege used | The office intrigue is marked as used, even when the attempt failed. | `bits \|= 0x10000000` | `cm_RequestChangeBits` | `aemter.c:4833` |
+| 0 | any state | use-tier1 |  | At least one privilege used | Price manipulation is marked as used for this character. | `bits \|= 0x4000000` | `cm_RequestChangeBits` | `aemter.c:4680` |
+| 1 | any state | use-tier2 |  | At least one privilege used | The unrest privilege is marked as used for this character. | `bits \|= 0x8000000` | `cm_RequestChangeBits` | `aemter.c:4758` |
+| 2 | any state | use-tier3 |  | At least one privilege used | The office intrigue is marked as used, even when the attempt failed. | `bits \|= 0x10000000` | `cm_RequestChangeBits` | `aemter.c:4839` |
 | 3 | any state | round-change |  | No privilege used | The round change ANDs +0x1c8 of every character with 0xe0874703, which clears all three marks, so each privilege can be used once per round (round-entity-flag-reset). | `bits = 0` |  | `gm_RunRoundUpdate.c:105` |
 
 ## Events

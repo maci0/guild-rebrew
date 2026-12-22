@@ -119,7 +119,7 @@
         "ret = 0"
       ],
       "doc": "Without world tables there are no buildings to search.",
-      "src": "spiel.c:2865"
+      "src": "spiel.c:2863"
     },
     {
       "from": "found",
@@ -130,7 +130,7 @@
         "ret = 0"
       ],
       "doc": "Without world tables there are no buildings to search.",
-      "src": "spiel.c:2865"
+      "src": "spiel.c:2863"
     },
     {
       "from": "past-end",
@@ -141,7 +141,7 @@
         "ret = 0"
       ],
       "doc": "Without world tables there are no buildings to search.",
-      "src": "spiel.c:2865"
+      "src": "spiel.c:2863"
     },
     {
       "from": "no-match",
@@ -152,7 +152,7 @@
         "ret = 0"
       ],
       "doc": "Without world tables there are no buildings to search.",
-      "src": "spiel.c:2865"
+      "src": "spiel.c:2863"
     },
     {
       "from": "*",
@@ -163,7 +163,7 @@
         "count = 0"
       ],
       "doc": "A new search replaces whatever search was running. The filters are set from the arguments.",
-      "src": "spiel.c:2875"
+      "src": "spiel.c:2873"
     },
     {
       "from": "armed",
@@ -178,7 +178,7 @@
         "gm_FindNextFilteredEntity"
       ],
       "doc": "The first building that passes the filters is handed to the caller.",
-      "src": "spiel.c:2765"
+      "src": "spiel.c:2763"
     },
     {
       "from": "armed",
@@ -190,7 +190,7 @@
         "ret = 0"
       ],
       "doc": "Buildings exist but none passes the filters.",
-      "src": "spiel.c:2846"
+      "src": "spiel.c:2844"
     },
     {
       "from": "armed",
@@ -201,7 +201,7 @@
         "ret = 0"
       ],
       "doc": "There are no buildings at all.",
-      "src": "spiel.c:2780"
+      "src": "spiel.c:2778"
     },
     {
       "from": "found",
@@ -212,7 +212,7 @@
         "ret = 0"
       ],
       "doc": "Guard against endless walks. The cursor is not touched.",
-      "src": "spiel.c:2762"
+      "src": "spiel.c:2760"
     },
     {
       "from": "found",
@@ -224,7 +224,7 @@
         "ret = 1"
       ],
       "doc": "The next matching building is handed to the caller.",
-      "src": "spiel.c:2775"
+      "src": "spiel.c:2773"
     },
     {
       "from": "found",
@@ -236,7 +236,7 @@
         "ret = 0"
       ],
       "doc": "The remaining buildings do not pass the filters, the walk is over.",
-      "src": "spiel.c:2846"
+      "src": "spiel.c:2844"
     },
     {
       "from": "found",
@@ -246,7 +246,7 @@
         "ret = 0"
       ],
       "doc": "No buildings are left, the walk is over.",
-      "src": "spiel.c:2780"
+      "src": "spiel.c:2778"
     },
     {
       "from": "past-end",
@@ -256,7 +256,7 @@
         "ret = 0"
       ],
       "doc": "The search is over and finds no further building.",
-      "src": "spiel.c:2780"
+      "src": "spiel.c:2778"
     },
     {
       "from": "idle",
@@ -267,7 +267,7 @@
         "ret = 0"
       ],
       "doc": "Without world tables the call returns nothing.",
-      "src": "spiel.c:2759"
+      "src": "spiel.c:2757"
     }
   ],
   "notes": [

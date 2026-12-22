@@ -46,9 +46,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No sun rays | create |  | Fading in | The sun comes out: the model sonnenstrahlen is created at the camera, facing like the scene light, and starts invisible. | `aktiv = 1`<br>`elapsed = 0`<br>`alpha_pm = 0` | `d3_FindSceneObject` `d3_CreateSceneModelObject` `StartSonnenstrahlen` `d3_UpdateSunRays` | `sonnenstrahlen.c:57` |
-| 1 | Fading in | stop |  | Fading out | The weather turns before the rays were fully visible. The fade out starts from full strength, so the rays can jump brighter for a moment. | `aktiv = -1`<br>`elapsed = 0` |  | `sonnenstrahlen.c:19` |
-| 2 | Shown | stop |  | Fading out | The weather turns and the rays begin to vanish. | `aktiv = -1`<br>`elapsed = 0` |  | `sonnenstrahlen.c:19` |
+| 0 | No sun rays | create |  | Fading in | The sun comes out: the model sonnenstrahlen is created at the camera, facing like the scene light, and starts invisible. | `aktiv = 1`<br>`elapsed = 0`<br>`alpha_pm = 0` | `d3_FindSceneObject` `d3_CreateSceneModelObject` `StartSonnenstrahlen` `d3_UpdateSunRays` | `sonnenstrahlen.c:53` |
+| 1 | Fading in | stop |  | Fading out | The weather turns before the rays were fully visible. The fade out starts from full strength, so the rays can jump brighter for a moment. | `aktiv = -1`<br>`elapsed = 0` |  | `sonnenstrahlen.c:15` |
+| 2 | Shown | stop |  | Fading out | The weather turns and the rays begin to vanish. | `aktiv = -1`<br>`elapsed = 0` |  | `sonnenstrahlen.c:15` |
 | 3 | Fading in | update | `ready && elapsed >= 500` | Shown | The fade in is complete (elapsed * 0.002 reached 1). The fade factor of this last fading frame is not clamped, so it can be slightly above 1. | `aktiv = 0`<br>`alpha_pm = elapsed * 2` |  | `0x00418a35` |
 | 4 | Fading in | update | `ready` | Fading in | The rays are a little more visible than in the last frame. | `alpha_pm = elapsed * 2` | `d3_ChangeObjectTransparency` | `d3_UpdateSunRays.c:168` |
 | 5 | Fading out | update | `ready && elapsed >= 500` | No sun rays | The rays are gone. The model is destroyed and its global pointer cleared. | `aktiv = 0`<br>`alpha_pm = 0` | `d3_DestroySunRayObject` | `0x00418a7d` |

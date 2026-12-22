@@ -96,7 +96,7 @@
         "d3_SetSubtreeVisible"
       ],
       "doc": "Construction has not begun. All parts are switched to scene kind 5, taken out of the cell tree and hidden.",
-      "src": "d3_UpdateBuildStageMeshes.c:88"
+      "src": "d3_UpdateBuildStageMeshes.c:89"
     },
     {
       "from": "*",
@@ -109,7 +109,7 @@
         "d3_DestroyObject"
       ],
       "doc": "The building is finished: the finished model is made visible and the construction site object is destroyed.",
-      "src": "d3_UpdateBuildStageMeshes.c:179"
+      "src": "d3_UpdateBuildStageMeshes.c:180"
     },
     {
       "from": "*",
@@ -117,7 +117,7 @@
       "event": "update",
       "guard": "stage == total",
       "doc": "The last stage is reached but the hand-over has not happened yet; nothing changes on screen.",
-      "src": "d3_UpdateBuildStageMeshes.c:95"
+      "src": "d3_UpdateBuildStageMeshes.c:96"
     },
     {
       "from": "*",
@@ -125,7 +125,7 @@
       "event": "update",
       "guard": "!has_site",
       "doc": "No construction site object exists for this action, so there is nothing to show.",
-      "src": "d3_UpdateBuildStageMeshes.c:95"
+      "src": "d3_UpdateBuildStageMeshes.c:96"
     },
     {
       "from": "*",
@@ -139,7 +139,7 @@
         "d3_SetSubtreeVisible"
       ],
       "doc": "Each part is shown or hidden by the numbers at the end of its name: one number means visible from that stage on, two numbers mean visible only between them.",
-      "src": "d3_UpdateBuildStageMeshes.c:152"
+      "src": "d3_UpdateBuildStageMeshes.c:153"
     }
   ],
   "notes": [

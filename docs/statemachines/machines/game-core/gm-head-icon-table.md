@@ -38,10 +38,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No table | load |  | Table loaded | Pass 1 counts 0x80-byte reads until feof, then m_alloc(count * 48). Pass 2 resets the count and copies each record into its 48-byte entry. The read that hits the end of the file is counted too, so the table gets one entry more than the file has records, a second copy of the last record. | `count = file_ok ? records + 1 : 0` | `fopen` `fread` `fclose` `m_alloc` | `sim.c:1080` |
-| 1 | Table loaded | load |  | Table loaded | The old table is not freed first. | `count = file_ok ? records + 1 : 0` |  | `sim.c:1099` |
-| 2 | Table loaded | append |  | Table loaded | Only when the BMP loads and a sprite is created. The entry name is the file name without extension. | `count++` | `d2_ReadBmp24Dimensions` `d2_LoadBmp24Surface` `shp_CreateSpriteFromSurface` `d2_AppendShapeToBank` `m_FreeTracked` `d2_ReleaseSurface` | `sim.c:1064` |
-| 3 | Table loaded | free |  | No table | The count global is not reset by this function, the model zeroes it for display. | `count = 0` | `m_FreeTracked` | `sim.c:1117` |
+| 0 | No table | load |  | Table loaded | Pass 1 counts 0x80-byte reads until feof, then m_alloc(count * 48). Pass 2 resets the count and copies each record into its 48-byte entry. The read that hits the end of the file is counted too, so the table gets one entry more than the file has records, a second copy of the last record. | `count = file_ok ? records + 1 : 0` | `fopen` `fread` `fclose` `m_alloc` | `sim.c:1079` |
+| 1 | Table loaded | load |  | Table loaded | The old table is not freed first. | `count = file_ok ? records + 1 : 0` |  | `sim.c:1098` |
+| 2 | Table loaded | append |  | Table loaded | Only when the BMP loads and a sprite is created. The entry name is the file name without extension. | `count++` | `d2_ReadBmp24Dimensions` `d2_LoadBmp24Surface` `shp_CreateSpriteFromSurface` `d2_AppendShapeToBank` `m_FreeTracked` `d2_ReleaseSurface` | `sim.c:1063` |
+| 3 | Table loaded | free |  | No table | The count global is not reset by this function, the model zeroes it for display. | `count = 0` | `m_FreeTracked` | `sim.c:1116` |
 
 ## Events
 
@@ -74,5 +74,5 @@ stateDiagram-v2
 ## Notes
 
 - With a missing file the first pass leaves the count at 0 and m_alloc(0) is still called.
-- GOLD frees through a raw address (0x6f1b94) instead of the named global (sim.c:1127).
-- sim_CountBmpFiles (sim.c:1037) only increments gm_HeadIconCount for .BMP/.bmp paths. Its caller is outside this file.
+- GOLD frees through a raw address (0x6f1b94) instead of the named global (sim.c:1126).
+- sim_CountBmpFiles (sim.c:1036) only increments gm_HeadIconCount for .BMP/.bmp paths. Its caller is outside this file.

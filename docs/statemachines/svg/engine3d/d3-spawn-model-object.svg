@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 684 544" width="684" height="544" role="img" aria-labelledby="t d" data-machine="d3-spawn-model-object" data-body="0 74 684 470">
-<title id="t">GOLD model object creation</title><desc id="d">GOLD d3_SpawnModelObject creates a kind 4 node, loads the model of the same name on demand, assigns the mesh, loads all LOD textures and places the object. A model without a first LOD mesh disposes the node again.</desc>
+<title id="t">GOLD model object creation</title><desc id="d">GOLD d3_CreateSceneModelObject creates a kind 4 node, loads the model of the same name on demand, assigns the mesh, loads all LOD textures and places the object. A model without a first LOD mesh disposes the node again.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

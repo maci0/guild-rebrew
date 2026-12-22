@@ -45,12 +45,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter |  | Scan seats | The table view opens with no cards drawn yet. | `close_requested = 0`<br>`drawn = -1`<br>`view = 0` | `d2_LoadForm` `d2_CenterDialogWindows` `d2_SetForm` `d2_InitWindowBounds` `d2_SetOverlayAnimation` | `d2_RunStammtischDialog.c:158` |
-| 1 | Scan seats | automatic | `seats_changed \|\| (drawn == -1 && seated > 0)` | Dialog loop | Someone sat down or left, so the cards are drawn again. An empty table shows a notice, a full table an extra line. Cards are laid out in two columns, row height 130, first row at y 100. | `drawn = seated`<br>`view = seated == 0 ? 1 : (seated == 4 ? 3 : 2)` | `d2_SetForm` `d2_ClearWindowChildren` `io_AppendText` `d2_BuildPersonStatusDesc` `d2_DrawPersonCard` | `d2_RunStammtischDialog.c:191` |
-| 2 | Scan seats | automatic |  | Dialog loop | The same persons sit at the table as before; the picture is kept. |  |  | `d2_RunStammtischDialog.c:220` |
-| 3 | Dialog loop | right-click |  | Dialog loop | The player closes the table view with the right mouse button. | `close_requested = 1` |  | `d2_RunStammtischDialog.c:221` |
-| 4 | Dialog loop | frame | `close_requested` | Closed | The player has closed the view of the Stammtisch (regulars' table), so its window is removed. |  | `d2_DestroyForm` | `d2_RunStammtischDialog.c:224` |
-| 5 | Dialog loop | frame |  | Scan seats | The view stays open and the seats are checked again next frame. |  |  | `d2_RunStammtischDialog.c:223` |
+| 0 | Not running | enter |  | Scan seats | The table view opens with no cards drawn yet. | `close_requested = 0`<br>`drawn = -1`<br>`view = 0` | `d2_LoadForm` `d2_CenterDialogWindows` `d2_SetForm` `d2_InitWindowBounds` `d2_SetOverlayAnimation` | `d2_RunStammtischDialog.c:154` |
+| 1 | Scan seats | automatic | `seats_changed \|\| (drawn == -1 && seated > 0)` | Dialog loop | Someone sat down or left, so the cards are drawn again. An empty table shows a notice, a full table an extra line. Cards are laid out in two columns, row height 130, first row at y 100. | `drawn = seated`<br>`view = seated == 0 ? 1 : (seated == 4 ? 3 : 2)` | `d2_SetForm` `d2_ClearWindowChildren` `io_AppendText` `d2_BuildPersonStatusDesc` `d2_DrawPersonCard` | `d2_RunStammtischDialog.c:187` |
+| 2 | Scan seats | automatic |  | Dialog loop | The same persons sit at the table as before; the picture is kept. |  |  | `d2_RunStammtischDialog.c:216` |
+| 3 | Dialog loop | right-click |  | Dialog loop | The player closes the table view with the right mouse button. | `close_requested = 1` |  | `d2_RunStammtischDialog.c:217` |
+| 4 | Dialog loop | frame | `close_requested` | Closed | The player has closed the view of the Stammtisch (regulars' table), so its window is removed. |  | `d2_DestroyForm` | `d2_RunStammtischDialog.c:220` |
+| 5 | Dialog loop | frame |  | Scan seats | The view stays open and the seats are checked again next frame. |  |  | `d2_RunStammtischDialog.c:219` |
 
 ## Events
 

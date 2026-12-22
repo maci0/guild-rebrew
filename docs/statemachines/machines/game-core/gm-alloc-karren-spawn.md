@@ -59,11 +59,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Set owner id | step |  | Walk up to building | The cart is credited to the dynasty that owns the building or object it was created in. |  | `gm_ResolveParentEntity` | `spiel.c:2314` |
-| 1 | Walk up to building | step | `char_ancestor` | Endless walk | A cart created under a character: the walk id is not changed for a character slot and the loop repeats forever. |  | `gm_ResolveEntityById` | `spiel.c:2332` |
-| 2 | Walk up to building | step |  | Alloc load object 0x1dd | The game finds the building the cart stands in, so the cart knows its home. If an id resolves to nothing the walk stops and the cart's +0x1c is -1. |  | `gm_ResolveEntityById` | `spiel.c:2325` |
-| 3 | Alloc load object 0x1dd | step | `is_client` | Select building scene | The cart gets its load space. Small, medium and large carts get capacity 1, 2 or 3. The client then builds the visible cart. | `load_amount = type - 0x133` | `gm_AllocObjekt` | `spiel.c:2351` |
-| 4 | Alloc load object 0x1dd | step | `!is_client` | Break | The cart gets its load space. Servers have no scene, so they are done. | `load_amount = type - 0x133` | `gm_AllocObjekt` | `spiel.c:2351` |
+| 0 | Set owner id | step |  | Walk up to building | The cart is credited to the dynasty that owns the building or object it was created in. |  | `gm_ResolveParentEntity` | `spiel.c:2312` |
+| 1 | Walk up to building | step | `char_ancestor` | Endless walk | A cart created under a character: the walk id is not changed for a character slot and the loop repeats forever. |  | `gm_ResolveEntityById` | `spiel.c:2330` |
+| 2 | Walk up to building | step |  | Alloc load object 0x1dd | The game finds the building the cart stands in, so the cart knows its home. If an id resolves to nothing the walk stops and the cart's +0x1c is -1. |  | `gm_ResolveEntityById` | `spiel.c:2323` |
+| 3 | Alloc load object 0x1dd | step | `is_client` | Select building scene | The cart gets its load space. Small, medium and large carts get capacity 1, 2 or 3. The client then builds the visible cart. | `load_amount = type - 0x133` | `gm_AllocObjekt` | `spiel.c:2349` |
+| 4 | Alloc load object 0x1dd | step | `!is_client` | Break | The cart gets its load space. Servers have no scene, so they are done. | `load_amount = type - 0x133` | `gm_AllocObjekt` | `spiel.c:2349` |
 | 5 | Select building scene | step |  | Create puller character | The client switches to the scene the cart will appear in: the building's interior or the town. |  | `gm_StartFilteredEntitySearch` `gm_CheckEntityType` `init_AllocateGebaeudeSceneSlot` `d3_SelectSceneContext` | `0x005032db` |
 | 6 | Create puller character | step |  | Create cart model | The puller appears at the building's transporter spot: a random worker type for hand carts, a horse for the large cart. |  | `d3_FindSceneObject` `d3_TransformPoint` `gm_RandomMod` `ch_CreateAtPosition` `ch_PreloadCharacterMotions` `d3_BindEntitySceneObject` | `0x00503337` |
 | 7 | Create cart model | step |  | Set visibility and location | The cart model matching the size is attached to the puller and coloured in the owner's dynasty colour. |  | `d3_CreateSceneModelObject` `ch_AttachTransport` `SelectTextureSet` `d3_BindEntitySceneObject` | `0x0050341a` |
@@ -81,7 +81,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `type` | input | int | 308 | 308..310 | 0x134 small, 0x135 medium, 0x136 large. |
 | `is_client` | input | bool | 1 |  | Client build (not REBREW_SERVER). |
-| `in_building` | input | bool | 1 |  | gm_StartFilteredEntitySearch(1, 1, parent id) finds a building, that is the cart's direct parent is a building record. When it is not, the client reads field +0x61 of a null record (spiel.c:2368, 0x00503333). |
+| `in_building` | input | bool | 1 |  | gm_StartFilteredEntitySearch(1, 1, parent id) finds a building, that is the cart's direct parent is a building record. When it is not, the client reads field +0x61 of a null record (spiel.c:2366, 0x00503333). |
 | `char_ancestor` | input | bool | 0 |  | The walk up the parent ids meets an id that gm_ResolveEntityById resolves to a character slot. |
 | `indoor_type` | input | bool | 0 |  | gm_CheckEntityType(building) is true. |
 | `load_amount` | output | int | 0 |  | Amount of the 0x1dd child object. |
@@ -96,5 +96,5 @@ stateDiagram-v2
 
 ## Notes
 
-- The client steps were read from the GOLDTL bytes (0x005032db..0x00503583). Call order and string arguments match the C body at spiel.c:2358..2436. The exact flag bits set on the cart model (spiel.c:2413..2419, different for GOLD) were not rechecked against the bytes.
-- GOLD uses d3_FindSceneObject and d3_CreateSceneModelObject and binds through a raw function address (spiel.c:2135..2142). GOLD is SIZE_MISMATCH for this function.
+- The client steps were read from the GOLDTL bytes (0x005032db..0x00503583). Call order and string arguments match the C body at spiel.c:2356..2436. The exact flag bits set on the cart model (spiel.c:2411..2417, different for GOLD) were not rechecked against the bytes.
+- GOLD uses d3_FindSceneObject and d3_CreateSceneModelObject and binds through a raw function address (spiel.c:2132..2140). GOLD is SIZE_MISMATCH for this function.

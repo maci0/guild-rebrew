@@ -103,7 +103,7 @@
         "render = count == 0"
       ],
       "doc": "This frame must not draw: the window is minimized, a loop is closing, the player is entering a building, or frames are still being skipped.",
-      "src": "main_RunFrameLoop.c:351"
+      "src": "main_RunFrameLoop.c:353"
     },
     {
       "from": "*",
@@ -113,7 +113,7 @@
         "render = 1"
       ],
       "doc": "Nothing blocks this frame; it is drawn.",
-      "src": "main_RunFrameLoop.c:357"
+      "src": "main_RunFrameLoop.c:359"
     },
     {
       "from": "*",
@@ -123,20 +123,20 @@
         "count = count > 0 ? count - 1 : 0"
       ],
       "doc": "End of frame: one skipped frame is used up.",
-      "src": "main_RunFrameLoop.c:760"
+      "src": "main_RunFrameLoop.c:762"
     },
     {
       "from": "settle",
       "to": "clear",
       "guard": "count == 0",
       "doc": "No skipped frames remain; drawing resumes.",
-      "src": "main_RunFrameLoop.c:760"
+      "src": "main_RunFrameLoop.c:762"
     },
     {
       "from": "settle",
       "to": "blocking",
       "doc": "More frames are still to be skipped.",
-      "src": "main_RunFrameLoop.c:760"
+      "src": "main_RunFrameLoop.c:762"
     },
     {
       "from": "*",

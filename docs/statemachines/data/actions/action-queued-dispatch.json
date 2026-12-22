@@ -69,7 +69,7 @@
     {
       "id": "frame",
       "label": "he_RunQueuedActions()",
-      "doc": "Call from main_RunFrameLoop (main_RunFrameLoop.c:334), made only when the frame flags have bit 0 set and main_ExitGameLoopFlag is 0."
+      "doc": "Call from main_RunFrameLoop (main_RunFrameLoop.c:336), made only when the frame flags have bit 0 set and main_ExitGameLoopFlag is 0."
     },
     {
       "id": "next",

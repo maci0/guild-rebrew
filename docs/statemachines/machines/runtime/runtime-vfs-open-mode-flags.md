@@ -93,5 +93,5 @@ stateDiagram-v2
 ## Notes
 
 - The letter switch is a jump table at 0x00430540 with the index bytes at 0x0043055c, applied to toupper of each character.
-- vfs_OpenStream knows only R, W, Z and N (vfs.c:2999). There Z and N also switch off the gzip header autodetection of read streams.
+- vfs_OpenStream knows only R, W, Z and N (vfs.c:3001). There Z and N also switch off the gzip header autodetection of read streams.
 - Fast chunk and net save code use "rb".

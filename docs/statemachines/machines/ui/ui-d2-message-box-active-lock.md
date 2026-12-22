@@ -37,9 +37,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 free | call |  | 1 held | A message box opens and takes the lock. |  |  | `d2_RunMessageBox.c:272` |
-| 1 | 1 held | call |  | 1 held | A second message box is requested while one is open. It is refused and counted. | `refused++` |  | `d2_RunMessageBox.c:251` |
-| 2 | 1 held | loop-end |  | 0 free | The open message box closes and releases the lock. |  |  | `d2_RunMessageBox.c:321` |
+| 0 | 0 free | call |  | 1 held | A message box opens and takes the lock. |  |  | `d2_RunMessageBox.c:281` |
+| 1 | 1 held | call |  | 1 held | A second message box is requested while one is open. It is refused and counted. | `refused++` |  | `d2_RunMessageBox.c:260` |
+| 2 | 1 held | loop-end |  | 0 free | The open message box closes and releases the lock. |  |  | `d2_RunMessageBox.c:330` |
 
 ## Events
 

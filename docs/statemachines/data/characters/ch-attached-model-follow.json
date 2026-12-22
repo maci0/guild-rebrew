@@ -87,14 +87,14 @@
       "from": "synced",
       "to": "stale",
       "event": "owner-moved",
-      "src": "character_c/ch_UpdateAttachedModelPosition.c:101",
+      "src": "character_c/ch_UpdateAttachedModelPosition.c:95",
       "doc": "The character moved away from the position the model was last placed for."
     },
     {
       "from": "stale",
       "to": "stale",
       "event": "owner-moved",
-      "src": "character_c/ch_UpdateAttachedModelPosition.c:101",
+      "src": "character_c/ch_UpdateAttachedModelPosition.c:95",
       "doc": "The character moved again before the model caught up."
     },
     {
@@ -105,7 +105,7 @@
       "actions": [
         "height_mode = 0"
       ],
-      "src": "character_c/ch_UpdateAttachedModelPosition.c:103",
+      "src": "character_c/ch_UpdateAttachedModelPosition.c:97",
       "doc": "The character did not move and no forced update was asked for, so the model stays."
     },
     {
@@ -116,7 +116,7 @@
       "actions": [
         "height_mode = 0"
       ],
-      "src": "character_c/ch_UpdateAttachedModelPosition.c:98",
+      "src": "character_c/ch_UpdateAttachedModelPosition.c:92",
       "doc": "The character pulls nothing, so there is no model to move."
     },
     {
@@ -133,7 +133,7 @@
         "d3_SetObjectRotation",
         "d3sm_3D2SuperMap"
       ],
-      "src": "character_c/ch_UpdateAttachedModelPosition.c:141",
+      "src": "character_c/ch_UpdateAttachedModelPosition.c:135",
       "doc": "The model is placed behind the character on flat ground and keeps its height."
     },
     {
@@ -151,7 +151,7 @@
         "d3sm_3D2SuperMap",
         "d3_GetFloorHeight"
       ],
-      "src": "character_c/ch_UpdateAttachedModelPosition.c:160",
+      "src": "character_c/ch_UpdateAttachedModelPosition.c:154",
       "doc": "A forced update places the model and snaps it to the floor height at once."
     },
     {
@@ -169,7 +169,7 @@
         "d3sm_3D2SuperMap",
         "d3_GetFloorHeight"
       ],
-      "src": "character_c/ch_UpdateAttachedModelPosition.c:163",
+      "src": "character_c/ch_UpdateAttachedModelPosition.c:157",
       "doc": "The model is placed behind the character and its height eases toward the floor."
     },
     {
@@ -185,13 +185,13 @@
         "d3_SetObjectRotation",
         "d3sm_3D2SuperMap"
       ],
-      "src": "character_c/ch_UpdateAttachedModelPosition.c:166",
+      "src": "character_c/ch_UpdateAttachedModelPosition.c:160",
       "doc": "The model's place is outside the map grid, so it is moved without a height correction."
     }
   ],
   "notes": [
     "The model is turned to face the character.",
-    "On an overlay scene the floor height replaces the grid height unless it is more than 5 units lower; scenes with context index 0 add 3 units (ch_UpdateAttachedModelPosition.c:153).",
-    "The floor height variable is read uninitialized when the scene has no floor object and the cell type is neither 0 nor 13 (ch_UpdateAttachedModelPosition.c:153); the code is modeled as written."
+    "On an overlay scene the floor height replaces the grid height unless it is more than 5 units lower; scenes with context index 0 add 3 units (ch_UpdateAttachedModelPosition.c:147).",
+    "The floor height variable is read uninitialized when the scene has no floor object and the cell type is neither 0 nor 13 (ch_UpdateAttachedModelPosition.c:147); the code is modeled as written."
   ]
 }

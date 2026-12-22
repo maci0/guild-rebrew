@@ -40,11 +40,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | update | `lit_context && flash` | Frozen for lightning | Lightning is flashing over an outdoor scene, so the clock based lighting must not run this frame. |  | `d3_InterpolateSceneFog` | `d3_UpdateDaylightPhase.c:95` |
-| 1 | Frozen for lightning | update | `small_change \|\| cam_anim` | Following the clock | The flash has ended. Fog returns to the cloud based value; the light presets are left alone because the clock barely moved or a camera flight is playing. |  | `d3_InterpolateSceneFog` | `d3_UpdateDaylightPhase.c:100` |
-| 2 | Frozen for lightning | update |  | Following the clock | The flash has ended and the normal daylight is blended back in. | `phase = (timeline / 100) % 7`<br>`blends++` | `d3_InterpolateSceneFog` `d3_BlendSceneLightingPreset` | `d3_UpdateDaylightPhase.c:123` |
-| 3 | Following the clock | update | `small_change \|\| cam_anim` | Following the clock | Nothing visible would change, or a cutscene camera is flying and lighting should stay steady, so only the fog is refreshed. |  | `d3_InterpolateSceneFog` | `d3_UpdateDaylightPhase.c:105` |
-| 4 | Following the clock | update |  | Following the clock | The clock moved far enough: the lighting preset for the current phase is blended with the next one by the phase fraction. | `phase = (timeline / 100) % 7`<br>`blends++` | `d3_BlendSceneLightingPreset` `d3_InterpolateSceneFog` | `d3_UpdateDaylightPhase.c:123` |
+| 0 | any state | update | `lit_context && flash` | Frozen for lightning | Lightning is flashing over an outdoor scene, so the clock based lighting must not run this frame. |  | `d3_InterpolateSceneFog` | `d3_UpdateDaylightPhase.c:97` |
+| 1 | Frozen for lightning | update | `small_change \|\| cam_anim` | Following the clock | The flash has ended. Fog returns to the cloud based value; the light presets are left alone because the clock barely moved or a camera flight is playing. |  | `d3_InterpolateSceneFog` | `d3_UpdateDaylightPhase.c:102` |
+| 2 | Frozen for lightning | update |  | Following the clock | The flash has ended and the normal daylight is blended back in. | `phase = (timeline / 100) % 7`<br>`blends++` | `d3_InterpolateSceneFog` `d3_BlendSceneLightingPreset` | `d3_UpdateDaylightPhase.c:125` |
+| 3 | Following the clock | update | `small_change \|\| cam_anim` | Following the clock | Nothing visible would change, or a cutscene camera is flying and lighting should stay steady, so only the fog is refreshed. |  | `d3_InterpolateSceneFog` | `d3_UpdateDaylightPhase.c:107` |
+| 4 | Following the clock | update |  | Following the clock | The clock moved far enough: the lighting preset for the current phase is blended with the next one by the phase fraction. | `phase = (timeline / 100) % 7`<br>`blends++` | `d3_BlendSceneLightingPreset` `d3_InterpolateSceneFog` | `d3_UpdateDaylightPhase.c:125` |
 
 ## Events
 

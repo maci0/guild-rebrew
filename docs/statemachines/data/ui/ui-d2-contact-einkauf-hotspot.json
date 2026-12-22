@@ -71,7 +71,7 @@
       "event": "frame",
       "guard": "own_building",
       "doc": "The player owns this building and cannot buy from themselves. No hotspot is registered.",
-      "src": "d2_OpenContactEinkaufPanel.c:21"
+      "src": "d2_OpenContactEinkaufPanel.c:23"
     },
     {
       "from": "watching",
@@ -84,7 +84,7 @@
         "d2_OpenTransportPanel"
       ],
       "doc": "The player clicked the purchase counter of a foreign building. The transport panel opens for buying.",
-      "src": "d2_OpenContactEinkaufPanel.c:39"
+      "src": "d2_OpenContactEinkaufPanel.c:41"
     },
     {
       "from": "watching",
@@ -95,14 +95,14 @@
         "RegisterStatusText"
       ],
       "doc": "The first counter object found in the room gets its status text for this frame. Nothing was clicked.",
-      "src": "d2_OpenContactEinkaufPanel.c:23"
+      "src": "d2_OpenContactEinkaufPanel.c:25"
     },
     {
       "from": "panel",
       "to": "watching",
       "event": "panel-closed",
       "doc": "The transport panel closed and the room is clickable again.",
-      "src": "d2_OpenContactEinkaufPanel.c:39"
+      "src": "d2_OpenContactEinkaufPanel.c:41"
     }
   ]
 }

@@ -219,7 +219,7 @@
       "calls": [
         "ch_CheckAniMorph"
       ],
-      "src": "ch_CheckAniMorph.c:59",
+      "src": "ch_CheckAniMorph.c:57",
       "doc": "The idle animation played to its end and the morph check cleared it. The flag stays set and the next frame attaches it again."
     }
   ],

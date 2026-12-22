@@ -72,7 +72,7 @@
         "io_AppendText"
       ],
       "doc": "The form is loaded and filled.",
-      "src": "d2_ShowWeinkellerDialog.c:33"
+      "src": "d2_ShowWeinkellerDialog.c:32"
     },
     {
       "from": "open",
@@ -84,7 +84,7 @@
         "gm_ApplyEntityHealthDelta"
       ],
       "doc": "The player character loses 2000 health and dies: the result is not above zero, so the death action 0x72 (HE_KILL_PLAYER) is created. The dialog itself stays open.",
-      "src": "d2_ShowWeinkellerDialog.c:49"
+      "src": "d2_ShowWeinkellerDialog.c:48"
     },
     {
       "from": "open",
@@ -96,7 +96,7 @@
         "d2_DestroyForm"
       ],
       "doc": "Not allowed: a message box shows text 0x42d3 when the count is nonzero or 0x42d2 when it is zero, then the dialog closes.",
-      "src": "d2_ShowWeinkellerDialog.c:52"
+      "src": "d2_ShowWeinkellerDialog.c:51"
     },
     {
       "from": "open",
@@ -106,7 +106,7 @@
         "d2_DestroyForm"
       ],
       "doc": "The player leaves the wine cellar dialog.",
-      "src": "d2_ShowWeinkellerDialog.c:40"
+      "src": "d2_ShowWeinkellerDialog.c:39"
     }
   ],
   "notes": [

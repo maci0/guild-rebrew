@@ -81,7 +81,7 @@
         "d2_DestroyForm",
         "io_ClearInputButtonFlags"
       ],
-      "src": "d2_RunWerbungDialog.c:84",
+      "src": "d2_RunWerbungDialog.c:83",
       "doc": "The player right clicks to back out. The dialog closes and nothing is sent or changed."
     },
     {
@@ -91,7 +91,7 @@
       "calls": [
         "cm_SendCopyEntityData"
       ],
-      "src": "d2_RunWerbungDialog.c:88",
+      "src": "d2_RunWerbungDialog.c:87",
       "doc": "The player agrees to start courting the target and the order is sent."
     },
     {
@@ -103,7 +103,7 @@
         "cm_GetCommandStatus",
         "cm_StepCommandQueue"
       ],
-      "src": "d2_RunWerbungDialog.c:98",
+      "src": "d2_RunWerbungDialog.c:97",
       "doc": "The server has not confirmed the command yet, so the dialog keeps waiting."
     },
     {
@@ -119,7 +119,7 @@
         "d2_DestroyForm",
         "io_ClearInputButtonFlags"
       ],
-      "src": "d2_RunWerbungDialog.c:101",
+      "src": "d2_RunWerbungDialog.c:100",
       "doc": "The server confirmed; the courtship has started and the caller is told so."
     },
     {
@@ -130,7 +130,7 @@
         "d2_DestroyForm",
         "io_ClearInputButtonFlags"
       ],
-      "src": "d2_RunWerbungDialog.c:104",
+      "src": "d2_RunWerbungDialog.c:103",
       "doc": "The player declines. The dialog closes without doing anything."
     }
   ],

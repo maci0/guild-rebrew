@@ -39,11 +39,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No smoke | update | `worker_busy && !worker_hidden && open && has_chimney` | Smoking | Work has started: the smoke script is started at the world position of the chimney marker. | `smoking = 1` | `d3_FindSceneObject` `evt_LoadGfxScript` `evt_CallScriptFunction` | `gm_UpdateBuildingSmokeEffect.c:87` |
-| 1 | No smoke | update |  | No smoke | Nobody works, it is outside opening hours, or the building has no chimney marker. |  |  | `gm_UpdateBuildingSmokeEffect.c:73` |
-| 2 | Smoking | update | `!worker_busy \|\| worker_hidden` | No smoke | Work has stopped: the script is asked to exit and the id is cleared. | `smoking = 0` | `evt_FindScriptById` `evt_RequestScriptExit` | `gm_UpdateBuildingSmokeEffect.c:60` |
-| 3 | Smoking | update |  | Smoking | Still working; the running script is left alone, also after closing time. |  |  | `gm_UpdateBuildingSmokeEffect.c:69` |
-| 4 | Smoking | destroy |  | No smoke | The building is destroyed: its smoke script is asked to exit and the id is cleared. | `smoking = 0` | `evt_FindScriptById` `evt_RequestScriptExit` | `command.c:6628` |
+| 0 | No smoke | update | `worker_busy && !worker_hidden && open && has_chimney` | Smoking | Work has started: the smoke script is started at the world position of the chimney marker. | `smoking = 1` | `d3_FindSceneObject` `evt_LoadGfxScript` `evt_CallScriptFunction` | `gm_UpdateBuildingSmokeEffect.c:89` |
+| 1 | No smoke | update |  | No smoke | Nobody works, it is outside opening hours, or the building has no chimney marker. |  |  | `gm_UpdateBuildingSmokeEffect.c:75` |
+| 2 | Smoking | update | `!worker_busy \|\| worker_hidden` | No smoke | Work has stopped: the script is asked to exit and the id is cleared. | `smoking = 0` | `evt_FindScriptById` `evt_RequestScriptExit` | `gm_UpdateBuildingSmokeEffect.c:62` |
+| 3 | Smoking | update |  | Smoking | Still working; the running script is left alone, also after closing time. |  |  | `gm_UpdateBuildingSmokeEffect.c:71` |
+| 4 | Smoking | destroy |  | No smoke | The building is destroyed: its smoke script is asked to exit and the id is cleared. | `smoking = 0` | `evt_FindScriptById` `evt_RequestScriptExit` | `command.c:6629` |
 
 ## Events
 
@@ -74,4 +74,4 @@ stateDiagram-v2
 - Buildings of category 7 and buildings without a scene object (+0x61 is null) are skipped.
 - The same field +0x95 gates the workshop ambience track in interior-ambient-track.
 - The opening hours are only checked when starting. Smoke that is running at closing time stops when the worker leaves work state 4.
-- +0x95 is also set to -1 when a building record is initialised (spiel.c:3145) and after loading a save (loadsave.c:1850), so smoke always restarts from off.
+- +0x95 is also set to -1 when a building record is initialised (spiel.c:3143) and after loading a save (loadsave.c:1850), so smoke always restarts from off.

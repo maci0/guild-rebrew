@@ -118,7 +118,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `owned` | input | bool | 1 |  | The object is in the inventory (list at entity +0x178) and has a special object definition. |
 | `use_ok` | input | bool | 1 |  | gm_UseSpecialObject returned 1. |
-| `direction` | input | int | 1 | -1..1 | Request field +0xc after the use. gm_UseSpecialObject sets it to 1, except for object 0x175 where it is 1 only on a gm_RandomFloat01 roll of 0.66 or more and 0 otherwise (gm_UseSpecialObject.c:72); the same field decides whether the result text is shown. No recovered effect handler writes -1, so the -1 branch has no known writer. |
+| `direction` | input | int | 1 | -1..1 | Request field +0xc after the use. gm_UseSpecialObject sets it to 1, except for object 0x175 where it is 1 only on a gm_RandomFloat01 roll of 0.66 or more and 0 otherwise (gm_UseSpecialObject.c:71); the same field decides whether the result text is shown. No recovered effect handler writes -1, so the -1 branch has no known writer. |
 | `scale` | output | int | 0 |  | How the stored method effect was rescaled: 2 by strength, -1 negative, 0 untouched. |
 | `ret` | output | int | 0 |  | Executed method id or 0. |
 
@@ -137,7 +137,7 @@ stateDiagram-v2
 
 - Method ids: 0x1e education, 0x22 security, 0x20 dynasty, 0x1c Ansehen, 0x21 Gemeinheit, 0x1b military.
 - Targets: education and security pass no target (-1, -1); dynasty and military pass the id from the second order; Ansehen and Gemeinheit pass two ids from the second order.
-- ai_RunUseDynastyObject and ai_RunUseObjectGemeinheit do not clear fields +0xc and +0x10 before the call (ai_RunUseDynastyObject.c:33, ai_RunUseObjectGemeinheit.c:32); the other four do. It makes no difference: gm_UseSpecialObject writes +0x10 (gm_UseSpecialObject.c:61) and +0xc (gm_UseSpecialObject.c:72) on every path that can return 1.
+- ai_RunUseDynastyObject and ai_RunUseObjectGemeinheit do not clear fields +0xc and +0x10 before the call (ai_RunUseDynastyObject.c:33, ai_RunUseObjectGemeinheit.c:32); the other four do. It makes no difference: gm_UseSpecialObject writes +0x10 (gm_UseSpecialObject.c:60) and +0xc (gm_UseSpecialObject.c:71) on every path that can return 1.
 - Effect handlers gm_LowerTargetStandingWithPeers (SIZE_MISMATCH), gm_ObjInflictTargetAffliction and gm_UseSmokeOrUnkendunkEffect (NEAR_MATCHING) were checked in C only, not in native code, for writes to request field +0xc.
 - ai_RunUseObjectGemeinheit scales four effect slots, the others one.
 - ai_RunAlchemistryItems contains a seventh copy of this body; see ai-run-alchemistry-items.

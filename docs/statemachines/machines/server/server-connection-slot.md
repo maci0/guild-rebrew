@@ -95,8 +95,8 @@ stateDiagram-v2
 | 15 | Savegame present | go | `save_flag4` | Playing | A saved network game already contains the players, so the client can start at once. |  | `srv_PutConnSCommand` | `server.c:645` |
 | 16 | Awaits player allocation | alloc-command |  | Player allocated | The client's player creation command arrived and was queued for execution. | `flags &= 0xffffff6f` | `srv_QueueCommandForProcessing` | `server.c:1419` |
 | 17 | Player allocated | go |  | Playing | The server tells the client that the game begins. |  | `srv_PutConnSCommand` | `server.c:645` |
-| 18 | Playing | sysmsg-ready |  | Playing | The client reports that it finished its round start work and is ready for the clock. | `flags \|= 0x20` |  | `command.c:5596` |
-| 19 | Playing | sysmsg-sync |  | Playing | The client waits for the other players at a sync point, and the server keeps its sync command back. cm_ProcessCommandQueue copies the command to slot + 0x264154 instead of broadcasting it (server.c:1694). | `flags \|= 0x40` |  | `command.c:5600` |
+| 18 | Playing | sysmsg-ready |  | Playing | The client reports that it finished its round start work and is ready for the clock. | `flags \|= 0x20` |  | `command.c:5597` |
+| 19 | Playing | sysmsg-sync |  | Playing | The client waits for the other players at a sync point, and the server keeps its sync command back. cm_ProcessCommandQueue copies the command to slot + 0x264154 instead of broadcasting it (server.c:1694). | `flags \|= 0x40` |  | `command.c:5601` |
 | 20 | Playing | sync-forwarded | `flags & 0x40` | Playing | The server returns the held sync command once every client has sent one, so all clients continue together. | `flags &= ~0x40` | `srv_PutConnSCommand` | `server.c:693` |
 | 21 | Playing | tick-start | `flags & 0x20` | Playing | All clients are ready, so the ready marks are used up and the clock starts. | `flags &= ~0x20` |  | `server.c:723` |
 | 22 | any state | drop |  | Free | Flag word 0, socket -1, id 0, 0x57 bytes at +0x26420c cleared. Log "Connection dropped.". | `flags = 0` | `shutdown` `closesocket` | `server.c:1129` |

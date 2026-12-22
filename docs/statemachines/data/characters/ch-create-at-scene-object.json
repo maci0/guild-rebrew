@@ -71,7 +71,7 @@
       "to": "none",
       "event": "create",
       "guard": "!object_found",
-      "src": "ch_CreateCharacterAtSceneObject.c:51",
+      "src": "ch_CreateCharacterAtSceneObject.c:50",
       "doc": "The scene has no marker of that name, so no character is created."
     },
     {
@@ -83,7 +83,7 @@
         "d3_TransformPoint",
         "ch_CreateAtPosition"
       ],
-      "src": "ch_CreateCharacterAtSceneObject.c:55",
+      "src": "ch_CreateCharacterAtSceneObject.c:54",
       "doc": "The marker exists but the character could not be created."
     },
     {
@@ -107,7 +107,7 @@
         "RegisterStatusText"
       ],
       "doc": "The character is turned to the marker's heading, put on the ground and gets its status text. Preloads bewegung/gehen, clears model +0x48, sets speed (+0x1a0) to 0.7 and the target field (+0x23c) to -1.",
-      "src": "ch_CreateCharacterAtSceneObject.c:64"
+      "src": "ch_CreateCharacterAtSceneObject.c:63"
     },
     {
       "from": "created",
@@ -119,7 +119,7 @@
         "active = 1"
       ],
       "doc": "Each successful call creates another character.",
-      "src": "ch_CreateCharacterAtSceneObject.c:54"
+      "src": "ch_CreateCharacterAtSceneObject.c:53"
     }
   ],
   "notes": [

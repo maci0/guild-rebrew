@@ -161,6 +161,6 @@
   ],
   "notes": [
     "SHAUFEN is the spelling in the program (short for Scheiterhaufen).",
-    "The handler adds 0x18 hours with gm_AddTime(&when, 0x18, 0, 0) and then sets the hour to 10 (hst_person_token_handlers.c:1258-1259, GOLDTL 0x004b0780, RELOC). The second argument of gm_AddTime (sim.c:1292, GOLDTL 0x00500bb0, EXACT) is hours, and 24 hours roll the day forward by one, so the execution is due at 10:00 on the next day."
+    "The handler adds 0x18 hours with gm_AddTime(&when, 0x18, 0, 0) and then sets the hour to 10 (hst_person_token_handlers.c:1258-1259, GOLDTL 0x004b0780, RELOC). The second argument of gm_AddTime (sim.c:1291, GOLDTL 0x00500bb0, EXACT) is hours, and 24 hours roll the day forward by one, so the execution is due at 10:00 on the next day."
   ]
 }

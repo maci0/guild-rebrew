@@ -57,19 +57,19 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | exec |  | Resolve storage and owner | A workshop finishes a production cycle and asks for the goods. | `kind = 0` |  | `command.c:4404` |
-| 1 | Resolve storage and owner | automatic | `!lager_found` | Rejected, returns 1 | The storage does not exist. Log: "cm_ExProdObjekt() Invalid 'lager_id'". | `ret = 1` |  | `command.c:4414` |
-| 2 | Resolve storage and owner | automatic | `!lager_type_ok` | Rejected, returns 1 | The target is not a production storage. | `ret = 1` |  | `command.c:4423` |
-| 3 | Resolve storage and owner | automatic | `!has_owner` | Rejected, returns 1 | The storage belongs to nobody, so nothing is produced there. | `ret = 1` |  | `command.c:4433` |
-| 4 | Resolve storage and owner | automatic |  | Limit the count | The storage and owner are valid. A material missing from the storage makes the count 0. | `qty = min(want, min(by_materials, by_space))` | `gm_GetFieldByType` `gm_ResolveEntityById` `gm_ResolveParentEntity` `gm_ff_Objekt` `gm_GetMsgField` `gm_eval_SlotVoll` | `command.c:4440` |
-| 5 | Limit the count | automatic | `qty == 0` | Rejected, returns 1 | Raw materials or space allow not even one unit. Log: 'Nicht genuegend Rohstoffe' (not enough raw materials). | `kind = 8`<br>`ret = 1` |  | `command.c:4476` |
-| 6 | Limit the count | automatic |  | Consume raw materials | At least one unit can be made. |  |  | `command.c:4480` |
-| 7 | Consume raw materials | automatic | `material_gone` | Rejected, returns 1 | A raw material that was counted a moment ago is gone. Log: 'Rohstoff verschwunden' (raw material vanished). The first pass already set the count to 0 for a missing material, so this is reached only when the recipe names the same prototype twice and an earlier slot used it up and removed it. The materials of earlier slots stay consumed. | `kind = 8`<br>`ret = 1` |  | `command.c:4493` |
-| 8 | Consume raw materials | automatic |  | Add product | The raw materials are used up and the finished goods can be stored. |  | `gm_ff_Objekt` `gm_FindSlotById` `gm_RemoveObjectByType` | `command.c:4505` |
-| 9 | Add product | automatic | `!alloc_ok` | Rejected, returns 1 | The product could not be created although the materials are already used up. | `kind = 6`<br>`ret = 1` |  | `command.c:4520` |
-| 10 | Add product | automatic |  | Produced, status 1 | The product is added and valued for the statistics. | `kind = 3`<br>`ret = 0` | `gm_ff_Objekt` `gm_AllocObjekt` `eval_ObjektPreis2Credits` `gm_EntityAccumulate` `gm_FindSlotById` `gm_GetEntityTableEntry` | `command.c:4543` |
-| 11 | Produced, status 1 | return |  | Idle | The handler returns and the queue walker goes on to the next queued command. |  |  | `command.c:4547` |
-| 12 | Rejected, returns 1 | return |  | Idle | The handler returns and the queue walker goes on to the next queued command. |  |  | `command.c:4414` |
+| 0 | Idle | exec |  | Resolve storage and owner | A workshop finishes a production cycle and asks for the goods. | `kind = 0` |  | `command.c:4405` |
+| 1 | Resolve storage and owner | automatic | `!lager_found` | Rejected, returns 1 | The storage does not exist. Log: "cm_ExProdObjekt() Invalid 'lager_id'". | `ret = 1` |  | `command.c:4415` |
+| 2 | Resolve storage and owner | automatic | `!lager_type_ok` | Rejected, returns 1 | The target is not a production storage. | `ret = 1` |  | `command.c:4424` |
+| 3 | Resolve storage and owner | automatic | `!has_owner` | Rejected, returns 1 | The storage belongs to nobody, so nothing is produced there. | `ret = 1` |  | `command.c:4434` |
+| 4 | Resolve storage and owner | automatic |  | Limit the count | The storage and owner are valid. A material missing from the storage makes the count 0. | `qty = min(want, min(by_materials, by_space))` | `gm_GetFieldByType` `gm_ResolveEntityById` `gm_ResolveParentEntity` `gm_ff_Objekt` `gm_GetMsgField` `gm_eval_SlotVoll` | `command.c:4441` |
+| 5 | Limit the count | automatic | `qty == 0` | Rejected, returns 1 | Raw materials or space allow not even one unit. Log: 'Nicht genuegend Rohstoffe' (not enough raw materials). | `kind = 8`<br>`ret = 1` |  | `command.c:4477` |
+| 6 | Limit the count | automatic |  | Consume raw materials | At least one unit can be made. |  |  | `command.c:4481` |
+| 7 | Consume raw materials | automatic | `material_gone` | Rejected, returns 1 | A raw material that was counted a moment ago is gone. Log: 'Rohstoff verschwunden' (raw material vanished). The first pass already set the count to 0 for a missing material, so this is reached only when the recipe names the same prototype twice and an earlier slot used it up and removed it. The materials of earlier slots stay consumed. | `kind = 8`<br>`ret = 1` |  | `command.c:4494` |
+| 8 | Consume raw materials | automatic |  | Add product | The raw materials are used up and the finished goods can be stored. |  | `gm_ff_Objekt` `gm_FindSlotById` `gm_RemoveObjectByType` | `command.c:4506` |
+| 9 | Add product | automatic | `!alloc_ok` | Rejected, returns 1 | The product could not be created although the materials are already used up. | `kind = 6`<br>`ret = 1` |  | `command.c:4521` |
+| 10 | Add product | automatic |  | Produced, status 1 | The product is added and valued for the statistics. | `kind = 3`<br>`ret = 0` | `gm_ff_Objekt` `gm_AllocObjekt` `eval_ObjektPreis2Credits` `gm_EntityAccumulate` `gm_FindSlotById` `gm_GetEntityTableEntry` | `command.c:4544` |
+| 11 | Produced, status 1 | return |  | Idle | The handler returns and the queue walker goes on to the next queued command. |  |  | `command.c:4548` |
+| 12 | Rejected, returns 1 | return |  | Idle | The handler returns and the queue walker goes on to the next queued command. |  |  | `command.c:4415` |
 
 ## Events
 
@@ -102,6 +102,6 @@ stateDiagram-v2
 
 ## Notes
 
-- The recipe is the item definition of the product: up to four material prototypes with per unit amounts, and an output count per unit at +0x36 (command.c:4435-4462).
+- The recipe is the item definition of the product: up to four material prototypes with per unit amounts, and an output count per unit at +0x36 (command.c:4436-4463).
 - An allocation failure happens after the materials were consumed.
 - Client handler: cm_ExProdObjekt.c (GOLDTL 0x004c8460), not a candidate of this slice.

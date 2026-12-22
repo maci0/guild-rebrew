@@ -58,7 +58,7 @@
         "d2_SetElementValue"
       ],
       "doc": "The gauge is created and set to the minimum bet.",
-      "src": "d2_UpdateCardGameBetGauge.c:65"
+      "src": "d2_UpdateCardGameBetGauge.c:74"
     },
     {
       "from": "exists",
@@ -69,21 +69,21 @@
         "d2_SetSlotVisibility"
       ],
       "doc": "The existing gauge is made visible.",
-      "src": "d2_UpdateCardGameBetGauge.c:84"
+      "src": "d2_UpdateCardGameBetGauge.c:93"
     },
     {
       "from": "none",
       "to": "none",
       "event": "update",
       "doc": "The bet slider is not needed and does not exist yet. A call with 0 does nothing.",
-      "src": "d2_UpdateCardGameBetGauge.c:62"
+      "src": "d2_UpdateCardGameBetGauge.c:71"
     },
     {
       "from": "exists",
       "to": "exists",
       "event": "update",
       "doc": "A call with 0 does nothing; this function never hides the gauge.",
-      "src": "d2_UpdateCardGameBetGauge.c:62"
+      "src": "d2_UpdateCardGameBetGauge.c:71"
     }
   ],
   "notes": [

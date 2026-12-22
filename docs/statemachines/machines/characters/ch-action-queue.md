@@ -106,7 +106,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No handler running | execute | `!has_head` | No handler running | The character has nothing queued, so no handler runs this frame. ret is 0 only when +0x128 is null; a head entry without owner or handler also runs nothing but returns 1 (character.c:274). | `ret = 0` |  | `character.c:270` |
+| 0 | No handler running | execute | `!has_head` | No handler running | The character has nothing queued, so no handler runs this frame. ret is 0 only when +0x128 is null; a head entry without owner or handler also runs nothing but returns 1 (character.c:268). | `ret = 0` |  | `character.c:264` |
 | 1 | No handler running | execute | `kind == 7` | 7 Turn 90 degrees | The head action is a quarter turn on the spot. |  | `ch_ExecuteTurn90` | `ch_InitActionQueue.c:38` |
 | 2 | No handler running | execute | `kind == 0` | 0 Finish animation (also fallback for unregistered kinds) | The head action waits for the current animation to end. |  | `ch_ExecFinishAnimation` | `ch_InitActionQueue.c:39` |
 | 3 | No handler running | execute | `kind == 23` | 23 Play animation | The head action plays a named animation. |  | `ch_ExecPlayAnimation` | `ch_InitActionQueue.c:40` |
@@ -125,24 +125,24 @@ stateDiagram-v2
 | 16 | No handler running | execute | `kind == 56` | 56 Fade in or out | The head action fades the character in or out. |  | `ch_UpdateFade` | `ch_InitActionQueue.c:53` |
 | 17 | No handler running | execute | `kind == 59` | 59 Wait | The head action makes the character wait for a time. |  | `ch_UpdateWait` | `ch_InitActionQueue.c:54` |
 | 18 | No handler running | execute | `kind == 52` | 52 Use gate | The head action walks the character through a gate. |  | `UsingGate` | `ch_InitActionQueue.c:55` |
-| 19 | 7 Turn 90 degrees | return |  | No handler running | zustand (+0xc) is incremented after the handler returns. | `ret = 1` |  | `character.c:276` |
-| 20 | 0 Finish animation (also fallback for unregistered kinds) | return |  | No handler running | zustand (+0xc) is incremented after the handler returns. | `ret = 1` |  | `character.c:276` |
-| 21 | 23 Play animation | return |  | No handler running | zustand (+0xc) is incremented after the handler returns. | `ret = 1` |  | `character.c:276` |
-| 22 | 45 Walk on path | return |  | No handler running | zustand (+0xc) is incremented after the handler returns. | `ret = 1` |  | `character.c:276` |
-| 23 | 58 Walk on path, variant 58 | return |  | No handler running | zustand (+0xc) is incremented after the handler returns. | `ret = 1` |  | `character.c:276` |
-| 24 | 57 Walk to random dummy | return |  | No handler running | zustand (+0xc) is incremented after the handler returns. | `ret = 1` |  | `character.c:276` |
-| 25 | 46 Play animation (kind 46) | return |  | No handler running | zustand (+0xc) is incremented after the handler returns. | `ret = 1` |  | `character.c:276` |
-| 26 | 47 Sit down animation event | return |  | No handler running | zustand (+0xc) is incremented after the handler returns. | `ret = 1` |  | `character.c:276` |
-| 27 | 48 Stand up animation | return |  | No handler running | zustand (+0xc) is incremented after the handler returns. | `ret = 1` |  | `character.c:276` |
-| 28 | 49 Take object | return |  | No handler running | zustand (+0xc) is incremented after the handler returns. | `ret = 1` |  | `character.c:276` |
-| 29 | 50 Drop object | return |  | No handler running | zustand (+0xc) is incremented after the handler returns. | `ret = 1` |  | `character.c:276` |
-| 30 | 51 Move to universe | return |  | No handler running | zustand (+0xc) is incremented after the handler returns. | `ret = 1` |  | `character.c:276` |
-| 31 | 53 Turn towards | return |  | No handler running | zustand (+0xc) is incremented after the handler returns. | `ret = 1` |  | `character.c:276` |
-| 32 | 54 Attach animation | return |  | No handler running | zustand (+0xc) is incremented after the handler returns. | `ret = 1` |  | `character.c:276` |
-| 33 | 55 Set visibility | return |  | No handler running | zustand (+0xc) is incremented after the handler returns. | `ret = 1` |  | `character.c:276` |
-| 34 | 56 Fade in or out | return |  | No handler running | zustand (+0xc) is incremented after the handler returns. | `ret = 1` |  | `character.c:276` |
-| 35 | 59 Wait | return |  | No handler running | zustand (+0xc) is incremented after the handler returns. | `ret = 1` |  | `character.c:276` |
-| 36 | 52 Use gate | return |  | No handler running | zustand (+0xc) is incremented after the handler returns. | `ret = 1` |  | `character.c:276` |
+| 19 | 7 Turn 90 degrees | return |  | No handler running | zustand (+0xc) is incremented after the handler returns. | `ret = 1` |  | `character.c:270` |
+| 20 | 0 Finish animation (also fallback for unregistered kinds) | return |  | No handler running | zustand (+0xc) is incremented after the handler returns. | `ret = 1` |  | `character.c:270` |
+| 21 | 23 Play animation | return |  | No handler running | zustand (+0xc) is incremented after the handler returns. | `ret = 1` |  | `character.c:270` |
+| 22 | 45 Walk on path | return |  | No handler running | zustand (+0xc) is incremented after the handler returns. | `ret = 1` |  | `character.c:270` |
+| 23 | 58 Walk on path, variant 58 | return |  | No handler running | zustand (+0xc) is incremented after the handler returns. | `ret = 1` |  | `character.c:270` |
+| 24 | 57 Walk to random dummy | return |  | No handler running | zustand (+0xc) is incremented after the handler returns. | `ret = 1` |  | `character.c:270` |
+| 25 | 46 Play animation (kind 46) | return |  | No handler running | zustand (+0xc) is incremented after the handler returns. | `ret = 1` |  | `character.c:270` |
+| 26 | 47 Sit down animation event | return |  | No handler running | zustand (+0xc) is incremented after the handler returns. | `ret = 1` |  | `character.c:270` |
+| 27 | 48 Stand up animation | return |  | No handler running | zustand (+0xc) is incremented after the handler returns. | `ret = 1` |  | `character.c:270` |
+| 28 | 49 Take object | return |  | No handler running | zustand (+0xc) is incremented after the handler returns. | `ret = 1` |  | `character.c:270` |
+| 29 | 50 Drop object | return |  | No handler running | zustand (+0xc) is incremented after the handler returns. | `ret = 1` |  | `character.c:270` |
+| 30 | 51 Move to universe | return |  | No handler running | zustand (+0xc) is incremented after the handler returns. | `ret = 1` |  | `character.c:270` |
+| 31 | 53 Turn towards | return |  | No handler running | zustand (+0xc) is incremented after the handler returns. | `ret = 1` |  | `character.c:270` |
+| 32 | 54 Attach animation | return |  | No handler running | zustand (+0xc) is incremented after the handler returns. | `ret = 1` |  | `character.c:270` |
+| 33 | 55 Set visibility | return |  | No handler running | zustand (+0xc) is incremented after the handler returns. | `ret = 1` |  | `character.c:270` |
+| 34 | 56 Fade in or out | return |  | No handler running | zustand (+0xc) is incremented after the handler returns. | `ret = 1` |  | `character.c:270` |
+| 35 | 59 Wait | return |  | No handler running | zustand (+0xc) is incremented after the handler returns. | `ret = 1` |  | `character.c:270` |
+| 36 | 52 Use gate | return |  | No handler running | zustand (+0xc) is incremented after the handler returns. | `ret = 1` |  | `character.c:270` |
 
 ## Events
 
@@ -186,6 +186,6 @@ stateDiagram-v2
 
 - ch_DeclareAction accepts kinds up to 63 (signed compare) and refuses a slot that already has a handler.
 - After the handler and the counter increment, ch_ExecuteAction runs the entry's completion callback when it is due; see ch-action-completion-latch.
-- ch_InsertAction replaces a kind without a registered handler by kind 0 and stores the original kind in the first parameter (character.c:151, character.c:207).
+- ch_InsertAction replaces a kind without a registered handler by kind 0 and stores the original kind in the first parameter (character.c:145, character.c:201).
 - Handlers without a child machine here (kinds 7, 0, 23, 46, 49 to 55, 52) live in files outside this slice's candidate list.
 - The third ch_DeclareAction argument is the parameter count copied by ch_InsertAction: 3 for the walk kinds and ch_Move2Universe, 5 for UsingGate, 2 for the turn, 1 or 0 for the rest.

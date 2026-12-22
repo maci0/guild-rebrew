@@ -72,5 +72,5 @@ stateDiagram-v2
 
 - Gold d3_SetZEnable also stores the render state value at 0x00fe79a0 (d3_d3d.c:1193) and logs a device error at line 0x2bb of d3d.c when the call fails.
 - Gold d3d_CreateRenderDevice clears 0x0063342d at its start (d3_d3d.c:662; SIZE_MISMATCH body, the store was checked in native at 0x00436174).
-- TL d2_OpenJournalBook (d2_OpenJournalBook.c:115) and Gold d2_OpenJournalBook (d2_OpenBook.c:79) save the flag in book byte +0x272, switch W-buffering off while the book is open and turn it on again on close when it was on.
+- TL d2_OpenJournalBook (d2_OpenJournalBook.c:115) and Gold d2_OpenJournalBook (d2_OpenBook.c:83) save the flag in book byte +0x272, switch W-buffering off while the book is open and turn it on again on close when it was on.
 - The TL setter is named d3_SetFogEnabled in source, but it writes render state 7 (D3DRS_ZENABLE) and the flag it compares is d3_WBufferEnabled.

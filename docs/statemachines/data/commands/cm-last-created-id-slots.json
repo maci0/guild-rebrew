@@ -132,7 +132,7 @@
       "actions": [
         "last_spieler = new_id"
       ],
-      "doc": "A new person was created. Later commands can call it -2. Also command.c:3322 (client Spieler) and command.c:6856 (character).",
+      "doc": "A new person was created. Later commands can call it -2. Also command.c:3322 (client Spieler) and command.c:6857 (character).",
       "src": "command.c:3270"
     },
     {
@@ -142,7 +142,7 @@
       "actions": [
         "last_gebaeude = new_id"
       ],
-      "doc": "A new building or room was created. Later commands can call it -3. Also command.c:6957 (cm_ExCreateGeb).",
+      "doc": "A new building or room was created. Later commands can call it -3. Also command.c:6958 (cm_ExCreateGeb).",
       "src": "command.c:3203"
     },
     {
@@ -152,8 +152,8 @@
       "actions": [
         "last_objekt = new_id"
       ],
-      "doc": "A new object was created. Later commands can call it -4. Also command.c:3954 (object created at the destination by cm_ExSellObjekt), command.c:6288 (sermon topic object) and command.c:7634 (war event object).",
-      "src": "command.c:4722"
+      "doc": "A new object was created. Later commands can call it -4. Also command.c:3955 (object created at the destination by cm_ExSellObjekt), command.c:6289 (sermon topic object) and command.c:7635 (war event object).",
+      "src": "command.c:4723"
     },
     {
       "from": "empty",

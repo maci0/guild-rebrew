@@ -78,7 +78,7 @@
         "d3_AttachAnimationToContext"
       ],
       "doc": "The clip starts at the current frame of the high poly clip.",
-      "src": "character_c/ch_Updatelowpoly.c:352"
+      "src": "character_c/ch_Updatelowpoly.c:346"
     },
     {
       "from": "detached",
@@ -90,14 +90,14 @@
         "d3_LoadAnimStream",
         "d3_AttachAnimationToContext"
       ],
-      "src": "character_c/ch_Updatelowpoly.c:355",
+      "src": "character_c/ch_Updatelowpoly.c:349",
       "doc": "The character walks but the walk clip of the simple model could not be attached."
     },
     {
       "from": "detached",
       "to": "detached",
       "event": "update",
-      "src": "character_c/ch_Updatelowpoly.c:335",
+      "src": "character_c/ch_Updatelowpoly.c:329",
       "doc": "The character does not walk, so the simple model needs no clip."
     },
     {
@@ -108,7 +108,7 @@
       "calls": [
         "d3_RemoveObjectAnim"
       ],
-      "src": "character_c/ch_Updatelowpoly.c:363",
+      "src": "character_c/ch_Updatelowpoly.c:357",
       "doc": "The character stopped, so the simple model's walk clip is removed."
     },
     {
@@ -116,7 +116,7 @@
       "to": "attached",
       "event": "update",
       "doc": "Playback speed (+0x60 of the clip) is copied.",
-      "src": "character_c/ch_Updatelowpoly.c:367"
+      "src": "character_c/ch_Updatelowpoly.c:361"
     }
   ],
   "notes": [

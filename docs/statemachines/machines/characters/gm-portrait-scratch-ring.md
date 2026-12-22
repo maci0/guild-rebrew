@@ -59,7 +59,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `gm_SelectEntityHeadSet` | native disassembly | NEAR_MATCHING | GOLDTL `0x004fda30` | [`gm_SelectEntityHeadSet.c`](../../../../src/Develop/DieGildeAddOn/game/gm_SelectEntityHeadSet.c) |
-| `gm_SelectEntityHeadSet` | native disassembly | SIZE_MISMATCH | GOLD `0x004fb390` | [`gm_LookupPortraitSpec.c`](../../../../src/Develop/DieGildeAddOn/game/gm_LookupPortraitSpec.c) |
+| `gm_SelectEntityHeadSet` | native disassembly | NEAR_MATCHING | GOLD `0x004fb390` | [`gm_LookupPortraitSpec.c`](../../../../src/Develop/DieGildeAddOn/game/gm_LookupPortraitSpec.c) |
 
 ## Notes
 

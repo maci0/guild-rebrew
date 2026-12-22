@@ -110,4 +110,4 @@ stateDiagram-v2
 
 ## Notes
 
-- Server twins: cm_ChkChangeBits at command.c:2695 and cm_ExChangeBits at command.c:5139.
+- Server twins: cm_ChkChangeBits at command.c:2695 and cm_ExChangeBits at command.c:5140.

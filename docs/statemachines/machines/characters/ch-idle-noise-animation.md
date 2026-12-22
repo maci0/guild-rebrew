@@ -51,7 +51,7 @@ stateDiagram-v2
 | 4 | Armed (0x1000 set, 0x2000 clear) | frame | `!has_action && in_scene && !cur_anim && !busy` | Idle animation attached (0x2000 set) | An idle character that stands gets the standing idle animation. | `anim = 2`<br>`cur_anim = 1` | `ch_AttachAni` | `ch_Update.c:118` |
 | 5 | Idle animation attached (0x2000 set) | frame | `!has_action && in_scene && !cur_anim && !busy && sitting` | Idle animation attached (0x2000 set) | Re-attached after the previous clip ended. | `anim = 1`<br>`cur_anim = 1` | `ch_AttachAni` | `ch_Update.c:107` |
 | 6 | Idle animation attached (0x2000 set) | frame | `!has_action && in_scene && !cur_anim && !busy` | Idle animation attached (0x2000 set) | The idle animation is missing although the flag says attached, so the standing idle animation is attached again. | `anim = 2`<br>`cur_anim = 1` | `ch_AttachAni` | `ch_Update.c:118` |
-| 7 | Idle animation attached (0x2000 set) | anim-ended |  | Idle animation attached (0x2000 set) | The idle animation played to its end and the morph check cleared it. The flag stays set and the next frame attaches it again. | `cur_anim = 0`<br>`anim = 0` | `ch_CheckAniMorph` | `ch_CheckAniMorph.c:59` |
+| 7 | Idle animation attached (0x2000 set) | anim-ended |  | Idle animation attached (0x2000 set) | The idle animation played to its end and the morph check cleared it. The flag stays set and the next frame attaches it again. | `cur_anim = 0`<br>`anim = 0` | `ch_CheckAniMorph` | `ch_CheckAniMorph.c:57` |
 
 ## Events
 

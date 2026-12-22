@@ -100,7 +100,7 @@
         "d2_DestroyElement"
       ],
       "doc": "The lesson's path callback returns a negative index on any call, so the call is handled as a hide: the arrow element is destroyed.",
-      "src": "d2_UpdateTutorialArrow.c:47"
+      "src": "d2_UpdateTutorialArrow.c:45"
     },
     {
       "from": "*",
@@ -111,7 +111,7 @@
         "d2_DestroyElement"
       ],
       "doc": "A show call whose path callback returns a negative index is turned into a hide: no arrow is created and an existing one is destroyed.",
-      "src": "d2_UpdateTutorialArrow.c:47"
+      "src": "d2_UpdateTutorialArrow.c:45"
     },
     {
       "from": "*",
@@ -121,7 +121,7 @@
         "d2_DestroyElement"
       ],
       "doc": "The arrow element is destroyed.",
-      "src": "d2_UpdateTutorialArrow.c:146"
+      "src": "d2_UpdateTutorialArrow.c:144"
     },
     {
       "from": "*",
@@ -132,7 +132,7 @@
         "d2_PositionControl"
       ],
       "doc": "The arrow element (image 0x1d) is created if needed and placed at the path's start point. It is only visible in the frame loop depth it was shown in.",
-      "src": "d2_UpdateTutorialArrow.c:75"
+      "src": "d2_UpdateTutorialArrow.c:73"
     },
     {
       "from": "*",
@@ -140,7 +140,7 @@
       "event": "tick",
       "guard": "path_changed",
       "doc": "The lesson switched to another path: the arrow restarts its cycle on the new path.",
-      "src": "d2_UpdateTutorialArrow.c:53"
+      "src": "d2_UpdateTutorialArrow.c:51"
     },
     {
       "from": "at-start",
@@ -148,7 +148,7 @@
       "event": "tick",
       "guard": "rest_elapsed",
       "doc": "The rest at the start is over, the glide begins.",
-      "src": "d2_UpdateTutorialArrow.c:98"
+      "src": "d2_UpdateTutorialArrow.c:96"
     },
     {
       "from": "gliding",
@@ -159,7 +159,7 @@
         "d2_PositionControl"
       ],
       "doc": "The glide time is over. The arrow is put exactly on the end point.",
-      "src": "d2_UpdateTutorialArrow.c:119"
+      "src": "d2_UpdateTutorialArrow.c:117"
     },
     {
       "from": "gliding",
@@ -170,7 +170,7 @@
         "d2_PositionControl"
       ],
       "doc": "The arrow is moved to the curve point for the elapsed fraction of the glide time.",
-      "src": "d2_UpdateTutorialArrow.c:107"
+      "src": "d2_UpdateTutorialArrow.c:105"
     },
     {
       "from": "at-target",
@@ -181,7 +181,7 @@
         "d2_PositionControl"
       ],
       "doc": "The rest at the target is over. The arrow jumps back to the start and the cycle repeats.",
-      "src": "d2_UpdateTutorialArrow.c:135"
+      "src": "d2_UpdateTutorialArrow.c:133"
     }
   ],
   "notes": [

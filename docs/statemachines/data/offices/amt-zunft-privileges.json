@@ -165,7 +165,7 @@
       "to": "t1",
       "event": "request-tier1",
       "doc": "A guild master wants to manipulate prices.",
-      "src": "aemter.c:4378"
+      "src": "aemter.c:4384"
     },
     {
       "from": "t1",
@@ -176,7 +176,7 @@
       ],
       "returns": "0",
       "doc": "The character is not a guild master, so the privilege does not exist for him.",
-      "src": "aemter.c:4379"
+      "src": "aemter.c:4385"
     },
     {
       "from": "t1",
@@ -187,7 +187,7 @@
       ],
       "returns": "-1",
       "doc": "Price manipulation was already used and is still marked.",
-      "src": "aemter.c:4382"
+      "src": "aemter.c:4388"
     },
     {
       "from": "t1",
@@ -198,7 +198,7 @@
       ],
       "returns": "-2",
       "doc": "The character has fewer than 3 points left.",
-      "src": "aemter.c:4386"
+      "src": "aemter.c:4392"
     },
     {
       "from": "t1",
@@ -208,14 +208,14 @@
       ],
       "returns": "1",
       "doc": "Price manipulation is allowed and its dialog or AI action may run.",
-      "src": "aemter.c:4389"
+      "src": "aemter.c:4395"
     },
     {
       "from": "idle",
       "to": "t2",
       "event": "request-tier2",
       "doc": "A guild master wants to use the level 2 privilege.",
-      "src": "aemter.c:4443"
+      "src": "aemter.c:4449"
     },
     {
       "from": "t2",
@@ -226,7 +226,7 @@
       ],
       "returns": "0",
       "doc": "The character is not a guild master.",
-      "src": "aemter.c:4444"
+      "src": "aemter.c:4450"
     },
     {
       "from": "t2",
@@ -237,7 +237,7 @@
       ],
       "returns": "0",
       "doc": "The guild house is missing, still under construction (mask 1 of +0x5a) or below level 2. Guild house category by office: 0x1e 0x17, 0x1f 0x18, 0x20 0x19, 0x21 0x1a.",
-      "src": "aemter.c:4466"
+      "src": "aemter.c:4472"
     },
     {
       "from": "t2",
@@ -248,7 +248,7 @@
       ],
       "returns": "-1",
       "doc": "The level 2 privilege was already used and is still marked.",
-      "src": "aemter.c:4469"
+      "src": "aemter.c:4475"
     },
     {
       "from": "t2",
@@ -259,7 +259,7 @@
       ],
       "returns": "-2",
       "doc": "The character has fewer than 5 points left.",
-      "src": "aemter.c:4472"
+      "src": "aemter.c:4478"
     },
     {
       "from": "t2",
@@ -269,14 +269,14 @@
       ],
       "returns": "1",
       "doc": "The level 2 privilege is allowed.",
-      "src": "aemter.c:4472"
+      "src": "aemter.c:4478"
     },
     {
       "from": "idle",
       "to": "t3",
       "event": "request-tier3",
       "doc": "A guild master wants to use the level 3 privilege.",
-      "src": "aemter.c:4526"
+      "src": "aemter.c:4532"
     },
     {
       "from": "t3",
@@ -287,7 +287,7 @@
       ],
       "returns": "0",
       "doc": "The character is not a guild master.",
-      "src": "aemter.c:4527"
+      "src": "aemter.c:4533"
     },
     {
       "from": "t3",
@@ -298,7 +298,7 @@
       ],
       "returns": "0",
       "doc": "The guild house is missing, still under construction (mask 1 of +0x5a) or below level 3.",
-      "src": "aemter.c:4549"
+      "src": "aemter.c:4555"
     },
     {
       "from": "t3",
@@ -309,7 +309,7 @@
       ],
       "returns": "-1",
       "doc": "The level 3 privilege was already used and is still marked.",
-      "src": "aemter.c:4552"
+      "src": "aemter.c:4558"
     },
     {
       "from": "t3",
@@ -320,7 +320,7 @@
       ],
       "returns": "-2",
       "doc": "The character has fewer than 8 points left.",
-      "src": "aemter.c:4555"
+      "src": "aemter.c:4561"
     },
     {
       "from": "t3",
@@ -330,14 +330,14 @@
       ],
       "returns": "1",
       "doc": "The level 3 privilege is allowed.",
-      "src": "aemter.c:4555"
+      "src": "aemter.c:4561"
     },
     {
       "from": "denied",
       "to": "idle",
       "event": "finished",
       "doc": "The menu returns without running the privilege.",
-      "src": "aemter.c:4379"
+      "src": "aemter.c:4385"
     },
     {
       "from": "tier1",
@@ -345,7 +345,7 @@
       "event": "finished",
       "guard": "!executed",
       "doc": "The dialog was closed or gm_ExecZunftPreismanipulation refused the request (no building, recipe or market slot), so nothing is marked.",
-      "src": "aemter.c:4589"
+      "src": "aemter.c:4595"
     },
     {
       "from": "tier2",
@@ -353,7 +353,7 @@
       "event": "finished",
       "guard": "!executed",
       "doc": "The dialog was closed or gm_ExecZunftAufruhr refused the target (no building, own or ownerless building), so nothing is marked.",
-      "src": "aemter.c:4710"
+      "src": "aemter.c:4716"
     },
     {
       "from": "tier3",
@@ -361,40 +361,40 @@
       "event": "finished",
       "guard": "!executed",
       "doc": "The dialog was closed or amt_HandleOfficeAction refused the target, so nothing is marked.",
-      "src": "aemter.c:4812"
+      "src": "aemter.c:4818"
     },
     {
       "from": "tier1",
       "to": "marked",
       "event": "finished",
       "doc": "Price manipulation ran and set its used mark.",
-      "src": "aemter.c:4674"
+      "src": "aemter.c:4680"
     },
     {
       "from": "tier2",
       "to": "marked",
       "event": "finished",
       "doc": "The unrest ran and set its used mark.",
-      "src": "aemter.c:4752"
+      "src": "aemter.c:4758"
     },
     {
       "from": "tier3",
       "to": "marked",
       "event": "finished",
       "doc": "The office intrigue ran and set its used mark.",
-      "src": "aemter.c:4833"
+      "src": "aemter.c:4839"
     },
     {
       "from": "marked",
       "to": "idle",
       "doc": "Control returns to the caller. The mark stays on the character.",
-      "src": "aemter.c:4674"
+      "src": "aemter.c:4680"
     }
   ],
   "notes": [
-    "The source has server-only bodies amt_CanUpgradeBuildingTier1, Tier2 and Tier3 with the same tests (aemter.c:4350, 4394, 4477); the client names are gm_CheckZunftPreismanipulation, amt_CanUpgradeBuildingTier2 and amt_CheckHighOfficeEligibility. Tier 1 and tier 3 carry no address and are absent from both server binaries: the test dword [reg+0x1c8], 0x4000000 encoding (f7 81 c8 01 00 00 00 00 00 04, GoldTL 0x004eb232) does not occur there, and the displacement 0x169 occurs only in amt_ApplyOfficeAssignment, amt_ClearEntityOffices, amt_ReleaseEntityOffices and ls_LoadEntities (SERVER 0x1000b58a to 0x10013681). No transition here cites them.",
+    "The source has server-only bodies amt_CanUpgradeBuildingTier1, Tier2 and Tier3 with the same tests (aemter.c:4356, 4400, 4483); the client names are gm_CheckZunftPreismanipulation, amt_CanUpgradeBuildingTier2 and amt_CheckHighOfficeEligibility. Tier 1 and tier 3 carry no address and are absent from both server binaries: the test dword [reg+0x1c8], 0x4000000 encoding (f7 81 c8 01 00 00 00 00 00 04, GoldTL 0x004eb232) does not occur there, and the displacement 0x169 occurs only in amt_ApplyOfficeAssignment, amt_ClearEntityOffices, amt_ReleaseEntityOffices and ls_LoadEntities (SERVER 0x1000b58a to 0x10013681). No transition here cites them.",
     "Which execution function follows which check is taken from the used bit each one sets: gm_ExecZunftPreismanipulation sets 0x4000000, gm_ExecZunftAufruhr sets 0x8000000, amt_HandleOfficeAction sets 0x10000000. The checks themselves do not start the execution. The dialogs and AI methods of the ui and ai slices do.",
-    "The three checks only compare the action points at +0x194. The execution functions take them off with gm_ModifyHealth: 3 for price manipulation, 5 for the unrest and 8 for the office intrigue (aemter.c:4675, 4751, 4832).",
+    "The three checks only compare the action points at +0x194. The execution functions take them off with gm_ModifyHealth: 3 for price manipulation, 5 for the unrest and 8 for the office intrigue (aemter.c:4681, 4757, 4838).",
     "Callers: d2_RunZunftPreismanipMenu, d2_RunZunftPreismanipulationDialog, ai_StartZunftPreismanipulation (tier 1). d2_StartZunftLevel2Action, d2_RunZunftLevel2Menu, ai_StartZunftAufruhr (tier 2). d2_RunZunftMenu, d2_RunHighOfficePrivilegeDialog, ai_StartZunftLevel3 (tier 3)."
   ]
 }

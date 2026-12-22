@@ -163,14 +163,14 @@
         "d3_ApplyAnimDelta",
         "d3_RemoveObjectAnimation"
       ],
-      "src": "ch_CheckAniMorph.c:59",
+      "src": "ch_CheckAniMorph.c:57",
       "doc": "The clip played to its end, so the character keeps the clip's final position and the clip is removed."
     },
     {
       "from": "playing",
       "to": "playing",
       "event": "check",
-      "src": "ch_CheckAniMorph.c:137",
+      "src": "ch_CheckAniMorph.c:135",
       "doc": "The character goes on with the movement it is making, because the clip has not ended."
     },
     {
@@ -184,7 +184,7 @@
         "d3_AttachAnimationToContext"
       ],
       "doc": "The ended clip is removed and the pending stream attached in the same call, without a morph.",
-      "src": "ch_CheckAniMorph.c:155"
+      "src": "ch_CheckAniMorph.c:153"
     },
     {
       "from": "playing-pending",
@@ -194,7 +194,7 @@
       "calls": [
         "d3_RemoveObjectAnimation"
       ],
-      "src": "ch_CheckAniMorph.c:173",
+      "src": "ch_CheckAniMorph.c:171",
       "doc": "The clip ended on its own before the waiting animation took over, so the slots are cleared."
     },
     {
@@ -209,7 +209,7 @@
         "d3_RemoveObjectAnimation"
       ],
       "doc": "Morph length: half of the summed remaining time of the old clip and start time of the new one.",
-      "src": "ch_CheckAniMorph.c:93"
+      "src": "ch_CheckAniMorph.c:91"
     },
     {
       "from": "playing-pending",
@@ -218,7 +218,7 @@
       "calls": [
         "d3_RemoveObjectAnimation"
       ],
-      "src": "ch_CheckAniMorph.c:121",
+      "src": "ch_CheckAniMorph.c:119",
       "doc": "The playing clip is cut off so that the waiting animation can start."
     },
     {
@@ -233,7 +233,7 @@
         "d3_UpdateObjectAnimPose"
       ],
       "doc": "The new clip starts at the stream's start frame (+0x150) when that is not -1.",
-      "src": "ch_CheckAniMorph.c:69"
+      "src": "ch_CheckAniMorph.c:67"
     },
     {
       "from": "morphing-pending",
@@ -244,14 +244,14 @@
         "d3_RemoveObjectAnimation",
         "d3_ReleaseAnim"
       ],
-      "src": "ch_CheckAniMorph.c:173",
+      "src": "ch_CheckAniMorph.c:171",
       "doc": "The blend finished and the blend clip is released."
     },
     {
       "from": "morphing-pending",
       "to": "morphing-pending",
       "event": "check",
-      "src": "ch_CheckAniMorph.c:78",
+      "src": "ch_CheckAniMorph.c:76",
       "doc": "The blend toward the waiting animation is still running."
     },
     {
@@ -263,14 +263,14 @@
         "d3_LoadAnimStream",
         "d3_AttachAnimationToContext"
       ],
-      "src": "ch_CheckAniMorph.c:155",
+      "src": "ch_CheckAniMorph.c:153",
       "doc": "The waiting animation is attached and becomes the playing clip."
     },
     {
       "from": "pending-only",
       "to": "idle",
       "event": "check",
-      "src": "ch_CheckAniMorph.c:173",
+      "src": "ch_CheckAniMorph.c:171",
       "doc": "The waiting animation could not be attached, so the character ends up without a clip."
     },
     {
@@ -282,21 +282,21 @@
         "d3_RemoveObjectAnimation",
         "d3_ReleaseAnim"
       ],
-      "src": "ch_CheckAniMorph.c:69",
+      "src": "ch_CheckAniMorph.c:67",
       "doc": "The blend to the standing pose finished and the character is at rest."
     },
     {
       "from": "morphing",
       "to": "morphing",
       "event": "check",
-      "src": "ch_CheckAniMorph.c:78",
+      "src": "ch_CheckAniMorph.c:76",
       "doc": "The blend to the standing pose is still running."
     },
     {
       "from": "idle",
       "to": "idle",
       "event": "check",
-      "src": "ch_CheckAniMorph.c:137",
+      "src": "ch_CheckAniMorph.c:135",
       "doc": "Nothing plays and nothing waits, so the check has nothing to do."
     },
     {
@@ -329,14 +329,14 @@
         "d3_LoadAnimStream",
         "d3_AttachAnimationToContext"
       ],
-      "src": "ch_AttachAni.c:70",
+      "src": "ch_AttachAni.c:72",
       "doc": "Game code attaches a clip directly and the character starts playing it."
     },
     {
       "from": "idle",
       "to": "idle",
       "event": "attach",
-      "src": "ch_AttachAni.c:56",
+      "src": "ch_AttachAni.c:58",
       "doc": "The clip could not be loaded or attached, so the character stays without animation."
     },
     {
@@ -413,7 +413,7 @@
   "notes": [
     "ch_CheckAniMorph is RELOC for GOLD (1082 bytes) and GOLDDETL (1085 bytes) and SIZE_MISMATCH for GOLDTL (1085 bytes). The GOLDDETL body is the evidence.",
     "The morph clip is named morph_<character pointer>. ch_FinishAni does nothing when a clip of that name already exists (ch_character_motions.c:37).",
-    "The pending stream layer depends on byte +0x84: 1 selects layer 0x18, anything else 0x08; values of 1 or more are also used as attach mode (ch_CheckAniMorph.c:143).",
+    "The pending stream layer depends on byte +0x84: 1 selects layer 0x18, anything else 0x08; values of 1 or more are also used as attach mode (ch_CheckAniMorph.c:141).",
     "ch_StartLoopingAnimation attaches a clip into the seat slot (+0x74) and clears +0x70 (ch_StartLoopingAnimation.c:11). The seat slot is not part of this machine.",
     "ch_AttachAni loads walking and cart pulling streams as looping; GOLD reads the attach frame from 0x5f12a0.",
     "ch_LoadCharacterMotion (ch_LoadCharacterMotion.c:21-42) is the writer of +0x80 and +0x84. ch_BuildWalkPath (GOLDTL 0x004094c0, ch_BuildWalkPath.c:63-73) releases the morph and clears +0x70, +0x7c and +0x80 like the walk start; it is not modelled as a separate event."

@@ -130,14 +130,14 @@
         "d2_DestroyForm"
       ],
       "doc": "The popup is destroyed and the id reset.",
-      "src": "d2_DestroyHudForm.c:22"
+      "src": "d2_DestroyHudForm.c:25"
     },
     {
       "from": "none",
       "to": "none",
       "event": "destroy",
       "doc": "Nothing to destroy.",
-      "src": "d2_DestroyHudForm.c:22"
+      "src": "d2_DestroyHudForm.c:25"
     }
   ],
   "notes": [

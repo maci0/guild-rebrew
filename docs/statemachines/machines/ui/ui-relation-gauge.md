@@ -57,7 +57,7 @@ stateDiagram-v2
 | 6 | Pick status text | automatic | `amount == 0 && !blocked && role == 2` | Person bound | The person has no amount and holds the journeyman job: text 0x1a3c, 'Journeyman', stands alone. | `textId = 0x1a3c`<br>`segBars = full ? 2 : 0`<br>`barValue = (relation + 128) * 100 / 255` | `io_FormatTextBuffer` `d2_SetLabelText` `d2_DrawSegmentedBar` `d2_SetElementValue` | `d2_gauge_controls.c:185` |
 | 7 | Pick status text | automatic | `!blocked` | Person bound | The role is neither of the two, so the status line repeats the person's title and name. | `segBars = full ? 2 : 0`<br>`barValue = (relation + 128) * 100 / 255` | `d2_SetLabelText` `d2_DrawSegmentedBar` `d2_SetElementValue` | `d2_gauge_controls.c:176` |
 | 8 | Pick status text | automatic |  | Person bound | The person is marked (byte +0x164), so no status line is written. | `segBars = full ? 2 : 0`<br>`barValue = (relation + 128) * 100 / 255` | `d2_DrawSegmentedBar` `d2_SetElementValue` | `d2_gauge_controls.c:191` |
-| 9 | Person bound | clear |  | -1 Frame without person | The portrait, the relation bar and every element in the two 6 entry id arrays are destroyed and their ids set to -1. The name and status labels keep their last text and byte +0x20 stays 1. |  | `d2_DestroyElement` | `d2_ClearGauge.c:12` |
+| 9 | Person bound | clear |  | -1 Frame without person | The portrait, the relation bar and every element in the two 6 entry id arrays are destroyed and their ids set to -1. The name and status labels keep their last text and byte +0x20 stays 1. |  | `d2_DestroyElement` | `d2_ClearGauge.c:9` |
 
 ## Events
 

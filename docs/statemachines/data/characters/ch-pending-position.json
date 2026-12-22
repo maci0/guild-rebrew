@@ -156,7 +156,7 @@
       "calls": [
         "ch_SetPosition"
       ],
-      "src": "character_c/ch_UpdatePendingPositions.c:102",
+      "src": "character_c/ch_UpdatePendingPositions.c:96",
       "doc": "The standing character is moved by the stored push."
     },
     {
@@ -168,20 +168,20 @@
         "applied = 0"
       ],
       "doc": "A walking character drops the offset.",
-      "src": "character_c/ch_UpdatePendingPositions.c:104"
+      "src": "character_c/ch_UpdatePendingPositions.c:98"
     },
     {
       "from": "pending",
       "to": "pending",
       "event": "apply",
-      "src": "character_c/ch_UpdatePendingPositions.c:88",
+      "src": "character_c/ch_UpdatePendingPositions.c:82",
       "doc": "The character is not in the visible scene, so the push keeps waiting."
     },
     {
       "from": "clear",
       "to": "clear",
       "event": "apply",
-      "src": "character_c/ch_UpdatePendingPositions.c:88",
+      "src": "character_c/ch_UpdatePendingPositions.c:82",
       "doc": "No push is stored, so the character stays where it is."
     },
     {

@@ -156,35 +156,35 @@
         "marked = 0"
       ],
       "doc": "The result fields of the request are cleared and the request is checked.",
-      "src": "aemter.c:4587"
+      "src": "aemter.c:4593"
     },
     {
       "from": "validate",
       "to": "rejected",
       "guard": "request_kind != 3",
       "doc": "The request is not a price manipulation request.",
-      "src": "aemter.c:4589"
+      "src": "aemter.c:4595"
     },
     {
       "from": "validate",
       "to": "rejected",
       "guard": "direction != 1 && direction != -1",
       "doc": "The request names neither a price rise nor a price cut.",
-      "src": "aemter.c:4592"
+      "src": "aemter.c:4598"
     },
     {
       "from": "validate",
       "to": "rejected",
       "guard": "guild < 1 || guild > 7",
       "doc": "The guild number is out of range.",
-      "src": "aemter.c:4595"
+      "src": "aemter.c:4601"
     },
     {
       "from": "validate",
       "to": "rejected",
       "guard": "!category_known",
       "doc": "The guild has no building category.",
-      "src": "aemter.c:4599"
+      "src": "aemter.c:4605"
     },
     {
       "from": "validate",
@@ -194,28 +194,28 @@
         "gm_StartFilteredEntitySearch"
       ],
       "doc": "The request is valid. The town's buildings of the guild's trade are searched.",
-      "src": "aemter.c:4602"
+      "src": "aemter.c:4608"
     },
     {
       "from": "find",
       "to": "rejected",
       "guard": "!building_found",
       "doc": "The town has no such building, so the guild has no goods to manipulate.",
-      "src": "aemter.c:4614"
+      "src": "aemter.c:4620"
     },
     {
       "from": "find",
       "to": "rejected",
       "guard": "!recipe_found",
       "doc": "The building type produces nothing according to the recipe table.",
-      "src": "aemter.c:4626"
+      "src": "aemter.c:4632"
     },
     {
       "from": "find",
       "to": "rejected",
       "guard": "products == 0",
       "doc": "The recipe row lists no products.",
-      "src": "aemter.c:4640"
+      "src": "aemter.c:4646"
     },
     {
       "from": "find",
@@ -226,14 +226,14 @@
         "gm_RandomFloat01"
       ],
       "doc": "The products are shuffled and the first one or two are picked. The factor is 1.2 + (random + 1) * skill * 0.4 for a rise, or 1.0 minus (0.2 + (random + 1) * skill * 0.3) for a cut, with skill number 2 of the actor.",
-      "src": "aemter.c:4643"
+      "src": "aemter.c:4649"
     },
     {
       "from": "apply",
       "to": "rejected",
       "guard": "!market_has_first",
       "doc": "The market does not trade the first product. Nothing changes and the privilege stays unused.",
-      "src": "aemter.c:4660"
+      "src": "aemter.c:4666"
     },
     {
       "from": "apply",
@@ -251,7 +251,7 @@
         "d2_ShowModalMessageBox"
       ],
       "doc": "Both goods get the new price factor. The privilege is marked used, the actor loses 3 action points, players get text 0x1655 (rise) or 0x1659 (cut) and the acting local player sees it as a message box.",
-      "src": "aemter.c:4667"
+      "src": "aemter.c:4673"
     },
     {
       "from": "apply",
@@ -268,7 +268,7 @@
         "d2_ShowModalMessageBox"
       ],
       "doc": "Only the first product gets the new price factor. The same mark, action point cost and news follow.",
-      "src": "aemter.c:4664"
+      "src": "aemter.c:4670"
     }
   ],
   "notes": [

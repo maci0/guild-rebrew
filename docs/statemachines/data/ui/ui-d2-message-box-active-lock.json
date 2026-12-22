@@ -58,7 +58,7 @@
       "from": "free",
       "to": "held",
       "event": "call",
-      "src": "d2_RunMessageBox.c:272",
+      "src": "d2_RunMessageBox.c:281",
       "doc": "A message box opens and takes the lock."
     },
     {
@@ -68,14 +68,14 @@
       "actions": [
         "refused++"
       ],
-      "src": "d2_RunMessageBox.c:251",
+      "src": "d2_RunMessageBox.c:260",
       "doc": "A second message box is requested while one is open. It is refused and counted."
     },
     {
       "from": "held",
       "to": "free",
       "event": "loop-end",
-      "src": "d2_RunMessageBox.c:321",
+      "src": "d2_RunMessageBox.c:330",
       "doc": "The open message box closes and releases the lock."
     }
   ]

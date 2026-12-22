@@ -209,7 +209,7 @@
         "save_enabled = (!net_game || net_host) && !tutorial",
         "timer_paused = !net_game"
       ],
-      "src": "d2_RunPauseOptionsMenu.c:223",
+      "src": "d2_RunPauseOptionsMenu.c:222",
       "calls": [
         "ls_CaptureSavePreview",
         "d2_EnterMenuScreen",
@@ -230,7 +230,7 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunPauseOptionsMenu.c:272",
+      "src": "d2_RunPauseOptionsMenu.c:271",
       "doc": "The player dismisses the menu with the right mouse button or Escape and returns to the game."
     },
     {
@@ -243,7 +243,7 @@
         "quit_app = 1",
         "exit_game_loop = 1"
       ],
-      "src": "d2_RunPauseOptionsMenu.c:280",
+      "src": "d2_RunPauseOptionsMenu.c:279",
       "calls": [
         "d2_SetFormVisibility",
         "d2_ShowLoadGameMenu",
@@ -258,7 +258,7 @@
       "actions": [
         "opened = 1"
       ],
-      "src": "d2_RunPauseOptionsMenu.c:286",
+      "src": "d2_RunPauseOptionsMenu.c:285",
       "calls": [
         "d2_SetFormVisibility",
         "d2_ShowLoadGameMenu"
@@ -273,7 +273,7 @@
       "actions": [
         "opened = 2"
       ],
-      "src": "d2_RunPauseOptionsMenu.c:292",
+      "src": "d2_RunPauseOptionsMenu.c:291",
       "calls": [
         "d2_SetFormVisibility",
         "d2_RunSaveGameDialog"
@@ -287,7 +287,7 @@
       "actions": [
         "opened = 3"
       ],
-      "src": "d2_RunPauseOptionsMenu.c:295",
+      "src": "d2_RunPauseOptionsMenu.c:294",
       "calls": [
         "d2_SetFormVisibility",
         "d2_ShowNetworkLoadGame"
@@ -303,7 +303,7 @@
         "opened = 7",
         "exit_game_loop = 1"
       ],
-      "src": "d2_RunPauseOptionsMenu.c:302",
+      "src": "d2_RunPauseOptionsMenu.c:301",
       "calls": [
         "io_FormatTextBuffer",
         "d2_ConfirmTextIdMessageBox",
@@ -321,7 +321,7 @@
       "actions": [
         "opened = 7"
       ],
-      "src": "d2_RunPauseOptionsMenu.c:314",
+      "src": "d2_RunPauseOptionsMenu.c:313",
       "calls": [
         "d2_ConfirmTextIdMessageBox",
         "d2_SetFormVisibility"
@@ -335,7 +335,7 @@
       "actions": [
         "opened = 4"
       ],
-      "src": "d2_RunPauseOptionsMenu.c:319",
+      "src": "d2_RunPauseOptionsMenu.c:318",
       "calls": [
         "d2_ShowGameOptions"
       ],
@@ -348,7 +348,7 @@
       "actions": [
         "opened = 5"
       ],
-      "src": "d2_RunPauseOptionsMenu.c:324",
+      "src": "d2_RunPauseOptionsMenu.c:323",
       "calls": [
         "d2_ShowGraphicsOptions"
       ],
@@ -361,7 +361,7 @@
       "actions": [
         "opened = 6"
       ],
-      "src": "d2_RunPauseOptionsMenu.c:329",
+      "src": "d2_RunPauseOptionsMenu.c:328",
       "calls": [
         "d2_ShowSoundOptions"
       ],
@@ -374,7 +374,7 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunPauseOptionsMenu.c:333",
+      "src": "d2_RunPauseOptionsMenu.c:332",
       "doc": "The player chose to continue playing; the menu closes on the next frame."
     },
     {
@@ -386,7 +386,7 @@
         "pause_menu_open = 0",
         "timer_paused = net_game ? timer_paused : 0"
       ],
-      "src": "d2_RunPauseOptionsMenu.c:338",
+      "src": "d2_RunPauseOptionsMenu.c:337",
       "calls": [
         "d2_RestoreHudAfterPause",
         "d2_ClearRadioGroup",
@@ -401,7 +401,7 @@
       "from": "menu",
       "to": "menu",
       "event": "frame",
-      "src": "d2_RunPauseOptionsMenu.c:271",
+      "src": "d2_RunPauseOptionsMenu.c:270",
       "calls": [
         "d2_UpdateRadioGroup"
       ],

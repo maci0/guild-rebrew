@@ -103,7 +103,7 @@ stateDiagram-v2
 
 Native code differs from the recovered C source here.
 
-- sv_UpdateObjectSelection.c:154 resets the floor-walk offset counter inside the entity loop. GoldTL initializes it before the loop at 0x0053173e, advances it at 0x0053186c and branches back to 0x00531746 from 0x0053191d, carrying the count across people.
+- sv_UpdateObjectSelection.c:153 resets the floor-walk offset counter inside the entity loop. GoldTL initializes it before the loop at 0x0053173e, advances it at 0x0053186c and branches back to 0x00531746 from 0x0053191d, carrying the count across people.
 
 ## Notes
 

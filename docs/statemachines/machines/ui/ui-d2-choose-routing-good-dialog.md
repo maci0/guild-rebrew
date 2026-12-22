@@ -45,12 +45,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not open | open |  | Icons shown | The game calls the function, which starts this dialog. | `ret = 0` | `d2_LoadForm` `d2_AddElementToWindow` | `d2_RunChooseRoutingGoodDialog.c:78` |
-| 1 | Icons shown | click-good |  | Good picked | The player picks a good for the route. | `ret = good` |  | `d2_RunChooseRoutingGoodDialog.c:107` |
-| 2 | Icons shown | click-empty |  | Icons shown | The empty entry carries value 0, so it does not close the dialog. | `ret = 0` |  | `d2_RunChooseRoutingGoodDialog.c:107` |
-| 3 | Good picked | frame |  | Returned | The pick is taken over and the picker closes. |  |  | `d2_RunChooseRoutingGoodDialog.c:100` |
-| 4 | Icons shown | click-ok |  | Returned | The player closes the picker without a good. |  |  | `d2_RunChooseRoutingGoodDialog.c:101` |
-| 5 | Icons shown | right-click |  | Returned | The player right clicks, which dismisses the dialog. |  |  | `d2_RunChooseRoutingGoodDialog.c:100` |
+| 0 | Not open | open |  | Icons shown | The game calls the function, which starts this dialog. | `ret = 0` | `d2_LoadForm` `d2_AddElementToWindow` | `d2_RunChooseRoutingGoodDialog.c:77` |
+| 1 | Icons shown | click-good |  | Good picked | The player picks a good for the route. | `ret = good` |  | `d2_RunChooseRoutingGoodDialog.c:106` |
+| 2 | Icons shown | click-empty |  | Icons shown | The empty entry carries value 0, so it does not close the dialog. | `ret = 0` |  | `d2_RunChooseRoutingGoodDialog.c:106` |
+| 3 | Good picked | frame |  | Returned | The pick is taken over and the picker closes. |  |  | `d2_RunChooseRoutingGoodDialog.c:99` |
+| 4 | Icons shown | click-ok |  | Returned | The player closes the picker without a good. |  |  | `d2_RunChooseRoutingGoodDialog.c:100` |
+| 5 | Icons shown | right-click |  | Returned | The player right clicks, which dismisses the dialog. |  |  | `d2_RunChooseRoutingGoodDialog.c:99` |
 
 ## Events
 

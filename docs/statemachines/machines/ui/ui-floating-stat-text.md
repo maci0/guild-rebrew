@@ -55,9 +55,9 @@ stateDiagram-v2
 | 5 | Text element exists | update | `!onScreen` | Text element exists | Owner left the screen: the element is hidden and the function returns without advancing this or any later slot. | `visible = 0` | `d2_SetSlotVisibility` | `d2_UpdateFloatingStatTexts.c:40` |
 | 6 | Text element exists | update | `riseHalf <= 1` | 0 Slot free | The number has finished rising and disappears. Its speed reached 0: the element is destroyed, ticks = 0, handle = -1, owner = 0. | `riseHalf = 0`<br>`visible = 0` | `d2_PositionControl` `d2_DestroyElement` | `d2_UpdateFloatingStatTexts.c:65` |
 | 7 | Text element exists | update |  | Text element exists | The element follows the owner and the offset shrinks by 0.5. | `visible = 1`<br>`riseHalf--` | `d3_GetObjectScreenRect` `d2_PositionControl` `d2_SetSlotVisibility` | `d2_UpdateFloatingStatTexts.c:59` |
-| 8 | Scheduled, no element | clear-all |  | 0 Slot free | Slot without element: ticks and owner are reset. | `riseHalf = 0`<br>`visible = 0` |  | `d3_ClearActionTimers.c:27` |
-| 9 | Text element exists | clear-all |  | 0 Slot free | All floating numbers are removed from the screen at once. For each of the 16 slots the element is destroyed if there is one, handle = -1, ticks = 0, owner = 0. | `riseHalf = 0`<br>`visible = 0` | `d2_DestroyElement` | `d3_ClearActionTimers.c:24` |
-| 10 | 0 Slot free | clear-all |  | 0 Slot free | A free slot is rewritten with the same free values. |  |  | `d3_ClearActionTimers.c:27` |
+| 8 | Scheduled, no element | clear-all |  | 0 Slot free | Slot without element: ticks and owner are reset. | `riseHalf = 0`<br>`visible = 0` |  | `d3_ClearActionTimers.c:24` |
+| 9 | Text element exists | clear-all |  | 0 Slot free | All floating numbers are removed from the screen at once. For each of the 16 slots the element is destroyed if there is one, handle = -1, ticks = 0, owner = 0. | `riseHalf = 0`<br>`visible = 0` | `d2_DestroyElement` | `d3_ClearActionTimers.c:21` |
+| 10 | 0 Slot free | clear-all |  | 0 Slot free | A free slot is rewritten with the same free values. |  |  | `d3_ClearActionTimers.c:24` |
 
 ## Events
 

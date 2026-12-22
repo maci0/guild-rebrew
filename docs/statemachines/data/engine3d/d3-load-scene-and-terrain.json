@@ -102,7 +102,7 @@
         "d3_SelectSceneContext"
       ],
       "doc": "d3_SelectSceneContext(1, 0).",
-      "src": "d3_LoadSceneAndTerrain.c:77"
+      "src": "d3_LoadSceneAndTerrain.c:81"
     },
     {
       "from": "park",
@@ -112,7 +112,7 @@
         "d3_DisposeSceneContext"
       ],
       "doc": "The previous world scene is destroyed before the new one is read.",
-      "src": "d3_LoadSceneAndTerrain.c:78"
+      "src": "d3_LoadSceneAndTerrain.c:82"
     },
     {
       "from": "disposed",
@@ -123,7 +123,7 @@
         "d3_LoadScene"
       ],
       "doc": "d3_LoadScene(0, stream, d2_UpdateSceneLoadProgress).",
-      "src": "d3_LoadSceneAndTerrain.c:79"
+      "src": "d3_LoadSceneAndTerrain.c:83"
     },
     {
       "from": "loaded",
@@ -133,7 +133,7 @@
         "d3_SelectSceneContext"
       ],
       "doc": "Selecting context 1 and back stores the new scene in its slot and reloads it, the same way any later switch will.",
-      "src": "d3_LoadSceneAndTerrain.c:81"
+      "src": "d3_LoadSceneAndTerrain.c:85"
     },
     {
       "from": "reselected",
@@ -146,7 +146,7 @@
         "d3sm_CreateMap"
       ],
       "doc": "Floor kind 0x40 gives a 0x80 grid, every other kind 0x100. The third argument is 2.",
-      "src": "d3_LoadSceneAndTerrain.c:84"
+      "src": "d3_LoadSceneAndTerrain.c:88"
     },
     {
       "from": "pathgrid",
@@ -157,7 +157,7 @@
         "d3_TraverseSceneObjects"
       ],
       "doc": "The floor mode bits take d3_FloorDetailStep, objects matching 0x1c0 get d3_BindBuildingSceneObjects and objects matching 0xc0 get d3_ClearSceneObjectActiveFlag.",
-      "src": "d3_LoadSceneAndTerrain.c:94"
+      "src": "d3_LoadSceneAndTerrain.c:98"
     },
     {
       "from": "bound",
@@ -170,7 +170,7 @@
         "d3_SelectSceneContext"
       ],
       "doc": "The context that was current before the bind phase is selected again.",
-      "src": "d3_LoadSceneAndTerrain.c:100"
+      "src": "d3_LoadSceneAndTerrain.c:104"
     }
   ],
   "notes": [

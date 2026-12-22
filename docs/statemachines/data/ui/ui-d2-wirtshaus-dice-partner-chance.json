@@ -231,7 +231,7 @@
         "offered = 0"
       ],
       "doc": "A new game clears the dynasty records, so the chance of every dynasty starts at 0.",
-      "src": "spiel.c:4211"
+      "src": "spiel.c:4212"
     },
     {
       "from": "*",

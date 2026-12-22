@@ -209,7 +209,7 @@
       "from": "*",
       "to": "sm1",
       "event": "set-he-cancel",
-      "src": "command.c:5575",
+      "src": "command.c:5576",
       "doc": "Another part of the game ends the event through a state update. No sender was found in the reviewed code."
     },
     {

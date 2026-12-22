@@ -40,12 +40,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Running | pause | `has_action && cur_anim` | Paused | A character that is busy with an animated action is frozen in place. |  | `d3_DeactivateObjectAnimation` | `ch_animation_camera.c:25` |
-| 1 | Running | pause |  | Running | The character has no action or no clip, so there is nothing to freeze. |  |  | `ch_animation_camera.c:17` |
-| 2 | Paused | pause |  | Paused | The character is already frozen. |  |  | `ch_animation_camera.c:29` |
-| 3 | Paused | resume | `has_action && cur_anim` | Running | The frozen clip plays on from where it stopped. |  | `d3_SetObjectAnimationActive` | `ch_animation_camera.c:32` |
-| 4 | Paused | resume |  | Paused | Without an action or a clip the call returns and the flag stays set. |  |  | `ch_animation_camera.c:17` |
-| 5 | Running | resume |  | Running | The character was not frozen, so the resume changes nothing. |  |  | `ch_animation_camera.c:37` |
+| 0 | Running | pause | `has_action && cur_anim` | Paused | A character that is busy with an animated action is frozen in place. |  | `d3_DeactivateObjectAnimation` | `ch_animation_camera.c:26` |
+| 1 | Running | pause |  | Running | The character has no action or no clip, so there is nothing to freeze. |  |  | `ch_animation_camera.c:18` |
+| 2 | Paused | pause |  | Paused | The character is already frozen. |  |  | `ch_animation_camera.c:30` |
+| 3 | Paused | resume | `has_action && cur_anim` | Running | The frozen clip plays on from where it stopped. |  | `d3_SetObjectAnimationActive` | `ch_animation_camera.c:33` |
+| 4 | Paused | resume |  | Paused | Without an action or a clip the call returns and the flag stays set. |  |  | `ch_animation_camera.c:18` |
+| 5 | Running | resume |  | Running | The character was not frozen, so the resume changes nothing. |  |  | `ch_animation_camera.c:38` |
 
 ## Events
 

@@ -146,7 +146,7 @@
         "d3_UpdateSunRays"
       ],
       "doc": "The sun comes out: the model sonnenstrahlen is created at the camera, facing like the scene light, and starts invisible.",
-      "src": "sonnenstrahlen.c:57"
+      "src": "sonnenstrahlen.c:53"
     },
     {
       "from": "fading-in",
@@ -157,7 +157,7 @@
         "elapsed = 0"
       ],
       "doc": "The weather turns before the rays were fully visible. The fade out starts from full strength, so the rays can jump brighter for a moment.",
-      "src": "sonnenstrahlen.c:19"
+      "src": "sonnenstrahlen.c:15"
     },
     {
       "from": "shown",
@@ -168,7 +168,7 @@
         "elapsed = 0"
       ],
       "doc": "The weather turns and the rays begin to vanish.",
-      "src": "sonnenstrahlen.c:19"
+      "src": "sonnenstrahlen.c:15"
     },
     {
       "from": "fading-in",

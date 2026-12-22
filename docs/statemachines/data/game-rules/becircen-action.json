@@ -214,7 +214,7 @@
         "d2_ShowModalMessageBox"
       ],
       "doc": "The chosen person has the player's gender. A message box (text 0x1db1 with 0x1db2 or 0x1db3 by gender) refuses the charm and nothing is spent.",
-      "src": "d2_ShowBecircenDialog.c:117"
+      "src": "d2_ShowBecircenDialog.c:116"
     },
     {
       "from": "dialog",
@@ -231,21 +231,21 @@
         "d2_ShowModalMessageBox"
       ],
       "doc": "The player confirms: the chosen points are spent, the target's favor toward the player rises by the amount gm_CalcBecircenFavor computes, and a message (text 0x1db5) names the target.",
-      "src": "d2_ShowBecircenDialog.c:136"
+      "src": "d2_ShowBecircenDialog.c:135"
     },
     {
       "from": "dialog",
       "to": "done",
       "event": "cancel",
       "doc": "The player backs out with the cancel button. Nothing is spent.",
-      "src": "d2_ShowBecircenDialog.c:163"
+      "src": "d2_ShowBecircenDialog.c:162"
     },
     {
       "from": "dialog",
       "to": "done",
       "event": "right-click",
       "doc": "A right click closes the dialog like cancel. Nothing is spent.",
-      "src": "d2_ShowBecircenDialog.c:167"
+      "src": "d2_ShowBecircenDialog.c:166"
     },
     {
       "from": "picker",
@@ -259,6 +259,6 @@
     }
   ],
   "notes": [
-    "d2_ShowBecircenDialog (GoldTL 0x005d6ea0, RELOC) was read. OK with a failing d2_CheckActionBlocker leaves the dialog open (d2_ShowBecircenDialog.c:138). Whether d2_OpenTargetPicker (SIZE_MISMATCH) passes the callback's result back as its return value was not traced, so ret = 1 is set when the picker reports a pick."
+    "d2_ShowBecircenDialog (GoldTL 0x005d6ea0, RELOC) was read. OK with a failing d2_CheckActionBlocker leaves the dialog open (d2_ShowBecircenDialog.c:137). Whether d2_OpenTargetPicker (SIZE_MISMATCH) passes the callback's result back as its return value was not traced, so ret = 1 is set when the picker reports a pick."
   ]
 }

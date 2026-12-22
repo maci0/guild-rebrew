@@ -142,7 +142,7 @@
       "to": "open",
       "event": "enter",
       "doc": "The player asks to apply for an Amt (office). The dialog starts polling the office before it draws anything.",
-      "src": "d2_RunAmtsbewerbungDialog.c:96"
+      "src": "d2_RunAmtsbewerbungDialog.c:94"
     },
     {
       "from": "open",
@@ -153,7 +153,7 @@
         "close_requested = 1"
       ],
       "doc": "The office no longer exists, for example the election already happened. The dialog closes on its own.",
-      "src": "d2_RunAmtsbewerbungDialog.c:104"
+      "src": "d2_RunAmtsbewerbungDialog.c:102"
     },
     {
       "from": "open",
@@ -178,7 +178,7 @@
         "d2_SetElementEnabled"
       ],
       "doc": "The number of applicants changed. The form and its three buttons are created on the first such frame. The cards are redrawn (text 0x1a0c when nobody applied), and the apply button is greyed out when four have applied or the player already has.",
-      "src": "d2_RunAmtsbewerbungDialog.c:118"
+      "src": "d2_RunAmtsbewerbungDialog.c:116"
     },
     {
       "from": "open",
@@ -194,7 +194,7 @@
         "d2_DispatchTutorialInput"
       ],
       "doc": "The player presses apply. The application is sent, the game waits for the server and the tutorial is told.",
-      "src": "d2_RunAmtsbewerbungDialog.c:163"
+      "src": "d2_RunAmtsbewerbungDialog.c:161"
     },
     {
       "from": "open",
@@ -206,7 +206,7 @@
         "d2_RunOfficeListDialog"
       ],
       "doc": "The player presses the list button. The list of office holders of that office group opens on top.",
-      "src": "d2_RunAmtsbewerbungDialog.c:178"
+      "src": "d2_RunAmtsbewerbungDialog.c:176"
     },
     {
       "from": "open",
@@ -217,7 +217,7 @@
         "d2_ShowAmtInfo"
       ],
       "doc": "The player presses the info button. The description of the office opens on top.",
-      "src": "d2_RunAmtsbewerbungDialog.c:182"
+      "src": "d2_RunAmtsbewerbungDialog.c:180"
     },
     {
       "from": "open",
@@ -227,7 +227,7 @@
         "close_requested = 1"
       ],
       "doc": "The player right-clicks to dismiss the application dialog.",
-      "src": "d2_RunAmtsbewerbungDialog.c:159"
+      "src": "d2_RunAmtsbewerbungDialog.c:157"
     },
     {
       "from": "open",
@@ -238,7 +238,7 @@
         "d2_DispatchTutorialInput"
       ],
       "doc": "The dialog is removed if its form was created. Only after a successful application is the tutorial told again (d2_DispatchTutorialInput(0x2f, 0, 1, id)) and the caller's own dialog asked to close as well.",
-      "src": "d2_RunAmtsbewerbungDialog.c:186"
+      "src": "d2_RunAmtsbewerbungDialog.c:184"
     }
   ],
   "notes": [

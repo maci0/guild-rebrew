@@ -38,10 +38,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Dialog closed | open |  | Offer shown | The form is loaded and filled. |  | `d2_LoadForm` `d2_CenterDialogWindows` `io_AppendText` | `d2_ShowWeinkellerDialog.c:33` |
-| 1 | Offer shown | confirm | `allowed` | Offer shown | The player character loses 2000 health and dies: the result is not above zero, so the death action 0x72 (HE_KILL_PLAYER) is created. The dialog itself stays open. |  | `gm_CountChildren` `gm_ApplyEntityHealthDelta` | `d2_ShowWeinkellerDialog.c:49` |
-| 2 | Offer shown | confirm |  | Dialog closed | Not allowed: a message box shows text 0x42d3 when the count is nonzero or 0x42d2 when it is zero, then the dialog closes. |  | `gm_CountChildren` `d2_ShowModalMessageBox` `d2_DestroyForm` | `d2_ShowWeinkellerDialog.c:52` |
-| 3 | Offer shown | cancel |  | Dialog closed | The player leaves the wine cellar dialog. |  | `d2_DestroyForm` | `d2_ShowWeinkellerDialog.c:40` |
+| 0 | Dialog closed | open |  | Offer shown | The form is loaded and filled. |  | `d2_LoadForm` `d2_CenterDialogWindows` `io_AppendText` | `d2_ShowWeinkellerDialog.c:32` |
+| 1 | Offer shown | confirm | `allowed` | Offer shown | The player character loses 2000 health and dies: the result is not above zero, so the death action 0x72 (HE_KILL_PLAYER) is created. The dialog itself stays open. |  | `gm_CountChildren` `gm_ApplyEntityHealthDelta` | `d2_ShowWeinkellerDialog.c:48` |
+| 2 | Offer shown | confirm |  | Dialog closed | Not allowed: a message box shows text 0x42d3 when the count is nonzero or 0x42d2 when it is zero, then the dialog closes. |  | `gm_CountChildren` `d2_ShowModalMessageBox` `d2_DestroyForm` | `d2_ShowWeinkellerDialog.c:51` |
+| 3 | Offer shown | cancel |  | Dialog closed | The player leaves the wine cellar dialog. |  | `d2_DestroyForm` | `d2_ShowWeinkellerDialog.c:39` |
 
 ## Events
 

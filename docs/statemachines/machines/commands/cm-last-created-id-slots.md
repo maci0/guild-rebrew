@@ -40,9 +40,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | alloc-spieler |  | At least one id remembered | A new person was created. Later commands can call it -2. Also command.c:3322 (client Spieler) and command.c:6856 (character). | `last_spieler = new_id` |  | `command.c:3270` |
-| 1 | any state | alloc-gebaeude |  | At least one id remembered | A new building or room was created. Later commands can call it -3. Also command.c:6957 (cm_ExCreateGeb). | `last_gebaeude = new_id` |  | `command.c:3203` |
-| 2 | any state | alloc-objekt |  | At least one id remembered | A new object was created. Later commands can call it -4. Also command.c:3954 (object created at the destination by cm_ExSellObjekt), command.c:6288 (sermon topic object) and command.c:7634 (war event object). | `last_objekt = new_id` |  | `command.c:4722` |
+| 0 | any state | alloc-spieler |  | At least one id remembered | A new person was created. Later commands can call it -2. Also command.c:3322 (client Spieler) and command.c:6857 (character). | `last_spieler = new_id` |  | `command.c:3270` |
+| 1 | any state | alloc-gebaeude |  | At least one id remembered | A new building or room was created. Later commands can call it -3. Also command.c:6958 (cm_ExCreateGeb). | `last_gebaeude = new_id` |  | `command.c:3203` |
+| 2 | any state | alloc-objekt |  | At least one id remembered | A new object was created. Later commands can call it -4. Also command.c:3955 (object created at the destination by cm_ExSellObjekt), command.c:6289 (sermon topic object) and command.c:7635 (war event object). | `last_objekt = new_id` |  | `command.c:4723` |
 | 3 | Nothing created yet | resolve |  | Nothing created yet | A command refers to a record by placeholder before anything was created. It gets a stale value. | `resolved = field == -2 ? last_spieler : field == -3 ? last_gebaeude : field == -4 ? last_objekt : field` |  | `command.c:1989` |
 | 4 | At least one id remembered | resolve |  | At least one id remembered | A command refers to 'the one just created' and gets the real id. Ordinary ids pass through. | `resolved = field == -2 ? last_spieler : field == -3 ? last_gebaeude : field == -4 ? last_objekt : field` |  | `command.c:1989` |
 

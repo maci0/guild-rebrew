@@ -97,7 +97,7 @@ stateDiagram-v2
 | 20 | 5 Confirm engagement and schedule wedding | tick | `!replica && actors_ok && cmd_done && mutual` | 4 Wait for wedding cutscene | The engagement holds and the wedding is set for a suitable hour. Raises the favor of each toward the other to 0x7f (cm_RequestCopyEntityData with 0x7f minus the current gm_EntityRelationMatrix value), tells a suitor of entity state 5 or 6 with text 0x1d31, hands over the target's grave slot if one exists, builds the cutscene packet for now + 2 hours (moved to 11:00, next day when the hour is above 22, same day when below 7). The record's due time becomes the cutscene time. +0xbb = 1. | `wedding_scheduled = 1`<br>`message = (suitor_state == 6 \|\| suitor_state == 5) ? 0x1d31 : message` | `cm_RequestCopyEntityData` `he_PostEntityMessage` `cm_RequestChangeFloat` `gv_FindEntityGraveSlot` `gv_SendSetGraveOwner` `cm_SendSetHE` `cm_EnqueueStagedPacket` | `0x0054d6ab` |
 | 21 | 4 Wait for wedding cutscene | tick | `!replica && actors_ok && cmd_done && 1` | -1 Cancelled | Cutscene time reached. Due + 2 minutes, cm_SendSetHE(-1). Entry at 0x0054d6c6. |  | `gm_AddTime` `cm_SendSetHE` | `0x0054d463` |
 | 22 | 2 Unused | tick | `!replica && actors_ok && cmd_done && 1` | 2 Unused | Cases 2 and 3 return. Shown for completeness; s2 stands for both values. |  |  | `0x0054d786` |
-| 23 | 0 Courting, daily check | set-he |  | 2 Unused | Only reachable if another function sends mode 2 or 3 through cm_ExSetHE. No such sender was found. |  |  | `command.c:5575` |
+| 23 | 0 Courting, daily check | set-he |  | 2 Unused | Only reachable if another function sends mode 2 or 3 through cm_ExSetHE. No such sender was found. |  |  | `command.c:5576` |
 
 ## Events
 

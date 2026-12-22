@@ -87,7 +87,7 @@
       "id": "unclaimed",
       "label": "No clip plane object this frame",
       "value": "0",
-      "doc": "No object has claimed the slot; the pass that needs the plane (d3_RenderScene.c:114) is skipped if this stays so."
+      "doc": "No object has claimed the slot; the pass that needs the plane (d3_RenderScene.c:108) is skipped if this stays so."
     },
     {
       "id": "claimed",
@@ -143,18 +143,18 @@
       "to": "unclaimed",
       "event": "frame-start",
       "doc": "A new frame starts and the slot is cleared.",
-      "src": "d3_RenderScene.c:91"
+      "src": "d3_RenderScene.c:85"
     },
     {
       "from": "unclaimed",
       "to": "unclaimed",
       "event": "frame-start",
       "doc": "A new frame starts with the slot already empty.",
-      "src": "d3_RenderScene.c:91"
+      "src": "d3_RenderScene.c:85"
     }
   ],
   "notes": [
-    "Material flag 0x20 marks a mirror: d3_AllocMaterialClipBuffer, which builds the clip data for that material, names its allocations \"d3_mir:CrClippingPolys\", \"d3_mir:CrClippingPoints\" and \"d3_mir:CrClippingPlanesFinal\" (strings at 0x005fcd3c, 0x005fcd24, 0x005fcd04), and the pass at d3_RenderScene.c:114 that needs the plane visits the scene with d3_RenderMirroredObject.",
+    "Material flag 0x20 marks a mirror: d3_AllocMaterialClipBuffer, which builds the clip data for that material, names its allocations \"d3_mir:CrClippingPolys\", \"d3_mir:CrClippingPoints\" and \"d3_mir:CrClippingPlanesFinal\" (strings at 0x005fcd3c, 0x005fcd24, 0x005fcd04), and the pass at d3_RenderScene.c:108 that needs the plane visits the scene with d3_RenderMirroredObject.",
     "The function is declared to return an object but falls off its end on the non-claiming paths; callers must not use the result there.",
     "d3_AllocMaterialClipBuffer (GOLD 0x00454bd0, 721 bytes, no C body) was read natively; its return-0 paths are modelled by clip_ok."
   ]

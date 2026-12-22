@@ -74,7 +74,7 @@ stateDiagram-v2
 | `item_found` | input | bool | 1 |  | gm_QueryEntities finds the item named in args[1] in the entity inventory (entity+0x178). |
 | `def_found` | input | bool | 1 |  | gm_LookupSpecialObject returns a definition. |
 | `use_ok` | input | bool | 1 |  | gm_UseSpecialObject returns 1. |
-| `effect_direction` | input | int | 1 | -1..1 | Request field +0xc after gm_UseSpecialObject. The function does not initialise it, but gm_UseSpecialObject writes it before any return of 1 (gm_UseSpecialObject.c:72): 1, or for object 0x175 0 when its 0.66 roll fails. It doubles as the result-text-shown flag. No recovered effect handler writes -1. |
+| `effect_direction` | input | int | 1 | -1..1 | Request field +0xc after gm_UseSpecialObject. The function does not initialise it, but gm_UseSpecialObject writes it before any return of 1 (gm_UseSpecialObject.c:71): 1, or for object 0x175 0 when its 0.66 roll fails. It doubles as the result-text-shown flag. No recovered effect handler writes -1. |
 | `effect_scale_x2` | output | int | 0 |  | Twice the factor applied to am_MethodEffectValues[ctx[4]*37 + 0,2,4,6] * def[3]: 2 for +1.0, -1 for -0.5, 0 when the globals stay unchanged. |
 | `run_ret` | output | int | 0 |  | Return value of ai_RunUseTrank. |
 

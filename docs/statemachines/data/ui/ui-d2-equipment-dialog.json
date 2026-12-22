@@ -141,7 +141,7 @@
         "gm_QueryEntities"
       ],
       "doc": "The owner opens the equipment view of a building.",
-      "src": "d2_RunEquipmentDialog.c:75"
+      "src": "d2_RunEquipmentDialog.c:74"
     },
     {
       "from": "c-pre",
@@ -151,7 +151,7 @@
         "d2_ShowModalMessageBox"
       ],
       "doc": "The owner is blocked, or there is no store and message g_14aba98 says so.",
-      "src": "d2_RunEquipmentDialog.c:84"
+      "src": "d2_RunEquipmentDialog.c:83"
     },
     {
       "from": "c-pre",
@@ -163,7 +163,7 @@
         "d2_CreateWindowScrollbar"
       ],
       "doc": "The dialog opens with header text 0x19db.",
-      "src": "d2_RunEquipmentDialog.c:88"
+      "src": "d2_RunEquipmentDialog.c:87"
     },
     {
       "from": "clean",
@@ -174,7 +174,7 @@
         "d2_UpdateTrainingRows"
       ],
       "doc": "The player ticks a weapon in the store or a gear slot of a worker. The next click decides who gets it or where it goes.",
-      "src": "d2_RunEquipmentDialog.c:118"
+      "src": "d2_RunEquipmentDialog.c:117"
     },
     {
       "from": "marked",
@@ -184,7 +184,7 @@
         "d2_UpdateTrainingRows"
       ],
       "doc": "The player ticks something else as well.",
-      "src": "d2_RunEquipmentDialog.c:215"
+      "src": "d2_RunEquipmentDialog.c:214"
     },
     {
       "from": "marked",
@@ -195,7 +195,7 @@
         "d2_ShowModalMessageBox"
       ],
       "doc": "The ticked item is not a weapon; message g_14aba94.",
-      "src": "d2_RunEquipmentDialog.c:162"
+      "src": "d2_RunEquipmentDialog.c:161"
     },
     {
       "from": "marked",
@@ -206,7 +206,7 @@
         "d2_ShowModalMessageBox"
       ],
       "doc": "The worker already carries a weapon; message g_14aba9c. The scan goes on with the next ticked store slot (continue, not break), so each further ticked weapon slot shows the message again, and the trade cart slots are still scanned.",
-      "src": "d2_RunEquipmentDialog.c:135"
+      "src": "d2_RunEquipmentDialog.c:134"
     },
     {
       "from": "marked",
@@ -217,7 +217,7 @@
         "d2_ShowModalMessageBox"
       ],
       "doc": "This kind of worker may not carry the item; message g_14abaa0.",
-      "src": "d2_RunEquipmentDialog.c:158"
+      "src": "d2_RunEquipmentDialog.c:157"
     },
     {
       "from": "marked",
@@ -234,7 +234,7 @@
         "ch_UpdateHeldObjectAttachment"
       ],
       "doc": "One piece moves from the first ticked store slot to the worker and that slot's count drops by one. The same click then also scans the trade cart slots and can hand out one more piece from the first ticked cart slot, without the armed check. The worker model is updated once the server has answered.",
-      "src": "d2_RunEquipmentDialog.c:141"
+      "src": "d2_RunEquipmentDialog.c:140"
     },
     {
       "from": "marked",
@@ -250,7 +250,7 @@
         "ch_UpdateHeldObjectAttachment"
       ],
       "doc": "Every ticked gear slot of every worker goes back to the store.",
-      "src": "d2_RunEquipmentDialog.c:216"
+      "src": "d2_RunEquipmentDialog.c:215"
     },
     {
       "from": "marked",
@@ -262,7 +262,7 @@
         "d2_SetElementValue"
       ],
       "doc": "The first right click only clears all ticks.",
-      "src": "d2_RunEquipmentDialog.c:264"
+      "src": "d2_RunEquipmentDialog.c:263"
     },
     {
       "from": "clean",
@@ -273,7 +273,7 @@
         "d3_EndCameraAndUiMode"
       ],
       "doc": "With nothing ticked the right click closes the dialog.",
-      "src": "d2_RunEquipmentDialog.c:260"
+      "src": "d2_RunEquipmentDialog.c:259"
     }
   ],
   "notes": [
