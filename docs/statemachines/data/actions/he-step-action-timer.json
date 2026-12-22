@@ -77,7 +77,7 @@
         "he_FreeAction"
       ],
       "doc": "The time set for this action is over, so it ends. The counter at +0xac is used up.",
-      "src": "he_StepActionTimer.c:18"
+      "src": "he_StepActionTimer.c:19"
     },
     {
       "from": "s0",
@@ -87,14 +87,14 @@
         "ticks--",
         "ret = ticks"
       ],
-      "src": "he_StepActionTimer.c:22",
+      "src": "he_StepActionTimer.c:23",
       "doc": "The counter goes down by one. No new due time is set, so the next dispatch pass of he_RunDueActions calls the handler again at once; the counter measures dispatch passes, not game time."
     },
     {
       "from": "s0",
       "to": "abort",
       "event": "abort",
-      "src": "he_StepActionTimer.c:18",
+      "src": "he_StepActionTimer.c:19",
       "doc": "The action is aborted from outside, for example because its owner is gone."
     },
     {
@@ -104,7 +104,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_StepActionTimer.c:19",
+      "src": "he_StepActionTimer.c:20",
       "doc": "The aborted action is removed."
     }
   ],

@@ -141,7 +141,7 @@
         "cm_SendSetHE"
       ],
       "doc": "Another level training of this house exists: cm_SendSetHE(-1).",
-      "src": "he_AllocLevelTraining.c:19"
+      "src": "he_AllocLevelTraining.c:21"
     },
     {
       "from": "created",
@@ -154,7 +154,7 @@
       "calls": [
         "cm_SendSetHE"
       ],
-      "src": "he_AllocLevelTraining.c:24",
+      "src": "he_AllocLevelTraining.c:26",
       "doc": "The character starts a new job level training; the session counter begins at zero."
     },
     {

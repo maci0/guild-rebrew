@@ -59,15 +59,15 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Record allocated | create |  | 0 Send inspector | Due time = now + 2 minutes. Sets bit 0x800 at building+0x5a when the building exists. |  | `gm_StartFilteredEntitySearch` `gm_AddTime` `cm_RequestChangeBits` | `he_AllocBetriebsPruefung.c:19` |
 | 1 | any state | cancel |  | -2 Owner invalid | The owner entity of the action no longer exists or was replaced. The framework marks the record so the handler removes it on this dispatch. Kind 0x64 is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction.c:75` |
-| 2 | any state | abort |  | -1 Cancelled (not handled) | Another part of the game cancels this action. The handler sees the cancel value on its next dispatch. |  |  | `command.c:5575` |
-| 3 | any state | tick | `!refs_ok` | Record freed | The inspector, the building or the building's owner no longer exists, so the inspection is dropped. |  | `he_FreeAction` | `he_RunBetriebsPruefung.c:65` |
-| 4 | -2 Owner invalid | tick |  | Record freed | The cancelled action is removed and its record slot released. |  | `he_FreeAction` | `he_RunBetriebsPruefung.c:65` |
-| 5 | -1 Cancelled (not handled) | tick |  | -1 Cancelled (not handled) | The switch has no case for -1. |  |  | `he_RunBetriebsPruefung.c:68` |
-| 6 | 0 Send inspector | tick |  | 1 Inspect on arrival | Assigns the record to the inspector's entity slot, cancels his actions, starts the walk to the building. Due time = now + 10 minutes. |  | `he_AssignActionSlot` `cm_SendCancelCharacterActions` `ch_StartMovement` `gm_AddTime` | `he_RunBetriebsPruefung.c:76` |
-| 7 | 1 Inspect on arrival | tick | `walking` | 1 Inspect on arrival | Due time = now + 4 minutes, state stays 1. |  |  | `he_RunBetriebsPruefung.c:83` |
-| 8 | 1 Inspect on arrival | tick | `violation` | 2 Send inspector back | Fine = gm_CalculateGebaeudeValue(building, 100) * f * 0.07. Text 0x1a75 to the action owner and 0x1a77 to the building owner, each only for entity type 6 or 7. | `fined = 1` | `gm_GetEntityMood` `gm_QueryEntities` `gm_CalculateGebaeudeValue` `cm_RequestTransferCurrencyNoKill` `he_PostEntityMessage` `he_MessageBoxQuickjump` | `he_RunBetriebsPruefung.c:123` |
-| 9 | 1 Inspect on arrival | tick |  | 2 Send inspector back | Text 0x1a76 to the action owner, 0x1a78 to the building owner. | `passed = 1` | `gm_GetEntityMood` `gm_QueryEntities` `he_PostEntityMessage` `he_MessageBoxQuickjump` | `he_RunBetriebsPruefung.c:101` |
-| 10 | 2 Send inspector back | tick |  | Record freed | The inspector is done and walks back. Clears the slot assignment and walks him to the place stored in +0xb4 and +0xb8, then frees the record. |  | `he_AssignActionSlot` `cm_SendCancelCharacterActions` `ch_StartMovement` `he_FreeAction` | `he_RunBetriebsPruefung.c:136` |
+| 2 | any state | abort |  | -1 Cancelled (not handled) | Another part of the game cancels this action. The handler sees the cancel value on its next dispatch. |  |  | `command.c:5576` |
+| 3 | any state | tick | `!refs_ok` | Record freed | The inspector, the building or the building's owner no longer exists, so the inspection is dropped. |  | `he_FreeAction` | `he_RunBetriebsPruefung.c:67` |
+| 4 | -2 Owner invalid | tick |  | Record freed | The cancelled action is removed and its record slot released. |  | `he_FreeAction` | `he_RunBetriebsPruefung.c:67` |
+| 5 | -1 Cancelled (not handled) | tick |  | -1 Cancelled (not handled) | The switch has no case for -1. |  |  | `he_RunBetriebsPruefung.c:70` |
+| 6 | 0 Send inspector | tick |  | 1 Inspect on arrival | Assigns the record to the inspector's entity slot, cancels his actions, starts the walk to the building. Due time = now + 10 minutes. |  | `he_AssignActionSlot` `cm_SendCancelCharacterActions` `ch_StartMovement` `gm_AddTime` | `he_RunBetriebsPruefung.c:78` |
+| 7 | 1 Inspect on arrival | tick | `walking` | 1 Inspect on arrival | Due time = now + 4 minutes, state stays 1. |  |  | `he_RunBetriebsPruefung.c:85` |
+| 8 | 1 Inspect on arrival | tick | `violation` | 2 Send inspector back | Fine = gm_CalculateGebaeudeValue(building, 100) * f * 0.07. Text 0x1a75 to the action owner and 0x1a77 to the building owner, each only for entity type 6 or 7. | `fined = 1` | `gm_GetEntityMood` `gm_QueryEntities` `gm_CalculateGebaeudeValue` `cm_RequestTransferCurrencyNoKill` `he_PostEntityMessage` `he_MessageBoxQuickjump` | `he_RunBetriebsPruefung.c:125` |
+| 9 | 1 Inspect on arrival | tick |  | 2 Send inspector back | Text 0x1a76 to the action owner, 0x1a78 to the building owner. | `passed = 1` | `gm_GetEntityMood` `gm_QueryEntities` `he_PostEntityMessage` `he_MessageBoxQuickjump` | `he_RunBetriebsPruefung.c:103` |
+| 10 | 2 Send inspector back | tick |  | Record freed | The inspector is done and walks back. Clears the slot assignment and walks him to the place stored in +0xb4 and +0xb8, then frees the record. |  | `he_AssignActionSlot` `cm_SendCancelCharacterActions` `ch_StartMovement` `he_FreeAction` | `he_RunBetriebsPruefung.c:138` |
 
 ## Events
 
@@ -99,4 +99,4 @@ stateDiagram-v2
 
 - All state changes are direct writes; the handler never calls cm_SendSetHE and has no replica check.
 - The create handler sets bit 0x800 at building+0x5a. The run handler never clears it; where it is cleared is outside these files.
-- State -1 is not freed by this handler (he_RunBetriebsPruefung.c:64 tests only -2).
+- State -1 is not freed by this handler (he_RunBetriebsPruefung.c:66 tests only -2).

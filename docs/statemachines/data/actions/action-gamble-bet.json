@@ -95,7 +95,7 @@
       "actions": [
         "delay--"
       ],
-      "src": "he_RunGambleBet.c:23",
+      "src": "he_RunGambleBet.c:25",
       "doc": "The venture has no result yet: the call counter drops by one and the player sees nothing."
     },
     {
@@ -114,7 +114,7 @@
         "cm_RequestMoveCredits",
         "he_FreeAction"
       ],
-      "src": "he_RunGambleBet.c:29"
+      "src": "he_RunGambleBet.c:31"
     },
     {
       "from": "s0",
@@ -132,7 +132,7 @@
         "cm_RequestMoveCredits",
         "he_FreeAction"
       ],
-      "src": "he_RunGambleBet.c:46"
+      "src": "he_RunGambleBet.c:48"
     },
     {
       "from": "cancelled",
@@ -141,7 +141,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunGambleBet.c:63",
+      "src": "he_RunGambleBet.c:65",
       "doc": "The cancelled share is released without a payout or a message."
     },
     {
@@ -149,7 +149,7 @@
       "to": "cancelled",
       "event": "cancel",
       "doc": "The share is called off and nothing is paid out. Other code writes -2.",
-      "src": "he_RunGambleBet.c:16"
+      "src": "he_RunGambleBet.c:18"
     }
   ],
   "notes": [

@@ -277,7 +277,7 @@
         "amt_ValidateOfficeApplication"
       ],
       "doc": "The application command reaches execution.",
-      "src": "cm_ExAssignOffice.c:23"
+      "src": "cm_ExAssignOffice.c:24"
     },
     {
       "from": "check",

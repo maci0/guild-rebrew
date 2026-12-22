@@ -349,7 +349,7 @@ Game functions cited as the source of a machine.
 | `amt_GetOfficeGroupHumanFlags` | [Daily office election round](machines/offices/amt-office-election-round.md) | native | SIZE_MISMATCH |
 | `amt_GetOfficeOverlord` | [Title offices 0x23 to 0x25: nominate, vacate, assign](machines/offices/amt-title-office-cycle.md) | source | RELOC |
 | `amt_GetRankLimits` | [Outside candidates for unwanted offices](machines/offices/amt-office-npc-candidate.md) | source | RELOC |
-| `amt_GetSpecialOfficeId` | [Title offices 0x23 to 0x25: nominate, vacate, assign](machines/offices/amt-title-office-cycle.md) | source | EXACT |
+| `amt_GetSpecialOfficeId` | [Title offices 0x23 to 0x25: nominate, vacate, assign](machines/offices/amt-title-office-cycle.md) | source | RELOC |
 | `amt_HandleOfficeAction` | [Guild office intrigue (tier 3)](machines/offices/amt-zunft-office-action.md) | source | RELOC |
 | `amt_HandleOfficeAction` | [Used marks of the guild privileges](machines/offices/amt-zunft-privilege-used-flags.md) | source | RELOC |
 | `amt_HandleOfficeSupport` | [Office support privilege](machines/offices/amt-office-support-privilege.md) | source | RELOC |
@@ -821,7 +821,7 @@ Game functions cited as the source of a machine.
 | `d2_ClearHoverTooltipSlot` | [Speech label above a person](machines/ui/ui-d2-person-speech-label.md) | source | RELOC |
 | `d2_ClearScreen` | [Full screen backdrop picture](machines/ui/ui-d2-backdrop-resource.md) | source | RELOC |
 | `d2_ClearSelectedControl` | [Selected field control (text input, spin value, cycle field)](machines/ui/ui-selected-control.md) | source | RELOC |
-| `d2_ClearStatusTextSlots` | [Interior hotspot status text slots](machines/ui/ui-d2-status-text-hotspot-cache.md) | source | EXACT |
+| `d2_ClearStatusTextSlots` | [Interior hotspot status text slots](machines/ui/ui-d2-status-text-hotspot-cache.md) | source | RELOC |
 | `d2_CloseAllWindows` | [GUI window slot lifecycle](machines/ui/ui-window-lifecycle.md) | source | RELOC |
 | `d2_CloseBook` | [3D book open and close (GOLD)](machines/ui/ui-d2-book-lifecycle.md) | source | RELOC |
 | `d2_CloseWindow` | [GUI window slot lifecycle](machines/ui/ui-window-lifecycle.md) | source | RELOC |
@@ -866,8 +866,8 @@ Game functions cited as the source of a machine.
 | `d2_EditRoutePointDialog` | [Trade route stop editor](machines/ui/ui-d2-route-point-edit-dialog.md) | native | NEAR_MATCHING |
 | `d2_EnterBuildingObjekt` | [Building entry request](machines/ui/ui-d2-enter-building-objekt.md) | native | SIZE_MISMATCH |
 | `d2_EnterBuildingObjekt` | [Town view and HUD](machines/ui/map-ui-hud.md) | native | SIZE_MISMATCH |
-| `d2_EnterGebaeudeInterior` | [Building interior visit](machines/ui/ui-d2-enter-gebaeude-interior.md) | native | SIZE_MISMATCH |
-| `d2_EnterGebaeudeInterior` | [Town view and HUD](machines/ui/map-ui-hud.md) | native | SIZE_MISMATCH |
+| `d2_EnterGebaeudeInterior` | [Building interior visit](machines/ui/ui-d2-enter-gebaeude-interior.md) | native | NEAR_MATCHING |
+| `d2_EnterGebaeudeInterior` | [Town view and HUD](machines/ui/map-ui-hud.md) | native | NEAR_MATCHING |
 | `d2_EnterObjektInterior` | [Room visit inside a building](machines/ui/ui-d2-enter-objekt-interior.md) | source | RELOC |
 | `d2_FindLinkedRecordIndex` | [Stop number on the trade route map](machines/ui/ui-d2-trade-route-stop-number.md) | source | EXACT |
 | `d2_FinishHistoryMissionDialog` | [History mission wrap up](machines/ui/ui-d2-finish-history-mission-dialog.md) | native | SIZE_MISMATCH |
@@ -3371,7 +3371,7 @@ Game functions cited as the source of a machine.
 | `vfs_LoadBmpBuffer` | [BMP pixel loader with RLE8 decoder](machines/ui/ui-bmp-rle8-decode.md) | native | SIZE_MISMATCH |
 | `vfs_MountPath` | [Mount of one path](machines/runtime/runtime-vfs-mount-path.md) | source | RELOC |
 | `vfs_OpenFastChunk` | [Fast chunk scan in an asset file](machines/runtime/runtime-vfs-fast-chunk-scan.md) | source | RELOC |
-| `vfs_OpenMemoryStream` | [Stream handle lifecycle](machines/runtime/runtime-vfs-stream-lifecycle.md) | native | SIZE_MISMATCH |
+| `vfs_OpenMemoryStream` | [Stream handle lifecycle](machines/runtime/runtime-vfs-stream-lifecycle.md) | native | RELOC |
 | `vfs_OpenStream` | [Open mode letters](machines/runtime/runtime-vfs-open-mode-flags.md) | source | RELOC |
 | `vfs_OpenStream` | [Stream handle lifecycle](machines/runtime/runtime-vfs-stream-lifecycle.md) | source | RELOC |
 | `vfs_ReadData` | [Stream read dispatch](machines/runtime/runtime-vfs-read-dispatch.md) | source | RELOC |

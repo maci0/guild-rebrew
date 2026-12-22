@@ -370,7 +370,7 @@
         "enabled = 0"
       ],
       "doc": "Disasters are switched off on every machine.",
-      "src": "gm_disaster_state.c:199"
+      "src": "gm_disaster_state.c:200"
     },
     {
       "from": "off",
@@ -380,7 +380,7 @@
         "enabled = 1"
       ],
       "doc": "Disasters are switched on again; the meter keeps its old value.",
-      "src": "gm_disaster_state.c:196"
+      "src": "gm_disaster_state.c:197"
     },
     {
       "from": "off",

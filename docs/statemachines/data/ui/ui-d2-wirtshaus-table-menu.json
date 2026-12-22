@@ -111,14 +111,14 @@
         "d2_OpenTransportPanel"
       ],
       "doc": "The player clicked contact_TRANSPORT while it is offered, so the game opens d2_OpenTransportPanel on top of the room view.",
-      "src": "d2_RunWirtshausTableMenu.c:106"
+      "src": "d2_RunWirtshausTableMenu.c:108"
     },
     {
       "from": "in-transport",
       "to": "idle",
       "event": "returned",
       "doc": "That screen has closed and the room hotspots react to clicks again.",
-      "src": "d2_RunWirtshausTableMenu.c:106"
+      "src": "d2_RunWirtshausTableMenu.c:108"
     },
     {
       "from": "idle",
@@ -132,14 +132,14 @@
         "d2_ShowLagerOptions"
       ],
       "doc": "The player clicked contact_LAGER (storage) while it is offered, so the game opens d2_ShowLagerOptions on top of the room view.",
-      "src": "d2_RunWirtshausTableMenu.c:110"
+      "src": "d2_RunWirtshausTableMenu.c:112"
     },
     {
       "from": "in-lager",
       "to": "idle",
       "event": "returned",
       "doc": "That screen has closed and the room hotspots react to clicks again.",
-      "src": "d2_RunWirtshausTableMenu.c:110"
+      "src": "d2_RunWirtshausTableMenu.c:112"
     },
     {
       "from": "idle",
@@ -153,14 +153,14 @@
         "d2_OpenMeisterbriefDialog"
       ],
       "doc": "The player clicked ob_MEISTERBRIEF (master certificate) while it is offered, so the game opens d2_OpenMeisterbriefDialog on top of the room view.",
-      "src": "d2_RunWirtshausTableMenu.c:113"
+      "src": "d2_RunWirtshausTableMenu.c:115"
     },
     {
       "from": "in-meister",
       "to": "idle",
       "event": "returned",
       "doc": "That screen has closed and the room hotspots react to clicks again.",
-      "src": "d2_RunWirtshausTableMenu.c:113"
+      "src": "d2_RunWirtshausTableMenu.c:115"
     },
     {
       "from": "idle",
@@ -174,21 +174,21 @@
         "d3_SelectTavernCardTableCity"
       ],
       "doc": "The player clicked ob_KARTENTISCH (card table) while it is offered, so the game opens d3_SelectTavernCardTableCity on top of the room view.",
-      "src": "d2_RunWirtshausTableMenu.c:117"
+      "src": "d2_RunWirtshausTableMenu.c:119"
     },
     {
       "from": "in-tisch",
       "to": "idle",
       "event": "returned",
       "doc": "That screen has closed and the room hotspots react to clicks again.",
-      "src": "d2_RunWirtshausTableMenu.c:117"
+      "src": "d2_RunWirtshausTableMenu.c:119"
     },
     {
       "from": "idle",
       "to": "closed",
       "event": "exit",
       "doc": "The frame loop reports that the room view is finished, for example because the player walked out or another screen took over.",
-      "src": "d2_RunWirtshausTableMenu.c:121"
+      "src": "d2_RunWirtshausTableMenu.c:123"
     }
   ],
   "notes": [

@@ -104,7 +104,7 @@
         "d2_ClearStatusTextSlots"
       ],
       "doc": "The game calls the function, which starts this dialog.",
-      "src": "d2_RunDomizilKanoneMenu.c:22"
+      "src": "d2_RunDomizilKanoneMenu.c:24"
     },
     {
       "from": "menu",
@@ -115,7 +115,7 @@
         "d2_RunKanoneUI"
       ],
       "doc": "The player clicks this contact in the room and its dialog opens.",
-      "src": "d2_RunDomizilKanoneMenu.c:37"
+      "src": "d2_RunDomizilKanoneMenu.c:39"
     },
     {
       "from": "menu",
@@ -126,35 +126,35 @@
         "d2_RunDomizilKabinettDialog"
       ],
       "doc": "The record is busy, so the click leads to the busy dialog.",
-      "src": "d2_RunDomizilKanoneMenu.c:33"
+      "src": "d2_RunDomizilKanoneMenu.c:35"
     },
     {
       "from": "menu",
       "to": "left",
       "event": "right-click",
       "doc": "The player right clicks to leave the room.",
-      "src": "d2_RunDomizilKanoneMenu.c:29"
+      "src": "d2_RunDomizilKanoneMenu.c:31"
     },
     {
       "from": "in-kanone",
       "to": "menu",
       "event": "sub-closed",
       "doc": "The nested dialog has ended and the menu reacts to clicks again.",
-      "src": "d2_RunDomizilKanoneMenu.c:22"
+      "src": "d2_RunDomizilKanoneMenu.c:24"
     },
     {
       "from": "in-busy",
       "to": "menu",
       "event": "sub-closed",
       "doc": "The nested dialog has ended and the menu reacts to clicks again.",
-      "src": "d2_RunDomizilKanoneMenu.c:22"
+      "src": "d2_RunDomizilKanoneMenu.c:24"
     },
     {
       "from": "menu",
       "to": "left",
       "event": "leave",
       "doc": "The frame loop ends, for example because the player left the room.",
-      "src": "d2_RunDomizilKanoneMenu.c:22"
+      "src": "d2_RunDomizilKanoneMenu.c:24"
     }
   ],
   "notes": [

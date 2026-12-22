@@ -540,6 +540,6 @@
   "notes": [
     "State 3 falls through the generic branch at he_RunAction0x6f.c:89 only; while the record is in state 3 the same dispatch that resets it to 0 does not charge upkeep. Because line 89 sets due_time to now, the upkeep branch then runs on the next tick, so using the lover brings the next daily charge forward.",
     "The dialog code after cm_SendSetHE(3) (d2_RunGeliebteDetailDialog.c:141 onward) was read only as far as the favor transfer call; its exact effect on the target is not modelled.",
-    "he_ClearEntityActions (RELOC in all three clients) walks kind 0x6f records and ends those whose owner (+0xac) or lover (+0xb0) is the character being cleared, through he_AbortActionIfFlag2. It is called by gm_CleanupPlayerActions (from gm_KillSpieler, spiel.c:4101) and twice by spiel.c:5359-76."
+    "he_ClearEntityActions (RELOC in all three clients) walks kind 0x6f records and ends those whose owner (+0xac) or lover (+0xb0) is the character being cleared, through he_AbortActionIfFlag2. It is called by gm_CleanupPlayerActions (from gm_KillSpieler, spiel.c:4104) and twice by spiel.c:5362-76."
   ]
 }

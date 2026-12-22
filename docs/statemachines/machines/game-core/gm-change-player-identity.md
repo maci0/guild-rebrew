@@ -68,18 +68,18 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Find the old head | step | `!from_found` | Error returned | The old head is unknown, nothing is changed. | `ret = -1` |  | `spiel.c:5521` |
-| 1 | Find the old head | step |  | Hand residences to the town | The old head of the family is found, so the handover can begin with his houses. |  | `gm_LookupEntityRecordById` | `spiel.c:5520` |
-| 2 | Hand residences to the town | step |  | Find the heir | The residences are with the town for the moment. |  | `gm_GetBuildingTypeCategory` `gm_AssignBuildingOwner` `gm_CalcPersonWealth` | `spiel.c:5527` |
-| 3 | Find the heir | step | `!to_found` | Error returned | The heir is unknown. The residences have already gone to the town. | `ret = -2` |  | `spiel.c:5544` |
-| 4 | Find the heir | step |  | Clear offices | The heir is found and takes over from the old head. |  | `gm_LookupEntityRecordById` | `spiel.c:5543` |
-| 5 | Clear offices | step |  | Build both records | Offices do not pass to the heir. |  | `amt_ClearEntityOffices` | `spiel.c:5551` |
-| 6 | Build both records | step |  | Write both slots | Both records are ready in local buffers. |  | `gm_MapEntityStatRange` `gm_GetEntityTableEntry` `gm_CheckStatLevel` `gm_GetOppositeStatIndex` | `spiel.c:5553` |
-| 7 | Write both slots | step |  | Fix inventory owners | The two people have changed places in the table. |  |  | `spiel.c:5584` |
-| 8 | Fix inventory owners | step |  | Swap family references | Inventories point at the right owner again. |  |  | `spiel.c:5587` |
-| 9 | Swap family references | step |  | Carry over kind 9 items | Family links are consistent again. |  |  | `spiel.c:5598` |
-| 10 | Carry over kind 9 items | step |  | Set wealth and retire the old head | The heir has the old head's money. |  | `gm_AddObjekt` | `spiel.c:5631` |
-| 11 | Set wealth and retire the old head | step |  | Slot index returned | The old head is dead and kept in the family tree. | `ret = 1` | `gm_KillSpieler` | `spiel.c:5642` |
+| 0 | Find the old head | step | `!from_found` | Error returned | The old head is unknown, nothing is changed. | `ret = -1` |  | `spiel.c:5524` |
+| 1 | Find the old head | step |  | Hand residences to the town | The old head of the family is found, so the handover can begin with his houses. |  | `gm_LookupEntityRecordById` | `spiel.c:5523` |
+| 2 | Hand residences to the town | step |  | Find the heir | The residences are with the town for the moment. |  | `gm_GetBuildingTypeCategory` `gm_AssignBuildingOwner` `gm_CalcPersonWealth` | `spiel.c:5530` |
+| 3 | Find the heir | step | `!to_found` | Error returned | The heir is unknown. The residences have already gone to the town. | `ret = -2` |  | `spiel.c:5547` |
+| 4 | Find the heir | step |  | Clear offices | The heir is found and takes over from the old head. |  | `gm_LookupEntityRecordById` | `spiel.c:5546` |
+| 5 | Clear offices | step |  | Build both records | Offices do not pass to the heir. |  | `amt_ClearEntityOffices` | `spiel.c:5554` |
+| 6 | Build both records | step |  | Write both slots | Both records are ready in local buffers. |  | `gm_MapEntityStatRange` `gm_GetEntityTableEntry` `gm_CheckStatLevel` `gm_GetOppositeStatIndex` | `spiel.c:5556` |
+| 7 | Write both slots | step |  | Fix inventory owners | The two people have changed places in the table. |  |  | `spiel.c:5587` |
+| 8 | Fix inventory owners | step |  | Swap family references | Inventories point at the right owner again. |  |  | `spiel.c:5590` |
+| 9 | Swap family references | step |  | Carry over kind 9 items | Family links are consistent again. |  |  | `spiel.c:5601` |
+| 10 | Carry over kind 9 items | step |  | Set wealth and retire the old head | The heir has the old head's money. |  | `gm_AddObjekt` | `spiel.c:5634` |
+| 11 | Set wealth and retire the old head | step |  | Slot index returned | The old head is dead and kept in the family tree. | `ret = 1` | `gm_KillSpieler` | `spiel.c:5645` |
 
 ## Events
 

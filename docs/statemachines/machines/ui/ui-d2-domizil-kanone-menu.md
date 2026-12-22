@@ -49,13 +49,13 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | open |  | Menu loop | The game calls the function, which starts this dialog. |  | `d2_ClearStatusTextSlots` | `d2_RunDomizilKanoneMenu.c:22` |
-| 1 | Menu loop | click-kanone | `!busy && (ui_flags & 0x400)` | d2_RunKanoneUI | The player clicks this contact in the room and its dialog opens. |  | `d2_RunKanoneUI` | `d2_RunDomizilKanoneMenu.c:37` |
-| 2 | Menu loop | click-any | `busy` | d2_RunDomizilKabinettDialog | The record is busy, so the click leads to the busy dialog. |  | `d2_RunDomizilKabinettDialog` | `d2_RunDomizilKanoneMenu.c:33` |
-| 3 | Menu loop | right-click |  | Loop ended | The player right clicks to leave the room. |  |  | `d2_RunDomizilKanoneMenu.c:29` |
-| 4 | d2_RunKanoneUI | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunDomizilKanoneMenu.c:22` |
-| 5 | d2_RunDomizilKabinettDialog | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunDomizilKanoneMenu.c:22` |
-| 6 | Menu loop | leave |  | Loop ended | The frame loop ends, for example because the player left the room. |  |  | `d2_RunDomizilKanoneMenu.c:22` |
+| 0 | Not running | open |  | Menu loop | The game calls the function, which starts this dialog. |  | `d2_ClearStatusTextSlots` | `d2_RunDomizilKanoneMenu.c:24` |
+| 1 | Menu loop | click-kanone | `!busy && (ui_flags & 0x400)` | d2_RunKanoneUI | The player clicks this contact in the room and its dialog opens. |  | `d2_RunKanoneUI` | `d2_RunDomizilKanoneMenu.c:39` |
+| 2 | Menu loop | click-any | `busy` | d2_RunDomizilKabinettDialog | The record is busy, so the click leads to the busy dialog. |  | `d2_RunDomizilKabinettDialog` | `d2_RunDomizilKanoneMenu.c:35` |
+| 3 | Menu loop | right-click |  | Loop ended | The player right clicks to leave the room. |  |  | `d2_RunDomizilKanoneMenu.c:31` |
+| 4 | d2_RunKanoneUI | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunDomizilKanoneMenu.c:24` |
+| 5 | d2_RunDomizilKabinettDialog | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunDomizilKanoneMenu.c:24` |
+| 6 | Menu loop | leave |  | Loop ended | The frame loop ends, for example because the player left the room. |  |  | `d2_RunDomizilKanoneMenu.c:24` |
 
 ## Events
 

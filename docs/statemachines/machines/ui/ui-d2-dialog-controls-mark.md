@@ -53,7 +53,7 @@ stateDiagram-v2
 | Event | Label | Notes |
 | --- | --- | --- |
 | `mark` | d2_MarkDialogFormControls(1) | Called from dialog_5e3b.c:49, d2_UpdateProgressOverlay.c:106 and d2_RunTownViewFadeIn.c:30. |
-| `restore` | d2_MarkDialogFormControls(0) | Called from d2_UpdateProgressOverlay.c:129, d2_RestoreHudAfterPause.c:46 and d2_RunTownViewReturn.c:39. |
+| `restore` | d2_MarkDialogFormControls(0) | Called from d2_UpdateProgressOverlay.c:129, d2_RestoreHudAfterPause.c:46 and d2_RunTownViewReturn.c:45. |
 
 ## Variables
 

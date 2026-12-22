@@ -31,7 +31,7 @@
       "init": 48,
       "min": 0,
       "max": 65535,
-      "doc": "Requested number of slots. The engine start passes 0x30 (main_OpenEngine.c:119)."
+      "doc": "Requested number of slots. The engine start passes 0x30 (main_OpenEngine.c:127)."
     },
     {
       "name": "fail_alloc",

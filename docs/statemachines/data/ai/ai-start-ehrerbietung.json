@@ -120,7 +120,7 @@
       "id": "c-flag",
       "label": "Flag 0x20 clear?",
       "kind": "choice",
-      "doc": "Mask 0x20 at +0x1cc marks that the actor has already paid homage: ai_RunEhrerbietung.c:17 sets it through cm_RequestChangeBits. No code that clears it was found by grep."
+      "doc": "Mask 0x20 at +0x1cc marks that the actor has already paid homage: ai_RunEhrerbietung.c:18 sets it through cm_RequestChangeBits. No code that clears it was found by grep."
     },
     {
       "id": "c-x194",

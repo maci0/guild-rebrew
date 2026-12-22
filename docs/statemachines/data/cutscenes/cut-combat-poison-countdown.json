@@ -93,7 +93,7 @@
       "calls": [
         "d2_ShowStatusBanner"
       ],
-      "src": "gm_ResolveDuelHit.c:145",
+      "src": "gm_ResolveDuelHit.c:147",
       "doc": "The weapon wounds the fighter and its effect begins. A message tells the player."
     },
     {
@@ -144,7 +144,7 @@
       "actions": [
         "status = 4"
       ],
-      "src": "gm_ResolveDuelHit.c:145",
+      "src": "gm_ResolveDuelHit.c:147",
       "doc": "A second hit changes nothing while the first is fresh."
     },
     {
@@ -154,7 +154,7 @@
       "actions": [
         "status = 4"
       ],
-      "src": "gm_ResolveDuelHit.c:145",
+      "src": "gm_ResolveDuelHit.c:147",
       "doc": "A second hit starts the effect again."
     }
   ],

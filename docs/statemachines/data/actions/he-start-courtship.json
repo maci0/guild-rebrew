@@ -89,7 +89,7 @@
       "to": "seeded-0",
       "event": "create",
       "guard": "!host",
-      "src": "he_StartCourtship.c:25",
+      "src": "he_StartCourtship.c:27",
       "doc": "This side does not own the decision for the action, so it only keeps the seeded defaults."
     },
     {
@@ -105,7 +105,7 @@
         "gm_AddTime",
         "cm_SendSetHE"
       ],
-      "src": "he_StartCourtship.c:30",
+      "src": "he_StartCourtship.c:32",
       "doc": "A partner is missing or both have the same gender, so no courtship is possible."
     },
     {
@@ -127,7 +127,7 @@
         "cm_SendSetHE"
       ],
       "doc": "The suitor is already being courted by someone else, so the new courtship is refused. The spouse fields were already cleared at lines 36 to 49.",
-      "src": "he_StartCourtship.c:52"
+      "src": "he_StartCourtship.c:54"
     },
     {
       "from": "created",
@@ -148,7 +148,7 @@
         "he_RollTripletEventScores",
         "cm_SendSetHE"
       ],
-      "src": "he_StartCourtship.c:59",
+      "src": "he_StartCourtship.c:61",
       "doc": "The pair is valid: old spouse links are cleared and the courtship begins."
     }
   ],

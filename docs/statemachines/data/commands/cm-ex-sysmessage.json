@@ -686,7 +686,7 @@
       "event": "exec-server",
       "guard": "sub == 1",
       "doc": "The server notes that this player sent message 1. What flag 0x20 is used for was not traced. Sets connection flag 0x20.",
-      "src": "command.c:5595"
+      "src": "command.c:5596"
     },
     {
       "from": "idle",
@@ -694,7 +694,7 @@
       "event": "exec-server",
       "guard": "sub == 0xe",
       "doc": "The server notes that this player is in sync. Sets connection flag 0x40.",
-      "src": "command.c:5599"
+      "src": "command.c:5600"
     },
     {
       "from": "idle",
@@ -702,20 +702,20 @@
       "event": "exec-server",
       "guard": "sub == 0x12",
       "doc": "The server adopts the new game speed as well, so its own tick length matches. Clamps the index to 4 and sets cm_SimulationTickIntervalMs and cm_GameSpeedIndex.",
-      "src": "command.c:5603"
+      "src": "command.c:5604"
     },
     {
       "from": "idle",
       "to": "server-other",
       "event": "exec-server",
-      "src": "command.c:5611",
+      "src": "command.c:5612",
       "doc": "Any other sub type passes through the server untouched."
     },
     {
       "from": "server-other",
       "to": "idle",
       "event": "return",
-      "src": "command.c:5611",
+      "src": "command.c:5612",
       "doc": "The message is handled. The queue walker continues."
     }
   ],

@@ -145,7 +145,7 @@
       "to": "created",
       "event": "create",
       "guard": "replica",
-      "src": "he_StartPamphlet.c:31",
+      "src": "he_StartPamphlet.c:33",
       "doc": "This peer only mirrors the action. It waits for the driving peer to announce the next state."
     },
     {
@@ -156,7 +156,7 @@
       "calls": [
         "cm_SendSetHE"
       ],
-      "src": "he_StartPamphlet.c:39",
+      "src": "he_StartPamphlet.c:41",
       "doc": "The person the pamphlet should attack no longer exists, so the campaign is cancelled at once."
     },
     {
@@ -168,7 +168,7 @@
         "cm_SendSetHE",
         "he_NotifyObjektMessage"
       ],
-      "src": "he_StartPamphlet.c:50",
+      "src": "he_StartPamphlet.c:52",
       "doc": "Four pamphlet campaigns already exist besides this one (the count includes the new record, so at most four run at once). The new one is refused before it costs anything and its owner is told."
     },
     {
@@ -186,7 +186,7 @@
         "he_NotifyAction0x35Blocked"
       ],
       "doc": "The owner still pays 1 action point and crime 3 is recorded.",
-      "src": "he_StartPamphlet.c:91"
+      "src": "he_StartPamphlet.c:93"
     },
     {
       "from": "created",
@@ -201,7 +201,7 @@
         "he_NotifyAction0x35Success",
         "cm_SendSetHE"
       ],
-      "src": "he_StartPamphlet.c:97",
+      "src": "he_StartPamphlet.c:99",
       "doc": "The pamphlets go out. The author loses 1 action point, the deed is recorded as a crime and the victim's side is told a campaign started."
     },
     {

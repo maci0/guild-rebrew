@@ -269,9 +269,9 @@
     }
   ],
   "notes": [
-    "Line references follow the client handler of command 0x16. The other three functions have the same structure: cm_ExSetAttribute client at command.c:4931, server cm_ExChangeAttribute at command.c:4748 and server cm_ExSetAttribute at command.c:4843.",
+    "Line references follow the client handler of command 0x16. The other three functions have the same structure: cm_ExSetAttribute client at command.c:4932, server cm_ExChangeAttribute at command.c:4749 and server cm_ExSetAttribute at command.c:4844.",
     "The id is first passed through cm_ResolveSpecialEntityId (client) or gm_GetFieldByType (server), so -2, -3 and -4 refer to the record created earlier in the same batch.",
-    "The value count of a descriptor is a signed byte compared as unsigned: a count of 0x80 or more becomes a loop of about four billion steps (cm_ApplyFieldDeltaPacket.c:48,54; command.c:4791,4797).",
+    "The value count of a descriptor is a signed byte compared as unsigned: a count of 0x80 or more becomes a loop of about four billion steps (cm_ApplyFieldDeltaPacket.c:48,54; command.c:4792,4798).",
     "The handler return value matters only on the server: 0 relays the packet to all players, 1 sends it back to the sender as type 0x02. The client ignores it; *done = 1 marks the request's status slot."
   ]
 }

@@ -126,14 +126,14 @@
     "d2_CheckActionBlocker"
    ],
    "doc": "The player chooses a victim.",
-   "src": "d2_RunEntfuehrungDialog.c:60"
+   "src": "d2_RunEntfuehrungDialog.c:62"
   },
   {
    "from": "c-pre",
    "to": "refused",
    "guard": "!allowed",
    "doc": "No target, too few action points, or the target is inside a building it owns; the function returns without a message.",
-   "src": "d2_RunEntfuehrungDialog.c:60"
+   "src": "d2_RunEntfuehrungDialog.c:62"
   },
   {
    "from": "c-pre",
@@ -143,7 +143,7 @@
     "d2_ShowModalMessageBox"
    ],
    "doc": "The target is protected; message 0x19ba with the target's name says so.",
-   "src": "d2_RunEntfuehrungDialog.c:66"
+   "src": "d2_RunEntfuehrungDialog.c:68"
   },
   {
    "from": "c-pre",
@@ -153,7 +153,7 @@
     "ai_FindEntityInFavorRange"
    ],
    "doc": "The target has no building at +0x170 and none is found within range 100, so there is nowhere to take the victim; the function returns without a message.",
-   "src": "d2_RunEntfuehrungDialog.c:71"
+   "src": "d2_RunEntfuehrungDialog.c:73"
   },
   {
    "from": "c-pre",
@@ -163,7 +163,7 @@
     "d2_LoadForm"
    ],
    "doc": "All checks passed, so the player is asked to confirm.",
-   "src": "d2_RunEntfuehrungDialog.c:83"
+   "src": "d2_RunEntfuehrungDialog.c:85"
   },
   {
    "from": "ask",
@@ -181,7 +181,7 @@
     "sv_ClearObjectSelection"
    ],
    "doc": "Message 0x3c goes out with the victim, the hideout and the henchmen. Crime type 0x1a is recorded. The close request is 3, which also ends the two enclosing frame loops.",
-   "src": "d2_RunEntfuehrungDialog.c:123"
+   "src": "d2_RunEntfuehrungDialog.c:125"
   },
   {
    "from": "ask",
@@ -191,26 +191,26 @@
     "d2_ShowModalMessageBox"
    ],
    "doc": "No henchman is available; a message box says so and the dialog stays.",
-   "src": "d2_RunEntfuehrungDialog.c:119"
+   "src": "d2_RunEntfuehrungDialog.c:121"
   },
   {
    "from": "ask",
    "to": "cancelled",
    "event": "click-cancel",
    "doc": "The player presses the cancel button.",
-   "src": "d2_RunEntfuehrungDialog.c:141"
+   "src": "d2_RunEntfuehrungDialog.c:143"
   },
   {
    "from": "ask",
    "to": "cancelled",
    "event": "right-click",
    "doc": "The player right clicks, which dismisses the dialog.",
-   "src": "d2_RunEntfuehrungDialog.c:93"
+   "src": "d2_RunEntfuehrungDialog.c:95"
   }
  ],
  "notes": [
   "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
-  "The henchman marker is byte 0x0c of the block at +0x17c, that is entity byte +0x188, the selection mark the worker rows of the player bar set when the player ticks a worker (ui-d2-building-worker-row). The kidnappers are therefore the persons the player has selected. The loop (d2_RunEntfuehrungDialog.c:112 to 116) has no upper bound: a ninth selected person would overwrite the message fields from +0x58 on (victim, hideout). With nobody selected the box txt_TextEntries[0x19e3] (pointer 0x14abaac) is shown.",
+  "The henchman marker is byte 0x0c of the block at +0x17c, that is entity byte +0x188, the selection mark the worker rows of the player bar set when the player ticks a worker (ui-d2-building-worker-row). The kidnappers are therefore the persons the player has selected. The loop (d2_RunEntfuehrungDialog.c:114 to 116) has no upper bound: a ninth selected person would overwrite the message fields from +0x58 on (victim, hideout). With nobody selected the box txt_TextEntries[0x19e3] (pointer 0x14abaac) is shown.",
   "GoldTL and GoldDETL only. Loop flags 0x677c7."
  ]
 }

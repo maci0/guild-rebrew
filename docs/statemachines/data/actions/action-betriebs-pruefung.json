@@ -150,7 +150,7 @@
       "from": "*",
       "to": "sm1",
       "event": "abort",
-      "src": "command.c:5575",
+      "src": "command.c:5576",
       "doc": "Another part of the game cancels this action. The handler sees the cancel value on its next dispatch."
     },
     {
@@ -161,7 +161,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunBetriebsPruefung.c:65",
+      "src": "he_RunBetriebsPruefung.c:67",
       "doc": "The inspector, the building or the building's owner no longer exists, so the inspection is dropped."
     },
     {
@@ -171,7 +171,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunBetriebsPruefung.c:65",
+      "src": "he_RunBetriebsPruefung.c:67",
       "doc": "The cancelled action is removed and its record slot released."
     },
     {
@@ -179,7 +179,7 @@
       "to": "sm1",
       "event": "tick",
       "doc": "The switch has no case for -1.",
-      "src": "he_RunBetriebsPruefung.c:68"
+      "src": "he_RunBetriebsPruefung.c:70"
     },
     {
       "from": "s0",
@@ -192,7 +192,7 @@
         "gm_AddTime"
       ],
       "doc": "Assigns the record to the inspector's entity slot, cancels his actions, starts the walk to the building. Due time = now + 10 minutes.",
-      "src": "he_RunBetriebsPruefung.c:76"
+      "src": "he_RunBetriebsPruefung.c:78"
     },
     {
       "from": "s1",
@@ -200,7 +200,7 @@
       "event": "tick",
       "guard": "walking",
       "doc": "Due time = now + 4 minutes, state stays 1.",
-      "src": "he_RunBetriebsPruefung.c:83"
+      "src": "he_RunBetriebsPruefung.c:85"
     },
     {
       "from": "s1",
@@ -219,7 +219,7 @@
         "he_MessageBoxQuickjump"
       ],
       "doc": "Fine = gm_CalculateGebaeudeValue(building, 100) * f * 0.07. Text 0x1a75 to the action owner and 0x1a77 to the building owner, each only for entity type 6 or 7.",
-      "src": "he_RunBetriebsPruefung.c:123"
+      "src": "he_RunBetriebsPruefung.c:125"
     },
     {
       "from": "s1",
@@ -235,7 +235,7 @@
         "he_MessageBoxQuickjump"
       ],
       "doc": "Text 0x1a76 to the action owner, 0x1a78 to the building owner.",
-      "src": "he_RunBetriebsPruefung.c:101"
+      "src": "he_RunBetriebsPruefung.c:103"
     },
     {
       "from": "s2",
@@ -248,12 +248,12 @@
         "he_FreeAction"
       ],
       "doc": "The inspector is done and walks back. Clears the slot assignment and walks him to the place stored in +0xb4 and +0xb8, then frees the record.",
-      "src": "he_RunBetriebsPruefung.c:136"
+      "src": "he_RunBetriebsPruefung.c:138"
     }
   ],
   "notes": [
     "All state changes are direct writes; the handler never calls cm_SendSetHE and has no replica check.",
     "The create handler sets bit 0x800 at building+0x5a. The run handler never clears it; where it is cleared is outside these files.",
-    "State -1 is not freed by this handler (he_RunBetriebsPruefung.c:64 tests only -2)."
+    "State -1 is not freed by this handler (he_RunBetriebsPruefung.c:66 tests only -2)."
   ]
 }

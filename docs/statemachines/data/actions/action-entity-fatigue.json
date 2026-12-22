@@ -94,7 +94,7 @@
         "gm_CalcActionCompletionTime",
         "gm_AddTime"
       ],
-      "src": "he_RunEntityFatigue.c:52"
+      "src": "he_RunEntityFatigue.c:54"
     },
     {
       "from": "polling",
@@ -110,7 +110,7 @@
         "cm_SendCopyEntityData",
         "gm_AddTime"
       ],
-      "src": "he_RunEntityFatigue.c:47"
+      "src": "he_RunEntityFatigue.c:49"
     },
     {
       "from": "latched",
@@ -120,14 +120,14 @@
       "calls": [
         "gm_AddTime"
       ],
-      "src": "he_RunEntityFatigue.c:34"
+      "src": "he_RunEntityFatigue.c:36"
     },
     {
       "from": "latched",
       "to": "polling",
       "event": "bit-cleared",
       "doc": "The character has passed and reached the next rank, so it is watched again for the one after it. he_RunMeisterpruefungPassed (kind 0x26) clears bit 31.",
-      "src": "he_RunEntityFatigue.c:33"
+      "src": "he_RunEntityFatigue.c:35"
     },
     {
       "from": "cancelled",
@@ -136,21 +136,21 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunEntityFatigue.c:56",
+      "src": "he_RunEntityFatigue.c:58",
       "doc": "The cancelled action is released on its next call; nothing else happens."
     },
     {
       "from": "polling",
       "to": "cancelled",
       "event": "cancel",
-      "src": "he_RunEntityFatigue.c:26",
+      "src": "he_RunEntityFatigue.c:28",
       "doc": "Code outside this handler cancels the action by writing -1 or -2 to action_state."
     },
     {
       "from": "latched",
       "to": "cancelled",
       "event": "cancel",
-      "src": "he_RunEntityFatigue.c:26",
+      "src": "he_RunEntityFatigue.c:28",
       "doc": "Code outside this handler cancels the action by writing -1 or -2 to action_state."
     }
   ],

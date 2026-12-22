@@ -42,7 +42,7 @@ stateDiagram-v2
 | 0 | obj set | register | `same_name` | obj set | A name already registered is only made pickable again; its old text and cursor stay. | `pickable = 1` |  | `RegisterStatusText.c:39` |
 | 1 | obj 0 | register | `free_slot && found` | obj set | The object is found in the scene, the text (up to 0x7f chars), name (up to 0x3f chars) and cursor are stored and the object becomes clickable. | `pickable = 1` | `d3_FindSceneObjectByName` | `RegisterStatusText.c:62` |
 | 2 | obj 0 | register | `!free_slot \|\| !found` | obj 0 | With all 32 slots taken, or no object of that name in the scene, the call formats a debug message that is never shown and returns 0. |  |  | `RegisterStatusText.c:50` |
-| 3 | obj set | clear |  | obj 0 | Leaving the interior makes the object inert again and frees the slot. | `pickable = 0` |  | `d2_ClearStatusTextSlots.c:28` |
+| 3 | obj set | clear |  | obj 0 | Leaving the interior makes the object inert again and frees the slot. | `pickable = 0` |  | `d2_ClearStatusTextSlots.c:30` |
 | 4 | obj set | clear-cache |  | obj 0 | The slot is emptied together with the scene; the object's pick mask is not reset. |  |  | `d3_ClearSceneObjectCache.c:26` |
 
 ## Events
@@ -67,7 +67,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `RegisterStatusText` | C source | RELOC | GOLDTL `0x005338d0` | [`RegisterStatusText.c`](../../../../src/Develop/Units/d2.v1/RegisterStatusText.c) |
-| `d2_ClearStatusTextSlots` | C source | EXACT | GOLDTL `0x005338a0` | [`d2_ClearStatusTextSlots.c`](../../../../src/Develop/Units/d2.v1/d2_ClearStatusTextSlots.c) |
+| `d2_ClearStatusTextSlots` | C source | RELOC | GOLDTL `0x005338a0` | [`d2_ClearStatusTextSlots.c`](../../../../src/Develop/Units/d2.v1/d2_ClearStatusTextSlots.c) |
 | `d3_ClearSceneObjectCache` | C source | EXACT | GOLDTL `0x00533880` | [`d3_ClearSceneObjectCache.c`](../../../../src/Develop/Units/d3/d3_ClearSceneObjectCache.c) |
 | `d2_DrawBuildingUpgradeLabels` | C source | RELOC | GOLDTL `0x00532900` | [`d2_DrawBuildingUpgradeLabels.c`](../../../../src/Develop/Units/d2.v1/d2_DrawBuildingUpgradeLabels.c) |
 

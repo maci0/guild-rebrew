@@ -67,7 +67,7 @@ stateDiagram-v2
 | `connect-host` | nt_ConnectTcp(host, port) | The game starts a network session and connects to nt_IniHostName and nt_ServerPort (main_RunGameLoop.c:273). |
 | `peer-closed` | recv returned 0 | The server closed the connection. |
 | `socket-error` | recv or send failed | A winsock error other than WSAEWOULDBLOCK. |
-| `close` | nt_CloseClientConnection() | Called at game shutdown (gm_ShutdownGameRuntime.c:140) and by the command layer. |
+| `close` | nt_CloseClientConnection() | Called at game shutdown (gm_ShutdownGameRuntime.c:142) and by the command layer. |
 
 ## Variables
 

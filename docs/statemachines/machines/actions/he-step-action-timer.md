@@ -41,10 +41,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 Counting down | step | `ticks <= 0` | Freed | The time set for this action is over, so it ends. The counter at +0xac is used up. |  | `he_FreeAction` | `he_StepActionTimer.c:18` |
-| 1 | 0 Counting down | step |  | 0 Counting down | The counter goes down by one. No new due time is set, so the next dispatch pass of he_RunDueActions calls the handler again at once; the counter measures dispatch passes, not game time. | `ticks--`<br>`ret = ticks` |  | `he_StepActionTimer.c:22` |
-| 2 | 0 Counting down | abort |  | -2 Abort requested | The action is aborted from outside, for example because its owner is gone. |  |  | `he_StepActionTimer.c:18` |
-| 3 | -2 Abort requested | step |  | Freed | The aborted action is removed. |  | `he_FreeAction` | `he_StepActionTimer.c:19` |
+| 0 | 0 Counting down | step | `ticks <= 0` | Freed | The time set for this action is over, so it ends. The counter at +0xac is used up. |  | `he_FreeAction` | `he_StepActionTimer.c:19` |
+| 1 | 0 Counting down | step |  | 0 Counting down | The counter goes down by one. No new due time is set, so the next dispatch pass of he_RunDueActions calls the handler again at once; the counter measures dispatch passes, not game time. | `ticks--`<br>`ret = ticks` |  | `he_StepActionTimer.c:23` |
+| 2 | 0 Counting down | abort |  | -2 Abort requested | The action is aborted from outside, for example because its owner is gone. |  |  | `he_StepActionTimer.c:19` |
+| 3 | -2 Abort requested | step |  | Freed | The aborted action is removed. |  | `he_FreeAction` | `he_StepActionTimer.c:20` |
 
 ## Events
 

@@ -77,7 +77,7 @@ stateDiagram-v2
 | 0 | Record allocated | create | `!replica` | 0 Start of cycle | The town starts to balance its population at once. Due time = now, +0xac = 0, +0xb0 = 0, cm_SendSetHE(0). | `changes = 0` | `cm_SendSetHE` | `he_InitAction0x6d.c:17` |
 | 1 | Record allocated | create | `replica` | 0 Start of cycle | Replicas keep action_state 0 from he_CreateEventFromRequest and wait for cm_ExSetHE. |  |  | `he_InitAction0x6d.c:13` |
 | 2 | any state | cancel |  | -2 Cancelled by framework | The framework found the owner entity of the record invalid before the dispatch and marks the action as cancelled. |  |  | `he_CancelInvalidBuildingAction.c:75` |
-| 3 | any state | set-he-cancel |  | -1 Cancelled | No code in he_RunCityPopulationEvent sends -1. The handler only tests for it. |  |  | `command.c:5574` |
+| 3 | any state | set-he-cancel |  | -1 Cancelled | No code in he_RunCityPopulationEvent sends -1. The handler only tests for it. |  |  | `command.c:5575` |
 | 4 | -1 Cancelled | tick |  | Record freed | The handler sees a cancel value and releases the record. Nothing else happens in the game. |  | `he_FreeAction` | `0x005569f0` |
 | 5 | -2 Cancelled by framework | tick |  | Record freed | The handler sees a cancel value and releases the record. Nothing else happens in the game. |  | `he_FreeAction` | `0x005569f0` |
 | 6 | 0 Start of cycle | tick | `!replica` | 1 Evaluate city statistics | A new cycle starts with nobody added or killed, and the town is judged in a moment. Clears +0xac and +0xb4, multiplies +0xb0 by 0. Due in 5 seconds. | `changes = 0` | `gm_AddTime` `cm_SendSetHE` | `0x005561dc` |

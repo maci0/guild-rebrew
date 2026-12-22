@@ -57,7 +57,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Record allocated | create |  | 0 Trying to conceive | A couple starts trying for a child, with no chance built up yet. action_state = 0, +0xac = 0. | `gestation = 0` |  | `he_InitAction0x5d.c:7` |
 | 1 | any state | cancel |  | -2 Owner invalid | The owner entity of the action no longer exists or was replaced. The framework marks the record so the handler removes it on this dispatch. Kind 0x5d is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction.c:75` |
-| 2 | any state | abort |  | -1 Cancelled (not handled) | Another part of the game cancels this action. The handler sees the cancel value on its next dispatch. |  |  | `command.c:5575` |
+| 2 | any state | abort |  | -1 Cancelled (not handled) | Another part of the game cancels this action. The handler sees the cancel value on its next dispatch. |  |  | `command.c:5576` |
 | 3 | any state | tick | `!couple_ok` | Record freed | Checks at 0x00551413, 0x0055141e and 0x00551429 jump to he_FreeAction at 0x0055163b. |  | `gm_LookupEntityRecordById` `he_FreeAction` | `0x00551413` |
 | 4 | -2 Owner invalid | tick |  | Record freed | The cancelled action is removed and its record slot released. |  | `he_FreeAction` | `0x00551435` |
 | 5 | -1 Cancelled (not handled) | tick |  | -1 Cancelled (not handled) | The cancelled cycle brings no more children, but its record stays while both spouses live. The handler returns without freeing. |  |  | `0x00551446` |

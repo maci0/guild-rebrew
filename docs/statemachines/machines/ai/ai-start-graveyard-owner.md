@@ -65,22 +65,22 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not evaluated | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`plan = -1` |  | `ai_StartGraveyardOwner.c:42` |
-| 1 | Rejected (returns 0) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`plan = -1` |  | `ai_StartGraveyardOwner.c:42` |
-| 2 | Selected (returns 0x3d) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`plan = -1` |  | `ai_StartGraveyardOwner.c:42` |
-| 3 | Top-level call? | automatic | `a3 != 0` | Rejected (returns 0) | The callback was asked on behalf of another method (non-zero request code), which it does not serve. | returns `0` |  | `ai_StartGraveyardOwner.c:59` |
-| 4 | Top-level call? | automatic |  | Parent 0 or 0x3d? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartGraveyardOwner.c:59` |
-| 5 | Parent 0 or 0x3d? | automatic | `a1 != 0x3d && a1 != 0` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `ai_StartGraveyardOwner.c:62` |
-| 6 | Parent 0 or 0x3d? | automatic |  | Not kind 3? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartGraveyardOwner.c:62` |
-| 7 | Not kind 3? | automatic | `kind3` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `ai_StartGraveyardOwner.c:65` |
-| 8 | Not kind 3? | automatic |  | Has stat 0xd? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartGraveyardOwner.c:65` |
-| 9 | Has stat 0xd? | automatic | `stat_level == 0` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_CheckStatLevel` | `ai_StartGraveyardOwner.c:68` |
-| 10 | Has stat 0xd? | automatic |  | Graveyard found? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartGraveyardOwner.c:68` |
-| 11 | Graveyard found? | automatic | `!target_found` | Rejected (returns 0) | No suitable target exists among the entities the actor knows, so the plan is dropped. | returns `0` | `ai_FindEntityInFavorRange` `gm_ResolveEntityById` | `ai_StartGraveyardOwner.c:72` |
-| 12 | Graveyard found? | automatic |  | Planner k has a plan? | The graveyard exists. All four planners are asked what they could do. | `k = rnd4`<br>`n = 4` | `ai_FindGraveyardTargets` `ai_PlanGraveyardAction0x90` `ai_PlanHauchDesVerfalls` `ai_PlanDeathPact` `gm_RandomMod` | `ai_StartGraveyardOwner.c:79` |
-| 13 | Planner k has a plan? | automatic | `n > 0 && ((k == 0 && res0) \|\| (k == 1 && res1) \|\| (k == 2 && res2) \|\| (k == 3 && res3))` | Selected (returns 0x3d) | This planner has a feasible plan and its request records are returned. | `plan = k`<br>`ret = 0x3d`<br>returns `0x3d` |  | `ai_StartGraveyardOwner.c:85` |
-| 14 | Planner k has a plan? | automatic | `n > 1` | Planner k has a plan? | This planner has nothing, so the next one is tried. | `n--`<br>`k = (k + 1) % 4` |  | `ai_StartGraveyardOwner.c:90` |
-| 15 | Planner k has a plan? | automatic |  | Rejected (returns 0) | None of the four graveyard actions is feasible. | returns `0` |  | `ai_StartGraveyardOwner.c:93` |
+| 0 | Not evaluated | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`plan = -1` |  | `ai_StartGraveyardOwner.c:43` |
+| 1 | Rejected (returns 0) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`plan = -1` |  | `ai_StartGraveyardOwner.c:43` |
+| 2 | Selected (returns 0x3d) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`plan = -1` |  | `ai_StartGraveyardOwner.c:43` |
+| 3 | Top-level call? | automatic | `a3 != 0` | Rejected (returns 0) | The callback was asked on behalf of another method (non-zero request code), which it does not serve. | returns `0` |  | `ai_StartGraveyardOwner.c:60` |
+| 4 | Top-level call? | automatic |  | Parent 0 or 0x3d? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartGraveyardOwner.c:60` |
+| 5 | Parent 0 or 0x3d? | automatic | `a1 != 0x3d && a1 != 0` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `ai_StartGraveyardOwner.c:63` |
+| 6 | Parent 0 or 0x3d? | automatic |  | Not kind 3? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartGraveyardOwner.c:63` |
+| 7 | Not kind 3? | automatic | `kind3` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `ai_StartGraveyardOwner.c:66` |
+| 8 | Not kind 3? | automatic |  | Has stat 0xd? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartGraveyardOwner.c:66` |
+| 9 | Has stat 0xd? | automatic | `stat_level == 0` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_CheckStatLevel` | `ai_StartGraveyardOwner.c:69` |
+| 10 | Has stat 0xd? | automatic |  | Graveyard found? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartGraveyardOwner.c:69` |
+| 11 | Graveyard found? | automatic | `!target_found` | Rejected (returns 0) | No suitable target exists among the entities the actor knows, so the plan is dropped. | returns `0` | `ai_FindEntityInFavorRange` `gm_ResolveEntityById` | `ai_StartGraveyardOwner.c:73` |
+| 12 | Graveyard found? | automatic |  | Planner k has a plan? | The graveyard exists. All four planners are asked what they could do. | `k = rnd4`<br>`n = 4` | `ai_FindGraveyardTargets` `ai_PlanGraveyardAction0x90` `ai_PlanHauchDesVerfalls` `ai_PlanDeathPact` `gm_RandomMod` | `ai_StartGraveyardOwner.c:80` |
+| 13 | Planner k has a plan? | automatic | `n > 0 && ((k == 0 && res0) \|\| (k == 1 && res1) \|\| (k == 2 && res2) \|\| (k == 3 && res3))` | Selected (returns 0x3d) | This planner has a feasible plan and its request records are returned. | `plan = k`<br>`ret = 0x3d`<br>returns `0x3d` |  | `ai_StartGraveyardOwner.c:86` |
+| 14 | Planner k has a plan? | automatic | `n > 1` | Planner k has a plan? | This planner has nothing, so the next one is tried. | `n--`<br>`k = (k + 1) % 4` |  | `ai_StartGraveyardOwner.c:91` |
+| 15 | Planner k has a plan? | automatic |  | Rejected (returns 0) | None of the four graveyard actions is feasible. | returns `0` |  | `ai_StartGraveyardOwner.c:94` |
 
 ## Events
 

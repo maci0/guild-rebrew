@@ -70,7 +70,7 @@ stateDiagram-v2
 | 0 | Record allocated | create | `!replica` | 0 Pick poem and date | The town gets a travelling bard who will perform again and again. +0xac = gm_GetGedichtCount() (number of poems), +0xb4 = -1, due time = now, pending_command_id = cm_SendSetHE(0). |  | `gm_GetGedichtCount` `cm_SendSetHE` | `he_InitAction0x6bGedicht.c:18` |
 | 1 | Record allocated | create |  | 0 Pick poem and date | Replica: the create handler does nothing. |  |  | `he_InitAction0x6bGedicht.c:14` |
 | 2 | any state | cancel |  | -2 Owner invalid | The owner entity of the action no longer exists or was replaced. The framework marks the record so the handler removes it on this dispatch. Kind 0x6b is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction.c:75` |
-| 3 | any state | abort |  | -1 Cancelled | Another part of the game cancels this action. The handler sees the cancel value on its next dispatch. |  |  | `command.c:5575` |
+| 3 | any state | abort |  | -1 Cancelled | Another part of the game cancels this action. The handler sees the cancel value on its next dispatch. |  |  | `command.c:5576` |
 | 4 | -1 Cancelled | tick |  | Record freed | The cancelled action is removed and its record slot released. |  | `he_FreeAction` | `he_RunBardeEvent.c:48` |
 | 5 | -2 Owner invalid | tick |  | Record freed | The cancelled action is removed and its record slot released. |  | `he_FreeAction` | `he_RunBardeEvent.c:48` |
 | 6 | 0 Pick poem and date | tick | `!cmd_done` | 0 Pick poem and date | The last network command sent by this action is not confirmed yet, so the handler waits for it. |  |  | `he_RunBardeEvent.c:53` |
@@ -118,7 +118,7 @@ stateDiagram-v2
 
 ## Notes
 
-- On a replica (flags & 4) states 0 and 1 do nothing; the state advances when the cm_ExSetHE packet of the driving peer arrives (command.c:5575). The simulator shows that as no change.
+- On a replica (flags & 4) states 0 and 1 do nothing; the state advances when the cm_ExSetHE packet of the driving peer arrives (command.c:5576). The simulator shows that as no change.
 - State 3 is entered by a direct write (he_RunBardeEvent.c:116), not by cm_SendSetHE, so each peer reaches it from its own clock.
 - he_RunBardeEvent.c (GOLD 0x0054dcd0) now shares the GoldTL body.
 - The first field of the 14-byte time (+0x52) is treated as a day count and +0x56 as the hour because of the values written (10, 6, 0x14). The field names are not in the headers.

@@ -72,7 +72,7 @@
       "actions": [
         "wp++"
       ],
-      "src": "he_UpdateRobberyAction.c:233",
+      "src": "he_UpdateRobberyAction.c:235",
       "doc": "The patrol heads for the next building on its round."
     },
     {
@@ -83,7 +83,7 @@
         "wp = 0",
         "laps++"
       ],
-      "src": "he_UpdateRobberyAction.c:274",
+      "src": "he_UpdateRobberyAction.c:276",
       "doc": "All buildings of the round were visited. The patrol starts a new lap from its main target."
     },
     {
@@ -94,7 +94,7 @@
       "actions": [
         "wp++"
       ],
-      "src": "he_UpdateRobberyAction.c:233",
+      "src": "he_UpdateRobberyAction.c:235",
       "doc": "A new lap is under way and the patrol heads for the first building of the round again."
     },
     {
@@ -105,7 +105,7 @@
         "wp = 0",
         "laps++"
       ],
-      "src": "he_UpdateRobberyAction.c:274",
+      "src": "he_UpdateRobberyAction.c:276",
       "doc": "The round has no usable buildings, so each visit only counts another lap."
     }
   ],

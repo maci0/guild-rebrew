@@ -38,10 +38,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | -1 Empty | fill | `spawn` | Command id stored | Line 83 for +0xb4, line 84 for +0xb8. |  | `amt_SpawnOfficeCandidate` | `he_RunDailyCouncilEvent.c:83` |
-| 1 | Command id stored | poll | `status == 1` | -1 Empty | Lines 90-94 for +0xb4, 106-110 for +0xb8. | `applied++` | `cm_GetCommandResult` `amt_PurchaseOfficeApplication` | `he_RunDailyCouncilEvent.c:94` |
-| 2 | Command id stored | poll | `status == 2` | -1 Empty | Failed spawn: slot cleared without an application (line 97, line 113). |  |  | `he_RunDailyCouncilEvent.c:97` |
-| 3 | Command id stored | poll | `status == 0` | Command id stored | Still running: the slot keeps its id and the event stays in state 1. |  |  | `he_RunDailyCouncilEvent.c:89` |
+| 0 | -1 Empty | fill | `spawn` | Command id stored | Line 83 for +0xb4, line 84 for +0xb8. |  | `amt_SpawnOfficeCandidate` | `he_RunDailyCouncilEvent.c:84` |
+| 1 | Command id stored | poll | `status == 1` | -1 Empty | Lines 90-94 for +0xb4, 106-110 for +0xb8. | `applied++` | `cm_GetCommandResult` `amt_PurchaseOfficeApplication` | `he_RunDailyCouncilEvent.c:95` |
+| 2 | Command id stored | poll | `status == 2` | -1 Empty | Failed spawn: slot cleared without an application (line 97, line 113). |  |  | `he_RunDailyCouncilEvent.c:98` |
+| 3 | Command id stored | poll | `status == 0` | Command id stored | Still running: the slot keeps its id and the event stays in state 1. |  |  | `he_RunDailyCouncilEvent.c:90` |
 
 ## Events
 

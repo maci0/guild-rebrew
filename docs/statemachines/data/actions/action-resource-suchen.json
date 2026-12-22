@@ -126,7 +126,7 @@
         "gm_AddTime"
       ],
       "doc": "The workers are sent to search and will be back in 7 and a half to 8 hours. The request time (+0x44) is copied to +0x52 and +0x60, then 7 hours and 30 + gm_RandomMod(0x1e) minutes are added to +0x52.",
-      "src": "he_StartResourceSuchen.c:21"
+      "src": "he_StartResourceSuchen.c:22"
     },
     {
       "from": "s0",

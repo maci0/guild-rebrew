@@ -87,5 +87,5 @@ stateDiagram-v2
 ## Notes
 
 - Line numbers are for the GOLDTL body (lines 76-121).
-- d2_PlotRadius is set by other code. This function only reads it. d2_DrawCityHistoryCharts sets its low byte to 1 or 0 while drawing the city history charts and restores it afterwards (d2_DrawCityHistoryCharts.c:72-157).
+- d2_PlotRadius is set by other code. This function only reads it. d2_DrawCityHistoryCharts sets its low byte to 1 or 0 while drawing the city history charts and restores it afterwards (d2_DrawCityHistoryCharts.c:73-158).
 - The result of d2_LockSurface is not checked; the pixels are written even when the lock fails.

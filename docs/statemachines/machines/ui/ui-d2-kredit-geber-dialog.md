@@ -48,15 +48,15 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter |  | List dirty | The owner of a Geldleihe (money lender) opens the lender overview. | `rows = 0`<br>`opened = 0`<br>`close_requested = 0` | `d2_LoadForm` `d2_CenterDialogWindows` `d2_CreateWindowScrollbar` `d2_CreateButtonRow` | `d2_RunKreditGeberDialog.c:79` |
-| 1 | List dirty | right-click |  | List dirty | The player right clicks to dismiss the dialog. Nothing is sent; the loop ends on the next frame. | `close_requested = 1` |  | `d2_RunKreditGeberDialog.c:104` |
-| 2 | List dirty | frame | `close_requested` | Closed | The frame loop sees the close request and ends. The form is removed and the player is back in the game view. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunKreditGeberDialog.c:103` |
-| 3 | List dirty | frame |  | List shown | The list is rebuilt: all loans given by this building are grouped by borrower and sorted by name. Text 0x48d is shown when nobody owes money. | `rows = borrowers` | `he_GetActiveKrediteByLender` `gm_LookupEntityRecordById` `gm_SortEntitiesByName` `io_AppendText` | `d2_RunKreditGeberDialog.c:107` |
-| 4 | List shown | right-click |  | List shown | The player right clicks to dismiss the dialog. Nothing is sent; the loop ends on the next frame. | `close_requested = 1` |  | `d2_RunKreditGeberDialog.c:104` |
-| 5 | List shown | click-freigabe |  | List shown | The lender presses the bottom button to set interest and lending capital in the Kreditfreigabe dialog. | `opened = 1` | `d2_RunKreditFreigabeDialog` | `d2_RunKreditGeberDialog.c:160` |
-| 6 | List shown | click-row | `rows > 0` | List dirty | The lender clicks a borrower to see that borrower's loans. Loans may change there, so the list is marked out of date. | `opened = 2` | `d2_RunBorrowerKrediteDialog` | `d2_RunKreditGeberDialog.c:165` |
-| 7 | List shown | frame | `close_requested` | Closed | The frame loop sees the close request and ends. The form is removed and the player is back in the game view. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunKreditGeberDialog.c:103` |
-| 8 | List shown | frame |  | List shown | A frame passes with no close request. The dialog stays on screen. |  |  | `d2_RunKreditGeberDialog.c:103` |
+| 0 | Not running | enter |  | List dirty | The owner of a Geldleihe (money lender) opens the lender overview. | `rows = 0`<br>`opened = 0`<br>`close_requested = 0` | `d2_LoadForm` `d2_CenterDialogWindows` `d2_CreateWindowScrollbar` `d2_CreateButtonRow` | `d2_RunKreditGeberDialog.c:80` |
+| 1 | List dirty | right-click |  | List dirty | The player right clicks to dismiss the dialog. Nothing is sent; the loop ends on the next frame. | `close_requested = 1` |  | `d2_RunKreditGeberDialog.c:105` |
+| 2 | List dirty | frame | `close_requested` | Closed | The frame loop sees the close request and ends. The form is removed and the player is back in the game view. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunKreditGeberDialog.c:104` |
+| 3 | List dirty | frame |  | List shown | The list is rebuilt: all loans given by this building are grouped by borrower and sorted by name. Text 0x48d is shown when nobody owes money. | `rows = borrowers` | `he_GetActiveKrediteByLender` `gm_LookupEntityRecordById` `gm_SortEntitiesByName` `io_AppendText` | `d2_RunKreditGeberDialog.c:108` |
+| 4 | List shown | right-click |  | List shown | The player right clicks to dismiss the dialog. Nothing is sent; the loop ends on the next frame. | `close_requested = 1` |  | `d2_RunKreditGeberDialog.c:105` |
+| 5 | List shown | click-freigabe |  | List shown | The lender presses the bottom button to set interest and lending capital in the Kreditfreigabe dialog. | `opened = 1` | `d2_RunKreditFreigabeDialog` | `d2_RunKreditGeberDialog.c:161` |
+| 6 | List shown | click-row | `rows > 0` | List dirty | The lender clicks a borrower to see that borrower's loans. Loans may change there, so the list is marked out of date. | `opened = 2` | `d2_RunBorrowerKrediteDialog` | `d2_RunKreditGeberDialog.c:166` |
+| 7 | List shown | frame | `close_requested` | Closed | The frame loop sees the close request and ends. The form is removed and the player is back in the game view. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunKreditGeberDialog.c:104` |
+| 8 | List shown | frame |  | List shown | A frame passes with no close request. The dialog stays on screen. |  |  | `d2_RunKreditGeberDialog.c:104` |
 
 ## Events
 

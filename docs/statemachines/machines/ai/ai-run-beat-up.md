@@ -40,8 +40,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | run | `o1_kind == 7 && victim_ok` | Beating ordered | The character sends thugs after the victim. | `ret = 0x18`<br>`msg = 0x1a`<br>returns `0x18` | `gm_LookupEntityRecordById` `gm_SelectRandomEntityCandidate` `cm_SendLogAction` `cm_SendCopyEntityData` `cm_SendTraceEnd` | `ai_RunBeatUp.c:32` |
-| 1 | any state | run |  | Rejected | No victim named, or the victim is gone. | `ret = 0`<br>returns `0` |  | `ai_RunBeatUp.c:25` |
+| 0 | any state | run | `o1_kind == 7 && victim_ok` | Beating ordered | The character sends thugs after the victim. | `ret = 0x18`<br>`msg = 0x1a`<br>returns `0x18` | `gm_LookupEntityRecordById` `gm_SelectRandomEntityCandidate` `cm_SendLogAction` `cm_SendCopyEntityData` `cm_SendTraceEnd` | `ai_RunBeatUp.c:34` |
+| 1 | any state | run |  | Rejected | No victim named, or the victim is gone. | `ret = 0`<br>returns `0` |  | `ai_RunBeatUp.c:27` |
 
 ## Events
 

@@ -66,7 +66,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `n` | input | int | 48 | 0..65535 | Requested number of slots. The engine start passes 0x30 (main_OpenEngine.c:119). |
+| `n` | input | int | 48 | 0..65535 | Requested number of slots. The engine start passes 0x30 (main_OpenEngine.c:127). |
 | `fail_alloc` | input | int | 0 | 0 = none, 1 = sine table, 2 = water id table, 3 = state table | Which of the three allocations fails. |
 | `slots` | internal | int | 0 |  | d3sndw_SlotCount. |
 | `ret` | output | int | 0 |  | Return value of d3sndw_Init. |

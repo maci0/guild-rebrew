@@ -165,7 +165,7 @@
         "gm_QueryEntities",
         "he_FreeAction"
       ],
-      "src": "he_RunObjektReparatur.c:40",
+      "src": "he_RunObjektReparatur.c:42",
       "doc": "The object being repaired no longer exists, so the repair is dropped."
     },
     {
@@ -178,7 +178,7 @@
         "gm_ChangeObjektZustand",
         "gm_AddTime"
       ],
-      "src": "he_RunObjektReparatur.c:44",
+      "src": "he_RunObjektReparatur.c:46",
       "doc": "The repair goes on: the object's condition improves by the time worked since the last tick."
     },
     {
@@ -186,7 +186,7 @@
       "to": "s1",
       "event": "tick",
       "guard": "condition >= target",
-      "src": "he_RunObjektReparatur.c:49",
+      "src": "he_RunObjektReparatur.c:51",
       "doc": "The object has reached the planned condition, so the work stops and the repair is wrapped up next."
     },
     {
@@ -207,7 +207,7 @@
         "he_FreeAction"
       ],
       "doc": "The repair is finished: the object has its planned condition and can be used again. Byte +0xb4 is written as the condition and the busy bit 0x20 cleared. If f_d8 is set the house is told with text 0x1c49.",
-      "src": "he_RunObjektReparatur.c:93"
+      "src": "he_RunObjektReparatur.c:95"
     },
     {
       "from": "cancelled",
@@ -222,20 +222,20 @@
         "he_FreeAction"
       ],
       "doc": "The repair was called off, so the object can be used again with the condition it has reached. The busy bit is cleared if the object still exists.",
-      "src": "he_RunObjektReparatur.c:101"
+      "src": "he_RunObjektReparatur.c:103"
     },
     {
       "from": "s0",
       "to": "cancelled",
       "event": "cancel",
-      "src": "he_RunObjektReparatur.c:95",
+      "src": "he_RunObjektReparatur.c:97",
       "doc": "Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action."
     },
     {
       "from": "s1",
       "to": "cancelled",
       "event": "cancel",
-      "src": "he_RunObjektReparatur.c:95",
+      "src": "he_RunObjektReparatur.c:97",
       "doc": "Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action."
     }
   ],

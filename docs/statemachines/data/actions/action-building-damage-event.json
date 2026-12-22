@@ -133,7 +133,7 @@
       "from": "*",
       "to": "sm1",
       "event": "abort",
-      "src": "command.c:5575",
+      "src": "command.c:5576",
       "doc": "Another part of the game cancels this action. The handler sees the cancel value on its next dispatch."
     },
     {
@@ -143,7 +143,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunBuildingDamageEvent.c:56",
+      "src": "he_RunBuildingDamageEvent.c:58",
       "doc": "The cancelled action is removed and its record slot released."
     },
     {
@@ -151,7 +151,7 @@
       "to": "sm1",
       "event": "tick",
       "doc": "The called-off event does no damage, but its record is never removed. The handler returns without freeing.",
-      "src": "he_RunBuildingDamageEvent.c:27"
+      "src": "he_RunBuildingDamageEvent.c:29"
     },
     {
       "from": "s0",
@@ -170,7 +170,7 @@
         "he_FreeAction"
       ],
       "doc": "Text 0x10b8 with a quick jump to the building when the owner slot's entity state is 6.",
-      "src": "he_RunBuildingDamageEvent.c:38"
+      "src": "he_RunBuildingDamageEvent.c:40"
     },
     {
       "from": "s0",
@@ -180,10 +180,10 @@
         "he_FreeAction"
       ],
       "doc": "No category 6 building: nothing happens.",
-      "src": "he_RunBuildingDamageEvent.c:56"
+      "src": "he_RunBuildingDamageEvent.c:58"
     }
   ],
   "notes": [
-    "A record left in state -1 is never freed by this handler (he_RunBuildingDamageEvent.c:26)."
+    "A record left in state -1 is never freed by this handler (he_RunBuildingDamageEvent.c:28)."
   ]
 }

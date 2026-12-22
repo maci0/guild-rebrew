@@ -693,7 +693,7 @@
         "hst_CmdAmtstraegerInventarPlus"
       ],
       "doc": "The word AMTSTRAEGER_INVENTAR_PLUS calls its handler. The text after the name is passed on as its argument.",
-      "src": "hst_CmdAmtstraegerInventarPlus.c:14"
+      "src": "hst_CmdAmtstraegerInventarPlus.c:16"
     },
     {
       "from": "lookup",
@@ -771,7 +771,7 @@
         "hst_AdjustMarketCategoryPrices"
       ],
       "doc": "The word NACHFRAGE calls its handler. The text after the name is passed on as its argument.",
-      "src": "hst_AdjustMarketCategoryPrices.c:38"
+      "src": "hst_AdjustMarketCategoryPrices.c:39"
     },
     {
       "from": "lookup",
@@ -784,7 +784,7 @@
         "he_ScheduleSellObjektForPersons"
       ],
       "doc": "The word SOELDNER_PLUENDERN calls its handler. The text after the name is passed on as its argument.",
-      "src": "he_ScheduleSellObjektForPersons.c:25"
+      "src": "he_ScheduleSellObjektForPersons.c:27"
     },
     {
       "from": "lookup",
@@ -823,7 +823,7 @@
         "hst_SendPlayerRoundNotice"
       ],
       "doc": "The word SPENDE_ANSEHEN calls its handler. The text after the name is passed on as its argument.",
-      "src": "hst_SendPlayerRoundNotice.c:21"
+      "src": "hst_SendPlayerRoundNotice.c:23"
     },
     {
       "from": "lookup",
@@ -836,7 +836,7 @@
         "gm_SendPlayerMorningEvents"
       ],
       "doc": "The word BETEILIGUNG calls its handler. The text after the name is passed on as its argument.",
-      "src": "gm_SendPlayerMorningEvents.c:21"
+      "src": "gm_SendPlayerMorningEvents.c:23"
     },
     {
       "from": "lookup",
@@ -862,7 +862,7 @@
         "gm_ParsePlagueCommand"
       ],
       "doc": "The word PEST calls its handler. The text after the name is passed on as its argument.",
-      "src": "gm_ParsePlagueCommand.c:11"
+      "src": "gm_ParsePlagueCommand.c:13"
     },
     {
       "from": "lookup",

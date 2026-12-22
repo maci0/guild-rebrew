@@ -255,7 +255,7 @@
       "event": "create",
       "guard": "!creator",
       "doc": "This peer did not create the courtship, so it does not set it up. action_state = 0, nothing else.",
-      "src": "he_StartCourtship.c:25"
+      "src": "he_StartCourtship.c:27"
     },
     {
       "from": "created",
@@ -266,7 +266,7 @@
         "cm_SendSetHE"
       ],
       "doc": "Due in 2 minutes, cm_SendSetHE(-1).",
-      "src": "he_StartCourtship.c:33"
+      "src": "he_StartCourtship.c:35"
     },
     {
       "from": "created",
@@ -278,7 +278,7 @@
         "cm_SendSetHE"
       ],
       "doc": "Existing spouse entries of both entities are cleared first (lines 36-49).",
-      "src": "he_StartCourtship.c:55"
+      "src": "he_StartCourtship.c:57"
     },
     {
       "from": "created",
@@ -298,8 +298,8 @@
         "he_RollTripletEventScores",
         "cm_SendSetHE"
       ],
-      "doc": "The courtship begins, and from tomorrow at 08:00 it is judged daily. Existing spouse entries (+0x5c) of both entities were set to -1 before the rival check (he_StartCourtship.c:36-49). +0xba = 0, +0xbb = 0. he_RollTripletEventScores fills three gift options at +0xbc and their prices at +0xc0.",
-      "src": "he_StartCourtship.c:70"
+      "doc": "The courtship begins, and from tomorrow at 08:00 it is judged daily. Existing spouse entries (+0x5c) of both entities were set to -1 before the rival check (he_StartCourtship.c:38-51). +0xba = 0, +0xbb = 0. he_RollTripletEventScores fills three gift options at +0xbc and their prices at +0xc0.",
+      "src": "he_StartCourtship.c:72"
     },
     {
       "from": "*",
@@ -574,7 +574,7 @@
       "to": "s2",
       "event": "set-he",
       "doc": "Only reachable if another function sends mode 2 or 3 through cm_ExSetHE. No such sender was found.",
-      "src": "command.c:5574"
+      "src": "command.c:5575"
     }
   ],
   "notes": [

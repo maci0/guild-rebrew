@@ -56,18 +56,18 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not evaluated | start |  | busy == 0? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartEducationObject.c:106` |
-| 1 | Rejected (returns 0) | start |  | busy == 0? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartEducationObject.c:106` |
-| 2 | Selected (returns 0x1e or sub-method id) | start |  | busy == 0? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartEducationObject.c:106` |
-| 3 | busy == 0? | automatic | `busy != 0` | Rejected (returns 0) | The callback was asked on behalf of another method (non-zero request code), which it does not serve. | returns `0` |  | `ai_StartEducationObject.c:117` |
-| 4 | busy == 0? | automatic |  | Inventory usable? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartEducationObject.c:117` |
-| 5 | Inventory usable? | automatic | `(cnt_total == 6 && cnt_free == 0) \|\| cnt_blocked == 4` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_CheckEntityObjectSlots` | `ai_StartEducationObject.c:124` |
-| 6 | Inventory usable? | automatic |  | Owns an education object? | This test is passed and the evaluation moves on to the next question. |  | `gm_CheckEntityObjectSlots` | `ai_StartEducationObject.c:125` |
-| 7 | Owns an education object? | automatic | `cnt_free != 0` | Selected (returns 0x1e or sub-method id) | The character will use an object it owns for its education (Bildung). out1 = {type 1, object entity id of a random owned slot, 1}, out2 = {type 0, -1, -1, d 0x1e}. | `ret = 0x1e`<br>returns `0x1e` | `gm_RandomMod` | `ai_StartEducationObject.c:127` |
-| 8 | Owns an education object? | automatic | `cnt_total < 6` | Delegate: buy a missing object | The actor owns none and has a free slot, so it plans to buy one. |  | `gm_RandomMod` | `ai_StartEducationObject.c:144` |
-| 9 | Owns an education object? | automatic |  | Rejected (returns 0) | No free slot for a purchase. | returns `0` |  | `ai_StartEducationObject.c:164` |
-| 10 | Delegate: buy a missing object | automatic | `sub_ret != 0` | Selected (returns 0x1e or sub-method id) | Another method can provide the prerequisite. That method and its request records are returned in place of this one. | `ret = sub_ret` | `ai_SelectBestMethod` | `ai_StartEducationObject.c:155` |
-| 11 | Delegate: buy a missing object | automatic |  | Rejected (returns 0) | No method can obtain the missing object right now, so the plan is dropped for this turn. | returns `0` | `ai_SelectBestMethod` | `ai_StartEducationObject.c:160` |
+| 0 | Not evaluated | start |  | busy == 0? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartEducationObject.c:109` |
+| 1 | Rejected (returns 0) | start |  | busy == 0? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartEducationObject.c:109` |
+| 2 | Selected (returns 0x1e or sub-method id) | start |  | busy == 0? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartEducationObject.c:109` |
+| 3 | busy == 0? | automatic | `busy != 0` | Rejected (returns 0) | The callback was asked on behalf of another method (non-zero request code), which it does not serve. | returns `0` |  | `ai_StartEducationObject.c:120` |
+| 4 | busy == 0? | automatic |  | Inventory usable? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartEducationObject.c:120` |
+| 5 | Inventory usable? | automatic | `(cnt_total == 6 && cnt_free == 0) \|\| cnt_blocked == 4` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_CheckEntityObjectSlots` | `ai_StartEducationObject.c:127` |
+| 6 | Inventory usable? | automatic |  | Owns an education object? | This test is passed and the evaluation moves on to the next question. |  | `gm_CheckEntityObjectSlots` | `ai_StartEducationObject.c:128` |
+| 7 | Owns an education object? | automatic | `cnt_free != 0` | Selected (returns 0x1e or sub-method id) | The character will use an object it owns for its education (Bildung). out1 = {type 1, object entity id of a random owned slot, 1}, out2 = {type 0, -1, -1, d 0x1e}. | `ret = 0x1e`<br>returns `0x1e` | `gm_RandomMod` | `ai_StartEducationObject.c:130` |
+| 8 | Owns an education object? | automatic | `cnt_total < 6` | Delegate: buy a missing object | The actor owns none and has a free slot, so it plans to buy one. |  | `gm_RandomMod` | `ai_StartEducationObject.c:147` |
+| 9 | Owns an education object? | automatic |  | Rejected (returns 0) | No free slot for a purchase. | returns `0` |  | `ai_StartEducationObject.c:167` |
+| 10 | Delegate: buy a missing object | automatic | `sub_ret != 0` | Selected (returns 0x1e or sub-method id) | Another method can provide the prerequisite. That method and its request records are returned in place of this one. | `ret = sub_ret` | `ai_SelectBestMethod` | `ai_StartEducationObject.c:158` |
+| 11 | Delegate: buy a missing object | automatic |  | Rejected (returns 0) | No method can obtain the missing object right now, so the plan is dropped for this turn. | returns `0` | `ai_SelectBestMethod` | `ai_StartEducationObject.c:163` |
 
 ## Events
 

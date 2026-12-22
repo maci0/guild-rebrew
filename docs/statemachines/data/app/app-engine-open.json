@@ -149,7 +149,7 @@
         "txt_ResetHistoryTextBanks"
       ],
       "doc": "Developer path: the text definition is compiled from its source instead of being loaded.",
-      "src": "main_OpenEngine.c:269"
+      "src": "main_OpenEngine.c:277"
     },
     {
       "from": "text",
@@ -160,7 +160,7 @@
         "txt_ResetHistoryTextBanks"
       ],
       "doc": "A failed load only reports \"main_OpenEngine(): could not open txt-engine!\".",
-      "src": "main_OpenEngine.c:273"
+      "src": "main_OpenEngine.c:281"
     },
     {
       "from": "loading-form",
@@ -174,7 +174,7 @@
         "io_AppendText"
       ],
       "doc": "The first loading picture appears with the version text at the bottom of the screen.",
-      "src": "main_OpenEngine.c:279"
+      "src": "main_OpenEngine.c:287"
     },
     {
       "from": "tables",
@@ -191,7 +191,7 @@
         "eval_ObjektPreis2Credits"
       ],
       "doc": "Static game data (objects, buildings, names, base prices) is loaded while the loading picture is shown.",
-      "src": "main_OpenEngine.c:292"
+      "src": "main_OpenEngine.c:300"
     },
     {
       "from": "sound",
@@ -211,7 +211,7 @@
         "main_PreloadSound"
       ],
       "doc": "A failed sb_Init switches sound and music off but the remaining sound setup still runs.",
-      "src": "main_OpenEngine.c:309"
+      "src": "main_OpenEngine.c:317"
     },
     {
       "from": "sound",
@@ -231,7 +231,7 @@
         "main_PreloadSound"
       ],
       "doc": "Sound is enabled and the sound bank started, so effects and the system sample bank are loaded.",
-      "src": "main_OpenEngine.c:307"
+      "src": "main_OpenEngine.c:315"
     },
     {
       "from": "sound",
@@ -241,7 +241,7 @@
         "music_on = music_enabled"
       ],
       "doc": "Sound is switched off in game.INI; no sound system is started.",
-      "src": "main_OpenEngine.c:307"
+      "src": "main_OpenEngine.c:315"
     },
     {
       "from": "music",
@@ -253,7 +253,7 @@
         "msx_ApplyAudioSettings"
       ],
       "doc": "Music is enabled; the music drivers start and the track path is set.",
-      "src": "main_OpenEngine.c:321"
+      "src": "main_OpenEngine.c:329"
     },
     {
       "from": "music",
@@ -262,7 +262,7 @@
         "msx_ApplyAudioSettings"
       ],
       "doc": "No music; only the stored volume settings are applied.",
-      "src": "main_OpenEngine.c:326"
+      "src": "main_OpenEngine.c:334"
     },
     {
       "from": "subsystems",
@@ -282,7 +282,7 @@
         "d2_StartScreenFade"
       ],
       "doc": "The last game data is prepared and the loading picture starts to fade to black. The table of historical persons is first rebuilt from historical.ini by hmt_CreateBinaryFile, but only when ahm_ReloadProtoFlag is set; the flag is then cleared.",
-      "src": "main_OpenEngine.c:327"
+      "src": "main_OpenEngine.c:335"
     },
     {
       "from": "fade",
@@ -293,7 +293,7 @@
         "main_RunFrameLoop"
       ],
       "doc": "The loading picture is still fading to black; another frame is drawn.",
-      "src": "main_OpenEngine.c:342"
+      "src": "main_OpenEngine.c:350"
     },
     {
       "from": "fade",
@@ -304,7 +304,7 @@
         "d2_ReleaseOverlaySprite"
       ],
       "doc": "The screen is black; the fade sprite is released.",
-      "src": "main_OpenEngine.c:344"
+      "src": "main_OpenEngine.c:352"
     },
     {
       "from": "scripts",
@@ -323,7 +323,7 @@
         "main_PumpWindowMessages"
       ],
       "doc": "Script commands are registered and settings applied; the function reports success.",
-      "src": "main_OpenEngine.c:387"
+      "src": "main_OpenEngine.c:395"
     }
   ],
   "notes": [

@@ -47,7 +47,7 @@ stateDiagram-v2
 | 2 | Deferred relight pending | update | `mode > 1` | Deferred relight pending | Immediate relight of all model nodes; the pending flag is not touched. | `updates += 1` | `d3_VisitSceneNodes` `d3_UpdateObjectLighting` `d3_RebuildFloorLightMask` | `UpdateSceneLighting.c:54` |
 | 3 | No deferred relight pending | update |  | No deferred relight pending | The objects keep their light; only the light on the ground is worked out again. This is mode 0 outside the editor, which rebuilds the floor light mask. | `updates += 1` | `d3_RebuildFloorLightMask` | `UpdateSceneLighting.c:50` |
 | 4 | Deferred relight pending | update |  | Deferred relight pending | The objects wait for their new light until they are drawn; only the light on the ground is worked out again. This is mode 0 outside the editor, which rebuilds the floor light mask. | `updates += 1` | `d3_RebuildFloorLightMask` | `UpdateSceneLighting.c:50` |
-| 5 | any state | scene-update-end |  | No deferred relight pending | The scene update has run; the per-frame state is reset, which ends the deferred relight. |  |  | `d3_ResetSceneState.c:33` |
+| 5 | any state | scene-update-end |  | No deferred relight pending | The scene update has run; the per-frame state is reset, which ends the deferred relight. |  |  | `d3_ResetSceneState.c:35` |
 
 ## Events
 

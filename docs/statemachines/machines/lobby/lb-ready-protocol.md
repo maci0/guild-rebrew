@@ -51,7 +51,7 @@ stateDiagram-v2
 | 0 | Lobby shows current marks | click |  | Request sent | The player toggles ready. The client sends command 0x5f, request 1. |  | `cm_EnqueueClientPacket` | `lb_RequestToggleReady.c:35` |
 | 1 | Request sent | server-recv | `valid` | Server stored and broadcast | The server accepts and tells everybody. |  |  | `lobbycommands.c:77` |
 | 2 | Request sent | server-recv | `!valid` | Server refused | The server rejects the request (wrong state, foreign id or bad value) and tells only the sender. |  |  | `lobbycommands.c:62` |
-| 3 | Server refused | client-recv |  | Lobby shows current marks | The refusal arrives as packet type 2. The reject handler leaves the request failed. |  |  | `command.c:3152` |
+| 3 | Server refused | client-recv |  | Lobby shows current marks | The refusal arrives as packet type 2. The reject handler leaves the request failed. |  |  | `command.c:3153` |
 | 4 | Server stored and broadcast | client-recv |  | Lobby shows current marks | Each client writes the new mark into the player's row and redraws the lobby. | `shown_ready = !shown_ready` |  | `d3_ApplyLobbySceneUpdate.c:51` |
 | 5 | Lobby shows current marks | loop | `all_ready` | Game starts | Every seat is taken and every player is ready, so the server starts the game. |  |  | `server.c:389` |
 | 6 | Lobby shows current marks | loop | `!all_ready` | Lobby shows current marks | Somebody is missing or not ready. The lobby stays open and the server keeps announcing itself. |  |  | `server.c:325` |
@@ -84,6 +84,6 @@ stateDiagram-v2
 
 ## Notes
 
-- The lobby screen d2_RunNetLobbySetup (GOLDTL 0x005926f0, SIZE_MISMATCH, native read at 0x00592c62-0x00592d1b) calls lb_RequestToggleReady in two places and waits for each request with cm_GetCommandStatus and cm_StepCommandQueue. The control whose id is at 0x6a9b90 sends the opposite of the local ready field (0x00592c7b, d2_RunNetLobbySetup.c:313), copies the field into the control and closes the dialog when gm_AreAllMultiplayerReady returns true. The control at 0x6a9b94 first sends not ready when the player is ready (0x00592cf5, line 300) and then opens the player editor (line 307).
+- The lobby screen d2_RunNetLobbySetup (GOLDTL 0x005926f0, SIZE_MISMATCH, native read at 0x00592c62-0x00592d1b) calls lb_RequestToggleReady in two places and waits for each request with cm_GetCommandStatus and cm_StepCommandQueue. The control whose id is at 0x6a9b90 sends the opposite of the local ready field (0x00592c7b, d2_RunNetLobbySetup.c:322), copies the field into the control and closes the dialog when gm_AreAllMultiplayerReady returns true. The control at 0x6a9b94 first sends not ready when the player is ready (0x00592cf5, line 300) and then opens the player editor (line 307).
 - The simulator toggles shown_ready on each accepted round trip. The real value is the one carried in the packet.
 - The reject handler cited for the refusal is the client build of cm_RejectCommand in command.c.

@@ -220,7 +220,7 @@ stateDiagram-v2
 | `d2_UpdateActionPopupFocus` | C source | RELOC | GOLDTL `0x00545aa0` | [`d2_UpdateActionPopupFocus.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateActionPopupFocus.c) |
 | `d2_EnterBuildingObjekt` | native disassembly | SIZE_MISMATCH | GOLDTL `0x00526920` | [`d2_EnterBuildingObjekt.c`](../../../../src/Develop/Units/d2.v1/d2_EnterBuildingObjekt.c) |
 | `d2_UpdateBuildingGroundplan` | native disassembly | SIZE_MISMATCH | GOLDTL `0x005279f0` | [`d2_UpdateBuildingGroundplan.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateBuildingGroundplan.c) |
-| `d2_EnterGebaeudeInterior` | native disassembly | SIZE_MISMATCH | GOLDTL `0x005a80d0` | [`d2_EnterGebaeudeInterior.c`](../../../../src/Develop/Units/d2.v1/d2_EnterGebaeudeInterior.c) |
+| `d2_EnterGebaeudeInterior` | native disassembly | NEAR_MATCHING | GOLDTL `0x005a80d0` | [`d2_EnterGebaeudeInterior.c`](../../../../src/Develop/Units/d2.v1/d2_EnterGebaeudeInterior.c) |
 | `d2_HandleEntityChooser` | C source | RELOC | GOLDTL `0x00599f90` | [`d2_HandleEntityChooser.c`](../../../../src/Develop/Units/d2.v1/d2_HandleEntityChooser.c) |
 | `d2_OpenEntityStatusPopup` | C source | RELOC | GOLDTL `0x004cfab0` | [`d2_OpenEntityStatusPopup.c`](../../../../src/Develop/Units/d2.v1/d2_OpenEntityStatusPopup.c) |
 | `d2_RefreshTownView` | native disassembly | SIZE_MISMATCH | GOLDTL `0x00527f60` | [`d2_RefreshTownView.c`](../../../../src/Develop/Units/d2.v1/d2_RefreshTownView.c) |

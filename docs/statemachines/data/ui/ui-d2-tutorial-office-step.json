@@ -83,7 +83,7 @@
       "calls": [
         "amt_TriggerOfficeActionByType"
       ],
-      "src": "d2_RunTutorialOfficeStep.c:19",
+      "src": "d2_RunTutorialOfficeStep.c:21",
       "doc": "The tutorial script wants the office event to start now."
     },
     {
@@ -98,14 +98,14 @@
         "amt_SelectOfficeCandidates",
         "amt_ApplyForOffice"
       ],
-      "src": "d2_RunTutorialOfficeStep.c:31",
+      "src": "d2_RunTutorialOfficeStep.c:33",
       "doc": "The tutorial script asks for an application: the first character slot in state 5 (a computer-controlled dynasty member) applies for the first office amt_SelectOfficeCandidates offers it."
     },
     {
       "from": "*",
       "to": "skipped",
       "event": "action1",
-      "src": "d2_RunTutorialOfficeStep.c:26",
+      "src": "d2_RunTutorialOfficeStep.c:28",
       "doc": "The tutorial asked for an application but no character is in state 5 or nothing is open to it."
     }
   ],

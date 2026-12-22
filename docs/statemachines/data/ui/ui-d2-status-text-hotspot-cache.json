@@ -139,7 +139,7 @@
       "actions": [
         "pickable = 0"
       ],
-      "src": "d2_ClearStatusTextSlots.c:28",
+      "src": "d2_ClearStatusTextSlots.c:30",
       "doc": "Leaving the interior makes the object inert again and frees the slot."
     },
     {

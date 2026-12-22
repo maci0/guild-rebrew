@@ -42,12 +42,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Normal | poisoned |  | Just hit | The weapon wounds the fighter and its effect begins. A message tells the player. | `status = 4` | `d2_ShowStatusBanner` | `gm_ResolveDuelHit.c:145` |
+| 0 | Normal | poisoned |  | Just hit | The weapon wounds the fighter and its effect begins. A message tells the player. | `status = 4` | `d2_ShowStatusBanner` | `gm_ResolveDuelHit.c:147` |
 | 1 | Just hit | interval |  | Losing health | The fighter loses health and counts as fit again. | `status = 3`<br>`hits++` | `gm_LookupWeaponSpec` `cm_RequestReduceLifespan` | `0x004d0117` |
 | 2 | Losing health | interval | `status == 2` | Normal | The effect wears off without further damage. | `status = 100` |  | `0x004d00c2` |
 | 3 | Losing health | interval |  | Losing health | The fighter loses health once more. | `status = status - 1`<br>`hits++` | `gm_LookupWeaponSpec` `cm_RequestReduceLifespan` | `0x004d0117` |
-| 4 | Just hit | poisoned |  | Just hit | A second hit changes nothing while the first is fresh. | `status = 4` |  | `gm_ResolveDuelHit.c:145` |
-| 5 | Losing health | poisoned |  | Just hit | A second hit starts the effect again. | `status = 4` |  | `gm_ResolveDuelHit.c:145` |
+| 4 | Just hit | poisoned |  | Just hit | A second hit changes nothing while the first is fresh. | `status = 4` |  | `gm_ResolveDuelHit.c:147` |
+| 5 | Losing health | poisoned |  | Just hit | A second hit starts the effect again. | `status = 4` |  | `gm_ResolveDuelHit.c:147` |
 
 ## Events
 

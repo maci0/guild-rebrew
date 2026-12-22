@@ -138,7 +138,7 @@
         "main_RunFrameLoop"
       ],
       "doc": "The options menu loop has ended. The screen fades to black again.",
-      "src": "d2_RunTownViewReturn.c:20"
+      "src": "d2_RunTownViewReturn.c:26"
     },
     {
       "from": "fading-to-hud",
@@ -153,7 +153,7 @@
         "d2_FreeOverlaySprite"
       ],
       "doc": "The game is shutting down during the fade, so the HUD is not restored and rendering is skipped for six frames.",
-      "src": "d2_RunTownViewReturn.c:25"
+      "src": "d2_RunTownViewReturn.c:31"
     },
     {
       "from": "fading-to-hud",
@@ -171,7 +171,7 @@
         "d2_CreateOverlaySprite"
       ],
       "doc": "The dirty rectangle is set to the 3D viewport.",
-      "src": "d2_RunTownViewReturn.c:32"
+      "src": "d2_RunTownViewReturn.c:38"
     }
   ],
   "notes": [

@@ -46,13 +46,13 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 Polling (bit 31 clear) | tick | `!ready` | 0 Polling (bit 31 clear) | The character is not ready yet, so the game checks again in 20 minutes. +0x52 = now, gm_AddTime(+0x52, 0, 0x14, 0). |  | `gm_CalcActionCompletionTime` `gm_AddTime` | `he_RunEntityFatigue.c:52` |
-| 1 | 0 Polling (bit 31 clear) | tick | `ready` | 0 Latched (bit 31 set) | The character is ready and gets the follow-up action 0x25, which shows the Meisterpruefung (master's exam) notice. Builds a 0xf8 byte message with kind 0x25, target -1, byte +0x36 = 9, +0x60 = 2 and the dynasty entity id, sends it with cm_SendCopyEntityData, sets bit 31 of slot +0x1c8, +0x52 = now + 4 hours (gm_AddTime(t, 4, 0, 0)). | `sent++` | `gm_CalcActionCompletionTime` `cm_SendCopyEntityData` `gm_AddTime` | `he_RunEntityFatigue.c:47` |
-| 2 | 0 Latched (bit 31 set) | tick |  | 0 Latched (bit 31 set) | The notice has already gone out, so it is not sent again and the game checks in 4 hours. +0x52 = now, gm_AddTime(+0x52, 4, 0, 0). |  | `gm_AddTime` | `he_RunEntityFatigue.c:34` |
-| 3 | 0 Latched (bit 31 set) | bit-cleared |  | 0 Polling (bit 31 clear) | The character has passed and reached the next rank, so it is watched again for the one after it. he_RunMeisterpruefungPassed (kind 0x26) clears bit 31. |  |  | `he_RunEntityFatigue.c:33` |
-| 4 | -1 / -2 Cancelled | tick |  | Freed | The cancelled action is released on its next call; nothing else happens. |  | `he_FreeAction` | `he_RunEntityFatigue.c:56` |
-| 5 | 0 Polling (bit 31 clear) | cancel |  | -1 / -2 Cancelled | Code outside this handler cancels the action by writing -1 or -2 to action_state. |  |  | `he_RunEntityFatigue.c:26` |
-| 6 | 0 Latched (bit 31 set) | cancel |  | -1 / -2 Cancelled | Code outside this handler cancels the action by writing -1 or -2 to action_state. |  |  | `he_RunEntityFatigue.c:26` |
+| 0 | 0 Polling (bit 31 clear) | tick | `!ready` | 0 Polling (bit 31 clear) | The character is not ready yet, so the game checks again in 20 minutes. +0x52 = now, gm_AddTime(+0x52, 0, 0x14, 0). |  | `gm_CalcActionCompletionTime` `gm_AddTime` | `he_RunEntityFatigue.c:54` |
+| 1 | 0 Polling (bit 31 clear) | tick | `ready` | 0 Latched (bit 31 set) | The character is ready and gets the follow-up action 0x25, which shows the Meisterpruefung (master's exam) notice. Builds a 0xf8 byte message with kind 0x25, target -1, byte +0x36 = 9, +0x60 = 2 and the dynasty entity id, sends it with cm_SendCopyEntityData, sets bit 31 of slot +0x1c8, +0x52 = now + 4 hours (gm_AddTime(t, 4, 0, 0)). | `sent++` | `gm_CalcActionCompletionTime` `cm_SendCopyEntityData` `gm_AddTime` | `he_RunEntityFatigue.c:49` |
+| 2 | 0 Latched (bit 31 set) | tick |  | 0 Latched (bit 31 set) | The notice has already gone out, so it is not sent again and the game checks in 4 hours. +0x52 = now, gm_AddTime(+0x52, 4, 0, 0). |  | `gm_AddTime` | `he_RunEntityFatigue.c:36` |
+| 3 | 0 Latched (bit 31 set) | bit-cleared |  | 0 Polling (bit 31 clear) | The character has passed and reached the next rank, so it is watched again for the one after it. he_RunMeisterpruefungPassed (kind 0x26) clears bit 31. |  |  | `he_RunEntityFatigue.c:35` |
+| 4 | -1 / -2 Cancelled | tick |  | Freed | The cancelled action is released on its next call; nothing else happens. |  | `he_FreeAction` | `he_RunEntityFatigue.c:58` |
+| 5 | 0 Polling (bit 31 clear) | cancel |  | -1 / -2 Cancelled | Code outside this handler cancels the action by writing -1 or -2 to action_state. |  |  | `he_RunEntityFatigue.c:28` |
+| 6 | 0 Latched (bit 31 set) | cancel |  | -1 / -2 Cancelled | Code outside this handler cancels the action by writing -1 or -2 to action_state. |  |  | `he_RunEntityFatigue.c:28` |
 
 ## Events
 

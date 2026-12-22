@@ -206,7 +206,7 @@
         "he_FreeAction"
       ],
       "doc": "None of the four actor ids resolves: the record is freed.",
-      "src": "he_StartRohstoffsuchen.c:38"
+      "src": "he_StartRohstoffsuchen.c:40"
     },
     {
       "from": "created",
@@ -224,7 +224,7 @@
         "gm_AddTime"
       ],
       "doc": "Binds each resolved actor to the action through he_AssignActionSlot(building, object found by gm_QueryEntities(list, 2, 0, 0xfd, 6), actor, action), clears the yield, sets the budget to 0x168 minutes, stamps +0xb8 and schedules the first run 5 minutes later.",
-      "src": "he_StartRohstoffsuchen.c:45"
+      "src": "he_StartRohstoffsuchen.c:47"
     },
     {
       "from": "s0",

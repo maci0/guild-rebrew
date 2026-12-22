@@ -51,7 +51,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Created | start |  | 0 Start | The workers are sent to search and will be back in 7 and a half to 8 hours. The request time (+0x44) is copied to +0x52 and +0x60, then 7 hours and 30 + gm_RandomMod(0x1e) minutes are added to +0x52. |  | `gm_RandomMod` `gm_AddTime` | `he_StartResourceSuchen.c:21` |
+| 0 | Created | start |  | 0 Start | The workers are sent to search and will be back in 7 and a half to 8 hours. The request time (+0x44) is copied to +0x52 and +0x60, then 7 hours and 30 + gm_RandomMod(0x1e) minutes are added to +0x52. |  | `gm_RandomMod` `gm_AddTime` | `he_StartResourceSuchen.c:22` |
 | 1 | 0 Start | tick |  | 1 Searching | The first scheduler call does no work; the search only starts counting from the second call. |  |  | `he_RunResourceSuchen.c:42` |
 | 2 | 1 Searching | tick | `!has_workers` | Freed | Both worker counts are 0: frees the record at once without releasing slots. |  | `he_FreeAction` | `he_RunResourceSuchen.c:125` |
 | 3 | 1 Searching | tick | `has_workers && !due` | 1 Searching | The workers are still searching. The due time is not reached. |  | `gm_CompareGameTime` | `he_RunResourceSuchen.c:46` |

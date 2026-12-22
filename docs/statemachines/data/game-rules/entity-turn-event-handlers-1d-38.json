@@ -601,7 +601,7 @@
       ],
       "returns": "1",
       "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
-      "src": "gm_HandleMsg21ModifyHealth.c:24"
+      "src": "gm_HandleMsg21ModifyHealth.c:26"
     },
     {
       "from": "op-21",
@@ -616,7 +616,7 @@
       ],
       "returns": "0",
       "doc": "The event happens. The entity gains rand(3) + 3 action points. The text names one currency unit (gm_ConvertUnitsToAmount(1)) as the offering, but no money is moved. The entity is told by a message.",
-      "src": "gm_HandleMsg21ModifyHealth.c:33"
+      "src": "gm_HandleMsg21ModifyHealth.c:35"
     },
     {
       "from": "route",
@@ -830,7 +830,7 @@
       ],
       "returns": "1",
       "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
-      "src": "gm_HandleLostLongDistanceTransport.c:45"
+      "src": "gm_HandleLostLongDistanceTransport.c:47"
     },
     {
       "from": "op-29",
@@ -841,7 +841,7 @@
       ],
       "returns": "0x400",
       "doc": "The entity owns the active special object 0x290, which wards off harmful random events. Code 0x400 tells the sender the event did not happen. Object 0x290 is the Crystal Ball.",
-      "src": "gm_HandleLostLongDistanceTransport.c:48"
+      "src": "gm_HandleLostLongDistanceTransport.c:50"
     },
     {
       "from": "op-29",
@@ -852,7 +852,7 @@
       ],
       "returns": "0x400",
       "doc": "The event does not fit this entity and is declined with code 0x400. It only happens when a trade transport of the entity has an endpoint of type 'G'.",
-      "src": "gm_HandleLostLongDistanceTransport.c:65"
+      "src": "gm_HandleLostLongDistanceTransport.c:67"
     },
     {
       "from": "op-29",
@@ -866,7 +866,7 @@
       ],
       "returns": "0",
       "doc": "The event happens. For a random matching route the message (kind 0x5ef) names the date one unit after the current game time as the new arrival; it is posted only when both ends of the trip resolve. Nothing else changes.",
-      "src": "gm_HandleLostLongDistanceTransport.c:96"
+      "src": "gm_HandleLostLongDistanceTransport.c:98"
     },
     {
       "from": "route",
@@ -1025,7 +1025,7 @@
       ],
       "returns": "1",
       "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
-      "src": "gm_HandleEntityMsg38.c:36"
+      "src": "gm_HandleEntityMsg38.c:38"
     },
     {
       "from": "op-38",
@@ -1036,7 +1036,7 @@
       ],
       "returns": "0x400",
       "doc": "The event does not fit this entity and is declined with code 0x400. It only happens when rand(0x100) is not below byte 2 of the slot name field (a per entity chance value) and the entity carries a matching object.",
-      "src": "gm_HandleEntityMsg38.c:39"
+      "src": "gm_HandleEntityMsg38.c:41"
     },
     {
       "from": "op-38",
@@ -1047,7 +1047,7 @@
       ],
       "returns": "0x400",
       "doc": "The entity owns the active special object 0x290, which wards off harmful random events. Code 0x400 tells the sender the event did not happen. Object 0x290 is the Crystal Ball.",
-      "src": "gm_HandleEntityMsg38.c:42"
+      "src": "gm_HandleEntityMsg38.c:44"
     },
     {
       "from": "op-38",
@@ -1061,7 +1061,7 @@
       ],
       "returns": "0",
       "doc": "The event happens. One random matching object of the entity is taken away (buyer -1). The entity is told by a message.",
-      "src": "gm_HandleEntityMsg38.c:57"
+      "src": "gm_HandleEntityMsg38.c:59"
     },
     {
       "from": "route",

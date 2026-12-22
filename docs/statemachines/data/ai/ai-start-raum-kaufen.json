@@ -192,7 +192,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartRaumKaufen.c:23",
+      "src": "ai_StartRaumKaufen.c:26",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -202,7 +202,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartRaumKaufen.c:23",
+      "src": "ai_StartRaumKaufen.c:26",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -212,7 +212,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartRaumKaufen.c:23",
+      "src": "ai_StartRaumKaufen.c:26",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -220,13 +220,13 @@
       "to": "rejected",
       "guard": "kind3",
       "returns": "0",
-      "src": "ai_StartRaumKaufen.c:32",
+      "src": "ai_StartRaumKaufen.c:35",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
       "from": "c-kind",
       "to": "c-mode",
-      "src": "ai_StartRaumKaufen.c:32",
+      "src": "ai_StartRaumKaufen.c:35",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -234,13 +234,13 @@
       "to": "rejected",
       "guard": "mode != 1",
       "returns": "0",
-      "src": "ai_StartRaumKaufen.c:35",
+      "src": "ai_StartRaumKaufen.c:38",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
       "from": "c-mode",
       "to": "c-item",
-      "src": "ai_StartRaumKaufen.c:35",
+      "src": "ai_StartRaumKaufen.c:38",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -248,13 +248,13 @@
       "to": "rejected",
       "guard": "item_type != 2",
       "returns": "0",
-      "src": "ai_StartRaumKaufen.c:38",
+      "src": "ai_StartRaumKaufen.c:41",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
       "from": "c-item",
       "to": "c-proto",
-      "src": "ai_StartRaumKaufen.c:38",
+      "src": "ai_StartRaumKaufen.c:41",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -262,13 +262,13 @@
       "to": "rejected",
       "guard": "proto_kind != 2",
       "returns": "0",
-      "src": "ai_StartRaumKaufen.c:41",
+      "src": "ai_StartRaumKaufen.c:44",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
       "from": "c-proto",
       "to": "c-bld",
-      "src": "ai_StartRaumKaufen.c:41",
+      "src": "ai_StartRaumKaufen.c:44",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -276,13 +276,13 @@
       "to": "rejected",
       "guard": "bld_type != 4",
       "returns": "0",
-      "src": "ai_StartRaumKaufen.c:44",
+      "src": "ai_StartRaumKaufen.c:47",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
       "from": "c-bld",
       "to": "c-building",
-      "src": "ai_StartRaumKaufen.c:44",
+      "src": "ai_StartRaumKaufen.c:47",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -293,13 +293,13 @@
         "gm_SearchTable67"
       ],
       "returns": "0",
-      "src": "ai_StartRaumKaufen.c:48",
+      "src": "ai_StartRaumKaufen.c:51",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
       "from": "c-building",
       "to": "c-price",
-      "src": "ai_StartRaumKaufen.c:48",
+      "src": "ai_StartRaumKaufen.c:51",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -311,13 +311,13 @@
         "gm_GetSeasonPrice"
       ],
       "returns": "0",
-      "src": "ai_StartRaumKaufen.c:59",
+      "src": "ai_StartRaumKaufen.c:62",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
       "from": "c-price",
       "to": "c-rooms",
-      "src": "ai_StartRaumKaufen.c:59",
+      "src": "ai_StartRaumKaufen.c:62",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -329,13 +329,13 @@
         "gm_NextEntityQueryMatch"
       ],
       "returns": "0",
-      "src": "ai_StartRaumKaufen.c:71",
+      "src": "ai_StartRaumKaufen.c:74",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
       "from": "c-rooms",
       "to": "c-pending",
-      "src": "ai_StartRaumKaufen.c:71",
+      "src": "ai_StartRaumKaufen.c:74",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -347,7 +347,7 @@
         "he_fn_Handlung"
       ],
       "returns": "0",
-      "src": "ai_StartRaumKaufen.c:79",
+      "src": "ai_StartRaumKaufen.c:82",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -356,7 +356,7 @@
       "actions": [
         "ret = 0xe"
       ],
-      "src": "ai_StartRaumKaufen.c:79",
+      "src": "ai_StartRaumKaufen.c:82",
       "doc": "There is still space for one more room, so the purchase is offered."
     }
   ],

@@ -43,7 +43,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Request queued, id field unset | server-exec |  | Server wrote the id into the packet | The server handles the request and assigns the next free id. Crime id. Same pattern: action chain id (command.c:5535), cutscene id with timeGetTime stamp (command.c:6040), object ids from gm_NextObjectId (for example command.c:3172, 3227, 4713, 6271). | `packet_id = server_next`<br>`server_next++` |  | `command.c:5891` |
+| 0 | Request queued, id field unset | server-exec |  | Server wrote the id into the packet | The server handles the request and assigns the next free id. Crime id. Same pattern: action chain id (command.c:5536), cutscene id with timeGetTime stamp (command.c:6040), object ids from gm_NextObjectId (for example command.c:3173, 3228, 4714, 6271). | `packet_id = server_next`<br>`server_next++` |  | `command.c:5891` |
 | 1 | Server wrote the id into the packet | client-exec | `online` | Client took the server's id | The command arrives at a client that is connected to a server. Also command.c:6070 (cutscene), command.c:6321 (sermon topic object), command.c:7025 (building). | `used_id = packet_id`<br>`local_next = packet_id` |  | `command.c:5948` |
 | 2 | Request queued, id field unset | client-exec | `!online` | Client used its own counter | There is no server, so the client is its own authority. | `local_next++`<br>`used_id = local_next` |  | `command.c:5951` |
 | 3 | Client took the server's id | again |  | Request queued, id field unset | The next creation request starts the same exchange. |  |  | `command.c:5948` |
@@ -80,6 +80,6 @@ stateDiagram-v2
 
 ## Notes
 
-- Handlers that need randomness do the same with a seed: the server stores rand() in the packet and seeds itself, the client seeds from the packet (for example command.c:3228-3230 and cm_ClientExEmployWorker.c:34-40).
+- Handlers that need randomness do the same with a seed: the server stores rand() in the packet and seeds itself, the client seeds from the packet (for example command.c:3229-3231 and cm_ClientExEmployWorker.c:34-40).
 - The offline path for the crime id increments first and uses the new value (command.c:5951). Other record types let their allocator advance the counter.
 - Offline there is no server step: cm_FlushCommandQueue moves the request straight into the execute queue.

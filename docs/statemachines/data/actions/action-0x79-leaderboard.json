@@ -95,7 +95,7 @@
         "gm_AddTime"
       ],
       "doc": "The ranking is sent: one header with the five column captions, the town name and the labels Vermoegen and Gewinnpunkte, then one row per ranked player with name, wealth, points and four status texts. The next due time falls at or after 21, so this was the last one today.",
-      "src": "he_BroadcastLeaderboard.c:97"
+      "src": "he_BroadcastLeaderboard.c:99"
     },
     {
       "from": "s0",
@@ -111,7 +111,7 @@
         "gm_AddTime"
       ],
       "doc": "The ranking is sent as above and the next broadcast is due one hour after the current game time.",
-      "src": "he_BroadcastLeaderboard.c:49"
+      "src": "he_BroadcastLeaderboard.c:51"
     },
     {
       "from": "s1",
@@ -121,7 +121,7 @@
         "gm_AddTime"
       ],
       "doc": "Night pause: the due time moves 24 hours ahead with the hour field +0x56 back at 7, so broadcasting resumes the next morning.",
-      "src": "he_BroadcastLeaderboard.c:43"
+      "src": "he_BroadcastLeaderboard.c:45"
     }
   ],
   "notes": [

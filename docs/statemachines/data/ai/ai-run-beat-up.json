@@ -91,7 +91,7 @@
       ],
       "returns": "0x18",
       "doc": "The character sends thugs after the victim.",
-      "src": "ai_RunBeatUp.c:32"
+      "src": "ai_RunBeatUp.c:34"
     },
     {
       "from": "*",
@@ -102,7 +102,7 @@
       ],
       "returns": "0",
       "doc": "No victim named, or the victim is gone.",
-      "src": "ai_RunBeatUp.c:25"
+      "src": "ai_RunBeatUp.c:27"
     }
   ],
   "notes": [

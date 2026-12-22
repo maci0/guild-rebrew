@@ -63,21 +63,21 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not evaluated | start |  | Top-level, not kind 3? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartBetriebUpgraden.c:36` |
-| 1 | Rejected (returns 0) | start |  | Top-level, not kind 3? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartBetriebUpgraden.c:36` |
-| 2 | Selected (returns sub-method id) | start |  | Top-level, not kind 3? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartBetriebUpgraden.c:36` |
-| 3 | Top-level, not kind 3? | automatic | `action_kind != 0 \|\| kind3` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `ai_StartBetriebUpgraden.c:47` |
-| 4 | Top-level, not kind 3? | automatic |  | Incoming request empty? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartBetriebUpgraden.c:47` |
-| 5 | Incoming request empty? | automatic | `out1_kind != 0` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `ai_StartBetriebUpgraden.c:50` |
-| 6 | Incoming request empty? | automatic |  | Building found? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartBetriebUpgraden.c:50` |
-| 7 | Building found? | automatic | `!building_found` | Rejected (returns 0) | The actor does not own the building this action needs. | returns `0` | `ai_FindEntityInFavorRange` | `ai_StartBetriebUpgraden.c:60` |
-| 8 | Building found? | automatic |  | Missing upgrade? | This test is passed and the evaluation moves on to the next question. |  | `ai_FindEntityInFavorRange` | `ai_StartBetriebUpgraden.c:60` |
-| 9 | Missing upgrade? | automatic | `!upgrade_found` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_ResolveEntityById` `ai_FindMissingBuildingUpgrade` | `ai_StartBetriebUpgraden.c:65` |
-| 10 | Missing upgrade? | automatic |  | Build request | An upgrade is missing. A purchase request for it is built. |  | `gm_ResolveEntityById` `ai_FindMissingBuildingUpgrade` | `ai_StartBetriebUpgraden.c:68` |
-| 11 | Build request | automatic | `container != -1` | Delegate purchase | The item belongs into a known container of the building, so the request names that container. | `target_type = 1` |  | `ai_StartBetriebUpgraden.c:73` |
-| 12 | Build request | automatic |  | Delegate purchase | The missing item has no container, so the request names the building itself (type 4, building id). | `target_type = 4` |  | `ai_StartBetriebUpgraden.c:78` |
-| 13 | Delegate purchase | automatic | `sub_ret != 0` | Selected (returns sub-method id) | Another method can provide the prerequisite. That method and its request records are returned in place of this one. | `ret = sub_ret` | `ai_SelectBestMethod` | `ai_StartBetriebUpgraden.c:87` |
-| 14 | Delegate purchase | automatic |  | Rejected (returns 0) | No method can provide the prerequisite right now, so the plan is dropped for this turn. | returns `0` | `ai_SelectBestMethod` | `ai_StartBetriebUpgraden.c:85` |
+| 0 | Not evaluated | start |  | Top-level, not kind 3? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartBetriebUpgraden.c:38` |
+| 1 | Rejected (returns 0) | start |  | Top-level, not kind 3? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartBetriebUpgraden.c:38` |
+| 2 | Selected (returns sub-method id) | start |  | Top-level, not kind 3? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartBetriebUpgraden.c:38` |
+| 3 | Top-level, not kind 3? | automatic | `action_kind != 0 \|\| kind3` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `ai_StartBetriebUpgraden.c:49` |
+| 4 | Top-level, not kind 3? | automatic |  | Incoming request empty? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartBetriebUpgraden.c:49` |
+| 5 | Incoming request empty? | automatic | `out1_kind != 0` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `ai_StartBetriebUpgraden.c:52` |
+| 6 | Incoming request empty? | automatic |  | Building found? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartBetriebUpgraden.c:52` |
+| 7 | Building found? | automatic | `!building_found` | Rejected (returns 0) | The actor does not own the building this action needs. | returns `0` | `ai_FindEntityInFavorRange` | `ai_StartBetriebUpgraden.c:62` |
+| 8 | Building found? | automatic |  | Missing upgrade? | This test is passed and the evaluation moves on to the next question. |  | `ai_FindEntityInFavorRange` | `ai_StartBetriebUpgraden.c:62` |
+| 9 | Missing upgrade? | automatic | `!upgrade_found` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_ResolveEntityById` `ai_FindMissingBuildingUpgrade` | `ai_StartBetriebUpgraden.c:67` |
+| 10 | Missing upgrade? | automatic |  | Build request | An upgrade is missing. A purchase request for it is built. |  | `gm_ResolveEntityById` `ai_FindMissingBuildingUpgrade` | `ai_StartBetriebUpgraden.c:70` |
+| 11 | Build request | automatic | `container != -1` | Delegate purchase | The item belongs into a known container of the building, so the request names that container. | `target_type = 1` |  | `ai_StartBetriebUpgraden.c:75` |
+| 12 | Build request | automatic |  | Delegate purchase | The missing item has no container, so the request names the building itself (type 4, building id). | `target_type = 4` |  | `ai_StartBetriebUpgraden.c:80` |
+| 13 | Delegate purchase | automatic | `sub_ret != 0` | Selected (returns sub-method id) | Another method can provide the prerequisite. That method and its request records are returned in place of this one. | `ret = sub_ret` | `ai_SelectBestMethod` | `ai_StartBetriebUpgraden.c:89` |
+| 14 | Delegate purchase | automatic |  | Rejected (returns 0) | No method can provide the prerequisite right now, so the plan is dropped for this turn. | returns `0` | `ai_SelectBestMethod` | `ai_StartBetriebUpgraden.c:87` |
 
 ## Events
 

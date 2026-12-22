@@ -71,12 +71,12 @@ stateDiagram-v2
 | 2 | Allocator ready | automatic |  | Error context stack allocated | Reserves the 128 frame stack on which game code notes what it is doing, for the tracker log. |  | `tr_AllocTraceBuffer` | `main_InitRuntime.c:31` |
 | 3 | Error context stack allocated | automatic |  | VFS mounted | Creates the Screenshots folder and indexes the game data tree and its archives, so that later code can open game files by name. |  | `CreateDirectoryA` `vfs_init` | `main_InitRuntime.c:34` |
 | 4 | VFS mounted | automatic |  | Timer running | Starts the 14 ms clock that drives game ticks and timed callbacks. The start function reports success from here. | `ret = 1` | `tb_StartTimer` | `main_InitRuntime.c:35` |
-| 5 | Timer running | shutdown |  | Timer stopped | Client exit begins by stopping the game clock so nothing ticks during teardown. |  | `tb_ShutdownTimer` | `main_ShutdownClientSubsystems.c:16` |
-| 6 | Timer stopped | automatic |  | VFS closed | The game files are closed, with a warning about any file that was left open. |  | `vfs_exit` | `main_ShutdownClientSubsystems.c:17` |
-| 7 | VFS closed | automatic |  | Error context stack freed | Releases the error context stack, which must be empty at this point. |  | `tr_FreeStartupBuffer` | `main_ShutdownClientSubsystems.c:18` |
-| 8 | Error context stack freed | automatic |  | Allocator shut down | Reports memory that the game never freed and releases it together with the allocator tables. |  | `m_ShutdownAllocator` | `main_ShutdownClientSubsystems.c:19` |
-| 9 | Allocator shut down | automatic |  | Error handler closed | The logs get their closing line and the error handler stops. |  | `ShutdownClientLogAndErrorHandler` | `main_ShutdownClientSubsystems.c:20` |
-| 10 | Error handler closed | automatic |  | Video shut down | Releases the video subsystem as the last step before the process ends. |  | `ShutdownVideo` | `main_ShutdownClientSubsystems.c:21` |
+| 5 | Timer running | shutdown |  | Timer stopped | Client exit begins by stopping the game clock so nothing ticks during teardown. |  | `tb_ShutdownTimer` | `main_ShutdownClientSubsystems.c:17` |
+| 6 | Timer stopped | automatic |  | VFS closed | The game files are closed, with a warning about any file that was left open. |  | `vfs_exit` | `main_ShutdownClientSubsystems.c:18` |
+| 7 | VFS closed | automatic |  | Error context stack freed | Releases the error context stack, which must be empty at this point. |  | `tr_FreeStartupBuffer` | `main_ShutdownClientSubsystems.c:19` |
+| 8 | Error context stack freed | automatic |  | Allocator shut down | Reports memory that the game never freed and releases it together with the allocator tables. |  | `m_ShutdownAllocator` | `main_ShutdownClientSubsystems.c:20` |
+| 9 | Allocator shut down | automatic |  | Error handler closed | The logs get their closing line and the error handler stops. |  | `ShutdownClientLogAndErrorHandler` | `main_ShutdownClientSubsystems.c:21` |
+| 10 | Error handler closed | automatic |  | Video shut down | Releases the video subsystem as the last step before the process ends. |  | `ShutdownVideo` | `main_ShutdownClientSubsystems.c:22` |
 
 ## Events
 

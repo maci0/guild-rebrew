@@ -509,7 +509,7 @@
       ],
       "returns": "1",
       "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
-      "src": "gm_HandleMsg01DebitWealth.c:26"
+      "src": "gm_HandleMsg01DebitWealth.c:28"
     },
     {
       "from": "op-01",
@@ -520,7 +520,7 @@
       ],
       "returns": "0x400",
       "doc": "The event does not fit this entity and is declined with code 0x400. It only happens when the entity does not hold office 0x0e (Amt byte +0x166).",
-      "src": "gm_HandleMsg01DebitWealth.c:29"
+      "src": "gm_HandleMsg01DebitWealth.c:31"
     },
     {
       "from": "op-01",
@@ -534,7 +534,7 @@
       ],
       "returns": "0",
       "doc": "The event happens. The entity receives (rand(3) + 2) percent of its wealth, 2 to 4 percent, from nowhere (source -1). The entity is told by a message.",
-      "src": "gm_HandleMsg01DebitWealth.c:37"
+      "src": "gm_HandleMsg01DebitWealth.c:39"
     },
     {
       "from": "route",
@@ -552,7 +552,7 @@
       ],
       "returns": "1",
       "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
-      "src": "gm_HandleMsg02PayOfficeHolder.c:38"
+      "src": "gm_HandleMsg02PayOfficeHolder.c:40"
     },
     {
       "from": "op-02",
@@ -563,7 +563,7 @@
       ],
       "returns": "0x400",
       "doc": "The event does not fit this entity and is declined with code 0x400. It only happens when the entity holds an office of group 1 to 6 and a person of kind 3 or 4 holds a rank 3 office of that group.",
-      "src": "gm_HandleMsg02PayOfficeHolder.c:41"
+      "src": "gm_HandleMsg02PayOfficeHolder.c:43"
     },
     {
       "from": "op-02",
@@ -579,7 +579,7 @@
       ],
       "returns": "0",
       "doc": "The event happens. The rank 3 office holder of the entity's office group pays the entity (rand(4) + 2) percent of the holder's wealth. The entity is told by a message.",
-      "src": "gm_HandleMsg02PayOfficeHolder.c:91"
+      "src": "gm_HandleMsg02PayOfficeHolder.c:93"
     },
     {
       "from": "route",
@@ -597,7 +597,7 @@
       ],
       "returns": "1",
       "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
-      "src": "gm_HandleMsg03DebitWealth.c:25"
+      "src": "gm_HandleMsg03DebitWealth.c:27"
     },
     {
       "from": "op-03",
@@ -608,7 +608,7 @@
       ],
       "returns": "0x400",
       "doc": "The event does not fit this entity and is declined with code 0x400. It only happens when the entity does not hold office 0x0e.",
-      "src": "gm_HandleMsg03DebitWealth.c:28"
+      "src": "gm_HandleMsg03DebitWealth.c:30"
     },
     {
       "from": "op-03",
@@ -622,7 +622,7 @@
       ],
       "returns": "0",
       "doc": "The event happens. The entity receives (rand(3) + 1) percent of its wealth, 1 to 3 percent, from nowhere (source -1); the 1 is the double dbl_1_0_alt at GoldTL 0x006629c8. The entity is told by a message.",
-      "src": "gm_HandleMsg03DebitWealth.c:36"
+      "src": "gm_HandleMsg03DebitWealth.c:38"
     },
     {
       "from": "route",
@@ -640,7 +640,7 @@
       ],
       "returns": "1",
       "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
-      "src": "gm_HandleMsg04DebitWealth.c:23"
+      "src": "gm_HandleMsg04DebitWealth.c:25"
     },
     {
       "from": "op-04",
@@ -651,7 +651,7 @@
       ],
       "returns": "0x400",
       "doc": "The event does not fit this entity and is declined with code 0x400. It only happens when the entity's occupation is not in stat range 7 (gm_MapEntityStatRange).",
-      "src": "gm_HandleMsg04DebitWealth.c:26"
+      "src": "gm_HandleMsg04DebitWealth.c:28"
     },
     {
       "from": "op-04",
@@ -665,7 +665,7 @@
       ],
       "returns": "0",
       "doc": "The event happens. The entity receives (rand(4) + 1) percent of its wealth, 1 to 4 percent, from nowhere (source -1). The entity is told by a message.",
-      "src": "gm_HandleMsg04DebitWealth.c:33"
+      "src": "gm_HandleMsg04DebitWealth.c:35"
     },
     {
       "from": "route",

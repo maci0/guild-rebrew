@@ -37,7 +37,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not initialised | init |  | Ready | The maximum shadow texture size is capped by the device limit at 0xfe7998 and the minimum by the maximum. A buffer of 48 bytes per grid cell and one of 600 bytes per 16 cells are allocated, colour factors reset to 1 and the texture cache created. | `cells = grid * grid` | `m_alloc` `d3s_CreateCache` | `0x0045ad70` |
-| 1 | Ready | shutdown |  | Not initialised | Both buffers and the texture cache are freed, the limits zeroed, and the software shadow mesh destroyed if one exists. | `cells = 0`<br>`has_mesh = 0` | `m_FreeTracked` `d3s_FreeCache` `d3sm_Destroy` | `d3_shadow_textures.c:226` |
+| 1 | Ready | shutdown |  | Not initialised | Both buffers and the texture cache are freed, the limits zeroed, and the software shadow mesh destroyed if one exists. | `cells = 0`<br>`has_mesh = 0` | `m_FreeTracked` `d3s_FreeCache` `d3sm_Destroy` | `d3_shadow_textures.c:227` |
 
 ## Events
 

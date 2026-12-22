@@ -59,18 +59,18 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not called | open |  | Player or computer? | A character starts a blackmail. | `ret = 0x20` |  | `d2_RunErpressungDialog.c:105` |
-| 1 | Player or computer? | automatic | `!is_player` | Computer attempt | The character is computer controlled. |  | `gm_LookupEntityRecordById` | `d2_RunErpressungDialog.c:106` |
-| 2 | Player or computer? | automatic |  | Victim list shown | The player sees who can be blackmailed. |  | `d2_LoadForm` `gm_CollectEntityCrimesByGroup` `d2_BuildPersonStatusDesc` `d2_DrawPersonCard` | `d2_RunErpressungDialog.c:137` |
-| 3 | Computer attempt | automatic | `!target_ok` | Returned 0x60 | The person to be blackmailed does not exist, so the computer character's attempt ends at once. | `ret = 0x60` |  | `d2_RunErpressungDialog.c:108` |
-| 4 | Computer attempt | automatic | `ai_roll_ok` | Returned 0x10 | Enough evidence: action 0x45, HE_ERPRESSUNG (blackmail), is requested with the current game time. The dialog also computes now + 96 hours with gm_AddTime but never uses it; the 96-hour wait comes from the action's start handler he_StartDuellChallenge (he_StartDuellChallenge.c:66). | `ret = 0x10` | `gs_CollectEvidenceForTarget` `gm_RandomMod` `gm_AddTime` `cm_SendCopyEntityData` | `d2_RunErpressungDialog.c:129` |
-| 5 | Computer attempt | automatic |  | Returned 0x10 | Too little evidence: the attempt only costs 0x1a favour with the victim. | `ret = 0x10` | `cm_RequestCopyEntityData` | `d2_RunErpressungDialog.c:133` |
-| 6 | Victim list shown | click-person | `!can_act` | Victim list shown | The player lacks the 2 action points; nothing happens. |  |  | `d2_RunErpressungDialog.c:184` |
-| 7 | Victim list shown | click-person | `victim_immune` | Victim list shown | This person cannot be blackmailed right now; text 0x1d52. |  | `d2_ShowModalMessageBox` | `d2_RunErpressungDialog.c:186` |
-| 8 | Victim list shown | click-person | `evidence < 3` | Victim list shown | Fewer than three pieces of evidence are not enough; a message says so. |  | `d2_ShowModalMessageBox` | `d2_RunErpressungDialog.c:190` |
-| 9 | Victim list shown | click-person | `deal_closed` | Returned 0x20 or 0x92 | The blackmail is carried out and the list closes. | `ret = 0x92` | `gm_HandleErpressung` | `d2_RunErpressungDialog.c:194` |
-| 10 | Victim list shown | click-person |  | Victim list shown | The attempt was made but the handler asks to keep the list open. | `ret = 0x92` | `gm_HandleErpressung` | `d2_RunErpressungDialog.c:197` |
-| 11 | Victim list shown | right-click |  | Returned 0x20 or 0x92 | The player right clicks, which dismisses the dialog. |  |  | `d2_RunErpressungDialog.c:204` |
+| 0 | Not called | open |  | Player or computer? | A character starts a blackmail. | `ret = 0x20` |  | `d2_RunErpressungDialog.c:107` |
+| 1 | Player or computer? | automatic | `!is_player` | Computer attempt | The character is computer controlled. |  | `gm_LookupEntityRecordById` | `d2_RunErpressungDialog.c:108` |
+| 2 | Player or computer? | automatic |  | Victim list shown | The player sees who can be blackmailed. |  | `d2_LoadForm` `gm_CollectEntityCrimesByGroup` `d2_BuildPersonStatusDesc` `d2_DrawPersonCard` | `d2_RunErpressungDialog.c:139` |
+| 3 | Computer attempt | automatic | `!target_ok` | Returned 0x60 | The person to be blackmailed does not exist, so the computer character's attempt ends at once. | `ret = 0x60` |  | `d2_RunErpressungDialog.c:110` |
+| 4 | Computer attempt | automatic | `ai_roll_ok` | Returned 0x10 | Enough evidence: action 0x45, HE_ERPRESSUNG (blackmail), is requested with the current game time. The dialog also computes now + 96 hours with gm_AddTime but never uses it; the 96-hour wait comes from the action's start handler he_StartDuellChallenge (he_StartDuellChallenge.c:66). | `ret = 0x10` | `gs_CollectEvidenceForTarget` `gm_RandomMod` `gm_AddTime` `cm_SendCopyEntityData` | `d2_RunErpressungDialog.c:131` |
+| 5 | Computer attempt | automatic |  | Returned 0x10 | Too little evidence: the attempt only costs 0x1a favour with the victim. | `ret = 0x10` | `cm_RequestCopyEntityData` | `d2_RunErpressungDialog.c:135` |
+| 6 | Victim list shown | click-person | `!can_act` | Victim list shown | The player lacks the 2 action points; nothing happens. |  |  | `d2_RunErpressungDialog.c:186` |
+| 7 | Victim list shown | click-person | `victim_immune` | Victim list shown | This person cannot be blackmailed right now; text 0x1d52. |  | `d2_ShowModalMessageBox` | `d2_RunErpressungDialog.c:188` |
+| 8 | Victim list shown | click-person | `evidence < 3` | Victim list shown | Fewer than three pieces of evidence are not enough; a message says so. |  | `d2_ShowModalMessageBox` | `d2_RunErpressungDialog.c:192` |
+| 9 | Victim list shown | click-person | `deal_closed` | Returned 0x20 or 0x92 | The blackmail is carried out and the list closes. | `ret = 0x92` | `gm_HandleErpressung` | `d2_RunErpressungDialog.c:196` |
+| 10 | Victim list shown | click-person |  | Victim list shown | The attempt was made but the handler asks to keep the list open. | `ret = 0x92` | `gm_HandleErpressung` | `d2_RunErpressungDialog.c:199` |
+| 11 | Victim list shown | right-click |  | Returned 0x20 or 0x92 | The player right clicks, which dismisses the dialog. |  |  | `d2_RunErpressungDialog.c:206` |
 
 ## Events
 

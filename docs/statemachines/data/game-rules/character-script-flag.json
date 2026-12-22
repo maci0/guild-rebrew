@@ -246,7 +246,7 @@
         "ahm_ResetEntityState"
       ],
       "doc": "A new master starts out running the business. ahm_ResetEntityState clears the word block again, sets +0x1c0 to -1 and sets bit 0 for kind 1 or 2 slots with the master byte.",
-      "src": "alchemistry_logic.c:102"
+      "src": "alchemistry_logic.c:103"
     },
     {
       "from": "*",
@@ -339,7 +339,7 @@
         "flag = 0"
       ],
       "doc": "When a dynasty takes over the building, the character found for it loses its role byte +0x165 and stops running the business; for building classes 5 and 9 its +0x16c link is also cleared.",
-      "src": "spiel.c:3770"
+      "src": "spiel.c:3772"
     },
     {
       "from": "clear",

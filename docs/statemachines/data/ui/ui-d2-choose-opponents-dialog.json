@@ -87,7 +87,7 @@
     "d2_SetValueGaugeStepLabels"
    ],
    "doc": "The game calls the function, which starts this dialog.",
-   "src": "d2_RunChooseOpponentsDialog.c:70"
+   "src": "d2_RunChooseOpponentsDialog.c:71"
   },
   {
    "from": "open",
@@ -101,7 +101,7 @@
     "d2_DestroyForm"
    ],
    "doc": "The player confirms the opponent settings.",
-   "src": "d2_RunChooseOpponentsDialog.c:91"
+   "src": "d2_RunChooseOpponentsDialog.c:92"
   },
   {
    "from": "open",
@@ -115,7 +115,7 @@
     "d2_DestroyForm"
    ],
    "doc": "The player presses Esc to leave the dialog.",
-   "src": "d2_RunChooseOpponentsDialog.c:90"
+   "src": "d2_RunChooseOpponentsDialog.c:91"
   },
   {
    "from": "open",
@@ -129,7 +129,7 @@
     "d2_DestroyForm"
    ],
    "doc": "The player right clicks, which dismisses the dialog.",
-   "src": "d2_RunChooseOpponentsDialog.c:90"
+   "src": "d2_RunChooseOpponentsDialog.c:91"
   }
  ],
  "notes": [

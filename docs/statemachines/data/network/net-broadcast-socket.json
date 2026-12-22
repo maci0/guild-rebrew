@@ -62,12 +62,12 @@
     {
       "id": "send",
       "label": "nt_SendBroadcast(buf, len)",
-      "doc": "he_BroadcastLeaderboard sends a header record and one record per ranked dynasty (he_BroadcastLeaderboard.c:62)."
+      "doc": "he_BroadcastLeaderboard sends a header record and one record per ranked dynasty (he_BroadcastLeaderboard.c:64)."
     },
     {
       "id": "close",
       "label": "nt_CloseBroadcastSocket()",
-      "doc": "Called at game shutdown (gm_ShutdownGameRuntime.c:139)."
+      "doc": "Called at game shutdown (gm_ShutdownGameRuntime.c:141)."
     }
   ],
   "initial": "closed",

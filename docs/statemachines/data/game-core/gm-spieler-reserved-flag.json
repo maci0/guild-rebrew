@@ -127,7 +127,7 @@
         "reserved = 0"
       ],
       "doc": "The whole flag word is cleared.",
-      "src": "spiel.c:5644"
+      "src": "spiel.c:5647"
     },
     {
       "from": "unreserved",

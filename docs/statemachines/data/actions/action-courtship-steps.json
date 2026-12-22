@@ -99,7 +99,7 @@
         "steps_done = 0",
         "steps_required = calc_steps"
       ],
-      "src": "he_StartCourtship.c:63",
+      "src": "he_StartCourtship.c:65",
       "doc": "A new courtship starts with zero completed steps and the number of steps the target demands. Only the success path of he_StartCourtship writes the counters; the early returns (missing record, same gender, an existing courtship of the target) leave them unset."
     },
     {

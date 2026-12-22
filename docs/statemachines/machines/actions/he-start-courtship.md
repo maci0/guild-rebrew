@@ -45,10 +45,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Record filled, action_state 0 | create | `!host` | 0 Seeded, no decision | This side does not own the decision for the action, so it only keeps the seeded defaults. |  |  | `he_StartCourtship.c:25` |
-| 1 | Record filled, action_state 0 | create | `!valid_pair` | -1 Cancel requested | A partner is missing or both have the same gender, so no courtship is possible. | `requested_state = -1` | `gm_LookupEntityRecordById` `gm_AddTime` `cm_SendSetHE` | `he_StartCourtship.c:30` |
-| 2 | Record filled, action_state 0 | create | `suitor_is_courted` | -1 Cancel requested | The suitor is already being courted by someone else, so the new courtship is refused. The spouse fields were already cleared at lines 36 to 49. | `requested_state = -1` | `gm_LookupEntityRecordById` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldDelta` `cm_RequestChangeAttribute` `he_StartHandlungSearch` `he_fn_Handlung` `gm_AddTime` `cm_SendSetHE` | `he_StartCourtship.c:52` |
-| 3 | Record filled, action_state 0 | create |  | 0 Requested: courtship running | The pair is valid: old spouse links are cleared and the courtship begins. | `requested_state = 0` | `gm_LookupEntityRecordById` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldDelta` `cm_RequestChangeAttribute` `he_StartHandlungSearch` `he_fn_Handlung` `gm_AddTime` `gm_CalcWerbungSteps` `he_RollTripletEventScores` `cm_SendSetHE` | `he_StartCourtship.c:59` |
+| 0 | Record filled, action_state 0 | create | `!host` | 0 Seeded, no decision | This side does not own the decision for the action, so it only keeps the seeded defaults. |  |  | `he_StartCourtship.c:27` |
+| 1 | Record filled, action_state 0 | create | `!valid_pair` | -1 Cancel requested | A partner is missing or both have the same gender, so no courtship is possible. | `requested_state = -1` | `gm_LookupEntityRecordById` `gm_AddTime` `cm_SendSetHE` | `he_StartCourtship.c:32` |
+| 2 | Record filled, action_state 0 | create | `suitor_is_courted` | -1 Cancel requested | The suitor is already being courted by someone else, so the new courtship is refused. The spouse fields were already cleared at lines 36 to 49. | `requested_state = -1` | `gm_LookupEntityRecordById` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldDelta` `cm_RequestChangeAttribute` `he_StartHandlungSearch` `he_fn_Handlung` `gm_AddTime` `cm_SendSetHE` | `he_StartCourtship.c:54` |
+| 3 | Record filled, action_state 0 | create |  | 0 Requested: courtship running | The pair is valid: old spouse links are cleared and the courtship begins. | `requested_state = 0` | `gm_LookupEntityRecordById` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldDelta` `cm_RequestChangeAttribute` `he_StartHandlungSearch` `he_fn_Handlung` `gm_AddTime` `gm_CalcWerbungSteps` `he_RollTripletEventScores` `cm_SendSetHE` | `he_StartCourtship.c:61` |
 
 ## Events
 

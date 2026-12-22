@@ -128,7 +128,7 @@
         "gm_AddTime"
       ],
       "doc": "For each worker with a home building (+0x16c): cancel its actions and walk it there (tag str_Getier). Next call at now + 2 hours and 0 to 29 minutes.",
-      "src": "he_RunGetier.c:67"
+      "src": "he_RunGetier.c:69"
     },
     {
       "from": "s1",
@@ -136,7 +136,7 @@
       "event": "tick",
       "guard": "!due",
       "doc": "The catching delay has not passed yet.",
-      "src": "he_RunGetier.c:90"
+      "src": "he_RunGetier.c:92"
     },
     {
       "from": "s1",
@@ -147,7 +147,7 @@
         "gm_StartFilteredEntitySearch"
       ],
       "doc": "The home building no longer exists, so the catch is dropped and the action ends.",
-      "src": "he_RunGetier.c:95"
+      "src": "he_RunGetier.c:97"
     },
     {
       "from": "s1",
@@ -159,7 +159,7 @@
         "gm_FindBuildingPrimarySlot"
       ],
       "doc": "The building has no storage object for the catch, so nothing is delivered and the action ends.",
-      "src": "he_RunGetier.c:103"
+      "src": "he_RunGetier.c:105"
     },
     {
       "from": "s1",
@@ -179,7 +179,7 @@
         "he_MessageBoxQuickjump"
       ],
       "doc": "The catch is brought into the building's storage and the owner is told. cm_SendSellObjekt(object, -1, goods at +0xae, quantity, town, 0), then the message when notify holds.",
-      "src": "he_RunGetier.c:134"
+      "src": "he_RunGetier.c:136"
     },
     {
       "from": "ending",
@@ -191,25 +191,25 @@
         "he_FreeAction"
       ],
       "doc": "Release every listed worker from the action slot, then free.",
-      "src": "he_RunGetier.c:84"
+      "src": "he_RunGetier.c:86"
     },
     {
       "from": "s0",
       "to": "ending",
       "event": "cancel",
       "doc": "The hunt is called off before the workers set out. Other code writes -1 or -2.",
-      "src": "he_RunGetier.c:71"
+      "src": "he_RunGetier.c:73"
     },
     {
       "from": "s1",
       "to": "ending",
       "event": "cancel",
       "doc": "The hunt is called off while the workers are out, so there is no catch. Other code writes -1 or -2.",
-      "src": "he_RunGetier.c:71"
+      "src": "he_RunGetier.c:73"
     }
   ],
   "notes": [
-    "The jump target object is looked up with gm_QueryEntities(list, 1, 0, 0xdd), falling back to gm_FindBuildingPrimarySlot. When it is found the message box gets -1 as the second jump id; when it is null the native code at 0x560c80 still reads its +2 field (comment at he_RunGetier.c:137).",
+    "The jump target object is looked up with gm_QueryEntities(list, 1, 0, 0xdd), falling back to gm_FindBuildingPrimarySlot. When it is found the message box gets -1 as the second jump id; when it is null the native code at 0x560c80 still reads its +2 field (comment at he_RunGetier.c:139).",
     "GOLD has no he_RunGetier entry in functions.tsv; GOLDDETL 0x00546b90 and GOLDTL 0x005609c0 are RELOC."
   ]
 }

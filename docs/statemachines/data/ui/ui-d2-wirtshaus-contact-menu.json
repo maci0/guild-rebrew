@@ -123,14 +123,14 @@
         "d2_ShowWirtshausDialog"
       ],
       "doc": "The player clicked contact_WUERFELSPIEL (dice game) while it is offered, so the game opens d2_ShowWirtshausDialog on top of the room view.",
-      "src": "d2_RunWirtshausContactMenu.c:65"
+      "src": "d2_RunWirtshausContactMenu.c:68"
     },
     {
       "from": "in-wuerfel",
       "to": "idle",
       "event": "returned",
       "doc": "That screen has closed and the room hotspots react to clicks again.",
-      "src": "d2_RunWirtshausContactMenu.c:65"
+      "src": "d2_RunWirtshausContactMenu.c:68"
     },
     {
       "from": "idle",
@@ -143,14 +143,14 @@
         "d2_OpenStammtischDialog"
       ],
       "doc": "The player clicked contact_STAMMTISCH (regulars table) while it is offered, so the game opens d2_OpenStammtischDialog on top of the room view.",
-      "src": "d2_RunWirtshausContactMenu.c:68"
+      "src": "d2_RunWirtshausContactMenu.c:71"
     },
     {
       "from": "in-stammtisch",
       "to": "idle",
       "event": "returned",
       "doc": "That screen has closed and the room hotspots react to clicks again.",
-      "src": "d2_RunWirtshausContactMenu.c:68"
+      "src": "d2_RunWirtshausContactMenu.c:71"
     },
     {
       "from": "idle",
@@ -163,14 +163,14 @@
         "d2_OpenDunkleEcke"
       ],
       "doc": "The player clicked ob_DUNKLE_ECKE (dark corner) while it is offered, so the game opens d2_OpenDunkleEcke on top of the room view.",
-      "src": "d2_RunWirtshausContactMenu.c:71"
+      "src": "d2_RunWirtshausContactMenu.c:74"
     },
     {
       "from": "in-ecke",
       "to": "idle",
       "event": "returned",
       "doc": "That screen has closed and the room hotspots react to clicks again.",
-      "src": "d2_RunWirtshausContactMenu.c:71"
+      "src": "d2_RunWirtshausContactMenu.c:74"
     },
     {
       "from": "idle",
@@ -184,21 +184,21 @@
         "d2_OpenDunkleEcke"
       ],
       "doc": "The player clicked debug key scancode 0x17 while it is offered, so the game opens d2_OpenDunkleEcke on top of the room view.",
-      "src": "d2_RunWirtshausContactMenu.c:130"
+      "src": "d2_RunWirtshausContactMenu.c:133"
     },
     {
       "from": "in-key17",
       "to": "idle",
       "event": "returned",
       "doc": "That screen has closed and the room hotspots react to clicks again.",
-      "src": "d2_RunWirtshausContactMenu.c:130"
+      "src": "d2_RunWirtshausContactMenu.c:133"
     },
     {
       "from": "idle",
       "to": "closed",
       "event": "exit",
       "doc": "The frame loop reports that the room view is finished, for example because the player walked out or another screen took over.",
-      "src": "d2_RunWirtshausContactMenu.c:58"
+      "src": "d2_RunWirtshausContactMenu.c:61"
     },
     {
       "from": "idle",
@@ -212,7 +212,7 @@
         "cm_SendCopyEntityData"
       ],
       "doc": "Developer hotkey: with debug keys enabled it starts action 0x74 between the player and the tavern target without any dialog. Action 0x74 is the evidence hunt bought at the Dunkle Ecke (dark corner), see actions/action-dunkle-ecke.",
-      "src": "d2_RunWirtshausContactMenu.c:75"
+      "src": "d2_RunWirtshausContactMenu.c:78"
     }
   ],
   "notes": [

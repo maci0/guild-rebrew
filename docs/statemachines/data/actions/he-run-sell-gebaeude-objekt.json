@@ -111,7 +111,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_StartSellGebaeudeObjekt.c:27",
+      "src": "he_StartSellGebaeudeObjekt.c:30",
       "doc": "The building to upgrade no longer exists, so the order is dropped right away."
     },
     {
@@ -126,7 +126,7 @@
         "cm_RequestChangeBits"
       ],
       "doc": "The building is marked as busy with a room upgrade. The building id is stored in f_10 and bit 0x80 set unless it is already set.",
-      "src": "he_StartSellGebaeudeObjekt.c:35"
+      "src": "he_StartSellGebaeudeObjekt.c:38"
     },
     {
       "from": "*",

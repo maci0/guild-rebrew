@@ -51,7 +51,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Not evaluated |  | initial | The callback has not been evaluated for this entity in the current AI turn. |  |
 | Rejected (returns 0) |  | normal | The method is not a candidate this turn. |  |
-| Flag 0x20 clear? |  | choice | Mask 0x20 at +0x1cc marks that the actor has already paid homage: ai_RunEhrerbietung.c:17 sets it through cm_RequestChangeBits. No code that clears it was found by grep. |  |
+| Flag 0x20 clear? |  | choice | Mask 0x20 at +0x1cc marks that the actor has already paid homage: ai_RunEhrerbietung.c:18 sets it through cm_RequestChangeBits. No code that clears it was found by grep. |  |
 | 2 action points? |  | choice | Paying homage costs at least 2 action points (+0x194). |  |
 | Parent 0 or 0x47? |  | choice | The method serves only itself (0x47) and the top-level loop. |  |
 | Top-level, has stat 0xe, not kind 3? |  | choice | The actor needs skill 0xe and must not be entity kind 3 (the meaning of kind 3 is not established; such entities have no residence and use flag bits at +0x1e8 instead). |  |

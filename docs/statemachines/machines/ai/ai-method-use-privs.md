@@ -58,16 +58,16 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not evaluated | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `ai_StartUsePrivs.c:25` |
-| 1 | Rejected (returns 0) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `ai_StartUsePrivs.c:25` |
-| 2 | Selected (returns 0x2d) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `ai_StartUsePrivs.c:25` |
-| 3 | Executed | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `ai_StartUsePrivs.c:25` |
-| 4 | Run failed (returns 0) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `ai_StartUsePrivs.c:25` |
+| 0 | Not evaluated | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `ai_StartUsePrivs.c:26` |
+| 1 | Rejected (returns 0) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `ai_StartUsePrivs.c:26` |
+| 2 | Selected (returns 0x2d) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `ai_StartUsePrivs.c:26` |
+| 3 | Executed | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `ai_StartUsePrivs.c:26` |
+| 4 | Run failed (returns 0) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `ai_StartUsePrivs.c:26` |
 | 5 | Selected (returns 0x2d) | run |  | ai_DispatchPrivilege | The decision loop executes the stored method for the entity. |  |  | `ai_RunUsePrivs.c:5` |
-| 6 | Top-level call? | automatic | `action_kind != 0 \|\| busy != 0` | Rejected (returns 0) | Only the top-level decision loop may start this method. A nested request from another method is refused. | returns `0` |  | `ai_StartUsePrivs.c:30` |
-| 7 | Top-level call? | automatic |  | Select privilege and target | The call is top-level, so the actor looks for a privilege it holds and a target for it. |  |  | `ai_StartUsePrivs.c:36` |
-| 8 | Select privilege and target | automatic | `!target_ok` | Rejected (returns 0) | The actor holds no usable privilege or no target fits, so the method is dropped. | returns `0` | `ai_SelectPrivTarget` | `ai_StartUsePrivs.c:40` |
-| 9 | Select privilege and target | automatic |  | Selected (returns 0x2d) | Both 0x18 byte records are copied to the outputs. | `ret = 0x2d`<br>returns `0x2d` | `ai_SelectPrivTarget` | `ai_StartUsePrivs.c:44` |
+| 6 | Top-level call? | automatic | `action_kind != 0 \|\| busy != 0` | Rejected (returns 0) | Only the top-level decision loop may start this method. A nested request from another method is refused. | returns `0` |  | `ai_StartUsePrivs.c:31` |
+| 7 | Top-level call? | automatic |  | Select privilege and target | The call is top-level, so the actor looks for a privilege it holds and a target for it. |  |  | `ai_StartUsePrivs.c:37` |
+| 8 | Select privilege and target | automatic | `!target_ok` | Rejected (returns 0) | The actor holds no usable privilege or no target fits, so the method is dropped. | returns `0` | `ai_SelectPrivTarget` | `ai_StartUsePrivs.c:41` |
+| 9 | Select privilege and target | automatic |  | Selected (returns 0x2d) | Both 0x18 byte records are copied to the outputs. | `ret = 0x2d`<br>returns `0x2d` | `ai_SelectPrivTarget` | `ai_StartUsePrivs.c:45` |
 | 10 | ai_DispatchPrivilege | automatic | `dispatch_ok` | Executed | The privilege was carried out. The method counts as executed. | `run_ret = 0x2d`<br>returns `0x2d` | `ai_DispatchPrivilege` | `ai_RunUsePrivs.c:7` |
 | 11 | ai_DispatchPrivilege | automatic |  | Run failed (returns 0) | The dispatcher refused the stored request, so nothing happens. | returns `0` | `ai_DispatchPrivilege` | `ai_RunUsePrivs.c:7` |
 

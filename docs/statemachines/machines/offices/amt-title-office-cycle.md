@@ -86,7 +86,7 @@ stateDiagram-v2
 | `amt_VacateSpecialOffice` | C source | RELOC | GOLDTL `0x004ad630` | [`amt_VacateSpecialOffice.c`](../../../../src/Develop/DieGildeAddOn/game/amt_VacateSpecialOffice.c) |
 | `amt_AssignSpecialOffices` | C source | RELOC | GOLDTL `0x004ad6a0` | [`amt_AssignSpecialOffices.c`](../../../../src/Develop/DieGildeAddOn/game/amt_AssignSpecialOffices.c) |
 | `amt_SetSpecialOfficeIndex` | C source | RELOC | GOLDTL `0x004ad2d0` | [`amt_SetSpecialOfficeIndex.c`](../../../../src/Develop/DieGildeAddOn/game/amt_SetSpecialOfficeIndex.c) |
-| `amt_GetSpecialOfficeId` | C source | EXACT | GOLDTL `0x004ad2b0` | [`amt_GetSpecialOfficeId.c`](../../../../src/Develop/DieGildeAddOn/game/amt_GetSpecialOfficeId.c) |
+| `amt_GetSpecialOfficeId` | C source | RELOC | GOLDTL `0x004ad2b0` | [`amt_GetSpecialOfficeId.c`](../../../../src/Develop/DieGildeAddOn/game/amt_GetSpecialOfficeId.c) |
 | `amt_SendSpecialOfficeSlot` | C source | RELOC | GOLDTL `0x004ad4d0` | [`amt_SendSpecialOfficeSlot.c`](../../../../src/Develop/DieGildeAddOn/game/amt_SendSpecialOfficeSlot.c) |
 | `amt_ScoreOfficeCandidate` | C source | RELOC | GOLDTL `0x004ad500` | [`amt_ScoreOfficeCandidate.c`](../../../../src/Develop/DieGildeAddOn/game/amt_ScoreOfficeCandidate.c) |
 | `amt_GetOfficeOverlord` | C source | RELOC | GOLDTL `0x004e9110` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |

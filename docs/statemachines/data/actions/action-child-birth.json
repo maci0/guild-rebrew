@@ -154,7 +154,7 @@
       "from": "*",
       "to": "sm1",
       "event": "abort",
-      "src": "command.c:5575",
+      "src": "command.c:5576",
       "doc": "Another part of the game cancels this action. The handler sees the cancel value on its next dispatch."
     },
     {

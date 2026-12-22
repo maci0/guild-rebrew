@@ -171,7 +171,7 @@
         "cm_SendChainRecordLookup"
       ],
       "doc": "Binds the worker to the action, sends the plant claim (lookup mode 1) and stores the command id in +0xc0. Due time is now plus 1 second.",
-      "src": "he_StartErnten.c:47"
+      "src": "he_StartErnten.c:49"
     },
     {
       "from": "created",
@@ -189,7 +189,7 @@
         "he_FreeAction"
       ],
       "doc": "The worker cannot harvest this plant, so the job is dropped. The building, plant or worker is missing, the plant is already claimed (+0x10 != -1) or the worker's task_state is already 0x28. When the building exists but the plant is missing or claimed, a found worker is first released with he_AssignActionSlot(building, 0, worker, 0); a worker already busy with task 0x28 is left bound.",
-      "src": "he_StartErnten.c:65"
+      "src": "he_StartErnten.c:67"
     },
     {
       "from": "s0",

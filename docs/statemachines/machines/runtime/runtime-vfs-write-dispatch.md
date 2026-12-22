@@ -45,16 +45,16 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | write | `!stream_ok` | Idle | A null stream is rejected. SERVER builds log "vfs_fwrite(): stream == NULL". | `ret = -1`<br>`backend = 0` |  | `vfs.c:2566` |
-| 1 | Idle | write | `mode & 1` | Idle | The stream was opened for reading. SERVER builds log "vfs_fwrite(): stream is read-only". | `ret = -1`<br>`backend = 0` |  | `vfs.c:2572` |
-| 2 | Idle | write | `!has_handle && (mode & 0x20) == 0` | Idle | A file stream without a handle is rejected. | `ret = -1`<br>`backend = 0` |  | `vfs.c:2578` |
-| 3 | Idle | write | `total == 0 \|\| ((mode & 0x28) == 0x20 && room == 0)` | Idle | Nothing to write, or the raw memory buffer is full. | `ret = 0`<br>`backend = 0` |  | `vfs.c:2588` |
-| 4 | Idle | write | `!buf_ok` | Idle | No data was given, so nothing is written (null source). | `ret = -1`<br>`backend = 0` |  | `vfs.c:2592` |
-| 5 | Idle | write |  | Select back end | The request is in order; next the kind of file decides how it is written. |  |  | `vfs.c:2597` |
-| 6 | Select back end | automatic | `(mode & 0x28) == 0x28` | Idle | Compressed memory stream: the data is deflated into the buffer and added to the running CRC that the close call stores in the gzip trailer. | `backend = 1`<br>`ret = total` | `deflate` `crc32` | `vfs.c:2601` |
-| 7 | Select back end | automatic | `mode & 0x20` | Idle | Raw memory stream: bytes are copied into the buffer, at most as many as fit. | `backend = 2`<br>`ret = min(total, room)` |  | `vfs.c:2607` |
-| 8 | Select back end | automatic | `mode & 8` | Idle | The data is compressed by the gzip layer and written to a file on disk. | `backend = 4`<br>`ret = total` | `gzwrite` | `vfs.c:2657` |
-| 9 | Select back end | automatic |  | Idle | Plain C file. The result is the item count returned by fwrite. | `backend = 5`<br>`ret = total` | `fwrite` | `vfs.c:2660` |
+| 0 | Idle | write | `!stream_ok` | Idle | A null stream is rejected. SERVER builds log "vfs_fwrite(): stream == NULL". | `ret = -1`<br>`backend = 0` |  | `vfs.c:2570` |
+| 1 | Idle | write | `mode & 1` | Idle | The stream was opened for reading. SERVER builds log "vfs_fwrite(): stream is read-only". | `ret = -1`<br>`backend = 0` |  | `vfs.c:2576` |
+| 2 | Idle | write | `!has_handle && (mode & 0x20) == 0` | Idle | A file stream without a handle is rejected. | `ret = -1`<br>`backend = 0` |  | `vfs.c:2582` |
+| 3 | Idle | write | `total == 0 \|\| ((mode & 0x28) == 0x20 && room == 0)` | Idle | Nothing to write, or the raw memory buffer is full. | `ret = 0`<br>`backend = 0` |  | `vfs.c:2592` |
+| 4 | Idle | write | `!buf_ok` | Idle | No data was given, so nothing is written (null source). | `ret = -1`<br>`backend = 0` |  | `vfs.c:2596` |
+| 5 | Idle | write |  | Select back end | The request is in order; next the kind of file decides how it is written. |  |  | `vfs.c:2601` |
+| 6 | Select back end | automatic | `(mode & 0x28) == 0x28` | Idle | Compressed memory stream: the data is deflated into the buffer and added to the running CRC that the close call stores in the gzip trailer. | `backend = 1`<br>`ret = total` | `deflate` `crc32` | `vfs.c:2605` |
+| 7 | Select back end | automatic | `mode & 0x20` | Idle | Raw memory stream: bytes are copied into the buffer, at most as many as fit. | `backend = 2`<br>`ret = min(total, room)` |  | `vfs.c:2611` |
+| 8 | Select back end | automatic | `mode & 8` | Idle | The data is compressed by the gzip layer and written to a file on disk. | `backend = 4`<br>`ret = total` | `gzwrite` | `vfs.c:2661` |
+| 9 | Select back end | automatic |  | Idle | Plain C file. The result is the item count returned by fwrite. | `backend = 5`<br>`ret = total` | `fwrite` | `vfs.c:2664` |
 
 ## Events
 

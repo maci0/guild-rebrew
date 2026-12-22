@@ -116,7 +116,7 @@
         "gm_FindEntityActiveItem",
         "cm_RequestChangeAttribute"
       ],
-      "src": "cut_FinishBombThrow.c:31",
+      "src": "cut_FinishBombThrow.c:34",
       "doc": "The bomb is thrown and the host counts one less."
     },
     {
@@ -127,7 +127,7 @@
         "d3_SpawnBombObject",
         "sb_PlayVoice"
       ],
-      "src": "cut_FinishBombThrow.c:31",
+      "src": "cut_FinishBombThrow.c:34",
       "doc": "The bomb is thrown."
     }
   ],

@@ -37,9 +37,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 No button | refresh | `held` | Button for an item type | A held item type without a button takes the first free slot of the row. | `value = chosen`<br>`built = value != 0` | `d2_SetForm` `d2_AddWindowField` `d2_SetElementValue` `d2_GetControlValue` `d2_AddDisplayCounter` | `d2_UpdateTrainingRows.c:326` |
-| 1 | Button for an item type | refresh | `!held` | 0 No button | The unit no longer holds the type: destroy the button and clear the slot. | `value = 0`<br>`built = 0` | `gm_QueryEntities` `d2_DestroyElement` | `d2_UpdateTrainingRows.c:295` |
-| 2 | Button for an item type | refresh |  | Button for an item type | The unit still holds this item, so its button follows the amount. The range is set to 0..quantity and a nonzero value is reported. | `value = chosen`<br>`built = value != 0` | `d2_GetControlValue` `d2_SetElementValue` `d2_AddDisplayCounter` | `d2_UpdateTrainingRows.c:331` |
+| 0 | 0 No button | refresh | `held` | Button for an item type | A held item type without a button takes the first free slot of the row. | `value = chosen`<br>`built = value != 0` | `d2_SetForm` `d2_AddWindowField` `d2_SetElementValue` `d2_GetControlValue` `d2_AddDisplayCounter` | `d2_UpdateTrainingRows.c:327` |
+| 1 | Button for an item type | refresh | `!held` | 0 No button | The unit no longer holds the type: destroy the button and clear the slot. | `value = 0`<br>`built = 0` | `gm_QueryEntities` `d2_DestroyElement` | `d2_UpdateTrainingRows.c:296` |
+| 2 | Button for an item type | refresh |  | Button for an item type | The unit still holds this item, so its button follows the amount. The range is set to 0..quantity and a nonzero value is reported. | `value = chosen`<br>`built = value != 0` | `d2_GetControlValue` `d2_SetElementValue` `d2_AddDisplayCounter` | `d2_UpdateTrainingRows.c:332` |
 
 ## Events
 

@@ -94,7 +94,7 @@
         "ret = 0"
       ],
       "doc": "An essence command reaches its handler.",
-      "src": "alchemistry_logic.c:634"
+      "src": "alchemistry_logic.c:636"
     },
     {
       "from": "sw",
@@ -105,7 +105,7 @@
         "ret = 1"
       ],
       "doc": "Essence 0 is set. ahm_CalcResearchDuration uses it to shorten research by up to half.",
-      "src": "alchemistry_logic.c:637"
+      "src": "alchemistry_logic.c:639"
     },
     {
       "from": "sw",
@@ -116,7 +116,7 @@
         "ret = 1"
       ],
       "doc": "Essence 1 is set. ahm_GetRecipeBonus multiplies it with the recipe progress.",
-      "src": "alchemistry_logic.c:641"
+      "src": "alchemistry_logic.c:643"
     },
     {
       "from": "sw",
@@ -127,7 +127,7 @@
         "ret = 1"
       ],
       "doc": "Essence 2 is set. It decides how many of the six recipe slots may be used.",
-      "src": "alchemistry_logic.c:645"
+      "src": "alchemistry_logic.c:647"
     },
     {
       "from": "sw",
@@ -138,7 +138,7 @@
         "ret = 1"
       ],
       "doc": "Essence 3 is set. d2_RunDomizilSkillDialog multiplies it into the value bought (paid share times essence 3 times 0.75), and ahm_CalcWorkshopOutputScore adds its square.",
-      "src": "alchemistry_logic.c:649"
+      "src": "alchemistry_logic.c:651"
     },
     {
       "from": "sw",
@@ -147,7 +147,7 @@
         "ret = 0"
       ],
       "doc": "An index outside 0 to 3 is ignored.",
-      "src": "alchemistry_logic.c:652"
+      "src": "alchemistry_logic.c:654"
     }
   ],
   "notes": [

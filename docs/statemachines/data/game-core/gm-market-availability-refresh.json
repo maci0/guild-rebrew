@@ -179,6 +179,6 @@
   "notes": [
     "Only GOLD and the servers have a row for this function in functions.tsv.",
     "In the stocking pass the 0xff container of a found stall is used without a null test (spiel.c:1303).",
-    "The per slot flag at +4 is also read by gm_AllocRaum when it fills a new market stall (spiel.c:3932)."
+    "The per slot flag at +4 is also read by gm_AllocRaum when it fills a new market stall (spiel.c:3934)."
   ]
 }

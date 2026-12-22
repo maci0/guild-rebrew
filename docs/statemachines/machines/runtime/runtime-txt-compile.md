@@ -4,7 +4,7 @@ Generated from [`data/runtime/runtime-txt-compile.json`](../../data/runtime/runt
 
 [Atlas](../../README.md) / [runtime](README.md) / [All systems of the game](../app/game-systems.md) / [Runtime services overview](runtime-overview.md)
 
-txt_OpenText reads the text definition file of the selected language and follows its #include lines to the text source files. For each included file in turn it parses every text entry and its label, packs that file's strings into its own text bank and writes the bank as <file>.res; after the last file it writes, on request, a C header with the text ids. The engine start calls it once (main_OpenEngine.c:269). A fatal failure ends the function with 0, in most cases after a message box; some text errors only show a box and parsing goes on.
+txt_OpenText reads the text definition file of the selected language and follows its #include lines to the text source files. For each included file in turn it parses every text entry and its label, packs that file's strings into its own text bank and writes the bank as <file>.res; after the last file it writes, on request, a C header with the text ids. The engine start calls it once (main_OpenEngine.c:277). A fatal failure ends the function with 0, in most cases after a message box; some text errors only show a box and parsing goes on.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/runtime-txt-compile)
 

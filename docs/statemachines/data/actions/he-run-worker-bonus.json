@@ -83,7 +83,7 @@
       "from": "s0",
       "to": "neg",
       "event": "cancel",
-      "src": "he_RunWorkerBonus.c:38",
+      "src": "he_RunWorkerBonus.c:40",
       "doc": "The action is cancelled from outside before it finished its work."
     },
     {
@@ -93,7 +93,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunWorkerBonus.c:74",
+      "src": "he_RunWorkerBonus.c:76",
       "doc": "A cancelled action is dropped without doing anything more."
     },
     {
@@ -113,7 +113,7 @@
         "he_FreeAction"
       ],
       "doc": "Every worker of the business likes the paying house more, the more so the more was spent, and a human player gets a confirmation. step = (+0xac / gm_ConvertUnitsToAmount(1000, active town)) * 20. cm_RequestCopyEntityData(house id, worker id, step, 0) for each of the 768 slots whose +0x16c is the Gebaeude.",
-      "src": "he_RunWorkerBonus.c:43"
+      "src": "he_RunWorkerBonus.c:45"
     },
     {
       "from": "s0",
@@ -122,7 +122,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunWorkerBonus.c:74",
+      "src": "he_RunWorkerBonus.c:76",
       "doc": "The business no longer exists, so the feast has no effect."
     }
   ],

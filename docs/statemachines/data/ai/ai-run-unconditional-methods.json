@@ -231,7 +231,7 @@
       ],
       "returns": "0x47",
       "doc": "The character pays respect (Ehrerbietung) to a person: it gets bit 0x20 of flags_1cc, pays action points, and the person's favor rises by five times the points paid.",
-      "src": "ai_RunEhrerbietung.c:17"
+      "src": "ai_RunEhrerbietung.c:18"
     },
     {
       "from": "*",
@@ -242,7 +242,7 @@
       ],
       "returns": "0",
       "doc": "The person to honour no longer exists.",
-      "src": "ai_RunEhrerbietung.c:14",
+      "src": "ai_RunEhrerbietung.c:15",
       "calls": [
         "gm_LookupEntityRecordById"
       ]

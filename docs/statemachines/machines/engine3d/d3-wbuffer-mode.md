@@ -42,7 +42,7 @@ stateDiagram-v2
 | 0 | 0 Z-buffer | set | `device_ok && on` | 1 W-buffer | W-buffering is switched on at the device and remembered. | `wbuffer = 1` | `IDirect3DDevice::SetRenderState(7, 2)` | `d3_viewport_fog.c:97` |
 | 1 | 1 W-buffer | set | `device_ok && !on` | 0 Z-buffer | W-buffering is switched off at the device and the plain Z-buffer is used. | `wbuffer = 0` | `IDirect3DDevice::SetRenderState(7, 1)` | `d3_viewport_fog.c:98` |
 | 2 | any state | set |  | same state | Without a capable device, or when the request equals the remembered mode, nothing is sent and the flag stays. |  |  | `d3_viewport_fog.c:95` |
-| 3 | 1 W-buffer | device-reset |  | 0 Z-buffer | Gold: creating or releasing the render device clears the remembered mode, so the next request reaches the new device. | `wbuffer = 0` |  | `d3_d3d.c:1253` |
+| 3 | 1 W-buffer | device-reset |  | 0 Z-buffer | Gold: creating or releasing the render device clears the remembered mode, so the next request reaches the new device. | `wbuffer = 0` |  | `d3_d3d.c:1263` |
 
 ## Events
 
@@ -70,7 +70,7 @@ stateDiagram-v2
 
 ## Notes
 
-- Gold d3_SetZEnable also stores the render state value at 0x00fe79a0 (d3_d3d.c:1183) and logs a device error at line 0x2bb of d3d.c when the call fails.
-- Gold d3d_CreateRenderDevice clears 0x0063342d at its start (d3_d3d.c:652; SIZE_MISMATCH body, the store was checked in native at 0x00436174).
-- TL d2_OpenJournalBook (d2_OpenJournalBook.c:113) and Gold d2_OpenBook (d2_OpenBook.c:79) save the flag in book byte +0x272, switch W-buffering off while the book is open and turn it on again on close when it was on.
+- Gold d3_SetZEnable also stores the render state value at 0x00fe79a0 (d3_d3d.c:1193) and logs a device error at line 0x2bb of d3d.c when the call fails.
+- Gold d3d_CreateRenderDevice clears 0x0063342d at its start (d3_d3d.c:662; SIZE_MISMATCH body, the store was checked in native at 0x00436174).
+- TL d2_OpenJournalBook (d2_OpenJournalBook.c:115) and Gold d2_OpenBook (d2_OpenBook.c:79) save the flag in book byte +0x272, switch W-buffering off while the book is open and turn it on again on close when it was on.
 - The TL setter is named d3_SetFogEnabled in source, but it writes render state 7 (D3DRS_ZENABLE) and the flag it compares is d3_WBufferEnabled.

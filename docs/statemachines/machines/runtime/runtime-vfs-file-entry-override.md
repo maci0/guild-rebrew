@@ -77,9 +77,9 @@ stateDiagram-v2
 | 15 | Written by the game | add | `new_packed && new_archive < archive` | Archive member | A member of an archive that ranks before the kept archive number takes the entry back, and reads go to the archive again. | `date = new_date`<br>`archive = new_archive`<br>`replaced = 1` |  | `0x0042ea14` |
 | 16 | Written by the game | add | `!new_packed && new_archive < archive` | Loose file on disk | The written file kept the archive number of the member it replaced. A loose file offer with archive number 0 ranks before it and takes the entry, with its own date. | `date = new_date`<br>`archive = 0`<br>`replaced = 1` |  | `0x0042ea14` |
 | 17 | Written by the game | add |  | Written by the game | No scan result is newer than the highest date value and the archive number of the offer is not lower than the stored one, so the written file stays. | `replaced = 0` |  | `0x0042ea19` |
-| 18 | Loose file on disk | remove |  | Name unknown | The file is deleted from disk and from the directory table. | `replaced = 0` | `remove` | `vfs.c:1532` |
-| 19 | Written by the game | remove |  | Name unknown | A file the game wrote, such as a save game, is deleted again. | `replaced = 0` | `remove` | `vfs.c:1532` |
-| 20 | Archive member | remove |  | Archive member | Archive members cannot be deleted. The call reports failure. | `replaced = 0` |  | `vfs.c:1520` |
+| 18 | Loose file on disk | remove |  | Name unknown | The file is deleted from disk and from the directory table. | `replaced = 0` | `remove` | `vfs.c:1536` |
+| 19 | Written by the game | remove |  | Name unknown | A file the game wrote, such as a save game, is deleted again. | `replaced = 0` | `remove` | `vfs.c:1536` |
+| 20 | Archive member | remove |  | Archive member | Archive members cannot be deleted. The call reports failure. | `replaced = 0` |  | `vfs.c:1524` |
 
 ## Events
 
@@ -116,4 +116,4 @@ stateDiagram-v2
 - In the tie case the code clears source, zip position, entry count and archive number (0x0042ea2a). The model shows this as the switch to the loose file.
 - The model treats an add with date 0xffffffff (the add call inside vfs_Tfopen) as the open-write event.
 - vfs_Tfopen marks the entry as written (0x0043047b to 0x00430485) before it opens the file. If the open fails afterwards the entry keeps the date 0xffffffff.
-- vfs_RemoveFile also fails, returning 0 and keeping the entry, when the directory is not loaded (vfs.c:1522).
+- vfs_RemoveFile also fails, returning 0 and keeping the entry, when the directory is not loaded (vfs.c:1526).

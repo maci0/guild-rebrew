@@ -574,7 +574,7 @@
       ],
       "returns": "1",
       "doc": "The person named in the event no longer exists, so nothing happens and code 1 is reported.",
-      "src": "gm_HandleMsg30DamageWorker.c:37"
+      "src": "gm_HandleMsg30DamageWorker.c:39"
     },
     {
       "from": "op-30",
@@ -585,7 +585,7 @@
       ],
       "returns": "0x400",
       "doc": "The person holds an active special object 0x290, an item that protects against this misfortune, so the event is declined.",
-      "src": "gm_HandleMsg30DamageWorker.c:40"
+      "src": "gm_HandleMsg30DamageWorker.c:42"
     },
     {
       "from": "op-30",
@@ -596,7 +596,7 @@
       ],
       "returns": "0x400",
       "doc": "The event does not fit the situation and is declined. Required: The entity owns a workshop (category 1), a type 1 entity is bound to one randomly picked such building, and that entity has slot_name byte 1 above 0.",
-      "src": "gm_HandleMsg30DamageWorker.c:96"
+      "src": "gm_HandleMsg30DamageWorker.c:98"
     },
     {
       "from": "op-30",
@@ -611,7 +611,7 @@
       ],
       "returns": "0",
       "doc": "The event takes effect and the player is told. Lowers skill 1 of that worker by the whole skill when it is below a first rand(10) + 5 roll, else by a second roll.",
-      "src": "gm_HandleMsg30DamageWorker.c:73"
+      "src": "gm_HandleMsg30DamageWorker.c:75"
     },
     {
       "from": "route",
@@ -685,7 +685,7 @@
       ],
       "returns": "1",
       "doc": "The person named in the event no longer exists, so nothing happens and code 1 is reported.",
-      "src": "gm_HandleMsg33DeductBuildingGood.c:45"
+      "src": "gm_HandleMsg33DeductBuildingGood.c:47"
     },
     {
       "from": "op-33",
@@ -696,7 +696,7 @@
       ],
       "returns": "0x400",
       "doc": "The person holds an active special object 0x290, an item that protects against this misfortune, so the event is declined.",
-      "src": "gm_HandleMsg33DeductBuildingGood.c:48"
+      "src": "gm_HandleMsg33DeductBuildingGood.c:50"
     },
     {
       "from": "op-33",
@@ -707,7 +707,7 @@
       ],
       "returns": "0x400",
       "doc": "The event does not fit the situation and is declined. Required: gm_DeductRandomBuildingGood finds a category 1 or 2 building with a kind 0x2a object holding wares, and gm_StartFilteredEntitySearch then finds that building.",
-      "src": "gm_HandleMsg33DeductBuildingGood.c:49"
+      "src": "gm_HandleMsg33DeductBuildingGood.c:51"
     },
     {
       "from": "op-33",
@@ -723,7 +723,7 @@
       ],
       "returns": "0",
       "doc": "The event takes effect and the player is told. Shows a quick jump message box (0x603) that points at the building.",
-      "src": "gm_HandleMsg33DeductBuildingGood.c:54"
+      "src": "gm_HandleMsg33DeductBuildingGood.c:56"
     },
     {
       "from": "route",
@@ -884,7 +884,7 @@
       ],
       "returns": "1",
       "doc": "The person named in the event no longer exists, so nothing happens and code 1 is reported.",
-      "src": "gm_HandleMsg3bReduceSkill.c:26"
+      "src": "gm_HandleMsg3bReduceSkill.c:27"
     },
     {
       "from": "op-3b",
@@ -895,7 +895,7 @@
       ],
       "returns": "0x400",
       "doc": "The person holds an active special object 0x290, an item that protects against this misfortune, so the event is declined.",
-      "src": "gm_HandleMsg3bReduceSkill.c:30"
+      "src": "gm_HandleMsg3bReduceSkill.c:31"
     },
     {
       "from": "op-3b",
@@ -906,7 +906,7 @@
       ],
       "returns": "0x400",
       "doc": "The event does not fit the situation and is declined. Required: Skill byte +0x80 + rand(5) is above 0.",
-      "src": "gm_HandleMsg3bReduceSkill.c:33"
+      "src": "gm_HandleMsg3bReduceSkill.c:34"
     },
     {
       "from": "op-3b",
@@ -920,7 +920,7 @@
       ],
       "returns": "0",
       "doc": "The event takes effect and the player is told. Lowers that skill by the whole skill when it is below a first rand(12) + 6 roll, else by a second roll.",
-      "src": "gm_HandleMsg3bReduceSkill.c:42"
+      "src": "gm_HandleMsg3bReduceSkill.c:43"
     },
     {
       "from": "route",
@@ -1026,7 +1026,7 @@
       ],
       "returns": "1",
       "doc": "The person named in the event no longer exists, so nothing happens and code 1 is reported.",
-      "src": "gm_HandleMsg3eGrantBonus.c:27"
+      "src": "gm_HandleMsg3eGrantBonus.c:29"
     },
     {
       "from": "op-3e",
@@ -1037,7 +1037,7 @@
       ],
       "returns": "0x400",
       "doc": "The person holds an active special object 0x290, an item that protects against this misfortune, so the event is declined.",
-      "src": "gm_HandleMsg3eGrantBonus.c:30"
+      "src": "gm_HandleMsg3eGrantBonus.c:32"
     },
     {
       "from": "op-3e",
@@ -1048,7 +1048,7 @@
       ],
       "returns": "0x400",
       "doc": "The event does not fit the situation and is declined. Required: gm_ApplyRandomEntityDefect succeeds.",
-      "src": "gm_HandleMsg3eGrantBonus.c:33"
+      "src": "gm_HandleMsg3eGrantBonus.c:35"
     },
     {
       "from": "op-3e",
@@ -1063,7 +1063,7 @@
       ],
       "returns": "0",
       "doc": "The event takes effect and the player is told. The entity pays gm_ConvertUnitsToAmount(rand(5) + 1) to the sick girl: -1 is the destination and the entity the source of cm_RequestTransferCurrencyNoKill.",
-      "src": "gm_HandleMsg3eGrantBonus.c:38"
+      "src": "gm_HandleMsg3eGrantBonus.c:40"
     },
     {
       "from": "route",
@@ -1135,7 +1135,7 @@
       ],
       "returns": "1",
       "doc": "The person named in the event no longer exists, so nothing happens and code 1 is reported.",
-      "src": "gm_HandleMsg40ConsumeSlotBit.c:21"
+      "src": "gm_HandleMsg40ConsumeSlotBit.c:22"
     },
     {
       "from": "op-40",
@@ -1146,7 +1146,7 @@
       ],
       "returns": "0x400",
       "doc": "The event does not fit the situation and is declined. Required: gm_ConsumeRandomEntitySlotBit succeeds.",
-      "src": "gm_HandleMsg40ConsumeSlotBit.c:24"
+      "src": "gm_HandleMsg40ConsumeSlotBit.c:25"
     },
     {
       "from": "op-40",
@@ -1160,7 +1160,7 @@
       ],
       "returns": "0",
       "doc": "The event takes effect and the player is told. Posts message 0x603.",
-      "src": "gm_HandleMsg40ConsumeSlotBit.c:29"
+      "src": "gm_HandleMsg40ConsumeSlotBit.c:30"
     },
     {
       "from": "route",
@@ -1178,7 +1178,7 @@
       ],
       "returns": "1",
       "doc": "The person named in the event no longer exists, so nothing happens and code 1 is reported.",
-      "src": "gm_HandleMsg41ClearSickness.c:20"
+      "src": "gm_HandleMsg41ClearSickness.c:21"
     },
     {
       "from": "op-41",
@@ -1189,7 +1189,7 @@
       ],
       "returns": "0x400",
       "doc": "The event does not fit the situation and is declined. Required: gm_ClearRandomSicknessBit succeeds.",
-      "src": "gm_HandleMsg41ClearSickness.c:23"
+      "src": "gm_HandleMsg41ClearSickness.c:24"
     },
     {
       "from": "op-41",
@@ -1203,7 +1203,7 @@
       ],
       "returns": "0",
       "doc": "The event takes effect and the player is told. Posts message 0x603.",
-      "src": "gm_HandleMsg41ClearSickness.c:27"
+      "src": "gm_HandleMsg41ClearSickness.c:28"
     },
     {
       "from": "route",
@@ -1221,7 +1221,7 @@
       ],
       "returns": "1",
       "doc": "The person named in the event no longer exists, so nothing happens and code 1 is reported.",
-      "src": "gm_HandleMsg42PostNews.c:20"
+      "src": "gm_HandleMsg42PostNews.c:21"
     },
     {
       "from": "op-42",
@@ -1234,7 +1234,7 @@
       ],
       "returns": "0",
       "doc": "The event takes effect and the player is told. Posts message 0x603 with text id request.f4 + 0x12e7.",
-      "src": "gm_HandleMsg42PostNews.c:26"
+      "src": "gm_HandleMsg42PostNews.c:27"
     },
     {
       "from": "route",

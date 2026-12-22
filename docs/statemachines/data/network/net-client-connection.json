@@ -92,7 +92,7 @@
     {
       "id": "close",
       "label": "nt_CloseClientConnection()",
-      "doc": "Called at game shutdown (gm_ShutdownGameRuntime.c:140) and by the command layer."
+      "doc": "Called at game shutdown (gm_ShutdownGameRuntime.c:142) and by the command layer."
     }
   ],
   "initial": "offline",

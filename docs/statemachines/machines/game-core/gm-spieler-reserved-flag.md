@@ -44,7 +44,7 @@ stateDiagram-v2
 | 1 | Available | claim |  | Available | This citizen does not fit the job and is passed over. |  |  | `sim.c:659` |
 | 2 | Reserved | claim |  | Reserved | A reserved citizen is never offered again. |  |  | `sim.c:660` |
 | 3 | Reserved | employ |  | Available | The citizen starts work and the reservation ends. | `reserved = 0` |  | `command.c:6746` |
-| 4 | Reserved | reset |  | Available | The whole flag word is cleared. | `reserved = 0` |  | `spiel.c:5644` |
+| 4 | Reserved | reset |  | Available | The whole flag word is cleared. | `reserved = 0` |  | `spiel.c:5647` |
 | 5 | Available | employ |  | Available | Hiring a citizen that was not reserved leaves the flag clear. |  |  | `command.c:6746` |
 
 ## Events

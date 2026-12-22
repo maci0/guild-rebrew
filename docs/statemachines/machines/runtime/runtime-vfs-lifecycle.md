@@ -42,12 +42,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not mounted | init |  | Scanning the data folder | The open stream counter is reset, the name compare mode stored and the root folder scanned. | `warned = 0`<br>`closed_leftovers = 0` | `vfs_MountPath` `getcwd` | `vfs.c:3159` |
-| 1 | Scanning the data folder | automatic | `root_found` | Mounted | The data folder was found and indexed. The game can now load its files. | `ret = 1` |  | `vfs.c:3167` |
-| 2 | Scanning the data folder | automatic |  | Not mounted | The data folder does not exist relative to the working directory. The caller ignores this result, and later file opens fail. | `ret = 0` |  | `vfs.c:3167` |
-| 3 | Mounted | exit | `open_streams != 0 && verbose` | Not mounted | Some game code forgot to close files. The count is reported, then every stream still in the pool is closed and the tree and the pools are freed. | `warned = 1`<br>`closed_leftovers = open_streams` | `vfs_FreeDirs` `ReportClientMessage` `m_pool_first` `CloseVfsStream` `m_pool_next` `m_pool_free_all` | `vfs.c:3203` |
-| 4 | Mounted | exit |  | Not mounted | Normal unmount: the directory tree is freed, leftover streams are closed without a warning and the pools released. | `warned = 0`<br>`closed_leftovers = open_streams` | `vfs_FreeDirs` `m_pool_first` `CloseVfsStream` `m_pool_next` `m_pool_free_all` | `vfs.c:3199` |
-| 5 | Not mounted | exit |  | Not mounted | Without a tree vfs_FreeDirs is skipped. Streams that do not need the tree (memory streams from vfs_OpenStream) are still reported when verbose and closed, then the stream counter and the compare mode are reset. | `warned = open_streams != 0 && verbose`<br>`closed_leftovers = open_streams` | `ReportClientMessage` `m_pool_first` `CloseVfsStream` `m_pool_next` `m_pool_free_all` | `vfs.c:3213` |
+| 0 | Not mounted | init |  | Scanning the data folder | The open stream counter is reset, the name compare mode stored and the root folder scanned. | `warned = 0`<br>`closed_leftovers = 0` | `vfs_MountPath` `getcwd` | `vfs.c:3163` |
+| 1 | Scanning the data folder | automatic | `root_found` | Mounted | The data folder was found and indexed. The game can now load its files. | `ret = 1` |  | `vfs.c:3171` |
+| 2 | Scanning the data folder | automatic |  | Not mounted | The data folder does not exist relative to the working directory. The caller ignores this result, and later file opens fail. | `ret = 0` |  | `vfs.c:3171` |
+| 3 | Mounted | exit | `open_streams != 0 && verbose` | Not mounted | Some game code forgot to close files. The count is reported, then every stream still in the pool is closed and the tree and the pools are freed. | `warned = 1`<br>`closed_leftovers = open_streams` | `vfs_FreeDirs` `ReportClientMessage` `m_pool_first` `CloseVfsStream` `m_pool_next` `m_pool_free_all` | `vfs.c:3207` |
+| 4 | Mounted | exit |  | Not mounted | Normal unmount: the directory tree is freed, leftover streams are closed without a warning and the pools released. | `warned = 0`<br>`closed_leftovers = open_streams` | `vfs_FreeDirs` `m_pool_first` `CloseVfsStream` `m_pool_next` `m_pool_free_all` | `vfs.c:3203` |
+| 5 | Not mounted | exit |  | Not mounted | Without a tree vfs_FreeDirs is skipped. Streams that do not need the tree (memory streams from vfs_OpenStream) are still reported when verbose and closed, then the stream counter and the compare mode are reset. | `warned = open_streams != 0 && verbose`<br>`closed_leftovers = open_streams` | `ReportClientMessage` `m_pool_first` `CloseVfsStream` `m_pool_next` `m_pool_free_all` | `vfs.c:3217` |
 
 ## Events
 

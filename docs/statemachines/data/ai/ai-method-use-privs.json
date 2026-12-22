@@ -145,7 +145,7 @@
         "ret = 0",
         "run_ret = 0"
       ],
-      "src": "ai_StartUsePrivs.c:25",
+      "src": "ai_StartUsePrivs.c:26",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -156,7 +156,7 @@
         "ret = 0",
         "run_ret = 0"
       ],
-      "src": "ai_StartUsePrivs.c:25",
+      "src": "ai_StartUsePrivs.c:26",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -167,7 +167,7 @@
         "ret = 0",
         "run_ret = 0"
       ],
-      "src": "ai_StartUsePrivs.c:25",
+      "src": "ai_StartUsePrivs.c:26",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -178,7 +178,7 @@
         "ret = 0",
         "run_ret = 0"
       ],
-      "src": "ai_StartUsePrivs.c:25",
+      "src": "ai_StartUsePrivs.c:26",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -189,7 +189,7 @@
         "ret = 0",
         "run_ret = 0"
       ],
-      "src": "ai_StartUsePrivs.c:25",
+      "src": "ai_StartUsePrivs.c:26",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -204,13 +204,13 @@
       "to": "rejected",
       "guard": "action_kind != 0 || busy != 0",
       "returns": "0",
-      "src": "ai_StartUsePrivs.c:30",
+      "src": "ai_StartUsePrivs.c:31",
       "doc": "Only the top-level decision loop may start this method. A nested request from another method is refused."
     },
     {
       "from": "c-top",
       "to": "c-target",
-      "src": "ai_StartUsePrivs.c:36",
+      "src": "ai_StartUsePrivs.c:37",
       "doc": "The call is top-level, so the actor looks for a privilege it holds and a target for it."
     },
     {
@@ -221,7 +221,7 @@
         "ai_SelectPrivTarget"
       ],
       "returns": "0",
-      "src": "ai_StartUsePrivs.c:40",
+      "src": "ai_StartUsePrivs.c:41",
       "doc": "The actor holds no usable privilege or no target fits, so the method is dropped."
     },
     {
@@ -235,7 +235,7 @@
       ],
       "returns": "0x2d",
       "doc": "Both 0x18 byte records are copied to the outputs.",
-      "src": "ai_StartUsePrivs.c:44"
+      "src": "ai_StartUsePrivs.c:45"
     },
     {
       "from": "r-dispatch",

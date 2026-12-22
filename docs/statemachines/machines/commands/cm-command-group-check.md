@@ -52,8 +52,8 @@ stateDiagram-v2
 | 1 | No group open | packet | `type != 5` | No group open | An ordinary command outside any group. It runs on its own. |  |  | `cm_IsQueuedCommandComplete.c:134` |
 | 2 | Group open, members held | packet | `type == 6` | Run member checks | The group end arrives, so the group is complete and can be judged. Server twin: server.c:1657. |  | `cm_CheckCommandGroup` | `cm_IsQueuedCommandComplete.c:123` |
 | 3 | Group open, members held | packet | `type != 6` | Group open, members held | One more command of the group arrives and waits, because the group runs as a whole or not at all. pass = 0. Server twin: server.c:1666. |  |  | `cm_IsQueuedCommandComplete.c:132` |
-| 4 | Run member checks | automatic | `check_failed` | Rejected | A member's precondition does not hold. | `head_mark = 2`<br>`member_mark = 2` |  | `command.c:1971` |
-| 5 | Run member checks | automatic |  | Accepted | Every command of the group may run, so the whole group is accepted. | `head_mark = 1`<br>`member_mark = 1` |  | `command.c:1961` |
+| 4 | Run member checks | automatic | `check_failed` | Rejected | A member's precondition does not hold. | `head_mark = 2`<br>`member_mark = 2` |  | `command.c:1972` |
+| 5 | Run member checks | automatic |  | Accepted | Every command of the group may run, so the whole group is accepted. | `head_mark = 1`<br>`member_mark = 1` |  | `command.c:1962` |
 | 6 | Accepted | resume |  | No group open | The walker resumes at the head. Type 1 dispatches to cm_MarkAndReturn, then each member runs through its normal handler, then the terminator (type 1). |  |  | `cm_IsQueuedCommandComplete.c:129` |
 | 7 | Rejected | resume |  | No group open | Every packet of the group now dispatches to slot 2, cm_RejectCommand, which returns 1. On the server that sends the packet back to its sender only (server.c:1730). |  |  | `cm_IsQueuedCommandComplete.c:129` |
 

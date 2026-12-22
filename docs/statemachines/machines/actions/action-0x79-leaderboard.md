@@ -41,9 +41,9 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Being created | create |  | 0 Broadcasting | The ranking event starts: the due time is today at 7:00 (hour field +0x56 set to 7, minute 0), so it runs at once when created later in the day. |  |  | `he_InitAction0x79Report.c:8` |
-| 1 | 0 Broadcasting | tick | `late` | 1 Done for today | The ranking is sent: one header with the five column captions, the town name and the labels Vermoegen and Gewinnpunkte, then one row per ranked player with name, wealth, points and four status texts. The next due time falls at or after 21, so this was the last one today. | `broadcasts++` | `gm_RankPlayers` `nt_SendBroadcast` `gm_AmountToUnits` `gm_AddTime` | `he_BroadcastLeaderboard.c:97` |
-| 2 | 0 Broadcasting | tick |  | 0 Broadcasting | The ranking is sent as above and the next broadcast is due one hour after the current game time. | `broadcasts++` | `gm_RankPlayers` `nt_SendBroadcast` `gm_AmountToUnits` `gm_AddTime` | `he_BroadcastLeaderboard.c:49` |
-| 3 | 1 Done for today | tick |  | 0 Broadcasting | Night pause: the due time moves 24 hours ahead with the hour field +0x56 back at 7, so broadcasting resumes the next morning. |  | `gm_AddTime` | `he_BroadcastLeaderboard.c:43` |
+| 1 | 0 Broadcasting | tick | `late` | 1 Done for today | The ranking is sent: one header with the five column captions, the town name and the labels Vermoegen and Gewinnpunkte, then one row per ranked player with name, wealth, points and four status texts. The next due time falls at or after 21, so this was the last one today. | `broadcasts++` | `gm_RankPlayers` `nt_SendBroadcast` `gm_AmountToUnits` `gm_AddTime` | `he_BroadcastLeaderboard.c:99` |
+| 2 | 0 Broadcasting | tick |  | 0 Broadcasting | The ranking is sent as above and the next broadcast is due one hour after the current game time. | `broadcasts++` | `gm_RankPlayers` `nt_SendBroadcast` `gm_AmountToUnits` `gm_AddTime` | `he_BroadcastLeaderboard.c:51` |
+| 3 | 1 Done for today | tick |  | 0 Broadcasting | Night pause: the due time moves 24 hours ahead with the hour field +0x56 back at 7, so broadcasting resumes the next morning. |  | `gm_AddTime` | `he_BroadcastLeaderboard.c:45` |
 
 ## Events
 
