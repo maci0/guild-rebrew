@@ -414,13 +414,13 @@ void d2_RenderMarkupText(int run_arg, int fenster)
 #if !defined(REBREW_GOLD)
 	saved_clip_bottom = d2_ClipBottom;
 #endif
-	MARKUP_HEIGHT = *(unsigned short*) (MARKUP_BANK + MARKUP_FONT_HEIGHT_OFFSET);
-	MARKUP_X = xr;
-	MARKUP_RUNS = 0;
 	i = 0;
+	MARKUP_X = xr;
 	t = *(char**) (slot + MARKUP_SOURCE_OFFSET);
+	MARKUP_HEIGHT = *(unsigned short*) (MARKUP_BANK + MARKUP_FONT_HEIGHT_OFFSET);
+	MARKUP_RUNS = 0;
 	textLen = strlen(t);
-	while (textLen > i) {
+	while (i < textLen) {
 		if (!*(t + i)) {
 			break;
 		}
@@ -598,16 +598,16 @@ void d2_RenderMarkupText(int run_arg, int fenster)
 				}
 				zwischen = MARKUP_X;
 				len = *(int*) (slot + MARKUP_SCROLL_OFFSET) + MARKUP_Y;
-				if (img == MARKUP_SPECIAL_ICON || (img == MARKUP_ICON_ID) || (img == MARKUP_ICON_ID + 1)) {
+				if (img == MARKUP_SPECIAL_ICON || (MARKUP_ICON_ID == img) || (img == MARKUP_ICON_ID + 1)) {
 					len += 2;
 				}
 				d = *(short*) (MARKUP_FILE_TABLE + img * 84 + 0x50);
-				if (d + MARKUP_X > yr) {
-					len += MARKUP_HEIGHT;
-					e = (char*) xr;
+				if (d + MARKUP_X <= yr) {
+					e = (char*) zwischen;
 				}
 				else {
-					e = (char*) zwischen;
+					len += MARKUP_HEIGHT;
+					e = (char*) xr;
 				}
 				if (d > MARKUP_POS(slot, 0x8, 0xc)) {
 					i += 1;
@@ -793,8 +793,8 @@ void d2_RenderMarkupText(int run_arg, int fenster)
 				MARKUP_SKIP_ITEM(img) = 1;
 				zwischen = MARKUP_ITEM_FIELD(img, value_078, value_088);
 				*(int*) (zwischen * 0x160 + MARKUP_FIELD_ID) = *(int*) (slot + nImg * 4 + MARKUP_IMAGE_OFFSET);
-				*(int*) (zwischen * 0x160 + MARKUP_FIELD_INDEX) = nImg;
 				len = *(int*) (slot + nImg * 4 + MARKUP_NEXT_IMAGE_OFFSET);
+				*(int*) (zwischen * 0x160 + MARKUP_FIELD_INDEX) = nImg;
 				*(int*) (zwischen * 0x160 + MARKUP_FIELD_LABEL) = len;
 				*(int*) (zwischen * 0x160 + MARKUP_FIELD_CURSOR) = *(int*) (slot + MARKUP_SOURCE_OFFSET) + i;
 				MARKUP_FIELD_TEXT(zwischen, len);
@@ -1115,7 +1115,7 @@ void d2_RenderMarkupText(int run_arg, int fenster)
 						span = MARKUP_MEASURE(bufs.arg, MARKUP_POS(slot, 0x27c, 0x28c));
 					}
 				}
-				else if (span + MARKUP_X < MARKUP_SCREEN_WIDTH) {
+				else if (MARKUP_SCREEN_WIDTH > span + MARKUP_X) {
 					MARKUP_RESIZE(
 						(short) ((short) span + *(short*) (slot + MARKUP_SHORT_C)),
 						*(short*) (slot + MARKUP_SHORT_10),

@@ -95,8 +95,8 @@ void main_Menue(void)
 
 	menu_button_ids[9] = -1;
 	menu_button_ids[2] = -1;
-	menu_button_ids[1] = -1;
 	menu_button_ids[5] = -1;
+	menu_button_ids[1] = -1;
 	menu_button_ids[0] = -1;
 	main_DrainWindowMessages();
 	io_PopQueuedInputState();

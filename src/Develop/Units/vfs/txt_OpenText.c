@@ -352,8 +352,8 @@ pass2_start:;
 					break;
 				case '"':
 					zeilen_pos++;
-					cursor = strchr(line + zeilen_pos, '"');
 					spalten_pos++;
+					cursor = strchr(line + zeilen_pos, '"');
 					k = (cursor - (line + zeilen_pos));
 					if (k < 0) {
 						sprintf(msg, "Syntax error in file %s in line %i", datei_name, zeilen_nr);

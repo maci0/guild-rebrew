@@ -40,9 +40,9 @@ CHARACTER_PORTRAIT_SPEC* gm_LookupPortraitSpec(unsigned int player)
 	name = (char*) (gm_EntitySlotTable + off + 0x1f4);
 	if (*name && (value = *(int*) (gm_EntitySlotTable + off + 0x18c)) != -1) {
 		i = (*(int*) 0x6f1bb0 + 1) % 8;
-		src = name;
-		current = (CHARACTER_PORTRAIT_SPEC*) ((char*) (0x91ac44 + i * 0x44) - name);
 		*(int*) 0x6f1bb0 = i;
+		current = (CHARACTER_PORTRAIT_SPEC*) ((char*) (0x91ac44 + i * 0x44) - name);
+		src = name;
 		do {
 			((char*) current)[(unsigned int) src] = *src;
 		} while (*src++);
@@ -53,7 +53,7 @@ CHARACTER_PORTRAIT_SPEC* gm_LookupPortraitSpec(unsigned int player)
 		*(int*) (0x91ac80 + i * 0x44) = value;
 		return (CHARACTER_PORTRAIT_SPEC*) (0x91ac40 + i * 0x44);
 	}
-	if ((gm_EntitySlotTable[off + 2] - 0x11) == 0) {
+	if (gm_EntitySlotTable[off + 2] == 0x11) {
 		return &((CHARACTER_PORTRAIT_SPEC*) gm_SpyHeadSets)[(unsigned short) gm_RandomMod(3)];
 	}
 	if (gm_EntityOccupationCode[off]) {
@@ -89,7 +89,7 @@ CHARACTER_PORTRAIT_SPEC* gm_LookupPortraitSpec(unsigned int player)
 		do {
 			if (!current->id) {
 				if (i < 0x23) {
-					return table + i;
+					return current + i;
 				}
 				break;
 			}

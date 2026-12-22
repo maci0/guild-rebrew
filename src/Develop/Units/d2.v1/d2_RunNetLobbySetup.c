@@ -92,6 +92,7 @@ extern int d2_NetLobbyReadyButtonId;
 extern int d2_NetLobbyEditCharBtnId;
 extern int d2_NetLobbySelectedPlayerIdx;
 
+extern int lb_NetSessionStartYear;
 /* ADDRESS: GOLDTL 0x005926f0 */
 /* ADDRESS: GOLDDETL 0x005783a0 */
 /* ADDRESS: GOLDDE 0x00589f10 */
@@ -200,8 +201,8 @@ int d2_RunNetLobbySetup(void)
 	if (*(int*) 0x9baadc == 0x7f) {
 		*(unsigned char*) ADDR_779C6B = *(unsigned char*) 0x9badc0;
 		*(unsigned char*) 0x779c70 = *(unsigned char*) 0x9badc4;
+		*(int*) 0x779c6c = lb_NetSessionStartYear - 0x59a;
 		*(unsigned char*) 0x779c71 = *(unsigned char*) 0x9badc8;
-		*(int*) 0x779c6c = *(int*) 0x9badcc - 0x59a;
 		strcpy((char*) 0x779c72, (char*) 0x9bada0);
 		strcpy((char*) 0x779c82, (char*) 0x9badb0);
 	}
@@ -331,8 +332,8 @@ int d2_RunNetLobbySetup(void)
 				if (*(int*) (d2_LobbyLocalPlayerEntry + 4) == 0 && d2_RunPlayerEditorDialog(0x24087, 1)) {
 					strcpy((char*) 0x779c72, (char*) ADDR_7E23EA);
 					strcpy((char*) 0x779c82, (char*) ADDR_7E240A);
-					*(int*) 0x779c6c = *(int*) 0x7e23e4 - 0x59a;
 					*(unsigned char*) 0x779c70 = *(unsigned char*) 0x7e23e8;
+					*(int*) 0x779c6c = *(int*) 0x7e23e4 - 0x59a;
 					*(unsigned char*) 0x779c71 = *(unsigned char*) 0x7e23e9;
 					d = cm_SendUpdateSceneEntry((void*) ADDR_779C60);
 					while (cm_GetCommandStatus(d) == 0) {
@@ -355,7 +356,7 @@ int d2_RunNetLobbySetup(void)
 						break;
 					}
 				}
-				if (i < *lb_LobbyPlayerList) {
+				if (*lb_LobbyPlayerList > i) {
 					int id = d2_LobbyPlayerSlotButtons[i];
 					*(int*) ((char*) d2_Controls + id * 0x2f4 + 0x38) =
 						(*(int*) ((char*) d2_Controls + id * 0x2f4 + 0x38) == 0);

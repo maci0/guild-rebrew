@@ -25,6 +25,7 @@ void d3_FreeObjectAnimation(char*);
 #define WR(e) ((sfr) + (e) * 0x58)
 #define BF(e) ((frames) + (e) * 0xc0)
 
+extern void d3_EvaluateAnimationPosition(char*, char*, int, int, float*);
 /* Inferred Gold scene callback; clocks, animation poses and expiry updates. */
 /* ADDRESS: GOLDDE 0x00432750 */
 char d3_AdvanceSceneObjectAnimation(char* o, void* ctx)
@@ -244,7 +245,7 @@ char d3_AdvanceSceneObjectAnimation(char* o, void* ctx)
 					if (SI(slot + 8) >= 0 && SI(slot + 8) < QI(BF(cur), 4)) {
 						r = SI(slot + 8);
 					}
-					d3_EvalAnimSlotPosition(o, slot, cur, r, sampled);
+					d3_EvaluateAnimationPosition(o, slot, cur, r, sampled);
 					if (fabs(SF(slot + 0x4c) - sampled[0]) < SF(slot + 0x5c) &&
 						fabs(SF(slot + 0x54) - sampled[2]) < SF(slot + 0x5c)) {
 						SI(slot + 8) = r;
@@ -277,7 +278,7 @@ char d3_AdvanceSceneObjectAnimation(char* o, void* ctx)
 					d3_AccumulateAnimDelta(o, slot, SI(slot + 8), SI(slot), (SI(slot + 0x70) << 30) >> 30);
 				}
 				if (SI(slot + 0x14) != -1 && SI(slot + 0x18) != -1 && SI(slot + 0x1c) != -1 && SI(slot + 0x30) != 0 &&
-					SI(slot + 0x14) <= SI(slot)) {
+					SI(slot) >= SI(slot + 0x14)) {
 					cur = SI(slot);
 					f74 = SB(slot + 0x74);
 					if (cur >= SI(slot + 0x18)) {
@@ -375,15 +376,15 @@ char d3_AdvanceSceneObjectAnimation(char* o, void* ctx)
 	SB(st + 0x2d) = flags;
 	flags >>= 1;
 	flags &= 1;
-	if (flags) {
-		cur = SI(st + 8);
-		fractionNext = (float) SI(st + 0xc) / (float) QI(WR(cur), 0);
-		fractionCurrent = 1.0f - fractionNext;
-	}
-	else {
+	if (!flags) {
 		cur = SI(st + 4);
 		fractionCurrent = (float) SI(st + 0xc) / (float) QI(WR(cur), 0);
 		fractionNext = 1.0f - fractionCurrent;
+	}
+	else {
+		cur = SI(st + 8);
+		fractionNext = (float) SI(st + 0xc) / (float) QI(WR(cur), 0);
+		fractionCurrent = 1.0f - fractionNext;
 	}
 
 	if (SB(st + 0x2d) & 4) {

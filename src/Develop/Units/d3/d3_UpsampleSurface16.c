@@ -112,11 +112,11 @@ L_65:
 			rg = 0;
 			rr = 0;
 			drr = dr - br;
-			dlr = cr - ar;
 			dlg = cg - ag;
+			dlb = cb - ab;
 			lg = 0;
 			lr = 0;
-			dlb = cb - ab;
+			dlr = cr - ar;
 		L_330:
 			if (y >= height) {
 				goto L_503;
@@ -258,8 +258,8 @@ void d3_UpsampleSurface24(unsigned int* destination, unsigned int* source)
 						output[0] = (unsigned char) (left_b + xb / width);
 						xr += dxr;
 						output += 3;
-						xg += dxg;
 						xb += dxb;
+						xg += dxg;
 						x--;
 					} while (x != 0);
 				}
@@ -267,8 +267,8 @@ void d3_UpsampleSurface24(unsigned int* destination, unsigned int* source)
 				lb += dlb;
 				lg += dlg;
 				rr += drr;
-				rg += drg;
 				rb += drb;
+				rg += drg;
 			}
 		L_503:
 			first_x = end_x;
@@ -361,8 +361,8 @@ L_65:
 	}
 L_86:
 	end_y = destination[2] * (row + 1) / source[2];
-	height = end_y - first_y;
 	input = (unsigned int*) (source[9] + source[4] * row);
+	height = end_y - first_y;
 	first_x = 0;
 	column = 0;
 	if (source[3] <= 0) {
@@ -398,9 +398,9 @@ L_e6:
 	rb = 0;
 	drg = dg - bg;
 	drr = dr - br;
-	dlr = cr - ar;
-	rr = 0;
 	dlb = cb - ab;
+	rr = 0;
+	dlr = cr - ar;
 	rg = 0;
 	dlg = cg - ag;
 	lg = 0;

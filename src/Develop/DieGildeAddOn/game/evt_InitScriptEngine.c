@@ -24,20 +24,20 @@ int evt_InitScriptEngine(void)
 		*(int*) (evt_ScriptSlots + i * 0xc98 + 0x100) = -1;
 	}
 	*(int*) evt_CommandEntryTable = 0;
+	strcpy(evt_OperatorText[2], "++");
 	strcpy(evt_OperatorText[25], " ");
 	strcpy(evt_OperatorText[28], ".");
 	strcpy(evt_OperatorText[4], "--");
 	strcpy(evt_OperatorText[5], "-");
 	strcpy(evt_OperatorText[3], "+");
-	strcpy(evt_OperatorText[2], "++");
 	strcpy(evt_OperatorText[1], "=");
 	strcpy(evt_OperatorText[0], "==");
-	strcpy(evt_OperatorText[6], "!=");
 	strcpy(evt_OperatorText[7], "{");
 	strcpy(evt_OperatorText[8], "}");
 	strcpy(evt_OperatorText[26], "[");
 	strcpy(evt_OperatorText[27], "]");
 	strcpy(evt_OperatorText[11], "(");
+	strcpy(evt_OperatorText[6], "!=");
 	strcpy(evt_OperatorText[12], ")");
 	strcpy(evt_OperatorText[13], "\"");
 	strcpy(evt_OperatorText[9], ";");

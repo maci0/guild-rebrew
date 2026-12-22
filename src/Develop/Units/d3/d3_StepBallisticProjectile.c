@@ -126,8 +126,8 @@ int d3_StepBallisticProjectile(Sefde0Entry* entry)
 		((D3_PROJECTILE_ENTRY*) obj)->velocityZ = v[2] + ((D3_PROJECTILE_ENTRY*) obj)->velocityZ;
 		pf[0] += ((D3_PROJECTILE_ENTRY*) obj)->velocityX * 39.37008f * *(float*) PROJECTILE_TIME_STEP;
 		pf[1] += ((D3_PROJECTILE_ENTRY*) obj)->velocityY * 39.37008f * *(float*) PROJECTILE_TIME_STEP;
-		pf[2] += ((D3_PROJECTILE_ENTRY*) obj)->velocityZ * 39.37008f * *(float*) PROJECTILE_TIME_STEP;
 		nx = ox;
+		pf[2] = (((D3_PROJECTILE_ENTRY*) obj)->velocityZ * 39.37008f * *(float*) PROJECTILE_TIME_STEP) + pf[2];
 		ny = oy;
 		if (d3_TraceTerrainSegment(map, (float*) (obj + 0x30), pf, ox, oy, &nx, &ny) != 0 &&
 			((D3_PROJECTILE_ENTRY*) obj)->f_64.u32 > 0x32) {

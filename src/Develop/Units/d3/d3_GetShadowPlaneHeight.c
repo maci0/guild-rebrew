@@ -283,17 +283,17 @@ void d3_RenderObjectShadowMap(
 				decal[0x1a] =
 					(((double) minZ - (double) ((float*) lodMap)[0x26]) / (double) ((float*) lodMap)[0x2e] + 1.0);
 				mapW = lodMap[0];
-				if (decal[0x17] < mapW && decal[0x18] >= 1 && decal[0x19] < mapW && decal[0x1a] >= 1) {
+				if (decal[0x17] < mapW && decal[0x18] >= 1 && mapW > decal[0x19] && decal[0x1a] >= 1) {
 					bx1 = decal[0x18];
 					if (bx1 > mapW - 1) {
 						bx1 = mapW - 1;
 					}
 					by1 = decal[0x1a];
-					if (by1 > mapW - 1) {
+					if (mapW - 1 < by1) {
 						by1 = mapW - 1;
 					}
-					bx0 = decal[0x17] < 0 ? 0 : decal[0x17];
 					by0 = decal[0x19] < 0 ? 0 : decal[0x19];
+					bx0 = decal[0x17] < 0 ? 0 : decal[0x17];
 					decal[0x1c] = bx0 / lodMap[1];
 					decal[0x1e] = bx1 / lodMap[1];
 					decal[0x1b] = by0 / lodMap[1];

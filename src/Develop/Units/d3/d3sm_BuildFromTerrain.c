@@ -59,8 +59,8 @@ void d3sm_BuildFromTerrain(int* text, int* fmt)
 		cells = 0x3c;
 		recordrow = 0;
 		div = q * q;
-		y0 = 0;
 		fill = widths;
+		y0 = 0;
 		for (rows = 0; rows < count; rows++) {
 			endy = y0 + q;
 			x0 = 0;
@@ -121,8 +121,8 @@ void d3sm_BuildFromTerrain(int* text, int* fmt)
 						widths[d3sm_GetCellMaterial(xx, yy, text)]++;
 					}
 				}
-				besti = -1;
 				best = 0;
+				besti = -1;
 				for (i = 0; i < 15; i++) {
 					if (widths[i] > best) {
 						best = widths[i];

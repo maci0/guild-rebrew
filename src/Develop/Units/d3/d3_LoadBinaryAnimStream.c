@@ -55,6 +55,7 @@ void CloseVfsStream(void*);
 /* ADDRESS: GOLDDE 0x0044f8c0 */
 char* d3_LoadBinaryAnimStream(char* path, char* name, char loop)
 {
+	char* result;
 	int header_or_frame_value;
 	int vertex_count;
 	int frameCount;
@@ -81,8 +82,8 @@ char* d3_LoadBinaryAnimStream(char* path, char* name, char loop)
 	char* stream;
 	char* animation;
 
-	first_frame_override = -1;
 	last_frame_override = -1;
+	first_frame_override = -1;
 	vertex_count_override = -1;
 	animation = 0;
 	frameCount = 0;
@@ -101,7 +102,10 @@ char* d3_LoadBinaryAnimStream(char* path, char* name, char loop)
 				vfs_ReadDwordTL(stream, &header_or_frame_value);
 				if ((unsigned int) header_or_frame_value > 0xabcd0001) {
 					CloseVfsStream(stream);
-					return 0;
+					{
+						result = 0;
+						goto done;
+					}
 				}
 			}
 			token_or_frame_value = vfs_ReadStreamToken(stream);
@@ -496,7 +500,7 @@ char* d3_LoadBinaryAnimStream(char* path, char* name, char loop)
 								if (*(float*) (frame_or_vertex_address + 4) < secondary_vector_scratch[5]) {
 									secondary_vector_scratch[5] = *(float*) (frame_or_vertex_address + 4);
 								}
-								if (*(float*) (frame_or_vertex_address + 8) < secondary_vector_scratch[6]) {
+								if (!(*(float*) (frame_or_vertex_address + 8) >= secondary_vector_scratch[6])) {
 									secondary_vector_scratch[6] = *(float*) (frame_or_vertex_address + 8);
 								}
 								frame_or_vertex_address += 0xc;
@@ -569,5 +573,10 @@ char* d3_LoadBinaryAnimStream(char* path, char* name, char loop)
 		}
 		CloseVfsStream(stream);
 	}
-	return animation;
+	{
+		result = animation;
+		goto done;
+	}
+done:
+	return result;
 }

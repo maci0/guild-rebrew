@@ -122,10 +122,10 @@ int d2_RunChooseHistoryDialog(void)
 #endif
 
 	retry = 0;
-	again = 0;
+	v2 = 0;
 	v12 = -1;
 	v13 = 0xff;
-	v2 = 0;
+	again = 0;
 	obj = d2_LoadForm(0, 0, (const char*) ADDR_68116C);
 	d2_CenterDialogWindows(obj);
 	d2_SetForm(obj, 0);
@@ -158,7 +158,7 @@ int d2_RunChooseHistoryDialog(void)
 		if (io_RightButtonReleased || io_LastKeyScancode == 1) {
 			d2_DialogCloseRequested = 1;
 		}
-		if (d2_DialogButtonAction == HISTORY_ACCEPT_ACTION || io_LastKeyScancode == 0x1c || retry || v2) {
+		if (d2_DialogButtonAction == HISTORY_ACCEPT_ACTION || io_LastKeyScancode == 0x1c || v2 || retry) {
 			if (!v2) {
 				if (d2_CurrentElementId == firstOption) {
 					hst_SetHistoryScrollModeFlag(1);
@@ -186,14 +186,14 @@ int d2_RunChooseHistoryDialog(void)
 			}
 			d2_SetFormVisibility(obj, 0);
 			retry = 0;
-			if (v13 != 0xff || v2) {
+			if (v2 || v13 != 0xff) {
 				g_7e242c = v13;
 				if (!v2) {
 					main_LoopFlags = 0x12d6;
 					cut_WaitForScript(cut_PlayEventScript((const char*) HISTORY_ENTER_SCRIPT));
 				}
-				v2 = 0;
 				again = d2_RunChoosePlayerDialog(0xc6, 0);
+				v2 = 0;
 				if (again == 0) {
 					main_LoopFlags = 0x12d6;
 					cut_WaitForScript(cut_PlayEventScript((const char*) HISTORY_LEAVE_SCRIPT));
@@ -211,8 +211,8 @@ int d2_RunChooseHistoryDialog(void)
 							d2_DialogCloseRequested = 1;
 						}
 						else {
-							d3_SelectSceneContext(0, 0);
 							v2 = 1;
+							d3_SelectSceneContext(0, 0);
 						}
 					}
 					else if (intro == 0) {

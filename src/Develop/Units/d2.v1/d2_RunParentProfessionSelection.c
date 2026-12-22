@@ -234,7 +234,7 @@ int d2_RunParentProfessionSelection(void)
 						else if (obj2 == rhMann || obj2 == rhFrau) {
 							mode = 4;
 						}
-						else if (obj2 == hwMann || obj2 == hwFrau) {
+						else if (obj2 == hwFrau || obj2 == hwMann) {
 							mode = 1;
 						}
 						if (i % 2) {
@@ -285,8 +285,8 @@ int d2_RunParentProfessionSelection(void)
 					}
 				}
 				else {
-					ret = 0;
 					d2_DialogCloseRequested = 1;
+					ret = 0;
 					d2_SetFormVisibility(obj, 1);
 				}
 			}

@@ -350,9 +350,9 @@ int d2_RunChooseTalentDialog(void)
 					TALENT_CONTROL_VALUE(id) = 1;
 					TALENT_CONTROL_FLAGS(id) = 3;
 					id = d2_AddElementToWindow(TALENT_WINDOW_WIDTH - 0x18, y, 0x51a, d2_CurrentWindowId);
-					TALENT_CONTROL_FLAGS(id) = 3;
-					TALENT_CONTROL_VALUE(id) = 1;
 					ids[2 * i + 1] = id;
+					TALENT_CONTROL_VALUE(id) = 1;
+					TALENT_CONTROL_FLAGS(id) = 3;
 				}
 				io_AppendText((char*) (0x1ae3));
 				d2_DrawSegmentedBar(0xd2, 0xec, v_len, 0x4d9);

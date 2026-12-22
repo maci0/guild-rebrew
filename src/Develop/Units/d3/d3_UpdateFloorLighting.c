@@ -143,8 +143,8 @@ void d3_UpdateFloorLighting(char* floor_data)
 				rowOff = 0;
 				y = 1;
 				do {
-					prevRow = (char*) (((y - 2) & (w - 1)) * w) + (int) lum;
 					curRow = (char*) ((y & (w - 1)) * w) + (int) lum;
+					prevRow = (char*) (((y - 2) & (w - 1)) * w) + (int) lum;
 					x = 0;
 					do {
 						c1 = (unsigned char) lum[rowOff + ((x - 1) & (w - 1))];
@@ -186,8 +186,8 @@ void d3_UpdateFloorLighting(char* floor_data)
 				do {
 					if (*(unsigned int*) cellp > 0) {
 						obj = *(char**) (cellp - 0xc);
-						(*(LightLock**) obj)[0xe](obj, 0x2000, &dst);
 						n = *(unsigned int*) cellp;
+						(*(LightLock**) obj)[0xe](obj, 0x2000, &dst);
 						t = 0;
 						if (n > 0) {
 							do {

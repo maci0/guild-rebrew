@@ -114,15 +114,15 @@ void d3_RecalculateObjectBounds(D3_MESH* object)
 	(*(float**) (((char*) object) + 0x40))[object->vertexCount * 6 + 43] = mx[1];
 	(*(float**) (((char*) object) + 0x40))[object->vertexCount * 6 + 44] = mx[2];
 	corners = *(float**) (((char*) object) + 0x40) + object->vertexCount * 6;
-	dy = mx[1] - mn[1];
-	dz = mx[2] - mn[2];
 	dx = mx[0] - mn[0];
+	dz = mx[2] - mn[2];
+	dy = mx[1] - mn[1];
 	object->f_1d8 = sqrt(dz * dz + dy * dy + dx * dx);
 	sx = sy = sz = 0.0f;
 	for (i = 8, p = corners; i > 0; i--, p += 6) {
-		sx += p[0];
-		sy += p[1];
 		sz += p[2];
+		sy += p[1];
+		sx += p[0];
 	}
 	object->f_68 = sx * 0.125f;
 	object->f_6c = sy * 0.125f;
@@ -164,9 +164,9 @@ void d3_RecalculateObjectBounds(MeshBox* m)
 	m->center_z = 0.0f;
 	m->diagonal = sqrt(d); /* Native reloads the last squared distance. */
 	m->radius = sqrt(d);
-	if (n > 0) {
-		max_v[2] = -1e10f;
+	if (0 < n) {
 		max_v[0] = -1e10f;
+		max_v[2] = -1e10f;
 		max_v[1] = -1e10f;
 		min_v[0] = 1e10f;
 		min_v[1] = 1e10f;

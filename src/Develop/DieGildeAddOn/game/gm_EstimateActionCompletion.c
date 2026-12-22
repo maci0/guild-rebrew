@@ -30,7 +30,6 @@ float gm_EstimateActionCompletion(int idx, GAME_TIMESTAMP* out)
 {
 	int r;
 	int k;
-	int n;
 	int d;
 	int h;
 	int eb;
@@ -64,7 +63,7 @@ float gm_EstimateActionCompletion(int idx, GAME_TIMESTAMP* out)
 		v = 0.25f;
 	}
 	num = (float) r * 16.0f + 72.0f;
-	n = (num / (v + 1.0f));
+	k = (num / (v + 1.0f));
 	{
 		GAME_TIMESTAMP a;
 		GAME_TIMESTAMP b;
@@ -73,8 +72,8 @@ float gm_EstimateActionCompletion(int idx, GAME_TIMESTAMP* out)
 		memset(&b, 0, sizeof(b));
 		memset(&z, 0, sizeof(z));
 
-		a.unit_0 = ((double) n * 0.041666666666666664);
-		a.hour = (int) fmod(n, 24.0);
+		a.unit_0 = ((double) k * 0.041666666666666664);
+		a.hour = (int) fmod(k, 24.0);
 		if ((float) a.hour > 21.0f) {
 			a.unit_0++;
 			a.hour = (int) ((float) a.hour - 21.0f + 7.0f);
@@ -88,8 +87,8 @@ float gm_EstimateActionCompletion(int idx, GAME_TIMESTAMP* out)
 		b.hour = h;
 		if (gm_CompareGameTime(&b, &a) < 0) {
 			eb = gm_GetElapsedMinutes(&z, &b);
-			n = gm_GetElapsedMinutes(&z, &a);
-			num = (float) n;
+			k = gm_GetElapsedMinutes(&z, &a);
+			num = (float) k;
 			v = (float) eb / num;
 			gm_AddTime(&a, gm_CurrentYear.a * 24 + (unsigned short) h, 0, 0);
 			gm_AddTime(&a, -(unsigned short) h - d * 24, 0, 0);

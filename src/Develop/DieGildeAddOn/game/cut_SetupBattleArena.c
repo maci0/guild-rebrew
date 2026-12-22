@@ -323,7 +323,7 @@ void cut_SetupBattleArena(COMBAT_CUTSCENE_DLG* arg)
 	d3_CollectCombatArenaMarkers();
 	*(int*) &cut_CombatDefenderEntity = gm_LookupEntityRecordById(*(int*) ((unsigned char*) arg + 0x34));
 	*(int*) ((int) &cut_CombatAttackerEntity) = gm_LookupEntityRecordById(*(int*) ((unsigned char*) arg + 0x38));
-	if (cut_CombatActive == ((int*) gm_EntityIdField)[*&gm_LocalPlayerSlot * 135] &&
+	if (((int*) gm_EntityIdField)[*&gm_LocalPlayerSlot * 135] == cut_CombatActive &&
 		(((unsigned char*) arg)[0x7c] & 1) != 0) {
 		cm_BeginCommandSync();
 		for (p = (int*) ((unsigned char*) arg + 0x100), i = 3; i != 0; i--, p++) {
@@ -399,8 +399,8 @@ void cut_SetupBattleArena(COMBAT_CUTSCENE_DLG* arg)
 				else {
 					cargo_container_id = *(int*) (ent + 0x14);
 					cargo_container = gm_QueryEntities(cargo_container_id, 1, 0, 0x1dd);
-					m = gm_QueryEntities(((OBJECT_INSTANCE*) cargo_container)->children, 1, 5, cargo_container_id);
 					n = 0;
+					m = gm_QueryEntities(((OBJECT_INSTANCE*) cargo_container)->children, 1, 5, cargo_container_id);
 					while (n < 3 && m != 0) {
 						slots[n] = m;
 						n++;

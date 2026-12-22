@@ -84,7 +84,6 @@ void he_RunProduktion(char* action)
 	int i;
 	int* arbeiter_id;
 	int differenz;
-	int produziert;
 	int nachricht_typ;
 
 	bild[0] = 0;
@@ -308,7 +307,7 @@ void he_RunProduktion(char* action)
 				leistung += 0.1f;
 			}
 			leistung =
-				(leistung + ((HE_ACTION_RECORD*) action)->f_cc.f32 + (gebaeude->work_intensity_level - 2) * 0.1) *
+				(leistung + (gebaeude->work_intensity_level - 2) * 0.1 + ((HE_ACTION_RECORD*) action)->f_cc.f32) *
 				*(float*) (action + 0xd4);
 			if (!gm_ResolveEntityById(0, (void**) &lager, 0, ((HE_ACTION_RECORD*) action)->f_c0) ||
 				(lager->type.s16 != 0x2a && lager->type.s16 != 0x116)) {
@@ -393,22 +392,22 @@ void he_RunProduktion(char* action)
 					rezept = ((char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[((HE_ACTION_RECORD*) action)->f_ac.u16]);
 					differenz = ((int (*)(pos14_7f4c00*, pos14_7f4c00*, int))
 									 gm_CalcElapsedWorkMinutes)(anzahl_oder_letzte_zeit.letzte_zeit, naechste_zeit, 0);
-					produziert = 0;
+					i = 0;
 					((HE_ACTION_RECORD*) action)->f_b4.f32 -=
 						(float) differenz *
 						(((HE_ACTION_RECORD*) action)->f_14 * 1.3f + ((HE_ACTION_RECORD*) action)->f_18) * leistung;
 					if (((HE_ACTION_RECORD*) action)->f_b4.f32 <= 0.0f) {
 						do {
-							++produziert;
+							++i;
 							((HE_ACTION_RECORD*) action)->f_b4.f32 = (double) ((OBJECT_PROTOTYPE*) rezept)->value_022 +
 																	 ((HE_ACTION_RECORD*) action)->f_b4.f32;
 							*(float*) (action + 0xb8) = ((HE_ACTION_RECORD*) action)->f_b4.f32;
 						} while (((HE_ACTION_RECORD*) action)->f_b4.f32 <= 0.0f);
-						if (produziert != 0) {
+						if (i != 0) {
 							((HE_ACTION_RECORD*) action)->f_c4.s32 = cm_SendProdObjekt(
 								((HE_ACTION_RECORD*) action)->f_c0,
 								((HE_ACTION_RECORD*) action)->f_ac.u16,
-								produziert
+								i
 							);
 							goto lager_done;
 						}

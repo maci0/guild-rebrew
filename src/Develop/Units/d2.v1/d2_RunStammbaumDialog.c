@@ -133,9 +133,9 @@ void d2_RunStammbaumDialog(int wurzel_entity_id, int baum_anzeige_flags, int tit
 			memset(gen_eltern, 0xff, sizeof gen_eltern);
 			kinder_zahl = 0;
 			memset(gen_mitte, 0xff, sizeof gen_mitte);
-			mitte_zahl = 0;
-			memset(gen_kinder, 0xff, sizeof gen_kinder);
 			ehe_flag = 0;
+			memset(gen_kinder, 0xff, sizeof gen_kinder);
+			mitte_zahl = 0;
 			baum_neu = 0;
 			{
 				ENTITY_SLOT* aktuell;
@@ -162,8 +162,8 @@ void d2_RunStammbaumDialog(int wurzel_entity_id, int baum_anzeige_flags, int tit
 				verwandter = (ENTITY_SLOT*) gm_LookupEntityRecordById(aktuell->f_60);
 				if (verwandter) {
 					gen_eltern[0].entity_id_tmp = verwandter->entity_index.s16;
-					zeiger = ((char*) verwandter) + 0x68;
 					eintrag_i = 3;
+					zeiger = ((char*) verwandter) + 0x68;
 					for (;;) {
 						if (slot_i >= 6) {
 							break;
@@ -174,8 +174,8 @@ void d2_RunStammbaumDialog(int wurzel_entity_id, int baum_anzeige_flags, int tit
 								verwandter = (ENTITY_SLOT*) gm_LookupEntityRecordById(entity_id_tmp);
 								if (verwandter) {
 									gen_mitte[slot_i].entity_id_tmp = verwandter->entity_index.s16;
-									mitte_zahl++;
 									slot_i++;
+									mitte_zahl++;
 									if (slot_i == 2) {
 										slot_i = 4;
 									}
@@ -336,7 +336,7 @@ void d2_RunStammbaumDialog(int wurzel_entity_id, int baum_anzeige_flags, int tit
 						eintrag_i = 2;
 						zeiger = (char*) gen_mitte;
 						for (kind_i = 0; kind_i < 2; kind_i++) {
-							if (*(short*) zeiger == -1) {
+							if (*(unsigned short*) zeiger == 0xffff) {
 								break;
 							}
 							*(int*) (zeiger + 4) =
@@ -360,7 +360,7 @@ void d2_RunStammbaumDialog(int wurzel_entity_id, int baum_anzeige_flags, int tit
 						px = pos_x;
 						zeiger = (char*) &gen_mitte[4];
 						for (kind_i = 4; kind_i < 6; kind_i++) {
-							if (*(short*) zeiger == -1) {
+							if (*(unsigned short*) zeiger == 0xffff) {
 								break;
 							}
 							*(int*) (zeiger + 4) = d2_AddElementToWindow(*px, 0x96, 0x5db, d2_CurrentWindowId);
@@ -402,15 +402,15 @@ void d2_RunStammbaumDialog(int wurzel_entity_id, int baum_anzeige_flags, int tit
 						zeiger += 0x10;
 					}
 				}
-				eintrag_i = *(int*) (&gen_eltern[1].x) & 0xffff;
 				mitte_zahl = *(int*) (&gen_eltern[0].x) & 0xffff;
+				eintrag_i = *(int*) (&gen_eltern[1].x) & 0xffff;
 				{
 					char* zeiger;
 					int kind_i;
 
 					zeiger = (char*) gen_mitte;
 					for (kind_i = 0; kind_i < 6; kind_i++) {
-						if (*(short*) zeiger != -1 && kind_i != 3) {
+						if (*(unsigned short*) zeiger != 0xffff && kind_i != 3) {
 							d2_DrawLine(
 								*(unsigned short*) (zeiger + 8),
 								*(unsigned short*) (zeiger + 0xa) + bild_hoehe + 5,
@@ -447,7 +447,7 @@ void d2_RunStammbaumDialog(int wurzel_entity_id, int baum_anzeige_flags, int tit
 						pos_kinder[4] = pos_kinder[2] + bild_breite + 0x28;
 						zeiger = (char*) gen_kinder;
 						for (kind_i = 0; kind_i < 5; kind_i++) {
-							if (*(short*) zeiger == -1) {
+							if (*(unsigned short*) zeiger == 0xffff) {
 								break;
 							}
 							*(int*) (zeiger + 4) =

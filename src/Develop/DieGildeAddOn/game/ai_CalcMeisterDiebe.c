@@ -318,16 +318,16 @@ L176c:
 					j = gm_GetBuildingProtLevel(ressourcen_zeiger);
 					faktor = (8.0f - (float) j) * faktor * 0.5;
 					faktor = (float) (gm_RandomMod(100) & 0xffff) * faktor * 0.01;
-					if (bester != 0) {
+					if (bester == 0) {
+						beste_wertung = faktor;
+					}
+					else {
 						int a2 = gm_CalcOwnerAndStockValue(ressourcen_zeiger, lager_handle != 0);
 						float fa = (float) a2 * faktor;
 						int b2 = gm_CalcOwnerAndStockValue(bester, lager_handle != 0);
 						if (!(fa > (float) b2 * beste_wertung)) {
 							goto L1a0c2;
 						}
-						beste_wertung = faktor;
-					}
-					else {
 						beste_wertung = faktor;
 					}
 					bester = ressourcen_zeiger;
@@ -612,7 +612,7 @@ L1e81:
 	}
 	ressourcen_zahl = MIN(treffer, gm_RandomMod(3) + 1);
 	i = 0;
-	if (ressourcen_zahl >= 1) {
+	if (ressourcen_zahl > 0) {
 		unsigned char* p = (unsigned char*) gm_EntitySlotTable + 0x165;
 		do {
 			if ((int) p >= (int) g_entity_base + 0x165) {

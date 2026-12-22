@@ -140,9 +140,9 @@ void he_RunDeathPact(char* event)
 						msg.f10 = 0;
 						msg.f14 = 0;
 						msg.f36 = 9;
-						msg.f58 = ((HE_ACTION_RECORD*) event)->owner;
 						msg.f5c = ((HE_ACTION_RECORD*) event)->f_ac.s32;
 						msg.f64 = ref;
+						msg.f58 = ((HE_ACTION_RECORD*) event)->owner;
 						cm_SendCopyEntityData((char*) &msg);
 					}
 					else {

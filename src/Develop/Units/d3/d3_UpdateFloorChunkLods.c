@@ -24,9 +24,9 @@ unsigned char d3_UpdateFloorChunkLods(char* floor)
 	int minLod;
 
 	cell = floor + 0x130;
-	sum = 0.0f;
 	changed = 0;
 	count = 0;
+	sum = 0.0f;
 	for (y = 0; y < 8; y++) {
 		for (x = 0; x < 8; x++) {
 			box = d3_BuildFloorChunkBounds(floor, cell - 0x50, x, y);

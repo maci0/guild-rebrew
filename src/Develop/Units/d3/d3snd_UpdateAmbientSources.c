@@ -143,7 +143,7 @@ void d3snd_UpdateAmbientSources(void)
 	if (d3snd_AmbientLastScene == 0) {
 		d3snd_AmbientLastScene = state;
 	}
-	else if (state != d3snd_AmbientLastScene) {
+	else if (d3snd_AmbientLastScene != state) {
 		d3snd_AmbientLastScene = state;
 		goto stop;
 	}
@@ -157,9 +157,9 @@ void d3snd_UpdateAmbientSources(void)
 	if (!d3_GetFloorHeight(d3_CurrentFloor, center, 1, &raw_x, &raw_y, &height)) {
 		return;
 	}
-	entries[0].id = entries[0].volume = entries[0].pan = 0;
-	radius = 39.37f;
 	count = 0;
+	radius = 39.37f;
+	entries[0].id = entries[0].volume = entries[0].pan = 0;
 	entries[1].id = entries[1].volume = entries[1].pan = 0;
 	D3DXMatrixTranspose((float*) matrix, (float*) (d3_ActiveCamera + 0x18c));
 	dir[1] = 0.0f;
@@ -196,9 +196,9 @@ void d3snd_UpdateAmbientSources(void)
 		if (count >= 2) {
 			break;
 		}
-		pos[0] = dir[0] * radius + center[0];
-		pos[1] = dir[1] * radius + center[1];
 		pos[2] = dir[2] * radius + center[2];
+		pos[1] = dir[1] * radius + center[1];
+		pos[0] = dir[0] * radius + center[0];
 		for (slot = 0; slot < d3sndw_SlotCount; slot++) {
 			if (((int*) d3sndw_SlotStates)[slot] != 0) {
 				if (d3_GetFloorHeight(d3_CurrentFloor, pos, 0, &raw_x, &raw_y, &height)) {
@@ -227,16 +227,16 @@ void d3snd_UpdateAmbientSources(void)
 					((int*) d3sndw_SlotStates)[slot] = 0;
 				}
 			}
-			dx = (double) pos[0] - center[0];
-			dy = (double) pos[1] - center[1];
 			dz = (double) pos[2] - center[2];
+			dy = (double) pos[1] - center[1];
+			dx = (double) pos[0] - center[0];
 			angle = d3_TwoPi / (float) d3sndw_SlotCount;
 			sine = sin(angle);
 			cosine = cos(angle);
 			rotated[0] = (dx * cosine + dz * sine);
 			pos[0] = rotated[0] + center[0];
-			rotated[1] = dy;
 			rotated[2] = (dz * cosine - dx * sine);
+			rotated[1] = dy;
 			pos[1] = rotated[1] + center[1];
 			pos[2] = rotated[2] + center[2];
 		}

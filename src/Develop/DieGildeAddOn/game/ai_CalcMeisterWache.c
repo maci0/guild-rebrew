@@ -182,7 +182,8 @@ city:
 		((char*) meister) + 0x30
 	);
 	cand = (char*) WACHE_PATROL_GRID;
-	idx1 = idx2 = 8;
+	idx2 = 8;
+	idx1 = idx2;
 	for (p = cand; (int) p < (WACHE_PATROL_GRID + 0xc0); p += 0x18) {
 		i = 8;
 		it = p;
@@ -330,8 +331,8 @@ check:
 			i = bld->slot_index.u16;
 			n = i * 0x21c;
 			((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int*) (n + (ENTITY_TABLE_BASE + 4));
-			((HE_MESSAGE_HEADER*) msg)->f_c.s32 = bld->entity_id.s32;
 			((HE_MESSAGE_HEADER*) msg)->game_time = gm_GameTime.a;
+			((HE_MESSAGE_HEADER*) msg)->f_c.s32 = bld->entity_id.s32;
 			((HE_MESSAGE_HEADER*) msg)->game_time_hour.s32 = gm_GameTime.b;
 			((HE_MESSAGE_HEADER*) msg)->game_time_slice = gm_GameTime.c;
 			((HE_MESSAGE_HEADER*) msg)->game_time_tail.u16 = gm_GameTime.d;
@@ -354,7 +355,7 @@ check:
 				if ((int) (p + 0x165) >= (ENTITY_TABLE_END + 0x165)) {
 					break;
 				}
-				if ((*(short*) p != -1) && (*(int*) (p + 0x16c) == meister->home_building.s32) &&
+				if ((*(unsigned short*) p != 0xffff) && (*(int*) (p + 0x16c) == meister->home_building.s32) &&
 					(*(unsigned char*) (p + 0x165) != 0) && (*(int*) (p + 0x17c) == 0) && (*(int*) (p + 0x184) != 0) &&
 					(*(int*) (*(int*) (p + 0x16c) + 1) == *(int*) (*(int*) (p + 0x184) + 0x2c))) {
 					j = *(int*) (p + 4);
@@ -410,7 +411,7 @@ umland:
 			if ((int) (p + 0x165) >= (ENTITY_TABLE_END + 0x165)) {
 				break;
 			}
-			if ((*(short*) p != -1) && (*(int*) (p + 0x16c) == meister->home_building.s32) &&
+			if ((*(unsigned short*) p != 0xffff) && (*(int*) (p + 0x16c) == meister->home_building.s32) &&
 				(*(unsigned char*) (p + 0x165) != 0) && (*(int*) (p + 0x17c) == 0) && (*(int*) (p + 0x184) != 0) &&
 				(*(int*) (*(int*) (p + 0x184) + 0x2c) == *(int*) (*(int*) (p + 0x16c) + 1))) {
 				*(int*) (msg + 0x38 + n * 4) = *(int*) (p + 4);

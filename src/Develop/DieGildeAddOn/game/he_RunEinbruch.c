@@ -185,8 +185,8 @@ void he_RunEinbruch(char* aktions_rec)
 	case 2:
 		durchsuchtes_gebaeude = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) aktions_rec)->f_ac.s32);
 		if (durchsuchtes_gebaeude != 0) {
-			patrol_search.obj = durchsuchtes_gebaeude;
 			zeiger_x = (char*) ((char*) &gm_EntitySlotTable + durchsuchtes_gebaeude->slot_index.u16 * 0x21c);
+			patrol_search.obj = durchsuchtes_gebaeude;
 			patrol_search.radius = 5000.0f;
 			patrol_search.owner = aktions_rec;
 			patrol_search.found = 0;

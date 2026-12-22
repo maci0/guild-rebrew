@@ -38,8 +38,8 @@ void d3_ClearScene(void)
 		m_FreeTracked(*(void**) (d3_ActiveScene + 0x3c8));
 		*(void**) (d3_ActiveScene + 0x3c8) = 0;
 	}
-	*(void**) 0xfc52f0 = d3_SceneRootSentinel;
 	d3_SceneRootSentinelTail = (char*) 0xfc5100;
+	*(void**) 0xfc52f0 = d3_SceneRootSentinel;
 	*(int*) 0x633b1c = 0;
 	*(int*) 0x633b20 = 0;
 	*(int*) 0x633b24 = 0;
@@ -106,10 +106,10 @@ void d3_ClearScene(void)
 	*(int*) 0x6338b8 = 0;
 	d3_InitSceneCameras();
 	offset = d3_CurrentContextIndex * 0x3e0;
+	*(int*) (offset + 0xfd7c24) = 0;
 	*(int*) 0x63349c = 0;
 	*(int*) 0x5fb5c0 = 4;
 	*(int*) 0x5fb5c4 = 0xf;
-	*(int*) (offset + 0xfd7c24) = 0;
 	*(int*) (offset + 0xfd7c20) = 0;
 	*(char*) (offset + 0xfd7f75) = 0;
 	*(char*) (offset + 0xfd7f74) = 0;

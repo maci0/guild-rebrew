@@ -295,7 +295,7 @@ int ai_MeisterTradeAllgemein(ENTITY_SLOT* besitzer, char* anfrage)
 						}
 						price = gm_GetSeasonPrice(lauf->id, gm_ActiveTownIndex);
 						zwischen = 0x7d00 / price;
-						if (zwischen <= 0) {
+						if (zwischen < 1) {
 							zwischen = 1;
 						}
 						lauf->qty44 = lauf->qty3c;
@@ -336,7 +336,7 @@ int ai_MeisterTradeAllgemein(ENTITY_SLOT* besitzer, char* anfrage)
 						zwischen = 5;
 					}
 					lauf->qty44 = zwischen;
-					if (zwischen <= (price) -1) {
+					if (zwischen < price) {
 						price = zwischen;
 					}
 					lauf->qty44 = price;
@@ -411,8 +411,7 @@ int ai_MeisterTradeAllgemein(ENTITY_SLOT* besitzer, char* anfrage)
 		}
 		/* 0x572-0x975: collect the cart's stock */
 		memset(&v.m, 0, sizeof(v.m));
-		cnt = 0;
-		budget = 0;
+		budget = cnt = 0;
 		n = 0;
 		if (he_CountActiveTradeActions() > ai_GetMaxActiveTradeActions()) {
 			v.m.skip = 1;
@@ -681,8 +680,8 @@ int ai_MeisterTradeAllgemein(ENTITY_SLOT* besitzer, char* anfrage)
 			if (found) {
 				goto next_collect;
 			}
-			price = gm_GetStorageSlotCapacity(q, id);
 			j = 0;
+			price = gm_GetStorageSlotCapacity(q, id);
 			if (*p == 0) {
 				goto clear_slot;
 			}
@@ -712,7 +711,7 @@ int ai_MeisterTradeAllgemein(ENTITY_SLOT* besitzer, char* anfrage)
 					break;
 				}
 			}
-			if (*p != 0) {
+			if (0 != *p) {
 				goto next_collect;
 			}
 		clear_slot:
@@ -817,8 +816,8 @@ int ai_MeisterTradeAllgemein(ENTITY_SLOT* besitzer, char* anfrage)
 						lauf->qty18 = 0;
 						continue;
 					}
-					price = gm_GetStorageSlotCapacity(q, lauf->id);
 					j = 0;
+					price = gm_GetStorageSlotCapacity(q, lauf->id);
 					if (lauf->qty18 == 0) {
 						continue;
 					}

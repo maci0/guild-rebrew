@@ -178,16 +178,16 @@ void d2_RunGraveyardPickerDialog(
 				}
 			}
 			for (i = 0, ep = st.entries; !found && i < 16; i++, ep++) {
-				if (ep->btn == d2_CurrentElementId && i != selft) {
+				if (d2_CurrentElementId == ep->btn && i != selft) {
+					selft = i;
 					flags |= 3;
 					st.selected = i;
-					selft = i;
 					found = 1;
 				}
 			}
 			if (mode == 0) {
 				for (i = 0, rp = &st.rows[0][1]; !found && i < 8; i++, rp += 3) {
-					if (*(rp - 1) == d2_CurrentElementId) {
+					if (d2_CurrentElementId == *(rp - 1)) {
 						st.row = i;
 						found = 1;
 						if (result != 0) {
@@ -213,7 +213,7 @@ void d2_RunGraveyardPickerDialog(
 					}
 				}
 			}
-			else if (mode == 1 && st.button == d2_CurrentElementId) {
+			else if (mode == 1 && d2_CurrentElementId == st.button) {
 				if (result != 0) {
 					result->item = st.entries[selft].item;
 					result->value = *(int*) result->item;

@@ -138,7 +138,7 @@ void d2_DrawField(int idx, int surf)
 		}
 		v = *(int*) ((char*) f + 0x15c);
 		if (v >= 1) {
-			if (f->w < v) {
+			if (f->w <= (v) -1) {
 				v = f->w;
 			}
 			f->w = v;
@@ -403,7 +403,7 @@ void d2_DrawField(int idx, int surf)
 				y =
 					((*(double*) ADDR_6629C8 - ((D2_CONTROL_TL*) e)->value_1f4.real) * ((D2_CONTROL_TL*) e)->height +
 					 f->y);
-				if (y > v) {
+				if (v < y) {
 					y = v;
 				}
 				d2_SetClipRect(d2_ClipLeft, d2_ClipTop, d2_ClipRight, y);

@@ -70,7 +70,7 @@ AI_TURN_ENTITY* ai_UpdateEntityFeud(AI_TURN_ENTITY* entityArg)
 		if (best == -1) {
 			{
 				ret = (0);
-				goto done;
+				return ret;
 			}
 		}
 		d = (signed char) gm_EntityRelationMatrix[best][entity->entity_index.u16];
@@ -187,7 +187,7 @@ pulse:
 	cm_RequestChangeAttribute();
 	{
 		ret = (0);
-		goto done;
+		return ret;
 	}
 
 pulse2:

@@ -44,7 +44,6 @@ void gm_UpdateTownSeasonPrices(int town_index, char* time_source)
 	int curve_value;
 	int item_prototype_address;
 	int unscaled_curve_value;
-	char item_kind;
 
 	gm_PackGameTime(time_source, &stamp);
 	year = stamp.year;
@@ -138,8 +137,7 @@ void gm_UpdateTownSeasonPrices(int town_index, char* time_source)
 	for (slot_index = 0; slot_index < 85; slot_index++) {
 		item_prototype_address =
 			(int) lpObjektePROT + gm_SeasonTable[town_index].slots[slot_index].objekt_id * sizeof(OBJECT_PROTOTYPE);
-		item_kind = *(char*) item_prototype_address;
-		if (item_kind != 0x17 && item_kind != 0x25) {
+		if ((*(char*) item_prototype_address) != 0x17 && (*(char*) item_prototype_address) != 0x25) {
 			gm_SeasonTable[town_index].slots[slot_index].basis_stock =
 				(((double) gm_CalcTownSlotTargetStock(town_index, slot_index) -
 				  gm_SeasonTable[town_index].slots[slot_index].basis_stock) *

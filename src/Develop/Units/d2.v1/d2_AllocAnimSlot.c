@@ -28,9 +28,9 @@ int d2_AllocAnimSlot(unsigned short a, unsigned short b, int rec, unsigned char 
 	v = rec;
 	*(int*) (0xf8a520 + i + (i << 4)) = v;
 	w = a;
-	*(char*) (0xf8a525 + i + (i << 4)) = 0;
-	*(char*) (0xf8a524 + i + (i << 4)) = 0;
 	*(unsigned short*) (0xf8a52d + i + (i << 4)) = w;
+	*(char*) (0xf8a524 + i + (i << 4)) = 0;
+	*(char*) (0xf8a525 + i + (i << 4)) = 0;
 	*(unsigned short*) (0xf8a52f + i + (i << 4)) = b;
 	*(unsigned short*) (0xf8a526 + i + (i << 4)) = 0;
 	p = *(unsigned char**) (v + 0x3e);

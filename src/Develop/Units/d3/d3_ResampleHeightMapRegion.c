@@ -84,9 +84,9 @@ void d3_ResampleHeightMapRegion(
 						);
 						*output_pixel = (int) interpolated_height;
 					}
-					parameter += parameter_step;
-					output_pixel += image_size;
 					output_row++;
+					output_pixel += image_size;
+					parameter += parameter_step;
 				}
 			}
 		}

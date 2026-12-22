@@ -99,8 +99,8 @@ void ai_BuildActionCandidates(AI_TURN_ENTITY* subjectArg)
 		}
 	}
 	else {
-		erfolg_flag = 0;
 		gruppe = 0;
+		erfolg_flag = 0;
 		kandidaten[0] = 0;
 		kandidaten[1] = 0;
 		kandidaten[2] = 0;
@@ -161,7 +161,7 @@ void ai_BuildActionCandidates(AI_TURN_ENTITY* subjectArg)
 				break;
 			}
 			entity_zeiger = gm_LookupEntityRecordById(out[i].entity_id_feld);
-			if (!entity_zeiger || entity_zeiger == ((char*) subjekt)) {
+			if (!entity_zeiger || ((char*) subjekt) == entity_zeiger) {
 				continue;
 			}
 			ai_ActionCandidates[kandidaten_zahl].flags = 1;
@@ -322,7 +322,7 @@ void ai_BuildActionCandidates(AI_TURN_ENTITY* subjectArg)
 				subjekt->entity_state.u8 == 5) {
 				erfolg_flag = 1;
 			}
-			if (*(unsigned char*) (entity_zeiger + 0x166) == subjekt->f_168) {
+			if (subjekt->f_168 == *(unsigned char*) (entity_zeiger + 0x166)) {
 				erfolg_flag |= 4;
 			}
 			if (!erfolg_flag) {
@@ -330,7 +330,7 @@ void ai_BuildActionCandidates(AI_TURN_ENTITY* subjectArg)
 			}
 
 			for (j = 0; j < kandidaten_zahl; j++) {
-				if (ai_ActionCandidates[j].entity == entity_zeiger - 2) {
+				if (entity_zeiger - 2 == ai_ActionCandidates[j].entity) {
 					ai_ActionCandidates[j].flags |= erfolg_flag;
 
 					break;

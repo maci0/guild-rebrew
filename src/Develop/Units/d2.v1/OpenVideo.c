@@ -139,8 +139,8 @@ int OpenVideo(char* name, void* hwnd, int x, int y, int w, int h, int flags, int
 				}
 				com = *(Com**) (v + 0x13c);
 				desc[0] = 0x7c;
-				*(&desc[0x68 / 4]) = 0x184200;
 				desc[1] = 1;
+				*(&desc[0x68 / 4]) = 0x184200;
 				if ((*(long(__stdcall**)(Com*, int*, void**, void*))(com->vt + 0x18 / 4))(
 						com,
 						desc,

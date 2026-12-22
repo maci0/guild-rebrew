@@ -191,21 +191,21 @@ unsigned int gm_RebuildLoadedReferences(void)
 						*(unsigned char*) (r + 0xf0) &= 0xef;
 					}
 					(*(volatile void (**)(char*))(*(unsigned char*) r * 4 + he_EventDispatchHandlers))(r);
-					gm_InWorldHud = 0;
 					*(int*) (r + 0x70) = saved_scene_link;
+					gm_InWorldHud = 0;
 				}
 			}
 			if (*(unsigned char*) r == 0xc) {
 				continue;
 			}
-			if (*(volatile unsigned char*) r == 0xd) {
+			if (*(unsigned char*) r == 0xd) {
 				gm_ResolveEntityById(&resolved_entity_or_type_flag, 0, 0, *(int*) (r + 0xb8));
 				if (resolved_entity_or_type_flag) {
 					d3_UpdateBuildStageMeshes(r);
 				}
 				continue;
 			}
-			if (*(volatile unsigned char*) r == 0xf) {
+			if (*(unsigned char*) r == 0xf) {
 				resolved_record = gm_FindRecordById(*(int*) (r + 0x10));
 				if (resolved_record) {
 					*(char**) (resolved_record + 0x24) = r;

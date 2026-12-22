@@ -39,7 +39,7 @@ void d3_SetupLeftEdgeStep(int topIdx, int botIdx)
 		STEP_X = sx;
 		sz = (int) (((__int64) d3_RasterVertexZ[botIdx] - z0) * 0x10000 / dy);
 	}
+	STEP_Z = sz;
 	d3_RasterLeftX = ((((y0 + 0xffff) & ~0xffff) - y0) * sx >> 16) + x0;
 	d3_RasterLeftZ = ((((y0 + 0xffff) & ~0xffff) - y0) * sz >> 16) + z0;
-	STEP_Z = sz;
 }

@@ -249,7 +249,7 @@ char* d2_RunOfficeListDialog(int officeKind, int arg1, int titleId, int fallback
 	select:
 		if (io_LeftButtonPressed && (d2_DialogButtonAction != -1)) {
 			res = 0;
-			if (count > 0) {
+			if (0 < count) {
 				j = 0;
 				while (j < count) {
 					if (rec[j].h1 == d2_CurrentElementId) {

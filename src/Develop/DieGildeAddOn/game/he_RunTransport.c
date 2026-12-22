@@ -24,8 +24,8 @@ int he_RunTransport(void)
 	edi = (*(F3*) 0x5aa940)(1, 0, 0x44);
 	ebp = (*(F3*) 0x5aa940)(1, 0, 0x45);
 	eax = (*(F3*) 0x5aa940)(1, 1, *(int*) (esi + 0xb0));
-	ebx = (*(F3*) 0x5aa940)(1, 1, *(int*) (esi + 0xb4));
 	*(int*) (buf + 0x28) = eax;
+	ebx = (*(F3*) 0x5aa940)(1, 1, *(int*) (esi + 0xb4));
 	if (edi == 0) {
 		*(int*) (esi + 0x70) = -1;
 	}
@@ -89,17 +89,17 @@ int he_RunTransport(void)
 				(*(F1*) 0x47639c)(0x62739c);
 			}
 			edx = *(int*) (esi + 0xd4) + 1;
-			*(int*) (esi + 0xd4) = edx;
-			ebx = 5;
 			eax = *(int*) 0x756210;
+			ebx = 5;
+			*(int*) (esi + 0xd4) = edx;
 			edx = (int) (esi + 0x60);
 			*(int*) (edx) = eax;
 			*(int*) (edx + 4) = *(int*) 0x756268;
 			*(int*) (edx + 8) = *(int*) 0x75626c;
 			*(short*) (edx + 12) = *(short*) 0x756270;
 			eax = *(int*) 0x756210;
-			*(int*) (edi) = eax;
 			*(int*) (esi + 0x56) = *(int*) 0x756268;
+			*(int*) (edi) = eax;
 			*(int*) (esi + 0x5a) = *(int*) 0x75626c;
 			*(short*) (esi + 0x5e) = *(short*) 0x756270;
 			(*(int(__cdecl**)(void*, int, int, int)) 0x5a78f0)(esi + 0x60, 0, 5, 0);
@@ -127,9 +127,9 @@ int he_RunTransport(void)
 		*(int*) (esi + 0xec) = -1;
 		eax = (*(F3*) 0x5aa940)(1, 1, *(int*) (esi + 0xb4));
 		*(int*) (buf + 0x1c) = *(int*) 0x756268;
-		*(int*) (buf + 0x18) = *(int*) 0x756210;
-		*(int*) (buf + 0x20) = *(int*) 0x75626c;
 		*(short*) (buf + 0x24) = *(short*) 0x756270;
+		*(int*) (buf + 0x20) = *(int*) 0x75626c;
+		*(int*) (buf + 0x18) = *(int*) 0x756210;
 		(*(int(__cdecl**)(void*, int, int, int)) 0x5a78f0)(buf + 0x18, 0, 0, 1);
 		eax = (*(F3*) 0x5aa940)(1, 1, *(int*) (esi + 0xb4));
 		edi = eax;
@@ -442,7 +442,7 @@ void he_RunTransport(char* action)
 		}
 		else {
 			if (TRANSPORT_RAIN_EFFECT != 0 && *TRANSPORT_RAIN_EFFECT > 200) {
-				condition_chance_percent = condition_chance_percent - TRANSPORT_RAIN_PENALTY;
+				condition_chance_percent = (condition_chance_percent - TRANSPORT_RAIN_PENALTY);
 			}
 		}
 		n = gm_RandomMod(0x69);

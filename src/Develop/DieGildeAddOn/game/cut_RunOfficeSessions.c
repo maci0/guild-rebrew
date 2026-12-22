@@ -284,7 +284,7 @@ void cut_RunOfficeSessions(char* event)
 		cm_WaitNetworkSyncBanner((int) str_empty);
 		if (amt_GetOfficeGroupHumanFlags(amts_gruppe) == 0) {
 			unsigned short v = gm_LocalPlayerSlot;
-			if (*(int*) (event + 0xc) == *(int*) (gm_EntityIdField + (unsigned int) v * 0x21c)) {
+			if (*(int*) (gm_EntityIdField + (unsigned int) v * 0x21c) == *(int*) (event + 0xc)) {
 				amt_ResolveOfficeApplications(amts_gruppe, slot_zahl, &mid[0x38]);
 			}
 		}
@@ -306,7 +306,7 @@ void cut_RunOfficeSessions(char* event)
 			}
 
 			auswahl_zahl = teilnehmer_zahl;
-			if (event_personen > 0) {
+			if (0 < event_personen) {
 				paket_zeiger = CUT_OFFICE_VA_9B0E24 + teilnehmer_zahl * 0x35c;
 				for (n = 0; n < event_personen; n++) {
 					int q;
@@ -701,7 +701,7 @@ void cut_RunOfficeSessions(char* event)
 			}
 			/* native 0x4db5f5..0x4dc199: second packet pass */
 			abwahl_zahl = 0;
-			if (slot_zahl > 0) {
+			if (0 < slot_zahl) {
 				i = 0;
 				while (i < slot_zahl) {
 					if (*(unsigned char*) (&mid[0x48] + i * 0x18) == 3 && *(int*) (&mid[0x44] + i * 0x18) != 0) {
@@ -937,7 +937,7 @@ void cut_RunOfficeSessions(char* event)
 							cut_RunTurnRound((unsigned int*) event, &blkA.blkD);
 							cut_WaitSeconds(0x3e8);
 							d2_SetFormVisibility(aktiv_fenster, 1);
-							if (teilnehmer_zahl > 0) {
+							if (0 < teilnehmer_zahl) {
 								int auswahl_zahl, curId;
 								auswahl_zahl = 0;
 								id_oder_fenster = CUT_OFFICE_VA_9B0EB4;
@@ -1059,8 +1059,8 @@ void cut_RunOfficeSessions(char* event)
 											1;
 										io_AppendText((char*) 0x12e4, *(unsigned short*) blkA.kandidaten[sieger_index]);
 										cut_WaitSeconds(0xfa0);
-										if (((unsigned int*) event)[3] ==
-											*(int*) (gm_EntityIdField + (unsigned int) gm_LocalPlayerSlot * 0x21c)) {
+										if (*(int*) (gm_EntityIdField + (unsigned int) gm_LocalPlayerSlot * 0x21c) ==
+											((unsigned int*) event)[3]) {
 											temp_oder_befehl = amt_SendOfficeCommand(
 												*(unsigned char*) (slot_zeiger - 8),
 												(unsigned char*) blkA.kandidaten[sieger_index],

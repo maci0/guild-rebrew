@@ -6,7 +6,7 @@ void d3_BlitWeightedFloorRows16(char* output, unsigned char* weights, unsigned c
 	unsigned int columns, offset, pixel, red, green, blue, result;
 	unsigned int pa, pb, pc, pd, w0, w1, w2, w3;
 	unsigned char *source, *w, *a, *b, *c, *d;
-	if (sources[0] == sources[1] && sources[0] == sources[2] && sources[0] == sources[3]) {
+	if (sources[0] == sources[1] && sources[2] == sources[0] && sources[3] == sources[0]) {
 		source = sources[0];
 		offset = 0;
 		do {
@@ -42,16 +42,16 @@ void d3_BlitWeightedFloorRows16(char* output, unsigned char* weights, unsigned c
 		do {
 			a = sources[0] + offset;
 			b = sources[1] + offset;
-			c = sources[2] + offset;
-			d = sources[3] + offset;
+			w1 = w[1];
+			w2 = w[2];
 			pa = *(unsigned int*) a;
 			pb = *(unsigned int*) b;
-			pc = *(unsigned int*) c;
-			w2 = w[2];
-			w3 = w[3];
-			w1 = w[1];
-			pd = *(unsigned int*) d;
+			c = sources[2] + offset;
+			d = sources[3] + offset;
 			w0 = w[0];
+			pc = *(unsigned int*) c;
+			pd = *(unsigned int*) d;
+			w3 = w[3];
 			offset += *(int*) 0xfc0d40;
 			w += *(int*) 0xfc0d40;
 			blue = (pa & 255) * w0;

@@ -41,6 +41,7 @@ int d3_GetTerrainSurfaceType(int x, int y, int* img)
 /* ADDRESS: GOLDDE 0x0045dc00 */
 void d3_ResampleTerrainSupermap(unsigned int* srcMap, int* dstMap)
 {
+	int* dstMap_local = dstMap;
 	unsigned int dstW, srcW, scale, half, blocks, x, y, k;
 	float invScaleY;
 	unsigned char* srcH;
@@ -55,17 +56,16 @@ void d3_ResampleTerrainSupermap(unsigned int* srcMap, int* dstMap)
 	unsigned char h10;
 	unsigned char h00;
 	unsigned char h11;
-	unsigned char h01;
 	int mid;
 	int t00;
 
-	dstW = dstMap[8];
+	dstW = dstMap_local[8];
 	srcW = srcMap[0];
 	scale = dstW / srcW;
-	invScaleY = 1.0f / ((float*) dstMap)[5];
+	invScaleY = 1.0f / ((float*) dstMap_local)[5];
 	srcH = (unsigned char*) srcMap[4];
-	dstH = (unsigned char*) dstMap[10];
-	dstTypes = (int*) dstMap[9];
+	dstH = (unsigned char*) dstMap_local[10];
+	dstTypes = (int*) dstMap_local[9];
 	histBytes = (dstW * 8 - dstW) * 4;
 	if (scale == 0) {
 		s = srcW / dstW;
@@ -78,11 +78,11 @@ void d3_ResampleTerrainSupermap(unsigned int* srcMap, int* dstMap)
 							hv = ((unsigned char*) srcMap[4])[sy * srcW + sx];
 							sum += (unsigned int) (int) (((double) hv * (double) ((float*) srcMap)[0x31] +
 														  (double) ((float*) srcMap)[0x25] -
-														  (double) ((float*) dstMap)[1]) *
+														  (double) ((float*) dstMap_local)[1]) *
 														 (double) invScaleY);
 						}
 					}
-					((unsigned char*) dstMap[10])[y * dstW + x] = (sum / (s * s));
+					((unsigned char*) dstMap_local[10])[y * dstW + x] = (sum / (s * s));
 					memset(hist, 0, histBytes);
 					for (sy = y * s; sy < (y + 1) * s; sy++) {
 						for (sx = x * s; sx < (x + 1) * s; sx++) {
@@ -99,10 +99,10 @@ void d3_ResampleTerrainSupermap(unsigned int* srcMap, int* dstMap)
 						}
 					}
 					if (bestType != -1) {
-						*(unsigned int*) ((char*) dstMap[9] + (y * dstW + x) * 0x1c) = bestType;
+						*(unsigned int*) ((char*) dstMap_local[9] + (y * dstW + x) * 0x1c) = bestType;
 					}
 					else {
-						*(unsigned int*) ((char*) dstMap[9] + (y * dstW + x) * 0x1c) = 0;
+						*(unsigned int*) ((char*) dstMap_local[9] + (y * dstW + x) * 0x1c) = 0;
 					}
 				}
 			}
@@ -113,11 +113,11 @@ void d3_ResampleTerrainSupermap(unsigned int* srcMap, int* dstMap)
 			for (y = 0; y < srcW; y++) {
 				for (x = 0; x < srcW; x++) {
 					hv = ((unsigned char*) srcMap[4])[y * srcW + x];
-					((unsigned char*) dstMap[10])[(y * scale) * dstW + x * scale] =
+					((unsigned char*) dstMap_local[10])[(y * scale) * dstW + x * scale] =
 						(int) (((double) hv * (double) ((float*) srcMap)[0x31] + (double) ((float*) srcMap)[0x25] -
-								(double) ((float*) dstMap)[1]) *
+								(double) ((float*) dstMap_local)[1]) *
 							   (double) invScaleY);
-					*(int*) ((char*) dstMap[9] + ((y * scale) * dstW + x * scale) * 0x1c) =
+					*(int*) ((char*) dstMap_local[9] + ((y * scale) * dstW + x * scale) * 0x1c) =
 						d3_GetTerrainSurfaceType(x, y, (int*) srcMap);
 				}
 			}
@@ -131,20 +131,22 @@ void d3_ResampleTerrainSupermap(unsigned int* srcMap, int* dstMap)
 		}
 		for (y = 0; y < blocks; y++) {
 			for (x = 0; x < blocks; x++) {
-				h10 = ((unsigned char*) dstMap[10])[(y * scale) * dstW + (((x * scale + scale) & (dstW - 1)))];
-				h00 = ((unsigned char*) dstMap[10])[(y * scale) * dstW + x * scale];
+				h00 = ((unsigned char*) dstMap_local[10])[(y * scale) * dstW + x * scale];
+				h10 = ((unsigned char*) dstMap_local[10])[(y * scale) * dstW + (((x * scale + scale) & (dstW - 1)))];
 				h11 = ((
 					unsigned char*
-				) dstMap[10])[(((y * scale + scale) & (dstW - 1))) * dstW + (((x * scale + scale) & (dstW - 1)))];
-				h01 = ((unsigned char*) dstMap[10])[(((y * scale + scale) & (dstW - 1))) * dstW + x * scale];
-				mid = (h01 + (h00 + h11) + h10) >> 2;
-				t00 = *(int*) ((char*) dstMap[9] + ((y * scale) * dstW + x * scale) * 0x1c);
-				((unsigned char*) dstMap[10])[(y * scale) * dstW + x * scale + half] = ((mid + (h00 + h10) * 2) / 5);
-				((unsigned char*) dstMap[10])[(y * scale + half) * dstW + x * scale] = ((mid + (h00 + h01) * 2) / 5);
-				((unsigned char*) dstMap[10])[(y * scale + half) * dstW + x * scale + half] = mid;
-				*(int*) ((char*) dstMap[9] + ((y * scale) * dstW + x * scale + half) * 0x1c) = t00;
-				*(int*) ((char*) dstMap[9] + ((y * scale + half) * dstW + x * scale) * 0x1c) = t00;
-				*(int*) ((char*) dstMap[9] + ((y * scale + half) * dstW + x * scale + half) * 0x1c) = t00;
+				) dstMap_local[10])[(((y * scale + scale) & (dstW - 1))) * dstW + (((x * scale + scale) & (dstW - 1)))];
+				hv = ((unsigned char*) dstMap_local[10])[(((y * scale + scale) & (dstW - 1))) * dstW + x * scale];
+				mid = (hv + (h00 + h11) + h10) >> 2;
+				t00 = *(int*) ((char*) dstMap_local[9] + ((y * scale) * dstW + x * scale) * 0x1c);
+				((unsigned char*) dstMap_local[10])[(y * scale) * dstW + x * scale + half] =
+					((mid + (h00 + h10) * 2) / 5);
+				((unsigned char*) dstMap_local[10])[(y * scale + half) * dstW + x * scale] =
+					((mid + (h00 + hv) * 2) / 5);
+				((unsigned char*) dstMap_local[10])[(y * scale + half) * dstW + x * scale + half] = mid;
+				*(int*) ((char*) dstMap_local[9] + ((y * scale) * dstW + x * scale + half) * 0x1c) = t00;
+				*(int*) ((char*) dstMap_local[9] + ((y * scale + half) * dstW + x * scale) * 0x1c) = t00;
+				*(int*) ((char*) dstMap_local[9] + ((y * scale + half) * dstW + x * scale + half) * 0x1c) = t00;
 			}
 		}
 		scale = half;
@@ -205,7 +207,7 @@ char d3_ProjectObjectToSupermap(void* obj, void* smap)
 		for (i = 0; i < ((int**) obj)[0x73][_mk_43]; i++, vertex_coords += 0x14) {
 			vertex_coords[4] = (vertex_coords[0] - ((float*) smap)[0]) * 0 [invScale] + 0.875f;
 			vertex_coords[5] = 2 [invScale] * (vertex_coords[2] - ((float*) smap)[2]) + 0.875f;
-			projected_height = (vertex_coords[1] - ((float*) smap)[1]) * invScale[1];
+			projected_height = ((*(vertex_coords + 1)) - ((float*) smap)[1]) * invScale[1];
 			projected_height = 254.0f < (1.0f > projected_height ? 1.0 : projected_height)
 								   ? 254.0f
 								   : (1.0f > projected_height ? 1.0f : projected_height);
@@ -221,8 +223,8 @@ char d3_ProjectObjectToSupermap(void* obj, void* smap)
 		}
 		face = (int*) ((int**) obj)[0x73][1];
 		for (; remaining_faces > 0; --remaining_faces, face += 10) {
-			vertex_c = 2 [face];
 			vertex_a = face[0];
+			vertex_c = 2 [face];
 			vertex_b = face[1];
 			d3_CalculateTriangleNormal((void*) vertex_a, (void*) vertex_b, (void*) vertex_c, invScale);
 			if (fabs(invScale[1]) < 0.05 && ((((unsigned char*) obj)[0x212] & 0x40) == 0)) {

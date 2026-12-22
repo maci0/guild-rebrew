@@ -46,8 +46,8 @@ float d3_CalcFloorFogDistance(float* floor, float* camPos, float* camRot)
 	plane[0][2] = (camRot[2] * 0.0f - camRot[10] * *(float*) 0x5eb780) + c2;
 	plane[0][3] = plane[0][2] * t[2] + plane[0][1] * t[1] + plane[0][0] * t[0];
 	plane_basis_x = camRot[8] * 0.0f + c0;
-	plane[1][0] = plane_basis_x + camRot[0];
 	plane_basis_y = camRot[9] * 0.0f + c1;
+	plane[1][0] = plane_basis_x + camRot[0];
 	plane[1][1] = plane_basis_y + camRot[1];
 	plane_basis_z = camRot[10] * 0.0f + c2;
 	plane[1][2] = plane_basis_z + camRot[2];
@@ -140,8 +140,8 @@ float d3_CalcFloorFogDistance(float* floor, float* camPos, float* camRot)
 	plane[0][2] = (camRot[2] * 0.0f - camRot[10] * flt_1_0) + c2;
 	plane[0][3] = plane[0][2] * t[2] + plane[0][1] * t[1] + plane[0][0] * t[0];
 	plane_basis_x = camRot[8] * 0.0f + c0;
-	plane[1][0] = plane_basis_x + camRot[0];
 	plane_basis_y = camRot[9] * 0.0f + c1;
+	plane[1][0] = plane_basis_x + camRot[0];
 	plane[1][1] = plane_basis_y + camRot[1];
 	plane_basis_z = camRot[10] * 0.0f + c2;
 	plane[1][2] = plane_basis_z + camRot[2];

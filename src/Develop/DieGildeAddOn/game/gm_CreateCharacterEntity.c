@@ -76,8 +76,8 @@ short gm_CreateCharacterEntity(
 	char* p;
 	float weight;
 
-	p = (char*) 0x770b80;
 	idx = 0;
+	p = (char*) 0x770b80;
 	for (; (int) p < (int) 0x7d5f80; p += 0x21c, idx++) {
 		if (W(p, 0) == 0xffff) {
 			break;

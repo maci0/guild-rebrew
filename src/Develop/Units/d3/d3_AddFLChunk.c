@@ -126,7 +126,6 @@ void d3_AddFLChunk(char* name, char flag)
 	int material;
 	int dstoff;
 	int len;
-	int newcount;
 	char* buf;
 	float sina;
 	float cosa;
@@ -231,8 +230,8 @@ void d3_AddFLChunk(char* name, char flag)
 		x1 = vx * cosb + vz * sinb;
 		z1 = vz * cosb - vx * sinb;
 		obj->poi[i].pos[0] = x1 * -1.0 * cosb + z1 * sinb;
-		obj->poi[i].pos[1] = vy;
 		obj->poi[i].pos[2] = z1 * cosb - x1 * sinb;
+		obj->poi[i].pos[1] = vy;
 	}
 	if (info.anzahl_mat > 0) {
 		marker = m_alloc(info.anzahl_mat, "d3_io_fs:RemoveDoubleMaterials");
@@ -316,9 +315,9 @@ void d3_AddFLChunk(char* name, char flag)
 	}
 	obj->anzahl_pol = info.anzahl_pol;
 	obj->pol = m_alloc(info.anzahl_pol * 0x38, "d3_io_fs:AddFLChunk(pol)");
-	block_dst = obj->pol;
-	block_src = info.pol;
 	block_count = info.anzahl_pol * sizeof(FL_POL);
+	block_src = info.pol;
+	block_dst = obj->pol;
 #ifdef NOASM
 	{
 		char* copy_dst_ = (char*) (block_dst);
@@ -399,7 +398,7 @@ void d3_AddFLChunk(char* name, char flag)
 	/* clang-format on */
 #endif
 	dstoff = 0;
-	newcount = 0;
+	j = 0;
 	for (i = 0; i < obj->anzahl_pol; i++) {
 		material = info.pol[i].material;
 		if (material < 0) {
@@ -411,7 +410,7 @@ void d3_AddFLChunk(char* name, char flag)
 		marker[material] = 1;
 		for (n = 0; n < obj->anzahl_pol; n++) {
 			if (info.pol[n].material == material) {
-				obj->pol[n].material = newcount;
+				obj->pol[n].material = j;
 			}
 		}
 		block_dst = (char*) info.mat + dstoff;
@@ -454,8 +453,8 @@ void d3_AddFLChunk(char* name, char flag)
 	}
 	/* clang-format on */
 #endif
+		j++;
 		dstoff += sizeof(FL_MAT);
-		newcount++;
 	}
 	m_FreeTracked(tmpmat);
 	m_FreeTracked(marker);

@@ -98,8 +98,8 @@ L_100:
 	}
 	span = ADD32(ROW_WIDTH, RADIUS * 2);
 	x = SUB32(left, RADIUS);
-	remaining = SUB32(stride, left);
 	x = x <= 0 ? 0 : x;
+	remaining = SUB32(stride, left);
 	if (span >= remaining) {
 		span = remaining;
 	}

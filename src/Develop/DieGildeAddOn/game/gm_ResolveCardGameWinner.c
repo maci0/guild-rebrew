@@ -7,6 +7,7 @@
 /* ADDRESS: GOLDDE 0x004a8190 */
 short gm_ResolveCardGameWinner(void)
 {
+	short result;
 	int a[3];
 	int b[3];
 	int res[3] = {0};
@@ -43,7 +44,7 @@ short gm_ResolveCardGameWinner(void)
 	}
 	else if (r0 == 0) {
 		if (r1 == 0) {
-			i = gm_GetHighestCard((int*) (tbl + 0xc), 0) <= gm_GetHighestCard((int*) (tbl + 0x40), 0);
+			i = gm_GetHighestCard((int*) (tbl + 0x40), 0) >= gm_GetHighestCard((int*) (tbl + 0xc), 0);
 		}
 		else {
 			i = 1;
@@ -62,18 +63,19 @@ short gm_ResolveCardGameWinner(void)
 		else {
 			switch (r0) {
 			case 1:
-				if (a[1] < a[0]) {
+				if (a[0] > a[1]) {
 					i = 0;
 				}
-				else if (a[1] > a[0]) {
-					i = 1;
+				else if (a[1] <= a[0]) {
+					i = b[0] <= b[1];
 				}
 				else {
-					i = b[0] <= b[1];
+					i = 1;
 				}
 				break;
 			case 2:
-				if (a[1] < a[0]) {
+				/* NOLINTBEGIN(bugprone-branch-clone): native tests each pair in turn. */
+				if (a[0] > a[1]) {
 					i = 0;
 				}
 				else if (a[1] > a[0]) {
@@ -82,12 +84,13 @@ short gm_ResolveCardGameWinner(void)
 				else if (c[0] > c[1]) {
 					i = 0;
 				}
-				else if (c[0] < c[1]) {
+				else if (c[1] > c[0]) {
 					i = 1;
 				}
 				else {
 					i = b[0] <= b[1];
 				}
+				/* NOLINTEND(bugprone-branch-clone) */
 				break;
 			case 3:
 			case 5:
@@ -106,7 +109,10 @@ short gm_ResolveCardGameWinner(void)
 	}
 	if (flag[2] != 0) {
 		*(int*) (tbl + 0xbc) = res[i];
-		return i;
+		{
+			result = i;
+			goto done;
+		}
 	}
 	if (res[i] == 0 && r2 == 0) {
 		x = gm_GetHighestCard((int*) (tbl + i * 0x34 + 0xc), 0);
@@ -114,70 +120,115 @@ short gm_ResolveCardGameWinner(void)
 		if (x <= y) {
 			i = 1;
 		}
-		return i;
+		{
+			result = i;
+			goto done;
+		}
 	}
 	if (res[i] == 0) {
 		*(int*) (tbl + 0xbc) = r2;
-		return 2;
+		{
+			result = 2;
+			goto done;
+		}
 	}
 	if (r2 != 0 && r2 >= res[i]) {
 		if (r2 > res[i]) {
 			*(int*) (tbl + 0xbc) = r2;
-			return 2;
+			{
+				result = 2;
+				goto done;
+			}
 		}
 		if (r2 == res[i]) {
 			switch (res[i]) {
 			case 1:
 				if (a[2] < a[i]) {
 					*(int*) (tbl + 0xbc) = res[i];
-					return i;
+					{
+						result = i;
+						goto done;
+					}
 				}
 				else if (a[2] > a[i]) {
 					*(int*) (tbl + 0xbc) = r2;
-					return 2;
+					{
+						result = 2;
+						goto done;
+					}
 				}
 				else if (b[i] <= b[2]) {
 					*(int*) (tbl + 0xbc) = r2;
-					return 2;
+					{
+						result = 2;
+						goto done;
+					}
 				}
 				else {
 					*(int*) (tbl + 0xbc) = res[i];
-					return i;
+					{
+						result = i;
+						goto done;
+					}
 				}
 			case 2:
 				if (a[2] < a[i]) {
 					*(int*) (tbl + 0xbc) = res[i];
-					return i;
+					{
+						result = i;
+						goto done;
+					}
 				}
 				else if (a[2] > a[i]) {
 					*(int*) (tbl + 0xbc) = r2;
-					return 2;
+					{
+						result = 2;
+						goto done;
+					}
 				}
 				else if (c[2] < c[i]) {
 					*(int*) (tbl + 0xbc) = res[i];
-					return i;
+					{
+						result = i;
+						goto done;
+					}
 				}
 				else if (c[2] > c[i]) {
 					*(int*) (tbl + 0xbc) = r2;
-					return 2;
+					{
+						result = 2;
+						goto done;
+					}
 				}
 				else if (b[i] <= b[2]) {
 					*(int*) (tbl + 0xbc) = r2;
-					return 2;
+					{
+						result = 2;
+						goto done;
+					}
 				}
 				else {
 					*(int*) (tbl + 0xbc) = res[i];
-					return i;
+					{
+						result = i;
+						goto done;
+					}
 				}
 			case 3:
 			case 5:
 			case 7:
 				if (a[i] <= a[2]) {
 					*(int*) (tbl + 0xbc) = r2;
-					return 2;
+					{
+						result = 2;
+						goto done;
+					}
 				}
 				*(int*) (tbl + 0xbc) = res[i];
-				return i;
+				{
+					result = i;
+					goto done;
+				}
 			case 4:
 				x = gm_GetHighestCard((int*) (tbl + i * 0x34 + 0xc), 0);
 				y = gm_GetHighestCard((int*) (tbl + 0x74), 0);
@@ -185,21 +236,41 @@ short gm_ResolveCardGameWinner(void)
 					i = 2;
 				}
 				*(int*) (tbl + 0xbc) = res[i];
-				return i;
+				{
+					result = i;
+					goto done;
+				}
 			case 6:
 			case 8:
 				if (b[i] <= b[2]) {
 					*(int*) (tbl + 0xbc) = r2;
-					return 2;
+					{
+						result = 2;
+						goto done;
+					}
 				}
 				*(int*) (tbl + 0xbc) = res[i];
-				return i;
+				{
+					result = i;
+					goto done;
+				}
 			}
-			return i;
+			{
+				result = i;
+				goto done;
+			}
 		}
 		*(int*) (tbl + 0xbc) = r2;
-		return 2;
+		{
+			result = 2;
+			goto done;
+		}
 	}
 	*(int*) (tbl + 0xbc) = res[i];
-	return i;
+	{
+		result = i;
+		goto done;
+	}
+done:
+	return result;
 }

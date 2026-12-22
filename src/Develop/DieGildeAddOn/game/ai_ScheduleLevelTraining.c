@@ -183,11 +183,11 @@ void ai_ScheduleLevelTraining(void)
 							i++;
 						} while (i < candidateCount);
 					}
+					msg.selected_entity_id = *(int*) (selected_entity + 4);
 					msg.f36 = 0x11;
 					msg.message_type = 0x5e;
 					msg.candidate_entity_id = *(int*) (best_candidate + 4);
 					msg.fc = -1;
-					msg.selected_entity_id = *(int*) (selected_entity + 4);
 					msg.range_stat_id = gm_GetRangeStatId(selected_range_stat_id, 1);
 					msg.wealth_score = selected_wealth_score;
 					cm_SendCopyEntityData(&msg);

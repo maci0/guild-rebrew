@@ -355,9 +355,9 @@ BGF_OBJ* d3_LoadAGF(char* name, char* objectName, char* nametab, int namestep, i
 
 	obj->anzahl_polys = hdr.anzahl_pol;
 	obj->polys = m_alloc(hdr.anzahl_pol * 0x38, str_d3_io_LoadAGF_pol);
-	copy_dst = obj->polys;
-	copy_src = hdr.pol;
 	copy_size = hdr.anzahl_pol * 0x38;
+	copy_src = hdr.pol;
+	copy_dst = obj->polys;
 #ifdef NOASM
 	{
 		char* copy_dst_ = (char*) (copy_dst);
@@ -399,9 +399,9 @@ BGF_OBJ* d3_LoadAGF(char* name, char* objectName, char* nametab, int namestep, i
 	/* Compact the used texture records to the front of the header block. */
 	seen = m_alloc(hdr.anzahl_tex, str_d3_io_Materials_bool);
 	snapshot = m_alloc(hdr.anzahl_tex * 0xe0, str_d3_io_TempMat_ReOrder);
-	copy_dst = snapshot;
-	copy_src = hdr.tex;
 	copy_size = hdr.anzahl_tex * 0xe0;
+	copy_src = hdr.tex;
+	copy_dst = snapshot;
 #ifdef NOASM
 	{
 		char* copy_dst_ = (char*) (copy_dst);

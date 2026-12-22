@@ -250,16 +250,16 @@ char* d3_CreateMorphAnimation(
 					 *(float*) (*(int*) (source_model + 0x27c) + i * 0xc + 4);
 				dz = *(float*) (*(int*) (target_model + 0x27c) + i * 0xc + 8) -
 					 *(float*) (*(int*) (source_model + 0x27c) + i * 0xc + 8);
-				*(float*) (r + i * 0x10) = dx;
-				*(float*) (r + i * 0x10 + 4) = dy;
 				*(float*) (r + i * 0x10 + 8) = dz;
+				*(float*) (r + i * 0x10 + 4) = dy;
+				*(float*) (r + i * 0x10) = dx;
 				if (!(dx > minx)) {
 					minx = dx;
 				}
 				if (!(dy > miny)) {
 					miny = dy;
 				}
-				if (!(dz > minz)) {
+				if (!(minz < dz)) {
 					minz = dz;
 				}
 				if (!(dx < maxx)) {

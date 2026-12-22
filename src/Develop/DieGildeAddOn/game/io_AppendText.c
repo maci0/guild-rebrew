@@ -264,22 +264,22 @@ int io_AppendText(char* format_selector, ...)
 						digit,
 						format_or_render
 					);
-					if (text_pos_or_form >= 0) {
+					if (text_pos_or_form < 0) {
+						text_pos_or_form = text_index - format_or_render;
+						sprintf(
+							S.work,
+							(char*) IO_APPEND_ADDRESS(0x68b3f8, 0x635a48),
+							(char*) arg_len_or_result,
+							(char*) substitution_source
+						);
+					}
+					else {
 						text_pos_or_form = io_CopyTrailingDigits(S.text, text_pos_or_form, arg_bufs[5]);
 						sprintf(
 							S.work,
 							(char*) IO_APPEND_ADDRESS(0x6a22d8, 0x64c824),
 							(char*) arg_len_or_result,
 							arg_bufs[5],
-							(char*) substitution_source
-						);
-					}
-					else {
-						text_pos_or_form = text_index - format_or_render;
-						sprintf(
-							S.work,
-							(char*) IO_APPEND_ADDRESS(0x68b3f8, 0x635a48),
-							(char*) arg_len_or_result,
 							(char*) substitution_source
 						);
 					}
@@ -297,22 +297,22 @@ int io_AppendText(char* format_selector, ...)
 						digit,
 						format_or_render
 					);
-					if (text_pos_or_form >= 0) {
+					if (text_pos_or_form < 0) {
+						text_pos_or_form = text_index - format_or_render;
+						sprintf(
+							S.work,
+							(char*) IO_APPEND_ADDRESS(0x68b3f8, 0x635a48),
+							(char*) arg_len_or_result,
+							(char*) substitution_source
+						);
+					}
+					else {
 						text_pos_or_form = io_CopyTrailingDigits(S.text, text_pos_or_form, arg_bufs[4]);
 						sprintf(
 							S.work,
 							(char*) IO_APPEND_ADDRESS(0x6a22d8, 0x64c824),
 							(char*) arg_len_or_result,
 							arg_bufs[4],
-							(char*) substitution_source
-						);
-					}
-					else {
-						text_pos_or_form = text_index - format_or_render;
-						sprintf(
-							S.work,
-							(char*) IO_APPEND_ADDRESS(0x68b3f8, 0x635a48),
-							(char*) arg_len_or_result,
 							(char*) substitution_source
 						);
 					}
@@ -336,9 +336,9 @@ int io_AppendText(char* format_selector, ...)
 		case 'l':
 		case 't':
 			arg_or_form_index = *(int*) arg_cursor;
-			arg_cursor += 4;
-			has_render_directives = 1;
 			format_or_render = *(int*) (window_offset + IO_APPEND_ADDRESS(0x10162d4, 0xfbb734));
+			has_render_directives = 1;
+			arg_cursor += 4;
 			*(int*) (window_offset + format_or_render * 4 + IO_APPEND_ADDRESS(0x10161d4, 0xfbb634)) = arg_or_form_index;
 			*(int*) (window_offset + IO_APPEND_ADDRESS(0x10162d4, 0xfbb734)) = format_or_render + 1;
 			text_index++;
@@ -421,8 +421,8 @@ int io_AppendText(char* format_selector, ...)
 			digit_or_width = -1;
 			format_or_render = (strlen(scratch_buf) - 1) / 3;
 			directive_pos = strlen(scratch_buf);
-			substitution_source = format_or_render + directive_pos;
 			text_pos_or_form = strlen(scratch_buf);
+			substitution_source = format_or_render + directive_pos;
 			while (text_pos_or_form >= 0) {
 				S.work[substitution_source] = scratch_buf[text_pos_or_form];
 				substitution_source--;

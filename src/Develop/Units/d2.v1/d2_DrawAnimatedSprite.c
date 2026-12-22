@@ -8,6 +8,8 @@ extern int tb_TimerTicks;
 
 extern void d2_AddDirtyRect();
 extern void d2_FreeOverlaySprite();
+extern void d3_UnlockSurfaceHandle();
+extern void d2_LockSurface();
 /* ADDRESS: GOLD 0x00476890 */
 /* ADDRESS: GOLDDE 0x004768a0 */
 int d2_DrawAnimatedSprite(void)
@@ -50,7 +52,7 @@ int d2_DrawAnimatedSprite(void)
 	x = *(int*) ((char*) sprite + 0x4c) / 2 + *(int*) ((char*) sprite + 0x44);
 	y = *(int*) ((char*) sprite + 0x50) / 2 + *(int*) ((char*) sprite + 0x48);
 	if (*(int*) ((char*) anim + 0x34)) {
-		((void (*)(int*)) 0x4790d0)(anim);
+		((void (*)(int*)) d3_UnlockSurfaceHandle)(anim);
 		has_frame = 1;
 	}
 	tmp = *(unsigned int*) ((char*) *(int*) ((char*) sprite + 0x60) + 0x74);
@@ -64,7 +66,7 @@ int d2_DrawAnimatedSprite(void)
 		alpha
 	);
 	if (has_frame) {
-		((void (*)(int*)) 0x479010)(anim);
+		((void (*)(int*)) d2_LockSurface)(anim);
 	}
 	flags = *sprite;
 	if ((flags & 4) && (flags & 8)) {

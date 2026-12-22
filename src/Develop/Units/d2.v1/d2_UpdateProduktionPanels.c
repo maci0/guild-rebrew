@@ -219,8 +219,8 @@ void d2_UpdateProduktionPanels(int formIdArg, int formTabArg, int panelCountArg)
 				D2_DESTROY_ELEM(*dp);
 				dp[0] = -1;
 				dp[1] = -1;
-				dp[2] = -1;
 				dp[3] = -1;
+				dp[2] = -1;
 				dp[4] = -1;
 				dp[5] = -1;
 				dp[6] = -1;

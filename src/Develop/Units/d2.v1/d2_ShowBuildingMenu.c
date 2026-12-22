@@ -316,9 +316,9 @@ void d2_ShowBuildingMenu(void)
 						}
 					}
 				}
-				rec += 0x38;
-				off += 0x24d;
 				idx++;
+				off += 0x24d;
+				rec += 0x38;
 			} while ((int) rec < (int) BUILD_MENU_NAMES_END);
 			flag = 0;
 			prev = d2_BuildMenuSelectedCategory;

@@ -83,10 +83,10 @@ void* d3_BuildShadowPatchFromMap(
 	float u;
 	float u2;
 
-	w = (rect[1] - rect[0]) / step;
+	verts = 0;
 	h = (rect[3] - rect[2]) / step;
 	idxs = 0;
-	verts = 0;
+	w = (rect[1] - rect[0]) / step;
 	ops = *(GOLDTL_BufferVtbl**) vb;
 	ops->Lock(vb, 0, (h + 1) * (w + 1) * 0x18, (void**) &verts, 0x2000);
 	ops = *(GOLDTL_BufferVtbl**) ib;
@@ -145,9 +145,9 @@ void* d3_BuildShadowPatchFromMap(
 			do {
 				idx = idxs;
 				if (tile[x] & 0x80) {
-					idx[0] = (x + row0);
-					idx[1] = (x + row0 + 1);
 					idx[2] = (x + row1);
+					idx[1] = (x + row0 + 1);
+					idx[0] = (x + row0);
 					idx[3] = (x + row1);
 					idx[4] = (x + row0 + 1);
 					idx[5] = (x + row1 + 1);

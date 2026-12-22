@@ -279,8 +279,8 @@ void he_StepCourtshipAction(char* e)
 			msg_record->f_14 = -1;
 			msg[0x30] = 2;
 			msg_record->f_24 = gm_CurrentYear.d;
-			msg_record->f_c = *(int*) (gm_EntityIdField + gm_LocalPlayerSlot * 0x21c);
 			msg_record->f_1c.s32 = gm_CurrentYear.b;
+			msg_record->f_c = *(int*) (gm_EntityIdField + gm_LocalPlayerSlot * 0x21c);
 			msg_record->f_20 = gm_CurrentYear.c;
 			gm_AddTime((pos14_7f4c00*) (msg + 0x18), 2, 0, 0);
 			((CM_CUTSCENE_PACKET_06*) msg)->f_1e = 0;

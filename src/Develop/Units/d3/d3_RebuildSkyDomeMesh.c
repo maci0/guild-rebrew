@@ -77,10 +77,10 @@ void d3_RebuildSkyDomeMesh(int self)
 			d3_NormalizeVector(vp - 1);
 			cell[-1] = (unsigned char) (vp[0] > *(float*) (p + 0xab4));
 			u = (vp[0] - *(float*) (p + 0xab8)) * *(float*) (p + 0xabc);
-			if (u >= 0.0f && u > 255.0f) {
+			if (0.0f <= u && 255.0f < u) {
 				u = 255.0f;
 			}
-			else if (u < 0.0f) {
+			else if (0.0f > u) {
 				u = 0.0f;
 			}
 			cell[0] = (unsigned char) (int) u;

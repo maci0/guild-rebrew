@@ -163,8 +163,8 @@ int* d3_LoadFloorPatchFromSpec(D3_FLOOR_SPEC* floorSpec)
 		((D3_FLOOR_GOLD*) raw)->waterRegionCount = floorSpec->water_record_count.u8;
 		count = (unsigned int) ((D3_FLOOR_GOLD*) raw)->waterRegionCount * (int) sizeof(D3_FLOOR_MATERIAL);
 		dst = (char*) m_alloc(count, "d3_fl:Water(regions)");
-		floor_patch[0x678] = (int) dst;
 		name = (char*) floorSpec->water_records;
+		floor_patch[0x678] = (int) dst;
 		count = (unsigned int) ((D3_FLOOR_GOLD*) raw)->waterRegionCount * (int) sizeof(D3_FLOOR_MATERIAL);
 		memcpy(dst, name, count);
 	}
@@ -202,7 +202,7 @@ int* d3_LoadFloorPatchFromSpec(D3_FLOOR_SPEC* floorSpec)
 		count = *floor_patch * *floor_patch * 4;
 		memcpy(dst, name, count);
 	}
-	if (floor_patch[5] == width || width == floor_patch[4]) {
+	if (floor_patch[5] == width || floor_patch[4] == width) {
 		d3_DestroyFloor((char*) floor_patch);
 		return 0;
 	}
@@ -299,15 +299,15 @@ float* d3_BuildFloorChunkBounds(char* floor, char* chunk, int gridX, int gridY)
 	t[2] = *(float*) 0xfbb8e8 * fy0 + q[2];
 	*(float*) 0x6334b8 = zv[0] + t[0];
 	zv[2] = *(float*) 0xfbbd08 * z;
-	*(float*) 0x6334bc = zv[1] + t[1];
 	*(float*) 0x6334c0 = zv[2] + t[2];
+	*(float*) 0x6334bc = zv[1] + t[1];
 	q[0] = *(float*) 0xfc0d50 * fx1 + *(float*) 0xfbbd30;
 	q[1] = *(float*) 0xfc0d54 * fx1 + *(float*) 0xfbbd34;
 	q[2] = *(float*) 0xfc0d58 * fx1 + *(float*) 0xfbbd38;
 	t[0] = *(float*) 0xfbb8e0 * fy0 + q[0];
 	t[1] = *(float*) 0xfbb8e4 * fy0 + q[1];
-	t[2] = *(float*) 0xfbb8e8 * fy0 + q[2];
 	*(float*) 0x63350c = zv[1] + t[1];
+	t[2] = *(float*) 0xfbb8e8 * fy0 + q[2];
 	*(float*) 0x633508 = zv[0] + t[0];
 	*(float*) 0x633510 = zv[2] + t[2];
 	t[0] = *(float*) 0xfbb8e0 * fy1 + q[0];
@@ -324,8 +324,8 @@ float* d3_BuildFloorChunkBounds(char* floor, char* chunk, int gridX, int gridY)
 	*(float*) 0x6335b0 = zv[2] + t[2];
 	index = (gridX + gridY * 8) * 25;
 	zi = *(unsigned char*) (floor + 0x13d + index * 4);
-	z = (float) zi;
 	q[1] = *(float*) 0xfc0d54 * fx0 + *(float*) 0xfbbd34;
+	z = (float) zi;
 	q[0] = *(float*) 0xfc0d50 * fx0 + *(float*) 0xfbbd30;
 	q[2] = *(float*) 0xfc0d58 * fx0 + *(float*) 0xfbbd38;
 	t[0] = *(float*) 0xfbb8e0 * fy0 + q[0];
@@ -343,9 +343,9 @@ float* d3_BuildFloorChunkBounds(char* floor, char* chunk, int gridX, int gridY)
 	t[0] = *(float*) 0xfbb8e0 * fy0 + q[0];
 	t[1] = *(float*) 0xfbb8e4 * fy0 + q[1];
 	t[2] = *(float*) 0xfbb8e8 * fy0 + q[2];
-	*(float*) 0x63364c = zv[1] + t[1];
-	*(float*) 0x633648 = zv[0] + t[0];
 	*(float*) 0x633650 = zv[2] + t[2];
+	*(float*) 0x633648 = zv[0] + t[0];
+	*(float*) 0x63364c = zv[1] + t[1];
 	t[0] = *(float*) 0xfbb8e0 * fy1 + q[0];
 	t[1] = *(float*) 0xfbb8e4 * fy1 + q[1];
 	t[2] = *(float*) 0xfbb8e8 * fy1 + q[2];
@@ -428,10 +428,10 @@ void d3_PrepareFloorWaterBatch(char* floor, char* chunk)
 	d3_NormalizeVector(base);
 
 	n = *(int*) floor;
-	mask = *(int*) (floor + 0xc);
+	vertex = *(char**) (chunk + 0x1c);
 	count = *(int*) (chunk + 0x14);
 	faces = *(int*) (chunk + 0x24);
-	vertex = *(char**) (chunk + 0x1c);
+	mask = *(int*) (floor + 0xc);
 	span = *(int**) (chunk + 0x34);
 	heightBase = *(char**) (floor + 0x18);
 	lightBase = *(char**) (floor + 0x1c);
@@ -479,7 +479,7 @@ void d3_PrepareFloorWaterBatch(char* floor, char* chunk)
 
 					alphaValue = level + ((D3_FLOOR_MATERIAL*) material)->wave_output[(x & 3) + (row & 3) * 4][3];
 
-					if (alphaValue < 0.0f) {
+					if (0.0f > alphaValue) {
 						alphaValue = 0.0f;
 					}
 					else if (alphaValue > 255.0f) {
@@ -504,7 +504,7 @@ void d3_PrepareFloorWaterBatch(char* floor, char* chunk)
 							convp = &conv;
 							channel = *(float*) 0xfbb860 * shade + *(float*) 0xfbbd20 + *(float*) 0xfbb880;
 							*convp = channel;
-							if (*convp > 255) {
+							if (255 < *convp) {
 								*convp = 255;
 							}
 							*(unsigned char*) (vertex + 0x42) = (unsigned char) *convp;

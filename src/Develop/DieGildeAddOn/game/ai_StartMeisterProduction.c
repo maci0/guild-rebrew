@@ -186,7 +186,7 @@ void ai_StartMeisterProduction(Master47de* master)
 					break;
 				}
 				val = (int) ((Craft*) craft)->x1d;
-				if (val < ai_ProductionGoodsPlans[i].min_2) {
+				if (ai_ProductionGoodsPlans[i].min_2 > val) {
 					break;
 				}
 				if (ai_ProductionGoodsPlans[i].capacity <

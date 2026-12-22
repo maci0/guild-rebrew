@@ -101,7 +101,7 @@ void d2_RunStadtBauenDialog(void)
 		cat = cats[i];
 		kind = *(unsigned char*) ((char*) lpGebaeudePROT + cat * sizeof(D2_STADT_BAUEN_PROTO));
 		rec = (D2_STADT_BAUEN_PROTO*) ((char*) lpGebaeudePROT + cat * sizeof(D2_STADT_BAUEN_PROTO));
-		if (kind != last && last != -1) {
+		if (last != kind && last != -1) {
 			row += 0x50;
 			ofs = 0;
 		}

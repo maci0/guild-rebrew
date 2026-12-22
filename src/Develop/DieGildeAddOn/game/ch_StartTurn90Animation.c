@@ -36,8 +36,8 @@ int ch_StartTurn90Animation(char* owner, float angle)
 	if (*(char**) (owner + 0x70) != 0) {
 		animation_stream = *(char**) (*(char**) (owner + 0x70) + 0x68);
 		current_frame = *(char**) (animation_stream + 0x15c) + *(int*) (animation_stream + 0x148) * 0xc0;
-		rotation_delta_x = -*(float*) (current_frame - 0x94);
 		rotation_delta_y = angle - *(float*) (current_frame - 0x90);
+		rotation_delta_x = -*(float*) (current_frame - 0x94);
 		rotation_delta_z = -*(float*) (current_frame - 0x8c);
 		animation_frame_code = *(int*) (((char*) frames[0].drehung) - 0xc) + *(int*) (current_frame - 0xc0) - 0x1e -
 							   *(int*) (((char*) frames[0].drehung) - 0xc);
@@ -57,9 +57,9 @@ int ch_StartTurn90Animation(char* owner, float angle)
 		frames[0].drehung[2] = 0.0f;
 		frames[1].position[0] = 0.0f;
 		frames[1].position[1] = 0.0f;
-		frames[1].position[2] = 0.0f;
-		frames[1].drehung[0] = rotation_delta_x;
 		frames[1].drehung[1] = rotation_delta_y;
+		frames[1].drehung[0] = rotation_delta_x;
+		frames[1].position[2] = 0.0f;
 		frames[1].drehung[2] = rotation_delta_z;
 		*(int*) (owner + 0x78) = d3_CreateObjectAnimation(*(char**) (owner + 0x34), flags, 2, frames);
 		return 1;

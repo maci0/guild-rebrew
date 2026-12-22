@@ -183,7 +183,7 @@ unsigned int d2_RunProduktionDialog(unsigned char* building)
 				row = 0;
 				rowsLeft = count;
 				do {
-					if (*(int*) (row + PROD_ROW_CONTROL) == d2_CurrentElementId) {
+					if (d2_CurrentElementId == *(int*) (row + PROD_ROW_CONTROL)) {
 						if (!(any)) {
 							int* r2;
 
@@ -452,8 +452,8 @@ unsigned int d2_RunProduktionDialog(unsigned char* building)
 				} while (rows);
 			}
 			itoa(n, list, 10);
-			d2_SetLabelText(listControl, list);
 			window = saved;
+			d2_SetLabelText(listControl, list);
 			*(unsigned int*) ((int) d2_Controls + 0x6c + listControl * 0x2f4) = 1;
 			*(unsigned int*) ((int) d2_Controls + 0x18 + listControl * 0x2f4) = 0x30;
 			d2_RenderProduktionStockRows(saved, 2, n, entry, 0);

@@ -238,10 +238,10 @@ char d3_PickTextureCoordinates(float screenX, float screenY, char* node, int tex
 	minimum[1] = minimum[0];
 
 	for (i = 0; i < 4; ++i) {
-		if (minimum[0] > ((float*) corners.topLeftUv)[i * 2]) {
+		if (!(((float*) corners.topLeftUv)[i * 2] >= minimum[0])) {
 			minimum[0] = ((float*) corners.topLeftUv)[i * 2];
 		}
-		if (((float*) corners.topLeftUv)[i * 2 + 1] < minimum[1]) {
+		if (!(((float*) corners.topLeftUv)[i * 2 + 1] >= minimum[1])) {
 			minimum[1] = ((float*) corners.topLeftUv)[i * 2 + 1];
 		}
 	}

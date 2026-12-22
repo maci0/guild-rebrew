@@ -178,7 +178,7 @@ void d2_ShowCombatEndCutscene(COMBAT_CUTSCENE_DLG* ctx)
 	io_AppendText((char*) (0x7d));
 	i = 1;
 	d2_SetForm(screen, i);
-	if (*(int*) (gm_EntityIdField + gm_LocalPlayerSlot * 0x21c) == *(int*) (side + 4)) {
+	if (*(int*) (side + 4) == *(int*) (gm_EntityIdField + gm_LocalPlayerSlot * 0x21c)) {
 		if (side == (char*) cut_CombatAttackerEntity) {
 			if (self[0x7c] & 1) {
 				io_AppendText((char*) (0x1189), *cut_CombatAttackerEntity, *(unsigned short*) cut_CombatDefenderEntity);

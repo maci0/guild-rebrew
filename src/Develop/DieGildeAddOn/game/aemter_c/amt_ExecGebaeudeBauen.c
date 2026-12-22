@@ -87,9 +87,9 @@ int amt_ExecGebaeudeBauen(int actor, char* building_spec, char* site_spec)
 			*(pos14_7f4c00*) (event + 0x28) = gm_GameTime;
 			((HE_MESSAGE_0D*) event)->f_58 = actor_id;
 			building_type = *(unsigned int*) (building_spec + 4);
-			event[4] = 13;
-			event[0x36] = 2;
 			((HE_MESSAGE_0D*) event)->f_5c = building_type;
+			event[0x36] = 2;
+			event[4] = 13;
 			((HE_MESSAGE_0D*) event)->f_60 = gm_CalcBuildingCost(actor, building_type);
 			d3_GetObjectWorldPosition(event + 0x80, site_object);
 			d3_ComputeObjectYawToTarget((float*) (event + 0x90), site_object);

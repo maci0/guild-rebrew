@@ -392,9 +392,9 @@ finalloop1:
 			if (ps[0] != 0) {
 				((HE_ACTION_RECORD*) a)->f_b0 = pi[0];
 			}
-			i++;
 			ps++;
 			pi++;
+			i++;
 			if (((HE_ACTION_RECORD*) a)->f_b0 == -1) {
 				goto finalloop2;
 			}
@@ -409,12 +409,12 @@ finalloop1:
 		return;
 	}
 	memset(&msg, 0, sizeof(msg));
-	msg.when = gm_GameTime;
 	msg.kind = 0x0f;
+	msg.when = gm_GameTime;
 	msg.f0c = -1;
 	msg.code = 2;
-	msg.owner = *(int*) (gm_EntitySlotTable + ((HE_ACTION_RECORD*) a)->house * 0x21c + 4);
 	msg.f58 = ((OBJECT_INSTANCE*) pktA)->entity_id.s32;
+	msg.owner = *(int*) (gm_EntitySlotTable + ((HE_ACTION_RECORD*) a)->house * 0x21c + 4);
 	msg.f5c = pktB->entity_id.s32;
 	msg.f60 = ((HE_ACTION_RECORD*) a)->f_b0;
 	msg.fa0 = ((HE_ACTION_RECORD*) a)->serial;

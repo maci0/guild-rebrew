@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/command/command_status_queue.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-#include "Develop/Units/d3/d3_floor_tl.h"
 #include "Develop/Units/d3/d3_floor_spec.h"
+#include "Develop/Units/d3/d3_floor_tl.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 
 #include <stdio.h>
@@ -308,8 +308,8 @@ int* d3_LoadFloorPatch(D3_FLOOR_SPEC* floorSpec)
 	*(float*) (raw + 0x54) = floorSpec->height_unit_scale * -64.0f;
 	*(float*) (raw + 0x58) =
 		(float) *floor_patch * floorSpec->horizontal_cell_size * FLOOR_PATCH_VALUE(flt_0_5, *(float*) &flt_0_5);
-	*(float*) (raw + 0x60) = floorSpec->horizontal_cell_size;
 	*(int*) (raw + 0x64) = i;
+	*(float*) (raw + 0x60) = floorSpec->horizontal_cell_size;
 	*(int*) (raw + 0x68) = i;
 	*(int*) (raw + 0x70) = i;
 	*(int*) (raw + 0x74) = i;
@@ -317,8 +317,8 @@ int* d3_LoadFloorPatch(D3_FLOOR_SPEC* floorSpec)
 	*(int*) (raw + 0x80) = i;
 	floor_patch[1] = *floor_patch / 8;
 	value = ((D3_FLOOR_TL*) raw)->renderFlags & 0xe1;
-	*(int*) (raw + 0x88) = i;
 	*(float*) (raw + 0x84) = floorSpec->height_unit_scale;
+	*(int*) (raw + 0x88) = i;
 	*(float*) (raw + 0x8024) = 20.0f;
 	*(float*) (raw + 0x8028) = 40.0f;
 	((D3_FLOOR_TL*) raw)->renderFlags = value;

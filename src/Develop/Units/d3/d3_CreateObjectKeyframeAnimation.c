@@ -75,11 +75,16 @@ int* d3_CreateObjectKeyframeAnimation(char* object, D3_ANIMATION_OPTIONS options
 		}
 		animation[5] = *(int*) (object + 0x4c);
 		animation[6] = *(int*) (object + 0x50);
-		animation[9] = *(int*) (object + 0x88);
 		animation[8] = *(int*) (object + 0x84);
-		animation[7] = *(int*) (object + 0x54);
+		animation[9] = *(int*) (object + 0x88);
 		animation[10] = *(int*) (object + 0x8c);
-		if ((((unsigned char*) animation)[0x2d] & 2) != 0) {
+		animation[7] = *(int*) (object + 0x54);
+		if (!((((unsigned char*) animation)[0x2d] & 2) != 0)) {
+			animation[1] = 0;
+			animation[3] = 0;
+			animation[2] = 1;
+		}
+		else {
 			last_frame_index = animation[0] - 1;
 			animation[1] = last_frame_index;
 			animation[3] = *(int*) ((char*) animation[16] + last_frame_index * 0x58) - 1;
@@ -90,11 +95,6 @@ int* d3_CreateObjectKeyframeAnimation(char* object, D3_ANIMATION_OPTIONS options
 				last_frame_index,
 				last_frame_index
 			);
-		}
-		else {
-			animation[1] = 0;
-			animation[3] = 0;
-			animation[2] = 1;
 		}
 		d3_BuildAnimSplineTangents(animation);
 	}

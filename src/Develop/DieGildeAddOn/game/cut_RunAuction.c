@@ -139,8 +139,8 @@ void cut_RunAuction(int* arg)
 	for (i = 0; i < *(unsigned char*) (((char*) arg) + 0x30); i++) {
 		bids.states[i] = 0;
 		bidders[i] = gm_LookupEntityRecordById(arg[0x34 / 4 + i]);
-		bids.ids[i] = arg[0x34 / 4 + i];
 		bids.states[i] = bidders[i] != 0 ? 0 : -1;
+		bids.ids[i] = arg[0x34 / 4 + i];
 	}
 	for (j = i; j < 8; j++) {
 		bids.states[j] = 0;
@@ -164,18 +164,18 @@ void cut_RunAuction(int* arg)
 		}
 	}
 	if (result == 0) {
-		sprintf(line, str_fmt_s, "buerger3_DICKER");
 		result = -5;
+		sprintf(line, str_fmt_s, "buerger3_DICKER");
 		sprintf(label, str_fmt_s, "M1");
 	}
 	else if (result == 1) {
-		sprintf(line, str_fmt_s, "wirt2_DICKER");
 		result = -4;
+		sprintf(line, str_fmt_s, "wirt2_DICKER");
 		sprintf(label, str_fmt_s, "M2");
 	}
 	else {
-		sprintf(line, str_fmt_s, "buergerin2_FRAU");
 		result = -2;
+		sprintf(line, str_fmt_s, "buergerin2_FRAU");
 		sprintf(label, str_fmt_s, "W1");
 	}
 	npc = (int) d3_FindSceneObject(0, 0x100, 0, "dummy_AUKTIONATOR");
@@ -308,7 +308,7 @@ void cut_RunAuction(int* arg)
 		d3snd_QueueSoundIfAllowed(result, bank_bids, "_VERSTEIGERUNG_GEBOTE", 6, 200);
 		d2_SetForm(dlg, 0);
 		io_AppendText((void*) 0x1aa4, (void*) (*(unsigned short*) (char*) bidders[besti]), (void*) bids.price);
-		if (arg[3] == ((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id) {
+		if (((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id == arg[3]) {
 			found = 0;
 			for (j = 0; j < 0x300; j++) {
 				if (*((char*) gm_EntitySlotTable + j * 0x21c + 0x166) == 0x0b) {

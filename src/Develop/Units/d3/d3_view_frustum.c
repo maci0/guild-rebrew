@@ -50,7 +50,7 @@ void d3_UpdateViewFrustum(void)
 	a[1] = -angle_x;
 	a[2] = 0.0f;
 	d3_BuildEulerRotationMatrix(a, m);
-	d3_FrustumCornerRays[0] = (m[4] + m[0]) * (0.0f) + m[8];
+	d3_FrustumCornerRays[0] = (m[0] + m[4]) * (0.0f) + m[8];
 	d3_FrustumCornerRays[1] = (m[1] + m[5]) * (0.0f) + m[9];
 	d3_FrustumCornerRays[2] = (m[2] + m[6]) * (0.0f) + m[10];
 	a[0] = -angle_y;
@@ -71,9 +71,9 @@ void d3_UpdateViewFrustum(void)
 	a[1] = angle_x;
 	a[2] = 0.0f;
 	d3_BuildEulerRotationMatrix(a, m);
-	d3_FrustumCornerRays[18] = 1.0f;
-	d3_FrustumCornerRays[17] = 0.0f;
 	d3_FrustumCornerRays[16] = 0.0f;
+	d3_FrustumCornerRays[17] = 0.0f;
+	d3_FrustumCornerRays[18] = 1.0f;
 	d3_FrustumPlanes[16] = 0.0f;
 	d3_FrustumPlanes[17] = 0.0f;
 	d3_FrustumPlanes[18] = 1.0f;
@@ -197,7 +197,7 @@ unsigned char d3_CalcBoxFrustumMask(float* p, float* pmin, float* pmax)
 		}
 		if (pmax) {
 			*pmax = hi;
-			if (!(hi < *(float*) 0xfc5338)) {
+			if (hi >= *(float*) 0xfc5338) {
 				*(float*) 0xfc5338 = hi;
 			}
 		}
@@ -357,10 +357,10 @@ unsigned char d3_TestBoxAgainstFrustum(float* p, float* pmin, float* pmax)
 		for (i = 0; i < 8; i++) {
 			if (!(q[0] > lo)) {
 				double z = q[0];
-				lo = (float)z;
+				lo = (float) z;
 			}
-			if (!((double)q[0] < hi)) {
-				hi = (double)q[0];
+			if (!((double) q[0] < hi)) {
+				hi = (double) q[0];
 			}
 			q += 0x14;
 		}

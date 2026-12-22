@@ -255,10 +255,10 @@ char d3_BuildShadowLodMesh(unsigned int* map, int* bounds, float* uv, int* outMe
 	float u0;
 
 	ox = ((float*) map)[0x24];
-	oy = ((float*) map)[0x25];
+	sy = ((float*) map)[0x31];
 	oz = ((float*) map)[0x26];
 	sx = ((float*) map)[0x28];
-	sy = ((float*) map)[0x31];
+	oy = ((float*) map)[0x25];
 
 	hmapBase = map[4];
 	sz = ((float*) map)[0x2e];
@@ -280,8 +280,8 @@ char d3_BuildShadowLodMesh(unsigned int* map, int* bounds, float* uv, int* outMe
 		else {
 			yEnd = byNext * (int) blockSize;
 		}
-		xStart = bounds[0];
 		curU = uv[0];
+		xStart = bounds[0];
 		for (bx = bx0; bx <= bx1; bx++) {
 			if (by >= 0 && by < 8 && bx >= 0 && bx < 8) {
 				stepByte = ((unsigned char*) map)[(bx + by * 8) * 100 + 0x13e];
@@ -502,8 +502,8 @@ char d3_BuildShadowGridMesh(
 	}
 	curV = uv[2];
 	if (rows > 0) {
-		rowStride = (cols * 5 + 5) * 0x10;
 		vRow0 = vertBase + 0x98;
+		rowStride = (cols * 5 + 5) * 0x10;
 		vRow1 = vertBase + rowStride + 0x98;
 		r = rows;
 		do {
@@ -666,9 +666,9 @@ char d3_SubmitShadowDecal(int* decal, void* lodMap)
 		if ((unsigned int) (*(int*) (drawData + 8)) + needVerts >= maxVerts) {
 			goto fail_ok;
 		}
+		bounds[2] = y0;
 		bounds[0] = x0;
 		bounds[1] = x1;
-		bounds[2] = y0;
 		bounds[3] = y1;
 		uv[0] = uv[0];
 		uv[1] = uv[1];

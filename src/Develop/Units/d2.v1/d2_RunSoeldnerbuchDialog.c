@@ -294,8 +294,8 @@ void d2_RunSoeldnerbuchDialog(unsigned char* gebaeude, int gebaeude_id)
 		d2_SetForm(*f.iterator, 3);
 		f.zeilen[i].window_id = *f.iterator;
 		f.steuerwert = f.anzahl % 2 * f.steuerwert_3 + 0x10;
-		f.zeilen[i].row_x = f.steuerwert;
 		f.zeilen[i].row_y = f.anzahl / 2 * f.steuerwert_2 + 0x11;
+		f.zeilen[i].row_x = f.steuerwert;
 		f.steuerwert = f.steuerwert + 0x18;
 		f.zeilen[i].selection_element =
 			d2_AddElementToWindow(f.steuerwert, f.zeilen[i].row_y, 0x5db, *(int*) ((int) &d2_CurrentWindowId));
@@ -317,8 +317,8 @@ void d2_RunSoeldnerbuchDialog(unsigned char* gebaeude, int gebaeude_id)
 		GUI(f.zeilen[i].name_label).value_06c = 1;
 		f.zeilen[i].value_label =
 			d2_ShowTxt(f.steuerwert, f.zeilen[i].row_y + 0x44, str_empty, *(int*) ((int) &d2_CurrentWindowId));
-		f.zeilen[i].entity_record = 0;
 		GUI(f.zeilen[i].value_label).value_06c = 1;
+		f.zeilen[i].entity_record = 0;
 		f.zeilen[i].portrait_element = -1;
 		GUI(f.zeilen[i].value_label).width = 0xa0;
 		f.zeilen[i].relation_gauge = -1;

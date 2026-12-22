@@ -63,8 +63,8 @@ void d2_SwitchKanoneMode(int obj, D2_CANNON_STATE* state, int res, int selectedI
 		else {
 			f = (float) (*(unsigned int*) ADDR_6B7FAC - start) / *(float*) ADDR_665F3C;
 			vec[0] = state->f_24;
-			vec[2] = state->f_2c;
 			vec[1] = 0.0f;
+			vec[2] = state->f_2c;
 			d3_NormalizeVector(vec);
 			factor = *(float*) ADDR_665F40;
 			factor *= f;
@@ -98,8 +98,8 @@ void d2_SwitchKanoneMode(int obj, D2_CANNON_STATE* state, int res, int selectedI
 		else {
 			f = (float) (*(unsigned int*) ADDR_6B7FAC - start) / *(float*) ADDR_665F3C;
 			vec[0] = state->f_24;
-			vec[2] = state->f_2c;
 			vec[1] = 0.0f;
+			vec[2] = state->f_2c;
 			f = 1.0f - f;
 			d3_NormalizeVector(vec);
 			factor = *(float*) ADDR_665F40;

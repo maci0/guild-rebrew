@@ -228,7 +228,7 @@ int d2_RunCardGameDialog(void)
 				D(D(CARDGAME_CONTROL_TABLE) + 0x5c + D((CARDGAME_CONTROLS + 0x24)) * 0x2f4) = 1;
 				D(D(CARDGAME_CONTROL_TABLE) + 0x1d0 + D((CARDGAME_CONTROLS + 0x24)) * 0x2f4) = 3;
 				if (d2_DialogButtonAction != -1) {
-					if (D((CARDGAME_CONTROLS + 0x20)) == auswahl) {
+					if (auswahl == D((CARDGAME_CONTROLS + 0x20))) {
 						steuerung = D(CARDGAME_CONTROL_TABLE) + 0x38 + D((CARDGAME_CONTROLS + 0x20)) * 0x2f4;
 						D(steuerung) = !D(steuerung);
 						D(D(CARDGAME_CONTROL_TABLE) + 0x38 + D((CARDGAME_CONTROLS + 0x24)) * 0x2f4) = 0;

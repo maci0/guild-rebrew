@@ -35,9 +35,9 @@ int d2_RenderWrappedText(void)
 	h = args[3];
 	flags = args[4];
 	*(int*) 0x6ed8f4 = 0;
-	*(int*) 0x6ed8f8 = 0;
-	*(int*) 0x6ed970 = 9999;
 	*(int*) 0x6ed974 = x;
+	*(int*) 0x6ed970 = 9999;
+	*(int*) 0x6ed8f8 = 0;
 	if (!*(int*) 0x6ed8f0) {
 		*(int*) 0x6ed8f0 = (*(int(__cdecl*)(char*)) 0x46f1a5)("FONT");
 	}
@@ -117,7 +117,7 @@ int d2_RenderWrappedText(void)
 		for (q = 0; dst[q]; q++) {
 			cur += (*(int(__cdecl*)(int, char*)) 0x45b870)((int) d2_FileObjTable, dst + q);
 		}
-		if (!(idx * 96 + cur <= avail)) {
+		if (!(avail >= idx * 96 + cur)) {
 			cur = avail;
 		}
 		pos += p;

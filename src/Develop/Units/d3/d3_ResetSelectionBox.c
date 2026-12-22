@@ -64,8 +64,8 @@ void d3_UpdateSelectionBoxHighlights(void)
 				continue;
 			}
 			center.x = 0.0f;
-			center.y = 0.0f;
 			center.z = 0.0f;
+			center.y = 0.0f;
 			vertex = **(D3_VERTEX80***) (owner + 0x1cc);
 			for (vertex_index = 0; vertex_index < 8; vertex_index++) {
 				center.x += vertex->x;
@@ -125,8 +125,8 @@ void d3_UpdateControllableBoxHighlights(void)
 				continue;
 			}
 			center.x = 0.0f;
-			center.y = 0.0f;
 			center.z = 0.0f;
+			center.y = 0.0f;
 			vertex = **(D3_VERTEX80***) (owner + 0x1cc);
 			for (vertex_index = 0; vertex_index < 8; vertex_index++) {
 				center.x += vertex->x;

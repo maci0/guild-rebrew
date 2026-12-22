@@ -29,7 +29,7 @@ void d3_FillFlatTriangleRows(int rows)
 					output8 = *(unsigned char**) 0xfc2940 + left;
 					color = *(int*) 0xfe75ac;
 					i = WIDTH;
-					while (i >= 1) {
+					while (i > 0) {
 						*output8++ = color;
 						--i;
 					}

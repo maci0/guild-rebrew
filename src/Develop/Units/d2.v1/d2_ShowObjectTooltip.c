@@ -194,8 +194,8 @@ int d2_ShowObjectTooltip(int itemId)
 		}
 		else if (itemId == 0x1c1 || itemId == 0x1c2 || itemId == 0x1c3) {
 			arr[0] = 0x18;
-			i = 2;
 			arr[1] = 0x19;
+			i = 2;
 		}
 		else if (itemId != 0x1c7) {
 			if (itemId == 0x1c4 || itemId == 0x1c5 || itemId == 0x1c6 || itemId == 0x2af || itemId == 0x2b0) {
@@ -221,8 +221,8 @@ int d2_ShowObjectTooltip(int itemId)
 	for (count = 0; count < i; count++) {
 		item = arr[count];
 		d2_AddWindowImage(6, val, item + 0x427, d2_CurrentWindowId, -2);
-		val += 0x16;
 		io_AppendText((char*) ((int) s_6a9a28), item * 0xe + 0x48e);
+		val += 0x16;
 	}
 	if (itemId != 0x1c1 && itemId != 0x1c2 && itemId != 0x1c3 && itemId != 0x1c7 && itemId != 0x1c4 &&
 		itemId != 0x1c5 && itemId != 0x1c6 && itemId != 0x2af && itemId != 0x2b0) {

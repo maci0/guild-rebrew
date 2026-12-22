@@ -62,9 +62,9 @@ void he_RedirectStreifeSelection(void)
 	int rowField;
 
 	g = he_StreifeTargetGroup;
-	count = 0;
 	state = 0;
 	first = 0;
+	count = 0;
 	hit = 0;
 	msg.kind = 0;
 	cursor = msg.ids;

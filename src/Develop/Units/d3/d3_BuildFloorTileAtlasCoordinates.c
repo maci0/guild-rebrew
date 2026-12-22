@@ -115,16 +115,16 @@ void d3_BuildFloorTileAtlasCoordinates(float* output)
 		sum1 = prod1 + matrix[4] + matrix[0];
 		prod1 = matrix[9] * 0.0f;
 		sum2 = prod1 + matrix[5] + matrix[1];
-		out[1] = sum2 * scale2 + y2;
 		out[0] = sum1 * scale2 + x2;
+		out[1] = sum2 * scale2 + y2;
 		prod1 = matrix[0] * 0.0f;
 		prod2 = matrix[8] * 0.0f;
 		sum1 = prod1 + prod2 + matrix[4];
 		prod1 = matrix[1] * 0.0f;
 		prod2 = matrix[9] * 0.0f;
 		sum2 = prod1 + prod2 + matrix[5];
-		out[2] = sum1 * scale2 + x2;
 		out[3] = sum2 * scale2 + y2;
+		out[2] = sum1 * scale2 + x2;
 
 		x3 = (float) rand() * 3.051851e-05f;
 		y3 = (float) rand() * 3.051851e-05f;
@@ -147,7 +147,10 @@ void d3_BuildFloorTileAtlasCoordinates(float* output)
 		out[7] = sum2 * scale3 + y3;
 		prod1 = matrix[0] * 0.0f;
 		prod2 = matrix[8] * 0.0f;
-		{ sum1 = (prod1 + prod2); sum1 += matrix[4]; }
+		{
+			sum1 = (prod1 + prod2);
+			sum1 += matrix[4];
+		}
 		prod1 = matrix[1] * 0.0f;
 		prod2 = matrix[9] * 0.0f;
 		sum2 = prod1 + prod2 + matrix[5];

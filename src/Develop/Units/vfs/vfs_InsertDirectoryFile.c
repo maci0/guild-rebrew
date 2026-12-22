@@ -117,8 +117,8 @@ void vfs_InsertDirectoryFile(
 			else {
 				dir->count = 0;
 				dir->files = m_alloc(strlen(name) + 1 + sizeof(VFS_FILE), "vfs:AddFile(sorted, first)");
-				names = (char*) (dir->files + 1);
 				f = dir->files;
+				names = (char*) (dir->files + 1);
 			}
 			strcpy(names, name);
 			f->name = names;
@@ -172,9 +172,9 @@ void vfs_InsertDirectoryFile(
 			sprintf(msg, "vfs: name collision: \"%s%s\" %s%s", dir_path, name, old_path, new_path);
 			if (offset > it->offset || offset == (unsigned int) -1 || archive < it->archive) {
 				it->offset = offset;
-				it->source = source;
-				it->stamp = stamp;
 				it->packed = packed;
+				it->stamp = stamp;
+				it->source = source;
 				it->archive = archive;
 			}
 			else if (offset == it->offset && source == 0) {

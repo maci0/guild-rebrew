@@ -148,9 +148,9 @@ void gm_ApplyCannonImpact(int applyDamage, int impactId, int projectilePtr, int*
 	char msg[0x110];
 
 	in = (char*) projectilePtr;
-	out.h1 = impactId;
-	best = 0;
 	count = 0;
+	best = 0;
+	out.h1 = impactId;
 	bestdist = 100000.0f;
 	for (i = 0; i < 3; i++) {
 		out.slot[i].id = -1;
@@ -177,9 +177,9 @@ void gm_ApplyCannonImpact(int applyDamage, int impactId, int projectilePtr, int*
 			continue;
 		}
 		d3_TransformPoint(*(char**) (rec + 0x61), *(char**) (rec + 0x61) + 0x4c, &pv.x);
-		dx = cp.x - pv.x;
-		dy = cp.y - pv.y;
 		dz = cp.z - pv.z;
+		dy = cp.y - pv.y;
+		dx = cp.x - pv.x;
 		dist = sqrt(dx * dx + dy * dy + dz * dz);
 		if (best == 0 || bestdist > dist) {
 			bestdist = dist;
@@ -195,9 +195,9 @@ void gm_ApplyCannonImpact(int applyDamage, int impactId, int projectilePtr, int*
 		vb.y *= 0.5f;
 		vb.z *= 0.5f;
 		xlo = pv.x - vb.x;
+		xhi = pv.x + vb.x;
 		ylo = pv.y - vb.y;
 		zlo = pv.z - vb.z;
-		xhi = pv.x + vb.x;
 		yhi = pv.y + vb.y;
 		zhi = pv.z + vb.z;
 		if (cp.x >= xlo && cp.x <= xhi && cp.y >= ylo && cp.y <= yhi && cp.z >= zlo && cp.z <= zhi) {

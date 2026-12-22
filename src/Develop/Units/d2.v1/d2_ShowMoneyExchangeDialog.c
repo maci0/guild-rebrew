@@ -217,9 +217,9 @@ void d2_ShowMoneyExchangeDialog(BUILDING_RECORD* exchange_building)
 					);
 					d2_SetMouseTooltip(buf);
 				}
+				source_inventory = 1;
 				exchange_image_id = 0x4f8;
 				source_row_index = active_row_index;
-				source_inventory = 1;
 				goto label_image_done;
 			}
 		}
@@ -402,7 +402,7 @@ void d2_ShowMoneyExchangeDialog(BUILDING_RECORD* exchange_building)
 										 : selected_units;
 					value = gm_TradeUnitsToAmount(exchange_units, counterpart_currency);
 					if (gm_LocalPlayerSlot != exchange_building->slot_index.u16) {
-						fee = (exchange_building->f_6d * 0.01 * value);
+						fee = ((exchange_building->f_6d * 0.01) * value);
 						converted_amount = gm_TradeUnitsToAmount(1, source_currency);
 						if (!((float) converted_amount < fee)) {
 							fee = gm_TradeUnitsToAmount(1, source_currency);
@@ -413,11 +413,7 @@ void d2_ShowMoneyExchangeDialog(BUILDING_RECORD* exchange_building)
 					}
 					converted_amount =
 						gm_TradeUnitsToAmount(player_rows[source_row_index].available_units, source_currency);
-					if ((float) converted_amount < value) {
-						io_FormatTextBuffer(buf, 0x18fd, counterpart_currency * 2 + 0x9a8);
-						d2_ShowStatusBanner(buf);
-					}
-					else {
+					if (!((float) converted_amount < value)) {
 						gm_TradeUnitsToAmount(exchange_units, source_currency);
 						cm_SendLogAction(EXCH_LOG);
 						exchange_amount = value;
@@ -474,6 +470,10 @@ void d2_ShowMoneyExchangeDialog(BUILDING_RECORD* exchange_building)
 								);
 							}
 						}
+					}
+					else {
+						io_FormatTextBuffer(buf, 0x18fd, counterpart_currency * 2 + 0x9a8);
+						d2_ShowStatusBanner(buf);
 					}
 				}
 			}

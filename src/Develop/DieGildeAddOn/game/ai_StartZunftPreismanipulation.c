@@ -204,14 +204,14 @@ unsigned int ai_StartZunftPreismanipulation(
 			continue;
 		}
 		kind--;
-		if (actorEntity[0] == *(unsigned short*) (ent + 0x27)) {
+		if (*(unsigned short*) (ent + 0x27) == actorEntity[0]) {
 			matched[kind] += rec->level;
 		}
 		total[kind] += rec->level;
 		if (ids[kind] == 0) { /* NOLINT(bugprone-branch-clone): preserve native candidate selection order. */
 			ids[kind] = ent[0];
 		}
-		else if (((GebProt_49f6d0*) lpGebaeudePROT)[ids[kind]].level < rec->level) {
+		else if (rec->level > ((GebProt_49f6d0*) lpGebaeudePROT)[ids[kind]].level) {
 			ids[kind] = ent[0];
 		}
 	}

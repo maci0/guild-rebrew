@@ -74,8 +74,8 @@ void msx_UpdateTracks(void)
 					}
 				}
 				else {
-					track->fade_mode = 0;
 					track->current_volume = track->target_volume;
+					track->fade_mode = 0;
 				}
 				msx_SetStreamVolume(track->handle, track->current_volume);
 			}
@@ -93,8 +93,8 @@ void msx_UpdateTracks(void)
 						msx_SetStreamVolume(track->handle, fade_volume);
 					}
 					else {
-						track->fade_mode = 0;
 						track->current_volume = 0;
+						track->fade_mode = 0;
 						msx_SetStreamVolume(track->handle, 0);
 						msx_CloseStream(track->handle);
 						track->handle = 0;
@@ -108,8 +108,8 @@ void msx_UpdateTracks(void)
 					}
 				}
 				else {
-					track->fade_mode = fade_volume;
 					track->current_volume = fade_volume;
+					track->fade_mode = fade_volume;
 					msx_SetStreamVolume(track->handle, fade_volume);
 					msx_CloseStream(track->handle);
 					track->handle = 0;

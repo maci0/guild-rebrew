@@ -242,7 +242,7 @@ void d2_RunRohstoffsuchenDialog(unsigned char* gebaeude)
 				val = ids[sel];
 				req.good = val;
 				j = 0;
-				for (p = (char*) gm_EntityIdField; p < (char*) 0x85a0a4; p += 0x21c) {
+				for (p = (char*) gm_EntityIdField; (int) 0x85a0a4 > (int) p; p += 0x21c) {
 					if (j >= 4) {
 						break;
 					}

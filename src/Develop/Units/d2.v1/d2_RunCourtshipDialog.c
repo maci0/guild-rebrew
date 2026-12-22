@@ -122,12 +122,12 @@ int d2_RunCourtshipDialog(int entity, int* request)
 	else if (mode == 4) {
 		p = (ENTITY_SLOT*) gm_LookupEntityRecordById(id);
 		lv[0] = ((HE_ACTION_RECORD*) e)->f_c0;
-		lv[1] = ((HE_ACTION_RECORD*) e)->f_c4.s32;
 		lv[2] = ((HE_ACTION_RECORD*) e)->f_c8.s32;
+		lv[1] = ((HE_ACTION_RECORD*) e)->f_c4.s32;
 		t0 = lv[0];
-		t1 = lv[1];
-		base = p->is_active.u8;
 		s = e + 0xbc;
+		base = p->is_active.u8;
+		t1 = lv[1];
 		for (i = 0; i < 0xc; i += 4) {
 			d = *(unsigned char*) s;
 			*(int*) ((char*) &lv[3] + i) = d;

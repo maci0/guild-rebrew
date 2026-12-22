@@ -113,9 +113,9 @@ int gm_UpdateDisasterState()
 	}
 	else if (st.rest[7] == 2) {
 		sel[6] = 0;
-		sel[5] = 0;
-		sel[4] = 0;
 		sel[3] = 0;
+		sel[4] = 0;
+		sel[5] = 0;
 		sel[2] = 0;
 		sel[9] = copySize;
 		sel[10] = copySize;
@@ -169,9 +169,9 @@ int gm_UpdateDisasterState()
 	}
 	else if (nextPhase == 2) {
 		ev[4] = 'N';
+		((HE_MESSAGE_HEADER*) ev)->f_8.s32 = *(int*) (gm_CityEntity + 4);
 		((HE_MESSAGE_HEADER*) ev)->f_c.s32 = -1;
 		*(int*) (ev + 0x58) = -1;
-		((HE_MESSAGE_HEADER*) ev)->f_8.s32 = *(int*) (gm_CityEntity + 4);
 		((HE_MESSAGE_HEADER*) ev)->game_time = gm_GameTime;
 		((HE_MESSAGE_HEADER*) ev)->game_time_hour.s32 = gm_GameTimeHour;
 		((HE_MESSAGE_HEADER*) ev)->game_time_slice = gm_GameTimeSliceDword;

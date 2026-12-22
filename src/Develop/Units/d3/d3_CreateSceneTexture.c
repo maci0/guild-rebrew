@@ -3,6 +3,8 @@
 void* d3_AllocTextureSlot(int c, int* out);
 void* m_alloc(int, int);
 
+extern void d3_AcquireCachedSurface();
+extern int d3_AllocateTexturePalette();
 /* ADDRESS: GOLDDE 0x00461230 */
 int d3_CreateSceneTexture(
 	char* name,
@@ -53,8 +55,8 @@ int d3_CreateSceneTexture(
 		p[0x16] = 0;
 		p[0x15] = 0;
 		((unsigned char*) p)[0x6a] = d;
-		g = (mipFlag != 0 && *(int*) 0xfe79c4 == 0) ? 0 : 1;
 		((unsigned char*) p)[0x68] = b;
+		g = (mipFlag != 0 && *(int*) 0xfe79c4 == 0) ? 0 : 1;
 		f = (unsigned char) ((g << 2) ^ c);
 		f &= 4;
 		f ^= c;
@@ -72,10 +74,10 @@ int d3_CreateSceneTexture(
 		b = *(unsigned char*) 0x633450;
 		(*(int*) 0xfb91a8)++;
 		if (b != 0) {
-			((void (*)(int*, unsigned int, unsigned int)) 0x45f8c0)(p, fmtMode, palPtr);
+			((void (*)(int*, unsigned int, unsigned int)) d3_AcquireCachedSurface)(p, fmtMode, palPtr);
 			return (int) p;
 		}
-		p[0x12] = ((int (*)(unsigned int, unsigned int, char*)) 0x45ff60)(palPtr, fmtMode, buf);
+		p[0x12] = ((int (*)(unsigned int, unsigned int, char*)) d3_AllocateTexturePalette)(palPtr, fmtMode, buf);
 		p[0x11] = (int) m_alloc(p[0x1d] * p[0x1d], 0x5fd168);
 		return (int) p;
 	}

@@ -226,8 +226,8 @@ int d2_Open(int windowHandle, int screenWidth, int screenHeight, char* projectNa
 		return 0;
 	}
 	memset(descriptor, 0, sizeof(descriptor));
-	descriptor[1] = 0x100;
 	descriptor[2] = 0x100;
+	descriptor[1] = 0x100;
 	*(int*) 0x6ed930 = gfx_CreateSurface(descriptor, 3);
 	if (*(int*) 0x6ed930 == 0) {
 		return 0;

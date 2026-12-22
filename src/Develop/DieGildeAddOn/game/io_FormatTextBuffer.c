@@ -250,7 +250,7 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 					else {
 						ergebnis = io_SelectDelimitedString(io_DirectivePrefixU[art], r, 8);
 					}
-					if (e < 0) {
+					if (e <= (0) - 1) {
 						sprintf(text.zwischen_buf, str_s_s, ergebnis, eingabe_zeiger);
 					}
 					else {
@@ -363,8 +363,8 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 					}
 					sprintf(text.zwischen_buf, zahl_buf, j);
 					e = (strlen(text.zwischen_buf) + strlen(text.zwischen_buf) / 3);
-					k = strlen(text.zwischen_buf);
 					ergebnis = -1;
+					k = strlen(text.zwischen_buf);
 					j = e;
 					while (k >= 0) {
 						zahl_buf[e] = text.zwischen_buf[k];

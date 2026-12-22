@@ -212,7 +212,7 @@ int ch_ReplanBlockedPath(int character, int blocker_count, int* blockers)
 							((int*) occupied_cell_or_blocker_cursor[1] != path_grid_y_or_walkable_x)) {
 						check_linked_grid_cell:
 							if (grid_or_blocker_value == linked_grid_x &&
-								linked_grid_y_or_path_count == occupied_cell_or_blocker_cursor[1]) {
+								occupied_cell_or_blocker_cursor[1] == linked_grid_y_or_path_count) {
 								goto mark_matching_blocker;
 							}
 						}

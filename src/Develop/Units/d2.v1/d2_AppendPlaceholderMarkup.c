@@ -571,8 +571,8 @@ int d2_AppendPlaceholderMarkup(int text_id)
 				cursor = (char*) e;
 			}
 			else {
-				(*(int*) (num + 0xc)) = txt_EntryVariantKinds[e];
 				cursor = txt_TextEntries[e];
+				(*(int*) (num + 0xc)) = txt_EntryVariantKinds[e];
 			}
 			if (r != -1) {
 				cursor = (char*) io_SelectDelimitedString(cursor, r, 4);

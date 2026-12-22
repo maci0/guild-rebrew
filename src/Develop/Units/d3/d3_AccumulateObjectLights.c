@@ -33,7 +33,6 @@ char d3_AccumulateObjectLights(char* o, D3_LIGHT_ACCUM_QUERY* q)
 	float dot;
 	float att;
 	float invScale;
-	float minY;
 	volatile int idx;
 	float vec[3];
 	float delta[3];
@@ -89,7 +88,7 @@ char d3_AccumulateObjectLights(char* o, D3_LIGHT_ACCUM_QUERY* q)
 				vec[1] = vert[1] - *(float*) (light + 0x1dc);
 				vec[2] = vert[2] - *(float*) (light + 0x1e0);
 				distSq = vec[0] * vec[0] + vec[1] * vec[1] + vec[2] * vec[2];
-				if (radiusSq > distSq) {
+				if (distSq < radiusSq) {
 					att = (1.0f / (distSq * falloff)) * intensity;
 					delta[0] = att * *(float*) (light + 0x5c);
 					delta[1] = att * *(float*) (light + 0x60);
@@ -117,7 +116,7 @@ char d3_AccumulateObjectLights(char* o, D3_LIGHT_ACCUM_QUERY* q)
 			mat
 		);
 		invScale = 20.0f / *(float*) (mesh[4] + 0x1d4);
-		minY = *(float*) (mesh[4] + 0x6c);
+		falloff = *(float*) (mesh[4] + 0x6c);
 		for (k = sunStart; k < q->count; k++) {
 			light = q->list[k];
 			if (*(int*) (light + 0x218) != 7) {
@@ -133,9 +132,9 @@ char d3_AccumulateObjectLights(char* o, D3_LIGHT_ACCUM_QUERY* q)
 			for (j = 0; j < mesh[2]; j++, vert += 20) {
 				normSrc = *(float**) (vert + 6);
 				vec[1] = normSrc[1];
-				vec[0] = normSrc[0];
 				vec[2] = normSrc[2];
-				vec[1] = (vec[1] - minY) * invScale;
+				vec[0] = normSrc[0];
+				vec[1] = (vec[1] - falloff) * invScale;
 				delta[0] = mat[0] * vec[0] + mat[4] * vec[1] + mat[8] * vec[2];
 				delta[1] = mat[1] * vec[0] + mat[5] * vec[1] + mat[9] * vec[2];
 				delta[2] = mat[2] * vec[0] + mat[6] * vec[1] + mat[10] * vec[2];

@@ -311,11 +311,11 @@ void gm_UpdateTaskProgress(char* kontext)
 						{
 							flags_u = cut_RandMod(*((unsigned char*) waffe + 6) - *((unsigned char*) waffe + 5));
 							flags_u += *((unsigned char*) waffe + 5);
-							if (!ziel) {
-								aufgabe->f24 = ((double) flags_u * *(double*) ADDR_664F20);
+							if (!(!ziel)) {
+								aufgabe->f24 = ((double) flags_u * ((ENTITY_SLOT*) ziel)->scale.f32 * dbl_0_01);
 							}
 							else {
-								aufgabe->f24 = ((double) flags_u * ((ENTITY_SLOT*) ziel)->scale.f32 * dbl_0_01);
+								aufgabe->f24 = ((double) flags_u * *(double*) ADDR_664F20);
 							}
 						}
 					after_prob:
@@ -538,8 +538,8 @@ void gm_UpdateTaskProgress(char* kontext)
 					break;
 				}
 				cm_SendCutCommand55(ziel_objekt, 1, nachricht.f);
-				nachricht.f[1] = 0;
 				nachricht.f[0] = *(int*) (ziel_objekt + 4);
+				nachricht.f[1] = 0;
 				aufgabe->timer = cm_SendUpdateCutsceneEntitySlot(*(int*) (kontext + 0x10), nachricht.f);
 				break;
 			case 6:

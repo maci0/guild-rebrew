@@ -167,15 +167,15 @@ void d2_ShowCabinetSpyDialog(char* building)
 					m.kind = 0x99;
 					m.code = 2;
 					m.f64 = -1;
-					m.f68 = 3;
 					m.f60 = -1;
 					m.selected_offer_index = j;
+					m.f68 = 3;
 					act.count = -1;
 					m.owner = ((ENTITY_RECORD*) gm_EntitySlotTable)[*(unsigned short*) (building + 0x27)].entity_id;
 					*(int*) ((char*) &m.when + 4) = *(int*) ((char*) &gm_GameTime + 4);
 					target = *(int*) (building + 1);
-					*(short*) ((char*) &m.when + 12) = *(short*) ((char*) &gm_GameTime + 12);
 					*(int*) ((char*) &m.when) = *(int*) ((char*) &gm_GameTime);
+					*(short*) ((char*) &m.when + 12) = *(short*) ((char*) &gm_GameTime + 12);
 					*(int*) ((char*) &m.when + 8) = *(int*) ((char*) &gm_GameTime + 8);
 					m.target = target;
 					m.target_entity_id_copy = target;

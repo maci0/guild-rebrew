@@ -96,8 +96,8 @@ void d2_PopulateHireCandidateRows(
 		do {
 			if (*(int*) (selected_group[4] + i) != -1) {
 				candidate_row_cursor[-2] = selected_group[4] + i;
-				candidate_row_cursor += 3;
 				rowCount++;
+				candidate_row_cursor += 3;
 				candidate_row_cursor[-2] = *(unsigned int*) (selected_group[4] + i);
 				candidate_row_cursor[-3] = 0xffffffff;
 			}

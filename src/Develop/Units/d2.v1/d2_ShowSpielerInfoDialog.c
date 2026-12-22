@@ -88,8 +88,8 @@ void d2_ShowSpielerInfoDialog(void* raw_person, int read_only)
 	r5 = -1;
 	r3 = -1;
 	r1 = -1;
-	ok = 0;
 	r4 = -1;
+	ok = 0;
 	r2 = -1;
 	msg = main_LoopFlags;
 	h = d2_LoadForm(0, 0, "panel\\info_spieler");

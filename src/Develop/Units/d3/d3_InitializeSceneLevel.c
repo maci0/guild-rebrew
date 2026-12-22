@@ -24,9 +24,9 @@ char d3_InitializeSceneLevel(D3_UNIVERSE_VIEW_GOLD* level)
 		return 0;
 	}
 	camera = d3_SpawnObject(3, str_MegaCam);
-	*(char**) (((char*) level) + 0x8c) = 0;
-	*(char**) (((char*) level) + 0x94) = (char*) 0xc3800000;
 	*(char**) (((char*) level) + 0x90) = 0;
+	*(char**) (((char*) level) + 0x94) = (char*) 0xc3800000;
+	*(char**) (((char*) level) + 0x8c) = 0;
 	d3_SetNodePosition(camera, (float*) (((char*) level) + 0x8c));
 	*(char**) (((char*) level) + 0x9c) = 0;
 	*(char**) (((char*) level) + 0xa0) = 0;
@@ -36,8 +36,7 @@ char d3_InitializeSceneLevel(D3_UNIVERSE_VIEW_GOLD* level)
 	*(void**) (camera + 0x1f0) = ((void*) d3_SceneRootSentinel);
 	*(void**) (camera + 0x1f4) = (void*) 0xfc5100;
 	camera[0x210] = flags | 3;
-	level->f_80 = camera;
-	level->f_88 = camera;
+	level->f_88 = level->f_80 = camera;
 	level->f_84 = camera;
 	level->f_a4 = ((void*) d3_SceneRenderListTailSentinel);
 	level->f_a8 = (void*) 0xfb95e0;
@@ -47,10 +46,10 @@ char d3_InitializeSceneLevel(D3_UNIVERSE_VIEW_GOLD* level)
 	*(int*) (((char*) level) + 0xbc) = 0x43480000;
 	*(int*) (((char*) level) + 0xc0) = 0x43480000;
 	*(int*) (((char*) level) + 0xc4) = 0x43480000;
-	level->f_b0 = 0;
 	level->f_ac = 0;
 	level->f_b8 = 0;
 	level->f_b4 = 0;
+	level->f_b0 = 0;
 	level->f_c8 = 0;
 	level->f_cc = 0;
 	level->f_d0 = 0;
@@ -64,8 +63,8 @@ char d3_InitializeSceneLevel(D3_UNIVERSE_VIEW_GOLD* level)
 		*(int*) (slot + 4) = *(int*) (((char*) level) + 0xdc);
 		slot += 12;
 	}
-	slot = ((char*) level) + 0x12c;
 	n = 0x48;
+	slot = ((char*) level) + 0x12c;
 	src = ((char*) level) + 0xe0;
 	for (i = 0; i < 7; ++i) {
 		*(int*) (slot - 4) = *(int*) (((char*) level) + 0xbc);

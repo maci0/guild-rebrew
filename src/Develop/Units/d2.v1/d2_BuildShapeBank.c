@@ -133,8 +133,8 @@ char* d2_BuildShapeBank(char* list)
 		(((D2_SHAPE_LIST*) list)->width >= 0x80 || ((D2_SHAPE_LIST*) list)->height >= 0x80)) {
 		minh = 0x800;
 		maxw = -1;
-		minw = 0x800;
 		maxh = -1;
+		minw = 0x800;
 		for (i = 0; i < (int) ((D2_SHAPE_LIST*) list)->count; i++) {
 			shape = d2_GetShapeListEntry(list, i);
 			w = ((D2_SHAPE_DIMS*) shape)->f_6;

@@ -89,9 +89,9 @@ int d3_RenderMirroredObject(void)
 				if (*(float*) p2 < *(float*) 0x4f5338) {
 					*(float*) 0x4f5338 = *(float*) p2;
 				}
-				i--;
-				p2 = (unsigned char*) p2 + 0x50;
 				p3 = (unsigned char*) p3 + 0x50;
+				p2 = (unsigned char*) p2 + 0x50;
+				i--;
 			} while ((int) i != 0);
 		}
 	}
@@ -128,7 +128,7 @@ L_cont:
 			if (p3 != (void*) v4) {
 				if (*(float*) ((unsigned char*) *((void**) p2 + 0) + 0x1c) > *(float*) 0x4f53cc ||
 					*(float*) ((unsigned char*) *((void**) p2 + 1) + 0x1c) > *(float*) 0x4f53cc ||
-					*(float*) ((unsigned char*) *((void**) p2 + 2) + 0x1c) > *(float*) 0x4f53cc) {
+					*(float*) 0x4f53cc < *(float*) ((unsigned char*) *((void**) p2 + 2) + 0x1c)) {
 					if (((*((unsigned char*) p2 + 0x26) & 4) != 0)) {
 						fval = 0;
 					}

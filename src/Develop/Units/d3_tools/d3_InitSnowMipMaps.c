@@ -27,7 +27,6 @@ void d3_InitSnowMipMaps(void)
 	float* below;
 	char* q;
 	int n;
-	int level;
 	int size;
 	int area;
 	int i;
@@ -177,8 +176,8 @@ source_ready:
 		return;
 	}
 	d3_ConvertSurfaceFormat((unsigned int*) 0x14665a0, palette, descriptor, palette);
-	for (level = 0, mip = (unsigned int*) 0x14661c0; (int) mip < 0x14665a0; level++, mip += 31) {
-		size = 1 << level;
+	for (n = 0, mip = (unsigned int*) 0x14661c0; (int) mip < 0x14665a0; n++, mip += 31) {
+		size = 1 << n;
 		mip[0] = 124;
 		mip[3] = size;
 		mip[2] = size;
@@ -200,8 +199,8 @@ source_ready:
 		return;
 	}
 	d3_ConvertSurfaceFormat((unsigned int*) 0x1466e80, palette, descriptor, palette);
-	for (level = 0, mip = (unsigned int*) 0x1466aa0; (int) mip < 0x1466e80; level++, mip += 31) {
-		size = 1 << level;
+	for (n = 0, mip = (unsigned int*) 0x1466aa0; (int) mip < 0x1466e80; n++, mip += 31) {
+		size = 1 << n;
 		mip[0] = 124;
 		mip[3] = size;
 		mip[2] = size;
@@ -213,9 +212,9 @@ source_ready:
 		}
 		d3_ScaleSurface(mip, (unsigned int*) 0x1466e80);
 	}
-	((unsigned int*) 0x14672e0)[0] = 124;
-	((unsigned int*) 0x14672e0)[3] = 256;
 	((unsigned int*) 0x14672e0)[2] = 256;
+	((unsigned int*) 0x14672e0)[3] = 256;
+	((unsigned int*) 0x14672e0)[0] = 124;
 	((unsigned int*) 0x14672e0)[18] = 32;
 	((unsigned int*) 0x14672e0)[19] = 64;
 	((unsigned int*) 0x14672e0)[20] = 0;
@@ -230,8 +229,8 @@ source_ready:
 		return;
 	}
 	d3_ConvertSurfaceFormat((unsigned int*) 0x14672e0, palette, descriptor, palette);
-	for (level = 0, mip = (unsigned int*) 0x1466f00; (int) mip < 0x14672e0; level++, mip += 31) {
-		size = 1 << level;
+	for (n = 0, mip = (unsigned int*) 0x1466f00; (int) mip < 0x14672e0; n++, mip += 31) {
+		size = 1 << n;
 		mip[0] = 124;
 		mip[3] = size;
 		mip[2] = size;
@@ -263,8 +262,8 @@ source_ready:
 	if (temporary == 0) {
 		return;
 	}
-	for (level = 0, mip = (unsigned int*) 0x1466640; (int) mip < 0x1466a9c; level++, mip += 31) {
-		size = 1 << level;
+	for (n = 0, mip = (unsigned int*) 0x1466640; (int) mip < 0x1466a9c; n++, mip += 31) {
+		size = 1 << n;
 		area = size * size;
 		for (i = 0; i < area; i++) {
 			temporary[i] = (rand() & 255);

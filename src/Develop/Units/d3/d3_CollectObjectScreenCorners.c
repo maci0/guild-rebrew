@@ -13,6 +13,7 @@ extern void __stdcall D3DXVec3Project(float* dst, unsigned int* src, char* a, fl
 /* ADDRESS: GOLDDETL 0x0043cd80 */
 unsigned char d3_CollectObjectScreenCorners(int sceneObject, int* selectionBounds)
 {
+	int* selectionBounds_local = selectionBounds;
 	char* holder;
 	char* model;
 	float* verts;
@@ -55,7 +56,7 @@ unsigned char d3_CollectObjectScreenCorners(int sceneObject, int* selectionBound
 		int target;
 		ids = (int*) ((D3_MESH*) model)->textures;
 		sp = ids;
-		target = *selectionBounds;
+		target = *selectionBounds_local;
 		for (index = 0; index < count; index++) {
 			if (target == *sp) {
 				break;
@@ -131,7 +132,7 @@ unsigned char d3_CollectObjectScreenCorners(int sceneObject, int* selectionBound
 	offo = 0;
 	for (i = 0; i < *(int*) (model + 0x4c); i++) {
 		if (((int*) ((D3_MESH*) model)->faceTextureIndices)[i] == index) {
-			*(char*) (selectionBounds + 0x21) = 1;
+			*(char*) (selectionBounds_local + 0x21) = 1;
 			j = 3;
 			m = mo;
 			off = offo;
@@ -141,48 +142,49 @@ unsigned char d3_CollectObjectScreenCorners(int sceneObject, int* selectionBound
 				f = verts + idx * 3;
 				px = f[0];
 				py = f[1];
-				bound = selectionBounds[0x1a] + selectionBounds[0x19];
+				bound = selectionBounds_local[0x1a] + selectionBounds_local[0x19];
 				if (px + py < bound) {
-					selectionBounds[0x19] = px;
-					selectionBounds[0x1a] = py;
-					selectionBounds[0x11] = *(int*) ((char*) ((D3_MESH*) model)->faceCornerUVs + m);
-					selectionBounds[0x12] = *(int*) ((char*) ((D3_MESH*) model)->faceCornerUVs + m + 4);
-					selectionBounds[1] = *(int*) (verts + idx * 3 + 3);
-					selectionBounds[2] = *(int*) (f + 4);
-					selectionBounds[3] = *(int*) (f + 5);
+					selectionBounds_local[0x19] = px;
+					selectionBounds_local[0x1a] = py;
+					selectionBounds_local[0x11] = *(int*) ((char*) ((D3_MESH*) model)->faceCornerUVs + m);
+					selectionBounds_local[0x12] = *(int*) ((char*) ((D3_MESH*) model)->faceCornerUVs + m + 4);
+					selectionBounds_local[1] = *(int*) (verts + idx * 3 + 3);
+					selectionBounds_local[2] = *(int*) (f + 4);
+					selectionBounds_local[3] = *(int*) (f + 5);
 				}
-				bound = (selectionBounds[0x1c] - selectionBounds[0x1b]) + d3_ScreenWidth - 1;
+				bound = (selectionBounds_local[0x1c] - selectionBounds_local[0x1b]) + d3_ScreenWidth - 1;
 				val = (d3_ScreenWidth - px) + py - 1;
 				if ((unsigned int) val < (unsigned int) bound) {
-					selectionBounds[0x1b] = px;
-					selectionBounds[0x1c] = py;
-					selectionBounds[0x13] = *(int*) ((char*) ((D3_MESH*) model)->faceCornerUVs + m);
-					selectionBounds[0x14] = *(int*) ((char*) ((D3_MESH*) model)->faceCornerUVs + m + 4);
-					selectionBounds[5] = *(int*) (verts + idx * 3 + 3);
-					selectionBounds[6] = *(int*) (f + 4);
-					selectionBounds[7] = *(int*) (f + 5);
+					selectionBounds_local[0x1b] = px;
+					selectionBounds_local[0x1c] = py;
+					selectionBounds_local[0x13] = *(int*) ((char*) ((D3_MESH*) model)->faceCornerUVs + m);
+					selectionBounds_local[0x14] = *(int*) ((char*) ((D3_MESH*) model)->faceCornerUVs + m + 4);
+					selectionBounds_local[5] = *(int*) (verts + idx * 3 + 3);
+					selectionBounds_local[6] = *(int*) (f + 4);
+					selectionBounds_local[7] = *(int*) (f + 5);
 				}
-				bound = (selectionBounds[0x1d] - selectionBounds[0x1e]) + d3_ScreenHeight - 1;
+				bound = (selectionBounds_local[0x1d] - selectionBounds_local[0x1e]) + d3_ScreenHeight - 1;
 				val = (d3_ScreenHeight - py) + px - 1;
 				if ((unsigned int) bound > (unsigned int) val) {
-					selectionBounds[0x1d] = px;
-					selectionBounds[0x1e] = py;
-					selectionBounds[0x15] = *(int*) ((char*) ((D3_MESH*) model)->faceCornerUVs + m);
-					selectionBounds[0x16] = *(int*) ((char*) ((D3_MESH*) model)->faceCornerUVs + m + 4);
-					selectionBounds[9] = *(int*) (verts + idx * 3 + 3);
-					selectionBounds[10] = *(int*) (f + 4);
-					selectionBounds[0x0b] = *(int*) (f + 5);
+					selectionBounds_local[0x1d] = px;
+					selectionBounds_local[0x1e] = py;
+					selectionBounds_local[0x15] = *(int*) ((char*) ((D3_MESH*) model)->faceCornerUVs + m);
+					selectionBounds_local[0x16] = *(int*) ((char*) ((D3_MESH*) model)->faceCornerUVs + m + 4);
+					selectionBounds_local[9] = *(int*) (verts + idx * 3 + 3);
+					selectionBounds_local[10] = *(int*) (f + 4);
+					selectionBounds_local[0x0b] = *(int*) (f + 5);
 				}
-				bound = ((d3_ScreenHeight - selectionBounds[0x20]) - selectionBounds[0x1f]) + d3_ScreenWidth - 2;
+				bound = ((d3_ScreenHeight - selectionBounds_local[0x20]) - selectionBounds_local[0x1f]) +
+						d3_ScreenWidth - 2;
 				val = ((d3_ScreenHeight - py) - px) + d3_ScreenWidth - 2;
-				if ((unsigned int) bound > (unsigned int) val) {
-					selectionBounds[0x1f] = px;
-					selectionBounds[0x20] = py;
-					selectionBounds[0x17] = *(int*) ((char*) ((D3_MESH*) model)->faceCornerUVs + m);
-					selectionBounds[0x18] = *(int*) ((char*) ((D3_MESH*) model)->faceCornerUVs + m + 4);
-					selectionBounds[0x0d] = *(int*) (verts + idx * 3 + 3);
-					selectionBounds[0x0e] = *(int*) (f + 4);
-					selectionBounds[0x0f] = *(int*) (f + 5);
+				if ((unsigned int) val < (unsigned int) bound) {
+					selectionBounds_local[0x1f] = px;
+					selectionBounds_local[0x20] = py;
+					selectionBounds_local[0x17] = *(int*) ((char*) ((D3_MESH*) model)->faceCornerUVs + m);
+					selectionBounds_local[0x18] = *(int*) ((char*) ((D3_MESH*) model)->faceCornerUVs + m + 4);
+					selectionBounds_local[0x0d] = *(int*) (verts + idx * 3 + 3);
+					selectionBounds_local[0x0e] = *(int*) (f + 4);
+					selectionBounds_local[0x0f] = *(int*) (f + 5);
 				}
 				off += 2;
 				m += 8;

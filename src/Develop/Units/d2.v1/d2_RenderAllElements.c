@@ -275,16 +275,7 @@ void d2_RenderAllElements(int clearAll)
 						((D2_CONTROL_VIEW_GOLD*) ent)->f_78.s32
 					);
 				}
-				else if (!((D2_CONTROL_VIEW_GOLD*) ent)->f_50) {
-					d2_DrawShapeFrame(
-						dx,
-						dy,
-						surf,
-						((D2_CONTROL_VIEW_GOLD*) ent)->data.p,
-						((D2_CONTROL_VIEW_GOLD*) ent)->f_78.s32
-					);
-				}
-				else {
+				else if (!(!((D2_CONTROL_VIEW_GOLD*) ent)->f_50)) {
 					if (((D2_CONTROL_VIEW_GOLD*) ent)->f_1e4 == 0.0f) {
 						shp_ShowShapeFromBankMode2(
 							dx,
@@ -303,6 +294,15 @@ void d2_RenderAllElements(int clearAll)
 							((D2_CONTROL_VIEW_GOLD*) ent)->f_78.s32
 						);
 					}
+				}
+				else {
+					d2_DrawShapeFrame(
+						dx,
+						dy,
+						surf,
+						((D2_CONTROL_VIEW_GOLD*) ent)->data.p,
+						((D2_CONTROL_VIEW_GOLD*) ent)->f_78.s32
+					);
 				}
 				if (((D2_CONTROL_VIEW_GOLD*) ent)->f_1e4 != 0.0f) {
 					y2 = (int) ((1.0f - ((D2_CONTROL_VIEW_GOLD*) ent)->f_1e4) *
@@ -516,7 +516,7 @@ done_loop:
 	}
 	if (tp_d2_SelectedControl && *(signed char*) (tp_d2_SelectedControl + 0x28) < 0 &&
 		*(int*) (tp_d2_SelectedControl + 0x12c) != -1 &&
-		*(int*) (tp_d2_SelectedControl + 0x1c) < *(int*) (tp_d2_SelectedControl + 0x18) && io_LeftButtonDoubleClicked) {
+		*(int*) (tp_d2_SelectedControl + 0x18) > *(int*) (tp_d2_SelectedControl + 0x1c) && io_LeftButtonDoubleClicked) {
 		d2_DrawFieldSliderPopup((char*) tp_d2_SelectedControl, d2_ScreenSurface);
 	}
 	d2_SetClipRect(0, 0, d2_ViewportWidth, d2_ScreenHeight);
@@ -617,15 +617,15 @@ done_loop:
 			goto draw_target_tooltip;
 		}
 		ent = *(char**) ((char*) d2_ZOrderStack + i * 4);
-		dx = ((D2_CONTROL_TL*) ent)->x;
 		dy = ((D2_CONTROL_TL*) ent)->y;
+		dx = ((D2_CONTROL_TL*) ent)->x;
 		if ((!((D2_CONTROL_TL*) ent)->value_050 || !*(int*) (((D2_CONTROL_TL*) ent)->value_050 + 0x198)) &&
 			((D2_CONTROL_TL*) ent)->value_004 && !((D2_CONTROL_TL*) ent)->value_048) {
 			right = ((D2_CONTROL_TL*) ent)->clip_right;
 			top = ((D2_CONTROL_TL*) ent)->clip_top;
-			bottom = ((D2_CONTROL_TL*) ent)->clip_bottom;
-			left = ((D2_CONTROL_TL*) ent)->clip_left;
 			child = *(char**) &((D2_CONTROL_TL*) ent)->parent;
+			left = ((D2_CONTROL_TL*) ent)->clip_left;
+			bottom = ((D2_CONTROL_TL*) ent)->clip_bottom;
 			if (child) {
 				do {
 					e2 = ((char*) &((D2_CONTROL_TL*) d2_Controls)[*(int*) (child + 0x27c)]);
@@ -766,7 +766,16 @@ done_loop:
 					);
 					goto draw_dimmed_progress_overlay;
 				}
-				else if (((D2_CONTROL_TL*) ent)->value_060) {
+				else if (!(((D2_CONTROL_TL*) ent)->value_060)) {
+					d2_DrawSpriteFromSet(
+						dx,
+						dy,
+						d2_ScreenSurface,
+						*(char**) &((D2_CONTROL_TL*) ent)->data,
+						((D2_CONTROL_TL*) ent)->value_088
+					);
+				}
+				else {
 					if (((D2_CONTROL_TL*) ent)->value_1f4.real == flt_0_0) {
 						d2_DrawDimmedSpriteFrame(
 							dx,
@@ -786,15 +795,6 @@ done_loop:
 							((D2_CONTROL_TL*) ent)->value_088
 						);
 					}
-				}
-				else {
-					d2_DrawSpriteFromSet(
-						dx,
-						dy,
-						d2_ScreenSurface,
-						*(char**) &((D2_CONTROL_TL*) ent)->data,
-						((D2_CONTROL_TL*) ent)->value_088
-					);
 				}
 			draw_dimmed_progress_overlay:
 				if (((D2_CONTROL_TL*) ent)->value_1f4.real != flt_0_0) {

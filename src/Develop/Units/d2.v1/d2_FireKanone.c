@@ -177,14 +177,14 @@ int d2_FireKanone(Emitter* emitter, char* building)
 			o2
 		);
 		ey = 50;
-		dx = 0;
 		sel = 1;
 		dy = 0;
+		dx = 0;
 	}
 	else if (emitter->mode == 1) {
-		px = dir1.x * 40.0f + emitter->pos.x;
-		py = dir1.y * 40.0f + emitter->pos.y;
 		pz = dir1.z * 40.0f + emitter->pos.z;
+		py = dir1.y * 40.0f + emitter->pos.y;
+		px = dir1.x * 40.0f + emitter->pos.x;
 		pos1.x = dir2.x * 5.0f;
 		pos1.x += px;
 		pos1.y = dir2.y * 5.0f;
@@ -211,10 +211,10 @@ int d2_FireKanone(Emitter* emitter, char* building)
 			o1,
 			o2
 		);
-		sel = 2;
-		dx = -5;
-		dy = 0;
 		ey = 40;
+		sel = 2;
+		dy = 0;
+		dx = -5;
 	}
 	else if (emitter->mode == 2) {
 		py = dir1.y * 40.0f + emitter->pos.y;
@@ -262,10 +262,10 @@ int d2_FireKanone(Emitter* emitter, char* building)
 		);
 		sel = 3;
 		ez = 40;
-		dy = -3;
+		dx = -5;
 		ex = 5;
 		ey = 40;
-		dx = -5;
+		dy = -3;
 	}
 	else {
 		return 0;

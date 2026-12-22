@@ -71,9 +71,9 @@ char ch_FindWalkableCell(
 	else {
 		d3_GridPointToWorld(supermap, center_x, center_y, target_world_point);
 	}
+	source_world_point[1] = source_position[1];
 	source_world_point[0] = source_position[0];
 	source_world_point[2] = source_position[2];
-	source_world_point[1] = source_position[1];
 	*out_grid_x = -1;
 	*out_grid_y = -1;
 

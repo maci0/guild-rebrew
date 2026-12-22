@@ -75,8 +75,8 @@ void d3_ApplyMaterialVertexColors(char* mesh, char* obj)
 					}
 				}
 			}
-			vert += 0x28;
 			i++;
+			vert += 0x28;
 		} while (i < *(int*) (obj + 0xc));
 	}
 }

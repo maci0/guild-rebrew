@@ -137,8 +137,8 @@ tail:
 	gm_CollectedTradeItemIds[n] = 0;
 	t = d2_AddElementToWindow((n % 4) * 0x40 + 7, (n / 4) * 0x40 + 7, 0x527, d2_CurrentWindowId);
 	items[n] = t;
-	ROUTE_VALUE(t, flags_1d0, 0x1c0) = 3;
 	ROUTE_VALUE(t, value_05c, 0x4c) = one;
+	ROUTE_VALUE(t, flags_1d0, 0x1c0) = 3;
 	while (main_RunFrameLoop(ROUTE_CALLBACK, 0x657c7)) {
 		if (io_RightButtonReleased) {
 			d2_DialogCloseRequested = one;

@@ -53,6 +53,7 @@ typedef struct {
 /* View of the native Gold building-name table, not new storage. */
 #define BUILDING_NAMES ((BUILDING_NAME_ROW*) 0x143b3f8)
 
+extern int gm_CurrentYear;
 /* Inferred name; native Gold building allocation and initialization. */
 /* ADDRESS: GOLD 0x00501580 */
 /* ADDRESS: GOLDDE 0x00501580 */
@@ -199,12 +200,12 @@ char* gm_CreateBuildingEntity(unsigned char geb_type, unsigned short owner)
 	case 5:
 	case 6:
 	case 7:
-		*(pos14_7f4c00*) (((char*) geb) + 0x69) = (*(pos14_7f4c00*) 0x770ae0);
-		if (owner == 0xffff) {
-			geb->f_65.s32 = -1;
+		*(pos14_7f4c00*) (((char*) geb) + 0x69) = ((*(pos14_7f4c00*) &gm_CurrentYear));
+		if (owner != 0xffff) {
+			geb->f_65.s32 = ((ENTITY_RECORD*) g_slot_table)[owner].entity_id;
 		}
 		else {
-			geb->f_65.s32 = ((ENTITY_RECORD*) g_slot_table)[owner].entity_id;
+			geb->f_65.s32 = -1;
 		}
 		break;
 	case 0x14:
@@ -212,8 +213,8 @@ char* gm_CreateBuildingEntity(unsigned char geb_type, unsigned short owner)
 	case 0x16:
 		obj = gm_AllocObjekt(geb->entity_id.s32, 0x1b5, 1);
 		if (obj != 0) {
-			obj[0x22] = 0;
 			obj[0x1c] = -1;
+			obj[0x22] = 0;
 			obj[0x1d] = -1;
 			*(int*) (obj + 0x1e) = -1;
 		}

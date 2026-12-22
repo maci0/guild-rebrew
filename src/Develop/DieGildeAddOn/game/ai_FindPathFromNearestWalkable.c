@@ -23,7 +23,7 @@ int ai_FindPathFromNearestWalkable(int obj, int x, int y, int i, int j)
 		best = (n * n * 2);
 		i = -1;
 		j = -1;
-		if (n <= 0) {
+		if (n < 1) {
 			return 0;
 		}
 		dy = -y;
@@ -40,16 +40,16 @@ int ai_FindPathFromNearestWalkable(int obj, int x, int y, int i, int j)
 						j = row;
 					}
 				}
-				col++;
 				cell += 7;
+				col++;
 				dx++;
 			} while (col < n);
 			dy++;
 		}
 	}
-	if (i >= 0 && j >= 0) {
-		*(int*) (obj + 0x1018) = 0x400;
+	if ((j >= 0) && (i >= 0)) {
 		*(int*) (obj + 0x1014) = 0;
+		*(int*) (obj + 0x1018) = 0x400;
 		*(int*) (obj + 0x101c) = obj + 0x10;
 		return FindPath((void*) (obj + 0x1014), *(char**) (obj + 4), x, y, i, j, 3) != 0xffff;
 	}

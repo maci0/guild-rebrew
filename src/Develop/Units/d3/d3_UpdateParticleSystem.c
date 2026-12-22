@@ -121,7 +121,7 @@ char d3_UpdateParticleSystem(unsigned char* P, int pos)
 			(rand() * 3.0518509e-05f) * ((2.0f * *(float*) (P_local + 0xc)) + (2.0f * *(float*) (P_local + 0xc))) -
 			(2.0f * *(float*) (P_local + 0xc));
 		*(float*) (E + 8) =
-			(rand() * 3.0518509e-05f) * ((2.0f * *(float*) (P_local + 0xc)) + (2.0f * *(float*) (P_local + 0xc))) -
+			(rand() * 3.0518509e-05f) * ((2.0 * *(float*) (P_local + 0xc)) + (2.0f * *(float*) (P_local + 0xc))) -
 			(2.0f * *(float*) (P_local + 0xc));
 		*(float*) E *= ratio;
 		*(float*) (E + 4) *= ratio;

@@ -5,7 +5,6 @@
 #include <stdlib.h>
 /* clang-format on */
 
-
 char d3sm_3D2SuperMap(float* tex, float* pt, int* col, int* row, float* out);
 
 /* ADDRESS: GOLDTL 0x00402d00 */
@@ -95,8 +94,8 @@ void ch_ApplyCharacterSeparation(char* character)
 		direction[1] = -direction[1];
 		direction[2] = -direction[2];
 		d3_NormalizeVector(direction);
-		k = t * flt_3_0;
 		s = *(char**) (character + 0x34);
+		k = t * flt_3_0;
 		pt[0] = *(float*) (s + 0x4c) + k * direction[0];
 		pt[1] = *(float*) (s + 0x50);
 		pt[2] = *(float*) (s + 0x54) + k * direction[2];

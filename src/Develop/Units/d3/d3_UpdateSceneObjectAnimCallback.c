@@ -237,8 +237,8 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 				revstep:
 					*(unsigned char*) (objekt_slot + 0x74) = (sbit & ~0x10);
 					if (flags & 1) {
-						*(int*) (objekt_slot + 8) = -tick;
 						*(int*) (objekt_slot) = *(int*) ((char*) fs + 0x50);
+						*(int*) (objekt_slot + 8) = -tick;
 						flags &= ~2;
 						*(unsigned char*) (objekt_slot + 0x6d) = flags;
 						*(int*) (objekt_slot + 4) = d3_StepAnimFrame(

@@ -35,10 +35,10 @@ unsigned int ai_MatchesBuildingFilter(short* requester, int* filterSpec, unsigne
 	}
 	accept = 0;
 	category_bit_low = 0;
-	category_bit_high = 0;
+	inlist = 1;
 	type = gebaeude[0];
 	match = 0;
-	inlist = 1;
+	category_bit_high = 0;
 	proto = ((BUILDING_PROTOTYPE*) lpGebaeudePROT) + type;
 	type = proto->category;
 	if (type > 0x1f) {

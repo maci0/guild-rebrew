@@ -111,7 +111,7 @@ void d2_EnterBuildingObjekt(char* buildingRecord, int objektId, char* entryText)
 		d2_InsideBuildingActive = zero;
 		return;
 	}
-	if ((d2_InteriorBuilding == zero) && (hit == buildingRecord)) {
+	if (((hit == buildingRecord)) && ((d2_InteriorBuilding == zero))) {
 		d2_InsideBuildingActive = zero;
 		return;
 	}

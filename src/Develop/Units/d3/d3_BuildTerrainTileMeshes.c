@@ -209,12 +209,12 @@ void d3_BuildTerrainTileMeshes(Tile* tile)
 				/* clang-format on */
 #endif
 				limitY = tile->H * row_end;
-				if (limitY > tile->W - 1) {
+				if (tile->W - 1 < limitY) {
 					limitY = tile->W - 1;
 				}
 				for (row = tile->H * y; row < limitY; row++) {
 					limitX = tile->H * (x + 1);
-					if (limitX > tile->W - 1) {
+					if (limitX >= (tile->W - 1) + 1) {
 						limitX = tile->W - 1;
 					}
 					for (col = tile->H * x; col < limitX; col++) {
@@ -399,7 +399,7 @@ void d3_BuildTerrainTileMeshes(Tile* tile)
 				}
 				for (row = tile->H * y; row < limitY2; row++) {
 					limitX2 = tile->H * (x + 1);
-					if (limitX2 > tile->W - 1) {
+					if (tile->W - 1 < limitX2) {
 						limitX2 = tile->W - 1;
 					}
 					for (col = tile->H * x; col < limitX2; col++) {

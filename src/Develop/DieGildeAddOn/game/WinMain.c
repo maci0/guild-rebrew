@@ -368,93 +368,95 @@ int WINAPI WinMain(void* instance, void* previous, char* command, int show)
 		main_ShutdownEngine();
 		return 0;
 	}
-	if (main_InitRuntime() == 0) {
-		main_ShutdownEngine();
-		return 0;
-	}
-	if (main_ShowIntroFlag != 0) {
-		main_PlayIntroMovies();
-	}
-	if (main_CreateGameWindowAndDevice(windowed) == 0) {
-		main_ShutdownEngine();
-		return 0;
-	}
-	if (main_OpenEngine() == 0) {
-		main_ShutdownEngine();
-		return 0;
-	}
+	else {
+		if (main_InitRuntime() == 0) {
+			main_ShutdownEngine();
+			return 0;
+		}
+		if (main_ShowIntroFlag != 0) {
+			main_PlayIntroMovies();
+		}
+		if (main_CreateGameWindowAndDevice(windowed) == 0) {
+			main_ShutdownEngine();
+			return 0;
+		}
+		if (main_OpenEngine() == 0) {
+			main_ShutdownEngine();
+			return 0;
+		}
 
-	val = 0x59a;
-	mode = 9;
-	do {
-		if (*(int*) ADDR_7747EC == 0) {
-			if (server == 0) {
-				main_Menue();
-				if (*(int*) ADDR_77495C != 0) {
-					main_ShutdownSubsystems();
-					main_PumpWindowMessages();
-					if (main_CreateGameWindowAndDevice(windowed) == 0) {
-						main_ShutdownEngine();
-						return 0;
+		val = 0x59a;
+		mode = 9;
+		do {
+			if (*(int*) ADDR_7747EC == 0) {
+				if (server == 0) {
+					main_Menue();
+					if (*(int*) ADDR_77495C != 0) {
+						main_ShutdownSubsystems();
+						main_PumpWindowMessages();
+						if (main_CreateGameWindowAndDevice(windowed) == 0) {
+							main_ShutdownEngine();
+							return 0;
+						}
+						*(int*) ADDR_77495C = server;
+						main_PumpWindowMessages();
 					}
-					*(int*) ADDR_77495C = server;
-					main_PumpWindowMessages();
+				}
+				else {
+					*(int*) &gm_ClientModeFlags = 5;
 				}
 			}
 			else {
-				*(int*) &gm_ClientModeFlags = 5;
-			}
-		}
-		else {
-			n = 0x38;
-			if (*(char*) ADDR_774828 != 0) {
-				for (i = 0; i < 0x5f; i++) {
-					if (strcmpi((char*) ADDR_774828, *(char**) (ADDR_14A57E0 + i * 4)) == 0) {
-						n = i;
-						break;
+				n = 0x38;
+				if (*(char*) ADDR_774828 != 0) {
+					for (i = 0; i < 0x5f; i++) {
+						if (strcmpi((char*) ADDR_774828, *(char**) (ADDR_14A57E0 + i * 4)) == 0) {
+							n = i;
+							break;
+						}
 					}
 				}
+				*(int*) &gm_ClientModeFlags = mode;
+				*(char*) ADDR_7E23E0 = (gm_RandomMod(0x5f) + 1);
+				*(char*) ADDR_7E23E1 = (gm_RandomMod(0x5f) + 1);
+				*(char*) ADDR_7E23E3 = n;
+				*(char*) ADDR_7E23E2 = 0x12;
+				*(int*) ADDR_7E23E4 = val;
+				*(char*) ADDR_7E23E8 = 0;
+				*(char*) ADDR_7E23E9 = 1;
+				i = gm_FindHeadIconIndex(str_patrizier_MANN2) + 0x639;
+				strcpy((char*) ADDR_7E23EA, "Tobias");
+				*(int*) ADDR_7E2468 = i;
+				strcpy((char*) ADDR_7E240A, "Severin");
+				val = *(unsigned char*) ADDR_7E23E3;
+				p = (char*) gm_GetStatRecord((Rec6*) (pbuf + 4), val);
+				*(int*) ADDR_7E2430 = *(int*) p;
+				*(short*) pbuf = *(short*) (p + 4);
+				*(char*) ADDR_7E2434 = *(short*) pbuf;
+				*(char*) ADDR_7E2433 = 0xa8;
+				*(char*) ADDR_7E2430 = 0;
+				*(char*) ADDR_7E2431 = 0;
+				hst_SetHistoryScrollModeFlag(1);
 			}
-			*(int*) &gm_ClientModeFlags = mode;
-			*(char*) ADDR_7E23E0 = (gm_RandomMod(0x5f) + 1);
-			*(char*) ADDR_7E23E1 = (gm_RandomMod(0x5f) + 1);
-			*(char*) ADDR_7E23E3 = n;
-			*(char*) ADDR_7E23E2 = 0x12;
-			*(int*) ADDR_7E23E4 = val;
-			*(char*) ADDR_7E23E8 = 0;
-			*(char*) ADDR_7E23E9 = 1;
-			i = gm_FindHeadIconIndex(str_patrizier_MANN2) + 0x639;
-			strcpy((char*) ADDR_7E23EA, "Tobias");
-			*(int*) ADDR_7E2468 = i;
-			strcpy((char*) ADDR_7E240A, "Severin");
-			val = *(unsigned char*) ADDR_7E23E3;
-			p = (char*) gm_GetStatRecord((Rec6*) (pbuf + 4), val);
-			*(int*) ADDR_7E2430 = *(int*) p;
-			*(short*) pbuf = *(short*) (p + 4);
-			*(char*) ADDR_7E2434 = *(short*) pbuf;
-			*(char*) ADDR_7E2433 = 0xa8;
-			*(char*) ADDR_7E2430 = 0;
-			*(char*) ADDR_7E2431 = 0;
-			hst_SetHistoryScrollModeFlag(1);
-		}
-		if (*(int*) &gm_ClientModeFlags != 0 && *(int*) ADDR_77496C == 0) {
-			main_QuitAppFlag = 1;
-			do {
-				main_RunGameLoop(0);
-			} while (main_QuitAppFlag != 0);
-		}
-		if (*(int*) ADDR_7747EC != 0 || server != 0) {
-			*(int*) ADDR_77496C = 1;
-		}
-		d2_DialogCloseRequested = 0;
-		*(int*) ADDR_774650 = 0;
-	} while (*(int*) ADDR_77496C == 0);
+			if (*(int*) &gm_ClientModeFlags != 0 && *(int*) ADDR_77496C == 0) {
+				main_QuitAppFlag = 1;
+				do {
+					main_RunGameLoop(0);
+				} while (main_QuitAppFlag != 0);
+			}
+			if (*(int*) ADDR_7747EC != 0 || server != 0) {
+				*(int*) ADDR_77496C = 1;
+			}
+			d2_DialogCloseRequested = 0;
+			*(int*) ADDR_774650 = 0;
+		} while (*(int*) ADDR_77496C == 0);
 
-	main_ShutdownEngine();
-	if (main_ScreensaverWasActive != 0) {
-		main_SetScreensaverActive((void*) 1);
+		main_ShutdownEngine();
+		if (main_ScreensaverWasActive != 0) {
+			main_SetScreensaverActive((void*) 1);
+		}
+		return 1;
 	}
-	return 1;
 }
 #else
 /* clang-format off */
@@ -557,10 +559,10 @@ extern char main_GfxPath[];
 extern char str_project_game[];
 extern char main_CmdLineScenario[64];
 extern char d2_MenuPlayerSetup[];
-extern int g_6a3444;			/* 0x006a3444 */
-extern ScreenSize g_6acf68[3];	/* 0x006acf68 */
-extern int g_7747ec;			/* 0x007747ec */
-extern char g_7e25e0[260];		/* 0x007e25e0 */
+extern int g_6a3444;           /* 0x006a3444 */
+extern ScreenSize g_6acf68[3]; /* 0x006acf68 */
+extern int g_7747ec;           /* 0x007747ec */
+extern char g_7e25e0[260];     /* 0x007e25e0 */
 
 /* ADDRESS: GOLDTL 0x00544c50 */
 /* ADDRESS: GOLDDETL 0x0052b320 */

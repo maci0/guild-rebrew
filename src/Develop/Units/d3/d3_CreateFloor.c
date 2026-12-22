@@ -74,16 +74,16 @@ int* d3_CreateFloor(int gridSize, char* a1, char* a2, char** a3, float a4, float
 	/* clang-format on */
 #endif
 	obj[5] = (int) m_alloc(obj[0] * obj[0], (const char*) str_d3_fl_Texture);
-	*(float*) (obj + 0x21) = a5;
 	*(float*) (obj + 0x14) = (float) (-obj[0]) * a4 * 0.5f;
+	*(float*) (obj + 0x21) = a5;
 	obj[1] = obj[0] / 8;
 	*(float*) (obj + 0x18) = a4;
 	*(float*) (obj + 0x15) = a5 * -64.0f;
 	obj[0x19] = 0;
 	obj[0x1a] = 0;
+	obj[0x1c] = 0;
 	obj[0x20] = 0;
 	obj[0x22] = 0;
-	obj[0x1c] = 0;
 	obj[0x1d] = 0;
 	obj[0x2009] = 0x41a00000;
 	obj[0x200a] = 0x42200000;

@@ -144,8 +144,8 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 
 	f.iFlag48 = 1;
 	f.iFlag44 = 1;
-	f.pKontext = *(char**) (d3_ActiveScene + 0xb0);
 	f.iErgebnis = 0;
+	f.pKontext = *(char**) (d3_ActiveScene + 0xb0);
 	f.iRot = 0;
 	f.iAnzahl = 0;
 	f.pPrev = 0;
@@ -403,12 +403,12 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 				gebaeudetyp * 14 + 0x48e,
 				*(int*) (lpGebaeudePROT + f.iTypOffset + 0x243)
 			);
-			if (d2_ShowModalMessageBox(f.cText, 1) == 0) {
-				f.iErgebnis = 0;
+			if (!(d2_ShowModalMessageBox(f.cText, 1) == 0)) {
+				f.iErgebnis = (int) f.pPrev;
 				d2_DialogCloseRequested = 1;
 			}
 			else {
-				f.iErgebnis = (int) f.pPrev;
+				f.iErgebnis = 0;
 				d2_DialogCloseRequested = 1;
 			}
 		}

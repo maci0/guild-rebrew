@@ -122,14 +122,14 @@ char d3_CreateGraphicsDevice(int hwnd, INDEXFN indexCallback, unsigned char wind
 	entry = (int*) (*(int*) (rec + 0x504) + index * 0x10);
 	pos[0] = entry[0];
 	pos[1] = entry[1];
-	pos[2] = entry[2];
 	pos[3] = entry[3];
+	pos[2] = entry[2];
 	*(int*) PRESENT_BACK_BUFFER_HEIGHT_VA = pos[1];
 	*(int*) &d3d_PresentParams = pos[0];
 	*(int*) PRESENT_BACK_BUFFER_FORMAT_VA = pos[3];
-	*(int*) PRESENT_AUTO_DEPTH_STENCIL_FORMAT_VA = pos[2];
-	*(int*) PRESENT_AUTO_DEPTH_STENCIL_ENABLED_VA = pos[2] != 0;
 	*(int*) PRESENT_BACK_BUFFER_COUNT_VA = triple_buffer + 1;
+	*(int*) PRESENT_AUTO_DEPTH_STENCIL_ENABLED_VA = pos[2] != 0;
+	*(int*) PRESENT_AUTO_DEPTH_STENCIL_FORMAT_VA = pos[2];
 	*(int*) PRESENT_WINDOWED_VA = windowed;
 	*(int*) PRESENT_FLAGS_VA = 0;
 	*(int*) PRESENT_INTERVAL_VA = 0;
@@ -264,7 +264,9 @@ success:
 	}
 	/* clang-format on */
 #endif
-	if (*(unsigned int*) CAPS_MAX_ACTIVE_LIGHTS_VA < 8) * (int*) CAPS_MAX_ACTIVE_LIGHTS_VA = 8;
+	if (*(unsigned int*) CAPS_MAX_ACTIVE_LIGHTS_VA < 8) {
+		*(int*) CAPS_MAX_ACTIVE_LIGHTS_VA = 8;
+	}
 	ccnt = 0x10;
 	csrc = (char*) pos;
 	/* Reviewed original operand-homed copy (inline fill/copy block). */

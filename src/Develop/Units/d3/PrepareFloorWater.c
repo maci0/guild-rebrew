@@ -228,8 +228,8 @@ void PrepareFloorWater(char* floor)
 					mask_or_region_value =
 						*(unsigned char*) (((D3_FLOOR_TL*) floor)->waterHeightMap.s32 + grid_or_region_cursor);
 					if (mask_or_region_value == 0xff && !texture_slot_or_open_span) {
-						texture_slot_or_open_span = 1;
 						sample_or_cell_cursor = column_index;
+						texture_slot_or_open_span = 1;
 						if (column_index > 0 && *(unsigned char*) (((D3_FLOOR_TL*) floor)->waterHeightMap.s32 +
 																   grid_or_region_cursor - 1) > 0) {
 							span_start_value_or_region_table =
@@ -417,14 +417,14 @@ void PrepareFloorWater(char* floor)
 				*(int*) (grid_or_region_cursor + 0) = mask_or_region_value;
 				*(int*) (grid_or_region_cursor + 4) = 0;
 				*(int*) (grid_or_region_cursor + 8) = 0;
-				if (mask_or_region_value == 0) {
-					*(int*) (grid_or_region_cursor + 0xc) = 0;
-				}
-				else {
+				if (!(mask_or_region_value == 0)) {
 					*(int*) (grid_or_region_cursor + 0xc) = *(int*) (mask_or_region_value + 0x58);
 					if (row_or_region_index < ((D3_FLOOR_TL*) floor)->waterRegionCount - 1) {
 						d3_AddRefTexture((void*) mask_or_region_value, 1);
 					}
+				}
+				else {
+					*(int*) (grid_or_region_cursor + 0xc) = 0;
 				}
 				*(float*) (grid_or_region_cursor + 0x14) = 0.023000000044703484f;
 				*(float*) (grid_or_region_cursor + 0x10) = 63.0f;
@@ -619,8 +619,8 @@ void PrepareFloorWater(char* floor)
 				region_record_byte_offset = 0;
 				do {
 					if (used_region_labels[region_label] != 0) {
-						maximum_vertex_index = 0;
 						minimum_vertex_index = 0x40000000;
+						maximum_vertex_index = 0;
 						first_index = written_index_count;
 						grid_y = ((D3_FLOOR_TL*) floor)->floorCellSpan * outer_index;
 						if (grid_y < ((D3_FLOOR_TL*) floor)->floorCellSpan * (outer_index + 1)) {
@@ -1152,8 +1152,8 @@ void PrepareFloorWater(char* floor)
 				 row_region_or_vertex_index < ((D3_FLOOR_GOLD*) floor_local)->waterRegionCount;
 				 row_region_or_vertex_index++) {
 				water_region_record = water_region_table + row_region_or_vertex_index * 0x158;
-				*(SCENE_RESOURCE**) water_region_record = texture;
 				*(SCENE_RESOURCE**) (water_region_record + 4) = texture;
+				*(SCENE_RESOURCE**) water_region_record = texture;
 				if (texture != 0) {
 					*(int*) (water_region_record + 8) = *(int*) ((char*) texture + 0x6c);
 					if (row_region_or_vertex_index < ((D3_FLOOR_GOLD*) floor_local)->waterRegionCount - 1) {
@@ -1232,7 +1232,7 @@ void PrepareFloorWater(char* floor)
 									if (water_mask_byte == 0) {
 										texture_slot_or_open_span = 0;
 										*(int*) (datensatz + 0xc) = sample_or_cell_cursor - 1;
-										if (*(int*) (datensatz + 8) < sample_or_cell_cursor - 1) {
+										if (sample_or_cell_cursor - 1 > *(int*) (datensatz + 8)) {
 											neighbor_or_vertex_count +=
 												sample_or_cell_cursor - 1 - *(int*) (datensatz + 8) + 1;
 											datensatz += 20;

@@ -217,13 +217,13 @@ int d2_ShowProductionDialog(char* building)
 										msg.timestamp.c = gm_GameTimeSliceDword;
 										msg.f10 = 0;
 										msg.f14 = 0;
-										msg.f36 = 1;
-										msg.timestamp.b = gm_GameTimeHour;
 										msg.type = 9;
+										msg.timestamp.b = gm_GameTimeHour;
+										msg.f36 = 1;
 										msg.f0c = *(int*) (building + 1);
-										msg.timestamp.d = (unsigned short) gm_GameTimeTailWord;
-										msg.f60 = ((OBJECT_INSTANCE*) p3)->entity_id.s32;
 										msg.f58 = *(int*) (building + 1);
+										msg.f60 = ((OBJECT_INSTANCE*) p3)->entity_id.s32;
+										msg.timestamp.d = (unsigned short) gm_GameTimeTailWord;
 										msg.f5c = p1->entity_id.s32;
 										k = cm_SendCopyEntityData((char*) &msg);
 										e = (char*) cm_GetCommandStatus(k);

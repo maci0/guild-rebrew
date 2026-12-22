@@ -334,9 +334,9 @@ int ai_MeisterTrade(char* besitzer, char* anfrage)
 					}
 				}
 				zwischen = besitzer_slot->ai_spending_budget;
-				if (zwischen >=
-					gm_AccumulateTyped2((void*) (MEISTER_TRADE_ADDR_7F4CA0 +
-												 *(unsigned short*) (besitzer_slot->home_building.p + 0x27) * 0x21c))) {
+				if (gm_AccumulateTyped2((void*) (MEISTER_TRADE_ADDR_7F4CA0 +
+												 *(unsigned short*) (besitzer_slot->home_building.p + 0x27) * 0x21c)) <=
+					zwischen) {
 					zwischen = gm_AccumulateTyped2((void*) (MEISTER_TRADE_ADDR_7F4CA0 +
 															*(unsigned short*) (besitzer_slot->home_building.p + 0x27) *
 																0x21c));
@@ -505,8 +505,8 @@ next_request:
 	}
 
 	/* 0x05f0-0x0630: prepare the cart stock and message */
-	memset(&v.m, 0, sizeof(v.m));
 	anzahl = 0;
+	memset(&v.m, 0, sizeof(v.m));
 	gesendet = 0;
 	n = 0;
 	if (he_CountActiveTradeActions() > ai_GetMaxActiveTradeActions()) {
@@ -653,8 +653,8 @@ next_request:
 				cm_SendSellObjekt(-1, *(int*) (anfrage + 2), v.s1.ids[j], v.s1.vals[j], gm_ActiveTownIndex, zwischen);
 				preis = (int) gm_GetSeasonPrice(v.s1.ids[j], gm_ActiveTownIndex) +
 						((ENTITY_SLOT*) besitzer)->ai_spending_budget;
-				((ENTITY_SLOT*) besitzer)->ai_spending_budget = preis;
 				v.s1.ids[j] = 0;
+				((ENTITY_SLOT*) besitzer)->ai_spending_budget = preis;
 				v.s1.vals[j] = 0;
 				zwischen = gm_GetStorageSlotCapacity(anfrage, id);
 				if (v.s2.vals[i] < zwischen) {
@@ -676,8 +676,8 @@ next_request:
 					v.s2.ids[i] = 0;
 				}
 				v.s1.ids[j] = v.s2.ids[i];
-				v.s1.vals[j] += zwischen;
 				gefunden = 1;
+				v.s1.vals[j] += zwischen;
 			}
 		}
 	no_market:
@@ -804,7 +804,7 @@ next_request:
 			if (v.s3.vals[i] == 0) {
 				continue;
 			}
-			for (j = 0; j < v.s2.cap; j++) {
+			for (j = 0; v.s2.cap > j; j++) {
 				if (v.s2.ids[j] != 0 && v.s2.ids[j] != id) {
 					continue;
 				}
@@ -965,9 +965,9 @@ next_request:
 				);
 				v.m.ids[anzahl] = produzent->object_id;
 				v.m.slots[anzahl] = *(int*) (gm_MarketEntity + 1);
-				anzahl++;
-				gesendet = 1;
 				produzent->sell_quantity -= zwischen;
+				gesendet = 1;
+				anzahl++;
 				v.s2.ids[j] = produzent->object_id;
 				if (produzent->sell_quantity == 0) {
 					break;

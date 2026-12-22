@@ -302,8 +302,8 @@ done:
 	ai_RequestProductionGoods(craft);
 	ai_PlanResourceRestock(bld, craft);
 	if (ai_MeisterDebugState.owner == bld->building_context) {
-		rec = &(ai_ProductionGoodsPlans)[0];
 		i = 0;
+		rec = &(ai_ProductionGoodsPlans)[0];
 		while (*(volatile int*) &ai_TrackedGoodPlanCount < 4) {
 			if (i >= ai_ProductionGoodsCount) {
 				break;
@@ -322,8 +322,8 @@ done:
 					(*(int*) (ai_TrackedGoodPlanCounts + *(volatile int*) &ai_TrackedGoodPlanCount * 4))++;
 				}
 			}
-			*(volatile int*) &ai_TrackedGoodPlanCount = *(volatile int*) &ai_TrackedGoodPlanCount + 1;
 			i++;
+			*(volatile int*) &ai_TrackedGoodPlanCount = *(volatile int*) &ai_TrackedGoodPlanCount + 1;
 			rec++;
 		}
 	}
@@ -350,14 +350,14 @@ done:
 		if (*(int*) (goods + 0x182) == 0) {
 			continue;
 		}
-		if (*(int*) (*(int*) (goods + 0x182) + 0x2c) != *(int*) (*(int*) (goods + 0x16a) + 1)) {
+		if (*(int*) (*(int*) (goods + 0x16a) + 1) != *(int*) (*(int*) (goods + 0x182) + 0x2c)) {
 			continue;
 		}
 		((void (*)(int, int, int, int))
 			 he_AssignActionSlot)(bld->building_context, 0, *(unsigned short*) (goods - 2), 0);
 		put.eligible_worker_count = ++r;
 	} while ((int) (goods += sizeof(ENTITY_RECORD)) < ENTITY_SCAN_END);
-	if (bld->building_context == ai_MeisterDebugState.owner) {
+	if (ai_MeisterDebugState.owner == bld->building_context) {
 		ai_MeisterHelperCount = r;
 	}
 	put.flagged_plan_count = 0;

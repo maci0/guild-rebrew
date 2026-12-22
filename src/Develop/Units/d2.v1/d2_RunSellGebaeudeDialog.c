@@ -73,7 +73,7 @@ void d2_RunSellGebaeudeDialog(BUILDING_RECORD* e)
 	main_RunFrameLoop(0, 0x677c7);
 	do {
 		x = gm_SearchTable67(id);
-		if ((e->state_flags.u8[1] & 4) != 0 || x == 0) {
+		if ((e->state_flags.u16 & 0x400) != 0 || x == 0) {
 			d2_DialogCloseRequested = 1;
 		}
 		if (io_RightButtonReleased != 0) {

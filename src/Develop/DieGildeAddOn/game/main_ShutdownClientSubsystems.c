@@ -42,6 +42,7 @@ void io_InitDirectInputMouse(HWND, int, int);
 void d3_SetTextureDir(int);
 void d3_SetAnimDir(int);
 
+extern void io_LoadIniSettings();
 /* Inferred: initialize the Gold renderer, display window and 2D overlay. */
 /* ADDRESS: GOLD 0x00531cb0 */
 /* ADDRESS: GOLDDE 0x00531c50 */
@@ -87,7 +88,7 @@ int main_InitGraphicsAndUi(int mode)
 		extern char main_IniLanguage[];
 		extern char str_project_game[];
 		extern HWND d2_MainHwnd;
-		((void (*)(void)) 0x5d5790)();
+		((void (*)(void)) io_LoadIniSettings)();
 		if (!dd_EnumerateDisplayModes(mode, 16, main_GameWindow, *(int*) main_AppInstance)) {
 			goto fail;
 		}
@@ -148,8 +149,8 @@ int main_InitGraphicsAndUi(int mode)
 	have_size:
 		d3_ViewportBottom_2 = main_ScreenHeight;
 		d3_ViewportTop_2 = 0;
-		d3_ViewportRight_2 = main_ScreenWidth - 0x6a;
 		d3_ViewportLeft_2 = 0;
+		d3_ViewportRight_2 = main_ScreenWidth - 0x6a;
 		SystemParametersInfoA(0x30, 0, &work, 0);
 		width = work.right - work.left;
 		height = work.bottom - work.top;
@@ -226,10 +227,10 @@ int main_InitGraphicsAndUi(int mode)
 		dx = *(int*) 0x624a10;
 		dy = *(int*) 0x624a14;
 		width = *(int*) 0x624a04;
-		height = *(int*) 0x624a08;
 		*(int*) 0x75dca4 = dy;
+		height = *(int*) 0x624a08;
 		*(int*) 0x75dca0 = dx;
-		selected = *(unsigned char*) 0x624a0c;
+		selected = *"ures/";
 		*(int*) 0x5f8330 = width;
 		*(int*) 0x5f8334 = height;
 		*(char*) 0x5f8338 = selected;

@@ -117,11 +117,11 @@ unsigned short SearchGridPathBidirectionally(PathGrid* grid, int x, int y, int g
 	ct = ch_PathTerrainCostMatrix[t];
 	ch_PathCostTable = ct;
 	idx = grid->nodes[goal & fail].type;
-	if (ct[idx] < 0.0f) {
+	if (ct[idx] < 0.0) {
 		return fail;
 	}
 	idx = grid->nodes[node & fail].type;
-	if (ct[idx] < 0.0f) {
+	if (ct[idx] < 0.0) {
 		return fail;
 	}
 	ch_PathHeuristicScale = 0;

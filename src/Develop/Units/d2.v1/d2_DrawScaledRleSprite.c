@@ -144,6 +144,7 @@ unsigned int d2_DrawScaledRleSprite(int x, unsigned int y, char* s, unsigned sho
 	off = 0;
 	row = 0;
 	if ((int) y >= d2_ClipTop) {
+		off = 0;
 		while (row < (int) h) {
 			first = (row % (int) zoom) == 0;
 			d = dst;

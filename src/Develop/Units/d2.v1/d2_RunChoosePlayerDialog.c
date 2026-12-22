@@ -246,8 +246,8 @@ int d2_RunChoosePlayerDialog(int a0, int a1)
 			if (io_LastKeyScancode == 0x1c) {
 				strcpy(d2_PlayerFirstName, PLAYER_CONTROL_STRING(firstNameField));
 				wizard_step = 1;
-				redraw = 1;
 				io_LastKeyScancode = 0;
+				redraw = 1;
 			}
 		}
 		else if (wizard_step == 1) {

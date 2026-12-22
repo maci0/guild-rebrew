@@ -48,6 +48,9 @@ typedef struct PathGrid {
 /* ADDRESS: GOLDDE 0x00425470 */
 unsigned short SearchGridPathForward(PathGrid* grid, int x, int y, int goal_x, int goal_y, int kind)
 {
+	PathGrid* grid_local = grid;
+#undef ExpandPathNode
+	extern unsigned short ExpandPathNode(PathGrid*, unsigned short);
 	int t;
 	int i;
 	int shift;
@@ -56,48 +59,48 @@ unsigned short SearchGridPathForward(PathGrid* grid, int x, int y, int goal_x, i
 	float* costs;
 
 	ch_PathGridShift = 0;
-	ch_PathGridMask = grid->width - 1;
+	ch_PathGridMask = grid_local->width - 1;
 	shift = 0;
-	for (t = grid->width >> 1; t != 0; t >>= 1) {
+	for (t = grid_local->width >> 1; t != 0; t >>= 1) {
 		shift++;
 	}
 	ch_PathGridShift = shift;
 	ch_PathNeighborRowOffsets[0] = 0;
-	ch_PathNeighborRowOffsets[1] = -(short) grid->width;
+	ch_PathNeighborRowOffsets[1] = -(short) grid_local->width;
 	ch_PathNeighborRowOffsets[2] = 0;
-	ch_PathNeighborRowOffsets[3] = grid->width;
-	ch_PathNeighborRowOffsets[4] = -(short) grid->width;
-	ch_PathNeighborRowOffsets[5] = -(short) grid->width;
-	ch_PathNeighborRowOffsets[6] = grid->width;
-	ch_PathNeighborRowOffsets[7] = grid->width;
+	ch_PathNeighborRowOffsets[3] = grid_local->width;
+	ch_PathNeighborRowOffsets[4] = -(short) grid_local->width;
+	ch_PathNeighborRowOffsets[5] = -(short) grid_local->width;
+	ch_PathNeighborRowOffsets[6] = grid_local->width;
+	ch_PathNeighborRowOffsets[7] = grid_local->width;
 	ch_PathSearchSteps = 0;
 	node = (y << shift) + x;
 	ch_PathStartNode = node;
 	ch_PathTargetNode = (goal_y << shift) + goal_x;
 	ch_PathSearchMark++;
-	grid->nodes[node].mark = ch_PathSearchMark;
-	grid->nodes[node].g = 0;
-	grid->nodes[node].h = 0;
-	grid->nodes[node].f = grid->nodes[node].h + grid->nodes[node].g;
-	grid->nodes[node].flags = 5;
-	grid->nodes[node].f16 = 0xffff;
-	grid->nodes[node].f18 = 0xffff;
-	grid->nodes[node].parent = 0xffff;
+	grid_local->nodes[node].mark = ch_PathSearchMark;
+	grid_local->nodes[node].g = 0;
+	grid_local->nodes[node].h = 0;
+	grid_local->nodes[node].f = grid_local->nodes[node].h + grid_local->nodes[node].g;
+	grid_local->nodes[node].flags = 5;
+	grid_local->nodes[node].f16 = 0xffff;
+	grid_local->nodes[node].f18 = 0xffff;
+	grid_local->nodes[node].parent = 0xffff;
 	goal = ch_PathTargetNode;
-	if (ch_PathStartNode != ch_PathTargetNode) {
-		grid->nodes[goal].mark = ch_PathSearchMark;
-		grid->nodes[goal].g = 0;
-		grid->nodes[goal].h = 0;
-		grid->nodes[goal].f = grid->nodes[goal].h + grid->nodes[goal].g;
-		grid->nodes[goal].flags = 9;
-		grid->nodes[goal].f16 = 0xffff;
-		grid->nodes[goal].f18 = 0xffff;
-		grid->nodes[goal].parent = 0xffff;
+	if (ch_PathTargetNode != ch_PathStartNode) {
+		grid_local->nodes[goal].mark = ch_PathSearchMark;
+		grid_local->nodes[goal].g = 0;
+		grid_local->nodes[goal].h = 0;
+		grid_local->nodes[goal].f = grid_local->nodes[goal].h + grid_local->nodes[goal].g;
+		grid_local->nodes[goal].flags = 9;
+		grid_local->nodes[goal].f16 = 0xffff;
+		grid_local->nodes[goal].f18 = 0xffff;
+		grid_local->nodes[goal].parent = 0xffff;
 		g_14cbc6c = g_678db8[kind];
 		costs = ch_PathTerrainCostMatrix[kind];
 		g_14cbc78 = g_678dd0[kind];
 		ch_PathCostTable = costs;
-		if (costs[grid->nodes[goal].type] < 0.0 || costs[grid->nodes[node].type] < 0.0) {
+		if (costs[grid_local->nodes[goal].type] < 0.0 || costs[grid_local->nodes[node].type] < 0.0) {
 			return 0xffff;
 		}
 		ch_PathHeuristicScale = 0;
@@ -106,27 +109,27 @@ unsigned short SearchGridPathForward(PathGrid* grid, int x, int y, int goal_x, i
 				ch_PathHeuristicScale = ch_PathHeuristicScale + costs[i];
 			}
 		}
-		ch_PathHeuristicScale = 7.0f;
 		ch_PathGoalNode = goal;
+		ch_PathHeuristicScale = 7.0f;
 		ch_PathForwardFlag = 4;
 		ch_PathReverseFlag = 8;
-		if ((node = ExpandPathNode(grid, ch_PathStartNode)) != 0xffff) {
+		if ((node = ExpandPathNode(grid_local, ch_PathStartNode)) != 0xffff) {
 			do {
 				goal = ch_PathTargetNode;
 				if (node == goal) {
-					ReversePathLinks(grid, node);
+					ReversePathLinks(grid_local, node);
 					return ch_PathStartNode;
 				}
-				if ((grid->nodes[node].flags & 0xc) == 0xc) {
-					ReversePathLinks(grid, node);
-					grid->nodes[node].parent = ch_PathMeetNode;
+				if ((grid_local->nodes[node].flags & 0xc) == 0xc) {
+					ReversePathLinks(grid_local, node);
+					grid_local->nodes[node].parent = ch_PathMeetNode;
 					return ch_PathStartNode;
 				}
 				ch_PathSearchSteps++;
 				ch_PathGoalNode = goal;
 				ch_PathForwardFlag = 4;
 				ch_PathReverseFlag = 8;
-			} while ((node = ExpandPathNode(grid, node)) != 0xffff);
+			} while ((node = ExpandPathNode(grid_local, node)) != 0xffff);
 		}
 		return 0xffff;
 	}

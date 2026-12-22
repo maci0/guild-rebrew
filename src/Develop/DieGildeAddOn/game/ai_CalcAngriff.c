@@ -206,9 +206,9 @@ int ai_CalcAngriff(ENTITY_SLOT* attackerRec, int a2)
 				msg[4] = 0x40;
 				*(int*) (msg + 8) =
 					*(int*) (gm_EntityIdField + *(unsigned short*) (attackerRec->home_building.p + 0x27) * 0x21c);
-				*(int*) (msg + 0x28) = *(int*) &gm_GameTime;
-				*(int*) (msg + 0xc) = *(int*) (attackerRec->home_building.p + 1);
 				*(int*) (msg + 0x2c) = gm_GameTime.b;
+				*(int*) (msg + 0xc) = *(int*) (attackerRec->home_building.p + 1);
+				*(int*) (msg + 0x28) = *(int*) &gm_GameTime;
 				*(int*) (msg + 0x30) = gm_GameTime.c;
 				*(short*) (msg + 0x34) = gm_GameTime.d;
 				msg[0x36] = 1;
@@ -219,7 +219,7 @@ int ai_CalcAngriff(ENTITY_SLOT* attackerRec, int a2)
 					n = 8;
 				}
 				i = 0;
-				if (n >= (0) + 1) {
+				if (n > 0) {
 					rec = gm_EntitySlotTable;
 					do {
 						if ((int) (rec + 0x165) >= ((int) g_entity_base + 0x165)) {
@@ -258,13 +258,13 @@ int ai_CalcAngriff(ENTITY_SLOT* attackerRec, int a2)
 			}
 			for (t = he_StartHandlungSearch(2, 0, 0x3f, 3, *(int*) (attackerRec->home_building.p + 1)); t != 0;
 				 t = he_fn_Handlung()) {
-				if (*(int*) (cand + 1) == *(int*) (t + 0xac)) {
+				if (*(int*) (t + 0xac) == *(int*) (cand + 1)) {
 					goto log2;
 				}
 			}
 			for (t = he_StartHandlungSearch(2, 0, 0x49, 3, *(int*) (attackerRec->home_building.p + 1)); t != 0;
 				 t = he_fn_Handlung()) {
-				if (*(int*) (cand + 1) == *(int*) (t + 0xac)) {
+				if (*(int*) (t + 0xac) == *(int*) (cand + 1)) {
 					goto log2;
 				}
 			}
@@ -302,7 +302,7 @@ int ai_CalcAngriff(ENTITY_SLOT* attackerRec, int a2)
 					rec += 0x21c;
 				} while (i < n);
 			}
-			if (8 > i) {
+			if (i < 8) {
 				for (n = i; n < 8; n++) {
 					*(int*) (msg + 0x38 + n * 4) = -1;
 				}

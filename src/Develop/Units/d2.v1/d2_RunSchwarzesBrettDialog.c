@@ -89,9 +89,9 @@ void d2_RunSchwarzesBrettDialog(void)
 			b[1] = -1;
 			a[2] = -1;
 			b[2] = -1;
-			a[3] = -1;
-			b[3] = -1;
 			t = (unsigned int) gm_GameTicks + 0x1f4U;
+			b[3] = -1;
+			a[3] = -1;
 			ent = (D2_SCHWARZES_BRETT_ENTRY*) he_StartHandlungSearch(n = 1, 0, BLACKBOARD_ACTION_KIND);
 			if (ent != 0) {
 				i = 2;

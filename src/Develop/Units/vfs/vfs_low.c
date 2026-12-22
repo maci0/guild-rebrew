@@ -344,8 +344,8 @@ char vfs_LoadBmpBuffer(const char* name, char* buf, char* palbuf, int flags)
 	unsigned char c1;
 	unsigned char c2;
 
-	pixels = 0;
 	pal2 = 0;
+	pixels = 0;
 	f = vfs_Tfopen(name, "rb", vfs_RootDir);
 	if (f == 0) {
 		goto bad_ret;
@@ -429,7 +429,12 @@ read_pixels:
 	if (!flip) {
 		goto close_stream;
 	}
-	vfs_fseek(f, bpp24 ? 0x36 : bih.biClrUsed * 4 + 0x36, 0);
+	if (!bpp24) {
+		vfs_fseek(f, bih.biClrUsed * 4 + 0x36, 0);
+	}
+	else {
+		vfs_fseek(f, 0x36, 0);
+	}
 	if (bih.biCompression == 1) {
 		row = 0;
 		col = 0;

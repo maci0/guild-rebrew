@@ -148,7 +148,7 @@ y_axis:
 		else if (SCROLL_ELEMENTS[w->id].value_038 == 0) {
 			d2_ApplyElementEnabled(slot, 1);
 		}
-		if (SCROLL_X(w) < 0) {
+		if (SCROLL_X((w)) >> 31) {
 			SCROLL_X(w) = 0;
 		}
 	}

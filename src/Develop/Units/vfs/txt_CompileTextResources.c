@@ -99,11 +99,11 @@ int txt_CompileTextResources(char* definitionPath, char* writeHeader)
 	indentation_limits[7] = 0x8c;
 	indentation_limits[8] = 0xa0;
 	indentation_limits[9] = 0xb4;
-	scan_index = 0x80;
+	label_count = 0;
 	first_source_entry = 0;
 	block_comment_depth = 0;
 	header_directive_count = 0;
-	label_count = 0;
+	scan_index = 0x80;
 	source_file_count = 0;
 	txt_EntryCount = 0;
 	label_end_or_pending_text = 0;
@@ -232,7 +232,7 @@ int txt_CompileTextResources(char* definitionPath, char* writeHeader)
 			}
 		}
 	pass1_done:;
-	} while ((STREAM_FLAG(fp) & 0x10) == 0);
+	} while (0 == (STREAM_FLAG(fp) & 0x10));
 	fclose(fp);
 
 	/* Pass 2: compile every listed text file into its binary resource. */

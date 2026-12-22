@@ -165,8 +165,8 @@ void d3_BlendMeshVertices(int entity, int* vertexCounts, Vertex* vertices, float
 			wC[entity_i][1][2] = m[entity_i][1] * t11;
 
 			tapA[entity_i][1] = r1->p0;
-			tapA[entity_i][0] = r0->p0;
 			tapB[entity_i][1] = r1->p1;
+			tapA[entity_i][0] = r0->p0;
 			tapB[entity_i][0] = r0->p1;
 
 			if (bounds != 0) {
@@ -234,8 +234,8 @@ void d3_BlendMeshVertices(int entity, int* vertexCounts, Vertex* vertices, float
 				id_paare += 2;
 				v++;
 			}
-			vertexCounts++;
 			o += CELL_STRIDE;
+			vertexCounts++;
 		}
 		return;
 

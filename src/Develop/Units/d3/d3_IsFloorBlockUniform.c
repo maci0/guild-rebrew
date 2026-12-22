@@ -53,8 +53,6 @@ void d3_BuildFloorGeometry(int* floor)
 	int x1;
 	int y1;
 	int i;
-	int j;
-	int ty;
 	int row;
 	unsigned char* h;
 	unsigned char mn;
@@ -67,7 +65,7 @@ void d3_BuildFloorGeometry(int* floor)
 	div[2] = 4;
 	mask = floor[3];
 	w = floor[0];
-	for (y = 0; y < w; y++) {
+	for (y = 0; w > y; y++) {
 		y1 = y + 1;
 		{
 			y1 &= mask;
@@ -110,14 +108,14 @@ void d3_BuildFloorGeometry(int* floor)
 #else
 	rec = (unsigned char*) floor + 0x28c;
 #endif
-	for (ty = 0; ty < 8; ty++) {
+	for (s = 0; s < 8; s++) {
 		for (x = 0; x < 8; x++) {
 			x1 = floor[1] * x;
 			mx = 0;
 			mn = 0xff;
-			y1 = floor[1] * ty;
-			for (j = 0; j <= floor[1]; j++) {
-				row = ((y1 + j) & mask) * floor[0];
+			y1 = floor[1] * s;
+			for (s = 0; s <= floor[1]; s++) {
+				row = ((y1 + s) & mask) * floor[0];
 				for (i = 0; i <= floor[1]; i++) {
 					c = ((unsigned char*) floor[4])[((x1 + i) & mask) + row];
 					if (mx <= c) {

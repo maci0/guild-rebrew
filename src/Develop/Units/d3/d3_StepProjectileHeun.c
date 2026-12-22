@@ -96,8 +96,8 @@ int d3_StepProjectileHeun(D3_PROJECTILE_ENTRY* obj)
 		t[1] *= inv;
 		t[2] *= inv;
 		t[1] -= step;
-		a[2] = t[2] + m[2];
 		a[0] = t[0] + m[0];
+		a[2] = t[2] + m[2];
 		a[0] *= 0.5f;
 		a[1] = t[1] + m[1];
 		a[1] *= 0.5f;

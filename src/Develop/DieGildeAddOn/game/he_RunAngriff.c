@@ -30,6 +30,7 @@ void he_FreeAction(char* e);
 int cut_GetBuildingCombatType(char* e);
 void* memset(void*, int, unsigned int);
 extern pos14_7f4c00 gm_GameTime;
+extern int gm_CurrentYear;
 /* ADDRESS: GOLDTL 0x0056bfd0 */
 /* ADDRESS: GOLDDETL 0x00551fd0 */
 /* ADDRESS: GOLD 0x00563c60 */
@@ -41,7 +42,7 @@ void he_RunAngriff(char* ent)
 #define ANGRIFF_VA_7F4CA0 0x770b80
 #define ANGRIFF_VA_7F4CA2 0x770b82
 #define ANGRIFF_VA_7F4E0C 0x770cec
-#define gm_GameTime (*(pos14_7f4c00*) 0x770ae0)
+#define gm_GameTime ((*(pos14_7f4c00*) &gm_CurrentYear))
 #elif defined(REBREW_GOLDDETL)
 #define ANGRIFF_VA_6A6AAC 0x650d1c
 #define ANGRIFF_VA_7F4CA0 0x79cd40
@@ -151,8 +152,8 @@ void he_RunAngriff(char* ent)
 			*(int*) (msg + 0x14) = *(int*) (e2 + 1);
 			msg[0x30] = 2;
 			msg[0x7c] = 2;
-			*(int*) (msg + 0xc) = *(int*) (gm_EntityIdField + gm_LocalPlayerSlot * 0x21c);
 			*(int*) (msg + 0x34) = *(int*) ((char*) i + 4);
+			*(int*) (msg + 0xc) = *(int*) (gm_EntityIdField + gm_LocalPlayerSlot * 0x21c);
 			*(int*) (msg + 0x38) = *(int*) ((char*) j + 4);
 			for (i = 0; i < 0x10; i++) {
 				*(int*) (msg + 0xc0 + i * 4) = -1;

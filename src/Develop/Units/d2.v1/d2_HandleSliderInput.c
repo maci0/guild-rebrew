@@ -198,7 +198,7 @@ keyboard:;
 		min = SLIDER_VALUE(s, 0x80, value_090);
 		if (SLIDER_UP(s) != 0) {
 #if defined(REBREW_GOLD)
-			if (0 != (flags & 2)) {
+			if ((flags & 2) != 0) {
 				pos--;
 			}
 			else {

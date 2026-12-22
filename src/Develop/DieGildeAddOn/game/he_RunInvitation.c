@@ -204,8 +204,10 @@ void he_RunInvitation(char* action)
 		else if (*&d2_DialogButtonAction == 1) {
 			if (((HE_ACTION_RECORD*) action)->f_bc == 0) {
 				idx = 0;
-				while (idx < 4 && *(int*) (guest_list_object + 0x1c + idx * 4) != guest_entity->entity_id.s32) {
-					idx++;
+				if (idx < 4 && *(int*) (guest_list_object + 0x1c + idx * 4) != guest_entity->entity_id.s32) {
+					do {
+						idx++;
+					} while (idx < 4 && *(int*) (guest_list_object + 0x1c + idx * 4) != guest_entity->entity_id.s32);
 				}
 				if (idx < 4) {
 					cm_BeginPacketFieldDelta(guest_list_object, ((OBJECT_INSTANCE*) guest_list_object)->entity_id.u32);
@@ -215,8 +217,11 @@ void he_RunInvitation(char* action)
 			}
 			else {
 				idx = 0;
-				while (idx < 4 && *(int*) (invitation_host_action + 0xac + idx * 4) != guest_entity->entity_id.s32) {
-					idx++;
+				if (idx < 4 && *(int*) (invitation_host_action + 0xac + idx * 4) != guest_entity->entity_id.s32) {
+					do {
+						idx++;
+					} while (idx < 4 &&
+							 *(int*) (invitation_host_action + 0xac + idx * 4) != guest_entity->entity_id.s32);
 				}
 				if (idx < 4) {
 					*(int*) (invitation_host_action + 0xac + idx * 4) = -1;

@@ -81,8 +81,8 @@ int d3_ClipVertexList(unsigned int* a0)
 			*(int*) 0x633454 = 0;
 			cur = (D3_CLIP_VERTEX**) ((pi & 1) * 0x200 + 0xfc4c60);
 			v = cur[0];
-			cur[*(int*) 0x633458] = v;
 			dc = v->z * pl[1] + v->y * pl[0] + v->x * pl[-1];
+			cur[*(int*) 0x633458] = v;
 			out = (D3_CLIP_VERTEX**) (((pi - 1) & 1) * 0x200 + 0xfc4c60);
 			inside = dc >= pl[2];
 			k = 0;
@@ -124,9 +124,9 @@ int d3_ClipVertexList(unsigned int* a0)
 							*(int*) 0x633454 = *(int*) 0x633454 + 1;
 						}
 						dc = dn;
-						k++;
-						cur++;
 						inside = next_inside;
+						cur++;
+						k++;
 					}
 				} while (k < *(unsigned int*) 0x633458);
 			}

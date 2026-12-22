@@ -167,8 +167,8 @@ void he_RunDailyRoutine(char* action)
 			}
 			*(int*) (action + 0x52) = *(int*) &gm_GameTime;
 			*(int*) (action + 0x56) = gm_GameTimeHour;
-			*(int*) (action + 0x5a) = gm_GameTimeSliceDword;
 			*(unsigned short*) (action + 0x5e) = gm_GameTimeTailWord;
+			*(int*) (action + 0x5a) = gm_GameTimeSliceDword;
 			sim_SetSyncParams((int*) (action + 0x52), gm_BuildingCloseHours[hour], 0, 0);
 			((HE_ACTION_RECORD*) action)->action_state = 1;
 			((HE_ACTION_RECORD*) action)->f_ac.s32 = 0;

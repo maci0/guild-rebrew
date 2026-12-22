@@ -166,8 +166,8 @@ void d2_RunTechTreeDialog(char* a0, int a1)
 										 )[(unsigned int) *(unsigned short*) (a0 + 0x25)] +
 										 4);
 							*(pos14_7f4c00*) (msg + 0x28) = gm_GameTime;
-							*(short*) (msg + 0x58) = sel;
 							*(int*) (msg + 0x5c) = q->entity_id.s32;
+							*(short*) (msg + 0x58) = sel;
 						}
 						req = *(unsigned char*) (p + 0x40);
 						if (req == 0) {

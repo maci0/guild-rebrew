@@ -16,7 +16,7 @@ int sbs_LoadSampleBanks(char* sampleListPath, char* languageSuffix)
 	int result;
 	void* last_sample;
 	SBS_SET_RECORD* last_set;
-	void* new_record;
+	void* new_record = 0;
 	void* sample_set;
 	char* token_cursor;
 	int zero_byte_count;
@@ -231,7 +231,7 @@ after_banks:
 				result = -1;
 				goto done;
 			}
-			if (strcmp(token_buffer, "{EndOfVariation}") == 0) {
+			if (0 == strcmp(token_buffer, "{EndOfVariation}")) {
 				break;
 			}
 			new_record = m_alloc(0x108, "sbs_Load");

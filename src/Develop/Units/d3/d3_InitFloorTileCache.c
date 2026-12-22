@@ -23,8 +23,8 @@ void d3_InitFloorTileCache(unsigned int count)
 	for (slot_index = 0; slot_index < GOLD_FLOOR_CACHE_CAPACITY;) {
 		*(int*) (*(char**) GOLD_FLOOR_CACHE_SLOTS_ADDRESS + offset) = 0;
 		(*(char**) GOLD_FLOOR_CACHE_SLOTS_ADDRESS)[offset + 0x40] = 0;
-		*(int*) (*(char**) GOLD_FLOOR_CACHE_SLOTS_ADDRESS + offset + 8) = 0;
 		*(int*) (*(char**) GOLD_FLOOR_CACHE_SLOTS_ADDRESS + offset + 4) = 0;
+		*(int*) (*(char**) GOLD_FLOOR_CACHE_SLOTS_ADDRESS + offset + 8) = 0;
 		*patch_data_ptr = *(char**) GOLD_FLOOR_CACHE_SLOTS_ADDRESS + offset + 0x24;
 		*patch_size_ptr = 25;
 		memset(patch_data, 0, *patch_size_ptr);

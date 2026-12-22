@@ -64,10 +64,10 @@ char d3_PickSupermapCell(float* smap, int sx, int sy, int* outX, int* outY)
 	}
 	cam = d3_ActiveCamera;
 	px = (*(float*) ((char*) cam + 0x4c) - smap[0]) / smap[4];
-	ny = ((float) sy - d3_ViewportCenterY) / d3_ProjectionScaleY;
+	py = (*(float*) ((char*) cam + 0x50) - smap[1]) / smap[5];
 	pz = (*(float*) ((char*) cam + 0x54) - smap[2]) / smap[6];
 	nx = ((float) sx - d3_ViewportCenterX) / d3_ProjectionDist;
-	py = (*(float*) ((char*) cam + 0x50) - smap[1]) / smap[5];
+	ny = ((float) sy - d3_ViewportCenterY) / d3_ProjectionScaleY;
 	d3_TransposeMatrix4x4((float*) ((char*) cam + 0x18c), m);
 	dx = (m[0] * nx + m[4] * ny + m[8]) / smap[4];
 	mapSize = ((int*) smap)[8];
@@ -75,7 +75,7 @@ char d3_PickSupermapCell(float* smap, int sx, int sy, int* outX, int* outY)
 	dy = (m[1] * nx + m[5] * ny + m[9]) / smap[5];
 	adx = dx < 0.0 ? -dx : dx;
 	adz = dz < 0.0 ? -dz : dz;
-	if (adx < 0.0001 && adz < 0.0001) {
+	if (adx < 0.0001 && 0.0001 > adz) {
 		ix = (int) px;
 		iz = (int) pz;
 		hval = (float) ((unsigned char**) smap)[10][mapSize * iz + ix];
@@ -96,7 +96,7 @@ char d3_PickSupermapCell(float* smap, int sx, int sy, int* outX, int* outY)
 	}
 	mapSizeF = (float) mapSize;
 	maxBound = mapSizeF * 1.75f;
-	while (px < maxBound && pz > -maxBound && pz < maxBound && px >= minBound) {
+	while (maxBound > px && -maxBound < pz && pz < maxBound && minBound <= px) {
 		if (px >= 0.0f && px < mapSizeF && pz >= 0.0f && pz < mapSizeF) {
 			iz = (int) (pz + 0.5f);
 			ix = (int) (px + 0.5f);

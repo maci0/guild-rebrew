@@ -46,8 +46,8 @@ unsigned int gm_LowerTargetStandingWithPeers(ENTITY_RECORD_VIEW* actor, unsigned
 			query[idxOrDelta + 7] = 0xffffffff;
 		}
 		io_FormatTextBuffer(pickerTitle, 0x9c);
-		query[1] = 0x400;
 		query[0] = zeroFlag;
+		query[1] = 0x400;
 		query[2] = *(unsigned int*) &gm_TargetPersonTypeMask;
 		query[4] = 6;
 		query[3] = gm_TargetPersonFilter;

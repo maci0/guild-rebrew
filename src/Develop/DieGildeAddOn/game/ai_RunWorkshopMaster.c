@@ -242,8 +242,8 @@ void ai_RunWorkshopMaster(Master47de* master)
 next_phase:
 	slot = slot_at(*(unsigned short*) ((char*) e->root + 0x27));
 	if (slot[2] == 6 && (id = hp_PickWeightedProdItem(e->root)) != 0) {
-		scan = ai_ProductionGoodsPlans;
 		i = 0;
+		scan = ai_ProductionGoodsPlans;
 		do {
 			if (scan->goods_id == id) {
 				void* obj;
@@ -472,7 +472,7 @@ after_start:
 	plan.ent = (int) e;
 	for (i = 0; i < ai_ProductionGoodsCount; i++) {
 		prod = &ai_ProductionGoodsPlans[i];
-		if ((prod->flags & 0x10) != 0) {
+		if (0 != (prod->flags & 0x10)) {
 			if ((prod->flags & 0x400) == 0) {
 				continue;
 			}

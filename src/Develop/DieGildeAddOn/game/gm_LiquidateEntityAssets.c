@@ -149,9 +149,9 @@ void gm_LiquidateEntityAssets(ENTITY_SLOT* subjectRecord, char* reportText, int 
 			if (cur != 0) {
 				cm_SendSetGebBesitzer(*(int*) (cur + 1), *(int*) (sp + 4), *(int*) (sp + 4));
 				pkt.type = 0x1b;
-				pkt.xc = -1;
-				pkt.x8 = *(int*) (gm_CityEntity + 4);
 				pkt.x36 = 2;
+				pkt.x8 = *(int*) (gm_CityEntity + 4);
+				pkt.xc = -1;
 				pkt.x58 = *(int*) (cur + 1);
 				score = gm_CalculateGebaeudeValue((int) cur, (char) cur[0x5c]);
 				pkt.x5c = score;
@@ -164,8 +164,8 @@ void gm_LiquidateEntityAssets(ENTITY_SLOT* subjectRecord, char* reportText, int 
 						pkt.x8 = *(int*) (gm_CityEntity + 4);
 						pkt.xc = *(int*) (cur + 1);
 						((int*) &pkt.name)[0] = ((int*) &gm_GameTime)[0];
-						((int*) &pkt.name)[2] = ((int*) &gm_GameTime)[2];
 						((int*) &pkt.name)[1] = ((int*) &gm_GameTime)[1];
+						((int*) &pkt.name)[2] = ((int*) &gm_GameTime)[2];
 						((short*) &pkt.name)[6] = ((short*) &gm_GameTime)[6];
 						pkt.x36 = 1;
 						pkt.x58 = *(int*) q;

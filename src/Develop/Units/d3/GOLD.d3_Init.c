@@ -76,6 +76,7 @@ extern int d3_ObjectBasePathDir;
 /* ADDRESS: GOLDDE 0x0043bc20 */
 char d3_Init(D3_GOLD_INIT_CONFIG* cfg, int a2, int a3)
 {
+	D3_GOLD_INIT_CONFIG* cfg_local = cfg;
 	unsigned char* p;
 	unsigned char* q;
 	int i = 0;
@@ -92,7 +93,7 @@ char d3_Init(D3_GOLD_INIT_CONFIG* cfg, int a2, int a3)
 #ifdef NOASM
 		{
 			char* copy_dst_ = (char*) (0xfe73e0);
-			const char* copy_src_ = (const char*) (cfg);
+			const char* copy_src_ = (const char*) (cfg_local);
 			int copy_len_ = (int) (len);
 
 			while (copy_len_-- > 0) {
@@ -110,7 +111,7 @@ char d3_Init(D3_GOLD_INIT_CONFIG* cfg, int a2, int a3)
 		/* clang-format off */
 		__asm {
 			mov edi, 0xfe73e0    ; edi = destination
-			mov esi, cfg         ; esi = source
+			mov esi, cfg_local         ; esi = source
 			mov ebx, len         ; ebx = byte count
 			lea ecx, [edi+edi*2] ; ecx = 3 * destination
 			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
@@ -141,10 +142,11 @@ char d3_Init(D3_GOLD_INIT_CONFIG* cfg, int a2, int a3)
 		if (!dd_SelectDirectDrawDriver(GOLD_CONFIG.mode, GOLD_CONFIG.driver, a2, a3)) {
 			return 0;
 		}
-		if (!GOLD_CONFIG.useD3D) {
-			GOLD_HARDWARE = 0;
-		} else {
+		if (!(!GOLD_CONFIG.useD3D)) {
 			GOLD_HARDWARE = d3d_SelectRenderDevice(GOLD_CONFIG.driver, a2, a3);
+		}
+		else {
+			GOLD_HARDWARE = 0;
 		}
 	}
 	if (!dd_InitDisplayMode(
@@ -188,8 +190,8 @@ char d3_Init(D3_GOLD_INIT_CONFIG* cfg, int a2, int a3)
 	*(int*) 0xfc28f4 = 0xfc5100;
 	*(int*) 0xfc2dec = 0;
 	*(int*) 0xfc2ffc = d3_ModelListSentinel;
-	*(int*) 0xfc4c3c = 0;
 	*(int*) 0xfc3000 = 0;
+	*(int*) 0xfc4c3c = 0;
 	*(int*) 0xfc4c40 = 0xfc2e00;
 	*(int*) 0xfe75a0 = 0;
 	*(int*) 0xfc26e4 = 0;
@@ -223,8 +225,8 @@ char d3_Init(D3_GOLD_INIT_CONFIG* cfg, int a2, int a3)
 	d3_AddObjectDrawData(GOLD_SHADOW_OBJECT);
 	*(unsigned char*) (*(char**) (GOLD_SHADOW_OBJECT + 0x1ec) + 0x96c) = 1;
 	*(char**) (GOLD_SHADOW_OBJECT + 0x1cc) = *(char**) (GOLD_SHADOW_OBJECT + 0x1ec) + 0xf4;
-	*(int*) (*(char**) (GOLD_SHADOW_OBJECT + 0x1cc) + 8) = (*(unsigned int*) 0x633dc4 >> 4) * 25;
 	*(int*) (*(char**) (GOLD_SHADOW_OBJECT + 0x1cc) + 0x10) = 0;
+	*(int*) (*(char**) (GOLD_SHADOW_OBJECT + 0x1cc) + 8) = (*(unsigned int*) 0x633dc4 >> 4) * 25;
 	*(int*) (*(char**) (GOLD_SHADOW_OBJECT + 0x1cc) + 0xc) = *(int*) 0x633dc4 * 2;
 	d3_AllocObjectGeometry(*(char**) (GOLD_SHADOW_OBJECT + 0x1cc));
 	*(int*) (*(char**) (GOLD_SHADOW_OBJECT + 0x1cc) + 8) = 0;

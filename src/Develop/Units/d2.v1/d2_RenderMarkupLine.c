@@ -187,10 +187,9 @@ void d2_RenderMarkupLine(int unused, int y, int surf, int win, int flag, int new
 #else
 	lastc = 0;
 #endif
-	sum = 0;
 	step = d2_DefaultFontSpaceWidth;
-	hflag = 0;
-	rem = 0;
+	rem = hflag = 0;
+	sum = 0;
 	lastc = 0;
 #if !defined(REBREW_GOLD)
 	back = -1;
@@ -205,7 +204,7 @@ void d2_RenderMarkupLine(int unused, int y, int surf, int win, int flag, int new
 	}
 	cnt = MARKUP_COUNT;
 	kp = (int*) ((char*) MARKUP_TOKEN(0) + 0x108);
-	if (cnt > 0) {
+	if (cnt >= (0) + 1) {
 		do {
 			sum += *kp;
 			kp = (int*) ((char*) kp + 0x10c);
@@ -239,8 +238,8 @@ void d2_RenderMarkupLine(int unused, int y, int surf, int win, int flag, int new
 	if ((MARKUP_FLAGS(w) & 0x80) && MARKUP_COUNT > 1 && (char) flag == 0) {
 		n = (xlimit - sum) - xstart;
 		cnt = MARKUP_COUNT - 1;
-		step = n / cnt;
 		rem = n % cnt;
+		step = n / cnt;
 	}
 	else if (MARKUP_FLAGS(w) & MARKUP_WINDOW_ALIGN_RIGHT) {
 		x = (xlimit - (MARKUP_COUNT - 1) * step) - sum;

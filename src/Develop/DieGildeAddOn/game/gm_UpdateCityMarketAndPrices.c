@@ -110,16 +110,16 @@ void gm_UpdateCityMarketAndPrices(int town_index, int* time_source)
 					((*(int*) (curve_row_offset + 0x7e3ffc + year_index * 8) - curve_year) * 12) +
 				*(int*) (curve_row_offset + 0x7e3ff8 + year_index * 8);
 		}
-		else if (year_index > 0) {
+		else if (year_index <= 0) {
+			*(int*) (market_row_offset + 0x7d6a68) = *(int*) (curve_row_offset + 0x7e3ff8);
+		}
+		else {
 			previousYear = *(int*) (curve_row_offset + 0x7e3fec + year_index * 8);
 			*(int*) (market_row_offset + 0x7d6a68) = (month + (year - previousYear) * 12) *
 														 (*(int*) (curve_row_offset + 0x7e3ff8 + year_index * 8) -
 														  *(int*) (curve_row_offset + 0x7e3ff0 + year_index * 8)) /
 														 ((curve_year - previousYear) * 12) +
 													 *(int*) (curve_row_offset + 0x7e3ff0 + year_index * 8);
-		}
-		else {
-			*(int*) (market_row_offset + 0x7d6a68) = *(int*) (curve_row_offset + 0x7e3ff8);
 		}
 	}
 	*(int*) (market_row_offset + 0x7d6a68) =

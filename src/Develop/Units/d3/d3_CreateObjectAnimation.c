@@ -89,17 +89,17 @@ int* d3_CreateObjectAnimation(char* object, D3_ANIMATION_OPTIONS flags, int fram
 		animation[8] = *(int*) (object + 0x84);
 		animation[9] = *(int*) (object + 0x88);
 		animation[10] = *(int*) (object + 0x8c);
-		if ((*(unsigned char*) ((char*) animation + 0x2d) & 2) != 0) {
+		if ((*(unsigned char*) ((char*) animation + 0x2d) & 2) == 0) {
+			animation[1] = 0;
+			animation[3] = 0;
+			animation[2] = 1;
+		}
+		else {
 			last_frame = *animation - 1;
 			animation[1] = last_frame;
 			animation[3] = *(int*) (animation[0x10] + last_frame * 0x58) - 1;
 			animation[2] =
 				d3_StepAnimFrame(*(D3_ANIMATION_OPTIONS*) (animation + 0xb), last_frame, 0, last_frame, last_frame);
-		}
-		else {
-			animation[1] = 0;
-			animation[3] = 0;
-			animation[2] = 1;
 		}
 		d3_BuildAnimSplineTangents(animation);
 	}

@@ -124,11 +124,11 @@ unsigned int d3_QuantizeImagePixels(unsigned char* input, char* output, int widt
 				r -= d3_OctreePalette[0][index];
 				dr = (error + 256)[r];
 				g -= d3_OctreePalette[1][index];
-				dg = (error + 256)[g];
 				size -= d3_OctreePalette[2][index];
-				db = (error + 256)[size];
-				entries = dr + dr;
+				dg = (error + 256)[g];
 				down[0] = dr;
+				entries = dr + dr;
+				db = (error + 256)[size];
 				dr += entries;
 				down[6] += (short) dr;
 				dr += entries;

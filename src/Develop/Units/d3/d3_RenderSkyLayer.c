@@ -161,9 +161,9 @@ char d3_RenderSkyLayer(char* dome, char* layer)
 			(void**) &buf,
 			0x2000
 		);
+		row = 0;
 		y = *(int*) SKY_VIEW_TOP;
 		uv = (float*) (dome + 0x94);
-		row = 0;
 		do {
 			x = d3_ViewportRect[0];
 			for (col_idx = 8; col_idx != 0; col_idx--, row++) {

@@ -82,9 +82,9 @@ L:
 		*(float*) dst = (*(float*) nextFrame - *(float*) firstFrame) * t + *(float*) firstFrame;
 		newRotation[idx] =
 			(*(float*) (nextFrame - 0xc) - *(float*) (firstFrame - 0xc)) * t + *(float*) (firstFrame - 0xc);
-		idx++;
-		nextFrame += 4;
 		firstFrame += 4;
+		nextFrame += 4;
+		idx++;
 		dst += 4;
 	} while (idx < 3);
 	d3_SetNodePosition(interpObj, newPosition);

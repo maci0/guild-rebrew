@@ -92,6 +92,7 @@ typedef struct {
 
 #define S(zeiger) ((CLIENT_SPIELER*) (zeiger))
 
+extern int gm_ActiveCharacterCount;
 /* ADDRESS: GOLDTL 0x0050a7e0 */
 /* ADDRESS: GOLDDETL 0x004f5860 */
 short gm_AllocClientSpieler(
@@ -116,10 +117,10 @@ short gm_AllocClientSpieler(
 #define GM_ALLOC_VA_14A5DBC ((char**) 0x144ad1c)
 #define GM_ALLOC_VA_14A60D0 ((char**) 0x144b030)
 #define GM_ALLOC_VA_14A62D8 ((char**) 0x144b238)
-#define gm_EntityCount (*(int*) 0x71d090)
-#define gm_NextEntityId (*(int*) 0x6438e4)
-#define lpGebaeudePROT (*(unsigned char**) 0x8100f0)
-#define gm_AllEntitiesControllable (*(int*) 0x71d920)
+#define gm_EntityCount (gm_ActiveCharacterCount)
+#define gm_NextEntityId (gm_NextEntityId)
+#define lpGebaeudePROT (lpGebaeudePROT)
+#define gm_AllEntitiesControllable (gm_AllEntitiesControllable)
 #else
 #define GM_ALLOC_VA_665408 0x665408
 #define GM_ALLOC_VA_69939D ((char*) gm_CharacterStatRecords + 5)
@@ -230,7 +231,8 @@ short gm_AllocClientSpieler(
 			F(slot_zeiger, 0x14) = gm_RandomQuadratic() * 7.0f + 30.0f;
 			D(slot_zeiger, 0x20) = 0x41400000;
 			F(slot_zeiger, 0x10) =
-				((double) (F(slot_zeiger, 0x1c) * 0.33f) + (double) (gm_RandomMod((F(slot_zeiger, 0x1c) * 0.2)) & 0xffff) -
+				((double) (F(slot_zeiger, 0x1c) * 0.33f) +
+				 (double) (gm_RandomMod((F(slot_zeiger, 0x1c) * 0.2)) & 0xffff) -
 				 (double) (F(slot_zeiger, 0x1c) * 0.1f));
 			D(slot_zeiger, 0x18) = D(slot_zeiger, 0x1c);
 			if (zufall < 2) {
@@ -362,9 +364,9 @@ short gm_AllocClientSpieler(
 				B(slot_zeiger, 0x80 + anzahl) = (char) (B(mutter, 0x80 + anzahl) * 0.5f);
 			}
 			else {
-				B(slot_zeiger, 0x80 + anzahl) =
-					(char) ((float) ((float) (1.0 - gewicht) * B(vater, 0x80 + anzahl) + B(mutter, 0x80 + anzahl) * gewicht) *
-							0.5f);
+				B(slot_zeiger, 0x80 + anzahl) = (char) ((float) ((float) (1.0 - gewicht) * B(vater, 0x80 + anzahl) +
+																 B(mutter, 0x80 + anzahl) * gewicht) *
+														0.5f);
 			}
 		}
 		D(slot_zeiger, 0x60) = mother_id;

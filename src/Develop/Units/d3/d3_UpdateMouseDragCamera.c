@@ -105,9 +105,9 @@ int d3_UpdateMouseDragCamera(void)
 		}
 		else {
 			y = ((double) ((int) io_PolledCursorY - d3_CameraDragLastY) * dbl_2_5);
-			d[2] = ((double) y * dbl_neg_1_0);
-			d[1] = ((double) y * 0.0);
 			d[0] = ((double) y * 0.0);
+			d[1] = ((double) y * 0.0);
+			d[2] = ((double) y * dbl_neg_1_0);
 			b[0] = m[0] * d[0] + m[4] * d[1] + m[8] * d[2];
 			b[1] = m[1] * d[0] + m[5] * d[1] + m[9] * d[2];
 			b[2] = m[2] * d[0] + m[6] * d[1] + m[10] * d[2];

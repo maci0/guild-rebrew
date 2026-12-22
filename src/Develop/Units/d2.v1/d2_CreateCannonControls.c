@@ -86,7 +86,6 @@ extern int gm_GameTicks;
 /* ADDRESS: GOLDDE 0x00580a90 */
 void d2_CreateCannonControls(D2_CANNON_STATE* w, int a1)
 {
-	int width;
 	int height;
 	int half;
 	int one;
@@ -95,15 +94,14 @@ void d2_CreateCannonControls(D2_CANNON_STATE* w, int a1)
 	int id2;
 	int tmp;
 
-	width = d2_ViewportWidth;
 	height = d2_ScreenHeight;
-	half = (height - (width >> 4) * 9) >> 1;
+	half = (height - (d2_ViewportWidth >> 4) * 9) >> 1;
 	v = height - half;
-	if (width == 0x320) {
+	if (d2_ViewportWidth == 0x320) {
 		id = 0x7cb;
 		id2 = 0x7ce;
 	}
-	else if (width == 0x400) {
+	else if (d2_ViewportWidth == 0x400) {
 		id = 0x7cc;
 		id2 = 0x7cf;
 	}

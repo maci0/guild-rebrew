@@ -119,9 +119,9 @@ void d2_ShowFestInvitation(int venue_record, int invitation_record)
 	memset(target_picker_query, 0, sizeof(target_picker_query));
 	target_picker_query[4] = 6;
 	invitation_result_or_empty_guest = 0;
-	selected_guest_records[0] = 0;
-	selected_guest_records[1] = 0;
 	selected_guest_records[2] = 0;
+	selected_guest_records[1] = 0;
+	selected_guest_records[0] = 0;
 	selected_guest_records[3] = 0;
 	second_choice_value = 5;
 	target_picker_query[1] = 0x400;
@@ -276,10 +276,10 @@ void d2_ShowFestInvitation(int venue_record, int invitation_record)
 						io_AppendText(str_dollar_C);
 						io_AppendText((char*) (0x1769), &timer);
 						party.text = 0;
-						record_or_guest_selection = 0;
-						party.count = 0;
-						party.b = second_choice_value;
 						party.ent = (unsigned int) gm_LocalPlayerSlot * 0x21c + FEST_PLAYER_TABLE;
+						record_or_guest_selection = 0;
+						party.b = second_choice_value;
+						party.count = 0;
 						party.a = first_choice_value;
 						do {
 							guest_entity_record =

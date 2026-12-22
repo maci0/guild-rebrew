@@ -63,8 +63,8 @@ char d3_CollectObjectPointLighting(char* object, char* context)
 				continue;
 			}
 			index_ptr = (char*) &index;
-			scaled = dot * (-1023.0f);
 			vertex[0x4c] |= 0x80;
+			scaled = dot * (-1023.0f);
 			*(int*) index_ptr = scaled;
 			factor = 1.0f / (distance_squared * attenuation);
 			factor *= strength;

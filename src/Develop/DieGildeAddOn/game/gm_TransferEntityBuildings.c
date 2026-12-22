@@ -61,7 +61,7 @@ void gm_TransferEntityBuildings(void* fromEntity, void* toEntity)
 	}
 	ent = gm_StartFilteredEntitySearch(1, 4, *(unsigned short*) fromEntity);
 	flag = 0;
-	while (ent != 0) {
+	while (ent != flag) {
 		type = gm_GetBuildingTypeCategory(ent->type.u8);
 		if (type == 2) {
 			cm_SendSetGebBesitzer(ent->entity_id.s32, *(int*) (gm_CityEntity + 4), *(int*) (gm_CityEntity + 4));
@@ -71,8 +71,8 @@ void gm_TransferEntityBuildings(void* fromEntity, void* toEntity)
 			flag = 1;
 		}
 		if (toEntity == (void*) gm_CityEntity && type != 2 && (((unsigned char*) ent)[0x5a] & 1) == 0) {
-			((HE_MESSAGE_HEADER*) pkt)->f_8.s32 = *(int*) (gm_CityEntity + 4);
 			pkt[4] = 0x1b;
+			((HE_MESSAGE_HEADER*) pkt)->f_8.s32 = *(int*) (gm_CityEntity + 4);
 			((HE_MESSAGE_HEADER*) pkt)->f_c.s32 = -1;
 			pkt[0x36] = 2;
 			*(int*) (pkt + 0x58) = ent->entity_id.s32;

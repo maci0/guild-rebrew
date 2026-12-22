@@ -83,7 +83,7 @@ int d3_ComputeObjectFootprintCorners(
 			break;
 		}
 	}
-	for (; *(int*) (m + 0x44) > i; i++) {
+	for (; i < *(int*) (m + 0x44); i++) {
 		p = *(float**) (m + 0x27c) + i * 3;
 		e = *(char**) (obj + 0x1ec);
 		if (p[1] * *(float*) (e + 0x1c) + p[2] * *(float*) (e + 0x2c) + p[0] * *(float*) (e + 0xc) +

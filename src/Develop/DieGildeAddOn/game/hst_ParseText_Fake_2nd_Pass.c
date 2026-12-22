@@ -192,7 +192,12 @@ int hst_ParseText_Fake_2nd_Pass(char* out, int id)
 			}
 			c = *s;
 			if (c == ' ') {
-				sprintf(msg, "hst_ParseText_Fake_2nd_Pass() failed: Syntax Error in Label %i < %s >", id - hst_HistoryTextBase - 1, work.label);
+				sprintf(
+					msg,
+					"hst_ParseText_Fake_2nd_Pass() failed: Syntax Error in Label %i < %s >",
+					id - hst_HistoryTextBase - 1,
+					work.label
+				);
 				return 0;
 			}
 			if (c == '-') {
@@ -284,7 +289,12 @@ int hst_ParseText_Fake_2nd_Pass(char* out, int id)
 		}
 	}
 	if (in_label != 0 && dashes < 2) {
-		sprintf(msg, "hst_ParseText_Fake_2nd_Pass() failed: Syntax Error in Label %i < %s >", id - hst_HistoryTextBase - 1, work.label);
+		sprintf(
+			msg,
+			"hst_ParseText_Fake_2nd_Pass() failed: Syntax Error in Label %i < %s >",
+			id - hst_HistoryTextBase - 1,
+			work.label
+		);
 		return 0;
 	}
 	if (in_label == 1 && dashes == 2) {
@@ -387,8 +397,8 @@ int hst_ParseText_Fake_2nd_Pass(int outRef, int id)
 	memset(buf, 0, sizeof(buf));
 	memcpy(buf, out, strlen(out));
 	slot = hst_ParseCommandline_1st_Pass(id);
-	s = buf;
 	d = out;
+	s = buf;
 	if (*s != 0) {
 		do {
 			if (in_label == 0) {
@@ -396,9 +406,9 @@ int hst_ParseText_Fake_2nd_Pass(int outRef, int id)
 				if (c == '_') {
 					memset(label, 0, sizeof(label));
 					p = label;
+					dashes = 0;
 					*p++ = *s;
 					in_label = 1;
-					dashes = 0;
 				}
 				else {
 					*d++ = c;
@@ -411,9 +421,9 @@ int hst_ParseText_Fake_2nd_Pass(int outRef, int id)
 				goto syntax_error;
 			}
 			if (c == '-') {
-				++s;
 				*p++ = c;
 				++dashes;
+				++s;
 				if (dashes > 2) {
 					goto syntax_error;
 				}

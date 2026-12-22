@@ -150,11 +150,11 @@ void d2_RunSchleichendeLaehmungDialog(int gebaeudeArg)
 					((HE_MESSAGE_HEADER*) msg)->game_time_hour.s32 = gm_GameTime.b;
 					((HE_MESSAGE_HEADER*) msg)->game_time_slice = gm_GameTime.c;
 					((HE_MESSAGE_HEADER*) msg)->game_time_tail.s16 = gm_GameTime.d;
+					((HE_MESSAGE_99*) msg)->f_68 = 4;
+					((HE_MESSAGE_99*) msg)->f_60 = ((ENTITY_SLOT*) sel)->entity_id.s32;
 					((HE_MESSAGE_99*) msg)->f_5c = *(int*) (gebaeude + 1);
 					((HE_MESSAGE_99*) msg)->f_6c = 0;
 					((HE_MESSAGE_99*) msg)->f_64 = -1;
-					((HE_MESSAGE_99*) msg)->f_60 = ((ENTITY_SLOT*) sel)->entity_id.s32;
-					((HE_MESSAGE_99*) msg)->f_68 = 4;
 					msg[4] = 0x99;
 					msg[0x36] = 2;
 					if (((ENTITY_SLOT*) sel)->current_building.p != 0) {

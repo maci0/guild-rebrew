@@ -79,7 +79,6 @@ char* gm_AllocGebaeude(unsigned char geb_type, unsigned short owner)
 	unsigned short comp;
 	char* obj;
 	OBJECT_PROTOTYPE* proto;
-	unsigned char comp_type;
 	char* q;
 	int i;
 	int n;
@@ -129,14 +128,12 @@ char* gm_AllocGebaeude(unsigned char geb_type, unsigned short owner)
 		geb->f_99 |= 1;
 		{
 			char* fillStart;
-			int fillBytes;
 
-			fillBytes = 0x30;
 			fillStart = ((char*) geb) + 0x65;
 #ifdef NOASM
 			{
 				char* fill_dst_ = (char*) (fillStart);
-				int fill_len_ = (int) (fillBytes);
+				int fill_len_ = (int) (0x30);
 
 				while (fill_len_-- > 0) {
 					*fill_dst_++ = 0;
@@ -153,7 +150,7 @@ char* gm_AllocGebaeude(unsigned char geb_type, unsigned short owner)
 			/* clang-format off */
 			__asm {
 		mov edi, fillStart   ; edi = destination
-		mov ebx, fillBytes   ; ebx = byte count
+		mov ebx, 0x30   ; ebx = byte count
 		xor eax, eax         ; fill value 0
 		lea ecx, [edi+edi*2] ; ecx = 3 * destination
 		and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
@@ -214,12 +211,11 @@ char* gm_AllocGebaeude(unsigned char geb_type, unsigned short owner)
 		}
 		if (comp != 0xffff) {
 			proto = &((OBJECT_PROTOTYPE*) lpObjektePROT)[comp & 0x7fff];
-			comp_type = proto->kind;
-			if (comp_type == 2 || comp_type == 6) {
+			if ((proto->kind) == 2 || (proto->kind) == 6) {
 				room_mode = 1;
 			}
 			if (0 != (comp & 0x8000)) {
-				if (comp_type == 2 || comp_type == 6) {
+				if ((proto->kind) == 2 || (proto->kind) == 6) {
 					room_mode = 1;
 					gm_AllocRaum((char*) geb, comp & 0x7fff);
 				}

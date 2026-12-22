@@ -179,7 +179,7 @@ void ai_DispatchMeisterAction(int* actionCtx)
 		for (w = 0; actionCtx[8] < n && w < 0x300; w++) {
 			e = (char*) WORKER_SCAN_BEGIN - 0x165 + w * 0x21c;
 			if (*(unsigned short*) e != id && *(int*) (e + 0x16c) == *(int*) (actionCtx[1] + 0x16c) &&
-				*(char*) (e + 0x165) != 0 && *(int*) (e + 0x17c) == 0 && *(int*) (e + 0x184) != 0 &&
+				*(char*) (e + 0x165) != 0 && *(int*) (e + 0x17c) == 0 && 0 != *(int*) (e + 0x184) &&
 				*(int*) (*(int*) (e + 0x184) + 0x2c) == *(int*) (*(int*) (e + 0x16c) + 1)) {
 				*(int*) (m + 0x38 + ((HE_MESSAGE_ENVELOPE*) m)->target_count * 4) = *(int*) (e + 4);
 				((HE_MESSAGE_ENVELOPE*) m)->target_count = ((HE_MESSAGE_ENVELOPE*) m)->target_count + 1;

@@ -49,8 +49,8 @@ int d2_CreateGuiWindow(short x, short y, short width, short height, unsigned int
 	U16(window + 8) = width;
 	U16(window + 0xa) = height;
 	I32(window + 0xc) = flags;
-	U16(window + 0x12) = 4;
 	U16(window + _mk_40) = 4;
+	U16(window + 0x12) = 4;
 	U16(window + 0x14) = 4;
 	U16(window + 0x16) = 4;
 	((GOLD_GUI_WINDOW*) window)->background_texture = 0;
@@ -61,8 +61,8 @@ int d2_CreateGuiWindow(short x, short y, short width, short height, unsigned int
 	}
 	if (flags & 0x200) {
 		element = height;
-		I32(window + 0x244) = element;
 		I32(window + 0x248) = -element;
+		I32(window + 0x244) = element;
 		I32(window + 0x24c) = -element;
 	}
 	if (flags & 1) {

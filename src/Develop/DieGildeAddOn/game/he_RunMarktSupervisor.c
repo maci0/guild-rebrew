@@ -248,7 +248,7 @@ void he_RunMarktSupervisor(char* action)
 			else {
 				t = 0;
 			}
-			if ((float) ub.n != (float) t) {
+			if ((float) t != (float) ub.n) {
 				t = ub.n;
 			}
 			if ((float) ub.n < (float) t) {
@@ -421,7 +421,7 @@ void he_RunMarktSupervisor(char* action)
 				}
 				else {
 					((MarktSlot*) scratch)->f24 = ((MarktSlot*) scratch)->f24 - gewichtung * 0.1;
-					((MarktSlot*) scratch)->f24 = ((MarktSlot*) scratch)->f24 < ((MarktSlot*) scratch)->f20 * 0.25
+					((MarktSlot*) scratch)->f24 = ((MarktSlot*) scratch)->f20 * 0.25 > ((MarktSlot*) scratch)->f24
 													  ? ((MarktSlot*) scratch)->f20 * 0.25
 													  : ((MarktSlot*) scratch)->f24;
 					if (flt_1_0 > ((MarktSlot*) scratch)->f24) {
@@ -438,13 +438,13 @@ void he_RunMarktSupervisor(char* action)
 			bar += 0x2f4;
 			lager += 0x2a90;
 		} while ((int) bar < (int) (char*) ADDR_868C30);
-		if ((unsigned short) gm_GameTime.b >= 0x16) {
-			he_FreeAction(action);
-		}
-		else {
+		if (!((unsigned short) gm_GameTime.b >= 0x16)) {
 			*(GAME_TIMESTAMP*) (action + 0x52) = *(GAME_TIMESTAMP*) &gm_GameTime;
 			gm_AddTime(action + 0x52, 1, 0, 0);
 			((HE_ACTION_RECORD*) action)->action_state = 0;
+		}
+		else {
+			he_FreeAction(action);
 		}
 	}
 	else if (((HE_ACTION_RECORD*) action)->action_state < 0) {

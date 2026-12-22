@@ -142,8 +142,8 @@ unsigned char d3_PickObjectSurfaceUV(float x, float y, int obj, int index, float
 	t = t + (n1 + n2 + n3) * 0.0f;
 	t = t / den;
 	tv[0] = t * d[0];
-	tv[1] = t * d[1];
 	tv[2] = t * d[2];
+	tv[1] = t * d[1];
 	q[0] = a[0] - tv[0];
 	q[1] = a[1] - tv[1];
 	q[2] = a[2] - tv[2];
@@ -177,8 +177,8 @@ unsigned char d3_PickObjectSurfaceUV(float x, float y, int obj, int index, float
 		t = t + (n1 + n2 + n3) * 0.0f;
 		t = t / den;
 		tv[0] = t * d[0];
-		tv[1] = t * d[1];
 		tv[2] = t * d[2];
+		tv[1] = t * d[1];
 		q[0] = a[0] - tv[0];
 		q[1] = a[1] - tv[1];
 		q[2] = a[2] - tv[2];

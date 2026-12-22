@@ -437,7 +437,7 @@ planned:
 		}
 	}
 	st.avail = n;
-	if (ai_MeisterDebugState.owner == (char*) meister->home_building.s32) {
+	if ((char*) meister->home_building.s32 == ai_MeisterDebugState.owner) {
 		ai_MeisterHelperCount = st.avail;
 	}
 	st.want = 0;
@@ -467,8 +467,8 @@ planned:
 		return;
 	}
 
-	st.p0c = craft_slot;
 	st.p10 = (char*) store_slot;
+	st.p0c = craft_slot;
 	st.self = (char*) meister;
 	st.total = 0;
 	st.sent = 0;

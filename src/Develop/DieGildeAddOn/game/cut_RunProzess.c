@@ -146,8 +146,8 @@ int cut_RunProzess(int event)
 	cut_StartSceneCutscene("Gericht.ed3");
 	msg.state = 0;
 	msg.f04 = 0.0f;
-	msg.i08 = 0;
 	msg.f0c = 1000.0f;
+	msg.i08 = 0;
 	msg.id[0] = *(int*) (event + 0x34);
 	msg.id[1] = *(int*) (event + 0x38);
 	msg.id[2] = *(int*) (event + 0x3c);
@@ -526,11 +526,11 @@ int cut_RunProzess(int event)
 			cut_WaitForScript(skript_hnd);
 			skript_hnd = evt_StartGfxScript((int) "cutscenes\\prozess\\prozess-klaeger.esc", (int) "1");
 			urteil = *(int*) (cut_TrialVerdicts + i * 0x35c) & 0xf;
-			if (urteil >= 6) {
-				msg.pad[3] = 6;
+			if (!(urteil >= 6)) {
+				msg.pad[3] = urteil;
 			}
 			else {
-				msg.pad[3] = urteil;
+				msg.pad[3] = 6;
 			}
 			msg.pad[4] = gm_CalcTrialTortureRounds(&msg);
 			msg.pad[5] = 0;

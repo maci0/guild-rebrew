@@ -18,7 +18,6 @@ int d3_CreateConfiguredParticleEmitter(
 )
 {
 	char* system;
-	volatile char* dst;
 	int kind;
 	int callback;
 	volatile int result;
@@ -51,8 +50,7 @@ ready:
 	if (system != 0) {
 		d3_SetEffectPosition(system, position);
 		len = 0xa4;
-		dst = (volatile char*) ((char*) result + 0x2c);
-		memcpy(dst, configuration, len);
+		memcpy(((volatile char*) ((char*) result + 0x2c)), configuration, len);
 		system = (char*) result;
 		d3_SetEffectDirection(system, (int) (system + 0x6c), 0);
 		if (system[0xcd] & 1) {
