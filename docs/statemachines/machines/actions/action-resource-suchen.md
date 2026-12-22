@@ -52,15 +52,15 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Created | start |  | 0 Start | The workers are sent to search and will be back in 7 and a half to 8 hours. The request time (+0x44) is copied to +0x52 and +0x60, then 7 hours and 30 + gm_RandomMod(0x1e) minutes are added to +0x52. |  | `gm_RandomMod` `gm_AddTime` | `he_StartResourceSuchen.c:21` |
-| 1 | 0 Start | tick |  | 1 Searching | The first scheduler call does no work; the search only starts counting from the second call. |  |  | `he_RunResourceSuchen.c:43` |
-| 2 | 1 Searching | tick | `!has_workers` | Freed | Both worker counts are 0: frees the record at once without releasing slots. |  | `he_FreeAction` | `he_RunResourceSuchen.c:126` |
-| 3 | 1 Searching | tick | `has_workers && !due` | 1 Searching | The workers are still searching. The due time is not reached. |  | `gm_CompareGameTime` | `he_RunResourceSuchen.c:47` |
-| 4 | 1 Searching | tick | `has_workers && due && !building_found` | -1 / -2 Aborted | Building id at +0xac no longer resolves. |  | `gm_ResolveEntityById` | `he_RunResourceSuchen.c:52` |
-| 5 | 1 Searching | tick | `has_workers && due && building_found && item_found` | Freed | Sells one unit of the found item out of the storage, sells 3 of every collected trade item whose ingredients are all present with at least 2 units, then credits (rand(v*30) + v*30) * (f_14 + f_18) units of the found item (v = prototype value_036) to the object at +0xb4 and shows text 0x1bb8. | `found_message = 1`<br>`slots_released = 1` | `gm_QueryEntities` `gm_NextEntityQueryMatch` `cm_SendSellObjekt` `gm_CollectTradeItemsByKind` `gm_RandomMod` `io_FormatTextBuffer` `he_MessageBoxQuickjump` `he_AssignActionSlot` `he_FreeAction` | `he_RunResourceSuchen.c:64` |
-| 6 | 1 Searching | tick | `has_workers && due && building_found && !item_found` | Freed | Nothing to find: releases the slots and frees the record without a message. | `slots_released = 1` | `he_AssignActionSlot` `he_FreeAction` | `he_RunResourceSuchen.c:117` |
-| 7 | -1 / -2 Aborted | tick |  | Freed | The search was broken off and the workers are free for other work. The action slot of every entity that points at this record is cleared, then the record is freed. | `slots_released = 1` | `he_AssignActionSlot` `he_FreeAction` | `he_RunResourceSuchen.c:129` |
-| 8 | 0 Start | cancel |  | -1 / -2 Aborted | External write of -1 or -2 to action_state (not in this file). |  |  | `he_RunResourceSuchen.c:127` |
-| 9 | 1 Searching | cancel |  | -1 / -2 Aborted | External write of -1 or -2 to action_state (not in this file). |  |  | `he_RunResourceSuchen.c:127` |
+| 1 | 0 Start | tick |  | 1 Searching | The first scheduler call does no work; the search only starts counting from the second call. |  |  | `he_RunResourceSuchen.c:42` |
+| 2 | 1 Searching | tick | `!has_workers` | Freed | Both worker counts are 0: frees the record at once without releasing slots. |  | `he_FreeAction` | `he_RunResourceSuchen.c:125` |
+| 3 | 1 Searching | tick | `has_workers && !due` | 1 Searching | The workers are still searching. The due time is not reached. |  | `gm_CompareGameTime` | `he_RunResourceSuchen.c:46` |
+| 4 | 1 Searching | tick | `has_workers && due && !building_found` | -1 / -2 Aborted | Building id at +0xac no longer resolves. |  | `gm_ResolveEntityById` | `he_RunResourceSuchen.c:51` |
+| 5 | 1 Searching | tick | `has_workers && due && building_found && item_found` | Freed | Sells one unit of the found item out of the storage, sells 3 of every collected trade item whose ingredients are all present with at least 2 units, then credits (rand(v*30) + v*30) * (f_14 + f_18) units of the found item (v = prototype value_036) to the object at +0xb4 and shows text 0x1bb8. | `found_message = 1`<br>`slots_released = 1` | `gm_QueryEntities` `gm_NextEntityQueryMatch` `cm_SendSellObjekt` `gm_CollectTradeItemsByKind` `gm_RandomMod` `io_FormatTextBuffer` `he_MessageBoxQuickjump` `he_AssignActionSlot` `he_FreeAction` | `he_RunResourceSuchen.c:63` |
+| 6 | 1 Searching | tick | `has_workers && due && building_found && !item_found` | Freed | Nothing to find: releases the slots and frees the record without a message. | `slots_released = 1` | `he_AssignActionSlot` `he_FreeAction` | `he_RunResourceSuchen.c:116` |
+| 7 | -1 / -2 Aborted | tick |  | Freed | The search was broken off and the workers are free for other work. The action slot of every entity that points at this record is cleared, then the record is freed. | `slots_released = 1` | `he_AssignActionSlot` `he_FreeAction` | `he_RunResourceSuchen.c:128` |
+| 8 | 0 Start | cancel |  | -1 / -2 Aborted | External write of -1 or -2 to action_state (not in this file). |  |  | `he_RunResourceSuchen.c:126` |
+| 9 | 1 Searching | cancel |  | -1 / -2 Aborted | External write of -1 or -2 to action_state (not in this file). |  |  | `he_RunResourceSuchen.c:126` |
 
 ## Events
 
@@ -91,7 +91,7 @@ stateDiagram-v2
 ## Notes
 
 - The comment above he_RunResourceSuchen in the C file describes a message action; the body is the search action described here.
-- The storage object id at +0xb0 is resolved without a null check (he_RunResourceSuchen.c:55).
+- The storage object id at +0xb0 is resolved without a null check (he_RunResourceSuchen.c:54).
 - The code that writes -2 into action_state is outside this function; the cancel event stands for it.
 - The slot release loop walks gm_GameTime+0xa0 to gm_GameTime+0x654a0 in 0x21c byte steps, which is the entity slot table.
 - he_StartResourceSuchen exists in GOLD (0x0056a600), GOLDTL and GOLDDETL (0x00558970). he_RunResourceSuchen has ADDRESS annotations for GOLDTL and GOLDDETL (0x005589e0); functions.tsv also lists GOLD 0x0056a670, status RELOC in all three.

@@ -53,16 +53,16 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | exec | `cmd >= 0x00 && cmd <= 0x1f` | 0x00 to 0x1f | The packet's id falls in the group of control, allocation, economy and attribute commands. The matching handler is picked on the linked page. |  |  | `cm_IsQueuedCommandComplete.c:186` |
-| 1 | Idle | exec | `cmd >= 0x20 && cmd <= 0x3f` | 0x20 to 0x3f | The packet's id falls in the group of system, crime, cutscene, movement and building commands. The matching handler is picked on the linked page. |  |  | `cm_IsQueuedCommandComplete.c:186` |
-| 2 | Idle | exec | `cmd >= 0x40 && cmd <= 0x5f` | 0x40 to 0x5f | The packet's id falls in the group of market, office, election, cutscene and character commands. The matching handler is picked on the linked page. |  |  | `cm_IsQueuedCommandComplete.c:186` |
-| 3 | Idle | exec | `cmd >= 0x60 && cmd <= 0x69` | 0x60 to 0x69 | The packet's id falls in the group of graveyard, alchemist, slot and route commands. The matching handler is picked on the linked page. |  |  | `cm_IsQueuedCommandComplete.c:186` |
-| 4 | Idle | exec | `cmd >= 0x6a` | Id 0x6a or above | The id is not a known command, which only happens with a corrupt or foreign packet. It is thrown away. Server twin: server.c:1685 and server.c:1741. |  |  | `cm_IsQueuedCommandComplete.c:145` |
-| 5 | 0x00 to 0x1f | return |  | Idle | The handler is done with this packet. The queue walker continues with the next queued command. |  |  | `cm_IsQueuedCommandComplete.c:192` |
-| 6 | 0x20 to 0x3f | return |  | Idle | The handler is done with this packet. The queue walker continues with the next queued command. |  |  | `cm_IsQueuedCommandComplete.c:192` |
-| 7 | 0x40 to 0x5f | return |  | Idle | The handler is done with this packet. The queue walker continues with the next queued command. |  |  | `cm_IsQueuedCommandComplete.c:192` |
-| 8 | 0x60 to 0x69 | return |  | Idle | The handler is done with this packet. The queue walker continues with the next queued command. |  |  | `cm_IsQueuedCommandComplete.c:192` |
-| 9 | Id 0x6a or above | return |  | Idle | Nothing ran. The queue walker continues with the next queued command. |  |  | `cm_IsQueuedCommandComplete.c:192` |
+| 0 | Idle | exec | `cmd >= 0x00 && cmd <= 0x1f` | 0x00 to 0x1f | The packet's id falls in the group of control, allocation, economy and attribute commands. The matching handler is picked on the linked page. |  |  | `cm_IsQueuedCommandComplete.c:188` |
+| 1 | Idle | exec | `cmd >= 0x20 && cmd <= 0x3f` | 0x20 to 0x3f | The packet's id falls in the group of system, crime, cutscene, movement and building commands. The matching handler is picked on the linked page. |  |  | `cm_IsQueuedCommandComplete.c:188` |
+| 2 | Idle | exec | `cmd >= 0x40 && cmd <= 0x5f` | 0x40 to 0x5f | The packet's id falls in the group of market, office, election, cutscene and character commands. The matching handler is picked on the linked page. |  |  | `cm_IsQueuedCommandComplete.c:188` |
+| 3 | Idle | exec | `cmd >= 0x60 && cmd <= 0x69` | 0x60 to 0x69 | The packet's id falls in the group of graveyard, alchemist, slot and route commands. The matching handler is picked on the linked page. |  |  | `cm_IsQueuedCommandComplete.c:188` |
+| 4 | Idle | exec | `cmd >= 0x6a` | Id 0x6a or above | The id is not a known command, which only happens with a corrupt or foreign packet. It is thrown away. Server twin: server.c:1684 and server.c:1740. |  |  | `cm_IsQueuedCommandComplete.c:147` |
+| 5 | 0x00 to 0x1f | return |  | Idle | The handler is done with this packet. The queue walker continues with the next queued command. |  |  | `cm_IsQueuedCommandComplete.c:194` |
+| 6 | 0x20 to 0x3f | return |  | Idle | The handler is done with this packet. The queue walker continues with the next queued command. |  |  | `cm_IsQueuedCommandComplete.c:194` |
+| 7 | 0x40 to 0x5f | return |  | Idle | The handler is done with this packet. The queue walker continues with the next queued command. |  |  | `cm_IsQueuedCommandComplete.c:194` |
+| 8 | 0x60 to 0x69 | return |  | Idle | The handler is done with this packet. The queue walker continues with the next queued command. |  |  | `cm_IsQueuedCommandComplete.c:194` |
+| 9 | Id 0x6a or above | return |  | Idle | Nothing ran. The queue walker continues with the next queued command. |  |  | `cm_IsQueuedCommandComplete.c:194` |
 
 ## Events
 
@@ -115,7 +115,7 @@ stateDiagram-v2
 
 ## Notes
 
-- Client table addresses: GOLDTL 0x0068a9e0, GOLD 0x0060bd78, GOLDDETL 0x00635030 (cm_IsQueuedCommandComplete.c:57-66). The GOLDTL table was read from the binary; every slot resolves to a named function.
+- Client table addresses: GOLDTL 0x0068a9e0, GOLD 0x0060bd78, GOLDDETL 0x00635030 (cm_IsQueuedCommandComplete.c:58-67). The GOLDTL table was read from the binary; every slot resolves to a named function.
 - The GOLD and GOLDDETL tables were also read. Every slot that resolves to a named function has the same name as GOLDTL except: GOLD 0x1f cm_ExExitToFrameLoop, GOLD 0x3a cm_ExUpgradeBuilding, GOLD 0x3e cm_ExReplaceCharacterModel, and slot 0x02, which resolves to a 'return 1' stub listed under another name in each edition. 12 GOLD slots point at functions without an inventory name.
 - The server table in command.c matches the SERVER binary table at 0x1002c3f8 slot for slot.
 - command.c:2083 selects cm_ExKillSpieler for slot 0x21 in SERVER and GOLD builds and cm_ExRemoveSpieler otherwise.

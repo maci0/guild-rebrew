@@ -46,13 +46,13 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter |  | Entry list loop | The grave list becomes interactive. | `ret = 0`<br>`selected = -1`<br>`close_requested = 0` |  | `d2_RunSeanceMenu.c:17` |
-| 1 | Entry list loop | right-click |  | Entry list loop | The player backs out of the seance with the right mouse button. | `close_requested = 1` |  | `d2_RunSeanceMenu.c:20` |
-| 2 | Entry list loop | press-entry |  | Ritual selection | The player picks a grave. The list is hidden and the ritual selection opens for that grave. | `selected = entry` | `d2_SetFormVisibility` `d2_OpenSeanceDialog` | `d2_RunSeanceMenu.c:25` |
-| 3 | Ritual selection | ritual-chosen |  | Entry list loop | A ritual was chosen and can be afforded, so the menu will close and report success. | `ret = 1`<br>`close_requested = 1` | `d2_SetFormVisibility` | `d2_RunSeanceMenu.c:33` |
-| 4 | Ritual selection | ritual-cancelled |  | Entry list loop | The player cancelled the ritual selection and sees the grave list again. |  | `d2_SetFormVisibility` | `d2_RunSeanceMenu.c:29` |
-| 5 | Entry list loop | frame | `close_requested` | Closed | The close request takes effect and the return value goes back to the caller. This function does not destroy the form; d2_RunSeanceAction does that after it returns. |  |  | `d2_RunSeanceMenu.c:39` |
-| 6 | Entry list loop | frame |  | Entry list loop | Nothing was decided in this frame, so the dialog stays open. |  |  | `d2_RunSeanceMenu.c:38` |
+| 0 | Not running | enter |  | Entry list loop | The grave list becomes interactive. | `ret = 0`<br>`selected = -1`<br>`close_requested = 0` |  | `d2_RunSeanceMenu.c:18` |
+| 1 | Entry list loop | right-click |  | Entry list loop | The player backs out of the seance with the right mouse button. | `close_requested = 1` |  | `d2_RunSeanceMenu.c:21` |
+| 2 | Entry list loop | press-entry |  | Ritual selection | The player picks a grave. The list is hidden and the ritual selection opens for that grave. | `selected = entry` | `d2_SetFormVisibility` `d2_OpenSeanceDialog` | `d2_RunSeanceMenu.c:26` |
+| 3 | Ritual selection | ritual-chosen |  | Entry list loop | A ritual was chosen and can be afforded, so the menu will close and report success. | `ret = 1`<br>`close_requested = 1` | `d2_SetFormVisibility` | `d2_RunSeanceMenu.c:34` |
+| 4 | Ritual selection | ritual-cancelled |  | Entry list loop | The player cancelled the ritual selection and sees the grave list again. |  | `d2_SetFormVisibility` | `d2_RunSeanceMenu.c:30` |
+| 5 | Entry list loop | frame | `close_requested` | Closed | The close request takes effect and the return value goes back to the caller. This function does not destroy the form; d2_RunSeanceAction does that after it returns. |  |  | `d2_RunSeanceMenu.c:40` |
+| 6 | Entry list loop | frame |  | Entry list loop | Nothing was decided in this frame, so the dialog stays open. |  |  | `d2_RunSeanceMenu.c:39` |
 
 ## Events
 

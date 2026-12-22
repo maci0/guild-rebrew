@@ -56,18 +56,18 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Being created | create | `replica` | 0 Service pending | This peer only mirrors the action. It waits for the driving peer to announce the next state. |  |  | `he_StartAction0x9d.c:18` |
-| 1 | Being created | create | `!target_found` | -1 Finished or cancelled | The person the service is aimed at does not exist. Nothing is delivered. |  | `cm_SendSetHE` | `he_StartAction0x9d.c:25` |
-| 2 | Being created | create |  | 0 Service pending | The service is booked. Buying it counts as offence 0x1c by the customer against the target. |  | `gm_TryRecordCrime` `cm_SendSetHE` | `he_StartAction0x9d.c:35` |
-| 3 | 0 Service pending | tick | `replica \|\| !cmd_done` | 0 Service pending | Either this peer only mirrors the action, or the last state change is still on its way through the network. Nothing happens. |  |  | `he_RunAction0x9d.c:23` |
-| 4 | 1 Settlement pending | tick | `replica \|\| !cmd_done` | 1 Settlement pending | Either this peer only mirrors the action, or the last state change is still on its way through the network. Nothing happens. |  |  | `he_RunAction0x9d.c:23` |
-| 5 | 0 Service pending | tick | `!target_found` | -1 Finished or cancelled | The target person no longer exists. The action ends without further effect. |  | `cm_SendSetHE` | `he_RunAction0x9d.c:35` |
-| 6 | 1 Settlement pending | tick | `!target_found` | -1 Finished or cancelled | The target person no longer exists. The action ends without further effect. |  | `cm_SendSetHE` | `he_RunAction0x9d.c:35` |
-| 7 | 0 Service pending | tick |  | 1 Settlement pending | The Zigeuner delivers the chosen service to the customer and target. The bill comes tomorrow morning. | `served = 1` | `he_DispatchZigeunerEvent` `gm_AddTime` `gm_RandomMod` `cm_SendSetHE` | `he_RunAction0x9d.c:45` |
-| 8 | 1 Settlement pending | tick |  | -1 Finished or cancelled | The morning after: the customer is charged or, depending on he_ChargeOrCurseZigeuner, cursed. The visit is over. | `settled = 1` | `he_ChargeOrCurseZigeuner` `cm_SendSetHE` | `he_RunAction0x9d.c:49` |
-| 9 | any state | cancel |  | -2 Owner invalid | The owner of this action no longer exists or its entity slot was reused. The framework marks the action as cancelled so the handler can clean up. Kind 0x9d is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction.c:74` |
-| 10 | -1 Finished or cancelled | tick |  | Freed | The action is over. Its record is released and the slot can be reused. |  | `he_FreeAction` | `he_RunAction0x9d.c:54` |
-| 11 | -2 Owner invalid | tick |  | Freed | The action is over. Its record is released and the slot can be reused. |  | `he_FreeAction` | `he_RunAction0x9d.c:54` |
+| 0 | Being created | create | `replica` | 0 Service pending | This peer only mirrors the action. It waits for the driving peer to announce the next state. |  |  | `he_StartAction0x9d.c:19` |
+| 1 | Being created | create | `!target_found` | -1 Finished or cancelled | The person the service is aimed at does not exist. Nothing is delivered. |  | `cm_SendSetHE` | `he_StartAction0x9d.c:26` |
+| 2 | Being created | create |  | 0 Service pending | The service is booked. Buying it counts as offence 0x1c by the customer against the target. |  | `gm_TryRecordCrime` `cm_SendSetHE` | `he_StartAction0x9d.c:36` |
+| 3 | 0 Service pending | tick | `replica \|\| !cmd_done` | 0 Service pending | Either this peer only mirrors the action, or the last state change is still on its way through the network. Nothing happens. |  |  | `he_RunAction0x9d.c:24` |
+| 4 | 1 Settlement pending | tick | `replica \|\| !cmd_done` | 1 Settlement pending | Either this peer only mirrors the action, or the last state change is still on its way through the network. Nothing happens. |  |  | `he_RunAction0x9d.c:24` |
+| 5 | 0 Service pending | tick | `!target_found` | -1 Finished or cancelled | The target person no longer exists. The action ends without further effect. |  | `cm_SendSetHE` | `he_RunAction0x9d.c:36` |
+| 6 | 1 Settlement pending | tick | `!target_found` | -1 Finished or cancelled | The target person no longer exists. The action ends without further effect. |  | `cm_SendSetHE` | `he_RunAction0x9d.c:36` |
+| 7 | 0 Service pending | tick |  | 1 Settlement pending | The Zigeuner delivers the chosen service to the customer and target. The bill comes tomorrow morning. | `served = 1` | `he_DispatchZigeunerEvent` `gm_AddTime` `gm_RandomMod` `cm_SendSetHE` | `he_RunAction0x9d.c:46` |
+| 8 | 1 Settlement pending | tick |  | -1 Finished or cancelled | The morning after: the customer is charged or, depending on he_ChargeOrCurseZigeuner, cursed. The visit is over. | `settled = 1` | `he_ChargeOrCurseZigeuner` `cm_SendSetHE` | `he_RunAction0x9d.c:50` |
+| 9 | any state | cancel |  | -2 Owner invalid | The owner of this action no longer exists or its entity slot was reused. The framework marks the action as cancelled so the handler can clean up. Kind 0x9d is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction.c:75` |
+| 10 | -1 Finished or cancelled | tick |  | Freed | The action is over. Its record is released and the slot can be reused. |  | `he_FreeAction` | `he_RunAction0x9d.c:55` |
+| 11 | -2 Owner invalid | tick |  | Freed | The action is over. Its record is released and the slot can be reused. |  | `he_FreeAction` | `he_RunAction0x9d.c:55` |
 
 ## Events
 
@@ -96,7 +96,7 @@ stateDiagram-v2
 
 ## Sub-machines
 
-- [Zigeuner effect dispatch (he_DispatchZigeunerEvent)](action-zigeuner-event-dispatch.md): Routes the effect number of a Zigeuner (gypsy) service to one of six effect functions. Called when a Zigeuner visit action delivers its service and when a charge or curse is applied directly. Every effect posts its line inside text 0x41dc "You have been cursed!" to the target, or 0x41dd "A curse falls back on you! The spirits are enraged because you cannot pay the tribute ..." when actor and target are the same (he_ChargeOrCurseZigeuner.c:40 passes the payer as both).
+- [Zigeuner effect dispatch (he_DispatchZigeunerEvent)](action-zigeuner-event-dispatch.md): Routes the effect number of a Zigeuner (gypsy) service to one of six effect functions. Called when a Zigeuner visit action delivers its service and when a charge or curse is applied directly. Every effect posts its line inside text 0x41dc "You have been cursed!" to the target, or 0x41dd "A curse falls back on you! The spirits are enraged because you cannot pay the tribute ..." when actor and target are the same (he_ChargeOrCurseZigeuner.c:41 passes the payer as both).
 
 ## Notes
 

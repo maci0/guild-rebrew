@@ -69,24 +69,24 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | update | `sub == 0` | 0 player id table | The answer to a player list query. The client replaces its table of lobby player ids with the server's. | `status = 1`<br>`dirty = 1` |  | `d3_ApplyLobbySceneUpdate.c:43` |
-| 1 | 0 player id table | return |  | Idle | The update is applied and the lobby screen is marked for redraw. |  |  | `d3_ApplyLobbySceneUpdate.c:95` |
-| 2 | Idle | update | `sub == 1 && entry_ok` | 1 ready changed | A player's ready box changed. The matching list entry gets the new mark. | `status = 1`<br>`dirty = 1` |  | `d3_ApplyLobbySceneUpdate.c:50` |
-| 3 | 1 ready changed | return |  | Idle | The update is applied and the lobby screen is marked for redraw. |  |  | `d3_ApplyLobbySceneUpdate.c:95` |
-| 4 | Idle | update | `sub == 2 && entry_ok` | 2 player joined | A new player entered the lobby. Its entry is put into the first free row of the list. | `status = 1`<br>`dirty = 1` |  | `d3_ApplyLobbySceneUpdate.c:58` |
-| 5 | 2 player joined | return |  | Idle | The update is applied and the lobby screen is marked for redraw. |  |  | `d3_ApplyLobbySceneUpdate.c:95` |
-| 6 | Idle | update | `sub == 3 && entry_ok` | 3 player left | A player left. Its row is cleared. If the leaver was the host, g_9baa08 is set; lb-leave-lobby records that no GOLDTL code reads that flag, so a host leaving has no further effect here. | `status = 1`<br>`dirty = 1` |  | `d3_ApplyLobbySceneUpdate.c:68` |
-| 7 | 3 player left | return |  | Idle | The update is applied and the lobby screen is marked for redraw. |  |  | `d3_ApplyLobbySceneUpdate.c:95` |
-| 8 | Idle | update | `sub == 4 && entry_ok` | 4 player record changed | A player changed its entry (name, colour slot). The row is overwritten. | `status = 1`<br>`dirty = 1` |  | `d3_ApplyLobbySceneUpdate.c:75` |
-| 9 | 4 player record changed | return |  | Idle | The update is applied and the lobby screen is marked for redraw. |  |  | `d3_ApplyLobbySceneUpdate.c:95` |
-| 10 | Idle | update | `sub == 5 && entry_ok` | 5 player record answer | The answer to an entry query. The row is overwritten with the server's copy. | `status = 1`<br>`dirty = 1` |  | `d3_ApplyLobbySceneUpdate.c:82` |
-| 11 | 5 player record answer | return |  | Idle | The update is applied and the lobby screen is marked for redraw. |  |  | `d3_ApplyLobbySceneUpdate.c:95` |
-| 12 | Idle | update | `sub == 6` | 6 chat line | A chat line arrived. It is appended to the lobby chat log the player sees. | `status = 1`<br>`dirty = 1` |  | `d3_ApplyLobbySceneUpdate.c:86` |
-| 13 | 6 chat line | return |  | Idle | The update is applied and the lobby screen is marked for redraw. |  |  | `d3_ApplyLobbySceneUpdate.c:95` |
-| 14 | Idle | update | `sub >= 1 && sub <= 5 && !entry_ok` | Entry not found or list full | The row lookup failed (returns -2), or for a join no free row exists (returns -1, d3_ApplyLobbySceneUpdate.c:56). | `status = 2` |  | `d3_ApplyLobbySceneUpdate.c:48` |
-| 15 | Idle | update | `sub > 6` | Unknown update type | The handler returns 1 without touching the list. | `status = 2` |  | `d3_ApplyLobbySceneUpdate.c:89` |
-| 16 | Entry not found or list full | return |  | Idle | The handler returns an error code. The screen is not redrawn. |  |  | `d3_ApplyLobbySceneUpdate.c:48` |
-| 17 | Unknown update type | return |  | Idle | The handler returns 1. The screen is not redrawn. |  |  | `d3_ApplyLobbySceneUpdate.c:89` |
+| 0 | Idle | update | `sub == 0` | 0 player id table | The answer to a player list query. The client replaces its table of lobby player ids with the server's. | `status = 1`<br>`dirty = 1` |  | `d3_ApplyLobbySceneUpdate.c:44` |
+| 1 | 0 player id table | return |  | Idle | The update is applied and the lobby screen is marked for redraw. |  |  | `d3_ApplyLobbySceneUpdate.c:96` |
+| 2 | Idle | update | `sub == 1 && entry_ok` | 1 ready changed | A player's ready box changed. The matching list entry gets the new mark. | `status = 1`<br>`dirty = 1` |  | `d3_ApplyLobbySceneUpdate.c:51` |
+| 3 | 1 ready changed | return |  | Idle | The update is applied and the lobby screen is marked for redraw. |  |  | `d3_ApplyLobbySceneUpdate.c:96` |
+| 4 | Idle | update | `sub == 2 && entry_ok` | 2 player joined | A new player entered the lobby. Its entry is put into the first free row of the list. | `status = 1`<br>`dirty = 1` |  | `d3_ApplyLobbySceneUpdate.c:59` |
+| 5 | 2 player joined | return |  | Idle | The update is applied and the lobby screen is marked for redraw. |  |  | `d3_ApplyLobbySceneUpdate.c:96` |
+| 6 | Idle | update | `sub == 3 && entry_ok` | 3 player left | A player left. Its row is cleared. If the leaver was the host, g_9baa08 is set; lb-leave-lobby records that no GOLDTL code reads that flag, so a host leaving has no further effect here. | `status = 1`<br>`dirty = 1` |  | `d3_ApplyLobbySceneUpdate.c:69` |
+| 7 | 3 player left | return |  | Idle | The update is applied and the lobby screen is marked for redraw. |  |  | `d3_ApplyLobbySceneUpdate.c:96` |
+| 8 | Idle | update | `sub == 4 && entry_ok` | 4 player record changed | A player changed its entry (name, colour slot). The row is overwritten. | `status = 1`<br>`dirty = 1` |  | `d3_ApplyLobbySceneUpdate.c:76` |
+| 9 | 4 player record changed | return |  | Idle | The update is applied and the lobby screen is marked for redraw. |  |  | `d3_ApplyLobbySceneUpdate.c:96` |
+| 10 | Idle | update | `sub == 5 && entry_ok` | 5 player record answer | The answer to an entry query. The row is overwritten with the server's copy. | `status = 1`<br>`dirty = 1` |  | `d3_ApplyLobbySceneUpdate.c:83` |
+| 11 | 5 player record answer | return |  | Idle | The update is applied and the lobby screen is marked for redraw. |  |  | `d3_ApplyLobbySceneUpdate.c:96` |
+| 12 | Idle | update | `sub == 6` | 6 chat line | A chat line arrived. It is appended to the lobby chat log the player sees. | `status = 1`<br>`dirty = 1` |  | `d3_ApplyLobbySceneUpdate.c:87` |
+| 13 | 6 chat line | return |  | Idle | The update is applied and the lobby screen is marked for redraw. |  |  | `d3_ApplyLobbySceneUpdate.c:96` |
+| 14 | Idle | update | `sub >= 1 && sub <= 5 && !entry_ok` | Entry not found or list full | The row lookup failed (returns -2), or for a join no free row exists (returns -1, d3_ApplyLobbySceneUpdate.c:57). | `status = 2` |  | `d3_ApplyLobbySceneUpdate.c:49` |
+| 15 | Idle | update | `sub > 6` | Unknown update type | The handler returns 1 without touching the list. | `status = 2` |  | `d3_ApplyLobbySceneUpdate.c:90` |
+| 16 | Entry not found or list full | return |  | Idle | The handler returns an error code. The screen is not redrawn. |  |  | `d3_ApplyLobbySceneUpdate.c:49` |
+| 17 | Unknown update type | return |  | Idle | The handler returns 1. The screen is not redrawn. |  |  | `d3_ApplyLobbySceneUpdate.c:90` |
 
 ## Events
 
@@ -113,7 +113,7 @@ stateDiagram-v2
 
 ## Notes
 
-- lb_DispatchLobbyCommand only forwards its two arguments (lb_DispatchLobbyCommand.c:8).
-- Types 4 and 5 run identical code (d3_ApplyLobbySceneUpdate.c:70-83).
+- lb_DispatchLobbyCommand only forwards its two arguments (lb_DispatchLobbyCommand.c:9).
+- Types 4 and 5 run identical code (d3_ApplyLobbySceneUpdate.c:71-84).
 - A refusal from the server arrives as packet type 2, not 0x5f, and is handled by the command table's reject slot, so this function never sees it.
 - The function is listed for GOLD, GOLDTL and GOLDDETL with status RELOC. The file carries address comments for GOLDTL and GOLDDETL only.

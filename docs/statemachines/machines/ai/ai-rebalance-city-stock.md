@@ -113,13 +113,13 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_RebalanceCityStock` | native disassembly | NEAR_MATCHING | GOLDTL `0x0048cdb0` | [`ai_RebalanceCityStock.c`](../../../../src/Develop/DieGildeAddOn/game/ai_RebalanceCityStock.c) |
+| `ai_RebalanceCityStock` | native disassembly | RELOC | GOLDTL `0x0048cdb0` | [`ai_RebalanceCityStock.c`](../../../../src/Develop/DieGildeAddOn/game/ai_RebalanceCityStock.c) |
 
 ## Findings
 
 Native code differs from the recovered C source here.
 
-- ai_RebalanceCityStock.c:90 declares the function void and returns nothing (lines 115, 118, 379); native GOLDTL returns 1 after the cart loop (0x0048d5ee) and 0 when the entry test fails (0x0048d5fc). The callers in ai_CalcMeisterLager.c (lines 145 and 153) ignore the value, so game behaviour is the same.
+- ai_RebalanceCityStock.c:91 declares the function void and returns nothing (lines 115, 118, 379); native GOLDTL returns 1 after the cart loop (0x0048d5ee) and 0 when the entry test fails (0x0048d5fc). The callers in ai_CalcMeisterLager.c (lines 145 and 153) ignore the value, so game behaviour is the same.
 
 ## Notes
 

@@ -57,16 +57,16 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No greeting requested | visit |  | Check owner and visitor | The owner of the visited building is looked up. |  | `gm_FindBuildingOwner` | `evt_StartShopIntroScript.c:38` |
-| 1 | Check owner and visitor | automatic | `!owner_present` | No greeting | The shopkeeper is not in the scene, so nobody can greet. |  |  | `evt_StartShopIntroScript.c:52` |
-| 2 | Check owner and visitor | automatic | `!owner_ready` | No greeting | The owner's character state byte is 0 or 1. What these two values stand for is not visible here. |  |  | `evt_StartShopIntroScript.c:56` |
-| 3 | Check owner and visitor | automatic | `!visitor_match` | No greeting | The owner is busy with a different visitor. |  |  | `evt_StartShopIntroScript.c:59` |
-| 4 | Check owner and visitor | automatic |  | Find the script file | The script name comes from the building prototype when the first argument is a building, otherwise from the visitor's object prototype. |  | `gm_CheckEntityType` | `evt_StartShopIntroScript.c:74` |
-| 5 | Find the script file | automatic | `!file_exists` | No greeting | This shop type has no greeting script. |  | `vfs_LookupPath` | `evt_StartShopIntroScript.c:92` |
-| 6 | Find the script file | automatic |  | Load the script | The script file is there and gets loaded. |  | `evt_LoadScript` | `evt_StartShopIntroScript.c:96` |
-| 7 | Load the script | automatic | `!load_ok` | Script did not load | Loading failed, so the greeting id is marked empty. | `shop_script = 0` |  | `evt_StartShopIntroScript.c:116` |
-| 8 | Load the script | automatic | `old_script` | Greeting script running | The owner was still playing another script. That one is ended first, then the greeting starts. | `shop_script = 1` | `evt_FindScriptById` `evt_RequestScriptExit` `evt_CallScriptFunction` | `evt_StartShopIntroScript.c:102` |
-| 9 | Load the script | automatic |  | Greeting script running | The greeting starts with two arguments: the owner's scene record and the function d3snd_PlayShopFavorGreeting. | `shop_script = 1` | `evt_CallScriptFunction` | `evt_StartShopIntroScript.c:105` |
+| 0 | No greeting requested | visit |  | Check owner and visitor | The owner of the visited building is looked up. |  | `gm_FindBuildingOwner` | `evt_StartShopIntroScript.c:37` |
+| 1 | Check owner and visitor | automatic | `!owner_present` | No greeting | The shopkeeper is not in the scene, so nobody can greet. |  |  | `evt_StartShopIntroScript.c:51` |
+| 2 | Check owner and visitor | automatic | `!owner_ready` | No greeting | The owner's character state byte is 0 or 1. What these two values stand for is not visible here. |  |  | `evt_StartShopIntroScript.c:55` |
+| 3 | Check owner and visitor | automatic | `!visitor_match` | No greeting | The owner is busy with a different visitor. |  |  | `evt_StartShopIntroScript.c:58` |
+| 4 | Check owner and visitor | automatic |  | Find the script file | The script name comes from the building prototype when the first argument is a building, otherwise from the visitor's object prototype. |  | `gm_CheckEntityType` | `evt_StartShopIntroScript.c:73` |
+| 5 | Find the script file | automatic | `!file_exists` | No greeting | This shop type has no greeting script. |  | `vfs_LookupPath` | `evt_StartShopIntroScript.c:91` |
+| 6 | Find the script file | automatic |  | Load the script | The script file is there and gets loaded. |  | `evt_LoadScript` | `evt_StartShopIntroScript.c:95` |
+| 7 | Load the script | automatic | `!load_ok` | Script did not load | Loading failed, so the greeting id is marked empty. | `shop_script = 0` |  | `evt_StartShopIntroScript.c:115` |
+| 8 | Load the script | automatic | `old_script` | Greeting script running | The owner was still playing another script. That one is ended first, then the greeting starts. | `shop_script = 1` | `evt_FindScriptById` `evt_RequestScriptExit` `evt_CallScriptFunction` | `evt_StartShopIntroScript.c:101` |
+| 9 | Load the script | automatic |  | Greeting script running | The greeting starts with two arguments: the owner's scene record and the function d3snd_PlayShopFavorGreeting. | `shop_script = 1` | `evt_CallScriptFunction` | `evt_StartShopIntroScript.c:104` |
 
 ## Events
 

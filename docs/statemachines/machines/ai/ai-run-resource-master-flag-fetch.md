@@ -46,7 +46,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | collect |  | No fetch job | Every pass starts from a fresh row without marks. | `counted = 0`<br>`action = 0` |  | `ai_CollectBuildingGoodsPlan.c:86` |
+| 0 | any state | collect |  | No fetch job | Every pass starts from a fresh row without marks. | `counted = 0`<br>`action = 0` |  | `ai_CollectBuildingGoodsPlan.c:87` |
 | 1 | No fetch job | crop-missing | `pass_kind == 1 \|\| pass_kind == 2` | Fetch job wanted | Fallback scan: a better ranked crop is missing from the store (0x0047fd3a). Prune step: a flag 8 crop outside category 0xb has no batch in the store, so flag 8 is swapped for 0x10 (0x0047fdfb). |  |  | `0x0047fd3a` |
 | 2 | No fetch job | crop-on-farm | `pass_kind == 2` | Fetch job wanted | In a category 0xb building a chosen crop keeps flag 8 and gets 0x10 as well. |  |  | `0x0047fdb9` |
 | 3 | No fetch job | special-short | `pass_kind == 0` | Fetch job wanted | The request for a special good is urgent and has a plan row, so that row is marked. |  |  | `0x00483c15` |
@@ -83,7 +83,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `ai_RunResourceMaster` | native disassembly | SIZE_MISMATCH | GOLDTL `0x0047f6b0` | [`ai_RunResourceMaster.c`](../../../../src/Develop/DieGildeAddOn/game/ai_RunResourceMaster.c) |
-| `ai_PlanMasterProduction` | native disassembly | SIZE_MISMATCH | GOLDTL `0x00483480` | [`ai_PlanMasterProduction.c`](../../../../src/Develop/DieGildeAddOn/game/ai_PlanMasterProduction.c) |
+| `ai_PlanMasterProduction` | native disassembly | RELOC | GOLDTL `0x00483480` | [`ai_PlanMasterProduction.c`](../../../../src/Develop/DieGildeAddOn/game/ai_PlanMasterProduction.c) |
 | `ai_CollectBuildingGoodsPlan` | C source | RELOC | GOLDTL `0x004849b0` | [`ai_CollectBuildingGoodsPlan.c`](../../../../src/Develop/DieGildeAddOn/game/ai_CollectBuildingGoodsPlan.c) |
 
 ## Notes

@@ -45,10 +45,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Load scene | advance |  | Turn round 1 | Scene is ready, the first round starts. |  | `cut_StartSceneCutscene` `cut_RunTurnRound` | `cut_RunTobyCutscene.c:10` |
-| 1 | Turn round 1 | advance |  | Turn round 2 | First round finished. | `rounds_done = 1` | `cut_RunTurnRound` | `cut_RunTobyCutscene.c:11` |
-| 2 | Turn round 2 | advance |  | Wait 5 ticks | Second round finished. | `rounds_done = 2` | `cut_WaitTicks` | `cut_RunTobyCutscene.c:12` |
-| 3 | Wait 5 ticks | advance |  | Cleaned up | Pause is over, the scene is released. |  | `cut_CleanupCutscene` | `cut_RunTobyCutscene.c:14` |
+| 0 | Load scene | advance |  | Turn round 1 | Scene is ready, the first round starts. |  | `cut_StartSceneCutscene` `cut_RunTurnRound` | `cut_RunTobyCutscene.c:11` |
+| 1 | Turn round 1 | advance |  | Turn round 2 | First round finished. | `rounds_done = 1` | `cut_RunTurnRound` | `cut_RunTobyCutscene.c:12` |
+| 2 | Turn round 2 | advance |  | Wait 5 ticks | Second round finished. | `rounds_done = 2` | `cut_WaitTicks` | `cut_RunTobyCutscene.c:13` |
+| 3 | Wait 5 ticks | advance |  | Cleaned up | Pause is over, the scene is released. |  | `cut_CleanupCutscene` | `cut_RunTobyCutscene.c:15` |
 
 ## Events
 
@@ -71,5 +71,5 @@ stateDiagram-v2
 
 ## Notes
 
-- The registration in he_consolidated.c:58 passes cut_NoopTobyCutsceneStep (a single ret) as the human step and no AI step, no event handler and no check callback.
+- The registration in he_consolidated.c:60 passes cut_NoopTobyCutsceneStep (a single ret) as the human step and no AI step, no event handler and no check callback.
 - The scene is not reachable in GOLDTL. Cutscene entries are created only from packets sent through cm_EnqueueStagedPacket (0x004c5980; cm_RequestCreateCutscene 0x004c59b0 has no caller). All 21 call sites were read and every one sets a nonzero type at +8: 1 (main_RunGameLoop), 2 (he_RunAction0x2c), 3 (raids, attacks, patrols, d2_BroadcastCutscene0xa2), 4 (duel, debug hotkey 0x00535f02), 5 (executions, Prozess punishment), 6 (courtship 0x0054d5ed, debug hotkey 0x00536416), 7 (births), 8 (character death), 0xa (Pacht), and 4 to 0xa from d2_RunTheatreCutscenePicker. Type 0 could only come back from a savegame entry. Who Toby is cannot be read from the code: the only trace is the scene file name cutscene_toby.ed3.

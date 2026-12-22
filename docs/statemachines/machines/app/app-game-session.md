@@ -157,7 +157,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `main_RunGameLoop` | native disassembly | NEAR_MATCHING | GOLDTL `0x005438c0` | [`main_RunGameLoop.c`](../../../../src/Develop/DieGildeAddOn/game/main_RunGameLoop.c) |
+| `main_RunGameLoop` | native disassembly | RELOC | GOLDTL `0x005438c0` | [`main_RunGameLoop.c`](../../../../src/Develop/DieGildeAddOn/game/main_RunGameLoop.c) |
 
 ## Sub-machines
 
@@ -170,4 +170,4 @@ stateDiagram-v2
 - The disc prompt loop only repeats the message box. CheckGameDisc is called once before the loop, so answering with retry never continues the session.
 - The test at 0x543bd1 uses mask 0x41, which already contains bit 0x40, so the separate bit 0x40 branch at 0x543cc0 cannot be reached.
 - Which menu choice sets mode bit 0x08 is outside this slice. WinMain sets it in the auto start mode (value 9).
-- gm_InitGameSession clears main_ExitGameLoopFlag and main_QuitAppFlag (gm_InitGameSession.c:43), which is why an ended session returns to the menu unless the pause menu sets main_QuitAppFlag again.
+- gm_InitGameSession clears main_ExitGameLoopFlag and main_QuitAppFlag (gm_InitGameSession.c:35), which is why an ended session returns to the menu unless the pause menu sets main_QuitAppFlag again.

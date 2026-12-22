@@ -50,15 +50,15 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter |  | Formula playback | The spirit's voice is selected and the incantation starts. | `outcome = -1`<br>`close_requested = 0` | `d3snd_SelectVoiceCode` `d2_RunSeance` | `d2_RunSeanceItemsDialog.c:65` |
-| 1 | Formula playback | ritual-done |  | Outcome roll | The game checks which of the 15 special objects the player already owns and rolls for the spirit's appearance. |  | `gm_CheckEntityObjectSlots` `gm_RandomMod` `gv_CalcSeanceBonus` `gm_RandomFloat01` `d2_LoadForm` | `d2_RunSeanceItemsDialog.c:83` |
-| 2 | Outcome roll | automatic | `roll_fail` | Result shown | The spirit does not come. The player gets nothing. | `outcome = 2` | `io_AppendText` `d3snd_PlaySoundEffect` | `d2_RunSeanceItemsDialog.c:136` |
-| 3 | Outcome roll | automatic | `!no_item_possible` | Result shown | The spirit hands over one special object the player does not own yet. The object is the first not yet taken entry from a random start index. gm_IncreaseEntityStat(local slot, 2). | `outcome = 0` | `cm_SendSellObjekt` `gm_IncreaseEntityStat` `io_AppendText` `d3snd_PlaySoundEffect` | `d2_RunSeanceItemsDialog.c:112` |
-| 4 | Outcome roll | automatic |  | Result shown | The spirit comes but cannot give an object, so it leaves a money gift instead. Amount (gm_RandomMod(0x400) + 1000) << 5. | `outcome = 1` | `cm_RequestMoveCredits` `io_AppendText` `d3snd_PlaySoundEffect` | `d2_RunSeanceItemsDialog.c:125` |
-| 5 | Result shown | right-click |  | Result shown | The player dismisses the result with the right mouse button. | `close_requested = 1` |  | `d2_RunSeanceItemsDialog.c:140` |
-| 6 | Result shown | frame | `close_requested && script_running` | Closed | The close request takes effect: the form is removed and the crypt scene script started by the incantation is told to exit. |  | `d2_DestroyForm` `evt_RequestScriptExit` | `d2_RunSeanceItemsDialog.c:144` |
-| 7 | Result shown | frame | `close_requested` | Closed | The close request takes effect and the form is removed. No crypt script was started, so there is nothing to stop. |  | `d2_DestroyForm` | `d2_RunSeanceItemsDialog.c:144` |
-| 8 | Result shown | frame |  | Result shown | Nothing was decided in this frame, so the dialog stays open. |  |  | `d2_RunSeanceItemsDialog.c:143` |
+| 0 | Not running | enter |  | Formula playback | The spirit's voice is selected and the incantation starts. | `outcome = -1`<br>`close_requested = 0` | `d3snd_SelectVoiceCode` `d2_RunSeance` | `d2_RunSeanceItemsDialog.c:66` |
+| 1 | Formula playback | ritual-done |  | Outcome roll | The game checks which of the 15 special objects the player already owns and rolls for the spirit's appearance. |  | `gm_CheckEntityObjectSlots` `gm_RandomMod` `gv_CalcSeanceBonus` `gm_RandomFloat01` `d2_LoadForm` | `d2_RunSeanceItemsDialog.c:84` |
+| 2 | Outcome roll | automatic | `roll_fail` | Result shown | The spirit does not come. The player gets nothing. | `outcome = 2` | `io_AppendText` `d3snd_PlaySoundEffect` | `d2_RunSeanceItemsDialog.c:137` |
+| 3 | Outcome roll | automatic | `!no_item_possible` | Result shown | The spirit hands over one special object the player does not own yet. The object is the first not yet taken entry from a random start index. gm_IncreaseEntityStat(local slot, 2). | `outcome = 0` | `cm_SendSellObjekt` `gm_IncreaseEntityStat` `io_AppendText` `d3snd_PlaySoundEffect` | `d2_RunSeanceItemsDialog.c:113` |
+| 4 | Outcome roll | automatic |  | Result shown | The spirit comes but cannot give an object, so it leaves a money gift instead. Amount (gm_RandomMod(0x400) + 1000) << 5. | `outcome = 1` | `cm_RequestMoveCredits` `io_AppendText` `d3snd_PlaySoundEffect` | `d2_RunSeanceItemsDialog.c:126` |
+| 5 | Result shown | right-click |  | Result shown | The player dismisses the result with the right mouse button. | `close_requested = 1` |  | `d2_RunSeanceItemsDialog.c:141` |
+| 6 | Result shown | frame | `close_requested && script_running` | Closed | The close request takes effect: the form is removed and the crypt scene script started by the incantation is told to exit. |  | `d2_DestroyForm` `evt_RequestScriptExit` | `d2_RunSeanceItemsDialog.c:145` |
+| 7 | Result shown | frame | `close_requested` | Closed | The close request takes effect and the form is removed. No crypt script was started, so there is nothing to stop. |  | `d2_DestroyForm` | `d2_RunSeanceItemsDialog.c:145` |
+| 8 | Result shown | frame |  | Result shown | Nothing was decided in this frame, so the dialog stays open. |  |  | `d2_RunSeanceItemsDialog.c:144` |
 
 ## Events
 

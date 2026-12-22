@@ -51,15 +51,15 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | enqueue |  | Check connection and slot | Game code hands in a filled command packet. |  |  | `cm_EnqueueClientPacket.c:32` |
-| 1 | Check connection and slot | automatic | `closed` | Rejected, returns -1 | The connection is already lost, so no further requests are accepted. | `ret = -1` |  | `cm_EnqueueClientPacket.c:33` |
-| 2 | Check connection and slot | automatic | `slot_busy` | Rejected, returns -1 | The place this request would take still holds an older packet that has not left yet. The ring of 0x8000 places has wrapped onto unsent data. Also cm_EnqueueClientPacket.c:43 for a slot still in the outgoing list. | `ret = -1` |  | `cm_EnqueueClientPacket.c:39` |
-| 3 | Check connection and slot | automatic |  | Stored in ring slot | The request gets the next command number, and its handle is marked pending so the caller can wait for the outcome. | `tick++`<br>`ret = tick & 0x7fff`<br>`last_sync = is_sync ? tick : last_sync` | `ahm_GetCommandPayloadSize` | `cm_EnqueueClientPacket.c:46` |
-| 4 | Stored in ring slot | automatic | `staged_len != 0` | Queued with fragment chain | An attachment was staged before this call. It is cut into pieces and sent right behind the request. | `tick += (staged_len + 0x7f) / 0x80` | `cm_FlushPendingDataPackets` | `cm_EnqueueClientPacket.c:72` |
-| 5 | Stored in ring slot | automatic |  | Queued | A request without attachment is complete as it is. |  |  | `cm_EnqueueClientPacket.c:74` |
-| 6 | Rejected, returns -1 | return |  | Idle | The caller is told the request was refused. |  |  | `cm_EnqueueClientPacket.c:33` |
-| 7 | Queued | return |  | Idle | The caller receives the handle of the request. |  |  | `cm_EnqueueClientPacket.c:74` |
-| 8 | Queued with fragment chain | return |  | Idle | The caller receives the handle. The pieces of the attachment have handles of their own. |  |  | `cm_EnqueueClientPacket.c:74` |
+| 0 | Idle | enqueue |  | Check connection and slot | Game code hands in a filled command packet. |  |  | `cm_EnqueueClientPacket.c:33` |
+| 1 | Check connection and slot | automatic | `closed` | Rejected, returns -1 | The connection is already lost, so no further requests are accepted. | `ret = -1` |  | `cm_EnqueueClientPacket.c:34` |
+| 2 | Check connection and slot | automatic | `slot_busy` | Rejected, returns -1 | The place this request would take still holds an older packet that has not left yet. The ring of 0x8000 places has wrapped onto unsent data. Also cm_EnqueueClientPacket.c:44 for a slot still in the outgoing list. | `ret = -1` |  | `cm_EnqueueClientPacket.c:40` |
+| 3 | Check connection and slot | automatic |  | Stored in ring slot | The request gets the next command number, and its handle is marked pending so the caller can wait for the outcome. | `tick++`<br>`ret = tick & 0x7fff`<br>`last_sync = is_sync ? tick : last_sync` | `ahm_GetCommandPayloadSize` | `cm_EnqueueClientPacket.c:47` |
+| 4 | Stored in ring slot | automatic | `staged_len != 0` | Queued with fragment chain | An attachment was staged before this call. It is cut into pieces and sent right behind the request. | `tick += (staged_len + 0x7f) / 0x80` | `cm_FlushPendingDataPackets` | `cm_EnqueueClientPacket.c:73` |
+| 5 | Stored in ring slot | automatic |  | Queued | A request without attachment is complete as it is. |  |  | `cm_EnqueueClientPacket.c:75` |
+| 6 | Rejected, returns -1 | return |  | Idle | The caller is told the request was refused. |  |  | `cm_EnqueueClientPacket.c:34` |
+| 7 | Queued | return |  | Idle | The caller receives the handle of the request. |  |  | `cm_EnqueueClientPacket.c:75` |
+| 8 | Queued with fragment chain | return |  | Idle | The caller receives the handle. The pieces of the attachment have handles of their own. |  |  | `cm_EnqueueClientPacket.c:75` |
 
 ## Events
 

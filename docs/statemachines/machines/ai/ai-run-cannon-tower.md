@@ -40,8 +40,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | run | `o1_kind == 4 && o2_kind == 4 && both_exist && fired` | Volley fired | The character bombards a building with the cannon of its tower. ai_FireCannonVolley reports that the volley was fired. | `ret = 0x42`<br>returns `0x42` | `gm_ResolveEntityById` `ai_FireCannonVolley` | `ai_RunCannonTower.c:24` |
-| 1 | any state | run |  | Rejected | Tower or target missing, or the tower could not fire. | `ret = 0`<br>returns `0` |  | `ai_RunCannonTower.c:13` |
+| 0 | any state | run | `o1_kind == 4 && o2_kind == 4 && both_exist && fired` | Volley fired | The character bombards a building with the cannon of its tower. ai_FireCannonVolley reports that the volley was fired. | `ret = 0x42`<br>returns `0x42` | `gm_ResolveEntityById` `ai_FireCannonVolley` | `ai_RunCannonTower.c:25` |
+| 1 | any state | run |  | Rejected | Tower or target missing, or the tower could not fire. | `ret = 0`<br>returns `0` |  | `ai_RunCannonTower.c:14` |
 
 ## Events
 
@@ -68,4 +68,4 @@ stateDiagram-v2
 ## Notes
 
 - Order record kinds seen in this slice (first byte of the 0x18 byte record): 1 special object owned, 2 goods type and amount, 4 building id, 7 person id, 8 pending action, 0x0a office application, 0x0e study choice, 0x10 privilege or office action, 0x12 money amount, 0x13 goods offer, 0x14 credit terms, 0x17 training choice. The names are inferred from how the run routines use the fields.
-- ai_FireCannonVolley is called with the tower only; the resolved target is not passed on (ai_RunCannonTower.c:24).
+- ai_FireCannonVolley is called with the tower only; the resolved target is not passed on (ai_RunCannonTower.c:25).

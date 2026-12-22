@@ -48,13 +48,13 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Created | start |  | No fog script | A necromancer tower gets its fog keeper, but no fog is visible yet. action_state = 0. Nothing else is set up. |  |  | `he_StartNecromancerFog.c:5` |
-| 1 | No fog script | step | `!valid` | Freed | The tower or the necromancer action that owns the fog is gone before any fog was shown. The keeper ends. |  | `he_StartHandlungSearch` `gm_StartFilteredEntitySearch` `evt_FindScriptById` `he_FreeAction` | `he_UpdateNecromancerFog.c:38` |
-| 2 | No fog script | step | `load_ok` | Fog script running | Tags the script with 'sPgf' and the building id, starts it 500 units above the building position and stores its id in +0xb0. |  | `he_StartHandlungSearch` `gm_StartFilteredEntitySearch` `evt_FindScriptById` `evt_LoadGfxScript` `d3_SelectSceneContext` `d3_TransformPoint` `evt_CallScriptFunction` | `he_UpdateNecromancerFog.c:71` |
-| 3 | No fog script | step |  | No fog script | The fog script could not be loaded this time. The keeper tries again on its next call. |  |  | `he_UpdateNecromancerFog.c:60` |
-| 4 | Fog script running | step | `!valid` | Freed | The tower or the owning necromancer action is gone, so the fog is switched off and the keeper ends. |  | `he_StartHandlungSearch` `gm_StartFilteredEntitySearch` `evt_FindScriptById` `d3_SelectSceneContext` `evt_RequestScriptExit` `he_FreeAction` | `he_UpdateNecromancerFog.c:38` |
-| 5 | Fog script running | step | `script_alive` | Fog script running | The fog is still drifting over the tower. Nothing to do. |  |  | `he_UpdateNecromancerFog.c:45` |
-| 6 | Fog script running | step | `load_ok` | Fog script running | Script lost: a new one is loaded in the same call. |  | `he_StartHandlungSearch` `gm_StartFilteredEntitySearch` `evt_FindScriptById` `evt_LoadGfxScript` `d3_SelectSceneContext` `d3_TransformPoint` `evt_CallScriptFunction` | `he_UpdateNecromancerFog.c:71` |
-| 7 | Fog script running | step |  | No fog script | The fog script vanished and could not be reloaded. The keeper tries again on its next call. |  |  | `he_UpdateNecromancerFog.c:60` |
+| 1 | No fog script | step | `!valid` | Freed | The tower or the necromancer action that owns the fog is gone before any fog was shown. The keeper ends. |  | `he_StartHandlungSearch` `gm_StartFilteredEntitySearch` `evt_FindScriptById` `he_FreeAction` | `he_UpdateNecromancerFog.c:39` |
+| 2 | No fog script | step | `load_ok` | Fog script running | Tags the script with 'sPgf' and the building id, starts it 500 units above the building position and stores its id in +0xb0. |  | `he_StartHandlungSearch` `gm_StartFilteredEntitySearch` `evt_FindScriptById` `evt_LoadGfxScript` `d3_SelectSceneContext` `d3_TransformPoint` `evt_CallScriptFunction` | `he_UpdateNecromancerFog.c:72` |
+| 3 | No fog script | step |  | No fog script | The fog script could not be loaded this time. The keeper tries again on its next call. |  |  | `he_UpdateNecromancerFog.c:61` |
+| 4 | Fog script running | step | `!valid` | Freed | The tower or the owning necromancer action is gone, so the fog is switched off and the keeper ends. |  | `he_StartHandlungSearch` `gm_StartFilteredEntitySearch` `evt_FindScriptById` `d3_SelectSceneContext` `evt_RequestScriptExit` `he_FreeAction` | `he_UpdateNecromancerFog.c:39` |
+| 5 | Fog script running | step | `script_alive` | Fog script running | The fog is still drifting over the tower. Nothing to do. |  |  | `he_UpdateNecromancerFog.c:46` |
+| 6 | Fog script running | step | `load_ok` | Fog script running | Script lost: a new one is loaded in the same call. |  | `he_StartHandlungSearch` `gm_StartFilteredEntitySearch` `evt_FindScriptById` `evt_LoadGfxScript` `d3_SelectSceneContext` `d3_TransformPoint` `evt_CallScriptFunction` | `he_UpdateNecromancerFog.c:72` |
+| 7 | Fog script running | step |  | No fog script | The fog script vanished and could not be reloaded. The keeper tries again on its next call. |  |  | `he_UpdateNecromancerFog.c:61` |
 
 ## Events
 
@@ -84,4 +84,4 @@ stateDiagram-v2
 - action_state is written once (0) and never read by this handler; the working state is the script id in +0xb0.
 - When the stored id resolves to a script with a different tag or owner, +0xb0 is reset to -1 before reloading. When the id does not resolve at all, +0xb0 keeps the stale id until a load succeeds.
 - The source file carries an ADDRESS annotation for GOLDDETL only; functions.tsv lists GOLDTL 0x0057ae50 as RELOC.
-- Registered in he_RegisterFriedhofHandlers.c:48.
+- Registered in he_RegisterFriedhofHandlers.c:49.

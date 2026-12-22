@@ -52,17 +52,17 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter |  | Rebuild the grid | The player picked an office building in the chamber overview. The card grid frame is loaded and centered. |  | `d2_LoadForm` `d2_CenterDialogWindows` | `d2_RunAmtCandidatesDialog.c:76` |
-| 1 | Rebuild the grid | automatic | `!((office > 0 && office < 7) \|\| office == 8 \|\| office == 7)` | Returned | The office group number is not one the game knows (1 to 8). Nothing is shown. |  |  | `d2_RunAmtCandidatesDialog.c:117` |
-| 2 | Rebuild the grid | automatic | `candidate_count == 0` | Returned | Nobody holds or applies for an office in this group. Nothing is shown. |  |  | `d2_RunAmtCandidatesDialog.c:120` |
-| 3 | Rebuild the grid | automatic |  | Grid shown | The cards are filled with the current holders and candidates and their status lines. | `refresh = 0` | `d2_ClearWindowChildren` `amt_FindOfficeSlotsByKind` `amt_CollectOfficeGroup7` `he_StartHandlungSearch` `gm_GetEntityHealth` `d2_DrawOfficeCandidateGrid` `d2_DrawPersonCardGrid` | `d2_RunAmtCandidatesDialog.c:222` |
-| 4 | Grid shown | right-hold | `!has_selection && candidate_valid` | Rebuild the grid | The player holds the right button on a card. The grid is redrawn to show how that person stands towards the others. | `has_selection = 1`<br>`refresh = 1` |  | `d2_RunAmtCandidatesDialog.c:238` |
-| 5 | Grid shown | right-release | `has_selection` | Rebuild the grid | The player lets go of the right button. The grid switches back to the player's own point of view. | `has_selection = 0`<br>`refresh = 1` |  | `d2_RunAmtCandidatesDialog.c:252` |
-| 6 | Grid shown | info-click |  | Office info dialog | The player clicks a card's info element. The grid is hidden and the office info dialog for that seat opens. |  | `d2_SetFormVisibility` `d2_ShowAmtInfo` | `d2_RunAmtCandidatesDialog.c:266` |
-| 7 | Office info dialog | info-closed |  | Rebuild the grid | The office info dialog closed. The grid is shown again and refreshed. | `refresh = 1` | `d2_SetFormVisibility` | `d2_RunAmtCandidatesDialog.c:277` |
-| 8 | Grid shown | other-click |  | Rebuild the grid | The player clicked something else in the grid. The grid is refreshed. | `refresh = 1` |  | `d2_RunAmtCandidatesDialog.c:277` |
-| 9 | Grid shown | right-click |  | Grid shown | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `d2_RunAmtCandidatesDialog.c:224` |
-| 10 | Grid shown | automatic | `close_requested` | Returned | The card grid is removed and the chamber overview comes back. |  | `d2_DestroyForm` | `d2_RunAmtCandidatesDialog.c:281` |
+| 0 | Not running | enter |  | Rebuild the grid | The player picked an office building in the chamber overview. The card grid frame is loaded and centered. |  | `d2_LoadForm` `d2_CenterDialogWindows` | `d2_RunAmtCandidatesDialog.c:77` |
+| 1 | Rebuild the grid | automatic | `!((office > 0 && office < 7) \|\| office == 8 \|\| office == 7)` | Returned | The office group number is not one the game knows (1 to 8). Nothing is shown. |  |  | `d2_RunAmtCandidatesDialog.c:118` |
+| 2 | Rebuild the grid | automatic | `candidate_count == 0` | Returned | Nobody holds or applies for an office in this group. Nothing is shown. |  |  | `d2_RunAmtCandidatesDialog.c:121` |
+| 3 | Rebuild the grid | automatic |  | Grid shown | The cards are filled with the current holders and candidates and their status lines. | `refresh = 0` | `d2_ClearWindowChildren` `amt_FindOfficeSlotsByKind` `amt_CollectOfficeGroup7` `he_StartHandlungSearch` `gm_GetEntityHealth` `d2_DrawOfficeCandidateGrid` `d2_DrawPersonCardGrid` | `d2_RunAmtCandidatesDialog.c:223` |
+| 4 | Grid shown | right-hold | `!has_selection && candidate_valid` | Rebuild the grid | The player holds the right button on a card. The grid is redrawn to show how that person stands towards the others. | `has_selection = 1`<br>`refresh = 1` |  | `d2_RunAmtCandidatesDialog.c:239` |
+| 5 | Grid shown | right-release | `has_selection` | Rebuild the grid | The player lets go of the right button. The grid switches back to the player's own point of view. | `has_selection = 0`<br>`refresh = 1` |  | `d2_RunAmtCandidatesDialog.c:253` |
+| 6 | Grid shown | info-click |  | Office info dialog | The player clicks a card's info element. The grid is hidden and the office info dialog for that seat opens. |  | `d2_SetFormVisibility` `d2_ShowAmtInfo` | `d2_RunAmtCandidatesDialog.c:267` |
+| 7 | Office info dialog | info-closed |  | Rebuild the grid | The office info dialog closed. The grid is shown again and refreshed. | `refresh = 1` | `d2_SetFormVisibility` | `d2_RunAmtCandidatesDialog.c:278` |
+| 8 | Grid shown | other-click |  | Rebuild the grid | The player clicked something else in the grid. The grid is refreshed. | `refresh = 1` |  | `d2_RunAmtCandidatesDialog.c:278` |
+| 9 | Grid shown | right-click |  | Grid shown | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `d2_RunAmtCandidatesDialog.c:225` |
+| 10 | Grid shown | automatic | `close_requested` | Returned | The card grid is removed and the chamber overview comes back. |  | `d2_DestroyForm` | `d2_RunAmtCandidatesDialog.c:282` |
 
 ## Events
 

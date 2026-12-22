@@ -74,4 +74,4 @@ stateDiagram-v2
 
 - GOLDTL 0x00550be0 and GOLDDETL 0x00537010 are RELOC. There is no GOLD row in functions.tsv.
 - A state of -1 is not handled: the handler returns and the record stays allocated.
-- he_InitAction0x56 sets +0x52 to now + 24 hours (he_InitAction0x56.c:10). The handler does not rearm +0x52 while counting down, so the remaining calls follow on the next passes.
+- he_InitAction0x56 sets +0x52 to now + 24 hours (he_InitAction0x56.c:11). The handler does not rearm +0x52 while counting down, so the remaining calls follow on the next passes.

@@ -4,7 +4,7 @@ Generated from [`data/actions/he-run-spy-killer-check.json`](../../data/actions/
 
 [Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md) / [Assassin action (kind 0x99)](action-assassin.md)
 
-Helper of the assassin action state 7 (he_RunAssassinAction.c:272). Each call counts one attempt in f_c4 of the assassin action, up to 0x14. Within 1850 units of the spy the two skill sums are compared and a win cancels the Spionage action; farther away the assassin is redirected to the spy's current target building.
+Helper of the assassin action state 7 (he_RunAssassinAction.c:275). Each call counts one attempt in f_c4 of the assassin action, up to 0x14. Within 1850 units of the spy the two skill sums are compared and a win cancels the Spionage action; farther away the assassin is redirected to the spy's current target building.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/he-run-spy-killer-check)
 
@@ -44,12 +44,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Hunting | check | `!spy_action` | Hunting | No spy is working against the hunted house, so the assassin has nobody to chase. | `ret = -1` |  | `he_RunSpyKillerCheck.c:44` |
-| 1 | Hunting | check | `attempts >= 20` | Attempts used up | The assassin has checked 0x14 times without catching the spy and gives up. | `ret = -1` |  | `he_RunSpyKillerCheck.c:45` |
-| 2 | Hunting | check | `!spy_visible` | Hunting | The spy is not present in the 3D scene right now; the attempt is used up without effect. | `attempts++`<br>`ret = -1` |  | `he_RunSpyKillerCheck.c:48` |
-| 3 | Hunting | check | `near && assassin_wins` | Spy caught | The assassin is next to the spy and wins the skill comparison: the spy's job is cancelled and both houses are told (texts 0x4028 and 0x4029). | `attempts++`<br>`ret = 1` | `gm_GetEntitySkill` `cm_SendSetHE` `he_PostEntityMessage` | `he_RunSpyKillerCheck.c:68` |
-| 4 | Hunting | check | `near` | Hunting | Lost the comparison: nothing happens. | `attempts++`<br>`ret = -1` | `gm_GetEntitySkill` | `he_RunSpyKillerCheck.c:67` |
-| 5 | Hunting | check |  | Hunting | Too far: if the spy's target (Spionage f_b4) differs from the assassin's f_ac, the assassin is sent there. | `attempts++`<br>`ret = 0` | `cm_SendCancelCharacterActions` `ch_StartMovement` | `he_RunSpyKillerCheck.c:77` |
+| 0 | Hunting | check | `!spy_action` | Hunting | No spy is working against the hunted house, so the assassin has nobody to chase. | `ret = -1` |  | `he_RunSpyKillerCheck.c:45` |
+| 1 | Hunting | check | `attempts >= 20` | Attempts used up | The assassin has checked 0x14 times without catching the spy and gives up. | `ret = -1` |  | `he_RunSpyKillerCheck.c:46` |
+| 2 | Hunting | check | `!spy_visible` | Hunting | The spy is not present in the 3D scene right now; the attempt is used up without effect. | `attempts++`<br>`ret = -1` |  | `he_RunSpyKillerCheck.c:49` |
+| 3 | Hunting | check | `near && assassin_wins` | Spy caught | The assassin is next to the spy and wins the skill comparison: the spy's job is cancelled and both houses are told (texts 0x4028 and 0x4029). | `attempts++`<br>`ret = 1` | `gm_GetEntitySkill` `cm_SendSetHE` `he_PostEntityMessage` | `he_RunSpyKillerCheck.c:69` |
+| 4 | Hunting | check | `near` | Hunting | Lost the comparison: nothing happens. | `attempts++`<br>`ret = -1` | `gm_GetEntitySkill` | `he_RunSpyKillerCheck.c:68` |
+| 5 | Hunting | check |  | Hunting | Too far: if the spy's target (Spionage f_b4) differs from the assassin's f_ac, the assassin is sent there. | `attempts++`<br>`ret = 0` | `cm_SendCancelCharacterActions` `ch_StartMovement` | `he_RunSpyKillerCheck.c:78` |
 
 ## Events
 
@@ -77,5 +77,5 @@ stateDiagram-v2
 ## Notes
 
 - The caller treats 0 as keep hunting (state 7 again) and both 1 and -1 as go to assassin state 6.
-- The caller passes f_c4 of the assassin action as the house filter of he_StartHandlungSearch and this function increments the same field as its attempt counter (he_RunAssassinAction.c:271, he_RunSpyKillerCheck.c:46).
+- The caller passes f_c4 of the assassin action as the house filter of he_StartHandlungSearch and this function increments the same field as its attempt counter (he_RunAssassinAction.c:274, he_RunSpyKillerCheck.c:47).
 - After a catch the caller leaves state 7, so the final state stands for the end of the hunt, not for a stored value.

@@ -36,10 +36,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Day running | tick | `(last_hour < 23 && hour < 23) \|\| endless` | Day running | The synchronised game time gains (speed * 0.00625 + 0.5) * gm_BaseGameSpeedStep seconds, split into hours, minutes and seconds. |  | `gm_AddTime` | `gm_AdvanceGameClock.c:25` |
-| 1 | Day running | tick |  | Held at hour 23 | The current or the previous hour is 23, so no more time is added today. |  |  | `gm_AdvanceGameClock.c:21` |
-| 2 | Held at hour 23 | tick | `(last_hour < 23 && hour < 23) \|\| endless` | Day running | A new day has begun and both hour values are below 23 again, so the clock runs. |  | `gm_AddTime` | `gm_AdvanceGameClock.c:25` |
-| 3 | Held at hour 23 | tick |  | Held at hour 23 | Still the end of the day. Nothing is added. |  |  | `gm_AdvanceGameClock.c:21` |
+| 0 | Day running | tick | `(last_hour < 23 && hour < 23) \|\| endless` | Day running | The synchronised game time gains (speed * 0.00625 + 0.5) * gm_BaseGameSpeedStep seconds, split into hours, minutes and seconds. |  | `gm_AddTime` | `gm_AdvanceGameClock.c:24` |
+| 1 | Day running | tick |  | Held at hour 23 | The current or the previous hour is 23, so no more time is added today. |  |  | `gm_AdvanceGameClock.c:20` |
+| 2 | Held at hour 23 | tick | `(last_hour < 23 && hour < 23) \|\| endless` | Day running | A new day has begun and both hour values are below 23 again, so the clock runs. |  | `gm_AddTime` | `gm_AdvanceGameClock.c:24` |
+| 3 | Held at hour 23 | tick |  | Held at hour 23 | Still the end of the day. Nothing is added. |  |  | `gm_AdvanceGameClock.c:20` |
 
 ## Events
 
@@ -66,4 +66,4 @@ stateDiagram-v2
 
 - The function has no state of its own. The two states are the two outcomes of its test on the hour globals.
 - The file lists only the GoldDETL address; functions.tsv has GoldTL 0x00538060 and Gold 0x005315f0 with status RELOC.
-- gm_LastGameTimeHour has three writers in GoldTL (rebrew binary xrefs): cm_ExSysMessage case 3, the host's set-time message, which pauses this callback, overwrites gm_GameTime from the packet and copies it into the snapshot at 0x007e1f70 (0x004c966d, command.c:5686-5705); ls_LoadSavegame (0x00521aa6) and ls_WaitAndLoadNetSave (0x00525cc9). The local clock therefore stops at hour 23 until the host sends a time from a new day.
+- gm_LastGameTimeHour has three writers in GoldTL (rebrew binary xrefs): cm_ExSysMessage case 3, the host's set-time message, which pauses this callback, overwrites gm_GameTime from the packet and copies it into the snapshot at 0x007e1f70 (0x004c966d, command.c:5695-5707); ls_LoadSavegame (0x00521aa6) and ls_WaitAndLoadNetSave (0x00525cc9). The local clock therefore stops at hour 23 until the host sends a time from a new day.

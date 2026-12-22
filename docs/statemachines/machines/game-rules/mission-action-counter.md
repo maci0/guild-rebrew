@@ -42,14 +42,14 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No deed counted | deed | `!has_mission` | No deed counted | The character has no mission (free play or an AI character). | `ret = 0` |  | `gm_IncrementMissionActionCount.c:21` |
-| 1 | No deed counted | deed | `(kind == 0xb \|\| kind == 0x13 \|\| kind == 0x17 \|\| kind == 0x1c \|\| kind == 0x28) && mission_kind == kind` | Deeds counted | The first deed of the kind the mission asks for is counted. | `count++`<br>`ret = 1` |  | `gm_IncrementMissionActionCount.c:31` |
-| 2 | No deed counted | deed | `kind == 0xb \|\| kind == 0x13 \|\| kind == 0x17 \|\| kind == 0x1c \|\| kind == 0x28` | No deed counted | A counting deed, but the mission asks for something else. | `ret = 1` |  | `gm_IncrementMissionActionCount.c:33` |
-| 3 | No deed counted | deed |  | No deed counted | All other mission kinds are state checks, not counters. | `ret = 0` |  | `gm_IncrementMissionActionCount.c:59` |
-| 4 | Deeds counted | deed | `!has_mission` | Deeds counted | The character has no mission (free play or an AI character). | `ret = 0` |  | `gm_IncrementMissionActionCount.c:21` |
-| 5 | Deeds counted | deed | `(kind == 0xb \|\| kind == 0x13 \|\| kind == 0x17 \|\| kind == 0x1c \|\| kind == 0x28) && mission_kind == kind` | Deeds counted | The deed is the one the mission asks for and is counted. | `count++`<br>`ret = 1` |  | `gm_IncrementMissionActionCount.c:31` |
-| 6 | Deeds counted | deed | `kind == 0xb \|\| kind == 0x13 \|\| kind == 0x17 \|\| kind == 0x1c \|\| kind == 0x28` | Deeds counted | A counting deed, but the mission asks for something else. | `ret = 1` |  | `gm_IncrementMissionActionCount.c:33` |
-| 7 | Deeds counted | deed |  | Deeds counted | All other mission kinds are state checks, not counters. | `ret = 0` |  | `gm_IncrementMissionActionCount.c:59` |
+| 0 | No deed counted | deed | `!has_mission` | No deed counted | The character has no mission (free play or an AI character). | `ret = 0` |  | `gm_IncrementMissionActionCount.c:22` |
+| 1 | No deed counted | deed | `(kind == 0xb \|\| kind == 0x13 \|\| kind == 0x17 \|\| kind == 0x1c \|\| kind == 0x28) && mission_kind == kind` | Deeds counted | The first deed of the kind the mission asks for is counted. | `count++`<br>`ret = 1` |  | `gm_IncrementMissionActionCount.c:32` |
+| 2 | No deed counted | deed | `kind == 0xb \|\| kind == 0x13 \|\| kind == 0x17 \|\| kind == 0x1c \|\| kind == 0x28` | No deed counted | A counting deed, but the mission asks for something else. | `ret = 1` |  | `gm_IncrementMissionActionCount.c:34` |
+| 3 | No deed counted | deed |  | No deed counted | All other mission kinds are state checks, not counters. | `ret = 0` |  | `gm_IncrementMissionActionCount.c:60` |
+| 4 | Deeds counted | deed | `!has_mission` | Deeds counted | The character has no mission (free play or an AI character). | `ret = 0` |  | `gm_IncrementMissionActionCount.c:22` |
+| 5 | Deeds counted | deed | `(kind == 0xb \|\| kind == 0x13 \|\| kind == 0x17 \|\| kind == 0x1c \|\| kind == 0x28) && mission_kind == kind` | Deeds counted | The deed is the one the mission asks for and is counted. | `count++`<br>`ret = 1` |  | `gm_IncrementMissionActionCount.c:32` |
+| 6 | Deeds counted | deed | `kind == 0xb \|\| kind == 0x13 \|\| kind == 0x17 \|\| kind == 0x1c \|\| kind == 0x28` | Deeds counted | A counting deed, but the mission asks for something else. | `ret = 1` |  | `gm_IncrementMissionActionCount.c:34` |
+| 7 | Deeds counted | deed |  | Deeds counted | All other mission kinds are state checks, not counters. | `ret = 0` |  | `gm_IncrementMissionActionCount.c:60` |
 
 ## Events
 

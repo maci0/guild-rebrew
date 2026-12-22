@@ -74,8 +74,8 @@ stateDiagram-v2
 | 10 | Compare price | automatic | `budget >= price` | Purchase order written (0x10) | The house is affordable: the purchase order with the building id is written and 0x10 returned. | `msg_kind = 4`<br>`ret = 0x10` |  | `0x00497c52` |
 | 11 | Compare price | automatic | `budget < price && loan_ok` | Loan requested | The missing share of the price is below 25% minus half the relative amount by which the price exceeds the building's value, so the more overpriced the house, the less may be borrowed. The shortfall goes to the loan method (code 0x10) and its result is returned. | `msg_kind = 18` | `gm_CalculateGebaeudeValue` `ai_StartKreditNehmen` | `0x00497cf3` |
 | 12 | Compare price | automatic | `budget < price && !loan_ok` | Rejected (0) | Too much money is missing, so the method returns 0 without trying further buildings. |  | `gm_CalculateGebaeudeValue` | `0x00497ccc` |
-| 13 | Purchase order written (0x10) | run | `msg_kind == 4 && offer_found` | Bought | The sale offer for the ordered building is still there, so the building is bought at the offered price. | `run_ret = 0x10` | `he_StartHandlungSearch` `gm_BuyBuilding` | `ai_wohnsitz_kaufen.c:264` |
-| 14 | Purchase order written (0x10) | run | `msg_kind != 4 \|\| !offer_found` | Rejected (0) | The order is not a purchase or the offer has gone, so nothing is bought. | `run_ret = 0` |  | `ai_wohnsitz_kaufen.c:262` |
+| 13 | Purchase order written (0x10) | run | `msg_kind == 4 && offer_found` | Bought | The sale offer for the ordered building is still there, so the building is bought at the offered price. | `run_ret = 0x10` | `he_StartHandlungSearch` `gm_BuyBuilding` | `ai_wohnsitz_kaufen.c:213` |
+| 14 | Purchase order written (0x10) | run | `msg_kind != 4 \|\| !offer_found` | Rejected (0) | The order is not a purchase or the offer has gone, so nothing is bought. | `run_ret = 0` |  | `ai_wohnsitz_kaufen.c:211` |
 
 ## Events
 
@@ -105,7 +105,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_StartWohnsitzKaufen` | native disassembly | NEAR_MATCHING | GOLDTL `0x00497990` | [`ai_wohnsitz_kaufen.c`](../../../../src/Develop/DieGildeAddOn/game/ai_wohnsitz_kaufen.c) |
+| `ai_StartWohnsitzKaufen` | native disassembly | RELOC | GOLDTL `0x00497990` | [`ai_wohnsitz_kaufen.c`](../../../../src/Develop/DieGildeAddOn/game/ai_wohnsitz_kaufen.c) |
 | `ai_RunWohnsitzKaufen` | C source | RELOC | GOLDTL `0x00497e60` | [`ai_wohnsitz_kaufen.c`](../../../../src/Develop/DieGildeAddOn/game/ai_wohnsitz_kaufen.c) |
 
 ## Notes

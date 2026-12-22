@@ -44,8 +44,8 @@ stateDiagram-v2
 | 1 | No form | show | `!on_screen` | No form | The unit has no screen rectangle, so no popup appears. |  |  | `d2_ShowCombatCommandForm.c:19` |
 | 2 | Form shown | show | `on_screen` | Form shown | The old popup is destroyed and a new one is loaded next to the unit, so it follows the newly chosen unit. | `form_id = 1` | `d2_DestroyForm` `d3_GetObjectScreenRect` `d2_LoadForm` | `d2_ShowCombatCommandForm.c:14` |
 | 3 | Form shown | show | `!on_screen` | No form | The old popup is destroyed and, because the unit is not on screen, none replaces it. | `form_id = -1` | `d2_DestroyForm` | `d2_ShowCombatCommandForm.c:14` |
-| 4 | Form shown | destroy |  | No form | The popup is destroyed and the id reset. | `form_id = -1` | `d2_DestroyForm` | `d2_DestroyHudForm.c:21` |
-| 5 | No form | destroy |  | No form | Nothing to destroy. |  |  | `d2_DestroyHudForm.c:21` |
+| 4 | Form shown | destroy |  | No form | The popup is destroyed and the id reset. | `form_id = -1` | `d2_DestroyForm` | `d2_DestroyHudForm.c:22` |
+| 5 | No form | destroy |  | No form | Nothing to destroy. |  |  | `d2_DestroyHudForm.c:22` |
 
 ## Events
 

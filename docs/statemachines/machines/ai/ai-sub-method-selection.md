@@ -45,15 +45,15 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not searching | call | `caller_active` | Answer returned | The caller is itself in the middle of being asked: refuse, otherwise two methods could ask each other forever. | `ret = 0`<br>returns `0` | `ai_IsMethodActive` | `ai_SelectBestMethod.c:44` |
-| 1 | Not searching | call |  | Asking the other methods | The search starts with empty bests. | `mask = mask == 0 ? 1 : mask`<br>`index = 0`<br>`best1 = -1000000`<br>`best2 = -1000000`<br>`res1 = 0`<br>`res2 = 0` |  | `ai_SelectBestMethod.c:47` |
-| 2 | Asking the other methods | next | `index < 73 && !usable` | Asking the other methods | Unregistered, already stored or currently active methods are not asked. | `index++` | `ai_IsMethodActive` | `ai_SelectBestMethod.c:52` |
-| 3 | Asking the other methods | next | `index < 73 && s1 < best1 && s2 < best2` | Asking the other methods | The helper scores below both bests; it is popped without being asked for a plan. | `index++` | `ai_PushActiveMethod` `ai_PopActiveMethod` | `ai_SelectBestMethod.c:62` |
-| 4 | Asking the other methods | next | `index < 73 && plan == 0` | Asking the other methods | The helper cannot satisfy the need. | `index++` | `ai_PushActiveMethod` `ai_PopActiveMethod` | `ai_SelectBestMethod.c:66` |
-| 5 | Asking the other methods | next | `index < 73` | Asking the other methods | The helper can satisfy the need and is remembered as best in one or both channels. | `res1 = s1 >= best1 ? plan : res1`<br>`res2 = s2 >= best2 ? plan : res2`<br>`best1 = max(best1, s1)`<br>`best2 = max(best2, s2)`<br>`index++` | `ai_PushActiveMethod` `ai_PopActiveMethod` | `ai_SelectBestMethod.c:67` |
-| 6 | Asking the other methods | finish | `best1 != 0 && best1 >= best2` | Answer returned | The first channel has a real winner; its plan is handed back. | `ret = res1`<br>returns `res1` |  | `ai_SelectBestMethod.c:84` |
-| 7 | Asking the other methods | finish |  | Answer returned | Otherwise the best of the second channel is handed back, or 0. | `ret = res2`<br>returns `res2` |  | `ai_SelectBestMethod.c:89` |
-| 8 | Answer returned | next |  | Not searching | The caller copies the records and returns to its own caller. |  |  | `ai_SelectBestMethod.c:91` |
+| 0 | Not searching | call | `caller_active` | Answer returned | The caller is itself in the middle of being asked: refuse, otherwise two methods could ask each other forever. | `ret = 0`<br>returns `0` | `ai_IsMethodActive` | `ai_SelectBestMethod.c:45` |
+| 1 | Not searching | call |  | Asking the other methods | The search starts with empty bests. | `mask = mask == 0 ? 1 : mask`<br>`index = 0`<br>`best1 = -1000000`<br>`best2 = -1000000`<br>`res1 = 0`<br>`res2 = 0` |  | `ai_SelectBestMethod.c:48` |
+| 2 | Asking the other methods | next | `index < 73 && !usable` | Asking the other methods | Unregistered, already stored or currently active methods are not asked. | `index++` | `ai_IsMethodActive` | `ai_SelectBestMethod.c:53` |
+| 3 | Asking the other methods | next | `index < 73 && s1 < best1 && s2 < best2` | Asking the other methods | The helper scores below both bests; it is popped without being asked for a plan. | `index++` | `ai_PushActiveMethod` `ai_PopActiveMethod` | `ai_SelectBestMethod.c:63` |
+| 4 | Asking the other methods | next | `index < 73 && plan == 0` | Asking the other methods | The helper cannot satisfy the need. | `index++` | `ai_PushActiveMethod` `ai_PopActiveMethod` | `ai_SelectBestMethod.c:67` |
+| 5 | Asking the other methods | next | `index < 73` | Asking the other methods | The helper can satisfy the need and is remembered as best in one or both channels. | `res1 = s1 >= best1 ? plan : res1`<br>`res2 = s2 >= best2 ? plan : res2`<br>`best1 = max(best1, s1)`<br>`best2 = max(best2, s2)`<br>`index++` | `ai_PushActiveMethod` `ai_PopActiveMethod` | `ai_SelectBestMethod.c:68` |
+| 6 | Asking the other methods | finish | `best1 != 0 && best1 >= best2` | Answer returned | The first channel has a real winner; its plan is handed back. | `ret = res1`<br>returns `res1` |  | `ai_SelectBestMethod.c:85` |
+| 7 | Asking the other methods | finish |  | Answer returned | Otherwise the best of the second channel is handed back, or 0. | `ret = res2`<br>returns `res2` |  | `ai_SelectBestMethod.c:90` |
+| 8 | Answer returned | next |  | Not searching | The caller copies the records and returns to its own caller. |  |  | `ai_SelectBestMethod.c:92` |
 
 ## Events
 
@@ -96,6 +96,6 @@ stateDiagram-v2
 
 ## Notes
 
-- If a method has no score routine, s1 and s2 keep the values of the previous iteration (ai_SelectBestMethod.c:58); the model treats them as inputs.
+- If a method has no score routine, s1 and s2 keep the values of the previous iteration (ai_SelectBestMethod.c:59); the model treats them as inputs.
 - The source header lists only the GOLDDETL address; functions.tsv gives GOLDTL 0x00495400.
 - The file also contains ai_StartBeatUp and ai_StartAnschwaerzen, which belong to part 2 machines.

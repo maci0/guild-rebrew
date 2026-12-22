@@ -43,11 +43,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | frame-begin | `minimized \|\| blocked \|\| count > 0` | Rendering blocked | This frame must not draw: the window is minimized, a loop is closing, the player is entering a building, or frames are still being skipped. | `count = minimized ? 1 : count`<br>`count += blocked ? 1 : 0`<br>`render = count == 0` |  | `main_RunFrameLoop.c:309` |
-| 1 | any state | frame-begin |  | Rendering allowed | Nothing blocks this frame; it is drawn. | `render = 1` |  | `main_RunFrameLoop.c:315` |
-| 2 | any state | frame-end |  | After frame end | End of frame: one skipped frame is used up. | `count = count > 0 ? count - 1 : 0` |  | `main_RunFrameLoop.c:618` |
-| 3 | After frame end | automatic | `count == 0` | Rendering allowed | No skipped frames remain; drawing resumes. |  |  | `main_RunFrameLoop.c:618` |
-| 4 | After frame end | automatic |  | Rendering blocked | More frames are still to be skipped. |  |  | `main_RunFrameLoop.c:618` |
+| 0 | any state | frame-begin | `minimized \|\| blocked \|\| count > 0` | Rendering blocked | This frame must not draw: the window is minimized, a loop is closing, the player is entering a building, or frames are still being skipped. | `count = minimized ? 1 : count`<br>`count += blocked ? 1 : 0`<br>`render = count == 0` |  | `main_RunFrameLoop.c:354` |
+| 1 | any state | frame-begin |  | Rendering allowed | Nothing blocks this frame; it is drawn. | `render = 1` |  | `main_RunFrameLoop.c:360` |
+| 2 | any state | frame-end |  | After frame end | End of frame: one skipped frame is used up. | `count = count > 0 ? count - 1 : 0` |  | `main_RunFrameLoop.c:771` |
+| 3 | After frame end | automatic | `count == 0` | Rendering allowed | No skipped frames remain; drawing resumes. |  |  | `main_RunFrameLoop.c:771` |
+| 4 | After frame end | automatic |  | Rendering blocked | More frames are still to be skipped. |  |  | `main_RunFrameLoop.c:771` |
 | 5 | any state | restore-building |  | Rendering blocked | A loaded game continues inside a building, and drawing is held back so the half-built room is not seen. main_RunGameLoop sets the counter to 2 before it loads the interior scene. | `count = 2` |  | `0x00543f53` |
 
 ## Events
@@ -72,10 +72,10 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `main_RunFrameLoop` | C source | RELOC | GOLDTL `0x005373e0` | [`main_RunFrameLoop.c`](../../../../src/Develop/DieGildeAddOn/game/main_RunFrameLoop.c) |
-| `main_RunGameLoop` | native disassembly | NEAR_MATCHING | GOLDTL `0x005438c0` | [`main_RunGameLoop.c`](../../../../src/Develop/DieGildeAddOn/game/main_RunGameLoop.c) |
+| `main_RunGameLoop` | native disassembly | RELOC | GOLDTL `0x005438c0` | [`main_RunGameLoop.c`](../../../../src/Develop/DieGildeAddOn/game/main_RunGameLoop.c) |
 
 ## Notes
 
 - A minimized window sets the counter to 1 at the start of every frame, so nothing is drawn while minimized.
 - init_LoadGebaeudeScene and init_LoadObjektScene read the counter to decide whether to fade the screen.
-- Other writers, not modelled as events: gm_RunGebaeudeVisit.c:373 and d2_UpdateProgressOverlay.c:90 and 133 set 1, d2_RestoreHudAfterPause.c:33 and 35 set 3 or 6, d2_RunTownViewReturn.c:27 sets 6, and d2_EnterBuildingObjekt.c:89 to 101 saves the count, sets it to 0 for a load and restores it.
+- Other writers, not modelled as events: gm_RunGebaeudeVisit.c:373 and d2_UpdateProgressOverlay.c:88 and 131 set 1, d2_RestoreHudAfterPause.c:33 and 35 set 3 or 6, d2_RunTownViewReturn.c:28 sets 6, and d2_EnterBuildingObjekt.c:90 to 101 saves the count, sets it to 0 for a load and restores it.

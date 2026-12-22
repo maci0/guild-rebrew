@@ -40,8 +40,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | run | `!townhall \|\| !treasury` | Rejected | Without a town hall and treasury nobody can sell citizenship. | `ret = 0`<br>returns `0` | `gm_StartFilteredEntitySearch` `gm_QueryEntities` | `ai_RunBuergerrecht.c:62` |
-| 1 | any state | run |  | Citizenship bought | The character becomes a citizen. Rival dynasties' new citizens are announced to the players. | `ret = 0x19`<br>`notices = kind == 5 ? players : 0`<br>returns `0x19` | `gm_StartFilteredEntitySearch` `gm_QueryEntities` `cm_RequestTransferCurrencyNoKill` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldDelta` `cm_RequestChangeAttribute` `cm_RequestChangeBits` `gm_RandomMod` `gm_AddTime` `cm_SendCopyEntityData` | `ai_RunBuergerrecht.c:69` |
+| 0 | any state | run | `!townhall \|\| !treasury` | Rejected | Without a town hall and treasury nobody can sell citizenship. | `ret = 0`<br>returns `0` | `gm_StartFilteredEntitySearch` `gm_QueryEntities` | `ai_RunBuergerrecht.c:63` |
+| 1 | any state | run |  | Citizenship bought | The character becomes a citizen. Rival dynasties' new citizens are announced to the players. | `ret = 0x19`<br>`notices = kind == 5 ? players : 0`<br>returns `0x19` | `gm_StartFilteredEntitySearch` `gm_QueryEntities` `cm_RequestTransferCurrencyNoKill` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldDelta` `cm_RequestChangeAttribute` `cm_RequestChangeBits` `gm_RandomMod` `gm_AddTime` `cm_SendCopyEntityData` | `ai_RunBuergerrecht.c:70` |
 
 ## Events
 
@@ -69,4 +69,4 @@ stateDiagram-v2
 ## Notes
 
 - The source header has no GOLDTL address; functions.tsv lists GOLDTL 0x00499ad0 as RELOC.
-- f_1c8 bit 0x4000 marks that the town council offers citizenship. gm_AdvanceTitle.c:78 (GOLDTL 0x004f6d60, RELOC) sets it when the character has rank byte +0x0d equal to 1, its wealth (gm_CalcPersonWealth) exceeds gm_TitleWealthThresholds[2] and a town hall with object 0x110 exists; human players then get text 0x161d ("Civic Rights ... the opportunity to obtain civic rights"). PrepareBuergerrecht.c:24 lets method 0x19 run only with the bit set, and this routine clears it after the purchase.
+- f_1c8 bit 0x4000 marks that the town council offers citizenship. gm_AdvanceTitle.c:78 (GOLDTL 0x004f6d60, RELOC) sets it when the character has rank byte +0x0d equal to 1, its wealth (gm_CalcPersonWealth) exceeds gm_TitleWealthThresholds[2] and a town hall with object 0x110 exists; human players then get text 0x161d ("Civic Rights ... the opportunity to obtain civic rights"). PrepareBuergerrecht.c:25 lets method 0x19 run only with the bit set, and this routine clears it after the purchase.

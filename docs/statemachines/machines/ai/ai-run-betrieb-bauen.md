@@ -47,11 +47,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | run | `o1_kind == 4 && o2_kind == 8 && sale_open` | Business bought | The character takes over a business offered for sale. | `ret = 0x13`<br>`msg = 0`<br>returns `0x13` | `he_StartHandlungSearch` `gm_BuyBuilding` | `ai_RunBetriebBauen.c:27` |
-| 1 | any state | run | `o1_kind == 4 && o2_kind == 8` | Rejected | The sale was withdrawn or completed by someone else. | `ret = 0`<br>returns `0` | `he_StartHandlungSearch` | `ai_RunBetriebBauen.c:29` |
-| 2 | any state | run | `o2_kind == 4` | Business upgraded | The character extends an existing business. | `ret = 0x13`<br>`msg = 0x1e`<br>returns `0x13` | `cm_SendLogAction` `cm_RequestMoveCredits` `cm_SendCopyEntityData` `cm_SendTraceEnd` | `ai_RunBetriebBauen.c:41` |
-| 3 | any state | run | `built` | Business built | The character builds a new business on the chosen site. | `ret = 0x13`<br>`msg = 0`<br>returns `0x13` | `amt_ExecGebaeudeBauen` `cm_RequestChangeBits` | `ai_RunBetriebBauen.c:63` |
-| 4 | any state | run |  | Rejected | The character gets no new business, because the chosen site cannot be used. The routine returns 0. | `ret = 0`<br>returns `0` | `amt_ExecGebaeudeBauen` | `ai_RunBetriebBauen.c:68` |
+| 0 | any state | run | `o1_kind == 4 && o2_kind == 8 && sale_open` | Business bought | The character takes over a business offered for sale. | `ret = 0x13`<br>`msg = 0`<br>returns `0x13` | `he_StartHandlungSearch` `gm_BuyBuilding` | `ai_RunBetriebBauen.c:28` |
+| 1 | any state | run | `o1_kind == 4 && o2_kind == 8` | Rejected | The sale was withdrawn or completed by someone else. | `ret = 0`<br>returns `0` | `he_StartHandlungSearch` | `ai_RunBetriebBauen.c:30` |
+| 2 | any state | run | `o2_kind == 4` | Business upgraded | The character extends an existing business. | `ret = 0x13`<br>`msg = 0x1e`<br>returns `0x13` | `cm_SendLogAction` `cm_RequestMoveCredits` `cm_SendCopyEntityData` `cm_SendTraceEnd` | `ai_RunBetriebBauen.c:42` |
+| 3 | any state | run | `built` | Business built | The character builds a new business on the chosen site. | `ret = 0x13`<br>`msg = 0`<br>returns `0x13` | `amt_ExecGebaeudeBauen` `cm_RequestChangeBits` | `ai_RunBetriebBauen.c:64` |
+| 4 | any state | run |  | Rejected | The character gets no new business, because the chosen site cannot be used. The routine returns 0. | `ret = 0`<br>returns `0` | `amt_ExecGebaeudeBauen` | `ai_RunBetriebBauen.c:69` |
 
 ## Events
 

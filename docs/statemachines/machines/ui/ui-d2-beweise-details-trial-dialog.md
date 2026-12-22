@@ -47,14 +47,14 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter |  | Prechecks | The player clicked a person in the evidence overview. |  |  | `d2_RunBeweiseDetailsTrialDialog.c:177` |
-| 1 | Prechecks | automatic | `!subject_valid` | Returned | The person has no dynasty slot, so there is nobody to accuse. Nothing is shown. | `ret = 0` |  | `d2_RunBeweiseDetailsTrialDialog.c:177` |
-| 2 | Prechecks | automatic | `evidence_count < 1` | Returned | The actor holds no evidence against this person. The caller is told there is no case. | `ret = 0x60` |  | `d2_RunBeweiseDetailsTrialDialog.c:181` |
-| 3 | Prechecks | automatic | `immune` | Evidence list open | The person is immune from prosecution through an office privilege. The list is shown with a notice in place of the accuse button. | `trial_enabled = 0` | `d2_SortCrimeRecordsByKind` `d2_LoadForm` `d2_ShowWrappedText` `gm_GetLawEntry` | `d2_RunBeweiseDetailsTrialDialog.c:213` |
-| 4 | Prechecks | automatic |  | Evidence list open | The evidence list is shown. The accuse button is greyed out unless at least one proof is usable in court. | `trial_enabled = has_usable` | `d2_SortCrimeRecordsByKind` `d2_LoadForm` `d2_ShowWrappedText` `gm_GetLawEntry` `d2_GetWindowListItem` `d2_SetElementEnabled` | `d2_RunBeweiseDetailsTrialDialog.c:217` |
-| 5 | Evidence list open | accuse | `trial_enabled` | Evidence list open | The player presses accuse. The court trial starts, and the special close value 3 also closes the evidence overview behind this dialog. | `started = 1`<br>`close_requested = 3` | `gs_StartCourtTrial` | `d2_RunBeweiseDetailsTrialDialog.c:228` |
-| 6 | Evidence list open | right-click |  | Evidence list open | The player right-clicks to go back to the evidence overview without accusing. | `close_requested = 1` |  | `d2_RunBeweiseDetailsTrialDialog.c:224` |
-| 7 | Evidence list open | automatic | `close_requested != 0` | Returned | The evidence list is removed from the screen. |  | `d2_DestroyForm` | `d2_RunBeweiseDetailsTrialDialog.c:233` |
+| 0 | Not running | enter |  | Prechecks | The player clicked a person in the evidence overview. |  |  | `d2_RunBeweiseDetailsTrialDialog.c:178` |
+| 1 | Prechecks | automatic | `!subject_valid` | Returned | The person has no dynasty slot, so there is nobody to accuse. Nothing is shown. | `ret = 0` |  | `d2_RunBeweiseDetailsTrialDialog.c:178` |
+| 2 | Prechecks | automatic | `evidence_count < 1` | Returned | The actor holds no evidence against this person. The caller is told there is no case. | `ret = 0x60` |  | `d2_RunBeweiseDetailsTrialDialog.c:182` |
+| 3 | Prechecks | automatic | `immune` | Evidence list open | The person is immune from prosecution through an office privilege. The list is shown with a notice in place of the accuse button. | `trial_enabled = 0` | `d2_SortCrimeRecordsByKind` `d2_LoadForm` `d2_ShowWrappedText` `gm_GetLawEntry` | `d2_RunBeweiseDetailsTrialDialog.c:214` |
+| 4 | Prechecks | automatic |  | Evidence list open | The evidence list is shown. The accuse button is greyed out unless at least one proof is usable in court. | `trial_enabled = has_usable` | `d2_SortCrimeRecordsByKind` `d2_LoadForm` `d2_ShowWrappedText` `gm_GetLawEntry` `d2_GetWindowListItem` `d2_SetElementEnabled` | `d2_RunBeweiseDetailsTrialDialog.c:218` |
+| 5 | Evidence list open | accuse | `trial_enabled` | Evidence list open | The player presses accuse. The court trial starts, and the special close value 3 also closes the evidence overview behind this dialog. | `started = 1`<br>`close_requested = 3` | `gs_StartCourtTrial` | `d2_RunBeweiseDetailsTrialDialog.c:229` |
+| 6 | Evidence list open | right-click |  | Evidence list open | The player right-clicks to go back to the evidence overview without accusing. | `close_requested = 1` |  | `d2_RunBeweiseDetailsTrialDialog.c:225` |
+| 7 | Evidence list open | automatic | `close_requested != 0` | Returned | The evidence list is removed from the screen. |  | `d2_DestroyForm` | `d2_RunBeweiseDetailsTrialDialog.c:234` |
 
 ## Events
 

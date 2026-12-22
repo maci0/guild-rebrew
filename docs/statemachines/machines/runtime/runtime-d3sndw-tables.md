@@ -52,8 +52,8 @@ stateDiagram-v2
 | 5 | Tables allocated | init | `n > 4 && fail_alloc == 0` | Tables allocated | A second init has no guard: it allocates new tables and the old ones are leaked. | `slots = n`<br>`ret = 1` | `m_alloc` | `d3sndw_Init.c:27` |
 | 6 | Tables allocated | init | `n <= 4` | Tables allocated | A second init with fewer than five slots is refused and the old tables stay. | `ret = 0` |  | `d3sndw_Init.c:23` |
 | 7 | Tables allocated | init |  | No tables | A failed second init: the failed m_alloc result (0) overwrites the old table pointer and the cleanup clears the others, so no tables are left and the old ones are leaked. | `slots = n`<br>`ret = 0` | `m_alloc` `m_FreeTracked` | `d3sndw_Init.c:27` |
-| 8 | Tables allocated | shutdown |  | No tables | The three tables are freed and their pointers cleared. |  | `m_FreeTracked` | `d3sndw_Shutdown.c:10` |
-| 9 | No tables | shutdown |  | No tables | The water sounds were never set up, so there is nothing to free. |  |  | `d3sndw_Shutdown.c:9` |
+| 8 | Tables allocated | shutdown |  | No tables | The three tables are freed and their pointers cleared. |  | `m_FreeTracked` | `d3sndw_Shutdown.c:11` |
+| 9 | No tables | shutdown |  | No tables | The water sounds were never set up, so there is nothing to free. |  |  | `d3sndw_Shutdown.c:10` |
 
 ## Events
 
@@ -66,7 +66,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `n` | input | int | 48 | 0..65535 | Requested number of slots. The engine start passes 0x30 (main_OpenEngine.c:123). |
+| `n` | input | int | 48 | 0..65535 | Requested number of slots. The engine start passes 0x30 (main_OpenEngine.c:119). |
 | `fail_alloc` | input | int | 0 | 0 = none, 1 = sine table, 2 = water id table, 3 = state table | Which of the three allocations fails. |
 | `slots` | internal | int | 0 |  | d3sndw_SlotCount. |
 | `ret` | output | int | 0 |  | Return value of d3sndw_Init. |

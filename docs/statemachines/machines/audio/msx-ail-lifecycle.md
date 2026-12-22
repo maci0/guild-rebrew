@@ -40,10 +40,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 AIL down | init |  | -1 AIL started | The sound library is started once at game start. | `ret = 0` | `MSS_auto_cleanup` `AIL_startup` `AIL_last_error` | `msx_InitAIL.c:19` |
-| 1 | -1 AIL started | init |  | -1 AIL started | A second start request is refused because the library already runs. | `ret = -1` |  | `msx_InitAIL.c:22` |
-| 2 | -1 AIL started | shutdown |  | 0 AIL down | All streams, samples and wave drivers are closed and the library is shut down. | `ret = 0` | `msx_CloseAllStreams` `msx_ReleaseAllWaveSamples` `msx_CloseAllWaveDrivers` `AIL_shutdown` | `msx_ShutdownAIL.c:19` |
-| 3 | 0 AIL down | shutdown |  | 0 AIL down | A shutdown without a running library is refused. | `ret = -1` |  | `msx_ShutdownAIL.c:22` |
+| 0 | 0 AIL down | init |  | -1 AIL started | The sound library is started once at game start. | `ret = 0` | `MSS_auto_cleanup` `AIL_startup` `AIL_last_error` | `msx_InitAIL.c:20` |
+| 1 | -1 AIL started | init |  | -1 AIL started | A second start request is refused because the library already runs. | `ret = -1` |  | `msx_InitAIL.c:23` |
+| 2 | -1 AIL started | shutdown |  | 0 AIL down | All streams, samples and wave drivers are closed and the library is shut down. | `ret = 0` | `msx_CloseAllStreams` `msx_ReleaseAllWaveSamples` `msx_CloseAllWaveDrivers` `AIL_shutdown` | `msx_ShutdownAIL.c:20` |
+| 3 | 0 AIL down | shutdown |  | 0 AIL down | A shutdown without a running library is refused. | `ret = -1` |  | `msx_ShutdownAIL.c:23` |
 | 4 | 0 AIL down | wrapper-call |  | 0 AIL down | Example: msx_StartStream. All handle wrappers share this test. | `ret = -1` |  | `msx_StartStream.c:22` |
 | 5 | -1 AIL started | wrapper-call |  | -1 AIL started | The game uses one of the sound functions while the library is running, and the call is passed on. Returns -1 instead when the handle is not in the game's handle tables. | `ret = 0` |  | `msx_StartStream.c:15` |
 

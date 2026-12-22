@@ -63,17 +63,17 @@ stateDiagram-v2
 | 4 | Initialise by kind | automatic | `kind == 5 \|\| kind == 8` | Control in use | A shape bank control starts at frame d2_ResourceOffset and takes its size from that frame. Its hover fields are reset. |  | `d2_GetBankEntry` | `0x00469b7e` |
 | 5 | Initialise by kind | automatic | `kind == 17` | Control in use | Kind 17 takes its size from the resource at +0xc and +0xe. What kind 17 displays was not established. |  |  | `0x00469b45` |
 | 6 | Initialise by kind | automatic |  | Control in use | Other kinds need no extra setup here. |  |  | `0x00469bf2` |
-| 7 | Control in use | set-font |  | Control in use | The font is stored in the control and, for a window (0x40) or an input field (0x41), also in the window or field record it stands for. |  |  | `d2_AssignElementFont.c:15` |
-| 8 | Control in use | destroy |  | Release by kind | A used control is being removed from the screen. |  |  | `d2_DestroyGuiElement.c:65` |
-| 9 | Slot unused | destroy |  | Slot unused | Destroying an unused slot does nothing. |  |  | `d2_DestroyGuiElement.c:62` |
-| 10 | Release by kind | automatic | `kind == 0x43` | Slot unused | Kind 0x43 owns a heap block in its data field, which is freed. | `released = kind` | `m_FreeTracked` | `d2_DestroyGuiElement.c:66` |
-| 11 | Release by kind | automatic | `kind == 4` | Slot unused | The animation playback slot is given back. | `released = kind` | `d2_FreeAnimationSlot` `d2_DecrementRefcount` | `d2_DestroyGuiElement.c:71` |
-| 12 | Release by kind | automatic | `kind == 0x40` | Slot unused | The window record this control stands for is released. | `released = kind` | `d2_DestroyElementWindow` | `d2_DestroyGuiElement.c:74` |
-| 13 | Release by kind | automatic | `kind == 0x41` | Slot unused | The input field record is cleared. If it had the keyboard focus the focus is dropped. | `released = kind` | `d2_DecrementRefcount` | `d2_DestroyGuiElement.c:77` |
-| 14 | Release by kind | automatic | `kind == 0x45` | Slot unused | The slider's own surface is destroyed. | `released = kind` | `d2_DestroySurface` | `d2_DestroyGuiElement.c:88` |
-| 15 | Release by kind | automatic | `kind == 9` | Slot unused | Kind 9 clears the back pointer its parent keeps to it. | `released = kind` | `d2_DecrementRefcount` | `d2_DestroyGuiElement.c:91` |
-| 16 | Release by kind | automatic | `kind == 0x47` | Slot unused | Kind 0x47 owns a buffer, which is freed. | `released = kind` | `m_FreeTracked` | `d2_DestroyGuiElement.c:96` |
-| 17 | Release by kind | automatic |  | Slot unused | Common tail for every kind: kinds below 0x40 drop their resource reference, the control leaves its parent's child list and the z order, and its screen area is marked for redraw. |  | `d2_DecrementRefcount` `d2_QueueDirtyRect` `d2_AddDirtyRect` | `d2_DestroyGuiElement.c:103` |
+| 7 | Control in use | set-font |  | Control in use | The font is stored in the control and, for a window (0x40) or an input field (0x41), also in the window or field record it stands for. |  |  | `d2_AssignElementFont.c:16` |
+| 8 | Control in use | destroy |  | Release by kind | A used control is being removed from the screen. |  |  | `d2_DestroyGuiElement.c:66` |
+| 9 | Slot unused | destroy |  | Slot unused | Destroying an unused slot does nothing. |  |  | `d2_DestroyGuiElement.c:63` |
+| 10 | Release by kind | automatic | `kind == 0x43` | Slot unused | Kind 0x43 owns a heap block in its data field, which is freed. | `released = kind` | `m_FreeTracked` | `d2_DestroyGuiElement.c:67` |
+| 11 | Release by kind | automatic | `kind == 4` | Slot unused | The animation playback slot is given back. | `released = kind` | `d2_FreeAnimationSlot` `d2_DecrementRefcount` | `d2_DestroyGuiElement.c:72` |
+| 12 | Release by kind | automatic | `kind == 0x40` | Slot unused | The window record this control stands for is released. | `released = kind` | `d2_DestroyElementWindow` | `d2_DestroyGuiElement.c:75` |
+| 13 | Release by kind | automatic | `kind == 0x41` | Slot unused | The input field record is cleared. If it had the keyboard focus the focus is dropped. | `released = kind` | `d2_DecrementRefcount` | `d2_DestroyGuiElement.c:78` |
+| 14 | Release by kind | automatic | `kind == 0x45` | Slot unused | The slider's own surface is destroyed. | `released = kind` | `d2_DestroySurface` | `d2_DestroyGuiElement.c:89` |
+| 15 | Release by kind | automatic | `kind == 9` | Slot unused | Kind 9 clears the back pointer its parent keeps to it. | `released = kind` | `d2_DecrementRefcount` | `d2_DestroyGuiElement.c:92` |
+| 16 | Release by kind | automatic | `kind == 0x47` | Slot unused | Kind 0x47 owns a buffer, which is freed. | `released = kind` | `m_FreeTracked` | `d2_DestroyGuiElement.c:97` |
+| 17 | Release by kind | automatic |  | Slot unused | Common tail for every kind: kinds below 0x40 drop their resource reference, the control leaves its parent's child list and the z order, and its screen area is marked for redraw. |  | `d2_DecrementRefcount` `d2_QueueDirtyRect` `d2_AddDirtyRect` | `d2_DestroyGuiElement.c:104` |
 
 ## Events
 

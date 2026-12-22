@@ -52,18 +52,18 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No game | init |  | Validate owner | The player sits down to play cards. |  |  | `gm_InitCardGame.c:63` |
-| 1 | Seated, round ready | init |  | Validate owner | The dialog is opened again and the table is set up from scratch. |  |  | `gm_InitCardGame.c:63` |
-| 2 | Round settled | init |  | Validate owner | The dialog is opened again and the table is set up from scratch. |  |  | `gm_InitCardGame.c:63` |
-| 3 | Validate owner | automatic | `!owner_ok` | No game | The caller is not the local player, so no game is created and gm_CardGameState stays null. | returns `0` |  | `gm_InitCardGame.c:72` |
-| 4 | Validate owner | automatic |  | Seated, round ready | The budget (+0xa8) is derived from the cash of the player (at least 10000 units, damped by log10), the stake is a seventh to a ninth of it, and two opponents are rolled; the second always has the other sex of the first. | `step = 0`<br>`pot = 0`<br>`result = 4` | `gm_SumQueryEntryValues` `gm_AmountToUnits` `gm_ConvertUnitsToAmount` `gm_RandomMod` `gm_FindHeadIconIndex` `gm_ResetCardGameRound` | `gm_InitCardGame.c:141` |
-| 5 | Seated, round ready | step |  | Round in progress | The first step asks the dialog to start the round. | `step = 1` |  | `gm_StepCardGameRound.c:16` |
-| 6 | Round in progress | step | `step == 1` | Round in progress | Ante: the pot becomes three stakes and the player pays one stake to the bank; then three cards go to each seat. | `pot = stake * 3`<br>`balance -= stake`<br>`step = 2` | `gm_CollectCardGameAnte` `cm_RequestTransferCurrencyNoKill` `gm_DealInitialCards` | `gm_card_game_settlement.c:40` |
-| 7 | Round in progress | step | `step < 10` | Round in progress | Betting, fourth card, card exchange and fifth card follow one step at a time. | `step++` |  | `gm_StepCardGameRound.c:26` |
-| 8 | Round in progress | step | `step == 10 && winner == 0` | Round settled | Showdown: the player holds the best hand and receives the whole pot. All cards return to the deck. | `step = 11`<br>`result = 0`<br>`balance += pot` | `gm_SettleCardGameRound` `gm_ResolveCardGameWinner` `cm_RequestTransferCurrencyNoKill` | `gm_card_game_settlement.c:56` |
-| 9 | Round in progress | step | `step == 10` | Round settled | Showdown: a guest holds the best hand, so the player gets nothing back. All cards return to the deck. | `step = 11`<br>`result = winner` | `gm_SettleCardGameRound` `gm_ResolveCardGameWinner` | `gm_card_game_settlement.c:55` |
-| 10 | Round settled | reset |  | Seated, round ready | Another round: the deck is refilled to 24 cards, hands are cleared and the opening seat (+0xb0, 0 to 2; 0 means the player opens and sets the stake) is rolled again. | `step = 0`<br>`pot = 0` |  | `gm_ResetCardGameRound.c:37` |
-| 11 | Round in progress | reset |  | Seated, round ready | The round is abandoned and the table is reset. | `step = 0`<br>`pot = 0` |  | `gm_ResetCardGameRound.c:37` |
+| 0 | No game | init |  | Validate owner | The player sits down to play cards. |  |  | `gm_InitCardGame.c:64` |
+| 1 | Seated, round ready | init |  | Validate owner | The dialog is opened again and the table is set up from scratch. |  |  | `gm_InitCardGame.c:64` |
+| 2 | Round settled | init |  | Validate owner | The dialog is opened again and the table is set up from scratch. |  |  | `gm_InitCardGame.c:64` |
+| 3 | Validate owner | automatic | `!owner_ok` | No game | The caller is not the local player, so no game is created and gm_CardGameState stays null. | returns `0` |  | `gm_InitCardGame.c:73` |
+| 4 | Validate owner | automatic |  | Seated, round ready | The budget (+0xa8) is derived from the cash of the player (at least 10000 units, damped by log10), the stake is a seventh to a ninth of it, and two opponents are rolled; the second always has the other sex of the first. | `step = 0`<br>`pot = 0`<br>`result = 4` | `gm_SumQueryEntryValues` `gm_AmountToUnits` `gm_ConvertUnitsToAmount` `gm_RandomMod` `gm_FindHeadIconIndex` `gm_ResetCardGameRound` | `gm_InitCardGame.c:142` |
+| 5 | Seated, round ready | step |  | Round in progress | The first step asks the dialog to start the round. | `step = 1` |  | `gm_StepCardGameRound.c:17` |
+| 6 | Round in progress | step | `step == 1` | Round in progress | Ante: the pot becomes three stakes and the player pays one stake to the bank; then three cards go to each seat. | `pot = stake * 3`<br>`balance -= stake`<br>`step = 2` | `gm_CollectCardGameAnte` `cm_RequestTransferCurrencyNoKill` `gm_DealInitialCards` | `gm_card_game_settlement.c:41` |
+| 7 | Round in progress | step | `step < 10` | Round in progress | Betting, fourth card, card exchange and fifth card follow one step at a time. | `step++` |  | `gm_StepCardGameRound.c:27` |
+| 8 | Round in progress | step | `step == 10 && winner == 0` | Round settled | Showdown: the player holds the best hand and receives the whole pot. All cards return to the deck. | `step = 11`<br>`result = 0`<br>`balance += pot` | `gm_SettleCardGameRound` `gm_ResolveCardGameWinner` `cm_RequestTransferCurrencyNoKill` | `gm_card_game_settlement.c:58` |
+| 9 | Round in progress | step | `step == 10` | Round settled | Showdown: a guest holds the best hand, so the player gets nothing back. All cards return to the deck. | `step = 11`<br>`result = winner` | `gm_SettleCardGameRound` `gm_ResolveCardGameWinner` | `gm_card_game_settlement.c:57` |
+| 10 | Round settled | reset |  | Seated, round ready | Another round: the deck is refilled to 24 cards, hands are cleared and the opening seat (+0xb0, 0 to 2; 0 means the player opens and sets the stake) is rolled again. | `step = 0`<br>`pot = 0` |  | `gm_ResetCardGameRound.c:38` |
+| 11 | Round in progress | reset |  | Seated, round ready | The round is abandoned and the table is reset. | `step = 0`<br>`pot = 0` |  | `gm_ResetCardGameRound.c:38` |
 
 ## Events
 

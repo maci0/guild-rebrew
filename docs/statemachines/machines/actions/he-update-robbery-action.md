@@ -96,8 +96,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Created | start | `hold` | Created | The record is on hold (flag 4 at +0x78), so the handler leaves it untouched this call. |  |  | `he_InitStreife.c:34` |
-| 1 | Created | start |  | 0 Walk to target | Records the start time at +0x44, collects the first eight buildings found within 950 units of the target (not the target, not the start building +0xb0, not type 0x47) and stores up to four of them in shuffled order as waypoints (+0xb4), clears +0xd8, +0xdc and +0xd4 and sends cm_SendSetHE(0). |  | `gm_GenerateShuffledIndices` `gm_AddTime` `cm_SendSetHE` `gm_StartFilteredEntitySearch` `gm_FindNextFilteredEntity` | `he_InitStreife.c:80` |
+| 0 | Created | start | `hold` | Created | The record is on hold (flag 4 at +0x78), so the handler leaves it untouched this call. |  |  | `he_InitStreife.c:35` |
+| 1 | Created | start |  | 0 Walk to target | Records the start time at +0x44, collects the first eight buildings found within 950 units of the target (not the target, not the start building +0xb0, not type 0x47) and stores up to four of them in shuffled order as waypoints (+0xb4), clears +0xd8, +0xdc and +0xd4 and sends cm_SendSetHE(0). |  | `gm_GenerateShuffledIndices` `gm_AddTime` `cm_SendSetHE` `gm_StartFilteredEntitySearch` `gm_FindNextFilteredEntity` | `he_InitStreife.c:81` |
 | 2 | 0 Walk to target | step | `hold` | 0 Walk to target | The record is on hold (flag 4 at +0x78), so the handler leaves it untouched this call. |  |  | `he_UpdateRobberyAction.c:59` |
 | 3 | 0 Walk to target | step | `!members_alive` | -1 End requested | No member id at +0xc4 resolves: cm_SendSetHE(-1). |  | `gm_AddTime` `cm_SendSetHE` `gm_LookupEntityRecordById` | `he_UpdateRobberyAction.c:76` |
 | 4 | 0 Walk to target | step | `interrupt && moving` | 0x400 Offender caught | The patrol has caught an offender, so it breaks off before walking to its target, and its members are still moving. +0xd4 is not -1 (he_DetectNearbyPatrolAction stores the offender's action serial there), so action_state is forced to 0x400. cm_SendSetHE(0x400) after 4 minutes. |  | `gm_AddTime` `cm_SendSetHE` `gm_LookupEntityRecordById` | `he_UpdateRobberyAction.c:211` |
@@ -181,7 +181,7 @@ stateDiagram-v2
 
 ## Notes
 
-- The file and function are named he_UpdateRobberyAction, but the handler is registered for kind 67 together with he_InitStreife (he_RegisterEventHandlers.c:134) and all its strings say Streife (patrol).
+- The file and function are named he_UpdateRobberyAction, but the handler is registered for kind 67 together with he_InitStreife (he_RegisterEventHandlers.c:135) and all its strings say Streife (patrol).
 - A -2 abort is handled by running state 1 with a flag that frees the record before the payment. If +0xd4 is set at that moment the abort is lost: the function overwrites action_state with 0x400 first (lines 79 to 85).
 - The source of he_InitStreife carries an ADDRESS annotation for GOLDDETL only; functions.tsv lists GOLDTL 0x0054d840 as RELOC.
 - The sprintf calls that build GOTO_START, GOTO_TARGET and GOTO_NEXT texts have no consumer in the function.

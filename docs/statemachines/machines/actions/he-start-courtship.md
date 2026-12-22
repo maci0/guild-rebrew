@@ -54,13 +54,13 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `create` | create handler call | he_CreateEventFromRequest calls the kind's create handler once, right after it fills the new record (he_CreateEventFromRequest.c:118). |
+| `create` | create handler call | he_CreateEventFromRequest calls the kind's create handler once, right after it fills the new record (he_CreateEventFromRequest.c:114). |
 
 ## Variables
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `host` | input | bool | 1 |  | flags & 2 at +0x78 of the action record: this peer created the action. Set only on the peer that issued the create request. Requesters put bit 2 in the request (for example amt_SendAction0x45.c:50); cm_ExCreateEvent.c:37-40 replaces it by bit 4 (replica) on a networked client that runs the create command without a status cell, and cm_ExecCommand passes a status cell only for commands this client queued itself (cm_IsQueuedCommandComplete.c:146-151). Without a network socket (cm_ExCreateEvent.c:28) the bit stays as requested. Only records with this bit run the decision part of the handler. |
+| `host` | input | bool | 1 |  | flags & 2 at +0x78 of the action record: this peer created the action. Set only on the peer that issued the create request. Requesters put bit 2 in the request (for example amt_SendAction0x45.c:51); cm_ExCreateEvent.c:38-41 replaces it by bit 4 (replica) on a networked client that runs the create command without a status cell, and cm_ExecCommand passes a status cell only for commands this client queued itself (cm_IsQueuedCommandComplete.c:148-153). Without a network socket (cm_ExCreateEvent.c:29) the bit stays as requested. Only records with this bit run the decision part of the handler. |
 | `valid_pair` | input | bool | 1 |  | Both records found and their gender bytes differ. |
 | `suitor_is_courted` | input | bool | 0 |  | A kind 0x41 record whose f_b0 equals the suitor's entity id exists. |
 | `requested_state` | output | int | 0 |  | action_state value requested with cm_SendSetHE or written directly. 0 is also the value he_CreateEventFromRequest stores before the create handler runs. |

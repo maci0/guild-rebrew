@@ -46,12 +46,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | apply |  | switch (component) | An essence command reaches its handler. | `written = -1`<br>`ret = 0` |  | `alchemistry_logic.c:612` |
-| 1 | switch (component) | automatic | `component == 0` | Essence stored | Essence 0 is set. ahm_CalcResearchDuration uses it to shorten research by up to half. | `written = 8`<br>`ret = 1` |  | `alchemistry_logic.c:615` |
-| 2 | switch (component) | automatic | `component == 1` | Essence stored | Essence 1 is set. ahm_GetRecipeBonus multiplies it with the recipe progress. | `written = 9`<br>`ret = 1` |  | `alchemistry_logic.c:619` |
-| 3 | switch (component) | automatic | `component == 2` | Essence stored | Essence 2 is set. It decides how many of the six recipe slots may be used. | `written = 10`<br>`ret = 1` |  | `alchemistry_logic.c:623` |
-| 4 | switch (component) | automatic | `component == 3` | Essence stored | Essence 3 is set. d2_RunDomizilSkillDialog multiplies it into the value bought (paid share times essence 3 times 0.75), and ahm_CalcWorkshopOutputScore adds its square. | `written = 11`<br>`ret = 1` |  | `alchemistry_logic.c:627` |
-| 5 | switch (component) | automatic |  | Unknown component | An index outside 0 to 3 is ignored. | `ret = 0` |  | `alchemistry_logic.c:630` |
+| 0 | any state | apply |  | switch (component) | An essence command reaches its handler. | `written = -1`<br>`ret = 0` |  | `alchemistry_logic.c:634` |
+| 1 | switch (component) | automatic | `component == 0` | Essence stored | Essence 0 is set. ahm_CalcResearchDuration uses it to shorten research by up to half. | `written = 8`<br>`ret = 1` |  | `alchemistry_logic.c:637` |
+| 2 | switch (component) | automatic | `component == 1` | Essence stored | Essence 1 is set. ahm_GetRecipeBonus multiplies it with the recipe progress. | `written = 9`<br>`ret = 1` |  | `alchemistry_logic.c:641` |
+| 3 | switch (component) | automatic | `component == 2` | Essence stored | Essence 2 is set. It decides how many of the six recipe slots may be used. | `written = 10`<br>`ret = 1` |  | `alchemistry_logic.c:645` |
+| 4 | switch (component) | automatic | `component == 3` | Essence stored | Essence 3 is set. d2_RunDomizilSkillDialog multiplies it into the value bought (paid share times essence 3 times 0.75), and ahm_CalcWorkshopOutputScore adds its square. | `written = 11`<br>`ret = 1` |  | `alchemistry_logic.c:649` |
+| 5 | switch (component) | automatic |  | Unknown component | An index outside 0 to 3 is ignored. | `ret = 0` |  | `alchemistry_logic.c:652` |
 
 ## Events
 

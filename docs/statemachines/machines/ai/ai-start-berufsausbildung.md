@@ -60,20 +60,20 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not evaluated | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartBerufsausbildung.c:18` |
-| 1 | Rejected (returns 0) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartBerufsausbildung.c:18` |
-| 2 | Selected (returns 0x3a) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartBerufsausbildung.c:18` |
-| 3 | Top-level call? | automatic | `pending != 0 \|\| busy != 0` | Rejected (returns 0) | Only the top-level decision loop may start this method. A nested request from another method is refused. | returns `0` |  | `ai_StartBerufsausbildung.c:29` |
-| 4 | Top-level call? | automatic |  | Partner record allows it? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartBerufsausbildung.c:29` |
-| 5 | Partner record allows it? | automatic | `spouse_blocks` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_LookupEntityRecordById` `gm_IsNpcEntityState` | `ai_StartBerufsausbildung.c:38` |
-| 6 | Partner record allows it? | automatic |  | Eligible child? | This test is passed and the evaluation moves on to the next question. |  | `gm_LookupEntityRecordById` `gm_IsNpcEntityState` | `ai_StartBerufsausbildung.c:38` |
-| 7 | Eligible child? | automatic | `!child_found` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_LookupEntityRecordById` `he_StartHandlungSearch` | `ai_StartBerufsausbildung.c:67` |
-| 8 | Eligible child? | automatic |  | Treasury >= 6 * fee? | This test is passed and the evaluation moves on to the next question. |  | `gm_LookupEntityRecordById` `he_StartHandlungSearch` | `ai_StartBerufsausbildung.c:67` |
-| 9 | Treasury >= 6 * fee? | automatic | `treasury < fee * 6` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_CalcPersonWealth` `gm_GetSeasonTreasury` | `ai_StartBerufsausbildung.c:71` |
-| 10 | Treasury >= 6 * fee? | automatic |  | Choose profession | This test is passed and the evaluation moves on to the next question. |  | `gm_RandomMod` `gm_CalcPersonWealth` `gm_GetSeasonTreasury` | `ai_StartBerufsausbildung.c:74` |
-| 11 | Choose profession | automatic | `kind5` | Selected (returns 0x3a) | Probes 16 slots at table entry +0x74 from a random start for a nonzero index with a zero byte; keeps the random 1..15 value when none is found. | `prof_source = 2`<br>`ret = 0x3a`<br>returns `0x3a` | `gm_GetEntityTableEntry` `gm_RandomMod` `gm_GetRangeStatId` | `ai_StartBerufsausbildung.c:76` |
-| 12 | Choose profession | automatic | `own_prof != 0` | Selected (returns 0x3a) | The parent has a profession and the child is trained in the same field. | `prof_source = 3`<br>`ret = 0x3a`<br>returns `0x3a` | `gm_MapEntityStatRange` `gm_GetRangeStatId` | `ai_StartBerufsausbildung.c:88` |
-| 13 | Choose profession | automatic |  | Selected (returns 0x3a) | The parent has no profession, so a random one is chosen. | `prof_source = 1`<br>`ret = 0x3a`<br>returns `0x3a` | `gm_GetRangeStatId` | `ai_StartBerufsausbildung.c:91` |
+| 0 | Not evaluated | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartBerufsausbildung.c:19` |
+| 1 | Rejected (returns 0) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartBerufsausbildung.c:19` |
+| 2 | Selected (returns 0x3a) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartBerufsausbildung.c:19` |
+| 3 | Top-level call? | automatic | `pending != 0 \|\| busy != 0` | Rejected (returns 0) | Only the top-level decision loop may start this method. A nested request from another method is refused. | returns `0` |  | `ai_StartBerufsausbildung.c:30` |
+| 4 | Top-level call? | automatic |  | Partner record allows it? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartBerufsausbildung.c:30` |
+| 5 | Partner record allows it? | automatic | `spouse_blocks` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_LookupEntityRecordById` `gm_IsNpcEntityState` | `ai_StartBerufsausbildung.c:39` |
+| 6 | Partner record allows it? | automatic |  | Eligible child? | This test is passed and the evaluation moves on to the next question. |  | `gm_LookupEntityRecordById` `gm_IsNpcEntityState` | `ai_StartBerufsausbildung.c:39` |
+| 7 | Eligible child? | automatic | `!child_found` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_LookupEntityRecordById` `he_StartHandlungSearch` | `ai_StartBerufsausbildung.c:68` |
+| 8 | Eligible child? | automatic |  | Treasury >= 6 * fee? | This test is passed and the evaluation moves on to the next question. |  | `gm_LookupEntityRecordById` `he_StartHandlungSearch` | `ai_StartBerufsausbildung.c:68` |
+| 9 | Treasury >= 6 * fee? | automatic | `treasury < fee * 6` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_CalcPersonWealth` `gm_GetSeasonTreasury` | `ai_StartBerufsausbildung.c:72` |
+| 10 | Treasury >= 6 * fee? | automatic |  | Choose profession | This test is passed and the evaluation moves on to the next question. |  | `gm_RandomMod` `gm_CalcPersonWealth` `gm_GetSeasonTreasury` | `ai_StartBerufsausbildung.c:75` |
+| 11 | Choose profession | automatic | `kind5` | Selected (returns 0x3a) | Probes 16 slots at table entry +0x74 from a random start for a nonzero index with a zero byte; keeps the random 1..15 value when none is found. | `prof_source = 2`<br>`ret = 0x3a`<br>returns `0x3a` | `gm_GetEntityTableEntry` `gm_RandomMod` `gm_GetRangeStatId` | `ai_StartBerufsausbildung.c:77` |
+| 12 | Choose profession | automatic | `own_prof != 0` | Selected (returns 0x3a) | The parent has a profession and the child is trained in the same field. | `prof_source = 3`<br>`ret = 0x3a`<br>returns `0x3a` | `gm_MapEntityStatRange` `gm_GetRangeStatId` | `ai_StartBerufsausbildung.c:89` |
+| 13 | Choose profession | automatic |  | Selected (returns 0x3a) | The parent has no profession, so a random one is chosen. | `prof_source = 1`<br>`ret = 0x3a`<br>returns `0x3a` | `gm_GetRangeStatId` | `ai_StartBerufsausbildung.c:92` |
 
 ## Events
 

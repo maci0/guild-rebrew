@@ -52,16 +52,16 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not evaluated | start |  | Mayor with empty request? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartBuergermeisterUpgrade.c:36` |
-| 1 | Rejected (returns 0) | start |  | Mayor with empty request? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartBuergermeisterUpgrade.c:36` |
-| 2 | Selected (returns sub-method id) | start |  | Mayor with empty request? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartBuergermeisterUpgrade.c:36` |
-| 3 | Mayor with empty request? | automatic | `busy != 0 \|\| office != 0xf \|\| out1_type != 0` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `ai_StartBuergermeisterUpgrade.c:47` |
-| 4 | Mayor with empty request? | automatic |  | Nested call only with drive 6 or 9? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartBuergermeisterUpgrade.c:47` |
-| 5 | Nested call only with drive 6 or 9? | automatic | `kind != 0 && drive != 6 && drive != 9` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `ai_StartBuergermeisterUpgrade.c:50` |
-| 6 | Nested call only with drive 6 or 9? | automatic |  | Try a building | This test is passed and the evaluation moves on to the next question. | `tries = 4` |  | `ai_StartBuergermeisterUpgrade.c:54` |
-| 7 | Try a building | automatic | `try_ok && sub_ret != 0` | Selected (returns sub-method id) | A category 1 building (filter kind 2: any owner, mask 2) lacks an upgrade and a method can buy it. | `ret = sub_ret` | `ai_FindEntityInFavorRange` `gm_ResolveEntityById` `ai_FindMissingBuildingUpgrade` `ai_SelectBestMethod` | `ai_StartBuergermeisterUpgrade.c:77` |
-| 8 | Try a building | automatic | `tries > 1` | Try a building | This attempt found nothing, so another building is tried. | `tries--` | `ai_FindEntityInFavorRange` `gm_ResolveEntityById` `ai_FindMissingBuildingUpgrade` `ai_SelectBestMethod` | `ai_StartBuergermeisterUpgrade.c:85` |
-| 9 | Try a building | automatic |  | Rejected (returns 0) | Four attempts found nothing to buy. | returns `0` | `ai_FindEntityInFavorRange` `gm_ResolveEntityById` `ai_FindMissingBuildingUpgrade` `ai_SelectBestMethod` | `ai_StartBuergermeisterUpgrade.c:86` |
+| 0 | Not evaluated | start |  | Mayor with empty request? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartBuergermeisterUpgrade.c:37` |
+| 1 | Rejected (returns 0) | start |  | Mayor with empty request? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartBuergermeisterUpgrade.c:37` |
+| 2 | Selected (returns sub-method id) | start |  | Mayor with empty request? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartBuergermeisterUpgrade.c:37` |
+| 3 | Mayor with empty request? | automatic | `busy != 0 \|\| office != 0xf \|\| out1_type != 0` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `ai_StartBuergermeisterUpgrade.c:48` |
+| 4 | Mayor with empty request? | automatic |  | Nested call only with drive 6 or 9? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartBuergermeisterUpgrade.c:48` |
+| 5 | Nested call only with drive 6 or 9? | automatic | `kind != 0 && drive != 6 && drive != 9` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `ai_StartBuergermeisterUpgrade.c:51` |
+| 6 | Nested call only with drive 6 or 9? | automatic |  | Try a building | This test is passed and the evaluation moves on to the next question. | `tries = 4` |  | `ai_StartBuergermeisterUpgrade.c:55` |
+| 7 | Try a building | automatic | `try_ok && sub_ret != 0` | Selected (returns sub-method id) | A category 1 building (filter kind 2: any owner, mask 2) lacks an upgrade and a method can buy it. | `ret = sub_ret` | `ai_FindEntityInFavorRange` `gm_ResolveEntityById` `ai_FindMissingBuildingUpgrade` `ai_SelectBestMethod` | `ai_StartBuergermeisterUpgrade.c:78` |
+| 8 | Try a building | automatic | `tries > 1` | Try a building | This attempt found nothing, so another building is tried. | `tries--` | `ai_FindEntityInFavorRange` `gm_ResolveEntityById` `ai_FindMissingBuildingUpgrade` `ai_SelectBestMethod` | `ai_StartBuergermeisterUpgrade.c:86` |
+| 9 | Try a building | automatic |  | Rejected (returns 0) | Four attempts found nothing to buy. | returns `0` | `ai_FindEntityInFavorRange` `gm_ResolveEntityById` `ai_FindMissingBuildingUpgrade` `ai_SelectBestMethod` | `ai_StartBuergermeisterUpgrade.c:87` |
 
 ## Events
 
@@ -92,4 +92,4 @@ stateDiagram-v2
 ## Notes
 
 - In the simulator try_ok is constant during one call, so a failing call runs all four tries. In the game each try calls ai_FindEntityInFavorRange again and can return a different building.
-- The callback is registered as method 0x30 (am_RegisterGameMethods.c:1709) and never returns its own id.
+- The callback is registered as method 0x30 (am_RegisterGameMethods.c:2666) and never returns its own id.

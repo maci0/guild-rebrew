@@ -67,4 +67,4 @@ stateDiagram-v2
 ## Notes
 
 - GOLD stores the owner pointer at model +0x200, GOLDTL and GOLDDETL at +0x204.
-- ch_PreloadCharacterMotions loads each named motion that is not loaded yet, attaches it once and removes it again; walking and cart pulling are loaded as looping (ch_character_motions.c:104).
+- ch_PreloadCharacterMotions loads each named motion that is not loaded yet, attaches it once and removes it again; walking and cart pulling are loaded as looping (ch_character_motions.c:106).

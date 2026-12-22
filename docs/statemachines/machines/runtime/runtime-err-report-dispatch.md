@@ -53,33 +53,33 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Waiting for a report | report-fatal | `!started` | Waiting for a report | The error handler was never started, so the game can only show the warning box "ERROR-Handler has not been started..." and drop the report. | `box = 0`<br>`logged = 0`<br>`formatted = 0`<br>`box = 1` |  | `Error.c:1419` |
-| 1 | Waiting for a report | report-fatal | `flags == 0` | Waiting for a report | All output channels are switched off, so the report is dropped without a trace. | `box = 0`<br>`logged = 0`<br>`formatted = 0` |  | `Error.c:1424` |
-| 2 | Waiting for a report | report-fatal | `(flags & 2) && abort_yes` | Process exit | Text "FATAL ERROR (%s:%lu):\n%s\n" at level 1, then the Yes/No box with style 0x124. Yes runs the panic callback and exits with code 0xf. | `formatted = (flags & 0xf) != 0`<br>`logged = (flags & 0xd) != 0`<br>`box = 2`<br>`exited = 1` | `DispatchLogOutput` `MessageBoxA` `g_panic_callback` `exit` | `Error.c:1442` |
-| 3 | Waiting for a report | report-fatal | `flags & 2` | Waiting for a report | Any answer other than Yes returns to the caller. | `formatted = (flags & 0xf) != 0`<br>`logged = (flags & 0xd) != 0`<br>`box = 2` | `DispatchLogOutput` `MessageBoxA` | `Error.c:1439` |
-| 4 | Waiting for a report | report-fatal |  | Waiting for a report | Fatal error with message boxes switched off: the text goes to the enabled log channels and the game keeps running, because only the box can end the process. | `formatted = (flags & 0xf) != 0`<br>`logged = (flags & 0xd) != 0`<br>`box = 0` | `DispatchLogOutput` | `Error.c:1435` |
-| 5 | Waiting for a report | report-error | `!started` | Waiting for a report | The error handler was never started, so the game can only show the warning box "ERROR-Handler has not been started..." and drop the report. | `box = 0`<br>`logged = 0`<br>`formatted = 0`<br>`box = 1` |  | `Error.c:1454` |
-| 6 | Waiting for a report | report-error | `flags == 0` | Waiting for a report | All output channels are switched off, so the report is dropped without a trace. | `box = 0`<br>`logged = 0`<br>`formatted = 0` |  | `Error.c:1458` |
-| 7 | Waiting for a report | report-error |  | Waiting for a report | Text "ERROR (%s:%lu):\n%s\n" at level 1. The box uses style 0x10030. | `formatted = (flags & 0xf) != 0`<br>`logged = (flags & 0xd) != 0`<br>`box = (flags & 2) ? 3 : 0` | `DispatchLogOutput` `MessageBoxA` | `Error.c:1461` |
-| 8 | Waiting for a report | report-message | `!started` | Waiting for a report | The error handler was never started, so the game can only show the warning box "ERROR-Handler has not been started..." and drop the report. | `box = 0`<br>`logged = 0`<br>`formatted = 0`<br>`box = 1` |  | `Error.c:1500` |
-| 9 | Waiting for a report | report-message | `flags == 0` | Waiting for a report | All output channels are switched off, so the report is dropped without a trace. | `box = 0`<br>`logged = 0`<br>`formatted = 0` |  | `Error.c:1504` |
-| 10 | Waiting for a report | report-message |  | Waiting for a report | Text "MESSAGE: %s\n" at level 1. The box shows the raw message with style 0x1030. | `formatted = (flags & 0xd) != 0`<br>`logged = (flags & 0xd) != 0`<br>`box = (flags & 2) ? 4 : 0` | `DispatchLogOutput` `MessageBoxA` | `Error.c:1507` |
-| 11 | Waiting for a report | log-internal | `!started` | Waiting for a report | The error handler was never started, so the game can only show the warning box "ERROR-Handler has not been started..." and drop the report. | `box = 0`<br>`logged = 0`<br>`formatted = 0`<br>`box = 1` |  | `Error.c:1531` |
-| 12 | Waiting for a report | log-internal | `flags & 1` | Waiting for a report | Formats "Time:%8lu\tModule '%s':\tLine:%lu:\t%s" when flag 0x20 is set, otherwise "tModule '%s':\tLine:%lu:\t%s", and dispatches it at the caller's severity. | `box = 0`<br>`formatted = 1`<br>`logged = 1` | `timeGetTime` `DispatchLogOutput` | `Error.c:1536` |
-| 13 | Waiting for a report | log-internal |  | Waiting for a report | Log files are switched off, so the log line is discarded. | `box = 0`<br>`logged = 0`<br>`formatted = 0` |  | `Error.c:1536` |
-| 14 | Waiting for a report | log-message | `!started` | Waiting for a report | The error handler was never started, so the game can only show the warning box "ERROR-Handler has not been started..." and drop the report. | `box = 0`<br>`logged = 0`<br>`formatted = 0`<br>`box = 1` |  | `Error.c:1573` |
-| 15 | Waiting for a report | log-message | `flags & 1` | Waiting for a report | The text is passed through unformatted at level 1. | `box = 0`<br>`formatted = 0`<br>`logged = 1` | `DispatchLogOutput` | `Error.c:1577` |
-| 16 | Waiting for a report | log-message |  | Waiting for a report | Log files are switched off, so the message is discarded. | `box = 0`<br>`logged = 0`<br>`formatted = 0` |  | `Error.c:1577` |
+| 0 | Waiting for a report | report-fatal | `!started` | Waiting for a report | The error handler was never started, so the game can only show the warning box "ERROR-Handler has not been started..." and drop the report. | `box = 0`<br>`logged = 0`<br>`formatted = 0`<br>`box = 1` |  | `Error.c:1427` |
+| 1 | Waiting for a report | report-fatal | `flags == 0` | Waiting for a report | All output channels are switched off, so the report is dropped without a trace. | `box = 0`<br>`logged = 0`<br>`formatted = 0` |  | `Error.c:1432` |
+| 2 | Waiting for a report | report-fatal | `(flags & 2) && abort_yes` | Process exit | Text "FATAL ERROR (%s:%lu):\n%s\n" at level 1, then the Yes/No box with style 0x124. Yes runs the panic callback and exits with code 0xf. | `formatted = (flags & 0xf) != 0`<br>`logged = (flags & 0xd) != 0`<br>`box = 2`<br>`exited = 1` | `DispatchLogOutput` `MessageBoxA` `g_panic_callback` `exit` | `Error.c:1450` |
+| 3 | Waiting for a report | report-fatal | `flags & 2` | Waiting for a report | Any answer other than Yes returns to the caller. | `formatted = (flags & 0xf) != 0`<br>`logged = (flags & 0xd) != 0`<br>`box = 2` | `DispatchLogOutput` `MessageBoxA` | `Error.c:1447` |
+| 4 | Waiting for a report | report-fatal |  | Waiting for a report | Fatal error with message boxes switched off: the text goes to the enabled log channels and the game keeps running, because only the box can end the process. | `formatted = (flags & 0xf) != 0`<br>`logged = (flags & 0xd) != 0`<br>`box = 0` | `DispatchLogOutput` | `Error.c:1443` |
+| 5 | Waiting for a report | report-error | `!started` | Waiting for a report | The error handler was never started, so the game can only show the warning box "ERROR-Handler has not been started..." and drop the report. | `box = 0`<br>`logged = 0`<br>`formatted = 0`<br>`box = 1` |  | `Error.c:1462` |
+| 6 | Waiting for a report | report-error | `flags == 0` | Waiting for a report | All output channels are switched off, so the report is dropped without a trace. | `box = 0`<br>`logged = 0`<br>`formatted = 0` |  | `Error.c:1466` |
+| 7 | Waiting for a report | report-error |  | Waiting for a report | Text "ERROR (%s:%lu):\n%s\n" at level 1. The box uses style 0x10030. | `formatted = (flags & 0xf) != 0`<br>`logged = (flags & 0xd) != 0`<br>`box = (flags & 2) ? 3 : 0` | `DispatchLogOutput` `MessageBoxA` | `Error.c:1469` |
+| 8 | Waiting for a report | report-message | `!started` | Waiting for a report | The error handler was never started, so the game can only show the warning box "ERROR-Handler has not been started..." and drop the report. | `box = 0`<br>`logged = 0`<br>`formatted = 0`<br>`box = 1` |  | `Error.c:1509` |
+| 9 | Waiting for a report | report-message | `flags == 0` | Waiting for a report | All output channels are switched off, so the report is dropped without a trace. | `box = 0`<br>`logged = 0`<br>`formatted = 0` |  | `Error.c:1513` |
+| 10 | Waiting for a report | report-message |  | Waiting for a report | Text "MESSAGE: %s\n" at level 1. The box shows the raw message with style 0x1030. | `formatted = (flags & 0xd) != 0`<br>`logged = (flags & 0xd) != 0`<br>`box = (flags & 2) ? 4 : 0` | `DispatchLogOutput` `MessageBoxA` | `Error.c:1516` |
+| 11 | Waiting for a report | log-internal | `!started` | Waiting for a report | The error handler was never started, so the game can only show the warning box "ERROR-Handler has not been started..." and drop the report. | `box = 0`<br>`logged = 0`<br>`formatted = 0`<br>`box = 1` |  | `Error.c:1541` |
+| 12 | Waiting for a report | log-internal | `flags & 1` | Waiting for a report | Formats "Time:%8lu\tModule '%s':\tLine:%lu:\t%s" when flag 0x20 is set, otherwise "tModule '%s':\tLine:%lu:\t%s", and dispatches it at the caller's severity. | `box = 0`<br>`formatted = 1`<br>`logged = 1` | `timeGetTime` `DispatchLogOutput` | `Error.c:1546` |
+| 13 | Waiting for a report | log-internal |  | Waiting for a report | Log files are switched off, so the log line is discarded. | `box = 0`<br>`logged = 0`<br>`formatted = 0` |  | `Error.c:1546` |
+| 14 | Waiting for a report | log-message | `!started` | Waiting for a report | The error handler was never started, so the game can only show the warning box "ERROR-Handler has not been started..." and drop the report. | `box = 0`<br>`logged = 0`<br>`formatted = 0`<br>`box = 1` |  | `Error.c:1583` |
+| 15 | Waiting for a report | log-message | `flags & 1` | Waiting for a report | The text is passed through unformatted at level 1. | `box = 0`<br>`formatted = 0`<br>`logged = 1` | `DispatchLogOutput` | `Error.c:1587` |
+| 16 | Waiting for a report | log-message |  | Waiting for a report | Log files are switched off, so the message is discarded. | `box = 0`<br>`logged = 0`<br>`formatted = 0` |  | `Error.c:1587` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
 | `report-fatal` | ReportFatalError(module, line, msg) | Game code hit a condition it cannot continue from and names the source module and line. |
-| `report-error` | ReportError(module, line, msg) | Reports a recoverable error with source module and line. No function in src/Develop calls it, and it is absent from the GOLD program (Error.c:1446-1450). |
+| `report-error` | ReportError(module, line, msg) | Reports a recoverable error with source module and line. No function in src/Develop calls it, and it is absent from the GOLD program (Error.c:1454-1458). |
 | `report-message` | ReportClientMessage(msg) | Server name: ReportMessage. |
 | `log-internal` | LogMessageInternal(module, line, msg, severity) | Game code writes a line to one of the topic logs (AI, simulation, script, cutscene, sound and so on) selected by severity. |
-| `log-message` | LogClientMessage(msg) | Server name: LogMessage. No client function in src/Develop calls LogClientMessage (Error.c:1554-1556). |
+| `log-message` | LogClientMessage(msg) | Server name: LogMessage. No client function in src/Develop calls LogClientMessage (Error.c:1564-1566). |
 
 ## Variables
 
@@ -107,6 +107,6 @@ stateDiagram-v2
 
 - The not-started box uses style 0x30 in ReportFatalError and 0x10030 in the other four functions.
 - LogMessageInternal and LogClientMessage do not test flags == 0 separately and never show a report box.
-- The format string without timestamp starts with a literal 't' ("tModule"), as stored in the binary (Error.c:1548).
-- SERVER builds call ReportFatalError from the allocator and the pool code. The client build compiles those calls out (m_alloc.c:514, m_alloc.c:582, m_alloc.c:662, m_alloc.c:774 inside the server-only m_FreeTracked body, m_alloc.c:1256), so no client function in src/Develop calls ReportFatalError.
-- GOLD has no LogClientMessage (Error.c:1569).
+- The format string without timestamp starts with a literal 't' ("tModule"), as stored in the binary (Error.c:1558).
+- SERVER builds call ReportFatalError from the allocator and the pool code. The client build compiles those calls out (m_alloc.c:515, m_alloc.c:583, m_alloc.c:683, m_alloc.c:797 inside the server-only m_FreeTracked body, m_alloc.c:1324), so no client function in src/Develop calls ReportFatalError.
+- GOLD has no LogClientMessage (Error.c:1579).

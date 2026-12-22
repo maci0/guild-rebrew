@@ -53,16 +53,16 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter |  | Setup | The incantation screen opens and the crypt scene starts. | `line = 0`<br>`lines_shown = 0`<br>`close_requested = 0`<br>`script_running = script_loaded` | `d2_RollSeanceAudioPairs` `d2_LoadForm` `d2_SetOverlayAnimation` `d2_PositionFormWindows` `d2_SetForm` `evt_LoadGfxScript` `gm_FindOrAllocHeadSet` `evt_RunScriptLine` | `d2_RunSeance.c:60` |
-| 1 | Setup | automatic | `sound_ready` | Voiced: waiting for clip start | Sound is available, so all eight formula lines are queued as speech. |  | `sbs_IsReady` `d3snd_QueueSound` | `d2_RunSeance.c:84` |
-| 2 | Setup | automatic |  | Timed: waiting for the next line | Sound is not available, so the lines are paced by game ticks. |  |  | `d2_RunSeance.c:102` |
-| 3 | Voiced: waiting for clip start | voice-started |  | Voiced: line shown, clip playing | The narrator starts a line and its text appears on screen. | `lines_shown++` | `d2_SetForm` `io_AppendText` | `d2_RunSeance.c:94` |
-| 4 | Voiced: line shown, clip playing | voice-ended | `line < 7` | Voiced: waiting for clip start | The line is finished and the next one is awaited. | `line++` |  | `d2_RunSeance.c:96` |
-| 5 | Voiced: line shown, clip playing | voice-ended |  | Closed | The eighth line is finished, which ends the incantation. | `line++` | `d2_DestroyForm` | `d2_RunSeance.c:127` |
-| 6 | Timed: waiting for the next line | timer-elapsed | `line < 8` | Timed: waiting for the next line | The pause is over and the next formula line appears. | `line++`<br>`lines_shown++` | `d2_SetForm` `io_AppendText` | `d2_RunSeance.c:121` |
-| 7 | Timed: waiting for the next line | timer-elapsed |  | Timed: waiting for the next line | All eight lines were shown and the last pause is over, so the screen is marked to close. | `close_requested = 1` |  | `d2_RunSeance.c:117` |
-| 8 | Timed: waiting for the next line | frame | `close_requested` | Closed | The incantation screen is removed. |  | `d2_DestroyForm` | `d2_RunSeance.c:127` |
-| 9 | Timed: waiting for the next line | frame |  | Timed: waiting for the next line | The screen stays up while the timer runs. |  |  | `d2_RunSeance.c:125` |
+| 0 | Not running | enter |  | Setup | The incantation screen opens and the crypt scene starts. | `line = 0`<br>`lines_shown = 0`<br>`close_requested = 0`<br>`script_running = script_loaded` | `d2_RollSeanceAudioPairs` `d2_LoadForm` `d2_SetOverlayAnimation` `d2_PositionFormWindows` `d2_SetForm` `evt_LoadGfxScript` `gm_FindOrAllocHeadSet` `evt_RunScriptLine` | `d2_RunSeance.c:61` |
+| 1 | Setup | automatic | `sound_ready` | Voiced: waiting for clip start | Sound is available, so all eight formula lines are queued as speech. |  | `sbs_IsReady` `d3snd_QueueSound` | `d2_RunSeance.c:85` |
+| 2 | Setup | automatic |  | Timed: waiting for the next line | Sound is not available, so the lines are paced by game ticks. |  |  | `d2_RunSeance.c:103` |
+| 3 | Voiced: waiting for clip start | voice-started |  | Voiced: line shown, clip playing | The narrator starts a line and its text appears on screen. | `lines_shown++` | `d2_SetForm` `io_AppendText` | `d2_RunSeance.c:95` |
+| 4 | Voiced: line shown, clip playing | voice-ended | `line < 7` | Voiced: waiting for clip start | The line is finished and the next one is awaited. | `line++` |  | `d2_RunSeance.c:97` |
+| 5 | Voiced: line shown, clip playing | voice-ended |  | Closed | The eighth line is finished, which ends the incantation. | `line++` | `d2_DestroyForm` | `d2_RunSeance.c:128` |
+| 6 | Timed: waiting for the next line | timer-elapsed | `line < 8` | Timed: waiting for the next line | The pause is over and the next formula line appears. | `line++`<br>`lines_shown++` | `d2_SetForm` `io_AppendText` | `d2_RunSeance.c:122` |
+| 7 | Timed: waiting for the next line | timer-elapsed |  | Timed: waiting for the next line | All eight lines were shown and the last pause is over, so the screen is marked to close. | `close_requested = 1` |  | `d2_RunSeance.c:118` |
+| 8 | Timed: waiting for the next line | frame | `close_requested` | Closed | The incantation screen is removed. |  | `d2_DestroyForm` | `d2_RunSeance.c:128` |
+| 9 | Timed: waiting for the next line | frame |  | Timed: waiting for the next line | The screen stays up while the timer runs. |  |  | `d2_RunSeance.c:126` |
 
 ## Events
 

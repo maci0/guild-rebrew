@@ -47,14 +47,14 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | New entry (call counter 0) | tick | `!has_model` | Entry removed | The character has no model to fade, so the action is dropped. |  | `ch_RemoveQueueEntry` | `ch_UpdateFade.c:53` |
-| 1 | New entry (call counter 0) | tick | `!rendered && !detached` | Entry removed | The character is not on screen and still belongs to the scene, so it is hidden at once without a fade. | `visible = 0` | `ch_SetVisible` `ch_RemoveQueueEntry` | `ch_UpdateFade.c:58` |
-| 2 | New entry (call counter 0) | tick | `!rendered` | Entry removed | The character is not on screen, so it is shown or hidden at once without a fade. | `visible = fade_in` | `ch_SetVisible` `ch_RemoveQueueEntry` | `ch_UpdateFade.c:61` |
-| 3 | New entry (call counter 0) | tick |  | Fading | Start time is ch_UpdateTime - 1. Flag 0x4000 is cleared. The first alpha step follows in the same call. | `visible = 1`<br>`fading_flag = 1` | `ch_SetVisible` `d3_ChangeObjectTransparency` | `ch_UpdateFade.c:66` |
-| 4 | Fading | tick | `fade_in && progress < 10 && crowd_near` | Postponed by a wait action | The start time is reset, the found character gets flag 0x4000 and a wait action (kind 0x3b, 0x4b ticks) is inserted in front of this entry. |  | `ch_FindNearbyCharacters` `ch_InsertAction` | `ch_UpdateFade.c:91` |
-| 5 | Fading | tick | `progress >= 100` | Entry removed | Alpha is reset to 0xff on all three models before the final visibility is set. | `fading_flag = 0`<br>`visible = fade_in` | `d3_ChangeObjectTransparency` `ch_SetVisible` `ch_RemoveQueueEntry` | `ch_UpdateFade.c:107` |
-| 6 | Fading | tick |  | Fading | One fade step: the transparency moves toward the target. |  | `d3_ChangeObjectTransparency` | `ch_UpdateFade.c:99` |
-| 7 | Postponed by a wait action | wait-done |  | Fading | The place is free again and the fade in starts. |  |  | `ch_UpdateWait.c:15` |
+| 0 | New entry (call counter 0) | tick | `!has_model` | Entry removed | The character has no model to fade, so the action is dropped. |  | `ch_RemoveQueueEntry` | `ch_UpdateFade.c:54` |
+| 1 | New entry (call counter 0) | tick | `!rendered && !detached` | Entry removed | The character is not on screen and still belongs to the scene, so it is hidden at once without a fade. | `visible = 0` | `ch_SetVisible` `ch_RemoveQueueEntry` | `ch_UpdateFade.c:59` |
+| 2 | New entry (call counter 0) | tick | `!rendered` | Entry removed | The character is not on screen, so it is shown or hidden at once without a fade. | `visible = fade_in` | `ch_SetVisible` `ch_RemoveQueueEntry` | `ch_UpdateFade.c:62` |
+| 3 | New entry (call counter 0) | tick |  | Fading | Start time is ch_UpdateTime - 1. Flag 0x4000 is cleared. The first alpha step follows in the same call. | `visible = 1`<br>`fading_flag = 1` | `ch_SetVisible` `d3_ChangeObjectTransparency` | `ch_UpdateFade.c:67` |
+| 4 | Fading | tick | `fade_in && progress < 10 && crowd_near` | Postponed by a wait action | The start time is reset, the found character gets flag 0x4000 and a wait action (kind 0x3b, 0x4b ticks) is inserted in front of this entry. |  | `ch_FindNearbyCharacters` `ch_InsertAction` | `ch_UpdateFade.c:92` |
+| 5 | Fading | tick | `progress >= 100` | Entry removed | Alpha is reset to 0xff on all three models before the final visibility is set. | `fading_flag = 0`<br>`visible = fade_in` | `d3_ChangeObjectTransparency` `ch_SetVisible` `ch_RemoveQueueEntry` | `ch_UpdateFade.c:108` |
+| 6 | Fading | tick |  | Fading | One fade step: the transparency moves toward the target. |  | `d3_ChangeObjectTransparency` | `ch_UpdateFade.c:100` |
+| 7 | Postponed by a wait action | wait-done |  | Fading | The place is free again and the fade in starts. |  |  | `ch_UpdateWait.c:16` |
 
 ## Events
 
@@ -85,4 +85,4 @@ stateDiagram-v2
 ## Notes
 
 - Alpha is progress for a fade in and 1 - progress for a fade out, clamped to 0..1 and scaled to 255.
-- The end test is alpha == 0 or alpha == 255, so a fade in whose computed alpha is exactly 0 would also end and hide the character (ch_UpdateFade.c:118). The start offset of one tick avoids that on the first call.
+- The end test is alpha == 0 or alpha == 255, so a fade in whose computed alpha is exactly 0 would also end and hide the character (ch_UpdateFade.c:119). The start offset of one tick avoids that on the first call.

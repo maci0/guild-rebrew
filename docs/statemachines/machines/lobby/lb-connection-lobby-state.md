@@ -64,8 +64,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Free slot | accept |  | Connected, not introduced | A player's game connects. The server gives it the first free slot and a new id. The connection that takes slot 0 gets flag 0x400 and is the host (server.c:1070-1072); at the start of a session that is the first player to connect. |  |  | `server.c:1067` |
-| 1 | Connected, not introduced | hello |  | In lobby, not yet joined | The client's first packet arrives. For a type 3 packet the server answers with the connection id and whether this client is host (1) or guest (2) (server.c:1325-1343). Whatever the packet type, the slot then switches to lobby mode: 0x2 and 0x80 cleared, 0x200 set. |  | `srv_PutConnSCommand` | `server.c:1349` |
+| 0 | Free slot | accept |  | Connected, not introduced | A player's game connects. The server gives it the first free slot and a new id. The connection that takes slot 0 gets flag 0x400 and is the host (server.c:1069-1071); at the start of a session that is the first player to connect. |  |  | `server.c:1066` |
+| 1 | Connected, not introduced | hello |  | In lobby, not yet joined | The client's first packet arrives. For a type 3 packet the server answers with the connection id and whether this client is host (1) or guest (2) (server.c:1324-1342). Whatever the packet type, the slot then switches to lobby mode: 0x2 and 0x80 cleared, 0x200 set. |  | `srv_PutConnSCommand` | `server.c:1348` |
 | 2 | In lobby, not yet joined | join | `!lobby_full` | Joined, not ready | The player's record is stored and announced to everybody in the lobby. The player is now visible. |  | `lb_ExPlayerHasJoined` | `lobbycommands.c:240` |
 | 3 | In lobby, not yet joined | join | `lobby_full` | Free slot | The lobby already holds the configured number of players. The newcomer is told 'Game is full' and disconnected. |  | `cm_ClosePlayerConnection` | `lobbycommands.c:151` |
 | 4 | Joined, not ready | ready | `want_ready` | Joined and ready | The player ticks 'ready'. Everybody in the lobby sees the mark. |  |  | `lobbycommands.c:79` |
@@ -74,13 +74,13 @@ stateDiagram-v2
 | 7 | Joined and ready | ready | `want_ready` | Joined and ready | The player repeats 'ready'. The lobby is told again. |  |  | `lobbycommands.c:79` |
 | 8 | Joined, not ready | leave |  | Leave requested | The player leaves. The others are told, and whether the leaver was the host. |  |  | `lobbycommands.c:275` |
 | 9 | Joined and ready | leave |  | Leave requested | A ready player leaves. The others are told. |  |  | `lobbycommands.c:275` |
-| 10 | Leave requested | loop | `!is_host` | Free slot | The lobby loop finds the leave mark on a guest and closes its connection. The slot is free again. |  | `cm_ClosePlayerConnection` | `server.c:379` |
-| 11 | Leave requested | loop | `is_host` | Session ended by host | The lobby loop finds the leave mark on the host. The server logs 'Terminating, serving host requested <<END OF SESSION>>' and shuts down. | `session_over = 1` |  | `server.c:374` |
-| 12 | Joined and ready | loop | `all_ready` | In game | All seats are taken and everybody is ready. The server logs 'SERVER>>>> ALL PLAYER ARE READY', leaves the lobby loop and moves every active slot into the game. |  |  | `server.c:390` |
-| 13 | Connected, not introduced | drop |  | Free slot | The connection breaks before the client introduced itself. |  |  | `server.c:1126` |
-| 14 | In lobby, not yet joined | drop |  | Free slot | The connection breaks before the player joined. |  |  | `server.c:1126` |
-| 15 | Joined, not ready | drop |  | Free slot | The connection breaks. The slot is cleared without a leave message from this function. |  |  | `server.c:1126` |
-| 16 | Joined and ready | drop |  | Free slot | The connection of a ready player breaks. The slot is cleared. |  |  | `server.c:1126` |
+| 10 | Leave requested | loop | `!is_host` | Free slot | The lobby loop finds the leave mark on a guest and closes its connection. The slot is free again. |  | `cm_ClosePlayerConnection` | `server.c:378` |
+| 11 | Leave requested | loop | `is_host` | Session ended by host | The lobby loop finds the leave mark on the host. The server logs 'Terminating, serving host requested <<END OF SESSION>>' and shuts down. | `session_over = 1` |  | `server.c:373` |
+| 12 | Joined and ready | loop | `all_ready` | In game | All seats are taken and everybody is ready. The server logs 'SERVER>>>> ALL PLAYER ARE READY', leaves the lobby loop and moves every active slot into the game. |  |  | `server.c:389` |
+| 13 | Connected, not introduced | drop |  | Free slot | The connection breaks before the client introduced itself. |  |  | `server.c:1125` |
+| 14 | In lobby, not yet joined | drop |  | Free slot | The connection breaks before the player joined. |  |  | `server.c:1125` |
+| 15 | Joined, not ready | drop |  | Free slot | The connection breaks. The slot is cleared without a leave message from this function. |  |  | `server.c:1125` |
+| 16 | Joined and ready | drop |  | Free slot | The connection of a ready player breaks. The slot is cleared. |  |  | `server.c:1125` |
 
 ## Events
 
@@ -119,8 +119,8 @@ stateDiagram-v2
 ## Notes
 
 - Other flag bits in the same word are transport state and are not modelled: 0x80 packet ready, 0x20 and 0x40 set by system messages 1 and 0xe during the game.
-- The start condition reads the slot count, not the joined count: connected_players counts every slot whose flag word is nonzero (server.c:310-316), and each of them must have 0x800 (server.c:321-333). A connection that has not joined therefore blocks the start.
-- While waiting, the server broadcasts its announce packet every 3000 ms with the current player count (server.c:341-345).
+- The start condition reads the slot count, not the joined count: connected_players counts every slot whose flag word is nonzero (server.c:309-315), and each of them must have 0x800 (server.c:320-332). A connection that has not joined therefore blocks the start.
+- While waiting, the server broadcasts its announce packet every 3000 ms with the current player count (server.c:340-344).
 - The start transition sets (flags & ~0x200) | 0x4004 on every slot with mask 1, including one that never set ready, although the condition before it excludes that case.
-- The server tells nobody when a connection drops without a leave request. cm_ClosePlayerConnection (server.c:1126, SERVER 0x1000a2e0, EXACT) shuts the socket, clears the flag word, the id and 87 bytes of the slot and logs Connection dropped.; it sends nothing despite its comment. Its drop callers srv_ReceivePacketHeader (0x1000a340, EXACT, server.c:1169, 1178, 1202, 1211) and srv_SendPlayerData (0x1000a490, EXACT, server.c:1253, 1261) only log the timeout or Winsock error first. The cleared slot drops out of the player count of the next announce packet and of the start condition. Whether the remaining clients detect the loss by other means is not traced here.
+- The server tells nobody when a connection drops without a leave request. cm_ClosePlayerConnection (server.c:1125, SERVER 0x1000a2e0, EXACT) shuts the socket, clears the flag word, the id and 87 bytes of the slot and logs Connection dropped.; it sends nothing despite its comment. Its drop callers srv_ReceivePacketHeader (0x1000a340, EXACT, server.c:1168, 1177, 1201, 1210) and srv_SendPlayerData (0x1000a490, EXACT, server.c:1252, 1260) only log the timeout or Winsock error first. The cleared slot drops out of the player count of the next announce packet and of the start condition. Whether the remaining clients detect the loss by other means is not traced here.
 - The code after the lobby loop (map transfer and game loop) belongs to the server slice.

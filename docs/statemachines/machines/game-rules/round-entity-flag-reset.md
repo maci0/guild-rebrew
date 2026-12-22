@@ -42,10 +42,10 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Latches clear | use-verhoer |  | Some latch set | The interrogation privilege is marked as used for this round. | `flags_1cc \|= 0x40000` | `cm_RequestChangeBits` | `gm_HandleVerhoer.c:87` |
 | 1 | Some latch set | use-verhoer |  | Some latch set | Another latch was already set; the Verhoer bit is added. | `flags_1cc \|= 0x40000` | `cm_RequestChangeBits` | `gm_HandleVerhoer.c:87` |
-| 2 | Latches clear | use-slot-upgrade |  | Some latch set | An AI dynasty bought building slots and may not do so again this round. | `flags_1c8 \|= 8` |  | `gm_TryAutoUpgradeBuildingSlots.c:138` |
-| 3 | Some latch set | use-slot-upgrade |  | Some latch set | Another latch was already set; the slot upgrade bit is added. | `flags_1c8 \|= 8` |  | `gm_TryAutoUpgradeBuildingSlots.c:138` |
-| 4 | Some latch set | round-change |  | Latches clear | The round change clears every per round bit and keeps the permanent ones. | `flags_1c8 &= 0xe0874703`<br>`flags_1cc &= 0x3d31ffc7` |  | `gm_RunRoundUpdate.c:110` |
-| 5 | Latches clear | round-change |  | Latches clear | Nothing was latched; the masks still run. | `flags_1c8 &= 0xe0874703`<br>`flags_1cc &= 0x3d31ffc7` |  | `gm_RunRoundUpdate.c:111` |
+| 2 | Latches clear | use-slot-upgrade |  | Some latch set | An AI dynasty bought building slots and may not do so again this round. | `flags_1c8 \|= 8` |  | `gm_TryAutoUpgradeBuildingSlots.c:139` |
+| 3 | Some latch set | use-slot-upgrade |  | Some latch set | Another latch was already set; the slot upgrade bit is added. | `flags_1c8 \|= 8` |  | `gm_TryAutoUpgradeBuildingSlots.c:139` |
+| 4 | Some latch set | round-change |  | Latches clear | The round change clears every per round bit and keeps the permanent ones. | `flags_1c8 &= 0xe0874703`<br>`flags_1cc &= 0x3d31ffc7` |  | `gm_RunRoundUpdate.c:105` |
+| 5 | Latches clear | round-change |  | Latches clear | Nothing was latched; the masks still run. | `flags_1c8 &= 0xe0874703`<br>`flags_1cc &= 0x3d31ffc7` |  | `gm_RunRoundUpdate.c:106` |
 
 ## Events
 

@@ -48,12 +48,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Listening | ask |  | Still in the race? | A new round begins. | `bid = 0` |  | `cut_HandleAuctionEvent.c:18` |
-| 1 | Still in the race? | automatic | `listed == 0 \|\| dropped_out \|\| !record_found` | No bid | He is not a bidder, has already given up, or his record cannot be found. |  |  | `cut_HandleAuctionEvent.c:23` |
-| 2 | Still in the race? | automatic |  | Can he afford it? | He works out his limit. | `budget = min(wealth / 100 * share, price + counter * 32000)` | `gm_AccumulateTyped2` | `cut_HandleAuctionEvent.c:36` |
-| 3 | Can he afford it? | automatic | `budget < price` | No bid | The price is above his limit. |  |  | `cut_HandleAuctionEvent.c:41` |
-| 4 | Can he afford it? | automatic | `roll <= price / max(1, budget / 100)` | No bid | The price is close to his limit and he loses interest. |  |  | `cut_HandleAuctionEvent.c:44` |
-| 5 | Can he afford it? | automatic |  | Bid made | He raises the price, but never to more than about double. | `bid = price + (min(budget, price * 2) - price) / 100 * spread * counter / 10` |  | `cut_HandleAuctionEvent.c:52` |
+| 0 | Listening | ask |  | Still in the race? | A new round begins. | `bid = 0` |  | `cut_HandleAuctionEvent.c:19` |
+| 1 | Still in the race? | automatic | `listed == 0 \|\| dropped_out \|\| !record_found` | No bid | He is not a bidder, has already given up, or his record cannot be found. |  |  | `cut_HandleAuctionEvent.c:24` |
+| 2 | Still in the race? | automatic |  | Can he afford it? | He works out his limit. | `budget = min(wealth / 100 * share, price + counter * 32000)` | `gm_AccumulateTyped2` | `cut_HandleAuctionEvent.c:37` |
+| 3 | Can he afford it? | automatic | `budget < price` | No bid | The price is above his limit. |  |  | `cut_HandleAuctionEvent.c:42` |
+| 4 | Can he afford it? | automatic | `roll <= price / max(1, budget / 100)` | No bid | The price is close to his limit and he loses interest. |  |  | `cut_HandleAuctionEvent.c:45` |
+| 5 | Can he afford it? | automatic |  | Bid made | He raises the price, but never to more than about double. | `bid = price + (min(budget, price * 2) - price) / 100 * spread * counter / 10` |  | `cut_HandleAuctionEvent.c:53` |
 
 ## Events
 

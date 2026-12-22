@@ -74,26 +74,26 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not evaluated | start |  | Already cursed? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `ai_StartVerfluchen.c:25` |
-| 1 | Rejected (returns 0) | start |  | Already cursed? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `ai_StartVerfluchen.c:25` |
-| 2 | Selected (returns 0x45) | start |  | Already cursed? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `ai_StartVerfluchen.c:25` |
-| 3 | Executed | start |  | Already cursed? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `ai_StartVerfluchen.c:25` |
-| 4 | Selected (returns 0x45) | run |  | Execute curse | The decision loop executes the stored method for the entity. |  |  | `ai_RunVerfluchen.c:14` |
-| 5 | Already cursed? | automatic | `flag_0x10` | Rejected (returns 0) | The actor has already cursed someone this round, so it cannot curse again until the round changes. | returns `0` |  | `ai_StartVerfluchen.c:43` |
-| 6 | Already cursed? | automatic |  | action is 0 or 0x45? | No curse is running, so the actor may consider one. |  |  | `ai_StartVerfluchen.c:43` |
-| 7 | action is 0 or 0x45? | automatic | `action != 0x45 && action != 0` | Rejected (returns 0) | Another method asked, and cursing serves no other method. | returns `0` |  | `ai_StartVerfluchen.c:46` |
-| 8 | action is 0 or 0x45? | automatic |  | Top-level, has stat 0xe, not kind 3? | The character thinks of cursing someone on its own account, not for another method, so its own abilities are checked next. |  |  | `ai_StartVerfluchen.c:46` |
-| 9 | Top-level, has stat 0xe, not kind 3? | automatic | `busy != 0 \|\| stat_level == 0 \|\| kind3` | Rejected (returns 0) | The actor lacks the skill, is the wrong kind of entity or was asked on behalf of another method. | returns `0` | `gm_CheckStatLevel` | `ai_StartVerfluchen.c:49` |
-| 10 | Top-level, has stat 0xe, not kind 3? | automatic |  | Building with object 0x28a? | The actor is able to curse. It now needs a place to do it. |  | `gm_CheckStatLevel` | `ai_StartVerfluchen.c:49` |
-| 11 | Building with object 0x28a? | automatic | `capacity == 0` | Rejected (returns 0) | The actor owns no building with the curse object 0x28a, so it cannot curse. | returns `0` | `gm_QueryEntities` `gm_GetBuildingSlotCapacity` | `ai_StartVerfluchen.c:70` |
-| 12 | Building with object 0x28a? | automatic |  | Rival found? | A suitable building exists. Its slot capacity limits the curse strength. |  | `gm_QueryEntities` `gm_GetBuildingSlotCapacity` | `ai_StartVerfluchen.c:70` |
-| 13 | Rival found? | automatic | `!rival_found` | Rejected (returns 0) | No suitable target exists among the entities the actor knows, so the plan is dropped. | returns `0` | `ai_SelectRankedCandidates` `gm_RandomMod` | `ai_StartVerfluchen.c:74` |
-| 14 | Rival found? | automatic |  | Lower tier until affordable | A victim is chosen. The strength is now lowered until the actor can pay for it. | `n = capacity - 1` | `ai_SelectRankedCandidates` `gm_RandomMod` `gm_SumQueryEntryValues` `gm_CalcPersonWealth` | `ai_StartVerfluchen.c:80` |
-| 15 | Lower tier until affordable | automatic | `n <= 0` | Rejected (returns 0) | Even the weakest curse is too expensive, so the plan is dropped. | returns `0` |  | `ai_StartVerfluchen.c:86` |
-| 16 | Lower tier until affordable | automatic | `money > max(n, 1) * 32000` | Roll final strength | A quarter of the actor's stock value covers this strength (32000 per tier). |  |  | `ai_StartVerfluchen.c:81` |
-| 17 | Lower tier until affordable | automatic |  | Lower tier until affordable | Too expensive at this strength, so the actor tries one tier lower. | `n--` |  | `ai_StartVerfluchen.c:80` |
-| 18 | Roll final strength | automatic |  | Selected (returns 0x45) | Victim, strength and price of the curse are fixed, so the curse can be cast. out = {type 7, +4 target entity id, +0xc n, +0x10 cost}. | `n = min(rnd, n)`<br>`cost = max(n, 1) * 32`<br>`ret = 0x45`<br>returns `0x45` | `gm_RandomMod` | `ai_StartVerfluchen.c:88` |
-| 19 | Execute curse | automatic |  | Executed | Requests bit 0x10 at +0x1cc, transfers -action[0x10] currency and sends message 0x9d with subtype 2. | `flag_0x10 = 1`<br>`run_ret = 0x45`<br>returns `0x45` | `cm_RequestChangeBits` `cm_RequestTransferCurrencyNoKill` `cm_SendCopyEntityData` | `ai_RunVerfluchen.c:18` |
+| 0 | Not evaluated | start |  | Already cursed? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `ai_StartVerfluchen.c:26` |
+| 1 | Rejected (returns 0) | start |  | Already cursed? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `ai_StartVerfluchen.c:26` |
+| 2 | Selected (returns 0x45) | start |  | Already cursed? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `ai_StartVerfluchen.c:26` |
+| 3 | Executed | start |  | Already cursed? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `ai_StartVerfluchen.c:26` |
+| 4 | Selected (returns 0x45) | run |  | Execute curse | The decision loop executes the stored method for the entity. |  |  | `ai_RunVerfluchen.c:55` |
+| 5 | Already cursed? | automatic | `flag_0x10` | Rejected (returns 0) | The actor has already cursed someone this round, so it cannot curse again until the round changes. | returns `0` |  | `ai_StartVerfluchen.c:44` |
+| 6 | Already cursed? | automatic |  | action is 0 or 0x45? | No curse is running, so the actor may consider one. |  |  | `ai_StartVerfluchen.c:44` |
+| 7 | action is 0 or 0x45? | automatic | `action != 0x45 && action != 0` | Rejected (returns 0) | Another method asked, and cursing serves no other method. | returns `0` |  | `ai_StartVerfluchen.c:47` |
+| 8 | action is 0 or 0x45? | automatic |  | Top-level, has stat 0xe, not kind 3? | The character thinks of cursing someone on its own account, not for another method, so its own abilities are checked next. |  |  | `ai_StartVerfluchen.c:47` |
+| 9 | Top-level, has stat 0xe, not kind 3? | automatic | `busy != 0 \|\| stat_level == 0 \|\| kind3` | Rejected (returns 0) | The actor lacks the skill, is the wrong kind of entity or was asked on behalf of another method. | returns `0` | `gm_CheckStatLevel` | `ai_StartVerfluchen.c:50` |
+| 10 | Top-level, has stat 0xe, not kind 3? | automatic |  | Building with object 0x28a? | The actor is able to curse. It now needs a place to do it. |  | `gm_CheckStatLevel` | `ai_StartVerfluchen.c:50` |
+| 11 | Building with object 0x28a? | automatic | `capacity == 0` | Rejected (returns 0) | The actor owns no building with the curse object 0x28a, so it cannot curse. | returns `0` | `gm_QueryEntities` `gm_GetBuildingSlotCapacity` | `ai_StartVerfluchen.c:71` |
+| 12 | Building with object 0x28a? | automatic |  | Rival found? | A suitable building exists. Its slot capacity limits the curse strength. |  | `gm_QueryEntities` `gm_GetBuildingSlotCapacity` | `ai_StartVerfluchen.c:71` |
+| 13 | Rival found? | automatic | `!rival_found` | Rejected (returns 0) | No suitable target exists among the entities the actor knows, so the plan is dropped. | returns `0` | `ai_SelectRankedCandidates` `gm_RandomMod` | `ai_StartVerfluchen.c:75` |
+| 14 | Rival found? | automatic |  | Lower tier until affordable | A victim is chosen. The strength is now lowered until the actor can pay for it. | `n = capacity - 1` | `ai_SelectRankedCandidates` `gm_RandomMod` `gm_SumQueryEntryValues` `gm_CalcPersonWealth` | `ai_StartVerfluchen.c:81` |
+| 15 | Lower tier until affordable | automatic | `n <= 0` | Rejected (returns 0) | Even the weakest curse is too expensive, so the plan is dropped. | returns `0` |  | `ai_StartVerfluchen.c:87` |
+| 16 | Lower tier until affordable | automatic | `money > max(n, 1) * 32000` | Roll final strength | A quarter of the actor's stock value covers this strength (32000 per tier). |  |  | `ai_StartVerfluchen.c:82` |
+| 17 | Lower tier until affordable | automatic |  | Lower tier until affordable | Too expensive at this strength, so the actor tries one tier lower. | `n--` |  | `ai_StartVerfluchen.c:81` |
+| 18 | Roll final strength | automatic |  | Selected (returns 0x45) | Victim, strength and price of the curse are fixed, so the curse can be cast. out = {type 7, +4 target entity id, +0xc n, +0x10 cost}. | `n = min(rnd, n)`<br>`cost = max(n, 1) * 32`<br>`ret = 0x45`<br>returns `0x45` | `gm_RandomMod` | `ai_StartVerfluchen.c:89` |
+| 19 | Execute curse | automatic |  | Executed | Requests bit 0x10 at +0x1cc, transfers -action[0x10] currency and sends message 0x9d with subtype 2. | `flag_0x10 = 1`<br>`run_ret = 0x45`<br>returns `0x45` | `cm_RequestChangeBits` `cm_RequestTransferCurrencyNoKill` `cm_SendCopyEntityData` | `ai_RunVerfluchen.c:59` |
 
 ## Events
 
@@ -131,4 +131,4 @@ stateDiagram-v2
 
 - The run callback has no failure path: it always returns 0x45.
 - GOLD.ai_RunVerfluchen.c is the GOLD edition variant of the run callback.
-- The bit (0x10 of +0x1cc) is requested through cm_RequestChangeBits, so the local flag changes when the server applies the request. It is cleared at every round change: gm_RunRoundUpdate (RELOC, gm_RunRoundUpdate.c:111) masks +0x1cc with 0x3d31ffc7, which drops bit 0x10 (see game-rules/round-entity-flag-reset). ai_StartVerfluchen tests it at ai_StartVerfluchen.c:43, so a character curses at most once per round.
+- The bit (0x10 of +0x1cc) is requested through cm_RequestChangeBits, so the local flag changes when the server applies the request. It is cleared at every round change: gm_RunRoundUpdate (RELOC, gm_RunRoundUpdate.c:106) masks +0x1cc with 0x3d31ffc7, which drops bit 0x10 (see game-rules/round-entity-flag-reset). ai_StartVerfluchen tests it at ai_StartVerfluchen.c:44, so a character curses at most once per round.

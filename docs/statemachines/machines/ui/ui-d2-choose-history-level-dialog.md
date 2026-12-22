@@ -45,12 +45,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not open | open |  | Levels shown | The game calls the function, which starts this dialog. | `ret = 0` | `d2_LoadForm` `d2_CreateRadioGroup` `d2_SetElementEnabled` `d2_SelectRadioGroup` | `d2_RunChooseHistoryLevelDialog.c:36` |
-| 1 | Levels shown | click-accept |  | Which item? | The player confirms the highlighted entry. |  |  | `d2_RunChooseHistoryLevelDialog.c:73` |
-| 2 | Which item? | automatic | `option == 6` | Returned | The player chose to go back. | `mission_index = -1`<br>`ret = 0xff` |  | `d2_RunChooseHistoryLevelDialog.c:74` |
-| 3 | Which item? | automatic | `option == 0` | Returned | The player continues as a free game. | `mission_index = -1`<br>`ret = 0` |  | `d2_RunChooseHistoryLevelDialog.c:79` |
-| 4 | Which item? | automatic | `mission_ret != 0 && mission_ret != 0xff` | Returned | The player chose a mission level and confirmed it. | `mission_index = option - 1`<br>`ret = mission_ret` | `d2_SelectRadioGroup` `d2_ChooseMission` | `d2_RunChooseHistoryLevelDialog.c:101` |
-| 5 | Which item? | automatic |  | Levels shown | The mission was not confirmed, so the list stays, now with the free game item selected (d2_SelectRadioGroup(list, 0) runs before d2_ChooseMission). | `mission_index = option - 1`<br>`ret = mission_ret` | `d2_SelectRadioGroup` `d2_ChooseMission` | `d2_RunChooseHistoryLevelDialog.c:102` |
+| 0 | Not open | open |  | Levels shown | The game calls the function, which starts this dialog. | `ret = 0` | `d2_LoadForm` `d2_CreateRadioGroup` `d2_SetElementEnabled` `d2_SelectRadioGroup` | `d2_RunChooseHistoryLevelDialog.c:152` |
+| 1 | Levels shown | click-accept |  | Which item? | The player confirms the highlighted entry. |  |  | `d2_RunChooseHistoryLevelDialog.c:189` |
+| 2 | Which item? | automatic | `option == 6` | Returned | The player chose to go back. | `mission_index = -1`<br>`ret = 0xff` |  | `d2_RunChooseHistoryLevelDialog.c:190` |
+| 3 | Which item? | automatic | `option == 0` | Returned | The player continues as a free game. | `mission_index = -1`<br>`ret = 0` |  | `d2_RunChooseHistoryLevelDialog.c:195` |
+| 4 | Which item? | automatic | `mission_ret != 0 && mission_ret != 0xff` | Returned | The player chose a mission level and confirmed it. | `mission_index = option - 1`<br>`ret = mission_ret` | `d2_SelectRadioGroup` `d2_ChooseMission` | `d2_RunChooseHistoryLevelDialog.c:217` |
+| 5 | Which item? | automatic |  | Levels shown | The mission was not confirmed, so the list stays, now with the free game item selected (d2_SelectRadioGroup(list, 0) runs before d2_ChooseMission). | `mission_index = option - 1`<br>`ret = mission_ret` | `d2_SelectRadioGroup` `d2_ChooseMission` | `d2_RunChooseHistoryLevelDialog.c:218` |
 
 ## Events
 

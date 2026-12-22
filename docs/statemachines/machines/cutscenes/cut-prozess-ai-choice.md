@@ -48,16 +48,16 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Listening | ask |  | Is it my decision? | The court waits for an answer. | `answer = -1` |  | `cut_HandleProzessEvent.c:21` |
-| 1 | Is it my decision? | automatic | `concerned == 0` | Answer given | Somebody else has to decide. |  |  | `cut_HandleProzessEvent.c:66` |
-| 2 | Is it my decision? | automatic | `phase == 0` | Answer given | The defendant denies light charges, confesses very heavy ones, and otherwise weighs his strength and the mood of the court. | `answer = decision` | `ai_ShouldConfessTrialTorture` | `cut_HandleProzessEvent.c:27` |
-| 3 | Is it my decision? | automatic | `phase == 1` | Answer given | The accuser decides by chance whether to pay for torture. | `answer = decision` | `IsRandomSecondChoice` | `cut_HandleProzessEvent.c:32` |
-| 4 | Is it my decision? | automatic | `phase == 2` | Answer given | The accuser picks any instrument. | `answer = decision` | `ai_SelectRandomTorture` | `cut_HandleProzessEvent.c:37` |
-| 5 | Is it my decision? | automatic | `phase == 3` | Answer given | The torturer goes easy if he likes the defendant clearly better than the accuser. Their relation then improves by 35 points. | `answer = decision` | `ai_ShouldSpareTrialTorture` `cm_RequestCopyEntityData` | `cut_HandleProzessEvent.c:42` |
-| 6 | Is it my decision? | automatic | `phase == 4` | Answer given | A judge votes guilty (0) when trial field +0x48 or +0x8 is 1; that these fields mean a confession was not traced. Otherwise the judge's own favour toward defendant and accuser, their skill 4 duel scores against him and the square of the severity (times 0.0025, added to the accuser) decide, with a 0.1 shift for a defendant carrying object 0x22e. | `answer = decision` | `ai_ShouldAcquitTrial` | `cut_HandleProzessEvent.c:57` |
-| 7 | Is it my decision? | automatic | `phase == 5` | Answer given | The judge gives a milder sentence to people he likes and avoids sentences that would have no effect. | `answer = decision` | `ai_ChooseProzessSentence` | `cut_HandleProzessEvent.c:63` |
-| 8 | Is it my decision? | automatic | `phase == 6` | Answer given | The unused question is answered by chance. | `answer = decision` | `gm_RandomMod` | `cut_HandleProzessEvent.c:50` |
-| 9 | Is it my decision? | automatic |  | Answer given | No such phase exists. |  |  | `cut_HandleProzessEvent.c:22` |
+| 0 | Listening | ask |  | Is it my decision? | The court waits for an answer. | `answer = -1` |  | `cut_HandleProzessEvent.c:23` |
+| 1 | Is it my decision? | automatic | `concerned == 0` | Answer given | Somebody else has to decide. |  |  | `cut_HandleProzessEvent.c:68` |
+| 2 | Is it my decision? | automatic | `phase == 0` | Answer given | The defendant denies light charges, confesses very heavy ones, and otherwise weighs his strength and the mood of the court. | `answer = decision` | `ai_ShouldConfessTrialTorture` | `cut_HandleProzessEvent.c:29` |
+| 3 | Is it my decision? | automatic | `phase == 1` | Answer given | The accuser decides by chance whether to pay for torture. | `answer = decision` | `IsRandomSecondChoice` | `cut_HandleProzessEvent.c:34` |
+| 4 | Is it my decision? | automatic | `phase == 2` | Answer given | The accuser picks any instrument. | `answer = decision` | `ai_SelectRandomTorture` | `cut_HandleProzessEvent.c:39` |
+| 5 | Is it my decision? | automatic | `phase == 3` | Answer given | The torturer goes easy if he likes the defendant clearly better than the accuser. Their relation then improves by 35 points. | `answer = decision` | `ai_ShouldSpareTrialTorture` `cm_RequestCopyEntityData` | `cut_HandleProzessEvent.c:44` |
+| 6 | Is it my decision? | automatic | `phase == 4` | Answer given | A judge votes guilty (0) when trial field +0x48 or +0x8 is 1; that these fields mean a confession was not traced. Otherwise the judge's own favour toward defendant and accuser, their skill 4 duel scores against him and the square of the severity (times 0.0025, added to the accuser) decide, with a 0.1 shift for a defendant carrying object 0x22e. | `answer = decision` | `ai_ShouldAcquitTrial` | `cut_HandleProzessEvent.c:59` |
+| 7 | Is it my decision? | automatic | `phase == 5` | Answer given | The judge gives a milder sentence to people he likes and avoids sentences that would have no effect. | `answer = decision` | `ai_ChooseProzessSentence` | `cut_HandleProzessEvent.c:65` |
+| 8 | Is it my decision? | automatic | `phase == 6` | Answer given | The unused question is answered by chance. | `answer = decision` | `gm_RandomMod` | `cut_HandleProzessEvent.c:52` |
+| 9 | Is it my decision? | automatic |  | Answer given | No such phase exists. |  |  | `cut_HandleProzessEvent.c:24` |
 
 ## Events
 

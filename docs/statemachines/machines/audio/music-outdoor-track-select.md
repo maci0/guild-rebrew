@@ -81,33 +81,33 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | call |  | Find outdoor group | The active group, if any, loses 0x1e score and its active flag first. | `track = 0`<br>`started = 0` |  | `msx_SelectOutdoorTrack.c:27` |
-| 1 | Find outdoor group | automatic | `!group` | No outdoor group | No outdoor group exists in the table. The function gives up without starting music. |  |  | `msx_SelectOutdoorTrack.c:34` |
-| 2 | Find outdoor group | automatic | `has_name` | Track started | The outdoor piece starts. The outdoor group becomes active and its score rises by 30, so the next change of place is more likely to interrupt it. | `track = 15`<br>`started = 1` | `msx_StartTrack` | `msx_SelectOutdoorTrack.c:38` |
-| 3 | Find outdoor group | automatic |  | switch (season) | No remembered piece: go on to the seasonal draw. |  |  | `msx_SelectOutdoorTrack.c:46` |
-| 4 | switch (season) | automatic | `season == 0` | 0 GM_SPRING | The calendar season is spring. |  |  | `msx_SelectOutdoorTrack.c:47` |
-| 5 | 0 GM_SPRING | automatic | `special < 4` | Compare with last outdoor track | The first roll picked the season's featured piece, the herbal piece KraeuterUndPhiolen (chance 4 in 11). | `track = 1` |  | `msx_SelectOutdoorTrack.c:49` |
-| 6 | 0 GM_SPRING | automatic | `roll == 0` | Compare with last outdoor track | The second roll came up 0 (30 in 117): Burgfraeulein is chosen. | `track = 2` |  | `msx_SelectOutdoorTrack.c:53` |
-| 7 | 0 GM_SPRING | automatic | `roll == 1` | Compare with last outdoor track | The second roll came up 1 (29 in 117): ImFruehling is chosen. | `track = 3` |  | `msx_SelectOutdoorTrack.c:56` |
-| 8 | 0 GM_SPRING | automatic |  | Compare with last outdoor track | The second roll came up 2 or 3 (58 in 117): Crescendo is chosen. | `track = 4` |  | `msx_SelectOutdoorTrack.c:59` |
-| 9 | switch (season) | automatic | `season == 1` | 1 GM_SUMMER | The calendar season is summer. |  |  | `msx_SelectOutdoorTrack.c:64` |
-| 10 | 1 GM_SUMMER | automatic | `special < 3` | Compare with last outdoor track | The first roll picked the season's featured piece, Heldenglanz (chance 3 in 11). | `track = 5` |  | `msx_SelectOutdoorTrack.c:66` |
-| 11 | 1 GM_SUMMER | automatic | `roll == 0` | Compare with last outdoor track | The second roll came up 0 (30 in 117): Burgfraeulein is chosen. | `track = 2` |  | `msx_SelectOutdoorTrack.c:70` |
-| 12 | 1 GM_SUMMER | automatic | `roll == 1` | Compare with last outdoor track | The second roll came up 1 (29 in 117): ZurSommerzeit is chosen. | `track = 6` |  | `msx_SelectOutdoorTrack.c:73` |
-| 13 | 1 GM_SUMMER | automatic |  | Compare with last outdoor track | The second roll came up 2 or 3 (58 in 117): MitFlinkemStich is chosen. | `track = 7` |  | `msx_SelectOutdoorTrack.c:76` |
-| 14 | switch (season) | automatic | `season == 2` | 2 GM_AUTUMN | The calendar season is autumn. |  |  | `msx_SelectOutdoorTrack.c:81` |
-| 15 | 2 GM_AUTUMN | automatic | `special < 3` | Compare with last outdoor track | The first roll picked the season's featured piece, DerStolzenTraum (chance 3 in 11). | `track = 8` |  | `msx_SelectOutdoorTrack.c:83` |
-| 16 | 2 GM_AUTUMN | automatic | `roll == 0` | Compare with last outdoor track | The second roll came up 0 (30 in 117): AufDenStrassen is chosen. | `track = 9` |  | `msx_SelectOutdoorTrack.c:87` |
-| 17 | 2 GM_AUTUMN | automatic | `roll == 1` | Compare with last outdoor track | The second roll came up 1 (29 in 117): ImHerbst is chosen. | `track = 10` |  | `msx_SelectOutdoorTrack.c:90` |
-| 18 | 2 GM_AUTUMN | automatic |  | Compare with last outdoor track | The second roll came up 2 or 3 (58 in 117): BurgUndFeste is chosen. | `track = 11` |  | `msx_SelectOutdoorTrack.c:93` |
-| 19 | switch (season) | automatic | `season == 3` | 3 GM_WINTER | The calendar season is winter. |  |  | `msx_SelectOutdoorTrack.c:98` |
-| 20 | 3 GM_WINTER | automatic | `special < 4` | Compare with last outdoor track | The first roll picked the season's featured piece, SchmerzlichErinnerung (chance 4 in 11). | `track = 12` |  | `msx_SelectOutdoorTrack.c:100` |
-| 21 | 3 GM_WINTER | automatic | `roll == 0` | Compare with last outdoor track | The second roll came up 0 (30 in 117): AufDenStrassen is chosen. | `track = 9` |  | `msx_SelectOutdoorTrack.c:104` |
-| 22 | 3 GM_WINTER | automatic | `roll == 1` | Compare with last outdoor track | The second roll came up 1 (29 in 117): InkalterNovembernacht is chosen. | `track = 13` |  | `msx_SelectOutdoorTrack.c:107` |
-| 23 | 3 GM_WINTER | automatic |  | Compare with last outdoor track | The second roll came up 2 or 3 (58 in 117): ImmerKalt is chosen. | `track = 14` |  | `msx_SelectOutdoorTrack.c:110` |
-| 24 | Compare with last outdoor track | automatic | `same_as_last` | Draw again | The draw produced the same piece that played last, so it is thrown away and drawn again. |  |  | `msx_SelectOutdoorTrack.c:121` |
-| 25 | Compare with last outdoor track | automatic |  | Track started | The drawn seasonal piece starts as the new outdoor music. The name was written into the outdoor group's name field, so a later call resumes it until the season changes or the piece ends within 20 s of its length. score += 0x1e, msx_LastOutdoorTrackName cleared, active = 1. | `started = 1` | `msx_StartTrack` | `msx_SelectOutdoorTrack.c:125` |
-| 26 | Draw again | reroll |  | switch (season) | A fresh pair of random numbers is drawn for the season. |  |  | `msx_SelectOutdoorTrack.c:45` |
+| 0 | any state | call |  | Find outdoor group | The active group, if any, loses 0x1e score and its active flag first. | `track = 0`<br>`started = 0` |  | `msx_SelectOutdoorTrack.c:28` |
+| 1 | Find outdoor group | automatic | `!group` | No outdoor group | No outdoor group exists in the table. The function gives up without starting music. |  |  | `msx_SelectOutdoorTrack.c:35` |
+| 2 | Find outdoor group | automatic | `has_name` | Track started | The outdoor piece starts. The outdoor group becomes active and its score rises by 30, so the next change of place is more likely to interrupt it. | `track = 15`<br>`started = 1` | `msx_StartTrack` | `msx_SelectOutdoorTrack.c:39` |
+| 3 | Find outdoor group | automatic |  | switch (season) | No remembered piece: go on to the seasonal draw. |  |  | `msx_SelectOutdoorTrack.c:47` |
+| 4 | switch (season) | automatic | `season == 0` | 0 GM_SPRING | The calendar season is spring. |  |  | `msx_SelectOutdoorTrack.c:48` |
+| 5 | 0 GM_SPRING | automatic | `special < 4` | Compare with last outdoor track | The first roll picked the season's featured piece, the herbal piece KraeuterUndPhiolen (chance 4 in 11). | `track = 1` |  | `msx_SelectOutdoorTrack.c:50` |
+| 6 | 0 GM_SPRING | automatic | `roll == 0` | Compare with last outdoor track | The second roll came up 0 (30 in 117): Burgfraeulein is chosen. | `track = 2` |  | `msx_SelectOutdoorTrack.c:54` |
+| 7 | 0 GM_SPRING | automatic | `roll == 1` | Compare with last outdoor track | The second roll came up 1 (29 in 117): ImFruehling is chosen. | `track = 3` |  | `msx_SelectOutdoorTrack.c:57` |
+| 8 | 0 GM_SPRING | automatic |  | Compare with last outdoor track | The second roll came up 2 or 3 (58 in 117): Crescendo is chosen. | `track = 4` |  | `msx_SelectOutdoorTrack.c:60` |
+| 9 | switch (season) | automatic | `season == 1` | 1 GM_SUMMER | The calendar season is summer. |  |  | `msx_SelectOutdoorTrack.c:65` |
+| 10 | 1 GM_SUMMER | automatic | `special < 3` | Compare with last outdoor track | The first roll picked the season's featured piece, Heldenglanz (chance 3 in 11). | `track = 5` |  | `msx_SelectOutdoorTrack.c:67` |
+| 11 | 1 GM_SUMMER | automatic | `roll == 0` | Compare with last outdoor track | The second roll came up 0 (30 in 117): Burgfraeulein is chosen. | `track = 2` |  | `msx_SelectOutdoorTrack.c:71` |
+| 12 | 1 GM_SUMMER | automatic | `roll == 1` | Compare with last outdoor track | The second roll came up 1 (29 in 117): ZurSommerzeit is chosen. | `track = 6` |  | `msx_SelectOutdoorTrack.c:74` |
+| 13 | 1 GM_SUMMER | automatic |  | Compare with last outdoor track | The second roll came up 2 or 3 (58 in 117): MitFlinkemStich is chosen. | `track = 7` |  | `msx_SelectOutdoorTrack.c:77` |
+| 14 | switch (season) | automatic | `season == 2` | 2 GM_AUTUMN | The calendar season is autumn. |  |  | `msx_SelectOutdoorTrack.c:82` |
+| 15 | 2 GM_AUTUMN | automatic | `special < 3` | Compare with last outdoor track | The first roll picked the season's featured piece, DerStolzenTraum (chance 3 in 11). | `track = 8` |  | `msx_SelectOutdoorTrack.c:84` |
+| 16 | 2 GM_AUTUMN | automatic | `roll == 0` | Compare with last outdoor track | The second roll came up 0 (30 in 117): AufDenStrassen is chosen. | `track = 9` |  | `msx_SelectOutdoorTrack.c:88` |
+| 17 | 2 GM_AUTUMN | automatic | `roll == 1` | Compare with last outdoor track | The second roll came up 1 (29 in 117): ImHerbst is chosen. | `track = 10` |  | `msx_SelectOutdoorTrack.c:91` |
+| 18 | 2 GM_AUTUMN | automatic |  | Compare with last outdoor track | The second roll came up 2 or 3 (58 in 117): BurgUndFeste is chosen. | `track = 11` |  | `msx_SelectOutdoorTrack.c:94` |
+| 19 | switch (season) | automatic | `season == 3` | 3 GM_WINTER | The calendar season is winter. |  |  | `msx_SelectOutdoorTrack.c:99` |
+| 20 | 3 GM_WINTER | automatic | `special < 4` | Compare with last outdoor track | The first roll picked the season's featured piece, SchmerzlichErinnerung (chance 4 in 11). | `track = 12` |  | `msx_SelectOutdoorTrack.c:101` |
+| 21 | 3 GM_WINTER | automatic | `roll == 0` | Compare with last outdoor track | The second roll came up 0 (30 in 117): AufDenStrassen is chosen. | `track = 9` |  | `msx_SelectOutdoorTrack.c:105` |
+| 22 | 3 GM_WINTER | automatic | `roll == 1` | Compare with last outdoor track | The second roll came up 1 (29 in 117): InkalterNovembernacht is chosen. | `track = 13` |  | `msx_SelectOutdoorTrack.c:108` |
+| 23 | 3 GM_WINTER | automatic |  | Compare with last outdoor track | The second roll came up 2 or 3 (58 in 117): ImmerKalt is chosen. | `track = 14` |  | `msx_SelectOutdoorTrack.c:111` |
+| 24 | Compare with last outdoor track | automatic | `same_as_last` | Draw again | The draw produced the same piece that played last, so it is thrown away and drawn again. |  |  | `msx_SelectOutdoorTrack.c:122` |
+| 25 | Compare with last outdoor track | automatic |  | Track started | The drawn seasonal piece starts as the new outdoor music. The name was written into the outdoor group's name field, so a later call resumes it until the season changes or the piece ends within 20 s of its length. score += 0x1e, msx_LastOutdoorTrackName cleared, active = 1. | `started = 1` | `msx_StartTrack` | `msx_SelectOutdoorTrack.c:126` |
+| 26 | Draw again | reroll |  | switch (season) | A fresh pair of random numbers is drawn for the season. |  |  | `msx_SelectOutdoorTrack.c:46` |
 
 ## Events
 

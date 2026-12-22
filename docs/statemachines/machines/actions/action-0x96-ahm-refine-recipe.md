@@ -53,18 +53,18 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Being created | create | `start_ok` | 0 Working | The alchemist goes to the lab and starts to improve a recipe already known. Stores the result and duration, stamps the time and attaches the record to the alchemist with he_AssignActionSlot. |  | `gm_LookupEntityRecordById` `ahm_FindRecipePrototypeByKey` `ahm_CalcResearchStep` `gm_AddTime` `gm_QueryEntities` `he_AssignActionSlot` `d3snd_PlayWorkerOrderVoice` | `he_StartAhmRefineRecipe.c:31` |
-| 1 | Being created | create |  | Freed | The alchemist is missing, the recipe key +0xb0 has no prototype, or the research step is not positive, so the research order is dropped at once. |  | `gm_LookupEntityRecordById` `ahm_FindRecipePrototypeByKey` `ahm_CalcResearchStep` `he_FreeAction` | `he_StartAhmRefineRecipe.c:43` |
-| 2 | 0 Working | tick | `!valid` | -2 Invalid | The alchemist left the profession or the subject of the research disappeared. The order is abandoned. |  |  | `he_RunAhmRefineRecipe.c:35` |
-| 3 | 1 Work done | tick | `!valid` | -2 Invalid | The alchemist left the profession or the subject of the research disappeared before the result was applied. The work is lost. |  |  | `he_RunAhmRefineRecipe.c:35` |
-| 4 | -2 Invalid | automatic |  | Freed | The abandoned order is removed in the same handler call. |  | `he_FreeAction` | `he_RunAhmRefineRecipe.c:76` |
-| 5 | 0 Working | tick | `!open` | 0 Working | Closed: restamp and retry in 1 hour. |  | `gm_AddTime` | `he_RunAhmRefineRecipe.c:73` |
-| 6 | 1 Work done | tick | `!open` | 1 Work done | The work is finished but the lab is closed. The result is handed over when it opens again. |  | `gm_AddTime` | `he_RunAhmRefineRecipe.c:73` |
-| 7 | 0 Working | tick | `lab_busy` | 0 Working | Restamp and retry in 15 minutes. |  | `gm_AddTime` | `he_RunAhmRefineRecipe.c:42` |
-| 8 | 1 Work done | tick | `lab_busy` | 1 Work done | Restamp and retry in 15 minutes. |  | `gm_AddTime` | `he_RunAhmRefineRecipe.c:42` |
-| 9 | 1 Work done | tick |  | Freed | Notify the owner, apply the result, detach the alchemist, free. | `completed = 1` | `gm_QueryEntities` `he_NotifyDomizil03` `ahm_RequestSetMatchingSlotValue` `he_AssignActionSlot` `he_FreeAction` | `he_RunAhmRefineRecipe.c:57` |
-| 10 | 0 Working | tick | `minutes_left <= 5` | 1 Work done | The last minutes of work are done. The result will be applied on the next dispatch. | `minutes_left = 0` | `gm_GetElapsedMinutes` `gm_AddTime` | `he_RunAhmRefineRecipe.c:68` |
-| 11 | 0 Working | tick |  | 0 Working | Five more minutes of lab work are counted off the remaining time. | `minutes_left -= 5` | `gm_GetElapsedMinutes` `gm_AddTime` | `he_RunAhmRefineRecipe.c:63` |
+| 0 | Being created | create | `start_ok` | 0 Working | The alchemist goes to the lab and starts to improve a recipe already known. Stores the result and duration, stamps the time and attaches the record to the alchemist with he_AssignActionSlot. |  | `gm_LookupEntityRecordById` `ahm_FindRecipePrototypeByKey` `ahm_CalcResearchStep` `gm_AddTime` `gm_QueryEntities` `he_AssignActionSlot` `d3snd_PlayWorkerOrderVoice` | `he_StartAhmRefineRecipe.c:32` |
+| 1 | Being created | create |  | Freed | The alchemist is missing, the recipe key +0xb0 has no prototype, or the research step is not positive, so the research order is dropped at once. |  | `gm_LookupEntityRecordById` `ahm_FindRecipePrototypeByKey` `ahm_CalcResearchStep` `he_FreeAction` | `he_StartAhmRefineRecipe.c:44` |
+| 2 | 0 Working | tick | `!valid` | -2 Invalid | The alchemist left the profession or the subject of the research disappeared. The order is abandoned. |  |  | `he_RunAhmRefineRecipe.c:36` |
+| 3 | 1 Work done | tick | `!valid` | -2 Invalid | The alchemist left the profession or the subject of the research disappeared before the result was applied. The work is lost. |  |  | `he_RunAhmRefineRecipe.c:36` |
+| 4 | -2 Invalid | automatic |  | Freed | The abandoned order is removed in the same handler call. |  | `he_FreeAction` | `he_RunAhmRefineRecipe.c:77` |
+| 5 | 0 Working | tick | `!open` | 0 Working | Closed: restamp and retry in 1 hour. |  | `gm_AddTime` | `he_RunAhmRefineRecipe.c:74` |
+| 6 | 1 Work done | tick | `!open` | 1 Work done | The work is finished but the lab is closed. The result is handed over when it opens again. |  | `gm_AddTime` | `he_RunAhmRefineRecipe.c:74` |
+| 7 | 0 Working | tick | `lab_busy` | 0 Working | Restamp and retry in 15 minutes. |  | `gm_AddTime` | `he_RunAhmRefineRecipe.c:43` |
+| 8 | 1 Work done | tick | `lab_busy` | 1 Work done | Restamp and retry in 15 minutes. |  | `gm_AddTime` | `he_RunAhmRefineRecipe.c:43` |
+| 9 | 1 Work done | tick |  | Freed | Notify the owner, apply the result, detach the alchemist, free. | `completed = 1` | `gm_QueryEntities` `he_NotifyDomizil03` `ahm_RequestSetMatchingSlotValue` `he_AssignActionSlot` `he_FreeAction` | `he_RunAhmRefineRecipe.c:58` |
+| 10 | 0 Working | tick | `minutes_left <= 5` | 1 Work done | The last minutes of work are done. The result will be applied on the next dispatch. | `minutes_left = 0` | `gm_GetElapsedMinutes` `gm_AddTime` | `he_RunAhmRefineRecipe.c:69` |
+| 11 | 0 Working | tick |  | 0 Working | Five more minutes of lab work are counted off the remaining time. | `minutes_left -= 5` | `gm_GetElapsedMinutes` `gm_AddTime` | `he_RunAhmRefineRecipe.c:64` |
 
 ## Events
 

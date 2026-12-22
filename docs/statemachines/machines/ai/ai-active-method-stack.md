@@ -40,12 +40,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Empty | push |  | Methods being consulted | The id is written at index count and the count grows. | `count++` |  | `ai_PushActiveMethod.c:21` |
-| 1 | Methods being consulted | push |  | Methods being consulted | A helper asks for its own prerequisite: one level deeper. | `count++` |  | `ai_PushActiveMethod.c:21` |
-| 2 | Methods being consulted | pop | `count > 1` | Methods being consulted | A nested helper has answered; the outer one is still active. | `count--` |  | `ai_PopActiveMethod.c:7` |
-| 3 | Methods being consulted | pop |  | Empty | The outermost helper has answered. | `count--` |  | `ai_PopActiveMethod.c:7` |
-| 4 | Empty | query |  | Empty | Nothing is active, the answer is always no. | `active = 0`<br>returns `0` |  | `ai_IsMethodActive.c:15` |
-| 5 | Methods being consulted | query |  | Methods being consulted | The answer is yes when the id is on the stack. | `active = found`<br>returns `found` |  | `ai_IsMethodActive.c:16` |
+| 0 | Empty | push |  | Methods being consulted | The id is written at index count and the count grows. | `count++` |  | `ai_PushActiveMethod.c:22` |
+| 1 | Methods being consulted | push |  | Methods being consulted | A helper asks for its own prerequisite: one level deeper. | `count++` |  | `ai_PushActiveMethod.c:22` |
+| 2 | Methods being consulted | pop | `count > 1` | Methods being consulted | A nested helper has answered; the outer one is still active. | `count--` |  | `ai_PopActiveMethod.c:8` |
+| 3 | Methods being consulted | pop |  | Empty | The outermost helper has answered. | `count--` |  | `ai_PopActiveMethod.c:8` |
+| 4 | Empty | query |  | Empty | Nothing is active, the answer is always no. | `active = 0`<br>returns `0` |  | `ai_IsMethodActive.c:16` |
+| 5 | Methods being consulted | query |  | Methods being consulted | The answer is yes when the id is on the stack. | `active = found`<br>returns `found` |  | `ai_IsMethodActive.c:17` |
 
 ## Events
 

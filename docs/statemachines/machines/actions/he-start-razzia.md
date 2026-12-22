@@ -44,22 +44,22 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Record filled, action_state 0 | create | `!host` | 0 Seeded, no decision | This side does not own the decision for the action, so it only keeps the seeded defaults. |  |  | `he_StartRazzia.c:29` |
-| 1 | Record filled, action_state 0 | create | `!building_found` | -1 sent, no return | The target building no longer exists, so the handler asks for the raid to be cancelled. | `cancel_sent = 1` | `gm_StartFilteredEntitySearch` `gm_AddTime` `cm_SendSetHE` | `he_StartRazzia.c:30` |
-| 2 | Record filled, action_state 0 | create |  | 0 Requested | The target building exists and the raid is started. | `requested_state = 0` | `gm_StartFilteredEntitySearch` `gm_AddTime` `cm_SendSetHE` | `he_StartRazzia.c:35` |
-| 3 | -1 sent, no return | automatic |  | 0 Requested | Because of the missing return a start request follows the cancel request. | `requested_state = 0` | `gm_AddTime` `cm_SendSetHE` | `he_StartRazzia.c:35` |
+| 0 | Record filled, action_state 0 | create | `!host` | 0 Seeded, no decision | This side does not own the decision for the action, so it only keeps the seeded defaults. |  |  | `he_StartRazzia.c:30` |
+| 1 | Record filled, action_state 0 | create | `!building_found` | -1 sent, no return | The target building no longer exists, so the handler asks for the raid to be cancelled. | `cancel_sent = 1` | `gm_StartFilteredEntitySearch` `gm_AddTime` `cm_SendSetHE` | `he_StartRazzia.c:31` |
+| 2 | Record filled, action_state 0 | create |  | 0 Requested | The target building exists and the raid is started. | `requested_state = 0` | `gm_StartFilteredEntitySearch` `gm_AddTime` `cm_SendSetHE` | `he_StartRazzia.c:36` |
+| 3 | -1 sent, no return | automatic |  | 0 Requested | Because of the missing return a start request follows the cancel request. | `requested_state = 0` | `gm_AddTime` `cm_SendSetHE` | `he_StartRazzia.c:36` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `create` | create handler call | he_CreateEventFromRequest calls the kind's create handler once, right after it fills the new record (he_CreateEventFromRequest.c:118). |
+| `create` | create handler call | he_CreateEventFromRequest calls the kind's create handler once, right after it fills the new record (he_CreateEventFromRequest.c:114). |
 
 ## Variables
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `host` | input | bool | 1 |  | flags & 2 at +0x78 of the action record: this peer created the action. Set only on the peer that issued the create request. Requesters put bit 2 in the request (for example amt_SendAction0x45.c:50); cm_ExCreateEvent.c:37-40 replaces it by bit 4 (replica) on a networked client that runs the create command without a status cell, and cm_ExecCommand passes a status cell only for commands this client queued itself (cm_IsQueuedCommandComplete.c:146-151). Without a network socket (cm_ExCreateEvent.c:28) the bit stays as requested. Only records with this bit run the decision part of the handler. |
+| `host` | input | bool | 1 |  | flags & 2 at +0x78 of the action record: this peer created the action. Set only on the peer that issued the create request. Requesters put bit 2 in the request (for example amt_SendAction0x45.c:51); cm_ExCreateEvent.c:38-41 replaces it by bit 4 (replica) on a networked client that runs the create command without a status cell, and cm_ExecCommand passes a status cell only for commands this client queued itself (cm_IsQueuedCommandComplete.c:148-153). Without a network socket (cm_ExCreateEvent.c:29) the bit stays as requested. Only records with this bit run the decision part of the handler. |
 | `building_found` | input | bool | 1 |  | gm_StartFilteredEntitySearch(1, 1, f_ac) returned a building. |
 | `cancel_sent` | output | bool | 0 |  | 1 when cm_SendSetHE(-1) was sent before the state 0 request. |
 | `requested_state` | output | int | 0 |  | action_state value requested with cm_SendSetHE or written directly. 0 is also the value he_CreateEventFromRequest stores before the create handler runs. |

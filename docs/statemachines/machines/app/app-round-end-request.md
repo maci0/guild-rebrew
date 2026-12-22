@@ -39,10 +39,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not requested | frame | `!suppress && !tutorial && ((!close_req && !inside_building && server_round_end) \|\| (offline && hour >= 0x17))` | Requested | The day is over: the player sees message box g_14a5524 (flags 0xc4) and all windows close so that the round can end. Sets main_LoopFlags \|= 0x100000 and unwinds to main_RunGameLoop. | `clock_paused = 1` | `tb_SetCallbackPaused` `d2_RunMessageBox` `main_ExitToFrameHandler` | `main_RunFrameLoop.c:573` |
-| 1 | Not requested | end-key | `!suppress && !advance_open && !network && all_controllable` | Requested | The player ends the round by hand while controlling all characters; no message box is shown. |  | `main_ExitToFrameHandler` | `main_RunFrameLoop.c:507` |
-| 2 | Not requested | end-key | `!suppress && !advance_open && !network` | Not requested | Without gm_AllEntitiesControllable the key opens the fast-forward dialog instead. |  | `main_RunAdvanceGameDialog` | `main_RunFrameLoop.c:504` |
-| 3 | Requested | frame | `!close_req && hud_on_top` | Requested | The world HUD loop is told to close so the round can end. | `close_world_hud = 1` |  | `main_RunFrameLoop.c:585` |
+| 0 | Not requested | frame | `!suppress && !tutorial && ((!close_req && !inside_building && server_round_end) \|\| (offline && hour >= 0x17))` | Requested | The day is over: the player sees message box g_14a5524 (flags 0xc4) and all windows close so that the round can end. Sets main_LoopFlags \|= 0x100000 and unwinds to main_RunGameLoop. | `clock_paused = 1` | `tb_SetCallbackPaused` `d2_RunMessageBox` `main_ExitToFrameHandler` | `main_RunFrameLoop.c:726` |
+| 1 | Not requested | end-key | `!suppress && !advance_open && !network && all_controllable` | Requested | The player ends the round by hand while controlling all characters; no message box is shown. |  | `main_ExitToFrameHandler` | `main_RunFrameLoop.c:642` |
+| 2 | Not requested | end-key | `!suppress && !advance_open && !network` | Not requested | Without gm_AllEntitiesControllable the key opens the fast-forward dialog instead. |  | `main_RunAdvanceGameDialog` | `main_RunFrameLoop.c:639` |
+| 3 | Requested | frame | `!close_req && hud_on_top` | Requested | The world HUD loop is told to close so the round can end. | `close_world_hud = 1` |  | `main_RunFrameLoop.c:738` |
 | 4 | Requested | world-hud-start |  | Not requested | A new round of play begins, so the old end request is forgotten. ai_SysMessageRoundFlag and main_RoundEndRequested are zeroed just before d2_RunWorldHudLoop. | `clock_paused = 0`<br>`close_world_hud = 0` |  | `0x00544403` |
 
 ## Events
@@ -76,11 +76,11 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `main_RunFrameLoop` | C source | RELOC | GOLDTL `0x005373e0` | [`main_RunFrameLoop.c`](../../../../src/Develop/DieGildeAddOn/game/main_RunFrameLoop.c) |
-| `main_RunGameLoop` | native disassembly | NEAR_MATCHING | GOLDTL `0x005438c0` | [`main_RunGameLoop.c`](../../../../src/Develop/DieGildeAddOn/game/main_RunGameLoop.c) |
+| `main_RunGameLoop` | native disassembly | RELOC | GOLDTL `0x005438c0` | [`main_RunGameLoop.c`](../../../../src/Develop/DieGildeAddOn/game/main_RunGameLoop.c) |
 
 ## Notes
 
 - The reset is read from the GoldTL bytes of main_RunGameLoop (SIZE_MISMATCH). The setters are in main_RunFrameLoop, which is RELOC.
-- One more writer: d2_ShowEndRoundDialog (GOLDTL 0x538480, RELOC) runs form "Runde beenden" and, when the player picks button 2, sets main_RoundEndRequested to 1 and unwinds to main_RunGameLoop (d2_ShowEndRoundDialog.c:31). Its write is at 0x005384e5. No caller of it was found in the source tree, and a byte scan of GoldTL finds no call, jump or pointer to 0x00538480 outside the function itself, so this writer is probably never reached.
+- One more writer: d2_ShowEndRoundDialog (GOLDTL 0x538480, RELOC) runs form "Runde beenden" and, when the player picks button 2, sets main_RoundEndRequested to 1 and unwinds to main_RunGameLoop (d2_ShowEndRoundDialog.c:30). Its write is at 0x005384e5. No caller of it was found in the source tree, and a byte scan of GoldTL finds no call, jump or pointer to 0x00538480 outside the function itself, so this writer is probably never reached.
 - The clock is resumed by main_RunGameLoop in its round end (tb_SetCallbackPaused(gm_AdvanceGameClock, 0) at 0x5445b1), only on the offline path.
 - Direct writes in GoldTL: set to 1 at 0x00537c0f and 0x00537e2a (main_RunFrameLoop) and 0x005384e5 (d2_ShowEndRoundDialog), cleared at 0x00544403 (main_RunGameLoop).

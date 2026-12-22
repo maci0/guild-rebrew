@@ -62,18 +62,18 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not called | open |  | Valid command and rank? | An office holder uses the change seats privilege. |  |  | `d2_RunGegenspionageDialog.c:51` |
-| 1 | Valid command and rank? | automatic | `!cmd_ok` | Returned 0x60 or 0x20 | The command carries neither type 3 nor type 4 with a target. | `ret = 0x60` |  | `d2_RunGegenspionageDialog.c:58` |
-| 2 | Valid command and rank? | automatic | `rank != 15 && rank != 21 && rank != 27` | Returned 0x60 or 0x20 | This office rank has no subordinate ranks whose seats could be swapped. | `ret = 0x20` |  | `d2_RunGegenspionageDialog.c:73` |
-| 3 | Valid command and rank? | automatic |  | Player or computer? | All 768 entity slots are scanned for the two lower ranks. |  |  | `d2_RunGegenspionageDialog.c:75` |
-| 4 | Player or computer? | automatic | `!is_player && ai_threshold_ok && both_filled && order_ok` | Returned 0x10 or 0x20 | The computer character has the two officials swap seats. | `ret = 0x10` | `amt_SendAndWaitOfficeCommand` | `d2_RunGegenspionageDialog.c:92` |
-| 5 | Player or computer? | automatic | `!is_player` | Returned 0x10 or 0x20 | The computer character lacks the points or the officials, or the swap failed. | `ret = 0x20` |  | `d2_RunGegenspionageDialog.c:90` |
-| 6 | Player or computer? | automatic | `!both_filled` | Returned 0 | An office is vacant; text 0x1dcb says the swap cannot be made. | `ret = 0` | `io_FormatTextBuffer` `d2_ShowModalMessageBox` | `d2_RunGegenspionageDialog.c:95` |
-| 7 | Player or computer? | automatic |  | Confirmation shown | The player is asked to confirm. |  | `d2_LoadForm` | `d2_RunGegenspionageDialog.c:99` |
-| 8 | Confirmation shown | click-yes | `can_act` | Returned 1 | The swap is sent. Text 0x1dca reports success, 0x1dcb failure. | `ret = 1` | `d2_CheckActionBlocker` `amt_SendAndWaitOfficeCommand` `d2_ShowModalMessageBox` | `d2_RunGegenspionageDialog.c:111` |
-| 9 | Confirmation shown | click-yes |  | Confirmation shown | The player lacks the 6 action points; nothing happens. |  |  | `d2_RunGegenspionageDialog.c:110` |
-| 10 | Confirmation shown | click-no |  | Returned 1 | The player declines, so the seats stay as they are. | `ret = 1` |  | `d2_RunGegenspionageDialog.c:121` |
-| 11 | Confirmation shown | right-click |  | Returned 1 | The player right clicks, which dismisses the dialog. | `ret = 1` |  | `d2_RunGegenspionageDialog.c:125` |
+| 0 | Not called | open |  | Valid command and rank? | An office holder uses the change seats privilege. |  |  | `d2_RunGegenspionageDialog.c:52` |
+| 1 | Valid command and rank? | automatic | `!cmd_ok` | Returned 0x60 or 0x20 | The command carries neither type 3 nor type 4 with a target. | `ret = 0x60` |  | `d2_RunGegenspionageDialog.c:59` |
+| 2 | Valid command and rank? | automatic | `rank != 15 && rank != 21 && rank != 27` | Returned 0x60 or 0x20 | This office rank has no subordinate ranks whose seats could be swapped. | `ret = 0x20` |  | `d2_RunGegenspionageDialog.c:74` |
+| 3 | Valid command and rank? | automatic |  | Player or computer? | All 768 entity slots are scanned for the two lower ranks. |  |  | `d2_RunGegenspionageDialog.c:76` |
+| 4 | Player or computer? | automatic | `!is_player && ai_threshold_ok && both_filled && order_ok` | Returned 0x10 or 0x20 | The computer character has the two officials swap seats. | `ret = 0x10` | `amt_SendAndWaitOfficeCommand` | `d2_RunGegenspionageDialog.c:93` |
+| 5 | Player or computer? | automatic | `!is_player` | Returned 0x10 or 0x20 | The computer character lacks the points or the officials, or the swap failed. | `ret = 0x20` |  | `d2_RunGegenspionageDialog.c:91` |
+| 6 | Player or computer? | automatic | `!both_filled` | Returned 0 | An office is vacant; text 0x1dcb says the swap cannot be made. | `ret = 0` | `io_FormatTextBuffer` `d2_ShowModalMessageBox` | `d2_RunGegenspionageDialog.c:96` |
+| 7 | Player or computer? | automatic |  | Confirmation shown | The player is asked to confirm. |  | `d2_LoadForm` | `d2_RunGegenspionageDialog.c:100` |
+| 8 | Confirmation shown | click-yes | `can_act` | Returned 1 | The swap is sent. Text 0x1dca reports success, 0x1dcb failure. | `ret = 1` | `d2_CheckActionBlocker` `amt_SendAndWaitOfficeCommand` `d2_ShowModalMessageBox` | `d2_RunGegenspionageDialog.c:112` |
+| 9 | Confirmation shown | click-yes |  | Confirmation shown | The player lacks the 6 action points; nothing happens. |  |  | `d2_RunGegenspionageDialog.c:111` |
+| 10 | Confirmation shown | click-no |  | Returned 1 | The player declines, so the seats stay as they are. | `ret = 1` |  | `d2_RunGegenspionageDialog.c:122` |
+| 11 | Confirmation shown | right-click |  | Returned 1 | The player right clicks, which dismisses the dialog. | `ret = 1` |  | `d2_RunGegenspionageDialog.c:126` |
 
 ## Events
 

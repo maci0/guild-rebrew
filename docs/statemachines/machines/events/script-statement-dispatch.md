@@ -72,28 +72,28 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Read next token | token | `tok == 1 && delim == 9` | Closing brace | The script reached a closing brace, so a block, loop or function ends here. |  |  | `evt_ExecuteStatements.c:59` |
-| 1 | Closing brace | automatic | `blocks > 0 && loop_block` | Statement done | The brace closes a while body. The read position jumps back to the while keyword so the condition is tested again. | `blocks = blocks - 1` |  | `evt_ExecuteStatements.c:65` |
-| 2 | Closing brace | automatic | `blocks > 0` | Statement done | The brace closes a plain block such as an if body; execution continues after it. | `blocks = blocks - 1` |  | `evt_ExecuteStatements.c:62` |
-| 3 | Closing brace | automatic | `popped` | Statement done | The brace closes a script function and control returns to the calling function. |  | `evt_PopCallFrame` | `evt_ExecuteStatements.c:69` |
-| 4 | Closing brace | automatic |  | Statement done | The brace closes main or the exit function. No caller remains, so the script is asked to end. |  | `evt_PopCallFrame` `evt_RequestScriptExit` | `evt_ExecuteStatements.c:70` |
-| 5 | Read next token | token | `tok == 1 && delim == 10` | Statement done | A semicolon ends the statement. If at least two block entries are open and the innermost one has a body without braces (while or if), that entry is popped; for a while entry the position jumps back to the while keyword. With a single open entry nothing is popped. |  |  | `evt_ExecuteStatements.c:132` |
-| 6 | Read next token | token | `tok == 1` | Read next token | Any other delimiter is skipped. It also clears the child script prefix. |  |  | `evt_ExecuteStatements.c:57` |
-| 7 | Read next token | token | `tok == 10` | Keyword | A keyword selects one of the control handlers. |  |  | `evt_ExecuteStatements.c:77` |
-| 8 | Keyword | automatic | `kw >= 1 && kw <= 8` | Read next token | The keyword handler ran; reading continues. |  |  | `evt_ExecuteStatements.c:78` |
-| 9 | Keyword | automatic |  | Statement done | A keyword id outside 1 to 8 is logged as not supported and ends the script. evt_ReadToken only produces ids 1 to 8, so script text does not reach this branch. |  | `evt_LogScriptError` `evt_RequestScriptExit` | `evt_ExecuteStatements.c:103` |
-| 10 | Read next token | token | `tok == 4` | Engine command | The token names an engine command; its arguments are evaluated and it is called. |  | `evt_ExecuteCommand` | `evt_ExecuteStatements.c:110` |
-| 11 | Engine command | automatic |  | Read next token | The command returned. Whether the script now waits is decided by the wait field, checked by the caller. |  |  | `evt_ExecuteStatements.c:110` |
-| 12 | Read next token | token | `tok == 2` | Variable statement | The token is a known variable, so an assignment follows. |  | `evt_ParseVariableAssignment` | `evt_ExecuteStatements.c:113` |
-| 13 | Variable statement | automatic |  | Read next token | The variable was updated; reading continues with the semicolon. |  |  | `evt_ExecuteStatements.c:113` |
-| 14 | Read next token | token | `tok == 3` | Script function call | The token is a function defined in the script. Its arguments are evaluated and a call frame is opened. |  | `evt_EnterFunction` | `evt_ExecuteStatements.c:116` |
-| 15 | Script function call | automatic |  | Read next token | Reading continues at the first token of the called function. |  |  | `evt_ExecuteStatements.c:116` |
-| 16 | Read next token | token | `tok == 8` | Variable declaration | A type name declares a local variable. evt_ParseSymbolDeclaration was not read. |  | `evt_ParseSymbolDeclaration` | `evt_ExecuteStatements.c:119` |
-| 17 | Variable declaration | automatic |  | Read next token | The variable exists now; reading continues. |  |  | `evt_ExecuteStatements.c:119` |
-| 18 | Read next token | token | `tok == 11` | Child script prefix | A child script name is remembered as scope and the character after it (the dot) is skipped. |  |  | `evt_ExecuteStatements.c:122` |
-| 19 | Child script prefix | automatic |  | Read next token | The next token is resolved inside the child script. |  |  | `evt_ExecuteStatements.c:123` |
-| 20 | Read next token | token | `tok == 12` | Statement done | End of the script text. The running flag is cleared. |  |  | `evt_ExecuteStatements.c:144` |
-| 21 | Read next token | token |  | Statement done | Plain text that is no variable, command, function or keyword. The script log gets Unknown symbol with the word and the script is asked to end. |  | `evt_LogScriptError` `evt_RequestScriptExit` | `evt_ExecuteStatements.c:126` |
+| 0 | Read next token | token | `tok == 1 && delim == 9` | Closing brace | The script reached a closing brace, so a block, loop or function ends here. |  |  | `evt_ExecuteStatements.c:58` |
+| 1 | Closing brace | automatic | `blocks > 0 && loop_block` | Statement done | The brace closes a while body. The read position jumps back to the while keyword so the condition is tested again. | `blocks = blocks - 1` |  | `evt_ExecuteStatements.c:64` |
+| 2 | Closing brace | automatic | `blocks > 0` | Statement done | The brace closes a plain block such as an if body; execution continues after it. | `blocks = blocks - 1` |  | `evt_ExecuteStatements.c:61` |
+| 3 | Closing brace | automatic | `popped` | Statement done | The brace closes a script function and control returns to the calling function. |  | `evt_PopCallFrame` | `evt_ExecuteStatements.c:68` |
+| 4 | Closing brace | automatic |  | Statement done | The brace closes main or the exit function. No caller remains, so the script is asked to end. |  | `evt_PopCallFrame` `evt_RequestScriptExit` | `evt_ExecuteStatements.c:69` |
+| 5 | Read next token | token | `tok == 1 && delim == 10` | Statement done | A semicolon ends the statement. If at least two block entries are open and the innermost one has a body without braces (while or if), that entry is popped; for a while entry the position jumps back to the while keyword. With a single open entry nothing is popped. |  |  | `evt_ExecuteStatements.c:131` |
+| 6 | Read next token | token | `tok == 1` | Read next token | Any other delimiter is skipped. It also clears the child script prefix. |  |  | `evt_ExecuteStatements.c:56` |
+| 7 | Read next token | token | `tok == 10` | Keyword | A keyword selects one of the control handlers. |  |  | `evt_ExecuteStatements.c:76` |
+| 8 | Keyword | automatic | `kw >= 1 && kw <= 8` | Read next token | The keyword handler ran; reading continues. |  |  | `evt_ExecuteStatements.c:77` |
+| 9 | Keyword | automatic |  | Statement done | A keyword id outside 1 to 8 is logged as not supported and ends the script. evt_ReadToken only produces ids 1 to 8, so script text does not reach this branch. |  | `evt_LogScriptError` `evt_RequestScriptExit` | `evt_ExecuteStatements.c:102` |
+| 10 | Read next token | token | `tok == 4` | Engine command | The token names an engine command; its arguments are evaluated and it is called. |  | `evt_ExecuteCommand` | `evt_ExecuteStatements.c:109` |
+| 11 | Engine command | automatic |  | Read next token | The command returned. Whether the script now waits is decided by the wait field, checked by the caller. |  |  | `evt_ExecuteStatements.c:109` |
+| 12 | Read next token | token | `tok == 2` | Variable statement | The token is a known variable, so an assignment follows. |  | `evt_ParseVariableAssignment` | `evt_ExecuteStatements.c:112` |
+| 13 | Variable statement | automatic |  | Read next token | The variable was updated; reading continues with the semicolon. |  |  | `evt_ExecuteStatements.c:112` |
+| 14 | Read next token | token | `tok == 3` | Script function call | The token is a function defined in the script. Its arguments are evaluated and a call frame is opened. |  | `evt_EnterFunction` | `evt_ExecuteStatements.c:115` |
+| 15 | Script function call | automatic |  | Read next token | Reading continues at the first token of the called function. |  |  | `evt_ExecuteStatements.c:115` |
+| 16 | Read next token | token | `tok == 8` | Variable declaration | A type name declares a local variable. evt_ParseSymbolDeclaration was not read. |  | `evt_ParseSymbolDeclaration` | `evt_ExecuteStatements.c:118` |
+| 17 | Variable declaration | automatic |  | Read next token | The variable exists now; reading continues. |  |  | `evt_ExecuteStatements.c:118` |
+| 18 | Read next token | token | `tok == 11` | Child script prefix | A child script name is remembered as scope and the character after it (the dot) is skipped. |  |  | `evt_ExecuteStatements.c:121` |
+| 19 | Child script prefix | automatic |  | Read next token | The next token is resolved inside the child script. |  |  | `evt_ExecuteStatements.c:122` |
+| 20 | Read next token | token | `tok == 12` | Statement done | End of the script text. The running flag is cleared. |  |  | `evt_ExecuteStatements.c:143` |
+| 21 | Read next token | token |  | Statement done | Plain text that is no variable, command, function or keyword. The script log gets Unknown symbol with the word and the script is asked to end. |  | `evt_LogScriptError` `evt_RequestScriptExit` | `evt_ExecuteStatements.c:125` |
 
 ## Events
 
@@ -129,6 +129,6 @@ stateDiagram-v2
 ## Notes
 
 - After every handler the loop continues only while the running flag is set. The model returns to fetch unconditionally; a handler that stops the script ends the loop in the real code.
-- After an unknown symbol evt_RequestScriptExit (GOLDTL 0x00428720, RELOC) either enters the exit function, adds the exit bit to the running bit at +0x124 and runs it at once through evt_RunGfxScript in multi step mode (+0xc84 = 2), or, without an exit function or on a second request, frees the slot, which clears +0x124 and ends the loop. In the first case the running bit stays set, so the loop of evt_ExecuteStatements (evt_ExecuteStatements.c:125-129 and the loop test at line 130) goes on reading at the text position the nested run left. The model shows that case as yield.
+- After an unknown symbol evt_RequestScriptExit (GOLDTL 0x00428720, RELOC) either enters the exit function, adds the exit bit to the running bit at +0x124 and runs it at once through evt_RunGfxScript in multi step mode (+0xc84 = 2), or, without an exit function or on a second request, frees the slot, which clears +0x124 and ends the loop. In the first case the running bit stays set, so the loop of evt_ExecuteStatements (evt_ExecuteStatements.c:124-128 and the loop test at line 130) goes on reading at the text position the nested run left. The model shows that case as yield.
 - Token kinds come from script_token_kinds.h. Integer, float and string tokens (5, 6, 7) at statement level fall into the unknown symbol branch.
 - Delimiter ids are positions in the 5 byte delimiter table filled by evt_AllocScriptEngineBuffers: 8 is the opening brace, 9 the closing brace, 10 the semicolon.

@@ -53,17 +53,17 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | tick | `!building_found` | Freed | Building +0xb8 no longer resolves: detach every entity whose assigned action is this record and free. |  | `he_AssignActionSlot` `he_FreeAction` | `he_RunAbbau.c:62` |
-| 1 | 0 Created | tick |  | 1 Mining | First dispatch after creation: mining starts. |  |  | `he_RunAbbau.c:84` |
-| 2 | 1 Mining | tick | `workers == 0` | 2 No workers | The last worker was taken off the job. Mining pauses. |  |  | `he_RunAbbau.c:87` |
-| 3 | 1 Mining | tick | `due && work_left <= 1 && !deposit_found` | Freed | The batch is due but the deposit holds none of the ware. | `exhausted_msg = 1` | `io_FormatTextBuffer` `he_MessageBoxQuickjump` `he_AssignActionSlot` `he_FreeAction` | `he_RunAbbau.c:128` |
-| 4 | 1 Mining | tick | `due && work_left <= 1` | 1 Mining | Counter at or below zero: move min(prototype value_036, deposit quantity) units from +0xbc to +0xc0 and add value_022 to the counter. | `batches++`<br>`work_left = 3` | `cm_SendSellObjekt` `gm_AddTime` | `he_RunAbbau.c:159` |
-| 5 | 1 Mining | tick | `due` | 1 Mining | The miners work on the current batch; more workers, better equipment and happier workers make it go faster. f_b0 -= worked minutes * (f_18 + 2 * f_14) * (1 + tech effect / 100 + favor bonus). due_time advances 5 seconds per loop pass. | `work_left--` | `gm_CalcElapsedWorkMinutes` `gm_AddTime` | `he_RunAbbau.c:123` |
-| 6 | 1 Mining | tick |  | 1 Mining | The miners keep working. The next 5 second step is not due yet, so nothing is booked. |  |  | `he_RunAbbau.c:115` |
-| 7 | 2 No workers | tick | `workers > 0` | 1 Mining | A worker was assigned again. Mining resumes. |  |  | `he_RunAbbau.c:175` |
-| 8 | 2 No workers | tick |  | Freed | Nobody has taken up the work again, so the mining job is given up: the record is detached from all entities and freed. The node == 0 branch at line 181 that would write -1 cannot run because line 62 already returned. |  | `he_AssignActionSlot` `he_FreeAction` | `he_RunAbbau.c:184` |
-| 9 | any state | cancel |  | -2 Owner invalid | The owner of this action no longer exists or its entity slot was reused. The framework marks the action as cancelled so the handler can clean up. Kind 0x03 is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction.c:74` |
-| 10 | -2 Owner invalid | tick |  | Freed | The action is over. Its record is released and the slot can be reused. |  | `he_AssignActionSlot` `he_FreeAction` | `he_RunAbbau.c:198` |
+| 0 | any state | tick | `!building_found` | Freed | Building +0xb8 no longer resolves: detach every entity whose assigned action is this record and free. |  | `he_AssignActionSlot` `he_FreeAction` | `he_RunAbbau.c:63` |
+| 1 | 0 Created | tick |  | 1 Mining | First dispatch after creation: mining starts. |  |  | `he_RunAbbau.c:85` |
+| 2 | 1 Mining | tick | `workers == 0` | 2 No workers | The last worker was taken off the job. Mining pauses. |  |  | `he_RunAbbau.c:88` |
+| 3 | 1 Mining | tick | `due && work_left <= 1 && !deposit_found` | Freed | The batch is due but the deposit holds none of the ware. | `exhausted_msg = 1` | `io_FormatTextBuffer` `he_MessageBoxQuickjump` `he_AssignActionSlot` `he_FreeAction` | `he_RunAbbau.c:129` |
+| 4 | 1 Mining | tick | `due && work_left <= 1` | 1 Mining | Counter at or below zero: move min(prototype value_036, deposit quantity) units from +0xbc to +0xc0 and add value_022 to the counter. | `batches++`<br>`work_left = 3` | `cm_SendSellObjekt` `gm_AddTime` | `he_RunAbbau.c:160` |
+| 5 | 1 Mining | tick | `due` | 1 Mining | The miners work on the current batch; more workers, better equipment and happier workers make it go faster. f_b0 -= worked minutes * (f_18 + 2 * f_14) * (1 + tech effect / 100 + favor bonus). due_time advances 5 seconds per loop pass. | `work_left--` | `gm_CalcElapsedWorkMinutes` `gm_AddTime` | `he_RunAbbau.c:124` |
+| 6 | 1 Mining | tick |  | 1 Mining | The miners keep working. The next 5 second step is not due yet, so nothing is booked. |  |  | `he_RunAbbau.c:116` |
+| 7 | 2 No workers | tick | `workers > 0` | 1 Mining | A worker was assigned again. Mining resumes. |  |  | `he_RunAbbau.c:176` |
+| 8 | 2 No workers | tick |  | Freed | Nobody has taken up the work again, so the mining job is given up: the record is detached from all entities and freed. The node == 0 branch at line 181 that would write -1 cannot run because line 62 already returned. |  | `he_AssignActionSlot` `he_FreeAction` | `he_RunAbbau.c:185` |
+| 9 | any state | cancel |  | -2 Owner invalid | The owner of this action no longer exists or its entity slot was reused. The framework marks the action as cancelled so the handler can clean up. Kind 0x03 is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction.c:75` |
+| 10 | -2 Owner invalid | tick |  | Freed | The action is over. Its record is released and the slot can be reused. |  | `he_AssignActionSlot` `he_FreeAction` | `he_RunAbbau.c:199` |
 
 ## Events
 
@@ -94,6 +94,6 @@ stateDiagram-v2
 ## Notes
 
 - The file header comment in he_RunAbbau.c describes a ball flight machine and does not match this body. The model follows the code.
-- State -1 is handled like -2 (he_RunAbbau.c:197) but has no reachable writer for this kind: he_RunAbbau.c:181 cannot run, and he_AssignActionSlot writes -1 directly only for kind 40 and sends it with cm_SendSetHE only for kinds 20, 21, 72, 73, 117, 140 and 161. It is left out of the state list.
+- State -1 is handled like -2 (he_RunAbbau.c:198) but has no reachable writer for this kind: he_RunAbbau.c:182 cannot run, and he_AssignActionSlot writes -1 directly only for kind 40 and sends it with cm_SendSetHE only for kinds 20, 21, 72, 73, 117, 140 and 161. It is left out of the state list.
 - Kind 3 is not in the kind list of he_CancelInvalidBuildingAction, so the cancel event fires only when the owner slot no longer matches or has type 0xf, not on health <= 0.
 - GOLD (0x00568e80) and GOLDDETL (0x005571f0) build from the same file.

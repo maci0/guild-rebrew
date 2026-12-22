@@ -52,16 +52,16 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not evaluated | start |  | Parent 0, 0x25 or 0x32 and busy == 0? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartDunkleEcke.c:7` |
-| 1 | Rejected (returns 0) | start |  | Parent 0, 0x25 or 0x32 and busy == 0? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartDunkleEcke.c:7` |
-| 2 | Selected (returns 0x32) | start |  | Parent 0, 0x25 or 0x32 and busy == 0? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartDunkleEcke.c:7` |
-| 3 | Parent 0, 0x25 or 0x32 and busy == 0? | automatic | `(action != 0x32 && action != 0x25 && action != 0) \|\| busy != 0` | Rejected (returns 0) | The parent method is not 0 (the top-level loop), 0x25 (Spionage) or 0x32 (this method), or a request code is pending. The method is not offered. | returns `0` | `gm_CheckStatLevel` | `ai_StartDunkleEcke.c:20` |
-| 4 | Parent 0, 0x25 or 0x32 and busy == 0? | automatic |  | Skilled enough for an own informant? | The parent method is 0, 0x25 or 0x32 and no request code is pending, so the stat checks follow. |  | `gm_GetOppositeStatIndex` | `ai_StartDunkleEcke.c:23` |
-| 5 | Skilled enough for an own informant? | automatic | `stat_level != 0 && rank > 2 && first_type == 4 && second_type == 1` | Selected (returns 0x32) | Preset request is accepted unchanged. | `ret = 0x32`<br>returns `0x32` |  | `ai_StartDunkleEcke.c:25` |
-| 6 | Skilled enough for an own informant? | automatic | `stat_level != 0 && rank > 2 && target_ok` | Selected (returns 0x32) | The actor is skilled and can send an informant out from its own tavern. | `ret = 0x32`<br>returns `0x32` | `ai_FindDunkleEckeTarget` | `ai_StartDunkleEcke.c:28` |
-| 7 | Skilled enough for an own informant? | automatic |  | Evidence on sale? | No informant can be sent, so the actor looks for evidence on sale instead. |  |  | `ai_StartDunkleEcke.c:33` |
-| 8 | Evidence on sale? | automatic | `crime_ok` | Selected (returns 0x32) | The character found a Dunkle Ecke (dark corner) in somebody else's tavern. Half of the time it will buy the evidence of a crime offered there, otherwise it only notes the visit. | `ret = 0x32`<br>returns `0x32` | `ai_FindDunkleEckeStraftat` | `ai_StartDunkleEcke.c:34` |
-| 9 | Evidence on sale? | automatic |  | Rejected (returns 0) | Neither an informant nor evidence on sale is available. | returns `0` |  | `ai_StartDunkleEcke.c:39` |
+| 0 | Not evaluated | start |  | Parent 0, 0x25 or 0x32 and busy == 0? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartDunkleEcke.c:8` |
+| 1 | Rejected (returns 0) | start |  | Parent 0, 0x25 or 0x32 and busy == 0? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartDunkleEcke.c:8` |
+| 2 | Selected (returns 0x32) | start |  | Parent 0, 0x25 or 0x32 and busy == 0? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartDunkleEcke.c:8` |
+| 3 | Parent 0, 0x25 or 0x32 and busy == 0? | automatic | `(action != 0x32 && action != 0x25 && action != 0) \|\| busy != 0` | Rejected (returns 0) | The parent method is not 0 (the top-level loop), 0x25 (Spionage) or 0x32 (this method), or a request code is pending. The method is not offered. | returns `0` | `gm_CheckStatLevel` | `ai_StartDunkleEcke.c:21` |
+| 4 | Parent 0, 0x25 or 0x32 and busy == 0? | automatic |  | Skilled enough for an own informant? | The parent method is 0, 0x25 or 0x32 and no request code is pending, so the stat checks follow. |  | `gm_GetOppositeStatIndex` | `ai_StartDunkleEcke.c:24` |
+| 5 | Skilled enough for an own informant? | automatic | `stat_level != 0 && rank > 2 && first_type == 4 && second_type == 1` | Selected (returns 0x32) | Preset request is accepted unchanged. | `ret = 0x32`<br>returns `0x32` |  | `ai_StartDunkleEcke.c:26` |
+| 6 | Skilled enough for an own informant? | automatic | `stat_level != 0 && rank > 2 && target_ok` | Selected (returns 0x32) | The actor is skilled and can send an informant out from its own tavern. | `ret = 0x32`<br>returns `0x32` | `ai_FindDunkleEckeTarget` | `ai_StartDunkleEcke.c:29` |
+| 7 | Skilled enough for an own informant? | automatic |  | Evidence on sale? | No informant can be sent, so the actor looks for evidence on sale instead. |  |  | `ai_StartDunkleEcke.c:34` |
+| 8 | Evidence on sale? | automatic | `crime_ok` | Selected (returns 0x32) | The character found a Dunkle Ecke (dark corner) in somebody else's tavern. Half of the time it will buy the evidence of a crime offered there, otherwise it only notes the visit. | `ret = 0x32`<br>returns `0x32` | `ai_FindDunkleEckeStraftat` | `ai_StartDunkleEcke.c:35` |
+| 9 | Evidence on sale? | automatic |  | Rejected (returns 0) | Neither an informant nor evidence on sale is available. | returns `0` |  | `ai_StartDunkleEcke.c:40` |
 
 ## Events
 

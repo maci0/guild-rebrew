@@ -50,17 +50,17 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | page |  | 0 start | Every new lesson page starts the counter at 0 (d2_StepTutorialStateMachine.c:77, state 1 case). |  |  | `0x0057e0a0` |
-| 1 | any state | build-event | `msg == 0x25 && element == 0x155` | 1 first click | The player used control 0x155, the first step of the build lesson. Any later repeat sets the counter back to 1. | `ret = 1` |  | `d2_CheckTutCh3Cat0aBuildGate.c:13` |
-| 2 | 1 first click | build-event | `msg == 0x24 && category == 0x0a` | 2 second step | The player placed the asked-for building. | `ret = 1` |  | `d2_CheckTutCh3Cat0aBuildGate.c:18` |
-| 3 | 2 second step | build-event | `msg == 0x24 && category == 0x0a` | 2 second step | Another building of the right category keeps the step at 2. | `ret = 1` |  | `d2_CheckTutCh3Cat0aBuildGate.c:18` |
-| 4 | any state | buy-event | `msg == 0x28 && element == 0x155` | 1 first click | First step of the buy lesson: control 0x155. | `ret = 1` |  | `d2_CheckTutCh3Cat12BuyGate.c:15` |
-| 5 | 1 first click | buy-event | `msg == 0x27 && element == 0x1d0` | 2 second step | Second step: control 0x1d0. | `ret = 1` |  | `d2_CheckTutCh3Cat12BuyGate.c:19` |
-| 6 | 2 second step | buy-event | `msg == 0x27 && element == 0x1d0` | 2 second step | Using control 0x1d0 again keeps the step at 2; the test is 'at least 1'. | `ret = 1` |  | `d2_CheckTutCh3Cat12BuyGate.c:18` |
-| 7 | 3 bought | buy-event | `msg == 0x27 && element == 0x1d0` | 2 second step | Using control 0x1d0 after the purchase sets the step back to 2. | `ret = 1` |  | `d2_CheckTutCh3Cat12BuyGate.c:18` |
-| 8 | 2 second step | buy-event | `msg == 0x24 && category == 0x12` | 3 bought | The player bought a category 0x12 building of their own. | `ret = 1` |  | `d2_CheckTutCh3Cat12BuyGate.c:25` |
-| 9 | 3 bought | buy-event | `msg == 0x24 && category == 0x12` | 3 bought | A further purchase of a category 0x12 building of their own is accepted and keeps the step at 3. | `ret = 1` |  | `d2_CheckTutCh3Cat12BuyGate.c:25` |
-| 10 | any state | node-event | `msg == 0x26 && element == 0x1d0` | 1 first click | The player used control 0x1d0; this lesson has only the one step. | `ret = 1` |  | `d2_CheckTutCh3Msg26Node1d0Gate.c:12` |
+| 0 | any state | page |  | 0 start | Every new lesson page starts the counter at 0 (d2_StepTutorialStateMachine.c:76, state 1 case). |  |  | `0x0057e0a0` |
+| 1 | any state | build-event | `msg == 0x25 && element == 0x155` | 1 first click | The player used control 0x155, the first step of the build lesson. Any later repeat sets the counter back to 1. | `ret = 1` |  | `d2_CheckTutCh3Cat0aBuildGate.c:14` |
+| 2 | 1 first click | build-event | `msg == 0x24 && category == 0x0a` | 2 second step | The player placed the asked-for building. | `ret = 1` |  | `d2_CheckTutCh3Cat0aBuildGate.c:19` |
+| 3 | 2 second step | build-event | `msg == 0x24 && category == 0x0a` | 2 second step | Another building of the right category keeps the step at 2. | `ret = 1` |  | `d2_CheckTutCh3Cat0aBuildGate.c:19` |
+| 4 | any state | buy-event | `msg == 0x28 && element == 0x155` | 1 first click | First step of the buy lesson: control 0x155. | `ret = 1` |  | `d2_CheckTutCh3Cat12BuyGate.c:16` |
+| 5 | 1 first click | buy-event | `msg == 0x27 && element == 0x1d0` | 2 second step | Second step: control 0x1d0. | `ret = 1` |  | `d2_CheckTutCh3Cat12BuyGate.c:20` |
+| 6 | 2 second step | buy-event | `msg == 0x27 && element == 0x1d0` | 2 second step | Using control 0x1d0 again keeps the step at 2; the test is 'at least 1'. | `ret = 1` |  | `d2_CheckTutCh3Cat12BuyGate.c:19` |
+| 7 | 3 bought | buy-event | `msg == 0x27 && element == 0x1d0` | 2 second step | Using control 0x1d0 after the purchase sets the step back to 2. | `ret = 1` |  | `d2_CheckTutCh3Cat12BuyGate.c:19` |
+| 8 | 2 second step | buy-event | `msg == 0x24 && category == 0x12` | 3 bought | The player bought a category 0x12 building of their own. | `ret = 1` |  | `d2_CheckTutCh3Cat12BuyGate.c:26` |
+| 9 | 3 bought | buy-event | `msg == 0x24 && category == 0x12` | 3 bought | A further purchase of a category 0x12 building of their own is accepted and keeps the step at 3. | `ret = 1` |  | `d2_CheckTutCh3Cat12BuyGate.c:26` |
+| 10 | any state | node-event | `msg == 0x26 && element == 0x1d0` | 1 first click | The player used control 0x1d0; this lesson has only the one step. | `ret = 1` |  | `d2_CheckTutCh3Msg26Node1d0Gate.c:13` |
 
 ## Events
 

@@ -44,11 +44,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter |  | Overview open | The player opens the office overview, for example to see candidates or the Tagesordnung (agenda). |  | `d2_LoadForm` `d2_CenterDialogWindows` `d2_SetForm` `io_AppendText` `d2_AddElementToWindow` `d2_ShowCenteredText` `d2_SetOverlayAnimation` | `d2_RunAmtChamberMenu.c:47` |
-| 1 | Overview open | office-button | `has_callback && (sel != 0 \|\| enable_first)` | Callback dialog | The player clicks an office building. The overview is hidden and the caller's dialog for that office group opens. | `office = sel == 0 ? 8 : sel == 1 ? 6 : sel == 2 ? 4 : sel == 3 ? 5 : sel == 4 ? 1 : sel == 5 ? 2 : 3` | `d2_SetFormVisibility` | `d2_RunAmtChamberMenu.c:110` |
-| 2 | Callback dialog | callback-returned |  | Overview open | The office dialog closed. The overview is shown again so another building can be chosen. |  | `d2_SetFormVisibility` | `d2_RunAmtChamberMenu.c:113` |
-| 3 | Overview open | right-click |  | Overview open | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `d2_RunAmtChamberMenu.c:99` |
-| 4 | Overview open | automatic | `close_requested` | Closed | The overview is removed from the screen and the caller restores the camera. |  | `d2_DestroyForm` | `d2_RunAmtChamberMenu.c:116` |
+| 0 | Not running | enter |  | Overview open | The player opens the office overview, for example to see candidates or the Tagesordnung (agenda). |  | `d2_LoadForm` `d2_CenterDialogWindows` `d2_SetForm` `io_AppendText` `d2_AddElementToWindow` `d2_ShowCenteredText` `d2_SetOverlayAnimation` | `d2_RunAmtChamberMenu.c:48` |
+| 1 | Overview open | office-button | `has_callback && (sel != 0 \|\| enable_first)` | Callback dialog | The player clicks an office building. The overview is hidden and the caller's dialog for that office group opens. | `office = sel == 0 ? 8 : sel == 1 ? 6 : sel == 2 ? 4 : sel == 3 ? 5 : sel == 4 ? 1 : sel == 5 ? 2 : 3` | `d2_SetFormVisibility` | `d2_RunAmtChamberMenu.c:111` |
+| 2 | Callback dialog | callback-returned |  | Overview open | The office dialog closed. The overview is shown again so another building can be chosen. |  | `d2_SetFormVisibility` | `d2_RunAmtChamberMenu.c:114` |
+| 3 | Overview open | right-click |  | Overview open | The player right-clicks to dismiss the dialog. It closes at the end of this frame. | `close_requested = 1` |  | `d2_RunAmtChamberMenu.c:100` |
+| 4 | Overview open | automatic | `close_requested` | Closed | The overview is removed from the screen and the caller restores the camera. |  | `d2_DestroyForm` | `d2_RunAmtChamberMenu.c:117` |
 
 ## Events
 
@@ -83,6 +83,6 @@ stateDiagram-v2
 
 ## Notes
 
-- Button 0 gets its clickable fields only when enableFirst is nonzero (line 65). d2_RunAmtCandidatesMenu, d2_OpenTagesordnungDialog, d2_ShowAmtInfo and d2_RunAmtChamberMenuEntry pass 1; d2_RunHighOfficePrivilegeDialog passes 0 with d2_RunOfficeDiscordDialog (levels 0x1f, 0x21) or d2_RunOfficeFeudDialog as callback (d2_RunHighOfficePrivilegeDialog.c:58-61). The title text is the second argument, or text 0xa2 when it is 0 (line 50).
+- Button 0 gets its clickable fields only when enableFirst is nonzero (line 65). d2_RunAmtCandidatesMenu, d2_OpenTagesordnungDialog, d2_ShowAmtInfo and d2_RunAmtChamberMenuEntry pass 1; d2_RunHighOfficePrivilegeDialog passes 0 with d2_RunOfficeDiscordDialog (levels 0x1f, 0x21) or d2_RunOfficeFeudDialog as callback (d2_RunHighOfficePrivilegeDialog.c:59-62). The title text is the second argument, or text 0xa2 when it is 0 (line 50).
 - d2_RunAmtCandidatesMenu (d2_RunAmtCandidatesMenu.c:10) and d2_OpenTagesordnungDialog (d2_OpenTagesordnungDialog.c:10) call d3_EndCameraAndUiMode after the menu returns.
 - The callback state links to the candidates dialog. With d2_RunTagesordnungDialog as callback another dialog runs in that state.

@@ -53,13 +53,13 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | set | `!idOk` | Nothing written | The control handle is invalid, so the write is dropped. | `path = 0` |  | `d2_SetElementValue.c:42` |
-| 1 | any state | set | `kind == 0x41 && (editFlags & 1) != 0` | Edit text copied | The control is a text field and receives the new string. | `path = 1` |  | `d2_SetElementValue.c:49` |
-| 2 | any state | set | `kind == 0x41 && (editFlags & 2) != 0 && (editFlags & 0x80) != 0` | Numeric edit rounded to step | The control is a number field that only allows multiples of a step, so the range and value are rounded to that step. | `path = 3` | `d2_GetValueStep` | `d2_SetElementValue.c:68` |
-| 3 | any state | set | `kind == 0x41 && (editFlags & 2) != 0` | Numeric edit: min, max, value stored | The control is a plain number field and receives range and value. | `path = 2` |  | `d2_SetElementValue.c:59` |
-| 4 | any state | set | `kind == 0x45` | Kind 0x45: three values (four with bit 0x10) stored | The control is a slider or gauge and receives range and value. | `path = 4` |  | `d2_SetElementValue.c:88` |
-| 5 | any state | set | `dirty` | State byte written twice | Any other element that tracks a state gets that state byte. | `path = 5` |  | `d2_SetElementValue.c:100` |
-| 6 | any state | set |  | Nothing written | The element holds no value at all. | `path = 0` |  | `d2_SetElementValue.c:100` |
+| 0 | any state | set | `!idOk` | Nothing written | The control handle is invalid, so the write is dropped. | `path = 0` |  | `d2_SetElementValue.c:43` |
+| 1 | any state | set | `kind == 0x41 && (editFlags & 1) != 0` | Edit text copied | The control is a text field and receives the new string. | `path = 1` |  | `d2_SetElementValue.c:50` |
+| 2 | any state | set | `kind == 0x41 && (editFlags & 2) != 0 && (editFlags & 0x80) != 0` | Numeric edit rounded to step | The control is a number field that only allows multiples of a step, so the range and value are rounded to that step. | `path = 3` | `d2_GetValueStep` | `d2_SetElementValue.c:69` |
+| 3 | any state | set | `kind == 0x41 && (editFlags & 2) != 0` | Numeric edit: min, max, value stored | The control is a plain number field and receives range and value. | `path = 2` |  | `d2_SetElementValue.c:60` |
+| 4 | any state | set | `kind == 0x45` | Kind 0x45: three values (four with bit 0x10) stored | The control is a slider or gauge and receives range and value. | `path = 4` |  | `d2_SetElementValue.c:89` |
+| 5 | any state | set | `dirty` | State byte written twice | Any other element that tracks a state gets that state byte. | `path = 5` |  | `d2_SetElementValue.c:101` |
+| 6 | any state | set |  | Nothing written | The element holds no value at all. | `path = 0` |  | `d2_SetElementValue.c:101` |
 
 ## Events
 

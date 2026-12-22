@@ -71,27 +71,27 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not evaluated | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartHandleGrave.c:17` |
-| 1 | Rejected (returns 0) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartHandleGrave.c:17` |
-| 2 | Selected (returns 0x3e) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartHandleGrave.c:17` |
-| 3 | Top-level call? | automatic | `busy != 0 \|\| a0 != 0` | Rejected (returns 0) | Only the top-level decision loop may start this method. A nested request from another method is refused. | returns `0` |  | `ai_StartHandleGrave.c:29` |
-| 4 | Top-level call? | automatic |  | Word +0x50 valid? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartHandleGrave.c:29` |
-| 5 | Word +0x50 valid? | automatic | `x50_7fff` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `ai_StartHandleGrave.c:35` |
-| 6 | Word +0x50 valid? | automatic |  | Own time slot? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartHandleGrave.c:35` |
-| 7 | Own time slot? | automatic | `!slot_match` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `ai_StartHandleGrave.c:38` |
-| 8 | Own time slot? | automatic |  | Partner record allows it? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartHandleGrave.c:38` |
-| 9 | Partner record allows it? | automatic | `partner_blocks` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_LookupEntityRecordById` `gm_IsNpcEntityState` | `ai_StartHandleGrave.c:47` |
-| 10 | Partner record allows it? | automatic |  | Existing grave? | Scans the building table for graveyards and stops at the first one that holds a grave slot of the entity (gv_MatchEntityGraveyardSlot). |  | `FindSlotEntryFiltered` | `ai_StartHandleGrave.c:61` |
-| 11 | Existing grave? | automatic | `grave_grade >= 0` | Better free slot? | The family already owns a grave and considers a better one. |  |  | `ai_StartHandleGrave.c:77` |
-| 12 | Existing grave? | automatic | `graveyards != 0 && rnd8 + age >= 0x23` | Free slot and affordable? | The family has no grave and the actor is old enough (age plus a random 0..7 reaches 35) to think about one. |  | `gm_RandomMod` | `ai_StartHandleGrave.c:107` |
-| 13 | Existing grave? | automatic |  | Rejected (returns 0) | No grave, and no graveyard or the actor is still too young. | returns `0` |  | `ai_StartHandleGrave.c:124` |
-| 14 | Better free slot? | automatic | `grave_grade >= 3` | Rejected (returns 0) | The grave already has the best grade. | returns `0` |  | `ai_StartHandleGrave.c:79` |
-| 15 | Better free slot? | automatic | `better_grade <= grave_grade` | Rejected (returns 0) | No free grave of a higher grade exists there. | returns `0` | `FindSlotEntryFiltered` | `ai_StartHandleGrave.c:92` |
-| 16 | Better free slot? | automatic | `treasury * 22 / 100 <= price` | Rejected (returns 0) | The upgrade costs more than 22% of the treasury allows. | returns `0` | `gv_CalcGraveUpgradePrice` `gm_GetSeasonTreasury` | `ai_StartHandleGrave.c:96` |
-| 17 | Better free slot? | automatic |  | Selected (returns 0x3e) | The upgrade is affordable and is requested. | `op = 5`<br>`ret = 0x3e`<br>returns `0x3e` | `gm_GetEntitySlotIndex` | `ai_StartHandleGrave.c:98` |
-| 18 | Free slot and affordable? | automatic | `!free_slot` | Rejected (returns 0) | The graveyard has no free grave. | returns `0` | `gm_RandomMod` `FindSlotEntryFiltered` | `ai_StartHandleGrave.c:110` |
-| 19 | Free slot and affordable? | automatic | `treasury * 22 / 100 < price` | Rejected (returns 0) | The grave costs more than 22% of the treasury. | returns `0` | `gv_CalcGravePrice` `gm_GetSeasonTreasury` | `ai_StartHandleGrave.c:115` |
-| 20 | Free slot and affordable? | automatic |  | Selected (returns 0x3e) | The grave is affordable and is requested. | `op = 4`<br>`ret = 0x3e`<br>returns `0x3e` |  | `ai_StartHandleGrave.c:117` |
+| 0 | Not evaluated | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartHandleGrave.c:16` |
+| 1 | Rejected (returns 0) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartHandleGrave.c:16` |
+| 2 | Selected (returns 0x3e) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartHandleGrave.c:16` |
+| 3 | Top-level call? | automatic | `busy != 0 \|\| a0 != 0` | Rejected (returns 0) | Only the top-level decision loop may start this method. A nested request from another method is refused. | returns `0` |  | `ai_StartHandleGrave.c:28` |
+| 4 | Top-level call? | automatic |  | Word +0x50 valid? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartHandleGrave.c:28` |
+| 5 | Word +0x50 valid? | automatic | `x50_7fff` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `ai_StartHandleGrave.c:34` |
+| 6 | Word +0x50 valid? | automatic |  | Own time slot? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartHandleGrave.c:34` |
+| 7 | Own time slot? | automatic | `!slot_match` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `ai_StartHandleGrave.c:37` |
+| 8 | Own time slot? | automatic |  | Partner record allows it? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartHandleGrave.c:37` |
+| 9 | Partner record allows it? | automatic | `partner_blocks` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_LookupEntityRecordById` `gm_IsNpcEntityState` | `ai_StartHandleGrave.c:46` |
+| 10 | Partner record allows it? | automatic |  | Existing grave? | Scans the building table for graveyards and stops at the first one that holds a grave slot of the entity (gv_MatchEntityGraveyardSlot). |  | `FindSlotEntryFiltered` | `ai_StartHandleGrave.c:60` |
+| 11 | Existing grave? | automatic | `grave_grade >= 0` | Better free slot? | The family already owns a grave and considers a better one. |  |  | `ai_StartHandleGrave.c:76` |
+| 12 | Existing grave? | automatic | `graveyards != 0 && rnd8 + age >= 0x23` | Free slot and affordable? | The family has no grave and the actor is old enough (age plus a random 0..7 reaches 35) to think about one. |  | `gm_RandomMod` | `ai_StartHandleGrave.c:106` |
+| 13 | Existing grave? | automatic |  | Rejected (returns 0) | No grave, and no graveyard or the actor is still too young. | returns `0` |  | `ai_StartHandleGrave.c:123` |
+| 14 | Better free slot? | automatic | `grave_grade >= 3` | Rejected (returns 0) | The grave already has the best grade. | returns `0` |  | `ai_StartHandleGrave.c:78` |
+| 15 | Better free slot? | automatic | `better_grade <= grave_grade` | Rejected (returns 0) | No free grave of a higher grade exists there. | returns `0` | `FindSlotEntryFiltered` | `ai_StartHandleGrave.c:91` |
+| 16 | Better free slot? | automatic | `treasury * 22 / 100 <= price` | Rejected (returns 0) | The upgrade costs more than 22% of the treasury allows. | returns `0` | `gv_CalcGraveUpgradePrice` `gm_GetSeasonTreasury` | `ai_StartHandleGrave.c:95` |
+| 17 | Better free slot? | automatic |  | Selected (returns 0x3e) | The upgrade is affordable and is requested. | `op = 5`<br>`ret = 0x3e`<br>returns `0x3e` | `gm_GetEntitySlotIndex` | `ai_StartHandleGrave.c:97` |
+| 18 | Free slot and affordable? | automatic | `!free_slot` | Rejected (returns 0) | The graveyard has no free grave. | returns `0` | `gm_RandomMod` `FindSlotEntryFiltered` | `ai_StartHandleGrave.c:109` |
+| 19 | Free slot and affordable? | automatic | `treasury * 22 / 100 < price` | Rejected (returns 0) | The grave costs more than 22% of the treasury. | returns `0` | `gv_CalcGravePrice` `gm_GetSeasonTreasury` | `ai_StartHandleGrave.c:114` |
+| 20 | Free slot and affordable? | automatic |  | Selected (returns 0x3e) | The grave is affordable and is requested. | `op = 4`<br>`ret = 0x3e`<br>returns `0x3e` |  | `ai_StartHandleGrave.c:116` |
 
 ## Events
 

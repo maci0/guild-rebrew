@@ -50,12 +50,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | run | `action > 3` | Rejected | The order names no known secret room action. | `ret = 0`<br>`mode = -1`<br>`place = -1`<br>returns `0` |  | `ai_RunSecretRoom.c:21` |
-| 1 | any state | run | `action != 3 && !victim_ok` | Rejected | The victim died or left before the plot could start. | `ret = 0`<br>`mode = -1`<br>`place = -1`<br>returns `0` |  | `ai_RunSecretRoomDomizilAttack.c:44` |
-| 2 | any state | run | `action == 0` | Attack on a Domizil | The plotter orders an attack on the rival's residence. | `mode = 4`<br>`place = where`<br>`pays_money = 1`<br>`ap_cost = 1`<br>`ret = 0x41`<br>returns `0x41` | `cm_RequestTransferCurrencyNoKill` `gm_ModifyHealth` `ai_FindEntityInFavorRange` `cm_SendCopyEntityData` | `ai_RunSecretRoomDomizilAttack.c:47` |
-| 3 | any state | run | `action == 1` | Assassin sent | The plotter sends an assassin after the victim. | `mode = 1`<br>`place = where`<br>`pays_money = 0`<br>`ap_cost = 1`<br>`ret = 0x41`<br>returns `0x41` | `gm_ModifyHealth` `ai_FindEntityInFavorRange` `cm_SendCopyEntityData` | `ai_RunSecretRoomMode1.c:47` |
-| 4 | any state | run | `action == 2` | Evidence collector sent | The plotter has evidence collected against the victim. | `mode = 2`<br>`place = where`<br>`pays_money = 1`<br>`ap_cost = 1`<br>`ret = 0x41`<br>returns `0x41` | `cm_RequestTransferCurrencyNoKill` `gm_ModifyHealth` `ai_FindEntityInFavorRange` `cm_SendCopyEntityData` | `ai_RunSecretRoomMode2.c:47` |
-| 5 | any state | run |  | Spy killer | The plotter hires a spy killer. | `mode = 3`<br>`place = 2`<br>`pays_money = 1`<br>`ap_cost = 0`<br>`ret = 0x41`<br>returns `0x41` | `cm_RequestTransferCurrencyNoKill` `ai_FindEntityInFavorRange` `cm_SendCopyEntityData` | `ai_RunSecretRoomSpyKiller.c:39` |
+| 0 | any state | run | `action > 3` | Rejected | The order names no known secret room action. | `ret = 0`<br>`mode = -1`<br>`place = -1`<br>returns `0` |  | `ai_RunSecretRoom.c:22` |
+| 1 | any state | run | `action != 3 && !victim_ok` | Rejected | The victim died or left before the plot could start. | `ret = 0`<br>`mode = -1`<br>`place = -1`<br>returns `0` |  | `ai_RunSecretRoomDomizilAttack.c:45` |
+| 2 | any state | run | `action == 0` | Attack on a Domizil | The plotter orders an attack on the rival's residence. | `mode = 4`<br>`place = where`<br>`pays_money = 1`<br>`ap_cost = 1`<br>`ret = 0x41`<br>returns `0x41` | `cm_RequestTransferCurrencyNoKill` `gm_ModifyHealth` `ai_FindEntityInFavorRange` `cm_SendCopyEntityData` | `ai_RunSecretRoomDomizilAttack.c:48` |
+| 3 | any state | run | `action == 1` | Assassin sent | The plotter sends an assassin after the victim. | `mode = 1`<br>`place = where`<br>`pays_money = 0`<br>`ap_cost = 1`<br>`ret = 0x41`<br>returns `0x41` | `gm_ModifyHealth` `ai_FindEntityInFavorRange` `cm_SendCopyEntityData` | `ai_RunSecretRoomMode1.c:48` |
+| 4 | any state | run | `action == 2` | Evidence collector sent | The plotter has evidence collected against the victim. | `mode = 2`<br>`place = where`<br>`pays_money = 1`<br>`ap_cost = 1`<br>`ret = 0x41`<br>returns `0x41` | `cm_RequestTransferCurrencyNoKill` `gm_ModifyHealth` `ai_FindEntityInFavorRange` `cm_SendCopyEntityData` | `ai_RunSecretRoomMode2.c:48` |
+| 5 | any state | run |  | Spy killer | The plotter hires a spy killer. | `mode = 3`<br>`place = 2`<br>`pays_money = 1`<br>`ap_cost = 0`<br>`ret = 0x41`<br>returns `0x41` | `cm_RequestTransferCurrencyNoKill` `ai_FindEntityInFavorRange` `cm_SendCopyEntityData` | `ai_RunSecretRoomSpyKiller.c:40` |
 
 ## Events
 
@@ -90,5 +90,5 @@ stateDiagram-v2
 
 - The four sub routines return 1; ai_RunSecretRoom converts that to 0x41.
 - The meaning of the modes comes from the handler of action kind 0x99 (Assassin), documented in the actions slice.
-- The random building search uses category mask 0x7b4c4a0 and favor range 0..100 (ai_RunSecretRoomDomizilAttack.c:71).
-- The cast call to ai_FindEntityInFavorRange (ai_RunSecretRoomDomizilAttack.c:73) pushes the same seven dwords as the definition: at GOLDTL 0x0048e1f2..0x0048e202 the native pushes the victim record (esi, from gm_LookupEntityRecordById), kind 0, filterLo 0x7b4c4a0, filterHi 0, minimum 0.0, maximum 100.0 and &found. With minimum 0 and maximum 100 the favor test is off (ai_FindEntityInFavorRange.c checks favor only when minimum > 0 or maximum < 100), so the search returns a random building matching category mask 0x7b4c4a0.
+- The random building search uses category mask 0x7b4c4a0 and favor range 0..100 (ai_RunSecretRoomDomizilAttack.c:72).
+- The cast call to ai_FindEntityInFavorRange (ai_RunSecretRoomDomizilAttack.c:74) pushes the same seven dwords as the definition: at GOLDTL 0x0048e1f2..0x0048e202 the native pushes the victim record (esi, from gm_LookupEntityRecordById), kind 0, filterLo 0x7b4c4a0, filterHi 0, minimum 0.0, maximum 100.0 and &found. With minimum 0 and maximum 100 the favor test is off (ai_FindEntityInFavorRange.c checks favor only when minimum > 0 or maximum < 100), so the search returns a random building matching category mask 0x7b4c4a0.

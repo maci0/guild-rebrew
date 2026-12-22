@@ -156,29 +156,39 @@ export async function renderSvg(m: Machine): Promise<string> {
   // A plain chain is wrapped into rows; anything branching keeps its natural layering.
   const chain = m.states.length > 9 && m.transitions.length <= m.states.length + 1;
   const direction = m.kind === "dispatcher" || m.states.length > 14 ? "RIGHT" : "DOWN";
-  const graph = (await elk.layout({
-    id: "root",
-    layoutOptions: {
-      "elk.algorithm": "layered",
-      "elk.direction": direction,
-      "elk.edgeRouting": chain ? "ORTHOGONAL" : "SPLINES",
-      "elk.layered.spacing.nodeNodeBetweenLayers": "44",
-      "elk.layered.wrapping.strategy": chain ? "MULTI_EDGE" : "OFF",
-      "elk.layered.wrapping.additionalEdgeSpacing": "18",
-      "elk.aspectRatio": "1.5",
-      "elk.spacing.nodeNode": "30",
-      "elk.spacing.edgeNode": "22",
-      "elk.spacing.edgeEdge": "14",
-      "elk.spacing.edgeLabel": "6",
-      "elk.layered.spacing.edgeNodeBetweenLayers": "22",
-      "elk.layered.spacing.edgeEdgeBetweenLayers": "14",
-      "elk.layered.nodePlacement.strategy": "NETWORK_SIMPLEX",
-      "elk.layered.thoroughness": "12",
-      "elk.padding": "[top=24,left=24,bottom=24,right=24]",
-    },
-    children: nodes,
-    edges,
-  })) as { width: number; height: number; children: ElkNode[]; edges: ElkEdge[] };
+  type Graph = { width: number; height: number; children: ElkNode[]; edges: ElkEdge[] };
+  const layout = async (dir: "RIGHT" | "DOWN", wrap: boolean): Promise<Graph> =>
+    (await elk.layout({
+      id: "root",
+      layoutOptions: {
+        "elk.algorithm": "layered",
+        "elk.direction": dir,
+        "elk.edgeRouting": wrap ? "ORTHOGONAL" : "SPLINES",
+        "elk.layered.spacing.nodeNodeBetweenLayers": "44",
+        "elk.layered.wrapping.strategy": wrap ? "MULTI_EDGE" : "OFF",
+        "elk.layered.wrapping.additionalEdgeSpacing": "18",
+        "elk.aspectRatio": "1.5",
+        "elk.spacing.nodeNode": "30",
+        "elk.spacing.edgeNode": "22",
+        "elk.spacing.edgeEdge": "14",
+        "elk.spacing.edgeLabel": "6",
+        "elk.layered.spacing.edgeNodeBetweenLayers": "22",
+        "elk.layered.spacing.edgeEdgeBetweenLayers": "14",
+        "elk.layered.nodePlacement.strategy": "NETWORK_SIMPLEX",
+        "elk.layered.thoroughness": "12",
+        "elk.padding": "[top=24,left=24,bottom=24,right=24]",
+      },
+      // ELK writes positions into its input.
+      children: structuredClone(nodes),
+      edges: structuredClone(edges),
+    })) as Graph;
+  let graph = await layout(direction, chain);
+  // A diagram that would shrink to an unreadable strip turns the other way when that is more compact.
+  const scale = (g: Graph): number => Math.min(1, 1000 / g.width, 700 / g.height);
+  if (!chain && scale(graph) < 0.4) {
+    const turned = await layout(direction === "DOWN" ? "RIGHT" : "DOWN", false);
+    if (scale(turned) > scale(graph) * 1.25) graph = turned;
+  }
 
   const headH = 74;
   const W = Math.max(Math.ceil(graph.width), 420);
@@ -192,7 +202,7 @@ export async function renderSvg(m: Machine): Promise<string> {
     `<style>
 .fa-bg{fill:${T.bg}}
 .fa-title{font:700 22px ${SERIF};fill:${T.gold}}
-.fa-sub{font:500 10.5px ${SANS};fill:${T.muted};letter-spacing:.12em;text-transform:uppercase}
+.fa-header .fa-sub{font:500 10.5px ${SANS};fill:${T.muted};letter-spacing:.12em;text-transform:uppercase}
 .fa-rule{stroke:${T.gold};stroke-width:1;opacity:.45}
 .fa-state rect{fill:${T.panel};stroke:${T.line};stroke-width:1.2}
 .fa-state text{font:500 13.5px ${SANS};fill:${T.ink}}
@@ -207,11 +217,11 @@ export async function renderSvg(m: Machine): Promise<string> {
 .fa-dot{fill:${T.gold}}
 .fa-edge path{fill:none;stroke:${T.line};stroke-width:1.3}
 .fa-edge .fa-hit{stroke:transparent;stroke-width:12}
-.fa-edge .fa-lbg{fill:${T.bg};opacity:.92}
+.fa-edge .fa-lbg{fill:${T.bg}}
 .fa-edge .fa-ev{font:600 11.5px ${SANS};fill:${T.gold}}
 .fa-edge .fa-gd{font:400 10.5px ${MONO};fill:${T.verdigris};opacity:.85}
 .fa-edge .fa-ac{font:400 10.5px ${MONO};fill:${T.ink};opacity:.82}
-.fa-head{fill:${T.line}}
+.fa-head{fill:${T.line};fill:context-stroke}
 </style>`,
     `<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>`,
     `<rect class="fa-bg" width="${W}" height="${H}" rx="10"/>`,
@@ -220,7 +230,8 @@ export async function renderSvg(m: Machine): Promise<string> {
     `<line class="fa-rule" x1="24" y1="${headH - 8}" x2="${W / 2 - 16}" y2="${headH - 8}"/><line class="fa-rule" x1="${W / 2 + 16}" y1="${headH - 8}" x2="${W - 24}" y2="${headH - 8}"/>${gear(W / 2, headH - 8, 7, T.gold)}</g>`,
     `<g class="fa-body" transform="translate(${ox.toFixed(1)},${headH})">`,
   );
-  // Edges below nodes.
+  // Lines, then labels, then nodes, so no line crosses a label.
+  const labels: string[] = [];
   for (const e of graph.edges) {
     const sec = e.sections?.[0];
     if (!sec) continue;
@@ -228,21 +239,22 @@ export async function renderSvg(m: Machine): Promise<string> {
     const d = chain ? roundedPath(pts, 26) : curvePath(pts);
     const idx = e.id.startsWith("e") ? e.id.slice(1) : "";
     out.push(`<g class="fa-edge" ${idx ? `data-i="${idx}"` : `data-init="1"`}>`);
-    out.push(`<path class="fa-line" d="${d}" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="${d}"/>`);
+    out.push(`<path class="fa-line" d="${d}" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="${d}"/></g>`);
     const l = e.labels?.[0];
     if (l && l.x !== undefined && l.y !== undefined) {
       const lx = l.x;
       const ly = l.y;
       const t = m.transitions[Number(idx)];
       const lines = l.text.split("\n");
-      out.push(`<rect class="fa-lbg" x="${l.x.toFixed(1)}" y="${l.y.toFixed(1)}" width="${l.width}" height="${l.height}" rx="4"/>`);
+      labels.push(`<g class="fa-edge" data-i="${idx}">`, `<rect class="fa-lbg" x="${l.x.toFixed(1)}" y="${l.y.toFixed(1)}" width="${l.width}" height="${l.height}" rx="4"/>`);
       lines.forEach((line, k) => {
         const cls = k === 0 && t.event ? "fa-ev" : line.startsWith("/") ? "fa-ac" : "fa-gd";
-        out.push(`<text class="${cls}" x="${(lx + l.width / 2).toFixed(1)}" y="${(ly + 14 + k * 14).toFixed(1)}" text-anchor="middle">${esc(line)}</text>`);
+        labels.push(`<text class="${cls}" x="${(lx + l.width / 2).toFixed(1)}" y="${(ly + 14 + k * 14).toFixed(1)}" text-anchor="middle">${esc(line)}</text>`);
       });
+      labels.push("</g>");
     }
-    out.push("</g>");
   }
+  out.push(...labels);
   for (const n of graph.children) {
     const x = n.x ?? 0;
     const y = n.y ?? 0;

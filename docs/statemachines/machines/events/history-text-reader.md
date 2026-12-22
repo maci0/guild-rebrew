@@ -100,8 +100,8 @@ stateDiagram-v2
 | `hst_ReadNextChronicleEntry` | native disassembly | NEAR_MATCHING | GOLDTL `0x004b3720` | [`hst_ReadNextChronicleEntry.c`](../../../../src/Develop/DieGildeAddOn/game/hst_ReadNextChronicleEntry.c) |
 | `hst_ReadDueText` | C source | RELOC | GOLDTL `0x004b33c0` | [`hst_ReadDueText.c`](../../../../src/Develop/DieGildeAddOn/game/hst_ReadDueText.c) |
 | `hst_ParseTextPasses` | C source | RELOC | GOLDTL `0x004b2dd0` | [`hst_ParseTextPasses.c`](../../../../src/Develop/DieGildeAddOn/game/hst_ParseTextPasses.c) |
-| `WinMain` | native disassembly | SIZE_MISMATCH | GOLDTL `0x00544c50` | [`WinMain.c`](../../../../src/Develop/DieGildeAddOn/game/WinMain.c) |
-| `main_RunGameLoop` | native disassembly | NEAR_MATCHING | GOLDTL `0x005438c0` | [`main_RunGameLoop.c`](../../../../src/Develop/DieGildeAddOn/game/main_RunGameLoop.c) |
+| `WinMain` | native disassembly | RELOC | GOLDTL `0x00544c50` | [`WinMain.c`](../../../../src/Develop/DieGildeAddOn/game/WinMain.c) |
+| `main_RunGameLoop` | native disassembly | RELOC | GOLDTL `0x005438c0` | [`main_RunGameLoop.c`](../../../../src/Develop/DieGildeAddOn/game/main_RunGameLoop.c) |
 
 ## Sub-machines
 

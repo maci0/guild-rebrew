@@ -36,17 +36,17 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Normal step | `0` | initial | One statement per step. Commands start an animation or a walk and the script goes on without waiting. |  |
 | Single step | `1` | normal | Scene commands such as PlayAnimation, the WalkTo family, SitDown and TakeObject store themselves as waiting command, so the script continues only when the actor has finished. |  |
-| Multi step | `2` | normal | A whole stretch of script runs in one frame, so nothing is seen of the steps in between. evt_RunGfxScript calls the statement loop again and again while the mode stays 2 and the script is running. The wait field is tested only once before the loop, so a command that sets it during multi step (Sleep, for example) does not stop the following statements of the same step (evt_RunGfxScript.c:43-46). |  |
+| Multi step | `2` | normal | A whole stretch of script runs in one frame, so nothing is seen of the steps in between. evt_RunGfxScript calls the statement loop again and again while the mode stays 2 and the script is running. The wait field is tested only once before the loop, so a command that sets it during multi step (Sleep, for example) does not stop the following statements of the same step (evt_RunGfxScript.c:42-45). |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | run |  | Normal step | A fresh start resets the pace to normal. | `mode = 0`<br>`commands_wait = 0`<br>`loops_in_step = 0` |  | `evt_RunScript.c:47` |
-| 1 | any state | singlestep |  | Single step | The script wants each action to finish before the next statement, the usual mode for acted scenes. | `mode = 1`<br>`commands_wait = 1`<br>`loops_in_step = 0` | `evt_SetScriptFlowState1` | `evt_SetScriptFlowState1.c:6` |
-| 2 | any state | normalstep |  | Normal step | The script returns to the default pace. | `mode = 0`<br>`commands_wait = 0`<br>`loops_in_step = 0` | `evt_ClearScriptFlowState` | `evt_ClearScriptFlowState.c:8` |
-| 3 | any state | multistep |  | Multi step | The script wants to run a batch of statements at once, for example set-up code. | `mode = 2`<br>`commands_wait = 0`<br>`loops_in_step = 1` | `evt_SetScriptFlowState2` | `evt_SetScriptFlowState2.c:7` |
-| 4 | any state | exit-request | `has_exit_def` | Multi step | The exit function always runs in multi step mode so the clean-up finishes quickly. | `mode = 2`<br>`commands_wait = 0`<br>`loops_in_step = 1` |  | `evt_RequestScriptExit.c:25` |
+| 0 | any state | run |  | Normal step | A fresh start resets the pace to normal. | `mode = 0`<br>`commands_wait = 0`<br>`loops_in_step = 0` |  | `evt_RunScript.c:45` |
+| 1 | any state | singlestep |  | Single step | The script wants each action to finish before the next statement, the usual mode for acted scenes. | `mode = 1`<br>`commands_wait = 1`<br>`loops_in_step = 0` | `evt_SetScriptFlowState1` | `evt_SetScriptFlowState1.c:7` |
+| 2 | any state | normalstep |  | Normal step | The script returns to the default pace. | `mode = 0`<br>`commands_wait = 0`<br>`loops_in_step = 0` | `evt_ClearScriptFlowState` | `evt_ClearScriptFlowState.c:9` |
+| 3 | any state | multistep |  | Multi step | The script wants to run a batch of statements at once, for example set-up code. | `mode = 2`<br>`commands_wait = 0`<br>`loops_in_step = 1` | `evt_SetScriptFlowState2` | `evt_SetScriptFlowState2.c:8` |
+| 4 | any state | exit-request | `has_exit_def` | Multi step | The exit function always runs in multi step mode so the clean-up finishes quickly. | `mode = 2`<br>`commands_wait = 0`<br>`loops_in_step = 1` |  | `evt_RequestScriptExit.c:26` |
 
 ## Events
 

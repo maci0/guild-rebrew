@@ -48,12 +48,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Before the duel | compute | `both_exist` | Comparing skills | Both are on record. |  | `gm_GetEntitySkill` | `cut_HandleDuellOfficeLoss.c:107` |
-| 1 | Before the duel | compute |  | No change | One of them is gone. |  |  | `cut_HandleDuellOfficeLoss.c:107` |
-| 2 | Comparing skills | automatic | `skill_a > skill_b` | Consequences | The first duellist is better and the second one loses. | `loser = 2` |  | `cut_HandleDuellOfficeLoss.c:108` |
-| 3 | Comparing skills | automatic |  | Consequences | The first duellist loses. | `loser = 1` |  | `cut_HandleDuellOfficeLoss.c:110` |
-| 4 | Consequences | automatic | `loser_office && is_host` | Office lost | The loser has to give up his office. |  | `amt_SendOfficeCommand` `he_PostEntityMessage` | `cut_HandleDuellOfficeLoss.c:115` |
-| 5 | Consequences | automatic |  | No change | The loser has no office, or another machine takes care of it. |  |  | `cut_HandleDuellOfficeLoss.c:112` |
+| 0 | Before the duel | compute | `both_exist` | Comparing skills | Both are on record. |  | `gm_GetEntitySkill` | `cut_HandleDuellOfficeLoss.c:108` |
+| 1 | Before the duel | compute |  | No change | One of them is gone. |  |  | `cut_HandleDuellOfficeLoss.c:108` |
+| 2 | Comparing skills | automatic | `skill_a > skill_b` | Consequences | The first duellist is better and the second one loses. | `loser = 2` |  | `cut_HandleDuellOfficeLoss.c:109` |
+| 3 | Comparing skills | automatic |  | Consequences | The first duellist loses. | `loser = 1` |  | `cut_HandleDuellOfficeLoss.c:111` |
+| 4 | Consequences | automatic | `loser_office && is_host` | Office lost | The loser has to give up his office. |  | `amt_SendOfficeCommand` `he_PostEntityMessage` | `cut_HandleDuellOfficeLoss.c:116` |
+| 5 | Consequences | automatic |  | No change | The loser has no office, or another machine takes care of it. |  |  | `cut_HandleDuellOfficeLoss.c:113` |
 
 ## Events
 

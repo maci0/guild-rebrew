@@ -45,12 +45,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 Posting | tick | `!hints_on` | 0 Posting | The player has switched hints off, so no hint is shown and the option is checked again in an hour. +0x52 = now, gm_AddTime(+0x52, 1, 0, 0). |  | `gm_AddTime` | `he_RunEvent0x84Rumors.c:42` |
-| 1 | 0 Posting | tick | `hints_on && index < 0x1a` | 0 Posting | The player gets the next hint, and another follows in 8 to 11 hours. +0x52 = now, gm_AddTime(+0x52, gm_RandomMod(4) + 8, 0, 0). | `index++`<br>`posted++` | `he_PostEntityMessage` `gm_RandomMod` `gm_AddTime` | `he_RunEvent0x84Rumors.c:34` |
-| 2 | 0 Posting | tick | `hints_on && index >= 0x1a` | 1 All posted | Index passes 0x1a. The time at +0x52 is still rearmed. | `index++`<br>`posted++` | `he_PostEntityMessage` `gm_RandomMod` `gm_AddTime` | `he_RunEvent0x84Rumors.c:36` |
-| 3 | -1 / -2 Cancelled | tick |  | Freed | The cancelled action is released on its next call; nothing else happens. |  | `he_FreeAction` | `he_RunEvent0x84Rumors.c:22` |
-| 4 | 0 Posting | cancel |  | -1 / -2 Cancelled | Code outside this handler cancels the action by writing -1 or -2 to action_state. |  |  | `he_RunEvent0x84Rumors.c:20` |
-| 5 | 1 All posted | cancel |  | -1 / -2 Cancelled | Code outside this handler cancels the action by writing -1 or -2 to action_state. |  |  | `he_RunEvent0x84Rumors.c:20` |
+| 0 | 0 Posting | tick | `!hints_on` | 0 Posting | The player has switched hints off, so no hint is shown and the option is checked again in an hour. +0x52 = now, gm_AddTime(+0x52, 1, 0, 0). |  | `gm_AddTime` | `he_RunEvent0x84Rumors.c:43` |
+| 1 | 0 Posting | tick | `hints_on && index < 0x1a` | 0 Posting | The player gets the next hint, and another follows in 8 to 11 hours. +0x52 = now, gm_AddTime(+0x52, gm_RandomMod(4) + 8, 0, 0). | `index++`<br>`posted++` | `he_PostEntityMessage` `gm_RandomMod` `gm_AddTime` | `he_RunEvent0x84Rumors.c:35` |
+| 2 | 0 Posting | tick | `hints_on && index >= 0x1a` | 1 All posted | Index passes 0x1a. The time at +0x52 is still rearmed. | `index++`<br>`posted++` | `he_PostEntityMessage` `gm_RandomMod` `gm_AddTime` | `he_RunEvent0x84Rumors.c:37` |
+| 3 | -1 / -2 Cancelled | tick |  | Freed | The cancelled action is released on its next call; nothing else happens. |  | `he_FreeAction` | `he_RunEvent0x84Rumors.c:23` |
+| 4 | 0 Posting | cancel |  | -1 / -2 Cancelled | Code outside this handler cancels the action by writing -1 or -2 to action_state. |  |  | `he_RunEvent0x84Rumors.c:21` |
+| 5 | 1 All posted | cancel |  | -1 / -2 Cancelled | Code outside this handler cancels the action by writing -1 or -2 to action_state. |  |  | `he_RunEvent0x84Rumors.c:21` |
 
 ## Events
 
@@ -77,5 +77,5 @@ stateDiagram-v2
 ## Notes
 
 - GOLD 0x00567ea0, GOLDTL 0x00570250 and GOLDDETL 0x00556210 are RELOC with the same size.
-- he_InitEvent0x84Rumors shuffles the order with gm_GenerateShuffledIndices(0x1a, he_RumorMessageOrder) and sets the first call to 8:00 today, or 8:00 four days later when a kind 0x83 action exists (he_InitEvent0x84Rumors.c:19). The shuffle fills entries 0 to 0x19 only (gm_GenerateShuffledIndices.c, RELOC), while the run handler posts entries 0 through 0x1a. he_RumorMessageOrder is int[26] at GOLDTL 0x0077e020 in zero-filled data; entry 0x1a (0x0077e088) has no reference in the binary, so it reads 0 and the last post repeats rumor text g_14ad590[0]. A player sees 27 rumors, one of them twice.
+- he_InitEvent0x84Rumors shuffles the order with gm_GenerateShuffledIndices(0x1a, he_RumorMessageOrder) and sets the first call to 8:00 today, or 8:00 four days later when a kind 0x83 action exists (he_InitEvent0x84Rumors.c:20). The shuffle fills entries 0 to 0x19 only (gm_GenerateShuffledIndices.c, RELOC), while the run handler posts entries 0 through 0x1a. he_RumorMessageOrder is int[26] at GOLDTL 0x0077e020 in zero-filled data; entry 0x1a (0x0077e088) has no reference in the binary, so it reads 0 and the last post repeats rumor text g_14ad590[0]. A player sees 27 rumors, one of them twice.
 - The writer of -1 / -2 is outside this function.

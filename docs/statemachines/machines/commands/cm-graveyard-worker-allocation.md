@@ -73,7 +73,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `cm_ExAllocGraveyardWorker` | C source | RELOC | GOLDTL `0x004cda90` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
-| `gv_ExAllocGraveyardWorker` | native disassembly | NEAR_MATCHING | GOLDTL `0x004f3310` | [`friedhof_logic.c`](../../../../src/Develop/DieGildeAddOn/game/friedhof_logic.c) |
+| `gv_ExAllocGraveyardWorker` | native disassembly | RELOC | GOLDTL `0x004f3310` | [`friedhof_logic.c`](../../../../src/Develop/DieGildeAddOn/game/friedhof_logic.c) |
 
 ## Notes
 

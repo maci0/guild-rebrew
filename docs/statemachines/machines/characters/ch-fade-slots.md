@@ -38,8 +38,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Slot free | start | `!slot_available` | Slot free | The request is dropped silently. |  |  | `ch_StartFade.c:35` |
-| 1 | Slot free | start |  | Slot fading | Start time is ch_UpdateTime - 1 and alpha starts at 0xff. | `visible = 1`<br>`fading_flag = 1` | `ch_SetVisible` `d3_ChangeObjectTransparency` | `ch_StartFade.c:38` |
+| 0 | Slot free | start | `!slot_available` | Slot free | The request is dropped silently. |  |  | `ch_StartFade.c:34` |
+| 1 | Slot free | start |  | Slot fading | Start time is ch_UpdateTime - 1 and alpha starts at 0xff. | `visible = 1`<br>`fading_flag = 1` | `ch_SetVisible` `d3_ChangeObjectTransparency` | `ch_StartFade.c:37` |
 | 2 | Slot fading | update | `progress >= 100` | Slot free | The fade reached its end, the model is fully shown or hidden and the slot is released. | `fading_flag = 0`<br>`visible = fade_in` | `d3_ChangeObjectTransparency` `ch_SetVisible` | `ch_UpdateFades.c:79` |
 | 3 | Slot fading | update |  | Slot fading | One fade step: the model's transparency moves toward the target. |  | `d3_ChangeObjectTransparency` | `ch_UpdateFades.c:69` |
 

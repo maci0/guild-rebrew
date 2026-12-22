@@ -51,15 +51,15 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not open | open |  | Lover card shown | The player clicks a lover in the lover list. |  | `d2_LoadForm` `d2_CreateButtonRow` `d2_BuildPersonStatusDesc` `d2_DrawPersonCard` | `d2_RunGeliebteDetailDialog.c:73` |
-| 1 | Lover card shown | affair-gone | `!affair_exists` | Closed | The lover died or the affair ended elsewhere, so there is nothing to show. |  |  | `d2_RunGeliebteDetailDialog.c:154` |
-| 2 | Lover card shown | right-click |  | Closed | The player right clicks, which dismisses the dialog. |  |  | `d2_RunGeliebteDetailDialog.c:154` |
-| 3 | Lover card shown | click-end |  | End affair confirmed? | The player wants to end the affair. |  | `io_FormatTextBuffer` `d2_ShowModalMessageBox` | `d2_RunGeliebteDetailDialog.c:103` |
-| 4 | End affair confirmed? | automatic | `confirmed` | Closed | The affair Handlung is updated with command mode 1 and the dialog waits for the command before closing. |  | `cm_SendSetHE` `cm_GetCommandStatus` | `d2_RunGeliebteDetailDialog.c:111` |
-| 5 | End affair confirmed? | automatic |  | Lover card shown | The player answers no and keeps the lover. The card stays open. |  |  | `d2_RunGeliebteDetailDialog.c:110` |
-| 6 | Lover card shown | click-send | `cooldown_over` | Target and confirmation? | The player picks the person the lover should fall out with. Picker texts 0x1a53 and 0x1a54. |  | `d2_OpenTargetPicker` `d2_ShowModalMessageBox` | `d2_RunGeliebteDetailDialog.c:121` |
-| 7 | Target and confirmation? | automatic | `target_picked && confirmed && can_act` | Closed | The order costs 2 action points; the Handlung is sent with mode 3 and gm_ModifyHealth is called with -2 for the player. The target's favour toward the lover drops by 33. |  | `cm_SendSetHE` `gm_ModifyHealth` `cm_RequestCopyEntityData` | `d2_RunGeliebteDetailDialog.c:138` |
-| 8 | Target and confirmation? | automatic |  | Lover card shown | No target, no confirmation or too few action points. |  |  | `d2_RunGeliebteDetailDialog.c:130` |
+| 0 | Not open | open |  | Lover card shown | The player clicks a lover in the lover list. |  | `d2_LoadForm` `d2_CreateButtonRow` `d2_BuildPersonStatusDesc` `d2_DrawPersonCard` | `d2_RunGeliebteDetailDialog.c:74` |
+| 1 | Lover card shown | affair-gone | `!affair_exists` | Closed | The lover died or the affair ended elsewhere, so there is nothing to show. |  |  | `d2_RunGeliebteDetailDialog.c:155` |
+| 2 | Lover card shown | right-click |  | Closed | The player right clicks, which dismisses the dialog. |  |  | `d2_RunGeliebteDetailDialog.c:155` |
+| 3 | Lover card shown | click-end |  | End affair confirmed? | The player wants to end the affair. |  | `io_FormatTextBuffer` `d2_ShowModalMessageBox` | `d2_RunGeliebteDetailDialog.c:104` |
+| 4 | End affair confirmed? | automatic | `confirmed` | Closed | The affair Handlung is updated with command mode 1 and the dialog waits for the command before closing. |  | `cm_SendSetHE` `cm_GetCommandStatus` | `d2_RunGeliebteDetailDialog.c:112` |
+| 5 | End affair confirmed? | automatic |  | Lover card shown | The player answers no and keeps the lover. The card stays open. |  |  | `d2_RunGeliebteDetailDialog.c:111` |
+| 6 | Lover card shown | click-send | `cooldown_over` | Target and confirmation? | The player picks the person the lover should fall out with. Picker texts 0x1a53 and 0x1a54. |  | `d2_OpenTargetPicker` `d2_ShowModalMessageBox` | `d2_RunGeliebteDetailDialog.c:122` |
+| 7 | Target and confirmation? | automatic | `target_picked && confirmed && can_act` | Closed | The order costs 2 action points; the Handlung is sent with mode 3 and gm_ModifyHealth is called with -2 for the player. The target's favour toward the lover drops by 33. |  | `cm_SendSetHE` `gm_ModifyHealth` `cm_RequestCopyEntityData` | `d2_RunGeliebteDetailDialog.c:139` |
+| 8 | Target and confirmation? | automatic |  | Lover card shown | No target, no confirmation or too few action points. |  |  | `d2_RunGeliebteDetailDialog.c:131` |
 
 ## Events
 

@@ -41,12 +41,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Showing current room | update |  | Any room request? | A new frame of the interior UI looks for room change requests. |  |  | `d3_UpdateBuildingInteriorState.c:37` |
-| 1 | Any room request? | automatic | `clicked_room` | Showing current room | The player clicked a door or room object that may be entered: the view moves into that room and the frame loop depth is recorded as the new base. | `switches++` | `gm_QueryEntities` `d2_EnterObjektInterior` `d3_UpdateBuildingView` `d3_SetupInteriorScene` `d2_OpenContactEinkaufPanel` | `d3_UpdateBuildingInteriorState.c:42` |
-| 2 | Any room request? | automatic | `pending && !pending_is_current` | Showing current room | An entry was requested earlier, for example by a script or by entering from the map, and the room is not the current one yet: switch to it. | `switches++` | `gm_QueryEntities` `d2_EnterObjektInterior` `d3_UpdateBuildingView` `d3_SetupInteriorScene` `d2_OpenContactEinkaufPanel` | `d3_UpdateBuildingInteriorState.c:52` |
-| 3 | Any room request? | automatic | `pending` | Showing current room | The requested room is already on screen, so the pending entry is cleared. |  |  | `d3_UpdateBuildingInteriorState.c:57` |
-| 4 | Any room request? | automatic | `item_selected` | Showing current room | An interior item was selected without a person: the view goes to the room that holds it. | `switches++` | `gm_QueryEntities` `d2_EnterObjektInterior` `d3_UpdateBuildingView` `d3_SetupInteriorScene` `d2_OpenContactEinkaufPanel` | `d3_UpdateBuildingInteriorState.c:64` |
-| 5 | Any room request? | automatic |  | Showing current room | The player asked for no other room, so the same room stays on screen. |  | `d2_OpenContactEinkaufPanel` | `d3_UpdateBuildingInteriorState.c:68` |
+| 0 | Showing current room | update |  | Any room request? | A new frame of the interior UI looks for room change requests. |  |  | `d3_UpdateBuildingInteriorState.c:35` |
+| 1 | Any room request? | automatic | `clicked_room` | Showing current room | The player clicked a door or room object that may be entered: the view moves into that room and the frame loop depth is recorded as the new base. | `switches++` | `gm_QueryEntities` `d2_EnterObjektInterior` `d3_UpdateBuildingView` `d3_SetupInteriorScene` `d2_OpenContactEinkaufPanel` | `d3_UpdateBuildingInteriorState.c:40` |
+| 2 | Any room request? | automatic | `pending && !pending_is_current` | Showing current room | An entry was requested earlier, for example by a script or by entering from the map, and the room is not the current one yet: switch to it. | `switches++` | `gm_QueryEntities` `d2_EnterObjektInterior` `d3_UpdateBuildingView` `d3_SetupInteriorScene` `d2_OpenContactEinkaufPanel` | `d3_UpdateBuildingInteriorState.c:50` |
+| 3 | Any room request? | automatic | `pending` | Showing current room | The requested room is already on screen, so the pending entry is cleared. |  |  | `d3_UpdateBuildingInteriorState.c:55` |
+| 4 | Any room request? | automatic | `item_selected` | Showing current room | An interior item was selected without a person: the view goes to the room that holds it. | `switches++` | `gm_QueryEntities` `d2_EnterObjektInterior` `d3_UpdateBuildingView` `d3_SetupInteriorScene` `d2_OpenContactEinkaufPanel` | `d3_UpdateBuildingInteriorState.c:62` |
+| 5 | Any room request? | automatic |  | Showing current room | The player asked for no other room, so the same room stays on screen. |  | `d2_OpenContactEinkaufPanel` | `d3_UpdateBuildingInteriorState.c:66` |
 
 ## Events
 

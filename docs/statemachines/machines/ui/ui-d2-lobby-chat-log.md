@@ -48,23 +48,23 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | reset |  | Empty | The ring is emptied; the record contents stay in memory. | `write = 0`<br>`count = 0` |  | `d2_ResetTextLog.c:7` |
-| 1 | Empty | append |  | Filling | The first line goes into record 0. | `write = 1`<br>`count = 1` |  | `lb_AppendChatLog.c:28` |
-| 2 | Filling | append | `count < 14` | Filling | Another line is stored at the write index. | `write++`<br>`count++` |  | `lb_AppendChatLog.c:28` |
-| 3 | Filling | append | `count == 14` | Full | The 15th line fills record 14 and the write index wraps to 0. | `write = 0`<br>`count = 15` |  | `lb_AppendChatLog.c:29` |
-| 4 | Full | append |  | Full | The oldest line is overwritten and the count stays at 15. | `write = write == 14 ? 0 : write + 1` |  | `lb_AppendChatLog.c:29` |
-| 5 | Empty | first |  | Empty | Returns 0 and leaves the cursor alone. |  |  | `d2_GetCurrentTextLogRecord.c:18` |
-| 6 | Filling | first |  | Filling | write - count is 0, so reading starts at record 0, the oldest line. | `cursor = 0` |  | `d2_GetCurrentTextLogRecord.c:12` |
-| 7 | Full | first |  | Full | write - 15 is negative, so reading starts one past the write index, which skips the oldest line at the write index. With write 14 the cursor becomes 15, one record past the 15 record array. | `cursor = write + 1` |  | `d2_GetCurrentTextLogRecord.c:14` |
-| 8 | Filling | next | `cursor != write` | Filling | Moves to the next record and returns it, or returns 0 when the cursor reached the write index. | `cursor++` |  | `d2_NextTextLogRecord.c:19` |
-| 9 | Full | next | `cursor != write` | Full | Moves to the next record, wrapping from 15 to 0. The stop test runs before the wrap, so with write 0 the cursor passes 15, wraps and returns record 0 as a last line. | `cursor = cursor + 1 == 15 ? 0 : cursor + 1` |  | `d2_NextTextLogRecord.c:19` |
-| 10 | any state | next | `cursor == write` | same state | The reader has reached the write index and gets 0. |  |  | `d2_NextTextLogRecord.c:16` |
+| 0 | any state | reset |  | Empty | The ring is emptied; the record contents stay in memory. | `write = 0`<br>`count = 0` |  | `d2_ResetTextLog.c:8` |
+| 1 | Empty | append |  | Filling | The first line goes into record 0. | `write = 1`<br>`count = 1` |  | `lb_AppendChatLog.c:29` |
+| 2 | Filling | append | `count < 14` | Filling | Another line is stored at the write index. | `write++`<br>`count++` |  | `lb_AppendChatLog.c:29` |
+| 3 | Filling | append | `count == 14` | Full | The 15th line fills record 14 and the write index wraps to 0. | `write = 0`<br>`count = 15` |  | `lb_AppendChatLog.c:30` |
+| 4 | Full | append |  | Full | The oldest line is overwritten and the count stays at 15. | `write = write == 14 ? 0 : write + 1` |  | `lb_AppendChatLog.c:30` |
+| 5 | Empty | first |  | Empty | Returns 0 and leaves the cursor alone. |  |  | `d2_GetCurrentTextLogRecord.c:19` |
+| 6 | Filling | first |  | Filling | write - count is 0, so reading starts at record 0, the oldest line. | `cursor = 0` |  | `d2_GetCurrentTextLogRecord.c:13` |
+| 7 | Full | first |  | Full | write - 15 is negative, so reading starts one past the write index, which skips the oldest line at the write index. With write 14 the cursor becomes 15, one record past the 15 record array. | `cursor = write + 1` |  | `d2_GetCurrentTextLogRecord.c:15` |
+| 8 | Filling | next | `cursor != write` | Filling | Moves to the next record and returns it, or returns 0 when the cursor reached the write index. | `cursor++` |  | `d2_NextTextLogRecord.c:20` |
+| 9 | Full | next | `cursor != write` | Full | Moves to the next record, wrapping from 15 to 0. The stop test runs before the wrap, so with write 0 the cursor passes 15, wraps and returns record 0 as a last line. | `cursor = cursor + 1 == 15 ? 0 : cursor + 1` |  | `d2_NextTextLogRecord.c:20` |
+| 10 | any state | next | `cursor == write` | same state | The reader has reached the write index and gets 0. |  |  | `d2_NextTextLogRecord.c:17` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `reset` | d2_ResetTextLog() | Called once when d2_RunNetLobbySetup opens the lobby (d2_RunNetLobbySetup.c:103). |
+| `reset` | d2_ResetTextLog() | Called once when d2_RunNetLobbySetup opens the lobby (d2_RunNetLobbySetup.c:110). |
 | `append` | lb_AppendChatLog(scene_id, target, text) | A chat line arrives through d3_ApplyLobbySceneUpdate. The sender's two name fields are formatted from the scene entry, or ??????? when it is missing. |
 | `first` | d2_GetCurrentTextLogRecord() | The lobby chat refresh starts reading. |
 | `next` | d2_NextTextLogRecord() | The lobby chat refresh asks for the following line. |

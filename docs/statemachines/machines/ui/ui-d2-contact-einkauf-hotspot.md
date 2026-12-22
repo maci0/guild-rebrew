@@ -39,10 +39,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Counter labelled | frame | `own_building` | Counter labelled | The player owns this building and cannot buy from themselves. No hotspot is registered. |  |  | `d2_OpenContactEinkaufPanel.c:20` |
-| 1 | Counter labelled | frame | `counter_found && clicked_counter` | Transport panel open | The player clicked the purchase counter of a foreign building. The transport panel opens for buying. |  | `d3_FindSceneObject` `RegisterStatusText` `d2_OpenTransportPanel` | `d2_OpenContactEinkaufPanel.c:38` |
-| 2 | Counter labelled | frame |  | Counter labelled | The first counter object found in the room gets its status text for this frame. Nothing was clicked. |  | `d3_FindSceneObject` `RegisterStatusText` | `d2_OpenContactEinkaufPanel.c:22` |
-| 3 | Transport panel open | panel-closed |  | Counter labelled | The transport panel closed and the room is clickable again. |  |  | `d2_OpenContactEinkaufPanel.c:38` |
+| 0 | Counter labelled | frame | `own_building` | Counter labelled | The player owns this building and cannot buy from themselves. No hotspot is registered. |  |  | `d2_OpenContactEinkaufPanel.c:21` |
+| 1 | Counter labelled | frame | `counter_found && clicked_counter` | Transport panel open | The player clicked the purchase counter of a foreign building. The transport panel opens for buying. |  | `d3_FindSceneObject` `RegisterStatusText` `d2_OpenTransportPanel` | `d2_OpenContactEinkaufPanel.c:39` |
+| 2 | Counter labelled | frame |  | Counter labelled | The first counter object found in the room gets its status text for this frame. Nothing was clicked. |  | `d3_FindSceneObject` `RegisterStatusText` | `d2_OpenContactEinkaufPanel.c:23` |
+| 3 | Transport panel open | panel-closed |  | Counter labelled | The transport panel closed and the room is clickable again. |  |  | `d2_OpenContactEinkaufPanel.c:39` |
 
 ## Events
 

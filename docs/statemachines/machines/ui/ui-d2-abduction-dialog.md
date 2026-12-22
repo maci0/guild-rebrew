@@ -48,15 +48,15 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter |  | Menu loop | If the character stands in another universe it is asked to walk to dummy_EINGANG_ZELLE. | `created = has_entity && needs_actor`<br>`last_action = 0`<br>`close_requested = 0` | `gm_LookupEntityRecordById` `ch_CreateCharacterAtUniverse` `cm_RequestChrMoveToUniverse` `d2_ClearStatusTextSlots` | `d2_RunAbductionDialog.c:40` |
-| 1 | Menu loop | click-abduct | `menu_flag` | Menu loop | The player clicks the object that starts a new abduction. The abduction planning dialog opens on top. | `last_action = 1` | `d2_StartEntfuehrungDialog` | `d2_RunAbductionDialog.c:70` |
-| 2 | Menu loop | click-ransom | `menu_flag` | Menu loop | The player clicks the object for ransom. The Loesegeld (ransom) dialog opens on top. | `last_action = 2` | `d2_RunLoesegeldDialog` | `d2_RunAbductionDialog.c:73` |
-| 3 | Menu loop | click-rescue | `has_entity && rescue_offered` | Menu loop | The player clicks the rescue object, offered only while the local player's own character is held. The rescue attempt runs. | `last_action = 3` | `d2_AttemptThiefRescue` | `d2_RunAbductionDialog.c:76` |
-| 4 | Menu loop | outside-close |  | Menu loop | The loop has no exit of its own. A sub dialog or the frame loop asks it to close. | `close_requested = 1` |  | `d2_RunAbductionDialog.c:59` |
-| 5 | Menu loop | frame | `close_requested` | Cleanup | The close request ends the menu loop. |  |  | `d2_RunAbductionDialog.c:59` |
-| 6 | Menu loop | frame |  | Menu loop | A frame without a relevant click. The hover texts on the cell objects are registered again so they stay clickable. |  | `RegisterStatusText` | `d2_RunAbductionDialog.c:60` |
-| 7 | Cleanup | automatic | `created && has_entity` | Closed | The captive had no visible character, so a temporary one was created for the scene. It is destroyed again. | `created = 0` | `ch_DestroyCharacter` | `d2_RunAbductionDialog.c:82` |
-| 8 | Cleanup | automatic |  | Closed | No temporary character was created, nothing to remove. |  |  | `d2_RunAbductionDialog.c:86` |
+| 0 | Not running | enter |  | Menu loop | If the character stands in another universe it is asked to walk to dummy_EINGANG_ZELLE. | `created = has_entity && needs_actor`<br>`last_action = 0`<br>`close_requested = 0` | `gm_LookupEntityRecordById` `ch_CreateCharacterAtUniverse` `cm_RequestChrMoveToUniverse` `d2_ClearStatusTextSlots` | `d2_RunAbductionDialog.c:41` |
+| 1 | Menu loop | click-abduct | `menu_flag` | Menu loop | The player clicks the object that starts a new abduction. The abduction planning dialog opens on top. | `last_action = 1` | `d2_StartEntfuehrungDialog` | `d2_RunAbductionDialog.c:71` |
+| 2 | Menu loop | click-ransom | `menu_flag` | Menu loop | The player clicks the object for ransom. The Loesegeld (ransom) dialog opens on top. | `last_action = 2` | `d2_RunLoesegeldDialog` | `d2_RunAbductionDialog.c:74` |
+| 3 | Menu loop | click-rescue | `has_entity && rescue_offered` | Menu loop | The player clicks the rescue object, offered only while the local player's own character is held. The rescue attempt runs. | `last_action = 3` | `d2_AttemptThiefRescue` | `d2_RunAbductionDialog.c:77` |
+| 4 | Menu loop | outside-close |  | Menu loop | The loop has no exit of its own. A sub dialog or the frame loop asks it to close. | `close_requested = 1` |  | `d2_RunAbductionDialog.c:60` |
+| 5 | Menu loop | frame | `close_requested` | Cleanup | The close request ends the menu loop. |  |  | `d2_RunAbductionDialog.c:60` |
+| 6 | Menu loop | frame |  | Menu loop | A frame without a relevant click. The hover texts on the cell objects are registered again so they stay clickable. |  | `RegisterStatusText` | `d2_RunAbductionDialog.c:61` |
+| 7 | Cleanup | automatic | `created && has_entity` | Closed | The captive had no visible character, so a temporary one was created for the scene. It is destroyed again. | `created = 0` | `ch_DestroyCharacter` | `d2_RunAbductionDialog.c:83` |
+| 8 | Cleanup | automatic |  | Closed | No temporary character was created, nothing to remove. |  |  | `d2_RunAbductionDialog.c:87` |
 
 ## Events
 

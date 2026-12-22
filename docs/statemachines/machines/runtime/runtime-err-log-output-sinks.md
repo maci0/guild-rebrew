@@ -48,15 +48,15 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | dispatch |  | File sink | A report function hands over one finished text line together with the enabled outputs and the topic of the line. | `file_index = -1`<br>`wrote_file = 0`<br>`wrote_debugger = 0`<br>`wrote_console = 0` |  | `Error.c:228` |
-| 1 | File sink | automatic | `(flags & 1) == 0` | Debugger sink | Log files are disabled for this line, so nothing is written to disk. |  |  | `Error.c:230` |
-| 2 | File sink | automatic | `level_index >= 0 && file_opens` | Debugger sink | Path is "<log dir>\<name>", name taken from g_log_format_table + index * 32. The line and a newline are appended. | `file_index = level_index`<br>`wrote_file = 1` | `sprintf` `fopen` `fputs` `fclose` | `Error.c:241` |
-| 3 | File sink | automatic | `default_opens` | Debugger sink | Fallback to g_log_default_name (_error.log). | `file_index = 0`<br>`wrote_file = 1` | `fopen` `fputs` `fclose` | `Error.c:248` |
-| 4 | File sink | automatic |  | Debugger sink | Neither file opens. The file sink is skipped. |  |  | `Error.c:250` |
-| 5 | Debugger sink | automatic | `flags & 4` | Console sink | Debugger output is enabled: the line appears in the debugger's output window. | `wrote_debugger = 1` | `OutputDebugStringA` | `Error.c:261` |
-| 6 | Debugger sink | automatic |  | Console sink | Debugger output is disabled for this line. |  |  | `Error.c:261` |
-| 7 | Console sink | automatic | `flags & 8` | Idle | Console output is enabled: the line is printed in the console that was opened at handler start. | `wrote_console = 1` | `WriteConsoleA` | `Error.c:266` |
-| 8 | Console sink | automatic |  | Idle | Console output is disabled. The line is done. |  |  | `Error.c:266` |
+| 0 | Idle | dispatch |  | File sink | A report function hands over one finished text line together with the enabled outputs and the topic of the line. | `file_index = -1`<br>`wrote_file = 0`<br>`wrote_debugger = 0`<br>`wrote_console = 0` |  | `Error.c:229` |
+| 1 | File sink | automatic | `(flags & 1) == 0` | Debugger sink | Log files are disabled for this line, so nothing is written to disk. |  |  | `Error.c:231` |
+| 2 | File sink | automatic | `level_index >= 0 && file_opens` | Debugger sink | Path is "<log dir>\<name>", name taken from g_log_format_table + index * 32. The line and a newline are appended. | `file_index = level_index`<br>`wrote_file = 1` | `sprintf` `fopen` `fputs` `fclose` | `Error.c:242` |
+| 3 | File sink | automatic | `default_opens` | Debugger sink | Fallback to g_log_default_name (_error.log). | `file_index = 0`<br>`wrote_file = 1` | `fopen` `fputs` `fclose` | `Error.c:249` |
+| 4 | File sink | automatic |  | Debugger sink | Neither file opens. The file sink is skipped. |  |  | `Error.c:251` |
+| 5 | Debugger sink | automatic | `flags & 4` | Console sink | Debugger output is enabled: the line appears in the debugger's output window. | `wrote_debugger = 1` | `OutputDebugStringA` | `Error.c:262` |
+| 6 | Debugger sink | automatic |  | Console sink | Debugger output is disabled for this line. |  |  | `Error.c:262` |
+| 7 | Console sink | automatic | `flags & 8` | Idle | Console output is enabled: the line is printed in the console that was opened at handler start. | `wrote_console = 1` | `WriteConsoleA` | `Error.c:267` |
+| 8 | Console sink | automatic |  | Idle | Console output is disabled. The line is done. |  |  | `Error.c:267` |
 
 ## Events
 

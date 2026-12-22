@@ -40,8 +40,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | run | `o1_kind == 7 && o2_kind == 0x0e && entity_ok` | Study started | Action 0x5f (HE_UNI) is sent with the payer, the subject and the tuition from the orders. The student field is the entity found for id 0, not the ordered student (see notes). | `ret = 0x3b`<br>`msg = 0x5f`<br>returns `0x3b` | `cm_SendCopyEntityData` `cm_RequestChangeBits` | `ai_RunStudium.c:21` |
-| 1 | any state | run |  | Rejected | The orders do not describe a student and a subject. | `ret = 0`<br>returns `0` |  | `ai_RunStudium.c:37` |
+| 0 | any state | run | `o1_kind == 7 && o2_kind == 0x0e && entity_ok` | Study started | Action 0x5f (HE_UNI) is sent with the payer, the subject and the tuition from the orders. The student field is the entity found for id 0, not the ordered student (see notes). | `ret = 0x3b`<br>`msg = 0x5f`<br>returns `0x3b` | `cm_SendCopyEntityData` `cm_RequestChangeBits` | `ai_RunStudium.c:22` |
+| 1 | any state | run |  | Rejected | The orders do not describe a student and a subject. | `ret = 0`<br>returns `0` |  | `ai_RunStudium.c:38` |
 
 ## Events
 
@@ -68,4 +68,4 @@ stateDiagram-v2
 ## Notes
 
 - Order record kinds seen in this slice (first byte of the 0x18 byte record): 1 special object owned, 2 goods type and amount, 4 building id, 7 person id, 8 pending action, 0x0a office application, 0x0e study choice, 0x10 privilege or office action, 0x12 money amount, 0x13 goods offer, 0x14 credit terms, 0x17 training choice. The names are inferred from how the run routines use the fields.
-- The lookup with id 0 is original behaviour: the native code pushes 0 before calling gm_LookupEntityRecordById (GOLDTL 0x004a10a5, RELOC match). gm_LookupEntityRecordById (spiel.c:4995) returns the first live entity slot whose id field (+4) is 0, or 0 when there is none. The student id in the first order is not read, so the message and bit 0x10000 go to that slot's entity, not to the ordered student. Whether a live entity with id 0 exists in a game was not checked.
+- The lookup with id 0 is original behaviour: the native code pushes 0 before calling gm_LookupEntityRecordById (GOLDTL 0x004a10a5, RELOC match). gm_LookupEntityRecordById (spiel.c:5049) returns the first live entity slot whose id field (+4) is 0, or 0 when there is none. The student id in the first order is not read, so the message and bit 0x10000 go to that slot's entity, not to the ordered student. Whether a live entity with id 0 exists in a game was not checked.

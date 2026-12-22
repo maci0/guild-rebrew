@@ -40,12 +40,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No timer event | start | `delay < min_period` | No timer event | The resolution was already raised to min_period + 5. | `ret = 0` | `timeGetDevCaps` `timeBeginPeriod` | `tb_StartTimer.c:23` |
-| 1 | No timer event | start | `!set_event_ok` | No timer event | Windows refused to create the timer event. The game would run without a clock. | `ret = 0` | `timeGetDevCaps` `timeBeginPeriod` `timeSetEvent` | `tb_StartTimer.c:34` |
-| 2 | No timer event | start |  | Timer event armed | The game clock starts to tick and the random numbers get a new start value. Stores delay and the one-shot flag, arms the event with resolution min_period + 5 and type 0 (one-shot) or 1 (periodic), then calls srand(timeGetTime()). | `ret = 1` | `timeGetDevCaps` `timeBeginPeriod` `timeSetEvent` `timeGetTime` `srand` | `tb_StartTimer.c:29` |
-| 3 | Timer event armed | shutdown | `kill_ok` | No timer event | The id is overwritten with the 0 result of timeKillEvent. |  | `timeKillEvent` `timeEndPeriod` | `tb_ShutdownTimer.c:14` |
-| 4 | Timer event armed | shutdown |  | Timer event armed | timeKillEvent failed. The id is kept and timeEndPeriod still runs. |  | `timeKillEvent` `timeEndPeriod` | `tb_ShutdownTimer.c:17` |
-| 5 | No timer event | shutdown |  | No timer event | Shutdown without a running clock only restores the Windows timer resolution. |  | `timeEndPeriod` | `tb_ShutdownTimer.c:17` |
+| 0 | No timer event | start | `delay < min_period` | No timer event | The resolution was already raised to min_period + 5. | `ret = 0` | `timeGetDevCaps` `timeBeginPeriod` | `tb_StartTimer.c:24` |
+| 1 | No timer event | start | `!set_event_ok` | No timer event | Windows refused to create the timer event. The game would run without a clock. | `ret = 0` | `timeGetDevCaps` `timeBeginPeriod` `timeSetEvent` | `tb_StartTimer.c:35` |
+| 2 | No timer event | start |  | Timer event armed | The game clock starts to tick and the random numbers get a new start value. Stores delay and the one-shot flag, arms the event with resolution min_period + 5 and type 0 (one-shot) or 1 (periodic), then calls srand(timeGetTime()). | `ret = 1` | `timeGetDevCaps` `timeBeginPeriod` `timeSetEvent` `timeGetTime` `srand` | `tb_StartTimer.c:30` |
+| 3 | Timer event armed | shutdown | `kill_ok` | No timer event | The id is overwritten with the 0 result of timeKillEvent. |  | `timeKillEvent` `timeEndPeriod` | `tb_ShutdownTimer.c:15` |
+| 4 | Timer event armed | shutdown |  | Timer event armed | timeKillEvent failed. The id is kept and timeEndPeriod still runs. |  | `timeKillEvent` `timeEndPeriod` | `tb_ShutdownTimer.c:18` |
+| 5 | No timer event | shutdown |  | No timer event | Shutdown without a running clock only restores the Windows timer resolution. |  | `timeEndPeriod` | `tb_ShutdownTimer.c:18` |
 
 ## Events
 
@@ -79,5 +79,5 @@ stateDiagram-v2
 ## Notes
 
 - tb_StartTimer has no guard against a second start. It would arm another event and overwrite the id.
-- In one-shot mode tb_TimerCallback arms the next event itself and stores the new id in tb_TimerId (tb_TimerCallback.c:71). If timeSetEvent fails there the id becomes 0 and the clock stops; the client starts the timer periodic (main_InitRuntime.c:34), so this path is not used.
+- In one-shot mode tb_TimerCallback arms the next event itself and stores the new id in tb_TimerId (tb_TimerCallback.c:72). If timeSetEvent fails there the id becomes 0 and the clock stops; the client starts the timer periodic (main_InitRuntime.c:35), so this path is not used.
 - tb_StartTimer.c carries only a GOLDDETL address annotation. functions.tsv lists the GOLDTL copy at 0x0042dde0 with status RELOC.

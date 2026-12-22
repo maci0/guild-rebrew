@@ -40,9 +40,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | update | `!in_window` | Inactive | The puff has not started yet or its time is over, so it is not drawn. |  |  | `d3_UpdateSmokeParticles.c:61` |
-| 1 | any state | update | `progress < peak` | Rising | Early in its time the puff thickens while it drifts away from the source. |  |  | `d3_UpdateSmokeParticles.c:53` |
-| 2 | any state | update |  | Decaying | Past its peak the puff thins out until its time ends. |  |  | `d3_UpdateSmokeParticles.c:56` |
+| 0 | any state | update | `!in_window` | Inactive | The puff has not started yet or its time is over, so it is not drawn. |  |  | `d3_UpdateSmokeParticles.c:62` |
+| 1 | any state | update | `progress < peak` | Rising | Early in its time the puff thickens while it drifts away from the source. |  |  | `d3_UpdateSmokeParticles.c:54` |
+| 2 | any state | update |  | Decaying | Past its peak the puff thins out until its time ends. |  |  | `d3_UpdateSmokeParticles.c:57` |
 
 ## Events
 

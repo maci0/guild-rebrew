@@ -39,8 +39,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | collect |  | No consumer yet | A production building's request row starts at 0x21. | `rank = 0x21` |  | `ai_CollectBuildingGoodsPlan.c:117` |
-| 1 | any state | collect-weapons |  | No consumer yet | A weapon or armor request starts at 0x81, behind every production ingredient. | `rank = 0x81` |  | `ai_CollectGoodsResources.c:74` |
+| 0 | any state | collect |  | No consumer yet | A production building's request row starts at 0x21. | `rank = 0x21` |  | `ai_CollectBuildingGoodsPlan.c:118` |
+| 1 | any state | collect-weapons |  | No consumer yet | A weapon or armor request starts at 0x81, behind every production ingredient. | `rank = 0x81` |  | `ai_CollectGoodsResources.c:72` |
 | 2 | No consumer yet | consumer-planned | `consumer_rank < rank` | Rank of best consumer | The first consumer hands its rank to the ingredient. | `rank = consumer_rank` |  | `0x0048690e` |
 | 3 | Rank of best consumer | consumer-planned | `consumer_rank < rank` | Rank of best consumer | A better ranked consumer lowers the rank. A worse one leaves it alone. | `rank = consumer_rank` |  | `0x0048690e` |
 
@@ -69,5 +69,5 @@ stateDiagram-v2
 
 ## Notes
 
-- The same minimum is applied to plan_index of a plan row that makes the ingredient (0x00486a2e). ai_CollectBuildingGoodsPlan.c:377 sets plan_index to the row's own rank before that.
-- state_30 has no consumer outside these functions. Of the 16 C files that use ai_ResourceRequests, only ai_CollectBuildingGoodsPlan, ai_CollectGoodsResources and ai_PlanGoodIngredients name state_30; ai_CalcMeisterLager.c:157 and ai_CalcMeisterDiebe.c:145 copy whole records into the debug snapshot ai_MeisterDebugState.lights. In the native code of the SIZE_MISMATCH users (GOLDTL 0x0047e270, 0x0047ebc0, 0x0047f6b0, 0x004813b0, 0x00483480, 0x00483f20, 0x00489a70, 0x0048c5b0) the only absolute access to ai_ResourceRequests+0x30 (0x0100b0f0) is the reset at 0x00484b85. The rank only feeds the minimum in ai_PlanGoodIngredients and the debug view.
+- The same minimum is applied to plan_index of a plan row that makes the ingredient (0x00486a2e). ai_CollectBuildingGoodsPlan.c:378 sets plan_index to the row's own rank before that.
+- state_30 has no consumer outside these functions. Of the 16 C files that use ai_ResourceRequests, only ai_CollectBuildingGoodsPlan, ai_CollectGoodsResources and ai_PlanGoodIngredients name state_30; ai_CalcMeisterLager.c:157 and ai_CalcMeisterDiebe.c:138 copy whole records into the debug snapshot ai_MeisterDebugState.lights. In the native code of the SIZE_MISMATCH users (GOLDTL 0x0047e270, 0x0047ebc0, 0x0047f6b0, 0x004813b0, 0x00483480, 0x00483f20, 0x00489a70, 0x0048c5b0) the only absolute access to ai_ResourceRequests+0x30 (0x0100b0f0) is the reset at 0x00484b85. The rank only feeds the minimum in ai_PlanGoodIngredients and the debug view.

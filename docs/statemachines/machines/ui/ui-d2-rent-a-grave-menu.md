@@ -43,12 +43,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter |  | Button loop | The two buttons are created. The second one is greyed out when the caller's state value is 3, whose meaning is unknown here. | `opened = 0`<br>`close_requested = 0` | `d2_CreateButtonRow` `d2_SetElementEnabled` | `d2_RunRentAGraveMenu.c:32` |
-| 1 | Button loop | right-click |  | Button loop | The player cancels the menu without choosing an action. | `close_requested = 1` |  | `d2_RunRentAGraveMenu.c:40` |
-| 2 | Button loop | press-first |  | Button loop | The graveyard form is hidden while the confirm dialog runs. The form is shown again afterwards in both cases. If the player completed the dialog (it returned 1), the menu closes on the next frame. | `opened = 1`<br>`close_requested = close_requested \|\| sub_result` | `d2_SetFormVisibility` `d2_ShowGraveyardConfirm` | `d2_RunRentAGraveMenu.c:44` |
-| 3 | Button loop | press-second | `!second_disabled` | Button loop | The graveyard form is hidden while the rent grave dialog runs. The form is shown again afterwards in both cases. If the player completed the dialog (it returned 1), the menu closes on the next frame. | `opened = 2`<br>`close_requested = close_requested \|\| sub_result` | `d2_SetFormVisibility` `d2_RunRentGraveDialog` | `d2_RunRentAGraveMenu.c:51` |
-| 4 | Button loop | frame | `close_requested` | Closed | A cancel or a completed sub dialog ends the menu and control returns to the graveyard screen. |  |  | `d2_RunRentAGraveMenu.c:59` |
-| 5 | Button loop | frame |  | Button loop | Nothing asked for a close, so the dialog stays on screen for another frame. |  |  | `d2_RunRentAGraveMenu.c:59` |
+| 0 | Not running | enter |  | Button loop | The two buttons are created. The second one is greyed out when the caller's state value is 3, whose meaning is unknown here. | `opened = 0`<br>`close_requested = 0` | `d2_CreateButtonRow` `d2_SetElementEnabled` | `d2_RunRentAGraveMenu.c:33` |
+| 1 | Button loop | right-click |  | Button loop | The player cancels the menu without choosing an action. | `close_requested = 1` |  | `d2_RunRentAGraveMenu.c:41` |
+| 2 | Button loop | press-first |  | Button loop | The graveyard form is hidden while the confirm dialog runs. The form is shown again afterwards in both cases. If the player completed the dialog (it returned 1), the menu closes on the next frame. | `opened = 1`<br>`close_requested = close_requested \|\| sub_result` | `d2_SetFormVisibility` `d2_ShowGraveyardConfirm` | `d2_RunRentAGraveMenu.c:45` |
+| 3 | Button loop | press-second | `!second_disabled` | Button loop | The graveyard form is hidden while the rent grave dialog runs. The form is shown again afterwards in both cases. If the player completed the dialog (it returned 1), the menu closes on the next frame. | `opened = 2`<br>`close_requested = close_requested \|\| sub_result` | `d2_SetFormVisibility` `d2_RunRentGraveDialog` | `d2_RunRentAGraveMenu.c:52` |
+| 4 | Button loop | frame | `close_requested` | Closed | A cancel or a completed sub dialog ends the menu and control returns to the graveyard screen. |  |  | `d2_RunRentAGraveMenu.c:60` |
+| 5 | Button loop | frame |  | Button loop | Nothing asked for a close, so the dialog stays on screen for another frame. |  |  | `d2_RunRentAGraveMenu.c:60` |
 
 ## Events
 

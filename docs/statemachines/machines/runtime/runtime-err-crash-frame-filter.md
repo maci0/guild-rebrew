@@ -41,13 +41,13 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No function printed yet | frame | `!in_symbols` | No function printed yet | The crash address belongs to no known game function (for example it lies in a Windows DLL), so nothing can be listed yet. | `emitted = 0`<br>`ret = 0` |  | `Error.c:1109` |
-| 1 | No function printed yet | frame |  | Expecting a caller of st[4] | st[4] = start address of the matched function. Line format: function name, a space and the module record name when present, CR LF. | `emitted = 1`<br>`ret = 1` | `GetDebugRecordByIndex` `WriteFile` | `Error.c:1122` |
-| 2 | Expecting a caller of st[4] | frame | `!in_symbols` | Expecting a caller of st[4] | The stack value points outside all known game functions and is skipped. | `emitted = 0`<br>`ret = 0` |  | `Error.c:1109` |
-| 3 | Expecting a caller of st[4] | frame | `calls_previous` | Expecting a caller of st[4] | Confirmed link: st[4] moves to this function and st[6] is incremented. | `chain++`<br>`emitted = 1`<br>`ret = 1` | `WriteFile` | `Error.c:1125` |
-| 4 | Expecting a caller of st[4] | frame | `budget > 0 && chain <= 1` | Expecting a caller of st[4] | Unconfirmed link accepted against the budget: st[4] moves to this function. | `budget--`<br>`emitted = 2`<br>`ret = 1` | `WriteFile` | `Error.c:1131` |
-| 5 | Expecting a caller of st[4] | frame | `all_frames` | Expecting a caller of st[4] | Printed as uncertain. st[4] keeps its value. | `emitted = 3`<br>`ret = 1` | `WriteFile` | `Error.c:1129` |
-| 6 | Expecting a caller of st[4] | frame |  | Expecting a caller of st[4] | The stack value looks like a return address but is not a proven caller, and the full listing option is off, so it is left out of the crash log. | `emitted = 0`<br>`ret = 0` |  | `Error.c:1137` |
+| 0 | No function printed yet | frame | `!in_symbols` | No function printed yet | The crash address belongs to no known game function (for example it lies in a Windows DLL), so nothing can be listed yet. | `emitted = 0`<br>`ret = 0` |  | `Error.c:1112` |
+| 1 | No function printed yet | frame |  | Expecting a caller of st[4] | st[4] = start address of the matched function. Line format: function name, a space and the module record name when present, CR LF. | `emitted = 1`<br>`ret = 1` | `GetDebugRecordByIndex` `WriteFile` | `Error.c:1125` |
+| 2 | Expecting a caller of st[4] | frame | `!in_symbols` | Expecting a caller of st[4] | The stack value points outside all known game functions and is skipped. | `emitted = 0`<br>`ret = 0` |  | `Error.c:1112` |
+| 3 | Expecting a caller of st[4] | frame | `calls_previous` | Expecting a caller of st[4] | Confirmed link: st[4] moves to this function and st[6] is incremented. | `chain++`<br>`emitted = 1`<br>`ret = 1` | `WriteFile` | `Error.c:1128` |
+| 4 | Expecting a caller of st[4] | frame | `budget > 0 && chain <= 1` | Expecting a caller of st[4] | Unconfirmed link accepted against the budget: st[4] moves to this function. | `budget--`<br>`emitted = 2`<br>`ret = 1` | `WriteFile` | `Error.c:1134` |
+| 5 | Expecting a caller of st[4] | frame | `all_frames` | Expecting a caller of st[4] | Printed as uncertain. st[4] keeps its value. | `emitted = 3`<br>`ret = 1` | `WriteFile` | `Error.c:1132` |
+| 6 | Expecting a caller of st[4] | frame |  | Expecting a caller of st[4] | The stack value looks like a return address but is not a proven caller, and the full listing option is off, so it is left out of the crash log. | `emitted = 0`<br>`ret = 0` |  | `Error.c:1140` |
 
 ## Events
 

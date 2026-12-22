@@ -50,17 +50,17 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No tutorial popup | open | `!has_tutor` | No tutorial popup | The tutorial is not running, so there is nothing to attach a popup to. | `ret = -4` |  | `d2_OpenTutorialMainDialog.c:24` |
-| 1 | No tutorial popup | open |  | Create the popup | The tutorial asks for its explanation popup. |  | `d2_CreateActionPopupSlot` | `d2_OpenTutorialMainDialog.c:29` |
-| 2 | Create the popup | automatic | `!popup_created` | No tutorial popup | The popup could not be created. The script gets -1. | `ret = -1` |  | `d2_OpenTutorialMainDialog.c:32` |
-| 3 | Create the popup | automatic |  | Popup shown, waiting | The popup is centered on screen and the continue button is added and remembered. | `ret = 0` | `d2_CenterForm` `d2_CenterDialogWindows` `d2_InitWindowBounds` `d2_GetWindowListItem` | `d2_OpenTutorialMainDialog.c:41` |
-| 4 | Popup shown, waiting | open |  | Popup shown, waiting | A popup is already shown. A second one is refused. | `ret = -4` |  | `d2_OpenTutorialMainDialog.c:27` |
-| 5 | No tutorial popup | poll |  | No tutorial popup | There is no popup to wait for. | `ret = -4` |  | `d2_PollTutorialVoiceDone.c:21` |
-| 6 | Popup shown, waiting | poll |  | Popup shown, waiting | Nothing was pressed, or another HUD than the tutorial HUD is active. The script keeps waiting. | `ret = 0` |  | `d2_PollTutorialVoiceDone.c:46` |
-| 7 | Popup shown, waiting | continue-button | `tutorial_hud` | Player continued | The player clicked continue. A voice line that is still playing is cut off. | `ret = 1` | `sb_CheckVoicePlaying` `sb_StopVoice` | `d2_PollTutorialVoiceDone.c:33` |
-| 8 | Popup shown, waiting | continue-button |  | Popup shown, waiting | The click came while another HUD is active and is ignored. | `ret = 0` |  | `d2_PollTutorialVoiceDone.c:46` |
-| 9 | Popup shown, waiting | enter-key | `tutorial_hud` | Player continued | The player pressed Enter instead of clicking. A voice line that is still playing is cut off. | `ret = 1` | `sb_CheckVoicePlaying` `sb_StopVoice` | `d2_PollTutorialVoiceDone.c:43` |
-| 10 | Popup shown, waiting | enter-key |  | Popup shown, waiting | Enter was pressed while another HUD is active and is ignored. | `ret = 0` |  | `d2_PollTutorialVoiceDone.c:46` |
+| 0 | No tutorial popup | open | `!has_tutor` | No tutorial popup | The tutorial is not running, so there is nothing to attach a popup to. | `ret = -4` |  | `d2_OpenTutorialMainDialog.c:25` |
+| 1 | No tutorial popup | open |  | Create the popup | The tutorial asks for its explanation popup. |  | `d2_CreateActionPopupSlot` | `d2_OpenTutorialMainDialog.c:30` |
+| 2 | Create the popup | automatic | `!popup_created` | No tutorial popup | The popup could not be created. The script gets -1. | `ret = -1` |  | `d2_OpenTutorialMainDialog.c:33` |
+| 3 | Create the popup | automatic |  | Popup shown, waiting | The popup is centered on screen and the continue button is added and remembered. | `ret = 0` | `d2_CenterForm` `d2_CenterDialogWindows` `d2_InitWindowBounds` `d2_GetWindowListItem` | `d2_OpenTutorialMainDialog.c:42` |
+| 4 | Popup shown, waiting | open |  | Popup shown, waiting | A popup is already shown. A second one is refused. | `ret = -4` |  | `d2_OpenTutorialMainDialog.c:28` |
+| 5 | No tutorial popup | poll |  | No tutorial popup | There is no popup to wait for. | `ret = -4` |  | `d2_PollTutorialVoiceDone.c:22` |
+| 6 | Popup shown, waiting | poll |  | Popup shown, waiting | Nothing was pressed, or another HUD than the tutorial HUD is active. The script keeps waiting. | `ret = 0` |  | `d2_PollTutorialVoiceDone.c:47` |
+| 7 | Popup shown, waiting | continue-button | `tutorial_hud` | Player continued | The player clicked continue. A voice line that is still playing is cut off. | `ret = 1` | `sb_CheckVoicePlaying` `sb_StopVoice` | `d2_PollTutorialVoiceDone.c:34` |
+| 8 | Popup shown, waiting | continue-button |  | Popup shown, waiting | The click came while another HUD is active and is ignored. | `ret = 0` |  | `d2_PollTutorialVoiceDone.c:47` |
+| 9 | Popup shown, waiting | enter-key | `tutorial_hud` | Player continued | The player pressed Enter instead of clicking. A voice line that is still playing is cut off. | `ret = 1` | `sb_CheckVoicePlaying` `sb_StopVoice` | `d2_PollTutorialVoiceDone.c:44` |
+| 10 | Popup shown, waiting | enter-key |  | Popup shown, waiting | Enter was pressed while another HUD is active and is ignored. | `ret = 0` |  | `d2_PollTutorialVoiceDone.c:47` |
 
 ## Events
 

@@ -40,8 +40,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | run | `o1_kind == 4 && target_ok` | Sabotage ordered | The character sends saboteurs to damage a rival's building. Action 0x19 (HE_SABOTAGE) is sent. | `ret = 0x17`<br>`msg = 0x19`<br>returns `0x17` | `gm_SearchTable67` `cm_SendLogAction` `cm_SendCopyEntityData` `cm_SendTraceEnd` | `ai_RunSabotieren.c:29` |
-| 1 | any state | run |  | Rejected | No sabotage takes place, because the order names no building or the building no longer exists. | `ret = 0`<br>returns `0` |  | `ai_RunSabotieren.c:22` |
+| 0 | any state | run | `o1_kind == 4 && target_ok` | Sabotage ordered | The character sends saboteurs to damage a rival's building. Action 0x19 (HE_SABOTAGE) is sent. | `ret = 0x17`<br>`msg = 0x19`<br>returns `0x17` | `gm_SearchTable67` `cm_SendLogAction` `cm_SendCopyEntityData` `cm_SendTraceEnd` | `ai_RunSabotieren.c:30` |
+| 1 | any state | run |  | Rejected | No sabotage takes place, because the order names no building or the building no longer exists. | `ret = 0`<br>returns `0` |  | `ai_RunSabotieren.c:23` |
 
 ## Events
 

@@ -48,17 +48,17 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 Not announced yet | tick | `!(is_local && in_world && due)` | 0 Not announced yet | Only the local player in the world view gets the popup, and only once the action is due. |  |  | `d2_HandleTalentLevelDialog.c:52` |
-| 1 | 1 Popup waiting for the player | tick | `!(is_local && in_world && due)` | 1 Popup waiting for the player | Not the right moment to handle the popup. |  |  | `d2_HandleTalentLevelDialog.c:52` |
-| 2 | 0 Not announced yet | tick | `cancelled` | Action freed | The action was cancelled or its character is gone before the popup appeared. | `freed = 1` | `he_FreeAction` | `d2_HandleTalentLevelDialog.c:126` |
-| 3 | 1 Popup waiting for the player | tick | `cancelled` | Action freed | The action was cancelled or its character is gone. The popup is removed. | `freed = 1` | `d2_CloseActionPopup` `he_FreeAction` | `d2_HandleTalentLevelDialog.c:127` |
-| 4 | 0 Not announced yet | tick | `!popup_ok` | Action freed | No popup slot could be created (all 16 in use), so the notice is dropped. | `freed = 1` | `d2_CreateActionPopupSlot` `he_FreeAction` | `d2_HandleTalentLevelDialog.c:102` |
-| 5 | 0 Not announced yet | tick |  | 1 Popup waiting for the player | The popup is created. A fanfare plays, the talent is named by voice (_TALENT_MAIN) and the level line follows (_TALENT_STUFE below level 6, _TALENT_MAX at the top level). |  | `d2_CreateActionPopupSlot` `d2_CenterDialogWindows` `d2_SetForm` `io_AppendText` `d3snd_QueueSound` | `d2_HandleTalentLevelDialog.c:99` |
-| 6 | 1 Popup waiting for the player | tick | `!popup_ok` | 0 Not announced yet | The popup slot was lost. The notice starts over. |  |  | `d2_HandleTalentLevelDialog.c:75` |
-| 7 | 1 Popup waiting for the player | tick | `!touched` | 1 Popup waiting for the player | The player has not interacted with the popup. |  |  | `d2_HandleTalentLevelDialog.c:79` |
-| 8 | 1 Popup waiting for the player | tick | `ok_pressed` | Action freed | The player pressed the accept button of the popup. | `freed = 1` | `d2_CloseActionPopup` `he_FreeAction` | `d2_HandleTalentLevelDialog.c:83` |
-| 9 | 1 Popup waiting for the player | tick | `modal_dismiss` | Action freed | The popup was shown as a modal notice and the player dismissed it. The modal marker is cleared. | `freed = 1` | `d2_CloseActionPopup` `he_FreeAction` | `d2_HandleTalentLevelDialog.c:94` |
-| 10 | 1 Popup waiting for the player | tick |  | 1 Popup waiting for the player | Some other button or popup was involved. This one keeps waiting. |  |  | `d2_HandleTalentLevelDialog.c:88` |
+| 0 | 0 Not announced yet | tick | `!(is_local && in_world && due)` | 0 Not announced yet | Only the local player in the world view gets the popup, and only once the action is due. |  |  | `d2_HandleTalentLevelDialog.c:53` |
+| 1 | 1 Popup waiting for the player | tick | `!(is_local && in_world && due)` | 1 Popup waiting for the player | Not the right moment to handle the popup. |  |  | `d2_HandleTalentLevelDialog.c:53` |
+| 2 | 0 Not announced yet | tick | `cancelled` | Action freed | The action was cancelled or its character is gone before the popup appeared. | `freed = 1` | `he_FreeAction` | `d2_HandleTalentLevelDialog.c:127` |
+| 3 | 1 Popup waiting for the player | tick | `cancelled` | Action freed | The action was cancelled or its character is gone. The popup is removed. | `freed = 1` | `d2_CloseActionPopup` `he_FreeAction` | `d2_HandleTalentLevelDialog.c:128` |
+| 4 | 0 Not announced yet | tick | `!popup_ok` | Action freed | No popup slot could be created (all 16 in use), so the notice is dropped. | `freed = 1` | `d2_CreateActionPopupSlot` `he_FreeAction` | `d2_HandleTalentLevelDialog.c:103` |
+| 5 | 0 Not announced yet | tick |  | 1 Popup waiting for the player | The popup is created. A fanfare plays, the talent is named by voice (_TALENT_MAIN) and the level line follows (_TALENT_STUFE below level 6, _TALENT_MAX at the top level). |  | `d2_CreateActionPopupSlot` `d2_CenterDialogWindows` `d2_SetForm` `io_AppendText` `d3snd_QueueSound` | `d2_HandleTalentLevelDialog.c:100` |
+| 6 | 1 Popup waiting for the player | tick | `!popup_ok` | 0 Not announced yet | The popup slot was lost. The notice starts over. |  |  | `d2_HandleTalentLevelDialog.c:76` |
+| 7 | 1 Popup waiting for the player | tick | `!touched` | 1 Popup waiting for the player | The player has not interacted with the popup. |  |  | `d2_HandleTalentLevelDialog.c:80` |
+| 8 | 1 Popup waiting for the player | tick | `ok_pressed` | Action freed | The player pressed the accept button of the popup. | `freed = 1` | `d2_CloseActionPopup` `he_FreeAction` | `d2_HandleTalentLevelDialog.c:84` |
+| 9 | 1 Popup waiting for the player | tick | `modal_dismiss` | Action freed | The popup was shown as a modal notice and the player dismissed it. The modal marker is cleared. | `freed = 1` | `d2_CloseActionPopup` `he_FreeAction` | `d2_HandleTalentLevelDialog.c:95` |
+| 10 | 1 Popup waiting for the player | tick |  | 1 Popup waiting for the player | Some other button or popup was involved. This one keeps waiting. |  |  | `d2_HandleTalentLevelDialog.c:89` |
 
 ## Events
 

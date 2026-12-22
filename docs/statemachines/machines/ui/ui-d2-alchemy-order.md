@@ -57,17 +57,17 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Applicant selected | order |  | Money and workshop check | The dialog asks to hire the selected alchemist. | `ret = 0` | `ahm_GetWorkshopOwner` `gm_CheckEntityStock` | `d2_DispatchAlchemyOrder.c:41` |
-| 1 | Money and workshop check | automatic | `!can_pay` | Nobody hired | The player cannot pay the price. gm_CheckEntityStock shows message box text 0x75 with the amount, and the function returns 0 without asking. |  |  | `d2_DispatchAlchemyOrder.c:42` |
-| 2 | Money and workshop check | automatic | `workshop_busy` | Already under contract notice | The country seat (building class 0x1e) already has an alchemist bound through its field +0x65. |  | `d2_ShowModalMessageBox` | `d2_DispatchAlchemyOrder.c:45` |
-| 3 | Money and workshop check | automatic |  | Confirm hiring | Hiring is possible, so the player is asked to confirm it. |  | `io_FormatTextBuffer` `d2_ShowModalMessageBox` | `d2_DispatchAlchemyOrder.c:48` |
-| 4 | Already under contract notice | answered |  | Nobody hired | The player closed the notice. |  |  | `d2_DispatchAlchemyOrder.c:72` |
-| 5 | Confirm hiring | answered | `!confirmed` | Nobody hired | The player answered no, so nobody is hired and nothing is charged. |  |  | `d2_DispatchAlchemyOrder.c:54` |
-| 6 | Confirm hiring | answered | `command_valid` | Waiting for the command | The player answered yes and the hiring command was queued. |  | `ahm_DispatchAlchemistCommand` | `d2_DispatchAlchemyOrder.c:55` |
-| 7 | Confirm hiring | answered |  | Nobody hired | The command could not be queued (id -1). The status of id -1 is then read once; the model assumes it is not 1. |  |  | `d2_DispatchAlchemyOrder.c:59` |
-| 8 | Waiting for the command | frame | `status == 0` | Waiting for the command | The command has no answer yet. |  | `main_RunFrameLoop` `cm_GetCommandStatus` | `d2_DispatchAlchemyOrder.c:57` |
-| 9 | Waiting for the command | frame | `status == 1` | Alchemist hired | The command was accepted. The player pays the fee. | `ret = 1` | `ahm_ClearDrawSlot` `cm_RequestMoveCredits` | `d2_DispatchAlchemyOrder.c:60` |
-| 10 | Waiting for the command | frame |  | Nobody hired | The game refused the hiring. Nobody is hired and the player keeps the money. |  |  | `d2_DispatchAlchemyOrder.c:72` |
+| 0 | Applicant selected | order |  | Money and workshop check | The dialog asks to hire the selected alchemist. | `ret = 0` | `ahm_GetWorkshopOwner` `gm_CheckEntityStock` | `d2_DispatchAlchemyOrder.c:42` |
+| 1 | Money and workshop check | automatic | `!can_pay` | Nobody hired | The player cannot pay the price. gm_CheckEntityStock shows message box text 0x75 with the amount, and the function returns 0 without asking. |  |  | `d2_DispatchAlchemyOrder.c:43` |
+| 2 | Money and workshop check | automatic | `workshop_busy` | Already under contract notice | The country seat (building class 0x1e) already has an alchemist bound through its field +0x65. |  | `d2_ShowModalMessageBox` | `d2_DispatchAlchemyOrder.c:46` |
+| 3 | Money and workshop check | automatic |  | Confirm hiring | Hiring is possible, so the player is asked to confirm it. |  | `io_FormatTextBuffer` `d2_ShowModalMessageBox` | `d2_DispatchAlchemyOrder.c:49` |
+| 4 | Already under contract notice | answered |  | Nobody hired | The player closed the notice. |  |  | `d2_DispatchAlchemyOrder.c:73` |
+| 5 | Confirm hiring | answered | `!confirmed` | Nobody hired | The player answered no, so nobody is hired and nothing is charged. |  |  | `d2_DispatchAlchemyOrder.c:55` |
+| 6 | Confirm hiring | answered | `command_valid` | Waiting for the command | The player answered yes and the hiring command was queued. |  | `ahm_DispatchAlchemistCommand` | `d2_DispatchAlchemyOrder.c:56` |
+| 7 | Confirm hiring | answered |  | Nobody hired | The command could not be queued (id -1). The status of id -1 is then read once; the model assumes it is not 1. |  |  | `d2_DispatchAlchemyOrder.c:60` |
+| 8 | Waiting for the command | frame | `status == 0` | Waiting for the command | The command has no answer yet. |  | `main_RunFrameLoop` `cm_GetCommandStatus` | `d2_DispatchAlchemyOrder.c:58` |
+| 9 | Waiting for the command | frame | `status == 1` | Alchemist hired | The command was accepted. The player pays the fee. | `ret = 1` | `ahm_ClearDrawSlot` `cm_RequestMoveCredits` | `d2_DispatchAlchemyOrder.c:61` |
+| 10 | Waiting for the command | frame |  | Nobody hired | The game refused the hiring. Nobody is hired and the player keeps the money. |  |  | `d2_DispatchAlchemyOrder.c:73` |
 
 ## Events
 

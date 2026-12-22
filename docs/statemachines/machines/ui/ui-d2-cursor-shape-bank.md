@@ -39,18 +39,18 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Bank not fetched | draw |  | Bank cached | First draw after a reset: the bank is looked up by its resource name, loaded on demand by the resource cache and kept, then the cursor is drawn: frames 6/6, or 7/5 shifted one pixel when the left button is already held. If the lookup yields 0 the pointer stays 0 and the next draw tries again. | `bank = 1` | `d2_FindResourceByName` `d2_GetResourceData` `d2_DrawCursorAndCounters` | `d2_DrawMouseCursor.c:44` |
-| 1 | Bank cached | draw | `!button_held` | Bank cached | The cursor is drawn at the mouse position plus the offsets with frames 6/6. |  | `d2_DrawCursorAndCounters` | `d2_DrawMouseCursor.c:53` |
-| 2 | Bank cached | draw | `button_held` | Bank cached | While the left button is held the cursor moves one pixel left and one down and uses frames 7/5, which gives a pressed look. |  | `d2_DrawCursorAndCounters` | `d2_DrawMouseCursor.c:47` |
-| 3 | Bank cached | init |  | Bank not fetched | The overlay reset forgets the bank pointer; the next draw fetches it again. | `bank = 0` |  | `d2_InitOverlayState.c:66` |
-| 4 | Bank not fetched | init |  | Bank not fetched | The pointer is already 0; the reset recreates the overlay surfaces only. |  |  | `d2_InitOverlayState.c:66` |
+| 0 | Bank not fetched | draw |  | Bank cached | First draw after a reset: the bank is looked up by its resource name, loaded on demand by the resource cache and kept, then the cursor is drawn: frames 6/6, or 7/5 shifted one pixel when the left button is already held. If the lookup yields 0 the pointer stays 0 and the next draw tries again. | `bank = 1` | `d2_FindResourceByName` `d2_GetResourceData` `d2_DrawCursorAndCounters` | `d2_DrawMouseCursor.c:50` |
+| 1 | Bank cached | draw | `!button_held` | Bank cached | The cursor is drawn at the mouse position plus the offsets with frames 6/6. |  | `d2_DrawCursorAndCounters` | `d2_DrawMouseCursor.c:59` |
+| 2 | Bank cached | draw | `button_held` | Bank cached | While the left button is held the cursor moves one pixel left and one down and uses frames 7/5, which gives a pressed look. |  | `d2_DrawCursorAndCounters` | `d2_DrawMouseCursor.c:53` |
+| 3 | Bank cached | init |  | Bank not fetched | The overlay reset forgets the bank pointer; the next draw fetches it again. | `bank = 0` |  | `d2_InitOverlayState.c:67` |
+| 4 | Bank not fetched | init |  | Bank not fetched | The pointer is already 0; the reset recreates the overlay surfaces only. |  |  | `d2_InitOverlayState.c:67` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
 | `init` | d2_InitOverlayState() | Display setup in main_CreateGameWindowAndDevice and client shutdown in main_ShutdownClientSubsystems reset the overlay state, including the bank pointer and the cursor state id. |
-| `draw` | d2_DrawMouseCursor(x, y) | Called once per rendered frame from d2_RenderAllElements.c:980 with the cursor hotspot offsets. |
+| `draw` | d2_DrawMouseCursor(x, y) | Called once per rendered frame from d2_RenderAllElements.c:993 with the cursor hotspot offsets. |
 
 ## Variables
 

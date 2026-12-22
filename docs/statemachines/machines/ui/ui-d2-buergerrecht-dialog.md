@@ -55,14 +55,14 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not open | open |  | Wealth check | The game calls the function, which starts this dialog. | `granted = 0` | `gm_AccumulateTyped2` `gm_QueryEntities` | `d2_RunBuergerrechtDialog.c:65` |
-| 1 | Wealth check | automatic | `!wealth_ok` | Too poor | The player owns too little, so only a refusal message appears. |  | `io_FormatTextBuffer` `d2_ShowModalMessageBox` `d3_EndCameraAndUiMode` | `d2_RunBuergerrechtDialog.c:68` |
-| 2 | Wealth check | automatic |  | Offer shown | The town hall shows the offer with its price. |  | `d2_LoadForm` `d2_SetOverlayAnimation` `d2_CenterDialogWindows` | `d2_RunBuergerrechtDialog.c:76` |
-| 3 | Offer shown | click-accept |  | Accept pressed | The player agrees to buy the citizenship. |  |  | `d2_RunBuergerrechtDialog.c:87` |
-| 4 | Accept pressed | automatic | `can_pay` | Closed, right granted | Sends message type 0x69 for the buyer and for the other entities of type 6 or 7 (slots 0 to 767, at most gm_PlayerCount of them), moves 0x3e80 (slot kind 0) from the player to the town hall entity and clears mask 0x4000 in the flags at +0x1c8. Confirmation text 0x19ff and tutorial input 0x2e follow. | `granted = 1` | `gm_CheckEntityStock` `d2_IsTutorialInactive` `gm_AddTime` `gm_RandomMod` `cm_SendCopyEntityData` `cm_RequestTransferCurrencyNoKill` `cm_RequestChangeBits` `io_FormatTextBuffer` `d2_DispatchTutorialInput` `d2_ShowModalMessageBox` | `d2_RunBuergerrechtDialog.c:87` |
-| 5 | Accept pressed | automatic |  | Closed without purchase | The player holds less than 0x3e80 of the town currency. gm_CheckEntityStock shows text 0x75 (not enough money) and the dialog closes without a purchase. |  | `gm_CheckEntityStock` `d2_ShowModalMessageBox` | `d2_RunBuergerrechtDialog.c:181` |
-| 6 | Offer shown | click-other |  | Closed without purchase | The player declines with another button. |  |  | `d2_RunBuergerrechtDialog.c:181` |
-| 7 | Offer shown | right-click |  | Closed without purchase | The player right clicks, which dismisses the dialog. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunBuergerrechtDialog.c:83` |
+| 0 | Not open | open |  | Wealth check | The game calls the function, which starts this dialog. | `granted = 0` | `gm_AccumulateTyped2` `gm_QueryEntities` | `d2_RunBuergerrechtDialog.c:66` |
+| 1 | Wealth check | automatic | `!wealth_ok` | Too poor | The player owns too little, so only a refusal message appears. |  | `io_FormatTextBuffer` `d2_ShowModalMessageBox` `d3_EndCameraAndUiMode` | `d2_RunBuergerrechtDialog.c:69` |
+| 2 | Wealth check | automatic |  | Offer shown | The town hall shows the offer with its price. |  | `d2_LoadForm` `d2_SetOverlayAnimation` `d2_CenterDialogWindows` | `d2_RunBuergerrechtDialog.c:77` |
+| 3 | Offer shown | click-accept |  | Accept pressed | The player agrees to buy the citizenship. |  |  | `d2_RunBuergerrechtDialog.c:88` |
+| 4 | Accept pressed | automatic | `can_pay` | Closed, right granted | Sends message type 0x69 for the buyer and for the other entities of type 6 or 7 (slots 0 to 767, at most gm_PlayerCount of them), moves 0x3e80 (slot kind 0) from the player to the town hall entity and clears mask 0x4000 in the flags at +0x1c8. Confirmation text 0x19ff and tutorial input 0x2e follow. | `granted = 1` | `gm_CheckEntityStock` `d2_IsTutorialInactive` `gm_AddTime` `gm_RandomMod` `cm_SendCopyEntityData` `cm_RequestTransferCurrencyNoKill` `cm_RequestChangeBits` `io_FormatTextBuffer` `d2_DispatchTutorialInput` `d2_ShowModalMessageBox` | `d2_RunBuergerrechtDialog.c:88` |
+| 5 | Accept pressed | automatic |  | Closed without purchase | The player holds less than 0x3e80 of the town currency. gm_CheckEntityStock shows text 0x75 (not enough money) and the dialog closes without a purchase. |  | `gm_CheckEntityStock` `d2_ShowModalMessageBox` | `d2_RunBuergerrechtDialog.c:221` |
+| 6 | Offer shown | click-other |  | Closed without purchase | The player declines with another button. |  |  | `d2_RunBuergerrechtDialog.c:221` |
+| 7 | Offer shown | right-click |  | Closed without purchase | The player right clicks, which dismisses the dialog. |  | `d2_DestroyForm` `d3_EndCameraAndUiMode` | `d2_RunBuergerrechtDialog.c:84` |
 
 ## Events
 

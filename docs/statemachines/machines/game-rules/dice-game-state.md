@@ -58,20 +58,20 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 1 Opening throw | update |  | 2 Evaluate opening throws | The opening throws are done and get evaluated on the next call. |  |  | `gm_UpdateDiceGameState.c:17` |
-| 1 | 2 Evaluate opening throws | update | `l_triple > r_triple` | 5 Left side wins | The left side threw the higher triple and wins outright. |  |  | `gm_UpdateDiceGameState.c:27` |
-| 2 | 2 Evaluate opening throws | update | `r_triple > 0` | 6 Right side wins | The right side threw a triple at least as high and wins outright. |  |  | `gm_UpdateDiceGameState.c:31` |
-| 3 | 2 Evaluate opening throws | update | `l_status == 4` | 6 Right side wins | The left side is out (status 4), so the right side wins. |  |  | `gm_UpdateDiceGameState.c:35` |
-| 4 | 2 Evaluate opening throws | update | `r_status == 4` | 5 Left side wins | The right side is out (status 4), so the left side wins. |  |  | `gm_UpdateDiceGameState.c:39` |
-| 5 | 2 Evaluate opening throws | update |  | 3 Left side to act | No triple: play continues with the left side. |  |  | `gm_UpdateDiceGameState.c:39` |
-| 6 | 3 Left side to act | update | `left > 17 \|\| l_status == 4` | 6 Right side wins | The left side went above 17 or is out and loses. |  |  | `gm_UpdateDiceGameState.c:49` |
-| 7 | 3 Left side to act | update | `l_status == 3 && r_status == 3 && left <= right` | 6 Right side wins | Both sides stand: the right total is at least the left total, so the right side wins ties. |  |  | `gm_UpdateDiceGameState.c:53` |
-| 8 | 3 Left side to act | update | `l_status == 3 && r_status == 3` | 5 Left side wins | Both sides stand and the left total is higher. |  |  | `gm_UpdateDiceGameState.c:53` |
-| 9 | 3 Left side to act | update |  | 4 Right side to act | The turn passes to the right side. |  |  | `gm_UpdateDiceGameState.c:56` |
-| 10 | 4 Right side to act | update | `right > 17 \|\| r_status == 4` | 5 Left side wins | The right side went above 17 or is out and loses. |  |  | `gm_UpdateDiceGameState.c:60` |
-| 11 | 4 Right side to act | update | `l_status == 3 && r_status == 3 && left <= right` | 6 Right side wins | Both sides stand: the right side wins with an equal or higher total. |  |  | `gm_UpdateDiceGameState.c:64` |
-| 12 | 4 Right side to act | update | `l_status == 3 && r_status == 3` | 5 Left side wins | Both sides stand and the left total is higher. |  |  | `gm_UpdateDiceGameState.c:64` |
-| 13 | 4 Right side to act | update |  | 3 Left side to act | The turn passes back to the left side. |  |  | `gm_UpdateDiceGameState.c:67` |
+| 0 | 1 Opening throw | update |  | 2 Evaluate opening throws | The opening throws are done and get evaluated on the next call. |  |  | `gm_UpdateDiceGameState.c:18` |
+| 1 | 2 Evaluate opening throws | update | `l_triple > r_triple` | 5 Left side wins | The left side threw the higher triple and wins outright. |  |  | `gm_UpdateDiceGameState.c:28` |
+| 2 | 2 Evaluate opening throws | update | `r_triple > 0` | 6 Right side wins | The right side threw a triple at least as high and wins outright. |  |  | `gm_UpdateDiceGameState.c:32` |
+| 3 | 2 Evaluate opening throws | update | `l_status == 4` | 6 Right side wins | The left side is out (status 4), so the right side wins. |  |  | `gm_UpdateDiceGameState.c:36` |
+| 4 | 2 Evaluate opening throws | update | `r_status == 4` | 5 Left side wins | The right side is out (status 4), so the left side wins. |  |  | `gm_UpdateDiceGameState.c:40` |
+| 5 | 2 Evaluate opening throws | update |  | 3 Left side to act | No triple: play continues with the left side. |  |  | `gm_UpdateDiceGameState.c:40` |
+| 6 | 3 Left side to act | update | `left > 17 \|\| l_status == 4` | 6 Right side wins | The left side went above 17 or is out and loses. |  |  | `gm_UpdateDiceGameState.c:50` |
+| 7 | 3 Left side to act | update | `l_status == 3 && r_status == 3 && left <= right` | 6 Right side wins | Both sides stand: the right total is at least the left total, so the right side wins ties. |  |  | `gm_UpdateDiceGameState.c:54` |
+| 8 | 3 Left side to act | update | `l_status == 3 && r_status == 3` | 5 Left side wins | Both sides stand and the left total is higher. |  |  | `gm_UpdateDiceGameState.c:54` |
+| 9 | 3 Left side to act | update |  | 4 Right side to act | The turn passes to the right side. |  |  | `gm_UpdateDiceGameState.c:57` |
+| 10 | 4 Right side to act | update | `right > 17 \|\| r_status == 4` | 5 Left side wins | The right side went above 17 or is out and loses. |  |  | `gm_UpdateDiceGameState.c:61` |
+| 11 | 4 Right side to act | update | `l_status == 3 && r_status == 3 && left <= right` | 6 Right side wins | Both sides stand: the right side wins with an equal or higher total. |  |  | `gm_UpdateDiceGameState.c:65` |
+| 12 | 4 Right side to act | update | `l_status == 3 && r_status == 3` | 5 Left side wins | Both sides stand and the left total is higher. |  |  | `gm_UpdateDiceGameState.c:65` |
+| 13 | 4 Right side to act | update |  | 3 Left side to act | The turn passes back to the left side. |  |  | `gm_UpdateDiceGameState.c:68` |
 
 ## Events
 

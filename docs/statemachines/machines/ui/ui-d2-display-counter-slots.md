@@ -43,15 +43,15 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | key -1 free | add | `n != 0 && free_slot` | key set | The player picks up the first units of a good; a free slot takes the key. The slot's old value (0 after a reset) is added to. | `amount = amount + n` |  | `d2_AddDisplayCounter.c:32` |
-| 1 | key -1 free | add | `n == 0 \|\| !free_slot` | key -1 free | A zero amount is ignored, and with all 6 slots taken the seventh good is not shown. |  |  | `d2_AddDisplayCounter.c:29` |
-| 2 | key set | add | `n != 0` | key set | More of the same good is picked up. The slot is kept even if the sum reaches 0. | `amount = amount + n` |  | `d2_AddDisplayCounter.c:33` |
+| 0 | key -1 free | add | `n != 0 && free_slot` | key set | The player picks up the first units of a good; a free slot takes the key. The slot's old value (0 after a reset) is added to. | `amount = amount + n` |  | `d2_AddDisplayCounter.c:33` |
+| 1 | key -1 free | add | `n == 0 \|\| !free_slot` | key -1 free | A zero amount is ignored, and with all 6 slots taken the seventh good is not shown. |  |  | `d2_AddDisplayCounter.c:30` |
+| 2 | key set | add | `n != 0` | key set | More of the same good is picked up. The slot is kept even if the sum reaches 0. | `amount = amount + n` |  | `d2_AddDisplayCounter.c:34` |
 | 3 | key set | sub | `amount - n == 0` | key -1 free | The player puts back the last units, so the icon disappears from the cursor. | `amount = 0` |  | `d2_SubDisplayCounter.c:24` |
 | 4 | key set | sub | `amount - n != 0` | key set | Part of the carried amount is put back. | `amount = amount - n` |  | `d2_SubDisplayCounter.c:23` |
-| 5 | key -1 free | set | `n != 0 && free_slot` | key set | A dialog sets the carried amount directly. | `amount = n` |  | `d2_SetDisplayCounter.c:35` |
-| 6 | key set | set | `n != 0` | key set | The carried amount is replaced. | `amount = n` |  | `d2_SetDisplayCounter.c:35` |
-| 7 | key set | set | `n == 0` | key -1 free | Setting 0 frees the slot. | `amount = 0` |  | `d2_SetDisplayCounter.c:37` |
-| 8 | key set | reset |  | key -1 free | All carried goods are dropped from the cursor. | `amount = 0` |  | `ResetDisplayCounters.c:10` |
+| 5 | key -1 free | set | `n != 0 && free_slot` | key set | A dialog sets the carried amount directly. | `amount = n` |  | `d2_SetDisplayCounter.c:36` |
+| 6 | key set | set | `n != 0` | key set | The carried amount is replaced. | `amount = n` |  | `d2_SetDisplayCounter.c:36` |
+| 7 | key set | set | `n == 0` | key -1 free | Setting 0 frees the slot. | `amount = 0` |  | `d2_SetDisplayCounter.c:38` |
+| 8 | key set | reset |  | key -1 free | All carried goods are dropped from the cursor. | `amount = 0` |  | `ResetDisplayCounters.c:11` |
 
 ## Events
 
@@ -87,4 +87,4 @@ stateDiagram-v2
 - d2_DrawCursorAndCounters draws up to 6 held slots in rows of 3 beside the cursor, skipping it all while d2_SuppressOverlay is set.
 - Which callers own which keys (goods ids, worker ids) is not modelled here; see the dialog machines that test CountDisplayCounters, such as ui-d2-equipment-dialog.
 - The GOLDTL address of ResetDisplayCounters comes from functions.tsv; the source file annotates only GOLDDETL 0x004664c0.
-- d2_InitOverlayState.c:90 also clears all slots at overlay start.
+- d2_InitOverlayState.c:91 also clears all slots at overlay start.

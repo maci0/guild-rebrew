@@ -37,9 +37,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not in the interior | enter |  | Interior shown | Hover texts left from the previous screen are cleared. | `frames = 0` | `d2_ClearStatusTextSlots` | `d2_UpdateBuildingInteriorLoop.c:10` |
-| 1 | Interior shown | frame |  | Interior shown | The shared frame loop draws the scene and handles input. | `frames++` | `main_RunFrameLoop` | `d2_UpdateBuildingInteriorLoop.c:12` |
-| 2 | Interior shown | leave |  | Not in the interior | The function returns to whoever opened the interior. |  |  | `d2_UpdateBuildingInteriorLoop.c:13` |
+| 0 | Not in the interior | enter |  | Interior shown | Hover texts left from the previous screen are cleared. | `frames = 0` | `d2_ClearStatusTextSlots` | `d2_UpdateBuildingInteriorLoop.c:11` |
+| 1 | Interior shown | frame |  | Interior shown | The shared frame loop draws the scene and handles input. | `frames++` | `main_RunFrameLoop` | `d2_UpdateBuildingInteriorLoop.c:13` |
+| 2 | Interior shown | leave |  | Not in the interior | The function returns to whoever opened the interior. |  |  | `d2_UpdateBuildingInteriorLoop.c:14` |
 
 ## Events
 

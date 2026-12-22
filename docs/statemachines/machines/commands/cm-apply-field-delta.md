@@ -63,20 +63,20 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | exec |  | Resolve target | An attribute command arrives. | `i = 0` | `cm_ResolveSpecialEntityId` `gm_ResolveEntityById` | `cm_ApplyFieldDeltaPacket.c:21` |
-| 1 | Resolve target | automatic | `!found` | Unknown id, returns 1 | The person, building or object to change does not exist, so nothing is changed. The server logs "Invalid Id"; the client returns silently. | `ret = 1` | `LogMessageInternal` | `cm_ApplyFieldDeltaPacket.c:31` |
-| 2 | Resolve target | automatic |  | Next descriptor | The target exists. Start with the first field. |  |  | `cm_ApplyFieldDeltaPacket.c:44` |
-| 3 | Next descriptor | automatic | `i >= count` | Done, status 1 | Every listed field has its new value. | `ret = 0` |  | `cm_ApplyFieldDeltaPacket.c:75` |
-| 4 | Next descriptor | automatic | `width == 1` | Width 1: bytes | The entry describes byte values. |  |  | `cm_ApplyFieldDeltaPacket.c:52` |
-| 5 | Next descriptor | automatic | `width == 2` | Width 2: 16 bit values | The entry describes 16 bit values. |  |  | `cm_ApplyFieldDeltaPacket.c:59` |
-| 6 | Next descriptor | automatic | `width == 4` | Width 4: 32 bit values | The entry describes 32 bit values. |  |  | `cm_ApplyFieldDeltaPacket.c:66` |
-| 7 | Next descriptor | automatic |  | Other width: nothing applied | The entry has a size the handler does not know. |  |  | `cm_ApplyFieldDeltaPacket.c:51` |
-| 8 | Width 1: bytes | next |  | Next descriptor | The byte values are applied. On to the next field. | `i++` |  | `cm_ApplyFieldDeltaPacket.c:45` |
-| 9 | Width 2: 16 bit values | next |  | Next descriptor | The 16 bit values are applied. On to the next field. | `i++` |  | `cm_ApplyFieldDeltaPacket.c:45` |
-| 10 | Width 4: 32 bit values | next |  | Next descriptor | The 32 bit values are applied. On to the next field. | `i++` |  | `cm_ApplyFieldDeltaPacket.c:45` |
-| 11 | Other width: nothing applied | next |  | Next descriptor | The entry is skipped. Later entries are read from the wrong place. | `i++` |  | `cm_ApplyFieldDeltaPacket.c:45` |
-| 12 | Unknown id, returns 1 | next |  | Idle | The handler returns and the queue walker goes on to the next queued command. |  |  | `cm_ApplyFieldDeltaPacket.c:31` |
-| 13 | Done, status 1 | next |  | Idle | The handler returns and the queue walker goes on to the next queued command. |  |  | `cm_ApplyFieldDeltaPacket.c:78` |
+| 0 | Idle | exec |  | Resolve target | An attribute command arrives. | `i = 0` | `cm_ResolveSpecialEntityId` `gm_ResolveEntityById` | `cm_ApplyFieldDeltaPacket.c:22` |
+| 1 | Resolve target | automatic | `!found` | Unknown id, returns 1 | The person, building or object to change does not exist, so nothing is changed. The server logs "Invalid Id"; the client returns silently. | `ret = 1` | `LogMessageInternal` | `cm_ApplyFieldDeltaPacket.c:32` |
+| 2 | Resolve target | automatic |  | Next descriptor | The target exists. Start with the first field. |  |  | `cm_ApplyFieldDeltaPacket.c:45` |
+| 3 | Next descriptor | automatic | `i >= count` | Done, status 1 | Every listed field has its new value. | `ret = 0` |  | `cm_ApplyFieldDeltaPacket.c:76` |
+| 4 | Next descriptor | automatic | `width == 1` | Width 1: bytes | The entry describes byte values. |  |  | `cm_ApplyFieldDeltaPacket.c:53` |
+| 5 | Next descriptor | automatic | `width == 2` | Width 2: 16 bit values | The entry describes 16 bit values. |  |  | `cm_ApplyFieldDeltaPacket.c:60` |
+| 6 | Next descriptor | automatic | `width == 4` | Width 4: 32 bit values | The entry describes 32 bit values. |  |  | `cm_ApplyFieldDeltaPacket.c:67` |
+| 7 | Next descriptor | automatic |  | Other width: nothing applied | The entry has a size the handler does not know. |  |  | `cm_ApplyFieldDeltaPacket.c:52` |
+| 8 | Width 1: bytes | next |  | Next descriptor | The byte values are applied. On to the next field. | `i++` |  | `cm_ApplyFieldDeltaPacket.c:46` |
+| 9 | Width 2: 16 bit values | next |  | Next descriptor | The 16 bit values are applied. On to the next field. | `i++` |  | `cm_ApplyFieldDeltaPacket.c:46` |
+| 10 | Width 4: 32 bit values | next |  | Next descriptor | The 32 bit values are applied. On to the next field. | `i++` |  | `cm_ApplyFieldDeltaPacket.c:46` |
+| 11 | Other width: nothing applied | next |  | Next descriptor | The entry is skipped. Later entries are read from the wrong place. | `i++` |  | `cm_ApplyFieldDeltaPacket.c:46` |
+| 12 | Unknown id, returns 1 | next |  | Idle | The handler returns and the queue walker goes on to the next queued command. |  |  | `cm_ApplyFieldDeltaPacket.c:32` |
+| 13 | Done, status 1 | next |  | Idle | The handler returns and the queue walker goes on to the next queued command. |  |  | `cm_ApplyFieldDeltaPacket.c:79` |
 
 ## Events
 
@@ -106,7 +106,7 @@ stateDiagram-v2
 
 ## Notes
 
-- Line references follow the client handler of command 0x16. The other three functions have the same structure: cm_ExSetAttribute client at command.c:4926, server cm_ExChangeAttribute at command.c:4744 and server cm_ExSetAttribute at command.c:4839.
+- Line references follow the client handler of command 0x16. The other three functions have the same structure: cm_ExSetAttribute client at command.c:4931, server cm_ExChangeAttribute at command.c:4748 and server cm_ExSetAttribute at command.c:4843.
 - The id is first passed through cm_ResolveSpecialEntityId (client) or gm_GetFieldByType (server), so -2, -3 and -4 refer to the record created earlier in the same batch.
-- The value count of a descriptor is a signed byte compared as unsigned: a count of 0x80 or more becomes a loop of about four billion steps (cm_ApplyFieldDeltaPacket.c:47,53; command.c:4787,4793).
+- The value count of a descriptor is a signed byte compared as unsigned: a count of 0x80 or more becomes a loop of about four billion steps (cm_ApplyFieldDeltaPacket.c:48,54; command.c:4791,4797).
 - The handler return value matters only on the server: 0 relays the packet to all players, 1 sends it back to the sender as type 0x02. The client ignores it; *done = 1 marks the request's status slot.

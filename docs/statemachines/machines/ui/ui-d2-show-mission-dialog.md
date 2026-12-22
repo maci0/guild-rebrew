@@ -40,8 +40,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Form special_mission open | mission-cleared | `exitFlag` | main_ExitToGameLoop(arg) called | The mission is over and the game was told to quit the running game loop, so the dialog hands control back to the menu level. | `mode = 2` | `d2_DestroyForm` `main_ExitToGameLoop` | `d2_ShowMissionDialog.c:39` |
-| 1 | Form special_mission open | mission-cleared |  | Form destroyed | The mission is over and the briefing text disappears. | `mode = 1` | `d2_DestroyForm` | `d2_ShowMissionDialog.c:33` |
+| 0 | Form special_mission open | mission-cleared | `exitFlag` | main_ExitToGameLoop(arg) called | The mission is over and the game was told to quit the running game loop, so the dialog hands control back to the menu level. | `mode = 2` | `d2_DestroyForm` `main_ExitToGameLoop` | `d2_ShowMissionDialog.c:40` |
+| 1 | Form special_mission open | mission-cleared |  | Form destroyed | The mission is over and the briefing text disappears. | `mode = 1` | `d2_DestroyForm` | `d2_ShowMissionDialog.c:34` |
 
 ## Events
 

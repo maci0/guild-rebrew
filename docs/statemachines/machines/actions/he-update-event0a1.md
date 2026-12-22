@@ -56,20 +56,20 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 Pick target and send troupe | step | `actors == 0` | Freed | None of the four actor ids at +0x8c resolves. |  | `he_FreeAction` | `he_UpdateEvent0a1.c:61` |
-| 1 | 1 Walk to target | step | `actors == 0` | Freed | None of the four actor ids at +0x8c resolves. |  | `he_FreeAction` | `he_UpdateEvent0a1.c:61` |
-| 2 | 2 Perform | step | `actors == 0` | Freed | None of the four actor ids at +0x8c resolves. |  | `he_FreeAction` | `he_UpdateEvent0a1.c:61` |
-| 3 | -1 / -2 End requested | step |  | Freed | Releases the action slot of every remaining actor. |  | `he_AssignActionSlot` `he_FreeAction` | `he_UpdateEvent0a1.c:61` |
-| 4 | 0 Pick target and send troupe | step | `!target_found` | -1 / -2 End requested | The troupe has no building to go to, so the tour ends. action_state = -1, due now. |  |  | `he_UpdateEvent0a1.c:82` |
-| 5 | 0 Pick target and send troupe | step | `remaining > 0` | 1 Walk to target | Next performance place. All actors walk there (movement name Bettler). Next call after 10 minutes. | `visits++` | `gm_LookupEntityRecordById` `he_FindNextTargetBuilding0a1` `he_AssignActionSlot` `cm_SendCancelCharacterActions` `ch_StartMovement` `gm_AddTime` | `he_UpdateEvent0a1.c:93` |
-| 6 | 0 Pick target and send troupe | step |  | 1 Walk to target | Time budget used up: each actor is bound to the record again, stops what it does and walks back to the building in +0x10. Next call after 10 minutes. |  | `gm_LookupEntityRecordById` `gm_ResolveEntityById` `gm_SetupEntityQuery` `he_AssignActionSlot` `cm_SendCancelCharacterActions` `ch_StartMovement` `gm_AddTime` | `he_UpdateEvent0a1.c:93` |
-| 7 | 1 Walk to target | step | `!target_found` | -1 / -2 End requested | The target id in +0xd0 no longer resolves. |  |  | `he_UpdateEvent0a1.c:100` |
-| 8 | 1 Walk to target | step | `!all_arrived` | 1 Walk to target | Checks again after 5 minutes. |  | `gm_LookupEntityRecordById` `gm_ResolveEntityById` `gm_IsEntityAtBuilding` `gm_AddTime` | `he_UpdateEvent0a1.c:120` |
-| 9 | 1 Walk to target | step | `remaining <= 0` | -1 / -2 End requested | The troupe is back home and the owner gets the takings of the tour. The actors are released, the collected yield is paid out and action_state = -1. |  | `gm_LookupEntityRecordById` `gm_ResolveEntityById` `gm_IsEntityAtBuilding` `he_AssignActionSlot` `he_AwardEvent0a1Yield` | `he_UpdateEvent0a1.c:131` |
-| 10 | 1 Walk to target | step |  | 2 Perform | Each actor with a character instance queues eight random zirkus/* animations. Next call after 2 hours. |  | `gm_LookupEntityRecordById` `gm_ResolveEntityById` `gm_IsEntityAtBuilding` `gm_AddTime` `gm_RandomMod` `cm_RequestPlayAnimation` | `he_UpdateEvent0a1.c:137` |
-| 11 | 2 Perform | step | `!target_found` | -1 / -2 End requested | The building the troupe performs at was removed during the show, so the tour ends. |  |  | `he_UpdateEvent0a1.c:100` |
-| 12 | 2 Perform | step |  | 0 Pick target and send troupe | The show is over: the members stop their animations, the takings of this stop are added and the tour time is reduced. | `remaining -= 0x78` | `gm_LookupEntityRecordById` `gm_ResolveEntityById` `cm_SendCancelCharacterActions` `he_AccumulateEvent0a1Yield` | `he_UpdateEvent0a1.c:161` |
-| 13 | any state | cancel |  | -1 / -2 End requested | Another part of the game cancels the action (the record owner no longer exists, the building is gone or the player aborted). The handler sees -1 or -2 on its next call. |  |  | `he_UpdateEvent0a1.c:57` |
+| 0 | 0 Pick target and send troupe | step | `actors == 0` | Freed | None of the four actor ids at +0x8c resolves. |  | `he_FreeAction` | `he_UpdateEvent0a1.c:62` |
+| 1 | 1 Walk to target | step | `actors == 0` | Freed | None of the four actor ids at +0x8c resolves. |  | `he_FreeAction` | `he_UpdateEvent0a1.c:62` |
+| 2 | 2 Perform | step | `actors == 0` | Freed | None of the four actor ids at +0x8c resolves. |  | `he_FreeAction` | `he_UpdateEvent0a1.c:62` |
+| 3 | -1 / -2 End requested | step |  | Freed | Releases the action slot of every remaining actor. |  | `he_AssignActionSlot` `he_FreeAction` | `he_UpdateEvent0a1.c:62` |
+| 4 | 0 Pick target and send troupe | step | `!target_found` | -1 / -2 End requested | The troupe has no building to go to, so the tour ends. action_state = -1, due now. |  |  | `he_UpdateEvent0a1.c:83` |
+| 5 | 0 Pick target and send troupe | step | `remaining > 0` | 1 Walk to target | Next performance place. All actors walk there (movement name Bettler). Next call after 10 minutes. | `visits++` | `gm_LookupEntityRecordById` `he_FindNextTargetBuilding0a1` `he_AssignActionSlot` `cm_SendCancelCharacterActions` `ch_StartMovement` `gm_AddTime` | `he_UpdateEvent0a1.c:94` |
+| 6 | 0 Pick target and send troupe | step |  | 1 Walk to target | Time budget used up: each actor is bound to the record again, stops what it does and walks back to the building in +0x10. Next call after 10 minutes. |  | `gm_LookupEntityRecordById` `gm_ResolveEntityById` `gm_SetupEntityQuery` `he_AssignActionSlot` `cm_SendCancelCharacterActions` `ch_StartMovement` `gm_AddTime` | `he_UpdateEvent0a1.c:94` |
+| 7 | 1 Walk to target | step | `!target_found` | -1 / -2 End requested | The target id in +0xd0 no longer resolves. |  |  | `he_UpdateEvent0a1.c:101` |
+| 8 | 1 Walk to target | step | `!all_arrived` | 1 Walk to target | Checks again after 5 minutes. |  | `gm_LookupEntityRecordById` `gm_ResolveEntityById` `gm_IsEntityAtBuilding` `gm_AddTime` | `he_UpdateEvent0a1.c:121` |
+| 9 | 1 Walk to target | step | `remaining <= 0` | -1 / -2 End requested | The troupe is back home and the owner gets the takings of the tour. The actors are released, the collected yield is paid out and action_state = -1. |  | `gm_LookupEntityRecordById` `gm_ResolveEntityById` `gm_IsEntityAtBuilding` `he_AssignActionSlot` `he_AwardEvent0a1Yield` | `he_UpdateEvent0a1.c:132` |
+| 10 | 1 Walk to target | step |  | 2 Perform | Each actor with a character instance queues eight random zirkus/* animations. Next call after 2 hours. |  | `gm_LookupEntityRecordById` `gm_ResolveEntityById` `gm_IsEntityAtBuilding` `gm_AddTime` `gm_RandomMod` `cm_RequestPlayAnimation` | `he_UpdateEvent0a1.c:138` |
+| 11 | 2 Perform | step | `!target_found` | -1 / -2 End requested | The building the troupe performs at was removed during the show, so the tour ends. |  |  | `he_UpdateEvent0a1.c:101` |
+| 12 | 2 Perform | step |  | 0 Pick target and send troupe | The show is over: the members stop their animations, the takings of this stop are added and the tour time is reduced. | `remaining -= 0x78` | `gm_LookupEntityRecordById` `gm_ResolveEntityById` `cm_SendCancelCharacterActions` `he_AccumulateEvent0a1Yield` | `he_UpdateEvent0a1.c:162` |
+| 13 | any state | cancel |  | -1 / -2 End requested | Another part of the game cancels the action (the record owner no longer exists, the building is gone or the player aborted). The handler sees -1 or -2 on its next call. |  |  | `he_UpdateEvent0a1.c:58` |
 
 ## Events
 
@@ -97,4 +97,4 @@ stateDiagram-v2
 ## Notes
 
 - The function writes action_state directly and sets the due time at +0x52 itself; it does not use cm_SendSetHE.
-- Start handler he_InitEvent0a1 (he_RegisterZigeunerHandlers.c:23) belongs to another part.
+- Start handler he_InitEvent0a1 (he_RegisterZigeunerHandlers.c:24) belongs to another part.

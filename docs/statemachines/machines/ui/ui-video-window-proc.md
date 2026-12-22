@@ -43,13 +43,13 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Video playing | wm-destroy | `video_found` | Video closed | Windows destroys the movie window, so the video that belongs to it is closed. |  | `FindVideoByWindow` `CloseVideo` | `VideoWindowProc.c:31` |
-| 1 | Video playing | wm-destroy |  | Video playing | The window is destroyed but no video is registered for it. Nothing to close. |  |  | `VideoWindowProc.c:36` |
-| 2 | Video playing | wm-keydown | `(key == 32 \|\| key == 27) && video_found` | Video closed | The player skips the movie with Space or Escape. Method 9 of the control interface stored at node +0x120 is called first (Stop, if the interface is IMediaControl), then the video and its window are closed. |  | `FindVideoByWindow` `CloseVideo` `DestroyWindow` | `VideoWindowProc.c:38` |
-| 3 | Video playing | wm-keydown |  | Video playing | Another key, or no video for this window. The movie keeps playing. |  |  | `VideoWindowProc.c:48` |
-| 4 | Video playing | graph-notify | `playback_done` | Video closed | The playback graph reports that the movie reached its end. Video and window are closed. |  | `PollVideoEvents` `CloseVideo` `DestroyWindow` | `VideoWindowProc.c:51` |
-| 5 | Video playing | graph-notify |  | Video playing | The playback graph sent a notification that is not the end of the movie. |  | `PollVideoEvents` | `VideoWindowProc.c:56` |
-| 6 | Video playing | other |  | Video playing | Messages the movie window does not care about get the Windows default handling. | `default_proc++` | `DefWindowProcA` | `VideoWindowProc.c:58` |
+| 0 | Video playing | wm-destroy | `video_found` | Video closed | Windows destroys the movie window, so the video that belongs to it is closed. |  | `FindVideoByWindow` `CloseVideo` | `VideoWindowProc.c:32` |
+| 1 | Video playing | wm-destroy |  | Video playing | The window is destroyed but no video is registered for it. Nothing to close. |  |  | `VideoWindowProc.c:37` |
+| 2 | Video playing | wm-keydown | `(key == 32 \|\| key == 27) && video_found` | Video closed | The player skips the movie with Space or Escape. Method 9 of the control interface stored at node +0x120 is called first (Stop, if the interface is IMediaControl), then the video and its window are closed. |  | `FindVideoByWindow` `CloseVideo` `DestroyWindow` | `VideoWindowProc.c:39` |
+| 3 | Video playing | wm-keydown |  | Video playing | Another key, or no video for this window. The movie keeps playing. |  |  | `VideoWindowProc.c:49` |
+| 4 | Video playing | graph-notify | `playback_done` | Video closed | The playback graph reports that the movie reached its end. Video and window are closed. |  | `PollVideoEvents` `CloseVideo` `DestroyWindow` | `VideoWindowProc.c:52` |
+| 5 | Video playing | graph-notify |  | Video playing | The playback graph sent a notification that is not the end of the movie. |  | `PollVideoEvents` | `VideoWindowProc.c:57` |
+| 6 | Video playing | other |  | Video playing | Messages the movie window does not care about get the Windows default handling. | `default_proc++` | `DefWindowProcA` | `VideoWindowProc.c:59` |
 
 ## Events
 

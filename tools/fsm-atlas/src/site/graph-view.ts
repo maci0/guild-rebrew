@@ -10,6 +10,7 @@ import {
   findShortestPath,
 } from "../graph";
 import type { Curiosity } from "../schema";
+import { type Child, KIND_COLORS, LEVELS, h, plural } from "./dom";
 import { ForceSimulation, type SimNode, type SliceAnchor, computeSliceAnchors, createSimNodes } from "./graph-sim";
 
 export type GraphMachineEntry = {
@@ -36,11 +37,8 @@ export type GraphViewContext = {
   query: URLSearchParams;
 };
 
-type Child = Node | string | null | undefined | false;
-type Attrs = Record<string, string | number | boolean | ((e: Event) => void) | undefined>;
 type ColorMode = "subsystem" | "kind" | "level" | "evidence";
 
-const LEVELS = ["Process", "Slice overview", "Feature", "Component", "Micro"];
 const ALL_KINDS = ["fsm", "sequence", "dispatcher", "lifecycle", "protocol", "flags"] as const;
 const EDGE_KINDS: EdgeKind[] = ["hierarchy", "calls", "link", "shared"];
 
@@ -49,15 +47,6 @@ const EDGE_META: Record<EdgeKind, { label: string; color: string; desc: string }
   calls: { label: "Calls", color: "#4dff7a", desc: "Transition invokes a function owned by target machine" },
   link: { label: "State links", color: "#7fa2ff", desc: "State drills down into another machine outside its parent" },
   shared: { label: "Shared fn", color: "#c58cff", desc: "Two machines share the same source function" },
-};
-
-const KIND_COLORS: Record<string, string> = {
-  fsm: "#e3b44b",
-  sequence: "#f0d48a",
-  dispatcher: "#3fbf68",
-  lifecycle: "#7fa2ff",
-  protocol: "#c58cff",
-  flags: "#98a2c6",
 };
 
 const LEVEL_COLORS = ["#f8d980", "#e3b44b", "#4dff7a", "#7fa2ff", "#98a2c6"];
@@ -85,19 +74,6 @@ const SLICE_PALETTE = [
   "#b39ddb",
 ];
 
-function h(tag: string, attrs: Attrs = {}, ...kids: Child[]): HTMLElement {
-  const el = document.createElement(tag);
-  for (const [k, v] of Object.entries(attrs)) {
-    if (v === undefined || v === false) continue;
-    if (typeof v === "function") el.addEventListener(k.slice(2), v as EventListener);
-    else if (k === "class") el.className = String(v);
-    else if (v === true) el.setAttribute(k, "");
-    else el.setAttribute(k, String(v));
-  }
-  for (const c of kids) if (c) el.append(c);
-  return el;
-}
-
 type NodeRecord = {
   idx: number;
   entry: GraphMachineEntry;
@@ -121,6 +97,11 @@ type Camera = {
 };
 
 type Box = { x0: number; y0: number; x1: number; y1: number };
+
+// Offsets for slice badges, nearest first.
+const NUDGES: [number, number][] = [-4, -3, -2, -1, 0, 1, 2, 3, 4]
+  .flatMap((y) => [-2, -1, 0, 1, 2].map((x): [number, number] => [x * 34, y * 28]))
+  .sort((a, b) => Math.hypot(...a) - Math.hypot(...b));
 
 function overlaps(boxes: Box[], b: Box): boolean {
   for (const o of boxes) {
@@ -180,7 +161,7 @@ export function renderGraphView(ctx: GraphViewContext): () => void {
 
   const allSlices = [...sliceSet].sort();
   const sliceColor = new Map<string, string>();
-  allSlices.forEach((s, i) => sliceColor.set(s, SLICE_PALETTE[i % SLICE_PALETTE.length]));
+  for (const [i, s] of allSlices.entries()) sliceColor.set(s, SLICE_PALETTE[i % SLICE_PALETTE.length]);
 
   const anchors: Map<string, SliceAnchor> = computeSliceAnchors(subsystems);
   const simNodes: SimNode[] = createSimNodes(
@@ -289,9 +270,11 @@ export function renderGraphView(ctx: GraphViewContext): () => void {
     const pad = 90;
     const w = Math.max(maxX - minX + pad * 2, 220);
     const hh = Math.max(maxY - minY + pad * 2, 220);
-    const z = Math.min(Math.max(Math.min(rect.width / w, rect.height / hh), 0.14), 2.4);
+    // Controls and hint float over the bottom of the canvas; the graph stays above them.
+    const foot = 48;
+    const z = Math.min(Math.max(Math.min(rect.width / w, (rect.height - foot) / hh), 0.14), 2.4);
     const cx = (minX + maxX) * 0.5;
-    const cy = (minY + maxY) * 0.5;
+    const cy = (minY + maxY) * 0.5 + foot / 2 / z;
     if (animate) {
       flyTo(cx, cy, z);
     } else {
@@ -446,7 +429,7 @@ export function renderGraphView(ctx: GraphViewContext): () => void {
   const searchInput = h("input", {
     type: "search",
     class: "graph-search",
-    placeholder: "Highlight or jump to machine, function…",
+    placeholder: "Find in graph",
     "aria-label": "Filter knowledge graph",
     value: searchText,
     oninput: (ev) => {
@@ -596,7 +579,7 @@ export function renderGraphView(ctx: GraphViewContext): () => void {
       if (!p) continue;
       p.count.textContent = String(availableEdgeCounts[k]);
     }
-    statusHint.textContent = `${visibleCount} machines · ${visibleEdges.length} links · Drag node to pin · Double-click to simulate`;
+    statusHint.textContent = `${visibleCount} machines · ${visibleEdges.length} links · drag to pin · double-click to open`;
   };
 
   const updateBanner = (): void => {
@@ -707,7 +690,6 @@ export function renderGraphView(ctx: GraphViewContext): () => void {
         h(
           "div",
           { class: "now" },
-          h("span", { class: "eyebrow" }, "Dynamic knowledge graph"),
           h("b", {}, `${visibleCount} machines · ${visibleEdges.length} links`),
           h("p", {}, "Click any node to inspect its callers, callees, hierarchy, and curiosities. Double-click to open its simulator."),
         ),
@@ -812,8 +794,8 @@ export function renderGraphView(ctx: GraphViewContext): () => void {
           "div",
           { class: "row" },
           h("span", { class: "tag gold" }, r.entry.kind),
-          h("span", { class: "tag" }, `${r.entry.states} states`),
-          h("span", { class: "tag" }, `${r.entry.transitions} transitions`),
+          h("span", { class: "tag" }, plural(r.entry.states, "state")),
+          h("span", { class: "tag" }, plural(r.entry.transitions, "transition")),
           r.entry.native ? h("span", { class: "tag teal" }, "native") : null,
           r.findings > 0 ? h("span", { class: "tag seal" }, `${r.findings} finding${r.findings > 1 ? "s" : ""}`) : null,
           r.curiosities > 0 ? h("span", { class: "tag gold" }, `${r.curiosities} curiosit${r.curiosities > 1 ? "ies" : "y"}`) : null,
@@ -1063,7 +1045,7 @@ export function renderGraphView(ctx: GraphViewContext): () => void {
         type: "search",
         class: "filter",
         style: "margin-bottom:8px;max-width:none",
-        placeholder: `Search ${label.toLowerCase()} machine…`,
+        placeholder: `Search for a ${label.toLowerCase()}`,
         value: current !== null ? records[current].entry.title : "",
         oninput: (ev) => {
           const val = (ev.target as HTMLInputElement).value.trim().toLowerCase();
@@ -1563,6 +1545,14 @@ export function renderGraphView(ctx: GraphViewContext): () => void {
     // 4. Screen-space crisp labels (collision-free).
     g2d.globalAlpha = 1;
     const placed: Box[] = [];
+    // Labels keep clear of the highlighted nodes.
+    for (const idx of focusNeighbors) {
+      const sn = simNodes[idx];
+      const r = sn.radius * (idx === focusIdx ? 1.25 : 1) * cam.zoom;
+      const x = (sn.x - cam.x) * cam.zoom + width * 0.5;
+      const y = (sn.y - cam.y) * cam.zoom + height * 0.5;
+      placed.push({ x0: x - r, y0: y - r, x1: x + r, y1: y + r });
+    }
     const toScreen = (wx: number, wy: number): [number, number] => [(wx - cam.x) * cam.zoom + width * 0.5, (wy - cam.y) * cam.zoom + height * 0.5];
 
     // Constellation slice labels when zoomed out in full-atlas mode.
@@ -1576,26 +1566,19 @@ export function renderGraphView(ctx: GraphViewContext): () => void {
         s.n++;
         sums.set(sn.subsystem, s);
       }
-      g2d.font = '700 13px "Almendra", Georgia, serif';
+      g2d.font = '700 14px "Plex Digits", "Almendra", Georgia, serif';
       g2d.textAlign = "center";
       g2d.textBaseline = "middle";
       const orderedSlices = [...sums.entries()].sort((a, b) => b[1].n - a[1].n);
       for (const [slice, s] of orderedSlices) {
-        const [sx, baseSy] = toScreen(s.x / s.n, s.y / s.n);
-        if (sx < -60 || sx > width + 60 || baseSy < -30 || baseSy > height + 30) continue;
+        const [baseSx, baseSy] = toScreen(s.x / s.n, s.y / s.n);
+        if (baseSx < -60 || baseSx > width + 60 || baseSy < -30 || baseSy > height + 30) continue;
         const tw = g2d.measureText(slice).width + 14;
-        // Nudge vertically if colliding with another slice badge.
-        let sy = baseSy;
-        let box: Box = { x0: sx - tw * 0.5, y0: sy - 11, x1: sx + tw * 0.5, y1: sy + 11 };
-        const offsets = [0, -24, 24, -48, 48];
-        for (const dy of offsets) {
-          const cand: Box = { x0: sx - tw * 0.5, y0: baseSy + dy - 11, x1: sx + tw * 0.5, y1: baseSy + dy + 11 };
-          if (!overlaps(placed, cand)) {
-            sy = baseSy + dy;
-            box = cand;
-            break;
-          }
-        }
+        // Nudge to the nearest free spot when another slice badge is in the way.
+        const at = (dx: number, dy: number): Box => ({ x0: baseSx + dx - tw * 0.5, y0: baseSy + dy - 11, x1: baseSx + dx + tw * 0.5, y1: baseSy + dy + 11 });
+        const box = NUDGES.map(([dx, dy]) => at(dx, dy)).find((b) => !overlaps(placed, b)) ?? at(0, 0);
+        const sx = (box.x0 + box.x1) * 0.5;
+        const sy = (box.y0 + box.y1) * 0.5;
         g2d.fillStyle = "rgba(7, 12, 36, 0.84)";
         g2d.strokeStyle = sliceColor.get(slice) ?? "#e3b44b";
         g2d.lineWidth = 1;
@@ -1605,7 +1588,7 @@ export function renderGraphView(ctx: GraphViewContext): () => void {
         g2d.stroke();
         g2d.fillStyle = "#f3ead2";
         g2d.fillText(slice, sx, sy + 0.5);
-        placed.push(box);
+        placed.push({ x0: box.x0 - 3, y0: box.y0 - 3, x1: box.x1 + 3, y1: box.y1 + 3 });
       }
     }
 
@@ -1639,6 +1622,8 @@ export function renderGraphView(ctx: GraphViewContext): () => void {
       } else if (cam.zoom < 0.95 && rec.entry.level > 1 && rec.degree < 10) {
         continue;
       }
+      // Dimmed nodes stay unlabeled so the highlighted ones can be read.
+      if (hasHighlight && !force && !isMatch && !inFocus) continue;
       labelCandidates.push({ idx: sn.idx, prio, force });
     }
     labelCandidates.sort((a, b) => b.prio - a.prio);
@@ -1657,10 +1642,15 @@ export function renderGraphView(ctx: GraphViewContext): () => void {
       if (sx < -40 || sx > width + 40 || sy < -20 || sy > height + 20) continue;
       const text = rec.entry.title.length > 34 ? `${rec.entry.title.slice(0, 33)}…` : rec.entry.title;
       const tw = g2d.measureText(text).width;
-      const lx = sx + sn.radius * cam.zoom + 6;
+      const gap = sn.radius * cam.zoom + 6;
+      // The label goes left of the node when the right side is cut off or taken.
       const ly = sy;
-      const box: Box = { x0: lx - 4, y0: ly - 9, x1: lx + tw + 5, y1: ly + 9 };
-      if (!cand.force && overlaps(placed, box)) continue;
+      const at = (x: number): Box => ({ x0: x - 4, y0: ly - 9, x1: x + tw + 5, y1: ly + 9 });
+      const right = at(sx + gap);
+      const left = at(sx - gap - tw);
+      const box = left.x0 > 0 && (right.x1 > width || (overlaps(placed, right) && !overlaps(placed, left))) ? left : right;
+      const lx = box.x0 + 4;
+      if (!cand.force && (overlaps(placed, box) || box.x1 > width || box.y1 > height - 52)) continue;
       placed.push(box);
       drawn++;
 

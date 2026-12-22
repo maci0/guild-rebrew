@@ -41,11 +41,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not started | start |  | Permission check | The action button was pressed. |  | `amt_CanUpgradeBuildingTier2` | `d2_StartZunftLevel2Action.c:30` |
-| 1 | Permission check | automatic | `can == 1` | City map picker | The player may use the action, so the map picker opens. |  | `d2_RunCityScrollMapDialog` `d2_RunZunftLevel2Dialog` | `d2_StartZunftLevel2Action.c:66` |
-| 2 | Permission check | automatic | `can == -1` | Not started | The check failed outright: the generic 'action failed' message is shown. |  | `d2_ShowModalMessageBox` | `d2_StartZunftLevel2Action.c:33` |
-| 3 | Permission check | automatic |  | Not started | Another blocker applies. d2_CheckActionBlocker(player, 5) shows the matching message. |  | `d2_CheckActionBlocker` | `d2_StartZunftLevel2Action.c:36` |
-| 4 | City map picker | picker-closed |  | Not started | Control returns to the caller. This entry point does not restore the HUD itself. |  |  | `d2_StartZunftLevel2Action.c:66` |
+| 0 | Not started | start |  | Permission check | The action button was pressed. |  | `amt_CanUpgradeBuildingTier2` | `d2_StartZunftLevel2Action.c:31` |
+| 1 | Permission check | automatic | `can == 1` | City map picker | The player may use the action, so the map picker opens. |  | `d2_RunCityScrollMapDialog` `d2_RunZunftLevel2Dialog` | `d2_StartZunftLevel2Action.c:84` |
+| 2 | Permission check | automatic | `can == -1` | Not started | The check failed outright: the generic 'action failed' message is shown. |  | `d2_ShowModalMessageBox` | `d2_StartZunftLevel2Action.c:34` |
+| 3 | Permission check | automatic |  | Not started | Another blocker applies. d2_CheckActionBlocker(player, 5) shows the matching message. |  | `d2_CheckActionBlocker` | `d2_StartZunftLevel2Action.c:37` |
+| 4 | City map picker | picker-closed |  | Not started | Control returns to the caller. This entry point does not restore the HUD itself. |  |  | `d2_StartZunftLevel2Action.c:84` |
 
 ## Events
 

@@ -48,16 +48,16 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | run |  | Who acts? | The office holder invokes the miracle privilege. | `effect = -1`<br>`ret = 0` |  | `gm_HandleWunder.c:66` |
-| 1 | Returned | run |  | Who acts? | The miracle privilege is invoked again. | `effect = -1`<br>`ret = 0` |  | `gm_HandleWunder.c:66` |
-| 2 | Who acts? | automatic | `kind != 6 && kind != 7 && x194 < 4` | Returned | An AI person with fewer than 4 points cannot afford the miracle; 0x20 tells the AI planner it failed. | `ret = 0x20`<br>returns `0x20` |  | `gm_HandleWunder.c:73` |
-| 3 | Who acts? | automatic | `kind != 6 && kind != 7` | Returned | An AI person pays 4 points and a random miracle effect is applied; 0x10 reports the action as carried out. | `x194 -= 4`<br>`effect = roll`<br>`ret = 0x10`<br>returns `0x10` | `cm_RequestModifyHealth` `gm_RandomMod` `gm_ApplyMiracleEffect` | `gm_HandleWunder.c:77` |
-| 4 | Who acts? | automatic | `kind == 6` | Miracle dialog open | The local player is shown the miracle dialog with its cost. |  | `d2_LoadForm` `d2_SetForm` `io_AppendText` | `gm_HandleWunder.c:34` |
-| 5 | Who acts? | automatic |  | Returned | For a remote human player (state 7) nothing happens on this machine. | `ret = 0`<br>returns `0` |  | `gm_HandleWunder.c:108` |
-| 6 | Miracle dialog open | click-ok | `blocker_ok` | Returned | The player confirms and can afford it: 4 points are spent, a random miracle happens and the dialog closes. | `x194 -= 4`<br>`effect = roll`<br>`ret = 1`<br>returns `1` | `d2_CheckActionBlocker` `cm_RequestModifyHealth` `gm_RandomMod` `gm_ApplyMiracleEffect` `d2_DestroyForm` | `gm_HandleWunder.c:93` |
-| 7 | Miracle dialog open | click-ok | `!blocker_ok` | Miracle dialog open | The player confirms with fewer than 4 points: message 0x74 says so and the dialog stays open. |  | `d2_CheckActionBlocker` `d2_ShowModalMessageBox` | `gm_HandleWunder.c:90` |
-| 8 | Miracle dialog open | click-cancel |  | Returned | The player cancels; no points are spent. | `ret = 0`<br>returns `0` | `d2_DestroyForm` | `gm_HandleWunder.c:97` |
-| 9 | Miracle dialog open | right-click |  | Returned | A right click dismisses the dialog without a miracle. | `ret = 0`<br>returns `0` | `d2_DestroyForm` | `gm_HandleWunder.c:101` |
+| 0 | Idle | run |  | Who acts? | The office holder invokes the miracle privilege. | `effect = -1`<br>`ret = 0` |  | `gm_HandleWunder.c:67` |
+| 1 | Returned | run |  | Who acts? | The miracle privilege is invoked again. | `effect = -1`<br>`ret = 0` |  | `gm_HandleWunder.c:67` |
+| 2 | Who acts? | automatic | `kind != 6 && kind != 7 && x194 < 4` | Returned | An AI person with fewer than 4 points cannot afford the miracle; 0x20 tells the AI planner it failed. | `ret = 0x20`<br>returns `0x20` |  | `gm_HandleWunder.c:74` |
+| 3 | Who acts? | automatic | `kind != 6 && kind != 7` | Returned | An AI person pays 4 points and a random miracle effect is applied; 0x10 reports the action as carried out. | `x194 -= 4`<br>`effect = roll`<br>`ret = 0x10`<br>returns `0x10` | `cm_RequestModifyHealth` `gm_RandomMod` `gm_ApplyMiracleEffect` | `gm_HandleWunder.c:78` |
+| 4 | Who acts? | automatic | `kind == 6` | Miracle dialog open | The local player is shown the miracle dialog with its cost. |  | `d2_LoadForm` `d2_SetForm` `io_AppendText` | `gm_HandleWunder.c:35` |
+| 5 | Who acts? | automatic |  | Returned | For a remote human player (state 7) nothing happens on this machine. | `ret = 0`<br>returns `0` |  | `gm_HandleWunder.c:109` |
+| 6 | Miracle dialog open | click-ok | `blocker_ok` | Returned | The player confirms and can afford it: 4 points are spent, a random miracle happens and the dialog closes. | `x194 -= 4`<br>`effect = roll`<br>`ret = 1`<br>returns `1` | `d2_CheckActionBlocker` `cm_RequestModifyHealth` `gm_RandomMod` `gm_ApplyMiracleEffect` `d2_DestroyForm` | `gm_HandleWunder.c:94` |
+| 7 | Miracle dialog open | click-ok | `!blocker_ok` | Miracle dialog open | The player confirms with fewer than 4 points: message 0x74 says so and the dialog stays open. |  | `d2_CheckActionBlocker` `d2_ShowModalMessageBox` | `gm_HandleWunder.c:91` |
+| 8 | Miracle dialog open | click-cancel |  | Returned | The player cancels; no points are spent. | `ret = 0`<br>returns `0` | `d2_DestroyForm` | `gm_HandleWunder.c:98` |
+| 9 | Miracle dialog open | right-click |  | Returned | A right click dismisses the dialog without a miracle. | `ret = 0`<br>returns `0` | `d2_DestroyForm` | `gm_HandleWunder.c:102` |
 
 ## Events
 

@@ -42,11 +42,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 Pending | tick | `!target_ok` | Freed | The target is gone, homeless, or not disliked enough by the building's dynasty, so nothing is taken and the record is released. |  | `gm_LookupEntityRecordById` `gm_GetEntityRelation` `he_FreeAction` | `he_RunFriedhofStealAction.c:48` |
-| 1 | 0 Pending | tick | `target_ok && item_found` | Freed | One random item disappears from the storage of the target's home building, and the acting dynasty is told. cm_SendSellObjekt(-1, storage id, item, 1, town, 0), text 0x414b (argument order depends on main_GetLanguage), quickjump message kind 0x5f2 with tag "_NACHRICHTEN_FRIEDHOF_06", then he_FreeAction (line 112). | `stolen = 1` | `gm_QueryEntities` `gm_NextEntityQueryMatch` `gm_RandomMod` `gm_GetSeasonPrice` `cm_SendSellObjekt` `io_FormatTextBuffer` `he_MessageBoxQuickjump` `he_FreeAction` | `he_RunFriedhofStealAction.c:69` |
-| 2 | 0 Pending | tick | `target_ok && !item_found` | Freed | The building has no storage object or it is empty, so nothing is taken and the record is released. |  | `gm_QueryEntities` `he_FreeAction` | `he_RunFriedhofStealAction.c:112` |
-| 3 | -1 / -2 Cancelled | tick |  | Freed | The cancelled action is released on its next call; nothing else happens. |  | `he_FreeAction` | `he_RunFriedhofStealAction.c:38` |
-| 4 | 0 Pending | cancel |  | -1 / -2 Cancelled | Code outside this handler cancels the action by writing -1 or -2 to action_state. |  |  | `he_RunFriedhofStealAction.c:36` |
+| 0 | 0 Pending | tick | `!target_ok` | Freed | The target is gone, homeless, or not disliked enough by the building's dynasty, so nothing is taken and the record is released. |  | `gm_LookupEntityRecordById` `gm_GetEntityRelation` `he_FreeAction` | `he_RunFriedhofStealAction.c:49` |
+| 1 | 0 Pending | tick | `target_ok && item_found` | Freed | One random item disappears from the storage of the target's home building, and the acting dynasty is told. cm_SendSellObjekt(-1, storage id, item, 1, town, 0), text 0x414b (argument order depends on main_GetLanguage), quickjump message kind 0x5f2 with tag "_NACHRICHTEN_FRIEDHOF_06", then he_FreeAction (line 112). | `stolen = 1` | `gm_QueryEntities` `gm_NextEntityQueryMatch` `gm_RandomMod` `gm_GetSeasonPrice` `cm_SendSellObjekt` `io_FormatTextBuffer` `he_MessageBoxQuickjump` `he_FreeAction` | `he_RunFriedhofStealAction.c:70` |
+| 2 | 0 Pending | tick | `target_ok && !item_found` | Freed | The building has no storage object or it is empty, so nothing is taken and the record is released. |  | `gm_QueryEntities` `he_FreeAction` | `he_RunFriedhofStealAction.c:113` |
+| 3 | -1 / -2 Cancelled | tick |  | Freed | The cancelled action is released on its next call; nothing else happens. |  | `he_FreeAction` | `he_RunFriedhofStealAction.c:39` |
+| 4 | 0 Pending | cancel |  | -1 / -2 Cancelled | Code outside this handler cancels the action by writing -1 or -2 to action_state. |  |  | `he_RunFriedhofStealAction.c:37` |
 
 ## Events
 
@@ -73,5 +73,5 @@ stateDiagram-v2
 ## Notes
 
 - GOLD 0x00573290, GOLDTL 0x0057b7a0 and GOLDDETL 0x00561600 are RELOC with the same size.
-- he_StartFriedhofStealAction copies the 14-byte time at +0x44 to +0x52 (he_StartFriedhofStealAction.c:7). The handler pair is registered in he_RegisterFriedhofHandlers.c:53.
+- he_StartFriedhofStealAction copies the 14-byte time at +0x44 to +0x52 (he_StartFriedhofStealAction.c:7). The handler pair is registered in he_RegisterFriedhofHandlers.c:54.
 - The writer of -1 / -2 is outside this function.

@@ -46,13 +46,13 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | run |  | Enough buildings | The owners of the two building classes are collected as candidates. | `office = 0`<br>`other_emptied = 0` | `gm_StartFilteredEntitySearch` `gm_FindNextFilteredEntity` | `aemter.c:3664` |
-| 1 | Enough buildings | automatic | `found < 3 \|\| candidates == 0` | Done | Fewer than three such buildings or no fitting owner: the seats are left as they are. |  |  | `aemter.c:3718` |
-| 2 | Enough buildings | automatic |  | Pick by wealth | Enough candidates exist. Their wealth is compared. |  | `gm_CalcPersonWealth` | `aemter.c:3752` |
-| 3 | Pick by wealth | automatic | `!richer` | Done | Nobody is richer than the current holder, so nothing changes. |  |  | `aemter.c:3760` |
-| 4 | Pick by wealth | automatic | `has_holder && same_class` | Done | Same class: the candidate gets the office of his class. The messages name the old holder's office byte. | `office = best_low_class ? 0x1c : 0x1d` | `amt_NotifyOfficeLost` `amt_NotifyOfficeAppointed` `amt_SendOfficeCommand` | `aemter.c:3764` |
-| 5 | Pick by wealth | automatic | `has_holder` | Done | Other class: the candidate gets the office of his class and the other office is emptied. | `office = best_low_class ? 0x1c : 0x1d`<br>`other_emptied = 1` | `amt_SendOfficeCommand` `amt_NotifyOfficeLost` `amt_NotifyOfficeAppointed` | `aemter.c:3776` |
-| 6 | Pick by wealth | automatic |  | Done | Both seats were empty. The richest candidate takes the seat of his class and players are told. | `office = best_low_class ? 0x1c : 0x1d` | `amt_SendOfficeCommand` `amt_NotifyOfficeAppointed` | `aemter.c:3791` |
+| 0 | Idle | run |  | Enough buildings | The owners of the two building classes are collected as candidates. | `office = 0`<br>`other_emptied = 0` | `gm_StartFilteredEntitySearch` `gm_FindNextFilteredEntity` | `aemter.c:3727` |
+| 1 | Enough buildings | automatic | `found < 3 \|\| candidates == 0` | Done | Fewer than three such buildings or no fitting owner: the seats are left as they are. |  |  | `aemter.c:3781` |
+| 2 | Enough buildings | automatic |  | Pick by wealth | Enough candidates exist. Their wealth is compared. |  | `gm_CalcPersonWealth` | `aemter.c:3815` |
+| 3 | Pick by wealth | automatic | `!richer` | Done | Nobody is richer than the current holder, so nothing changes. |  |  | `aemter.c:3823` |
+| 4 | Pick by wealth | automatic | `has_holder && same_class` | Done | Same class: the candidate gets the office of his class. The messages name the old holder's office byte. | `office = best_low_class ? 0x1c : 0x1d` | `amt_NotifyOfficeLost` `amt_NotifyOfficeAppointed` `amt_SendOfficeCommand` | `aemter.c:3827` |
+| 5 | Pick by wealth | automatic | `has_holder` | Done | Other class: the candidate gets the office of his class and the other office is emptied. | `office = best_low_class ? 0x1c : 0x1d`<br>`other_emptied = 1` | `amt_SendOfficeCommand` `amt_NotifyOfficeLost` `amt_NotifyOfficeAppointed` | `aemter.c:3839` |
+| 6 | Pick by wealth | automatic |  | Done | Both seats were empty. The richest candidate takes the seat of his class and players are told. | `office = best_low_class ? 0x1c : 0x1d` | `amt_SendOfficeCommand` `amt_NotifyOfficeAppointed` | `aemter.c:3854` |
 
 ## Events
 
@@ -81,6 +81,6 @@ stateDiagram-v2
 
 ## Notes
 
-- The current holder is the holder of 0x1c when that slot is held, otherwise the holder of 0x1d (aemter.c:3743). When the chosen id has no record the seats count as empty.
+- The current holder is the holder of 0x1c when that slot is held, otherwise the holder of 0x1d (aemter.c:3806). When the chosen id has no record the seats count as empty.
 - The commands are status 1 system commands and are not waited for.
 - In the same class branch the candidate's office slot is chosen by the candidate's profession, while the notification texts use the old holder's +0x169 byte.

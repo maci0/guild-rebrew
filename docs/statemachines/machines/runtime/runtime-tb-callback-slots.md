@@ -52,22 +52,22 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Empty | open |  | Registered | First entry whose function is 0. Period stored, pause flag cleared. | `ret = 1` |  | `tb_OpenFunction.c:18` |
-| 1 | Registered | open | `table_full` | Registered | With no empty entry the search index ends at 32, the error test i > 32 is false and entry 31 is overwritten. | `ret = 1` |  | `tb_OpenFunction.c:17` |
-| 2 | Registered, paused | open | `table_full` | Registered | Same overflow case for a paused entry: the new routine replaces it and runs unpaused. | `ret = 1` |  | `tb_OpenFunction.c:20` |
-| 3 | Registered | close |  | Empty | Only the function pointer is cleared. | `ret = 1` |  | `tb_CloseFunction.c:13` |
-| 4 | Registered, paused | close |  | Empty | A paused routine is removed from the table. | `ret = 1` |  | `tb_CloseFunction.c:13` |
-| 5 | Empty | close |  | Empty | The routine to stop was not registered, so nothing changes. | `ret = 0` |  | `tb_CloseFunction.c:17` |
-| 6 | Registered | pause |  | Registered, paused | The owner suspends its routine without giving up the table entry. | `ret = 1` |  | `tb_SetCallbackPaused.c:12` |
-| 7 | Registered, paused | resume |  | Registered | The owner lets its routine run again. | `ret = 1` |  | `tb_SetCallbackPaused.c:12` |
-| 8 | Registered, paused | pause |  | Registered, paused | Pausing a routine that is already paused stores the flag again and reports success. | `ret = 1` |  | `tb_SetCallbackPaused.c:12` |
-| 9 | Registered | resume |  | Registered | Resuming a routine that is not paused stores the flag again and reports success. | `ret = 1` |  | `tb_SetCallbackPaused.c:12` |
-| 10 | Empty | pause |  | Empty | The routine is not registered, so nothing is paused and the call returns 0. | `ret = 0` |  | `tb_SetCallbackPaused.c:16` |
-| 11 | Empty | resume |  | Empty | The routine is not registered, so nothing is resumed and the call returns 0. | `ret = 0` |  | `tb_SetCallbackPaused.c:16` |
-| 12 | Registered | tick | `(game_ticks % period) == 0` | Registered | The game tick is a multiple of the routine's period, so the routine runs now. | `called = 1` |  | `tb_TimerCallback.c:50` |
-| 13 | Registered | tick |  | Registered | Not this routine's turn: the game tick is not a multiple of its period. | `called = 0` |  | `tb_TimerCallback.c:48` |
-| 14 | Registered, paused | tick |  | Registered, paused | A paused routine is skipped on every tick. | `called = 0` |  | `tb_TimerCallback.c:49` |
-| 15 | Empty | tick |  | Empty | An unused entry is skipped on every tick. | `called = 0` |  | `tb_TimerCallback.c:48` |
+| 0 | Empty | open |  | Registered | First entry whose function is 0. Period stored, pause flag cleared. | `ret = 1` |  | `tb_OpenFunction.c:19` |
+| 1 | Registered | open | `table_full` | Registered | With no empty entry the search index ends at 32, the error test i > 32 is false and entry 31 is overwritten. | `ret = 1` |  | `tb_OpenFunction.c:18` |
+| 2 | Registered, paused | open | `table_full` | Registered | Same overflow case for a paused entry: the new routine replaces it and runs unpaused. | `ret = 1` |  | `tb_OpenFunction.c:21` |
+| 3 | Registered | close |  | Empty | Only the function pointer is cleared. | `ret = 1` |  | `tb_CloseFunction.c:14` |
+| 4 | Registered, paused | close |  | Empty | A paused routine is removed from the table. | `ret = 1` |  | `tb_CloseFunction.c:14` |
+| 5 | Empty | close |  | Empty | The routine to stop was not registered, so nothing changes. | `ret = 0` |  | `tb_CloseFunction.c:18` |
+| 6 | Registered | pause |  | Registered, paused | The owner suspends its routine without giving up the table entry. | `ret = 1` |  | `tb_SetCallbackPaused.c:13` |
+| 7 | Registered, paused | resume |  | Registered | The owner lets its routine run again. | `ret = 1` |  | `tb_SetCallbackPaused.c:13` |
+| 8 | Registered, paused | pause |  | Registered, paused | Pausing a routine that is already paused stores the flag again and reports success. | `ret = 1` |  | `tb_SetCallbackPaused.c:13` |
+| 9 | Registered | resume |  | Registered | Resuming a routine that is not paused stores the flag again and reports success. | `ret = 1` |  | `tb_SetCallbackPaused.c:13` |
+| 10 | Empty | pause |  | Empty | The routine is not registered, so nothing is paused and the call returns 0. | `ret = 0` |  | `tb_SetCallbackPaused.c:17` |
+| 11 | Empty | resume |  | Empty | The routine is not registered, so nothing is resumed and the call returns 0. | `ret = 0` |  | `tb_SetCallbackPaused.c:17` |
+| 12 | Registered | tick | `(game_ticks % period) == 0` | Registered | The game tick is a multiple of the routine's period, so the routine runs now. | `called = 1` |  | `tb_TimerCallback.c:51` |
+| 13 | Registered | tick |  | Registered | Not this routine's turn: the game tick is not a multiple of its period. | `called = 0` |  | `tb_TimerCallback.c:49` |
+| 14 | Registered, paused | tick |  | Registered, paused | A paused routine is skipped on every tick. | `called = 0` |  | `tb_TimerCallback.c:50` |
+| 15 | Empty | tick |  | Empty | An unused entry is skipped on every tick. | `called = 0` |  | `tb_TimerCallback.c:49` |
 
 ## Events
 
@@ -101,7 +101,7 @@ stateDiagram-v2
 
 ## Notes
 
-- The message "tb_OpenFunction: Too many TimeBaseProcs" cannot be reached: the loop stops at i == 32 and the test is i > 32 (tb_OpenFunction.c:11 to tb_OpenFunction.c:13).
+- The message "tb_OpenFunction: Too many TimeBaseProcs" cannot be reached: the loop stops at i == 32 and the test is i > 32 (tb_OpenFunction.c:12 to tb_OpenFunction.c:14).
 - tb_CloseFunction leaves the pause flag as it is. tb_OpenFunction clears it when the entry is reused.
 - tb_OpenFunction.c carries only a GOLDDETL address annotation. functions.tsv lists the GOLDTL copy at 0x0042de90 with status RELOC.
 - tb_CloseFunction.c and tb_SetCallbackPaused.c live under DieGildeAddOn/game and are used here because they write the same table.

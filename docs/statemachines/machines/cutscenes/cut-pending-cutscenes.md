@@ -44,11 +44,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Normal play | round-update |  | Choosing the next one | The round ends and waiting events are looked for. |  | `cut_FindLowestIdFlaggedCutscene` | `cut_RunPendingCutscenes.c:24` |
-| 1 | Choosing the next one | automatic | `pending <= 0` | Queue empty | Nothing is left to show. |  | `cm_BeginPacketFieldDelta` `cm_AppendCommandSyncField` `cm_SendSetAttribute` | `cut_RunPendingCutscenes.c:35` |
-| 2 | Choosing the next one | automatic | `takes_part` | Playing | The player takes part in this event, so it is shown. |  | `cut_IsParticipant` `cut_ExecuteCutscene` | `cut_RunPendingCutscenes.c:26` |
-| 3 | Choosing the next one | automatic |  | Choosing the next one | The event concerns somebody else and is deleted unseen. | `pending = pending - 1` | `cut_IsParticipant` `cut_FreeCutscene` `cut_FindLowestIdFlaggedCutscene` | `cut_RunPendingCutscenes.c:32` |
-| 4 | Playing | played |  | Choosing the next one | The event is over, its entry is released and the next one follows. | `shown = 1`<br>`pending = pending - 1` | `cut_FreeCutscene` `cut_FindLowestIdFlaggedCutscene` | `cut_RunPendingCutscenes.c:30` |
+| 0 | Normal play | round-update |  | Choosing the next one | The round ends and waiting events are looked for. |  | `cut_FindLowestIdFlaggedCutscene` | `cut_RunPendingCutscenes.c:25` |
+| 1 | Choosing the next one | automatic | `pending <= 0` | Queue empty | Nothing is left to show. |  | `cm_BeginPacketFieldDelta` `cm_AppendCommandSyncField` `cm_SendSetAttribute` | `cut_RunPendingCutscenes.c:36` |
+| 2 | Choosing the next one | automatic | `takes_part` | Playing | The player takes part in this event, so it is shown. |  | `cut_IsParticipant` `cut_ExecuteCutscene` | `cut_RunPendingCutscenes.c:27` |
+| 3 | Choosing the next one | automatic |  | Choosing the next one | The event concerns somebody else and is deleted unseen. | `pending = pending - 1` | `cut_IsParticipant` `cut_FreeCutscene` `cut_FindLowestIdFlaggedCutscene` | `cut_RunPendingCutscenes.c:33` |
+| 4 | Playing | played |  | Choosing the next one | The event is over, its entry is released and the next one follows. | `shown = 1`<br>`pending = pending - 1` | `cut_FreeCutscene` `cut_FindLowestIdFlaggedCutscene` | `cut_RunPendingCutscenes.c:31` |
 
 ## Events
 

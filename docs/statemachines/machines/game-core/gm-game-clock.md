@@ -46,7 +46,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | add |  | Carry time units | Time moves on. Sixty seconds make a minute, sixty minutes an hour, and every 24 hours start the next round, which is also the next year on the calendar. | `minute = minute + (s + second) / 60`<br>`second = (s + second) % 60`<br>`hour = hour + (m + minute) / 60`<br>`minute = (m + minute) % 60`<br>`hour = hour + h`<br>`day = day + (hour >= 24 ? hour / 24 : 0)`<br>`hour = hour >= 24 ? hour % 24 : hour`<br>`borrow = hour < 0 ? (0 - 1 - hour) / 24 + 1 : 0`<br>`day = day - borrow`<br>`hour = hour + borrow * 24`<br>`year = day + 0x578` |  | `sim.c:1174` |
+| 0 | any state | add |  | Carry time units | Time moves on. Sixty seconds make a minute, sixty minutes an hour, and every 24 hours start the next round, which is also the next year on the calendar. | `minute = minute + (s + second) / 60`<br>`second = (s + second) % 60`<br>`hour = hour + (m + minute) / 60`<br>`minute = (m + minute) % 60`<br>`hour = hour + h`<br>`day = day + (hour >= 24 ? hour / 24 : 0)`<br>`hour = hour >= 24 ? hour % 24 : hour`<br>`borrow = hour < 0 ? (0 - 1 - hour) / 24 + 1 : 0`<br>`day = day - borrow`<br>`hour = hour + borrow * 24`<br>`year = day + 0x578` |  | `sim.c:1293` |
 | 1 | Carry time units | automatic | `day % 4 == 0` | Season 0 (month 1) | The round counter is a multiple of four. |  |  | `spiel.c:254` |
 | 2 | Carry time units | automatic | `day % 4 == 1` | Season 1 (month 4) | The round counter is one past a multiple of four, the second quarter of the cycle. |  |  | `spiel.c:254` |
 | 3 | Carry time units | automatic | `day % 4 == 2` | Season 2 (month 7) | The round counter is two past a multiple of four, the third quarter of the cycle. |  |  | `spiel.c:254` |
@@ -84,8 +84,8 @@ stateDiagram-v2
 
 ## Notes
 
-- The clients use gm_AddTime with two while loops (sim.c:1181..1188). SERVER divides once and loops over the carry (sim.c:1144..1157), SERVERDE uses a loop for the carry and one division for the borrow (sim.c:1126..1135). All three give the same result.
+- The clients use gm_AddTime with two while loops (sim.c:1300..1307). SERVER divides once and loops over the carry (sim.c:1262..1275), SERVERDE uses a loop for the carry and one division for the borrow (sim.c:1244..1253). All three give the same result.
 - Seconds and minutes are assumed non-negative by the code: the C remainder of a negative sum stays negative.
 - gm_GetSeason and gm_PackGameTime in spiel.c (lines 217 and 252) are compiled for the servers only. The clients link their own copies from gm_GetSeason.c (GOLDTL 0x00500e20) and gm_PackGameTime.c (GOLDTL 0x00500d60), both EXACT in all three client editions; their bodies are statement for statement the same as the server ones (year % 4, and year + 0x578 with month season * 3 + 1).
-- gm_DaytimeMinutesBetween (spiel.c:6626) counts only the minutes between 06:00 and 23:00 of each round: 360 and 1380 are the clamps and 1020 is one full day. This is the working day used for durations.
-- Buildings of prototype 4 to 7 store a copy of the clock block when they are created (spiel.c:3221).
+- gm_DaytimeMinutesBetween (spiel.c:6856) counts only the minutes between 06:00 and 23:00 of each round: 360 and 1380 are the clamps and 1020 is one full day. This is the working day used for durations.
+- Buildings of prototype 4 to 7 store a copy of the clock block when they are created (spiel.c:3263).

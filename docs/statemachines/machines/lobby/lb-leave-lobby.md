@@ -54,8 +54,8 @@ stateDiagram-v2
 | 1 | Validate | automatic | `in_game_or_leaving` | Refused | The sender is in no state to make lobby requests: it has not joined yet or the game already runs. The server logs 'invalid client state' and answers with a refusal (packet type 2). | `reply = 2` |  | `lobbycommands.c:271` |
 | 2 | Validate | automatic |  | Marked and announced | The leave is accepted. The broadcast names the leaver and says whether the host is gone (lobbycommands.c:277-292). | `host_left = is_host`<br>`reply = 1` | `srv_PutConnSCommand` | `lobbycommands.c:275` |
 | 3 | Refused | return |  | Idle | The server is done with this lobby request and returns to reading the player's socket. |  |  | `lobbycommands.c:273` |
-| 4 | Marked and announced | loop | `!is_host` | Connection closed | The lobby loop closes the guest's connection. |  | `cm_ClosePlayerConnection` | `server.c:379` |
-| 5 | Marked and announced | loop | `is_host` | Session ended | The lobby loop sees that the host asked to leave and ends the whole session. |  |  | `server.c:374` |
+| 4 | Marked and announced | loop | `!is_host` | Connection closed | The lobby loop closes the guest's connection. |  | `cm_ClosePlayerConnection` | `server.c:378` |
+| 5 | Marked and announced | loop | `is_host` | Session ended | The lobby loop sees that the host asked to leave and ends the whole session. |  |  | `server.c:373` |
 
 ## Events
 
@@ -84,6 +84,6 @@ stateDiagram-v2
 
 ## Notes
 
-- The function name lb_BroadcastStateChange is inherited. The declared signature has three parameters but the dispatcher calls it with two (lobbycommands.c:263 and lobbycommands.c:537).
-- On the client, d3_ApplyLobbySceneUpdate case 3 removes the entry and sets g_9baa08 when the host left (d3_ApplyLobbySceneUpdate.c:60-68). Nothing reads g_9baa08: in GOLDTL the only instructions that name 0x9baa08 are the clear in d3_InitSceneState (0x004ce138) and this store (0x004ce4e4). The scene state block at 0x9baa00 is also handed out by d3_GetSceneState (0x004ce1c0), whose one caller d2_RunNetLobbySetup (0x00592744) keeps it in tp_d3_SceneState (0x779ce4); the readers of that pointer (0x00592f0e, 0x00592f65, d2_RunPlayerEditorDialog 0x00593b31) use only +4. The host-left flag is therefore never acted on.
+- The function name lb_BroadcastStateChange is inherited. The declared signature has three parameters but the dispatcher calls it with two (lobbycommands.c:263 and lobbycommands.c:538).
+- On the client, d3_ApplyLobbySceneUpdate case 3 removes the entry and sets g_9baa08 when the host left (d3_ApplyLobbySceneUpdate.c:61-69). Nothing reads g_9baa08: in GOLDTL the only instructions that name 0x9baa08 are the clear in d3_InitSceneState (0x004ce138) and this store (0x004ce4e4). The scene state block at 0x9baa00 is also handed out by d3_GetSceneState (0x004ce1c0), whose one caller d2_RunNetLobbySetup (0x00592744) keeps it in tp_d3_SceneState (0x779ce4); the readers of that pointer (0x00592f0e, 0x00592f65, d2_RunPlayerEditorDialog 0x00593b31) use only +4. The host-left flag is therefore never acted on.
 - Setting flag 0x2000 also makes any later lobby request from this slot fail the state test.

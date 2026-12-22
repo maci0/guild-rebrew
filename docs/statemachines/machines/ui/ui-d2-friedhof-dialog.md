@@ -46,12 +46,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not open | open |  | Question shown | A grave slot was picked and must be confirmed. | `ret = 0` | `d2_LoadForm` `d2_InitWindowBounds` | `d2_RunFriedhofDialog.c:41` |
-| 1 | Question shown | click-ok | `!is_owner && !can_pay` | Question shown | The player cannot pay the 16000, so nothing happens. |  | `gm_CheckEntityStock` | `d2_RunFriedhofDialog.c:64` |
-| 2 | Question shown | click-ok | `server_ok` | Returned 1 | The server accepted the move. | `ret = 1` | `gv_SendMoveSlotEntry` `cm_GetCommandStatus` `main_RunFrameLoop` | `d2_RunFriedhofDialog.c:86` |
-| 3 | Question shown | click-ok |  | Question shown | The server rejected the move (status 2); text 0x411b tells the player and the question stays. |  | `gv_SendMoveSlotEntry` `io_FormatTextBuffer` `d2_ShowModalMessageBox` | `d2_RunFriedhofDialog.c:82` |
-| 4 | Question shown | click-cancel |  | Returned 0 | The player presses the cancel button. |  |  | `d2_RunFriedhofDialog.c:91` |
-| 5 | Question shown | right-click |  | Returned 0 | The player right clicks, which dismisses the dialog. |  |  | `d2_RunFriedhofDialog.c:59` |
+| 0 | Not open | open |  | Question shown | A grave slot was picked and must be confirmed. | `ret = 0` | `d2_LoadForm` `d2_InitWindowBounds` | `d2_RunFriedhofDialog.c:42` |
+| 1 | Question shown | click-ok | `!is_owner && !can_pay` | Question shown | The player cannot pay the 16000, so nothing happens. |  | `gm_CheckEntityStock` | `d2_RunFriedhofDialog.c:65` |
+| 2 | Question shown | click-ok | `server_ok` | Returned 1 | The server accepted the move. | `ret = 1` | `gv_SendMoveSlotEntry` `cm_GetCommandStatus` `main_RunFrameLoop` | `d2_RunFriedhofDialog.c:87` |
+| 3 | Question shown | click-ok |  | Question shown | The server rejected the move (status 2); text 0x411b tells the player and the question stays. |  | `gv_SendMoveSlotEntry` `io_FormatTextBuffer` `d2_ShowModalMessageBox` | `d2_RunFriedhofDialog.c:83` |
+| 4 | Question shown | click-cancel |  | Returned 0 | The player presses the cancel button. |  |  | `d2_RunFriedhofDialog.c:92` |
+| 5 | Question shown | right-click |  | Returned 0 | The player right clicks, which dismisses the dialog. |  |  | `d2_RunFriedhofDialog.c:60` |
 
 ## Events
 

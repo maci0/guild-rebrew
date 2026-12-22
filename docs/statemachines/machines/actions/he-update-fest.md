@@ -47,13 +47,13 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Created | start | `hold` | 0 Party scheduled | The Fest (dinner party) is on hold when it is created, so no date is set and no guest is invited. Only action_state = 0 is written. |  |  | `he_StartFest.c:30` |
-| 1 | Created | start |  | 0 Party scheduled | The party is set for the next day at 20:00 and the guests are invited. Due time is now plus 24 hours, +0x56 = 0x14, +0x58 = 0. Invitations go out when send_invites, then cm_SendSetHE(0). |  | `gm_AddTime` `cm_SendCopyEntityData` `cm_SendSetHE` | `he_StartFest.c:56` |
-| 2 | 0 Party scheduled | step | `hold` | 0 Party scheduled | The record is on hold (flag 4 at +0x78), so the handler leaves it untouched this call. |  |  | `he_UpdateFest.c:112` |
-| 3 | 0 Party scheduled | step | `room_missing` | -1 / -2 End requested | The host's home has no room object for the party (object 0x17), so it does not take place. Due now, cm_SendSetHE(-1). |  | `cm_SendSetHE` | `he_UpdateFest.c:119` |
-| 4 | 0 Party scheduled | step |  | -1 / -2 End requested | Builds the party from the room object 0x17 (or from the record's own guest ids) and resolves it. If the result is 0 and the host is a player (type 6 or 7) a summary message 0x1787 with one line per guest is posted. Then cm_SendSetHE(-1). | `resolved = 1` | `gm_ResolveDinnerParty` `he_PostEntityMessage` `cm_SendSetHE` | `he_UpdateFest.c:188` |
-| 5 | -1 / -2 End requested | step |  | Freed | The party is over (or was cancelled) and its record is removed. |  | `he_FreeAction` | `he_UpdateFest.c:108` |
-| 6 | any state | cancel |  | -1 / -2 End requested | Another part of the game cancels the action (the record owner died, the building is gone or the player aborted). The handler sees -1 or -2 on its next call. |  |  | `he_UpdateFest.c:107` |
+| 0 | Created | start | `hold` | 0 Party scheduled | The Fest (dinner party) is on hold when it is created, so no date is set and no guest is invited. Only action_state = 0 is written. |  |  | `he_StartFest.c:32` |
+| 1 | Created | start |  | 0 Party scheduled | The party is set for the next day at 20:00 and the guests are invited. Due time is now plus 24 hours, +0x56 = 0x14, +0x58 = 0. Invitations go out when send_invites, then cm_SendSetHE(0). |  | `gm_AddTime` `cm_SendCopyEntityData` `cm_SendSetHE` | `he_StartFest.c:58` |
+| 2 | 0 Party scheduled | step | `hold` | 0 Party scheduled | The record is on hold (flag 4 at +0x78), so the handler leaves it untouched this call. |  |  | `he_UpdateFest.c:113` |
+| 3 | 0 Party scheduled | step | `room_missing` | -1 / -2 End requested | The host's home has no room object for the party (object 0x17), so it does not take place. Due now, cm_SendSetHE(-1). |  | `cm_SendSetHE` | `he_UpdateFest.c:120` |
+| 4 | 0 Party scheduled | step |  | -1 / -2 End requested | Builds the party from the room object 0x17 (or from the record's own guest ids) and resolves it. If the result is 0 and the host is a player (type 6 or 7) a summary message 0x1787 with one line per guest is posted. Then cm_SendSetHE(-1). | `resolved = 1` | `gm_ResolveDinnerParty` `he_PostEntityMessage` `cm_SendSetHE` | `he_UpdateFest.c:207` |
+| 5 | -1 / -2 End requested | step |  | Freed | The party is over (or was cancelled) and its record is removed. |  | `he_FreeAction` | `he_UpdateFest.c:109` |
+| 6 | any state | cancel |  | -1 / -2 End requested | Another part of the game cancels the action (the record owner died, the building is gone or the player aborted). The handler sees -1 or -2 on its next call. |  |  | `he_UpdateFest.c:108` |
 
 ## Events
 
@@ -84,4 +84,4 @@ stateDiagram-v2
 - he_UpdateFest also has a case 1 (line 190) that only sends cm_SendSetHE(-1). No code in the two source files sets action_state to 1, so the state is left out.
 - In the branch where the room object is missing (g == 0, line 165) the C reads g->ids[i]; this matches the recompiled bytes and is kept as is.
 - The source file carries an ADDRESS annotation for GOLDDETL only; functions.tsv lists GOLDTL 0x0054b940 as RELOC.
-- Registered in he_RegisterEventHandlers.c:119 as kind 55.
+- Registered in he_RegisterEventHandlers.c:120 as kind 55.

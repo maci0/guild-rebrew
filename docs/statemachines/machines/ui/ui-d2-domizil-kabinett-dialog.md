@@ -42,11 +42,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not open | open |  | Question shown | The player clicked something in the room while the cabinet was busy. | `cleared = 0` | `d2_LoadForm` `d2_InitWindowBounds` | `d2_RunDomizilKabinettDialog.c:42` |
-| 1 | Question shown | click-ok | `can_pay` | Closed | The player pays the cost and the pending cabinet entry is removed. The dialog waits for the server before closing. | `cleared = 1` | `d2_CheckActionBlocker` `gm_ModifyHealth` `cm_RequestChangeAttribute` | `d2_RunDomizilKabinettDialog.c:60` |
-| 2 | Question shown | click-ok |  | Question shown | The player cannot pay the cost, so the question stays. |  |  | `d2_RunDomizilKabinettDialog.c:60` |
-| 3 | Question shown | click-cancel |  | Closed | The player presses the cancel button. |  |  | `d2_RunDomizilKabinettDialog.c:76` |
-| 4 | Question shown | right-click |  | Closed | The player right clicks, which dismisses the dialog. |  |  | `d2_RunDomizilKabinettDialog.c:55` |
+| 0 | Not open | open |  | Question shown | The player clicked something in the room while the cabinet was busy. | `cleared = 0` | `d2_LoadForm` `d2_InitWindowBounds` | `d2_RunDomizilKabinettDialog.c:43` |
+| 1 | Question shown | click-ok | `can_pay` | Closed | The player pays the cost and the pending cabinet entry is removed. The dialog waits for the server before closing. | `cleared = 1` | `d2_CheckActionBlocker` `gm_ModifyHealth` `cm_RequestChangeAttribute` | `d2_RunDomizilKabinettDialog.c:61` |
+| 2 | Question shown | click-ok |  | Question shown | The player cannot pay the cost, so the question stays. |  |  | `d2_RunDomizilKabinettDialog.c:61` |
+| 3 | Question shown | click-cancel |  | Closed | The player presses the cancel button. |  |  | `d2_RunDomizilKabinettDialog.c:77` |
+| 4 | Question shown | right-click |  | Closed | The player right clicks, which dismisses the dialog. |  |  | `d2_RunDomizilKabinettDialog.c:56` |
 
 ## Events
 

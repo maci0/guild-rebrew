@@ -48,14 +48,14 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not evaluated | start |  | busy == 0? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartApsSparen.c:20` |
-| 1 | Rejected (returns 0) | start |  | busy == 0? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartApsSparen.c:20` |
-| 2 | Selected (returns 0x1a or sub-method id) | start |  | busy == 0? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartApsSparen.c:20` |
-| 3 | busy == 0? | automatic | `busy != 0` | Rejected (returns 0) | The callback was asked on behalf of another method (non-zero request code), which it does not serve. | returns `0` |  | `ai_StartApsSparen.c:29` |
-| 4 | busy == 0? | automatic |  | Sub-method result | This test is passed and the evaluation moves on to the next question. |  | `ai_SelectBestMethod` | `ai_StartApsSparen.c:37` |
-| 5 | Sub-method result | automatic | `sub_ret == 0` | Selected (returns 0x1a or sub-method id) | No other method wants the points, so the actor simply saves them. | `ret = 0x1a`<br>returns `0x1a` |  | `ai_StartApsSparen.c:54` |
-| 6 | Sub-method result | automatic | `costs_type0` | Selected (returns 0x1a or sub-method id) | The best other method has a negative effect of type 0 in effects[] or other_effects[], so the actor saves instead of spending on it. The output records are left as the caller passed them. | `ret = 0x1a`<br>returns `0x1a` |  | `ai_StartApsSparen.c:42` |
-| 7 | Sub-method result | automatic |  | Selected (returns 0x1a or sub-method id) | out1, out2 take the sub-method records. | `ret = sub_ret` |  | `ai_StartApsSparen.c:52` |
+| 0 | Not evaluated | start |  | busy == 0? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartApsSparen.c:21` |
+| 1 | Rejected (returns 0) | start |  | busy == 0? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartApsSparen.c:21` |
+| 2 | Selected (returns 0x1a or sub-method id) | start |  | busy == 0? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartApsSparen.c:21` |
+| 3 | busy == 0? | automatic | `busy != 0` | Rejected (returns 0) | The callback was asked on behalf of another method (non-zero request code), which it does not serve. | returns `0` |  | `ai_StartApsSparen.c:30` |
+| 4 | busy == 0? | automatic |  | Sub-method result | This test is passed and the evaluation moves on to the next question. |  | `ai_SelectBestMethod` | `ai_StartApsSparen.c:38` |
+| 5 | Sub-method result | automatic | `sub_ret == 0` | Selected (returns 0x1a or sub-method id) | No other method wants the points, so the actor simply saves them. | `ret = 0x1a`<br>returns `0x1a` |  | `ai_StartApsSparen.c:55` |
+| 6 | Sub-method result | automatic | `costs_type0` | Selected (returns 0x1a or sub-method id) | The best other method has a negative effect of type 0 in effects[] or other_effects[], so the actor saves instead of spending on it. The output records are left as the caller passed them. | `ret = 0x1a`<br>returns `0x1a` |  | `ai_StartApsSparen.c:43` |
+| 7 | Sub-method result | automatic |  | Selected (returns 0x1a or sub-method id) | out1, out2 take the sub-method records. | `ret = sub_ret` |  | `ai_StartApsSparen.c:53` |
 
 ## Events
 

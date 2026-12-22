@@ -45,12 +45,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Record allocated | create |  | 0 Counting down | The character's promotion is scheduled for the time given in the request. Copies the 14-byte time at +0x44 to the due time at +0x52. |  |  | `he_ResetActionEndTime.c:14` |
-| 1 | 0 Counting down | cancel |  | -2 Cancelled | The owner of the action no longer exists, so the framework marks the action as cancelled. Kind 0x24 is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction.c:74` |
-| 2 | -2 Cancelled | tick |  | Record freed | Cleanup of a cancelled action: the record is released without further effect. |  | `he_FreeAction` | `he_RunDelayedEntityDemotion.c:37` |
-| 3 | 0 Counting down | tick | `counter - 1 >= 0 \|\| !entity_found` | 0 Counting down | Not expired yet, or the character no longer exists. In the second case the record is never freed by this handler. | `counter--` |  | `he_RunDelayedEntityDemotion.c:42` |
-| 4 | 0 Counting down | tick | `is_player` | Record freed | The delay is over for a human player's character: the certificate popup (request 0x26) is ordered and the character gets the next higher rank. | `counter--`<br>`notified = 1`<br>`promoted = 1` | `cm_SendCopyEntityData` `cm_RequestSetEntityLevel` `he_FreeAction` | `he_RunDelayedEntityDemotion.c:51` |
-| 5 | 0 Counting down | tick |  | Record freed | The delay is over for a computer controlled character: it gets the next higher rank without a notice. | `counter--`<br>`promoted = 1` | `cm_RequestSetEntityLevel` `he_FreeAction` | `he_RunDelayedEntityDemotion.c:53` |
+| 0 | Record allocated | create |  | 0 Counting down | The character's promotion is scheduled for the time given in the request. Copies the 14-byte time at +0x44 to the due time at +0x52. |  |  | `he_ResetActionEndTime.c:15` |
+| 1 | 0 Counting down | cancel |  | -2 Cancelled | The owner of the action no longer exists, so the framework marks the action as cancelled. Kind 0x24 is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction.c:75` |
+| 2 | -2 Cancelled | tick |  | Record freed | Cleanup of a cancelled action: the record is released without further effect. |  | `he_FreeAction` | `he_RunDelayedEntityDemotion.c:38` |
+| 3 | 0 Counting down | tick | `counter - 1 >= 0 \|\| !entity_found` | 0 Counting down | Not expired yet, or the character no longer exists. In the second case the record is never freed by this handler. | `counter--` |  | `he_RunDelayedEntityDemotion.c:43` |
+| 4 | 0 Counting down | tick | `is_player` | Record freed | The delay is over for a human player's character: the certificate popup (request 0x26) is ordered and the character gets the next higher rank. | `counter--`<br>`notified = 1`<br>`promoted = 1` | `cm_SendCopyEntityData` `cm_RequestSetEntityLevel` `he_FreeAction` | `he_RunDelayedEntityDemotion.c:52` |
+| 5 | 0 Counting down | tick |  | Record freed | The delay is over for a computer controlled character: it gets the next higher rank without a notice. | `counter--`<br>`promoted = 1` | `cm_RequestSetEntityLevel` `he_FreeAction` | `he_RunDelayedEntityDemotion.c:54` |
 
 ## Events
 

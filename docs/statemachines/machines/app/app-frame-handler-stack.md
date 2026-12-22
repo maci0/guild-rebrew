@@ -56,25 +56,25 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Running | frame-top |  | Running | The loop that is already on top asks for another frame and may go on. | `result = 1` |  | `main_RunFrameLoop.c:255` |
-| 1 | Running | frame-new | `duplicate` | Running | Reports "MASTER: Function already registrated". | `result = 0` | `ReportClientMessage` | `main_RunFrameLoop.c:266` |
-| 2 | Running | frame-new |  | Running | A dialog or other modal loop opens on top of the current one. | `depth++`<br>`result = 1` |  | `main_RunFrameLoop.c:272` |
-| 3 | any state | frame-none | `close_req == 0` | Running | A fade or loading loop without handler runs a frame; it is never closed through the stack. | `result = 1` |  | `main_RunFrameLoop.c:286` |
-| 4 | any state | frame-none |  | Unwinding | A handler-less frame never pops. | `result = 1` |  | `main_RunFrameLoop.c:286` |
+| 0 | Running | frame-top |  | Running | The loop that is already on top asks for another frame and may go on. | `result = 1` |  | `main_RunFrameLoop.c:296` |
+| 1 | Running | frame-new | `duplicate` | Running | Reports "MASTER: Function already registrated". | `result = 0` | `ReportClientMessage` | `main_RunFrameLoop.c:307` |
+| 2 | Running | frame-new |  | Running | A dialog or other modal loop opens on top of the current one. | `depth++`<br>`result = 1` |  | `main_RunFrameLoop.c:313` |
+| 3 | any state | frame-none | `close_req == 0` | Running | A fade or loading loop without handler runs a frame; it is never closed through the stack. | `result = 1` |  | `main_RunFrameLoop.c:327` |
+| 4 | any state | frame-none |  | Unwinding | A handler-less frame never pops. | `result = 1` |  | `main_RunFrameLoop.c:327` |
 | 5 | Running | exit-to-handler | `levels > 0 && levels <= depth` | Unwinding | Searches the stack from the top down for fn and requests that many pops. An fn that is not on the stack changes nothing. | `close_req = levels` |  | `main_ExitToFrameHandler.c:13` |
 | 6 | Running | exit-to-handler |  | Running | The named loop is already on top or is not on the stack, so nothing has to close. |  |  | `main_ExitToFrameHandler.c:11` |
 | 7 | Unwinding | exit-to-handler | `levels > 0 && levels <= depth` | Unwinding | A new exit request replaces the pending one with its own level count. | `close_req = levels` |  | `main_ExitToFrameHandler.c:13` |
 | 8 | Unwinding | exit-to-handler | `levels == 0` | Running | The named loop is already on top, so the count is set to 0 and the pending close is cancelled. A handler that is not on the stack leaves the count unchanged. | `close_req = 0` |  | `main_ExitToFrameHandler.c:13` |
-| 9 | any state | exit-to-game-loop | `depth > 1` | Unwinding | The player leaves the running game, so every open window and dialog above the game loop closes. main_RunGameLoop sits at level 1, so everything above it unwinds. | `exit_game_loop = 1`<br>`close_req = depth - 1` | `main_ExitToFrameHandler` | `main_ExitToGameLoop.c:10` |
-| 10 | Running | exit-to-game-loop |  | Running | Only the game loop is on the stack; it will end by its own check of the exit flag. | `exit_game_loop = 1` |  | `main_ExitToGameLoop.c:10` |
-| 11 | Unwinding | exit-to-game-loop | `depth == 1` | Running | The game loop is on top while a close is pending; main_ExitToFrameHandler sets the count to 0, so nothing more closes and the game loop ends by its exit flag. | `exit_game_loop = 1`<br>`close_req = 0` |  | `main_ExitToGameLoop.c:10` |
-| 12 | Unwinding | exit-to-game-loop |  | Unwinding | The game loop is not on the stack while loops are already closing; the pending count is kept. | `exit_game_loop = 1` |  | `main_ExitToGameLoop.c:10` |
-| 13 | Running | close-one |  | Unwinding | The top loop is asked to end, for example a dialog after its button was pressed. | `close_req = 1` |  | `main_RunFrameLoop.c:587` |
-| 14 | Unwinding | close-one |  | Unwinding | Another close request arrives while unwinding; the pending count becomes 1. | `close_req = 1` |  | `main_RunFrameLoop.c:587` |
-| 15 | Unwinding | frame-top |  | Level popped | The stack slot is zeroed before the depth drops. | `close_req--`<br>`depth = depth > 0 ? depth - 1 : 0`<br>`result = 0` |  | `main_RunFrameLoop.c:276` |
-| 16 | Unwinding | frame-new |  | Unwinding | A new handler is refused while a close is pending and nothing is popped. | `result = 0` |  | `main_RunFrameLoop.c:258` |
-| 17 | Level popped | automatic | `close_req == 0` | Running | All requested loops are closed; the loop now on top continues normally. |  |  | `main_RunFrameLoop.c:277` |
-| 18 | Level popped | automatic |  | Unwinding | More loops must close; the next one ends on its next frame. |  |  | `main_RunFrameLoop.c:277` |
+| 9 | any state | exit-to-game-loop | `depth > 1` | Unwinding | The player leaves the running game, so every open window and dialog above the game loop closes. main_RunGameLoop sits at level 1, so everything above it unwinds. | `exit_game_loop = 1`<br>`close_req = depth - 1` | `main_ExitToFrameHandler` | `main_ExitToGameLoop.c:12` |
+| 10 | Running | exit-to-game-loop |  | Running | Only the game loop is on the stack; it will end by its own check of the exit flag. | `exit_game_loop = 1` |  | `main_ExitToGameLoop.c:12` |
+| 11 | Unwinding | exit-to-game-loop | `depth == 1` | Running | The game loop is on top while a close is pending; main_ExitToFrameHandler sets the count to 0, so nothing more closes and the game loop ends by its exit flag. | `exit_game_loop = 1`<br>`close_req = 0` |  | `main_ExitToGameLoop.c:12` |
+| 12 | Unwinding | exit-to-game-loop |  | Unwinding | The game loop is not on the stack while loops are already closing; the pending count is kept. | `exit_game_loop = 1` |  | `main_ExitToGameLoop.c:12` |
+| 13 | Running | close-one |  | Unwinding | The top loop is asked to end, for example a dialog after its button was pressed. | `close_req = 1` |  | `main_RunFrameLoop.c:740` |
+| 14 | Unwinding | close-one |  | Unwinding | Another close request arrives while unwinding; the pending count becomes 1. | `close_req = 1` |  | `main_RunFrameLoop.c:740` |
+| 15 | Unwinding | frame-top |  | Level popped | The stack slot is zeroed before the depth drops. | `close_req--`<br>`depth = depth > 0 ? depth - 1 : 0`<br>`result = 0` |  | `main_RunFrameLoop.c:317` |
+| 16 | Unwinding | frame-new |  | Unwinding | A new handler is refused while a close is pending and nothing is popped. | `result = 0` |  | `main_RunFrameLoop.c:299` |
+| 17 | Level popped | automatic | `close_req == 0` | Running | All requested loops are closed; the loop now on top continues normally. |  |  | `main_RunFrameLoop.c:318` |
+| 18 | Level popped | automatic |  | Unwinding | More loops must close; the next one ends on its next frame. |  |  | `main_RunFrameLoop.c:318` |
 
 ## Events
 
