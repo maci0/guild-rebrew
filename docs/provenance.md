@@ -42367,4 +42367,4 @@ The maintainer asked to fix the open problems from release 1.57.0 and cut a rele
 
 - 2026-12-22. Refreshed reconstruction graphs after sweep round 9. Decision owner: maintainer. Verification: `scripts/refresh_readme_status.py` via pre-push.
 
-- 2026-12-22. Correction to the Sortie profile entry above: the 0.28.1 launch compiled both smoke functions, but `sortie compose up` had not returned, because the healthcheck looked for `ready` in the home directory while `worker.sh` wrote it to the session directory. Both now use `~/guild-ready`. Decision owner: user (same request).
+- 2026-12-22. Correction to the Sortie profile entry above: the 0.28.1 launch compiled both smoke functions, but `sortie compose up` had not returned, because the healthcheck looked for `ready` in the home directory while `worker.sh` wrote it to the session directory. Both now use `~/guild-ready`, and an unattended launch on Sortie 0.28.1 returned ready with the same package digest as the worker before it. Decision owner: user (same request).
