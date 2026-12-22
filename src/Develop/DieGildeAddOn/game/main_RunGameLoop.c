@@ -694,8 +694,8 @@ void main_RunGameLoop(int skipBuildingInit)
 				*(int*) ((buf + 0x16c) + 0x18) = *(int*) ((int) gm_GameTime);
 				*(int*) ((buf + 0x16c) + 0x1c) = *(int*) ((int) (gm_GameTime + 4));
 				main_LoopFlags = 0x24087;
-				*(int*) ((buf + 0x16c) + 0x20) = *(int*) ((int) (gm_GameTime + 8));
 				(0x16c + buf)[8] = 1;
+				*(int*) ((buf + 0x16c) + 0x20) = *(int*) ((int) (gm_GameTime + 8));
 				*(short*) (buf + (0x16c + _mk_20)) = *(short*) ((int) (gm_GameTime + 12));
 				*(int*) ((buf + 0x16c) + 0x14) = -1;
 				(buf + 0x16c)[0x26] = 0x61;

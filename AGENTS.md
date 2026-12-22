@@ -370,7 +370,19 @@ that compiles affected files and require zero new LNK2001, LNK2019 and LNK2005.
 Commit and push each finished batch, merge, move or fix immediately. Gate
 `main` on both English clients linking, server raw-link byte identity, zero lint
 errors and warnings on all targets, and no stored status falls (except as
-allowed under [Behaviour fixes](#behaviour-fixes)). Push ungated work to `wip/`.
+allowed under [Behaviour fixes](#behaviour-fixes) and
+[Matching edits](#matching-edits)). Push ungated work to `wip/`.
+
+## Matching edits
+
+A matching edit changes C only to move its bytes closer to the native code.
+Measure each affected file before and after with
+`rebrew test FILE --source-targets --no-promote --json`. Keep the edit when no
+row's `graded_similarity` falls, no row's instruction differences
+(`target_instructions + candidate_instructions - 2 * graded.level_pairs[0]`)
+rise, and some row's graded similarity or status rises. A status may fall
+under this rule; list each fall below RELOC in `docs/checkpoint-exceptions.txt`
+with its old and new status.
 
 ## Behaviour fixes
 
