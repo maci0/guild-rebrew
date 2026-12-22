@@ -90,6 +90,11 @@ def capture(*args: str) -> str:
     return subprocess.check_output(args, text=True, env=env)
 
 
+def is_generated_name(label: str) -> bool:
+    """Return whether *label* came from a tool: an address name or a switch case fragment."""
+    return is_placeholder_name(label) or label.startswith("case.")
+
+
 def function_names(name: str, total: int) -> Counter[str]:
     cfg = load_config(target=name)
     functions, existing, _ = load_data(cfg)
@@ -109,7 +114,7 @@ def function_names(name: str, total: int) -> Counter[str]:
         label = row.get("name") or existing.get(va, {}).get("symbol") or inventory.get(va) or ""
         if not label:
             counts["unnamed"] += 1
-        elif is_placeholder_name(label):
+        elif is_generated_name(label):
             counts["generated"] += 1
         else:
             counts["named"] += 1
@@ -338,7 +343,7 @@ def main() -> None:
         c_matches -= target["naked_matched"]
         groups.append(
             (
-                f"{name} · {c_matches:,} / {total:,} C matches",
+                f"{edition_label(name)} · {c_matches:,} / {total:,} C matches",
                 [
                     ("Functions", tuple(names[key] for key in ("named", "generated", "unnamed"))),
                     ("Data", tuple(data[key] for key in ("meaningful", "generated", "unnamed"))),
