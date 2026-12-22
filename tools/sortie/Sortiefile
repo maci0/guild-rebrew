@@ -1,14 +1,13 @@
-# Run from the repository root after bundle.sh. lock.sh refreshes the digests. See README.md.
+# Run from the repository root after bundle.sh, which also refreshes the digests. See README.md.
 services:
-  sweep:
+  worker:
     backend: grok
     profile: ./tools/sortie/worker.sh
-    profile_lock: 2751010ac0dd5092035a8674ada0752723f92e43b451b24798c33309dd4e6cc3
-    replicas: 19
+    profile_lock: cf388a6399834d6efe7feef9b5324b06b1f7ae5ac89765d37d0bfd81961384ed
+    replicas: 20
     labels:
       project: guild-rebrew
-      role: sweep
-    upload: &bundle
+    upload:
       - ./.scratch/sortie/fixed.sums:stage/fixed.sums
       - ./.scratch/sortie/repo.sums:stage/repo.sums
       - ./.scratch/sortie/part00:stage/part00
@@ -36,30 +35,10 @@ services:
       - ./.scratch/sortie/part22:stage/part22
       - ./.scratch/sortie/part23:stage/part23
     setup:
-      - ./tools/sortie/role-sweep.sh
       - ./tools/sortie/provision.sh
     lock:
-      ./tools/sortie/provision.sh: a1a2d368e533cf57b91ad8daf4e6cf6827ed8ce27f060bde1252dde1146d39be
-      ./.scratch/sortie/fixed.sums: a42aa0d0006e6c98cbe7f03c820114d14fd26d5b4955e49016ee215a4f9c245c
-    healthcheck:
-      command: test -f ready
-      interval: 5s
-      timeout: 20m
-  gate:
-    backend: grok
-    profile: ./tools/sortie/worker.sh
-    profile_lock: 2751010ac0dd5092035a8674ada0752723f92e43b451b24798c33309dd4e6cc3
-    replicas: 1
-    labels:
-      project: guild-rebrew
-      role: gate
-    upload: *bundle
-    setup:
-      - ./tools/sortie/role-gate.sh
-      - ./tools/sortie/provision.sh
-    lock:
-      ./tools/sortie/provision.sh: a1a2d368e533cf57b91ad8daf4e6cf6827ed8ce27f060bde1252dde1146d39be
-      ./.scratch/sortie/fixed.sums: a42aa0d0006e6c98cbe7f03c820114d14fd26d5b4955e49016ee215a4f9c245c
+      ./tools/sortie/provision.sh: 13c69784c62e7e30e42455682d7d93c434e43334024dc8cfd193da4e254ac770
+      ./.scratch/sortie/fixed.sums: 26f96ab50f4ed49bcf7426729ef1f27417968313087a5294748a03bbece26b7c
     healthcheck:
       command: test -f ready
       interval: 5s

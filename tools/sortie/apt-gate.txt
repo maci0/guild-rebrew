@@ -1,5 +1,0 @@
-clang-format=1:18.0-59~exp2
-clang-tidy=1:18.0-59~exp2
-gcc-mingw-w64-i686=13.2.0-6ubuntu1+26.1
-shellcheck=0.9.0-1
-wine=9.0~repack-4build3
