@@ -73,8 +73,8 @@ stateDiagram-v2
 | 10 | 2 Brand (fire) running | round |  | 0 Meter charging | The fire is over and the meter starts from zero. | `meter = 0` | `cm_SendRandomEventState` | `0x004fb80a` |
 | 11 | 3 Storm running | round | `running` | 3 Storm running | The storm still rages; nothing new is scheduled. |  |  | `0x004fb7fa` |
 | 12 | 3 Storm running | round |  | 0 Meter charging | The storm is over and the meter starts from zero. | `meter = 0` | `cm_SendRandomEventState` | `0x004fb80a` |
-| 13 | 0 Meter charging | disable |  | Disabled | Disasters are switched off on every machine. | `enabled = 0` |  | `gm_disaster_state.c:200` |
-| 14 | Disabled | enable |  | 0 Meter charging | Disasters are switched on again; the meter keeps its old value. | `enabled = 1` |  | `gm_disaster_state.c:197` |
+| 13 | 0 Meter charging | disable |  | Disabled | Disasters are switched off on every machine. | `enabled = 0` |  | `gm_disaster_state.c:202` |
+| 14 | Disabled | enable |  | 0 Meter charging | Disasters are switched on again; the meter keeps its old value. | `enabled = 1` |  | `gm_disaster_state.c:199` |
 | 15 | Disabled | round |  | Disabled | The round update leaves a disabled scheduler alone. |  |  | `0x004fb7b4` |
 
 ## Events

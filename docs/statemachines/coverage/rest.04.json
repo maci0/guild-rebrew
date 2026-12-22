@@ -149,11 +149,6 @@
     "reason": "Returns the gm_TortureMultipliers entry (7 entries) whose key matches, or 0."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_LookupWeaponSpec.c",
-    "verdict": "lookup",
-    "reason": "Returns the 0x5c byte gm_WeaponSpecs entry whose key matches, or 0; the rest of the file is padding data."
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/gm_MaintainNpcPopulation.c",
     "verdict": "part-of",
     "machine": "entity-kind-lifecycle",
@@ -525,12 +520,6 @@
     "reason": "Round step that sends each living person's three income slots, wealth and a wealth-trend float at +0x1e4, and decays desire 3 by 5 percent, stepping the command queue every 64 commands."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_RefreshLocalMarketStock.c",
-    "verdict": "part-of",
-    "machine": "market-foreign-slot",
-    "reason": "For the active town only, recomputes the market slots' active flag from goods held in town buildings and their ingredients, allocates missing market objects and updates seven stall counters."
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/gm_RemoveObjectQuantity.c",
     "verdict": "stateless",
     "reason": "Subtracts a quantity of one object type from an entity's, object's or building's list and removes the entry when it reaches 0."
@@ -897,11 +886,6 @@
     "file": "src/Develop/DieGildeAddOn/game/gm_stat_ranges.c",
     "verdict": "stateless",
     "reason": "Returns 0 when gm_MapEntityStatRange gives 10 to 14 and 2 otherwise, plus a stub that always returns 2."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/gm_storage_slot_capacity.c",
-    "verdict": "stateless",
-    "reason": "Computes a storage slot's capacity from its level (type 0x1dd uses a different formula) and the room left for one item given current stock and the slot's item limit."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/gm_town_slot_supply.c",

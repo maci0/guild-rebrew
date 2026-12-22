@@ -55,20 +55,20 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No search | start | `!has_table` | No search | Without world tables there are no buildings to search. | `ret = 0` |  | `spiel.c:2863` |
-| 1 | Match returned | start | `!has_table` | Match returned | Without world tables there are no buildings to search. | `ret = 0` |  | `spiel.c:2863` |
-| 2 | Cursor past the table | start | `!has_table` | Cursor past the table | Without world tables there are no buildings to search. | `ret = 0` |  | `spiel.c:2863` |
-| 3 | Cursor null | start | `!has_table` | Cursor null | Without world tables there are no buildings to search. | `ret = 0` |  | `spiel.c:2863` |
-| 4 | any state | start |  | Filters set, first step pending | A new search replaces whatever search was running. The filters are set from the arguments. | `at_start = 1`<br>`count = 0` |  | `spiel.c:2873` |
-| 5 | Filters set, first step pending | automatic | `scan == 0` | Match returned | The first building that passes the filters is handed to the caller. | `at_start = 0`<br>`count++`<br>`ret = 1` | `gm_FindNextFilteredEntity` | `spiel.c:2763` |
-| 6 | Filters set, first step pending | automatic | `scan == 1` | Cursor null | Buildings exist but none passes the filters. | `at_start = 0`<br>`count++`<br>`ret = 0` |  | `spiel.c:2844` |
-| 7 | Filters set, first step pending | automatic | `scan == 2` | Cursor past the table | There are no buildings at all. | `at_start = 0`<br>`ret = 0` |  | `spiel.c:2778` |
-| 8 | Match returned | next | `count > 0x100` | Match returned | Guard against endless walks. The cursor is not touched. | `ret = 0` |  | `spiel.c:2760` |
-| 9 | Match returned | next | `scan == 0` | Match returned | The next matching building is handed to the caller. | `count++`<br>`ret = 1` |  | `spiel.c:2773` |
-| 10 | Match returned | next | `scan == 1` | Cursor null | The remaining buildings do not pass the filters, the walk is over. | `count++`<br>`ret = 0` |  | `spiel.c:2844` |
-| 11 | Match returned | next |  | Cursor past the table | No buildings are left, the walk is over. | `ret = 0` |  | `spiel.c:2778` |
-| 12 | Cursor past the table | next |  | Cursor past the table | The search is over and finds no further building. | `ret = 0` |  | `spiel.c:2778` |
-| 13 | No search | next | `!has_table` | No search | Without world tables the call returns nothing. | `ret = 0` |  | `spiel.c:2757` |
+| 0 | No search | start | `!has_table` | No search | Without world tables there are no buildings to search. | `ret = 0` |  | `spiel.c:2871` |
+| 1 | Match returned | start | `!has_table` | Match returned | Without world tables there are no buildings to search. | `ret = 0` |  | `spiel.c:2871` |
+| 2 | Cursor past the table | start | `!has_table` | Cursor past the table | Without world tables there are no buildings to search. | `ret = 0` |  | `spiel.c:2871` |
+| 3 | Cursor null | start | `!has_table` | Cursor null | Without world tables there are no buildings to search. | `ret = 0` |  | `spiel.c:2871` |
+| 4 | any state | start |  | Filters set, first step pending | A new search replaces whatever search was running. The filters are set from the arguments. | `at_start = 1`<br>`count = 0` |  | `spiel.c:2881` |
+| 5 | Filters set, first step pending | automatic | `scan == 0` | Match returned | The first building that passes the filters is handed to the caller. | `at_start = 0`<br>`count++`<br>`ret = 1` | `gm_FindNextFilteredEntity` | `spiel.c:2771` |
+| 6 | Filters set, first step pending | automatic | `scan == 1` | Cursor null | Buildings exist but none passes the filters. | `at_start = 0`<br>`count++`<br>`ret = 0` |  | `spiel.c:2852` |
+| 7 | Filters set, first step pending | automatic | `scan == 2` | Cursor past the table | There are no buildings at all. | `at_start = 0`<br>`ret = 0` |  | `spiel.c:2786` |
+| 8 | Match returned | next | `count > 0x100` | Match returned | Guard against endless walks. The cursor is not touched. | `ret = 0` |  | `spiel.c:2768` |
+| 9 | Match returned | next | `scan == 0` | Match returned | The next matching building is handed to the caller. | `count++`<br>`ret = 1` |  | `spiel.c:2781` |
+| 10 | Match returned | next | `scan == 1` | Cursor null | The remaining buildings do not pass the filters, the walk is over. | `count++`<br>`ret = 0` |  | `spiel.c:2852` |
+| 11 | Match returned | next |  | Cursor past the table | No buildings are left, the walk is over. | `ret = 0` |  | `spiel.c:2786` |
+| 12 | Cursor past the table | next |  | Cursor past the table | The search is over and finds no further building. | `ret = 0` |  | `spiel.c:2786` |
+| 13 | No search | next | `!has_table` | No search | Without world tables the call returns nothing. | `ret = 0` |  | `spiel.c:2765` |
 
 ## Events
 

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 465 350" width="465" height="350" role="img" aria-labelledby="t d" data-machine="ui-d2-resource-refcount" data-body="0 74 465 276">
-<title id="t">2D resource reference count</title><desc id="d">Each 0x54-byte entry of d2_FileObjTable (one interface image or sprite resource) counts how many GUI controls use it at +0x40 and stores the game tick of the last new use at +0x48. Creating a control, field, text button, form item or backdrop raises the count; d2_DecrementRefcount lowers it. A sub-image entry (kind 5 or 8 with offset 0) counts on its parent entry (+0x4c) instead.</desc>
+<title id="t">2D resource reference count</title><desc id="d">Each 0x54-byte entry of d2_FileObjTable (one interface image or sprite resource) counts how many GUI controls use it at +0x40 and stores the game tick of the last new use at +0x48. Creating a control, field, text button, form item or backdrop raises the count; d2_SubRefcount lowers it. A sub-image entry (kind 5 or 8 with offset 0) counts on its parent entry (+0x4c) instead.</desc>
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}

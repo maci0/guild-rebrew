@@ -331,11 +331,6 @@
   "machine": "ui-d2-seance-action"
  },
  {
-  "file": "src/Develop/Units/d2.v1/d2_RunSeanceContactDialog.c",
-  "verdict": "machine",
-  "machine": "ui-d2-seance-contact-dialog"
- },
- {
   "file": "src/Develop/Units/d2.v1/d2_RunSeanceDialog.c",
   "verdict": "machine",
   "machine": "ui-d2-seance-dialog"

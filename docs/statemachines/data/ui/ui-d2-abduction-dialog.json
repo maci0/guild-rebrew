@@ -8,8 +8,8 @@
   "summary": "Interior menu of the cell that holds an abducted person (Entfuehrung, abduction). While the loop runs it registers clickable status texts on scene objects and starts one of three sub dialogs when the matching object is clicked: start an abduction, demand ransom (Loesegeld), or try to free the own captive.",
   "sources": [
     {
-      "function": "d2_RunAbductionDialog",
-      "file": "src/Develop/Units/d2.v1/d2_RunAbductionDialog.c",
+      "function": "d2_RunKerkerZelleMenu",
+      "file": "src/Develop/Units/d2.v1/d2_RunKerkerZelleMenu.c",
       "module": "GOLD",
       "va": "0x005a5d10",
       "basis": "source"
@@ -75,7 +75,7 @@
   "events": [
     {
       "id": "enter",
-      "label": "d2_RunAbductionDialog(record, universe)",
+      "label": "d2_RunKerkerZelleMenu(record, universe)",
       "doc": "The player opens the cell of an abducted person in the hideout."
     },
     {
@@ -146,7 +146,7 @@
         "d2_ClearStatusTextSlots"
       ],
       "doc": "If the character stands in another universe it is asked to walk to dummy_EINGANG_ZELLE.",
-      "src": "d2_RunAbductionDialog.c:41"
+      "src": "d2_RunKerkerZelleMenu.c:44"
     },
     {
       "from": "open",
@@ -160,7 +160,7 @@
         "d2_StartEntfuehrungDialog"
       ],
       "doc": "The player clicks the object that starts a new abduction. The abduction planning dialog opens on top.",
-      "src": "d2_RunAbductionDialog.c:71"
+      "src": "d2_RunKerkerZelleMenu.c:74"
     },
     {
       "from": "open",
@@ -174,7 +174,7 @@
         "d2_RunLoesegeldDialog"
       ],
       "doc": "The player clicks the object for ransom. The Loesegeld (ransom) dialog opens on top.",
-      "src": "d2_RunAbductionDialog.c:74"
+      "src": "d2_RunKerkerZelleMenu.c:77"
     },
     {
       "from": "open",
@@ -188,7 +188,7 @@
         "d2_AttemptThiefRescue"
       ],
       "doc": "The player clicks the rescue object, offered only while the local player's own character is held. The rescue attempt runs.",
-      "src": "d2_RunAbductionDialog.c:77"
+      "src": "d2_RunKerkerZelleMenu.c:80"
     },
     {
       "from": "open",
@@ -198,7 +198,7 @@
         "close_requested = 1"
       ],
       "doc": "The loop has no exit of its own. A sub dialog or the frame loop asks it to close.",
-      "src": "d2_RunAbductionDialog.c:60"
+      "src": "d2_RunKerkerZelleMenu.c:63"
     },
     {
       "from": "open",
@@ -206,7 +206,7 @@
       "event": "frame",
       "guard": "close_requested",
       "doc": "The close request ends the menu loop.",
-      "src": "d2_RunAbductionDialog.c:60"
+      "src": "d2_RunKerkerZelleMenu.c:63"
     },
     {
       "from": "open",
@@ -216,7 +216,7 @@
         "RegisterStatusText"
       ],
       "doc": "A frame without a relevant click. The hover texts on the cell objects are registered again so they stay clickable.",
-      "src": "d2_RunAbductionDialog.c:61"
+      "src": "d2_RunKerkerZelleMenu.c:64"
     },
     {
       "from": "cleanup",
@@ -229,13 +229,13 @@
         "ch_DestroyCharacter"
       ],
       "doc": "The captive had no visible character, so a temporary one was created for the scene. It is destroyed again.",
-      "src": "d2_RunAbductionDialog.c:83"
+      "src": "d2_RunKerkerZelleMenu.c:86"
     },
     {
       "from": "cleanup",
       "to": "closed",
       "doc": "No temporary character was created, nothing to remove.",
-      "src": "d2_RunAbductionDialog.c:87"
+      "src": "d2_RunKerkerZelleMenu.c:90"
     }
   ],
   "notes": [

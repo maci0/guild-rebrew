@@ -116,7 +116,7 @@
       "to": "s0",
       "event": "set",
       "guard": "min(target, 4) == 0",
-      "src": "command.c:5606",
+      "src": "command.c:5615",
       "doc": "A speed is requested directly (ls_StartNetworkGame resets it to 2 at network game start). Values above 4 count as 4."
     },
     {
@@ -148,7 +148,7 @@
       "to": "s1",
       "event": "set",
       "guard": "min(target, 4) == 1",
-      "src": "command.c:5606",
+      "src": "command.c:5615",
       "doc": "A speed is requested directly (ls_StartNetworkGame resets it to 2 at network game start). Values above 4 count as 4."
     },
     {
@@ -180,7 +180,7 @@
       "to": "s2",
       "event": "set",
       "guard": "min(target, 4) == 2",
-      "src": "command.c:5606",
+      "src": "command.c:5615",
       "doc": "A speed is requested directly (ls_StartNetworkGame resets it to 2 at network game start). Values above 4 count as 4."
     },
     {
@@ -212,7 +212,7 @@
       "to": "s3",
       "event": "set",
       "guard": "min(target, 4) == 3",
-      "src": "command.c:5606",
+      "src": "command.c:5615",
       "doc": "A speed is requested directly (ls_StartNetworkGame resets it to 2 at network game start). Values above 4 count as 4."
     },
     {
@@ -232,14 +232,14 @@
       "to": "s4",
       "event": "set",
       "guard": "min(target, 4) == 4",
-      "src": "command.c:5606",
+      "src": "command.c:5615",
       "doc": "A speed is requested directly (ls_StartNetworkGame resets it to 2 at network game start). Values above 4 count as 4."
     }
   ],
   "notes": [
     "Initial values: cm_GameSpeedIndex = 2 and cm_SimulationTickIntervalMs = 770 (command.c:1812-1814).",
     "The interval comes from cm_GameSpeedTickMs[index] = {1155, 937, 770, 577, 385} ms, read from the binaries (GOLDTL 0x664ea8, used at 0x004c98a7; SERVER 0x10025718) and equal to game_float_constants.c:31.",
-    "cm_SetGameSpeedSetting clamps to 4 and sends nothing when the index is unchanged (cm_client_request_packets.c:80-86). The index only changes when message 0x12 executes (command.c:5605-5611 on the server, GOLDTL 0x004c989a on the client).",
+    "cm_SetGameSpeedSetting clamps to 4 and sends nothing when the index is unchanged (cm_client_request_packets.c:80-86). The index only changes when message 0x12 executes (command.c:5614-5620 on the server, GOLDTL 0x004c989a on the client).",
     "The transitions show the request and its effect as one step."
   ]
 }

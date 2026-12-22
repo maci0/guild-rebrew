@@ -82,7 +82,7 @@
     {
       "id": "reset",
       "label": "nt_ResetPacketStats()",
-      "doc": "First call in nt_ConnectTcp (nt_ConnectToHost in GOLD), and at every round start in main_RundenBeginn right after nt_FormatPacketStats (main_RundenBeginn.c:52-53)."
+      "doc": "First call in nt_ConnectTcp (nt_ConnectTcp in GOLD), and at every round start in main_RundenBeginn right after nt_FormatPacketStats (main_RundenBeginn.c:52-53)."
     },
     {
       "id": "record-recv",

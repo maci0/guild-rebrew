@@ -310,6 +310,6 @@
   "notes": [
     "NEAR_MATCHING in GOLD, GOLDDETL and GOLDTL. All transitions were read from the GOLDTL listing at 0x0058ee70 (419 bytes). The control flow equals the C body.",
     "d2_OpenSeanceDialog sets kind from the pressed ritual button times d2_CheckActionBlocker(local slot, 4, 6 or 8), so the costs match those action point checks. That function belongs to another part of the ui slice.",
-    "Callers: d2_RunFriedhofSeanceMenu and, in GOLD only, d2_RunSeanceContactDialog."
+    "Callers: d2_RunFriedhofSeanceMenu and, in GOLD only, d2_RunFriedhofSeanceMenu."
   ]
 }

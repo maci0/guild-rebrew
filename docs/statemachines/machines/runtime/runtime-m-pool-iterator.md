@@ -48,16 +48,16 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Iterator not started | first |  | Search next used slot | The caller starts a walk at the first block of the pool. | `blocks_left = pool_blocks`<br>`index = 0`<br>`remaining = 0` |  | `m_alloc.c:1419` |
-| 1 | Item returned | first |  | Search next used slot | The caller restarts the walk from the first block. | `blocks_left = pool_blocks`<br>`index = 0`<br>`remaining = 0` |  | `m_alloc.c:1419` |
-| 2 | End of pool | first |  | Search next used slot | The caller restarts a finished walk from the first block. | `blocks_left = pool_blocks`<br>`index = 0`<br>`remaining = 0` |  | `m_alloc.c:1419` |
-| 3 | Item returned | next |  | Search next used slot | The caller asks for the record after the current one. |  |  | `m_alloc.c:1379` |
-| 4 | End of pool | next |  | End of pool | The walk is over, so the caller gets nothing. | `ret = 0` |  | `m_alloc.c:1379` |
-| 5 | Search next used slot | automatic | `blocks_left == 0` | End of pool | No blocks are left to look at. The walk ends. | `ret = 0` |  | `m_alloc.c:1405` |
-| 6 | Search next used slot | automatic | `remaining == 0 && used_per_block == 0` | Search next used slot | Block without used items: move to its successor. | `blocks_left--` |  | `m_alloc.c:1402` |
-| 7 | Search next used slot | automatic | `remaining == 0` | Search next used slot | Entering a block: load its used count. | `remaining = used_per_block` |  | `m_alloc.c:1384` |
-| 8 | Search next used slot | automatic | `remaining == 1` | Item returned | Last used item of the block: the iterator already points at the next block. | `remaining = 0`<br>`index = 0`<br>`blocks_left--`<br>`ret = 1` |  | `m_alloc.c:1390` |
-| 9 | Search next used slot | automatic |  | Item returned | Free slots (header 0) are skipped. The returned pointer is slot + 4. | `remaining--`<br>`index++`<br>`ret = 1` |  | `m_alloc.c:1395` |
+| 0 | Iterator not started | first |  | Search next used slot | The caller starts a walk at the first block of the pool. | `blocks_left = pool_blocks`<br>`index = 0`<br>`remaining = 0` |  | `m_alloc.c:1418` |
+| 1 | Item returned | first |  | Search next used slot | The caller restarts the walk from the first block. | `blocks_left = pool_blocks`<br>`index = 0`<br>`remaining = 0` |  | `m_alloc.c:1418` |
+| 2 | End of pool | first |  | Search next used slot | The caller restarts a finished walk from the first block. | `blocks_left = pool_blocks`<br>`index = 0`<br>`remaining = 0` |  | `m_alloc.c:1418` |
+| 3 | Item returned | next |  | Search next used slot | The caller asks for the record after the current one. |  |  | `m_alloc.c:1378` |
+| 4 | End of pool | next |  | End of pool | The walk is over, so the caller gets nothing. | `ret = 0` |  | `m_alloc.c:1378` |
+| 5 | Search next used slot | automatic | `blocks_left == 0` | End of pool | No blocks are left to look at. The walk ends. | `ret = 0` |  | `m_alloc.c:1404` |
+| 6 | Search next used slot | automatic | `remaining == 0 && used_per_block == 0` | Search next used slot | Block without used items: move to its successor. | `blocks_left--` |  | `m_alloc.c:1401` |
+| 7 | Search next used slot | automatic | `remaining == 0` | Search next used slot | Entering a block: load its used count. | `remaining = used_per_block` |  | `m_alloc.c:1383` |
+| 8 | Search next used slot | automatic | `remaining == 1` | Item returned | Last used item of the block: the iterator already points at the next block. | `remaining = 0`<br>`index = 0`<br>`blocks_left--`<br>`ret = 1` |  | `m_alloc.c:1389` |
+| 9 | Search next used slot | automatic |  | Item returned | Free slots (header 0) are skipped. The returned pointer is slot + 4. | `remaining--`<br>`index++`<br>`ret = 1` |  | `m_alloc.c:1394` |
 
 ## Events
 
@@ -86,5 +86,5 @@ stateDiagram-v2
 
 ## Notes
 
-- it[1] is set from a local that was loaded once on entry and counted up per scanned slot, so it is the index after the returned slot (m_alloc.c:1395).
-- vfs_exit uses this pair to close every stream that is still in the pool at vfs_ServerStreamPool (vfs.c:3213).
+- it[1] is set from a local that was loaded once on entry and counted up per scanned slot, so it is the index after the returned slot (m_alloc.c:1394).
+- vfs_exit uses this pair to close every stream that is still in the pool at vfs_ServerStreamPool (vfs.c:3218).

@@ -487,7 +487,7 @@
         "he_StartHandlungSearch"
       ],
       "doc": "A peer broadcast a negative mode: the action was aborted or ended by its own logic (create handlers send -1 for invalid targets; he_AssignActionSlot sends -1 for kinds 20, 21 and 140 and for kinds 72, 73, 117 and 161 when the last participant leaves).",
-      "src": "command.c:5577"
+      "src": "command.c:5586"
     },
     {
       "from": "scheduled",
@@ -500,7 +500,7 @@
         "he_StartHandlungSearch"
       ],
       "doc": "The driving peer announced the next phase. Every peer copies the three timestamps and the 0xa0 byte payload and takes the mode as the new action_state, which keeps all clients in step.",
-      "src": "command.c:5577"
+      "src": "command.c:5586"
     },
     {
       "from": "cancelled",
@@ -511,7 +511,7 @@
         "action_state = mode"
       ],
       "doc": "A later SetHE with a normal mode overwrites the cancel value. Nothing in cm_ExSetHE prevents this.",
-      "src": "command.c:5577"
+      "src": "command.c:5586"
     },
     {
       "from": "cancelled",
@@ -521,7 +521,7 @@
         "action_state = mode"
       ],
       "doc": "Another cancel mode arrives for an already cancelled record. Only the stored value changes.",
-      "src": "command.c:5577"
+      "src": "command.c:5586"
     },
     {
       "from": "scheduled",

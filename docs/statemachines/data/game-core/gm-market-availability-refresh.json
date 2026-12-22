@@ -104,7 +104,7 @@
       "event": "step",
       "guard": "!market_found",
       "doc": "Servers log 'gm_ObjectsAvailble(): Kein Markt'.",
-      "src": "spiel.c:1244"
+      "src": "spiel.c:1250"
     },
     {
       "from": "find-market",
@@ -114,7 +114,7 @@
         "gm_StartFilteredEntitySearch"
       ],
       "doc": "The town's market building was found.",
-      "src": "spiel.c:1243"
+      "src": "spiel.c:1249"
     },
     {
       "from": "check-town",
@@ -122,21 +122,21 @@
       "event": "step",
       "guard": "!is_active_town",
       "doc": "The request is for another town, so nothing happens.",
-      "src": "spiel.c:1252"
+      "src": "spiel.c:1258"
     },
     {
       "from": "check-town",
       "to": "clear-flags",
       "event": "step",
       "doc": "The request is for the active town.",
-      "src": "spiel.c:1255"
+      "src": "spiel.c:1261"
     },
     {
       "from": "clear-flags",
       "to": "mark-from-buildings",
       "event": "step",
       "doc": "Every product starts as unavailable.",
-      "src": "spiel.c:1259"
+      "src": "spiel.c:1265"
     },
     {
       "from": "mark-from-buildings",
@@ -148,7 +148,7 @@
         "gm_FindNextFilteredEntity"
       ],
       "doc": "Products that some workshop in town can make, and their ingredients, are now marked available.",
-      "src": "spiel.c:1287"
+      "src": "spiel.c:1293"
     },
     {
       "from": "stock-market",
@@ -159,7 +159,7 @@
         "gm_AllocObjekt"
       ],
       "doc": "Each market stall now holds one unit of every available product it sells.",
-      "src": "spiel.c:1313"
+      "src": "spiel.c:1319"
     },
     {
       "from": "count-stalls",
@@ -173,12 +173,12 @@
         "gm_NextEntityQueryMatch"
       ],
       "doc": "Each stall knows how many different goods it offers.",
-      "src": "spiel.c:1331"
+      "src": "spiel.c:1337"
     }
   ],
   "notes": [
     "Only GOLD and the servers have a row for this function in functions.tsv.",
-    "In the stocking pass the 0xff container of a found stall is used without a null test (spiel.c:1298).",
-    "The per slot flag at +4 is also read by gm_AllocRaum when it fills a new market stall (spiel.c:3932)."
+    "In the stocking pass the 0xff container of a found stall is used without a null test (spiel.c:1304).",
+    "The per slot flag at +4 is also read by gm_AllocRaum when it fills a new market stall (spiel.c:3941)."
   ]
 }

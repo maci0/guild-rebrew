@@ -107,7 +107,7 @@
         "free_slots--",
         "ret = 0"
       ],
-      "src": "command.c:7302",
+      "src": "command.c:7311",
       "doc": "The character announces its candidacy and a slot is free."
     },
     {
@@ -118,7 +118,7 @@
         "ret = 1"
       ],
       "doc": "The candidacy is refused. No building, no election object, or all four slots taken.",
-      "src": "command.c:7297"
+      "src": "command.c:7306"
     },
     {
       "from": "in",
@@ -128,7 +128,7 @@
         "ret = 1"
       ],
       "doc": "The character is already a candidate, so a second slot is refused.",
-      "src": "command.c:7288"
+      "src": "command.c:7297"
     },
     {
       "from": "in",
@@ -139,7 +139,7 @@
         "free_slots++",
         "ret = 0"
       ],
-      "src": "command.c:7326",
+      "src": "command.c:7335",
       "doc": "The character withdraws its candidacy."
     },
     {
@@ -149,7 +149,7 @@
       "actions": [
         "ret = 1"
       ],
-      "src": "command.c:7312",
+      "src": "command.c:7321",
       "doc": "The office building or its election record is missing, so the withdrawal fails."
     },
     {
@@ -160,7 +160,7 @@
         "ret = 1"
       ],
       "doc": "The character tries to withdraw without being a candidate, so the command is refused.",
-      "src": "command.c:7321"
+      "src": "command.c:7330"
     },
     {
       "from": "in",
@@ -172,7 +172,7 @@
         "ret = 0"
       ],
       "doc": "The candidacy is removed from outside, for example when the character can no longer stand. Every slot that holds the player id is set to -1.",
-      "src": "command.c:7363"
+      "src": "command.c:7372"
     },
     {
       "from": "in",
@@ -181,7 +181,7 @@
       "actions": [
         "ret = 1"
       ],
-      "src": "command.c:7347",
+      "src": "command.c:7356",
       "doc": "The removal is refused because the election record is missing or the building's owner blocks it."
     },
     {
@@ -192,7 +192,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "command.c:7359",
+      "src": "command.c:7368",
       "doc": "The removal succeeds trivially, the character was not listed."
     },
     {
@@ -202,7 +202,7 @@
       "actions": [
         "ret = 1"
       ],
-      "src": "command.c:7347",
+      "src": "command.c:7356",
       "doc": "The removal is refused and the character was not listed anyway."
     },
     {
@@ -212,7 +212,7 @@
       "actions": [
         "ret = 1"
       ],
-      "src": "command.c:7352",
+      "src": "command.c:7361",
       "doc": "An unknown action code is refused."
     },
     {
@@ -222,14 +222,14 @@
       "actions": [
         "ret = 1"
       ],
-      "src": "command.c:7352",
+      "src": "command.c:7361",
       "doc": "An unknown action code is refused."
     }
   ],
   "notes": [
-    "Check twins: client cm_ChkJoinLeaveElection at command.c:2952, server at command.c:2865. They return the same verdicts without writing.",
+    "Check twins: client cm_ChkJoinLeaveElection at command.c:2954, server at command.c:2867. They return the same verdicts without writing.",
     "The client handler for slot 0x54 is cm_ClientExJoinLeaveElection in cm_election_trade_commands.c (GOLDTL 0x004cd090). That file was not a candidate of this slice; the transitions cite the server handler.",
     "The handler presets status 2 and writes status 1 on the accepting paths.",
-    "For 'cler' the check returns 1 when the election object is missing, the handler likewise (command.c:3031, command.c:7355)."
+    "For 'cler' the check returns 1 when the election object is missing, the handler likewise (command.c:3033, command.c:7364)."
   ]
 }

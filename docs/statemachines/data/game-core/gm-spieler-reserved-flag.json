@@ -117,7 +117,7 @@
         "reserved = 0"
       ],
       "doc": "The citizen starts work and the reservation ends.",
-      "src": "command.c:6747"
+      "src": "command.c:6756"
     },
     {
       "from": "reserved",
@@ -127,14 +127,14 @@
         "reserved = 0"
       ],
       "doc": "The whole flag word is cleared.",
-      "src": "spiel.c:5648"
+      "src": "spiel.c:5657"
     },
     {
       "from": "unreserved",
       "to": "unreserved",
       "event": "employ",
       "doc": "Hiring a citizen that was not reserved leaves the flag clear.",
-      "src": "command.c:6747"
+      "src": "command.c:6756"
     }
   ],
   "notes": [

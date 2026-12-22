@@ -226,7 +226,7 @@
       ],
       "calls": [
         "d2_ClearAnimationSlot",
-        "d2_DecrementRefcount"
+        "d2_SubRefcount"
       ],
       "doc": "The animation playback slot is given back.",
       "src": "d2_DestroyGuiElement.c:72"
@@ -252,7 +252,7 @@
         "released = kind"
       ],
       "calls": [
-        "d2_DecrementRefcount"
+        "d2_SubRefcount"
       ],
       "doc": "The input field record is cleared. If it had the keyboard focus the focus is dropped.",
       "src": "d2_DestroyGuiElement.c:78"
@@ -278,7 +278,7 @@
         "released = kind"
       ],
       "calls": [
-        "d2_DecrementRefcount"
+        "d2_SubRefcount"
       ],
       "doc": "Kind 9 clears the back pointer its parent keeps to it.",
       "src": "d2_DestroyGuiElement.c:92"
@@ -300,7 +300,7 @@
       "from": "destroy-route",
       "to": "free",
       "calls": [
-        "d2_DecrementRefcount",
+        "d2_SubRefcount",
         "d2_QueueDirtyRect",
         "d2_AddDirtyRect"
       ],

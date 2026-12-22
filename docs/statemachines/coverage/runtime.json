@@ -125,11 +125,6 @@
     "machine": "runtime-txt-compile"
   },
   {
-    "file": "src/Develop/Units/vfs/vfs_OpenMemoryStream.c",
-    "verdict": "part-of",
-    "machine": "runtime-vfs-stream-lifecycle"
-  },
-  {
     "file": "src/Develop/Units/d8_vesa/d8_vesa.c",
     "verdict": "part-of",
     "machine": "runtime-dd-line-batch"

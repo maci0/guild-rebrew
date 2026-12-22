@@ -80,7 +80,7 @@ stateDiagram-v2
 | 1 | Record allocated | create | `!target_found` | Record freed | The employee does not exist, so the order is dropped. |  | `he_FreeAction` | `he_StartBefoerdern.c:36` |
 | 2 | Record allocated | create |  | 0 Apply role change | The promotion starts and the employee is marked as busy. +0xb0 = -1, due time = now + 1 second. With flags & 2 it sets bit 0x1000000 at entity+0x1cc. | `busy_bit = host` | `gm_AddTime` `cm_RequestChangeBits` | `he_StartBefoerdern.c:40` |
 | 3 | any state | cancel |  | -2 Owner invalid | The owner entity of the action no longer exists or was replaced. The framework marks the record so the handler removes it on this dispatch. Kind 0x32 is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction.c:75` |
-| 4 | any state | abort |  | -1 Cancelled | Another part of the game cancels this action. The handler sees the cancel value on its next dispatch. |  |  | `command.c:5577` |
+| 4 | any state | abort |  | -1 Cancelled | Another part of the game cancels this action. The handler sees the cancel value on its next dispatch. |  |  | `command.c:5586` |
 | 5 | any state | tick | `cmd_done && !target_found` | Record freed | Target entity gone: free without clearing the bit. |  | `he_FreeAction` | `he_RunBefoerdern.c:156` |
 | 6 | -1 Cancelled | tick | `!cmd_done` | -1 Cancelled | The last network command sent by this action is not confirmed yet, so the handler waits for it. |  |  | `he_RunBefoerdern.c:49` |
 | 7 | -2 Owner invalid | tick | `!cmd_done` | -2 Owner invalid | The last network command sent by this action is not confirmed yet, so the handler waits for it. |  |  | `he_RunBefoerdern.c:49` |

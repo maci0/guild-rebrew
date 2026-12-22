@@ -157,12 +157,6 @@
     "machine": "cannon-shot-solution"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_CreateBuildingEntity.c",
-    "verdict": "machine",
-    "machine": "gm-gebaeude-lifecycle",
-    "reason": "Allocation step; the machine also covers binding and release."
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/gm_CreateCharacterEntity.c",
     "verdict": "machine",
     "machine": "character-entity-create",

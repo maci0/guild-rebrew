@@ -477,12 +477,6 @@
     "reason": "Copies the scene base name of a building prototype into out, with the fixed names FRIEDHOF for type 0x1d and ZIGEUNERLAGER for type 0x1f."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/init_LoadBuildingScene.c",
-    "verdict": "part-of",
-    "machine": "app-init-scene-context",
-    "reason": "The C body is a stub; native Gold 0x0050dc30 is Gold's init_LoadGebaeudeScene: it finds a free universe, loads scenes/*gb_<name>.ed3 behind a black overlay, rebuilds the supermap and places characters at their dummies."
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/init_LocalData.c",
     "verdict": "part-of",
     "machine": "app-game-session",

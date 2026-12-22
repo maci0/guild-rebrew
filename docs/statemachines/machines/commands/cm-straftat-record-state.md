@@ -48,7 +48,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 Free slot | add |  | 1 Open | Somebody commits a crime and it is recorded with culprit and victim, so it can be brought to court. The 0x2d byte record is copied from the packet. cm_SendAddStraftat writes 1 into the state field before sending (cm_SendAddStraftat.c:25). | `count = law_count` | `cm_FindFreeCrimeSlot` `gm_AddNeighborhoodLawEffect` `gs_AddBeweis` | `command.c:5961` |
+| 0 | 0 Free slot | add |  | 1 Open | Somebody commits a crime and it is recorded with culprit and victim, so it can be brought to court. The 0x2d byte record is copied from the packet. cm_SendAddStraftat writes 1 into the state field before sending (cm_SendAddStraftat.c:25). | `count = law_count` | `cm_FindFreeCrimeSlot` `gm_AddNeighborhoodLawEffect` `gs_AddBeweis` | `command.c:5970` |
 | 1 | 1 Open | claim | `linked` | Claimed by a trial | A trial starts and takes this crime as one of its charges, because the accuser holds evidence for it. | `ret = 1` |  | `cm_UpdateStraftatState.c:34` |
 | 2 | 1 Open | claim |  | 1 Open | A trial starts but the accuser has no evidence for this crime. It stays open. | `ret = 0` |  | `cm_UpdateStraftatState.c:33` |
 | 3 | Claimed by a trial | release |  | 1 Open | The trial is over or was cancelled. Its charges become ordinary open crimes again. Every record whose state equals the given action id returns to 1. | `ret = 1` |  | `cm_UpdateStraftatState.c:46` |
@@ -102,7 +102,7 @@ stateDiagram-v2
 - cm_ExUpdateStraftatState reports status 1 when at least one record changed, else 2 (cm_ExUpdateStraftatState.c:12-14).
 - gs_RemoveStraftat decrements count first when it is positive, so the simulator's 'count > 1' guard stands for 'count is still nonzero after the decrement'. The initial count comes from the law table: gm_TryRecordCrime (GOLDTL 0x004f4f60, RELOC; GOLD twin gm_TryRecordCrime) copies initial_count of the law entry (gm_GetLawEntry, static table gm_LawEntries at GOLDTL 0x68ff68, 0x1d entries of 0x24 bytes, only .value is written at run time) into the record before cm_SendAddStraftat. The values are 12 for laws 0x10 to 0x1c, 10 for laws 4 and 0xe, 6 for laws 2 and 3 and 0 for the others; the simulator starts at 12. gm_RunRoundUpdate.c:192 calls cm_PruneCompletedStraftaten once per round on the synchronising machine, so an open crime expires after that many rounds, and one with count 0 at the first prune.
 - cm_PruneCompletedStraftaten requests removal of every open record without force and of every claimed record whose action no longer exists with force. After 0x20 requests it steps the command queue until the last one has a status.
-- On an offline client cm_ExAddStraftat numbers the record with its own counter. Online it takes the id the server wrote into the packet (command.c:5948-5952).
-- When all 512 records are in use cm_FindFreeCrimeSlot returns -1 and cm_ExAddStraftat records nothing and returns -1 (command.c:5954-5955, command.c:6025); the crime id counter has already advanced.
+- On an offline client cm_ExAddStraftat numbers the record with its own counter. Online it takes the id the server wrote into the packet (command.c:5957-5961).
+- When all 512 records are in use cm_FindFreeCrimeSlot returns -1 and cm_ExAddStraftat records nothing and returns -1 (command.c:5963-5964, command.c:6034); the crime id counter has already advanced.
 - Removing a record also clears its evidence links in cm_CrimeEvidenceLinks (gs_RemoveStraftat.c:45-59).
 - Callers of the claim: he_StartCourtTrial passes its action id. cut_NotifyProzess and he_ClearEntityActions send the release. Those files belong to other slices.

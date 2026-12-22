@@ -39,9 +39,9 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | No slot table | init |  | Ready | The memory manager starts with empty books. Clears byte, block and peak counters, allocates and zeroes n * 16 bytes, names the root group "_main_:" and clears its counters and next pointer. | `capacity = slots`<br>`anomaly = 0`<br>`group_report = 0`<br>`leaks_freed = 0` | `malloc` | `m_alloc.c:849` |
-| 1 | Ready | shutdown | `live_blocks != 0 \|\| live_bytes != 0` | No slot table | Reports used and leftover counts, then walks all slots, formats "-> Pointer not freed:%s" with the block's tag and frees each live pointer. | `anomaly = 1`<br>`group_report = report_groups`<br>`leaks_freed = live_blocks`<br>`capacity = 0` | `ReportClientMessage` `m_ReportGroupInfo` `free` | `m_alloc.c:1090` |
-| 2 | Ready | shutdown | `report_groups` | No slot table | Clean heap with reporting on: the group report runs and the slot walk finds nothing. | `anomaly = 0`<br>`group_report = 1`<br>`leaks_freed = 0`<br>`capacity = 0` | `m_ReportGroupInfo` `free` | `m_alloc.c:1108` |
-| 3 | Ready | shutdown |  | No slot table | Clean heap: straight to cleanup. Counters are zeroed, group nodes after the root and the slot table are freed. | `anomaly = 0`<br>`group_report = 0`<br>`leaks_freed = 0`<br>`capacity = 0` | `free` | `m_alloc.c:1106` |
+| 1 | Ready | shutdown | `live_blocks != 0 \|\| live_bytes != 0` | No slot table | Reports used and leftover counts, then walks all slots, formats "-> Pointer not freed:%s" with the block's tag and frees each live pointer. | `anomaly = 1`<br>`group_report = report_groups`<br>`leaks_freed = live_blocks`<br>`capacity = 0` | `ReportClientMessage` `m_ReportGroupInfo` `free` | `m_alloc.c:1089` |
+| 2 | Ready | shutdown | `report_groups` | No slot table | Clean heap with reporting on: the group report runs and the slot walk finds nothing. | `anomaly = 0`<br>`group_report = 1`<br>`leaks_freed = 0`<br>`capacity = 0` | `m_ReportGroupInfo` `free` | `m_alloc.c:1107` |
+| 3 | Ready | shutdown |  | No slot table | Clean heap: straight to cleanup. Counters are zeroed, group nodes after the root and the slot table are freed. | `anomaly = 0`<br>`group_report = 0`<br>`leaks_freed = 0`<br>`capacity = 0` | `free` | `m_alloc.c:1105` |
 
 ## Events
 
@@ -79,5 +79,5 @@ stateDiagram-v2
 
 - m_init has no guard against a second call. It would replace the slot table without freeing the old one.
 - SERVER (not SERVERDE): m_alloc without m_init raises the fatal error "m_alloc() called without prior call to m_init()!" (m_alloc.c:516). The client returns 0 silently.
-- The client build of m_ReportGroupInfo and of the leak sweep formats its texts but does not log them. The LogMessageInternal calls exist only in SERVER builds (m_alloc.c:983, m_alloc.c:1118).
+- The client build of m_ReportGroupInfo and of the leak sweep formats its texts but does not log them. The LogMessageInternal calls exist only in SERVER builds (m_alloc.c:983, m_alloc.c:1117).
 - The group report lists each group as "[name] w/ size (k) bytes in n block(s) (called n times)" and skips groups whose name starts with '!' unless they still hold blocks.

@@ -1225,12 +1225,6 @@
     "reason": "Halves every 16-bit pixel of a rectangle in the render surface to darken it."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_DecrementRefcount.c",
-    "verdict": "machine",
-    "machine": "ui-d2-resource-refcount",
-    "reason": "GOLD release of one reference on a resource (or the frame bank it aliases), reporting an invalid refcount when it is already 0."
-  },
-  {
     "file": "src/Develop/Units/d2.v1/d2_DestroyCardGameForm.c",
     "verdict": "part-of",
     "machine": "ui-d2-card-game-dialog",

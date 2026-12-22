@@ -120,11 +120,6 @@
     "machine": "amt-office-holder-flags"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/amt_ReconcileOfficeHolders.c",
-    "verdict": "part-of",
-    "machine": "amt-council-office-reconcile"
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/amt_RetireExpiredRulers.c",
     "verdict": "part-of",
     "machine": "amt-historical-ruler-lifecycle"

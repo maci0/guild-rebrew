@@ -70,7 +70,7 @@
       "to": "menu",
       "event": "open",
       "doc": "The game calls the function, which starts this dialog. The status text slots are not cleared first.",
-      "src": "d2_RunFriedhofSeanceMenu.c:15"
+      "src": "d2_RunFriedhofSeanceMenu.c:17"
     },
     {
       "from": "menu",
@@ -80,21 +80,21 @@
         "d2_RunSeanceAction"
       ],
       "doc": "The player clicks this contact in the room and its dialog opens.",
-      "src": "d2_RunFriedhofSeanceMenu.c:18"
+      "src": "d2_RunFriedhofSeanceMenu.c:20"
     },
     {
       "from": "in-seance",
       "to": "menu",
       "event": "sub-closed",
       "doc": "The nested dialog has ended and the menu reacts to clicks again.",
-      "src": "d2_RunFriedhofSeanceMenu.c:15"
+      "src": "d2_RunFriedhofSeanceMenu.c:17"
     },
     {
       "from": "menu",
       "to": "left",
       "event": "leave",
       "doc": "The frame loop ends, for example because the player left the room.",
-      "src": "d2_RunFriedhofSeanceMenu.c:15"
+      "src": "d2_RunFriedhofSeanceMenu.c:17"
     }
   ],
   "notes": [

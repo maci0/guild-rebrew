@@ -58,16 +58,16 @@ stateDiagram-v2
 | 3 | Collecting entries | add-file | `name_known` | Collecting entries | The same file name was already collected from another source. A "vfs: name collision" text is formatted and the override rule decides which copy is kept. |  | `vfs_GetDirPath` `sprintf` | `0x0042eaf7` |
 | 4 | Collecting entries | add-file |  | Collecting entries | A new file name is appended to the pending list with its source, date and archive number. | `pending++` | `m_PoolAlloc` | `0x0042eca0` |
 | 5 | Collecting entries | find-file |  | Collecting entries | A directory that is still collecting cannot be searched, so the lookup finds nothing here. | `found = 0` |  | `vfs.c:327` |
-| 6 | Collecting entries | remove-file |  | Collecting entries | Nothing can be found in an unfinished directory, so nothing is removed. | `removed = 0` |  | `vfs.c:1528` |
-| 7 | Collecting entries | finish |  | Sorted and searchable | The pending list is copied into one block that holds the table and the names, the list items go back to the pool and the table is sorted by name. | `count = pending`<br>`pending = 0` | `m_alloc` `m_pool_free` `qsort` | `vfs.c:726` |
-| 8 | Sorted and searchable | finish |  | Sorted and searchable | Finishing a loaded directory again finds no pending items and sets the table count to 0, so vfs_FindFile no longer sees its files although the block is kept. Only the two scan roots call vfs_FinishFiles and no caller re-finishes a loaded node, so this path looks unreachable. | `count = 0` |  | `vfs.c:723` |
+| 6 | Collecting entries | remove-file |  | Collecting entries | Nothing can be found in an unfinished directory, so nothing is removed. | `removed = 0` |  | `vfs.c:1531` |
+| 7 | Collecting entries | finish |  | Sorted and searchable | The pending list is copied into one block that holds the table and the names, the list items go back to the pool and the table is sorted by name. | `count = pending`<br>`pending = 0` | `m_alloc` `m_pool_free` `qsort` | `vfs.c:728` |
+| 8 | Sorted and searchable | finish |  | Sorted and searchable | Finishing a loaded directory again finds no pending items and sets the table count to 0, so vfs_FindFile no longer sees its files although the block is kept. Only the two scan roots call vfs_FinishFiles and no caller re-finishes a loaded node, so this path looks unreachable. | `count = 0` |  | `vfs.c:725` |
 | 9 | Sorted and searchable | add-file | `name_known && count > 0` | Sorted and searchable | The name exists in the table. The override rule decides whether the entry now points at the new copy. |  |  | `0x0042ea0b` |
 | 10 | Sorted and searchable | add-file |  | Sorted and searchable | A new name is inserted at its sorted position. The table is rebuilt in a new block one entry larger and the old block freed. | `count++` | `m_alloc` `m_FreeTracked` | `0x0042e862` |
 | 11 | Sorted and searchable | find-file |  | Sorted and searchable | Binary search over the sorted table. With the recurse option the search continues in child directories. | `found = name_known && count > 0` | `bsearch` | `vfs.c:328` |
-| 12 | Sorted and searchable | remove-file | `name_known && count > 0 && entry_is_loose` | Sorted and searchable | A file on disk is deleted: its table entry is closed up (the table is freed when it was the last entry) and the file removed from disk. The entry is dropped even when the disk delete fails; the call then returns 0. | `count--`<br>`removed = disk_ok` | `vfs_GetFilePath` `remove` `m_FreeTracked` | `vfs.c:1531` |
-| 13 | Sorted and searchable | remove-file |  | Sorted and searchable | The file is unknown or lives inside an archive. Archive members cannot be deleted. | `removed = 0` |  | `vfs.c:1543` |
-| 14 | Collecting entries | free-dirs |  | No node | Unmount: pending entries go back to the pool and the node is freed together with its children and siblings. | `pending = 0`<br>`count = 0` | `m_pool_free` `m_FreeTracked` | `vfs.c:1443` |
-| 15 | Sorted and searchable | free-dirs |  | No node | Unmount: the file table and the node are freed together with its children and siblings. | `pending = 0`<br>`count = 0` | `m_FreeTracked` | `vfs.c:1447` |
+| 12 | Sorted and searchable | remove-file | `name_known && count > 0 && entry_is_loose` | Sorted and searchable | A file on disk is deleted: its table entry is closed up (the table is freed when it was the last entry) and the file removed from disk. The entry is dropped even when the disk delete fails; the call then returns 0. | `count--`<br>`removed = disk_ok` | `vfs_GetFilePath` `remove` `m_FreeTracked` | `vfs.c:1534` |
+| 13 | Sorted and searchable | remove-file |  | Sorted and searchable | The file is unknown or lives inside an archive. Archive members cannot be deleted. | `removed = 0` |  | `vfs.c:1546` |
+| 14 | Collecting entries | free-dirs |  | No node | Unmount: pending entries go back to the pool and the node is freed together with its children and siblings. | `pending = 0`<br>`count = 0` | `m_pool_free` `m_FreeTracked` | `vfs.c:1446` |
+| 15 | Sorted and searchable | free-dirs |  | No node | Unmount: the file table and the node are freed together with its children and siblings. | `pending = 0`<br>`count = 0` | `m_FreeTracked` | `vfs.c:1450` |
 
 ## Events
 
@@ -110,5 +110,5 @@ stateDiagram-v2
 ## Notes
 
 - vfs_AddFile is NEAR_MATCHING. Its branches were checked in the native code: lookup call 0x0042e76d, sorted insert 0x0042e862, first entry of an empty table 0x0042e9a4, pending list walk 0x0042ea5c, pool allocations 0x0042eaa0 and 0x0042eca0.
-- The sort uses vfs_CompareFilesNoCase when the flag given to vfs_init is nonzero and vfs_CompareFiles otherwise (vfs.c:716).
+- The sort uses vfs_CompareFilesNoCase when the flag given to vfs_init is nonzero and vfs_CompareFiles otherwise (vfs.c:718).
 - The collision text is only logged in SERVER builds. The client formats it and drops it.

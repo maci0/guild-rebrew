@@ -43,11 +43,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Request queued, id field unset | server-exec |  | Server wrote the id into the packet | The server handles the request and assigns the next free id. Crime id. Same pattern: action chain id (command.c:5537), cutscene id with timeGetTime stamp (command.c:6041), object ids from gm_NextObjectId (for example command.c:3173, 3228, 4715, 6272). | `packet_id = server_next`<br>`server_next++` |  | `command.c:5892` |
-| 1 | Server wrote the id into the packet | client-exec | `online` | Client took the server's id | The command arrives at a client that is connected to a server. Also command.c:6071 (cutscene), command.c:6322 (sermon topic object), command.c:7026 (building). | `used_id = packet_id`<br>`local_next = packet_id` |  | `command.c:5949` |
-| 2 | Request queued, id field unset | client-exec | `!online` | Client used its own counter | There is no server, so the client is its own authority. | `local_next++`<br>`used_id = local_next` |  | `command.c:5952` |
-| 3 | Client took the server's id | again |  | Request queued, id field unset | The next creation request starts the same exchange. |  |  | `command.c:5949` |
-| 4 | Client used its own counter | again |  | Request queued, id field unset | The next creation request is again numbered locally. |  |  | `command.c:5952` |
+| 0 | Request queued, id field unset | server-exec |  | Server wrote the id into the packet | The server handles the request and assigns the next free id. Crime id. Same pattern: action chain id (command.c:5546), cutscene id with timeGetTime stamp (command.c:6050), object ids from gm_NextObjectId (for example command.c:3175, 3230, 4724, 6281). | `packet_id = server_next`<br>`server_next++` |  | `command.c:5901` |
+| 1 | Server wrote the id into the packet | client-exec | `online` | Client took the server's id | The command arrives at a client that is connected to a server. Also command.c:6080 (cutscene), command.c:6331 (sermon topic object), command.c:7035 (building). | `used_id = packet_id`<br>`local_next = packet_id` |  | `command.c:5958` |
+| 2 | Request queued, id field unset | client-exec | `!online` | Client used its own counter | There is no server, so the client is its own authority. | `local_next++`<br>`used_id = local_next` |  | `command.c:5961` |
+| 3 | Client took the server's id | again |  | Request queued, id field unset | The next creation request starts the same exchange. |  |  | `command.c:5958` |
+| 4 | Client used its own counter | again |  | Request queued, id field unset | The next creation request is again numbered locally. |  |  | `command.c:5961` |
 
 ## Events
 
@@ -80,6 +80,6 @@ stateDiagram-v2
 
 ## Notes
 
-- Handlers that need randomness do the same with a seed: the server stores rand() in the packet and seeds itself, the client seeds from the packet (for example command.c:3229-3231 and cm_ClientExEmployWorker.c:34-40).
-- The offline path for the crime id increments first and uses the new value (command.c:5952). Other record types let their allocator advance the counter.
+- Handlers that need randomness do the same with a seed: the server stores rand() in the packet and seeds itself, the client seeds from the packet (for example command.c:3231-3233 and cm_ClientExEmployWorker.c:34-40).
+- The offline path for the crime id increments first and uses the new value (command.c:5961). Other record types let their allocator advance the counter.
 - Offline there is no server step: cm_FlushCommandQueue moves the request straight into the execute queue.

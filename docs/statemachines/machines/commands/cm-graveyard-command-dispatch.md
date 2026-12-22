@@ -74,28 +74,28 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Idle | exec-client | `sub == 0` | 0 gv_BuryInGrave | Client: A dead character is buried in a grave. Meaning taken from the callee name. |  | `gv_BuryInGrave` | `cm_graveyard_war_commands.c:96` |
-| 1 | Idle | exec-server | `sub == 0` | 0 gv_BuryInGrave | Server: the same slot of the server's switch. A dead character is buried in a grave. The server's callee names differ for slots 0 and 1. |  | `AssignProductionSlot` | `command.c:7678` |
+| 1 | Idle | exec-server | `sub == 0` | 0 gv_BuryInGrave | Server: the same slot of the server's switch. A dead character is buried in a grave. The server's callee names differ for slots 0 and 1. |  | `AssignProductionSlot` | `command.c:7687` |
 | 2 | 0 gv_BuryInGrave | return |  | Idle | The callee's result decides success: 0 means done, anything else means refused. | `status = r == 0 ? 1 : 2` |  | `cm_graveyard_war_commands.c:120` |
 | 3 | Idle | exec-client | `sub == 1` | 1 gv_RentGravePlot | Client: A grave plot is rented. Meaning taken from the callee name. |  | `gv_RentGravePlot` | `cm_graveyard_war_commands.c:99` |
-| 4 | Idle | exec-server | `sub == 1` | 1 gv_RentGravePlot | Server: the same slot of the server's switch. A grave plot is rented. The server's callee names differ for slots 0 and 1. |  | `gv_HireProductionWorker` | `command.c:7681` |
+| 4 | Idle | exec-server | `sub == 1` | 1 gv_RentGravePlot | Server: the same slot of the server's switch. A grave plot is rented. The server's callee names differ for slots 0 and 1. |  | `gv_HireProductionWorker` | `command.c:7690` |
 | 5 | 1 gv_RentGravePlot | return |  | Idle | The callee's result decides success: 0 means done, anything else means refused. | `status = r == 0 ? 1 : 2` |  | `cm_graveyard_war_commands.c:120` |
 | 6 | Idle | exec-client | `sub == 2` | 2 gv_ExtendProductionTime | Client: A rental or production period is extended. The exact object is not established. Meaning taken from the callee name. |  | `gv_ExtendProductionTime` | `cm_graveyard_war_commands.c:102` |
-| 7 | Idle | exec-server | `sub == 2` | 2 gv_ExtendProductionTime | Server: the same slot of the server's switch. A rental or production period is extended. The exact object is not established. The server's callee names differ for slots 0 and 1. |  | `gv_ExtendProductionTime` | `command.c:7684` |
+| 7 | Idle | exec-server | `sub == 2` | 2 gv_ExtendProductionTime | Server: the same slot of the server's switch. A rental or production period is extended. The exact object is not established. The server's callee names differ for slots 0 and 1. |  | `gv_ExtendProductionTime` | `command.c:7693` |
 | 8 | 2 gv_ExtendProductionTime | return |  | Idle | The callee's result decides success: 0 means done, anything else means refused. | `status = r == 0 ? 1 : 2` |  | `cm_graveyard_war_commands.c:120` |
 | 9 | Idle | exec-client | `sub == 3` | 3 gv_SetGraveHolder | Client: The holder of a grave is set. Meaning taken from the callee name. |  | `gv_SetGraveHolder` | `cm_graveyard_war_commands.c:105` |
-| 10 | Idle | exec-server | `sub == 3` | 3 gv_SetGraveHolder | Server: the same slot of the server's switch. The holder of a grave is set. The server's callee names differ for slots 0 and 1. |  | `gv_SetGraveHolder` | `command.c:7687` |
+| 10 | Idle | exec-server | `sub == 3` | 3 gv_SetGraveHolder | Server: the same slot of the server's switch. The holder of a grave is set. The server's callee names differ for slots 0 and 1. |  | `gv_SetGraveHolder` | `command.c:7696` |
 | 11 | 3 gv_SetGraveHolder | return |  | Idle | The callee's result decides success: 0 means done, anything else means refused. | `status = r == 0 ? 1 : 2` |  | `cm_graveyard_war_commands.c:120` |
 | 12 | Idle | exec-client | `sub == 4` | 4 gv_ActivateSection | Client: A section of the graveyard is opened for use. Meaning taken from the callee name. |  | `gv_ActivateSection` | `cm_graveyard_war_commands.c:108` |
-| 13 | Idle | exec-server | `sub == 4` | 4 gv_ActivateSection | Server: the same slot of the server's switch. A section of the graveyard is opened for use. The server's callee names differ for slots 0 and 1. |  | `gv_ActivateSection` | `command.c:7690` |
+| 13 | Idle | exec-server | `sub == 4` | 4 gv_ActivateSection | Server: the same slot of the server's switch. A section of the graveyard is opened for use. The server's callee names differ for slots 0 and 1. |  | `gv_ActivateSection` | `command.c:7699` |
 | 14 | 4 gv_ActivateSection | return |  | Idle | The callee's result decides success: 0 means done, anything else means refused. | `status = r == 0 ? 1 : 2` |  | `cm_graveyard_war_commands.c:120` |
 | 15 | Idle | exec-client | `sub == 5` | 5 gv_UpdateGraveCondition | Client: The condition of a grave is updated (upkeep or decay). Meaning taken from the callee name. |  | `gv_UpdateGraveCondition` | `cm_graveyard_war_commands.c:111` |
-| 16 | Idle | exec-server | `sub == 5` | 5 gv_UpdateGraveCondition | Server: the same slot of the server's switch. The condition of a grave is updated (upkeep or decay). The server's callee names differ for slots 0 and 1. |  | `gv_UpdateGraveCondition` | `command.c:7693` |
+| 16 | Idle | exec-server | `sub == 5` | 5 gv_UpdateGraveCondition | Server: the same slot of the server's switch. The condition of a grave is updated (upkeep or decay). The server's callee names differ for slots 0 and 1. |  | `gv_UpdateGraveCondition` | `command.c:7702` |
 | 17 | 5 gv_UpdateGraveCondition | return |  | Idle | The callee's result decides success: 0 means done, anything else means refused. | `status = r == 0 ? 1 : 2` |  | `cm_graveyard_war_commands.c:120` |
 | 18 | Idle | exec-client | `sub == 6` | 6 gv_ValidateEntityAction | Client: An action on a graveyard entity is validated. Its purpose beyond the name is unknown. Meaning taken from the callee name. |  | `gv_ValidateEntityAction` | `cm_graveyard_war_commands.c:114` |
-| 19 | Idle | exec-server | `sub == 6` | 6 gv_ValidateEntityAction | Server: the same slot of the server's switch. An action on a graveyard entity is validated. Its purpose beyond the name is unknown. The server's callee names differ for slots 0 and 1. |  | `gv_ValidateEntityAction` | `command.c:7696` |
+| 19 | Idle | exec-server | `sub == 6` | 6 gv_ValidateEntityAction | Server: the same slot of the server's switch. An action on a graveyard entity is validated. Its purpose beyond the name is unknown. The server's callee names differ for slots 0 and 1. |  | `gv_ValidateEntityAction` | `command.c:7705` |
 | 20 | 6 gv_ValidateEntityAction | return |  | Idle | The callee's result decides success: 0 means done, anything else means refused. | `status = r == 0 ? 1 : 2` |  | `cm_graveyard_war_commands.c:120` |
 | 21 | Idle | exec-client | `sub > 6` | Unknown sub command, returns -1 | The client does not know this sub command. | `status = 2` |  | `cm_graveyard_war_commands.c:118` |
-| 22 | Idle | exec-server | `sub > 6` | Unknown sub command, returns -1 | The server does not know this sub command. |  |  | `command.c:7700` |
+| 22 | Idle | exec-server | `sub > 6` | Unknown sub command, returns -1 | The server does not know this sub command. |  |  | `command.c:7709` |
 | 23 | Unknown sub command, returns -1 | return |  | Idle | No callee runs. The handler returns -1 and the client status stays at the preset 2. |  |  | `cm_graveyard_war_commands.c:118` |
 
 ## Events
@@ -124,6 +124,6 @@ stateDiagram-v2
 ## Notes
 
 - The server names for sub commands 0 and 1 (AssignProductionSlot, gv_HireProductionWorker) and the function name cm_DispatchProduction are inherited labels for the same slots.
-- Client: online it copies the id at +0x27 into gm_NextEntityId, offline it writes rand() to +0x2b (cm_graveyard_war_commands.c:88-93). Server: writes gm_NextObjectId to +0x27 and rand() to +0x2b (command.c:7673-7675).
+- Client: online it copies the id at +0x27 into gm_NextEntityId, offline it writes rand() to +0x2b (cm_graveyard_war_commands.c:88-93). Server: writes gm_NextObjectId to +0x27 and rand() to +0x2b (command.c:7682-7684).
 - cm_DispatchGraveyardCommand does not exist in GOLD (cm_graveyard_war_commands.c:73). GOLD slot 0x60 points at a function without an inventory name.
 - The graveyard callees themselves belong to another slice.

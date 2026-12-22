@@ -51,7 +51,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `reset` | nt_ResetPacketStats() | First call in nt_ConnectTcp (nt_ConnectToHost in GOLD), and at every round start in main_RundenBeginn right after nt_FormatPacketStats (main_RundenBeginn.c:52-53). |
+| `reset` | nt_ResetPacketStats() | First call in nt_ConnectTcp (nt_ConnectTcp in GOLD), and at every round start in main_RundenBeginn right after nt_FormatPacketStats (main_RundenBeginn.c:52-53). |
 | `record-recv` | nt_RecordPacketStats(cmd, len, 1) | nt_Recv completed a command. |
 | `record-send` | nt_RecordPacketStats(cmd, len, 0) | nt_FlushSend completed a command. |
 

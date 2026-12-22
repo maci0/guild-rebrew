@@ -72,7 +72,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Record allocated | create |  | 0 Send attackers | Due time = now + 1 second. |  | `gm_AddTime` | `he_InitAngriff.c:10` |
 | 1 | any state | cancel |  | -2 Owner invalid | The owner entity of the action no longer exists or was replaced. The framework marks the record so the handler removes it on this dispatch. Kind 0x49 is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction.c:75` |
-| 2 | any state | abort |  | -1 Cancelled | Another part of the game cancels this action. The handler sees the cancel value on its next dispatch. |  |  | `command.c:5577` |
+| 2 | any state | abort |  | -1 Cancelled | Another part of the game cancels this action. The handler sees the cancel value on its next dispatch. |  |  | `command.c:5586` |
 | 3 | 0 Send attackers | tick | `!buildings_found` | Record freed | Jumps to the shared he_FreeAction at 0x0056c8af. |  | `he_FreeAction` | `0x0056c02c` |
 | 4 | 0 Send attackers | tick |  | 1 Wait for arrival | For each of the 8 actor ids that is not -1: cancel its actions, walk to the target building, assign this record to its entity slot. Due time = now + 10 minutes. |  | `gm_LookupEntityRecordById` `cm_SendCancelCharacterActions` `ch_StartMovement` `he_AssignActionSlot` `gm_AddTime` | `0x0056c0cf` |
 | 5 | 1 Wait for arrival | tick | `walking` | 1 Wait for arrival | Due time = now + 10 minutes. |  | `gm_AddTime` | `0x0056c190` |

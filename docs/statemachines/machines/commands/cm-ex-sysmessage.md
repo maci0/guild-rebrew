@@ -178,11 +178,11 @@ stateDiagram-v2
 | 43 | Idle | exec-client | `sub > 20` | Sub type above 20 | A sub type this version does not know. It is accepted and ignored. | `status = 1` |  | `0x004c9589` |
 | 44 | Refused, status 2 | return |  | Idle | The message is handled. The queue walker continues. |  |  | `0x004c98e9` |
 | 45 | Sub type above 20 | return |  | Idle | The message is handled. The queue walker continues. |  |  | `0x004c98e9` |
-| 46 | Idle | exec-server | `sub == 1` | 1 no client action | The server notes that this player sent message 1. What flag 0x20 is used for was not traced. Sets connection flag 0x20. |  |  | `command.c:5597` |
-| 47 | Idle | exec-server | `sub == 0xe` | 14 sync marker, no client action | The server notes that this player is in sync. Sets connection flag 0x40. |  |  | `command.c:5601` |
-| 48 | Idle | exec-server | `sub == 0x12` | 18 game speed | The server adopts the new game speed as well, so its own tick length matches. Clamps the index to 4 and sets cm_SimulationTickIntervalMs and cm_GameSpeedIndex. |  |  | `command.c:5605` |
-| 49 | Idle | exec-server |  | Server: no action for this sub type | Any other sub type passes through the server untouched. |  |  | `command.c:5613` |
-| 50 | Server: no action for this sub type | return |  | Idle | The message is handled. The queue walker continues. |  |  | `command.c:5613` |
+| 46 | Idle | exec-server | `sub == 1` | 1 no client action | The server notes that this player sent message 1. What flag 0x20 is used for was not traced. Sets connection flag 0x20. |  |  | `command.c:5606` |
+| 47 | Idle | exec-server | `sub == 0xe` | 14 sync marker, no client action | The server notes that this player is in sync. Sets connection flag 0x40. |  |  | `command.c:5610` |
+| 48 | Idle | exec-server | `sub == 0x12` | 18 game speed | The server adopts the new game speed as well, so its own tick length matches. Clamps the index to 4 and sets cm_SimulationTickIntervalMs and cm_GameSpeedIndex. |  |  | `command.c:5614` |
+| 49 | Idle | exec-server |  | Server: no action for this sub type | Any other sub type passes through the server untouched. |  |  | `command.c:5622` |
+| 50 | Server: no action for this sub type | return |  | Idle | The message is handled. The queue walker continues. |  |  | `command.c:5622` |
 
 ## Events
 

@@ -49,18 +49,18 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | mount |  | Classify the path | A path arrives, either the data root from vfs_init or a sub path from the recursion. | `files = 0`<br>`subdirs = 0`<br>`archives = 0`<br>`finished = 0`<br>`ret = 0` |  | `vfs.c:1273` |
-| 1 | Classify the path | automatic | `!ends_with_slash && ext_kind == 1 && zip_opens` | Idle | The path is a game archive. Every member with a nonzero size is entered under a directory named like the archive without its extension, with its position in the zip and its DOS date. | `archives = 1` | `vfs_ScanArchive` `unzOpen` `vfs_GetSubDir` `vfs_AddPath` `unzClose` | `vfs.c:1283` |
-| 2 | Classify the path | automatic | `!ends_with_slash && ext_kind == 1` | Idle | The archive cannot be opened as a zip file and contributes nothing to the tree. |  |  | `vfs.c:1395` |
-| 3 | Classify the path | automatic | `!ends_with_slash && ext_kind == 2` | Idle | A path with some other extension is neither archive nor folder. Nothing is mounted. |  |  | `vfs.c:1280` |
-| 4 | Classify the path | automatic | `dir_exists` | Listing a folder | The path is a folder. Its node is found or created under the parent, named by the last path component (the full path for the root). | `ret = 1` | `FindFirstFileA` `vfs_GetSubDir` | `vfs.c:1314` |
-| 5 | Classify the path | automatic |  | Idle | The folder does not exist or is unreadable. No node is returned. |  |  | `vfs.c:1295` |
-| 6 | Listing a folder | entry | `entry_kind == 0` | Listing a folder | The entries "." and ".." are skipped. |  |  | `vfs.c:1316` |
-| 7 | Listing a folder | entry | `entry_kind == 1` | Listing a folder | A sub folder is mounted below this node by a recursive call. | `subdirs++` | `vfs_MountPath` | `vfs.c:1323` |
-| 8 | Listing a folder | entry | `entry_kind == 2` | Listing a folder | A file with an archive extension is not listed as a file. It is mounted as an archive below this node. | `archives++` | `vfs_MountPath` | `vfs.c:1335` |
-| 9 | Listing a folder | entry |  | Listing a folder | A plain file on disk is added with its last write time packed as a DOS date, which later decides between this copy and a copy inside an archive. | `files++` | `FileTimeToLocalFileTime` `FileTimeToSystemTime` `vfs_AddFile` | `vfs.c:1345` |
-| 10 | Listing a folder | end-of-dir | `is_root` | Idle | The outermost call is done: all pending entry lists in the tree are turned into sorted file tables, so lookups start to work. | `finished = 1` | `FindClose` `vfs_FinishFiles` | `vfs.c:1361` |
-| 11 | Listing a folder | end-of-dir |  | Idle | A nested folder is done. Its entries stay pending until the outermost call finishes the tree. |  | `FindClose` | `vfs.c:1357` |
+| 0 | Idle | mount |  | Classify the path | A path arrives, either the data root from vfs_init or a sub path from the recursion. | `files = 0`<br>`subdirs = 0`<br>`archives = 0`<br>`finished = 0`<br>`ret = 0` |  | `vfs.c:1276` |
+| 1 | Classify the path | automatic | `!ends_with_slash && ext_kind == 1 && zip_opens` | Idle | The path is a game archive. Every member with a nonzero size is entered under a directory named like the archive without its extension, with its position in the zip and its DOS date. | `archives = 1` | `vfs_ScanArchive` `unzOpen` `vfs_GetSubDir` `vfs_AddPath` `unzClose` | `vfs.c:1286` |
+| 2 | Classify the path | automatic | `!ends_with_slash && ext_kind == 1` | Idle | The archive cannot be opened as a zip file and contributes nothing to the tree. |  |  | `vfs.c:1398` |
+| 3 | Classify the path | automatic | `!ends_with_slash && ext_kind == 2` | Idle | A path with some other extension is neither archive nor folder. Nothing is mounted. |  |  | `vfs.c:1283` |
+| 4 | Classify the path | automatic | `dir_exists` | Listing a folder | The path is a folder. Its node is found or created under the parent, named by the last path component (the full path for the root). | `ret = 1` | `FindFirstFileA` `vfs_GetSubDir` | `vfs.c:1317` |
+| 5 | Classify the path | automatic |  | Idle | The folder does not exist or is unreadable. No node is returned. |  |  | `vfs.c:1298` |
+| 6 | Listing a folder | entry | `entry_kind == 0` | Listing a folder | The entries "." and ".." are skipped. |  |  | `vfs.c:1319` |
+| 7 | Listing a folder | entry | `entry_kind == 1` | Listing a folder | A sub folder is mounted below this node by a recursive call. | `subdirs++` | `vfs_MountPath` | `vfs.c:1326` |
+| 8 | Listing a folder | entry | `entry_kind == 2` | Listing a folder | A file with an archive extension is not listed as a file. It is mounted as an archive below this node. | `archives++` | `vfs_MountPath` | `vfs.c:1338` |
+| 9 | Listing a folder | entry |  | Listing a folder | A plain file on disk is added with its last write time packed as a DOS date, which later decides between this copy and a copy inside an archive. | `files++` | `FileTimeToLocalFileTime` `FileTimeToSystemTime` `vfs_AddFile` | `vfs.c:1348` |
+| 10 | Listing a folder | end-of-dir | `is_root` | Idle | The outermost call is done: all pending entry lists in the tree are turned into sorted file tables, so lookups start to work. | `finished = 1` | `FindClose` `vfs_FinishFiles` | `vfs.c:1364` |
+| 11 | Listing a folder | end-of-dir |  | Idle | A nested folder is done. Its entries stay pending until the outermost call finishes the tree. |  | `FindClose` | `vfs.c:1360` |
 
 ## Events
 
@@ -100,5 +100,5 @@ stateDiagram-v2
 ## Notes
 
 - Archive extensions are stored 6 bytes apart in vfs_ArchiveExtensions in the order .BIN5, .BIN4, .BIN3, .BIN2, .BIN1, .BIN0, .BIN. The index in this list is the archive number stored with each packed entry (0 for .BIN5, 6 for .BIN).
-- vfs_ScanArchive passes the zip position as the `stamp` argument and the member's DOS date (info[4]) as the `offset` argument of the add call. The loose file branch passes the packed last write time in the same `offset` argument (vfs.c:1352, vfs.c:1417). The field named offset therefore holds a DOS date and time.
+- vfs_ScanArchive passes the zip position as the `stamp` argument and the member's DOS date (info[4]) as the `offset` argument of the add call. The loose file branch passes the packed last write time in the same `offset` argument (vfs.c:1355, vfs.c:1420). The field named offset therefore holds a DOS date and time.
 - The model handles one folder level. Recursive calls are shown as calls on the entry transitions.

@@ -31,8 +31,8 @@
       "basis": "source"
     },
     {
-      "function": "vfs_OpenMemoryStream",
-      "file": "src/Develop/Units/vfs/vfs_OpenMemoryStream.c",
+      "function": "vfs_OpenStream",
+      "file": "src/Develop/Units/vfs/vfs.c",
       "module": "GOLD",
       "va": "0x004311d0",
       "status": "SIZE_MISMATCH",
@@ -454,7 +454,7 @@
         "err = 4"
       ],
       "doc": "A null buffer or a size of 0 or less is refused before a stream is allocated.",
-      "src": "vfs.c:2997"
+      "src": "vfs.c:3003"
     },
     {
       "from": "closed",
@@ -470,7 +470,7 @@
         "m_pool_free"
       ],
       "doc": "zlib cannot be set up, so the fresh stream record is returned to the pool.",
-      "src": "vfs.c:3095"
+      "src": "vfs.c:3101"
     },
     {
       "from": "closed",
@@ -487,7 +487,7 @@
         "inflateInit2_"
       ],
       "doc": "The buffer holds gzip data, detected by its magic bytes or demanded with Z. Inflate starts behind the 10 byte header.",
-      "src": "vfs.c:3044"
+      "src": "vfs.c:3050"
     },
     {
       "from": "closed",
@@ -503,7 +503,7 @@
         "m_PoolAlloc"
       ],
       "doc": "The buffer is read as it is: mode N, a buffer of 10 bytes or less, or no gzip magic.",
-      "src": "vfs.c:3039"
+      "src": "vfs.c:3045"
     },
     {
       "from": "closed",
@@ -519,7 +519,7 @@
         "m_pool_free"
       ],
       "doc": "A compressed write needs room for the 10 byte gzip header and the 8 byte trailer. A smaller buffer is refused.",
-      "src": "vfs.c:3056"
+      "src": "vfs.c:3062"
     },
     {
       "from": "closed",
@@ -536,7 +536,7 @@
         "deflateInit2_"
       ],
       "doc": "Compressed write into memory: a gzip header is stored at the start of the buffer and deflate is set up for the rest.",
-      "src": "vfs.c:3055"
+      "src": "vfs.c:3061"
     },
     {
       "from": "closed",
@@ -551,7 +551,7 @@
         "m_PoolAlloc"
       ],
       "doc": "Raw write into memory, mode letters W and N.",
-      "src": "vfs.c:3082"
+      "src": "vfs.c:3088"
     },
     {
       "from": "file-read",
@@ -566,7 +566,7 @@
         "m_pool_free"
       ],
       "doc": "The C file is closed. The stream record goes back to the stream pool and the open stream counter drops by one.",
-      "src": "vfs.c:2072"
+      "src": "vfs.c:2071"
     },
     {
       "from": "gz-read",
@@ -581,7 +581,7 @@
         "m_pool_free"
       ],
       "doc": "The gzip file is closed. The stream record goes back to the stream pool and the open stream counter drops by one.",
-      "src": "vfs.c:2069"
+      "src": "vfs.c:2068"
     },
     {
       "from": "zip-read",
@@ -597,7 +597,7 @@
         "m_pool_free"
       ],
       "doc": "The member and its archive are closed. The stream record goes back to the stream pool and the open stream counter drops by one.",
-      "src": "vfs.c:2065"
+      "src": "vfs.c:2064"
     },
     {
       "from": "file-write",
@@ -612,7 +612,7 @@
         "m_pool_free"
       ],
       "doc": "The written file is flushed and closed. The stream record goes back to the stream pool and the open stream counter drops by one.",
-      "src": "vfs.c:2072"
+      "src": "vfs.c:2071"
     },
     {
       "from": "gz-write",
@@ -627,7 +627,7 @@
         "m_pool_free"
       ],
       "doc": "The gzip file is finished and closed. The stream record goes back to the stream pool and the open stream counter drops by one.",
-      "src": "vfs.c:2069"
+      "src": "vfs.c:2068"
     },
     {
       "from": "mem-read",
@@ -641,7 +641,7 @@
         "m_pool_free"
       ],
       "doc": "The caller keeps its buffer. The stream record goes back to the stream pool and the open stream counter drops by one.",
-      "src": "vfs.c:2076"
+      "src": "vfs.c:2075"
     },
     {
       "from": "mem-inflate",
@@ -656,7 +656,7 @@
         "m_pool_free"
       ],
       "doc": "The inflate state is released. The stream record goes back to the stream pool and the open stream counter drops by one.",
-      "src": "vfs.c:2030"
+      "src": "vfs.c:2029"
     },
     {
       "from": "mem-write",
@@ -670,7 +670,7 @@
         "m_pool_free"
       ],
       "doc": "The close call returns how many bytes were written into the buffer. The stream record goes back to the stream pool and the open stream counter drops by one.",
-      "src": "vfs.c:2058"
+      "src": "vfs.c:2057"
     },
     {
       "from": "mem-deflate",
@@ -686,7 +686,7 @@
         "m_pool_free"
       ],
       "doc": "Deflate is finished, the checksum and the uncompressed length are appended when 8 bytes are left, and the close call returns the compressed size. The stream record goes back to the stream pool and the open stream counter drops by one.",
-      "src": "vfs.c:2033"
+      "src": "vfs.c:2032"
     },
     {
       "from": "closed",
@@ -696,14 +696,14 @@
         "ret = 0"
       ],
       "doc": "Closing a null stream does nothing.",
-      "src": "vfs.c:2026"
+      "src": "vfs.c:2025"
     }
   ],
   "notes": [
     "vfs_Tfopen is SIZE_MISMATCH. The transitions of the fopen event cite the native code, which was compared with the C branch by branch: argument checks 0x0042ff69 to 0x0042ff90, lookup 0x0043000c, stream flag writes 0x004301b5 (zip), 0x0043032e (file), 0x00430346 (read streams) and 0x00430507 (write streams).",
     "When the lookup still fails after the new name was added, the write branch reports \"vfs_Tfopen: Could write to ...\" through ReportClientMessage (0x0043050e). This case has no input in the model.",
     "The \"Could not find\" text is formatted but not reported in the client build.",
-    "GOLD: the memory open function is vfs_OpenMemoryStream at 0x004311d0 (SIZE_MISMATCH). Its letter jump table (0x00431464), pool allocation (0x0043125f) and cleanup (0x004313d0) match vfs_OpenStream.",
+    "GOLD: the memory open function is vfs_OpenStream at 0x004311d0 (SIZE_MISMATCH). Its letter jump table (0x00431464), pool allocation (0x0043125f) and cleanup (0x004313d0) match vfs_OpenStream.",
     "Mode byte at stream + 0x13c: mask 1 read, mask 2 binary, mask 4 first read not yet probed, mask 8 compressed, mask 0x10 zip member, mask 0x20 memory.",
     "On close with ret = 1 the real return value is the byte count at stream + 0x114.",
     "Zip member open: when unzGoToFilePos succeeds but the member name read back differs from the entry, the native code skips unzOpenCurrentFile and still returns a stream (0x0043017f jumps to 0x0043018c, which tests only the unzGoToFilePos result); reads of that stream then fail.",

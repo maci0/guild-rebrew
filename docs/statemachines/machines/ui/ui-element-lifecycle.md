@@ -67,13 +67,13 @@ stateDiagram-v2
 | 8 | Control in use | destroy |  | Release by kind | A used control is being removed from the screen. |  |  | `d2_DestroyGuiElement.c:66` |
 | 9 | Slot unused | destroy |  | Slot unused | Destroying an unused slot does nothing. |  |  | `d2_DestroyGuiElement.c:63` |
 | 10 | Release by kind | automatic | `kind == 0x43` | Slot unused | Kind 0x43 owns a heap block in its data field, which is freed. | `released = kind` | `m_FreeTracked` | `d2_DestroyGuiElement.c:67` |
-| 11 | Release by kind | automatic | `kind == 4` | Slot unused | The animation playback slot is given back. | `released = kind` | `d2_ClearAnimationSlot` `d2_DecrementRefcount` | `d2_DestroyGuiElement.c:72` |
+| 11 | Release by kind | automatic | `kind == 4` | Slot unused | The animation playback slot is given back. | `released = kind` | `d2_ClearAnimationSlot` `d2_SubRefcount` | `d2_DestroyGuiElement.c:72` |
 | 12 | Release by kind | automatic | `kind == 0x40` | Slot unused | The window record this control stands for is released. | `released = kind` | `d2_DestroyElementWindow` | `d2_DestroyGuiElement.c:75` |
-| 13 | Release by kind | automatic | `kind == 0x41` | Slot unused | The input field record is cleared. If it had the keyboard focus the focus is dropped. | `released = kind` | `d2_DecrementRefcount` | `d2_DestroyGuiElement.c:78` |
+| 13 | Release by kind | automatic | `kind == 0x41` | Slot unused | The input field record is cleared. If it had the keyboard focus the focus is dropped. | `released = kind` | `d2_SubRefcount` | `d2_DestroyGuiElement.c:78` |
 | 14 | Release by kind | automatic | `kind == 0x45` | Slot unused | The slider's own surface is destroyed. | `released = kind` | `d2_ReleaseSurface` | `d2_DestroyGuiElement.c:89` |
-| 15 | Release by kind | automatic | `kind == 9` | Slot unused | Kind 9 clears the back pointer its parent keeps to it. | `released = kind` | `d2_DecrementRefcount` | `d2_DestroyGuiElement.c:92` |
+| 15 | Release by kind | automatic | `kind == 9` | Slot unused | Kind 9 clears the back pointer its parent keeps to it. | `released = kind` | `d2_SubRefcount` | `d2_DestroyGuiElement.c:92` |
 | 16 | Release by kind | automatic | `kind == 0x47` | Slot unused | Kind 0x47 owns a buffer, which is freed. | `released = kind` | `m_FreeTracked` | `d2_DestroyGuiElement.c:97` |
-| 17 | Release by kind | automatic |  | Slot unused | Common tail for every kind: kinds below 0x40 drop their resource reference, the control leaves its parent's child list and the z order, and its screen area is marked for redraw. |  | `d2_DecrementRefcount` `d2_QueueDirtyRect` `d2_AddDirtyRect` | `d2_DestroyGuiElement.c:104` |
+| 17 | Release by kind | automatic |  | Slot unused | Common tail for every kind: kinds below 0x40 drop their resource reference, the control leaves its parent's child list and the z order, and its screen area is marked for redraw. |  | `d2_SubRefcount` `d2_QueueDirtyRect` `d2_AddDirtyRect` | `d2_DestroyGuiElement.c:104` |
 
 ## Events
 
@@ -98,11 +98,11 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `d2_CreateElementCore` | native disassembly | NEAR_MATCHING | GOLDTL `0x004699c0` | [`d2_CreateElementCore.c`](../../../../src/Develop/Units/d2.v1/d2_CreateElementCore.c) |
 | `d2_DestroyElement` | C source | RELOC | GOLD `0x0046e700` | [`d2_DestroyGuiElement.c`](../../../../src/Develop/Units/d2.v1/d2_DestroyGuiElement.c) |
-| `d2_AssignElementFont` | C source | RELOC | GOLD `0x004760a0` | [`d2_AssignElementFont.c`](../../../../src/Develop/Units/d2.v1/d2_AssignElementFont.c) |
+| `d2_AssignElementFont` | C source | UNKNOWN | GOLD `0x004760a0` | [`d2_AssignElementFont.c`](../../../../src/Develop/Units/d2.v1/d2_AssignElementFont.c) |
 
 ## Sub-machines
 
-- [2D resource reference count](ui-d2-resource-refcount.md): Each 0x54-byte entry of d2_FileObjTable (one interface image or sprite resource) counts how many GUI controls use it at +0x40 and stores the game tick of the last new use at +0x48. Creating a control, field, text button, form item or backdrop raises the count; d2_DecrementRefcount lowers it. A sub-image entry (kind 5 or 8 with offset 0) counts on its parent entry (+0x4c) instead.
+- [2D resource reference count](ui-d2-resource-refcount.md): Each 0x54-byte entry of d2_FileObjTable (one interface image or sprite resource) counts how many GUI controls use it at +0x40 and stores the game tick of the last new use at +0x48. Creating a control, field, text button, form item or backdrop raises the count; d2_SubRefcount lowers it. A sub-image entry (kind 5 or 8 with offset 0) counts on its parent entry (+0x4c) instead.
 
 ## Notes
 

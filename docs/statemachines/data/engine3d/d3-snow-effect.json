@@ -110,7 +110,7 @@
       "from": "absent",
       "to": "alloc",
       "event": "create",
-      "src": "d3_CreateSnowEffect.c:71",
+      "src": "d3_CreateSnowEffect.c:73",
       "doc": "The game creates the snowfall with an initial number of flakes."
     },
     {
@@ -121,7 +121,7 @@
         "m_alloc"
       ],
       "doc": "No memory for the snowfall record, so no snow is created. Returns 0.",
-      "src": "d3_CreateSnowEffect.c:73"
+      "src": "d3_CreateSnowEffect.c:75"
     },
     {
       "from": "alloc",
@@ -132,7 +132,7 @@
         "m_FreeTracked"
       ],
       "doc": "No memory for the flakes, so the half-built snowfall is discarded. The record is freed again. Returns 0.",
-      "src": "d3_CreateSnowEffect.c:115"
+      "src": "d3_CreateSnowEffect.c:117"
     },
     {
       "from": "alloc",
@@ -148,7 +148,7 @@
         "d3_LoadTextureSurfaceTl"
       ],
       "doc": "The snowfall exists: flakes are scattered at random around the camera and the flake picture is loaded. All four count fields get the request, field +0x10 is 5, the camera angles and position are stored, and a count below 1 still allocates one flake.",
-      "src": "d3_CreateSnowEffect.c:76"
+      "src": "d3_CreateSnowEffect.c:78"
     },
     {
       "from": "alive",

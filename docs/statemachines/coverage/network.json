@@ -26,12 +26,6 @@
     "machine": "net-connect-tcp"
   },
   {
-    "file": "src/Develop/Units/net/nt_ConnectToHost.c",
-    "verdict": "part-of",
-    "machine": "net-connect-tcp",
-    "reason": "GOLD edition variant of nt_ConnectTcp."
-  },
-  {
     "file": "src/Develop/Units/net/nt_Recv.c",
     "verdict": "machine",
     "machine": "net-client-recv",

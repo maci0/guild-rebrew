@@ -8,8 +8,8 @@
   "summary": "Modal click menu that offers contact_SEANCE and starts d2_RunSeanceAction on a click. It exists only in the GOLD edition.",
   "sources": [
     {
-      "function": "d2_RunSeanceContactDialog",
-      "file": "src/Develop/Units/d2.v1/d2_RunSeanceContactDialog.c",
+      "function": "d2_RunFriedhofSeanceMenu",
+      "file": "src/Develop/Units/d2.v1/d2_RunFriedhofSeanceMenu.c",
       "module": "GOLD",
       "va": "0x00587960",
       "status": "RELOC",
@@ -28,7 +28,7 @@
   "events": [
     {
       "id": "enter",
-      "label": "d2_RunSeanceContactDialog(building)",
+      "label": "d2_RunFriedhofSeanceMenu(building)",
       "doc": "In the GOLD edition the player stands at the seance spot of a graveyard."
     },
     {
@@ -70,7 +70,7 @@
       "actions": [
         "started = 0"
       ],
-      "src": "d2_RunSeanceContactDialog.c:14",
+      "src": "d2_RunFriedhofSeanceMenu.c:17",
       "doc": "The player comes to the seance spot and can click it."
     },
     {
@@ -80,7 +80,7 @@
       "actions": [
         "started++"
       ],
-      "src": "d2_RunSeanceContactDialog.c:21",
+      "src": "d2_RunFriedhofSeanceMenu.c:20",
       "calls": [
         "d2_RunSeanceAction"
       ],
@@ -90,7 +90,7 @@
       "from": "menu",
       "to": "closed",
       "event": "loop-end",
-      "src": "d2_RunSeanceContactDialog.c:23",
+      "src": "d2_RunFriedhofSeanceMenu.c:17",
       "doc": "The player leaves the spot."
     }
   ],

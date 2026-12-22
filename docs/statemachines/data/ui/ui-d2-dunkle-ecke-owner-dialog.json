@@ -96,7 +96,7 @@
     "he_StartHandlungSearch"
    ],
    "doc": "The tavern owner looks at the offers.",
-   "src": "d2_RunDunkleEckeOwnerDialog.c:100"
+   "src": "d2_RunDunkleEckeOwnerDialog.c:102"
   },
   {
    "from": "shown",
@@ -108,7 +108,7 @@
     "d2_ShowWrappedText"
    ],
    "doc": "The cards and the button line are redrawn.",
-   "src": "d2_RunDunkleEckeOwnerDialog.c:133"
+   "src": "d2_RunDunkleEckeOwnerDialog.c:135"
   },
   {
    "from": "shown",
@@ -122,14 +122,14 @@
     "cm_SendCopyEntityData"
    ],
    "doc": "The owner orders a new search for evidence.",
-   "src": "d2_RunDunkleEckeOwnerDialog.c:213"
+   "src": "d2_RunDunkleEckeOwnerDialog.c:215"
   },
   {
    "from": "shown",
    "to": "closed",
    "event": "right-click",
    "doc": "The player right clicks, which dismisses the dialog.",
-   "src": "d2_RunDunkleEckeOwnerDialog.c:226"
+   "src": "d2_RunDunkleEckeOwnerDialog.c:228"
   }
  ],
  "notes": [

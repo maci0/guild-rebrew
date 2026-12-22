@@ -574,7 +574,7 @@
       "to": "s2",
       "event": "set-he",
       "doc": "Only reachable if another function sends mode 2 or 3 through cm_ExSetHE. No such sender was found.",
-      "src": "command.c:5576"
+      "src": "command.c:5585"
     }
   ],
   "notes": [

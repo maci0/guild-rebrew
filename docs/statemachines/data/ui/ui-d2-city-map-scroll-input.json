@@ -87,7 +87,7 @@
         "d2_ScrollMapViewport"
       ],
       "doc": "The map moves with the mouse and the time of the movement is remembered.",
-      "src": "d2_UpdateCityScrollMap.c:130"
+      "src": "d2_UpdateCityScrollMap.c:132"
     },
     {
       "from": "map",
@@ -98,14 +98,14 @@
         "d2_RunPersonDialog"
       ],
       "doc": "The player asks who owns the building, and the owner's sheet opens.",
-      "src": "d2_UpdateCityScrollMap.c:138"
+      "src": "d2_UpdateCityScrollMap.c:140"
     },
     {
       "from": "map",
       "to": "map",
       "event": "hold-right",
       "doc": "The map was just moved or the building has no owner to show.",
-      "src": "d2_UpdateCityScrollMap.c:138"
+      "src": "d2_UpdateCityScrollMap.c:140"
     },
     {
       "from": "map",
@@ -115,14 +115,14 @@
         "d2_ScrollWindow"
       ],
       "doc": "The map scrolls 4 pixels in the key's direction. Only one direction counts per frame, in the order up, down, left, right.",
-      "src": "d2_UpdateCityScrollMap.c:267"
+      "src": "d2_UpdateCityScrollMap.c:269"
     },
     {
       "from": "person",
       "to": "map",
       "event": "sheet-closed",
       "doc": "The player is back on the map.",
-      "src": "d2_UpdateCityScrollMap.c:148"
+      "src": "d2_UpdateCityScrollMap.c:150"
     }
   ],
   "notes": [

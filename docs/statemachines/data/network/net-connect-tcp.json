@@ -16,8 +16,8 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/net/nt_ConnectToHost.c",
-      "function": "nt_ConnectToHost",
+      "file": "src/Develop/Units/net/nt_ConnectTcp.c",
+      "function": "nt_ConnectTcp",
       "module": "GOLD",
       "va": "0x00424990",
       "basis": "source"
@@ -175,7 +175,7 @@
         "nt_ResetPacketStats"
       ],
       "doc": "No server is wanted, so nothing is opened.",
-      "src": "nt_ConnectTcp.c:83"
+      "src": "nt_ConnectTcp.c:85"
     },
     {
       "from": "reset",
@@ -185,7 +185,7 @@
         "nt_ResetPacketStats"
       ],
       "doc": "A server name was given and the network start up begins.",
-      "src": "nt_ConnectTcp.c:86"
+      "src": "nt_ConnectTcp.c:88"
     },
     {
       "from": "socket",
@@ -197,7 +197,7 @@
         "socket"
       ],
       "doc": "A TCP socket exists and gets its options next.",
-      "src": "nt_ConnectTcp.c:88"
+      "src": "nt_ConnectTcp.c:90"
     },
     {
       "from": "socket",
@@ -210,7 +210,7 @@
         "WSACleanup"
       ],
       "doc": "No socket could be created. Only WSACleanup runs on this path.",
-      "src": "nt_ConnectTcp.c:90"
+      "src": "nt_ConnectTcp.c:92"
     },
     {
       "from": "options",
@@ -222,7 +222,7 @@
         "ioctlsocket"
       ],
       "doc": "All five settings were accepted.",
-      "src": "nt_ConnectTcp.c:93"
+      "src": "nt_ConnectTcp.c:95"
     },
     {
       "from": "options",
@@ -237,7 +237,7 @@
         "WSACleanup"
       ],
       "doc": "One setting was refused, so the attempt is abandoned without a log line.",
-      "src": "nt_ConnectTcp.c:94"
+      "src": "nt_ConnectTcp.c:96"
     },
     {
       "from": "resolve",
@@ -250,7 +250,7 @@
         "htons"
       ],
       "doc": "The server address is known.",
-      "src": "nt_ConnectTcp.c:113"
+      "src": "nt_ConnectTcp.c:115"
     },
     {
       "from": "resolve",
@@ -265,7 +265,7 @@
         "WSACleanup"
       ],
       "doc": "The server's name leads to no address, so the player cannot connect.",
-      "src": "nt_ConnectTcp.c:117"
+      "src": "nt_ConnectTcp.c:119"
     },
     {
       "from": "connect",
@@ -282,7 +282,7 @@
         "WSACleanup"
       ],
       "doc": "The connect was refused outright and the winsock error text is logged.",
-      "src": "nt_ConnectTcp.c:125"
+      "src": "nt_ConnectTcp.c:127"
     },
     {
       "from": "connect",
@@ -295,7 +295,7 @@
         "connect"
       ],
       "doc": "The connect is under way and the client starts waiting for it.",
-      "src": "nt_ConnectTcp.c:129"
+      "src": "nt_ConnectTcp.c:131"
     },
     {
       "from": "poll",
@@ -309,7 +309,7 @@
         "getsockopt"
       ],
       "doc": "The socket became writable, which means the server accepted the connection.",
-      "src": "nt_ConnectTcp.c:146"
+      "src": "nt_ConnectTcp.c:148"
     },
     {
       "from": "poll",
@@ -326,7 +326,7 @@
         "WSACleanup"
       ],
       "doc": "The wait itself failed and the winsock error text is logged.",
-      "src": "nt_ConnectTcp.c:137"
+      "src": "nt_ConnectTcp.c:139"
     },
     {
       "from": "poll",
@@ -337,7 +337,7 @@
         "polls++"
       ],
       "doc": "Half a second passed without an answer and the client waits again.",
-      "src": "nt_ConnectTcp.c:140"
+      "src": "nt_ConnectTcp.c:142"
     },
     {
       "from": "poll",
@@ -354,12 +354,12 @@
         "WSACleanup"
       ],
       "doc": "The server did not answer within 16 rounds, so the client gives up.",
-      "src": "nt_ConnectTcp.c:144"
+      "src": "nt_ConnectTcp.c:146"
     }
   ],
   "notes": [
-    "The write set is rebuilt before every select call and the same 500000 microsecond timeout structure is reused (nt_ConnectTcp.c:130).",
-    "GOLD: nt_ConnectToHost.c has the same steps and calls nt_LogWinsockError. It was read as source only.",
+    "The write set is rebuilt before every select call and the same 500000 microsecond timeout structure is reused (nt_ConnectTcp.c:132).",
+    "GOLD: nt_ConnectTcp.c has the same steps and calls nt_LogWinsockError. It was read as source only.",
     "The server build's nt_Connect (net.c:451) writes the wait as a for loop with the same 16 rounds and logs each failed step through NT_LAYOUT_LOG. That code is discarded at link time."
   ]
 }

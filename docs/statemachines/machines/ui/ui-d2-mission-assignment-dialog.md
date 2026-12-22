@@ -68,7 +68,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunMissionAssignmentDialog` | C source | RELOC | GOLD `0x004b3d50` | [`d2_RunMissionAssignmentDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunMissionAssignmentDialog.c) |
+| `d2_RunMissionAssignmentDialog` | C source | UNKNOWN | GOLD `0x004b3d50` | [`d2_RunMissionAssignmentDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunMissionAssignmentDialog.c) |
 
 ## Notes
 

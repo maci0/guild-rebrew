@@ -63,29 +63,29 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No block | alloc | `size == 0 \|\| max_items <= 0` | No block | A pool request with item size 0 or no items per block is refused and the caller gets no item. The size is compared unsigned, so a negative size is accepted. | `ret = 0` |  | `m_alloc.c:1200` |
-| 1 | No block | alloc |  | Check fill | First block, tag "m:pool_get_free(tp_m_pool)". Size is slot size * max_items + 0x10 header bytes. | `blocks = 1`<br>`used = 1`<br>`ret = 1` | `m_alloc` | `m_alloc.c:1209` |
-| 2 | Free slot available | alloc | `size == 0 \|\| max_items <= 0` | Free slot available | A pool request with item size 0 or no items per block is refused and the caller gets no item. The size is compared unsigned, so a negative size is accepted. | `ret = 0` |  | `m_alloc.c:1200` |
-| 3 | Free slot available | alloc |  | Check fill | The slot header receives the owning block pointer, the item is zero filled and the block's count is raised. | `used++`<br>`ret = 1` |  | `m_alloc.c:1255` |
-| 4 | All blocks full | alloc | `size == 0 \|\| max_items <= 0` | All blocks full | A pool request with item size 0 or no items per block is refused and the caller gets no item. The size is compared unsigned, so a negative size is accepted. | `ret = 0` |  | `m_alloc.c:1200` |
-| 5 | All blocks full | alloc |  | Check fill | New block, tag "m:pool_alloc(tp_m_pool)", linked in front of the list. | `blocks++`<br>`used++`<br>`ret = 1` | `m_alloc` | `m_alloc.c:1221` |
-| 6 | Check fill | automatic | `used >= blocks * max_items` | All blocks full | The item took the last unused slot. |  |  | `m_alloc.c:1217` |
-| 7 | Check fill | automatic |  | Free slot available | Unused slots remain for later requests. |  |  | `m_alloc.c:1217` |
-| 8 | Free slot available | free | `empties_block` | Check blocks | The block is unlinked from the list and returned to the tracked allocator. | `used--`<br>`blocks--` | `m_FreeTracked` | `m_alloc.c:1347` |
-| 9 | Free slot available | free | `used > 0` | Free slot available | Slot header set to 0, block count lowered. | `used--` |  | `m_alloc.c:1345` |
-| 10 | All blocks full | free | `empties_block` | Check blocks | The returned item was the only one in its block, so the block's memory goes back to the allocator. | `used--`<br>`blocks--` | `m_FreeTracked` | `m_alloc.c:1347` |
-| 11 | All blocks full | free |  | Free slot available | An item came back to a full pool, so the next request can use its place. | `used--` |  | `m_alloc.c:1345` |
-| 12 | Check blocks | automatic | `blocks == 0` | No block | The last block was released. The pool owns no memory again. | `used = 0` |  | `m_alloc.c:1349` |
-| 13 | Check blocks | automatic | `used < blocks * max_items` | Free slot available | Other blocks still have unused slots. |  |  | `m_alloc.c:1357` |
-| 14 | Check blocks | automatic |  | All blocks full | The blocks that remain are all full. |  |  | `m_alloc.c:1357` |
-| 15 | Free slot available | free-invalid |  | Free slot available | The pointer is no item of this pool, so nothing is freed. Returns without change. SERVER raises "m_pool_free: tried to free invalid pool-entry (or overwritten void*)!". |  |  | `m_alloc.c:1323` |
-| 16 | All blocks full | free-invalid |  | All blocks full | A pointer that is not a live pool item is ignored, so a double free does no harm in the client. |  |  | `m_alloc.c:1334` |
-| 17 | Free slot available | clear |  | Free slot available | Zeroes every slot header and block count. Blocks stay allocated. | `ret = used`<br>`used = 0` |  | `m_alloc.c:1470` |
-| 18 | All blocks full | clear |  | Free slot available | All items are dropped at once but the blocks are kept for reuse. | `ret = used`<br>`used = 0` |  | `m_alloc.c:1470` |
-| 19 | No block | clear |  | No block | The pool holds nothing, so clearing it changes nothing. | `ret = 0` |  | `m_alloc.c:1468` |
-| 20 | Free slot available | free-all |  | No block | The whole pool is torn down and every block returned to the allocator. | `blocks = 0`<br>`used = 0` | `m_FreeTracked` | `m_alloc.c:1444` |
-| 21 | All blocks full | free-all |  | No block | The whole pool is torn down and every block returned to the allocator. | `blocks = 0`<br>`used = 0` | `m_FreeTracked` | `m_alloc.c:1444` |
-| 22 | No block | free-all |  | No block | Tearing down a pool without blocks does nothing. |  |  | `m_alloc.c:1449` |
+| 0 | No block | alloc | `size == 0 \|\| max_items <= 0` | No block | A pool request with item size 0 or no items per block is refused and the caller gets no item. The size is compared unsigned, so a negative size is accepted. | `ret = 0` |  | `m_alloc.c:1199` |
+| 1 | No block | alloc |  | Check fill | First block, tag "m:pool_get_free(tp_m_pool)". Size is slot size * max_items + 0x10 header bytes. | `blocks = 1`<br>`used = 1`<br>`ret = 1` | `m_alloc` | `m_alloc.c:1208` |
+| 2 | Free slot available | alloc | `size == 0 \|\| max_items <= 0` | Free slot available | A pool request with item size 0 or no items per block is refused and the caller gets no item. The size is compared unsigned, so a negative size is accepted. | `ret = 0` |  | `m_alloc.c:1199` |
+| 3 | Free slot available | alloc |  | Check fill | The slot header receives the owning block pointer, the item is zero filled and the block's count is raised. | `used++`<br>`ret = 1` |  | `m_alloc.c:1254` |
+| 4 | All blocks full | alloc | `size == 0 \|\| max_items <= 0` | All blocks full | A pool request with item size 0 or no items per block is refused and the caller gets no item. The size is compared unsigned, so a negative size is accepted. | `ret = 0` |  | `m_alloc.c:1199` |
+| 5 | All blocks full | alloc |  | Check fill | New block, tag "m:pool_alloc(tp_m_pool)", linked in front of the list. | `blocks++`<br>`used++`<br>`ret = 1` | `m_alloc` | `m_alloc.c:1220` |
+| 6 | Check fill | automatic | `used >= blocks * max_items` | All blocks full | The item took the last unused slot. |  |  | `m_alloc.c:1216` |
+| 7 | Check fill | automatic |  | Free slot available | Unused slots remain for later requests. |  |  | `m_alloc.c:1216` |
+| 8 | Free slot available | free | `empties_block` | Check blocks | The block is unlinked from the list and returned to the tracked allocator. | `used--`<br>`blocks--` | `m_FreeTracked` | `m_alloc.c:1346` |
+| 9 | Free slot available | free | `used > 0` | Free slot available | Slot header set to 0, block count lowered. | `used--` |  | `m_alloc.c:1344` |
+| 10 | All blocks full | free | `empties_block` | Check blocks | The returned item was the only one in its block, so the block's memory goes back to the allocator. | `used--`<br>`blocks--` | `m_FreeTracked` | `m_alloc.c:1346` |
+| 11 | All blocks full | free |  | Free slot available | An item came back to a full pool, so the next request can use its place. | `used--` |  | `m_alloc.c:1344` |
+| 12 | Check blocks | automatic | `blocks == 0` | No block | The last block was released. The pool owns no memory again. | `used = 0` |  | `m_alloc.c:1348` |
+| 13 | Check blocks | automatic | `used < blocks * max_items` | Free slot available | Other blocks still have unused slots. |  |  | `m_alloc.c:1356` |
+| 14 | Check blocks | automatic |  | All blocks full | The blocks that remain are all full. |  |  | `m_alloc.c:1356` |
+| 15 | Free slot available | free-invalid |  | Free slot available | The pointer is no item of this pool, so nothing is freed. Returns without change. SERVER raises "m_pool_free: tried to free invalid pool-entry (or overwritten void*)!". |  |  | `m_alloc.c:1322` |
+| 16 | All blocks full | free-invalid |  | All blocks full | A pointer that is not a live pool item is ignored, so a double free does no harm in the client. |  |  | `m_alloc.c:1333` |
+| 17 | Free slot available | clear |  | Free slot available | Zeroes every slot header and block count. Blocks stay allocated. | `ret = used`<br>`used = 0` |  | `m_alloc.c:1469` |
+| 18 | All blocks full | clear |  | Free slot available | All items are dropped at once but the blocks are kept for reuse. | `ret = used`<br>`used = 0` |  | `m_alloc.c:1469` |
+| 19 | No block | clear |  | No block | The pool holds nothing, so clearing it changes nothing. | `ret = 0` |  | `m_alloc.c:1467` |
+| 20 | Free slot available | free-all |  | No block | The whole pool is torn down and every block returned to the allocator. | `blocks = 0`<br>`used = 0` | `m_FreeTracked` | `m_alloc.c:1443` |
+| 21 | All blocks full | free-all |  | No block | The whole pool is torn down and every block returned to the allocator. | `blocks = 0`<br>`used = 0` | `m_FreeTracked` | `m_alloc.c:1443` |
+| 22 | No block | free-all |  | No block | Tearing down a pool without blocks does nothing. |  |  | `m_alloc.c:1448` |
 
 ## Events
 
@@ -124,6 +124,6 @@ stateDiagram-v2
 ## Notes
 
 - Block header: +0 used count, +4 max items, +8 slot size, +0xc next block. A slot is free when its first dword is 0.
-- m_PoolAlloc only reuses blocks whose slot size equals the requested one (m_alloc.c:1217).
+- m_PoolAlloc only reuses blocks whose slot size equals the requested one (m_alloc.c:1216).
 - The model counts slots over all blocks. In the code a new block is added when no block of the right size has room, which is the same condition when all blocks share one size.
 - Users in this slice: vfs_StreamPool (0x140 byte streams, 0x10 per block) and vfs_ItemPool (pending directory entries, 0x80 per block).

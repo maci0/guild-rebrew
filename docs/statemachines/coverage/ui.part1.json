@@ -6,17 +6,6 @@
     "reason": "Primary source of ui-d2-open-meisterbrief-dialog."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_RunAbductionDialog.c",
-    "verdict": "machine",
-    "machine": "ui-d2-abduction-dialog",
-    "reason": "Primary source of ui-d2-abduction-dialog."
-  },
-  {
-    "file": "src/Develop/Units/d2.v1/d2_RunAmtChamberMenuEntry.c",
-    "verdict": "stateless",
-    "reason": "GOLD wrapper: calls d2_RunAmtChamberMenu with a fixed callback and ends the camera and UI mode. The menu itself is ui-d2-amt-chamber-menu."
-  },
-  {
     "file": "src/Develop/Units/d2.v1/d2_RunChooseMissionDialogGold.c",
     "verdict": "machine",
     "machine": "ui-d2-choose-mission-dialog-gold",

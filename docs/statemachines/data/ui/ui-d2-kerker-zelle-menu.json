@@ -136,7 +136,7 @@
         "opened = 0",
         "destroyed = 0"
       ],
-      "src": "d2_RunKerkerZelleMenu.c:32",
+      "src": "d2_RunKerkerZelleMenu.c:38",
       "doc": "The player enters a dungeon cell. The menu forgets earlier choices."
     },
     {
@@ -146,7 +146,7 @@
       "actions": [
         "spawned = 1"
       ],
-      "src": "d2_RunKerkerZelleMenu.c:43",
+      "src": "d2_RunKerkerZelleMenu.c:48",
       "calls": [
         "gm_LookupEntityRecordById",
         "ch_SpawnEntityCharacter",
@@ -158,7 +158,7 @@
     {
       "from": "setup",
       "to": "menu",
-      "src": "d2_RunKerkerZelleMenu.c:56",
+      "src": "d2_RunKerkerZelleMenu.c:62",
       "calls": [
         "cm_RequestChrMoveToUniverse",
         "d2_ClearStatusTextSlots"
@@ -173,7 +173,7 @@
       "actions": [
         "opened = 1"
       ],
-      "src": "d2_RunKerkerZelleMenu.c:69",
+      "src": "d2_RunKerkerZelleMenu.c:74",
       "calls": [
         "d2_StartEntfuehrungDialog"
       ],
@@ -187,7 +187,7 @@
       "actions": [
         "opened = 2"
       ],
-      "src": "d2_RunKerkerZelleMenu.c:72",
+      "src": "d2_RunKerkerZelleMenu.c:78",
       "calls": [
         "d2_RunLoesegeldDialog"
       ],
@@ -201,7 +201,7 @@
       "actions": [
         "opened = 3"
       ],
-      "src": "d2_RunKerkerZelleMenu.c:75",
+      "src": "d2_RunKerkerZelleMenu.c:81",
       "calls": [
         "d2_AttemptThiefRescue"
       ],
@@ -214,7 +214,7 @@
       "actions": [
         "destroyed = spawned && has_prisoner"
       ],
-      "src": "d2_RunKerkerZelleMenu.c:79",
+      "src": "d2_RunKerkerZelleMenu.c:85",
       "calls": [
         "ch_DestroyCharacter"
       ],

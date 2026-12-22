@@ -83,7 +83,7 @@
     {
       "id": "open-name",
       "label": "Open, name field and OK",
-      "doc": "The player would see the file list plus a name field and an OK button. No caller uses this mode: all four callers (d2_AddStatusTextButton.c:719 and 742, d2_AddStatusTextButton.c:295 and 318) pass mode 1 to pick a city INI file."
+      "doc": "The player would see the file list plus a name field and an OK button. No caller uses this mode: all four callers (d2_AddStatusTextButton.c:703 and 726, d2_AddStatusTextButton.c:280 and 303) pass mode 1 to pick a city INI file."
     },
     {
       "id": "closed",

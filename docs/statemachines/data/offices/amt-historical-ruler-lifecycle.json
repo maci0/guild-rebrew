@@ -214,7 +214,7 @@
         "amt_ClearEntityOffices"
       ],
       "doc": "A ruler who dies before his end year loses the slot at once: amt_ClearEntityOffices sets its holder to -1 (status 3, or 4 after hour 11). The next spawn check creates the following historical ruler once that entry's start year is reached.",
-      "src": "spiel.c:4105"
+      "src": "spiel.c:4114"
     },
     {
       "from": "retiring",
@@ -224,7 +224,7 @@
         "amt_ClearEntityOffices"
       ],
       "doc": "The requested kill of the retired ruler clears his slot as well.",
-      "src": "spiel.c:4105"
+      "src": "spiel.c:4114"
     },
     {
       "from": "retiring",

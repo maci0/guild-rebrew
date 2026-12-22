@@ -483,10 +483,5 @@
     "file": "src/Develop/Units/d2.v1/d2_PollRadioSlots.c",
     "verdict": "stateless",
     "reason": "Loops over the eight radio slots and polls each used one. Keeps no state of its own."
-  },
-  {
-    "file": "src/Develop/Units/d2.v1/d2_RenderWrappedText.c",
-    "verdict": "stateless",
-    "reason": "GOLD word wrap renderer; the C is a STUB whose globals do not match the native code. Native GOLD 0x0046f190 checked: it resets the measured size 0x6ed968/0x6ed96c and the clip width 0x6ed970 = 9999 at entry, looks up the font resource into 0x6ed948 and 0xf8f084, draws by flag bits, calls itself once and writes the measured size. Per-call outputs, nothing kept between calls."
   }
 ]

@@ -122,7 +122,7 @@
         "gm_CleanupPlayerActions"
       ],
       "doc": "A living person dies on a client.",
-      "src": "spiel.c:4102"
+      "src": "spiel.c:4111"
     },
     {
       "from": "mark-dead",
@@ -132,7 +132,7 @@
         "gm_InitEntityIfValid"
       ],
       "doc": "On a server the death is recorded and offices are cleared. An already dead person skips this part.",
-      "src": "spiel.c:4011"
+      "src": "spiel.c:4020"
     },
     {
       "from": "purge-crimes",
@@ -142,7 +142,7 @@
         "he_NotifyStraftatExpired"
       ],
       "doc": "Cases against the dead are closed.",
-      "src": "spiel.c:4120"
+      "src": "spiel.c:4129"
     },
     {
       "from": "free-objects",
@@ -153,7 +153,7 @@
         "gm_FreeObjectListRecursive"
       ],
       "doc": "The inventory is gone. The client continues with the visible world.",
-      "src": "spiel.c:4145"
+      "src": "spiel.c:4154"
     },
     {
       "from": "free-objects",
@@ -164,7 +164,7 @@
         "gm_FreeObjectListRecursive"
       ],
       "doc": "The dead person's belongings are gone. On the server nothing visible has to be removed.",
-      "src": "spiel.c:4017"
+      "src": "spiel.c:4026"
     },
     {
       "from": "detach-world",
@@ -174,27 +174,27 @@
         "ch_DestroyCharacter"
       ],
       "doc": "The figure disappears from the town and the house has room for someone else.",
-      "src": "spiel.c:4146"
+      "src": "spiel.c:4155"
     },
     {
       "from": "mode-check",
       "to": "held",
       "guard": "mode == 0",
       "doc": "The dead person stays on record for the family tree.",
-      "src": "spiel.c:4194"
+      "src": "spiel.c:4203"
     },
     {
       "from": "mode-check",
       "to": "unlink-refs",
       "doc": "The person is to be erased, together with every reference to him or her.",
-      "src": "spiel.c:4158"
+      "src": "spiel.c:4167"
     },
     {
       "from": "unlink-refs",
       "to": "wipe-slot",
       "event": "step",
       "doc": "Relatives no longer point at the person.",
-      "src": "spiel.c:4162"
+      "src": "spiel.c:4171"
     },
     {
       "from": "wipe-slot",
@@ -204,11 +204,11 @@
         "erased = 1"
       ],
       "doc": "The slot can hold a new person.",
-      "src": "spiel.c:4175"
+      "src": "spiel.c:4184"
     }
   ],
   "notes": [
-    "Server body: spiel.c:4000..4011. Client body: spiel.c:4083..4144. GOLD compiles the server shaped body and has no row in functions.tsv.",
+    "Server body: spiel.c:4009..4011. Client body: spiel.c:4092..4144. GOLD compiles the server shaped body and has no row in functions.tsv.",
     "The 'permanently' and 'holding data' messages are formatted into a local buffer and never output."
   ]
 }

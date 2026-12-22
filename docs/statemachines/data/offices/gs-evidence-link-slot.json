@@ -202,7 +202,7 @@
       "to": "free",
       "event": "culprit-killed",
       "doc": "The evidence disappears together with the crimes of the dead culprit.",
-      "src": "spiel.c:4130"
+      "src": "spiel.c:4139"
     },
     {
       "from": "*",

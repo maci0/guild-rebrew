@@ -41,15 +41,15 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter |  | Menu loop | The player comes to the seance spot and can click it. | `started = 0` |  | `d2_RunSeanceContactDialog.c:14` |
-| 1 | Menu loop | click-seance |  | Menu loop | The whole seance flow runs and the menu continues afterwards. | `started++` | `d2_RunSeanceAction` | `d2_RunSeanceContactDialog.c:21` |
-| 2 | Menu loop | loop-end |  | Closed | The player leaves the spot. |  |  | `d2_RunSeanceContactDialog.c:23` |
+| 0 | Not running | enter |  | Menu loop | The player comes to the seance spot and can click it. | `started = 0` |  | `d2_RunFriedhofSeanceMenu.c:17` |
+| 1 | Menu loop | click-seance |  | Menu loop | The whole seance flow runs and the menu continues afterwards. | `started++` | `d2_RunSeanceAction` | `d2_RunFriedhofSeanceMenu.c:20` |
+| 2 | Menu loop | loop-end |  | Closed | The player leaves the spot. |  |  | `d2_RunFriedhofSeanceMenu.c:17` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `enter` | d2_RunSeanceContactDialog(building) | In the GOLD edition the player stands at the seance spot of a graveyard. |
+| `enter` | d2_RunFriedhofSeanceMenu(building) | In the GOLD edition the player stands at the seance spot of a graveyard. |
 | `click-seance` | Click contact_SEANCE | The player clicks the seance hot spot. |
 | `loop-end` | main_RunFrameLoop returns 0 | The shared frame loop returns 0, which ends the menu. What ends it is decided inside main_RunFrameLoop and is not visible in this function. |
 
@@ -63,7 +63,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunSeanceContactDialog` | C source | RELOC | GOLD `0x00587960` | [`d2_RunSeanceContactDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunSeanceContactDialog.c) |
+| `d2_RunFriedhofSeanceMenu` | C source | RELOC | GOLD `0x00587960` | [`d2_RunFriedhofSeanceMenu.c`](../../../../src/Develop/Units/d2.v1/d2_RunFriedhofSeanceMenu.c) |
 
 ## Notes
 

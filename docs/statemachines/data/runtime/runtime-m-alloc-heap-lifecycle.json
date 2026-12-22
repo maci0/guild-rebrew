@@ -153,7 +153,7 @@
         "free"
       ],
       "doc": "Reports used and leftover counts, then walks all slots, formats \"-> Pointer not freed:%s\" with the block's tag and frees each live pointer.",
-      "src": "m_alloc.c:1090"
+      "src": "m_alloc.c:1089"
     },
     {
       "from": "ready",
@@ -171,7 +171,7 @@
         "free"
       ],
       "doc": "Clean heap with reporting on: the group report runs and the slot walk finds nothing.",
-      "src": "m_alloc.c:1108"
+      "src": "m_alloc.c:1107"
     },
     {
       "from": "ready",
@@ -187,13 +187,13 @@
         "free"
       ],
       "doc": "Clean heap: straight to cleanup. Counters are zeroed, group nodes after the root and the slot table are freed.",
-      "src": "m_alloc.c:1106"
+      "src": "m_alloc.c:1105"
     }
   ],
   "notes": [
     "m_init has no guard against a second call. It would replace the slot table without freeing the old one.",
     "SERVER (not SERVERDE): m_alloc without m_init raises the fatal error \"m_alloc() called without prior call to m_init()!\" (m_alloc.c:516). The client returns 0 silently.",
-    "The client build of m_ReportGroupInfo and of the leak sweep formats its texts but does not log them. The LogMessageInternal calls exist only in SERVER builds (m_alloc.c:983, m_alloc.c:1118).",
+    "The client build of m_ReportGroupInfo and of the leak sweep formats its texts but does not log them. The LogMessageInternal calls exist only in SERVER builds (m_alloc.c:983, m_alloc.c:1117).",
     "The group report lists each group as \"[name] w/ size (k) bytes in n block(s) (called n times)\" and skips groups whose name starts with '!' unless they still hold blocks."
   ]
 }

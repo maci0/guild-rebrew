@@ -658,11 +658,6 @@
     "reason": "Counts the minutes between two game times that fall into the fixed 06:00 to 23:00 working day (NEAR_MATCHING)."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_CalculateGebaeudeValue.c",
-    "verdict": "stateless",
-    "reason": "Returns a building's value: its base price plus the price of its rooms and their fittings, scaled by the given condition percent."
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/gm_CanDeleteEntity.c",
     "verdict": "part-of",
     "machine": "action-character-death",
@@ -870,11 +865,6 @@
     "verdict": "part-of",
     "machine": "ui-d2-tech-tree-dialog",
     "reason": "On opening the tech tree or building options, points d2_HudTreasuryCitySlot at the treasury the building's category draws on (1 for category 3, the category slot for category 5), so the HUD shows that town treasury until the dialog resets it to 0."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/gm_CollectGroupedEntityCrimes.c",
-    "verdict": "stateless",
-    "reason": "GOLD twin of gm_CollectEntityCrimesByGroup (SIZE_MISMATCH): groups a person's open crime records by group, sorted by count."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/gm_CollectItemSuppliers.c",
@@ -1362,11 +1352,6 @@
     "reason": "Returns 2, or 3 with installed part 0x274, plus one each for parts 0x27e, 0x28e and 0x291."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_GetBuildingSlotLimits.c",
-    "verdict": "lookup",
-    "reason": "Copies the two slot limits of a building prototype index below 0x58 from gm_BuildingSlotLimits."
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/gm_GetBuildingTechEffect.c",
     "verdict": "stateless",
     "reason": "Sums the component values of the building's installed components of the given kind, optionally scaled by the building mood percentage."
@@ -1521,12 +1506,6 @@
     "file": "src/Develop/DieGildeAddOn/game/gm_GetEntitySkillSquared.c",
     "verdict": "stateless",
     "reason": "Returns the square of an entity skill value; no caller in the C sources."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/gm_GetEquippedCombatGear.c",
-    "verdict": "part-of",
-    "machine": "cut-combat-attack",
-    "reason": "Returns the weapon spec of the entity's first weapon item, or spec 0 (unarmed) when there is none or a class 1 or 2 weapon has no ammunition left."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/gm_GetGameSpeedSetting.c",

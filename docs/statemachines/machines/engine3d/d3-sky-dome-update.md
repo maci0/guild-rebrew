@@ -80,7 +80,7 @@ stateDiagram-v2
 | `d3_UpdateAndRenderSky` | C source | RELOC | GOLDTL `0x00459530` | [`d3_UpdateAndRenderSky.c`](../../../../src/Develop/Units/d3/d3_UpdateAndRenderSky.c) |
 | `d3_RenderSky` | C source | RELOC | GOLD `0x0045d4f0` | [`d3_RenderSky.c`](../../../../src/Develop/Units/d3/d3_RenderSky.c) |
 | `d3_RenderSkyLayer` | native disassembly | SIZE_MISMATCH | GOLDTL `0x00458e00` | [`d3_RenderSkyLayer.c`](../../../../src/Develop/Units/d3/d3_RenderSkyLayer.c) |
-| `d3_ResetSkyDomeVertices` | native disassembly | NEAR_MATCHING | GOLD `0x0045d680` | [`d3_ResetSkyDomeVertices.c`](../../../../src/Develop/Units/d3/d3_ResetSkyDomeVertices.c) |
+| `d3_ResetSkyDomeVertices` | native disassembly | UNKNOWN | GOLD `0x0045d680` | [`d3_ResetSkyDomeVertices.c`](../../../../src/Develop/Units/d3/d3_ResetSkyDomeVertices.c) |
 
 ## Sub-machines
 

@@ -52,15 +52,15 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Waiting for a point | plot |  | May the point be drawn? | Drawing code asks for a point in the current window. |  |  | `d2_Plot.c:81` |
-| 1 | May the point be drawn? | automatic | `!window_active` | Nothing drawn | The current window is not in use, so the point is dropped. |  |  | `d2_Plot.c:83` |
-| 2 | May the point be drawn? | automatic | `!has_surface` | Nothing drawn | The window has no pixel surface. The message 'd2_Plot:Window is not a paintbox!' is reported. |  | `ReportClientMessage` | `d2_Plot.c:86` |
-| 3 | May the point be drawn? | automatic | `!in_bounds` | Nothing drawn | The brush would cross the window edge, so the point is dropped to avoid writing outside the surface. |  |  | `d2_Plot.c:91` |
-| 4 | May the point be drawn? | automatic |  | Pick the brush | The point is valid. The window surface is locked for writing. |  | `d2_LockSurface` | `d2_Plot.c:93` |
-| 5 | Pick the brush | automatic | `radius == 0` | Point drawn | Thin brush: exactly the one pixel is colored. | `pixels = 1` | `d2_WriteSurfacePixel` `d2_UnlockSurface` | `d2_Plot.c:96` |
-| 6 | Pick the brush | automatic | `radius == 1` | Point drawn | Medium brush: the pixel and its four direct neighbors are colored. | `pixels = 5` | `d2_WriteSurfacePixel` `d2_UnlockSurface` | `d2_Plot.c:99` |
-| 7 | Pick the brush | automatic | `radius == 2` | Point drawn | Thick brush: a diamond two pixels wide around the point is colored. | `pixels = 13` | `d2_WriteSurfacePixel` `d2_UnlockSurface` | `d2_Plot.c:106` |
-| 8 | Pick the brush | automatic |  | Point drawn | Any other radius draws nothing. The surface is only locked and unlocked. |  | `d2_UnlockSurface` | `d2_Plot.c:121` |
+| 0 | Waiting for a point | plot |  | May the point be drawn? | Drawing code asks for a point in the current window. |  |  | `d2_Plot.c:80` |
+| 1 | May the point be drawn? | automatic | `!window_active` | Nothing drawn | The current window is not in use, so the point is dropped. |  |  | `d2_Plot.c:82` |
+| 2 | May the point be drawn? | automatic | `!has_surface` | Nothing drawn | The window has no pixel surface. The message 'd2_Plot:Window is not a paintbox!' is reported. |  | `ReportClientMessage` | `d2_Plot.c:85` |
+| 3 | May the point be drawn? | automatic | `!in_bounds` | Nothing drawn | The brush would cross the window edge, so the point is dropped to avoid writing outside the surface. |  |  | `d2_Plot.c:90` |
+| 4 | May the point be drawn? | automatic |  | Pick the brush | The point is valid. The window surface is locked for writing. |  | `d2_LockSurface` | `d2_Plot.c:92` |
+| 5 | Pick the brush | automatic | `radius == 0` | Point drawn | Thin brush: exactly the one pixel is colored. | `pixels = 1` | `d2_WriteSurfacePixel` `d2_UnlockSurface` | `d2_Plot.c:95` |
+| 6 | Pick the brush | automatic | `radius == 1` | Point drawn | Medium brush: the pixel and its four direct neighbors are colored. | `pixels = 5` | `d2_WriteSurfacePixel` `d2_UnlockSurface` | `d2_Plot.c:98` |
+| 7 | Pick the brush | automatic | `radius == 2` | Point drawn | Thick brush: a diamond two pixels wide around the point is colored. | `pixels = 13` | `d2_WriteSurfacePixel` `d2_UnlockSurface` | `d2_Plot.c:105` |
+| 8 | Pick the brush | automatic |  | Point drawn | Any other radius draws nothing. The surface is only locked and unlocked. |  | `d2_UnlockSurface` | `d2_Plot.c:120` |
 
 ## Events
 

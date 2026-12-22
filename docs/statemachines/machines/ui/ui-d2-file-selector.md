@@ -41,7 +41,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Not running |  | initial | The dialog is not on screen. The game waits for the caller to open it. |  |
 | Open, pick mode |  | normal | The player sees a list of files and picks one with a single click. Every caller uses this mode to pick a city INI file for a new game. |  |
-| Open, name field and OK |  | normal | The player would see the file list plus a name field and an OK button. No caller uses this mode: all four callers (d2_AddStatusTextButton.c:719 and 742, d2_AddStatusTextButton.c:295 and 318) pass mode 1 to pick a city INI file. |  |
+| Open, name field and OK |  | normal | The player would see the file list plus a name field and an OK button. No caller uses this mode: all four callers (d2_AddStatusTextButton.c:703 and 726, d2_AddStatusTextButton.c:280 and 303) pass mode 1 to pick a city INI file. |  |
 | Closed |  | final | The dialog is gone and control is back with the caller. |  |
 
 ## Transitions

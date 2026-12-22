@@ -136,7 +136,7 @@
         "ret = 0xffff"
       ],
       "doc": "The hire fails: the building is not a laboratory or no character entry is free. Nothing changes and the caller gets 0xffff.",
-      "src": "alchemistry_logic.c:341"
+      "src": "alchemistry_logic.c:342"
     },
     {
       "from": "vacant",
@@ -160,7 +160,7 @@
         "gm_ObjectsAvailble"
       ],
       "doc": "A new alchemist character is created and moves into the laboratory. The record is cleared, takes the four essence values from the command and gets the alchemist's first recipe in slot 0. See alchemy-alloc-alchemist.",
-      "src": "alchemistry_logic.c:591"
+      "src": "alchemistry_logic.c:592"
     },
     {
       "from": "staffed",
@@ -172,7 +172,7 @@
         "ret = 1"
       ],
       "doc": "Hiring into a staffed laboratory overwrites the record with the new alchemist and removes every recipe product from the building before adding the new first recipe. The code does not dismiss the old character here.",
-      "src": "alchemistry_logic.c:583"
+      "src": "alchemistry_logic.c:584"
     },
     {
       "from": "staffed",
@@ -182,7 +182,7 @@
         "ret = 0xffff"
       ],
       "doc": "The hire fails and the current alchemist stays.",
-      "src": "alchemistry_logic.c:341"
+      "src": "alchemistry_logic.c:342"
     },
     {
       "from": "staffed",
