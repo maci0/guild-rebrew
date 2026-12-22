@@ -238,12 +238,12 @@ BGF_OBJ* d3_LoadAGF(char* name, char* objectName, char* nametab, int namestep, i
 
 	/* Drop duplicate points and renumber every polygon corner. */
 	if (hdr.flags == 0) {
-		i = 0;
 		off = 0;
+		i = 0;
 		while (i < hdr.anzahl_poi) {
 			j = 0;
 			off2 = 0;
-			while (j < hdr.anzahl_poi) {
+			while (hdr.anzahl_poi > j) {
 				if (i != j && CompareVector3WithinTolerance(
 								  (float*) ((char*) hdr.poi + off),
 								  (float*) ((char*) hdr.poi + off2),
@@ -331,8 +331,8 @@ BGF_OBJ* d3_LoadAGF(char* name, char* objectName, char* nametab, int namestep, i
 				list[idx] = 1;
 			}
 		}
-		off = 0;
 		i = 0;
+		off = 0;
 		while (i < n) {
 			if (list[i] == 0) {
 				for (k = 0; k < hdr.anzahl_pol; k++) {
@@ -355,8 +355,8 @@ BGF_OBJ* d3_LoadAGF(char* name, char* objectName, char* nametab, int namestep, i
 
 	obj->anzahl_polys = hdr.anzahl_pol;
 	obj->polys = m_alloc(hdr.anzahl_pol * 0x38, str_d3_io_LoadAGF_pol);
-	copy_size = hdr.anzahl_pol * 0x38;
 	copy_src = hdr.pol;
+	copy_size = hdr.anzahl_pol * 0x38;
 	copy_dst = obj->polys;
 #ifdef NOASM
 	{

@@ -334,9 +334,9 @@ int ai_MeisterTrade(char* besitzer, char* anfrage)
 					}
 				}
 				zwischen = besitzer_slot->ai_spending_budget;
-				if (gm_AccumulateTyped2((void*) (MEISTER_TRADE_ADDR_7F4CA0 +
-												 *(unsigned short*) (besitzer_slot->home_building.p + 0x27) * 0x21c)) <=
-					zwischen) {
+				if (zwischen >=
+					gm_AccumulateTyped2((void*) (MEISTER_TRADE_ADDR_7F4CA0 +
+												 *(unsigned short*) (besitzer_slot->home_building.p + 0x27) * 0x21c))) {
 					zwischen = gm_AccumulateTyped2((void*) (MEISTER_TRADE_ADDR_7F4CA0 +
 															*(unsigned short*) (besitzer_slot->home_building.p + 0x27) *
 																0x21c));
@@ -387,7 +387,7 @@ int ai_MeisterTrade(char* besitzer, char* anfrage)
 					zwischen = 5;
 				}
 				stadt_lager->sell_quantity = zwischen;
-				if (zwischen > stadt_lager->available_quantity) {
+				if (stadt_lager->available_quantity < zwischen) {
 					stadt_lager->sell_quantity = stadt_lager->available_quantity;
 					zwischen = stadt_lager->available_quantity;
 				}
@@ -498,7 +498,7 @@ next_request:
 	/* 0x0572-0x05f0: is the cart already unloaded? */
 	handlung = he_StartHandlungSearch(2, 0, 0xb, 3, *(int*) (((ENTITY_SLOT*) besitzer)->home_building.p + 1));
 	while (handlung != 0) {
-		if (handlung->f_ac.s32 == objekt_b->entity_id.s32) {
+		if (objekt_b->entity_id.s32 == handlung->f_ac.s32) {
 			goto tail;
 		}
 		handlung = he_fn_Handlung();
@@ -719,7 +719,7 @@ next_request:
 		gefunden = 0;
 		stadt_lager = (Town*) TOWN_STOCK_TABLE_BASE;
 		for (j = 0; j < ai_ProductionGoodsCount && gefunden == 0; j++, stadt_lager++) {
-			if (stadt_lager->object_id == id) {
+			if (id == stadt_lager->object_id) {
 				gefunden = 1;
 			}
 		}
@@ -993,9 +993,9 @@ next_request:
 		v.m.ids[3 + n] = (unsigned short) produzent->object_id;
 		v.m.slots[3 + n] = *(int*) (((char*) produzent->f08) + 1);
 		v.m.f88[n] = zwischen < produzent->f14 ? zwischen : produzent->f14;
-		n++;
 		produzent->f14 = 0;
 		gesendet = 1;
+		n++;
 	}
 
 	/* 0x136f-0x1483: log and send the request */

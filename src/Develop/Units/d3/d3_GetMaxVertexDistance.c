@@ -116,10 +116,10 @@ void d3_BuildMorphFrameNormals(D3_ANIM* anim, D3_MESH* mesh)
 			if (!(points[vertex_or_face_index * 4 + 0] < bounds_max[0])) {
 				bounds_max[0] = points[vertex_or_face_index * 4 + 0];
 			}
-			if (points[vertex_or_face_index * 4 + 1] >= bounds_max[1]) {
+			if (!(points[vertex_or_face_index * 4 + 1] < bounds_max[1])) {
 				bounds_max[1] = points[vertex_or_face_index * 4 + 1];
 			}
-			if (points[vertex_or_face_index * 4 + 2] >= bounds_max[2]) {
+			if (!(points[vertex_or_face_index * 4 + 2] < bounds_max[2])) {
 				bounds_max[2] = points[vertex_or_face_index * 4 + 2];
 			}
 			working_vector[0] = 0.0f;

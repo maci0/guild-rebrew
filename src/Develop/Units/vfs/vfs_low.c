@@ -479,14 +479,143 @@ read_pixels:
 	}
 	if (bih.biHeight > 0) {
 		tmp = m_alloc(bpr, "!bmp:tGetBMPFlip");
-		n = abs(bih.biHeight) / 2;
 		rowA = pixels;
+		n = abs(bih.biHeight) / 2;
 		rowB = pixels + (abs(bih.biHeight) - 1) * bpr;
 		while (n > 0) {
 #if defined(REBREW_GOLD)
-			memcpy(tmp, rowA, bpr);
-			memcpy(rowA, rowB, bpr);
-			memcpy(rowB, tmp, bpr);
+			{
+				int n2;
+				char* src;
+				char* dst;
+				n2 = (int) bpr;
+				src = (char*) rowA;
+				dst = (char*) tmp;
+#ifdef NOASM
+				{
+					char* copy_dst_ = (char*) dst;
+					const char* copy_src_ = (const char*) src;
+					int copy_len_ = (int) n2;
+
+					while (copy_len_-- > 0) {
+						*copy_dst_++ = *copy_src_++;
+					}
+				}
+#else
+				/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
+				 * destination boundary, then dwords, then the tail. Inputs: edi
+				 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
+				 * edi. Asm because the original likely used an inline asm copy macro, and
+				 * no MSVC 6 memcpy spelling emits this sequence (docs/handwritten-asm.md). */
+				/* clang-format off */
+				__asm {
+					mov edi, dst         ; edi = destination
+					mov esi, src         ; esi = source
+					mov ebx, n2          ; ebx = byte count
+					lea ecx, [edi+edi*2] ; ecx = 3 * destination
+					and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+					sub ebx, ecx         ; bytes left after the head
+					jle short L1         ; too short for the aligned path: do it all bytewise
+					rep movsb            ; copy one byte at a time
+					mov ecx, ebx         ; ecx = bytes after the head
+					and ebx, 3           ; ebx = tail bytes
+					shr ecx, 2           ; ecx = whole dwords
+					rep movsd            ; copy four bytes at a time
+				L1:
+					add ecx, ebx         ; ecx = remaining bytes
+					rep movsb            ; copy one byte at a time
+				}
+				/* clang-format on */
+#endif
+			}
+			{
+				int n2;
+				char* src;
+				char* dst;
+				n2 = (int) bpr;
+				src = (char*) rowB;
+				dst = (char*) rowA;
+#ifdef NOASM
+				{
+					char* copy_dst_ = (char*) dst;
+					const char* copy_src_ = (const char*) src;
+					int copy_len_ = (int) n2;
+
+					while (copy_len_-- > 0) {
+						*copy_dst_++ = *copy_src_++;
+					}
+				}
+#else
+				/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
+				 * destination boundary, then dwords, then the tail. Inputs: edi
+				 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
+				 * edi. Asm because the original likely used an inline asm copy macro, and
+				 * no MSVC 6 memcpy spelling emits this sequence (docs/handwritten-asm.md). */
+				/* clang-format off */
+				__asm {
+					mov edi, dst         ; edi = destination
+					mov esi, src         ; esi = source
+					mov ebx, n2          ; ebx = byte count
+					lea ecx, [edi+edi*2] ; ecx = 3 * destination
+					and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+					sub ebx, ecx         ; bytes left after the head
+					jle short L2         ; too short for the aligned path: do it all bytewise
+					rep movsb            ; copy one byte at a time
+					mov ecx, ebx         ; ecx = bytes after the head
+					and ebx, 3           ; ebx = tail bytes
+					shr ecx, 2           ; ecx = whole dwords
+					rep movsd            ; copy four bytes at a time
+				L2:
+					add ecx, ebx         ; ecx = remaining bytes
+					rep movsb            ; copy one byte at a time
+				}
+				/* clang-format on */
+#endif
+			}
+			{
+				int n2;
+				char* src;
+				char* dst;
+				n2 = (int) bpr;
+				src = (char*) tmp;
+				dst = (char*) rowB;
+#ifdef NOASM
+				{
+					char* copy_dst_ = (char*) dst;
+					const char* copy_src_ = (const char*) src;
+					int copy_len_ = (int) n2;
+
+					while (copy_len_-- > 0) {
+						*copy_dst_++ = *copy_src_++;
+					}
+				}
+#else
+				/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
+				 * destination boundary, then dwords, then the tail. Inputs: edi
+				 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
+				 * edi. Asm because the original likely used an inline asm copy macro, and
+				 * no MSVC 6 memcpy spelling emits this sequence (docs/handwritten-asm.md). */
+				/* clang-format off */
+				__asm {
+					mov edi, dst         ; edi = destination
+					mov esi, src         ; esi = source
+					mov ebx, n2          ; ebx = byte count
+					lea ecx, [edi+edi*2] ; ecx = 3 * destination
+					and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+					sub ebx, ecx         ; bytes left after the head
+					jle short L3         ; too short for the aligned path: do it all bytewise
+					rep movsb            ; copy one byte at a time
+					mov ecx, ebx         ; ecx = bytes after the head
+					and ebx, 3           ; ebx = tail bytes
+					shr ecx, 2           ; ecx = whole dwords
+					rep movsd            ; copy four bytes at a time
+				L3:
+					add ecx, ebx         ; ecx = remaining bytes
+					rep movsb            ; copy one byte at a time
+				}
+				/* clang-format on */
+#endif
+			}
 #else
 #ifdef NOASM
 			{

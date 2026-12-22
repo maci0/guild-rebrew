@@ -416,8 +416,8 @@ void d2_RenderMarkupText(int run_arg, int fenster)
 #endif
 	i = 0;
 	MARKUP_X = xr;
-	t = *(char**) (slot + MARKUP_SOURCE_OFFSET);
 	MARKUP_HEIGHT = *(unsigned short*) (MARKUP_BANK + MARKUP_FONT_HEIGHT_OFFSET);
+	t = *(char**) (slot + MARKUP_SOURCE_OFFSET);
 	MARKUP_RUNS = 0;
 	textLen = strlen(t);
 	while (i < textLen) {
@@ -463,8 +463,8 @@ void d2_RenderMarkupText(int run_arg, int fenster)
 				MARKUP_X = xr;
 				MARKUP_Y += span;
 				i += 1;
-				nLine += 1;
 				MARKUP_COLOR = 0;
+				nLine += 1;
 				continue;
 			case 'N':
 				if (*(p - 1) != '$') {
@@ -598,7 +598,7 @@ void d2_RenderMarkupText(int run_arg, int fenster)
 				}
 				zwischen = MARKUP_X;
 				len = *(int*) (slot + MARKUP_SCROLL_OFFSET) + MARKUP_Y;
-				if (img == MARKUP_SPECIAL_ICON || (MARKUP_ICON_ID == img) || (img == MARKUP_ICON_ID + 1)) {
+				if (img == MARKUP_SPECIAL_ICON || (MARKUP_ICON_ID == img) || (MARKUP_ICON_ID + 1 == img)) {
 					len += 2;
 				}
 				d = *(short*) (MARKUP_FILE_TABLE + img * 84 + 0x50);
@@ -640,8 +640,8 @@ void d2_RenderMarkupText(int run_arg, int fenster)
 #else
 					*(int*) (slot + nImg * 4 + MARKUP_IMAGE_OFFSET) = -1;
 					MARKUP_X += MARKUP_ITEMS[img].width;
-					i += 2;
 					nImg += 1;
+					i += 2;
 					continue;
 #endif
 				}
@@ -733,8 +733,8 @@ void d2_RenderMarkupText(int run_arg, int fenster)
 			image_done:;
 #endif
 				*(int*) (slot + nImg * 4 + MARKUP_IMAGE_OFFSET) = -1;
-				MARKUP_X += MARKUP_ITEMS[img].width;
 				i += 2;
+				MARKUP_X += MARKUP_ITEMS[img].width;
 				nImg += 1;
 				continue;
 			case 'C':
@@ -1203,7 +1203,7 @@ void d2_RenderMarkupText(int run_arg, int fenster)
 	DRAW_RUN(1, MARKUP_X);
 	MARKUP_Y += MARKUP_HEIGHT;
 	if (*(int*) (slot + MARKUP_FLAGS_OFFSET) & 0x4000) {
-		if (MARKUP_SCREEN_HEIGHT < ((MARKUP_HEIGHT - 8) + MARKUP_Y)) {
+		if (((MARKUP_HEIGHT - 8) + MARKUP_Y) > MARKUP_SCREEN_HEIGHT) {
 			zwischen = *(int*) (slot + MARKUP_CONTROL_ID_OFFSET);
 			p = *(char**) &MARKUP_ITEMS[zwischen].parent;
 			if (p) {
@@ -1227,7 +1227,7 @@ void d2_RenderMarkupText(int run_arg, int fenster)
 	if (*(int*) (slot + MARKUP_FLAGS_OFFSET) & 0x2000) {
 		MARKUP_RESIZE((short) maxW, *(short*) (slot + MARKUP_SHORT_10), fenster);
 	}
-	if (*(int*) (slot + MARKUP_LIMIT_OFFSET) < zwischen) {
+	if (zwischen > *(int*) (slot + MARKUP_LIMIT_OFFSET)) {
 		*(int*) (slot + MARKUP_LIMIT_OFFSET) = zwischen;
 	}
 #if defined(REBREW_GOLD)

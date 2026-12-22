@@ -502,8 +502,8 @@ post_cleanup:
 			cm_SendSetAttribute();
 		}
 	}
-	*(int*) CUT_SCENE_VA_772F40 = 0;
 	*(int*) CUT_SCENE_VA_6791C8 = *(int*) CUT_SCENE_VA_9B0E00;
+	*(int*) CUT_SCENE_VA_772F40 = 0;
 #undef CUT_SCENE_VA_4E4A60
 #undef CUT_SCENE_VA_66291C
 #undef CUT_SCENE_VA_662D98

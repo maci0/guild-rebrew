@@ -48,6 +48,7 @@ void cm_SendRemoveLinkedObject(int, int, int);
 void cm_SendSetGebBesitzer(int, int, int);
 
 extern char* cm_PacketDeltaBase;
+extern char* gm_CityEntity;
 /* ADDRESS: GOLD 0x00506e70 */
 /* ADDRESS: GOLDDE 0x00506e70 */
 void gm_LiquidateEntityEstate(unsigned short* entity, char* outputText, int resetStats)
@@ -69,12 +70,12 @@ void gm_LiquidateEntityEstate(unsigned short* entity, char* outputText, int rese
 	char* q;
 	unsigned char tb;
 
-	stop = *(unsigned char**) (entity + 0xb8);
 	prev = 0;
+	stop = *(unsigned char**) (entity + 0xb8);
 	cur = 0;
 	count = 0;
 	best = 0;
-	sp = (*(char**) (0x6f1bf8));
+	sp = (gm_CityEntity);
 	p = gm_StartFilteredEntitySearch(1, 3, *(unsigned short*) entity);
 	while (p != 0) {
 		cur = 0;
@@ -116,8 +117,8 @@ void gm_LiquidateEntityEstate(unsigned short* entity, char* outputText, int rese
 		if (cur != 0) {
 			cm_SendSetGebBesitzer(*(int*) (cur + 1), *(int*) (sp + 4), *(int*) (sp + 4));
 			pkt.type = 0x1b;
+			pkt.x8 = *(int*) (gm_CityEntity + 4);
 			pkt.xc = -1;
-			pkt.x8 = *(int*) (*(char**) (0x6f1bf8) + 4);
 			pkt.x36 = 2;
 			pkt.x58 = *(int*) (cur + 1);
 			pkt.x5c = gm_CalculateGebaeudeValue((int) cur, (char) cur[0x5c]);
@@ -127,12 +128,12 @@ void gm_LiquidateEntityEstate(unsigned short* entity, char* outputText, int rese
 				if (*(unsigned char**) (q + 0x168) == cur && *(int*) q != *(int*) (entity + 2)) {
 					memset(&pkt, 0, sizeof(pkt));
 					pkt.type = 0x31;
-					pkt.x8 = *(int*) (*(char**) (0x6f1bf8) + 4);
+					pkt.x8 = *(int*) (gm_CityEntity + 4);
 					*(int*) pkt.name.b = *(int*) (0x770ae0);
 					pkt.xc = *(int*) (cur + 1);
 					*(int*) (pkt.name.b + 4) = *(int*) (0x770ae4);
-					*(int*) (pkt.name.b + 8) = *(int*) (0x770ae8);
 					*(short*) (pkt.name.b + 12) = *(short*) (0x770aec);
+					*(int*) (pkt.name.b + 8) = *(int*) (0x770ae8);
 					pkt.x36 = 1;
 					pkt.x58 = *(int*) q;
 					cm_SendCopyEntityData(&pkt);

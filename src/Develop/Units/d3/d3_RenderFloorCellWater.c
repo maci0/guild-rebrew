@@ -167,7 +167,7 @@ void d3_RenderFloorCellWater(char* o, D3_FLOOR_CELL* cell)
 						((D3_FLOOR_MATERIAL*) patch_record)->wave_output[(span_column & 3) + patch_row_index * 4][2];
 					f = h2 +
 						((D3_FLOOR_MATERIAL*) patch_record)->wave_output[(span_column & 3) + patch_row_index * 4][3];
-					if (f < 0.0f) {
+					if (0.0f > f) {
 						f = 0.0f;
 					}
 					else if (f > flt_255_0) {

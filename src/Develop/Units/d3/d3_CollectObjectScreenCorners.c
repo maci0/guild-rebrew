@@ -32,9 +32,7 @@ unsigned char d3_CollectObjectScreenCorners(int sceneObject, int* selectionBound
 	int idx;
 	int off;
 	int* sp;
-	unsigned int* bp;
 
-	int bound;
 	int val;
 	int mo;
 	int offo;
@@ -58,7 +56,7 @@ unsigned char d3_CollectObjectScreenCorners(int sceneObject, int* selectionBound
 		sp = ids;
 		target = *selectionBounds_local;
 		for (index = 0; index < count; index++) {
-			if (target == *sp) {
+			if (*sp == target) {
 				break;
 			}
 			sp++;
@@ -67,12 +65,12 @@ unsigned char d3_CollectObjectScreenCorners(int sceneObject, int* selectionBound
 	if (index >= count) {
 		return 1;
 	}
-	view[14] = 0.0f;
 	view[13] = 0.0f;
+	view[14] = 0.0f;
 	view[12] = 0.0f;
 	view[11] = 0.0f;
-	view[9] = 0.0f;
 	view[8] = 0.0f;
+	view[9] = 0.0f;
 	view[7] = 0.0f;
 	view[6] = 0.0f;
 	view[4] = 0.0f;
@@ -93,16 +91,16 @@ unsigned char d3_CollectObjectScreenCorners(int sceneObject, int* selectionBound
 		}
 		d3_BlendMeshVertices(*(unsigned int*) (sceneObject + 0x1cc), flags, bbox, 0);
 		m_FreeTracked(flags);
-		bp = (unsigned int*) bbox + 2;
+		flags = (unsigned int*) bbox + 2;
 		f = verts + 3;
 		for (i = 0; i < *(int*) (model + 0x44); i++) {
-			src[0] = bp[-2];
-			src[1] = bp[-1];
-			src[2] = bp[0];
+			src[0] = flags[-2];
+			src[1] = flags[-1];
+			src[2] = flags[0];
 			D3DXVec3TransformCoord(f, src, (void*) (*(int*) (sceneObject + 0x1ec) + 0x48));
 			f[-3] = d3_ProjectionDist * (flt_1_0 / f[2]) * f[0] + d3_ViewportCenterX;
 			f[-2] = d3_ProjectionScaleY * f[1] * (flt_1_0 / f[2]) + d3_ViewportCenterY;
-			bp += 8;
+			flags += 8;
 			f += 6;
 		}
 		m_FreeTracked(bbox);
@@ -142,8 +140,8 @@ unsigned char d3_CollectObjectScreenCorners(int sceneObject, int* selectionBound
 				f = verts + idx * 3;
 				px = f[0];
 				py = f[1];
-				bound = selectionBounds_local[0x1a] + selectionBounds_local[0x19];
-				if (px + py < bound) {
+				count = selectionBounds_local[0x1a] + selectionBounds_local[0x19];
+				if (px + py < count) {
 					selectionBounds_local[0x19] = px;
 					selectionBounds_local[0x1a] = py;
 					selectionBounds_local[0x11] = *(int*) ((char*) ((D3_MESH*) model)->faceCornerUVs + m);
@@ -152,32 +150,32 @@ unsigned char d3_CollectObjectScreenCorners(int sceneObject, int* selectionBound
 					selectionBounds_local[2] = *(int*) (f + 4);
 					selectionBounds_local[3] = *(int*) (f + 5);
 				}
-				bound = (selectionBounds_local[0x1c] - selectionBounds_local[0x1b]) + d3_ScreenWidth - 1;
+				count = (selectionBounds_local[0x1c] - selectionBounds_local[0x1b]) + d3_ScreenWidth - 1;
 				val = (d3_ScreenWidth - px) + py - 1;
-				if ((unsigned int) val < (unsigned int) bound) {
-					selectionBounds_local[0x1b] = px;
+				if ((unsigned int) val < (unsigned int) count) {
 					selectionBounds_local[0x1c] = py;
+					selectionBounds_local[0x1b] = px;
 					selectionBounds_local[0x13] = *(int*) ((char*) ((D3_MESH*) model)->faceCornerUVs + m);
 					selectionBounds_local[0x14] = *(int*) ((char*) ((D3_MESH*) model)->faceCornerUVs + m + 4);
 					selectionBounds_local[5] = *(int*) (verts + idx * 3 + 3);
 					selectionBounds_local[6] = *(int*) (f + 4);
 					selectionBounds_local[7] = *(int*) (f + 5);
 				}
-				bound = (selectionBounds_local[0x1d] - selectionBounds_local[0x1e]) + d3_ScreenHeight - 1;
+				count = (selectionBounds_local[0x1d] - selectionBounds_local[0x1e]) + d3_ScreenHeight - 1;
 				val = (d3_ScreenHeight - py) + px - 1;
-				if ((unsigned int) bound > (unsigned int) val) {
-					selectionBounds_local[0x1d] = px;
+				if ((unsigned int) val < (unsigned int) count) {
 					selectionBounds_local[0x1e] = py;
+					selectionBounds_local[0x1d] = px;
 					selectionBounds_local[0x15] = *(int*) ((char*) ((D3_MESH*) model)->faceCornerUVs + m);
 					selectionBounds_local[0x16] = *(int*) ((char*) ((D3_MESH*) model)->faceCornerUVs + m + 4);
 					selectionBounds_local[9] = *(int*) (verts + idx * 3 + 3);
 					selectionBounds_local[10] = *(int*) (f + 4);
 					selectionBounds_local[0x0b] = *(int*) (f + 5);
 				}
-				bound = ((d3_ScreenHeight - selectionBounds_local[0x20]) - selectionBounds_local[0x1f]) +
+				count = ((d3_ScreenHeight - selectionBounds_local[0x20]) - selectionBounds_local[0x1f]) +
 						d3_ScreenWidth - 2;
 				val = ((d3_ScreenHeight - py) - px) + d3_ScreenWidth - 2;
-				if ((unsigned int) val < (unsigned int) bound) {
+				if ((unsigned int) val < (unsigned int) count) {
 					selectionBounds_local[0x1f] = px;
 					selectionBounds_local[0x20] = py;
 					selectionBounds_local[0x17] = *(int*) ((char*) ((D3_MESH*) model)->faceCornerUVs + m);

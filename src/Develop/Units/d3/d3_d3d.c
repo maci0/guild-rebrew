@@ -28,20 +28,20 @@ int __stdcall d3d_SelectTexturePixelFormat(unsigned int* format, unsigned int* s
 	unsigned int* selection_local = selection;
 	unsigned int bits;
 	unsigned int mask;
+	int i;
 	unsigned int sum;
 	unsigned char redBits;
 	unsigned char greenBits;
 	unsigned char blueBits;
-	int i;
 
 	bits = format[3];
-	if (((unsigned char*) selection_local)[0x4e] == 0 && 0 != (format[1] & 4) && selection_local[1] != 0 &&
+	if (((unsigned char*) selection_local)[0x4e] == 0 && (format[1] & 4) != 0 && selection_local[1] != 0 &&
 		format[2] == selection_local[1]) {
 		((unsigned char*) selection_local)[0x4e] = 1;
 		selection_local[0] = bits;
 		memcpy(selection_local + 2, format, 32);
 	}
-	if (0 != (format[1] & 3) || bits < 8) {
+	if ((format[1] & 3) != 0 || bits < 8) {
 		return 1;
 	}
 	if (bits == 8) {
@@ -57,7 +57,7 @@ int __stdcall d3d_SelectTexturePixelFormat(unsigned int* format, unsigned int* s
 		(selection_local[5] == 0 ||
 		 (bits >= selection_local[0] &&
 		  abs((bits - selection_local[0])) < abs((selection_local[5] - selection_local[0]))) ||
-		 (bits == selection_local[5] && selection_local[6] + selection_local[7] + selection_local[8] < sum))) {
+		 (bits == selection_local[5] && sum > selection_local[6] + selection_local[7] + selection_local[8]))) {
 		memcpy(selection_local + 2, format, 32);
 	}
 	redBits = 0;
@@ -187,8 +187,8 @@ char d3d_SelectRenderDevice(int bits, HWND owner, int dialogOption)
 	if (d3d_LastResult != 0) {
 		return 0;
 	}
-	*(int*) 0x1464fa8 = 0;
 	object = *(void**) 0x633414;
+	*(int*) 0x1464fa8 = 0;
 	d3d_LastResult =
 		((int(__stdcall*)(void*, void*, void*))(*(void***) object)[3])(object, (void*) 0x41c460, (void*) bits);
 	if (d3d_LastResult != 0) {
@@ -235,8 +235,8 @@ char d3d_SelectRenderDevice(int bits, HWND owner, int dialogOption)
 		}
 	}
 	memcpy((void*) 0xfe7680, (void*) (0x14635e0 + selected * 0x338), 0x338);
-	*(unsigned char*) 0x633434 = *(int*) 0xfe79b4 > 1;
 	*(int*) 0xfe7608 = (*(unsigned char*) 0xfe798d & 4) != 0 ? 0x800 : 0x6000;
+	*(unsigned char*) 0x633434 = *(int*) 0xfe79b4 > 1;
 	return 1;
 }
 
@@ -402,7 +402,7 @@ char d3d_CreateRenderDevice(unsigned int bits, unsigned int fourCC, unsigned int
 	void* object;
 	void* ptr;
 	float* vertex;
-	unsigned char flag;
+	int flag;
 
 	flag = *(unsigned char*) 0xfe798c;
 	*(unsigned char*) 0x63342d = 0;
@@ -657,8 +657,8 @@ void d3d_ApplyRenderOptions(unsigned char* options)
 		}
 	}
 	else {
-		OPTION_STATE(7, *(unsigned int*) 0xfe79a0, 0x238, 0x5fa1b8);
 		copySize = 1;
+		OPTION_STATE(7, *(unsigned int*) 0xfe79a0, 0x238, 0x5fa1b8);
 		OPTION_STATE(0x17, 4, 0x239, 0x5f9d10);
 		one = copySize;
 		OPTION_STATE(0x16, one, 0x23a, 0x5f9cb8);
@@ -743,13 +743,13 @@ void d3d_SetViewportProjection(float width, float height, float x, float y, floa
 			viewport[2] = y;
 			viewport[3] = width;
 			viewport[4] = height;
-			object = *(void**) 0x63341c;
 			((float*) viewport)[5] = -1.0f;
 			((float*) viewport)[6] = height / width;
-			((float*) viewport)[7] = 2.0f;
-			((float*) viewport)[8] = ((float*) viewport)[6] + ((float*) viewport)[6];
-			viewport[9] = 0;
+			object = *(void**) 0x63341c;
 			((float*) viewport)[10] = 1.0f;
+			((float*) viewport)[7] = 2.0f;
+			viewport[9] = 0;
+			((float*) viewport)[8] = ((float*) viewport)[6] + ((float*) viewport)[6];
 			d3d_LastResult = ((int(__stdcall*)(void*, void*))(*(void***) object)[17])(object, viewport);
 			if (d3d_LastResult != 0) {
 				d3d_LogResultError(
@@ -759,16 +759,16 @@ void d3d_SetViewportProjection(float width, float height, float x, float y, floa
 				);
 			}
 			*(float*) 0x5f9430 = width;
-			*(float*) 0x5f9434 = height;
-			*(float*) 0x5f9438 = x;
 			*(float*) 0x5f943c = y;
+			*(float*) 0x5f9438 = x;
+			*(float*) 0x5f9434 = height;
 		}
 		if (nearClip != *(float*) 0x5f9440 || farClip != *(float*) 0x5f9444) {
 			float matrix[16];
 			void* volatile mp;
 
-			copySize = 64;
 			mp = matrix;
+			copySize = 64;
 			memset((void*) mp, 0, copySize);
 			matrix[15] = 1.0f;
 			matrix[10] = 1.0f;
@@ -900,6 +900,7 @@ void d3_ScaleSurface(unsigned int*, unsigned int*);
 /* ADDRESS: GOLDDE 0x004371d0 */
 void d3_BuildTextureMipMaps(void* tex, unsigned int* back)
 {
+	unsigned int* back_local = back;
 	unsigned int ddsd_back[31];
 	unsigned int ddsd2[31];
 	unsigned int query[4];
@@ -917,13 +918,13 @@ void d3_BuildTextureMipMaps(void* tex, unsigned int* back)
 	if (((int(__stdcall*)(void*, unsigned int*, void**)) TEX_VTBL(surf)[12])(surf, query, &tex) != 0) {
 		return;
 	}
-	if (back == 0) {
+	if (back_local == 0) {
+		back_local = (unsigned int*) 0x7c;
 		x8 = (char*) ddsd_back;
-		back = (unsigned int*) 0x7c;
 #ifdef NOASM
 		{
 			char* fill_dst_ = (char*) (x8);
-			int fill_len_ = (int) (back);
+			int fill_len_ = (int) back_local;
 
 			while (fill_len_-- > 0) {
 				*fill_dst_++ = 0;
@@ -940,7 +941,7 @@ void d3_BuildTextureMipMaps(void* tex, unsigned int* back)
 		/* clang-format off */
 		__asm {
 			mov edi, x8          ; edi = destination
-			mov ebx, back        ; ebx = byte count
+			mov ebx, back_local        ; ebx = byte count
 			xor eax, eax         ; fill value 0
 			lea ecx, [edi+edi*2] ; ecx = 3 * destination
 			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
@@ -966,7 +967,7 @@ void d3_BuildTextureMipMaps(void* tex, unsigned int* back)
 				"tex->lpVtbl->Lock(tex, 0, &ddsd_back, DDLOCK_WAIT, NULL)"
 			);
 		}
-		back = ddsd_back;
+		back_local = ddsd_back;
 		locked = 1;
 	}
 	x8 = (char*) 0x7c;
@@ -1016,7 +1017,7 @@ void d3_BuildTextureMipMaps(void* tex, unsigned int* back)
 			"tex2->lpVtbl->Lock(tex2, 0, &ddsd2, DDLOCK_WAIT, NULL)"
 		);
 	}
-	d3_ScaleSurface(ddsd2, back);
+	d3_ScaleSurface(ddsd2, back_local);
 	d3_BuildTextureMipMaps(tex, ddsd2);
 	d3d_LastResult = ((int(__stdcall*)(void*, int)) TEX_VTBL(tex)[32])(tex, 0);
 	if (d3d_LastResult != 0) {
@@ -1263,8 +1264,18 @@ void d3d_LoadTextureResources(
 	if (mainDesc[2] <= mainDesc[3]) {
 		surface_slot_or_extent = (int*) mainDesc[3];
 	}
-	if ((*(unsigned int*) 0x5f942c) >
-		(int*) ((unsigned int) surface_slot_or_extent >> ((unsigned char) mipmap_limit_or_level_local & 0x1f))) {
+	if ((int*) ((unsigned int) surface_slot_or_extent >> ((unsigned char) mipmap_limit_or_level_local & 0x1f)) >=
+		(*(unsigned int*) 0x5f942c)) {
+		mipmap_level_count = (mipmap_limit_or_level_local & 0xff) + 1;
+	apply_mipmap_level_count:
+		source_width_or_mip_count = (int*) mipmap_level_count;
+		if (2 <= mipmap_level_count) {
+			mainDesc[26] |= 0x400008;
+			mainDesc[1] |= 0x20000;
+			mainDesc[6] = mipmap_level_count;
+		}
+	}
+	else {
 		surface_slot_or_extent = (int*) mainDesc[2];
 		if (mainDesc[2] <= mainDesc[3]) {
 			surface_slot_or_extent = (int*) mainDesc[3];
@@ -1279,16 +1290,6 @@ void d3d_LoadTextureResources(
 			goto apply_mipmap_level_count;
 		}
 		mipmap_level_count = 0;
-	}
-	else {
-		mipmap_level_count = (mipmap_limit_or_level_local & 0xff) + 1;
-	apply_mipmap_level_count:
-		source_width_or_mip_count = (int*) mipmap_level_count;
-		if (2 <= mipmap_level_count) {
-			mainDesc[26] |= 0x400008;
-			mainDesc[1] |= 0x20000;
-			mainDesc[6] = mipmap_level_count;
-		}
 	}
 	mainDesc[27] = 0x10;
 	d3d_LastResult = (**(int(__stdcall**)(int*, void*, int*, unsigned int))(*(*(int**) 0x631204) + 0x18))(
@@ -1326,9 +1327,9 @@ void d3d_LoadTextureResources(
 	palette_green_cursor = ((unsigned int*) (rgb + 1));
 	while (palette_index < 0x100) {
 		palette_red = ((unsigned char*) palette_green_cursor)[-1];
-		rgba[palette_index * 4 + 3] = 0xff;
-		rgba[palette_index * 4] = palette_red;
 		rgba[palette_index * 4 + 1] = *(unsigned char*) palette_green_cursor;
+		rgba[palette_index * 4] = palette_red;
+		rgba[palette_index * 4 + 3] = 0xff;
 		rgba[palette_index * 4 + 2] = ((unsigned char*) palette_green_cursor)[1];
 		palette_index += 1;
 		palette_green_cursor = (unsigned int*) ((int) palette_green_cursor + 3);
@@ -1709,7 +1710,7 @@ void d3d_SetTexturePaletteAndColorKey(unsigned int* desc, void* surface, unsigne
 	unsigned int key[2];
 	unsigned int caps[4];
 	unsigned int i;
-	void* palette = 0;
+	void* palette;
 	void* dd;
 
 	key[0] = 0;
@@ -1737,8 +1738,8 @@ void d3d_SetTexturePaletteAndColorKey(unsigned int* desc, void* surface, unsigne
 			rgba[i * 4 + 1] = rgb[i * 3 + 1];
 			rgba[i * 4 + 2] = rgb[i * 3 + 2];
 		}
-		rgba[3] = 0;
 		dd = *(void**) 0x631204;
+		rgba[3] = 0;
 		d3d_LastResult =
 			((int(__stdcall*)(void*, int, void*, void**, int)) TEX_VTBL(dd)[5])(dd, 0x444, rgba, &palette, 0);
 		if (d3d_LastResult != 0) {
@@ -1831,11 +1832,10 @@ void d3d_CreateSquareTexture(
 	}
 	memset(desc, 0, sizeof(desc));
 	desc[0] = 124;
-	if (size < *(unsigned int*) 0xfe7990) {
-		desc[3] = *(unsigned int*) 0xfe7990;
-		desc[2] = *(unsigned int*) 0xfe7990;
+	if (*(unsigned int*) 0xfe7990 > size) {
+		desc[2] = desc[3] = *(unsigned int*) 0xfe7990;
 	}
-	else if (size > *(unsigned int*) 0xfe7998) {
+	else if (*(unsigned int*) 0xfe7998 < size) {
 		desc[2] = desc[3] = *(unsigned int*) 0xfe7998;
 	}
 	else {
@@ -1861,8 +1861,8 @@ void d3d_CreateSquareTexture(
 	if (levels > 1) {
 		desc[26] = 0x401008;
 		desc[1] = 0x21007;
-		desc[27] = 0x10;
 		desc[6] = levels;
+		desc[27] = 0x10;
 	}
 	else {
 		desc[27] = 0x14;

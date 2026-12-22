@@ -34,11 +34,53 @@ int amt_CollectRankedOffices(char* who, int n, OFFICE_PICK* picks, int* full_out
 		return 0;
 	}
 	u.i = n * 4;
-	memset(picks, 0, *(volatile int*) &u.i);
-	for (j = n - 1; j >= 0; j--) {
-		picks[j].score = -100.0f;
-		picks[j].type = 0;
-		picks[j].rank = 0;
+	{
+		int n2;
+		n2 = (int) (*(volatile int*) &u.i);
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) picks;
+			int fill_len_ = (int) n2;
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
+		}
+#else
+		/* Block fill: zero ebx bytes at edi: bytewise up to a 4-byte boundary,
+		 * then dwords, then the tail. Inputs: edi destination, ebx byte count.
+		 * Clobbers eax, ebx, ecx and edi. Asm because the original likely used an
+		 * inline asm fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, picks       ; edi = destination
+			mov ebx, n2          ; ebx = byte count
+			xor eax, eax         ; fill value 0
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short L1         ; too short for the aligned path: do it all bytewise
+			rep stosb            ; fill one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep stosd            ; fill four bytes at a time
+		L1:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep stosb            ; fill one byte at a time
+		}
+		/* clang-format on */
+#endif
+	}
+	j = n - 1;
+	if (j >= 0) {
+		do {
+			picks[j].score = -100.0f;
+			picks[j].type = 0;
+			picks[j].rank = 0;
+			j--;
+		} while (j >= 0);
 	}
 	slot = (OFFICE_SLOT*) amt_OfficeSlots;
 	while ((int) slot < (int) ((OFFICE_SLOT*) amt_OfficeSlots + 30)) {
@@ -62,9 +104,9 @@ int amt_CollectRankedOffices(char* who, int n, OFFICE_PICK* picks, int* full_out
 						j--;
 					}
 					if (!better) {
+						j = n - 1;
 						need = (unsigned char) amt_OfficeRoleTemplates[t].role_level;
 						better = 0;
-						j = n - 1;
 						while (j >= 0) {
 							if (picks[j].rank < need) {
 								j--;

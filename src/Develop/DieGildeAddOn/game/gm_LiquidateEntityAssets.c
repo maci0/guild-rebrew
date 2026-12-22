@@ -96,14 +96,14 @@ void gm_LiquidateEntityAssets(ENTITY_SLOT* subjectRecord, char* reportText, int 
 	n = 0;
 	cur = 0;
 	sp = gm_CityEntity;
-	best = 0;
 	p = gm_StartFilteredEntitySearch(1, 3, subjectRecord->entity_index.u16);
+	best = 0;
 	if (p != cur) {
 		do {
 			proto = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*p];
 			cat = proto->category;
-			mask = 0;
 			bit = 0;
+			mask = 0;
 
 			if (cat > 0x1f) {
 				mask = 1 << (cat - 0x20);
@@ -148,8 +148,8 @@ void gm_LiquidateEntityAssets(ENTITY_SLOT* subjectRecord, char* reportText, int 
 		L_send:
 			if (cur != 0) {
 				cm_SendSetGebBesitzer(*(int*) (cur + 1), *(int*) (sp + 4), *(int*) (sp + 4));
-				pkt.type = 0x1b;
 				pkt.x36 = 2;
+				pkt.type = 0x1b;
 				pkt.x8 = *(int*) (gm_CityEntity + 4);
 				pkt.xc = -1;
 				pkt.x58 = *(int*) (cur + 1);
@@ -200,8 +200,8 @@ void gm_LiquidateEntityAssets(ENTITY_SLOT* subjectRecord, char* reportText, int 
 		ui_f14 = 3;
 		ui_f30 = 0;
 		ui_z1 = 0;
-		ui_z2 = 0;
 		ui_z3 = 0;
+		ui_z2 = 0;
 		ui_z4 = 0;
 		ui_b0b = 0;
 		ui_b0a = 0;

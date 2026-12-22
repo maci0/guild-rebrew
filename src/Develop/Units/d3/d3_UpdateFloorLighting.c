@@ -38,7 +38,6 @@ void d3_UpdateFloorLighting(char* floor_data)
 	char* prevRow;
 	char* curRow;
 	char* dst;
-	char* cellp;
 	char* planep;
 	char* obj;
 	unsigned char b0;
@@ -176,22 +175,22 @@ void d3_UpdateFloorLighting(char* floor_data)
 			*(int*) (self + 0x94) = 0x437f0000;
 			*(int*) (self + 0x98) = 0x437f0000;
 		}
-		cellp = self + 0xc0;
-		planep = cellp;
+		curRow = self + 0xc0;
+		planep = curRow;
 		i = 8;
 		do {
 			k = 8;
 			do {
 				j = 8;
 				do {
-					if (*(unsigned int*) cellp > 0) {
-						obj = *(char**) (cellp - 0xc);
-						n = *(unsigned int*) cellp;
+					if (*(unsigned int*) curRow > 0) {
+						obj = *(char**) (curRow - 0xc);
+						n = *(unsigned int*) curRow;
 						(*(LightLock**) obj)[0xe](obj, 0x2000, &dst);
 						t = 0;
 						if (n > 0) {
 							do {
-								texel = *(unsigned int*) (*(int*) (cellp - 0x1c) + (int) t * 4) & 0xffffff;
+								texel = *(unsigned int*) (*(int*) (curRow - 0x1c) + (int) t * 4) & 0xffffff;
 								*(float*) dst = (float) (texel % *(unsigned int*) self) * *(float*) (self + 0x60);
 								*(float*) (dst + 4) =
 									(float) (unsigned char) (*(char**) (self + 0x10))[texel] * *(float*) (self + 0x84);
@@ -233,7 +232,7 @@ void d3_UpdateFloorLighting(char* floor_data)
 									blu = blu & 0xff;
 								}
 								*(unsigned int*) (dst + 0xc) =
-									(*(unsigned int*) (*(int*) (cellp - 0x1c) + (int) t * 4) & 0xff000000) +
+									(*(unsigned int*) (*(int*) (curRow - 0x1c) + (int) t * 4) & 0xff000000) +
 									(unsigned int) blu + (unsigned int) (red * 0x100 + grn) * 0x100;
 								*(int*) (dst + 0x10) = *(int*) (*(int*) (self + 0x20) + (int) texel * 8);
 								*(int*) (dst + 0x14) = *(int*) (*(int*) (self + 0x20) + (int) texel * 8 + 4);
@@ -243,14 +242,14 @@ void d3_UpdateFloorLighting(char* floor_data)
 						}
 						(*(LightUnlock**) obj)[0xf](obj);
 					}
-					if (*(unsigned int*) (cellp + 4) > 0) {
-						obj = *(char**) (cellp - 8);
+					if (*(unsigned int*) (curRow + 4) > 0) {
+						obj = *(char**) (curRow - 8);
 						(*(LightLock**) obj)[0xe](obj, 0x2000, &dst);
-						n = *(unsigned int*) (cellp + 4);
+						n = *(unsigned int*) (curRow + 4);
 						t = 0;
 						if (n > 0) {
 							do {
-								texel = *(unsigned int*) (*(int*) (cellp - 0x18) + (int) t * 4) & 0xffffff;
+								texel = *(unsigned int*) (*(int*) (curRow - 0x18) + (int) t * 4) & 0xffffff;
 								*(float*) dst = (float) (texel % *(unsigned int*) self) * *(float*) (self + 0x60);
 								*(float*) (dst + 4) =
 									(float) (unsigned char) (*(char**) (self + 0x10))[texel] * *(float*) (self + 0x84);
@@ -292,7 +291,7 @@ void d3_UpdateFloorLighting(char* floor_data)
 									blu = blu & 0xff;
 								}
 								*(unsigned int*) (dst + 0xc) =
-									(*(unsigned int*) (*(int*) (cellp - 0x18) + (int) t * 4) & 0xff000000) +
+									(*(unsigned int*) (*(int*) (curRow - 0x18) + (int) t * 4) & 0xff000000) +
 									(unsigned int) blu + (unsigned int) (red * 0x100 + grn) * 0x100;
 								*(int*) (dst + 0x10) = *(int*) (*(int*) (self + 0x20) + (int) texel * 8);
 								*(int*) (dst + 0x14) = *(int*) (*(int*) (self + 0x20) + (int) texel * 8 + 4);
@@ -302,14 +301,14 @@ void d3_UpdateFloorLighting(char* floor_data)
 						}
 						(*(LightUnlock**) obj)[0xf](obj);
 					}
-					cellp += 0x34;
+					curRow += 0x34;
 					j--;
 				} while (j);
 				planep += 0x1f4;
-				cellp = planep;
+				curRow = planep;
 				k--;
 			} while (k);
-			cellp = planep;
+			curRow = planep;
 			i--;
 		} while (i);
 	}

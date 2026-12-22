@@ -41,6 +41,7 @@ int d3_GetTerrainSurfaceType(int x, int y, int* img)
 /* ADDRESS: GOLDDE 0x0045dc00 */
 void d3_ResampleTerrainSupermap(unsigned int* srcMap, int* dstMap)
 {
+	unsigned int* srcMap_local = srcMap;
 	int* dstMap_local = dstMap;
 	unsigned int dstW, srcW, scale, half, blocks, x, y, k;
 	float invScaleY;
@@ -60,10 +61,10 @@ void d3_ResampleTerrainSupermap(unsigned int* srcMap, int* dstMap)
 	int t00;
 
 	dstW = dstMap_local[8];
-	srcW = srcMap[0];
+	srcW = srcMap_local[0];
 	scale = dstW / srcW;
 	invScaleY = 1.0f / ((float*) dstMap_local)[5];
-	srcH = (unsigned char*) srcMap[4];
+	srcH = (unsigned char*) srcMap_local[4];
 	dstH = (unsigned char*) dstMap_local[10];
 	dstTypes = (int*) dstMap_local[9];
 	histBytes = (dstW * 8 - dstW) * 4;
@@ -75,18 +76,58 @@ void d3_ResampleTerrainSupermap(unsigned int* srcMap, int* dstMap)
 					sum = 0;
 					for (sy = y * s; sy < (y + 1) * s; sy++) {
 						for (sx = x * s; sx < (x + 1) * s; sx++) {
-							hv = ((unsigned char*) srcMap[4])[sy * srcW + sx];
-							sum += (unsigned int) (int) (((double) hv * (double) ((float*) srcMap)[0x31] +
-														  (double) ((float*) srcMap)[0x25] -
+							hv = ((unsigned char*) srcMap_local[4])[sy * srcW + sx];
+							sum += (unsigned int) (int) (((double) hv * (double) ((float*) srcMap_local)[0x31] +
+														  (double) ((float*) srcMap_local)[0x25] -
 														  (double) ((float*) dstMap_local)[1]) *
 														 (double) invScaleY);
 						}
 					}
 					((unsigned char*) dstMap_local[10])[y * dstW + x] = (sum / (s * s));
-					memset(hist, 0, histBytes);
+					{
+						int n;
+						char* dst;
+						n = (int) histBytes;
+						dst = (char*) hist;
+#ifdef NOASM
+						{
+							char* fill_dst_ = (char*) dst;
+							int fill_len_ = (int) n;
+
+							while (fill_len_-- > 0) {
+								*fill_dst_++ = 0;
+							}
+						}
+#else
+						/* Block fill: zero ebx bytes at edi: bytewise up to a 4-byte boundary,
+						 * then dwords, then the tail. Inputs: edi destination, ebx byte count.
+						 * Clobbers eax, ebx, ecx and edi. Asm because the original likely used an
+						 * inline asm fill macro, and no MSVC 6 memset spelling emits this sequence
+						 * (docs/handwritten-asm.md). */
+						/* clang-format off */
+						__asm {
+							mov edi, dst         ; edi = destination
+							mov ebx, n           ; ebx = byte count
+							xor eax, eax         ; fill value 0
+							lea ecx, [edi+edi*2] ; ecx = 3 * destination
+							and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+							sub ebx, ecx         ; bytes left after the head
+							jle short L1         ; too short for the aligned path: do it all bytewise
+							rep stosb            ; fill one byte at a time
+							mov ecx, ebx         ; ecx = bytes after the head
+							and ebx, 3           ; ebx = tail bytes
+							shr ecx, 2           ; ecx = whole dwords
+							rep stosd            ; fill four bytes at a time
+						L1:
+							add ecx, ebx         ; ecx = remaining bytes
+							rep stosb            ; fill one byte at a time
+						}
+						/* clang-format on */
+#endif
+					}
 					for (sy = y * s; sy < (y + 1) * s; sy++) {
 						for (sx = x * s; sx < (x + 1) * s; sx++) {
-							st = d3_GetTerrainSurfaceType(sx, sy, (int*) srcMap);
+							st = d3_GetTerrainSurfaceType(sx, sy, (int*) srcMap_local);
 							hist[st]++;
 						}
 					}
@@ -112,13 +153,13 @@ void d3_ResampleTerrainSupermap(unsigned int* srcMap, int* dstMap)
 		if (srcW > 0) {
 			for (y = 0; y < srcW; y++) {
 				for (x = 0; x < srcW; x++) {
-					hv = ((unsigned char*) srcMap[4])[y * srcW + x];
+					hv = ((unsigned char*) srcMap_local[4])[y * srcW + x];
 					((unsigned char*) dstMap_local[10])[(y * scale) * dstW + x * scale] =
-						(int) (((double) hv * (double) ((float*) srcMap)[0x31] + (double) ((float*) srcMap)[0x25] -
-								(double) ((float*) dstMap_local)[1]) *
+						(int) (((double) hv * (double) ((float*) srcMap_local)[0x31] +
+								(double) ((float*) srcMap_local)[0x25] - (double) ((float*) dstMap_local)[1]) *
 							   (double) invScaleY);
 					*(int*) ((char*) dstMap_local[9] + ((y * scale) * dstW + x * scale) * 0x1c) =
-						d3_GetTerrainSurfaceType(x, y, (int*) srcMap);
+						d3_GetTerrainSurfaceType(x, y, (int*) srcMap_local);
 				}
 			}
 		}
@@ -137,8 +178,8 @@ void d3_ResampleTerrainSupermap(unsigned int* srcMap, int* dstMap)
 					unsigned char*
 				) dstMap_local[10])[(((y * scale + scale) & (dstW - 1))) * dstW + (((x * scale + scale) & (dstW - 1)))];
 				hv = ((unsigned char*) dstMap_local[10])[(((y * scale + scale) & (dstW - 1))) * dstW + x * scale];
-				mid = (hv + (h00 + h11) + h10) >> 2;
 				t00 = *(int*) ((char*) dstMap_local[9] + ((y * scale) * dstW + x * scale) * 0x1c);
+				mid = (hv + (h00 + h11) + h10) >> 2;
 				((unsigned char*) dstMap_local[10])[(y * scale) * dstW + x * scale + half] =
 					((mid + (h00 + h10) * 2) / 5);
 				((unsigned char*) dstMap_local[10])[(y * scale + half) * dstW + x * scale] =

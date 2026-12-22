@@ -106,8 +106,8 @@ void he_RunInvitation(char* action)
 		return;
 	}
 	idx = ((HE_ACTION_RECORD*) action)->house;
-	guest_entity = (ENTITY_SLOT*) ((char*) &gm_EntitySlotTable + (unsigned int) idx * 0x21c);
 	guest_kind_or_host_slot = *(char*) ((char*) &gm_SlotTableKindView + (unsigned int) idx * 0x21c);
+	guest_entity = (ENTITY_SLOT*) ((char*) &gm_EntitySlotTable + (unsigned int) idx * 0x21c);
 	if (guest_kind_or_host_slot != 6 && guest_kind_or_host_slot != 7) {
 		((HE_ACTION_RECORD*) action)->action_state = 2;
 	}

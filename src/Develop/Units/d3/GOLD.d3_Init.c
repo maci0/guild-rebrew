@@ -181,8 +181,8 @@ char d3_Init(D3_GOLD_INIT_CONFIG* cfg, int a2, int a3)
 	*(void**) 0xfc2de0 = m_alloc(GOLD_CONFIG.polyCount * 8, "d3:PolyList1");
 	*(void**) 0xfe75c0 = m_alloc(GOLD_CONFIG.polyCount * 8, "d3:PolyList2");
 	*(unsigned char*) 0xfc2913 |= 8;
-	*(int*) 0xfc2dcc = 0;
 	*(unsigned char*) 0xfc5313 |= 8;
+	*(int*) 0xfc2dcc = 0;
 	*(void**) 0xfc2dc8 = *(void**) 0xfc2de0;
 	d3_InitSceneObject((char*) 0xfc5100);
 	d3_InitSceneObject((char*) d3_SceneRootSentinel);
@@ -223,14 +223,14 @@ char d3_Init(D3_GOLD_INIT_CONFIG* cfg, int a2, int a3)
 	*(int*) (GOLD_SHADOW_OBJECT + 0x214) = 3;
 	*(unsigned char*) (GOLD_SHADOW_OBJECT + 0x211) |= 0x20;
 	d3_AddObjectDrawData(GOLD_SHADOW_OBJECT);
-	*(unsigned char*) (*(char**) (GOLD_SHADOW_OBJECT + 0x1ec) + 0x96c) = 1;
 	*(char**) (GOLD_SHADOW_OBJECT + 0x1cc) = *(char**) (GOLD_SHADOW_OBJECT + 0x1ec) + 0xf4;
+	*(unsigned char*) (*(char**) (GOLD_SHADOW_OBJECT + 0x1ec) + 0x96c) = 1;
 	*(int*) (*(char**) (GOLD_SHADOW_OBJECT + 0x1cc) + 0x10) = 0;
 	*(int*) (*(char**) (GOLD_SHADOW_OBJECT + 0x1cc) + 8) = (*(unsigned int*) 0x633dc4 >> 4) * 25;
 	*(int*) (*(char**) (GOLD_SHADOW_OBJECT + 0x1cc) + 0xc) = *(int*) 0x633dc4 * 2;
 	d3_AllocObjectGeometry(*(char**) (GOLD_SHADOW_OBJECT + 0x1cc));
-	*(int*) (*(char**) (GOLD_SHADOW_OBJECT + 0x1cc) + 8) = 0;
 	*(int*) (*(char**) (GOLD_SHADOW_OBJECT + 0x1cc) + 0xc) = 0;
+	*(int*) (*(char**) (GOLD_SHADOW_OBJECT + 0x1cc) + 8) = 0;
 	d3_SetHardwareRendering(GOLD_HARDWARE);
 	d3_Initialized = 1;
 	d3_SetViewportProjectionParams(

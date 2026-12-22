@@ -185,13 +185,13 @@ int ai_CalcAngriff(ENTITY_SLOT* attackerRec, int a2)
 			spy:
 				for (t = he_StartHandlungSearch(2, 0, 0x40, 3, *(int*) (attackerRec->home_building.p + 1)); t != 0;
 					 t = he_fn_Handlung()) {
-					if (*(int*) (cand + 1) == *(int*) (t + 0xac)) {
+					if (*(int*) (t + 0xac) == *(int*) (cand + 1)) {
 						goto log1;
 					}
 				}
 				for (t = he_StartHandlungSearch(2, 0, 0x3f, 3, *(int*) (attackerRec->home_building.p + 1)); t != 0;
 					 t = he_fn_Handlung()) {
-					if (*(int*) (cand + 1) == *(int*) (t + 0xac)) {
+					if (*(int*) (t + 0xac) == *(int*) (cand + 1)) {
 						goto log1;
 					}
 				}

@@ -212,8 +212,8 @@ scan2:
 			goto done;
 		}
 		pi = (int*) (a + 0xb8);
-		ps = (unsigned short*) (a + 0xd0);
 		cnt1 = n;
+		ps = (unsigned short*) (a + 0xd0);
 		do {
 			if (ps[0] == 0 || pi[0] != pktB->entity_id.s32) {
 				goto i1advance;
@@ -367,8 +367,8 @@ done:
 		}
 		goto hour5;
 	}
-	cnt = 0;
 	((HE_ACTION_RECORD*) a)->f_b0 = -1;
+	cnt = 0;
 	pi = (int*) (a + 0xb8);
 	ps = (unsigned short*) (a + 0xd0);
 finalloop1:

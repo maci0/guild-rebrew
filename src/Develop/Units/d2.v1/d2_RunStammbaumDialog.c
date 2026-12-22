@@ -441,8 +441,8 @@ void d2_RunStammbaumDialog(int wurzel_entity_id, int baum_anzeige_flags, int tit
 
 					if (kinder_zahl & 1) {
 						pos_kinder[0] = halbe_fenster_breite - kinder_zahl_cap;
-						pos_kinder[1] = pos_kinder[0] - bild_breite - 0x28;
 						pos_kinder[2] = pos_kinder[0] + bild_breite + 0x28;
+						pos_kinder[1] = pos_kinder[0] - bild_breite - 0x28;
 						pos_kinder[3] = pos_kinder[1] - bild_breite - 0x28;
 						pos_kinder[4] = pos_kinder[2] + bild_breite + 0x28;
 						zeiger = (char*) gen_kinder;
@@ -532,7 +532,7 @@ void d2_RunStammbaumDialog(int wurzel_entity_id, int baum_anzeige_flags, int tit
 					}
 					zeiger = (char*) &gen_kinder[0].x;
 					for (kind_i = 0; kind_i < 5; kind_i++, zeiger += 0x10) {
-						if (*(short*) (zeiger - 8) == -1) {
+						if (*(unsigned short*) (zeiger - 8) == 0xffff) {
 							continue;
 						}
 						d2_DrawLine(

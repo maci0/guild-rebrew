@@ -672,7 +672,7 @@ int ai_MeisterTradeAllgemein(ENTITY_SLOT* besitzer, char* anfrage)
 				Prod* lauf = (Prod*) ADDR_100B0C0;
 
 				for (j = 0; !found && j < ai_ResourceRequestCount; j++, lauf = (Prod*) ((char*) lauf + 0x40)) {
-					if (lauf->id == id) {
+					if (id == lauf->id) {
 						found = 1;
 					}
 				}
@@ -741,7 +741,7 @@ int ai_MeisterTradeAllgemein(ENTITY_SLOT* besitzer, char* anfrage)
 						if (v.st.goods_ids[j] != 0 && v.st.goods_ids[j] != *(int*) ((char*) lauf - 0x44)) {
 							continue;
 						}
-						zwischen = *(int*) lauf < price ? *(int*) lauf : price;
+						zwischen = price > *(int*) lauf ? *(int*) lauf : price;
 						sprintf(
 							v.line,
 							(char*) ADDR_67E358,
@@ -825,7 +825,7 @@ int ai_MeisterTradeAllgemein(ENTITY_SLOT* besitzer, char* anfrage)
 						if (v.st.goods_ids[j] != 0 && v.st.goods_ids[j] != lauf->id) {
 							continue;
 						}
-						zwischen = lauf->qty18 < price ? lauf->qty18 : price;
+						zwischen = price > lauf->qty18 ? lauf->qty18 : price;
 						sprintf(
 							v.line,
 							(char*) ADDR_67E358,

@@ -22,7 +22,6 @@ int sbs_LoadSampleBanks(char* sampleListPath, char* languageSuffix)
 	int zero_byte_count;
 
 	last_sample = 0;
-	result = 0;
 	if (sbs_BankManager != 0) {
 		goto fail;
 	}
@@ -104,7 +103,8 @@ int sbs_LoadSampleBanks(char* sampleListPath, char* languageSuffix)
 		last_sample = new_record;
 		if (last_sample == 0) {
 			result = -1;
-			goto done;
+			fclose(list_file);
+			return result;
 		}
 		zero_byte_count = 0x108;
 #ifdef NOASM

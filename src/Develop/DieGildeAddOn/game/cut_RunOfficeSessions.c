@@ -450,8 +450,8 @@ void cut_RunOfficeSessions(char* event)
 										lane,
 										0
 									);
-									karten_x += karten_abstand;
 									i += 1;
+									karten_x += karten_abstand;
 								}
 								n += 1;
 								lane = (int*) ((char*) lane + 0x38);

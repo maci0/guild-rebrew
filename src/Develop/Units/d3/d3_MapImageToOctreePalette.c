@@ -141,9 +141,9 @@ unsigned int d3_MapImageToOctreePalette(unsigned char* input, char* output, int 
 				db += key;
 				down[8] += (short) db;
 				db += key;
-				input += step * 3;
-				up[2] += (short) (key += db);
 				down[5] += (short) db;
+				up[2] += (short) (key += db);
+				input += step * 3;
 				output += step;
 			}
 			if (row % 2 == 1) {

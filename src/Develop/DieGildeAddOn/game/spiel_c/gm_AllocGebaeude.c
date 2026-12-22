@@ -214,7 +214,7 @@ char* gm_AllocGebaeude(unsigned char geb_type, unsigned short owner)
 			if ((proto->kind) == 2 || (proto->kind) == 6) {
 				room_mode = 1;
 			}
-			if (0 != (comp & 0x8000)) {
+			if ((comp & 0x8000) != 0) {
 				if ((proto->kind) == 2 || (proto->kind) == 6) {
 					room_mode = 1;
 					gm_AllocRaum((char*) geb, comp & 0x7fff);

@@ -59,7 +59,7 @@ void d2_BlitRawShape16(int x, int y, void* surface, void* shape)
 			return;
 		}
 		end = drawHeight + y;
-		if (end <= (d2_ClipTop) -1) {
+		if ((d2_ClipTop) -1 >= end) {
 			return;
 		}
 		if (end > *(int*) 0x5fed60) {
@@ -162,8 +162,8 @@ void d2_BlitRawShape16(int x, int y, void* surface, void* shape)
 						dst++;
 						src++;
 					}
-					src = (unsigned short*) ((char*) src + total);
 					dst += ((int*) surface)[4] - width;
+					src = (unsigned short*) ((char*) src + total);
 				}
 			}
 		}

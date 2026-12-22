@@ -83,7 +83,7 @@ char d3_AdvanceSceneObjectAnimation(char* o, void* ctx)
 				if (owner == 0 || (SB(slot + 0x74) & 2) == 0) {
 					goto slotnext;
 				}
-				if (now - *(unsigned int*) (o + 0x44) > *(unsigned int*) (slot + 0x3c)) {
+				if (*(unsigned int*) (slot + 0x3c) < now - *(unsigned int*) (o + 0x44)) {
 					buildingExpired = 1;
 				}
 				flags = SB(slot + 0x6d);
@@ -194,9 +194,9 @@ char d3_AdvanceSceneObjectAnimation(char* o, void* ctx)
 				}
 				if (1) {
 					if (flags & 0x10) {
-						SI(slot + 8) = QI(BF(cur), 4) - 1;
-						saved = hi;
 						completed = 1;
+						saved = hi;
+						SI(slot + 8) = QI(BF(cur), 4) - 1;
 					}
 					else if (flags & 1) {
 						SB(slot + 0x6d) = (flags | 2);
@@ -261,7 +261,7 @@ char d3_AdvanceSceneObjectAnimation(char* o, void* ctx)
 					goto adv;
 				}
 				frames = ((D3_ANIM*) owner)->frame_data;
-				if (QI(BF(SI(slot)), 4) <= off) {
+				if (off >= QI(BF(SI(slot)), 4)) {
 					if (!(SB(slot + 0x6d) & 2)) {
 						goto adv;
 					}
@@ -351,9 +351,9 @@ char d3_AdvanceSceneObjectAnimation(char* o, void* ctx)
 					goto slotloop;
 				}
 			}
-			i++;
-			boff += 0x198;
 			ext = SP(o + 0x1ec);
+			boff += 0x198;
+			i++;
 			if (i < (unsigned char) SB(ext + 0x96c)) {
 				goto bldloop;
 			}

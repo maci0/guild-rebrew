@@ -395,16 +395,95 @@ int CALLBACK dd_EnumDriversCallback(GUID* guid, char* description, char* name, v
 	driver = &dd_Drivers[dd_DriverCount];
 	strcpy(driver->description, description);
 	strcpy(driver->name, name);
-	if (guid != 0) {
-		destination = driver->gap;
-		memcpy(destination, guid, (16));
-		driver = &dd_Drivers[dd_DriverCount];
-		driver->guid = (GUID*) driver->gap;
-	}
-	else {
+	if (guid == 0) {
 		driver->guid = 0;
 		destination = driver->gap;
-		memset(destination, 0, (16));
+		{
+			int n2;
+			char* dst;
+			n2 = (int) ((16));
+			dst = (char*) destination;
+#ifdef NOASM
+			{
+				char* fill_dst_ = (char*) dst;
+				int fill_len_ = (int) n2;
+
+				while (fill_len_-- > 0) {
+					*fill_dst_++ = 0;
+				}
+			}
+#else
+			/* Block fill: zero ebx bytes at edi: bytewise up to a 4-byte boundary,
+			 * then dwords, then the tail. Inputs: edi destination, ebx byte count.
+			 * Clobbers eax, ebx, ecx and edi. Asm because the original likely used an
+			 * inline asm fill macro, and no MSVC 6 memset spelling emits this sequence
+			 * (docs/handwritten-asm.md). */
+			/* clang-format off */
+			__asm {
+				mov edi, dst         ; edi = destination
+				mov ebx, n2          ; ebx = byte count
+				xor eax, eax         ; fill value 0
+				lea ecx, [edi+edi*2] ; ecx = 3 * destination
+				and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+				sub ebx, ecx         ; bytes left after the head
+				jle short L2         ; too short for the aligned path: do it all bytewise
+				rep stosb            ; fill one byte at a time
+				mov ecx, ebx         ; ecx = bytes after the head
+				and ebx, 3           ; ebx = tail bytes
+				shr ecx, 2           ; ecx = whole dwords
+				rep stosd            ; fill four bytes at a time
+			L2:
+				add ecx, ebx         ; ecx = remaining bytes
+				rep stosb            ; fill one byte at a time
+			}
+			/* clang-format on */
+#endif
+		}
+	}
+	else {
+		destination = driver->gap;
+		{
+			int n;
+			n = (int) ((16));
+#ifdef NOASM
+			{
+				char* copy_dst_ = (char*) destination;
+				const char* copy_src_ = (const char*) guid;
+				int copy_len_ = (int) n;
+
+				while (copy_len_-- > 0) {
+					*copy_dst_++ = *copy_src_++;
+				}
+			}
+#else
+			/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
+			 * destination boundary, then dwords, then the tail. Inputs: edi
+			 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
+			 * edi. Asm because the original likely used an inline asm copy macro, and
+			 * no MSVC 6 memcpy spelling emits this sequence (docs/handwritten-asm.md). */
+			/* clang-format off */
+			__asm {
+				mov edi, destination ; edi = destination
+				mov esi, guid        ; esi = source
+				mov ebx, n           ; ebx = byte count
+				lea ecx, [edi+edi*2] ; ecx = 3 * destination
+				and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+				sub ebx, ecx         ; bytes left after the head
+				jle short L1         ; too short for the aligned path: do it all bytewise
+				rep movsb            ; copy one byte at a time
+				mov ecx, ebx         ; ecx = bytes after the head
+				and ebx, 3           ; ebx = tail bytes
+				shr ecx, 2           ; ecx = whole dwords
+				rep movsd            ; copy four bytes at a time
+			L1:
+				add ecx, ebx         ; ecx = remaining bytes
+				rep movsb            ; copy one byte at a time
+			}
+			/* clang-format on */
+#endif
+		}
+		driver = &dd_Drivers[dd_DriverCount];
+		driver->guid = (GUID*) driver->gap;
 	}
 	dd_DriverCount++;
 	return dd_DriverCount != 8;
@@ -442,7 +521,7 @@ void dd_ExtractDeviceCaps(unsigned char* caps, unsigned char* device)
 	device[0x30c] ^=
 		(device[0x30c] ^ ((((*(unsigned int*) (caps + 4) & 1) != 0 && *(int*) (caps + 0x18) == one)) << 3)) & 8;
 
-	if (0 != (*(unsigned int*) (caps + 4) & 0x40)) {
+	if ((*(unsigned int*) (caps + 4) & 0x40) != 0) {
 		device[0x30c] = (device[0x30c] & ~0x20) | ((((*(unsigned int*) (caps + 0x6c) >> 15) & 1) ^ 1) << 5);
 		if ((device[0x30c] & 0x20) != 0) {
 			*(int*) (device + 0x320) = one;
@@ -456,15 +535,15 @@ void dd_ExtractDeviceCaps(unsigned char* caps, unsigned char* device)
 		v = ((*(unsigned int*) (caps + 0x80) & 0x5000) != 0) ? one : 0;
 		device[0x30c] ^= (device[0x30c] ^ v) & 1;
 		two = 2;
-		if ((device[0x30c] & 1) != 0) {
-			two = 2;
-		}
-		else {
+		if ((device[0x30c] & 1) == 0) {
 			device[0x30c] ^=
 				(device[0x30c] ^
 				 ((((*(unsigned int*) (caps + 0x80) & 0x2000) != 0 || (*(unsigned int*) (caps + 0x6c) & 0x200) != 0))
 				  << 1)) &
 				two;
+		}
+		else {
+			two = 2;
 		}
 		device[0x30d] ^= (device[0x30d] ^ ((((device[0x30c] & 1) == 0 && (device[0x30c] & two) != 0)) << 3)) & 8;
 		device[0x30d] = (device[0x30d] & ~0x20) | ((((*(unsigned int*) (caps + 0x6c) >> 7) & 1)) << 5);
@@ -503,8 +582,8 @@ void dd_ExtractDeviceCaps(unsigned char* caps, unsigned char* device)
 	device[0x30d] ^= (device[0x30d] ^ (v << 1)) & 2;
 
 	*(unsigned int*) (device + 0x310) = *(unsigned int*) (caps + 0xac);
-	v = *(unsigned int*) (caps + 0xb4);
 	*(unsigned int*) (device + 0x314) = *(unsigned int*) (caps + 0xb0);
+	v = *(unsigned int*) (caps + 0xb4);
 	*(unsigned int*) (device + 0x318) = v;
 	if (v == 0) {
 		*(unsigned int*) (device + 0x318) = 0x400;
@@ -1251,13 +1330,13 @@ int d3_ClearSoftwareViewport(void)
 	unsigned char flag;
 	int mode;
 	unsigned char* dest;
-	unsigned char* p;
+	int x;
 	unsigned char* q;
 	unsigned int bytes;
 	unsigned int rem;
 	unsigned int count;
 	int* rect;
-	int x;
+	unsigned char* p;
 	int y;
 	int right;
 	int bottom;
@@ -1312,10 +1391,10 @@ int d3_ClearSoftwareViewport(void)
 		}
 		stride = *(int*) 0x1463568;
 		y = rect[1];
-		right = rect[2];
+		pitch = *(int*) 0x1464fac;
 		bottom = rect[3];
 		x = rect[0];
-		pitch = *(int*) 0x1464fac;
+		right = rect[2];
 		width = right - x;
 		p = *(unsigned char**) 0x1463584 + y * pitch + x * stride;
 		if (y >= bottom) {
@@ -1348,7 +1427,7 @@ int d3_ClearSoftwareViewport(void)
 		pitch = *(int*) 0x1464fac;
 		p = *(unsigned char**) 0x1463584 + y * pitch + x * stride;
 		width = right - x;
-		if (y >= bottom) {
+		if (bottom <= y) {
 			goto done;
 		}
 		row = y;
@@ -1437,7 +1516,50 @@ void dd_PresentDrawingBuffer(void)
 		if (buffer == 0) {
 			return;
 		}
-		memcpy(buffer, *(void**) 0x1463584, *(int*) 0x146358c);
+		{
+			int n;
+			char* src;
+			char* dst;
+			n = (int) (*(int*) 0x146358c);
+			src = (char*) (*(void**) 0x1463584);
+			dst = (char*) buffer;
+#ifdef NOASM
+			{
+				char* copy_dst_ = (char*) dst;
+				const char* copy_src_ = (const char*) src;
+				int copy_len_ = (int) n;
+
+				while (copy_len_-- > 0) {
+					*copy_dst_++ = *copy_src_++;
+				}
+			}
+#else
+			/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
+			 * destination boundary, then dwords, then the tail. Inputs: edi
+			 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
+			 * edi. Asm because the original likely used an inline asm copy macro, and
+			 * no MSVC 6 memcpy spelling emits this sequence (docs/handwritten-asm.md). */
+			/* clang-format off */
+			__asm {
+				mov edi, dst         ; edi = destination
+				mov esi, src         ; esi = source
+				mov ebx, n           ; ebx = byte count
+				lea ecx, [edi+edi*2] ; ecx = 3 * destination
+				and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+				sub ebx, ecx         ; bytes left after the head
+				jle short L1         ; too short for the aligned path: do it all bytewise
+				rep movsb            ; copy one byte at a time
+				mov ecx, ebx         ; ecx = bytes after the head
+				and ebx, 3           ; ebx = tail bytes
+				shr ecx, 2           ; ecx = whole dwords
+				rep movsd            ; copy four bytes at a time
+			L1:
+				add ecx, ebx         ; ecx = remaining bytes
+				rep movsb            ; copy one byte at a time
+			}
+			/* clang-format on */
+#endif
+		}
 		d3_UnlockSurface(*(void**) 0x631208);
 		do {
 			primary = *(void**) 0x631210;
@@ -1453,7 +1575,50 @@ void dd_PresentDrawingBuffer(void)
 	case 2:
 		buffer = (void*) dd_LockPrimarySurface(*(void**) 0x631208);
 		if (buffer) {
-			memcpy(buffer, *(void**) 0x1463584, *(int*) 0x146358c);
+			{
+				int n;
+				char* src;
+				char* dst;
+				n = (int) (*(int*) 0x146358c);
+				src = (char*) (*(void**) 0x1463584);
+				dst = (char*) buffer;
+#ifdef NOASM
+				{
+					char* copy_dst_ = (char*) dst;
+					const char* copy_src_ = (const char*) src;
+					int copy_len_ = (int) n;
+
+					while (copy_len_-- > 0) {
+						*copy_dst_++ = *copy_src_++;
+					}
+				}
+#else
+				/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
+				 * destination boundary, then dwords, then the tail. Inputs: edi
+				 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
+				 * edi. Asm because the original likely used an inline asm copy macro, and
+				 * no MSVC 6 memcpy spelling emits this sequence (docs/handwritten-asm.md). */
+				/* clang-format off */
+				__asm {
+					mov edi, dst         ; edi = destination
+					mov esi, src         ; esi = source
+					mov ebx, n           ; ebx = byte count
+					lea ecx, [edi+edi*2] ; ecx = 3 * destination
+					and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+					sub ebx, ecx         ; bytes left after the head
+					jle short L2         ; too short for the aligned path: do it all bytewise
+					rep movsb            ; copy one byte at a time
+					mov ecx, ebx         ; ecx = bytes after the head
+					and ebx, 3           ; ebx = tail bytes
+					shr ecx, 2           ; ecx = whole dwords
+					rep movsd            ; copy four bytes at a time
+				L2:
+					add ecx, ebx         ; ecx = remaining bytes
+					rep movsb            ; copy one byte at a time
+				}
+				/* clang-format on */
+#endif
+			}
 			d3_UnlockSurface(*(void**) 0x631208);
 			GetClientRect(*(HWND*) 0x1463574, &destination);
 			flags = 0;
@@ -1493,10 +1658,10 @@ void dd_PresentDrawingBuffer(void)
 		origin.x = origin.y = flags;
 		ClientToScreen(*(HWND*) 0x1463574, &origin);
 		OffsetRect(&destination, origin.x, origin.y);
-		source.left = source.top = flags;
+		source.bottom = d3_ScreenHeight;
 		source.right = d3_ScreenWidth;
 		primary = *(void**) 0x631210;
-		source.bottom = d3_ScreenHeight;
+		source.left = source.top = flags;
 		((DD_PRESENT_BLT) (*(void***)
 							   primary)[5])(primary, &destination, *(void**) 0x631208, &source, 0x1000200, flags);
 		return;

@@ -410,7 +410,7 @@ void d3_BuildTerrainTileMeshes(Tile* tile)
 							count1++;
 						}
 						else if (
-							p[0] == i || p[1] == i || tile->material_ptr[(row + 1) * tile->W + col] == i ||
+							i == p[0] || p[1] == i || tile->material_ptr[(row + 1) * tile->W + col] == i ||
 							tile->material_ptr[(row + 1) * tile->W + col + 1] == i
 						) {
 							map_ptr[(row - tile->H * y) * tile->H + (col - tile->H * x)] = 2;
@@ -510,8 +510,8 @@ void d3_BuildTerrainTileMeshes(Tile* tile)
 								region->p04[vert_count] = tile->H * x + (row + tile->H * y) * tile->W + col - 0x1000000;
 								index_ptr[vertex0] = vert_count;
 								vert_count++;
-								jitter_x = col != 0 ? tile->jitter : 0;
 								jitter_y = row != 0 ? tile->jitter : 0;
+								jitter_x = col != 0 ? tile->jitter : 0;
 								half_height = tile->H;
 								hx = half_height * x;
 								scale = (float) rand() * flt_inv_32767 * jitter_x;
@@ -567,8 +567,8 @@ void d3_BuildTerrainTileMeshes(Tile* tile)
 									tile->H * x + (row + 1 + tile->H * y) * tile->W + col + 1 - 0x1000000;
 								index_ptr[next_row_vertex + 1] = vert_count;
 								vert_count++;
-								jitter_x = col == tile->H - 1 ? 0 : tile->jitter;
 								jitter_y = row == tile->H - 1 ? 0 : tile->jitter;
+								jitter_x = col == tile->H - 1 ? 0 : tile->jitter;
 								half_height = tile->H;
 								hx = half_height * x;
 								scale = (float) rand() * flt_inv_32767 * jitter_x;
@@ -608,9 +608,9 @@ void d3_BuildTerrainTileMeshes(Tile* tile)
 					unsigned char* v;
 
 					region->n28 = 0;
-					nbytes = (tile->H + 1) * (tile->H + 1) * 4;
-					fill_value = -1;
 					nn = count_b * 4;
+					fill_value = -1;
+					nbytes = (tile->H + 1) * (tile->H + 1) * 4;
 #ifdef NOASM
 					{
 						char* fill_dst_ = (char*) (index_ptr);

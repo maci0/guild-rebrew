@@ -53,8 +53,8 @@ int d3_UpdateMouseDragCamera(void)
 			}
 			else {
 				sc = (double) *(float*) (p + 0x84);
-				*(float*) 0x7e26f0 = (float) sc;
 				*(float*) 0x7e26f4 = *(float*) (p + 0x88) - (float) ((int) mx - d3_CameraDragLastX) * flt_0_0025;
+				*(float*) 0x7e26f0 = (float) sc;
 				sc = (double) *(float*) (p + 0x8c);
 				*(float*) 0x7e26f8 = (float) sc;
 				*(float*) 0x7e26f4 = fmod(*(float*) 0x7e26f4, 6.2831854820251465);
@@ -140,9 +140,9 @@ int d3_UpdateMouseDragCamera(void)
 		i = *(int*) &v[1];
 		r = *(int*) &v[2];
 		*(int*) 0x773e08 = i;
-		*(int*) 0x773e0c = r;
-		*(int*) 0x773e04 = *(int*) v;
 		d3_CameraDragLastX = *(short*) io_PolledCursorState;
+		*(int*) 0x773e04 = *(int*) v;
+		*(int*) 0x773e0c = r;
 		*(int*) 0x773e10 = *(int*) &v[3];
 		d3_CameraDragLastY = io_PolledCursorY;
 		r = 1;

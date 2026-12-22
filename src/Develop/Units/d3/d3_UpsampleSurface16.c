@@ -76,9 +76,9 @@ L_65:
 	first_y = 0;
 	for (row = 0; row < source[2]; row++) {
 		end_y = destination[2] * (row + 1) / source[2];
-		height = end_y - first_y;
-		input = (unsigned short*) (source[9] + source[4] * row);
 		first_x = 0;
+		input = (unsigned short*) (source[9] + source[4] * row);
+		height = end_y - first_y;
 		for (column = 0; column < source[3]; column++) {
 			end_x = destination[3] * (column + 1) / source[3];
 			width = end_x - first_x;
@@ -106,17 +106,17 @@ L_65:
 				goto L_503;
 			}
 			drb = db - bb;
-			rb = 0;
 			drg = dg - bg;
+			rb = 0;
 			lb = 0;
 			rg = 0;
 			rr = 0;
 			drr = dr - br;
 			dlg = cg - ag;
 			dlb = cb - ab;
-			lg = 0;
-			lr = 0;
 			dlr = cr - ar;
+			lr = 0;
+			lg = 0;
 		L_330:
 			if (y >= height) {
 				goto L_503;
@@ -136,8 +136,8 @@ L_65:
 				if (width > 0) {
 					xb = 0;
 					xg = 0;
-					output += first_x;
 					xr = 0;
+					output += first_x;
 				L_400:
 					*output++ = (unsigned short) (((left_b + xb / width) << bs) | ((left_g + xg / width) << gs) |
 												  ((left_r + xr / width) << rs));
@@ -228,18 +228,18 @@ void d3_UpsampleSurface24(unsigned int* destination, unsigned int* source)
 			drg = dg - bg;
 			drb = db - bb;
 			lb = 0;
-			rg = 0;
-			dlb = cb - ab;
-			rr = 0;
 			rb = 0;
+			dlb = cb - ab;
 			dlg = cg - ag;
+			rg = 0;
+			rr = 0;
 			lg = 0;
 			lr = 0;
 			dlr = cr - ar;
 			for (; y < height; y++) {
-				left_r = ar + lr / height;
-				left_g = ag + lg / height;
 				left_b = ab + lb / height;
+				left_g = ag + lg / height;
+				left_r = ar + lr / height;
 				right_r = br + rr / height;
 				right_g = bg + rg / height;
 				right_b = bb + rb / height;
@@ -249,8 +249,8 @@ void d3_UpsampleSurface24(unsigned int* destination, unsigned int* source)
 					dxb = right_b - left_b;
 					dxr = right_r - left_r;
 					dxg = right_g - left_g;
-					xg = 0;
 					xr = 0;
+					xg = 0;
 					x = width;
 					do {
 						output[-2] = (unsigned char) (left_r + xr / width);
@@ -394,9 +394,9 @@ L_e6:
 	if (height <= 0) {
 		goto L_503;
 	}
-	drb = db - bb;
-	rb = 0;
 	drg = dg - bg;
+	rb = 0;
+	drb = db - bb;
 	drr = dr - br;
 	dlb = cb - ab;
 	rr = 0;
@@ -414,10 +414,10 @@ L_330:
 	right_g = bg + rg / height;
 	right_b = bb + rb / height;
 	output = (unsigned int*) (destination[9] + destination[4] * (first_y + y));
-	dxr = right_r - left_r;
+	x = width;
 	dxg = right_g - left_g;
 	dxb = right_b - left_b;
-	x = width;
+	dxr = right_r - left_r;
 	if (width <= 0) {
 		goto L_495;
 	}
@@ -436,10 +436,10 @@ L_400:
 		goto L_400;
 	}
 L_495:
-	lr += dlr;
 	lg += dlg;
-	lb += dlb;
 	rr += drr;
+	lb += dlb;
+	lr += dlr;
 	rg += drg;
 	rb += drb;
 	y++;

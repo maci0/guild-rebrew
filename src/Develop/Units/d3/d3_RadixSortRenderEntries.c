@@ -22,7 +22,47 @@ void d3_RadixSortRenderEntries(unsigned int count, unsigned char short_keys)
 
 	size = 0x400;
 	hist_ptr = (unsigned int*) 0xfc29c0;
-	memset(hist_ptr, 0, size);
+	{
+		int n;
+		char* dst;
+		n = (int) size;
+		dst = (char*) hist_ptr;
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) dst;
+			int fill_len_ = (int) n;
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
+		}
+#else
+		/* Block fill: zero ebx bytes at edi: bytewise up to a 4-byte boundary,
+		 * then dwords, then the tail. Inputs: edi destination, ebx byte count.
+		 * Clobbers eax, ebx, ecx and edi. Asm because the original likely used an
+		 * inline asm fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, dst         ; edi = destination
+			mov ebx, n           ; ebx = byte count
+			xor eax, eax         ; fill value 0
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short L1         ; too short for the aligned path: do it all bytewise
+			rep stosb            ; fill one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep stosd            ; fill four bytes at a time
+		L1:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep stosb            ; fill one byte at a time
+		}
+		/* clang-format on */
+#endif
+	}
 
 	size = 0;
 	counter = count;
@@ -41,10 +81,10 @@ void d3_RadixSortRenderEntries(unsigned int count, unsigned char short_keys)
 		hist_ptr++;
 	} while (--counter != 0);
 
-	index = count - 1;
+	destination = *(unsigned char**) 0xfc50c8;
 	base_ptr = *(unsigned char**) 0xfe73c0;
 	src_ptr = base_ptr + size;
-	destination = *(unsigned char**) 0xfc50c8;
+	index = count - 1;
 	do {
 		offset = *src_ptr;
 		offset = --((unsigned int*) 0xfc29c0)[offset];
@@ -58,7 +98,47 @@ void d3_RadixSortRenderEntries(unsigned int count, unsigned char short_keys)
 
 	size = 0x400;
 	hist_ptr = (unsigned int*) 0xfc29c0;
-	memset(hist_ptr, 0, size);
+	{
+		int n;
+		char* dst;
+		n = (int) size;
+		dst = (char*) hist_ptr;
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) dst;
+			int fill_len_ = (int) n;
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
+		}
+#else
+		/* Block fill: zero ebx bytes at edi: bytewise up to a 4-byte boundary,
+		 * then dwords, then the tail. Inputs: edi destination, ebx byte count.
+		 * Clobbers eax, ebx, ecx and edi. Asm because the original likely used an
+		 * inline asm fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, dst         ; edi = destination
+			mov ebx, n           ; ebx = byte count
+			xor eax, eax         ; fill value 0
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short L2         ; too short for the aligned path: do it all bytewise
+			rep stosb            ; fill one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep stosd            ; fill four bytes at a time
+		L2:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep stosb            ; fill one byte at a time
+		}
+		/* clang-format on */
+#endif
+	}
 
 	size = 1;
 	counter = count;
@@ -77,10 +157,10 @@ void d3_RadixSortRenderEntries(unsigned int count, unsigned char short_keys)
 		hist_ptr++;
 	} while (--counter != 0);
 
-	index = count - 1;
+	destination = *(unsigned char**) 0xfc50c8;
 	base_ptr = *(unsigned char**) 0xfe73c0;
 	src_ptr = base_ptr + size;
-	destination = *(unsigned char**) 0xfc50c8;
+	index = count - 1;
 	do {
 		offset = *src_ptr;
 		offset = --((unsigned int*) 0xfc29c0)[offset];
@@ -98,7 +178,47 @@ void d3_RadixSortRenderEntries(unsigned int count, unsigned char short_keys)
 
 	size = 0x400;
 	hist_ptr = (unsigned int*) 0xfc29c0;
-	memset(hist_ptr, 0, size);
+	{
+		int n;
+		char* dst;
+		n = (int) size;
+		dst = (char*) hist_ptr;
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) dst;
+			int fill_len_ = (int) n;
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
+		}
+#else
+		/* Block fill: zero ebx bytes at edi: bytewise up to a 4-byte boundary,
+		 * then dwords, then the tail. Inputs: edi destination, ebx byte count.
+		 * Clobbers eax, ebx, ecx and edi. Asm because the original likely used an
+		 * inline asm fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, dst         ; edi = destination
+			mov ebx, n           ; ebx = byte count
+			xor eax, eax         ; fill value 0
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short L3         ; too short for the aligned path: do it all bytewise
+			rep stosb            ; fill one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep stosd            ; fill four bytes at a time
+		L3:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep stosb            ; fill one byte at a time
+		}
+		/* clang-format on */
+#endif
+	}
 
 	src_ptr = *(unsigned char**) 0xfe73c0 + size;
 	counter = count;
@@ -134,11 +254,51 @@ void d3_RadixSortRenderEntries(unsigned int count, unsigned char short_keys)
 
 	size = 0x400;
 	hist_ptr = (unsigned int*) 0xfc29c0;
-	memset(hist_ptr, 0, size);
+	{
+		int n;
+		char* dst;
+		n = (int) size;
+		dst = (char*) hist_ptr;
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) dst;
+			int fill_len_ = (int) n;
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
+		}
+#else
+		/* Block fill: zero ebx bytes at edi: bytewise up to a 4-byte boundary,
+		 * then dwords, then the tail. Inputs: edi destination, ebx byte count.
+		 * Clobbers eax, ebx, ecx and edi. Asm because the original likely used an
+		 * inline asm fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, dst         ; edi = destination
+			mov ebx, n           ; ebx = byte count
+			xor eax, eax         ; fill value 0
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short L4         ; too short for the aligned path: do it all bytewise
+			rep stosb            ; fill one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep stosd            ; fill four bytes at a time
+		L4:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep stosb            ; fill one byte at a time
+		}
+		/* clang-format on */
+#endif
+	}
 
 	src_ptr = *(unsigned char**) 0xfe73c0 + size;
 	counter = count;
-	*(volatile unsigned int*) &short_keys = 3;
+	*(unsigned int*) &short_keys = 3;
 	index = 0;
 	do {
 		offset = *src_ptr;

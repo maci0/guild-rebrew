@@ -68,8 +68,8 @@ void d3_BuildFloorTileAtlasCoordinates(float* output)
 
 		angle1[0] = 0.0f;
 		prod1 = (float) rand() * *(float*) d3_TwoPi;
-		angle1[1] = 0.0f;
 		angle1[2] = prod1 * 3.051851e-05f;
+		angle1[1] = 0.0f;
 
 		d3_BuildEulerRotationMatrix(angle1, matrix);
 
@@ -78,8 +78,8 @@ void d3_BuildFloorTileAtlasCoordinates(float* output)
 		out[-6] = x1;
 		out[-5] = y1;
 		sum1 = prod1 + prod2 + matrix[0];
-		prod1 = matrix[9] * 0.0f;
 		prod2 = matrix[5] * 0.0f;
+		prod1 = matrix[9] * 0.0f;
 		sum2 = prod1 + prod2 + matrix[1];
 		out[-8] = sum1 * scale1 + x1;
 		out[-7] = sum2 * scale1 + y1;
@@ -109,8 +109,8 @@ void d3_BuildFloorTileAtlasCoordinates(float* output)
 		prod1 = matrix[5] * 0.0f;
 		prod2 = matrix[9] * 0.0f;
 		sum2 = prod1 + prod2 + matrix[1];
-		out[-2] = sum1 * scale2 + x2;
 		out[-1] = sum2 * scale2 + y2;
+		out[-2] = sum1 * scale2 + x2;
 		prod1 = matrix[8] * 0.0f;
 		sum1 = prod1 + matrix[4] + matrix[0];
 		prod1 = matrix[9] * 0.0f;

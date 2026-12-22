@@ -109,7 +109,50 @@ int* d3_LoadFloorPatchFromSpec(D3_FLOOR_SPEC* floorSpec)
 		floor_patch[4] = (int) dst;
 		name = (char*) floorSpec->height_map_data;
 		count = *floor_patch * *floor_patch;
-		memcpy(dst, name, count);
+		{
+			int n;
+			char* src;
+			char* dst2;
+			n = (int) count;
+			src = (char*) name;
+			dst2 = (char*) dst;
+#ifdef NOASM
+			{
+				char* copy_dst_ = (char*) dst2;
+				const char* copy_src_ = (const char*) src;
+				int copy_len_ = (int) n;
+
+				while (copy_len_-- > 0) {
+					*copy_dst_++ = *copy_src_++;
+				}
+			}
+#else
+			/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
+			 * destination boundary, then dwords, then the tail. Inputs: edi
+			 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
+			 * edi. Asm because the original likely used an inline asm copy macro, and
+			 * no MSVC 6 memcpy spelling emits this sequence (docs/handwritten-asm.md). */
+			/* clang-format off */
+			__asm {
+				mov edi, dst2        ; edi = destination
+				mov esi, src         ; esi = source
+				mov ebx, n           ; ebx = byte count
+				lea ecx, [edi+edi*2] ; ecx = 3 * destination
+				and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+				sub ebx, ecx         ; bytes left after the head
+				jle short L1         ; too short for the aligned path: do it all bytewise
+				rep movsb            ; copy one byte at a time
+				mov ecx, ebx         ; ecx = bytes after the head
+				and ebx, 3           ; ebx = tail bytes
+				shr ecx, 2           ; ecx = whole dwords
+				rep movsd            ; copy four bytes at a time
+			L1:
+				add ecx, ebx         ; ecx = remaining bytes
+				rep movsb            ; copy one byte at a time
+			}
+			/* clang-format on */
+#endif
+		}
 	}
 	else {
 		vfs_BuildDirPath(d3_ObjectBasePathDir, vfs_RootDir, path);
@@ -140,7 +183,50 @@ int* d3_LoadFloorPatchFromSpec(D3_FLOOR_SPEC* floorSpec)
 			floor_patch[6] = (int) dst;
 			name = (char*) floorSpec->water_height_map_data;
 			count = *floor_patch * *floor_patch;
-			memcpy(dst, name, count);
+			{
+				int n;
+				char* src;
+				char* dst2;
+				n = (int) count;
+				src = (char*) name;
+				dst2 = (char*) dst;
+#ifdef NOASM
+				{
+					char* copy_dst_ = (char*) dst2;
+					const char* copy_src_ = (const char*) src;
+					int copy_len_ = (int) n;
+
+					while (copy_len_-- > 0) {
+						*copy_dst_++ = *copy_src_++;
+					}
+				}
+#else
+				/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
+				 * destination boundary, then dwords, then the tail. Inputs: edi
+				 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
+				 * edi. Asm because the original likely used an inline asm copy macro, and
+				 * no MSVC 6 memcpy spelling emits this sequence (docs/handwritten-asm.md). */
+				/* clang-format off */
+				__asm {
+					mov edi, dst2        ; edi = destination
+					mov esi, src         ; esi = source
+					mov ebx, n           ; ebx = byte count
+					lea ecx, [edi+edi*2] ; ecx = 3 * destination
+					and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+					sub ebx, ecx         ; bytes left after the head
+					jle short L2         ; too short for the aligned path: do it all bytewise
+					rep movsb            ; copy one byte at a time
+					mov ecx, ebx         ; ecx = bytes after the head
+					and ebx, 3           ; ebx = tail bytes
+					shr ecx, 2           ; ecx = whole dwords
+					rep movsd            ; copy four bytes at a time
+				L2:
+					add ecx, ebx         ; ecx = remaining bytes
+					rep movsb            ; copy one byte at a time
+				}
+				/* clang-format on */
+#endif
+			}
 		}
 		else {
 			{
@@ -163,17 +249,103 @@ int* d3_LoadFloorPatchFromSpec(D3_FLOOR_SPEC* floorSpec)
 		((D3_FLOOR_GOLD*) raw)->waterRegionCount = floorSpec->water_record_count.u8;
 		count = (unsigned int) ((D3_FLOOR_GOLD*) raw)->waterRegionCount * (int) sizeof(D3_FLOOR_MATERIAL);
 		dst = (char*) m_alloc(count, "d3_fl:Water(regions)");
-		name = (char*) floorSpec->water_records;
 		floor_patch[0x678] = (int) dst;
+		name = (char*) floorSpec->water_records;
 		count = (unsigned int) ((D3_FLOOR_GOLD*) raw)->waterRegionCount * (int) sizeof(D3_FLOOR_MATERIAL);
-		memcpy(dst, name, count);
+		{
+			int n;
+			char* src;
+			char* dst2;
+			n = (int) count;
+			src = (char*) name;
+			dst2 = (char*) dst;
+#ifdef NOASM
+			{
+				char* copy_dst_ = (char*) dst2;
+				const char* copy_src_ = (const char*) src;
+				int copy_len_ = (int) n;
+
+				while (copy_len_-- > 0) {
+					*copy_dst_++ = *copy_src_++;
+				}
+			}
+#else
+			/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
+			 * destination boundary, then dwords, then the tail. Inputs: edi
+			 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
+			 * edi. Asm because the original likely used an inline asm copy macro, and
+			 * no MSVC 6 memcpy spelling emits this sequence (docs/handwritten-asm.md). */
+			/* clang-format off */
+			__asm {
+				mov edi, dst2        ; edi = destination
+				mov esi, src         ; esi = source
+				mov ebx, n           ; ebx = byte count
+				lea ecx, [edi+edi*2] ; ecx = 3 * destination
+				and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+				sub ebx, ecx         ; bytes left after the head
+				jle short L3         ; too short for the aligned path: do it all bytewise
+				rep movsb            ; copy one byte at a time
+				mov ecx, ebx         ; ecx = bytes after the head
+				and ebx, 3           ; ebx = tail bytes
+				shr ecx, 2           ; ecx = whole dwords
+				rep movsd            ; copy four bytes at a time
+			L3:
+				add ecx, ebx         ; ecx = remaining bytes
+				rep movsb            ; copy one byte at a time
+			}
+			/* clang-format on */
+#endif
+		}
 	}
 	if (floorSpec->texture_map_data && floorSpec->grid_size > 0) {
 		dst = (char*) m_alloc(*floor_patch * *floor_patch, "d3_fl:Texture");
 		floor_patch[5] = (int) dst;
 		name = (char*) floorSpec->texture_map_data;
 		count = *floor_patch * *floor_patch;
-		memcpy(dst, name, count);
+		{
+			int n;
+			char* src;
+			char* dst2;
+			n = (int) count;
+			src = (char*) name;
+			dst2 = (char*) dst;
+#ifdef NOASM
+			{
+				char* copy_dst_ = (char*) dst2;
+				const char* copy_src_ = (const char*) src;
+				int copy_len_ = (int) n;
+
+				while (copy_len_-- > 0) {
+					*copy_dst_++ = *copy_src_++;
+				}
+			}
+#else
+			/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
+			 * destination boundary, then dwords, then the tail. Inputs: edi
+			 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
+			 * edi. Asm because the original likely used an inline asm copy macro, and
+			 * no MSVC 6 memcpy spelling emits this sequence (docs/handwritten-asm.md). */
+			/* clang-format off */
+			__asm {
+				mov edi, dst2        ; edi = destination
+				mov esi, src         ; esi = source
+				mov ebx, n           ; ebx = byte count
+				lea ecx, [edi+edi*2] ; ecx = 3 * destination
+				and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+				sub ebx, ecx         ; bytes left after the head
+				jle short L4         ; too short for the aligned path: do it all bytewise
+				rep movsb            ; copy one byte at a time
+				mov ecx, ebx         ; ecx = bytes after the head
+				and ebx, 3           ; ebx = tail bytes
+				shr ecx, 2           ; ecx = whole dwords
+				rep movsd            ; copy four bytes at a time
+			L4:
+				add ecx, ebx         ; ecx = remaining bytes
+				rep movsb            ; copy one byte at a time
+			}
+			/* clang-format on */
+#endif
+		}
 	}
 	else {
 		{
@@ -200,7 +372,50 @@ int* d3_LoadFloorPatchFromSpec(D3_FLOOR_SPEC* floorSpec)
 		floor_patch[8] = (int) dst;
 		name = (char*) floorSpec->light_offset_data;
 		count = *floor_patch * *floor_patch * 4;
-		memcpy(dst, name, count);
+		{
+			int n;
+			char* src;
+			char* dst2;
+			n = (int) count;
+			src = (char*) name;
+			dst2 = (char*) dst;
+#ifdef NOASM
+			{
+				char* copy_dst_ = (char*) dst2;
+				const char* copy_src_ = (const char*) src;
+				int copy_len_ = (int) n;
+
+				while (copy_len_-- > 0) {
+					*copy_dst_++ = *copy_src_++;
+				}
+			}
+#else
+			/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
+			 * destination boundary, then dwords, then the tail. Inputs: edi
+			 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
+			 * edi. Asm because the original likely used an inline asm copy macro, and
+			 * no MSVC 6 memcpy spelling emits this sequence (docs/handwritten-asm.md). */
+			/* clang-format off */
+			__asm {
+				mov edi, dst2        ; edi = destination
+				mov esi, src         ; esi = source
+				mov ebx, n           ; ebx = byte count
+				lea ecx, [edi+edi*2] ; ecx = 3 * destination
+				and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+				sub ebx, ecx         ; bytes left after the head
+				jle short L5         ; too short for the aligned path: do it all bytewise
+				rep movsb            ; copy one byte at a time
+				mov ecx, ebx         ; ecx = bytes after the head
+				and ebx, 3           ; ebx = tail bytes
+				shr ecx, 2           ; ecx = whole dwords
+				rep movsd            ; copy four bytes at a time
+			L5:
+				add ecx, ebx         ; ecx = remaining bytes
+				rep movsb            ; copy one byte at a time
+			}
+			/* clang-format on */
+#endif
+		}
 	}
 	if (floor_patch[5] == width || floor_patch[4] == width) {
 		d3_DestroyFloor((char*) floor_patch);
@@ -294,9 +509,9 @@ float* d3_BuildFloorChunkBounds(char* floor, char* chunk, int gridX, int gridY)
 	q[2] = *(float*) 0xfc0d58 * fx0 + *(float*) 0xfbbd38;
 	t[0] = *(float*) 0xfbb8e0 * fy0 + q[0];
 	t[1] = *(float*) 0xfbb8e4 * fy0 + q[1];
+	t[2] = *(float*) 0xfbb8e8 * fy0 + q[2];
 	zv[1] = *(float*) 0xfbbd04 * z;
 	zv[0] = *(float*) 0xfbbd00 * z;
-	t[2] = *(float*) 0xfbb8e8 * fy0 + q[2];
 	*(float*) 0x6334b8 = zv[0] + t[0];
 	zv[2] = *(float*) 0xfbbd08 * z;
 	*(float*) 0x6334c0 = zv[2] + t[2];
@@ -309,8 +524,8 @@ float* d3_BuildFloorChunkBounds(char* floor, char* chunk, int gridX, int gridY)
 	*(float*) 0x63350c = zv[1] + t[1];
 	t[2] = *(float*) 0xfbb8e8 * fy0 + q[2];
 	*(float*) 0x633508 = zv[0] + t[0];
-	*(float*) 0x633510 = zv[2] + t[2];
 	t[0] = *(float*) 0xfbb8e0 * fy1 + q[0];
+	*(float*) 0x633510 = zv[2] + t[2];
 	t[1] = *(float*) 0xfbb8e4 * fy1 + q[1];
 	t[2] = *(float*) 0xfbb8e8 * fy1 + q[2];
 	*(float*) 0x633558 = zv[0] + t[0];
@@ -327,9 +542,9 @@ float* d3_BuildFloorChunkBounds(char* floor, char* chunk, int gridX, int gridY)
 	q[1] = *(float*) 0xfc0d54 * fx0 + *(float*) 0xfbbd34;
 	z = (float) zi;
 	q[0] = *(float*) 0xfc0d50 * fx0 + *(float*) 0xfbbd30;
-	q[2] = *(float*) 0xfc0d58 * fx0 + *(float*) 0xfbbd38;
-	t[0] = *(float*) 0xfbb8e0 * fy0 + q[0];
 	t[1] = *(float*) 0xfbb8e4 * fy0 + q[1];
+	t[0] = *(float*) 0xfbb8e0 * fy0 + q[0];
+	q[2] = *(float*) 0xfc0d58 * fx0 + *(float*) 0xfbbd38;
 	t[2] = *(float*) 0xfbb8e8 * fy0 + q[2];
 	zv[0] = *(float*) 0xfbbd00 * z;
 	zv[1] = *(float*) 0xfbbd04 * z;
@@ -427,14 +642,14 @@ void d3_PrepareFloorWaterBatch(char* floor, char* chunk)
 	base[2] = *(float*) 0xfbbd08;
 	d3_NormalizeVector(base);
 
-	n = *(int*) floor;
-	vertex = *(char**) (chunk + 0x1c);
 	count = *(int*) (chunk + 0x14);
-	faces = *(int*) (chunk + 0x24);
-	mask = *(int*) (floor + 0xc);
-	span = *(int**) (chunk + 0x34);
+	vertex = *(char**) (chunk + 0x1c);
+	n = *(int*) floor;
 	heightBase = *(char**) (floor + 0x18);
+	mask = *(int*) (floor + 0xc);
 	lightBase = *(char**) (floor + 0x1c);
+	faces = *(int*) (chunk + 0x24);
+	span = *(int**) (chunk + 0x34);
 
 	direction =
 		*(float*) 0x5eb7ac -
@@ -504,7 +719,7 @@ void d3_PrepareFloorWaterBatch(char* floor, char* chunk)
 							convp = &conv;
 							channel = *(float*) 0xfbb860 * shade + *(float*) 0xfbbd20 + *(float*) 0xfbb880;
 							*convp = channel;
-							if (255 < *convp) {
+							if (255 <= (*convp) - 1) {
 								*convp = 255;
 							}
 							*(unsigned char*) (vertex + 0x42) = (unsigned char) *convp;
@@ -557,8 +772,8 @@ void d3_PrepareFloorWaterBatch(char* floor, char* chunk)
 					base[1] = *(float*) 0xfc0d54 + base[1];
 					base[2] = *(float*) 0xfc0d58 + base[2];
 
-					vertex += 0x50;
 					++x;
+					vertex += 0x50;
 				} while (x <= cursor[1]);
 			}
 			cursor += 5;

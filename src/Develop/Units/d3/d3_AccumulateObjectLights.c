@@ -124,8 +124,8 @@ char d3_AccumulateObjectLights(char* o, D3_LIGHT_ACCUM_QUERY* q)
 			}
 			intensity = *(float*) (*(char**) (o + 0x1ec) + 0x958);
 			lt[0] = *(float*) (*(volatile char**) (light + 0x1e8) + 0x188);
-			intensity = intensity * *(float*) (light + 0x94);
 			lt[1] = *(float*) (*(volatile char**) (light + 0x1e8) + 0x18c);
+			intensity = intensity * *(float*) (light + 0x94);
 			intensity = intensity * 0.01f;
 			lt[2] = *(float*) (*(volatile char**) (light + 0x1e8) + 0x190);
 			vert = (float*) mesh[0] + 12;

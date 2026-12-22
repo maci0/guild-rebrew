@@ -109,9 +109,9 @@ void d3_UpdateAndRenderEffect(void* arg)
 					for (i = k; i < cnt; i++) {
 						if (*(int*) (*(int*) (obj + 0x2c) + i * 4) == *(int*) p) {
 							vobj = *(int*) (*(int*) (obj + 0x30) + i * 4);
-							*(int*) (vert + 8) = *(int*) (vobj + 0x40);
-							*(int*) (vert + 4) = *(int*) (vobj + 0x3c);
 							*(int*) vert = *(int*) (vobj + 0x38);
+							*(int*) (vert + 4) = *(int*) (vobj + 0x3c);
+							*(int*) (vert + 8) = *(int*) (vobj + 0x40);
 							*(int*) (vert + 0xc) = *(int*) (vobj + 0x48);
 							if ((*(unsigned char*) (item + 0x5a) & 1) == 0) {
 								*(int*) (vert + 0x10) = *(int*) (vobj + 0x4c);
@@ -147,7 +147,7 @@ void d3_UpdateAndRenderEffect(void* arg)
 						v
 					);
 					for (i = k; i < cnt; i++) {
-						if (*(int*) p == *(int*) (*(int*) (obj + 0x2c) + i * 4)) {
+						if (*(int*) (*(int*) (obj + 0x2c) + i * 4) == *(int*) p) {
 							vobj = *(int*) (*(int*) (obj + 0x30) + i * 4);
 							*(int*) vert = *(int*) (vobj + 0x38);
 							*(int*) (vert + 4) = *(int*) (vobj + 0x3c);
@@ -166,8 +166,8 @@ void d3_UpdateAndRenderEffect(void* arg)
 							else {
 								*(int*) (vert + 0xc) = *(int*) (vobj + 0x4c);
 							}
-							vert += 0x10;
 							emitted++;
+							vert += 0x10;
 							if (i > k) {
 								*(int*) (*(int*) (obj + 0x2c) + i * 4) = 0;
 							}

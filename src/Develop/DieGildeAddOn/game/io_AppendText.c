@@ -51,6 +51,7 @@ long atoi(char*);
 #endif
 
 extern char txt_TextEntries[];
+extern int d2_CurrentWindowId;
 /* ADDRESS: GOLDTL 0x00519190 */
 /* ADDRESS: GOLDDE 0x00515960 */
 int io_AppendText(char* format_selector, ...)
@@ -93,7 +94,7 @@ int io_AppendText(char* format_selector, ...)
 	if (*(void**) IO_APPEND_ADDRESS(0x1052de0, 0xff7ce0) == 0) {
 		return -1;
 	}
-	window_offset = *(int*) IO_APPEND_ADDRESS(0x772514, 0x71b834);
+	window_offset = *(int*) IO_APPEND_ADDRESS(0x772514, ((int) &d2_CurrentWindowId));
 #if defined(REBREW_GOLD)
 	window_offset = window_offset * 0x3c4;
 #else
@@ -169,8 +170,8 @@ int io_AppendText(char* format_selector, ...)
 		/* shared va_arg formatter (native 0x5193a3), reached by S/s/b/B */
 		fmt:
 			arg_len_or_result = *(int*) arg_cursor;
-			text_index++;
 			arg_cursor += 4;
+			text_index++;
 			if (arg_len_or_result > 0x4800) {
 				substitution_source = arg_len_or_result;
 			}
@@ -327,8 +328,8 @@ int io_AppendText(char* format_selector, ...)
 				);
 				substitution_source = (int) S.work;
 			}
-			inflection_mode = 0;
 			text_index = text_pos_or_form;
+			inflection_mode = 0;
 			memmove(S.text + text_pos_or_form, (char*) substitution_source, strlen((char*) substitution_source));
 			numeric_substitution = 0;
 			continue;
@@ -349,8 +350,8 @@ int io_AppendText(char* format_selector, ...)
 				continue;
 			}
 			format_or_render = *(int*) arg_cursor;
-			arg_cursor += 4;
 			d2_FormatCurrencyString(format_or_render, *(unsigned char*) IO_APPEND_ADDRESS(0x773d75, 0x71d095), S.work);
+			arg_cursor += 4;
 			arg_len_or_result = strlen(S.work);
 			substitution_source = (int) strlen(S.text) - text_index + 1;
 			memmove(S.text + text_index + arg_len_or_result - 1, S.text + text_index + 1, substitution_source);
@@ -402,8 +403,8 @@ int io_AppendText(char* format_selector, ...)
 						scratch_buf[substitution_source] = '.';
 						substitution_source--;
 					}
-					digit_or_width++;
 					text_pos_or_form--;
+					digit_or_width++;
 				}
 				scratch_buf[format_or_render + directive_pos] = 0;
 				arg_len_or_result = strlen(scratch_buf);
@@ -449,22 +450,25 @@ int io_AppendText(char* format_selector, ...)
 			*(int*) (window_offset + format_or_render * 4 + IO_APPEND_ADDRESS(0x10161d4, 0xfbb634)) = -1;
 			substitution_source = (unsigned char) S.text[text_index + 1];
 			if (substitution_source == 'a') {
-				arg_len_or_result = *(int*) (*(int*) IO_APPEND_ADDRESS(0x772514, 0x71b834) * 3 * 9 * 9 * 4 +
-											 IO_APPEND_ADDRESS(0x10161cc, 0xfbb62c));
+				arg_len_or_result =
+					*(int*) (*(int*) IO_APPEND_ADDRESS(0x772514, ((int) &d2_CurrentWindowId)) * 3 * 9 * 9 * 4 +
+							 IO_APPEND_ADDRESS(0x10161cc, 0xfbb62c));
 				if (arg_len_or_result != 0x53 && arg_len_or_result != 0x55) {
 					*(int*) (window_offset + format_or_render * 4 + IO_APPEND_ADDRESS(0x10161d4, 0xfbb634)) = -1;
 				}
 			}
 			else if (substitution_source == 'n') {
-				arg_len_or_result = *(int*) (*(int*) IO_APPEND_ADDRESS(0x772514, 0x71b834) * 3 * 9 * 9 * 4 +
-											 IO_APPEND_ADDRESS(0x10161cc, 0xfbb62c));
+				arg_len_or_result =
+					*(int*) (*(int*) IO_APPEND_ADDRESS(0x772514, ((int) &d2_CurrentWindowId)) * 3 * 9 * 9 * 4 +
+							 IO_APPEND_ADDRESS(0x10161cc, 0xfbb62c));
 				if (arg_len_or_result == 0x53 || arg_len_or_result == 0x55) {
 					*(int*) (window_offset + format_or_render * 4 + IO_APPEND_ADDRESS(0x10161d4, 0xfbb634)) = -1;
 				}
 			}
 			else if (substitution_source == 't') {
-				arg_len_or_result = *(int*) (*(int*) IO_APPEND_ADDRESS(0x772514, 0x71b834) * 3 * 9 * 9 * 4 +
-											 IO_APPEND_ADDRESS(0x10161cc, 0xfbb62c));
+				arg_len_or_result =
+					*(int*) (*(int*) IO_APPEND_ADDRESS(0x772514, ((int) &d2_CurrentWindowId)) * 3 * 9 * 9 * 4 +
+							 IO_APPEND_ADDRESS(0x10161cc, 0xfbb62c));
 				if (arg_len_or_result == 0x53 || arg_len_or_result == 0x55) {
 					*(int*) (window_offset + format_or_render * 4 + IO_APPEND_ADDRESS(0x10161d4, 0xfbb634)) = 2;
 				}
@@ -478,8 +482,8 @@ int io_AppendText(char* format_selector, ...)
 				arg_cursor += 4;
 			}
 			has_render_directives = 1;
-			*(int*) (window_offset + IO_APPEND_ADDRESS(0x10162d4, 0xfbb734)) = format_or_render + 1;
 			text_index += 2;
+			*(int*) (window_offset + IO_APPEND_ADDRESS(0x10162d4, 0xfbb734)) = format_or_render + 1;
 			continue;
 		case 'I':
 			if (digit != -1) {
@@ -668,11 +672,11 @@ int io_AppendText(char* format_selector, ...)
 		shift2:
 			format_or_render = (unsigned char) S.text[text_index + 1];
 			directive_pos = text_index - (digit != -1 ? 2 : 1);
-			if ((char) format_or_render == 0x20) {
-				memmove(S.text + directive_pos, S.text + text_index + 2, strlen(S.text) - text_index + 2);
+			if ((char) format_or_render != 0x20) {
+				memmove(S.text + directive_pos + 1, S.text + text_index + 1, strlen(S.text) - text_index + 2);
 			}
 			else {
-				memmove(S.text + directive_pos + 1, S.text + text_index + 1, strlen(S.text) - text_index + 2);
+				memmove(S.text + directive_pos, S.text + text_index + 2, strlen(S.text) - text_index + 2);
 			}
 			text_index = directive_pos;
 			continue;
@@ -708,8 +712,8 @@ int io_AppendText(char* format_selector, ...)
 			if (directive != 'r') {
 				continue;
 			}
-			memset(render_buf, 0, 0x20);
 			directive_pos = 0;
+			memset(render_buf, 0, 0x20);
 			format_or_render = (signed char) S.text[text_index + 1] - 0x31;
 			if (format_or_render >= 0 && format_or_render <= 9) {
 				directive_pos = format_or_render + 9;
@@ -927,11 +931,17 @@ carry:
 				*(int*) IO_APPEND_ADDRESS(0x772554, 0x71b874) = format_or_render;
 				return arg_len_or_result;
 			}
-			d2_DrawWindow(*(int*) IO_APPEND_ADDRESS(0x772514, 0x71b834), *(int*) IO_APPEND_ADDRESS(0x77250c, 0x71b82c));
+			d2_DrawWindow(
+				*(int*) IO_APPEND_ADDRESS(0x772514, ((int) &d2_CurrentWindowId)),
+				*(int*) IO_APPEND_ADDRESS(0x77250c, 0x71b82c)
+			);
 			*(int*) IO_APPEND_ADDRESS(0x772554, 0x71b874) = format_or_render;
 			return arg_len_or_result;
 		}
-		d2_DrawWindow(*(int*) IO_APPEND_ADDRESS(0x772514, 0x71b834), *(int*) IO_APPEND_ADDRESS(0x77250c, 0x71b82c));
+		d2_DrawWindow(
+			*(int*) IO_APPEND_ADDRESS(0x772514, ((int) &d2_CurrentWindowId)),
+			*(int*) IO_APPEND_ADDRESS(0x77250c, 0x71b82c)
+		);
 		*(int*) IO_APPEND_ADDRESS(0x772554, 0x71b874) = format_or_render;
 		return arg_len_or_result;
 	}

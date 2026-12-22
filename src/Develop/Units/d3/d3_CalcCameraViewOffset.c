@@ -34,7 +34,7 @@ void d3_CalcCameraViewOffset(float* out, float amount)
 	*(volatile float*) (blk.hole + 4) = scale;
 	a = blk.m[8] * neg;
 	a = a + blk.m[4] * scale;
-	a = a + blk.m[0] * *(volatile float*) (blk.hole + 4);
+	a = a + blk.m[0] * *(float*) (blk.hole + 4);
 	*(volatile float*) (blk.hole + 0x14) = a;
 	a = blk.m[9] * neg;
 	a = a + blk.m[5] * scale;

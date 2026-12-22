@@ -100,8 +100,8 @@ int sbs_Compile(char* name)
 					n1 = 0;
 					if (result == 0) {
 						do {
-							*(int*) (*(char**) (sb_BankListHead + 0x138) + n1) = offset;
 							*(*(char**) (sb_BankListHead + 0x138) + n1 + 0x36) = 1;
+							*(int*) (*(char**) (sb_BankListHead + 0x138) + n1) = offset;
 							*(int*) (*(char**) (sb_BankListHead + 0x138) + n1 + 0x38) = 0;
 							*(int*) (*(char**) (sb_BankListHead + 0x138) + n1 + 0x3c) = 0;
 							p = (char*) (root + offset);
@@ -160,8 +160,8 @@ int sbs_Compile(char* name)
 									do {
 										*(char*) (*(int*) (p + 4) + n1) = sbs_GetAudioFormat(child);
 										if (*(char*) (*(int*) (p + 4) + n1) != 0) {
-											*(int*) (*(int*) (p + 4) + n1 + 8) = root + *(int*) p * 12 + sum + offset;
 											*(int*) (*(int*) (p + 4) + n1 + 4) = *(int*) (child + 0x100);
+											*(int*) (*(int*) (p + 4) + n1 + 8) = root + *(int*) p * 12 + sum + offset;
 											sum += *(int*) (child + 0x100);
 											strcpy(buf, child);
 											if ((m = strstr(buf, str_pct_lang)) != 0) {

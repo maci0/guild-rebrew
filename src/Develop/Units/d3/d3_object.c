@@ -73,8 +73,8 @@ int d3_ClipVertexList(unsigned int* a0)
 	if (((unsigned int) a0 + 8 | *a0 | (unsigned int) a0) == 0) {
 		return 0;
 	}
-	pi = 0;
 	tmp = (D3_CLIP_VERTEX*) 0xfc5360;
+	pi = 0;
 	if (*a0 != 0) {
 		pl = (float*) &a0[3];
 		do {
@@ -125,8 +125,8 @@ int d3_ClipVertexList(unsigned int* a0)
 						}
 						dc = dn;
 						inside = next_inside;
-						cur++;
 						k++;
+						cur++;
 					}
 				} while (k < *(unsigned int*) 0x633458);
 			}

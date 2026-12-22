@@ -112,8 +112,8 @@ void cut_RunAuction(int* arg)
 
 	auctioneer = arg[0x7c / 4];
 	npc = (int) gm_StartFilteredEntitySearch(1, 1, auctioneer);
-	besti = -1;
 	building = npc;
+	besti = -1;
 	bid[0] = bid[1] = bid[2] = bid[3] = 0;
 	result = cut_RandMod(3);
 	msx_StartMusicIfAllowed(0);
@@ -134,8 +134,8 @@ void cut_RunAuction(int* arg)
 		return;
 	}
 	bids.price = arg[0x80 / 4];
-	bids.auctioneer = arg[0x7c / 4];
 	bids.count = *(unsigned char*) (((char*) arg) + 0x30);
+	bids.auctioneer = arg[0x7c / 4];
 	for (i = 0; i < *(unsigned char*) (((char*) arg) + 0x30); i++) {
 		bids.states[i] = 0;
 		bidders[i] = gm_LookupEntityRecordById(arg[0x34 / 4 + i]);
@@ -303,8 +303,8 @@ void cut_RunAuction(int* arg)
 	} while (start > 5);
 	if (besti > -1) {
 		table = &bids.states[besti];
-		cur = gm_GameTime.a;
 		done = *table;
+		cur = gm_GameTime.a;
 		d3snd_QueueSoundIfAllowed(result, bank_bids, "_VERSTEIGERUNG_GEBOTE", 6, 200);
 		d2_SetForm(dlg, 0);
 		io_AppendText((void*) 0x1aa4, (void*) (*(unsigned short*) (char*) bidders[besti]), (void*) bids.price);
@@ -363,7 +363,7 @@ void cut_RunAuction(int* arg)
 		d3snd_QueueSoundIfAllowed(result, bank_bids, "_VERSTEIGERUNG_GEBOTE", 7, 200);
 		d2_SetForm(dlg, 0);
 		io_AppendText((void*) 0x1aa5, (void*) building);
-		if (((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id == arg[3]) {
+		if (arg[3] == ((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id) {
 			cm_SendSetGebBesitzer(
 				*(int*) ((char*) building + 1),
 				*(int*) (gm_CityEntity + 4),

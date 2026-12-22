@@ -104,8 +104,8 @@ void ai_ScheduleLevelTraining(void)
 		if (!*flag_cursor) {
 			if (*(unsigned short*) (entity_cursor - 2) != 0xffff && entity_cursor[6] && entity_cursor[0] < 10 &&
 				entity_cursor[0] != 6 && entity_cursor[0] != 7) {
-				candidateCount = 0;
 				related_entity = gm_LookupEntityRecordById(*(unsigned int*) (entity_cursor + 0x5a));
+				candidateCount = 0;
 				training_blocked_or_wealth_score =
 					(related_entity->entity_state.u8 == 6 || related_entity->entity_state.u8 == 7);
 				candidate_id_cursor = (int*) (entity_cursor + 0x66);

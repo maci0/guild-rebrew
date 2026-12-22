@@ -100,8 +100,8 @@ void ai_CollectThiefGoodsResources(ENTITY_SLOT* actor, char* buildingPtr, int sk
 						season_price_or_sell_margin =
 							gm_GetSeasonPrice(((OBJECT_INSTANCE*) slot)->type.u16, ent->f_65.c);
 						base_price_or_buy_margin = eval_ObjektPreis2Credits(((OBJECT_INSTANCE*) slot)->type.u16, 100);
-						base_price_or_buy_margin = base_price_or_buy_margin - season_price_or_sell_margin;
 						idx = 0;
+						base_price_or_buy_margin = base_price_or_buy_margin - season_price_or_sell_margin;
 						while (idx < ai_ResourceRequestCount) {
 							if (ai_ResourceRequests[idx].goods_id == ((OBJECT_INSTANCE*) slot)->type.u16) {
 								if (idx < ai_ResourceRequestCount &&
@@ -355,8 +355,8 @@ void ai_CollectThiefGoodsResources(ENTITY_SLOT* actor, char* buildingPtr, int sk
 				if (!sid) {
 					continue;
 				}
-				found = 0;
 				j = 0;
+				found = 0;
 				q = rec + 0xd0;
 				while (j < 3) {
 					if (*(unsigned short*) q == sid) {

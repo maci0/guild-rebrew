@@ -478,8 +478,8 @@ void he_RunSabotage(void* action)
 				goto reschedule_effects;
 			}
 			if (action_record[0xc2] == 0) {
-				msg[4] = 0x4f;
 				building_prototype = (unsigned char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*target_building];
+				msg[4] = 0x4f;
 				((HE_MESSAGE_HEADER*) msg)->f_c.s32 = -1;
 				msg[0x36] = 2;
 				msg[0xb0] = 0;

@@ -179,8 +179,8 @@ source_ready:
 	for (n = 0, mip = (unsigned int*) 0x14661c0; (int) mip < 0x14665a0; n++, mip += 31) {
 		size = 1 << n;
 		mip[0] = 124;
-		mip[3] = size;
 		mip[2] = size;
+		mip[3] = size;
 		memcpy(mip + 18, (void*) 0x14665e8, 32);
 		mip[4] = size;
 		mip[9] = (unsigned int) m_alloc(size * size, "d3t:SnowMipMap8");
@@ -202,8 +202,8 @@ source_ready:
 	for (n = 0, mip = (unsigned int*) 0x1466aa0; (int) mip < 0x1466e80; n++, mip += 31) {
 		size = 1 << n;
 		mip[0] = 124;
-		mip[3] = size;
 		mip[2] = size;
+		mip[3] = size;
 		memcpy(mip + 18, (void*) 0x1466ec8, 32);
 		mip[4] = size * 2;
 		mip[9] = (unsigned int) m_alloc(size * size * 2, "d3t:SnowMipMap16");
@@ -232,8 +232,8 @@ source_ready:
 	for (n = 0, mip = (unsigned int*) 0x1466f00; (int) mip < 0x14672e0; n++, mip += 31) {
 		size = 1 << n;
 		mip[0] = 124;
-		mip[3] = size;
 		mip[2] = size;
+		mip[3] = size;
 		memcpy(mip + 18, (void*) 0x1467328, 32);
 		mip[4] = size * 4;
 		mip[9] = (unsigned int) m_alloc(size * size * 4, "d3t:SnowMipMap32");

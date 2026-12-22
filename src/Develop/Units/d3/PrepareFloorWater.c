@@ -210,11 +210,50 @@ void PrepareFloorWater(char* floor)
 			((D3_FLOOR_TL*) floor)->heightGridSide * ((D3_FLOOR_TL*) floor)->heightGridSide,
 			str_d3_fl_Water_height
 		);
-		memcpy(
-			(void*) ((D3_FLOOR_TL*) floor)->waterHeightMap.s32,
-			water_mask,
-			((D3_FLOOR_TL*) floor)->heightGridSide * ((D3_FLOOR_TL*) floor)->heightGridSide
-		);
+		{
+			char* dst;
+			char* src;
+			int n;
+			dst = (char*) ((void*) ((D3_FLOOR_TL*) floor)->waterHeightMap.s32);
+			src = (char*) water_mask;
+			n = (int) (((D3_FLOOR_TL*) floor)->heightGridSide * ((D3_FLOOR_TL*) floor)->heightGridSide);
+#ifdef NOASM
+			{
+				char* copy_dst_ = (char*) dst;
+				const char* copy_src_ = (const char*) src;
+				int copy_len_ = (int) n;
+
+				while (copy_len_-- > 0) {
+					*copy_dst_++ = *copy_src_++;
+				}
+			}
+#else
+			/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
+			 * destination boundary, then dwords, then the tail. Inputs: edi
+			 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
+			 * edi. Asm because the original likely used an inline asm copy macro, and
+			 * no MSVC 6 memcpy spelling emits this sequence (docs/handwritten-asm.md). */
+			/* clang-format off */
+			__asm {
+				mov edi, dst         ; edi = destination
+				mov esi, src         ; esi = source
+				mov ebx, n           ; ebx = byte count
+				lea ecx, [edi+edi*2] ; ecx = 3 * destination
+				and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+				sub ebx, ecx         ; bytes left after the head
+				jle short L1         ; too short for the aligned path: do it all bytewise
+				rep movsb            ; copy one byte at a time
+				mov ecx, ebx         ; ecx = bytes after the head
+				and ebx, 3           ; ebx = tail bytes
+				shr ecx, 2           ; ecx = whole dwords
+				rep movsd            ; copy four bytes at a time
+			L1:
+				add ecx, ebx         ; ecx = remaining bytes
+				rep movsb            ; copy one byte at a time
+			}
+			/* clang-format on */
+#endif
+		}
 	}
 
 	outer_index = 0;
@@ -284,8 +323,8 @@ void PrepareFloorWater(char* floor)
 			if (((D3_FLOOR_TL*) floor)->heightGridSide > 0) {
 				do {
 					neighbor_or_vertex_count = (column_index + 1) & ((D3_FLOOR_TL*) floor)->gridWrapMask;
-					scan_limit_or_buffer = ((D3_FLOOR_TL*) floor)->heightGridSide * outer_index;
 					span_end_value_or_grid_size = (outer_index + 1) & ((D3_FLOOR_TL*) floor)->gridWrapMask;
+					scan_limit_or_buffer = ((D3_FLOOR_TL*) floor)->heightGridSide * outer_index;
 					mask_or_region_value =
 						(*(unsigned char*) (((D3_FLOOR_TL*) floor)->textureMap.s32 + scan_limit_or_buffer +
 											column_index) == ((D3_FLOOR_TL*) floor)->waterTextureSlot);
@@ -395,14 +434,99 @@ void PrepareFloorWater(char* floor)
 	if (((D3_FLOOR_TL*) floor)->waterRegionCount != old_region_count_or_sample_index) {
 		span_start_value_or_region_table =
 			(int) m_alloc(((D3_FLOOR_TL*) floor)->waterRegionCount * 0x158, str_d3_fl_Water_Regions);
-		if (!(old_region_count_or_sample_index > ((D3_FLOOR_TL*) floor)->waterRegionCount)) {
+		if (!(!(old_region_count_or_sample_index > ((D3_FLOOR_TL*) floor)->waterRegionCount))) {
+			{
+				char* dst;
+				char* src;
+				int n;
+				dst = (char*) ((void*) span_start_value_or_region_table);
+				src = (char*) ((void*) ((D3_FLOOR_TL*) floor)->waterRegions);
+				n = (int) (((D3_FLOOR_TL*) floor)->waterRegionCount * 0x158);
+#ifdef NOASM
+				{
+					char* copy_dst_ = (char*) dst;
+					const char* copy_src_ = (const char*) src;
+					int copy_len_ = (int) n;
+
+					while (copy_len_-- > 0) {
+						*copy_dst_++ = *copy_src_++;
+					}
+				}
+#else
+				/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
+				 * destination boundary, then dwords, then the tail. Inputs: edi
+				 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
+				 * edi. Asm because the original likely used an inline asm copy macro, and
+				 * no MSVC 6 memcpy spelling emits this sequence (docs/handwritten-asm.md). */
+				/* clang-format off */
+				__asm {
+					mov edi, dst         ; edi = destination
+					mov esi, src         ; esi = source
+					mov ebx, n           ; ebx = byte count
+					lea ecx, [edi+edi*2] ; ecx = 3 * destination
+					and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+					sub ebx, ecx         ; bytes left after the head
+					jle short L3         ; too short for the aligned path: do it all bytewise
+					rep movsb            ; copy one byte at a time
+					mov ecx, ebx         ; ecx = bytes after the head
+					and ebx, 3           ; ebx = tail bytes
+					shr ecx, 2           ; ecx = whole dwords
+					rep movsd            ; copy four bytes at a time
+				L3:
+					add ecx, ebx         ; ecx = remaining bytes
+					rep movsb            ; copy one byte at a time
+				}
+				/* clang-format on */
+#endif
+			}
+		}
+		else {
 			row_or_region_index = 0;
 			if (old_region_count_or_sample_index > 0) {
-				memcpy(
-					(void*) span_start_value_or_region_table,
-					(void*) ((D3_FLOOR_TL*) floor)->waterRegions,
-					old_region_count_or_sample_index * 0x158
-				);
+				{
+					char* dst;
+					char* src;
+					int n;
+					src = (char*) ((void*) ((D3_FLOOR_TL*) floor)->waterRegions);
+					dst = (char*) ((void*) span_start_value_or_region_table);
+					n = (int) (old_region_count_or_sample_index * 0x158);
+#ifdef NOASM
+					{
+						char* copy_dst_ = (char*) dst;
+						const char* copy_src_ = (const char*) src;
+						int copy_len_ = (int) n;
+
+						while (copy_len_-- > 0) {
+							*copy_dst_++ = *copy_src_++;
+						}
+					}
+#else
+					/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
+					 * destination boundary, then dwords, then the tail. Inputs: edi
+					 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
+					 * edi. Asm because the original likely used an inline asm copy macro, and
+					 * no MSVC 6 memcpy spelling emits this sequence (docs/handwritten-asm.md). */
+					/* clang-format off */
+					__asm {
+						mov edi, dst         ; edi = destination
+						mov esi, src         ; esi = source
+						mov ebx, n           ; ebx = byte count
+						lea ecx, [edi+edi*2] ; ecx = 3 * destination
+						and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+						sub ebx, ecx         ; bytes left after the head
+						jle short L2         ; too short for the aligned path: do it all bytewise
+						rep movsb            ; copy one byte at a time
+						mov ecx, ebx         ; ecx = bytes after the head
+						and ebx, 3           ; ebx = tail bytes
+						shr ecx, 2           ; ecx = whole dwords
+						rep movsd            ; copy four bytes at a time
+					L2:
+						add ecx, ebx         ; ecx = remaining bytes
+						rep movsb            ; copy one byte at a time
+					}
+					/* clang-format on */
+#endif
+				}
 				row_or_region_index = old_region_count_or_sample_index;
 			}
 			mask_or_region_value = (int) d3_FindTextureByName((const char*) str_EF_WASS_06A_2T_W_AN0);
@@ -443,13 +567,6 @@ void PrepareFloorWater(char* floor)
 				*(int*) (grid_or_region_cursor + 0x144) = 0;
 				*(int*) (grid_or_region_cursor + 0x148) = gm_GameTicks;
 			}
-		}
-		else {
-			memcpy(
-				(void*) span_start_value_or_region_table,
-				(void*) ((D3_FLOOR_TL*) floor)->waterRegions,
-				((D3_FLOOR_TL*) floor)->waterRegionCount * 0x158
-			);
 		}
 		if (((D3_FLOOR_TL*) floor)->waterRegions != 0) {
 			m_FreeTracked((void*) ((D3_FLOOR_TL*) floor)->waterRegions);
@@ -500,7 +617,7 @@ void PrepareFloorWater(char* floor)
 									if (mask_byte_or_vertex_index == 0) {
 										texture_slot_or_open_span = 0;
 										*(int*) (datensatz + 0xc) = sample_or_cell_cursor - 1;
-										if (*(int*) (datensatz + 8) < sample_or_cell_cursor - 1) {
+										if (sample_or_cell_cursor - 1 > *(int*) (datensatz + 8)) {
 											neighbor_or_vertex_count +=
 												sample_or_cell_cursor - 1 - *(int*) (datensatz + 8) + 1;
 											datensatz += 20;
@@ -570,7 +687,47 @@ void PrepareFloorWater(char* floor)
 						(int*) (floor_cell_address + 0x1a0)
 					);
 				}
-				memset(used_region_labels, 0, 0x100);
+				{
+					char* dst;
+					int n;
+					dst = (char*) used_region_labels;
+					n = 0x100;
+#ifdef NOASM
+					{
+						char* fill_dst_ = (char*) dst;
+						int fill_len_ = (int) n;
+
+						while (fill_len_-- > 0) {
+							*fill_dst_++ = 0;
+						}
+					}
+#else
+					/* Block fill: zero ebx bytes at edi: bytewise up to a 4-byte boundary,
+					 * then dwords, then the tail. Inputs: edi destination, ebx byte count.
+					 * Clobbers eax, ebx, ecx and edi. Asm because the original likely used an
+					 * inline asm fill macro, and no MSVC 6 memset spelling emits this sequence
+					 * (docs/handwritten-asm.md). */
+					/* clang-format off */
+					__asm {
+						mov edi, dst         ; edi = destination
+						mov ebx, n           ; ebx = byte count
+						xor eax, eax         ; fill value 0
+						lea ecx, [edi+edi*2] ; ecx = 3 * destination
+						and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+						sub ebx, ecx         ; bytes left after the head
+						jle short L4         ; too short for the aligned path: do it all bytewise
+						rep stosb            ; fill one byte at a time
+						mov ecx, ebx         ; ecx = bytes after the head
+						and ebx, 3           ; ebx = tail bytes
+						shr ecx, 2           ; ecx = whole dwords
+						rep stosd            ; fill four bytes at a time
+					L4:
+						add ecx, ebx         ; ecx = remaining bytes
+						rep stosb            ; fill one byte at a time
+					}
+					/* clang-format on */
+#endif
+				}
 				mask_or_region_value = 0;
 				span_end_value_or_grid_size = ((D3_FLOOR_TL*) floor)->floorCellSpan;
 				row_or_region_index = span_end_value_or_grid_size * outer_index;
@@ -872,8 +1029,8 @@ void PrepareFloorWater(char* floor)
 					grid_or_region_cursor =
 						((D3_FLOOR_GOLD*) floor_local)->heightGridSide.s32 * row_region_or_vertex_index +
 						column_or_triangle_count;
-					if (((D3_FLOOR_GOLD*) floor_local)->waterTextureSlot.u8 ==
-						*(unsigned char*) (((D3_FLOOR_GOLD*) floor_local)->textureMap + grid_or_region_cursor)) {
+					if (*(unsigned char*) (((D3_FLOOR_GOLD*) floor_local)->textureMap + grid_or_region_cursor) ==
+						((D3_FLOOR_GOLD*) floor_local)->waterTextureSlot.u8) {
 						texture_slot_or_open_span = 1;
 						sample_or_cell_cursor =
 							row_region_or_vertex_index / ((D3_FLOOR_GOLD*) floor_local)->floorCellSpan.s32;
@@ -959,11 +1116,51 @@ void PrepareFloorWater(char* floor)
 			((D3_FLOOR_GOLD*) floor_local)->heightGridSide.s32 * ((D3_FLOOR_GOLD*) floor_local)->heightGridSide.s32,
 			str_d3_fl_Water_height
 		);
-		memcpy(
-			(void*) ((D3_FLOOR_GOLD*) floor_local)->waterHeightMap.s32,
-			water_mask,
-			((D3_FLOOR_GOLD*) floor_local)->heightGridSide.s32 * ((D3_FLOOR_GOLD*) floor_local)->heightGridSide.s32
-		);
+		{
+			int n;
+			char* src;
+			char* dst;
+			n = (int) (((D3_FLOOR_GOLD*) floor_local)->heightGridSide.s32 *
+					   ((D3_FLOOR_GOLD*) floor_local)->heightGridSide.s32);
+			src = (char*) water_mask;
+			dst = (char*) ((void*) ((D3_FLOOR_GOLD*) floor_local)->waterHeightMap.s32);
+#ifdef NOASM
+			{
+				char* copy_dst_ = (char*) dst;
+				const char* copy_src_ = (const char*) src;
+				int copy_len_ = (int) n;
+
+				while (copy_len_-- > 0) {
+					*copy_dst_++ = *copy_src_++;
+				}
+			}
+#else
+			/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
+			 * destination boundary, then dwords, then the tail. Inputs: edi
+			 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
+			 * edi. Asm because the original likely used an inline asm copy macro, and
+			 * no MSVC 6 memcpy spelling emits this sequence (docs/handwritten-asm.md). */
+			/* clang-format off */
+			__asm {
+				mov edi, dst         ; edi = destination
+				mov esi, src         ; esi = source
+				mov ebx, n           ; ebx = byte count
+				lea ecx, [edi+edi*2] ; ecx = 3 * destination
+				and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+				sub ebx, ecx         ; bytes left after the head
+				jle short L1         ; too short for the aligned path: do it all bytewise
+				rep movsb            ; copy one byte at a time
+				mov ecx, ebx         ; ecx = bytes after the head
+				and ebx, 3           ; ebx = tail bytes
+				shr ecx, 2           ; ecx = whole dwords
+				rep movsd            ; copy four bytes at a time
+			L1:
+				add ecx, ebx         ; ecx = remaining bytes
+				rep movsb            ; copy one byte at a time
+			}
+			/* clang-format on */
+#endif
+		}
 	}
 
 	outer_index = 0;
@@ -1127,19 +1324,97 @@ void PrepareFloorWater(char* floor)
 	if (((D3_FLOOR_GOLD*) floor_local)->waterRegionCount != old_region_count_or_sample_index) {
 		water_region_table = m_alloc(((D3_FLOOR_GOLD*) floor_local)->waterRegionCount * 0x158, str_d3_fl_Water_Regions);
 		if (old_region_count_or_sample_index > ((D3_FLOOR_GOLD*) floor_local)->waterRegionCount) {
-			memcpy(
-				water_region_table,
-				((D3_FLOOR_GOLD*) floor_local)->waterRegions.vp,
-				((D3_FLOOR_GOLD*) floor_local)->waterRegionCount * 0x158
-			);
+			{
+				int n;
+				char* src;
+				char* dst;
+				n = (int) (((D3_FLOOR_GOLD*) floor_local)->waterRegionCount * 0x158);
+				src = (char*) (((D3_FLOOR_GOLD*) floor_local)->waterRegions.vp);
+				dst = (char*) water_region_table;
+#ifdef NOASM
+				{
+					char* copy_dst_ = (char*) dst;
+					const char* copy_src_ = (const char*) src;
+					int copy_len_ = (int) n;
+
+					while (copy_len_-- > 0) {
+						*copy_dst_++ = *copy_src_++;
+					}
+				}
+#else
+				/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
+				 * destination boundary, then dwords, then the tail. Inputs: edi
+				 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
+				 * edi. Asm because the original likely used an inline asm copy macro, and
+				 * no MSVC 6 memcpy spelling emits this sequence (docs/handwritten-asm.md). */
+				/* clang-format off */
+				__asm {
+					mov edi, dst         ; edi = destination
+					mov esi, src         ; esi = source
+					mov ebx, n           ; ebx = byte count
+					lea ecx, [edi+edi*2] ; ecx = 3 * destination
+					and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+					sub ebx, ecx         ; bytes left after the head
+					jle short L2         ; too short for the aligned path: do it all bytewise
+					rep movsb            ; copy one byte at a time
+					mov ecx, ebx         ; ecx = bytes after the head
+					and ebx, 3           ; ebx = tail bytes
+					shr ecx, 2           ; ecx = whole dwords
+					rep movsd            ; copy four bytes at a time
+				L2:
+					add ecx, ebx         ; ecx = remaining bytes
+					rep movsb            ; copy one byte at a time
+				}
+				/* clang-format on */
+#endif
+			}
 		}
 		else {
 			if (old_region_count_or_sample_index > 0) {
-				memcpy(
-					water_region_table,
-					((D3_FLOOR_GOLD*) floor_local)->waterRegions.vp,
-					old_region_count_or_sample_index * 0x158
-				);
+				{
+					int n;
+					char* src;
+					char* dst;
+					n = (int) (old_region_count_or_sample_index * 0x158);
+					src = (char*) (((D3_FLOOR_GOLD*) floor_local)->waterRegions.vp);
+					dst = (char*) water_region_table;
+#ifdef NOASM
+					{
+						char* copy_dst_ = (char*) dst;
+						const char* copy_src_ = (const char*) src;
+						int copy_len_ = (int) n;
+
+						while (copy_len_-- > 0) {
+							*copy_dst_++ = *copy_src_++;
+						}
+					}
+#else
+					/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
+					 * destination boundary, then dwords, then the tail. Inputs: edi
+					 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
+					 * edi. Asm because the original likely used an inline asm copy macro, and
+					 * no MSVC 6 memcpy spelling emits this sequence (docs/handwritten-asm.md). */
+					/* clang-format off */
+					__asm {
+						mov edi, dst         ; edi = destination
+						mov esi, src         ; esi = source
+						mov ebx, n           ; ebx = byte count
+						lea ecx, [edi+edi*2] ; ecx = 3 * destination
+						and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+						sub ebx, ecx         ; bytes left after the head
+						jle short L3         ; too short for the aligned path: do it all bytewise
+						rep movsb            ; copy one byte at a time
+						mov ecx, ebx         ; ecx = bytes after the head
+						and ebx, 3           ; ebx = tail bytes
+						shr ecx, 2           ; ecx = whole dwords
+						rep movsd            ; copy four bytes at a time
+					L3:
+						add ecx, ebx         ; ecx = remaining bytes
+						rep movsb            ; copy one byte at a time
+					}
+					/* clang-format on */
+#endif
+				}
 			}
 			texture = (SCENE_RESOURCE*) d3_FindTextureByName(str_EF_WASS_06A_2T_W_AN0);
 			if (texture == 0) {
@@ -1250,9 +1525,9 @@ void PrepareFloorWater(char* floor)
 										(sample_or_cell_cursor > column_index * span_end_value_or_grid_size &&
 										 region_labels[old_region_count_or_sample_index - 1] < 0xff)) {
 										texture_slot_or_open_span = 1;
-										*(int*) (datensatz + 0) = neighbor_or_vertex_count;
 										*(int*) (datensatz + 4) = row_region_or_vertex_index;
 										*(int*) (datensatz + 8) = sample_or_cell_cursor;
+										*(int*) (datensatz + 0) = neighbor_or_vertex_count;
 										*(unsigned char*) (datensatz + 0x10) = 0xff;
 									}
 								}
@@ -1288,7 +1563,47 @@ void PrepareFloorWater(char* floor)
 						m_alloc(neighbor_or_vertex_count * 0x50, str_d3_fl_Water_points);
 				}
 				else {
-					memset(*(void**) (floor_cell_address + 0x1c), 0, neighbor_or_vertex_count * 0x50);
+					{
+						int n;
+						char* dst;
+						n = (int) (neighbor_or_vertex_count * 0x50);
+						dst = (char*) (*(void**) (floor_cell_address + 0x1c));
+#ifdef NOASM
+						{
+							char* fill_dst_ = (char*) dst;
+							int fill_len_ = (int) n;
+
+							while (fill_len_-- > 0) {
+								*fill_dst_++ = 0;
+							}
+						}
+#else
+						/* Block fill: zero ebx bytes at edi: bytewise up to a 4-byte boundary,
+						 * then dwords, then the tail. Inputs: edi destination, ebx byte count.
+						 * Clobbers eax, ebx, ecx and edi. Asm because the original likely used an
+						 * inline asm fill macro, and no MSVC 6 memset spelling emits this sequence
+						 * (docs/handwritten-asm.md). */
+						/* clang-format off */
+						__asm {
+							mov edi, dst         ; edi = destination
+							mov ebx, n           ; ebx = byte count
+							xor eax, eax         ; fill value 0
+							lea ecx, [edi+edi*2] ; ecx = 3 * destination
+							and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+							sub ebx, ecx         ; bytes left after the head
+							jle short L4         ; too short for the aligned path: do it all bytewise
+							rep stosb            ; fill one byte at a time
+							mov ecx, ebx         ; ecx = bytes after the head
+							and ebx, 3           ; ebx = tail bytes
+							shr ecx, 2           ; ecx = whole dwords
+							rep stosd            ; fill four bytes at a time
+						L4:
+							add ecx, ebx         ; ecx = remaining bytes
+							rep stosb            ; fill one byte at a time
+						}
+						/* clang-format on */
+#endif
+					}
 				}
 				water_vertex = *(char**) (floor_cell_address + 0x1c);
 				for (row_region_or_vertex_index = 0; row_region_or_vertex_index < *(int*) (floor_cell_address + 0x14);
@@ -1309,7 +1624,47 @@ void PrepareFloorWater(char* floor)
 						m_alloc(column_or_triangle_count * 0x28, str_d3_fl_Water_polys);
 				}
 				else {
-					memset(*(void**) (floor_cell_address + 0x2c), 0, column_or_triangle_count * 0x28);
+					{
+						int n;
+						char* dst;
+						n = (int) (column_or_triangle_count * 0x28);
+						dst = (char*) (*(void**) (floor_cell_address + 0x2c));
+#ifdef NOASM
+						{
+							char* fill_dst_ = (char*) dst;
+							int fill_len_ = (int) n;
+
+							while (fill_len_-- > 0) {
+								*fill_dst_++ = 0;
+							}
+						}
+#else
+						/* Block fill: zero ebx bytes at edi: bytewise up to a 4-byte boundary,
+						 * then dwords, then the tail. Inputs: edi destination, ebx byte count.
+						 * Clobbers eax, ebx, ecx and edi. Asm because the original likely used an
+						 * inline asm fill macro, and no MSVC 6 memset spelling emits this sequence
+						 * (docs/handwritten-asm.md). */
+						/* clang-format off */
+						__asm {
+							mov edi, dst         ; edi = destination
+							mov ebx, n           ; ebx = byte count
+							xor eax, eax         ; fill value 0
+							lea ecx, [edi+edi*2] ; ecx = 3 * destination
+							and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+							sub ebx, ecx         ; bytes left after the head
+							jle short L5         ; too short for the aligned path: do it all bytewise
+							rep stosb            ; fill one byte at a time
+							mov ecx, ebx         ; ecx = bytes after the head
+							and ebx, 3           ; ebx = tail bytes
+							shr ecx, 2           ; ecx = whole dwords
+							rep stosd            ; fill four bytes at a time
+						L5:
+							add ecx, ebx         ; ecx = remaining bytes
+							rep stosb            ; fill one byte at a time
+						}
+						/* clang-format on */
+#endif
+					}
 				}
 				water_triangle = *(char**) (floor_cell_address + 0x2c);
 				for (row_region_or_vertex_index = outer_index * ((D3_FLOOR_GOLD*) floor_local)->floorCellSpan.s32;
@@ -1393,7 +1748,50 @@ void PrepareFloorWater(char* floor)
 							*(int*) datensatz,
 							((D3_FLOOR_GOLD*) floor_local)->heightGridSide.s32
 						);
-						memcpy(datensatz, datensatz + 20, span_start_value_or_strip_bytes - span_or_strip_offset);
+						{
+							int n;
+							char* src;
+							char* dst;
+							n = (int) (span_start_value_or_strip_bytes - span_or_strip_offset);
+							src = (char*) (datensatz + 20);
+							dst = (char*) datensatz;
+#ifdef NOASM
+							{
+								char* copy_dst_ = (char*) dst;
+								const char* copy_src_ = (const char*) src;
+								int copy_len_ = (int) n;
+
+								while (copy_len_-- > 0) {
+									*copy_dst_++ = *copy_src_++;
+								}
+							}
+#else
+							/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
+							 * destination boundary, then dwords, then the tail. Inputs: edi
+							 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
+							 * edi. Asm because the original likely used an inline asm copy macro, and
+							 * no MSVC 6 memcpy spelling emits this sequence (docs/handwritten-asm.md). */
+							/* clang-format off */
+							__asm {
+								mov edi, dst         ; edi = destination
+								mov esi, src         ; esi = source
+								mov ebx, n           ; ebx = byte count
+								lea ecx, [edi+edi*2] ; ecx = 3 * destination
+								and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+								sub ebx, ecx         ; bytes left after the head
+								jle short L6         ; too short for the aligned path: do it all bytewise
+								rep movsb            ; copy one byte at a time
+								mov ecx, ebx         ; ecx = bytes after the head
+								and ebx, 3           ; ebx = tail bytes
+								shr ecx, 2           ; ecx = whole dwords
+								rep movsd            ; copy four bytes at a time
+							L6:
+								add ecx, ebx         ; ecx = remaining bytes
+								rep movsb            ; copy one byte at a time
+							}
+							/* clang-format on */
+#endif
+						}
 						span_start_value_or_strip_bytes -= 20;
 					}
 					else {

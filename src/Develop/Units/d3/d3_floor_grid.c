@@ -308,9 +308,9 @@ int* d3_LoadFloorPatch(D3_FLOOR_SPEC* floorSpec)
 	*(float*) (raw + 0x54) = floorSpec->height_unit_scale * -64.0f;
 	*(float*) (raw + 0x58) =
 		(float) *floor_patch * floorSpec->horizontal_cell_size * FLOOR_PATCH_VALUE(flt_0_5, *(float*) &flt_0_5);
-	*(int*) (raw + 0x64) = i;
-	*(float*) (raw + 0x60) = floorSpec->horizontal_cell_size;
 	*(int*) (raw + 0x68) = i;
+	*(float*) (raw + 0x60) = floorSpec->horizontal_cell_size;
+	*(int*) (raw + 0x64) = i;
 	*(int*) (raw + 0x70) = i;
 	*(int*) (raw + 0x74) = i;
 	*(float*) (raw + 0x78) = -floorSpec->horizontal_cell_size;

@@ -67,7 +67,6 @@ void vfs_InsertDirectoryFile(
 	int mid;
 	int i;
 	int len;
-	int off;
 	char* dst;
 	int cnt;
 	char msg[0x400];
@@ -105,14 +104,94 @@ void vfs_InsertDirectoryFile(
 					dir->files[i].name = names;
 					names += strlen(dir->files[i].name) + 1;
 				}
-				off = mid * sizeof(VFS_FILE);
-				memcpy(mem, dir->files, off);
+				i = mid * sizeof(VFS_FILE);
+				{
+					char* src;
+					src = (char*) (dir->files);
+#ifdef NOASM
+					{
+						char* copy_dst_ = (char*) mem;
+						const char* copy_src_ = (const char*) src;
+						int copy_len_ = (int) i;
+
+						while (copy_len_-- > 0) {
+							*copy_dst_++ = *copy_src_++;
+						}
+					}
+#else
+					/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
+					 * destination boundary, then dwords, then the tail. Inputs: edi
+					 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
+					 * edi. Asm because the original likely used an inline asm copy macro, and
+					 * no MSVC 6 memcpy spelling emits this sequence (docs/handwritten-asm.md). */
+					/* clang-format i */
+					__asm {
+						mov edi, mem         ; edi = destination
+						mov esi, src         ; esi = source
+						mov ebx, i         ; ebx = byte count
+						lea ecx, [edi+edi*2] ; ecx = 3 * destination
+						and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+						sub ebx, ecx         ; bytes left after the head
+						jle short L1         ; too short for the aligned path: do it all bytewise
+						rep movsb            ; copy one byte at a time
+						mov ecx, ebx         ; ecx = bytes after the head
+						and ebx, 3           ; ebx = tail bytes
+						shr ecx, 2           ; ecx = whole dwords
+						rep movsd            ; copy four bytes at a time
+					L1:
+						add ecx, ebx         ; ecx = remaining bytes
+						rep movsb            ; copy one byte at a time
+					}
+					/* clang-format on */
+#endif
+				}
 				cnt = (dir->count - mid - 1) * sizeof(VFS_FILE);
-				memcpy(mem + mid + 1, dir->files + mid + 1, cnt);
+				{
+					char* dst2;
+					char* src;
+					dst2 = (char*) (mem + mid + 1);
+					src = (char*) (dir->files + mid + 1);
+#ifdef NOASM
+					{
+						char* copy_dst_ = (char*) dst2;
+						const char* copy_src_ = (const char*) src;
+						int copy_len_ = (int) cnt;
+
+						while (copy_len_-- > 0) {
+							*copy_dst_++ = *copy_src_++;
+						}
+					}
+#else
+					/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
+					 * destination boundary, then dwords, then the tail. Inputs: edi
+					 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
+					 * edi. Asm because the original likely used an inline asm copy macro, and
+					 * no MSVC 6 memcpy spelling emits this sequence (docs/handwritten-asm.md). */
+					/* clang-format i */
+					__asm {
+						mov edi, dst2        ; edi = destination
+						mov esi, src         ; esi = source
+						mov ebx, cnt         ; ebx = byte count
+						lea ecx, [edi+edi*2] ; ecx = 3 * destination
+						and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+						sub ebx, ecx         ; bytes left after the head
+						jle short L2         ; too short for the aligned path: do it all bytewise
+						rep movsb            ; copy one byte at a time
+						mov ecx, ebx         ; ecx = bytes after the head
+						and ebx, 3           ; ebx = tail bytes
+						shr ecx, 2           ; ecx = whole dwords
+						rep movsd            ; copy four bytes at a time
+					L2:
+						add ecx, ebx         ; ecx = remaining bytes
+						rep movsb            ; copy one byte at a time
+					}
+					/* clang-format on */
+#endif
+				}
 				dst = (char*) mem;
 				m_FreeTracked(dir->files);
+				f = (VFS_FILE*) ((char*) mem + i);
 				dir->files = mem;
-				f = (VFS_FILE*) ((char*) mem + off);
 			}
 			else {
 				dir->count = 0;
@@ -172,8 +251,8 @@ void vfs_InsertDirectoryFile(
 			sprintf(msg, "vfs: name collision: \"%s%s\" %s%s", dir_path, name, old_path, new_path);
 			if (offset > it->offset || offset == (unsigned int) -1 || archive < it->archive) {
 				it->offset = offset;
-				it->packed = packed;
 				it->stamp = stamp;
+				it->packed = packed;
 				it->source = source;
 				it->archive = archive;
 			}

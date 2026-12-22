@@ -64,12 +64,12 @@ char d3_DrawRotatedTextureQuad(
 	float angle_local = angle;
 	D3_TEXTURE_QUAD_VERTEX vertices[4];
 	float corners[4][4];
-	float oldWidth, oldHeight, oldX, oldY, halfWidth, halfHeight, textureSize;
+	unsigned char blendHigh;
 	float sine, cosine;
 	unsigned int color;
 	unsigned char opacity;
 	unsigned char blendLow;
-	unsigned char blendHigh;
+	float oldWidth, oldHeight, oldX, oldY, halfWidth, halfHeight, textureSize;
 	int i;
 	int zero;
 	int vertexBytes;
@@ -82,8 +82,8 @@ char d3_DrawRotatedTextureQuad(
 
 	++d3_SceneRenderLock;
 	oldWidth = *(float*) 0x5f9430;
-	oldX = *(float*) 0x5f9438;
 	oldHeight = *(float*) 0x5f9434;
+	oldX = *(float*) 0x5f9438;
 	oldY = *(float*) 0x5f943c;
 
 	d3d_SetViewportProjection(
@@ -100,7 +100,43 @@ char d3_DrawRotatedTextureQuad(
 	vertexBytes = sizeof vertices;
 	*(int*) &alpha = vertexBytes;
 	vertexBytes = *(int*) &alpha;
-	memset(vertexPointer, 0, vertexBytes);
+	{
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) vertexPointer;
+			int fill_len_ = (int) vertexBytes;
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
+		}
+#else
+		/* Block fill: zero ebx bytes at edi: bytewise up to a 4-byte boundary,
+		 * then dwords, then the tail. Inputs: edi destination, ebx byte count.
+		 * Clobbers eax, ebx, ecx and edi. Asm because the original likely used an
+		 * inline asm fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, vertexPointer ; edi = destination
+			mov ebx, vertexBytes ; ebx = byte count
+			xor eax, eax         ; fill value 0
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short L1         ; too short for the aligned path: do it all bytewise
+			rep stosb            ; fill one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep stosd            ; fill four bytes at a time
+		L1:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep stosb            ; fill one byte at a time
+		}
+		/* clang-format on */
+#endif
+	}
 	zero = *(int*) vertexPointer;
 
 	d3d_LastResult = ((D3_QUAD_TEXTURE_METHOD) (*(void***) d3d_Device)[38])(d3d_Device, zero, texture->com64);
@@ -123,8 +159,8 @@ char d3_DrawRotatedTextureQuad(
 	halfWidth = width * 0.5f * textureSize;
 	halfHeight = height * 0.5f * textureSize;
 
-	corners[0][0] = halfWidth;
 	corners[0][1] = halfHeight;
+	corners[0][0] = halfWidth;
 	corners[0][2] = 1;
 	corners[0][3] = 1;
 	corners[1][0] = -halfWidth;
@@ -135,9 +171,9 @@ char d3_DrawRotatedTextureQuad(
 	corners[2][1] = -halfHeight;
 	corners[2][2] = 0;
 	corners[2][3] = 0;
-	corners[3][0] = halfWidth;
-	corners[3][3] = 0;
 	corners[3][2] = 1;
+	corners[3][3] = 0;
+	corners[3][0] = halfWidth;
 	corners[3][1] = -halfHeight;
 
 	color = ((unsigned int) opacity << 24) | 0xffffff;

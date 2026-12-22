@@ -75,7 +75,7 @@ char d3_PickSupermapCell(float* smap, int sx, int sy, int* outX, int* outY)
 	dy = (m[1] * nx + m[5] * ny + m[9]) / smap[5];
 	adx = dx < 0.0 ? -dx : dx;
 	adz = dz < 0.0 ? -dz : dz;
-	if (adx < 0.0001 && 0.0001 > adz) {
+	if (adx < 0.0001 && adz < 0.0001) {
 		ix = (int) px;
 		iz = (int) pz;
 		hval = (float) ((unsigned char**) smap)[10][mapSize * iz + ix];

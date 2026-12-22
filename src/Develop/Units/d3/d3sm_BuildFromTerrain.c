@@ -9,6 +9,7 @@
 /* ADDRESS: GOLDDETL 0x0044f460 */
 void d3sm_BuildFromTerrain(int* text, int* fmt)
 {
+	int* text_local = text;
 	unsigned int width;
 	unsigned int count;
 	unsigned int lines;
@@ -49,15 +50,15 @@ void d3sm_BuildFromTerrain(int* text, int* fmt)
 	unsigned int d;
 	int avg;
 
-	width = text[0];
+	width = text_local[0];
 	count = fmt[8];
 	ratio = flt_1_0 / *(float*) (fmt + 5);
 	lines = count / width;
 	if (lines == 0) {
-		q = width / count;
+		recordrow = 0;
 		outrow = 0;
 		cells = 0x3c;
-		recordrow = 0;
+		q = width / count;
 		div = q * q;
 		fill = widths;
 		y0 = 0;
@@ -70,9 +71,9 @@ void d3sm_BuildFromTerrain(int* text, int* fmt)
 				sum = 0;
 				for (yy = y0; yy < endy; yy++) {
 					for (xx = x0; xx < endx; xx++) {
-						sum += (int) (((float) ((unsigned char*) text[4])[yy * width + xx] *
-										   *(float*) ((char*) text + 0x84) +
-									   *(float*) ((char*) text + 0x54) - *(float*) (fmt + 1)) *
+						sum += (int) (((float) ((unsigned char*) text_local[4])[yy * width + xx] *
+										   *(float*) ((char*) text_local + 0x84) +
+									   *(float*) ((char*) text_local + 0x54) - *(float*) (fmt + 1)) *
 									  ratio);
 					}
 				}
@@ -118,7 +119,7 @@ void d3sm_BuildFromTerrain(int* text, int* fmt)
 #endif
 				for (yy = y0; yy < endy; yy++) {
 					for (xx = x0; xx < endx; xx++) {
-						widths[d3sm_GetCellMaterial(xx, yy, text)]++;
+						widths[d3sm_GetCellMaterial(xx, yy, text_local)]++;
 					}
 				}
 				best = 0;
@@ -145,10 +146,10 @@ void d3sm_BuildFromTerrain(int* text, int* fmt)
 		for (x = 0; x < width; x++) {
 			dst = outrow + x * lines;
 			((unsigned char*) fmt[10])[dst] =
-				(int) (((float) ((unsigned char*) text[4])[srcrow + x] * *(float*) ((char*) text + 0x84) +
-						*(float*) ((char*) text + 0x54) - *(float*) (fmt + 1)) *
+				(int) (((float) ((unsigned char*) text_local[4])[srcrow + x] * *(float*) ((char*) text_local + 0x84) +
+						*(float*) ((char*) text_local + 0x54) - *(float*) (fmt + 1)) *
 					   ratio);
-			*(int*) ((char*) fmt[9] + dst * 0x1c) = d3sm_GetCellMaterial(x, y, text);
+			*(int*) ((char*) fmt[9] + dst * 0x1c) = d3sm_GetCellMaterial(x, y, text_local);
 		}
 		srcrow += width;
 		outrow += lines * count;
@@ -177,8 +178,8 @@ void d3sm_BuildFromTerrain(int* text, int* fmt)
 					 5U);
 				((unsigned char*) fmt[10])[dst + half] = avg;
 				*(int*) ((char*) fmt[9] + (src + half) * 0x1c) = *(int*) ((char*) fmt[9] + src * 0x1c);
-				*(int*) ((char*) fmt[9] + dst * 0x1c) = *(int*) ((char*) fmt[9] + src * 0x1c);
 				*(int*) ((char*) fmt[9] + (dst + half) * 0x1c) = *(int*) ((char*) fmt[9] + src * 0x1c);
+				*(int*) ((char*) fmt[9] + dst * 0x1c) = *(int*) ((char*) fmt[9] + src * 0x1c);
 			}
 		}
 	}

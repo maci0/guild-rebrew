@@ -254,10 +254,10 @@ char d3_BuildShadowLodMesh(unsigned int* map, int* bounds, float* uv, int* outMe
 	int col;
 	float u0;
 
-	ox = ((float*) map)[0x24];
+	sx = ((float*) map)[0x28];
 	sy = ((float*) map)[0x31];
 	oz = ((float*) map)[0x26];
-	sx = ((float*) map)[0x28];
+	ox = ((float*) map)[0x24];
 	oy = ((float*) map)[0x25];
 
 	hmapBase = map[4];

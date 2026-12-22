@@ -212,8 +212,8 @@ void d2_RenderMarkupLine(int unused, int y, int surf, int win, int flag, int new
 	}
 	base = MARKUP_CHILD_BASE(MARKUP_FLAGS(w));
 	if (base < w->count) {
-		nrem = w->count - base;
 		kp = w->children + base;
+		nrem = w->count - base;
 		do {
 			tile = &MARKUP_TILES[*kp];
 			if (MARKUP_SKIP(tile) != 0) {

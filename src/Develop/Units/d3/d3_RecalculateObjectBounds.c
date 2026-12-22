@@ -166,8 +166,8 @@ void d3_RecalculateObjectBounds(MeshBox* m)
 	m->radius = sqrt(d);
 	if (0 < n) {
 		max_v[0] = -1e10f;
-		max_v[2] = -1e10f;
 		max_v[1] = -1e10f;
+		max_v[2] = -1e10f;
 		min_v[0] = 1e10f;
 		min_v[1] = 1e10f;
 		min_v[2] = 1e10f;

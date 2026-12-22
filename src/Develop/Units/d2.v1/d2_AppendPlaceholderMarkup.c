@@ -523,8 +523,8 @@ int d2_AppendPlaceholderMarkup(int text_id)
 			break;
 		case 'r':
 			memset(tab78, 0, 0x20);
-			k = buf[i + 1] - '1';
 			e = 0;
+			k = buf[i + 1] - '1';
 			if (k >= 0 && k <= 9) {
 				e = k + 9;
 			}

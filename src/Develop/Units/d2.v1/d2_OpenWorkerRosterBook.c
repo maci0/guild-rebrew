@@ -226,8 +226,8 @@ L_2d4:
 	rp = f.rows;
 	i = 12;
 	do {
-		rp->type = 0;
 		rp->a04 = -1;
+		rp->type = 0;
 		rp = rp + 1;
 		i = i - 1;
 	} while (i != 0);
@@ -248,11 +248,11 @@ L_2d4:
 		}
 		d2_SetForm(book->f_228, 3);
 		f.rows[i].a08 = f.v20;
-		f.rows[i].a0c = f.v24;
 		f.rows[i].type = f.v18;
+		f.rows[i].a0c = f.v24;
 		f.rows[i].a04 = f.v1c;
-		f.rows[i].a14 = f.v28;
 		f.rows[i].a18 = f.v2c;
+		f.rows[i].a14 = f.v28;
 		f.rows[i].a24 = f.v30;
 		f.rows[i].a3c = f.v34;
 		f.rows[i].a58 = f.v40;

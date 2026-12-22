@@ -95,9 +95,9 @@ void d2_DrawValueGauge(int slotIndex, int surfaceArg)
 	ende_form = d2_GetResourceBankEntry(bank, 0);
 	rahmen_form = d2_GetResourceBankEntry(bank, 3);
 	marke_form = d2_GetResourceBankEntry(bank, 6);
-	barLen = elem[0x23];
-	flags = elem[0x22];
 	curVal = elem[0x1f];
+	flags = elem[0x22];
+	barLen = elem[0x23];
 	minVal = elem[0x20];
 	maxVal = elem[0x21];
 	range = maxVal - minVal;
@@ -253,7 +253,7 @@ void d2_DrawValueGauge(int slotIndex, int surfaceArg)
 				surface
 			);
 		}
-		if (fillPx > 0.0f) {
+		if (!(fillPx <= 0.0f)) {
 			h = ((SHP_SHAPE_HEADER*) fuell_kachel)->f_a.u16;
 			((BlitSubFn) 0x479470)(
 				0,
@@ -284,7 +284,7 @@ void d2_DrawValueGauge(int slotIndex, int surfaceArg)
 		h = ((short*) elem)[11];
 		if (((int*) surface)[0xc] >= h + ((short*) elem)[9] && ((int*) surface)[10] <= ((short*) elem)[9]) {
 			for (y = 0; y < h; y++) {
-				for (x = 0; (double) x < (double) fillPx; x++) {
+				for (x = 0; (double) fillPx > (double) x; x++) {
 					packed = d3_PackSurfaceRgb(cr, cg, cb);
 					d2_WritePixel16(
 						((short*) elem)[8] + x + ((SHP_SHAPE_HEADER*) ende_form)->f_6.u16,
@@ -300,7 +300,7 @@ void d2_DrawValueGauge(int slotIndex, int surfaceArg)
 		}
 		else {
 			for (y = 0; y < h; y++) {
-				for (x = 0; (double) x < (double) fillPx; x++) {
+				for (x = 0; (double) fillPx > (double) x; x++) {
 					packed = d3_PackSurfaceRgb(cr, cg, cb);
 					d2_SetPixel16(
 						((short*) elem)[8] + x + ((SHP_SHAPE_HEADER*) ende_form)->f_6.u16,
@@ -335,7 +335,7 @@ void d2_DrawValueGauge(int slotIndex, int surfaceArg)
 		}
 		d2_SetClipRect(((short*) elem)[15], ((short*) elem)[17], ((short*) elem)[16], ((short*) elem)[18]);
 	}
-	if ((flags & 0x20) == 0) {
+	if (0 == (flags & 0x20)) {
 		if (d2_CurrentElementId == elem[0]) {
 			if (elem[0x10] == 0 || *(int*) (elem[0x10] + 0x198) == 0) {
 				mx = *(short*) 0xf8a674;
@@ -444,8 +444,8 @@ void d2_DrawValueGauge(int slotIndex, int surfaceArg)
 		if (elem[0x19] != 0) {
 			itoa(elem[0xb9] * curVal, numBuf, 10);
 			d2_SetClipRect(0, 0, d2_ViewportWidth, d2_ScreenHeight);
-			px = ((double) ((short*) elem)[8] + (double) fillPx);
 			py = ((short*) elem)[9] - 0x10;
+			px = ((double) ((short*) elem)[8] + (double) fillPx);
 			d2_DrawDefaultFontText(px, py, surface, numBuf, 0);
 			d2_AddDirtyRect(px, py, d2_LastTextWidth, d2_LastTextHeight);
 		}
@@ -595,9 +595,9 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 	f.v28 = (int) d2_GetBankEntry(bank_handle, 6);
 	f.v30 = (*(D2_CONTROL_TL*) e).payload.fields.value_08c;
 	f.v10 = (*(D2_CONTROL_TL*) e).payload.fields.value_094;
-	f.v20 = (*(D2_CONTROL_TL*) e).payload.fields.value_098;
-	f.v38 = (*(D2_CONTROL_TL*) e).payload.fields.value_090;
 	f.v24 = (*(D2_CONTROL_TL*) e).payload.fields.value_09c;
+	f.v38 = (*(D2_CONTROL_TL*) e).payload.fields.value_090;
+	f.v20 = (*(D2_CONTROL_TL*) e).payload.fields.value_098;
 	f.w8.i = f.v10 - f.v38;
 	if (!f.w8.i) {
 		f.wc.f = f.v38;
@@ -634,7 +634,7 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 			f.w0.idx = GLYPH_W(fuell_kachel_tl);
 			n = (f.w8.f / (float) f.w0.idx + flt_1_0);
 			d2_SharedTempX = n;
-			if (f.v10 == f.v38) {
+			if (f.v38 == f.v10) {
 				d2_SharedTempX = 1;
 			}
 			if ((*(D2_CONTROL_TL*) e).disabled) {

@@ -49,17 +49,20 @@ int* d3_CreateObjectKeyframeAnimation(char* object, D3_ANIMATION_OPTIONS options
 		if (copy_bytes > 0) {
 			int dwords;
 			dwords = copy_bytes >> 2;
-			while (dwords > 0) {
-				*write_cursor = *read_cursor;
-				write_cursor++;
-				read_cursor++;
-				dwords--;
+			if (dwords > 0) {
+				do {
+					*write_cursor = *read_cursor;
+					dwords--;
+					read_cursor++;
+					write_cursor++;
+				} while (dwords > 0);
 			}
 		}
 		trailing_bytes = total_bytes & 3;
 		if (trailing_bytes > 0) {
-			unsigned char* write_byte = (unsigned char*) write_cursor;
+			unsigned char* write_byte;
 			unsigned char* read_byte = (unsigned char*) read_cursor;
+			write_byte = (unsigned char*) write_cursor;
 			while (trailing_bytes > 0) {
 				*write_byte = *read_byte;
 				write_byte++;
@@ -86,8 +89,8 @@ int* d3_CreateObjectKeyframeAnimation(char* object, D3_ANIMATION_OPTIONS options
 		}
 		else {
 			last_frame_index = animation[0] - 1;
-			animation[1] = last_frame_index;
 			animation[3] = *(int*) ((char*) animation[16] + last_frame_index * 0x58) - 1;
+			animation[1] = last_frame_index;
 			animation[2] = d3_StepAnimFrame(
 				*(D3_ANIMATION_OPTIONS*) (animation + 11),
 				last_frame_index,

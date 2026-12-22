@@ -341,12 +341,12 @@ void d2_ShowLagerOptions(unsigned char* buildingRecord, int ownerEntityId)
 															  ->slot_index.u16 *
 														  0x21c +
 													  ((int) (gm_EntitySlotTable + 4)));
-								Y_SLOT_UPGRADE_BUILDING_ID = ((BUILDING_RECORD*) buildingRecord)->entity_id.u32;
 								Y_SLOT_UPGRADE_GAME_TIME = (*(int*) ((int) &gm_GameTime));
-								Y_SLOT_UPGRADE_GAME_TIME_HOUR = (*(int*) ((int) &gm_GameTimeHour));
 								Y_SLOT_UPGRADE_GAME_TIME_TAIL = (*(int*) ((int) &gm_GameTimeTailWord));
-								Y_SLOT_UPGRADE_STORAGE_ENTITY_ID = storage_record->entity_id.u32;
+								Y_SLOT_UPGRADE_GAME_TIME_HOUR = (*(int*) ((int) &gm_GameTimeHour));
+								Y_SLOT_UPGRADE_BUILDING_ID = ((BUILDING_RECORD*) buildingRecord)->entity_id.u32;
 								message_write_cursor = (unsigned int*) (frame + 0x134);
+								Y_SLOT_UPGRADE_STORAGE_ENTITY_ID = storage_record->entity_id.u32;
 							send_capacity_upgrade:
 							send_storage_upgrade:
 								cm_SendCopyEntityData(message_write_cursor);

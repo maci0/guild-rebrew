@@ -315,8 +315,8 @@ void d3_AddFLChunk(char* name, char flag)
 	}
 	obj->anzahl_pol = info.anzahl_pol;
 	obj->pol = m_alloc(info.anzahl_pol * 0x38, "d3_io_fs:AddFLChunk(pol)");
-	block_count = info.anzahl_pol * sizeof(FL_POL);
 	block_src = info.pol;
+	block_count = info.anzahl_pol * sizeof(FL_POL);
 	block_dst = obj->pol;
 #ifdef NOASM
 	{
@@ -357,9 +357,9 @@ void d3_AddFLChunk(char* name, char flag)
 #endif
 	marker = m_alloc(info.anzahl_mat, "d3_io_fs:Materials(bool)");
 	tmpmat = m_alloc(info.anzahl_mat * 0xe0, "d3_io_fs:TempMat[ReOrder]");
-	block_dst = tmpmat;
 	block_src = info.mat;
 	block_count = info.anzahl_mat * sizeof(FL_MAT);
+	block_dst = tmpmat;
 #ifdef NOASM
 	{
 		char* copy_dst_ = (char*) (block_dst);
@@ -413,8 +413,8 @@ void d3_AddFLChunk(char* name, char flag)
 				obj->pol[n].material = j;
 			}
 		}
-		block_dst = (char*) info.mat + dstoff;
 		block_src = &tmpmat[material];
+		block_dst = (char*) info.mat + dstoff;
 		block_count = sizeof(FL_MAT);
 #ifdef NOASM
 		{
@@ -506,8 +506,8 @@ void d3_AddFLChunk(char* name, char flag)
 		tmp[2] = pol->ecke[2][0];
 		vfs_WriteVec3(stream, tmp);
 		tmp[0] = pol->ecke[0][1];
-		tmp[1] = pol->ecke[1][1];
 		tmp[2] = pol->ecke[2][1];
+		tmp[1] = pol->ecke[1][1];
 		vfs_WriteVec3(stream, tmp);
 		vfs_WriteVec3(stream, pol->normal);
 		if (obj->anzahl_mat > 0xfe) {

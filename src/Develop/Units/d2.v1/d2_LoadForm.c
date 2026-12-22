@@ -52,6 +52,9 @@ void d2_PositionControl(int x, int y, int slot);
 #if defined(REBREW_GOLD)
 extern char* txt_TextEntries[18432];
 extern char d2_Forms[];
+extern int d2_CurrentFormIndex;
+extern char d2_FormsPath[];
+extern short d2_ViewportWidth;
 /* ADDRESS: GOLD 0x004741e0 */
 /* ADDRESS: GOLDDE 0x004741f0 */
 int d2_LoadForm(short x, short y, char* name)
@@ -75,19 +78,17 @@ int d2_LoadForm(short x, short y, char* name)
 	char* form_v2_parent_slot;
 	char* window;
 	char* current;
-	int parentID;
 	int windowID;
 	int resource;
 	int element;
 	char* coords;
 	char* imageName;
-	int* typePtr;
 	unsigned char* aux;
 	unsigned char aux0;
 
 	strcpy(path, name);
 	if (!I32(0x6ed984)) {
-		strcpy(path, (char*) 0x5fe608);
+		strcpy(path, (char*) d2_FormsPath);
 		strcat(path, name);
 		strcat(path, ".form");
 	}
@@ -127,7 +128,7 @@ int d2_LoadForm(short x, short y, char* name)
 	}
 	dialogOff = slot * 0x2ac;
 	I32(dialogOff + 0xfb11b4) = I32(0x6ed94c) - 1;
-	if (count >= (0) + 1) {
+	if (count > 0) {
 		legacy_form_record = (char*) 0x633f18;
 		form_v2_parent_slot = (char*) 0x68dd68;
 		dialogWords = slot * 0xab;
@@ -138,23 +139,13 @@ int d2_LoadForm(short x, short y, char* name)
 			record = form_v2_parent_slot - 0xed0;
 			if (ver == 0) {
 				record = legacy_form_record;
-				parentID = I32(legacy_form_record + 0xe94);
-				if (parentID) {
-					int pWin = I32((dialogWords + parentID) * 4 + d2_Forms);
+				p = I32(legacy_form_record + 0xe94);
+				if (p) {
+					int pWin = I32((dialogWords + p) * 4 + d2_Forms);
 					file = (char*) &d2_Windows[pWin];
-					parentID = pWin;
+					p = pWin;
 				}
-				if (I32(legacy_form_record + 0xe94)) {
-					*winSlot = d2_CreateChildWindow(
-						(S16(legacy_form_record) - S16(file + 4)),
-						(S16(legacy_form_record + 2) - S16(file + 6)),
-						S16(legacy_form_record + 4),
-						S16(legacy_form_record + 6),
-						I32(legacy_form_record + 8),
-						parentID
-					);
-				}
-				else {
+				if (!I32(legacy_form_record + 0xe94)) {
 					*winSlot = d2_CreateGuiWindow(
 						S16(legacy_form_record),
 						S16(legacy_form_record + 2),
@@ -163,18 +154,28 @@ int d2_LoadForm(short x, short y, char* name)
 						I32(legacy_form_record + 8)
 					);
 				}
+				else {
+					*winSlot = d2_CreateChildWindow(
+						(S16(legacy_form_record) - S16(file + 4)),
+						(S16(legacy_form_record + 2) - S16(file + 6)),
+						S16(legacy_form_record + 4),
+						S16(legacy_form_record + 6),
+						I32(legacy_form_record + 8),
+						p
+					);
+				}
 			}
 			else if (ver == 2) {
 				if (I32(form_v2_parent_slot)) {
-					parentID = I32((dialogWords + I32(form_v2_parent_slot)) * 4 + d2_Forms);
-					file = (char*) &d2_Windows[parentID];
+					p = I32((dialogWords + I32(form_v2_parent_slot)) * 4 + d2_Forms);
+					file = (char*) &d2_Windows[p];
 					windowID = d2_CreateChildWindow(
 						(S16(record) - S16(file + 4)),
 						(S16(form_v2_parent_slot - 0xece) - S16(file + 6)),
 						S16(form_v2_parent_slot - 0xecc),
 						S16(form_v2_parent_slot - 0xeca),
 						I32(form_v2_parent_slot - 0xec8),
-						parentID
+						p
 					);
 				}
 				else {
@@ -225,24 +226,24 @@ int d2_LoadForm(short x, short y, char* name)
 			if (S16(record + 0xcc) > 0) {
 				coords = record + 0xc;
 				imageName = record + 0x190;
-				typePtr = (int*) (record + 0xd90);
+				q = (int*) (record + 0xd90);
 				do {
-					if (typePtr[-0x330] < 0x40) {
+					if (q[-0x330] < 0x40) {
 						resource = d2_FindResourceByName(imageName);
 						if (resource != -1) {
 							element = d2_AddElementToWindow(S16(coords), S16(coords + 0x60), resource, windowID);
-							if (*typePtr == 0x12) {
+							if (*q == 0x12) {
 								d2_Controls[element].dirty = 1;
 								d2_Controls[element].f4c = 0;
 							}
-							if (*typePtr == 8) {
+							if (*q == 8) {
 								d2_Controls[element].dirty = 0;
 								d2_Controls[element].f4c = 1;
 							}
 							d2_Controls[element].f40 = dialogOff + (int) d2_Forms;
 						}
 					}
-					if (typePtr[-0x330] == 'C' && strcmp(imageName, str_empty) != 0) {
+					if (q[-0x330] == 'C' && strcmp(imageName, str_empty) != 0) {
 						resource = txt_FindEntryIndex(imageName);
 						if (resource != -1) {
 							element = d2_ShowTxt(S16(coords), S16(coords + 0x60), txt_TextEntries[resource], windowID);
@@ -250,15 +251,15 @@ int d2_LoadForm(short x, short y, char* name)
 							d2_Controls[element].f40 = dialogOff + (int) d2_Forms;
 						}
 					}
-					else if (typePtr[-0x330] == 'A') {
-						aux = (unsigned char*) typePtr;
+					else if (q[-0x330] == 'A') {
+						aux = (unsigned char*) q;
 						aux0 = aux[0];
 						element =
 							d2_AttachWindowInputIcon(S16(coords), S16(coords + 0x60), aux[1], aux[2], aux0, windowID);
 						d2_Controls[element].f40 = dialogOff + (int) d2_Forms;
 					}
-					else if (typePtr[-0x330] == 'E') {
-						aux = (unsigned char*) typePtr;
+					else if (q[-0x330] == 'E') {
+						aux = (unsigned char*) q;
 						aux0 = aux[0];
 						resource = d2_FindResourceByName(imageName);
 						element = d2_AddWindowSlider(
@@ -274,7 +275,7 @@ int d2_LoadForm(short x, short y, char* name)
 						d2_Controls[element].f40 = dialogOff + (int) d2_Forms;
 					}
 					j++;
-					typePtr++;
+					q++;
 					coords += 2;
 					imageName += 0x40;
 				} while (j < S16(record + 0xcc));
@@ -309,19 +310,19 @@ int d2_LoadForm(short x, short y, char* name)
 			legacy_form_record += 0xed4;
 		} while (i < count);
 	}
-	I32(dialogOff + 0xfb11b0) = 1;
 	I32(dialogOff + 0xfb11bc) = 1;
+	I32(dialogOff + 0xfb11b0) = 1;
 	I32(dialogOff + 0xfb11c0) = 1;
 	I32(dialogOff + d2_Forms) = slot;
-	I32(0x6ed958) = slot;
+	I32(((int) &d2_CurrentFormIndex)) = slot;
 	I32(0x6ed984) = 0;
 	strcpy((char*) (dialogOff + 0xfb124c), name);
 	window = (char*) &d2_Windows[I32(dialogOff + 0xfb1024)];
 	if (x != 0 && y != 0) {
 		d2_MoveElement(x, y, I32(window + 0x26c));
 	}
-	if ((int) S16(window + 4) + S16(window + 8) > (int) S16(0xfb9072)) {
-		d2_MoveElement((S16(0xfb9072) - S16(window + 8)), S16(window + 6), I32(window + 0x26c));
+	if ((int) S16(window + 4) + S16(window + 8) > (int) S16(((int) &d2_ViewportWidth))) {
+		d2_MoveElement((S16(((int) &d2_ViewportWidth)) - S16(window + 8)), S16(window + 6), I32(window + 0x26c));
 	}
 	return slot;
 }
@@ -547,9 +548,9 @@ int d2_LoadForm(int posX, int posY, char* formName)
 			*(int*) (form_slot_byte_offset + FORM_ADDR(0x10382c4, 0xfdd724)) =
 				*(int*) (form_slot_byte_offset + FORM_ADDR(0x10382c4, 0xfdd724)) + 1;
 			if (*(short*) ((char*) current_form_record + 0xcc) > 0) {
-				control_descriptor_cursor = (int*) ((char*) current_form_record + 0xd90);
-				control_name_cursor = (int) ((char*) current_form_record + 0x190);
 				control_position_cursor = (int*) ((char*) current_form_record + 0xc);
+				control_name_cursor = (int) ((char*) current_form_record + 0x190);
+				control_descriptor_cursor = (int*) ((char*) current_form_record + 0xd90);
 				do {
 					if (control_descriptor_cursor[-0x330] < 0x40) {
 						created_control_id = d2_AddElementToWindow(
@@ -589,9 +590,9 @@ int d2_LoadForm(int posX, int posY, char* formName)
 						}
 					}
 					else if (control_descriptor_cursor[-0x330] == 0x41) {
-						auxiliary_data_first_byte = (unsigned char) *control_descriptor_cursor;
 						input_icon_width = *(unsigned char*) ((char*) control_descriptor_cursor + 1);
 						input_icon_height = *(unsigned char*) ((char*) control_descriptor_cursor + 2);
+						auxiliary_data_first_byte = (unsigned char) *control_descriptor_cursor;
 						created_control_id = d2_AddWindowInputIcon(
 							(short) *control_position_cursor,
 							(short) control_position_cursor[0x18],

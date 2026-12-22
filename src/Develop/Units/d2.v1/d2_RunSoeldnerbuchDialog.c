@@ -319,8 +319,8 @@ void d2_RunSoeldnerbuchDialog(unsigned char* gebaeude, int gebaeude_id)
 			d2_ShowTxt(f.steuerwert, f.zeilen[i].row_y + 0x44, str_empty, *(int*) ((int) &d2_CurrentWindowId));
 		GUI(f.zeilen[i].value_label).value_06c = 1;
 		f.zeilen[i].entity_record = 0;
-		f.zeilen[i].portrait_element = -1;
 		GUI(f.zeilen[i].value_label).width = 0xa0;
+		f.zeilen[i].portrait_element = -1;
 		f.zeilen[i].relation_gauge = -1;
 		for (anzahl_n = 0; anzahl_n < 6; anzahl_n++) {
 			((int*) f.zeilen[i].extra_element_ids)[anzahl_n] = -1;
@@ -349,7 +349,7 @@ void d2_RunSoeldnerbuchDialog(unsigned char* gebaeude, int gebaeude_id)
 		if (*(f.fenster + 0x270)) {
 			goto L7e3d;
 		}
-		if (*(int*) ((int) &d2_DialogButtonAction) != -1 && *(int*) ((int) &d2_CurrentElementId) == f.handle_e &&
+		if (*(int*) ((int) &d2_DialogButtonAction) != -1 && f.handle_e == *(int*) ((int) &d2_CurrentElementId) &&
 			f.slot_zahl != 0) {
 			anzahl_n = d2_PromptSoeldnerAmountDialog();
 			if (anzahl_n == 0) {
@@ -364,8 +364,8 @@ void d2_RunSoeldnerbuchDialog(unsigned char* gebaeude, int gebaeude_id)
 					gm_ConvertUnitsToAmount(anzahl_n, gm_ActiveTownIndex),
 					gm_ActiveTownIndex
 				)) {
-				f.iterator = (int*) &f.zeilen[0].entity_record;
 				f.seite = f.anzahl;
+				f.iterator = (int*) &f.zeilen[0].entity_record;
 				if (f.seite > 0) {
 					do {
 						zeiger = (char*) *f.iterator;
@@ -691,8 +691,8 @@ void d2_RunSoeldnerbuchDialog(unsigned char* gebaeude, int gebaeude_id)
 				] + 4);
 				f.nachricht.building_entity_id = *(int*) (gebaeude + 1);
 				f.nachricht.f28 = *(int*) ((int) &gm_GameTime);
-				f.nachricht.f2c = *(int*) ((int) &gm_GameTimeHour);
 				f.nachricht.f30 = *(int*) ((int) &gm_GameTimeSliceDword);
+				f.nachricht.f2c = *(int*) ((int) &gm_GameTimeHour);
 				f.nachricht.w34 = *(short*) ((int) &gm_GameTimeTailWord);
 				*(int*) &f.nachricht.b58 = *(int*) (f.zeilen[f.handle_a].entity_record + 4);
 				cm_SendCopyEntityData(&f.nachricht);
