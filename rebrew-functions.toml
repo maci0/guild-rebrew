@@ -717239,25 +717239,12 @@ symbol = "fcn_00638a14"
 
 ["GOLD.0x005df0f0"]
 size = 5
-updated_by = "fix-sizes"
-updated_at = "2026-12-19T05:51:18+00:00"
-
-["GOLD.0x005df0f0".verification]
-source_hash = "630dc906f8c936e0438749d588b5b7e17ab0567a22d2f76985d2a004b786b23c"
-reference_hash = "c5cd39a96627c4a5e99b94b8bc03100ce31732a9ea1d5b7a85b268451164068c"
-reference_size = "16"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
-toolchain = "(default)"
-cflags = "/O2 /Gd"
-module = "GOLD"
-va = "0x5df0f0"
-context_hash = ""
-defines = "[\"REBREW_GOLD\"]"
-input_hash = "fa7bcda56e4b7f9b32856302ea71dfa06ee54c3951ff5dd61b5e85b2f9ce6108"
-writer = "verify"
-status = "STUB"
-measured_at = "2026-10-22T08:36:01+00:00"
+updated_by = "match"
+updated_at = "2026-12-22T12:46:02+00:00"
+file = "src/library_libc.h"
+symbol = "libc_sections_005df0f0"
+name = "libc_sections_005df0f0"
+kind = "LIBRARY"
 
 [["GOLD.0x005df0f0".binding_history]]
 action = "retire"
@@ -717293,6 +717280,45 @@ measured_at = "2026-10-22T08:36:01+00:00"
 
 ["GOLD.0x005df0f0".binding_history.replacement]
 
+
+[["GOLD.0x005df0f0".binding_history]]
+action = "rebind"
+reason = "Whole archive code sections tile this extent, equal outside their relocations"
+changed_at = "2026-12-22T12:34:28.362290+00:00"
+counterpart_va = 0
+
+["GOLD.0x005df0f0".binding_history.previous]
+size = 5
+
+["GOLD.0x005df0f0".binding_history.previous.verification]
+source_hash = "630dc906f8c936e0438749d588b5b7e17ab0567a22d2f76985d2a004b786b23c"
+reference_hash = "c5cd39a96627c4a5e99b94b8bc03100ce31732a9ea1d5b7a85b268451164068c"
+reference_size = "16"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x5df0f0"
+context_hash = ""
+defines = "[\"REBREW_GOLD\"]"
+input_hash = "fa7bcda56e4b7f9b32856302ea71dfa06ee54c3951ff5dd61b5e85b2f9ce6108"
+writer = "verify"
+status = "STUB"
+measured_at = "2026-10-22T08:36:01+00:00"
+
+["GOLD.0x005df0f0".binding_history.replacement]
+file = "src/library_libc.h"
+symbol = "libc_sections_005df0f0"
+name = "libc_sections_005df0f0"
+kind = "LIBRARY"
+
+[["GOLD.0x005df0f0".library_sections]]
+offset = 0
+size = 5
+object = "msvc-6.0-sp5-pp_libc_stock.lib:build\\intel\\st_obj\\strchr.obj"
+section = 1
+name = ".text"
 ["GOLD.0x005e19fc"]
 size = 16
 updated_by = "rehome"
@@ -718201,24 +718227,11 @@ kind = "LIBRARY"
 ["GOLD.0x005e90a8"]
 size = 21
 updated_by = "rehome"
-updated_at = "2026-10-24T13:58:54+00:00"
-
-["GOLD.0x005e90a8".verification]
-source_hash = "bcf46e87be8cccafddca00264f04ebe770eeca280a8e3ce5d2e6a261ddcde4d1"
-reference_hash = "2ab6a3d1d00405db1e9bb1e1861b38d993aa708e732ee21a2f9a96526e228535"
-reference_size = "21"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
-toolchain = "(default)"
-cflags = "/O2 /Gd"
-module = "GOLD"
-va = "0x5e90a8"
-context_hash = ""
-defines = "[\"REBREW_GOLD\"]"
-input_hash = "a993a5f12dda996dee3e12c2e9c76ab49f27fe8d503721d78816f3c4231b1a33"
-writer = "verify"
-status = "STUB"
-measured_at = "2026-10-22T08:36:04+00:00"
+updated_at = "2026-12-22T12:34:28+00:00"
+file = "src/library_libc.h"
+symbol = "___tzset"
+name = "__tzset"
+kind = "LIBRARY"
 
 [["GOLD.0x005e90a8".binding_history]]
 action = "retire"
@@ -718254,6 +718267,38 @@ measured_at = "2026-10-22T08:36:04+00:00"
 
 ["GOLD.0x005e90a8".binding_history.replacement]
 
+
+[["GOLD.0x005e90a8".binding_history]]
+action = "rebind"
+reason = "msvc-6.0-sp5-pp_libc_stock.lib build\\intel\\st_obj\\tzset.obj section 3 symbol ___tzset at section offset 0: all 21 section bytes match at the native address after masking 12 relocations (chosen by the operands of identified library code, referenced under that name by ('dtoxtime.obj', 1) and ('localtim.obj', 1))"
+changed_at = "2026-12-22T12:34:28.369142+00:00"
+counterpart_va = 0
+
+["GOLD.0x005e90a8".binding_history.previous]
+size = 21
+
+["GOLD.0x005e90a8".binding_history.previous.verification]
+source_hash = "bcf46e87be8cccafddca00264f04ebe770eeca280a8e3ce5d2e6a261ddcde4d1"
+reference_hash = "2ab6a3d1d00405db1e9bb1e1861b38d993aa708e732ee21a2f9a96526e228535"
+reference_size = "21"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x5e90a8"
+context_hash = ""
+defines = "[\"REBREW_GOLD\"]"
+input_hash = "a993a5f12dda996dee3e12c2e9c76ab49f27fe8d503721d78816f3c4231b1a33"
+writer = "verify"
+status = "STUB"
+measured_at = "2026-10-22T08:36:04+00:00"
+
+["GOLD.0x005e90a8".binding_history.replacement]
+file = "src/library_libc.h"
+symbol = "___tzset"
+name = "__tzset"
+kind = "LIBRARY"
 ["GOLD.0x004c24c0"]
 size = 23
 updated_by = "rehome"
@@ -864407,9 +864452,9 @@ symbol = "_hst_ParseText_Fake_2nd_Pass"
 kind = "FUNCTION"
 
 ["GOLD.0x00415ad0"]
-size = 960
-updated_by = "rehome"
-updated_at = "2026-10-24T13:58:37+00:00"
+size = 222
+updated_by = "fix-sizes"
+updated_at = "2026-12-22T12:29:49+00:00"
 
 ["GOLD.0x00415ad0".verification]
 source_hash = "f32060d25aa908bef76ddfcb435592346494789fe2eb5a41f386b5f4534465cd"
@@ -864568,9 +864613,9 @@ changed_at = "2026-11-30T21:23:15.815052+00:00"
 updated_by = "test"
 
 ["GOLD.0x004c2d20"]
-size = 960
-updated_by = "rehome"
-updated_at = "2026-10-24T13:58:44+00:00"
+size = 526
+updated_by = "fix-sizes"
+updated_at = "2026-12-22T12:29:49+00:00"
 
 ["GOLD.0x004c2d20".verification]
 source_hash = "b021385c045d47abea673b06ae3da727eca7c14eeef0b0c9424bf107e40e8050"
@@ -869473,9 +869518,9 @@ changed_at = "2026-12-17T15:39:30.837851+00:00"
 updated_by = "test"
 
 ["GOLD.0x00499c00"]
-size = 1040
-updated_by = "rehome"
-updated_at = "2026-10-24T13:58:43+00:00"
+size = 782
+updated_by = "fix-sizes"
+updated_at = "2026-12-22T12:29:49+00:00"
 
 ["GOLD.0x00499c00".verification]
 source_hash = "fbb8855cd6d67edc64dd3cd763892f02fdba9cef467a114e1fd4d1ed51b25c1d"
@@ -872499,9 +872544,9 @@ symbol = "_d2_SyncProduktionSlotGrid"
 kind = "FUNCTION"
 
 ["GOLD.0x0045dbf0"]
-size = 1119
-updated_by = "test"
-updated_at = "2026-12-02T18:27:45+00:00"
+size = 1394
+updated_by = "fix-sizes"
+updated_at = "2026-12-22T12:29:45+00:00"
 file = "src/Develop/Units/d3/d3_GetTerrainSurfaceType.c"
 name = "d3_ResampleTerrainSupermap"
 symbol = "_d3_ResampleTerrainSupermap"
@@ -888816,9 +888861,9 @@ changed_at = "2026-11-16T07:10:34.945155+00:00"
 updated_by = "test"
 
 ["GOLD.0x005b46e0"]
-size = 1632
-updated_by = "rehome"
-updated_at = "2026-12-03T12:15:16+00:00"
+size = 641
+updated_by = "fix-sizes"
+updated_at = "2026-12-22T12:29:49+00:00"
 
 ["GOLD.0x005b46e0".verification]
 source_hash = "f088219bc720e8f5c178d85a89543bbaa7a63879154750fc3309317e5b5830a5"
@@ -896111,9 +896156,9 @@ changed_at = "2026-12-09T23:48:29.525650+00:00"
 updated_by = "test"
 
 ["GOLD.0x00543d10"]
-size = 2160
-updated_by = "rehome"
-updated_at = "2026-10-24T13:58:48+00:00"
+size = 1455
+updated_by = "fix-sizes"
+updated_at = "2026-12-22T12:29:49+00:00"
 
 ["GOLD.0x00543d10".verification]
 source_hash = "0cfb4b8cd05818c5fa09d4e3e6d080b7d2b3f97751496fbfd112b8c4240cf6ba"
@@ -897246,9 +897291,9 @@ symbol = "_d2_FireKanone"
 kind = "FUNCTION"
 
 ["GOLD.0x005b3780"]
-size = 2304
-updated_by = "rehome"
-updated_at = "2026-10-24T13:58:53+00:00"
+size = 1184
+updated_by = "fix-sizes"
+updated_at = "2026-12-22T12:29:49+00:00"
 
 ["GOLD.0x005b3780".verification]
 source_hash = "cc92f417d2830ff026da194c6d992ff18a8082c80e861b5055164cf548cb5bcf"
@@ -903241,9 +903286,9 @@ symbol = "_d2_BuildCityScrollMap"
 kind = "FUNCTION"
 
 ["GOLD.0x0044d330"]
-size = 3088
-updated_by = "rehome"
-updated_at = "2026-10-24T13:58:40+00:00"
+size = 3054
+updated_by = "fix-sizes"
+updated_at = "2026-12-22T12:29:49+00:00"
 
 ["GOLD.0x0044d330".verification]
 source_hash = "b8ed3ffed20ab5b23cdd000f0230aac30728b4161566c9b4fd1ff3ca899c6325"
@@ -905525,9 +905570,9 @@ changed_at = "2026-12-01T05:45:47.741788+00:00"
 updated_by = "verify"
 
 ["GOLD.0x00456b50"]
-size = 4048
-updated_by = "rehome"
-updated_at = "2026-10-24T13:58:41+00:00"
+size = 2302
+updated_by = "fix-sizes"
+updated_at = "2026-12-22T12:29:49+00:00"
 
 ["GOLD.0x00456b50".verification]
 source_hash = "4d0f8514eed68d8e59731f8094dda527fbdf9c63e7e1b02fc635717b71f770c6"
@@ -906626,9 +906671,9 @@ symbol = "_ai_MeisterTradeAllgemein"
 kind = "FUNCTION"
 
 ["GOLD.0x00418e90"]
-size = 5017
-updated_by = "rehome"
-updated_at = "2026-11-28T00:42:38+00:00"
+size = 12096
+updated_by = "fix-sizes"
+updated_at = "2026-12-22T12:29:41+00:00"
 file = "src/Develop/Units/d3/d3d_LogResultError.c"
 name = "d3d_LogResultError"
 symbol = "_d3d_LogResultError"
@@ -918167,25 +918212,12 @@ measured_at = "2026-10-22T08:36:01+00:00"
 
 ["GOLD.0x005df100"]
 size = 6
-updated_by = "fix-sizes"
-updated_at = "2026-11-21T08:36:10+00:00"
-
-["GOLD.0x005df100".verification]
-source_hash = "bde01792a2adedd7ba695c8eb3642b0d3be68c30417a35478d480c4d3ace5c81"
-reference_hash = "adcc1b34f84477d9c8177ab50b8d7b3b9a9bb0f796f03e6e32fd74abceab50f2"
-reference_size = "198"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
-toolchain = "(default)"
-cflags = "/O2 /Gd"
-module = "GOLD"
-va = "0x5df100"
-context_hash = ""
-defines = "[\"REBREW_GOLD\"]"
-input_hash = "a74dcba7484e3051ac891cd3d43b9846e769e1b4f4c68f3fd34f76765a38f033"
-status = "STUB"
-writer = "test"
-measured_at = "2026-10-22T17:41:48+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-22T12:34:28+00:00"
+file = "src/library_libc.h"
+symbol = "_strchr"
+name = "strchr"
+kind = "LIBRARY"
 
 [["GOLD.0x005df100".binding_history]]
 action = "retire"
@@ -918221,6 +918253,38 @@ measured_at = "2026-10-22T17:41:48+00:00"
 
 ["GOLD.0x005df100".binding_history.replacement]
 
+
+[["GOLD.0x005df100".binding_history]]
+action = "rebind"
+reason = "msvc-6.0-sp5-pp_libc_stock.lib build\\intel\\st_obj\\strchr.obj section 1 symbol _strchr at section offset 16: all 204 section bytes match at the native address after masking 0 relocations (chosen by the operands of identified library code, referenced under that name by ('heapinit.obj', 4) and ('mbschr.obj', 1))"
+changed_at = "2026-12-22T12:34:28.364257+00:00"
+counterpart_va = 0
+
+["GOLD.0x005df100".binding_history.previous]
+size = 6
+
+["GOLD.0x005df100".binding_history.previous.verification]
+source_hash = "bde01792a2adedd7ba695c8eb3642b0d3be68c30417a35478d480c4d3ace5c81"
+reference_hash = "adcc1b34f84477d9c8177ab50b8d7b3b9a9bb0f796f03e6e32fd74abceab50f2"
+reference_size = "198"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x5df100"
+context_hash = ""
+defines = "[\"REBREW_GOLD\"]"
+input_hash = "a74dcba7484e3051ac891cd3d43b9846e769e1b4f4c68f3fd34f76765a38f033"
+status = "STUB"
+writer = "test"
+measured_at = "2026-10-22T17:41:48+00:00"
+
+["GOLD.0x005df100".binding_history.replacement]
+file = "src/library_libc.h"
+symbol = "_strchr"
+name = "strchr"
+kind = "LIBRARY"
 ["GOLD.0x005e888a"]
 size = 200
 updated_by = "rehome"
@@ -965331,9 +965395,27 @@ kind = "LIBRARY"
 
 ["GOLD.0x005e0c63"]
 size = 47
-updated_by = "fix-sizes"
-updated_at = "2026-11-21T05:44:43+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-22T12:34:28+00:00"
+file = "src/library_libc.h"
+symbol = "___onexitinit"
+name = "__onexitinit"
+kind = "LIBRARY"
 
+[["GOLD.0x005e0c63".binding_history]]
+action = "rebind"
+reason = "msvc-6.0-sp5-pp_libc_stock.lib build\\intel\\st_obj\\onexit.obj section 6 symbol ___onexitinit at section offset 0: all 47 section bytes match at the native address after masking 24 relocations (only candidate in the linked archives)"
+changed_at = "2026-12-22T12:34:28.364850+00:00"
+counterpart_va = 0
+
+["GOLD.0x005e0c63".binding_history.previous]
+size = 47
+
+["GOLD.0x005e0c63".binding_history.replacement]
+file = "src/library_libc.h"
+symbol = "___onexitinit"
+name = "__onexitinit"
+kind = "LIBRARY"
 ["GOLD.0x005e0d0b"]
 size = 90
 updated_by = "rehome"
@@ -965663,49 +965745,211 @@ kind = "LIBRARY"
 
 ["GOLD.0x005e2083"]
 size = 5
-updated_by = "fix-sizes"
-updated_at = "2026-11-21T08:36:47+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-22T12:34:28+00:00"
+file = "src/library_libc.h"
+symbol = "__rttospopde"
+name = "_rttospopde"
+kind = "LIBRARY"
 
+[["GOLD.0x005e2083".binding_history]]
+action = "rebind"
+reason = "msvc-6.0-sp5-pp_libc_stock.lib ..\\build\\intel\\st_obj\\87disp.obj section 1 symbol __rttospopde at section offset 243: all 458 section bytes match at the native address after masking 16 relocations (only candidate in the linked archives)"
+changed_at = "2026-12-22T12:34:28.365107+00:00"
+counterpart_va = 0
+
+["GOLD.0x005e2083".binding_history.previous]
+size = 5
+
+["GOLD.0x005e2083".binding_history.replacement]
+file = "src/library_libc.h"
+symbol = "__rttospopde"
+name = "_rttospopde"
+kind = "LIBRARY"
 ["GOLD.0x005e2088"]
 size = 2
-updated_by = "fix-sizes"
-updated_at = "2026-11-21T08:36:55+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-22T12:34:28+00:00"
+file = "src/library_libc.h"
+symbol = "__rttospop"
+name = "_rttospop"
+kind = "LIBRARY"
 
+[["GOLD.0x005e2088".binding_history]]
+action = "rebind"
+reason = "msvc-6.0-sp5-pp_libc_stock.lib ..\\build\\intel\\st_obj\\87disp.obj section 1 symbol __rttospop at section offset 248: all 458 section bytes match at the native address after masking 16 relocations (only candidate in the linked archives)"
+changed_at = "2026-12-22T12:34:28.365347+00:00"
+counterpart_va = 0
+
+["GOLD.0x005e2088".binding_history.previous]
+size = 2
+
+["GOLD.0x005e2088".binding_history.replacement]
+file = "src/library_libc.h"
+symbol = "__rttospop"
+name = "_rttospop"
+kind = "LIBRARY"
 ["GOLD.0x005e208a"]
 size = 2
-updated_by = "fix-sizes"
-updated_at = "2026-11-21T08:37:02+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-22T12:34:28+00:00"
+file = "src/library_libc.h"
+symbol = "__rtnospop"
+name = "_rtnospop"
+kind = "LIBRARY"
 
+[["GOLD.0x005e208a".binding_history]]
+action = "rebind"
+reason = "msvc-6.0-sp5-pp_libc_stock.lib ..\\build\\intel\\st_obj\\87disp.obj section 1 symbol __rtnospop at section offset 250: all 458 section bytes match at the native address after masking 16 relocations (only candidate in the linked archives)"
+changed_at = "2026-12-22T12:34:28.365577+00:00"
+counterpart_va = 0
+
+["GOLD.0x005e208a".binding_history.previous]
+size = 2
+
+["GOLD.0x005e208a".binding_history.replacement]
+file = "src/library_libc.h"
+symbol = "__rtnospop"
+name = "_rtnospop"
+kind = "LIBRARY"
 ["GOLD.0x005e208c"]
 size = 1
-updated_by = "fix-sizes"
-updated_at = "2026-11-21T08:37:09+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-22T12:34:28+00:00"
+file = "src/library_libc.h"
+symbol = "__rttosnpop"
+name = "_rttosnpop"
+kind = "LIBRARY"
 
+[["GOLD.0x005e208c".binding_history]]
+action = "rebind"
+reason = "msvc-6.0-sp5-pp_libc_stock.lib ..\\build\\intel\\st_obj\\87disp.obj section 1 symbol __rttosnpop at section offset 252: all 458 section bytes match at the native address after masking 16 relocations (the only candidate whose operands agree with identified library code)"
+changed_at = "2026-12-22T12:34:28.365806+00:00"
+counterpart_va = 0
+
+["GOLD.0x005e208c".binding_history.previous]
+size = 1
+
+["GOLD.0x005e208c".binding_history.replacement]
+file = "src/library_libc.h"
+symbol = "__rttosnpop"
+name = "_rttosnpop"
+kind = "LIBRARY"
 ["GOLD.0x005e208d"]
 size = 7
-updated_by = "fix-sizes"
-updated_at = "2026-11-21T08:37:17+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-22T12:34:28+00:00"
+file = "src/library_libc.h"
+symbol = "__rtnospopde"
+name = "_rtnospopde"
+kind = "LIBRARY"
 
+[["GOLD.0x005e208d".binding_history]]
+action = "rebind"
+reason = "msvc-6.0-sp5-pp_libc_stock.lib ..\\build\\intel\\st_obj\\87disp.obj section 1 symbol __rtnospopde at section offset 253: all 458 section bytes match at the native address after masking 16 relocations (only candidate in the linked archives)"
+changed_at = "2026-12-22T12:34:28.366030+00:00"
+counterpart_va = 0
+
+["GOLD.0x005e208d".binding_history.previous]
+size = 7
+
+["GOLD.0x005e208d".binding_history.replacement]
+file = "src/library_libc.h"
+symbol = "__rtnospopde"
+name = "_rtnospopde"
+kind = "LIBRARY"
 ["GOLD.0x005e2094"]
 size = 2
-updated_by = "fix-sizes"
-updated_at = "2026-11-21T08:37:24+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-22T12:34:28+00:00"
+file = "src/library_libc.h"
+symbol = "__rtzeropop"
+name = "_rtzeropop"
+kind = "LIBRARY"
 
+[["GOLD.0x005e2094".binding_history]]
+action = "rebind"
+reason = "msvc-6.0-sp5-pp_libc_stock.lib ..\\build\\intel\\st_obj\\87disp.obj section 1 symbol __rtzeropop at section offset 260: all 458 section bytes match at the native address after masking 16 relocations (chosen by the operands of identified library code, referenced under that name by ('87fmod.obj', 2))"
+changed_at = "2026-12-22T12:34:28.366260+00:00"
+counterpart_va = 0
+
+["GOLD.0x005e2094".binding_history.previous]
+size = 2
+
+["GOLD.0x005e2094".binding_history.replacement]
+file = "src/library_libc.h"
+symbol = "__rtzeropop"
+name = "_rtzeropop"
+kind = "LIBRARY"
 ["GOLD.0x005e2096"]
 size = 5
-updated_by = "fix-sizes"
-updated_at = "2026-11-21T08:37:32+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-22T12:34:28+00:00"
+file = "src/library_libc.h"
+symbol = "__rtzeronpop"
+name = "_rtzeronpop"
+kind = "LIBRARY"
 
+[["GOLD.0x005e2096".binding_history]]
+action = "rebind"
+reason = "msvc-6.0-sp5-pp_libc_stock.lib ..\\build\\intel\\st_obj\\87disp.obj section 1 symbol __rtzeronpop at section offset 262: all 458 section bytes match at the native address after masking 16 relocations (only candidate in the linked archives)"
+changed_at = "2026-12-22T12:34:28.366583+00:00"
+counterpart_va = 0
+
+["GOLD.0x005e2096".binding_history.previous]
+size = 5
+
+["GOLD.0x005e2096".binding_history.replacement]
+file = "src/library_libc.h"
+symbol = "__rtzeronpop"
+name = "_rtzeronpop"
+kind = "LIBRARY"
 ["GOLD.0x005e209b"]
 size = 2
-updated_by = "fix-sizes"
-updated_at = "2026-11-21T08:37:39+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-22T12:34:28+00:00"
+file = "src/library_libc.h"
+symbol = "__rtonepop"
+name = "_rtonepop"
+kind = "LIBRARY"
 
+[["GOLD.0x005e209b".binding_history]]
+action = "rebind"
+reason = "msvc-6.0-sp5-pp_libc_stock.lib ..\\build\\intel\\st_obj\\87disp.obj section 1 symbol __rtonepop at section offset 267: all 458 section bytes match at the native address after masking 16 relocations (only candidate in the linked archives)"
+changed_at = "2026-12-22T12:34:28.366812+00:00"
+counterpart_va = 0
+
+["GOLD.0x005e209b".binding_history.previous]
+size = 2
+
+["GOLD.0x005e209b".binding_history.replacement]
+file = "src/library_libc.h"
+symbol = "__rtonepop"
+name = "_rtonepop"
+kind = "LIBRARY"
 ["GOLD.0x005e209d"]
 size = 5
-updated_by = "fix-sizes"
-updated_at = "2026-11-21T08:37:46+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-22T12:34:28+00:00"
+file = "src/library_libc.h"
+symbol = "__rtonenpop"
+name = "_rtonenpop"
+kind = "LIBRARY"
 
+[["GOLD.0x005e209d".binding_history]]
+action = "rebind"
+reason = "msvc-6.0-sp5-pp_libc_stock.lib ..\\build\\intel\\st_obj\\87disp.obj section 1 symbol __rtonenpop at section offset 269: all 458 section bytes match at the native address after masking 16 relocations (only candidate in the linked archives)"
+changed_at = "2026-12-22T12:34:28.367040+00:00"
+counterpart_va = 0
+
+["GOLD.0x005e209d".binding_history.previous]
+size = 5
+
+["GOLD.0x005e209d".binding_history.replacement]
+file = "src/library_libc.h"
+symbol = "__rtonenpop"
+name = "_rtonenpop"
+kind = "LIBRARY"
 ["GOLD.0x005e20a2"]
 size = 43
 updated_by = "rehome"
@@ -965732,9 +965976,27 @@ kind = "LIBRARY"
 
 ["GOLD.0x005e20cd"]
 size = 2
-updated_by = "fix-sizes"
-updated_at = "2026-11-21T08:38:02+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-22T12:34:28+00:00"
+file = "src/library_libc.h"
+symbol = "__nosnan2"
+name = "_nosnan2"
+kind = "LIBRARY"
 
+[["GOLD.0x005e20cd".binding_history]]
+action = "rebind"
+reason = "msvc-6.0-sp5-pp_libc_stock.lib ..\\build\\intel\\st_obj\\87disp.obj section 1 symbol __nosnan2 at section offset 317: all 458 section bytes match at the native address after masking 16 relocations (chosen by the operands of identified library code, referenced under that name by ('87fmod.obj', 2))"
+changed_at = "2026-12-22T12:34:28.367259+00:00"
+counterpart_va = 0
+
+["GOLD.0x005e20cd".binding_history.previous]
+size = 2
+
+["GOLD.0x005e20cd".binding_history.replacement]
+file = "src/library_libc.h"
+symbol = "__nosnan2"
+name = "_nosnan2"
+kind = "LIBRARY"
 ["GOLD.0x005e20cf"]
 size = 40
 updated_by = "rehome"
@@ -965785,9 +966047,27 @@ kind = "LIBRARY"
 
 ["GOLD.0x005e2136"]
 size = 2
-updated_by = "fix-sizes"
-updated_at = "2026-11-21T08:38:25+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-22T12:34:28+00:00"
+file = "src/library_libc.h"
+symbol = "__rtindfpop"
+name = "_rtindfpop"
+kind = "LIBRARY"
 
+[["GOLD.0x005e2136".binding_history]]
+action = "rebind"
+reason = "msvc-6.0-sp5-pp_libc_stock.lib ..\\build\\intel\\st_obj\\87disp.obj section 1 symbol __rtindfpop at section offset 422: all 458 section bytes match at the native address after masking 16 relocations (chosen by the operands of identified library code, referenced under that name by ('87fmod.obj', 2))"
+changed_at = "2026-12-22T12:34:28.367484+00:00"
+counterpart_va = 0
+
+["GOLD.0x005e2136".binding_history.previous]
+size = 2
+
+["GOLD.0x005e2136".binding_history.replacement]
+file = "src/library_libc.h"
+symbol = "__rtindfpop"
+name = "_rtindfpop"
+kind = "LIBRARY"
 ["GOLD.0x005e2138"]
 size = 17
 updated_by = "rehome"
@@ -965814,9 +966094,27 @@ kind = "LIBRARY"
 
 ["GOLD.0x005e2153"]
 size = 7
-updated_by = "fix-sizes"
-updated_at = "2026-12-19T05:51:05+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-22T12:34:28+00:00"
+file = "src/library_libc.h"
+symbol = "__rtchsifneg"
+name = "_rtchsifneg"
+kind = "LIBRARY"
 
+[["GOLD.0x005e2153".binding_history]]
+action = "rebind"
+reason = "msvc-6.0-sp5-pp_libc_stock.lib ..\\build\\intel\\st_obj\\87disp.obj section 1 symbol __rtchsifneg at section offset 451: all 458 section bytes match at the native address after masking 16 relocations (only candidate in the linked archives)"
+changed_at = "2026-12-22T12:34:28.367712+00:00"
+counterpart_va = 0
+
+["GOLD.0x005e2153".binding_history.previous]
+size = 7
+
+["GOLD.0x005e2153".binding_history.replacement]
+file = "src/library_libc.h"
+symbol = "__rtchsifneg"
+name = "_rtchsifneg"
+kind = "LIBRARY"
 ["GOLD.0x005e273c"]
 size = 76
 updated_by = "rehome"
@@ -966155,9 +966453,27 @@ kind = "LIBRARY"
 
 ["GOLD.0x005e7771"]
 size = 5
-updated_by = "fix-sizes"
-updated_at = "2026-12-19T05:51:11+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-22T12:34:28+00:00"
+file = "src/library_libc.h"
+symbol = "__NLG_Dispatch"
+name = "_NLG_Dispatch"
+kind = "LIBRARY"
 
+[["GOLD.0x005e7771".binding_history]]
+action = "rebind"
+reason = "msvc-6.0-sp5-pp_libc_stock.lib build\\intel\\st_obj\\exsup.obj section 1 symbol __NLG_Dispatch at section offset 233: all 238 section bytes match at the native address after masking 24 relocations (only candidate in the linked archives)"
+changed_at = "2026-12-22T12:34:28.367934+00:00"
+counterpart_va = 0
+
+["GOLD.0x005e7771".binding_history.previous]
+size = 5
+
+["GOLD.0x005e7771".binding_history.replacement]
+file = "src/library_libc.h"
+symbol = "__NLG_Dispatch"
+name = "_NLG_Dispatch"
+kind = "LIBRARY"
 ["GOLDTL.0x005eac49"]
 size = 19
 updated_by = "rehome"
@@ -1071166,29 +1071482,11 @@ measured_at = "2026-12-12T00:57:36+00:00"
 ["GOLDDETL.0x005cb2e0"]
 size = 5
 updated_by = "rehome"
-updated_at = "2026-12-15T01:21:52+00:00"
-
-["GOLDDETL.0x005cb2e0".verification]
-source_hash = "f4b2cad08e1858d498b3deddda6969ecd7d1b7026c07237631266f916a51ebf4"
-reference_hash = "ec7d2aa54ab353ae3e298f2752ca2bce4eae1ebdb8c1ddeefde03cd044576859"
-reference_size = "5"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
-toolchain = "(default)"
-cflags = "/O2 /Gd"
-module = "GOLDDETL"
-va = "0x5cb2e0"
-context_hash = ""
-defines = "REBREW_GOLDDETL"
-input_hash = "cb05dd08666ab46339b31b260d84246ff344c65de4e5f8a3d55bee9b3c9ad301"
-aligned_pairs = 1
-target_instructions = 1
-candidate_instructions = 1
-hunks = 0
-similarity = 100.0
-writer = "verify"
-status = "RELOC"
-measured_at = "2026-12-12T00:57:41+00:00"
+updated_at = "2026-12-22T12:34:28+00:00"
+file = "src/library_mss32.h"
+symbol = "_MSS_cleanup"
+name = "MSS_cleanup"
+kind = "LIBRARY"
 
 [["GOLDDETL.0x005cb2e0".binding_history]]
 action = "retire"
@@ -1071229,6 +1071527,43 @@ measured_at = "2026-12-12T00:57:41+00:00"
 
 ["GOLDDETL.0x005cb2e0".binding_history.replacement]
 
+
+[["GOLDDETL.0x005cb2e0".binding_history]]
+action = "rebind"
+reason = "mss32.lib cleanup.obj section 4 symbol _MSS_cleanup at section offset 0: all 16 section bytes match at the native address after masking 4 relocations (chosen by the operands of identified library code, referenced under that name by ('cleanup.obj', 2))"
+changed_at = "2026-12-22T12:34:28.378994+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005cb2e0".binding_history.previous]
+size = 5
+
+["GOLDDETL.0x005cb2e0".binding_history.previous.verification]
+source_hash = "f4b2cad08e1858d498b3deddda6969ecd7d1b7026c07237631266f916a51ebf4"
+reference_hash = "ec7d2aa54ab353ae3e298f2752ca2bce4eae1ebdb8c1ddeefde03cd044576859"
+reference_size = "5"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLDDETL"
+va = "0x5cb2e0"
+context_hash = ""
+defines = "REBREW_GOLDDETL"
+input_hash = "cb05dd08666ab46339b31b260d84246ff344c65de4e5f8a3d55bee9b3c9ad301"
+aligned_pairs = 1
+target_instructions = 1
+candidate_instructions = 1
+hunks = 0
+similarity = 100.0
+writer = "verify"
+status = "RELOC"
+measured_at = "2026-12-12T00:57:41+00:00"
+
+["GOLDDETL.0x005cb2e0".binding_history.replacement]
+file = "src/library_mss32.h"
+symbol = "_MSS_cleanup"
+name = "MSS_cleanup"
+kind = "LIBRARY"
 ["GOLDDETL.0x004afc20"]
 file = "src/Develop/Units/Msx/msx_StartLocationTrack.c"
 name = "msx_StartLocationTrack"
@@ -1163322,9 +1163657,27 @@ kind = "LIBRARY"
 
 ["GOLDDETL.0x005e6ec5"]
 size = 5
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T22:45:08+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-22T12:34:28+00:00"
+file = "src/library_d3dx8.h"
+symbol = "??1CD3DXCodec_UYVY@@UAE@XZ"
+name = "_1CD3DXCodec_UYVY_UAE_XZ"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005e6ec5".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib obj\\i386\\cd3dxcodec.obj section 509 symbol ??1CD3DXCodec_UYVY@@UAE@XZ at section offset 0: all 5 section bytes match at the native address after masking 4 relocations (identical bodies folded by the linker, first section kept); identical COMDAT folding also places ??1CD3DXCodec_YUY2@@UAE@XZ here"
+changed_at = "2026-12-22T12:34:28.380316+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005e6ec5".binding_history.previous]
+size = 5
+
+["GOLDDETL.0x005e6ec5".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "??1CD3DXCodec_UYVY@@UAE@XZ"
+name = "_1CD3DXCodec_UYVY_UAE_XZ"
+kind = "LIBRARY"
 ["GOLDDETL.0x005edac2"]
 size = 316
 updated_by = "rehome"
@@ -1166047,9 +1166400,27 @@ name = ".text"
 
 ["GOLDDETL.0x005cf1e8"]
 size = 5
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:21:41+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-22T12:34:28+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?UnlockAttributeBuffer@?$GXTri3Mesh@I$0A@$0?0@@UAGJXZ"
+name = "UnlockAttributeBuffer_GXTri3Mesh_I_0A_0_0_UAGJXZ"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005cf1e8".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib obj\\i386\\createmesh.obj section 144 symbol ?UnlockAttributeBuffer@?$GXTri3Mesh@I$0A@$0?0@@UAGJXZ at section offset 0: all 5 section bytes match at the native address after masking 0 relocations (chosen by the operands of identified library code, referenced under that name by ('createmesh.obj', 128)); identical COMDAT folding also places ?UnlockAttributeBuffer@?$GXTri3Mesh@G$00$0PPPP@@@UAGJXZ here"
+changed_at = "2026-12-22T12:34:28.379573+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005cf1e8".binding_history.previous]
+size = 5
+
+["GOLDDETL.0x005cf1e8".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?UnlockAttributeBuffer@?$GXTri3Mesh@I$0A@$0?0@@UAGJXZ"
+name = "UnlockAttributeBuffer_GXTri3Mesh_I_0A_0_0_UAGJXZ"
+kind = "LIBRARY"
 ["GOLDDETL.0x005cf2c9"]
 size = 16
 updated_by = "match"
@@ -1166331,9 +1166702,27 @@ name = ".text"
 
 ["GOLDDETL.0x005cf496"]
 size = 3
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:24:02+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-22T12:34:28+00:00"
+file = "src/library_d3dx8.h"
+symbol = "??0D3DXCOLOR@@QAE@XZ"
+name = "_0D3DXCOLOR_QAE_XZ"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005cf496".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib obj\\i386\\createmesh.obj section 19 symbol ??0D3DXCOLOR@@QAE@XZ at section offset 0: all 3 section bytes match at the native address after masking 0 relocations (chosen by the operands of identified library code, referenced under that name by ('cd3dxblt.obj', 100) and ('cd3dxblt.obj', 105) and ('cd3dxblt.obj', 112)); identical COMDAT folding also places ??0?$NeighborInfo@G@@QAE@XZ, ??0?$NeighborInfo@I@@QAE@XZ, ??0SVertexHashEntry@@QAE@XZ here"
+changed_at = "2026-12-22T12:34:28.379844+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005cf496".binding_history.previous]
+size = 3
+
+["GOLDDETL.0x005cf496".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "??0D3DXCOLOR@@QAE@XZ"
+name = "_0D3DXCOLOR_QAE_XZ"
+kind = "LIBRARY"
 ["GOLDDETL.0x005d2171"]
 size = 294
 updated_by = "rehome"
@@ -1166806,10 +1167195,28 @@ name = "OnLostDevice_CD3DXRenderToSurface_UAGJXZ"
 kind = "LIBRARY"
 
 ["GOLDDETL.0x005db14d"]
-size = 8
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:30:04+00:00"
+size = 34
+updated_by = "rehome"
+updated_at = "2026-12-22T12:34:28+00:00"
+file = "src/library_d3dx8.h"
+symbol = "??1CD3DXRenderToSurface@@QAE@XZ"
+name = "_1CD3DXRenderToSurface_QAE_XZ"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005db14d".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib obj\\i386\\cd3dxrendertosurface.obj section 27 symbol ??1CD3DXRenderToSurface@@QAE@XZ at section offset 0: all 34 section bytes match at the native address after masking 8 relocations (chosen by the operands of identified library code, referenced under that name by ('d3dx8core.obj', 7))"
+changed_at = "2026-12-22T12:34:28.380083+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005db14d".binding_history.previous]
+size = 34
+
+["GOLDDETL.0x005db14d".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "??1CD3DXRenderToSurface@@QAE@XZ"
+name = "_1CD3DXRenderToSurface_QAE_XZ"
+kind = "LIBRARY"
 ["GOLDDETL.0x005db1b6"]
 size = 39
 updated_by = "rehome"
@@ -1167426,10 +1167833,28 @@ name = "_1CD3DXText_IAE_XZ"
 kind = "LIBRARY"
 
 ["GOLDDETL.0x005e79c7"]
-size = 3
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:39:42+00:00"
+size = 28
+updated_by = "rehome"
+updated_at = "2026-12-22T12:34:28+00:00"
+file = "src/library_d3dx8.h"
+symbol = "??_GCD3DXText@@IAEPAXI@Z"
+name = "GCD3DXText_IAEPAXI_Z"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005e79c7".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib obj\\i386\\cd3dxtext.obj section 10 symbol ??_GCD3DXText@@IAEPAXI@Z at section offset 0: all 28 section bytes match at the native address after masking 8 relocations (chosen by the operands of identified library code, referenced under that name by ('cd3dxtext.obj', 24) and ('cd3dxtext.obj', 31))"
+changed_at = "2026-12-22T12:34:28.380542+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005e79c7".binding_history.previous]
+size = 28
+
+["GOLDDETL.0x005e79c7".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "??_GCD3DXText@@IAEPAXI@Z"
+name = "GCD3DXText_IAEPAXI_Z"
+kind = "LIBRARY"
 ["GOLDDETL.0x005e9ae6"]
 size = 151
 updated_by = "rehome"
@@ -1167806,84 +1168231,372 @@ kind = "LIBRARY"
 
 ["GOLDDETL.0x005ee310"]
 size = 14
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:46:30+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-22T12:34:28+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?sse_D3DXVec3TransformNormal@@YGPAUD3DXVECTOR3@@PAU1@PBU1@PBUD3DXMATRIX@@@Z"
+name = "sse_D3DXVec3TransformNormal_YGPAUD3DXVECTOR3_PAU1_PBU1_PBUD3DXMATRIX_Z"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005ee310".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib objf\\i386\\d3dxmathsse.obj section 13 symbol ?sse_D3DXVec3TransformNormal@@YGPAUD3DXVECTOR3@@PAU1@PBU1@PBUD3DXMATRIX@@@Z at section offset 0: all 192 section bytes match at the native address after masking 0 relocations (chosen by the operands of identified library code, referenced under that name by ('ssefasttable.obj', 10)); identical COMDAT folding also places ?sse2_D3DXVec3TransformNormal@@YGPAUD3DXVECTOR3@@PAU1@PBU1@PBUD3DXMATRIX@@@Z here"
+changed_at = "2026-12-22T12:34:28.380768+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005ee310".binding_history.previous]
+size = 14
+
+["GOLDDETL.0x005ee310".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?sse_D3DXVec3TransformNormal@@YGPAUD3DXVECTOR3@@PAU1@PBU1@PBUD3DXMATRIX@@@Z"
+name = "sse_D3DXVec3TransformNormal_YGPAUD3DXVECTOR3_PAU1_PBU1_PBUD3DXMATRIX_Z"
+kind = "LIBRARY"
 ["GOLDDETL.0x005ee31e"]
 size = 178
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:46:30+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-22T12:34:28+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?sse_D3DXVec3TransformNormal$$1@@YGPAUD3DXVECTOR3@@PAU1@PBU1@PBUD3DXMATRIX@@@Z"
+name = "sse_D3DXVec3TransformNormal_1_YGPAUD3DXVECTOR3_PAU1_PBU1_PBUD3DXMATRIX_Z"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005ee31e".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib objf\\i386\\d3dxmathsse.obj section 13 symbol ?sse_D3DXVec3TransformNormal$$1@@YGPAUD3DXVECTOR3@@PAU1@PBU1@PBUD3DXMATRIX@@@Z at section offset 14: all 192 section bytes match at the native address after masking 0 relocations (the only candidate whose operands agree with identified library code)"
+changed_at = "2026-12-22T12:34:28.380995+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005ee31e".binding_history.previous]
+size = 178
+
+["GOLDDETL.0x005ee31e".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?sse_D3DXVec3TransformNormal$$1@@YGPAUD3DXVECTOR3@@PAU1@PBU1@PBUD3DXMATRIX@@@Z"
+name = "sse_D3DXVec3TransformNormal_1_YGPAUD3DXVECTOR3_PAU1_PBU1_PBUD3DXMATRIX_Z"
+kind = "LIBRARY"
 ["GOLDDETL.0x005ee3d0"]
 size = 14
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:46:30+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-22T12:34:28+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?sse_D3DXVec3Transform@@YGPAUD3DXVECTOR4@@PAU1@PBUD3DXVECTOR3@@PBUD3DXMATRIX@@@Z"
+name = "sse_D3DXVec3Transform_YGPAUD3DXVECTOR4_PAU1_PBUD3DXVECTOR3_PBUD3DXMATRIX_Z"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005ee3d0".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib objf\\i386\\d3dxmathsse.obj section 14 symbol ?sse_D3DXVec3Transform@@YGPAUD3DXVECTOR4@@PAU1@PBUD3DXVECTOR3@@PBUD3DXMATRIX@@@Z at section offset 0: all 192 section bytes match at the native address after masking 0 relocations (chosen by the operands of identified library code, referenced under that name by ('ssefasttable.obj', 10)); identical COMDAT folding also places ?sse2_D3DXVec3Transform@@YGPAUD3DXVECTOR4@@PAU1@PBUD3DXVECTOR3@@PBUD3DXMATRIX@@@Z here"
+changed_at = "2026-12-22T12:34:28.382155+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005ee3d0".binding_history.previous]
+size = 14
+
+["GOLDDETL.0x005ee3d0".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?sse_D3DXVec3Transform@@YGPAUD3DXVECTOR4@@PAU1@PBUD3DXVECTOR3@@PBUD3DXMATRIX@@@Z"
+name = "sse_D3DXVec3Transform_YGPAUD3DXVECTOR4_PAU1_PBUD3DXVECTOR3_PBUD3DXMATRIX_Z"
+kind = "LIBRARY"
 ["GOLDDETL.0x005ee3de"]
 size = 178
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:46:30+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-22T12:34:28+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?sse_D3DXVec3Transform$$1@@YGPAUD3DXVECTOR4@@PAU1@PBUD3DXVECTOR3@@PBUD3DXMATRIX@@@Z"
+name = "sse_D3DXVec3Transform_1_YGPAUD3DXVECTOR4_PAU1_PBUD3DXVECTOR3_PBUD3DXMATRIX_Z"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005ee3de".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib objf\\i386\\d3dxmathsse.obj section 14 symbol ?sse_D3DXVec3Transform$$1@@YGPAUD3DXVECTOR4@@PAU1@PBUD3DXVECTOR3@@PBUD3DXMATRIX@@@Z at section offset 14: all 192 section bytes match at the native address after masking 0 relocations (the only candidate whose operands agree with identified library code)"
+changed_at = "2026-12-22T12:34:28.382388+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005ee3de".binding_history.previous]
+size = 178
+
+["GOLDDETL.0x005ee3de".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?sse_D3DXVec3Transform$$1@@YGPAUD3DXVECTOR4@@PAU1@PBUD3DXVECTOR3@@PBUD3DXMATRIX@@@Z"
+name = "sse_D3DXVec3Transform_1_YGPAUD3DXVECTOR4_PAU1_PBUD3DXVECTOR3_PBUD3DXMATRIX_Z"
+kind = "LIBRARY"
 ["GOLDDETL.0x005ee490"]
 size = 14
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:46:30+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-22T12:34:28+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?sse_D3DXVec4Transform@@YGPAUD3DXVECTOR4@@PAU1@PBU1@PBUD3DXMATRIX@@@Z"
+name = "sse_D3DXVec4Transform_YGPAUD3DXVECTOR4_PAU1_PBU1_PBUD3DXMATRIX_Z"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005ee490".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib objf\\i386\\d3dxmathsse.obj section 16 symbol ?sse_D3DXVec4Transform@@YGPAUD3DXVECTOR4@@PAU1@PBU1@PBUD3DXMATRIX@@@Z at section offset 0: all 192 section bytes match at the native address after masking 0 relocations (chosen by the operands of identified library code, referenced under that name by ('ssefasttable.obj', 10)); identical COMDAT folding also places ?sse2_D3DXVec4Transform@@YGPAUD3DXVECTOR4@@PAU1@PBU1@PBUD3DXMATRIX@@@Z here"
+changed_at = "2026-12-22T12:34:28.382612+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005ee490".binding_history.previous]
+size = 14
+
+["GOLDDETL.0x005ee490".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?sse_D3DXVec4Transform@@YGPAUD3DXVECTOR4@@PAU1@PBU1@PBUD3DXMATRIX@@@Z"
+name = "sse_D3DXVec4Transform_YGPAUD3DXVECTOR4_PAU1_PBU1_PBUD3DXMATRIX_Z"
+kind = "LIBRARY"
 ["GOLDDETL.0x005ee49e"]
 size = 178
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:46:30+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-22T12:34:28+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?sse_D3DXVec4Transform$$1@@YGPAUD3DXVECTOR4@@PAU1@PBU1@PBUD3DXMATRIX@@@Z"
+name = "sse_D3DXVec4Transform_1_YGPAUD3DXVECTOR4_PAU1_PBU1_PBUD3DXMATRIX_Z"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005ee49e".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib objf\\i386\\d3dxmathsse.obj section 16 symbol ?sse_D3DXVec4Transform$$1@@YGPAUD3DXVECTOR4@@PAU1@PBU1@PBUD3DXMATRIX@@@Z at section offset 14: all 192 section bytes match at the native address after masking 0 relocations (the only candidate whose operands agree with identified library code)"
+changed_at = "2026-12-22T12:34:28.382839+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005ee49e".binding_history.previous]
+size = 178
+
+["GOLDDETL.0x005ee49e".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?sse_D3DXVec4Transform$$1@@YGPAUD3DXVECTOR4@@PAU1@PBU1@PBUD3DXMATRIX@@@Z"
+name = "sse_D3DXVec4Transform_1_YGPAUD3DXVECTOR4_PAU1_PBU1_PBUD3DXMATRIX_Z"
+kind = "LIBRARY"
 ["GOLDDETL.0x005ee550"]
 size = 14
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:46:30+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-22T12:34:28+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?sse_D3DXMatrixMultiply@@YGPAUD3DXMATRIX@@PAU1@PBU1@1@Z"
+name = "sse_D3DXMatrixMultiply_YGPAUD3DXMATRIX_PAU1_PBU1_1_Z"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005ee550".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib objf\\i386\\d3dxmathsse.obj section 17 symbol ?sse_D3DXMatrixMultiply@@YGPAUD3DXMATRIX@@PAU1@PBU1@1@Z at section offset 0: all 336 section bytes match at the native address after masking 0 relocations (chosen by the operands of identified library code, referenced under that name by ('ssefasttable.obj', 10)); identical COMDAT folding also places ?sse2_D3DXMatrixMultiply@@YGPAUD3DXMATRIX@@PAU1@PBU1@1@Z here"
+changed_at = "2026-12-22T12:34:28.383061+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005ee550".binding_history.previous]
+size = 14
+
+["GOLDDETL.0x005ee550".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?sse_D3DXMatrixMultiply@@YGPAUD3DXMATRIX@@PAU1@PBU1@1@Z"
+name = "sse_D3DXMatrixMultiply_YGPAUD3DXMATRIX_PAU1_PBU1_1_Z"
+kind = "LIBRARY"
 ["GOLDDETL.0x005ee55e"]
 size = 322
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:46:30+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-22T12:34:28+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?sse_D3DXMatrixMultiply$$1@@YGPAUD3DXMATRIX@@PAU1@PBU1@1@Z"
+name = "sse_D3DXMatrixMultiply_1_YGPAUD3DXMATRIX_PAU1_PBU1_1_Z"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005ee55e".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib objf\\i386\\d3dxmathsse.obj section 17 symbol ?sse_D3DXMatrixMultiply$$1@@YGPAUD3DXMATRIX@@PAU1@PBU1@1@Z at section offset 14: all 336 section bytes match at the native address after masking 0 relocations (the only candidate whose operands agree with identified library code)"
+changed_at = "2026-12-22T12:34:28.383284+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005ee55e".binding_history.previous]
+size = 322
+
+["GOLDDETL.0x005ee55e".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?sse_D3DXMatrixMultiply$$1@@YGPAUD3DXMATRIX@@PAU1@PBU1@1@Z"
+name = "sse_D3DXMatrixMultiply_1_YGPAUD3DXMATRIX_PAU1_PBU1_1_Z"
+kind = "LIBRARY"
 ["GOLDDETL.0x005ee6a0"]
 size = 14
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:46:30+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-22T12:34:28+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?sse_D3DXVec3Normalize@@YGPAUD3DXVECTOR3@@PAU1@PBU1@@Z"
+name = "sse_D3DXVec3Normalize_YGPAUD3DXVECTOR3_PAU1_PBU1_Z"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005ee6a0".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib objf\\i386\\d3dxmathsse.obj section 18 symbol ?sse_D3DXVec3Normalize@@YGPAUD3DXVECTOR3@@PAU1@PBU1@@Z at section offset 0: all 208 section bytes match at the native address after masking 12 relocations (chosen by the operands of identified library code, referenced under that name by ('ssefasttable.obj', 10))"
+changed_at = "2026-12-22T12:34:28.383505+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005ee6a0".binding_history.previous]
+size = 14
+
+["GOLDDETL.0x005ee6a0".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?sse_D3DXVec3Normalize@@YGPAUD3DXVECTOR3@@PAU1@PBU1@@Z"
+name = "sse_D3DXVec3Normalize_YGPAUD3DXVECTOR3_PAU1_PBU1_Z"
+kind = "LIBRARY"
 ["GOLDDETL.0x005ee6ae"]
 size = 194
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:46:30+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-22T12:34:28+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?sse_D3DXVec3Normalize$$1@@YGPAUD3DXVECTOR3@@PAU1@PBU1@@Z"
+name = "sse_D3DXVec3Normalize_1_YGPAUD3DXVECTOR3_PAU1_PBU1_Z"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005ee6ae".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib objf\\i386\\d3dxmathsse.obj section 18 symbol ?sse_D3DXVec3Normalize$$1@@YGPAUD3DXVECTOR3@@PAU1@PBU1@@Z at section offset 14: all 208 section bytes match at the native address after masking 12 relocations (the only candidate whose operands agree with identified library code)"
+changed_at = "2026-12-22T12:34:28.383731+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005ee6ae".binding_history.previous]
+size = 194
+
+["GOLDDETL.0x005ee6ae".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?sse_D3DXVec3Normalize$$1@@YGPAUD3DXVECTOR3@@PAU1@PBU1@@Z"
+name = "sse_D3DXVec3Normalize_1_YGPAUD3DXVECTOR3_PAU1_PBU1_Z"
+kind = "LIBRARY"
 ["GOLDDETL.0x005ee770"]
 size = 14
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:46:30+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-22T12:34:28+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?sse_D3DXPlaneNormalize@@YGPAUD3DXPLANE@@PAU1@PBU1@@Z"
+name = "sse_D3DXPlaneNormalize_YGPAUD3DXPLANE_PAU1_PBU1_Z"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005ee770".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib objf\\i386\\d3dxmathsse.obj section 19 symbol ?sse_D3DXPlaneNormalize@@YGPAUD3DXPLANE@@PAU1@PBU1@@Z at section offset 0: all 224 section bytes match at the native address after masking 12 relocations (chosen by the operands of identified library code, referenced under that name by ('ssefasttable.obj', 10))"
+changed_at = "2026-12-22T12:34:28.383947+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005ee770".binding_history.previous]
+size = 14
+
+["GOLDDETL.0x005ee770".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?sse_D3DXPlaneNormalize@@YGPAUD3DXPLANE@@PAU1@PBU1@@Z"
+name = "sse_D3DXPlaneNormalize_YGPAUD3DXPLANE_PAU1_PBU1_Z"
+kind = "LIBRARY"
 ["GOLDDETL.0x005ee77e"]
 size = 210
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:46:30+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-22T12:34:28+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?sse_D3DXPlaneNormalize$$1@@YGPAUD3DXPLANE@@PAU1@PBU1@@Z"
+name = "sse_D3DXPlaneNormalize_1_YGPAUD3DXPLANE_PAU1_PBU1_Z"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005ee77e".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib objf\\i386\\d3dxmathsse.obj section 19 symbol ?sse_D3DXPlaneNormalize$$1@@YGPAUD3DXPLANE@@PAU1@PBU1@@Z at section offset 14: all 224 section bytes match at the native address after masking 12 relocations (the only candidate whose operands agree with identified library code)"
+changed_at = "2026-12-22T12:34:28.384173+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005ee77e".binding_history.previous]
+size = 210
+
+["GOLDDETL.0x005ee77e".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?sse_D3DXPlaneNormalize$$1@@YGPAUD3DXPLANE@@PAU1@PBU1@@Z"
+name = "sse_D3DXPlaneNormalize_1_YGPAUD3DXPLANE_PAU1_PBU1_Z"
+kind = "LIBRARY"
 ["GOLDDETL.0x005ee850"]
 size = 14
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:46:30+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-22T12:34:28+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?sse_D3DXMatrixMultiplyTranspose@@YGPAUD3DXMATRIX@@PAU1@PBU1@1@Z"
+name = "sse_D3DXMatrixMultiplyTranspose_YGPAUD3DXMATRIX_PAU1_PBU1_1_Z"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005ee850".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib objf\\i386\\d3dxmathsse.obj section 22 symbol ?sse_D3DXMatrixMultiplyTranspose@@YGPAUD3DXMATRIX@@PAU1@PBU1@1@Z at section offset 0: all 352 section bytes match at the native address after masking 0 relocations (chosen by the operands of identified library code, referenced under that name by ('ssefasttable.obj', 10)); identical COMDAT folding also places ?sse2_D3DXMatrixMultiplyTranspose@@YGPAUD3DXMATRIX@@PAU1@PBU1@1@Z here"
+changed_at = "2026-12-22T12:34:28.384389+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005ee850".binding_history.previous]
+size = 14
+
+["GOLDDETL.0x005ee850".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?sse_D3DXMatrixMultiplyTranspose@@YGPAUD3DXMATRIX@@PAU1@PBU1@1@Z"
+name = "sse_D3DXMatrixMultiplyTranspose_YGPAUD3DXMATRIX_PAU1_PBU1_1_Z"
+kind = "LIBRARY"
 ["GOLDDETL.0x005ee85e"]
 size = 338
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:46:30+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-22T12:34:28+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?sse_D3DXMatrixMultiplyTranspose$$1@@YGPAUD3DXMATRIX@@PAU1@PBU1@1@Z"
+name = "sse_D3DXMatrixMultiplyTranspose_1_YGPAUD3DXMATRIX_PAU1_PBU1_1_Z"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005ee85e".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib objf\\i386\\d3dxmathsse.obj section 22 symbol ?sse_D3DXMatrixMultiplyTranspose$$1@@YGPAUD3DXMATRIX@@PAU1@PBU1@1@Z at section offset 14: all 352 section bytes match at the native address after masking 0 relocations (the only candidate whose operands agree with identified library code)"
+changed_at = "2026-12-22T12:34:28.384613+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005ee85e".binding_history.previous]
+size = 338
+
+["GOLDDETL.0x005ee85e".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?sse_D3DXMatrixMultiplyTranspose$$1@@YGPAUD3DXMATRIX@@PAU1@PBU1@1@Z"
+name = "sse_D3DXMatrixMultiplyTranspose_1_YGPAUD3DXMATRIX_PAU1_PBU1_1_Z"
+kind = "LIBRARY"
 ["GOLDDETL.0x005ee9b0"]
 size = 14
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:46:30+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-22T12:34:28+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?sse_D3DXVec4Cross@@YGPAUD3DXVECTOR4@@PAU1@PBU1@11@Z"
+name = "sse_D3DXVec4Cross_YGPAUD3DXVECTOR4_PAU1_PBU1_11_Z"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005ee9b0".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib objf\\i386\\d3dxmathsse.obj section 23 symbol ?sse_D3DXVec4Cross@@YGPAUD3DXVECTOR4@@PAU1@PBU1@11@Z at section offset 0: all 176 section bytes match at the native address after masking 4 relocations (chosen by the operands of identified library code, referenced under that name by ('ssefasttable.obj', 10))"
+changed_at = "2026-12-22T12:34:28.481241+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005ee9b0".binding_history.previous]
+size = 14
+
+["GOLDDETL.0x005ee9b0".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?sse_D3DXVec4Cross@@YGPAUD3DXVECTOR4@@PAU1@PBU1@11@Z"
+name = "sse_D3DXVec4Cross_YGPAUD3DXVECTOR4_PAU1_PBU1_11_Z"
+kind = "LIBRARY"
 ["GOLDDETL.0x005ee9be"]
 size = 162
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:46:30+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-22T12:34:28+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?sse_D3DXVec4Cross$$1@@YGPAUD3DXVECTOR4@@PAU1@PBU1@11@Z"
+name = "sse_D3DXVec4Cross_1_YGPAUD3DXVECTOR4_PAU1_PBU1_11_Z"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005ee9be".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib objf\\i386\\d3dxmathsse.obj section 23 symbol ?sse_D3DXVec4Cross$$1@@YGPAUD3DXVECTOR4@@PAU1@PBU1@11@Z at section offset 14: all 176 section bytes match at the native address after masking 4 relocations (the only candidate whose operands agree with identified library code)"
+changed_at = "2026-12-22T12:34:28.481503+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005ee9be".binding_history.previous]
+size = 162
+
+["GOLDDETL.0x005ee9be".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?sse_D3DXVec4Cross$$1@@YGPAUD3DXVECTOR4@@PAU1@PBU1@11@Z"
+name = "sse_D3DXVec4Cross_1_YGPAUD3DXVECTOR4_PAU1_PBU1_11_Z"
+kind = "LIBRARY"
 ["GOLDDETL.0x005ef000"]
 size = 192
 updated_by = "rehome"
@@ -1167910,34 +1168623,142 @@ kind = "LIBRARY"
 
 ["GOLDDETL.0x005ef0c0"]
 size = 14
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:48:06+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-22T12:34:28+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?sse_D3DXPlaneFromPoints@@YGPAUD3DXPLANE@@PAU1@PBUD3DXVECTOR3@@11@Z"
+name = "sse_D3DXPlaneFromPoints_YGPAUD3DXPLANE_PAU1_PBUD3DXVECTOR3_11_Z"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005ef0c0".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib objf\\i386\\d3dxmathsse.obj section 39 symbol ?sse_D3DXPlaneFromPoints@@YGPAUD3DXPLANE@@PAU1@PBUD3DXVECTOR3@@11@Z at section offset 0: all 240 section bytes match at the native address after masking 12 relocations (chosen by the operands of identified library code, referenced under that name by ('ssefasttable.obj', 10))"
+changed_at = "2026-12-22T12:34:28.481745+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005ef0c0".binding_history.previous]
+size = 14
+
+["GOLDDETL.0x005ef0c0".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?sse_D3DXPlaneFromPoints@@YGPAUD3DXPLANE@@PAU1@PBUD3DXVECTOR3@@11@Z"
+name = "sse_D3DXPlaneFromPoints_YGPAUD3DXPLANE_PAU1_PBUD3DXVECTOR3_11_Z"
+kind = "LIBRARY"
 ["GOLDDETL.0x005ef0ce"]
 size = 226
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:48:06+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-22T12:34:28+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?sse_D3DXPlaneFromPoints$$1@@YGPAUD3DXPLANE@@PAU1@PBUD3DXVECTOR3@@11@Z"
+name = "sse_D3DXPlaneFromPoints_1_YGPAUD3DXPLANE_PAU1_PBUD3DXVECTOR3_11_Z"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005ef0ce".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib objf\\i386\\d3dxmathsse.obj section 39 symbol ?sse_D3DXPlaneFromPoints$$1@@YGPAUD3DXPLANE@@PAU1@PBUD3DXVECTOR3@@11@Z at section offset 14: all 240 section bytes match at the native address after masking 12 relocations (the only candidate whose operands agree with identified library code)"
+changed_at = "2026-12-22T12:34:28.481976+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005ef0ce".binding_history.previous]
+size = 226
+
+["GOLDDETL.0x005ef0ce".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?sse_D3DXPlaneFromPoints$$1@@YGPAUD3DXPLANE@@PAU1@PBUD3DXVECTOR3@@11@Z"
+name = "sse_D3DXPlaneFromPoints_1_YGPAUD3DXPLANE_PAU1_PBUD3DXVECTOR3_11_Z"
+kind = "LIBRARY"
 ["GOLDDETL.0x005ef1b0"]
 size = 14
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:48:06+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-22T12:34:28+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?sse_D3DXMatrixShadow@@YGPAU_D3DMATRIX@@PAU1@PBUD3DXVECTOR4@@PBUD3DXPLANE@@@Z"
+name = "sse_D3DXMatrixShadow_YGPAU_D3DMATRIX_PAU1_PBUD3DXVECTOR4_PBUD3DXPLANE_Z"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005ef1b0".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib objf\\i386\\d3dxmathsse.obj section 40 symbol ?sse_D3DXMatrixShadow@@YGPAU_D3DMATRIX@@PAU1@PBUD3DXVECTOR4@@PBUD3DXPLANE@@@Z at section offset 0: all 400 section bytes match at the native address after masking 56 relocations (chosen by the operands of identified library code, referenced under that name by ('ssefasttable.obj', 10))"
+changed_at = "2026-12-22T12:34:28.482205+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005ef1b0".binding_history.previous]
+size = 14
+
+["GOLDDETL.0x005ef1b0".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?sse_D3DXMatrixShadow@@YGPAU_D3DMATRIX@@PAU1@PBUD3DXVECTOR4@@PBUD3DXPLANE@@@Z"
+name = "sse_D3DXMatrixShadow_YGPAU_D3DMATRIX_PAU1_PBUD3DXVECTOR4_PBUD3DXPLANE_Z"
+kind = "LIBRARY"
 ["GOLDDETL.0x005ef1be"]
 size = 386
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:48:06+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-22T12:34:28+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?sse_D3DXMatrixShadow$$1@@YGPAU_D3DMATRIX@@PAU1@PBUD3DXVECTOR4@@PBUD3DXPLANE@@@Z"
+name = "sse_D3DXMatrixShadow_1_YGPAU_D3DMATRIX_PAU1_PBUD3DXVECTOR4_PBUD3DXPLANE_Z"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005ef1be".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib objf\\i386\\d3dxmathsse.obj section 40 symbol ?sse_D3DXMatrixShadow$$1@@YGPAU_D3DMATRIX@@PAU1@PBUD3DXVECTOR4@@PBUD3DXPLANE@@@Z at section offset 14: all 400 section bytes match at the native address after masking 56 relocations (the only candidate whose operands agree with identified library code)"
+changed_at = "2026-12-22T12:34:28.482429+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005ef1be".binding_history.previous]
+size = 386
+
+["GOLDDETL.0x005ef1be".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?sse_D3DXMatrixShadow$$1@@YGPAU_D3DMATRIX@@PAU1@PBUD3DXVECTOR4@@PBUD3DXPLANE@@@Z"
+name = "sse_D3DXMatrixShadow_1_YGPAU_D3DMATRIX_PAU1_PBUD3DXVECTOR4_PBUD3DXPLANE_Z"
+kind = "LIBRARY"
 ["GOLDDETL.0x005ef340"]
 size = 14
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:48:06+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-22T12:34:28+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?sse_D3DXMatrixReflect@@YGPAUD3DXMATRIX@@PAU1@PBUD3DXPLANE@@@Z"
+name = "sse_D3DXMatrixReflect_YGPAUD3DXMATRIX_PAU1_PBUD3DXPLANE_Z"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005ef340".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib objf\\i386\\d3dxmathsse.obj section 41 symbol ?sse_D3DXMatrixReflect@@YGPAUD3DXMATRIX@@PAU1@PBUD3DXPLANE@@@Z at section offset 0: all 224 section bytes match at the native address after masking 32 relocations (chosen by the operands of identified library code, referenced under that name by ('ssefasttable.obj', 10))"
+changed_at = "2026-12-22T12:34:28.482656+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005ef340".binding_history.previous]
+size = 14
+
+["GOLDDETL.0x005ef340".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?sse_D3DXMatrixReflect@@YGPAUD3DXMATRIX@@PAU1@PBUD3DXPLANE@@@Z"
+name = "sse_D3DXMatrixReflect_YGPAUD3DXMATRIX_PAU1_PBUD3DXPLANE_Z"
+kind = "LIBRARY"
 ["GOLDDETL.0x005ef34e"]
 size = 210
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:48:06+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-22T12:34:28+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?sse_D3DXMatrixReflect$$1@@YGPAUD3DXMATRIX@@PAU1@PBUD3DXPLANE@@@Z"
+name = "sse_D3DXMatrixReflect_1_YGPAUD3DXMATRIX_PAU1_PBUD3DXPLANE_Z"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005ef34e".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib objf\\i386\\d3dxmathsse.obj section 41 symbol ?sse_D3DXMatrixReflect$$1@@YGPAUD3DXMATRIX@@PAU1@PBUD3DXPLANE@@@Z at section offset 14: all 224 section bytes match at the native address after masking 32 relocations (the only candidate whose operands agree with identified library code)"
+changed_at = "2026-12-22T12:34:28.482883+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005ef34e".binding_history.previous]
+size = 210
+
+["GOLDDETL.0x005ef34e".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?sse_D3DXMatrixReflect$$1@@YGPAUD3DXMATRIX@@PAU1@PBUD3DXPLANE@@@Z"
+name = "sse_D3DXMatrixReflect_1_YGPAUD3DXMATRIX_PAU1_PBUD3DXPLANE_Z"
+kind = "LIBRARY"
 ["GOLDDETL.0x005ef4b0"]
 size = 160
 updated_by = "rehome"
@@ -1167964,14 +1168785,50 @@ kind = "LIBRARY"
 
 ["GOLDDETL.0x005ef550"]
 size = 14
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:49:03+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-22T12:34:28+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?sse_D3DXQuaternionInverse@@YGPAUD3DXQUATERNION@@PAU1@PBU1@@Z"
+name = "sse_D3DXQuaternionInverse_YGPAUD3DXQUATERNION_PAU1_PBU1_Z"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005ef550".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib objf\\i386\\d3dxquatsse.obj section 12 symbol ?sse_D3DXQuaternionInverse@@YGPAUD3DXQUATERNION@@PAU1@PBU1@@Z at section offset 0: all 112 section bytes match at the native address after masking 4 relocations (chosen by the operands of identified library code, referenced under that name by ('ssefasttable.obj', 10))"
+changed_at = "2026-12-22T12:34:28.483099+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005ef550".binding_history.previous]
+size = 14
+
+["GOLDDETL.0x005ef550".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?sse_D3DXQuaternionInverse@@YGPAUD3DXQUATERNION@@PAU1@PBU1@@Z"
+name = "sse_D3DXQuaternionInverse_YGPAUD3DXQUATERNION_PAU1_PBU1_Z"
+kind = "LIBRARY"
 ["GOLDDETL.0x005ef55e"]
 size = 98
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:49:03+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-22T12:34:28+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?sse_D3DXQuaternionInverse$$1@@YGPAUD3DXQUATERNION@@PAU1@PBU1@@Z"
+name = "sse_D3DXQuaternionInverse_1_YGPAUD3DXQUATERNION_PAU1_PBU1_Z"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005ef55e".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib objf\\i386\\d3dxquatsse.obj section 12 symbol ?sse_D3DXQuaternionInverse$$1@@YGPAUD3DXQUATERNION@@PAU1@PBU1@@Z at section offset 14: all 112 section bytes match at the native address after masking 4 relocations (candidates with equal bytes excluded by the section order of the object)"
+changed_at = "2026-12-22T12:34:28.483336+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005ef55e".binding_history.previous]
+size = 98
+
+["GOLDDETL.0x005ef55e".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?sse_D3DXQuaternionInverse$$1@@YGPAUD3DXQUATERNION@@PAU1@PBU1@@Z"
+name = "sse_D3DXQuaternionInverse_1_YGPAUD3DXQUATERNION_PAU1_PBU1_Z"
+kind = "LIBRARY"
 ["GOLDDETL.0x005ef5c0"]
 size = 288
 updated_by = "rehome"
@@ -1167998,24 +1168855,96 @@ kind = "LIBRARY"
 
 ["GOLDDETL.0x005ef6e0"]
 size = 14
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:49:03+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-22T12:34:28+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?sse2_D3DXQuaternionRotationYawPitchRoll@@YGPAUD3DXQUATERNION@@PAU1@MMM@Z"
+name = "sse2_D3DXQuaternionRotationYawPitchRoll_YGPAUD3DXQUATERNION_PAU1_MMM_Z"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005ef6e0".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib objf\\i386\\d3dxquatsse2.obj section 13 symbol ?sse2_D3DXQuaternionRotationYawPitchRoll@@YGPAUD3DXQUATERNION@@PAU1@MMM@Z at section offset 0: all 208 section bytes match at the native address after masking 16 relocations (the only candidate whose operands agree with identified library code); identical COMDAT folding also places ?sse_D3DXQuaternionRotationYawPitchRoll@@YGPAUD3DXQUATERNION@@PAU1@MMM@Z here"
+changed_at = "2026-12-22T12:34:28.483639+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005ef6e0".binding_history.previous]
+size = 14
+
+["GOLDDETL.0x005ef6e0".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?sse2_D3DXQuaternionRotationYawPitchRoll@@YGPAUD3DXQUATERNION@@PAU1@MMM@Z"
+name = "sse2_D3DXQuaternionRotationYawPitchRoll_YGPAUD3DXQUATERNION_PAU1_MMM_Z"
+kind = "LIBRARY"
 ["GOLDDETL.0x005ef6ee"]
 size = 194
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:49:03+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-22T12:34:28+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?sse2_D3DXQuaternionRotationYawPitchRoll$$1@@YGPAUD3DXQUATERNION@@PAU1@MMM@Z"
+name = "sse2_D3DXQuaternionRotationYawPitchRoll_1_YGPAUD3DXQUATERNION_PAU1_MMM_Z"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005ef6ee".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib objf\\i386\\d3dxquatsse2.obj section 13 symbol ?sse2_D3DXQuaternionRotationYawPitchRoll$$1@@YGPAUD3DXQUATERNION@@PAU1@MMM@Z at section offset 14: all 208 section bytes match at the native address after masking 16 relocations (the only candidate whose operands agree with identified library code)"
+changed_at = "2026-12-22T12:34:28.483869+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005ef6ee".binding_history.previous]
+size = 194
+
+["GOLDDETL.0x005ef6ee".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?sse2_D3DXQuaternionRotationYawPitchRoll$$1@@YGPAUD3DXQUATERNION@@PAU1@MMM@Z"
+name = "sse2_D3DXQuaternionRotationYawPitchRoll_1_YGPAUD3DXQUATERNION_PAU1_MMM_Z"
+kind = "LIBRARY"
 ["GOLDDETL.0x005ef7b0"]
 size = 14
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:49:03+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-22T12:34:28+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?sse_D3DXVec3TransformCoord@@YGPAUD3DXVECTOR3@@PAU1@PBU1@PBUD3DXMATRIX@@@Z"
+name = "sse_D3DXVec3TransformCoord_YGPAUD3DXVECTOR3_PAU1_PBU1_PBUD3DXMATRIX_Z"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005ef7b0".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib objf\\i386\\d3dxmathsse.obj section 15 symbol ?sse_D3DXVec3TransformCoord@@YGPAUD3DXVECTOR3@@PAU1@PBU1@PBUD3DXMATRIX@@@Z at section offset 0: all 256 section bytes match at the native address after masking 0 relocations (chosen by the operands of identified library code, referenced under that name by ('ssefasttable.obj', 10)); identical COMDAT folding also places ?sse2_D3DXVec3TransformCoord@@YGPAUD3DXVECTOR3@@PAU1@PBU1@PBUD3DXMATRIX@@@Z here"
+changed_at = "2026-12-22T12:34:28.484088+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005ef7b0".binding_history.previous]
+size = 14
+
+["GOLDDETL.0x005ef7b0".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?sse_D3DXVec3TransformCoord@@YGPAUD3DXVECTOR3@@PAU1@PBU1@PBUD3DXMATRIX@@@Z"
+name = "sse_D3DXVec3TransformCoord_YGPAUD3DXVECTOR3_PAU1_PBU1_PBUD3DXMATRIX_Z"
+kind = "LIBRARY"
 ["GOLDDETL.0x005ef7be"]
 size = 242
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:49:03+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-22T12:34:28+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?sse_D3DXVec3TransformCoord$$1@@YGPAUD3DXVECTOR3@@PAU1@PBU1@PBUD3DXMATRIX@@@Z"
+name = "sse_D3DXVec3TransformCoord_1_YGPAUD3DXVECTOR3_PAU1_PBU1_PBUD3DXMATRIX_Z"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005ef7be".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib objf\\i386\\d3dxmathsse.obj section 15 symbol ?sse_D3DXVec3TransformCoord$$1@@YGPAUD3DXVECTOR3@@PAU1@PBU1@PBUD3DXMATRIX@@@Z at section offset 14: all 256 section bytes match at the native address after masking 0 relocations (candidates with equal bytes excluded by the section order of the object)"
+changed_at = "2026-12-22T12:34:28.484307+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005ef7be".binding_history.previous]
+size = 242
+
+["GOLDDETL.0x005ef7be".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?sse_D3DXVec3TransformCoord$$1@@YGPAUD3DXVECTOR3@@PAU1@PBU1@PBUD3DXMATRIX@@@Z"
+name = "sse_D3DXVec3TransformCoord_1_YGPAUD3DXVECTOR3_PAU1_PBU1_PBUD3DXMATRIX_Z"
+kind = "LIBRARY"
 ["GOLDDETL.0x005ef8b0"]
 size = 446
 updated_by = "match"
@@ -1168063,9 +1168992,27 @@ name = ".text"
 
 ["GOLDDETL.0x005efa6e"]
 size = 690
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:49:03+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-22T12:34:28+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?sse_D3DXMatrixInverse$$1@@YGPAUD3DXMATRIX@@PAU1@PAMPBU1@@Z"
+name = "sse_D3DXMatrixInverse_1_YGPAUD3DXMATRIX_PAU1_PAMPBU1_Z"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005efa6e".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib objf\\i386\\d3dxmathsse.obj section 21 symbol ?sse_D3DXMatrixInverse$$1@@YGPAUD3DXMATRIX@@PAU1@PAMPBU1@@Z at section offset 14: all 704 section bytes match at the native address after masking 0 relocations (identical bodies folded by the linker, first section kept); identical COMDAT folding also places ?sse2_D3DXMatrixInverse$$1@@YGPAUD3DXMATRIX@@PAU1@PAMPBU1@@Z here"
+changed_at = "2026-12-22T12:34:28.484528+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005efa6e".binding_history.previous]
+size = 690
+
+["GOLDDETL.0x005efa6e".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?sse_D3DXMatrixInverse$$1@@YGPAUD3DXMATRIX@@PAU1@PAMPBU1@@Z"
+name = "sse_D3DXMatrixInverse_1_YGPAUD3DXMATRIX_PAU1_PAMPBU1_Z"
+kind = "LIBRARY"
 ["GOLDDETL.0x005efd20"]
 size = 190
 updated_by = "match"
@@ -1168106,29 +1169053,119 @@ name = ".text"
 
 ["GOLDDETL.0x005efdde"]
 size = 114
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:49:03+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-22T12:34:28+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?sse2_D3DXMatrixRotationX$$1@@YGPAUD3DXMATRIX@@PAU1@M@Z"
+name = "sse2_D3DXMatrixRotationX_1_YGPAUD3DXMATRIX_PAU1_M_Z"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005efdde".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib objf\\i386\\d3dxmathsse2.obj section 21 symbol ?sse2_D3DXMatrixRotationX$$1@@YGPAUD3DXMATRIX@@PAU1@M@Z at section offset 14: all 128 section bytes match at the native address after masking 16 relocations (candidates with equal bytes excluded by the section order of the object)"
+changed_at = "2026-12-22T12:34:28.484752+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005efdde".binding_history.previous]
+size = 114
+
+["GOLDDETL.0x005efdde".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?sse2_D3DXMatrixRotationX$$1@@YGPAUD3DXMATRIX@@PAU1@M@Z"
+name = "sse2_D3DXMatrixRotationX_1_YGPAUD3DXMATRIX_PAU1_M_Z"
+kind = "LIBRARY"
 ["GOLDDETL.0x005efe50"]
 size = 14
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:49:03+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-22T12:34:28+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?sse2_D3DXMatrixRotationY@@YGPAUD3DXMATRIX@@PAU1@M@Z"
+name = "sse2_D3DXMatrixRotationY_YGPAUD3DXMATRIX_PAU1_M_Z"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005efe50".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib objf\\i386\\d3dxmathsse2.obj section 22 symbol ?sse2_D3DXMatrixRotationY@@YGPAUD3DXMATRIX@@PAU1@M@Z at section offset 0: all 144 section bytes match at the native address after masking 20 relocations (chosen by the operands of identified library code, referenced under that name by ('ssefasttable2.obj', 10))"
+changed_at = "2026-12-22T12:34:28.484972+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005efe50".binding_history.previous]
+size = 14
+
+["GOLDDETL.0x005efe50".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?sse2_D3DXMatrixRotationY@@YGPAUD3DXMATRIX@@PAU1@M@Z"
+name = "sse2_D3DXMatrixRotationY_YGPAUD3DXMATRIX_PAU1_M_Z"
+kind = "LIBRARY"
 ["GOLDDETL.0x005efe5e"]
 size = 130
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:49:03+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-22T12:34:28+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?sse2_D3DXMatrixRotationY$$1@@YGPAUD3DXMATRIX@@PAU1@M@Z"
+name = "sse2_D3DXMatrixRotationY_1_YGPAUD3DXMATRIX_PAU1_M_Z"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005efe5e".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib objf\\i386\\d3dxmathsse2.obj section 22 symbol ?sse2_D3DXMatrixRotationY$$1@@YGPAUD3DXMATRIX@@PAU1@M@Z at section offset 14: all 144 section bytes match at the native address after masking 20 relocations (candidates with equal bytes excluded by the section order of the object)"
+changed_at = "2026-12-22T12:34:28.485193+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005efe5e".binding_history.previous]
+size = 130
+
+["GOLDDETL.0x005efe5e".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?sse2_D3DXMatrixRotationY$$1@@YGPAUD3DXMATRIX@@PAU1@M@Z"
+name = "sse2_D3DXMatrixRotationY_1_YGPAUD3DXMATRIX_PAU1_M_Z"
+kind = "LIBRARY"
 ["GOLDDETL.0x005efee0"]
 size = 14
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:49:03+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-22T12:34:28+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?sse_D3DXMatrixDeterminant@@YGMPBUD3DXMATRIX@@@Z"
+name = "sse_D3DXMatrixDeterminant_YGMPBUD3DXMATRIX_Z"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005efee0".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib objf\\i386\\d3dxmathsse.obj section 38 symbol ?sse_D3DXMatrixDeterminant@@YGMPBUD3DXMATRIX@@@Z at section offset 0: all 208 section bytes match at the native address after masking 0 relocations (chosen by the operands of identified library code, referenced under that name by ('ssefasttable.obj', 10)); identical COMDAT folding also places ?sse2_D3DXMatrixDeterminant@@YGMPBUD3DXMATRIX@@@Z here"
+changed_at = "2026-12-22T12:34:28.485413+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005efee0".binding_history.previous]
+size = 14
+
+["GOLDDETL.0x005efee0".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?sse_D3DXMatrixDeterminant@@YGMPBUD3DXMATRIX@@@Z"
+name = "sse_D3DXMatrixDeterminant_YGMPBUD3DXMATRIX_Z"
+kind = "LIBRARY"
 ["GOLDDETL.0x005efeee"]
 size = 194
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:49:03+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-22T12:34:28+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?sse_D3DXMatrixDeterminant$$1@@YGMPBUD3DXMATRIX@@@Z"
+name = "sse_D3DXMatrixDeterminant_1_YGMPBUD3DXMATRIX_Z"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005efeee".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib objf\\i386\\d3dxmathsse.obj section 38 symbol ?sse_D3DXMatrixDeterminant$$1@@YGMPBUD3DXMATRIX@@@Z at section offset 14: all 208 section bytes match at the native address after masking 0 relocations (candidates with equal bytes excluded by the section order of the object)"
+changed_at = "2026-12-22T12:34:28.485629+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005efeee".binding_history.previous]
+size = 194
+
+["GOLDDETL.0x005efeee".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?sse_D3DXMatrixDeterminant$$1@@YGMPBUD3DXMATRIX@@@Z"
+name = "sse_D3DXMatrixDeterminant_1_YGMPBUD3DXMATRIX_Z"
+kind = "LIBRARY"
 ["GOLDDETL.0x005effb0"]
 size = 1360
 updated_by = "match"
@@ -1168526,9 +1169563,27 @@ kind = "LIBRARY"
 
 ["GOLDDETL.0x005f5dd2"]
 size = 5
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:56:19+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-22T12:34:28+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?x3d_D3DXVec3TransformCoord@@YGPAUD3DXVECTOR3@@PAU1@PBU1@PBUD3DXMATRIX@@@Z"
+name = "x3d_D3DXVec3TransformCoord_YGPAUD3DXVECTOR3_PAU1_PBU1_PBUD3DXMATRIX_Z"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005f5dd2".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib objd\\i386\\x3d_vec3.obj section 25 symbol ?x3d_D3DXVec3TransformCoord@@YGPAUD3DXVECTOR3@@PAU1@PBU1@PBUD3DXMATRIX@@@Z at section offset 0: all 5 section bytes match at the native address after masking 4 relocations (chosen by the operands of identified library code, referenced under that name by ('d3dxmathx3d.obj', 8))"
+changed_at = "2026-12-22T12:34:28.485858+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005f5dd2".binding_history.previous]
+size = 5
+
+["GOLDDETL.0x005f5dd2".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?x3d_D3DXVec3TransformCoord@@YGPAUD3DXVECTOR3@@PAU1@PBU1@PBUD3DXMATRIX@@@Z"
+name = "x3d_D3DXVec3TransformCoord_YGPAUD3DXVECTOR3_PAU1_PBU1_PBUD3DXMATRIX_Z"
+kind = "LIBRARY"
 ["GOLDDETL.0x005f6185"]
 size = 339
 updated_by = "rehome"
@@ -1169313,9 +1170368,27 @@ kind = "LIBRARY"
 
 ["GOLDDETL.0x005fb665"]
 size = 3
-updated_by = "fix-sizes"
-updated_at = "2026-12-07T00:10:23+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-22T12:34:28+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?dummy_consume_data@D3DX@@YAHPAUjpeg_decompress_struct@1@@Z"
+name = "dummy_consume_data_D3DX_YAHPAUjpeg_decompress_struct_1_Z"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005fb665".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib obj\\i386\\jdcoefct.obj section 8 symbol ?dummy_consume_data@D3DX@@YAHPAUjpeg_decompress_struct@1@@Z at section offset 0: all 3 section bytes match at the native address after masking 0 relocations (chosen by the operands of identified library code, referenced under that name by ('jdcoefct.obj', 20))"
+changed_at = "2026-12-22T12:34:28.486160+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005fb665".binding_history.previous]
+size = 3
+
+["GOLDDETL.0x005fb665".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?dummy_consume_data@D3DX@@YAHPAUjpeg_decompress_struct@1@@Z"
+name = "dummy_consume_data_D3DX_YAHPAUjpeg_decompress_struct_1_Z"
+kind = "LIBRARY"
 ["GOLDDETL.0x005fb96d"]
 size = 227
 updated_by = "rehome"
@@ -1169654,9 +1170727,27 @@ kind = "LIBRARY"
 
 ["GOLDDETL.0x00605723"]
 size = 20
-updated_by = "fix-sizes"
-updated_at = "2026-12-07T00:33:08+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-22T12:34:28+00:00"
+file = "src/library_libcmt.h"
+symbol = "___endstdio"
+name = "__endstdio"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x00605723".binding_history]]
+action = "rebind"
+reason = "msvc-6.0-sp5-pp_libcmt_stock.lib build\\intel\\mt_obj\\_file.obj section 7 symbol ___endstdio at section offset 0: all 20 section bytes match at the native address after masking 12 relocations (only candidate in the linked archives)"
+changed_at = "2026-12-22T12:34:28.486387+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x00605723".binding_history.previous]
+size = 20
+
+["GOLDDETL.0x00605723".binding_history.replacement]
+file = "src/library_libcmt.h"
+symbol = "___endstdio"
+name = "__endstdio"
+kind = "LIBRARY"
 ["GOLDDETL.0x00605860"]
 size = 128
 updated_by = "rehome"
@@ -1169707,9 +1170798,27 @@ kind = "LIBRARY"
 
 ["GOLDDETL.0x00606b60"]
 size = 6
-updated_by = "fix-sizes"
-updated_at = "2026-12-07T00:34:25+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-22T12:34:28+00:00"
+file = "src/library_libcmt.h"
+symbol = "_strchr"
+name = "strchr"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x00606b60".binding_history]]
+action = "rebind"
+reason = "msvc-6.0-sp5-pp_libcmt_stock.lib build\\intel\\mt_obj\\strchr.obj section 1 symbol _strchr at section offset 16: all 204 section bytes match at the native address after masking 0 relocations (chosen by the operands of identified library code, referenced under that name by ('heapinit.obj', 4) and ('mbschr.obj', 1))"
+changed_at = "2026-12-22T12:34:28.486611+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x00606b60".binding_history.previous]
+size = 6
+
+["GOLDDETL.0x00606b60".binding_history.replacement]
+file = "src/library_libcmt.h"
+symbol = "_strchr"
+name = "strchr"
+kind = "LIBRARY"
 ["GOLDDETL.0x00606b66"]
 size = 182
 updated_by = "rehome"
@@ -1169952,9 +1171061,27 @@ kind = "LIBRARY"
 
 ["GOLDDETL.0x0060df6b"]
 size = 23
-updated_by = "fix-sizes"
-updated_at = "2026-12-07T00:38:14+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-22T12:34:28+00:00"
+file = "src/library_libcmt.h"
+symbol = "_abort"
+name = "abort"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x0060df6b".binding_history]]
+action = "rebind"
+reason = "msvc-6.0-sp5-pp_libcmt_stock.lib build\\intel\\mt_obj\\abort.obj section 1 symbol _abort at section offset 0: all 23 section bytes match at the native address after masking 12 relocations (chosen by the operands of identified library code, referenced under that name by ('assert.obj', 5) and ('hooks.obj', 2))"
+changed_at = "2026-12-22T12:34:28.486838+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x0060df6b".binding_history.previous]
+size = 23
+
+["GOLDDETL.0x0060df6b".binding_history.replacement]
+file = "src/library_libcmt.h"
+symbol = "_abort"
+name = "abort"
+kind = "LIBRARY"
 ["GOLDDETL.0x0060e1b3"]
 size = 61
 updated_by = "rehome"
@@ -1169981,9 +1171108,27 @@ kind = "LIBRARY"
 
 ["GOLDDETL.0x0060e310"]
 size = 16
-updated_by = "fix-sizes"
-updated_at = "2026-12-07T00:39:31+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-22T12:34:28+00:00"
+file = "src/library_libcmt.h"
+symbol = "_strcpy"
+name = "strcpy"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x0060e310".binding_history]]
+action = "rebind"
+reason = "msvc-6.0-sp5-pp_libcmt_stock.lib build\\intel\\mt_obj\\strcat.obj section 1 symbol _strcpy at section offset 0: all 240 section bytes match at the native address after masking 0 relocations (chosen by the operands of identified library code, referenced under that name by ('assert.obj', 5) and ('cfout.obj', 1) and ('crt0msg.obj', 23))"
+changed_at = "2026-12-22T12:34:28.487057+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x0060e310".binding_history.previous]
+size = 16
+
+["GOLDDETL.0x0060e310".binding_history.replacement]
+file = "src/library_libcmt.h"
+symbol = "_strcpy"
+name = "strcpy"
+kind = "LIBRARY"
 ["GOLDDETL.0x0060e320"]
 size = 224
 updated_by = "rehome"
@@ -1170129,10 +1171274,28 @@ name = "CxxUnhandledExceptionFilter_YGJPAU_EXCEPTION_POINTERS_Z"
 kind = "LIBRARY"
 
 ["GOLDDETL.0x00612e00"]
-size = 30
-updated_by = "fix-sizes"
-updated_at = "2026-12-07T00:41:45+00:00"
+size = 17
+updated_by = "rehome"
+updated_at = "2026-12-22T12:34:28+00:00"
+file = "src/library_libcmt.h"
+symbol = "?__CxxSetUnhandledExceptionFilter@@YAXXZ"
+name = "CxxSetUnhandledExceptionFilter_YAXXZ"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x00612e00".binding_history]]
+action = "rebind"
+reason = "msvc-6.0-sp5-pp_libcmt_stock.lib build\\intel\\mt_obj\\unhandld.obj section 6 symbol ?__CxxSetUnhandledExceptionFilter@@YAXXZ at section offset 0: all 17 section bytes match at the native address after masking 12 relocations (only candidate in the linked archives)"
+changed_at = "2026-12-22T12:34:28.487278+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x00612e00".binding_history.previous]
+size = 17
+
+["GOLDDETL.0x00612e00".binding_history.replacement]
+file = "src/library_libcmt.h"
+symbol = "?__CxxSetUnhandledExceptionFilter@@YAXXZ"
+name = "CxxSetUnhandledExceptionFilter_YAXXZ"
+kind = "LIBRARY"
 ["GOLDDETL.0x006055a0"]
 size = 39
 updated_by = "rehome"
@@ -1296810,11 +1297973,11 @@ file = "src/Develop/Units/d3/d3_GetTerrainSurfaceType.c"
 name = "d3_ResampleTerrainSupermap"
 kind = "FUNCTION"
 symbol = "_d3_ResampleTerrainSupermap"
-size = 1119
+size = 1394
 status = "SIZE_MISMATCH"
 similarity = 53.652968
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
+updated_by = "fix-sizes"
+updated_at = "2026-12-22T12:29:58+00:00"
 
 ["GOLDDE.0x0045dc00".verification]
 source_hash = "c2465f8e214024f8c42c0d7059242ea1d783689c697df9068c6ad7acb139d5eb"
@@ -1321067,11 +1322230,11 @@ file = "src/Develop/Units/d3/d3d_LogResultError.c"
 name = "d3d_LogResultError"
 kind = "FUNCTION"
 symbol = "_d3d_LogResultError"
-size = 5017
+size = 12096
 status = "SIZE_MISMATCH"
 similarity = 4.152712
-updated_by = "verify"
-updated_at = "2026-12-21T08:29:27+00:00"
+updated_by = "fix-sizes"
+updated_at = "2026-12-22T12:29:54+00:00"
 
 ["GOLDDE.0x00418e90".verification]
 source_hash = "b868b93d753c693f94ebd18f402ced4f96c30b70b2a32f01b3926660f4f3dc3e"
@@ -1326085,3 +1327248,1888 @@ similarity = 100.0
 writer = "verify"
 status = "EXACT"
 measured_at = "2026-12-21T08:43:05+00:00"
+
+["GOLDDE.0x00415ad0"]
+size = 222
+updated_by = "fix-sizes"
+updated_at = "2026-12-22T12:30:03+00:00"
+
+["GOLDDE.0x0044d330"]
+size = 3054
+updated_by = "fix-sizes"
+updated_at = "2026-12-22T12:30:03+00:00"
+
+["GOLDDE.0x00456b60"]
+size = 2302
+updated_by = "fix-sizes"
+updated_at = "2026-12-22T12:30:03+00:00"
+
+["GOLDDE.0x00499c10"]
+size = 782
+updated_by = "fix-sizes"
+updated_at = "2026-12-22T12:30:03+00:00"
+
+["GOLDDE.0x004c2d20"]
+size = 526
+updated_by = "fix-sizes"
+updated_at = "2026-12-22T12:30:03+00:00"
+
+["GOLDDE.0x00543ac0"]
+size = 1455
+updated_by = "fix-sizes"
+updated_at = "2026-12-22T12:30:03+00:00"
+
+["GOLDDE.0x005b3630"]
+size = 1184
+updated_by = "fix-sizes"
+updated_at = "2026-12-22T12:30:03+00:00"
+
+["GOLDDE.0x005b4590"]
+size = 641
+updated_by = "fix-sizes"
+updated_at = "2026-12-22T12:30:03+00:00"
+
+["GOLDDE.0x005de571"]
+size = 165
+file = "src/library_libc.h"
+symbol = "___initstdio"
+name = "__initstdio"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:34:31+00:00"
+
+["GOLDDE.0x005de616"]
+size = 20
+file = "src/library_libc.h"
+symbol = "___endstdio"
+name = "__endstdio"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:34:33+00:00"
+
+["GOLDDE.0x005defa0"]
+size = 5
+file = "src/library_libc.h"
+symbol = "libc_sections_005defa0"
+name = "libc_sections_005defa0"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:46:13+00:00"
+
+[["GOLDDE.0x005defa0".library_sections]]
+offset = 0
+size = 5
+object = "msvc-6.0-sp5-pp_libc_stock.lib:build\\intel\\st_obj\\strchr.obj"
+section = 1
+name = ".text"
+["GOLDDE.0x005defb0"]
+size = 6
+file = "src/library_libc.h"
+symbol = "_strchr"
+name = "strchr"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:34:38+00:00"
+
+["GOLDDE.0x005e0b13"]
+size = 47
+file = "src/library_libc.h"
+symbol = "___onexitinit"
+name = "__onexitinit"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:34:40+00:00"
+
+["GOLDDE.0x005e1f33"]
+size = 5
+file = "src/library_libc.h"
+symbol = "__rttospopde"
+name = "_rttospopde"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:34:42+00:00"
+
+["GOLDDE.0x005e1f38"]
+size = 2
+file = "src/library_libc.h"
+symbol = "__rttospop"
+name = "_rttospop"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:34:44+00:00"
+
+["GOLDDE.0x005e1f3a"]
+size = 2
+file = "src/library_libc.h"
+symbol = "__rtnospop"
+name = "_rtnospop"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:34:46+00:00"
+
+["GOLDDE.0x005e1f3c"]
+size = 1
+file = "src/library_libc.h"
+symbol = "__rttosnpop"
+name = "_rttosnpop"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:34:47+00:00"
+
+["GOLDDE.0x005e1f3d"]
+size = 7
+file = "src/library_libc.h"
+symbol = "__rtnospopde"
+name = "_rtnospopde"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:34:49+00:00"
+
+["GOLDDE.0x005e1f44"]
+size = 2
+file = "src/library_libc.h"
+symbol = "__rtzeropop"
+name = "_rtzeropop"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:34:50+00:00"
+
+["GOLDDE.0x005e1f46"]
+size = 5
+file = "src/library_libc.h"
+symbol = "__rtzeronpop"
+name = "_rtzeronpop"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:34:52+00:00"
+
+["GOLDDE.0x005e1f4b"]
+size = 2
+file = "src/library_libc.h"
+symbol = "__rtonepop"
+name = "_rtonepop"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:34:54+00:00"
+
+["GOLDDE.0x005e1f4d"]
+size = 5
+file = "src/library_libc.h"
+symbol = "__rtonenpop"
+name = "_rtonenpop"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:34:56+00:00"
+
+["GOLDDE.0x005e1f7d"]
+size = 2
+file = "src/library_libc.h"
+symbol = "__nosnan2"
+name = "_nosnan2"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:34:58+00:00"
+
+["GOLDDE.0x005e1fe6"]
+size = 2
+file = "src/library_libc.h"
+symbol = "__rtindfpop"
+name = "_rtindfpop"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:35:00+00:00"
+
+["GOLDDE.0x005e2003"]
+size = 7
+file = "src/library_libc.h"
+symbol = "__rtchsifneg"
+name = "_rtchsifneg"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:35:02+00:00"
+
+["GOLDDE.0x005e7558"]
+size = 34
+file = "src/library_libc.h"
+symbol = "__unwind_handler"
+name = "_unwind_handler"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:35:04+00:00"
+
+["GOLDDE.0x005e7621"]
+size = 5
+file = "src/library_libc.h"
+symbol = "__NLG_Dispatch"
+name = "_NLG_Dispatch"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:35:07+00:00"
+
+["GOLDDE.0x005e8f58"]
+size = 21
+file = "src/library_libc.h"
+symbol = "___tzset"
+name = "__tzset"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:35:09+00:00"
+
+["GOLDDETL.0x005ccc56"]
+size = 39
+file = "src/library_d3dx8.h"
+symbol = "?init_D3DXMatrixAffineTransformation@@YGPAUD3DXMATRIX@@PAU1@MPBUD3DXVECTOR3@@PBUD3DXQUATERNION@@1@Z"
+name = "init_D3DXMatrixAffineTransformation_YGPAUD3DXMATRIX_PAU1_MPBUD3DXVECTOR3_PBUD3DXQUATERNION_1_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:35:11+00:00"
+
+["GOLDDETL.0x005ccc7d"]
+size = 230
+file = "src/library_d3dx8.h"
+symbol = "?c_D3DXMatrixAffineTransformation@@YGPAUD3DXMATRIX@@PAU1@MPBUD3DXVECTOR3@@PBUD3DXQUATERNION@@1@Z"
+name = "c_D3DXMatrixAffineTransformation_YGPAUD3DXMATRIX_PAU1_MPBUD3DXVECTOR3_PBUD3DXQUATERNION_1_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:35:13+00:00"
+
+["GOLDDETL.0x005ccdf7"]
+size = 164
+file = "src/library_d3dx8.h"
+symbol = "_D3DXMatrixOrthoOffCenterLH@28"
+name = "D3DXMatrixOrthoOffCenterLH"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:35:15+00:00"
+
+["GOLDDETL.0x005cce9b"]
+size = 13
+file = "src/library_d3dx8.h"
+symbol = "?init_D3DXMatrixShadow@@YGPAUD3DXMATRIX@@PAU1@PBUD3DXVECTOR4@@PBUD3DXPLANE@@@Z"
+name = "init_D3DXMatrixShadow_YGPAUD3DXMATRIX_PAU1_PBUD3DXVECTOR4_PBUD3DXPLANE_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:35:16+00:00"
+
+["GOLDDETL.0x005ccea8"]
+size = 6
+file = "src/library_d3dx8.h"
+symbol = "_D3DXMatrixShadow@12"
+name = "D3DXMatrixShadow"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:35:18+00:00"
+
+["GOLDDETL.0x005cceae"]
+size = 13
+file = "src/library_d3dx8.h"
+symbol = "?init_D3DXMatrixReflect@@YGPAUD3DXMATRIX@@PAU1@PBUD3DXPLANE@@@Z"
+name = "init_D3DXMatrixReflect_YGPAUD3DXMATRIX_PAU1_PBUD3DXPLANE_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:35:21+00:00"
+
+["GOLDDETL.0x005ccebb"]
+size = 6
+file = "src/library_d3dx8.h"
+symbol = "_D3DXMatrixReflect@8"
+name = "D3DXMatrixReflect"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:35:23+00:00"
+
+["GOLDDETL.0x005ccec1"]
+size = 13
+file = "src/library_d3dx8.h"
+symbol = "?init_D3DXQuaternionToAxisAngle@@YGXPBUD3DXQUATERNION@@PAUD3DXVECTOR3@@PAM@Z"
+name = "init_D3DXQuaternionToAxisAngle_YGXPBUD3DXQUATERNION_PAUD3DXVECTOR3_PAM_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:35:24+00:00"
+
+["GOLDDETL.0x005cea60"]
+size = 28
+file = "src/library_d3dx8.h"
+symbol = "??_GCD3DXFont@@QAEPAXI@Z"
+name = "GCD3DXFont_QAEPAXI_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:35:26+00:00"
+
+["GOLDDETL.0x005cea7c"]
+size = 28
+file = "src/library_d3dx8.h"
+symbol = "??_GCD3DXSprite@@QAEPAXI@Z"
+name = "GCD3DXSprite_QAEPAXI_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:35:27+00:00"
+
+["GOLDDETL.0x005cea98"]
+size = 28
+file = "src/library_d3dx8.h"
+symbol = "??_GCD3DXRenderToSurface@@QAEPAXI@Z"
+name = "GCD3DXRenderToSurface_QAEPAXI_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:35:29+00:00"
+
+["GOLDDETL.0x005cec0b"]
+size = 51
+file = "src/library_d3dx8.h"
+symbol = "_D3DXCreateFont@12"
+name = "D3DXCreateFont"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:35:30+00:00"
+
+["GOLDDETL.0x005ceca3"]
+size = 164
+file = "src/library_d3dx8.h"
+symbol = "?ReorderNeighborData@@YAJPAIPAKK@Z"
+name = "ReorderNeighborData_YAJPAIPAKK_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:35:32+00:00"
+
+["GOLDDETL.0x005ced9a"]
+size = 354
+file = "src/library_d3dx8.h"
+symbol = "_D3DXFVFFromDeclarator@8"
+name = "D3DXFVFFromDeclarator"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:35:33+00:00"
+
+["GOLDDETL.0x005ceefc"]
+size = 13
+file = "src/library_d3dx8.h"
+symbol = "?CmpFunc@@YAHPBX0@Z"
+name = "CmpFunc_YAHPBX0_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:35:35+00:00"
+
+["GOLDDETL.0x005cefa0"]
+size = 200
+file = "src/library_d3dx8.h"
+symbol = "??0DXCrackFVF@@QAE@K@Z"
+name = "_0DXCrackFVF_QAE_K_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:35:37+00:00"
+
+["GOLDDETL.0x005cf068"]
+size = 28
+file = "src/library_d3dx8.h"
+symbol = "?SetNormal@DXCrackFVF@@QAEXPAXPAUD3DXVECTOR3@@@Z"
+name = "SetNormal_DXCrackFVF_QAEXPAXPAUD3DXVECTOR3_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:35:38+00:00"
+
+["GOLDDETL.0x005cf0c4"]
+size = 65
+file = "src/library_d3dx8.h"
+symbol = "?GetTexCoordSizes@DXCrackFVF@@QAEXPAK@Z"
+name = "GetTexCoordSizes_DXCrackFVF_QAEXPAK_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:35:40+00:00"
+
+["GOLDDETL.0x005cf105"]
+size = 122
+file = "src/library_d3dx8.h"
+symbol = "??1?$GXTri3Mesh@I$0A@$0?0@@QAE@XZ"
+name = "_1_GXTri3Mesh_I_0A_0_0_QAE_XZ"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:35:41+00:00"
+
+["GOLDDETL.0x005cf17f"]
+size = 28
+file = "src/library_d3dx8.h"
+symbol = "?AddRef@?$GXTri3Mesh@I$0A@$0?0@@UAGKXZ"
+name = "AddRef_GXTri3Mesh_I_0A_0_0_UAGKXZ"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:35:43+00:00"
+
+["GOLDDETL.0x005cf1ed"]
+size = 10
+file = "src/library_d3dx8.h"
+symbol = "?GetNumFaces@?$GXTri3Mesh@I$0A@$0?0@@UAGKXZ"
+name = "GetNumFaces_GXTri3Mesh_I_0A_0_0_UAGKXZ"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:35:45+00:00"
+
+["GOLDDETL.0x005cf1f7"]
+size = 10
+file = "src/library_d3dx8.h"
+symbol = "?GetNumVertices@?$GXTri3Mesh@I$0A@$0?0@@UAGKXZ"
+name = "GetNumVertices_GXTri3Mesh_I_0A_0_0_UAGKXZ"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:35:46+00:00"
+
+["GOLDDETL.0x005cf201"]
+size = 10
+file = "src/library_d3dx8.h"
+symbol = "?GetFVF@?$GXTri3Mesh@I$0A@$0?0@@UAGKXZ"
+name = "GetFVF_GXTri3Mesh_I_0A_0_0_UAGKXZ"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:35:48+00:00"
+
+["GOLDDETL.0x005cf215"]
+size = 58
+file = "src/library_d3dx8.h"
+symbol = "?CloneMesh@?$GXTri3Mesh@I$0A@$0?0@@UAGJKPBKPAUIDirect3DDevice8@@PAPAUID3DXMesh@@@Z"
+name = "CloneMesh_GXTri3Mesh_I_0A_0_0_UAGJKPBKPAUIDirect3DDevice8_PAPAUID3DXMesh_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:35:49+00:00"
+
+["GOLDDETL.0x005cf24f"]
+size = 122
+file = "src/library_d3dx8.h"
+symbol = "??1?$GXTri3Mesh@G$00$0PPPP@@@QAE@XZ"
+name = "_1_GXTri3Mesh_G_00_0PPPP_QAE_XZ"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:35:51+00:00"
+
+["GOLDDETL.0x005cf458"]
+size = 31
+file = "src/library_d3dx8.h"
+symbol = "?LockVB@?$GXTri3Mesh@I$0A@$0?0@@QAEJPAPAEK@Z"
+name = "LockVB_GXTri3Mesh_I_0A_0_0_QAEJPAPAEK_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:35:52+00:00"
+
+["GOLDDETL.0x005cf613"]
+size = 138
+file = "src/library_d3dx8.h"
+symbol = "?ResizeDynamicArray@@YAHPAPAKIIPAI@Z"
+name = "ResizeDynamicArray_YAHPAPAKIIPAI_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:35:54+00:00"
+
+["GOLDDETL.0x005cf724"]
+size = 22
+file = "src/library_d3dx8.h"
+symbol = "?FindEdge@@YAIPAII@Z"
+name = "FindEdge_YAIPAII_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:35:55+00:00"
+
+["GOLDDETL.0x005cfd2c"]
+size = 161
+file = "src/library_d3dx8.h"
+symbol = "?AddToDynamicArray@@YAHPAPAGABGPAI2@Z"
+name = "AddToDynamicArray_YAHPAPAGABGPAI2_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:35:57+00:00"
+
+["GOLDDETL.0x005cffaf"]
+size = 158
+file = "src/library_d3dx8.h"
+symbol = "?AddToDynamicArray@@YAHPAPAKABKPAI2@Z"
+name = "AddToDynamicArray_YAHPAPAKABKPAI2_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:35:58+00:00"
+
+["GOLDDETL.0x005d042d"]
+size = 32
+file = "src/library_d3dx8.h"
+symbol = "?ClwFaceCorner@?$GXTri3Mesh@I$0A@$0?0@@AAE?AUSFaceCorner@@AAU2@@Z"
+name = "ClwFaceCorner_GXTri3Mesh_I_0A_0_0_AAE_AUSFaceCorner_AAU2_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:36:00+00:00"
+
+["GOLDDETL.0x005d0498"]
+size = 83
+file = "src/library_d3dx8.h"
+symbol = "?CcwCorner@?$GXTri3Mesh@G$00$0PPPP@@@AAE?AUSFaceCorner@@AAU2@PAV?$CMeshStatus@G$00$0PPPP@@@@Z"
+name = "CcwCorner_GXTri3Mesh_G_00_0PPPP_AAE_AUSFaceCorner_AAU2_PAV_CMeshStatus_G_00_0PPPP_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:36:01+00:00"
+
+["GOLDDETL.0x005d0591"]
+size = 42
+file = "src/library_d3dx8.h"
+symbol = "?DecrementCount@?$CMeshStatus@I$0A@$0?0@@AAEXI@Z"
+name = "DecrementCount_CMeshStatus_I_0A_0_0_AAEXI_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:36:03+00:00"
+
+["GOLDDETL.0x005d0a4f"]
+size = 22
+file = "src/library_d3dx8.h"
+symbol = "?FVFSize@@YAKK@Z"
+name = "FVFSize_YAKK_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:36:04+00:00"
+
+["GOLDDETL.0x005d1104"]
+size = 716
+file = "src/library_d3dx8.h"
+symbol = "?DrawSubset@?$GXTri3Mesh@I$0A@$0?0@@UAGJK@Z"
+name = "DrawSubset_GXTri3Mesh_I_0A_0_0_UAGJK_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:36:06+00:00"
+
+["GOLDDETL.0x005d2117"]
+size = 90
+file = "src/library_d3dx8.h"
+symbol = "?BValidAttributeGroups@?$GXTri3Mesh@I$0A@$0?0@@AAE_NPAV?$GXTri3Face@I@@@Z"
+name = "BValidAttributeGroups_GXTri3Mesh_I_0A_0_0_AAE_NPAV_GXTri3Face_I_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:36:07+00:00"
+
+["GOLDDETL.0x005d44f7"]
+size = 37
+file = "src/library_d3dx8.h"
+symbol = "?AccessVertex@?$CSimVertexCache@I$0?0@@QAEXIAA_N@Z"
+name = "AccessVertex_CSimVertexCache_I_0_0_QAEXIAA_N_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:36:09+00:00"
+
+["GOLDDETL.0x005d451c"]
+size = 37
+file = "src/library_d3dx8.h"
+symbol = "?AccessVertex@?$CSimVertexCache@G$0PPPP@@@QAEXGAA_N@Z"
+name = "AccessVertex_CSimVertexCache_G_0PPPP_QAEXGAA_N_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:36:10+00:00"
+
+["GOLDDETL.0x005d49d9"]
+size = 56
+file = "src/library_d3dx8.h"
+symbol = "?Release@?$GXTri3Mesh@I$0A@$0?0@@UAGKXZ"
+name = "Release_GXTri3Mesh_I_0A_0_0_UAGKXZ"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:36:12+00:00"
+
+["GOLDDETL.0x005d4a11"]
+size = 56
+file = "src/library_d3dx8.h"
+symbol = "?Release@?$GXTri3Mesh@G$00$0PPPP@@@UAGKXZ"
+name = "Release_GXTri3Mesh_G_00_0PPPP_UAGKXZ"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:36:13+00:00"
+
+["GOLDDETL.0x005d6677"]
+size = 213
+file = "src/library_d3dx8.h"
+symbol = "?CloneVertexBuffer@?$GXTri3Mesh@I$0A@$0?0@@AAEJKPAUIDirect3DVertexBuffer8@@@Z"
+name = "CloneVertexBuffer_GXTri3Mesh_I_0A_0_0_AAEJKPAUIDirect3DVertexBuffer8_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:36:15+00:00"
+
+["GOLDDETL.0x005d88cf"]
+size = 121
+file = "src/library_d3dx8.h"
+symbol = "?OptimizeInplace@?$GXTri3Mesh@G$00$0PPPP@@@UAGJKPBKPAK1PAPAUID3DXBuffer@@@Z"
+name = "OptimizeInplace_GXTri3Mesh_G_00_0PPPP_UAGJKPBKPAK1PAPAUID3DXBuffer_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:36:17+00:00"
+
+["GOLDDETL.0x005d8cf1"]
+size = 32
+file = "src/library_d3dx8.h"
+symbol = "_D3DXSaveSurfaceToFileA@20"
+name = "D3DXSaveSurfaceToFileA"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:36:18+00:00"
+
+["GOLDDETL.0x005d93c8"]
+size = 740
+file = "src/library_d3dx8.h"
+symbol = "_D3DXFilterTexture@16"
+name = "D3DXFilterTexture"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:36:20+00:00"
+
+["GOLDDETL.0x005da0e7"]
+size = 58
+file = "src/library_d3dx8.h"
+symbol = "??1CD3DXFont@@QAE@XZ"
+name = "_1CD3DXFont_QAE_XZ"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:36:22+00:00"
+
+["GOLDDETL.0x005da121"]
+size = 94
+file = "src/library_d3dx8.h"
+symbol = "?Initialize@CD3DXFont@@QAEJPAUIDirect3DDevice8@@PBUtagLOGFONTA@@@Z"
+name = "Initialize_CD3DXFont_QAEJPAUIDirect3DDevice8_PBUtagLOGFONTA_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:36:24+00:00"
+
+["GOLDDETL.0x005da17f"]
+size = 38
+file = "src/library_d3dx8.h"
+symbol = "?GetDevice@CD3DXFont@@UAGJPAPAUIDirect3DDevice8@@@Z"
+name = "GetDevice_CD3DXFont_UAGJPAPAUIDirect3DDevice8_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:36:25+00:00"
+
+["GOLDDETL.0x005da1a5"]
+size = 36
+file = "src/library_d3dx8.h"
+symbol = "?GetLogFont@CD3DXFont@@UAGJPAUtagLOGFONTA@@@Z"
+name = "GetLogFont_CD3DXFont_UAGJPAUtagLOGFONTA_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:36:27+00:00"
+
+["GOLDDETL.0x005da1c9"]
+size = 15
+file = "src/library_d3dx8.h"
+symbol = "?Begin@CD3DXFont@@UAGJXZ"
+name = "Begin_CD3DXFont_UAGJXZ"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:36:28+00:00"
+
+["GOLDDETL.0x005da1d8"]
+size = 15
+file = "src/library_d3dx8.h"
+symbol = "?End@CD3DXFont@@UAGJXZ"
+name = "End_CD3DXFont_UAGJXZ"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:36:30+00:00"
+
+["GOLDDETL.0x005da20d"]
+size = 38
+file = "src/library_d3dx8.h"
+symbol = "?DrawTextW@CD3DXFont@@UAGHPBGHPAUtagRECT@@KK@Z"
+name = "DrawTextW_CD3DXFont_UAGHPBGHPAUtagRECT_KK_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:36:31+00:00"
+
+["GOLDDETL.0x005da233"]
+size = 15
+file = "src/library_d3dx8.h"
+symbol = "?OnLostDevice@CD3DXFont@@UAGJXZ"
+name = "OnLostDevice_CD3DXFont_UAGJXZ"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:36:33+00:00"
+
+["GOLDDETL.0x005da242"]
+size = 15
+file = "src/library_d3dx8.h"
+symbol = "?OnResetDevice@CD3DXFont@@UAGJXZ"
+name = "OnResetDevice_CD3DXFont_UAGJXZ"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:36:35+00:00"
+
+["GOLDDETL.0x005da251"]
+size = 68
+file = "src/library_d3dx8.h"
+symbol = "?QueryInterface@CD3DXFont@@UAGJABU_GUID@@PAPAX@Z"
+name = "QueryInterface_CD3DXFont_UAGJABU_GUID_PAPAX_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:36:37+00:00"
+
+["GOLDDETL.0x005da2c8"]
+size = 64
+file = "src/library_d3dx8.h"
+symbol = "??1CD3DXSprite@@QAE@XZ"
+name = "_1CD3DXSprite_QAE_XZ"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:36:39+00:00"
+
+["GOLDDETL.0x005dad72"]
+size = 79
+file = "src/library_d3dx8.h"
+symbol = "?Init@CD3DXRenderToSurface@@QAEJPAUIDirect3DDevice8@@IIW4_D3DFORMAT@@H1@Z"
+name = "Init_CD3DXRenderToSurface_QAEJPAUIDirect3DDevice8_IIW4_D3DFORMAT_H1_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:36:41+00:00"
+
+["GOLDDETL.0x005dadc1"]
+size = 36
+file = "src/library_d3dx8.h"
+symbol = "?GetDesc@CD3DXRenderToSurface@@UAGJPAU_D3DXRTS_DESC@@@Z"
+name = "GetDesc_CD3DXRenderToSurface_UAGJPAU_D3DXRTS_DESC_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:36:43+00:00"
+
+["GOLDDETL.0x005db16f"]
+size = 71
+file = "src/library_d3dx8.h"
+symbol = "?QueryInterface@CD3DXRenderToSurface@@UAGJABU_GUID@@PAPAX@Z"
+name = "QueryInterface_CD3DXRenderToSurface_UAGJABU_GUID_PAPAX_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:36:45+00:00"
+
+["GOLDDETL.0x005db35f"]
+size = 13
+file = "src/library_d3dx8.h"
+symbol = "?AddRef@CD3DXBuffer@@UAGKXZ"
+name = "AddRef_CD3DXBuffer_UAGKXZ"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:36:47+00:00"
+
+["GOLDDETL.0x005db396"]
+size = 10
+file = "src/library_d3dx8.h"
+symbol = "?GetBufferSize@CD3DXBuffer@@UAGKXZ"
+name = "GetBufferSize_CD3DXBuffer_UAGKXZ"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:36:49+00:00"
+
+["GOLDDETL.0x005db3a0"]
+size = 28
+file = "src/library_d3dx8.h"
+symbol = "??_GCD3DXBuffer@@UAEPAXI@Z"
+name = "GCD3DXBuffer_UAEPAXI_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:36:51+00:00"
+
+["GOLDDETL.0x005db3bc"]
+size = 71
+file = "src/library_d3dx8.h"
+symbol = "?QueryInterface@CD3DXBuffer@@UAGJABU_GUID@@PAPAX@Z"
+name = "QueryInterface_CD3DXBuffer_UAGJABU_GUID_PAPAX_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:36:53+00:00"
+
+["GOLDDETL.0x005db403"]
+size = 24
+file = "src/library_d3dx8.h"
+symbol = "??0CD3DXBuffer@@QAE@XZ"
+name = "_0CD3DXBuffer_QAE_XZ"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:36:55+00:00"
+
+["GOLDDETL.0x005db41b"]
+size = 144
+file = "src/library_d3dx8.h"
+symbol = "?D3DXDebugMute@@YAXH@Z"
+name = "D3DXDebugMute_YAXH_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:36:57+00:00"
+
+["GOLDDETL.0x005db51d"]
+size = 28
+file = "src/library_d3dx8.h"
+symbol = "??_GCD3DXImage@@QAEPAXI@Z"
+name = "GCD3DXImage_QAEPAXI_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:36:59+00:00"
+
+["GOLDDETL.0x005dc750"]
+size = 646
+file = "src/library_d3dx8.h"
+symbol = "?LoadPPM@CD3DXImage@@AAEJPBXK@Z"
+name = "LoadPPM_CD3DXImage_AAEJPBXK_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:37:00+00:00"
+
+["GOLDDETL.0x005dc9d6"]
+size = 67
+file = "src/library_d3dx8.h"
+symbol = "?d3dx_png_read_fn@@YAXPAUpng_struct_def@D3DX@@PAEI@Z"
+name = "d3dx_png_read_fn_YAXPAUpng_struct_def_D3DX_PAEI_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:37:02+00:00"
+
+["GOLDDETL.0x005dca19"]
+size = 12
+file = "src/library_d3dx8.h"
+symbol = "?d3dx_png_error_fn@@YAXPAUpng_struct_def@D3DX@@PBD@Z"
+name = "d3dx_png_error_fn_YAXPAUpng_struct_def_D3DX_PBD_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:37:03+00:00"
+
+["GOLDDETL.0x005dda7c"]
+size = 30
+file = "src/library_d3dx8.h"
+symbol = "??1CD3DXBlt@@QAE@XZ"
+name = "_1CD3DXBlt_QAE_XZ"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:37:05+00:00"
+
+["GOLDDETL.0x005dda9a"]
+size = 13
+file = "src/library_d3dx8.h"
+symbol = "??0TF_Row@@QAE@XZ"
+name = "_0TF_Row_QAE_XZ"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:37:06+00:00"
+
+["GOLDDETL.0x005ddaa7"]
+size = 9
+file = "src/library_d3dx8.h"
+symbol = "??1TF_Row@@QAE@XZ"
+name = "_1TF_Row_QAE_XZ"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:37:08+00:00"
+
+["GOLDDETL.0x005de4e1"]
+size = 49
+file = "src/library_d3dx8.h"
+symbol = "?BltBox2D_A8R8G8B8@CD3DXBlt@@IAEJXZ"
+name = "BltBox2D_A8R8G8B8_CD3DXBlt_IAEJXZ"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:37:09+00:00"
+
+["GOLDDETL.0x005de748"]
+size = 47
+file = "src/library_d3dx8.h"
+symbol = "?init_BoxFilter2D_X8R8G8B8@@YAJPAI0IIII@Z"
+name = "init_BoxFilter2D_X8R8G8B8_YAJPAI0IIII_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:37:11+00:00"
+
+["GOLDDETL.0x005de777"]
+size = 49
+file = "src/library_d3dx8.h"
+symbol = "?BltBox2D_X8R8G8B8@CD3DXBlt@@IAEJXZ"
+name = "BltBox2D_X8R8G8B8_CD3DXBlt_IAEJXZ"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:37:12+00:00"
+
+["GOLDDETL.0x005e1347"]
+size = 16
+file = "src/library_d3dx8.h"
+symbol = "??0CD3DXLockSurface@@QAE@XZ"
+name = "_0CD3DXLockSurface_QAE_XZ"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:37:14+00:00"
+
+["GOLDDETL.0x005e1b54"]
+size = 19
+file = "src/library_d3dx8.h"
+symbol = "??1CD3DXCodec@@UAE@XZ"
+name = "_1CD3DXCodec_UAE_XZ"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:37:15+00:00"
+
+["GOLDDETL.0x005e1b67"]
+size = 3
+file = "src/library_d3dx8.h"
+symbol = "?Decode@CD3DXCodec@@UAEXIIPAUD3DXCOLOR@@@Z"
+name = "Decode_CD3DXCodec_UAEXIIPAUD3DXCOLOR_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:37:17+00:00"
+
+["GOLDDETL.0x005e4005"]
+size = 199
+file = "src/library_d3dx8.h"
+symbol = "?Encode@CD3DXCodec_D16_LOCKABLE@@UAEXIIPAUD3DXCOLOR@@@Z"
+name = "Encode_CD3DXCodec_D16_LOCKABLE_UAEXIIPAUD3DXCOLOR_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:37:18+00:00"
+
+["GOLDDETL.0x005e40cc"]
+size = 199
+file = "src/library_d3dx8.h"
+symbol = "?Encode@CD3DXCodec_D3DX_L16@@UAEXIIPAUD3DXCOLOR@@@Z"
+name = "Encode_CD3DXCodec_D3DX_L16_UAEXIIPAUD3DXCOLOR_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:37:20+00:00"
+
+["GOLDDETL.0x005e53e3"]
+size = 112
+file = "src/library_d3dx8.h"
+symbol = "?Decode@CD3DXCodec_D16_LOCKABLE@@UAEXIIPAUD3DXCOLOR@@@Z"
+name = "Decode_CD3DXCodec_D16_LOCKABLE_UAEXIIPAUD3DXCOLOR_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:37:21+00:00"
+
+["GOLDDETL.0x005e577d"]
+size = 28
+file = "src/library_d3dx8.h"
+symbol = "??0CD3DXCodec_A8R8G8B8@@QAE@PAUD3DX_BLT@@@Z"
+name = "_0CD3DXCodec_A8R8G8B8_QAE_PAUD3DX_BLT_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:37:23+00:00"
+
+["GOLDDETL.0x005e5799"]
+size = 28
+file = "src/library_d3dx8.h"
+symbol = "??0CD3DXCodec_X8R8G8B8@@QAE@PAUD3DX_BLT@@@Z"
+name = "_0CD3DXCodec_X8R8G8B8_QAE_PAUD3DX_BLT_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:37:24+00:00"
+
+["GOLDDETL.0x005e57b5"]
+size = 28
+file = "src/library_d3dx8.h"
+symbol = "??0CD3DXCodec_R5G6B5@@QAE@PAUD3DX_BLT@@@Z"
+name = "_0CD3DXCodec_R5G6B5_QAE_PAUD3DX_BLT_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:37:26+00:00"
+
+["GOLDDETL.0x005e59d9"]
+size = 28
+file = "src/library_d3dx8.h"
+symbol = "??0CD3DXCodec_A1R5G5B5@@QAE@PAUD3DX_BLT@@@Z"
+name = "_0CD3DXCodec_A1R5G5B5_QAE_PAUD3DX_BLT_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:37:27+00:00"
+
+["GOLDDETL.0x005e5cc6"]
+size = 28
+file = "src/library_d3dx8.h"
+symbol = "??0CD3DXCodec_A4R4G4B4@@QAE@PAUD3DX_BLT@@@Z"
+name = "_0CD3DXCodec_A4R4G4B4_QAE_PAUD3DX_BLT_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:37:29+00:00"
+
+["GOLDDETL.0x005e5ce2"]
+size = 28
+file = "src/library_d3dx8.h"
+symbol = "??0CD3DXCodec_R3G3B2@@QAE@PAUD3DX_BLT@@@Z"
+name = "_0CD3DXCodec_R3G3B2_QAE_PAUD3DX_BLT_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:37:31+00:00"
+
+["GOLDDETL.0x005e5cfe"]
+size = 28
+file = "src/library_d3dx8.h"
+symbol = "??0CD3DXCodec_A8@@QAE@PAUD3DX_BLT@@@Z"
+name = "_0CD3DXCodec_A8_QAE_PAUD3DX_BLT_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:37:39+00:00"
+
+["GOLDDETL.0x005e5d1a"]
+size = 28
+file = "src/library_d3dx8.h"
+symbol = "??0CD3DXCodec_A8R3G3B2@@QAE@PAUD3DX_BLT@@@Z"
+name = "_0CD3DXCodec_A8R3G3B2_QAE_PAUD3DX_BLT_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:37:42+00:00"
+
+["GOLDDETL.0x005e5d36"]
+size = 28
+file = "src/library_d3dx8.h"
+symbol = "??0CD3DXCodec_X4R4G4B4@@QAE@PAUD3DX_BLT@@@Z"
+name = "_0CD3DXCodec_X4R4G4B4_QAE_PAUD3DX_BLT_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:37:45+00:00"
+
+["GOLDDETL.0x005e5ddf"]
+size = 28
+file = "src/library_d3dx8.h"
+symbol = "??0CD3DXCodec_A2B10G10R10@@QAE@PAUD3DX_BLT@@@Z"
+name = "_0CD3DXCodec_A2B10G10R10_QAE_PAUD3DX_BLT_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:37:47+00:00"
+
+["GOLDDETL.0x005e5e6a"]
+size = 28
+file = "src/library_d3dx8.h"
+symbol = "??0CD3DXCodec_G16R16@@QAE@PAUD3DX_BLT@@@Z"
+name = "_0CD3DXCodec_G16R16_QAE_PAUD3DX_BLT_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:37:48+00:00"
+
+["GOLDDETL.0x005e6078"]
+size = 28
+file = "src/library_d3dx8.h"
+symbol = "??0CD3DXCodec_A8P8@@QAE@PAUD3DX_BLT@@@Z"
+name = "_0CD3DXCodec_A8P8_QAE_PAUD3DX_BLT_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:37:50+00:00"
+
+["GOLDDETL.0x005e6094"]
+size = 28
+file = "src/library_d3dx8.h"
+symbol = "??0CD3DXCodec_P8@@QAE@PAUD3DX_BLT@@@Z"
+name = "_0CD3DXCodec_P8_QAE_PAUD3DX_BLT_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:37:51+00:00"
+
+["GOLDDETL.0x005e60b0"]
+size = 28
+file = "src/library_d3dx8.h"
+symbol = "??0CD3DXCodec_L8@@QAE@PAUD3DX_BLT@@@Z"
+name = "_0CD3DXCodec_L8_QAE_PAUD3DX_BLT_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:37:53+00:00"
+
+["GOLDDETL.0x005e60cc"]
+size = 28
+file = "src/library_d3dx8.h"
+symbol = "??0CD3DXCodec_A8L8@@QAE@PAUD3DX_BLT@@@Z"
+name = "_0CD3DXCodec_A8L8_QAE_PAUD3DX_BLT_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:37:55+00:00"
+
+["GOLDDETL.0x005e60e8"]
+size = 28
+file = "src/library_d3dx8.h"
+symbol = "??_GCD3DXCodecDXT@@UAEPAXI@Z"
+name = "GCD3DXCodecDXT_UAEPAXI_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:37:56+00:00"
+
+["GOLDDETL.0x005e6104"]
+size = 28
+file = "src/library_d3dx8.h"
+symbol = "??0CD3DXCodec_A4L4@@QAE@PAUD3DX_BLT@@@Z"
+name = "_0CD3DXCodec_A4L4_QAE_PAUD3DX_BLT_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:37:58+00:00"
+
+["GOLDDETL.0x005e6221"]
+size = 28
+file = "src/library_d3dx8.h"
+symbol = "??0CD3DXCodec_V8U8@@QAE@PAUD3DX_BLT@@@Z"
+name = "_0CD3DXCodec_V8U8_QAE_PAUD3DX_BLT_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:38:00+00:00"
+
+["GOLDDETL.0x005e623d"]
+size = 28
+file = "src/library_d3dx8.h"
+symbol = "??0CD3DXCodec_L6V5U5@@QAE@PAUD3DX_BLT@@@Z"
+name = "_0CD3DXCodec_L6V5U5_QAE_PAUD3DX_BLT_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:38:02+00:00"
+
+["GOLDDETL.0x005e6259"]
+size = 28
+file = "src/library_d3dx8.h"
+symbol = "??0CD3DXCodec_X8L8V8U8@@QAE@PAUD3DX_BLT@@@Z"
+name = "_0CD3DXCodec_X8L8V8U8_QAE_PAUD3DX_BLT_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:38:03+00:00"
+
+["GOLDDETL.0x005e6275"]
+size = 28
+file = "src/library_d3dx8.h"
+symbol = "??0CD3DXCodec_Q8W8V8U8@@QAE@PAUD3DX_BLT@@@Z"
+name = "_0CD3DXCodec_Q8W8V8U8_QAE_PAUD3DX_BLT_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:38:05+00:00"
+
+["GOLDDETL.0x005e6291"]
+size = 28
+file = "src/library_d3dx8.h"
+symbol = "??0CD3DXCodec_V16U16@@QAE@PAUD3DX_BLT@@@Z"
+name = "_0CD3DXCodec_V16U16_QAE_PAUD3DX_BLT_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:38:07+00:00"
+
+["GOLDDETL.0x005e62ad"]
+size = 28
+file = "src/library_d3dx8.h"
+symbol = "??0CD3DXCodec_W11V11U10@@QAE@PAUD3DX_BLT@@@Z"
+name = "_0CD3DXCodec_W11V11U10_QAE_PAUD3DX_BLT_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:38:09+00:00"
+
+["GOLDDETL.0x005e62c9"]
+size = 28
+file = "src/library_d3dx8.h"
+symbol = "??0CD3DXCodec_A2W10V10U10@@QAE@PAUD3DX_BLT@@@Z"
+name = "_0CD3DXCodec_A2W10V10U10_QAE_PAUD3DX_BLT_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:38:11+00:00"
+
+["GOLDDETL.0x005e62e5"]
+size = 28
+file = "src/library_d3dx8.h"
+symbol = "??0CD3DXCodec_D16_LOCKABLE@@QAE@PAUD3DX_BLT@@@Z"
+name = "_0CD3DXCodec_D16_LOCKABLE_QAE_PAUD3DX_BLT_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:38:12+00:00"
+
+["GOLDDETL.0x005e65c6"]
+size = 28
+file = "src/library_d3dx8.h"
+symbol = "??0CD3DXCodec_D3DX_A16L16@@QAE@PAUD3DX_BLT@@@Z"
+name = "_0CD3DXCodec_D3DX_A16L16_QAE_PAUD3DX_BLT_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:38:14+00:00"
+
+["GOLDDETL.0x005e65e2"]
+size = 28
+file = "src/library_d3dx8.h"
+symbol = "??0CD3DXCodec_D3DX_R16G16B16@@QAE@PAUD3DX_BLT@@@Z"
+name = "_0CD3DXCodec_D3DX_R16G16B16_QAE_PAUD3DX_BLT_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:38:16+00:00"
+
+["GOLDDETL.0x005e65fe"]
+size = 28
+file = "src/library_d3dx8.h"
+symbol = "??0CD3DXCodec_D3DX_A16R16G16B16@@QAE@PAUD3DX_BLT@@@Z"
+name = "_0CD3DXCodec_D3DX_A16R16G16B16_QAE_PAUD3DX_BLT_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:38:18+00:00"
+
+["GOLDDETL.0x005e661a"]
+size = 5
+file = "src/library_d3dx8.h"
+symbol = "??1CD3DXCodec_D3DX_A16R16G16B16@@UAE@XZ"
+name = "_1CD3DXCodec_D3DX_A16R16G16B16_UAE_XZ"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:38:20+00:00"
+
+["GOLDDETL.0x005e661f"]
+size = 24
+file = "src/library_d3dx8.h"
+symbol = "??0CD3DXCodec_DXT1@@QAE@PAUD3DX_BLT@@@Z"
+name = "_0CD3DXCodec_DXT1_QAE_PAUD3DX_BLT_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:38:21+00:00"
+
+["GOLDDETL.0x005e6637"]
+size = 24
+file = "src/library_d3dx8.h"
+symbol = "??0CD3DXCodec_DXT2@@QAE@PAUD3DX_BLT@@@Z"
+name = "_0CD3DXCodec_DXT2_QAE_PAUD3DX_BLT_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:38:23+00:00"
+
+["GOLDDETL.0x005e6654"]
+size = 24
+file = "src/library_d3dx8.h"
+symbol = "??0CD3DXCodec_DXT3@@QAE@PAUD3DX_BLT@@@Z"
+name = "_0CD3DXCodec_DXT3_QAE_PAUD3DX_BLT_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:38:29+00:00"
+
+["GOLDDETL.0x005e666c"]
+size = 28
+file = "src/library_d3dx8.h"
+symbol = "??_GCD3DXCodec_DXT3@@UAEPAXI@Z"
+name = "GCD3DXCodec_DXT3_UAEPAXI_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:38:37+00:00"
+
+["GOLDDETL.0x005e6688"]
+size = 24
+file = "src/library_d3dx8.h"
+symbol = "??0CD3DXCodec_DXT4@@QAE@PAUD3DX_BLT@@@Z"
+name = "_0CD3DXCodec_DXT4_QAE_PAUD3DX_BLT_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:38:40+00:00"
+
+["GOLDDETL.0x005e66a0"]
+size = 24
+file = "src/library_d3dx8.h"
+symbol = "??0CD3DXCodec_DXT5@@QAE@PAUD3DX_BLT@@@Z"
+name = "_0CD3DXCodec_DXT5_QAE_PAUD3DX_BLT_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:38:43+00:00"
+
+["GOLDDETL.0x005e6701"]
+size = 24
+file = "src/library_d3dx8.h"
+symbol = "??0CD3DXCodec_UYVY@@QAE@PAUD3DX_BLT@@@Z"
+name = "_0CD3DXCodec_UYVY_QAE_PAUD3DX_BLT_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:38:44+00:00"
+
+["GOLDDETL.0x005e6719"]
+size = 24
+file = "src/library_d3dx8.h"
+symbol = "??0CD3DXCodec_YUY2@@QAE@PAUD3DX_BLT@@@Z"
+name = "_0CD3DXCodec_YUY2_QAE_PAUD3DX_BLT_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:38:46+00:00"
+
+["GOLDDETL.0x005e71c5"]
+size = 550
+file = "src/library_d3dx8.h"
+symbol = "?x3d_D3DXInitFastTable@@YAXPAUD3DXFASTTABLE@@@Z"
+name = "x3d_D3DXInitFastTable_YAXPAUD3DXFASTTABLE_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:38:48+00:00"
+
+["GOLDDETL.0x005e73eb"]
+size = 105
+file = "src/library_d3dx8.h"
+symbol = "?x86_D3DXVec2Transform@@YGPAUD3DXVECTOR4@@PAU1@PBUD3DXVECTOR2@@PBUD3DXMATRIX@@@Z"
+name = "x86_D3DXVec2Transform_YGPAUD3DXVECTOR4_PAU1_PBUD3DXVECTOR2_PBUD3DXMATRIX_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:38:50+00:00"
+
+["GOLDDETL.0x005e7454"]
+size = 53
+file = "src/library_d3dx8.h"
+symbol = "?x86_D3DXVec2TransformNormal@@YGPAUD3DXVECTOR2@@PAU1@PBU1@PBUD3DXMATRIX@@@Z"
+name = "x86_D3DXVec2TransformNormal_YGPAUD3DXVECTOR2_PAU1_PBU1_PBUD3DXMATRIX_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:38:52+00:00"
+
+["GOLDDETL.0x005e7489"]
+size = 139
+file = "src/library_d3dx8.h"
+symbol = "?x86_D3DXVec3Transform@@YGPAUD3DXVECTOR4@@PAU1@PBUD3DXVECTOR3@@PBUD3DXMATRIX@@@Z"
+name = "x86_D3DXVec3Transform_YGPAUD3DXVECTOR4_PAU1_PBUD3DXVECTOR3_PBUD3DXMATRIX_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:38:54+00:00"
+
+["GOLDDETL.0x005e7514"]
+size = 95
+file = "src/library_d3dx8.h"
+symbol = "?x86_D3DXVec3TransformNormal@@YGPAUD3DXVECTOR3@@PAU1@PBU1@PBUD3DXMATRIX@@@Z"
+name = "x86_D3DXVec3TransformNormal_YGPAUD3DXVECTOR3_PAU1_PBU1_PBUD3DXMATRIX_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:38:56+00:00"
+
+["GOLDDETL.0x005e7573"]
+size = 153
+file = "src/library_d3dx8.h"
+symbol = "?x86_D3DXVec4Transform@@YGPAUD3DXVECTOR4@@PAU1@PBU1@PBUD3DXMATRIX@@@Z"
+name = "x86_D3DXVec4Transform_YGPAUD3DXVECTOR4_PAU1_PBU1_PBUD3DXMATRIX_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:38:58+00:00"
+
+["GOLDDETL.0x005e7847"]
+size = 60
+file = "src/library_d3dx8.h"
+symbol = "?x86_D3DXInitFastTable@@YAXPAUD3DXFASTTABLE@@@Z"
+name = "x86_D3DXInitFastTable_YAXPAUD3DXFASTTABLE_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:39:00+00:00"
+
+["GOLDDETL.0x005e8505"]
+size = 154
+file = "src/library_d3dx8.h"
+symbol = "?jpeg_consume_input@D3DX@@YAHPAUjpeg_decompress_struct@1@@Z"
+name = "jpeg_consume_input_D3DX_YAHPAUjpeg_decompress_struct_1_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:39:02+00:00"
+
+["GOLDDETL.0x005ea0db"]
+size = 135
+file = "src/library_d3dx8.h"
+symbol = "?png_format_buffer@D3DX@@YAXPAUpng_struct_def@1@PADPBD@Z"
+name = "png_format_buffer_D3DX_YAXPAUpng_struct_def_1_PADPBD_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:39:03+00:00"
+
+["GOLDDETL.0x005ea1af"]
+size = 37
+file = "src/library_d3dx8.h"
+symbol = "?png_chunk_error@D3DX@@YAXPAUpng_struct_def@1@PBD@Z"
+name = "png_chunk_error_D3DX_YAXPAUpng_struct_def_1_PBD_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:39:05+00:00"
+
+["GOLDDETL.0x005ea1d4"]
+size = 37
+file = "src/library_d3dx8.h"
+symbol = "?png_chunk_warning@D3DX@@YAXPAUpng_struct_def@1@PBD@Z"
+name = "png_chunk_warning_D3DX_YAXPAUpng_struct_def_1_PBD_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:39:07+00:00"
+
+["GOLDDETL.0x005ea46f"]
+size = 32
+file = "src/library_d3dx8.h"
+symbol = "?png_read_update_info@D3DX@@YAXPAUpng_struct_def@1@PAUpng_info_struct@1@@Z"
+name = "png_read_update_info_D3DX_YAXPAUpng_struct_def_1_PAUpng_info_struct_1_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:39:09+00:00"
+
+["GOLDDETL.0x005ea883"]
+size = 291
+file = "src/library_d3dx8.h"
+symbol = "?png_read_destroy@D3DX@@YAXPAUpng_struct_def@1@PAUpng_info_struct@1@1@Z"
+name = "png_read_destroy_D3DX_YAXPAUpng_struct_def_1_PAUpng_info_struct_1_1_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:39:10+00:00"
+
+["GOLDDETL.0x005eaa57"]
+size = 22
+file = "src/library_d3dx8.h"
+symbol = "?png_get_channels@D3DX@@YAEPAUpng_struct_def@1@PAUpng_info_struct@1@@Z"
+name = "png_get_channels_D3DX_YAEPAUpng_struct_def_1_PAUpng_info_struct_1_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:39:12+00:00"
+
+["GOLDDETL.0x005eacf3"]
+size = 191
+file = "src/library_d3dx8.h"
+symbol = "?png_do_bgr@D3DX@@YAXPAUpng_row_info_struct@1@PAE@Z"
+name = "png_do_bgr_D3DX_YAXPAUpng_row_info_struct_1_PAE_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:39:14+00:00"
+
+["GOLDDETL.0x005eadb2"]
+size = 54
+file = "src/library_d3dx8.h"
+symbol = "?png_set_gamma@D3DX@@YAXPAUpng_struct_def@1@NN@Z"
+name = "png_set_gamma_D3DX_YAXPAUpng_struct_def_1_NN_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:39:15+00:00"
+
+["GOLDDETL.0x005eade8"]
+size = 9
+file = "src/library_d3dx8.h"
+symbol = "?png_set_gray_1_2_4_to_8@D3DX@@YAXPAUpng_struct_def@1@@Z"
+name = "png_set_gray_1_2_4_to_8_D3DX_YAXPAUpng_struct_def_1_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:39:17+00:00"
+
+["GOLDDETL.0x005eb1a7"]
+size = 568
+file = "src/library_d3dx8.h"
+symbol = "?png_do_read_filler@D3DX@@YAXPAUpng_row_info_struct@1@PAEKK@Z"
+name = "png_do_read_filler_D3DX_YAXPAUpng_row_info_struct_1_PAEKK_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:39:18+00:00"
+
+["GOLDDETL.0x005ec49d"]
+size = 71
+file = "src/library_d3dx8.h"
+symbol = "?png_set_tRNS@D3DX@@YAXPAUpng_struct_def@1@PAUpng_info_struct@1@PAEHPAUpng_color_16_struct@1@@Z"
+name = "png_set_tRNS_D3DX_YAXPAUpng_struct_def_1_PAUpng_info_struct_1_PAEHPAUpng_color_16_struct_1_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:39:27+00:00"
+
+["GOLDDETL.0x005ec50c"]
+size = 63
+file = "src/library_d3dx8.h"
+symbol = "?png_set_read_fn@D3DX@@YAXPAUpng_struct_def@1@PAXP6AX0PAEI@Z@Z"
+name = "png_set_read_fn_D3DX_YAXPAUpng_struct_def_1_PAXP6AX0PAEI_Z_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:39:33+00:00"
+
+["GOLDDETL.0x005ec54b"]
+size = 72
+file = "src/library_d3dx8.h"
+symbol = "?png_sig_cmp@D3DX@@YAHPAEII@Z"
+name = "png_sig_cmp_D3DX_YAHPAEII_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:39:36+00:00"
+
+["GOLDDETL.0x005ec650"]
+size = 38
+file = "src/library_d3dx8.h"
+symbol = "?png_create_info_struct@D3DX@@YAPAUpng_info_struct@1@PAUpng_struct_def@1@@Z"
+name = "png_create_info_struct_D3DX_YAPAUpng_info_struct_1_PAUpng_struct_def_1_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:39:37+00:00"
+
+["GOLDDETL.0x005ee1c2"]
+size = 52
+file = "src/library_d3dx8.h"
+symbol = "?D3DXEncodeDXT2@@YAJPAEPBUD3DXCOLOR@@@Z"
+name = "D3DXEncodeDXT2_YAJPAEPBUD3DXCOLOR_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:39:39+00:00"
+
+["GOLDDETL.0x005ee1f6"]
+size = 52
+file = "src/library_d3dx8.h"
+symbol = "?D3DXEncodeDXT4@@YAJPAEPBUD3DXCOLOR@@@Z"
+name = "D3DXEncodeDXT4_YAJPAEPBUD3DXCOLOR_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:39:41+00:00"
+
+["GOLDDETL.0x005f0c0b"]
+size = 311
+file = "src/library_d3dx8.h"
+symbol = "?x3d_D3DXQuaternionSlerp@@YGPAUD3DXQUATERNION@@PAU1@PBU1@1M@Z"
+name = "x3d_D3DXQuaternionSlerp_YGPAUD3DXQUATERNION_PAU1_PBU1_1M_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:39:42+00:00"
+
+["GOLDDETL.0x005f0d42"]
+size = 141
+file = "src/library_d3dx8.h"
+symbol = "?x3d_D3DXQuaternionBaryCentric@@YGPAUD3DXQUATERNION@@PAU1@PBU1@11MM@Z"
+name = "x3d_D3DXQuaternionBaryCentric_YGPAUD3DXQUATERNION_PAU1_PBU1_11MM_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:39:44+00:00"
+
+["GOLDDETL.0x005f0dcf"]
+size = 146
+file = "src/library_d3dx8.h"
+symbol = "?x3d_D3DXQuaternionSquad@@YGPAUD3DXQUATERNION@@PAU1@PBU1@111M@Z"
+name = "x3d_D3DXQuaternionSquad_YGPAUD3DXQUATERNION_PAU1_PBU1_111M_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:39:45+00:00"
+
+["GOLDDETL.0x005f0e61"]
+size = 100
+file = "src/library_d3dx8.h"
+symbol = "?x3d_D3DXQuaternionInverse@@YGPAUD3DXQUATERNION@@PAU1@PBU1@@Z"
+name = "x3d_D3DXQuaternionInverse_YGPAUD3DXQUATERNION_PAU1_PBU1_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:39:47+00:00"
+
+["GOLDDETL.0x005f0ec5"]
+size = 167
+file = "src/library_d3dx8.h"
+symbol = "?x3d_D3DXQuaternionLn@@YGPAUD3DXQUATERNION@@PAU1@PBU1@@Z"
+name = "x3d_D3DXQuaternionLn_YGPAUD3DXQUATERNION_PAU1_PBU1_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:39:52+00:00"
+
+["GOLDDETL.0x005f0f6c"]
+size = 165
+file = "src/library_d3dx8.h"
+symbol = "?x3d_D3DXQuaternionExp@@YGPAUD3DXQUATERNION@@PAU1@PBU1@@Z"
+name = "x3d_D3DXQuaternionExp_YGPAUD3DXQUATERNION_PAU1_PBU1_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:39:59+00:00"
+
+["GOLDDETL.0x005f3b83"]
+size = 281
+file = "src/library_d3dx8.h"
+symbol = "?x3d_D3DXMatrixRotationAxis@@YGPAUD3DXMATRIX@@PAU1@PBUD3DXVECTOR3@@M@Z"
+name = "x3d_D3DXMatrixRotationAxis_YGPAUD3DXMATRIX_PAU1_PBUD3DXVECTOR3_M_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:40:01+00:00"
+
+["GOLDDETL.0x005f6ba8"]
+size = 100
+file = "src/library_d3dx8.h"
+symbol = "?x3d_D3DXPlaneNormalize@@YGPAUD3DXPLANE@@PAU1@PBU1@@Z"
+name = "x3d_D3DXPlaneNormalize_YGPAUD3DXPLANE_PAU1_PBU1_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:40:03+00:00"
+
+["GOLDDETL.0x005f6c0c"]
+size = 126
+file = "src/library_d3dx8.h"
+symbol = "?x3d_D3DXPlaneTransform@@YGPAUD3DXPLANE@@PAU1@PBU1@PBUD3DXMATRIX@@@Z"
+name = "x3d_D3DXPlaneTransform_YGPAUD3DXPLANE_PAU1_PBU1_PBUD3DXMATRIX_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:40:05+00:00"
+
+["GOLDDETL.0x005f7fee"]
+size = 429
+file = "src/library_d3dx8.h"
+symbol = "?master_selection@D3DX@@YAXPAUjpeg_decompress_struct@1@@Z"
+name = "master_selection_D3DX_YAXPAUjpeg_decompress_struct_1_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:40:07+00:00"
+
+["GOLDDETL.0x005f819b"]
+size = 301
+file = "src/library_d3dx8.h"
+symbol = "?prepare_for_output_pass@D3DX@@YAXPAUjpeg_decompress_struct@1@@Z"
+name = "prepare_for_output_pass_D3DX_YAXPAUjpeg_decompress_struct_1_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:40:08+00:00"
+
+["GOLDDETL.0x005f82c8"]
+size = 33
+file = "src/library_d3dx8.h"
+symbol = "?finish_output_pass@D3DX@@YAXPAUjpeg_decompress_struct@1@@Z"
+name = "finish_output_pass_D3DX_YAXPAUjpeg_decompress_struct_1_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:40:10+00:00"
+
+["GOLDDETL.0x005f99cf"]
+size = 548
+file = "src/library_d3dx8.h"
+symbol = "?png_read_finish_row@D3DX@@YAXPAUpng_struct_def@1@@Z"
+name = "png_read_finish_row_D3DX_YAXPAUpng_struct_def_1_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:40:11+00:00"
+
+["GOLDDETL.0x005f9bf3"]
+size = 265
+file = "src/library_d3dx8.h"
+symbol = "?crc32@D3DX@@YAKKPBEI@Z"
+name = "crc32_D3DX_YAKKPBEI_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:40:13+00:00"
+
+["GOLDDETL.0x005fa300"]
+size = 512
+file = "src/library_d3dx8.h"
+symbol = "_a_acos"
+name = "a_acos"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:40:14+00:00"
+
+["GOLDDETL.0x005fa500"]
+size = 992
+file = "src/library_d3dx8.h"
+symbol = "_a_log"
+name = "a_log"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:40:16+00:00"
+
+["GOLDDETL.0x005fa8e0"]
+size = 288
+file = "src/library_d3dx8.h"
+symbol = "_a_cos"
+name = "a_cos"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:40:17+00:00"
+
+["GOLDDETL.0x005faa00"]
+size = 1016
+file = "src/library_d3dx8.h"
+symbol = "_a_sin"
+name = "a_sin"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:40:19+00:00"
+
+["GOLDDETL.0x005fadf8"]
+size = 11
+file = "src/library_d3dx8.h"
+symbol = "?jpeg_get_small@D3DX@@YAPAXPAUjpeg_common_struct@1@I@Z"
+name = "jpeg_get_small_D3DX_YAPAXPAUjpeg_common_struct_1_I_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:40:21+00:00"
+
+["GOLDDETL.0x005fae03"]
+size = 11
+file = "src/library_d3dx8.h"
+symbol = "?jpeg_free_small@D3DX@@YAXPAUjpeg_common_struct@1@PAXI@Z"
+name = "jpeg_free_small_D3DX_YAXPAUjpeg_common_struct_1_PAXI_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:40:23+00:00"
+
+["GOLDDETL.0x005fe197"]
+size = 306
+file = "src/library_d3dx8.h"
+symbol = "?ycck_cmyk_convert@D3DX@@YAXPAUjpeg_decompress_struct@1@PAPAPAEIPAPAEH@Z"
+name = "ycck_cmyk_convert_D3DX_YAXPAUjpeg_decompress_struct_1_PAPAPAEIPAPAEH_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:40:33+00:00"
+
+["GOLDDETL.0x005ff9ce"]
+size = 144
+file = "src/library_d3dx8.h"
+symbol = "?init_error_limit@D3DX@@YAXPAUjpeg_decompress_struct@1@@Z"
+name = "init_error_limit_D3DX_YAXPAUjpeg_decompress_struct_1_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:40:52+00:00"
+
+["GOLDDETL.0x005ffa5e"]
+size = 34
+file = "src/library_d3dx8.h"
+symbol = "?finish_pass1@D3DX@@YAXPAUjpeg_decompress_struct@1@@Z"
+name = "finish_pass1_D3DX_YAXPAUjpeg_decompress_struct_1_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:41:05+00:00"
+
+["GOLDDETL.0x005ffca4"]
+size = 203
+file = "src/library_d3dx8.h"
+symbol = "?select_ncolors@D3DX@@YAHPAUjpeg_decompress_struct@1@QAH@Z"
+name = "select_ncolors_D3DX_YAHPAUjpeg_decompress_struct_1_QAH_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:41:18+00:00"
+
+["GOLDDETL.0x0060050f"]
+size = 54
+file = "src/library_d3dx8.h"
+symbol = "?alloc_fs_workspace@D3DX@@YAXPAUjpeg_decompress_struct@1@@Z"
+name = "alloc_fs_workspace_D3DX_YAXPAUjpeg_decompress_struct_1_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:41:32+00:00"
+
+["GOLDDETL.0x00600545"]
+size = 202
+file = "src/library_d3dx8.h"
+symbol = "?start_pass_1_quant@D3DX@@YAXPAUjpeg_decompress_struct@1@E@Z"
+name = "start_pass_1_quant_D3DX_YAXPAUjpeg_decompress_struct_1_E_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:41:46+00:00"
+
+["GOLDDETL.0x0060060f"]
+size = 20
+file = "src/library_d3dx8.h"
+symbol = "?new_color_map_1_quant@D3DX@@YAXPAUjpeg_decompress_struct@1@@Z"
+name = "new_color_map_1_quant_D3DX_YAXPAUjpeg_decompress_struct_1_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:42:00+00:00"
+
+["GOLDDETL.0x00600f71"]
+size = 281
+file = "src/library_d3dx8.h"
+symbol = "?adler32@D3DX@@YAKKPBEI@Z"
+name = "adler32_D3DX_YAKKPBEI_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:42:16+00:00"
+
+["GOLDDETL.0x0060108a"]
+size = 16
+file = "src/library_d3dx8.h"
+symbol = "?zcalloc@D3DX@@YAPAXPAXII@Z"
+name = "zcalloc_D3DX_YAPAXPAXII_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:42:33+00:00"
+
+["GOLDDETL.0x006055de"]
+size = 56
+file = "src/library_libcmt.h"
+symbol = "__cfltcvt_init"
+name = "_cfltcvt_init"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:42:48+00:00"
+
+["GOLDDETL.0x00606a2d"]
+size = 45
+file = "src/library_libcmt.h"
+symbol = "__cinit"
+name = "_cinit"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:43:04+00:00"
+
+["GOLDDETL.0x00606b50"]
+size = 16
+file = "src/library_libcmt.h"
+symbol = "libcmt_sections_00606b50"
+name = "libcmt_sections_00606b50"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:46:27+00:00"
+
+[["GOLDDETL.0x00606b50".library_sections]]
+offset = 0
+size = 16
+object = "msvc-6.0-sp5-pp_libcmt_stock.lib:build\\intel\\mt_obj\\strchr.obj"
+section = 1
+name = ".text"
+["GOLDDETL.0x00608484"]
+size = 47
+file = "src/library_libcmt.h"
+symbol = "___onexitinit"
+name = "__onexitinit"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:43:35+00:00"
+
+["GOLDDETL.0x0060a2c7"]
+size = 355
+file = "src/library_libcmt.h"
+symbol = "__trandisp2"
+name = "_trandisp2"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:43:51+00:00"
+
+["GOLDDETL.0x0060b0f4"]
+size = 199
+file = "src/library_libcmt.h"
+symbol = "__adj_fprem1"
+name = "_adj_fprem1"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:44:07+00:00"
+
+["GOLDDETL.0x0060bd70"]
+size = 350
+file = "src/library_libcmt.h"
+symbol = "libcmt_sections_0060bd70"
+name = "libcmt_sections_0060bd70"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:46:45+00:00"
+
+[["GOLDDETL.0x0060bd70".library_sections]]
+offset = 0
+size = 350
+object = "msvc-6.0-sp5-pp_libcmt_stock.lib:..\\build\\intel\\mt_obj\\87tran.obj"
+section = 1
+name = ".text"
+["GOLDDETL.0x0060bece"]
+size = 169
+file = "src/library_libcmt.h"
+symbol = "__ffexpm1"
+name = "_ffexpm1"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:44:32+00:00"
+
+["GOLDDETL.0x0061139e"]
+size = 182
+file = "src/library_libcmt.h"
+symbol = "___dtold"
+name = "__dtold"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:44:47+00:00"
+
+["GOLDDETL.0x00611454"]
+size = 9
+file = "src/library_libcmt.h"
+symbol = "__fptrap"
+name = "_fptrap"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:45:04+00:00"
+
+["GOLDDETL.0x006122b8"]
+size = 46
+file = "src/library_libcmt.h"
+symbol = "___tzset"
+name = "__tzset"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:45:15+00:00"
+
+["GOLDDETL.0x00612e11"]
+size = 13
+file = "src/library_libcmt.h"
+symbol = "?__CxxRestoreUnhandledExceptionFilter@@YAXXZ"
+name = "CxxRestoreUnhandledExceptionFilter_YAXXZ"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:45:34+00:00"
+
+["GOLDDETL.0x00612e70"]
+size = 208
+file = "src/library_libcmt.h"
+symbol = "__stricmp"
+name = "_stricmp"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-22T12:45:47+00:00"
