@@ -95,8 +95,8 @@ void d2_DrawValueGauge(int slotIndex, int surfaceArg)
 	ende_form = d2_GetResourceBankEntry(bank, 0);
 	rahmen_form = d2_GetResourceBankEntry(bank, 3);
 	marke_form = d2_GetResourceBankEntry(bank, 6);
-	flags = elem[0x22];
 	barLen = elem[0x23];
+	flags = elem[0x22];
 	curVal = elem[0x1f];
 	minVal = elem[0x20];
 	maxVal = elem[0x21];
@@ -282,7 +282,7 @@ void d2_DrawValueGauge(int slotIndex, int surfaceArg)
 			cb = 0;
 		}
 		h = ((short*) elem)[11];
-		if (h + ((short*) elem)[9] <= ((int*) surface)[0xc] && ((int*) surface)[10] <= ((short*) elem)[9]) {
+		if (((int*) surface)[0xc] >= h + ((short*) elem)[9] && ((int*) surface)[10] <= ((short*) elem)[9]) {
 			for (y = 0; y < h; y++) {
 				for (x = 0; (double) x < (double) fillPx; x++) {
 					packed = d3_PackSurfaceRgb(cr, cg, cb);
