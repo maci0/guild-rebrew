@@ -15471,8 +15471,17 @@
   },
   {
     "va": 5290480,
-    "size": 2336,
-    "name": "fcn.0050b9f0"
+    "size": 2330,
+    "name": "fcn.0050b9f0",
+    "extent_history": [
+      {
+        "old_size": 2336,
+        "new_size": 2330,
+        "reason": "The function is 2330 bytes; the stored 2336-byte extent adds six trailing NOPs (90 90 90 90 90 90 at 0x0050c30a), as on GOLD.",
+        "binary_hash": "d6f20fda136cd7ced612b96094e527a137f129543753f0fec0e357f6aecb3074",
+        "changed_at": "2026-12-22T10:13:29.087764+00:00"
+      }
+    ]
   },
   {
     "va": 5292816,
