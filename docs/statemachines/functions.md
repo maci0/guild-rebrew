@@ -1479,9 +1479,9 @@ Game functions cited as the source of a machine.
 | `d2_UpdateSelectedControlDrag` | [Selected field control (text input, spin value, cycle field)](machines/ui/ui-selected-control.md) | source | RELOC |
 | `d2_UpdateSelectionPanel` | [Building panel work icon](machines/ui/ui-d2-building-panel-work-icon.md) | native | RELOC |
 | `d2_UpdateSelectionPanel` | [Selection info panel content refresh](machines/ui/ui-d2-selection-panel-refresh.md) | native | RELOC |
-| `d2_UpdateSelectionPanels` | [Selection info panel](machines/ui/ui-d2-selection-info-panel.md) | native | NEAR_MATCHING |
-| `d2_UpdateSelectionPanels` | [Selection info panel buttons](machines/ui/ui-d2-selection-panel-buttons.md) | native | NEAR_MATCHING |
-| `d2_UpdateSelectionPanels` | [Town view and HUD](machines/ui/map-ui-hud.md) | native | NEAR_MATCHING |
+| `d2_UpdateSelectionPanels` | [Selection info panel](machines/ui/ui-d2-selection-info-panel.md) | native | SIZE_MISMATCH |
+| `d2_UpdateSelectionPanels` | [Selection info panel buttons](machines/ui/ui-d2-selection-panel-buttons.md) | native | SIZE_MISMATCH |
+| `d2_UpdateSelectionPanels` | [Town view and HUD](machines/ui/map-ui-hud.md) | native | SIZE_MISMATCH |
 | `d2_UpdateTrainingRows` | [Training dialog unit row](machines/ui/ui-d2-training-row.md) | source | RELOC |
 | `d2_UpdateTrainingRows` | [Training row item button](machines/ui/ui-d2-training-row-item-button.md) | source | RELOC |
 | `d2_UpdateTrainingRows` | [Workshop and guard rooms](machines/ui/map-ui-workshops.md) | source | RELOC |
@@ -1888,8 +1888,8 @@ Game functions cited as the source of a machine.
 | `d3d_ApplyRenderOptions` | [Gold render option cache](machines/engine3d/d3d-gold-render-options.md) | native | SIZE_MISMATCH |
 | `d3d_BeginScene` | [Frame and scene rendering](machines/engine3d/map-engine3d-frame.md) | source | RELOC |
 | `d3d_BeginScene` | [Frame start render switches (Gold)](machines/engine3d/d3d-begin-scene-flags.md) | source | RELOC |
-| `d3d_CreateRenderDevice` | [Gold render option cache](machines/engine3d/d3d-gold-render-options.md) | native | SIZE_MISMATCH |
-| `d3d_CreateRenderDevice` | [W-buffer depth mode switch](machines/engine3d/d3-wbuffer-mode.md) | native | SIZE_MISMATCH |
+| `d3d_CreateRenderDevice` | [Gold render option cache](machines/engine3d/d3d-gold-render-options.md) | native | STUB |
+| `d3d_CreateRenderDevice` | [W-buffer depth mode switch](machines/engine3d/d3-wbuffer-mode.md) | native | STUB |
 | `d3d_ReleaseRenderDevice` | [W-buffer depth mode switch](machines/engine3d/d3-wbuffer-mode.md) | source | RELOC |
 | `d3e_ReadSceneEvents` | [Scene and object script event table](machines/engine3d/d3-scene-event-table.md) | source | RELOC |
 | `d3e_RegisterSceneEvent` | [Scene and object script event table](machines/engine3d/d3-scene-event-table.md) | source | RELOC |

@@ -238,7 +238,7 @@ stateDiagram-v2
 | `d2_UpdateQuickChatOverlay` | C source | RELOC | GOLDTL `0x00536b10` | [`d2_UpdateQuickChatOverlay.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateQuickChatOverlay.c) |
 | `d2_UpdateBuildingCameraAndUi` | native disassembly | RELOC | GOLDTL `0x00533090` | [`d2_UpdateBuildingCameraAndUi.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateBuildingCameraAndUi.c) |
 | `d2_UpdateSceneTooltip` | native disassembly | SIZE_MISMATCH | GOLDTL `0x00590670` | [`d2_UpdateSceneTooltip.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateSceneTooltip.c) |
-| `d2_UpdateSelectionPanels` | native disassembly | NEAR_MATCHING | GOLDTL `0x0052f7b0` | [`d2_UpdateSelectionPanels.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateSelectionPanels.c) |
+| `d2_UpdateSelectionPanels` | native disassembly | SIZE_MISMATCH | GOLDTL `0x0052f7b0` | [`d2_UpdateSelectionPanels.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateSelectionPanels.c) |
 | `d2_ShowStatusBanner` | C source | RELOC | GOLDTL `0x00533a40` | [`d2_ShowStatusBanner.c`](../../../../src/Develop/Units/d2.v1/d2_ShowStatusBanner.c) |
 | `d2_UpdateHoverTooltip` | C source | RELOC | GOLDTL `0x00531d20` | [`d2_UpdateHoverTooltip.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateHoverTooltip.c) |
 | `d2_RunWorldHudLoop` | C source | RELOC | GOLDTL `0x0059a340` | [`d2_RunWorldHudLoop.c`](../../../../src/Develop/Units/d2.v1/d2_RunWorldHudLoop.c) |

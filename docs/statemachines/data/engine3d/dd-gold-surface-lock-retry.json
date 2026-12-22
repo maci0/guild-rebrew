@@ -81,7 +81,7 @@
       "event": "lock-result",
       "guard": "hr == 0",
       "doc": "The picture memory is open and the game can draw into it.",
-      "src": "dd_Dd_vesa.c:1193"
+      "src": "dd_Dd_vesa.c:1194"
     },
     {
       "from": "trying",
@@ -89,14 +89,14 @@
       "event": "lock-result",
       "guard": "hr == 1",
       "doc": "Result 0x887601c2 means the surface was lost, which can be repaired.",
-      "src": "dd_Dd_vesa.c:1196"
+      "src": "dd_Dd_vesa.c:1197"
     },
     {
       "from": "trying",
       "to": "failed",
       "event": "lock-result",
       "doc": "Any other error ends the attempt.",
-      "src": "dd_Dd_vesa.c:1197"
+      "src": "dd_Dd_vesa.c:1198"
     },
     {
       "from": "restoring",
@@ -104,14 +104,14 @@
       "event": "restore-result",
       "guard": "restore_ok",
       "doc": "The surface has memory again, so the lock is repeated.",
-      "src": "dd_Dd_vesa.c:1196"
+      "src": "dd_Dd_vesa.c:1197"
     },
     {
       "from": "restoring",
       "to": "failed",
       "event": "restore-result",
       "doc": "The surface cannot be restored yet, typically while the game is still in the background.",
-      "src": "dd_Dd_vesa.c:1197"
+      "src": "dd_Dd_vesa.c:1198"
     }
   ],
   "notes": [

@@ -182,6 +182,6 @@
   "notes": [
     "The election code collects at most min(pcount, 4) applicants by scanning all characters for a matching +0x168 byte.",
     "The decrement on the twin seat only happens while that seat has status 3 and a nonzero count (aemter.c:1101).",
-    "The count is also overwritten wholesale when a save game is loaded (amt_fio_LoadAemter, aemter.c:5165); that writer is not modelled."
+    "The count is also overwritten wholesale when a save game is loaded (amt_fio_LoadAemter, aemter.c:5164); that writer is not modelled."
   ]
 }

@@ -43,7 +43,7 @@ stateDiagram-v2
 | 1 | No smoke | update |  | No smoke | Nobody works, it is outside opening hours, or the building has no chimney marker. |  |  | `gm_UpdateBuildingSmokeEffect.c:73` |
 | 2 | Smoking | update | `!worker_busy \|\| worker_hidden` | No smoke | Work has stopped: the script is asked to exit and the id is cleared. | `smoking = 0` | `evt_FindScriptById` `evt_RequestScriptExit` | `gm_UpdateBuildingSmokeEffect.c:60` |
 | 3 | Smoking | update |  | Smoking | Still working; the running script is left alone, also after closing time. |  |  | `gm_UpdateBuildingSmokeEffect.c:69` |
-| 4 | Smoking | destroy |  | No smoke | The building is destroyed: its smoke script is asked to exit and the id is cleared. | `smoking = 0` | `evt_FindScriptById` `evt_RequestScriptExit` | `command.c:6622` |
+| 4 | Smoking | destroy |  | No smoke | The building is destroyed: its smoke script is asked to exit and the id is cleared. | `smoking = 0` | `evt_FindScriptById` `evt_RequestScriptExit` | `command.c:6632` |
 
 ## Events
 

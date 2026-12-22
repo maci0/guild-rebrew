@@ -49,8 +49,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 Free | add | `free_slot` | 1 Active | The crime is stored with a new id, the neighbourhood's crime level rises, and every character whose running action of type 0x18 targets the offender (target_id) receives evidence, until gs_AddBeweis fails. When the command has an output buffer, each witness of type 6 or 7 also gets a message naming the offender. |  | `cm_FindFreeCrimeSlot` `gm_IncrementMissionActionCount` `gm_AddNeighborhoodLawEffect` `he_StartHandlungSearch` `gs_AddBeweis` `he_NotifyCrimeRecorded` | `command.c:5949` |
-| 1 | 0 Free | add |  | 0 Free | All 512 records are in use, so the crime is not recorded. |  |  | `command.c:5944` |
+| 0 | 0 Free | add | `free_slot` | 1 Active | The crime is stored with a new id, the neighbourhood's crime level rises, and every character whose running action of type 0x18 targets the offender (target_id) receives evidence, until gs_AddBeweis fails. When the command has an output buffer, each witness of type 6 or 7 also gets a message naming the offender. |  | `cm_FindFreeCrimeSlot` `gm_IncrementMissionActionCount` `gm_AddNeighborhoodLawEffect` `he_StartHandlungSearch` `gs_AddBeweis` `he_NotifyCrimeRecorded` | `command.c:5959` |
+| 1 | 0 Free | add |  | 0 Free | All 512 records are in use, so the crime is not recorded. |  |  | `command.c:5954` |
 | 2 | 1 Active | hold |  | Held by a court action | A trial starts: the crimes of the accused for which the accuser holds evidence are reserved for this trial. |  |  | `cm_UpdateStraftatState.c:34` |
 | 3 | Held by a court action | unhold |  | 1 Active | The trial released the crime without a verdict on it, so it is on file again. |  |  | `cm_UpdateStraftatState.c:46` |
 | 4 | 1 Active | remove | `count > 1 && !force` | 1 Active | Ageing: the crime loses one step of life and stays on file because some life is left. | `count--`<br>`ret = 2`<br>returns `2` |  | `gs_RemoveStraftat.c:38` |

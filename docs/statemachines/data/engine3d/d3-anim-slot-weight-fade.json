@@ -119,7 +119,7 @@
         "weight = 1000",
         "stop = 0"
       ],
-      "src": "d3_anim_frames.c:189",
+      "src": "d3_anim_frames.c:296",
       "doc": "A newly attached animation has full influence and no fade is running."
     },
     {

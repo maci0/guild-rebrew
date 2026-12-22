@@ -117,7 +117,7 @@
         "node = 0",
         "moved = 0"
       ],
-      "src": "d3_anim_frames.c:186",
+      "src": "d3_anim_frames.c:293",
       "doc": "A newly attached animation has no follow window."
     },
     {

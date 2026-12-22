@@ -513,11 +513,6 @@
     "reason": "Load step that turns saved ids back into pointers: city and market entities, entity links, object owner chains, scene object handlers, action and reference tables."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_RebuildPopulationStats.c",
-    "verdict": "stateless",
-    "reason": "GOLD only: clears and recomputes the 0x68 byte population block (count, age bands, eligible share, health ratios) from the entity table."
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/gm_RecordAssassinEvidence.c",
     "verdict": "part-of",
     "machine": "action-assassin",

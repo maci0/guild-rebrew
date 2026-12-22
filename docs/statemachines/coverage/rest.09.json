@@ -1157,18 +1157,6 @@
     "reason": "Builds a two frame morph animation from a source frame to a target model or animation frame (point and bone deltas, quantized) and links it into the animation list."
   },
   {
-    "file": "src/Develop/Units/d3/d3_CreateObjectAnimation.c",
-    "verdict": "part-of",
-    "machine": "d3-path-anim-playback",
-    "reason": "Replaces an object's path animation at +0x1d0 with a new one built from keyframes (mesh and camera kinds only), setting the start record, step and clock forward or, for reverse play, from the last key."
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_CreateObjectKeyframeAnimation.c",
-    "verdict": "part-of",
-    "machine": "d3-path-anim-playback",
-    "reason": "GOLD counterpart of d3_CreateObjectAnimation that also accepts objects whose backup kind is 4."
-  },
-  {
     "file": "src/Develop/Units/d3/d3_CreateObjectMesh.c",
     "verdict": "stateless",
     "reason": "Creates a D3DX mesh for an object and copies its face indices and vertex data into it."

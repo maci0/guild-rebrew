@@ -88,7 +88,8 @@
   {
     "file": "src/Develop/Units/d3/d3_anim_frames.c",
     "verdict": "part-of",
-    "machine": "d3-anim-slot-playback"
+    "machine": "d3-anim-slot-playback",
+    "reason": "Also part of d3-path-anim-playback: d3_CreateObjectAnimation replaces an object's path animation at +0x1d0 with one built from keyframes, setting the start record, step and clock forward or, for reverse play, from the last key. GOLD and GOLDDE also accept object kind 4 at +0x21c."
   },
   {
     "file": "src/Develop/Units/d3/d3_debug_object_input.c",

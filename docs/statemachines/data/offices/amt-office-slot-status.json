@@ -262,7 +262,7 @@
         "holder = 0",
         "setter = 0"
       ],
-      "doc": "The holder is removed and the office is closed for the rest of the day. Senders include dismissals by guild privilege and the office audit, council holders who no longer qualify, a lost duel or trial punishment, and the election round when a motion's holder is gone but its setter lives (aemter.c:3269).",
+      "doc": "The holder is removed and the office is closed for the rest of the day. Senders include dismissals by guild privilege and the office audit, council holders who no longer qualify, a lost duel or trial punishment, and the election round when a motion's holder is gone but its setter lives (aemter.c:3268).",
       "src": "aemter.c:1160"
     },
     {
