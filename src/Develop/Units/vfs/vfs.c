@@ -453,9 +453,9 @@ void vfs_AddFile(
 				}
 				/* clang-format on */
 #endif
-				src = (char*) dir->files + off;
 				dst = (char*) (mem + mid + 1);
 				cnt = dir->count * sizeof(VFS_FILE) - off;
+				src = (char*) dir->files + off;
 #ifdef NOASM
 				{
 					char* copy_dst_ = (char*) (dst);
@@ -515,9 +515,9 @@ void vfs_AddFile(
 			return;
 		}
 		if (offset > f->offset || offset == (unsigned int) -1 || archive < f->archive) {
-			f->archive = archive;
-			f->source = source;
 			f->stamp = stamp;
+			f->source = source;
+			f->archive = archive;
 			f->offset = offset;
 			f->packed = packed;
 		}
@@ -1537,14 +1537,14 @@ char vfs_RemoveFile(char* path, VFS_DIR* root)
 	return 0;
 }
 #if defined(REBREW_SERVER) || defined(REBREW_GOLD)
+extern int unzGoToFilePos(char* file, unsigned long pos, unsigned long num);
+extern int unzOpenCurrentFile(char* file);
 /* Opens path below root (TL client 0x42ff50; its messages name it vfs:Open and vfs_Tfopen). mode letters:
  * R or W read or write, B or T binary or text, Z or N gzip or plain. A file inside a zip archive opens as
  * the archive member; a loose or new file through gzopen or fopen. */
 /* ADDRESS: GOLDDE 0x00430470 */
 void* vfs_Tfopen(char* path, char* mode, VFS_DIR* root)
 {
-	extern int unzGoToFilePos(char* file, unsigned long pos, unsigned long num);
-	extern int unzOpenCurrentFile(char* file);
 	char* stream;
 	unsigned char packed;
 	unsigned char binary;
@@ -1670,8 +1670,8 @@ void* vfs_Tfopen(char* path, char* mode, VFS_DIR* root)
 		((vfs_mode_bits*) (stream + 0x13c))->read = 1;
 	set_mode:
 		((vfs_mode_bits*) (stream + 0x13c))->b1 = binary;
-		vfs_OpenStreamCount++;
 		((vfs_mode_bits*) (stream + 0x13c))->compressed = packed;
+		vfs_OpenStreamCount++;
 		return stream;
 	}
 	for (p = path; *p == '\\' || *p == '/'; p++) {
@@ -1775,11 +1775,11 @@ void* vfs_Tfopen(char* path, char* mode, struct VFS_DIR* root)
 	unsigned long info[0x14];
 
 	stream = 0;
-	if (!path || !*path || !mode || !root) {
+	if (!path || !*path || !root || !mode) {
 		return stream;
 	}
-	read = 1;
 	binary = 1;
+	read = 1;
 	packed = 1;
 	for (p = mode; *p; p++) {
 		switch (toupper(*p)) {

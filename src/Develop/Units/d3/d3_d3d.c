@@ -39,7 +39,48 @@ int __stdcall d3d_SelectTexturePixelFormat(unsigned int* format, unsigned int* s
 		format[2] == selection_local[1]) {
 		((unsigned char*) selection_local)[0x4e] = 1;
 		selection_local[0] = bits;
-		memcpy(selection_local + 2, format, 32);
+		{
+			char* dst;
+			int n;
+			n = 32;
+			dst = (char*) (selection_local + 2);
+#ifdef NOASM
+			{
+				char* copy_dst_ = (char*) (dst);
+				const char* copy_src_ = (const char*) (format);
+				int copy_len_ = (int) (n);
+
+				while (copy_len_-- > 0) {
+					*copy_dst_++ = *copy_src_++;
+				}
+			}
+#else
+			/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
+			 * destination boundary, then dwords, then the tail. Inputs: edi
+			 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
+			 * edi. Asm because the original likely used an inline asm copy macro, and
+			 * no MSVC 6 memcpy spelling emits this sequence (docs/handwritten-asm.md). */
+			/* clang-format off */
+			__asm {
+				mov edi, dst         ; edi = destination
+				mov esi, format      ; esi = source
+				mov ebx, n           ; ebx = byte count
+				lea ecx, [edi+edi*2] ; ecx = 3 * destination
+				and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+				sub ebx, ecx         ; bytes left after the head
+				jle short L1         ; too short for the aligned path: do it all bytewise
+				rep movsb            ; copy one byte at a time
+				mov ecx, ebx         ; ecx = bytes after the head
+				and ebx, 3           ; ebx = tail bytes
+				shr ecx, 2           ; ecx = whole dwords
+				rep movsd            ; copy four bytes at a time
+			L1:
+				add ecx, ebx         ; ecx = remaining bytes
+				rep movsb            ; copy one byte at a time
+			}
+			/* clang-format on */
+#endif
+		}
 	}
 	if ((format[1] & 3) != 0 || bits < 8) {
 		return 1;
@@ -58,7 +99,48 @@ int __stdcall d3d_SelectTexturePixelFormat(unsigned int* format, unsigned int* s
 		 (bits >= selection_local[0] &&
 		  abs((bits - selection_local[0])) < abs((selection_local[5] - selection_local[0]))) ||
 		 (bits == selection_local[5] && sum > selection_local[6] + selection_local[7] + selection_local[8]))) {
-		memcpy(selection_local + 2, format, 32);
+		{
+			char* dst;
+			int n;
+			dst = (char*) (selection_local + 2);
+			n = 32;
+#ifdef NOASM
+			{
+				char* copy_dst_ = (char*) (dst);
+				const char* copy_src_ = (const char*) (format);
+				int copy_len_ = (int) (n);
+
+				while (copy_len_-- > 0) {
+					*copy_dst_++ = *copy_src_++;
+				}
+			}
+#else
+			/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
+			 * destination boundary, then dwords, then the tail. Inputs: edi
+			 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
+			 * edi. Asm because the original likely used an inline asm copy macro, and
+			 * no MSVC 6 memcpy spelling emits this sequence (docs/handwritten-asm.md). */
+			/* clang-format off */
+			__asm {
+				mov edi, dst         ; edi = destination
+				mov esi, format      ; esi = source
+				mov ebx, n           ; ebx = byte count
+				lea ecx, [edi+edi*2] ; ecx = 3 * destination
+				and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+				sub ebx, ecx         ; bytes left after the head
+				jle short L2         ; too short for the aligned path: do it all bytewise
+				rep movsb            ; copy one byte at a time
+				mov ecx, ebx         ; ecx = bytes after the head
+				and ebx, 3           ; ebx = tail bytes
+				shr ecx, 2           ; ecx = whole dwords
+				rep movsd            ; copy four bytes at a time
+			L2:
+				add ecx, ebx         ; ecx = remaining bytes
+				rep movsb            ; copy one byte at a time
+			}
+			/* clang-format on */
+#endif
+		}
 	}
 	redBits = 0;
 	mask = format[4];
@@ -93,7 +175,48 @@ int __stdcall d3d_SelectTexturePixelFormat(unsigned int* format, unsigned int* s
 			blueBits == *(unsigned char*) 0x1464fbd) {
 			*(unsigned char*) 0xfe7a0c = 1;
 		}
-		memcpy(selection_local + 11, format, 32);
+		{
+			char* dst;
+			int n;
+			dst = (char*) (selection_local + 11);
+			n = 32;
+#ifdef NOASM
+			{
+				char* copy_dst_ = (char*) (dst);
+				const char* copy_src_ = (const char*) (format);
+				int copy_len_ = (int) (n);
+
+				while (copy_len_-- > 0) {
+					*copy_dst_++ = *copy_src_++;
+				}
+			}
+#else
+			/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
+			 * destination boundary, then dwords, then the tail. Inputs: edi
+			 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
+			 * edi. Asm because the original likely used an inline asm copy macro, and
+			 * no MSVC 6 memcpy spelling emits this sequence (docs/handwritten-asm.md). */
+			/* clang-format off */
+			__asm {
+				mov edi, dst         ; edi = destination
+				mov esi, format      ; esi = source
+				mov ebx, n           ; ebx = byte count
+				lea ecx, [edi+edi*2] ; ecx = 3 * destination
+				and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+				sub ebx, ecx         ; bytes left after the head
+				jle short L3         ; too short for the aligned path: do it all bytewise
+				rep movsb            ; copy one byte at a time
+				mov ecx, ebx         ; ecx = bytes after the head
+				and ebx, 3           ; ebx = tail bytes
+				shr ecx, 2           ; ecx = whole dwords
+				rep movsd            ; copy four bytes at a time
+			L3:
+				add ecx, ebx         ; ecx = remaining bytes
+				rep movsb            ; copy one byte at a time
+			}
+			/* clang-format on */
+#endif
+		}
 	}
 	return 1;
 }
@@ -111,13 +234,53 @@ void d3d_ChooseTextureFormats(unsigned int bits, unsigned int fourCC, unsigned i
 	void* device;
 
 	selection = (unsigned int*) 0xfe79c0;
-	memset(selection, 0, 0x50);
+	{
+		int n;
+		char* dst;
+		n = 0x50;
+		dst = (char*) selection;
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) (dst);
+			int fill_len_ = (int) (n);
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
+		}
+#else
+		/* Block fill: zero ebx bytes at edi: bytewise up to a 4-byte boundary,
+		 * then dwords, then the tail. Inputs: edi destination, ebx byte count.
+		 * Clobbers eax, ebx, ecx and edi. Asm because the original likely used an
+		 * inline asm fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, dst         ; edi = destination
+			mov ebx, n           ; ebx = byte count
+			xor eax, eax         ; fill value 0
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short L1         ; too short for the aligned path: do it all bytewise
+			rep stosb            ; fill one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep stosd            ; fill four bytes at a time
+		L1:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep stosb            ; fill one byte at a time
+		}
+		/* clang-format on */
+#endif
+	}
 	selection[0] = bits;
 	device = d3d_Device;
-	selection[10] = secondaryBits;
 	selection[1] = fourCC;
-	*(unsigned char*) 0xfe7a0e = 0;
+	selection[10] = secondaryBits;
 	*(unsigned char*) 0xfe7a0c = 0;
+	*(unsigned char*) 0xfe7a0e = 0;
 	d3d_LastResult = ((int(__stdcall*)(void*, void*, void*))(
 		*(void***) device
 	)[8])(device, (void*) d3d_SelectTexturePixelFormat, selection);
@@ -220,8 +383,8 @@ char d3d_SelectRenderDevice(int bits, HWND owner, int dialogOption)
 				if (io_ReadRegistryString((HKEY) key, "d3d_Guid", buffer) && d3_ParseGuid(buffer, &guid)) {
 					for (i = 0; i < *(int*) 0x1464fa8; ++i) {
 						if (memcmp(&guid, (void*) (0x14635e0 + i * 0x338), 16) == 0) {
-							selected = i;
 							needPrompt = 0;
+							selected = i;
 						}
 					}
 				}
@@ -234,9 +397,52 @@ char d3d_SelectRenderDevice(int bits, HWND owner, int dialogOption)
 			prompted = 1;
 		}
 	}
-	memcpy((void*) 0xfe7680, (void*) (0x14635e0 + selected * 0x338), 0x338);
-	*(int*) 0xfe7608 = (*(unsigned char*) 0xfe798d & 4) != 0 ? 0x800 : 0x6000;
+	{
+		int n;
+		char* src;
+		char* dst;
+		n = 0x338;
+		src = (char*) ((void*) (0x14635e0 + selected * 0x338));
+		dst = (char*) ((void*) 0xfe7680);
+#ifdef NOASM
+		{
+			char* copy_dst_ = (char*) (dst);
+			const char* copy_src_ = (const char*) (src);
+			int copy_len_ = (int) (n);
+
+			while (copy_len_-- > 0) {
+				*copy_dst_++ = *copy_src_++;
+			}
+		}
+#else
+		/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
+		 * destination boundary, then dwords, then the tail. Inputs: edi
+		 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
+		 * edi. Asm because the original likely used an inline asm copy macro, and
+		 * no MSVC 6 memcpy spelling emits this sequence (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, dst         ; edi = destination
+			mov esi, src         ; esi = source
+			mov ebx, n           ; ebx = byte count
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short L1         ; too short for the aligned path: do it all bytewise
+			rep movsb            ; copy one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep movsd            ; copy four bytes at a time
+		L1:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep movsb            ; copy one byte at a time
+		}
+		/* clang-format on */
+#endif
+	}
 	*(unsigned char*) 0x633434 = *(int*) 0xfe79b4 > 1;
+	*(int*) 0xfe7608 = (*(unsigned char*) 0xfe798d & 4) != 0 ? 0x800 : 0x6000;
 	return 1;
 }
 
@@ -300,7 +506,6 @@ int __stdcall d3d_SelectDepthPixelFormat(unsigned int* format, unsigned int* sel
 {
 	unsigned int type;
 	unsigned int count;
-	unsigned int first;
 	unsigned int last;
 	unsigned char* dst;
 
@@ -312,20 +517,59 @@ int __stdcall d3d_SelectDepthPixelFormat(unsigned int* format, unsigned int* sel
 
 	count = selection[5];
 	if (count != 0) {
-		first = selection[0];
-		if (last < first) {
+		type = selection[0];
+		if (last < type) {
 			return 1;
 		}
-		count = count - first;
-		last = last - first;
+		count = count - type;
+		last = last - type;
 		if (last > count) {
 			return 1;
 		}
 	}
 
-	*(volatile unsigned int*) &selection = 32;
-	*(volatile unsigned char**) &dst = (unsigned char*) selection + 8;
-	memcpy(dst, format, *(volatile unsigned int*) &selection);
+	*(unsigned char**) &dst = (unsigned char*) selection + 8;
+	*(unsigned int*) &selection = 32;
+	{
+		int n;
+		n = (int) (*(unsigned int*) &selection);
+#ifdef NOASM
+		{
+			char* copy_dst_ = (char*) (dst);
+			const char* copy_src_ = (const char*) (format);
+			int copy_len_ = (int) (n);
+
+			while (copy_len_-- > 0) {
+				*copy_dst_++ = *copy_src_++;
+			}
+		}
+#else
+		/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
+		 * destination boundary, then dwords, then the tail. Inputs: edi
+		 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
+		 * edi. Asm because the original likely used an inline asm copy macro, and
+		 * no MSVC 6 memcpy spelling emits this sequence (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, dst         ; edi = destination
+			mov esi, format      ; esi = source
+			mov ebx, n           ; ebx = byte count
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short L1         ; too short for the aligned path: do it all bytewise
+			rep movsb            ; copy one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep movsd            ; copy four bytes at a time
+		L1:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep movsb            ; copy one byte at a time
+		}
+		/* clang-format on */
+#endif
+	}
 
 	return 1;
 }
@@ -436,15 +680,98 @@ char d3d_CreateRenderDevice(unsigned int bits, unsigned int fourCC, unsigned int
 		}
 		ptr = desc;
 		depthBits_local = 124;
-		memset(ptr, 0, depthBits_local);
-		desc[1] = 0x1007;
-		desc[0] = 124;
+		{
+			int n;
+			char* dst;
+			n = (int) depthBits_local;
+			dst = (char*) ptr;
+#ifdef NOASM
+			{
+				char* fill_dst_ = (char*) (dst);
+				int fill_len_ = (int) (n);
+
+				while (fill_len_-- > 0) {
+					*fill_dst_++ = 0;
+				}
+			}
+#else
+			/* Block fill: zero ebx bytes at edi: bytewise up to a 4-byte boundary,
+			 * then dwords, then the tail. Inputs: edi destination, ebx byte count.
+			 * Clobbers eax, ebx, ecx and edi. Asm because the original likely used an
+			 * inline asm fill macro, and no MSVC 6 memset spelling emits this sequence
+			 * (docs/handwritten-asm.md). */
+			/* clang-format off */
+			__asm {
+				mov edi, dst         ; edi = destination
+				mov ebx, n           ; ebx = byte count
+				xor eax, eax         ; fill value 0
+				lea ecx, [edi+edi*2] ; ecx = 3 * destination
+				and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+				sub ebx, ecx         ; bytes left after the head
+				jle short L1         ; too short for the aligned path: do it all bytewise
+				rep stosb            ; fill one byte at a time
+				mov ecx, ebx         ; ecx = bytes after the head
+				and ebx, 3           ; ebx = tail bytes
+				shr ecx, 2           ; ecx = whole dwords
+				rep stosd            ; fill four bytes at a time
+			L1:
+				add ecx, ebx         ; ecx = remaining bytes
+				rep stosb            ; fill one byte at a time
+			}
+			/* clang-format on */
+#endif
+		}
 		desc[2] = d3_ScreenHeight;
+		desc[0] = 124;
+		desc[1] = 0x1007;
 		desc[3] = d3_ScreenWidth;
 		desc[26] = *(unsigned int*) 0xfe7608 | 0x20000;
 		ptr = desc + 18;
 		depthBits_local = 32;
-		memcpy(ptr, (void*) 0xfe7628, depthBits_local);
+		{
+			char* dst2;
+			char* src;
+			int n2;
+			dst2 = (char*) ptr;
+			src = (char*) ((void*) 0xfe7628);
+			n2 = (int) depthBits_local;
+#ifdef NOASM
+			{
+				char* copy_dst_ = (char*) (dst2);
+				const char* copy_src_ = (const char*) (src);
+				int copy_len_ = (int) (n2);
+
+				while (copy_len_-- > 0) {
+					*copy_dst_++ = *copy_src_++;
+				}
+			}
+#else
+			/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
+			 * destination boundary, then dwords, then the tail. Inputs: edi
+			 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
+			 * edi. Asm because the original likely used an inline asm copy macro, and
+			 * no MSVC 6 memcpy spelling emits this sequence (docs/handwritten-asm.md). */
+			/* clang-format off */
+			__asm {
+				mov edi, dst2        ; edi = destination
+				mov esi, src         ; esi = source
+				mov ebx, n2          ; ebx = byte count
+				lea ecx, [edi+edi*2] ; ecx = 3 * destination
+				and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+				sub ebx, ecx         ; bytes left after the head
+				jle short L2         ; too short for the aligned path: do it all bytewise
+				rep movsb            ; copy one byte at a time
+				mov ecx, ebx         ; ecx = bytes after the head
+				and ebx, 3           ; ebx = tail bytes
+				shr ecx, 2           ; ecx = whole dwords
+				rep movsd            ; copy four bytes at a time
+			L2:
+				add ecx, ebx         ; ecx = remaining bytes
+				rep movsb            ; copy one byte at a time
+			}
+			/* clang-format on */
+#endif
+		}
 		object = *(void**) 0x631204;
 		d3d_LastResult =
 			((int(__stdcall*)(void*, void*, void**, void*))(*(void***) object)[6])(object, desc, (void**) 0x633420, 0);
@@ -712,9 +1039,46 @@ void d3d_ApplyRenderOptions(unsigned char* options)
 		}
 		*(unsigned char*) 0x633433 = (unsigned char) one;
 	}
-	cache = (unsigned char*) 0xfe7670;
 	copySize = 12;
-	memcpy(cache, options, copySize);
+	cache = (unsigned char*) 0xfe7670;
+	{
+#ifdef NOASM
+		{
+			char* copy_dst_ = (char*) (cache);
+			const char* copy_src_ = (const char*) (options);
+			int copy_len_ = (int) (copySize);
+
+			while (copy_len_-- > 0) {
+				*copy_dst_++ = *copy_src_++;
+			}
+		}
+#else
+		/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
+		 * destination boundary, then dwords, then the tail. Inputs: edi
+		 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
+		 * edi. Asm because the original likely used an inline asm copy macro, and
+		 * no MSVC 6 memcpy spelling emits this sequence (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, cache       ; edi = destination
+			mov esi, options     ; esi = source
+			mov ebx, copySize    ; ebx = byte count
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short L1         ; too short for the aligned path: do it all bytewise
+			rep movsb            ; copy one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep movsd            ; copy four bytes at a time
+		L1:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep movsb            ; copy one byte at a time
+		}
+		/* clang-format on */
+#endif
+	}
 }
 #undef OPTION_STATE
 #undef OPTION_STAGE
@@ -743,13 +1107,13 @@ void d3d_SetViewportProjection(float width, float height, float x, float y, floa
 			viewport[2] = y;
 			viewport[3] = width;
 			viewport[4] = height;
-			((float*) viewport)[5] = -1.0f;
 			((float*) viewport)[6] = height / width;
+			((float*) viewport)[5] = -1.0f;
 			object = *(void**) 0x63341c;
 			((float*) viewport)[10] = 1.0f;
 			((float*) viewport)[7] = 2.0f;
-			viewport[9] = 0;
 			((float*) viewport)[8] = ((float*) viewport)[6] + ((float*) viewport)[6];
+			viewport[9] = 0;
 			d3d_LastResult = ((int(__stdcall*)(void*, void*))(*(void***) object)[17])(object, viewport);
 			if (d3d_LastResult != 0) {
 				d3d_LogResultError(
@@ -768,8 +1132,7 @@ void d3d_SetViewportProjection(float width, float height, float x, float y, floa
 			void* volatile mp;
 
 			mp = matrix;
-			copySize = 64;
-			memset((void*) mp, 0, copySize);
+			memset((void*) mp, 0, (64));
 			matrix[15] = 1.0f;
 			matrix[10] = 1.0f;
 			matrix[5] = 1.0f;
@@ -790,9 +1153,9 @@ void d3d_SetViewportProjection(float width, float height, float x, float y, floa
 					"d3d_Device->lpVtbl->SetTransform(d3d_Device, D3DTRANSFORMSTATE_VIEW, &mat)"
 				);
 			}
-			matrix[15] = nearClip;
-			matrix[11] = 1.0f;
 			matrix[10] = nearClip / (farClip - nearClip) + 1.0f;
+			matrix[11] = 1.0f;
+			matrix[15] = nearClip;
 			d3d_LastResult = ((int(__stdcall*)(void*, int, void*))(*(void***) d3d_Device)[25])(d3d_Device, 3, matrix);
 			if (d3d_LastResult != 0) {
 				d3d_LogResultError(
@@ -801,8 +1164,8 @@ void d3d_SetViewportProjection(float width, float height, float x, float y, floa
 					"d3d_Device->lpVtbl->SetTransform(d3d_Device, D3DTRANSFORMSTATE_PROJECTION, &mat)"
 				);
 			}
-			*(float*) 0x5f9440 = nearClip;
 			*(float*) 0x5f9444 = farClip;
+			*(float*) 0x5f9440 = nearClip;
 		}
 	}
 	__except (0) {
@@ -1095,8 +1458,86 @@ void d3d_LoadTextureResources(
 		dd_ComResult = (*release_interface)(surface_format_or_extent);
 		*surface_slot_or_extent = 0;
 	}
-	memset(rgb, 0, sizeof(rgb));
-	memset(mainDesc, 0, sizeof(mainDesc));
+	{
+		int n6;
+		char* dst4;
+		n6 = (int) (sizeof(rgb));
+		dst4 = (char*) rgb;
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) (dst4);
+			int fill_len_ = (int) (n6);
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
+		}
+#else
+		/* Block fill: zero ebx bytes at edi: bytewise up to a 4-byte boundary,
+		 * then dwords, then the tail. Inputs: edi destination, ebx byte count.
+		 * Clobbers eax, ebx, ecx and edi. Asm because the original likely used an
+		 * inline asm fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, dst4        ; edi = destination
+			mov ebx, n6          ; ebx = byte count
+			xor eax, eax         ; fill value 0
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short L6         ; too short for the aligned path: do it all bytewise
+			rep stosb            ; fill one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep stosd            ; fill four bytes at a time
+		L6:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep stosb            ; fill one byte at a time
+		}
+		/* clang-format on */
+#endif
+	}
+	{
+		int n5;
+		n5 = (int) (sizeof(mainDesc));
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) (mainDesc);
+			int fill_len_ = (int) (n5);
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
+		}
+#else
+		/* Block fill: zero ebx bytes at edi: bytewise up to a 4-byte boundary,
+		 * then dwords, then the tail. Inputs: edi destination, ebx byte count.
+		 * Clobbers eax, ebx, ecx and edi. Asm because the original likely used an
+		 * inline asm fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, mainDesc    ; edi = destination
+			mov ebx, n5          ; ebx = byte count
+			xor eax, eax         ; fill value 0
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short L5         ; too short for the aligned path: do it all bytewise
+			rep stosb            ; fill one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep stosd            ; fill four bytes at a time
+		L5:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep stosb            ; fill one byte at a time
+		}
+		/* clang-format on */
+#endif
+	}
 	mainDesc[0] = 0x7c;
 	mainDesc[26] = 0x1000;
 	memcpy(mainDesc + 18, pixel_format_or_resize_desc, 32);
@@ -1116,7 +1557,7 @@ void d3d_LoadTextureResources(
 		(int*) ((unsigned int) source_height_or_temporary_surface >> ((*(unsigned char*) 0x63342c) & 0x1f));
 	if (surface_format_or_extent <= (*(unsigned int*) 0xfe799c)) {
 		mainDesc[2] = (*(unsigned int*) 0xfe7994);
-		if ((*(unsigned int*) 0xfe7994) <= surface_format_or_extent) {
+		if (surface_format_or_extent >= (*(unsigned int*) 0xfe7994)) {
 			mainDesc[2] = (int) surface_format_or_extent;
 		}
 	}
@@ -1124,7 +1565,45 @@ void d3d_LoadTextureResources(
 		mainDesc[2] = (*(unsigned int*) 0xfe799c);
 	}
 	if (*(unsigned char*) &pixel_format_or_resize_desc[1] & 0x20) {
-		memset(sourceDesc, 0, sizeof(sourceDesc));
+		{
+			int n4;
+			n4 = (int) (sizeof(sourceDesc));
+#ifdef NOASM
+			{
+				char* fill_dst_ = (char*) (sourceDesc);
+				int fill_len_ = (int) (n4);
+
+				while (fill_len_-- > 0) {
+					*fill_dst_++ = 0;
+				}
+			}
+#else
+			/* Block fill: zero ebx bytes at edi: bytewise up to a 4-byte boundary,
+			 * then dwords, then the tail. Inputs: edi destination, ebx byte count.
+			 * Clobbers eax, ebx, ecx and edi. Asm because the original likely used an
+			 * inline asm fill macro, and no MSVC 6 memset spelling emits this sequence
+			 * (docs/handwritten-asm.md). */
+			/* clang-format off */
+			__asm {
+				mov edi, sourceDesc  ; edi = destination
+				mov ebx, n4          ; ebx = byte count
+				xor eax, eax         ; fill value 0
+				lea ecx, [edi+edi*2] ; ecx = 3 * destination
+				and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+				sub ebx, ecx         ; bytes left after the head
+				jle short L4         ; too short for the aligned path: do it all bytewise
+				rep stosb            ; fill one byte at a time
+				mov ecx, ebx         ; ecx = bytes after the head
+				and ebx, 3           ; ebx = tail bytes
+				shr ecx, 2           ; ecx = whole dwords
+				rep stosd            ; fill four bytes at a time
+			L4:
+				add ecx, ebx         ; ecx = remaining bytes
+				rep stosb            ; fill one byte at a time
+			}
+			/* clang-format on */
+#endif
+		}
 		sourceDesc[0] = 0x7c;
 		sourceDesc[1] = 0x1007;
 		sourceDesc[2] = (int) source_height_or_temporary_surface;
@@ -1133,7 +1612,50 @@ void d3d_LoadTextureResources(
 		sourceDesc[18] = 0x20;
 		sourceDesc[19] = 0x60;
 		sourceDesc[21] = 8;
-		memcpy(resizeDesc, sourceDesc, sizeof(resizeDesc));
+		{
+			char* dst;
+			char* src;
+			int n;
+			dst = (char*) resizeDesc;
+			src = (char*) sourceDesc;
+			n = (int) (sizeof(resizeDesc));
+#ifdef NOASM
+			{
+				char* copy_dst_ = (char*) (dst);
+				const char* copy_src_ = (const char*) (src);
+				int copy_len_ = (int) (n);
+
+				while (copy_len_-- > 0) {
+					*copy_dst_++ = *copy_src_++;
+				}
+			}
+#else
+			/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
+			 * destination boundary, then dwords, then the tail. Inputs: edi
+			 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
+			 * edi. Asm because the original likely used an inline asm copy macro, and
+			 * no MSVC 6 memcpy spelling emits this sequence (docs/handwritten-asm.md). */
+			/* clang-format off */
+			__asm {
+				mov edi, dst         ; edi = destination
+				mov esi, src         ; esi = source
+				mov ebx, n           ; ebx = byte count
+				lea ecx, [edi+edi*2] ; ecx = 3 * destination
+				and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+				sub ebx, ecx         ; bytes left after the head
+				jle short L1         ; too short for the aligned path: do it all bytewise
+				rep movsb            ; copy one byte at a time
+				mov ecx, ebx         ; ecx = bytes after the head
+				and ebx, 3           ; ebx = tail bytes
+				shr ecx, 2           ; ecx = whole dwords
+				rep movsd            ; copy four bytes at a time
+			L1:
+				add ecx, ebx         ; ecx = remaining bytes
+				rep movsb            ; copy one byte at a time
+			}
+			/* clang-format on */
+#endif
+		}
 		d3d_LastResult = (**(int(__stdcall**)(int*, void*, void*, unsigned int))(*(*(int**) 0x631204) + 0x18))(
 			(*(int**) 0x631204),
 			sourceDesc,
@@ -1166,7 +1688,47 @@ void d3d_LoadTextureResources(
 		bitmap_mode_or_error_line = 7;
 	}
 	else {
-		memset(sourceDesc, 0, sizeof(sourceDesc));
+		{
+			int n3;
+			char* dst3;
+			n3 = (int) (sizeof(sourceDesc));
+			dst3 = (char*) sourceDesc;
+#ifdef NOASM
+			{
+				char* fill_dst_ = (char*) (dst3);
+				int fill_len_ = (int) (n3);
+
+				while (fill_len_-- > 0) {
+					*fill_dst_++ = 0;
+				}
+			}
+#else
+			/* Block fill: zero ebx bytes at edi: bytewise up to a 4-byte boundary,
+			 * then dwords, then the tail. Inputs: edi destination, ebx byte count.
+			 * Clobbers eax, ebx, ecx and edi. Asm because the original likely used an
+			 * inline asm fill macro, and no MSVC 6 memset spelling emits this sequence
+			 * (docs/handwritten-asm.md). */
+			/* clang-format off */
+			__asm {
+				mov edi, dst3        ; edi = destination
+				mov ebx, n3          ; ebx = byte count
+				xor eax, eax         ; fill value 0
+				lea ecx, [edi+edi*2] ; ecx = 3 * destination
+				and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+				sub ebx, ecx         ; bytes left after the head
+				jle short L3         ; too short for the aligned path: do it all bytewise
+				rep stosb            ; fill one byte at a time
+				mov ecx, ebx         ; ecx = bytes after the head
+				and ebx, 3           ; ebx = tail bytes
+				shr ecx, 2           ; ecx = whole dwords
+				rep stosd            ; fill four bytes at a time
+			L3:
+				add ecx, ebx         ; ecx = remaining bytes
+				rep stosb            ; fill one byte at a time
+			}
+			/* clang-format on */
+#endif
+		}
 		sourceDesc[0] = 0x7c;
 		sourceDesc[1] = 0x1007;
 		sourceDesc[2] = (int) source_height_or_temporary_surface;
@@ -1178,7 +1740,50 @@ void d3d_LoadTextureResources(
 		sourceDesc[22] = 0xff;
 		sourceDesc[23] = 0xff00;
 		sourceDesc[24] = 0xff0000;
-		memcpy(resizeDesc, sourceDesc, sizeof(resizeDesc));
+		{
+			int n8;
+			char* src4;
+			char* dst6;
+			n8 = (int) (sizeof(resizeDesc));
+			src4 = (char*) sourceDesc;
+			dst6 = (char*) resizeDesc;
+#ifdef NOASM
+			{
+				char* copy_dst_ = (char*) (dst6);
+				const char* copy_src_ = (const char*) (src4);
+				int copy_len_ = (int) (n8);
+
+				while (copy_len_-- > 0) {
+					*copy_dst_++ = *copy_src_++;
+				}
+			}
+#else
+			/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
+			 * destination boundary, then dwords, then the tail. Inputs: edi
+			 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
+			 * edi. Asm because the original likely used an inline asm copy macro, and
+			 * no MSVC 6 memcpy spelling emits this sequence (docs/handwritten-asm.md). */
+			/* clang-format off */
+			__asm {
+				mov edi, dst6        ; edi = destination
+				mov esi, src4        ; esi = source
+				mov ebx, n8          ; ebx = byte count
+				lea ecx, [edi+edi*2] ; ecx = 3 * destination
+				and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+				sub ebx, ecx         ; bytes left after the head
+				jle short L8         ; too short for the aligned path: do it all bytewise
+				rep movsb            ; copy one byte at a time
+				mov ecx, ebx         ; ecx = bytes after the head
+				and ebx, 3           ; ebx = tail bytes
+				shr ecx, 2           ; ecx = whole dwords
+				rep movsd            ; copy four bytes at a time
+			L8:
+				add ecx, ebx         ; ecx = remaining bytes
+				rep movsb            ; copy one byte at a time
+			}
+			/* clang-format on */
+#endif
+		}
 		d3d_LastResult = (**(int(__stdcall**)(int*, void*, void*, unsigned int))(*(*(int**) 0x631204) + 0x18))(
 			(*(int**) 0x631204),
 			sourceDesc,
@@ -1253,7 +1858,50 @@ void d3d_LoadTextureResources(
 		dd_ComResult = (*release_interface)(source_surface);
 		source_surface = source_height_or_temporary_surface;
 		source_width_or_mip_count = (int*) 0x7c;
-		memcpy(sourceDesc, resizeDesc, sizeof(sourceDesc));
+		{
+			int n7;
+			char* src3;
+			char* dst5;
+			n7 = (int) (sizeof(sourceDesc));
+			src3 = (char*) resizeDesc;
+			dst5 = (char*) sourceDesc;
+#ifdef NOASM
+			{
+				char* copy_dst_ = (char*) (dst5);
+				const char* copy_src_ = (const char*) (src3);
+				int copy_len_ = (int) (n7);
+
+				while (copy_len_-- > 0) {
+					*copy_dst_++ = *copy_src_++;
+				}
+			}
+#else
+			/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
+			 * destination boundary, then dwords, then the tail. Inputs: edi
+			 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
+			 * edi. Asm because the original likely used an inline asm copy macro, and
+			 * no MSVC 6 memcpy spelling emits this sequence (docs/handwritten-asm.md). */
+			/* clang-format off */
+			__asm {
+				mov edi, dst5        ; edi = destination
+				mov esi, src3        ; esi = source
+				mov ebx, n7          ; ebx = byte count
+				lea ecx, [edi+edi*2] ; ecx = 3 * destination
+				and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+				sub ebx, ecx         ; bytes left after the head
+				jle short L7         ; too short for the aligned path: do it all bytewise
+				rep movsb            ; copy one byte at a time
+				mov ecx, ebx         ; ecx = bytes after the head
+				and ebx, 3           ; ebx = tail bytes
+				shr ecx, 2           ; ecx = whole dwords
+				rep movsd            ; copy four bytes at a time
+			L7:
+				add ecx, ebx         ; ecx = remaining bytes
+				rep movsb            ; copy one byte at a time
+			}
+			/* clang-format on */
+#endif
+		}
 	}
 	d3d_LastResult = (**(int(__stdcall**)(int*, unsigned int))(*source_surface + 0x80))(source_surface, 0);
 	if (d3d_LastResult) {
@@ -1492,7 +2140,50 @@ build_attached_mipmaps:
 				strcat((char*) mipmap_surface_tag, mipmap_level_text);
 				dd_SetSurfaceStringTag(destination_mip_surface, (char*) mipmap_surface_tag, 0);
 				mipmap_level = mipmap_limit_or_level_local;
-				memcpy(nextDesc, resizeDesc, sizeof(nextDesc));
+				{
+					int n2;
+					char* src2;
+					char* dst2;
+					n2 = (int) (sizeof(nextDesc));
+					src2 = (char*) resizeDesc;
+					dst2 = (char*) nextDesc;
+#ifdef NOASM
+					{
+						char* copy_dst_ = (char*) (dst2);
+						const char* copy_src_ = (const char*) (src2);
+						int copy_len_ = (int) (n2);
+
+						while (copy_len_-- > 0) {
+							*copy_dst_++ = *copy_src_++;
+						}
+					}
+#else
+					/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
+					 * destination boundary, then dwords, then the tail. Inputs: edi
+					 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
+					 * edi. Asm because the original likely used an inline asm copy macro, and
+					 * no MSVC 6 memcpy spelling emits this sequence (docs/handwritten-asm.md). */
+					/* clang-format off */
+					__asm {
+						mov edi, dst2        ; edi = destination
+						mov esi, src2        ; esi = source
+						mov ebx, n2          ; ebx = byte count
+						lea ecx, [edi+edi*2] ; ecx = 3 * destination
+						and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+						sub ebx, ecx         ; bytes left after the head
+						jle short L2         ; too short for the aligned path: do it all bytewise
+						rep movsb            ; copy one byte at a time
+						mov ecx, ebx         ; ecx = bytes after the head
+						and ebx, 3           ; ebx = tail bytes
+						shr ecx, 2           ; ecx = whole dwords
+						rep movsd            ; copy four bytes at a time
+					L2:
+						add ecx, ebx         ; ecx = remaining bytes
+						rep movsb            ; copy one byte at a time
+					}
+					/* clang-format on */
+#endif
+				}
 				nextDesc[3] = (unsigned int) sourceDesc[3] >> ((unsigned char) mipmap_limit_or_level_local & 0x1f);
 				nextDesc[2] = (unsigned int) sourceDesc[2] >> ((unsigned char) mipmap_limit_or_level_local & 0x1f);
 				nextDesc[26] = 0x840;
@@ -1730,8 +2421,48 @@ void d3d_SetTexturePaletteAndColorKey(unsigned int* desc, void* surface, unsigne
 		}
 		desc = localDesc;
 	}
-	if (count != 0 && desc[21] <= 8 && 0 != (desc[19] & 0x20)) {
-		memset(rgba, 0, sizeof(rgba));
+	if (count != 0 && desc[21] <= 8 && (desc[19] & 0x20) != 0) {
+		{
+			int n;
+			char* dst;
+			n = (int) (sizeof(rgba));
+			dst = (char*) rgba;
+#ifdef NOASM
+			{
+				char* fill_dst_ = (char*) (dst);
+				int fill_len_ = (int) (n);
+
+				while (fill_len_-- > 0) {
+					*fill_dst_++ = 0;
+				}
+			}
+#else
+			/* Block fill: zero ebx bytes at edi: bytewise up to a 4-byte boundary,
+			 * then dwords, then the tail. Inputs: edi destination, ebx byte count.
+			 * Clobbers eax, ebx, ecx and edi. Asm because the original likely used an
+			 * inline asm fill macro, and no MSVC 6 memset spelling emits this sequence
+			 * (docs/handwritten-asm.md). */
+			/* clang-format off */
+			__asm {
+				mov edi, dst         ; edi = destination
+				mov ebx, n           ; ebx = byte count
+				xor eax, eax         ; fill value 0
+				lea ecx, [edi+edi*2] ; ecx = 3 * destination
+				and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+				sub ebx, ecx         ; bytes left after the head
+				jle short L1         ; too short for the aligned path: do it all bytewise
+				rep stosb            ; fill one byte at a time
+				mov ecx, ebx         ; ecx = bytes after the head
+				and ebx, 3           ; ebx = tail bytes
+				shr ecx, 2           ; ecx = whole dwords
+				rep stosd            ; fill four bytes at a time
+			L1:
+				add ecx, ebx         ; ecx = remaining bytes
+				rep stosb            ; fill one byte at a time
+			}
+			/* clang-format on */
+#endif
+		}
 		for (i = 0; i < count; ++i) {
 			rgba[i * 4 + 3] = 255;
 			rgba[i * 4] = rgb[i * 3];
@@ -1830,7 +2561,47 @@ void d3d_CreateSquareTexture(
 	if ((format[1] & 4) != 0) {
 		ReportClientMessage("Bad dynamic pixel format...");
 	}
-	memset(desc, 0, sizeof(desc));
+	{
+		int n;
+		char* dst;
+		n = (int) (sizeof(desc));
+		dst = (char*) desc;
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) (dst);
+			int fill_len_ = (int) (n);
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
+		}
+#else
+		/* Block fill: zero ebx bytes at edi: bytewise up to a 4-byte boundary,
+		 * then dwords, then the tail. Inputs: edi destination, ebx byte count.
+		 * Clobbers eax, ebx, ecx and edi. Asm because the original likely used an
+		 * inline asm fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, dst         ; edi = destination
+			mov ebx, n           ; ebx = byte count
+			xor eax, eax         ; fill value 0
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short L1         ; too short for the aligned path: do it all bytewise
+			rep stosb            ; fill one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep stosd            ; fill four bytes at a time
+		L1:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep stosb            ; fill one byte at a time
+		}
+		/* clang-format on */
+#endif
+	}
 	desc[0] = 124;
 	if (*(unsigned int*) 0xfe7990 > size) {
 		desc[2] = desc[3] = *(unsigned int*) 0xfe7990;
@@ -1839,8 +2610,8 @@ void d3d_CreateSquareTexture(
 		desc[2] = desc[3] = *(unsigned int*) 0xfe7998;
 	}
 	else {
-		desc[3] = size;
 		desc[2] = size;
+		desc[3] = size;
 	}
 	desc[1] = 0x1007;
 	memcpy(desc + 18, format, 32);

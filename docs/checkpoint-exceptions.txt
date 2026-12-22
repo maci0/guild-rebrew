@@ -161,3 +161,13 @@ GOLDDE 0x004437f0 Matching edit 2026-12-22 (round 11): d3_UpdateFloorChunkLods N
 GOLDDETL 0x0042b480 d3_EvalAnimSlotPosition: RELOC 836/836 when compiled alone; a multi-file CL run under wibo emits 842 bytes (heap order, wibo#153)
 GOLD 0x00461220 Matching edit 2026-12-22 (round 13): d3_CreateSceneTexture SIZE_MISMATCH to STUB; graded similarity rose, instruction differences did not
 GOLDDE 0x00461230 Matching edit 2026-12-22 (round 13): d3_CreateSceneTexture SIZE_MISMATCH to STUB; graded similarity rose, instruction differences did not
+GOLD 0x004c89b0 Matching edit 2026-12-22 (round 14): cm_ExSysMessage SIZE_MISMATCH to STUB; graded similarity rose, instruction differences did not.
+GOLDDE 0x004c89b0 Matching edit 2026-12-22 (round 14): cm_ExSysMessage SIZE_MISMATCH to STUB; graded similarity rose, instruction differences did not.
+GOLD 0x00436160 Matching edit 2026-12-22 (round 14): d3d_CreateRenderDevice SIZE_MISMATCH to STUB; graded similarity rose, instruction differences did not.
+GOLDDE 0x00436160 Matching edit 2026-12-22 (round 14): d3d_CreateRenderDevice SIZE_MISMATCH to STUB; graded similarity rose, instruction differences did not.
+GOLD 0x00424c80 Matching edit 2026-12-22 (round 14): nt_ReceivePacketFragments NEAR_MATCHING to SIZE_MISMATCH; graded similarity rose, instruction differences did not.
+GOLDDE 0x00424c80 Matching edit 2026-12-22 (round 14): nt_ReceivePacketFragments NEAR_MATCHING to SIZE_MISMATCH; graded similarity rose, instruction differences did not.
+GOLDTL 0x0052f7b0 Matching edit 2026-12-22 (round 14): d2_UpdateSelectionPanels NEAR_MATCHING to SIZE_MISMATCH; graded similarity rose, instruction differences did not.
+GOLD 0x0052a080 Matching edit 2026-12-22 (round 14): d2_UpdateSelectionPanels NEAR_MATCHING to SIZE_MISMATCH; graded similarity rose, instruction differences did not.
+GOLDDE 0x0052a050 Matching edit 2026-12-22 (round 14): d2_UpdateSelectionPanels NEAR_MATCHING to SIZE_MISMATCH; graded similarity rose, instruction differences did not.
+GOLDDETL 0x00518130 Matching edit 2026-12-22 (round 14): d2_UpdateSelectionPanels NEAR_MATCHING to SIZE_MISMATCH; graded similarity rose, instruction differences did not.

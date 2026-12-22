@@ -5647,6 +5647,16 @@ void d2_ShowStatusBanner(char* a);
 #define ADDR_71DA90 0x71da90
 #define ADDR_71C1A4 0x71c1a4
 #endif
+extern int ai_SysMessageRoundFlag;
+extern char* ch_PathGridSceneCache;
+extern int cm_SessionQuitEntityId;
+extern int d3_ActiveScene;
+extern int d3_CurrentContextIndex;
+extern int d3_CurrentFloor;
+extern char gm_EntityIdField[];
+extern unsigned int gm_RandomSeed;
+extern char ls_NetSavePeerChecksums[];
+extern unsigned int nt_LocalShardIndex;
 /* ADDRESS: GOLDTL 0x004c9550 */
 /* ADDRESS: GOLDDETL 0x004b6d30 */
 /* ADDRESS: GOLD 0x004c89b0 */
@@ -5684,7 +5694,7 @@ int cm_ExSysMessage(char* pkt, char* out)
 		break;
 	}
 	case 2:
-		*(int*) SYSMSG_ADDRESS(0xfb5744, 0xf5d304, 0xf31144) = 1;
+		*(int*) SYSMSG_ADDRESS(((int) &ai_SysMessageRoundFlag), 0xf5d304, 0xf31144) = 1;
 		if (*(int*) (buf + 0x11) != 0) {
 			nt_NetSyncFlags = (nt_NetSyncFlags & 0xffffffef) | 8;
 		}
@@ -5723,7 +5733,7 @@ int cm_ExSysMessage(char* pkt, char* out)
 		hst_DueHistoryScrollActive = 0;
 		break;
 	case 7:
-		*(int*) SYSMSG_ADDRESS(0x14cbcb4, 0x1470bb4, 0x1460af4) = *(int*) (buf + 0x11);
+		*(int*) SYSMSG_ADDRESS(((int) &nt_LocalShardIndex), 0x1470bb4, 0x1460af4) = *(int*) (buf + 0x11);
 		break;
 	case 6:
 		gm_PlayerCount = (unsigned char) (cmd >> 8);
@@ -5740,7 +5750,7 @@ int cm_ExSysMessage(char* pkt, char* out)
 		break;
 	case 9:
 		gm_SelectedMissionIndex = (signed char) (cmd >> 8);
-		*(unsigned int*) SYSMSG_ADDRESS(0x7e1f60, 0x78a2e0, 0x75e120) = *(unsigned int*) (buf + 0x15);
+		*(unsigned int*) SYSMSG_ADDRESS(((int) &gm_RandomSeed), 0x78a2e0, 0x75e120) = *(unsigned int*) (buf + 0x15);
 		break;
 	case 10:
 		if (gm_ActiveMissionEntityId == *(int*) (buf + 0x11)) {
@@ -5755,21 +5765,21 @@ int cm_ExSysMessage(char* pkt, char* out)
 		}
 		if (gm_SelectedMissionIndex == 5) {
 			gm_SetFirstMissionJob(
-				*(int*) (SYSMSG_ADDRESS(0x7f4ca4, ADDR_79CD44, 0x770b84) +
+				*(int*) (SYSMSG_ADDRESS(gm_EntityIdField, ADDR_79CD44, 0x770b84) +
 						 (unsigned int) *(unsigned short*) SYSMSG_ADDRESS(0x774970, ADDR_71DA90, 0x6f25b8) * 0x21c),
 				*(int*) (buf + 0x31)
 			);
 		}
 		break;
 	case 12:
-		saved = *(int*) SYSMSG_ADDRESS(0x6b8010, 0x661330, 0x633444);
+		saved = *(int*) SYSMSG_ADDRESS(((int) &d3_CurrentContextIndex), 0x661330, 0x633444);
 		d3_SelectSceneContext(0, 1);
 		d3sm_Rebuild(
-			*(int*) (*(int*) SYSMSG_ADDRESS(0x67a370, 0x624f50, 0x5fb5b0) + 0xb0),
-			*(int*) SYSMSG_ADDRESS(0x6b8300, 0x661620, 0x633738)
+			*(int*) (*(int*) SYSMSG_ADDRESS(((int) &d3_ActiveScene), 0x624f50, 0x5fb5b0) + 0xb0),
+			*(int*) SYSMSG_ADDRESS(((int) &d3_CurrentFloor), 0x661620, 0x633738)
 		);
 		d3_SelectSceneContext(saved, 1);
-		*(char**) SYSMSG_ADDRESS(0x6b5c54, 0x65ef74, 0x631084) = 0;
+		*(char**) SYSMSG_ADDRESS(((int) &ch_PathGridSceneCache), 0x65ef74, 0x631084) = 0;
 		break;
 	case 13:
 		d3_UpdateBuildingWimpelTextures(*(int*) (buf + 0x11));
@@ -5792,7 +5802,7 @@ int cm_ExSysMessage(char* pkt, char* out)
 		int n;
 		int* arr;
 
-		arr = (int*) SYSMSG_ADDRESS(0x7f3ac0, 0x79bbe0, 0x76fa20);
+		arr = (int*) SYSMSG_ADDRESS(ls_NetSavePeerChecksums, 0x79bbe0, 0x76fa20);
 		for (n = 0; n < 8; n++) {
 			if (arr[n * 2] == -1) {
 				arr[n * 2] = *(int*) (buf + 0x11);
@@ -5802,12 +5812,12 @@ int cm_ExSysMessage(char* pkt, char* out)
 		}
 	} break;
 	case 17: {
-		unsigned short slot;
+		int slot;
 
 		slot = *(unsigned short*) SYSMSG_ADDRESS(0x774970, ADDR_71DA90, 0x6f25b8);
 		if (slot != 0xffff && (*(int*) (SYSMSG_ADDRESS(0x7f4eac, 0x79cf4c, 0x770d8c) + (unsigned int) slot * 0x21c) !=
 								   *(int*) (buf + 0x11) ||
-							   *(int*) (buf + 0x11) == -1)) {
+							   -1 == *(int*) (buf + 0x11))) {
 			main_FrameCountdownTicks++;
 		}
 	} break;
@@ -5824,7 +5834,7 @@ int cm_ExSysMessage(char* pkt, char* out)
 		gm_ApplyGameSettings();
 		break;
 	case 19:
-		*(int*) SYSMSG_ADDRESS(0x68a9dc, 0x63502c, 0x60bd74) = *(int*) (buf + 0x11);
+		*(int*) SYSMSG_ADDRESS(((int) &cm_SessionQuitEntityId), 0x63502c, 0x60bd74) = *(int*) (buf + 0x11);
 		break;
 	case 20:
 		amt_SetSpecialOfficeIndex(*(int*) (buf + 0x11));

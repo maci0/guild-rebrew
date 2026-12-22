@@ -242,11 +242,15 @@ snapshot:
 	*(u8**) ((int) &d2_PrevInteriorBuilding) = (u8*) kind;
 	if ((item != 0 || record != 0) && d2_InfoPanelFormId == -1) {
 		*(u8**) ((int) &d2_PrevInteriorBuilding) = (u8*) kind;
-		*(char**) ((int) &d2_PrevSelectedBuilding) = record;
 		*(char**) ((int) &d2_PrevVisitedBuilding) = d2_VisitedBuilding;
 		*(char**) ((int) &d2_LastFocusedEntityObject) = *(char* volatile*) &d3_FocusedEntityObject;
+		*(char**) ((int) &d2_PrevSelectedBuilding) = record;
 		if (item != 0) {
-			*(char**) ((int) &d2_LastFocusedEntityObject) = *(char* volatile*) &d3_FocusedEntityObject;
+			{
+				char* v;
+				v = *(char* volatile*) &d3_FocusedEntityObject;
+				*(char**) ((int) &d2_LastFocusedEntityObject) = v;
+			}
 			*(unsigned short**) ((int) &d2_LastSelectedItem) = item;
 			d2_ShowGebaeudeItemInfoPanel(item);
 			d2_UpdateSelectionPanel();
@@ -264,8 +268,8 @@ snapshot:
 		*(char**) ((int) &d2_LastFocusedEntityObject) = 0;
 		return;
 	}
-	*(void**) ((int) &d2_PrevSelectedBuilding) = record;
 	*(u8**) ((int) &d2_PrevInteriorBuilding) = (u8*) kind;
+	*(void**) ((int) &d2_PrevSelectedBuilding) = record;
 	*(char**) ((int) &d2_PrevVisitedBuilding) = d2_VisitedBuilding;
 	*(char**) ((int) &d2_LastFocusedEntityObject) = *(char* volatile*) &d3_FocusedEntityObject;
 	*(char**) ((int) &d2_LastSelectedBuilding) = selected;

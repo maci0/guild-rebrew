@@ -159,7 +159,7 @@ void d2_DrawValueGauge(int slotIndex, int surfaceArg)
 					((BlitSubFn) 0x479470)(0, ((double) (float) rem + 1.0 + 0.5), w, h, elem[0x26], x, y, surface);
 				}
 			}
-			if ((flags & 0x20) == 0) {
+			if (0 == (flags & 0x20)) {
 				if (d2_CurrentElementId == elem[0]) {
 					if (elem[0x10] == 0 || *(int*) (elem[0x10] + 0x198) == 0) {
 						my = *(short*) 0xf8a676;
@@ -282,7 +282,7 @@ void d2_DrawValueGauge(int slotIndex, int surfaceArg)
 			cb = 0;
 		}
 		h = ((short*) elem)[11];
-		if (((int*) surface)[0xc] >= h + ((short*) elem)[9] && ((int*) surface)[10] <= ((short*) elem)[9]) {
+		if (h + ((short*) elem)[9] <= ((int*) surface)[0xc] && ((short*) elem)[9] >= ((int*) surface)[10]) {
 			for (y = 0; y < h; y++) {
 				for (x = 0; (double) fillPx > (double) x; x++) {
 					packed = d3_PackSurfaceRgb(cr, cg, cb);

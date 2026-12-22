@@ -24,14 +24,12 @@ int* d3_CreateHardwareTexture(
 	outIdx = (int) p;
 	if (p != 0 && *(unsigned char*) 0x633450 != 0) {
 		{
-			int n;
 			char* dst;
-			n = 4;
 			dst = (char*) outIdx;
 #ifdef NOASM
 			{
 				char* fill_dst_ = (char*) dst;
-				int fill_len_ = (int) n;
+				int fill_len_ = (int) 4;
 
 				while (fill_len_-- > 0) {
 					*fill_dst_++ = 0;
@@ -46,7 +44,7 @@ int* d3_CreateHardwareTexture(
 			/* clang-format off */
 			__asm {
 				mov edi, dst         ; edi = destination
-				mov ebx, n           ; ebx = byte count
+				mov ebx, 4           ; ebx = byte count
 				xor eax, eax         ; fill value 0
 				lea ecx, [edi+edi*2] ; ecx = 3 * destination
 				and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary

@@ -611,6 +611,7 @@ static int d3_RoundWaterChannel(float value)
 extern float d3_ProjectionDist;
 extern float d3_ViewportCenterY;
 
+extern float d3_UnitAxisVectors[];
 /* Inferred: transform, light and queue the Gold floor chunk's water mesh. */
 /* ADDRESS: GOLD 0x004430c0 */
 /* ADDRESS: GOLDDE 0x004430c0 */
@@ -646,14 +647,15 @@ void d3_PrepareFloorWaterBatch(char* floor, char* chunk)
 	vertex = *(char**) (chunk + 0x1c);
 	n = *(int*) floor;
 	heightBase = *(char**) (floor + 0x18);
-	mask = *(int*) (floor + 0xc);
-	lightBase = *(char**) (floor + 0x1c);
 	faces = *(int*) (chunk + 0x24);
+	lightBase = *(char**) (floor + 0x1c);
+	mask = *(int*) (floor + 0xc);
 	span = *(int**) (chunk + 0x34);
 
-	direction =
-		*(float*) 0x5eb7ac -
-		(float) fabs(base[2] * *(float*) 0x5ebb7c + base[1] * *(float*) 0x5ebb78 + base[0] * *(float*) 0x5ebb74);
+	direction = *(float*) 0x5eb7ac - (float) fabs(
+										 base[2] * *(float*) 0x5ebb7c + base[1] * *(float*) 0x5ebb78 +
+										 base[0] * (*(float*) d3_UnitAxisVectors)
+									 );
 
 	cursor = span + 2;
 	if (cursor[-1] >= 0) {
@@ -684,7 +686,7 @@ void d3_PrepareFloorWaterBatch(char* floor, char* chunk)
 					point[0] = height * *(float*) 0xfbbd00;
 					point[1] = height * *(float*) 0xfbbd04;
 					point[2] = height * *(float*) 0xfbbd08;
-					point[0] += ((D3_FLOOR_MATERIAL*) material)->wave_output[(x & 3) + (row & 3) * 4][0];
+					point[0] = (((D3_FLOOR_MATERIAL*) material)->wave_output[(x & 3) + (row & 3) * 4][0]) + point[0];
 					point[1] += ((D3_FLOOR_MATERIAL*) material)->wave_output[(x & 3) + (row & 3) * 4][1];
 					point[2] += ((D3_FLOOR_MATERIAL*) material)->wave_output[(x & 3) + (row & 3) * 4][2];
 

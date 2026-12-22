@@ -24,7 +24,6 @@ cutscene.c.obj : error LNK2001: unresolved external symbol _cut_ActiveCutscene
 cm_ExAdvanceGameTick.c.obj : error LNK2001: unresolved external symbol _ai_DispatchedTradeCount
 ai_RunWorkshopMaster.c.obj : error LNK2001: unresolved external symbol _ai_MeisterDebugState
 cm_ExAdvanceGameTick.c.obj : error LNK2001: unresolved external symbol _ai_TickEnabled
-cm_ExAdvanceGameTick.c.obj : error LNK2001: unresolved external symbol _gm_CollectPopulationStats
 cm_ExAdvanceGameTick.c.obj : error LNK2001: unresolved external symbol _gm_PopulationTickEnabled
 cm_ExAdvanceGameTick.c.obj : error LNK2001: unresolved external symbol _he_ActionsTickEnabled
 ls_SaveNodePools.c.obj : error LNK2001: unresolved external symbol _cm_LastEntityId
@@ -540,7 +539,6 @@ d3_UpdateBuildingSceneScripts.c.obj : error LNK2001: unresolved external symbol 
 ch_CollectSceneContextCharacters.c.obj : error LNK2001: unresolved external symbol _gm_SmallEntityTable
 d3_UpdateEntityTextureVariant.c.obj : error LNK2001: unresolved external symbol _d3_Universes
 txt_CompileTextResources.c.obj : error LNK2001: unresolved external symbol _txt_TextEntries
-ch_ExecuteTurn90.c.obj : error LNK2001: unresolved external symbol _d3_CreateObjectAnimation
 ch_InitActionQueue.c.obj : error LNK2001: unresolved external symbol _ch_PathGridMap
 ch_InitActionQueue.c.obj : error LNK2001: unresolved external symbol _ch_FadeSlots
 ch_InitActionQueue.c.obj : error LNK2001: unresolved external symbol _ch_ExecuteAttachAnimation

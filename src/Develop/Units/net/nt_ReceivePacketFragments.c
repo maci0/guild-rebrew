@@ -87,18 +87,13 @@ int nt_ReceivePacketFragments(void)
 	seq = *(int*) (pkt + 8);
 	if (seq != nt_LastRecvSequence + 1) {
 		if (cm_LastSyncCount == seq) {
-			{
-				{
-					{
-						/* Preserve the measured native call and its argument conversions. */
-						/* clang-format off */
-						((int (*)(int, unsigned char, int, int)
-						) sprintf)(buf, (char*) 0x5f7ef8, aseq = seq, cm_LastSyncCount);
-						/* clang-format on */
-						pkt = nt_RecvBuffer;
-					}
-				}
-			}
+			sprintf(
+				buf,
+				"nt_Recv(): Received a Command with Count == cm_LastSyncCount, cmd->Count is %li, LastRequCnt is %li",
+				aseq = seq,
+				cm_LastSyncCount
+			);
+			pkt = nt_RecvBuffer;
 			goto purge;
 		}
 		if ((*(char*) pkt == ' ') && (*(unsigned char*) (pkt + 0x10) == 0x0e)) {
@@ -111,11 +106,12 @@ int nt_ReceivePacketFragments(void)
 			pkt = nt_RecvBuffer;
 			goto purge;
 		}
-		/* Preserve the measured native call and its argument conversions. */
-		/* clang-format off */
-		((int (*)(int, unsigned char, int, unsigned int)
-		) sprintf)(buf, (char*) 0x5f7e70, aseq = *(int*) (pkt + 8), nt_LastRecvSequence);
-		/* clang-format on */
+		sprintf(
+			buf,
+			"nt_Recv(): Lost a Command, cmd->Count is %li, nt_LastRequCount is %li",
+			aseq = *(int*) (pkt + 8),
+			nt_LastRecvSequence
+		);
 		pkt = nt_RecvBuffer;
 	}
 	nt_LastRecvSequence = *(int*) (pkt + 8);

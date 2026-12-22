@@ -332,8 +332,8 @@ void d3_BlendMeshVertices(int entity, int* vertexCounts, Vertex* vertices, float
 				v->f[5] = *p5;
 				v->id[0] = id_paare[0];
 				v->id[1] = id_paare[1];
-				id_paare += 2;
 				v++;
+				id_paare += 2;
 			}
 			vertexCounts++;
 			o += CELL_STRIDE;

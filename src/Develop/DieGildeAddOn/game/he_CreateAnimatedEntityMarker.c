@@ -40,7 +40,7 @@ void d3_GetObjectVerticalBounds(char* obj, float* lo, float* hi);
 char* d3_SpawnModelObject(int parent, float* pos, float* dir, char* name);
 void d3_ChangeObjectTransparency(char* obj, char* context, MarkerColor color);
 void d3_SetObjectColor(char* obj, unsigned char r, unsigned char g, unsigned char b);
-int d3_CreateObjectKeyframeAnimation(char* obj, AnimationFlags flags, int count, AnimationFrame* frames);
+int d3_CreateObjectAnimation(char* obj, AnimationFlags flags, int count, AnimationFrame* frames);
 void he_ArrangeEntityMarkers(char* entity);
 #else
 #include "Develop/DieGildeAddOn/game/he_action.h"
@@ -138,7 +138,7 @@ char* he_CreateAnimatedEntityMarker(char* effectState, char* name, char* entity)
 		frames[1].pos[1] = 0.0f;
 		frames[1].pos[2] = 0.0f;
 		frames[1].rot[1] = 201.061935f;
-		d3_CreateObjectKeyframeAnimation(obj, flags, 2, frames);
+		d3_CreateObjectAnimation(obj, flags, 2, frames);
 		he_ArrangeEntityMarkers(entity);
 	}
 	return obj;

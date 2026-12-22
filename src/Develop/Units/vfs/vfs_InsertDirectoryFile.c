@@ -149,8 +149,8 @@ void vfs_InsertDirectoryFile(
 				{
 					char* dst2;
 					char* src;
-					dst2 = (char*) (mem + mid + 1);
 					src = (char*) (dir->files + mid + 1);
+					dst2 = (char*) (mem + mid + 1);
 #ifdef NOASM
 					{
 						char* copy_dst_ = (char*) dst2;

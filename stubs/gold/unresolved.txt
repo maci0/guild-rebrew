@@ -1557,7 +1557,6 @@ ai_CalcMeisterDiebe.c.obj : error LNK2001: unresolved external symbol _ai_Meiste
 ai_CalcMeisterLager.c.obj : error LNK2001: unresolved external symbol _ai_MeisterDebugState
 ai_CalcMeisterRaeuber.c.obj : error LNK2001: unresolved external symbol _ai_MeisterDebugState
 cm_ExAdvanceGameTick.c.obj : error LNK2001: unresolved external symbol _ai_TickEnabled
-cm_ExAdvanceGameTick.c.obj : error LNK2001: unresolved external symbol _gm_CollectPopulationStats
 cm_ExAdvanceGameTick.c.obj : error LNK2001: unresolved external symbol _gm_PopulationTickEnabled
 cm_ExAdvanceGameTick.c.obj : error LNK2001: unresolved external symbol _he_ActionsTickEnabled
 ls_SaveNodePools.c.obj : error LNK2001: unresolved external symbol _cm_LastEntityId
@@ -6400,10 +6399,6 @@ ch_CountCharactersNear.c.obj : error LNK2001: unresolved external symbol _d3_Uni
 ch_IsEntityNearBuildingDoor.c.obj : error LNK2001: unresolved external symbol _d3_Universes
 ch_Move2Universe.c.obj : error LNK2001: unresolved external symbol _d3_Universes
 ch_ReplanBlockedPath.c.obj : error LNK2001: unresolved external symbol _d3_Universes
-ch_ExecuteTurn90.c.obj : error LNK2001: unresolved external symbol _d3_CreateObjectAnimation
-d3_AnimateObjectToTransform.c.obj : error LNK2001: unresolved external symbol _d3_CreateObjectAnimation
-d3_CreateFlightAnimation.c.obj : error LNK2001: unresolved external symbol _d3_CreateObjectAnimation
-d3_StartCameraFlight.c.obj : error LNK2001: unresolved external symbol _d3_CreateObjectAnimation
 ch_InitActionQueue.c.obj : error LNK2001: unresolved external symbol _ch_PathGridMap
 ch_ShutdownCharacters.c.obj : error LNK2001: unresolved external symbol _ch_PathGridMap
 ch_InitActionQueue.c.obj : error LNK2001: unresolved external symbol _ch_FadeSlots

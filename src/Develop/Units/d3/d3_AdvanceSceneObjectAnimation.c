@@ -333,8 +333,8 @@ char d3_AdvanceSceneObjectAnimation(char* o, void* ctx)
 						if (SB(owner + 0x169) == 0) {
 							d3_ApplyAnimDelta(o, slot, SI(slot + 0xc), saved, (SI(slot + 0x70) << 30) >> 30);
 						}
-						d3_RemoveObjectAnimation(ext + boff + 0xf4, owner);
 						detached = 1;
+						d3_RemoveObjectAnimation(ext + boff + 0xf4, owner);
 					}
 					else {
 						SB(slot + 0x6d) |= 0x20;
@@ -630,7 +630,7 @@ adv2:
 		goto chk2;
 	}
 	prev = cur + 1;
-	if (hi > prev) {
+	if (prev < hi) {
 		goto fwd2;
 	}
 	if (!(flags & 1)) {

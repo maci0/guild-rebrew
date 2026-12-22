@@ -5205,11 +5205,6 @@ int __cdecl d3_CreateMorphAnimation(char* a, char* b, int c, int d, int e, int f
 	return 0;
 }
 
-int __cdecl d3_CreateObjectAnimation(char* obj, int fl, int n, void* ents)
-{
-	return 0;
-}
-
 int __cdecl d3_CreateObjectParticleEffect(void)
 {
 	return 0;
@@ -5610,10 +5605,6 @@ int __cdecl gm_CalcWerbungSteps(int sourceId, int targetId)
 int __cdecl gm_CollectEntityCrimesByGroup(int* ids, int* b, int* c, short kind)
 {
 	return 0;
-}
-
-void __cdecl gm_CollectPopulationStats(void)
-{
 }
 
 void __cdecl gm_EntityMessageNoop(void)

@@ -399,8 +399,8 @@ BGF_OBJ* d3_LoadAGF(char* name, char* objectName, char* nametab, int namestep, i
 	/* Compact the used texture records to the front of the header block. */
 	seen = m_alloc(hdr.anzahl_tex, str_d3_io_Materials_bool);
 	snapshot = m_alloc(hdr.anzahl_tex * 0xe0, str_d3_io_TempMat_ReOrder);
-	copy_size = hdr.anzahl_tex * 0xe0;
 	copy_src = hdr.tex;
+	copy_size = hdr.anzahl_tex * 0xe0;
 	copy_dst = snapshot;
 #ifdef NOASM
 	{
@@ -508,8 +508,8 @@ BGF_OBJ* d3_LoadAGF(char* name, char* objectName, char* nametab, int namestep, i
 		for (m = 0; m < 3; m++) {
 			ax = obj->polys[i].uv[m * 2];
 			ay = obj->polys[i].uv[m * 2 + 1];
-			fu = ax * tex->u_scale + 0.5f - tex->u_scale * 0.5f;
 			uv_v = (double) ay * tex->v_scale + 0.5f - tex->v_scale * 0.5f;
+			fu = ax * tex->u_scale + 0.5f - tex->u_scale * 0.5f;
 			fw = tex->uv_rotation;
 			obj->polys[i].uv[m * 2] = cos(fw) * fu - sin(fw) * uv_v + tex->u_offset;
 			fk = (double) tex->uv_rotation + 3.1415927f;

@@ -1135,7 +1135,7 @@ void gm_FreeHeadIconTable(void)
 }
 #endif
 
-#if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
+#if !defined(REBREW_SERVER)
 /* gm_SimCityStatsRecord fields. */
 typedef struct {
 	int count;
@@ -1148,7 +1148,9 @@ typedef struct {
 #define SIM_CITY_STATS_REC ((SIM_CITY_STATS*) gm_SimCityStatsRecord)
 
 /* ADDRESS: GOLDTL 0x00500a40 */
+/* ADDRESS: GOLD 0x004fdfd0 */
 /* ADDRESS: GOLDDETL 0x004ec1b0 */
+/* ADDRESS: GOLDDE 0x004fdfd0 */
 void gm_CollectPopulationStats(void)
 {
 	char* entity_record;
@@ -1157,6 +1159,8 @@ void gm_CollectPopulationStats(void)
 	float* max_health_cursor;
 #if defined(REBREW_GOLDDETL)
 	const int entityTableEnd = 0x802140;
+#elif defined(REBREW_GOLD)
+	const int entityTableEnd = 0x7d5f80;
 #else
 	const int entityTableEnd = 0x85a0a0;
 #endif

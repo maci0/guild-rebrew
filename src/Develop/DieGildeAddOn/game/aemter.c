@@ -3018,7 +3018,6 @@ void amt_ResolveOfficeApplications(int office, int count, OFFICE_SLOT* list)
 	int version;
 	int held;
 	int id;
-	int best;
 	int pick;
 	int tie;
 	char* h;
@@ -3114,8 +3113,8 @@ void amt_ResolveOfficeApplications(int office, int count, OFFICE_SLOT* list)
 		}
 	}
 	for (i = 0, p = list; i < count && remain != 0; i++, p++) {
-		work.vote[0] = 0;
 		work.vote[1] = 0;
+		work.vote[0] = 0;
 		work.vote[2] = 0;
 		work.vote[3] = 0;
 		work.score[0] = (unsigned int) -1;
@@ -3182,21 +3181,21 @@ void amt_ResolveOfficeApplications(int office, int count, OFFICE_SLOT* list)
 					continue;
 				}
 				for (i = 0; i < n; i++) {
-					if (*(int*) ((char*) work.recs[i] + 4) == work.score[k]) {
+					if (work.score[k] == *(int*) ((char*) work.recs[i] + 4)) {
 						work.vote[i]++;
 					}
 				}
 			}
-			best = -1;
 			pick = -1;
 			tie = 1;
+			id = -1;
 			for (i = 0; i < n; i++) {
-				if ((int) work.vote[i] > best) {
+				if ((int) work.vote[i] > id) {
 					tie = 0;
-					best = work.vote[i];
+					id = work.vote[i];
 					pick = i;
 				}
-				else if ((int) work.vote[i] == best) {
+				else if ((int) work.vote[i] == id) {
 					tie = 1;
 				}
 			}
@@ -3214,7 +3213,7 @@ void amt_ResolveOfficeApplications(int office, int count, OFFICE_SLOT* list)
 			else {
 				k = (unsigned short) gm_RandomMod(n);
 				for (i = n; i != 0; i--) {
-					if (work.vote[k] == best) {
+					if (work.vote[k] == id) {
 						pick = k;
 						break;
 					}

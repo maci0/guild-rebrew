@@ -151,8 +151,8 @@ int sbs_Compile(char* name)
 						strncpy(*(char**) (sb_BankListHead + 0x138) + n2 + 4, node, 0x32);
 						offset += 0xc;
 						if (*(int*) p != 0) {
-							*(int*) (p + 4) = root + offset;
 							sum = 0;
+							*(int*) (p + 4) = root + offset;
 							child = *(char**) (node + 0x38);
 							if (child != 0) {
 								n1 = 0;

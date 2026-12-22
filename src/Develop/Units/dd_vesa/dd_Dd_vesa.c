@@ -536,6 +536,7 @@ void dd_ExtractDeviceCaps(unsigned char* caps, unsigned char* device)
 		device[0x30c] ^= (device[0x30c] ^ v) & 1;
 		two = 2;
 		if ((device[0x30c] & 1) == 0) {
+			two = 2;
 			device[0x30c] ^=
 				(device[0x30c] ^
 				 ((((*(unsigned int*) (caps + 0x80) & 0x2000) != 0 || (*(unsigned int*) (caps + 0x6c) & 0x200) != 0))
@@ -602,7 +603,7 @@ void dd_ExtractDeviceCaps(unsigned char* caps, unsigned char* device)
 		if ((*(unsigned int*) (caps + 0x78) & 0x20) != 0) {
 			*(int*) (device + 0x324) = 6;
 		}
-		else if ((*(unsigned int*) (caps + 0x78) & two) != 0 && 0 != (caps[0x74] & two)) {
+		else if ((*(unsigned int*) (caps + 0x78) & two) != 0 && (caps[0x74] & two) != 0) {
 			*(int*) (device + 0x324) = two;
 		}
 		else if ((*(unsigned int*) (caps + 0x78) & 4) != 0) {

@@ -28,8 +28,7 @@ int amt_CollectRankedOffices(char* who, int n, OFFICE_PICK* picks, int* full_out
 	int better;
 	unsigned char need;
 
-	count = 0;
-	full = 0;
+	count = full = 0;
 	if (n <= 0) {
 		return 0;
 	}
@@ -83,7 +82,10 @@ int amt_CollectRankedOffices(char* who, int n, OFFICE_PICK* picks, int* full_out
 		} while (j >= 0);
 	}
 	slot = (OFFICE_SLOT*) amt_OfficeSlots;
-	while ((int) slot < (int) ((OFFICE_SLOT*) amt_OfficeSlots + 30)) {
+	while (1) {
+		if ((int) slot >= (int) ((OFFICE_SLOT*) amt_OfficeSlots + 30)) {
+			break;
+		}
 		u.f = 0.0f;
 		if (slot->status == 3) {
 			t = slot->mamt;

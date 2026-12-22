@@ -131,9 +131,9 @@ void gm_LiquidateEntityEstate(unsigned short* entity, char* outputText, int rese
 					pkt.x8 = *(int*) (gm_CityEntity + 4);
 					*(int*) pkt.name.b = *(int*) (0x770ae0);
 					pkt.xc = *(int*) (cur + 1);
-					*(int*) (pkt.name.b + 4) = *(int*) (0x770ae4);
-					*(short*) (pkt.name.b + 12) = *(short*) (0x770aec);
 					*(int*) (pkt.name.b + 8) = *(int*) (0x770ae8);
+					*(short*) (pkt.name.b + 12) = *(short*) (0x770aec);
+					*(int*) (pkt.name.b + 4) = *(int*) (0x770ae4);
 					pkt.x36 = 1;
 					pkt.x58 = *(int*) q;
 					cm_SendCopyEntityData(&pkt);

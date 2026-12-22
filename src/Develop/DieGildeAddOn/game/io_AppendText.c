@@ -145,8 +145,8 @@ int io_AppendText(char* format_selector, ...)
 			memset(*(void**) (window_offset + IO_APPEND_ADDRESS(0x1015f7c, 0xfbb3dc)), 0, 0x80);
 			*(int*) (window_offset + IO_APPEND_ADDRESS(0x10162d4, 0xfbb734)) = 0;
 			memset((void*) (window_offset + IO_APPEND_ADDRESS(0x10161d4, 0xfbb634)), 0, 0x100);
-			d2_ClearWindowChildren(*(int*) (window_offset + IO_APPEND_ADDRESS(0x1015f40, 0xfbb3a0)), 0);
 			text_index++;
+			d2_ClearWindowChildren(*(int*) (window_offset + IO_APPEND_ADDRESS(0x1015f40, 0xfbb3a0)), 0);
 			continue;
 		case 'F':
 			text_index++;

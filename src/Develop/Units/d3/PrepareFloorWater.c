@@ -214,9 +214,9 @@ void PrepareFloorWater(char* floor)
 			char* dst;
 			char* src;
 			int n;
-			dst = (char*) ((void*) ((D3_FLOOR_TL*) floor)->waterHeightMap.s32);
-			src = (char*) water_mask;
 			n = (int) (((D3_FLOOR_TL*) floor)->heightGridSide * ((D3_FLOOR_TL*) floor)->heightGridSide);
+			src = (char*) water_mask;
+			dst = (char*) ((void*) ((D3_FLOOR_TL*) floor)->waterHeightMap.s32);
 #ifdef NOASM
 			{
 				char* copy_dst_ = (char*) dst;
@@ -850,8 +850,8 @@ void PrepareFloorWater(char* floor)
 											((short*) (void*) index_write_cursor)[3] = first_vertex_index;
 											((short*) (void*) index_write_cursor)[4] = second_vertex_index;
 											((short*) (void*) index_write_cursor)[5] = mask_byte_or_vertex_index;
-											index_write_cursor += 6;
 											written_index_count += 6;
+											index_write_cursor += 6;
 										}
 										grid_x++;
 										next_grid_x++;

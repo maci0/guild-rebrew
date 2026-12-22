@@ -168,7 +168,7 @@ after_banks:
 			result = -1;
 			goto done;
 		}
-		if (strcmp(token_buffer, "{EndOfSampleBank}") == 0) {
+		if (0 == strcmp(token_buffer, "{EndOfSampleBank}")) {
 			break;
 		}
 		new_record = m_alloc(0x40, "sbs_Load");
