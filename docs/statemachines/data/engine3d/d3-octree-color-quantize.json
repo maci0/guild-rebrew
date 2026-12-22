@@ -5,7 +5,7 @@
   "parent": "map-engine3d-loading",
   "subsystem": "engine3d",
   "kind": "sequence",
-  "summary": "Reduces a true color image to a palette when the file loader (vfs_low.c:632, 281 colors) needs an 8-bit image. The lookup tables are built once per run; each call allocates the octree, builds the color histogram, merges heap nodes into their parents until the color limit is met, assigns palette indexes, maps the pixels, frees the tree and copies the palette out. Any failed step frees the tree and returns 0.",
+  "summary": "Reduces a true color image to a palette when the file loader (vfs_low.c:761, 281 colors) needs an 8-bit image. The lookup tables are built once per run; each call allocates the octree, builds the color histogram, merges heap nodes into their parents until the color limit is met, assigns palette indexes, maps the pixels, frees the tree and copies the palette out. Any failed step frees the tree and returns 0.",
   "stateVar": "d3_OctreeTablesInitialized (one-time latch); the steps run within one call",
   "sources": [
     {
