@@ -86,32 +86,32 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Wait for role | step | `sync_flags == 0` | Wait for role | The server has not sent the start command yet. |  | `main_PumpWindowMessages` `cm_StepCommandQueue` | `ls_StartNetworkGame.c:84` |
-| 1 | Wait for role | step | `sync_flags & 1` | Upload savegame | This client is the host and must provide the world. |  | `d2_ShowNetworkLoadStatus` | `ls_StartNetworkGame.c:88` |
-| 2 | Wait for role | step |  | Download and load | This client joins and only receives the world. | `is_host = 0` | `d2_ShowNetworkLoadStatus` | `ls_StartNetworkGame.c:97` |
-| 3 | Upload savegame | step | `!send_ok` | Start failed | The start savegame could not be opened or read. | `ret = 1` | `ls_SendGame` | `ls_StartNetworkGame.c:93` |
-| 4 | Upload savegame | step |  | Download and load | The upload is queued completely. The host now receives the same data back like every other client. | `is_host = sync_flags & 1` | `ls_SendGame` `d2_ShowNetworkLoadStatus` | `ls_StartNetworkGame.c:97` |
-| 5 | Download and load | step | `!load_ok` | Start failed | The received savegame could not be loaded. | `ret = 2` | `ls_WaitAndLoadNetSave` | `ls_StartNetworkGame.c:99` |
-| 6 | Download and load | step |  | Loading screen | The world is loaded on this client. |  | `ls_WaitAndLoadNetSave` | `ls_StartNetworkGame.c:102` |
-| 7 | Loading screen | step |  | Request player character | The backdrop is on screen and the player setup is saved for the next session. |  | `d3_LoadScene` `WritePrivateProfileStringA` `d2_SetBackdropResource` `d2_RenderAndPresentFrame` | `ls_StartNetworkGame.c:109` |
-| 8 | Request player character | step | `ticket == -1` | Request player character | The request could not be queued and is tried again. |  | `cm_SendAllocClientSpieler` `main_PumpWindowMessages` `cm_StepCommandQueue` | `ls_StartNetworkGame.c:137` |
-| 9 | Request player character | step |  | Wait for player character | The request for the player character is on its way. |  | `cm_RequestSysMessage` `cm_SendAllocClientSpieler` | `ls_StartNetworkGame.c:122` |
-| 10 | Wait for player character | step | `!alloc_done` | Wait for player character | The server has not answered yet. |  | `cm_GetCommandStatus` `main_PumpWindowMessages` `cm_StepCommandQueue` | `ls_StartNetworkGame.c:152` |
-| 11 | Wait for player character | step |  | Wait for mission | The player character exists. The host announces the mission setting and the random seed. |  | `cm_GetCommandResult` `cm_RequestSysMessage` | `ls_StartNetworkGame.c:156` |
-| 12 | Wait for mission | step | `mission == 0xfe` | Wait for mission | The mission announcement has not arrived. |  | `main_PumpWindowMessages` `cm_StepCommandQueue` | `ls_StartNetworkGame.c:165` |
-| 13 | Wait for mission | step | `mission != 0xff` | Mission job and start money | A mission is set: the player character gets a mission job. |  | `timeGetTime` `gm_AllocRandomMissionJob` | `ls_StartNetworkGame.c:169` |
-| 14 | Wait for mission | step |  | Mission job and start money | No mission (0xff, which the host itself announces): no mission job. |  |  | `ls_StartNetworkGame.c:169` |
-| 15 | Mission job and start money | step | `cheat_money` | Wait for go | The cheat start flag is set: the dynasty is given 500000 units. |  | `cm_RequestMoveCredits` `gm_ConvertUnitsToAmount` | `ls_StartNetworkGame.c:175` |
-| 16 | Mission job and start money | step |  | Wait for go | Normal start: the dynasty is given 2000 units. |  | `cm_RequestMoveCredits` `gm_ConvertUnitsToAmount` | `ls_StartNetworkGame.c:184` |
-| 17 | Wait for go | step | `(sync_flags & 4) == 0` | Wait for go | Other players are still being allocated. |  | `main_PumpWindowMessages` `cm_StepCommandQueue` | `ls_StartNetworkGame.c:191` |
-| 18 | Wait for go | step | `is_host` | First sync | The server released the start; the host initializes the active town's city and trade state. |  | `d2_ShowNetworkLoadStatus` `gm_InitCityAndTradeState` | `ls_StartNetworkGame.c:195` |
-| 19 | Wait for go | step |  | First sync | The server released the start; a joining client goes straight to the sync point. |  |  | `ls_StartNetworkGame.c:199` |
-| 20 | First sync | step | `!synced` | First sync | Not every client reached the sync point. After 1500 ms a wait message appears. |  | `sv_WaitForNetworkSync` | `ls_StartNetworkGame.c:199` |
-| 21 | First sync | step |  | Local data and second sync | All clients are at the same point and build their local data. |  | `d2_ShowNetworkLoadStatus` `init_LocalData` | `ls_StartNetworkGame.c:200` |
-| 22 | Local data and second sync | step | `!synced` | Local data and second sync | Not every client finished its local data. |  | `sv_WaitForNetworkSync` | `ls_StartNetworkGame.c:202` |
-| 23 | Local data and second sync | step |  | Host stocks the markets | All clients are ready to play. |  |  | `ls_StartNetworkGame.c:203` |
-| 24 | Host stocks the markets | automatic | `is_host` | Game started | The host fills the markets for everybody and sets the game speed to 2, then shows the mission briefing when the mission index is 0 to 5. | `ret = 0` | `gm_RestockTownMarket` `gm_UpdateMarketStockSlots` `cm_SendRandomMarktSlotDelta` `cm_SetGameSpeedSetting` `d2_ShowMissionForEntity` | `ls_StartNetworkGame.c:203` |
-| 25 | Host stocks the markets | automatic |  | Game started | A joining client has nothing more to prepare and shows the mission briefing when the mission index is 0 to 5. | `ret = 0` | `d2_ShowMissionForEntity` | `ls_StartNetworkGame.c:218` |
+| 0 | Wait for role | step | `sync_flags == 0` | Wait for role | The server has not sent the start command yet. |  | `main_PumpWindowMessages` `cm_StepCommandQueue` | `ls_StartNetworkGame.c:85` |
+| 1 | Wait for role | step | `sync_flags & 1` | Upload savegame | This client is the host and must provide the world. |  | `d2_ShowNetworkLoadStatus` | `ls_StartNetworkGame.c:89` |
+| 2 | Wait for role | step |  | Download and load | This client joins and only receives the world. | `is_host = 0` | `d2_ShowNetworkLoadStatus` | `ls_StartNetworkGame.c:98` |
+| 3 | Upload savegame | step | `!send_ok` | Start failed | The start savegame could not be opened or read. | `ret = 1` | `ls_SendGame` | `ls_StartNetworkGame.c:94` |
+| 4 | Upload savegame | step |  | Download and load | The upload is queued completely. The host now receives the same data back like every other client. | `is_host = sync_flags & 1` | `ls_SendGame` `d2_ShowNetworkLoadStatus` | `ls_StartNetworkGame.c:98` |
+| 5 | Download and load | step | `!load_ok` | Start failed | The received savegame could not be loaded. | `ret = 2` | `ls_WaitAndLoadNetSave` | `ls_StartNetworkGame.c:100` |
+| 6 | Download and load | step |  | Loading screen | The world is loaded on this client. |  | `ls_WaitAndLoadNetSave` | `ls_StartNetworkGame.c:103` |
+| 7 | Loading screen | step |  | Request player character | The backdrop is on screen and the player setup is saved for the next session. |  | `d3_LoadScene` `WritePrivateProfileStringA` `d2_SetBackdropResource` `d2_RenderAndPresentFrame` | `ls_StartNetworkGame.c:110` |
+| 8 | Request player character | step | `ticket == -1` | Request player character | The request could not be queued and is tried again. |  | `cm_SendAllocClientSpieler` `main_PumpWindowMessages` `cm_StepCommandQueue` | `ls_StartNetworkGame.c:138` |
+| 9 | Request player character | step |  | Wait for player character | The request for the player character is on its way. |  | `cm_RequestSysMessage` `cm_SendAllocClientSpieler` | `ls_StartNetworkGame.c:123` |
+| 10 | Wait for player character | step | `!alloc_done` | Wait for player character | The server has not answered yet. |  | `cm_GetCommandStatus` `main_PumpWindowMessages` `cm_StepCommandQueue` | `ls_StartNetworkGame.c:153` |
+| 11 | Wait for player character | step |  | Wait for mission | The player character exists. The host announces the mission setting and the random seed. |  | `cm_GetCommandResult` `cm_RequestSysMessage` | `ls_StartNetworkGame.c:157` |
+| 12 | Wait for mission | step | `mission == 0xfe` | Wait for mission | The mission announcement has not arrived. |  | `main_PumpWindowMessages` `cm_StepCommandQueue` | `ls_StartNetworkGame.c:166` |
+| 13 | Wait for mission | step | `mission != 0xff` | Mission job and start money | A mission is set: the player character gets a mission job. |  | `timeGetTime` `gm_AllocRandomMissionJob` | `ls_StartNetworkGame.c:170` |
+| 14 | Wait for mission | step |  | Mission job and start money | No mission (0xff, which the host itself announces): no mission job. |  |  | `ls_StartNetworkGame.c:170` |
+| 15 | Mission job and start money | step | `cheat_money` | Wait for go | The cheat start flag is set: the dynasty is given 500000 units. |  | `cm_RequestMoveCredits` `gm_ConvertUnitsToAmount` | `ls_StartNetworkGame.c:176` |
+| 16 | Mission job and start money | step |  | Wait for go | Normal start: the dynasty is given 2000 units. |  | `cm_RequestMoveCredits` `gm_ConvertUnitsToAmount` | `ls_StartNetworkGame.c:185` |
+| 17 | Wait for go | step | `(sync_flags & 4) == 0` | Wait for go | Other players are still being allocated. |  | `main_PumpWindowMessages` `cm_StepCommandQueue` | `ls_StartNetworkGame.c:192` |
+| 18 | Wait for go | step | `is_host` | First sync | The server released the start; the host initializes the active town's city and trade state. |  | `d2_ShowNetworkLoadStatus` `gm_InitCityAndTradeState` | `ls_StartNetworkGame.c:196` |
+| 19 | Wait for go | step |  | First sync | The server released the start; a joining client goes straight to the sync point. |  |  | `ls_StartNetworkGame.c:200` |
+| 20 | First sync | step | `!synced` | First sync | Not every client reached the sync point. After 1500 ms a wait message appears. |  | `sv_WaitForNetworkSync` | `ls_StartNetworkGame.c:200` |
+| 21 | First sync | step |  | Local data and second sync | All clients are at the same point and build their local data. |  | `d2_ShowNetworkLoadStatus` `init_LocalData` | `ls_StartNetworkGame.c:201` |
+| 22 | Local data and second sync | step | `!synced` | Local data and second sync | Not every client finished its local data. |  | `sv_WaitForNetworkSync` | `ls_StartNetworkGame.c:203` |
+| 23 | Local data and second sync | step |  | Host stocks the markets | All clients are ready to play. |  |  | `ls_StartNetworkGame.c:204` |
+| 24 | Host stocks the markets | automatic | `is_host` | Game started | The host fills the markets for everybody and sets the game speed to 2, then shows the mission briefing when the mission index is 0 to 5. | `ret = 0` | `gm_RestockTownMarket` `gm_UpdateMarketStockSlots` `cm_SendRandomMarktSlotDelta` `cm_SetGameSpeedSetting` `d2_ShowMissionForEntity` | `ls_StartNetworkGame.c:204` |
+| 25 | Host stocks the markets | automatic |  | Game started | A joining client has nothing more to prepare and shows the mission briefing when the mission index is 0 to 5. | `ret = 0` | `d2_ShowMissionForEntity` | `ls_StartNetworkGame.c:219` |
 
 ## Events
 
@@ -150,6 +150,6 @@ stateDiagram-v2
 ## Notes
 
 - Evidence: the C body is byte verified for GOLD (0x00510e80, RELOC). GOLDTL (0x005145a0) and GOLDDETL (0x004ff040), both SIZE_MISMATCH with the same 1149 byte length, were disassembled and compared with GOLD instruction by instruction: all 335 instructions agree in opcode and every non-address operand, including call arguments and branch conditions; only absolute addresses differ, and GOLDDETL adds 3 bytes of trailing nop padding.
-- The server side of these waits: command 4 with payload 9 or 2 (server.c:418) sets the role bits, command 4 with payload 4 (server.c:646) sets the go bit. See server-main-thread-phases.
-- System message meanings read in the client handler: 6 stores one byte in a global (command.c:5726), 9 stores the mission index byte and a dword (command.c:5739). That the byte of message 6 is the player count follows from the sender (ls_StartNetworkGame.c:123).
+- The server side of these waits: command 4 with payload 9 or 2 (server.c:417) sets the role bits, command 4 with payload 4 (server.c:645) sets the go bit. See server-main-thread-phases.
+- System message meanings read in the client handler: 6 stores one byte in a global (command.c:5728), 9 stores the mission index byte and a dword (command.c:5741). That the byte of message 6 is the player count follows from the sender (ls_StartNetworkGame.c:124).
 - Status text ids 7348 to 7352 index txt_TextEntries. Their wording was read from the game's text data (keys _OPTIONEN_NETZWERK_STATUS_SEND, _RECIEVE, _INIT, _INIT_LOCAL and _WAIT_CLIENTS). The English 7352 has no format field, so the player count passed by sprintf is not shown.

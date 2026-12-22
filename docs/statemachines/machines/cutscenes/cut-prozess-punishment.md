@@ -63,16 +63,16 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Awaiting the sentence | sentence-given |  | Which sentence? | The host carries out what the judge decided. |  |  | `cut_ExecuteProzessPunishment.c:43` |
-| 1 | Which sentence? | automatic | `sentence == 0 \|\| sentence == 2` | Pillory | The mildest or the third level: the pillory, for one day (sentence 0) or three days (sentence 2). |  | `cm_SendCopyEntityData` | `cut_ExecuteProzessPunishment.c:45` |
-| 2 | Which sentence? | automatic | `sentence == 1` | Fine | One payment. | `fine = wealth * 3 / 100`<br>`payments = 1` | `cm_SendCopyEntityData` | `cut_ExecuteProzessPunishment.c:59` |
-| 3 | Which sentence? | automatic | `sentence == 3` | Fine | Four payments. | `fine = wealth * 3 / 100`<br>`payments = 4` | `cm_SendCopyEntityData` | `cut_ExecuteProzessPunishment.c:87` |
-| 4 | Which sentence? | automatic | `sentence == 4 \|\| sentence == 6 \|\| sentence == 8` | Locked up | Locked up for a short, middle or long term. | `block_term = sentence / 2 - 1` | `cm_SendBlockCharacter` | `cut_ExecuteProzessPunishment.c:101` |
-| 5 | Which sentence? | automatic | `sentence == 5` | Office lost | The office is taken away. |  | `amt_SendOfficeCommand` | `cut_ExecuteProzessPunishment.c:104` |
-| 6 | Which sentence? | automatic | `sentence == 7` | Lower title | The title is lowered. |  | `cm_RequestChangeAttribute` | `cut_ExecuteProzessPunishment.c:110` |
-| 7 | Which sentence? | automatic | `sentence == 9 && has_office` | Condemned to death | The office falls vacant and the execution is put on the calendar. | `block_term = 255` | `cm_SendBlockCharacter` `cm_EnqueueStagedPacket` `amt_SendOfficeCommand` | `cut_ExecuteProzessPunishment.c:155` |
-| 8 | Which sentence? | automatic | `sentence == 9` | Condemned to death | The execution is put on the calendar. | `block_term = 255` | `cm_SendBlockCharacter` `cm_EnqueueStagedPacket` | `cut_ExecuteProzessPunishment.c:151` |
-| 9 | Which sentence? | automatic |  | Awaiting the sentence | An unknown sentence has no effect. |  |  | `cut_ExecuteProzessPunishment.c:157` |
+| 0 | Awaiting the sentence | sentence-given |  | Which sentence? | The host carries out what the judge decided. |  |  | `cut_ExecuteProzessPunishment.c:44` |
+| 1 | Which sentence? | automatic | `sentence == 0 \|\| sentence == 2` | Pillory | The mildest or the third level: the pillory, for one day (sentence 0) or three days (sentence 2). |  | `cm_SendCopyEntityData` | `cut_ExecuteProzessPunishment.c:46` |
+| 2 | Which sentence? | automatic | `sentence == 1` | Fine | One payment. | `fine = wealth * 3 / 100`<br>`payments = 1` | `cm_SendCopyEntityData` | `cut_ExecuteProzessPunishment.c:60` |
+| 3 | Which sentence? | automatic | `sentence == 3` | Fine | Four payments. | `fine = wealth * 3 / 100`<br>`payments = 4` | `cm_SendCopyEntityData` | `cut_ExecuteProzessPunishment.c:88` |
+| 4 | Which sentence? | automatic | `sentence == 4 \|\| sentence == 6 \|\| sentence == 8` | Locked up | Locked up for a short, middle or long term. | `block_term = sentence / 2 - 1` | `cm_SendBlockCharacter` | `cut_ExecuteProzessPunishment.c:102` |
+| 5 | Which sentence? | automatic | `sentence == 5` | Office lost | The office is taken away. |  | `amt_SendOfficeCommand` | `cut_ExecuteProzessPunishment.c:105` |
+| 6 | Which sentence? | automatic | `sentence == 7` | Lower title | The title is lowered. |  | `cm_RequestChangeAttribute` | `cut_ExecuteProzessPunishment.c:111` |
+| 7 | Which sentence? | automatic | `sentence == 9 && has_office` | Condemned to death | The office falls vacant and the execution is put on the calendar. | `block_term = 255` | `cm_SendBlockCharacter` `cm_EnqueueStagedPacket` `amt_SendOfficeCommand` | `cut_ExecuteProzessPunishment.c:156` |
+| 8 | Which sentence? | automatic | `sentence == 9` | Condemned to death | The execution is put on the calendar. | `block_term = 255` | `cm_SendBlockCharacter` `cm_EnqueueStagedPacket` | `cut_ExecuteProzessPunishment.c:152` |
+| 9 | Which sentence? | automatic |  | Awaiting the sentence | An unknown sentence has no effect. |  |  | `cut_ExecuteProzessPunishment.c:158` |
 
 ## Events
 

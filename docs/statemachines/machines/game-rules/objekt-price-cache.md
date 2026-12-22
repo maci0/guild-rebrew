@@ -38,10 +38,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not computed | price | `kind_0x17` | Not computed | Objects of kind 0x17 are priced from capacity and building cost alone, ignore the percentage and are never cached. | returns `computed_price * 2.2` |  | `eval_ObjektPreis2Credits.c:161` |
-| 1 | Not computed | price | `!kind_0x17` | Cached | The first query computes the price, recursing into the ingredients (which caches them too), and stores it. | `price_cache = computed_price * 11 / 160`<br>returns `computed_price * percent * 0.01 * 2.2` | `eval_ObjektPreis2Credits` | `eval_ObjektPreis2Credits.c:182` |
-| 2 | Cached | price | `!subtype_3` | Cached | Later queries scale the cached base price by the percentage. | returns `(price_cache << 5) * percent * 0.01` |  | `eval_ObjektPreis2Credits.c:139` |
-| 3 | Cached | price | `subtype_3` | Cached | Objects of subtype 3 cost half as much again once their price is cached. | returns `(price_cache << 5) * percent * 0.01 * 1.5` |  | `eval_ObjektPreis2Credits.c:141` |
+| 0 | Not computed | price | `kind_0x17` | Not computed | Objects of kind 0x17 are priced from capacity and building cost alone, ignore the percentage and are never cached. | returns `computed_price * 2.2` |  | `eval_ObjektPreis2Credits.c:163` |
+| 1 | Not computed | price | `!kind_0x17` | Cached | The first query computes the price, recursing into the ingredients (which caches them too), and stores it. | `price_cache = computed_price * 11 / 160`<br>returns `computed_price * percent * 0.01 * 2.2` | `eval_ObjektPreis2Credits` | `eval_ObjektPreis2Credits.c:184` |
+| 2 | Cached | price | `!subtype_3` | Cached | Later queries scale the cached base price by the percentage. | returns `(price_cache << 5) * percent * 0.01` |  | `eval_ObjektPreis2Credits.c:141` |
+| 3 | Cached | price | `subtype_3` | Cached | Objects of subtype 3 cost half as much again once their price is cached. | returns `(price_cache << 5) * percent * 0.01 * 1.5` |  | `eval_ObjektPreis2Credits.c:143` |
 
 ## Events
 
@@ -71,6 +71,6 @@ stateDiagram-v2
 - Ingredient prices are added at the caller's percentage before caching, so the cached base of a product depends on the percentage of the first query that reached it.
 - No C code clears price_cache; it returns to the file value only when gm_InitGameData reloads the prototypes from A_Obj.dat.
 - The producing building comes from the per-item table built by gm_InitItemBuildingMap (GOLD 0x919f80, GOLDTL g_99e0a0). The GOLD build uses the literal factor 896 * 0.0013888888888888887 where GOLDTL reads g_665be0 * g_665bd8.
-- When the computed price times 0.06875 truncates to 0 (a price below about 14.5) the cache stays 0 and every query recomputes the price; the model's move to cached does not cover that case (eval_ObjektPreis2Credits.c:182).
-- Ingredient amounts are divided by the raw divisor +0x36, not by the corrected divisor used for the capacity, so an object with ingredients and divisor 0 divides by zero (eval_ObjektPreis2Credits.c:171).
+- When the computed price times 0.06875 truncates to 0 (a price below about 14.5) the cache stays 0 and every query recomputes the price; the model's move to cached does not cover that case (eval_ObjektPreis2Credits.c:184).
+- Ingredient amounts are divided by the raw divisor +0x36, not by the corrected divisor used for the capacity, so an object with ingredients and divisor 0 divides by zero (eval_ObjektPreis2Credits.c:173).
 - An ingredient id 0xffff only formats an error message into a local buffer that is never shown.

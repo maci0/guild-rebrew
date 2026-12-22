@@ -56,28 +56,28 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No character | create |  | Character exists | A new character starts with idle animations allowed and all other bits clear. | `noise_enabled = 1` | `ch_CreateMesh` | `character_c/ch_CreateMesh.c:150` |
+| 0 | No character | create |  | Character exists | A new character starts with idle animations allowed and all other bits clear. | `noise_enabled = 1` | `ch_CreateMesh` | `character_c/ch_CreateMesh.c:151` |
 | 1 | Character exists | separation-push |  | Character exists | The character has a push away from a neighbor waiting to be applied. | `pending_pos = 1` | `ch_ApplyCharacterSeparation` | `0x00402f62` |
-| 2 | Character exists | separation-applied |  | Character exists | The push was applied, so nothing is waiting any more. | `pending_pos = 0` |  | `character_c/ch_UpdatePendingPositions.c:103` |
-| 3 | Character exists | anim-event-start |  | Character exists | The character belongs to an animation event until its clip ends. | `anim_event = 1` |  | `ch_RunAnimationEvent.c:41` |
-| 4 | Character exists | sit-down-done |  | Character exists | Flag 0x2 is cleared on the next line; fire anim-event-end as well. | `sitting = 1` |  | `ch_RunAnimationEvent.c:63` |
-| 5 | Character exists | anim-event-end |  | Character exists | The animation event released the character. | `anim_event = 0` |  | `ch_RunAnimationEvent.c:64` |
+| 2 | Character exists | separation-applied |  | Character exists | The push was applied, so nothing is waiting any more. | `pending_pos = 0` |  | `character_c/ch_UpdatePendingPositions.c:104` |
+| 3 | Character exists | anim-event-start |  | Character exists | The character belongs to an animation event until its clip ends. | `anim_event = 1` |  | `ch_RunAnimationEvent.c:42` |
+| 4 | Character exists | sit-down-done |  | Character exists | Flag 0x2 is cleared on the next line; fire anim-event-end as well. | `sitting = 1` |  | `ch_RunAnimationEvent.c:64` |
+| 5 | Character exists | anim-event-end |  | Character exists | The animation event released the character. | `anim_event = 0` |  | `ch_RunAnimationEvent.c:65` |
 | 6 | Character exists | pause |  | Character exists | The character is frozen and skipped by the per frame update. | `paused = 1` |  | `ch_animation_camera.c:29` |
 | 7 | Character exists | resume |  | Character exists | The character animates again. | `paused = 0` |  | `ch_animation_camera.c:37` |
-| 8 | Character exists | walk-end-debug |  | Character exists | A debug marker records that a walk ended on this character. | `walk_debug = 1` |  | `ch_WalkOnPath.c:91` |
-| 9 | Character exists | walk-start |  | Character exists | A new walk clears the debug marker. | `walk_debug = 0` |  | `ch_BuildWalkPath.c:74` |
-| 10 | Character exists | idle-pass |  | Character exists | Only when the idle avoidance branch does not apply. | `walk_debug = 0` |  | `ch_Update.c:97` |
+| 8 | Character exists | walk-end-debug |  | Character exists | A debug marker records that a walk ended on this character. | `walk_debug = 1` |  | `ch_WalkOnPath.c:90` |
+| 9 | Character exists | walk-start |  | Character exists | A new walk clears the debug marker. | `walk_debug = 0` |  | `ch_BuildWalkPath.c:75` |
+| 10 | Character exists | idle-pass |  | Character exists | Only when the idle avoidance branch does not apply. | `walk_debug = 0` |  | `ch_Update.c:93` |
 | 11 | Character exists | stand-up-done |  | Character exists | The character no longer counts as sitting. | `sitting = 0` |  | `ch_ClearSitting.c:33` |
-| 12 | Character exists | hide |  | Character exists | The character disappears from the player's view, because it is not drawn while the bit is set. | `hidden = 1` |  | `ch_SetVisible.c:63` |
-| 13 | Character exists | show |  | Character exists | The character is drawn again. | `hidden = 0` |  | `ch_SetVisible.c:60` |
-| 14 | Character exists | fade-start |  | Character exists | Also ch_UpdateFade.c:78, which clears flag 0x4000 in the same statement. | `fading = 1` |  | `ch_StartFade.c:51` |
-| 15 | Character exists | fade-end |  | Character exists | The character is now fully visible or fully gone. The fade is over and its bit is cleared, also in ch_UpdateFade.c:108. | `fading = 0` |  | `ch_UpdateFades.c:80` |
-| 16 | Character exists | lowpoly-attach-fail |  | Character exists | The simple model gets no walk clip for the rest of this character's life. | `lowpoly_failed = 1` |  | `character_c/ch_Updatelowpoly.c:356` |
-| 17 | Character exists | noise-attach |  | Character exists | The character plays its idle animation. | `noise_attached = 1` |  | `ch_Update.c:115` |
-| 18 | Character exists | noise-detach |  | Character exists | The idle animation made room for an action. | `noise_attached = 0` |  | `ch_Update.c:80` |
-| 19 | Character exists | noise-disable |  | Character exists | The character will not get idle animations any more. | `noise_enabled = 0` |  | `ch_Update.c:118` |
-| 20 | Character exists | crowd-mark |  | Character exists | Somebody waits to fade in at this character's place. | `crowd_marked = 1` |  | `ch_UpdateFade.c:90` |
-| 21 | Character exists | crowd-unmark |  | Character exists | The waiting mark is cleared. | `crowd_marked = 0` |  | `ch_UpdateFade.c:78` |
+| 12 | Character exists | hide |  | Character exists | The character disappears from the player's view, because it is not drawn while the bit is set. | `hidden = 1` |  | `ch_SetVisible.c:64` |
+| 13 | Character exists | show |  | Character exists | The character is drawn again. | `hidden = 0` |  | `ch_SetVisible.c:61` |
+| 14 | Character exists | fade-start |  | Character exists | Also ch_UpdateFade.c:79, which clears flag 0x4000 in the same statement. | `fading = 1` |  | `ch_StartFade.c:50` |
+| 15 | Character exists | fade-end |  | Character exists | The character is now fully visible or fully gone. The fade is over and its bit is cleared, also in ch_UpdateFade.c:109. | `fading = 0` |  | `ch_UpdateFades.c:80` |
+| 16 | Character exists | lowpoly-attach-fail |  | Character exists | The simple model gets no walk clip for the rest of this character's life. | `lowpoly_failed = 1` |  | `character_c/ch_Updatelowpoly.c:355` |
+| 17 | Character exists | noise-attach |  | Character exists | The character plays its idle animation. | `noise_attached = 1` |  | `ch_Update.c:111` |
+| 18 | Character exists | noise-detach |  | Character exists | The idle animation made room for an action. | `noise_attached = 0` |  | `ch_Update.c:76` |
+| 19 | Character exists | noise-disable |  | Character exists | The character will not get idle animations any more. | `noise_enabled = 0` |  | `ch_Update.c:114` |
+| 20 | Character exists | crowd-mark |  | Character exists | Somebody waits to fade in at this character's place. | `crowd_marked = 1` |  | `ch_UpdateFade.c:91` |
+| 21 | Character exists | crowd-unmark |  | Character exists | The waiting mark is cleared. | `crowd_marked = 0` |  | `ch_UpdateFade.c:79` |
 
 ## Events
 
@@ -148,11 +148,11 @@ stateDiagram-v2
 
 ## Notes
 
-- Bit 0x0200 forces the low poly model (ch_Updatelowpoly.c:271) and bit 0x8000 blocks the idle avoidance walk (ch_Update.c:86). cut_SpawnCombatActor.c:51 sets 0x8000. The script command SetLowPoly sets 0x0200 (SetLowPoly.c:19) and clears it (SetLowPoly.c:22).
+- Bit 0x0200 forces the low poly model (ch_Updatelowpoly.c:270) and bit 0x8000 blocks the idle avoidance walk (ch_Update.c:82). cut_SpawnCombatActor.c:52 sets 0x8000. The script command SetLowPoly sets 0x0200 (SetLowPoly.c:20) and clears it (SetLowPoly.c:23).
 - Mask 0x0400 is set by d3_UpdateConquerFlag.c:52 on the character of the entity that conquered a flag; no reader of it was found in the reconstructed C, so its effect is unknown.
-- Other writers outside this slice's candidate list: d2_DispatchDebugHotkey.c:181 sets 0x1000 on a debug-spawned character, d2_ChooseCharacterModel.c:224 sets 0x0008 on the model shown in the character choice screen, and ch_WalkOnPath58.c:81 clears 0x0008 when that walk starts.
-- Bit 0x0002 is also set and cleared by ch_ExecPlayAnimation.c:19 and :25 and set by ch_ExecuteAttachAnimation.c:30, bit 0x0004 by ch_SetObjectAnimationPaused.c:19. Those files are outside this slice's candidate list.
-- Bit 0x0008 is set at every walk removal path while ch_SceneDebugSwitch is nonzero: ch_WalkOnPath.c:91, :160, :189, ch_UpdateWalkOnPath.c:121, :201, ch_StartWalkAnimation.c:70, ch_BuildWalkPath.c:99, :166, ch_WalkOnPath58.c:144, :261, :460.
+- Other writers outside this slice's candidate list: d2_DispatchDebugHotkey.c:177 sets 0x1000 on a debug-spawned character, d2_ChooseCharacterModel.c:232 sets 0x0008 on the model shown in the character choice screen, and ch_WalkOnPath58.c:81 clears 0x0008 when that walk starts.
+- Bit 0x0002 is also set and cleared by ch_ExecPlayAnimation.c:18 and :24 and set by ch_ExecuteAttachAnimation.c:30, bit 0x0004 by ch_SetObjectAnimationPaused.c:20. Those files are outside this slice's candidate list.
+- Bit 0x0008 is set at every walk removal path while ch_SceneDebugSwitch is nonzero: ch_WalkOnPath.c:90, :159, :188, ch_UpdateWalkOnPath.c:122, :202, ch_StartWalkAnimation.c:71, ch_BuildWalkPath.c:100, :167, ch_WalkOnPath58.c:156, :273, :460.
 - ch_ApplyCharacterSeparation is SIZE_MISMATCH; the set (0x00402f62) and clear (0x00402fcd) of bit 0x0001 were read from the disassembly.
 - GOLD ch_SetVisible also refreshes object lighting when showing.
 - ch_ApplyCharacterSeparation (0x00402d00), the only setter of bit 0x0001 listed here, has no call, jump or data reference in GoldTL (byte scan; a computed pointer is not ruled out), so it is probably unused in the shipped game.

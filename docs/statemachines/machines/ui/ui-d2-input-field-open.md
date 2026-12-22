@@ -43,9 +43,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No field | enter |  | Find a free slot | The game looks for an unused entry in the field table. |  |  | `d2_OpenInputIcon.c:133` |
-| 1 | Find a free slot | automatic | `free_slot > 0x7f` | Table full | All 127 usable slots are taken. An error message is reported. | `ret = -1` | `ReportClientMessage` | `d2_OpenInputIcon.c:140` |
-| 2 | Find a free slot | automatic |  | Field created | The slot gets its defaults: three digits, step 1, default font, no default value. A number field is made as wide as its largest number. A new control is bound to the field. | `max = flag_text ? 0x20 : 999` | `d2_FindResourceByName` `d2_AllocateElement` `d2_MeasureTextWidth` | `d2_OpenInputIcon.c:194` |
+| 0 | No field | enter |  | Find a free slot | The game looks for an unused entry in the field table. |  |  | `d2_OpenInputIcon.c:134` |
+| 1 | Find a free slot | automatic | `free_slot > 0x7f` | Table full | All 127 usable slots are taken. An error message is reported. | `ret = -1` | `ReportClientMessage` | `d2_OpenInputIcon.c:141` |
+| 2 | Find a free slot | automatic |  | Field created | The slot gets its defaults: three digits, step 1, default font, no default value. A number field is made as wide as its largest number. A new control is bound to the field. | `max = flag_text ? 0x20 : 999` | `d2_FindResourceByName` `d2_AllocateElement` `d2_MeasureTextWidth` | `d2_OpenInputIcon.c:195` |
 
 ## Events
 

@@ -92,7 +92,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `main_InitGraphicsAndUi` | native disassembly | SIZE_MISMATCH | GOLD `0x00531cb0` | [`main_ShutdownClientSubsystems.c`](../../../../src/Develop/DieGildeAddOn/game/main_ShutdownClientSubsystems.c) |
+| `main_InitGraphicsAndUi` | native disassembly | STUB | GOLD `0x00531cb0` | [`main_ShutdownClientSubsystems.c`](../../../../src/Develop/DieGildeAddOn/game/main_ShutdownClientSubsystems.c) |
 
 ## Sub-machines
 

@@ -66,9 +66,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Created | start | `suspended` | Created | The record is on hold when it is created, so no sermon cycle is set up. What sets the hold flag was not traced. |  |  | `he_AllocPredigt.c:31` |
-| 1 | Created | start | `!building_found` | -1 / -2 Ended | The church building does not exist, so the sermon cycle ends before it begins. |  | `gm_ResolveEntityById` `cm_SendSetHE` | `he_AllocPredigt.c:40` |
-| 2 | Created | start |  | 0 Morning check | Due the next day at 7. Creates the sermon object when the church has none. cm_SendSetHE(0). |  | `gm_AddTime` `gm_QueryEntities` `cm_RequestAllocThemaPredigt` `cm_SendSetHE` | `he_AllocPredigt.c:50` |
+| 0 | Created | start | `suspended` | Created | The record is on hold when it is created, so no sermon cycle is set up. What sets the hold flag was not traced. |  |  | `he_AllocPredigt.c:32` |
+| 1 | Created | start | `!building_found` | -1 / -2 Ended | The church building does not exist, so the sermon cycle ends before it begins. |  | `gm_ResolveEntityById` `cm_SendSetHE` | `he_AllocPredigt.c:41` |
+| 2 | Created | start |  | 0 Morning check | Due the next day at 7. Creates the sermon object when the church has none. cm_SendSetHE(0). |  | `gm_AddTime` `gm_QueryEntities` `cm_RequestAllocThemaPredigt` `cm_SendSetHE` | `he_AllocPredigt.c:51` |
 | 3 | 0 Morning check | tick | `suspended \|\| cmd_pending` | 0 Morning check | Gate at 0x0054a6cc (flag) and 0x0054a6e2 (command status). |  |  | `0x0054a6cc` |
 | 4 | 1 Sermon starts | tick | `suspended \|\| cmd_pending` | 1 Sermon starts | Gate at 0x0054a6cc (flag) and 0x0054a6e2 (command status). |  |  | `0x0054a6cc` |
 | 5 | 2 Sermon ends | tick | `suspended \|\| cmd_pending` | 2 Sermon ends | Gate at 0x0054a6cc (flag) and 0x0054a6e2 (command status). |  |  | `0x0054a6cc` |

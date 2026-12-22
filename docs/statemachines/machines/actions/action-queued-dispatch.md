@@ -42,17 +42,17 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | frame |  | Loop test | A new frame starts a fresh pass over the active action list. | `i = 0`<br>`dispatched = 0` |  | `he_RunQueuedActions.c:13` |
-| 1 | Loop test | automatic | `i <= max_index && i < 0x100` | Scan entry i | There are more entries to look at in this frame. |  |  | `he_RunQueuedActions.c:13` |
-| 2 | Loop test | automatic | `!(i <= max_index && i < 0x100)` | Idle | All used entries have been visited; the pass ends until the next frame. |  |  | `he_RunQueuedActions.c:13` |
-| 3 | Scan entry i | next | `slot_used && kind < 0xa7` | Loop test | The action gets its step for this frame, after a check that its owner still exists. he_CancelInvalidBuildingAction may write -2 into action_state, then the kind's run handler is called with the record. | `dispatched++`<br>`i++` | `he_CancelInvalidBuildingAction` `he_EventDispatchHandlers[kind]` | `he_RunQueuedActions.c:17` |
-| 4 | Scan entry i | next | `!(slot_used && kind < 0xa7)` | Loop test | Empty entry or kind out of range: skipped. | `i++` |  | `he_RunQueuedActions.c:15` |
+| 0 | Idle | frame |  | Loop test | A new frame starts a fresh pass over the active action list. | `i = 0`<br>`dispatched = 0` |  | `he_RunQueuedActions.c:14` |
+| 1 | Loop test | automatic | `i <= max_index && i < 0x100` | Scan entry i | There are more entries to look at in this frame. |  |  | `he_RunQueuedActions.c:14` |
+| 2 | Loop test | automatic | `!(i <= max_index && i < 0x100)` | Idle | All used entries have been visited; the pass ends until the next frame. |  |  | `he_RunQueuedActions.c:14` |
+| 3 | Scan entry i | next | `slot_used && kind < 0xa7` | Loop test | The action gets its step for this frame, after a check that its owner still exists. he_CancelInvalidBuildingAction may write -2 into action_state, then the kind's run handler is called with the record. | `dispatched++`<br>`i++` | `he_CancelInvalidBuildingAction` `he_EventDispatchHandlers[kind]` | `he_RunQueuedActions.c:18` |
+| 4 | Scan entry i | next | `!(slot_used && kind < 0xa7)` | Loop test | Empty entry or kind out of range: skipped. | `i++` |  | `he_RunQueuedActions.c:16` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `frame` | he_RunQueuedActions() | Call from main_RunFrameLoop (main_RunFrameLoop.c:292), made only when the frame flags have bit 0 set and main_ExitGameLoopFlag is 0. |
+| `frame` | he_RunQueuedActions() | Call from main_RunFrameLoop (main_RunFrameLoop.c:337), made only when the frame flags have bit 0 set and main_ExitGameLoopFlag is 0. |
 | `next` | next list entry | One loop iteration. |
 
 ## Variables
@@ -74,5 +74,5 @@ stateDiagram-v2
 
 ## Notes
 
-- he_ActiveActions is filled by he_CreateEventFromRequest (he_CreateEventFromRequest.c:97) and cleared by he_FreeAction (he_FreeAction.c:54); both belong to other machines of this slice.
+- he_ActiveActions is filled by he_CreateEventFromRequest (he_CreateEventFromRequest.c:93) and cleared by he_FreeAction (he_FreeAction.c:51); both belong to other machines of this slice.
 - The file carries only the GOLDDETL address annotation; functions.tsv lists GOLD 0x0053f050, GOLDDETL 0x0052d410 and GOLDTL 0x00546d90, all 71 bytes, status RELOC.

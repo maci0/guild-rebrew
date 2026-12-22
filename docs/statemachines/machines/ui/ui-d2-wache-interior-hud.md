@@ -45,11 +45,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Frame loop: hotspots registered | click-soeldner | `(uiFlags & 0x200) != 0` | In d2_RunSoeldnerbuchDialog | The player clicked ob_SOELDNERBUCH (mercenary book) while it is offered, so the game opens d2_RunSoeldnerbuchDialog on top of the room view. | `opened = 1` | `RegisterStatusText` `d2_RunSoeldnerbuchDialog` | `d2_RunWacheInteriorHud.c:30` |
-| 1 | In d2_RunSoeldnerbuchDialog | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunWacheInteriorHud.c:30` |
-| 2 | Frame loop: hotspots registered | click-waffen | `(uiFlags & 0x200) != 0` | In d2_RunEquipmentDialog | The player clicked ub_STAENDER_WAFFEN (weapon rack) while it is offered, so the game opens d2_RunEquipmentDialog on top of the room view. | `opened = 2` | `RegisterStatusText` `d2_RunEquipmentDialog` | `d2_RunWacheInteriorHud.c:33` |
-| 3 | In d2_RunEquipmentDialog | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunWacheInteriorHud.c:33` |
-| 4 | Frame loop: hotspots registered | exit |  | HUD loop ended | The frame loop reports that the room view is finished, for example because the player walked out or another screen took over. |  |  | `d2_RunWacheInteriorHud.c:23` |
+| 0 | Frame loop: hotspots registered | click-soeldner | `(uiFlags & 0x200) != 0` | In d2_RunSoeldnerbuchDialog | The player clicked ob_SOELDNERBUCH (mercenary book) while it is offered, so the game opens d2_RunSoeldnerbuchDialog on top of the room view. | `opened = 1` | `RegisterStatusText` `d2_RunSoeldnerbuchDialog` | `d2_RunWacheInteriorHud.c:31` |
+| 1 | In d2_RunSoeldnerbuchDialog | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunWacheInteriorHud.c:31` |
+| 2 | Frame loop: hotspots registered | click-waffen | `(uiFlags & 0x200) != 0` | In d2_RunEquipmentDialog | The player clicked ub_STAENDER_WAFFEN (weapon rack) while it is offered, so the game opens d2_RunEquipmentDialog on top of the room view. | `opened = 2` | `RegisterStatusText` `d2_RunEquipmentDialog` | `d2_RunWacheInteriorHud.c:34` |
+| 3 | In d2_RunEquipmentDialog | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunWacheInteriorHud.c:34` |
+| 4 | Frame loop: hotspots registered | exit |  | HUD loop ended | The frame loop reports that the room view is finished, for example because the player walked out or another screen took over. |  |  | `d2_RunWacheInteriorHud.c:24` |
 
 ## Events
 

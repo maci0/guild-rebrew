@@ -40,10 +40,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Following the current drive | update |  | Update scores | A game tick updates the entity's drives. | `switched = 0`<br>`penalty = 0`<br>`focus = min(max(focus_inc + focus - focus_damp_pct * focus / 100, 0), 1000)` |  | `ai_UpdateEntityDrives.c:18` |
-| 1 | Update scores | automatic |  | Does another drive win? | Special cases: drive 1 is always reset to 0, drive 0 is reset while the entity has more than 6 action points (+0x194), drive 2 is reset for entities with a residence or of kind 3, and drive 3 scales its increment by the float at +0x1e4. |  |  | `ai_UpdateEntityDrives.c:26` |
-| 2 | Does another drive win? | automatic | `challenger != drive && challenger_score * 1000 > (2000 - focus * 2) * current_score \|\| (challenger > drive && challenger_score * 1000 == (2000 - focus * 2) * current_score)` | Following the current drive | Another drive takes over. The abandoned drive loses 50 points when it sat at the cap, and the focus value restarts at 0. | `penalty = current_score >= 1000 ? 50 : 0`<br>`drive = challenger`<br>`focus = 0`<br>`switched = 1` |  | `ai_UpdateEntityDrives.c:79` |
-| 3 | Does another drive win? | automatic |  | Following the current drive | The current drive keeps the focus. |  |  | `ai_UpdateEntityDrives.c:79` |
+| 0 | Following the current drive | update |  | Update scores | A game tick updates the entity's drives. | `switched = 0`<br>`penalty = 0`<br>`focus = min(max(focus_inc + focus - focus_damp_pct * focus / 100, 0), 1000)` |  | `ai_UpdateEntityDrives.c:19` |
+| 1 | Update scores | automatic |  | Does another drive win? | Special cases: drive 1 is always reset to 0, drive 0 is reset while the entity has more than 6 action points (+0x194), drive 2 is reset for entities with a residence or of kind 3, and drive 3 scales its increment by the float at +0x1e4. |  |  | `ai_UpdateEntityDrives.c:27` |
+| 2 | Does another drive win? | automatic | `challenger != drive && challenger_score * 1000 > (2000 - focus * 2) * current_score \|\| (challenger > drive && challenger_score * 1000 == (2000 - focus * 2) * current_score)` | Following the current drive | Another drive takes over. The abandoned drive loses 50 points when it sat at the cap, and the focus value restarts at 0. | `penalty = current_score >= 1000 ? 50 : 0`<br>`drive = challenger`<br>`focus = 0`<br>`switched = 1` |  | `ai_UpdateEntityDrives.c:80` |
+| 3 | Does another drive win? | automatic |  | Following the current drive | The current drive keeps the focus. |  |  | `ai_UpdateEntityDrives.c:80` |
 
 ## Events
 
@@ -75,6 +75,6 @@ stateDiagram-v2
 ## Notes
 
 - Drive names come from amt_GetDesireByName (RELOC, GOLDTL 0x004a4200), which am_RegisterMethod uses to read the ShortDesire and LongDesire keys of the method ini file: 0 APS, 1 UNVERSEHRTHEIT, 2 WOHNUNG, 3 GELD, 4 BERUF, 5 VERGNUEGEN, 6 ANSEHEN, 7 AMT, 8 BILDUNG, 9 RECHTSCHAFFENHEIT, 10 GEMEINHEIT, 11 SICHERHEIT, 12 FORTPFLANZUNG and 13 TRAEGHEIT (inertia). drives[13] lies at +0x124..+0x12c, the increment, damping and score this machine calls focus, so the focus is the TRAEGHEIT desire. The Buergermeister callbacks test 6 ANSEHEN, 7 AMT and 9 RECHTSCHAFFENHEIT.
-- The scan picks the last maximum because the comparison is >= while walking indices upward (ai_UpdateEntityDrives.c:69 and 74). The guard models a tie as won by the challenger only when its index is above the current drive.
+- The scan picks the last maximum because the comparison is >= while walking indices upward (ai_UpdateEntityDrives.c:70 and 75). The guard models a tie as won by the challenger only when its index is above the current drive.
 - ai_UpdateAllEntityDrives walks all 768 slots (0x65400 bytes of 0x21c) and skips slots whose id word is 0xffff. The GOLD build reads g_slot_table, GOLDTL and GOLDDETL read gm_EntitySlotTable.
 - Scores are floats in the game. The machine uses integers and percent for the damping.

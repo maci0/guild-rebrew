@@ -68,10 +68,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunUnkendunk` | native disassembly | SIZE_MISMATCH | GOLDTL `0x00558220` | [`he_RunUnkendunk.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunUnkendunk.c) |
+| `he_RunUnkendunk` | native disassembly | RELOC | GOLDTL `0x00558220` | [`he_RunUnkendunk.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunUnkendunk.c) |
 
 ## Notes
 
 - SIZE_MISMATCH in GOLDTL 0x00558220 and GOLDDETL 0x0053e580. The control flow was read from GOLDTL native code and agrees with the C body.
 - Values below -2 and above 0 return without effect.
-- Allocated by he_AllocUnkendunk (he_RegisterEventHandlers.c:256), which is not covered by this machine.
+- Allocated by he_AllocUnkendunk (he_RegisterEventHandlers.c:257), which is not covered by this machine.

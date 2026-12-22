@@ -47,13 +47,13 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not evaluated | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartUseAmt.c:18` |
-| 1 | Rejected (returns 0) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartUseAmt.c:18` |
-| 2 | Selected (returns 0x27) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartUseAmt.c:18` |
-| 3 | Top-level call? | automatic | `a != 0 \|\| c != 0` | Rejected (returns 0) | The callback was reached as a nested request (nonzero parent method or request code), so the method is refused. | returns `0` |  | `ai_StartUseAmt.c:23-28` |
-| 4 | Top-level call? | automatic |  | Choose a privilege action | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartUseAmt.c:29` |
-| 5 | Choose a privilege action | automatic | `!action_ok` | Rejected (returns 0) | The actor holds no office action it can use now. | returns `0` | `ai_SelectPrivilegeAction` | `ai_StartUseAmt.c:33` |
-| 6 | Choose a privilege action | automatic |  | Selected (returns 0x27) | An office action and its target are stored for the run callback. | `ret = 0x27`<br>returns `0x27` | `ai_SelectPrivilegeAction` | `ai_StartUseAmt.c:35` |
+| 0 | Not evaluated | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartUseAmt.c:19` |
+| 1 | Rejected (returns 0) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartUseAmt.c:19` |
+| 2 | Selected (returns 0x27) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartUseAmt.c:19` |
+| 3 | Top-level call? | automatic | `a != 0 \|\| c != 0` | Rejected (returns 0) | The callback was reached as a nested request (nonzero parent method or request code), so the method is refused. | returns `0` |  | `ai_StartUseAmt.c:24-29` |
+| 4 | Top-level call? | automatic |  | Choose a privilege action | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartUseAmt.c:30` |
+| 5 | Choose a privilege action | automatic | `!action_ok` | Rejected (returns 0) | The actor holds no office action it can use now. | returns `0` | `ai_SelectPrivilegeAction` | `ai_StartUseAmt.c:34` |
+| 6 | Choose a privilege action | automatic |  | Selected (returns 0x27) | An office action and its target are stored for the run callback. | `ret = 0x27`<br>returns `0x27` | `ai_SelectPrivilegeAction` | `ai_StartUseAmt.c:36` |
 
 ## Events
 

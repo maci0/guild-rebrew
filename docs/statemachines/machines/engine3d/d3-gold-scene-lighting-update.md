@@ -42,12 +42,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | update | `mode == 1 \|\| (mode == 0 && editor)` | Deferred relight pending | A light was added, moved or removed: the cached light node lists of all objects (visit mask 2) are freed and the pending flag is set, spreading the relight over the next drawn frames. | `updates += 1` | `d3_VisitSceneObjectsUntilStopped` `d3_RebuildFloorLightMask` | `GOLD.d3_UpdateSceneLighting.c:49` |
-| 1 | No deferred relight pending | update | `mode > 1` | No deferred relight pending | Immediate mode: every model node (mask 0x40) is relit inside this call, used when the result must be visible at once. | `updates += 1` | `d3_VisitSceneNodes` `d3_UpdateObjectLighting` `d3_RebuildFloorLightMask` | `GOLD.d3_UpdateSceneLighting.c:44` |
-| 2 | Deferred relight pending | update | `mode > 1` | Deferred relight pending | Immediate relight of all model nodes; the pending flag is not touched. | `updates += 1` | `d3_VisitSceneNodes` `d3_UpdateObjectLighting` `d3_RebuildFloorLightMask` | `GOLD.d3_UpdateSceneLighting.c:44` |
-| 3 | No deferred relight pending | update |  | No deferred relight pending | The objects keep their light; only the light on the ground is worked out again. This is mode 0 outside the editor, which rebuilds the floor light mask. | `updates += 1` | `d3_RebuildFloorLightMask` | `GOLD.d3_UpdateSceneLighting.c:40` |
-| 4 | Deferred relight pending | update |  | Deferred relight pending | The objects wait for their new light until they are drawn; only the light on the ground is worked out again. This is mode 0 outside the editor, which rebuilds the floor light mask. | `updates += 1` | `d3_RebuildFloorLightMask` | `GOLD.d3_UpdateSceneLighting.c:40` |
-| 5 | any state | scene-update-end |  | No deferred relight pending | The scene update has run; the per-frame state is reset, which ends the deferred relight. |  |  | `d3_ResetSceneState.c:31` |
+| 0 | any state | update | `mode == 1 \|\| (mode == 0 && editor)` | Deferred relight pending | A light was added, moved or removed: the cached light node lists of all objects (visit mask 2) are freed and the pending flag is set, spreading the relight over the next drawn frames. | `updates += 1` | `d3_VisitSceneObjectsUntilStopped` `d3_RebuildFloorLightMask` | `UpdateSceneLighting.c:59` |
+| 1 | No deferred relight pending | update | `mode > 1` | No deferred relight pending | Immediate mode: every model node (mask 0x40) is relit inside this call, used when the result must be visible at once. | `updates += 1` | `d3_VisitSceneNodes` `d3_UpdateObjectLighting` `d3_RebuildFloorLightMask` | `UpdateSceneLighting.c:54` |
+| 2 | Deferred relight pending | update | `mode > 1` | Deferred relight pending | Immediate relight of all model nodes; the pending flag is not touched. | `updates += 1` | `d3_VisitSceneNodes` `d3_UpdateObjectLighting` `d3_RebuildFloorLightMask` | `UpdateSceneLighting.c:54` |
+| 3 | No deferred relight pending | update |  | No deferred relight pending | The objects keep their light; only the light on the ground is worked out again. This is mode 0 outside the editor, which rebuilds the floor light mask. | `updates += 1` | `d3_RebuildFloorLightMask` | `UpdateSceneLighting.c:50` |
+| 4 | Deferred relight pending | update |  | Deferred relight pending | The objects wait for their new light until they are drawn; only the light on the ground is worked out again. This is mode 0 outside the editor, which rebuilds the floor light mask. | `updates += 1` | `d3_RebuildFloorLightMask` | `UpdateSceneLighting.c:50` |
+| 5 | any state | scene-update-end |  | No deferred relight pending | The scene update has run; the per-frame state is reset, which ends the deferred relight. |  |  | `d3_ResetSceneState.c:32` |
 
 ## Events
 
@@ -62,7 +62,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `mode` | input | int | 1 | 0 = only in editor mode, 1 = deferred relight, 2 = immediate relight (any value above 1) | The caller's choice of how urgently objects must be relit. |
 | `editor` | input | bool | 0 |  | d3_EditorModeEnabled. |
-| `has_floor` | input | bool | 1 |  | d3_CurrentFloor is set. Every update calls d3_RebuildFloorLightMask only when it is; with no floor that call listed in calls is skipped (GOLD.d3_UpdateSceneLighting.c:52). |
+| `has_floor` | input | bool | 1 |  | d3_CurrentFloor is set. Every update calls d3_RebuildFloorLightMask only when it is; with no floor that call listed in calls is skipped (UpdateSceneLighting.c:62). |
 | `updates` | output | int | 0 |  | LightingUpdateCount, incremented on every call. |
 
 ## Sources

@@ -40,12 +40,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Queue empty | put |  | Commands queued | The node becomes the head. Its length word at +1 is set from ahm_GetCommandPayloadSize. | `free_nodes--`<br>`queued = 1`<br>`ret = 0` | `ahm_GetCommandPayloadSize` | `server.c:1577` |
-| 1 | Commands queued | put | `free_nodes > 0` | Commands queued | The list is walked to its tail and the node is appended. | `free_nodes--`<br>`queued++`<br>`ret = 0` | `ahm_GetCommandPayloadSize` | `server.c:1568` |
-| 2 | Commands queued | put |  | Commands queued | Too many commands already wait for this player, so the new one is refused. Log "Commandbuffer full!". | `ret = -1` |  | `server.c:1560` |
-| 3 | Commands queued | pump | `send_idle && queued == 1` | Queue empty | The last waiting command moves into the send buffer and the queue is empty. | `queued = 0`<br>`free_nodes++` | `list_unlink_relink` | `server.c:1496` |
-| 4 | Commands queued | pump | `send_idle` | Commands queued | The oldest waiting command moves into the send buffer. | `queued--`<br>`free_nodes++` | `list_unlink_relink` | `server.c:1496` |
-| 5 | Commands queued | pump |  | Commands queued | The previous command is still on its way to the player, so the waiting ones stay in the queue. |  |  | `server.c:1489` |
+| 0 | Queue empty | put |  | Commands queued | The node becomes the head. Its length word at +1 is set from ahm_GetCommandPayloadSize. | `free_nodes--`<br>`queued = 1`<br>`ret = 0` | `ahm_GetCommandPayloadSize` | `server.c:1576` |
+| 1 | Commands queued | put | `free_nodes > 0` | Commands queued | The list is walked to its tail and the node is appended. | `free_nodes--`<br>`queued++`<br>`ret = 0` | `ahm_GetCommandPayloadSize` | `server.c:1567` |
+| 2 | Commands queued | put |  | Commands queued | Too many commands already wait for this player, so the new one is refused. Log "Commandbuffer full!". | `ret = -1` |  | `server.c:1559` |
+| 3 | Commands queued | pump | `send_idle && queued == 1` | Queue empty | The last waiting command moves into the send buffer and the queue is empty. | `queued = 0`<br>`free_nodes++` | `list_unlink_relink` | `server.c:1495` |
+| 4 | Commands queued | pump | `send_idle` | Commands queued | The oldest waiting command moves into the send buffer. | `queued--`<br>`free_nodes++` | `list_unlink_relink` | `server.c:1495` |
+| 5 | Commands queued | pump |  | Commands queued | The previous command is still on its way to the player, so the waiting ones stay in the queue. |  |  | `server.c:1488` |
 
 ## Events
 
@@ -74,4 +74,4 @@ stateDiagram-v2
 ## Notes
 
 - Node links: previous at +0x91, next at +0x95.
-- A -1 result ends the server thread in every caller except two: the savegame relay logs "Error is not critical!" and retries the chunk (server.c:521), and the refusal to the overflow slot ignores the result (server.c:1451).
+- A -1 result ends the server thread in every caller except two: the savegame relay logs "Error is not critical!" and retries the chunk (server.c:520), and the refusal to the overflow slot ignores the result (server.c:1450).

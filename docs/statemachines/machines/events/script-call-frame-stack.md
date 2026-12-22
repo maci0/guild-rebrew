@@ -55,10 +55,10 @@ stateDiagram-v2
 | 4 | In a function | enter | `depth >= 16` | In a function | All 16 frames are taken. The call is logged as Callstack overflow and not made. |  | `evt_LogScriptError` | `evt_EnterFunction.c:74` |
 | 5 | No frame | enter |  | Out of memory | No room for a parameter variable. The error is logged and the script ends. |  | `evt_LogScriptError` `evt_RequestScriptExit` | `evt_EnterFunction.c:114` |
 | 6 | In a function | enter |  | Out of memory | No room for a parameter variable. The error is logged and the script ends. |  | `evt_LogScriptError` `evt_RequestScriptExit` | `evt_EnterFunction.c:114` |
-| 7 | In a function | leave | `in_exit` | No frame | The exit function is finished. evt_PopCallFrame reports 0 without touching the frame, and the caller raises the exit request that frees the script. | `depth = 0`<br>`running = 0`<br>returns `0` |  | `evt_PopCallFrame.c:40` |
-| 8 | In a function | leave | `depth > 1` | In a function | A called function returns. Its eight loop entries are cleared, its result is copied to the script, and the caller's frame and read position become current again. | `depth = depth - 1`<br>returns `1` |  | `evt_PopCallFrame.c:56` |
-| 9 | In a function | leave |  | No frame | main returns. The last frame is released and the running flag cleared; the caller then asks the script to exit, which runs the exit function if there is one. | `depth = 0`<br>`running = 0`<br>returns `0` |  | `evt_PopCallFrame.c:67` |
-| 10 | No frame | leave |  | No frame | No frame is in use, so nothing is popped; the caller treats the 0 as the end of the script and requests its exit. | returns `0` |  | `evt_PopCallFrame.c:48` |
+| 7 | In a function | leave | `in_exit` | No frame | The exit function is finished. evt_PopCallFrame reports 0 without touching the frame, and the caller raises the exit request that frees the script. | `depth = 0`<br>`running = 0`<br>returns `0` |  | `evt_PopCallFrame.c:41` |
+| 8 | In a function | leave | `depth > 1` | In a function | A called function returns. Its eight loop entries are cleared, its result is copied to the script, and the caller's frame and read position become current again. | `depth = depth - 1`<br>returns `1` |  | `evt_PopCallFrame.c:57` |
+| 9 | In a function | leave |  | No frame | main returns. The last frame is released and the running flag cleared; the caller then asks the script to exit, which runs the exit function if there is one. | `depth = 0`<br>`running = 0`<br>returns `0` |  | `evt_PopCallFrame.c:68` |
+| 10 | No frame | leave |  | No frame | No frame is in use, so nothing is popped; the caller treats the 0 as the end of the script and requests its exit. | returns `0` |  | `evt_PopCallFrame.c:49` |
 
 ## Events
 

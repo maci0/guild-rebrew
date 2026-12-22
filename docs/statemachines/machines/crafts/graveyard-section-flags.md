@@ -50,18 +50,18 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Only section 0 | activate-1 | `f1` | Section 1 open | The first extra section is opened. Its field must exist. | `s1 = 1`<br>`ret = 0` |  | `friedhof_logic.c:1488` |
-| 1 | Only section 0 | activate-2 | `f2 && level >= 2` | Sections 1 and 2 open | Opening section 2 also opens section 1. The graveyard must be at level 2 or higher. | `s1 = 1`<br>`s2 = 1`<br>`ret = 0` |  | `friedhof_logic.c:1477` |
-| 2 | Section 1 open | activate-2 | `f2 && level >= 2` | Sections 1 and 2 open | Section 2 is opened in addition to section 1. | `s1 = 1`<br>`s2 = 1`<br>`ret = 0` |  | `friedhof_logic.c:1477` |
-| 3 | Only section 0 | activate-3 | `f3 && level >= 3` | Sections 1 to 3 open | Opening section 3 opens all three extra sections. The graveyard must be at level 3. | `s1 = 1`<br>`s2 = 1`<br>`s3 = 1`<br>`ret = 0` |  | `friedhof_logic.c:1467` |
-| 4 | Section 1 open | activate-3 | `f3 && level >= 3` | Sections 1 to 3 open | Section 3 is opened and section 2 with it. | `s1 = 1`<br>`s2 = 1`<br>`s3 = 1`<br>`ret = 0` |  | `friedhof_logic.c:1467` |
-| 5 | Sections 1 and 2 open | activate-3 | `f3 && level >= 3` | Sections 1 to 3 open | The last section of the graveyard opens, so plots of every type can be used. | `s1 = 1`<br>`s2 = 1`<br>`s3 = 1`<br>`ret = 0` |  | `friedhof_logic.c:1467` |
-| 6 | Only section 0 | activate-1 |  | Only section 0 | Section 1 has no field yet, so it cannot be opened. | `ret = -7` |  | `friedhof_logic.c:1486` |
-| 7 | Only section 0 | activate-2 |  | Only section 0 | Section 2 has no field or the graveyard level is below 2. | `ret = -7` |  | `friedhof_logic.c:1482` |
-| 8 | Section 1 open | activate-2 |  | Section 1 open | Section 2 has no field or the graveyard level is below 2. | `ret = -7` |  | `friedhof_logic.c:1482` |
-| 9 | Only section 0 | activate-3 |  | Only section 0 | Section 3 has no field or the graveyard level is below 3. | `ret = -7` |  | `friedhof_logic.c:1472` |
-| 10 | Section 1 open | activate-3 |  | Section 1 open | Section 3 has no field or the graveyard level is below 3. | `ret = -7` |  | `friedhof_logic.c:1472` |
-| 11 | Sections 1 and 2 open | activate-3 |  | Sections 1 and 2 open | Section 3 has no field or the graveyard level is below 3. | `ret = -7` |  | `friedhof_logic.c:1472` |
+| 0 | Only section 0 | activate-1 | `f1` | Section 1 open | The first extra section is opened. Its field must exist. | `s1 = 1`<br>`ret = 0` |  | `friedhof_logic.c:1495` |
+| 1 | Only section 0 | activate-2 | `f2 && level >= 2` | Sections 1 and 2 open | Opening section 2 also opens section 1. The graveyard must be at level 2 or higher. | `s1 = 1`<br>`s2 = 1`<br>`ret = 0` |  | `friedhof_logic.c:1484` |
+| 2 | Section 1 open | activate-2 | `f2 && level >= 2` | Sections 1 and 2 open | Section 2 is opened in addition to section 1. | `s1 = 1`<br>`s2 = 1`<br>`ret = 0` |  | `friedhof_logic.c:1484` |
+| 3 | Only section 0 | activate-3 | `f3 && level >= 3` | Sections 1 to 3 open | Opening section 3 opens all three extra sections. The graveyard must be at level 3. | `s1 = 1`<br>`s2 = 1`<br>`s3 = 1`<br>`ret = 0` |  | `friedhof_logic.c:1474` |
+| 4 | Section 1 open | activate-3 | `f3 && level >= 3` | Sections 1 to 3 open | Section 3 is opened and section 2 with it. | `s1 = 1`<br>`s2 = 1`<br>`s3 = 1`<br>`ret = 0` |  | `friedhof_logic.c:1474` |
+| 5 | Sections 1 and 2 open | activate-3 | `f3 && level >= 3` | Sections 1 to 3 open | The last section of the graveyard opens, so plots of every type can be used. | `s1 = 1`<br>`s2 = 1`<br>`s3 = 1`<br>`ret = 0` |  | `friedhof_logic.c:1474` |
+| 6 | Only section 0 | activate-1 |  | Only section 0 | Section 1 has no field yet, so it cannot be opened. | `ret = -7` |  | `friedhof_logic.c:1493` |
+| 7 | Only section 0 | activate-2 |  | Only section 0 | Section 2 has no field or the graveyard level is below 2. | `ret = -7` |  | `friedhof_logic.c:1489` |
+| 8 | Section 1 open | activate-2 |  | Section 1 open | Section 2 has no field or the graveyard level is below 2. | `ret = -7` |  | `friedhof_logic.c:1489` |
+| 9 | Only section 0 | activate-3 |  | Only section 0 | Section 3 has no field or the graveyard level is below 3. | `ret = -7` |  | `friedhof_logic.c:1479` |
+| 10 | Section 1 open | activate-3 |  | Section 1 open | Section 3 has no field or the graveyard level is below 3. | `ret = -7` |  | `friedhof_logic.c:1479` |
+| 11 | Sections 1 and 2 open | activate-3 |  | Sections 1 and 2 open | Section 3 has no field or the graveyard level is below 3. | `ret = -7` |  | `friedhof_logic.c:1479` |
 
 ## Events
 
@@ -95,5 +95,5 @@ stateDiagram-v2
 
 - The handler never clears a flag. Repeated activation of an open section writes the same bytes again; those self loops are omitted.
 - A type other than 1, 2 or 3 returns -8. The other error codes are those of graveyard-plot-lifecycle.
-- gv_AllocGraveyardField (friedhof_logic.c:561, GOLDTL 0x004f1d20, RELOC; SERVER EXACT) sets the section 0 byte (+0x18) to 1 and +0x19..+0x1b to 0 when the graveyard record is allocated, so section 0 is always open. gv_UpgradeField (both copies, friedhof_logic.c:837 and 984) copies the four bytes into the new record when the graveyard is enlarged.
+- gv_AllocGraveyardField (friedhof_logic.c:565, GOLDTL 0x004f1d20, RELOC; SERVER EXACT) sets the section 0 byte (+0x18) to 1 and +0x19..+0x1b to 0 when the graveyard record is allocated, so section 0 is always open. gv_UpgradeField (both copies, friedhof_logic.c:841 and 988) copies the four bytes into the new record when the graveyard is enlarged.
 - Line references point to the client copy of gv_ActivateSection (GOLDTL 0x004f2c00); the SERVER copy precedes it in the file.

@@ -124,21 +124,21 @@ stateDiagram-v2
 | 1 | Check prefix and slot | automatic | `sel != 4 && (slot < 0 \|\| slot > 7)` | Placeholder failed | Only eight picks fit in a group (message: Wrong slot reference). | returns `0` |  | `0x004b23be` |
 | 2 | Check prefix and slot | automatic |  | Choose the handler | Prefix and slot are valid. A _NEW placeholder stores its kind in the slot; _USE takes the kind from there. | `kind_saved = sel == 0 && token < 15` |  | `0x004b23f9` |
 | 3 | Choose the handler | automatic | `token >= 15` | Placeholder failed | The placeholder name is not one of the fifteen known ones (message: Unknown Replacement). | returns `0` |  | `0x004b2470` |
-| 4 | Choose the handler | automatic | `token == 0` | BUERGERMEISTER | The placeholder BUERGERMEISTER asks its handler for a pick. |  | `hst_HandleBuergermeister` | `hst_person_token_handlers.c:98` |
-| 5 | Choose the handler | automatic | `token == 1` | BISCHOF | The placeholder BISCHOF asks its handler for a pick. |  | `hst_HandleBischof` | `hst_person_token_handlers.c:158` |
-| 6 | Choose the handler | automatic | `token == 2` | RND_GILDENMEISTER | The placeholder RND_GILDENMEISTER asks its handler for a pick. |  | `hst_HandleRndGildenmeister` | `hst_person_token_handlers.c:219` |
-| 7 | Choose the handler | automatic | `token == 3` | RND_AMTSTRAEGERIN | The placeholder RND_AMTSTRAEGERIN asks its handler for a pick. |  | `hst_HandleRndAmtstraegerin` | `hst_person_token_handlers.c:332` |
-| 8 | Choose the handler | automatic | `token == 4` | RND_AMTSTRAEGER | The placeholder RND_AMTSTRAEGER asks its handler for a pick. |  | `hst_HandleRndAmtstraeger` | `hst_person_token_handlers.c:460` |
-| 9 | Choose the handler | automatic | `token == 5` | RND_AMTSPERSON | The placeholder RND_AMTSPERSON asks its handler for a pick. |  | `hst_HandleRndAmtsperson` | `hst_person_token_handlers.c:588` |
-| 10 | Choose the handler | automatic | `token == 6` | REICHSTER_EINWOHNER | The placeholder REICHSTER_EINWOHNER asks its handler for a pick. |  | `hst_SelectRichestPerson` | `hst_SelectRichestPerson.c:30` |
-| 11 | Choose the handler | automatic | `token == 7` | BESTES_WIRTSHAUS | The placeholder BESTES_WIRTSHAUS asks its handler for a pick. |  | `hst_HandleBestesWirtshaus` | `hst_HandleBestesWirtshaus.c:18` |
-| 12 | Choose the handler | automatic | `token == 8` | GELD | The placeholder GELD asks its handler for a pick. |  | `hst_HandleGeld` | `hst_person_token_handlers.c:720` |
-| 13 | Choose the handler | automatic | `token == 9` | STADTKASSE | The placeholder STADTKASSE asks its handler for a pick. |  | `hst_HandleStadtkasse` | `hst_HandleStadtkasse.c:33` |
-| 14 | Choose the handler | automatic | `token == 10` | RND_KIRCHENBERUF | The placeholder RND_KIRCHENBERUF asks its handler for a pick. |  | `hst_HandleRndKirchenberuf` | `hst_person_token_handlers.c:779` |
-| 15 | Choose the handler | automatic | `token == 11` | RND_REICH | The placeholder RND_REICH asks its handler for a pick. |  | `hst_HandleRndReich` | `hst_HandleRndReich.c:30` |
-| 16 | Choose the handler | automatic | `token == 12` | RND_NPC_EINWOHNER | The placeholder RND_NPC_EINWOHNER asks its handler for a pick. |  | `hst_HandleRndNpcEinwohner` | `hst_HandleRndNpcEinwohner.c:16` |
-| 17 | Choose the handler | automatic | `token == 13` | RND_HANDELSHERR | The placeholder RND_HANDELSHERR asks its handler for a pick. |  | `hst_HandleRndHandelsherr` | `hst_HandleRndHandelsherr.c:31` |
-| 18 | Choose the handler | automatic | `token == 14` | RND_SPIELER | The placeholder RND_SPIELER asks its handler for a pick. |  | `hst_HandleRndSpieler` | `hst_person_token_handlers.c:901` |
+| 4 | Choose the handler | automatic | `token == 0` | BUERGERMEISTER | The placeholder BUERGERMEISTER asks its handler for a pick. |  | `hst_HandleBuergermeister` | `hst_person_token_handlers.c:102` |
+| 5 | Choose the handler | automatic | `token == 1` | BISCHOF | The placeholder BISCHOF asks its handler for a pick. |  | `hst_HandleBischof` | `hst_person_token_handlers.c:180` |
+| 6 | Choose the handler | automatic | `token == 2` | RND_GILDENMEISTER | The placeholder RND_GILDENMEISTER asks its handler for a pick. |  | `hst_HandleRndGildenmeister` | `hst_person_token_handlers.c:259` |
+| 7 | Choose the handler | automatic | `token == 3` | RND_AMTSTRAEGERIN | The placeholder RND_AMTSTRAEGERIN asks its handler for a pick. |  | `hst_HandleRndAmtstraegerin` | `hst_person_token_handlers.c:390` |
+| 8 | Choose the handler | automatic | `token == 4` | RND_AMTSTRAEGER | The placeholder RND_AMTSTRAEGER asks its handler for a pick. |  | `hst_HandleRndAmtstraeger` | `hst_person_token_handlers.c:536` |
+| 9 | Choose the handler | automatic | `token == 5` | RND_AMTSPERSON | The placeholder RND_AMTSPERSON asks its handler for a pick. |  | `hst_HandleRndAmtsperson` | `hst_person_token_handlers.c:682` |
+| 10 | Choose the handler | automatic | `token == 6` | REICHSTER_EINWOHNER | The placeholder REICHSTER_EINWOHNER asks its handler for a pick. |  | `hst_SelectRichestPerson` | `hst_SelectRichestPerson.c:31` |
+| 11 | Choose the handler | automatic | `token == 7` | BESTES_WIRTSHAUS | The placeholder BESTES_WIRTSHAUS asks its handler for a pick. |  | `hst_HandleBestesWirtshaus` | `hst_HandleBestesWirtshaus.c:19` |
+| 12 | Choose the handler | automatic | `token == 8` | GELD | The placeholder GELD asks its handler for a pick. |  | `hst_HandleGeld` | `hst_person_token_handlers.c:832` |
+| 13 | Choose the handler | automatic | `token == 9` | STADTKASSE | The placeholder STADTKASSE asks its handler for a pick. |  | `hst_HandleStadtkasse` | `hst_HandleStadtkasse.c:34` |
+| 14 | Choose the handler | automatic | `token == 10` | RND_KIRCHENBERUF | The placeholder RND_KIRCHENBERUF asks its handler for a pick. |  | `hst_HandleRndKirchenberuf` | `hst_person_token_handlers.c:909` |
+| 15 | Choose the handler | automatic | `token == 11` | RND_REICH | The placeholder RND_REICH asks its handler for a pick. |  | `hst_HandleRndReich` | `hst_HandleRndReich.c:31` |
+| 16 | Choose the handler | automatic | `token == 12` | RND_NPC_EINWOHNER | The placeholder RND_NPC_EINWOHNER asks its handler for a pick. |  | `hst_HandleRndNpcEinwohner` | `hst_HandleRndNpcEinwohner.c:17` |
+| 17 | Choose the handler | automatic | `token == 13` | RND_HANDELSHERR | The placeholder RND_HANDELSHERR asks its handler for a pick. |  | `hst_HandleRndHandelsherr` | `hst_HandleRndHandelsherr.c:32` |
+| 18 | Choose the handler | automatic | `token == 14` | RND_SPIELER | The placeholder RND_SPIELER asks its handler for a pick. |  | `hst_HandleRndSpieler` | `hst_person_token_handlers.c:1049` |
 | 19 | BUERGERMEISTER | automatic | `handler_ok` | Placeholder filled | BUERGERMEISTER found a match and wrote it into the text. | returns `1` |  | `0x004b249c` |
 | 20 | BUERGERMEISTER | automatic |  | Placeholder failed | BUERGERMEISTER found nobody suitable. The group is closed, so later placeholders and commands of this entry fail too. | `group_active = 0`<br>returns `0` |  | `0x004b24a4` |
 | 21 | BISCHOF | automatic | `handler_ok` | Placeholder filled | BISCHOF found a match and wrote it into the text. | returns `1` |  | `0x004b249c` |

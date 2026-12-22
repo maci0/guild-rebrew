@@ -43,9 +43,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | run | `o1_kind == 0x0a && apply_result == -1` | Refused, still counted | The character already holds an office or no candidate place is free. Nothing is sent, yet the turn counts as an executed application. | `ret = 0x0a`<br>returns `0x0a` | `amt_ApplyForOffice` | `ai_RunAmtsbewerbung.c:13` |
-| 1 | any state | run | `o1_kind == 0x0a && apply_result != 0` | Application filed | The assign office command is queued for the server. | `ret = 0x0a`<br>returns `0x0a` | `amt_ApplyForOffice` | `ai_RunAmtsbewerbung.c:13` |
-| 2 | any state | run |  | Rejected | Not an application order, or the queued command got status slot 0, which the routine cannot tell apart from failure. | `ret = 0`<br>returns `0` |  | `ai_RunAmtsbewerbung.c:10` |
+| 0 | any state | run | `o1_kind == 0x0a && apply_result == -1` | Refused, still counted | The character already holds an office or no candidate place is free. Nothing is sent, yet the turn counts as an executed application. | `ret = 0x0a`<br>returns `0x0a` | `amt_ApplyForOffice` | `ai_RunAmtsbewerbung.c:14` |
+| 1 | any state | run | `o1_kind == 0x0a && apply_result != 0` | Application filed | The assign office command is queued for the server. | `ret = 0x0a`<br>returns `0x0a` | `amt_ApplyForOffice` | `ai_RunAmtsbewerbung.c:14` |
+| 2 | any state | run |  | Rejected | Not an application order, or the queued command got status slot 0, which the routine cannot tell apart from failure. | `ret = 0`<br>returns `0` |  | `ai_RunAmtsbewerbung.c:11` |
 
 ## Events
 

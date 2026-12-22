@@ -112,7 +112,7 @@ stateDiagram-v2
 | 2 | Selected (returns 0x11 or 0x33) | start |  | Caller and request fit? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `0x00497ec0` |
 | 3 | Executed | start |  | Caller and request fit? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `0x00497ec0` |
 | 4 | Run failed (returns 0) | start |  | Caller and request fit? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `0x00497ec0` |
-| 5 | Selected (returns 0x11 or 0x33) | run |  | Upgrade or new construction? | The decision loop executes the stored method for the entity. |  |  | `ai_RunWohnsitzBauen.c:23` |
+| 5 | Selected (returns 0x11 or 0x33) | run |  | Upgrade or new construction? | The decision loop executes the stored method for the entity. |  |  | `ai_RunWohnsitzBauen.c:24` |
 | 6 | Caller and request fit? | automatic | `kind3 \|\| (phase == 0 && req_type != 0) \|\| (phase == 1 && req_type != 5 && req_type != 4)` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `0x00497ec0` |
 | 7 | Caller and request fit? | automatic |  | Nothing under construction? | This test is passed and the evaluation moves on to the next question. |  |  | `0x00497ec0` |
 | 8 | Nothing under construction? | automatic | `build_active` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `he_StartHandlungSearch` | `0x00497ec0` |
@@ -146,9 +146,9 @@ stateDiagram-v2
 | 36 | Requested house affordable? | automatic |  | Rejected (returns 0) | Too much money is missing for a loan to make sense. | returns `0` |  | `0x00497ec0` |
 | 37 | Ask for a loan | automatic | `loan_ret != 0` | Selected (returns 0x11 or 0x33) | A lender offers enough. The actor takes the loan (method 0x33) this turn and builds later. | `ret = loan_ret` | `ai_StartKreditNehmen` | `0x00497ec0` |
 | 38 | Ask for a loan | automatic |  | Rejected (returns 0) | No lender covers the shortfall. | returns `0` |  | `0x00497ec0` |
-| 39 | Upgrade or new construction? | automatic | `order_type == 4` | Executed | Message 0x1e (building upgrade) is sent for the home and the actor pays 30% of the new type's value from its account in the active town. | `run_ret = 0x11`<br>returns `0x11` | `cm_SendLogAction` `cm_RequestMoveCredits` `gm_GetTypeProductValue` `cm_SendCopyEntityData` `cm_SendTraceEnd` | `ai_RunWohnsitzBauen.c:25` |
-| 40 | Upgrade or new construction? | automatic | `build_ok` | Executed | The shared construction routine starts the new house on the prepared site. | `run_ret = 0x11`<br>returns `0x11` | `amt_ExecGebaeudeBauen` | `ai_RunWohnsitzBauen.c:45` |
-| 41 | Upgrade or new construction? | automatic |  | Run failed (returns 0) | The construction routine refused the order, for example because the site is no longer free. | `run_ret = 0`<br>returns `0` |  | `ai_RunWohnsitzBauen.c:45` |
+| 39 | Upgrade or new construction? | automatic | `order_type == 4` | Executed | Message 0x1e (building upgrade) is sent for the home and the actor pays 30% of the new type's value from its account in the active town. | `run_ret = 0x11`<br>returns `0x11` | `cm_SendLogAction` `cm_RequestMoveCredits` `gm_GetTypeProductValue` `cm_SendCopyEntityData` `cm_SendTraceEnd` | `ai_RunWohnsitzBauen.c:26` |
+| 40 | Upgrade or new construction? | automatic | `build_ok` | Executed | The shared construction routine starts the new house on the prepared site. | `run_ret = 0x11`<br>returns `0x11` | `amt_ExecGebaeudeBauen` | `ai_RunWohnsitzBauen.c:46` |
+| 41 | Upgrade or new construction? | automatic |  | Run failed (returns 0) | The construction routine refused the order, for example because the site is no longer free. | `run_ret = 0`<br>returns `0` |  | `ai_RunWohnsitzBauen.c:46` |
 
 ## Events
 
@@ -191,12 +191,12 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_StartWohnsitzBauen` | native disassembly | SIZE_MISMATCH | GOLDTL `0x00497ec0` | [`ai_StartWohnsitzBauen.c`](../../../../src/Develop/DieGildeAddOn/game/ai_StartWohnsitzBauen.c) |
+| `ai_StartWohnsitzBauen` | native disassembly | RELOC | GOLDTL `0x00497ec0` | [`ai_StartWohnsitzBauen.c`](../../../../src/Develop/DieGildeAddOn/game/ai_StartWohnsitzBauen.c) |
 | `ai_RunWohnsitzBauen` | C source | RELOC | GOLDTL `0x00498470` | [`ai_RunWohnsitzBauen.c`](../../../../src/Develop/DieGildeAddOn/game/ai_RunWohnsitzBauen.c) |
 
 ## Notes
 
-- ai_StartWohnsitzBauen is SIZE_MISMATCH in GOLDTL and GOLDDETL. Its transitions were read from the GOLDTL decompile at 0x00497ec0. The C body agrees except for the successor loop at ai_StartWohnsitzBauen.c:103..108, where the native is the reference: successors are 4 to 5, 5 to 6, 6 to 7.
+- ai_StartWohnsitzBauen is SIZE_MISMATCH in GOLDTL and GOLDDETL. Its transitions were read from the GOLDTL decompile at 0x00497ec0. The C body agrees except for the successor loop at ai_StartWohnsitzBauen.c:99..106, where the native is the reference: successors are 4 to 5, 5 to 6, 6 to 7.
 - ai_RunWohnsitzBauen (GOLDTL 0x00498470, RELOC) was read from C.
 - When the type 6 plan has a site but more than a quarter of the price is missing, the callback does not reject: it goes on to the type 4 plan.
 - The upgrade branch for the actor's own decision prices the enlargement with gm_CalcBuildingCost, the requested upgrade with 0.3 * gm_GetTypeProductValue. The run callback always charges 0.3 * gm_GetTypeProductValue.

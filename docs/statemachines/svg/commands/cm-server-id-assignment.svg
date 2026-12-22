@@ -3,7 +3,7 @@
 <style>
 .fa-bg{fill:#0a1130}
 .fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
-.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-header .fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
 .fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
 .fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
 .fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
@@ -18,11 +18,11 @@
 .fa-dot{fill:#e3b44b}
 .fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
 .fa-edge .fa-hit{stroke:transparent;stroke-width:12}
-.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-lbg{fill:#0a1130}
 .fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
 .fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
 .fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
-.fa-head{fill:#5a669a}
+.fa-head{fill:#5a669a;fill:context-stroke}
 </style>
 <defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
 <rect class="fa-bg" width="661" height="502" rx="10"/>
@@ -31,35 +31,39 @@
 <line class="fa-rule" x1="24" y1="66" x2="314.5" y2="66"/><line class="fa-rule" x1="346.5" y1="66" x2="637" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="330.5" cy="66.0" r="7"/><circle cx="330.5" cy="66.0" r="2.4"/><line x1="337.5" y1="66.0" x2="340.5" y2="66.0"/><line x1="335.4" y1="70.9" x2="337.6" y2="73.1"/><line x1="330.5" y1="73.0" x2="330.5" y2="76.0"/><line x1="325.6" y1="70.9" x2="323.4" y2="73.1"/><line x1="323.5" y1="66.0" x2="320.5" y2="66.0"/><line x1="325.6" y1="61.1" x2="323.4" y2="58.9"/><line x1="330.5" y1="59.0" x2="330.5" y2="56.0"/><line x1="335.4" y1="61.1" x2="337.6" y2="58.9"/></g></g>
 <g class="fa-body" transform="translate(0.0,74)">
 <g class="fa-edge" data-init="1">
-<path class="fa-line" d="M159.0,132.0 C159.0,132.0 159.0,154.0 159.0,178.4" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M159.0,132.0 C159.0,132.0 159.0,154.0 159.0,178.4"/>
-</g>
+<path class="fa-line" d="M159.0,132.0 C159.0,132.0 159.0,154.0 159.0,178.4" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M159.0,132.0 C159.0,132.0 159.0,154.0 159.0,178.4"/></g>
 <g class="fa-edge" data-i="0">
-<path class="fa-line" d="M277.0,222.4 C344.0,246.0 344.0,257.0 344.0,266.5 C344.0,276.0 344.0,284.0 344.0,292.0 C344.0,300.0 344.0,308.0 344.0,317.5 C344.0,327.0 344.0,338.0 422.0,360.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M277.0,222.4 C344.0,246.0 344.0,257.0 344.0,266.5 C344.0,276.0 344.0,284.0 344.0,292.0 C344.0,300.0 344.0,308.0 344.0,317.5 C344.0,327.0 344.0,338.0 422.0,360.0"/>
+<path class="fa-line" d="M277.0,222.4 C344.0,246.0 344.0,257.0 344.0,266.5 C344.0,276.0 344.0,284.0 344.0,292.0 C344.0,300.0 344.0,308.0 344.0,317.5 C344.0,327.0 344.0,338.0 422.0,360.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M277.0,222.4 C344.0,246.0 344.0,257.0 344.0,266.5 C344.0,276.0 344.0,284.0 344.0,292.0 C344.0,300.0 344.0,308.0 344.0,317.5 C344.0,327.0 344.0,338.0 422.0,360.0"/></g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M529.0,360.0 C459.0,338.0 459.0,327.0 459.0,315.7 C459.0,304.3 459.0,292.7 459.0,281.0 C459.0,269.3 459.0,257.7 459.0,236.5 C459.0,215.3 459.0,184.7 459.0,164.0 C459.0,143.3 459.0,132.7 459.0,119.3 C459.0,106.0 459.0,90.0 459.0,68.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M529.0,360.0 C459.0,338.0 459.0,327.0 459.0,315.7 C459.0,304.3 459.0,292.7 459.0,281.0 C459.0,269.3 459.0,257.7 459.0,236.5 C459.0,215.3 459.0,184.7 459.0,164.0 C459.0,143.3 459.0,132.7 459.0,119.3 C459.0,106.0 459.0,90.0 459.0,68.0"/></g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M136.0,222.4 C111.0,246.0 111.0,257.0 111.0,268.3 C111.0,279.7 111.0,291.3 111.0,305.9 C111.0,320.5 111.0,338.0 111.0,360.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M136.0,222.4 C111.0,246.0 111.0,257.0 111.0,268.3 C111.0,279.7 111.0,291.3 111.0,305.9 C111.0,320.5 111.0,338.0 111.0,360.0"/></g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M373.0,68.0 C254.0,90.0 254.0,101.0 254.0,110.0 C254.0,119.0 254.0,126.0 254.0,134.7 C254.0,143.5 254.0,154.0 254.0,178.4" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M373.0,68.0 C254.0,90.0 254.0,101.0 254.0,110.0 C254.0,119.0 254.0,126.0 254.0,134.7 C254.0,143.5 254.0,154.0 254.0,178.4"/></g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M197.0,360.0 C207.0,338.0 207.0,327.0 207.0,315.7 C207.0,304.3 207.0,292.7 207.0,278.1 C207.0,263.5 207.0,246.0 207.0,222.4" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M197.0,360.0 C207.0,338.0 207.0,327.0 207.0,315.7 C207.0,304.3 207.0,292.7 207.0,278.1 C207.0,263.5 207.0,246.0 207.0,222.4"/></g>
+<g class="fa-edge" data-i="0">
 <rect class="fa-lbg" x="250.0" y="275.0" width="187" height="34" rx="4"/>
 <text class="fa-ev" x="343.5" y="289.0" text-anchor="middle">server-exec</text>
 <text class="fa-ac" x="343.5" y="303.0" text-anchor="middle">/ packet_id = server_next …</text>
 </g>
 <g class="fa-edge" data-i="1">
-<path class="fa-line" d="M529.0,360.0 C459.0,338.0 459.0,327.0 459.0,315.7 C459.0,304.3 459.0,292.7 459.0,281.0 C459.0,269.3 459.0,257.7 459.0,236.5 C459.0,215.3 459.0,184.7 459.0,164.0 C459.0,143.3 459.0,132.7 459.0,119.3 C459.0,106.0 459.0,90.0 459.0,68.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M529.0,360.0 C459.0,338.0 459.0,327.0 459.0,315.7 C459.0,304.3 459.0,292.7 459.0,281.0 C459.0,269.3 459.0,257.7 459.0,236.5 C459.0,215.3 459.0,184.7 459.0,164.0 C459.0,143.3 459.0,132.7 459.0,119.3 C459.0,106.0 459.0,90.0 459.0,68.0"/>
 <rect class="fa-lbg" x="378.0" y="176.0" width="162" height="48" rx="4"/>
 <text class="fa-ev" x="459.0" y="190.0" text-anchor="middle">client-exec</text>
 <text class="fa-gd" x="459.0" y="204.0" text-anchor="middle">[online]</text>
 <text class="fa-ac" x="459.0" y="218.0" text-anchor="middle">/ used_id = packet_id …</text>
 </g>
 <g class="fa-edge" data-i="2">
-<path class="fa-line" d="M136.0,222.4 C111.0,246.0 111.0,257.0 111.0,268.3 C111.0,279.7 111.0,291.3 111.0,305.9 C111.0,320.5 111.0,338.0 111.0,360.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M136.0,222.4 C111.0,246.0 111.0,257.0 111.0,268.3 C111.0,279.7 111.0,291.3 111.0,305.9 C111.0,320.5 111.0,338.0 111.0,360.0"/>
 <rect class="fa-lbg" x="52.0" y="268.0" width="117" height="48" rx="4"/>
 <text class="fa-ev" x="110.5" y="282.0" text-anchor="middle">client-exec</text>
 <text class="fa-gd" x="110.5" y="296.0" text-anchor="middle">[!online]</text>
 <text class="fa-ac" x="110.5" y="310.0" text-anchor="middle">/ local_next++ …</text>
 </g>
 <g class="fa-edge" data-i="3">
-<path class="fa-line" d="M373.0,68.0 C254.0,90.0 254.0,101.0 254.0,110.0 C254.0,119.0 254.0,126.0 254.0,134.7 C254.0,143.5 254.0,154.0 254.0,178.4" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M373.0,68.0 C254.0,90.0 254.0,101.0 254.0,110.0 C254.0,119.0 254.0,126.0 254.0,134.7 C254.0,143.5 254.0,154.0 254.0,178.4"/>
 <rect class="fa-lbg" x="230.0" y="112.0" width="48" height="20" rx="4"/>
 <text class="fa-ev" x="254.0" y="126.0" text-anchor="middle">again</text>
 </g>
 <g class="fa-edge" data-i="4">
-<path class="fa-line" d="M197.0,360.0 C207.0,338.0 207.0,327.0 207.0,315.7 C207.0,304.3 207.0,292.7 207.0,278.1 C207.0,263.5 207.0,246.0 207.0,222.4" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M197.0,360.0 C207.0,338.0 207.0,327.0 207.0,315.7 C207.0,304.3 207.0,292.7 207.0,278.1 C207.0,263.5 207.0,246.0 207.0,222.4"/>
 <rect class="fa-lbg" x="183.0" y="282.0" width="48" height="20" rx="4"/>
 <text class="fa-ev" x="207.0" y="296.0" text-anchor="middle">again</text>
 </g>

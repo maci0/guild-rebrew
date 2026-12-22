@@ -41,9 +41,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Frame loop: waiting for UPGRADE | click-upgrade |  | In d2_RunTechTreeDialog | The player clicked object "UPGRADE" while it is offered, so the game opens d2_RunTechTreeDialog on top of the room view. | `opened = 1` | `d2_RunTechTreeDialog` | `d2_RunUpgradeTechTreeHud.c:12` |
-| 1 | In d2_RunTechTreeDialog | returned |  | Frame loop: waiting for UPGRADE | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunUpgradeTechTreeHud.c:12` |
-| 2 | Frame loop: waiting for UPGRADE | exit |  | HUD loop ended | The frame loop reports that the room view is finished, for example because the player walked out or another screen took over. |  |  | `d2_RunUpgradeTechTreeHud.c:10` |
+| 0 | Frame loop: waiting for UPGRADE | click-upgrade |  | In d2_RunTechTreeDialog | The player clicked object "UPGRADE" while it is offered, so the game opens d2_RunTechTreeDialog on top of the room view. | `opened = 1` | `d2_RunTechTreeDialog` | `d2_RunUpgradeTechTreeHud.c:13` |
+| 1 | In d2_RunTechTreeDialog | returned |  | Frame loop: waiting for UPGRADE | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunUpgradeTechTreeHud.c:13` |
+| 2 | Frame loop: waiting for UPGRADE | exit |  | HUD loop ended | The frame loop reports that the room view is finished, for example because the player walked out or another screen took over. |  |  | `d2_RunUpgradeTechTreeHud.c:11` |
 
 ## Events
 

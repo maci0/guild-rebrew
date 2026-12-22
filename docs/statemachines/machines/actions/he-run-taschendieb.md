@@ -48,8 +48,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Record allocated | create | `thieves == 0` | Freed | No thief is assigned to the order, so there is nothing to run. |  | `he_FreeAction` | `he_StartTaschendieb.c:29` |
-| 1 | Record allocated | create |  | 0 Roaming | The thieves are counted and start their round in two minutes. The six target ids at +0xac and the cursor at +0xd2 are cleared and the start time is stored at +0xc4. | `attempts = thieves` | `gm_AddTime` | `he_StartTaschendieb.c:38` |
+| 0 | Record allocated | create | `thieves == 0` | Freed | No thief is assigned to the order, so there is nothing to run. |  | `he_FreeAction` | `he_StartTaschendieb.c:30` |
+| 1 | Record allocated | create |  | 0 Roaming | The thieves are counted and start their round in two minutes. The six target ids at +0xac and the cursor at +0xd2 are cleared and the start time is stored at +0xc4. | `attempts = thieves` | `gm_AddTime` | `he_StartTaschendieb.c:39` |
 | 2 | 0 Roaming | step | `abort \|\| !owner_ok` | 1 Return and pay out | The order was aborted or the building's owner no longer exists: the round ends at once. |  |  | `he_RunTaschendieb.c:97` |
 | 3 | 0 Roaming | step | `!thief_found` | 0 Roaming | Cursor reached 6 without a thief: it is reset to 0 and the call returns before the time check and without moving the due time. If none of the six actor ids resolves any more, every call ends here, so the round never reaches state 1; only an abort (-2) or a missing owner ends it. |  |  | `he_RunTaschendieb.c:81` |
 | 4 | 0 Roaming | step | `time_over` | 1 Return and pay out | Eight game hours (0x1e0 minutes) of roaming are over: time to go home and count the loot. |  | `gm_AddTime` | `he_RunTaschendieb.c:91` |

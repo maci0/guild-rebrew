@@ -58,7 +58,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Idle | start |  | NPC or player | An office holder starts the privilege that takes action points from another person. Its texts (0x1dd6 to 0x1dda, key _PA_UNIQUE_VERHOER in the game's text data) name it Verhoer, 'Interrogate someone'. | `result = 2` |  | `gm_HandleDrainTargetAP.c:42` |
-| 1 | NPC or player | automatic | `!is_local && ap < 2` | Returned | The AI person has fewer than the 2 action points needed. Code 0x20 is a failure bit: AI callers treat any result with a bit of 0x60 set as not carried out (ai_DispatchPrivilege.c:69, ai_ExecuteAmtAction.c:86). | `ret = 0x20` |  | `gm_HandleDrainTargetAP.c:55` |
+| 1 | NPC or player | automatic | `!is_local && ap < 2` | Returned | The AI person has fewer than the 2 action points needed. Code 0x20 is a failure bit: AI callers treat any result with a bit of 0x60 set as not carried out (ai_DispatchPrivilege.c:73, ai_ExecuteAmtAction.c:87). | `ret = 0x20` |  | `gm_HandleDrainTargetAP.c:55` |
 | 2 | NPC or player | automatic | `!is_local && used` | Returned | The AI person already used this privilege. The same failure code 0x20 as for missing points is returned. | `ret = 0x20` |  | `gm_HandleDrainTargetAP.c:58` |
 | 3 | NPC or player | automatic | `!is_local && !target_found` | Returned | The chosen victim no longer exists. Code 0x60 sets both failure bits, so the AI caller treats the request as not carried out. | `ret = 0x60` | `gm_LookupEntityRecordById` | `gm_HandleDrainTargetAP.c:62` |
 | 4 | NPC or player | automatic | `!is_local` | Returned | The AI person spends 2 points, the victim loses 3 and the privilege is marked used. A victim who is a player character (kind 6 or 7) also gets message 0x1dda. Code 0x10 tells the AI caller the action was carried out. | `ap -= 2`<br>`used = 1`<br>`ret = 0x10` | `gm_LookupEntityRecordById` `cm_RequestModifyHealth` `cm_RequestChangeBits` `io_FormatTextBuffer` `he_PostEntityMessage` | `gm_HandleDrainTargetAP.c:65` |
@@ -104,5 +104,5 @@ stateDiagram-v2
 
 ## Notes
 
-- Return code 0x81 goes to the privilege panel d2_ShowPrivilegien: bit 0x80 tells it the privilege state changed, so it rebuilds its list, and it keeps only bits 0xa of the code as the entry's state (d2_ShowPrivilegien.c:257-261), here 0. In the list, 2 marks a usable entry and 9 a greyed one (d2_ShowPrivilegien.c:216-232). Result 2 (cancel) leaves the panel unchanged.
+- Return code 0x81 goes to the privilege panel d2_ShowPrivilegien: bit 0x80 tells it the privilege state changed, so it rebuilds its list, and it keeps only bits 0xa of the code as the entry's state (d2_ShowPrivilegien.c:254-258), here 0. In the list, 2 marks a usable entry and 9 a greyed one (d2_ShowPrivilegien.c:213-229). Result 2 (cancel) leaves the panel unchanged.
 - Texts used (game's text data): 0x1dd7 asks whom to interrogate, 0x1dd8 is the confirmation dialog with the cost, 0x1dd9 tells the actor the target lost the points, 0x1dda tells the target 'You are being interrogated!' and that it cost him points.

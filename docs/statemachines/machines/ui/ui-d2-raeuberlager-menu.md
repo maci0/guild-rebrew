@@ -51,17 +51,17 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter |  | Scene setup | The player enters the Raeuberlager (robber camp) main room. | `opened = 0`<br>`sword_visible = -1` | `d2_ClearStatusTextSlots` | `d2_RunRaeuberlagerMenu.c:56` |
-| 1 | Scene setup | automatic | `sword_found` | Menu loop | The sword object exists in the scene, so it is shown for a level 2 camp and hidden for a level 1 camp. | `sword_visible = level_ge_2` | `d3_FindSceneObject` `d3_SetSubtreeVisible` | `d2_RunRaeuberlagerMenu.c:58` |
-| 2 | Scene setup | automatic |  | Menu loop | The scene has no sword object, so nothing is changed. |  | `d3_FindSceneObject` | `d2_RunRaeuberlagerMenu.c:70` |
-| 3 | Menu loop | click-einbruch | `ui_flag_200` | Menu loop | Starts choosing the building to break into. | `opened = 1` | `d2_StartEinbruchTargetSelect` | `d2_RunRaeuberlagerMenu.c:87` |
-| 4 | Menu loop | click-ausspionieren | `ui_flag_200` | Menu loop | Opens the thieves guild spy picker to choose a building to scout. | `opened = 2` | `d2_StartThievesGuildSpyPicker` | `d2_RunRaeuberlagerMenu.c:90` |
-| 5 | Menu loop | click-angriff | `ui_flag_200 && level_ge_2` | Menu loop | Opens the attack dialog. A level 1 camp does not offer it. | `opened = 3` | `d2_OpenAngriffDialog` | `d2_RunRaeuberlagerMenu.c:93` |
-| 6 | Menu loop | click-taschendiebstahl | `ui_flag_200` | Menu loop | Opens the pickpocketing dialog. | `opened = 4` | `d2_ShowTaschendiebstahlDialog` | `d2_RunRaeuberlagerMenu.c:96` |
-| 7 | Menu loop | click-personalbuch | `ui_flag_400` | Menu loop | Opens the staff book to hire, pay or dismiss workers. | `opened = 5` | `d2_ShowPersonalbuch` | `d2_RunRaeuberlagerMenu.c:99` |
-| 8 | Menu loop | click-info | `ui_flag_200` | Menu loop | Opens the Diebesgilde (thieves guild) information dialog. | `opened = 6` | `d2_RunDiebesgildeInfoDialog` | `d2_RunRaeuberlagerMenu.c:102` |
-| 9 | Menu loop | click-meisterbrief | `ui_flag_400` | Menu loop | Opens the master certificate dialog of this business. | `opened = 7` | `d2_OpenMeisterbriefDialog` | `d2_RunRaeuberlagerMenu.c:105` |
-| 10 | Menu loop | loop-end |  | Closed | The player leaves the room and the menu ends. |  |  | `d2_RunRaeuberlagerMenu.c:108` |
+| 0 | Not running | enter |  | Scene setup | The player enters the Raeuberlager (robber camp) main room. | `opened = 0`<br>`sword_visible = -1` | `d2_ClearStatusTextSlots` | `d2_RunRaeuberlagerMenu.c:57` |
+| 1 | Scene setup | automatic | `sword_found` | Menu loop | The sword object exists in the scene, so it is shown for a level 2 camp and hidden for a level 1 camp. | `sword_visible = level_ge_2` | `d3_FindSceneObject` `d3_SetSubtreeVisible` | `d2_RunRaeuberlagerMenu.c:59` |
+| 2 | Scene setup | automatic |  | Menu loop | The scene has no sword object, so nothing is changed. |  | `d3_FindSceneObject` | `d2_RunRaeuberlagerMenu.c:71` |
+| 3 | Menu loop | click-einbruch | `ui_flag_200` | Menu loop | Starts choosing the building to break into. | `opened = 1` | `d2_StartEinbruchTargetSelect` | `d2_RunRaeuberlagerMenu.c:88` |
+| 4 | Menu loop | click-ausspionieren | `ui_flag_200` | Menu loop | Opens the thieves guild spy picker to choose a building to scout. | `opened = 2` | `d2_StartThievesGuildSpyPicker` | `d2_RunRaeuberlagerMenu.c:91` |
+| 5 | Menu loop | click-angriff | `ui_flag_200 && level_ge_2` | Menu loop | Opens the attack dialog. A level 1 camp does not offer it. | `opened = 3` | `d2_OpenAngriffDialog` | `d2_RunRaeuberlagerMenu.c:94` |
+| 6 | Menu loop | click-taschendiebstahl | `ui_flag_200` | Menu loop | Opens the pickpocketing dialog. | `opened = 4` | `d2_ShowTaschendiebstahlDialog` | `d2_RunRaeuberlagerMenu.c:97` |
+| 7 | Menu loop | click-personalbuch | `ui_flag_400` | Menu loop | Opens the staff book to hire, pay or dismiss workers. | `opened = 5` | `d2_ShowPersonalbuch` | `d2_RunRaeuberlagerMenu.c:100` |
+| 8 | Menu loop | click-info | `ui_flag_200` | Menu loop | Opens the Diebesgilde (thieves guild) information dialog. | `opened = 6` | `d2_RunDiebesgildeInfoDialog` | `d2_RunRaeuberlagerMenu.c:103` |
+| 9 | Menu loop | click-meisterbrief | `ui_flag_400` | Menu loop | Opens the master certificate dialog of this business. | `opened = 7` | `d2_OpenMeisterbriefDialog` | `d2_RunRaeuberlagerMenu.c:106` |
+| 10 | Menu loop | loop-end |  | Closed | The player leaves the room and the menu ends. |  |  | `d2_RunRaeuberlagerMenu.c:109` |
 
 ## Events
 

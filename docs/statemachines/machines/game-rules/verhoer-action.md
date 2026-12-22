@@ -63,7 +63,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Idle | run |  | AI or player? | An office holder invokes the interrogation privilege. | `ret = 0` |  | `gm_HandleVerhoer.c:55` |
 | 1 | Returned | run |  | AI or player? | The interrogation privilege is invoked again. | `ret = 0` |  | `gm_HandleVerhoer.c:55` |
-| 2 | any state | round-update |  | Idle | A new round begins: the mask 0x3d31ffc7 on +0x1cc clears mask 0x40000, so the person may interrogate again. | `used = 0` |  | `gm_RunRoundUpdate.c:111` |
+| 2 | any state | round-update |  | Idle | A new round begins: the mask 0x3d31ffc7 on +0x1cc clears mask 0x40000, so the person may interrogate again. | `used = 0` |  | `gm_RunRoundUpdate.c:106` |
 | 3 | AI or player? | automatic | `!is_player && used` | Returned | The AI person already interrogated someone this round; the request is refused. | `ret = 0x20`<br>returns `0x20` |  | `gm_HandleVerhoer.c:70` |
 | 4 | AI or player? | automatic | `!is_player && x194 < 8` | Returned | The AI person has fewer than 8 points and cannot afford it. | `ret = 0x20`<br>returns `0x20` |  | `gm_HandleVerhoer.c:73` |
 | 5 | AI or player? | automatic | `!is_player && !target_ok` | Returned | The AI target does not exist or holds no office; 0x60 reports a bad target. | `ret = 0x60`<br>returns `0x60` | `gm_LookupEntityRecordById` | `gm_HandleVerhoer.c:77` |
@@ -119,4 +119,4 @@ stateDiagram-v2
 - The player branch looks the office up from the picked person without testing that the person holds an office.
 - The source names the cost call gm_ModifyHealth, but the command changes the action points at +0x194, the field the AI branch tests against 8 first.
 - gm_HandleVerhoerPrivilege tests flag 0x40000 at +0x1c8, while this function sets 0x40000 at +0x1cc. Both offsets are as written in the source.
-- The office command removes the target from his seat. gm_HandleVerhoer sends amt_SendOfficeCommand(seat, 0, 0, 3 or 0xff, 0xff) with no new holder and no setter. amt_ApplyOfficeAssignment (aemter.c:1005, GoldTL 0x004e8360 RELOC) then clears the seat's office from the holder's byte +0x166 or +0x169 (or bits 0x200, 0x400, 0x800 of +0x1cc for seats 0x23 to 0x25), sets the seat holder and setter to -1 and its state byte to 3 (before hour 14) or 0xff, with countdown 0 for state 3. The last argument 0xff makes the server skip amt_ValidateCommand (aemter.c:680).
+- The office command removes the target from his seat. gm_HandleVerhoer sends amt_SendOfficeCommand(seat, 0, 0, 3 or 0xff, 0xff) with no new holder and no setter. amt_ApplyOfficeAssignment (aemter.c:1003, GoldTL 0x004e8360 RELOC) then clears the seat's office from the holder's byte +0x166 or +0x169 (or bits 0x200, 0x400, 0x800 of +0x1cc for seats 0x23 to 0x25), sets the seat holder and setter to -1 and its state byte to 3 (before hour 14) or 0xff, with countdown 0 for state 3. The last argument 0xff makes the server skip amt_ValidateCommand (aemter.c:676).

@@ -40,12 +40,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | -1 Nothing latched | frame | `over_control && right_held` | Control latched | The player holds the right button over a control: it becomes the subject of the tooltip. |  |  | `d2_UpdateMouseHoverAndScroll.c:292` |
-| 1 | -1 Nothing latched | frame |  | -1 Nothing latched | The player only moves the mouse or is not over a control. |  |  | `d2_UpdateMouseHoverAndScroll.c:289` |
-| 2 | Control latched | frame | `moved && over_control && right_held` | Control latched | The player slid to another spot or control with the button still down, so the latch is taken again there. |  |  | `d2_UpdateMouseHoverAndScroll.c:282` |
-| 3 | Control latched | frame | `moved` | -1 Nothing latched | The player moved away from the control or pressed the left button, so the question is dropped. |  |  | `d2_UpdateMouseHoverAndScroll.c:282` |
-| 4 | Control latched | frame | `!right_held` | -1 Nothing latched | The player let go of the button. The pending right click is discarded so that reading a tooltip does not also close the dialog. |  | `io_ClearInputButtonFlags` | `d2_UpdateMouseHoverAndScroll.c:300` |
-| 5 | Control latched | frame |  | Control latched | The player keeps holding the button and the tooltip stays. |  |  | `d2_UpdateMouseHoverAndScroll.c:297` |
+| 0 | -1 Nothing latched | frame | `over_control && right_held` | Control latched | The player holds the right button over a control: it becomes the subject of the tooltip. |  |  | `d2_UpdateMouseHoverAndScroll.c:297` |
+| 1 | -1 Nothing latched | frame |  | -1 Nothing latched | The player only moves the mouse or is not over a control. |  |  | `d2_UpdateMouseHoverAndScroll.c:294` |
+| 2 | Control latched | frame | `moved && over_control && right_held` | Control latched | The player slid to another spot or control with the button still down, so the latch is taken again there. |  |  | `d2_UpdateMouseHoverAndScroll.c:287` |
+| 3 | Control latched | frame | `moved` | -1 Nothing latched | The player moved away from the control or pressed the left button, so the question is dropped. |  |  | `d2_UpdateMouseHoverAndScroll.c:287` |
+| 4 | Control latched | frame | `!right_held` | -1 Nothing latched | The player let go of the button. The pending right click is discarded so that reading a tooltip does not also close the dialog. |  | `io_ClearInputButtonFlags` | `d2_UpdateMouseHoverAndScroll.c:305` |
+| 5 | Control latched | frame |  | Control latched | The player keeps holding the button and the tooltip stays. |  |  | `d2_UpdateMouseHoverAndScroll.c:302` |
 
 ## Events
 

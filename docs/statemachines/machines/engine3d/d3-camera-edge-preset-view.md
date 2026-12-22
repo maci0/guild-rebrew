@@ -83,7 +83,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | any state | frame | `cooldown && edge == 0` | same state | The cursor is back inside the screen after a view change, which re-arms the edges. Without this the view would keep stepping while the cursor rests on an edge. | `cooldown = 0` |  | `0x0052af01` |
 | 1 | any state | frame | `cooldown` | same state | The cursor is still on an edge after a view change. Nothing happens until it has been moved back in. |  |  | `0x0052aea7` |
-| 2 | any state | reset |  | Main view | Entering a building or changing room starts from the room's main view again. |  |  | `src/Develop/DieGildeAddOn/game/gm_ChangeBuildingRoom.c:39` |
+| 2 | any state | reset |  | Main view | Entering a building or changing room starts from the room's main view again. |  |  | `src/Develop/DieGildeAddOn/game/gm_ChangeBuildingRoom.c:40` |
 | 3 | Main view | frame | `edge == 1 && has_left` | Left view | The cursor touched the left edge and the scene defines a view on that side: the camera glides to it over d3_CameraAnimDuration. | `cooldown = 1`<br>`moves++` | `d3_FreeObjectAnimation` `d3_AnimateObjectTransform` | `0x0052b214` |
 | 4 | Main view | frame | `edge == 1` | Left view | The scene has no view on that side (its stored position is all zero). The index has already been stepped, so the on-screen arrows change, but the camera stays put and the edge is not latched. |  |  | `0x0052af5a` |
 | 5 | Main view | frame | `edge == 2 && has_right` | Right view | The cursor touched the right edge and the scene defines a view on that side: the camera glides to it over d3_CameraAnimDuration. | `cooldown = 1`<br>`moves++` | `d3_FreeObjectAnimation` `d3_AnimateObjectTransform` | `0x0052b214` |

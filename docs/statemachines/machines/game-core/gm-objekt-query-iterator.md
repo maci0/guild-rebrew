@@ -53,18 +53,18 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | start | `!has_table` | No query | Nothing is written. Shown as idle for simplicity. | `ret = 0` |  | `spiel.c:1879` |
-| 1 | any state | start | `scan_array && children` | Armed on old cursor | Logs 'gm_ff_Objekt: Invalid Combination of Flags'. Filters are already reset. | `active = 1`<br>`ret = 0` |  | `spiel.c:1936` |
-| 2 | any state | start | `list_empty && !scan_array` | Armed on old cursor | The container is empty, so there is nothing to find. The old cursor is left in place, which is a quirk of the code. | `active = 1`<br>`ret = 0` |  | `spiel.c:1950` |
-| 3 | any state | start |  | Filters set, first step pending | With tag 7 the cursor is the base of lpObjekteINST. | `active = 1` |  | `spiel.c:1954` |
-| 4 | Filters set, first step pending | automatic | `more` | Match returned | The first object that passes the filters is handed to the caller. | `active = 0`<br>`ret = 1` | `gm_NextEntityQueryMatch` | `spiel.c:1955` |
-| 5 | Filters set, first step pending | automatic | `!more` | End of walk | Nothing in the container passes the filters. | `active = 0`<br>`ret = 0` | `gm_NextEntityQueryMatch` | `spiel.c:1955` |
-| 6 | Armed on old cursor | next | `more` | Match returned | Continues from the previous query's cursor with the new filters. | `active = 0`<br>`ret = 1` |  | `spiel.c:1615` |
-| 7 | Armed on old cursor | next | `!more` | End of walk | Nothing passes the filters from the old position on. | `active = 0`<br>`ret = 0` |  | `spiel.c:1612` |
-| 8 | Match returned | next | `more` | Match returned | The next matching object is handed to the caller. | `ret = 1` |  | `spiel.c:1624` |
-| 9 | Match returned | next | `!more` | End of walk | No further object matches, the lookup is over. | `ret = 0` |  | `spiel.c:1716` |
-| 10 | End of walk | next |  | End of walk | The search is over and finds no further object. | `ret = 0` |  | `spiel.c:1612` |
-| 11 | No query | next |  | No query | No lookup is running, so there is nothing to return. | `ret = 0` |  | `spiel.c:1612` |
+| 0 | any state | start | `!has_table` | No query | Nothing is written. Shown as idle for simplicity. | `ret = 0` |  | `spiel.c:1887` |
+| 1 | any state | start | `scan_array && children` | Armed on old cursor | Logs 'gm_ff_Objekt: Invalid Combination of Flags'. Filters are already reset. | `active = 1`<br>`ret = 0` |  | `spiel.c:1944` |
+| 2 | any state | start | `list_empty && !scan_array` | Armed on old cursor | The container is empty, so there is nothing to find. The old cursor is left in place, which is a quirk of the code. | `active = 1`<br>`ret = 0` |  | `spiel.c:1958` |
+| 3 | any state | start |  | Filters set, first step pending | With tag 7 the cursor is the base of lpObjekteINST. | `active = 1` |  | `spiel.c:1962` |
+| 4 | Filters set, first step pending | automatic | `more` | Match returned | The first object that passes the filters is handed to the caller. | `active = 0`<br>`ret = 1` | `gm_NextEntityQueryMatch` | `spiel.c:1963` |
+| 5 | Filters set, first step pending | automatic | `!more` | End of walk | Nothing in the container passes the filters. | `active = 0`<br>`ret = 0` | `gm_NextEntityQueryMatch` | `spiel.c:1963` |
+| 6 | Armed on old cursor | next | `more` | Match returned | Continues from the previous query's cursor with the new filters. | `active = 0`<br>`ret = 1` |  | `spiel.c:1623` |
+| 7 | Armed on old cursor | next | `!more` | End of walk | Nothing passes the filters from the old position on. | `active = 0`<br>`ret = 0` |  | `spiel.c:1620` |
+| 8 | Match returned | next | `more` | Match returned | The next matching object is handed to the caller. | `ret = 1` |  | `spiel.c:1632` |
+| 9 | Match returned | next | `!more` | End of walk | No further object matches, the lookup is over. | `ret = 0` |  | `spiel.c:1724` |
+| 10 | End of walk | next |  | End of walk | The search is over and finds no further object. | `ret = 0` |  | `spiel.c:1620` |
+| 11 | No query | next |  | No query | No lookup is running, so there is nothing to return. | `ret = 0` |  | `spiel.c:1620` |
 
 ## Events
 
@@ -102,5 +102,5 @@ stateDiagram-v2
 
 - Filter order in gm_NextEntityQueryMatch: allow-any flag, type id (0x7fff = off), instance id (-1 = off), owner slot via gm_GetEntityType (0xffff = off), prototype kind byte (0xff = off). The kind test overwrites the match flag, the other tests can only clear it or set it.
 - The visited count is incremented only in array mode. In list mode the walk ends on a null sibling pointer with an empty traversal stack.
-- gm_NextQueryItemMatch (spiel.c:1722) is a second iterator over the same globals that returns on the first match without advancing past it. It has no row in functions.tsv and its comment marks it as discarded by the linker, so it is not modelled as separate transitions.
-- The client twin of gm_ff_Objekt is gm_QueryEntities (gm_QueryEntities.c, GOLDTL 0x00502cd0, RELOC in all clients). Compared line by line with spiel.c:1872: same defaults (0x7fff, -1, 0xffff, 0xff, flags 0), same eight argument codes and the same start through gm_NextEntityQueryMatch. The only difference is that the client returns 0 silently when codes 6 and 7 are combined, where the server first logs 'gm_ff_Objekt: Invalid Combination of Flags'. The globals carry other names on the client (for example gm_QueryResultCount and gm_QueryMatchCount for the visited count and traversal depth).
+- gm_NextQueryItemMatch (spiel.c:1730) is a second iterator over the same globals that returns on the first match without advancing past it. It has no row in functions.tsv and its comment marks it as discarded by the linker, so it is not modelled as separate transitions.
+- The client twin of gm_ff_Objekt is gm_QueryEntities (gm_QueryEntities.c, GOLDTL 0x00502cd0, RELOC in all clients). Compared line by line with spiel.c:1880: same defaults (0x7fff, -1, 0xffff, 0xff, flags 0), same eight argument codes and the same start through gm_NextEntityQueryMatch. The only difference is that the client returns 0 silently when codes 6 and 7 are combined, where the server first logs 'gm_ff_Objekt: Invalid Combination of Flags'. The globals carry other names on the client (for example gm_QueryResultCount and gm_QueryMatchCount for the visited count and traversal depth).

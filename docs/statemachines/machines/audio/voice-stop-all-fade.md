@@ -44,9 +44,9 @@ stateDiagram-v2
 | 0 | 0 Normal | stop-all | `duration == 0` | 0 Normal | Every playing voice is ended at once. | `stopped = playing` | `sb_StopVoice` | `sb_StopAllVoices.c:24` |
 | 1 | 1 All voices fading out | stop-all | `duration == 0` | 1 All voices fading out | The fading flag is not cleared here. | `stopped = playing` | `sb_StopVoice` | `sb_StopAllVoices.c:24` |
 | 2 | any state | stop-all |  | 1 All voices fading out | The game wants silence, so all sounds begin to fade together. fade_start_tick of every playing voice is set to now. | `fade_dur = duration`<br>`stopped = 0` |  | `sb_StopAllVoices.c:31` |
-| 3 | 1 All voices fading out | tick | `playing == 0` | 0 Normal | No sound is playing any more. Normal per voice handling resumes. | `stopped = 0` |  | `sb_UpdateVoices.c:126` |
-| 4 | 1 All voices fading out | tick | `elapsed < fade_dur` | 1 All voices fading out | The stop time is not over. Each playing sound keeps playing with its loudness recomputed from the elapsed time. | `stopped = 0` | `msx_SetSampleVolume` | `sb_UpdateVoices.c:113` |
-| 5 | 1 All voices fading out | tick |  | 1 All voices fading out | The flag stays 1 for this update because a voice was still playing when the loop saw it. | `stopped = playing` | `sb_StopVoice` | `sb_UpdateVoices.c:120` |
+| 3 | 1 All voices fading out | tick | `playing == 0` | 0 Normal | No sound is playing any more. Normal per voice handling resumes. | `stopped = 0` |  | `sb_UpdateVoices.c:127` |
+| 4 | 1 All voices fading out | tick | `elapsed < fade_dur` | 1 All voices fading out | The stop time is not over. Each playing sound keeps playing with its loudness recomputed from the elapsed time. | `stopped = 0` | `msx_SetSampleVolume` | `sb_UpdateVoices.c:114` |
+| 5 | 1 All voices fading out | tick |  | 1 All voices fading out | The flag stays 1 for this update because a voice was still playing when the loop saw it. | `stopped = playing` | `sb_StopVoice` | `sb_UpdateVoices.c:121` |
 
 ## Events
 
@@ -75,5 +75,5 @@ stateDiagram-v2
 ## Notes
 
 - During the fade the code sets the volume to elapsed / sb_StopAllFadeDuration * vol, which rises from 0 to vol. The body is RELOC matched, so this is what the game does.
-- Only voices playing when sb_StopAllVoices is called get fade_start_tick = now. A sound started during the global stop keeps its own older fade_start_tick, so it is usually past the duration and is ended on the next update (sb_UpdateVoices.c:111-120).
+- Only voices playing when sb_StopAllVoices is called get fade_start_tick = now. A sound started during the global stop keeps its own older fade_start_tick, so it is usually past the duration and is ended on the next update (sb_UpdateVoices.c:112-121).
 - sb_UpdateVoices checks sb_VoicesFadingOut before sb_SampleFadeDuration, so this mode also runs when the normal fade duration is 0.

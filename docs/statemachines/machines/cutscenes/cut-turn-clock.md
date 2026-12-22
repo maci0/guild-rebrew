@@ -39,9 +39,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Time left | tick | `tick > deadline` | Time is up | The last moment of the turn has passed. | `tick++` |  | `cut_UpdateClock.c:9` |
-| 1 | Time left | tick |  | Time left | Another moment passes. | `tick++` |  | `cut_UpdateClock.c:10` |
-| 2 | Time is up | tick |  | Time is up | Time goes on although the turn is over. | `tick++` |  | `cut_UpdateClock.c:9` |
+| 0 | Time left | tick | `tick > deadline` | Time is up | The last moment of the turn has passed. | `tick++` |  | `cut_UpdateClock.c:10` |
+| 1 | Time left | tick |  | Time left | Another moment passes. | `tick++` |  | `cut_UpdateClock.c:11` |
+| 2 | Time is up | tick |  | Time is up | Time goes on although the turn is over. | `tick++` |  | `cut_UpdateClock.c:10` |
 | 3 | Time is up | turn-start |  | Time left | The next decision gets a fresh time limit. | `deadline = tick + turn_ticks` |  | `0x004e52e8` |
 | 4 | Time left | turn-start |  | Time left | The next decision gets a fresh time limit before the old one ran out. | `deadline = tick + turn_ticks` |  | `0x004e52e8` |
 

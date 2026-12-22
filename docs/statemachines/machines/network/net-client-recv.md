@@ -62,7 +62,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | No buffer | call |  | No buffer | Nobody asked for a command, so nothing is read. | `ret = 0` |  | `0x004210bf` |
-| 1 | No buffer | arm |  | Reading header | The command layer wants the next server command. | `rx = 0` |  | `cm_PollCommandQueue.c:28` |
+| 1 | No buffer | arm |  | Reading header | The command layer wants the next server command. | `rx = 0` |  | `cm_PollCommandQueue.c:29` |
 | 2 | Reading header | call | `n1 == 0` | Connection gone | The server closed the connection. | `ret = 1` | `nt_CloseClientConnection` | `0x004210f1` |
 | 3 | Reading header | call | `n1 == -1 && would_block` | Reading header | No data is waiting. The game loop tries again later. | `ret = 0` |  | `0x00421173` |
 | 4 | Reading header | call | `n1 == -1` | Connection gone | A network error is logged and the connection is shut. | `ret = 1` | `nt_LogWinsockError` `nt_CloseClientConnection` | `0x0042117a` |
@@ -84,7 +84,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `arm` | Buffer provided | cm_PollCommandQueue sets nt_RecvBuffer to its command slot (cm_PollCommandQueue.c:28). |
+| `arm` | Buffer provided | cm_PollCommandQueue sets nt_RecvBuffer to its command slot (cm_PollCommandQueue.c:29). |
 | `call` | nt_Recv() | Called from cm_PollCommandQueue. |
 
 ## Variables

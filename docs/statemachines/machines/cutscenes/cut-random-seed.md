@@ -43,10 +43,10 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Startup value | seed |  | Seeded | The first cutscene sets its fixed starting seed. | `seed = new_seed` |  | `cut_SetRandSeed.c:10` |
 | 1 | any state | seed |  | same state | The cutscene gets its fixed starting seed, so all machines in a network game roll the same numbers. | `seed = new_seed` |  | `cut_SetRandSeed.c:10` |
-| 2 | any state | rand-mod | `n == 0` | same state | A draw over an empty range returns 0 and leaves the seed alone. | `result = 0` |  | `cut_RandMod.c:13` |
-| 3 | any state | rand-mod |  | same state | The seed advances one step and the caller gets a number below n taken from its high half. | `seed = seed * 0x41c64e6d + 0x3039`<br>`raw15 = ((seed >> 16) & 0xffff) % 0x7fff`<br>`result = raw15 % n` |  | `cut_RandMod.c:16` |
-| 4 | any state | rand-float |  | same state | The seed advances one step and the caller gets raw15 / 32767 as a fraction. | `seed = seed * 0x41c64e6d + 0x3039`<br>`raw15 = ((seed >> 16) & 0xffff) % 0x7fff` |  | `cut_RandFloat.c:14` |
-| 5 | any state | get |  | same state | The current seed is handed out unchanged so it can be restored later. | `result = seed` |  | `cut_GetRandSeed.c:18` |
+| 2 | any state | rand-mod | `n == 0` | same state | A draw over an empty range returns 0 and leaves the seed alone. | `result = 0` |  | `cut_RandMod.c:14` |
+| 3 | any state | rand-mod |  | same state | The seed advances one step and the caller gets a number below n taken from its high half. | `seed = seed * 0x41c64e6d + 0x3039`<br>`raw15 = ((seed >> 16) & 0xffff) % 0x7fff`<br>`result = raw15 % n` |  | `cut_RandMod.c:17` |
+| 4 | any state | rand-float |  | same state | The seed advances one step and the caller gets raw15 / 32767 as a fraction. | `seed = seed * 0x41c64e6d + 0x3039`<br>`raw15 = ((seed >> 16) & 0xffff) % 0x7fff` |  | `cut_RandFloat.c:15` |
+| 5 | any state | get |  | same state | The current seed is handed out unchanged so it can be restored later. | `result = seed` |  | `cut_GetRandSeed.c:19` |
 
 ## Events
 
@@ -79,6 +79,6 @@ stateDiagram-v2
 
 ## Notes
 
-- Callers that seed: cut_ExecuteCutscene.c:384 (from cutscene record +0x78); cut_RunTurnRound.c:260 and cut_RunCombatCutscene.c:166 restore a saved seed.
+- Callers that seed: cut_ExecuteCutscene.c:404 (from cutscene record +0x78); cut_RunTurnRound.c:261 and cut_RunCombatCutscene.c:165 restore a saved seed.
 - Every draw and the seed calls format a debug string with sprintf into a local buffer that is never shown.
 - cut_SetCutsceneRandSeed (Gold 0x4e52a0) has the same body as cut_SetRandSeed; GoldTL and GoldDeTL list only cut_SetRandSeed.

@@ -52,7 +52,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `request` | internal | bool | 1 |  | Mask 1 of f_20: a burst of drops is wanted. d3_SpawnBlutEffect sets it when it creates the effect (d3_SpawnBlutEffect.c:84) and the burst clears it. |
+| `request` | internal | bool | 1 |  | Mask 1 of f_20: a burst of drops is wanted. d3_SpawnBlutEffect sets it when it creates the effect (d3_SpawnBlutEffect.c:85) and the burst clears it. |
 | `all_dead` | input | bool | 0 |  | No slot has its alive bit after this update. |
 | `many_free` | input | bool | 1 |  | More free slots than the burst size f_20 >> 1 (0x40 from every caller found). |
 | `bursts` | output | int | 0 |  | Bursts seeded. |
@@ -68,4 +68,4 @@ stateDiagram-v2
 
 - GOLDDETL twin at 0x00415670. No GOLD address is listed for this callback, although its spawner d3_SpawnBlutEffect has one (GOLD 0x00415e90).
 - A drop is killed when its next y is below -10.0 (line 62).
-- No writer of the request bit other than d3_SpawnBlutEffect was found by grep, so each effect sprays one burst; a new wound creates a new effect (callers cut_ResolveDuelShot.c:86, cut_TriggerUnitCollapse.c:21, cut_unit_defeat_and_pickup.c:59).
+- No writer of the request bit other than d3_SpawnBlutEffect was found by grep, so each effect sprays one burst; a new wound creates a new effect (callers cut_ResolveDuelShot.c:78, cut_TriggerUnitCollapse.c:21, cut_unit_defeat_and_pickup.c:66).

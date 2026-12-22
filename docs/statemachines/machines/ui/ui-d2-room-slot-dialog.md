@@ -48,15 +48,15 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter |  | Build form | The form is loaded and gets its heading. | `result = 0`<br>`close_requested = 0`<br>`has_a = 0`<br>`has_b = 0` | `d2_LoadForm` `d2_CenterDialogWindows` `io_AppendText` | `d2_RunRoomSlotDialog.c:40` |
-| 1 | Build form | automatic | `room_116` | Dialog loop | Room type 0x116 has a single slot kind. It is offered unless the building type's limit for it is reached. | `has_a = !a_full` | `io_AppendText` `d2_GetWindowListItem` | `d2_RunRoomSlotDialog.c:58` |
-| 2 | Build form | automatic |  | Dialog loop | Other rooms have two slot kinds. Each is offered unless the building type's limit for that kind is reached. | `has_a = !a_full`<br>`has_b = !b_full` | `io_AppendText` `d2_GetWindowListItem` | `d2_RunRoomSlotDialog.c:43` |
-| 3 | Dialog loop | press-a | `has_a` | Dialog loop | The player buys the first slot kind. The caller performs the purchase. | `result = 1`<br>`close_requested = 1` |  | `d2_RunRoomSlotDialog.c:67` |
-| 4 | Dialog loop | press-b | `has_b` | Dialog loop | The player buys the second slot kind. The caller performs the purchase. | `result = 2`<br>`close_requested = 1` |  | `d2_RunRoomSlotDialog.c:71` |
-| 5 | Dialog loop | press-close |  | Dialog loop | The player closes the dialog without buying. | `close_requested = 1` |  | `d2_RunRoomSlotDialog.c:75` |
-| 6 | Dialog loop | right-click |  | Dialog loop | The player cancels without buying. | `close_requested = 1` |  | `d2_RunRoomSlotDialog.c:79` |
-| 7 | Dialog loop | frame | `close_requested` | Closed | The dialog is destroyed and the choice goes back to the caller. |  | `d2_DestroyForm` | `d2_RunRoomSlotDialog.c:82` |
-| 8 | Dialog loop | frame |  | Dialog loop | Nothing asked for a close, so the dialog stays on screen for another frame. |  |  | `d2_RunRoomSlotDialog.c:82` |
+| 0 | Not running | enter |  | Build form | The form is loaded and gets its heading. | `result = 0`<br>`close_requested = 0`<br>`has_a = 0`<br>`has_b = 0` | `d2_LoadForm` `d2_CenterDialogWindows` `io_AppendText` | `d2_RunRoomSlotDialog.c:41` |
+| 1 | Build form | automatic | `room_116` | Dialog loop | Room type 0x116 has a single slot kind. It is offered unless the building type's limit for it is reached. | `has_a = !a_full` | `io_AppendText` `d2_GetWindowListItem` | `d2_RunRoomSlotDialog.c:59` |
+| 2 | Build form | automatic |  | Dialog loop | Other rooms have two slot kinds. Each is offered unless the building type's limit for that kind is reached. | `has_a = !a_full`<br>`has_b = !b_full` | `io_AppendText` `d2_GetWindowListItem` | `d2_RunRoomSlotDialog.c:44` |
+| 3 | Dialog loop | press-a | `has_a` | Dialog loop | The player buys the first slot kind. The caller performs the purchase. | `result = 1`<br>`close_requested = 1` |  | `d2_RunRoomSlotDialog.c:68` |
+| 4 | Dialog loop | press-b | `has_b` | Dialog loop | The player buys the second slot kind. The caller performs the purchase. | `result = 2`<br>`close_requested = 1` |  | `d2_RunRoomSlotDialog.c:72` |
+| 5 | Dialog loop | press-close |  | Dialog loop | The player closes the dialog without buying. | `close_requested = 1` |  | `d2_RunRoomSlotDialog.c:76` |
+| 6 | Dialog loop | right-click |  | Dialog loop | The player cancels without buying. | `close_requested = 1` |  | `d2_RunRoomSlotDialog.c:80` |
+| 7 | Dialog loop | frame | `close_requested` | Closed | The dialog is destroyed and the choice goes back to the caller. |  | `d2_DestroyForm` | `d2_RunRoomSlotDialog.c:83` |
+| 8 | Dialog loop | frame |  | Dialog loop | Nothing asked for a close, so the dialog stays on screen for another frame. |  |  | `d2_RunRoomSlotDialog.c:83` |
 
 ## Events
 

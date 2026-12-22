@@ -45,13 +45,13 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No object | spawn | `!alloc_ok` | No object | Out of memory for the node: the caller gets a null pointer. | `ret = 0` | `d3_SpawnObject` | `d3_SpawnModelObject.c:25` |
-| 1 | No object | spawn |  | Node created | The scene node exists and hangs under its parent when one was given. |  | `d3_SpawnObject` `d3_AttachSceneNode` | `d3_SpawnModelObject.c:28` |
-| 2 | Node created | step | `model_cached` | Mesh assigned | The model file is already in memory from an earlier object, so only the mesh is attached. |  | `d3_AssignObjectMesh` | `d3_SpawnModelObject.c:33` |
-| 3 | Node created | step |  | Mesh assigned | First object of this model: the model file is loaded from disk before the mesh is attached. |  | `d3_LoadModel` `d3_AssignObjectMesh` | `d3_SpawnModelObject.c:31` |
-| 4 | Mesh assigned | step | `!mesh_ok` | No object | The model has no usable mesh (missing or broken file): the node is thrown away and the caller gets null. | `ret = 0` | `d3_DisposeObject` | `d3_SpawnModelObject.c:36` |
-| 5 | Mesh assigned | step |  | Textured and placed | The object receives its textures for all detail levels and appears at the requested place. | `ret = 1` | `d3_LoadTextureSurface` `d3_SetNodePosition` `d3_SetObjectRotation` `d3_RegisterSceneObject` | `d3_SpawnModelObject.c:56` |
-| 6 | Textured and placed | spawn | `alloc_ok` | Node created | A further call creates another object. |  | `d3_SpawnObject` `d3_AttachSceneNode` | `d3_SpawnModelObject.c:28` |
+| 0 | No object | spawn | `!alloc_ok` | No object | Out of memory for the node: the caller gets a null pointer. | `ret = 0` | `d3_SpawnObject` | `d3_SpawnModelObject.c:26` |
+| 1 | No object | spawn |  | Node created | The scene node exists and hangs under its parent when one was given. |  | `d3_SpawnObject` `d3_AttachSceneNode` | `d3_SpawnModelObject.c:29` |
+| 2 | Node created | step | `model_cached` | Mesh assigned | The model file is already in memory from an earlier object, so only the mesh is attached. |  | `d3_AssignObjectMesh` | `d3_SpawnModelObject.c:34` |
+| 3 | Node created | step |  | Mesh assigned | First object of this model: the model file is loaded from disk before the mesh is attached. |  | `d3_LoadModel` `d3_AssignObjectMesh` | `d3_SpawnModelObject.c:32` |
+| 4 | Mesh assigned | step | `!mesh_ok` | No object | The model has no usable mesh (missing or broken file): the node is thrown away and the caller gets null. | `ret = 0` | `d3_DisposeObject` | `d3_SpawnModelObject.c:37` |
+| 5 | Mesh assigned | step |  | Textured and placed | The object receives its textures for all detail levels and appears at the requested place. | `ret = 1` | `d3_LoadTextureSurface` `d3_SetNodePosition` `d3_SetObjectRotation` `d3_RegisterSceneObject` | `d3_SpawnModelObject.c:57` |
+| 6 | Textured and placed | spawn | `alloc_ok` | Node created | A further call creates another object. |  | `d3_SpawnObject` `d3_AttachSceneNode` | `d3_SpawnModelObject.c:29` |
 
 ## Events
 

@@ -41,10 +41,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 Ready to fire | check | `moving` | 0 Ready to fire | The view ramp is raised, so the cannon may not fire. A pending key stays pending. |  |  | `d2_CheckKanoneFireInput.c:11` |
-| 1 | 0 Ready to fire | check | `fire_clicked \|\| key_pending` | 1 Shot under way | The player fires with the button or the key. The shot time is stamped, the pending key is cleared and the caller launches the ball (d2_FireKanone). | `shots++` |  | `d2_CheckKanoneFireInput.c:12` |
-| 2 | 0 Ready to fire | check |  | 0 Ready to fire | The player gives no fire command, so the loaded cannon waits. |  |  | `d2_CheckKanoneFireInput.c:25` |
-| 3 | 1 Shot under way | check |  | 1 Shot under way | A shot is under way, so the trigger does nothing. |  |  | `d2_CheckKanoneFireInput.c:11` |
+| 0 | 0 Ready to fire | check | `moving` | 0 Ready to fire | The view ramp is raised, so the cannon may not fire. A pending key stays pending. |  |  | `d2_CheckKanoneFireInput.c:12` |
+| 1 | 0 Ready to fire | check | `fire_clicked \|\| key_pending` | 1 Shot under way | The player fires with the button or the key. The shot time is stamped, the pending key is cleared and the caller launches the ball (d2_FireKanone). | `shots++` |  | `d2_CheckKanoneFireInput.c:13` |
+| 2 | 0 Ready to fire | check |  | 0 Ready to fire | The player gives no fire command, so the loaded cannon waits. |  |  | `d2_CheckKanoneFireInput.c:26` |
+| 3 | 1 Shot under way | check |  | 1 Shot under way | A shot is under way, so the trigger does nothing. |  |  | `d2_CheckKanoneFireInput.c:12` |
 | 4 | 1 Shot under way | aim-update | `recoil_over` | 0 Ready to fire | 0x54 game ticks after the shot the cannon is ready again; the scene object +0x9c is put back to the position stored at 0x665f28. |  |  | `0x00587db4` |
 | 5 | 1 Shot under way | aim-update |  | 1 Shot under way | The recoil is still running. |  |  | `0x00587da6` |
 | 6 | 0 Ready to fire | aim-update |  | 0 Ready to fire | While ready the camera update only refreshes the aim matrices. |  |  | `0x00587d8c` |
@@ -78,4 +78,4 @@ stateDiagram-v2
 - d2_CheckKanoneFireInput is RELOC in GOLD (0x0057f8e0), GOLDDETL (0x0056dc50) and GOLDTL.
 - The reset of field +0x7c is in d3_UpdateCannonAimCamera (SIZE_MISMATCH in all editions, GOLDTL 0x00587a50): flag test at 0x00587d87, compare of +0x78 plus 0x54 with +0x6c at 0x00587da4, flag and shot time cleared at 0x00587db4 and 0x00587db7. The whole GOLDTL listing was searched for +0x78 and +0x7c: the only other accesses are reads of +0x7c at 0x00587b2c, 0x00587d81 and 0x00587d91; the remaining code places the aim camera and does not touch the shot state.
 - d2_KanoneFireKeyPending (GOLDTL 0x14cf732) is entry 0x32 of the key down array at 0x14cf700, which io_PollKeyboardInput (GOLDTL 0x004124b0, RELOC) indexes with the DirectInput scan code: set to 1 on key down (0x00412508), 0 on key up (0x00412518). Scan code 0x32 is DIK_M, the M key position. GOLDDETL uses 0x1474632 = 0x1474600 + 0x32. The only other references are in d2_CheckKanoneFireInput (0x00587fc9, 0x00587fde, 0x00587fe6), which clears it when it fires, so a held key fires once per press.
-- The cannon clock +0x6c is gm_GameTicks, copied at the start of each frame (d2_RunKanoneUI.c:323, RELOC); gm_GameTicks advances once per 14 ms timer callback, so the 0x54 tick lock lasts about 1.2 s.
+- The cannon clock +0x6c is gm_GameTicks, copied at the start of each frame (d2_RunKanoneUI.c:322, RELOC); gm_GameTicks advances once per 14 ms timer callback, so the 0x54 tick lock lasts about 1.2 s.

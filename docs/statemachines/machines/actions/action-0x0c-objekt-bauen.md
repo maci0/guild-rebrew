@@ -51,15 +51,15 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 Wait for start | tick | `start_due` | 1 Wait for create command | The start delay is over and the new object is ordered from the server. cm_SendSellObjekt(+0xac, -1, +0xb4, 1, gm_ActiveTownIndex, 0) asks for one object of type +0xb4 in the container +0xac, without a seller (-1). |  | `cm_SendSellObjekt` | `he_RunAction0x0c.c:26` |
-| 1 | 0 Wait for start | tick |  | 0 Wait for start | Still inside the one minute start delay. Nothing happens. |  |  | `he_RunAction0x0c.c:23` |
-| 2 | 1 Wait for create command | tick | `cmd_status == 2` | Freed | The server refused to create the object, so the order is dropped without result. |  | `he_FreeAction` | `he_RunAction0x0c.c:40` |
-| 3 | 1 Wait for create command | tick | `cmd_status == 1` | 2 Building | The object now exists. The action remembers its id and starts checking its build progress once per minute. |  | `cm_GetCommandResult` `gm_AddTime` | `he_RunAction0x0c.c:43` |
-| 4 | 1 Wait for create command | tick |  | 1 Wait for create command | The create request is still travelling to the server and back. |  |  | `he_RunAction0x0c.c:37` |
-| 5 | 2 Building | tick | `progress_done` | Freed | The build counter passed its limit of 0x20 (32). The finished object would be shown in the scene and the order would end, but no code raises the counter, so this never happens. | `bound = 1` | `gm_ResolveEntityById` `d3_BindEntitySceneObject` `he_FreeAction` | `he_RunAction0x0c.c:57` |
-| 6 | 2 Building | tick |  | 2 Building | The object is still under construction. The action looks again one game minute later: due_time advances by 1 minute per loop pass. |  | `gm_AddTime` | `he_RunAction0x0c.c:56` |
-| 7 | any state | cancel |  | -2 Owner invalid | The owner of this action no longer exists or its entity slot was reused. The framework marks the action as cancelled so the handler can clean up. Kind 0x0c is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction.c:74` |
-| 8 | -2 Owner invalid | tick |  | Freed | The action is over. Its record is released and the slot can be reused. |  | `he_FreeAction` | `he_RunAction0x0c.c:67` |
+| 0 | 0 Wait for start | tick | `start_due` | 1 Wait for create command | The start delay is over and the new object is ordered from the server. cm_SendSellObjekt(+0xac, -1, +0xb4, 1, gm_ActiveTownIndex, 0) asks for one object of type +0xb4 in the container +0xac, without a seller (-1). |  | `cm_SendSellObjekt` | `he_RunAction0x0c.c:27` |
+| 1 | 0 Wait for start | tick |  | 0 Wait for start | Still inside the one minute start delay. Nothing happens. |  |  | `he_RunAction0x0c.c:24` |
+| 2 | 1 Wait for create command | tick | `cmd_status == 2` | Freed | The server refused to create the object, so the order is dropped without result. |  | `he_FreeAction` | `he_RunAction0x0c.c:41` |
+| 3 | 1 Wait for create command | tick | `cmd_status == 1` | 2 Building | The object now exists. The action remembers its id and starts checking its build progress once per minute. |  | `cm_GetCommandResult` `gm_AddTime` | `he_RunAction0x0c.c:44` |
+| 4 | 1 Wait for create command | tick |  | 1 Wait for create command | The create request is still travelling to the server and back. |  |  | `he_RunAction0x0c.c:38` |
+| 5 | 2 Building | tick | `progress_done` | Freed | The build counter passed its limit of 0x20 (32). The finished object would be shown in the scene and the order would end, but no code raises the counter, so this never happens. | `bound = 1` | `gm_ResolveEntityById` `d3_BindEntitySceneObject` `he_FreeAction` | `he_RunAction0x0c.c:58` |
+| 6 | 2 Building | tick |  | 2 Building | The object is still under construction. The action looks again one game minute later: due_time advances by 1 minute per loop pass. |  | `gm_AddTime` | `he_RunAction0x0c.c:57` |
+| 7 | any state | cancel |  | -2 Owner invalid | The owner of this action no longer exists or its entity slot was reused. The framework marks the action as cancelled so the handler can clean up. Kind 0x0c is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction.c:75` |
+| 8 | -2 Owner invalid | tick |  | Freed | The action is over. Its record is released and the slot can be reused. |  | `he_FreeAction` | `he_RunAction0x0c.c:68` |
 
 ## Events
 

@@ -44,11 +44,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not open | open |  | List needs rebuild | The guild master opens the list; header text 0x19fb. |  | `d2_LoadForm` `d2_ResetSelectionAndInput` `d2_AddWindowScrollButtons` | `d2_RunDiebesgildeInfoDialog.c:86` |
-| 1 | List needs rebuild | frame |  | List shown | The rows are rebuilt from the building's linked objects, at most eight. An entry whose target building is missing or has slot 0xffff is skipped, not freed: the cm_RequestFreeEntity branch at line 156 runs only if the target vanishes between the two searches of the same pass, which the first filter already excludes. |  | `gm_QueryEntities` `gm_StartFilteredEntitySearch` `gm_EvalEntityInventoryValue` `d2_CreateRadioGroup` `cm_RequestFreeEntity` | `d2_RunDiebesgildeInfoDialog.c:99` |
-| 2 | List shown | click-remove | `entries > 0 && selected` | List needs rebuild | The player removes the selected entry. The dialog waits for the server and then rebuilds the list. | `removed++` | `d2_GetRadioGroupSelection` `cm_SendRemoveLinkedObject` `cm_GetCommandStatus` `cm_StepCommandQueue` | `d2_RunDiebesgildeInfoDialog.c:165` |
-| 3 | List shown | right-click |  | Closed | The player right clicks, which dismisses the dialog. |  | `d2_ClearRadioGroup` `d3_EndCameraAndUiMode` `d2_DestroyForm` | `d2_RunDiebesgildeInfoDialog.c:96` |
-| 4 | List needs rebuild | right-click |  | Closed | The player right clicks, which dismisses the dialog. |  | `d3_EndCameraAndUiMode` `d2_DestroyForm` | `d2_RunDiebesgildeInfoDialog.c:96` |
+| 0 | Not open | open |  | List needs rebuild | The guild master opens the list; header text 0x19fb. |  | `d2_LoadForm` `d2_ResetSelectionAndInput` `d2_AddWindowScrollButtons` | `d2_RunDiebesgildeInfoDialog.c:87` |
+| 1 | List needs rebuild | frame |  | List shown | The rows are rebuilt from the building's linked objects, at most eight. An entry whose target building is missing or has slot 0xffff is skipped, not freed: the cm_RequestFreeEntity branch at line 156 runs only if the target vanishes between the two searches of the same pass, which the first filter already excludes. |  | `gm_QueryEntities` `gm_StartFilteredEntitySearch` `gm_EvalEntityInventoryValue` `d2_CreateRadioGroup` `cm_RequestFreeEntity` | `d2_RunDiebesgildeInfoDialog.c:100` |
+| 2 | List shown | click-remove | `entries > 0 && selected` | List needs rebuild | The player removes the selected entry. The dialog waits for the server and then rebuilds the list. | `removed++` | `d2_GetRadioGroupSelection` `cm_SendRemoveLinkedObject` `cm_GetCommandStatus` `cm_StepCommandQueue` | `d2_RunDiebesgildeInfoDialog.c:166` |
+| 3 | List shown | right-click |  | Closed | The player right clicks, which dismisses the dialog. |  | `d2_ClearRadioGroup` `d3_EndCameraAndUiMode` `d2_DestroyForm` | `d2_RunDiebesgildeInfoDialog.c:97` |
+| 4 | List needs rebuild | right-click |  | Closed | The player right clicks, which dismisses the dialog. |  | `d3_EndCameraAndUiMode` `d2_DestroyForm` | `d2_RunDiebesgildeInfoDialog.c:97` |
 
 ## Events
 
@@ -76,5 +76,5 @@ stateDiagram-v2
 ## Notes
 
 - A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.
-- The 0xca objects are entries the guild holds on target buildings: each links to a target building (+0x2a) and holds a percent value (+0x37). he_RunEinbruch looks up the entry for the burgled building (GOLDTL native 0x0056a794 to 0x0056a7f7), uses value * 0.01 (at least 0.001) in its success roll and removes the entry afterwards with cm_SendRemoveLinkedObject (0x0056ad02); he_RunAngriff.c:128 to 132 uses (value + 100) / 100 and also removes it (line 240). No client code that creates them was found; they come from the server.
+- The 0xca objects are entries the guild holds on target buildings: each links to a target building (+0x2a) and holds a percent value (+0x37). he_RunEinbruch looks up the entry for the burgled building (GOLDTL native 0x0056a794 to 0x0056a7f7), uses value * 0.01 (at least 0.001) in its success roll and removes the entry afterwards with cm_SendRemoveLinkedObject (0x0056ad02); he_RunAngriff.c:129 to 132 uses (value + 100) / 100 and also removes it (line 240). No client code that creates them was found; they come from the server.
 - GOLD uses other control field offsets through the GUILD_ macros. Loop flags 0x677c7.

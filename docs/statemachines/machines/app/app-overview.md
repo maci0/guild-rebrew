@@ -112,7 +112,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `WinMain` | native disassembly | SIZE_MISMATCH | GOLDTL `0x00544c50` | [`WinMain.c`](../../../../src/Develop/DieGildeAddOn/game/WinMain.c) |
+| `WinMain` | native disassembly | RELOC | GOLDTL `0x00544c50` | [`WinMain.c`](../../../../src/Develop/DieGildeAddOn/game/WinMain.c) |
 | `io_AppendText` | native disassembly | SIZE_MISMATCH | GOLDTL `0x00519190` | [`io_AppendText.c`](../../../../src/Develop/DieGildeAddOn/game/io_AppendText.c) |
 | `main_RunFrameLoop` | C source | RELOC | GOLDTL `0x005373e0` | [`main_RunFrameLoop.c`](../../../../src/Develop/DieGildeAddOn/game/main_RunFrameLoop.c) |
 | `init_LoadGebaeudeScene` | C source | RELOC | GOLDTL `0x005110d0` | [`init_LoadGebaeudeScene.c`](../../../../src/Develop/DieGildeAddOn/game/init_LoadGebaeudeScene.c) |

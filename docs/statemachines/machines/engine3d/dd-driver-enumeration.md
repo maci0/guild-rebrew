@@ -40,7 +40,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Collecting | driver | `count == 7` | Table full | The eighth driver is stored and the callback returns 0, which ends the enumeration. | `count++`<br>`cont = 0` | `strcpy` `memcpy` | `0x0041c063` |
 | 1 | Collecting | driver |  | Collecting | The driver is stored. A null GUID (the primary display) is kept as a null pointer with 16 zero bytes. | `count++`<br>`cont = 1` | `strcpy` `memcpy` | `0x0041c063` |
-| 2 | any state | enumerate |  | Collecting | The driver table is emptied before DirectDraw lists the drivers again. With no driver stored afterwards the selection fails. | `count = 0`<br>`cont = 1` |  | `dd_ShowDeviceSelectionDialog.c:66` |
+| 2 | any state | enumerate |  | Collecting | The driver table is emptied before DirectDraw lists the drivers again. With no driver stored afterwards the selection fails. | `count = 0`<br>`cont = 1` |  | `dd_Dd_vesa.c:1016` |
 
 ## Events
 

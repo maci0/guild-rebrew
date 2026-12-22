@@ -55,19 +55,19 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not evaluated | start |  | Request type | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartRepairBuilding.c:12` |
-| 1 | Rejected (returns 0) | start |  | Request type | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartRepairBuilding.c:12` |
-| 2 | Selected (returns 0xf) | start |  | Request type | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartRepairBuilding.c:12` |
-| 3 | Request type | automatic | `req_type == 0` | Building below rnd + 0x23? | No building is named, so the actor inspects its own. |  | `gm_RandomMod` | `ai_StartRepairBuilding.c:23` |
-| 4 | Request type | automatic | `req_type == 4` | Preset building repairable? | The caller named the building to repair. |  |  | `ai_StartRepairBuilding.c:55` |
-| 5 | Request type | automatic |  | Rejected (returns 0) | The request is of a type this method does not serve. | returns `0` |  | `ai_StartRepairBuilding.c:70` |
-| 6 | Building below rnd + 0x23? | automatic | `worst >= rnd36 + 0x23` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `ai_StartRepairBuilding.c:70` |
-| 7 | Building below rnd + 0x23? | automatic | `cost == 0 \|\| cost > treasury * 95 / 100` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_GetSeasonTreasury` `gm_CalcBuildingRepairCost` | `ai_StartRepairBuilding.c:70` |
-| 8 | Building below rnd + 0x23? | automatic |  | Selected (returns 0xf) | The character will have its most damaged building repaired. request = {type 4, building id, 1, percent, f cost}, treasury request = {type 7, entity id, budget, d 1}. | `percent = worst < 50 ? 50 : 30`<br>`ret = 0xf`<br>returns `0xf` |  | `ai_StartRepairBuilding.c:41` |
-| 9 | Preset building repairable? | automatic | `!preset_found` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `ai_StartRepairBuilding.c:70` |
-| 10 | Preset building repairable? | automatic | `preset_flags5` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `ai_StartRepairBuilding.c:59` |
-| 11 | Preset building repairable? | automatic | `cost == 0 \|\| cost > budget` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_CalcBuildingRepairCost` | `ai_StartRepairBuilding.c:66` |
-| 12 | Preset building repairable? | automatic |  | Selected (returns 0xf) | Only request+0x14 (cost) is written. | `ret = 0xf`<br>returns `0xf` |  | `ai_StartRepairBuilding.c:63` |
+| 0 | Not evaluated | start |  | Request type | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartRepairBuilding.c:13` |
+| 1 | Rejected (returns 0) | start |  | Request type | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartRepairBuilding.c:13` |
+| 2 | Selected (returns 0xf) | start |  | Request type | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartRepairBuilding.c:13` |
+| 3 | Request type | automatic | `req_type == 0` | Building below rnd + 0x23? | No building is named, so the actor inspects its own. |  | `gm_RandomMod` | `ai_StartRepairBuilding.c:24` |
+| 4 | Request type | automatic | `req_type == 4` | Preset building repairable? | The caller named the building to repair. |  |  | `ai_StartRepairBuilding.c:56` |
+| 5 | Request type | automatic |  | Rejected (returns 0) | The request is of a type this method does not serve. | returns `0` |  | `ai_StartRepairBuilding.c:71` |
+| 6 | Building below rnd + 0x23? | automatic | `worst >= rnd36 + 0x23` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `ai_StartRepairBuilding.c:71` |
+| 7 | Building below rnd + 0x23? | automatic | `cost == 0 \|\| cost > treasury * 95 / 100` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_GetSeasonTreasury` `gm_CalcBuildingRepairCost` | `ai_StartRepairBuilding.c:71` |
+| 8 | Building below rnd + 0x23? | automatic |  | Selected (returns 0xf) | The character will have its most damaged building repaired. request = {type 4, building id, 1, percent, f cost}, treasury request = {type 7, entity id, budget, d 1}. | `percent = worst < 50 ? 50 : 30`<br>`ret = 0xf`<br>returns `0xf` |  | `ai_StartRepairBuilding.c:42` |
+| 9 | Preset building repairable? | automatic | `!preset_found` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `ai_StartRepairBuilding.c:71` |
+| 10 | Preset building repairable? | automatic | `preset_flags5` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` |  | `ai_StartRepairBuilding.c:60` |
+| 11 | Preset building repairable? | automatic | `cost == 0 \|\| cost > budget` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_CalcBuildingRepairCost` | `ai_StartRepairBuilding.c:67` |
+| 12 | Preset building repairable? | automatic |  | Selected (returns 0xf) | Only request+0x14 (cost) is written. | `ret = 0xf`<br>returns `0xf` |  | `ai_StartRepairBuilding.c:64` |
 
 ## Events
 

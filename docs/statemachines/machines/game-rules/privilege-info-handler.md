@@ -50,16 +50,16 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | call |  | Mode 1 or 3? | The privilege list or an AI planner asks about this privilege. | `shown = 0` |  | `gm_HandleRank8Privilege.c:7` |
-| 1 | Returned | call |  | Mode 1 or 3? | The privilege is asked about again. | `shown = 0` |  | `gm_HandleRank8Privilege.c:7` |
-| 2 | Mode 1 or 3? | automatic | `mode != 3 && mode != 1` | Returned | A passive privilege cannot be used through a proxy, so modes 2 and 4 report not available. | `ret = 1`<br>returns `1` |  | `gm_HandleRank8Privilege.c:11` |
-| 3 | Mode 1 or 3? | automatic |  | Requirement test | The caller wants to know whether the person holds the privilege (mode 1) or to see its description (mode 3), so the title rank, office or flag is checked. |  |  | `gm_HandleRank8Privilege.c:14` |
-| 4 | Requirement test | automatic | `qual == 2` | Returned | The person has risen past the exact rank this privilege belongs to; code 4 tells the list it is superseded. Only gm_HandleResidence3Privilege, gm_HandleSkill3Rank4Privilege, gm_HandleRank8Privilege and gm_HandleRankBelow3Privilege do this. | `ret = 4`<br>returns `4` |  | `gm_HandleRank8Privilege.c:15` |
-| 5 | Requirement test | automatic | `qual == 0` | Returned | The person lacks the rank or office, so the privilege is not available. | `ret = 1`<br>returns `1` |  | `gm_HandleRank8Privilege.c:17` |
-| 6 | Requirement test | automatic |  | Label or description | The person has the title rank, office or flag that grants this privilege. |  |  | `gm_HandleRank8Privilege.c:20` |
+| 0 | Idle | call |  | Mode 1 or 3? | The privilege list or an AI planner asks about this privilege. | `shown = 0` |  | `gm_HandleRank8Privilege.c:8` |
+| 1 | Returned | call |  | Mode 1 or 3? | The privilege is asked about again. | `shown = 0` |  | `gm_HandleRank8Privilege.c:8` |
+| 2 | Mode 1 or 3? | automatic | `mode != 3 && mode != 1` | Returned | A passive privilege cannot be used through a proxy, so modes 2 and 4 report not available. | `ret = 1`<br>returns `1` |  | `gm_HandleRank8Privilege.c:12` |
+| 3 | Mode 1 or 3? | automatic |  | Requirement test | The caller wants to know whether the person holds the privilege (mode 1) or to see its description (mode 3), so the title rank, office or flag is checked. |  |  | `gm_HandleRank8Privilege.c:15` |
+| 4 | Requirement test | automatic | `qual == 2` | Returned | The person has risen past the exact rank this privilege belongs to; code 4 tells the list it is superseded. Only gm_HandleResidence3Privilege, gm_HandleSkill3Rank4Privilege, gm_HandleRank8Privilege and gm_HandleRankBelow3Privilege do this. | `ret = 4`<br>returns `4` |  | `gm_HandleRank8Privilege.c:16` |
+| 5 | Requirement test | automatic | `qual == 0` | Returned | The person lacks the rank or office, so the privilege is not available. | `ret = 1`<br>returns `1` |  | `gm_HandleRank8Privilege.c:18` |
+| 6 | Requirement test | automatic |  | Label or description | The person has the title rank, office or flag that grants this privilege. |  |  | `gm_HandleRank8Privilege.c:21` |
 | 7 | Label or description | automatic | `mode == 3 && is_player` | Returned | The player clicked the privilege: a message box explains what the title or office grants. The office income handler first computes the income list with amt_ProcessPrivilegeIncome. | `shown = 2`<br>`ret = 2`<br>returns `2` | `amt_ProcessPrivilegeIncome` `io_FormatTextBuffer` `d2_ShowPrivilegMessage` | `gm_HandleRank8Privilege.c:3` |
-| 8 | Label or description | automatic | `mode == 1 && is_player` | Returned | The privilege list is being built: the name of the privilege is written into the request for display. | `shown = 1`<br>`ret = 2`<br>returns `2` | `io_FormatTextBuffer` | `gm_HandleRank8Privilege.c:26` |
-| 9 | Label or description | automatic |  | Returned | For AI persons the privilege is reported as held without any text. | `ret = 2`<br>returns `2` |  | `gm_HandleRank8Privilege.c:28` |
+| 8 | Label or description | automatic | `mode == 1 && is_player` | Returned | The privilege list is being built: the name of the privilege is written into the request for display. | `shown = 1`<br>`ret = 2`<br>returns `2` | `io_FormatTextBuffer` | `gm_HandleRank8Privilege.c:27` |
+| 9 | Label or description | automatic |  | Returned | For AI persons the privilege is reported as held without any text. | `ret = 2`<br>returns `2` |  | `gm_HandleRank8Privilege.c:29` |
 
 ## Events
 

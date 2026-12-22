@@ -66,22 +66,22 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | exec |  | Resolve building and residence | A player or the AI hires a worker. All machines use the same random seed so the same person appears. |  | `srv_SeedRandom` | `cm_ClientExEmployWorker.c:39` |
-| 1 | Resolve building and residence | automatic | `!geb_ok` | Rejected, returns 1 | The workplace does not exist. | `ret = 1` |  | `cm_ClientExEmployWorker.c:42` |
-| 2 | Resolve building and residence | automatic | `has_home_id && !home_ok` | Rejected, returns 1 | A home was named and does not exist. | `ret = 1` |  | `cm_ClientExEmployWorker.c:48` |
-| 3 | Resolve building and residence | automatic |  | Pick or create the worker | The workplace exists, and so does the home if one was named. Next the worker is chosen. |  |  | `cm_ClientExEmployWorker.c:57` |
-| 4 | Pick or create the worker | automatic | `reusable` | Adjust tool object | An existing unemployed townsman takes the job. |  |  | `cm_ClientExEmployWorker.c:76` |
-| 5 | Pick or create the worker | automatic | `!create_ok` | No citizen, returns 2 | A new townsman was needed and could not be created. | `ret = 2` |  | `cm_ClientExEmployWorker.c:74` |
-| 6 | Pick or create the worker | automatic |  | Adjust tool object | A new townsman is created for the job. |  | `sim_CreateCitizen` | `cm_ClientExEmployWorker.c:58` |
-| 7 | Adjust tool object | automatic | `tool_role && !has_tool` | Tool object 0x154 allocated | The role is one of the six that carry a tool. |  | `gm_AllocObjekt` `ch_UpdateHeldObjectAttachment` | `cm_ClientExEmployWorker.c:117` |
-| 8 | Adjust tool object | automatic | `!tool_role && has_tool` | Held tool object removed | The job needs no tool, so the tool from the earlier job is taken from the worker. |  | `gm_SubObjekt` `ch_UpdateHeldObjectAttachment` | `cm_ClientExEmployWorker.c:124` |
-| 9 | Adjust tool object | automatic |  | Tool unchanged | The worker already has the right tool, or needs none and has none. |  |  | `cm_ClientExEmployWorker.c:128` |
-| 10 | Tool object 0x154 allocated | return |  | Worker attached, status 1 | The worker is bound to the workplace. | `ret = 0` | `sim_PriorityUpdate` `ahm_ResetEntityState` | `cm_ClientExEmployWorker.c:128` |
-| 11 | Held tool object removed | return |  | Worker attached, status 1 | The worker is bound to the workplace. | `ret = 0` | `sim_PriorityUpdate` `ahm_ResetEntityState` | `cm_ClientExEmployWorker.c:128` |
-| 12 | Tool unchanged | return |  | Worker attached, status 1 | The worker is bound to the workplace. | `ret = 0` | `sim_PriorityUpdate` `ahm_ResetEntityState` | `cm_ClientExEmployWorker.c:128` |
-| 13 | Worker attached, status 1 | return |  | Idle | The handler returns and the queue walker goes on to the next queued command. |  |  | `cm_ClientExEmployWorker.c:144` |
-| 14 | No citizen, returns 2 | return |  | Idle | The handler returns and the queue walker goes on to the next queued command. |  |  | `cm_ClientExEmployWorker.c:74` |
-| 15 | Rejected, returns 1 | return |  | Idle | The handler returns and the queue walker goes on to the next queued command. |  |  | `cm_ClientExEmployWorker.c:42` |
+| 0 | Idle | exec |  | Resolve building and residence | A player or the AI hires a worker. All machines use the same random seed so the same person appears. |  | `srv_SeedRandom` | `cm_ClientExEmployWorker.c:40` |
+| 1 | Resolve building and residence | automatic | `!geb_ok` | Rejected, returns 1 | The workplace does not exist. | `ret = 1` |  | `cm_ClientExEmployWorker.c:43` |
+| 2 | Resolve building and residence | automatic | `has_home_id && !home_ok` | Rejected, returns 1 | A home was named and does not exist. | `ret = 1` |  | `cm_ClientExEmployWorker.c:49` |
+| 3 | Resolve building and residence | automatic |  | Pick or create the worker | The workplace exists, and so does the home if one was named. Next the worker is chosen. |  |  | `cm_ClientExEmployWorker.c:58` |
+| 4 | Pick or create the worker | automatic | `reusable` | Adjust tool object | An existing unemployed townsman takes the job. |  |  | `cm_ClientExEmployWorker.c:77` |
+| 5 | Pick or create the worker | automatic | `!create_ok` | No citizen, returns 2 | A new townsman was needed and could not be created. | `ret = 2` |  | `cm_ClientExEmployWorker.c:75` |
+| 6 | Pick or create the worker | automatic |  | Adjust tool object | A new townsman is created for the job. |  | `sim_CreateCitizen` | `cm_ClientExEmployWorker.c:59` |
+| 7 | Adjust tool object | automatic | `tool_role && !has_tool` | Tool object 0x154 allocated | The role is one of the six that carry a tool. |  | `gm_AllocObjekt` `ch_UpdateHeldObjectAttachment` | `cm_ClientExEmployWorker.c:118` |
+| 8 | Adjust tool object | automatic | `!tool_role && has_tool` | Held tool object removed | The job needs no tool, so the tool from the earlier job is taken from the worker. |  | `gm_SubObjekt` `ch_UpdateHeldObjectAttachment` | `cm_ClientExEmployWorker.c:125` |
+| 9 | Adjust tool object | automatic |  | Tool unchanged | The worker already has the right tool, or needs none and has none. |  |  | `cm_ClientExEmployWorker.c:129` |
+| 10 | Tool object 0x154 allocated | return |  | Worker attached, status 1 | The worker is bound to the workplace. | `ret = 0` | `sim_PriorityUpdate` `ahm_ResetEntityState` | `cm_ClientExEmployWorker.c:129` |
+| 11 | Held tool object removed | return |  | Worker attached, status 1 | The worker is bound to the workplace. | `ret = 0` | `sim_PriorityUpdate` `ahm_ResetEntityState` | `cm_ClientExEmployWorker.c:129` |
+| 12 | Tool unchanged | return |  | Worker attached, status 1 | The worker is bound to the workplace. | `ret = 0` | `sim_PriorityUpdate` `ahm_ResetEntityState` | `cm_ClientExEmployWorker.c:129` |
+| 13 | Worker attached, status 1 | return |  | Idle | The handler returns and the queue walker goes on to the next queued command. |  |  | `cm_ClientExEmployWorker.c:145` |
+| 14 | No citizen, returns 2 | return |  | Idle | The handler returns and the queue walker goes on to the next queued command. |  |  | `cm_ClientExEmployWorker.c:75` |
+| 15 | Rejected, returns 1 | return |  | Idle | The handler returns and the queue walker goes on to the next queued command. |  |  | `cm_ClientExEmployWorker.c:43` |
 
 ## Events
 
@@ -113,7 +113,7 @@ stateDiagram-v2
 
 ## Notes
 
-- Server twin cm_ExEmployWorker: command.c:6640-6748. It writes gm_NextObjectId and rand() into the packet first and has no scene work.
-- Client only: when the worker has no character instance yet, one is spawned at the residence or at the employer building (cm_ClientExEmployWorker.c:86-110).
+- Server twin cm_ExEmployWorker: command.c:6646-6748. It writes gm_NextObjectId and rand() into the packet first and has no scene work.
+- Client only: when the worker has no character instance yet, one is spawned at the residence or at the employer building (cm_ClientExEmployWorker.c:87-111).
 - The packet field names in cm_employ_worker_cmd.h are partly misleading: 'player_id' is the employer building id and 'residence_id' the worker's home building.
-- Without a residence id the worker's current building is used as its home (cm_ClientExEmployWorker.c:52).
+- Without a residence id the worker's current building is used as its home (cm_ClientExEmployWorker.c:53).

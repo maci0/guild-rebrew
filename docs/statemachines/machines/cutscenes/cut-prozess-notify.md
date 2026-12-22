@@ -49,13 +49,13 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Trial planned | check |  | Going through the list | The list is opened. |  |  | `cut_NotifyProzess.c:35` |
-| 1 | Going through the list | next | `party < 5 \|\| (party == 5 && count >= 6)` | Checking one party | The next party is looked up. |  | `gm_LookupEntityRecordById` | `cut_NotifyProzess.c:55` |
-| 2 | Going through the list | next |  | Parties summoned | All can come and the summonses go out. |  | `he_SendCmdMessage` | `cut_NotifyProzess.c:156` |
-| 3 | Checking one party | automatic | `missing` | Trial cancelled | This party is gone, dead (health 0) or in entity state 15, so the trial cannot go ahead. | `error = party < 4 ? party + 1 : party` | `he_PostEntityMessage` `cm_RequestUpdateStraftatState` | `cut_NotifyProzess.c:189` |
-| 4 | Checking one party | automatic | `blocked && action_3d` | Trial cancelled | This party cannot come because kidnappers hold it (action 0x3d). | `error = 6` | `he_StartHandlungSearch` `he_PostEntityMessage` `cm_RequestUpdateStraftatState` | `cut_NotifyProzess.c:65` |
-| 5 | Checking one party | automatic | `blocked` | Trial cancelled | This party is blocked. | `error = 7` | `he_PostEntityMessage` `cm_RequestUpdateStraftatState` | `cut_NotifyProzess.c:61` |
-| 6 | Checking one party | automatic |  | Going through the list | This party can come. | `party++` |  | `cut_NotifyProzess.c:76` |
+| 0 | Trial planned | check |  | Going through the list | The list is opened. |  |  | `cut_NotifyProzess.c:36` |
+| 1 | Going through the list | next | `party < 5 \|\| (party == 5 && count >= 6)` | Checking one party | The next party is looked up. |  | `gm_LookupEntityRecordById` | `cut_NotifyProzess.c:56` |
+| 2 | Going through the list | next |  | Parties summoned | All can come and the summonses go out. |  | `he_SendCmdMessage` | `cut_NotifyProzess.c:157` |
+| 3 | Checking one party | automatic | `missing` | Trial cancelled | This party is gone, dead (health 0) or in entity state 15, so the trial cannot go ahead. | `error = party < 4 ? party + 1 : party` | `he_PostEntityMessage` `cm_RequestUpdateStraftatState` | `cut_NotifyProzess.c:190` |
+| 4 | Checking one party | automatic | `blocked && action_3d` | Trial cancelled | This party cannot come because kidnappers hold it (action 0x3d). | `error = 6` | `he_StartHandlungSearch` `he_PostEntityMessage` `cm_RequestUpdateStraftatState` | `cut_NotifyProzess.c:66` |
+| 5 | Checking one party | automatic | `blocked` | Trial cancelled | This party is blocked. | `error = 7` | `he_PostEntityMessage` `cm_RequestUpdateStraftatState` | `cut_NotifyProzess.c:62` |
+| 6 | Checking one party | automatic |  | Going through the list | This party can come. | `party++` |  | `cut_NotifyProzess.c:77` |
 
 ## Events
 
@@ -83,5 +83,5 @@ stateDiagram-v2
 
 ## Notes
 
-- The check of the defendant looks at the blocked byte of the accuser by mistake (cut_NotifyProzess.c:59). A blocked defendant is therefore not noticed. The shipped code does the same.
+- The check of the defendant looks at the blocked byte of the accuser by mistake (cut_NotifyProzess.c:60). A blocked defendant is therefore not noticed. The shipped code does the same.
 - The text 0x11d7 is appended to every summons.

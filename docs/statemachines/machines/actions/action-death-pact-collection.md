@@ -49,8 +49,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Record allocated | create |  | 0 Waiting for due time | The debtor of the Pakt mit dem Tod (pact with death) has three days before the debt is collected. due = now + 72 hours, action_state = 0. |  | `gm_AddTime` | `he_StartAction0x8e.c:13` |
-| 1 | 0 Waiting for due time | cancel |  | -2 Cancelled | The owner of the action no longer exists, so the framework marks the action as cancelled. Kind 0x8e is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction.c:74` |
+| 0 | Record allocated | create |  | 0 Waiting for due time | The debtor of the Pakt mit dem Tod (pact with death) has three days before the debt is collected. due = now + 72 hours, action_state = 0. |  | `gm_AddTime` | `he_StartAction0x8e.c:14` |
+| 1 | 0 Waiting for due time | cancel |  | -2 Cancelled | The owner of the action no longer exists, so the framework marks the action as cancelled. Kind 0x8e is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction.c:75` |
 | 2 | 0 Waiting for due time | tick | `!owner_found` | Record freed | The debtor no longer exists, so there is nobody to collect from and the action is dropped. | `result = 4` | `he_FreeAction` | `he_RunDeathPactCollection.c:51` |
 | 3 | 0 Waiting for due time | tick | `treasury > amount` | Record freed | The debtor has enough money and pays, so nobody has to die. cm_RequestMoveCredits(-1, owner id, g_773d75, amount) takes the amount from the debtor and gives it to nobody. | `result = 1` | `gm_GetSeasonTreasury` `cm_RequestMoveCredits` `he_FreeAction` | `he_RunDeathPactCollection.c:30` |
 | 4 | 0 Waiting for due time | tick | `relatives_found` | Record freed | The debtor cannot pay, so his living children die: each resolvable child id at owner +0x68 gets gm_ApplyEntityHealthDelta(index, -1001). | `result = 2` | `gm_ApplyEntityHealthDelta` `he_FreeAction` | `he_RunDeathPactCollection.c:39` |

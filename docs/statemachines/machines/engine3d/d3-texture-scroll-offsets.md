@@ -37,8 +37,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | update | `dt != 0 && (up + dt * speed > 1000 \|\| down - dt * speed < 0)` | Wrapped | A texture has scrolled across its whole width, so its offset jumps back by one full repeat. The picture does not jump because the texture tiles. | `up = up + dt * speed`<br>`up = up > 1000 ? up - 1000 : up`<br>`down = down - dt * speed`<br>`down = down < 0 ? down + 1000 : down` |  | `d3_UpdateTextureScrollOffsets.c:24` |
-| 1 | any state | update | `dt != 0` | Scrolling | Time passed, so every moving texture is shifted a little further. | `up = up + dt * speed`<br>`down = down - dt * speed` |  | `d3_UpdateTextureScrollOffsets.c:21` |
+| 0 | any state | update | `dt != 0 && (up + dt * speed > 1000 \|\| down - dt * speed < 0)` | Wrapped | A texture has scrolled across its whole width, so its offset jumps back by one full repeat. The picture does not jump because the texture tiles. | `up = up + dt * speed`<br>`up = up > 1000 ? up - 1000 : up`<br>`down = down - dt * speed`<br>`down = down < 0 ? down + 1000 : down` |  | `d3_UpdateTextureScrollOffsets.c:25` |
+| 1 | any state | update | `dt != 0` | Scrolling | Time passed, so every moving texture is shifted a little further. | `up = up + dt * speed`<br>`down = down - dt * speed` |  | `d3_UpdateTextureScrollOffsets.c:22` |
 
 ## Events
 
@@ -65,4 +65,4 @@ stateDiagram-v2
 
 - The wrap is one subtraction or addition, not a modulo. A step larger than 1.0 leaves the offset outside the range.
 - With dt == 0 the function returns at line 17 and the tick is not rewritten.
-- Other writers: d3_InitTextures (d3_InitTextures.c:26-29, RELOC) zeroes both offset arrays at 0x10404c0 and 0x1040540, which hold all four tables, and sets d3_TextureScrollLastTick to gm_GameTicks. d3_ShutdownTextures (native 0x0045c186-0x0045c1c2) sets the tick to gm_GameTicks again and clears only a few words of the first array.
+- Other writers: d3_InitTextures (d3_InitTextures.c:20-23, RELOC) zeroes both offset arrays at 0x10404c0 and 0x1040540, which hold all four tables, and sets d3_TextureScrollLastTick to gm_GameTicks. d3_ShutdownTextures (native 0x0045c186-0x0045c1c2) sets the tick to gm_GameTicks again and clears only a few words of the first array.

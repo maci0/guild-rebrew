@@ -57,12 +57,12 @@ stateDiagram-v2
 | 4 | Buffer allocated | alloc |  | Buffer allocated | A second allocation is refused. The existing stack stays in use. | `ret = -2`<br>`trap = 0` |  | `tr_AllocTraceBuffer.c:27` |
 | 5 | No buffer | push |  | No buffer | Top and end are both 0, so the full check fires. | `trap = 1` |  | `ErrorContext.c:9` |
 | 6 | Buffer allocated | push | `depth >= capacity` | Buffer allocated | More than the reserved number of notes are open at once. This is a programming error and stops in the debugger. | `trap = 1` |  | `ErrorContext.c:9` |
-| 7 | Buffer allocated | push |  | Buffer allocated | The game notes what it is about to do. Stores line at +0x70, up to 0x2f bytes of msg at +0xe and of module at +0x3e. | `depth++`<br>`trap = 0` |  | `ErrorContext.c:16` |
-| 8 | No buffer | pop |  | No buffer | A pop without any stack is a programming error and stops in the debugger. | `trap = 1` |  | `ErrorContext.c:55` |
-| 9 | Buffer allocated | pop | `depth > 0` | Buffer allocated | The noted step went well, so its note is erased. Clears the two text fields and the line of the popped frame. | `depth--`<br>`trap = 0` |  | `ErrorContext.c:49` |
-| 10 | Buffer allocated | pop |  | Buffer allocated | A pop without a matching push is a programming error and stops in the debugger. | `trap = 1` |  | `ErrorContext.c:55` |
-| 11 | No buffer | dump |  | No buffer | With no stack there is nothing to write to the tracker log. | `dumped = 0`<br>`trap = 0` |  | `ErrorContext.c:65` |
-| 12 | Buffer allocated | dump |  | Buffer allocated | Walks from the top frame down to the base and logs each one at severity 0x400 (___tracker.log). | `dumped = depth`<br>`trap = 0` | `LogMessageInternal` | `ErrorContext.c:67` |
+| 7 | Buffer allocated | push |  | Buffer allocated | The game notes what it is about to do. Stores line at +0x70, up to 0x2f bytes of msg at +0xe and of module at +0x3e. | `depth++`<br>`trap = 0` |  | `ErrorContext.c:30` |
+| 8 | No buffer | pop |  | No buffer | A pop without any stack is a programming error and stops in the debugger. | `trap = 1` |  | `ErrorContext.c:99` |
+| 9 | Buffer allocated | pop | `depth > 0` | Buffer allocated | The noted step went well, so its note is erased. Clears the two text fields and the line of the popped frame. | `depth--`<br>`trap = 0` |  | `ErrorContext.c:82` |
+| 10 | Buffer allocated | pop |  | Buffer allocated | A pop without a matching push is a programming error and stops in the debugger. | `trap = 1` |  | `ErrorContext.c:99` |
+| 11 | No buffer | dump |  | No buffer | With no stack there is nothing to write to the tracker log. | `dumped = 0`<br>`trap = 0` |  | `ErrorContext.c:112` |
+| 12 | Buffer allocated | dump |  | Buffer allocated | Walks from the top frame down to the base and logs each one at severity 0x400 (___tracker.log). | `dumped = depth`<br>`trap = 0` | `LogMessageInternal` | `ErrorContext.c:114` |
 | 13 | No buffer | free |  | No buffer | Freeing a stack that was never allocated is a programming error and stops in the debugger. | `trap = 1` |  | `tr_AllocTraceBuffer.c:93` |
 | 14 | Buffer allocated | free | `depth == 0` | No buffer | At client exit all notes are closed, so the stack memory is returned to the allocator. | `capacity = 0`<br>`trap = 0` | `m_FreeTracked` | `tr_AllocTraceBuffer.c:87` |
 | 15 | Buffer allocated | free |  | Buffer allocated | Frames are still pushed (base < top). Nothing is freed. | `trap = 1` |  | `tr_AllocTraceBuffer.c:93` |

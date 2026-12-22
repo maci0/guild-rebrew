@@ -49,10 +49,10 @@ stateDiagram-v2
 | 2 | Supermap allocated | context-switch | `!has_floor` | Supermap allocated | Another indoor scene became visible; the existing shadow map is rebuilt for its objects. |  | `d3sm_Rebuild` | `GOLDTL.d3_SelectSceneContext.c:319` |
 | 3 | Supermap allocated | context-switch |  | No supermap | The new scene has terrain, which carries its own shadow data, so the interior shadow map is freed. |  | `gv_Free3Fields` | `GOLDTL.d3_SelectSceneContext.c:327` |
 | 4 | Supermap allocated | init-universe | `flags_clear && !has_floor` | Supermap allocated | A background scene was made live again and it is an indoor scene, so its shadow map is recomputed. |  | `d3sm_Rebuild` | `d3_InitUniverse.c:33` |
-| 5 | No supermap | scene-load | `!has_floor` | Supermap allocated | The loaded scene has no floor. d3sm_CreateMap(0, -d3_ShadowSupermapDepth, 1); no d3_ClearAuxSlotState pass here. |  | `d3sm_CreateMap` | `d3_LoadScene.c:219` |
-| 6 | No supermap | scene-load |  | No supermap | The loaded scene has a floor and no map exists. |  |  | `d3_LoadScene.c:222` |
-| 7 | Supermap allocated | scene-load | `!has_floor` | Supermap allocated | The loaded scene has no floor; the existing map is rebuilt. |  | `d3sm_Rebuild` | `d3_LoadScene.c:216` |
-| 8 | Supermap allocated | scene-load |  | No supermap | The loaded scene has a floor, so the map is freed. |  | `gv_Free3Fields` | `d3_LoadScene.c:223` |
+| 5 | No supermap | scene-load | `!has_floor` | Supermap allocated | The loaded scene has no floor. d3sm_CreateMap(0, -d3_ShadowSupermapDepth, 1); no d3_ClearAuxSlotState pass here. |  | `d3sm_CreateMap` | `d3_LoadScene.c:216` |
+| 6 | No supermap | scene-load |  | No supermap | The loaded scene has a floor and no map exists. |  |  | `d3_LoadScene.c:219` |
+| 7 | Supermap allocated | scene-load | `!has_floor` | Supermap allocated | The loaded scene has no floor; the existing map is rebuilt. |  | `d3sm_Rebuild` | `d3_LoadScene.c:213` |
+| 8 | Supermap allocated | scene-load |  | No supermap | The loaded scene has a floor, so the map is freed. |  | `gv_Free3Fields` | `d3_LoadScene.c:220` |
 | 9 | Supermap allocated | release-cache |  | No supermap | Engine shutdown releases the shadow cache and frees the map. |  | `gv_Free3Fields` | `d3s_ReleaseCache.c:37` |
 
 ## Events
@@ -82,4 +82,4 @@ stateDiagram-v2
 
 ## Notes
 
-- GOLD keeps the same test in d3_RefreshSceneForFlags with g_633df8 and d3sm_Build (d3_RefreshSceneForFlags.c:38).
+- GOLD keeps the same test in d3_RefreshSceneForFlags with g_633df8 and d3sm_Build (d3_RefreshSceneForFlags.c:39).

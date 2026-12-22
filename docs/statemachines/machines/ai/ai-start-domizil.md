@@ -79,7 +79,7 @@ stateDiagram-v2
 | 13 | New building: site and funds? | automatic | `price <= funds` | Selected (returns 0x40) | The actor can pay. The build order and the site record are returned. | `ret = 0x40`<br>returns `0x40` | `gm_SumQueryEntryValues` | `0x0048d6c0` |
 | 14 | New building: site and funds? | automatic | `(price - funds) * 4 < price` | Ask for a loan | Less than a quarter of the price is missing, so the callback asks the loan method for the difference. | `shortfall = price - funds` |  | `0x0048d6c0` |
 | 15 | New building: site and funds? | automatic |  | Rejected (returns 0) | Too much money is missing for a loan to make sense. | returns `0` |  | `0x0048d6c0` |
-| 16 | Ask for a loan | automatic |  | Rejected (returns 0) | The loan method is called with caller id 0x40 and answers 0 for every caller other than 0x33, 0x13, 0x10 and 0x11 (ai_StartKreditNehmen.c:68), so the callback rejects. | returns `0` | `ai_StartKreditNehmen` | `0x0048d6c0` |
+| 16 | Ask for a loan | automatic |  | Rejected (returns 0) | The loan method is called with caller id 0x40 and answers 0 for every caller other than 0x33, 0x13, 0x10 and 0x11 (ai_StartKreditNehmen.c:75), so the callback rejects. | returns `0` | `ai_StartKreditNehmen` | `0x0048d6c0` |
 
 ## Events
 
@@ -113,4 +113,4 @@ stateDiagram-v2
 ## Notes
 
 - Status is SIZE_MISMATCH in every edition. The transitions were read from the GOLDTL decompile at 0x0048d6c0. The C body in ai_StartDomizil.c (lines 30..90) shows the same control flow.
-- The loan call never succeeds: the native code at 0x0048d810 and ai_StartDomizil.c:52 and :77 pass 0x40 as the caller id, and ai_StartKreditNehmen returns 0 unless the id is 0x33, 0x13, 0x10 or 0x11. The game behaves this way in the original binary.
+- The loan call never succeeds: the native code at 0x0048d810 and ai_StartDomizil.c:53 and :78 pass 0x40 as the caller id, and ai_StartKreditNehmen returns 0 unless the id is 0x33, 0x13, 0x10 or 0x11. The game behaves this way in the original binary.

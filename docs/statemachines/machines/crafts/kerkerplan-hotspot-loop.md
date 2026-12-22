@@ -42,12 +42,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not in the loop | enter |  | Hotspot offered | The visit starts. Old status texts are cleared. |  | `d2_ClearStatusTextSlots` | `lc_location.c:29` |
-| 1 | Hotspot offered | frame | `loop_alive` | Hotspot offered | Another frame passes with the hotspot on screen. |  | `main_RunFrameLoop` `RegisterStatusText` | `lc_location.c:31` |
-| 2 | Hotspot offered | frame |  | Not in the loop | The frame loop ended, so the player left the building view. |  |  | `lc_location.c:30` |
-| 3 | Hotspot offered | click | `loop_alive` | Kerkerplan dialog | The player clicked the dungeon plan. Its dialog opens. | `dialogs++` | `d2_RunKerkerplanDialog` | `lc_location.c:33` |
-| 4 | Kerkerplan dialog | frame | `loop_alive` | Hotspot offered | The dialog returned and the hotspot is offered again. |  |  | `lc_location.c:30` |
-| 5 | Kerkerplan dialog | frame |  | Not in the loop | The dialog returned and the next frame loop call ends the loop, so the visit leaves the hotspot without offering it again. |  |  | `lc_location.c:30` |
+| 0 | Not in the loop | enter |  | Hotspot offered | The visit starts. Old status texts are cleared. |  | `d2_ClearStatusTextSlots` | `lc_location.c:30` |
+| 1 | Hotspot offered | frame | `loop_alive` | Hotspot offered | Another frame passes with the hotspot on screen. |  | `main_RunFrameLoop` `RegisterStatusText` | `lc_location.c:32` |
+| 2 | Hotspot offered | frame |  | Not in the loop | The frame loop ended, so the player left the building view. |  |  | `lc_location.c:31` |
+| 3 | Hotspot offered | click | `loop_alive` | Kerkerplan dialog | The player clicked the dungeon plan. Its dialog opens. | `dialogs++` | `d2_RunKerkerplanDialog` | `lc_location.c:34` |
+| 4 | Kerkerplan dialog | frame | `loop_alive` | Hotspot offered | The dialog returned and the hotspot is offered again. |  |  | `lc_location.c:31` |
+| 5 | Kerkerplan dialog | frame |  | Not in the loop | The dialog returned and the next frame loop call ends the loop, so the visit leaves the hotspot without offering it again. |  |  | `lc_location.c:31` |
 
 ## Events
 

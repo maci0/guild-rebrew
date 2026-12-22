@@ -90,7 +90,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RenderProduktionStockRows` | native disassembly | SIZE_MISMATCH | GOLDTL `0x00595330` | [`d2_RenderProduktionStockRows.c`](../../../../src/Develop/Units/d2.v1/d2_RenderProduktionStockRows.c) |
+| `d2_RenderProduktionStockRows` | native disassembly | RELOC | GOLDTL `0x00595330` | [`d2_RenderProduktionStockRows.c`](../../../../src/Develop/Units/d2.v1/d2_RenderProduktionStockRows.c) |
 
 ## Notes
 

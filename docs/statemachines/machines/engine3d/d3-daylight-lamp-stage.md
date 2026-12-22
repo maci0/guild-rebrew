@@ -43,12 +43,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Nothing done yet | phase-change | `lit_context` | First rate set | First phase change of the cycle: lamps and fires get a positive random rate. Whether positive means fading out (morning) or in is not established from this code. |  | `d3_VisitSceneObjects` `d3_ToggleSceneObjFlag` | `d3_UpdateDaylightPhase.c:133` |
-| 1 | First rate set | phase-change | `lit_context && phase >= 3` | Second rate set | The day has passed its midpoint: the same nodes get a negative random rate, the opposite direction of the morning change. |  | `d3_VisitSceneObjects` `d3_ToggleSceneObjFlag` | `d3_UpdateDaylightPhase.c:126` |
-| 2 | First rate set | phase-change |  | First rate set | An early phase of the day, or an unlit context: the second change is not due yet. |  |  | `d3_UpdateDaylightPhase.c:135` |
-| 3 | Nothing done yet | phase-change |  | Nothing done yet | Interiors without daylight do not touch the lamps. |  |  | `d3_UpdateDaylightPhase.c:130` |
-| 4 | Second rate set | phase-change |  | Second rate set | Both changes of this cycle are done. |  |  | `d3_UpdateDaylightPhase.c:128` |
-| 5 | any state | reset |  | Nothing done yet | The weather setup starts a new cycle, so both lamp changes can happen again. |  |  | `src/Develop/DieGildeAddOn/game/gm_UpdateWeatherAndSky.c:243` |
+| 0 | Nothing done yet | phase-change | `lit_context` | First rate set | First phase change of the cycle: lamps and fires get a positive random rate. Whether positive means fading out (morning) or in is not established from this code. |  | `d3_VisitSceneObjects` `d3_ToggleSceneObjFlag` | `d3_UpdateDaylightPhase.c:123` |
+| 1 | First rate set | phase-change | `lit_context && phase >= 3` | Second rate set | The day has passed its midpoint: the same nodes get a negative random rate, the opposite direction of the morning change. |  | `d3_VisitSceneObjects` `d3_ToggleSceneObjFlag` | `d3_UpdateDaylightPhase.c:116` |
+| 2 | First rate set | phase-change |  | First rate set | An early phase of the day, or an unlit context: the second change is not due yet. |  |  | `d3_UpdateDaylightPhase.c:125` |
+| 3 | Nothing done yet | phase-change |  | Nothing done yet | Interiors without daylight do not touch the lamps. |  |  | `d3_UpdateDaylightPhase.c:120` |
+| 4 | Second rate set | phase-change |  | Second rate set | Both changes of this cycle are done. |  |  | `d3_UpdateDaylightPhase.c:118` |
+| 5 | any state | reset |  | Nothing done yet | The weather setup starts a new cycle, so both lamp changes can happen again. |  |  | `src/Develop/DieGildeAddOn/game/gm_UpdateWeatherAndSky.c:228` |
 
 ## Events
 

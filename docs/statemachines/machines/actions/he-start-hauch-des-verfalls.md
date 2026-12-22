@@ -48,16 +48,16 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Record filled, action_state 0 | create | `hold` | 0 Untouched (hold flag) | The record is flagged as on hold, so this side skips the whole setup. |  |  | `he_StartHauchDesVerfalls.c:26` |
-| 1 | Record filled, action_state 0 | create | `duplicate` | Cancel sent and freed | A second cast by the same house on the same target is not allowed; it is cancelled and freed immediately. | `requested_state = -1`<br>`freed = 1` | `gm_LookupEntityRecordById` `he_StartHandlungSearch` `he_fn_Handlung` `io_FormatTextBuffer` `he_PostEntityMessage` `cm_SendSetHE` `he_FreeAction` | `he_StartHauchDesVerfalls.c:31` |
-| 2 | Record filled, action_state 0 | create | `!f_b4_entity_found` | Freed: f_b4 entity missing | A required participant of the spell no longer exists. | `freed = 1` | `gm_LookupEntityRecordById` `he_StartHandlungSearch` `he_fn_Handlung` `he_FreeAction` | `he_StartHauchDesVerfalls.c:49` |
-| 3 | Record filled, action_state 0 | create |  | 0 Armed | The spell takes effect: cost in action points paid, crime type 0x1b recorded, first step due in a minute. | `requested_state = 0` | `gm_LookupEntityRecordById` `he_StartHandlungSearch` `he_fn_Handlung` `gm_AddTime` `gm_ModifyHealth` `gm_TryRecordCrime` | `he_StartHauchDesVerfalls.c:53` |
+| 0 | Record filled, action_state 0 | create | `hold` | 0 Untouched (hold flag) | The record is flagged as on hold, so this side skips the whole setup. |  |  | `he_StartHauchDesVerfalls.c:27` |
+| 1 | Record filled, action_state 0 | create | `duplicate` | Cancel sent and freed | A second cast by the same house on the same target is not allowed; it is cancelled and freed immediately. | `requested_state = -1`<br>`freed = 1` | `gm_LookupEntityRecordById` `he_StartHandlungSearch` `he_fn_Handlung` `io_FormatTextBuffer` `he_PostEntityMessage` `cm_SendSetHE` `he_FreeAction` | `he_StartHauchDesVerfalls.c:32` |
+| 2 | Record filled, action_state 0 | create | `!f_b4_entity_found` | Freed: f_b4 entity missing | A required participant of the spell no longer exists. | `freed = 1` | `gm_LookupEntityRecordById` `he_StartHandlungSearch` `he_fn_Handlung` `he_FreeAction` | `he_StartHauchDesVerfalls.c:50` |
+| 3 | Record filled, action_state 0 | create |  | 0 Armed | The spell takes effect: cost in action points paid, crime type 0x1b recorded, first step due in a minute. | `requested_state = 0` | `gm_LookupEntityRecordById` `he_StartHandlungSearch` `he_fn_Handlung` `gm_AddTime` `gm_ModifyHealth` `gm_TryRecordCrime` | `he_StartHauchDesVerfalls.c:54` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `create` | create handler call | he_CreateEventFromRequest calls the kind's create handler once, right after it fills the new record (he_CreateEventFromRequest.c:118). |
+| `create` | create handler call | he_CreateEventFromRequest calls the kind's create handler once, right after it fills the new record (he_CreateEventFromRequest.c:114). |
 
 ## Variables
 
@@ -78,4 +78,4 @@ stateDiagram-v2
 ## Notes
 
 - Create handler registered for action kind 0x89; the per-step handler is he_RunHauchDesVerfalls, which owns the states after this decision.
-- Registered in he_RegisterFriedhofHandlers.c:31.
+- Registered in he_RegisterFriedhofHandlers.c:32.

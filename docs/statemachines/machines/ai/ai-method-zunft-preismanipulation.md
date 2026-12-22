@@ -79,7 +79,7 @@ stateDiagram-v2
 | 2 | Selected (returns 0x36) | start |  | Top-level call by an entitled guild master? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `0x0049f6d0` |
 | 3 | Executed | start |  | Top-level call by an entitled guild master? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `0x0049f6d0` |
 | 4 | Run failed (returns 0) | start |  | Top-level call by an entitled guild master? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`run_ret = 0` |  | `0x0049f6d0` |
-| 5 | Selected (returns 0x36) | run |  | Record type 0x15? | The decision loop executes the stored method for the entity. |  |  | `ai_StartZunftAufruhr.c:32` |
+| 5 | Selected (returns 0x36) | run |  | Record type 0x15? | The decision loop executes the stored method for the entity. |  |  | `ai_StartZunftAufruhr.c:33` |
 | 6 | Top-level call by an entitled guild master? | automatic | `parent != 0 \|\| mode != 0 \|\| !allowed` | Rejected (returns 0) | The call is a nested request, or the guild rules do not let the actor manipulate prices, so the method is refused. | returns `0` | `gm_CheckZunftPreismanipulation` | `0x0049f6d0` |
 | 7 | Top-level call by an entitled guild master? | automatic |  | Two rated trades? | This test is passed and the evaluation moves on to the next question. |  | `gm_CheckZunftPreismanipulation` | `0x0049f6d0` |
 | 8 | Two rated trades? | automatic | `!pair_found` | Rejected (returns 0) | Fewer than two trades could be rated, or the lowest and highest scoring slot are the same, so there is nothing to play off. | returns `0` | `gm_MapBuildingCatToGuildSlot` `ai_EvalRecipePriceRatios` | `0x0049f6d0` |
@@ -94,8 +94,8 @@ stateDiagram-v2
 | 17 | Roll the direction | automatic | `rnd4 == 0` | Selected (returns 0x36) | The roll gives direction -1. | `direction = -1`<br>`ret = 0x36`<br>returns `0x36` | `gm_RandomMod` | `0x0049f6d0` |
 | 18 | Roll the direction | automatic | `rnd4 == 2` | Selected (returns 0x36) | The roll gives direction +1. | `direction = 1`<br>`ret = 0x36`<br>returns `0x36` | `gm_RandomMod` | `0x0049f6d0` |
 | 19 | Roll the direction | automatic |  | Rejected (returns 0) | The roll gives direction 0 or 2 (gm_RandomMod result 1 or 3), so the actor leaves prices alone this turn. | returns `0` | `gm_RandomMod` | `0x0049f6d0` |
-| 20 | Record type 0x15? | automatic | `rec_type == 0x15` | Executed | The order {3, guild slot, direction} is executed by the guild code. | `run_ret = 0x36`<br>returns `0x36` | `gm_ExecZunftPreismanipulation` | `ai_StartZunftAufruhr.c:37` |
-| 21 | Record type 0x15? | automatic |  | Run failed (returns 0) | The stored request is not a price order. | returns `0` |  | `ai_StartZunftAufruhr.c:43` |
+| 20 | Record type 0x15? | automatic | `rec_type == 0x15` | Executed | The order {3, guild slot, direction} is executed by the guild code. | `run_ret = 0x36`<br>returns `0x36` | `gm_ExecZunftPreismanipulation` | `ai_StartZunftAufruhr.c:38` |
+| 21 | Record type 0x15? | automatic |  | Run failed (returns 0) | The stored request is not a price order. | returns `0` |  | `ai_StartZunftAufruhr.c:44` |
 
 ## Events
 
@@ -132,7 +132,7 @@ stateDiagram-v2
 
 ## Notes
 
-- ai_StartZunftPreismanipulation has status SIZE_MISMATCH in GOLDTL and GOLDDETL. The transitions were read from the GOLDTL decompile at 0x0049f6d0, which agrees with ai_StartZunftPreismanipulation.c:64..234.
+- ai_StartZunftPreismanipulation has status SIZE_MISMATCH in GOLDTL and GOLDDETL. The transitions were read from the GOLDTL decompile at 0x0049f6d0, which agrees with ai_StartZunftPreismanipulation.c:63..234.
 - When a later trade scores below the current lowest one, the code stores index 1 in k, not the loop index (native 0x0049f6d0, C line 188). The machine treats k as given.
 - Score per trade: (total + 1 - own) / total * (16 - own) / 15 * average price ratio, with total and own capped at 15.
 - ai_RunZunftPreismanipulation is in ai_StartZunftAufruhr.c and has status RELOC.

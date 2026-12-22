@@ -50,14 +50,14 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | dispatch |  | End running cart actions | The player sends a cart from one building to another. | `ret = 0` | `he_StartHandlungSearch` `he_fn_Handlung` | `cm_DispatchCartTransfer.c:47` |
-| 1 | End running cart actions | automatic | `!allowed` | Not allowed, returns 0 | The tutorial script refuses the destination. |  |  | `cm_DispatchCartTransfer.c:51` |
-| 2 | End running cart actions | automatic |  | Transport action requested | The trip is allowed, so the cart gets its transport order. |  | `gm_AddTime` `cm_SendCopyEntityData` | `cm_DispatchCartTransfer.c:64` |
-| 3 | Transport action requested | automatic | `escorts != 0` | Escort fee charged | The cart has escorts, which cost money by cart value and number of guards. | `ret = fee` | `gm_CalcEntityInventoryStats` `gm_CalcEscortCost` `cm_RequestTransferCurrencyNoKill` | `cm_DispatchCartTransfer.c:68` |
-| 4 | Transport action requested | automatic |  | No escort, no fee | The cart travels without guards, so there is nothing to pay. |  |  | `cm_DispatchCartTransfer.c:75` |
-| 5 | Escort fee charged | return |  | Idle | The caller learns the escort fee, or 0. |  |  | `cm_DispatchCartTransfer.c:79` |
-| 6 | No escort, no fee | return |  | Idle | The caller learns the escort fee, or 0. |  |  | `cm_DispatchCartTransfer.c:79` |
-| 7 | Not allowed, returns 0 | return |  | Idle | The caller learns the escort fee, or 0. |  |  | `cm_DispatchCartTransfer.c:79` |
+| 0 | Idle | dispatch |  | End running cart actions | The player sends a cart from one building to another. | `ret = 0` | `he_StartHandlungSearch` `he_fn_Handlung` | `cm_DispatchCartTransfer.c:48` |
+| 1 | End running cart actions | automatic | `!allowed` | Not allowed, returns 0 | The tutorial script refuses the destination. |  |  | `cm_DispatchCartTransfer.c:52` |
+| 2 | End running cart actions | automatic |  | Transport action requested | The trip is allowed, so the cart gets its transport order. |  | `gm_AddTime` `cm_SendCopyEntityData` | `cm_DispatchCartTransfer.c:65` |
+| 3 | Transport action requested | automatic | `escorts != 0` | Escort fee charged | The cart has escorts, which cost money by cart value and number of guards. | `ret = fee` | `gm_CalcEntityInventoryStats` `gm_CalcEscortCost` `cm_RequestTransferCurrencyNoKill` | `cm_DispatchCartTransfer.c:69` |
+| 4 | Transport action requested | automatic |  | No escort, no fee | The cart travels without guards, so there is nothing to pay. |  |  | `cm_DispatchCartTransfer.c:76` |
+| 5 | Escort fee charged | return |  | Idle | The caller learns the escort fee, or 0. |  |  | `cm_DispatchCartTransfer.c:80` |
+| 6 | No escort, no fee | return |  | Idle | The caller learns the escort fee, or 0. |  |  | `cm_DispatchCartTransfer.c:80` |
+| 7 | Not allowed, returns 0 | return |  | Idle | The caller learns the escort fee, or 0. |  |  | `cm_DispatchCartTransfer.c:80` |
 
 ## Events
 
@@ -83,6 +83,6 @@ stateDiagram-v2
 
 ## Notes
 
-- For the local player the function also calls d2_DispatchTutorialInput(0x24, dest, 0, 0) (cm_DispatchCartTransfer.c:75-77).
+- For the local player the function also calls d2_DispatchTutorialInput(0x24, dest, 0, 0) (cm_DispatchCartTransfer.c:76-78).
 - The escort count is also stored in cm_LastCartEscortCount.
 - cm_SendCopyEntityData is an inherited name. Here it sends an action message.

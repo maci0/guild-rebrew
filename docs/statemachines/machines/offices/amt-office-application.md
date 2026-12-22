@@ -68,8 +68,8 @@ stateDiagram-v2
 | 10 | Check on execution | automatic | `alt_named` | No application | An alternate seat was named but one of the two seats no longer passes its test, so the whole application is refused. There is no fallback to the seat that is still open. | `reply = 2`<br>`seats_counted = 0` |  | `0x004e8038` |
 | 11 | Check on execution | automatic | `primary_b ? seat_b_open : seat_a_open` | Applicant registered | No alternate seat: primary seat must have holder -1, status 3 and count below 4. | `applied = 1`<br>`seats_counted = 1`<br>`reply = 1` |  | `0x004e8179` |
 | 12 | Check on execution | automatic |  | No application | The seat is no longer vacant and open, so the application is refused. | `reply = 2`<br>`seats_counted = 0` |  | `0x004e8038` |
-| 13 | Applicant registered | appointed |  | No application | The applicant got the office, so the application is settled. amt_ApplyOfficeAssignment clears +0x168 when it equals the new role. | `applied = 0` |  | `aemter.c:1085` |
-| 14 | Applicant registered | dropped |  | No application | The application is dropped without an appointment. Done by amt_ClearEntityOffices, amt_ReleaseEntityOffices or the attribute change sent by amt_SyncAllOfficeSlots. | `applied = 0` |  | `aemter.c:1584` |
+| 13 | Applicant registered | appointed |  | No application | The applicant got the office, so the application is settled. amt_ApplyOfficeAssignment clears +0x168 when it equals the new role. | `applied = 0` |  | `aemter.c:1083` |
+| 14 | Applicant registered | dropped |  | No application | The application is dropped without an appointment. Done by amt_ClearEntityOffices, amt_ReleaseEntityOffices or the attribute change sent by amt_SyncAllOfficeSlots. | `applied = 0` |  | `aemter.c:1587` |
 
 ## Events
 
@@ -115,7 +115,7 @@ stateDiagram-v2
 
 - amt_ValidateOfficeApplication is SIZE_MISMATCH in C. The checks and writes were read from GoldTL 0x004e7ff0 and agree with the C body.
 - amt_SubmitOfficeApplication (GOLD 0x004e6180) is the Gold twin of amt_ApplyForOffice with the same decisions.
-- The server uses amt_ValidateAndAssignOffice (aemter.c:404) with the same tests and writes. amt_ValidateOfficeCandidate (aemter.c:351) is a read only pre-check used by cm_ValidateOfficeCandidateCmd and cm_ChkOfficeCandidateGold: it also requires the alternate seat to have status 3.
+- The server uses amt_ValidateAndAssignOffice (aemter.c:395) with the same tests and writes. amt_ValidateOfficeCandidate (aemter.c:342) is a read only pre-check used by cm_ValidateOfficeCandidateCmd and cm_ChkOfficeCandidateGold: it also requires the alternate seat to have status 3.
 - In amt_ApplyForOffice, when a two seat role has no second slot, the loop index ends at 30 and the fallthrough test at lines 82 to 90 reads slot 30. With the fixed table every two seat role (1, 4 and 7) has two slots, so this path needs both seats closed and then tests the second seat again.
 - Callers: d2_RunAmtsbewerbungDialog, ai_RunAmtsbewerbung, d2_RunTutorialOfficeStep and amt_PurchaseOfficeApplication.
 - A character whose application is pending cannot apply again until +0x168 is cleared.

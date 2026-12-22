@@ -40,12 +40,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Dialog closed | open |  | Sliders shown | The form is loaded, the sliders are filled from msx_AudioVolumeSettings and the OK and Cancel buttons are added. | `saved = 0`<br>`preview_playing = 0` | `d2_LoadForm` `d2_SetElementValue` `d2_CreateButtonRow` | `d2_ShowSoundOptions.c:69` |
-| 1 | Sliders shown | drag-music | `!preview_playing` | Sliders shown | The mixer volumes follow the sliders and a test sample is played so the player hears the music level. The flag holds the handle sb_PlayVoice returns, so the sample is retried on later frames only if that handle was 0. | `preview_playing = 1` | `sb_SetMasterVolume` `SetMasterVolume` `sb_PlayVoice` | `d2_ShowSoundOptions.c:139` |
-| 2 | Sliders shown | drag-music |  | Sliders shown | The mixer volumes follow the sliders. The test sample is not started again. |  | `sb_SetMasterVolume` `SetMasterVolume` | `d2_ShowSoundOptions.c:134` |
-| 3 | Sliders shown | drag-volume |  | Sliders shown | Music and effect volume are recomputed as their slider value times master value / 100 and applied live. Dragging the voice slider also triggers this, but the voice level itself is not applied here. |  | `sb_SetMasterVolume` `SetMasterVolume` | `d2_ShowSoundOptions.c:134` |
-| 4 | Sliders shown | ok |  | Dialog closed | The five slider values are stored, the ini file is saved and the audio settings are applied. | `saved = 1` | `io_SaveIniSettings` `msx_ApplyAudioSettings` `d2_DestroyForm` | `d2_ShowSoundOptions.c:144` |
-| 5 | Sliders shown | cancel |  | Dialog closed | The dialog closes and the stored settings stay as they were. Volumes changed by dragging are not restored here. |  | `d2_DestroyForm` | `d2_ShowSoundOptions.c:120` |
+| 0 | Dialog closed | open |  | Sliders shown | The form is loaded, the sliders are filled from msx_AudioVolumeSettings and the OK and Cancel buttons are added. | `saved = 0`<br>`preview_playing = 0` | `d2_LoadForm` `d2_SetElementValue` `d2_CreateButtonRow` | `d2_ShowSoundOptions.c:68` |
+| 1 | Sliders shown | drag-music | `!preview_playing` | Sliders shown | The mixer volumes follow the sliders and a test sample is played so the player hears the music level. The flag holds the handle sb_PlayVoice returns, so the sample is retried on later frames only if that handle was 0. | `preview_playing = 1` | `sb_SetMasterVolume` `SetMasterVolume` `sb_PlayVoice` | `d2_ShowSoundOptions.c:138` |
+| 2 | Sliders shown | drag-music |  | Sliders shown | The mixer volumes follow the sliders. The test sample is not started again. |  | `sb_SetMasterVolume` `SetMasterVolume` | `d2_ShowSoundOptions.c:133` |
+| 3 | Sliders shown | drag-volume |  | Sliders shown | Music and effect volume are recomputed as their slider value times master value / 100 and applied live. Dragging the voice slider also triggers this, but the voice level itself is not applied here. |  | `sb_SetMasterVolume` `SetMasterVolume` | `d2_ShowSoundOptions.c:133` |
+| 4 | Sliders shown | ok |  | Dialog closed | The five slider values are stored, the ini file is saved and the audio settings are applied. | `saved = 1` | `io_SaveIniSettings` `msx_ApplyAudioSettings` `d2_DestroyForm` | `d2_ShowSoundOptions.c:143` |
+| 5 | Sliders shown | cancel |  | Dialog closed | The dialog closes and the stored settings stay as they were. Volumes changed by dragging are not restored here. |  | `d2_DestroyForm` | `d2_ShowSoundOptions.c:119` |
 
 ## Events
 

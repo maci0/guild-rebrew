@@ -38,9 +38,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Form open with two value controls | rmb |  | Form destroyed | The player right clicks to back out. The dialog closes and nothing is sent or changed. |  | `d2_DestroyForm` | `d2_RunWechselGebuehrenDialog.c:54` |
-| 1 | Form open with two value controls | btn-cancel |  | Form destroyed | The player declines. The dialog closes without doing anything. |  | `d2_DestroyForm` | `d2_RunWechselGebuehrenDialog.c:54` |
-| 2 | Form open with two value controls | btn-accept |  | Form destroyed | The player accepts the two fee values and they are stored on the building. | `sent = 1` | `d2_GetControlValue` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldDelta` `cm_RequestChangeAttribute` `d2_DestroyForm` | `d2_RunWechselGebuehrenDialog.c:57` |
+| 0 | Form open with two value controls | rmb |  | Form destroyed | The player right clicks to back out. The dialog closes and nothing is sent or changed. |  | `d2_DestroyForm` | `d2_RunWechselGebuehrenDialog.c:55` |
+| 1 | Form open with two value controls | btn-cancel |  | Form destroyed | The player declines. The dialog closes without doing anything. |  | `d2_DestroyForm` | `d2_RunWechselGebuehrenDialog.c:55` |
+| 2 | Form open with two value controls | btn-accept |  | Form destroyed | The player accepts the two fee values and they are stored on the building. | `sent = 1` | `d2_GetControlValue` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldDelta` `cm_RequestChangeAttribute` `d2_DestroyForm` | `d2_RunWechselGebuehrenDialog.c:58` |
 
 ## Events
 

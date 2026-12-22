@@ -70,26 +70,26 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | call | `packets > 0` | Examine packet | The server's main loop turns to this player's incoming commands. |  |  | `server.c:1646` |
-| 1 | Idle | call |  | Idle | This player has sent nothing. |  |  | `server.c:1646` |
-| 2 | Examine packet | automatic | `in_group \|\| type == 5` | Group handling | A group start arrives or a group is still open. |  |  | `server.c:1653` |
-| 3 | Examine packet | automatic |  | Moved to free list | An ordinary command, or a member of a group that has been judged. |  |  | `server.c:1673` |
-| 4 | Moved to free list | automatic | `type >= 0x6a` | Type 0x6a or above | The id is not a known command. |  |  | `server.c:1741` |
-| 5 | Moved to free list | automatic |  | Dispatch by id | The command is handed to its server handler. Before the call, a sync from a slot whose flag 0x40 is still set logs 'Multisync!!!' (server.c:1690). |  |  | `server.c:1694` |
-| 6 | Dispatch by id | next |  | Handler returned | The server has tried the player's command and knows whether it is allowed. |  |  | `server.c:1694` |
-| 7 | Handler returned | automatic | `handler_ret == 0 && type == 0x20 && sub == 0xe` | Sync packet stored, not relayed | A sync report succeeded. It only concerns the server's bookkeeping. | `sent_sender = 0`<br>`sent_others = 0` |  | `server.c:1697` |
-| 8 | Handler returned | automatic | `handler_ret == 0` | Relayed to all clients | The handler accepted the command. | `sent_sender = sender_active`<br>`sent_others = 1`<br>`out_type = type` | `srv_PutConnSCommand` | `server.c:1708` |
-| 9 | Handler returned | automatic |  | Rejected | The handler refused the command, for example because the player lacks the money. | `out_type = 2`<br>`sent_sender = sender_active`<br>`sent_others = 0` | `srv_PutConnSCommand` | `server.c:1731` |
-| 10 | Sync packet stored, not relayed | next | `packets > 1` | Examine packet | More packets from this player are waiting. The server looks at the next one. | `packets--` |  | `server.c:1747` |
-| 11 | Sync packet stored, not relayed | next |  | Idle | This player's queue is empty. The server is done with it for this round. | `packets = 0` |  | `server.c:1750` |
-| 12 | Relayed to all clients | next | `packets > 1` | Examine packet | More packets from this player are waiting. The server looks at the next one. | `packets--` |  | `server.c:1747` |
-| 13 | Relayed to all clients | next |  | Idle | This player's queue is empty. The server is done with it for this round. | `packets = 0` |  | `server.c:1750` |
-| 14 | Rejected | next | `packets > 1` | Examine packet | More packets from this player are waiting. The server looks at the next one. | `packets--` |  | `server.c:1747` |
-| 15 | Rejected | next |  | Idle | This player's queue is empty. The server is done with it for this round. | `packets = 0` |  | `server.c:1750` |
-| 16 | Type 0x6a or above | next | `packets > 1` | Examine packet | More packets from this player are waiting. The server looks at the next one. | `packets--` |  | `server.c:1747` |
-| 17 | Type 0x6a or above | next |  | Idle | This player's queue is empty. The server is done with it for this round. | `packets = 0` |  | `server.c:1750` |
-| 18 | Group handling | next | `packets > 1` | Examine packet | More packets from this player are waiting. The server looks at the next one. | `packets--` |  | `server.c:1747` |
-| 19 | Group handling | next |  | Idle | This player's queue is empty. The server is done with it for this round. | `packets = 0` |  | `server.c:1750` |
+| 0 | Idle | call | `packets > 0` | Examine packet | The server's main loop turns to this player's incoming commands. |  |  | `server.c:1645` |
+| 1 | Idle | call |  | Idle | This player has sent nothing. |  |  | `server.c:1645` |
+| 2 | Examine packet | automatic | `in_group \|\| type == 5` | Group handling | A group start arrives or a group is still open. |  |  | `server.c:1652` |
+| 3 | Examine packet | automatic |  | Moved to free list | An ordinary command, or a member of a group that has been judged. |  |  | `server.c:1672` |
+| 4 | Moved to free list | automatic | `type >= 0x6a` | Type 0x6a or above | The id is not a known command. |  |  | `server.c:1740` |
+| 5 | Moved to free list | automatic |  | Dispatch by id | The command is handed to its server handler. Before the call, a sync from a slot whose flag 0x40 is still set logs 'Multisync!!!' (server.c:1689). |  |  | `server.c:1693` |
+| 6 | Dispatch by id | next |  | Handler returned | The server has tried the player's command and knows whether it is allowed. |  |  | `server.c:1693` |
+| 7 | Handler returned | automatic | `handler_ret == 0 && type == 0x20 && sub == 0xe` | Sync packet stored, not relayed | A sync report succeeded. It only concerns the server's bookkeeping. | `sent_sender = 0`<br>`sent_others = 0` |  | `server.c:1696` |
+| 8 | Handler returned | automatic | `handler_ret == 0` | Relayed to all clients | The handler accepted the command. | `sent_sender = sender_active`<br>`sent_others = 1`<br>`out_type = type` | `srv_PutConnSCommand` | `server.c:1707` |
+| 9 | Handler returned | automatic |  | Rejected | The handler refused the command, for example because the player lacks the money. | `out_type = 2`<br>`sent_sender = sender_active`<br>`sent_others = 0` | `srv_PutConnSCommand` | `server.c:1730` |
+| 10 | Sync packet stored, not relayed | next | `packets > 1` | Examine packet | More packets from this player are waiting. The server looks at the next one. | `packets--` |  | `server.c:1746` |
+| 11 | Sync packet stored, not relayed | next |  | Idle | This player's queue is empty. The server is done with it for this round. | `packets = 0` |  | `server.c:1749` |
+| 12 | Relayed to all clients | next | `packets > 1` | Examine packet | More packets from this player are waiting. The server looks at the next one. | `packets--` |  | `server.c:1746` |
+| 13 | Relayed to all clients | next |  | Idle | This player's queue is empty. The server is done with it for this round. | `packets = 0` |  | `server.c:1749` |
+| 14 | Rejected | next | `packets > 1` | Examine packet | More packets from this player are waiting. The server looks at the next one. | `packets--` |  | `server.c:1746` |
+| 15 | Rejected | next |  | Idle | This player's queue is empty. The server is done with it for this round. | `packets = 0` |  | `server.c:1749` |
+| 16 | Type 0x6a or above | next | `packets > 1` | Examine packet | More packets from this player are waiting. The server looks at the next one. | `packets--` |  | `server.c:1746` |
+| 17 | Type 0x6a or above | next |  | Idle | This player's queue is empty. The server is done with it for this round. | `packets = 0` |  | `server.c:1749` |
+| 18 | Group handling | next | `packets > 1` | Examine packet | More packets from this player are waiting. The server looks at the next one. | `packets--` |  | `server.c:1746` |
+| 19 | Group handling | next |  | Idle | This player's queue is empty. The server is done with it for this round. | `packets = 0` |  | `server.c:1749` |
 
 ## Events
 
@@ -121,10 +121,10 @@ stateDiagram-v2
 
 ## Notes
 
-- A failed srv_PutConnSCommand makes the function return -1 at once (server.c:1709, 1718, 1735).
-- SERVERDE indexes the per slot queue tables by slot number instead of walking a pointer (server.c:1636-1644). The logic is the same.
+- A failed srv_PutConnSCommand makes the function return -1 at once (server.c:1708, 1717, 1734).
+- SERVERDE indexes the per slot queue tables by slot number instead of walking a pointer (server.c:1635-1643). The logic is the same.
 - The server passes a null result pointer, so handlers never write a status record there. The client that issued the command runs the same command again when it comes back and fills its own status slot.
 - Unlike the client walker, the server does not test fragment chains here.
 - The dispatch table cm_CommandDispatchTable has 106 entries (types 0 to 0x69). The handlers belong to the command slice.
 - held is a local that starts at 0 for every slot and every call, so a group whose end marker has not arrived is examined again on the next call.
-- A failed srv_PutConnSCommand during the broadcast to the other slots also returns -1 (server.c:1717). The model does not show these -1 returns.
+- A failed srv_PutConnSCommand during the broadcast to the other slots also returns -1 (server.c:1716). The model does not show these -1 returns.

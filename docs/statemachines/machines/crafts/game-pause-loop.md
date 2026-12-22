@@ -36,10 +36,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Game running | pause |  | Paused | The player pauses the game. The timer stops and the Pause banner appears. | `timer_paused = 1`<br>`world_hud = 0`<br>`banner = 1` | `d2_ShowStatusBanner` | `lc_location.c:46` |
-| 1 | Paused | frame | `loop_alive` | Paused | The game stays paused and keeps drawing frames. |  | `main_RunFrameLoop` | `lc_location.c:49` |
-| 2 | Paused | frame |  | Game running | The frame loop ended (for example the game is being left). The pause is undone on the way out. | `timer_paused = 0`<br>`world_hud = 1`<br>`banner = 0` | `d2_ShowStatusBanner` | `lc_location.c:55` |
-| 3 | Paused | space |  | Game running | The space bar ends the pause. The banner is cleared and time runs again. | `timer_paused = 0`<br>`world_hud = 1`<br>`banner = 0` | `d2_ShowStatusBanner` | `lc_location.c:50` |
+| 0 | Game running | pause |  | Paused | The player pauses the game. The timer stops and the Pause banner appears. | `timer_paused = 1`<br>`world_hud = 0`<br>`banner = 1` | `d2_ShowStatusBanner` | `lc_location.c:48` |
+| 1 | Paused | frame | `loop_alive` | Paused | The game stays paused and keeps drawing frames. |  | `main_RunFrameLoop` | `lc_location.c:51` |
+| 2 | Paused | frame |  | Game running | The frame loop ended (for example the game is being left). The pause is undone on the way out. | `timer_paused = 0`<br>`world_hud = 1`<br>`banner = 0` | `d2_ShowStatusBanner` | `lc_location.c:57` |
+| 3 | Paused | space |  | Game running | The space bar ends the pause. The banner is cleared and time runs again. | `timer_paused = 0`<br>`world_hud = 1`<br>`banner = 0` | `d2_ShowStatusBanner` | `lc_location.c:52` |
 
 ## Events
 

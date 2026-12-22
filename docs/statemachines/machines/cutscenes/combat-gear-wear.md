@@ -41,16 +41,16 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not fought | attack |  | Fought | Every attack order marks the fighter as having fought. |  | `cm_RequestChangeBits` | `0x004d8c56` |
 | 1 | Fought | attack |  | Fought | The combat task step sets the same bit again for its attacks (three call sites, 0x004d93bc, 0x004d95d5, 0x004d9696). |  | `cm_RequestChangeBits` | `0x004d93bc` |
-| 2 | Not fought | combat-end |  | Not fought | A fighter who did not attack keeps his gear and his wear counter. | returns `0` |  | `gm_CheckCombatGearWear.c:39` |
-| 3 | Fought | combat-end | `roll < wear` | Fought | The gear breaks: every weapon item is removed from the inventory and the counter is reset. A player owner gets message 0x1bca naming the broken weapon. The fought bit stays set. | `wear = 0`<br>returns `1` | `gm_RemoveSpecialTableItems` `cm_RequestChangeAttribute` `gm_GetEquippedCombatGear` `io_FormatTextBuffer` `he_PostEntityMessage` | `gm_CheckCombatGearWear.c:43` |
-| 4 | Fought | combat-end | `roll >= wear` | Not fought | The gear holds but wears a little more, and the fighter is marked as not having fought. | `wear = wear + 1`<br>returns `0` | `cm_RequestChangeAttribute` `cm_RequestChangeBits` | `gm_CheckCombatGearWear.c:73` |
+| 2 | Not fought | combat-end |  | Not fought | A fighter who did not attack keeps his gear and his wear counter. | returns `0` |  | `gm_CheckCombatGearWear.c:40` |
+| 3 | Fought | combat-end | `roll < wear` | Fought | The gear breaks: every weapon item is removed from the inventory and the counter is reset. A player owner gets message 0x1bca naming the broken weapon. The fought bit stays set. | `wear = 0`<br>returns `1` | `gm_RemoveSpecialTableItems` `cm_RequestChangeAttribute` `gm_GetEquippedCombatGear` `io_FormatTextBuffer` `he_PostEntityMessage` | `gm_CheckCombatGearWear.c:44` |
+| 4 | Fought | combat-end | `roll >= wear` | Not fought | The gear holds but wears a little more, and the fighter is marked as not having fought. | `wear = wear + 1`<br>returns `0` | `cm_RequestChangeAttribute` `cm_RequestChangeBits` | `gm_CheckCombatGearWear.c:74` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
 | `attack` | Fighter attacks | cut_ExecuteCombatAttack or the combat task step in gm_UpdateTaskProgress issues an attack for the fighter. |
-| `combat-end` | gm_CheckCombatGearWear(fighter) | Run when a combat ends. After a shown fight d2_ShowCombatEndCutscene checks both teams (+0x80, then +0xc0), but only on the machine that owns the cutscene (0x004d6203, calls 0x004d6231 and 0x004d625f). After an auto-resolved fight cut_RunCombatCutscene checks party two and then looks up party two's fighter again for each used slot of party one, so party one's gear is not checked there (cut_RunCombatCutscene.c:237-246). |
+| `combat-end` | gm_CheckCombatGearWear(fighter) | Run when a combat ends. After a shown fight d2_ShowCombatEndCutscene checks both teams (+0x80, then +0xc0), but only on the machine that owns the cutscene (0x004d6203, calls 0x004d6231 and 0x004d625f). After an auto-resolved fight cut_RunCombatCutscene checks party two and then looks up party two's fighter again for each used slot of party one, so party one's gear is not checked there (cut_RunCombatCutscene.c:236-245). |
 
 ## Variables
 

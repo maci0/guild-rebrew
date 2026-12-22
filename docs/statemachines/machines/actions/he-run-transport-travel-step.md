@@ -82,7 +82,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunTransport` | native disassembly | NEAR_MATCHING | GOLDTL `0x0055ea30` | [`he_RunTransport.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunTransport.c) |
+| `he_RunTransport` | native disassembly | RELOC | GOLDTL `0x0055ea30` | [`he_RunTransport.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunTransport.c) |
 
 ## Sub-machines
 
@@ -93,4 +93,4 @@ stateDiagram-v2
 
 ## Notes
 
-- +0xc8 is written by the create handler he_AllocTransport.c:159-172 (RELOC, GOLDTL 0x0055d0d0) and by no stepper (he_StepTransportCart, he_StepTransportCarrier, he_TransportStadtStadt, he_StepTransportEntry and he_RunTransport have no write to it). The value depends on whether the start and the goal pass gm_CheckEntityType (building prototype category 0xb, 0xc, 0xd, 0x10, 0x1c, 0x1d or 0x1f): only the start 2, only the goal 1, neither 3, both 4; with both and start == goal the record is freed with "he_AllocTransport(): Start and goal are the same!". Type 0 and 5 never occur, so the invalid branch is not reachable from a created record.
+- +0xc8 is written by the create handler he_AllocTransport.c:160-173 (RELOC, GOLDTL 0x0055d0d0) and by no stepper (he_StepTransportCart, he_StepTransportCarrier, he_TransportStadtStadt, he_StepTransportEntry and he_RunTransport have no write to it). The value depends on whether the start and the goal pass gm_CheckEntityType (building prototype category 0xb, 0xc, 0xd, 0x10, 0x1c, 0x1d or 0x1f): only the start 2, only the goal 1, neither 3, both 4; with both and start == goal the record is freed with "he_AllocTransport(): Start and goal are the same!". Type 0 and 5 never occur, so the invalid branch is not reachable from a created record.

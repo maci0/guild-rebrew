@@ -62,20 +62,20 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | check |  | Resolve target | An attribute change inside a group is tested in advance. | `i = 0` | `cm_ResolveSpecialEntityId` `gm_ResolveEntityById` | `cm_ValidateAttributeDelta.c:22` |
-| 1 | Resolve target | automatic | `!found` | Rejected: unknown id | The person, building or object to change does not exist, so the group is refused. | `ret = 1` |  | `cm_ValidateAttributeDelta.c:24` |
-| 2 | Resolve target | automatic |  | Next descriptor | The target exists. Inspect the listed fields. |  |  | `cm_ValidateAttributeDelta.c:35` |
-| 3 | Next descriptor | automatic | `i >= count` | Accepted, returns 0 | No listed field is forbidden. | `ret = 0` |  | `cm_ValidateAttributeDelta.c:75` |
-| 4 | Next descriptor | automatic | `is_spieler && field == 1` | Rejected: would change the entity id | The change would rewrite a person's id, which would corrupt every reference to that person. | `ret = 1` |  | `cm_ValidateAttributeDelta.c:43` |
-| 5 | Next descriptor | automatic | `is_spieler && field == 2 && !partner_exists` | Rejected: partner does not exist | The change would marry the person to somebody who does not exist. | `ret = 1` | `gm_LookupEntityRecordById` | `cm_ValidateAttributeDelta.c:50` |
-| 6 | Next descriptor | automatic | `is_spieler && field == 2 && !partner_free` | Rejected: partner already married | The change would marry the person to somebody who already has a spouse. | `ret = 1` | `gm_LookupEntityRecordById` | `cm_ValidateAttributeDelta.c:53` |
-| 7 | Next descriptor | automatic |  | Descriptor accepted | This field may be changed freely; nothing special hangs on it. |  |  | `cm_ValidateAttributeDelta.c:57` |
-| 8 | Descriptor accepted | next |  | Next descriptor | The field passed. The check moves on to the next field of the list. | `i++` |  | `cm_ValidateAttributeDelta.c:36` |
-| 9 | Rejected: unknown id | return |  | Idle | The verdict goes back to the group check. |  |  | `cm_ValidateAttributeDelta.c:24` |
-| 10 | Rejected: would change the entity id | return |  | Idle | The verdict goes back to the group check. |  |  | `cm_ValidateAttributeDelta.c:43` |
-| 11 | Rejected: partner does not exist | return |  | Idle | The verdict goes back to the group check. |  |  | `cm_ValidateAttributeDelta.c:50` |
-| 12 | Rejected: partner already married | return |  | Idle | The verdict goes back to the group check. |  |  | `cm_ValidateAttributeDelta.c:53` |
-| 13 | Accepted, returns 0 | return |  | Idle | The verdict goes back to the group check. |  |  | `cm_ValidateAttributeDelta.c:75` |
+| 0 | Idle | check |  | Resolve target | An attribute change inside a group is tested in advance. | `i = 0` | `cm_ResolveSpecialEntityId` `gm_ResolveEntityById` | `cm_ValidateAttributeDelta.c:23` |
+| 1 | Resolve target | automatic | `!found` | Rejected: unknown id | The person, building or object to change does not exist, so the group is refused. | `ret = 1` |  | `cm_ValidateAttributeDelta.c:25` |
+| 2 | Resolve target | automatic |  | Next descriptor | The target exists. Inspect the listed fields. |  |  | `cm_ValidateAttributeDelta.c:36` |
+| 3 | Next descriptor | automatic | `i >= count` | Accepted, returns 0 | No listed field is forbidden. | `ret = 0` |  | `cm_ValidateAttributeDelta.c:76` |
+| 4 | Next descriptor | automatic | `is_spieler && field == 1` | Rejected: would change the entity id | The change would rewrite a person's id, which would corrupt every reference to that person. | `ret = 1` |  | `cm_ValidateAttributeDelta.c:44` |
+| 5 | Next descriptor | automatic | `is_spieler && field == 2 && !partner_exists` | Rejected: partner does not exist | The change would marry the person to somebody who does not exist. | `ret = 1` | `gm_LookupEntityRecordById` | `cm_ValidateAttributeDelta.c:51` |
+| 6 | Next descriptor | automatic | `is_spieler && field == 2 && !partner_free` | Rejected: partner already married | The change would marry the person to somebody who already has a spouse. | `ret = 1` | `gm_LookupEntityRecordById` | `cm_ValidateAttributeDelta.c:54` |
+| 7 | Next descriptor | automatic |  | Descriptor accepted | This field may be changed freely; nothing special hangs on it. |  |  | `cm_ValidateAttributeDelta.c:58` |
+| 8 | Descriptor accepted | next |  | Next descriptor | The field passed. The check moves on to the next field of the list. | `i++` |  | `cm_ValidateAttributeDelta.c:37` |
+| 9 | Rejected: unknown id | return |  | Idle | The verdict goes back to the group check. |  |  | `cm_ValidateAttributeDelta.c:25` |
+| 10 | Rejected: would change the entity id | return |  | Idle | The verdict goes back to the group check. |  |  | `cm_ValidateAttributeDelta.c:44` |
+| 11 | Rejected: partner does not exist | return |  | Idle | The verdict goes back to the group check. |  |  | `cm_ValidateAttributeDelta.c:51` |
+| 12 | Rejected: partner already married | return |  | Idle | The verdict goes back to the group check. |  |  | `cm_ValidateAttributeDelta.c:54` |
+| 13 | Accepted, returns 0 | return |  | Idle | The verdict goes back to the group check. |  |  | `cm_ValidateAttributeDelta.c:76` |
 
 ## Events
 
@@ -107,5 +107,5 @@ stateDiagram-v2
 
 ## Notes
 
-- Server twin cm_ChkChangeAttribute: command.c:2592-2691, same tests with log lines at 0x243d, 0x2479, 0x249b and 0x24a5.
+- Server twin cm_ChkChangeAttribute: command.c:2591-2690, same tests with log lines at 0x243d, 0x2479, 0x249b and 0x24a5.
 - The check only runs for members of a 5..6 group. A lone command 0x16 goes straight to the handler.

@@ -54,9 +54,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | notify | `!both_found` | Birth cancelled | Parent or child is missing. | `ret = 0` |  | `cut_birth_death_events.c:59` |
-| 1 | Idle | notify | `both_found && !spouse_ok` | Birth cancelled | The parent has no spouse or the spouse has kind 0xf, so the child is removed with cm_RequestKillSpieler. | `ret = 0` | `cm_RequestKillSpieler` | `cut_birth_death_events.c:63` |
-| 2 | Idle | notify | `both_found && spouse_ok` | Birth accepted | The birth stands; parents of kind 6 or 7 are sent message 0x11c1. | `ret = 1` | `io_FormatTextBuffer` `he_SendCmdMessage` | `cut_birth_death_events.c:66` |
+| 0 | Idle | notify | `!both_found` | Birth cancelled | Parent or child is missing. | `ret = 0` |  | `cut_birth_death_events.c:58` |
+| 1 | Idle | notify | `both_found && !spouse_ok` | Birth cancelled | The parent has no spouse or the spouse has kind 0xf, so the child is removed with cm_RequestKillSpieler. | `ret = 0` | `cm_RequestKillSpieler` | `cut_birth_death_events.c:62` |
+| 2 | Idle | notify | `both_found && spouse_ok` | Birth accepted | The birth stands; parents of kind 6 or 7 are sent message 0x11c1. | `ret = 1` | `io_FormatTextBuffer` `he_SendCmdMessage` | `cut_birth_death_events.c:65` |
 | 3 | Idle | play | `!both_found` | Idle | Parent or child is missing, so no cutscene is played. |  |  | `cut_birth_death_events.c:90` |
 | 4 | Birth accepted | play | `!both_found` | Idle | Parent or child disappeared before the cutscene. |  |  | `cut_birth_death_events.c:90` |
 | 5 | Idle | play | `both_found` | Birth scene | The child's kind byte is set to 8, the event loop flags become 0x702c6, the overlay is suppressed and the scene starts. |  | `cm_RequestChangeAttribute` `sb_LoadLocalizedSampleBankIfAllowed` `msx_StartMusicIfAllowed` `cut_StartSceneCutscene` `cut_PlayEventScript` | `cut_birth_death_events.c:96` |
@@ -95,7 +95,7 @@ stateDiagram-v2
 
 ## Notes
 
-- cut_CheckDeathCutscene returns 1 when gm_GetEntityHealth of the event's first entity is 0 or less, else 0 (cut_birth_death_events.c:173). It has no state of its own.
+- cut_CheckDeathCutscene returns 1 when gm_GetEntityHealth of the event's first entity is 0 or less, else 0 (cut_birth_death_events.c:174). It has no state of its own.
 - The waits in the scene part pass no callback, so a right click only makes them return 1; the code then skips to the naming form instead of tearing down.
 - The name edit field gets limit argument 15 through d2_SetBildArgument, matching the 16 byte buffer.
 - When the frame loop ends or he_Event0x85Enabled is set before a name was confirmed, the name buffer holds an empty string if an empty name was tried before, otherwise uninitialised stack bytes, and that buffer is sent as the child's name (cut_birth_death_events.c:142-154).

@@ -44,15 +44,15 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Record filled, action_state 0 | create | `hold` | 0 Untouched (hold flag) | The record is flagged as on hold, so this side skips the whole setup. |  |  | `he_StartAction0x90.c:41` |
-| 1 | Record filled, action_state 0 | create | `other_exists` | -1 Cancel requested | Only one action of this kind may run per building; the newcomer is cancelled. | `requested_state = -1` | `he_StartHandlungSearch` `he_fn_Handlung` `cm_SendSetHE` | `he_StartAction0x90.c:45` |
-| 2 | Record filled, action_state 0 | create |  | 0 Requested | The cast goes ahead: the companion action that he_UpdateNecromancerFog runs is spawned and the caster pays action points. The exact spell name is not confirmed. The request sent with cm_SendCopyEntityData has kind 0x91 (the action run by he_UpdateNecromancerFog), code 0xa, this action's serial and f_b0. | `requested_state = 0` | `he_StartHandlungSearch` `he_fn_Handlung` `cm_SendCopyEntityData` `gm_ModifyHealth` `gm_AddTime` `cm_SendSetHE` | `he_StartAction0x90.c:51` |
+| 0 | Record filled, action_state 0 | create | `hold` | 0 Untouched (hold flag) | The record is flagged as on hold, so this side skips the whole setup. |  |  | `he_StartAction0x90.c:42` |
+| 1 | Record filled, action_state 0 | create | `other_exists` | -1 Cancel requested | Only one action of this kind may run per building; the newcomer is cancelled. | `requested_state = -1` | `he_StartHandlungSearch` `he_fn_Handlung` `cm_SendSetHE` | `he_StartAction0x90.c:46` |
+| 2 | Record filled, action_state 0 | create |  | 0 Requested | The cast goes ahead: the companion action that he_UpdateNecromancerFog runs is spawned and the caster pays action points. The exact spell name is not confirmed. The request sent with cm_SendCopyEntityData has kind 0x91 (the action run by he_UpdateNecromancerFog), code 0xa, this action's serial and f_b0. | `requested_state = 0` | `he_StartHandlungSearch` `he_fn_Handlung` `cm_SendCopyEntityData` `gm_ModifyHealth` `gm_AddTime` `cm_SendSetHE` | `he_StartAction0x90.c:52` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `create` | create handler call | he_CreateEventFromRequest calls the kind's create handler once, right after it fills the new record (he_CreateEventFromRequest.c:118). |
+| `create` | create handler call | he_CreateEventFromRequest calls the kind's create handler once, right after it fills the new record (he_CreateEventFromRequest.c:114). |
 
 ## Variables
 

@@ -42,14 +42,14 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No clip in +0x70 | call | `first_call && attach_ok` | Clip in +0x70 | First call of the action: the motion that belongs to the action kind is attached and starts to play. | `ret = stage` | `ch_AttachMotion` | `ch_FinishAnimation.c:26` |
-| 1 | No clip in +0x70 | call | `first_call` | No clip in +0x70 | First call of the action, but the motion could not be attached. The caller is told to keep waiting. | `ret = stage` | `ch_AttachMotion` | `ch_FinishAnimation.c:28` |
-| 2 | No clip in +0x70 | call |  | No clip in +0x70 | Nothing plays any more, so the caller is told that the animation is finished. | `ret = -1` |  | `ch_FinishAnimation.c:32` |
-| 3 | Clip in +0x70 | call | `ended && anim_event` | No clip in +0x70 | The clip ended during an animation event. The character keeps its end position and the clip stays for the event handler to remove. | `ret = -1` | `d3_ApplyAnimDelta` | `ch_FinishAnimation.c:41` |
-| 4 | Clip in +0x70 | call | `ended` | No clip in +0x70 | The clip ended. The character keeps its end position and the clip is removed. | `ret = -1` | `d3_ApplyAnimDelta` `d3_RemoveObjectAnimation` | `ch_FinishAnimation.c:48` |
-| 5 | Clip in +0x70 | call | `cancel && anim_event` | No clip in +0x70 | The action was cancelled during an animation event, so the animation counts as finished. | `ret = -1` | `d3_ApplyAnimDelta` | `ch_FinishAnimation.c:60` |
-| 6 | Clip in +0x70 | call | `cancel` | No clip in +0x70 | The action was cancelled, so the clip is removed and the animation counts as finished. | `ret = -1` | `d3_ApplyAnimDelta` `d3_RemoveObjectAnimation` | `ch_FinishAnimation.c:68` |
-| 7 | Clip in +0x70 | call |  | Clip in +0x70 | The clip is still playing and the caller gets the current stage. | `ret = stage` |  | `ch_FinishAnimation.c:74` |
+| 0 | No clip in +0x70 | call | `first_call && attach_ok` | Clip in +0x70 | First call of the action: the motion that belongs to the action kind is attached and starts to play. | `ret = stage` | `ch_AttachMotion` | `ch_FinishAnimation.c:27` |
+| 1 | No clip in +0x70 | call | `first_call` | No clip in +0x70 | First call of the action, but the motion could not be attached. The caller is told to keep waiting. | `ret = stage` | `ch_AttachMotion` | `ch_FinishAnimation.c:29` |
+| 2 | No clip in +0x70 | call |  | No clip in +0x70 | Nothing plays any more, so the caller is told that the animation is finished. | `ret = -1` |  | `ch_FinishAnimation.c:33` |
+| 3 | Clip in +0x70 | call | `ended && anim_event` | No clip in +0x70 | The clip ended during an animation event. The character keeps its end position and the clip stays for the event handler to remove. | `ret = -1` | `d3_ApplyAnimDelta` | `ch_FinishAnimation.c:42` |
+| 4 | Clip in +0x70 | call | `ended` | No clip in +0x70 | The clip ended. The character keeps its end position and the clip is removed. | `ret = -1` | `d3_ApplyAnimDelta` `d3_RemoveObjectAnimation` | `ch_FinishAnimation.c:49` |
+| 5 | Clip in +0x70 | call | `cancel && anim_event` | No clip in +0x70 | The action was cancelled during an animation event, so the animation counts as finished. | `ret = -1` | `d3_ApplyAnimDelta` | `ch_FinishAnimation.c:61` |
+| 6 | Clip in +0x70 | call | `cancel` | No clip in +0x70 | The action was cancelled, so the clip is removed and the animation counts as finished. | `ret = -1` | `d3_ApplyAnimDelta` `d3_RemoveObjectAnimation` | `ch_FinishAnimation.c:69` |
+| 7 | Clip in +0x70 | call |  | Clip in +0x70 | The clip is still playing and the caller gets the current stage. | `ret = stage` |  | `ch_FinishAnimation.c:75` |
 
 ## Events
 

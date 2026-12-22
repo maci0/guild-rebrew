@@ -47,11 +47,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | bind | `kind == 2 && category != 10 && hidden && !ent_flag` | Bound building (scene_kind 3) | A building model that was loaded hidden, and whose building flag bit 0 is clear, is made visible with its subtree and becomes a clickable building. | `scene_kind = 3` | `d3_SetSubtreeVisible` `d3_ResolveSceneObjectProtoId` | `d3_BindEntitySceneObject.c:25` |
-| 1 | any state | bind | `kind == 2 && category != 10` | Bound building (scene_kind 3) | The model becomes a clickable building named after its building prototype. Its visibility is left as loaded. | `scene_kind = 3` | `d3_ResolveSceneObjectProtoId` | `d3_BindEntitySceneObject.c:22` |
-| 2 | any state | bind | `kind == 2` | Bound category 10 building (scene_kind 0) | Category 10 buildings are scenery: they are shown but can never be clicked, so the pick mask is cleared. | `scene_kind = 0` | `d3_ResolveSceneObjectProtoId` | `d3_BindEntitySceneObject.c:28` |
-| 3 | any state | bind | `kind == 1` | Bound Objekt (scene_kind 4) | The model becomes a clickable item (Objekt) named after its item prototype. | `scene_kind = 4` | `d3_ResolveSceneObjectProtoId` | `d3_BindEntitySceneObject.c:34` |
-| 4 | any state | bind |  | Linked without kind change | Any other kind only records which game entity the model belongs to. |  | `d3_ResolveSceneObjectProtoId` | `d3_BindEntitySceneObject.c:37` |
+| 0 | any state | bind | `kind == 2 && category != 10 && hidden && !ent_flag` | Bound building (scene_kind 3) | A building model that was loaded hidden, and whose building flag bit 0 is clear, is made visible with its subtree and becomes a clickable building. | `scene_kind = 3` | `d3_SetSubtreeVisible` `d3_ResolveSceneObjectProtoId` | `d3_BindEntitySceneObject.c:31` |
+| 1 | any state | bind | `kind == 2 && category != 10` | Bound building (scene_kind 3) | The model becomes a clickable building named after its building prototype. Its visibility is left as loaded. | `scene_kind = 3` | `d3_ResolveSceneObjectProtoId` | `d3_BindEntitySceneObject.c:28` |
+| 2 | any state | bind | `kind == 2` | Bound category 10 building (scene_kind 0) | Category 10 buildings are scenery: they are shown but can never be clicked, so the pick mask is cleared. | `scene_kind = 0` | `d3_ResolveSceneObjectProtoId` | `d3_BindEntitySceneObject.c:34` |
+| 3 | any state | bind | `kind == 1` | Bound Objekt (scene_kind 4) | The model becomes a clickable item (Objekt) named after its item prototype. | `scene_kind = 4` | `d3_ResolveSceneObjectProtoId` | `d3_BindEntitySceneObject.c:40` |
+| 4 | any state | bind |  | Linked without kind change | Any other kind only records which game entity the model belongs to. |  | `d3_ResolveSceneObjectProtoId` | `d3_BindEntitySceneObject.c:43` |
 
 ## Events
 

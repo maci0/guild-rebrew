@@ -55,17 +55,17 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not evaluated | start |  | Not kind 3, home set, empty request? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartWohnsitzUpgraden.c:22` |
-| 1 | Rejected (returns 0) | start |  | Not kind 3, home set, empty request? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartWohnsitzUpgraden.c:22` |
-| 2 | Selected (returns sub-method id) | start |  | Not kind 3, home set, empty request? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartWohnsitzUpgraden.c:22` |
-| 3 | Not kind 3, home set, empty request? | automatic | `kind3 \|\| !has_home \|\| out1_type != 0` | Rejected (returns 0) | The actor is of kind 3, has no residence, or the caller preset a request, so the method is refused. | returns `0` |  | `ai_StartWohnsitzUpgraden.c:29` |
-| 4 | Not kind 3, home set, empty request? | automatic |  | Missing upgrade found? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartWohnsitzUpgraden.c:29` |
-| 5 | Missing upgrade found? | automatic | `!upgrade_found` | Rejected (returns 0) | The residence lacks nothing the search looks for, so there is nothing to buy. | returns `0` | `ai_FindMissingBuildingUpgrade` | `ai_StartWohnsitzUpgraden.c:31` |
-| 6 | Missing upgrade found? | automatic |  | Build request | Something is missing. A purchase request for it is built. |  | `ai_FindMissingBuildingUpgrade` | `ai_StartWohnsitzUpgraden.c:32` |
-| 7 | Build request | automatic | `container != -1` | Delegate purchase | The item belongs into a known container (room) of the residence, so the request names that container. | `target_type = 1` |  | `ai_StartWohnsitzUpgraden.c:36` |
-| 8 | Build request | automatic |  | Delegate purchase | The missing item has no container (-1), so the request names the home building itself (record type 4). | `target_type = 4` |  | `ai_StartWohnsitzUpgraden.c:40` |
-| 9 | Delegate purchase | automatic | `sub_ret != 0` | Selected (returns sub-method id) | The missing piece for the residence will be bought by the method that answered the request. The order records are out1 = b and out2 = a. | `ret = sub_ret` | `ai_SelectBestMethod` | `ai_StartWohnsitzUpgraden.c:45` |
-| 10 | Delegate purchase | automatic |  | Rejected (returns 0) | No method can provide the prerequisite right now, so the plan is dropped for this turn. | returns `0` | `ai_SelectBestMethod` | `ai_StartWohnsitzUpgraden.c:52` |
+| 0 | Not evaluated | start |  | Not kind 3, home set, empty request? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartWohnsitzUpgraden.c:24` |
+| 1 | Rejected (returns 0) | start |  | Not kind 3, home set, empty request? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartWohnsitzUpgraden.c:24` |
+| 2 | Selected (returns sub-method id) | start |  | Not kind 3, home set, empty request? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartWohnsitzUpgraden.c:24` |
+| 3 | Not kind 3, home set, empty request? | automatic | `kind3 \|\| !has_home \|\| out1_type != 0` | Rejected (returns 0) | The actor is of kind 3, has no residence, or the caller preset a request, so the method is refused. | returns `0` |  | `ai_StartWohnsitzUpgraden.c:31` |
+| 4 | Not kind 3, home set, empty request? | automatic |  | Missing upgrade found? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartWohnsitzUpgraden.c:31` |
+| 5 | Missing upgrade found? | automatic | `!upgrade_found` | Rejected (returns 0) | The residence lacks nothing the search looks for, so there is nothing to buy. | returns `0` | `ai_FindMissingBuildingUpgrade` | `ai_StartWohnsitzUpgraden.c:33` |
+| 6 | Missing upgrade found? | automatic |  | Build request | Something is missing. A purchase request for it is built. |  | `ai_FindMissingBuildingUpgrade` | `ai_StartWohnsitzUpgraden.c:34` |
+| 7 | Build request | automatic | `container != -1` | Delegate purchase | The item belongs into a known container (room) of the residence, so the request names that container. | `target_type = 1` |  | `ai_StartWohnsitzUpgraden.c:38` |
+| 8 | Build request | automatic |  | Delegate purchase | The missing item has no container (-1), so the request names the home building itself (record type 4). | `target_type = 4` |  | `ai_StartWohnsitzUpgraden.c:42` |
+| 9 | Delegate purchase | automatic | `sub_ret != 0` | Selected (returns sub-method id) | The missing piece for the residence will be bought by the method that answered the request. The order records are out1 = b and out2 = a. | `ret = sub_ret` | `ai_SelectBestMethod` | `ai_StartWohnsitzUpgraden.c:47` |
+| 10 | Delegate purchase | automatic |  | Rejected (returns 0) | No method can provide the prerequisite right now, so the plan is dropped for this turn. | returns `0` | `ai_SelectBestMethod` | `ai_StartWohnsitzUpgraden.c:54` |
 
 ## Events
 

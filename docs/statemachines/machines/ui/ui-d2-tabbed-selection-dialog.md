@@ -56,19 +56,19 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Dialog closed | open |  | 3 Rebuild all tabs | The tab group is cleared, all eight tabs are counted, the first tab with rows is chosen if the wanted one is empty, and the tab buttons are laid out. | `result = 0` | `d2_ClearTabGroups` `d2_LoadForm` `d2_AddWindowTextButton` | `d2_ShowTabbedSelectionDialog.c:96` |
-| 1 | 3 Rebuild all tabs | automatic |  | 0 Idle | All tabs are recounted and the active list is redrawn. It scrolls to the top only when its row count changed. |  | `d2_SetElementEnabled` `d2_UpdateMatchAttitudeBars` `d2_ClearAndScrollSubform` | `d2_ShowTabbedSelectionDialog.c:145` |
-| 2 | 1 Switch tab | automatic |  | 0 Idle | A tab with rows becomes active and its rows are drawn from the top. A tab that turned out empty is disabled instead. |  | `d2_SetElementEnabled` | `d2_ShowTabbedSelectionDialog.c:193` |
-| 3 | 2 Row picked | automatic |  | 0 Idle | The refresh timer is set to 0, which makes the next idle frame rebuild the lists. |  |  | `d2_ShowTabbedSelectionDialog.c:222` |
-| 4 | 4 Update favour bars | automatic |  | 0 Idle | The bars show the favour between the reference person and each row. |  | `d2_UpdateMatchAttitudeBars` | `d2_ShowTabbedSelectionDialog.c:219` |
-| 5 | 0 Idle | tab-click |  | 1 Switch tab | The player wants another tab. |  |  | `d2_ShowTabbedSelectionDialog.c:262` |
-| 6 | 0 Idle | row-click | `!has_callback` | Dialog closed | No callback was given: the picked entity is the result and the dialog closes. | `result = 1` | `d2_DestroyForm` | `d2_ShowTabbedSelectionDialog.c:272` |
-| 7 | 0 Idle | row-click | `has_callback` | 2 Row picked | The dialog hides while the caller's callback handles the picked entity, then shows again and stays open. | `result = callback_ok` | `d2_SetFormVisibility` | `d2_ShowTabbedSelectionDialog.c:277` |
-| 8 | 0 Idle | right-hold-row | `row_valid` | 4 Update favour bars | The held row's person becomes the reference, so the bars show how everybody stands toward that person. |  |  | `d2_ShowTabbedSelectionDialog.c:238` |
-| 9 | 0 Idle | right-hold-row | `!row_valid` | 0 Idle | No live entity is under the cursor: the reference pointer is cleared to 0 and the bars are not redrawn. While the button stays down the frames go to the normal click handling; the release then restores the local player as reference. |  |  | `d2_ShowTabbedSelectionDialog.c:233` |
-| 10 | 0 Idle | right-release |  | 4 Update favour bars | The reference returns to the local player and the bars are recomputed. |  |  | `d2_ShowTabbedSelectionDialog.c:251` |
-| 11 | 0 Idle | refresh-due |  | 3 Rebuild all tabs | Time for the periodic rebuild. The next one is due 0xd8 ticks later. |  |  | `d2_ShowTabbedSelectionDialog.c:289` |
-| 12 | any state | right-click |  | Dialog closed | The dialog closes without a pick. | `result = 0` | `d2_DestroyForm` | `d2_ShowTabbedSelectionDialog.c:227` |
+| 0 | Dialog closed | open |  | 3 Rebuild all tabs | The tab group is cleared, all eight tabs are counted, the first tab with rows is chosen if the wanted one is empty, and the tab buttons are laid out. | `result = 0` | `d2_ClearTabGroups` `d2_LoadForm` `d2_AddWindowTextButton` | `d2_ShowTabbedSelectionDialog.c:94` |
+| 1 | 3 Rebuild all tabs | automatic |  | 0 Idle | All tabs are recounted and the active list is redrawn. It scrolls to the top only when its row count changed. |  | `d2_SetElementEnabled` `d2_UpdateMatchAttitudeBars` `d2_ClearAndScrollSubform` | `d2_ShowTabbedSelectionDialog.c:143` |
+| 2 | 1 Switch tab | automatic |  | 0 Idle | A tab with rows becomes active and its rows are drawn from the top. A tab that turned out empty is disabled instead. |  | `d2_SetElementEnabled` | `d2_ShowTabbedSelectionDialog.c:191` |
+| 3 | 2 Row picked | automatic |  | 0 Idle | The refresh timer is set to 0, which makes the next idle frame rebuild the lists. |  |  | `d2_ShowTabbedSelectionDialog.c:220` |
+| 4 | 4 Update favour bars | automatic |  | 0 Idle | The bars show the favour between the reference person and each row. |  | `d2_UpdateMatchAttitudeBars` | `d2_ShowTabbedSelectionDialog.c:217` |
+| 5 | 0 Idle | tab-click |  | 1 Switch tab | The player wants another tab. |  |  | `d2_ShowTabbedSelectionDialog.c:260` |
+| 6 | 0 Idle | row-click | `!has_callback` | Dialog closed | No callback was given: the picked entity is the result and the dialog closes. | `result = 1` | `d2_DestroyForm` | `d2_ShowTabbedSelectionDialog.c:270` |
+| 7 | 0 Idle | row-click | `has_callback` | 2 Row picked | The dialog hides while the caller's callback handles the picked entity, then shows again and stays open. | `result = callback_ok` | `d2_SetFormVisibility` | `d2_ShowTabbedSelectionDialog.c:275` |
+| 8 | 0 Idle | right-hold-row | `row_valid` | 4 Update favour bars | The held row's person becomes the reference, so the bars show how everybody stands toward that person. |  |  | `d2_ShowTabbedSelectionDialog.c:236` |
+| 9 | 0 Idle | right-hold-row | `!row_valid` | 0 Idle | No live entity is under the cursor: the reference pointer is cleared to 0 and the bars are not redrawn. While the button stays down the frames go to the normal click handling; the release then restores the local player as reference. |  |  | `d2_ShowTabbedSelectionDialog.c:231` |
+| 10 | 0 Idle | right-release |  | 4 Update favour bars | The reference returns to the local player and the bars are recomputed. |  |  | `d2_ShowTabbedSelectionDialog.c:249` |
+| 11 | 0 Idle | refresh-due |  | 3 Rebuild all tabs | Time for the periodic rebuild. The next one is due 0xd8 ticks later. |  |  | `d2_ShowTabbedSelectionDialog.c:287` |
+| 12 | any state | right-click |  | Dialog closed | The dialog closes without a pick. | `result = 0` | `d2_DestroyForm` | `d2_ShowTabbedSelectionDialog.c:225` |
 
 ## Events
 

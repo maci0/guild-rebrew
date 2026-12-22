@@ -42,7 +42,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Created | init |  | Waiting for next batch | The action is stamped with the current game time, its due fields +0x56 and +0x58 are set to 0x16 and 0x1e, and the cursor and +0xb0 start at 0. | `cursor = 0` |  | `he_InitSimulateWirtshaus.c:9` |
+| 0 | Created | init |  | Waiting for next batch | The action is stamped with the current game time, its due fields +0x56 and +0x58 are set to 0x16 and 0x1e, and the cursor and +0xb0 start at 0. | `cursor = 0` |  | `he_InitSimulateWirtshaus.c:10` |
 | 1 | Waiting for next batch | step | `action_state == -2` | Freed | The action was cancelled by clearing the entity's actions; the record is released. |  | `he_FreeAction` | `0x0055551f` |
 | 2 | Waiting for next batch | step | `action_state != 0` | Waiting for next batch | The action is in some other state; it only collects the taverns and returns without visits or rescheduling. |  | `gm_StartFilteredEntitySearch` `gm_QueryEntities` | `0x005555ec` |
 | 3 | Waiting for next batch | step | `cursor + 0x180 < 0x300` | Waiting for next batch | The next 0x180 people may visit their tavern, and the action is due again in 15 minutes. | `cursor = cursor + 0x180`<br>`day_wrap = 0` | `gm_StartFilteredEntitySearch` `gm_QueryEntities` `gm_FindMatchingSimEntry` `gm_GetSeasonPrice` `gm_AccumulateTyped2` `cm_SendSellObjekt` `cm_RequestTransferCurrencyNoKill` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldValue` `cm_RequestChangeAttribute` `gm_AddTime` | `0x005559e5` |

@@ -59,18 +59,18 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | request |  | Read mode | A new query or use request arrives for this privilege. | `tooltip = 0`<br>`executed = 0` |  | `gm_HandleAbbittePrivilege.c:12` |
-| 1 | Read mode | automatic | `mode == 3 \|\| mode == 1` | Own office path | Query or use in the person's own right. The local player gets the menu tooltip text before any check. | `tooltip = is_local` |  | `gm_HandleAbbittePrivilege.c:13` |
-| 2 | Read mode | automatic | `mode == 4 \|\| mode == 2` | Proxy path | Query or use through the office of the blackmailed person. |  |  | `gm_HandleAbbittePrivilege.c:28` |
-| 3 | Read mode | automatic |  | 1 Not available | An unknown mode is answered as not available. | `ret = 1` |  | `gm_HandleAbbittePrivilege.c:44` |
-| 4 | Own office path | automatic | `!eligible` | 1 Not available | The person does not hold the office this privilege belongs to. | `ret = 1` |  | `gm_HandleAbbittePrivilege.c:17` |
-| 5 | Own office path | automatic | `used` | 9 Blocked by blackmail | The person holds the office but is being blackmailed (mask 0x200), so the privilege is reported as blocked (9). | `ret = 9` |  | `gm_HandleAbbittePrivilege.c:20` |
-| 6 | Own office path | automatic | `mode == 3` | 2 Available | The person uses the privilege: its action runs now (here Abbitte, "Beg forgiveness") and the handler returns 2. The action's own result (gm_HandleAbbitte returns 1, 0 on cancel or 0x60 on a rejected AI request) is discarded, so 2 is returned even when nothing was done. | `executed = 1`<br>`ret = 2` | `gm_HandleAbbitte` | `gm_HandleAbbittePrivilege.c:23` |
-| 7 | Own office path | automatic |  | 2 Available | Query only: the privilege is available and the menu can offer it. | `ret = 2` |  | `gm_HandleAbbittePrivilege.c:26` |
-| 8 | Proxy path | automatic | `!proxy_flag \|\| !proxy_present` | 1 Not available | The person is blackmailing nobody, or no victim was passed along. | `ret = 1` |  | `gm_HandleAbbittePrivilege.c:29` |
-| 9 | Proxy path | automatic | `!proxy_eligible` | 1 Not available | The blackmailed person does not hold the required office. | `ret = 1` |  | `gm_HandleAbbittePrivilege.c:32` |
-| 10 | Proxy path | automatic | `mode == 4` | 10 Available by proxy | The person uses the privilege of its victim: the action runs for the person and the handler reports success by proxy. As in the own path, the action's result is discarded. | `executed = 1`<br>`ret = 10` | `gm_HandleAbbitte` | `gm_HandleAbbittePrivilege.c:35` |
-| 11 | Proxy path | automatic |  | 10 Available by proxy | Query only: the menu can offer the privilege as one available through the blackmailed person, with its tooltip. | `tooltip = is_local`<br>`ret = 10` |  | `gm_HandleAbbittePrivilege.c:39` |
+| 0 | any state | request |  | Read mode | A new query or use request arrives for this privilege. | `tooltip = 0`<br>`executed = 0` |  | `gm_HandleAbbittePrivilege.c:13` |
+| 1 | Read mode | automatic | `mode == 3 \|\| mode == 1` | Own office path | Query or use in the person's own right. The local player gets the menu tooltip text before any check. | `tooltip = is_local` |  | `gm_HandleAbbittePrivilege.c:14` |
+| 2 | Read mode | automatic | `mode == 4 \|\| mode == 2` | Proxy path | Query or use through the office of the blackmailed person. |  |  | `gm_HandleAbbittePrivilege.c:29` |
+| 3 | Read mode | automatic |  | 1 Not available | An unknown mode is answered as not available. | `ret = 1` |  | `gm_HandleAbbittePrivilege.c:45` |
+| 4 | Own office path | automatic | `!eligible` | 1 Not available | The person does not hold the office this privilege belongs to. | `ret = 1` |  | `gm_HandleAbbittePrivilege.c:18` |
+| 5 | Own office path | automatic | `used` | 9 Blocked by blackmail | The person holds the office but is being blackmailed (mask 0x200), so the privilege is reported as blocked (9). | `ret = 9` |  | `gm_HandleAbbittePrivilege.c:21` |
+| 6 | Own office path | automatic | `mode == 3` | 2 Available | The person uses the privilege: its action runs now (here Abbitte, "Beg forgiveness") and the handler returns 2. The action's own result (gm_HandleAbbitte returns 1, 0 on cancel or 0x60 on a rejected AI request) is discarded, so 2 is returned even when nothing was done. | `executed = 1`<br>`ret = 2` | `gm_HandleAbbitte` | `gm_HandleAbbittePrivilege.c:24` |
+| 7 | Own office path | automatic |  | 2 Available | Query only: the privilege is available and the menu can offer it. | `ret = 2` |  | `gm_HandleAbbittePrivilege.c:27` |
+| 8 | Proxy path | automatic | `!proxy_flag \|\| !proxy_present` | 1 Not available | The person is blackmailing nobody, or no victim was passed along. | `ret = 1` |  | `gm_HandleAbbittePrivilege.c:30` |
+| 9 | Proxy path | automatic | `!proxy_eligible` | 1 Not available | The blackmailed person does not hold the required office. | `ret = 1` |  | `gm_HandleAbbittePrivilege.c:33` |
+| 10 | Proxy path | automatic | `mode == 4` | 10 Available by proxy | The person uses the privilege of its victim: the action runs for the person and the handler reports success by proxy. As in the own path, the action's result is discarded. | `executed = 1`<br>`ret = 10` | `gm_HandleAbbitte` | `gm_HandleAbbittePrivilege.c:36` |
+| 11 | Proxy path | automatic |  | 10 Available by proxy | Query only: the menu can offer the privilege as one available through the blackmailed person, with its tooltip. | `tooltip = is_local`<br>`ret = 10` |  | `gm_HandleAbbittePrivilege.c:40` |
 
 ## Events
 
@@ -116,7 +116,7 @@ stateDiagram-v2
 | `gm_DispatchBekehrenAction` | C source | RELOC | GOLDTL `0x004f96f0` | [`gm_DispatchBekehrenAction.c`](../../../../src/Develop/DieGildeAddOn/game/gm_DispatchBekehrenAction.c) |
 | `gm_DispatchCourtTrialAction` | C source | RELOC | GOLDTL `0x004f99d0` | [`gm_DispatchCourtTrialAction.c`](../../../../src/Develop/DieGildeAddOn/game/gm_DispatchCourtTrialAction.c) |
 | `gm_DispatchVerhoerAction` | C source | RELOC | GOLDTL `0x004f9f70` | [`gm_DispatchVerhoerAction.c`](../../../../src/Develop/DieGildeAddOn/game/gm_DispatchVerhoerAction.c) |
-| `gm_HandleCourtshipCommand` | native disassembly | SIZE_MISMATCH | GOLDTL `0x004f7210` | [`gm_HandleCourtshipCommand.c`](../../../../src/Develop/DieGildeAddOn/game/gm_HandleCourtshipCommand.c) |
+| `gm_HandleCourtshipCommand` | native disassembly | RELOC | GOLDTL `0x004f7210` | [`gm_HandleCourtshipCommand.c`](../../../../src/Develop/DieGildeAddOn/game/gm_HandleCourtshipCommand.c) |
 
 ## Sub-machines
 

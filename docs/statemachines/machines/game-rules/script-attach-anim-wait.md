@@ -38,10 +38,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Script running | command | `blocking` | Waiting for animation | The .baf animation is loaded if needed and queued on the character. Because the script is in blocking mode it goes to sleep until the animation ends. | `attached = valid` | `d3_FindAnimByName` `d3_LoadAnimStream` `d3_AttachAnimationToContext` | `AttachAnim.c:64` |
-| 1 | Script running | command |  | Script running | The animation is queued on the character and the script carries on at once. | `attached = valid` | `d3_FindAnimByName` `d3_LoadAnimStream` `d3_AttachAnimationToContext` | `AttachAnim.c:61` |
-| 2 | Waiting for animation | poll | `slots_busy` | Waiting for animation | The character is still animating, so the wait function is registered again and the script stays asleep. |  |  | `AttachAnim.c:34` |
-| 3 | Waiting for animation | poll |  | Script running | All three animation slots are empty. The wait is not renewed and the script resumes with its next command. |  |  | `AttachAnim.c:38` |
+| 0 | Script running | command | `blocking` | Waiting for animation | The .baf animation is loaded if needed and queued on the character. Because the script is in blocking mode it goes to sleep until the animation ends. | `attached = valid` | `d3_FindAnimByName` `d3_LoadAnimStream` `d3_AttachAnimationToContext` | `AttachAnim.c:65` |
+| 1 | Script running | command |  | Script running | The animation is queued on the character and the script carries on at once. | `attached = valid` | `d3_FindAnimByName` `d3_LoadAnimStream` `d3_AttachAnimationToContext` | `AttachAnim.c:62` |
+| 2 | Waiting for animation | poll | `slots_busy` | Waiting for animation | The character is still animating, so the wait function is registered again and the script stays asleep. |  |  | `AttachAnim.c:35` |
+| 3 | Waiting for animation | poll |  | Script running | All three animation slots are empty. The wait is not renewed and the script resumes with its next command. |  |  | `AttachAnim.c:39` |
 
 ## Events
 
@@ -68,6 +68,6 @@ stateDiagram-v2
 
 ## Notes
 
-- AttachAnim sets layer bit 0x10, plus 0x08 when kind is 0, with queue 1 and loop 1. AttachAnimLooped sets layer 0x10 only when kind is 1, passes kind as mode, and logs 'AttachAnimLooped(): Could not find animation-file...' when the attach fails (AttachAnimLooped.c:72).
-- The poll branch is taken when evt_WaitingScriptTask is set and its field +0x44 equals the function itself (AttachAnim.c:28).
-- AttachAnimLooped also tests the draw data pointer for null in the poll loop (AttachAnimLooped.c:42).
+- AttachAnim sets layer bit 0x10, plus 0x08 when kind is 0, with queue 1 and loop 1. AttachAnimLooped sets layer 0x10 only when kind is 1, passes kind as mode, and logs 'AttachAnimLooped(): Could not find animation-file...' when the attach fails (AttachAnimLooped.c:73).
+- The poll branch is taken when evt_WaitingScriptTask is set and its field +0x44 equals the function itself (AttachAnim.c:29).
+- AttachAnimLooped also tests the draw data pointer for null in the poll loop (AttachAnimLooped.c:43).

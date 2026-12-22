@@ -56,21 +56,21 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Reading header | call | `n1 == 0 && !deadline_passed` | Reading header | Nothing arrived and the client still has time. | `ret = 0` |  | `server.c:1165` |
-| 1 | Reading header | call | `n1 == 0` | Connection closed | Log "Connection timed out.". | `ret = -1` | `cm_ClosePlayerConnection` | `server.c:1168` |
-| 2 | Reading header | call | `n1 == -1 && would_block` | Reading header | No data is available right now. | `ret = 0` |  | `server.c:1174` |
-| 3 | Reading header | call | `n1 == -1` | Connection closed | The socket reported a real error and the client is dropped. | `ret = -1` | `srv_LogWinsockError` `cm_ClosePlayerConnection` | `server.c:1177` |
-| 4 | Reading header | call | `rx + n1 < 3` | Reading header | Only part of the three byte header arrived. | `rx += n1`<br>`ret = 0` |  | `server.c:1187` |
-| 5 | Reading header | call |  | Body recv | The header is complete, so the packet length is known and the body is read in the same call. | `rx += n1` |  | `server.c:1186` |
+| 0 | Reading header | call | `n1 == 0 && !deadline_passed` | Reading header | Nothing arrived and the client still has time. | `ret = 0` |  | `server.c:1164` |
+| 1 | Reading header | call | `n1 == 0` | Connection closed | Log "Connection timed out.". | `ret = -1` | `cm_ClosePlayerConnection` | `server.c:1167` |
+| 2 | Reading header | call | `n1 == -1 && would_block` | Reading header | No data is available right now. | `ret = 0` |  | `server.c:1173` |
+| 3 | Reading header | call | `n1 == -1` | Connection closed | The socket reported a real error and the client is dropped. | `ret = -1` | `srv_LogWinsockError` `cm_ClosePlayerConnection` | `server.c:1176` |
+| 4 | Reading header | call | `rx + n1 < 3` | Reading header | Only part of the three byte header arrived. | `rx += n1`<br>`ret = 0` |  | `server.c:1186` |
+| 5 | Reading header | call |  | Body recv | The header is complete, so the packet length is known and the body is read in the same call. | `rx += n1` |  | `server.c:1185` |
 | 6 | Reading body | call |  | Body recv | When the offset is already 3 or more on entry, the native code loads the conn argument and adds its low word to the offset. | `rx = (rx + conn_low) & 0xffff` |  | `0x1000a3be` |
-| 7 | Body recv | automatic | `n2 == 0 && !deadline_passed` | Reading body | No body data arrived and the client still has time. | `ret = 0` |  | `server.c:1198` |
-| 8 | Body recv | automatic | `n2 == 0` | Connection closed | Log "Connection timed out.". | `ret = -1` | `cm_ClosePlayerConnection` | `server.c:1201` |
-| 9 | Body recv | automatic | `n2 == -1 && would_block` | Reading body | No body data is available right now. | `ret = 0` |  | `server.c:1207` |
-| 10 | Body recv | automatic | `n2 == -1` | Connection closed | The socket reported a real error and the client is dropped. | `ret = -1` | `srv_LogWinsockError` `cm_ClosePlayerConnection` | `server.c:1210` |
-| 11 | Body recv | automatic | `rx + n2 == len` | Packet complete | The deadline is refreshed to GetTickCount() + 0x493e0 first (server.c:1216). | `rx = 0`<br>`pending = 1`<br>`ret = 0` |  | `server.c:1217` |
-| 12 | Body recv | automatic |  | Reading body | Part of the body arrived and the rest is awaited. | `rx += n2`<br>`ret = 0` |  | `server.c:1215` |
-| 13 | Packet complete | call |  | Packet complete | The packet waits to be handled, so nothing more is read. | `ret = 0` |  | `server.c:1151` |
-| 14 | Packet complete | consume |  | Reading header | The packet was handled and the next one can be read. | `pending = 0` |  | `server.c:1349` |
+| 7 | Body recv | automatic | `n2 == 0 && !deadline_passed` | Reading body | No body data arrived and the client still has time. | `ret = 0` |  | `server.c:1197` |
+| 8 | Body recv | automatic | `n2 == 0` | Connection closed | Log "Connection timed out.". | `ret = -1` | `cm_ClosePlayerConnection` | `server.c:1200` |
+| 9 | Body recv | automatic | `n2 == -1 && would_block` | Reading body | No body data is available right now. | `ret = 0` |  | `server.c:1206` |
+| 10 | Body recv | automatic | `n2 == -1` | Connection closed | The socket reported a real error and the client is dropped. | `ret = -1` | `srv_LogWinsockError` `cm_ClosePlayerConnection` | `server.c:1209` |
+| 11 | Body recv | automatic | `rx + n2 == len` | Packet complete | The deadline is refreshed to GetTickCount() + 0x493e0 first (server.c:1215). | `rx = 0`<br>`pending = 1`<br>`ret = 0` |  | `server.c:1216` |
+| 12 | Body recv | automatic |  | Reading body | Part of the body arrived and the rest is awaited. | `rx += n2`<br>`ret = 0` |  | `server.c:1214` |
+| 13 | Packet complete | call |  | Packet complete | The packet waits to be handled, so nothing more is read. | `ret = 0` |  | `server.c:1150` |
+| 14 | Packet complete | consume |  | Reading header | The packet was handled and the next one can be read. | `pending = 0` |  | `server.c:1348` |
 
 ## Events
 
@@ -103,6 +103,6 @@ stateDiagram-v2
 ## Notes
 
 - The receive buffer is at conn + 0x18. The length word is read at conn + 0x19 before any bound check, so the function trusts the peer's length.
-- The body path on re-entry (0x1000a3be, C line server.c:1183) was checked in the disassembly of server.dll: mov eax,[esp+0xc] loads the conn pointer and add word [esi+0x14a],ax adds it to the offset. A packet whose body does not arrive in the same call as its header therefore continues with a changed offset: the low 16 bits of the slot address are added (the slots start at 0x101deb00 with stride 0x264264, so 0xeb00, 0x2d64, 0x6fc8, 0xb22c, 0xf490, 0x36f4, 0x7958 and 0xbbbc for slots 0 to 7; a relocated DLL keeps these bits because images load on 64 KB boundaries), wrapping at 0x10000. The next recv asks for the length word minus the new offset as a 32 bit difference (server.c:1190-1195, sub ecx,eax at 0x1000a3e7). When that is negative the call gets a negative length; when it is positive the rest of the body lands at the shifted position, and the packet is marked complete only if the offset later equals the length word exactly. What Winsock returns for a negative length is outside the program.
+- The body path on re-entry (0x1000a3be, C line server.c:1182) was checked in the disassembly of server.dll: mov eax,[esp+0xc] loads the conn pointer and add word [esi+0x14a],ax adds it to the offset. A packet whose body does not arrive in the same call as its header therefore continues with a changed offset: the low 16 bits of the slot address are added (the slots start at 0x101deb00 with stride 0x264264, so 0xeb00, 0x2d64, 0x6fc8, 0xb22c, 0xf490, 0x36f4, 0x7958 and 0xbbbc for slots 0 to 7; a relocated DLL keeps these bits because images load on 64 KB boundaries), wrapping at 0x10000. The next recv asks for the length word minus the new offset as a 32 bit difference (server.c:1189-1194, sub ecx,eax at 0x1000a3e7). When that is negative the call gets a negative length; when it is positive the rest of the body lands at the shifted position, and the packet is marked complete only if the offset later equals the length word exactly. What Winsock returns for a negative length is outside the program.
 - recv returning 0 is treated as no data until the 300000 ms deadline passes.
 - The header recv does not refresh the deadline. Only a body recv that returned data does.

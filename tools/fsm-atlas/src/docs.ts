@@ -156,7 +156,7 @@ export function indexMarkdown(machines: Machine[], report: CoverageReport): stri
 
 const KIND_COLORS: Record<string, string> = {
   fsm: THEME.gold,
-  sequence: "#f0d48a",
+  sequence: "#ef8aa0",
   dispatcher: "#3fbf68",
   lifecycle: "#7fa2ff",
   protocol: "#c58cff",

@@ -46,12 +46,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not open | open |  | Levels shown | The game calls the function, which starts this dialog. | `ret = 0` | `d2_LoadForm` `d2_CreateRadioGroup` `d2_SelectRadioGroup` | `d2_RunChooseIntroMenu.c:47` |
-| 1 | Levels shown | click-accept |  | Returned 1 | The player confirms the highlighted difficulty. | `difficulty = option < 5 ? option : difficulty`<br>`ret = 1` |  | `d2_RunChooseIntroMenu.c:64` |
-| 2 | Levels shown | key-enter |  | Returned 1 | The player confirms the highlighted difficulty with Enter. | `difficulty = option < 5 ? option : difficulty`<br>`ret = 1` |  | `d2_RunChooseIntroMenu.c:64` |
-| 3 | Levels shown | click-cancel |  | Returned 0 | The player presses the cancel button. |  |  | `d2_RunChooseIntroMenu.c:83` |
-| 4 | Levels shown | key-esc |  | Returned 0 | The player presses Esc to leave the dialog. |  |  | `d2_RunChooseIntroMenu.c:60` |
-| 5 | Levels shown | right-click |  | Returned 0 | The player right clicks, which dismisses the dialog. |  |  | `d2_RunChooseIntroMenu.c:60` |
+| 0 | Not open | open |  | Levels shown | The game calls the function, which starts this dialog. | `ret = 0` | `d2_LoadForm` `d2_CreateRadioGroup` `d2_SelectRadioGroup` | `d2_RunChooseIntroMenu.c:43` |
+| 1 | Levels shown | click-accept |  | Returned 1 | The player confirms the highlighted difficulty. | `difficulty = option < 5 ? option : difficulty`<br>`ret = 1` |  | `d2_RunChooseIntroMenu.c:60` |
+| 2 | Levels shown | key-enter |  | Returned 1 | The player confirms the highlighted difficulty with Enter. | `difficulty = option < 5 ? option : difficulty`<br>`ret = 1` |  | `d2_RunChooseIntroMenu.c:60` |
+| 3 | Levels shown | click-cancel |  | Returned 0 | The player presses the cancel button. |  |  | `d2_RunChooseIntroMenu.c:79` |
+| 4 | Levels shown | key-esc |  | Returned 0 | The player presses Esc to leave the dialog. |  |  | `d2_RunChooseIntroMenu.c:56` |
+| 5 | Levels shown | right-click |  | Returned 0 | The player right clicks, which dismisses the dialog. |  |  | `d2_RunChooseIntroMenu.c:56` |
 
 ## Events
 

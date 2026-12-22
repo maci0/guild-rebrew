@@ -70,27 +70,27 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not evaluated | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartUseObjectAnsehen.c:54` |
-| 1 | Rejected (returns 0) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartUseObjectAnsehen.c:54` |
-| 2 | Selected (returns 0x1c or sub-method id) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartUseObjectAnsehen.c:54` |
-| 3 | Top-level call? | automatic | `busy != 0 \|\| kind != 0` | Rejected (returns 0) | The callback was reached as a nested request (nonzero request code or parent method id), so the method is refused. | returns `0` |  | `ai_StartUseObjectAnsehen.c:71` |
-| 4 | Top-level call? | automatic |  | Inventory usable? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartUseObjectAnsehen.c:71` |
-| 5 | Inventory usable? | automatic | `(cnt_total == 6 && cnt_free == 0) \|\| cnt_blocked == 12` | Rejected (returns 0) | The inventory is full without one of the twelve objects, or every one of them is blocked, so the method is refused. | returns `0` | `gm_CheckEntityObjectSlots` | `ai_StartUseObjectAnsehen.c:90` |
-| 6 | Inventory usable? | automatic |  | Owns a reputation object? | This test is passed and the evaluation moves on to the next question. |  | `gm_CheckEntityObjectSlots` | `ai_StartUseObjectAnsehen.c:96` |
-| 7 | Owns a reputation object? | automatic | `cnt_free != 0` | Target by slot | The actor owns at least one and picks one at random. |  | `gm_RandomMod` | `ai_StartUseObjectAnsehen.c:140` |
-| 8 | Owns a reputation object? | automatic | `cnt_total >= 6` | Rejected (returns 0) | No free slot for a purchase. | returns `0` |  | `ai_StartUseObjectAnsehen.c:105` |
-| 9 | Owns a reputation object? | automatic |  | Which object to buy? | The actor owns none and decides which one to buy. |  | `amt_GetRoleTemplate` | `ai_StartUseObjectAnsehen.c:108` |
-| 10 | Which object to buy? | automatic | `!has_role` | Delegate: buy the object | No office: start at object 0x16b. | `buy_from = 7` |  | `ai_StartUseObjectAnsehen.c:109` |
-| 11 | Which object to buy? | automatic | `role_level < 4` | Delegate: buy the object | Low office: start at object 0x155. | `buy_from = 0` |  | `ai_StartUseObjectAnsehen.c:113` |
-| 12 | Which object to buy? | automatic | `role_level < 7` | Delegate: buy the object | Middle office: start at object 0x157. | `buy_from = 2` |  | `ai_StartUseObjectAnsehen.c:116` |
-| 13 | Which object to buy? | automatic |  | Delegate: buy the object | High office: start at object 0x159. | `buy_from = 4` |  | `ai_StartUseObjectAnsehen.c:119` |
-| 14 | Delegate: buy the object | automatic | `sub_ret != 0` | Selected (returns 0x1c or sub-method id) | A purchase method takes the request and is returned in place of 0x1c. | `ret = sub_ret` | `ai_SelectBestMethod` | `ai_StartUseObjectAnsehen.c:132` |
-| 15 | Delegate: buy the object | automatic |  | Rejected (returns 0) | No method can buy the object now. | returns `0` | `ai_SelectBestMethod` | `ai_StartUseObjectAnsehen.c:137` |
-| 16 | Target by slot | automatic | `(idx == 9 \|\| idx == 10) && !person_found` | Rejected (returns 0) | Nobody of the wanted gender is liked enough. | returns `0` | `ai_SelectRankedCandidates` `gm_RandomMod` | `ai_StartUseObjectAnsehen.c:156` |
-| 17 | Target by slot | automatic | `idx == 9 \|\| idx == 10` | Selected (returns 0x1c or sub-method id) | The object is used on the chosen person. Slot 9 filters by the actor's gender byte, slot 10 by the opposite test (lines 154 and 165). | `ret = 0x1c`<br>returns `0x1c` | `ai_SelectRankedCandidates` `gm_RandomMod` | `ai_StartUseObjectAnsehen.c:158` |
-| 18 | Target by slot | automatic | `idx == 8 && sub_ret != 0` | Selected (returns 0x1c or sub-method id) | Object 0x170 is offered to the method table with request code 3 and a method takes it. | `ret = sub_ret` | `ai_SelectBestMethod` | `ai_StartUseObjectAnsehen.c:174` |
-| 19 | Target by slot | automatic | `idx == 8` | Rejected (returns 0) | No method takes the use request for object 0x170. | returns `0` | `ai_SelectBestMethod` | `ai_StartUseObjectAnsehen.c:179` |
-| 20 | Target by slot | automatic |  | Selected (returns 0x1c or sub-method id) | The object is used on the actor itself. | `ret = 0x1c`<br>returns `0x1c` |  | `ai_StartUseObjectAnsehen.c:181` |
+| 0 | Not evaluated | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartUseObjectAnsehen.c:55` |
+| 1 | Rejected (returns 0) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartUseObjectAnsehen.c:55` |
+| 2 | Selected (returns 0x1c or sub-method id) | start |  | Top-level call? | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartUseObjectAnsehen.c:55` |
+| 3 | Top-level call? | automatic | `busy != 0 \|\| kind != 0` | Rejected (returns 0) | The callback was reached as a nested request (nonzero request code or parent method id), so the method is refused. | returns `0` |  | `ai_StartUseObjectAnsehen.c:72` |
+| 4 | Top-level call? | automatic |  | Inventory usable? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartUseObjectAnsehen.c:72` |
+| 5 | Inventory usable? | automatic | `(cnt_total == 6 && cnt_free == 0) \|\| cnt_blocked == 12` | Rejected (returns 0) | The inventory is full without one of the twelve objects, or every one of them is blocked, so the method is refused. | returns `0` | `gm_CheckEntityObjectSlots` | `ai_StartUseObjectAnsehen.c:91` |
+| 6 | Inventory usable? | automatic |  | Owns a reputation object? | This test is passed and the evaluation moves on to the next question. |  | `gm_CheckEntityObjectSlots` | `ai_StartUseObjectAnsehen.c:97` |
+| 7 | Owns a reputation object? | automatic | `cnt_free != 0` | Target by slot | The actor owns at least one and picks one at random. |  | `gm_RandomMod` | `ai_StartUseObjectAnsehen.c:141` |
+| 8 | Owns a reputation object? | automatic | `cnt_total >= 6` | Rejected (returns 0) | No free slot for a purchase. | returns `0` |  | `ai_StartUseObjectAnsehen.c:106` |
+| 9 | Owns a reputation object? | automatic |  | Which object to buy? | The actor owns none and decides which one to buy. |  | `amt_GetRoleTemplate` | `ai_StartUseObjectAnsehen.c:109` |
+| 10 | Which object to buy? | automatic | `!has_role` | Delegate: buy the object | No office: start at object 0x16b. | `buy_from = 7` |  | `ai_StartUseObjectAnsehen.c:110` |
+| 11 | Which object to buy? | automatic | `role_level < 4` | Delegate: buy the object | Low office: start at object 0x155. | `buy_from = 0` |  | `ai_StartUseObjectAnsehen.c:114` |
+| 12 | Which object to buy? | automatic | `role_level < 7` | Delegate: buy the object | Middle office: start at object 0x157. | `buy_from = 2` |  | `ai_StartUseObjectAnsehen.c:117` |
+| 13 | Which object to buy? | automatic |  | Delegate: buy the object | High office: start at object 0x159. | `buy_from = 4` |  | `ai_StartUseObjectAnsehen.c:120` |
+| 14 | Delegate: buy the object | automatic | `sub_ret != 0` | Selected (returns 0x1c or sub-method id) | A purchase method takes the request and is returned in place of 0x1c. | `ret = sub_ret` | `ai_SelectBestMethod` | `ai_StartUseObjectAnsehen.c:133` |
+| 15 | Delegate: buy the object | automatic |  | Rejected (returns 0) | No method can buy the object now. | returns `0` | `ai_SelectBestMethod` | `ai_StartUseObjectAnsehen.c:138` |
+| 16 | Target by slot | automatic | `(idx == 9 \|\| idx == 10) && !person_found` | Rejected (returns 0) | Nobody of the wanted gender is liked enough. | returns `0` | `ai_SelectRankedCandidates` `gm_RandomMod` | `ai_StartUseObjectAnsehen.c:157` |
+| 17 | Target by slot | automatic | `idx == 9 \|\| idx == 10` | Selected (returns 0x1c or sub-method id) | The object is used on the chosen person. Slot 9 filters by the actor's gender byte, slot 10 by the opposite test (lines 154 and 165). | `ret = 0x1c`<br>returns `0x1c` | `ai_SelectRankedCandidates` `gm_RandomMod` | `ai_StartUseObjectAnsehen.c:159` |
+| 18 | Target by slot | automatic | `idx == 8 && sub_ret != 0` | Selected (returns 0x1c or sub-method id) | Object 0x170 is offered to the method table with request code 3 and a method takes it. | `ret = sub_ret` | `ai_SelectBestMethod` | `ai_StartUseObjectAnsehen.c:175` |
+| 19 | Target by slot | automatic | `idx == 8` | Rejected (returns 0) | No method takes the use request for object 0x170. | returns `0` | `ai_SelectBestMethod` | `ai_StartUseObjectAnsehen.c:180` |
+| 20 | Target by slot | automatic |  | Selected (returns 0x1c or sub-method id) | The object is used on the actor itself. | `ret = 0x1c`<br>returns `0x1c` |  | `ai_StartUseObjectAnsehen.c:182` |
 
 ## Events
 

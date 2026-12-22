@@ -43,12 +43,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Options page open | rmb |  | Page closed | The player right clicks; all changes on the page are thrown away. |  | `d2_DestroyForm` | `d2_ShowGameOptions.c:165` |
-| 1 | Options page open | esc |  | Page closed | The player presses Escape; all changes on the page are thrown away. |  | `d2_DestroyForm` | `d2_ShowGameOptions.c:165` |
-| 2 | Options page open | btn-cancel |  | Page closed | The player cancels; all changes on the page are thrown away. |  | `d2_DestroyForm` | `d2_ShowGameOptions.c:174` |
-| 3 | Options page open | btn-accept |  | Accepted: store settings | The player accepts the settings. Invert mouse is always stored as off. | `apply = 1` | `d2_GetControlValue` | `d2_ShowGameOptions.c:170` |
-| 4 | Accepted: store settings | automatic | `panelChanged && inHud` | Page closed | The panel layout changed while in the town view, so the HUD panels are rebuilt with the new layout and the ground plan is marked for redraw before the options are saved to the ini file. | `saved = 1`<br>`hudRebuilt = 1` | `d2_SetFormVisibility` `d2_DestroyAllHudPanels` `d2_InitHudPanels` `d2_EnterMenuScreen` `io_SaveIniSettings` `gm_ApplyGameSettings` `d2_DestroyForm` | `d2_ShowGameOptions.c:191` |
-| 5 | Accepted: store settings | automatic |  | Page closed | The options are written to the ini file and applied to the running game. | `saved = 1` | `io_SaveIniSettings` `gm_ApplyGameSettings` `d2_DestroyForm` | `d2_ShowGameOptions.c:201` |
+| 0 | Options page open | rmb |  | Page closed | The player right clicks; all changes on the page are thrown away. |  | `d2_DestroyForm` | `d2_ShowGameOptions.c:166` |
+| 1 | Options page open | esc |  | Page closed | The player presses Escape; all changes on the page are thrown away. |  | `d2_DestroyForm` | `d2_ShowGameOptions.c:166` |
+| 2 | Options page open | btn-cancel |  | Page closed | The player cancels; all changes on the page are thrown away. |  | `d2_DestroyForm` | `d2_ShowGameOptions.c:175` |
+| 3 | Options page open | btn-accept |  | Accepted: store settings | The player accepts the settings. Invert mouse is always stored as off. | `apply = 1` | `d2_GetControlValue` | `d2_ShowGameOptions.c:171` |
+| 4 | Accepted: store settings | automatic | `panelChanged && inHud` | Page closed | The panel layout changed while in the town view, so the HUD panels are rebuilt with the new layout and the ground plan is marked for redraw before the options are saved to the ini file. | `saved = 1`<br>`hudRebuilt = 1` | `d2_SetFormVisibility` `d2_DestroyAllHudPanels` `d2_InitHudPanels` `d2_EnterMenuScreen` `io_SaveIniSettings` `gm_ApplyGameSettings` `d2_DestroyForm` | `d2_ShowGameOptions.c:192` |
+| 5 | Accepted: store settings | automatic |  | Page closed | The options are written to the ini file and applied to the running game. | `saved = 1` | `io_SaveIniSettings` `gm_ApplyGameSettings` `d2_DestroyForm` | `d2_ShowGameOptions.c:202` |
 
 ## Events
 

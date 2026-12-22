@@ -48,12 +48,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not open | enter |  | Owner or guest | The game looks up the Stammtisch (regulars' table) object of this room. |  | `gm_QueryEntities` `he_StartHandlungSearch` | `d2_OpenStammtischDialog.c:19` |
-| 1 | Owner or guest | automatic | `!spot_found` | Back in the room | The room has no usable Stammtisch (regulars' table) right now. Only the camera mode is ended. |  | `d3_EndCameraAndUiMode` | `d2_OpenStammtischDialog.c:29` |
-| 2 | Owner or guest | automatic | `own_building` | Owner dialog | The player owns the tavern and gets the owner's dialog. |  | `d2_RunStammtischDialog` | `d2_OpenStammtischDialog.c:23` |
-| 3 | Owner or guest | automatic |  | Guest dialog | The player is a guest in a foreign tavern and gets the guest dialog. |  | `d2_RunPlayerStammtischDialog` | `d2_OpenStammtischDialog.c:26` |
-| 4 | Owner dialog | dialog-closed |  | Back in the room | The owner dialog closed. The camera returns to the room. |  | `d3_EndCameraAndUiMode` | `d2_OpenStammtischDialog.c:29` |
-| 5 | Guest dialog | dialog-closed |  | Back in the room | The guest dialog closed. The camera returns to the room. |  | `d3_EndCameraAndUiMode` | `d2_OpenStammtischDialog.c:29` |
+| 0 | Not open | enter |  | Owner or guest | The game looks up the Stammtisch (regulars' table) object of this room. |  | `gm_QueryEntities` `he_StartHandlungSearch` | `d2_OpenStammtischDialog.c:20` |
+| 1 | Owner or guest | automatic | `!spot_found` | Back in the room | The room has no usable Stammtisch (regulars' table) right now. Only the camera mode is ended. |  | `d3_EndCameraAndUiMode` | `d2_OpenStammtischDialog.c:30` |
+| 2 | Owner or guest | automatic | `own_building` | Owner dialog | The player owns the tavern and gets the owner's dialog. |  | `d2_RunStammtischDialog` | `d2_OpenStammtischDialog.c:24` |
+| 3 | Owner or guest | automatic |  | Guest dialog | The player is a guest in a foreign tavern and gets the guest dialog. |  | `d2_RunPlayerStammtischDialog` | `d2_OpenStammtischDialog.c:27` |
+| 4 | Owner dialog | dialog-closed |  | Back in the room | The owner dialog closed. The camera returns to the room. |  | `d3_EndCameraAndUiMode` | `d2_OpenStammtischDialog.c:30` |
+| 5 | Guest dialog | dialog-closed |  | Back in the room | The guest dialog closed. The camera returns to the room. |  | `d3_EndCameraAndUiMode` | `d2_OpenStammtischDialog.c:30` |
 
 ## Events
 

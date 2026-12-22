@@ -43,13 +43,13 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No volley | fire |  | Volley in flight | A cannon fires. The setter is not covered by this machine; line 91 is where the update loop reads the bit. | `as_attacker = 1` |  | `d3_UpdateCannonProjectiles.c:91` |
-| 1 | Volley in flight | update | `at_rest >= 3 && light_bit` | Slot free | The volley is over and a release was requested: d3_ReleaseLightSlot frees the slot (id -1, flags 0). When all three entries were already idle at the start of the update the call runs twice (lines 104 and 177). | `as_attacker = 0`<br>`volleys++` | `d3_ReleaseLightSlot` | `d3_UpdateCannonProjectiles.c:175` |
-| 2 | Volley in flight | update | `at_rest >= 3` | No volley | All three balls have landed or were never fired, so the volley is over and masks 1 and 2 are cleared. | `as_attacker = 0`<br>`volleys++` |  | `d3_UpdateCannonProjectiles.c:175` |
-| 3 | Volley in flight | update |  | Volley in flight | Balls are still in the air: each one is advanced and its model moved. The slot mode picks the simple ballistic stepper (0) or the Heun integrator. A ball that lands (state 2) loses its model, goes to gm_ApplyCannonImpact and the slot callback and counts as at rest. A ball that ends in state 3 loses its model and fires the callback with no impact; it counts as at rest only from the next update. |  | `d3_StepBallisticProjectile` `d3_StepProjectileHeun` `d3_CreateSceneModelObject` `d3_SetNodePosition` `d3_DestroyObject` `gm_ApplyCannonImpact` | `d3_UpdateCannonProjectiles.c:97` |
-| 4 | No volley | update | `light_bit` | Slot free | No volley is running and a release was requested: d3_ReleaseLightSlot frees the slot (id -1, flags 0). |  | `d3_ReleaseLightSlot` | `src/Develop/Units/d3/d3_ReleaseLightSlot.c:31` |
-| 5 | No volley | update |  | No volley | Nothing to do for this slot besides the reload values. |  |  | `d3_UpdateCannonProjectiles.c:91` |
-| 6 | Slot free | acquire |  | No volley | A cannon claims the free slot; its id is stored and the flags stay 0. |  | `d3_AcquireSlot170` | `src/Develop/Units/d3/d3_AcquireSlot170.c:30` |
+| 0 | No volley | fire |  | Volley in flight | A cannon fires. The setter is not covered by this machine; line 91 is where the update loop reads the bit. | `as_attacker = 1` |  | `d3_UpdateCannonProjectiles.c:92` |
+| 1 | Volley in flight | update | `at_rest >= 3 && light_bit` | Slot free | The volley is over and a release was requested: d3_ReleaseLightSlot frees the slot (id -1, flags 0). When all three entries were already idle at the start of the update the call runs twice (lines 104 and 177). | `as_attacker = 0`<br>`volleys++` | `d3_ReleaseLightSlot` | `d3_UpdateCannonProjectiles.c:176` |
+| 2 | Volley in flight | update | `at_rest >= 3` | No volley | All three balls have landed or were never fired, so the volley is over and masks 1 and 2 are cleared. | `as_attacker = 0`<br>`volleys++` |  | `d3_UpdateCannonProjectiles.c:176` |
+| 3 | Volley in flight | update |  | Volley in flight | Balls are still in the air: each one is advanced and its model moved. The slot mode picks the simple ballistic stepper (0) or the Heun integrator. A ball that lands (state 2) loses its model, goes to gm_ApplyCannonImpact and the slot callback and counts as at rest. A ball that ends in state 3 loses its model and fires the callback with no impact; it counts as at rest only from the next update. |  | `d3_StepBallisticProjectile` `d3_StepProjectileHeun` `d3_CreateSceneModelObject` `d3_SetNodePosition` `d3_DestroyObject` `gm_ApplyCannonImpact` | `d3_UpdateCannonProjectiles.c:98` |
+| 4 | No volley | update | `light_bit` | Slot free | No volley is running and a release was requested: d3_ReleaseLightSlot frees the slot (id -1, flags 0). |  | `d3_ReleaseLightSlot` | `src/Develop/Units/d3/d3_ReleaseLightSlot.c:32` |
+| 5 | No volley | update |  | No volley | Nothing to do for this slot besides the reload values. |  |  | `d3_UpdateCannonProjectiles.c:92` |
+| 6 | Slot free | acquire |  | No volley | A cannon claims the free slot; its id is stored and the flags stay 0. |  | `d3_AcquireSlot170` | `src/Develop/Units/d3/d3_AcquireSlot170.c:31` |
 
 ## Events
 
@@ -86,4 +86,4 @@ stateDiagram-v2
 - The three floats x, y, z of a slot rise by elapsed minutes / 60 * 0.1 per call and are capped at 1.0 (lines 85 to 90). Their reader is not covered by this machine, so the reload reading is an inference.
 - GOLD 0x004edf80 and GOLDDETL 0x004dc150 are RELOC twins. GOLD sets different object flag bytes on the ball model (lines 123 to 131).
 - The state 3 branch writes data[i * 4 + 2] = -1 and the state 2 branch writes *data = -1 without checking data for null (lines 143 and 170).
-- d3_AcquireSlot170 tests free >= -1, which is always true, so with all eight slots taken it writes the id to gm_CannonTowers[-1] (d3_AcquireSlot170.c:29).
+- d3_AcquireSlot170 tests free >= -1, which is always true, so with all eight slots taken it writes the id to gm_CannonTowers[-1] (d3_AcquireSlot170.c:30).

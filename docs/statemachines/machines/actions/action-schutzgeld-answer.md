@@ -48,7 +48,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not initialised | init |  | -1 Unset | The start handler marks the demand as unanswered before the collector sets out. Only the driving peer does this (record flag 4 clear); a follower copy gets the field through the SetHE payload. |  |  | `he_InitSchutzgeld.c:14` |
+| 0 | Not initialised | init |  | -1 Unset | The start handler marks the demand as unanswered before the collector sets out. Only the driving peer does this (record flag 4 clear); a follower copy gets the field through the SetHE payload. |  |  | `he_InitSchutzgeld.c:15` |
 | 1 | -1 Unset | demand-npc | `already_protected` | 2 No answer / already protected | A computer owner whose building already pays protection is not charged again; the demand counts as no deal. |  |  | `0x005536d3` |
 | 2 | -1 Unset | demand-npc | `npc_gives_in` | 1 Pays | A computer owner gives in and will pay, because of his slot class or a successful chance roll. |  |  | `0x00553731` |
 | 3 | -1 Unset | demand-npc | `coin == 1` | 1 Pays | A computer owner who did not give in outright still pays when the coin flip comes up 1. |  |  | `0x00553729` |

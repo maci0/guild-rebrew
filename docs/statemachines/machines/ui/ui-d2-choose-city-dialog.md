@@ -115,7 +115,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunChooseCityDialog` | native disassembly | NEAR_MATCHING | GOLDTL `0x0053ed60` | [`d2_RunChooseCityDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunChooseCityDialog.c) |
+| `d2_RunChooseCityDialog` | native disassembly | RELOC | GOLDTL `0x0053ed60` | [`d2_RunChooseCityDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunChooseCityDialog.c) |
 
 ## Sub-machines
 

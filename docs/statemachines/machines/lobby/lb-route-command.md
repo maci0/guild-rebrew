@@ -48,14 +48,14 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | request |  | Choose recipients | A player has written a chat line. |  |  | `lobbycommands.c:474` |
-| 1 | Choose recipients | automatic | `in_game_or_leaving` | Refused | The sender is in no state to make lobby requests: it has not joined yet or the game already runs. The server logs 'invalid client state' and answers with a refusal (packet type 2). | `reply = 2`<br>`recipients = 0` |  | `lobbycommands.c:476` |
-| 2 | Choose recipients | automatic | `target != 0 && target_found` | Delivered to one player | The message names a player id that a connection slot holds. It goes to that slot, and a copy returns to the sender so the sender sees its own line, unless the sender named itself (lobbycommands.c:481-496). The slot's state flags are not checked. | `recipients = 1`<br>`reply = 1` | `srv_PutConnSCommand` | `lobbycommands.c:486` |
-| 3 | Choose recipients | automatic | `target != 0` | Refused | No connection slot holds the named id. | `reply = 2`<br>`recipients = 0` |  | `lobbycommands.c:497` |
-| 4 | Choose recipients | automatic |  | Delivered to the lobby | No target: the line is sent to everybody in the lobby. | `recipients = 2`<br>`reply = 1` | `srv_PutConnSCommand` | `lobbycommands.c:500` |
-| 5 | Delivered to one player | return |  | Idle | The server is done with this lobby request and returns to reading the player's socket. |  |  | `lobbycommands.c:496` |
-| 6 | Delivered to the lobby | return |  | Idle | The server is done with this lobby request and returns to reading the player's socket. |  |  | `lobbycommands.c:513` |
-| 7 | Refused | return |  | Idle | The server is done with this lobby request and returns to reading the player's socket. |  |  | `lobbycommands.c:498` |
+| 0 | Idle | request |  | Choose recipients | A player has written a chat line. |  |  | `lobbycommands.c:475` |
+| 1 | Choose recipients | automatic | `in_game_or_leaving` | Refused | The sender is in no state to make lobby requests: it has not joined yet or the game already runs. The server logs 'invalid client state' and answers with a refusal (packet type 2). | `reply = 2`<br>`recipients = 0` |  | `lobbycommands.c:477` |
+| 2 | Choose recipients | automatic | `target != 0 && target_found` | Delivered to one player | The message names a player id that a connection slot holds. It goes to that slot, and a copy returns to the sender so the sender sees its own line, unless the sender named itself (lobbycommands.c:482-497). The slot's state flags are not checked. | `recipients = 1`<br>`reply = 1` | `srv_PutConnSCommand` | `lobbycommands.c:487` |
+| 3 | Choose recipients | automatic | `target != 0` | Refused | No connection slot holds the named id. | `reply = 2`<br>`recipients = 0` |  | `lobbycommands.c:498` |
+| 4 | Choose recipients | automatic |  | Delivered to the lobby | No target: the line is sent to everybody in the lobby. | `recipients = 2`<br>`reply = 1` | `srv_PutConnSCommand` | `lobbycommands.c:501` |
+| 5 | Delivered to one player | return |  | Idle | The server is done with this lobby request and returns to reading the player's socket. |  |  | `lobbycommands.c:497` |
+| 6 | Delivered to the lobby | return |  | Idle | The server is done with this lobby request and returns to reading the player's socket. |  |  | `lobbycommands.c:514` |
+| 7 | Refused | return |  | Idle | The server is done with this lobby request and returns to reading the player's socket. |  |  | `lobbycommands.c:499` |
 
 ## Events
 
@@ -84,5 +84,5 @@ stateDiagram-v2
 ## Notes
 
 - The function is named cm_RouteCommand but lives in lobbycommands.c and only serves lobby request 6. It is not the game command dispatcher; that is documented in the commands slice (cm-command-dispatch).
-- That the payload is chat text follows from the client side: d3_ApplyLobbySceneUpdate case 6 passes it to lb_AppendChatLog (d3_ApplyLobbySceneUpdate.c:84-86). The server does not look at the text.
-- A player who whispers to itself receives the line once (lobbycommands.c:489-491).
+- That the payload is chat text follows from the client side: d3_ApplyLobbySceneUpdate case 6 passes it to lb_AppendChatLog (d3_ApplyLobbySceneUpdate.c:85-87). The server does not look at the text.
+- A player who whispers to itself receives the line once (lobbycommands.c:490-492).

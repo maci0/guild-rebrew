@@ -40,8 +40,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | run | `!args_ok \|\| !target_ok \|\| !first_ok` | Rejected | The feud has no valid target or participants. | `ret = 0`<br>returns `0` | `gm_LookupEntityRecordById` | `ai_RunBlutrache.c:22` |
-| 1 | any state | run |  | Blood feud declared | The character declares the feud. The first participant's relation to the target drops by 50 plus up to 50 depending on the duel of skill 4; any extra counted entry is a null pointer whose first word is read at 0x4ab8cb. | `ret = 0x44`<br>`hit = 1 + failed_lookups`<br>returns `0x44` | `gm_LookupEntityRecordById` `gm_ModifyHealth` `cm_RequestChangeBits` `gm_CalcSkillDuelScore` `cm_RequestCopyEntityData` `he_ShowZigeunerGroupMessage` | `ai_RunBlutrache.c:48` |
+| 0 | any state | run | `!args_ok \|\| !target_ok \|\| !first_ok` | Rejected | The feud has no valid target or participants. | `ret = 0`<br>returns `0` | `gm_LookupEntityRecordById` | `ai_RunBlutrache.c:23` |
+| 1 | any state | run |  | Blood feud declared | The character declares the feud. The first participant's relation to the target drops by 50 plus up to 50 depending on the duel of skill 4; any extra counted entry is a null pointer whose first word is read at 0x4ab8cb. | `ret = 0x44`<br>`hit = 1 + failed_lookups`<br>returns `0x44` | `gm_LookupEntityRecordById` `gm_ModifyHealth` `cm_RequestChangeBits` `gm_CalcSkillDuelScore` `cm_RequestCopyEntityData` `he_ShowZigeunerGroupMessage` | `ai_RunBlutrache.c:49` |
 
 ## Events
 
@@ -68,5 +68,5 @@ stateDiagram-v2
 
 ## Notes
 
-- The participant counting is inverted (the count grows when a lookup returns no record, ai_RunBlutrache.c:31 to 45), and native GOLDTL 0x4ab83f to 0x4ab873 agrees. The loop then passes those null entries to gm_CalcSkillDuelScore and reads the slot word at address 0 (0x4ab8cb), so a failed later lookup would fault; when all lookups succeed only participant 0 is processed.
+- The participant counting is inverted (the count grows when a lookup returns no record, ai_RunBlutrache.c:32 to 45), and native GOLDTL 0x4ab83f to 0x4ab873 agrees. The loop then passes those null entries to gm_CalcSkillDuelScore and reads the slot word at address 0 (0x4ab8cb), so a failed later lookup would fault; when all lookups succeed only participant 0 is processed.
 - No GOLD address in the source header; functions.tsv lists GOLD 0x004ab6b0.

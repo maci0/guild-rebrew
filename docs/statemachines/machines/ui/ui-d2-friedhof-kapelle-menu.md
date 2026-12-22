@@ -60,18 +60,18 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | open |  | Menu loop | The game calls the function, which starts this dialog. |  | `d2_ClearStatusTextSlots` | `d2_RunFriedhofKapelleMenu.c:50` |
-| 1 | Menu loop | click-produktion | `ui_flags & 0x200` | d2_RunProduktionDialog | The player clicks this contact in the room and its dialog opens. |  | `d2_RunProduktionDialog` | `d2_RunFriedhofKapelleMenu.c:62` |
-| 2 | Menu loop | click-transport | `ui_flags & 0x200` | d2_OpenTransportPanel | The player clicks this contact in the room and its dialog opens. |  | `d2_OpenTransportPanel` | `d2_RunFriedhofKapelleMenu.c:65` |
-| 3 | Menu loop | click-meisterbrief | `ui_flags & 0x200` | d2_OpenMeisterbriefDialog | The player clicks this contact in the room and its dialog opens. |  | `d2_OpenMeisterbriefDialog` | `d2_RunFriedhofKapelleMenu.c:68` |
-| 4 | Menu loop | click-gehilfenbuch | `ui_flags & 0x200` | d2_RunPersonalbuchDialog | The player clicks this contact in the room and its dialog opens. |  | `d2_RunPersonalbuchDialog` | `d2_RunFriedhofKapelleMenu.c:71` |
-| 5 | Menu loop | click-lager | `ui_flags & 0x200` | d2_ShowLagerOptions | The player clicks this contact in the room and its dialog opens. |  | `d2_ShowLagerOptions` | `d2_RunFriedhofKapelleMenu.c:74` |
-| 6 | d2_RunProduktionDialog | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunFriedhofKapelleMenu.c:50` |
-| 7 | d2_OpenTransportPanel | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunFriedhofKapelleMenu.c:50` |
-| 8 | d2_OpenMeisterbriefDialog | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunFriedhofKapelleMenu.c:50` |
-| 9 | d2_RunPersonalbuchDialog | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunFriedhofKapelleMenu.c:50` |
-| 10 | d2_ShowLagerOptions | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunFriedhofKapelleMenu.c:50` |
-| 11 | Menu loop | leave |  | Loop ended | The frame loop ends, for example because the player left the room. |  |  | `d2_RunFriedhofKapelleMenu.c:50` |
+| 0 | Not running | open |  | Menu loop | The game calls the function, which starts this dialog. |  | `d2_ClearStatusTextSlots` | `d2_RunFriedhofKapelleMenu.c:51` |
+| 1 | Menu loop | click-produktion | `ui_flags & 0x200` | d2_RunProduktionDialog | The player clicks this contact in the room and its dialog opens. |  | `d2_RunProduktionDialog` | `d2_RunFriedhofKapelleMenu.c:63` |
+| 2 | Menu loop | click-transport | `ui_flags & 0x200` | d2_OpenTransportPanel | The player clicks this contact in the room and its dialog opens. |  | `d2_OpenTransportPanel` | `d2_RunFriedhofKapelleMenu.c:66` |
+| 3 | Menu loop | click-meisterbrief | `ui_flags & 0x200` | d2_OpenMeisterbriefDialog | The player clicks this contact in the room and its dialog opens. |  | `d2_OpenMeisterbriefDialog` | `d2_RunFriedhofKapelleMenu.c:69` |
+| 4 | Menu loop | click-gehilfenbuch | `ui_flags & 0x200` | d2_RunPersonalbuchDialog | The player clicks this contact in the room and its dialog opens. |  | `d2_RunPersonalbuchDialog` | `d2_RunFriedhofKapelleMenu.c:72` |
+| 5 | Menu loop | click-lager | `ui_flags & 0x200` | d2_ShowLagerOptions | The player clicks this contact in the room and its dialog opens. |  | `d2_ShowLagerOptions` | `d2_RunFriedhofKapelleMenu.c:75` |
+| 6 | d2_RunProduktionDialog | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunFriedhofKapelleMenu.c:51` |
+| 7 | d2_OpenTransportPanel | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunFriedhofKapelleMenu.c:51` |
+| 8 | d2_OpenMeisterbriefDialog | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunFriedhofKapelleMenu.c:51` |
+| 9 | d2_RunPersonalbuchDialog | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunFriedhofKapelleMenu.c:51` |
+| 10 | d2_ShowLagerOptions | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunFriedhofKapelleMenu.c:51` |
+| 11 | Menu loop | leave |  | Loop ended | The frame loop ends, for example because the player left the room. |  |  | `d2_RunFriedhofKapelleMenu.c:51` |
 
 ## Events
 

@@ -44,8 +44,8 @@ stateDiagram-v2
 | 0 | Not loaded | acquire | `!cached && load_ok` | Loaded and referenced | The model is loaded, appended to the model list and counted once. The extra part (variant -1) and, when (d3_LODMode & 0x7f) == 1, LOD variants 1 and 2 are loaded and counted the same way. | `refs = refs + 1` | `d3_LoadCachedModel` `d3_LoadAGF` | `d3_AcquireModel.c:29` |
 | 1 | Not loaded | acquire | `!cached && !load_ok` | Not loaded | The AGF file is missing or fails to load and 0 is returned. The extra part (variant -1) and, in LOD mode 1, LOD variants 1 and 2 are still loaded and counted (d3_AcquireModel.c:31-45). |  | `d3_LoadCachedModel` | `d3_AcquireModel.c:27` |
 | 2 | Loaded and referenced | acquire | `cached` | Loaded and referenced | A cache hit returns the model without raising the count. |  |  | `d3_AcquireModel.c:20` |
-| 3 | Loaded and referenced | attach |  | Loaded and referenced | An object attaches the cached model: it copies the model texture set (raising each texture reference) and the model count rises by one, so this object holds its own reference. | `refs++` | `d3_FindCachedModel` `d3_AddRefTexture` | `d3_AttachModelPart.c:143` |
-| 4 | Not loaded | attach |  | Not loaded | The model is not in the cache, so nothing is attached and no count changes. |  |  | `d3_AttachModelPart.c:106` |
+| 3 | Loaded and referenced | attach |  | Loaded and referenced | An object attaches the cached model: it copies the model texture set (raising each texture reference) and the model count rises by one, so this object holds its own reference. | `refs++` | `d3_FindCachedModel` `d3_AddRefTexture` | `d3_AttachModelPart.c:161` |
+| 4 | Not loaded | attach |  | Not loaded | The model is not in the cache, so nothing is attached and no count changes. |  |  | `d3_AttachModelPart.c:124` |
 | 5 | Loaded and referenced | release | `refs > 1` | Loaded and referenced | Other references remain, so the model stays. | `refs = refs - 1` |  | `d3_ReleaseAGFMesh.c:28` |
 | 6 | Loaded and referenced | release | `refs <= 1` | Not loaded | The last reference is gone: the model is unlinked from d3_ModelList, its textures are released, the texture and index arrays are freed, the original and optimized COM meshes are released and the block is freed. | `refs = refs - 1` | `d3_ReleaseTexture` `m_FreeTracked` | `d3_ReleaseAGFMesh.c:31` |
 
@@ -76,5 +76,5 @@ stateDiagram-v2
 
 ## Notes
 
-- d3_ResetScene.c:79 and d3_Shutdown.c:227 call the release callback of d3_ModelListHead in a loop until the list is empty, so a model with several references is released once per remaining reference.
+- d3_ResetScene.c:78 and d3_Shutdown.c:227 call the release callback of d3_ModelListHead in a loop until the list is empty, so a model with several references is released once per remaining reference.
 - Because a cache hit in d3_AcquireModel does not raise the count, several holders of one model can share a single reference. The only other code that raises +0x1e0 is d3_AttachModelPart (GOLDTL 0x00449ba0, RELOC, increment at 0x00449da4), called four times from d3_AttachCachedModelParts for the main part, the extra part and LOD parts 1 and 2; a scan of all GOLDTL functions for writes to displacement 0x1e0 finds no other model writer (d2_CreateElementCore 0x00469bc0 writes +0x1e0 of a GUI control, a different record).

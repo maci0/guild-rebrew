@@ -53,17 +53,17 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not created | create | `!flag2` | 0 Waiting for notice time | This peer did not create the threat (kind 0x2e is HE_DROHEN, to threaten, in he_ActionNames), so it applies no penalty and records no crime. Without flags & 2 the create handler only sets pending_command_id = -1. The record stays in state 0 with the due time from the request. |  |  | `he_StartAction0x2e.c:41` |
-| 1 | Not created | create | `a_found && b_found` | 0 Waiting for notice time | The threat takes effect at creation: the victim (+0xac) likes the threatener (+0xb0) 20 points less, crime 0x13 is put on record and the follow-up notice is scheduled 48 hours ahead. Posts message 0x175a to the victim when its entity_state is 6 or 7. | `relation_delta = -20`<br>`crime_recorded = 1` | `gm_AddTime` `cm_SendSetHE` `cm_RequestCopyEntityData` `he_PostEntityMessage` `gm_TryRecordCrime` | `he_StartAction0x2e.c:48` |
-| 2 | Not created | create | `!(a_found && b_found)` | -1 Cancelled | One of the two characters no longer exists, so the action is called off at once (due_time = now, cm_SendSetHE(-1)). The code does not return here and continues into the normal path with a null entity pointer; see notes. |  | `cm_SendSetHE` | `he_StartAction0x2e.c:44` |
-| 3 | any state | cancel |  | -2 Owner invalid | The owner of the threat is gone or dead, so the threatener gets no notice. |  |  | `he_CancelInvalidBuildingAction.c:74` |
-| 4 | -1 Cancelled | tick |  | Freed | The ended action is removed: its data is released and the slot is cleared. |  | `he_FreeAction` | `he_HandleAction0x2e.c:49` |
-| 5 | -2 Owner invalid | tick |  | Freed | The ended action is removed: its data is released and the slot is cleared. |  | `he_FreeAction` | `he_HandleAction0x2e.c:49` |
-| 6 | 0 Waiting for notice time | tick | `replica` | 0 Waiting for notice time | This peer only holds a copy of the threat. It posts no notice and waits for the driving peer to end it. |  |  | `he_HandleAction0x2e.c:22` |
-| 7 | 0 Waiting for notice time | tick | `!cmd_done` | 0 Waiting for notice time | Waits for the pending command. |  |  | `he_HandleAction0x2e.c:25` |
-| 8 | 0 Waiting for notice time | tick | `!(a_found && b_found)` | -1 Cancelled | One of the two characters has vanished since creation, so the action is called off without the notice. |  | `cm_SendSetHE` | `he_HandleAction0x2e.c:32` |
-| 9 | 0 Waiting for notice time | tick | `flag2` | -1 Cancelled | The waiting time is over. The threatener gets the notice, text 0x175d (icon 0x5fa), and the action ends; due_time = now + 1 minute, cm_SendSetHE(-1). | `notice_posted = 1` | `io_FormatTextBuffer` `he_PostEntityMessage` `gm_AddTime` `cm_SendSetHE` | `he_HandleAction0x2e.c:40` |
-| 10 | 0 Waiting for notice time | tick |  | -1 Cancelled | The waiting time is over and the action ends. This peer does not post the notice because flags & 2 is clear. |  | `gm_AddTime` `cm_SendSetHE` | `he_HandleAction0x2e.c:44` |
+| 0 | Not created | create | `!flag2` | 0 Waiting for notice time | This peer did not create the threat (kind 0x2e is HE_DROHEN, to threaten, in he_ActionNames), so it applies no penalty and records no crime. Without flags & 2 the create handler only sets pending_command_id = -1. The record stays in state 0 with the due time from the request. |  |  | `he_StartAction0x2e.c:42` |
+| 1 | Not created | create | `a_found && b_found` | 0 Waiting for notice time | The threat takes effect at creation: the victim (+0xac) likes the threatener (+0xb0) 20 points less, crime 0x13 is put on record and the follow-up notice is scheduled 48 hours ahead. Posts message 0x175a to the victim when its entity_state is 6 or 7. | `relation_delta = -20`<br>`crime_recorded = 1` | `gm_AddTime` `cm_SendSetHE` `cm_RequestCopyEntityData` `he_PostEntityMessage` `gm_TryRecordCrime` | `he_StartAction0x2e.c:49` |
+| 2 | Not created | create | `!(a_found && b_found)` | -1 Cancelled | One of the two characters no longer exists, so the action is called off at once (due_time = now, cm_SendSetHE(-1)). The code does not return here and continues into the normal path with a null entity pointer; see notes. |  | `cm_SendSetHE` | `he_StartAction0x2e.c:45` |
+| 3 | any state | cancel |  | -2 Owner invalid | The owner of the threat is gone or dead, so the threatener gets no notice. |  |  | `he_CancelInvalidBuildingAction.c:75` |
+| 4 | -1 Cancelled | tick |  | Freed | The ended action is removed: its data is released and the slot is cleared. |  | `he_FreeAction` | `he_HandleAction0x2e.c:50` |
+| 5 | -2 Owner invalid | tick |  | Freed | The ended action is removed: its data is released and the slot is cleared. |  | `he_FreeAction` | `he_HandleAction0x2e.c:50` |
+| 6 | 0 Waiting for notice time | tick | `replica` | 0 Waiting for notice time | This peer only holds a copy of the threat. It posts no notice and waits for the driving peer to end it. |  |  | `he_HandleAction0x2e.c:23` |
+| 7 | 0 Waiting for notice time | tick | `!cmd_done` | 0 Waiting for notice time | Waits for the pending command. |  |  | `he_HandleAction0x2e.c:26` |
+| 8 | 0 Waiting for notice time | tick | `!(a_found && b_found)` | -1 Cancelled | One of the two characters has vanished since creation, so the action is called off without the notice. |  | `cm_SendSetHE` | `he_HandleAction0x2e.c:33` |
+| 9 | 0 Waiting for notice time | tick | `flag2` | -1 Cancelled | The waiting time is over. The threatener gets the notice, text 0x175d (icon 0x5fa), and the action ends; due_time = now + 1 minute, cm_SendSetHE(-1). | `notice_posted = 1` | `io_FormatTextBuffer` `he_PostEntityMessage` `gm_AddTime` `cm_SendSetHE` | `he_HandleAction0x2e.c:41` |
+| 10 | 0 Waiting for notice time | tick |  | -1 Cancelled | The waiting time is over and the action ends. This peer does not post the notice because flags & 2 is clear. |  | `gm_AddTime` `cm_SendSetHE` | `he_HandleAction0x2e.c:45` |
 
 ## Events
 
@@ -78,7 +78,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `replica` | input | bool | 0 |  | flags & 4 (+0x78): this peer holds a copy of the record and does not drive it. |
-| `flag2` | input | bool | 1 |  | flags & 2 (+0x78): this peer created the action. Set only on the peer that issued the create request. Requesters put bit 2 in the request (for example amt_SendAction0x45.c:50); cm_ExCreateEvent.c:37-40 replaces it by bit 4 (replica) on a networked client that runs the create command without a status cell, and cm_ExecCommand passes a status cell only for commands this client queued itself (cm_IsQueuedCommandComplete.c:146-151). Without a network socket (cm_ExCreateEvent.c:28) the bit stays as requested. The handlers post messages and send state changes only when it is set. |
+| `flag2` | input | bool | 1 |  | flags & 2 (+0x78): this peer created the action. Set only on the peer that issued the create request. Requesters put bit 2 in the request (for example amt_SendAction0x45.c:51); cm_ExCreateEvent.c:38-41 replaces it by bit 4 (replica) on a networked client that runs the create command without a status cell, and cm_ExecCommand passes a status cell only for commands this client queued itself (cm_IsQueuedCommandComplete.c:148-153). Without a network socket (cm_ExCreateEvent.c:29) the bit stays as requested. The handlers post messages and send state changes only when it is set. |
 | `cmd_done` | input | bool | 1 |  | pending_command_id is -1 or cm_GetCommandStatus(pending_command_id) != 0. |
 | `a_found` | input | bool | 1 |  | gm_LookupEntityRecordById(+0xac) found the threatened character. |
 | `b_found` | input | bool | 1 |  | gm_LookupEntityRecordById(+0xb0) found the character who threatens. |
@@ -95,8 +95,8 @@ stateDiagram-v2
 
 ## Notes
 
-- The name comes from he_ActionNames (client_tables.c:1145), index 46. he_CancelInvalidBuildingAction lists 0x2e among the kinds cancelled when the owner's health is 0 or less.
-- he_StartAction0x2e.c:44-47 sends cm_SendSetHE(-1) when an entity is missing but has no return, so it also sends cm_SendSetHE(0) and reads the missing entity. The machine models the -1 as the result; the real outcome with a null entity is not defined by the source.
+- The name comes from he_ActionNames (client_tables.c:1155), index 46. he_CancelInvalidBuildingAction lists 0x2e among the kinds cancelled when the owner's health is 0 or less.
+- he_StartAction0x2e.c:45-48 sends cm_SendSetHE(-1) when an entity is missing but has no return, so it also sends cm_SendSetHE(0) and reads the missing entity. The machine models the -1 as the result; the real outcome with a null entity is not defined by the source.
 - cm_SendSetHE changes action_state on every peer through cm_ExSetHE after the command round trip. The machine applies it at once.
 - Create handler registered for action kind 0x2e; the per-step handler is he_HandleAction0x2e, which owns the states after this decision.
 - Lines 44 to 51: after cm_SendSetHE(-1) for a missing entity there is no return, so cm_SendSetHE(0) is sent as well and the entity pointers are read while one is null. The function status is RELOC in all three clients, so this is the shipped behavior.

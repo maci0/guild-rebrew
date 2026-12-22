@@ -3,6 +3,7 @@ import { evalNode, parseAction, parseExpr, runAction } from "../src/expr";
 import { mermaidOf } from "../src/mermaid";
 import { type Machine, validateMachine } from "../src/schema";
 import { Sim } from "../src/sim";
+import { renderSvg } from "../src/svg";
 
 const ev = (src: string, env: Record<string, number> = {}): number => evalNode(parseExpr(src), env);
 
@@ -124,4 +125,13 @@ test("Mermaid labels keep comparison operators", () => {
   const text = mermaidOf(m);
   expect(text).toContain("lock [n ＜ 3 && key ≥ 1]");
   expect(text).toContain("s3 --> [*]");
+});
+
+test("diagrams paint every line before the first label and link labels to their transition", async () => {
+  const m = structuredClone(door);
+  const svg = await renderSvg(m);
+  expect(svg.lastIndexOf('class="fa-line"')).toBeLessThan(svg.indexOf('class="fa-lbg"'));
+  m.transitions.forEach((t, i) => {
+    if (t.event || t.guard) expect(svg).toContain(`<g class="fa-edge" data-i="${i}">\n<rect class="fa-lbg"`);
+  });
 });

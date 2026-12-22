@@ -41,10 +41,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 Pending | cancel |  | -1 / -2 End | The action is cancelled from outside before it finished its work. |  |  | `he_RunWorkerStealAction.c:37` |
-| 1 | -1 / -2 End | step |  | Freed | A cancelled action is dropped without doing anything more. |  | `he_FreeAction` | `he_RunWorkerStealAction.c:39` |
-| 2 | 0 Pending | step | `employed && unhappy && storage_found && items > 0` | Freed | The employee steals one random item from the storage and the employer is told what is missing and what it was worth. Random item: cm_SendSellObjekt(-1, storage id, item, 1, active town, 0), then text 0x1bb9 with the item and its season price (code 0x5f2, _NACHRICHTEN_HS_09). | `stolen = 1` | `gm_LookupEntityRecordById` `gm_GetEntityRelation` `gm_QueryEntities` `gm_FindBuildingPrimarySlot` `gm_NextEntityQueryMatch` `gm_RandomMod` `gm_GetSeasonPrice` `cm_SendSellObjekt` `io_FormatTextBuffer` `he_MessageBoxQuickjump` `he_FreeAction` | `he_RunWorkerStealAction.c:64` |
-| 3 | 0 Pending | step |  | Freed | No theft: the employee is gone or content enough, or the storage is missing or empty. |  | `gm_LookupEntityRecordById` `gm_GetEntityRelation` `gm_QueryEntities` `gm_FindBuildingPrimarySlot` `gm_NextEntityQueryMatch` `he_FreeAction` | `he_RunWorkerStealAction.c:90` |
+| 0 | 0 Pending | cancel |  | -1 / -2 End | The action is cancelled from outside before it finished its work. |  |  | `he_RunWorkerStealAction.c:38` |
+| 1 | -1 / -2 End | step |  | Freed | A cancelled action is dropped without doing anything more. |  | `he_FreeAction` | `he_RunWorkerStealAction.c:40` |
+| 2 | 0 Pending | step | `employed && unhappy && storage_found && items > 0` | Freed | The employee steals one random item from the storage and the employer is told what is missing and what it was worth. Random item: cm_SendSellObjekt(-1, storage id, item, 1, active town, 0), then text 0x1bb9 with the item and its season price (code 0x5f2, _NACHRICHTEN_HS_09). | `stolen = 1` | `gm_LookupEntityRecordById` `gm_GetEntityRelation` `gm_QueryEntities` `gm_FindBuildingPrimarySlot` `gm_NextEntityQueryMatch` `gm_RandomMod` `gm_GetSeasonPrice` `cm_SendSellObjekt` `io_FormatTextBuffer` `he_MessageBoxQuickjump` `he_FreeAction` | `he_RunWorkerStealAction.c:65` |
+| 3 | 0 Pending | step |  | Freed | No theft: the employee is gone or content enough, or the storage is missing or empty. |  | `gm_LookupEntityRecordById` `gm_GetEntityRelation` `gm_QueryEntities` `gm_FindBuildingPrimarySlot` `gm_NextEntityQueryMatch` `he_FreeAction` | `he_RunWorkerStealAction.c:91` |
 
 ## Events
 
@@ -72,4 +72,4 @@ stateDiagram-v2
 ## Notes
 
 - RELOC in GOLD 0x0055e670, GOLDTL 0x00566950 and GOLDDETL 0x0054c9e0.
-- The item list buffer holds 32 pointers and the fill loop has no bound (he_RunWorkerStealAction.c:60).
+- The item list buffer holds 32 pointers and the fill loop has no bound (he_RunWorkerStealAction.c:61).

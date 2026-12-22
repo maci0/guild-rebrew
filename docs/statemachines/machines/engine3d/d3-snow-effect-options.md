@@ -94,4 +94,4 @@ stateDiagram-v2
 - GOLD.d3_SetSnowEffectOptions.c is the same body with an int* first parameter.
 - GOLDDETL is NEAR_MATCHING for this function. GoldTL and Gold are RELOC and were used.
 - The code that steps the count and wind transitions between their start and end ticks is not covered by this machine.
-- Callers: d3_UpdateWeatherAndSkyBlend.c:73 (opcode 1) and :98 (opcode 2 with the two wind components -c[hour] * lim * 2.0 and -d[hour] * lim * 2.0, then 1000), so +0x4c and +0x50, which the C file names size4c and size50, receive wind values; gm_UpdateWeatherAndSky.c:173-174 sends opcode 0 with count 0 plus opcode 3 with 0xff, and a count transition to 0.
+- Callers: d3_UpdateWeatherAndSkyBlend.c:69 (opcode 1) and :98 (opcode 2 with the two wind components -c[hour] * lim * 2.0 and -d[hour] * lim * 2.0, then 1000), so +0x4c and +0x50, which the C file names size4c and size50, receive wind values; gm_UpdateWeatherAndSky.c:158-159 sends opcode 0 with count 0 plus opcode 3 with 0xff, and a count transition to 0.

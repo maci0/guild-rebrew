@@ -44,10 +44,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter |  | Hotspot loop | The player enters the confessional view. The status texts are cleared. |  | `d2_ClearStatusTextSlots` | `d2_RunBeichtstuhlMenu.c:19` |
-| 1 | Hotspot loop | click-beichte | `!ui_flag_200` | Confession dialog | The player clicks the confessional as a visitor. The confession dialog opens. |  | `d2_OpenBeichteDialog` | `d2_RunBeichtstuhlMenu.c:24` |
-| 2 | Confession dialog | dialog-closed |  | Hotspot loop | The confession dialog closed. The room becomes clickable again. |  |  | `d2_RunBeichtstuhlMenu.c:25` |
-| 3 | Hotspot loop | frame | `!frame_loop_alive` | Left | The frame loop ended, for example because the player left the room. The confessional view closes. |  |  | `d2_RunBeichtstuhlMenu.c:20` |
+| 0 | Not running | enter |  | Hotspot loop | The player enters the confessional view. The status texts are cleared. |  | `d2_ClearStatusTextSlots` | `d2_RunBeichtstuhlMenu.c:20` |
+| 1 | Hotspot loop | click-beichte | `!ui_flag_200` | Confession dialog | The player clicks the confessional as a visitor. The confession dialog opens. |  | `d2_OpenBeichteDialog` | `d2_RunBeichtstuhlMenu.c:25` |
+| 2 | Confession dialog | dialog-closed |  | Hotspot loop | The confession dialog closed. The room becomes clickable again. |  |  | `d2_RunBeichtstuhlMenu.c:26` |
+| 3 | Hotspot loop | frame | `!frame_loop_alive` | Left | The frame loop ended, for example because the player left the room. The confessional view closes. |  |  | `d2_RunBeichtstuhlMenu.c:21` |
 
 ## Events
 

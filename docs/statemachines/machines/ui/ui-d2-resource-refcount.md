@@ -39,17 +39,17 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 unused | add |  | > 0 in use | The first control that uses the image takes a reference and stamps the time. | `refs++`<br>`last_use = ticks` |  | `d2_AddRefcount.c:30` |
-| 1 | > 0 in use | add |  | > 0 in use | Another control uses the same image. | `refs++`<br>`last_use = ticks` |  | `d2_AddRefcount.c:30` |
-| 2 | > 0 in use | sub | `refs > 1` | > 0 in use | One of several users goes away. | `refs--` |  | `d2_DecrementRefcount.c:17` |
-| 3 | > 0 in use | sub | `refs == 1` | 0 unused | The last user goes away. | `refs--` |  | `d2_DecrementRefcount.c:17` |
-| 4 | 0 unused | sub |  | 0 unused | Releasing an unused resource only reports 'd2_SubRefcount: invalid refcount!' as a client message. |  |  | `d2_DecrementRefcount.c:20` |
+| 0 | 0 unused | add |  | > 0 in use | The first control that uses the image takes a reference and stamps the time. | `refs++`<br>`last_use = ticks` |  | `d2_AddRefcount.c:31` |
+| 1 | > 0 in use | add |  | > 0 in use | Another control uses the same image. | `refs++`<br>`last_use = ticks` |  | `d2_AddRefcount.c:31` |
+| 2 | > 0 in use | sub | `refs > 1` | > 0 in use | One of several users goes away. | `refs--` |  | `d2_DecrementRefcount.c:18` |
+| 3 | > 0 in use | sub | `refs == 1` | 0 unused | The last user goes away. | `refs--` |  | `d2_DecrementRefcount.c:18` |
+| 4 | 0 unused | sub |  | 0 unused | Releasing an unused resource only reports 'd2_SubRefcount: invalid refcount!' as a client message. |  |  | `d2_DecrementRefcount.c:21` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `add` | d2_AddRefcount(i) | A control or backdrop that shows this resource is created (d2_CreateElementCore, d2_CreateGuiElement, d2_CreateField, d2_CreateTextButton, d2_LoadForm, d2_SetBackdropResource and d2_gui.c:37). |
+| `add` | d2_AddRefcount(i) | A control or backdrop that shows this resource is created (d2_CreateElementCore, d2_CreateGuiElement, d2_CreateField, d2_CreateTextButton, d2_LoadForm, d2_SetBackdropResource and d2_gui.c:38). |
 | `sub` | d2_DecrementRefcount(i) | A control that showed this resource goes away. |
 
 ## Variables

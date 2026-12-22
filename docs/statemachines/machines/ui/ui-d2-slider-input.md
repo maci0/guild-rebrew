@@ -42,11 +42,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | frame | `!on_slider` | Not touching a slider | No enabled slider is under the mouse, so nothing happens. |  |  | `d2_HandleSliderInput.c:122` |
-| 1 | any state | frame | `held && on_bar` | Dragging the bar | The value is computed from the mouse position along the bar (horizontal with flag 2, vertical with flag 1) and clamped. | `x = mouse_value`<br>`value = x < lo ? lo : ((has_limit && x > limit) ? limit : (x > hi ? hi : x))` |  | `d2_HandleSliderInput.c:157` |
-| 2 | any state | frame | `pressed && arrow == 1` | Stepped by an arrow | A click on the first arrow lowers the value by one. | `x = value - 1`<br>`value = x < lo ? lo : ((has_limit && x > limit) ? limit : (x > hi ? hi : x))` |  | `d2_HandleSliderInput.c:198` |
-| 3 | any state | frame | `pressed && arrow == 2` | Stepped by an arrow | A click on the second arrow raises the value by one. | `x = value + 1`<br>`value = x < lo ? lo : ((has_limit && x > limit) ? limit : (x > hi ? hi : x))` |  | `d2_HandleSliderInput.c:210` |
-| 4 | any state | frame |  | Not touching a slider | The mouse is on the slider but neither drags nor clicks an arrow. |  |  | `d2_HandleSliderInput.c:192` |
+| 0 | any state | frame | `!on_slider` | Not touching a slider | No enabled slider is under the mouse, so nothing happens. |  |  | `d2_HandleSliderInput.c:123` |
+| 1 | any state | frame | `held && on_bar` | Dragging the bar | The value is computed from the mouse position along the bar (horizontal with flag 2, vertical with flag 1) and clamped. | `x = mouse_value`<br>`value = x < lo ? lo : ((has_limit && x > limit) ? limit : (x > hi ? hi : x))` |  | `d2_HandleSliderInput.c:158` |
+| 2 | any state | frame | `pressed && arrow == 1` | Stepped by an arrow | A click on the first arrow lowers the value by one. | `x = value - 1`<br>`value = x < lo ? lo : ((has_limit && x > limit) ? limit : (x > hi ? hi : x))` |  | `d2_HandleSliderInput.c:199` |
+| 3 | any state | frame | `pressed && arrow == 2` | Stepped by an arrow | A click on the second arrow raises the value by one. | `x = value + 1`<br>`value = x < lo ? lo : ((has_limit && x > limit) ? limit : (x > hi ? hi : x))` |  | `d2_HandleSliderInput.c:211` |
+| 4 | any state | frame |  | Not touching a slider | The mouse is on the slider but neither drags nor clicks an arrow. |  |  | `d2_HandleSliderInput.c:193` |
 
 ## Events
 
@@ -81,6 +81,6 @@ stateDiagram-v2
 
 - RELOC in GOLDTL and GOLDDETL (694 bytes). GOLD (0x00477b90, 807 bytes, SIZE_MISMATCH) was read from the binary. It has the same tests, clamps and arrow steps as the GOLD branch of the C body: the capture global 0x5febcc (0x00477ba0 to 0x00477bb9, set at 0x00477cb9), the drag tests for flags 2 and 1, the clamp to min, limit (flag 0x10) and max, and the reversed arrow direction for horizontal sliders (0x00477e46 to 0x00477e6d). The vertical drag position (0x00477d62) does not subtract the bar height.
 - In the code a drag and an arrow step can both run in the same call. The model takes the drag first.
-- The arrow step clamps with the flags word and the limit that only the drag block loads (d2_HandleSliderInput.c:148 and 152; native stack slots esp+8 and esp+0x20 read at 0x004742b4 and 0x004742bb). In a call where the button counts as pressed or double clicked but not held, the flag 0x10 limit test reads whatever those stack slots hold. Whether io_LeftButtonPressed can be set without io_LeftButtonHeld was not checked.
+- The arrow step clamps with the flags word and the limit that only the drag block loads (d2_HandleSliderInput.c:149 and 153; native stack slots esp+8 and esp+0x20 read at 0x004742b4 and 0x004742bb). In a call where the button counts as pressed or double clicked but not held, the flag 0x10 limit test reads whatever those stack slots hold. Whether io_LeftButtonPressed can be set without io_LeftButtonHeld was not checked.
 - Per the GOLD branch of the C body, GOLD keeps the dragged slider captured in a global at 0x5febcc while the button is held and reverses the arrow direction for horizontal sliders. The add-on editions have no capture.
 - When the slider's window is itself being dragged (owner +0x198), the stored capture coordinates replace the live mouse position.

@@ -76,34 +76,34 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Record allocated | create | `duplicate` | Record freed | This employee is already being promoted, so the second order is dropped. |  | `he_StartHandlungSearch` `he_FreeAction` | `he_StartBefoerdern.c:26` |
-| 1 | Record allocated | create | `!target_found` | Record freed | The employee does not exist, so the order is dropped. |  | `he_FreeAction` | `he_StartBefoerdern.c:35` |
-| 2 | Record allocated | create |  | 0 Apply role change | The promotion starts and the employee is marked as busy. +0xb0 = -1, due time = now + 1 second. With flags & 2 it sets bit 0x1000000 at entity+0x1cc. | `busy_bit = host` | `gm_AddTime` `cm_RequestChangeBits` | `he_StartBefoerdern.c:39` |
-| 3 | any state | cancel |  | -2 Owner invalid | The owner entity of the action no longer exists or was replaced. The framework marks the record so the handler removes it on this dispatch. Kind 0x32 is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction.c:74` |
-| 4 | any state | abort |  | -1 Cancelled | Another part of the game cancels this action. The handler sees the cancel value on its next dispatch. |  |  | `command.c:5567` |
-| 5 | any state | tick | `cmd_done && !target_found` | Record freed | Target entity gone: free without clearing the bit. |  | `he_FreeAction` | `he_RunBefoerdern.c:155` |
-| 6 | -1 Cancelled | tick | `!cmd_done` | -1 Cancelled | The last network command sent by this action is not confirmed yet, so the handler waits for it. |  |  | `he_RunBefoerdern.c:48` |
-| 7 | -2 Owner invalid | tick | `!cmd_done` | -2 Owner invalid | The last network command sent by this action is not confirmed yet, so the handler waits for it. |  |  | `he_RunBefoerdern.c:48` |
-| 8 | -1 Cancelled | tick | `other_scene` | -1 Cancelled | The employee's character belongs to another scene than the one of this action. The handler does nothing until that changes. |  |  | `he_RunBefoerdern.c:56` |
-| 9 | -2 Owner invalid | tick | `other_scene` | -2 Owner invalid | The employee's character belongs to another scene than the one of this action. The handler does nothing until that changes. |  |  | `he_RunBefoerdern.c:56` |
-| 10 | -1 Cancelled | tick |  | Record freed | The cancelled action is removed and its record slot released. | `busy_bit = host ? 0 : busy_bit` | `cm_RequestChangeBits` `he_FreeAction` | `he_RunBefoerdern.c:148` |
-| 11 | -2 Owner invalid | tick |  | Record freed | The cancelled action is removed and its record slot released. | `busy_bit = host ? 0 : busy_bit` | `cm_RequestChangeBits` `he_FreeAction` | `he_RunBefoerdern.c:148` |
-| 12 | 0 Apply role change | tick | `!cmd_done` | 0 Apply role change | The last network command sent by this action is not confirmed yet, so the handler waits for it. |  |  | `he_RunBefoerdern.c:48` |
-| 13 | 0 Apply role change | tick | `other_scene` | 0 Apply role change | The employee's character is in another scene. The promotion waits. |  |  | `he_RunBefoerdern.c:56` |
-| 14 | 0 Apply role change | tick |  | 1 Wait for role command | With flags & 2: +0xb0 = gm_ApplyPromotionRoleChange(entity). action_state++ written directly. |  | `gm_ApplyPromotionRoleChange` | `he_RunBefoerdern.c:65` |
-| 15 | 1 Wait for role command | tick | `!cmd_done` | 1 Wait for role command | The last network command sent by this action is not confirmed yet, so the handler waits for it. |  |  | `he_RunBefoerdern.c:48` |
-| 16 | 1 Wait for role command | tick | `other_scene` | 1 Wait for role command | The employee's character is in another scene. The promotion waits. |  |  | `he_RunBefoerdern.c:56` |
-| 17 | 1 Wait for role command | tick | `replica` | 1 Wait for role command | This peer only mirrors the action. The driving peer does the work, so nothing happens here. |  |  | `he_RunBefoerdern.c:69` |
-| 18 | 1 Wait for role command | tick | `!role_cmd_done` | 1 Wait for role command | The role change command is still on its way through the network. The promotion waits for it. |  |  | `he_RunBefoerdern.c:73` |
-| 19 | 1 Wait for role command | tick |  | 2 Stop character script | The employee holds the new role; now the visible character has to change too. +0xb0 = -1, pending_command_id = cm_SendSetHE(2). |  | `cm_SendSetHE` | `he_RunBefoerdern.c:76` |
-| 20 | 2 Stop character script | tick | `!cmd_done` | 2 Stop character script | The last network command sent by this action is not confirmed yet, so the handler waits for it. |  |  | `he_RunBefoerdern.c:48` |
-| 21 | 2 Stop character script | tick | `other_scene` | 2 Stop character script | The employee's character is in another scene. The promotion waits. |  |  | `he_RunBefoerdern.c:56` |
-| 22 | 2 Stop character script | tick | `!has_character` | Record freed | No character model to replace. | `busy_bit = host ? 0 : busy_bit` | `cm_RequestChangeBits` `he_FreeAction` | `he_RunBefoerdern.c:83` |
-| 23 | 2 Stop character script | tick |  | 3 Respawn character | Requests exit of the character's script (character+0x28) when one is attached. action_state++ written directly. |  | `evt_FindScriptById` `evt_RequestScriptExit` | `he_RunBefoerdern.c:89` |
-| 24 | 3 Respawn character | tick | `!cmd_done` | 3 Respawn character | The last network command sent by this action is not confirmed yet, so the handler waits for it. |  |  | `he_RunBefoerdern.c:48` |
-| 25 | 3 Respawn character | tick | `other_scene` | 3 Respawn character | The employee's character is in another scene. The promotion waits. |  |  | `he_RunBefoerdern.c:56` |
-| 26 | 3 Respawn character | tick | `!script_done` | 3 Respawn character | Script still attached: return. |  |  | `he_RunBefoerdern.c:94` |
-| 27 | 3 Respawn character | tick |  | Record freed | Saves position, rotation, link ids and attachment name, destroys the character, spawns the new one, restores the links and starts the befoerdern effect script. | `respawned = 1`<br>`busy_bit = host ? 0 : busy_bit` | `d3_GetContextIndex` `d3_SelectSceneContext` `ch_DestroyCharacter` `ch_SpawnEntityCharacter` `ch_SetBodyAttachment` `evt_LoadGfxScript` `evt_CallScriptFunction` `cm_RequestChangeBits` `he_FreeAction` | `he_RunBefoerdern.c:144` |
+| 0 | Record allocated | create | `duplicate` | Record freed | This employee is already being promoted, so the second order is dropped. |  | `he_StartHandlungSearch` `he_FreeAction` | `he_StartBefoerdern.c:27` |
+| 1 | Record allocated | create | `!target_found` | Record freed | The employee does not exist, so the order is dropped. |  | `he_FreeAction` | `he_StartBefoerdern.c:36` |
+| 2 | Record allocated | create |  | 0 Apply role change | The promotion starts and the employee is marked as busy. +0xb0 = -1, due time = now + 1 second. With flags & 2 it sets bit 0x1000000 at entity+0x1cc. | `busy_bit = host` | `gm_AddTime` `cm_RequestChangeBits` | `he_StartBefoerdern.c:40` |
+| 3 | any state | cancel |  | -2 Owner invalid | The owner entity of the action no longer exists or was replaced. The framework marks the record so the handler removes it on this dispatch. Kind 0x32 is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction.c:75` |
+| 4 | any state | abort |  | -1 Cancelled | Another part of the game cancels this action. The handler sees the cancel value on its next dispatch. |  |  | `command.c:5575` |
+| 5 | any state | tick | `cmd_done && !target_found` | Record freed | Target entity gone: free without clearing the bit. |  | `he_FreeAction` | `he_RunBefoerdern.c:156` |
+| 6 | -1 Cancelled | tick | `!cmd_done` | -1 Cancelled | The last network command sent by this action is not confirmed yet, so the handler waits for it. |  |  | `he_RunBefoerdern.c:49` |
+| 7 | -2 Owner invalid | tick | `!cmd_done` | -2 Owner invalid | The last network command sent by this action is not confirmed yet, so the handler waits for it. |  |  | `he_RunBefoerdern.c:49` |
+| 8 | -1 Cancelled | tick | `other_scene` | -1 Cancelled | The employee's character belongs to another scene than the one of this action. The handler does nothing until that changes. |  |  | `he_RunBefoerdern.c:57` |
+| 9 | -2 Owner invalid | tick | `other_scene` | -2 Owner invalid | The employee's character belongs to another scene than the one of this action. The handler does nothing until that changes. |  |  | `he_RunBefoerdern.c:57` |
+| 10 | -1 Cancelled | tick |  | Record freed | The cancelled action is removed and its record slot released. | `busy_bit = host ? 0 : busy_bit` | `cm_RequestChangeBits` `he_FreeAction` | `he_RunBefoerdern.c:149` |
+| 11 | -2 Owner invalid | tick |  | Record freed | The cancelled action is removed and its record slot released. | `busy_bit = host ? 0 : busy_bit` | `cm_RequestChangeBits` `he_FreeAction` | `he_RunBefoerdern.c:149` |
+| 12 | 0 Apply role change | tick | `!cmd_done` | 0 Apply role change | The last network command sent by this action is not confirmed yet, so the handler waits for it. |  |  | `he_RunBefoerdern.c:49` |
+| 13 | 0 Apply role change | tick | `other_scene` | 0 Apply role change | The employee's character is in another scene. The promotion waits. |  |  | `he_RunBefoerdern.c:57` |
+| 14 | 0 Apply role change | tick |  | 1 Wait for role command | With flags & 2: +0xb0 = gm_ApplyPromotionRoleChange(entity). action_state++ written directly. |  | `gm_ApplyPromotionRoleChange` | `he_RunBefoerdern.c:66` |
+| 15 | 1 Wait for role command | tick | `!cmd_done` | 1 Wait for role command | The last network command sent by this action is not confirmed yet, so the handler waits for it. |  |  | `he_RunBefoerdern.c:49` |
+| 16 | 1 Wait for role command | tick | `other_scene` | 1 Wait for role command | The employee's character is in another scene. The promotion waits. |  |  | `he_RunBefoerdern.c:57` |
+| 17 | 1 Wait for role command | tick | `replica` | 1 Wait for role command | This peer only mirrors the action. The driving peer does the work, so nothing happens here. |  |  | `he_RunBefoerdern.c:70` |
+| 18 | 1 Wait for role command | tick | `!role_cmd_done` | 1 Wait for role command | The role change command is still on its way through the network. The promotion waits for it. |  |  | `he_RunBefoerdern.c:74` |
+| 19 | 1 Wait for role command | tick |  | 2 Stop character script | The employee holds the new role; now the visible character has to change too. +0xb0 = -1, pending_command_id = cm_SendSetHE(2). |  | `cm_SendSetHE` | `he_RunBefoerdern.c:77` |
+| 20 | 2 Stop character script | tick | `!cmd_done` | 2 Stop character script | The last network command sent by this action is not confirmed yet, so the handler waits for it. |  |  | `he_RunBefoerdern.c:49` |
+| 21 | 2 Stop character script | tick | `other_scene` | 2 Stop character script | The employee's character is in another scene. The promotion waits. |  |  | `he_RunBefoerdern.c:57` |
+| 22 | 2 Stop character script | tick | `!has_character` | Record freed | No character model to replace. | `busy_bit = host ? 0 : busy_bit` | `cm_RequestChangeBits` `he_FreeAction` | `he_RunBefoerdern.c:84` |
+| 23 | 2 Stop character script | tick |  | 3 Respawn character | Requests exit of the character's script (character+0x28) when one is attached. action_state++ written directly. |  | `evt_FindScriptById` `evt_RequestScriptExit` | `he_RunBefoerdern.c:90` |
+| 24 | 3 Respawn character | tick | `!cmd_done` | 3 Respawn character | The last network command sent by this action is not confirmed yet, so the handler waits for it. |  |  | `he_RunBefoerdern.c:49` |
+| 25 | 3 Respawn character | tick | `other_scene` | 3 Respawn character | The employee's character is in another scene. The promotion waits. |  |  | `he_RunBefoerdern.c:57` |
+| 26 | 3 Respawn character | tick | `!script_done` | 3 Respawn character | Script still attached: return. |  |  | `he_RunBefoerdern.c:95` |
+| 27 | 3 Respawn character | tick |  | Record freed | Saves position, rotation, link ids and attachment name, destroys the character, spawns the new one, restores the links and starts the befoerdern effect script. | `respawned = 1`<br>`busy_bit = host ? 0 : busy_bit` | `d3_GetContextIndex` `d3_SelectSceneContext` `ch_DestroyCharacter` `ch_SpawnEntityCharacter` `ch_SetBodyAttachment` `evt_LoadGfxScript` `evt_CallScriptFunction` `cm_RequestChangeBits` `he_FreeAction` | `he_RunBefoerdern.c:145` |
 
 ## Events
 
@@ -139,6 +139,6 @@ stateDiagram-v2
 
 ## Notes
 
-- State 3 reads character_instance+0x28 before the null check at he_RunBefoerdern.c:96. A missing character in state 3 is not handled separately by the code.
+- State 3 reads character_instance+0x28 before the null check at he_RunBefoerdern.c:97. A missing character in state 3 is not handled separately by the code.
 - States 0 to 1 and 2 to 3 are local writes; only state 2 is sent with cm_SendSetHE.
-- Any other state value returns without freeing (default case, he_RunBefoerdern.c:152).
+- Any other state value returns without freeing (default case, he_RunBefoerdern.c:153).

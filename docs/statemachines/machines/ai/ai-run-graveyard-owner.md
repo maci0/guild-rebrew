@@ -49,11 +49,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | run | `!home_ok \|\| power > 3` | Rejected | The target building is gone or the power is unknown. | `ret = 0`<br>returns `0` |  | `ai_RunGraveyardOwner.c:24` |
-| 1 | any state | run | `power == 0` | Heimsuchung sent | The graveyard owner sends a haunting. | `ret = 0x3d`<br>`msg = 0x88`<br>returns `0x3d` | `ai_SendHeimsuchung` `cm_SendCopyEntityData` | `ai_RunGraveyardOwner.c:27` |
-| 2 | any state | run | `power == 1` | Necromancer fog sent | The graveyard owner calls the fog. | `ret = 0x3d`<br>`msg = 0x90`<br>returns `0x3d` | `ai_SendNecromancerFog` `cm_SendCopyEntityData` | `ai_RunGraveyardOwner.c:29` |
-| 3 | any state | run | `power == 2` | Hauch des Verfalls sent | The graveyard owner lets the building decay. | `ret = 0x3d`<br>`msg = 0x89`<br>returns `0x3d` | `ai_SendHauchDesVerfalls` `cm_SendCopyEntityData` | `ai_RunGraveyardOwner.c:31` |
-| 4 | any state | run | `power == 3` | Death pact sent | The graveyard owner seals a death pact. This path cannot fail. | `ret = 0x3d`<br>`msg = 0x8a`<br>returns `0x3d` | `ai_RunDeathPact` `cm_SendCopyEntityData` | `ai_RunGraveyardOwner.c:33` |
+| 0 | any state | run | `!home_ok \|\| power > 3` | Rejected | The target building is gone or the power is unknown. | `ret = 0`<br>returns `0` |  | `ai_RunGraveyardOwner.c:25` |
+| 1 | any state | run | `power == 0` | Heimsuchung sent | The graveyard owner sends a haunting. | `ret = 0x3d`<br>`msg = 0x88`<br>returns `0x3d` | `ai_SendHeimsuchung` `cm_SendCopyEntityData` | `ai_RunGraveyardOwner.c:28` |
+| 2 | any state | run | `power == 1` | Necromancer fog sent | The graveyard owner calls the fog. | `ret = 0x3d`<br>`msg = 0x90`<br>returns `0x3d` | `ai_SendNecromancerFog` `cm_SendCopyEntityData` | `ai_RunGraveyardOwner.c:30` |
+| 3 | any state | run | `power == 2` | Hauch des Verfalls sent | The graveyard owner lets the building decay. | `ret = 0x3d`<br>`msg = 0x89`<br>returns `0x3d` | `ai_SendHauchDesVerfalls` `cm_SendCopyEntityData` | `ai_RunGraveyardOwner.c:32` |
+| 4 | any state | run | `power == 3` | Death pact sent | The graveyard owner seals a death pact. This path cannot fail. | `ret = 0x3d`<br>`msg = 0x8a`<br>returns `0x3d` | `ai_RunDeathPact` `cm_SendCopyEntityData` | `ai_RunGraveyardOwner.c:34` |
 
 ## Events
 

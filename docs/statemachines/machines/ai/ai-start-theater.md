@@ -55,17 +55,17 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not evaluated | start |  | Preconditions | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartTheater.c:21` |
-| 1 | Rejected (returns 0) | start |  | Preconditions | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartTheater.c:21` |
-| 2 | Selected (returns 0x46) | start |  | Preconditions | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartTheater.c:21` |
-| 3 | Preconditions | automatic | `(a1 != 0x46 && a1 != 0) \|\| a3 != 0 \|\| stat_level == 0 \|\| kind3 \|\| x194 < 2` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_CheckStatLevel` | `ai_StartTheater.c:34` |
-| 4 | Preconditions | automatic |  | Free theater building? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartTheater.c:34` |
-| 5 | Free theater building? | automatic | `best == 0` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_QueryEntities` `he_HasActiveAction0xa0` | `ai_StartTheater.c:66` |
-| 6 | Free theater building? | automatic |  | Cap by action points | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartTheater.c:69` |
-| 7 | Cap by action points | automatic | `x194 >= 4` | Roll size | With 4 or more points the building alone limits the size. | `cap = min(best, 10)` |  | `ai_StartTheater.c:70` |
-| 8 | Cap by action points | automatic | `x194 >= 3` | Roll size | With 3 points the size is capped at 7. | `cap = min(best, 7)` |  | `ai_StartTheater.c:75` |
-| 9 | Cap by action points | automatic |  | Roll size | With 2 points the size is capped at 4. | `cap = min(best, 4)` |  | `ai_StartTheater.c:79` |
-| 10 | Roll size | automatic |  | Selected (returns 0x46) | The character will stage a play of the rolled size. action = {type 7, +4 building id, +0xc size, +0x10 tier}. | `size = rnd % cap`<br>`tier = size < 4 ? 2 : (size >= 7 ? 4 : 3)`<br>`ret = 0x46`<br>returns `0x46` | `gm_RandomMod` | `ai_StartTheater.c:82` |
+| 0 | Not evaluated | start |  | Preconditions | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartTheater.c:22` |
+| 1 | Rejected (returns 0) | start |  | Preconditions | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartTheater.c:22` |
+| 2 | Selected (returns 0x46) | start |  | Preconditions | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0` |  | `ai_StartTheater.c:22` |
+| 3 | Preconditions | automatic | `(a1 != 0x46 && a1 != 0) \|\| a3 != 0 \|\| stat_level == 0 \|\| kind3 \|\| x194 < 2` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_CheckStatLevel` | `ai_StartTheater.c:35` |
+| 4 | Preconditions | automatic |  | Free theater building? | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartTheater.c:35` |
+| 5 | Free theater building? | automatic | `best == 0` | Rejected (returns 0) | This test fails, so the action is not available to the actor this turn. | returns `0` | `gm_QueryEntities` `he_HasActiveAction0xa0` | `ai_StartTheater.c:67` |
+| 6 | Free theater building? | automatic |  | Cap by action points | This test is passed and the evaluation moves on to the next question. |  |  | `ai_StartTheater.c:70` |
+| 7 | Cap by action points | automatic | `x194 >= 4` | Roll size | With 4 or more points the building alone limits the size. | `cap = min(best, 10)` |  | `ai_StartTheater.c:71` |
+| 8 | Cap by action points | automatic | `x194 >= 3` | Roll size | With 3 points the size is capped at 7. | `cap = min(best, 7)` |  | `ai_StartTheater.c:76` |
+| 9 | Cap by action points | automatic |  | Roll size | With 2 points the size is capped at 4. | `cap = min(best, 4)` |  | `ai_StartTheater.c:80` |
+| 10 | Roll size | automatic |  | Selected (returns 0x46) | The character will stage a play of the rolled size. action = {type 7, +4 building id, +0xc size, +0x10 tier}. | `size = rnd % cap`<br>`tier = size < 4 ? 2 : (size >= 7 ? 4 : 3)`<br>`ret = 0x46`<br>returns `0x46` | `gm_RandomMod` | `ai_StartTheater.c:83` |
 
 ## Events
 

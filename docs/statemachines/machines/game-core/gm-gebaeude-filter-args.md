@@ -65,22 +65,22 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Read tag | arg | `tag == 0` | 0 Prototype index | The caller restricts the search to one building prototype. | `f_type = value & 0xff` |  | `spiel.c:2867` |
-| 1 | Read tag | arg | `tag == 1` | 1 Building id | The caller looks for one building by id. | `f_id = value` |  | `spiel.c:2871` |
-| 2 | Read tag | arg | `tag == 2` | 2 Text | The caller passes a text. As written the copy targets a null pointer, so this tag is unusable. |  |  | `spiel.c:2875` |
-| 3 | Read tag | arg | `tag == 3` | 3 Owner slot | The caller restricts the search by the owner field. | `f_owner = value & 0xffff` |  | `spiel.c:2879` |
-| 4 | Read tag | arg | `tag == 4` | 4 Slot | The caller restricts the search to one character slot's buildings. | `f_slot = value & 0xffff` |  | `spiel.c:2883` |
-| 5 | Read tag | arg | `tag == 5` | 5 Category | The caller restricts the search to one building category. | `f_cat = value & 0xff` |  | `spiel.c:2887` |
-| 6 | Read tag | arg | `tag == 6` | 6 Allow any | The caller wants all buildings. | `allow_any = 1` |  | `spiel.c:2891` |
-| 7 | Read tag | arg |  | default | The caller passed an unknown search condition (tag above 6), which is ignored. |  |  | `spiel.c:2894` |
-| 8 | 0 Prototype index | automatic |  | Read tag | Back to the argument loop for the next tag. |  |  | `spiel.c:2870` |
-| 9 | 1 Building id | automatic |  | Read tag | Back to the argument loop for the next tag. |  |  | `spiel.c:2874` |
-| 10 | 2 Text | automatic |  | Read tag | Back to the argument loop for the next tag. |  |  | `spiel.c:2878` |
-| 11 | 3 Owner slot | automatic |  | Read tag | Back to the argument loop for the next tag. |  |  | `spiel.c:2882` |
-| 12 | 4 Slot | automatic |  | Read tag | Back to the argument loop for the next tag. |  |  | `spiel.c:2886` |
-| 13 | 5 Category | automatic |  | Read tag | Back to the argument loop for the next tag. |  |  | `spiel.c:2890` |
-| 14 | 6 Allow any | automatic |  | Read tag | Back to the argument loop for the next tag. |  |  | `spiel.c:2893` |
-| 15 | default | automatic |  | Read tag | Back to the argument loop for the next tag. |  |  | `spiel.c:2895` |
+| 0 | Read tag | arg | `tag == 0` | 0 Prototype index | The caller restricts the search to one building prototype. | `f_type = value & 0xff` |  | `spiel.c:2888` |
+| 1 | Read tag | arg | `tag == 1` | 1 Building id | The caller looks for one building by id. | `f_id = value` |  | `spiel.c:2892` |
+| 2 | Read tag | arg | `tag == 2` | 2 Text | The caller passes a text. As written the copy targets a null pointer, so this tag is unusable. |  |  | `spiel.c:2896` |
+| 3 | Read tag | arg | `tag == 3` | 3 Owner slot | The caller restricts the search by the owner field. | `f_owner = value & 0xffff` |  | `spiel.c:2900` |
+| 4 | Read tag | arg | `tag == 4` | 4 Slot | The caller restricts the search to one character slot's buildings. | `f_slot = value & 0xffff` |  | `spiel.c:2904` |
+| 5 | Read tag | arg | `tag == 5` | 5 Category | The caller restricts the search to one building category. | `f_cat = value & 0xff` |  | `spiel.c:2908` |
+| 6 | Read tag | arg | `tag == 6` | 6 Allow any | The caller wants all buildings. | `allow_any = 1` |  | `spiel.c:2912` |
+| 7 | Read tag | arg |  | default | The caller passed an unknown search condition (tag above 6), which is ignored. |  |  | `spiel.c:2915` |
+| 8 | 0 Prototype index | automatic |  | Read tag | Back to the argument loop for the next tag. |  |  | `spiel.c:2891` |
+| 9 | 1 Building id | automatic |  | Read tag | Back to the argument loop for the next tag. |  |  | `spiel.c:2895` |
+| 10 | 2 Text | automatic |  | Read tag | Back to the argument loop for the next tag. |  |  | `spiel.c:2899` |
+| 11 | 3 Owner slot | automatic |  | Read tag | Back to the argument loop for the next tag. |  |  | `spiel.c:2903` |
+| 12 | 4 Slot | automatic |  | Read tag | Back to the argument loop for the next tag. |  |  | `spiel.c:2907` |
+| 13 | 5 Category | automatic |  | Read tag | Back to the argument loop for the next tag. |  |  | `spiel.c:2911` |
+| 14 | 6 Allow any | automatic |  | Read tag | Back to the argument loop for the next tag. |  |  | `spiel.c:2914` |
+| 15 | default | automatic |  | Read tag | Back to the argument loop for the next tag. |  |  | `spiel.c:2916` |
 
 ## Events
 
@@ -110,4 +110,4 @@ stateDiagram-v2
 ## Notes
 
 - Tag 2 would copy through a null pointer as written. No caller in spiel.c or sim.c passes tag 2.
-- When the building prototype table (g_entity_type_table) is not loaded the function returns 0 before the reset, so the filters of the previous search stay set (spiel.c:2843).
+- When the building prototype table (g_entity_type_table) is not loaded the function returns 0 before the reset, so the filters of the previous search stay set (spiel.c:2864).

@@ -48,15 +48,15 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 Start | tick |  | 1 Extending | The first scheduler call only arms the action; building work starts on the next call. |  |  | `he_RunLagerErweitern.c:39` |
-| 1 | 1 Extending | tick | `!due` | 1 Extending | Next update time not reached. |  |  | `he_RunLagerErweitern.c:51` |
-| 2 | 1 Extending | tick | `due && !lager_found` | Freed | Reports "he_RunLagerErweitern():Wrong LagerID..." and frees the action. |  | `gm_ResolveEntityById` `ReportClientMessage` `he_FreeAction` | `he_RunLagerErweitern.c:112` |
-| 3 | 1 Extending | tick | `due && lager_found && steps_left > 1` | 1 Extending | The warehouse grows by one capacity unit and the extension continues. The next unit follows 15 minutes after the current game time: gm_AddTime(t, 0, 0xf, 0). | `steps_left--`<br>`units_added++` | `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldValue` `cm_RequestChangeAttribute` `gm_AddTime` | `he_RunLagerErweitern.c:106` |
-| 4 | 1 Extending | tick | `due && lager_found && steps_left <= 1 && building_found` | Freed | Last unit. Formats text 0x1bbb and shows a quickjump message box to the house's entity, then frees the action. | `steps_left--`<br>`units_added++`<br>`message_id = owner_flag ? 0x60b : 0x606` | `gm_ResolveEntityById` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldValue` `cm_RequestChangeAttribute` `gm_StartFilteredEntitySearch` `gm_FindBuildingOwner` `gm_FindBuildingPrimarySlot` `io_FormatTextBuffer` `he_MessageBoxQuickjump` `he_FreeAction` | `he_RunLagerErweitern.c:66` |
-| 5 | 1 Extending | tick | `due && lager_found && steps_left <= 1 && !building_found` | Freed | Last unit, building not found: frees the action without a message. | `steps_left--`<br>`units_added++` | `gm_ResolveEntityById` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldValue` `cm_RequestChangeAttribute` `gm_StartFilteredEntitySearch` `he_FreeAction` | `he_RunLagerErweitern.c:117` |
-| 6 | -1 / -2 Cancelled | tick |  | Freed | A cancelled extension is dropped without a message and its record is released. |  | `he_FreeAction` | `he_RunLagerErweitern.c:46` |
-| 7 | 0 Start | cancel |  | -1 / -2 Cancelled | External write of -1 or -2 to action_state (not in this file). |  |  | `he_RunLagerErweitern.c:44` |
-| 8 | 1 Extending | cancel |  | -1 / -2 Cancelled | External write of -1 or -2 to action_state (not in this file). |  |  | `he_RunLagerErweitern.c:44` |
+| 0 | 0 Start | tick |  | 1 Extending | The first scheduler call only arms the action; building work starts on the next call. |  |  | `he_RunLagerErweitern.c:40` |
+| 1 | 1 Extending | tick | `!due` | 1 Extending | Next update time not reached. |  |  | `he_RunLagerErweitern.c:52` |
+| 2 | 1 Extending | tick | `due && !lager_found` | Freed | Reports "he_RunLagerErweitern():Wrong LagerID..." and frees the action. |  | `gm_ResolveEntityById` `ReportClientMessage` `he_FreeAction` | `he_RunLagerErweitern.c:113` |
+| 3 | 1 Extending | tick | `due && lager_found && steps_left > 1` | 1 Extending | The warehouse grows by one capacity unit and the extension continues. The next unit follows 15 minutes after the current game time: gm_AddTime(t, 0, 0xf, 0). | `steps_left--`<br>`units_added++` | `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldValue` `cm_RequestChangeAttribute` `gm_AddTime` | `he_RunLagerErweitern.c:107` |
+| 4 | 1 Extending | tick | `due && lager_found && steps_left <= 1 && building_found` | Freed | Last unit. Formats text 0x1bbb and shows a quickjump message box to the house's entity, then frees the action. | `steps_left--`<br>`units_added++`<br>`message_id = owner_flag ? 0x60b : 0x606` | `gm_ResolveEntityById` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldValue` `cm_RequestChangeAttribute` `gm_StartFilteredEntitySearch` `gm_FindBuildingOwner` `gm_FindBuildingPrimarySlot` `io_FormatTextBuffer` `he_MessageBoxQuickjump` `he_FreeAction` | `he_RunLagerErweitern.c:67` |
+| 5 | 1 Extending | tick | `due && lager_found && steps_left <= 1 && !building_found` | Freed | Last unit, building not found: frees the action without a message. | `steps_left--`<br>`units_added++` | `gm_ResolveEntityById` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldValue` `cm_RequestChangeAttribute` `gm_StartFilteredEntitySearch` `he_FreeAction` | `he_RunLagerErweitern.c:118` |
+| 6 | -1 / -2 Cancelled | tick |  | Freed | A cancelled extension is dropped without a message and its record is released. |  | `he_FreeAction` | `he_RunLagerErweitern.c:47` |
+| 7 | 0 Start | cancel |  | -1 / -2 Cancelled | External write of -1 or -2 to action_state (not in this file). |  |  | `he_RunLagerErweitern.c:45` |
+| 8 | 1 Extending | cancel |  | -1 / -2 Cancelled | External write of -1 or -2 to action_state (not in this file). |  |  | `he_RunLagerErweitern.c:45` |
 
 ## Events
 

@@ -48,14 +48,14 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Tables unchanged | init |  | Tables unchanged | A lobby session starts: the player id table and all scene entries are zeroed, d3_LobbySceneState becomes 1 and the local client id and session parameter are stored. | `removed_flag = 0` |  | `d3_InitSceneState.c:21` |
 | 1 | Tables changed | init |  | Tables changed | Same reset. The init function does not clear the dirty flag. | `removed_flag = 0` |  | `d3_InitSceneState.c:21` |
-| 2 | any state | update | `type == 0` | Tables changed | The host sent a new player id table (0x24 bytes), which replaces the local copy. | `ret = 0`<br>`ack = 1` |  | `d3_ApplyLobbySceneUpdate.c:43` |
-| 3 | any state | update | `type == 1 && found` | Tables changed | The first two fields of an existing entry are overwritten (its id and the value at +0x18). | `ret = 0`<br>`ack = 1` |  | `d3_ApplyLobbySceneUpdate.c:50` |
-| 4 | any state | update | `type == 2 && has_free` | Tables changed | A new entry (a player or game joining the list) is copied into the first free slot. | `ret = 0`<br>`ack = 1` |  | `d3_ApplyLobbySceneUpdate.c:58` |
-| 5 | any state | update | `type == 3 && found` | Tables changed | An entry leaves the list and its slot is zeroed. When the record's second field is 1, g_9baa08 is set; its reader was not found. | `ret = 0`<br>`ack = 1`<br>`removed_flag = kick_flag ? 1 : removed_flag` |  | `d3_ApplyLobbySceneUpdate.c:68` |
-| 6 | any state | update | `(type == 4 \|\| type == 5) && found` | Tables changed | An existing entry is replaced as a whole. Types 4 and 5 do the same thing here. | `ret = 0`<br>`ack = 1` |  | `d3_ApplyLobbySceneUpdate.c:75` |
-| 7 | any state | update | `type == 6` | Tables changed | A chat line (two ints and 0x40 bytes of text) is appended to the lobby chat log. | `ret = 0`<br>`ack = 1` | `lb_AppendChatLog` | `d3_ApplyLobbySceneUpdate.c:86` |
-| 8 | Tables unchanged | update |  | Tables unchanged | The record could not be applied: unknown type (1), no free slot (-1) or unknown entry id (-2). The result byte stays 2. | `ack = 2`<br>`ret = type > 6 \|\| type < 0 ? 1 : (type == 2 ? -1 : -2)` |  | `d3_ApplyLobbySceneUpdate.c:48` |
-| 9 | Tables changed | update |  | Tables changed | Same failure results; an earlier change stays pending. | `ack = 2`<br>`ret = type > 6 \|\| type < 0 ? 1 : (type == 2 ? -1 : -2)` |  | `d3_ApplyLobbySceneUpdate.c:48` |
+| 2 | any state | update | `type == 0` | Tables changed | The host sent a new player id table (0x24 bytes), which replaces the local copy. | `ret = 0`<br>`ack = 1` |  | `d3_ApplyLobbySceneUpdate.c:44` |
+| 3 | any state | update | `type == 1 && found` | Tables changed | The first two fields of an existing entry are overwritten (its id and the value at +0x18). | `ret = 0`<br>`ack = 1` |  | `d3_ApplyLobbySceneUpdate.c:51` |
+| 4 | any state | update | `type == 2 && has_free` | Tables changed | A new entry (a player or game joining the list) is copied into the first free slot. | `ret = 0`<br>`ack = 1` |  | `d3_ApplyLobbySceneUpdate.c:59` |
+| 5 | any state | update | `type == 3 && found` | Tables changed | An entry leaves the list and its slot is zeroed. When the record's second field is 1, g_9baa08 is set; its reader was not found. | `ret = 0`<br>`ack = 1`<br>`removed_flag = kick_flag ? 1 : removed_flag` |  | `d3_ApplyLobbySceneUpdate.c:69` |
+| 6 | any state | update | `(type == 4 \|\| type == 5) && found` | Tables changed | An existing entry is replaced as a whole. Types 4 and 5 do the same thing here. | `ret = 0`<br>`ack = 1` |  | `d3_ApplyLobbySceneUpdate.c:76` |
+| 7 | any state | update | `type == 6` | Tables changed | A chat line (two ints and 0x40 bytes of text) is appended to the lobby chat log. | `ret = 0`<br>`ack = 1` | `lb_AppendChatLog` | `d3_ApplyLobbySceneUpdate.c:87` |
+| 8 | Tables unchanged | update |  | Tables unchanged | The record could not be applied: unknown type (1), no free slot (-1) or unknown entry id (-2). The result byte stays 2. | `ack = 2`<br>`ret = type > 6 \|\| type < 0 ? 1 : (type == 2 ? -1 : -2)` |  | `d3_ApplyLobbySceneUpdate.c:49` |
+| 9 | Tables changed | update |  | Tables changed | Same failure results; an earlier change stays pending. | `ack = 2`<br>`ret = type > 6 \|\| type < 0 ? 1 : (type == 2 ? -1 : -2)` |  | `d3_ApplyLobbySceneUpdate.c:49` |
 
 ## Events
 
@@ -87,4 +87,4 @@ stateDiagram-v2
 
 - The reader that clears d3_LobbySceneDirty is not covered by this machine; d3_LobbySceneDirty and g_9baa08 are written only in these two files among the C sources searched.
 - The entry field meanings (21 ints, a short and a byte) are not named in the source.
-- GOLDTL d3_ResetSceneState (0x004ce150, RELOC, d3_ResetSceneState.c:39) also clears the tables: it zeroes the player id table (0x9baa20, 36 bytes) and the 0x2b8 bytes of scene entries, sets d3_LobbySceneState (0x9baa00) and lb_LocalClientId to 0 and clears 0x9badd4. It leaves d3_LobbySceneDirty and g_9baa08 unchanged, so it does not change the state of this machine.
+- GOLDTL d3_ResetSceneState (0x004ce150, RELOC, d3_ResetSceneState.c:40) also clears the tables: it zeroes the player id table (0x9baa20, 36 bytes) and the 0x2b8 bytes of scene entries, sets d3_LobbySceneState (0x9baa00) and lb_LocalClientId to 0 and clears 0x9badd4. It leaves d3_LobbySceneDirty and g_9baa08 unchanged, so it does not change the state of this machine.

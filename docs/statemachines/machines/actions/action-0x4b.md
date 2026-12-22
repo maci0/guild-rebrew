@@ -54,18 +54,18 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not created | create | `replica` | 0 Waiting | This peer only mirrors the action. It announces nothing and waits for the driving peer. |  |  | `he_StartAction0x4b.c:21` |
-| 1 | Not created | create | `flag2 && !(a_found && b_found)` | -1 Cancelled | One of the two characters does not exist, so the action is called off before anything is announced. |  | `gm_AddTime` `gm_LookupEntityRecordById` `cm_SendSetHE` | `he_StartAction0x4b.c:29` |
-| 2 | Not created | create | `flag2` | 0 Waiting | The affected character, if it belongs to a player (entity_state 6 or 7), is told who acts against it and until when: due_time = now + 24 hours, message 0x1d64 (icon 0x5fb), cm_SendSetHE(0). | `announced = b_player` | `gm_AddTime` `gm_LookupEntityRecordById` `io_FormatTextBuffer` `he_PostEntityMessage` `cm_SendSetHE` | `he_StartAction0x4b.c:34` |
-| 3 | Not created | create |  | 0 Waiting | The action is scheduled 24 hours ahead without an announcement from this peer. |  | `gm_AddTime` `cm_SendSetHE` | `he_StartAction0x4b.c:39` |
-| 4 | any state | cancel |  | -2 Owner invalid | The owning character no longer exists or has died, so the framework calls the action off before the handler runs. |  |  | `he_CancelInvalidBuildingAction.c:74` |
-| 5 | 0 Waiting | tick | `!cmd_done` | 0 Waiting | Waits for the pending command. |  |  | `he_HandleAction0x4b.c:13` |
-| 6 | 0 Waiting | tick | `flag2` | -1 Cancelled | The 24 hours are over. The action ends and is removed 2 minutes later (cm_SendSetHE(-1)). What else happens at that time is not in this handler. |  | `gm_AddTime` `cm_SendSetHE` | `he_HandleAction0x4b.c:20` |
-| 7 | 0 Waiting | tick |  | 0 Waiting | Without flags & 2 the handler does nothing and the record stays due. |  |  | `he_HandleAction0x4b.c:20` |
-| 8 | -1 Cancelled | tick | `!cmd_done` | -1 Cancelled | The command gate is checked before the state switch. |  |  | `he_HandleAction0x4b.c:13` |
-| 9 | -1 Cancelled | tick |  | Freed | The ended action is removed: its data is released and the slot is cleared. |  | `he_FreeAction` | `he_HandleAction0x4b.c:28` |
-| 10 | -2 Owner invalid | tick | `!cmd_done` | -2 Owner invalid | A command sent earlier has not been confirmed yet, so the handler waits and changes nothing. |  |  | `he_HandleAction0x4b.c:13` |
-| 11 | -2 Owner invalid | tick |  | Freed | The ended action is removed: its data is released and the slot is cleared. |  | `he_FreeAction` | `he_HandleAction0x4b.c:28` |
+| 0 | Not created | create | `replica` | 0 Waiting | This peer only mirrors the action. It announces nothing and waits for the driving peer. |  |  | `he_StartAction0x4b.c:22` |
+| 1 | Not created | create | `flag2 && !(a_found && b_found)` | -1 Cancelled | One of the two characters does not exist, so the action is called off before anything is announced. |  | `gm_AddTime` `gm_LookupEntityRecordById` `cm_SendSetHE` | `he_StartAction0x4b.c:30` |
+| 2 | Not created | create | `flag2` | 0 Waiting | The affected character, if it belongs to a player (entity_state 6 or 7), is told who acts against it and until when: due_time = now + 24 hours, message 0x1d64 (icon 0x5fb), cm_SendSetHE(0). | `announced = b_player` | `gm_AddTime` `gm_LookupEntityRecordById` `io_FormatTextBuffer` `he_PostEntityMessage` `cm_SendSetHE` | `he_StartAction0x4b.c:35` |
+| 3 | Not created | create |  | 0 Waiting | The action is scheduled 24 hours ahead without an announcement from this peer. |  | `gm_AddTime` `cm_SendSetHE` | `he_StartAction0x4b.c:40` |
+| 4 | any state | cancel |  | -2 Owner invalid | The owning character no longer exists or has died, so the framework calls the action off before the handler runs. |  |  | `he_CancelInvalidBuildingAction.c:75` |
+| 5 | 0 Waiting | tick | `!cmd_done` | 0 Waiting | Waits for the pending command. |  |  | `he_HandleAction0x4b.c:14` |
+| 6 | 0 Waiting | tick | `flag2` | -1 Cancelled | The 24 hours are over. The action ends and is removed 2 minutes later (cm_SendSetHE(-1)). What else happens at that time is not in this handler. |  | `gm_AddTime` `cm_SendSetHE` | `he_HandleAction0x4b.c:21` |
+| 7 | 0 Waiting | tick |  | 0 Waiting | Without flags & 2 the handler does nothing and the record stays due. |  |  | `he_HandleAction0x4b.c:21` |
+| 8 | -1 Cancelled | tick | `!cmd_done` | -1 Cancelled | The command gate is checked before the state switch. |  |  | `he_HandleAction0x4b.c:14` |
+| 9 | -1 Cancelled | tick |  | Freed | The ended action is removed: its data is released and the slot is cleared. |  | `he_FreeAction` | `he_HandleAction0x4b.c:29` |
+| 10 | -2 Owner invalid | tick | `!cmd_done` | -2 Owner invalid | A command sent earlier has not been confirmed yet, so the handler waits and changes nothing. |  |  | `he_HandleAction0x4b.c:14` |
+| 11 | -2 Owner invalid | tick |  | Freed | The ended action is removed: its data is released and the slot is cleared. |  | `he_FreeAction` | `he_HandleAction0x4b.c:29` |
 
 ## Events
 
@@ -80,7 +80,7 @@ stateDiagram-v2
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
 | `replica` | input | bool | 0 |  | flags & 4 (+0x78): this peer holds a copy of the record and does not drive it. |
-| `flag2` | input | bool | 1 |  | flags & 2 (+0x78): this peer created the action. Set only on the peer that issued the create request. Requesters put bit 2 in the request (for example amt_SendAction0x45.c:50); cm_ExCreateEvent.c:37-40 replaces it by bit 4 (replica) on a networked client that runs the create command without a status cell, and cm_ExecCommand passes a status cell only for commands this client queued itself (cm_IsQueuedCommandComplete.c:146-151). Without a network socket (cm_ExCreateEvent.c:28) the bit stays as requested. The handlers post messages and send state changes only when it is set. |
+| `flag2` | input | bool | 1 |  | flags & 2 (+0x78): this peer created the action. Set only on the peer that issued the create request. Requesters put bit 2 in the request (for example amt_SendAction0x45.c:51); cm_ExCreateEvent.c:38-41 replaces it by bit 4 (replica) on a networked client that runs the create command without a status cell, and cm_ExecCommand passes a status cell only for commands this client queued itself (cm_IsQueuedCommandComplete.c:148-153). Without a network socket (cm_ExCreateEvent.c:29) the bit stays as requested. The handlers post messages and send state changes only when it is set. |
 | `cmd_done` | input | bool | 1 |  | pending_command_id is -1 or cm_GetCommandStatus(pending_command_id) != 0. |
 | `a_found` | input | bool | 1 |  | gm_LookupEntityRecordById(+0xac) found the character who instills the fear. |
 | `b_found` | input | bool | 1 |  | gm_LookupEntityRecordById(+0xb0) found the affected character. |
@@ -96,7 +96,7 @@ stateDiagram-v2
 
 ## Notes
 
-- The name comes from he_ActionNames (client_tables.c:1145), index 75. The message uses the string str_NACHRICHTEN_HS_20.
+- The name comes from he_ActionNames (client_tables.c:1155), index 75. The message uses the string str_NACHRICHTEN_HS_20.
 - The dispatch handler tests flags & 2, not flags & 4. A record without flags & 2 stays in state 0 until cm_ExSetHE delivers -1 from the driving peer or the framework writes -2.
 - cm_SendSetHE takes effect through cm_ExSetHE after the command round trip; the machine applies it at once.
 - Create handler registered for action kind 0x4b; the per-step handler is he_HandleAction0x4b, which owns the states after this decision.

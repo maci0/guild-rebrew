@@ -41,10 +41,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | begin |  | Collecting desire entries | Game code starts describing desire changes for one character. | `bytes = 0`<br>`count = 0` |  | `cm_BeginSecondaryPacketDelta.c:19` |
-| 1 | Collecting desire entries | append | `bytes + 5 < 0x77` | Collecting desire entries | One more desire and amount is added. | `bytes += 5`<br>`count++`<br>`err = 0` |  | `cm_AppendDesireDelta.c:14` |
-| 2 | Collecting desire entries | append |  | Collecting desire entries | The packet is full. The entry is left out and the caller is told. | `err = 1` |  | `cm_AppendDesireDelta.c:11` |
-| 3 | Collecting desire entries | send |  | Sent | The collected changes of the character's desires are sent as one command. |  | `cm_EnqueueClientPacket` | `cm_SendChangeDesire.c:17` |
+| 0 | any state | begin |  | Collecting desire entries | Game code starts describing desire changes for one character. | `bytes = 0`<br>`count = 0` |  | `cm_BeginSecondaryPacketDelta.c:20` |
+| 1 | Collecting desire entries | append | `bytes + 5 < 0x77` | Collecting desire entries | One more desire and amount is added. | `bytes += 5`<br>`count++`<br>`err = 0` |  | `cm_AppendDesireDelta.c:15` |
+| 2 | Collecting desire entries | append |  | Collecting desire entries | The packet is full. The entry is left out and the caller is told. | `err = 1` |  | `cm_AppendDesireDelta.c:12` |
+| 3 | Collecting desire entries | send |  | Sent | The collected changes of the character's desires are sent as one command. |  | `cm_EnqueueClientPacket` | `cm_SendChangeDesire.c:18` |
 
 ## Events
 
@@ -72,4 +72,4 @@ stateDiagram-v2
 
 ## Notes
 
-- The handler cm_ExChangeDesire adds each value to the float at entity + 0x90 + index * 12 and clamps the result to 0..1000 (command.c:5101-5107).
+- The handler cm_ExChangeDesire adds each value to the float at entity + 0x90 + index * 12 and clamps the result to 0..1000 (command.c:5107-5113).

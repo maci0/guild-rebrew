@@ -38,10 +38,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Buffers match mode | set | `tag != mode` | Rebuilding buffers | The detail setting changed: the terrain buffers are thrown away and built again for the new mode. | `mode = tag`<br>`rebuilds++` | `d3_ReleaseFloorGeometryBuffers` `d3_InitFloorGeometryBuffers` | `d3_SetFloorRenderMode.c:16` |
-| 1 | Buffers match mode | set |  | Buffers match mode | The same mode is requested again: nothing to rebuild. |  |  | `d3_SetFloorRenderMode.c:13` |
-| 2 | Rebuilding buffers | automatic | `relight` | Buffers match mode | The caller wants terrain lighting recomputed for the new buffers. |  | `d3_RebuildFloorLightMask` | `d3_SetFloorRenderMode.c:19` |
-| 3 | Rebuilding buffers | automatic |  | Buffers match mode | The caller will relight the terrain itself later. |  |  | `d3_SetFloorRenderMode.c:21` |
+| 0 | Buffers match mode | set | `tag != mode` | Rebuilding buffers | The detail setting changed: the terrain buffers are thrown away and built again for the new mode. | `mode = tag`<br>`rebuilds++` | `d3_ReleaseFloorGeometryBuffers` `d3_InitFloorGeometryBuffers` | `d3_SetFloorRenderMode.c:17` |
+| 1 | Buffers match mode | set |  | Buffers match mode | The same mode is requested again: nothing to rebuild. |  |  | `d3_SetFloorRenderMode.c:14` |
+| 2 | Rebuilding buffers | automatic | `relight` | Buffers match mode | The caller wants terrain lighting recomputed for the new buffers. |  | `d3_RebuildFloorLightMask` | `d3_SetFloorRenderMode.c:20` |
+| 3 | Rebuilding buffers | automatic |  | Buffers match mode | The caller will relight the terrain itself later. |  |  | `d3_SetFloorRenderMode.c:22` |
 
 ## Events
 

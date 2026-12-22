@@ -40,9 +40,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 Skills halved | tick |  | Freed | Two days have passed and the victim's skills return to normal. The victim gets text 0x4035 'Your poisoning ends!' and the other party text 0x4036 'Your attempt at poisoning!', both saying the paralysing poison has lost its effect, then the record is removed. | `notices = first_found + second_found` | `io_FormatTextBuffer` `he_PostEntityMessage` `he_FreeAction` | `he_RunAction0x9b.c:21` |
-| 1 | 0 Skills halved | cancel |  | -2 Owner invalid | The owner of this action no longer exists or its entity slot was reused. The framework marks the action as cancelled so the handler can clean up. Kind 0x9b is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction.c:74` |
-| 2 | -2 Owner invalid | tick |  | Freed | Any nonzero state frees without messages. |  | `he_FreeAction` | `he_RunAction0x9b.c:32` |
+| 0 | 0 Skills halved | tick |  | Freed | Two days have passed and the victim's skills return to normal. The victim gets text 0x4035 'Your poisoning ends!' and the other party text 0x4036 'Your attempt at poisoning!', both saying the paralysing poison has lost its effect, then the record is removed. | `notices = first_found + second_found` | `io_FormatTextBuffer` `he_PostEntityMessage` `he_FreeAction` | `he_RunAction0x9b.c:22` |
+| 1 | 0 Skills halved | cancel |  | -2 Owner invalid | The owner of this action no longer exists or its entity slot was reused. The framework marks the action as cancelled so the handler can clean up. Kind 0x9b is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction.c:75` |
+| 2 | -2 Owner invalid | tick |  | Freed | Any nonzero state frees without messages. |  | `he_FreeAction` | `he_RunAction0x9b.c:33` |
 
 ## Events
 
@@ -68,5 +68,5 @@ stateDiagram-v2
 
 ## Notes
 
-- he_RunAction0x9b.c:28 dereferences p1 when only p2 was found. The handler has no replica check, so every peer posts the messages.
+- he_RunAction0x9b.c:29 dereferences p1 when only p2 was found. The handler has no replica check, so every peer posts the messages.
 - he_TryTriggerAction0x9b compares skill 2 and skill 3 of the building owner with half of those of the victim plus a random part. On failure nothing is created and texts 0x4032 (to the client: the assassin failed) and 0x4034 (to the victim: the attack was fended off) are posted; on success texts 0x4031 (the victim keeps half the talent values for the next 2 rounds) and 0x4033 (the victim was stabbed with a poisoned dagger). Text 0x4030, used by d2_RunSchleichendeLaehmungDialog, says the target is already paralysed. All read from the game's text data.

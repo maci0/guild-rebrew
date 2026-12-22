@@ -42,14 +42,14 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Stable | select | `forced != 0` | Stable | A debug or option override forces one detail step for all terrain; distance is ignored. | `ret = forced` |  | `d3_SelectFloorChunkLod.c:60` |
-| 1 | Change pending | select | `forced != 0` | Change pending | The override also wins while a change was pending. | `ret = forced` |  | `d3_SelectFloorChunkLod.c:60` |
-| 2 | Stable | select | `!has_data` | Stable | The floor has no height data loaded: the chunk is not drawn. | `ret = 0` |  | `d3_SelectFloorChunkLod.c:63` |
-| 3 | Change pending | select | `!has_data` | Change pending | No height data: the chunk is not drawn, pending change or not. | `ret = 0` |  | `d3_SelectFloorChunkLod.c:63` |
-| 4 | Stable | select | `prev > 0 && (band == 2 ? 4 : (band == 1 ? 2 : 1)) != prev` | Change pending | The camera moved so the chunk now wants another detail step. The old step is kept for now to avoid visible popping while the camera hovers at a boundary. | `want = band == 2 ? 4 : (band == 1 ? 2 : 1)`<br>`pending = want`<br>`frames = 1`<br>`ret = prev` |  | `d3_SelectFloorChunkLod.c:79` |
-| 5 | Stable | select |  | Stable | The wanted step equals the current one, or the chunk had no step yet: it is used at once. | `want = band == 2 ? 4 : (band == 1 ? 2 : 1)`<br>`frames = 0`<br>`ret = want` |  | `d3_SelectFloorChunkLod.c:83` |
-| 6 | Change pending | select | `prev > 0 && (band == 2 ? 4 : (band == 1 ? 2 : 1)) != prev && frames < 8` | Change pending | The other step is still wanted; the chunk keeps counting calls and still draws the old step. | `want = band == 2 ? 4 : (band == 1 ? 2 : 1)`<br>`pending = want`<br>`frames++`<br>`ret = prev` |  | `d3_SelectFloorChunkLod.c:79` |
-| 7 | Change pending | select |  | Stable | Ninth consecutive call with a different step, or the wanted step equals the old one again. | `want = band == 2 ? 4 : (band == 1 ? 2 : 1)`<br>`frames = 0`<br>`ret = want` |  | `d3_SelectFloorChunkLod.c:83` |
+| 0 | Stable | select | `forced != 0` | Stable | A debug or option override forces one detail step for all terrain; distance is ignored. | `ret = forced` |  | `d3_SelectFloorChunkLod.c:61` |
+| 1 | Change pending | select | `forced != 0` | Change pending | The override also wins while a change was pending. | `ret = forced` |  | `d3_SelectFloorChunkLod.c:61` |
+| 2 | Stable | select | `!has_data` | Stable | The floor has no height data loaded: the chunk is not drawn. | `ret = 0` |  | `d3_SelectFloorChunkLod.c:64` |
+| 3 | Change pending | select | `!has_data` | Change pending | No height data: the chunk is not drawn, pending change or not. | `ret = 0` |  | `d3_SelectFloorChunkLod.c:64` |
+| 4 | Stable | select | `prev > 0 && (band == 2 ? 4 : (band == 1 ? 2 : 1)) != prev` | Change pending | The camera moved so the chunk now wants another detail step. The old step is kept for now to avoid visible popping while the camera hovers at a boundary. | `want = band == 2 ? 4 : (band == 1 ? 2 : 1)`<br>`pending = want`<br>`frames = 1`<br>`ret = prev` |  | `d3_SelectFloorChunkLod.c:80` |
+| 5 | Stable | select |  | Stable | The wanted step equals the current one, or the chunk had no step yet: it is used at once. | `want = band == 2 ? 4 : (band == 1 ? 2 : 1)`<br>`frames = 0`<br>`ret = want` |  | `d3_SelectFloorChunkLod.c:84` |
+| 6 | Change pending | select | `prev > 0 && (band == 2 ? 4 : (band == 1 ? 2 : 1)) != prev && frames < 8` | Change pending | The other step is still wanted; the chunk keeps counting calls and still draws the old step. | `want = band == 2 ? 4 : (band == 1 ? 2 : 1)`<br>`pending = want`<br>`frames++`<br>`ret = prev` |  | `d3_SelectFloorChunkLod.c:80` |
+| 7 | Change pending | select |  | Stable | Ninth consecutive call with a different step, or the wanted step equals the old one again. | `want = band == 2 ? 4 : (band == 1 ? 2 : 1)`<br>`frames = 0`<br>`ret = want` |  | `d3_SelectFloorChunkLod.c:84` |
 
 ## Events
 

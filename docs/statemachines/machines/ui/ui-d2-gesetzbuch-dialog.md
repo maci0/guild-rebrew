@@ -48,12 +48,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not open | open |  | Known book? | The player clicks a law book. |  |  | `d2_RunGesetzbuchDialog.c:55` |
-| 1 | Known book? | automatic | `cmd >= 0x111 && cmd <= 0x113` | Book open | The book opens with its title and law list. |  | `d2_OpenJournalBook` `gm_FormatLawName` `d2_GetWindowListItem` | `d2_RunGesetzbuchDialog.c:57` |
-| 2 | Known book? | automatic |  | Closed | Any other command value is ignored. |  |  | `d2_RunGesetzbuchDialog.c:81` |
-| 3 | Book open | click-law |  | d2_RunGesetzbuchInfoDialog | The law's text id is base + 5 * line index; the value shown depends on law_kind. |  | `gm_GetLawEntry` `d2_RunGesetzbuchInfoDialog` | `d2_RunGesetzbuchDialog.c:110` |
-| 4 | d2_RunGesetzbuchInfoDialog | sub-closed |  | Book open | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunGesetzbuchDialog.c:127` |
-| 5 | Book open | right-click |  | Closed | The player right clicks, which dismisses the dialog. |  | `d3_CloseBookPagerDialog` `d3_EndCameraAndUiMode` | `d2_RunGesetzbuchDialog.c:128` |
+| 0 | Not open | open |  | Known book? | The player clicks a law book. |  |  | `d2_RunGesetzbuchDialog.c:56` |
+| 1 | Known book? | automatic | `cmd >= 0x111 && cmd <= 0x113` | Book open | The book opens with its title and law list. |  | `d2_OpenJournalBook` `gm_FormatLawName` `d2_GetWindowListItem` | `d2_RunGesetzbuchDialog.c:58` |
+| 2 | Known book? | automatic |  | Closed | Any other command value is ignored. |  |  | `d2_RunGesetzbuchDialog.c:82` |
+| 3 | Book open | click-law |  | d2_RunGesetzbuchInfoDialog | The law's text id is base + 5 * line index; the value shown depends on law_kind. |  | `gm_GetLawEntry` `d2_RunGesetzbuchInfoDialog` | `d2_RunGesetzbuchDialog.c:111` |
+| 4 | d2_RunGesetzbuchInfoDialog | sub-closed |  | Book open | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunGesetzbuchDialog.c:128` |
+| 5 | Book open | right-click |  | Closed | The player right clicks, which dismisses the dialog. |  | `d3_CloseBookPagerDialog` `d3_EndCameraAndUiMode` | `d2_RunGesetzbuchDialog.c:129` |
 
 ## Events
 

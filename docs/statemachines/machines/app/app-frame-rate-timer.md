@@ -39,9 +39,9 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not registered | open |  | Sampling | The engine registers the callback with period argument 0x47. The same function also clears the per-entity tint flags and the active bomb table. |  | `tb_OpenFunction` | `main_InitFrameProfile.c:13` |
-| 1 | Sampling | frame |  | Sampling | One more frame was drawn and counts towards the frame rate. | `frames++` |  | `main_RunFrameLoop.c:568` |
-| 2 | Sampling | sample |  | Sampling | The count since the last sample becomes the current frame rate. | `rate = frames`<br>`frames = 0` |  | `main_SampleFrameCounter.c:11` |
-| 3 | Sampling | close |  | Not registered | The callback is removed during shutdown (called from main_ShutdownGameModules). |  | `tb_CloseFunction` | `main_CloseFrameRateTimer.c:15` |
+| 1 | Sampling | frame |  | Sampling | One more frame was drawn and counts towards the frame rate. | `frames++` |  | `main_RunFrameLoop.c:721` |
+| 2 | Sampling | sample |  | Sampling | The count since the last sample becomes the current frame rate. | `rate = frames`<br>`frames = 0` |  | `main_SampleFrameCounter.c:12` |
+| 3 | Sampling | close |  | Not registered | The callback is removed during shutdown (called from main_ShutdownGameModules). |  | `tb_CloseFunction` | `main_CloseFrameRateTimer.c:16` |
 
 ## Events
 

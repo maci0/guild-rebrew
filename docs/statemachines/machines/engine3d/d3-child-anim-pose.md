@@ -42,10 +42,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | start | `valid && name_found` | Bound to attach point | The parent model has an attach point of that name: the child is bound to it and placed at once. | `ret = 1`<br>`pose = tracks_active ? 2 : 1` | `d3_BindAnimTrackNodes` `d3_UpdateObjectAnimPose` | `d3_StartChildAnimByName.c:69` |
-| 1 | any state | start | `valid` | No attach point | The old name is cleared before the lookup. | `ret = 0` |  | `d3_StartChildAnimByName.c:58` |
-| 2 | No attach point | start |  | No attach point | Missing child, name or model data: nothing is bound. | `ret = 0` |  | `d3_StartChildAnimByName.c:77` |
-| 3 | Bound to attach point | start |  | Bound to attach point | Invalid arguments leave the binding untouched. | `ret = 0` |  | `d3_StartChildAnimByName.c:77` |
+| 0 | any state | start | `valid && name_found` | Bound to attach point | The parent model has an attach point of that name: the child is bound to it and placed at once. | `ret = 1`<br>`pose = tracks_active ? 2 : 1` | `d3_BindAnimTrackNodes` `d3_UpdateObjectAnimPose` | `d3_StartChildAnimByName.c:70` |
+| 1 | any state | start | `valid` | No attach point | The old name is cleared before the lookup. | `ret = 0` |  | `d3_StartChildAnimByName.c:59` |
+| 2 | No attach point | start |  | No attach point | Missing child, name or model data: nothing is bound. | `ret = 0` |  | `d3_StartChildAnimByName.c:78` |
+| 3 | Bound to attach point | start |  | Bound to attach point | Invalid arguments leave the binding untouched. | `ret = 0` |  | `d3_StartChildAnimByName.c:78` |
 | 4 | Bound to attach point | pose | `tracks_active` | Bound to attach point | The parent is playing an animation that moves the attach point: the child follows the blended hand or head position. | `pose = 2` | `d3_LerpVec3` `d3_BuildEulerRotationMatrix` `d3_MatrixToEulerAngles` `d3_SetNodePosition` `d3_SetObjectRotation` | `0x00431d2b` |
 | 5 | Bound to attach point | pose |  | Bound to attach point | No running animation drives the point: the child sits at the attach point's rest position. | `pose = 1` | `d3_SetNodePosition` `d3_SetObjectRotation` | `0x00431c4b` |
 | 6 | No attach point | pose |  | No attach point | The child has no attach point name and is left where it is. |  |  | `0x00431c63` |

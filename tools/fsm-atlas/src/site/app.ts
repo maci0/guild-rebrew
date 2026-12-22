@@ -3,6 +3,7 @@ import type { KnowledgeGraph } from "../graph";
 import { mermaidOf } from "../mermaid";
 import type { Curiosity, Machine, State, Transition } from "../schema";
 import { Sim, type Step } from "../sim";
+import { type Child, KIND_COLORS, LEVELS, h, plural } from "./dom";
 import { renderGraphView } from "./graph-view";
 
 type Entry = {
@@ -19,19 +20,7 @@ type Entry = {
   reviewed: boolean | null;
   functions: string[];
 };
-type Child = Node | string | null | undefined | false;
-type Attrs = Record<string, string | number | boolean | ((e: Event) => void) | undefined>;
-
 const REPO = "https://github.com/maci0/guild-rebrew/blob/main/";
-const LEVELS = ["Process", "Slice overview", "Feature", "Component", "Micro"];
-const KIND_COLORS: Record<string, string> = {
-  fsm: "#e3b44b",
-  sequence: "#f0d48a",
-  dispatcher: "#3fbf68",
-  lifecycle: "#7fa2ff",
-  protocol: "#c58cff",
-  flags: "#98a2c6",
-};
 const VERDICT_COLORS: Record<string, string> = {
   machine: "#e3b44b",
   "part-of": "#9a7a33",
@@ -41,19 +30,6 @@ const VERDICT_COLORS: Record<string, string> = {
   library: "#5b6485",
   unruled: "#e2554c",
 };
-
-function h(tag: string, attrs: Attrs = {}, ...kids: Child[]): HTMLElement {
-  const el = document.createElement(tag);
-  for (const [k, v] of Object.entries(attrs)) {
-    if (v === undefined || v === false) continue;
-    if (typeof v === "function") el.addEventListener(k.slice(2), v as EventListener);
-    else if (k === "class") el.className = String(v);
-    else if (v === true) el.setAttribute(k, "");
-    else el.setAttribute(k, String(v));
-  }
-  for (const c of kids) if (c) el.append(c);
-  return el;
-}
 
 const main = document.getElementById("main") as HTMLElement;
 const side = document.getElementById("side") as HTMLElement;
@@ -89,6 +65,8 @@ async function getJson<T>(url: string): Promise<T> {
   return (await r.json()) as T;
 }
 
+const pct = (n: number): string => `${n.toFixed(1).replace(/\.0$/, "")}%`;
+
 const slices = (): string[] => [...new Set(index.map((e) => e.subsystem))].sort();
 const rootsOf = (slice: string): Entry[] =>
   index
@@ -100,9 +78,9 @@ const childrenOf = (id: string): Entry[] => kids.get(id) ?? [];
 
 function treeNode(e: Entry, slice: string): HTMLElement {
   const ch = childrenOf(e.id).filter((c) => c.subsystem === slice);
-  const row = h("a", { class: `row${ch.length ? "" : " leaf"}`, href: `#/m/${e.id}`, "data-id": e.id, title: e.summary }, e.title);
+  const row = h("a", { class: `row${ch.length ? "" : " leaf"}`, href: `#/m/${e.id}`, "data-id": e.id, title: e.summary }, e.title.replaceAll("_", "_\u200b"));
   if (!ch.length) return h("li", {}, row);
-  row.prepend(h("span", { class: "caret", "aria-hidden": "true" }, "▶"));
+  row.prepend(h("span", { class: "caret", "aria-hidden": "true" }));
   row.append(h("span", { class: "count" }, String(ch.length)));
   return h("li", {}, h("details", { "data-id": e.id }, h("summary", {}, row), h("ul", {}, ...ch.map((c) => treeNode(c, slice)))));
 }
@@ -111,7 +89,7 @@ function renderSide(): void {
   const tree = h("ul", { class: "tree" });
   for (const s of slices()) {
     const n = index.filter((e) => e.subsystem === s).length;
-    const head = h("a", { class: "row", href: `#/s/${s}`, "data-slice": s }, h("span", { class: "caret", "aria-hidden": "true" }, "▶"), s, h("span", { class: "count" }, String(n)));
+    const head = h("a", { class: "row", href: `#/s/${s}`, "data-slice": s }, h("span", { class: "caret", "aria-hidden": "true" }), s, h("span", { class: "count" }, String(n)));
     tree.append(h("li", {}, h("details", { class: "slice", "data-slice": s }, h("summary", {}, head), h("ul", {}, ...rootsOf(s).map((e) => treeNode(e, s))))));
   }
   side.replaceChildren(h("h2", {}, "Machines"), tree);
@@ -226,8 +204,8 @@ function machineList(list: Entry[]): HTMLElement {
         "a",
         { href: `#/m/${e.id}` },
         h("b", {}, e.title),
-        h("span", {}, h("span", { class: "tag" }, e.kind), " ", h("span", { class: "tag" }, `L${e.level}`), " ", e.native ? h("span", { class: "tag teal" }, "native") : null),
-        h("small", {}, `${e.states} states · ${e.transitions} transitions · ${e.summary}`),
+        h("span", { class: "tags" }, h("span", { class: "tag" }, e.kind), h("span", { class: "tag" }, `L${e.level}`), e.native ? h("span", { class: "tag teal" }, "native") : null),
+        h("small", {}, `${plural(e.states, "state")} · ${plural(e.transitions, "transition")} · ${e.summary}`),
       ),
     ),
   );
@@ -243,6 +221,7 @@ function page(...content: Child[]): void {
 
 async function viewHome(): Promise<void> {
   const cov = await loadCoverage();
+  const num = (n: number): string => n.toLocaleString("en-US");
   const total = (f: (e: Entry) => number): number => index.reduce((a, e) => a + f(e), 0);
   const stat = (n: string, label: string): HTMLElement => h("div", { class: "stat" }, h("b", {}, n), h("span", {}, label));
   const top = index.filter((e) => e.level === 0).sort((a, b) => a.title.localeCompare(b.title));
@@ -251,18 +230,17 @@ async function viewHome(): Promise<void> {
     h(
       "section",
       { class: "hero" },
-      h("h1", {}, h("em", {}, "8B 45 FC → states, events, guards"), "State Machine Atlas"),
+      h("h1", {}, "State Machine Atlas"),
       h("p", {}, "Every state machine, dispatcher and sequenced flow recovered from Europa 1400: The Guild Gold, from the process lifecycle down to single flags. Each one is a diagram you can run."),
       h("div", { class: "controls" }, h("a", { class: "btn primary", href: "#/graph" }, "Explore knowledge graph"), h("a", { class: "btn", href: "#/curiosities" }, "Browse curiosities")),
-      h("div", { class: "orn", "aria-hidden": "true" }, "⚙"),
     ),
     h(
       "div",
       { class: "stats" },
-      stat(String(index.length), "machines"),
-      stat(String(total((e) => e.states)), "states"),
-      stat(String(total((e) => e.transitions)), "transitions"),
-      stat(`${cov.pct.toFixed(1)}%`, "of the code ruled on"),
+      stat(num(index.length), "machines"),
+      stat(num(total((e) => e.states)), "states"),
+      stat(num(total((e) => e.transitions)), "transitions"),
+      stat(pct(cov.pct), "of the code ruled on"),
     ),
     h("div", { class: "section-h" }, h("h2", {}, "How to use it")),
     h(
@@ -305,10 +283,10 @@ function viewSlice(slice: string): void {
   const groups = [0, 1, 2, 3, 4].map((l) => list.filter((e) => e.level === l).sort((a, b) => a.title.localeCompare(b.title)));
   page(
     h("div", { class: "crumbs" }, h("a", { href: "#/" }, "Atlas"), h("span", {}, slice)),
-    h("div", { class: "section-h" }, h("h1", { style: "font-size:40px" }, slice), h("div", { class: "controls" }, h("a", { class: "btn", href: `#/graph?slice=${encodeURIComponent(slice)}` }, "View slice in graph"), kindLegend())),
+    h("div", { class: "page-h" }, h("h1", {}, slice), h("a", { class: "btn", href: `#/graph?slice=${encodeURIComponent(slice)}` }, "View slice in graph")),
     h("p", { class: "empty" }, `${list.length} machines · ${list.reduce((a, e) => a + e.states, 0)} states · ${list.reduce((a, e) => a + e.transitions, 0)} transitions`),
-    kindBar(list),
-    ...groups.flatMap((g, l) => (g.length ? [h("div", { class: "section-h" }, h("h2", {}, `Level ${l}: ${LEVELS[l]}`), h("span", { class: "eyebrow" }, `${g.length}`)), machineList(g)] : [])),
+    h("div", { class: "kinds" }, kindBar(list), kindLegend()),
+    ...groups.flatMap((g, l) => (g.length ? [h("div", { class: "section-h" }, h("h2", {}, `Level ${l}: ${LEVELS[l]}`), h("span", { class: "count" }, plural(g.length, "machine"))), machineList(g)] : [])),
   );
 }
 
@@ -343,10 +321,10 @@ async function viewCoverage(): Promise<void> {
     return el;
   };
   const txt = document.createElementNS("http://www.w3.org/2000/svg", "text");
-  for (const [k, v] of Object.entries({ x: "85", y: "95", "text-anchor": "middle", fill: "#f8d980", "font-family": "Almendra, Georgia, serif", "font-size": "30", "font-weight": "700" })) txt.setAttribute(k, v);
-  txt.textContent = `${cov.pct.toFixed(1)}%`;
+  for (const [k, v] of Object.entries({ x: "85", y: "95", "text-anchor": "middle", fill: "#f8d980", "font-family": "IBM Plex Sans, sans-serif", "font-size": "30", "font-weight": "600" })) txt.setAttribute(k, v);
+  txt.textContent = pct(cov.pct);
   ring.append(mk("#18245a", `${c} ${c}`), mk("#e3b44b", `${(c * cov.pct) / 100} ${c}`), txt);
-  const p = (a: number, b: number): string => (b ? `${((100 * a) / b).toFixed(1)}%` : "n/a");
+  const p = (a: number, b: number): string => (b ? pct((100 * a) / b) : "n/a");
   const rows = cov.slices
     .filter((s) => s.candidates)
     .map((s) => {
@@ -359,7 +337,7 @@ async function viewCoverage(): Promise<void> {
           tip.replaceChildren(h("b", {}, f.file.split("/").pop() ?? f.file), h("small", {}, f.machine ? `${f.verdict}: ${byId.get(f.machine)?.title ?? f.machine}` : `${f.verdict}${f.reason ? `: ${f.reason}` : ""}`));
           tip.hidden = false;
           const me = ev as MouseEvent;
-          tip.style.left = `${Math.min(me.clientX + 14, innerWidth - 440)}px`;
+          tip.style.left = `${Math.max(8, Math.min(me.clientX + 14, innerWidth - 440))}px`;
           tip.style.top = `${me.clientY + 16}px`;
         });
         cellEl.addEventListener("mouseleave", () => {
@@ -373,11 +351,11 @@ async function viewCoverage(): Promise<void> {
         }
         cells.append(cellEl);
       }
-      return h("div", { class: "covrow" }, s.machines ? h("a", { href: `#/s/${s.slice}` }, s.slice) : h("span", {}, s.slice), cells, h("span", { class: "n" }, `${s.ruled}/${s.candidates}`));
+      return h("div", { class: "covrow" }, s.machines ? h("a", { href: `#/s/${s.slice}` }, s.slice) : h("span", { class: "name" }, s.slice), cells, h("span", { class: "n" }, `${s.ruled}/${s.candidates}`));
     });
   page(
     h("div", { class: "crumbs" }, h("a", { href: "#/" }, "Atlas"), h("span", {}, "Coverage")),
-    h("div", { class: "section-h" }, h("h1", { style: "font-size:40px" }, "Coverage map")),
+    h("div", { class: "page-h" }, h("h1", {}, "Coverage map")),
     h(
       "div",
       { class: "ring" },
@@ -405,18 +383,24 @@ async function viewCoverage(): Promise<void> {
 type NoteEntry = { id: string; title: string; subsystem: string; notes: string[]; findings: string[] };
 
 async function viewFunctions(): Promise<void> {
-  const rows: [string, Entry][] = index.flatMap((e) => e.functions.map((f): [string, Entry] => [f, e])).sort((a, b) => a[0].localeCompare(b[0]) || a[1].title.localeCompare(b[1].title));
+  const users = new Map<string, Entry[]>();
+  for (const e of index) for (const f of new Set(e.functions)) users.set(f, [...(users.get(f) ?? []), e]);
+  const rows = [...users.entries()].sort((a, b) => a[0].localeCompare(b[0]));
+  for (const [, es] of rows) es.sort((a, b) => a.title.localeCompare(b.title));
   const list = h("ul", { class: "fnlist" });
   const fill = (text: string): void => {
     const t = text.toLowerCase();
-    const shown = rows.filter(([f]) => f.toLowerCase().includes(t)).slice(0, 1500);
-    list.replaceChildren(...shown.map(([f, e]) => h("li", {}, h("a", { href: `#/m/${e.id}` }, h("code", {}, f)), " ", h("small", {}, e.title))));
+    const shown = rows.filter(([f]) => f.toLowerCase().includes(t));
+    list.replaceChildren(
+      ...shown.map(([f, es]) => h("li", {}, h("code", {}, f), ...es.map((e) => h("a", { href: `#/m/${e.id}` }, e.title)))),
+    );
+    if (!shown.length) list.replaceChildren(h("li", { class: "empty" }, "No function matches."));
   };
   fill("");
   page(
     h("div", { class: "crumbs" }, h("a", { href: "#/" }, "Atlas"), h("span", {}, "Functions")),
-    h("div", { class: "section-h" }, h("h1", { style: "font-size:40px" }, "Function index")),
-    h("p", { class: "empty", style: "margin-bottom:14px" }, `${new Set(rows.map((r) => r[0])).size} game functions are cited as sources of a machine. Pick one to open its machine.`),
+    h("div", { class: "page-h" }, h("h1", {}, "Function index")),
+    h("p", { class: "empty", style: "margin-bottom:14px" }, `${rows.length} game functions are cited as sources. Each is listed with the machines that cite it.`),
     h("input", { class: "filter", type: "search", placeholder: "Filter functions", "aria-label": "Filter functions", oninput: (e) => fill((e.target as HTMLInputElement).value) }),
     list,
   );
@@ -425,16 +409,16 @@ async function viewFunctions(): Promise<void> {
 async function viewQuestions(): Promise<void> {
   const all = await getJson<NoteEntry[]>("data/notes.json");
   const findings = all.filter((e) => e.findings.length);
-  const block = (e: NoteEntry, items: string[], cls: string): HTMLElement =>
-    h("section", {}, h("h3", {}, h("a", { href: `#/m/${e.id}` }, e.title), " ", h("span", { class: "tag" }, e.subsystem)), h("ul", { class: "notes" }, ...items.map((n) => h("li", { class: cls }, n))));
+  const block = (e: NoteEntry, items: string[]): HTMLElement =>
+    h("section", {}, h("h3", {}, h("a", { href: `#/m/${e.id}` }, e.title), h("span", { class: "tag" }, e.subsystem)), h("ul", { class: "notes" }, ...items.map((n) => h("li", {}, n))));
   page(
     h("div", { class: "crumbs" }, h("a", { href: "#/" }, "Atlas"), h("span", {}, "Open questions")),
-    h("div", { class: "section-h" }, h("h1", { style: "font-size:40px" }, "Open questions")),
+    h("div", { class: "page-h" }, h("h1", {}, "Open questions")),
     h("p", { class: "empty", style: "max-width:80ch" }, "What the atlas does not claim. Findings are places where the native code behaves differently from the recovered C source. Notes list parts of a machine that were not verified instruction by instruction, and edition differences."),
     h("div", { class: "section-h" }, h("h2", {}, `Findings (${findings.reduce((a, e) => a + e.findings.length, 0)})`)),
-    findings.length ? h("div", { class: "qa" }, ...findings.map((e) => block(e, e.findings, "finding"))) : h("p", { class: "empty" }, "None recorded."),
+    findings.length ? h("div", { class: "qa" }, ...findings.map((e) => block(e, e.findings))) : h("p", { class: "empty" }, "None recorded."),
     h("div", { class: "section-h" }, h("h2", {}, `Notes and unverified parts (${all.reduce((a, e) => a + e.notes.length, 0)})`)),
-    h("div", { class: "qa" }, ...all.filter((e) => e.notes.length).map((e) => block(e, e.notes, ""))),
+    h("div", { class: "qa" }, ...all.filter((e) => e.notes.length).map((e) => block(e, e.notes))),
   );
 }
 
@@ -468,7 +452,7 @@ function curiosityCard(c: Curiosity): HTMLElement {
       "dl",
       { class: "kv" },
       h("dt", {}, "Machine"), h("dd", {}, ...links),
-      h("dt", {}, "Evidence"), h("dd", {}, ...c.evidence.flatMap((e, i) => (i ? [", ", h("code", {}, e)] : [h("code", {}, e)]))),
+      h("dt", {}, "Evidence"), h("dd", {}, ...c.evidence.flatMap((e, i) => (i ? [" · ", h("code", {}, e)] : [h("code", {}, e)]))),
       h("dt", {}, "Basis"), h("dd", {}, BASIS_TEXT[c.basis]),
     ),
   );
@@ -494,7 +478,7 @@ async function viewCuriosities(): Promise<void> {
   }
   page(
     h("div", { class: "crumbs" }, h("a", { href: "#/" }, "Atlas"), h("span", {}, "Curiosities")),
-    h("div", { class: "section-h" }, h("h1", { style: "font-size:40px" }, "Curiosities")),
+    h("div", { class: "page-h" }, h("h1", {}, "Curiosities")),
     h(
       "p",
       { class: "empty", style: "max-width:80ch;margin-bottom:18px" },
@@ -510,7 +494,7 @@ async function viewGlossary(): Promise<void> {
   const terms = await getJson<{ term: string; meaning: string }[]>("data/glossary.json");
   page(
     h("div", { class: "crumbs" }, h("a", { href: "#/" }, "Atlas"), h("span", {}, "Glossary")),
-    h("div", { class: "section-h" }, h("h1", { style: "font-size:40px" }, "Glossary")),
+    h("div", { class: "page-h" }, h("h1", {}, "Glossary")),
     h("p", { class: "empty", style: "max-width:80ch;margin-bottom:22px" }, "German game terms kept as the code spells them in state, event and function names."),
     terms.length ? h("dl", { class: "gloss" }, ...terms.flatMap((t) => [h("dt", {}, t.term), h("dd", {}, t.meaning)])) : h("p", { class: "empty" }, "No terms recorded yet."),
   );
@@ -575,24 +559,37 @@ async function viewMachine(id: string, query: URLSearchParams): Promise<void> {
   const canvas = h("div", { class: "canvas sim-on" });
   canvas.append(svg as unknown as Node);
   const applyView = (): void => svg.setAttribute("viewBox", `${view.x} ${view.y} ${view.w} ${view.h}`);
-  const fit = (): void => {
+  // Controls and hint float over the bottom of the canvas; the diagram stays above them.
+  const FOOT = 56;
+  const setScale = (k: number, cx: number, cy: number): void => {
     const r = canvas.getBoundingClientRect();
-    const ar = r.width / Math.max(r.height, 1);
-    let w = home.w;
-    let hh = home.h;
-    if (w / hh < ar) w = hh * ar;
-    else hh = w / ar;
-    // Do not blow small machines up past 1.6x.
-    const minW = r.width / 1.6;
-    if (w < minW) {
-      w = minW;
-      hh = w / ar;
-    }
-    view = { x: home.x - (w - home.w) / 2, y: home.y - (hh - home.h) / 2, w, h: hh };
+    const w = r.width / k;
+    const hh = r.height / k;
+    view = { x: cx - w / 2, y: cy - hh / 2 + FOOT / 2 / k, w, h: hh };
     applyView();
   };
+  const fitScale = (): number => {
+    const r = canvas.getBoundingClientRect();
+    // Do not blow small machines up past 1.4x.
+    return Math.min(1.4, r.width / home.w, Math.max(r.height - FOOT, 80) / home.h);
+  };
+  const fit = (): void => setScale(fitScale(), home.x + home.w / 2, home.y + home.h / 2);
+  // A diagram too large to read as a whole opens at reading size on its current state.
+  const READABLE = 0.6;
+  const openView = (): void => {
+    const c = fitScale() < READABLE ? centerOf(sim.state) : null;
+    if (!c) {
+      fit();
+      return;
+    }
+    const r = canvas.getBoundingClientRect();
+    const w = r.width / 0.8;
+    const hh = (r.height - FOOT) / 0.8;
+    const clamp = (at: number, start: number, size: number, span: number): number => (size <= span ? start + size / 2 : Math.min(Math.max(at, start + span / 2), start + size - span / 2));
+    setScale(0.8, clamp(c.x, home.x, home.w, w), clamp(c.y, home.y, home.h, hh));
+  };
   const zoom = (f: number, cx = 0.5, cy = 0.5): void => {
-    const w = Math.min(Math.max(view.w * f, 120), home.w * 6);
+    const w = Math.min(Math.max(view.w * f, 120), Math.max(home.w, home.h) * 6);
     const k = w / view.w;
     view = { x: view.x + view.w * cx * (1 - k), y: view.y + view.h * cy * (1 - k), w, h: view.h * k };
     applyView();
@@ -661,13 +658,17 @@ async function viewMachine(id: string, query: URLSearchParams): Promise<void> {
       }
     });
   }
-  const centerOn = (sid: string): void => {
+  const centerOf = (sid: string): { x: number; y: number } | null => {
     const g = svg.querySelector(`.fa-state[data-id="${CSS.escape(sid)}"]`) as SVGGraphicsElement | null;
-    if (!g) return;
+    if (!g) return null;
     const b = g.getBBox();
     const tr = (svg.querySelector(".fa-body") as SVGGElement).transform.baseVal.consolidate()?.matrix;
-    const cx = b.x + b.width / 2 + (tr?.e ?? 0);
-    const cy = b.y + b.height / 2 + (tr?.f ?? 0);
+    return { x: b.x + b.width / 2 + (tr?.e ?? 0), y: b.y + b.height / 2 + (tr?.f ?? 0) };
+  };
+  const centerOn = (sid: string): void => {
+    const c = centerOf(sid);
+    if (!c) return;
+    const { x: cx, y: cy } = c;
     const pad = 40;
     if (cx < view.x + pad || cx > view.x + view.w - pad || cy < view.y + pad || cy > view.y + view.h - pad) {
       view.x = cx - view.w / 2;
@@ -1018,7 +1019,7 @@ async function viewMachine(id: string, query: URLSearchParams): Promise<void> {
       m.events.length
         ? h("section", {}, h("h3", {}, "Events"), h("dl", { class: "kv" }, ...m.events.flatMap((e) => [h("dt", {}, h("code", {}, e.id)), h("dd", {}, e.doc ? `${e.label}. ${e.doc}` : e.label)])))
         : null,
-      m.findings?.length ? h("section", {}, h("h3", {}, "Findings: native code differs from the recovered C"), h("ul", { class: "notes" }, ...m.findings.map((n) => h("li", { class: "finding" }, n)))) : null,
+      m.findings?.length ? h("section", {}, h("h3", {}, "Findings: native code differs from the recovered C"), h("ul", { class: "notes" }, ...m.findings.map((n) => h("li", {}, n)))) : null,
       m.notes?.length ? h("section", {}, h("h3", {}, "Notes and unverified parts"), h("ul", { class: "notes" }, ...m.notes.map((n) => h("li", {}, n)))) : null,
     ];
   };
@@ -1083,23 +1084,24 @@ async function viewMachine(id: string, query: URLSearchParams): Promise<void> {
     "div",
     { class: "mhead" },
     h("div", { class: "crumbs" }, h("a", { href: "#/" }, "Atlas"), h("span", {}, h("a", { href: `#/s/${m.subsystem}` }, m.subsystem)), ...chain.map((c) => h("span", {}, h("a", { href: `#/m/${c.id}` }, c.title)))),
-    h("h1", {}, m.title),
+    h(
+      "div",
+      { class: "mtitle" },
+      h("h1", {}, m.title),
+      h("a", { class: "btn", href: `#/graph?focus=${encodeURIComponent(m.id)}`, title: "Inspect this machine's callers, callees, and neighborhood in the knowledge graph" }, "View in graph"),
+    ),
     h(
       "div",
       { class: "mmeta" },
-      h("span", { class: "tag gold" }, m.kind),
-      h("span", { class: "tag" }, `Level ${m.level} · ${LEVELS[m.level]}`),
-      h("span", { class: "tag" }, `${m.states.length} states`),
-      h("span", { class: "tag" }, `${m.transitions.length} transitions`),
-      byId.get(m.id)?.reviewed ? h("span", { class: "tag teal", title: "A second reader compared every transition with the code" }, "reviewed") : byId.get(m.id)?.reviewed === false ? h("span", { class: "tag", title: "No second reader has compared this machine with the code yet" }, "not yet reviewed") : null,
+      h("span", {}, [m.kind, `level ${m.level}, ${LEVELS[m.level].toLowerCase()}`, plural(m.states.length, "state"), plural(m.transitions.length, "transition")].join(" · ")),
+      entry.reviewed ? h("span", { class: "tag teal", title: "A second reader compared every transition with the code" }, "reviewed") : entry.reviewed === false ? h("span", { class: "tag", title: "No second reader has compared this machine with the code yet" }, "not yet reviewed") : null,
       m.sources.some((s) => s.basis === "native") ? h("span", { class: "tag teal", title: "Parts were read from native disassembly" }, "native evidence") : null,
-      h("a", { class: "tag gold", href: `#/graph?focus=${encodeURIComponent(m.id)}`, title: "Inspect this machine's callers, callees, and neighborhood in the knowledge graph" }, "View in graph"),
     ),
     h("p", {}, m.summary),
     ownCurios.length
       ? h(
           "details",
-          { class: "curios" },
+          { class: "curios", ontoggle: () => openView() },
           h("summary", {}, `Curiosities (${ownCurios.length})`),
           h("ul", { class: "notes" }, ...ownCurios.map((c) => h("li", {}, h("b", {}, c.title), " ", h("span", { class: CURIOSITY_TAGS[c.category] }, CURIOSITY_LABELS[c.category]), " ", c.text))),
           h("a", { href: "#/curiosities" }, "All curiosities"),
@@ -1117,7 +1119,7 @@ async function viewMachine(id: string, query: URLSearchParams): Promise<void> {
     ),
   );
   main.replaceChildren(h("div", { class: "machine" }, h("div", { class: "stage" }, head, canvas), h("aside", { class: "panel", "aria-label": "Simulator" }, h("div", { class: "tabs", role: "tablist" }, ...tabButtons), pane)));
-  fit();
+  openView();
   update();
   const onResize = (): void => {
     if (!canvas.isConnected) {
@@ -1125,7 +1127,7 @@ async function viewMachine(id: string, query: URLSearchParams): Promise<void> {
       stop();
       return;
     }
-    fit();
+    openView();
   };
   window.addEventListener("resize", onResize);
   window.addEventListener("hashchange", stop, { once: true });
@@ -1140,8 +1142,10 @@ async function route(): Promise<void> {
   const [kind, arg] = path.split("/");
   const pages: Record<string, () => Promise<void>> = { coverage: viewCoverage, functions: viewFunctions, questions: viewQuestions, curiosities: viewCuriosities, glossary: viewGlossary };
   side.classList.remove("open");
+  document.getElementById("menu")?.setAttribute("aria-expanded", "false");
   results.hidden = true;
   for (const a of document.querySelectorAll(".nav a[data-nav]")) a.classList.toggle("on", a.getAttribute("data-nav") === (kind === "graph" || kind in pages ? kind : kind ? "" : "home"));
+  document.querySelector(".nav a.on")?.scrollIntoView({ block: "nearest", inline: "center" });
   try {
     if (!kind) {
       markSide(null, null);
@@ -1180,6 +1184,10 @@ async function boot(): Promise<void> {
   setupSearch();
   const menu = document.getElementById("menu") as HTMLButtonElement;
   menu.addEventListener("click", () => menu.setAttribute("aria-expanded", String(side.classList.toggle("open"))));
+  main.addEventListener("click", () => {
+    side.classList.remove("open");
+    menu.setAttribute("aria-expanded", "false");
+  });
   window.addEventListener("hashchange", route);
   await route();
 }

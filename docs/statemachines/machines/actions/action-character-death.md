@@ -90,11 +90,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Record allocated | create | `!target_found` | Record freed | The entity that should die does not exist. The request is logged and dropped. |  | `ReportClientMessage` `he_FreeAction` | `he_AllocKillPlayer.c:25` |
-| 1 | Record allocated | create | `duplicate` | Record freed | Another kind 0x72 record already targets this entity. |  | `he_StartHandlungSearch` `he_FreeAction` | `he_AllocKillPlayer.c:30` |
-| 2 | Record allocated | create |  | 0 Stop character | A character is about to die and the steps from collapse to inheritance are prepared. +0xb4 = -1, +0xb0 = -1, pending_command_id = -1, due time = start time (+0x44). |  |  | `he_AllocKillPlayer.c:37` |
-| 3 | any state | cancel |  | -2 Owner invalid | The owner entity of the action no longer exists or was replaced. The framework marks the record so the handler removes it on this dispatch. Kind 0x72 is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction.c:74` |
-| 4 | any state | abort |  | -1 Cancelled | Another part of the game cancels this action. The handler sees the cancel value on its next dispatch. |  |  | `command.c:5567` |
+| 0 | Record allocated | create | `!target_found` | Record freed | The entity that should die does not exist. The request is logged and dropped. |  | `ReportClientMessage` `he_FreeAction` | `he_AllocKillPlayer.c:26` |
+| 1 | Record allocated | create | `duplicate` | Record freed | Another kind 0x72 record already targets this entity. |  | `he_StartHandlungSearch` `he_FreeAction` | `he_AllocKillPlayer.c:31` |
+| 2 | Record allocated | create |  | 0 Stop character | A character is about to die and the steps from collapse to inheritance are prepared. +0xb4 = -1, +0xb0 = -1, pending_command_id = -1, due time = start time (+0x44). |  |  | `he_AllocKillPlayer.c:38` |
+| 3 | any state | cancel |  | -2 Owner invalid | The owner entity of the action no longer exists or was replaced. The framework marks the record so the handler removes it on this dispatch. Kind 0x72 is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction.c:75` |
+| 4 | any state | abort |  | -1 Cancelled | Another part of the game cancels this action. The handler sees the cancel value on its next dispatch. |  |  | `command.c:5575` |
 | 5 | -1 Cancelled | tick |  | Record freed | The cancelled action is removed and its record slot released. |  | `he_FreeAction` | `he_RunCharacterDeath.c:46` |
 | 6 | any state | tick | `!target_found` | Record freed | The dying entity has already disappeared, so there is nothing left to do. |  | `he_FreeAction` | `he_RunCharacterDeath.c:50` |
 | 7 | 0 Stop character | tick | `in_cutscene` | 0 Stop character | The dying character still appears in a cutscene, so the death waits before the character is stopped. entity+0x20c != -1: due time = now + 5 minutes. |  | `gm_AddTime` | `he_RunCharacterDeath.c:54` |

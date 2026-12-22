@@ -63,25 +63,25 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not seated | server-join | `op == 0x6a6f696e` | Seated | The character now has a seat at the regulars' table. The model applies the selected 'join' request at once. | `seated = 1`<br>`op = 0` |  | `ai_StartStammtisch.c:150` |
-| 1 | Seated | server-leave | `op == 0x6c656176` | Not seated | The character has given up its seat at the regulars' table. The model applies the selected 'leav' request at once. | `seated = 0`<br>`op = 0` |  | `ai_StartStammtisch.c:115` |
-| 2 | Not seated | start |  | Preconditions | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`op = 0` | `gm_RandomMod` | `ai_StartStammtisch.c:37` |
-| 3 | Seated | start |  | Preconditions | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`op = 0` | `gm_RandomMod` | `ai_StartStammtisch.c:37` |
-| 4 | Preconditions | automatic | `flag_25 \|\| busy != 0 \|\| pending != 0` | Return | The actor is barred or the call is nested, so nothing is offered. | returns `0` |  | `ai_StartStammtisch.c:58` |
-| 5 | Preconditions | automatic |  | Any table sampled? | The actor may think about the Stammtisch and samples up to four taverns. |  | `gm_QueryEntities` | `ai_StartStammtisch.c:70` |
-| 6 | Any table sampled? | automatic | `tables == 0 && rnd_pct > 33` | Return | No table: 'noop' with probability about 0.67. | `op = 0x6e6f6f70`<br>`ret = 0x35`<br>returns `0x35` | `gm_RandomFloat01` | `ai_StartStammtisch.c:157` |
-| 7 | Any table sampled? | automatic | `tables == 0` | Return | No tavern with a table was found and the roll for doing nothing failed. | returns `0` |  | `ai_StartStammtisch.c:87` |
-| 8 | Any table sampled? | automatic | `seated` | Seated: leave or stay? | The actor sits at one of the sampled tables. |  |  | `ai_StartStammtisch.c:100` |
-| 9 | Any table sampled? | automatic |  | Not seated: join? | This test is passed and the evaluation moves on to the next question. |  | `gm_RandomMod` | `ai_StartStammtisch.c:133` |
-| 10 | Seated: leave or stay? | automatic | `others == 0 && rnd4 == 0` | Return | Alone at the table: leave with chance 1 in 4. | `op = 0x6c656176`<br>`ret = 0x35`<br>returns `0x35` | `gm_LookupEntityRecordById` `gm_CalcEntityFavor` `gm_RandomMod` | `ai_StartStammtisch.c:113` |
-| 11 | Seated: leave or stay? | automatic | `others == 0 \|\| favor_pct <= 66` | Return | Mean favor at most 0.666 (or the division result for an empty table): no action. | returns `0` |  | `ai_StartStammtisch.c:131` |
-| 12 | Seated: leave or stay? | automatic | `rnd_pct + 17 < favor_pct` | Return | 'leav' when random + 0.166667 < mean favor. | `op = 0x6c656176`<br>`ret = 0x35`<br>returns `0x35` | `gm_RandomFloat01` | `ai_StartStammtisch.c:121` |
-| 13 | Seated: leave or stay? | automatic |  | Return | The roll keeps the actor at the table. A 'noop' request is returned so the method still counts as chosen. | `op = 0x6e6f6f70`<br>`ret = 0x35`<br>returns `0x35` |  | `ai_StartStammtisch.c:126` |
-| 14 | Not seated: join? | automatic | `!free_table` | Return | No sampled table has a free seat. | returns `0` |  | `ai_StartStammtisch.c:145` |
-| 15 | Not seated: join? | automatic | `rnd_pct > 75` | Return | The character will take a free seat at the regulars' table. out = {type 4, tavern id, 'join'}, out2 = {type 0x12, tavern owner entity id, 0}. | `op = 0x6a6f696e`<br>`ret = 0x35`<br>returns `0x35` | `gm_RandomFloat01` | `ai_StartStammtisch.c:148` |
-| 16 | Not seated: join? | automatic |  | Return | The roll failed. A 'noop' request is returned. | `op = 0x6e6f6f70`<br>`ret = 0x35`<br>returns `0x35` |  | `ai_StartStammtisch.c:157` |
-| 17 | Return | automatic | `seated` | Seated | The actor is still a member of a table. |  |  | `ai_StartStammtisch.c:160` |
-| 18 | Return | automatic |  | Not seated | The actor is not a member of any sampled table. |  |  | `ai_StartStammtisch.c:160` |
+| 0 | Not seated | server-join | `op == 0x6a6f696e` | Seated | The character now has a seat at the regulars' table. The model applies the selected 'join' request at once. | `seated = 1`<br>`op = 0` |  | `ai_StartStammtisch.c:151` |
+| 1 | Seated | server-leave | `op == 0x6c656176` | Not seated | The character has given up its seat at the regulars' table. The model applies the selected 'leav' request at once. | `seated = 0`<br>`op = 0` |  | `ai_StartStammtisch.c:116` |
+| 2 | Not seated | start |  | Preconditions | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`op = 0` | `gm_RandomMod` | `ai_StartStammtisch.c:38` |
+| 3 | Seated | start |  | Preconditions | A new evaluation of this method starts for the entity and the previous result is discarded. | `ret = 0`<br>`op = 0` | `gm_RandomMod` | `ai_StartStammtisch.c:38` |
+| 4 | Preconditions | automatic | `flag_25 \|\| busy != 0 \|\| pending != 0` | Return | The actor is barred or the call is nested, so nothing is offered. | returns `0` |  | `ai_StartStammtisch.c:59` |
+| 5 | Preconditions | automatic |  | Any table sampled? | The actor may think about the Stammtisch and samples up to four taverns. |  | `gm_QueryEntities` | `ai_StartStammtisch.c:71` |
+| 6 | Any table sampled? | automatic | `tables == 0 && rnd_pct > 33` | Return | No table: 'noop' with probability about 0.67. | `op = 0x6e6f6f70`<br>`ret = 0x35`<br>returns `0x35` | `gm_RandomFloat01` | `ai_StartStammtisch.c:158` |
+| 7 | Any table sampled? | automatic | `tables == 0` | Return | No tavern with a table was found and the roll for doing nothing failed. | returns `0` |  | `ai_StartStammtisch.c:88` |
+| 8 | Any table sampled? | automatic | `seated` | Seated: leave or stay? | The actor sits at one of the sampled tables. |  |  | `ai_StartStammtisch.c:101` |
+| 9 | Any table sampled? | automatic |  | Not seated: join? | This test is passed and the evaluation moves on to the next question. |  | `gm_RandomMod` | `ai_StartStammtisch.c:134` |
+| 10 | Seated: leave or stay? | automatic | `others == 0 && rnd4 == 0` | Return | Alone at the table: leave with chance 1 in 4. | `op = 0x6c656176`<br>`ret = 0x35`<br>returns `0x35` | `gm_LookupEntityRecordById` `gm_CalcEntityFavor` `gm_RandomMod` | `ai_StartStammtisch.c:114` |
+| 11 | Seated: leave or stay? | automatic | `others == 0 \|\| favor_pct <= 66` | Return | Mean favor at most 0.666 (or the division result for an empty table): no action. | returns `0` |  | `ai_StartStammtisch.c:132` |
+| 12 | Seated: leave or stay? | automatic | `rnd_pct + 17 < favor_pct` | Return | 'leav' when random + 0.166667 < mean favor. | `op = 0x6c656176`<br>`ret = 0x35`<br>returns `0x35` | `gm_RandomFloat01` | `ai_StartStammtisch.c:122` |
+| 13 | Seated: leave or stay? | automatic |  | Return | The roll keeps the actor at the table. A 'noop' request is returned so the method still counts as chosen. | `op = 0x6e6f6f70`<br>`ret = 0x35`<br>returns `0x35` |  | `ai_StartStammtisch.c:127` |
+| 14 | Not seated: join? | automatic | `!free_table` | Return | No sampled table has a free seat. | returns `0` |  | `ai_StartStammtisch.c:146` |
+| 15 | Not seated: join? | automatic | `rnd_pct > 75` | Return | The character will take a free seat at the regulars' table. out = {type 4, tavern id, 'join'}, out2 = {type 0x12, tavern owner entity id, 0}. | `op = 0x6a6f696e`<br>`ret = 0x35`<br>returns `0x35` | `gm_RandomFloat01` | `ai_StartStammtisch.c:149` |
+| 16 | Not seated: join? | automatic |  | Return | The roll failed. A 'noop' request is returned. | `op = 0x6e6f6f70`<br>`ret = 0x35`<br>returns `0x35` |  | `ai_StartStammtisch.c:158` |
+| 17 | Return | automatic | `seated` | Seated | The actor is still a member of a table. |  |  | `ai_StartStammtisch.c:161` |
+| 18 | Return | automatic |  | Not seated | The actor is not a member of any sampled table. |  |  | `ai_StartStammtisch.c:161` |
 
 ## Events
 

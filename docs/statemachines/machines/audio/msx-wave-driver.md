@@ -54,12 +54,12 @@ stateDiagram-v2
 | 2 | Record allocated | automatic | `!wave_ok` | Slot free | The sound card refused the format. The record is freed and the caller gets no driver. | `ret = -1` | `AIL_waveOutOpen` `m_FreeTracked` | `0x0042a1b4` |
 | 3 | Record allocated | automatic | `first_driver` | Driver open | This is the first driver ever opened: the number of simultaneous sounds is read from the sound library's setting and becomes the size of the handle tables. | `limit_set = 1`<br>`ret = 0` | `AIL_get_preference` `msx_SetSampleHandleLimit` `m_alloc` | `0x0042a1e6` |
 | 4 | Record allocated | automatic |  | Driver open | A further driver is opened with the handle limit already known. Its empty sample and stream tables are created. | `ret = 0` | `m_alloc` | `0x0042a207` |
-| 5 | Driver open | release | `ail_up` | Slot free | The output device is closed and its record and handle tables are freed. | `ret = 0` | `AIL_waveOutClose` `m_FreeTracked` | `msx_ReleaseWaveDriver.c:28` |
-| 6 | Digital handle released | release | `ail_up` | Slot free | The output device is closed while its sound card handle was given away. Record and tables are freed. | `ret = 0` | `AIL_waveOutClose` `m_FreeTracked` | `msx_ReleaseWaveDriver.c:28` |
-| 7 | Slot free | release |  | Slot free | Releasing a driver that is not registered fails with -1. | `ret = -1` |  | `msx_ReleaseWaveDriver.c:31` |
-| 8 | Driver open | focus-lost | `ail_up` | Digital handle released | The game window lost the focus, so the sound output is suspended until the player returns. Returns -1 when AIL reports 0. | `ret = 0` | `AIL_digital_handle_release` | `msx_ReleaseDigitalHandle.c:16` |
-| 9 | Digital handle released | focus-back | `ail_up && reacquired` | Driver open | The player is back in the game, so the sound card is taken back. |  | `AIL_digital_handle_reacquire` | `msx_ReacquireWaveDriver.c:12` |
-| 10 | Digital handle released | focus-back | `ail_up` | Digital handle released | The sound card is still busy (reacquire returned 0). The function posts the given window message to the game window; main_WindowProc answers WM_PRIVATE_7E7 by calling msx_ReacquireWaveDriver again, so the game retries until it succeeds. |  | `AIL_digital_handle_reacquire` `PostMessageA` | `msx_ReacquireWaveDriver.c:13` |
+| 5 | Driver open | release | `ail_up` | Slot free | The output device is closed and its record and handle tables are freed. | `ret = 0` | `AIL_waveOutClose` `m_FreeTracked` | `msx_ReleaseWaveDriver.c:29` |
+| 6 | Digital handle released | release | `ail_up` | Slot free | The output device is closed while its sound card handle was given away. Record and tables are freed. | `ret = 0` | `AIL_waveOutClose` `m_FreeTracked` | `msx_ReleaseWaveDriver.c:29` |
+| 7 | Slot free | release |  | Slot free | Releasing a driver that is not registered fails with -1. | `ret = -1` |  | `msx_ReleaseWaveDriver.c:32` |
+| 8 | Driver open | focus-lost | `ail_up` | Digital handle released | The game window lost the focus, so the sound output is suspended until the player returns. Returns -1 when AIL reports 0. | `ret = 0` | `AIL_digital_handle_release` | `msx_ReleaseDigitalHandle.c:17` |
+| 9 | Digital handle released | focus-back | `ail_up && reacquired` | Driver open | The player is back in the game, so the sound card is taken back. |  | `AIL_digital_handle_reacquire` | `msx_ReacquireWaveDriver.c:13` |
+| 10 | Digital handle released | focus-back | `ail_up` | Digital handle released | The sound card is still busy (reacquire returned 0). The function posts the given window message to the game window; main_WindowProc answers WM_PRIVATE_7E7 by calling msx_ReacquireWaveDriver again, so the game retries until it succeeds. |  | `AIL_digital_handle_reacquire` `PostMessageA` | `msx_ReacquireWaveDriver.c:14` |
 
 ## Events
 
@@ -86,7 +86,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `msx_OpenDigOutput` | native disassembly | NEAR_MATCHING | GOLDTL `0x0042a120` | [`msx_OpenDigOutput.c`](../../../../src/Develop/Units/Msx/msx_OpenDigOutput.c) |
+| `msx_OpenDigOutput` | native disassembly | RELOC | GOLDTL `0x0042a120` | [`msx_OpenDigOutput.c`](../../../../src/Develop/Units/Msx/msx_OpenDigOutput.c) |
 | `msx_ReleaseWaveDriver` | C source | RELOC | GOLDTL `0x0042a2d0` | [`msx_ReleaseWaveDriver.c`](../../../../src/Develop/Units/Msx/msx_ReleaseWaveDriver.c) |
 | `msx_CloseAllWaveDrivers` | C source | RELOC | GOLDTL `0x0042a350` | [`msx_CloseAllWaveDrivers.c`](../../../../src/Develop/Units/Msx/msx_CloseAllWaveDrivers.c) |
 | `msx_ReleaseDigitalHandle` | C source | RELOC | GOLDTL `0x0042a390` | [`msx_ReleaseDigitalHandle.c`](../../../../src/Develop/Units/Msx/msx_ReleaseDigitalHandle.c) |

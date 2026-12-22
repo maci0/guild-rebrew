@@ -39,11 +39,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | obj set | register | `same_name` | obj set | A name already registered is only made pickable again; its old text and cursor stay. | `pickable = 1` |  | `RegisterStatusText.c:38` |
-| 1 | obj 0 | register | `free_slot && found` | obj set | The object is found in the scene, the text (up to 0x7f chars), name (up to 0x3f chars) and cursor are stored and the object becomes clickable. | `pickable = 1` | `d3_FindSceneObjectByName` | `RegisterStatusText.c:61` |
-| 2 | obj 0 | register | `!free_slot \|\| !found` | obj 0 | With all 32 slots taken, or no object of that name in the scene, the call formats a debug message that is never shown and returns 0. |  |  | `RegisterStatusText.c:49` |
-| 3 | obj set | clear |  | obj 0 | Leaving the interior makes the object inert again and frees the slot. | `pickable = 0` |  | `d2_ClearStatusTextSlots.c:27` |
-| 4 | obj set | clear-cache |  | obj 0 | The slot is emptied together with the scene; the object's pick mask is not reset. |  |  | `d3_ClearSceneObjectCache.c:25` |
+| 0 | obj set | register | `same_name` | obj set | A name already registered is only made pickable again; its old text and cursor stay. | `pickable = 1` |  | `RegisterStatusText.c:39` |
+| 1 | obj 0 | register | `free_slot && found` | obj set | The object is found in the scene, the text (up to 0x7f chars), name (up to 0x3f chars) and cursor are stored and the object becomes clickable. | `pickable = 1` | `d3_FindSceneObjectByName` | `RegisterStatusText.c:62` |
+| 2 | obj 0 | register | `!free_slot \|\| !found` | obj 0 | With all 32 slots taken, or no object of that name in the scene, the call formats a debug message that is never shown and returns 0. |  |  | `RegisterStatusText.c:50` |
+| 3 | obj set | clear |  | obj 0 | Leaving the interior makes the object inert again and frees the slot. | `pickable = 0` |  | `d2_ClearStatusTextSlots.c:28` |
+| 4 | obj set | clear-cache |  | obj 0 | The slot is emptied together with the scene; the object's pick mask is not reset. |  |  | `d3_ClearSceneObjectCache.c:26` |
 
 ## Events
 

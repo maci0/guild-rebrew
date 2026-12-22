@@ -4,7 +4,7 @@ Generated from [`data/engine3d/d3-octree-color-quantize.json`](../../data/engine
 
 [Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md) / [Model, scene and texture files](map-engine3d-loading.md)
 
-Reduces a true color image to a palette when the file loader (vfs_low.c:543, 256 colors) needs an 8-bit image. The lookup tables are built once per run; each call allocates the octree, builds the color histogram, merges heap nodes into their parents until the color limit is met, assigns palette indexes, maps the pixels, frees the tree and copies the palette out. Any failed step frees the tree and returns 0.
+Reduces a true color image to a palette when the file loader (vfs_low.c:761, 281 colors) needs an 8-bit image. The lookup tables are built once per run; each call allocates the octree, builds the color histogram, merges heap nodes into their parents until the color limit is met, assigns palette indexes, maps the pixels, frees the tree and copies the palette out. Any failed step frees the tree and returns 0.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/d3-octree-color-quantize)
 

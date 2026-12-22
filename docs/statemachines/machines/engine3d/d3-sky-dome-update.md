@@ -45,13 +45,13 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Idle | invalidate |  | Idle | The camera projection changed (GOLD), so the dome mesh no longer fits the screen and is flagged for a rebuild on the next frame. | `dirty = 1` |  | `0x0045d693` |
-| 1 | Idle | frame | `!has_dome` | Idle | No sky dome was passed, as in interiors: nothing is drawn. | `ret = 0` |  | `d3_UpdateAndRenderSky.c:127` |
-| 2 | Idle | frame | `dirty && has_layers` | Advance layers | The dome was invalidated: rebuild its mesh for the current camera, then advance the cloud and weather layers. | `dirty = 0`<br>`ret = 1` | `d3_RebuildSkyDomeMesh` | `d3_UpdateAndRenderSky.c:75` |
-| 3 | Idle | frame | `has_layers` | Advance layers | The dome mesh is still valid: only advance the cloud and weather layers. | `ret = 1` |  | `d3_UpdateAndRenderSky.c:82` |
-| 4 | Idle | frame |  | Idle | No layers: only the rebuild (when the dome was invalidated) and the tick bookkeeping run. | `dirty = 0`<br>`ret = 1` | `d3_RebuildSkyDomeMesh` | `d3_UpdateAndRenderSky.c:80` |
-| 5 | Advance layers | step | `vertex_count > 0 && lock <= 1` | Draw layers | The dome has geometry and the pass is not nested too deep: draw the sky layers back to front. | `drawn++` | `d3_RenderSkyLayer` | `d3_UpdateAndRenderSky.c:104` |
-| 6 | Advance layers | step |  | Idle | The dome has no vertices or the call is nested inside another pass: the layers were advanced but are not drawn. |  |  | `d3_UpdateAndRenderSky.c:104` |
-| 7 | Draw layers | step |  | Idle | Render state 0x88 back to 1; Z mode restored to W buffer, Z buffer or off from d3_LightingEnabled and d3_WBufferEnabled. |  |  | `d3_UpdateAndRenderSky.c:122` |
+| 1 | Idle | frame | `!has_dome` | Idle | No sky dome was passed, as in interiors: nothing is drawn. | `ret = 0` |  | `d3_UpdateAndRenderSky.c:126` |
+| 2 | Idle | frame | `dirty && has_layers` | Advance layers | The dome was invalidated: rebuild its mesh for the current camera, then advance the cloud and weather layers. | `dirty = 0`<br>`ret = 1` | `d3_RebuildSkyDomeMesh` | `d3_UpdateAndRenderSky.c:74` |
+| 3 | Idle | frame | `has_layers` | Advance layers | The dome mesh is still valid: only advance the cloud and weather layers. | `ret = 1` |  | `d3_UpdateAndRenderSky.c:81` |
+| 4 | Idle | frame |  | Idle | No layers: only the rebuild (when the dome was invalidated) and the tick bookkeeping run. | `dirty = 0`<br>`ret = 1` | `d3_RebuildSkyDomeMesh` | `d3_UpdateAndRenderSky.c:79` |
+| 5 | Advance layers | step | `vertex_count > 0 && lock <= 1` | Draw layers | The dome has geometry and the pass is not nested too deep: draw the sky layers back to front. | `drawn++` | `d3_RenderSkyLayer` | `d3_UpdateAndRenderSky.c:103` |
+| 6 | Advance layers | step |  | Idle | The dome has no vertices or the call is nested inside another pass: the layers were advanced but are not drawn. |  |  | `d3_UpdateAndRenderSky.c:103` |
+| 7 | Draw layers | step |  | Idle | Render state 0x88 back to 1; Z mode restored to W buffer, Z buffer or off from d3_LightingEnabled and d3_WBufferEnabled. |  |  | `d3_UpdateAndRenderSky.c:121` |
 
 ## Events
 

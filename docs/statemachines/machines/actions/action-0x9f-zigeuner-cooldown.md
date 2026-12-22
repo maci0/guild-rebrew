@@ -29,14 +29,14 @@ stateDiagram-v2
 
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
-| -1 Marker active | `-1` | initial | Written by he_ScheduleZigeunerActionExpiry.c:13. due_time = creation + 24 hours. |  |
+| -1 Marker active | `-1` | initial | Written by he_ScheduleZigeunerActionExpiry.c:14. due_time = creation + 24 hours. |  |
 | Freed |  | final | The waiting day is over and the house may use the Zigeuner (fortune teller) again. he_FreeAction cleared the record. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | -1 Marker active | tick |  | Freed | A day has passed. The house is no longer marked and may use the Zigeuner again. |  | `he_FreeAction` | `he_RunAction0x9f.c:11` |
+| 0 | -1 Marker active | tick |  | Freed | A day has passed. The house is no longer marked and may use the Zigeuner again. |  | `he_FreeAction` | `he_RunAction0x9f.c:12` |
 
 ## Events
 
@@ -53,4 +53,4 @@ stateDiagram-v2
 
 ## Notes
 
-- State -2 is freed the same way (he_RunAction0x9f.c:10). Any other state would leave the record in place; no writer of another state was found.
+- State -2 is freed the same way (he_RunAction0x9f.c:11). Any other state would leave the record in place; no writer of another state was found.

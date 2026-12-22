@@ -38,10 +38,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Plain marker | frame | `picked \|\| on_route` | Highlighted marker | The building was picked or became a stop, so its marker lights up. |  |  | `d2_UpdateRouteMapControlStates.c:62` |
-| 1 | Highlighted marker | frame | `!picked && !on_route` | Plain marker | The stop was removed or another building was picked, so the marker goes back to normal. |  |  | `d2_UpdateRouteMapControlStates.c:37` |
-| 2 | Highlighted marker | frame |  | Highlighted marker | The building is still picked or a stop of the route, so its marker stays lit. |  |  | `d2_UpdateRouteMapControlStates.c:46` |
-| 3 | Plain marker | frame | `!picked && !on_route` | Plain marker | The building is neither picked nor a stop of the route, so its marker stays plain. |  |  | `d2_UpdateRouteMapControlStates.c:37` |
+| 0 | Plain marker | frame | `picked \|\| on_route` | Highlighted marker | The building was picked or became a stop, so its marker lights up. |  |  | `d2_UpdateRouteMapControlStates.c:63` |
+| 1 | Highlighted marker | frame | `!picked && !on_route` | Plain marker | The stop was removed or another building was picked, so the marker goes back to normal. |  |  | `d2_UpdateRouteMapControlStates.c:38` |
+| 2 | Highlighted marker | frame |  | Highlighted marker | The building is still picked or a stop of the route, so its marker stays lit. |  |  | `d2_UpdateRouteMapControlStates.c:47` |
+| 3 | Plain marker | frame | `!picked && !on_route` | Plain marker | The building is neither picked nor a stop of the route, so its marker stays plain. |  |  | `d2_UpdateRouteMapControlStates.c:38` |
 
 ## Events
 

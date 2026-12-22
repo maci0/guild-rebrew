@@ -47,11 +47,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | run | `o1_kind == 4 && o2_kind == 1` | Informant hired | The character sends an informant out from the dark corner of its own tavern. The action reports up to three crime records. | `ret = 0x32`<br>`msg = 0x74`<br>returns `0x32` | `ai_DispatchDunkleEcke` `cm_SendCopyEntityData` `gm_ModifyHealth` | `ai_RunDunkleEcke.c:9` |
-| 1 | any state | run | `o1_kind == 0x13 && o2_kind == 4 && goods_ok` | Evidence bought | The character buys the evidence of a crime that the dark corner offers. | `ret = 0x32`<br>`visited = 1`<br>`msg = 0`<br>returns `0x32` | `cm_RequestChangeBits` `ai_RequestBuyGood` | `ai_RunDunkleEcke.c:14` |
-| 2 | any state | run | `o1_kind == 0x13 && o2_kind == 4` | Rejected | The purchase failed, but the visit flag is already set. | `ret = 0`<br>`visited = 1`<br>`msg = 0`<br>returns `0` | `cm_RequestChangeBits` `ai_RequestBuyGood` | `ai_RunDunkleEcke.c:16` |
-| 3 | any state | run | `o1_kind == 0` | Visit noted | There was nothing to do in the corner today; the character will not come back at once. | `ret = 0x32`<br>`visited = 1`<br>`msg = 0`<br>returns `0x32` | `cm_RequestChangeBits` | `ai_RunDunkleEcke.c:20` |
-| 4 | any state | run |  | Rejected | The orders match none of the three cases. | `ret = 0`<br>returns `0` |  | `ai_RunDunkleEcke.c:24` |
+| 0 | any state | run | `o1_kind == 4 && o2_kind == 1` | Informant hired | The character sends an informant out from the dark corner of its own tavern. The action reports up to three crime records. | `ret = 0x32`<br>`msg = 0x74`<br>returns `0x32` | `ai_DispatchDunkleEcke` `cm_SendCopyEntityData` `gm_ModifyHealth` | `ai_RunDunkleEcke.c:10` |
+| 1 | any state | run | `o1_kind == 0x13 && o2_kind == 4 && goods_ok` | Evidence bought | The character buys the evidence of a crime that the dark corner offers. | `ret = 0x32`<br>`visited = 1`<br>`msg = 0`<br>returns `0x32` | `cm_RequestChangeBits` `ai_RequestBuyGood` | `ai_RunDunkleEcke.c:15` |
+| 2 | any state | run | `o1_kind == 0x13 && o2_kind == 4` | Rejected | The purchase failed, but the visit flag is already set. | `ret = 0`<br>`visited = 1`<br>`msg = 0`<br>returns `0` | `cm_RequestChangeBits` `ai_RequestBuyGood` | `ai_RunDunkleEcke.c:17` |
+| 3 | any state | run | `o1_kind == 0` | Visit noted | There was nothing to do in the corner today; the character will not come back at once. | `ret = 0x32`<br>`visited = 1`<br>`msg = 0`<br>returns `0x32` | `cm_RequestChangeBits` | `ai_RunDunkleEcke.c:21` |
+| 4 | any state | run |  | Rejected | The orders match none of the three cases. | `ret = 0`<br>returns `0` |  | `ai_RunDunkleEcke.c:25` |
 
 ## Events
 
@@ -80,5 +80,5 @@ stateDiagram-v2
 ## Notes
 
 - Order record kinds seen in this slice (first byte of the 0x18 byte record): 1 special object owned, 2 goods type and amount, 4 building id, 7 person id, 8 pending action, 0x0a office application, 0x0e study choice, 0x10 privilege or office action, 0x12 money amount, 0x13 goods offer, 0x14 credit terms, 0x17 training choice. The names are inferred from how the run routines use the fields.
-- ai_DispatchDunkleEcke always returns 1 (ai_DispatchDunkleEcke.c:77).
+- ai_DispatchDunkleEcke always returns 1 (ai_DispatchDunkleEcke.c:95).
 - Bit 0x2000000 of flags_1cc limits the evidence purchase to once per round: ai_FindDunkleEckeStraftat (called by ai_StartDunkleEcke) reads it, the informant path does not check it, and gm_RunRoundUpdate clears it at every round change (see round-entity-flag-reset).

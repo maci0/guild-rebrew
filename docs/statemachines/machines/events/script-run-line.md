@@ -44,7 +44,7 @@ stateDiagram-v2
 | Count arguments |  | initial, choice | The argument line was split on spaces. The number of tokens selects how the script is started. |  |
 | Check script and main |  | choice | The script is parsed and its main function looked up before anything runs. |  |
 | Too many arguments |  | final | More than seven tokens: the switch has no case, so nothing happens and the script stays loaded. |  |
-| Not started |  | final | The script did not parse or has no main. Missing main is logged as No entrypoint(main) found. A parse failure frees the script on the evt_RunScript path (evt_RunScript.c:37) but not on the evt_CallScriptFunction path (0x0042835e returns 0 with no free). |  |
+| Not started |  | final | The script did not parse or has no main. Missing main is logged as No entrypoint(main) found. A parse failure frees the script on the evt_RunScript path (evt_RunScript.c:35) but not on the evt_CallScriptFunction path (0x0042835e returns 0 with no free). |  |
 | Wrong parameter count |  | final | main expects a different number of arguments than the line gave. The error is logged and the script is asked to exit. |  |
 | Started |  | final | main was entered with its arguments bound and the script is flagged running. |  |
 
@@ -74,7 +74,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `evt_RunScriptLine` | C source | RELOC | GOLDTL `0x004284d0` | [`evt_RunScriptLine.c`](../../../../src/Develop/DieGildeAddOn/game/evt_RunScriptLine.c) |
 | `evt_RunScript` | C source | RELOC | GOLDTL `0x00428230` | [`evt_RunScript.c`](../../../../src/Develop/DieGildeAddOn/game/evt_RunScript.c) |
-| `evt_CallScriptFunction` | native disassembly | SIZE_MISMATCH | GOLDTL `0x00428340` | [`evt_CallScriptFunction.c`](../../../../src/Develop/DieGildeAddOn/game/evt_CallScriptFunction.c) |
+| `evt_CallScriptFunction` | native disassembly | RELOC | GOLDTL `0x00428340` | [`evt_CallScriptFunction.c`](../../../../src/Develop/DieGildeAddOn/game/evt_CallScriptFunction.c) |
 | `evt_StartGfxScript` | C source | RELOC | GOLDTL `0x004e44b0` | [`evt_StartGfxScript.c`](../../../../src/Develop/DieGildeAddOn/game/evt_StartGfxScript.c) |
 | `ecmd_RunScriptInt` | C source | RELOC | GOLDTL `0x0040c4c0` | [`ecmd_RunScriptInt.c`](../../../../src/Develop/DieGildeAddOn/game/ecmd_RunScriptInt.c) |
 | `evt_RunScriptCommandLine` | C source | RELOC | GOLD `0x00429c40` | [`evt_RunScriptCommandLine.c`](../../../../src/Develop/DieGildeAddOn/game/evt_RunScriptCommandLine.c) |

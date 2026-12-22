@@ -44,13 +44,13 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter |  | Dialog open | The player picked a target on the city map for an Angriff (attack) order. The two button scroll appears. |  | `d2_LoadForm` `d2_GetWindowListItem` | `d2_OpenTaschendiebstahlDialog.c:70` |
-| 1 | Dialog open | confirm | `existing_action` | Dialog open | The building already has an attack running against this target. The selected characters join that action instead of starting a second one. There is no selection check on this path: with nobody selected the dialog still closes and returns 1. | `result = 1`<br>`close_requested = 2` | `he_AssignActionSlot` | `d2_OpenTaschendiebstahlDialog.c:133` |
-| 2 | Dialog open | confirm | `selected_count == 0` | Dialog open | The player confirms without any character selected. A message box says nobody is selected and the dialog stays open. | `msgbox = 1` | `d2_ShowModalMessageBox` | `d2_OpenTaschendiebstahlDialog.c:123` |
-| 3 | Dialog open | confirm |  | Dialog open | The player confirms with characters selected and no existing action. A new attack order is sent and a worker voice acknowledges. | `result = 1`<br>`sent = 1`<br>`close_requested = 2` | `cm_SendCopyEntityData` `d3snd_PlayWorkerOrderVoice` | `d2_OpenTaschendiebstahlDialog.c:127` |
-| 4 | Dialog open | cancel |  | Dialog open | The player presses the cancel button. Nothing is ordered and the dialog closes at the end of this frame. | `close_requested = 1` |  | `d2_OpenTaschendiebstahlDialog.c:145` |
-| 5 | Dialog open | right-click |  | Dialog open | The player right-clicks to dismiss the dialog without ordering anything. | `close_requested = 1` |  | `d2_OpenTaschendiebstahlDialog.c:79` |
-| 6 | Dialog open | automatic | `close_requested != 0` | Closed | The dialog is removed after a confirm or a cancel. The caller learns from the result whether an order was placed. |  | `d2_DestroyForm` | `d2_OpenTaschendiebstahlDialog.c:149` |
+| 0 | Not running | enter |  | Dialog open | The player picked a target on the city map for an Angriff (attack) order. The two button scroll appears. |  | `d2_LoadForm` `d2_GetWindowListItem` | `d2_OpenTaschendiebstahlDialog.c:72` |
+| 1 | Dialog open | confirm | `existing_action` | Dialog open | The building already has an attack running against this target. The selected characters join that action instead of starting a second one. There is no selection check on this path: with nobody selected the dialog still closes and returns 1. | `result = 1`<br>`close_requested = 2` | `he_AssignActionSlot` | `d2_OpenTaschendiebstahlDialog.c:135` |
+| 2 | Dialog open | confirm | `selected_count == 0` | Dialog open | The player confirms without any character selected. A message box says nobody is selected and the dialog stays open. | `msgbox = 1` | `d2_ShowModalMessageBox` | `d2_OpenTaschendiebstahlDialog.c:125` |
+| 3 | Dialog open | confirm |  | Dialog open | The player confirms with characters selected and no existing action. A new attack order is sent and a worker voice acknowledges. | `result = 1`<br>`sent = 1`<br>`close_requested = 2` | `cm_SendCopyEntityData` `d3snd_PlayWorkerOrderVoice` | `d2_OpenTaschendiebstahlDialog.c:129` |
+| 4 | Dialog open | cancel |  | Dialog open | The player presses the cancel button. Nothing is ordered and the dialog closes at the end of this frame. | `close_requested = 1` |  | `d2_OpenTaschendiebstahlDialog.c:147` |
+| 5 | Dialog open | right-click |  | Dialog open | The player right-clicks to dismiss the dialog without ordering anything. | `close_requested = 1` |  | `d2_OpenTaschendiebstahlDialog.c:81` |
+| 6 | Dialog open | automatic | `close_requested != 0` | Closed | The dialog is removed after a confirm or a cancel. The caller learns from the result whether an order was placed. |  | `d2_DestroyForm` | `d2_OpenTaschendiebstahlDialog.c:151` |
 
 ## Events
 
@@ -81,5 +81,5 @@ stateDiagram-v2
 
 ## Notes
 
-- d2_OpenAngriffDialog (d2_OpenAngriffDialog.c:31-38) builds the city map query (size 0x400, kind 7, mask 0x90010), opens the player bar and runs d2_RunCityScrollMapDialog with this dialog as callback.
+- d2_OpenAngriffDialog (d2_OpenAngriffDialog.c:32-39) builds the city map query (size 0x400, kind 7, mask 0x90010), opens the player bar and runs d2_RunCityScrollMapDialog with this dialog as callback.
 - GOLD (GOLD.d2_OpenTaschendiebstahlDialog.c, 0x005a4a20, RELOC) has the same body as the GoldTL file, line for line.

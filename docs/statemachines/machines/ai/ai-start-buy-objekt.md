@@ -116,8 +116,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_StartBuyObjekt` | native disassembly | SIZE_MISMATCH | GOLDTL `0x00497030` | [`ai_StartBuyObjekt.c`](../../../../src/Develop/DieGildeAddOn/game/ai_StartBuyObjekt.c) |
+| `ai_StartBuyObjekt` | native disassembly | RELOC | GOLDTL `0x00497030` | [`ai_StartBuyObjekt.c`](../../../../src/Develop/DieGildeAddOn/game/ai_StartBuyObjekt.c) |
 
 ## Notes
 
-- Status is SIZE_MISMATCH in GOLDTL and GOLDDETL. The transitions were read from the GOLDTL disassembly at 0x00497030, which agrees with the control flow of ai_StartBuyObjekt.c:32..167.
+- Status is SIZE_MISMATCH in GOLDTL and GOLDDETL. The transitions were read from the GOLDTL disassembly at 0x00497030, which agrees with the control flow of ai_StartBuyObjekt.c:33..167.

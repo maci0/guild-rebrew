@@ -45,15 +45,15 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Empty | refresh | `action_running` | Busy | The building has a running action of the asked type with this slot in use. The label shows the busy text (g_14abbb0) instead of a name. |  | `he_StartHandlungSearch` `d2_SetLabelText` | `d2_PopulateBookActionGauge.c:68` |
-| 1 | Empty | refresh | `has_person` | Assigned | A person is assigned to the slot. The label shows title and name and becomes clickable. |  | `gm_FormatEntityTitleAndName` `d2_SetLabelText` | `d2_PopulateBookActionGauge.c:80` |
-| 2 | Empty | refresh |  | Empty | Nobody is assigned. The gauge is cleared, the label shows the 'no name' text and the icon loses its person. |  | `d2_ClearGauge` `d2_SetLabelText` | `d2_PopulateBookActionGauge.c:88` |
-| 3 | Assigned | refresh | `action_running` | Busy | The building has a running action of the asked type with this slot in use. The label shows the busy text (g_14abbb0) instead of a name. |  | `he_StartHandlungSearch` `d2_SetLabelText` | `d2_PopulateBookActionGauge.c:68` |
-| 4 | Assigned | refresh | `has_person` | Assigned | A person is assigned to the slot. The label shows title and name and becomes clickable. |  | `gm_FormatEntityTitleAndName` `d2_SetLabelText` | `d2_PopulateBookActionGauge.c:80` |
-| 5 | Assigned | refresh |  | Empty | Nobody is assigned. The gauge is cleared, the label shows the 'no name' text and the icon loses its person. |  | `d2_ClearGauge` `d2_SetLabelText` | `d2_PopulateBookActionGauge.c:88` |
-| 6 | Busy | refresh | `action_running` | Busy | The building has a running action of the asked type with this slot in use. The label shows the busy text (g_14abbb0) instead of a name. |  | `he_StartHandlungSearch` `d2_SetLabelText` | `d2_PopulateBookActionGauge.c:68` |
-| 7 | Busy | refresh | `has_person` | Assigned | A person is assigned to the slot. The label shows title and name and becomes clickable. |  | `gm_FormatEntityTitleAndName` `d2_SetLabelText` | `d2_PopulateBookActionGauge.c:80` |
-| 8 | Busy | refresh |  | Empty | Nobody is assigned. The gauge is cleared, the label shows the 'no name' text and the icon loses its person. |  | `d2_ClearGauge` `d2_SetLabelText` | `d2_PopulateBookActionGauge.c:88` |
+| 0 | Empty | refresh | `action_running` | Busy | The building has a running action of the asked type with this slot in use. The label shows the busy text (g_14abbb0) instead of a name. |  | `he_StartHandlungSearch` `d2_SetLabelText` | `d2_PopulateBookActionGauge.c:66` |
+| 1 | Empty | refresh | `has_person` | Assigned | A person is assigned to the slot. The label shows title and name and becomes clickable. |  | `gm_FormatEntityTitleAndName` `d2_SetLabelText` | `d2_PopulateBookActionGauge.c:78` |
+| 2 | Empty | refresh |  | Empty | Nobody is assigned. The gauge is cleared, the label shows the 'no name' text and the icon loses its person. |  | `d2_ClearGauge` `d2_SetLabelText` | `d2_PopulateBookActionGauge.c:86` |
+| 3 | Assigned | refresh | `action_running` | Busy | The building has a running action of the asked type with this slot in use. The label shows the busy text (g_14abbb0) instead of a name. |  | `he_StartHandlungSearch` `d2_SetLabelText` | `d2_PopulateBookActionGauge.c:66` |
+| 4 | Assigned | refresh | `has_person` | Assigned | A person is assigned to the slot. The label shows title and name and becomes clickable. |  | `gm_FormatEntityTitleAndName` `d2_SetLabelText` | `d2_PopulateBookActionGauge.c:78` |
+| 5 | Assigned | refresh |  | Empty | Nobody is assigned. The gauge is cleared, the label shows the 'no name' text and the icon loses its person. |  | `d2_ClearGauge` `d2_SetLabelText` | `d2_PopulateBookActionGauge.c:86` |
+| 6 | Busy | refresh | `action_running` | Busy | The building has a running action of the asked type with this slot in use. The label shows the busy text (g_14abbb0) instead of a name. |  | `he_StartHandlungSearch` `d2_SetLabelText` | `d2_PopulateBookActionGauge.c:66` |
+| 7 | Busy | refresh | `has_person` | Assigned | A person is assigned to the slot. The label shows title and name and becomes clickable. |  | `gm_FormatEntityTitleAndName` `d2_SetLabelText` | `d2_PopulateBookActionGauge.c:78` |
+| 8 | Busy | refresh |  | Empty | Nobody is assigned. The gauge is cleared, the label shows the 'no name' text and the icon loses its person. |  | `d2_ClearGauge` `d2_SetLabelText` | `d2_PopulateBookActionGauge.c:86` |
 
 ## Events
 
