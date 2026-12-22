@@ -3,6 +3,8 @@
 
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+
+#include <string.h>
 extern __int64 gm_TargetPersonTypeMask;
 extern int gm_TargetPersonFilter;
 char* gm_LookupEntityRecordById(int);
@@ -14,6 +16,7 @@ void cm_RequestCopyEntityData(int, int, int, int);
 void he_PostEntityMessage(int, int, char*, int, int, char*);
 int gm_LookupSpecialObjectRecord(int, char*);
 
+/* ADDRESS: GOLD 0x005d1070 */
 /* ADDRESS: GOLDTL 0x005dd5a0 */
 /* ADDRESS: GOLDDETL 0x005beb40 */
 /* ADDRESS: GOLDDE 0x005d0f20 */
@@ -57,7 +60,7 @@ unsigned int gm_LowerTargetStandingWithPeers(ENTITY_RECORD_VIEW* actor, unsigned
 		target = (ENTITY_RECORD_VIEW*) gm_LookupEntityRecordById(request[1]);
 	}
 	if (target != zeroFlag) {
-		idxOrDelta = (gm_HasActiveSpecialObject(actor, 0x2c5) != 0) + 1;
+		zeroFlag = (gm_HasActiveSpecialObject(actor, 0x2c5) != 0) + 1;
 		slotIdx = gm_RandomMod(0x300) & 0xffff;
 		remaining = 0x300;
 		do {
@@ -89,24 +92,22 @@ unsigned int gm_LowerTargetStandingWithPeers(ENTITY_RECORD_VIEW* actor, unsigned
 		} while (remainingSecond != 0);
 		slotIdx = gm_RandomMod(0x300) & 0xffff;
 		remainingThird = 0x300;
-		targetIndexThird = target->entity_index;
-		do {
-			if (slotIdx != targetIndexThird && slotIdx != actor->entity_index && slotIdx != peers[0]->entity_index &&
-				slotIdx != peers[1]->entity_index) {
-				if (((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[slotIdx].entity_index != 0xffff &&
-					((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[slotIdx].entity_type < 10 &&
-					((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[slotIdx].class_166 != 0) {
-					peers[2] = &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[slotIdx];
-					break;
-				}
+		while (remainingThird != 0) {
+			if (slotIdx != target->entity_index && slotIdx != actor->entity_index &&
+				slotIdx != peers[0]->entity_index && slotIdx != peers[1]->entity_index &&
+				((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[slotIdx].entity_index != 0xffff &&
+				((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[slotIdx].entity_type < 10 &&
+				((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[slotIdx].class_166 != 0) {
+				peers[2] = &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[slotIdx];
+				break;
 			}
-			remainingThird -= 1;
+			remainingThird--;
 			slotIdx = (slotIdx + 0xd) % 0x300;
-		} while (remainingThird != 0);
-		idxOrDelta *= -0x14;
-		cm_RequestCopyEntityData(target->entity_id, peers[0]->entity_id, idxOrDelta, 1);
-		cm_RequestCopyEntityData(target->entity_id, peers[1]->entity_id, idxOrDelta, 1);
-		cm_RequestCopyEntityData(target->entity_id, peers[2]->entity_id, idxOrDelta, 1);
+		}
+		cm_RequestCopyEntityData(target->entity_id, peers[0]->entity_id, zeroFlag * -0x14, 1);
+		cm_RequestCopyEntityData(target->entity_id, peers[1]->entity_id, zeroFlag * -0x14, 1);
+		cm_RequestCopyEntityData(target->entity_id, peers[2]->entity_id, zeroFlag * -0x14, 1);
+		zeroFlag = 1;
 		if (target->entity_type == 6 || target->entity_type == 7) {
 			io_FormatTextBuffer(
 				messageText,
@@ -124,20 +125,18 @@ unsigned int gm_LowerTargetStandingWithPeers(ENTITY_RECORD_VIEW* actor, unsigned
 				he_PostEntityMessage(peers[idxOrDelta]->entity_id, 0xffffffff, messageText, 0, 0x5fb, 0);
 			}
 		}
-		if (actor->entity_type != 6) {
-			return 1;
+		if (actor->entity_type == 6) {
+			idxOrDelta = gm_LookupSpecialObjectRecord(*(unsigned short*) *request, itemSlot);
+			io_FormatTextBuffer(
+				messageText,
+				0xfe8,
+				*(unsigned short*) (idxOrDelta + 0x18) + 1,
+				peers[0]->entity_index,
+				peers[1]->entity_index,
+				peers[2]->entity_index
+			);
+			d2_ShowUseObjDialog(messageText);
 		}
-		idxOrDelta = gm_LookupSpecialObjectRecord(*(unsigned short*) *request, itemSlot);
-		io_FormatTextBuffer(
-			messageText,
-			0xfe8,
-			*(unsigned short*) (idxOrDelta + 0x18) + 1,
-			peers[0]->entity_index,
-			peers[1]->entity_index,
-			peers[2]->entity_index
-		);
-		d2_ShowUseObjDialog(messageText);
-		return 1;
 	}
 	return zeroFlag;
 }

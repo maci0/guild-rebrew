@@ -62,15 +62,15 @@ void d2_LayoutEntityList(D2_ENTITY_ROW* rows)
 		if (rows[i].icon != -1) {
 			d2_PositionControl(
 				((D2_CONTROL_TL*) d2_Controls)[rows[i].icon].x,
-				*(int*) (d2_CurrentWindow + 8) + y,
+				*(int*) (d2_CurrentWindow + 8) + y * 76,
 				rows[i].icon
 			);
 			d2_PositionControl(
 				((D2_CONTROL_TL*) d2_Controls)[rows[i].label].x,
-				*(int*) (d2_CurrentWindow + 8) + y + 0x30,
+				*(int*) (d2_CurrentWindow + 8) + y * 76 + 0x30,
 				rows[i].label
 			);
-			y += 0x4c;
+			y++;
 		}
 	}
 }

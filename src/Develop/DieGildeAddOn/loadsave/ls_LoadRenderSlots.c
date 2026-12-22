@@ -10,13 +10,40 @@ typedef struct {
 extern Set gm_CannonTowerSlotStates[8];
 extern char gm_CannonTowers[];
 void gm_NotifyDomizilCallback(void);
+
+typedef struct {
+	float vec_0[4];
+	float vec_10[4];
+	float vec_20[4];
+	float position[4];
+	float vec_40[4];
+	float f_50;
+	float f_54;
+	float f_58;
+	int state;
+	int ticks;
+	int steps;
+} RenderSlotEntry;
+
+typedef struct {
+	int id;
+	int flags;
+	float s[3];
+	int mode;
+	RenderSlotEntry entry[3];
+	int active[3];
+	int objects[3];
+	void* fn;
+	void* ctx;
+} RenderSlot;
+
 /* ADDRESS: GOLD 0x004ed910 */
 /* ADDRESS: GOLDTL 0x004ef770 */
 /* ADDRESS: GOLDDETL 0x004dbae0 */
 /* ADDRESS: GOLDDE 0x004ed910 */
 int ls_LoadRenderSlots(void* saveStream, int saveVersion)
 {
-	int towerIndex;
+	int i;
 
 	if (!ls_ReadVfsDataChecked(gm_CannonLastUpdateTime, 4, 1, saveStream)) {
 		return 0;
@@ -48,120 +75,120 @@ int ls_LoadRenderSlots(void* saveStream, int saveVersion)
 	if (!ls_ReadVfsDataChecked((void*) ((int) &d2_ActiveCannonUiState[7]), 4, 1, saveStream)) {
 		return 0;
 	}
-	for (towerIndex = 0; towerIndex < 8; towerIndex++) {
-		char* renderObjectRecord = (char*) ((int) gm_CannonTowers) + towerIndex * 0x170;
-		char* towerSlotState = (char*) ((int) gm_CannonTowerSlotStates) + towerIndex * 0x38;
+	for (i = 0; i < 8; i++) {
+		RenderSlot* slot = &((RenderSlot*) gm_CannonTowers)[i];
+		RenderSlotEntry* entry = slot->entry;
 
-		if (!ls_ReadVfsDataChecked(renderObjectRecord, 4, 1, saveStream)) {
+		if (!ls_ReadVfsDataChecked(&slot->id, 4, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked((renderObjectRecord + 8), 4, 1, saveStream)) {
+		if (!ls_ReadVfsDataChecked(&slot->s[0], 4, 1, saveStream)) {
 			return 0;
 		}
 		if (saveVersion >= 0x10055) {
-			if (!ls_ReadVfsDataChecked((renderObjectRecord + 0xc), 4, 1, saveStream)) {
+			if (!ls_ReadVfsDataChecked(&slot->s[1], 4, 1, saveStream)) {
 				return 0;
 			}
-			if (!ls_ReadVfsDataChecked((renderObjectRecord + 0x10), 4, 1, saveStream)) {
+			if (!ls_ReadVfsDataChecked(&slot->s[2], 4, 1, saveStream)) {
 				return 0;
 			}
 		}
 		else {
-			*(unsigned int*) (renderObjectRecord + 0x10) = 0x3f800000;
-			*(unsigned int*) (renderObjectRecord + 0xc) = 0x3f800000;
+			slot->s[1] = 1.0f;
+			slot->s[2] = 1.0f;
 		}
-		if (!ls_ReadVfsDataChecked((renderObjectRecord + 0x14), 4, 1, saveStream)) {
+		if (!ls_ReadVfsDataChecked(&slot->mode, 4, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked((renderObjectRecord + 0x18), 0x10, 1, saveStream)) {
+		if (!ls_ReadVfsDataChecked(entry->vec_0, 0x10, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked((renderObjectRecord + 0x28), 0x10, 1, saveStream)) {
+		if (!ls_ReadVfsDataChecked(entry->vec_10, 0x10, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked((renderObjectRecord + 0x38), 0x10, 1, saveStream)) {
+		if (!ls_ReadVfsDataChecked(entry->vec_20, 0x10, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked((renderObjectRecord + 0x58), 0x10, 1, saveStream)) {
+		if (!ls_ReadVfsDataChecked(entry->vec_40, 0x10, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked((renderObjectRecord + 0x68), 4, 1, saveStream)) {
+		if (!ls_ReadVfsDataChecked(&entry->f_50, 4, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked((renderObjectRecord + 0x6c), 4, 1, saveStream)) {
+		if (!ls_ReadVfsDataChecked(&entry->f_54, 4, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked((renderObjectRecord + 0x70), 4, 1, saveStream)) {
+		if (!ls_ReadVfsDataChecked(&entry->f_58, 4, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked((renderObjectRecord + 0x74), 4, 1, saveStream)) {
+		if (!ls_ReadVfsDataChecked(&entry->state, 4, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked((renderObjectRecord + 0x7c), 4, 1, saveStream)) {
+		if (!ls_ReadVfsDataChecked(&entry->steps, 4, 1, saveStream)) {
 			return 0;
 		}
-		*(unsigned int*) (renderObjectRecord + 0x78) = gm_GameTicks;
-		if (!ls_ReadVfsDataChecked((renderObjectRecord + 0x80), 0x10, 1, saveStream)) {
+		entry->ticks = gm_GameTicks;
+		if (!ls_ReadVfsDataChecked(entry[1].vec_0, 0x10, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked((renderObjectRecord + 0x90), 0x10, 1, saveStream)) {
+		if (!ls_ReadVfsDataChecked(entry[1].vec_10, 0x10, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked((renderObjectRecord + 0xa0), 0x10, 1, saveStream)) {
+		if (!ls_ReadVfsDataChecked(entry[1].vec_20, 0x10, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked((renderObjectRecord + 0xc0), 0x10, 1, saveStream)) {
+		if (!ls_ReadVfsDataChecked(entry[1].vec_40, 0x10, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked((renderObjectRecord + 0xd0), 4, 1, saveStream)) {
+		if (!ls_ReadVfsDataChecked(&entry[1].f_50, 4, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked((renderObjectRecord + 0xd4), 4, 1, saveStream)) {
+		if (!ls_ReadVfsDataChecked(&entry[1].f_54, 4, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked((renderObjectRecord + 0xd8), 4, 1, saveStream)) {
+		if (!ls_ReadVfsDataChecked(&entry[1].f_58, 4, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked((renderObjectRecord + 0xdc), 4, 1, saveStream)) {
+		if (!ls_ReadVfsDataChecked(&entry[1].state, 4, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked((renderObjectRecord + 0xe4), 4, 1, saveStream)) {
+		if (!ls_ReadVfsDataChecked(&entry[1].steps, 4, 1, saveStream)) {
 			return 0;
 		}
-		*(unsigned int*) (renderObjectRecord + 0xe0) = gm_GameTicks;
-		if (!ls_ReadVfsDataChecked((renderObjectRecord + 0xe8), 0x10, 1, saveStream)) {
+		entry[1].ticks = gm_GameTicks;
+		if (!ls_ReadVfsDataChecked(entry[2].vec_0, 0x10, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked((renderObjectRecord + 0xf8), 0x10, 1, saveStream)) {
+		if (!ls_ReadVfsDataChecked(entry[2].vec_10, 0x10, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked((renderObjectRecord + 0x108), 0x10, 1, saveStream)) {
+		if (!ls_ReadVfsDataChecked(entry[2].vec_20, 0x10, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked((renderObjectRecord + 0x128), 0x10, 1, saveStream)) {
+		if (!ls_ReadVfsDataChecked(entry[2].vec_40, 0x10, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked((renderObjectRecord + 0x138), 4, 1, saveStream)) {
+		if (!ls_ReadVfsDataChecked(&entry[2].f_50, 4, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked((renderObjectRecord + 0x13c), 4, 1, saveStream)) {
+		if (!ls_ReadVfsDataChecked(&entry[2].f_54, 4, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked((renderObjectRecord + 0x140), 4, 1, saveStream)) {
+		if (!ls_ReadVfsDataChecked(&entry[2].f_58, 4, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked((renderObjectRecord + 0x144), 4, 1, saveStream)) {
+		if (!ls_ReadVfsDataChecked(&entry[2].state, 4, 1, saveStream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked((renderObjectRecord + 0x14c), 4, 1, saveStream)) {
+		if (!ls_ReadVfsDataChecked(&entry[2].steps, 4, 1, saveStream)) {
 			return 0;
 		}
-		*(unsigned int*) (renderObjectRecord + 0x148) = gm_GameTicks;
-		if (!ls_ReadVfsDataChecked((renderObjectRecord + 0x150), 0xc, 1, saveStream)) {
+		entry[2].ticks = gm_GameTicks;
+		if (!ls_ReadVfsDataChecked(slot->active, 0xc, 1, saveStream)) {
 			return 0;
 		}
-		*(int*) (renderObjectRecord + 0x16c) = (int) towerSlotState;
-		*(unsigned int*) (renderObjectRecord + 0x168) = ((unsigned int) gm_NotifyDomizilCallback);
+		slot->ctx = &gm_CannonTowerSlotStates[i];
+		slot->fn = (void*) gm_NotifyDomizilCallback;
 	}
 	return 1;
 }

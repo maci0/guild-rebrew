@@ -57,6 +57,7 @@ int gm_GetSeasonTreasury(char*, unsigned char);
 void he_FreeAction(char*);
 int sprintf(char*, const char*, ...);
 
+/* ADDRESS: GOLD 0x0056ac00 */
 /* ADDRESS: GOLDTL 0x00572ff0 */
 /* ADDRESS: GOLDDETL 0x00558f70 */
 /* ADDRESS: GOLDDE 0x0056a960 */
@@ -64,7 +65,7 @@ void he_RunHandelsrouteTrade(char* a)
 {
 	Msg572ff0 msg;
 	char buf[0x80];
-	int amt = 0;
+	int m = 0;
 	int left = 0;
 	int flag = 0;
 	char* pktA = 0;
@@ -75,19 +76,13 @@ void he_RunHandelsrouteTrade(char* a)
 	char* e2;
 	char* r;
 	OBJECT_INSTANCE* r2;
-	char* tmp;
-	unsigned short* ps;
-	int* pi;
 	int i;
-	int n = 0;
+	int n;
 	int found;
-	int cnt;
-	int cnt1;
 	int t;
-	int m = 0;
 	int d;
-	int lim;
 	int cand;
+	int amt;
 
 	if (((HE_ACTION_RECORD*) a)->action_state == -2) {
 		((HE_ACTION_RECORD*) a)->action_state = 0;
@@ -128,31 +123,13 @@ void he_RunHandelsrouteTrade(char* a)
 	}
 	q = (OBJECT_INSTANCE*) gm_QueryEntities(((OBJECT_INSTANCE*) pktA)->children, 1, 0, 0x1dd);
 	n = (unsigned char) q->f_1c.u8[0] < 3 ? (unsigned char) q->f_1c.u8[0] : 3;
-	i = 0;
 	found = 0;
-	ps = (unsigned short*) (a + 0xd6);
-scan1:
-	if (i >= n) {
-		goto scan1done;
+	for (i = 0; found == 0 && i < n; i++) {
+		if (((unsigned short*) (a + 0xd0))[i] != 0 || ((unsigned short*) (a + 0xd6))[i] != 0) {
+			found = 1;
+		}
 	}
-	if (ps[-3] != 0 || ps[0] != 0) {
-		goto scan1found;
-	}
-scan1again:
-	i++;
-	ps++;
-	if (!found) {
-		goto scan1;
-	}
-	goto scan2init;
-scan1found:
-	found = 1;
-	goto scan1again;
-scan1done:
-	if (found) {
-		goto scan2init;
-	}
-	if (!found) {
+	if (found == 0) {
 		e2 = gm_QueryEntities(pktB->object_list_head.s32, 2, 6, 0, 0x2a);
 		if (e2 != 0) {
 			r = gm_QueryEntities(q->children, 1, 5);
@@ -188,42 +165,27 @@ scan1done:
 		if (((HE_ACTION_RECORD*) a)->f_e8 != -1) {
 			goto add5;
 		}
+	freeact:
+		he_FreeAction(a);
+		return;
 	}
-freeact:
-	he_FreeAction(a);
-	return;
-scan2init:
 	found = 0;
-	i = 0;
-	ps = (unsigned short*) (a + 0xd0);
-scan2:
-	if (i < n) {
-		if (ps[0] != 0) {
+	for (i = 0; found == 0 && i < n; i++) {
+		if (((unsigned short*) (a + 0xd0))[i] != 0) {
 			found = 1;
-		}
-		i++;
-		ps++;
-		if (!found) {
-			goto scan2;
 		}
 	}
 	if (found) {
-		if (n <= 0) {
-			goto done;
-		}
-		pi = (int*) (a + 0xb8);
-		cnt1 = n;
-		ps = (unsigned short*) (a + 0xd0);
-		do {
-			if (ps[0] == 0 || pi[0] != pktB->entity_id.s32) {
-				goto i1advance;
+		for (i = 0; i < n; i++) {
+			if (((unsigned short*) (a + 0xd0))[i] == 0 || ((int*) (a + 0xb8))[i] != pktB->entity_id.s32) {
+				continue;
 			}
-			r2 = (OBJECT_INSTANCE*) gm_QueryEntities(q->children, 1, 0, ps[0]);
+			r2 = (OBJECT_INSTANCE*) gm_QueryEntities(q->children, 1, 0, ((unsigned short*) (a + 0xd0))[i]);
 			if (r2 == 0) {
 				goto i1next;
 			}
 			if (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[pktB->type.u8].category == '\n') {
-				e2 = gm_FindCityItemHolder(ps[0]);
+				e2 = gm_FindCityItemHolder(((unsigned short*) (a + 0xd0))[i]);
 			}
 			else {
 				e2 = gm_QueryEntities(pktB->object_list_head.s32, 2, 6, 0, 0x2a);
@@ -258,12 +220,9 @@ scan2:
 					cm_SendSellObjekt(-1, q->entity_id.s32, r2->type.u16, t, gm_ActiveTownIndex, d);
 			}
 		i1next:
-			ps[0] = 0;
-			pi[0] = -1;
-		i1advance:
-			ps++;
-			pi++;
-		} while (--cnt1 != 0);
+			((unsigned short*) (a + 0xd0))[i] = 0;
+			((int*) (a + 0xb8))[i] = -1;
+		}
 		goto done;
 	}
 	if (itm != 0 && itm->home_building.s32 != 0) {
@@ -275,19 +234,13 @@ scan2:
 			left = itm->ai_spending_budget;
 		}
 	}
-	if (n <= 0) {
-		goto done;
-	}
-	pi = (int*) (a + 0xc4);
-	ps = (unsigned short*) (a + 0xd6);
-	cnt = n;
-	if (cnt > 0) {
-		do {
-			if (ps[0] == 0 || pi[0] != pktB->entity_id.s32) {
-				goto i2advance;
+	{
+		for (i = 0; i < n; i++) {
+			if (((unsigned short*) (a + 0xd6))[i] == 0 || ((int*) (a + 0xc4))[i] != pktB->entity_id.s32) {
+				continue;
 			}
 			if (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[pktB->type.u8].category == '\n') {
-				e2 = gm_FindCityItemHolder(ps[0]);
+				e2 = gm_FindCityItemHolder(((unsigned short*) (a + 0xd6))[i]);
 			}
 			else {
 				e2 = gm_QueryEntities(pktB->object_list_head.s32, 2, 6, 0, 0x2a);
@@ -298,9 +251,10 @@ scan2:
 			if (e2 == 0) {
 				goto i2next;
 			}
-			r2 = (OBJECT_INSTANCE*) gm_QueryEntities(((OBJECT_INSTANCE*) e2)->children, 1, 0, ps[0]);
+			r2 = (OBJECT_INSTANCE*)
+				gm_QueryEntities(((OBJECT_INSTANCE*) e2)->children, 1, 0, ((unsigned short*) (a + 0xd6))[i]);
 			if (r2 == 0) {
-				goto i2advance;
+				continue;
 			}
 			if (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[pktB->type.u8].category == '\n') {
 				amt = (gm_GetSeasonPrice(r2->type.u16, gm_ActiveTownIndex) * 1.1);
@@ -308,15 +262,14 @@ scan2:
 			else {
 				amt = (gm_GetSeasonPrice(r2->type.u16, gm_ActiveTownIndex) * pktB->trade_price_multiplier.f32);
 			}
-			cand = gm_GetMsgField(e2, (char*) r2) -
-				   ((unsigned int) (gm_GetStorageSlotCapacity(e2, r2->type.u16) * r2->f_1c.s32) >> 2);
-			lim = pi[6];
-			if ((unsigned int) lim >= (unsigned int) cand) {
-				lim = gm_GetMsgField(e2, (char*) r2) -
-					  ((unsigned int) (gm_GetStorageSlotCapacity(e2, r2->type.u16) * r2->f_1c.s32) >> 2);
-			}
-			t = left / amt;
-			m = lim < t ? lim : t;
+			cand = ((int*) (a + 0xdc))[i];
+			m = (unsigned int) cand <
+						gm_GetMsgField(e2, (char*) r2) -
+							((unsigned int) (gm_GetStorageSlotCapacity(e2, r2->type.u16) * r2->f_1c.s32) >> 2)
+					? cand
+					: gm_GetMsgField(e2, (char*) r2) -
+						  ((unsigned int) (gm_GetStorageSlotCapacity(e2, r2->type.u16) * r2->f_1c.s32) >> 2);
+			m = m < left / amt ? m : left / amt;
 			m = m < 0 ? 0 : m;
 			if (m != 0) {
 				((HE_ACTION_RECORD*) a)->f_e8 = cm_SendSellObjekt(
@@ -340,23 +293,19 @@ scan2:
 					(int) (((char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[r2->type.u16]) + 1)
 				);
 			}
-			t = amt * m;
-			left -= t;
+			left -= amt * m;
 			if (itm != 0) {
-				itm->ai_spending_budget = itm->ai_spending_budget - t;
+				itm->ai_spending_budget -= amt * m;
 			}
 		i2next:
 			if (m != 0 || a[0xf0] == 0) {
-				ps[0] = 0;
-				pi[0] = -1;
+				((unsigned short*) (a + 0xd6))[i] = 0;
+				((int*) (a + 0xc4))[i] = -1;
 			}
 			else {
 				flag |= 1;
 			}
-		i2advance:
-			ps++;
-			pi++;
-		} while (--cnt != 0);
+		}
 	}
 done:
 	if (a[0xf0] != 0 && flag != 0) {
@@ -368,41 +317,21 @@ done:
 		goto hour5;
 	}
 	((HE_ACTION_RECORD*) a)->f_b0 = -1;
-	cnt = 0;
-	pi = (int*) (a + 0xb8);
-	ps = (unsigned short*) (a + 0xd0);
-finalloop1:
-	if (cnt < n) {
-		if (ps[0] != 0) {
-			((HE_ACTION_RECORD*) a)->f_b0 = pi[0];
+	for (i = 0; ((HE_ACTION_RECORD*) a)->f_b0 == -1 && i < n; i++) {
+		if (((unsigned short*) (a + 0xd0))[i] != 0) {
+			((HE_ACTION_RECORD*) a)->f_b0 = ((int*) (a + 0xb8))[i];
 		}
-		cnt++;
-		ps++;
-		pi++;
-		if (((HE_ACTION_RECORD*) a)->f_b0 == -1) {
-			goto finalloop1;
+	}
+	for (i = 0; ((HE_ACTION_RECORD*) a)->f_b0 == -1 && i < n; i++) {
+		if (((unsigned short*) (a + 0xd6))[i] != 0) {
+			((HE_ACTION_RECORD*) a)->f_b0 = ((int*) (a + 0xc4))[i];
 		}
 	}
 	if (((HE_ACTION_RECORD*) a)->f_b0 == -1) {
-		pi = (int*) (a + 0xc4);
-		i = 0;
-		ps = (unsigned short*) (a + 0xd6);
-	finalloop2:
-		if (i < n) {
-			if (ps[0] != 0) {
-				((HE_ACTION_RECORD*) a)->f_b0 = pi[0];
-			}
-			ps++;
-			pi++;
-			i++;
-			if (((HE_ACTION_RECORD*) a)->f_b0 == -1) {
-				goto finalloop2;
-			}
-		}
-		if (((HE_ACTION_RECORD*) a)->f_b0 == -1) {
-			gm_ResolveEntityById(0, (void**) &tmp, 0, ((HE_ACTION_RECORD*) a)->f_10);
-			((HE_ACTION_RECORD*) a)->f_b0 = *(int*) (tmp + 1);
-		}
+		char* tmp;
+
+		gm_ResolveEntityById((void**) &tmp, 0, 0, ((HE_ACTION_RECORD*) a)->f_10);
+		((HE_ACTION_RECORD*) a)->f_b0 = *(int*) (tmp + 1);
 	}
 	if (a[0xf1] != 0) {
 		gm_AddTime(a + 0x52, 1, 0x1e, 0);
@@ -410,11 +339,11 @@ finalloop1:
 	}
 	memset(&msg, 0, sizeof(msg));
 	msg.kind = 0x0f;
-	msg.when = gm_GameTime;
+	msg.owner = *(int*) (gm_EntitySlotTable + ((HE_ACTION_RECORD*) a)->house * 0x21c + 4);
 	msg.f0c = -1;
 	msg.code = 2;
+	msg.when = gm_GameTime;
 	msg.f58 = ((OBJECT_INSTANCE*) pktA)->entity_id.s32;
-	msg.owner = *(int*) (gm_EntitySlotTable + ((HE_ACTION_RECORD*) a)->house * 0x21c + 4);
 	msg.f5c = pktB->entity_id.s32;
 	msg.f60 = ((HE_ACTION_RECORD*) a)->f_b0;
 	msg.fa0 = ((HE_ACTION_RECORD*) a)->serial;

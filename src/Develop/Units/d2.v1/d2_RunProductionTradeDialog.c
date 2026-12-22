@@ -8,6 +8,7 @@
 extern char d2_ProductionPanels[];
 extern int he_ActivePromptActorId;
 extern int sv_SelectedBuilding;
+extern int g_10162e0[][243];
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern int io_RightButtonReleased;
 extern int gm_GameTime;
@@ -39,8 +40,6 @@ void d2_RefreshWorkshopInventoryGrids(int, int, int, char*);
 void d2_DestroyForm(int);
 char* itoa(int, char*, int);
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-#include "Develop/client_types.h"
-extern Win_1015f40 d2_Windows[0x60];
 typedef struct {
 	int kind;
 	char flag4;
@@ -65,17 +64,17 @@ typedef struct {
 } PRODUCTION_TRADE_REQUEST;
 
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x580ce0: addresses read from its body (D18) */
-#define PROD_ENTITY_BASE ((int) gm_EntitySlotTable)
-#define ADDR_10162E8 ((int) d2_Windows + 0x3a8)
-#define ADDR_10162EC ((int) d2_Windows + 0x3ac)
-#define ADDR_10162F0 ((int) d2_Windows + 0x3b0)
-#define ADDR_10162F4 ((int) d2_Windows + 0x3b4)
+#define PROD_ENTITY_BASE 0x79cd40
+#define ADDR_10162E8 0xfbb748
+#define ADDR_10162EC 0xfbb74c
+#define ADDR_10162F0 0xfbb750
+#define ADDR_10162F4 0xfbb754
 #else
-#define PROD_ENTITY_BASE ((int) gm_EntitySlotTable)
-#define ADDR_10162E8 ((int) d2_Windows + 0x3a8)
-#define ADDR_10162EC ((int) d2_Windows + 0x3ac)
-#define ADDR_10162F0 ((int) d2_Windows + 0x3b0)
-#define ADDR_10162F4 ((int) d2_Windows + 0x3b4)
+#define PROD_ENTITY_BASE 0x7f4ca0
+#define ADDR_10162E8 0x10162e8
+#define ADDR_10162EC 0x10162ec
+#define ADDR_10162F0 0x10162f0
+#define ADDR_10162F4 0x10162f4
 #endif
 /* ADDRESS: GOLDTL 0x0059ba40 */
 /* ADDRESS: GOLDDETL 0x00580ce0 */
@@ -111,13 +110,11 @@ int d2_RunProductionTradeDialog(char* building)
 	d2_ResetBuildingUiSlots();
 	panel_count = 0;
 	d2_SetForm(form_id, 0);
-	k = d2_CurrentWindowId;
-	m = k * 0x3cc;
-	*(int*) (m + ADDR_10162E8) = 0xe;
-	*(int*) (m + ADDR_10162EC) = 0xe;
-	*(int*) (m + ADDR_10162F0) = 0xe;
-	*(int*) (m + ADDR_10162F4) = 0xe;
-	d2_DrawPanelFrame(k, 0x70b, 0x742);
+	g_10162e0[d2_CurrentWindowId][2] = 0xe;
+	g_10162e0[d2_CurrentWindowId][3] = 0xe;
+	g_10162e0[d2_CurrentWindowId][4] = 0xe;
+	g_10162e0[d2_CurrentWindowId][5] = 0xe;
+	d2_DrawPanelFrame(d2_CurrentWindowId, 0x70b, 0x742);
 	D2_WINDOW_SCROLLBAR(
 		0x270,
 		0x15e,
@@ -291,31 +288,22 @@ int d2_RunProductionTradeDialog(char* building)
 				m = (int) gm_NextEntityQueryMatch();
 			} while (m);
 		}
-		if (panel_count > 0) {
-			row = d2_ProductionPanels;
-			i = panel_count;
-			do {
-				m = gm_QueryEntities(*(unsigned int*) (q + 0x14), 1, 0, *(int*) row);
-				if (m) {
-					*(int*) (row + 0x50) = *(int*) (m + 0xe);
-				}
-				else {
-					*(int*) (row + 0x50) = 0;
-				}
-				{
-					unsigned int owner_id = *(unsigned int*) (r + 0x14);
-					m = gm_QueryEntities(owner_id, 1, 0, *(int*) row);
-				}
-				if (m) {
-					*(int*) (row + 0x54) = gm_GetMsgField(r, m);
-				}
-				else {
-					*(int*) (row + 0x54) = 0;
-				}
-				memset(row + 4, 0, 0x10);
-				row += 0x58;
-				i--;
-			} while (i);
+		for (k = 0; k < panel_count; k++) {
+			m = gm_QueryEntities(*(unsigned int*) (q + 0x14), 1, 0, *(int*) (d2_ProductionPanels + k * 0x58));
+			if (m) {
+				*(int*) (d2_ProductionPanels + k * 0x58 + 0x50) = *(int*) (m + 0xe);
+			}
+			else {
+				*(int*) (d2_ProductionPanels + k * 0x58 + 0x50) = 0;
+			}
+			m = gm_QueryEntities(*(unsigned int*) (r + 0x14), 1, 0, *(int*) (d2_ProductionPanels + k * 0x58));
+			if (m) {
+				*(int*) (d2_ProductionPanels + k * 0x58 + 0x54) = gm_GetMsgField(r, m);
+			}
+			else {
+				*(int*) (d2_ProductionPanels + k * 0x58 + 0x54) = 0;
+			}
+			memset(d2_ProductionPanels + k * 0x58 + 4, 0, 0x10);
 		}
 		itoa(panel_count, buf, 10);
 		d2_SetLabelText(count_label_id, buf);

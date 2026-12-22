@@ -3,14 +3,16 @@
 
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/gold_window.h"
+extern float flt_0_01;
 
 typedef GOLD_GUI_WINDOW D2_SCROLL_STEP_WIN;
 typedef D2_CONTROL_GOLD D2_SCROLL_STEP_ENT;
 
 int d2_GetControlValue(int slot);
+void d2_SetSlotVisibility(int id, int flag);
 void d2_PositionControl(short x, short y, int id);
 
-#define SCROLL_WINDOW(win) (&((D2_SCROLL_STEP_WIN*) d2_Windows)[win])
+#define SCROLL_WINDOW(win) (&((D2_SCROLL_STEP_WIN*) 0xf8f120)[win])
 #define SCROLL_ELEMENTS ((D2_SCROLL_STEP_ENT*) d2_Controls)
 #define SCROLL_X(w) ((w)->scroll)
 #define SCROLL_PREVIOUS_X(w) (*(int*) ((char*) (w) + 0x24c))
@@ -20,7 +22,7 @@ void d2_PositionControl(short x, short y, int id);
 #define SCROLL_PREVIOUS_Y(w) (*(int*) ((char*) (w) + 0x25c))
 /* Native Gold reads the step byte at +0x260, before the header's +0x264 field. */
 #define SCROLL_STEP(w) ((unsigned char) (w)->scroll_state[0x14])
-#define SCROLL_FLAGS(w) (*(char*) &(w)->window_flags)
+#define SCROLL_FLAGS(w) (*(int*) ((char*) (w) + 0xc))
 #define SCROLL_SLOT(w, i) ((w)->list[i])
 #define SCROLL_MOVE d2_PositionControl
 #define SCROLL_KIND(e) ((e)->kind)
@@ -76,7 +78,7 @@ void d2_PositionControl(int x, int y, int slot);
 #define SCROLL_KIND(e) ((e)->kind)
 #define SCROLL_ANIM(e) ((e)->anim)
 #endif
-
+/* ADDRESS: GOLD 0x0046f830 */
 /* ADDRESS: GOLDTL 0x0046c310 */
 /* ADDRESS: GOLDDETL 0x0045f990 */
 /* ADDRESS: GOLDDE 0x0046f840 */
@@ -87,6 +89,7 @@ void d2_UpdateWindowScroll(int win)
 	int v;
 #if defined(REBREW_GOLD)
 	int pos;
+	D2_SCROLL_STEP_ENT* ctl;
 #endif
 	int slot;
 	int i;
@@ -136,25 +139,29 @@ y_axis:
 		SCROLL_VY(w) = v - SCROLL_STEP(w);
 	}
 #if defined(REBREW_GOLD)
-	slot = w->control[0];
-	if (slot != -1) {
-		pos = d2_GetControlValue(slot);
-		if (*((unsigned char*) &SCROLL_ELEMENTS[slot] + 0x88) & 1) {
-			SCROLL_X(w) = ((double) (w->limit - w->height) * (100 - pos) * flt_0_01);
+	if (w->control[0] != -1) {
+		pos = d2_GetControlValue(w->control[0]);
+		slot = w->control[0];
+		ctl = SCROLL_ELEMENTS;
+		if (*((unsigned char*) &ctl[slot] + 0x88) & 1) {
+			SCROLL_X(w) = (float) (w->limit - w->height) * (100 - pos) * flt_0_01;
 		}
 		if (w->limit < w->height) {
 			d2_SetSlotVisibility(slot, 0);
 		}
-		else if (SCROLL_ELEMENTS[w->id].value_038 == 0) {
+		else if (ctl[w->id].value_038 == 0) {
 			d2_SetSlotVisibility(slot, 1);
 		}
-		if (SCROLL_X((w)) >> 31) {
-			SCROLL_X(w) = 0;
-		}
+		SCROLL_X(w) = SCROLL_X(w) < 0 ? 0 : SCROLL_X(w);
 	}
 #endif
 	if (SCROLL_X(w) != SCROLL_PREVIOUS_X(w) || SCROLL_Y(w) != SCROLL_PREVIOUS_Y(w)) {
-		i = ((char) SCROLL_FLAGS(w) & 8u) >> 3;
+		if (SCROLL_FLAGS(w) & 8) {
+			i = 1;
+		}
+		else {
+			i = 0;
+		}
 		if (SCROLL_FLAGS(w) & 0x20) {
 			i += 2;
 		}

@@ -95,38 +95,41 @@ int d3_EnumerateDisplayAdapters(unsigned int minWidth, unsigned int minHeight, u
 						j--;
 					}
 				}
-				if (MODEAT(i2)[0] < minWidth || MODEAT(i2)[1] < minHeight ||
-					(fmt = MODEAT(i2)[3], ((CHECKTYPEFN) VTBL(0x24))((void*) D3D, i, 1, fmt, fmt, windowed)) < 0 ||
-					(windowed && MODEAT(i2)[3] != cur.format)) {
+				if (MODEAT(i2)[0] >= minWidth && MODEAT(i2)[1] >= minHeight &&
+					(fmt = MODEAT(i2)[3], ((CHECKTYPEFN) VTBL(0x24))((void*) D3D, i, 1, fmt, fmt, windowed)) >= 0 &&
+					(!windowed || MODEAT(i2)[3] == cur.format)) {
+					MODEAT(i2)[2] = 0;
+					if (reliable) {
+						if (((CHECKFORMATFN) VTBL(0x28))((void*) D3D, i, 1, MODEAT(i2)[3], 2, 1, 0x47) >= 0 &&
+							((CHECKDSMATCHFN) VTBL(0x30))((void*) D3D, i, 1, MODEAT(i2)[3], MODEAT(i2)[3], 0x47) >= 0) {
+							MODEAT(i2)[2] = 0x47;
+						}
+						else if (
+							((CHECKFORMATFN) VTBL(0x28))((void*) D3D, i, 1, MODEAT(i2)[3], 2, 1, 0x4d) >= 0 &&
+							((CHECKDSMATCHFN) VTBL(0x30))((void*) D3D, i, 1, MODEAT(i2)[3], MODEAT(i2)[3], 0x4d) >= 0
+						) {
+							MODEAT(i2)[2] = 0x4d;
+						}
+						else if (((CHECKFORMATFN) VTBL(0x28))((void*) D3D, i, 1, MODEAT(i2)[3], 2, 1, 0x50) >= 0) {
+							goto set50;
+						}
+						else if (
+							((CHECKDSMATCHFN) VTBL(0x30))((void*) D3D, i, 1, MODEAT(i2)[3], MODEAT(i2)[3], 0x50) < 0
+						) {
+						set50:
+							MODEAT(i2)[2] = 0x50;
+						}
+						else {
+							--MODECOUNT;
+							memmove((void*) MODEAT(i2), (void*) (MODEAT(i2) + 4), (MODECOUNT - i2) * 0x10);
+							i2--;
+						}
+					}
+				}
+				else {
 					--MODECOUNT;
 					memmove((void*) MODEAT(i2), (void*) (MODEAT(i2) + 4), (MODECOUNT - i2) * 0x10);
 					i2--;
-					continue;
-				}
-				MODEAT(i2)[2] = 0;
-				if (reliable) {
-					if (((CHECKFORMATFN) VTBL(0x28))((void*) D3D, i, 1, MODEAT(i2)[3], 2, 1, 0x47) >= 0 &&
-						((CHECKDSMATCHFN) VTBL(0x30))((void*) D3D, i, 1, MODEAT(i2)[3], MODEAT(i2)[3], 0x47) >= 0) {
-						MODEAT(i2)[2] = 0x47;
-					}
-					else if (
-						((CHECKFORMATFN) VTBL(0x28))((void*) D3D, i, 1, MODEAT(i2)[3], 2, 1, 0x4d) >= 0 &&
-						((CHECKDSMATCHFN) VTBL(0x30))((void*) D3D, i, 1, MODEAT(i2)[3], MODEAT(i2)[3], 0x4d) >= 0
-					) {
-						MODEAT(i2)[2] = 0x4d;
-					}
-					else if (
-						((CHECKFORMATFN) VTBL(0x28))((void*) D3D, i, 1, MODEAT(i2)[3], 2, 1, 0x50) < 0 &&
-						((CHECKDSMATCHFN) VTBL(0x30))((void*) D3D, i, 1, MODEAT(i2)[3], MODEAT(i2)[3], 0x50) >= 0
-					) {
-						--MODECOUNT;
-						memmove((void*) MODEAT(i2), (void*) (MODEAT(i2) + 4), (MODECOUNT - i2) * 0x10);
-						i2--;
-						continue;
-					}
-					else {
-						MODEAT(i2)[2] = 0x50;
-					}
 				}
 			}
 			qsort((void*) MODES, MODECOUNT, 0x10, d3_CompareDisplayModes);

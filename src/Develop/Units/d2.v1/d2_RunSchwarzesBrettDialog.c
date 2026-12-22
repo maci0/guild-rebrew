@@ -3,6 +3,8 @@
 
 #include "Develop/client_types.h"
 
+#include <string.h>
+
 typedef struct {
 	char pad0[4];
 	int handlung_id;
@@ -83,15 +85,9 @@ void d2_RunSchwarzesBrettDialog(void)
 	*&d2_DialogButtonAction = -1;
 	do {
 		if (t <= (unsigned int) gm_GameTicks) {
-			a[0] = -1;
-			b[0] = -1;
-			a[1] = -1;
-			b[1] = -1;
-			a[2] = -1;
-			b[2] = -1;
 			t = (unsigned int) gm_GameTicks + 0x1f4U;
-			b[3] = -1;
-			a[3] = -1;
+			memset(b, -1, sizeof(b));
+			memset(a, -1, sizeof(a));
 			ent = (D2_SCHWARZES_BRETT_ENTRY*) he_StartHandlungSearch(n = 1, 0, BLACKBOARD_ACTION_KIND);
 			if (ent != 0) {
 				i = 2;
@@ -128,16 +124,13 @@ void d2_RunSchwarzesBrettDialog(void)
 					ent = (D2_SCHWARZES_BRETT_ENTRY*) he_fn_Handlung();
 				} while (ent != 0);
 			}
-			if (n < 5) {
-				q = (int*) ((char*) &d2_Forms + n * 8 + h * 0x2bc);
-				j = n * 2 - 1;
-				do {
-					d2_SetForm(h, j);
-					io_AppendText((char*) (ADDR_6811B0));
-					d2_SetSlotVisibility(*(int*) (d2_WindowElementIdView + *q * 0x3cc), 0);
-					j += 2;
-					q += 2;
-				} while (j < 9);
+			for (; n < 5; n++) {
+				d2_SetForm(h, n * 2 - 1);
+				io_AppendText((char*) (ADDR_6811B0));
+				d2_SetSlotVisibility(
+					*(int*) (d2_WindowElementIdView + *(int*) ((char*) &d2_Forms + n * 8 + h * 0x2bc) * 0x3cc),
+					0
+				);
 			}
 		done:;
 		}

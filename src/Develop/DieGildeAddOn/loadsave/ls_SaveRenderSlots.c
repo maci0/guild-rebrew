@@ -1,7 +1,9 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/client_types.h"
 unsigned int vfs_fwrite(void* outBuffer, int elementSize, int elementCount, char* streamCtx);
 
 extern int d2_ActiveCannonUiState[8];
+extern Slot170_7731b8 gm_CannonTowers[8];
 /* ADDRESS: GOLD 0x004ed480 */
 /* ADDRESS: GOLDTL 0x004ef2e0 */
 /* ADDRESS: GOLDDETL 0x004db650 */
@@ -10,6 +12,7 @@ int ls_SaveRenderSlots(int stream_handle)
 {
 	char* stream;
 	int cannon_record_cursor;
+	int next_record_cursor;
 
 	stream = (char*) stream_handle;
 	if (vfs_fwrite(gm_CannonLastUpdateTime, 4, 1, stream) <= 0) {
@@ -21,7 +24,7 @@ int ls_SaveRenderSlots(int stream_handle)
 	if (vfs_fwrite((gm_CannonLastUpdateTime + 0x6), 4, 1, stream) <= 0) {
 		return 0;
 	}
-	else {
+	{
 		if (vfs_fwrite((gm_CannonLastUpdateTime + 0xa), 4, 1, stream) <= 0) {
 			return 0;
 		}
@@ -43,7 +46,7 @@ int ls_SaveRenderSlots(int stream_handle)
 		if (vfs_fwrite((void*) ((int) &d2_ActiveCannonUiState[7]), 4, 1, stream) <= 0) {
 			return 0;
 		}
-		cannon_record_cursor = (int) &gm_ActiveCharacterCount - 0xb80;
+		cannon_record_cursor = (int) gm_CannonTowers + 0x38;
 		do {
 			if (vfs_fwrite((void*) (cannon_record_cursor - 0x38), 4, 1, stream) <= 0) {
 				return 0;
@@ -144,8 +147,9 @@ int ls_SaveRenderSlots(int stream_handle)
 			if (vfs_fwrite((void*) (cannon_record_cursor + 0x118), 0xc, 1, stream) <= 0) {
 				return 0;
 			}
-			cannon_record_cursor += 0x170;
-		} while (cannon_record_cursor < (int) &gm_ActiveCharacterCount);
+			next_record_cursor = cannon_record_cursor + 0x170;
+			cannon_record_cursor = next_record_cursor;
+		} while (next_record_cursor < (int) gm_CannonTowers + 0xbb8);
 		return 1;
 	}
 }

@@ -18,10 +18,13 @@ int CountDisplayCounters(void)
 
 #if defined(REBREW_GOLD)
 void d2_PositionControl(short x, short y, int id);
+int d2_CreateElement(short x, short y, int type);
 void d2_SetMouseTooltip(char* text);
 void io_ClearInputAxes(unsigned char mask);
 int d2_MeasureTextWidth(const char* text, int font);
 
+extern int d2_TextCursorOffsetY;
+extern int d2_HeadlineGoldBigResourceId;
 #define ACTIVE_CONTROL(i) (((D2_CONTROL_GOLD*) d2_Controls)[i])
 #define ACTIVE_CONTROL_MARK(i) (ACTIVE_CONTROL(i).value_02c)
 #define ACTIVE_CONTROL_KIND 0x18
@@ -29,8 +32,8 @@ int d2_MeasureTextWidth(const char* text, int font);
 #define ACTIVE_TOOLTIP_TEXT 0xbc
 #define ACTIVE_CHILD_COUNT(w) (*(short*) ((w) + 0x1c))
 #define ACTIVE_CHILDREN(w) (*(int**) ((w) + 0x18))
-#define ACTIVE_TOOLTIP_OFFSET (*(int*) 0x5febac)
-#define ACTIVE_TOOLTIP_IMAGE (*(int*) 0x5fe758)
+#define ACTIVE_TOOLTIP_OFFSET d2_TextCursorOffsetY
+#define ACTIVE_TOOLTIP_IMAGE d2_HeadlineGoldBigResourceId
 #define ACTIVE_RESET d2_ResetSelectedControl
 #define ACTIVE_DESTROY d2_DestroyElement
 #define ACTIVE_MOVE d2_PositionControl
@@ -134,6 +137,7 @@ extern int d2_ActiveDragState;
 #define ACTIVE_RELEASE (io_RightButtonReleased)
 #endif
 
+/* ADDRESS: GOLD 0x00477ec0 */
 /* ADDRESS: GOLDTL 0x004748b0 */
 /* ADDRESS: GOLDDETL 0x004675b0 */
 /* ADDRESS: GOLDDE 0x00477ed0 */
@@ -217,12 +221,23 @@ haveSelection:
 					ACTIVE_TEXT_X = v8;
 					ACTIVE_TEXT_Y = ACTIVE_SELECTION[2];
 					if (ACTIVE_CURSOR_ID == minusOne) {
+#if defined(REBREW_GOLD)
+						ACTIVE_CURSOR_ID = ((
+							int (*)(int, int, int)
+						) ACTIVE_CREATE)(v8, ACTIVE_TEXT_Y - ACTIVE_TOOLTIP_OFFSET, ACTIVE_TOOLTIP_IMAGE);
+#else
 						v7 = ACTIVE_TEXT_Y - ACTIVE_TOOLTIP_OFFSET;
 						ACTIVE_CURSOR_ID = ACTIVE_CREATE((short) v8, (short) v7, ACTIVE_TOOLTIP_IMAGE);
+#endif
 					}
 					else {
+#if defined(REBREW_GOLD)
+						((void (*)(int, int, int))
+							 ACTIVE_MOVE)(v8, ACTIVE_TEXT_Y - ACTIVE_TOOLTIP_OFFSET, ACTIVE_CURSOR_ID);
+#else
 						v7 = ACTIVE_TEXT_Y - ACTIVE_TOOLTIP_OFFSET;
 						ACTIVE_MOVE(v8, v7, ACTIVE_CURSOR_ID);
+#endif
 					}
 				}
 				else if (ACTIVE_CURSOR_ID != minusOne) {

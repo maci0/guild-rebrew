@@ -91,93 +91,47 @@ int d2_SetForm(int, int);
 #define ELEM(i) ((char*) &((D2_CONTROL_TL*) d2_Controls)[(i)])
 #define EFIELD(i, off) (*(int*) (ELEM(i) + (off)))
 
-/*
- * The frame keeps the two scalars ahead of the text buffers; the 8 bytes at
- * 0x18 are unreferenced padding the native frame still carries, so the
- * buffers stay at 0x20/0x120/0x220.
- */
-struct town_frame {
-	int tmp;          /* 0x10 */
-	int pos;          /* 0x14, two shorts */
-	int pad0;         /* 0x18 */
-	int pad1;         /* 0x1c */
-	char text[0x100]; /* 0x20 */
-	char name[0x100]; /* 0x120 */
-	char buf[0x100];  /* 0x220 */
-};
+extern char gm_TownTable[];
+
+/* Town record: resource name, display name, rest of the 0x2f4-byte row. */
+typedef struct {
+	char name[0x20];
+	char title[0x20];
+	char pad_40[0x2f4 - 0x40];
+} TOWN_NAME_ROW;
 #include "Develop/Units/d2.v1/d2_gui.h"
-#include "Develop/client_types.h"
-extern Win_1015f40 d2_Windows[0x60];
-extern char gm_CityDisplayNames[];
-extern char gm_EntitySlotTable[];
-extern char* txt_TextEntries[];
-extern double dbl_0_8;
-extern double dbl_inv_60;
-extern double dbl_two_pi;
 extern int gm_GameTime;
 extern int d2_HudTopBarXOffsets[];
 #if defined(REBREW_GOLDDETL)
-#define REFRESH_ADDR_14AD034 ((int) txt_TextEntries + 0x7d14)
-#define REFRESH_ADDR_14AD040 ((int) txt_TextEntries + 0x7d20)
-#define REFRESH_ADDR_14AD030 ((int) txt_TextEntries + 0x7d10)
-#define REFRESH_ADDR_14AD02C ((int) txt_TextEntries + 0x7d0c)
-#define REFRESH_ADDR_14AD028 ((int) txt_TextEntries + 0x7d08)
-#define REFRESH_ADDR_14AD038 ((int) txt_TextEntries + 0x7d18)
-#define REFRESH_ADDR_14A5450 ((int) txt_TextEntries + 0x130)
-#define REFRESH_ADDR_1015F44 ((int) d2_Windows + 0x4)
-#define REFRESH_ADDR_7F4C06 ((int) &gm_GameTime + 0x6)
-#define REFRESH_ADDR_664108 ((int) &dbl_0_8)
-#define REFRESH_ADDR_7F4C04 ((int) &gm_GameTime + 0x4)
 #define REFRESH_ADDR_662AD0 0x6159d8
-#define REFRESH_ADDR_665DD0 ((int) &dbl_inv_60)
-#define REFRESH_ADDR_662958 ((int) &dbl_two_pi)
 #define REFRESH_ADDR_665DC8 0x618cb0
-#define REFRESH_ADDR_665DC0 0x618ca8
-#define REFRESH_ADDR_665DB8 0x618ca0
-#define REFRESH_ADDR_7F4E34 ((int) gm_EntitySlotTable + 0x194)
-#define REFRESH_ADDR_868060 0x810100
-#define REFRESH_ADDR_14AD03C ((int) txt_TextEntries + 0x7d1c)
-#define REFRESH_ADDR_868080 0x810120
-#define REFRESH_ADDR_7F4E18 ((int) gm_EntitySlotTable + 0x178)
-#define REFRESH_ADDR_6A2E48 "%I~ %w"
-#define REFRESH_ADDR_14ACF20 ((int) txt_TextEntries + 0x7c00)
-#define REFRESH_ADDR_10161BC ((int) d2_Windows + 0x27c)
 #else
-#define REFRESH_ADDR_14AD034 ((int) txt_TextEntries + 0x7d14)
-#define REFRESH_ADDR_14AD040 ((int) txt_TextEntries + 0x7d20)
-#define REFRESH_ADDR_14AD030 ((int) txt_TextEntries + 0x7d10)
-#define REFRESH_ADDR_14AD02C ((int) txt_TextEntries + 0x7d0c)
-#define REFRESH_ADDR_14AD028 ((int) txt_TextEntries + 0x7d08)
-#define REFRESH_ADDR_14AD038 ((int) txt_TextEntries + 0x7d18)
-#define REFRESH_ADDR_14A5450 ((int) txt_TextEntries + 0x130)
-#define REFRESH_ADDR_1015F44 ((int) d2_Windows + 0x4)
-#define REFRESH_ADDR_7F4C06 ((int) &gm_GameTime + 0x6)
-#define REFRESH_ADDR_664108 ((int) &dbl_0_8)
-#define REFRESH_ADDR_7F4C04 ((int) &gm_GameTime + 0x4)
 #define REFRESH_ADDR_662AD0 0x662ad0
-#define REFRESH_ADDR_665DD0 0x665dd0
-#define REFRESH_ADDR_662958 ((int) &dbl_two_pi)
 #define REFRESH_ADDR_665DC8 0x665dc8
-#define REFRESH_ADDR_665DC0 0x665dc0
-#define REFRESH_ADDR_665DB8 0x665db8
-#define REFRESH_ADDR_7F4E34 ((int) gm_EntitySlotTable + 0x194)
-#define REFRESH_ADDR_868060 0x868060
-#define REFRESH_ADDR_14AD03C ((int) txt_TextEntries + 0x7d1c)
-#define REFRESH_ADDR_868080 ((int) gm_CityDisplayNames)
-#define REFRESH_ADDR_7F4E18 ((int) gm_EntitySlotTable + 0x178)
-#define REFRESH_ADDR_6A2E48 "%I~ %w"
-#define REFRESH_ADDR_14ACF20 ((int) txt_TextEntries + 0x7c00)
-#define REFRESH_ADDR_10161BC ((int) d2_Windows + 0x27c)
 #endif
+#include "Develop/client_types.h"
+extern Win_1015f40 d2_Windows[0x60];
+extern char* txt_TextEntries[];
+
+/* Window record: x at +4. */
+#define WINDOW_X(i) (*(int*) ((char*) &d2_Windows[(i)] + 4))
+/* Packed clock record at gm_GameTime: hour (short) at +4, minute at +6. */
+#define CLOCK_HOUR (*(int*) ((char*) &gm_GameTime + 4) & 0xffff)
+#define CLOCK_MINUTE (*(int*) ((char*) &gm_GameTime + 6))
 /* ADDRESS: GOLDTL 0x00527f60 */
 /* ADDRESS: GOLDDETL 0x00511170 */
 void d2_RefreshTownView(unsigned char refreshFlags, int groundplanId)
 {
-	struct town_frame fr;
-	int three = 3;
+	char buf[0x100];
+	char name[0x100];
+	char text[0x100];
+	char date[12];
+	int tmp;
 	int id;
 	int val;
 	int si;
+	void* res;
+	int* w;
 
 	if (g_slot_table[2 + gm_LocalPlayerSlot * 0x21c] != 6) {
 		return;
@@ -260,7 +214,7 @@ void d2_RefreshTownView(unsigned char refreshFlags, int groundplanId)
 
 		d2_HudMsgFilterBtnId =
 			d2_CreateElement((short) (d2_ViewportWidth - 0x57), (short) (d2_ScreenHeight - 0x4f), 0x7d9);
-		((D2_CONTROL_TL*) d2_Controls)[d2_HudMsgFilterBtnId].flags_1d0 = three;
+		((D2_CONTROL_TL*) d2_Controls)[d2_HudMsgFilterBtnId].flags_1d0 = 3;
 		((D2_CONTROL_TL*) d2_Controls)[d2_HudMsgFilterBtnId].value_05c = 1;
 
 		d2_HudInventoryButtonId =
@@ -284,206 +238,167 @@ void d2_RefreshTownView(unsigned char refreshFlags, int groundplanId)
 		((D2_CONTROL_TL*) d2_Controls)[d2_HudTreasuryLabelId].width = 0x6b;
 		((D2_CONTROL_TL*) d2_Controls)[d2_HudTreasuryLabelId].height = 0x20;
 	}
-	else if (io_OptPanelHelp) {
-		if (d2_HudFamilyTreeButtonId != -1) {
-			strcpy(ELEM(d2_HudFamilyTreeButtonId) + 0xcc, *(char**) REFRESH_ADDR_14AD034);
-		}
-		if (d2_HudRankingButtonId != -1) {
-			strcpy(ELEM(d2_HudRankingButtonId) + 0xcc, *(char**) REFRESH_ADDR_14AD040);
-		}
-		if (d2_HudPlayerTitleButtonId != -1) {
-			strcpy(ELEM(d2_HudPlayerTitleButtonId) + 0xcc, *(char**) REFRESH_ADDR_14AD030);
-		}
-		if (d2_HudPlayerStatsButtonId != -1) {
-			strcpy(ELEM(d2_HudPlayerStatsButtonId) + 0xcc, *(char**) REFRESH_ADDR_14AD02C);
-		}
-		if (d2_HudInventoryButtonId != -1) {
-			strcpy(ELEM(d2_HudInventoryButtonId) + 0xcc, *(char**) REFRESH_ADDR_14AD028);
-		}
-		if (d2_HudCompassButtonId != -1) {
-			strcpy(ELEM(d2_HudCompassButtonId) + 0xcc, *(char**) REFRESH_ADDR_14AD038);
-		}
-	}
 	else {
-		if (d2_HudFamilyTreeButtonId != -1) {
-			*(ELEM(d2_HudFamilyTreeButtonId) + 0xcc) = *str_empty;
+		if (io_OptPanelHelp) {
+			if (d2_HudFamilyTreeButtonId != -1) {
+				strcpy(ELEM(d2_HudFamilyTreeButtonId) + 0xcc, txt_TextEntries[0x1f45]);
+			}
+			if (d2_HudRankingButtonId != -1) {
+				strcpy(ELEM(d2_HudRankingButtonId) + 0xcc, txt_TextEntries[0x1f48]);
+			}
+			if (d2_HudPlayerTitleButtonId != -1) {
+				strcpy(ELEM(d2_HudPlayerTitleButtonId) + 0xcc, txt_TextEntries[0x1f44]);
+			}
+			if (d2_HudPlayerStatsButtonId != -1) {
+				strcpy(ELEM(d2_HudPlayerStatsButtonId) + 0xcc, txt_TextEntries[0x1f43]);
+			}
+			if (d2_HudInventoryButtonId != -1) {
+				strcpy(ELEM(d2_HudInventoryButtonId) + 0xcc, txt_TextEntries[0x1f42]);
+			}
+			if (d2_HudCompassButtonId != -1) {
+				strcpy(ELEM(d2_HudCompassButtonId) + 0xcc, txt_TextEntries[0x1f46]);
+			}
 		}
-		if (d2_HudRankingButtonId != -1) {
-			*(ELEM(d2_HudRankingButtonId) + 0xcc) = *str_empty;
+		else {
+			if (d2_HudFamilyTreeButtonId != -1) {
+				*(ELEM(d2_HudFamilyTreeButtonId) + 0xcc) = *str_empty;
+			}
+			if (d2_HudRankingButtonId != -1) {
+				*(ELEM(d2_HudRankingButtonId) + 0xcc) = *str_empty;
+			}
+			if (d2_HudPlayerTitleButtonId != -1) {
+				*(ELEM(d2_HudPlayerTitleButtonId) + 0xcc) = *str_empty;
+			}
+			if (d2_HudPlayerStatsButtonId != -1) {
+				*(ELEM(d2_HudPlayerStatsButtonId) + 0xcc) = *str_empty;
+			}
+			if (d2_HudInventoryButtonId != -1) {
+				*(ELEM(d2_HudInventoryButtonId) + 0xcc) = *str_empty;
+			}
+			if (d2_HudCompassButtonId != -1) {
+				*(ELEM(d2_HudCompassButtonId) + 0xcc) = *str_empty;
+			}
 		}
-		if (d2_HudPlayerTitleButtonId != -1) {
-			*(ELEM(d2_HudPlayerTitleButtonId) + 0xcc) = *str_empty;
-		}
-		if (d2_HudPlayerStatsButtonId != -1) {
-			*(ELEM(d2_HudPlayerStatsButtonId) + 0xcc) = *str_empty;
-		}
-		if (d2_HudInventoryButtonId != -1) {
-			*(ELEM(d2_HudInventoryButtonId) + 0xcc) = *str_empty;
-		}
-		if (d2_HudCompassButtonId != -1) {
-			*(ELEM(d2_HudCompassButtonId) + 0xcc) = *str_empty;
-		}
-	}
 
-	d2_UpdateBuildingGroundplan(groundplanId);
-	d2_SelectFont(0x55);
-	gm_PackGameTime(&gm_GameTime, (char*) &fr.pos);
-	if (main_GetLanguage() == 2) {
-		sprintf(
-			fr.text,
-			str_s_A_D_i,
-			*(int*) (REFRESH_ADDR_14A5450 + gm_GetSeasonFromDate((char*) &fr.pos) * 4),
-			*(short*) ((char*) &fr.pos + 2)
-		);
-		d2_DrawDefaultFontText(
-			*(int*) (REFRESH_ADDR_1015F44 + d2_HudTopBarWindowId * 0x3cc) + 0x181,
-			0x17,
-			d2_ScreenSurface,
-			fr.text,
-			0
-		);
-	}
-	else {
-		sprintf(
-			fr.text,
-			str_s_A_D_i,
-			*(int*) (REFRESH_ADDR_14A5450 + gm_GetSeasonFromDate((char*) &fr.pos) * 4),
-			*(short*) ((char*) &fr.pos + 2)
-		);
-		d2_DrawDefaultFontText(
-			*(int*) (REFRESH_ADDR_1015F44 + d2_HudTopBarWindowId * 0x3cc) + 0x195,
-			0x17,
-			d2_ScreenSurface,
-			fr.text,
-			0
-		);
-	}
-
-	fr.tmp = *(int*) REFRESH_ADDR_7F4C06 % 0x3c;
-	d2_DrawSpriteFromSet(
-		d2_ViewportWidth - 0x50,
-		0x11,
-		d2_ScreenSurface,
-		d2_GetResourceData(0x581),
-		(fr.tmp * *(double*) REFRESH_ADDR_664108)
-	);
-
-	fr.tmp = (*(int*) REFRESH_ADDR_7F4C04 & 0xffff) * 0x3c + *(int*) REFRESH_ADDR_7F4C06;
-	d2_DrawSpriteFromSet(
-		d2_ViewportWidth - 0x50,
-		0x11,
-		d2_ScreenSurface,
-		d2_GetResourceData(0x582),
-		(int) (fr.tmp * *(double*) REFRESH_ADDR_662AD0 * *(double*) REFRESH_ADDR_665DD0) % 0x30
-	);
-
-	if (sv_ActiveSceneDialogId == d2_HudClockRectSlot) {
-		sprintf(fr.text, str_02i_02i, *(int*) REFRESH_ADDR_7F4C04 & 0xffff, *(int*) REFRESH_ADDR_7F4C06);
-		d2_SelectFont(0x54);
-		d2_DrawWordWrappedText(d2_ViewportWidth - 0x50, 2, 0x2e, 0x14, d2_ScreenSurface, fr.text, 0x28);
+		d2_UpdateBuildingGroundplan(groundplanId);
 		d2_SelectFont(0x55);
-	}
-
-	if (d2_InteriorBuilding == 0 && d2_VisitedBuilding == 0 && d2_HudCompassButtonId != -1) {
-		if (d2_HudCityMapButtonId != -1) {
-			d2_SetSlotVisibility(d2_HudCityMapButtonId, 0);
-			d2_SetSlotVisibility(d2_HudCompassButtonId, 1);
-			((D2_CONTROL_TL*) d2_Controls)[d2_HudCompassButtonId].value_088 =
-				(int) (fmod(*(float*) (d3_ActiveCamera + 0x88), *(double*) REFRESH_ADDR_662958) *
-						   *(float*) REFRESH_ADDR_665DC8 * *(double*) REFRESH_ADDR_665DC0 +
-					   *(double*) REFRESH_ADDR_665DB8) %
-				0x30;
-			goto hidden;
+		gm_PackGameTime(&gm_GameTime, date);
+		if (main_GetLanguage() == 2) {
+			sprintf(text, str_s_A_D_i, txt_TextEntries[0x4c + gm_GetSeasonFromDate(date)], *(short*) (date + 2));
+			d2_DrawDefaultFontText(WINDOW_X(d2_HudTopBarWindowId) + 0x181, 0x17, d2_ScreenSurface, text, 0);
 		}
-	}
-	else if (d2_HudCityMapButtonId != -1) {
-		d2_SetSlotVisibility(d2_HudCityMapButtonId, 1);
-	}
-	if (d2_HudCompassButtonId != -1) {
-		d2_SetSlotVisibility(d2_HudCompassButtonId, 0);
-	}
-hidden:
-	d2_SelectFont(0x55);
-
-	if (d2_HudPlayerTitleButtonId != -1) {
-		gm_FormatEntityTitleAndName(gm_LocalPlayerSlot, 1, 2, fr.name);
-		strcpy(fr.text, fr.name);
-		d2_SetLabelText(d2_HudPlayerTitleButtonId, fr.text);
-	}
-	sprintf(fr.text, str_fmt_i, *(int*) (REFRESH_ADDR_7F4E34 + gm_LocalPlayerSlot * 0x21c));
-	d2_DrawDefaultFontText(
-		*(int*) (REFRESH_ADDR_1015F44 + d2_HudTopBarWindowId * 0x3cc) + 0x23a,
-		0x17,
-		d2_ScreenSurface,
-		fr.text,
-		0
-	);
-	if (d2_HudRankingButtonId != -1) {
-		d2_PositionControl(
-			*(int*) (REFRESH_ADDR_1015F44 + d2_HudTopBarWindowId * 0x3cc) + d2_LastTextWidth + 0x23d,
-			0x18,
-			d2_HudRankingButtonId
-		);
-	}
-
-	if (d2_VisitedBuilding != 0 || d2_InteriorBuilding != 0) {
-		if (d2_HudCityStatsButtonId != -1) {
-			d2_DestroyElement(d2_HudCityStatsButtonId);
-			d2_HudCityStatsButtonId = -1;
+		else {
+			sprintf(text, str_s_A_D_i, txt_TextEntries[0x4c + gm_GetSeasonFromDate(date)], *(short*) (date + 2));
+			d2_DrawDefaultFontText(WINDOW_X(d2_HudTopBarWindowId) + 0x195, 0x17, d2_ScreenSurface, text, 0);
 		}
-	}
-	else {
-		if (d2_HudCityStatsButtonId == -1) {
-			strcpy(fr.name, (char*) (REFRESH_ADDR_868060 + gm_ActiveTownIndex * 0x2f4));
-			strupr(fr.name);
-			sprintf(fr.buf, str_STADTWAPPEN_s, fr.name);
-			id = d2_FindResourceByName(fr.buf);
-			if (id != -1) {
-				d2_HudCityStatsButtonId = d2_CreateElement((short) (d2_ViewportWidth - 0x6e), 0x5b, id);
+
+		tmp = CLOCK_MINUTE % 0x3c;
+		val = (int) (tmp * 0.8);
+		res = d2_GetResourceData(0x581);
+		d2_DrawSpriteFromSet(d2_ViewportWidth - 0x50, 0x11, d2_ScreenSurface, res, val);
+
+		tmp = CLOCK_HOUR * 0x3c + CLOCK_MINUTE;
+		val = (int) (tmp * *(double*) REFRESH_ADDR_662AD0 * 0.016666666666666666) % 0x30;
+		res = d2_GetResourceData(0x582);
+		d2_DrawSpriteFromSet(d2_ViewportWidth - 0x50, 0x11, d2_ScreenSurface, res, val);
+
+		if (sv_ActiveSceneDialogId == d2_HudClockRectSlot) {
+			sprintf(text, str_02i_02i, CLOCK_HOUR, CLOCK_MINUTE);
+			d2_SelectFont(0x54);
+			d2_DrawWordWrappedText(d2_ViewportWidth - 0x50, 2, 0x2e, 0x14, d2_ScreenSurface, text, 0x28);
+			d2_SelectFont(0x55);
+		}
+
+		if (d2_InteriorBuilding == 0 && d2_VisitedBuilding == 0 && d2_HudCompassButtonId != -1) {
+			if (d2_HudCityMapButtonId != -1) {
+				d2_SetSlotVisibility(d2_HudCityMapButtonId, 0);
+				d2_SetSlotVisibility(d2_HudCompassButtonId, 1);
+				((D2_CONTROL_TL*) d2_Controls)[d2_HudCompassButtonId].value_088 =
+					(int) (fmod(*(float*) (d3_ActiveCamera + 0x88), 6.2831855f) * *(float*) REFRESH_ADDR_665DC8 * 48.0 +
+						   48.5) %
+					0x30;
+				goto hidden;
+			}
+		}
+		else if (d2_HudCityMapButtonId != -1) {
+			d2_SetSlotVisibility(d2_HudCityMapButtonId, 1);
+		}
+		if (d2_HudCompassButtonId != -1) {
+			d2_SetSlotVisibility(d2_HudCompassButtonId, 0);
+		}
+	hidden:
+		d2_SelectFont(0x55);
+
+		if (d2_HudPlayerTitleButtonId != -1) {
+			gm_FormatEntityTitleAndName(gm_LocalPlayerSlot, 1, 2, name);
+			strcpy(text, name);
+			d2_SetLabelText(d2_HudPlayerTitleButtonId, text);
+		}
+		sprintf(text, str_fmt_i, *(int*) (g_slot_table + 0x194 + gm_LocalPlayerSlot * 0x21c));
+		d2_DrawDefaultFontText(WINDOW_X(d2_HudTopBarWindowId) + 0x23a, 0x17, d2_ScreenSurface, text, 0);
+		if (d2_HudRankingButtonId != -1) {
+			d2_PositionControl(WINDOW_X(d2_HudTopBarWindowId) + d2_LastTextWidth + 0x23d, 0x18, d2_HudRankingButtonId);
+		}
+
+		if (d2_VisitedBuilding != 0 || d2_InteriorBuilding != 0) {
+			if (d2_HudCityStatsButtonId != -1) {
+				d2_DestroyElement(d2_HudCityStatsButtonId);
+				d2_HudCityStatsButtonId = -1;
+			}
+		}
+		else {
+			if (d2_HudCityStatsButtonId == -1) {
+				strcpy(name, ((TOWN_NAME_ROW*) gm_TownTable)[gm_ActiveTownIndex].name);
+				strupr(name);
+				sprintf(buf, str_STADTWAPPEN_s, name);
+				id = d2_FindResourceByName(buf);
+				if (id != -1) {
+					d2_HudCityStatsButtonId = d2_CreateElement((short) (d2_ViewportWidth - 0x6e), 0x5b, id);
+				}
+				else {
+					d2_HudCityStatsButtonId = d2_CreateElement((short) (d2_ViewportWidth - 0x6e), 0x5b, 0x5b1);
+				}
+				((D2_CONTROL_TL*) d2_Controls)[d2_HudCityStatsButtonId].flags_1d0 = 0x43;
+				((D2_CONTROL_TL*) d2_Controls)[d2_HudCityStatsButtonId].value_05c = 1;
+			}
+			if (io_OptPanelHelp) {
+				if (d2_HudCityStatsButtonId != -1) {
+					strcpy(ELEM(d2_HudCityStatsButtonId) + 0xcc, txt_TextEntries[0x1f47]);
+				}
+			}
+			else if (d2_HudCityStatsButtonId != -1) {
+				*(ELEM(d2_HudCityStatsButtonId) + 0xcc) = *str_empty;
+			}
+			d2_SelectFont(0x56);
+			strcpy(name, ((TOWN_NAME_ROW*) gm_TownTable)[gm_ActiveTownIndex].title);
+			d2_DrawWordWrappedText(d2_ViewportWidth - 0x70, 0x5d, 0x68, 0x14, d2_ScreenSurface, name, 8);
+		}
+		d2_SelectFont(0x54);
+
+		if (d2_HudTreasuryCitySlot == 0) {
+			if (d2_InteriorBuilding != 0 && *d2_InteriorBuilding == 'G') {
+				si = *(int*) (d2_InteriorBuilding + 0x65);
 			}
 			else {
-				d2_HudCityStatsButtonId = d2_CreateElement((short) (d2_ViewportWidth - 0x6e), 0x5b, 0x5b1);
+				si = gm_ActiveTownIndex;
 			}
-			((D2_CONTROL_TL*) d2_Controls)[d2_HudCityStatsButtonId].flags_1d0 = 0x43;
-			((D2_CONTROL_TL*) d2_Controls)[d2_HudCityStatsButtonId].value_05c = 1;
-		}
-		if (io_OptPanelHelp) {
-			if (d2_HudCityStatsButtonId != -1) {
-				strcpy(ELEM(d2_HudCityStatsButtonId) + 0xcc, *(char**) REFRESH_ADDR_14AD03C);
-			}
-		}
-		else if (d2_HudCityStatsButtonId != -1) {
-			*(ELEM(d2_HudCityStatsButtonId) + 0xcc) = *str_empty;
-		}
-		d2_SelectFont(0x56);
-		strcpy(fr.name, (char*) (REFRESH_ADDR_868080 + gm_ActiveTownIndex * 0x2f4));
-		d2_DrawWordWrappedText(d2_ViewportWidth - 0x70, 0x5d, 0x68, 0x14, d2_ScreenSurface, fr.name, 8);
-	}
-	d2_SelectFont(0x54);
-
-	if (d2_HudTreasuryCitySlot == 0) {
-		if (d2_InteriorBuilding != 0 && *d2_InteriorBuilding == 'G') {
-			si = *(int*) (d2_InteriorBuilding + 0x65);
+			val = gm_QueryEntitySum(*(int*) (g_slot_table + 0x178 + gm_LocalPlayerSlot * 0x21c), si) +
+				  d2_PendingTradeCartCostDelta;
 		}
 		else {
+			val = gm_SumContainerCredits(*(int*) (gm_FindPublicTreasury(d2_HudTreasuryCitySlot) + 0x14)) +
+				  d2_PendingTradeCartCostDelta;
 			si = gm_ActiveTownIndex;
 		}
-		val = gm_QueryEntitySum(*(int*) (REFRESH_ADDR_7F4E18 + gm_LocalPlayerSlot * 0x21c), si) +
-			  d2_PendingTradeCartCostDelta;
-	}
-	else {
-		val = gm_SumContainerCredits(*(int*) (gm_FindPublicTreasury(d2_HudTreasuryCitySlot) + 0x14)) +
-			  d2_PendingTradeCartCostDelta;
-		si = gm_ActiveTownIndex;
-	}
-	if (d2_HudTreasuryLabelId != -1) {
-		if (val != 0) {
-			fr.tmp = gm_AmountToUnits(val, si);
-			io_FormatTextBuffer(fr.text, REFRESH_ADDR_6A2E48, (int) (float) fr.tmp, si);
-			d2_SetLabelText(d2_HudTreasuryLabelId, fr.text);
-		}
-		else {
-			d2_SetLabelText(d2_HudTreasuryLabelId, (char*) *(int*) REFRESH_ADDR_14ACF20);
+		if (d2_HudTreasuryLabelId != -1) {
+			if (val != 0) {
+				tmp = gm_AmountToUnits(val, si);
+				io_FormatTextBuffer(text, (int) "%I~ %w", (int) (float) tmp, si);
+				d2_SetLabelText(d2_HudTreasuryLabelId, text);
+			}
+			else {
+				d2_SetLabelText(d2_HudTreasuryLabelId, txt_TextEntries[0x1f00]);
+			}
 		}
 	}
 
@@ -498,61 +413,51 @@ hidden:
 				*(int*) (g_slot_table + 0x54 + gm_LocalPlayerSlot * 0x21c),
 				d2_HudTopBarWindowId
 			);
-			((D2_CONTROL_TL*) d2_Controls)[d2_HudFamilyTreeButtonId].flags_1d0 = three;
+			((D2_CONTROL_TL*) d2_Controls)[d2_HudFamilyTreeButtonId].flags_1d0 = 3;
 			((D2_CONTROL_TL*) d2_Controls)[d2_HudFamilyTreeButtonId].value_05c = 1;
 		}
 	}
 	if (d2_ActionPopupSelectedIndex < 0) {
 		return;
 	}
-	if (d2_ActionPopupCount > three) {
+	if (d2_ActionPopupCount > 3) {
 		d2_SetSlotVisibility(d2_EventBarToggleButtonId, 1);
-		val = d2_EventBarExpanded;
 	}
 	else {
 		d2_SetSlotVisibility(d2_EventBarToggleButtonId, 0);
-		val = 0;
-		d2_EventBarExpanded = val;
+		d2_EventBarExpanded = 0;
 	}
 	if (d2_DialogButtonAction != -1 && d2_CurrentElementId == d2_EventBarToggleButtonId) {
-		val = (val == 0);
-		d2_EventBarExpanded = val;
+		d2_EventBarExpanded = (d2_EventBarExpanded == 0);
 	}
-	if (d2_EventBarLastCount == d2_ActionPopupCount &&
-		(d2_DialogButtonAction == -1 || d2_CurrentElementId != d2_EventBarToggleButtonId)) {
-		goto stored;
+	if (d2_EventBarLastCount != d2_ActionPopupCount ||
+		(d2_DialogButtonAction != -1 && d2_CurrentElementId == d2_EventBarToggleButtonId)) {
+		if (d2_EventBarExpanded) {
+			d2_SetForm(d2_ActionPopupFormId, 0);
+			w = (int*) &d2_Windows[d2_CurrentWindowId];
+			d2_PositionControl(d2_ViewportWidth - d2_ActionPopupCount * 0x20 - 0x1d, w[2], w[0x9f]);
+			d2_PositionControl(
+				d2_ViewportWidth - d2_ActionPopupCount * 0x20 - 0x4d,
+				d2_ScreenHeight - 0x21,
+				d2_EventBarToggleButtonId
+			);
+		}
+		else {
+			d2_SetForm(d2_ActionPopupFormId, 0);
+			w = (int*) &d2_Windows[d2_CurrentWindowId];
+			d2_PositionControl(d2_ViewportWidth - 0x7d, w[2], w[0x9f]);
+			d2_PositionControl(d2_ViewportWidth - 0xad, d2_ScreenHeight - 0x21, d2_EventBarToggleButtonId);
+		}
+		d2_EventBarLastCount = d2_ActionPopupCount;
 	}
-	if (val) {
-		d2_SetForm(d2_ActionPopupFormId, 0);
-		d2_PositionControl(
-			d2_ViewportWidth - d2_ActionPopupCount * 0x20 - 0x1d,
-			*(int*) (0x1015f48 + d2_CurrentWindowId * 0x3cc),
-			*(int*) (REFRESH_ADDR_10161BC + d2_CurrentWindowId * 0x3cc)
-		);
-		d2_PositionControl(
-			d2_ViewportWidth - d2_ActionPopupCount * 0x20 - 0x4d,
-			d2_ScreenHeight - 0x21,
-			d2_EventBarToggleButtonId
-		);
-	}
-	else {
-		d2_SetForm(d2_ActionPopupFormId, 0);
-		d2_PositionControl(
-			d2_ViewportWidth - 0x7d,
-			*(int*) (0x1015f48 + d2_CurrentWindowId * 0x3cc),
-			*(int*) (REFRESH_ADDR_10161BC + d2_CurrentWindowId * 0x3cc)
-		);
-		d2_PositionControl(d2_ViewportWidth - 0xad, d2_ScreenHeight - 0x21, d2_EventBarToggleButtonId);
-	}
-stored:
-	d2_EventBarLastCount = d2_ActionPopupCount;
 	if (d2_EventBarExpanded) {
 		d2_SetClipRect(0, 0, d2_ViewportWidth - 0x8c, d2_ScreenHeight);
+		res = d2_GetResourceData(d2_HudThemeResourceId + 3);
 		d2_DrawSpriteFromSet(
 			d2_ViewportWidth - d2_ActionPopupCount * 0x20 - 0x37,
 			d2_ScreenHeight - 0x37,
 			d2_ScreenSurface,
-			d2_GetResourceData(d2_HudThemeResourceId + 3),
+			res,
 			0
 		);
 		d2_SetClipRect(0, 0, d2_ViewportWidth, d2_ScreenHeight);

@@ -42,19 +42,17 @@ int d2_RunCourtshipDialog(int entity, int* request)
 	int base;
 	int q;
 	int d;
-	int lv[6];
+	int kind[3];
+	int lv[3];
 	int ids[9];
-	char buf[0xf8];
+	char* s;
 	char buf2[0x200];
 	char buf3[0x200];
 	char n;
 	char* e;
 	ENTITY_SLOT* p;
-	char* s;
 	int i;
 	int v;
-	register int t0;
-	register int t1;
 
 	mode = 1;
 	base = 0;
@@ -82,19 +80,19 @@ int d2_RunCourtshipDialog(int entity, int* request)
 		if (p == 0 || p->health.c == 0) {
 			return 0x20;
 		}
-		q = p->entity_id.s32;
-		memset(buf, 0, 0xf8);
-		*(int*) (buf + 0x28) = *(int*) &gm_GameTime;
-		((HE_MESSAGE_HEADER*) buf)->f_8.s32 = *(int*) (entity + 4);
-		((HE_MESSAGE_HEADER*) buf)->f_c.s32 = *(int*) (entity + 4);
-		*(int*) (buf + 0x2c) = *(int*) ((char*) &gm_GameTime + 4);
-		*(unsigned short*) (buf + 0x34) = *(unsigned short*) ((char*) &gm_GameTime + 0xc);
-		*(int*) (buf + 0x30) = *(int*) ((char*) &gm_GameTime + 8);
-		*(int*) (buf + 0x58) = *(int*) (entity + 4);
-		buf[0x04] = 0x41;
-		buf[0x36] = 2;
-		*(int*) (buf + 0x5c) = p->entity_id.s32;
-		cm_SendCopyEntityData(buf);
+		{
+			char buf[0xf8];
+
+			memset(buf, 0, 0xf8);
+			buf[0x04] = 0x41;
+			((HE_MESSAGE_HEADER*) buf)->f_8.s32 = *(int*) (entity + 4);
+			((HE_MESSAGE_HEADER*) buf)->f_c.s32 = ((HE_MESSAGE_HEADER*) buf)->f_8.s32;
+			buf[0x36] = 2;
+			*(pos14_7f4c00*) (buf + 0x28) = gm_GameTime;
+			*(int*) (buf + 0x5c) = p->entity_id.s32;
+			*(int*) (buf + 0x58) = ((HE_MESSAGE_HEADER*) buf)->f_8.s32;
+			cm_SendCopyEntityData(buf);
+		}
 		return 0x10;
 	}
 	if (mode == 1) {
@@ -107,12 +105,13 @@ int d2_RunCourtshipDialog(int entity, int* request)
 	io_AppendText((char*) (0x1cf3));
 	if (mode == 2) {
 		p = (ENTITY_SLOT*) gm_LookupEntityRecordById(id);
-		d = *(e + 0xb9);
-		d -= *(e + 0xb8);
-		d = d < 0 ? 0 : d;
-		q = *(unsigned short*) entity;
-		v = p->entity_index.u16;
-		io_AppendText((char*) (0x1ce7), q, v, d, 0x5d);
+		io_AppendText(
+			(char*) (0x1ce7),
+			*(unsigned short*) entity,
+			p->entity_index.u16,
+			0 > e[0xb9] - e[0xb8] ? 0 : e[0xb9] - e[0xb8],
+			0x5d
+		);
 	}
 	else if (mode == 3) {
 		p = (ENTITY_SLOT*) gm_LookupEntityRecordById(id);
@@ -121,24 +120,20 @@ int d2_RunCourtshipDialog(int entity, int* request)
 	}
 	else if (mode == 4) {
 		p = (ENTITY_SLOT*) gm_LookupEntityRecordById(id);
-		lv[0] = ((HE_ACTION_RECORD*) e)->f_c0;
-		lv[2] = ((HE_ACTION_RECORD*) e)->f_c8.s32;
-		lv[1] = ((HE_ACTION_RECORD*) e)->f_c4.s32;
-		t0 = lv[0];
-		s = e + 0xbc;
 		base = p->is_active.u8;
-		t1 = lv[1];
+		s = e + 0xbc;
+		lv[0] = ((HE_ACTION_RECORD*) e)->f_c0;
+		lv[1] = ((HE_ACTION_RECORD*) e)->f_c4.s32;
+		lv[2] = ((HE_ACTION_RECORD*) e)->f_c8.s32;
 		for (i = 0; i < 0xc; i += 4) {
 			d = *(unsigned char*) s;
-			*(int*) ((char*) &lv[3] + i) = d;
+			*(int*) ((char*) kind + i) = d;
 			s++;
 		}
-		d = *(e + 0xb9);
-		d -= *(e + 0xb8);
-		io_AppendText((char*) (0x1cf4), p->entity_index.u16, 0x5d, d, 0x5d);
-		ids[0] = d2_GetWindowListItem((char*) h, 1, (char*) io_AppendText((char*) (0x1cf5), lv[3] + 0x1d11, t0));
-		ids[1] = d2_GetWindowListItem((char*) h, 1, (char*) io_AppendText((char*) (0x1cf6), lv[4] + 0x1d11, t1));
-		ids[2] = d2_GetWindowListItem((char*) h, 1, (char*) io_AppendText((char*) (0x1cf7), lv[5] + 0x1d11, lv[2]));
+		io_AppendText((char*) (0x1cf4), p->entity_index.u16, 0x5d, e[0xb9] - e[0xb8], 0x5d);
+		ids[0] = d2_GetWindowListItem((char*) h, 1, (char*) io_AppendText((char*) (0x1cf5), kind[0] + 0x1d11, lv[0]));
+		ids[1] = d2_GetWindowListItem((char*) h, 1, (char*) io_AppendText((char*) (0x1cf6), kind[1] + 0x1d11, lv[1]));
+		ids[2] = d2_GetWindowListItem((char*) h, 1, (char*) io_AppendText((char*) (0x1cf7), kind[2] + 0x1d11, lv[2]));
 		ids[3] = d2_GetWindowListItem((char*) h, 1, (char*) io_AppendText((char*) (0x1cf8)));
 	}
 	d2_DialogButtonAction = -1;
@@ -161,7 +156,7 @@ int d2_RunCourtshipDialog(int entity, int* request)
 					n = 0;
 					p = (ENTITY_SLOT*) gm_LookupEntityRecordById(id);
 					q = lv[i];
-					d = lv[3 + i] - base;
+					d = kind[i] - base;
 					{
 						float f;
 
@@ -172,24 +167,24 @@ int d2_RunCourtshipDialog(int entity, int* request)
 						v = (f * flt_3_0 + flt_0_5);
 					}
 					if (v > 0) {
-						if (v >= 3) {
-							n = 3;
-						}
-						else {
+						if (v < 3) {
 							n = v;
 						}
-						if (v == 1) {
-							v = (gm_RandomMod(5) & 0xffff) + 5;
-						}
-						else if (v == 2) {
-							v = (gm_RandomMod(4) & 0xffff) + 9;
-						}
 						else {
-							v = (gm_RandomMod(3) & 0xffff) + 0xc;
+							n = 3;
 						}
 					}
-					else {
+					if (v <= 0) {
 						v = gm_RandomMod(5) & 0xffff;
+					}
+					else if (v == 1) {
+						v = (gm_RandomMod(5) & 0xffff) + 5;
+					}
+					else if (v == 2) {
+						v = (gm_RandomMod(4) & 0xffff) + 9;
+					}
+					else {
+						v = (gm_RandomMod(3) & 0xffff) + 0xc;
 					}
 					v += 0x1d02;
 					io_FormatTextBuffer(buf2, 0x1cf9, p->entity_index.u16, v);

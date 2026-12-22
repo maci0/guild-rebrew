@@ -1,22 +1,5 @@
 #include <stdio.h>
 #include <string.h>
-extern char d2_ResourceBaseDir[];
-extern char d2_UiCenterScale[];
-extern char* d2_BlackTexture;
-extern char* d2_DirtyRects;
-extern char* d2_RedrawInfo2;
-extern int d2_ButtonPulldownResourceId;
-extern int d2_ExtraSymbolsResourceId;
-extern int d2_Forms[];
-extern int d2_MainHwnd;
-extern int d2_MiscResourceId;
-extern int d2_ResourceCount;
-extern int d2_ScreenHalfHeight;
-extern int d2_ScreenHalfWidth;
-extern int d2_SliderInputResourceId;
-extern int d2_WinBorderPergaResourceId;
-extern signed char d2_ResourceResolutionTier;
-extern void** d2_ZOrderStack;
 
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/d2_gui.h"
@@ -34,15 +17,42 @@ int d2_UnlockSurface(void* surface);
 int d2_SelectFont(int id);
 SCENE_RESOURCE* d3_CreateSceneResource(const char* name, unsigned char flag);
 
-#define OPEN_Z_ORDER (*(void***) 0x6ed964)
-#define OPEN_RESOURCES (*(char**) 0x6ed918)
-#define OPEN_RESOURCE_COUNT (*(int*) 0x6ed91c)
-#define OPEN_RESOURCE_FILE (*(FILE**) 0x6ed988)
-#define OPEN_SHAPE_ROOT ((char*) d2_ResourceBaseDir)
-#define OPEN_SCREEN_WIDTH (*(int*) 0x1463594)
-#define OPEN_SCREEN_HEIGHT (*(int*) 0x1463598)
-#define OPEN_MAIN_SURFACE (*(char**) &d2_ScreenSurface)
-#define OPEN_TEMP_SURFACE (*(char**) 0x6ed92c)
+#include "Develop/Units/d2.v1/gold_window.h"
+extern int d2_MainHwnd;
+extern void** d2_ZOrderStack;
+extern void* g_6ed994;
+extern void* g_6ed998;
+extern void* d2_RedrawInfo2;
+extern void* d2_DirtyRects;
+extern GuiObj d2_Forms[];
+extern int g_5fe720;
+extern int g_14635a4;
+extern FILE* d2_ResourceFile;
+extern char d2_ResourceFilePath[];
+extern char d2_ResourceBaseDir[];
+extern int d2_ResourceCount;
+extern signed char d2_ResourceResolutionTier;
+extern float d2_UiCenterScale;
+extern int d2_ScreenHalfWidth;
+extern int d2_ScreenHalfHeight;
+extern int d3_ScreenWidth;
+extern int d3_ScreenHeight;
+extern int g_631208;
+extern int g_631210;
+extern int g_6ed928;
+extern char* g_6ed92c;
+extern int g_6ed930;
+extern char* d2_BlackTexture;
+extern int d2_WinIconsResourceId;
+extern int d2_SliderInputResourceId;
+extern int d2_ButtonPulldownResourceId;
+extern int d2_WinBorderResourceId;
+extern int d2_WinBorderPergaResourceId;
+extern int d2_MiscResourceId;
+extern int d2_MouseCursorResourceId;
+extern int d2_ExtraSymbolsResourceId;
+extern int d2_HeadlineGoldBigResourceId;
+
 #define OPEN_FONT "_FONT"
 #else
 extern int d2_MainHwnd;
@@ -134,6 +144,7 @@ char* d3_LoadTextureWithDefaultTint(char* name, int force_full_resolution);
 
 extern char str_MOUSE_CURSOR[];
 extern int d2_DirtyMinY;
+/* ADDRESS: GOLD 0x00473c00 */
 /* ADDRESS: GOLDTL 0x004700a0 */
 /* ADDRESS: GOLDDETL 0x004635e0 */
 /* ADDRESS: GOLDDE 0x00473c10 */
@@ -144,151 +155,147 @@ int d2_Open(int windowHandle, int screenWidth, int screenHeight, char* projectNa
 	int descriptor[0x40 / sizeof(int)];
 	int screen_info[0x7c / sizeof(int)];
 	int temporary_info[0x7c / sizeof(int)];
-	char* entry;
 	char* separator;
 	int i;
 	int j;
 	char c;
 
-	*(int*) 0xf8eee0 = 0;
-	OPEN_Z_ORDER = m_alloc(0xc00, "d2:zorder");
+	d2_MainHwnd = 0;
+	d2_ZOrderStack = m_alloc(0xc00, "d2:zorder");
 	d2_Controls = m_alloc(0x8c400, "d2:obj");
 	d2_FileObjTable = m_alloc(0x2a000, "d2:fileobj");
-	*(void**) 0x6ed994 = m_alloc(0x3000, "d2:d2_RedrawInfo0");
-	*(void**) 0x6ed998 = m_alloc(0x3000, "d2:d2_RedrawInfo1");
-	*(void**) 0x6ed99c = m_alloc(0x3000, "d2:d2_RedrawInfo2");
-	*(void**) 0x6ed9a0 = m_alloc(0x3c00, "d2:RedrawInfoVirtual");
-	memset((void*) 0xf8f120, 0, 0x16980);
+	g_6ed994 = m_alloc(0x3000, "d2:d2_RedrawInfo0");
+	g_6ed998 = m_alloc(0x3000, "d2:d2_RedrawInfo1");
+	d2_RedrawInfo2 = m_alloc(0x3000, "d2:d2_RedrawInfo2");
+	d2_DirtyRects = m_alloc(0x3c00, "d2:RedrawInfoVirtual");
+	memset(d2_Windows, 0, 0x16980);
 	*(int*) d2_Controls = 0;
 	*(int*) d2_FileObjTable = 0;
-	OPEN_Z_ORDER[0] = 0;
-	*(int*) 0xfb9068 = 0;
-	*(int*) 0xfb9064 = 0;
-	*(int*) 0xfb9060 = 0;
-	memset(((void*) d2_OverlaySprites), 0, 0x80);
-	d2_DirtyMinY = 0;
+	d2_ZOrderStack[0] = 0;
+	memset(&d2_DirtyMaxX, 0, 0x10);
+	memset(d2_OverlaySprites, 0, 0x80);
 	for (i = 0; i < 0x30; i++) {
-		*(int*) (((int) d2_Forms) + i * 0x2ac) = i;
+		*(int*) &d2_Forms[i] = i;
 	}
 	for (i = 0; i < 0x60; i++) {
-		*(int*) (0xf8f120 + i * 0x3c4) = i;
+		*(int*) &d2_Windows[i] = i;
 	}
 	for (i = 0; i < 0x300; i++) {
 		((D2_CONTROL_GOLD*) d2_Controls)[i].value_000 = i;
 	}
-	*(int*) 0x5fe720 = *(int*) 0x14635a4;
-	if (OPEN_RESOURCE_FILE) {
+	g_5fe720 = g_14635a4;
+	if (d2_ResourceFile) {
 		return 0;
 	}
 	sprintf(path, "%sgfx\\%s", projectName, resourceSubpath);
 	i = 0;
 	do {
 		c = path[i];
-		((char*) 0xfa5f20)[i] = c;
+		d2_ResourceFilePath[i] = c;
 		i++;
 	} while (c);
 	i = 0;
 	do {
 		c = path[i];
-		OPEN_SHAPE_ROOT[i] = c;
+		d2_ResourceBaseDir[i] = c;
 		i++;
 	} while (c);
-	separator = strrchr(OPEN_SHAPE_ROOT, '\\');
+	separator = strrchr(d2_ResourceBaseDir, '\\');
 	if (separator) {
 		separator[1] = 0;
 	}
-	OPEN_RESOURCE_FILE = fopen(path, "rb");
-	if (OPEN_RESOURCE_FILE == 0) {
+	d2_ResourceFile = fopen(path, "rb");
+	if (d2_ResourceFile == 0) {
 		return 0;
 	}
-	fread(&OPEN_RESOURCE_COUNT, 4, 1, OPEN_RESOURCE_FILE);
-	if (OPEN_RESOURCE_COUNT > 0x800) {
-		fclose(OPEN_RESOURCE_FILE);
+	fread(&d2_ResourceCount, 4, 1, d2_ResourceFile);
+	if (d2_ResourceCount > 0x800) {
+		fclose(d2_ResourceFile);
 		ReportMessage("d2_Open:Too many Objects in GFX-File...");
 		return 0;
 	}
-	for (i = 0; i < OPEN_RESOURCE_COUNT; i++) {
-		fread(d2_FileObjTable + i * 0x54, 0x54, 1, OPEN_RESOURCE_FILE);
+	for (i = 0; i < d2_ResourceCount; i++) {
+		fread(d2_FileObjTable + i * 0x54, 0x54, 1, d2_ResourceFile);
 	}
-	((void (*)(int, int)) shp_InitRenderState)(0, 1);
-	fclose(OPEN_RESOURCE_FILE);
-	for (i = 0; i < OPEN_RESOURCE_COUNT; i++) {
-		entry = d2_FileObjTable + i * 0x54;
-		if ((entry[0x44] & 1) && *(int*) (entry + 0x38)) {
-			((int (*)(int, char*)) 0x4688f0)(i, 0);
+	fclose(d2_ResourceFile);
+	shp_InitRenderState(0, 1);
+	for (i = 0; i < d2_ResourceCount; i++) {
+		if ((*(unsigned char*) (d2_FileObjTable + i * 0x54 + 0x44) & 1) &&
+			*(int*) (d2_FileObjTable + i * 0x54 + 0x38)) {
+			d2_Show(i, 0);
 		}
 	}
-	*(float*) d2_UiCenterScale = (float) screenWidth * *(const float*) 0x5ece38;
+	d2_UiCenterScale = (float) screenWidth * 0.00125f;
 	if (screenWidth == 0x320) {
-		*(unsigned char*) &d2_ResourceResolutionTier = 0;
+		d2_ResourceResolutionTier = 0;
 	}
 	else if (screenWidth == 0x400) {
-		*(unsigned char*) &d2_ResourceResolutionTier = 1;
+		d2_ResourceResolutionTier = 1;
 	}
 	else if (screenWidth == 0x480) {
-		*(unsigned char*) &d2_ResourceResolutionTier = 2;
+		d2_ResourceResolutionTier = 2;
 	}
 	d2_MainHwnd = windowHandle;
 	d2_ScreenHeight = screenHeight;
 	d2_ViewportWidth = screenWidth;
 	d2_SetClipRect(0, 0, screenWidth, screenHeight);
 
-	d2_ScreenHalfWidth = OPEN_SCREEN_HEIGHT / 2;
-	d2_ScreenHalfHeight = OPEN_SCREEN_WIDTH / 2;
+	d2_ScreenHalfWidth = d3_ScreenWidth / 2;
+	d2_ScreenHalfHeight = d3_ScreenHeight / 2;
 	memset(descriptor, 0, sizeof(descriptor));
-	descriptor[2] = OPEN_SCREEN_WIDTH;
-	descriptor[1] = OPEN_SCREEN_HEIGHT;
-	OPEN_TEMP_SURFACE = (char*) d2_CreateSurface(descriptor, 0xb);
-	if (OPEN_TEMP_SURFACE == 0) {
+	descriptor[1] = d3_ScreenWidth;
+	descriptor[2] = d3_ScreenHeight;
+	g_6ed92c = (char*) d2_CreateSurface(descriptor, 0xb);
+	if (g_6ed92c == 0) {
 		return 0;
 	}
 	memset(descriptor, 0, sizeof(descriptor));
-	descriptor[2] = 0x100;
 	descriptor[1] = 0x100;
-	*(int*) 0x6ed930 = d2_CreateSurface(descriptor, 3);
-	if (*(int*) 0x6ed930 == 0) {
+	descriptor[2] = 0x100;
+	g_6ed930 = d2_CreateSurface(descriptor, 3);
+	if (g_6ed930 == 0) {
 		return 0;
 	}
 	memset(descriptor, 0, sizeof(descriptor));
-	descriptor[2] = OPEN_SCREEN_WIDTH;
-	descriptor[1] = OPEN_SCREEN_HEIGHT;
-	descriptor[10] = *(int*) 0x631208;
-	OPEN_MAIN_SURFACE = (char*) d2_CreateSurface(descriptor, 4);
-	if (OPEN_MAIN_SURFACE == 0) {
+	descriptor[1] = d3_ScreenWidth;
+	descriptor[2] = d3_ScreenHeight;
+	descriptor[8] = g_631208;
+	d2_ScreenSurface = d2_CreateSurface(descriptor, 4);
+	if (d2_ScreenSurface == 0) {
 		return 0;
 	}
 	memset(descriptor, 0, sizeof(descriptor));
-	descriptor[2] = OPEN_SCREEN_WIDTH;
-	descriptor[1] = OPEN_SCREEN_HEIGHT;
-	descriptor[10] = *(int*) 0x631210;
-	*(int*) 0x6ed928 = d2_CreateSurface(descriptor, 6);
-	if (*(int*) 0x6ed928 == 0) {
+	descriptor[1] = d3_ScreenWidth;
+	descriptor[2] = d3_ScreenHeight;
+	descriptor[8] = g_631210;
+	g_6ed928 = d2_CreateSurface(descriptor, 6);
+	if (g_6ed928 == 0) {
 		return 0;
 	}
-	d2_QuerySurfaceDesc(OPEN_MAIN_SURFACE, screen_info);
-	d2_QuerySurfaceDesc(OPEN_TEMP_SURFACE, temporary_info);
-	if (d2_LockSurface(OPEN_MAIN_SURFACE)) {
-		d2_ClearSurface(OPEN_MAIN_SURFACE);
-		d2_UnlockSurface(OPEN_MAIN_SURFACE);
+	d2_QuerySurfaceDesc((char*) d2_ScreenSurface, screen_info);
+	d2_QuerySurfaceDesc(g_6ed92c, temporary_info);
+	if (d2_LockSurface((char*) d2_ScreenSurface)) {
+		d2_ClearSurface((char*) d2_ScreenSurface);
+		d2_UnlockSurface((void*) d2_ScreenSurface);
 	}
 	d2_SelectFont(d2_FindResourceByName(OPEN_FONT));
-	*(SCENE_RESOURCE**) 0x6ed960 = d3_CreateSceneResource("BLACK", 0);
-	if (*(SCENE_RESOURCE**) 0x6ed960 == 0) {
+	d2_BlackTexture = (char*) d3_CreateSceneResource("BLACK", 0);
+	if (d2_BlackTexture == 0) {
 		ReportMessage("d2_Open: Could not init transparency...");
 	}
-	*(int*) 0x5fe734 = d2_FindResourceByName("_WIN_ICONS");
+	d2_WinIconsResourceId = d2_FindResourceByName("_WIN_ICONS");
 	d2_SliderInputResourceId = d2_FindResourceByName("_SLIDER_INPUT");
 	d2_DefaultFontId = d2_FindResourceByName(OPEN_FONT);
 	d2_ButtonPulldownResourceId = d2_FindResourceByName("_BUTTON_PULLDOWN");
-	*(int*) 0x5fe744 = d2_FindResourceByName("_WIN_BORDER");
+	d2_WinBorderResourceId = d2_FindResourceByName("_WIN_BORDER");
 	d2_WinBorderPergaResourceId = d2_FindResourceByName("_WIN_BORDER_PERGA");
 	d2_MiscResourceId = d2_FindResourceByName("_MISC");
-	*(int*) 0x5fe750 = d2_FindResourceByName(((const char*) str_MOUSE_CURSOR));
-	*(int*) 0x5fe754 = d2_FindResourceByName("_EXTRA_SYMBOLS");
-	j = *(int*) 0x5fe754;
-	*(int*) 0x5fe758 = d2_FindResourceByName("_TEXT_CURSOR");
-	if (*(int*) 0x5fe758 == -1) {
-		*(int*) 0x5fe758 = j + 8;
+	d2_MouseCursorResourceId = d2_FindResourceByName(((const char*) str_MOUSE_CURSOR));
+	j = d2_FindResourceByName("_EXTRA_SYMBOLS");
+	d2_ExtraSymbolsResourceId = j;
+	d2_HeadlineGoldBigResourceId = d2_FindResourceByName("_TEXT_CURSOR");
+	if (d2_HeadlineGoldBigResourceId == -1) {
+		d2_HeadlineGoldBigResourceId = j + 8;
 	}
 	return 1;
 #else

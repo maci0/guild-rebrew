@@ -39,7 +39,7 @@ extern int d2_ComboCycleIndex;
 extern int d2_EditCursorPosX;
 extern int d2_EditCursorPosY;
 extern int d2_TextCaretElementId;
-extern int g_5febac;
+extern int d2_TextCursorOffsetY;
 extern int d2_HeadlineGoldBigResourceId;
 
 Pair CountDisplayCounters(void);
@@ -96,11 +96,14 @@ void d2_SelectControl(int slot)
 		d2_EditCursorPosX = d2_MeasureTextWidth(cur->text, cur->font) + tp_d2_SelectedControl->x;
 		d2_EditCursorPosY = tp_d2_SelectedControl->y;
 		if (d2_TextCaretElementId == -1) {
-			d2_TextCaretElementId =
-				d2_CreateElement(d2_EditCursorPosX, d2_EditCursorPosY - g_5febac, d2_HeadlineGoldBigResourceId);
+			d2_TextCaretElementId = d2_CreateElement(
+				d2_EditCursorPosX,
+				d2_EditCursorPosY - d2_TextCursorOffsetY,
+				d2_HeadlineGoldBigResourceId
+			);
 			return;
 		}
-		d2_PositionControl(d2_EditCursorPosX, d2_EditCursorPosY - g_5febac, d2_TextCaretElementId);
+		d2_PositionControl(d2_EditCursorPosX, d2_EditCursorPosY - d2_TextCursorOffsetY, d2_TextCaretElementId);
 		return;
 	}
 	if (d2_TextCaretElementId != -1) {
@@ -163,11 +166,12 @@ extern int d2_EditCursorPosX;
 extern int d2_EditCursorPosY;
 extern int d2_TextCaretElementId;
 extern int d2_HeadlineGoldBigResourceId;
+extern int d2_TextCursorOffsetY;
 #define SELECT_CHILD_INDEX d2_ComboCycleIndex
 #define SELECT_TEXT_X d2_EditCursorPosX
 #define SELECT_TEXT_Y d2_EditCursorPosY
 #define SELECT_CURSOR_SLOT d2_TextCaretElementId
-#define SELECT_CURSOR_OFFSET (*(int*) 0x5febac)
+#define SELECT_CURSOR_OFFSET d2_TextCursorOffsetY
 #define SELECT_CURSOR_IMAGE d2_HeadlineGoldBigResourceId
 #define SELECT_MEASURE d2_MeasureTextWidth
 #define SELECT_DESTROY d2_DestroyElement

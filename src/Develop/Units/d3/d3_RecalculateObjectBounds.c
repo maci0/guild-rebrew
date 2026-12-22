@@ -131,8 +131,9 @@ void d3_RecalculateObjectBounds(D3_MESH* object)
 #else
 /* ADDRESS: GOLDTL 0x0044a390 */
 /* ADDRESS: GOLDDETL 0x00440970 */
-void d3_RecalculateObjectBounds(MeshBox* m)
+void d3_RecalculateObjectBounds(void* mArg)
 {
+	MeshBox* m = (MeshBox*) mArg;
 	Vert* v;
 	int i;
 	int n;
@@ -149,21 +150,17 @@ void d3_RecalculateObjectBounds(MeshBox* m)
 
 	n = m->vert_count;
 	r = 0.0f;
-	if (n > 0) {
-		v = m->verts;
-		for (i = n; i > 0; i--) {
-			d = v->pz * v->pz + v->px * v->px + v->py * v->py;
-			if (d > r) {
-				r = d;
-			}
-			v++;
+	for (i = 0; i < n; i++) {
+		v = &m->verts[i];
+		d = v->px * v->px + v->py * v->py + v->pz * v->pz;
+		if (d > r) {
+			r = d;
 		}
 	}
 	m->center_x = 0.0f;
 	m->center_y = 0.0f;
 	m->center_z = 0.0f;
-	m->diagonal = sqrt(d); /* Native reloads the last squared distance. */
-	m->radius = sqrt(d);
+	m->radius = m->diagonal = sqrt(d); /* Native reloads the last squared distance. */
 	if (0 < n) {
 		max_v[0] = -1e10f;
 		max_v[1] = -1e10f;
@@ -177,18 +174,18 @@ void d3_RecalculateObjectBounds(MeshBox* m)
 				min_v[0] = v->px;
 			}
 			if (!(v->py > min_v[1])) {
-				min_v[1] = v->py;
+				min_v[1] = (i, v->py);
 			}
 			if (!(v->pz > min_v[2])) {
-				min_v[2] = v->pz;
+				min_v[2] = (i, v->pz);
 			}
 			if (!(max_v[0] > v->px)) {
 				max_v[0] = v->px;
 			}
 			if (!(v->py < max_v[1])) {
-				max_v[1] = v->py;
+				max_v[1] = (i, v->py);
 			}
-			if (!(max_v[2] > v->pz)) {
+			if (!(max_v[2] > (i, v->pz))) {
 				max_v[2] = v->pz;
 			}
 			v++;
@@ -220,20 +217,20 @@ void d3_RecalculateObjectBounds(MeshBox* m)
 		max_v[0] -= min_v[0];
 		max_v[1] -= min_v[1];
 		max_v[2] -= min_v[2];
-		m->diagonal = sqrt(max_v[0] * max_v[0] + max_v[1] * max_v[1] + max_v[2] * max_v[2]);
-		cx = 0.0f;
-		cy = 0.0f;
-		cz = 0.0f;
+		m->diagonal = max_v[2] = sqrt(max_v[2] * max_v[2] + max_v[1] * max_v[1] + max_v[0] * max_v[0]);
+		min_v[0] = 0.0f;
+		min_v[1] = 0.0f;
+		min_v[2] = 0.0f;
 		v = &m->verts[m->vert_count];
 		for (i = 8; i > 0; i--) {
-			cx += v->px;
-			cy += v->py;
-			cz += v->pz;
+			min_v[0] += v->px;
+			min_v[1] += v->py;
+			min_v[2] += v->pz;
 			v++;
 		}
-		m->center_x = cx * 0.125f;
-		m->center_y = cy * 0.125f;
-		m->center_z = cz * 0.125f;
+		m->center_x = min_v[0] * 0.125f;
+		m->center_y = min_v[1] * 0.125f;
+		m->center_z = min_v[2] * 0.125f;
 	}
 	r = 0.0f;
 	n = m->vert_count;

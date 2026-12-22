@@ -37,6 +37,7 @@ int d3_CreateTexture(char*, unsigned int, int, int, Col, int, int, char);
 #endif
 #include "d3_shadow_textures.h"
 extern int d3_BindShadowMapTexture(D3_SHADOW_TEX_CACHE_SLOT* s, int a, char b, unsigned int key, unsigned int stamp);
+extern int d3_BindShadowMapTexture(D3_SHADOW_TEX_CACHE_SLOT* s, int a, char b, unsigned int key, unsigned int stamp);
 extern unsigned int d3s_ShadowCacheCapacity;
 extern unsigned int d3s_ShadowCacheSlotSize;
 
@@ -51,6 +52,9 @@ extern int g_fb9220;
 extern void* g_fb9258;
 extern int g_fb925c;
 extern int g_fb9260;
+extern void* g_633448;
+extern char g_fb91f0;
+extern int g_fb9240;
 /* ADDRESS: GOLD 0x0045abb0 */
 /* ADDRESS: GOLDTL 0x00456590 */
 /* ADDRESS: GOLDDETL 0x0044bd50 */
@@ -581,191 +585,229 @@ char d3_BuildShadowGridMesh(
 	return 1;
 }
 
+/* ADDRESS: GOLD 0x0045b8c0 */
 /* ADDRESS: GOLDDE 0x0045b8d0 */
 char d3_SubmitShadowDecal(int* decal, void* lodMap)
 {
-	int drawData;
+	typedef struct ShadowDecalPos {
+		float x;
+		float y;
+		float z;
+		float pad0c[3];
+	} ShadowDecalPos;
+	typedef struct ShadowDecalVert {
+		char pad00[0x40];
+		unsigned int color0;
+		unsigned int color1;
+		ShadowDecalPos* pos;
+		int pad4c;
+	} ShadowDecalVert;
+	typedef struct ShadowDecalFace {
+		ShadowDecalVert* v[3];
+		int pad0c;
+		int* param;
+		int tex;
+		int pad18[4];
+	} ShadowDecalFace;
+	typedef struct ShadowDecalMesh {
+		ShadowDecalVert* verts;
+		ShadowDecalFace* faces;
+		unsigned int vertCount;
+		unsigned int faceCount;
+	} ShadowDecalMesh;
+	typedef struct ShadowDecalUv {
+		float u;
+		float du;
+		float v;
+		float dv;
+	} ShadowDecalUv;
+	typedef struct ShadowDecal {
+		int tex;
+		char* light;
+		int pad08;
+		unsigned char* heights;
+		int gridSize;
+		int pad14[5];
+		float step[4];
+		float origin[4];
+		float quadX0;
+		float quadX1;
+		float quadZ1;
+		float quadZ0;
+		float quadY;
+		int gridX0;
+		int gridX1;
+		int gridZ0;
+		int gridZ1;
+		int pad6c[4];
+		char flat;
+	} ShadowDecal;
+	ShadowDecal* s;
+	ShadowDecalMesh* mesh;
+	ShadowDecalVert* vert;
+	ShadowDecalFace* face;
+	ShadowDecalPos* pos;
+	char* light;
 	int tex;
-	float* mat;
-	unsigned int color;
-	float fx, fy, fz;
+	unsigned char c[4];
 	char ok;
-	int gridW, x0, x1, y0, y1, dx, dy;
-	int bounds[4];
-	float uv[4];
-	unsigned int cells, maxVerts, needVerts, curFaces;
-	int dy2;
-	int* face;
-	int vertBase;
-	int vertCur;
-	float* pos;
-	int vertUsed;
+	unsigned char* heights;
+	int gridSize;
+	int x0;
+	int x1;
+	int z0;
+	int z1;
+	float u0;
+	float du;
+	float v0;
+	float dv;
+	int w;
+	int h;
+	float f;
+	unsigned int vertNeed;
+	unsigned int vertMax;
+	int lod;
+	int rect[4];
+	ShadowDecalUv uv;
 
+	s = (ShadowDecal*) decal;
 	ok = 0;
-	drawData = *(int*) (*(int*) 0x633448 + 0x1ec) + 0xf4;
-	mat = (float*) decal[1];
-	tex = decal[0];
-	((unsigned char*) &color)[0] = (unsigned char) (int) mat[0x5c / 4];
-	((unsigned char*) &color)[1] = (unsigned char) (int) mat[0x60 / 4];
-	((unsigned char*) &color)[2] = (unsigned char) (int) mat[0x64 / 4];
-	((unsigned char*) &color)[3] = (unsigned char) (int) (mat[0x94 / 4] * 0.5f);
-	if (*(unsigned char*) 0xfb91f0 != 0 && decal[3] != 0 && decal[4] != 0 && *(char*) &decal[0x1f] == 0) {
-		gridW = decal[4];
-		x0 = decal[0x17];
-		if (x0 >= gridW) {
-			goto fail_zero;
-		}
-		x1 = decal[0x18];
-		if (x1 < 0) {
-			goto fail_zero;
-		}
-		y0 = decal[0x19];
-		if (y0 >= gridW) {
-			goto fail_zero;
-		}
-		y1 = decal[0x1a];
-		if (y1 < 0) {
-			goto fail_zero;
-		}
-		if (x1 - x0 <= 0) {
-			goto fail_zero;
-		}
-		if (y1 - y0 <= 0) {
-			goto fail_zero;
-		}
-		uv[0] = 0.0f;
-		uv[1] = (1.0f / (float) (x1 - x0));
-		uv[2] = 0.0f;
-		uv[3] = (1.0f / (float) (y1 - y0));
-		bounds[0] = x0;
-		bounds[1] = x1;
-		bounds[2] = y0;
-		bounds[3] = y1;
-		if (x0 < 0) {
-			uv[0] = ((float) (-x0) / (float) (x1 - x0));
-			x0 = 0;
-		}
-		if (x1 >= gridW) {
-			x1 = gridW - 1;
-		}
-		if (y0 <= -1) {
-			uv[2] = ((float) (-y0) / (float) (y1 - y0));
-			y0 = 0;
-		}
-		if (y1 >= gridW) {
-			y1 = gridW - 1;
-		}
-		dx = x1 - x0;
-		dy = y1 - y0;
-		cells = *(unsigned int*) 0x633dc4;
-		dy2 = dy + dy;
-		if ((unsigned int) (dy2 * dx + *(int*) (drawData + 0xc)) >= cells + cells) {
-			goto fail_ok;
-		}
-		needVerts = ((dy + 1) * (dx + 1));
-		maxVerts = (cells >> 4) * 25;
-		if ((unsigned int) (*(int*) (drawData + 8)) + needVerts >= maxVerts) {
-			goto fail_ok;
-		}
-		bounds[2] = y0;
-		bounds[0] = x0;
-		bounds[1] = x1;
-		bounds[3] = y1;
-		uv[0] = uv[0];
-		uv[1] = uv[1];
-		uv[2] = uv[2];
-		uv[3] = uv[3];
-		if (lodMap != 0) {
-			unsigned int lodVerts;
-			lodVerts = (dx / ((int*) lodMap)[1] + 1) * dy;
-			lodVerts += (dy / ((int*) lodMap)[1] + 1) * dx;
-			lodVerts += needVerts;
-			lodVerts = *(int*) (drawData + 8) + lodVerts;
-			if (lodVerts < maxVerts) {
-				return d3_BuildShadowLodMesh(lodMap, bounds, uv, (int*) drawData, tex, color);
+	mesh = (ShadowDecalMesh*) (*(char**) ((char*) g_633448 + 0x1ec) + 0xf4);
+	light = s->light;
+	tex = s->tex;
+	c[2] = (unsigned char) (int) *(float*) (light + 0x5c);
+	c[1] = (unsigned char) (int) *(float*) (light + 0x60);
+	c[0] = (unsigned char) (int) *(float*) (light + 0x64);
+	c[3] = (unsigned char) (int) (*(float*) (light + 0x94) * 0.5f);
+
+	if (g_fb91f0 != 0 && (heights = s->heights) != 0 && (gridSize = s->gridSize) != 0 && s->flat == 0) {
+		if (s->gridX0 < gridSize && s->gridX1 >= 0 && s->gridZ0 < gridSize && s->gridZ1 >= 0 &&
+			s->gridX1 - s->gridX0 > 0 && s->gridZ1 - s->gridZ0 > 0) {
+			x0 = s->gridX0;
+			x1 = s->gridX1;
+			z0 = s->gridZ0;
+			z1 = s->gridZ1;
+			u0 = 0.0f;
+			v0 = 0.0f;
+			du = 1.0f / (float) (x1 - x0);
+			dv = 1.0f / (float) (z1 - z0);
+			if (x0 < 0) {
+				u0 = (float) (0 - x0) / (float) (x1 - x0);
+				x0 = 0;
 			}
-			goto fail_ok;
+			if (x1 >= gridSize) {
+				x1 = gridSize - 1;
+			}
+			if (z0 < 0) {
+				v0 = (float) (0 - z0) / (float) (z1 - z0);
+				z0 = 0;
+			}
+			if (z1 >= gridSize) {
+				z1 = gridSize - 1;
+			}
+			w = x1 - x0;
+			h = z1 - z0;
+			if (mesh->faceCount + (h << 1) * w < (unsigned int) g_633dc4 * 2) {
+				vertNeed = (h + 1) * (w + 1);
+				vertMax = ((unsigned int) g_633dc4 >> 4) * 25;
+				if (mesh->vertCount + vertNeed < vertMax) {
+					uv.u = u0;
+					uv.du = du;
+					uv.v = v0;
+					uv.dv = dv;
+					rect[0] = x0;
+					rect[1] = x1;
+					rect[2] = z0;
+					rect[3] = z1;
+					if (lodMap != 0) {
+						lod = ((int*) lodMap)[1];
+						if (mesh->vertCount + (w / lod + 1) * h + (h / lod + 1) * w + vertNeed < vertMax) {
+							ok =
+								d3_BuildShadowLodMesh(lodMap, rect, (float*) &uv, (int*) mesh, tex, *(unsigned int*) c);
+						}
+					}
+					else {
+						ok = d3_BuildShadowGridMesh(
+							rect,
+							gridSize,
+							heights,
+							s->origin,
+							s->step,
+							(float*) &uv,
+							(int*) mesh,
+							tex,
+							*(unsigned int*) c
+						);
+					}
+				}
+			}
+			return ok;
 		}
-		return d3_BuildShadowGridMesh(
-			bounds,
-			gridW,
-			(unsigned char*) decal[3],
-			(float*) &decal[0xe],
-			(float*) &decal[10],
-			uv,
-			(int*) drawData,
-			tex,
-			color
-		);
+		return 0;
 	}
-	else {
-		curFaces = *(unsigned int*) (drawData + 0xc);
-		if (curFaces < *(unsigned int*) 0x633dc4 + *(unsigned int*) 0x633dc4 - 2) {
-			tex = decal[0];
-			face = (int*) (*(int*) (drawData + 4) + curFaces * 0x28);
-			vertUsed = *(int*) (drawData + 8);
-			vertBase = *(int*) drawData + vertUsed * 0x50;
-			pos = (float*) (*(int*) 0xfb9258 + *(int*) 0xfb9220 * 0x18);
-			face[0] = vertBase;
-			face[4] = (int) &d3_RasterHeightParam;
-			face[2] = vertBase + 0xa0;
-			vertCur = vertBase + 0x50;
-			face[1] = vertCur;
-			face[5] = tex;
-			face += 10;
-			face[1] = vertBase + 0xf0;
-			face[2] = vertBase + 0xa0;
-			face[0] = vertCur;
-			face[4] = 0xfb9240;
-			face[5] = tex;
-			*(int*) (drawData + 0xc) += 2;
-			*(float**) (vertBase + 0x48) = pos;
-			fx = ((float*) decal)[0x12];
-			pos[0] = fx;
-			fy = ((float*) decal)[0x16];
-			pos += 6;
-			pos[-5] = fy;
-			fz = ((float*) decal)[0x15];
-			pos[-4] = fz;
-			*(unsigned int*) (vertBase + 0x40) = color;
-			*(unsigned int*) (vertBase + 0x44) = color;
-			*(float**) (vertCur + 0x48) = pos;
-			fx = ((float*) decal)[0x13];
-			pos[0] = fx;
-			fy = ((float*) decal)[0x16];
-			pos[1] = fy;
-			fz = ((float*) decal)[0x15];
-			pos[2] = fz;
-			*(unsigned int*) (vertCur + 0x40) = color;
-			*(unsigned int*) (vertCur + 0x44) = color;
-			pos += 6;
-			*(float**) (vertCur + 0x98) = pos;
-			vertCur += 0xa0;
-			fx = ((float*) decal)[0x12];
-			pos[0] = fx;
-			fy = ((float*) decal)[0x16];
-			pos[1] = fy;
-			fz = ((float*) decal)[0x14];
-			pos[2] = fz;
-			pos += 6;
-			*(float**) (vertCur + 0x48) = pos;
-			fx = ((float*) decal)[0x13];
-			pos[0] = fx;
-			fy = ((float*) decal)[0x16];
-			pos[1] = fy;
-			fz = ((float*) decal)[0x14];
-			pos[2] = fz;
-			*(unsigned int*) (vertCur + 0x40) = color;
-			*(unsigned int*) (vertCur + 0x44) = color;
-			ok = 1;
-			*(int*) (drawData + 8) += 4;
-			*(int*) 0xfb9220 += 4;
-		}
+	else if (mesh->faceCount < (unsigned int) g_633dc4 * 2 - 2) {
+		face = &mesh->faces[mesh->faceCount];
+		vert = &mesh->verts[mesh->vertCount];
+		pos = &((ShadowDecalPos*) g_fb9258)[g_fb9220];
+		face->v[0] = vert;
+		face->v[1] = vert + 1;
+		face->v[2] = vert + 2;
+		face->param = &d3_RasterHeightParam;
+		face->tex = tex;
+		face++;
+		face->v[0] = vert + 1;
+		face->v[1] = vert + 3;
+		face->v[2] = vert + 2;
+		face->param = &g_fb9240;
+		face->tex = tex;
+		mesh->faceCount += 2;
+
+		vert->pos = pos;
+		f = s->quadX0;
+		pos->x = f;
+		f = s->quadY;
+		pos->y = f;
+		f = s->quadZ0;
+		pos->z = f;
+		vert->color0 = *(unsigned int*) c;
+		vert->color1 = *(unsigned int*) c;
+		pos++;
+		vert++;
+		vert->pos = pos;
+		f = s->quadX1;
+		pos->x = f;
+		f = s->quadY;
+		pos->y = f;
+		f = s->quadZ0;
+		pos->z = f;
+		vert->color0 = *(unsigned int*) c;
+		vert->color1 = *(unsigned int*) c;
+		pos++;
+		vert++;
+		vert->pos = pos;
+		f = s->quadX0;
+		pos->x = f;
+		f = s->quadY;
+		pos->y = f;
+		f = s->quadZ1;
+		pos->z = f;
+		vert->color0 = *(unsigned int*) c;
+		vert->color1 = *(unsigned int*) c;
+		pos++;
+		vert++;
+		vert->pos = pos;
+		f = s->quadX1;
+		pos->x = f;
+		f = s->quadY;
+		pos->y = f;
+		f = s->quadZ1;
+		pos->z = f;
+		vert->color0 = *(unsigned int*) c;
+		vert->color1 = *(unsigned int*) c;
+		ok = 1;
+		mesh->vertCount += 4;
+		g_fb9220 += 4;
 	}
-	return ok;
-fail_zero:
-	return 0;
-fail_ok:
 	return ok;
 }
 #endif

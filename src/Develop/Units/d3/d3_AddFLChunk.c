@@ -15,7 +15,7 @@ void d3_ComputeBoundsAndBox(char*);
 int vfs_ReadData(char*, int, int, char*);
 unsigned int vfs_fwrite(void*, int, int, char*);
 int vfs_fseek(char*, int, int);
-int vfs_ftell(char*);
+long vfs_TellStream(char*);
 void vfs_WriteByte(void*, unsigned char);
 void vfs_WriteCString(void*, void*);
 void vfs_WriteInt32(void*, int);
@@ -100,6 +100,14 @@ typedef struct FL_OBJ {
 	char pad1ec[0xb8];
 } FL_OBJ;
 
+/* SIZE 0x10 */
+typedef struct FL_VEC {
+	float x;
+	float y;
+	float z;
+	float w;
+} FL_VEC;
+
 /* Attested by its allocator tags ("d3_io_fl:AddFLChunk"), which also name the
  * chunk sections: obj, poi, pol, TempMat[ReOrder], RemoveDoubleMaterials.
  * Reads a fast chunk, merges duplicate points when asked, rotates the point
@@ -112,55 +120,47 @@ typedef struct FL_OBJ {
 void d3_AddFLChunk(char* name, char flag)
 {
 	FL_INFO info;
-	char pfad[0x110];
+	char pfad[0x100];
 	FL_OBJ* obj;
 	void* stream;
-	unsigned char* marker;
+	char* marker;
 	FL_MAT* tmpmat;
-	FL_MAT* mat;
-	FL_POL* pol;
 	int i;
 	int j;
 	int k;
 	int n;
 	int material;
-	int dstoff;
 	int len;
 	char* buf;
-	float sina;
 	float cosa;
-	float sinb;
+	float sina;
 	float cosb;
-	float vx;
-	float vy;
-	float vz;
+	float sinb;
 	float x1;
 	float z1;
-	float tmp[3];
-	void* block_dst;
-	void* block_src;
-	int block_count;
 
 	strcpy(pfad, name);
-	block_dst = &info;
-	block_count = sizeof(info);
-#ifdef NOASM
 	{
-		char* fill_dst_ = (char*) (block_dst);
-		int fill_len_ = (int) (block_count);
+		int block_count = sizeof(info);
+		void* block_dst = &info;
 
-		while (fill_len_-- > 0) {
-			*fill_dst_++ = 0;
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) (block_dst);
+			int fill_len_ = (int) (block_count);
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
 		}
-	}
 #else
-	/* Block fill: zero (or, for the value variant, fill with the low byte of
+		/* Block fill: zero (or, for the value variant, fill with the low byte of
 	 * eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
 	 * dwords, then the tail. Inputs: edi destination, ebx byte count. Clobbers
 	 * eax, ebx, ecx and edi; the compiler saves the ebx and edi it sees used.
 	 * Asm because the original likely used an inline asm fill macro, and no
 	 * MSVC 6 memset spelling emits this sequence (docs/handwritten-asm.md). */
-	/* clang-format off */
+		/* clang-format off */
 	__asm {
         mov edi, block_dst    ; edi = destination
         mov ebx, block_count  ; ebx = byte count
@@ -180,97 +180,95 @@ void d3_AddFLChunk(char* name, char flag)
 	}
 	/* clang-format on */
 #endif
+	}
 	stream = vfs_Tfopen(name, "rb", vfs_RootDir);
 	if (stream == 0) {
 		return;
 	}
 	d3_LoadFlInfoChunks(stream, &info);
-	if (info.anzahl_pol <= 0 || info.anzahl_poi <= 0) {
-		CloseVfsStream(stream);
-		return;
-	}
-	obj = m_alloc(0x2a4, "d3_io_fl:AddFLChunk(obj)");
-	if (info.f01 == 0 && flag != 0) {
-		for (i = 0; i < info.anzahl_poi; i++) {
-			for (j = 0; j < info.anzahl_poi; j++) {
-				if (i == j) {
-					continue;
-				}
-				if (!CompareVector3WithinTolerance(info.poi[i].pos, info.poi[j].pos, 0.001f)) {
-					continue;
-				}
-				for (k = 0; k < info.anzahl_pol; k++) {
-					for (n = 0; n < 3; n++) {
-						material = info.pol[k].idx[n];
-						if (material == j) {
-							material = i;
+	if (info.anzahl_pol > 0 && info.anzahl_poi > 0) {
+		obj = m_alloc(0x2a4, "d3_io_fl:AddFLChunk(obj)");
+		if (info.f01 == 0 && flag != 0) {
+			for (i = 0; i < info.anzahl_poi; i++) {
+				for (j = 0; j < info.anzahl_poi;) {
+					if (i != j && CompareVector3WithinTolerance(info.poi[i].pos, info.poi[j].pos, 0.001f)) {
+						for (k = 0; k < info.anzahl_pol; k++) {
+							for (n = 0; n < 3; n++) {
+								if (info.pol[k].idx[n] == j) {
+									info.pol[k].idx[n] = i;
+								}
+								else if (info.pol[k].idx[n] > j) {
+									info.pol[k].idx[n]--;
+								}
+							}
 						}
-						else if (material > j) {
-							material--;
-						}
-						info.pol[k].idx[n] = material;
+						info.anzahl_poi--;
+						memmove(&info.poi[j], &info.poi[j + 1], (info.anzahl_poi - j) * sizeof(FL_POI));
+					}
+					else {
+						j++;
 					}
 				}
-				info.anzahl_poi--;
-				memmove(&info.poi[j], &info.poi[j + 1], (info.anzahl_poi - j) * sizeof(FL_POI));
-				j--;
 			}
 		}
-	}
-	obj->anzahl_poi = info.anzahl_poi;
-	obj->poi = m_alloc((info.anzahl_poi * 3 + 0x18) * 8, "d3_io_fs:AddFLChunk(poi)");
-	sina = sin(-1.5707963705062866);
-	cosa = cos(-1.5707963705062866);
-	sinb = sin(3.1415927410125732);
-	cosb = cos(3.1415927410125732);
-	for (i = 0; i < obj->anzahl_poi; i++) {
-		vx = info.poi[i].pos[0];
-		vy = cosa * info.poi[i].pos[1] - sina * info.poi[i].pos[2];
-		vz = sina * info.poi[i].pos[1] + cosa * info.poi[i].pos[2];
-		x1 = vx * cosb + vz * sinb;
-		z1 = vz * cosb - vx * sinb;
-		obj->poi[i].pos[0] = x1 * -1.0 * cosb + z1 * sinb;
-		obj->poi[i].pos[2] = z1 * cosb - x1 * sinb;
-		obj->poi[i].pos[1] = vy;
-	}
-	if (info.anzahl_mat > 0) {
-		marker = m_alloc(info.anzahl_mat, "d3_io_fs:RemoveDoubleMaterials");
-		for (j = 1; j < info.anzahl_mat; j++) {
-			if (marker[j - 1] != 0) {
-				continue;
-			}
-			marker[j - 1] = 1;
-			for (i = j; i < info.anzahl_mat; i++) {
-				if (memcmp(&info.mat[j - 1], &info.mat[i], sizeof(FL_MAT)) != 0) {
-					continue;
-				}
-				for (n = 0; n < info.anzahl_pol; n++) {
-					if (info.pol[n].material == i) {
-						info.pol[n].material = j - 1;
-					}
-				}
-				marker[i] = 1;
-			}
-		}
-		block_dst = marker;
-		block_count = info.anzahl_mat;
-#ifdef NOASM
-		{
-			char* fill_dst_ = (char*) (block_dst);
-			int fill_len_ = (int) (block_count);
+		obj->anzahl_poi = info.anzahl_poi;
+		obj->poi = m_alloc((info.anzahl_poi * 3 + 0x18) * 8, "d3_io_fs:AddFLChunk(poi)");
+		sina = sin(-1.5707963705062866);
+		cosa = cos(-1.5707963705062866);
+		sinb = sin(3.1415927410125732);
+		cosb = cos(3.1415927410125732);
+		for (i = 0; i < obj->anzahl_poi; i++) {
+			float v[4];
+			FL_VEC rot;
 
-			while (fill_len_-- > 0) {
-				*fill_dst_++ = 0;
-			}
+			v[0] = info.poi[i].pos[0];
+			v[1] = cosa * info.poi[i].pos[1] - sina * info.poi[i].pos[2];
+			v[2] = cosa * info.poi[i].pos[2] + sina * info.poi[i].pos[1];
+			rot.x = v[0] * cosb + v[2] * sinb;
+			rot.y = v[1];
+			rot.z = v[2] * cosb - v[0] * sinb;
+			rot.x = rot.x * -1.0;
+			obj->poi[i].pos[0] = (float) (rot.x * cosb) + rot.z * sinb;
+			obj->poi[i].pos[1] = rot.y;
+			obj->poi[i].pos[2] = rot.z * cosb - rot.x * sinb;
 		}
+		if (info.anzahl_mat > 0) {
+			marker = m_alloc(info.anzahl_mat, "d3_io_fs:RemoveDoubleMaterials");
+			for (j = 0; j < info.anzahl_mat; j++) {
+				if (marker[j] == 0) {
+					marker[j] = 1;
+					for (i = j + 1; i < info.anzahl_mat; i++) {
+						if (memcmp(&info.mat[j], &info.mat[i], sizeof(FL_MAT)) == 0) {
+							for (n = 0; n < info.anzahl_pol; n++) {
+								if (info.pol[n].material == i) {
+									info.pol[n].material = j;
+								}
+							}
+							marker[i] = 1;
+						}
+					}
+				}
+			}
+#define block_dst marker
+#define block_count info.anzahl_mat
+
+#ifdef NOASM
+			{
+				char* fill_dst_ = (char*) (block_dst);
+				int fill_len_ = (int) (block_count);
+
+				while (fill_len_-- > 0) {
+					*fill_dst_++ = 0;
+				}
+			}
 #else
-		/* Block fill: zero (or, for the value variant, fill with the low byte of
+			/* Block fill: zero (or, for the value variant, fill with the low byte of
 	 * eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
 	 * dwords, then the tail. Inputs: edi destination, ebx byte count. Clobbers
 	 * eax, ebx, ecx and edi; the compiler saves the ebx and edi it sees used.
 	 * Asm because the original likely used an inline asm fill macro, and no
 	 * MSVC 6 memset spelling emits this sequence (docs/handwritten-asm.md). */
-		/* clang-format off */
+			/* clang-format off */
 	__asm {
         mov edi, block_dst      ; edi = destination
         mov ebx, block_count    ; ebx = byte count
@@ -290,52 +288,57 @@ void d3_AddFLChunk(char* name, char flag)
 	}
 	/* clang-format on */
 #endif
-		for (i = 0; i < info.anzahl_pol; i++) {
-			material = info.pol[i].material;
-			if (material >= 0) {
-				marker[material] = 1;
-			}
-		}
-		i = 0;
-		while (i < info.anzahl_mat) {
-			if (marker[i] != 0) {
-				i++;
-				continue;
-			}
-			for (n = 0; n < info.anzahl_pol; n++) {
-				if (info.pol[n].material > i) {
-					info.pol[n].material--;
+#undef block_dst
+#undef block_count
+			k = info.anzahl_mat;
+			for (i = 0; i < info.anzahl_pol; i++) {
+				if (info.pol[i].material >= 0) {
+					marker[info.pol[i].material] = 1;
 				}
 			}
-			info.anzahl_mat--;
-			memmove(&info.mat[i], &info.mat[i + 1], (info.anzahl_mat - i) * sizeof(FL_MAT));
-			memmove(&marker[i], &marker[i + 1], info.anzahl_mat - i);
+			for (i = 0; i < k;) {
+				if (marker[i] == 0) {
+					for (n = 0; n < info.anzahl_pol; n++) {
+						if (info.pol[n].material > i) {
+							info.pol[n].material--;
+						}
+					}
+					k--;
+					memmove(&info.mat[i], &info.mat[i + 1], (k - i) * sizeof(FL_MAT));
+					memmove(&marker[i], &marker[i + 1], k - i);
+				}
+				else {
+					i++;
+				}
+			}
+			info.anzahl_mat = k;
+			m_FreeTracked(marker);
 		}
-		m_FreeTracked(marker);
-	}
-	obj->anzahl_pol = info.anzahl_pol;
-	obj->pol = m_alloc(info.anzahl_pol * 0x38, "d3_io_fs:AddFLChunk(pol)");
-	block_src = info.pol;
-	block_count = info.anzahl_pol * sizeof(FL_POL);
-	block_dst = obj->pol;
-#ifdef NOASM
-	{
-		char* copy_dst_ = (char*) (block_dst);
-		const char* copy_src_ = (const char*) (block_src);
-		int copy_len_ = (int) (block_count);
+		obj->anzahl_pol = info.anzahl_pol;
+		obj->pol = m_alloc(info.anzahl_pol * 0x38, "d3_io_fs:AddFLChunk(pol)");
+		{
+			int block_count = obj->anzahl_pol * sizeof(FL_POL);
+			void* block_dst = obj->pol;
+#define block_src info.pol
 
-		while (copy_len_-- > 0) {
-			*copy_dst_++ = *copy_src_++;
-		}
-	}
+#ifdef NOASM
+			{
+				char* copy_dst_ = (char*) (block_dst);
+				const char* copy_src_ = (const char*) (block_src);
+				int copy_len_ = (int) (block_count);
+
+				while (copy_len_-- > 0) {
+					*copy_dst_++ = *copy_src_++;
+				}
+			}
 #else
-	/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
+			/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
 	 * destination boundary, then dwords, then the tail. Inputs: edi
 	 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and edi;
 	 * the compiler saves the ebx, esi and edi it sees used. Asm because the
 	 * original likely used an inline asm copy macro, and no MSVC 6 memcpy
 	 * spelling emits this sequence (docs/handwritten-asm.md). */
-	/* clang-format off */
+			/* clang-format off */
 	__asm {
         mov edi, block_dst   ; edi = destination
         mov esi, block_src   ; esi = source
@@ -355,29 +358,33 @@ void d3_AddFLChunk(char* name, char flag)
 	}
 	/* clang-format on */
 #endif
-	marker = m_alloc(info.anzahl_mat, "d3_io_fs:Materials(bool)");
-	tmpmat = m_alloc(info.anzahl_mat * 0xe0, "d3_io_fs:TempMat[ReOrder]");
-	block_src = info.mat;
-	block_count = info.anzahl_mat * sizeof(FL_MAT);
-	block_dst = tmpmat;
-#ifdef NOASM
-	{
-		char* copy_dst_ = (char*) (block_dst);
-		const char* copy_src_ = (const char*) (block_src);
-		int copy_len_ = (int) (block_count);
-
-		while (copy_len_-- > 0) {
-			*copy_dst_++ = *copy_src_++;
+#undef block_src
 		}
-	}
+		marker = m_alloc(info.anzahl_mat, "d3_io_fs:Materials(bool)");
+		tmpmat = m_alloc(info.anzahl_mat * 0xe0, "d3_io_fs:TempMat[ReOrder]");
+		{
+			int block_count = info.anzahl_mat * sizeof(FL_MAT);
+#define block_src info.mat
+#define block_dst tmpmat
+
+#ifdef NOASM
+			{
+				char* copy_dst_ = (char*) (block_dst);
+				const char* copy_src_ = (const char*) (block_src);
+				int copy_len_ = (int) (block_count);
+
+				while (copy_len_-- > 0) {
+					*copy_dst_++ = *copy_src_++;
+				}
+			}
 #else
-	/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
+			/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
 	 * destination boundary, then dwords, then the tail. Inputs: edi
 	 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and edi;
 	 * the compiler saves the ebx, esi and edi it sees used. Asm because the
 	 * original likely used an inline asm copy macro, and no MSVC 6 memcpy
 	 * spelling emits this sequence (docs/handwritten-asm.md). */
-	/* clang-format off */
+			/* clang-format off */
 	__asm {
         mov edi, block_dst    ; edi = destination
         mov esi, block_src    ; esi = source
@@ -397,43 +404,44 @@ void d3_AddFLChunk(char* name, char flag)
 	}
 	/* clang-format on */
 #endif
-	dstoff = 0;
-	j = 0;
-	for (i = 0; i < obj->anzahl_pol; i++) {
-		material = info.pol[i].material;
-		if (material < 0) {
-			continue;
+#undef block_src
+#undef block_dst
 		}
-		if (marker[material] != 0) {
-			continue;
-		}
-		marker[material] = 1;
-		for (n = 0; n < obj->anzahl_pol; n++) {
-			if (info.pol[n].material == material) {
-				obj->pol[n].material = j;
+		j = 0;
+		for (i = 0; i < obj->anzahl_pol; i++) {
+			k = info.pol[i].material;
+			if (k <= -1 || marker[k] != 0) {
+				continue;
 			}
-		}
-		block_src = &tmpmat[material];
-		block_dst = (char*) info.mat + dstoff;
-		block_count = sizeof(FL_MAT);
-#ifdef NOASM
-		{
-			char* copy_dst_ = (char*) (block_dst);
-			const char* copy_src_ = (const char*) (block_src);
-			int copy_len_ = (int) (block_count);
+			marker[k] = 1;
+			for (n = 0; n < obj->anzahl_pol; n++) {
+				if (info.pol[n].material == k) {
+					obj->pol[n].material = j;
+				}
+			}
+			{
+				int block_count = sizeof(FL_MAT);
+				void* block_src = &tmpmat[k];
+				void* block_dst = &info.mat[j];
 
-			while (copy_len_-- > 0) {
-				*copy_dst_++ = *copy_src_++;
-			}
-		}
+#ifdef NOASM
+				{
+					char* copy_dst_ = (char*) (block_dst);
+					const char* copy_src_ = (const char*) (block_src);
+					int copy_len_ = (int) (block_count);
+
+					while (copy_len_-- > 0) {
+						*copy_dst_++ = *copy_src_++;
+					}
+				}
 #else
-		/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
+				/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
 	 * destination boundary, then dwords, then the tail. Inputs: edi
 	 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and edi;
 	 * the compiler saves the ebx, esi and edi it sees used. Asm because the
 	 * original likely used an inline asm copy macro, and no MSVC 6 memcpy
 	 * spelling emits this sequence (docs/handwritten-asm.md). */
-		/* clang-format off */
+				/* clang-format off */
 	__asm {
         mov edi, block_dst        ; edi = destination
         mov esi, block_src        ; esi = source
@@ -453,31 +461,52 @@ void d3_AddFLChunk(char* name, char flag)
 	}
 	/* clang-format on */
 #endif
-		j++;
-		dstoff += sizeof(FL_MAT);
-	}
-	m_FreeTracked(tmpmat);
-	m_FreeTracked(marker);
-	for (i = 0; i < obj->anzahl_pol; i++) {
-		material = obj->pol[i].material;
-		if (material < 0) {
-			continue;
+			}
+			j++;
 		}
-		mat = &info.mat[material];
-		for (n = 0; n < 3; n++) {
-			pol = &obj->pol[i];
-			x1 = pol->ecke[n][0] * mat->f_cc + 0.5f - mat->f_cc * 0.5f;
-			z1 = pol->ecke[n][1] * mat->f_d0 + 0.5f - mat->f_d0 * 0.5f;
-			pol->ecke[n][0] = (float) cos(mat->winkel) * x1 - (float) sin(mat->winkel) * z1 + mat->f_d4;
-			pol->ecke[n][1] =
-				(float) cos(mat->winkel + 3.1415927f) * z1 + (float) sin(mat->winkel + 3.1415927f) * x1 + mat->f_d8;
+		m_FreeTracked(tmpmat);
+		m_FreeTracked(marker);
+		for (i = 0; i < obj->anzahl_pol; i++) {
+			material = obj->pol[i].material;
+			if (material < 0) {
+				continue;
+			}
+			for (n = 0; n < 3; n++) {
+				float c;
+				float s;
+				float w;
+				float c2;
+				float s2;
+				float u;
+				float v;
+
+				u = obj->pol[i].ecke[n][0];
+				x1 = u * info.mat[material].f_cc + 0.5f - info.mat[material].f_cc * 0.5f;
+				v = obj->pol[i].ecke[n][1];
+				z1 = v * info.mat[material].f_d0 + 0.5f - info.mat[material].f_d0 * 0.5f;
+				c = cos(info.mat[material].winkel);
+				s = sin(info.mat[material].winkel);
+				obj->pol[i].ecke[n][0] = c * x1 - s * z1 + info.mat[material].f_d4;
+				w = info.mat[material].winkel + 3.1415927f;
+				c2 = cos(w);
+				s2 = sin(w);
+				obj->pol[i].ecke[n][1] = c2 * z1 + s2 * x1 + info.mat[material].f_d8;
+			}
 		}
+		obj->anzahl_mat = info.anzahl_mat;
+		obj->f1e8 = 0;
+		d3_ComputeBoundsAndBox((char*) obj);
+		d3_CalculateMeshNormals((char*) obj);
+		len = 1;
 	}
-	obj->anzahl_mat = info.anzahl_mat;
-	obj->f1e8 = 0;
-	d3_ComputeBoundsAndBox((char*) obj);
-	d3_CalculateMeshNormals((char*) obj);
-	len = vfs_ftell(stream);
+	else {
+		CloseVfsStream(stream);
+		len = 0;
+	}
+	if (len == 0) {
+		return;
+	}
+	len = vfs_TellStream(stream);
 	vfs_fseek(stream, 0, 0);
 	buf = m_alloc(len, "d3_io_fl:NotMyChunkBufferStart");
 	vfs_ReadData(buf, len, 1, stream);
@@ -491,48 +520,53 @@ void d3_AddFLChunk(char* name, char flag)
 	vfs_WriteInt(stream, obj->anzahl_mat);
 	vfs_WriteInt(stream, obj->anzahl_poi);
 	vfs_WriteInt(stream, obj->anzahl_pol);
-	for (i = 0; i < obj->anzahl_poi + 8; i++) {
-		vfs_WriteVec3(stream, obj->poi[i].pos);
-		vfs_WriteVec3(stream, obj->poi[i].unbekannt);
+	if (obj->anzahl_poi > 0) {
+		for (i = 0; i < obj->anzahl_poi + 8; i++) {
+			vfs_WriteVec3(stream, obj->poi[i].pos);
+			vfs_WriteVec3(stream, obj->poi[i].unbekannt);
+		}
 	}
 	vfs_WriteInt32(stream, *(int*) &obj->radius);
 	for (i = 0; i < obj->anzahl_pol; i++) {
-		pol = &obj->pol[i];
-		vfs_WriteInt(stream, pol->idx[0]);
-		vfs_WriteInt(stream, pol->idx[1]);
-		vfs_WriteInt(stream, pol->idx[2]);
-		tmp[0] = pol->ecke[0][0];
-		tmp[1] = pol->ecke[1][0];
-		tmp[2] = pol->ecke[2][0];
-		vfs_WriteVec3(stream, tmp);
-		tmp[0] = pol->ecke[0][1];
-		tmp[2] = pol->ecke[2][1];
-		tmp[1] = pol->ecke[1][1];
-		vfs_WriteVec3(stream, tmp);
-		vfs_WriteVec3(stream, pol->normal);
+		FL_VEC tmp;
+
+		vfs_WriteInt(stream, obj->pol[i].idx[0]);
+		vfs_WriteInt(stream, obj->pol[i].idx[1]);
+		vfs_WriteInt(stream, obj->pol[i].idx[2]);
+		tmp.x = obj->pol[i].ecke[0][0];
+		tmp.y = obj->pol[i].ecke[1][0];
+		tmp.z = obj->pol[i].ecke[2][0];
+		vfs_WriteVec3(stream, &tmp);
+		tmp.x = obj->pol[i].ecke[0][1];
+		tmp.y = obj->pol[i].ecke[1][1];
+		tmp.z = obj->pol[i].ecke[2][1];
+		vfs_WriteVec3(stream, &tmp);
+		vfs_WriteVec3(stream, obj->pol[i].normal);
 		if (obj->anzahl_mat > 0xfe) {
-			vfs_WriteInt(stream, pol->material);
+			vfs_WriteInt(stream, obj->pol[i].material);
 		}
 		else {
-			if (pol->material == -1) {
+			if (obj->pol[i].material == -1) {
 				vfs_WriteByte(stream, 0xff);
 			}
 			else {
-				vfs_WriteByte(stream, pol->material);
+				vfs_WriteByte(stream, obj->pol[i].material);
 			}
 		}
 	}
 	for (i = 0; i < obj->anzahl_mat; i++) {
-		mat = &info.mat[i];
-		vfs_WriteCString(stream, mat->str00);
-		vfs_WriteCString(stream, mat->str80);
-		vfs_WriteCString(stream, mat->str40);
-		vfs_WriteByte(stream, mat->b_c0);
-		vfs_WriteByte(stream, mat->b_c1);
-		vfs_WriteByte(stream, (((((mat->b_c3 << 4) | mat->b_c6) << 1) | mat->b_c5) << 1 | mat->b_c2));
-		vfs_WriteByte(stream, ((mat->b_c7 & 0xfe) | mat->b_c4));
-		vfs_WriteByte(stream, mat->b_c8);
-		vfs_WriteByte(stream, mat->b_c9);
+		vfs_WriteCString(stream, info.mat[i].str00);
+		vfs_WriteCString(stream, info.mat[i].str80);
+		vfs_WriteCString(stream, info.mat[i].str40);
+		vfs_WriteByte(stream, info.mat[i].b_c0);
+		vfs_WriteByte(stream, info.mat[i].b_c1);
+		vfs_WriteByte(
+			stream,
+			(((((info.mat[i].b_c3 << 4) | info.mat[i].b_c6) << 1) | info.mat[i].b_c5) << 1 | info.mat[i].b_c2)
+		);
+		vfs_WriteByte(stream, ((info.mat[i].b_c7 & 0xfe) | info.mat[i].b_c4));
+		vfs_WriteByte(stream, info.mat[i].b_c8);
+		vfs_WriteByte(stream, info.mat[i].b_c9);
 	}
 	vfs_WriteInt(stream, info.anzahl_bone);
 	for (i = 0; i < info.anzahl_bone; i++) {
@@ -541,7 +575,7 @@ void d3_AddFLChunk(char* name, char flag)
 		vfs_WriteVec3(stream, info.bone[i].b);
 	}
 	vfs_WriteByte(stream, 0x2f);
-	vfs_ftell(stream);
+	vfs_TellStream(stream);
 	CloseVfsStream(stream);
 	if (info.anzahl_mat > 0 && info.mat != 0) {
 		m_FreeTracked(info.mat);

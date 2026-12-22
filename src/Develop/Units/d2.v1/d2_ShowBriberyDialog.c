@@ -7,11 +7,22 @@
 #else
 #define BRIBERY_VA(tl, de) (tl)
 #endif
+#if defined(REBREW_GOLD)
+#define BRIBERY_ENTITY_BEGIN 0x770b84
+#define BRIBERY_ENTITY_END 0x7d5f84
+#else
+#define BRIBERY_ENTITY_BEGIN BRIBERY_VA(0x7f4ca4, 0x79cd44)
+#define BRIBERY_ENTITY_END BRIBERY_VA(0x85a0a4, 0x802144)
+#endif
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/Units/d3/d3_object.h"
+#if defined(REBREW_GOLD)
+extern int g_144094c;
+#else
 extern int g_14abaac;
+#endif
 int he_HasNoActiveAction0x62(char* obj);
 OBJECT_INSTANCE* gm_QueryEntities(int container_id, int arg_count, ...);
 #include "Develop/DieGildeAddOn/game/entity_record.h"
@@ -116,8 +127,7 @@ void d2_ShowBriberyDialog(unsigned int id, char* obj)
 				*(int*) (packet + 0x58) = *(int*) (obj + 1);
 				*(int*) (packet + 0x5c) = *(int*) (d2_InteriorBuilding + 1);
 				i = 0;
-				for (entity = BRIBERY_VA(0x7f4ca4, 0x79cd44); entity < BRIBERY_VA(0x85a0a4, 0x802144) && i < 8;
-					 entity += 0x21c) {
+				for (entity = BRIBERY_ENTITY_BEGIN; entity < BRIBERY_ENTITY_END && i < 8; entity += 0x21c) {
 					if (*(char*) (entity + 0x184) != 0) {
 						((unsigned int*) (packet + 0x38))[i] = *(unsigned int*) entity;
 						i++;
@@ -129,7 +139,11 @@ void d2_ShowBriberyDialog(unsigned int id, char* obj)
 					sv_ClearObjectSelection();
 				}
 				else {
+#if defined(REBREW_GOLD)
+					d2_ShowModalMessageBox((char*) g_144094c, 0);
+#else
 					d2_ShowModalMessageBox((char*) g_14abaac, 0);
+#endif
 				}
 				d2_DialogCloseRequested = 1;
 			}

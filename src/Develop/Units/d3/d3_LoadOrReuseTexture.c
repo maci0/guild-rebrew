@@ -64,6 +64,7 @@ D3_TEXTURE_REUSE_RECORD* d3_LoadOrReuseTexture(
 	unsigned int control
 )
 {
+	unsigned int texture_index = 0;
 	unsigned char style_condition_met;
 	unsigned char control_high_nibble;
 	unsigned char control_low_nibble;
@@ -72,12 +73,10 @@ D3_TEXTURE_REUSE_RECORD* d3_LoadOrReuseTexture(
 	unsigned char flag_bits_2_to_5;
 	unsigned int width;
 	int height;
-	D3_TEXTURE_REUSE_RECORD* existing_texture;
-	int bitmap_format;
-	unsigned int texture_index;
-	int avail;
-	int clear_size;
 	D3_TEXTURE_REUSE_RECORD* new_texture;
+	int bitmap_format;
+	int avail;
+	char* src;
 	D3_TEXTURE_REUSE_RECORD* candidate;
 	char upper_name[0x40];
 	char original_name[0x40];
@@ -93,48 +92,54 @@ D3_TEXTURE_REUSE_RECORD* d3_LoadOrReuseTexture(
 	flag_bits_2_to_5 = ((unsigned char) flags >> 2) & 0xf;
 	flag_bit_1 = ((unsigned char) flags >> 1) & 1;
 	flag_bit_0 = (unsigned char) flags & 1;
-	existing_texture = (D3_TEXTURE_REUSE_RECORD*) d3_FindTextureByName(name);
-	if (existing_texture != 0) {
-		texture_index = existing_texture - (D3_TEXTURE_REUSE_RECORD*) d3_TextureBank;
-		candidate = existing_texture;
-		while (texture_index < d3_TextureBankCount) {
-			if (candidate->reference_count > 0) {
-				if (strcmp(name, candidate->name) == 0 && *&candidate->style_key == *(unsigned int*) &style &&
-					candidate->load_flag_bit_0 == flag_bit_0 && candidate->style_condition_bit == style_condition_met &&
-					candidate->frame_delay_control == control_low_nibble &&
-					candidate->high_control_bits == control_high_nibble && candidate->load_flag_bit_1 == flag_bit_1 &&
-					candidate->load_flag_bits_2_to_5 == flag_bits_2_to_5) {
-					existing_texture = candidate;
-					break;
+	new_texture = (D3_TEXTURE_REUSE_RECORD*) d3_FindTextureByName(name);
+	if (new_texture != 0) {
+		{
+			texture_index = new_texture - (D3_TEXTURE_REUSE_RECORD*) d3_TextureBank;
+			candidate = new_texture;
+			for (; texture_index < d3_TextureBankCount; texture_index++, candidate++) {
+				if (candidate->reference_count > 0) {
+					if (strcmp(name, candidate->name) == 0 && *&candidate->style_key == *(unsigned int*) &style &&
+						candidate->load_flag_bit_0 == flag_bit_0 &&
+						candidate->style_condition_bit == style_condition_met &&
+						candidate->frame_delay_control == control_low_nibble &&
+						candidate->high_control_bits == control_high_nibble &&
+						candidate->load_flag_bit_1 == flag_bit_1 &&
+						candidate->load_flag_bits_2_to_5 == flag_bits_2_to_5) {
+						new_texture = candidate;
+						break;
+					}
 				}
 			}
-			texture_index++;
-			candidate++;
 		}
-		if (existing_texture == candidate) {
-			d3_AddRefTexture(existing_texture, 1);
-			return existing_texture;
+		if (new_texture == candidate) {
+			d3_AddRefTexture(new_texture, 1);
+			return new_texture;
 		}
-		new_texture = (D3_TEXTURE_REUSE_RECORD*) d3_AllocTextureSlot(*(unsigned int*) &style, 0);
-		clear_size = 0x70;
-#ifdef NOASM
 		{
-			char* fill_dst_ = (char*) (new_texture);
-			int fill_len_ = (int) (clear_size);
+			D3_TEXTURE_REUSE_RECORD* existing_texture = new_texture;
+			int clear_size;
+			D3_TEXTURE_REUSE_RECORD* new_texture;
+			new_texture = (D3_TEXTURE_REUSE_RECORD*) d3_AllocTextureSlot(*(unsigned int*) &style, 0);
+			clear_size = 0x70;
+#ifdef NOASM
+			{
+				char* fill_dst_ = (char*) (new_texture);
+				int fill_len_ = (int) (clear_size);
 
-			while (fill_len_-- > 0) {
-				*fill_dst_++ = 0;
+				while (fill_len_-- > 0) {
+					*fill_dst_++ = 0;
+				}
 			}
-		}
 #else
-		/* Block fill: zero (or, for the value variant, fill with the low byte
+			/* Block fill: zero (or, for the value variant, fill with the low byte
 		 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
 		 * dwords, then the tail. Inputs: edi destination, ebx byte count.
 		 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
 		 * it sees used. Asm because the original likely used an inline asm
 		 * fill macro, and no MSVC 6 memset spelling emits this sequence
 		 * (docs/handwritten-asm.md). */
-		/* clang-format off */
+			/* clang-format off */
 		__asm {
 					mov edi, new_texture ; edi = destination
 					mov ebx, clear_size  ; ebx = byte count
@@ -154,40 +159,41 @@ D3_TEXTURE_REUSE_RECORD* d3_LoadOrReuseTexture(
 		}
 		/* clang-format on */
 #endif
-		strncpy(new_texture->name, name, 0x3f);
-		new_texture->width = existing_texture->width;
-		new_texture->source_width = existing_texture->source_width;
-		new_texture->texture_handle = existing_texture->texture_handle;
-		if (existing_texture->is_alias) {
-			new_texture->alias_index_or_coordinate_mask = existing_texture->alias_index_or_coordinate_mask;
+			strncpy(new_texture->name, name, 0x3f);
+			new_texture->width = existing_texture->width;
+			new_texture->source_width = existing_texture->source_width;
+			new_texture->texture_handle = existing_texture->texture_handle;
+			if (existing_texture->is_alias) {
+				new_texture->alias_index_or_coordinate_mask = existing_texture->alias_index_or_coordinate_mask;
+			}
+			else {
+				new_texture->alias_index_or_coordinate_mask =
+					(existing_texture - (D3_TEXTURE_REUSE_RECORD*) d3_TextureBank);
+			}
+			*&new_texture->style_key = *(unsigned int*) &style;
+			new_texture->repeated_color_byte =
+				((unsigned int) (style.color_byte) << 8 | style.color_byte) << 8 | style.color_byte;
+			new_texture->load_flag_bit_0 = flag_bit_0;
+			new_texture->style_condition_bit = style_condition_met;
+			new_texture->frame_delay_control = control_low_nibble;
+			new_texture->high_control_bits = control_high_nibble;
+			new_texture->load_flag_bit_1 = flag_bit_1;
+			new_texture->is_alias = 1;
+			new_texture->dxt = existing_texture->dxt;
+			new_texture->disable_mip_skip = existing_texture->disable_mip_skip;
+			new_texture->format = existing_texture->format;
+			*(unsigned int*) &new_texture->animation_frame_count = 0;
+			new_texture->load_flag_bits_2_to_5 = flag_bits_2_to_5;
+			new_texture->reference_count = 1;
+			new_texture->animation_group_id = -1;
+			d3_TextureCount++;
+			d3_LoadAnimatedTextureFrames(new_texture, *(unsigned int*) &style, flags, control);
+			return new_texture;
 		}
-		else {
-			new_texture->alias_index_or_coordinate_mask =
-				(existing_texture - (D3_TEXTURE_REUSE_RECORD*) d3_TextureBank);
-		}
-		*&new_texture->style_key = *(unsigned int*) &style;
-		new_texture->repeated_color_byte =
-			((unsigned int) (style.color_byte) << 8 | style.color_byte) << 8 | style.color_byte;
-		new_texture->load_flag_bit_0 = flag_bit_0;
-		new_texture->style_condition_bit = style_condition_met;
-		new_texture->frame_delay_control = control_low_nibble;
-		new_texture->high_control_bits = control_high_nibble;
-		new_texture->load_flag_bit_1 = flag_bit_1;
-		new_texture->is_alias = 1;
-		new_texture->dxt = existing_texture->dxt;
-		new_texture->disable_mip_skip = existing_texture->disable_mip_skip;
-		new_texture->format = existing_texture->format;
-		*(unsigned int*) &new_texture->animation_frame_count = 0;
-		new_texture->load_flag_bits_2_to_5 = flag_bits_2_to_5;
-		new_texture->reference_count = 1;
-		new_texture->animation_group_id = -1;
-		d3_TextureCount++;
-		d3_LoadAnimatedTextureFrames(new_texture, *(unsigned int*) &style, flags, control);
-		return new_texture;
 	}
-	avail = d3_ResolveTexturePath(name);
-	if (avail != 0) {
-		avail = vfs_ReadBmpInfo(avail, &width, &height, (unsigned int*) &bitmap_format);
+	src = (char*) d3_ResolveTexturePath(name);
+	if (src != 0) {
+		avail = vfs_ReadBmpInfo((int) src, &width, &height, (unsigned int*) &bitmap_format);
 	}
 	else {
 		avail = 1;
@@ -196,10 +202,21 @@ D3_TEXTURE_REUSE_RECORD* d3_LoadOrReuseTexture(
 		width = 0;
 	}
 	new_texture = (D3_TEXTURE_REUSE_RECORD*) d3_AllocTextureSlot(*(unsigned int*) &style, 0);
-	strcpy(upper_name, name);
-	strcpy(original_name, name);
+	{
+		char* dst;
+		src = name;
+		dst = upper_name;
+		while ((*dst++ = *src++) != 0) {
+		}
+		src = name;
+		dst = original_name;
+		while ((*dst++ = *src++) != 0) {
+		}
+	}
+
 	strupr(upper_name);
 	if (avail != 0 && new_texture != 0 && width == (unsigned int) height) {
+		int clear_size;
 		clear_size = 0x70;
 #ifdef NOASM
 		{

@@ -1,16 +1,16 @@
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
 #include "Develop/Units/d2.v1/d2_production_rows.h"
 #if defined(REBREW_GOLDDETL)
-#define PROD_MESSAGE_FULL ((int) txt_TextEntries + 0x2fc)
-#define PROD_MESSAGE_TYPE ((int) txt_TextEntries + 0x2f8)
-#define PROD_MESSAGE_MATERIALS ((int) txt_TextEntries + 0x300)
+#define PROD_MESSAGE_FULL 0x144a57c
+#define PROD_MESSAGE_TYPE 0x144a578
+#define PROD_MESSAGE_MATERIALS 0x144a580
 #define PROD_WINDOW_OFFSET 0xfbb5f8
 #define PROD_WINDOW_SCROLL 0xfbb600
 #define PROD_WINDOW_LIMIT 0xfbb614
 #else
-#define PROD_MESSAGE_FULL ((int) txt_TextEntries + 0x2fc)
-#define PROD_MESSAGE_TYPE ((int) txt_TextEntries + 0x2f8)
-#define PROD_MESSAGE_MATERIALS ((int) txt_TextEntries + 0x300)
+#define PROD_MESSAGE_FULL 0x14a561c
+#define PROD_MESSAGE_TYPE 0x14a5618
+#define PROD_MESSAGE_MATERIALS 0x14a5620
 #define PROD_WINDOW_OFFSET 0x1016198
 #define PROD_WINDOW_SCROLL 0x10161a0
 #define PROD_WINDOW_LIMIT 0x10161b4
@@ -38,6 +38,31 @@ typedef struct {
 	unsigned char unknown01[0x24c];
 } BUILDING_ROW;
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+#include "Develop/DieGildeAddOn/game/object_prototype.h"
+typedef struct {
+	int product_id;
+	int ingredient_ids[4];
+	int ingredient_amounts[4];
+	int unknown24[4];
+	int control_id;
+	int unknown38[6];
+	int producible;
+	int stock;
+} PRODUCTION_PANEL;
+typedef struct {
+	char unknown000[0x258];
+	int offset;
+	int unknown25c;
+	int scroll;
+	int unknown264[4];
+	int step;
+	char unknown278[0x154];
+} PRODUCTION_WINDOW;
+extern char d2_Windows[];
+#define PROD_WINDOW(window) (((PRODUCTION_WINDOW*) d2_Windows)[(window)])
+extern char d2_ProductionPanels[];
+#define PANEL_ROW(row) (((PRODUCTION_PANEL*) d2_ProductionPanels)[(row)])
+#define PANEL_PROTO(row) (((OBJECT_PROTOTYPE*) lpObjektePROT)[PANEL_ROW(row).product_id])
 extern char str_Handel_Handel_PRODUKTION[25];
 
 int d2_CheckOwnerBlocked(void*);
@@ -61,7 +86,6 @@ int cm_SendCopyEntityData(void*);
 int main_RunFrameLoop(void*, int);
 int cm_GetCommandResult(int);
 #include "Develop/DieGildeAddOn/game/he_action.h"
-#include "Develop/client_types.h"
 void d2_ShowModalMessageBox(int, int);
 int d2_CanCloseWindowDuringTutorial(void);
 int gm_NextEntityQueryMatch(void);
@@ -79,16 +103,13 @@ void d2_RestoreHudAfterDialog(void);
 unsigned int d2_RunProduktionDialog(unsigned char* building)
 {
 	int window;
-	int saved;
 	int item;
 	int entry;
 	int count;
 	int idx;
 	int limit;
 	int i;
-	int n;
-	volatile int row;
-	int rowsLeft;
+	int panel;
 	unsigned int id;
 
 	unsigned int v34;
@@ -100,13 +121,11 @@ unsigned int d2_RunProduktionDialog(unsigned char* building)
 	char tmpl[0xf8];
 
 	idx = 1;
-	item = d2_CheckOwnerBlocked(building);
-	if (item) {
+	if (d2_CheckOwnerBlocked(building)) {
 		return 0;
 	}
 	d2_DispatchTutorialInput(0x1f, 0, 0, 0);
 	window = d2_LoadForm(0, 0, str_Handel_Handel_PRODUKTION);
-	saved = window;
 	d2_CenterDialogWindows(window);
 	if (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*building].category == 0x1e) {
 		d2_InitPlayerBar(building, 2);
@@ -121,24 +140,22 @@ unsigned int d2_RunProduktionDialog(unsigned char* building)
 	d2_SetForm(window, 0);
 	id = 0x70b;
 	{
-		unsigned char* prow;
-		unsigned char cat;
+		char* t;
 
-		prow = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*building].category;
-		cat = *prow;
-		if (cat == 0x13 || cat == 0x04 || cat == 0x10) {
+		t = (char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*building];
+		if (*t == 0x13 || *t == 0x04 || *t == 0x10) {
 			id = 0x72f;
 		}
-		else if (cat == 0x08 || cat == 0x0e) {
+		else if (*t == 0x08 || *t == 0x0e) {
 			id = 0x70f;
 		}
-		else if (cat == 0x06) {
+		else if (*t == 0x06) {
 			id = 0x713;
 		}
-		else if (cat == 0x16) {
+		else if (*t == 0x16) { /* NOLINT(bugprone-branch-clone): the native chain sets this id in two arms. */
 			id = 0x717;
 		}
-		else if (cat == 0x0d || cat == 0x0c || cat == 0x0b) {
+		else if (*t == 0x0d || *t == 0x0c || *t == 0x0b) {
 			id = 0x717;
 		}
 	}
@@ -155,7 +172,7 @@ unsigned int d2_RunProduktionDialog(unsigned char* building)
 	);
 	*(unsigned int*) ((int) d2_Controls + 0x84 + listControl * 0x2f4) = 0x54;
 	d2_SetOverlayAnimation(0, 0);
-	while (1) {
+	do {
 		int any;
 		int* r;
 
@@ -180,40 +197,35 @@ unsigned int d2_RunProduktionDialog(unsigned char* building)
 				}
 				r += 10;
 			} while (!any);
-			if (0 < count) {
-				row = 0;
-				rowsLeft = count;
-				do {
-					if (d2_CurrentElementId == *(int*) (row + PROD_ROW_CONTROL)) {
+			{
+				for (panel = 0; panel < count; panel++) {
+					if (d2_CurrentElementId == PANEL_ROW(panel).control_id) {
 						if (!(any)) {
-							int* r2;
-
-							r2 = (int*) PROD_WORKER_IDS;
+							r = (int*) PROD_WORKER_IDS;
 							do {
 								int base;
 								unsigned char* obj;
 
-								if (*r2 == 0xffff) {
+								if (*r == 0xffff) {
 									break;
 								}
-								base = *r2 * 0x21c;
+								base = *r * 0x21c;
 								obj = *(unsigned char**) (base + PROD_ENTITY_INSTANCE);
 								if (obj && *obj == 0x04 && *(int*) (obj + 0x10) == *(int*) (building + 1) &&
 									!(*(unsigned int*) (base + PROD_ENTITY_FLAGS) & 0x800) &&
-									*(unsigned short*) (obj + 0xac) == *(unsigned int*) (row + PROD_ROWS)) {
+									*(unsigned short*) (obj + 0xac) == PANEL_ROW(panel).product_id) {
 									*(unsigned char*) (base + PROD_ENTITY_UPDATE) = 1;
 								}
-								r2 += 10;
-							} while ((int) r2 < PROD_WORKER_END);
+								r += 10;
+							} while ((int) r < PROD_WORKER_END);
 						}
 						else {
 							int ok;
 							int rec;
 							unsigned char* slot;
-							int row2;
 
 							ok = 1;
-							item = *(int*) (row + PROD_ROWS);
+							item = PANEL_ROW(panel).product_id;
 							rec = (int) lpObjektePROT + item * 0x40;
 							slot = (unsigned char*) (item + rec);
 							if (!(gm_eval_SlotVoll(entry, item, *(unsigned short*) (slot + 0x36)))) {
@@ -259,22 +271,17 @@ unsigned int d2_RunProduktionDialog(unsigned char* building)
 
 									ok = 0;
 									found = he_StartHandlungSearch(2, ok, 4, 3, *(int*) (building + 1));
-									row2 = row;
 									do {
 										if (found == ok) {
 											break;
 										}
-										if (*(unsigned short*) (found + 0xac) == *(unsigned int*) (row2 + PROD_ROWS)) {
+										if (*(unsigned short*) (found + 0xac) == PANEL_ROW(panel).product_id) {
 											goto found_row;
 										}
 										found = he_fn_Handlung();
 									} while (found != ok);
-									if (d2_DispatchTutorialEvent(
-											0x20,
-											building,
-											ok,
-											*(unsigned int*) (row2 + PROD_ROWS)
-										) == 1) {
+									if (d2_DispatchTutorialEvent(0x20, building, ok, PANEL_ROW(panel).product_id) ==
+										1) {
 										for (i = 0; i < 0x3e; i++) {
 											*(int*) (tmpl + i * 4) = 0;
 										}
@@ -294,7 +301,7 @@ unsigned int d2_RunProduktionDialog(unsigned char* building)
 										((HE_MESSAGE_HEADER*) tmpl)->game_time_slice = *(int*) PROD_CLOCK_8;
 										((HE_MESSAGE_HEADER*) tmpl)->game_time_tail.u16 =
 											*(unsigned short*) PROD_CLOCK_12;
-										*(unsigned short*) (tmpl + 0x58) = *(unsigned short*) (row2 + PROD_ROWS);
+										*(unsigned short*) (tmpl + 0x58) = PANEL_ROW(panel).product_id;
 										((HE_MESSAGE_HEADER*) tmpl)->f_c.s32 = v34;
 										((HE_MESSAGE_HEADER*) tmpl)->f_10 = ok;
 										((HE_MESSAGE_HEADER*) tmpl)->f_14 = ok;
@@ -340,9 +347,7 @@ unsigned int d2_RunProduktionDialog(unsigned char* building)
 							}
 						}
 					}
-					row += 0x58;
-					rowsLeft--;
-				} while (rowsLeft);
+				}
 			}
 		}
 		if (io_RightButtonReleased) {
@@ -380,9 +385,8 @@ unsigned int d2_RunProduktionDialog(unsigned char* building)
 			int* cell;
 
 			shop = (OBJECT_INSTANCE*) gm_QueryEntities(((OBJECT_INSTANCE*) limit)->children, 1, 5);
-			n = count;
 			if (shop) {
-				cell = (int*) (count * 0x58 + PROD_ROWS);
+				cell = &PANEL_ROW(count).product_id;
 				do {
 					int k;
 
@@ -391,7 +395,7 @@ unsigned int d2_RunProduktionDialog(unsigned char* building)
 
 						dup = 1;
 						for (k = 0; dup && k < count; k++) {
-							if (*(int*) (PROD_ROWS + k * 0x58) == (int) shop->type.u16) {
+							if (PANEL_ROW(k).product_id == shop->type.u16) {
 								dup = 0;
 							}
 						}
@@ -403,80 +407,66 @@ unsigned int d2_RunProduktionDialog(unsigned char* building)
 					}
 					shop = (OBJECT_INSTANCE*) gm_NextEntityQueryMatch();
 				} while (shop);
-				n = count;
 			}
-			if (0 < n) {
-				int* r3;
-				int rows;
+			{
+				int p;
+				int k;
+				int got;
 
-				r3 = (int*) PROD_ROW_STOCK;
-				rows = count;
-				do {
-					int* cells;
-					int off;
-					int got;
-
-					cells = r3 - 0x13;
-					*r3 = 0x7fffffff;
-					for (off = 0x26; off < 0x2e; off += 2, cells++) {
-						item = r3[-0x14];
-						*cells = *(unsigned short*) (item + off + item * 0x40 + (int) lpObjektePROT + 8);
-						item = r3[-0x14];
-						cells[4] = *(unsigned short*) (item + off + item * 0x40 + (int) lpObjektePROT);
-						if (*cells) {
-							got = gm_QueryEntities(((OBJECT_INSTANCE*) entry)->children, 1, 0, *cells);
-							if (!(got)) {
-								*r3 = 0;
+				for (p = 0; p < count; p++) {
+					PANEL_ROW(p).producible = 0x7fffffff;
+					for (k = 0; k < 4; k++) {
+						PANEL_ROW(p).ingredient_ids[k] = PANEL_PROTO(p).ingredient_ids[k];
+						PANEL_ROW(p).ingredient_amounts[k] = PANEL_PROTO(p).ingredient_amounts[k];
+						if (PANEL_ROW(p).ingredient_ids[k] != 0) {
+							got = gm_QueryEntities(
+								((OBJECT_INSTANCE*) entry)->children,
+								1,
+								0,
+								PANEL_ROW(p).ingredient_ids[k]
+							);
+							if (got == 0) {
+								PANEL_ROW(p).producible = 0;
 							}
 							else {
-								*r3 = *r3 < gm_GetMsgField(entry, got) /
-												  *(unsigned short*) (r3[-0x14] + off + r3[-0x14] * 0x40 +
-																	  (int) lpObjektePROT)
-										  ? *r3
-										  : gm_GetMsgField(entry, got) /
-												*(unsigned short*) (r3[-0x14] + off + r3[-0x14] * 0x40 +
-																	(int) lpObjektePROT);
+								PANEL_ROW(p).producible =
+									(PANEL_ROW(p).producible <
+									 gm_GetMsgField(entry, got) / PANEL_PROTO(p).ingredient_amounts[k])
+										? PANEL_ROW(p).producible
+										: gm_GetMsgField(entry, got) / PANEL_PROTO(p).ingredient_amounts[k];
 							}
 						}
 					}
-					item = r3[-0x14];
-					*r3 = *(unsigned short*) (item + item * 0x40 + 0x36 + (int) lpObjektePROT) * *r3;
-					got = gm_QueryEntities(((OBJECT_INSTANCE*) entry)->children, 1, 0, r3[-0x14]);
+					PANEL_ROW(p).producible = PANEL_PROTO(p).value_036 * PANEL_ROW(p).producible;
+					got = gm_QueryEntities(((OBJECT_INSTANCE*) entry)->children, 1, 0, PANEL_ROW(p).product_id);
 					if (got) {
-						r3[1] = gm_GetMsgField(entry, got);
+						PANEL_ROW(p).stock = gm_GetMsgField(entry, got);
 					}
 					else {
-						r3[1] = 0;
+						PANEL_ROW(p).stock = 0;
 					}
-					r3 += 0x16;
-					rows--;
-				} while (rows);
+				}
 			}
-			itoa(n, list, 10);
-			window = saved;
+			itoa(count, list, 10);
 			d2_SetLabelText(listControl, list);
 			*(unsigned int*) ((int) d2_Controls + 0x6c + listControl * 0x2f4) = 1;
 			*(unsigned int*) ((int) d2_Controls + 0x18 + listControl * 0x2f4) = 0x30;
-			d2_RenderProduktionStockRows(saved, 2, n, entry, 0);
+			d2_RenderProduktionStockRows(window, 2, count, entry, 0);
 			if (idx) {
-				d2_SetForm(saved, 2);
+				d2_SetForm(window, 2);
+				PROD_WINDOW(d2_CurrentWindowId).offset =
+					PROD_WINDOW(d2_CurrentWindowId).step * (signed char) building[0x59];
 				idx = 0;
-				*(int*) (d2_CurrentWindowId * 0x3cc + PROD_WINDOW_OFFSET) =
-					*(int*) (d2_CurrentWindowId * 0x3cc + PROD_WINDOW_LIMIT) * (signed char) building[0x59];
 			}
 			d2_SyncWareProduktionSlotGrid(building, entry);
-			d2_RefreshWorkshopInventoryGrids(saved, 1, 0, building);
-			if (!main_RunFrameLoop((void*) d2_RunProduktionDialog, 0x677c7)) {
-				d2_SetForm(saved, 2);
-				building[0x59] =
-					((*(int*) (d2_CurrentWindowId * 0x3cc + PROD_WINDOW_SCROLL) +
-					  *(int*) (d2_CurrentWindowId * 0x3cc + PROD_WINDOW_OFFSET)) /
-					 *(int*) (d2_CurrentWindowId * 0x3cc + PROD_WINDOW_LIMIT));
-				d2_DestroyForm(saved);
-				d2_RestoreHudAfterDialog();
-				d2_DispatchTutorialInput(0x1f, 0, 1, 0);
-				return 0;
-			}
+			d2_RefreshWorkshopInventoryGrids(window, 1, 0, building);
 		}
-	}
+	} while (main_RunFrameLoop((void*) d2_RunProduktionDialog, 0x677c7));
+	d2_SetForm(window, 2);
+	building[0x59] = (PROD_WINDOW(d2_CurrentWindowId).scroll + PROD_WINDOW(d2_CurrentWindowId).offset) /
+					 PROD_WINDOW(d2_CurrentWindowId).step;
+	d2_DestroyForm(window);
+	d2_RestoreHudAfterDialog();
+	d2_DispatchTutorialInput(0x1f, 0, 1, 0);
+	return 0;
 }

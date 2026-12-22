@@ -91,17 +91,24 @@ int d3_int_io_LoadFloor(void)
 /* ADDRESS: GOLDDETL 0x0043f5b0 */
 int d3_int_io_LoadFloor(char* stream, unsigned int version)
 {
+	typedef struct FLOOR_VECTOR4 {
+		float x;
+		float y;
+		float z;
+		float w;
+	} FLOOR_VECTOR4;
+	typedef struct FLOOR_PATCH_OBJ {
+		char pad[0x50];
+		FLOOR_VECTOR4 position;
+	} FLOOR_PATCH_OBJ;
 	int result;
 	FLOOR_DESC desc;
 	char skip[0x100];
-	char flag;
 	int i;
 	int saved;
 	int last;
-	FLOOR_VEC3 tri;
-	int handle;
 
-	FLOOR_OBJ* obj;
+	FLOOR_PATCH_OBJ* obj;
 
 	FLOOR_COLOR_BITS bits;
 
@@ -160,6 +167,8 @@ int d3_int_io_LoadFloor(char* stream, unsigned int version)
 			}
 		}
 		if (version >= 0x3a6c00aa) {
+			char flag;
+
 			vfs_ReadByte(stream, &flag);
 			if (flag != 0) {
 				vfs_ReadDwordTL(stream, &desc.count);
@@ -218,6 +227,8 @@ int d3_int_io_LoadFloor(char* stream, unsigned int version)
 						}
 						ReadVfsFourDwords(stream, desc.recs[saved].extra);
 						if (version >= 0x3a6c00b9) {
+							int handle;
+
 							vfs_ReadDwordTL(stream, &handle);
 							desc.recs[saved].tail = handle;
 						}
@@ -255,13 +266,15 @@ int d3_int_io_LoadFloor(char* stream, unsigned int version)
 				vfs_ReadCString(stream, skip);
 			}
 		}
-		obj = (FLOOR_OBJ*) d3_LoadFloorPatch((char*) &desc);
+		obj = (FLOOR_PATCH_OBJ*) d3_LoadFloorPatch((char*) &desc);
 		if (version >= 0x3a6c000e) {
+			FLOOR_VECTOR4 tri;
+
 			vfs_ReadVec3(stream, &tri);
 			if (obj != 0) {
-				obj->x = tri.x;
-				obj->y = tri.y;
-				obj->z = tri.z;
+				obj->position.x = tri.x;
+				obj->position.y = tri.y;
+				obj->position.z = tri.z;
 			}
 		}
 		if (desc.recs != 0) {

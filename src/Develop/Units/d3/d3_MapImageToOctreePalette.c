@@ -7,20 +7,21 @@
 
 /* Inferred Gold name; full native twin is GoldTL 41c470. */
 extern COLOR_OCTREE_NODE* d3_OctreeLevels[6];
-
 /* ADDRESS: GOLD 0x00420e70 */
 /* ADDRESS: GOLDDE 0x00420e70 */
 unsigned int d3_QuantizeImagePixels(unsigned char* input, char* output, int width, int height, int dither)
 {
 	unsigned int i;
 	unsigned int count;
-	unsigned char* map = 0;
+	unsigned char* map;
 	unsigned char* clamp;
+	unsigned char* clamp_mid;
 	short* cache;
 	int entries;
 	short* a;
 	short* b;
 	char* error;
+	char* error_mid;
 	int row;
 	int reverse;
 	int step;
@@ -30,21 +31,20 @@ unsigned int d3_QuantizeImagePixels(unsigned char* input, char* output, int widt
 	int r;
 	int g;
 	int bl;
-	unsigned int key;
+	int key;
+	int two;
 	int index;
 	int dr;
 	int dg;
 	int db;
-	unsigned char* clamp_mid;
 
-	i = 0;
 	if (!dither) {
 		count = (unsigned int) width * height;
 		map = malloc(32768);
 		if (!map) {
 			return 0;
 		}
-		for (; i < 32768; i++) {
+		for (i = 0; i < 32768; i++) {
 			if (d3_OctreeLevels[5][i].count) {
 				map[i] = d3_FindNearestPaletteColor(
 					(unsigned char) ((i >> 7) & 128) | (unsigned char) ((unsigned char) (i & 4) * 2) |
@@ -73,6 +73,7 @@ unsigned int d3_QuantizeImagePixels(unsigned char* input, char* output, int widt
 	a = malloc(entries * 2);
 	b = malloc(entries * 2);
 	error = malloc(512);
+	error_mid = error + 256;
 	if (clamp && cache && a && b && error) {
 		for (x = 0; x < width * 3 + 6; x++) {
 			a[x] = 0;
@@ -80,18 +81,18 @@ unsigned int d3_QuantizeImagePixels(unsigned char* input, char* output, int widt
 		memset(cache, 255, 65536);
 		for (x = 0; x < 256; x++) {
 			clamp[x] = 0;
-			clamp_mid[x] = x;
+			clamp[x + 256] = x;
 			clamp[x + 512] = 255;
 		}
 		for (x = 0; x < 256; x++) {
 			error[x] = -20;
-			error[256 + x] = 20;
+			error[x + 256] = 20;
 		}
 		for (x = -20; x <= 20; x++) {
-			error[256 + x] = x;
+			error[x + 256] = x;
 		}
 		for (row = 0; row < height; row++) {
-			if (!(!reverse)) {
+			if (reverse) {
 				step = -1;
 				input += width * 3 - 3;
 				output += width - 1;
@@ -103,10 +104,8 @@ unsigned int d3_QuantizeImagePixels(unsigned char* input, char* output, int widt
 				up = a + 3;
 				down = b + width * 3;
 			}
-			down[2] = 0;
-			down[1] = 0;
-			down[0] = 0;
-			for (x = width; x > 0; x--) {
+			down[0] = down[1] = down[2] = 0;
+			for (x = 0; x < width; x++) {
 				r = clamp_mid[input[0] + ((up[0] + 8) >> 4)];
 				g = clamp_mid[input[1] + ((up[1] + 8) >> 4)];
 				bl = clamp_mid[input[2] + ((up[2] + 8) >> 4)];
@@ -114,35 +113,37 @@ unsigned int d3_QuantizeImagePixels(unsigned char* input, char* output, int widt
 				if (cache[key] < 0) {
 					cache[key] = d3_FindNearestPaletteColor(r, g, bl);
 				}
+				*output = (unsigned char) cache[key];
+				index = cache[key];
+				dr = error_mid[r - d3_OctreePalette[0][index]];
+				dg = error_mid[g - d3_OctreePalette[1][index]];
+				db = error_mid[bl - d3_OctreePalette[2][index]];
+				two = dr * 2;
+				down[-3] = dr;
+				dr += two;
+				down[3] += dr;
+				dr += two;
+				down[0] += dr;
+				dr += two;
+				up[3] += dr;
+				two = dg * 2;
+				down[-2] = dg;
+				dg += two;
+				down[4] += dg;
+				dg += two;
+				down[1] += dg;
+				dg += two;
+				up[4] += dg;
+				two = db * 2;
+				down[-1] = db;
+				db += two;
+				down[5] += db;
+				db += two;
+				down[2] += db;
+				db += two;
+				up[5] += db;
 				up += 3;
 				down -= 3;
-				*output = *(unsigned char*) &cache[key];
-				index = cache[key];
-				dr = error[256 + r - d3_OctreePalette[0][index]];
-				dg = error[256 + g - d3_OctreePalette[1][index]];
-				db = error[256 + bl - d3_OctreePalette[2][index]];
-				key = dr + dr;
-				down[0] = dr;
-				dr += key;
-				down[6] += (short) dr;
-				dr += key;
-				down[3] += (short) dr;
-				key += dr;
-				up[0] += (short) key;
-				key = dg + dg;
-				down[1] = dg;
-				dg += key;
-				down[7] += (short) dg;
-				dg += key;
-				up[1] += (short) (key += dg);
-				down[4] += (short) dg;
-				key = db + db;
-				down[2] = db;
-				db += key;
-				down[8] += (short) db;
-				db += key;
-				down[5] += (short) db;
-				up[2] += (short) (key += db);
 				input += step * 3;
 				output += step;
 			}

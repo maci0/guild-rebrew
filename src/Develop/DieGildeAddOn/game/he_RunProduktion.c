@@ -56,8 +56,10 @@ int he_MessageBoxQuickjump(
 
 /* Field offsets and names below are inferred from the complete native body.
  * The original event type and its complete allocation remain unresolved. */
+/* ADDRESS: GOLD 0x005694b0 */
 /* ADDRESS: GOLDDETL 0x00557820 */
 /* ADDRESS: GOLDDE 0x00569210 */
+/* ADDRESS: GOLDTL 0x00571870 */
 void he_RunProduktion(char* action)
 {
 	BUILDING_RECORD* gebaeude;
@@ -69,11 +71,7 @@ void he_RunProduktion(char* action)
 	unsigned short* eintrag;
 	char* rezept;
 	struct unit* nachricht;
-	/* Native shares one stack word: favor-worker count then last-time pointer. */
-	union {
-		int anzahl;
-		pos14_7f4c00* letzte_zeit;
-	} anzahl_oder_letzte_zeit;
+	int anzahl;
 	pos14_7f4c00* naechste_zeit;
 	char bild[260];
 	char text[1024];
@@ -81,9 +79,11 @@ void he_RunProduktion(char* action)
 	float leistung;
 	float arbeitsleistung;
 	float summe;
+	float dauer;
 	int i;
 	int* arbeiter_id;
 	int differenz;
+	int produziert;
 	int nachricht_typ;
 
 	bild[0] = 0;
@@ -244,7 +244,7 @@ void he_RunProduktion(char* action)
 				leistung *= 0.5;
 			}
 			if (((HE_ACTION_RECORD*) action)->f_d0.u8[0] >= 60) {
-				anzahl_oder_letzte_zeit.anzahl = 0;
+				anzahl = 0;
 				summe = 0.0f;
 				arbeiter_id = (int*) (action + 0x8c);
 				for (i = 8; i != 0; --i, ++arbeiter_id) {
@@ -261,7 +261,8 @@ void he_RunProduktion(char* action)
 						if (arbeiter != 0) {
 							arbeitsleistung = gm_GetEntityHealthRatio(arbeiter);
 							if (arbeiter[0x165] == 27 || arbeiter[0x165] == 28) {
-								arbeitsleistung = (gm_GetEntitySkill(arbeiter, 1) + 0.5) * arbeitsleistung;
+								dauer = gm_GetEntitySkill(arbeiter, 1);
+								arbeitsleistung = (dauer + 0.5) * arbeitsleistung;
 								if (arbeiter[0x1b4] & 1) {
 									arbeitsleistung = 0.01f;
 								}
@@ -275,17 +276,15 @@ void he_RunProduktion(char* action)
 									(char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[gebaeude->slot_index.u16],
 									0x2ba
 								)) {
-								summe += arbeitsleistung * 1.25f;
+								arbeitsleistung *= 1.25f;
 							}
-							else {
-								summe += arbeitsleistung;
-							}
+							summe += arbeitsleistung;
 						}
-						++anzahl_oder_letzte_zeit.anzahl;
+						++anzahl;
 					}
 				}
-				if (anzahl_oder_letzte_zeit.anzahl != 0) {
-					*(float*) (action + 0xd4) = summe / anzahl_oder_letzte_zeit.anzahl;
+				if (anzahl != 0) {
+					*(float*) (action + 0xd4) = summe / anzahl;
 					if (he_HasZigeunerAction0x9f(
 							(char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[gebaeude->slot_index.u16]
 						)) {
@@ -297,9 +296,8 @@ void he_RunProduktion(char* action)
 					(gm_CalcAvgEntityFavor(gebaeude->slot_index.u16, 8, (int*) (action + 0x8c)) - 0.5) * 0.25;
 				action[0xd0] = 0;
 			}
-			anzahl_oder_letzte_zeit.letzte_zeit = (pos14_7f4c00*) (action + 0x60);
 			differenz = ((int (*)(pos14_7f4c00*, pos14_7f4c00*, int))
-							 gm_CalcElapsedWorkMinutes)(anzahl_oder_letzte_zeit.letzte_zeit, &gm_GameTime, 0);
+							 gm_CalcElapsedWorkMinutes)((pos14_7f4c00*) (action + 0x60), &gm_GameTime, 0);
 			if (differenz > 0) {
 				action[0xd0] += differenz;
 			}
@@ -307,7 +305,7 @@ void he_RunProduktion(char* action)
 				leistung += 0.1f;
 			}
 			leistung =
-				(leistung + (gebaeude->work_intensity_level - 2) * 0.1 + ((HE_ACTION_RECORD*) action)->f_cc.f32) *
+				(leistung + ((HE_ACTION_RECORD*) action)->f_cc.f32 + (gebaeude->work_intensity_level - 2) * 0.1) *
 				*(float*) (action + 0xd4);
 			if (!gm_ResolveEntityById(0, (void**) &lager, 0, ((HE_ACTION_RECORD*) action)->f_c0) ||
 				(lager->type.s16 != 0x2a && lager->type.s16 != 0x116)) {
@@ -382,7 +380,7 @@ void he_RunProduktion(char* action)
 						d3_FreeEventGfxSlot(((HE_ACTION_RECORD*) action)->event_gfx_slot.ip);
 						((HE_ACTION_RECORD*) action)->event_gfx_slot.ip = 0;
 					}
-					*anzahl_oder_letzte_zeit.letzte_zeit = *(pos14_7f4c00*) (action + 0x52);
+					*(pos14_7f4c00*) (action + 0x60) = *(pos14_7f4c00*) (action + 0x52);
 				}
 				naechste_zeit = (pos14_7f4c00*) (action + 0x52);
 				if (gm_CompareGameTime(naechste_zeit, &gm_GameTime) >= 0) {
@@ -390,24 +388,23 @@ void he_RunProduktion(char* action)
 				}
 				do {
 					rezept = ((char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[((HE_ACTION_RECORD*) action)->f_ac.u16]);
-					differenz = ((int (*)(pos14_7f4c00*, pos14_7f4c00*, int))
-									 gm_CalcElapsedWorkMinutes)(anzahl_oder_letzte_zeit.letzte_zeit, naechste_zeit, 0);
-					i = 0;
+					dauer = ((int (*)(pos14_7f4c00*, pos14_7f4c00*, int))
+								 gm_CalcElapsedWorkMinutes)((pos14_7f4c00*) (action + 0x60), naechste_zeit, 0);
+					produziert = 0;
 					((HE_ACTION_RECORD*) action)->f_b4.f32 -=
-						(float) differenz *
-						(((HE_ACTION_RECORD*) action)->f_14 * 1.3f + ((HE_ACTION_RECORD*) action)->f_18) * leistung;
+						dauer * (((HE_ACTION_RECORD*) action)->f_14 * 1.3f + ((HE_ACTION_RECORD*) action)->f_18) *
+						leistung;
 					if (((HE_ACTION_RECORD*) action)->f_b4.f32 <= 0.0f) {
 						do {
-							++i;
-							((HE_ACTION_RECORD*) action)->f_b4.f32 = (double) ((OBJECT_PROTOTYPE*) rezept)->value_022 +
-																	 ((HE_ACTION_RECORD*) action)->f_b4.f32;
+							++produziert;
+							((HE_ACTION_RECORD*) action)->f_b4.f32 += ((OBJECT_PROTOTYPE*) rezept)->value_022;
 							*(float*) (action + 0xb8) = ((HE_ACTION_RECORD*) action)->f_b4.f32;
 						} while (((HE_ACTION_RECORD*) action)->f_b4.f32 <= 0.0f);
-						if (i != 0) {
+						if (produziert != 0) {
 							((HE_ACTION_RECORD*) action)->f_c4.s32 = cm_SendProdObjekt(
 								((HE_ACTION_RECORD*) action)->f_c0,
 								((HE_ACTION_RECORD*) action)->f_ac.u16,
-								i
+								produziert
 							);
 							goto lager_done;
 						}
@@ -424,7 +421,7 @@ void he_RunProduktion(char* action)
 						);
 					}
 				lager_done:
-					*anzahl_oder_letzte_zeit.letzte_zeit = *naechste_zeit;
+					*(pos14_7f4c00*) (action + 0x60) = *naechste_zeit;
 					gm_AddTime(naechste_zeit, 0, 1, 0);
 				} while (gm_CompareGameTime(naechste_zeit, &gm_GameTime) < 0);
 				return;
@@ -474,7 +471,7 @@ void he_RunProduktion(char* action)
 			((HE_ACTION_RECORD*) action)->f_c8.s32 = 1;
 			((HE_ACTION_RECORD*) action)->f_c4.s32 = -1;
 			gm_AddTime((pos14_7f4c00*) (action + 0x52), 0, 5, 0);
-			*anzahl_oder_letzte_zeit.letzte_zeit = *(pos14_7f4c00*) (action + 0x52);
+			*(pos14_7f4c00*) (action + 0x60) = *(pos14_7f4c00*) (action + 0x52);
 			return;
 		case 0:
 			((HE_ACTION_RECORD*) action)->action_state = ((HE_ACTION_RECORD*) action)->action_state + 1;
