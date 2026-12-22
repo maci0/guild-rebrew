@@ -158088,7 +158088,9 @@ section = ".data"
 kind = "GLOBAL"
 link_symbol = "_g_7f4ca2"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-22T13:21:41+00:00"
+storage_kind = "alias"
+backing = "gm_EntitySlotTable"
 
 ["GOLDDE.0x00770b84"]
 name = "gm_EntityIdField"
@@ -158097,7 +158099,9 @@ size = 4
 section = ".data"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-22T13:21:41+00:00"
+storage_kind = "alias"
+backing = "gm_EntitySlotTable"
 
 ["GOLDDE.0x00770b8a"]
 name = "gm_EntityAgeField"
@@ -158106,7 +158110,9 @@ size = 2
 section = ".data"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-22T13:21:41+00:00"
+storage_kind = "alias"
+backing = "gm_EntitySlotTable"
 
 ["GOLDDE.0x00770ba0"]
 name = "gm_EntityAgeLimitField"
@@ -158115,7 +158121,9 @@ size = 4
 section = ".data"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-22T13:21:41+00:00"
+storage_kind = "alias"
+backing = "gm_EntitySlotTable"
 
 ["GOLDDE.0x00770ce4"]
 name = "gm_EntityOccupationCode"
@@ -158124,7 +158132,9 @@ size = 1
 section = ".data"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-22T13:21:41+00:00"
+storage_kind = "alias"
+backing = "gm_EntitySlotTable"
 
 ["GOLDDE.0x007d5f80"]
 name = "g_entity_base"
