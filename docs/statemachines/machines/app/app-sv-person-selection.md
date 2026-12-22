@@ -97,7 +97,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `sv_UpdateObjectSelection` | native disassembly | RELOC | GOLDTL `0x00531620` | [`sv_UpdateObjectSelection.c`](../../../../src/Develop/DieGildeAddOn/game/sv_UpdateObjectSelection.c) |
 | `sv_HandleObjects` | native disassembly | RELOC | GOLDTL `0x005305d0` | [`sv_HandleObjects.c`](../../../../src/Develop/DieGildeAddOn/game/sv_HandleObjects.c) |
-| `sv_ClearObjectSelection` | C source | EXACT | GOLDTL `0x005305a0` | [`sv_HandleObjects.c`](../../../../src/Develop/DieGildeAddOn/game/sv_HandleObjects.c) |
+| `sv_ClearObjectSelection` | C source | RELOC | GOLDTL `0x005305a0` | [`sv_HandleObjects.c`](../../../../src/Develop/DieGildeAddOn/game/sv_HandleObjects.c) |
 
 ## Findings
 

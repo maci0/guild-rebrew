@@ -137,7 +137,7 @@
       "from": "idle",
       "to": "route",
       "event": "turn-end",
-      "src": "d2_mission_dialogs.c:52",
+      "src": "d2_mission_dialogs.c:54",
       "doc": "A mission turn ended while the world HUD is shown."
     },
     {
@@ -147,7 +147,7 @@
       "calls": [
         "d2_FinishHistoryMissionDialog"
       ],
-      "src": "d2_mission_dialogs.c:60",
+      "src": "d2_mission_dialogs.c:62",
       "doc": "In single player the history mission dialog is finished directly."
     },
     {
@@ -157,7 +157,7 @@
       "calls": [
         "d2_RunActiveHistoryMissionDialog"
       ],
-      "src": "d2_mission_dialogs.c:31",
+      "src": "d2_mission_dialogs.c:33",
       "doc": "The holder of the history mission chooses a follow up mission, continues, or leaves."
     },
     {
@@ -167,7 +167,7 @@
       "calls": [
         "d2_RunMissionDialog"
       ],
-      "src": "d2_mission_dialogs.c:33",
+      "src": "d2_mission_dialogs.c:35",
       "doc": "The holder of an ordinary mission gets the mission dialog."
     },
     {
@@ -184,7 +184,7 @@
         "d2_RunMissionBriefingDialog",
         "io_AppendText"
       ],
-      "src": "d2_mission_dialogs.c:43",
+      "src": "d2_mission_dialogs.c:45",
       "doc": "Other players of the history mission see the briefing in the special_mission form and wait (d2_WaitHistoryMissionDialog.c:38-48)."
     },
     {
@@ -193,7 +193,7 @@
       "calls": [
         "d2_ShowMissionDialog"
       ],
-      "src": "d2_mission_dialogs.c:45",
+      "src": "d2_mission_dialogs.c:47",
       "doc": "Other players of an ordinary mission only see the mission briefing."
     },
     {
@@ -281,7 +281,7 @@
       "from": "done",
       "to": "route",
       "event": "turn-end",
-      "src": "d2_mission_dialogs.c:52",
+      "src": "d2_mission_dialogs.c:54",
       "doc": "The frame loop calls again on a later frame while gm_ActiveMissionEntityId is still set."
     }
   ],

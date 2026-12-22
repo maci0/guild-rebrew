@@ -145,7 +145,7 @@
         "evt_RequestScriptExit"
       ],
       "doc": "The building is destroyed: its smoke script is asked to exit and the id is cleared.",
-      "src": "command.c:6632"
+      "src": "command.c:6628"
     }
   ],
   "notes": [

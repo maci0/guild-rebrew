@@ -174,7 +174,7 @@
       "to": "clean",
       "event": "scene-update-end",
       "doc": "The scene update has run; the per-frame state is reset, which ends the deferred relight.",
-      "src": "d3_ResetSceneState.c:32"
+      "src": "d3_ResetSceneState.c:33"
     }
   ],
   "notes": [

@@ -106,7 +106,7 @@
     "d2_CreateRadioGroup"
    ],
    "doc": "The game calls the function, which starts this dialog.",
-   "src": "d2_RunChooseCharacterIntroDialog.c:47"
+   "src": "d2_RunChooseCharacterIntroDialog.c:44"
   },
   {
    "from": "open",
@@ -116,7 +116,7 @@
     "ret = 1"
    ],
    "doc": "The player confirms with the accept button.",
-   "src": "d2_RunChooseCharacterIntroDialog.c:64"
+   "src": "d2_RunChooseCharacterIntroDialog.c:61"
   },
   {
    "from": "open",
@@ -126,14 +126,14 @@
     "ret = 1"
    ],
    "doc": "The player confirms with Enter.",
-   "src": "d2_RunChooseCharacterIntroDialog.c:64"
+   "src": "d2_RunChooseCharacterIntroDialog.c:61"
   },
   {
    "from": "open",
    "to": "cancelled",
    "event": "click-cancel",
    "doc": "The player presses the cancel button.",
-   "src": "d2_RunChooseCharacterIntroDialog.c:68"
+   "src": "d2_RunChooseCharacterIntroDialog.c:65"
   },
   {
    "from": "open",
@@ -143,7 +143,7 @@
     "ret = -1"
    ],
    "doc": "The player presses Esc to leave the dialog.",
-   "src": "d2_RunChooseCharacterIntroDialog.c:59"
+   "src": "d2_RunChooseCharacterIntroDialog.c:56"
   },
   {
    "from": "open",
@@ -153,7 +153,7 @@
     "ret = -1"
    ],
    "doc": "The player right clicks, which dismisses the dialog.",
-   "src": "d2_RunChooseCharacterIntroDialog.c:59"
+   "src": "d2_RunChooseCharacterIntroDialog.c:56"
   }
  ],
  "notes": [

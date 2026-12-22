@@ -154,7 +154,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `WinMain` | native disassembly | RELOC | GOLDTL `0x00544c50` | [`WinMain.c`](../../../../src/Develop/DieGildeAddOn/game/WinMain.c) |
-| `main_InitComMovieState` | C source | EXACT | GOLDTL `0x0041e620` | [`main_InitComMovieState.c`](../../../../src/Develop/DieGildeAddOn/game/main_InitComMovieState.c) |
+| `main_InitComMovieState` | C source | RELOC | GOLDTL `0x0041e620` | [`main_InitComMovieState.c`](../../../../src/Develop/DieGildeAddOn/game/main_InitComMovieState.c) |
 
 ## Sub-machines
 

@@ -107,7 +107,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `authority` | input | bool | 1 |  | flags & 2 (+0x78): this peer created and drives the action. Set only on the peer that issued the create request. Requesters put bit 2 in the request (for example amt_SendAction0x45.c:51); cm_ExCreateEvent.c:38-41 replaces it by bit 4 (replica) on a networked client that runs the create command without a status cell, and cm_ExecCommand passes a status cell only for commands this client queued itself (cm_IsQueuedCommandComplete.c:148-153). Without a network socket (cm_ExCreateEvent.c:29) the bit stays as requested. |
+| `authority` | input | bool | 1 |  | flags & 2 (+0x78): this peer created and drives the action. Set only on the peer that issued the create request. Requesters put bit 2 in the request (for example amt_SendAction0x45.c:51); cm_ExCreateEvent.c:38-41 replaces it by bit 4 (replica) on a networked client that runs the create command without a status cell, and cm_ExecCommand passes a status cell only for commands this client queued itself (cm_IsQueuedCommandComplete.c:149-154). Without a network socket (cm_ExCreateEvent.c:29) the bit stays as requested. |
 | `cmd_done` | input | bool | 1 |  | pending_command_id is -1 or cm_GetCommandStatus(pending_command_id) != 0. he_RunDuellCutscene returns at once while this is 0. |
 | `lookup_failed` | input | bool | 0 |  | At creation, challenger or target was not found. Only then does the create handler test bit 0x400 (see notes). |
 | `already_duelling` | input | bool | 0 |  | Bit 0x400 is set on challenger or target at creation. |

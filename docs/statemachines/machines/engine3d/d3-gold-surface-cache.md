@@ -100,6 +100,6 @@ stateDiagram-v2
 ## Notes
 
 - Slot layout: +0 surface interface, +4 second interface, +8 width (0 = empty), +0xc store tick (0x63343c), +0x10 format bit (texture+0x68 bit 2), +0x11 bit 3 of texture+0x68. Slot array 0x633f08.
-- d3_ReleaseSceneResourceData (d3_ReleaseSceneResourceData.c:11) only stores a texture whose name starts with '*' and that has both interfaces, and only while surfaces are enabled.
+- d3_ReleaseSceneResourceData (d3_ReleaseSceneResourceData.c:12) only stores a texture whose name starts with '*' and that has both interfaces, and only while surfaces are enabled.
 - When the pool is not full but no slot has width 0 (lines 147 to 160), the released surfaces are neither cached nor released; with consistent bookkeeping this branch is not reached.
 - d3_EvictOrCacheSurface and d3_AcquireCachedSurface were read from native code (0x0045f780, 0x0045f8c0); both follow the C bodies.

@@ -180,7 +180,7 @@
         "mask = ini_value"
       ],
       "doc": "The saved filter settings replace the whole mask, 0 (no type set) when the ini has no entry.",
-      "src": "main_LoadMessageFilterMask.c:31"
+      "src": "main_LoadMessageFilterMask.c:32"
     },
     {
       "from": "idle",
@@ -200,7 +200,7 @@
         "ret = (mask & bits) != 0"
       ],
       "doc": "The masked bits are returned (the model keeps only whether any is set).",
-      "src": "io_TestMessageFilterMask.c:4"
+      "src": "io_TestMessageFilterMask.c:5"
     }
   ],
   "notes": [

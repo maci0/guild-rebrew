@@ -97,6 +97,6 @@ stateDiagram-v2
 ## Notes
 
 - nt_ConnectTcp overwrites nt_ClientSocket with -1 at its start without closing an open socket (nt_ConnectTcp.c:77).
-- Readers of nt_ConnectionClosed outside this unit: cm_IsQueuedCommandComplete.c:88, cm_EnqueueClientPacket.c:33, cm_FlushPendingDataPackets.c:34, hst_ShowDueHistoryScroll.c:20.
+- Readers of nt_ConnectionClosed outside this unit: cm_IsQueuedCommandComplete.c:89, cm_EnqueueClientPacket.c:33, cm_FlushPendingDataPackets.c:34, hst_ShowDueHistoryScroll.c:20.
 - GOLD builds the connect function as nt_ConnectToHost (nt_ConnectToHost.c, 0x00424990, RELOC) and the receive function as nt_ReceivePacketFragments. GOLDDETL nt_ConnectTcp (0x0041dc80, NEAR_MATCHING) and GOLD nt_ConnectToHost (0x00424990) are instruction for instruction equal to GOLDTL nt_ConnectTcp (0x00420db0, RELOC) once addresses are masked; the calls go to the same functions under edition names (nt_LogWinsockError in GOLDTL and GOLDDETL, nt_ReportWinsockError in GOLD) and only the trailing padding differs.
 - net.c holds the server build's copies (nt_Connect, nt_Disconnect, nt_Recv, nt_Send). The linker discards them from server.dll because nothing calls them (net.c:1).

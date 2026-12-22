@@ -119,8 +119,8 @@
       "actions": [
         "ret = 1"
       ],
-      "doc": "Type 7 nodes report complete but cm_ExecCommand never runs them (cm_IsQueuedCommandComplete.c:133).",
-      "src": "cm_IsQueuedCommandComplete.c:15"
+      "doc": "Type 7 nodes report complete but cm_ExecCommand never runs them (cm_IsQueuedCommandComplete.c:134).",
+      "src": "cm_IsQueuedCommandComplete.c:16"
     },
     {
       "from": "pending",
@@ -130,8 +130,8 @@
       "actions": [
         "ret = 0"
       ],
-      "doc": "First fragment missing, or a later link missing (cm_IsQueuedCommandComplete.c:39).",
-      "src": "cm_IsQueuedCommandComplete.c:26"
+      "doc": "First fragment missing, or a later link missing (cm_IsQueuedCommandComplete.c:40).",
+      "src": "cm_IsQueuedCommandComplete.c:27"
     },
     {
       "from": "pending",
@@ -140,7 +140,7 @@
       "actions": [
         "ret = 1"
       ],
-      "src": "cm_IsQueuedCommandComplete.c:43",
+      "src": "cm_IsQueuedCommandComplete.c:44",
       "doc": "All pieces are already there on the first look."
     },
     {
@@ -171,7 +171,7 @@
       "actions": [
         "ret = 1"
       ],
-      "src": "cm_IsQueuedCommandComplete.c:43",
+      "src": "cm_IsQueuedCommandComplete.c:44",
       "doc": "The last missing piece has arrived, so the command may run on this pass."
     },
     {
@@ -181,7 +181,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "cm_IsQueuedCommandComplete.c:26",
+      "src": "cm_IsQueuedCommandComplete.c:27",
       "doc": "Still not all pieces. The command stays in the queue for the next step."
     },
     {

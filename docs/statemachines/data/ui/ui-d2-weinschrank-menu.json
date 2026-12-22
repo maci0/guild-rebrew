@@ -73,21 +73,21 @@
         "d2_RunWeinkellerDialog"
       ],
       "doc": "The player clicked contact_WEINSCHRANK while it is offered, so the game opens d2_RunWeinkellerDialog on top of the room view.",
-      "src": "d2_RunWeinschrankMenu.c:27"
+      "src": "d2_RunWeinschrankMenu.c:28"
     },
     {
       "from": "in-schrank",
       "to": "idle",
       "event": "returned",
       "doc": "That screen has closed and the room hotspots react to clicks again.",
-      "src": "d2_RunWeinschrankMenu.c:27"
+      "src": "d2_RunWeinschrankMenu.c:28"
     },
     {
       "from": "idle",
       "to": "closed",
       "event": "exit",
       "doc": "The frame loop reports that the room view is finished, for example because the player walked out or another screen took over.",
-      "src": "d2_RunWeinschrankMenu.c:20"
+      "src": "d2_RunWeinschrankMenu.c:21"
     }
   ]
 }

@@ -41,9 +41,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Frame loop: hotspots registered | click-schrank |  | In d2_RunWeinkellerDialog | The player clicked contact_WEINSCHRANK while it is offered, so the game opens d2_RunWeinkellerDialog on top of the room view. | `opened = 1` | `d2_RunWeinkellerDialog` | `d2_RunWeinschrankMenu.c:27` |
-| 1 | In d2_RunWeinkellerDialog | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunWeinschrankMenu.c:27` |
-| 2 | Frame loop: hotspots registered | exit |  | HUD loop ended | The frame loop reports that the room view is finished, for example because the player walked out or another screen took over. |  |  | `d2_RunWeinschrankMenu.c:20` |
+| 0 | Frame loop: hotspots registered | click-schrank |  | In d2_RunWeinkellerDialog | The player clicked contact_WEINSCHRANK while it is offered, so the game opens d2_RunWeinkellerDialog on top of the room view. | `opened = 1` | `d2_RunWeinkellerDialog` | `d2_RunWeinschrankMenu.c:28` |
+| 1 | In d2_RunWeinkellerDialog | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunWeinschrankMenu.c:28` |
+| 2 | Frame loop: hotspots registered | exit |  | HUD loop ended | The frame loop reports that the room view is finished, for example because the player walked out or another screen took over. |  |  | `d2_RunWeinschrankMenu.c:21` |
 
 ## Events
 

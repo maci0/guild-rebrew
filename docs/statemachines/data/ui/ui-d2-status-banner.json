@@ -71,14 +71,14 @@
       "event": "show",
       "guard": "text_empty",
       "doc": "An empty text replaces the announcement, so the banner disappears at once.",
-      "src": "d2_ShowStatusBanner.c:27"
+      "src": "d2_ShowStatusBanner.c:29"
     },
     {
       "from": "*",
       "to": "shown",
       "event": "show",
       "doc": "The new announcement replaces any older one and its display time starts again.",
-      "src": "d2_ShowStatusBanner.c:27"
+      "src": "d2_ShowStatusBanner.c:29"
     },
     {
       "from": "shown",

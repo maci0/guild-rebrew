@@ -385,7 +385,7 @@ Game functions cited as the source of a machine.
 | `amt_SendSameOfficeCommand` | [Offices and court overview](machines/offices/offices-overview.md) | source | RELOC |
 | `amt_SendSpecialOfficeSlot` | [Title offices 0x23 to 0x25: nominate, vacate, assign](machines/offices/amt-title-office-cycle.md) | source | RELOC |
 | `amt_SetOfficeType0x27Handle` | [Historical rulers of slots 0x26 and 0x27](machines/offices/amt-historical-ruler-lifecycle.md) | source | RELOC |
-| `amt_SetSpecialOfficeIndex` | [Title offices 0x23 to 0x25: nominate, vacate, assign](machines/offices/amt-title-office-cycle.md) | source | EXACT |
+| `amt_SetSpecialOfficeIndex` | [Title offices 0x23 to 0x25: nominate, vacate, assign](machines/offices/amt-title-office-cycle.md) | source | RELOC |
 | `amt_SetType26OfficeHolder` | [Historical rulers of slots 0x26 and 0x27](machines/offices/amt-historical-ruler-lifecycle.md) | source | RELOC |
 | `amt_SpawnHistoricalOfficeHolders` | [Historical rulers of slots 0x26 and 0x27](machines/offices/amt-historical-ruler-lifecycle.md) | source | RELOC |
 | `amt_SpawnHistoricalOfficeHolders` | [Offices and court overview](machines/offices/offices-overview.md) | source | RELOC |
@@ -873,8 +873,8 @@ Game functions cited as the source of a machine.
 | `d2_FinishHistoryMissionDialog` | [History mission wrap up](machines/ui/ui-d2-finish-history-mission-dialog.md) | native | SIZE_MISMATCH |
 | `d2_FlushDirtyRects` | [Interface repair list per screen page (GOLD)](machines/ui/ui-d2-gold-dirty-rect-pages.md) | source | RELOC |
 | `d2_FlushQueuedQuads` | [2D textured quad queue](machines/ui/ui-d2-quad-queue.md) | native | NEAR_MATCHING |
-| `d2_FrameTimerCallback` | [Rendered frame counter](machines/ui/ui-d2-frame-rate-counter.md) | source | EXACT |
-| `d2_FrameTimerCallback` | [Surfaces, shapes and start-up](machines/ui/map-ui-drawing.md) | source | EXACT |
+| `d2_FrameTimerCallback` | [Rendered frame counter](machines/ui/ui-d2-frame-rate-counter.md) | source | RELOC |
+| `d2_FrameTimerCallback` | [Surfaces, shapes and start-up](machines/ui/map-ui-drawing.md) | source | RELOC |
 | `d2_FreeAnimTrackList` | [2D resource cache entry](machines/ui/ui-d2-resource-cache.md) | source | RELOC |
 | `d2_FreeHudRectSlot` | [HUD click rectangle slots](machines/ui/ui-d2-hud-rect-slots.md) | source | RELOC |
 | `d2_FreeWindowSlot` | [Form slot](machines/ui/ui-d2-form-slot.md) | source | RELOC |
@@ -1268,7 +1268,7 @@ Game functions cited as the source of a machine.
 | `d2_RunTutorialOfficeStep` | [Tutorial office step](machines/ui/ui-d2-tutorial-office-step.md) | source | RELOC |
 | `d2_RunTutorialSchmiedeHud` | [Tutorial Schmiede (smithy) HUD](machines/ui/ui-d2-tutorial-schmiede-hud.md) | source | RELOC |
 | `d2_RunTutorialSchmiedeHud` | [Workshop and guard rooms](machines/ui/map-ui-workshops.md) | source | RELOC |
-| `d2_RunUnterschlagungDialog` | [Unterschlagung (embezzlement) dialog](machines/ui/ui-d2-unterschlagung-dialog.md) | native | NEAR_MATCHING |
+| `d2_RunUnterschlagungDialog` | [Unterschlagung (embezzlement) dialog](machines/ui/ui-d2-unterschlagung-dialog.md) | native | SIZE_MISMATCH |
 | `d2_RunUpgradeTechTreeHud` | [Upgrade tech tree HUD](machines/ui/ui-d2-upgrade-tech-tree-hud.md) | source | RELOC |
 | `d2_RunUpgradeTechTreeHud` | [Workshop and guard rooms](machines/ui/map-ui-workshops.md) | source | RELOC |
 | `d2_RunWacheInteriorHud` | [Wache (guard house) interior HUD](machines/ui/ui-d2-wache-interior-hud.md) | source | RELOC |
@@ -2291,7 +2291,7 @@ Game functions cited as the source of a machine.
 | `gm_KillSpieler` | [Spieler (character) slot lifecycle](machines/game-core/gm-spieler-slot-lifecycle.md) | source | RELOC |
 | `gm_LoadHistoricalTable` | [Historical entry cursor](machines/game-rules/historical-entry-cursor.md) | source | RELOC |
 | `gm_LookupPortraitSpec` | [Custom portrait head set ring](machines/characters/gm-portrait-scratch-ring.md) | native | SIZE_MISMATCH |
-| `gm_NextCyclicShuffledIndex` | [Duel shuffled index pool](machines/cutscenes/gm-cyclic-shuffled-index.md) | source | EXACT |
+| `gm_NextCyclicShuffledIndex` | [Duel shuffled index pool](machines/cutscenes/gm-cyclic-shuffled-index.md) | source | RELOC |
 | `gm_NextEntityQueryMatch` | [gm_ff_Objekt object query iterator](machines/game-core/gm-objekt-query-iterator.md) | source | RELOC |
 | `gm_NextEntityQueryMatch` | [Object query traversal stack](machines/game-core/gm-objekt-query-traversal.md) | source | RELOC |
 | `gm_NextQueryItemMatch` | [gm_ff_Objekt object query iterator](machines/game-core/gm-objekt-query-iterator.md) | source | UNKNOWN |
@@ -2952,7 +2952,7 @@ Game functions cited as the source of a machine.
 | `io_SetMessageFilterMask` | [Message filter mask bits](machines/ui/ui-d2-message-filter-mask.md) | source | RELOC |
 | `io_SetMouseCursorPos` | [Per-frame input polling order](machines/app/app-io-input-frame-poll.md) | source | RELOC |
 | `io_SwapMouseButtons` | [DirectInput mouse event dispatch](machines/app/app-io-mouse-event-dispatch.md) | source | RELOC |
-| `io_TestMessageFilterMask` | [Message filter mask bits](machines/ui/ui-d2-message-filter-mask.md) | source | EXACT |
+| `io_TestMessageFilterMask` | [Message filter mask bits](machines/ui/ui-d2-message-filter-mask.md) | source | RELOC |
 | `io_UpdateMouseClickState` | [Left button click, double click and drag detector](machines/app/app-io-mouse-left-click.md) | source | RELOC |
 | `io_UpdateMouseClickState` | [Per-frame input polling order](machines/app/app-io-input-frame-poll.md) | source | RELOC |
 | `io_UpdateMouseClickState` | [Queued mouse snapshots](machines/app/app-io-input-snapshot-queue.md) | source | RELOC |
@@ -3042,7 +3042,7 @@ Game functions cited as the source of a machine.
 | `main_FadeOutToBlack` | [Loading screen form](machines/ui/ui-d2-loading-screen.md) | source | RELOC |
 | `main_HandleHotkeyAction` | [Frame loop key dispatch](machines/app/app-frame-hotkeys.md) | source | RELOC |
 | `main_HandleHotkeyAction` | [Game speed level keys (main_HandleHotkeyAction)](machines/app/app-game-speed-hotkeys.md) | source | RELOC |
-| `main_InitComMovieState` | [Client program flow (WinMain)](machines/app/app-winmain-program-flow.md) | source | EXACT |
+| `main_InitComMovieState` | [Client program flow (WinMain)](machines/app/app-winmain-program-flow.md) | source | RELOC |
 | `main_InitFrameProfile` | [Frame rate sampling timer](machines/app/app-frame-rate-timer.md) | source | RELOC |
 | `main_InitFrameRateTimer` | [Frame rate sampling timer](machines/app/app-frame-rate-timer.md) | source | RELOC |
 | `main_InitGraphicsAndUi` | [GOLD resolution fallback](machines/runtime/runtime-gold-resolution-fallback.md) | native | STUB |
@@ -3327,8 +3327,8 @@ Game functions cited as the source of a machine.
 | `StartSonnenstrahlen` | [Sun rays fade in and out](machines/engine3d/d3-sun-rays-fade.md) | source | RELOC |
 | `StopSonnenstrahlen` | [Sun rays fade in and out](machines/engine3d/d3-sun-rays-fade.md) | source | RELOC |
 | `StopVideo` | [Movie playback client](machines/ui/ui-video-client-lifecycle.md) | source | RELOC |
-| `sv_ClearObjectSelection` | [Scene click handling (sv_HandleObjects)](machines/app/app-sv-click-target.md) | source | EXACT |
-| `sv_ClearObjectSelection` | [Selected people, selection box and move orders](machines/app/app-sv-person-selection.md) | source | EXACT |
+| `sv_ClearObjectSelection` | [Scene click handling (sv_HandleObjects)](machines/app/app-sv-click-target.md) | source | RELOC |
+| `sv_ClearObjectSelection` | [Selected people, selection box and move orders](machines/app/app-sv-person-selection.md) | source | RELOC |
 | `sv_HandleObjects` | [Scene click handling (sv_HandleObjects)](machines/app/app-sv-click-target.md) | native | RELOC |
 | `sv_HandleObjects` | [Selected people, selection box and move orders](machines/app/app-sv-person-selection.md) | native | RELOC |
 | `sv_UpdateObjectSelection` | [Selected people, selection box and move orders](machines/app/app-sv-person-selection.md) | native | RELOC |

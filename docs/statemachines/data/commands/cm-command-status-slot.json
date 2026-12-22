@@ -176,7 +176,7 @@
         "kind = 0",
         "has_result = 0"
       ],
-      "src": "cm_IsQueuedCommandComplete.c:154",
+      "src": "cm_IsQueuedCommandComplete.c:155",
       "doc": "The command has come back from the server and is about to run. Failure is assumed until the handler says otherwise."
     },
     {
@@ -195,7 +195,7 @@
       "to": "s2",
       "event": "handler-fail",
       "doc": "The handler refused the command. The handle keeps the failure mark. Some handlers set a kind byte on failure, for example cm_ExProdObjekt writes 8 or 6 into byte 1.",
-      "src": "cm_IsQueuedCommandComplete.c:188"
+      "src": "cm_IsQueuedCommandComplete.c:189"
     },
     {
       "from": "s2",
@@ -212,7 +212,7 @@
       "from": "s0",
       "to": "s2",
       "event": "connection-closed",
-      "src": "cm_IsQueuedCommandComplete.c:92",
+      "src": "cm_IsQueuedCommandComplete.c:93",
       "doc": "The connection broke while the request was under way. It will never be answered, so it counts as failed.",
       "actions": [
         "kind = 0",
@@ -224,7 +224,7 @@
       "to": "s2",
       "event": "connection-closed",
       "doc": "The connection broke. All handles are forced to 'failed' so that no caller waits forever. The drain loop writes 2 into every slot, used or not.",
-      "src": "cm_IsQueuedCommandComplete.c:101"
+      "src": "cm_IsQueuedCommandComplete.c:102"
     },
     {
       "from": "s0",

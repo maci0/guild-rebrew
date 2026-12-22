@@ -140,7 +140,7 @@
         "has_a = 0",
         "has_b = 0"
       ],
-      "src": "d2_RunRoomSlotDialog.c:41",
+      "src": "d2_RunRoomSlotDialog.c:42",
       "calls": [
         "d2_LoadForm",
         "d2_CenterDialogWindows",
@@ -155,7 +155,7 @@
       "actions": [
         "has_a = !a_full"
       ],
-      "src": "d2_RunRoomSlotDialog.c:59",
+      "src": "d2_RunRoomSlotDialog.c:60",
       "calls": [
         "io_AppendText",
         "d2_GetWindowListItem"
@@ -169,7 +169,7 @@
         "has_a = !a_full",
         "has_b = !b_full"
       ],
-      "src": "d2_RunRoomSlotDialog.c:44",
+      "src": "d2_RunRoomSlotDialog.c:45",
       "calls": [
         "io_AppendText",
         "d2_GetWindowListItem"
@@ -185,7 +185,7 @@
         "result = 1",
         "close_requested = 1"
       ],
-      "src": "d2_RunRoomSlotDialog.c:68",
+      "src": "d2_RunRoomSlotDialog.c:69",
       "doc": "The player buys the first slot kind. The caller performs the purchase."
     },
     {
@@ -197,7 +197,7 @@
         "result = 2",
         "close_requested = 1"
       ],
-      "src": "d2_RunRoomSlotDialog.c:72",
+      "src": "d2_RunRoomSlotDialog.c:73",
       "doc": "The player buys the second slot kind. The caller performs the purchase."
     },
     {
@@ -207,7 +207,7 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunRoomSlotDialog.c:76",
+      "src": "d2_RunRoomSlotDialog.c:77",
       "doc": "The player closes the dialog without buying."
     },
     {
@@ -217,7 +217,7 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunRoomSlotDialog.c:80",
+      "src": "d2_RunRoomSlotDialog.c:81",
       "doc": "The player cancels without buying."
     },
     {
@@ -225,7 +225,7 @@
       "to": "closed",
       "event": "frame",
       "guard": "close_requested",
-      "src": "d2_RunRoomSlotDialog.c:83",
+      "src": "d2_RunRoomSlotDialog.c:84",
       "calls": [
         "d2_DestroyForm"
       ],
@@ -235,7 +235,7 @@
       "from": "open",
       "to": "open",
       "event": "frame",
-      "src": "d2_RunRoomSlotDialog.c:83",
+      "src": "d2_RunRoomSlotDialog.c:84",
       "doc": "Nothing asked for a close, so the dialog stays on screen for another frame."
     }
   ],

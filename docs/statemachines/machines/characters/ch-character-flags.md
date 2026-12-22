@@ -64,8 +64,8 @@ stateDiagram-v2
 | 5 | Character exists | anim-event-end |  | Character exists | The animation event released the character. | `anim_event = 0` |  | `ch_RunAnimationEvent.c:65` |
 | 6 | Character exists | pause |  | Character exists | The character is frozen and skipped by the per frame update. | `paused = 1` |  | `ch_animation_camera.c:29` |
 | 7 | Character exists | resume |  | Character exists | The character animates again. | `paused = 0` |  | `ch_animation_camera.c:37` |
-| 8 | Character exists | walk-end-debug |  | Character exists | A debug marker records that a walk ended on this character. | `walk_debug = 1` |  | `ch_WalkOnPath.c:90` |
-| 9 | Character exists | walk-start |  | Character exists | A new walk clears the debug marker. | `walk_debug = 0` |  | `ch_BuildWalkPath.c:75` |
+| 8 | Character exists | walk-end-debug |  | Character exists | A debug marker records that a walk ended on this character. | `walk_debug = 1` |  | `ch_WalkOnPath.c:87` |
+| 9 | Character exists | walk-start |  | Character exists | A new walk clears the debug marker. | `walk_debug = 0` |  | `ch_BuildWalkPath.c:76` |
 | 10 | Character exists | idle-pass |  | Character exists | Only when the idle avoidance branch does not apply. | `walk_debug = 0` |  | `ch_Update.c:93` |
 | 11 | Character exists | stand-up-done |  | Character exists | The character no longer counts as sitting. | `sitting = 0` |  | `ch_ClearSitting.c:33` |
 | 12 | Character exists | hide |  | Character exists | The character disappears from the player's view, because it is not drawn while the bit is set. | `hidden = 1` |  | `ch_SetVisible.c:64` |
@@ -152,7 +152,7 @@ stateDiagram-v2
 - Mask 0x0400 is set by d3_UpdateConquerFlag.c:52 on the character of the entity that conquered a flag; no reader of it was found in the reconstructed C, so its effect is unknown.
 - Other writers outside this slice's candidate list: d2_DispatchDebugHotkey.c:177 sets 0x1000 on a debug-spawned character, d2_ChooseCharacterModel.c:232 sets 0x0008 on the model shown in the character choice screen, and ch_WalkOnPath58.c:81 clears 0x0008 when that walk starts.
 - Bit 0x0002 is also set and cleared by ch_ExecPlayAnimation.c:18 and :24 and set by ch_ExecuteAttachAnimation.c:30, bit 0x0004 by ch_SetObjectAnimationPaused.c:20. Those files are outside this slice's candidate list.
-- Bit 0x0008 is set at every walk removal path while ch_SceneDebugSwitch is nonzero: ch_WalkOnPath.c:90, :159, :188, ch_UpdateWalkOnPath.c:122, :202, ch_StartWalkAnimation.c:71, ch_BuildWalkPath.c:100, :167, ch_WalkOnPath58.c:156, :273, :460.
+- Bit 0x0008 is set at every walk removal path while ch_SceneDebugSwitch is nonzero: ch_WalkOnPath.c:87, :156, :185, ch_UpdateWalkOnPath.c:122, :202, ch_StartWalkAnimation.c:71, ch_BuildWalkPath.c:101, :168, ch_WalkOnPath58.c:156, :273, :460.
 - ch_ApplyCharacterSeparation is SIZE_MISMATCH; the set (0x00402f62) and clear (0x00402fcd) of bit 0x0001 were read from the disassembly.
 - GOLD ch_SetVisible also refreshes object lighting when showing.
 - ch_ApplyCharacterSeparation (0x00402d00), the only setter of bit 0x0001 listed here, has no call, jump or data reference in GoldTL (byte scan; a computed pointer is not ruled out), so it is probably unused in the shipped game.

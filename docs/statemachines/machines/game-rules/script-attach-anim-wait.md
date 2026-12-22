@@ -68,6 +68,6 @@ stateDiagram-v2
 
 ## Notes
 
-- AttachAnim sets layer bit 0x10, plus 0x08 when kind is 0, with queue 1 and loop 1. AttachAnimLooped sets layer 0x10 only when kind is 1, passes kind as mode, and logs 'AttachAnimLooped(): Could not find animation-file...' when the attach fails (AttachAnimLooped.c:73).
+- AttachAnim sets layer bit 0x10, plus 0x08 when kind is 0, with queue 1 and loop 1. AttachAnimLooped sets layer 0x10 only when kind is 1, passes kind as mode, and logs 'AttachAnimLooped(): Could not find animation-file...' when the attach fails (AttachAnimLooped.c:74).
 - The poll branch is taken when evt_WaitingScriptTask is set and its field +0x44 equals the function itself (AttachAnim.c:29).
-- AttachAnimLooped also tests the draw data pointer for null in the poll loop (AttachAnimLooped.c:43).
+- AttachAnimLooped also tests the draw data pointer for null in the poll loop (AttachAnimLooped.c:44).
