@@ -32,6 +32,8 @@ int ai_StartWohnsitzKaufen(int a1, char* entityRec, int phaseFlag, char* decisio
 {
 	extern float flt_0_25;
 	int A;
+	int v;
+	int w;
 	int i;
 	unsigned char* e;
 	HE_ACTION_RECORD* t;
@@ -40,7 +42,6 @@ int ai_StartWohnsitzKaufen(int a1, char* entityRec, int phaseFlag, char* decisio
 	int q[4];
 	int B;
 	int r;
-	int v;
 	char buf[0x220];
 	BUILDING_PROTOTYPE* prot;
 
@@ -91,7 +92,8 @@ int ai_StartWohnsitzKaufen(int a1, char* entityRec, int phaseFlag, char* decisio
 	}
 	return 0;
 found:
-	A = (gm_GetSeasonTreasury(entityRec, gm_ActiveTownIndex) * flt_0_66);
+	A = gm_GetSeasonTreasury(entityRec, gm_ActiveTownIndex);
+	A = A * flt_0_66;
 	r = gm_CheckPrivilege(1, (int) entityRec, (int) buf);
 	q[0] = (r == 2 || r == 4);
 	r = gm_CheckPrivilege(5, (int) entityRec, (int) buf);
@@ -108,73 +110,40 @@ found:
 	}
 	if (*decisionMsg == 0) {
 		e = (unsigned char*) gm_StartFilteredEntitySearch(1, 6);
-		if (*decisionMsg != 0) {
-			goto ret16;
-		}
-	loop1:
-		if (e == 0) {
-			goto end1;
-		}
-		{
-			if (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*e].category == 2 && (e[0x5a] & 2) != 0) {
-				if (*e == 4 && q[0] != 0) {
-					goto act1;
-				}
-				if (*e == 5 && q[1] != 0) {
-					goto act1;
-				}
-				if (*e == 6 && q[2] != 0) {
-					goto act1;
-				}
-				if (*e == 7 && q[3] != 0) {
-					goto act1;
-				}
-				goto next_ent;
-			act1:
-				t = he_StartHandlungSearch(1, 0, 0x1b);
-				if (t != 0) {
-					do {
-						if (t->f_ac.s32 == *(int*) (e + 1)) {
-							goto found1;
+		while (*decisionMsg == 0 && e != 0) {
+			if (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*e].category == 2 && (e[0x5a] & 2) != 0 &&
+				((*e == 4 && q[0] != 0) || (*e == 5 && q[1] != 0) || (*e == 6 && q[2] != 0) ||
+				 (*e == 7 && q[3] != 0))) {
+				for (t = he_StartHandlungSearch(1, 0, 0x1b); t != 0; t = he_fn_Handlung()) {
+					if (t->f_ac.s32 == *(int*) (e + 1)) {
+						B = t->f_b0;
+						if (A < B) {
+							v = gm_CalculateGebaeudeValue((char*) e, *(signed char*) (e + 0x5c));
+							if ((float) (B - A) / (float) B < (float) (B - v) / (float) v * flt_neg_0_5 + flt_0_25) {
+								((AI_CREDIT_SHORTFALL_REQUEST*) decisionMsg)->kind = 0x12;
+								((AI_CREDIT_SHORTFALL_REQUEST*) decisionMsg)->credit_shortfall = B - A;
+								return ai_StartKreditNehmen(
+									0x10,
+									(short*) entityRec,
+									(char*) phaseFlag,
+									decisionMsg,
+									(char*) a5
+								);
+							}
+							return 0;
 						}
-						t = he_fn_Handlung();
-					} while (t != 0);
-					goto next_ent;
-				found1:
-					B = t->f_b0;
-					if (A < B) {
-						v = gm_CalculateGebaeudeValue((char*) e, *(signed char*) (e + 0x5c));
-						if ((float) (B - A) / (float) B < (float) (B - v) / (float) v * flt_neg_0_5 + flt_0_25) {
-							r = B - A;
-							((AI_CREDIT_SHORTFALL_REQUEST*) decisionMsg)->credit_shortfall = r;
-							((AI_CREDIT_SHORTFALL_REQUEST*) decisionMsg)->kind = 0x12;
-							return ai_StartKreditNehmen(
-								0x10,
-								(short*) entityRec,
-								(char*) phaseFlag,
-								decisionMsg,
-								(char*) a5
-							);
-						}
-						return 0;
+						*decisionMsg = 4;
+						*(int*) (decisionMsg + 4) = *(int*) (e + 1);
+						*(int*) (decisionMsg + 8) = 1;
+						break;
 					}
-					*decisionMsg = 4;
-					*(int*) (decisionMsg + 4) = *(int*) (e + 1);
-					*(int*) (decisionMsg + 8) = 1;
 				}
 			}
-		next_ent:
 			e = (unsigned char*) gm_FindNextFilteredEntity();
-			if (*decisionMsg == 0) {
-				goto loop1;
-			}
-			return 0x10;
 		}
-	end1:
-		if (*decisionMsg != 0) {
-			goto ret16;
+		if (*decisionMsg == 0) {
+			return 0;
 		}
-		return 0;
 	}
 	else {
 		if (*(unsigned char*) decisionMsg != 5) {
@@ -185,63 +154,41 @@ found:
 			return 0;
 		}
 		e = (unsigned char*) gm_StartFilteredEntitySearch(1, 6);
-		if (*(unsigned char*) decisionMsg != 5) {
-			goto ret16;
-		}
-
-	loop2:
-		if (e == 0) {
-			if (*(unsigned char*) decisionMsg == 5) {
-				return 0;
-			}
-			goto ret16;
-		}
-		if (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*e].category == *(int*) (decisionMsg + 4)) {
-			t = he_StartHandlungSearch(1, 0, 0x1b);
-			if (t != 0) {
-				do {
+		while (*(unsigned char*) decisionMsg == 5 && e != 0) {
+			if (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*e].category == *(int*) (decisionMsg + 4)) {
+				for (t = he_StartHandlungSearch(1, 0, 0x1b); t != 0; t = he_fn_Handlung()) {
 					if (t->f_ac.s32 == *(int*) (e + 1)) {
-						goto found2;
+						B = t->f_b0;
+						if (A < B) {
+							w = gm_CalculateGebaeudeValue((char*) e, *(signed char*) (e + 0x5c));
+							v = B - A;
+							r = v;
+							if ((float) r / (float) B < (float) (v = B - w) / (float) w * flt_neg_0_5 + flt_0_25) {
+								((AI_CREDIT_SHORTFALL_REQUEST*) decisionMsg)->kind = 0x12;
+								((AI_CREDIT_SHORTFALL_REQUEST*) decisionMsg)->credit_shortfall = r;
+								return ai_StartKreditNehmen(
+									0x10,
+									(short*) entityRec,
+									(char*) phaseFlag,
+									decisionMsg,
+									(char*) a5
+								);
+							}
+							return 0;
+						}
+						*decisionMsg = 4;
+						*(int*) (decisionMsg + 4) = *(int*) (e + 1);
+						*(int*) (decisionMsg + 8) = 1;
+						break;
 					}
-					t = he_fn_Handlung();
-				} while (t != 0);
-				goto next_ent2;
-			found2:
-				B = t->f_b0;
-				if (A < B) {
-					i = gm_CalculateGebaeudeValue((char*) e, *(signed char*) (e + 0x5c));
-					if ((float) (B - A) / (float) B < (float) (B - i) / (float) i * flt_neg_0_5 + flt_0_25) {
-						r = B - A;
-						((AI_CREDIT_SHORTFALL_REQUEST*) decisionMsg)->credit_shortfall = r;
-						((AI_CREDIT_SHORTFALL_REQUEST*) decisionMsg)->kind = 0x12;
-						return ai_StartKreditNehmen(
-							0x10,
-							(short*) entityRec,
-							(char*) phaseFlag,
-							decisionMsg,
-							(char*) a5
-						);
-					}
-					return 0;
 				}
-				*decisionMsg = 4;
-				*(int*) (decisionMsg + 4) = *(int*) (e + 1);
-				*(int*) (decisionMsg + 8) = 1;
 			}
+			e = (unsigned char*) gm_FindNextFilteredEntity();
 		}
-	next_ent2:
-		e = (unsigned char*) gm_FindNextFilteredEntity();
-		if (*(unsigned char*) decisionMsg == 5) {
-			goto loop2;
-		}
-		return 0x10;
-	end2:
 		if (*(unsigned char*) decisionMsg == 5) {
 			return 0;
 		}
-		goto ret16;
 	}
-ret16:
 	return 0x10;
 }
 

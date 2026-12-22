@@ -150,7 +150,11 @@ extern void sv_UpdateObjectSelection();
 extern void d2_UpdateHoverTooltip();
 extern void d2_UpdateSceneTooltip();
 extern void d2_RefreshTownView(unsigned char, int);
+#if defined(REBREW_GOLD)
+extern void d2_RenderAllElements();
+#else
 extern void d2_RenderAllElements(int);
+#endif
 extern void d2_DrawElapsedTimer();
 extern void d2_RenderHoverTooltips();
 extern void d2_DrawBuildingUpgradeLabels();
@@ -190,6 +194,31 @@ extern void d2_HandleMissionTurnEnd();
 extern int sprintf(char* buf, const char* fmt, ...);
 extern void ls_SaveNetworkGame(char*, char*);
 extern void cm_SaveGameAndWait(int, char*);
+#if defined(REBREW_GOLD)
+extern int d2_ScreenSurface;
+extern int g_624584;
+extern short g_f8a674;
+extern short g_f8a676;
+extern int main_DrainWindowMessages(void);
+extern void d2_UpdateHoverSlotDialogs(void);
+extern void d2_FlushDirtyRects(void);
+extern void fcn_00414590(void*);
+extern void d3_UpdateControllableBoxHighlights(void);
+extern void d3_UpdateSelectionBoxHighlights(void);
+extern void d3_DrawDragSelectionBox(void);
+extern int d2_LockSurface(char*);
+extern int d3_UnlockSurfaceHandle(void*);
+extern void fcn_00522f50(int, int);
+extern void d2_DrawAllSprites(void);
+extern void d2_TickFadeOverlays(void);
+extern void d2_RenderFloatingMessages(void);
+extern void d2_DrawHoverTooltip(void);
+extern void dd_PresentDrawingBuffer(void);
+extern void fcn_0052fe40(void);
+extern void d2_RunCompareDialog(void);
+extern void d2_ShowInventoryPanel(void);
+extern void d2_ShowTutorialOptionsDialog(void);
+#endif
 
 /* ADDRESS: GOLD 0x005309d0 */
 /* ADDRESS: GOLDTL 0x005373e0 */
@@ -214,7 +243,11 @@ int main_RunFrameLoop(int handler_fn, unsigned int flags)
 	volatile int* roundEndRequested;
 
 	main_LoopFlags = flags;
+#if defined(REBREW_GOLD)
+	main_DrainWindowMessages();
+#else
 	main_PumpWindowMessages();
+#endif
 	io_PopQueuedInputState();
 	if (handler_fn != 0) {
 		if (*(int*) ((char*) main_FrameHandlerStack + main_FrameLoopDepth * 8) != handler_fn) {
@@ -238,17 +271,26 @@ int main_RunFrameLoop(int handler_fn, unsigned int flags)
 	if (main_WindowMinimized != 0) {
 		return 1;
 	}
-#endif
+	if (flags & 4) {
+		d2_ProcessMouseInput();
+		if (main_WindowMinimized != 0) {
+			d2_SceneOverlayModalCount = 1;
+		}
+	}
+#else
 	if (flags & 4) {
 		d2_ProcessMouseInput();
 	}
 	if (main_WindowMinimized != 0) {
 		d2_SceneOverlayModalCount = 1;
 	}
+#endif
 	if (d2_DialogCloseRequested == 0 && (flags & 0x100) && !(flags & 0x100000)) {
 		d2_UpdateBuildingCameraAndUi(flags);
 	}
+#if !defined(REBREW_GOLD)
 	main_FrameLoopArg0 = handler_fn;
+#endif
 	if (handler_fn != 0) {
 		if (*(int*) ((char*) main_FrameHandlerStack + main_FrameLoopDepth * 8) == handler_fn) {
 			result = 1;
@@ -286,7 +328,11 @@ int main_RunFrameLoop(int handler_fn, unsigned int flags)
 	}
 	if ((flags & 1) && main_ExitGameLoopFlag == 0) {
 		if (flags & 0x100) {
+#if defined(REBREW_GOLD)
+			d2_UpdateHoverSlotDialogs();
+#else
 			d2_UpdateActionPopupFocus();
+#endif
 		}
 		he_RunQueuedActions();
 		if (nt_ClientSocket == -1 && gm_GameTicks > cm_NextLocalTickDeadline && gm_InWorldHud != 0) {
@@ -313,7 +359,11 @@ int main_RunFrameLoop(int handler_fn, unsigned int flags)
 	}
 	if (d2_SceneOverlayModalCount == 0) {
 		if (flags & 0x80) {
+#if defined(REBREW_GOLD)
+			d2_FlushDirtyRects();
+#else
 			main_FrameLoopNoop();
+#endif
 		}
 		if (d2_SceneOverlayModalCount == 0 && (flags & 0x40) && main_RenderSceneLayerFlag != 0) {
 			if (!(flags & 0x10000) && (flags & 0x40000)) {
@@ -342,15 +392,23 @@ int main_RunFrameLoop(int handler_fn, unsigned int flags)
 	else {
 		ch_RenderSceneId = -1;
 	}
+#if defined(REBREW_GOLD)
+	if (gm_InWorldHud != 0) {
+		gm_UpdateWeatherWave();
+		d3_UpdateCannonProjectiles();
+	}
+#endif
 	if (ch_UpdateCharactersEnabled != 0) {
 		ch_UpdatePendingPositions();
 		ch_Update();
 		ch_UpdateCharacterObjectPositions();
 	}
+#if !defined(REBREW_GOLD)
 	if (gm_InWorldHud != 0) {
 		gm_UpdateWeatherWave();
 		d3_UpdateCannonProjectiles();
 	}
+#endif
 	update_weather = flags & 0x4000;
 	if (update_weather != 0 && (gm_GameTime.b & 0xffff) != gm_HourlyWeatherSlots.applied_weather_hour) {
 		d3_UpdateWeatherAndSkyBlend();
@@ -371,9 +429,22 @@ int main_RunFrameLoop(int handler_fn, unsigned int flags)
 		}
 		if (d2_SceneOverlayModalCount == 0) {
 			if ((flags & 0x10000) && d3_ActiveRain != 0) {
+#if defined(REBREW_GOLD)
+				fcn_00414590((void*) d3_ActiveRain);
+#else
 				d3_RenderRainLines((void*) d3_ActiveRain);
+#endif
 			}
 			if (d2_SceneOverlayModalCount == 0 && d3_SelectionBoxActive != 0) {
+#if defined(REBREW_GOLD)
+				if (alternate_selection_mode != 0) {
+					d3_UpdateControllableBoxHighlights();
+				}
+				else {
+					d3_UpdateSelectionBoxHighlights();
+				}
+				d3_DrawDragSelectionBox();
+#else
 				if (alternate_selection_mode != 0) {
 					d3_UpdateSelectionBoxCharacters();
 				}
@@ -381,6 +452,7 @@ int main_RunFrameLoop(int handler_fn, unsigned int flags)
 					d3_UpdateCharacterBoxSelection();
 				}
 				d3_DrawSelectionBox();
+#endif
 			}
 		}
 	}
@@ -398,7 +470,12 @@ int main_RunFrameLoop(int handler_fn, unsigned int flags)
 		handle_objects = flags & 0x10;
 		if (handle_objects == 0) {
 			if (io_MiddleButtonHeld == 0) {
-				if (d2_CurrentElementId == -1 || !(*(char*) (d2_Controls + d2_CurrentElementId * 756 + 0x1d0) & 0x40)) {
+#if defined(REBREW_GOLD)
+				if (d2_CurrentElementId == -1 || !(*(char*) (d2_Controls + d2_CurrentElementId * 748 + 0x1c0) & 0x40))
+#else
+				if (d2_CurrentElementId == -1 || !(*(char*) (d2_Controls + d2_CurrentElementId * 756 + 0x1d0) & 0x40))
+#endif
+				{
 					d2_SetMouseTooltip(str_empty);
 				}
 				d2_HoveredSceneObject = 0;
@@ -421,6 +498,60 @@ int main_RunFrameLoop(int handler_fn, unsigned int flags)
 	if (flags & 0x400) {
 		d2_UpdateSceneTooltip();
 	}
+#if defined(REBREW_GOLD)
+	if (d2_SceneOverlayModalCount == 0 && (flags & 0x80) && d2_LockSurface((char*) d2_ScreenSurface) != 0) {
+		if (d2_HudThemeResourceId != -1 && (flags & 0x100) && main_RenderHudLayerFlag != 0) {
+			fcn_00522f50(2, flags);
+		}
+		if (g_624584 != 0) {
+			d2_RenderAllElements();
+		}
+		d3_UnlockSurfaceHandle((void*) d2_ScreenSurface);
+		d2_DrawAllSprites();
+	}
+	else if (d2_InsideBuildingActive != 0) {
+		d2_TickFadeOverlays();
+	}
+	io_PollMouseInput();
+	if (CursorOsBypass != 0) {
+		g_f8a674 = io_PolledCursorState[0];
+		g_f8a676 = io_PolledCursorY;
+	}
+	d2_UpdateViewportCenter(flags);
+	if (d2_SceneOverlayModalCount == 0 && (flags & 0x80)) {
+		if (d2_LockSurface((char*) d2_ScreenSurface) != 0) {
+			if (cut_StartTick != 0) {
+				d2_DrawElapsedTimer();
+			}
+			render_hover_labels = flags & 0x1000;
+			if (render_hover_labels != 0 && main_FrameLoopDepth == main_BaseFrameLoopDepth &&
+				tp_d2_ActiveHudSlot == 0) {
+				d2_RenderFloatingMessages();
+				if (io_LeftControlKeyDown != 0) {
+					d2_DrawBuildingUpgradeLabels();
+				}
+				else if (main_DemoRecordTriggerFlag != 0) {
+					d2_DrawBuildingItemLabels();
+				}
+			}
+			if (flags & 0x80000) {
+				d2_DrawCameraPanArrows();
+			}
+			else if (sv_SelectedBuilding != 0 || d2_InteriorBuilding != 0) {
+				d2_DrawCameraScrollArrows();
+			}
+			if (render_hover_labels != 0 && io_MiddleButtonHeld == 0 && d3_CameraPanActive == 0 &&
+				d3_ActiveCameraAnimation == 0 && d3_SelectionBoxActive == 0 && d2_SuppressOverlay == 0 &&
+				tp_d2_ActiveHudSlot == 0) {
+				d2_DrawHoverTooltip();
+			}
+			d2_DrawStatusBannerText();
+			d2_UpdateMouseCursorOffset();
+			d3_UnlockSurfaceHandle((void*) d2_ScreenSurface);
+		}
+		dd_PresentDrawingBuffer();
+	}
+#else
 	if (d2_SceneOverlayModalCount == 0 && (flags & 0x80)) {
 		render_hover_labels = flags & 0x1000;
 		if (!(render_hover_labels != 0 && io_MiddleButtonHeld == 0 && d3_CameraPanActive == 0 &&
@@ -479,6 +610,7 @@ int main_RunFrameLoop(int handler_fn, unsigned int flags)
 	if (d2_SceneOverlayModalCount == 0 && (flags & 0x80)) {
 		d3_PresentFrame();
 	}
+#endif
 	if (io_LastKeyScancode == 1 && (flags & 0x2000)) {
 		master_volume_factor = (float) (msx_AudioVolumeSettings & 0xff) * flt_inv_127;
 		SetMasterVolume((int) (((float) *((unsigned char*) &msx_AudioVolumeSettings + 2) * master_volume_factor) *
@@ -493,7 +625,11 @@ int main_RunFrameLoop(int handler_fn, unsigned int flags)
 	d2_UpdateQuickChatOverlay();
 	if (gm_InWorldHud != 0) {
 		if ((gm_ClientModeFlags & 4) && tp_d2_SelectedControl == 0 && io_LastKeyScancode == 0x1c && (flags & 0x2000)) {
+#if defined(REBREW_GOLD)
+			fcn_0052fe40();
+#else
 			d2_RunChatConsole();
+#endif
 		}
 		if (gm_InWorldHud != 0) {
 			if (io_LastKeyScancode == 0xcf ||
@@ -530,6 +666,23 @@ int main_RunFrameLoop(int handler_fn, unsigned int flags)
 				if (hud_button_id == d2_HudPlayerTitleButtonId) {
 					d2_ShowPrivilegien();
 				}
+#if defined(REBREW_GOLD)
+				else if (hud_button_id == d2_HudRankingButtonId) {
+					d2_RunCompareDialog();
+				}
+				else if (hud_button_id == d2_HudInventoryButtonId) {
+					d2_ShowInventoryPanel();
+				}
+				else if (hud_button_id == d2_HudPlayerStatsButtonId) {
+					d2_OpenPlayerStats();
+				}
+				else if (hud_button_id == d2_HudCityStatsButtonId) {
+					d2_RunStadtStatistikDialog();
+				}
+				else if (hud_button_id == d2_HudMsgFilterBtnId) {
+					d2_ShowTutorialOptionsDialog();
+				}
+#else
 				else if (hud_button_id == d2_HudRankingButtonId) {
 					d2_RunPlayerRankingDialog();
 				}
@@ -545,6 +698,7 @@ int main_RunFrameLoop(int handler_fn, unsigned int flags)
 				else if (hud_button_id == d2_HudCityStatsButtonId) {
 					d2_RunStadtStatistikDialog();
 				}
+#endif
 				else if (hud_button_id == d2_HudFamilyTreeButtonId) {
 					d2_RunStammbaumDialog(
 						*(int*) (gm_EntitySlotTable + gm_LocalPlayerSlot * 540 + 4),

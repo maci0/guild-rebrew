@@ -45,9 +45,6 @@ int he_StepSensenmannMove(HE_ACTION_RECORD* action)
 						float pos1[4];
 						float pos2[4];
 						float dir[4];
-						int row;
-						int keys[2];
-						float len;
 						float scale;
 						int speed;
 
@@ -60,37 +57,51 @@ int he_StepSensenmannMove(HE_ACTION_RECORD* action)
 						block = action->f_c8.s32;
 						d3_TransformPoint((char*) block, (char*) block + 0x4c, pos2);
 						dir[0] = pos1[0] - pos2[0];
+						dir[1] = pos1[1] - pos2[1];
 						dir[1] = 0.0f;
 						dir[2] = pos1[2] - pos2[2];
-						len = sqrt((dir[0] * dir[0] + dir[2] * dir[2]));
-						d3sm_3D2SuperMap(tp_ch_PathGrid, pos1, keys, &row, &scale);
-						pos1[1] = scale + 80.0f;
-						dir[0] = pos1[0] - pos2[0];
-						dir[1] = pos1[1] - pos2[1];
-						dir[2] = pos1[2] - pos2[2];
-						if (len < 45.0f) {
-							ret = 2;
-							action->f_c4.s32 = 0;
-							goto done;
+						{
+							int row;
+							int col;
+							float len;
+
+							len = sqrt((dir[0] * dir[0] + dir[2] * dir[2]));
+							d3sm_3D2SuperMap(tp_ch_PathGrid, pos1, &col, &row, &scale);
+							pos1[1] = scale + 80.0f;
+							dir[0] = pos1[0] - pos2[0];
+							dir[1] = pos1[1] - pos2[1];
+							dir[2] = pos1[2] - pos2[2];
+							if (len < 45.0f) {
+								ret = 2;
+								action->f_c4.s32 = 0;
+								goto done;
+							}
 						}
 						scale = (float) (unsigned int) gm_GameTicks - (float) (unsigned int) action->f_ec;
-						ret = 1;
-						speed = gm_GetGameSpeedSetting();
-						level = tp_ch_PathGrid;
-						action->f_ec = gm_GameTicks;
-						scale = ((float) (unsigned int) speed * 0.25f + 0.5f) * scale;
-						d3_NormalizeVector(dir);
-						dir[0] = scale * dir[0];
-						dir[1] = scale * dir[1];
-						dir[2] = scale * dir[2];
-						pos1[0] = dir[0] + pos2[0];
-						pos1[1] = dir[1] + pos2[1];
-						pos1[2] = dir[2] + pos2[2];
-						d3sm_3D2SuperMap(level, pos1, &row, keys, &len);
-						if (pos1[1] < len + 80.0f) {
-							pos1[1] = scale * 0.978 + pos1[1];
-							pos1[0] = scale * dir[0] * 0.1f + pos2[0];
-							pos1[2] = scale * dir[2] * 0.1f + pos2[2];
+
+						{
+							int row;
+							int col;
+							float len;
+
+							ret = 1;
+							level = tp_ch_PathGrid;
+							speed = gm_GetGameSpeedSetting();
+							action->f_ec = gm_GameTicks;
+							scale = ((float) (unsigned int) speed * 0.25f + 0.5f) * scale;
+							d3_NormalizeVector(dir);
+							dir[0] = scale * dir[0];
+							dir[1] = scale * dir[1];
+							dir[2] = scale * dir[2];
+							pos1[0] = dir[0] + pos2[0];
+							pos1[1] = dir[1] + pos2[1];
+							pos1[2] = dir[2] + pos2[2];
+							d3sm_3D2SuperMap(level, pos1, &row, &col, &len);
+							if (pos1[1] < len + 80.0f) {
+								pos1[1] = scale * 0.978 + pos1[1];
+								pos1[0] = scale * dir[0] * 0.1f + pos2[0];
+								pos1[2] = scale * dir[2] * 0.1f + pos2[2];
+							}
 						}
 						rec = action->f_c8.s32;
 						action->f_e0 = *(int*) (rec + 0x84);

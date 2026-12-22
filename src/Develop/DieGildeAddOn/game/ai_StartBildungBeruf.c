@@ -27,80 +27,71 @@ int gm_QueryEntities(int container_id, int arg_count, int filter_kind, int filte
 /* ADDRESS: GOLDDE 0x00496610 */
 int ai_StartBildungBeruf(int unused, char* obj, int busy, int* action_request, int* secondary_request)
 {
-	int second_best_skill_index;
-	int idx1;
-	int second_best_skill_score;
+	struct { int second, best, score; } indices;
 	union {
-		AI_METHOD_OUT msg;
-		unsigned int values[5];
-	} extra;
-	union {
-		AI_METHOD_OUT msg;
-		float ratios[5];
-	} action;
+		struct {
+			AI_METHOD_OUT extra, action;
+		} msg;
+		struct {
+			unsigned int values[6];
+			float ratios[6];
+		} arr;
+	} u;
+	int sel;
+	int best_is_eligible;
 	int best_skill_score;
-	AI_STAT_RECORD attributes;
-	unsigned int costs[5];
+	struct { AI_STAT_RECORD stats; unsigned int prices[5]; } skills;
 	unsigned int loop;
 	int kind;
 	int r;
 	float bonus;
 
-	int privilege_ids[5];
-	int skill_is_eligible[5];
+	struct { int privileges[5]; int eligible[5]; } checks;
 	int frame[0x88];
 
 	(void) unused;
 	best_skill_score = 0;
 
-	second_best_skill_score = 0;
+	indices.score = 0;
 
-	privilege_ids[0] = 0x3a;
-	privilege_ids[1] = 0x1a;
-	privilege_ids[2] = 0x17;
-	privilege_ids[3] = 0x18;
-	privilege_ids[4] = 0x19;
+	checks.privileges[0] = 0x3a;
+	checks.privileges[1] = 0x1a;
+	checks.privileges[2] = 0x17;
+	checks.privileges[3] = 0x18;
+	checks.privileges[4] = 0x19;
 	if (busy != 0) {
 		return 0;
 	}
 	if (obj[0x164] == 0) {
-		action.msg.mode = 0xe;
-		action.msg.f1 = 0;
-		action.msg.f2 = 0;
+		u.msg.action.mode = 0xe;
+		u.msg.action.f1 = 0;
+		u.msg.action.f2 = 0;
 
-		extra.msg.mode = 0;
-		extra.msg.f1 = 0;
-		extra.msg.f2 = 0;
-		r = ai_SelectBestMethod(5, *(unsigned short*) obj, 0, &action.msg, &extra.msg);
+		u.msg.extra.mode = 0;
+		u.msg.extra.f1 = 0;
+		u.msg.extra.f2 = 0;
+		r = ai_SelectBestMethod(5, *(unsigned short*) obj, 0, &u.msg.action, &u.msg.extra);
 		if (r != 0) {
-			for (loop = 0; loop < 6; loop++) {
-				action_request[loop] = ((int*) &action.msg)[loop];
-			}
-			for (loop = 0; loop < 6; loop++) {
-				secondary_request[loop] = ((int*) &extra.msg)[loop];
-			}
+			*(AI_METHOD_OUT*) action_request = u.msg.action;
+			*(AI_METHOD_OUT*) secondary_request = u.msg.extra;
 		}
 		return r;
 	}
 
-	attributes = gm_GetStatRecord((unsigned char) obj[0x164]);
+	skills.stats = gm_GetStatRecord((unsigned char) obj[0x164]);
 	if (*(int*) (obj + 0x170) == 0 && obj[2] != 3) {
-		action.msg.mode = 0;
-		action.msg.f1 = 0;
-		action.msg.f2 = 0;
-		action.msg.f5 = 0x3f28f5c3;
+		u.msg.action.mode = 0;
+		u.msg.action.f1 = 0;
+		u.msg.action.f2 = 0;
+		u.msg.action.f5 = 0x3f28f5c3;
 
-		extra.msg.mode = 0;
-		extra.msg.f1 = 0;
-		extra.msg.f2 = 0;
-		r = ai_SelectBestMethod(4, *(unsigned short*) obj, 1, &action.msg, &extra.msg);
+		u.msg.extra.mode = 0;
+		u.msg.extra.f1 = 0;
+		u.msg.extra.f2 = 0;
+		r = ai_SelectBestMethod(4, *(unsigned short*) obj, 1, &u.msg.action, &u.msg.extra);
 		if (r != 0) {
-			for (loop = 0; loop < 6; loop++) {
-				action_request[loop] = ((int*) &action.msg)[loop];
-			}
-			for (loop = 0; loop < 6; loop++) {
-				secondary_request[loop] = ((int*) &extra.msg)[loop];
-			}
+			*(AI_METHOD_OUT*) action_request = u.msg.action;
+			*(AI_METHOD_OUT*) secondary_request = u.msg.extra;
 		}
 		return r;
 	}
@@ -108,31 +99,31 @@ int ai_StartBildungBeruf(int unused, char* obj, int busy, int* action_request, i
 	if (r != 0) {
 		return 0;
 	}
-	idx1 = (unsigned short) gm_RandomMod(5);
-	second_best_skill_index = (unsigned short) gm_RandomMod(5);
+	indices.best = (unsigned short) gm_RandomMod(5);
+	indices.second = (unsigned short) gm_RandomMod(5);
 	for (loop = 0; loop < 5; loop++) {
 		for (kind = 0; kind < 0x88; kind++) {
 			frame[kind] = 0;
 		}
 		frame[0] = 1;
-		if ((int) attributes.values[loop] > best_skill_score) {
+		if ((int) skills.stats.values[loop] > best_skill_score) {
 			if (best_skill_score > 0) {
-				second_best_skill_index = idx1;
-				second_best_skill_score = best_skill_score;
+				indices.second = indices.best;
+				indices.score = best_skill_score;
 			}
-			idx1 = loop;
-			best_skill_score = attributes.values[loop];
+			indices.best = loop;
+			best_skill_score = skills.stats.values[loop];
 		}
-		else if ((int) attributes.values[loop] > second_best_skill_score) {
-			second_best_skill_index = loop;
-			second_best_skill_score = attributes.values[loop];
+		else if ((int) skills.stats.values[loop] > indices.score) {
+			indices.second = loop;
+			indices.score = skills.stats.values[loop];
 		}
-		skill_is_eligible[loop] = 1;
-		extra.values[loop] = gm_GetCitySkillAverage(loop) & 0xff;
-		if (extra.values[loop] == 0) {
-			extra.values[loop] = 0xfc;
+		checks.eligible[loop] = 1;
+		u.arr.values[loop] = gm_GetCitySkillAverage(loop) & 0xff;
+		if (u.arr.values[loop] == 0) {
+			u.arr.values[loop] = 0xfc;
 		}
-		r = gm_CheckPrivilege(privilege_ids[loop], obj, frame);
+		r = gm_CheckPrivilege(checks.privileges[loop], obj, frame);
 		if ((r & 2) != 0) {
 			bonus = -1.0f;
 		}
@@ -140,100 +131,101 @@ int ai_StartBildungBeruf(int unused, char* obj, int busy, int* action_request, i
 			bonus = 0.0f;
 		}
 		if ((unsigned char) obj[loop + 0x80] < 0x2a) {
-			costs[loop] = 1;
+			skills.prices[loop] = 1;
 		}
 		else if ((unsigned char) obj[loop + 0x80] < 0x54) {
-			costs[loop] = 2;
+			skills.prices[loop] = 2;
 		}
 		else if ((unsigned char) obj[loop + 0x80] < 0x7e) {
-			costs[loop] = 4;
+			skills.prices[loop] = 4;
 		}
 		else if ((unsigned char) obj[loop + 0x80] < 0xa8) {
-			costs[loop] = 6;
+			skills.prices[loop] = 6;
 		}
 		else if ((unsigned char) obj[loop + 0x80] < 0xd2) {
-			costs[loop] = 9;
+			skills.prices[loop] = 9;
 		}
 		else {
-			costs[loop] = 0xc;
+			skills.prices[loop] = 0xc;
 		}
-		costs[loop] = (costs[loop] + bonus);
-		if (costs[loop] > *(unsigned int*) (obj + 0x194)) {
-			skill_is_eligible[loop] = 0;
+		skills.prices[loop] = (skills.prices[loop] + bonus);
+		if (skills.prices[loop] > *(unsigned int*) (obj + 0x194)) {
+			checks.eligible[loop] = 0;
 		}
 		else if ((float) (unsigned char) obj[loop + 0x80] == 252.0f) {
-			skill_is_eligible[loop] = 0;
+			checks.eligible[loop] = 0;
 		}
 		else {
-			action.ratios[loop] = (float) (unsigned char) obj[loop + 0x80] / (float) extra.values[loop];
+			u.arr.ratios[loop] = (float) (unsigned char) obj[loop + 0x80] / (float) u.arr.values[loop];
 		}
 	}
-	r = skill_is_eligible[second_best_skill_index] + skill_is_eligible[idx1];
+	sel = indices.best;
+	best_is_eligible = checks.eligible[sel];
+	r = checks.eligible[indices.second] + best_is_eligible;
 	if (r == 0) {
-		action.msg.mode = 0xf;
-		action.msg.f1 = 0;
-		action.msg.f2 = 0;
-		extra.msg.mode = 0;
-		extra.msg.f1 = 0;
-		extra.msg.f2 = 0;
-		r = ai_SelectBestMethod(5, *(unsigned short*) obj, 0, &action.msg, &extra.msg);
+		u.msg.action.mode = 0xf;
+		u.msg.action.f1 = 0;
+		u.msg.action.f2 = 0;
+		u.msg.extra.mode = 0;
+		u.msg.extra.f1 = 0;
+		u.msg.extra.f2 = 0;
+		r = ai_SelectBestMethod(5, *(unsigned short*) obj, 0, &u.msg.action, &u.msg.extra);
 		if (r != 0) {
-			for (loop = 0; loop < 6; loop++) {
-				action_request[loop] = ((int*) &action.msg)[loop];
-			}
-			for (loop = 0; loop < 6; loop++) {
-				secondary_request[loop] = ((int*) &extra.msg)[loop];
-			}
+			*(AI_METHOD_OUT*) action_request = u.msg.action;
+			*(AI_METHOD_OUT*) secondary_request = u.msg.extra;
 		}
 		return r;
 	}
 	if (r != 0) {
-		if ((r == 2 ? (short) gm_RandomMod(r) : skill_is_eligible[idx1]) == 0) {
-			idx1 = second_best_skill_index;
+		if (r == 2) {
+			if (gm_RandomMod(r) == 0) {
+				sel = indices.second;
+			}
+		}
+		else {
+			if (best_is_eligible == 0) {
+				sel = indices.second;
+			}
 		}
 		if (obj[2] == 3) {
-			if (idx1 == 4 && (obj[0x1e8] & 4) == 0) {
+			if (sel == 4 && (obj[0x1e8] & 4) == 0) {
 				return 0;
 			}
-			else if (idx1 == 3 && (obj[0x1e8] & 8) == 0) {
+			else if (sel == 3 && (obj[0x1e8] & 8) == 0) {
 				return 0;
 			}
-			else if (idx1 == 2 && (obj[0x1e8] & 2) == 0) {
+			else if (sel == 2 && (obj[0x1e8] & 2) == 0) {
 				return 0;
 			}
 		}
-		else if (idx1 > 1) {
-			if (idx1 == 4) {
+		else if (sel > 1) {
+			if (sel == 4) {
 				kind = 0x15;
 			}
 			else {
-				kind = (idx1 == 3) ? 0x17 : 0x14;
+				kind = (sel == 3) ? 0x17 : 0x14;
 			}
 			r = gm_QueryEntities(*(int*) (*(int*) (obj + 0x170) + 0x5d), 1, 0, kind);
 			if (r == 0) {
-				action.msg.mode = 2;
-				action.msg.f1 = kind;
-				action.msg.f2 = 1;
-				action.msg.f5 = 0x3ee147ae;
+				u.msg.action.mode = 2;
+				u.msg.action.f1 = kind;
+				u.msg.action.f2 = 1;
+				u.msg.action.f5 = 0x3ee147ae;
 
-				extra.msg.f2 = 1;
-				extra.msg.f1 = *(int*) (*(int*) (obj + 0x170) + 1);
-				extra.msg.mode = 4;
-				r = ai_SelectBestMethod(5, *(unsigned short*) obj, 1, &action.msg, &extra.msg);
+				u.msg.extra.mode = 4;
+				u.msg.extra.f1 = *(int*) (*(int*) (obj + 0x170) + 1);
+				u.msg.extra.f2 = 1;
+				r = ai_SelectBestMethod(5, *(unsigned short*) obj, 1, &u.msg.action, &u.msg.extra);
 				if (r != 0) {
-					for (loop = 0; loop < 6; loop++) {
-						action_request[loop] = ((int*) &action.msg)[loop];
-					}
-					for (loop = 0; loop < 6; loop++) {
-						secondary_request[loop] = ((int*) &extra.msg)[loop];
-					}
+					*(AI_METHOD_OUT*) action_request = u.msg.action;
+					*(AI_METHOD_OUT*) secondary_request = u.msg.extra;
 				}
 				return r;
 			}
 		}
 	}
 	*(unsigned char*) action_request = 0xe;
-	action_request[1] = idx1;
-	action_request[4] = costs[idx1];
+	action_request[1] = sel;
+	action_request[4] = skills.prices[sel];
 	return 5;
 }

@@ -173,25 +173,22 @@ int ai_StartWohnsitzBauen(int a0, short* entity, int a2, Cmd* request, Cmd* a4)
 				cmd = *request;
 				q = *(unsigned char**) ((char*) entity + 0x170);
 				if (q != 0) {
-					unsigned char u;
-
-					u = *q;
-					if (((BLD_PROT_TYPE_VIEW*) lpGebaeudePROT)[u].type != 2) {
+					if (((BLD_PROT_TYPE_VIEW*) lpGebaeudePROT)[*q].type != 2) {
 						return 0;
 					}
 					v = *(int*) ((char*) request + 4);
-					if (v - u != 1) {
+					if (v - *q != 1) {
 						return 0;
 					}
-					if (u == 5 || u == 7) {
+					if (*q == 5 || *q == 7) {
 						return 0;
 					}
 					cmd.f2 = 1;
-					cmd.f1 = v;
+					cmd.f1 = request->f1;
 					out.kind = 4;
 					out.f1 = *(int*) (q + 1);
-					v = ((float) gm_GetTypeProductValue(v) * 0.3f);
 					out.f2 = 1;
+					v = ((float) gm_GetTypeProductValue(cmd.f1) * 0.3f);
 					if (!ai_PrepareBuildSite(a0, entity, a2, &cmd, &out, 0)) {
 						return 0;
 					}

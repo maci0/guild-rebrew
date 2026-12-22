@@ -40,8 +40,8 @@ int hst_ParseText_Fake_2nd_Pass(char* out, int id)
 	char* d;
 	char* p;
 	char* s;
-	char* q;
 	char c;
+	char* q;
 
 	in_label = 0;
 	dashes = 0;
@@ -131,8 +131,8 @@ int hst_ParseText_Fake_2nd_Pass(char* out, int id)
 	slot = hst_ParseCommandline_1st_Pass(id);
 	s = buf;
 	d = out;
-	if (*s != 0) {
-		do {
+	{
+		while (*s != 0) {
 			if (in_label == 0) {
 				c = *s;
 				if (c == '_') {
@@ -192,7 +192,8 @@ int hst_ParseText_Fake_2nd_Pass(char* out, int id)
 			}
 			c = *s;
 			if (c == ' ') {
-				goto syntax_error;
+				sprintf(msg, "hst_ParseText_Fake_2nd_Pass() failed: Syntax Error in Label %i < %s >", id - hst_HistoryTextBase - 1, work.label);
+				return 0;
 			}
 			if (c == '-') {
 				dashes++;
@@ -201,24 +202,22 @@ int hst_ParseText_Fake_2nd_Pass(char* out, int id)
 				if (dashes > 2) {
 					sprintf(
 						msg,
-						str_hst_ParseText_Fake_2nd_Pass_failed_Syntax_Er,
+						"hst_ParseText_Fake_2nd_Pass() failed: Syntax Error in Label %i < %s >",
 						id - hst_HistoryTextBase - 1,
 						work.label
 					);
 					return 0;
 				}
-				continue;
 			}
-			if (dashes < 2) {
+			else if (dashes < 2) {
 				*p++ = c;
 				s++;
-				continue;
 			}
-			if (dashes == 2) {
+			else if (dashes == 2) {
 				if (isdigit(c) == 0) {
 					sprintf(
 						msg,
-						str_hst_ParseText_Fake_2nd_Pass_failed_Syntax_Er,
+						"hst_ParseText_Fake_2nd_Pass() failed: Syntax Error in Label %i < %s >",
 						id - hst_HistoryTextBase - 1,
 						work.label
 					);
@@ -229,10 +228,10 @@ int hst_ParseText_Fake_2nd_Pass(char* out, int id)
 				}
 				{
 					int n = sizeof(work.slotname);
-					char* fq = work.slotname;
+					char* fp = work.slotname;
 #ifdef NOASM
 					{
-						char* fill_dst_ = (char*) (fq);
+						char* fill_dst_ = (char*) (fp);
 						int fill_len_ = (int) (n);
 
 						while (fill_len_-- > 0) {
@@ -250,7 +249,7 @@ int hst_ParseText_Fake_2nd_Pass(char* out, int id)
 					 * emits this sequence (docs/handwritten-asm.md). */
 					/* clang-format off */
 					__asm {
-						mov edi, fq          ; edi = destination
+						mov edi, fp          ; edi = destination
 						mov ebx, n           ; ebx = byte count
 						xor eax, eax         ; fill value 0
 						lea ecx, [edi+edi*2] ; ecx = 3 * destination
@@ -282,20 +281,19 @@ int hst_ParseText_Fake_2nd_Pass(char* out, int id)
 				dashes = 0;
 				s++;
 			}
-		} while (*s != 0);
+		}
 	}
 	if (in_label != 0 && dashes < 2) {
-	syntax_error:
-		sprintf(msg, str_hst_ParseText_Fake_2nd_Pass_failed_Syntax_Er, id - hst_HistoryTextBase - 1, work.label);
+		sprintf(msg, "hst_ParseText_Fake_2nd_Pass() failed: Syntax Error in Label %i < %s >", id - hst_HistoryTextBase - 1, work.label);
 		return 0;
 	}
 	if (in_label == 1 && dashes == 2) {
 		{
 			int n = sizeof(work.slotname);
-			char* fq = work.slotname;
+			char* fp = work.slotname;
 #ifdef NOASM
 			{
-				char* fill_dst_ = (char*) (fq);
+				char* fill_dst_ = (char*) (fp);
 				int fill_len_ = (int) (n);
 
 				while (fill_len_-- > 0) {
@@ -312,7 +310,7 @@ int hst_ParseText_Fake_2nd_Pass(char* out, int id)
 			 * spelling emits this sequence (docs/handwritten-asm.md). */
 			/* clang-format off */
 			__asm {
-				mov edi, fq          ; edi = destination
+				mov edi, fp          ; edi = destination
 				mov ebx, n           ; ebx = byte count
 				xor eax, eax         ; fill value 0
 				lea ecx, [edi+edi*2] ; ecx = 3 * destination

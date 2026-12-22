@@ -1,3 +1,18 @@
+/* Item cell used by the candidate grid. */
+typedef struct D2_OFFICE_CARD_ITEM {
+	int* obj;          /* +0x00 */
+	int win;           /* +0x04 */
+	int win2;          /* +0x08 */
+	int text;          /* +0x0c */
+	int x;             /* +0x10 */
+	int y;             /* +0x14 */
+	int cw18;          /* +0x18 */
+	int cw1c;          /* +0x1c */
+	int cw20;          /* +0x20 */
+	int cw24;          /* +0x24 */
+	int cw28;          /* +0x28 */
+	int pad2c[3];      /* +0x2c */
+} D2_OFFICE_CARD_ITEM; /* SIZE 0x38 */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 int d2_AddWindowValueGauge();
 int d2_AddElementToWindow();
@@ -14,173 +29,149 @@ int gm_MatchesTargetFilter(unsigned short, unsigned short, unsigned char*, int);
 /* ADDRESS: GOLDTL 0x005c9f10 */
 /* ADDRESS: GOLDDETL 0x005ab9a0 */
 /* ADDRESS: GOLDDE 0x005bdb60 */
-int d2_DrawOfficeCandidateGrid(
-	int unused_window_id,
-	int layout_mode,
-	int target_filter_address,
-	int candidate_count,
-	int candidate_grid_address,
-	unsigned short* reference_entity
-)
+int d2_DrawOfficeCandidateGrid(int unused_window_id, int layout_mode, int target_filter_address, int candidate_count, void* itemsArg, unsigned short* reference_entity)
 {
-	char v1;
-	unsigned short* entity;
+	D2_OFFICE_CARD_ITEM* items = (D2_OFFICE_CARD_ITEM*) itemsArg;
+	D2_OFFICE_CARD_ITEM* item;
 	int valid_layout;
-	int v5;
-	int card_center_x;
-	int v10;
-	int card_left_x;
-	int v12;
-	int* card_record_cursor;
-	int card_index;
-	char caption[256];
+	int row;
+	int x;
+	int y;
+	int left;
+	int title;
+	char buf[256];
 
-	valid_layout = 1;
-	if (layout_mode == 1 || layout_mode == 2 || layout_mode == 3) {
-		*(int*) (candidate_grid_address + 0x80) = 0x65;
-		*(int*) (candidate_grid_address + 0x10) = 0xca;
-		*(int*) (candidate_grid_address + 0x48) = 0xca;
-		*(int*) (candidate_grid_address + 0xb8) = 0x12f;
-		*(int*) (candidate_grid_address + 0x14) = 0;
-		*(int*) (candidate_grid_address + 0x4c) = 0x80;
-		*(int*) (candidate_grid_address + 0x84) = 0x100;
-	}
-	else if (layout_mode == 4 || layout_mode == 5 || layout_mode == 6) {
-		v5 = 0xca;
-		*(int*) (candidate_grid_address + 0x10) = v5;
-		*(int*) (candidate_grid_address + 0xf0) = v5;
-		*(int*) (candidate_grid_address + 0x48) = 0x65;
-		v5 = 0x80;
-		*(int*) (candidate_grid_address + 0x4c) = v5;
-		*(int*) (candidate_grid_address + 0x84) = v5;
-		*(int*) (candidate_grid_address + 0x80) = 0x12f;
-		v5 = 0;
-		*(int*) (candidate_grid_address + 0xb8) = v5;
-		*(int*) (candidate_grid_address + 0x128) = 0x194;
-		*(int*) (candidate_grid_address + 0x14) = v5;
-		v5 = 0x100;
-		*(int*) (candidate_grid_address + 0xf4) = v5;
-		*(int*) (candidate_grid_address + 300) = v5;
-	}
-	else if (layout_mode == 8) {
-		*(int*) (candidate_grid_address + 0x10) = 0x12f;
-		*(int*) (candidate_grid_address + 0x14) = 0;
-		*(int*) (candidate_grid_address + 0x48) = 0x65;
-		*(int*) (candidate_grid_address + 0xb8) = 0x12f;
-		*(int*) (candidate_grid_address + 0x4c) = 0;
-		*(int*) (candidate_grid_address + 0x80) = 0xca;
-		*(int*) (candidate_grid_address + 0xf0) = 0x65;
-		*(int*) (candidate_grid_address + 0x84) = 0x80;
-		*(int*) (candidate_grid_address + 0xf4) = 0x100;
+	if (layout_mode != 1 && layout_mode != 2 && layout_mode != 3) {
+		if (layout_mode != 4 && layout_mode != 5 && layout_mode != 6) {
+			if (layout_mode == 8) {
+				items[0].x = 0x12f;
+				items[1].x = 0x65;
+				items[2].x = 0xca;
+				items[3].x = 0x12f;
+				items[4].x = 0x65;
+				items[0].y = 0;
+				items[1].y = 0;
+				items[2].y = 0x80;
+				items[4].y = 0x100;
+				items[3].y = 0x100;
+				valid_layout = 1;
+			}
+			else {
+				valid_layout = 0;
+			}
+		}
+		else {
+			items[0].x = 0xca;
+			items[1].x = 0x65;
+			items[2].x = 0x12f;
+			items[3].x = 0;
+			items[4].x = 0xca;
+			items[5].x = 0x194;
+			items[0].y = 0;
+			items[1].y = 0x80;
+			items[2].y = 0x80;
+			items[4].y = 0x100;
+			items[5].y = 0x100;
+			items[3].y = 0x100;
+			valid_layout = 1;
+		}
 	}
 	else {
-		valid_layout = 0;
-		goto start_candidate_cards;
+		items[0].x = 0xca;
+		items[1].x = 0xca;
+		items[2].x = 0x65;
+		items[3].x = 0x12f;
+		items[0].y = 0;
+		items[1].y = 0x80;
+		items[2].y = 0x100;
+		items[3].y = 0x100;
+		valid_layout = 1;
 	}
-	*(int*) (candidate_grid_address + 0xbc) = 0x100;
-start_candidate_cards:
-	card_index = 0;
-	if (candidate_count <= 0) {
-		return 0;
-	}
-	card_record_cursor = (int*) (candidate_grid_address + 0x18);
-	do {
+	for (row = 0; row < candidate_count; row++) {
 		if (!valid_layout) {
-			return 0;
+			break;
 		}
-		card_center_x = card_record_cursor[-2] + 0x65;
-		v10 = card_record_cursor[-1] + 0x23;
-		card_left_x = card_center_x - (int) *(short*) ((int) d2_FileObjTable + 0x1ebd8) / 2;
-		v5 = d2_AddElementToWindow(card_left_x, v10, 0x5da, d2_CurrentWindowId);
-		card_record_cursor[-5] = v5;
-		card_record_cursor[-4] = -1;
-		if (card_record_cursor[-6]) {
-			v1 = *(char*) (card_record_cursor[-6] + 2);
-			if (v1 == 6 || v1 == 7 || v1 == 5) {
-				d2_AddElementToWindow(
-					card_left_x - 0x20,
-					v10,
-					*(unsigned int*) (card_record_cursor[-6] + 0x54),
-					d2_CurrentWindowId
-				);
+		item = &items[row];
+		x = item->x + 0x65;
+		y = item->y + 0x23;
+		left = x - (int) *(short*) (d2_FileObjTable + 0x1ebd8) / 2;
+		item->win = d2_AddElementToWindow(left, y, 0x5da, d2_CurrentWindowId);
+		item->win2 = -1;
+		if (item->obj != 0) {
+			if (*(char*) ((int) item->obj + 2) == 6 || *(char*) ((int) item->obj + 2) == 7 ||
+				*(char*) ((int) item->obj + 2) == 5) {
+				d2_AddElementToWindow(left - 0x20, y, *(int*) ((int) item->obj + 0x54), d2_CurrentWindowId);
 			}
-			v5 = d2_AddElementToWindow(
-				((card_center_x -
-				  (int) *(short*) ((int) d2_FileObjTable + 0x50 + *(int*) (card_record_cursor[-6] + 0x18c) * 0x54) /
-					  2) -
-				 3),
-				v10 + 1,
-				*(int*) (card_record_cursor[-6] + 0x18c),
+			item->cw18 = d2_AddElementToWindow(
+				x - (int) *(short*) (d2_FileObjTable + 0x50 + *(int*) ((int) item->obj + 0x18c) * 0x54) / 2 - 3,
+				y + 1,
+				*(int*) ((int) item->obj + 0x18c),
 				d2_CurrentWindowId
 			);
-			*card_record_cursor = v5;
-			d2_AddElementToWindow(card_left_x + 3, v10 + 3, card_record_cursor[1], d2_CurrentWindowId);
-			if (card_record_cursor[2]) {
+			d2_AddElementToWindow(left + 3, y + 3, item->cw1c, d2_CurrentWindowId);
+			if (item->cw20 != 0) {
 				d2_AddElementToWindow(
-					card_left_x + 3,
-					(int) *(short*) ((int) d2_FileObjTable + 0x1ebda) + -0x13 + v10,
-					card_record_cursor[2],
+					left + 3,
+					(int) *(short*) (d2_FileObjTable + 0x1ebda) - 0x13 + y,
+					item->cw20,
 					d2_CurrentWindowId
 				);
 			}
-			if (card_record_cursor[3]) {
+			if (item->cw24 != 0) {
 				d2_AddElementToWindow(
-					(int) *(short*) ((int) d2_FileObjTable + 0x1ebd8) + -0x10 + card_left_x,
-					v10 + 3,
-					card_record_cursor[3],
+					(int) *(short*) (d2_FileObjTable + 0x1ebd8) - 0x10 + (left),
+					y + 3,
+					item->cw24,
 					d2_CurrentWindowId
 				);
 			}
 			d2_AddElementToWindow(
-				(int) *(short*) ((int) d2_FileObjTable + 0x1ebd8) + -0x10 + card_left_x,
-				(int) *(short*) ((int) d2_FileObjTable + 0x1ebda) + -0x13 + v10,
-				card_record_cursor[4],
+				(int) *(short*) (d2_FileObjTable + 0x1ebd8) - 0x10 + (left),
+				(int) *(short*) (d2_FileObjTable + 0x1ebda) - 0x13 + y,
+				item->cw28,
 				d2_CurrentWindowId
 			);
 			if (layout_mode != 8) {
-				entity = (unsigned short*) card_record_cursor[-6];
-				v1 = *(char*) ((int) entity + 9);
-				v12 = v1 ? 10 : 0;
-				v12 += 0x114;
-				v12 += (unsigned int) *(unsigned char*) ((int) entity + 0xd);
-				io_FormatTextBuffer(caption, (int) str_s_1N7, v12, *entity);
-				d2_ShowCenteredText(caption, card_center_x, card_record_cursor[-1], 0xca, 0x56);
-				io_FormatTextBuffer(caption, (int) str_1N5, *(unsigned short*) card_record_cursor[-6]);
-				d2_ShowCenteredText(caption, card_center_x, card_record_cursor[-1] + 0xf, 0xca, 0x56);
+				io_FormatTextBuffer(
+					buf,
+					(int) str_s_1N7,
+					(*(char*) ((int) item->obj + 9) ? 0x11e : 0x114) +
+						(unsigned int) *(unsigned char*) ((int) item->obj + 0xd),
+					*(unsigned short*) item->obj
+				);
+				d2_ShowCenteredText(buf, x, item->y, 0xca, 0x56);
+				io_FormatTextBuffer(buf, (int) str_1N5, *(unsigned short*) item->obj);
+				d2_ShowCenteredText(buf, x, item->y + 0xf, 0xca, 0x56);
 			}
 			else {
-				v12 = *(int*) &((unsigned short*) card_record_cursor[-6])[0xe6];
-				if (v12 & 0x1000) {
-					v12 = 0x26;
+				if (*(int*) ((int) item->obj + 0x1cc) & 0x1000) {
+					title = 0x26;
 				}
-				else if (v12 & 0x2000) {
-					v12 = 0x27;
+				else if (*(int*) ((int) item->obj + 0x1cc) & 0x2000) {
+					title = 0x27;
 				}
-				else if (v12 & 0x800) {
-					v12 = 0x25;
+				else if (*(int*) ((int) item->obj + 0x1cc) & 0x800) {
+					title = 0x25;
 				}
-				else if (v12 & 0x400) {
-					v12 = 0x24;
+				else if (*(int*) ((int) item->obj + 0x1cc) & 0x400) {
+					title = 0x24;
 				}
 				else {
-					v12 = (v12 & 0x200) ? -1 : 0;
-					v12 &= 0x23;
+					title = (*(int*) ((int) item->obj + 0x1cc) & 0x200) ? 0x23 : 0;
 				}
-				io_FormatTextBuffer(caption, (int) str_1N7, *(unsigned short*) card_record_cursor[-6]);
-				d2_ShowCenteredText(caption, card_center_x, card_record_cursor[-1], 0xca, 0x56);
-				v1 = *(char*) (card_record_cursor[-6] + 9);
-				v10 = v1 ? 0x28 : 0;
-				v10 += 0x253;
-				v10 += v12;
-				io_FormatTextBuffer(caption, "%s", v10);
-				d2_ShowCenteredText(caption, card_center_x, card_record_cursor[-1] + 0xf, 0xca, 0x56);
+				io_FormatTextBuffer(buf, (int) str_1N7, *(unsigned short*) item->obj);
+				d2_ShowCenteredText(buf, x, item->y, 0xca, 0x56);
+				io_FormatTextBuffer(
+					buf,
+					(int) str_fmt_s,
+					(*(char*) ((int) item->obj + 9) ? 0x27b : 0x253) + title
+				);
+				d2_ShowCenteredText(buf, x, item->y + 0xf, 0xca, 0x56);
 			}
-			entity = reference_entity;
-			if ((unsigned short*) card_record_cursor[-6] != reference_entity &&
-				*(char*) &((unsigned short*) card_record_cursor[-6])[1] != 6) {
-				v5 = d2_AddWindowValueGauge(
-					card_center_x - 0x23,
-					(int) *(short*) ((int) d2_FileObjTable + 0x1ebda) + 5 + v10,
+			if (item->obj != (int*) reference_entity && *(char*) ((int) item->obj + 2) != 6) {
+				item->win2 = d2_AddWindowValueGauge(
+					x - 0x23,
+					(int) *(short*) (d2_FileObjTable + 0x1ebda) + 5 + y,
 					0x40,
 					0,
 					100,
@@ -188,69 +179,68 @@ start_candidate_cards:
 					0x442,
 					d2_CurrentWindowId
 				);
-				card_record_cursor[-4] = v5;
-				if (*(char*) &((unsigned short*) card_record_cursor[-6])[1] == 7) {
-					d2_SetElementValue(v5, 0, 100, 0);
+				if (*(char*) ((int) item->obj + 2) == 7) {
+					d2_SetElementValue(item->win2, 0, 100, 0, 1);
 				}
 				else {
-					v5 = gm_CalcEntityFavor(*entity, *(unsigned short*) card_record_cursor[-6], 1);
-					d2_SetElementValue(card_record_cursor[-4], 0, 100, v5);
+					d2_SetElementValue(
+						item->win2,
+						0,
+						100,
+						(int) gm_CalcEntityFavor(*reference_entity, *(unsigned short*) item->obj, 1)
+					);
 				}
-				d2_SetElementEnabled(card_record_cursor[-4], 1);
+				d2_SetElementEnabled(item->win2, 1);
 #if defined(REBREW_GOLD)
-				((D2_CONTROL_GOLD*) d2_Controls)[card_record_cursor[-4]].value_04c = 1;
+				((D2_CONTROL_GOLD*) d2_Controls)[item->win2].value_04c = 1;
 #else
-				((D2_CONTROL_TL*) ((int) d2_Controls))[card_record_cursor[-4]].value_05c = 1;
+				((D2_CONTROL_TL*) (*(int*) &d2_Controls))[item->win2].value_05c = 1;
 #endif
 			}
-			if (entity != 0 && *(char*) &entity[1] == 6 &&
-				*(int*) (card_record_cursor[-6] + 0x210) == *(int*) &entity[2]) {
+			if (reference_entity != 0 && *(char*) &reference_entity[1] == 6 &&
+				*(int*) ((int) item->obj + 0x210) == *(int*) &reference_entity[2]) {
 				d2_AddElementToWindow(
-					(int) *(short*) ((int) d2_FileObjTable + 0x1ebd8) + card_left_x,
-					v10,
+					(int) *(short*) (d2_FileObjTable + 0x1ebd8) + (left),
+					y,
 					0x6d3,
 					d2_CurrentWindowId
 				);
 			}
 			if (target_filter_address == 0 || gm_MatchesTargetFilter(
 												  gm_LocalPlayerSlot,
-												  *(unsigned short*) card_record_cursor[-6],
+												  *(unsigned short*) item->obj,
 												  (unsigned char*) target_filter_address,
 												  0
 											  ) != 0) {
 #if defined(REBREW_GOLD)
-				((D2_CONTROL_GOLD*) d2_Controls)[card_record_cursor[-5]].value_04c = 1;
-				((D2_CONTROL_GOLD*) d2_Controls)[card_record_cursor[-5]].flags_1c0 = 3;
-				*(int*) (&((D2_CONTROL_GOLD*) d2_Controls)[card_record_cursor[-5]].unknown_2e8) =
-					card_record_cursor[-6];
+				((D2_CONTROL_GOLD*) d2_Controls)[item->win].value_04c = 1;
+				((D2_CONTROL_GOLD*) d2_Controls)[item->win].flags_1c0 = 3;
+				*(int*) &((D2_CONTROL_GOLD*) d2_Controls)[item->win].unknown_2e8 = (int) item->obj;
 #else
-				((D2_CONTROL_TL*) ((int) d2_Controls))[card_record_cursor[-5]].value_05c = 1;
-				((D2_CONTROL_TL*) ((int) d2_Controls))[card_record_cursor[-5]].flags_1d0 = 3;
-				*(int*) (&((D2_CONTROL_TL*) ((int) d2_Controls))[card_record_cursor[-5]].associated_object) =
-					card_record_cursor[-6];
+				((D2_CONTROL_TL*) (*(int*) &d2_Controls))[item->win].value_05c = 1;
+				((D2_CONTROL_TL*) (*(int*) &d2_Controls))[item->win].flags_1d0 = 3;
+				*(int*) &((D2_CONTROL_TL*) (*(int*) &d2_Controls))[item->win].associated_object = (int) item->obj;
 #endif
 			}
 		}
 		else {
 			d2_AddElementToWindow(
-				(card_center_x - (int) *(short*) ((int) d2_FileObjTable + 0x1a2ac) / 2) - 3,
-				v10 + 1,
+				x - (int) *(short*) (d2_FileObjTable + 0x1a2ac) / 2 - 3,
+				y + 1,
 				0x4fb,
 				d2_CurrentWindowId
 			);
-			io_FormatTextBuffer(caption, "%s", card_record_cursor[-3] + 0x253);
-			d2_ShowCenteredText(caption, card_center_x, card_record_cursor[-1], 0xca, 0x56);
+			io_FormatTextBuffer(buf, (int) str_fmt_s, item->text + 0x253);
+			d2_ShowCenteredText(buf, x, item->y, 0xca, 0x56);
 #if defined(REBREW_GOLD)
-			((D2_CONTROL_GOLD*) d2_Controls)[card_record_cursor[-5]].value_04c = 1;
-			*(int*) (&((D2_CONTROL_GOLD*) d2_Controls)[card_record_cursor[-5]].unknown_2e8) = 0;
+			((D2_CONTROL_GOLD*) d2_Controls)[item->win].value_04c = 1;
+			*(int*) &((D2_CONTROL_GOLD*) d2_Controls)[item->win].unknown_2e8 = 0;
 #else
-			((D2_CONTROL_TL*) ((int) d2_Controls))[card_record_cursor[-5]].value_05c = 1;
-			*(int*) (&((D2_CONTROL_TL*) ((int) d2_Controls))[card_record_cursor[-5]].associated_object) = 0;
+			((D2_CONTROL_TL*) (*(int*) &d2_Controls))[item->win].value_05c = 1;
+			*(int*) &((D2_CONTROL_TL*) (*(int*) &d2_Controls))[item->win].associated_object = 0;
 #endif
-			d2_SetElementEnabled(card_record_cursor[-5], 0);
+			d2_SetElementEnabled(item->win, 0);
 		}
-		card_index += 1;
-		card_record_cursor = &card_record_cursor[0xe];
-	} while (card_index < candidate_count);
+	}
 	return 0;
 }

@@ -1,230 +1,303 @@
 #include "Develop/Units/d2.v1/gold_window.h"
 
+typedef struct {
+	char pad0[0x50];
+	short w;
+	short h;
+} D2_FORM_TEX_DEF;
+/* SIZE 0x54 */
+
+extern void d2_ClearSurfaceClippedRect(int, int, int, int, int);
+extern void d2_BlitSurfaceToSurface(int, int, int, int, int, int, int, int);
+extern void d3_UnlockSurfaceHandle(int);
+extern char d3_DrawRotatedTextureQuad(char*, int, int, float, float, float, float);
+extern void d2_LockSurface(int);
+extern void d2_BlitClippedRegion(int, int, int, int, int);
+extern void d2_DrawSurfaceRect(int, int, int, int, unsigned char, unsigned char, unsigned char, int);
+extern void* d2_GetResourceData(int);
+extern int d2_GetResourceBankEntry(int, unsigned int);
+extern void d2_SetClipRect(int, int, int, int);
+extern int d2_DrawShapeFrame(int, int, int, char*, unsigned char);
+extern void d2_SetSurfaceClipRectGold(int, int, int, int, int);
+extern int d2_BlitSurface(int, int, int, int, int, int, int, int, int);
+
+extern unsigned char g_5fe71c;
+extern char* d2_BlackTexture;
+extern int d2_ScreenSurface;
+extern void* g_6ed930;
+extern int d2_ClipLeft;
+extern int d2_ClipTop;
+extern int d2_ClipRight;
+extern int d2_ClipBottom;
+extern char* d2_FileObjTable;
+extern short d2_ScreenHeight;
+extern short d2_ViewportWidth;
 /* ADDRESS: GOLD 0x004713b0 */
 /* ADDRESS: GOLDDE 0x004713c0 */
-int d2_RenderFormRecord(void)
+void d2_RenderFormRecord(unsigned char* rec, int surf)
 {
-	int* stk;
-	unsigned char* rec;
-	int surf;
 	int flags;
 	int a;
 	int b;
 	int c;
 	int d;
+	int i;
 	int j;
 	int w;
 	int h;
-	int t;
-	void* tex;
-	void* obj;
+	int clipLeft;
+	int clipTop;
+	int clipRight;
+	int clipBottom;
+	int oy;
+	int tileX;
+	int tileY;
+	int tileW;
+	int tileH;
+	int rows;
+	int cols;
+	char* tex;
+	int obj;
+	char* entry;
+	D2_FORM_TEX_DEF* def;
 	int* p;
-	rec = (unsigned char*) ((int*) &stk)[21];
-	surf = ((int*) &stk)[22];
-	flags = *(int*) (rec + 0xc);
+
+	flags = *(int*)(rec + 0xc);
 	if ((flags & 0x400) != 0) {
-		((
-			void(__cdecl*)(int, int, int, int, int)
-		) 0x408410)(*(short*) (rec + 4), *(short*) (rec + 6), *(short*) (rec + 8), *(short*) (rec + 0xa), surf);
-	}
-	flags = *(int*) (rec + 0xc);
-	if ((flags & 0x400) == 0 && (flags & 1) == 0 && *(unsigned char*) 0x5fe71c != 1 && *(int*) (rec + 0x270) < 2 &&
-		(flags & 0x1000) != 0) {
-		((void(__cdecl*)(int, int, int, int, int, int, int, int)) 0x4080c0)(
-			0,
-			0,
-			*(short*) (rec + 8),
-			*(short*) (rec + 0xa),
-			*(int*) (rec + 0x20),
-			*(short*) (rec + 4),
-			*(short*) (rec + 6),
+		d2_ClearSurfaceClippedRect(
+			*(short*)(rec + 4),
+			*(short*)(rec + 6),
+			*(short*)(rec + 8),
+			*(short*)(rec + 0xa),
 			surf
 		);
 	}
-	if (*(int*) (rec + 0x270) == 2 && (*(int*) (rec + 0xc) & 0x1000) != 0 && *(unsigned char*) 0x5fe71c != 1) {
-		((void(__cdecl*)(int, int, int, int, int, int, int, int)) 0x4080c0)(
-			*(short*) (rec + 4),
-			*(short*) (rec + 6),
-			*(short*) (rec + 8),
-			*(short*) (rec + 0xa),
+	flags = *(int*)(rec + 0xc);
+	if ((flags & 0x400) == 0 && (flags & 1) == 0 && g_5fe71c != 1 &&
+		*(int*)(rec + 0x270) < 2 && (flags & 0x1000) != 0) {
+		d2_BlitSurfaceToSurface(
+			0,
+			0,
+			*(short*)(rec + 8),
+			*(short*)(rec + 0xa),
+			*(int*)(rec + 0x20),
+			*(short*)(rec + 4),
+			*(short*)(rec + 6),
+			surf
+		);
+	}
+	if (*(int*)(rec + 0x270) == 2 && (*(int*)(rec + 0xc) & 0x1000) != 0 && g_5fe71c != 1) {
+		d2_BlitSurfaceToSurface(
+			*(short*)(rec + 4),
+			*(short*)(rec + 6),
+			*(short*)(rec + 8),
+			*(short*)(rec + 0xa),
 			surf,
 			0,
 			0,
-			*(int*) (rec + 0x20)
+			*(int*)(rec + 0x20)
 		);
 	}
-	a = *(int*) (rec + 0x398) + *(short*) (rec + 4);
-	b = *(int*) (rec + 0x39c) + *(short*) (rec + 6);
-	c = *(short*) (rec + 8) - *(int*) (rec + 0x398) - *(int*) (rec + 0x3a0);
-	d = *(short*) (rec + 0xa) - *(int*) (rec + 0x39c) - *(int*) (rec + 0x3a4);
-	if ((*(unsigned char*) (rec + 0xc) & 1) != 0 && *(int*) (rec + 0x270) == 2 && *(unsigned char*) 0x5fe71c != 1) {
-		if (*(int*) 0x9fe71c != 0 && *(int*) 0x9fe720 == surf) {
-			((void(__cdecl*)(int)) 0x407d20)(*(int*) 0x9fe720);
-			((void(__cdecl*)(int, int, int, int, float, float, int)) 0x44e410)(
-				*(int*) 0x9fe71c,
+
+	a = *(int*)(rec + 0x398) + *(short*)(rec + 4);
+	b = *(int*)(rec + 0x39c) + *(short*)(rec + 6);
+	c = *(short*)(rec + 8) - *(int*)(rec + 0x3a0) - *(int*)(rec + 0x398);
+	d = *(short*)(rec + 0xa) - *(int*)(rec + 0x3a4) - *(int*)(rec + 0x39c);
+
+	if ((*(unsigned char*)(rec + 0xc) & 1) != 0 &&
+		*(int*)(rec + 0x270) == 2 &&
+		g_5fe71c != 1) {
+		if (d2_BlackTexture != 0 && surf == d2_ScreenSurface) {
+			d3_UnlockSurfaceHandle(d2_ScreenSurface);
+			d3_DrawRotatedTextureQuad(
+				d2_BlackTexture,
 				a + c / 2,
 				b + d / 2,
 				0,
-				(float) c / (float) *(int*) (rec + 0x394),
-				(float) d / (float) *(int*) (rec + 0x394),
-				*(int*) (*(int*) 0x9fe71c + 0x74)
+				(float)c / (float)*(unsigned int*)(d2_BlackTexture + 0x74),
+				(float)d / (float)*(unsigned int*)(d2_BlackTexture + 0x74),
+				*(float*)(rec + 0x394)
 			);
-			((void(__cdecl*)(int)) 0x407c60)(*(int*) 0x9fe720);
+			d2_LockSurface(d2_ScreenSurface);
 		}
 		else {
-			((
-				void(__cdecl*)(int, int, int, int, int)
-			) 0x40baa0)(*(short*) (rec + 4), *(short*) (rec + 6), *(short*) (rec + 8), *(short*) (rec + 0xa), surf);
+			d2_BlitClippedRegion(
+				*(short*)(rec + 4),
+				*(short*)(rec + 6),
+				*(short*)(rec + 8),
+				*(short*)(rec + 0xa),
+				surf
+			);
 		}
-		if ((*(int*) (rec + 0xc) & 0x1000) != 0) {
-			((void(__cdecl*)(int, int, int, int, int, int, int, int)) 0x4080c0)(
-				*(short*) (rec + 4),
-				*(short*) (rec + 6),
-				*(short*) (rec + 8),
-				*(short*) (rec + 0xa),
+		if ((*(int*)(rec + 0xc) & 0x1000) != 0) {
+			d2_BlitSurfaceToSurface(
+				*(short*)(rec + 4),
+				*(short*)(rec + 6),
+				*(short*)(rec + 8),
+				*(short*)(rec + 0xa),
 				surf,
 				0,
 				0,
-				*(int*) (rec + 0x24)
+				*(int*)(rec + 0x24)
 			);
 		}
 	}
-	if ((*(unsigned char*) (rec + 0xc) & 1) != 0 && *(unsigned char*) 0x5fe71c == 1) {
-		if (*(int*) 0x9fe71c != 0 && surf == *(int*) 0x9fe720) {
-			((void(__cdecl*)(int)) 0x407d20)(*(int*) 0x9fe720);
-			((void(__cdecl*)(int, int, int, int, float, float, int)) 0x44e410)(
-				*(int*) 0x9fe71c,
+
+	if ((*(unsigned char*)(rec + 0xc) & 1) != 0 && g_5fe71c == 1) {
+		if (d2_BlackTexture != 0 && surf == d2_ScreenSurface) {
+			d3_UnlockSurfaceHandle(d2_ScreenSurface);
+			d3_DrawRotatedTextureQuad(
+				d2_BlackTexture,
 				a + c / 2,
 				b + d / 2,
 				0,
-				(float) c / (float) *(int*) (rec + 0x394),
-				(float) d / (float) *(int*) (rec + 0x394),
-				*(int*) (*(int*) 0x9fe71c + 0x74)
+				(float)c / (float)*(unsigned int*)(d2_BlackTexture + 0x74),
+				(float)d / (float)*(unsigned int*)(d2_BlackTexture + 0x74),
+				*(float*)(rec + 0x394)
 			);
-			((void(__cdecl*)(int)) 0x407c60)(*(int*) 0x9fe720);
+			d2_LockSurface(d2_ScreenSurface);
 		}
 		else {
-			((
-				void(__cdecl*)(int, int, int, int, int)
-			) 0x40baa0)(*(short*) (rec + 4), *(short*) (rec + 6), *(short*) (rec + 8), *(short*) (rec + 0xa), surf);
+			d2_BlitClippedRegion(
+				*(short*)(rec + 4),
+				*(short*)(rec + 6),
+				*(short*)(rec + 8),
+				*(short*)(rec + 0xa),
+				surf
+			);
 		}
 	}
-	t = surf;
-	if ((int) ((GOLD_GUI_WINDOW*) rec)->background_texture != 0 && t == *(int*) 0x9fe720) {
-		((void(__cdecl*)(int)) 0x407d20)(*(int*) 0x9fe720);
-		((void(__cdecl*)(int, int, int, int, float, float, int)) 0x44e410)(
-			(int) ((GOLD_GUI_WINDOW*) rec)->background_texture,
+
+	if (*(char**)(rec + 0x390) != 0 && surf == d2_ScreenSurface) {
+		d3_UnlockSurfaceHandle(d2_ScreenSurface);
+		d3_DrawRotatedTextureQuad(
+			*(char**)(rec + 0x390),
 			a + c / 2,
 			b + d / 2,
 			0,
-			(float) c / (float) *(int*) (rec + 0x394),
-			(float) d / (float) *(int*) (rec + 0x394),
-			*(int*) ((int) ((GOLD_GUI_WINDOW*) rec)->background_texture + 0x74)
+			(float)c / (float)*(unsigned int*)(*(char**)(rec + 0x390) + 0x74),
+			(float)d / (float)*(unsigned int*)(*(char**)(rec + 0x390) + 0x74),
+			*(float*)(rec + 0x394)
 		);
-		((void(__cdecl*)(int)) 0x407c60)(*(int*) 0x9fe720);
+		d2_LockSurface(d2_ScreenSurface);
 	}
-	if ((*(unsigned char*) (rec + 0xc) & 2) != 0) {
-		((void(__cdecl*)(int, int, int, int, int, int, int, int)) 0x408830)(
-			*(short*) (rec + 4),
-			*(short*) (rec + 6),
-			*(short*) (rec + 8) - 1,
-			*(short*) (rec + 0xa) - 1,
-			-1,
-			-1,
-			-1,
-			t
+
+	if ((*(unsigned char*)(rec + 0xc) & 2) != 0) {
+		d2_DrawSurfaceRect(
+			*(short*)(rec + 4),
+			*(short*)(rec + 6),
+			*(short*)(rec + 8) - 1,
+			*(short*)(rec + 0xa) - 1,
+			255,
+			255,
+			255,
+			surf
 		);
 	}
-	if (*(int*) (rec + 0x388) != -1) {
-		tex = (void*) ((int(__cdecl*)(int)) 0x46ef30)(*(int*) (rec + 0x388));
-		if (tex != 0) {
-			w = 0;
+
+	{
+		if (*(int*)(rec + 0x388) != -1 &&
+			(tex = (char*)d2_GetResourceData(*(int*)(rec + 0x388))) != 0) {
 			h = 0;
-			if ((*(unsigned char*) (rec + 0xc) & 4) != 0) {
-				obj = (void*) ((int(__cdecl*)(int)) 0x46ef30)(*(int*) (rec + 0x278));
-				h = *(unsigned short*) ((char*) ((int(__cdecl*)(int, int)) 0x40b7b0)(obj, 4) + 0xa);
-				w = *(unsigned short*) ((char*) ((int(__cdecl*)(int, int)) 0x40b7b0)(obj, 6) + 6);
+			w = 0;
+			clipLeft = d2_ClipLeft;
+			clipTop = d2_ClipTop;
+			clipRight = d2_ClipRight;
+			clipBottom = d2_ClipBottom;
+			if ((*(unsigned char*)(rec + 0xc) & 4) != 0) {
+				obj = (int)d2_GetResourceData(*(int*)(rec + 0x278));
+				entry = (char*)d2_GetResourceBankEntry(obj, 4);
+				h = *(unsigned short*)(entry + 0xa);
+				entry = (char*)d2_GetResourceBankEntry(obj, 6);
+				w = *(unsigned short*)(entry + 6);
 			}
-			c = *(int*) 0x9fed60;
-			b = *(int*) 0x9fed64;
-			a = *(int*) 0x9fed68;
-			t = *(int*) 0x9fed6c;
-			((void(__cdecl*)(int, int, int, int)) 0x40b780)(
-				*(short*) (rec + 4) + w,
-				*(short*) (rec + 6) + h,
-				*(short*) (rec + 8) - w + *(short*) (rec + 4),
-				*(short*) (rec + 0xa) - h + *(short*) (rec + 6)
+			d2_SetClipRect(
+				*(short*)(rec + 4) + w,
+				*(short*)(rec + 6) + h,
+				*(short*)(rec + 8) - w + *(short*)(rec + 4),
+				*(short*)(rec + 0xa) - h + *(short*)(rec + 6)
 			);
-			p = (int*) ((unsigned char*) 0xa03fb0 + *(int*) (rec + 0x388) * 84);
-			if (*(int*) (rec + 0x248) >= 0) {
-				a = *(short*) (rec + 6) - *(int*) (rec + 0x248) % *(short*) ((char*) p + 0x52);
+			def = &((D2_FORM_TEX_DEF*)d2_FileObjTable)[*(int*)(rec + 0x388)];
+			if (*(int*)(rec + 0x248) >= 0) {
+				oy = *(short*)(rec + 6) - *(int*)(rec + 0x248) % def->h;
 			}
 			else {
-				a = *(short*) (rec + 6) - *(int*) (rec + 0x248) % *(short*) ((char*) p + 0x52) -
-					*(short*) ((char*) p + 0x52);
+				oy = *(short*)(rec + 6) - *(int*)(rec + 0x248) % def->h - def->h;
 			}
-			for (d = 0; (float) d < (float) (*(short*) (rec + 0xa) / *(short*) ((char*) p + 0x52)) + 1.5f; d++) {
-				for (j = 0; (float) j < (float) (*(short*) (rec + 8) / *(short*) ((char*) p + 0x50)) + 1.5f; j++) {
-					((void(__cdecl*)(int, int, int, int, int)) 0x40b330)(
-						*(short*) (rec + 4) + w + j * *(short*) ((char*) p + 0x50),
-						*(short*) (rec + 6) + h + d * *(short*) ((char*) p + 0x52),
+			for (i = 0; i < *(short*)(rec + 0xa) / def->h + 1.5f; i++) {
+				for (j = 0; j < *(short*)(rec + 8) / def->w + 1.5f; j++) {
+					d2_DrawShapeFrame(
+						def->w * j + w + *(short*)(rec + 4),
+						def->h * i + oy + h,
 						surf,
-						(int) tex,
+						tex,
 						0
 					);
 				}
 			}
-			((void(__cdecl*)(int, int, int, int)) 0x40b780)(c, b, a, t);
+			d2_SetClipRect(clipLeft, clipTop, clipRight, clipBottom);
 		}
 	}
-	if (((GOLD_GUI_WINDOW*) rec)->map_preview_enabled != 0) {
-		p = (int*) 0x6ed930;
-		w = p[2];
-		h = p[1];
-		((
-			void(__cdecl*)(int, int, int, int, int)
-		) 0x408910)(*(short*) (rec + 4), *(short*) (rec + 6), *(short*) (rec + 8), *(short*) (rec + 0xa), surf);
-		if (*(int*) (rec + 0x248) >= 0) {
-			a = *(short*) (rec + 6) - *(int*) (rec + 0x248) % w;
+
+	if (((GOLD_GUI_WINDOW*)rec)->map_preview_enabled != 0) {
+		tileH = ((int*)g_6ed930)[2];
+		tileW = ((int*)g_6ed930)[1];
+		d2_SetSurfaceClipRectGold(
+			*(short*)(rec + 4),
+			*(short*)(rec + 6),
+			*(short*)(rec + 8),
+			*(short*)(rec + 0xa),
+			surf
+		);
+		if (*(int*)(rec + 0x248) >= 0) {
+			tileY = *(short*)(rec + 6) - *(int*)(rec + 0x248) % tileH;
 		}
 		else {
-			a = *(short*) (rec + 6) - *(int*) (rec + 0x248) % w - w;
+			tileY = *(short*)(rec + 6) - *(int*)(rec + 0x248) % tileH - tileH;
 		}
-		if (*(int*) (rec + 0x258) >= 0) {
-			b = *(short*) (rec + 4) - *(int*) (rec + 0x258) % h;
+		if (*(int*)(rec + 0x258) >= 0) {
+			tileX = *(short*)(rec + 4) - *(int*)(rec + 0x258) % tileW;
 		}
 		else {
-			b = *(short*) (rec + 4) - *(int*) (rec + 0x258) % h - h;
+			tileX = *(short*)(rec + 4) - *(int*)(rec + 0x258) % tileW - tileW;
 		}
-		d = *(short*) (rec + 0xa) / w + 2;
-		j = *(short*) (rec + 8) / h + 2;
-		while (d > 0) {
-			t = j;
-			while (t > 0) {
-				((
-					void(__cdecl*)(int, int, int, int, int, int, int, int)
-				) 0x4080c0)(b, a, b + h, a + w, 0, 0, *(int*) (*(int*) 0x6ed930 + 8), surf);
-				b += h;
-				t--;
+		rows = *(short*)(rec + 0xa) / tileH + 2;
+		cols = *(short*)(rec + 8) / tileW + 2;
+		for (i = 0; i < rows; i++) {
+			for (j = 0; j < cols; j++) {
+				d2_BlitSurfaceToSurface(
+					0,
+					0,
+					((int*)g_6ed930)[1],
+					((int*)g_6ed930)[2],
+					(int)g_6ed930,
+					tileX + j * tileW,
+					tileY + i * tileH,
+					surf
+				);
 			}
-			a += w;
-			d--;
 		}
-		((void(__cdecl*)(int, int, int, int, int)) 0x408910)(0, 0, *(short*) 0xa03fb0, *(short*) 0xa03fb2, surf);
+		d2_SetSurfaceClipRectGold(
+			0,
+			0,
+			d2_ViewportWidth,
+			d2_ScreenHeight,
+			surf
+		);
 	}
-	if (*(int*) (rec + 0x28) != 0) {
-		p = (int*) (*(int*) (rec + 0x28));
-		((void(__cdecl*)(int, int, int, int, int, int, int, int, int)) 0x407d90)(
+
+	if (*(int*)(rec + 0x28) != 0) {
+		p = (int*)(*(int*)(rec + 0x28));
+		d2_BlitSurface(
 			0,
 			0,
-			*(int*) ((char*) p + 4),
-			*(int*) ((char*) p + 8),
-			(int) p,
-			*(short*) (rec + 4),
-			*(short*) (rec + 6),
+			*(int*)((char*)p + 4),
+			*(int*)((char*)p + 8),
+			(int)p,
+			*(short*)(rec + 4),
+			*(short*)(rec + 6),
 			surf,
 			1
 		);
 	}
-	return 0;
 }

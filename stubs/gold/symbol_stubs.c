@@ -110,11 +110,18 @@ int ch_GridBackupLayerB[1] = {0};
 unsigned int ch_LastUpdateTime = 0;
 int ch_LowPolyMode = 0;
 char ch_MorphAnimFmt[1] = {0};
+float * ch_PathCostTable = 0;
+unsigned char ch_PathForwardFlag = 0;
+unsigned short ch_PathGoalNode = 0;
 void * ch_PathGridMap = 0;
 int ch_PathGridMask = 0;
 char * ch_PathGridSceneCache = 0;
 int ch_PathGridShift = 0;
+float ch_PathHeuristicScale = 0;
+unsigned short ch_PathMeetNode = 0;
 short ch_PathNeighborRowOffsets[8] = {0};
+unsigned char ch_PathReverseFlag = 0;
+short ch_PathSearchMark = 0;
 int ch_PathUseForwardSearch = 0;
 char * ch_RenderContextSceneCache = 0;
 int ch_RenderSceneId = 0;
@@ -461,6 +468,7 @@ int d2_RleSpriteDataOffset = 0;
 int d2_RleSpriteRowSkip = 0;
 int d2_RleSpriteRows = 0;
 int d2_RoundSummaryPendingFlag = 0;
+int d2_RoutingCategoryLabels[1] = {0};
 char d2_RunMsgBoxActiveLock = 0;
 int d2_SavedMouseBottomBound = 0;
 int d2_SavedMouseTopBound = 0;
@@ -837,7 +845,7 @@ int d3snd_WorkerOrderSampleBank = 0;
 unsigned short d3sndw_SlotCount = 0;
 char * d3sndw_SlotStates = 0;
 char * d3sndw_SlotWaterIds = 0;
-const double dbl_0_0 = 0;
+const char dbl_0_0[1] = {0};
 double dbl_0_0005 = 0;
 const double dbl_0_001 = 0;
 double dbl_0_0025 = 0;
@@ -1101,14 +1109,22 @@ float g_100a0a0 = 0;
 float g_100a0c0[1] = {0};
 float g_100af14 = 0;
 float g_100af34 = 0;
+int g_100b0a4 = 0;
+int g_100b0a8 = 0;
+int g_100b0ac = 0;
+char g_100b0c0[1] = {0};
 char g_100b0c4[1] = {0};
 float g_100b0e0 = 0;
 char g_100b0e8[1] = {0};
 int g_100b0f4 = 0;
 char g_100b100[1] = {0};
+int g_100d0c0 = 0;
+int g_100d0d4 = 0;
 float g_100d0f4 = 0;
 int g_100d10c = 0;
+char * g_100dbc0[1] = {0};
 int g_100e724 = 0;
+int g_100e74c = 0;
 int g_100e764 = 0;
 int g_100f1a0 = 0;
 char g_1016198[1] = {0};
@@ -1548,6 +1564,7 @@ int g_5fd0b0 = 0;
 int g_5fe710 = 0;
 int g_5fe714 = 0;
 int g_5fe718 = 0;
+unsigned char g_5fe71c = 0;
 int g_5fe72c = 0;
 int g_5fe730 = 0;
 short g_5fe73c = 0;
@@ -1570,6 +1587,7 @@ int g_623870 = 0;
 char g_6238b0[1] = {0};
 char g_6239e0[1] = {0};
 char g_623ac8[1] = {0};
+int g_624584 = 0;
 char g_6250b4[1] = {0};
 char g_625274[1] = {0};
 char g_625288[1] = {0};
@@ -1642,6 +1660,7 @@ int g_633dc8 = 0;
 void * g_633dd4 = 0;
 int g_633df8 = 0;
 void * g_633f08 = 0;
+float g_6628a8 = 0;
 float g_6628ac = 0;
 float g_662918 = 0;
 float g_662924 = 0;
@@ -1650,6 +1669,7 @@ const double g_662a20 = 0;
 float g_662a94 = 0;
 float g_662a98 = 0;
 float g_6640b4 = 0;
+double g_664110 = 0;
 float g_664188 = 0;
 int g_6641a0[1] = {0};
 float g_6641e8[1] = {0};
@@ -1663,6 +1683,8 @@ float g_665368 = 0;
 float g_665370 = 0;
 int g_6653bc = 0;
 int g_677508 = 0;
+short g_678c10[8] = {0};
+float g_678c30[8] = {0};
 char g_67ac98[1] = {0};
 char g_67b04c[1] = {0};
 char g_681820[1] = {0};
@@ -1801,6 +1823,7 @@ unsigned char g_770c00[1] = {0};
 unsigned char g_770ce6[1] = {0};
 int g_770cf8 = 0;
 int g_770d18 = 0;
+int g_772620 = 0;
 int g_77284c = 0;
 int g_773d68 = 0;
 unsigned char g_773d75 = 0;
@@ -1808,9 +1831,12 @@ int g_773d7c = 0;
 int g_773d8c = 0;
 int g_773da8 = 0;
 char g_773de8 = 0;
+float g_773df4 = 0;
+float g_773e24[3] = {0};
 char * g_7746c4 = 0;
 char * g_7746c8 = 0;
 char * g_7746cc = 0;
+float g_774748 = 0;
 int g_7747b4 = 0;
 unsigned short g_774970 = 0;
 char g_774988[1] = {0};
@@ -1856,6 +1882,7 @@ int g_7f4c0a = 0;
 short g_7f4c0c = 0;
 unsigned char g_7f4ca0[1] = {0};
 char g_7f4ca2[1] = {0};
+char g_7f4ca4[1] = {0};
 char g_7f4ca9[1] = {0};
 char g_7f4cac[1] = {0};
 char g_7f4cad[1] = {0};
@@ -1865,6 +1892,7 @@ char g_7f4cf4[1] = {0};
 char g_7f4e04[1] = {0};
 char g_7f4e06[1] = {0};
 int g_7f4e0c[1] = {0};
+char g_7f4e18[1] = {0};
 void * g_7f4e1c[1] = {0};
 unsigned char g_85a0a0[1] = {0};
 unsigned char g_85a0a2[1] = {0};
@@ -1907,6 +1935,7 @@ int g_91b690 = 0;
 int g_91b694 = 0;
 int g_91b6d0 = 0;
 int g_9364dc = 0;
+int g_99ec10 = 0;
 int g_99ec2c[16] = {0};
 float g_99ed10 = 0;
 float g_99ed14 = 0;
@@ -2594,7 +2623,7 @@ int main_FrameLoopDepth = 0;
 float main_FrameRate = 0;
 int main_FrameSkipRenderFlag = 0;
 int main_GameWindow = 0;
-char main_GfxPath[260] = {0};
+char main_GfxPath[1] = {0};
 char main_HudOverlayTriggered = 0;
 char main_IniDirPath[1] = {0};
 char main_IniLanguage[64] = {0};
@@ -2998,7 +3027,7 @@ char str_Missing_operand[17] = {0};
 char str_Missing_rbracket[1] = {0};
 char str_MoveObject[11] = {0};
 char str_MoveObjectRelative[19] = {0};
-char str_N[3] = {0};
+char str_N[1] = {0};
 char str_NACHRICHTEN_DOMIZIL_01[1] = {0};
 char str_NACHRICHTEN_DOMIZIL_03[1] = {0};
 char str_NACHRICHTEN_DOMIZIL_05[1] = {0};
@@ -3587,7 +3616,7 @@ volatile int tb_AnimationTicks = 0;
 volatile int tb_HalfRateTicks = 0;
 volatile char tb_SlowMotionEnabled = 0;
 volatile int tb_SlowMotionSubTicks = 0;
-unsigned int tb_TimeCaps[2] = {0};
+unsigned int tb_TimeCaps[1] = {0};
 int tb_TimerCallbacks[32] = {0};
 unsigned int tb_TimerDelay = 0;
 int tb_TimerId = 0;
@@ -4317,9 +4346,8 @@ void __cdecl ch_SetBodyAttachment(char* e, int slot, int v)
 {
 }
 
-int __cdecl cm_EnqueueStagedPacket(void* a)
+void __cdecl cm_EnqueueStagedPacket(void* a)
 {
-	return 0;
 }
 
 int __cdecl cm_ExAllocSpieler(void)
@@ -5497,8 +5525,29 @@ void __cdecl evt_RunScriptLine(char* a, int b)
 {
 }
 
+void __cdecl fcn_00414590(void* a)
+{
+}
+
 void __cdecl fcn_004e2e60(char* a)
 {
+}
+
+void __cdecl fcn_00522f50(int a, int b)
+{
+}
+
+void __cdecl fcn_0052fe40(void)
+{
+}
+
+void __cdecl fcn_00575b20(void)
+{
+}
+
+int __cdecl fcn_005de800(char* a, char* b)
+{
+	return 0;
 }
 
 void __cdecl gfx_UnpackPixelRgb(unsigned int a, char* b, char* c, char* d)

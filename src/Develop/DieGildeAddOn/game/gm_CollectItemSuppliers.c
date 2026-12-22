@@ -13,6 +13,7 @@ float gm_GetSeasonPrice(int id, unsigned char a);
 /* ADDRESS: GOLDTL 0x00503a70 */
 /* ADDRESS: GOLDDETL 0x004eedf0 */
 /* ADDRESS: GOLDDE 0x00500c20 */
+/* ADDRESS: GOLD 0x00500c20 */
 int gm_CollectItemSuppliers(int itemId)
 {
 	unsigned char* p;
@@ -30,8 +31,7 @@ int gm_CollectItemSuppliers(int itemId)
 	}
 	gm_ItemSupplierCount = 0;
 	p = g_entity_ptr;
-	i = 0x58;
-	do {
+	for (i = 0; i < 0x58; i++) {
 		if (*p != 0) {
 			direct = 0;
 			ai_SupplyCandidates[gm_ItemSupplierCount].entity = 0;
@@ -52,7 +52,7 @@ int gm_CollectItemSuppliers(int itemId)
 						ai_SupplyCandidates[gm_ItemSupplierCount].limit < 0
 							? 0
 							: ai_SupplyCandidates[gm_ItemSupplierCount].limit;
-					gm_ItemSupplierCount++;
+					direct = 1;
 				}
 			}
 			else {
@@ -76,15 +76,16 @@ int gm_CollectItemSuppliers(int itemId)
 						ai_SupplyCandidates[gm_ItemSupplierCount].limit < 0
 							? 0
 							: ai_SupplyCandidates[gm_ItemSupplierCount].limit;
-					gm_ItemSupplierCount++;
+					direct = 1;
 				}
-				else if (direct) {
-					gm_ItemSupplierCount++;
-				}
+
+			}
+			if (direct) {
+				gm_ItemSupplierCount++;
 			}
 		}
 		p += 0xa9;
-	} while (--i);
+	}
 	for (i = 0; i < gm_ItemSupplierCount; i++) {
 		ai_SupplyCandidates[i].score =
 			gm_GetSeasonPrice(itemId, gm_ActiveTownIndex) * *(float*) (ai_SupplyCandidates[i].entity + 0x49);

@@ -1,26 +1,26 @@
-/* clang-format off */
 #include "Develop/DieGildeAddOn/game/cut_entity_slot.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-/* clang-format on */
-extern void* cut_ActiveBattleContext;
-extern int cut_DuelTurnCounter;
-extern unsigned short* cut_CombatDefenderEntity;
-extern int d3_ActiveScene;
+
+extern int g_772f2c;
+extern int g_772e9c;
+extern char* g_772eb4;
+extern int g_67a370;
+
 char* gm_LookupEntityRecordIn32SlotTable(int id);
 unsigned short gm_RandomMod(int code);
-CUT_ENTITY_SLOT* gm_FindOrCreateEntitySlot(int a, char* s);
-int cut_FindCombatTarget(char* s);
-char* d3_FindNearestEscapeNode(char* s);
-int d3_TransformPoint(char* a, char* b, void* c);
-char d3sm_3D2SuperMap(int a, void* b, void* c, void* d, void* e);
-int cm_SendUpdateCutsceneEntitySlot(int a, void* b);
-float gm_GetEntityHealthRatio(char* s);
+CUT_ENTITY_SLOT* gm_FindOrCreateEntitySlot(int ctx, char* e);
+float gm_GetEntityHealthRatio(char* ent);
 int __ftol(void);
+unsigned char* cut_FindCombatTarget(char* actor);
+char* d3_FindNearestEscapeNode(char* e);
+void d3_TransformPoint(char* object, float* in, float* out);
+char d3sm_3D2SuperMap(float* tex, float* pt, int* outx, int* outy, float* out);
+void cm_SendUpdateCutsceneEntitySlot(int slotId, void* payload);
 void* memcpy(void* dst, const void* src, unsigned int n);
-
 /* ADDRESS: GOLDTL 0x004d7fa0 */
 void cut_UpdateCombatTeamAI(int ctx, int teamPtr)
 {
+	int rec;
 	int level;
 	int countC0;
 	int count80;
@@ -31,20 +31,19 @@ void cut_UpdateCombatTeamAI(int ctx, int teamPtr)
 	CUT_ENTITY_SLOT* slotPtr;
 	char* targetPtr;
 	char* found;
-	int tmp[11];
-	float point[3];
-	int map_y;
+
+	float point[4];
 	int entityId;
 	int status;
 	double ratio;
 	double val;
 
-	level = cut_DuelTurnCounter;
+	level = g_772f2c;
 	if (level < 1) {
 		return;
 	}
-	list = cut_ActiveBattleContext;
-	if (teamPtr == (int) cut_CombatDefenderEntity) {
+	list = g_772eb4;
+	if (teamPtr == g_772e9c) {
 		base = list + 0xc0;
 	}
 	else {
@@ -70,7 +69,7 @@ void cut_UpdateCombatTeamAI(int ctx, int teamPtr)
 			}
 		}
 	}
-	if (teamPtr == (int) cut_CombatDefenderEntity) {
+	if (teamPtr == g_772e9c) {
 		ratio = (double) countC0 / (double) count80;
 	}
 	else {
@@ -94,42 +93,46 @@ void cut_UpdateCombatTeamAI(int ctx, int teamPtr)
 		slotPtr->f_4 = 5;
 		return;
 	}
-	for (i = 0; i < 0x10; i++) {
-		entityId = *(int*) (base + i * 4);
-		if (entityId == -1) {
-			continue;
-		}
+	rec = ctx;
+	for (teamPtr = 0; teamPtr < 0x10; teamPtr++) {
+		entityId = *(int*) (base + teamPtr * 4);
+		if (entityId != -1) {
+		CUT_ENTITY_SLOT tmp;
 		s = gm_LookupEntityRecordIn32SlotTable(entityId);
-		slotPtr = gm_FindOrCreateEntitySlot(ctx, s);
-		memcpy(tmp, slotPtr, 0x2c);
+		slotPtr = gm_FindOrCreateEntitySlot(rec, s);
+		tmp = *slotPtr;
 		val = gm_GetEntityHealthRatio(s) * 100.0;
 		status = val;
-		if (status < 0x14 && gm_RandomMod(0x64) > 0x1e) {
+		if (status >= 0x14) goto attack;
+		if (gm_RandomMod(0x64) <= 0x1e) {
+		attack:
+			targetPtr = (char*) cut_FindCombatTarget(s);
+			if (targetPtr == 0) {
+				continue;
+			}
+			tmp.f_0 = ((ENTITY_SLOT*) s)->entity_id.s32;
+			tmp.f_4 = 2;
+			tmp.f_10 = *(int*) (targetPtr + 4);
+			cm_SendUpdateCutsceneEntitySlot(*(int*) (rec + 0x10), &tmp);
+		}
+		else {
 			int scene;
-			int map_x;
+
+			int map_y;
 			float height;
-			scene = *(int*) (d3_ActiveScene + 0xb0);
+			scene = *(int*) (g_67a370 + 0xb0);
 			targetPtr = d3_FindNearestEscapeNode(s);
-			d3_TransformPoint(targetPtr, targetPtr + 0x4c, point);
-			status = d3sm_3D2SuperMap(scene, point, &map_x, &map_y, &height);
+			d3_TransformPoint(targetPtr, (float*) (targetPtr + 0x4c), point);
+			status = d3sm_3D2SuperMap((float*) scene, point, &ctx, &map_y, &height);
 			if (status != 0) {
 				continue;
 			}
-			tmp[0] = ((ENTITY_SLOT*) s)->entity_id.s32;
-			tmp[4] = map_x;
-			tmp[1] = 3;
-			tmp[5] = map_y;
-			cm_SendUpdateCutsceneEntitySlot(*(int*) (ctx + 0x10), tmp);
+			tmp.f_0 = ((ENTITY_SLOT*) s)->entity_id.s32;
+			tmp.f_10 = ctx;
+			tmp.f_4 = 3;
+			tmp.f_14 = map_y;
+			cm_SendUpdateCutsceneEntitySlot(*(int*) (rec + 0x10), &tmp);
 		}
-		else {
-			status = cut_FindCombatTarget(s);
-			if (status == 0) {
-				continue;
-			}
-			tmp[4] = *(int*) (status + 4);
-			tmp[0] = ((ENTITY_SLOT*) s)->entity_id.s32;
-			tmp[1] = 2;
-			cm_SendUpdateCutsceneEntitySlot(*(int*) (ctx + 0x10), tmp);
 		}
 	}
 }

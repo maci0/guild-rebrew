@@ -4,6 +4,8 @@
 /* clang-format on */
 extern char gm_LastCityPopTime[];
 
+typedef struct { unsigned short words[7]; } CityTime14;
+
 /* ADDRESS: GOLDTL 0x004fb4e0 */
 /* ADDRESS: GOLDDETL 0x004e71f0 */
 void gm_UpdateCityEconomyStats(char* a)
@@ -21,22 +23,18 @@ void gm_UpdateCityEconomyStats(char* a)
 	sum = 0;
 	*(int*) gm_CityStatsBuffer = *(int*) a;
 	*(int*) (gm_CityStatsBuffer + 4) = *(int*) (a + 4);
-	a += 0x2c;
-	*(int*) (gm_CityStatsBuffer + 8) = *(int*) (a - 0x24);
-	*(int*) (gm_CityStatsBuffer + 0xc) = *(int*) (a - 0x20);
-	*(int*) (gm_CityStatsBuffer + 0x10) = *(int*) (a - 0x1c);
-	f14 = *(float*) (a - 0x18);
+	*(int*) (gm_CityStatsBuffer + 8) = *(int*) (a + 0x8);
+	*(int*) (gm_CityStatsBuffer + 0xc) = *(int*) (a + 0xc);
+	*(int*) (gm_CityStatsBuffer + 0x10) = *(int*) (a + 0x10);
+	f14 = *(float*) (a + 0x14);
 	*(float*) (gm_CityStatsBuffer + 0x14) = f14;
-	f18 = *(float*) (a - 0x14);
+	f18 = *(float*) (a + 0x18);
 	*(float*) (gm_CityStatsBuffer + 0x18) = f18;
-	*(int*) (gm_CityStatsBuffer + 0x1c) = *(int*) (a - 0x10);
-	*(int*) (gm_CityStatsBuffer + 0x20) = *(int*) (a - 0x0c);
-	*(int*) (gm_CityStatsBuffer + 0x24) = *(int*) (a - 0x08);
-	*(int*) &gm_CityPopulationSlope = *(int*) (a - 0x04);
-	*(int*) gm_LastCityPopTime = *(int*) a;
-	*(int*) (gm_LastCityPopTime + 4) = *(int*) (a + 0x04);
-	*(int*) (gm_LastCityPopTime + 8) = *(int*) (a + 0x08);
-	*(unsigned short*) (gm_LastCityPopTime + 0xc) = *(unsigned short*) (a + 0x0c);
+	*(int*) (gm_CityStatsBuffer + 0x1c) = *(int*) (a + 0x1c);
+	*(int*) (gm_CityStatsBuffer + 0x20) = *(int*) (a + 0x20);
+	*(int*) (gm_CityStatsBuffer + 0x24) = *(int*) (a + 0x24);
+	*(int*) &gm_CityPopulationSlope = *(int*) (a + 0x28);
+	*(CityTime14*) gm_LastCityPopTime = *(CityTime14*) (a + 0x2c);
 	for (j = 0; j < 5; j++) {
 		acc[j] = 0;
 	}

@@ -30,15 +30,14 @@ int gm_HandleCourtshipCommand(int entity, int* command)
 			if (s == 0) {
 				goto fail;
 			}
-			if (s->health.c == 0) {
-				goto ok;
-			}
-			if (s->entity_state.c != 0x0f) {
+			if (s->health.c != 0 && s->entity_state.c != 0x0f) {
 				goto fail;
 			}
+			r = 2;
 		}
-	ok:
-		r = 2;
+		else {
+			r = 2;
+		}
 		if (*command == 3) {
 			r = d2_RunCourtshipDialog(entity, command) | 2;
 		}
@@ -47,12 +46,12 @@ int gm_HandleCourtshipCommand(int entity, int* command)
 				if (e->f_ac.s32 == *(int*) (gm_LocalPlayerSlot * 0x21c + (int) &gm_EntityIdField)) {
 					p = gm_LookupEntityRecordById(e->f_b0);
 					io_FormatTextBuffer((char*) command + 0x14, 0x1ce2, p->entity_index.u16);
-					return r;
+					goto done;
 				}
-				r = 2;
 			}
 			io_FormatTextBuffer((char*) command + 0x14, (int) str_fmt_s, 0x1ce1);
 		}
+	done:
 		return r;
 	}
 fail:

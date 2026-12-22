@@ -1,6 +1,14 @@
 extern char* lpObjektePROT;
+#ifdef REBREW_GOLD
+/* Gold passes window coordinates as words; the shared header has the TL view. */
+#define d2_AddWindowImage d2_AddWindowImage_header_view
+#endif
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+#ifdef REBREW_GOLD
+#undef d2_AddWindowImage
+int d2_AddWindowImage(short x, short y, int image, int window_id, int context);
+#endif
 #include "Develop/Units/d2.v1/d2_win.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 #include "Develop/client_types.h"
@@ -44,7 +52,11 @@ void io_FormatEntityNameMarkup(int entityIndex, int name_variant, int format, ch
 char* he_StartHandlungSearch(int a, int b, int c, int d, int e);
 int gm_GetElapsedMinutes(void* a, void* b);
 void gm_AddTime(void* p, int a, int b, int c);
+#ifdef REBREW_GOLD
+int d2_AddElementToWindow(short x, short y, int kind, int owner);
+#else
 int d2_AddElementToWindow(int x, int y, int kind, int owner);
+#endif
 int d2_ClearWindowChildren(int win, int keep);
 void d2_RunTradeRouteEditor(char* e);
 char* gm_StartFilteredEntitySearch(int arg_count, int filter_kind, int filter_argument);
@@ -53,6 +65,20 @@ char* gm_NextEntityQueryMatch(void);
 int gm_GetMsgField(int a, int b);
 int sprintf(char* buf, char* fmt, ...);
 #include "Develop/DieGildeAddOn/game/client_data.h"
+extern int d2_DialogButtonAction;
+extern int main_LoopFlags;
+extern int d2_SelectedPerson;
+extern int d2_CurrentWindowId;
+extern char str_dollar_C[];
+extern double dbl_100_0;
+extern double dbl_0_01;
+extern int d2_CurrentElementId;
+extern int d2_InfoPanelFormId;
+extern int d2_CurrentValueBar;
+extern int sv_SelectedPersonCount;
+extern char gm_TownTable[];
+
+/* ADDRESS: GOLD 0x005293c0 */
 /* ADDRESS: GOLDTL 0x0052ea30 */
 /* ADDRESS: GOLDDETL 0x005173c0 */
 /* ADDRESS: GOLDDE 0x00529380 */
@@ -66,7 +92,6 @@ void d2_UpdateSelectionPanel(void)
 	int i;
 	int k;
 	int x;
-	int y;
 	unsigned short flags;
 	char* e;
 	char* s;
@@ -119,9 +144,8 @@ void d2_UpdateSelectionPanel(void)
 					d2_CurrentWindowId
 				);
 			}
-			return;
 		}
-		if (flags & 1) {
+		else if (flags & 1) {
 			e = he_StartHandlungSearch(2, 0, 0xd, 3, *(int*) (d2_SelectedBuilding + 1));
 			ratio = 0.05f;
 			if (e != 0) {
@@ -138,9 +162,8 @@ void d2_UpdateSelectionPanel(void)
 				}
 			}
 			((D2_CONTROL_TL*) (SELECTION_CONTROLS))[d2_InfoPanelBuildingIconId].SELECTION_PROGRESS.real = ratio;
-			return;
 		}
-		if (flags & 0x40) {
+		else if (flags & 0x40) {
 			e = he_StartHandlungSearch(2, 0, 0x1e, 3, *(int*) (d2_SelectedBuilding + 1));
 			if (e == 0) {
 				return;
@@ -157,9 +180,8 @@ void d2_UpdateSelectionPanel(void)
 					d2_CurrentWindowId
 				);
 			}
-			return;
 		}
-		if (*(char*) &flags < 0) {
+		else if (flags & 0x80) {
 			e = he_StartHandlungSearch(2, 0, 0x1f, 3, *(int*) (d2_SelectedBuilding + 1));
 			if (e == 0) {
 				return;
@@ -176,18 +198,15 @@ void d2_UpdateSelectionPanel(void)
 					d2_CurrentWindowId
 				);
 			}
-			return;
 		}
-		if (d2_InfoPanelSlotIconIds[0] != -1) {
+		else if (d2_InfoPanelSlotIconIds[0] != -1) {
 			d2_DestroyElement(d2_InfoPanelSlotIconIds[0]);
 			d2_InfoPanelSlotIconIds[0] = -1;
 		}
-		return;
 	}
-
-	if (d2_SelectedPerson != 0) {
+	else if (d2_SelectedPerson != 0) {
 		s = (char*) d2_SelectedPerson;
-		if (sv_SelectedPersonCount < 2) {
+		if (sv_SelectedPersonCount < 2 && s != 0) {
 			d2_SetForm(d2_InfoPanelFormId, 1);
 			pct = (gm_GetEntityHealthRatio(s) * dbl_100_0);
 			io_FormatEntityNameMarkup(*(unsigned short*) s, 1, 4, name);
@@ -195,37 +214,27 @@ void d2_UpdateSelectionPanel(void)
 		}
 		if (*(int*) (s + 0x16c) != 0 && *(unsigned short*) (*(int*) (s + 0x16c) + 0x27) == gm_LocalPlayerSlot &&
 			sv_SelectedPersonCount < 2) {
-			for (p = (char*) d2_InfoPanelSlotIconIds; p < (char*) &d2_TransporterPanelWinId; p += 4) {
-				if (*(int*) p != -1) {
-					d2_DestroyElement(*(int*) p);
-					*(int*) p = -1;
+			for (i = 0; i < 4; i++) {
+				if (d2_InfoPanelSlotIconIds[i] != -1) {
+					d2_DestroyElement(d2_InfoPanelSlotIconIds[i]);
+					d2_InfoPanelSlotIconIds[i] = -1;
 				}
 			}
 			d2_SetForm(d2_InfoPanelFormId, 0);
 			x = ((((D2_WIN*) SELECTION_WINDOWS)[d2_CurrentWindowId].width - 0x30) >> 1);
-			n = d2_GetEntityGearIcons(s, kinds);
-			if (n > 0) {
-				k = 0;
-				y = 0x38;
-				x += 0x32;
-				while (k < n) {
-					if (kinds[k] >= 0xdf && kinds[k] < 0x3bb) {
-						d2_InfoPanelSlotIconIds[k] = d2_AddWindowImage(x, y, kinds[k], d2_CurrentWindowId, -2);
-					}
-					else {
-						d2_InfoPanelSlotIconIds[k] = d2_AddElementToWindow(x, y, kinds[k], d2_CurrentWindowId);
-					}
-					k++;
-					y += 0x1a;
+			n = d2_GetEntityGearIcons((char*) d2_SelectedPerson, kinds);
+			for (k = 0; k < n; k++) {
+				if (kinds[k] >= 0xdf && kinds[k] < 0x3bb) {
+					d2_InfoPanelSlotIconIds[k] =
+						d2_AddWindowImage(x + 0x32, k * 0x1a + 0x38, kinds[k], d2_CurrentWindowId, -2);
+				}
+				else {
+					d2_InfoPanelSlotIconIds[k] =
+						d2_AddElementToWindow(x + 0x32, k * 0x1a + 0x38, kinds[k], d2_CurrentWindowId);
 				}
 			}
 			p = *(char**) (s + 0x17c);
-			if (p == 0) {
-				if (d2_PersonPanelPortraitId != -1) {
-					((D2_CONTROL_TL*) (SELECTION_CONTROLS))[d2_PersonPanelPortraitId].SELECTION_PROGRESS.bits = 0;
-				}
-				return;
-			}
+			if (p != 0) {
 			if (d2_PersonPanelPortraitId == -1) {
 				return;
 			}
@@ -313,30 +322,25 @@ void d2_UpdateSelectionPanel(void)
 				}
 			}
 			((D2_CONTROL_TL*) (SELECTION_CONTROLS))[d2_PersonPanelPortraitId].SELECTION_PROGRESS.real = ratio;
-			return;
-		}
-		for (p = (char*) d2_InfoPanelSlotIconIds; p < (char*) &d2_TransporterPanelWinId; p += 4) {
-			if (*(int*) p != -1) {
-				d2_DestroyElement(*(int*) p);
-				*(int*) p = -1;
+			}
+			else if (d2_PersonPanelPortraitId != -1) {
+				((D2_CONTROL_TL*) (SELECTION_CONTROLS))[d2_PersonPanelPortraitId].SELECTION_PROGRESS.bits = 0;
 			}
 		}
-		return;
-	}
-
-	if (d2_TransporterPanelWinId == -1 || d2_SelectedItem == 0) {
-		for (p = (char*) d2_InfoPanelSlotIconIds; p < (char*) (d2_InfoPanelSlotIconIds + 4); p += 4) {
-			if (*(int*) p != -1) {
-				d2_DestroyElement(*(int*) p);
-				*(int*) p = -1;
+		else {
+			for (i = 0; i < 4; i++) {
+				if (d2_InfoPanelSlotIconIds[i] != -1) {
+					d2_DestroyElement(d2_InfoPanelSlotIconIds[i]);
+					d2_InfoPanelSlotIconIds[i] = -1;
+				}
 			}
 		}
-		return;
 	}
-	for (p = (char*) d2_InfoPanelSlotIconIds; p < (char*) &d2_TransporterPanelWinId; p += 4) {
-		if (*(int*) p != -1) {
-			d2_DestroyElement(*(int*) p);
-			*(int*) p = -1;
+	else if (d2_TransporterPanelWinId != -1 && d2_SelectedItem != 0) {
+	for (i = 0; i < 4; i++) {
+		if (d2_InfoPanelSlotIconIds[i] != -1) {
+			d2_DestroyElement(d2_InfoPanelSlotIconIds[i]);
+			d2_InfoPanelSlotIconIds[i] = -1;
 		}
 	}
 	if (d2_SelectedItem == 0) {
@@ -349,15 +353,14 @@ void d2_UpdateSelectionPanel(void)
 		d2_CurrentElementId == d2_InfoPanelTradeRouteBtnId && (main_LoopFlags & 0x2000)) {
 		d2_RunTradeRouteEditor((char*) d2_SelectedItem);
 	}
-	n = *((unsigned char*) d2_SelectedItem + 0x12);
 	if (d2_CurrentValueBar != -1) {
-		d2_SetElementValue(d2_CurrentValueBar, 0, 100, n);
+		d2_SetElementValue(d2_CurrentValueBar, 0, 100, *((unsigned char*) d2_SelectedItem + 0x12));
 	}
 	d2_SetForm(d2_InfoPanelFormId, 2);
-	for (p = (char*) d2_InfoPanelSlotIconIds; p < (char*) &d2_TransporterPanelWinId; p += 4) {
-		if (*(int*) p != -1) {
-			d2_DestroyElement(*(int*) p);
-			*(int*) p = -1;
+	for (i = 0; i < 4; i++) {
+		if (d2_InfoPanelSlotIconIds[i] != -1) {
+			d2_DestroyElement(d2_InfoPanelSlotIconIds[i]);
+			d2_InfoPanelSlotIconIds[i] = -1;
 		}
 	}
 	d2_ClearWindowChildren(d2_CurrentWindowId, 1);
@@ -378,24 +381,29 @@ void d2_UpdateSelectionPanel(void)
 	}
 	p = (char*) d2_InfoPanelSlotIconIds;
 	i = 3;
-	while (1) {
+	do {
 		if (i >= 0x83) {
 			return;
 		}
 		*(int*) p = d2_AddWindowImage(i, 0x28, *(unsigned short*) s + 0xdf, d2_CurrentWindowId, -2);
 		sprintf(buf, "%i", gm_GetMsgField((int) e, (int) s));
 		n = d2_ShowTxt(i - 2, 0x1c, buf, d2_CurrentWindowId);
-		((D2_CONTROL_TL*) (SELECTION_CONTROLS))[n].SELECTION_VALUE_B = 1;
 		((D2_CONTROL_TL*) (SELECTION_CONTROLS))[n].SELECTION_VALUE_A = 1;
+		((D2_CONTROL_TL*) (SELECTION_CONTROLS))[n].SELECTION_VALUE_B = 1;
 		((D2_CONTROL_TL*) (SELECTION_CONTROLS))[n].width = 0x20;
 		s = gm_NextEntityQueryMatch();
 		i += 0x20;
 		p += 4;
-		if (s == 0) {
-			return;
+	} while (s != 0);
+	}
+	else {
+		for (i = 0; i < 4; i++) {
+			if (d2_InfoPanelSlotIconIds[i] != -1) {
+				d2_DestroyElement(d2_InfoPanelSlotIconIds[i]);
+				d2_InfoPanelSlotIconIds[i] = -1;
+			}
 		}
 	}
-	return;
 }
 unsigned char _dpad_7e2760[828];
 #if defined(REBREW_SERVER) || defined(REBREW_GOLD)

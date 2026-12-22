@@ -39,20 +39,36 @@ extern unsigned char gm_ActiveTownIndex;
 extern void* memset(void* p, int v, u32 n);
 int rand(void);
 
-int gm_RandomMod();
-float gm_RandomFloat01();
-int cm_GetCommandStatus();
-int cm_GetCommandResult();
-int cm_BeginPacketFieldDelta();
-int cm_AppendPacketFieldDelta();
-int cm_RequestAllocSpieler();
-int cm_RequestMoveCredits();
-int cm_RequestChangeAttribute();
-int gm_GetRangeStatId();
-int gm_CalculateGebaeudeValue();
-int gm_GetTypeProductValue();
-int cm_StepCommandQueue();
-int gm_ReplenishPersonFunds();
+extern char gm_EntityIdField[];
+
+unsigned short gm_RandomMod(unsigned short n);
+float gm_RandomFloat01(void);
+int cm_GetCommandStatus(int command_handle);
+int cm_GetCommandResult(int slot_idx);
+void cm_BeginPacketFieldDelta(char* src, int id);
+int cm_AppendPacketFieldDelta(
+	unsigned char element_size,
+	unsigned char element_count,
+	unsigned short field_offset,
+	char* current_field
+);
+int cm_RequestAllocSpieler(
+	char type,
+	int motherId,
+	int fatherId,
+	short parentId,
+	int locationId,
+	char statA,
+	char statB,
+	char flags
+);
+void cm_RequestMoveCredits(int destination_entity_id, int source_entity_id, char slot_kind, int amount);
+void cm_RequestChangeAttribute(void);
+int gm_GetRangeStatId(int k, int b);
+int gm_CalculateGebaeudeValue(unsigned char* building, int condition_percent);
+int gm_GetTypeProductValue(int k);
+void cm_StepCommandQueue(void);
+void gm_ReplenishPersonFunds(void);
 
 #define REC_SIZE 0xa9
 
@@ -78,6 +94,21 @@ int gm_ReplenishPersonFunds();
 #define IMM_SLOT_F0C 0x7f4cac
 #endif
 
+/* Reads both globals inside the loop: the compiler hoists them per use. */
+#define FIND_BUILDING(T)                                                                                               \
+	gebaeude_rec = (u8*) lpGebaeudeINST;                                                                               \
+	for (scan_i = 0; scan_i < 0x100; scan_i++, gebaeude_rec += REC_SIZE) {                                             \
+		if (*gebaeude_rec != 0) {                                                                                      \
+			proto_eintrag = (u8*) &((BuildingProtoEntry*) lpGebaeudePROT)[*gebaeude_rec];                              \
+			if (*proto_eintrag == (T)) {                                                                               \
+				besitzer_id = *(u2*) (gebaeude_rec + 0x27);                                                            \
+				if ((besitzer_id == 0xffff) || (besitzer_id == *(u2*) gm_CityEntity)) {                                \
+					break;                                                                                             \
+				}                                                                                                      \
+			}                                                                                                          \
+		}                                                                                                              \
+	}
+
 /* ADDRESS: GOLDTL 0x00547770 */
 /* ADDRESS: GOLD 0x0053f910 */
 /* ADDRESS: GOLDDETL 0x0052dcd0 */
@@ -89,11 +120,9 @@ void ai_SpawnRoundImmigrants(void)
 	float schwelle;
 	int fremd_typ7 = 0;
 	int stadt_typ7_frei = 0;
-	int kommando_wahl;
+	int fremd_zaehler = 0;
 	int runden_slot;
 	int zahl;
-	int zahl_b;
-	int zahl_c;
 	int schwierigkeit;
 	int i_loop;
 	int scan_i;
@@ -101,59 +130,55 @@ void ai_SpawnRoundImmigrants(void)
 	int stufe;
 	int kredit_betrag;
 	int* ergebnis;
-	int los_index;
-	int vorrat;
-	float anteil_18;
-	float anteil_21;
-	float anteil_20;
-	float anteil_14;
 	u8* gebaeude_rec;
-	u8* proto_base;
 	u8* proto_eintrag;
 	u2 besitzer_id;
-	u2* stadt_id;
-	int knappe_maske;
-	int leer_maske;
 
 	schwierigkeit = gm_DifficultyLevel;
-	schwierigkeit = schwierigkeit > 4 ? 4 : schwierigkeit <= 0 ? 0 : schwierigkeit;
+	schwierigkeit = (4 < schwierigkeit ? 4 : schwierigkeit) > 0 ? (4 < schwierigkeit ? 4 : schwierigkeit) : 0;
 	zahl = gm_GameTime / 4 + 1;
 	schwelle = (float) zahl / ((float) zahl + ((float*) &flt_4_0)[schwierigkeit]);
 	gm_ReplenishPersonFunds();
 	memset(typ_zaehler, 0, 0x84);
 	memset(stadt_zaehler, 0, 0x84);
 	gebaeude_rec = (u8*) lpGebaeudeINST;
-	proto_base = lpGebaeudePROT;
 	for (i_loop = 0; i_loop < 0x100; i_loop++, gebaeude_rec += REC_SIZE) {
 		if (*gebaeude_rec != 0) {
-			proto_eintrag = (u8*) &((BuildingProtoEntry*) proto_base)[*gebaeude_rec];
+			proto_eintrag = (u8*) &((BuildingProtoEntry*) lpGebaeudePROT)[*gebaeude_rec];
 			if (*proto_eintrag < 0x21) {
 				typ_zaehler[*proto_eintrag]++;
 				besitzer_id = *(u2*) (gebaeude_rec + 0x27);
-				stadt_id = (u2*) gm_CityEntity;
-				proto_base = lpGebaeudePROT;
-				if ((besitzer_id == 0xffff) || (besitzer_id == *stadt_id)) {
+				if ((besitzer_id == 0xffff) || (besitzer_id == *(u2*) gm_CityEntity)) {
 					stadt_zaehler[*proto_eintrag]++;
 				}
 				else if (*proto_eintrag == 7) {
-					if (*(u8*) ((u32) besitzer_id * 0x21c + IMM_SLOT_F0C) == 0) {
+					if (gm_EntityIdField[besitzer_id * 0x21c + 8] == 0) {
 						stadt_typ7_frei++;
 					}
 					else {
-						fremd_typ7++;
+						fremd_zaehler++;
 					}
 				}
 			}
 		}
 	}
 	runden_slot = gm_GameTime % 5;
+	fremd_typ7 = fremd_zaehler;
 	if (runden_slot == 1) {
+		int zahl;
+		int zahl_b;
+		int zahl_c;
+		int knappe_maske;
+		int leer_maske;
+		int kommando_wahl;
+		int los_index;
+
 		zahl = typ_zaehler[4] - stadt_zaehler[4];
 		zahl_c = typ_zaehler[16] - stadt_zaehler[16];
 		zahl_b = typ_zaehler[19] - stadt_zaehler[19];
 		knappe_maske = 0;
-		leer_maske = 0;
 		kommando_wahl = 0;
+		leer_maske = 0;
 		if (zahl < 3) {
 			knappe_maske |= 1;
 		}
@@ -181,8 +206,8 @@ void ai_SpawnRoundImmigrants(void)
 					kommando_wahl = knappe_maske;
 					break;
 				}
-				los_index = ((los_index + 1) % 3);
 				i_loop--;
+				los_index = ((los_index + 1) % 3);
 			}
 		}
 		else {
@@ -213,7 +238,7 @@ void ai_SpawnRoundImmigrants(void)
 					stufe = 6;
 				}
 				else {
-					FIND_REC(4);
+					FIND_BUILDING(4);
 					if (scan_i >= 0x100) {
 						return;
 					}
@@ -227,7 +252,7 @@ void ai_SpawnRoundImmigrants(void)
 					stufe = 0x39;
 				}
 				else {
-					FIND_REC(0x13);
+					FIND_BUILDING(0x13);
 					if (scan_i >= 0x100) {
 						return;
 					}
@@ -236,8 +261,8 @@ void ai_SpawnRoundImmigrants(void)
 				}
 			}
 			else {
-				kredit_betrag = gm_GetTypeProductValue(0x27) * 2;
 				stufe = 0x2d;
+				kredit_betrag = gm_GetTypeProductValue(0x27) * 2;
 			}
 			befehl_id = cm_RequestAllocSpieler(4, -1, -1, gm_RandomMod(4) + 0xf, -1, stufe, 0, 0);
 			if (befehl_id != -1) {
@@ -252,19 +277,35 @@ void ai_SpawnRoundImmigrants(void)
 				int two = 2;
 				ergebnis = (int*) cm_GetCommandResult(befehl_id);
 				cm_RequestMoveCredits(ergebnis[1], -1, gm_ActiveTownIndex, kredit_betrag);
-				cm_BeginPacketFieldDelta(ergebnis, ergebnis[1]);
-				cm_AppendPacketFieldDelta(1, 1, 0xd, &two);
+				cm_BeginPacketFieldDelta((char*) ergebnis,ergebnis[1]);
+				cm_AppendPacketFieldDelta(1, 1, 0xd, (char*) &two);
 				cm_RequestChangeAttribute();
 			}
 		}
 		return;
 	}
 	if (runden_slot == 2) {
+		float anteil_18;
+		float anteil_21;
+		float anteil_20;
+		float anteil_14;
+		int knappe_maske;
+		int leer_maske;
+		int los_index;
+		int i_loop;
+		int scan_i;
+		int befehl_id;
+		int stufe;
+		int kredit_betrag;
+		int* ergebnis;
+		u8* gebaeude_rec;
+		u8* proto_eintrag;
+		u2 besitzer_id;
+
 		anteil_18 = typ_zaehler[18] > 0 ? (float) stadt_zaehler[18] / (float) typ_zaehler[18] : 0.0f;
 		anteil_21 = typ_zaehler[21] > 0 ? (float) stadt_zaehler[21] / (float) typ_zaehler[21] : 0.0f;
 		anteil_20 = typ_zaehler[20] > 0 ? (float) stadt_zaehler[20] / (float) typ_zaehler[20] : 0.0f;
 		anteil_14 = typ_zaehler[14] > 0 ? (float) stadt_zaehler[14] / (float) typ_zaehler[14] : 0.0f;
-		zahl = typ_zaehler[20];
 		knappe_maske = 0;
 		leer_maske = 0;
 		if ((typ_zaehler[18] < 3) || (anteil_18 >= 0.5f)) {
@@ -279,9 +320,9 @@ void ai_SpawnRoundImmigrants(void)
 				leer_maske |= 2;
 			}
 		}
-		if ((zahl < 3) || (anteil_20 >= 0.5f)) {
+		if ((typ_zaehler[20] < 3) || (anteil_20 >= 0.5f)) {
 			knappe_maske |= 4;
-			if (zahl == 0) {
+			if (typ_zaehler[20] == 0) {
 				leer_maske |= 4;
 			}
 		}
@@ -291,23 +332,23 @@ void ai_SpawnRoundImmigrants(void)
 				leer_maske |= 8;
 			}
 		}
-		if (leer_maske == 0) {
+		if (leer_maske != 0) {
+			knappe_maske = leer_maske;
+		}
+		else {
 			if (gm_RandomFloat01() > schwelle) {
 				return;
 			}
 			los_index = (u2) gm_RandomMod(4);
 			i_loop = 4;
-			do {
+			while (i_loop != 0) {
 				if ((knappe_maske & (1 << los_index)) != 0) {
 					knappe_maske = 1 << los_index;
 					break;
 				}
 				i_loop--;
 				los_index = ((los_index + 1) % 4);
-			} while (i_loop != 0);
-		}
-		else {
-			knappe_maske = leer_maske;
+			}
 		}
 		for (scan_i = 0; scan_i < 4; scan_i++) {
 			if (knappe_maske == 0) {
@@ -319,7 +360,7 @@ void ai_SpawnRoundImmigrants(void)
 					stufe = gm_GetRangeStatId(1, 1);
 				}
 				else {
-					FIND_REC(0x12);
+					FIND_BUILDING(0x12);
 					if (scan_i >= 0x100) {
 						return;
 					}
@@ -333,7 +374,7 @@ void ai_SpawnRoundImmigrants(void)
 					stufe = gm_GetRangeStatId(3, 1);
 				}
 				else {
-					FIND_REC(0x15);
+					FIND_BUILDING(0x15);
 					if (scan_i >= 0x100) {
 						return;
 					}
@@ -342,12 +383,12 @@ void ai_SpawnRoundImmigrants(void)
 				}
 			}
 			else if ((knappe_maske & (1 << scan_i)) == 4) {
-				if (zahl < 3) {
+				if (typ_zaehler[20] < 3) {
 					kredit_betrag = gm_GetTypeProductValue(0x2f) * 2;
 					stufe = gm_GetRangeStatId(2, 1);
 				}
 				else {
-					FIND_REC(0x14);
+					FIND_BUILDING(0x14);
 					if (scan_i >= 0x100) {
 						return;
 					}
@@ -361,7 +402,7 @@ void ai_SpawnRoundImmigrants(void)
 					stufe = gm_GetRangeStatId(5, 1);
 				}
 				else {
-					FIND_REC(0xe);
+					FIND_BUILDING(0xe);
 					if (scan_i >= 0x100) {
 						return;
 					}
@@ -385,22 +426,36 @@ void ai_SpawnRoundImmigrants(void)
 				int two = 2;
 				ergebnis = (int*) cm_GetCommandResult(befehl_id);
 				cm_RequestMoveCredits(ergebnis[1], -1, gm_ActiveTownIndex, kredit_betrag);
-				cm_BeginPacketFieldDelta(ergebnis, ergebnis[1]);
-				cm_AppendPacketFieldDelta(1, 1, 0xd, &two);
+				cm_BeginPacketFieldDelta((char*) ergebnis,ergebnis[1]);
+				cm_AppendPacketFieldDelta(1, 1, 0xd, (char*) &two);
 				cm_RequestChangeAttribute();
 			}
 		}
 		return;
 	}
 	if (runden_slot == 3) {
+		float anteil_18;
+		float anteil_21;
+		int knappe_maske;
+		int leer_maske;
+		int los_index;
+		int i_loop;
+		int scan_i;
+		int befehl_id;
+		int stufe;
+		int kredit_betrag;
+		int* ergebnis;
+		u8* gebaeude_rec;
+		u8* proto_eintrag;
+		u2 besitzer_id;
+
 		anteil_18 = typ_zaehler[8] > 0 ? (float) stadt_zaehler[8] / (float) typ_zaehler[8] : 0.0f;
 		anteil_21 = typ_zaehler[22] > 0 ? (float) stadt_zaehler[22] / (float) typ_zaehler[22] : 0.0f;
-		zahl = typ_zaehler[8];
 		knappe_maske = 0;
 		leer_maske = 0;
-		if ((zahl < 3) || (anteil_18 >= 0.5f)) {
+		if ((typ_zaehler[8] < 3) || (anteil_18 >= 0.5f)) {
 			knappe_maske |= 1;
-			if (zahl == 0) {
+			if (typ_zaehler[8] == 0) {
 				leer_maske |= 1;
 			}
 		}
@@ -419,26 +474,26 @@ void ai_SpawnRoundImmigrants(void)
 			}
 			los_index = (u2) gm_RandomMod(2);
 			i_loop = 2;
-			do {
+			while (i_loop != 0) {
 				if ((knappe_maske & (1 << los_index)) != 0) {
 					knappe_maske = 1 << los_index;
 					break;
 				}
 				i_loop--;
 				los_index = ((los_index + 1) % 2);
-			} while (i_loop != 0);
+			}
 		}
 		for (scan_i = 0; scan_i < 2; scan_i++) {
 			if (knappe_maske == 0) {
 				break;
 			}
 			if ((knappe_maske & (1 << scan_i)) == 1) {
-				if (zahl < 3) {
+				if (typ_zaehler[8] < 3) {
 					kredit_betrag = gm_GetTypeProductValue(0x17) * 2;
 					stufe = gm_GetRangeStatId(6, 1);
 				}
 				else {
-					FIND_REC(8);
+					FIND_BUILDING(8);
 					if (scan_i >= 0x100) {
 						return;
 					}
@@ -452,7 +507,7 @@ void ai_SpawnRoundImmigrants(void)
 					stufe = gm_GetRangeStatId(4, 1);
 				}
 				else {
-					FIND_REC(0x16);
+					FIND_BUILDING(0x16);
 					if (scan_i >= 0x100) {
 						return;
 					}
@@ -476,23 +531,29 @@ void ai_SpawnRoundImmigrants(void)
 				int two = 2;
 				ergebnis = (int*) cm_GetCommandResult(befehl_id);
 				cm_RequestMoveCredits(ergebnis[1], -1, gm_ActiveTownIndex, kredit_betrag);
-				cm_BeginPacketFieldDelta(ergebnis, ergebnis[1]);
-				cm_AppendPacketFieldDelta(1, 1, 0xd, &two);
+				cm_BeginPacketFieldDelta((char*) ergebnis,ergebnis[1]);
+				cm_AppendPacketFieldDelta(1, 1, 0xd, (char*) &two);
 				cm_RequestChangeAttribute();
 			}
 		}
 		return;
 	}
 	if (runden_slot == 0) {
+		float anteil_18;
+		float anteil_21;
+		int knappe_maske;
+		int leer_maske;
+		int los_index;
+		int vorrat;
+
 		anteil_18 = typ_zaehler[9] > 0 ? (float) stadt_zaehler[9] / (float) typ_zaehler[9] : 0.0f;
 		anteil_21 = typ_zaehler[5] > 0 ? (float) stadt_zaehler[5] / (float) typ_zaehler[5] : 0.0f;
-		zahl = typ_zaehler[9];
 		knappe_maske = 0;
 		leer_maske = 0;
-		vorrat = gm_RandomMod(2) & 0xffff;
-		if ((zahl < 2) || (anteil_18 >= 0.5f)) {
+		vorrat = gm_RandomMod(2);
+		if ((typ_zaehler[9] < 2) || (anteil_18 >= 0.5f)) {
 			knappe_maske |= 1;
-			if (zahl == 0) {
+			if (typ_zaehler[9] == 0) {
 				leer_maske |= 1;
 			}
 		}
@@ -516,25 +577,26 @@ void ai_SpawnRoundImmigrants(void)
 				return;
 			}
 			los_index = (u2) gm_RandomMod(3);
-			for (i_loop = 3; i_loop != 0; i_loop--) {
+			i_loop = 3;
+			do {
 				if ((knappe_maske & (1 << los_index)) != 0) {
-					knappe_maske = 1 << los_index;
 					break;
 				}
+				i_loop--;
 				los_index = ((los_index + 1) % 3);
-			}
+			} while (i_loop != 0);
 		}
 		for (scan_i = 0; scan_i < 3; scan_i++) {
 			if (knappe_maske == 0) {
 				break;
 			}
 			if ((knappe_maske & (1 << scan_i)) == 1) {
-				if (zahl < 2) {
+				if (typ_zaehler[9] < 2) {
 					kredit_betrag = gm_GetTypeProductValue(0x1a) * 2;
 					stufe = gm_GetRangeStatId(8, 1);
 				}
 				else {
-					FIND_REC(9);
+					FIND_BUILDING(9);
 					if (scan_i >= 0x100) {
 						return;
 					}
@@ -549,18 +611,29 @@ void ai_SpawnRoundImmigrants(void)
 				else if (stadt_typ7_frei > fremd_typ7) {
 					vorrat = 1;
 				}
-				FIND_REC(7);
-				if (scan_i < 0x100) {
-					kredit_betrag = gm_CalculateGebaeudeValue(gebaeude_rec, 0x64) * 2;
-					stufe = gm_GetRangeStatId(7, (u32) ((BuildingProtoEntry*) proto_eintrag)->level * 2 - 1);
+				gebaeude_rec = (u8*) lpGebaeudeINST;
+				for (scan_i = 0; scan_i < 0x100; scan_i++, gebaeude_rec += REC_SIZE) {
+					if (*gebaeude_rec != 0) {
+						proto_eintrag = (u8*) &((BuildingProtoEntry*) lpGebaeudePROT)[*gebaeude_rec];
+						if (*proto_eintrag == 7) {
+							besitzer_id = *(u2*) (gebaeude_rec + 0x27);
+							if ((besitzer_id == 0xffff) || (besitzer_id == *(u2*) gm_CityEntity)) {
+								kredit_betrag = gm_CalculateGebaeudeValue(gebaeude_rec, 0x64) * 2;
+								stufe = gm_GetRangeStatId(7, (u32) ((BuildingProtoEntry*) proto_eintrag)->level * 2 - 1);
+								break;
+							}
+						}
+					}
 				}
-				else if (typ_zaehler[7] < 2) {
-					kredit_betrag = gm_GetTypeProductValue(0x14) * 2;
-					stufe = gm_GetRangeStatId(7, 1);
-				}
-				else {
-					kredit_betrag = gm_GetTypeProductValue(0x15) * 2;
-					stufe = gm_GetRangeStatId(7, 3);
+				if (scan_i >= 0x100) {
+					if (typ_zaehler[7] < 2) {
+						kredit_betrag = gm_GetTypeProductValue(0x14) * 2;
+						stufe = gm_GetRangeStatId(7, 1);
+					}
+					else {
+						kredit_betrag = gm_GetTypeProductValue(0x15) * 2;
+						stufe = gm_GetRangeStatId(7, 3);
+					}
 				}
 			}
 			else if ((knappe_maske & (1 << scan_i)) == 4) {
@@ -569,7 +642,7 @@ void ai_SpawnRoundImmigrants(void)
 					stufe = gm_GetRangeStatId(9, 1);
 				}
 				else {
-					FIND_REC(5);
+					FIND_BUILDING(5);
 					if (scan_i >= 0x100) {
 						return;
 					}
@@ -593,15 +666,22 @@ void ai_SpawnRoundImmigrants(void)
 				int two = 2;
 				ergebnis = (int*) cm_GetCommandResult(befehl_id);
 				cm_RequestMoveCredits(ergebnis[1], -1, gm_ActiveTownIndex, kredit_betrag);
-				cm_BeginPacketFieldDelta(ergebnis, ergebnis[1]);
-				cm_AppendPacketFieldDelta(1, 1, 0xd, &two);
-				cm_AppendPacketFieldDelta(1, 1, 0xc, &vorrat);
+				cm_BeginPacketFieldDelta((char*) ergebnis,ergebnis[1]);
+				cm_AppendPacketFieldDelta(1, 1, 0xd, (char*) &two);
+				cm_AppendPacketFieldDelta(1, 1, 0xc, (char*) &vorrat);
 				cm_RequestChangeAttribute();
 			}
 		}
 		return;
 	}
 	if (runden_slot == 4) {
+		float anteil_18;
+		float anteil_21;
+		float anteil_20;
+		int knappe_maske;
+		int leer_maske;
+		int los_index;
+
 		anteil_18 = typ_zaehler[32] > 0 ? (float) stadt_zaehler[32] / (float) typ_zaehler[32] : 0.0f;
 		anteil_21 = typ_zaehler[31] > 0 ? (float) stadt_zaehler[31] / (float) typ_zaehler[31] : 0.0f;
 		anteil_20 = typ_zaehler[29] > 0 ? (float) stadt_zaehler[29] / (float) typ_zaehler[29] : 0.0f;
@@ -633,13 +713,15 @@ void ai_SpawnRoundImmigrants(void)
 				return;
 			}
 			los_index = (u2) gm_RandomMod(3);
-			for (i_loop = 3; i_loop != 0; i_loop--) {
+			i_loop = 3;
+			do {
 				if ((knappe_maske & (1 << los_index)) != 0) {
 					knappe_maske = 1 << los_index;
 					break;
 				}
+				i_loop--;
 				los_index = ((los_index + 1) % 3);
-			}
+			} while (i_loop != 0);
 		}
 		for (scan_i = 0; scan_i < 3; scan_i++) {
 			if (knappe_maske == 0) {
@@ -653,7 +735,7 @@ void ai_SpawnRoundImmigrants(void)
 					stufe = gm_GetRangeStatId(0xf, 1);
 				}
 				else {
-					FIND_REC(0x20);
+					FIND_BUILDING(0x20);
 					if (scan_i >= 0x100) {
 						return;
 					}
@@ -667,7 +749,7 @@ void ai_SpawnRoundImmigrants(void)
 					stufe = gm_GetRangeStatId(0xe, 1);
 				}
 				else {
-					FIND_REC(0x1f);
+					FIND_BUILDING(0x1f);
 					if (scan_i >= 0x100) {
 						return;
 					}
@@ -681,7 +763,7 @@ void ai_SpawnRoundImmigrants(void)
 					stufe = gm_GetRangeStatId(0xd, 1);
 				}
 				else {
-					FIND_REC(0x1d);
+					FIND_BUILDING(0x1d);
 					if (scan_i >= 0x100) {
 						return;
 					}
@@ -705,8 +787,8 @@ void ai_SpawnRoundImmigrants(void)
 				int two = 2;
 				ergebnis = (int*) cm_GetCommandResult(befehl_id);
 				cm_RequestMoveCredits(ergebnis[1], -1, gm_ActiveTownIndex, kredit_betrag);
-				cm_BeginPacketFieldDelta(ergebnis, ergebnis[1]);
-				cm_AppendPacketFieldDelta(1, 1, 0xd, &two);
+				cm_BeginPacketFieldDelta((char*) ergebnis,ergebnis[1]);
+				cm_AppendPacketFieldDelta(1, 1, 0xd, (char*) &two);
 				cm_RequestChangeAttribute();
 			}
 		}

@@ -1987,11 +1987,21 @@ void ch_AssignHeadIcon(struct Figure*);
 #define GV_ADDON_CLIENT 0
 #endif
 
+/* ADDRESS: GOLD 0x004f1200 */
 /* ADDRESS: GOLDDETL 0x004df3d0 */
 /* ADDRESS: SERVERDE 0x100109b0 */
 /* ADDRESS: GOLDDE 0x004f1200 */
 uint gv_ExAllocGraveyardWorker(void* req)
 {
+	/* The Gold client has the add-on client body too: no log call, and the
+	 * spawn and head-icon calls at 0x4f1556 and 0x4f155c. */
+#if defined(REBREW_GOLD)
+#undef GV_ADDON_CLIENT
+#define GV_ADDON_CLIENT 1
+	struct Figure;
+	char* init_SpawnBuildingCharacter(int, int, int, int, int);
+	void ch_AssignHeadIcon(struct Figure*);
+#endif
 	void* entry;
 	void* entity;
 	void* slot;
@@ -2150,8 +2160,14 @@ uint gv_ExAllocGraveyardWorker(void* req)
 		gm_NextObjectId++;
 #else
 #if GV_ADDON_CLIENT
-		gm_ActiveCharacterCount++;
-		*(int*) (grave + 4) = gm_NextObjectId++;
+		int live;
+		int seq;
+
+		live = gm_ActiveCharacterCount + 1;
+		gm_ActiveCharacterCount = live;
+		seq = gm_NextObjectId;
+		*(int*) (grave + 4) = seq;
+		gm_NextObjectId = seq + 1;
 		*(unsigned short*) ((char*) g_slot_table + off) = (unsigned short) chosen;
 		*(unsigned char*) (grave + 2) = 0x14;
 		*(int*) (grave + 0x170) = (int) entity;

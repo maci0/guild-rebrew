@@ -17,6 +17,7 @@ BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int);
 BUILDING_RECORD* gm_FindNextFilteredEntity(void);
 HE_ACTION_RECORD* he_StartHandlungSearch(int, int, int);
 HE_ACTION_RECORD* he_fn_Handlung(void);
+extern float flt_neg_0_5;
 
 /* ADDRESS: GOLDTL 0x00498670 */
 /* ADDRESS: GOLDDETL 0x004870e0 */
@@ -27,27 +28,26 @@ int ai_StartBetriebBauen(int target_action, short* ent, int mode, Cmd* out1, Cmd
 	Cmd c1;
 	Cmd c2;
 	unsigned char* p;
-	int sum;
+	int slot;
 	int count;
 	int ones;
-	int slot;
+	int sum;
 	int idx;
-	int ratio;
-	int cap;
 	int tmp;
+	Cmd* clear_destination;
+	int clear_byte_count;
+	int cap;
+	int ratio;
 	int act;
 	int type;
 	int v;
 	int t;
-	int clear_byte_count;
-	Cmd* clear_destination;
 
 	sum = 0;
-	count = 0;
 	ones = 0;
-	slot = 0;
-	idx = 0;
+	count = 0;
 	cap = (*((char*) ent + 2) == 5) + 2;
+	slot = 0;
 	if (*((char*) ent + 2) == 3) {
 		return 0;
 	}
@@ -64,16 +64,14 @@ int ai_StartBetriebBauen(int target_action, short* ent, int mode, Cmd* out1, Cmd
 	}
 	v = gm_GetSeasonTreasury(ent, gm_ActiveTownIndex);
 	ratio = ((float) v * 0.660000026f);
-	o1.kind = 0;
-	o1.f1 = 0;
-	o1.f2 = 0;
-	o2.kind = 0;
-	o2.f1 = 0;
-	o2.f2 = 0;
-	idx = 0;
-	while (idx < 0xa900) {
-		if (lpGebaeudeINST[idx] != 0 && *(short*) (lpGebaeudeINST + idx + 0x27) == *ent) {
-			p = (unsigned char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[(int) lpGebaeudeINST[idx]];
+	c2.kind = 0;
+	c2.f1 = 0;
+	c2.f2 = 0;
+	for (idx = 0; idx < 0x100; idx++) {
+		if (((BUILDING_RECORD*) lpGebaeudeINST)[idx].type.u8 != 0 &&
+			((BUILDING_RECORD*) lpGebaeudeINST)[idx].slot_index.s16 == *ent) {
+			p = (unsigned char*) &((BUILDING_PROTOTYPE*)
+									   lpGebaeudePROT)[((BUILDING_RECORD*) lpGebaeudeINST)[idx].type.u8];
 			type = gm_MapBuildingCatToGuildSlot(((BUILDING_PROTOTYPE*) p)->category);
 			if (type > 0 && type < 0x10) {
 				sum += ((BUILDING_PROTOTYPE*) p)->level;
@@ -83,16 +81,18 @@ int ai_StartBetriebBauen(int target_action, short* ent, int mode, Cmd* out1, Cmd
 				}
 			}
 		}
-		idx += 0xa9;
 	}
 	if (sum != 0) {
 		unsigned char* other;
 
 		other = *(unsigned char**) ((char*) ent + 0x170);
-		if (other == 0 || (*other != 7 && (float) ((int) ((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*other].level -
-												   (int) ((BUILDING_PROTOTYPE*) lpGebaeudePROT)[4].level + 1) /
-												  (float) sum <
-											  0.33f)) {
+		if (other == 0 || (*other != 7 && (tmp = (int) ((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*other].level -
+												(int) ((BUILDING_PROTOTYPE*) lpGebaeudePROT)[4].level + 1,
+										  (float) tmp / (float) sum < 0.33f))) {
+			{
+			Cmd* clear_destination;
+			int clear_byte_count;
+
 			clear_byte_count = 0x18;
 			clear_destination = &o1;
 #ifdef NOASM
@@ -132,6 +132,7 @@ int ai_StartBetriebBauen(int target_action, short* ent, int mode, Cmd* out1, Cmd
 			}
 			/* clang-format on */
 #endif
+			}
 			clear_byte_count = 0x18;
 			clear_destination = &o1; /* native clears o1 twice and leaves o2 as is */
 #ifdef NOASM
@@ -182,46 +183,42 @@ int ai_StartBetriebBauen(int target_action, short* ent, int mode, Cmd* out1, Cmd
 	if (out1->kind != 0) {
 		return 0;
 	}
-	idx = 0;
-	while (idx < 0xa900) {
-		p = lpGebaeudeINST + idx;
+	for (idx = 0; idx < 0x100; idx++) {
+		p = (unsigned char*) &((BUILDING_RECORD*) lpGebaeudeINST)[idx];
 		if (*p != 0 && *(short*) (p + 0x27) == *ent && (p[0x5a] & 0x41) == 0) {
-			t = *p;
-			type = ((BUILDING_PROTOTYPE*) lpGebaeudePROT)[t].level;
-			if (type < ((BUILDING_PROTOTYPE*) lpGebaeudePROT)[t].level_limit) {
-				v = gm_MapBuildingCatToGuildSlot(((BUILDING_PROTOTYPE*) lpGebaeudePROT)[t].category);
-				t = gm_CheckStatLevel(*ent, v);
+			BUILDING_PROTOTYPE* proto;
+
+			proto = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[(int) *p];
+			if (proto->level < proto->level_limit) {
+				v = gm_MapBuildingCatToGuildSlot(proto->category);
+				t = gm_CheckStatLevel(*(unsigned short*) ent, v);
 				if (t != 0) {
 					t = gm_GetOppositeStatIndex(t);
 					t = t / 2 + t % 2;
-					type = ((BUILDING_PROTOTYPE*) lpGebaeudePROT)[(int) *p].level;
-					if (type < t && v != 7) {
-						tmp = gm_GetTypeProductValue(*p + 1);
-						tmp = ((float) tmp * 0.3f);
-						if (tmp <= ratio) {
-							out1->kind = 5;
-							out1->f1 = *p + 1;
-							out1->f2 = 1;
-							out2->kind = 4;
-							out2->f1 = *(int*) (p + 1);
-							out2->f2 = 1;
-							return 0x13;
+					if (t > proto->level && v != 7) {
+						tmp = ((float) gm_GetTypeProductValue(*p + 1) * 0.3f);
+						if (ratio < tmp) {
+							if ((float) (tmp - ratio) / (float) tmp < 0.25f) {
+								out1->f2 = tmp - ratio;
+								out1->kind = 0x12;
+								return ai_StartKreditNehmen(0x13, ent, mode, out1, out2);
+							}
+							return 0;
 						}
-						ratio = tmp - ratio;
-						if ((float) ratio / (float) tmp < 0.25f) {
-							out1->f2 = ratio;
-							out1->kind = 0x12;
-							return ai_StartKreditNehmen(0x13, ent, mode, out1, out2);
-						}
-						return 0;
+						out1->kind = 5;
+						out1->f1 = *p + 1;
+						out1->f2 = 1;
+						out2->kind = 4;
+						out2->f1 = *(int*) (p + 1);
+						out2->f2 = 1;
+						return 0x13;
 					}
-					else if (v == 7 && type < t) {
+					else if (v == 7 && t > proto->level) {
 						slot = *p + 1;
 					}
 				}
 			}
 		}
-		idx += 0xa9;
 	}
 	if ((*(unsigned int*) ((char*) ent + 0x1c8) & 0x1000000) != 0) {
 		return 0;
@@ -229,25 +226,15 @@ int ai_StartBetriebBauen(int target_action, short* ent, int mode, Cmd* out1, Cmd
 	if (count > 3) {
 		return 0;
 	}
-	if (ones <= 0) {
-		if (slot == 0) {
-			goto use_slot;
-		}
-	}
-	else if (slot == 0) {
-		unsigned int flags;
-
+	if (ones > 0 && slot == 0) {
 		if (ones > cap) {
 			return 0;
 		}
-		flags = (unsigned int) gm_GameTime.a & 0x80000007u;
-		if ((int) flags < 0) {
-			flags = (flags - 1 | 0xfffffff8u) + 1;
-		}
-		if (flags != (*(unsigned int*) ((char*) ent + 4) & 7)) {
+		if ((int) gm_GameTime.a % 8 != *(unsigned int*) ((char*) ent + 4) % 8) {
 			return 0;
 		}
-	use_slot:
+	}
+	if (slot == 0) {
 		slot = gm_JobToBuildingType(*(unsigned char*) ((char*) ent + 0x164));
 		if (slot == 0) {
 			return 0;
@@ -274,13 +261,14 @@ int ai_StartBetriebBauen(int target_action, short* ent, int mode, Cmd* out1, Cmd
 	}
 	{
 		int limit;
-		int type2;
+		int price;
+		int value;
 		HE_ACTION_RECORD* e;
 
 		v = gm_MapEntityStatRange(*(unsigned char*) ((char*) ent + 0x164));
 		t = gm_MapZunftToBuildingCategory(v);
-		type2 = gm_GetOppositeStatIndex(*(unsigned char*) ((char*) ent + 0x164));
-		limit = type2 % 2 + type2 / 2;
+		limit = gm_GetOppositeStatIndex(*(unsigned char*) ((char*) ent + 0x164));
+		limit = limit % 2 + limit / 2;
 		if (t == 0x10) {
 			limit = 3;
 		}
@@ -292,17 +280,16 @@ int ai_StartBetriebBauen(int target_action, short* ent, int mode, Cmd* out1, Cmd
 				e = he_StartHandlungSearch(1, 0, 0x1b);
 				while (e != 0) {
 					if (e->f_ac.s32 == *(int*) (p + 1)) {
-						type = e->f_b0;
-						cap = type;
-						if (ratio < type) {
-							ratio = type - ratio;
-							v = gm_CalculateGebaeudeValue(p, (char) p[0x5c]);
-							if (!((float) ratio / (float) cap < (((float) (type - v) / (float) v) * -0.5f + 0.25f))) {
-								return 0;
+						price = e->f_b0;
+						if (ratio < price) {
+							value = gm_CalculateGebaeudeValue(p, (char) p[0x5c]);
+							ratio = price - ratio;
+							if ((float) ratio / (float) price < (((float) (price - value) / (float) value) * flt_neg_0_5 + 0.25f)) {
+								out1->f2 = ratio;
+								out1->kind = 0x12;
+								return ai_StartKreditNehmen(0x13, ent, mode, out1, out2);
 							}
-							out1->f2 = ratio;
-							out1->kind = 0x12;
-							return ai_StartKreditNehmen(0x13, ent, mode, out1, out2);
+							return 0;
 						}
 						c1.kind = 4;
 						c1.f1 = *(int*) (p + 1);

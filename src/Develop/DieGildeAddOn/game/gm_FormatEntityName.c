@@ -17,13 +17,14 @@ char* txt_GetPackedStringEntry(char*, int, int);
 
 /* ADDRESS: GOLD 0x00514400 */
 /* ADDRESS: GOLDDE 0x005143d0 */
-int gm_FormatEntityName(int entityId, int gramCase, int formatMode, char* outBuf)
+int gm_FormatEntityName(int entityId, unsigned char gramCase, unsigned char formatMode, char* outBuf)
 {
 	unsigned char b1[0x100];
 	unsigned char b3[0x100];
 	unsigned char b2[0x100];
 	unsigned char loc[0x21c];
 	char* p;
+	int i;
 
 	b1[0] = str_empty[0];
 	memset(&b1[1], 0, 255);
@@ -45,15 +46,15 @@ int gm_FormatEntityName(int entityId, int gramCase, int formatMode, char* outBuf
 	}
 	if (p == gm_CityEntity) {
 		strcpy(outBuf, gm_TownTable + gm_ActiveTownIndex * 0x2f4);
-		if ((unsigned char) gramCase == 2) {
+		if (gramCase == 2) {
 			strcat(outBuf, "'s");
 		}
 		return 1;
 	}
-	switch (formatMode & 0xff) {
+	switch (formatMode) {
 	case 1:
 		strcpy(outBuf, p + 0x30);
-		if ((unsigned char) gramCase == 2) {
+		if (gramCase == 2) {
 			if (outBuf[strlen(outBuf) - 1] == 's' || outBuf[strlen(outBuf) - 1] == 'z' ||
 				(unsigned char) outBuf[strlen(outBuf) - 1] == 0xdf || outBuf[strlen(outBuf) - 1] == 'x') {
 				strcat(outBuf, "'");
@@ -129,7 +130,7 @@ int gm_FormatEntityName(int entityId, int gramCase, int formatMode, char* outBuf
 		else {
 			sprintf(outBuf, "%s", p + 0x30);
 		}
-		if ((unsigned char) gramCase == 2) {
+		if (gramCase == 2) {
 			if (ENDS_APOSTROPHE((char*) p + 0x40)) {
 				strcat(outBuf, "'");
 			}
@@ -140,11 +141,13 @@ int gm_FormatEntityName(int entityId, int gramCase, int formatMode, char* outBuf
 		break;
 	case 4:
 		if (((ENTITY_SLOT*) p)->occupation_code.u8) {
+			i = ((ENTITY_SLOT*) p)->occupation_code.u8;
+			i += p[9] != 0 ? 0x18f : 0x130;
 			sprintf(
 				outBuf,
 				"%s %s",
 				txt_GetPackedStringEntry(
-					txt_TextEntries[((ENTITY_SLOT*) p)->occupation_code.u8 + (p[9] != 0 ? 0x18f : 0x130)],
+					txt_TextEntries[i],
 					1,
 					4
 				),
@@ -166,7 +169,7 @@ int gm_FormatEntityName(int entityId, int gramCase, int formatMode, char* outBuf
 		else {
 			sprintf(outBuf, "%s", p + 0x30);
 		}
-		if ((unsigned char) gramCase == 2) {
+		if (gramCase == 2) {
 			if (ENDS_APOSTROPHE((char*) p + 0x30)) {
 				strcat(outBuf, "'");
 			}
@@ -184,14 +187,34 @@ int gm_FormatEntityName(int entityId, int gramCase, int formatMode, char* outBuf
 		break;
 	case 6:
 		if (p[0x40]) {
-			strcpy(outBuf, p + 0x40);
+			char* name;
+			char c;
+			unsigned int delta;
+
+			name = p + 0x40;
+			delta = (unsigned int) outBuf - (unsigned int) name;
+			do {
+				c = *name;
+				*(delta + name) = c;
+				name++;
+			} while (c != 0);
 		}
 		else {
-			strcpy(outBuf, p + 0x30);
+			char* name;
+			char c;
+			unsigned int delta;
+
+			name = p + 0x30;
+			delta = (unsigned int) outBuf - (unsigned int) name;
+			do {
+				c = *name;
+				*(delta + name) = c;
+				name++;
+			} while (c != 0);
 		}
-		return 1;
+		break;
 	case 7:
-		if ((unsigned char) gramCase == 2) {
+		if (gramCase == 2) {
 			if (ENDS_APOSTROPHE((char*) p + 0x40)) {
 				if (p[0x40]) {
 					sprintf(outBuf, "%s %s'", p + 0x30, p + 0x40);
@@ -220,7 +243,7 @@ int gm_FormatEntityName(int entityId, int gramCase, int formatMode, char* outBuf
 				(char*) b3,
 				txt_GetPackedStringEntry(
 					txt_TextEntries[(p[9] != 0 ? 0x11e : 0x114) + ((ENTITY_SLOT*) p)->is_active.u8],
-					gramCase & 0xff,
+					gramCase,
 					4
 				)
 			);
@@ -230,12 +253,12 @@ int gm_FormatEntityName(int entityId, int gramCase, int formatMode, char* outBuf
 				(char*) b2,
 				txt_GetPackedStringEntry(
 					txt_TextEntries[(p[9] != 0 ? 0x27b : 0x253) + ((ENTITY_SLOT*) p)->f_166.u8],
-					gramCase & 0xff,
+					gramCase,
 					4
 				)
 			);
 		}
-		if ((unsigned char) gramCase == 2) {
+		if (gramCase == 2) {
 			if (ENDS_APOSTROPHE((char*) p + 0x30)) {
 				sprintf((char*) b1, "%s'", p + 0x30);
 			}
@@ -246,15 +269,14 @@ int gm_FormatEntityName(int entityId, int gramCase, int formatMode, char* outBuf
 		else {
 			strcpy((char*) b1, p + 0x30);
 		}
-		if (!((ENTITY_SLOT*) p)->f_166.u8) {
-			sprintf(outBuf, "%s %s", (char*) b3, (char*) b1);
-		}
-		else {
+		if (((ENTITY_SLOT*) p)->f_166.u8) {
 			sprintf(outBuf, "%s %s", (char*) b2, (char*) b1);
 		}
+		else {
+			sprintf(outBuf, "%s %s", (char*) b3, (char*) b1);
+		}
 		break;
-	case 9: {
-		int i;
+	case 9:
 		if (((ENTITY_SLOT*) p)->entity_flags.u32 & 0x3e00) {
 			if (((ENTITY_SLOT*) p)->entity_flags.u32 & 0x1000) {
 				i = 0x26;
@@ -280,7 +302,7 @@ int gm_FormatEntityName(int entityId, int gramCase, int formatMode, char* outBuf
 				(char*) b3,
 				txt_GetPackedStringEntry(
 					txt_TextEntries[(p[9] != 0 ? 0x11e : 0x114) + ((ENTITY_SLOT*) p)->is_active.u8],
-					gramCase & 0xff,
+					gramCase,
 					4
 				)
 			);
@@ -288,10 +310,10 @@ int gm_FormatEntityName(int entityId, int gramCase, int formatMode, char* outBuf
 		if (i != 0) {
 			strcpy(
 				(char*) b2,
-				txt_GetPackedStringEntry(txt_TextEntries[(p[9] != 0 ? 0x27b : 0x253) + i], gramCase & 0xff, 4)
+				txt_GetPackedStringEntry(txt_TextEntries[(p[9] != 0 ? 0x27b : 0x253) + i], gramCase, 4)
 			);
 		}
-		if ((unsigned char) gramCase == 2) {
+		if (gramCase == 2) {
 			if (ENDS_APOSTROPHE((char*) p + 0x30)) {
 				sprintf((char*) b1, "%s'", p + 0x30);
 			}
@@ -309,7 +331,6 @@ int gm_FormatEntityName(int entityId, int gramCase, int formatMode, char* outBuf
 			sprintf(outBuf, "%s %s", (char*) b3, (char*) b1);
 		}
 		break;
-	}
 	}
 	return 1;
 }
