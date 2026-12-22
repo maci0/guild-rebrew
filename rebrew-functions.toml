@@ -891565,9 +891565,9 @@ symbol = "_gm_ApplyCannonImpact"
 kind = "FUNCTION"
 
 ["GOLD.0x005bbb50"]
-size = 1805
-updated_by = "rehome"
-updated_at = "2026-12-18T01:25:20+00:00"
+size = 1776
+updated_by = "fix-sizes"
+updated_at = "2026-12-22T13:11:41+00:00"
 file = "src/Develop/Units/d2.v1/d2_RunWorkerTrainingDialog.c"
 name = "d2_RunWorkerTrainingDialog"
 symbol = "_d2_RunWorkerTrainingDialog"
@@ -1321551,11 +1321551,11 @@ file = "src/Develop/Units/d2.v1/d2_RunWorkerTrainingDialog.c"
 name = "d2_RunWorkerTrainingDialog"
 kind = "FUNCTION"
 symbol = "_d2_RunWorkerTrainingDialog"
-size = 1805
+size = 1776
 status = "SIZE_MISMATCH"
 similarity = 98.470363
-updated_by = "verify"
-updated_at = "2026-12-21T08:29:29+00:00"
+updated_by = "fix-sizes"
+updated_at = "2026-12-22T13:11:41+00:00"
 
 ["GOLDDE.0x005bba00".verification]
 source_hash = "49a35d32d709bd93cbc2f2be180b81a5c03bde4ecdf3df0a5d4f367f98e47687"
