@@ -54,8 +54,9 @@ void gm_CalcEntityInventoryStats(int a, int* out);
 /* ADDRESS: GOLDTL 0x00485970 */
 /* ADDRESS: GOLDDETL 0x00474920 */
 /* ADDRESS: GOLDDE 0x004864b0 */
-void ai_CollectThiefGoodsResources(ENTITY_SLOT* actor, char* buildingPtr, int skipSell)
+void ai_CollectThiefGoodsResources(void* actorArg, char* buildingPtr, int skipSell)
 {
+	ENTITY_SLOT* actor = (ENTITY_SLOT*) actorArg;
 	int building;
 	GOODS_PLAN_ENTRY ta;
 	AI_THIEF_SELL_ENTRY tb;
@@ -93,37 +94,35 @@ void ai_CollectThiefGoodsResources(ENTITY_SLOT* actor, char* buildingPtr, int sk
 		while (ent) {
 			cont = gm_QueryEntities(ent->object_list_head.s32, 2, 0, 0x1db, 6);
 			if (cont) {
-				slot = gm_QueryEntities(((OBJECT_INSTANCE*) cont)->children, 1, 5);
-				while (slot) {
+				for (slot = gm_QueryEntities(((OBJECT_INSTANCE*) cont)->children, 1, 5); slot;
+					 slot = gm_NextEntityQueryMatch()) {
 					obj = gm_FindSlotById(ent->f_65.s32, ((OBJECT_INSTANCE*) slot)->type.u16);
 					if (obj && *(int*) (obj + 4)) {
 						season_price_or_sell_margin =
 							gm_GetSeasonPrice(((OBJECT_INSTANCE*) slot)->type.u16, ent->f_65.c);
-						base_price_or_buy_margin = eval_ObjektPreis2Credits(((OBJECT_INSTANCE*) slot)->type.u16, 100);
-						idx = 0;
-						base_price_or_buy_margin = base_price_or_buy_margin - season_price_or_sell_margin;
-						while (idx < ai_ResourceRequestCount) {
+						base_price_or_buy_margin =
+							eval_ObjektPreis2Credits(((OBJECT_INSTANCE*) slot)->type.u16, 100) - season_price_or_sell_margin;
+						for (idx = 0; idx < ai_ResourceRequestCount; idx++) {
 							if (ai_ResourceRequests[idx].goods_id == ((OBJECT_INSTANCE*) slot)->type.u16) {
-								if (idx < ai_ResourceRequestCount &&
-									base_price_or_buy_margin < ai_ResourceRequests[idx].margin) {
-									goto advance_first_child_query;
-								}
 								break;
 							}
-							idx++;
+						}
+						if (idx < ai_ResourceRequestCount &&
+							base_price_or_buy_margin < ai_ResourceRequests[idx].margin) {
+							continue;
 						}
 						if (idx >= 0x80) {
-							goto advance_first_child_query;
+							continue;
 						}
 						ai_ResourceRequests[idx].goods_id = ((OBJECT_INSTANCE*) slot)->type.u16;
-						ai_ResourceRequests[idx].margin = base_price_or_buy_margin;
-						ai_ResourceRequests[idx].supplier = (char*) ent;
 						ai_ResourceRequests[idx].parent_index = -1;
+						ai_ResourceRequests[idx].supplier = (char*) ent;
 						ai_ResourceRequests[idx].container = cont;
 						ai_ResourceRequests[idx].unk_10 = 0;
 						ai_ResourceRequests[idx].requested = 0;
 						ai_ResourceRequests[idx].unk_18 = 0;
 						ai_ResourceRequests[idx].price = season_price_or_sell_margin;
+						ai_ResourceRequests[idx].margin = base_price_or_buy_margin;
 						ai_ResourceRequests[idx].allocated = 0;
 						ai_ResourceRequests[idx].state_30 = 0x81;
 						ai_ResourceRequests[idx].flags = 0x80;
@@ -137,58 +136,40 @@ void ai_CollectThiefGoodsResources(ENTITY_SLOT* actor, char* buildingPtr, int sk
 						if (idx == ai_ResourceRequestCount) {
 							ai_ResourceRequestCount++;
 						}
-						q = gm_QueryEntities(((OBJECT_INSTANCE*) cont)->children, 1, 5);
-						if (q) {
-							do {
-								if (q == slot) {
-									break;
-								}
-								q = gm_NextEntityQueryMatch();
-							} while (q);
+						for (q = gm_QueryEntities(((OBJECT_INSTANCE*) cont)->children, 1, 5); q && q != slot;
+							 q = gm_NextEntityQueryMatch()) {
 						}
 					}
-				advance_first_child_query:
-					slot = gm_NextEntityQueryMatch();
 				}
 				cont2 = gm_QueryEntities(ent->object_list_head.s32, 2, 0, 0x1db, 6);
 				if (cont2) {
-					slot = gm_QueryEntities(((OBJECT_INSTANCE*) cont2)->children, 1, 5);
-					while (slot) {
+					for (slot = gm_QueryEntities(((OBJECT_INSTANCE*) cont2)->children, 1, 5); slot;
+						 slot = gm_NextEntityQueryMatch()) {
 						obj = gm_FindSlotById(ent->f_65.s32, ((OBJECT_INSTANCE*) slot)->type.u16);
 						if (obj && *(int*) (obj + 4)) {
 							base_price_or_buy_margin =
 								eval_ObjektPreis2Credits(((OBJECT_INSTANCE*) slot)->type.u16, 100);
 							season_price_or_sell_margin =
-								gm_GetSeasonPrice(((OBJECT_INSTANCE*) slot)->type.u16, ent->f_65.c);
-							season_price_or_sell_margin = season_price_or_sell_margin - base_price_or_buy_margin;
-							idx = 0;
-							while (idx < ai_ProductionGoodsCount) {
+								gm_GetSeasonPrice(((OBJECT_INSTANCE*) slot)->type.u16, ent->f_65.c) - base_price_or_buy_margin;
+							for (idx = 0; idx < ai_ProductionGoodsCount; idx++) {
 								if (ai_ThiefSellEntries[idx].goods_id == ((OBJECT_INSTANCE*) slot)->type.u16) {
-									if (idx < ai_ProductionGoodsCount &&
-										season_price_or_sell_margin < ai_ThiefSellEntries[idx].unit_margin) {
-										goto advance_second_child_query;
-									}
 									break;
 								}
-								idx++;
 							}
-							if (ai_ProductionGoodsCount > idx) {
-								goto advance_second_child_query;
-							}
-							while (idx < ai_ProductionGoodsCount) {
-								idx++;
+							if (idx < ai_ProductionGoodsCount &&
+								season_price_or_sell_margin < ai_ThiefSellEntries[idx].unit_margin) {
+								continue;
 							}
 							if (ai_ProductionGoodsCount < 0x20) {
 								ai_ThiefSellEntries[idx].goods_id = ((OBJECT_INSTANCE*) slot)->type.u16;
-								ai_ThiefSellEntries[idx].f04 = -1;
-								ai_ThiefSellEntries[idx].f08 = -1;
-								ai_ThiefSellEntries[idx].f0c = -1;
-								ai_ThiefSellEntries[idx].f10 = -1;
-								ai_ThiefSellEntries[idx].unit_margin = season_price_or_sell_margin;
+								for (j = 0; j < 4; j++) {
+									ai_ProductionGoodsPlans[idx].building_indices[j] = -1;
+								}
 								ai_ThiefSellEntries[idx].building = (char*) ent;
 								ai_ThiefSellEntries[idx].container = cont2;
 								ai_ThiefSellEntries[idx].f44 = 0;
 								ai_ThiefSellEntries[idx].f24 = 0;
+								ai_ThiefSellEntries[idx].unit_margin = season_price_or_sell_margin;
 								ai_ThiefSellEntries[idx].allocated_quantity = 0;
 								ai_ThiefSellEntries[idx].rank_index = 0x21;
 								ai_ThiefSellEntries[idx].f54 = 0x100;
@@ -202,71 +183,54 @@ void ai_CollectThiefGoodsResources(ENTITY_SLOT* actor, char* buildingPtr, int sk
 								if (idx == ai_ProductionGoodsCount) {
 									ai_ProductionGoodsCount++;
 								}
-								q = gm_QueryEntities(((OBJECT_INSTANCE*) cont)->children, 1, 5);
-								if (q) {
-									do {
-										if (q == slot) {
-											break;
-										}
-										q = gm_NextEntityQueryMatch();
-									} while (q);
+								for (q = gm_QueryEntities(((OBJECT_INSTANCE*) cont)->children, 1, 5); q && q != slot;
+									 q = gm_NextEntityQueryMatch()) {
 								}
 							}
 						}
-					advance_second_child_query:
-						slot = gm_NextEntityQueryMatch();
 					}
 				}
 			}
 			ent = (BUILDING_RECORD*) gm_FindNextFilteredEntity();
 		}
 	}
-	rec = (char*) lpGebaeudeINST;
-	i = 0;
-	while (1) {
-		t = gm_GetBuildingTypeCategory(*(unsigned char*) rec);
-		if (t != 2) {
-			goto next_rec;
+	for (i = 0, ent = (BUILDING_RECORD*) lpGebaeudeINST; i < 0x100;
+		 i++, ent = (BUILDING_RECORD*) (lpGebaeudeINST + i * 0xa9)) {
+		if (gm_GetBuildingTypeCategory(ent->type.u8) != 2) {
+			continue;
 		}
-		{
-			int group_id = *(int*) (rec + 0x5d);
-			cont = gm_QueryEntities(group_id, t, 0, 0x2a, 6);
-		}
+		cont = gm_QueryEntities(ent->object_list_head.s32, 2, 0, 0x2a, 6);
 		if (!cont) {
-			goto next_rec;
+			continue;
 		}
-		slot = gm_QueryEntities(((OBJECT_INSTANCE*) cont)->children, 1, 5);
-		while (slot) {
+		for (slot = gm_QueryEntities(((OBJECT_INSTANCE*) cont)->children, 1, 5); slot; slot = gm_NextEntityQueryMatch()) {
 			obj = gm_FindSlotById((unsigned char) gm_ActiveTownIndex, ((OBJECT_INSTANCE*) slot)->type.u16);
 			if (obj && *(int*) (obj + 4)) {
 				season_price_or_sell_margin =
 					gm_GetSeasonPrice(((OBJECT_INSTANCE*) slot)->type.u16, gm_ActiveTownIndex) *
-					(float) *(int*) (rec + 0x45) * 0.01f;
-				base_price_or_buy_margin = eval_ObjektPreis2Credits(((OBJECT_INSTANCE*) slot)->type.u16, 100);
-				base_price_or_buy_margin = base_price_or_buy_margin - season_price_or_sell_margin;
-				idx = 0;
-				while (idx < ai_ResourceRequestCount) {
+					(float) ent->goods_price_percent * 0.01f;
+				base_price_or_buy_margin =
+					eval_ObjektPreis2Credits(((OBJECT_INSTANCE*) slot)->type.u16, 100) - season_price_or_sell_margin;
+				for (idx = 0; idx < ai_ResourceRequestCount; idx++) {
 					if (ai_ResourceRequests[idx].goods_id == ((OBJECT_INSTANCE*) slot)->type.u16) {
-						if (idx < ai_ResourceRequestCount &&
-							base_price_or_buy_margin < ai_ResourceRequests[idx].margin) {
-							goto advance_building_child_query;
-						}
 						break;
 					}
-					idx++;
+				}
+				if (idx < ai_ResourceRequestCount && base_price_or_buy_margin < ai_ResourceRequests[idx].margin) {
+					continue;
 				}
 				if (idx >= 0x80) {
-					goto advance_building_child_query;
+					continue;
 				}
 				ai_ResourceRequests[idx].goods_id = ((OBJECT_INSTANCE*) slot)->type.u16;
-				ai_ResourceRequests[idx].supplier = rec;
-				ai_ResourceRequests[idx].margin = base_price_or_buy_margin;
 				ai_ResourceRequests[idx].parent_index = -1;
+				ai_ResourceRequests[idx].supplier = (char*) ent;
 				ai_ResourceRequests[idx].container = cont;
 				ai_ResourceRequests[idx].unk_10 = 0;
 				ai_ResourceRequests[idx].requested = 0;
 				ai_ResourceRequests[idx].unk_18 = 0;
 				ai_ResourceRequests[idx].price = season_price_or_sell_margin;
+				ai_ResourceRequests[idx].margin = base_price_or_buy_margin;
 				ai_ResourceRequests[idx].allocated = 0;
 				ai_ResourceRequests[idx].state_30 = 0x81;
 				ai_ResourceRequests[idx].flags = 0;
@@ -278,122 +242,92 @@ void ai_CollectThiefGoodsResources(ENTITY_SLOT* actor, char* buildingPtr, int sk
 				if (idx == ai_ResourceRequestCount) {
 					ai_ResourceRequestCount++;
 				}
-				q = gm_QueryEntities(((OBJECT_INSTANCE*) cont)->children, 1, 5);
-				if (q) {
-					do {
-						if (q == slot) {
-							break;
-						}
-						q = gm_NextEntityQueryMatch();
-					} while (q);
+				for (q = gm_QueryEntities(((OBJECT_INSTANCE*) cont)->children, 1, 5); q && q != slot;
+					 q = gm_NextEntityQueryMatch()) {
 				}
 			}
-		advance_building_child_query:
-			slot = gm_NextEntityQueryMatch();
-		}
-	next_rec:
-		i += 0xa9;
-		rec = (char*) lpGebaeudeINST + i;
-		if (i >= 0xa900) {
-			break;
 		}
 	}
-	idx = 0;
-	q = (char*) ai_ResourceRequests;
-	while (idx < ai_ResourceRequestCount) {
-		k = ai_ProductionGoodsCount;
-		for (j = 0; j < k; j++) {
-			if (((GOODS_PLAN_ENTRY*) q)->goods_id == ai_ThiefSellEntries[j].goods_id) {
+	for (i = 0; i < ai_ResourceRequestCount; i++) {
+		for (j = 0; j < ai_ProductionGoodsCount; j++) {
+			if (ai_ResourceRequests[i].goods_id == ai_ThiefSellEntries[j].goods_id) {
 				break;
 			}
 		}
-		if (j >= k) {
-			obj = gm_FindCityItemHolder(((GOODS_PLAN_ENTRY*) q)->goods_id);
-			if (obj) {
-				base_price_or_buy_margin = eval_ObjektPreis2Credits(((GOODS_PLAN_ENTRY*) q)->goods_id, 100);
-				season_price_or_sell_margin =
-					gm_GetSeasonPrice(((GOODS_PLAN_ENTRY*) q)->goods_id, gm_ActiveTownIndex) - base_price_or_buy_margin;
-				if (ai_ProductionGoodsCount < 0x20) {
-					ai_ThiefSellEntries[k].goods_id = ((GOODS_PLAN_ENTRY*) q)->goods_id;
-					ai_ThiefSellEntries[k].f04 = -1;
-					ai_ThiefSellEntries[k].f08 = -1;
-					ai_ThiefSellEntries[k].f0c = -1;
-					ai_ThiefSellEntries[k].f10 = -1;
-					ai_ThiefSellEntries[k].building = (char*) gm_MarketEntity;
-					ai_ThiefSellEntries[k].container = obj;
-					ai_ThiefSellEntries[k].f44 = 0;
-					ai_ThiefSellEntries[k].f24 = 0;
-					ai_ThiefSellEntries[k].rank_index = 0x21;
-					ai_ThiefSellEntries[k].allocated_quantity = 0;
-					ai_ThiefSellEntries[k].unit_margin = season_price_or_sell_margin;
-					ai_ThiefSellEntries[k].f54 = 0;
-					ai_ThiefSellEntries[k].building_stock =
-						gm_GetMsgObjektField(building, ((GOODS_PLAN_ENTRY*) q)->goods_id);
-					ai_ThiefSellEntries[k].building_capacity =
-						gm_eval_SlotVoll(building, ((GOODS_PLAN_ENTRY*) q)->goods_id, 1000000);
-					ai_ThiefSellEntries[k].planned_quantity = 0;
-					ai_ThiefSellEntries[k].container_quantity =
-						gm_eval_SlotVoll((int) obj, ((GOODS_PLAN_ENTRY*) q)->goods_id, 1000000);
-					ai_ProductionGoodsCount++;
+		if (j < ai_ProductionGoodsCount) {
+			continue;
+		}
+		obj = gm_FindCityItemHolder(ai_ResourceRequests[i].goods_id);
+		if (obj) {
+			base_price_or_buy_margin = eval_ObjektPreis2Credits(ai_ResourceRequests[i].goods_id, 100);
+			season_price_or_sell_margin =
+				gm_GetSeasonPrice(ai_ResourceRequests[i].goods_id, gm_ActiveTownIndex) - base_price_or_buy_margin;
+			if (ai_ProductionGoodsCount < 0x20) {
+				ai_ThiefSellEntries[ai_ProductionGoodsCount].goods_id = ai_ResourceRequests[i].goods_id;
+				for (j = 0; j < 4; j++) {
+					ai_ProductionGoodsPlans[ai_ProductionGoodsCount].building_indices[j] = -1;
 				}
-			}
-			else {
-				*(int*) &((GOODS_PLAN_ENTRY*) q)->margin = 0xc9742400u;
+				ai_ThiefSellEntries[ai_ProductionGoodsCount].building = gm_MarketEntity;
+				ai_ThiefSellEntries[ai_ProductionGoodsCount].container = obj;
+				ai_ThiefSellEntries[ai_ProductionGoodsCount].f44 = 0;
+				ai_ThiefSellEntries[ai_ProductionGoodsCount].f24 = 0;
+				ai_ThiefSellEntries[ai_ProductionGoodsCount].unit_margin = season_price_or_sell_margin;
+				ai_ThiefSellEntries[ai_ProductionGoodsCount].allocated_quantity = 0;
+				ai_ThiefSellEntries[ai_ProductionGoodsCount].rank_index = 0x21;
+				ai_ThiefSellEntries[ai_ProductionGoodsCount].f54 = 0;
+				ai_ThiefSellEntries[ai_ProductionGoodsCount].building_stock =
+					gm_GetMsgObjektField(building, ai_ResourceRequests[i].goods_id);
+				ai_ThiefSellEntries[ai_ProductionGoodsCount].building_capacity =
+					gm_eval_SlotVoll(building, ai_ResourceRequests[i].goods_id, 1000000);
+				ai_ThiefSellEntries[ai_ProductionGoodsCount].planned_quantity = 0;
+				ai_ThiefSellEntries[ai_ProductionGoodsCount].container_quantity =
+					gm_eval_SlotVoll((int) obj, ai_ResourceRequests[i].goods_id, 1000000);
+				ai_ProductionGoodsCount++;
 			}
 		}
-		idx++;
-		q += sizeof(GOODS_PLAN_ENTRY);
+		else {
+			ai_ResourceRequests[i].margin = -1000000.0f;
+		}
 	}
 	rec = he_StartHandlungSearch(2, 0, 0xb, 3, *(int*) (actor->home_building.p + 1));
 	while (rec) {
 		recs2 = gm_FindRecordById(*(int*) (rec + 0xac));
 		if (recs2) {
 			gm_CalcEntityInventoryStats((int) recs2, rb.recs);
-			cnt = ai_ProductionGoodsCount;
-			for (i = 0; i < rb.recs[0]; i++) {
-				sid = rb.slots[i];
-				if (!sid) {
+			for (k = 0; k < rb.recs[0]; k++) {
+				sid = rb.slots[k];
+				if (sid == 0) {
 					continue;
 				}
-				j = 0;
 				found = 0;
-				q = rec + 0xd0;
-				while (j < 3) {
-					if (*(unsigned short*) q == sid) {
+				for (j = 0; found == 0 && j < 3; j++) {
+					if (((unsigned short*) (rec + 0xd0))[j] == sid) {
 						found = 1;
 					}
-					j++;
-					q += 2;
-					if (found) {
-						break;
+				}
+				if (found == 0) {
+					for (i = 0; i < ai_ProductionGoodsCount; i++) {
+						if (sid == ai_ThiefSellEntries[i].goods_id) {
+							ai_ThiefSellEntries[i].allocated_quantity += rb.vals[k];
+						}
 					}
-				}
-				if (found) {
-					continue;
-				}
-				for (j = 0; j < cnt; j++) {
-					if ((sid & 0xffff) == ai_ThiefSellEntries[j].goods_id) {
-						ai_ThiefSellEntries[j].allocated_quantity += rb.vals[i];
-					}
-				}
-				k = ai_ResourceRequestCount;
-				for (j = 0; j < k; j++) {
-					if ((sid & 0xffff) == ai_ResourceRequests[j].goods_id) {
-						ai_ResourceRequests[j].allocated += rb.vals[i];
+					for (i = 0; i < ai_ResourceRequestCount; i++) {
+						if (sid == ai_ResourceRequests[i].goods_id) {
+							ai_ResourceRequests[i].allocated += rb.vals[k];
+						}
 					}
 				}
 			}
-			for (q = rec + 0xd6, obj = rec + 0xdc, j = 3; j; j--, q += 2, obj += 4) {
-				if (*(unsigned short*) q) {
-					for (i = 0; i < cnt; i++) {
-						if (*(unsigned short*) q == ai_ThiefSellEntries[i].goods_id) {
-							ai_ThiefSellEntries[i].allocated_quantity += *(int*) obj;
+			for (j = 0; j < 3; j++) {
+				if (((unsigned short*) (rec + 0xd6))[j] != 0) {
+					for (i = 0; i < ai_ProductionGoodsCount; i++) {
+						if (((unsigned short*) (rec + 0xd6))[j] == ai_ThiefSellEntries[i].goods_id) {
+							ai_ThiefSellEntries[i].allocated_quantity += ((int*) (rec + 0xdc))[j];
 						}
 					}
-					t = ai_ResourceRequestCount;
-					for (i = 0; i < t; i++) {
-						if (*(unsigned short*) q == ai_ResourceRequests[i].goods_id) {
-							ai_ResourceRequests[i].allocated += *(int*) obj;
+					for (i = 0; i < ai_ResourceRequestCount; i++) {
+						if (((unsigned short*) (rec + 0xd6))[j] == ai_ResourceRequests[i].goods_id) {
+							ai_ResourceRequests[i].allocated += ((int*) (rec + 0xdc))[j];
 						}
 					}
 				}
@@ -401,70 +335,50 @@ void ai_CollectThiefGoodsResources(ENTITY_SLOT* actor, char* buildingPtr, int sk
 		}
 		rec = he_fn_Handlung();
 	}
-	cnt = ai_ResourceRequestCount;
-	for (i = 0; i < cnt; i++) {
-		k = ai_ProductionGoodsCount;
-		for (j = 0; j < k; j++) {
-			if (ai_ResourceRequests[i].goods_id != ai_ThiefSellEntries[j].goods_id) {
-				continue;
+	for (i = 0; i < ai_ResourceRequestCount; i++) {
+		for (j = 0; j < ai_ProductionGoodsCount; j++) {
+			if (ai_ResourceRequests[i].goods_id == ai_ThiefSellEntries[j].goods_id) {
+				ai_ResourceRequests[i].unk_34 =
+					ai_ResourceRequests[i].capacity < ai_ThiefSellEntries[j].container_quantity
+						? ai_ResourceRequests[i].capacity
+						: ai_ThiefSellEntries[j].container_quantity;
+				ai_ResourceRequests[i].unk_34 =
+					ai_ResourceRequests[i].unk_34 < actor->ai_spending_budget / 4 / ai_ResourceRequests[i].price
+						? ai_ResourceRequests[i].unk_34
+						: actor->ai_spending_budget / 4 / ai_ResourceRequests[i].price;
 			}
-			t = ai_ResourceRequests[i].capacity;
-			if (!(t < ai_ThiefSellEntries[j].container_quantity)) {
-				t = ai_ThiefSellEntries[j].container_quantity;
-			}
-			ai_ResourceRequests[i].unk_34 = t;
-			affordable_quantity = (float) (actor->ai_spending_budget / 4) / ai_ResourceRequests[i].price;
-			planned_quantity = (float) t;
-			if (!(planned_quantity < affordable_quantity)) {
-				planned_quantity = affordable_quantity;
-			}
-			ai_ResourceRequests[i].unk_34 = planned_quantity;
 		}
 	}
-	cnt = ai_ProductionGoodsCount;
-	for (i = 0; i < cnt; i++) {
-		t = ai_ThiefSellEntries[i].container_quantity;
-		if (!(t < ai_ThiefSellEntries[i].building_stock)) {
-			t = ai_ThiefSellEntries[i].building_stock;
-		}
-		ai_ThiefSellEntries[i].planned_quantity = t;
+	for (i = 0; i < ai_ProductionGoodsCount; i++) {
+		ai_ThiefSellEntries[i].planned_quantity =
+			ai_ThiefSellEntries[i].container_quantity < ai_ThiefSellEntries[i].building_stock
+				? ai_ThiefSellEntries[i].container_quantity
+				: ai_ThiefSellEntries[i].building_stock;
 	}
-	cnt = ai_ResourceRequestCount;
-	q = (char*) ai_ResourceRequests;
-	for (i = 0; i < cnt; i++) {
-		obj = q;
+	for (i = 0; i < ai_ResourceRequestCount; i++) {
 		for (j = i; j < ai_ResourceRequestCount; j++) {
-			if ((float) ((GOODS_PLAN_ENTRY*) q)->unk_34 * ((GOODS_PLAN_ENTRY*) q)->margin <
-				(float) ((GOODS_PLAN_ENTRY*) obj)->unk_34 * ((GOODS_PLAN_ENTRY*) obj)->margin) {
-				ta = *(GOODS_PLAN_ENTRY*) q;
-				*(GOODS_PLAN_ENTRY*) q = *(GOODS_PLAN_ENTRY*) obj;
-				*(GOODS_PLAN_ENTRY*) obj = ta;
+			if (ai_ResourceRequests[i].unk_34 * ai_ResourceRequests[i].margin <
+				ai_ResourceRequests[j].unk_34 * ai_ResourceRequests[j].margin) {
+				ta = ai_ResourceRequests[i];
+				ai_ResourceRequests[i] = ai_ResourceRequests[j];
+				ai_ResourceRequests[j] = ta;
 			}
-			obj += sizeof(GOODS_PLAN_ENTRY);
 		}
-		q += sizeof(GOODS_PLAN_ENTRY);
 	}
-	cnt = ai_ProductionGoodsCount;
-	q = (char*) ai_ThiefSellEntries;
-	for (i = 0; i < cnt; i++) {
-		obj = q;
-		for (j = i; j < cnt; j++) {
-			if ((float) ((AI_THIEF_SELL_ENTRY*) q)->planned_quantity * ((AI_THIEF_SELL_ENTRY*) q)->unit_margin <
-				(float) ((AI_THIEF_SELL_ENTRY*) obj)->planned_quantity * ((AI_THIEF_SELL_ENTRY*) obj)->unit_margin) {
-				tb = *(AI_THIEF_SELL_ENTRY*) q;
-				*(AI_THIEF_SELL_ENTRY*) q = *(AI_THIEF_SELL_ENTRY*) obj;
-				*(AI_THIEF_SELL_ENTRY*) obj = tb;
+	for (i = 0; i < ai_ProductionGoodsCount; i++) {
+		for (j = i; j < ai_ProductionGoodsCount; j++) {
+			if (ai_ThiefSellEntries[i].planned_quantity * ai_ThiefSellEntries[i].unit_margin <
+				ai_ThiefSellEntries[j].planned_quantity * ai_ThiefSellEntries[j].unit_margin) {
+				tb = ai_ThiefSellEntries[i];
+				ai_ThiefSellEntries[i] = ai_ThiefSellEntries[j];
+				ai_ThiefSellEntries[j] = tb;
 			}
-			obj += sizeof(AI_THIEF_SELL_ENTRY);
 		}
-		q += sizeof(AI_THIEF_SELL_ENTRY);
 	}
-	cnt = ai_ProductionGoodsCount;
-	for (i = 0; i < cnt; i++) {
+	for (i = 0; i < ai_ProductionGoodsCount; i++) {
 		ai_ThiefSellEntries[i].rank_index = i;
 	}
-	cnt = ai_ResourceRequestCount;
-	for (i = 0; i < cnt; i++) {
+	for (i = 0; i < ai_ResourceRequestCount; i++) {
 		ai_ResourceRequests[i].state_30 = i;
 	}
 	return;

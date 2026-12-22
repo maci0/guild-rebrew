@@ -65,6 +65,8 @@ char* strupr(char*);
 #if defined(REBREW_GOLD)
 #define ADDR_6A24EC 0x62379c
 #define ADDR_6A2519 0x6237c9
+int d2_DrawShapeFrame(int a, int b, int c, char* shape, unsigned char frame);
+int d2_BlitSurface(int x, int y, int w, int h, char* src, int sx, int sy, int dst, int flags);
 #elif defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x510c00: addresses read from its body (D18) */
 #define ADDR_6A24EC 0x64ca24
 #define ADDR_6A2519 0x64ca51
@@ -84,7 +86,9 @@ void d2_UpdateBuildingGroundplan(unsigned int inputFlags)
 	int y;
 	int id;
 	char key[4];
+#if !defined(REBREW_GOLD)
 	Rect47bf r;
+#endif
 	char name[128];
 	char path[128];
 	OBJECT_INSTANCE* v8;
@@ -129,6 +133,15 @@ void d2_UpdateBuildingGroundplan(unsigned int inputFlags)
 			v6 = d2_FindResourceByName("_STADTWAPPEN_BERLIN");
 		}
 		v7 = (int) d2_GetResourceData(v6);
+#if defined(REBREW_GOLD)
+		d2_DrawShapeFrame(
+			d2_ViewportWidth - 0x6e,
+			0x5b,
+			d2_ScreenSurface,
+			(char*) v7,
+			(unsigned char) (d2_ResourceOffset + 1)
+		);
+#else
 		d2_DrawSpriteFromSet(
 			d2_ViewportWidth - 0x6e,
 			0x5b,
@@ -136,9 +149,23 @@ void d2_UpdateBuildingGroundplan(unsigned int inputFlags)
 			(D2_SPRITE_SET*) v7,
 			d2_ResourceOffset + 1
 		);
+#endif
 	}
 	else {
 		if (tp_d2_GroundplanSurface) {
+#if defined(REBREW_GOLD)
+			d2_BlitSurface(
+				0,
+				0,
+				*(int*) (tp_d2_GroundplanSurface + 4),
+				*(int*) (tp_d2_GroundplanSurface + 8),
+				tp_d2_GroundplanSurface,
+				d2_ViewportWidth - 0x6e,
+				0x5b,
+				d2_ScreenSurface,
+				1
+			);
+#else
 			r.left = 0;
 			r.top = 0;
 			r.right = *(int*) (tp_d2_GroundplanSurface + 0x54);
@@ -151,6 +178,7 @@ void d2_UpdateBuildingGroundplan(unsigned int inputFlags)
 				*(int*) (tp_d2_GroundplanSurface + 0x20),
 				&r
 			);
+#endif
 		}
 		if (inputFlags & 0x2000) {
 			x = (io_ActiveCursorX - d2_ViewportWidth) + 0x72;
@@ -189,10 +217,9 @@ void d2_UpdateBuildingGroundplan(unsigned int inputFlags)
 						else {
 							for (v7 = 0; v7 < 0x40; v7++) {
 								if (bp->components[v7] != 0xffff) {
+									s = (char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[bp->components[v7] & 0x7fff].kind;
 									id = bp->components[v7] & 0x7fff;
-									if ((((OBJECT_PROTOTYPE*) lpObjektePROT)[id].kind == 2 ||
-										 ((OBJECT_PROTOTYPE*) lpObjektePROT)[id].kind == 6) &&
-										id != 0xfd) {
+									if ((*s == 2 || *s == 6) && id != 0xfd) {
 										if (v9 == v6) {
 											v8 = gm_QueryEntities(*(int*) (d2_VisitedBuilding + 0x5d), 1, 0, id);
 											break;
@@ -231,10 +258,9 @@ void d2_UpdateBuildingGroundplan(unsigned int inputFlags)
 						v9 = 0;
 						for (v7 = 0; v7 < 0x40; v7++) {
 							if (bp->components[v7] != 0xffff) {
+								s = (char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[bp->components[v7] & 0x7fff].kind;
 								id = bp->components[v7] & 0x7fff;
-								if ((((OBJECT_PROTOTYPE*) lpObjektePROT)[id].kind == 2 ||
-									 ((OBJECT_PROTOTYPE*) lpObjektePROT)[id].kind == 6) &&
-									id != 0xfd) {
+								if ((*s == 2 || *s == 6) && id != 0xfd) {
 									if (v9 == v6) {
 										v8 = gm_QueryEntities(*(int*) (d2_InteriorBuilding + 0x5d), 1, 0, id);
 										break;

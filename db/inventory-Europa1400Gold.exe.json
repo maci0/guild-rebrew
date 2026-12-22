@@ -36649,7 +36649,7 @@
   },
   {
     "va": 6011728,
-    "size": 1776,
+    "size": 1772,
     "name": "fcn.005bbb50",
     "extent_history": [
       {
@@ -36658,6 +36658,13 @@
         "reason": "Rizin full analysis finds a function entry on a code boundary inside this row; split the wrapped span into its owning routine and the hidden entries",
         "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
         "changed_at": "2026-10-23T18:41:27.397098+00:00"
+      },
+      {
+        "old_size": 1776,
+        "new_size": 1772,
+        "reason": "The local pipeline measured this function at 1772 bytes; the stored 1776-byte extent adds trailing padding (90909090).",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T20:31:30.308664+00:00"
       }
     ]
   },

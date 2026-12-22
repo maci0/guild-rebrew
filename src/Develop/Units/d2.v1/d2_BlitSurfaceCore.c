@@ -104,8 +104,10 @@ void d3_SetRenderMaterialState(int alpha, int flags, int color, int test, int cu
  * sequence (docs/handwritten-asm.md). */
 /* ADDRESS: GOLDTL 0x00476120 */
 /* ADDRESS: GOLDDETL 0x004684d0 */
-int d2_BlitSurfaceCore(int src_x, int src_y, int width, int height, BlitSurf* src, int dst_x, int dst_y, BlitSurf* dst)
+int d2_BlitSurfaceCore(int src_x, int src_y, int width, int height, void* srcArg, int dst_x, int dst_y, void* dstArg)
 {
+	BlitSurf* src = (BlitSurf*) srcArg;
+	BlitSurf* dst = (BlitSurf*) dstArg;
 	void* src_surface;
 	void* dst_surface;
 	int area[6];
@@ -146,10 +148,10 @@ int d2_BlitSurfaceCore(int src_x, int src_y, int width, int height, BlitSurf* sr
 	}
 
 	point[0] = dst_x;
-	area[1] = src_y;
 	point[1] = dst_y;
-	area[3] = src_y + height;
 	area[0] = src_x;
+	area[1] = src_y;
+	area[3] = src_y + height;
 	area[2] = src_x + width;
 	if (dst->texture != 0 && dst->surface == 0) {
 		if (dst->texture->vtbl->GetSurfaceLevel(dst->texture, 0, &dst_surface) != 0) {

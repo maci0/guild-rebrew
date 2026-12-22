@@ -59,16 +59,7 @@ int main_RunFrameLoop(void*, int);
 
 #ifdef REBREW_GOLD
 void d2_AssignElementFont(int id, int value);
-int d2_AddWindowValueGauge(
-	int x,
-	int y,
-	int barLength,
-	int value,
-	int maxValue,
-	int resourceId,
-	int flags,
-	int windowId
-);
+int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int windowId);
 #define d2_SetElementFont d2_AssignElementFont
 #else
 void d2_SetElementFont(int, int);
@@ -78,6 +69,13 @@ void d2_CenterDialogWindows(int);
 void d2_InitWindowBounds(int);
 #endif
 
+#ifdef REBREW_GOLD
+#define MAIN_WINDOW_WIDTH (*window_width)
+#else
+#define MAIN_WINDOW_WIDTH (((D2_WIN*) d2_Windows)[ids[1]].width)
+#endif
+
+/* ADDRESS: GOLD 0x0057d250 */
 /* ADDRESS: GOLDTL 0x00585910 */
 /* ADDRESS: GOLDDETL 0x0056b5d0 */
 /* ADDRESS: GOLDDE 0x0057cf90 */
@@ -102,6 +100,7 @@ void d2_RunAlchemistryWorkshopDialog(char* e)
 	int control_offset;
 #ifdef REBREW_GOLD
 	int ids[9];
+	short* window_width;
 	int* gauge_id = &progress.gauge_id;
 #else
 	int ids[10];
@@ -160,8 +159,15 @@ void d2_RunAlchemistryWorkshopDialog(char* e)
 	d2_SetElementValue(ids[2], 0, 0x64, (int) (*(float*) (workshop + 1) * 100.0f));
 	io_FormatTextBuffer(label, str_s_s, workshop_owner + 0x30, workshop_owner + 0x40);
 	text_id = d2_ShowTxt(0, 0, label, ids[1]);
-	((D2_CONTROL_TL*) d2_Controls)[text_id].width = ((D2_WIN*) d2_Windows)[ids[1]].width;
+#ifdef REBREW_GOLD
+	window_width = &((D2_WIN*) d2_Windows)[ids[1]].width;
+	control_offset = text_id * sizeof(D2_CONTROL_TL);
+	((D2_CONTROL_TL*) ((char*) d2_Controls + control_offset))->width = MAIN_WINDOW_WIDTH;
+	((D2_CONTROL_TL*) ((char*) d2_Controls + control_offset))->value_06c = 1;
+#else
+	((D2_CONTROL_TL*) d2_Controls)[text_id].width = MAIN_WINDOW_WIDTH;
 	((D2_CONTROL_TL*) d2_Controls)[text_id].value_06c = 1;
+#endif
 	d2_SetElementFont(text_id, 0x53);
 	io_FormatTextBuffer(label, (char*) 0x403f, *(unsigned short*) (workshop_owner + 0xa));
 	text_id = d2_ShowTxt(0x12c, 0x64, label, ids[1]);
@@ -181,28 +187,28 @@ void d2_RunAlchemistryWorkshopDialog(char* e)
 #endif
 	io_FormatTextBuffer(label, "%s", txt_TextEntries[0x4172]);
 	ids[4] = d2_AddWindowTextButton(0x14a, 0xbe, 0xc5, txt_TextEntries[0x42f9], ids[1]);
-	d2_SetElementWidth(ids[4], ((D2_WIN*) d2_Windows)[ids[1]].width / 3 - 0x14);
+	d2_SetElementWidth(ids[4], MAIN_WINDOW_WIDTH / 3 - 0x14);
 	d2_SetElementFont(ids[4], 0x54);
 	io_FormatTextBuffer(label, "%s", txt_TextEntries[0x4172]);
 	ids[5] = d2_AddWindowTextButton(10, 0x64, 0xc5, label, ids[1]);
-	d2_SetElementWidth(ids[5], ((D2_WIN*) d2_Windows)[ids[1]].width / 3 - 0x14);
+	d2_SetElementWidth(ids[5], MAIN_WINDOW_WIDTH / 3 - 0x14);
 	d2_SetElementFont(ids[5], 0x54);
-	d2_DrawSegmentedBar(((D2_WIN*) d2_Windows)[ids[1]].width / 3 + 0xa, 0x68, *((unsigned char*) workshop + 8), 0x4df);
+	d2_DrawSegmentedBar(MAIN_WINDOW_WIDTH / 3 + 0xa, 0x68, *((unsigned char*) workshop + 8), 0x4df);
 	io_FormatTextBuffer(label, "%s", txt_TextEntries[0x4173]);
 	ids[6] = d2_AddWindowTextButton(10, 0x82, 0xc5, label, ids[1]);
-	d2_SetElementWidth(ids[6], ((D2_WIN*) d2_Windows)[ids[1]].width / 3 - 0x14);
+	d2_SetElementWidth(ids[6], MAIN_WINDOW_WIDTH / 3 - 0x14);
 	d2_SetElementFont(ids[6], 0x54);
-	d2_DrawSegmentedBar(((D2_WIN*) d2_Windows)[ids[1]].width / 3 + 0xa, 0x86, *((unsigned char*) workshop + 9), 0x4df);
+	d2_DrawSegmentedBar(MAIN_WINDOW_WIDTH / 3 + 0xa, 0x86, *((unsigned char*) workshop + 9), 0x4df);
 	io_FormatTextBuffer(label, "%s", txt_TextEntries[0x4174]);
 	ids[7] = d2_AddWindowTextButton(10, 0xa0, 0xc5, label, ids[1]);
-	d2_SetElementWidth(ids[7], ((D2_WIN*) d2_Windows)[ids[1]].width / 3 - 0x14);
+	d2_SetElementWidth(ids[7], MAIN_WINDOW_WIDTH / 3 - 0x14);
 	d2_SetElementFont(ids[7], 0x54);
-	d2_DrawSegmentedBar(((D2_WIN*) d2_Windows)[ids[1]].width / 3 + 0xa, 0xa4, *((unsigned char*) workshop + 10), 0x4df);
+	d2_DrawSegmentedBar(MAIN_WINDOW_WIDTH / 3 + 0xa, 0xa4, *((unsigned char*) workshop + 10), 0x4df);
 	io_FormatTextBuffer(label, "%s", txt_TextEntries[0x4175]);
 	ids[8] = d2_AddWindowTextButton(10, 0xbe, 0xc5, label, ids[1]);
-	d2_SetElementWidth(ids[8], ((D2_WIN*) d2_Windows)[ids[1]].width / 3 - 0x14);
+	d2_SetElementWidth(ids[8], MAIN_WINDOW_WIDTH / 3 - 0x14);
 	d2_SetElementFont(ids[8], 0x54);
-	d2_DrawSegmentedBar(((D2_WIN*) d2_Windows)[ids[1]].width / 3 + 0xa, 0xc2, *((unsigned char*) workshop + 11), 0x4df);
+	d2_DrawSegmentedBar(MAIN_WINDOW_WIDTH / 3 + 0xa, 0xc2, *((unsigned char*) workshop + 11), 0x4df);
 	d2_SetForm(ids[0], 3);
 	ids[3] = d2_GetWindowListItem(ids[0], 3, io_AppendText((char*) (0x4049)));
 	do {
@@ -273,12 +279,12 @@ void d2_RunAlchemistryWorkshopDialog(char* e)
 			io_FormatTextBuffer(label, str_s_s, workshop_owner + 0x30, workshop_owner + 0x40);
 #if defined(REBREW_GOLD)
 			text_id = d2_ShowTxt(0, 0, label, ids[1]);
-			((D2_CONTROL_TL*) d2_Controls)[text_id].width = ((D2_WIN*) d2_Windows)[ids[1]].width;
+			((D2_CONTROL_TL*) d2_Controls)[text_id].width = MAIN_WINDOW_WIDTH;
 			((D2_CONTROL_TL*) d2_Controls)[text_id].value_06c = 1;
 			d2_SetElementFont(text_id, 0x53);
 #else
 			ids[9] = d2_ShowTxt(0, 0, label, ids[1]);
-			((D2_CONTROL_TL*) d2_Controls)[ids[9]].width = ((D2_WIN*) d2_Windows)[ids[1]].width;
+			((D2_CONTROL_TL*) d2_Controls)[ids[9]].width = MAIN_WINDOW_WIDTH;
 			((D2_CONTROL_TL*) d2_Controls)[ids[9]].value_06c = 1;
 			d2_SetElementFont(ids[9], 0x53);
 #endif
@@ -294,44 +300,44 @@ void d2_RunAlchemistryWorkshopDialog(char* e)
 			((D2_CONTROL_TL*) d2_Controls)[text_id].width = 0xc8;
 			io_FormatTextBuffer(label, "%s", txt_TextEntries[0x4172]);
 			ids[4] = d2_AddWindowTextButton(0x14a, 0xbe, 0xc5, txt_TextEntries[0x42f9], ids[1]);
-			d2_SetElementWidth(ids[4], ((D2_WIN*) d2_Windows)[ids[1]].width / 3 - 0x14);
+			d2_SetElementWidth(ids[4], MAIN_WINDOW_WIDTH / 3 - 0x14);
 			d2_SetElementFont(ids[4], 0x54);
 			io_FormatTextBuffer(label, "%s", txt_TextEntries[0x4172]);
 			ids[5] = d2_AddWindowTextButton(10, 0x64, 0xc5, label, ids[1]);
-			d2_SetElementWidth(ids[5], ((D2_WIN*) d2_Windows)[ids[1]].width / 3 - 0x14);
+			d2_SetElementWidth(ids[5], MAIN_WINDOW_WIDTH / 3 - 0x14);
 			d2_SetElementFont(ids[5], 0x54);
 			d2_DrawSegmentedBar(
-				((D2_WIN*) d2_Windows)[ids[1]].width / 3 + 0xa,
+				MAIN_WINDOW_WIDTH / 3 + 0xa,
 				0x68,
 				*((unsigned char*) workshop + 8),
 				0x4df
 			);
 			io_FormatTextBuffer(label, "%s", txt_TextEntries[0x4173]);
 			ids[6] = d2_AddWindowTextButton(10, 0x82, 0xc5, label, ids[1]);
-			d2_SetElementWidth(ids[6], ((D2_WIN*) d2_Windows)[ids[1]].width / 3 - 0x14);
+			d2_SetElementWidth(ids[6], MAIN_WINDOW_WIDTH / 3 - 0x14);
 			d2_SetElementFont(ids[6], 0x54);
 			d2_DrawSegmentedBar(
-				((D2_WIN*) d2_Windows)[ids[1]].width / 3 + 0xa,
+				MAIN_WINDOW_WIDTH / 3 + 0xa,
 				0x86,
 				*((unsigned char*) workshop + 9),
 				0x4df
 			);
 			io_FormatTextBuffer(label, "%s", txt_TextEntries[0x4174]);
 			ids[7] = d2_AddWindowTextButton(10, 0xa0, 0xc5, label, ids[1]);
-			d2_SetElementWidth(ids[7], ((D2_WIN*) d2_Windows)[ids[1]].width / 3 - 0x14);
+			d2_SetElementWidth(ids[7], MAIN_WINDOW_WIDTH / 3 - 0x14);
 			d2_SetElementFont(ids[7], 0x54);
 			d2_DrawSegmentedBar(
-				((D2_WIN*) d2_Windows)[ids[1]].width / 3 + 0xa,
+				MAIN_WINDOW_WIDTH / 3 + 0xa,
 				0xa4,
 				*((unsigned char*) workshop + 10),
 				0x4df
 			);
 			io_FormatTextBuffer(label, "%s", txt_TextEntries[0x4175]);
 			ids[8] = d2_AddWindowTextButton(10, 0xbe, 0xc5, label, ids[1]);
-			d2_SetElementWidth(ids[8], ((D2_WIN*) d2_Windows)[ids[1]].width / 3 - 0x14);
+			d2_SetElementWidth(ids[8], MAIN_WINDOW_WIDTH / 3 - 0x14);
 			d2_SetElementFont(ids[8], 0x54);
 			d2_DrawSegmentedBar(
-				((D2_WIN*) d2_Windows)[ids[1]].width / 3 + 0xa,
+				MAIN_WINDOW_WIDTH / 3 + 0xa,
 				0xc2,
 				*((unsigned char*) workshop + 11),
 				0x4df

@@ -13,14 +13,15 @@ unsigned short* gm_FindEntityActiveItem(char*);
 void cm_BeginPacketFieldDelta(char*, int);
 void cm_AppendPacketFieldValue(int, int, int, int*);
 void cm_RequestChangeAttribute(void);
-
 /* ADDRESS: GOLDTL 0x004d4d80 */
 /* ADDRESS: GOLDDETL 0x004c1cd0 */
 /* ADDRESS: GOLDDE 0x004d3980 */
 /* ADDRESS: GOLD 0x004d3980 */
 void cut_FinishBombThrow(char* a0)
 {
-#if defined(REBREW_GOLDDETL)
+#if defined(REBREW_GOLD)
+#define CUT_BOMB_SAMPLE_NAME "ZuendschnurBrennt_l_01"
+#elif defined(REBREW_GOLDDETL)
 #define CUT_BOMB_SAMPLE_NAME 0x63649c
 #else
 #define CUT_BOMB_SAMPLE_NAME 0x68be64

@@ -24,7 +24,8 @@ extern unsigned short gm_BuildingSlotLimits[];
 #define g_696180 (*(unsigned short*) ((char*) gm_BuildingSlotLimits + 0x8))
 #define g_99ef90 ((float*) ((char*) gm_CrimeGrid + 0x10))
 #define g_99ef94 ((float*) ((char*) gm_CrimeGrid + 0x14))
-#define flt_1_0 1.0f
+extern float flt_1;
+#define flt_1_0 flt_1
 #else
 extern int g_7f4e0c[];                         /* record array base + 0x16c, stride 0x21c */
 extern unsigned short gm_BuildingSlotLimits[]; /* per-kind counters, 4 words each */
@@ -48,6 +49,7 @@ double gm_CalcLaw00And01Factor(int*);
 void gm_CollectOccupancyStats(float* out)
 {
 	char* rec;
+	int slot;
 	char* ent;
 	char* pos;
 	unsigned char type;
@@ -84,17 +86,16 @@ void gm_CollectOccupancyStats(float* out)
 	cell = 0.0f;
 	accum = 0.0f;
 	gm_RebuildCrimeGrid();
-	for (n = 0; n < 0x300; n++) {
-		rec = gm_EntitySlotTable + n * 0x21c;
-		if (*(unsigned short*) rec != 0xffff &&
-			(*(unsigned char*) (rec + 2) == 0 || *(unsigned char*) (rec + 2) == 1)) {
-			ent = *(char**) (rec + 0x16c);
+	for (slot = (int) (gm_EntitySlotTable + 0x16c); slot < (int) (gm_EntitySlotTable + 0x16c + 0x65400);
+		 slot += 0x21c) {
+		if (*(unsigned short*) (slot - 0x16c) != 0xffff &&
+			((type = *(unsigned char*) (slot - 0x16a)) == 0 || type == 1)) {
 			total++;
-			if (ent != 0) {
-				type = *(unsigned char*) ent;
+			if (*(char**) slot != 0) {
+				type = **(unsigned char**) slot;
 				proto = (BUILDING_PROTOTYPE*) lpGebaeudePROT;
 				proto += type;
-				pos = *(char**) (ent + 0x61);
+				pos = *(char**) (*(char**) slot + 0x61);
 				slot0_count++;
 				if (pos != 0) {
 					int x;
@@ -109,7 +110,7 @@ void gm_CollectOccupancyStats(float* out)
 					}
 				}
 			}
-			ent = *(char**) (rec + 0x170);
+			ent = *(char**) (slot + 4);
 			if (ent != 0) {
 				type = *(unsigned char*) ent;
 				proto = (BUILDING_PROTOTYPE*) lpGebaeudePROT;
@@ -160,20 +161,27 @@ void gm_CollectOccupancyStats(float* out)
 		weight_a = limit;
 	}
 	f = total;
+	out[5] =
+		((((double) sum_a / (double) sum_b) * ((double) sum_d / (double) slot0_e) + 0.5) * (f / weight_a) *
+		 (double) sum_c);
 	oi[7] = weight_b;
 	oi[4] = total;
 	oi[8] = weight_a;
-	out[5] =
-		((((double) sum_a / (double) sum_b) * ((double) sum_d / (double) slot0_e) + dbl_0_5) * (f / weight_a) *
-		 (double) sum_c);
 	out[0] = gm_GetJusticeRating();
-	out[3] = flt_1_0 - (float) slot1_count / f;
-	out[1] = flt_1_0 - (float) slot0_count / f;
+	{
+		float share1;
+		float share0;
+
+		share1 = (double) slot1_count / f;
+		out[3] = 1.0f - share1;
+		share0 = (double) slot0_count / f;
+		out[1] = 1.0f - share0;
+	}
 	scale = flt_1_0 / (f + f);
 	rec = (char*) ((char*) gm_CrimeGrid + 0x10);
 	do {
 		for (n = 8; n != 0; n--) {
-			if (!(cell >= *(float*) (rec - 4))) {
+			if (!(*(float*) (rec - 4) < (double) cell)) {
 				cell = *(float*) (rec - 4);
 			}
 			f = *(float*) rec > flt_1_0 ? *(float*) rec : flt_1_0;
@@ -184,14 +192,15 @@ void gm_CollectOccupancyStats(float* out)
 		}
 	} while ((int) rec < ADDR_99F590);
 	lit = gm_CalcWeightedLawFactor(buf_a);
-	out[2] = ((1.0 - (gm_CalcLaw00And01Factor(buf_a) * dbl_0_3 + lit * flt_0_7)) * (double) accum);
-	cell = flt_1_0 - out[1];
-	accum = flt_1_0 - out[2];
-	f = out[0];
-	scale = flt_1_0 - out[3];
-	lit = scale * cell * f * accum;
-	lit = lit + lit;
-	out[9] = (((accum + f + cell + scale) * flt_0_25) + lit) * flt_one_third;
+	out[2] = ((1.0 - (gm_CalcLaw00And01Factor(buf_a) * dbl_0_3 + lit * 0.7f)) * (double) accum);
+	{
+		float d = flt_1_0 - out[3];
+		float c = flt_1_0 - out[1];
+		float b = out[0];
+		float a = flt_1_0 - out[2];
+
+		out[9] = ((a + b + c + d) * flt_0_25 + a * b * c * d * 2.0f) * flt_one_third;
+	}
 }
 #if !defined(REBREW_GOLD)
 unsigned short gm_BuildingSlotLimits[1] = {0};

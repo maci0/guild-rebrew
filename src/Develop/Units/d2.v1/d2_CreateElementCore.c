@@ -34,10 +34,10 @@ int d2_CreateElementCore(unsigned int x, int y, int resourceId)
 		return -1;
 	}
 	d2_ResolveResourceEntry(resourceId, &resolvedResourceData, &resourceKindIndex);
-	*(int*) &slot->data = resolvedResourceData;
-	kind = resourceKindIndex;
-	*&slot->value_008 = kind;
-	*&slot->kind = *(int*) (*(int*) &d2_FileObjTable + 0x3c + kind * 0x54);
+	tp = (char*) resolvedResourceData;
+	slot->value_008 = resourceKindIndex;
+	slot->data = tp;
+	*&slot->kind = *(int*) (d2_FileObjTable + slot->value_008 * 0x54 + 0x3c);
 	*&slot->x = x;
 	*&slot->y = y;
 	*&slot->clip_left = d2_ClipLeft;
@@ -46,7 +46,7 @@ int d2_CreateElementCore(unsigned int x, int y, int resourceId)
 	*&slot->clip_bottom = d2_ClipBottom;
 	*&slot->mode = 2;
 	*&slot->font = d2_DefaultFont;
-	d2_AddRefcount(kind);
+	d2_AddRefcount(slot->value_008);
 	kind = *&slot->kind;
 	if (kind == 8) {
 		*&slot->value_05c = 1;

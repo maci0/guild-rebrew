@@ -40,23 +40,23 @@ void he_RunAngriff(char* ent)
 #if defined(REBREW_GOLD)
 #define ANGRIFF_VA_6A6AAC 0x627a5c
 #define ANGRIFF_VA_7F4CA0 0x770b80
-#define ANGRIFF_VA_7F4CA2 ((int) gm_EntitySlotTable + 0x2)
+#define ANGRIFF_VA_7F4CA2 0x770b82
 #define ANGRIFF_VA_7F4E0C 0x770cec
 #define gm_GameTime ((*(pos14_7f4c00*) &gm_CurrentYear))
 #elif defined(REBREW_GOLDDETL)
 #define ANGRIFF_VA_6A6AAC 0x650d1c
 #define ANGRIFF_VA_7F4CA0 0x79cd40
-#define ANGRIFF_VA_7F4CA2 ((int) gm_EntitySlotTable + 0x2)
+#define ANGRIFF_VA_7F4CA2 0x79cd42
 #define ANGRIFF_VA_7F4E0C 0x79ceac
 #else
 #define ANGRIFF_VA_6A6AAC 0x6a6aac
 #define ANGRIFF_VA_7F4CA0 0x7f4ca0
-#define ANGRIFF_VA_7F4CA2 ((int) gm_EntitySlotTable + 0x2)
+#define ANGRIFF_VA_7F4CA2 0x7f4ca2
 #define ANGRIFF_VA_7F4E0C 0x7f4e0c
 #endif
-	float value;
+	int entry;
 	int count;
-	int* ids;
+	float value;
 	float prob;
 	int slot;
 	int rnd;
@@ -65,30 +65,34 @@ void he_RunAngriff(char* ent)
 	char* target;
 	int i;
 	int j;
+	char* owner;
+	char* house;
 	unsigned char msg[0x114];
 	char text[0x800];
-	count = 0;
+	entry = 0;
 	value = 1.0f;
-	i = count;
 	switch (((HE_ACTION_RECORD*) ent)->action_state) {
 	case 0:
 		e2 = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) ent)->f_ac.s32);
 		target = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) ent)->f_b0);
-		if (e2 != (char*) i && target != (char*) i) {
-			ids = (int*) (ent + 0x8c);
-			count = 8;
+		if (e2 != 0 && target != 0) {
+			int* p;
+			int k;
+			char* u;
+
+			p = (int*) (ent + 0x8c);
+			k = 8;
 			do {
-				j = *ids;
-				if (j != -1) {
-					slot = (int) gm_LookupEntityRecordById(j);
-					cm_SendCancelCharacterActions(*ids);
-					ch_StartMovement(*ids, *(int*) (e2 + 1), -1, 0, 0, (char*) ANGRIFF_VA_6A6AAC);
+				if (*p != -1) {
+					u = gm_LookupEntityRecordById(*p);
+					cm_SendCancelCharacterActions(*p);
+					ch_StartMovement(*p, *(int*) (e2 + 1), -1, 0, 0, (char*) ANGRIFF_VA_6A6AAC);
 					((int (*)(int a, int b, int c, int d))
-						 he_AssignActionSlot)((int) e2, 0, *(unsigned short*) slot, (int) ent);
+						 he_AssignActionSlot)((int) e2, 0, *(unsigned short*) u, (int) ent);
 				}
-				ids++;
-				count--;
-			} while (count != 0);
+				p++;
+				k--;
+			} while (k != 0);
 			*(pos14_7f4c00*) (ent + 0x52) = gm_GameTime;
 
 			gm_AddTime(ent + 0x52, 0, 10, 0);
@@ -98,7 +102,7 @@ void he_RunAngriff(char* ent)
 		he_FreeAction(ent);
 		return;
 	case 1:
-		for (i = count; i < 8; i++) {
+		for (i = 0; i < 8; i++) {
 			j = *(int*) (ent + 0x8c + i * 4);
 			if (j != -1) {
 				target = gm_LookupEntityRecordById(j);
@@ -121,25 +125,18 @@ void he_RunAngriff(char* ent)
 			((HE_ACTION_RECORD*) ent)->action_state = -1;
 			return;
 		}
-		j = (ANGRIFF_VA_7F4CA0 + *(unsigned short*) (e2 + 0x27) * 0x21c);
-		i = (ANGRIFF_VA_7F4CA0 + (unsigned short) ((HE_ACTION_RECORD*) ent)->house * 0x21c);
+		owner = gm_EntitySlotTable + *(unsigned short*) (e2 + 0x27) * 0x21c;
+		house = gm_EntitySlotTable + (unsigned short) ((HE_ACTION_RECORD*) ent)->house * 0x21c;
 		slot = gm_GetBuildingTechEffect(e2, 5, 1);
 		prob = ((double) slot * 0.01 + 1.0);
 		target = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) ent)->f_b0);
-		target = gm_QueryEntities(*(int*) (target + 0x5d), 1, 0, 0xca);
-		count = (int) target;
-		if (target != 0) {
-			for (;;) {
-				if (*(int*) (target + 0x2a) == *(int*) (e2 + 1)) {
-					value = (float) ((double) (unsigned char) ((char*) count)[0x37] + 100.0) * 0.01;
-					break;
-				}
-				target = gm_NextEntityQueryMatch();
-				count = (int) target;
-				if (count == 0) {
-					break;
-				}
+		count = (int) gm_QueryEntities(*(int*) (target + 0x5d), 1, 0, 0xca);
+		while (count != 0) {
+			if (*(int*) ((char*) count + 0x2a) == *(int*) (e2 + 1)) {
+				value = (float) ((double) (unsigned char) ((char*) count)[0x37] + 100.0) * 0.01;
+				break;
 			}
+			count = (int) gm_NextEntityQueryMatch();
 		}
 		if (gm_AllEntitiesControllable != 0) {
 			value = 10.0f;
@@ -151,16 +148,16 @@ void he_RunAngriff(char* ent)
 			msg[0x26] = 0xa2;
 			*(int*) (msg + 0x14) = *(int*) (e2 + 1);
 			msg[0x30] = 2;
-			msg[0x7c] = 2;
-			*(int*) (msg + 0x34) = *(int*) ((char*) i + 4);
 			*(int*) (msg + 0xc) = *(int*) (gm_EntityIdField + gm_LocalPlayerSlot * 0x21c);
-			*(int*) (msg + 0x38) = *(int*) ((char*) j + 4);
+			*(int*) (msg + 0x34) = *(int*) (house + 4);
+			*(int*) (msg + 0x38) = *(int*) (owner + 4);
+			msg[0x7c] = 2;
 			for (i = 0; i < 0x10; i++) {
 				*(int*) (msg + 0xc0 + i * 4) = -1;
 				*(int*) (msg + 0x80 + i * 4) = -1;
 			}
 			n = 0;
-			for (i = ANGRIFF_VA_7F4E0C; i < ANGRIFF_VA_7F4E0C + 0x60000; i += 0x21c) {
+			for (i = ANGRIFF_VA_7F4E0C; i < ANGRIFF_VA_7F4E0C + 0x65400; i += 0x21c) {
 				if (n >= 6) {
 					break;
 				}
@@ -169,9 +166,7 @@ void he_RunAngriff(char* ent)
 					n++;
 				}
 			}
-			*(int*) (msg + 0x100) = -1;
-			*(int*) (msg + 0x104) = -1;
-			*(int*) (msg + 0x108) = -1;
+			memset(msg + 0x100, 0xff, 12);
 			e2 = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) ent)->f_b0);
 			*(int*) (msg + 0x10c) = *(int*) (e2 + 1);
 			slot = 0;
@@ -283,54 +278,59 @@ void he_RunAngriff(char* ent)
 		((HE_ACTION_RECORD*) ent)->f_b8 = *(int*) target;
 		*(pos14_7f4c00*) (ent + 0x52) = gm_GameTime;
 
-		gm_AddTime(ent + 0x52, count, 1, count);
+		gm_AddTime(ent + 0x52, 0, 1, 0);
 		((HE_ACTION_RECORD*) ent)->action_state = 4;
 		return;
 	case 4:
 		if (cut_FindCutsceneById(((HE_ACTION_RECORD*) ent)->f_b8) != 0) {
 			*(pos14_7f4c00*) (ent + 0x52) = gm_GameTime;
 
-			gm_AddTime(ent + 0x52, count, 5, count);
+			gm_AddTime(ent + 0x52, 0, 5, 0);
 			return;
 		}
 		*(pos14_7f4c00*) (ent + 0x52) = gm_GameTime;
 
-		gm_AddTime(ent + 0x52, count, count, 1);
+		gm_AddTime(ent + 0x52, 0, 0, 1);
 		((HE_ACTION_RECORD*) ent)->action_state = 5;
 		return;
 	case -2:
 	case -1:
-	case 5:
-		e2 = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) ent)->f_b0);
-		if (e2 != 0) {
-			count = (int) gm_SetupEntityQuery(e2);
+	case 5: {
+		char* own;
+		int* p;
+		int k;
+		char* u;
+
+		own = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) ent)->f_b0);
+		if (own != 0) {
+			entry = (int) gm_SetupEntityQuery(own);
 		}
-		ids = (int*) (ent + 0x8c);
-		i = 8;
+		p = (int*) (ent + 0x8c);
+		k = 8;
 		do {
-			j = *ids;
-			if (j != -1) {
-				target = gm_LookupEntityRecordById(j);
-				if (target != 0) {
-					cm_SendCancelCharacterActions(*(int*) (target + 4));
-					if (e2 != 0) {
+			if (*p != -1) {
+				u = gm_LookupEntityRecordById(*p);
+				if (u != 0) {
+					cm_SendCancelCharacterActions(*(int*) (u + 4));
+					if (own != 0) {
 						ch_StartMovement(
-							*(int*) (target + 4),
-							*(int*) (e2 + 1),
-							*(int*) ((char*) count + 2),
+							*(int*) (u + 4),
+							*(int*) (own + 1),
+							*(int*) ((char*) entry + 2),
 							0,
 							0,
 							(char*) ANGRIFF_VA_6A6AAC
 						);
 					}
-					((int (*)(int a, int b, int c, int d)) he_AssignActionSlot)(0, 0, *(unsigned short*) target, 0);
+					((int (*)(int a, int b, int c, int d)) he_AssignActionSlot)(0, 0, *(unsigned short*) u, 0);
 				}
 			}
-			ids++;
-			i--;
-		} while (i != 0);
+			p++;
+			k--;
+		} while (k != 0);
 		he_FreeAction(ent);
 		return;
+	}
 	}
 	(void) prob;
 	(void) rnd;

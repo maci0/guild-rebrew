@@ -1,69 +1,83 @@
-#include "Develop/DieGildeAddOn/game/game_data.h"
-
 #include <string.h>
 
-/* Operator spellings, 5-byte slots at GOLD 0x1460705. */
-extern char evt_OperatorText[][5];
-/* Keyword and directive spellings, 16-byte slots at GOLD 0x1460260. */
-extern char evt_KeywordText[][16];
-void* m_alloc(int size, const char* tag);
+/* Keyword and directive spellings, 16-byte slots at 0x1460260;
+   the operator spellings follow in 5-byte slots at 0x1460705. */
+extern char g_1460260[];
+extern char g_1460270[];
+extern char g_1460280[];
+extern char g_1460290[];
+extern char g_14602a0[];
+extern char g_14602b0[];
+extern char g_14602c0[];
+extern char g_14602d0[];
+extern char g_14602e0[];
 
+extern void* g_6332bc;
+extern void* g_6332c0;
+extern void* g_6332c4;
+extern void* g_14607b0;
+extern char* g_6332b4;
+extern int g_14607a0[3];
+
+void* m_alloc(int size, const char* tag);
 /* ADDRESS: GOLD 0x0042b050 */
 /* ADDRESS: GOLDDE 0x0042b050 */
 int evt_InitScriptEngine(void)
 {
+	unsigned long* p;
 	int i;
+	int n;
 
-	evt_CommandEntryTable = m_alloc(0x4c00, "evt:command_entry");
-	evt_CommandLineArgs = m_alloc(0x20, "evt:commandLine");
-	evt_ConsoleBuffer = m_alloc(0x400, "evt:console");
-	evt_ScriptErrorLog = m_alloc(0x1080, "evt:errorline");
-	evt_ScriptSlots = m_alloc(0x64c00, "evt:script");
-	memset(evt_ScriptSlots, 0, 0x64c00);
-	for (i = 0; i < 128; i++) {
-		*(int*) (evt_ScriptSlots + i * 0xc98 + 0x100) = -1;
+	g_6332bc = m_alloc(0x4c00, "evt:command_entry");
+	g_6332c0 = m_alloc(0x20, "evt:commandLine");
+	g_6332c4 = m_alloc(0x400, "evt:console");
+	g_14607b0 = m_alloc(0x1080, "evt:errorline");
+	*(void**) &g_6332b4 = m_alloc(0x64c00, "evt:script");
+	p = *(unsigned long**) &g_6332b4;
+	memset(p, 0, 0x19300 * 4);
+	n = 0xffffffff;
+	for (i = 0; i < 0x80; i++) {
+		*(int*) (g_6332b4 + i * 0xc98 + 0x100) = n;
 	}
-	*(int*) evt_CommandEntryTable = 0;
-	strcpy(evt_OperatorText[2], "++");
-	strcpy(evt_OperatorText[25], " ");
-	strcpy(evt_OperatorText[28], ".");
-	strcpy(evt_OperatorText[4], "--");
-	strcpy(evt_OperatorText[5], "-");
-	strcpy(evt_OperatorText[3], "+");
-	strcpy(evt_OperatorText[1], "=");
-	strcpy(evt_OperatorText[0], "==");
-	strcpy(evt_OperatorText[7], "{");
-	strcpy(evt_OperatorText[8], "}");
-	strcpy(evt_OperatorText[26], "[");
-	strcpy(evt_OperatorText[27], "]");
-	strcpy(evt_OperatorText[11], "(");
-	strcpy(evt_OperatorText[6], "!=");
-	strcpy(evt_OperatorText[12], ")");
-	strcpy(evt_OperatorText[13], "\"");
-	strcpy(evt_OperatorText[9], ";");
-	strcpy(evt_OperatorText[10], ",");
-	strcpy(evt_OperatorText[14], "//");
-	strcpy(evt_OperatorText[16], "<");
-	strcpy(evt_OperatorText[23], "|");
-	strcpy(evt_OperatorText[24], "&");
-	strcpy(evt_OperatorText[21], "||");
-	strcpy(evt_OperatorText[22], "&&");
-	strcpy(evt_OperatorText[15], "<=");
-	strcpy(evt_OperatorText[18], ">");
-	strcpy(evt_OperatorText[17], ">=");
-	strcpy(evt_OperatorText[19], "/");
-	strcpy(evt_OperatorText[20], "*");
-	strcpy(evt_KeywordText[1], "while");
-	strcpy(evt_KeywordText[0], "do");
-	strcpy(evt_KeywordText[2], "if");
-	strcpy(evt_KeywordText[3], "return");
-	strcpy(evt_KeywordText[4], "else");
-	strcpy(evt_KeywordText[5], "#include");
-	strcpy(evt_KeywordText[6], "#singlestep");
-	strcpy(evt_KeywordText[7], "#normalstep");
-	strcpy(evt_KeywordText[8], "#multistep");
-	evt_GlobalVariables = 0;
-	evt_GlobalVariableCount = 0;
-	evt_GlobalVariableCapacity = 0;
+	*(unsigned long*) g_6332bc = 0;
+	strcpy(g_1460270 + 0x490 + 26 * 5, " ");
+	strcpy(g_1460270 + 0x490 + 29 * 5, ".");
+	strcpy(g_1460270 + 0x490 + 6 * 5, "-");
+	strcpy(g_1460270 + 0x490 + 4 * 5, "+");
+	strcpy(g_1460270 + 0x490 + 5 * 5, "--");
+	strcpy(g_1460270 + 0x490 + 3 * 5, "++");
+	strcpy(g_1460270 + 0x490 + 2 * 5, "=");
+	strcpy(g_1460270 + 0x490 + 1 * 5, "==");
+	strcpy(g_1460270 + 0x490 + 7 * 5, "!=");
+	strcpy(g_1460270 + 0x490 + 8 * 5, "{");
+	strcpy(g_1460270 + 0x490 + 9 * 5, "}");
+	strcpy(g_1460270 + 0x490 + 27 * 5, "[");
+	strcpy(g_1460270 + 0x490 + 28 * 5, "]");
+	strcpy(g_1460270 + 0x490 + 12 * 5, "(");
+	strcpy(g_1460270 + 0x490 + 13 * 5, ")");
+	strcpy(g_1460270 + 0x490 + 14 * 5, "\"");
+	strcpy(g_1460270 + 0x490 + 10 * 5, ";");
+	strcpy(g_1460270 + 0x490 + 11 * 5, ",");
+	strcpy(g_1460270 + 0x490 + 15 * 5, "//");
+	strcpy(g_1460270 + 0x490 + 17 * 5, "<");
+	strcpy(g_1460270 + 0x490 + 24 * 5, "|");
+	strcpy(g_1460270 + 0x490 + 25 * 5, "&");
+	strcpy(g_1460270 + 0x490 + 22 * 5, "||");
+	strcpy(g_1460270 + 0x490 + 23 * 5, "&&");
+	strcpy(g_1460270 + 0x490 + 16 * 5, "<=");
+	strcpy(g_1460270 + 0x490 + 19 * 5, ">");
+	strcpy(g_1460270 + 0x490 + 18 * 5, ">=");
+	strcpy(g_1460270 + 0x490 + 20 * 5, "/");
+	strcpy(g_1460270 + 0x490 + 21 * 5, "*");
+	strcpy(g_1460270, "while");
+	strcpy(g_1460260, "do");
+	strcpy(g_1460280, "if");
+	strcpy(g_1460290, "return");
+	strcpy(g_14602a0, "else");
+	strcpy(g_14602b0, "#include");
+	strcpy(g_14602c0, "#singlestep");
+	strcpy(g_14602d0, "#normalstep");
+	strcpy(g_14602e0, "#multistep");
+	memset(g_14607a0, 0, 12);
 	return 1;
 }

@@ -92,35 +92,32 @@ void d2_AddElementToWindow(int x, int y, int id, int layer);
 int d2_CreateWindow(unsigned int x, unsigned int y, unsigned int width, int height, unsigned int flags)
 {
 	WinRec* rec;
-	unsigned int* p;
 	int i;
 	int ei;
 	int h;
-	int v9[23];
-	volatile int saved;
+	int v9[24];
 	int* q;
 
 	d2_OpenWindowCount++;
 	if (d2_OpenWindowCount > 0x60) {
 		d2_OpenWindowCount = 1;
 	}
-	for (i = 0, p = (unsigned int*) d2_WindowActiveView; (int) p < (int) &((WinRec*) d2_WindowActiveView)[96];
-		 p += 0xf3, i++) {
-		if (*p == 0) {
+	for (i = 0; i < 0x60; i++) {
+		if (((WinRec*) d2_Windows)[i].used == 0) {
+			v9[0] = i;
 			goto found;
 		}
 	}
-	return -1;
+	i = -1;
 found:
-	saved = i;
 	if (i == -1) {
-		return 0;
+		return -1;
 	}
-	rec = (WinRec*) &d2_Windows[i * sizeof(WinRec)];
-	rec->top = y;
-	rec->height = height;
+	rec = &((WinRec*) d2_Windows)[i];
 	rec->left = x;
+	rec->top = y;
 	rec->width = width;
+	rec->height = height;
 	rec->flags = flags;
 	rec->x18 = 4;
 	rec->x1c = 4;
@@ -142,8 +139,8 @@ found:
 		rec->alpha = 0.65f;
 	}
 	if (flags & 0x1000) {
-		q = v9;
-		memset(q, 0, sizeof(v9));
+		q = &v9[1];
+		memset(q, 0, 0x5c);
 		q[2] = height;
 		q[1] = width;
 		h = d2_CreateSurface(q, 0xb);
@@ -153,8 +150,8 @@ found:
 		}
 	}
 	if ((rec->flags & 1) && (rec->flags & 0x1000)) {
-		q = v9;
-		memset(q, 0, sizeof(v9));
+		q = &v9[1];
+		memset(q, 0, 0x5c);
 		q[1] = rec->width;
 		q[2] = rec->height;
 		h = d2_CreateSurface(q, 0xb);
@@ -164,8 +161,8 @@ found:
 		}
 	}
 	if (rec->flags & 0x10000) {
-		q = v9;
-		memset(q, 0, sizeof(v9));
+		q = &v9[1];
+		memset(q, 0, 0x5c);
 		q[1] = rec->width;
 		q[2] = rec->height;
 		q[10] = 0x15;
@@ -182,14 +179,14 @@ found:
 	((D2_CONTROL_TL*) d2_Controls)[ei].y = rec->top;
 	((D2_CONTROL_TL*) d2_Controls)[ei].width = rec->width;
 	((D2_CONTROL_TL*) d2_Controls)[ei].height = rec->height;
-	((D2_CONTROL_TL*) d2_Controls)[ei].value_008 = saved + 0x400;
-	((D2_CONTROL_TL*) d2_Controls)[ei].value_088 = saved;
+	((D2_CONTROL_TL*) d2_Controls)[ei].value_008 = v9[0] + 0x400;
+	((D2_CONTROL_TL*) d2_Controls)[ei].value_088 = v9[0];
 	((D2_CONTROL_TL*) d2_Controls)[ei].clip_top = rec->top;
 	((D2_CONTROL_TL*) d2_Controls)[ei].clip_right = rec->width + rec->left;
 	((D2_CONTROL_TL*) d2_Controls)[ei].clip_left = rec->left;
 	((D2_CONTROL_TL*) d2_Controls)[ei].clip_bottom = rec->height + rec->top;
 	((D2_CONTROL_TL*) d2_Controls)[ei].mode = 2;
-	((D2_CONTROL_TL*) d2_Controls)[ei].data = rec;
+	((D2_CONTROL_TL*) d2_Controls)[ei].data = &((WinRec*) d2_Windows)[i];
 	((D2_CONTROL_TL*) d2_Controls)[ei].parent = 0;
 	rec->x278 = 2;
 	rec->x27c = ei;
@@ -207,7 +204,7 @@ found:
 	rec->x3ac = 0;
 	rec->x3b0 = 0;
 	rec->x3b4 = 0;
-	ei = saved;
+	ei = v9[0];
 	if (flags & 8) {
 		d2_AddElementToWindow(3, 3, d2_WinIconsResourceId, ei);
 	}
@@ -219,6 +216,6 @@ found:
 		rec->textStorage = m_alloc(0x17d0, "d2_t:w->txt");
 	}
 	d2_CurrentWindowId = ei;
-	d2_CurrentWindow = (char*) rec;
+	d2_CurrentWindow = (char*) &((WinRec*) d2_Windows)[i];
 	return ei;
 }

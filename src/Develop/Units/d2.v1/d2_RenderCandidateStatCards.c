@@ -17,28 +17,32 @@ typedef struct D2_CONTROL_TL {
 
 #include "Develop/DieGildeAddOn/game/game_player.h"
 
+extern float g_5eba6c;
+extern float g_5ebb40;
+
 int d2_SetForm(int win, int layer);
 #if defined(REBREW_GOLD)
 int d2_AddElementToWindow(short x, short y, int id, int win);
 #else
 int d2_AddElementToWindow(int x, int y, int id, int win);
 #endif
+#if defined(REBREW_GOLD)
+#define d2_SetElementFont d2_AssignElementFont
+#endif
 void d2_SetElementFont(int element, int value);
 int io_AppendText(char*, ...);
 void io_FormatTextBuffer(char* buf, char* fmt, ...);
 #include "Develop/Units/d2.v1/d2_window_scrollbar.h"
-#include "Develop/client_types.h"
-extern Win_1015f40 d2_Windows[0x60];
 
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x571c90: addresses read from its body (D18) */
-#define CARD_SCROLL_POSITION_BASE ((int) d2_Windows + 0x258)
-#define CARD_WINDOW_HEIGHT_BASE ((int) d2_Windows + 0x10)
+#define CARD_SCROLL_POSITION_BASE 0xfbb5f8
+#define CARD_WINDOW_HEIGHT_BASE 0xfbb3b0
 #elif defined(REBREW_GOLD)
-#define CARD_SCROLL_POSITION_BASE ((int) d2_Windows + 0x248)
-#define CARD_WINDOW_HEIGHT_BASE ((int) d2_Windows + 0xa)
+#define CARD_SCROLL_POSITION_BASE 0xf8f368
+#define CARD_WINDOW_HEIGHT_BASE 0xf8f12a
 #else
-#define CARD_SCROLL_POSITION_BASE ((int) d2_Windows + 0x258)
-#define CARD_WINDOW_HEIGHT_BASE ((int) d2_Windows + 0x10)
+#define CARD_SCROLL_POSITION_BASE 0x1016198
+#define CARD_WINDOW_HEIGHT_BASE 0x1015f50
 #endif
 #if defined(REBREW_GOLD)
 #define CARD_WINDOW_STRIDE 0x3c4
@@ -51,7 +55,7 @@ extern Win_1015f40 d2_Windows[0x60];
 #define CARD_WINDOW_WIDTH(w) (*(int*) ((w) * CARD_WINDOW_STRIDE + (int) d2_WindowMetricsView))
 #define CARD_CONTROL_WIDTH(id) (*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[id].width)))
 #endif
-
+/* ADDRESS: GOLD 0x005839c0 */
 /* ADDRESS: GOLDTL 0x0058bfd0 */
 /* ADDRESS: GOLDDETL 0x00571c90 */
 /* ADDRESS: GOLDDE 0x00583700 */
@@ -66,39 +70,29 @@ void d2_RenderCandidateStatCards(int* ctx)
 	int up_button_id;
 	char display_text[256];
 	char role_text[256];
-	int record_offset;
+	int limit;
 	int stat_index;
 	int h;
 	int y;
 	int* row_cursor;
+	int n;
 
-	candidate_count = 0;
 	candidate_group = (int*) ctx[7];
-	i = gm_PowerOfTwoMasks[candidate_group[0]];
-	if (i > 0) {
-		record_offset = 0;
-		row_cursor = ctx + 0xc;
-		do {
-			if (*(int*) ((char*) candidate_group[4] + record_offset) != -1) {
-				row_cursor[-1] = candidate_group[4] + record_offset;
-				candidate_count++;
-				h = *(int*) ((char*) candidate_group[4] + record_offset);
-				row_cursor[-2] = -1;
-				row_cursor[0] = h;
-				row_cursor += 3;
-			}
-			record_offset += 0x44;
-		} while (--i);
+	limit = gm_PowerOfTwoMasks[candidate_group[0]];
+	y = 0;
+	for (i = 0; i < limit; i++) {
+		if (*(int*) (candidate_group[4] + i * 0x44) != -1) {
+			ctx[y * 3 + 0xb] = candidate_group[4] + i * 0x44;
+			ctx[y * 3 + 0xc] = *(int*) (candidate_group[4] + i * 0x44);
+			ctx[y * 3 + 0xa] = -1;
+			y++;
+		}
 	}
-	if (candidate_count < 8) {
-		row_cursor = ctx + candidate_count * 3 + 0xc;
-		i = 8 - candidate_count;
-		do {
-			row_cursor[-2] = -1;
-			*row_cursor = -1;
-			row_cursor[-1] = 0;
-			row_cursor += 3;
-		} while (--i);
+	candidate_count = y;
+	for (n = y; n < 8; n++) {
+		ctx[n * 3 + 0xb] = 0;
+		ctx[n * 3 + 0xc] = -1;
+		ctx[n * 3 + 0xa] = -1;
 	}
 	saved_scroll = *(int*) (ctx[2] * CARD_WINDOW_STRIDE + CARD_SCROLL_POSITION_BASE);
 	d2_SetForm(ctx[0], 2);
@@ -118,18 +112,18 @@ void d2_RenderCandidateStatCards(int* ctx)
 			row_cursor[-1] = d2_AddElementToWindow(y, CARD_ROW_HEIGHT(ctx[2]) * i + 2, 0x6c7, ctx[2]);
 			h = d2_AddElementToWindow(y + 2, CARD_ROW_HEIGHT(ctx[2]) * i + 4, *(int*) (*row_cursor + 0x3c), ctx[2]);
 			row_cursor[-1] = h;
-			*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[h].value_05c)) = 1;
-			*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[row_cursor[-1]].flags_1d0)) = 3;
+			((D2_CONTROL_TL*) d2_Controls)[h].value_05c = 1;
+			((D2_CONTROL_TL*) d2_Controls)[row_cursor[-1]].flags_1d0 = 3;
 			d2_FormatWorkerFullName((void*) *row_cursor, display_text);
 			d2_FormatCandidateRolePair((char*) *row_cursor, role_text);
 			y = CARD_ROW_HEIGHT(ctx[2]) * i + 0x38;
 			h = d2_ShowTxt(0, y, display_text, ctx[2]);
-			*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[h].value_06c)) = 1;
+			((D2_CONTROL_TL*) d2_Controls)[h].value_06c = 1;
 			CARD_CONTROL_WIDTH(h) = CARD_WINDOW_WIDTH(ctx[2]);
 			d2_SetElementFont(h, 0x54);
 			y += 0xd;
 			h = d2_ShowTxt(0, y, role_text, ctx[2]);
-			*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[h].value_06c)) = 1;
+			((D2_CONTROL_TL*) d2_Controls)[h].value_06c = 1;
 			CARD_CONTROL_WIDTH(h) = CARD_WINDOW_WIDTH(ctx[2]);
 			d2_SetElementFont(h, 0x54);
 			y += 0x12;
@@ -161,7 +155,7 @@ void d2_RenderCandidateStatCards(int* ctx)
 	io_FormatTextBuffer(
 		display_text,
 		"%i %%",
-		(int) ((float) *(unsigned char*) ((char*) candidate_group + 0xc) * 0.0039215689f * flt_100_0)
+		(int) ((float) *(unsigned char*) ((char*) candidate_group + 0xc) * g_5eba6c * g_5ebb40)
 	);
 	io_AppendText("$7<$R%s$0<$4>$L%s$A$0>", 0x4103, display_text);
 }

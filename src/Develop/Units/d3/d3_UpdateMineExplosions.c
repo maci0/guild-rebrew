@@ -1,5 +1,4 @@
 #include <math.h>
-extern float d3_DaylightCloudFactor;
 
 typedef struct {
 	int o;
@@ -8,6 +7,7 @@ typedef struct {
 	int z;
 } D3_MINE_SLOT;
 
+extern D3_MINE_SLOT g_935a00[32];
 extern int d3_ActiveScene;
 extern int d3_CurrentFloor;
 extern int cut_CombatDefenderEntity;
@@ -84,7 +84,7 @@ int d3_UpdateMineExplosions(void)
 	int map;
 	char* e;
 	register int other;
-	D3_MINE_SLOT* p;
+	int i;
 	int* q;
 	float position[4];
 	float v7[4];
@@ -93,13 +93,13 @@ int d3_UpdateMineExplosions(void)
 	world = *(int*) (((char*) d3_ActiveScene) + 0xb0);
 	count = count & 0;
 	obj = (gm_LookupWeaponSpec) (0x176);
-	p = (D3_MINE_SLOT*) 0x9b9ec0;
+	i = 0;
 	do {
 		int p0;
-		p0 = p->o;
+		p0 = g_935a00[i].o;
 		if (p0 != 0) {
 			++count;
-			if (((*(unsigned char*) (p->d + 0x2d)) & 0x20) != 0) {
+			if (((*(unsigned char*) (g_935a00[i].d + 0x2d)) & 0x20) != 0) {
 				position[0] = -243.0f;
 				position[1] = -90.0f;
 				position[2] = 190.0f;
@@ -145,11 +145,11 @@ int d3_UpdateMineExplosions(void)
 					*(int*) color
 				);
 				d3_CreateExplosionEmitter(0, position, 0x1e, 70.0f, 50.0f, 20.0f, 60.0f, 0x3c);
-				n = (*p).x + p->z * *(int*) d3_CurrentFloor;
-				if (*(unsigned char*) (n + *(int*) (d3_CurrentFloor + 0x14)) != 0) {
-					map = *(int*) (d3_CurrentFloor + 0x10) + n;
-					*(signed char*) map += 0xfb;
-					*(unsigned char*) (p->x + p->z * *(int*) d3_CurrentFloor + *(int*) (0x14 + d3_CurrentFloor)) = 0;
+				if (*(unsigned char*) (g_935a00[i].x + g_935a00[i].z * *(int*) d3_CurrentFloor +
+									   *(int*) (d3_CurrentFloor + 0x14)) != 0) {
+					*(signed char*) (g_935a00[i].x + g_935a00[i].z * *(int*) d3_CurrentFloor +
+									 *(int*) (d3_CurrentFloor + 0x10)) -= 5;
+					*(unsigned char*) (g_935a00[i].x + g_935a00[i].z * *(int*) d3_CurrentFloor + *(int*) (0x14 + d3_CurrentFloor)) = 0;
 					d3_BuildFloorGeometry(d3_CurrentFloor);
 					d3_UpdateFloorLighting(d3_CurrentFloor);
 				}
@@ -162,7 +162,7 @@ int d3_UpdateMineExplosions(void)
 						other = *(int*) ((char*) *q + 0x184);
 						e = (char*) *q;
 						if (e[8] != 0) {
-							d3_GridPointToWorld(world, (*p).x, p->z, position);
+							d3_GridPointToWorld(world, g_935a00[i].x, g_935a00[i].z, position);
 							position[0] -= *(float*) (*(int*) (other + 0x34) + 0x4c);
 							position[1] -= *(float*) (*(int*) (other + 0x34) + 0x50);
 							position[2] -= *(float*) (*(int*) (other + 0x34) + 0x54);
@@ -191,12 +191,12 @@ int d3_UpdateMineExplosions(void)
 						}
 					}
 					q++;
-				} while ((int) q < ((int) &d3_DaylightCloudFactor));
-				d3_DestroyObject(p->o);
-				p->o = 0;
+				} while ((int) q < (int) &ch_ContextCharacters[32]);
+				d3_DestroyObject(g_935a00[i].o);
+				g_935a00[i].o = 0;
 			}
 		}
-		++p;
-	} while ((int) &p->z < 0x9ba0cc);
+		i++;
+	} while (i < 32);
 	return count;
 }

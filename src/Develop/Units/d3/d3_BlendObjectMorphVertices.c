@@ -1,13 +1,24 @@
 #include "Develop/Units/d3/d3_object.h"
 void d3_CalcMorphFrameWeights(char*, float*, float*);
 
+/* SIZE 0x7c */
+typedef struct MeshMorphSlot {
+	int cur;        /* +0x00 */
+	int next;       /* +0x04 */
+	char pad08[0x38];
+	float amount;   /* +0x40 */
+	char pad44[0x24];
+	char* anim;     /* +0x68 */
+	char pad6c[0x10];
+} MeshMorphSlot;
+
+#define MORPH_SLOT ((MeshMorphSlot*) (mesh + 0x1c))
+
 /* Inferred name: blend position deltas, transform, then generate environment UVs. */
 /* ADDRESS: GOLD 0x004592f0 */
 /* ADDRESS: GOLDDE 0x00459300 */
 void d3_BlendObjectMorphVertices(char* object, char* mesh, float* matrix)
 {
-	char* slot;
-	char* frames;
 	char* current;
 	char* next;
 	unsigned char* currentBytes;
@@ -20,107 +31,142 @@ void d3_BlendObjectMorphVertices(char* object, char* mesh, float* matrix)
 	float bias1[4];
 	float currentWeight;
 	float nextWeight;
-	float currentZ;
-	float nextY;
-	float nextZ;
-	float sumX;
+	float nxt[4];
+	float cur[4];
 	float x;
 	float y;
-	float z;
 	float depth;
 	float tx;
 	float ty;
 	float tz;
 	float tdepth;
 	float depthCopy;
+	float f;
 	unsigned char first;
 	int layer;
 	int i;
 
 	if (mesh[0x194] != 0) {
 		first = 1;
-		slot = mesh + 0x5c;
-		for (layer = 3; layer != 0; layer--, slot += 0x7c) {
-			if (*(char**) (slot + 0x28) != 0 && *(float*) slot != 0.0f) {
-				frames = *(char**) (*(char**) (slot + 0x28) + 0x15c);
-				current = frames + *(int*) (slot - 0x40) * 0xc0;
-				next = frames + *(int*) (slot - 0x3c) * 0xc0;
+		for (layer = 0; layer < 3; layer++) {
+			if (MORPH_SLOT[layer].anim != 0 && MORPH_SLOT[layer].amount != 0.0f) {
+				next = *(char**) (MORPH_SLOT[layer].anim + 0x15c);
+				current = next + MORPH_SLOT[layer].cur * 0xc0;
+				next += MORPH_SLOT[layer].next * 0xc0;
 				currentBytes = *(unsigned char**) (current + 0xb4);
 				nextBytes = *(unsigned char**) (next + 0xb4);
 				scale0[0] = *(float*) (current + 0x14);
 				scale0[1] = *(float*) (current + 0x18);
 				scale0[2] = *(float*) (current + 0x1c);
-				scale0[0] = scale0[0] * *(float*) slot;
-				scale0[1] = scale0[1] * *(float*) slot;
-				scale0[2] = scale0[2] * *(float*) slot;
+				{
+					float f;
+
+					f = MORPH_SLOT[layer].amount;
+					scale0[0] = f * scale0[0];
+					f = MORPH_SLOT[layer].amount;
+					scale0[1] = f * scale0[1];
+					f = MORPH_SLOT[layer].amount;
+					scale0[2] = f * scale0[2];
+				}
 				bias0[0] = *(float*) (current + 8);
 				bias0[1] = *(float*) (current + 0xc);
 				bias0[2] = *(float*) (current + 0x10);
-				bias0[0] = bias0[0] * *(float*) slot;
-				bias0[1] = bias0[1] * *(float*) slot;
-				bias0[2] = bias0[2] * *(float*) slot;
+				{
+					float f;
+
+					f = MORPH_SLOT[layer].amount;
+					bias0[0] = f * bias0[0];
+					f = MORPH_SLOT[layer].amount;
+					bias0[1] = f * bias0[1];
+					f = MORPH_SLOT[layer].amount;
+					bias0[2] = f * bias0[2];
+				}
 				scale1[0] = *(float*) (next + 0x14);
 				scale1[1] = *(float*) (next + 0x18);
 				scale1[2] = *(float*) (next + 0x1c);
-				scale1[0] = scale1[0] * *(float*) slot;
-				scale1[1] = scale1[1] * *(float*) slot;
-				scale1[2] = scale1[2] * *(float*) slot;
+				{
+					float f;
+
+					f = MORPH_SLOT[layer].amount;
+					scale1[0] = f * scale1[0];
+					f = MORPH_SLOT[layer].amount;
+					scale1[1] = f * scale1[1];
+					f = MORPH_SLOT[layer].amount;
+					scale1[2] = f * scale1[2];
+				}
 				bias1[0] = *(float*) (next + 8);
 				bias1[1] = *(float*) (next + 0xc);
 				bias1[2] = *(float*) (next + 0x10);
-				bias1[0] = bias1[0] * *(float*) slot;
-				bias1[1] = bias1[1] * *(float*) slot;
-				bias1[2] = bias1[2] * *(float*) slot;
-				d3_CalcMorphFrameWeights(slot - 0x40, &nextWeight, &currentWeight);
-				vertex = *(char**) mesh;
-				i = 0;
+				{
+					float f;
+
+					f = MORPH_SLOT[layer].amount;
+					bias1[0] = f * bias1[0];
+					f = MORPH_SLOT[layer].amount;
+					bias1[1] = f * bias1[1];
+					f = MORPH_SLOT[layer].amount;
+					bias1[2] = f * bias1[2];
+				}
+				d3_CalcMorphFrameWeights((char*) &MORPH_SLOT[layer], &nextWeight, &currentWeight);
 				if (first) {
-					for (; i < *(int*) (mesh + 8); i++, vertex += 0x50) {
-						sumX = (currentBytes[0] * scale0[0] + bias0[0]) * currentWeight;
-						nextY = (nextBytes[1] * scale1[1] + bias1[1]) * nextWeight;
-						currentZ = (currentBytes[2] * scale0[2] + bias0[2]) * currentWeight;
-						z = (nextBytes[0] * scale1[0] + bias1[0]) * nextWeight;
-						x = (currentBytes[1] * scale0[1] + bias0[1]) * currentWeight;
-						nextZ = (nextBytes[2] * scale1[2] + bias1[2]) * nextWeight;
+					vertex = *(char**) mesh;
+					for (i = 0; i < *(int*) (mesh + 8); i++, vertex += 0x50) {
+						cur[0] = (currentBytes[0] * scale0[0] + bias0[0]) * currentWeight;
+						cur[1] = (currentBytes[1] * scale0[1] + bias0[1]) * currentWeight;
+						cur[2] = (currentBytes[2] * scale0[2] + bias0[2]) * currentWeight;
+						nxt[0] = (nextBytes[0] * scale1[0] + bias1[0]) * nextWeight;
+						nxt[1] = (nextBytes[1] * scale1[1] + bias1[1]) * nextWeight;
+						nxt[2] = (nextBytes[2] * scale1[2] + bias1[2]) * nextWeight;
 						currentBytes += 3;
 						nextBytes += 3;
-						*(float*) vertex = z + sumX;
-						*(float*) (vertex + 4) = nextY + x;
-						*(float*) (vertex + 8) = nextZ + currentZ;
+						*(float*) vertex = nxt[0] + cur[0];
+						*(float*) (vertex + 4) = nxt[1] + cur[1];
+						*(float*) (vertex + 8) = nxt[2] + cur[2];
 					}
+					first = 0;
 				}
 				else {
-					for (; i < *(int*) (mesh + 8); i++, vertex += 0x50) {
-						sumX = (currentBytes[0] * scale0[0] + bias0[0]) * currentWeight;
-						x = (currentBytes[1] * scale0[1] + bias0[1]) * currentWeight;
-						currentZ = (currentBytes[2] * scale0[2] + bias0[2]) * currentWeight;
-						z = (nextBytes[0] * scale1[0] + bias1[0]) * nextWeight;
-						nextY = (nextBytes[1] * scale1[1] + bias1[1]) * nextWeight;
-						nextZ = (nextBytes[2] * scale1[2] + bias1[2]) * nextWeight;
+					vertex = *(char**) mesh;
+					for (i = 0; i < *(int*) (mesh + 8); i++, vertex += 0x50) {
+						cur[0] = (currentBytes[0] * scale0[0] + bias0[0]) * currentWeight;
+						cur[1] = (currentBytes[1] * scale0[1] + bias0[1]) * currentWeight;
+						cur[2] = (currentBytes[2] * scale0[2] + bias0[2]) * currentWeight;
+						nxt[0] = (nextBytes[0] * scale1[0] + bias1[0]) * nextWeight;
+						nxt[1] = (nextBytes[1] * scale1[1] + bias1[1]) * nextWeight;
+						nxt[2] = (nextBytes[2] * scale1[2] + bias1[2]) * nextWeight;
 						currentBytes += 3;
 						nextBytes += 3;
-						*(float*) vertex += z + sumX;
-						*(float*) (vertex + 4) += nextY + x;
-						*(float*) (vertex + 8) += nextZ + currentZ;
+						cur[0] = nxt[0] + cur[0];
+						cur[1] = nxt[1] + cur[1];
+						cur[2] = nxt[2] + cur[2];
+						*(float*) vertex = cur[0] + *(float*) vertex;
+						*(float*) (vertex + 4) = cur[1] + *(float*) (vertex + 4);
+						*(float*) (vertex + 8) = cur[2] + *(float*) (vertex + 8);
 					}
 				}
-				first = 0;
 			}
 		}
 		if (object[0x211] & 0x20) {
 			vertex = *(char**) mesh;
 			for (i = 0; i < *(int*) (mesh + 8); i++, vertex += 0x50) {
-				base = *(float**) (vertex + 0x48);
-				tx = base[0] + *(float*) vertex;
-				ty = base[1] + *(float*) (vertex + 4);
-				tz = base[2] + *(float*) (vertex + 8);
-				*(float*) vertex = tx * matrix[0] + tz * matrix[8] + ty * matrix[4] + matrix[12];
+				f = (*(float**) (vertex + 0x48))[0];
+				tx = f + *(float*) vertex;
+				ty = (*(float**) (vertex + 0x48))[1] + *(float*) (vertex + 4);
+				tz = (*(float**) (vertex + 0x48))[2] + *(float*) (vertex + 8);
+				x = tx * matrix[0];
+				x += tz * matrix[8];
+				x += ty * matrix[4];
+				x += matrix[12];
+				*(float*) vertex = x;
 				y = tz * matrix[9];
 				y += ty * matrix[5];
 				y += tx * matrix[1];
 				y += matrix[13];
 				*(float*) (vertex + 4) = y;
-				tdepth = tz * matrix[10] + ty * matrix[6] + tx * matrix[2] + matrix[14];
+				tdepth = tz * matrix[10];
+				tdepth += ty * matrix[6];
+				tdepth += tx * matrix[2];
+				tdepth += matrix[14];
 				*(float*) (vertex + 8) = tdepth;
 				if (!(d3_FrameMinDepth < tdepth)) {
 					d3_FrameMinDepth = tdepth;
@@ -134,17 +180,24 @@ void d3_BlendObjectMorphVertices(char* object, char* mesh, float* matrix)
 		else {
 			vertex = *(char**) mesh;
 			for (i = 0; i < *(int*) (mesh + 8); i++, vertex += 0x50) {
-				base = *(float**) (vertex + 0x48);
-				tx = base[0] + *(float*) vertex;
-				ty = base[1] + *(float*) (vertex + 4);
-				tz = base[2] + *(float*) (vertex + 8);
-				*(float*) vertex = tx * matrix[0] + tz * matrix[8] + ty * matrix[4] + matrix[12];
+				f = (*(float**) (vertex + 0x48))[0];
+				tx = f + *(float*) vertex;
+				ty = (*(float**) (vertex + 0x48))[1] + *(float*) (vertex + 4);
+				tz = (*(float**) (vertex + 0x48))[2] + *(float*) (vertex + 8);
+				x = tx * matrix[0];
+				x += tz * matrix[8];
+				x += ty * matrix[4];
+				x += matrix[12];
+				*(float*) vertex = x;
 				y = tz * matrix[9];
 				y += ty * matrix[5];
 				y += tx * matrix[1];
 				y += matrix[13];
 				*(float*) (vertex + 4) = y;
-				tdepth = tz * matrix[10] + ty * matrix[6] + tx * matrix[2] + matrix[14];
+				tdepth = tz * matrix[10];
+				tdepth += ty * matrix[6];
+				tdepth += tx * matrix[2];
+				tdepth += matrix[14];
 				*(float*) (vertex + 8) = tdepth;
 			}
 		}
@@ -154,9 +207,29 @@ void d3_BlendObjectMorphVertices(char* object, char* mesh, float* matrix)
 		if (object[0x211] & 0x20) {
 			for (i = 0; i < *(int*) (mesh + 8); i++, vertex += 0x50) {
 				base = *(float**) (vertex + 0x48);
-				*(float*) vertex = base[2] * matrix[8] + base[1] * matrix[4] + base[0] * matrix[0] + matrix[12];
-				*(float*) (vertex + 4) = base[0] * matrix[1] + matrix[5] * base[1] + base[2] * matrix[9] + matrix[13];
-				depth = matrix[10] * base[2] + matrix[6] * base[1] + base[0] * matrix[2] + matrix[14];
+				f = base[2];
+				x = f * matrix[8];
+				f = base[1];
+				x += f * matrix[4];
+				f = base[0];
+				x += f * matrix[0];
+				x += matrix[12];
+				*(float*) vertex = x;
+				f = base[0];
+				y = f * matrix[1];
+				f = matrix[5];
+				y += f * base[1];
+				f = base[2];
+				y += f * matrix[9];
+				y += matrix[13];
+				*(float*) (vertex + 4) = y;
+				f = matrix[10];
+				depth = f * base[2];
+				f = matrix[6];
+				depth += f * base[1];
+				f = base[0];
+				depth += f * matrix[2];
+				depth += matrix[14];
 				*(float*) (vertex + 8) = depth;
 				if (!(d3_FrameMinDepth < depth)) {
 					d3_FrameMinDepth = depth;
@@ -170,9 +243,29 @@ void d3_BlendObjectMorphVertices(char* object, char* mesh, float* matrix)
 		else {
 			for (i = 0; i < *(int*) (mesh + 8); i++, vertex += 0x50) {
 				base = *(float**) (vertex + 0x48);
-				*(float*) vertex = base[2] * matrix[8] + base[1] * matrix[4] + base[0] * matrix[0] + matrix[12];
-				*(float*) (vertex + 4) = base[0] * matrix[1] + matrix[5] * base[1] + base[2] * matrix[9] + matrix[13];
-				depth = matrix[10] * base[2] + matrix[6] * base[1] + base[0] * matrix[2] + matrix[14];
+				f = base[2];
+				x = f * matrix[8];
+				f = base[1];
+				x += f * matrix[4];
+				f = base[0];
+				x += f * matrix[0];
+				x += matrix[12];
+				*(float*) vertex = x;
+				f = base[0];
+				y = f * matrix[1];
+				f = matrix[5];
+				y += f * base[1];
+				f = base[2];
+				y += f * matrix[9];
+				y += matrix[13];
+				*(float*) (vertex + 4) = y;
+				f = matrix[10];
+				depth = f * base[2];
+				f = matrix[6];
+				depth += f * base[1];
+				f = base[0];
+				depth += f * matrix[2];
+				depth += matrix[14];
 				*(float*) (vertex + 8) = depth;
 			}
 		}

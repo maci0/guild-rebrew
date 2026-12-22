@@ -63,13 +63,6 @@ int gm_AmountToUnits(int, char);
 /* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* clang-format on */
-
-/* d2_DialogButtonAction of the confirm button. */
-#if defined(REBREW_GOLD)
-#define DIALOG_BUTTON_OK 0
-#else
-#define DIALOG_BUTTON_OK 2
-#endif
 int d2_GetControlValue(int);
 int gm_ConvertUnitsToAmount(int, char);
 void cm_SendLogAction(char*);
@@ -172,12 +165,28 @@ unsigned char _dpad_6ab570[1424] = {
 	0x73, 0x63, 0x5c, 0x53, 0x68, 0x6f, 0x77, 0x53, 0x75, 0x70, 0x65, 0x72, 0x6d, 0x61, 0x70, 0x00, 0x00, 0x00,
 };
 
+/* ADDRESS: GOLD 0x005ba080 */
 /* ADDRESS: GOLDTL 0x005c5b10 */
 /* ADDRESS: GOLDDETL 0x005a7d90 */
-/* ADDRESS: GOLD 0x005ba080 */
 /* ADDRESS: GOLDDE 0x005b9f30 */
 void d2_RunGelageDialog(char* a)
 {
+/* GOLD's window record is 8 bytes shorter ahead of the four margins, and
+ * its accept button reports action 0 instead of 2. */
+#ifdef REBREW_GOLD
+#define GELAGE_ACCEPT_ACTION 0
+#define GELAGE_CENTER_FORM d2_CenterDialogWindows
+#define GELAGE_FREE_FORM d2_DestroyForm
+	typedef struct {
+		char pad00[0x398];
+		char pad3a8[0x3c4 - 0x398];
+	} GELAGE_WIN;
+#else
+#define GELAGE_ACCEPT_ACTION 2
+#define GELAGE_CENTER_FORM d2_CenterDialogWindows
+#define GELAGE_FREE_FORM d2_DestroyForm
+	typedef D2_WIN GELAGE_WIN;
+#endif
 	int btn2;
 	Packet pkt;
 	int dlg;
@@ -185,13 +194,13 @@ void d2_RunGelageDialog(char* a)
 	int sl;
 	int v;
 
-	dlg = d2_LoadForm(0, 0, s_6ac738);
-	d2_CenterDialogWindows(dlg);
+	dlg = d2_LoadForm(0, 0, "special\\gelage");
+	GELAGE_CENTER_FORM(dlg);
 	d2_SetForm(dlg, 0);
-	*(int*) &((D2_WIN*) d2_Windows)[d2_CurrentWindowId].pad3a8[0] = 0xe;
-	*(int*) &((D2_WIN*) d2_Windows)[d2_CurrentWindowId].pad3a8[4] = 0xe;
-	*(int*) &((D2_WIN*) d2_Windows)[d2_CurrentWindowId].pad3a8[8] = 0xe;
-	*(int*) &((D2_WIN*) d2_Windows)[d2_CurrentWindowId].pad3a8[12] = 0xe;
+	*(int*) &((GELAGE_WIN*) d2_Windows)[d2_CurrentWindowId].pad3a8[0] = 0xe;
+	*(int*) &((GELAGE_WIN*) d2_Windows)[d2_CurrentWindowId].pad3a8[4] = 0xe;
+	*(int*) &((GELAGE_WIN*) d2_Windows)[d2_CurrentWindowId].pad3a8[8] = 0xe;
+	*(int*) &((GELAGE_WIN*) d2_Windows)[d2_CurrentWindowId].pad3a8[12] = 0xe;
 	d2_SetForm(dlg, 1);
 	io_AppendText((char*) (0x19a9));
 	d2_SetForm(dlg, 2);
@@ -208,7 +217,7 @@ void d2_RunGelageDialog(char* a)
 	d2_SetElementValue(sl, 0x64, v, 0x64);
 	if (main_RunFrameLoop((void*) d2_RunGelageDialog, 0x677c7) != 0) {
 		do {
-			if (d2_DialogButtonAction == DIALOG_BUTTON_OK) {
+			if (d2_DialogButtonAction == GELAGE_ACCEPT_ACTION) {
 				if (btn2 != -1 && d2_CurrentElementId == btn2) {
 					v = gm_ConvertUnitsToAmount(d2_GetControlValue(sl), gm_ActiveTownIndex);
 					memset(&pkt, 0, sizeof(pkt));
@@ -218,7 +227,7 @@ void d2_RunGelageDialog(char* a)
 					pkt.name = (*&gm_GameTime);
 					pkt.x36 = 1;
 					pkt.x58 = v;
-					cm_SendLogAction(s_6ac730);
+					cm_SendLogAction("party");
 					cm_RequestMoveCredits(
 						-1,
 						((Player*) gm_EntitySlotTable)[gm_LocalPlayerSlot].x4,
@@ -226,7 +235,7 @@ void d2_RunGelageDialog(char* a)
 						v
 					);
 					cm_SendCopyEntityData(&pkt);
-					cm_SendTraceEnd(s_6ac730);
+					cm_SendTraceEnd("party");
 					d2_DialogCloseRequested = 1;
 				}
 			}
@@ -239,7 +248,7 @@ void d2_RunGelageDialog(char* a)
 		} while (main_RunFrameLoop((void*) d2_RunGelageDialog, 0x677c7) != 0);
 	}
 	d3_EndCameraAndUiMode();
-	d2_DestroyForm(dlg);
+	GELAGE_FREE_FORM(dlg);
 }
 
 /* ADDRESS: GOLDTL 0x005c5da0 */

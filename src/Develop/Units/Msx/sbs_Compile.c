@@ -2,6 +2,7 @@
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
+#include "Develop/Units/Msx/sb_sample_bank.h"
 extern char* sb_BankListHead;
 extern char str_pct_lang[];    /* %lang */
 extern char str_sbs_Compile[]; /* sbs_Compile */
@@ -22,22 +23,26 @@ int sbs_UpdateSampleSizes(char*);
 int sbs_Compile(char* name)
 {
 	char buf[0x100];
-	char* p;
+	SB_SAMPLE_BLOCK_HEADER* p;
+	SB_SAMPLE_BLOCK_HEADER* group;
 	char* node;
-	char* child;
+	char* set;
 	char* text;
 	char* m;
+	char* root;
 	int result;
 	int n1;
 	int step;
 	int offset;
 	int count;
-	int root;
 	int n2;
 	int sum;
+	int index;
 
 	result = 0;
 	count = 0;
+	offset = 0;
+	sum = 0;
 	sb_ReleaseSampleBank(0);
 	if (sbs_BankManager != 0) {
 		n1 = sbs_CountRootSamples();
@@ -46,9 +51,9 @@ int sbs_Compile(char* name)
 			return -1;
 		}
 		text = sbs_CalcCompiledSize();
-		root = (int) m_alloc(text, str_sbs_Compile);
+		root = m_alloc(text, str_sbs_Compile);
 		if (root != 0) {
-			sb_BankListHead = (char*) root;
+			sb_BankListHead = root;
 			MemUsed += (int) text;
 			step = 0x144;
 			/* Reviewed original operand-homed fill (inline fill/copy block). */
@@ -90,115 +95,107 @@ int sbs_Compile(char* name)
 			/* clang-format on */
 #endif
 			strncpy(sb_BankListHead, sbs_BankManager, 0x32);
-			offset = root + step;
-			*(int*) (sb_BankListHead + 0x134) = n1 + n2;
-			*(char**) (sb_BankListHead + 0x138) = (char*) offset;
-			offset = ((n1 + n2) << 6) + step;
+			((SB_SAMPLE_BANK*) sb_BankListHead)->sample_count = n2 + n1;
+			((SB_SAMPLE_BANK*) sb_BankListHead)->sample_slots = (SB_BANK_SAMPLE_SLOT*) (root + 0x144);
+			offset = (n2 + n1) * 0x40 + 0x144;
 			if (n1 != 0) {
 				node = *(char**) (sbs_BankManager + 0x38);
-				if (node != 0) {
-					n1 = 0;
+				while (node != 0 && result == 0) {
+					((SB_SAMPLE_BANK*) sb_BankListHead)->sample_slots[count].sample_type = 1;
+					((SB_SAMPLE_BANK*) sb_BankListHead)->sample_slots[count].bank_file_offset = offset;
+					((SB_SAMPLE_BANK*) sb_BankListHead)->sample_slots[count].loaded_payload = 0;
+					((SB_SAMPLE_BANK*) sb_BankListHead)->sample_slots[count].last_play_tick = 0;
+					p = (SB_SAMPLE_BLOCK_HEADER*) (root + offset);
+					result = sbs_ExtractBaseName(
+						node,
+						((SB_SAMPLE_BANK*) sb_BankListHead)->sample_slots[count].sample_name,
+						0x32
+					);
 					if (result == 0) {
-						do {
-							*(*(char**) (sb_BankListHead + 0x138) + n1 + 0x36) = 1;
-							*(int*) (*(char**) (sb_BankListHead + 0x138) + n1 + 0x3c) = 0;
-							*(int*) (*(char**) (sb_BankListHead + 0x138) + n1 + 0x38) = 0;
-							*(int*) (*(char**) (sb_BankListHead + 0x138) + n1) = offset;
-							p = (char*) (root + offset);
-							result = sbs_ExtractBaseName(node, *(char**) (sb_BankListHead + 0x138) + n1 + 4, 0x32);
-							if (result == 0) {
-								*(int*) (p + 4) = *(int*) (node + 0x100);
-								*p = sbs_GetAudioFormat(node);
-								if (*p != 0) {
-									*(char**) (p + 8) = (char*) (root + offset + 0xc);
-									strcpy(buf, node);
-									if ((m = strstr(buf, str_pct_lang)) != 0) {
-										*m = 0;
-										strcat(buf, name);
-										strcat(buf, &node[5 + (m - buf)]);
-									}
-									result = sbs_ReadSampleFile(buf, p);
-									if (result == 0) {
-										offset = offset + *(int*) (node + 0x100) + 0xc;
-									}
-								}
-								else {
-									result = -1;
-								}
+						p->sample_size_or_entries.s32 = *(int*) (node + 0x100);
+						p->type_or_variation_count.u8 = sbs_GetAudioFormat(node);
+						if (p->type_or_variation_count.u8 != 0) {
+							p->sample_data_or_group_size.vp = root + offset + 0xc;
+							strcpy(buf, node);
+							if ((m = strstr(buf, str_pct_lang)) != 0) {
+								*m = 0;
+								strcat(buf, name);
+								strcat(buf, node + (m - buf) + 5);
 							}
-							count++;
-							n1 += 0x40;
-							node = *(char**) (node + 0x104);
-						} while (node != 0 && result == 0);
+							result = sbs_ReadSampleFile(buf, (char*) p);
+							if (result == 0) {
+								offset += *(int*) (node + 0x100) + 0xc;
+							}
+						}
+						else {
+							result = -1;
+						}
 					}
+					count++;
+					node = *(char**) (node + 0x104);
 				}
 			}
 			if (n2 != 0) {
-				node = *(char**) (sbs_BankManager + 0x3c);
-				if (node != 0) {
-					n2 = count << 6;
-					do {
-						if (result != 0) {
-							break;
-						}
-						*(*(char**) (sb_BankListHead + 0x138) + n2 + 0x36) = 2;
-						*(int*) (*(char**) (sb_BankListHead + 0x138) + n2) = offset;
-						*(int*) (*(char**) (sb_BankListHead + 0x138) + n2 + 0x38) = 0;
-						*(int*) (*(char**) (sb_BankListHead + 0x138) + n2 + 0x3c) = 0;
-						p = (char*) (root + offset);
-						*(int*) p = sbs_CountSetEntries(node);
-						*(int*) (p + 8) = sbs_CalcSetDataSize(node);
-						strncpy(*(char**) (sb_BankListHead + 0x138) + n2 + 4, node, 0x32);
-						offset += 0xc;
-						if (*(int*) p != 0) {
-							sum = 0;
-							*(int*) (p + 4) = root + offset;
-							child = *(char**) (node + 0x38);
-							if (child != 0) {
-								n1 = 0;
-								if (result == 0) {
-									do {
-										*(char*) (*(int*) (p + 4) + n1) = sbs_GetAudioFormat(child);
-										if (*(char*) (*(int*) (p + 4) + n1) != 0) {
-											*(int*) (*(int*) (p + 4) + n1 + 4) = *(int*) (child + 0x100);
-											*(int*) (*(int*) (p + 4) + n1 + 8) = root + *(int*) p * 12 + sum + offset;
-											sum += *(int*) (child + 0x100);
-											strcpy(buf, child);
-											if ((m = strstr(buf, str_pct_lang)) != 0) {
-												*m = 0;
-												strcat(buf, name);
-												strcat(buf, &child[5 + (m - buf)]);
-											}
-											result = sbs_ReadSampleFile(buf, (char*) (*(int*) (p + 4) + n1));
-										}
-										else {
-											result = -1;
-										}
-										child = *(char**) (child + 0x104);
-										n1 += 0xc;
-									} while (child != 0 && result == 0);
+				set = *(char**) (sbs_BankManager + 0x3c);
+				while (set != 0 && result == 0) {
+					((SB_SAMPLE_BANK*) sb_BankListHead)->sample_slots[count].sample_type = 2;
+					((SB_SAMPLE_BANK*) sb_BankListHead)->sample_slots[count].bank_file_offset = offset;
+					((SB_SAMPLE_BANK*) sb_BankListHead)->sample_slots[count].loaded_payload = 0;
+					((SB_SAMPLE_BANK*) sb_BankListHead)->sample_slots[count].last_play_tick = 0;
+					group = (SB_SAMPLE_BLOCK_HEADER*) (root + offset);
+					group->type_or_variation_count.s32 = sbs_CountSetEntries(set);
+					group->sample_data_or_group_size.s32 = sbs_CalcSetDataSize(set);
+					strncpy(((SB_SAMPLE_BANK*) sb_BankListHead)->sample_slots[count].sample_name, set, 0x32);
+					offset += 0xc;
+					if (group->type_or_variation_count.s32 != 0) {
+						sum = 0;
+						index = 0;
+						group->sample_size_or_entries.p = root + offset;
+						node = *(char**) (set + 0x38);
+						while (node != 0 && result == 0) {
+							((SB_SAMPLE_BLOCK_HEADER*) group->sample_size_or_entries.p)[index]
+								.type_or_variation_count.u8 = sbs_GetAudioFormat(node);
+							if (((SB_SAMPLE_BLOCK_HEADER*) group->sample_size_or_entries.p)[index]
+									.type_or_variation_count.u8 != 0) {
+								((SB_SAMPLE_BLOCK_HEADER*) group->sample_size_or_entries.p)[index]
+									.sample_size_or_entries.s32 = *(int*) (node + 0x100);
+								((SB_SAMPLE_BLOCK_HEADER*) group->sample_size_or_entries.p)[index]
+									.sample_data_or_group_size.vp =
+									root + group->type_or_variation_count.s32 * 12 + sum + offset;
+								sum += *(int*) (node + 0x100);
+								strcpy(buf, node);
+								if ((m = strstr(buf, str_pct_lang)) != 0) {
+									*m = 0;
+									strcat(buf, name);
+									strcat(buf, node + (m - buf) + 5);
 								}
+								result = sbs_ReadSampleFile(
+									buf,
+									(char*) &((SB_SAMPLE_BLOCK_HEADER*) group->sample_size_or_entries.p)[index]
+								);
 							}
-							offset += sum + *(int*) p * 12;
+							else {
+								result = -1;
+							}
+							index++;
+							node = *(char**) (node + 0x104);
 						}
-						n2 += 0x40;
-						node = *(char**) (node + 0x3c);
-					} while (node != 0);
+						offset += sum + group->type_or_variation_count.s32 * 12;
+					}
+					count++;
+					set = *(char**) (set + 0x3c);
 				}
 			}
 			if (result == -1) {
 				sb_ReleaseSampleBank(0);
 			}
-			else {
-				result = 0;
-			}
-		}
-		else {
-			result = 0;
 		}
 	}
 	else {
 		result = -1;
+	}
+	if (result != -1) {
+		result = 0;
 	}
 	return result;
 }

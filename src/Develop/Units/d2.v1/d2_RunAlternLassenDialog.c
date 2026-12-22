@@ -4,7 +4,9 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/d3_object.h"
 
+#include "Develop/client_types.h"
 #include <string.h>
+extern pos14_7f4c00 gm_GameTime;
 extern char str_Locations_Friedhof_Friedhof[28];
 extern unsigned char g_entity_base[];
 
@@ -22,7 +24,7 @@ extern unsigned int dword_7e46ac;
 extern int dword_774654;
 extern int dword_772514;
 
-extern int d2_OpenTargetPicker(char*, int, int, void*);
+extern char* d2_OpenTargetPicker(char*, int, int, void*);
 extern void d2_InitPlayerBar(int, char);
 extern int d2_LoadForm(int, int, char*);
 extern void d2_SetOverlayAnimation(int, int);
@@ -57,6 +59,25 @@ struct entry_s {
 	unsigned char data[0x21c];
 };
 
+struct msg_s {
+	char pad0[4];
+	unsigned char kind;
+	char pad5[3];
+	int owner;
+	int target;
+	char pad10[0x18];
+	pos14_7f4c00 when;
+	unsigned char code;
+	char pad37;
+	int f_38;
+	char pad3c[0x1c];
+	int f_58;
+	int f_5c;
+	int f_60;
+	int f_64;
+	char pad68[0x90];
+};
+
 struct hand_s {
 	unsigned char pad[0x16c];
 	void* a16c;
@@ -69,7 +90,6 @@ struct hand_s {
 void d2_RunAlternLassenDialog(const unsigned char* entity)
 {
 	unsigned long query[20];
-	char msg[0xf8];
 	char text[0x200];
 	struct hand_s* hdl;
 	struct entry_s* found;
@@ -133,26 +153,23 @@ void d2_RunAlternLassenDialog(const unsigned char* entity)
 						d2_ShowModalMessageBox((char*) dword_14b556c, 0);
 					}
 					else {
-						memset(msg, 0, sizeof(msg));
-						msg[4] = 0x89;
-						msg[0x36] = 1;
-						((HE_MESSAGE_89*) msg)->f_64 = 4;
-						((HE_MESSAGE_HEADER*) msg)->f_8.s32 =
-							*(int*) (gm_EntityIdField + *(unsigned short*) (entity + 0x27) * 0x21c);
-						((HE_MESSAGE_HEADER*) msg)->f_c.s32 = *(int*) (entity + 1);
-						((HE_MESSAGE_HEADER*) msg)->game_time = dword_7f4c00;
-						((HE_MESSAGE_HEADER*) msg)->game_time_hour.s32 = dword_7f4c08;
-						((HE_MESSAGE_HEADER*) msg)->game_time_slice = dword_7f4c04;
-						((HE_MESSAGE_89*) msg)->f_60 = *(int*) (found->data + 4);
-						((HE_MESSAGE_HEADER*) msg)->f_38 = *(int*) (found->data + 4);
-						pe = (unsigned char*) hdl->a170;
-						((HE_MESSAGE_HEADER*) msg)->game_time_tail.u16 = word_7f4c0c;
-						((HE_MESSAGE_89*) msg)->f_5c = *(int*) (hdl->pad + 4);
-						if (pe != 0) {
-							((HE_MESSAGE_89*) msg)->f_58 = *(int*) (pe + 1);
+						struct msg_s msg;
+
+						memset(&msg, 0, sizeof(msg));
+						msg.kind = 0x89;
+						msg.code = 1;
+						msg.f_64 = 4;
+						msg.owner = *(int*) (gm_EntityIdField + *(unsigned short*) (entity + 0x27) * 0x21c);
+						msg.target = *(int*) (entity + 1);
+						msg.when = gm_GameTime;
+						msg.f_5c = *(int*) (hdl->pad + 4);
+						msg.f_60 = *(int*) (found->data + 4);
+						msg.f_38 = *(int*) (found->data + 4);
+						if (hdl->a170 != 0) {
+							msg.f_58 = *(int*) ((char*) hdl->a170 + 1);
 						}
 						else if (hdl->a16c != 0) {
-							((HE_MESSAGE_89*) msg)->f_58 = *(int*) ((char*) hdl->a16c + 1);
+							msg.f_58 = *(int*) ((char*) hdl->a16c + 1);
 						}
 						else {
 							selected = -1;
@@ -166,9 +183,9 @@ void d2_RunAlternLassenDialog(const unsigned char* entity)
 								100.0f,
 								&selected
 							);
-							((HE_MESSAGE_89*) msg)->f_58 = selected;
+							msg.f_58 = selected;
 						}
-						r = cm_SendCopyEntityData(msg);
+						r = cm_SendCopyEntityData((char*) &msg);
 						while (r != -1 && cm_GetCommandStatus(r) == 0) {
 							main_RunFrameLoop(0, 0x20007);
 						}

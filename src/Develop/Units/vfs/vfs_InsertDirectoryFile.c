@@ -46,6 +46,7 @@ char* vfs_GetDirPath(VFS_DIR*, VFS_DIR*, char*);
 
 /* Inferred name: inserts or updates sorted/pending directory file records. */
 /* ADDRESS: GOLDDE 0x0042ef10 */
+/* ADDRESS: GOLD 0x0042ef10 */
 void vfs_AddFile(
 	char* name,
 	VFS_DIR* dir,
@@ -61,14 +62,12 @@ void vfs_AddFile(
 	VFS_ITEM* it;
 	VFS_ITEM* prev;
 	VFS_DIR* found;
-	char* names;
 	int lo;
 	int hi;
 	int mid;
-	int i;
+	char* names;
 	int len;
-	char* dst;
-	int cnt;
+	int bytes;
 	char msg[0x400];
 	char dir_path[0x400];
 	if (dir->loaded != 0) {
@@ -93,20 +92,21 @@ void vfs_AddFile(
 					mid++;
 				}
 				len = strlen(name) + 1;
-				for (i = 0; i < dir->count; i++) {
-					len += strlen(dir->files[i].name) + 1;
+				for (lo = 0; lo < dir->count; lo++) {
+					len += strlen(dir->files[lo].name) + 1;
 				}
 				mem = m_alloc(len + (dir->count + 1) * sizeof(VFS_FILE), "vfs:AddFile(sorted, insert)");
-				dst = (char*) mem;
 				names = (char*) (mem + dir->count + 1);
-				for (i = 0; i < dir->count; i++) {
-					strcpy(names, dir->files[i].name);
-					dir->files[i].name = names;
-					names += strlen(dir->files[i].name) + 1;
+				for (lo = 0; lo < dir->count; lo++) {
+					strcpy(names, dir->files[lo].name);
+					dir->files[lo].name = names;
+					names += strlen(dir->files[lo].name) + 1;
 				}
-				i = mid * sizeof(VFS_FILE);
+				bytes = mid * sizeof(VFS_FILE);
 				{
 					char* src;
+					int i;
+					i = bytes;
 					src = (char*) (dir->files);
 #ifdef NOASM
 					{
@@ -145,11 +145,12 @@ void vfs_AddFile(
 					/* clang-format on */
 #endif
 				}
-				cnt = (dir->count - mid - 1) * sizeof(VFS_FILE);
 				{
 					char* dst2;
 					char* src;
-					src = (char*) (dir->files + mid + 1);
+					int cnt;
+					cnt = dir->count * sizeof(VFS_FILE) - bytes;
+					src = (char*) (dir->files + mid);
 					dst2 = (char*) (mem + mid + 1);
 #ifdef NOASM
 					{
@@ -188,16 +189,17 @@ void vfs_AddFile(
 					/* clang-format on */
 #endif
 				}
-				dst = (char*) mem;
 				m_FreeTracked(dir->files);
-				f = (VFS_FILE*) ((char*) mem + i);
 				dir->files = mem;
+				f = mem + mid;
 			}
 			else {
+				len = strlen(name) + 1;
 				dir->count = 0;
-				dir->files = m_alloc(strlen(name) + 1 + sizeof(VFS_FILE), "vfs:AddFile(sorted, first)");
-				f = dir->files;
-				names = (char*) (dir->files + 1);
+				mem = m_alloc(len + sizeof(VFS_FILE), "vfs:AddFile(sorted, first)");
+				dir->files = mem;
+				names = (char*) (mem + 1);
+				f = mem;
 			}
 			strcpy(names, name);
 			f->name = names;

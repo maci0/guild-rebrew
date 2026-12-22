@@ -134,6 +134,7 @@ extern int d2_ActiveDragState;
 #define ACTIVE_RELEASE (io_RightButtonReleased)
 #endif
 
+/* ADDRESS: GOLD 0x00477ec0 */
 /* ADDRESS: GOLDTL 0x004748b0 */
 /* ADDRESS: GOLDDETL 0x004675b0 */
 /* ADDRESS: GOLDDE 0x00477ed0 */
@@ -217,12 +218,22 @@ haveSelection:
 					ACTIVE_TEXT_X = v8;
 					ACTIVE_TEXT_Y = ACTIVE_SELECTION[2];
 					if (ACTIVE_CURSOR_ID == minusOne) {
+#if defined(REBREW_GOLD)
+						ACTIVE_CURSOR_ID = ((int (*)(int, int, int)) ACTIVE_CREATE)(
+							v8, ACTIVE_TEXT_Y - ACTIVE_TOOLTIP_OFFSET, ACTIVE_TOOLTIP_IMAGE);
+#else
 						v7 = ACTIVE_TEXT_Y - ACTIVE_TOOLTIP_OFFSET;
 						ACTIVE_CURSOR_ID = ACTIVE_CREATE((short) v8, (short) v7, ACTIVE_TOOLTIP_IMAGE);
+#endif
 					}
 					else {
+#if defined(REBREW_GOLD)
+						((void (*)(int, int, int)) ACTIVE_MOVE)(
+							v8, ACTIVE_TEXT_Y - ACTIVE_TOOLTIP_OFFSET, ACTIVE_CURSOR_ID);
+#else
 						v7 = ACTIVE_TEXT_Y - ACTIVE_TOOLTIP_OFFSET;
 						ACTIVE_MOVE(v8, v7, ACTIVE_CURSOR_ID);
+#endif
 					}
 				}
 				else if (ACTIVE_CURSOR_ID != minusOne) {

@@ -59,7 +59,6 @@ void he_UpdateErnten(char* harvest_action)
 	ENTITY_SLOT* worker;
 	char* plant_map;
 	char spname[0x40];
-	char pkt[0xf8];
 	char path[0x80];
 	char erm[0x80];
 	PLANT_RECORD* harvest_plant;
@@ -221,26 +220,23 @@ void he_UpdateErnten(char* harvest_action)
 										 2)) {
 									rec2 = plant_map + k * 0x18;
 									if (rec2 != 0) {
+										char pkt[0xf8];
 										int id;
-										int first = *(int*) rec2;
 
 										memset(pkt, 0, 0xf8);
-										pkt[4] = 0x28;
 										((HE_MESSAGE_HEADER*) pkt)->f_8.s32 =
 											*(int*) (gm_EntityIdField + ((HE_ACTION_RECORD*) harvest_action)->house *
 																			(int) sizeof(ENTITY_RECORD));
-										id = building->entity_id.s32;
-										((HE_MESSAGE_HEADER*) pkt)->f_c.s32 = id;
+										pkt[4] = 0x28;
 										((HE_MESSAGE_HEADER*) pkt)->f_10 = 1;
 										((HE_MESSAGE_HEADER*) pkt)->f_14 = 0;
-										((HE_MESSAGE_HEADER*) pkt)->game_time = gm_GameTime.a;
-										((HE_MESSAGE_HEADER*) pkt)->game_time_hour.s32 = gm_GameTime.b;
-										((HE_MESSAGE_HEADER*) pkt)->game_time_slice = gm_GameTime.c;
-										((HE_MESSAGE_HEADER*) pkt)->game_time_tail.s16 = gm_GameTime.d;
+										id = building->entity_id.s32;
+										((HE_MESSAGE_HEADER*) pkt)->f_c.s32 = id;
+										*(pos14_7f4c00*) (pkt + 0x28) = gm_GameTime;
+										*(int*) (pkt + 0x64) = *(int*) rec2;
 										pkt[0x36] = 1;
 										*(int*) (pkt + 0x58) = id;
 										*(int*) (pkt + 0x5c) = ((HE_ACTION_RECORD*) harvest_action)->f_b0;
-										*(int*) (pkt + 0x64) = first;
 										cm_SendCopyEntityData((int) pkt);
 									}
 									break;

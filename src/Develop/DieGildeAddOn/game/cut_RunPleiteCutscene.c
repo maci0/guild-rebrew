@@ -37,7 +37,6 @@ void sb_ReleaseSampleBank(void* h);
 void main_ExitToFrameHandler(int p);
 void gm_LiquidateEntityAssets(void* a, void* b, int c);
 void cut_RegisterEventCallbacks(void);
-
 /* ADDRESS: GOLDTL 0x004e3020 */
 /* ADDRESS: GOLDDETL 0x004cfa30 */
 /* ADDRESS: GOLDDE 0x004e1700 */
@@ -56,7 +55,9 @@ void cut_RunPleiteCutscene(void* arg)
 	unsigned char flags;
 
 	obj = (void*) gm_LookupEntityRecordById(*(void**) ((char*) arg + 0x34));
-#if defined(REBREW_GOLDDETL)
+#if defined(REBREW_GOLD)
+	mask = *(unsigned int*) 0x770ae4;
+#elif defined(REBREW_GOLDDETL)
 	mask = *(unsigned int*) 0x79cca4;
 #else
 	mask = *(unsigned int*) 0x7f4c04;

@@ -35,7 +35,6 @@ int d2_DrawWordWrappedText(int x, int y, int width, int height, int surface, int
 	D2_SHAPE_ENTRY* glyph;
 	int origin_x;
 	int origin_y;
-	int right;
 	int offset;
 	int word_count;
 	int used_width;
@@ -116,7 +115,6 @@ int d2_DrawWordWrappedText(int x, int y, int width, int height, int surface, int
 	text = (char*) text_address;
 	length = strlen(text);
 	if (length > 0) {
-		right = x + width;
 		do {
 			word = words[word_count];
 			strcpy(word, text + offset);
@@ -136,7 +134,7 @@ int d2_DrawWordWrappedText(int x, int y, int width, int height, int surface, int
 				x += d2_DefaultFontSpaceWidth;
 			}
 			++word_count;
-			if (x >= right || offset >= length || end[-1] == '~') {
+			if (x >= origin_x + width || offset >= length || end[-1] == '~') {
 				if (used_width > width) {
 					last = words[word_count - 1];
 					last_length = strlen(last);
@@ -226,11 +224,10 @@ int d2_DrawWordWrappedText(int x, int y, int width, int height, int surface, int
 										d2_DrawDepthIndex--;
 									}
 								}
-								draw_x += glyph->f_15;
-								draw_x += d2_DefaultFontSpacing;
+								draw_x += glyph->f_15 + d2_DefaultFontSpacing;
 							}
 						}
-						if (draw_x > d2_DefaultFontSpacing + right) {
+						if (draw_x > origin_x + width + d2_DefaultFontSpacing) {
 							draw_y += d2_FontHeight;
 							draw_x = origin_x;
 						}

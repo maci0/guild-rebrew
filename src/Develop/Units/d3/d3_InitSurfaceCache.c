@@ -12,6 +12,9 @@ extern void* g_633f08;
 #define SURFACE_CACHE_SLOTS g_633f08
 #define SURFACE_FORMATS_COMPATIBLE (*(unsigned char*) 0xfe7a0d)
 
+extern unsigned char g_fe7a0d;
+void d3_AllocTextureSurface(void* tex, unsigned int paletteCount, unsigned char* rgb);
+void d3d_SetTexturePaletteAndColorKey(unsigned int* desc, void* surface, unsigned int count, unsigned char* rgb);
 /* ADDRESS: GOLD 0x0045f600 */
 /* ADDRESS: GOLDDE 0x0045f610 */
 void d3_InitSurfaceCache(unsigned int capacity)
@@ -215,6 +218,7 @@ void d3_AllocTextureSurface(void* tex, unsigned int paletteCount, unsigned char*
 	}
 }
 
+/* ADDRESS: GOLD 0x0045f8c0 */
 /* ADDRESS: GOLDDE 0x0045f8d0 */
 void d3_AcquireCachedSurface(void* tex, unsigned int paletteCount, unsigned char* rgb)
 {
@@ -227,27 +231,27 @@ void d3_AcquireCachedSurface(void* tex, unsigned int paletteCount, unsigned char
 	unsigned char format_bit;
 
 	texture_bytes = (unsigned char*) tex;
-	cache_count = SURFACE_CACHE_USED;
-	slot_index = 0;
-	if (cache_count > 0) {
-		slot = (unsigned int*) SURFACE_CACHE_SLOTS;
-		cache_count = SURFACE_CACHE_CAPACITY;
-		if (cache_count > 0) {
+	cache_count = g_fb907c;
+	if (cache_count > 0U) {
+		cache_count = g_fb9080;
+		slot = g_633f08;
+		slot_index = 0U;
+		if (cache_count > 0U) {
 			width = *(unsigned int*) (texture_bytes + 0x74);
 			do {
 				if (slot[2] == width) {
 					texture_flags = texture_bytes[0x68];
-					format_bit = (unsigned char) ((texture_flags >> 2) & 1);
+					format_bit = (unsigned char) ((texture_flags >> 2) & 1U);
 					if (((unsigned char*) slot)[0x10] == format_bit) {
 						goto found;
 					}
-					if (SURFACE_FORMATS_COMPATIBLE != 0) {
+					if (g_fe7a0d != 0) {
 						goto found;
 					}
 				}
 				goto next;
 			found:
-				if (((texture_flags >> 3) & 1) == ((unsigned char*) slot)[0x11]) {
+				if (((texture_flags >> 3) & 1U) == ((unsigned char*) slot)[0x11]) {
 					goto match;
 				}
 			next:
@@ -260,9 +264,9 @@ void d3_AcquireCachedSurface(void* tex, unsigned int paletteCount, unsigned char
 	return;
 match:
 	slot[2] = 0;
-	cache_count = SURFACE_CACHE_USED - 1;
-	SURFACE_CACHE_USED = cache_count;
+	cache_count = g_fb907c - 1U;
+	g_fb907c = cache_count;
 	*(unsigned int*) (texture_bytes + 0x60) = slot[0];
 	*(unsigned int*) (texture_bytes + 0x64) = slot[1];
-	d3d_SetTexturePaletteAndColorKey(0, (void*) *(unsigned int*) (texture_bytes + 0x60), paletteCount, rgb);
+	d3d_SetTexturePaletteAndColorKey((unsigned int*) 0, (void*) *(unsigned int*) (texture_bytes + 0x60), paletteCount, rgb);
 }

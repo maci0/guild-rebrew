@@ -16,26 +16,19 @@ int sbs_LoadSampleBanks(char* sampleListPath, char* languageSuffix)
 	int result;
 	void* last_sample;
 	SBS_SET_RECORD* last_set;
-	void* new_record = 0;
 	void* sample_set;
 	char* token_cursor;
-	int zero_byte_count;
 
+	result = 0;
 	last_sample = 0;
-	if (sbs_BankManager != 0) {
-		goto fail;
-	}
+	if (sbs_BankManager == 0) {
 	list_file = fopen(sampleListPath, "rt");
-	if (list_file == 0) {
-		goto fail;
-	}
+	if (list_file != 0) {
 	sbs_BankManager = m_alloc(0x40, "sbs_Load");
 
-	if (sbs_BankManager == 0) {
-		result = -1;
-		goto done;
-	}
-	zero_byte_count = 0x40;
+	if (sbs_BankManager != 0) {
+	{
+	int zero_byte_count = 0x40;
 #ifdef NOASM
 	{
 		char* fill_dst_ = (char*) (sbs_BankManager);
@@ -72,41 +65,28 @@ int sbs_LoadSampleBanks(char* sampleListPath, char* languageSuffix)
 	}
 	/* clang-format on */
 #endif
-	if (fscanf(list_file, "%s", sbs_BankManager) == -1) {
-		result = -1;
-		goto after_banks;
 	}
-	token_cursor = sbs_BankManager;
-	for (;;) {
-		token_cursor = strstr(token_cursor, "~");
-		if (token_cursor == 0) {
-			break;
-		}
+	if (fscanf(list_file, "%s", sbs_BankManager) != -1) {
+	for (token_cursor = strstr(sbs_BankManager, "~"); token_cursor != 0;
+		 token_cursor = strstr(token_cursor + 1, "~")) {
 		*token_cursor = 0x20;
-		token_cursor++;
 	}
-	for (;;) {
-		if (fscanf(list_file, "%s", token_buffer) == -1) {
-			result = -1;
-			goto after_banks;
-		}
+	while (result == 0) {
+		if (fscanf(list_file, "%s", token_buffer) != -1) {
 		if (strcmp(token_buffer, "{EndOfSamples}") == 0) {
 			break;
 		}
-		new_record = m_alloc(0x108, "sbs_Load");
 		if (last_sample != 0) {
-			*(void**) ((char*) last_sample + 0x104) = new_record;
+			*(void**) ((char*) last_sample + 0x104) = m_alloc(0x108, "sbs_Load");
+			last_sample = *(void**) ((char*) last_sample + 0x104);
 		}
 		else {
-			*(void**) (sbs_BankManager + 0x38) = new_record;
+			last_sample = m_alloc(0x108, "sbs_Load");
+			*(void**) (sbs_BankManager + 0x38) = last_sample;
 		}
-		last_sample = new_record;
-		if (last_sample == 0) {
-			result = -1;
-			fclose(list_file);
-			return result;
-		}
-		zero_byte_count = 0x108;
+		if (last_sample != 0) {
+		{
+		int zero_byte_count = 0x108;
 #ifdef NOASM
 		{
 			char* fill_dst_ = (char*) (last_sample);
@@ -144,6 +124,7 @@ int sbs_LoadSampleBanks(char* sampleListPath, char* languageSuffix)
 		}
 		/* clang-format on */
 #endif
+		}
 		for (token_cursor = strstr(token_buffer, "~"); token_cursor != 0;
 			 token_cursor = strstr(token_cursor + 1, "~")) {
 			*token_cursor = 0x20;
@@ -156,34 +137,39 @@ int sbs_LoadSampleBanks(char* sampleListPath, char* languageSuffix)
 			strcat(token_buffer, (char*) last_sample + (token_cursor - token_buffer) + 5);
 		}
 		*(int*) ((char*) last_sample + 0x100) = sbs_GetFileSize(token_buffer);
-	}
-after_banks:
-	if (result != 0) {
-		goto done;
-	}
-	last_set = 0;
-	for (;;) {
-		last_sample = 0;
-		if (fscanf(list_file, "%s", token_buffer) == -1) {
-			result = -1;
-			goto done;
-		}
-		if (0 == strcmp(token_buffer, "{EndOfSampleBank}")) {
-			break;
-		}
-		new_record = m_alloc(0x40, "sbs_Load");
-		if (last_set != 0) {
-			last_set->next_set.vp = new_record;
 		}
 		else {
-			*(void**) (sbs_BankManager + 0x3c) = new_record;
-		}
-		sample_set = new_record;
-		if (sample_set == 0) {
 			result = -1;
-			goto done;
+			break;
 		}
-		zero_byte_count = 0x40;
+		}
+		else {
+			result = -1;
+			break;
+		}
+	}
+	}
+	else {
+		result = -1;
+	}
+	last_set = 0;
+	while (result == 0) {
+		last_sample = 0;
+		if (fscanf(list_file, "%s", token_buffer) != -1) {
+		if (strcmp(token_buffer, "{EndOfSampleBank}") == 0) {
+			break;
+		}
+		if (last_set != 0) {
+			last_set->next_set.vp = m_alloc(0x40, "sbs_Load");
+			sample_set = last_set->next_set.vp;
+		}
+		else {
+			sample_set = m_alloc(0x40, "sbs_Load");
+			*(void**) (sbs_BankManager + 0x3c) = sample_set;
+		}
+		if (sample_set != 0) {
+		{
+		int zero_byte_count = 0x40;
 #ifdef NOASM
 		{
 			char* fill_dst_ = (char*) (sample_set);
@@ -221,32 +207,28 @@ after_banks:
 		}
 		/* clang-format on */
 #endif
+		}
 		for (token_cursor = strstr(token_buffer, "~"); token_cursor != 0;
 			 token_cursor = strstr(token_cursor + 1, "~")) {
 			*token_cursor = 0x20;
 		}
 		strncpy(sample_set, token_buffer, 0x32);
 		for (;;) {
-			if (fscanf(list_file, "%s", token_buffer) == -1) {
-				result = -1;
-				goto done;
-			}
-			if (0 == strcmp(token_buffer, "{EndOfVariation}")) {
+			if (fscanf(list_file, "%s", token_buffer) != -1) {
+			if (strcmp(token_buffer, "{EndOfVariation}") == 0) {
 				break;
 			}
-			new_record = m_alloc(0x108, "sbs_Load");
 			if (last_sample != 0) {
-				*(void**) ((char*) last_sample + 0x104) = new_record;
+				*(void**) ((char*) last_sample + 0x104) = m_alloc(0x108, "sbs_Load");
+				last_sample = *(void**) ((char*) last_sample + 0x104);
 			}
 			else {
-				*(void**) ((char*) sample_set + 0x38) = new_record;
+				*(void**) ((char*) sample_set + 0x38) = m_alloc(0x108, "sbs_Load");
+				last_sample = *(void**) ((char*) sample_set + 0x38);
 			}
-			last_sample = new_record;
-			if (last_sample == 0) {
-				result = -1;
-				goto done;
-			}
-			zero_byte_count = 0x108;
+			if (last_sample != 0) {
+			{
+			int zero_byte_count = 0x108;
 #ifdef NOASM
 			{
 				char* fill_dst_ = (char*) (last_sample);
@@ -284,6 +266,7 @@ after_banks:
 			}
 			/* clang-format on */
 #endif
+			}
 			for (token_cursor = strstr(token_buffer, "~"); token_cursor != 0;
 				 token_cursor = strstr(token_cursor + 1, "~")) {
 				*token_cursor = 0x20;
@@ -300,12 +283,37 @@ after_banks:
 				*(int*) (sbs_BankManager + 0x34) += *(int*) ((char*) last_sample + 0x100);
 				*(int*) ((char*) sample_set + 0x34) += *(int*) ((char*) last_sample + 0x100);
 			}
+			}
+			else {
+				result = -1;
+				goto done;
+			}
+			}
+			else {
+				result = -1;
+				goto done;
+			}
 		}
 		last_set = sample_set;
+		}
+		else {
+			result = -1;
+			break;
+		}
+		}
+		else {
+			result = -1;
+			break;
+		}
+	}
+	}
+	else {
+		result = -1;
 	}
 done:
 	fclose(list_file);
 	return result;
-fail:
+	}
+	}
 	return -1;
 }

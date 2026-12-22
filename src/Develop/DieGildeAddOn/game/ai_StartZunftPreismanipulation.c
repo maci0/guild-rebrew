@@ -32,9 +32,13 @@ int gm_MapBuildingCatToGuildSlot(int);
 int ai_EvalRecipePriceRatios(Calc*);
 unsigned short gm_RandomMod(int);
 
+/* Building categories that belong to a guild, one bit per category. */
+static const unsigned __int64 guild_category_mask = 0x744180;
+
 /* ADDRESS: GOLDTL 0x0049f6d0 */
 /* ADDRESS: GOLDDETL 0x0048e100 */
 /* ADDRESS: GOLDDE 0x0049fc90 */
+/* ADDRESS: GOLD 0x0049fc90 */
 unsigned int ai_StartZunftPreismanipulation(
 	int parent_method,
 	unsigned short* actorEntity,
@@ -46,13 +50,12 @@ unsigned int ai_StartZunftPreismanipulation(
 	int matched[7];
 	int total[7];
 	int ids[7];
+	unsigned __int64 bits;
 	float scores[7];
 	unsigned char* ent;
 	GebProt_49f6d0* rec;
-	int off;
 	int i;
 	int kind;
-	unsigned __int64 bits;
 	int k;
 	int best;
 	int tie;
@@ -180,8 +183,8 @@ unsigned int ai_StartZunftPreismanipulation(
 	}
 	/* clang-format on */
 #endif
-	for (off = 0; off < 0xa900; off += 0xa9) {
-		ent = lpGebaeudeINST + off;
+	for (i = 0; i < 0x100; i++) {
+		ent = lpGebaeudeINST + i * 0xa9;
 		if (ent[0] == 0) {
 			continue;
 		}
@@ -191,28 +194,27 @@ unsigned int ai_StartZunftPreismanipulation(
 		rec = &((GebProt_49f6d0*) lpGebaeudePROT)[ent[0]];
 		bits = 0;
 		if (rec->type > 0x1f) {
-			bits = (unsigned __int64) (1u << (rec->type - 0x20)) << 32;
+			((unsigned int*) &bits)[1] = 1 << (rec->type - 0x20);
 		}
 		else {
-			bits = 1u << rec->type;
+			((unsigned int*) &bits)[0] = 1 << rec->type;
 		}
-		if (((unsigned int) bits & 0x744180) == 0 && ((unsigned int) (bits >> 32) & 0) == 0) {
-			continue;
-		}
-		kind = gm_MapBuildingCatToGuildSlot(rec->type);
-		if (kind == 0 || kind > 7) {
-			continue;
-		}
-		kind--;
-		if (*(unsigned short*) (ent + 0x27) == actorEntity[0]) {
-			matched[kind] += rec->level;
-		}
-		total[kind] += rec->level;
-		if (ids[kind] == 0) { /* NOLINT(bugprone-branch-clone): preserve native candidate selection order. */
-			ids[kind] = ent[0];
-		}
-		else if (rec->level > ((GebProt_49f6d0*) lpGebaeudePROT)[ids[kind]].level) {
-			ids[kind] = ent[0];
+		if (((unsigned int) bits & (unsigned int) guild_category_mask) || ((unsigned int) (bits >> 32) & (unsigned int) (guild_category_mask >> 32))) {
+			kind = gm_MapBuildingCatToGuildSlot(rec->type);
+			if (kind == 0 || kind > 7) {
+				continue;
+			}
+			kind--;
+			if (*(unsigned short*) (ent + 0x27) == actorEntity[0]) {
+				matched[kind] += rec->level;
+			}
+			total[kind] += rec->level;
+			if (ids[kind] == 0) { /* NOLINT(bugprone-branch-clone): preserve native candidate selection order. */
+				ids[kind] = ent[0];
+			}
+			else if (rec->level > ((GebProt_49f6d0*) lpGebaeudePROT)[ids[kind]].level) {
+				ids[kind] = ent[0];
+			}
 		}
 	}
 	k = -1;
@@ -228,11 +230,11 @@ unsigned int ai_StartZunftPreismanipulation(
 		if (count >= 0xf) {
 			count = 0xf;
 		}
+		total[i] = count;
 		have = matched[i];
 		if (have >= 0xf) {
 			have = 0xf;
 		}
-		total[i] = count;
 		matched[i] = have;
 		if (count > 0 && ai_EvalRecipePriceRatios(&calc[i])) {
 			score = ((float) total[i] + 1.0f - (float) matched[i]) / (float) total[i] *
@@ -266,15 +268,12 @@ unsigned int ai_StartZunftPreismanipulation(
 		tie = -1;
 	}
 	if (calc[best].avg < 1.0f || matched[best] * 2 + 1 >= total[best]) {
-		if (1.0f < calc[k].avg) {
-			return 0;
-		}
-		if (matched[k] == 0) {
+		if (calc[k].avg > 1.0f || matched[k] == 0) {
 			return 0;
 		}
 		tie = 1;
 	}
-	else if (tie == 0) {
+	if (tie == 0) {
 		tie = (gm_RandomMod(4) & 0xffff) - 1;
 	}
 	if (tie == -1 || tie == 1) {

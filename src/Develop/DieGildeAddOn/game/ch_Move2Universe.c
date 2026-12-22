@@ -27,10 +27,10 @@ extern char str_dummy_EINGANG[];
 #else
 #define ch_UNIVERSE_STRIDE 0x3dc
 #endif
-
 /* ADDRESS: GOLDTL 0x00407390 */
 /* ADDRESS: GOLDDETL 0x00406530 */
 /* ADDRESS: GOLDDE 0x004067f0 */
+/* ADDRESS: GOLD 0x004067f0 */
 void ch_Move2Universe(char* handlung_rec)
 {
 	char* action;
@@ -72,10 +72,10 @@ void ch_Move2Universe(char* handlung_rec)
 
 		saved = d3_CurrentContextIndex;
 		d3_SelectSceneContext(*(int*) (action + 0x30), 1);
-		renderSceneId = ch_RenderSceneId;
+		contextIndex = *(int*) (action + 0x30);
 		characterSceneId = *(int*) (character + 0x2c);
-		if (*(int*) (action + 0x30) == 0) {
-			if (renderSceneId == characterSceneId) {
+		if (contextIndex == 0) {
+			if (ch_RenderSceneId == characterSceneId) {
 				SelectTextureSet(
 					*(void**) (character + 0x34),
 					(char*) *(int*) (*(int*) (character + 0x34) + 0x1ec) + 0xf4,
@@ -84,8 +84,8 @@ void ch_Move2Universe(char* handlung_rec)
 				);
 			}
 		}
-		else {
-			if (renderSceneId == characterSceneId) {
+		else if (contextIndex != 0) {
+			if (ch_RenderSceneId == characterSceneId) {
 				SelectTextureSet(
 					*(void**) (character + 0x34),
 					(char*) *(int*) (*(int*) (character + 0x34) + 0x1ec) + 0xf4,
