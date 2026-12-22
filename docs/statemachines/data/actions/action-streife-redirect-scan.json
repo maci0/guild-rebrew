@@ -285,7 +285,7 @@
     }
   ],
   "notes": [
-    "he_RedirectStreifeSelection is SIZE_MISMATCH in all three client editions. The GOLDTL native code at 0x00531320 (757 bytes) was read in full and agrees with the C body in every branch. GOLD (0x0052bbf0) and GOLDDETL (0x00519ca0) were disassembled too: all 217 instructions equal GOLDTL apart from absolute addresses (the scan tables and callees), so the machine holds for all three editions.",
+    "he_RedirectStreifeSelection was SIZE_MISMATCH at the time in all three client editions. The GOLDTL native code at 0x00531320 (757 bytes) was read in full and agrees with the C body in every branch. GOLD (0x0052bbf0) and GOLDDETL (0x00519ca0) were disassembled too: all 217 instructions equal GOLDTL apart from absolute addresses (the scan tables and callees), so the machine holds for all three editions.",
     "The scan state is a local variable; nothing persists between calls except the cleared selection flags and the edited member slots of the Streife action.",
     "In state 0x43 a row must have the stored first group. That group is only stored by the collecting branch, where it differs from the target group, so the walk branch of state 0x43 (0x0053153a) can only run when the stored group is still 0 and he_StreifeTargetGroup is 0 too. The machine keeps the branch because the code has it.",
     "The Streife action itself (kind 0x43, he_InitStreife and he_UpdateRobberyAction) is documented by its own machine."

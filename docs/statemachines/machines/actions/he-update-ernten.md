@@ -101,12 +101,12 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_UpdateErnten` | native disassembly | NEAR_MATCHING | GOLDTL `0x00565ab0` | [`he_UpdateErnten.c`](../../../../src/Develop/DieGildeAddOn/game/he_UpdateErnten.c) |
+| `he_UpdateErnten` | native disassembly | RELOC | GOLDTL `0x00565ab0` | [`he_UpdateErnten.c`](../../../../src/Develop/DieGildeAddOn/game/he_UpdateErnten.c) |
 | `he_StartErnten` | C source | RELOC | GOLDTL `0x00565980` | [`he_StartErnten.c`](../../../../src/Develop/DieGildeAddOn/game/he_StartErnten.c) |
 
 ## Notes
 
-- he_UpdateErnten is NEAR_MATCHING in GOLDTL and GOLDDETL and SIZE_MISMATCH in GOLD. The transitions were checked against the GOLDTL disassembly at 0x00565ab0 (jump table at 0x005660b0, index action_state + 2). The C body in he_UpdateErnten.c shows the same control flow.
+- he_UpdateErnten was NEAR_MATCHING at the time in GOLDTL and GOLDDETL and SIZE_MISMATCH in GOLD. The transitions were checked against the GOLDTL disassembly at 0x00565ab0 (jump table at 0x005660b0, index action_state + 2). The C body in he_UpdateErnten.c shows the same control flow.
 - States 0 and 2 share the tail at 0x00565e37 that copies gm_GameTime to +0x52, calls gm_AddTime and increments action_state.
 - script_running is a simplification: the script id is only stored when the script file exists and loads.
 - Registered in he_RegisterActionHandlers.c:189 as kind 0x28.

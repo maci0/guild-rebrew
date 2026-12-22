@@ -67,7 +67,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunSoeldnerbuchDialog` | native disassembly | SIZE_MISMATCH | GOLDTL `0x005b7880` | [`d2_RunSoeldnerbuchDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunSoeldnerbuchDialog.c) |
+| `d2_RunSoeldnerbuchDialog` | native disassembly | RELOC | GOLDTL `0x005b7880` | [`d2_RunSoeldnerbuchDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunSoeldnerbuchDialog.c) |
 
 ## Notes
 

@@ -144,7 +144,7 @@ stateDiagram-v2
 | `d3_StepAnimFrame` | C source | EXACT | GOLDTL `0x004321a0` | [`d3_anim_frames.c`](../../../../src/Develop/Units/d3/d3_anim_frames.c) |
 | `d3_SetAnimFrame` | C source | RELOC | GOLDTL `0x00436a00` | [`d3_anim_frames.c`](../../../../src/Develop/Units/d3/d3_anim_frames.c) |
 | `d3_ReleaseObjectResources` | C source | RELOC | GOLDTL `0x00439c90` | [`d3_object.c`](../../../../src/Develop/Units/d3/d3_object.c) |
-| `ch_WalkOnPath58` | native disassembly | SIZE_MISMATCH | GOLDTL `0x0040aa00` | [`ch_WalkOnPath58.c`](../../../../src/Develop/DieGildeAddOn/game/ch_WalkOnPath58.c) |
+| `ch_WalkOnPath58` | native disassembly | RELOC | GOLDTL `0x0040aa00` | [`ch_WalkOnPath58.c`](../../../../src/Develop/DieGildeAddOn/game/ch_WalkOnPath58.c) |
 
 ## Sub-machines
 

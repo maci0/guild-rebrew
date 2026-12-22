@@ -125,7 +125,7 @@ stateDiagram-v2
 
 ## Notes
 
-- d2_DispatchDebugHotkey is SIZE_MISMATCH. The jump table (targets at 0x0053656c, index bytes at 0x005365a8) and every guard were read from the native code. The C source agrees with them.
+- d2_DispatchDebugHotkey was SIZE_MISMATCH when this was read. The jump table (targets at 0x0053656c, index bytes at 0x005365a8) and every guard were read from the native code. The C source agrees with them.
 - The key letters assume a QWERTY layout. On a German keyboard the same scancodes carry the same letters for all keys used here.
 - Byte +0x166 is the public office held (0 for none; +0x167 is the highest office so far, +0x168 the office applied for, +0x169 the guild office 0x1E..0x21). A toggles it on the local player, and D picks the first other office holder.
 - No other machine models this function; debug-key-mode (game-rules) covers the caller gm_DispatchDebugMode.

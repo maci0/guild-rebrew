@@ -113,7 +113,7 @@ stateDiagram-v2
 | `amt_ReleaseEntityOffices` | C source | RELOC | GOLDTL `0x004e89e0` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 | `amt_SwapOfficeOccupants` | C source | RELOC | GOLDTL `0x004e8810` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 | `amt_ValidateOfficeApplication` | native disassembly | SIZE_MISMATCH | GOLDTL `0x004e7ff0` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
-| `amt_SyncAllOfficeSlots` | native disassembly | NEAR_MATCHING | GOLDTL `0x004ea350` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
+| `amt_SyncAllOfficeSlots` | native disassembly | RELOC | GOLDTL `0x004ea350` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 | `amt_ProcessPrivilegeIncome` | C source | RELOC | GOLDTL `0x004fcda0` | [`amt_ProcessPrivilegeIncome.c`](../../../../src/Develop/DieGildeAddOn/game/amt_ProcessPrivilegeIncome.c) |
 | `amt_InitRulerEntity` | C source | RELOC | GOLDTL `0x004adcd0` | [`amt_InitRulerEntity.c`](../../../../src/Develop/DieGildeAddOn/game/amt_InitRulerEntity.c) |
 | `amt_NominateSpecialOfficeCandidates` | C source | RELOC | GOLDTL `0x004ad2e0` | [`amt_NominateSpecialOfficeCandidates.c`](../../../../src/Develop/DieGildeAddOn/game/amt_NominateSpecialOfficeCandidates.c) |

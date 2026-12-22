@@ -124,14 +124,14 @@
       "actions": [
         "bank = 0"
       ],
-      "src": "d2_InitOverlayState.c:67",
+      "src": "d2_InitOverlayState.c:68",
       "doc": "The overlay reset forgets the bank pointer; the next draw fetches it again."
     },
     {
       "from": "unloaded",
       "to": "unloaded",
       "event": "init",
-      "src": "d2_InitOverlayState.c:67",
+      "src": "d2_InitOverlayState.c:68",
       "doc": "The pointer is already 0; the reset recreates the overlay surfaces only."
     }
   ],

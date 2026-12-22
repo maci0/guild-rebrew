@@ -57,19 +57,19 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | exec |  | Validate request | The result fields of the request are cleared and the request is checked. | `goods_changed = 0`<br>`marked = 0` |  | `aemter.c:4593` |
-| 1 | Validate request | automatic | `request_kind != 3` | Nothing done | The request is not a price manipulation request. |  |  | `aemter.c:4595` |
-| 2 | Validate request | automatic | `direction != 1 && direction != -1` | Nothing done | The request names neither a price rise nor a price cut. |  |  | `aemter.c:4598` |
-| 3 | Validate request | automatic | `guild < 1 \|\| guild > 7` | Nothing done | The guild number is out of range. |  |  | `aemter.c:4601` |
-| 4 | Validate request | automatic | `!category_known` | Nothing done | The guild has no building category. |  |  | `aemter.c:4605` |
-| 5 | Validate request | automatic |  | Find building and products | The request is valid. The town's buildings of the guild's trade are searched. |  | `gm_MapZunftToBuildingCategory` `gm_StartFilteredEntitySearch` | `aemter.c:4608` |
-| 6 | Find building and products | automatic | `!building_found` | Nothing done | The town has no such building, so the guild has no goods to manipulate. |  |  | `aemter.c:4620` |
-| 7 | Find building and products | automatic | `!recipe_found` | Nothing done | The building type produces nothing according to the recipe table. |  |  | `aemter.c:4632` |
-| 8 | Find building and products | automatic | `products == 0` | Nothing done | The recipe row lists no products. |  |  | `aemter.c:4646` |
-| 9 | Find building and products | automatic |  | Change market prices | The products are shuffled and the first one or two are picked. The factor is 1.2 + (random + 1) * skill * 0.4 for a rise, or 1.0 minus (0.2 + (random + 1) * skill * 0.3) for a cut, with skill number 2 of the actor. |  | `gm_GenerateShuffledIndices` `gm_GetEntitySkill` `gm_RandomFloat01` | `aemter.c:4649` |
-| 10 | Change market prices | automatic | `!market_has_first` | Nothing done | The market does not trade the first product. Nothing changes and the privilege stays unused. |  |  | `aemter.c:4666` |
-| 11 | Change market prices | automatic | `market_has_second && products > 1` | Prices changed | Both goods get the new price factor. The privilege is marked used, the actor loses 3 action points, players get text 0x1655 (rise) or 0x1659 (cut) and the acting local player sees it as a message box. | `goods_changed = 2`<br>`marked = 1` | `cm_SendMarktSlotDelta` `cm_RequestChangeBits` `gm_ModifyHealth` `he_PostEntityMessage` `d2_ShowModalMessageBox` | `aemter.c:4673` |
-| 12 | Change market prices | automatic |  | Prices changed | Only the first product gets the new price factor. The same mark, action point cost and news follow. | `goods_changed = 1`<br>`marked = 1` | `cm_SendMarktSlotDelta` `cm_RequestChangeBits` `gm_ModifyHealth` `he_PostEntityMessage` `d2_ShowModalMessageBox` | `aemter.c:4670` |
+| 0 | Idle | exec |  | Validate request | The result fields of the request are cleared and the request is checked. | `goods_changed = 0`<br>`marked = 0` |  | `aemter.c:4590` |
+| 1 | Validate request | automatic | `request_kind != 3` | Nothing done | The request is not a price manipulation request. |  |  | `aemter.c:4592` |
+| 2 | Validate request | automatic | `direction != 1 && direction != -1` | Nothing done | The request names neither a price rise nor a price cut. |  |  | `aemter.c:4595` |
+| 3 | Validate request | automatic | `guild < 1 \|\| guild > 7` | Nothing done | The guild number is out of range. |  |  | `aemter.c:4598` |
+| 4 | Validate request | automatic | `!category_known` | Nothing done | The guild has no building category. |  |  | `aemter.c:4602` |
+| 5 | Validate request | automatic |  | Find building and products | The request is valid. The town's buildings of the guild's trade are searched. |  | `gm_MapZunftToBuildingCategory` `gm_StartFilteredEntitySearch` | `aemter.c:4605` |
+| 6 | Find building and products | automatic | `!building_found` | Nothing done | The town has no such building, so the guild has no goods to manipulate. |  |  | `aemter.c:4617` |
+| 7 | Find building and products | automatic | `!recipe_found` | Nothing done | The building type produces nothing according to the recipe table. |  |  | `aemter.c:4629` |
+| 8 | Find building and products | automatic | `products == 0` | Nothing done | The recipe row lists no products. |  |  | `aemter.c:4643` |
+| 9 | Find building and products | automatic |  | Change market prices | The products are shuffled and the first one or two are picked. The factor is 1.2 + (random + 1) * skill * 0.4 for a rise, or 1.0 minus (0.2 + (random + 1) * skill * 0.3) for a cut, with skill number 2 of the actor. |  | `gm_GenerateShuffledIndices` `gm_GetEntitySkill` `gm_RandomFloat01` | `aemter.c:4646` |
+| 10 | Change market prices | automatic | `!market_has_first` | Nothing done | The market does not trade the first product. Nothing changes and the privilege stays unused. |  |  | `aemter.c:4663` |
+| 11 | Change market prices | automatic | `market_has_second && products > 1` | Prices changed | Both goods get the new price factor. The privilege is marked used, the actor loses 3 action points, players get text 0x1655 (rise) or 0x1659 (cut) and the acting local player sees it as a message box. | `goods_changed = 2`<br>`marked = 1` | `cm_SendMarktSlotDelta` `cm_RequestChangeBits` `gm_ModifyHealth` `he_PostEntityMessage` `d2_ShowModalMessageBox` | `aemter.c:4670` |
+| 12 | Change market prices | automatic |  | Prices changed | Only the first product gets the new price factor. The same mark, action point cost and news follow. | `goods_changed = 1`<br>`marked = 1` | `cm_SendMarktSlotDelta` `cm_RequestChangeBits` `gm_ModifyHealth` `he_PostEntityMessage` `d2_ShowModalMessageBox` | `aemter.c:4667` |
 
 ## Events
 

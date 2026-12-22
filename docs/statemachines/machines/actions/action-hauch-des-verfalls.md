@@ -143,7 +143,7 @@ stateDiagram-v2
 
 ## Notes
 
-- he_RunHauchDesVerfalls is SIZE_MISMATCH in GOLDTL and GOLDDETL; all run transitions were read from the GOLDTL disassembly at 0x00578a10 (jump table at 0x00578df0, five cases). The C body in he_RunHauchDesVerfalls.c has the same control flow.
+- he_RunHauchDesVerfalls was SIZE_MISMATCH at the time in GOLDTL and GOLDDETL; all run transitions were read from the GOLDTL disassembly at 0x00578a10 (jump table at 0x00578df0, five cases). The C body in he_RunHauchDesVerfalls.c has the same control flow.
 - he_NotifyHauchDesVerfalls posts text 0x40ad as message 0x5fa (sound str_NACHRICHTEN_FRIEDHOF_00) to the house; a nonzero last argument appends text 0x40ae with the agent role title.
 - In state 2 a second lookup of the agent failing writes -1 (0x00578ac9); the machine covers this with the per-call agent check.
 - he_StartHauchDesVerfalls returns without doing anything when bit 4 of flags is set.

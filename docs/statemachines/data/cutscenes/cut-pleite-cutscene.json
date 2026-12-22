@@ -114,7 +114,7 @@
         "evt_StartGfxScript",
         "cut_WaitForTimeoutOrInput"
       ],
-      "src": "cut_RunPleiteCutscene.c:84",
+      "src": "cut_RunPleiteCutscene.c:85",
       "doc": "The scene opens."
     },
     {
@@ -124,7 +124,7 @@
       "calls": [
         "d3snd_QueueSoundIfAllowed"
       ],
-      "src": "cut_RunPleiteCutscene.c:91",
+      "src": "cut_RunPleiteCutscene.c:92",
       "doc": "The speaker begins."
     },
     {
@@ -134,7 +134,7 @@
       "calls": [
         "d3_CreateSceneRain"
       ],
-      "src": "cut_RunPleiteCutscene.c:97",
+      "src": "cut_RunPleiteCutscene.c:98",
       "doc": "The weather turns bad."
     },
     {
@@ -144,7 +144,7 @@
       "calls": [
         "d3snd_QueueSoundIfAllowed"
       ],
-      "src": "cut_RunPleiteCutscene.c:100",
+      "src": "cut_RunPleiteCutscene.c:101",
       "doc": "The speaker goes on."
     },
     {
@@ -154,7 +154,7 @@
       "calls": [
         "d2_ShowMessageBox"
       ],
-      "src": "cut_RunPleiteCutscene.c:115",
+      "src": "cut_RunPleiteCutscene.c:116",
       "doc": "The scene is over."
     },
     {
@@ -164,7 +164,7 @@
       "calls": [
         "d2_ShowMessageBox"
       ],
-      "src": "cut_RunPleiteCutscene.c:90",
+      "src": "cut_RunPleiteCutscene.c:91",
       "doc": "The player has seen enough."
     },
     {
@@ -174,7 +174,7 @@
       "calls": [
         "d2_ShowMessageBox"
       ],
-      "src": "cut_RunPleiteCutscene.c:95",
+      "src": "cut_RunPleiteCutscene.c:96",
       "doc": "The player has seen enough."
     },
     {
@@ -184,7 +184,7 @@
       "calls": [
         "d2_ShowMessageBox"
       ],
-      "src": "cut_RunPleiteCutscene.c:98",
+      "src": "cut_RunPleiteCutscene.c:99",
       "doc": "The player has seen enough."
     },
     {
@@ -194,7 +194,7 @@
       "calls": [
         "d2_ShowMessageBox"
       ],
-      "src": "cut_RunPleiteCutscene.c:103",
+      "src": "cut_RunPleiteCutscene.c:104",
       "doc": "The player has seen enough."
     },
     {
@@ -217,7 +217,7 @@
         "msx_RestoreMusicIfAllowed",
         "main_ExitToFrameHandler"
       ],
-      "src": "cut_RunPleiteCutscene.c:129",
+      "src": "cut_RunPleiteCutscene.c:130",
       "doc": "The scene is torn down, the family head's health is set to 0 and the game is left for the main menu."
     },
     {
@@ -239,7 +239,7 @@
         "msx_RestoreMusicIfAllowed",
         "gm_LiquidateEntityAssets"
       ],
-      "src": "cut_RunPleiteCutscene.c:133",
+      "src": "cut_RunPleiteCutscene.c:134",
       "doc": "The scene is torn down and house and goods of the family are sold off."
     }
   ]

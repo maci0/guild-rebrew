@@ -223,7 +223,7 @@ stateDiagram-v2
 | `d2_UpdateProgressBar` | C source | RELOC | GOLDTL `0x004e6e20` | [`d2_group.c`](../../../../src/Develop/Units/d2.v1/d2_group.c) |
 | `d2_LoadForm` | native disassembly | SIZE_MISMATCH | GOLDTL `0x00470820` | [`d2_LoadForm.c`](../../../../src/Develop/Units/d2.v1/d2_LoadForm.c) |
 | `d2_DestroyElement` | C source | RELOC | GOLDTL `0x0046b2b0` | [`d2_DestroyElement.c`](../../../../src/Develop/Units/d2.v1/d2_DestroyElement.c) |
-| `d2_CreateWindow` | native disassembly | NEAR_MATCHING | GOLDTL `0x0046e940` | [`d2_CreateWindow.c`](../../../../src/Develop/Units/d2.v1/d2_CreateWindow.c) |
+| `d2_CreateWindow` | native disassembly | RELOC | GOLDTL `0x0046e940` | [`d2_CreateWindow.c`](../../../../src/Develop/Units/d2.v1/d2_CreateWindow.c) |
 | `d2_UpdateMouseHoverAndScroll` | C source | RELOC | GOLDTL `0x00473b10` | [`d2_UpdateMouseHoverAndScroll.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateMouseHoverAndScroll.c) |
 | `d2_MarkDialogFormControls` | C source | RELOC | GOLDTL `0x00533cf0` | [`d2_MarkDialogFormControls.c`](../../../../src/Develop/Units/d2.v1/d2_MarkDialogFormControls.c) |
 | `d2_OpenInputIcon` | C source | RELOC | GOLDTL `0x00467240` | [`d2_OpenInputIcon.c`](../../../../src/Develop/Units/d2.v1/d2_OpenInputIcon.c) |
@@ -240,7 +240,7 @@ stateDiagram-v2
 | `d2_RenderMarkupText` | native disassembly | SIZE_MISMATCH | GOLDTL `0x0046c5a0` | [`d2_RenderMarkupText.c`](../../../../src/Develop/Units/d2.v1/d2_RenderMarkupText.c) |
 | `d2_AppendPlaceholderMarkup` | native disassembly | SIZE_MISMATCH | GOLDTL `0x0051c840` | [`d2_AppendPlaceholderMarkup.c`](../../../../src/Develop/Units/d2.v1/d2_AppendPlaceholderMarkup.c) |
 | `d2_UpdateWindowDrag` | C source | RELOC | GOLDTL `0x005b0f00` | [`d2_UpdateWindowDrag.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateWindowDrag.c) |
-| `d2_UpdateWindowScroll` | native disassembly | NEAR_MATCHING | GOLDTL `0x0046c310` | [`d2_UpdateWindowScroll.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateWindowScroll.c) |
+| `d2_UpdateWindowScroll` | native disassembly | RELOC | GOLDTL `0x0046c310` | [`d2_UpdateWindowScroll.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateWindowScroll.c) |
 
 ## Sub-machines
 

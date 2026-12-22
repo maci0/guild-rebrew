@@ -37,9 +37,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Empty | acquire |  | Bound to a shadow | The first empty slot of the pool is taken. A new texture named shadow* is created in the requested size. |  | `d3_BindShadowMapTexture` `d3_CreateTexture` | `d3_shadow_textures.c:119` |
-| 1 | Bound to a shadow | acquire | `no_empty && same_size && oldest && age > max_age` | Bound to a shadow | The oldest slot of the right size has not been used for long enough. It changes owner and keeps its texture, so nothing is allocated. |  | `d3_BindShadowMapTexture` | `d3_shadow_textures.c:123` |
-| 2 | Bound to a shadow | acquire | `no_empty && same_flag && oldest && age > 1` | Bound to a shadow | No slot of the right size is free. The oldest slot of any size that was not used in the last frame is taken, its texture released and a new one created. |  | `d3_BindShadowMapTexture` `d3_ReleaseTexture` `d3_CreateTexture` | `d3_shadow_textures.c:135` |
+| 0 | Empty | acquire |  | Bound to a shadow | The first empty slot of the pool is taken. A new texture named shadow* is created in the requested size. |  | `d3_BindShadowMapTexture` `d3_CreateTexture` | `d3_shadow_textures.c:123` |
+| 1 | Bound to a shadow | acquire | `no_empty && same_size && oldest && age > max_age` | Bound to a shadow | The oldest slot of the right size has not been used for long enough. It changes owner and keeps its texture, so nothing is allocated. |  | `d3_BindShadowMapTexture` | `d3_shadow_textures.c:127` |
+| 2 | Bound to a shadow | acquire | `no_empty && same_flag && oldest && age > 1` | Bound to a shadow | No slot of the right size is free. The oldest slot of any size that was not used in the last frame is taken, its texture released and a new one created. |  | `d3_BindShadowMapTexture` `d3_ReleaseTexture` `d3_CreateTexture` | `d3_shadow_textures.c:139` |
 
 ## Events
 

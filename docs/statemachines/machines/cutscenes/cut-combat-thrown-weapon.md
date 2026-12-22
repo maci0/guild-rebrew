@@ -44,8 +44,8 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Swinging | release | `pot && is_host` | Pot grenade flies | The pot grenade leaves the hand and the host counts one less. | `stock = stock - 1` | `gm_FindEntityActiveItem` `cm_RequestChangeAttribute` `cut_SpawnBombThrow` | `cut_FinishPotThrow.c:33` |
 | 1 | Swinging | release | `pot` | Pot grenade flies | The pot grenade leaves the hand. |  | `cut_SpawnBombThrow` | `cut_FinishPotThrow.c:33` |
-| 2 | Swinging | release | `is_host` | Bomb lit | The bomb is thrown and the host counts one less. | `stock = stock - 1` | `d3_SpawnBombObject` `sb_PlayVoice` `gm_FindEntityActiveItem` `cm_RequestChangeAttribute` | `cut_FinishBombThrow.c:34` |
-| 3 | Swinging | release |  | Bomb lit | The bomb is thrown. |  | `d3_SpawnBombObject` `sb_PlayVoice` | `cut_FinishBombThrow.c:34` |
+| 2 | Swinging | release | `is_host` | Bomb lit | The bomb is thrown and the host counts one less. | `stock = stock - 1` | `d3_SpawnBombObject` `sb_PlayVoice` `gm_FindEntityActiveItem` `cm_RequestChangeAttribute` | `cut_FinishBombThrow.c:35` |
+| 3 | Swinging | release |  | Bomb lit | The bomb is thrown. |  | `d3_SpawnBombObject` `sb_PlayVoice` | `cut_FinishBombThrow.c:35` |
 
 ## Events
 

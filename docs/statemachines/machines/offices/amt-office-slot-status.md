@@ -66,7 +66,7 @@ stateDiagram-v2
 | 0 | any state | cmd-status-1 |  | 1 Held | Slot holder = character or -1, setter = second id of the request, status = request byte 5. The applicant count is kept. | `holder = cmd_entity`<br>`setter = 0` |  | `aemter.c:1158` |
 | 1 | 1 Held | cmd-status-2 | `setter == 0` | 2 Dismissal motion pending | User commands (mode byte not 0xff) pass amt_ValidateOfficeRequest only when the slot has status 1 and no setter. amt_AssignEntityOfficeDefault is the only sender of status 2. | `setter = 1` |  | `aemter.c:734` |
 | 2 | any state | cmd-status-3 |  | 3 Vacant, open | Status 3 also zeroes the applicant count. | `holder = 0`<br>`setter = 0`<br>`pcount = 0` |  | `aemter.c:1161` |
-| 3 | any state | cmd-status-4 |  | 4 Vacant, closed | The holder is removed and the office is closed for the rest of the day. Senders include dismissals by guild privilege and the office audit, council holders who no longer qualify, a lost duel or trial punishment, and the election round when a motion's holder is gone but its setter lives (aemter.c:3268). | `holder = 0`<br>`setter = 0` |  | `aemter.c:1160` |
+| 3 | any state | cmd-status-4 |  | 4 Vacant, closed | The holder is removed and the office is closed for the rest of the day. Senders include dismissals by guild privilege and the office audit, council holders who no longer qualify, a lost duel or trial punishment, and the election round when a motion's holder is gone but its setter lives (aemter.c:3269). | `holder = 0`<br>`setter = 0` |  | `aemter.c:1160` |
 | 4 | 3 Vacant, open | application-accepted | `holder == 0 && pcount < 4` | 3 Vacant, open | Requires holder -1, status 3 and fewer than 4 applicants. | `pcount++` |  | `0x004e8125` |
 | 5 | 3 Vacant, open | twin-seat-filled | `pcount == 1` | 4 Vacant, closed | The count drops to 0 and the slot closes. | `pcount = 0` |  | `aemter.c:1105` |
 | 6 | 3 Vacant, open | twin-seat-filled | `pcount > 1` | 3 Vacant, open | One of several applicants got the twin seat. The remaining applicants keep competing for this seat. | `pcount--` |  | `aemter.c:1103` |
@@ -122,7 +122,7 @@ stateDiagram-v2
 | `amt_ReleaseEntityOffices` | C source | RELOC | GOLDTL `0x004e89e0` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 | `amt_ValidateOfficeRequest` | C source | RELOC | GOLDTL `0x004e82d0` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 | `amt_ValidateOfficeApplication` | native disassembly | SIZE_MISMATCH | GOLDTL `0x004e7ff0` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
-| `amt_SyncAllOfficeSlots` | native disassembly | NEAR_MATCHING | GOLDTL `0x004ea350` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
+| `amt_SyncAllOfficeSlots` | native disassembly | RELOC | GOLDTL `0x004ea350` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 | `amt_ApplyOfficeAssignment` | C source | RELOC | SERVER `0x1000b4d0` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 | `amt_ClearEntityOffices` | C source | RELOC | SERVER `0x1000b990` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 | `amt_ReleaseEntityOffices` | C source | RELOC | SERVER `0x1000ba30` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
@@ -134,4 +134,4 @@ stateDiagram-v2
 - amt_ClearEntityOffices exists as a server and Gold body (aemter.c:1406) and a GoldTL body (aemter.c:1451) that walks the same table through fixed addresses. Both write the same values.
 - The daily synchronisation also clears the applied office byte (+0x168) of every character and the held office byte (+0x166) of a dead or missing holder record.
 - Slots 30 to 41 (council, title and ruler slots) are never touched by the daily synchronisation. Their status only changes through commands.
-- amt_SyncAllOfficeSlots is NEAR_MATCHING and amt_ValidateOfficeApplication is SIZE_MISMATCH in C. Their transitions were read from the GoldTL code at 0x004ea350 and 0x004e7ff0.
+- amt_SyncAllOfficeSlots was NEAR_MATCHING when this was read and amt_ValidateOfficeApplication is SIZE_MISMATCH in C. Their transitions were read from the GoldTL code at 0x004ea350 and 0x004e7ff0.

@@ -83,7 +83,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunRohstoffsuchenDialog` | C source | SIZE_MISMATCH | GOLD `0x00585030` | [`d2_OpenTradeSearch.c`](../../../../src/Develop/Units/d2.v1/d2_OpenTradeSearch.c) |
+| `d2_RunRohstoffsuchenDialog` | C source | RELOC | GOLD `0x00585030` | [`d2_OpenTradeSearch.c`](../../../../src/Develop/Units/d2.v1/d2_OpenTradeSearch.c) |
 
 ## Notes
 

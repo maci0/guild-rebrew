@@ -127,7 +127,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunProduktionDialog` | native disassembly | SIZE_MISMATCH | GOLDTL `0x005944d0` | [`d2_RunProduktionDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunProduktionDialog.c) |
+| `d2_RunProduktionDialog` | native disassembly | RELOC | GOLDTL `0x005944d0` | [`d2_RunProduktionDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunProduktionDialog.c) |
 
 ## Sub-machines
 

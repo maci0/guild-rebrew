@@ -163,7 +163,7 @@ stateDiagram-v2
 
 ## Notes
 
-- WinMain is SIZE_MISMATCH in GoldTL and GoldDETL and a stub in Gold, so every transition was read from the GoldTL bytes at 0x544c50.
+- WinMain was SIZE_MISMATCH at the time in GoldTL and GoldDETL and a stub in Gold, so every transition was read from the GoldTL bytes at 0x544c50.
 - The C source sets main_QuitAppFlag to 1 only inside the session condition. The native code stores 1 at 0x5452ff before testing gm_ClientModeFlags, which is what the session-gate entry models.
 - GoldDETL (0x52b320) uses different addresses for two setup record bytes (0x64e85c and 0x78a76e), as recorded in WinMain.c.
 - Global 0x7747ec is a quick start switch: skipping the menu with a fixed dynasty and mode 9 is verified, and a byte scan of GoldTL finds only its two reads in WinMain and no write.

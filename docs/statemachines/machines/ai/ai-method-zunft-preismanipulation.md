@@ -127,12 +127,12 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_StartZunftPreismanipulation` | native disassembly | SIZE_MISMATCH | GOLDTL `0x0049f6d0` | [`ai_StartZunftPreismanipulation.c`](../../../../src/Develop/DieGildeAddOn/game/ai_StartZunftPreismanipulation.c) |
+| `ai_StartZunftPreismanipulation` | native disassembly | RELOC | GOLDTL `0x0049f6d0` | [`ai_StartZunftPreismanipulation.c`](../../../../src/Develop/DieGildeAddOn/game/ai_StartZunftPreismanipulation.c) |
 | `ai_RunZunftPreismanipulation` | C source | RELOC | GOLDTL `0x0049fa80` | [`ai_StartZunftAufruhr.c`](../../../../src/Develop/DieGildeAddOn/game/ai_StartZunftAufruhr.c) |
 
 ## Notes
 
-- ai_StartZunftPreismanipulation has status SIZE_MISMATCH in GOLDTL and GOLDDETL. The transitions were read from the GOLDTL decompile at 0x0049f6d0, which agrees with ai_StartZunftPreismanipulation.c:63..234.
+- ai_StartZunftPreismanipulation was SIZE_MISMATCH at the time in GOLDTL and GOLDDETL. The transitions were read from the GOLDTL decompile at 0x0049f6d0, which agrees with ai_StartZunftPreismanipulation.c:66..234.
 - When a later trade scores below the current lowest one, the code stores index 1 in k, not the loop index (native 0x0049f6d0, C line 188). The machine treats k as given.
 - Score per trade: (total + 1 - own) / total * (16 - own) / 15 * average price ratio, with total and own capped at 15.
 - ai_RunZunftPreismanipulation is in ai_StartZunftAufruhr.c and has status RELOC.

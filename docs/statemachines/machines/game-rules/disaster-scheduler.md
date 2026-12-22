@@ -104,7 +104,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_UpdateDisasterState` | native disassembly | SIZE_MISMATCH | GOLDTL `0x004fb7a0` | [`gm_UpdateDisasterState.c`](../../../../src/Develop/DieGildeAddOn/game/gm_UpdateDisasterState.c) |
+| `gm_UpdateDisasterState` | native disassembly | RELOC | GOLDTL `0x004fb7a0` | [`gm_UpdateDisasterState.c`](../../../../src/Develop/DieGildeAddOn/game/gm_UpdateDisasterState.c) |
 | `gm_InitDisasterState` | C source | RELOC | GOLDTL `0x004fb650` | [`gm_disaster_state.c`](../../../../src/Develop/DieGildeAddOn/game/gm_disaster_state.c) |
 | `gm_EnableDisasterState` | C source | RELOC | GOLDTL `0x004fb6e0` | [`gm_disaster_state.c`](../../../../src/Develop/DieGildeAddOn/game/gm_disaster_state.c) |
 | `gm_DisableDisasterState` | C source | RELOC | GOLDTL `0x004fb740` | [`gm_disaster_state.c`](../../../../src/Develop/DieGildeAddOn/game/gm_disaster_state.c) |
@@ -113,7 +113,7 @@ stateDiagram-v2
 
 ## Notes
 
-- gm_UpdateDisasterState is SIZE_MISMATCH in every edition. The GoldTL native code at 0x004fb7a0 (1253 bytes) was read in full and agrees with the C body on every branch used here.
+- gm_UpdateDisasterState was SIZE_MISMATCH at the time in every edition. The GoldTL native code at 0x004fb7a0 (1253 bytes) was read in full and agrees with the C body on every branch used here.
 - The state is nine ints at gm_DisasterState (GoldTL 0x0099f5a0): [0] enabled, [1] count, [2] time of last start, [3] base step, [4] random scale, [5] meter, [6] threshold, [7] phase, [8] last kind. It is never written directly on the host: every change goes out through cm_SendRandomEventState and comes back through gm_DispatchDisasterCommand, which copies 0x24 bytes for tags "init" and "set " and sets [0] for "enbl" and "dsbl".
 - Weight table (index from gm_RandomMod(16)): entries 0 and 1 plague; 2 to 6 fire after a plague, else plague; 7 and 8 fire; 9 to 13 storm after a plague or fire, else fire; 14 and 15 storm.
 - The kind names come from the action machines action-plague-event (0x59), action-fire-event (0x4e) and he-run-weather-storm (0x50) of the actions slice.

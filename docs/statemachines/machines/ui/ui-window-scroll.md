@@ -98,7 +98,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_UpdateWindowScroll` | native disassembly | NEAR_MATCHING | GOLDTL `0x0046c310` | [`d2_UpdateWindowScroll.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateWindowScroll.c) |
+| `d2_UpdateWindowScroll` | native disassembly | RELOC | GOLDTL `0x0046c310` | [`d2_UpdateWindowScroll.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateWindowScroll.c) |
 
 ## Notes
 

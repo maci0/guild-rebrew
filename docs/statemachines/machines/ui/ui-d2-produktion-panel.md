@@ -73,7 +73,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_UpdateProduktionPanels` | native disassembly | SIZE_MISMATCH | GOLDTL `0x00594de0` | [`d2_UpdateProduktionPanels.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateProduktionPanels.c) |
+| `d2_UpdateProduktionPanels` | native disassembly | RELOC | GOLDTL `0x00594de0` | [`d2_UpdateProduktionPanels.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateProduktionPanels.c) |
 
 ## Notes
 

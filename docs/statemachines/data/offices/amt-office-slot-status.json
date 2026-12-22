@@ -262,7 +262,7 @@
         "holder = 0",
         "setter = 0"
       ],
-      "doc": "The holder is removed and the office is closed for the rest of the day. Senders include dismissals by guild privilege and the office audit, council holders who no longer qualify, a lost duel or trial punishment, and the election round when a motion's holder is gone but its setter lives (aemter.c:3268).",
+      "doc": "The holder is removed and the office is closed for the rest of the day. Senders include dismissals by guild privilege and the office audit, council holders who no longer qualify, a lost duel or trial punishment, and the election round when a motion's holder is gone but its setter lives (aemter.c:3269).",
       "src": "aemter.c:1160"
     },
     {
@@ -476,6 +476,6 @@
     "amt_ClearEntityOffices exists as a server and Gold body (aemter.c:1406) and a GoldTL body (aemter.c:1451) that walks the same table through fixed addresses. Both write the same values.",
     "The daily synchronisation also clears the applied office byte (+0x168) of every character and the held office byte (+0x166) of a dead or missing holder record.",
     "Slots 30 to 41 (council, title and ruler slots) are never touched by the daily synchronisation. Their status only changes through commands.",
-    "amt_SyncAllOfficeSlots is NEAR_MATCHING and amt_ValidateOfficeApplication is SIZE_MISMATCH in C. Their transitions were read from the GoldTL code at 0x004ea350 and 0x004e7ff0."
+    "amt_SyncAllOfficeSlots was NEAR_MATCHING when this was read and amt_ValidateOfficeApplication is SIZE_MISMATCH in C. Their transitions were read from the GoldTL code at 0x004ea350 and 0x004e7ff0."
   ]
 }

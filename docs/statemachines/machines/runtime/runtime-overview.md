@@ -150,7 +150,7 @@ stateDiagram-v2
 | `main_CreateGameWindowAndDevice` | C source | RELOC | GOLDTL `0x00538850` | [`main_CreateGameWindowAndDevice.c`](../../../../src/Develop/DieGildeAddOn/game/main_CreateGameWindowAndDevice.c) |
 | `ls_WaitAndLoadNetSave` | C source | RELOC | GOLDTL `0x00525b40` | [`ls_WaitAndLoadNetSave.c`](../../../../src/Develop/DieGildeAddOn/loadsave/ls_WaitAndLoadNetSave.c) |
 | `SetEmitterFlags` | C source | RELOC | GOLDTL `0x004104e0` | [`SetEmitterFlags.c`](../../../../src/Develop/DieGildeAddOn/game/SetEmitterFlags.c) |
-| `sbs_Compile` | native disassembly | SIZE_MISMATCH | GOLDTL `0x004248a0` | [`sbs_Compile.c`](../../../../src/Develop/Units/Msx/sbs_Compile.c) |
+| `sbs_Compile` | native disassembly | RELOC | GOLDTL `0x004248a0` | [`sbs_Compile.c`](../../../../src/Develop/Units/Msx/sbs_Compile.c) |
 | `txt_loadTextFile` | C source | RELOC | GOLDTL `0x0042d880` | [`txt_loadTextFile.c`](../../../../src/Develop/Units/vfs/txt_loadTextFile.c) |
 | `d3sndw_Init` | C source | RELOC | GOLDTL `0x00419480` | [`d3sndw_Init.c`](../../../../src/Develop/Units/d3/d3sndw_Init.c) |
 | `hp_UpdateProdSetting` | C source | RELOC | GOLDTL `0x005b1980` | [`hp_UpdateProdSetting.c`](../../../../src/Develop/Units/m_alloc/hp_UpdateProdSetting.c) |

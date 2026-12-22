@@ -126,7 +126,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunAlternLassenDialog` | native disassembly | NEAR_MATCHING | GOLDTL `0x0058f6a0` | [`d2_RunAlternLassenDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunAlternLassenDialog.c) |
+| `d2_RunAlternLassenDialog` | native disassembly | RELOC | GOLDTL `0x0058f6a0` | [`d2_RunAlternLassenDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunAlternLassenDialog.c) |
 | `d2_RunBeatupDialog` | C source | RELOC | GOLDTL `0x005bf9e0` | [`d2_RunBeatupDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunBeatupDialog.c) |
 | `d2_RunBeweiseFaelschenDialog` | C source | RELOC | GOLDTL `0x00589d00` | [`d2_RunBeweiseFaelschenDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunBeweiseFaelschenDialog.c) |
 | `d2_RunBeweiseSichtenDialog` | C source | RELOC | GOLDTL `0x005da250` | [`d2_RunBeweiseSichtenDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunBeweiseSichtenDialog.c) |
