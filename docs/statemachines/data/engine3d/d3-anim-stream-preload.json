@@ -138,7 +138,7 @@
       "to": "idle",
       "event": "preload",
       "doc": "The low poly preload skips a name whose file cannot be loaded and goes on with the next name.",
-      "src": "d3_PreloadLowPolyAnims.c:33"
+      "src": "d3_PreloadLowPolyAnims.c:40"
     },
     {
       "from": "ready",

@@ -164,7 +164,7 @@
         "d3_CreateObjectAnimation"
       ],
       "doc": "A script starts a camera flight through a variable number of named waypoints (one key each), used for cutscenes and establishing shots.",
-      "src": "d3_StartCameraFlight.c:252"
+      "src": "d3_StartCameraFlight.c:217"
     },
     {
       "from": "idle",
@@ -175,7 +175,7 @@
       ],
       "returns": "0",
       "doc": "A waypoint name does not exist in this scene, so the flight is refused and the script is told.",
-      "src": "d3_StartCameraFlight.c:209"
+      "src": "d3_StartCameraFlight.c:175"
     },
     {
       "from": "animating",
@@ -186,7 +186,7 @@
       ],
       "returns": "0",
       "doc": "A flight is refused while another camera animation is still playing.",
-      "src": "d3_StartCameraFlight.c:73"
+      "src": "d3_StartCameraFlight.c:72"
     },
     {
       "from": "animating",

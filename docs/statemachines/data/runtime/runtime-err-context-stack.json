@@ -247,7 +247,7 @@
       "actions": [
         "trap = 1"
       ],
-      "src": "ErrorContext.c:88",
+      "src": "ErrorContext.c:99",
       "doc": "A pop without any stack is a programming error and stops in the debugger."
     },
     {
@@ -269,7 +269,7 @@
       "actions": [
         "trap = 1"
       ],
-      "src": "ErrorContext.c:88",
+      "src": "ErrorContext.c:99",
       "doc": "A pop without a matching push is a programming error and stops in the debugger."
     },
     {
