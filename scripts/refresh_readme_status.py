@@ -47,9 +47,10 @@ MAP_FILLS = {
     "COMPILE_ERROR": "#770022",
 }
 # Chart labels per target. The clients' title strings read "Gold Edition - 2.06";
-# the servers carry no version string.
+# the servers carry no version string. The English server ships with the English
+# 2.06 clients; the German one was linked 11 minutes before German 2.06 GildeGold.exe.
 EDITIONS = {
-    "server.dll": "English server",
+    "server.dll": "English 2.06 server",
     "Europa1400Gold_TL.exe": "English 2.06, T&L",
     "Europa1400Gold.exe": "English 2.06, DirectDraw",
     "GildeGold_TL.exe": "German 2.06, T&L",

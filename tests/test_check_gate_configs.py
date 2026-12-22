@@ -220,13 +220,12 @@ def test_broken_inventory_and_layout_fail_closed(tmp_path: Path) -> None:
         assert "unreadable" in result.stdout, (wanted, result.stdout)
 
 
-def test_inventory_shape_and_hex_files_fail_closed(tmp_path: Path) -> None:
+def test_inventory_shape_and_postlink_files_fail_closed(tmp_path: Path) -> None:
     # Only malformed JSON was rejected above: a valid-JSON dict inventory
-    # (dropping the isinstance-list check), a non-hex fingerprint/data
-    # line, or a pristine row with a short/non-hex hash passed unseen.
-    # Each shape below is the real file's format: inventory is a list of
-    # {va, size, name}; fingerprint is one hex line; pristine is
-    # "<sha256>  <path>" (two spaces).
+    # (dropping the isinstance-list check) or a pristine row with a
+    # short/non-hex hash passed unseen. Each shape below is the real
+    # file's format: inventory is a list of {va, size, name}; pristine is
+    # "<sha256>  <path>" (two spaces). Postlink data is always refused.
     (tmp_path / "db").mkdir()
     (tmp_path / "layout/server.dll").mkdir(parents=True)
     (tmp_path / "references/vendor/zlib").mkdir(parents=True)
@@ -246,14 +245,13 @@ def test_inventory_shape_and_hex_files_fail_closed(tmp_path: Path) -> None:
     bad = run("db/inventory-x.json", '{"va": 1}')
     assert bad.returncode == 1, bad.stdout
     assert "must be a JSON list" in bad.stdout, bad.stdout
-    # Valid shapes pass: empty list, one well-formed row, hex fingerprint,
-    # and a pristine sha256 row.
+    # Valid shapes pass: empty list and one well-formed row.
     assert run("db/inventory-x.json", "[]").returncode == 0
     assert run("db/inventory-x.json", '[{"va": 1, "size": 2, "name": "f"}]').returncode == 0
-    bad_fp = run("layout/server.dll/layout.fingerprint", "zz\n")
-    assert bad_fp.returncode == 1, bad_fp.stdout
-    assert "not a hex fingerprint" in bad_fp.stdout, bad_fp.stdout
-    assert run("layout/server.dll/layout.fingerprint", "00ff\n").returncode == 0
+    for name in ("layout.fingerprint", "data.hex", "calls.txt", "operands.txt"):
+        refused = run(f"layout/server.dll/{name}", "00ff\n")
+        assert refused.returncode == 1, (name, refused.stdout)
+        assert "is postlink data" in refused.stdout, (name, refused.stdout)
     for bad_line in ("abc  path\n", "g" * 64 + "  path\n"):
         bad_pr = run("references/vendor/zlib/pristine.sha256", bad_line)
         assert bad_pr.returncode == 1, (bad_line, bad_pr.stdout)
@@ -266,9 +264,6 @@ def test_inventory_shape_and_hex_files_fail_closed(tmp_path: Path) -> None:
     assert good_sha.returncode == 1, good_sha.stdout
     assert "vendor manifests missing" in good_sha.stdout, good_sha.stdout
     assert "not '<sha256>" not in good_sha.stdout, good_sha.stdout
-    bad_hex = run("layout/server.dll/data.hex", "# comment\nzz\n")
-    assert bad_hex.returncode == 1, bad_hex.stdout
-    assert "not hex" in bad_hex.stdout, bad_hex.stdout
 
 
 def test_stub_generator_inputs_fail_closed(tmp_path: Path) -> None:
@@ -378,11 +373,11 @@ def test_broken_gate_shell_script_fails(tmp_path: Path) -> None:
 def test_broken_build_inputs_fail_closed(tmp_path: Path) -> None:
     _fixture(tmp_path)
     (tmp_path / "layout/server.dll").mkdir(parents=True)
-    (tmp_path / "layout/server.dll/data.hex").write_text("00ff\nzz\n", encoding="utf-8")
+    (tmp_path / "layout/server.dll/data.hex").write_text("00ff\n", encoding="utf-8")
     (tmp_path / ".python-version").write_text("three.fifteen\n", encoding="utf-8")
     (tmp_path / "docs/checkpoint-exceptions.txt").write_text("GOLD only-two\n", encoding="utf-8")
     for wanted, needle in (
-        ("layout/server.dll/data.hex", "not hex"),
+        ("layout/server.dll/data.hex", "is postlink data"),
         (".python-version", "one version line"),
         ("docs/checkpoint-exceptions.txt", "MODULE 0xVA reason"),
     ):

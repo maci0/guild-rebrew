@@ -452,6 +452,15 @@ RELOC masks call and data operands and cannot validate their symbols. EXACT
 establishes bytes within its comparison scope. Identify the selected provider
 separately.
 
+## No postlink
+
+Reconstructed images come from the compiler and linker alone. Never patch a
+linked image or copy bytes from the reference into it: skip `rebrew build
+postlink`, and keep its data (`layout/**/*.hex`, `calls.txt`, `operands.txt`,
+`layout.fingerprint`) out of the repository. This overrides the scaffold text
+above. Fix a layout difference through source, objects, link order or linker
+options. `layout/` holds linker inputs and section geometry.
+
 ## Upstream Rebrew
 
 The upstream checkout is `/home/maci/Desktop/Projects/relumea/repos/rebrew`.

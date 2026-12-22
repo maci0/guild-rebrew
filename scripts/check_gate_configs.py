@@ -237,27 +237,6 @@ def _check_nonempty_text(path: Path) -> list[str]:
     return []
 
 
-def _check_hex_lines(rel: str, path: Path) -> list[str]:
-    try:
-        lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
-    except OSError as exc:
-        return [f"{path.name} unreadable: {exc}"]
-    errors: list[str] = []
-    for lineno, line in enumerate(lines, 1):
-        stripped = line.strip()
-        if not stripped or stripped.startswith("#"):
-            continue
-        if rel.endswith(".fingerprint"):
-            try:
-                int(stripped, 16)
-            except ValueError:
-                errors.append(f"{path.name}:{lineno} not a hex fingerprint")
-        elif any(c not in "0123456789abcdefABCDEF" for c in stripped):
-            errors.append(f"{path.name}:{lineno} not hex")
-            break
-    return errors
-
-
 def _check_pristine(path: Path) -> list[str]:
     try:
         lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
@@ -386,8 +365,8 @@ def _check_checkpoint_exceptions(path: Path) -> list[str]:
 
 def _check_layout_file(root: Path, rel: str) -> list[str]:
     path = root / rel
-    if rel.endswith((".hex", ".fingerprint")):
-        return _check_hex_lines(rel, path)
+    if rel.endswith((".hex", ".fingerprint", "/calls.txt", "/operands.txt")):
+        return [f"{rel} is postlink data: images come from the compiler and linker alone"]
     if rel.endswith("/rebrew-layout.toml"):
         return _check_toml(path)
     return _check_nonempty_text(path)

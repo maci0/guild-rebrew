@@ -196,3 +196,4 @@ def test_edition_label_covers_every_configured_target() -> None:
     )
     assert sorted(names) == sorted(readme.EDITIONS)
     assert readme.edition_label("GildeGold.exe") == "GildeGold.exe (German 2.06, DirectDraw)"
+    assert all(" 2.06" in edition for edition in readme.EDITIONS.values())
