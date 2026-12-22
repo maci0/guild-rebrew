@@ -2624,12 +2624,12 @@
   {
     "va": 4277648,
     "size": 854,
-    "name": "fcn.00414590"
+    "name": "d3_RenderRainLines"
   },
   {
     "va": 4278512,
     "size": 607,
-    "name": "fcn.004148f0",
+    "name": "d3_CreateSnowEffect",
     "extent_history": [
       {
         "old_size": 608,
@@ -2667,7 +2667,7 @@
   {
     "va": 4281216,
     "size": 793,
-    "name": "fcn.00415380"
+    "name": "d3_RenderSnowLines"
   },
   {
     "va": 4282016,
@@ -2676,8 +2676,31 @@
   },
   {
     "va": 4283088,
-    "size": 960,
-    "name": "fcn.00415ad0"
+    "size": 222,
+    "name": "d3_CreateObjectParticleEffect",
+    "extent_history": [
+      {
+        "old_size": 960,
+        "new_size": 222,
+        "reason": "A second function starts after the final ret and its alignment fill; both bodies pair with separate GOLDTL functions",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T12:29:47.935040+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4283312,
+    "size": 723,
+    "name": "d3_UpdateBloodSprayParticles",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 723,
+        "reason": "Function hidden in the previous extent: prologue after ret and alignment fill, body pairs with its own GOLDTL function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T12:29:51.939721+00:00"
+      }
+    ]
   },
   {
     "va": 4284048,
@@ -2915,233 +2938,595 @@
   },
   {
     "va": 4296336,
-    "size": 5017,
-    "name": "fcn.00418e90"
-  },
-  {
-    "va": 4301353,
-    "size": 83,
-    "name": "case.0x41a222._2005532288"
-  },
-  {
-    "va": 4301436,
-    "size": 115,
-    "name": "case.0x41a222._2005532287"
-  },
-  {
-    "va": 4301551,
-    "size": 83,
-    "name": "case.0x41a222._2005532286"
-  },
-  {
-    "va": 4301634,
-    "size": 80,
-    "name": "case.0x41a222._2005532285"
-  },
-  {
-    "va": 4301714,
-    "size": 83,
-    "name": "case.0x41a222._2005532284"
-  },
-  {
-    "va": 4301797,
-    "size": 113,
-    "name": "case.0x41a222._2005532283"
-  },
-  {
-    "va": 4301910,
-    "size": 84,
-    "name": "case.0x41a222._2005532282"
-  },
-  {
-    "va": 4301994,
-    "size": 82,
-    "name": "case.0x41a222._2005532281"
-  },
-  {
-    "va": 4302076,
-    "size": 116,
-    "name": "case.0x41a222._2005532280"
-  },
-  {
-    "va": 4302192,
-    "size": 83,
-    "name": "case.0x41a222._2005532279"
-  },
-  {
-    "va": 4302275,
-    "size": 123,
-    "name": "case.0x41a222._2005532278"
-  },
-  {
-    "va": 4302398,
-    "size": 113,
-    "name": "case.0x41a222._2005532277"
-  },
-  {
-    "va": 4302511,
-    "size": 114,
-    "name": "case.0x41a222._2005532276"
-  },
-  {
-    "va": 4302625,
-    "size": 81,
-    "name": "case.0x41a222._2005532275"
-  },
-  {
-    "va": 4302706,
-    "size": 80,
-    "name": "case.0x41a222._2005532274"
-  },
-  {
-    "va": 4302786,
-    "size": 79,
-    "name": "case.0x41a222._2005532273"
-  },
-  {
-    "va": 4302865,
-    "size": 84,
-    "name": "case.0x41a222._2005532272"
-  },
-  {
-    "va": 4302949,
-    "size": 81,
-    "name": "case.0x41a222._2005532271"
-  },
-  {
-    "va": 4303030,
-    "size": 103,
-    "name": "case.0x41a222._2005532270"
-  },
-  {
-    "va": 4303133,
-    "size": 80,
-    "name": "case.0x41a222._2005532269"
-  },
-  {
-    "va": 4303213,
-    "size": 82,
-    "name": "case.0x41a222._2005532268"
-  },
-  {
-    "va": 4303295,
-    "size": 81,
-    "name": "case.0x41a222._2005532267"
-  },
-  {
-    "va": 4303376,
-    "size": 81,
-    "name": "case.0x41a222._2005532266"
-  },
-  {
-    "va": 4303457,
-    "size": 114,
-    "name": "case.0x41a222._2005532265"
-  },
-  {
-    "va": 4303571,
-    "size": 80,
-    "name": "case.0x41a222._2005532264"
-  },
-  {
-    "va": 4303651,
-    "size": 80,
-    "name": "case.0x41a222._2005532263"
-  },
-  {
-    "va": 4303731,
-    "size": 80,
-    "name": "case.0x41a222._2005532262"
-  },
-  {
-    "va": 4303811,
-    "size": 103,
-    "name": "case.0x41a222._2005532261"
-  },
-  {
-    "va": 4303914,
-    "size": 81,
-    "name": "case.0x41a222._2005532260"
-  },
-  {
-    "va": 4303995,
-    "size": 80,
-    "name": "case.0x41a222._2005532259"
-  },
-  {
-    "va": 4304075,
-    "size": 78,
-    "name": "case.0x41a222._2005532258"
-  },
-  {
-    "va": 4304153,
-    "size": 115,
-    "name": "case.0x41a222._2005532257"
-  },
-  {
-    "va": 4304268,
-    "size": 82,
-    "name": "case.0x41a222._2005532256"
-  },
-  {
-    "va": 4304350,
-    "size": 117,
-    "name": "case.0x41a222._2005532255"
-  },
-  {
-    "va": 4304467,
-    "size": 111,
-    "name": "case.0x41a222._2005532254"
-  },
-  {
-    "va": 4304578,
-    "size": 79,
-    "name": "case.0x41a222._2005532253"
-  },
-  {
-    "va": 4304657,
-    "size": 82,
-    "name": "case.0x41a222._2005532252"
-  },
-  {
-    "va": 4304739,
-    "size": 83,
-    "name": "case.0x41a222._2005532251"
-  },
-  {
-    "va": 4304822,
-    "size": 80,
-    "name": "case.0x41a222._2005532250"
-  },
-  {
-    "va": 4304902,
-    "size": 84,
-    "name": "case.0x41a222._2005532249"
-  },
-  {
-    "va": 4304986,
-    "size": 125,
-    "name": "case.0x41a222._2005532248"
-  },
-  {
-    "va": 4305111,
-    "size": 78,
-    "name": "case.0x41a222._2005532247"
-  },
-  {
-    "va": 4305189,
-    "size": 100,
-    "name": "case.0x41a222._2005532246"
-  },
-  {
-    "va": 4305289,
-    "size": 123,
-    "name": "case.0x41a222._2005532245"
-  },
-  {
-    "va": 4305412,
-    "size": 3020,
-    "name": "case.0x41a222._2005532244"
+    "size": 12096,
+    "name": "fcn.00418e90",
+    "extent_history": [
+      {
+        "old_size": 5017,
+        "new_size": 5100,
+        "reason": "Switch cases of d3d_LogResultError: the jump table at 0x41bb74 holds all 45 addresses, no jump leaves 0x418e90-0x41bdd0, and no code outside refers to them",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T12:29:40.357222+00:00",
+        "merged": {
+          "va": 4301353,
+          "size": 83,
+          "name": "case.0x41a222._2005532288",
+          "extent_history": []
+        }
+      },
+      {
+        "old_size": 5100,
+        "new_size": 5215,
+        "reason": "Switch cases of d3d_LogResultError: the jump table at 0x41bb74 holds all 45 addresses, no jump leaves 0x418e90-0x41bdd0, and no code outside refers to them",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T12:29:40.357222+00:00",
+        "merged": {
+          "va": 4301436,
+          "size": 115,
+          "name": "case.0x41a222._2005532287",
+          "extent_history": []
+        }
+      },
+      {
+        "old_size": 5215,
+        "new_size": 5298,
+        "reason": "Switch cases of d3d_LogResultError: the jump table at 0x41bb74 holds all 45 addresses, no jump leaves 0x418e90-0x41bdd0, and no code outside refers to them",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T12:29:40.357222+00:00",
+        "merged": {
+          "va": 4301551,
+          "size": 83,
+          "name": "case.0x41a222._2005532286",
+          "extent_history": []
+        }
+      },
+      {
+        "old_size": 5298,
+        "new_size": 5378,
+        "reason": "Switch cases of d3d_LogResultError: the jump table at 0x41bb74 holds all 45 addresses, no jump leaves 0x418e90-0x41bdd0, and no code outside refers to them",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T12:29:40.357222+00:00",
+        "merged": {
+          "va": 4301634,
+          "size": 80,
+          "name": "case.0x41a222._2005532285",
+          "extent_history": []
+        }
+      },
+      {
+        "old_size": 5378,
+        "new_size": 5461,
+        "reason": "Switch cases of d3d_LogResultError: the jump table at 0x41bb74 holds all 45 addresses, no jump leaves 0x418e90-0x41bdd0, and no code outside refers to them",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T12:29:40.357222+00:00",
+        "merged": {
+          "va": 4301714,
+          "size": 83,
+          "name": "case.0x41a222._2005532284",
+          "extent_history": []
+        }
+      },
+      {
+        "old_size": 5461,
+        "new_size": 5574,
+        "reason": "Switch cases of d3d_LogResultError: the jump table at 0x41bb74 holds all 45 addresses, no jump leaves 0x418e90-0x41bdd0, and no code outside refers to them",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T12:29:40.357222+00:00",
+        "merged": {
+          "va": 4301797,
+          "size": 113,
+          "name": "case.0x41a222._2005532283",
+          "extent_history": []
+        }
+      },
+      {
+        "old_size": 5574,
+        "new_size": 5658,
+        "reason": "Switch cases of d3d_LogResultError: the jump table at 0x41bb74 holds all 45 addresses, no jump leaves 0x418e90-0x41bdd0, and no code outside refers to them",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T12:29:40.357222+00:00",
+        "merged": {
+          "va": 4301910,
+          "size": 84,
+          "name": "case.0x41a222._2005532282",
+          "extent_history": []
+        }
+      },
+      {
+        "old_size": 5658,
+        "new_size": 5740,
+        "reason": "Switch cases of d3d_LogResultError: the jump table at 0x41bb74 holds all 45 addresses, no jump leaves 0x418e90-0x41bdd0, and no code outside refers to them",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T12:29:40.357222+00:00",
+        "merged": {
+          "va": 4301994,
+          "size": 82,
+          "name": "case.0x41a222._2005532281",
+          "extent_history": []
+        }
+      },
+      {
+        "old_size": 5740,
+        "new_size": 5856,
+        "reason": "Switch cases of d3d_LogResultError: the jump table at 0x41bb74 holds all 45 addresses, no jump leaves 0x418e90-0x41bdd0, and no code outside refers to them",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T12:29:40.357222+00:00",
+        "merged": {
+          "va": 4302076,
+          "size": 116,
+          "name": "case.0x41a222._2005532280",
+          "extent_history": []
+        }
+      },
+      {
+        "old_size": 5856,
+        "new_size": 5939,
+        "reason": "Switch cases of d3d_LogResultError: the jump table at 0x41bb74 holds all 45 addresses, no jump leaves 0x418e90-0x41bdd0, and no code outside refers to them",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T12:29:40.357222+00:00",
+        "merged": {
+          "va": 4302192,
+          "size": 83,
+          "name": "case.0x41a222._2005532279",
+          "extent_history": []
+        }
+      },
+      {
+        "old_size": 5939,
+        "new_size": 6062,
+        "reason": "Switch cases of d3d_LogResultError: the jump table at 0x41bb74 holds all 45 addresses, no jump leaves 0x418e90-0x41bdd0, and no code outside refers to them",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T12:29:40.357222+00:00",
+        "merged": {
+          "va": 4302275,
+          "size": 123,
+          "name": "case.0x41a222._2005532278",
+          "extent_history": []
+        }
+      },
+      {
+        "old_size": 6062,
+        "new_size": 6175,
+        "reason": "Switch cases of d3d_LogResultError: the jump table at 0x41bb74 holds all 45 addresses, no jump leaves 0x418e90-0x41bdd0, and no code outside refers to them",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T12:29:40.357222+00:00",
+        "merged": {
+          "va": 4302398,
+          "size": 113,
+          "name": "case.0x41a222._2005532277",
+          "extent_history": []
+        }
+      },
+      {
+        "old_size": 6175,
+        "new_size": 6289,
+        "reason": "Switch cases of d3d_LogResultError: the jump table at 0x41bb74 holds all 45 addresses, no jump leaves 0x418e90-0x41bdd0, and no code outside refers to them",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T12:29:40.357222+00:00",
+        "merged": {
+          "va": 4302511,
+          "size": 114,
+          "name": "case.0x41a222._2005532276",
+          "extent_history": []
+        }
+      },
+      {
+        "old_size": 6289,
+        "new_size": 6370,
+        "reason": "Switch cases of d3d_LogResultError: the jump table at 0x41bb74 holds all 45 addresses, no jump leaves 0x418e90-0x41bdd0, and no code outside refers to them",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T12:29:40.357222+00:00",
+        "merged": {
+          "va": 4302625,
+          "size": 81,
+          "name": "case.0x41a222._2005532275",
+          "extent_history": []
+        }
+      },
+      {
+        "old_size": 6370,
+        "new_size": 6450,
+        "reason": "Switch cases of d3d_LogResultError: the jump table at 0x41bb74 holds all 45 addresses, no jump leaves 0x418e90-0x41bdd0, and no code outside refers to them",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T12:29:40.357222+00:00",
+        "merged": {
+          "va": 4302706,
+          "size": 80,
+          "name": "case.0x41a222._2005532274",
+          "extent_history": []
+        }
+      },
+      {
+        "old_size": 6450,
+        "new_size": 6529,
+        "reason": "Switch cases of d3d_LogResultError: the jump table at 0x41bb74 holds all 45 addresses, no jump leaves 0x418e90-0x41bdd0, and no code outside refers to them",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T12:29:40.357222+00:00",
+        "merged": {
+          "va": 4302786,
+          "size": 79,
+          "name": "case.0x41a222._2005532273",
+          "extent_history": []
+        }
+      },
+      {
+        "old_size": 6529,
+        "new_size": 6613,
+        "reason": "Switch cases of d3d_LogResultError: the jump table at 0x41bb74 holds all 45 addresses, no jump leaves 0x418e90-0x41bdd0, and no code outside refers to them",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T12:29:40.357222+00:00",
+        "merged": {
+          "va": 4302865,
+          "size": 84,
+          "name": "case.0x41a222._2005532272",
+          "extent_history": []
+        }
+      },
+      {
+        "old_size": 6613,
+        "new_size": 6694,
+        "reason": "Switch cases of d3d_LogResultError: the jump table at 0x41bb74 holds all 45 addresses, no jump leaves 0x418e90-0x41bdd0, and no code outside refers to them",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T12:29:40.357222+00:00",
+        "merged": {
+          "va": 4302949,
+          "size": 81,
+          "name": "case.0x41a222._2005532271",
+          "extent_history": []
+        }
+      },
+      {
+        "old_size": 6694,
+        "new_size": 6797,
+        "reason": "Switch cases of d3d_LogResultError: the jump table at 0x41bb74 holds all 45 addresses, no jump leaves 0x418e90-0x41bdd0, and no code outside refers to them",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T12:29:40.357222+00:00",
+        "merged": {
+          "va": 4303030,
+          "size": 103,
+          "name": "case.0x41a222._2005532270",
+          "extent_history": []
+        }
+      },
+      {
+        "old_size": 6797,
+        "new_size": 6877,
+        "reason": "Switch cases of d3d_LogResultError: the jump table at 0x41bb74 holds all 45 addresses, no jump leaves 0x418e90-0x41bdd0, and no code outside refers to them",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T12:29:40.357222+00:00",
+        "merged": {
+          "va": 4303133,
+          "size": 80,
+          "name": "case.0x41a222._2005532269",
+          "extent_history": []
+        }
+      },
+      {
+        "old_size": 6877,
+        "new_size": 6959,
+        "reason": "Switch cases of d3d_LogResultError: the jump table at 0x41bb74 holds all 45 addresses, no jump leaves 0x418e90-0x41bdd0, and no code outside refers to them",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T12:29:40.357222+00:00",
+        "merged": {
+          "va": 4303213,
+          "size": 82,
+          "name": "case.0x41a222._2005532268",
+          "extent_history": []
+        }
+      },
+      {
+        "old_size": 6959,
+        "new_size": 7040,
+        "reason": "Switch cases of d3d_LogResultError: the jump table at 0x41bb74 holds all 45 addresses, no jump leaves 0x418e90-0x41bdd0, and no code outside refers to them",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T12:29:40.357222+00:00",
+        "merged": {
+          "va": 4303295,
+          "size": 81,
+          "name": "case.0x41a222._2005532267",
+          "extent_history": []
+        }
+      },
+      {
+        "old_size": 7040,
+        "new_size": 7121,
+        "reason": "Switch cases of d3d_LogResultError: the jump table at 0x41bb74 holds all 45 addresses, no jump leaves 0x418e90-0x41bdd0, and no code outside refers to them",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T12:29:40.357222+00:00",
+        "merged": {
+          "va": 4303376,
+          "size": 81,
+          "name": "case.0x41a222._2005532266",
+          "extent_history": []
+        }
+      },
+      {
+        "old_size": 7121,
+        "new_size": 7235,
+        "reason": "Switch cases of d3d_LogResultError: the jump table at 0x41bb74 holds all 45 addresses, no jump leaves 0x418e90-0x41bdd0, and no code outside refers to them",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T12:29:40.357222+00:00",
+        "merged": {
+          "va": 4303457,
+          "size": 114,
+          "name": "case.0x41a222._2005532265",
+          "extent_history": []
+        }
+      },
+      {
+        "old_size": 7235,
+        "new_size": 7315,
+        "reason": "Switch cases of d3d_LogResultError: the jump table at 0x41bb74 holds all 45 addresses, no jump leaves 0x418e90-0x41bdd0, and no code outside refers to them",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T12:29:40.357222+00:00",
+        "merged": {
+          "va": 4303571,
+          "size": 80,
+          "name": "case.0x41a222._2005532264",
+          "extent_history": []
+        }
+      },
+      {
+        "old_size": 7315,
+        "new_size": 7395,
+        "reason": "Switch cases of d3d_LogResultError: the jump table at 0x41bb74 holds all 45 addresses, no jump leaves 0x418e90-0x41bdd0, and no code outside refers to them",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T12:29:40.357222+00:00",
+        "merged": {
+          "va": 4303651,
+          "size": 80,
+          "name": "case.0x41a222._2005532263",
+          "extent_history": []
+        }
+      },
+      {
+        "old_size": 7395,
+        "new_size": 7475,
+        "reason": "Switch cases of d3d_LogResultError: the jump table at 0x41bb74 holds all 45 addresses, no jump leaves 0x418e90-0x41bdd0, and no code outside refers to them",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T12:29:40.357222+00:00",
+        "merged": {
+          "va": 4303731,
+          "size": 80,
+          "name": "case.0x41a222._2005532262",
+          "extent_history": []
+        }
+      },
+      {
+        "old_size": 7475,
+        "new_size": 7578,
+        "reason": "Switch cases of d3d_LogResultError: the jump table at 0x41bb74 holds all 45 addresses, no jump leaves 0x418e90-0x41bdd0, and no code outside refers to them",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T12:29:40.357222+00:00",
+        "merged": {
+          "va": 4303811,
+          "size": 103,
+          "name": "case.0x41a222._2005532261",
+          "extent_history": []
+        }
+      },
+      {
+        "old_size": 7578,
+        "new_size": 7659,
+        "reason": "Switch cases of d3d_LogResultError: the jump table at 0x41bb74 holds all 45 addresses, no jump leaves 0x418e90-0x41bdd0, and no code outside refers to them",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T12:29:40.357222+00:00",
+        "merged": {
+          "va": 4303914,
+          "size": 81,
+          "name": "case.0x41a222._2005532260",
+          "extent_history": []
+        }
+      },
+      {
+        "old_size": 7659,
+        "new_size": 7739,
+        "reason": "Switch cases of d3d_LogResultError: the jump table at 0x41bb74 holds all 45 addresses, no jump leaves 0x418e90-0x41bdd0, and no code outside refers to them",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T12:29:40.357222+00:00",
+        "merged": {
+          "va": 4303995,
+          "size": 80,
+          "name": "case.0x41a222._2005532259",
+          "extent_history": []
+        }
+      },
+      {
+        "old_size": 7739,
+        "new_size": 7817,
+        "reason": "Switch cases of d3d_LogResultError: the jump table at 0x41bb74 holds all 45 addresses, no jump leaves 0x418e90-0x41bdd0, and no code outside refers to them",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T12:29:40.357222+00:00",
+        "merged": {
+          "va": 4304075,
+          "size": 78,
+          "name": "case.0x41a222._2005532258",
+          "extent_history": []
+        }
+      },
+      {
+        "old_size": 7817,
+        "new_size": 7932,
+        "reason": "Switch cases of d3d_LogResultError: the jump table at 0x41bb74 holds all 45 addresses, no jump leaves 0x418e90-0x41bdd0, and no code outside refers to them",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T12:29:40.357222+00:00",
+        "merged": {
+          "va": 4304153,
+          "size": 115,
+          "name": "case.0x41a222._2005532257",
+          "extent_history": []
+        }
+      },
+      {
+        "old_size": 7932,
+        "new_size": 8014,
+        "reason": "Switch cases of d3d_LogResultError: the jump table at 0x41bb74 holds all 45 addresses, no jump leaves 0x418e90-0x41bdd0, and no code outside refers to them",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T12:29:40.357222+00:00",
+        "merged": {
+          "va": 4304268,
+          "size": 82,
+          "name": "case.0x41a222._2005532256",
+          "extent_history": []
+        }
+      },
+      {
+        "old_size": 8014,
+        "new_size": 8131,
+        "reason": "Switch cases of d3d_LogResultError: the jump table at 0x41bb74 holds all 45 addresses, no jump leaves 0x418e90-0x41bdd0, and no code outside refers to them",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T12:29:40.357222+00:00",
+        "merged": {
+          "va": 4304350,
+          "size": 117,
+          "name": "case.0x41a222._2005532255",
+          "extent_history": []
+        }
+      },
+      {
+        "old_size": 8131,
+        "new_size": 8242,
+        "reason": "Switch cases of d3d_LogResultError: the jump table at 0x41bb74 holds all 45 addresses, no jump leaves 0x418e90-0x41bdd0, and no code outside refers to them",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T12:29:40.357222+00:00",
+        "merged": {
+          "va": 4304467,
+          "size": 111,
+          "name": "case.0x41a222._2005532254",
+          "extent_history": []
+        }
+      },
+      {
+        "old_size": 8242,
+        "new_size": 8321,
+        "reason": "Switch cases of d3d_LogResultError: the jump table at 0x41bb74 holds all 45 addresses, no jump leaves 0x418e90-0x41bdd0, and no code outside refers to them",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T12:29:40.357222+00:00",
+        "merged": {
+          "va": 4304578,
+          "size": 79,
+          "name": "case.0x41a222._2005532253",
+          "extent_history": []
+        }
+      },
+      {
+        "old_size": 8321,
+        "new_size": 8403,
+        "reason": "Switch cases of d3d_LogResultError: the jump table at 0x41bb74 holds all 45 addresses, no jump leaves 0x418e90-0x41bdd0, and no code outside refers to them",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T12:29:40.357222+00:00",
+        "merged": {
+          "va": 4304657,
+          "size": 82,
+          "name": "case.0x41a222._2005532252",
+          "extent_history": []
+        }
+      },
+      {
+        "old_size": 8403,
+        "new_size": 8486,
+        "reason": "Switch cases of d3d_LogResultError: the jump table at 0x41bb74 holds all 45 addresses, no jump leaves 0x418e90-0x41bdd0, and no code outside refers to them",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T12:29:40.357222+00:00",
+        "merged": {
+          "va": 4304739,
+          "size": 83,
+          "name": "case.0x41a222._2005532251",
+          "extent_history": []
+        }
+      },
+      {
+        "old_size": 8486,
+        "new_size": 8566,
+        "reason": "Switch cases of d3d_LogResultError: the jump table at 0x41bb74 holds all 45 addresses, no jump leaves 0x418e90-0x41bdd0, and no code outside refers to them",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T12:29:40.357222+00:00",
+        "merged": {
+          "va": 4304822,
+          "size": 80,
+          "name": "case.0x41a222._2005532250",
+          "extent_history": []
+        }
+      },
+      {
+        "old_size": 8566,
+        "new_size": 8650,
+        "reason": "Switch cases of d3d_LogResultError: the jump table at 0x41bb74 holds all 45 addresses, no jump leaves 0x418e90-0x41bdd0, and no code outside refers to them",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T12:29:40.357222+00:00",
+        "merged": {
+          "va": 4304902,
+          "size": 84,
+          "name": "case.0x41a222._2005532249",
+          "extent_history": []
+        }
+      },
+      {
+        "old_size": 8650,
+        "new_size": 8775,
+        "reason": "Switch cases of d3d_LogResultError: the jump table at 0x41bb74 holds all 45 addresses, no jump leaves 0x418e90-0x41bdd0, and no code outside refers to them",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T12:29:40.357222+00:00",
+        "merged": {
+          "va": 4304986,
+          "size": 125,
+          "name": "case.0x41a222._2005532248",
+          "extent_history": []
+        }
+      },
+      {
+        "old_size": 8775,
+        "new_size": 8853,
+        "reason": "Switch cases of d3d_LogResultError: the jump table at 0x41bb74 holds all 45 addresses, no jump leaves 0x418e90-0x41bdd0, and no code outside refers to them",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T12:29:40.357222+00:00",
+        "merged": {
+          "va": 4305111,
+          "size": 78,
+          "name": "case.0x41a222._2005532247",
+          "extent_history": []
+        }
+      },
+      {
+        "old_size": 8853,
+        "new_size": 8953,
+        "reason": "Switch cases of d3d_LogResultError: the jump table at 0x41bb74 holds all 45 addresses, no jump leaves 0x418e90-0x41bdd0, and no code outside refers to them",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T12:29:40.357222+00:00",
+        "merged": {
+          "va": 4305189,
+          "size": 100,
+          "name": "case.0x41a222._2005532246",
+          "extent_history": []
+        }
+      },
+      {
+        "old_size": 8953,
+        "new_size": 9076,
+        "reason": "Switch cases of d3d_LogResultError: the jump table at 0x41bb74 holds all 45 addresses, no jump leaves 0x418e90-0x41bdd0, and no code outside refers to them",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T12:29:40.357222+00:00",
+        "merged": {
+          "va": 4305289,
+          "size": 123,
+          "name": "case.0x41a222._2005532245",
+          "extent_history": []
+        }
+      },
+      {
+        "old_size": 9076,
+        "new_size": 12096,
+        "reason": "Switch cases of d3d_LogResultError: the jump table at 0x41bb74 holds all 45 addresses, no jump leaves 0x418e90-0x41bdd0, and no code outside refers to them",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T12:29:40.357222+00:00",
+        "merged": {
+          "va": 4305412,
+          "size": 3020,
+          "name": "case.0x41a222._2005532244",
+          "extent_history": []
+        }
+      }
+    ]
   },
   {
     "va": 4308432,
@@ -3270,7 +3655,7 @@
   {
     "va": 4313824,
     "size": 2768,
-    "name": "fcn.0041d2e0"
+    "name": "dd_InitDisplayMode"
   },
   {
     "va": 4316592,
@@ -3730,7 +4115,7 @@
   {
     "va": 4337088,
     "size": 1481,
-    "name": "fcn.00422dc0",
+    "name": "OpenMovieWindow",
     "extent_history": [
       {
         "old_size": null,
@@ -5822,12 +6207,12 @@
   {
     "va": 4433872,
     "size": 2211,
-    "name": "fcn.0043a7d0"
+    "name": "d3_RenderSortedTrianglesHW"
   },
   {
     "va": 4436096,
     "size": 636,
-    "name": "fcn.0043b080"
+    "name": "d3_RenderSortedTrianglesSW"
   },
   {
     "va": 4436736,
@@ -6092,7 +6477,7 @@
   {
     "va": 4448400,
     "size": 125,
-    "name": "fcn.0043e090"
+    "name": "d3_ReloadSceneResources"
   },
   {
     "va": 4448528,
@@ -6187,7 +6572,7 @@
   {
     "va": 4450992,
     "size": 704,
-    "name": "fcn.0043eab0"
+    "name": "d3_BlitWeightedFloorRows16NoMMX"
   },
   {
     "va": 4451696,
@@ -6950,7 +7335,7 @@
   {
     "va": 4507152,
     "size": 949,
-    "name": "fcn.0044c610"
+    "name": "d3_AttachModelPart"
   },
   {
     "va": 4508112,
@@ -6993,8 +7378,31 @@
   },
   {
     "va": 4510512,
-    "size": 3088,
-    "name": "fcn.0044d330"
+    "size": 3054,
+    "name": "d3_LoadAGF",
+    "extent_history": [
+      {
+        "old_size": 3088,
+        "new_size": 3054,
+        "reason": "A second function starts after the final ret and its alignment fill; both bodies pair with separate GOLDTL functions",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T12:29:47.935040+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4513568,
+    "size": 29,
+    "name": "d3_GetModelRadius",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 29,
+        "reason": "Function hidden in the previous extent: prologue after ret and alignment fill, body pairs with its own GOLDTL function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T12:29:51.939721+00:00"
+      }
+    ]
   },
   {
     "va": 4513600,
@@ -7318,7 +7726,7 @@
   {
     "va": 4524112,
     "size": 1369,
-    "name": "fcn.00450850"
+    "name": "d3_LoadFastChunk"
   },
   {
     "va": 4525488,
@@ -7357,7 +7765,7 @@
   {
     "va": 4529920,
     "size": 924,
-    "name": "fcn.00451f00"
+    "name": "d3_ApplyLightFlicker"
   },
   {
     "va": 4530848,
@@ -7448,7 +7856,7 @@
   {
     "va": 4535712,
     "size": 739,
-    "name": "fcn.004535a0"
+    "name": "d3_UpdateAnimatedObjectLighting"
   },
   {
     "va": 4536464,
@@ -7575,7 +7983,7 @@
   {
     "va": 4540544,
     "size": 844,
-    "name": "fcn.00454880",
+    "name": "d3_CreateOutline",
     "extent_history": [
       {
         "old_size": 848,
@@ -7589,7 +7997,7 @@
   {
     "va": 4541392,
     "size": 721,
-    "name": "fcn.00454bd0",
+    "name": "d3_AllocMaterialClipBuffer",
     "extent_history": [
       {
         "old_size": 736,
@@ -7608,7 +8016,7 @@
   {
     "va": 4542304,
     "size": 358,
-    "name": "fcn.00454f60",
+    "name": "d3_IsMirroredObjectVisible",
     "extent_history": [
       {
         "old_size": 368,
@@ -7688,9 +8096,46 @@
     ]
   },
   {
+    "va": 4547392,
+    "size": 2054,
+    "name": "d3_UpdateDirectedEmitter",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 2054,
+        "reason": "Function absent from discovery (reached only through a pointer); same instructions as the GOLDDE entry between the same neighbours",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T12:30:26.226574+00:00"
+      }
+    ]
+  },
+  {
     "va": 4549456,
-    "size": 4048,
-    "name": "fcn.00456b50"
+    "size": 2302,
+    "name": "d3_UpdateDriftEmitter",
+    "extent_history": [
+      {
+        "old_size": 4048,
+        "new_size": 2302,
+        "reason": "A second function starts after the final ret and its alignment fill; both bodies pair with separate GOLDTL functions",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T12:29:47.935040+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4551760,
+    "size": 1739,
+    "name": "d3_StepParticleEmitter",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 1739,
+        "reason": "Function hidden in the previous extent: prologue after ret and alignment fill, body pairs with its own GOLDTL function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T12:29:51.939721+00:00"
+      }
+    ]
   },
   {
     "va": 4553504,
@@ -7749,7 +8194,7 @@
   {
     "va": 4556480,
     "size": 161,
-    "name": "fcn.004586c0",
+    "name": "d3_RemoveObjectFromCellTree",
     "extent_history": [
       {
         "old_size": 176,
@@ -7869,7 +8314,7 @@
   {
     "va": 4561264,
     "size": 303,
-    "name": "fcn.00459970",
+    "name": "d3_TransformMorphNormalsToView",
     "extent_history": [
       {
         "old_size": 304,
@@ -7897,7 +8342,7 @@
   {
     "va": 4562288,
     "size": 204,
-    "name": "fcn.00459d70"
+    "name": "d3_SetupRightEdgeStep"
   },
   {
     "va": 4562496,
@@ -7917,12 +8362,12 @@
   {
     "va": 4563664,
     "size": 905,
-    "name": "fcn.0045a2d0"
+    "name": "d3_RasterizeHeightTriangle"
   },
   {
     "va": 4564576,
     "size": 204,
-    "name": "fcn.0045a660"
+    "name": "d3_SetupShadowLeftEdgeStep"
   },
   {
     "va": 4564784,
@@ -8027,6 +8472,20 @@
         "reason": "Native body ends at RET 0x45c9af; 0x45c9b0 begins the next function (mov eax,[esp+4]; test [eax+0x211],4)",
         "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
         "changed_at": "2026-12-17T15:43:36.998878+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4573616,
+    "size": 48,
+    "name": "d3_CollectFlaggedObjectCallback",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 48,
+        "reason": "Function absent from discovery (reached only through a pointer); same instructions as the GOLDDE entry between the same neighbours",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T12:30:26.226574+00:00"
       }
     ]
   },
@@ -8173,13 +8632,23 @@
   },
   {
     "va": 4578288,
-    "size": 1119,
-    "name": "fcn.0045dbf0"
-  },
-  {
-    "va": 4579407,
-    "size": 275,
-    "name": "fcn.0045e04f"
+    "size": 1394,
+    "name": "fcn.0045dbf0",
+    "extent_history": [
+      {
+        "old_size": 1119,
+        "new_size": 1394,
+        "reason": "The entry starts in the middle of a loop of the previous function (eax holds the divide constant set by the instruction before it); GOLDTL has one 1388-byte body",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T12:29:43.314037+00:00",
+        "merged": {
+          "va": 4579407,
+          "size": 275,
+          "name": "fcn.0045e04f",
+          "extent_history": []
+        }
+      }
+    ]
   },
   {
     "va": 4579696,
@@ -9295,7 +9764,7 @@
   {
     "va": 4622576,
     "size": 400,
-    "name": "fcn.004688f0"
+    "name": "d2_Show"
   },
   {
     "va": 4622976,
@@ -9305,7 +9774,7 @@
   {
     "va": 4623456,
     "size": 115,
-    "name": "fcn.00468c60"
+    "name": "d2_ClearOwnerDirtyRects"
   },
   {
     "va": 4623584,
@@ -9530,7 +9999,7 @@
   {
     "va": 4637312,
     "size": 248,
-    "name": "fcn.0046c280"
+    "name": "d2_CreateBitmapElement"
   },
   {
     "va": 4637568,
@@ -10348,7 +10817,7 @@
   {
     "va": 4675648,
     "size": 32,
-    "name": "fcn.00475840",
+    "name": "d2_CenterForm",
     "extent_history": [
       {
         "old_size": 159,
@@ -10716,7 +11185,7 @@
   {
     "va": 4688704,
     "size": 122,
-    "name": "fcn.00478b40",
+    "name": "d2_LoadBmp24Surface",
     "extent_history": [
       {
         "old_size": 128,
@@ -11227,7 +11696,7 @@
   {
     "va": 4709760,
     "size": 86,
-    "name": "fcn.0047dd80",
+    "name": "ai_IsEntityTurnActive",
     "extent_history": [
       {
         "old_size": 96,
@@ -11669,7 +12138,7 @@
   {
     "va": 4771840,
     "size": 2046,
-    "name": "fcn.0048d000",
+    "name": "ai_MeisterTradeFernEinkauf",
     "extent_history": [
       {
         "old_size": 2048,
@@ -12626,7 +13095,7 @@
   {
     "va": 4818112,
     "size": 1446,
-    "name": "fcn.004984c0",
+    "name": "ai_StartWohnsitzBauen",
     "extent_history": [
       {
         "old_size": 1456,
@@ -12650,7 +13119,7 @@
   {
     "va": 4820064,
     "size": 1568,
-    "name": "fcn.00498c60"
+    "name": "ai_StartBetriebBauen"
   },
   {
     "va": 4821632,
@@ -12693,8 +13162,31 @@
   },
   {
     "va": 4824064,
-    "size": 1040,
-    "name": "fcn.00499c00"
+    "size": 782,
+    "name": "ai_StartBeatUp",
+    "extent_history": [
+      {
+        "old_size": 1040,
+        "new_size": 782,
+        "reason": "A second function starts after the final ret and its alignment fill; both bodies pair with separate GOLDTL functions",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T12:29:47.935040+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4824848,
+    "size": 250,
+    "name": "ai_RunBeatUp",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 250,
+        "reason": "Function hidden in the previous extent: prologue after ret and alignment fill, body pairs with its own GOLDTL function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T12:29:51.939721+00:00"
+      }
+    ]
   },
   {
     "va": 4825104,
@@ -13142,7 +13634,7 @@
   {
     "va": 4842320,
     "size": 813,
-    "name": "fcn.0049e350",
+    "name": "ai_StartBuergermeisterKerker",
     "extent_history": [
       {
         "old_size": 816,
@@ -13161,7 +13653,7 @@
   {
     "va": 4843424,
     "size": 746,
-    "name": "fcn.0049e7a0",
+    "name": "ai_StartBaumeister",
     "extent_history": [
       {
         "old_size": 752,
@@ -14751,7 +15243,7 @@
   {
     "va": 4928336,
     "size": 645,
-    "name": "fcn.004b3350"
+    "name": "hst_ShowDueTextScroll"
   },
   {
     "va": 4928992,
@@ -15545,7 +16037,7 @@
   {
     "va": 4959424,
     "size": 352,
-    "name": "fcn.004bacc0",
+    "name": "gm_HandleEntityMsg38",
     "extent_history": [
       {
         "old_size": 624,
@@ -15794,7 +16286,7 @@
   {
     "va": 4966720,
     "size": 592,
-    "name": "fcn.004bc940",
+    "name": "init_SetPflanzenMap",
     "extent_history": [
       {
         "old_size": null,
@@ -15982,7 +16474,7 @@
   {
     "va": 4973488,
     "size": 990,
-    "name": "fcn.004be3b0"
+    "name": "d2_ChooseRoutingGood"
   },
   {
     "va": 4974480,
@@ -16062,7 +16554,7 @@
   {
     "va": 4978096,
     "size": 1158,
-    "name": "fcn.004bf5b0"
+    "name": "d2_RunTradeRouteEditor"
   },
   {
     "va": 4979264,
@@ -16255,8 +16747,31 @@
   },
   {
     "va": 4992288,
-    "size": 960,
-    "name": "fcn.004c2d20"
+    "size": 526,
+    "name": "d3snd_PlayWorkerOrderVoice",
+    "extent_history": [
+      {
+        "old_size": 960,
+        "new_size": 526,
+        "reason": "A second function starts after the final ret and its alignment fill; both bodies pair with separate GOLDTL functions",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T12:29:47.935040+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4992816,
+    "size": 417,
+    "name": "d3snd_PlayShopFavorGreeting",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 417,
+        "reason": "Function hidden in the previous extent: prologue after ret and alignment fill, body pairs with its own GOLDTL function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T12:29:51.939721+00:00"
+      }
+    ]
   },
   {
     "va": 4993248,
@@ -16978,7 +17493,7 @@
   {
     "va": 5005488,
     "size": 56,
-    "name": "fcn.004c60b0"
+    "name": "gv_EnqueueSlotCommand"
   },
   {
     "va": 5005552,
@@ -17744,6 +18259,20 @@
     ]
   },
   {
+    "va": 5033872,
+    "size": 127,
+    "name": "cm_ClientExAllocAlchemist",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 127,
+        "reason": "Function absent from discovery (reached only through a pointer); same instructions as the GOLDDE entry between the same neighbours",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T12:30:26.226574+00:00"
+      }
+    ]
+  },
+  {
     "va": 5034000,
     "size": 281,
     "name": "fcn.004cd010",
@@ -17829,7 +18358,7 @@
   {
     "va": 5035472,
     "size": 6,
-    "name": "fcn.004cd5d0",
+    "name": "lb_GetPlayerList",
     "extent_history": [
       {
         "old_size": null,
@@ -17871,7 +18400,7 @@
   {
     "va": 5035520,
     "size": 6,
-    "name": "fcn.004cd600",
+    "name": "d3_GetSceneState",
     "extent_history": [
       {
         "old_size": null,
@@ -18029,7 +18558,7 @@
   {
     "va": 5039568,
     "size": 599,
-    "name": "fcn.004ce5d0",
+    "name": "cut_SpawnBombThrow",
     "extent_history": [
       {
         "old_size": 608,
@@ -18464,7 +18993,7 @@
   {
     "va": 5059328,
     "size": 139,
-    "name": "fcn.004d3300",
+    "name": "ch_RunDeathFallAction",
     "extent_history": [
       {
         "old_size": null,
@@ -19106,7 +19635,7 @@
   {
     "va": 5123680,
     "size": 499,
-    "name": "fcn.004e2e60"
+    "name": "cut_StartSceneCutscene"
   },
   {
     "va": 5124192,
@@ -19382,7 +19911,7 @@
   {
     "va": 5133424,
     "size": 697,
-    "name": "fcn.004e5470",
+    "name": "d2_ShowMessageBox",
     "extent_history": [
       {
         "old_size": 704,
@@ -20195,7 +20724,7 @@
   {
     "va": 5162240,
     "size": 1082,
-    "name": "fcn.004ec500",
+    "name": "ahm_ExAllocAlchemist",
     "extent_history": [
       {
         "old_size": 1088,
@@ -21837,7 +22366,7 @@
   {
     "va": 5214608,
     "size": 132,
-    "name": "fcn.004f9190"
+    "name": "gm_InitDisasterState"
   },
   {
     "va": 5214752,
@@ -22073,7 +22602,7 @@
   {
     "va": 5224592,
     "size": 750,
-    "name": "fcn.004fb890",
+    "name": "ch_AssignHeadIcon",
     "extent_history": [
       {
         "old_size": 752,
@@ -22788,7 +23317,7 @@
   {
     "va": 5258336,
     "size": 540,
-    "name": "fcn.00503c60",
+    "name": "gm_KillSpieler",
     "extent_history": [
       {
         "old_size": 544,
@@ -24115,7 +24644,7 @@
   {
     "va": 5316432,
     "size": 1450,
-    "name": "fcn.00511f50",
+    "name": "d3_UpdateBuildingSlotVisibility",
     "extent_history": [
       {
         "old_size": 1456,
@@ -24502,7 +25031,7 @@
   {
     "va": 5357024,
     "size": 16,
-    "name": "fcn.0051bde0",
+    "name": "ls_SaveAvatarStatesThunk",
     "extent_history": [
       {
         "old_size": 1344,
@@ -24917,7 +25446,7 @@
   {
     "va": 5378432,
     "size": 697,
-    "name": "fcn.00521180",
+    "name": "d2_ShowModalMessageBox",
     "extent_history": [
       {
         "old_size": 704,
@@ -24931,7 +25460,7 @@
   {
     "va": 5379136,
     "size": 644,
-    "name": "fcn.00521440",
+    "name": "d2_ShowGreenMessageBox",
     "extent_history": [
       {
         "old_size": 656,
@@ -25037,7 +25566,7 @@
   {
     "va": 5386064,
     "size": 4351,
-    "name": "fcn.00522f50"
+    "name": "d2_RefreshTownView"
   },
   {
     "va": 5390416,
@@ -25766,6 +26295,20 @@
     ]
   },
   {
+    "va": 5439040,
+    "size": 752,
+    "name": "d2_RunChatConsole",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 752,
+        "reason": "Function absent from discovery (reached only through a pointer); same instructions as the GOLDDE entry between the same neighbours",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T12:30:26.226574+00:00"
+      }
+    ]
+  },
+  {
     "va": 5439792,
     "size": 156,
     "name": "fcn.00530130",
@@ -26321,7 +26864,7 @@
   {
     "va": 5495120,
     "size": 270,
-    "name": "fcn.0053d950",
+    "name": "d2_CreateActionPopupSlot",
     "extent_history": [
       {
         "old_size": 272,
@@ -26335,7 +26878,7 @@
   {
     "va": 5495392,
     "size": 303,
-    "name": "fcn.0053da60"
+    "name": "d2_CloseActionPopup"
   },
   {
     "va": 5495696,
@@ -26815,8 +27358,31 @@
   },
   {
     "va": 5520656,
-    "size": 2160,
-    "name": "fcn.00543d10"
+    "size": 1455,
+    "name": "he_RunInvitation",
+    "extent_history": [
+      {
+        "old_size": 2160,
+        "new_size": 1455,
+        "reason": "A second function starts after the final ret and its alignment fill; both bodies pair with separate GOLDTL functions",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T12:29:47.935040+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5522112,
+    "size": 691,
+    "name": "he_StartPamphlet",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 691,
+        "reason": "Function hidden in the previous extent: prologue after ret and alignment fill, body pairs with its own GOLDTL function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T12:29:51.939721+00:00"
+      }
+    ]
   },
   {
     "va": 5522816,
@@ -26941,7 +27507,7 @@
   {
     "va": 5537264,
     "size": 832,
-    "name": "fcn.00547df0"
+    "name": "he_RunDuellCutscene"
   },
   {
     "va": 5538096,
@@ -26993,6 +27559,20 @@
     ]
   },
   {
+    "va": 5539776,
+    "size": 405,
+    "name": "he_RunMeisterpruefungPrompt",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 405,
+        "reason": "Function absent from discovery (reached only through a pointer); same instructions as the GOLDDE entry between the same neighbours",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T12:30:26.226574+00:00"
+      }
+    ]
+  },
+  {
     "va": 5540192,
     "size": 54,
     "name": "fcn.00548960"
@@ -27013,8 +27593,31 @@
   },
   {
     "va": 5540800,
-    "size": 512,
-    "name": "fcn.00548bc0"
+    "size": 62,
+    "name": "fcn.00548bc0",
+    "extent_history": [
+      {
+        "old_size": 512,
+        "new_size": 62,
+        "reason": "Extent ends at the final ret of the matched body; a second function starts after the fill",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T12:30:25.655028+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5540864,
+    "size": 436,
+    "name": "he_RunGambleBet",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 436,
+        "reason": "Function absent from discovery (reached only through a pointer); same instructions as the GOLDDE entry between the same neighbours",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T12:30:26.226574+00:00"
+      }
+    ]
   },
   {
     "va": 5541312,
@@ -27203,7 +27806,7 @@
   {
     "va": 5548544,
     "size": 1646,
-    "name": "fcn.0054aa00",
+    "name": "he_RunTaschendieb",
     "extent_history": [
       {
         "old_size": 2496,
@@ -27225,6 +27828,20 @@
         "reason": "Issue #47: Gold disassembly shows a ret or tail jump and nop padding at each boundary, and each piece compiles RELOC from its GoldTL twin source at the GoldTL size. Retired multi-function rows are split to their first function; the remaining starts are admitted.",
         "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
         "changed_at": "2026-12-20T00:32:44.997339+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5550256,
+    "size": 773,
+    "name": "he_RunSchutzgeldDialog",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 773,
+        "reason": "Function absent from discovery (reached only through a pointer); same instructions as the GOLDDE entry between the same neighbours",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T12:30:26.226574+00:00"
       }
     ]
   },
@@ -27695,7 +28312,7 @@
   {
     "va": 5581680,
     "size": 622,
-    "name": "fcn.00552b70",
+    "name": "he_RunDailyCouncilEvent",
     "extent_history": [
       {
         "old_size": 672,
@@ -28441,8 +29058,31 @@
   },
   {
     "va": 5647232,
-    "size": 2000,
-    "name": "fcn.00562b80"
+    "size": 62,
+    "name": "fcn.00562b80",
+    "extent_history": [
+      {
+        "old_size": 2000,
+        "new_size": 62,
+        "reason": "Extent ends at the final ret of the matched body; a second function starts after the fill",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T12:30:25.655028+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5647296,
+    "size": 1932,
+    "name": "he_RunGebSpionage",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 1932,
+        "reason": "Function absent from discovery (reached only through a pointer); same instructions as the GOLDDE entry between the same neighbours",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T12:30:26.226574+00:00"
+      }
+    ]
   },
   {
     "va": 5649232,
@@ -29059,7 +29699,7 @@
   {
     "va": 5709024,
     "size": 224,
-    "name": "fcn.00571ce0",
+    "name": "he_RunDeathPactCollection",
     "extent_history": [
       {
         "old_size": 592,
@@ -29455,7 +30095,7 @@
   {
     "va": 5724960,
     "size": 1984,
-    "name": "fcn.00575b20"
+    "name": "d2_StepTutorialStateMachine"
   },
   {
     "va": 5726944,
@@ -30633,12 +31273,12 @@
   {
     "va": 5812768,
     "size": 2347,
-    "name": "fcn.0058b220"
+    "name": "d2_RunPlayerEditorDialog"
   },
   {
     "va": 5815120,
     "size": 348,
-    "name": "fcn.0058bb50"
+    "name": "d2_RefreshNetLobbyChatLog"
   },
   {
     "va": 5815472,
@@ -30648,17 +31288,17 @@
   {
     "va": 5815872,
     "size": 2335,
-    "name": "fcn.0058be40"
+    "name": "d2_RunProduktionDialog"
   },
   {
     "va": 5818208,
     "size": 1421,
-    "name": "fcn.0058c760"
+    "name": "d2_UpdateProduktionPanels"
   },
   {
     "va": 5819632,
     "size": 2827,
-    "name": "fcn.0058ccf0"
+    "name": "d2_RenderProduktionStockRows"
   },
   {
     "va": 5822464,
@@ -30668,7 +31308,7 @@
   {
     "va": 5823968,
     "size": 1058,
-    "name": "fcn.0058dde0"
+    "name": "d2_RefreshWorkshopInventoryGrids"
   },
   {
     "va": 5825040,
@@ -30678,12 +31318,12 @@
   {
     "va": 5825824,
     "size": 608,
-    "name": "fcn.0058e520"
+    "name": "d2_LayoutProduktionSlotGrid"
   },
   {
     "va": 5826432,
     "size": 1936,
-    "name": "fcn.0058e780"
+    "name": "d2_UpdateProduktionSlotTile"
   },
   {
     "va": 5828368,
@@ -30809,7 +31449,7 @@
   {
     "va": 5832672,
     "size": 2709,
-    "name": "fcn.0058ffe0",
+    "name": "lc_GebaeudeAusrichten",
     "extent_history": [
       {
         "old_size": 2720,
@@ -30905,12 +31545,12 @@
   {
     "va": 5844080,
     "size": 1457,
-    "name": "fcn.00592c70"
+    "name": "d2_RunProductionTradeDialog"
   },
   {
     "va": 5845552,
     "size": 1894,
-    "name": "fcn.00593230"
+    "name": "d2_RunMetalProduktionDialog"
   },
   {
     "va": 5847456,
@@ -31025,7 +31665,7 @@
   {
     "va": 5854560,
     "size": 1408,
-    "name": "fcn.00595560"
+    "name": "d2_ShowHandelSearch"
   },
   {
     "va": 5855968,
@@ -31257,7 +31897,7 @@
   {
     "va": 5873616,
     "size": 967,
-    "name": "fcn.00599fd0"
+    "name": "d2_ShowCityTradeInfoDialog"
   },
   {
     "va": 5874592,
@@ -31329,7 +31969,7 @@
   {
     "va": 5878448,
     "size": 1232,
-    "name": "fcn.0059b2b0",
+    "name": "d2_ShowLoanDialog",
     "extent_history": [
       {
         "old_size": 2411,
@@ -31343,7 +31983,7 @@
   {
     "va": 5879680,
     "size": 592,
-    "name": "fcn.0059b780",
+    "name": "d2_RunBorrowerKrediteDialog",
     "extent_history": [
       {
         "old_size": null,
@@ -31385,7 +32025,7 @@
   {
     "va": 5881824,
     "size": 653,
-    "name": "fcn.0059bfe0",
+    "name": "d2_LayoutEntityList",
     "extent_history": [
       {
         "old_size": null,
@@ -31399,7 +32039,7 @@
   {
     "va": 5882480,
     "size": 814,
-    "name": "fcn.0059c270"
+    "name": "d2_PopulateInventoryGrid"
   },
   {
     "va": 5883296,
@@ -32290,7 +32930,7 @@
   {
     "va": 5942000,
     "size": 476,
-    "name": "fcn.005aaaf0"
+    "name": "d2_UpdateWorkerOverlaySlots"
   },
   {
     "va": 5942480,
@@ -32309,7 +32949,7 @@
   {
     "va": 5948000,
     "size": 3824,
-    "name": "fcn.005ac260",
+    "name": "d2_RunSoeldnerbuchDialog",
     "extent_history": [
       {
         "old_size": null,
@@ -32337,7 +32977,7 @@
   {
     "va": 5952160,
     "size": 4322,
-    "name": "fcn.005ad2a0",
+    "name": "d2_RunPersonalbuchDialog",
     "extent_history": [
       {
         "old_size": 5152,
@@ -32443,7 +33083,7 @@
   {
     "va": 5972688,
     "size": 944,
-    "name": "fcn.005b22d0"
+    "name": "d2_RunCityScrollMapDialog"
   },
   {
     "va": 5973632,
@@ -32458,12 +33098,35 @@
   {
     "va": 5976704,
     "size": 1271,
-    "name": "fcn.005b3280"
+    "name": "d2_RunTalenteDialog"
   },
   {
     "va": 5977984,
-    "size": 2304,
-    "name": "fcn.005b3780"
+    "size": 1184,
+    "name": "d2_RunSabotageDialog",
+    "extent_history": [
+      {
+        "old_size": 2304,
+        "new_size": 1184,
+        "reason": "A second function starts after the final ret and its alignment fill; both bodies pair with separate GOLDTL functions",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T12:29:47.935040+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5979168,
+    "size": 1117,
+    "name": "d2_RunSpionageDialog",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 1117,
+        "reason": "Function hidden in the previous extent: prologue after ret and alignment fill, body pairs with its own GOLDTL function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T12:29:51.939721+00:00"
+      }
+    ]
   },
   {
     "va": 5980288,
@@ -32482,12 +33145,35 @@
   {
     "va": 5981328,
     "size": 581,
-    "name": "fcn.005b4490"
+    "name": "d2_ShowBeweiseDetails"
   },
   {
     "va": 5981920,
-    "size": 1632,
-    "name": "fcn.005b46e0"
+    "size": 641,
+    "name": "d2_RunOwnBeweiseSichtenDialog",
+    "extent_history": [
+      {
+        "old_size": 1632,
+        "new_size": 641,
+        "reason": "A second function starts after the final ret and its alignment fill; both bodies pair with separate GOLDTL functions",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T12:29:47.935040+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5982576,
+    "size": 969,
+    "name": "d2_RunPaymentTargetDialog",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 969,
+        "reason": "Function hidden in the previous extent: prologue after ret and alignment fill, body pairs with its own GOLDTL function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T12:29:51.939721+00:00"
+      }
+    ]
   },
   {
     "va": 5983552,
@@ -32526,7 +33212,7 @@
   {
     "va": 5986272,
     "size": 900,
-    "name": "fcn.005b57e0",
+    "name": "d2_RunSchwarzesBrettDialog",
     "extent_history": [
       {
         "old_size": 5253,
@@ -32622,7 +33308,7 @@
   {
     "va": 5992752,
     "size": 1701,
-    "name": "fcn.005b7130"
+    "name": "d2_RunRoomUpgradeDialog"
   },
   {
     "va": 5994464,
@@ -32641,7 +33327,7 @@
   {
     "va": 5995728,
     "size": 585,
-    "name": "fcn.005b7cd0",
+    "name": "d2_RunSellGebaeudeDialog",
     "extent_history": [
       {
         "old_size": 592,
@@ -32655,7 +33341,7 @@
   {
     "va": 5996320,
     "size": 1219,
-    "name": "fcn.005b7f20"
+    "name": "d2_ShowTechTreeEffects"
   },
   {
     "va": 5997552,
@@ -32689,7 +33375,7 @@
   {
     "va": 6002816,
     "size": 1657,
-    "name": "fcn.005b9880"
+    "name": "ob_HandleBepflanzung"
   },
   {
     "va": 6004480,
@@ -32814,7 +33500,7 @@
   {
     "va": 6010016,
     "size": 1527,
-    "name": "fcn.005bb4a0",
+    "name": "d2_RunEquipmentDialog",
     "extent_history": [
       {
         "old_size": 1536,
@@ -32847,7 +33533,7 @@
   {
     "va": 6013504,
     "size": 29,
-    "name": "fcn.005bc240",
+    "name": "d2_ClearPreviewTexture",
     "extent_history": [
       {
         "old_size": null,
@@ -32866,7 +33552,7 @@
   {
     "va": 6014320,
     "size": 686,
-    "name": "fcn.005bc570"
+    "name": "d2_RunGeldInfoDialog"
   },
   {
     "va": 6015008,
@@ -32941,7 +33627,7 @@
   {
     "va": 6022400,
     "size": 872,
-    "name": "fcn.005be500"
+    "name": "d2_DrawPersonCard"
   },
   {
     "va": 6023280,
@@ -32965,7 +33651,7 @@
   {
     "va": 6024096,
     "size": 1655,
-    "name": "fcn.005beba0",
+    "name": "d2_RunOfficeListDialog",
     "extent_history": [
       {
         "old_size": 1664,
@@ -33219,7 +33905,7 @@
   {
     "va": 6034048,
     "size": 976,
-    "name": "fcn.005c1280",
+    "name": "d2_OpenTargetPicker",
     "extent_history": [
       {
         "old_size": 2384,
@@ -33371,7 +34057,7 @@
   {
     "va": 6042896,
     "size": 982,
-    "name": "fcn.005c3510",
+    "name": "gm_MatchesTargetFilter",
     "extent_history": [
       {
         "old_size": 992,
@@ -33395,7 +34081,7 @@
   {
     "va": 6044928,
     "size": 1357,
-    "name": "fcn.005c3d00",
+    "name": "d2_RunLawTargetSelectDialog",
     "extent_history": [
       {
         "old_size": 1360,
@@ -33786,7 +34472,7 @@
   {
     "va": 6083920,
     "size": 1211,
-    "name": "fcn.005cd550",
+    "name": "d2_RunProfessionSelectDialog",
     "extent_history": [
       {
         "old_size": 1216,
@@ -33819,7 +34505,7 @@
   {
     "va": 6086624,
     "size": 775,
-    "name": "fcn.005cdfe0",
+    "name": "d2_RunBeweiseSichtenDialog",
     "extent_history": [
       {
         "old_size": 784,
@@ -34404,7 +35090,7 @@
   {
     "va": 6124208,
     "size": 448,
-    "name": "fcn.005d72b0"
+    "name": "ls_CaptureSavePreview"
   },
   {
     "va": 6124656,
@@ -34564,12 +35250,12 @@
   {
     "va": 6136192,
     "size": 3520,
-    "name": "fcn.005da180"
+    "name": "d2_RunCardGameDialog"
   },
   {
     "va": 6139712,
     "size": 789,
-    "name": "fcn.005daf40"
+    "name": "d2_LayoutCardGameRow"
   },
   {
     "va": 6140512,
@@ -34670,20 +35356,6 @@
         "reason": "Reviewed linker-fill tail: reachable code ends at a terminator and every byte up to the next inventory start is NOP/INT3 fill, so the stored extent includes alignment padding",
         "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
         "changed_at": "2026-10-23T14:52:55.528726+00:00"
-      }
-    ]
-  },
-  {
-    "va": 6149424,
-    "size": 4208,
-    "name": "fcn.005dd530",
-    "extent_history": [
-      {
-        "old_size": 4224,
-        "new_size": 4208,
-        "reason": "Rizin full analysis finds a function entry on a code boundary inside this row; split the wrapped span into its owning routine and the hidden entries",
-        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
-        "changed_at": "2026-10-23T18:41:27.402502+00:00"
       }
     ]
   },

@@ -122,6 +122,13 @@ def test_variable_placeholder_regex_matches_generated_names_only() -> None:
         assert not readme.VARIABLE_PLACEHOLDER.fullmatch(name), name
 
 
+def test_switch_case_fragments_count_as_generated() -> None:
+    assert readme.is_generated_name("case.0x41a222._2005532498")
+    assert readme.is_generated_name("fcn_00414590")
+    assert not readme.is_generated_name("case_CloseDialog")
+    assert not readme.is_generated_name("d3d_LogResultError")
+
+
 def test_naming_svg_escapes_text_and_tolerates_all_zero_row() -> None:
     svg = readme.naming_svg(
         "T & <x>",

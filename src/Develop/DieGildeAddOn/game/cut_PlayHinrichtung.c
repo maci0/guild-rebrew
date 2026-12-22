@@ -15,7 +15,7 @@ struct CHARACTER_PORTRAIT_SPEC;
 
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
 unsigned int cut_RandMod(unsigned int);
-void fcn_004e2e60(char*);
+void cut_StartSceneCutscene(char*);
 int d3_BlendLightSet(int, int, float, int);
 char d3_InterpolateSceneFog(unsigned int, unsigned int, float);
 void d3_InitSkyLayer(char*);
@@ -65,7 +65,7 @@ void cut_PlayHinrichtung(int eventRecord)
 	s = gm_LookupEntityRecordById(*(int*) (eventRecord + 0x40));
 	cut_EventLoopFlags = 0x702c6;
 	d2_SuppressOverlay = 1;
-	fcn_004e2e60("Richtplatz.ed3");
+	cut_StartSceneCutscene("Richtplatz.ed3");
 	d3_BlendLightSet(0, 0, 1.0f, 1);
 	d3_InterpolateSceneFog(0, 0, 0.0f);
 	if (mode == 1) {

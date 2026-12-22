@@ -27901,8 +27901,31 @@
   },
   {
     "va": 6081622,
-    "size": 80,
-    "name": "fcn.005ccc56"
+    "size": 39,
+    "name": "fcn.005ccc56",
+    "extent_history": [
+      {
+        "old_size": 80,
+        "new_size": 39,
+        "reason": "Extent ends at the end of the archive code section whose bytes start here (rebrew library adopt --section auto); the following section has its own entry",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:41.851908+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6081661,
+    "size": 230,
+    "name": "fcn.005ccc7d",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 230,
+        "reason": "Archive code section boundary: the bytes equal a whole stock section outside relocations; the entry was hidden inside the previous extent",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:42.406485+00:00"
+      }
+    ]
   },
   {
     "va": 6081891,
@@ -27920,18 +27943,87 @@
   },
   {
     "va": 6082039,
-    "size": 177,
-    "name": "fcn.005ccdf7"
+    "size": 164,
+    "name": "fcn.005ccdf7",
+    "extent_history": [
+      {
+        "old_size": 177,
+        "new_size": 164,
+        "reason": "Extent ends at the end of the archive code section whose bytes start here (rebrew library adopt --section auto); the following section has its own entry",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:41.851908+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6082203,
+    "size": 13,
+    "name": "fcn.005cce9b",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 13,
+        "reason": "Archive code section boundary: the bytes equal a whole stock section outside relocations; the entry was hidden inside the previous extent",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:42.406485+00:00"
+      }
+    ]
   },
   {
     "va": 6082216,
-    "size": 19,
-    "name": "fcn.005ccea8"
+    "size": 6,
+    "name": "fcn.005ccea8",
+    "extent_history": [
+      {
+        "old_size": 19,
+        "new_size": 6,
+        "reason": "Extent ends at the end of the archive code section whose bytes start here",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:30:27.915480+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6082222,
+    "size": 13,
+    "name": "fcn.005cceae",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 13,
+        "reason": "d3dxmath.obj section between two dispatch thunks: push 1, call D3DXInitFastTable, jmp slot",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:30:28.455353+00:00"
+      }
+    ]
   },
   {
     "va": 6082235,
-    "size": 19,
-    "name": "fcn.005ccebb"
+    "size": 6,
+    "name": "fcn.005ccebb",
+    "extent_history": [
+      {
+        "old_size": 19,
+        "new_size": 6,
+        "reason": "Extent ends at the end of the archive code section whose bytes start here",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:30:27.915480+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6082241,
+    "size": 13,
+    "name": "fcn.005ccec1",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 13,
+        "reason": "d3dxmath.obj section between two dispatch thunks: push 1, call D3DXInitFastTable, jmp slot",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:30:28.455353+00:00"
+      }
+    ]
   },
   {
     "va": 6082254,
@@ -28457,8 +28549,17 @@
   },
   {
     "va": 6089739,
-    "size": 79,
-    "name": "fcn.005cec0b"
+    "size": 51,
+    "name": "fcn.005cec0b",
+    "extent_history": [
+      {
+        "old_size": 79,
+        "new_size": 51,
+        "reason": "Extent ends at the end of the archive code section whose bytes start here (rebrew library adopt --section auto); the following section has its own entry",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:41.851908+00:00"
+      }
+    ]
   },
   {
     "va": 6089790,
@@ -28472,8 +28573,17 @@
   },
   {
     "va": 6089891,
-    "size": 271,
-    "name": "fcn.005ceca3"
+    "size": 164,
+    "name": "fcn.005ceca3",
+    "extent_history": [
+      {
+        "old_size": 271,
+        "new_size": 164,
+        "reason": "Extent ends at the end of the archive code section whose bytes start here (rebrew library adopt --section auto); the following section has its own entry",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:41.851908+00:00"
+      }
+    ]
   },
   {
     "va": 6090055,
@@ -28482,8 +28592,31 @@
   },
   {
     "va": 6090138,
-    "size": 404,
-    "name": "fcn.005ced9a"
+    "size": 354,
+    "name": "fcn.005ced9a",
+    "extent_history": [
+      {
+        "old_size": 404,
+        "new_size": 354,
+        "reason": "Extent ends at the end of the archive code section whose bytes start here (rebrew library adopt --section auto); the following section has its own entry",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:41.851908+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6090492,
+    "size": 13,
+    "name": "fcn.005ceefc",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 13,
+        "reason": "Archive code section boundary: the bytes equal a whole stock section outside relocations; the entry was hidden inside the previous extent",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:42.406485+00:00"
+      }
+    ]
   },
   {
     "va": 6090505,
@@ -28506,13 +28639,31 @@
   },
   {
     "va": 6090656,
-    "size": 233,
-    "name": "fcn.005cefa0"
+    "size": 200,
+    "name": "fcn.005cefa0",
+    "extent_history": [
+      {
+        "old_size": 233,
+        "new_size": 200,
+        "reason": "Extent ends at the end of the archive code section whose bytes start here (rebrew library adopt --section auto); the following section has its own entry",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:41.851908+00:00"
+      }
+    ]
   },
   {
     "va": 6090856,
-    "size": 91,
-    "name": "fcn.005cf068"
+    "size": 28,
+    "name": "fcn.005cf068",
+    "extent_history": [
+      {
+        "old_size": 91,
+        "new_size": 28,
+        "reason": "Extent ends at the end of the archive code section whose bytes start here (rebrew library adopt --section auto); the following section has its own entry",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:41.851908+00:00"
+      }
+    ]
   },
   {
     "va": 6090884,
@@ -28535,8 +28686,31 @@
   },
   {
     "va": 6090948,
-    "size": 79,
-    "name": "fcn.005cf0c4"
+    "size": 65,
+    "name": "fcn.005cf0c4",
+    "extent_history": [
+      {
+        "old_size": 79,
+        "new_size": 65,
+        "reason": "Extent ends at the end of the archive code section whose bytes start here (rebrew library adopt --section auto); the following section has its own entry",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:41.851908+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6091013,
+    "size": 122,
+    "name": "fcn.005cf105",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 122,
+        "reason": "Archive code section boundary: the bytes equal a whole stock section outside relocations; the entry was hidden inside the previous extent",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:42.406485+00:00"
+      }
+    ]
   },
   {
     "va": 6091135,
@@ -28851,8 +29025,17 @@
   },
   {
     "va": 6094124,
-    "size": 195,
-    "name": "fcn.005cfd2c"
+    "size": 161,
+    "name": "fcn.005cfd2c",
+    "extent_history": [
+      {
+        "old_size": 195,
+        "new_size": 161,
+        "reason": "Extent ends at the end of the archive code section whose bytes start here (rebrew library adopt --section auto); the following section has its own entry",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:41.851908+00:00"
+      }
+    ]
   },
   {
     "va": 6094285,
@@ -28998,8 +29181,17 @@
   },
   {
     "va": 6096024,
-    "size": 235,
-    "name": "fcn.005d0498"
+    "size": 83,
+    "name": "fcn.005d0498",
+    "extent_history": [
+      {
+        "old_size": 235,
+        "new_size": 83,
+        "reason": "Extent ends at the end of the archive code section whose bytes start here (rebrew library adopt --section auto); the following section has its own entry",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:41.851908+00:00"
+      }
+    ]
   },
   {
     "va": 6096107,
@@ -29013,8 +29205,17 @@
   },
   {
     "va": 6096273,
-    "size": 155,
-    "name": "fcn.005d0591"
+    "size": 42,
+    "name": "fcn.005d0591",
+    "extent_history": [
+      {
+        "old_size": 155,
+        "new_size": 42,
+        "reason": "Extent ends at the end of the archive code section whose bytes start here (rebrew library adopt --section auto); the following section has its own entry",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:41.851908+00:00"
+      }
+    ]
   },
   {
     "va": 6096315,
@@ -29043,8 +29244,17 @@
   },
   {
     "va": 6097487,
-    "size": 69,
-    "name": "fcn.005d0a4f"
+    "size": 22,
+    "name": "fcn.005d0a4f",
+    "extent_history": [
+      {
+        "old_size": 69,
+        "new_size": 22,
+        "reason": "Extent ends at the end of the archive code section whose bytes start here (rebrew library adopt --section auto); the following section has its own entry",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:41.851908+00:00"
+      }
+    ]
   },
   {
     "va": 6097509,
@@ -29063,8 +29273,17 @@
   },
   {
     "va": 6099204,
-    "size": 735,
-    "name": "fcn.005d1104"
+    "size": 716,
+    "name": "fcn.005d1104",
+    "extent_history": [
+      {
+        "old_size": 735,
+        "new_size": 716,
+        "reason": "Extent ends at the end of the archive code section whose bytes start here (rebrew library adopt --section auto); the following section has its own entry",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:41.851908+00:00"
+      }
+    ]
   },
   {
     "va": 6099920,
@@ -29542,8 +29761,17 @@
   },
   {
     "va": 6132680,
-    "size": 1271,
-    "name": "fcn.005d93c8"
+    "size": 740,
+    "name": "fcn.005d93c8",
+    "extent_history": [
+      {
+        "old_size": 1271,
+        "new_size": 740,
+        "reason": "Extent ends at the end of the archive code section whose bytes start here (rebrew library adopt --section auto); the following section has its own entry",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:41.851908+00:00"
+      }
+    ]
   },
   {
     "va": 6133420,
@@ -29592,13 +29820,87 @@
   },
   {
     "va": 6136039,
-    "size": 71,
-    "name": "fcn.005da0e7"
+    "size": 58,
+    "name": "fcn.005da0e7",
+    "extent_history": [
+      {
+        "old_size": 71,
+        "new_size": 58,
+        "reason": "Extent ends at the end of the archive code section whose bytes start here (rebrew library adopt --section auto); the following section has its own entry",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:41.851908+00:00"
+      }
+    ]
   },
   {
     "va": 6136097,
-    "size": 221,
-    "name": "fcn.005da121"
+    "size": 94,
+    "name": "fcn.005da121",
+    "extent_history": [
+      {
+        "old_size": 221,
+        "new_size": 94,
+        "reason": "Extent ends at the end of the archive code section whose bytes start here (rebrew library adopt --section auto); the following section has its own entry",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:41.851908+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6136191,
+    "size": 38,
+    "name": "fcn.005da17f",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 38,
+        "reason": "Archive code section boundary: the bytes equal a whole stock section outside relocations; the entry was hidden inside the previous extent",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:42.406485+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6136229,
+    "size": 36,
+    "name": "fcn.005da1a5",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 36,
+        "reason": "Archive code section boundary: the bytes equal a whole stock section outside relocations; the entry was hidden inside the previous extent",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:42.406485+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6136265,
+    "size": 15,
+    "name": "fcn.005da1c9",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 15,
+        "reason": "Archive code section boundary: the bytes equal a whole stock section outside relocations; the entry was hidden inside the previous extent",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:42.406485+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6136280,
+    "size": 15,
+    "name": "fcn.005da1d8",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 15,
+        "reason": "Archive code section boundary: the bytes equal a whole stock section outside relocations; the entry was hidden inside the previous extent",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:42.406485+00:00"
+      }
+    ]
   },
   {
     "va": 6136295,
@@ -29607,8 +29909,59 @@
   },
   {
     "va": 6136333,
-    "size": 71,
-    "name": "fcn.005da20d"
+    "size": 38,
+    "name": "fcn.005da20d",
+    "extent_history": [
+      {
+        "old_size": 71,
+        "new_size": 38,
+        "reason": "Extent ends at the end of the archive code section whose bytes start here (rebrew library adopt --section auto); the following section has its own entry",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:41.851908+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6136371,
+    "size": 15,
+    "name": "fcn.005da233",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 15,
+        "reason": "Archive code section boundary: the bytes equal a whole stock section outside relocations; the entry was hidden inside the previous extent",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:42.406485+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6136386,
+    "size": 15,
+    "name": "fcn.005da242",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 15,
+        "reason": "Archive code section boundary: the bytes equal a whole stock section outside relocations; the entry was hidden inside the previous extent",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:42.406485+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6136401,
+    "size": 68,
+    "name": "fcn.005da251",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 68,
+        "reason": "Archive code section boundary: the bytes equal a whole stock section outside relocations; the entry was hidden inside the previous extent",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:42.406485+00:00"
+      }
+    ]
   },
   {
     "va": 6136469,
@@ -29622,8 +29975,17 @@
   },
   {
     "va": 6136520,
-    "size": 77,
-    "name": "fcn.005da2c8"
+    "size": 64,
+    "name": "fcn.005da2c8",
+    "extent_history": [
+      {
+        "old_size": 77,
+        "new_size": 64,
+        "reason": "Extent ends at the end of the archive code section whose bytes start here (rebrew library adopt --section auto); the following section has its own entry",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:41.851908+00:00"
+      }
+    ]
   },
   {
     "va": 6136584,
@@ -29740,8 +30102,31 @@
   },
   {
     "va": 6139250,
-    "size": 189,
-    "name": "fcn.005dad72"
+    "size": 79,
+    "name": "fcn.005dad72",
+    "extent_history": [
+      {
+        "old_size": 189,
+        "new_size": 79,
+        "reason": "Extent ends at the end of the archive code section whose bytes start here (rebrew library adopt --section auto); the following section has its own entry",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:41.851908+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6139329,
+    "size": 36,
+    "name": "fcn.005dadc1",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 36,
+        "reason": "Archive code section boundary: the bytes equal a whole stock section outside relocations; the entry was hidden inside the previous extent",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:42.406485+00:00"
+      }
+    ]
   },
   {
     "va": 6139365,
@@ -29769,7 +30154,7 @@
   },
   {
     "va": 6140237,
-    "size": 8,
+    "size": 34,
     "name": "fcn.005db14d",
     "extent_history": [
       {
@@ -29778,6 +30163,13 @@
         "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
         "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
         "changed_at": "2026-12-06T23:30:01.632394+00:00"
+      },
+      {
+        "old_size": 8,
+        "new_size": 34,
+        "reason": "Extent ends at the end of the archive code section whose bytes start here",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:30:27.915480+00:00"
       }
     ]
   },
@@ -29879,8 +30271,31 @@
   },
   {
     "va": 6140822,
-    "size": 38,
-    "name": "fcn.005db396"
+    "size": 10,
+    "name": "fcn.005db396",
+    "extent_history": [
+      {
+        "old_size": 38,
+        "new_size": 10,
+        "reason": "Extent ends at the end of the archive code section whose bytes start here (rebrew library adopt --section auto); the following section has its own entry",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:41.851908+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6140832,
+    "size": 28,
+    "name": "fcn.005db3a0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 28,
+        "reason": "Archive code section boundary: the bytes equal a whole stock section outside relocations; the entry was hidden inside the previous extent",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:42.406485+00:00"
+      }
+    ]
   },
   {
     "va": 6140860,
@@ -29889,13 +30304,31 @@
   },
   {
     "va": 6140931,
-    "size": 38,
-    "name": "fcn.005db403"
+    "size": 24,
+    "name": "fcn.005db403",
+    "extent_history": [
+      {
+        "old_size": 38,
+        "new_size": 24,
+        "reason": "Extent ends at the end of the archive code section whose bytes start here (rebrew library adopt --section auto); the following section has its own entry",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:41.851908+00:00"
+      }
+    ]
   },
   {
     "va": 6140955,
-    "size": 164,
-    "name": "fcn.005db41b"
+    "size": 144,
+    "name": "fcn.005db41b",
+    "extent_history": [
+      {
+        "old_size": 164,
+        "new_size": 144,
+        "reason": "Extent ends at the end of the archive code section whose bytes start here (rebrew library adopt --section auto); the following section has its own entry",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:41.851908+00:00"
+      }
+    ]
   },
   {
     "va": 6141099,
@@ -29972,8 +30405,45 @@
   },
   {
     "va": 6145872,
-    "size": 726,
-    "name": "fcn.005dc750"
+    "size": 646,
+    "name": "fcn.005dc750",
+    "extent_history": [
+      {
+        "old_size": 726,
+        "new_size": 646,
+        "reason": "Extent ends at the end of the archive code section whose bytes start here (rebrew library adopt --section auto); the following section has its own entry",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:41.851908+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6146518,
+    "size": 67,
+    "name": "fcn.005dc9d6",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 67,
+        "reason": "Archive code section boundary: the bytes equal a whole stock section outside relocations; the entry was hidden inside the previous extent",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:42.406485+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6146585,
+    "size": 12,
+    "name": "fcn.005dca19",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 12,
+        "reason": "Archive code section boundary: the bytes equal a whole stock section outside relocations; the entry was hidden inside the previous extent",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:42.406485+00:00"
+      }
+    ]
   },
   {
     "va": 6146597,
@@ -30012,8 +30482,45 @@
   },
   {
     "va": 6150780,
-    "size": 69,
-    "name": "fcn.005dda7c"
+    "size": 30,
+    "name": "fcn.005dda7c",
+    "extent_history": [
+      {
+        "old_size": 69,
+        "new_size": 30,
+        "reason": "Extent ends at the end of the archive code section whose bytes start here (rebrew library adopt --section auto); the following section has its own entry",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:41.851908+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6150810,
+    "size": 13,
+    "name": "fcn.005dda9a",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 13,
+        "reason": "Archive code section boundary: the bytes equal a whole stock section outside relocations; the entry was hidden inside the previous extent",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:42.406485+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6150823,
+    "size": 9,
+    "name": "fcn.005ddaa7",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 9,
+        "reason": "Archive code section boundary: the bytes equal a whole stock section outside relocations; the entry was hidden inside the previous extent",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:42.406485+00:00"
+      }
+    ]
   },
   {
     "va": 6150832,
@@ -30247,8 +30754,31 @@
   },
   {
     "va": 6167380,
-    "size": 25,
-    "name": "fcn.005e1b54"
+    "size": 19,
+    "name": "fcn.005e1b54",
+    "extent_history": [
+      {
+        "old_size": 25,
+        "new_size": 19,
+        "reason": "Extent ends at the end of the archive code section whose bytes start here (rebrew library adopt --section auto); the following section has its own entry",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:41.851908+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6167399,
+    "size": 3,
+    "name": "fcn.005e1b67",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 3,
+        "reason": "Archive code section boundary: the bytes equal a whole stock section outside relocations; the entry was hidden inside the previous extent",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:42.406485+00:00"
+      }
+    ]
   },
   {
     "va": 6167402,
@@ -30806,8 +31336,31 @@
   },
   {
     "va": 6185164,
-    "size": 56,
-    "name": "fcn.005e60cc"
+    "size": 28,
+    "name": "fcn.005e60cc",
+    "extent_history": [
+      {
+        "old_size": 56,
+        "new_size": 28,
+        "reason": "Extent ends at the end of the archive code section whose bytes start here (rebrew library adopt --section auto); the following section has its own entry",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:41.851908+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6185192,
+    "size": 28,
+    "name": "fcn.005e60e8",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 28,
+        "reason": "Archive code section boundary: the bytes equal a whole stock section outside relocations; the entry was hidden inside the previous extent",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:42.406485+00:00"
+      }
+    ]
   },
   {
     "va": 6185220,
@@ -30836,8 +31389,31 @@
   },
   {
     "va": 6185589,
-    "size": 56,
-    "name": "fcn.005e6275"
+    "size": 28,
+    "name": "fcn.005e6275",
+    "extent_history": [
+      {
+        "old_size": 56,
+        "new_size": 28,
+        "reason": "Extent ends at the end of the archive code section whose bytes start here (rebrew library adopt --section auto); the following section has its own entry",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:41.851908+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6185617,
+    "size": 28,
+    "name": "fcn.005e6291",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 28,
+        "reason": "Archive code section boundary: the bytes equal a whole stock section outside relocations; the entry was hidden inside the previous extent",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:42.406485+00:00"
+      }
+    ]
   },
   {
     "va": 6185645,
@@ -30889,13 +31465,59 @@
   },
   {
     "va": 6186466,
-    "size": 56,
-    "name": "fcn.005e65e2"
+    "size": 28,
+    "name": "fcn.005e65e2",
+    "extent_history": [
+      {
+        "old_size": 56,
+        "new_size": 28,
+        "reason": "Extent ends at the end of the archive code section whose bytes start here (rebrew library adopt --section auto); the following section has its own entry",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:41.851908+00:00"
+      }
+    ]
   },
   {
     "va": 6186494,
-    "size": 56,
-    "name": "fcn.005e65fe"
+    "size": 28,
+    "name": "fcn.005e65fe",
+    "extent_history": [
+      {
+        "old_size": 56,
+        "new_size": 28,
+        "reason": "Extent ends at the end of the archive code section whose bytes start here (rebrew library adopt --section auto); the following section has its own entry",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:41.851908+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6186522,
+    "size": 5,
+    "name": "fcn.005e661a",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 5,
+        "reason": "Archive code section boundary: the bytes equal a whole stock section outside relocations; the entry was hidden inside the previous extent",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:42.406485+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6186527,
+    "size": 24,
+    "name": "fcn.005e661f",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 24,
+        "reason": "Archive code section boundary: the bytes equal a whole stock section outside relocations; the entry was hidden inside the previous extent",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:42.406485+00:00"
+      }
+    ]
   },
   {
     "va": 6186551,
@@ -30904,8 +31526,31 @@
   },
   {
     "va": 6186580,
-    "size": 52,
-    "name": "fcn.005e6654"
+    "size": 24,
+    "name": "fcn.005e6654",
+    "extent_history": [
+      {
+        "old_size": 52,
+        "new_size": 24,
+        "reason": "Extent ends at the end of the archive code section whose bytes start here (rebrew library adopt --section auto); the following section has its own entry",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:41.851908+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6186604,
+    "size": 28,
+    "name": "fcn.005e666c",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 28,
+        "reason": "Archive code section boundary: the bytes equal a whole stock section outside relocations; the entry was hidden inside the previous extent",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:42.406485+00:00"
+      }
+    ]
   },
   {
     "va": 6186632,
@@ -30991,8 +31636,87 @@
   },
   {
     "va": 6189509,
-    "size": 1164,
-    "name": "fcn.005e71c5"
+    "size": 550,
+    "name": "fcn.005e71c5",
+    "extent_history": [
+      {
+        "old_size": 1164,
+        "new_size": 550,
+        "reason": "Extent ends at the end of the archive code section whose bytes start here (rebrew library adopt --section auto); the following section has its own entry",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:41.851908+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6190059,
+    "size": 105,
+    "name": "fcn.005e73eb",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 105,
+        "reason": "Archive code section boundary: the bytes equal a whole stock section outside relocations; the entry was hidden inside the previous extent",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:42.406485+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6190164,
+    "size": 53,
+    "name": "fcn.005e7454",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 53,
+        "reason": "Archive code section boundary: the bytes equal a whole stock section outside relocations; the entry was hidden inside the previous extent",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:42.406485+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6190217,
+    "size": 139,
+    "name": "fcn.005e7489",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 139,
+        "reason": "Archive code section boundary: the bytes equal a whole stock section outside relocations; the entry was hidden inside the previous extent",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:42.406485+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6190356,
+    "size": 95,
+    "name": "fcn.005e7514",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 95,
+        "reason": "Archive code section boundary: the bytes equal a whole stock section outside relocations; the entry was hidden inside the previous extent",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:42.406485+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6190451,
+    "size": 153,
+    "name": "fcn.005e7573",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 153,
+        "reason": "Archive code section boundary: the bytes equal a whole stock section outside relocations; the entry was hidden inside the previous extent",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:42.406485+00:00"
+      }
+    ]
   },
   {
     "va": 6190604,
@@ -31035,7 +31759,7 @@
   },
   {
     "va": 6191559,
-    "size": 3,
+    "size": 28,
     "name": "fcn.005e79c7",
     "extent_history": [
       {
@@ -31044,6 +31768,13 @@
         "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
         "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
         "changed_at": "2026-12-06T23:39:39.413702+00:00"
+      },
+      {
+        "old_size": 3,
+        "new_size": 28,
+        "reason": "Extent ends at the end of the archive code section whose bytes start here (rebrew library adopt --section auto); the following section has its own entry",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:41.851908+00:00"
       }
     ]
   },
@@ -31104,8 +31835,17 @@
   },
   {
     "va": 6194437,
-    "size": 266,
-    "name": "fcn.005e8505"
+    "size": 154,
+    "name": "fcn.005e8505",
+    "extent_history": [
+      {
+        "old_size": 266,
+        "new_size": 154,
+        "reason": "Extent ends at the end of the archive code section whose bytes start here (rebrew library adopt --section auto); the following section has its own entry",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:41.851908+00:00"
+      }
+    ]
   },
   {
     "va": 6194591,
@@ -31302,8 +32042,17 @@
   },
   {
     "va": 6201563,
-    "size": 148,
-    "name": "fcn.005ea0db"
+    "size": 135,
+    "name": "fcn.005ea0db",
+    "extent_history": [
+      {
+        "old_size": 148,
+        "new_size": 135,
+        "reason": "Extent ends at the end of the archive code section whose bytes start here (rebrew library adopt --section auto); the following section has its own entry",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:41.851908+00:00"
+      }
+    ]
   },
   {
     "va": 6201698,
@@ -31369,8 +32118,17 @@
   },
   {
     "va": 6202479,
-    "size": 50,
-    "name": "fcn.005ea46f"
+    "size": 32,
+    "name": "fcn.005ea46f",
+    "extent_history": [
+      {
+        "old_size": 50,
+        "new_size": 32,
+        "reason": "Extent ends at the end of the archive code section whose bytes start here (rebrew library adopt --section auto); the following section has its own entry",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:41.851908+00:00"
+      }
+    ]
   },
   {
     "va": 6202511,
@@ -31384,8 +32142,17 @@
   },
   {
     "va": 6203523,
-    "size": 306,
-    "name": "fcn.005ea883"
+    "size": 291,
+    "name": "fcn.005ea883",
+    "extent_history": [
+      {
+        "old_size": 306,
+        "new_size": 291,
+        "reason": "Extent ends at the end of the archive code section whose bytes start here (rebrew library adopt --section auto); the following section has its own entry",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:41.851908+00:00"
+      }
+    ]
   },
   {
     "va": 6203814,
@@ -31404,8 +32171,17 @@
   },
   {
     "va": 6203991,
-    "size": 44,
-    "name": "fcn.005eaa57"
+    "size": 22,
+    "name": "fcn.005eaa57",
+    "extent_history": [
+      {
+        "old_size": 44,
+        "new_size": 22,
+        "reason": "Extent ends at the end of the archive code section whose bytes start here (rebrew library adopt --section auto); the following section has its own entry",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:41.851908+00:00"
+      }
+    ]
   },
   {
     "va": 6204013,
@@ -31473,13 +32249,45 @@
   },
   {
     "va": 6204659,
-    "size": 327,
-    "name": "fcn.005eacf3"
+    "size": 191,
+    "name": "fcn.005eacf3",
+    "extent_history": [
+      {
+        "old_size": 327,
+        "new_size": 191,
+        "reason": "Extent ends at the end of the archive code section whose bytes start here (rebrew library adopt --section auto); the following section has its own entry",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:41.851908+00:00"
+      }
+    ]
   },
   {
     "va": 6204850,
-    "size": 72,
-    "name": "fcn.005eadb2"
+    "size": 54,
+    "name": "fcn.005eadb2",
+    "extent_history": [
+      {
+        "old_size": 72,
+        "new_size": 54,
+        "reason": "Extent ends at the end of the archive code section whose bytes start here (rebrew library adopt --section auto); the following section has its own entry",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:41.851908+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6204904,
+    "size": 9,
+    "name": "fcn.005eade8",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 9,
+        "reason": "Archive code section boundary: the bytes equal a whole stock section outside relocations; the entry was hidden inside the previous extent",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:42.406485+00:00"
+      }
+    ]
   },
   {
     "va": 6204913,
@@ -31503,8 +32311,17 @@
   },
   {
     "va": 6205863,
-    "size": 664,
-    "name": "fcn.005eb1a7"
+    "size": 568,
+    "name": "fcn.005eb1a7",
+    "extent_history": [
+      {
+        "old_size": 664,
+        "new_size": 568,
+        "reason": "Extent ends at the end of the archive code section whose bytes start here (rebrew library adopt --section auto); the following section has its own entry",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:41.851908+00:00"
+      }
+    ]
   },
   {
     "va": 6206431,
@@ -31568,8 +32385,17 @@
   },
   {
     "va": 6210717,
-    "size": 90,
-    "name": "fcn.005ec49d"
+    "size": 71,
+    "name": "fcn.005ec49d",
+    "extent_history": [
+      {
+        "old_size": 90,
+        "new_size": 71,
+        "reason": "Extent ends at the end of the archive code section whose bytes start here (rebrew library adopt --section auto); the following section has its own entry",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:41.851908+00:00"
+      }
+    ]
   },
   {
     "va": 6210788,
@@ -31578,13 +32404,31 @@
   },
   {
     "va": 6210828,
-    "size": 114,
-    "name": "fcn.005ec50c"
+    "size": 63,
+    "name": "fcn.005ec50c",
+    "extent_history": [
+      {
+        "old_size": 114,
+        "new_size": 63,
+        "reason": "Extent ends at the end of the archive code section whose bytes start here (rebrew library adopt --section auto); the following section has its own entry",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:41.851908+00:00"
+      }
+    ]
   },
   {
     "va": 6210891,
-    "size": 96,
-    "name": "fcn.005ec54b"
+    "size": 72,
+    "name": "fcn.005ec54b",
+    "extent_history": [
+      {
+        "old_size": 96,
+        "new_size": 72,
+        "reason": "Extent ends at the end of the archive code section whose bytes start here (rebrew library adopt --section auto); the following section has its own entry",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:41.851908+00:00"
+      }
+    ]
   },
   {
     "va": 6210963,
@@ -31635,8 +32479,17 @@
   },
   {
     "va": 6211152,
-    "size": 76,
-    "name": "fcn.005ec650"
+    "size": 38,
+    "name": "fcn.005ec650",
+    "extent_history": [
+      {
+        "old_size": 76,
+        "new_size": 38,
+        "reason": "Extent ends at the end of the archive code section whose bytes start here (rebrew library adopt --section auto); the following section has its own entry",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:41.851908+00:00"
+      }
+    ]
   },
   {
     "va": 6211190,
@@ -32489,8 +33342,87 @@
   },
   {
     "va": 6229003,
-    "size": 1192,
-    "name": "fcn.005f0c0b"
+    "size": 311,
+    "name": "fcn.005f0c0b",
+    "extent_history": [
+      {
+        "old_size": 1192,
+        "new_size": 311,
+        "reason": "Extent ends at the end of the archive code section whose bytes start here (rebrew library adopt --section auto); the following section has its own entry",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:41.851908+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6229314,
+    "size": 141,
+    "name": "fcn.005f0d42",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 141,
+        "reason": "Archive code section boundary: the bytes equal a whole stock section outside relocations; the entry was hidden inside the previous extent",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:42.406485+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6229455,
+    "size": 146,
+    "name": "fcn.005f0dcf",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 146,
+        "reason": "Archive code section boundary: the bytes equal a whole stock section outside relocations; the entry was hidden inside the previous extent",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:42.406485+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6229601,
+    "size": 100,
+    "name": "fcn.005f0e61",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 100,
+        "reason": "Archive code section boundary: the bytes equal a whole stock section outside relocations; the entry was hidden inside the previous extent",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:42.406485+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6229701,
+    "size": 167,
+    "name": "fcn.005f0ec5",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 167,
+        "reason": "Archive code section boundary: the bytes equal a whole stock section outside relocations; the entry was hidden inside the previous extent",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:42.406485+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6229868,
+    "size": 165,
+    "name": "fcn.005f0f6c",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 165,
+        "reason": "Archive code section boundary: the bytes equal a whole stock section outside relocations; the entry was hidden inside the previous extent",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:42.406485+00:00"
+      }
+    ]
   },
   {
     "va": 6230033,
@@ -32732,8 +33664,17 @@
   },
   {
     "va": 6241155,
-    "size": 1271,
-    "name": "fcn.005f3b83"
+    "size": 281,
+    "name": "fcn.005f3b83",
+    "extent_history": [
+      {
+        "old_size": 1271,
+        "new_size": 281,
+        "reason": "Extent ends at the end of the archive code section whose bytes start here (rebrew library adopt --section auto); the following section has its own entry",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:41.851908+00:00"
+      }
+    ]
   },
   {
     "va": 6241436,
@@ -33163,8 +34104,31 @@
   },
   {
     "va": 6253480,
-    "size": 419,
-    "name": "fcn.005f6ba8"
+    "size": 100,
+    "name": "fcn.005f6ba8",
+    "extent_history": [
+      {
+        "old_size": 419,
+        "new_size": 100,
+        "reason": "Extent ends at the end of the archive code section whose bytes start here (rebrew library adopt --section auto); the following section has its own entry",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:41.851908+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6253580,
+    "size": 126,
+    "name": "fcn.005f6c0c",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 126,
+        "reason": "Archive code section boundary: the bytes equal a whole stock section outside relocations; the entry was hidden inside the previous extent",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:42.406485+00:00"
+      }
+    ]
   },
   {
     "va": 6253706,
@@ -33402,8 +34366,45 @@
   },
   {
     "va": 6258670,
-    "size": 862,
-    "name": "fcn.005f7fee"
+    "size": 429,
+    "name": "fcn.005f7fee",
+    "extent_history": [
+      {
+        "old_size": 862,
+        "new_size": 429,
+        "reason": "Extent ends at the end of the archive code section whose bytes start here (rebrew library adopt --section auto); the following section has its own entry",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:41.851908+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6259099,
+    "size": 301,
+    "name": "fcn.005f819b",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 301,
+        "reason": "Archive code section boundary: the bytes equal a whole stock section outside relocations; the entry was hidden inside the previous extent",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:42.406485+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6259400,
+    "size": 33,
+    "name": "fcn.005f82c8",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 33,
+        "reason": "Archive code section boundary: the bytes equal a whole stock section outside relocations; the entry was hidden inside the previous extent",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:42.406485+00:00"
+      }
+    ]
   },
   {
     "va": 6259433,
@@ -33565,13 +34566,31 @@
   },
   {
     "va": 6265295,
-    "size": 554,
-    "name": "fcn.005f99cf"
+    "size": 548,
+    "name": "fcn.005f99cf",
+    "extent_history": [
+      {
+        "old_size": 554,
+        "new_size": 548,
+        "reason": "Extent ends at the end of the archive code section whose bytes start here (rebrew library adopt --section auto); the following section has its own entry",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:41.851908+00:00"
+      }
+    ]
   },
   {
     "va": 6265843,
-    "size": 279,
-    "name": "fcn.005f9bf3"
+    "size": 265,
+    "name": "fcn.005f9bf3",
+    "extent_history": [
+      {
+        "old_size": 279,
+        "new_size": 265,
+        "reason": "Extent ends at the end of the archive code section whose bytes start here (rebrew library adopt --section auto); the following section has its own entry",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:41.851908+00:00"
+      }
+    ]
   },
   {
     "va": 6266112,
@@ -34071,8 +35090,17 @@
   },
   {
     "va": 6283671,
-    "size": 307,
-    "name": "fcn.005fe197"
+    "size": 306,
+    "name": "fcn.005fe197",
+    "extent_history": [
+      {
+        "old_size": 307,
+        "new_size": 306,
+        "reason": "Extent ends at the end of the archive code section whose bytes start here (rebrew library adopt --section auto); the following section has its own entry",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:41.851908+00:00"
+      }
+    ]
   },
   {
     "va": 6283977,
@@ -34185,8 +35213,31 @@
   },
   {
     "va": 6289870,
-    "size": 179,
-    "name": "fcn.005ff9ce"
+    "size": 144,
+    "name": "fcn.005ff9ce",
+    "extent_history": [
+      {
+        "old_size": 179,
+        "new_size": 144,
+        "reason": "Extent ends at the end of the archive code section whose bytes start here (rebrew library adopt --section auto); the following section has its own entry",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:41.851908+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6290014,
+    "size": 34,
+    "name": "fcn.005ffa5e",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 34,
+        "reason": "Archive code section boundary: the bytes equal a whole stock section outside relocations; the entry was hidden inside the previous extent",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:42.406485+00:00"
+      }
+    ]
   },
   {
     "va": 6290048,
@@ -34223,8 +35274,17 @@
   },
   {
     "va": 6290596,
-    "size": 247,
-    "name": "fcn.005ffca4"
+    "size": 203,
+    "name": "fcn.005ffca4",
+    "extent_history": [
+      {
+        "old_size": 247,
+        "new_size": 203,
+        "reason": "Extent ends at the end of the archive code section whose bytes start here (rebrew library adopt --section auto); the following section has its own entry",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:41.851908+00:00"
+      }
+    ]
   },
   {
     "va": 6290799,
@@ -34268,8 +35328,45 @@
   },
   {
     "va": 6292751,
-    "size": 277,
-    "name": "fcn.0060050f"
+    "size": 54,
+    "name": "fcn.0060050f",
+    "extent_history": [
+      {
+        "old_size": 277,
+        "new_size": 54,
+        "reason": "Extent ends at the end of the archive code section whose bytes start here (rebrew library adopt --section auto); the following section has its own entry",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:41.851908+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6292805,
+    "size": 202,
+    "name": "fcn.00600545",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 202,
+        "reason": "Archive code section boundary: the bytes equal a whole stock section outside relocations; the entry was hidden inside the previous extent",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:42.406485+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6293007,
+    "size": 20,
+    "name": "fcn.0060060f",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 20,
+        "reason": "Archive code section boundary: the bytes equal a whole stock section outside relocations; the entry was hidden inside the previous extent",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:42.406485+00:00"
+      }
+    ]
   },
   {
     "va": 6293027,
@@ -34298,8 +35395,31 @@
   },
   {
     "va": 6295409,
-    "size": 331,
-    "name": "fcn.00600f71"
+    "size": 281,
+    "name": "fcn.00600f71",
+    "extent_history": [
+      {
+        "old_size": 331,
+        "new_size": 281,
+        "reason": "Extent ends at the end of the archive code section whose bytes start here (rebrew library adopt --section auto); the following section has its own entry",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:41.851908+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6295690,
+    "size": 16,
+    "name": "fcn.0060108a",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 16,
+        "reason": "Archive code section boundary: the bytes equal a whole stock section outside relocations; the entry was hidden inside the previous extent",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:42.406485+00:00"
+      }
+    ]
   },
   {
     "va": 6295706,
@@ -34395,11 +35515,6 @@
     "va": 6308447,
     "size": 693,
     "name": "fcn.0060425f"
-  },
-  {
-    "va": 6309152,
-    "size": 4224,
-    "name": "fcn.00604520"
   },
   {
     "va": 6313376,
@@ -35962,13 +37077,23 @@
   },
   {
     "va": 6340302,
-    "size": 67,
-    "name": "fcn.0060bece"
-  },
-  {
-    "va": 6340369,
-    "size": 102,
-    "name": "fcn.0060bf11"
+    "size": 169,
+    "name": "fcn.0060bece",
+    "extent_history": [
+      {
+        "old_size": 67,
+        "new_size": 169,
+        "reason": "0x60bf11 is .text+0x1a1 of LIBCMT 87tran.obj, inside __ffexpm1 (.text+0x15e to the section end at 519)",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:30:27.373674+00:00",
+        "merged": {
+          "va": 6340369,
+          "size": 102,
+          "name": "fcn.0060bf11",
+          "extent_history": []
+        }
+      }
+    ]
   },
   {
     "va": 6340480,
@@ -36877,8 +38002,31 @@
   },
   {
     "va": 6362014,
-    "size": 191,
-    "name": "fcn.0061139e"
+    "size": 182,
+    "name": "fcn.0061139e",
+    "extent_history": [
+      {
+        "old_size": 191,
+        "new_size": 182,
+        "reason": "Extent ends at the end of the archive code section whose bytes start here (rebrew library adopt --section auto); the following section has its own entry",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:41.851908+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6362196,
+    "size": 9,
+    "name": "fcn.00611454",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 9,
+        "reason": "Archive code section boundary: the bytes equal a whole stock section outside relocations; the entry was hidden inside the previous extent",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:42.406485+00:00"
+      }
+    ]
   },
   {
     "va": 6362205,
@@ -37120,7 +38268,7 @@
   },
   {
     "va": 6368768,
-    "size": 30,
+    "size": 17,
     "name": "fcn.00612e00",
     "extent_history": [
       {
@@ -37129,6 +38277,27 @@
         "reason": "German LIBCMT range inventory extent held several functions; `rebrew library presence` over the extracted LIBCMT stock objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan_cmt.py); remaining non-fill bytes keep their own extents",
         "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
         "changed_at": "2026-12-07T00:41:42.384237+00:00"
+      },
+      {
+        "old_size": 30,
+        "new_size": 17,
+        "reason": "Extent ends at the end of the archive code section whose bytes start here (rebrew library adopt --section auto); the following section has its own entry",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:41.851908+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6368785,
+    "size": 13,
+    "name": "fcn.00612e11",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 13,
+        "reason": "Archive code section boundary: the bytes equal a whole stock section outside relocations; the entry was hidden inside the previous extent",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T12:26:42.406485+00:00"
       }
     ]
   },

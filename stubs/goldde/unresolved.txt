@@ -737,7 +737,6 @@ d2_DrawElapsedTimer.c.obj : error LNK2001: unresolved external symbol _cut_Start
 cut_PlayHinrichtung.c.obj : error LNK2001: unresolved external symbol _g_6238b0
 cut_PlayHinrichtung.c.obj : error LNK2001: unresolved external symbol _g_6239e0
 cut_PlayHinrichtung.c.obj : error LNK2001: unresolved external symbol _g_623ac8
-cut_PlayHinrichtung.c.obj : error LNK2001: unresolved external symbol _fcn_004e2e60
 d2_UpdateProgressOverlay.c.obj : error LNK2001: unresolved external symbol _d2_SuppressOverlay
 cut_PlayHochzeitCutscene.c.obj : error LNK2001: unresolved external symbol _sb_LoadLocalizedSampleBankIfAllowed
 cut_RunOfficeSessions.c.obj : error LNK2001: unresolved external symbol _gm_SelectEntityHeadSet
@@ -2311,7 +2310,7 @@ d2_RunIntroCutsceneGate.c.obj : error LNK2001: unresolved external symbol _d3_Fo
 d2_RunIntroCutsceneGate.c.obj : error LNK2001: unresolved external symbol _d3_FogDensitySetting
 d2_RunIntroCutsceneGate.c.obj : error LNK2001: unresolved external symbol _d3_OptFloorMipmapping
 d2_RunIntroCutsceneGate.c.obj : error LNK2001: unresolved external symbol _g_6f35c5
-d2_RunIntroCutsceneGate.c.obj : error LNK2001: unresolved external symbol _d3_ApplySceneDetailLevel
+d2_RunIntroCutsceneGate.c.obj : error LNK2001: unresolved external symbol _d3_ReloadSceneResources
 d2_RunIntroCutsceneGate.c.obj : error LNK2001: unresolved external symbol _d3_ModelDetailMode
 d2_RunIntroCutsceneGate.c.obj : error LNK2001: unresolved external symbol _g_6f35c6
 d2_RunIntroCutsceneGate.c.obj : error LNK2001: unresolved external symbol _g_fd7c4c
@@ -2493,7 +2492,7 @@ d2_AddRoutePointMarker.c.obj : error LNK2001: unresolved external symbol _g_8683
 d2_AddToRadioGroup.c.obj : error LNK2001: unresolved external symbol _g_00fa5aa4
 d2_AddWindowField.c.obj : error LNK2001: unresolved external symbol _g_fa6158
 d2_AddWindowField.c.obj : error LNK2001: unresolved external symbol _str_Too_many_objects_on_window
-d2_AddWindowRawElement.c.obj : error LNK2001: unresolved external symbol _d2_AddRawWindowElement
+d2_AddWindowRawElement.c.obj : error LNK2001: unresolved external symbol _d2_CreateBitmapElement
 d2_UpdateTutorialArrow.c.obj : error LNK2001: unresolved external symbol _d2_TutorialState
 d2_AllocGuiElement.c.obj : error LNK2001: unresolved external symbol _d2_MaxAllocatedElementId
 vfs_ShutdownResources.c.obj : error LNK2001: unresolved external symbol _d2_ZOrderStack
@@ -3764,7 +3763,7 @@ d3_LoadModel.c.obj : error LNK2001: unresolved external symbol _d3_LoadCachedMod
 d3_LoadModel.c.obj : error LNK2001: unresolved external symbol _d3_FindCachedModel
 d3_LoadModelTemplate.c.obj : error LNK2001: unresolved external symbol _g_fc4a40
 d3_LoadModelTemplate.c.obj : error LNK2001: unresolved external symbol _g_fc4c40
-d3_LoadModelTemplate.c.obj : error LNK2001: unresolved external symbol _d3_LoadModelTemplateInternal
+d3_LoadModelTemplate.c.obj : error LNK2001: unresolved external symbol _d3_LoadAGF
 d3_LoadObjectFile.c.obj : error LNK2001: unresolved external symbol _d3_MissingLodFlag
 d3_LoadSceneStream.c.obj : error LNK2001: unresolved external symbol _d3_ShadowSupermapDepth
 d3_LoadSceneStream.c.obj : error LNK2001: unresolved external symbol _d3_DuplicateObject
@@ -3980,7 +3979,7 @@ d3_fog.c.obj : error LNK2001: unresolved external symbol _d3_FogCutoffZ
 d3_fog.c.obj : error LNK2001: unresolved external symbol _d3_FogEnd
 d3_fog.c.obj : error LNK2001: unresolved external symbol _d3_FogColor
 d3_fog.c.obj : error LNK2001: unresolved external symbol _g_fe798d
-d3_model_lifecycle.c.obj : error LNK2001: unresolved external symbol _d3_AttachObjectTextureSet
+d3_model_lifecycle.c.obj : error LNK2001: unresolved external symbol _d3_AttachModelPart
 d3_shadow_textures.c.obj : error LNK2001: unresolved external symbol _d3s_ShadowCacheSlotSize
 d3_shadow_textures.c.obj : error LNK2001: unresolved external symbol _d3s_ShadowCacheCapacity
 d3_shadow_textures.c.obj : error LNK2001: unresolved external symbol _d3s_ShadowCacheEntries
@@ -4414,14 +4413,9 @@ ai_RebalanceCityStock.c.obj : error LNK2001: unresolved external symbol _g_7f4ca
 ai_RebalanceCityStock.c.obj : error LNK2001: unresolved external symbol _g_100dbc0
 ai_RebalanceCityStock.c.obj : error LNK2001: unresolved external symbol _g_100e74c
 ai_RebalanceCityStock.c.obj : error LNK2001: unresolved external symbol _g_6628a8
-he_RunUeberfall.c.obj : error LNK2001: unresolved external symbol _fcn_005de800
-main_RunFrameLoop.c.obj : error LNK2001: unresolved external symbol _fcn_0052fe40
 main_RunFrameLoop.c.obj : error LNK2001: unresolved external symbol _g_624584
-main_RunFrameLoop.c.obj : error LNK2001: unresolved external symbol _fcn_00522f50
-main_RunFrameLoop.c.obj : error LNK2001: unresolved external symbol _fcn_00414590
 d2_RenderFormRecord.c.obj : error LNK2001: unresolved external symbol _g_5fe71c
 d2_RunTradeTransportPanel.c.obj : error LNK2001: unresolved external symbol _d2_RoutingCategoryLabels
-d2_UpdateBuildingCameraAndUi.c.obj : error LNK2001: unresolved external symbol _fcn_00575b20
 d3_PanCameraFromInput.c.obj : error LNK2001: unresolved external symbol _g_773df4
 d3_PanCameraFromInput.c.obj : error LNK2001: unresolved external symbol _g_774748
 d3_PanCameraFromInput.c.obj : error LNK2001: unresolved external symbol _g_773e24

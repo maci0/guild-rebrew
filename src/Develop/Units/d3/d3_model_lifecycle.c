@@ -7,7 +7,7 @@ extern unsigned int d3_ModelDetailMode;
 
 char d3_FormatModelVariantName(char* baseName, int altName, int mode, char* key, char* val);
 void d3_AddObjectDrawData(char*);
-void d3_AttachObjectTextureSet(char*, int, char*);
+void d3_AttachModelPart(char*, int, char*);
 
 /* ADDRESS: GOLD 0x0044c5d0 */
 /* ADDRESS: GOLDDE 0x0044c5d0 */
@@ -39,7 +39,7 @@ void d3_AssignObjectMesh(char* object, int texture_set_destination, char* asset_
 		if (*(int*) (object + 0x1ec) == 0) {
 			d3_AddObjectDrawData(object);
 		}
-		d3_AttachObjectTextureSet(object, texture_set_destination, asset_name);
+		d3_AttachModelPart(object, texture_set_destination, asset_name);
 		return;
 	}
 
@@ -51,12 +51,12 @@ void d3_AssignObjectMesh(char* object, int texture_set_destination, char* asset_
 	if (*(int*) (object + 0x1ec) == 0) {
 		d3_AddObjectDrawData(object);
 	}
-	d3_AttachObjectTextureSet(object, *(int*) (object + 0x1ec) + 0xf4, asset_name_buffer);
+	d3_AttachModelPart(object, *(int*) (object + 0x1ec) + 0xf4, asset_name_buffer);
 
 	has_variant_name = d3_FormatModelVariantName(asset_name, 0, -1, asset_name_buffer, (char*) 0);
 	if (has_variant_name != 0) {
 		if (d3_FindModelByName(asset_name_buffer) != 0) {
-			d3_AttachObjectTextureSet(object, *(int*) (object + 0x1ec) + 0x5bc, asset_name_buffer);
+			d3_AttachModelPart(object, *(int*) (object + 0x1ec) + 0x5bc, asset_name_buffer);
 		}
 	}
 
@@ -68,11 +68,7 @@ void d3_AssignObjectMesh(char* object, int texture_set_destination, char* asset_
 			has_variant_name = d3_FormatModelVariantName(asset_name, 0, lod_variant, asset_name_buffer, (char*) 0);
 			if (has_variant_name != 0) {
 				if (d3_FindModelByName(asset_name_buffer) != 0) {
-					d3_AttachObjectTextureSet(
-						object,
-						*(int*) (object + 0x1ec) + 0xf4 + lod_slot_offset,
-						asset_name_buffer
-					);
+					d3_AttachModelPart(object, *(int*) (object + 0x1ec) + 0xf4 + lod_slot_offset, asset_name_buffer);
 					lod_slot_offset += 0x198;
 				}
 			}

@@ -37,7 +37,7 @@ extern char d3_VisitSceneNodes(char*, char*, unsigned int, void (*)(void));
 extern void d3_InvalidateSceneRenderCache(Byte);
 extern void d3_UpdateSceneDetailLevel(int, int);
 extern void d3_SelectSceneContext(int, int);
-extern void d3_ApplySceneDetailLevel(int, int, int);
+extern void d3_ReloadSceneResources(int, int, int);
 extern void d3_SetTextureQuality(Byte, int, Byte, Byte, int);
 extern void ch_SetLowPolyMode(Byte);
 extern void d3_SetCameraHeightFraction(float);
@@ -105,7 +105,7 @@ void d2_RunIntroCutsceneGate(void)
 		context = d3_CurrentContextIndex;
 		d3_ModelDetailMode = modelDetail;
 		d3_SelectSceneContext(0, 0);
-		d3_ApplySceneDetailLevel(64, 3, 0);
+		d3_ReloadSceneResources(64, 3, 0);
 		d3_SelectSceneContext(context, 0);
 	}
 

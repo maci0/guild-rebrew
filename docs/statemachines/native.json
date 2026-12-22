@@ -2,7 +2,7 @@
  {
   "module": "GOLD",
   "va": "0x00401b90",
-  "size": 448,
+  "size": 439,
   "verdict": "twin",
   "twin": "GOLDTL 0x00401ed0",
   "function": "SaveBMP24",
@@ -62,7 +62,7 @@
  {
   "module": "GOLD",
   "va": "0x00415ad0",
-  "size": 960,
+  "size": 222,
   "verdict": "twin",
   "twin": "GOLDTL 0x00417180",
   "function": "d3_CreateObjectParticleEffect",
@@ -72,418 +72,12 @@
  {
   "module": "GOLD",
   "va": "0x00415bb0",
-  "within": "0x00415ad0",
   "size": 723,
   "verdict": "twin",
   "twin": "GOLDTL 0x00417870",
   "function": "d3_UpdateBloodSprayParticles",
   "file": "src/Develop/Units/d3/d3_UpdateBloodSprayParticles.c",
   "reason": "Same instructions. GOLD reads the particle count at +0xd0 of the effect, GOLDTL at +0xd8; the effect record is laid out differently."
- },
- {
-  "module": "GOLD",
-  "va": "0x0041a229",
-  "size": 83,
-  "verdict": "lookup",
-  "function": "d3d_LogResultError",
-  "file": "src/Develop/Units/d3/d3d_LogResultError.c",
-  "reason": "Arms of the error text switch in d3d_LogResultError (0x00418e90), reached only through its jump table. It copies one error name and text."
- },
- {
-  "module": "GOLD",
-  "va": "0x0041a27c",
-  "size": 115,
-  "verdict": "lookup",
-  "function": "d3d_LogResultError",
-  "file": "src/Develop/Units/d3/d3d_LogResultError.c",
-  "reason": "Arms of the error text switch in d3d_LogResultError (0x00418e90), reached only through its jump table. It copies one error name and text."
- },
- {
-  "module": "GOLD",
-  "va": "0x0041a2ef",
-  "size": 83,
-  "verdict": "lookup",
-  "function": "d3d_LogResultError",
-  "file": "src/Develop/Units/d3/d3d_LogResultError.c",
-  "reason": "Arms of the error text switch in d3d_LogResultError (0x00418e90), reached only through its jump table. It copies one error name and text."
- },
- {
-  "module": "GOLD",
-  "va": "0x0041a342",
-  "size": 80,
-  "verdict": "lookup",
-  "function": "d3d_LogResultError",
-  "file": "src/Develop/Units/d3/d3d_LogResultError.c",
-  "reason": "Arms of the error text switch in d3d_LogResultError (0x00418e90), reached only through its jump table. It copies one error name and text."
- },
- {
-  "module": "GOLD",
-  "va": "0x0041a392",
-  "size": 83,
-  "verdict": "lookup",
-  "function": "d3d_LogResultError",
-  "file": "src/Develop/Units/d3/d3d_LogResultError.c",
-  "reason": "Arms of the error text switch in d3d_LogResultError (0x00418e90), reached only through its jump table. It copies one error name and text."
- },
- {
-  "module": "GOLD",
-  "va": "0x0041a3e5",
-  "size": 113,
-  "verdict": "lookup",
-  "function": "d3d_LogResultError",
-  "file": "src/Develop/Units/d3/d3d_LogResultError.c",
-  "reason": "Arms of the error text switch in d3d_LogResultError (0x00418e90), reached only through its jump table. It copies one error name and text."
- },
- {
-  "module": "GOLD",
-  "va": "0x0041a456",
-  "size": 84,
-  "verdict": "lookup",
-  "function": "d3d_LogResultError",
-  "file": "src/Develop/Units/d3/d3d_LogResultError.c",
-  "reason": "Arms of the error text switch in d3d_LogResultError (0x00418e90), reached only through its jump table. It copies one error name and text."
- },
- {
-  "module": "GOLD",
-  "va": "0x0041a4aa",
-  "size": 82,
-  "verdict": "lookup",
-  "function": "d3d_LogResultError",
-  "file": "src/Develop/Units/d3/d3d_LogResultError.c",
-  "reason": "Arms of the error text switch in d3d_LogResultError (0x00418e90), reached only through its jump table. It copies one error name and text."
- },
- {
-  "module": "GOLD",
-  "va": "0x0041a4fc",
-  "size": 116,
-  "verdict": "lookup",
-  "function": "d3d_LogResultError",
-  "file": "src/Develop/Units/d3/d3d_LogResultError.c",
-  "reason": "Arms of the error text switch in d3d_LogResultError (0x00418e90), reached only through its jump table. It copies one error name and text."
- },
- {
-  "module": "GOLD",
-  "va": "0x0041a570",
-  "size": 83,
-  "verdict": "lookup",
-  "function": "d3d_LogResultError",
-  "file": "src/Develop/Units/d3/d3d_LogResultError.c",
-  "reason": "Arms of the error text switch in d3d_LogResultError (0x00418e90), reached only through its jump table. It copies one error name and text."
- },
- {
-  "module": "GOLD",
-  "va": "0x0041a5c3",
-  "size": 123,
-  "verdict": "lookup",
-  "function": "d3d_LogResultError",
-  "file": "src/Develop/Units/d3/d3d_LogResultError.c",
-  "reason": "Arms of the error text switch in d3d_LogResultError (0x00418e90), reached only through its jump table. It copies one error name and text."
- },
- {
-  "module": "GOLD",
-  "va": "0x0041a63e",
-  "size": 113,
-  "verdict": "lookup",
-  "function": "d3d_LogResultError",
-  "file": "src/Develop/Units/d3/d3d_LogResultError.c",
-  "reason": "Arms of the error text switch in d3d_LogResultError (0x00418e90), reached only through its jump table. It copies one error name and text."
- },
- {
-  "module": "GOLD",
-  "va": "0x0041a6af",
-  "size": 114,
-  "verdict": "lookup",
-  "function": "d3d_LogResultError",
-  "file": "src/Develop/Units/d3/d3d_LogResultError.c",
-  "reason": "Arms of the error text switch in d3d_LogResultError (0x00418e90), reached only through its jump table. It copies one error name and text."
- },
- {
-  "module": "GOLD",
-  "va": "0x0041a721",
-  "size": 81,
-  "verdict": "lookup",
-  "function": "d3d_LogResultError",
-  "file": "src/Develop/Units/d3/d3d_LogResultError.c",
-  "reason": "Arms of the error text switch in d3d_LogResultError (0x00418e90), reached only through its jump table. It copies one error name and text."
- },
- {
-  "module": "GOLD",
-  "va": "0x0041a772",
-  "size": 80,
-  "verdict": "lookup",
-  "function": "d3d_LogResultError",
-  "file": "src/Develop/Units/d3/d3d_LogResultError.c",
-  "reason": "Arms of the error text switch in d3d_LogResultError (0x00418e90), reached only through its jump table. It copies one error name and text."
- },
- {
-  "module": "GOLD",
-  "va": "0x0041a7c2",
-  "size": 79,
-  "verdict": "lookup",
-  "function": "d3d_LogResultError",
-  "file": "src/Develop/Units/d3/d3d_LogResultError.c",
-  "reason": "Arms of the error text switch in d3d_LogResultError (0x00418e90), reached only through its jump table. It copies one error name and text."
- },
- {
-  "module": "GOLD",
-  "va": "0x0041a811",
-  "size": 84,
-  "verdict": "lookup",
-  "function": "d3d_LogResultError",
-  "file": "src/Develop/Units/d3/d3d_LogResultError.c",
-  "reason": "Arms of the error text switch in d3d_LogResultError (0x00418e90), reached only through its jump table. It copies one error name and text."
- },
- {
-  "module": "GOLD",
-  "va": "0x0041a865",
-  "size": 81,
-  "verdict": "lookup",
-  "function": "d3d_LogResultError",
-  "file": "src/Develop/Units/d3/d3d_LogResultError.c",
-  "reason": "Arms of the error text switch in d3d_LogResultError (0x00418e90), reached only through its jump table. It copies one error name and text."
- },
- {
-  "module": "GOLD",
-  "va": "0x0041a8b6",
-  "size": 103,
-  "verdict": "lookup",
-  "function": "d3d_LogResultError",
-  "file": "src/Develop/Units/d3/d3d_LogResultError.c",
-  "reason": "Arms of the error text switch in d3d_LogResultError (0x00418e90), reached only through its jump table. It copies one error name and text."
- },
- {
-  "module": "GOLD",
-  "va": "0x0041a91d",
-  "size": 80,
-  "verdict": "lookup",
-  "function": "d3d_LogResultError",
-  "file": "src/Develop/Units/d3/d3d_LogResultError.c",
-  "reason": "Arms of the error text switch in d3d_LogResultError (0x00418e90), reached only through its jump table. It copies one error name and text."
- },
- {
-  "module": "GOLD",
-  "va": "0x0041a96d",
-  "size": 82,
-  "verdict": "lookup",
-  "function": "d3d_LogResultError",
-  "file": "src/Develop/Units/d3/d3d_LogResultError.c",
-  "reason": "Arms of the error text switch in d3d_LogResultError (0x00418e90), reached only through its jump table. It copies one error name and text."
- },
- {
-  "module": "GOLD",
-  "va": "0x0041a9bf",
-  "size": 81,
-  "verdict": "lookup",
-  "function": "d3d_LogResultError",
-  "file": "src/Develop/Units/d3/d3d_LogResultError.c",
-  "reason": "Arms of the error text switch in d3d_LogResultError (0x00418e90), reached only through its jump table. It copies one error name and text."
- },
- {
-  "module": "GOLD",
-  "va": "0x0041aa10",
-  "size": 81,
-  "verdict": "lookup",
-  "function": "d3d_LogResultError",
-  "file": "src/Develop/Units/d3/d3d_LogResultError.c",
-  "reason": "Arms of the error text switch in d3d_LogResultError (0x00418e90), reached only through its jump table. It copies one error name and text."
- },
- {
-  "module": "GOLD",
-  "va": "0x0041aa61",
-  "size": 114,
-  "verdict": "lookup",
-  "function": "d3d_LogResultError",
-  "file": "src/Develop/Units/d3/d3d_LogResultError.c",
-  "reason": "Arms of the error text switch in d3d_LogResultError (0x00418e90), reached only through its jump table. It copies one error name and text."
- },
- {
-  "module": "GOLD",
-  "va": "0x0041aad3",
-  "size": 80,
-  "verdict": "lookup",
-  "function": "d3d_LogResultError",
-  "file": "src/Develop/Units/d3/d3d_LogResultError.c",
-  "reason": "Arms of the error text switch in d3d_LogResultError (0x00418e90), reached only through its jump table. It copies one error name and text."
- },
- {
-  "module": "GOLD",
-  "va": "0x0041ab23",
-  "size": 80,
-  "verdict": "lookup",
-  "function": "d3d_LogResultError",
-  "file": "src/Develop/Units/d3/d3d_LogResultError.c",
-  "reason": "Arms of the error text switch in d3d_LogResultError (0x00418e90), reached only through its jump table. It copies one error name and text."
- },
- {
-  "module": "GOLD",
-  "va": "0x0041ab73",
-  "size": 80,
-  "verdict": "lookup",
-  "function": "d3d_LogResultError",
-  "file": "src/Develop/Units/d3/d3d_LogResultError.c",
-  "reason": "Arms of the error text switch in d3d_LogResultError (0x00418e90), reached only through its jump table. It copies one error name and text."
- },
- {
-  "module": "GOLD",
-  "va": "0x0041abc3",
-  "size": 103,
-  "verdict": "lookup",
-  "function": "d3d_LogResultError",
-  "file": "src/Develop/Units/d3/d3d_LogResultError.c",
-  "reason": "Arms of the error text switch in d3d_LogResultError (0x00418e90), reached only through its jump table. It copies one error name and text."
- },
- {
-  "module": "GOLD",
-  "va": "0x0041ac2a",
-  "size": 81,
-  "verdict": "lookup",
-  "function": "d3d_LogResultError",
-  "file": "src/Develop/Units/d3/d3d_LogResultError.c",
-  "reason": "Arms of the error text switch in d3d_LogResultError (0x00418e90), reached only through its jump table. It copies one error name and text."
- },
- {
-  "module": "GOLD",
-  "va": "0x0041ac7b",
-  "size": 80,
-  "verdict": "lookup",
-  "function": "d3d_LogResultError",
-  "file": "src/Develop/Units/d3/d3d_LogResultError.c",
-  "reason": "Arms of the error text switch in d3d_LogResultError (0x00418e90), reached only through its jump table. It copies one error name and text."
- },
- {
-  "module": "GOLD",
-  "va": "0x0041accb",
-  "size": 78,
-  "verdict": "lookup",
-  "function": "d3d_LogResultError",
-  "file": "src/Develop/Units/d3/d3d_LogResultError.c",
-  "reason": "Arms of the error text switch in d3d_LogResultError (0x00418e90), reached only through its jump table. It copies one error name and text."
- },
- {
-  "module": "GOLD",
-  "va": "0x0041ad19",
-  "size": 115,
-  "verdict": "lookup",
-  "function": "d3d_LogResultError",
-  "file": "src/Develop/Units/d3/d3d_LogResultError.c",
-  "reason": "Arms of the error text switch in d3d_LogResultError (0x00418e90), reached only through its jump table. It copies one error name and text."
- },
- {
-  "module": "GOLD",
-  "va": "0x0041ad8c",
-  "size": 82,
-  "verdict": "lookup",
-  "function": "d3d_LogResultError",
-  "file": "src/Develop/Units/d3/d3d_LogResultError.c",
-  "reason": "Arms of the error text switch in d3d_LogResultError (0x00418e90), reached only through its jump table. It copies one error name and text."
- },
- {
-  "module": "GOLD",
-  "va": "0x0041adde",
-  "size": 117,
-  "verdict": "lookup",
-  "function": "d3d_LogResultError",
-  "file": "src/Develop/Units/d3/d3d_LogResultError.c",
-  "reason": "Arms of the error text switch in d3d_LogResultError (0x00418e90), reached only through its jump table. It copies one error name and text."
- },
- {
-  "module": "GOLD",
-  "va": "0x0041ae53",
-  "size": 111,
-  "verdict": "lookup",
-  "function": "d3d_LogResultError",
-  "file": "src/Develop/Units/d3/d3d_LogResultError.c",
-  "reason": "Arms of the error text switch in d3d_LogResultError (0x00418e90), reached only through its jump table. It copies one error name and text."
- },
- {
-  "module": "GOLD",
-  "va": "0x0041aec2",
-  "size": 79,
-  "verdict": "lookup",
-  "function": "d3d_LogResultError",
-  "file": "src/Develop/Units/d3/d3d_LogResultError.c",
-  "reason": "Arms of the error text switch in d3d_LogResultError (0x00418e90), reached only through its jump table. It copies one error name and text."
- },
- {
-  "module": "GOLD",
-  "va": "0x0041af11",
-  "size": 82,
-  "verdict": "lookup",
-  "function": "d3d_LogResultError",
-  "file": "src/Develop/Units/d3/d3d_LogResultError.c",
-  "reason": "Arms of the error text switch in d3d_LogResultError (0x00418e90), reached only through its jump table. It copies one error name and text."
- },
- {
-  "module": "GOLD",
-  "va": "0x0041af63",
-  "size": 83,
-  "verdict": "lookup",
-  "function": "d3d_LogResultError",
-  "file": "src/Develop/Units/d3/d3d_LogResultError.c",
-  "reason": "Arms of the error text switch in d3d_LogResultError (0x00418e90), reached only through its jump table. It copies one error name and text."
- },
- {
-  "module": "GOLD",
-  "va": "0x0041afb6",
-  "size": 80,
-  "verdict": "lookup",
-  "function": "d3d_LogResultError",
-  "file": "src/Develop/Units/d3/d3d_LogResultError.c",
-  "reason": "Arms of the error text switch in d3d_LogResultError (0x00418e90), reached only through its jump table. It copies one error name and text."
- },
- {
-  "module": "GOLD",
-  "va": "0x0041b006",
-  "size": 84,
-  "verdict": "lookup",
-  "function": "d3d_LogResultError",
-  "file": "src/Develop/Units/d3/d3d_LogResultError.c",
-  "reason": "Arms of the error text switch in d3d_LogResultError (0x00418e90), reached only through its jump table. It copies one error name and text."
- },
- {
-  "module": "GOLD",
-  "va": "0x0041b05a",
-  "size": 125,
-  "verdict": "lookup",
-  "function": "d3d_LogResultError",
-  "file": "src/Develop/Units/d3/d3d_LogResultError.c",
-  "reason": "Arms of the error text switch in d3d_LogResultError (0x00418e90), reached only through its jump table. It copies one error name and text."
- },
- {
-  "module": "GOLD",
-  "va": "0x0041b0d7",
-  "size": 78,
-  "verdict": "lookup",
-  "function": "d3d_LogResultError",
-  "file": "src/Develop/Units/d3/d3d_LogResultError.c",
-  "reason": "Arms of the error text switch in d3d_LogResultError (0x00418e90), reached only through its jump table. It copies one error name and text."
- },
- {
-  "module": "GOLD",
-  "va": "0x0041b125",
-  "size": 100,
-  "verdict": "lookup",
-  "function": "d3d_LogResultError",
-  "file": "src/Develop/Units/d3/d3d_LogResultError.c",
-  "reason": "Arms of the error text switch in d3d_LogResultError (0x00418e90), reached only through its jump table. It copies one error name and text."
- },
- {
-  "module": "GOLD",
-  "va": "0x0041b189",
-  "size": 123,
-  "verdict": "lookup",
-  "function": "d3d_LogResultError",
-  "file": "src/Develop/Units/d3/d3d_LogResultError.c",
-  "reason": "Arms of the error text switch in d3d_LogResultError (0x00418e90), reached only through its jump table. It copies one error name and text."
- },
- {
-  "module": "GOLD",
-  "va": "0x0041b204",
-  "size": 3020,
-  "verdict": "lookup",
-  "function": "d3d_LogResultError",
-  "file": "src/Develop/Units/d3/d3d_LogResultError.c",
-  "reason": "Arms of the error text switch in d3d_LogResultError (0x00418e90), reached only through its jump table. It also holds the jump tables."
  },
  {
   "module": "GOLD",
@@ -567,7 +161,7 @@
  {
   "module": "GOLD",
   "va": "0x0044d330",
-  "size": 3088,
+  "size": 3054,
   "verdict": "twin",
   "twin": "GOLDTL 0x0044b480",
   "function": "d3_LoadAGF",
@@ -577,7 +171,6 @@
  {
   "module": "GOLD",
   "va": "0x0044df20",
-  "within": "0x0044d330",
   "size": 29,
   "verdict": "twin",
   "twin": "GOLDTL 0x0044c0c0",
@@ -646,8 +239,18 @@
  },
  {
   "module": "GOLD",
+  "va": "0x00456340",
+  "size": 2054,
+  "verdict": "twin",
+  "twin": "GOLDTL 0x00452c60",
+  "function": "d3_UpdateDirectedEmitter",
+  "file": "src/Develop/Units/d3/d3_particle_emitters.c",
+  "reason": "Paired with the GOLDTL function by its callers and calls; opcode similarity 0.90."
+ },
+ {
+  "module": "GOLD",
   "va": "0x00456b50",
-  "size": 4048,
+  "size": 2302,
   "verdict": "twin",
   "twin": "GOLDTL 0x00453470",
   "function": "d3_UpdateDriftEmitter",
@@ -657,7 +260,6 @@
  {
   "module": "GOLD",
   "va": "0x00457450",
-  "within": "0x00456b50",
   "size": 1739,
   "verdict": "twin",
   "twin": "GOLDTL 0x00453d80",
@@ -711,10 +313,11 @@
  },
  {
   "module": "GOLD",
-  "va": "0x0045e04f",
-  "size": 275,
+  "va": "0x0045c9b0",
+  "size": 48,
   "verdict": "stateless",
-  "reason": "Not a function start. It is the tail of d3_ResampleTerrainSupermap (0x0045dbf0): it uses the same ebp frame, its loops jump back to 0x0045df22, 0x0045dfb0 and 0x0045dfeb, the head jumps forward into it at 0x0045e14d and 0x0045e15b, and the only epilogue and ret of the function are at 0x0045e15b. The loop resamples terrain cells and keeps no state between calls."
+  "function": "d3_CollectFlaggedObjectCallback",
+  "reason": "Callback of d3_CollectFlaggedObjects: appends an object with flag 4 at +0x211 to a list of at most 4 entries."
  },
  {
   "module": "GOLD",
@@ -759,7 +362,8 @@
   "size": 248,
   "verdict": "part-of",
   "machine": "ui-element-lifecycle",
-  "reason": "Creates a raw picture element (kind 0x47) with its own copy of the pixels. d2_AddWindowRawElement calls it."
+  "reason": "Creates a raw picture element (kind 0x47) with its own copy of the pixels. d2_AddWindowRawElement calls it.",
+  "function": "d2_CreateBitmapElement"
  },
  {
   "module": "GOLD",
@@ -844,7 +448,7 @@
  {
   "module": "GOLD",
   "va": "0x004965a0",
-  "size": 1280,
+  "size": 96,
   "verdict": "twin",
   "twin": "GOLDTL 0x00495f80",
   "function": "ai_RunBildung",
@@ -884,7 +488,7 @@
  {
   "module": "GOLD",
   "va": "0x00499c00",
-  "size": 1040,
+  "size": 782,
   "verdict": "twin",
   "twin": "GOLDTL 0x00499640",
   "function": "ai_StartBeatUp",
@@ -894,7 +498,6 @@
  {
   "module": "GOLD",
   "va": "0x00499f10",
-  "within": "0x00499c00",
   "size": 250,
   "verdict": "twin",
   "twin": "GOLDTL 0x00499950",
@@ -905,7 +508,7 @@
  {
   "module": "GOLD",
   "va": "0x0049ab50",
-  "size": 752,
+  "size": 542,
   "verdict": "twin",
   "twin": "GOLDTL 0x0049a590",
   "function": "ai_StartUseObjectAps",
@@ -915,7 +518,7 @@
  {
   "module": "GOLD",
   "va": "0x0049c3d0",
-  "size": 800,
+  "size": 399,
   "verdict": "twin",
   "twin": "GOLDTL 0x0049be10",
   "function": "ai_RunUseTrank",
@@ -945,7 +548,7 @@
  {
   "module": "GOLD",
   "va": "0x0049def0",
-  "size": 1120,
+  "size": 831,
   "verdict": "twin",
   "twin": "GOLDTL 0x0049d930",
   "function": "ai_StartBuergermeisterRathaus",
@@ -1035,7 +638,7 @@
  {
   "module": "GOLD",
   "va": "0x004aa430",
-  "size": 336,
+  "size": 328,
   "verdict": "twin",
   "twin": "GOLDTL 0x004aa550",
   "function": "ai_DispatchPrivilege",
@@ -1105,7 +708,7 @@
  {
   "module": "GOLD",
   "va": "0x004b5950",
-  "size": 716,
+  "size": 23,
   "verdict": "twin",
   "twin": "GOLDTL 0x004b5b20",
   "function": "main_ExitToGameLoop",
@@ -1115,7 +718,7 @@
  {
   "module": "GOLD",
   "va": "0x004b7bc0",
-  "size": 1184,
+  "size": 448,
   "verdict": "twin",
   "twin": "GOLDTL 0x004b7f70",
   "function": "gm_HandleEntityMsg18",
@@ -1125,7 +728,7 @@
  {
   "module": "GOLD",
   "va": "0x004b8c80",
-  "size": 1280,
+  "size": 751,
   "verdict": "twin",
   "twin": "GOLDTL 0x004b9030",
   "function": "gm_SabotageHandlungShipment",
@@ -1135,7 +738,7 @@
  {
   "module": "GOLD",
   "va": "0x004bacc0",
-  "size": 624,
+  "size": 352,
   "verdict": "twin",
   "twin": "GOLDTL 0x004bb0b0",
   "function": "gm_HandleEntityMsg38",
@@ -1145,7 +748,6 @@
  {
   "module": "GOLD",
   "va": "0x004bae20",
-  "within": "0x004bacc0",
   "size": 259,
   "verdict": "twin",
   "twin": "GOLDTL 0x004bb210",
@@ -1156,7 +758,7 @@
  {
   "module": "GOLD",
   "va": "0x004bc8d0",
-  "size": 112,
+  "size": 104,
   "verdict": "twin",
   "twin": "GOLDTL 0x004bceb0",
   "function": "plt_UpdatePlantStages",
@@ -1216,7 +818,7 @@
  {
   "module": "GOLD",
   "va": "0x004c2d20",
-  "size": 960,
+  "size": 526,
   "verdict": "twin",
   "twin": "GOLDTL 0x004c35f0",
   "function": "d3snd_PlayWorkerOrderVoice",
@@ -1226,7 +828,6 @@
  {
   "module": "GOLD",
   "va": "0x004c2f30",
-  "within": "0x004c2d20",
   "size": 417,
   "verdict": "twin",
   "twin": "GOLDTL 0x004c3800",
@@ -1256,6 +857,16 @@
  },
  {
   "module": "GOLD",
+  "va": "0x004ccf90",
+  "size": 127,
+  "verdict": "twin",
+  "twin": "GOLDTL 0x004cdb10",
+  "function": "cm_ClientExAllocAlchemist",
+  "file": "src/Develop/DieGildeAddOn/command/cm_ClientExAllocAlchemist.c",
+  "reason": "Paired with the GOLDTL function by its callers and calls; opcode similarity 0.95."
+ },
+ {
+  "module": "GOLD",
   "va": "0x004ce5d0",
   "size": 599,
   "verdict": "twin",
@@ -1277,7 +888,7 @@
  {
   "module": "GOLD",
   "va": "0x004e01e0",
-  "size": 899,
+  "size": 920,
   "verdict": "twin",
   "twin": "GOLDTL 0x004e1b00",
   "function": "cut_PlayHinrichtung",
@@ -1397,7 +1008,7 @@
  {
   "module": "GOLD",
   "va": "0x0050d550",
-  "size": 384,
+  "size": 336,
   "verdict": "twin",
   "twin": "GOLDTL 0x005109f0",
   "function": "gm_BindBuildingSceneObjects",
@@ -1483,8 +1094,18 @@
  },
  {
   "module": "GOLD",
+  "va": "0x0052fe40",
+  "size": 752,
+  "verdict": "twin",
+  "twin": "GOLDTL 0x00536810",
+  "function": "d2_RunChatConsole",
+  "file": "src/Develop/Units/d2.v1/d2_RunChatConsole.c",
+  "reason": "Paired with the GOLDTL function by its callers and calls; opcode similarity 0.73."
+ },
+ {
+  "module": "GOLD",
   "va": "0x00531780",
-  "size": 688,
+  "size": 47,
   "verdict": "twin",
   "twin": "GOLDTL 0x00538220",
   "function": "main_ShutdownEngine",
@@ -1574,7 +1195,7 @@
  {
   "module": "GOLD",
   "va": "0x005438e0",
-  "size": 304,
+  "size": 16,
   "verdict": "twin",
   "twin": "GOLDTL 0x0054b820",
   "function": "he_StartFest",
@@ -1584,7 +1205,7 @@
  {
   "module": "GOLD",
   "va": "0x00543d10",
-  "size": 2160,
+  "size": 1455,
   "verdict": "twin",
   "twin": "GOLDTL 0x0054bc90",
   "function": "he_RunInvitation",
@@ -1594,7 +1215,6 @@
  {
   "module": "GOLD",
   "va": "0x005442c0",
-  "within": "0x00543d10",
   "size": 691,
   "verdict": "twin",
   "twin": "GOLDTL 0x0054c240",
@@ -1615,12 +1235,32 @@
  {
   "module": "GOLD",
   "va": "0x00548600",
-  "size": 864,
+  "size": 447,
   "verdict": "twin",
   "twin": "GOLDTL 0x005505b0",
   "function": "he_RunEvent053",
   "file": "src/Develop/DieGildeAddOn/game/he_RunEvent053.c",
   "reason": "Same calls and constants."
+ },
+ {
+  "module": "GOLD",
+  "va": "0x005487c0",
+  "size": 405,
+  "verdict": "twin",
+  "twin": "GOLDTL 0x005507a0",
+  "function": "he_RunMeisterpruefungPrompt",
+  "file": "src/Develop/DieGildeAddOn/game/he_RunMeisterpruefungPrompt.c",
+  "reason": "Paired with the GOLDTL function by its callers and calls; opcode similarity 0.95."
+ },
+ {
+  "module": "GOLD",
+  "va": "0x00548c00",
+  "size": 436,
+  "verdict": "twin",
+  "twin": "GOLDTL 0x00550be0",
+  "function": "he_RunGambleBet",
+  "file": "src/Develop/DieGildeAddOn/game/he_RunGambleBet.c",
+  "reason": "Paired with the GOLDTL function by its callers and calls; opcode similarity 0.94."
  },
  {
   "module": "GOLD",
@@ -1635,7 +1275,7 @@
  {
   "module": "GOLD",
   "va": "0x0054a270",
-  "size": 1744,
+  "size": 1740,
   "verdict": "twin",
   "twin": "GOLDTL 0x005522d0",
   "function": "he_RunPlagueEvent",
@@ -1645,7 +1285,7 @@
  {
   "module": "GOLD",
   "va": "0x0054aa00",
-  "size": 2496,
+  "size": 1646,
   "verdict": "twin",
   "twin": "GOLDTL 0x00552a60",
   "function": "he_RunTaschendieb",
@@ -1655,7 +1295,6 @@
  {
   "module": "GOLD",
   "va": "0x0054b070",
-  "within": "0x0054aa00",
   "size": 62,
   "verdict": "twin",
   "twin": "GOLDTL 0x005530d0",
@@ -1666,7 +1305,6 @@
  {
   "module": "GOLD",
   "va": "0x0054b0b0",
-  "within": "0x0054aa00",
   "size": 773,
   "verdict": "twin",
   "twin": "GOLDTL 0x00553110",
@@ -1687,7 +1325,7 @@
  {
   "module": "GOLD",
   "va": "0x0054c110",
-  "size": 1536,
+  "size": 1524,
   "verdict": "twin",
   "twin": "GOLDTL 0x00554170",
   "function": "he_RunUmlandPatrol",
@@ -1756,6 +1394,16 @@
  },
  {
   "module": "GOLD",
+  "va": "0x00562bc0",
+  "size": 1932,
+  "verdict": "twin",
+  "twin": "GOLDTL 0x0056aef0",
+  "function": "he_RunGebSpionage",
+  "file": "src/Develop/DieGildeAddOn/game/he_RunGebSpionage.c",
+  "reason": "Paired with the GOLDTL function by its callers and calls; opcode similarity 0.95."
+ },
+ {
+  "module": "GOLD",
   "va": "0x0056e850",
   "size": 2704,
   "verdict": "twin",
@@ -1767,7 +1415,7 @@
  {
   "module": "GOLD",
   "va": "0x00570030",
-  "size": 912,
+  "size": 904,
   "verdict": "twin",
   "twin": "GOLDTL 0x005784d0",
   "function": "he_RunHeimsuchung",
@@ -1807,7 +1455,7 @@
  {
   "module": "GOLD",
   "va": "0x00571ce0",
-  "size": 592,
+  "size": 224,
   "verdict": "twin",
   "twin": "GOLDTL 0x0057a180",
   "function": "he_RunDeathPactCollection",
@@ -1817,7 +1465,6 @@
  {
   "module": "GOLD",
   "va": "0x00571dc0",
-  "within": "0x00571ce0",
   "size": 360,
   "verdict": "twin",
   "twin": "GOLDTL 0x0057a260",
@@ -1978,7 +1625,7 @@
  {
   "module": "GOLD",
   "va": "0x00594260",
-  "size": 752,
+  "size": 64,
   "verdict": "twin",
   "twin": "GOLDTL 0x0059d020",
   "function": "d2_OpenUeberfallDialog",
@@ -2148,7 +1795,7 @@
  {
   "module": "GOLD",
   "va": "0x005b3780",
-  "size": 2304,
+  "size": 1184,
   "verdict": "twin",
   "twin": "GOLDTL 0x005bf0d0",
   "function": "d2_RunSabotageDialog",
@@ -2158,7 +1805,6 @@
  {
   "module": "GOLD",
   "va": "0x005b3c20",
-  "within": "0x005b3780",
   "size": 1117,
   "verdict": "twin",
   "twin": "GOLDTL 0x005bf580",
@@ -2179,7 +1825,7 @@
  {
   "module": "GOLD",
   "va": "0x005b46e0",
-  "size": 1632,
+  "size": 641,
   "verdict": "twin",
   "twin": "GOLDTL 0x005c0020",
   "function": "d2_RunOwnBeweiseSichtenDialog",
@@ -2189,7 +1835,6 @@
  {
   "module": "GOLD",
   "va": "0x005b4970",
-  "within": "0x005b46e0",
   "size": 969,
   "verdict": "twin",
   "twin": "GOLDTL 0x005c02a0",
@@ -2489,29 +2134,22 @@
  },
  {
   "module": "GOLD",
-  "va": "0x005dd530",
-  "size": 4208,
-  "verdict": "library",
-  "reason": "Data, not code: the DirectInput keyboard and mouse format tables (256 and 7 entries), named by the headers at 0x005eee34 and 0x005eee4c."
- },
- {
-  "module": "GOLD",
   "va": "0x005de68f",
-  "size": 235,
+  "size": 50,
   "verdict": "library",
   "reason": "Function of the Microsoft C runtime: fprintf followed by __initstdio. Named from its code, callers and callees."
  },
  {
   "module": "GOLD",
   "va": "0x005de88a",
-  "size": 40,
+  "size": 10,
   "verdict": "library",
   "reason": "Function of the Microsoft C runtime: _CIfmod, the fprem loop. Named from its code, callers and callees."
  },
  {
   "module": "GOLD",
   "va": "0x005df0f0",
-  "size": 16,
+  "size": 5,
   "verdict": "library",
   "reason": "Function of the Microsoft C runtime: the tail of strchr placed before its start. Named from its code, callers and callees."
  },
@@ -2524,13 +2162,6 @@
  },
  {
   "module": "GOLD",
-  "va": "0x005e028d",
-  "size": 174,
-  "verdict": "library",
-  "reason": "Function of the Microsoft C runtime: body of the inverse sine and cosine helpers. Named from its code, callers and callees."
- },
- {
-  "module": "GOLD",
   "va": "0x005e0c63",
   "size": 47,
   "verdict": "library",
@@ -2538,15 +2169,8 @@
  },
  {
   "module": "GOLD",
-  "va": "0x005e1dee",
-  "size": 311,
-  "verdict": "library",
-  "reason": "Function of the Microsoft C runtime: math dispatch helper of ctrandisp. Named from its code, callers and callees."
- },
- {
-  "module": "GOLD",
   "va": "0x005e7688",
-  "size": 66,
+  "size": 32,
   "verdict": "library",
   "reason": "Function of the Microsoft C runtime: _global_unwind2. Named from its code, callers and callees."
  },
@@ -2604,7 +2228,7 @@
  {
   "module": "GOLDDETL",
   "va": "0x006055de",
-  "size": 73,
+  "size": 56,
   "verdict": "library",
   "function": "_cfltcvt_init",
   "reason": "Function of the Microsoft C runtime: _cfltcvt_init. Named from its code, callers and callees."
@@ -2627,7 +2251,7 @@
  {
   "module": "GOLDDETL",
   "va": "0x006058ea",
-  "size": 40,
+  "size": 10,
   "verdict": "library",
   "function": "_CIfmod",
   "reason": "Function of the Microsoft C runtime: _CIfmod. Named from its code, callers and callees."
@@ -2635,81 +2259,32 @@
  {
   "module": "GOLDDETL",
   "va": "0x00606070",
-  "size": 34,
+  "size": 25,
   "verdict": "library",
   "function": "_CIpow",
   "reason": "Function of the Microsoft C runtime: _CIpow. Named from its code, callers and callees."
  },
  {
   "module": "GOLDDETL",
-  "va": "0x00606092",
-  "size": 467,
-  "verdict": "library",
-  "reason": "Function of the Microsoft C runtime: the body of pow. Named from its code, callers and callees."
- },
- {
-  "module": "GOLDDETL",
-  "va": "0x00606265",
-  "size": 40,
-  "verdict": "library",
-  "reason": "Function of the Microsoft C runtime: integer test helper of pow. Named from its code, callers and callees."
- },
- {
-  "module": "GOLDDETL",
   "va": "0x0060628d",
-  "size": 290,
+  "size": 317,
   "verdict": "library",
   "reason": "Function of the Microsoft C runtime: calloc. Named from its code, callers and callees."
  },
  {
   "module": "GOLDDETL",
-  "va": "0x006063af",
-  "size": 27,
-  "verdict": "library",
-  "reason": "Function of the Microsoft C runtime: unlock handler of calloc. Named from its code, callers and callees."
- },
- {
-  "module": "GOLDDETL",
   "va": "0x006063ca",
-  "size": 106,
+  "size": 233,
   "verdict": "library",
   "reason": "Function of the Microsoft C runtime: free. Named from its code, callers and callees."
  },
  {
   "module": "GOLDDETL",
-  "va": "0x00606434",
-  "size": 88,
-  "verdict": "library",
-  "reason": "Function of the Microsoft C runtime: continuation of free. Named from its code, callers and callees."
- },
- {
-  "module": "GOLDDETL",
-  "va": "0x0060648c",
-  "size": 39,
-  "verdict": "library",
-  "reason": "Function of the Microsoft C runtime: unlock handler of free. Named from its code, callers and callees."
- },
- {
-  "module": "GOLDDETL",
   "va": "0x006064f1",
-  "size": 103,
+  "size": 252,
   "verdict": "library",
   "function": "_heap_alloc",
   "reason": "Function of the Microsoft C runtime: _heap_alloc. Named from its code, callers and callees."
- },
- {
-  "module": "GOLDDETL",
-  "va": "0x00606558",
-  "size": 95,
-  "verdict": "library",
-  "reason": "Function of the Microsoft C runtime: continuation of _heap_alloc. Named from its code, callers and callees."
- },
- {
-  "module": "GOLDDETL",
-  "va": "0x006065b7",
-  "size": 54,
-  "verdict": "library",
-  "reason": "Function of the Microsoft C runtime: continuation of _heap_alloc. Named from its code, callers and callees."
  },
  {
   "module": "GOLDDETL",
@@ -2722,7 +2297,7 @@
  {
   "module": "GOLDDETL",
   "va": "0x00606a6b",
-  "size": 47,
+  "size": 17,
   "verdict": "library",
   "function": "_exit and _c_exit",
   "reason": "Function of the Microsoft C runtime: _exit and _c_exit. Named from its code, callers and callees."
@@ -2744,21 +2319,14 @@
  {
   "module": "GOLDDETL",
   "va": "0x006078a0",
-  "size": 29,
+  "size": 20,
   "verdict": "library",
   "reason": "Function of the Microsoft C runtime: entry of the inverse sine and cosine helpers. Named from its code, callers and callees."
  },
  {
   "module": "GOLDDETL",
-  "va": "0x006078bd",
-  "size": 174,
-  "verdict": "library",
-  "reason": "Function of the Microsoft C runtime: body of the inverse sine and cosine helpers. Named from its code, callers and callees."
- },
- {
-  "module": "GOLDDETL",
   "va": "0x00607c9c",
-  "size": 16,
+  "size": 207,
   "verdict": "library",
   "function": "floor",
   "reason": "Function of the Microsoft C runtime: floor. It checks the exponent for infinity and NaN, rounds under the control word stored at 0x0065c0d0, reports an inexact result with code 0x10 and passes operation code 0xb (floor) to the error handlers at 0x0060f326 and 0x0060f37a. Its callers (0x00482a5a, 0x005ddc0e, 0x005e02ff) subtract the result from the argument. The code runs to 0x00607d6a; the inventory entry covers only its first 16 bytes."
@@ -2766,58 +2334,44 @@
  {
   "module": "GOLDDETL",
   "va": "0x00607ea5",
-  "size": 729,
+  "size": 815,
   "verdict": "library",
   "reason": "Function of the Microsoft C runtime: realloc. Named from its code, callers and callees."
  },
  {
   "module": "GOLDDETL",
-  "va": "0x0060817e",
-  "size": 86,
-  "verdict": "library",
-  "reason": "Function of the Microsoft C runtime: continuation of realloc. Named from its code, callers and callees."
- },
- {
-  "module": "GOLDDETL",
   "va": "0x00608472",
-  "size": 65,
+  "size": 18,
   "verdict": "library",
   "reason": "Function of the Microsoft C runtime: atexit. Named from its code, callers and callees."
  },
  {
   "module": "GOLDDETL",
+  "va": "0x00608484",
+  "verdict": "library",
+  "reason": "CRT ___onexitinit (47 bytes, LIBCMT; twin GOLDTL 0x006503c8).",
+  "size": 47
+ },
+ {
+  "module": "GOLDDETL",
   "va": "0x00608572",
-  "size": 104,
+  "size": 128,
   "verdict": "library",
   "function": "__ehvec_dtor",
   "reason": "Function of the Microsoft C runtime: __ehvec_dtor. Named from its code, callers and callees."
  },
  {
   "module": "GOLDDETL",
-  "va": "0x006085da",
-  "size": 24,
-  "verdict": "library",
-  "reason": "Function of the Microsoft C runtime: unwind handler of __ehvec_dtor. Named from its code, callers and callees."
- },
- {
-  "module": "GOLDDETL",
   "va": "0x00608650",
-  "size": 106,
+  "size": 130,
   "verdict": "library",
   "function": "__ehvec_ctor",
   "reason": "Function of the Microsoft C runtime: __ehvec_ctor. Named from its code, callers and callees."
  },
  {
   "module": "GOLDDETL",
-  "va": "0x006086ba",
-  "size": 24,
-  "verdict": "library",
-  "reason": "Function of the Microsoft C runtime: unwind handler of __ehvec_ctor. Named from its code, callers and callees."
- },
- {
-  "module": "GOLDDETL",
   "va": "0x00608763",
-  "size": 80,
+  "size": 54,
   "verdict": "library",
   "function": "__CxxFrameHandler",
   "reason": "Function of the Microsoft C runtime: __CxxFrameHandler. Named from its code, callers and callees."
@@ -2841,7 +2395,7 @@
  {
   "module": "GOLDDETL",
   "va": "0x00608afc",
-  "size": 65,
+  "size": 22,
   "verdict": "library",
   "function": "_controlfp",
   "reason": "Function of the Microsoft C runtime: _controlfp. Named from its code, callers and callees."
@@ -2849,14 +2403,14 @@
  {
   "module": "GOLDDETL",
   "va": "0x00608c2d",
-  "size": 85,
+  "size": 40,
   "verdict": "library",
   "reason": "Function of the Microsoft C runtime: isdigit. Named from its code, callers and callees."
  },
  {
   "module": "GOLDDETL",
   "va": "0x00608c55",
-  "size": 80,
+  "size": 40,
   "verdict": "library",
   "reason": "Function of the Microsoft C runtime: isspace. Named from its code, callers and callees."
  },
@@ -2871,7 +2425,7 @@
  {
   "module": "GOLDDETL",
   "va": "0x00609de6",
-  "size": 45,
+  "size": 21,
   "verdict": "library",
   "function": "_unlock",
   "reason": "Function of the Microsoft C runtime: _unlock. Named from its code, callers and callees."
@@ -2879,7 +2433,7 @@
  {
   "module": "GOLDDETL",
   "va": "0x00609dfb",
-  "size": 114,
+  "size": 84,
   "verdict": "library",
   "function": "_mtinit",
   "reason": "Function of the Microsoft C runtime: _mtinit. Named from its code, callers and callees."
@@ -2887,7 +2441,7 @@
  {
   "module": "GOLDDETL",
   "va": "0x00609e62",
-  "size": 275,
+  "size": 103,
   "verdict": "library",
   "function": "_getptd",
   "reason": "Function of the Microsoft C runtime: _getptd. Named from its code, callers and callees."
@@ -2895,43 +2449,21 @@
  {
   "module": "GOLDDETL",
   "va": "0x0060a06b",
-  "size": 72,
-  "verdict": "library",
-  "reason": "Function of the Microsoft C runtime: math dispatch helper. Named from its code, callers and callees."
- },
- {
-  "module": "GOLDDETL",
-  "va": "0x0060a0b3",
-  "size": 312,
+  "size": 384,
   "verdict": "library",
   "reason": "Function of the Microsoft C runtime: math dispatch helper. Named from its code, callers and callees."
  },
  {
   "module": "GOLDDETL",
   "va": "0x0060a2c7",
-  "size": 338,
-  "verdict": "library",
-  "reason": "Function of the Microsoft C runtime: math dispatch helper. Named from its code, callers and callees."
- },
- {
-  "module": "GOLDDETL",
-  "va": "0x0060a419",
-  "size": 23,
+  "size": 355,
   "verdict": "library",
   "reason": "Function of the Microsoft C runtime: math dispatch helper. Named from its code, callers and callees."
  },
  {
   "module": "GOLDDETL",
   "va": "0x0060a430",
-  "size": 154,
-  "verdict": "library",
-  "function": "_adj_fdiv helper",
-  "reason": "Function of the Microsoft C runtime: _adj_fdiv helper. Named from its code, callers and callees."
- },
- {
-  "module": "GOLDDETL",
-  "va": "0x0060a4ca",
-  "size": 125,
+  "size": 279,
   "verdict": "library",
   "function": "_adj_fdiv helper",
   "reason": "Function of the Microsoft C runtime: _adj_fdiv helper. Named from its code, callers and callees."
@@ -2954,28 +2486,21 @@
  {
   "module": "GOLDDETL",
   "va": "0x0060bece",
-  "size": 67,
-  "verdict": "library",
-  "reason": "Function of the Microsoft C runtime: helper of pow. Named from its code, callers and callees."
- },
- {
-  "module": "GOLDDETL",
-  "va": "0x0060bf11",
-  "size": 102,
+  "size": 169,
   "verdict": "library",
   "reason": "Function of the Microsoft C runtime: helper of pow. Named from its code, callers and callees."
  },
  {
   "module": "GOLDDETL",
   "va": "0x0060c29c",
-  "size": 143,
+  "size": 101,
   "verdict": "library",
   "reason": "Function of the Microsoft C runtime: parity helper of _powhlp. Named from its code, callers and callees."
  },
  {
   "module": "GOLDDETL",
   "va": "0x0060c491",
-  "size": 261,
+  "size": 93,
   "verdict": "library",
   "function": "_heap_init",
   "reason": "Function of the Microsoft C runtime: _heap_init. Named from its code, callers and callees."
@@ -2983,7 +2508,7 @@
  {
   "module": "GOLDDETL",
   "va": "0x0060cd99",
-  "size": 967,
+  "size": 758,
   "verdict": "library",
   "function": "__sbh_resize_block",
   "reason": "Function of the Microsoft C runtime: __sbh_resize_block. Named from its code, callers and callees."
@@ -3027,7 +2552,7 @@
  {
   "module": "GOLDDETL",
   "va": "0x0061020b",
-  "size": 388,
+  "size": 339,
   "verdict": "library",
   "function": "_NMSG_WRITE",
   "reason": "Function of the Microsoft C runtime: _NMSG_WRITE. Named from its code, callers and callees."
@@ -3035,7 +2560,7 @@
  {
   "module": "GOLDDETL",
   "va": "0x0061035e",
-  "size": 229,
+  "size": 238,
   "verdict": "library",
   "function": "_msize",
   "reason": "Function of the Microsoft C runtime: _msize. Named from its code, callers and callees."
@@ -3043,14 +2568,14 @@
  {
   "module": "GOLDDETL",
   "va": "0x0061044c",
-  "size": 92,
+  "size": 97,
   "verdict": "library",
   "reason": "Function of the Microsoft C runtime: terminate. Named from its code, callers and callees."
  },
  {
   "module": "GOLDDETL",
   "va": "0x006104ad",
-  "size": 81,
+  "size": 86,
   "verdict": "library",
   "function": "_inconsistency",
   "reason": "Function of the Microsoft C runtime: _inconsistency. Named from its code, callers and callees."
@@ -3058,16 +2583,9 @@
  {
   "module": "GOLDDETL",
   "va": "0x00610987",
-  "size": 205,
+  "size": 283,
   "verdict": "library",
   "reason": "Function of the Microsoft C runtime: CallCatchBlock. Named from its code, callers and callees."
- },
- {
-  "module": "GOLDDETL",
-  "va": "0x00610a54",
-  "size": 78,
-  "verdict": "library",
-  "reason": "Function of the Microsoft C runtime: handler of CallCatchBlock. Named from its code, callers and callees."
  },
  {
   "module": "GOLDDETL",
@@ -3102,7 +2620,7 @@
  {
   "module": "GOLDDETL",
   "va": "0x0061139e",
-  "size": 191,
+  "size": 182,
   "verdict": "library",
   "function": "__dtold",
   "reason": "Function of the Microsoft C runtime: __dtold. Named from its code, callers and callees."
@@ -3110,7 +2628,7 @@
  {
   "module": "GOLDDETL",
   "va": "0x006114df",
-  "size": 114,
+  "size": 105,
   "verdict": "library",
   "function": "_wctomb_lk",
   "reason": "Function of the Microsoft C runtime: _wctomb_lk. Named from its code, callers and callees."
@@ -3125,7 +2643,7 @@
  {
   "module": "GOLDDETL",
   "va": "0x00611c77",
-  "size": 205,
+  "size": 201,
   "verdict": "library",
   "function": "_mbtowc_lk",
   "reason": "Function of the Microsoft C runtime: _mbtowc_lk. Named from its code, callers and callees."
@@ -3140,14 +2658,14 @@
  {
   "module": "GOLDDETL",
   "va": "0x00611de4",
-  "size": 563,
+  "size": 517,
   "verdict": "library",
   "reason": "Function of the Microsoft C runtime: strtoxl. Named from its code, callers and callees."
  },
  {
   "module": "GOLDDETL",
   "va": "0x006122b8",
-  "size": 68,
+  "size": 46,
   "verdict": "library",
   "function": "__tzset",
   "reason": "Function of the Microsoft C runtime: __tzset. Named from its code, callers and callees."
@@ -3155,7 +2673,7 @@
  {
   "module": "GOLDDETL",
   "va": "0x00612984",
-  "size": 73,
+  "size": 17,
   "verdict": "library",
   "function": "_ismbblead",
   "reason": "Function of the Microsoft C runtime: _ismbblead. Named from its code, callers and callees."
@@ -3171,7 +2689,7 @@
  {
   "module": "GOLDDETL",
   "va": "0x00612e00",
-  "size": 30,
+  "size": 17,
   "verdict": "library",
   "function": "__CxxSetUnhandledExceptionFilter",
   "reason": "Function of the Microsoft C runtime: __CxxSetUnhandledExceptionFilter. Named from its code, callers and callees."
@@ -3203,7 +2721,7 @@
  {
   "module": "GOLDDETL",
   "va": "0x00613695",
-  "size": 213,
+  "size": 124,
   "verdict": "library",
   "function": "__multtenpow12",
   "reason": "Function of the Microsoft C runtime: __multtenpow12. Named from its code, callers and callees."
@@ -3211,7 +2729,7 @@
  {
   "module": "GOLDDETL",
   "va": "0x00613711",
-  "size": 326,
+  "size": 293,
   "verdict": "library",
   "function": "_chsize_lk",
   "reason": "Function of the Microsoft C runtime: _chsize_lk. Named from its code, callers and callees."
@@ -3235,17 +2753,11 @@
  {
   "module": "GOLDDETL",
   "va": "0x006140b6",
-  "size": 80,
+  "size": 39,
   "verdict": "library",
   "function": "_getdcwd",
   "reason": "Function of the Microsoft C runtime: _getdcwd. Named from its code, callers and callees."
  },
-  {
-    "module": "GOLDDETL",
-    "va": "0x00608484",
-    "verdict": "library",
-    "reason": "CRT ___onexitinit (47 bytes, LIBCMT; twin GOLDTL 0x006503c8)."
-  },
  {
   "module": "GOLDDE",
   "va": "0x00414590",
@@ -3276,7 +2788,7 @@
  {
   "module": "GOLDDE",
   "va": "0x00415ad0",
-  "size": 960,
+  "size": 222,
   "verdict": "twin",
   "twin": "GOLD 0x00415ad0",
   "function": "d3_CreateObjectParticleEffect",
@@ -3284,408 +2796,13 @@
  },
  {
   "module": "GOLDDE",
-  "va": "0x0041a229",
-  "size": 83,
+  "va": "0x00415bb0",
+  "size": 723,
   "verdict": "twin",
-  "twin": "GOLD 0x0041a229",
-  "function": "d3d_LogResultError",
-  "reason": "Same size and same code; only absolute addresses and external call targets differ."
- },
- {
-  "module": "GOLDDE",
-  "va": "0x0041a27c",
-  "size": 115,
-  "verdict": "twin",
-  "twin": "GOLD 0x0041a27c",
-  "function": "d3d_LogResultError",
-  "reason": "Same size and same code; only absolute addresses and external call targets differ."
- },
- {
-  "module": "GOLDDE",
-  "va": "0x0041a2ef",
-  "size": 83,
-  "verdict": "twin",
-  "twin": "GOLD 0x0041a2ef",
-  "function": "d3d_LogResultError",
-  "reason": "Same size and same code; only absolute addresses and external call targets differ."
- },
- {
-  "module": "GOLDDE",
-  "va": "0x0041a342",
-  "size": 80,
-  "verdict": "twin",
-  "twin": "GOLD 0x0041a342",
-  "function": "d3d_LogResultError",
-  "reason": "Same size and same code; only absolute addresses and external call targets differ."
- },
- {
-  "module": "GOLDDE",
-  "va": "0x0041a392",
-  "size": 83,
-  "verdict": "twin",
-  "twin": "GOLD 0x0041a392",
-  "function": "d3d_LogResultError",
-  "reason": "Same size and same code; only absolute addresses and external call targets differ."
- },
- {
-  "module": "GOLDDE",
-  "va": "0x0041a3e5",
-  "size": 113,
-  "verdict": "twin",
-  "twin": "GOLD 0x0041a3e5",
-  "function": "d3d_LogResultError",
-  "reason": "Same size and same code; only absolute addresses and external call targets differ."
- },
- {
-  "module": "GOLDDE",
-  "va": "0x0041a456",
-  "size": 84,
-  "verdict": "twin",
-  "twin": "GOLD 0x0041a456",
-  "function": "d3d_LogResultError",
-  "reason": "Same size and same code; only absolute addresses and external call targets differ."
- },
- {
-  "module": "GOLDDE",
-  "va": "0x0041a4aa",
-  "size": 82,
-  "verdict": "twin",
-  "twin": "GOLD 0x0041a4aa",
-  "function": "d3d_LogResultError",
-  "reason": "Same size and same code; only absolute addresses and external call targets differ."
- },
- {
-  "module": "GOLDDE",
-  "va": "0x0041a4fc",
-  "size": 116,
-  "verdict": "twin",
-  "twin": "GOLD 0x0041a4fc",
-  "function": "d3d_LogResultError",
-  "reason": "Same size and same code; only absolute addresses and external call targets differ."
- },
- {
-  "module": "GOLDDE",
-  "va": "0x0041a570",
-  "size": 83,
-  "verdict": "twin",
-  "twin": "GOLD 0x0041a570",
-  "function": "d3d_LogResultError",
-  "reason": "Same size and same code; only absolute addresses and external call targets differ."
- },
- {
-  "module": "GOLDDE",
-  "va": "0x0041a5c3",
-  "size": 123,
-  "verdict": "twin",
-  "twin": "GOLD 0x0041a5c3",
-  "function": "d3d_LogResultError",
-  "reason": "Same size and same code; only absolute addresses and external call targets differ."
- },
- {
-  "module": "GOLDDE",
-  "va": "0x0041a63e",
-  "size": 113,
-  "verdict": "twin",
-  "twin": "GOLD 0x0041a63e",
-  "function": "d3d_LogResultError",
-  "reason": "Same size and same code; only absolute addresses and external call targets differ."
- },
- {
-  "module": "GOLDDE",
-  "va": "0x0041a6af",
-  "size": 114,
-  "verdict": "twin",
-  "twin": "GOLD 0x0041a6af",
-  "function": "d3d_LogResultError",
-  "reason": "Same size and same code; only absolute addresses and external call targets differ."
- },
- {
-  "module": "GOLDDE",
-  "va": "0x0041a721",
-  "size": 81,
-  "verdict": "twin",
-  "twin": "GOLD 0x0041a721",
-  "function": "d3d_LogResultError",
-  "reason": "Same size and same code; only absolute addresses and external call targets differ."
- },
- {
-  "module": "GOLDDE",
-  "va": "0x0041a772",
-  "size": 80,
-  "verdict": "twin",
-  "twin": "GOLD 0x0041a772",
-  "function": "d3d_LogResultError",
-  "reason": "Same size and same code; only absolute addresses and external call targets differ."
- },
- {
-  "module": "GOLDDE",
-  "va": "0x0041a7c2",
-  "size": 79,
-  "verdict": "twin",
-  "twin": "GOLD 0x0041a7c2",
-  "function": "d3d_LogResultError",
-  "reason": "Same size and same code; only absolute addresses and external call targets differ."
- },
- {
-  "module": "GOLDDE",
-  "va": "0x0041a811",
-  "size": 84,
-  "verdict": "twin",
-  "twin": "GOLD 0x0041a811",
-  "function": "d3d_LogResultError",
-  "reason": "Same size and same code; only absolute addresses and external call targets differ."
- },
- {
-  "module": "GOLDDE",
-  "va": "0x0041a865",
-  "size": 81,
-  "verdict": "twin",
-  "twin": "GOLD 0x0041a865",
-  "function": "d3d_LogResultError",
-  "reason": "Same size and same code; only absolute addresses and external call targets differ."
- },
- {
-  "module": "GOLDDE",
-  "va": "0x0041a8b6",
-  "size": 103,
-  "verdict": "twin",
-  "twin": "GOLD 0x0041a8b6",
-  "function": "d3d_LogResultError",
-  "reason": "Same size and same code; only absolute addresses and external call targets differ."
- },
- {
-  "module": "GOLDDE",
-  "va": "0x0041a91d",
-  "size": 80,
-  "verdict": "twin",
-  "twin": "GOLD 0x0041a91d",
-  "function": "d3d_LogResultError",
-  "reason": "Same size and same code; only absolute addresses and external call targets differ."
- },
- {
-  "module": "GOLDDE",
-  "va": "0x0041a96d",
-  "size": 82,
-  "verdict": "twin",
-  "twin": "GOLD 0x0041a96d",
-  "function": "d3d_LogResultError",
-  "reason": "Same size and same code; only absolute addresses and external call targets differ."
- },
- {
-  "module": "GOLDDE",
-  "va": "0x0041a9bf",
-  "size": 81,
-  "verdict": "twin",
-  "twin": "GOLD 0x0041a9bf",
-  "function": "d3d_LogResultError",
-  "reason": "Same size and same code; only absolute addresses and external call targets differ."
- },
- {
-  "module": "GOLDDE",
-  "va": "0x0041aa10",
-  "size": 81,
-  "verdict": "twin",
-  "twin": "GOLD 0x0041aa10",
-  "function": "d3d_LogResultError",
-  "reason": "Same size and same code; only absolute addresses and external call targets differ."
- },
- {
-  "module": "GOLDDE",
-  "va": "0x0041aa61",
-  "size": 114,
-  "verdict": "twin",
-  "twin": "GOLD 0x0041aa61",
-  "function": "d3d_LogResultError",
-  "reason": "Same size and same code; only absolute addresses and external call targets differ."
- },
- {
-  "module": "GOLDDE",
-  "va": "0x0041aad3",
-  "size": 80,
-  "verdict": "twin",
-  "twin": "GOLD 0x0041aad3",
-  "function": "d3d_LogResultError",
-  "reason": "Same size and same code; only absolute addresses and external call targets differ."
- },
- {
-  "module": "GOLDDE",
-  "va": "0x0041ab23",
-  "size": 80,
-  "verdict": "twin",
-  "twin": "GOLD 0x0041ab23",
-  "function": "d3d_LogResultError",
-  "reason": "Same size and same code; only absolute addresses and external call targets differ."
- },
- {
-  "module": "GOLDDE",
-  "va": "0x0041ab73",
-  "size": 80,
-  "verdict": "twin",
-  "twin": "GOLD 0x0041ab73",
-  "function": "d3d_LogResultError",
-  "reason": "Same size and same code; only absolute addresses and external call targets differ."
- },
- {
-  "module": "GOLDDE",
-  "va": "0x0041abc3",
-  "size": 103,
-  "verdict": "twin",
-  "twin": "GOLD 0x0041abc3",
-  "function": "d3d_LogResultError",
-  "reason": "Same size and same code; only absolute addresses and external call targets differ."
- },
- {
-  "module": "GOLDDE",
-  "va": "0x0041ac2a",
-  "size": 81,
-  "verdict": "twin",
-  "twin": "GOLD 0x0041ac2a",
-  "function": "d3d_LogResultError",
-  "reason": "Same size and same code; only absolute addresses and external call targets differ."
- },
- {
-  "module": "GOLDDE",
-  "va": "0x0041ac7b",
-  "size": 80,
-  "verdict": "twin",
-  "twin": "GOLD 0x0041ac7b",
-  "function": "d3d_LogResultError",
-  "reason": "Same size and same code; only absolute addresses and external call targets differ."
- },
- {
-  "module": "GOLDDE",
-  "va": "0x0041accb",
-  "size": 78,
-  "verdict": "twin",
-  "twin": "GOLD 0x0041accb",
-  "function": "d3d_LogResultError",
-  "reason": "Same size and same code; only absolute addresses and external call targets differ."
- },
- {
-  "module": "GOLDDE",
-  "va": "0x0041ad19",
-  "size": 115,
-  "verdict": "twin",
-  "twin": "GOLD 0x0041ad19",
-  "function": "d3d_LogResultError",
-  "reason": "Same size and same code; only absolute addresses and external call targets differ."
- },
- {
-  "module": "GOLDDE",
-  "va": "0x0041ad8c",
-  "size": 82,
-  "verdict": "twin",
-  "twin": "GOLD 0x0041ad8c",
-  "function": "d3d_LogResultError",
-  "reason": "Same size and same code; only absolute addresses and external call targets differ."
- },
- {
-  "module": "GOLDDE",
-  "va": "0x0041adde",
-  "size": 117,
-  "verdict": "twin",
-  "twin": "GOLD 0x0041adde",
-  "function": "d3d_LogResultError",
-  "reason": "Same size and same code; only absolute addresses and external call targets differ."
- },
- {
-  "module": "GOLDDE",
-  "va": "0x0041ae53",
-  "size": 111,
-  "verdict": "twin",
-  "twin": "GOLD 0x0041ae53",
-  "function": "d3d_LogResultError",
-  "reason": "Same size and same code; only absolute addresses and external call targets differ."
- },
- {
-  "module": "GOLDDE",
-  "va": "0x0041aec2",
-  "size": 79,
-  "verdict": "twin",
-  "twin": "GOLD 0x0041aec2",
-  "function": "d3d_LogResultError",
-  "reason": "Same size and same code; only absolute addresses and external call targets differ."
- },
- {
-  "module": "GOLDDE",
-  "va": "0x0041af11",
-  "size": 82,
-  "verdict": "twin",
-  "twin": "GOLD 0x0041af11",
-  "function": "d3d_LogResultError",
-  "reason": "Same size and same code; only absolute addresses and external call targets differ."
- },
- {
-  "module": "GOLDDE",
-  "va": "0x0041af63",
-  "size": 83,
-  "verdict": "twin",
-  "twin": "GOLD 0x0041af63",
-  "function": "d3d_LogResultError",
-  "reason": "Same size and same code; only absolute addresses and external call targets differ."
- },
- {
-  "module": "GOLDDE",
-  "va": "0x0041afb6",
-  "size": 80,
-  "verdict": "twin",
-  "twin": "GOLD 0x0041afb6",
-  "function": "d3d_LogResultError",
-  "reason": "Same size and same code; only absolute addresses and external call targets differ."
- },
- {
-  "module": "GOLDDE",
-  "va": "0x0041b006",
-  "size": 84,
-  "verdict": "twin",
-  "twin": "GOLD 0x0041b006",
-  "function": "d3d_LogResultError",
-  "reason": "Same size and same code; only absolute addresses and external call targets differ."
- },
- {
-  "module": "GOLDDE",
-  "va": "0x0041b05a",
-  "size": 125,
-  "verdict": "twin",
-  "twin": "GOLD 0x0041b05a",
-  "function": "d3d_LogResultError",
-  "reason": "Same size and same code; only absolute addresses and external call targets differ."
- },
- {
-  "module": "GOLDDE",
-  "va": "0x0041b0d7",
-  "size": 78,
-  "verdict": "twin",
-  "twin": "GOLD 0x0041b0d7",
-  "function": "d3d_LogResultError",
-  "reason": "Same size and same code; only absolute addresses and external call targets differ."
- },
- {
-  "module": "GOLDDE",
-  "va": "0x0041b125",
-  "size": 100,
-  "verdict": "twin",
-  "twin": "GOLD 0x0041b125",
-  "function": "d3d_LogResultError",
-  "reason": "Same size and same code; only absolute addresses and external call targets differ."
- },
- {
-  "module": "GOLDDE",
-  "va": "0x0041b189",
-  "size": 123,
-  "verdict": "twin",
-  "twin": "GOLD 0x0041b189",
-  "function": "d3d_LogResultError",
-  "reason": "Same size and same code; only absolute addresses and external call targets differ."
- },
- {
-  "module": "GOLDDE",
-  "va": "0x0041b204",
-  "size": 3020,
-  "verdict": "twin",
-  "twin": "GOLD 0x0041b204",
-  "function": "d3d_LogResultError",
-  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+  "twin": "GOLD 0x00415bb0",
+  "function": "d3_UpdateBloodSprayParticles",
+  "file": "src/Develop/Units/d3/d3_UpdateBloodSprayParticles.c",
+  "reason": "Same instructions; only absolute addresses and external call targets differ."
  },
  {
   "module": "GOLDDE",
@@ -3749,11 +2866,21 @@
  {
   "module": "GOLDDE",
   "va": "0x0044d330",
-  "size": 3088,
+  "size": 3054,
   "verdict": "twin",
   "twin": "GOLD 0x0044d330",
   "function": "d3_LoadAGF",
   "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x0044df20",
+  "size": 29,
+  "verdict": "twin",
+  "twin": "GOLD 0x0044df20",
+  "function": "d3_GetModelRadius",
+  "file": "src/Develop/Units/d3/d3_GetModelRadius.c",
+  "reason": "Same instructions; only absolute addresses and external call targets differ."
  },
  {
   "module": "GOLDDE",
@@ -3815,11 +2942,21 @@
  {
   "module": "GOLDDE",
   "va": "0x00456b60",
-  "size": 4048,
+  "size": 2302,
   "verdict": "twin",
   "twin": "GOLD 0x00456b50",
   "function": "d3_UpdateDriftEmitter",
   "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x00457460",
+  "size": 1739,
+  "verdict": "twin",
+  "twin": "GOLD 0x00457450",
+  "function": "d3_StepParticleEmitter",
+  "file": "src/Develop/Units/d3/d3_StepParticleEmitter.c",
+  "reason": "Same instructions; only absolute addresses and external call targets differ."
  },
  {
   "module": "GOLDDE",
@@ -3871,14 +3008,6 @@
   "verdict": "twin",
   "twin": "GOLD 0x0045c9b0",
   "reason": "Same code at the address offset of the neighbouring twins (0x10); all 12 instructions agree once absolute addresses and external call targets are masked."
- },
- {
-  "module": "GOLDDE",
-  "va": "0x0045e05f",
-  "size": 275,
-  "verdict": "twin",
-  "twin": "GOLD 0x0045e04f",
-  "reason": "Same size and same code; only absolute addresses and external call targets differ."
  },
  {
   "module": "GOLDDE",
@@ -3963,11 +3092,21 @@
  {
   "module": "GOLDDE",
   "va": "0x00499c10",
-  "size": 1040,
+  "size": 782,
   "verdict": "twin",
   "twin": "GOLD 0x00499c00",
   "function": "ai_StartBeatUp",
   "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x00499f20",
+  "size": 250,
+  "verdict": "twin",
+  "twin": "GOLD 0x00499f10",
+  "function": "ai_RunBeatUp",
+  "file": "src/Develop/DieGildeAddOn/game/ai_RunBeatUp.c",
+  "reason": "Same instructions; only absolute addresses and external call targets differ."
  },
  {
   "module": "GOLDDE",
@@ -4035,11 +3174,21 @@
  {
   "module": "GOLDDE",
   "va": "0x004c2d20",
-  "size": 960,
+  "size": 526,
   "verdict": "twin",
   "twin": "GOLD 0x004c2d20",
   "function": "d3snd_PlayWorkerOrderVoice",
   "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x004c2f30",
+  "size": 417,
+  "verdict": "twin",
+  "twin": "GOLD 0x004c2f30",
+  "function": "d3snd_PlayShopFavorGreeting",
+  "file": "src/Develop/Units/d3/d3snd_PlayShopFavorGreeting.c",
+  "reason": "Same instructions; only absolute addresses and external call targets differ."
  },
  {
   "module": "GOLDDE",
@@ -4055,9 +3204,9 @@
   "va": "0x004ccf90",
   "size": 127,
   "verdict": "twin",
-  "twin": "GOLD 0x004ccf10",
-  "function": "cm_ExAllocGraveyardWorker",
-  "file": "src/Develop/DieGildeAddOn/command/command.c",
+  "twin": "GOLD 0x004ccf90",
+  "function": "cm_ClientExAllocAlchemist",
+  "file": "src/Develop/DieGildeAddOn/command/cm_ClientExAllocAlchemist.c",
   "reason": "Same size and same code; only absolute addresses and external call targets differ."
  },
  {
@@ -4207,11 +3356,21 @@
  {
   "module": "GOLDDE",
   "va": "0x00543ac0",
-  "size": 2160,
+  "size": 1455,
   "verdict": "twin",
   "twin": "GOLD 0x00543d10",
   "function": "he_RunInvitation",
   "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x00544070",
+  "size": 691,
+  "verdict": "twin",
+  "twin": "GOLD 0x005442c0",
+  "function": "he_StartPamphlet",
+  "file": "src/Develop/DieGildeAddOn/game/he_StartPamphlet.c",
+  "reason": "Same instructions; only absolute addresses and external call targets differ."
  },
  {
   "module": "GOLDDE",
@@ -4497,11 +3656,21 @@
  {
   "module": "GOLDDE",
   "va": "0x005b3630",
-  "size": 2304,
+  "size": 1184,
   "verdict": "twin",
   "twin": "GOLD 0x005b3780",
   "function": "d2_RunSabotageDialog",
   "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x005b3ad0",
+  "size": 1117,
+  "verdict": "twin",
+  "twin": "GOLD 0x005b3c20",
+  "function": "d2_RunSpionageDialog",
+  "file": "src/Develop/Units/d2.v1/d2_RunSpionageDialog.c",
+  "reason": "Same instructions; only absolute addresses and external call targets differ."
  },
  {
   "module": "GOLDDE",
@@ -4515,11 +3684,21 @@
  {
   "module": "GOLDDE",
   "va": "0x005b4590",
-  "size": 1632,
+  "size": 641,
   "verdict": "twin",
   "twin": "GOLD 0x005b46e0",
   "function": "d2_RunOwnBeweiseSichtenDialog",
   "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x005b4820",
+  "size": 969,
+  "verdict": "twin",
+  "twin": "GOLD 0x005b4970",
+  "function": "d2_RunPaymentTargetDialog",
+  "file": "src/Develop/Units/d2.v1/d2_RunPaymentTargetDialog.c",
+  "reason": "Same instructions; only absolute addresses and external call targets differ."
  },
  {
   "module": "GOLDDE",
@@ -4685,16 +3864,8 @@
  },
  {
   "module": "GOLDDE",
-  "va": "0x005dd3e0",
-  "size": 4208,
-  "verdict": "twin",
-  "twin": "GOLD 0x005dd530",
-  "reason": "Same size and same code; only absolute addresses and external call targets differ."
- },
- {
-  "module": "GOLDDE",
   "va": "0x005de571",
-  "size": 185,
+  "size": 165,
   "verdict": "twin",
   "twin": "GOLD 0x005de6c1",
   "reason": "Same code at the address offset of the neighbouring twins (-0x150); all 64 instructions agree once absolute addresses and external call targets are masked."
