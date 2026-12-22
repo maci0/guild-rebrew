@@ -234,12 +234,6 @@
     "reason": "Window message dispatch; focus handling is app-window-activation."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/sv_ClearObjectSelection.c",
-    "verdict": "part-of",
-    "machine": "app-sv-person-selection",
-    "reason": "Clears the selected flags and the count."
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/sv_HandleObjects.c",
     "verdict": "machine",
     "machine": "app-sv-click-target",

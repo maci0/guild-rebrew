@@ -290,12 +290,6 @@
     "machine": "ui-d2-deal-summary-log"
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_UpdateDependencyDiagram.c",
-    "verdict": "machine",
-    "machine": "ui-d2-dependency-node-state",
-    "reason": "Native evidence, GOLDTL 0x0050ee80."
-  },
-  {
     "file": "src/Develop/Units/d2.v1/d2_UpdateEntityOverlays.c",
     "verdict": "stateless",
     "reason": "Closes all entity status popups and reopens one for each of the 32 small entities whose active byte is set. Nothing persists in this file."

@@ -144,7 +144,7 @@ assembler parser, used by clang-tidy, has no `$`).
 
 ## int 3 checks
 
-- 30 blocks in 17 files (pointer and slot validators such as
+- 31 blocks in 18 files (pointer and slot validators such as
   ch_AssertValidCharacterSlot, ch_ValidateQueueSlotPointers,
   evt_AllocVariable).
 - Native: a lone `cc` inside compiler code after a failed check.

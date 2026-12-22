@@ -448,11 +448,6 @@
     "machine": "timed-object-expiry"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_TransferDynastyEstate.c",
-    "verdict": "part-of",
-    "machine": "entity-kind-lifecycle"
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/gm_TransferEntityBuildings.c",
     "verdict": "part-of",
     "machine": "entity-kind-lifecycle"
