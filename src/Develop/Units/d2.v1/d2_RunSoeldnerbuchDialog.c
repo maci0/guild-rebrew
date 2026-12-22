@@ -218,8 +218,8 @@ void d2_RunSoeldnerbuchDialog(unsigned char* gebaeude, int gebaeude_id)
 	f.handle_b = -1;
 	f.handle_d = -1;
 	f.handle_a = -1;
-	f.radio_gruppe = -1;
 	f.slot_zahl = 0;
+	f.radio_gruppe = -1;
 	f.typ_datensatz = (unsigned char*) ((int) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[gebaeude[0]]);
 	f.fenster = d2_OpenJournalBook(
 		gebaeude_id,
@@ -318,9 +318,9 @@ void d2_RunSoeldnerbuchDialog(unsigned char* gebaeude, int gebaeude_id)
 		f.zeilen[i].value_label =
 			d2_ShowTxt(f.steuerwert, f.zeilen[i].row_y + 0x44, str_empty, *(int*) ((int) &d2_CurrentWindowId));
 		f.zeilen[i].entity_record = 0;
-		GUI(f.zeilen[i].value_label).width = 0xa0;
-		f.zeilen[i].portrait_element = -1;
 		GUI(f.zeilen[i].value_label).value_06c = 1;
+		f.zeilen[i].portrait_element = -1;
+		GUI(f.zeilen[i].value_label).width = 0xa0;
 		f.zeilen[i].relation_gauge = -1;
 		for (anzahl_n = 0; anzahl_n < 6; anzahl_n++) {
 			((int*) f.zeilen[i].extra_element_ids)[anzahl_n] = -1;

@@ -413,9 +413,9 @@ int hst_ParseText_Fake_2nd_Pass(int outRef, int id)
 				goto syntax_error;
 			}
 			if (c == '-') {
-				++dashes;
-				*p++ = c;
 				++s;
+				*p++ = c;
+				++dashes;
 				if (dashes > 2) {
 					goto syntax_error;
 				}
@@ -430,8 +430,10 @@ int hst_ParseText_Fake_2nd_Pass(int outRef, int id)
 				if (isdigit(c) == 0) {
 					goto syntax_error;
 				}
-				while (isdigit(*s) && *s != 0) {
-					*p++ = *s++;
+				if (isdigit(*s) && *s != 0) {
+					do {
+						*p++ = *s++;
+					} while (isdigit(*s) && *s != 0);
 				}
 				memset(expansion, 0, sizeof(expansion));
 				*p = 0;
@@ -442,9 +444,9 @@ int hst_ParseText_Fake_2nd_Pass(int outRef, int id)
 				while (*q != 0) {
 					*d++ = *q++;
 				}
-				*d++ = *s;
-				++s;
+				memcpy(d++, s, sizeof(*d++));
 				dashes = 0;
+				++s;
 				in_label = 0;
 			}
 		} while (*s != 0);

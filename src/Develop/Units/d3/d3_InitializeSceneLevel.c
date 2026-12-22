@@ -36,9 +36,9 @@ char d3_InitializeSceneLevel(D3_UNIVERSE_VIEW_GOLD* level)
 	*(void**) (camera + 0x1f0) = ((void*) d3_SceneRootSentinel);
 	*(void**) (camera + 0x1f4) = (void*) 0xfc5100;
 	camera[0x210] = flags | 3;
+	level->f_80 = camera;
 	level->f_88 = camera;
 	level->f_84 = camera;
-	level->f_80 = camera;
 	level->f_a4 = ((void*) d3_SceneRenderListTailSentinel);
 	level->f_a8 = (void*) 0xfb95e0;
 	glow = *(char*) 0x633450;

@@ -65,6 +65,7 @@ void d2_DrawWindow(int a0, int a1);
 void d2_GetElementResourceSize(int a, int* w, int* h);
 #endif
 
+extern void d2_NoOp();
 /* ADDRESS: GOLD 0x0046d3c0 */
 /* ADDRESS: GOLDTL 0x0046a110 */
 /* ADDRESS: GOLDDETL 0x0045d900 */
@@ -274,7 +275,16 @@ void d2_RenderAllElements(int clearAll)
 						((D2_CONTROL_VIEW_GOLD*) ent)->f_78.s32
 					);
 				}
-				else if (((D2_CONTROL_VIEW_GOLD*) ent)->f_50) {
+				else if (!((D2_CONTROL_VIEW_GOLD*) ent)->f_50) {
+					d2_DrawShapeFrame(
+						dx,
+						dy,
+						surf,
+						((D2_CONTROL_VIEW_GOLD*) ent)->data.p,
+						((D2_CONTROL_VIEW_GOLD*) ent)->f_78.s32
+					);
+				}
+				else {
 					if (((D2_CONTROL_VIEW_GOLD*) ent)->f_1e4 == 0.0f) {
 						shp_ShowShapeFromBankMode2(
 							dx,
@@ -293,15 +303,6 @@ void d2_RenderAllElements(int clearAll)
 							((D2_CONTROL_VIEW_GOLD*) ent)->f_78.s32
 						);
 					}
-				}
-				else {
-					d2_DrawShapeFrame(
-						dx,
-						dy,
-						surf,
-						((D2_CONTROL_VIEW_GOLD*) ent)->data.p,
-						((D2_CONTROL_VIEW_GOLD*) ent)->f_78.s32
-					);
 				}
 				if (((D2_CONTROL_VIEW_GOLD*) ent)->f_1e4 != 0.0f) {
 					y2 = (int) ((1.0f - ((D2_CONTROL_VIEW_GOLD*) ent)->f_1e4) *
@@ -396,7 +397,7 @@ void d2_RenderAllElements(int clearAll)
 				break;
 			case 0x11:
 				if (((D2_CONTROL_VIEW_GOLD*) ent)->mode > 0) {
-					((void (*)(int, int, int, int)) 0x541cb0)(dx, dy, surf, ((D2_CONTROL_VIEW_GOLD*) ent)->data.s32);
+					((void (*)(int, int, int, int)) d2_NoOp)(dx, dy, surf, ((D2_CONTROL_VIEW_GOLD*) ent)->data.s32);
 				}
 				break;
 			case 0x40:

@@ -56,9 +56,9 @@ int d3_RenderFloor(void)
 		*(int*) 0xfbb880 = 0;
 		*(int*) 0xfbb884 = 0;
 		*(int*) 0xfbb888 = 0;
-		*(int*) 0xfbb860 = 0x3f800000;
-		*(int*) 0xfbb864 = 0x3f800000;
 		*(int*) 0xfbb868 = 0x3f800000;
+		*(int*) 0xfbb864 = 0x3f800000;
+		*(int*) 0xfbb860 = 0x3f800000;
 	}
 	else {
 		tmp2 = d3_SceneAmbientColor;
@@ -195,7 +195,13 @@ int d3_RenderFloor(void)
 				if ((char) edx[0x4c] >= 0) {
 					continue;
 				}
-				if (d3_FogEnabled != 0) {
+				if (d3_FogEnabled == 0) {
+					f1 = 1.0f / *(float*) (edx + 8);
+					*(float*) (edx + 0x10) = f1 * *(float*) edx * d3_ProjectionDist + d3_ViewportCenterX;
+					*(float*) (edx + 0x14) = f1 * *(float*) (edx + 4) * d3_ProjectionScaleY + d3_ViewportCenterY;
+					*(float*) (edx + 0x1c) = f1;
+				}
+				else {
 					f1 = 1.0f / *(float*) (edx + 8);
 					*(float*) (edx + 0x10) = f1 * *(float*) edx * d3_ProjectionDist + d3_ViewportCenterX;
 					*(float*) (edx + 0x14) = f1 * *(float*) (edx + 4) * d3_ProjectionScaleY + d3_ViewportCenterY;
@@ -203,12 +209,6 @@ int d3_RenderFloor(void)
 					f2 = *(float*) edx * *(float*) edx + *(float*) (edx + 4) * *(float*) (edx + 4) +
 						 *(float*) (edx + 8) * *(float*) (edx + 8);
 					*(float*) 0xfc294c = f2;
-				}
-				else {
-					f1 = 1.0f / *(float*) (edx + 8);
-					*(float*) (edx + 0x10) = f1 * *(float*) edx * d3_ProjectionDist + d3_ViewportCenterX;
-					*(float*) (edx + 0x14) = f1 * *(float*) (edx + 4) * d3_ProjectionScaleY + d3_ViewportCenterY;
-					*(float*) (edx + 0x1c) = f1;
 				}
 			}
 			for (k = 0; k < n; k++) {

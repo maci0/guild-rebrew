@@ -163,14 +163,14 @@ void d3sm_Rebuild(int* m, unsigned char* t)
 			if (!(pts[i][0] < org[0])) {
 				org[0] = pts[i][0];
 			}
-			if (!(pts[i][1] < org[1])) {
+			if (!(org[1] > pts[i][1])) {
 				org[1] = pts[i][1];
 			}
 			if (!(pts[i][2] < maxz)) {
 				maxz = pts[i][2];
 			}
 		}
-		if (!(box.mn[1] < mn[1])) {
+		if (!(mn[1] > box.mn[1])) {
 			box.mn[1] = mn[1];
 		}
 		if (!(box.mx[1] > org[1])) {

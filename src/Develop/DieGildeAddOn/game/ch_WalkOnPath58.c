@@ -162,8 +162,8 @@ void ch_WalkOnPath58(char* obj)
 				ch_RemoveQueueEntry(obj);
 				return;
 			}
-			*(unsigned char*) (p + 0x6d) &= 0xef;
 			*(int*) (*(char**) (inst + 0x70) + 0x70) = (*(int*) (*(char**) (inst + 0x70) + 0x70) & 0xfffffffd) | 1;
+			*(unsigned char*) (p + 0x6d) &= 0xef;
 			*(int*) (*(char**) (inst + 0x70) + 0x4c) = *(int*) (obj + 0x124);
 			*(int*) (*(char**) (inst + 0x70) + 0x50) = *(int*) (obj + 0x128);
 			*(int*) (*(char**) (inst + 0x70) + 0x54) = *(int*) (obj + 0x12c);
@@ -426,7 +426,7 @@ void ch_WalkOnPath58(char* obj)
 			if (a < 0.0) {
 				a += 6.2831855f;
 			}
-			if (a > d + *(float*) (o + 0x88)) {
+			if (!(a <= d + *(float*) (o + 0x88))) {
 				a = d + *(float*) (o + 0x88);
 			}
 		}

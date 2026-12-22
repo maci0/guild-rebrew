@@ -273,9 +273,9 @@ int d2_LoadForm(short x, short y, char* name)
 						d2_Controls[element].f40 = dialogOff + 0xfb1020;
 					}
 					j++;
+					typePtr++;
 					coords += 2;
 					imageName += 0x40;
-					typePtr++;
 				} while (j < S16(record + 0xcc));
 			}
 			if (record[0xe50]) {

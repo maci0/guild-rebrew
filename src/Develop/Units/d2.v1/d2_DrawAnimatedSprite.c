@@ -6,6 +6,8 @@ extern int d2_DirtyMinX;
 extern int d2_DirtyMinY;
 extern int tb_TimerTicks;
 
+extern void d2_AddDirtyRect();
+extern void d2_FreeOverlaySprite();
 /* ADDRESS: GOLD 0x00476890 */
 /* ADDRESS: GOLDDE 0x004768a0 */
 int d2_DrawAnimatedSprite(void)
@@ -13,13 +15,13 @@ int d2_DrawAnimatedSprite(void)
 	int* sprite;
 	int* anim;
 	int flags;
-	int frame;
+	float ftmp;
 	int x, y;
 	int cx;
 	int has_frame;
 	float alpha;
 	__int64 tmp;
-	float ftmp;
+	int frame;
 	int ticks;
 
 	ticks = *(volatile int*) 0x6333d8;
@@ -69,31 +71,29 @@ int d2_DrawAnimatedSprite(void)
 		frame = *(int*) ((char*) sprite + 0x4c);
 		frame += *(int*) ((char*) sprite + 0x44);
 		if (frame > d2_DirtyMinX) {
-			((
-				void (*)(int, int, int, int)
-			) 0x468ea0)(d2_DirtyMinX, 0, (short) d2_ViewportWidth - d2_DirtyMinX, (short) d2_ScreenHeight);
+			((void (*)(int, int, int, int))
+				 d2_AddDirtyRect)(d2_DirtyMinX, 0, (short) d2_ViewportWidth - d2_DirtyMinX, (short) d2_ScreenHeight);
 			cx = d2_DirtyMinX;
 		}
 		else {
 			cx = d2_DirtyMinX;
 		}
 		if (*(int*) ((char*) sprite + 0x48) < d2_DirtyMaxY) {
-			((void (*)(int, int, int, int)) 0x468ea0)(
+			((void (*)(int, int, int, int)) d2_AddDirtyRect)(
 				cx,
 				*(int*) ((char*) sprite + 0x48),
 				(short) d2_ViewportWidth - cx,
-				*(int*) 0xfb9064 - *(int*) ((char*) sprite + 0x48)
+				d2_DirtyMaxY - *(int*) ((char*) sprite + 0x48)
 			);
 			cx = d2_DirtyMinX;
 		}
 		frame = *(int*) ((char*) sprite + 0x50);
 		frame += *(int*) ((char*) sprite + 0x48);
 		if (frame > d2_DirtyMinY) {
-			((
-				void (*)(int, int, int, int)
-			) 0x468ea0)(cx, d2_DirtyMinY, (short) d2_ViewportWidth - cx, frame - d2_DirtyMinY);
+			((void (*)(int, int, int, int))
+				 d2_AddDirtyRect)(cx, d2_DirtyMinY, (short) d2_ViewportWidth - cx, frame - d2_DirtyMinY);
 		}
-		((void (*)(int*)) 0x476850)(sprite);
+		((void (*)(int*)) d2_FreeOverlaySprite)(sprite);
 	}
 	else {
 		if ((flags & 1) && alpha == 1.0) {
@@ -103,12 +103,11 @@ int d2_DrawAnimatedSprite(void)
 			*sprite = flags | 4;
 		}
 		if (*(int*) ((char*) sprite + 0x4c) + *(int*) ((char*) sprite + 0x44) > d2_DirtyMinX) {
-			((
-				void (*)(int, int, int, int)
-			) 0x468ea0)(d2_DirtyMinX, 0, (short) d2_ViewportWidth - d2_DirtyMinX, (short) d2_ScreenHeight);
+			((void (*)(int, int, int, int))
+				 d2_AddDirtyRect)(d2_DirtyMinX, 0, (short) d2_ViewportWidth - d2_DirtyMinX, (short) d2_ScreenHeight);
 		}
 		if (*(int*) ((char*) sprite + 0x48) + *(int*) ((char*) sprite + 0x50) > d2_DirtyMinY) {
-			((void (*)(int, int, int, int)) 0x468ea0)(
+			((void (*)(int, int, int, int)) d2_AddDirtyRect)(
 				0,
 				*(int*) 0xfb906c,
 				(short) d2_ViewportWidth,

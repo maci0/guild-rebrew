@@ -234,9 +234,9 @@ void d3snd_UpdateAmbientSources(void)
 			sine = sin(angle);
 			cosine = cos(angle);
 			rotated[0] = (dx * cosine + dz * sine);
-			rotated[2] = (dz * cosine - dx * sine);
-			rotated[1] = dy;
 			pos[0] = rotated[0] + center[0];
+			rotated[1] = dy;
+			rotated[2] = (dz * cosine - dx * sine);
 			pos[1] = rotated[1] + center[1];
 			pos[2] = rotated[2] + center[2];
 		}

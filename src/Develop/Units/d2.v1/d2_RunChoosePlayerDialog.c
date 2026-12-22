@@ -324,8 +324,8 @@ int d2_RunChoosePlayerDialog(int a0, int a1)
 		if (main_RunFrameLoop((int (*)(void)) d2_RunChoosePlayerDialog, a0) != 0) {
 			continue;
 		}
-		d2_ClearRadioGroup(gender_group);
 		d2_ClearRadioGroup(faith_group);
+		d2_ClearRadioGroup(gender_group);
 		d2_ClearRadioGroup(list);
 		d2_DestroyForm(dlg);
 		WritePrivateProfileStringA(s_6a1e4c, s_6a1e54, d2_PlayerFirstName, io_GameIniPath);

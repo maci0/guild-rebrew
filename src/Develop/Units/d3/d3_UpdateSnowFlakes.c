@@ -38,6 +38,7 @@ typedef struct {
 /* ADDRESS: GOLDDE 0x00414ea0 */
 void d3_UpdateSnowFlakes(Ctx_416540* self, float dt)
 {
+	float dt_local = dt;
 	float in[4];
 	float dv0;
 	float dv1 = 0.0f;
@@ -57,7 +58,6 @@ void d3_UpdateSnowFlakes(Ctx_416540* self, float dt)
 	float t2;
 	float u0;
 	float u1;
-	float u2;
 	float b0;
 	float b1;
 	float hw;
@@ -111,7 +111,7 @@ void d3_UpdateSnowFlakes(Ctx_416540* self, float dt)
 		 (*(float*) (d3_ActiveCamera + 0x18c + 4 * 4)) * flt_1_0;
 	u1 = ((*(float*) (d3_ActiveCamera + 0x18c + 1 * 4)) + (*(float*) (d3_ActiveCamera + 0x18c + 9 * 4))) * 0.0f -
 		 (*(float*) (d3_ActiveCamera + 0x18c + 5 * 4)) * flt_1_0;
-	u2 = ((*(float*) (d3_ActiveCamera + 0x18c + 2 * 4)) + (*(float*) (d3_ActiveCamera + 0x18c + 10 * 4))) * 0.0f -
+	sv = ((*(float*) (d3_ActiveCamera + 0x18c + 2 * 4)) + (*(float*) (d3_ActiveCamera + 0x18c + 10 * 4))) * 0.0f -
 		 (*(float*) (d3_ActiveCamera + 0x18c + 6 * 4)) * flt_1_0;
 	hw = (float) iw;
 	hh = (float) ih;
@@ -121,7 +121,7 @@ void d3_UpdateSnowFlakes(Ctx_416540* self, float dt)
 	i = 0;
 	r = self->list;
 	while (i < self->count) {
-		x0 = (u0 * r[5] + t0 * r[4]) * dt + r[0] + transformX + b0;
+		x0 = (u0 * r[5] + t0 * r[4]) * dt_local + r[0] + transformX + b0;
 		r[0] = x0;
 		if (x0 < (-1.0)) {
 			do {
@@ -133,7 +133,7 @@ void d3_UpdateSnowFlakes(Ctx_416540* self, float dt)
 				r[0] -= 2.0;
 			} while (r[0] >= 1.0);
 		}
-		r[1] = (u1 * r[5] + t1 * r[4]) * dt + r[1] + transformY + b1;
+		r[1] = (u1 * r[5] + t1 * r[4]) * dt_local + r[1] + transformY + b1;
 		if (r[1] < (-1.0)) {
 			do {
 				r[1] += 2.0;
@@ -144,7 +144,7 @@ void d3_UpdateSnowFlakes(Ctx_416540* self, float dt)
 				r[1] -= 2.0;
 			} while (r[1] >= 1.0);
 		}
-		r[2] = (u2 * r[5] + t2 * r[4]) * dt + (transformZ + transformZ) + r[2];
+		r[2] = (sv * r[5] + t2 * r[4]) * dt_local + (transformZ + transformZ) + r[2];
 		if (r[2] < (-1.0f)) {
 			do {
 				r[2] += 2.0f;

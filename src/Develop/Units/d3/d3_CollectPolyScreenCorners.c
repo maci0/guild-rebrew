@@ -160,6 +160,7 @@ char d3_VisitSceneObjectsUntilStopped(
 	void* context
 );
 
+extern char* d3_ActiveScene;
 /* Inferred: recover a texture's coordinates at a screen point from its four corners. */
 /* ADDRESS: GOLD 0x00448e60 */
 /* ADDRESS: GOLDDE 0x00448e60 */
@@ -222,7 +223,7 @@ char d3_PickTextureCoordinates(float screenX, float screenY, char* node, int tex
 	corners.found = 0;
 
 	d3_VisitSceneObjectsUntilStopped(
-		*(char**) 0x5fb5b0,
+		d3_ActiveScene,
 		node,
 		0x40,
 		(char (*)(char*, void*)) d3_CollectPolyScreenCorners,
@@ -272,7 +273,7 @@ char d3_PickTextureCoordinates(float screenX, float screenY, char* node, int tex
 			maxSum = sum;
 			high = i;
 		}
-		if (sum < minSum) {
+		if (!(sum >= minSum)) {
 			minSum = sum;
 			low = i;
 		}

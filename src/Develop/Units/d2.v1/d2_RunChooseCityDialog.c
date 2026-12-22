@@ -120,6 +120,7 @@ extern char str_wimpel_STADTTURM[];
 #define CITY_INFO_KEY_FORMAT ((int) str_STADTAUSWAHL_s_BESCHR_0)
 #define CITY_ANIMATION_SLOT ((int) str_wimpel_STADTTURM)
 #endif
+extern void d3_UpdateObjectLighting();
 /* ADDRESS: GOLDTL 0x0053ed60 */
 /* ADDRESS: GOLDDETL 0x00525880 */
 /* ADDRESS: GOLDDE 0x00537230 */
@@ -225,7 +226,7 @@ int d2_RunChooseCityDialog(int unused, int network)
 #if defined(REBREW_GOLD)
 		obj[0x211] |= 4;
 		obj[0x212] = (obj[0x212] & 0xf7) | 4;
-		((void (*)(char*)) 0x453270)(obj);
+		((void (*)(char*)) d3_UpdateObjectLighting)(obj);
 #else
 		obj[0x215] = obj[0x215] | 1;
 		one = 1;

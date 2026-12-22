@@ -81,8 +81,8 @@ void gm_SimulatePoliticians(struct job* job)
 	unsigned int bit_hi;
 
 	state.record = 0;
-	value = 0;
 	entity = gm_LookupEntityRecordById(job->house);
+	value = 0;
 	if (entity == 0) {
 		job->house = -1;
 		job->item = -1;

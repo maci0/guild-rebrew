@@ -112,7 +112,6 @@ int d2_FireKanone(Emitter* emitter, char* building)
 	int o1;
 	int o2;
 	int h;
-	int h2;
 	int h3;
 	int sel;
 	int dx;
@@ -121,11 +120,11 @@ int d2_FireKanone(Emitter* emitter, char* building)
 	int ey;
 	int ez;
 
-	dx = 0;
+	ez = 0;
 	dy = 0;
 	ex = 0;
 	ey = 0;
-	ez = 0;
+	dx = 0;
 	slot0 = 0;
 	slot1 = 0;
 	slot0 = d2_GetControlValue(emitter->slot0);
@@ -179,8 +178,8 @@ int d2_FireKanone(Emitter* emitter, char* building)
 		);
 		ey = 50;
 		dx = 0;
-		dy = 0;
 		sel = 1;
+		dy = 0;
 	}
 	else if (emitter->mode == 1) {
 		px = dir1.x * 40.0f + emitter->pos.x;
@@ -262,11 +261,11 @@ int d2_FireKanone(Emitter* emitter, char* building)
 			o2
 		);
 		sel = 3;
-		dx = -5;
+		ez = 40;
 		dy = -3;
 		ex = 5;
 		ey = 40;
-		ez = 40;
+		dx = -5;
 	}
 	else {
 		return 0;
@@ -284,18 +283,18 @@ int d2_FireKanone(Emitter* emitter, char* building)
 	}
 	if (sel == 3) {
 		h = evt_LoadGfxScript("LOCATIONS\\DOMIZIL\\KANONE1.esc");
-		h2 = evt_LoadGfxScript("LOCATIONS\\DOMIZIL\\KANONE1.esc");
+		slot1 = evt_LoadGfxScript("LOCATIONS\\DOMIZIL\\KANONE1.esc");
 		h3 = evt_LoadGfxScript("LOCATIONS\\DOMIZIL\\KANONE1.esc");
 		evt_CallScriptFunction(h, 4, 5, dy, 40, emitter->frame2);
-		evt_CallScriptFunction(h2, 4, dx, dy, ey, emitter->frame2);
+		evt_CallScriptFunction(slot1, 4, dx, dy, ey, emitter->frame2);
 		evt_CallScriptFunction(h3, 4, 0, ex, ez, emitter->frame2);
 		return sb_PlayPrioritizedVoice(0, "Explosion", 1, 1, 0x3f, 0x7f, 0);
 	}
 	if (sel == 2) {
 		h = evt_LoadGfxScript("LOCATIONS\\DOMIZIL\\KANONE1.esc");
-		h2 = evt_LoadGfxScript("LOCATIONS\\DOMIZIL\\KANONE1.esc");
+		slot1 = evt_LoadGfxScript("LOCATIONS\\DOMIZIL\\KANONE1.esc");
 		evt_CallScriptFunction(h, 4, 5, dy, ey, emitter->frame1);
-		evt_CallScriptFunction(h2, 4, dx, dy, ey, emitter->frame1);
+		evt_CallScriptFunction(slot1, 4, dx, dy, ey, emitter->frame1);
 		return sb_PlayPrioritizedVoice(0, "Explosion", 2, 1, 0x3f, 0x7f, 0);
 	}
 	h = evt_LoadGfxScript("LOCATIONS\\DOMIZIL\\KANONE1.esc");

@@ -156,7 +156,7 @@ int ai_StartBeatUp(int unused0, char* e, int busy, AI_BEATUP_MSG* out1, AI_BEATU
 	if ((gm_CheckPrivilege(0x1b, e, buf) & 2) != 0) {
 		vb /= 2;
 	}
-	if ((float) va * flt_0_22 < (float) vb) {
+	if ((float) vb > (float) va * flt_0_22) {
 		goto fail;
 	}
 	kind = e[2];
@@ -186,10 +186,10 @@ int ai_StartBeatUp(int unused0, char* e, int busy, AI_BEATUP_MSG* out1, AI_BEATU
 			msg0.type = 2;
 			msg0.a = 0x14;
 			msg0.b = 1;
-			msg0.value = 0.22f;
+			msg0.value = flt_0_22;
 			msg1.type = 4;
-			msg1.b = 1;
 			msg1.a = *(int*) (*(char**) (e + 0x170) + 1);
+			msg1.b = 1;
 		}
 		else {
 			goto main_lbl;

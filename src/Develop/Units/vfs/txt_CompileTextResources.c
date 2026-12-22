@@ -479,8 +479,8 @@ int txt_CompileTextResources(char* definitionPath, char* writeHeader)
 							}
 							strncat(&txt_TextBuffer[txt_EntryCount * 0x1000], msg, strlen(msg));
 							txt_TextBufferSize += (int) strlen(msg);
-							scan_index += k + 1;
 							column_or_offset += k + 1;
+							scan_index += k + 1;
 						} while (line[scan_index] == ',');
 					}
 					scan_index--;

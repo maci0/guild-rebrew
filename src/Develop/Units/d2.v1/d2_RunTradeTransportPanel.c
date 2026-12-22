@@ -1323,11 +1323,11 @@ l_5bc453:
 			if (f.v40 == 0) {
 				*&f.v84 = 0.0f;
 			}
-			else if (f.is_building_kind_10 == 0) {
-				*&f.v84 = gm_GetSeasonPrice(slot, f.trade_town_index) * *(float*) (f.trade_building + 0x49);
+			else if (f.is_building_kind_10 != 0) {
+				*&f.v84 = gm_GetSeasonPrice(slot, f.trade_town_index) * 0.9;
 			}
 			else {
-				*&f.v84 = gm_GetSeasonPrice(slot, f.trade_town_index) * 0.9;
+				*&f.v84 = gm_GetSeasonPrice(slot, f.trade_town_index) * *(float*) (f.trade_building + 0x49);
 			}
 			idx = 1;
 			if (f.item_filter_object != 0 && gm_QueryEntities(*(int*) (f.item_filter_object + 0x14), 1, 0, slot) == 0) {

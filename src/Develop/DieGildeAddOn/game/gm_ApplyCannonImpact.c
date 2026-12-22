@@ -137,8 +137,6 @@ void gm_ApplyCannonImpact(int applyDamage, int impactId, int projectilePtr, int*
 	float s2;
 	float scale;
 	float tmp;
-	float f1;
-	float f2;
 	float f3;
 	int count;
 	int off;
@@ -259,13 +257,13 @@ void gm_ApplyCannonImpact(int applyDamage, int impactId, int projectilePtr, int*
 	}
 	rr = *(float*) (in + 0x58);
 	rr *= flt_0_1;
-	f1 = *(float*) (in + 0x4c);
+	bestdist = *(float*) (in + 0x4c);
 	col.b = 0xc0;
 	col.g = 0xc0;
 	col.r = 0xc0;
 	col.a = 0x7f;
-	xhi = f1 * *(float*) (in + 0x40);
-	zhi = f1 * *(float*) (in + 0x48);
+	xhi = bestdist * *(float*) (in + 0x40);
+	zhi = bestdist * *(float*) (in + 0x48);
 	yhi = 0.0f;
 	cp.y = cp.y + flt_10_0;
 	d3_CreateSmokeEmitter(
@@ -285,22 +283,22 @@ void gm_ApplyCannonImpact(int applyDamage, int impactId, int projectilePtr, int*
 	);
 	d3_SpawnRockDebrisEffect(0, &cp.x, 100, 5.0f, 2.5f, 1.0f, 3.0f, -3.0f, 4.0f, 7.0f, 8.0f, *(int*) &col);
 	if (count != 0) {
-		f1 = rr;
-		f1 *= flt_0_03;
-		f2 = rr;
-		f2 *= *(float*) CANNON_FLT_662D34;
+		bestdist = rr;
+		bestdist *= flt_0_03;
+		ylo = rr;
+		ylo *= *(float*) CANNON_FLT_662D34;
 		f3 = rr;
 		f3 *= flt_0_2;
 	}
 	else {
-		f1 = rr;
-		f1 *= 0.01f;
-		f2 = rr;
-		f2 *= *(float*) CANNON_FLT_66414C;
+		bestdist = rr;
+		bestdist *= 0.01f;
+		ylo = rr;
+		ylo *= *(float*) CANNON_FLT_66414C;
 		f3 = rr;
 		f3 *= flt_0_1;
 	}
-	d3_CreateExplosionEmitter(0, &cp.x, 0x96, f3, f2, f1, 80.0f, 200);
+	d3_CreateExplosionEmitter(0, &cp.x, 0x96, f3, ylo, bestdist, 80.0f, 200);
 	p = (char*) sb_PrepareVoice(0, CANNON_SND_NAME);
 	if (p != 0) {
 		d3snd_PlayObjectSound((int) p, *(int*) (best + 0x61), 0x6b, 12200.0f);

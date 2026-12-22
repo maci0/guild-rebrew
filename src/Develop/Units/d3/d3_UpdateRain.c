@@ -97,9 +97,9 @@ void d3_UpdateRain(Rain415710* self, float dt)
 	d0 = self->px - *(float*) (cam + 0x4c);
 	d1 = self->py - *(float*) (cam + 0x50);
 	d2 = self->pz - *(float*) (cam + 0x54);
+	self->px = *(float*) (cam + 0x4c);
 	transform[0] = d2 * m[8] + d1 * m[4] + d0 * m[0];
 	transform[1] = d2 * m[9] + d1 * m[5] + d0 * m[1];
-	self->px = *(float*) (cam + 0x4c);
 	transform[2] = d2 * m[10] + d1 * m[6] + d0 * m[2];
 	transform[0] *= 0.0025f;
 	transform[1] *= 0.0025f;

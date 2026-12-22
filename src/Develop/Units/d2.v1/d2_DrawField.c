@@ -98,6 +98,7 @@ extern double dbl_1_0_alt;
 extern double dbl_1e_6;
 #endif
 
+extern void shp_ShowShapeFromBankMode2();
 /* ADDRESS: GOLDTL 0x00466550 */
 /* ADDRESS: GOLDDETL 0x0045a0d0 */
 /* ADDRESS: GOLD 0x004694b0 */
@@ -205,12 +206,11 @@ void d2_DrawField(int idx, int surf)
 		}
 		else {
 			font = d2_GetResourceData(f->def);
-			e->img_w = *(unsigned short*) (font + 6);
 			e->img_h = *(unsigned short*) (font + 8);
+			e->img_w = *(unsigned short*) (font + 6);
 			if (e->dimmed != 0 && e->progress == flt_0_0) {
-				((
-					void (*)(int, int, int, char*, int)
-				) 0x47c960)(f->x, f->y, d2_ScreenSurface, font, *(unsigned char*) 0x6ed98c);
+				((void (*)(int, int, int, char*, int))
+					 shp_ShowShapeFromBankMode2)(f->x, f->y, d2_ScreenSurface, font, *(unsigned char*) 0x6ed98c);
 			}
 			else {
 				d2_DrawShapeFrame(f->x, f->y, surf, font, *(unsigned char*) 0x6ed98c);
@@ -221,9 +221,8 @@ void d2_DrawField(int idx, int surf)
 					y = d2_ClipBottom;
 				}
 				d2_SetClipRect(d2_ClipLeft, d2_ClipTop, d2_ClipRight, y);
-				((
-					void (*)(int, int, int, char*, int)
-				) 0x47c960)(f->x, f->y, d2_ScreenSurface, font, *(unsigned char*) 0x6ed98c);
+				((void (*)(int, int, int, char*, int))
+					 shp_ShowShapeFromBankMode2)(f->x, f->y, d2_ScreenSurface, font, *(unsigned char*) 0x6ed98c);
 				d2_SetClipRect(d2_ClipLeft, d2_ClipTop, d2_ClipRight, d2_ClipBottom);
 				if (d2_CurrentElementId != e->id) {
 					width =

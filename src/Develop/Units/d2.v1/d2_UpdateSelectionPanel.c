@@ -385,8 +385,8 @@ void d2_UpdateSelectionPanel(void)
 		*(int*) p = d2_AddWindowImage(i, 0x28, *(unsigned short*) s + 0xdf, d2_CurrentWindowId, -2);
 		sprintf(buf, "%i", gm_GetMsgField((int) e, (int) s));
 		n = d2_ShowTxt(i - 2, 0x1c, buf, d2_CurrentWindowId);
-		((D2_CONTROL_TL*) (SELECTION_CONTROLS))[n].SELECTION_VALUE_A = 1;
 		((D2_CONTROL_TL*) (SELECTION_CONTROLS))[n].SELECTION_VALUE_B = 1;
+		((D2_CONTROL_TL*) (SELECTION_CONTROLS))[n].SELECTION_VALUE_A = 1;
 		((D2_CONTROL_TL*) (SELECTION_CONTROLS))[n].width = 0x20;
 		s = gm_NextEntityQueryMatch();
 		i += 0x20;

@@ -475,14 +475,14 @@ void d2_DrawValueGauge(int slotIndex, int surfaceArg)
 		px = ((short*) elem)[8];
 		w = ((short*) elem)[10];
 		py = ((short*) elem)[9] - 0xd;
-		if ((char) flags >= 0) {
-			textFlag = 8;
-		}
-		else {
+		if ((char) flags < 0) {
 			w = d2_CalcTextWidth((char*) &elem[0x27], d2_DefaultFontId);
 			py = ((short*) elem)[9];
 			px = ((short*) elem)[8] - w - 0x18;
 			textFlag = 0x10;
+		}
+		else {
+			textFlag = 8;
 		}
 		d2_RenderWrappedText(px, py, w, 0x20, surface, (char*) &elem[0x27], textFlag);
 		d2_AddDirtyRect(px, py, d2_LastTextWidth, d2_LastTextHeight);

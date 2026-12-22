@@ -198,7 +198,7 @@ void d3_RenderFloorCellWater(char* o, D3_FLOOR_CELL* cell)
 						((D3_FLOOR_MATERIAL*) patch_record)->wave_output[(span_column & 3) + patch_row_index * 4][2];
 					f = h2 +
 						((D3_FLOOR_MATERIAL*) patch_record)->wave_output[(span_column & 3) + patch_row_index * 4][3];
-					if (f < 0.0f) {
+					if (0.0f > f) {
 						f = 0.0f;
 					}
 					else if (flt_255_0 < f) {
@@ -241,8 +241,8 @@ void d3_RenderFloorCellWater(char* o, D3_FLOOR_CELL* cell)
 							blue = 0xff;
 						}
 					}
-					*(unsigned int*) (o + 0xc) = ((col << 8 | (red & 0xff)) << 8 | (green & 0xff)) << 8 | (blue & 0xff);
 					*(float*) (o + 0x10) = (float) span_column + ((D3_FLOOR_MATERIAL*) patch_record)->u_scroll;
+					*(unsigned int*) (o + 0xc) = ((col << 8 | (red & 0xff)) << 8 | (green & 0xff)) << 8 | (blue & 0xff);
 					*(float*) (o + 0x14) = (float) span_end_field[-2] + ((D3_FLOOR_MATERIAL*) patch_record)->v_scroll;
 					vertex_position[0] = vertex_position[0] + *(float*) (floor + 0x60);
 					o += 0x18;

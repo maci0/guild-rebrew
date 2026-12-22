@@ -574,8 +574,8 @@ BGF_OBJ* d3_LoadAGF(char* name, char* objectName, char* nametab, int namestep, i
 		}
 		for (k = 0; k < obj->anzahl_polys; k++) {
 			if (list[k] == 0 && obj->polys[k].material == i) {
-				obj->polys[k].texture_bank_index = idx;
 				list[k] = 1;
+				obj->polys[k].texture_bank_index = idx;
 			}
 		}
 	}

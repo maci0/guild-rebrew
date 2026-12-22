@@ -426,8 +426,8 @@ void PrepareFloorWater(char* floor)
 						d3_AddRefTexture((void*) mask_or_region_value, 1);
 					}
 				}
-				*(float*) (grid_or_region_cursor + 0x10) = 63.0f;
 				*(float*) (grid_or_region_cursor + 0x14) = 0.023000000044703484f;
+				*(float*) (grid_or_region_cursor + 0x10) = 63.0f;
 				*(float*) (grid_or_region_cursor + 0x18) = 0.019999999552965164f;
 				*(float*) (grid_or_region_cursor + 0x1c) = 0.027000000700354576f;
 				*(float*) (grid_or_region_cursor + 0x20) = 0.029999999329447746f;

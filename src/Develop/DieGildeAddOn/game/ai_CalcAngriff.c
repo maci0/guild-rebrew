@@ -206,8 +206,8 @@ int ai_CalcAngriff(ENTITY_SLOT* attackerRec, int a2)
 				msg[4] = 0x40;
 				*(int*) (msg + 8) =
 					*(int*) (gm_EntityIdField + *(unsigned short*) (attackerRec->home_building.p + 0x27) * 0x21c);
-				*(int*) (msg + 0xc) = *(int*) (attackerRec->home_building.p + 1);
 				*(int*) (msg + 0x28) = *(int*) &gm_GameTime;
+				*(int*) (msg + 0xc) = *(int*) (attackerRec->home_building.p + 1);
 				*(int*) (msg + 0x2c) = gm_GameTime.b;
 				*(int*) (msg + 0x30) = gm_GameTime.c;
 				*(short*) (msg + 0x34) = gm_GameTime.d;

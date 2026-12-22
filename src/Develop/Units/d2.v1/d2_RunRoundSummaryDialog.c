@@ -137,8 +137,8 @@ void d2_RunRoundSummaryDialog(void)
 	b200 = 0;
 	runningTotal = 0;
 	f1e8 = 0;
-	g1f4 = 0;
 	e1ec = 0;
+	g1f4 = 0;
 	*(int*) (char*) &d2_InsideBuildingActive = 0;
 	if (cut_PendingCutscenesReady != 0) {
 		win = (unsigned char*) d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, SUMMARY_BLACK, 0x1e, 1);

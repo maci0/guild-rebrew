@@ -437,8 +437,8 @@ char d3d_CreateRenderDevice(unsigned int bits, unsigned int fourCC, unsigned int
 		ptr = desc;
 		depthBits_local = 124;
 		memset(ptr, 0, depthBits_local);
-		desc[0] = 124;
 		desc[1] = 0x1007;
+		desc[0] = 124;
 		desc[2] = d3_ScreenHeight;
 		desc[3] = d3_ScreenWidth;
 		desc[26] = *(unsigned int*) 0xfe7608 | 0x20000;
@@ -1043,6 +1043,7 @@ void d3d_LoadTextureResources(
 	unsigned int height
 )
 {
+	unsigned int mipmap_limit_or_level_local = mipmap_limit_or_level;
 	int* source_width_or_mip_count;
 	int* source_height_or_temporary_surface;
 	unsigned char palette_red;
@@ -1078,7 +1079,7 @@ void d3d_LoadTextureResources(
 	key[1] = 0;
 	source_surface = NULL;
 	if (!(*(unsigned char*) 0x633434)) {
-		mipmap_limit_or_level &= 0xffffff00;
+		mipmap_limit_or_level_local &= 0xffffff00;
 	}
 	surface_slot_or_extent = (int*) *surface_output_or_tag_delta;
 	if (surface_slot_or_extent) {
@@ -1101,14 +1102,14 @@ void d3d_LoadTextureResources(
 	mainDesc[1] = 0x1007;
 	surface_format_or_extent =
 		(int*) ((unsigned int) source_width_or_mip_count >> ((*(unsigned char*) 0x63342c) & 0x1f));
-	if (surface_format_or_extent <= (*(unsigned int*) 0xfe7998)) {
+	if (surface_format_or_extent > (*(unsigned int*) 0xfe7998)) {
+		mainDesc[3] = (*(unsigned int*) 0xfe7998);
+	}
+	else {
 		mainDesc[3] = (*(unsigned int*) 0xfe7990);
 		if ((*(unsigned int*) 0xfe7990) <= surface_format_or_extent) {
 			mainDesc[3] = (int) surface_format_or_extent;
 		}
-	}
-	else {
-		mainDesc[3] = (*(unsigned int*) 0xfe7998);
 	}
 	surface_format_or_extent =
 		(int*) ((unsigned int) source_height_or_temporary_surface >> ((*(unsigned char*) 0x63342c) & 0x1f));
@@ -1210,8 +1211,8 @@ void d3d_LoadTextureResources(
 	}
 	vfs_LoadBmpBuffer(bitmap_path, (char*) sourceDesc[9], (char*) rgb, bitmap_mode_or_error_line);
 	if ((source_width_or_mip_count != mainDesc[2]) || (source_height_or_temporary_surface != mainDesc[2])) {
-		resizeDesc[2] = mainDesc[2];
 		resizeDesc[3] = mainDesc[3];
+		resizeDesc[2] = mainDesc[2];
 		resizeDesc[26] = 0x840;
 		d3d_LastResult = (**(int(__stdcall**)(int*, void*, void*, unsigned int))(*(*(int**) 0x631204) + 0x18))(
 			(*(int**) 0x631204),
@@ -1262,18 +1263,8 @@ void d3d_LoadTextureResources(
 	if (mainDesc[2] <= mainDesc[3]) {
 		surface_slot_or_extent = (int*) mainDesc[3];
 	}
-	if ((*(unsigned int*) 0x5f942c) <=
-		(int*) ((unsigned int) surface_slot_or_extent >> ((unsigned char) mipmap_limit_or_level & 0x1f))) {
-		mipmap_level_count = (mipmap_limit_or_level & 0xff) + 1;
-	apply_mipmap_level_count:
-		source_width_or_mip_count = (int*) mipmap_level_count;
-		if (2 <= mipmap_level_count) {
-			mainDesc[26] |= 0x400008;
-			mainDesc[1] |= 0x20000;
-			mainDesc[6] = mipmap_level_count;
-		}
-	}
-	else {
+	if ((*(unsigned int*) 0x5f942c) >
+		(int*) ((unsigned int) surface_slot_or_extent >> ((unsigned char) mipmap_limit_or_level_local & 0x1f))) {
 		surface_slot_or_extent = (int*) mainDesc[2];
 		if (mainDesc[2] <= mainDesc[3]) {
 			surface_slot_or_extent = (int*) mainDesc[3];
@@ -1288,6 +1279,16 @@ void d3d_LoadTextureResources(
 			goto apply_mipmap_level_count;
 		}
 		mipmap_level_count = 0;
+	}
+	else {
+		mipmap_level_count = (mipmap_limit_or_level_local & 0xff) + 1;
+	apply_mipmap_level_count:
+		source_width_or_mip_count = (int*) mipmap_level_count;
+		if (2 <= mipmap_level_count) {
+			mainDesc[26] |= 0x400008;
+			mainDesc[1] |= 0x20000;
+			mainDesc[6] = mipmap_level_count;
+		}
 	}
 	mainDesc[27] = 0x10;
 	d3d_LastResult = (**(int(__stdcall**)(int*, void*, int*, unsigned int))(*(*(int**) 0x631204) + 0x18))(
@@ -1475,7 +1476,7 @@ build_attached_mipmaps:
 								  !d3d_LastResult)) {
 			(**(void(__stdcall**)(int*))(*destination_mip_surface + 8))(destination_mip_surface);
 		}
-		mipmap_limit_or_level = 1;
+		mipmap_limit_or_level_local = 1;
 		if (2 <= mipmap_level_count) {
 			surface_output_or_tag_delta = (int*) ((int) mipmap_surface_tag - (int) bitmap_path);
 			pixel_format_or_resize_desc = resizeDesc;
@@ -1483,16 +1484,16 @@ build_attached_mipmaps:
 			texture_output_or_desc_size = (int*) 0x7c;
 			surface_format_or_extent = surface_output_or_tag_delta;
 			while (1) {
-				_itoa(mipmap_limit_or_level, mipmap_level_text, 10);
+				_itoa(mipmap_limit_or_level_local, mipmap_level_text, 10);
 				strcpy((char*) mipmap_surface_tag, bitmap_path);
 				*(unsigned short*) ((char*) mipmap_surface_tag + strlen((char*) mipmap_surface_tag)) =
 					*(unsigned short*) 0x5fa650;
 				strcat((char*) mipmap_surface_tag, mipmap_level_text);
 				dd_SetSurfaceStringTag(destination_mip_surface, (char*) mipmap_surface_tag, 0);
-				mipmap_level = mipmap_limit_or_level;
+				mipmap_level = mipmap_limit_or_level_local;
 				memcpy(nextDesc, resizeDesc, sizeof(nextDesc));
-				nextDesc[3] = (unsigned int) sourceDesc[3] >> ((unsigned char) mipmap_limit_or_level & 0x1f);
-				nextDesc[2] = (unsigned int) sourceDesc[2] >> ((unsigned char) mipmap_limit_or_level & 0x1f);
+				nextDesc[3] = (unsigned int) sourceDesc[3] >> ((unsigned char) mipmap_limit_or_level_local & 0x1f);
+				nextDesc[2] = (unsigned int) sourceDesc[2] >> ((unsigned char) mipmap_limit_or_level_local & 0x1f);
 				nextDesc[26] = 0x840;
 				d3d_LastResult = (**(int(__stdcall**)(int*, void*, void*, unsigned int))(*(*(int**) 0x631204) + 0x18))(
 					(*(int**) 0x631204),
@@ -1686,8 +1687,8 @@ build_attached_mipmaps:
 						(**(void(__stdcall**)(int*))(*destination_mip_surface + 8))(destination_mip_surface);
 					}
 				}
-				mipmap_limit_or_level = mipmap_level + 1;
-				if ((int) source_width_or_mip_count <= (int) mipmap_limit_or_level) {
+				mipmap_limit_or_level_local = mipmap_level + 1;
+				if ((int) source_width_or_mip_count <= (int) mipmap_limit_or_level_local) {
 					break;
 				}
 				surface_format_or_extent = surface_output_or_tag_delta;

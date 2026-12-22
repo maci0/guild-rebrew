@@ -48,7 +48,7 @@ int* d3_CreateTexture(
 )
 {
 #if defined(REBREW_GOLDDETL)
-#define CREATE_TEXTURE_COUNT (*(int*) 0xfe5a04)
+#define CREATE_TEXTURE_COUNT (d3_TextureCount)
 #else
 #define CREATE_TEXTURE_COUNT d3_TextureCount
 #endif

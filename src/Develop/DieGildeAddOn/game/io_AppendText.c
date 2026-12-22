@@ -50,6 +50,7 @@ long atoi(char*);
 #define IO_APPEND_ENTITY_BASE IO_APPEND_ADDRESS(0x8680b4, 0x810154)
 #endif
 
+extern char txt_TextEntries[];
 /* ADDRESS: GOLDTL 0x00519190 */
 /* ADDRESS: GOLDDE 0x00515960 */
 int io_AppendText(char* format_selector, ...)
@@ -107,7 +108,7 @@ int io_AppendText(char* format_selector, ...)
 	arg_cursor = (int) &format_selector + 4;
 	memset(S.text, 0, 0x17d0);
 	if ((unsigned) format_selector < 0x4800) {
-		substitution_source = *(int*) ((unsigned) format_selector * 4 + IO_APPEND_ADDRESS(0x14a5320, 0x144a280));
+		substitution_source = *(int*) ((unsigned) format_selector * 4 + IO_APPEND_ADDRESS(0x14a5320, txt_TextEntries));
 		if (substitution_source == 0) {
 			return -1;
 		}
@@ -168,13 +169,13 @@ int io_AppendText(char* format_selector, ...)
 		/* shared va_arg formatter (native 0x5193a3), reached by S/s/b/B */
 		fmt:
 			arg_len_or_result = *(int*) arg_cursor;
-			arg_cursor += 4;
 			text_index++;
+			arg_cursor += 4;
 			if (arg_len_or_result > 0x4800) {
 				substitution_source = arg_len_or_result;
 			}
 			else {
-				substitution_source = *(int*) (arg_len_or_result * 4 + IO_APPEND_ADDRESS(0x14a5320, 0x144a280));
+				substitution_source = *(int*) (arg_len_or_result * 4 + IO_APPEND_ADDRESS(0x14a5320, txt_TextEntries));
 				inflection_table_index = *(int*) (arg_len_or_result * 4 + IO_APPEND_ADDRESS(0x11bb000, 0x115ff20));
 			}
 			format_or_render = (digit != -1) + 2;
@@ -190,7 +191,7 @@ int io_AppendText(char* format_selector, ...)
 				}
 			}
 			else if (substitution_source == 0) {
-				substitution_source = *(int*) (arg_len_or_result * 4 + IO_APPEND_ADDRESS(0x14a5320, 0x144a280));
+				substitution_source = *(int*) (arg_len_or_result * 4 + IO_APPEND_ADDRESS(0x14a5320, txt_TextEntries));
 			}
 			if (inflection_mode == 0) {
 				if (strlen((char*) substitution_source) + text_index > 0x17cb) {
@@ -230,22 +231,22 @@ int io_AppendText(char* format_selector, ...)
 						digit,
 						format_or_render
 					);
-					if (text_pos_or_form >= 0) {
+					if (text_pos_or_form < 0) {
+						text_pos_or_form = text_index - format_or_render;
+						sprintf(
+							S.work,
+							(char*) IO_APPEND_ADDRESS(0x68b3f8, 0x635a48),
+							(char*) arg_len_or_result,
+							(char*) substitution_source
+						);
+					}
+					else {
 						text_pos_or_form = io_CopyTrailingDigits(S.text, text_pos_or_form, arg_bufs[6]);
 						sprintf(
 							S.work,
 							(char*) IO_APPEND_ADDRESS(0x6a22d8, 0x64c824),
 							(char*) arg_len_or_result,
 							arg_bufs[6],
-							(char*) substitution_source
-						);
-					}
-					else {
-						text_pos_or_form = text_index - format_or_render;
-						sprintf(
-							S.work,
-							(char*) IO_APPEND_ADDRESS(0x68b3f8, 0x635a48),
-							(char*) arg_len_or_result,
 							(char*) substitution_source
 						);
 					}
@@ -735,7 +736,7 @@ int io_AppendText(char* format_selector, ...)
 				continue;
 			}
 			arg_len_or_result = (gm_RandomMod(window_offset) & 0xffff) + format_or_render;
-			substitution_source = *(int*) (arg_len_or_result * 4 + IO_APPEND_ADDRESS(0x14a5320, 0x144a280));
+			substitution_source = *(int*) (arg_len_or_result * 4 + IO_APPEND_ADDRESS(0x14a5320, txt_TextEntries));
 			if (substitution_source == 0) {
 				continue;
 			}
@@ -768,14 +769,14 @@ int io_AppendText(char* format_selector, ...)
 			}
 			else {
 				inflection_table_index = *(int*) (format_or_render * 4 + IO_APPEND_ADDRESS(0x11bb000, 0x115ff20));
-				arg_len_or_result = *(int*) (format_or_render * 4 + IO_APPEND_ADDRESS(0x14a5320, 0x144a280));
+				arg_len_or_result = *(int*) (format_or_render * 4 + IO_APPEND_ADDRESS(0x14a5320, txt_TextEntries));
 			}
 			if (digit != -1) {
 				arg_len_or_result = io_SelectDelimitedString((char*) arg_len_or_result, digit, 4);
 				text_index--;
 			}
 			if (arg_len_or_result == 0) {
-				arg_len_or_result = *(int*) (format_or_render * 4 + IO_APPEND_ADDRESS(0x14a5320, 0x144a280));
+				arg_len_or_result = *(int*) (format_or_render * 4 + IO_APPEND_ADDRESS(0x14a5320, txt_TextEntries));
 			}
 			directive_pos = substitution_source + 5;
 			if (*(char*) directive_pos != 0) {

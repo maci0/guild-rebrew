@@ -322,9 +322,9 @@ void cut_RunOfficeSessions(char* event)
 						pd[3] = id_oder_fenster;
 						pd[0] = 0;
 						pd[1] = 1;
+						auswahl_zahl += 1;
 						*(int*) ((char*) pd + 0x98) = 1;
 						paket_zeiger = (int) (pd + 0x35c / 4);
-						auswahl_zahl += 1;
 					}
 				}
 			}
