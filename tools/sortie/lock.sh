@@ -9,5 +9,4 @@ profile=$(sortie -o json lock ./tools/sortie/worker.sh | python3 -I -c 'import j
 sed -i -E \
   -e "s#^( *profile_lock:).*#\1 $profile#" \
   -e "s#^( *\./tools/sortie/provision\.sh:).*#\1 $(digest tools/sortie/provision.sh)#" \
-  -e "s#^( *\./\.scratch/sortie-sweep/fixed\.sums:).*#\1 $(digest .scratch/sortie-sweep/fixed.sums)#" \
-  -e "s#^( *\./\.scratch/sortie-gate/fixed\.sums:).*#\1 $(digest .scratch/sortie-gate/fixed.sums)#" "$file"
+  -e "s#^( *\./\.scratch/sortie/fixed\.sums:).*#\1 $(digest .scratch/sortie/fixed.sums)#" "$file"

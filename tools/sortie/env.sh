@@ -1,3 +1,4 @@
+# shellcheck shell=bash
 # Environment for every build, sweep and gate command on a guild-rebrew worker.
 # Values match .githooks/pre-push so VM and host builds agree.
 export LC_ALL=C TZ=UTC PYTHONHASHSEED=0 SOURCE_DATE_EPOCH=0

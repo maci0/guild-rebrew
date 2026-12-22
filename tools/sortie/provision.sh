@@ -1,15 +1,17 @@
 #!/usr/bin/env bash
 # provision.sh: sortie setup step that turns a fresh Ubuntu 24.04 VM into a
-# guild-rebrew worker. Every input in ~/stage (see bundle.sh) is checked against
-# fixed.sums (locked in Sortiefile) and SHA256SUMS. Apt resolves from one
-# snapshot.ubuntu.com date, and the installed versions must equal apt-<role>.lock.
-# ~/stage/role holds "sweep" or "gate".
+# guild-rebrew worker. Joins the uploaded bundle parts (see bundle.sh) and checks
+# every input against fixed.sums (locked in Sortiefile) and repo.sums. Apt resolves
+# from one snapshot.ubuntu.com date, and the installed versions must equal
+# apt-<role>.lock. role-<role>.sh wrote the role.
 set -euo pipefail
 stage="$HOME/stage"
 snapshot=20261222T000000Z
-role=$(cat "$stage/role")
+role=$(cat "$HOME/guild-role")
 case "$role" in sweep | gate) ;; *) echo "unknown role '$role'" >&2; exit 1 ;; esac
-(cd "$stage" && sha256sum -c --quiet --strict fixed.sums SHA256SUMS)
+cat "$stage"/part?? | tar -xf - -C "$stage"
+(cd "$stage" && sha256sum -c --quiet --strict fixed.sums repo.sums)
+rm -f "$stage"/part??
 . "$stage/env.sh"
 cp "$stage/env.sh" "$HOME/guild-env.sh"
 grep -qxF '. "$HOME/guild-env.sh"' "$HOME/.profile" 2>/dev/null || echo '. "$HOME/guild-env.sh"' >> "$HOME/.profile"
@@ -43,7 +45,15 @@ fi
 # Toolchain, repository and Python environment.
 mkdir -p "$HOME/.local/bin" "$HOME/.cache/rebrew" "$HOME/work" "$HOME/sweep"
 install -m 0755 "$stage/uv" "$HOME/.local/bin/uv"
-for f in unshare-pp.tar.xz unshare-sp5.tar.xz unshare-crt.tar.xz; do tar -xJf "$stage/$f" -C "$HOME/.cache/rebrew"; done
+tar -xJf "$stage/images.tar.xz" -C "$HOME/.cache/rebrew"
+# pack-images.sh hardlinks files shared by the images; give each image its own copies.
+for d in "$HOME"/.cache/rebrew/experimental-unshare/images-v2/*/; do
+  d=${d%/}
+  cp -a "$d" "$d.own"
+  chmod -R u+w "$d"
+  rm -rf "$d"
+  mv "$d.own" "$d"
+done
 cp "$stage/image-tags.json" "$HOME/.cache/rebrew/experimental-unshare/image-tags.json"
 cd "$HOME/work"
 rm -rf guild-rebrew guild-rebrew-deps

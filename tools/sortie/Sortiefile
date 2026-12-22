@@ -3,18 +3,44 @@ services:
   sweep:
     backend: grok
     profile: ./tools/sortie/worker.sh
-    profile_lock: 3329f602ad9d6849b486805a1b234fea0eb8daf5f85c0b075af9dac220cdd82b
+    profile_lock: 2751010ac0dd5092035a8674ada0752723f92e43b451b24798c33309dd4e6cc3
     replicas: 19
     labels:
       project: guild-rebrew
       role: sweep
-    upload:
-      - ./.scratch/sortie-sweep:stage
+    upload: &bundle
+      - ./.scratch/sortie/fixed.sums:stage/fixed.sums
+      - ./.scratch/sortie/repo.sums:stage/repo.sums
+      - ./.scratch/sortie/part00:stage/part00
+      - ./.scratch/sortie/part01:stage/part01
+      - ./.scratch/sortie/part02:stage/part02
+      - ./.scratch/sortie/part03:stage/part03
+      - ./.scratch/sortie/part04:stage/part04
+      - ./.scratch/sortie/part05:stage/part05
+      - ./.scratch/sortie/part06:stage/part06
+      - ./.scratch/sortie/part07:stage/part07
+      - ./.scratch/sortie/part08:stage/part08
+      - ./.scratch/sortie/part09:stage/part09
+      - ./.scratch/sortie/part10:stage/part10
+      - ./.scratch/sortie/part11:stage/part11
+      - ./.scratch/sortie/part12:stage/part12
+      - ./.scratch/sortie/part13:stage/part13
+      - ./.scratch/sortie/part14:stage/part14
+      - ./.scratch/sortie/part15:stage/part15
+      - ./.scratch/sortie/part16:stage/part16
+      - ./.scratch/sortie/part17:stage/part17
+      - ./.scratch/sortie/part18:stage/part18
+      - ./.scratch/sortie/part19:stage/part19
+      - ./.scratch/sortie/part20:stage/part20
+      - ./.scratch/sortie/part21:stage/part21
+      - ./.scratch/sortie/part22:stage/part22
+      - ./.scratch/sortie/part23:stage/part23
     setup:
+      - ./tools/sortie/role-sweep.sh
       - ./tools/sortie/provision.sh
     lock:
-      ./tools/sortie/provision.sh: ab231e00bd9a7b5dd8e2dc35e600d2bd63dc1d1c97456c1c4a398d1c031e9392
-      ./.scratch/sortie-sweep/fixed.sums: 27c06fa285662f3bdd1db993576c537f06dedbe6b796e99e1808da1ea7c0f5e7
+      ./tools/sortie/provision.sh: a1a2d368e533cf57b91ad8daf4e6cf6827ed8ce27f060bde1252dde1146d39be
+      ./.scratch/sortie/fixed.sums: a42aa0d0006e6c98cbe7f03c820114d14fd26d5b4955e49016ee215a4f9c245c
     healthcheck:
       command: test -f ready
       interval: 5s
@@ -22,18 +48,18 @@ services:
   gate:
     backend: grok
     profile: ./tools/sortie/worker.sh
-    profile_lock: 3329f602ad9d6849b486805a1b234fea0eb8daf5f85c0b075af9dac220cdd82b
+    profile_lock: 2751010ac0dd5092035a8674ada0752723f92e43b451b24798c33309dd4e6cc3
     replicas: 1
     labels:
       project: guild-rebrew
       role: gate
-    upload:
-      - ./.scratch/sortie-gate:stage
+    upload: *bundle
     setup:
+      - ./tools/sortie/role-gate.sh
       - ./tools/sortie/provision.sh
     lock:
-      ./tools/sortie/provision.sh: ab231e00bd9a7b5dd8e2dc35e600d2bd63dc1d1c97456c1c4a398d1c031e9392
-      ./.scratch/sortie-gate/fixed.sums: 595647c06c79d42ca8afcf432ceab16edcf1a0fffc1731f8044daec9ccab581f
+      ./tools/sortie/provision.sh: a1a2d368e533cf57b91ad8daf4e6cf6827ed8ce27f060bde1252dde1146d39be
+      ./.scratch/sortie/fixed.sums: a42aa0d0006e6c98cbe7f03c820114d14fd26d5b4955e49016ee215a4f9c245c
     healthcheck:
       command: test -f ready
       interval: 5s
