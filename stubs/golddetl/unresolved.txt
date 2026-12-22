@@ -4084,3 +4084,9 @@ vfs.c.obj : error LNK2001: unresolved external symbol _vfs_OpenStreamCount
 vfs.c.obj : error LNK2001: unresolved external symbol _vfs_StreamPool
 vfs_low.c.obj : error LNK2001: unresolved external symbol _vfs_Crc32Table
 vfs_low.c.obj : error LNK2001: unresolved external symbol _vfs_ConfigLineBuffer
+d2_RenderCandidateStatCards.c.obj : error LNK2001: unresolved external symbol _g_5eba6c
+d2_RenderCandidateStatCards.c.obj : error LNK2001: unresolved external symbol _g_5ebb40
+d2_RunCardGameDialog.c.obj : error LNK2001: unresolved external symbol _g_14cf701
+d2_RunCardGameDialog.c.obj : error LNK2001: unresolved external symbol _g_14cf71e
+d2_RunSchleichendeLaehmungDialog.c.obj : error LNK2001: unresolved external symbol _g_145a330
+d3_UpdateMineExplosions.c.obj : error LNK2001: unresolved external symbol _g_935a00
