@@ -1,7 +1,7 @@
 # Sortie workers
 
 `Sortiefile` starts 20 identical guild-rebrew workers on
-[Sortie](https://github.com/maci0/sortie) 0.28.1 or later. Each can sweep, compile,
+[Sortie](https://github.com/maci0/sortie) 0.29.0 or later. Each can sweep, compile,
 lint and link.
 
 ```sh
@@ -34,7 +34,7 @@ installs differs from the lock.
 and toolchain images are private and stay out of git. `pack-images.sh` builds
 `images.tar.xz` from the three per-image archives and stores shared files once.
 
-Sortie stops any single upload after two minutes, so the bundle goes up as 24 parts of
-about 14 MB. Change `parts` in `bundle.sh` and the `upload` list together.
+The bundle is one upload of about 330 MB. Sortie before 0.29.0 cuts any upload off
+after two minutes.
 
 After a reviewed change to a pinned input, run `bundle.sh --lock` and commit `Sortiefile`.

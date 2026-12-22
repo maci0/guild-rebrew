@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # provision.sh: sortie setup step that turns a fresh Ubuntu 24.04 VM into a
-# guild-rebrew worker. Joins the uploaded bundle parts (see bundle.sh) and checks
+# guild-rebrew worker. Unpacks the uploaded bundle (see bundle.sh) and checks
 # every input against fixed.sums (locked in Sortiefile) and repo.sums.
 set -euo pipefail
 stage="$HOME/stage"
 snapshot=20261222T000000Z
-cat "$stage"/part?? | tar -xf - -C "$stage"
+tar -xf "$stage/bundle.tar" -C "$stage"
 (cd "$stage" && sha256sum -c --quiet --strict fixed.sums repo.sums)
-rm -f "$stage"/part??
+rm -f "$stage/bundle.tar"
 
 # SOURCE_DATE_EPOCH stays unset: with 0, Wine fails every compile, and CMakeLists.txt
 # already sets it for the build steps that use it. The VM's c++ is clang without

@@ -1,13 +1,11 @@
 #!/usr/bin/env bash
 # bundle.sh [--lock]: assemble the worker inputs for tools/sortie/Sortiefile in .scratch/sortie.
 # fixed.sums covers everything except the repository tarball, so its digest stays the
-# same until a pinned input changes. The bundle is split because sortie gives each
-# upload two minutes, and all workers upload at once.
+# same until a pinned input changes.
 # --lock also writes the current digests into Sortiefile, after a reviewed change to
 # worker.sh, provision.sh or a pinned input.
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
-parts=24 # one upload entry each in Sortiefile
 out=.scratch/sortie
 src="${GUILD_SORTIE_INPUTS:-$HOME/.cache/guild-vm-stage/inputs}"
 rm -rf "$out"; mkdir -p "$out/stage"
@@ -21,8 +19,7 @@ rev=$(git rev-parse HEAD)
 git archive --prefix=guild-rebrew/ --add-virtual-file=guild-rebrew/.base-commit:"$rev" HEAD | xz -T2 -3 > "$out/stage/repo.tar.xz"
 (cd "$out/stage" && sha256sum repo.tar.xz) > "$out/repo.sums"
 tar -C "$out/stage" -cf "$out/bundle.tar" .
-split -d -n "$parts" "$out/bundle.tar" "$out/part"
-rm -rf "$out/bundle.tar" "$out/stage"
+rm -rf "$out/stage"
 echo "bundle at $rev: fixed $(sha256sum "$out/fixed.sums" | cut -d' ' -f1)"
 if [ "${1:-}" = --lock ]; then
   digest() { sha256sum "$1" | cut -d' ' -f1; }

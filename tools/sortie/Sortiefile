@@ -10,34 +10,11 @@ services:
     upload:
       - ./.scratch/sortie/fixed.sums:stage/fixed.sums
       - ./.scratch/sortie/repo.sums:stage/repo.sums
-      - ./.scratch/sortie/part00:stage/part00
-      - ./.scratch/sortie/part01:stage/part01
-      - ./.scratch/sortie/part02:stage/part02
-      - ./.scratch/sortie/part03:stage/part03
-      - ./.scratch/sortie/part04:stage/part04
-      - ./.scratch/sortie/part05:stage/part05
-      - ./.scratch/sortie/part06:stage/part06
-      - ./.scratch/sortie/part07:stage/part07
-      - ./.scratch/sortie/part08:stage/part08
-      - ./.scratch/sortie/part09:stage/part09
-      - ./.scratch/sortie/part10:stage/part10
-      - ./.scratch/sortie/part11:stage/part11
-      - ./.scratch/sortie/part12:stage/part12
-      - ./.scratch/sortie/part13:stage/part13
-      - ./.scratch/sortie/part14:stage/part14
-      - ./.scratch/sortie/part15:stage/part15
-      - ./.scratch/sortie/part16:stage/part16
-      - ./.scratch/sortie/part17:stage/part17
-      - ./.scratch/sortie/part18:stage/part18
-      - ./.scratch/sortie/part19:stage/part19
-      - ./.scratch/sortie/part20:stage/part20
-      - ./.scratch/sortie/part21:stage/part21
-      - ./.scratch/sortie/part22:stage/part22
-      - ./.scratch/sortie/part23:stage/part23
+      - ./.scratch/sortie/bundle.tar:stage/bundle.tar
     setup:
       - ./tools/sortie/provision.sh
     lock:
-      ./tools/sortie/provision.sh: 13c69784c62e7e30e42455682d7d93c434e43334024dc8cfd193da4e254ac770
+      ./tools/sortie/provision.sh: 6b15c7c2b94b7455e9b2804bb19f6e7c716bf126b66fc6aec2842724b675799d
       ./.scratch/sortie/fixed.sums: 26f96ab50f4ed49bcf7426729ef1f27417968313087a5294748a03bbece26b7c
     healthcheck:
       command: test -f guild-ready
