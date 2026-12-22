@@ -202,19 +202,16 @@ extern short g_f8a676;
 extern int main_DrainWindowMessages(void);
 extern void d2_UpdateHoverSlotDialogs(void);
 extern void d2_FlushDirtyRects(void);
-extern void fcn_00414590(void*);
 extern void d3_UpdateControllableBoxHighlights(void);
 extern void d3_UpdateSelectionBoxHighlights(void);
 extern void d3_DrawDragSelectionBox(void);
 extern int d2_LockSurface(char*);
 extern int d3_UnlockSurfaceHandle(void*);
-extern void fcn_00522f50(int, int);
 extern void d2_DrawAllSprites(void);
 extern void d2_TickFadeOverlays(void);
 extern void d2_RenderFloatingMessages(void);
 extern void d2_DrawHoverTooltip(void);
 extern void dd_PresentDrawingBuffer(void);
-extern void fcn_0052fe40(void);
 extern void d2_RunCompareDialog(void);
 extern void d2_ShowInventoryPanel(void);
 extern void d2_ShowTutorialOptionsDialog(void);
@@ -429,11 +426,7 @@ int main_RunFrameLoop(int handler_fn, unsigned int flags)
 		}
 		if (d2_SceneOverlayModalCount == 0) {
 			if ((flags & 0x10000) && d3_ActiveRain != 0) {
-#if defined(REBREW_GOLD)
-				fcn_00414590((void*) d3_ActiveRain);
-#else
 				d3_RenderRainLines((void*) d3_ActiveRain);
-#endif
 			}
 			if (d2_SceneOverlayModalCount == 0 && d3_SelectionBoxActive != 0) {
 #if defined(REBREW_GOLD)
@@ -501,7 +494,7 @@ int main_RunFrameLoop(int handler_fn, unsigned int flags)
 #if defined(REBREW_GOLD)
 	if (d2_SceneOverlayModalCount == 0 && (flags & 0x80) && d2_LockSurface((char*) d2_ScreenSurface) != 0) {
 		if (d2_HudThemeResourceId != -1 && (flags & 0x100) && main_RenderHudLayerFlag != 0) {
-			fcn_00522f50(2, flags);
+			d2_RefreshTownView(2, flags);
 		}
 		if (g_624584 != 0) {
 			d2_RenderAllElements();
@@ -625,11 +618,7 @@ int main_RunFrameLoop(int handler_fn, unsigned int flags)
 	d2_UpdateQuickChatOverlay();
 	if (gm_InWorldHud != 0) {
 		if ((gm_ClientModeFlags & 4) && tp_d2_SelectedControl == 0 && io_LastKeyScancode == 0x1c && (flags & 0x2000)) {
-#if defined(REBREW_GOLD)
-			fcn_0052fe40();
-#else
 			d2_RunChatConsole();
-#endif
 		}
 		if (gm_InWorldHud != 0) {
 			if (io_LastKeyScancode == 0xcf ||

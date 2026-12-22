@@ -4473,7 +4473,7 @@ void __cdecl d2_AddCouncilSeatMarker(int a1, void* ctx)
 {
 }
 
-int __cdecl d2_AddRawWindowElement(int a, int b, int c, int d, int e)
+int __cdecl d2_CreateBitmapElement(int a, int b, int c, int d, char* e)
 {
 	return 0;
 }
@@ -5090,7 +5090,7 @@ void __cdecl d3_ApplyObjectAnimation(int object, char* name, int flags)
 {
 }
 
-void __cdecl d3_ApplySceneDetailLevel(int a, int b, int c)
+void __cdecl d3_ReloadSceneResources(int a, int b, int c)
 {
 }
 
@@ -5098,7 +5098,7 @@ void __cdecl d3_AttachObjectBone(char* a, char* b)
 {
 }
 
-void __cdecl d3_AttachObjectTextureSet(char* a, int b, char* c)
+void __cdecl d3_AttachModelPart(char* a, int b, char* c)
 {
 }
 
@@ -5299,7 +5299,7 @@ void __cdecl d3_LoadFlInfoChunks(void* a, void* b)
 {
 }
 
-int __cdecl d3_LoadModelTemplateInternal(char* a, int b, int c, int d, int e)
+int __cdecl d3_LoadAGF(char* a, int b, int c, int d, int e)
 {
 	return 0;
 }
@@ -5539,31 +5539,6 @@ int __cdecl evt_PrintStub(void)
 
 void __cdecl evt_RunScriptLine(char* a, int b)
 {
-}
-
-void __cdecl fcn_00414590(void* a)
-{
-}
-
-void __cdecl fcn_004e2e60(char* a)
-{
-}
-
-void __cdecl fcn_00522f50(int a, int b)
-{
-}
-
-void __cdecl fcn_0052fe40(void)
-{
-}
-
-void __cdecl fcn_00575b20(void)
-{
-}
-
-int __cdecl fcn_005de800(char* a, char* b)
-{
-	return 0;
 }
 
 void __cdecl gfx_UnpackPixelRgb(unsigned int a, char* b, char* c, char* d)

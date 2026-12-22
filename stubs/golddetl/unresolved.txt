@@ -670,7 +670,6 @@ cut_PlayHinrichtung.c.obj : error LNK2001: unresolved external symbol _g_6238b0
 cut_PlayHinrichtung.c.obj : error LNK2001: unresolved external symbol _g_6239e0
 cut_PlayHinrichtung.c.obj : error LNK2001: unresolved external symbol _g_623ac8
 cut_PlayHinrichtung.c.obj : error LNK2001: unresolved external symbol _d3_BlendLightSet
-cut_PlayHinrichtung.c.obj : error LNK2001: unresolved external symbol _fcn_004e2e60
 d2_ShowCombatEndCutscene.c.obj : error LNK2001: unresolved external symbol _cut_CombatAttackerEntity
 d2_RefreshTownView.c.obj : error LNK2001: unresolved external symbol _d2_CurrentWindowId
 d2_group.c.obj : error LNK2001: unresolved external symbol _d2_CurrentWindow
@@ -4110,7 +4109,6 @@ ai_RebalanceCityStock.c.obj : error LNK2001: unresolved external symbol _g_100db
 ai_RebalanceCityStock.c.obj : error LNK2001: unresolved external symbol _g_100e74c
 ai_RebalanceCityStock.c.obj : error LNK2001: unresolved external symbol _g_6628a8
 he_RunUeberfall.c.obj : error LNK2001: unresolved external symbol _cm_SendAllocCutscene
-he_RunUeberfall.c.obj : error LNK2001: unresolved external symbol _fcn_005de800
 he_RunUeberfall.c.obj : error LNK2001: unresolved external symbol _g_6f2448
 he_RunUeberfall.c.obj : error LNK2001: unresolved external symbol _g_5ecedc
 d3_PanCameraFromInput.c.obj : error LNK2001: unresolved external symbol _g_773df4

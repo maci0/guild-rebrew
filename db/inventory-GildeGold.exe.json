@@ -1577,12 +1577,12 @@
   {
     "va": 4277648,
     "size": 854,
-    "name": "fcn.00414590"
+    "name": "d3_RenderRainLines"
   },
   {
     "va": 4278512,
     "size": 607,
-    "name": "fcn.004148f0"
+    "name": "d3_CreateSnowEffect"
   },
   {
     "va": 4279120,
@@ -1602,7 +1602,7 @@
   {
     "va": 4281216,
     "size": 793,
-    "name": "fcn.00415380"
+    "name": "d3_RenderSnowLines"
   },
   {
     "va": 4282016,
@@ -1612,7 +1612,7 @@
   {
     "va": 4283088,
     "size": 222,
-    "name": "fcn.00415ad0",
+    "name": "d3_CreateObjectParticleEffect",
     "extent_history": [
       {
         "old_size": 960,
@@ -1626,7 +1626,7 @@
   {
     "va": 4283312,
     "size": 723,
-    "name": "fcn.00415bb0",
+    "name": "d3_UpdateBloodSprayParticles",
     "extent_history": [
       {
         "old_size": null,
@@ -2482,7 +2482,7 @@
   {
     "va": 4313824,
     "size": 2768,
-    "name": "fcn.0041d2e0"
+    "name": "dd_InitDisplayMode"
   },
   {
     "va": 4316592,
@@ -2807,7 +2807,7 @@
   {
     "va": 4337088,
     "size": 1481,
-    "name": "fcn.00422dc0"
+    "name": "OpenMovieWindow"
   },
   {
     "va": 4338576,
@@ -4242,12 +4242,12 @@
   {
     "va": 4433872,
     "size": 2211,
-    "name": "fcn.0043a7d0"
+    "name": "d3_RenderSortedTrianglesHW"
   },
   {
     "va": 4436096,
     "size": 636,
-    "name": "fcn.0043b080"
+    "name": "d3_RenderSortedTrianglesSW"
   },
   {
     "va": 4436736,
@@ -4467,7 +4467,7 @@
   {
     "va": 4448400,
     "size": 125,
-    "name": "fcn.0043e090"
+    "name": "d3_ReloadSceneResources"
   },
   {
     "va": 4448528,
@@ -5012,7 +5012,7 @@
   {
     "va": 4507152,
     "size": 949,
-    "name": "fcn.0044c610"
+    "name": "d3_AttachModelPart"
   },
   {
     "va": 4508112,
@@ -5047,7 +5047,7 @@
   {
     "va": 4510512,
     "size": 3054,
-    "name": "fcn.0044d330",
+    "name": "d3_LoadAGF",
     "extent_history": [
       {
         "old_size": 3088,
@@ -5061,7 +5061,7 @@
   {
     "va": 4513568,
     "size": 29,
-    "name": "fcn.0044df20",
+    "name": "d3_GetModelRadius",
     "extent_history": [
       {
         "old_size": null,
@@ -5345,7 +5345,7 @@
   {
     "va": 4524128,
     "size": 1369,
-    "name": "fcn.00450860"
+    "name": "d3_LoadFastChunk"
   },
   {
     "va": 4525504,
@@ -5535,7 +5535,7 @@
   {
     "va": 4541408,
     "size": 721,
-    "name": "fcn.00454be0"
+    "name": "d3_AllocMaterialClipBuffer"
   },
   {
     "va": 4542144,
@@ -5600,12 +5600,12 @@
   {
     "va": 4547408,
     "size": 2054,
-    "name": "fcn.00456350"
+    "name": "d3_UpdateDirectedEmitter"
   },
   {
     "va": 4549472,
     "size": 2302,
-    "name": "fcn.00456b60",
+    "name": "d3_UpdateDriftEmitter",
     "extent_history": [
       {
         "old_size": 4048,
@@ -5619,7 +5619,7 @@
   {
     "va": 4551776,
     "size": 1739,
-    "name": "fcn.00457460",
+    "name": "d3_StepParticleEmitter",
     "extent_history": [
       {
         "old_size": null,
@@ -5678,7 +5678,7 @@
   {
     "va": 4556496,
     "size": 161,
-    "name": "fcn.004586d0"
+    "name": "d3_RemoveObjectFromCellTree"
   },
   {
     "va": 4556672,
@@ -5763,7 +5763,7 @@
   {
     "va": 4562304,
     "size": 204,
-    "name": "fcn.00459d80"
+    "name": "d3_SetupRightEdgeStep"
   },
   {
     "va": 4562512,
@@ -5783,7 +5783,7 @@
   {
     "va": 4563680,
     "size": 905,
-    "name": "fcn.0045a2e0"
+    "name": "d3_RasterizeHeightTriangle"
   },
   {
     "va": 4564592,
@@ -6658,7 +6658,7 @@
   {
     "va": 4622592,
     "size": 400,
-    "name": "fcn.00468900"
+    "name": "d2_Show"
   },
   {
     "va": 4622992,
@@ -6668,7 +6668,7 @@
   {
     "va": 4623472,
     "size": 115,
-    "name": "fcn.00468c70"
+    "name": "d2_ClearOwnerDirtyRects"
   },
   {
     "va": 4623600,
@@ -6803,7 +6803,7 @@
   {
     "va": 4637328,
     "size": 248,
-    "name": "fcn.0046c290"
+    "name": "d2_CreateBitmapElement"
   },
   {
     "va": 4637584,
@@ -7158,7 +7158,7 @@
   {
     "va": 4675664,
     "size": 32,
-    "name": "fcn.00475850"
+    "name": "d2_CenterForm"
   },
   {
     "va": 4675696,
@@ -7418,7 +7418,7 @@
   {
     "va": 4688720,
     "size": 122,
-    "name": "fcn.00478b50"
+    "name": "d2_LoadBmp24Surface"
   },
   {
     "va": 4688848,
@@ -7758,7 +7758,7 @@
   {
     "va": 4709776,
     "size": 86,
-    "name": "fcn.0047dd90"
+    "name": "ai_IsEntityTurnActive"
   },
   {
     "va": 4709872,
@@ -7993,7 +7993,7 @@
   {
     "va": 4771856,
     "size": 2046,
-    "name": "fcn.0048d010"
+    "name": "ai_MeisterTradeFernEinkauf"
   },
   {
     "va": 4773904,
@@ -8583,7 +8583,7 @@
   {
     "va": 4818128,
     "size": 1446,
-    "name": "fcn.004984d0"
+    "name": "ai_StartWohnsitzBauen"
   },
   {
     "va": 4819584,
@@ -8598,7 +8598,7 @@
   {
     "va": 4820080,
     "size": 1568,
-    "name": "fcn.00498c70"
+    "name": "ai_StartBetriebBauen"
   },
   {
     "va": 4821648,
@@ -8633,7 +8633,7 @@
   {
     "va": 4824080,
     "size": 782,
-    "name": "fcn.00499c10",
+    "name": "ai_StartBeatUp",
     "extent_history": [
       {
         "old_size": 1040,
@@ -8647,7 +8647,7 @@
   {
     "va": 4824864,
     "size": 250,
-    "name": "fcn.00499f20",
+    "name": "ai_RunBeatUp",
     "extent_history": [
       {
         "old_size": null,
@@ -8901,7 +8901,7 @@
   {
     "va": 4842320,
     "size": 813,
-    "name": "fcn.0049e350"
+    "name": "ai_StartBuergermeisterKerker"
   },
   {
     "va": 4843136,
@@ -8911,7 +8911,7 @@
   {
     "va": 4843424,
     "size": 746,
-    "name": "fcn.0049e7a0"
+    "name": "ai_StartBaumeister"
   },
   {
     "va": 4844176,
@@ -9961,7 +9961,7 @@
   {
     "va": 4928336,
     "size": 645,
-    "name": "fcn.004b3350"
+    "name": "hst_ShowDueTextScroll"
   },
   {
     "va": 4928992,
@@ -10476,7 +10476,7 @@
   {
     "va": 4959424,
     "size": 352,
-    "name": "fcn.004bacc0"
+    "name": "gm_HandleEntityMsg38"
   },
   {
     "va": 4959776,
@@ -10646,7 +10646,7 @@
   {
     "va": 4966720,
     "size": 592,
-    "name": "fcn.004bc940"
+    "name": "init_SetPflanzenMap"
   },
   {
     "va": 4967312,
@@ -10771,7 +10771,7 @@
   {
     "va": 4973488,
     "size": 990,
-    "name": "fcn.004be3b0"
+    "name": "d2_ChooseRoutingGood"
   },
   {
     "va": 4974480,
@@ -10826,7 +10826,7 @@
   {
     "va": 4978096,
     "size": 1158,
-    "name": "fcn.004bf5b0"
+    "name": "d2_RunTradeRouteEditor"
   },
   {
     "va": 4979264,
@@ -10966,7 +10966,7 @@
   {
     "va": 4992288,
     "size": 526,
-    "name": "fcn.004c2d20",
+    "name": "d3snd_PlayWorkerOrderVoice",
     "extent_history": [
       {
         "old_size": 960,
@@ -10980,7 +10980,7 @@
   {
     "va": 4992816,
     "size": 417,
-    "name": "fcn.004c2f30",
+    "name": "d3snd_PlayShopFavorGreeting",
     "extent_history": [
       {
         "old_size": null,
@@ -11594,7 +11594,7 @@
   {
     "va": 5005488,
     "size": 56,
-    "name": "fcn.004c60b0"
+    "name": "gv_EnqueueSlotCommand"
   },
   {
     "va": 5005552,
@@ -12119,7 +12119,7 @@
   {
     "va": 5033872,
     "size": 127,
-    "name": "fcn.004ccf90"
+    "name": "cm_ClientExAllocAlchemist"
   },
   {
     "va": 5034000,
@@ -12189,7 +12189,7 @@
   {
     "va": 5035472,
     "size": 6,
-    "name": "fcn.004cd5d0"
+    "name": "lb_GetPlayerList"
   },
   {
     "va": 5035488,
@@ -12204,7 +12204,7 @@
   {
     "va": 5035520,
     "size": 6,
-    "name": "fcn.004cd600"
+    "name": "d3_GetSceneState"
   },
   {
     "va": 5035536,
@@ -12344,7 +12344,7 @@
   {
     "va": 5039568,
     "size": 599,
-    "name": "fcn.004ce5d0"
+    "name": "cut_SpawnBombThrow"
   },
   {
     "va": 5040176,
@@ -12614,7 +12614,7 @@
   {
     "va": 5059328,
     "size": 139,
-    "name": "fcn.004d3300"
+    "name": "ch_RunDeathFallAction"
   },
   {
     "va": 5059472,
@@ -12999,7 +12999,7 @@
   {
     "va": 5123680,
     "size": 499,
-    "name": "fcn.004e2e60"
+    "name": "cut_StartSceneCutscene"
   },
   {
     "va": 5124192,
@@ -13239,7 +13239,7 @@
   {
     "va": 5133424,
     "size": 697,
-    "name": "fcn.004e5470"
+    "name": "d2_ShowMessageBox"
   },
   {
     "va": 5134128,
@@ -13764,7 +13764,7 @@
   {
     "va": 5162240,
     "size": 1082,
-    "name": "fcn.004ec500"
+    "name": "ahm_ExAllocAlchemist"
   },
   {
     "va": 5163328,
@@ -14749,7 +14749,7 @@
   {
     "va": 5214608,
     "size": 132,
-    "name": "fcn.004f9190"
+    "name": "gm_InitDisasterState"
   },
   {
     "va": 5214752,
@@ -14904,7 +14904,7 @@
   {
     "va": 5224592,
     "size": 750,
-    "name": "fcn.004fb890"
+    "name": "ch_AssignHeadIcon"
   },
   {
     "va": 5225344,
@@ -15394,7 +15394,7 @@
   {
     "va": 5258336,
     "size": 540,
-    "name": "fcn.00503c60"
+    "name": "gm_KillSpieler"
   },
   {
     "va": 5258880,
@@ -16268,7 +16268,7 @@
   {
     "va": 5316384,
     "size": 1450,
-    "name": "fcn.00511f20"
+    "name": "d3_UpdateBuildingSlotVisibility"
   },
   {
     "va": 5317840,
@@ -16493,7 +16493,7 @@
   {
     "va": 5356976,
     "size": 16,
-    "name": "fcn.0051bdb0"
+    "name": "ls_SaveAvatarStatesThunk"
   },
   {
     "va": 5356992,
@@ -16678,12 +16678,12 @@
   {
     "va": 5378384,
     "size": 697,
-    "name": "fcn.00521150"
+    "name": "d2_ShowModalMessageBox"
   },
   {
     "va": 5379088,
     "size": 644,
-    "name": "fcn.00521410"
+    "name": "d2_ShowGreenMessageBox"
   },
   {
     "va": 5379744,
@@ -16753,7 +16753,7 @@
   {
     "va": 5386000,
     "size": 4351,
-    "name": "fcn.00522f10"
+    "name": "d2_RefreshTownView"
   },
   {
     "va": 5390352,
@@ -17273,7 +17273,7 @@
   {
     "va": 5438992,
     "size": 752,
-    "name": "fcn.0052fe10"
+    "name": "d2_RunChatConsole"
   },
   {
     "va": 5439744,
@@ -17623,12 +17623,12 @@
   {
     "va": 5494512,
     "size": 270,
-    "name": "fcn.0053d6f0"
+    "name": "d2_CreateActionPopupSlot"
   },
   {
     "va": 5494784,
     "size": 303,
-    "name": "fcn.0053d800"
+    "name": "d2_CloseActionPopup"
   },
   {
     "va": 5495088,
@@ -17953,7 +17953,7 @@
   {
     "va": 5520064,
     "size": 1455,
-    "name": "fcn.00543ac0",
+    "name": "he_RunInvitation",
     "extent_history": [
       {
         "old_size": 2160,
@@ -17967,7 +17967,7 @@
   {
     "va": 5521520,
     "size": 691,
-    "name": "fcn.00544070",
+    "name": "he_StartPamphlet",
     "extent_history": [
       {
         "old_size": null,
@@ -18056,7 +18056,7 @@
   {
     "va": 5536672,
     "size": 820,
-    "name": "fcn.00547ba0"
+    "name": "he_RunDuellCutscene"
   },
   {
     "va": 5537504,
@@ -18106,7 +18106,7 @@
   {
     "va": 5539248,
     "size": 405,
-    "name": "fcn.005485b0"
+    "name": "he_RunMeisterpruefungPrompt"
   },
   {
     "va": 5539664,
@@ -18121,7 +18121,7 @@
   {
     "va": 5540272,
     "size": 436,
-    "name": "fcn.005489b0"
+    "name": "he_RunGambleBet"
   },
   {
     "va": 5540720,
@@ -18211,7 +18211,7 @@
   {
     "va": 5547952,
     "size": 1646,
-    "name": "fcn.0054a7b0"
+    "name": "he_RunTaschendieb"
   },
   {
     "va": 5549600,
@@ -18221,7 +18221,7 @@
   {
     "va": 5549664,
     "size": 773,
-    "name": "fcn.0054ae60"
+    "name": "he_RunSchutzgeldDialog"
   },
   {
     "va": 5550448,
@@ -18501,7 +18501,7 @@
   {
     "va": 5581088,
     "size": 622,
-    "name": "fcn.00552920"
+    "name": "he_RunDailyCouncilEvent"
   },
   {
     "va": 5581712,
@@ -18916,7 +18916,7 @@
   {
     "va": 5646560,
     "size": 1932,
-    "name": "fcn.005628e0"
+    "name": "he_RunGebSpionage"
   },
   {
     "va": 5648496,
@@ -19381,7 +19381,7 @@
   {
     "va": 5708256,
     "size": 224,
-    "name": "fcn.005719e0"
+    "name": "he_RunDeathPactCollection"
   },
   {
     "va": 5708480,
@@ -19646,7 +19646,7 @@
   {
     "va": 5724256,
     "size": 1976,
-    "name": "fcn.00575860"
+    "name": "d2_StepTutorialStateMachine"
   },
   {
     "va": 5726240,
@@ -20531,7 +20531,7 @@
   {
     "va": 5812048,
     "size": 2347,
-    "name": "fcn.0058af50"
+    "name": "d2_RunPlayerEditorDialog"
   },
   {
     "va": 5814400,
@@ -20541,7 +20541,7 @@
   {
     "va": 5814896,
     "size": 348,
-    "name": "fcn.0058ba70"
+    "name": "d2_RefreshNetLobbyChatLog"
   },
   {
     "va": 5815248,
@@ -20551,17 +20551,17 @@
   {
     "va": 5815648,
     "size": 2335,
-    "name": "fcn.0058bd60"
+    "name": "d2_RunProduktionDialog"
   },
   {
     "va": 5817984,
     "size": 1421,
-    "name": "fcn.0058c680"
+    "name": "d2_UpdateProduktionPanels"
   },
   {
     "va": 5819408,
     "size": 2827,
-    "name": "fcn.0058cc10"
+    "name": "d2_RenderProduktionStockRows"
   },
   {
     "va": 5822240,
@@ -20571,7 +20571,7 @@
   {
     "va": 5823744,
     "size": 1058,
-    "name": "fcn.0058dd00"
+    "name": "d2_RefreshWorkshopInventoryGrids"
   },
   {
     "va": 5824816,
@@ -20581,12 +20581,12 @@
   {
     "va": 5825600,
     "size": 608,
-    "name": "fcn.0058e440"
+    "name": "d2_LayoutProduktionSlotGrid"
   },
   {
     "va": 5826208,
     "size": 1936,
-    "name": "fcn.0058e6a0"
+    "name": "d2_UpdateProduktionSlotTile"
   },
   {
     "va": 5828144,
@@ -20676,7 +20676,7 @@
   {
     "va": 5832448,
     "size": 2709,
-    "name": "fcn.0058ff00"
+    "name": "lc_GebaeudeAusrichten"
   },
   {
     "va": 5835168,
@@ -20736,12 +20736,12 @@
   {
     "va": 5843856,
     "size": 1457,
-    "name": "fcn.00592b90"
+    "name": "d2_RunProductionTradeDialog"
   },
   {
     "va": 5845328,
     "size": 1894,
-    "name": "fcn.00593150"
+    "name": "d2_RunMetalProduktionDialog"
   },
   {
     "va": 5847232,
@@ -20831,7 +20831,7 @@
   {
     "va": 5854336,
     "size": 1408,
-    "name": "fcn.00595480"
+    "name": "d2_ShowHandelSearch"
   },
   {
     "va": 5855744,
@@ -20981,7 +20981,7 @@
   {
     "va": 5873392,
     "size": 967,
-    "name": "fcn.00599ef0"
+    "name": "d2_ShowCityTradeInfoDialog"
   },
   {
     "va": 5874368,
@@ -21026,12 +21026,12 @@
   {
     "va": 5878112,
     "size": 1232,
-    "name": "fcn.0059b160"
+    "name": "d2_ShowLoanDialog"
   },
   {
     "va": 5879344,
     "size": 592,
-    "name": "fcn.0059b630"
+    "name": "d2_RunBorrowerKrediteDialog"
   },
   {
     "va": 5879936,
@@ -21046,12 +21046,12 @@
   {
     "va": 5881488,
     "size": 653,
-    "name": "fcn.0059be90"
+    "name": "d2_LayoutEntityList"
   },
   {
     "va": 5882144,
     "size": 814,
-    "name": "fcn.0059c120"
+    "name": "d2_PopulateInventoryGrid"
   },
   {
     "va": 5882960,
@@ -21766,7 +21766,7 @@
   {
     "va": 5941664,
     "size": 476,
-    "name": "fcn.005aa9a0"
+    "name": "d2_UpdateWorkerOverlaySlots"
   },
   {
     "va": 5942144,
@@ -21776,7 +21776,7 @@
   {
     "va": 5947664,
     "size": 3824,
-    "name": "fcn.005ac110"
+    "name": "d2_RunSoeldnerbuchDialog"
   },
   {
     "va": 5951488,
@@ -21786,7 +21786,7 @@
   {
     "va": 5951824,
     "size": 4322,
-    "name": "fcn.005ad150"
+    "name": "d2_RunPersonalbuchDialog"
   },
   {
     "va": 5956160,
@@ -21851,7 +21851,7 @@
   {
     "va": 5972352,
     "size": 944,
-    "name": "fcn.005b2180"
+    "name": "d2_RunCityScrollMapDialog"
   },
   {
     "va": 5973296,
@@ -21866,12 +21866,12 @@
   {
     "va": 5976368,
     "size": 1271,
-    "name": "fcn.005b3130"
+    "name": "d2_RunTalenteDialog"
   },
   {
     "va": 5977648,
     "size": 1184,
-    "name": "fcn.005b3630",
+    "name": "d2_RunSabotageDialog",
     "extent_history": [
       {
         "old_size": 2304,
@@ -21885,7 +21885,7 @@
   {
     "va": 5978832,
     "size": 1117,
-    "name": "fcn.005b3ad0",
+    "name": "d2_RunSpionageDialog",
     "extent_history": [
       {
         "old_size": null,
@@ -21904,12 +21904,12 @@
   {
     "va": 5980992,
     "size": 581,
-    "name": "fcn.005b4340"
+    "name": "d2_ShowBeweiseDetails"
   },
   {
     "va": 5981584,
     "size": 641,
-    "name": "fcn.005b4590",
+    "name": "d2_RunOwnBeweiseSichtenDialog",
     "extent_history": [
       {
         "old_size": 1632,
@@ -21923,7 +21923,7 @@
   {
     "va": 5982240,
     "size": 969,
-    "name": "fcn.005b4820",
+    "name": "d2_RunPaymentTargetDialog",
     "extent_history": [
       {
         "old_size": null,
@@ -21962,7 +21962,7 @@
   {
     "va": 5985936,
     "size": 900,
-    "name": "fcn.005b5690"
+    "name": "d2_RunSchwarzesBrettDialog"
   },
   {
     "va": 5986848,
@@ -21992,7 +21992,7 @@
   {
     "va": 5992416,
     "size": 1701,
-    "name": "fcn.005b6fe0"
+    "name": "d2_RunRoomUpgradeDialog"
   },
   {
     "va": 5994128,
@@ -22002,12 +22002,12 @@
   {
     "va": 5995392,
     "size": 585,
-    "name": "fcn.005b7b80"
+    "name": "d2_RunSellGebaeudeDialog"
   },
   {
     "va": 5995984,
     "size": 1219,
-    "name": "fcn.005b7dd0"
+    "name": "d2_ShowTechTreeEffects"
   },
   {
     "va": 5997216,
@@ -22032,7 +22032,7 @@
   {
     "va": 6002480,
     "size": 1657,
-    "name": "fcn.005b9730"
+    "name": "ob_HandleBepflanzung"
   },
   {
     "va": 6004144,
@@ -22112,7 +22112,7 @@
   {
     "va": 6009680,
     "size": 1527,
-    "name": "fcn.005bb350"
+    "name": "d2_RunEquipmentDialog"
   },
   {
     "va": 6011216,
@@ -22137,7 +22137,7 @@
   {
     "va": 6013984,
     "size": 686,
-    "name": "fcn.005bc420"
+    "name": "d2_RunGeldInfoDialog"
   },
   {
     "va": 6014672,
@@ -22212,7 +22212,7 @@
   {
     "va": 6022064,
     "size": 872,
-    "name": "fcn.005be3b0"
+    "name": "d2_DrawPersonCard"
   },
   {
     "va": 6022944,
@@ -22227,7 +22227,7 @@
   {
     "va": 6023760,
     "size": 1655,
-    "name": "fcn.005bea50"
+    "name": "d2_RunOfficeListDialog"
   },
   {
     "va": 6025424,
@@ -22337,7 +22337,7 @@
   {
     "va": 6033712,
     "size": 976,
-    "name": "fcn.005c1130"
+    "name": "d2_OpenTargetPicker"
   },
   {
     "va": 6034688,
@@ -22417,7 +22417,7 @@
   {
     "va": 6042560,
     "size": 982,
-    "name": "fcn.005c33c0"
+    "name": "gm_MatchesTargetFilter"
   },
   {
     "va": 6043552,
@@ -22432,7 +22432,7 @@
   {
     "va": 6044592,
     "size": 1357,
-    "name": "fcn.005c3bb0"
+    "name": "d2_RunLawTargetSelectDialog"
   },
   {
     "va": 6045952,
@@ -22652,7 +22652,7 @@
   {
     "va": 6083584,
     "size": 1211,
-    "name": "fcn.005cd400"
+    "name": "d2_RunProfessionSelectDialog"
   },
   {
     "va": 6084800,
@@ -22667,7 +22667,7 @@
   {
     "va": 6086288,
     "size": 775,
-    "name": "fcn.005cde90"
+    "name": "d2_RunBeweiseSichtenDialog"
   },
   {
     "va": 6087072,
@@ -23027,7 +23027,7 @@
   {
     "va": 6123872,
     "size": 448,
-    "name": "fcn.005d7160"
+    "name": "ls_CaptureSavePreview"
   },
   {
     "va": 6124320,
@@ -23142,12 +23142,12 @@
   {
     "va": 6135856,
     "size": 3516,
-    "name": "fcn.005da030"
+    "name": "d2_RunCardGameDialog"
   },
   {
     "va": 6139376,
     "size": 789,
-    "name": "fcn.005dadf0"
+    "name": "d2_LayoutCardGameRow"
   },
   {
     "va": 6140176,

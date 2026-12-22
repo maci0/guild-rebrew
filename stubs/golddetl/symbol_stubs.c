@@ -4235,15 +4235,6 @@ int __cdecl evt_PrintStub(void)
 	return 0;
 }
 
-void __cdecl fcn_004e2e60(char* a)
-{
-}
-
-int __cdecl fcn_005de800(char* a, char* b)
-{
-	return 0;
-}
-
 void __cdecl gm_ClearMissionJobs(void)
 {
 }

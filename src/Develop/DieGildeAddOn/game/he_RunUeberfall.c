@@ -27,8 +27,8 @@ typedef union {
 } MsgBuf;
 
 #include "Develop/DieGildeAddOn/game/client_data.h"
-#include "Develop/DieGildeAddOn/game/he_action.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/he_action.h"
 
 extern pos14_7f4c00 g_770ae0;
 extern char g_770b84[];
@@ -61,7 +61,6 @@ extern int gm_RandomMod(unsigned short);
 extern int cm_SendAllocCutscene(char*);
 extern int CompareVector3WithinTolerance(float*, float*, float);
 extern void gm_EquipDuelist(char*, char);
-extern int fcn_005de800(char*, char*);
 /* ADDRESS: GOLDTL 0x0056b700 */
 /* ADDRESS: GOLDDETL 0x00551700 */
 /* ADDRESS: GOLD 0x005633d0 */
@@ -284,8 +283,7 @@ check_raid_proximity:
 					}
 				accept:
 					sel[count] = ent;
-					prev = *(int*) ((unsigned int) *(unsigned short*) (ent + 8) * 0x21c +
-									(unsigned long) &g_770b84[0]);
+					prev = *(int*) ((unsigned int) *(unsigned short*) (ent + 8) * 0x21c + (unsigned long) &g_770b84[0]);
 					ent[0xf0] = 1;
 					list[count] = gm_QueryEntities(0, 2, 7, 1, *(int*) (ent + 0xac));
 					count++;
@@ -306,14 +304,13 @@ check_raid_proximity:
 				buf.msg[8] = 3;
 				buf.msg[0x26] = 0xa2;
 				*(int*) (buf.msg + 0x14) = -1;
-				*(int*) (buf.msg + 0xc) =
-					*(int*) ((unsigned int) g_6f25b8 * 0x21c + (unsigned long) &g_770b84[0]);
+				*(int*) (buf.msg + 0xc) = *(int*) ((unsigned int) g_6f25b8 * 0x21c + (unsigned long) &g_770b84[0]);
 				buf.msg[0x30] = 2;
 				*(int*) (buf.msg + 0x34) =
 					*(int*) ((unsigned int) slot->slot_index.u16 * 0x21c + (unsigned long) &g_770b84[0]);
 				*(int*) (buf.msg + 0x38) = prev;
 				buf.msg[0x7c] = 1;
-				if (door != 0 && fcn_005de800(door, "STADT") != 0) {
+				if (door != 0 && strstr(door, "STADT") != 0) {
 					buf.msg[0x7c] |= 8;
 				}
 				for (i = 0; i < 0x10; i++) {

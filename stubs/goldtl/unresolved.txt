@@ -11615,7 +11615,6 @@ cut_PlayHinrichtung.c.obj : error LNK2001: unresolved external symbol _g_6238b0
 cut_PlayHinrichtung.c.obj : error LNK2001: unresolved external symbol _g_6239e0
 cut_PlayHinrichtung.c.obj : error LNK2001: unresolved external symbol _g_623ac8
 cut_PlayHinrichtung.c.obj : error LNK2001: unresolved external symbol _d3_BlendLightSet
-cut_PlayHinrichtung.c.obj : error LNK2001: unresolved external symbol _fcn_004e2e60
 cut_ReleaseSceneContexts.c.obj : error LNK2001: unresolved external symbol _str_cutscenes_hochzeit_hochzeit_exit_esc
 cut_birth_death_events.c.obj : error LNK2001: unresolved external symbol _g_14a9a28
 cut_birth_death_events.c.obj : error LNK2001: unresolved external symbol _he_Event0x85Enabled
@@ -15688,6 +15687,5 @@ d3_PanCameraFromInput.c.obj : error LNK2001: unresolved external symbol _g_773df
 d3_PanCameraFromInput.c.obj : error LNK2001: unresolved external symbol _g_773e24
 d3_PanCameraFromInput.c.obj : error LNK2001: unresolved external symbol _g_774748
 he_RunUeberfall.c.obj : error LNK2001: unresolved external symbol _cm_SendAllocCutscene
-he_RunUeberfall.c.obj : error LNK2001: unresolved external symbol _fcn_005de800
 he_RunUeberfall.c.obj : error LNK2001: unresolved external symbol _g_5ecedc
 he_RunUeberfall.c.obj : error LNK2001: unresolved external symbol _g_6f2448
