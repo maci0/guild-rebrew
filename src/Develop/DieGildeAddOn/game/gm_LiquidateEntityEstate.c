@@ -47,6 +47,7 @@ int cm_SendCopyEntityData(Packet*);
 void cm_SendRemoveLinkedObject(int, int, int);
 void cm_SendSetGebBesitzer(int, int, int);
 
+extern char* cm_PacketDeltaBase;
 /* ADDRESS: GOLD 0x00506e70 */
 /* ADDRESS: GOLDDE 0x00506e70 */
 void gm_LiquidateEntityEstate(unsigned short* entity, char* outputText, int resetStats)
@@ -175,26 +176,26 @@ void gm_LiquidateEntityEstate(unsigned short* entity, char* outputText, int rese
 		ui_b0a = 0;
 		ui_f0c = -1;
 		cm_BeginPacketFieldDelta((char*) entity, *(int*) (entity + 2));
-		cm_AppendPacketFieldDelta(1, 1, ((int) entity - *(int*) (0xa68d2c)) + 8, (char*) &ui_pos);
-		cm_AppendPacketFieldDelta(2, 1, ((int) entity - *(int*) (0xa68d2c)) + 10, (char*) &ui_f08);
-		cm_AppendPacketFieldDelta(4, 1, ((int) entity - *(int*) (0xa68d2c)) + 0x194, (char*) &ui_f14);
-		cm_AppendPacketFieldDelta(4, 1, ((int) entity - *(int*) (0xa68d2c)) + 0x198, (char*) &ui_f30);
-		cm_AppendPacketFieldDelta(4, 1, ((int) entity - *(int*) (0xa68d2c)) + 0x19c, (char*) &ui_z1);
-		cm_AppendPacketFieldDelta(4, 1, ((int) entity - *(int*) (0xa68d2c)) + 0x1a0, (char*) &ui_z2);
-		cm_AppendPacketFieldDelta(4, 1, ((int) entity - *(int*) (0xa68d2c)) + 0x1a4, (char*) &ui_z3);
-		cm_AppendPacketFieldDelta(4, 1, ((int) entity - *(int*) (0xa68d2c)) + 0x1a8, (char*) &ui_z4);
-		cm_AppendPacketFieldDelta(1, 1, ((int) entity - *(int*) (0xa68d2c)) + 0x1b0, (char*) &ui_b0b);
-		cm_AppendPacketFieldDelta(1, 1, ((int) entity - *(int*) (0xa68d2c)) + 0x1b1, (char*) &ui_b0a);
+		cm_AppendPacketFieldDelta(1, 1, ((int) entity - (int) cm_PacketDeltaBase) + 8, (char*) &ui_pos);
+		cm_AppendPacketFieldDelta(2, 1, ((int) entity - (int) cm_PacketDeltaBase) + 10, (char*) &ui_f08);
+		cm_AppendPacketFieldDelta(4, 1, ((int) entity - (int) cm_PacketDeltaBase) + 0x194, (char*) &ui_f14);
+		cm_AppendPacketFieldDelta(4, 1, ((int) entity - (int) cm_PacketDeltaBase) + 0x198, (char*) &ui_f30);
+		cm_AppendPacketFieldDelta(4, 1, ((int) entity - (int) cm_PacketDeltaBase) + 0x19c, (char*) &ui_z1);
+		cm_AppendPacketFieldDelta(4, 1, ((int) entity - (int) cm_PacketDeltaBase) + 0x1a0, (char*) &ui_z2);
+		cm_AppendPacketFieldDelta(4, 1, ((int) entity - (int) cm_PacketDeltaBase) + 0x1a4, (char*) &ui_z3);
+		cm_AppendPacketFieldDelta(4, 1, ((int) entity - (int) cm_PacketDeltaBase) + 0x1a8, (char*) &ui_z4);
+		cm_AppendPacketFieldDelta(1, 1, ((int) entity - (int) cm_PacketDeltaBase) + 0x1b0, (char*) &ui_b0b);
+		cm_AppendPacketFieldDelta(1, 1, ((int) entity - (int) cm_PacketDeltaBase) + 0x1b1, (char*) &ui_b0a);
 		cm_RequestChangeBits(*(int*) (entity + 2), 0x1c8, 4, 0x800000, 0);
 		cm_RequestChangeAttribute();
 		cm_BeginPacketFieldDelta((char*) entity, *(int*) (entity + 2));
 		for (i = 0; i < 8; i++) {
-			cm_AppendPacketFieldDelta(4, 1, ((int) entity - *(int*) (0xa68d2c)) + i * 4 + 0x5c, (char*) &ui_f0c);
+			cm_AppendPacketFieldDelta(4, 1, ((int) entity - (int) cm_PacketDeltaBase) + i * 4 + 0x5c, (char*) &ui_f0c);
 		}
-		cm_AppendPacketFieldDelta(4, 1, ((int) entity - *(int*) (0xa68d2c)) + 0x24, (char*) &ui_z5);
+		cm_AppendPacketFieldDelta(4, 1, ((int) entity - (int) cm_PacketDeltaBase) + 0x24, (char*) &ui_z5);
 		ui_f0c = 0;
-		cm_AppendPacketFieldDelta(4, 1, ((int) entity - *(int*) (0xa68d2c)) + 0x2c, (char*) &ui_f0c);
-		cm_AppendPacketFieldDelta(2, 1, ((int) entity - *(int*) (0xa68d2c)) + 0x28, (char*) &ui_z6);
+		cm_AppendPacketFieldDelta(4, 1, ((int) entity - (int) cm_PacketDeltaBase) + 0x2c, (char*) &ui_f0c);
+		cm_AppendPacketFieldDelta(2, 1, ((int) entity - (int) cm_PacketDeltaBase) + 0x28, (char*) &ui_z6);
 		cm_RequestChangeAttribute();
 		cm_RequestChangeFloat(*(int*) (entity + 2), 0x7c, -*(float*) (entity + 0x3e));
 		cm_RequestChangeFloat(
@@ -208,7 +209,7 @@ void gm_LiquidateEntityEstate(unsigned short* entity, char* outputText, int rese
 		cm_BeginPacketFieldDelta((char*) entity, *(int*) (entity + 2));
 		for (i = 0; i < 5; i++) {
 			ui_b34 = 0;
-			cm_AppendCommandSyncField(1, 1, (i - *(int*) (0xa68d2c)) + 0x80 + (int) entity, (char*) &ui_b34);
+			cm_AppendCommandSyncField(1, 1, (i - (int) cm_PacketDeltaBase) + 0x80 + (int) entity, (char*) &ui_b34);
 		}
 		cm_SendSetAttribute();
 	}

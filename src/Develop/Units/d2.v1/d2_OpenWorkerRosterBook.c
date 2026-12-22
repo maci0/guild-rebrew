@@ -235,7 +235,7 @@ L_2d4:
 	f.v30 = 1;
 	for (i = 0; i < 12; i++) {
 		rowType = (int) (unsigned char) f.row[i * 0x232 + 0x231] + (int) (unsigned char) f.row[i * 0x232 + 0x232];
-		if (f.v30 >= rowType) {
+		if (rowType <= f.v30) {
 			break;
 		}
 		if (((i + 1) & 0x80000001) == 0) {
@@ -248,9 +248,9 @@ L_2d4:
 		}
 		d2_SetForm(book->f_228, 3);
 		f.rows[i].a08 = f.v20;
-		f.rows[i].a04 = f.v1c;
-		f.rows[i].type = f.v18;
 		f.rows[i].a0c = f.v24;
+		f.rows[i].type = f.v18;
+		f.rows[i].a04 = f.v1c;
 		f.rows[i].a14 = f.v28;
 		f.rows[i].a18 = f.v2c;
 		f.rows[i].a24 = f.v30;

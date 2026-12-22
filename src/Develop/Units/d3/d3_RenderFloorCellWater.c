@@ -170,7 +170,7 @@ void d3_RenderFloorCellWater(char* o, D3_FLOOR_CELL* cell)
 					if (f < 0.0f) {
 						f = 0.0f;
 					}
-					else if (flt_255_0 < f) {
+					else if (f > flt_255_0) {
 						f = flt_255_0;
 					}
 					col = (int) f;
@@ -201,7 +201,7 @@ void d3_RenderFloorCellWater(char* o, D3_FLOOR_CELL* cell)
 					if (0.0f > f) {
 						f = 0.0f;
 					}
-					else if (flt_255_0 < f) {
+					else if (f > flt_255_0) {
 						f = flt_255_0;
 					}
 					col = (int) f;

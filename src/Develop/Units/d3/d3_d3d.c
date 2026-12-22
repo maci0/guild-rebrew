@@ -87,7 +87,7 @@ int __stdcall d3d_SelectTexturePixelFormat(unsigned int* format, unsigned int* s
 	if (selection_local[14] == 0 ||
 		(bits >= selection_local[10] &&
 		 abs((bits - selection_local[10])) < abs((selection_local[14] - selection_local[10]))) ||
-		(bits == selection_local[14] && selection_local[15] + selection_local[16] + selection_local[17] < sum &&
+		(bits == selection_local[14] && sum > selection_local[15] + selection_local[16] + selection_local[17] &&
 		 *(unsigned char*) 0xfe7a0c == 0)) {
 		if (redBits == *(unsigned char*) 0x1463570 && greenBits == *(unsigned char*) 0x1463580 &&
 			blueBits == *(unsigned char*) 0x1464fbd) {
