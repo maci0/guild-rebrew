@@ -1,11 +1,11 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern char str_Sim_Politicians[16];
 #if defined(REBREW_GOLDDETL)
-#define POLITICIAN_RAIN_EFFECT ((*(int*) 0x78c7d8))
-#define POLITICIAN_SNOW_EFFECT ((*(int*) 0x78c7dc))
-#define POLITICIAN_CHANCE ((*(float*) 0x6157ec))
-#define POLITICIAN_BUILDING_INST ((*(unsigned char**) 0x8b6134))
-#define POLITICIAN_BUILDING_PROT ((*(unsigned char**) 0x8100f0))
+#define POLITICIAN_RAIN_EFFECT ((d3_RainEffect))
+#define POLITICIAN_SNOW_EFFECT ((d3_SnowEffect))
+#define POLITICIAN_CHANCE ((flt_0_5))
+#define POLITICIAN_BUILDING_INST ((lpGebaeudeINST))
+#define POLITICIAN_BUILDING_PROT ((lpGebaeudePROT))
 #define POLITICIAN_GAME_HOUR ((*(int*) 0x79cca4))
 #elif defined(REBREW_GOLD) /* Gold twin GOLD 0x5519d0: pushes at 0x551d74 and 0x551d99 */
 #define POLITICIAN_RAIN_EFFECT (d3_RainEffect)
@@ -24,6 +24,11 @@ extern char str_Sim_Politicians[16];
 #endif
 
 #include "Develop/DieGildeAddOn/game/client_actions.h"
+extern float flt_0_5;
+extern int d3_RainEffect;
+extern int d3_SnowEffect;
+extern unsigned char* lpGebaeudeINST;
+extern unsigned char* lpGebaeudePROT;
 
 /* SIZE 0x10, matches the job record used by callers in this subsystem. */
 struct job {

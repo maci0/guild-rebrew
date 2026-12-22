@@ -1,6 +1,8 @@
+extern short d2_LastDrawnShapeHeight;
+extern short d2_LastDrawnShapeWidth;
 /* ADDRESS: GOLDTL 0x00478fa0 */
 void d2_StoreShapeSize(int x, int y, int surf, short* shape)
 {
-	*(short*) 0x7725f0 = shape[3];
-	*(short*) 0x7725f2 = shape[5];
+	d2_LastDrawnShapeWidth = shape[3];
+	d2_LastDrawnShapeHeight = shape[5];
 }

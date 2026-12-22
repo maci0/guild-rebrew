@@ -38,6 +38,8 @@ typedef struct {
 /* clang-format off */
 extern char* lpObjektePROT;
 #include "Develop/DieGildeAddOn/game/game_data.h"
+extern int d2_LastTextHeight;
+extern int d2_LastTextWidth;
 /* clang-format on */
 extern int d2_ObjektNameTable[];
 
@@ -95,7 +97,7 @@ void d2_DrawBuildingItemLabels(void)
 				((WareName*) d2_ObjektNameTable)[u->slot].name,
 				0x28
 			);
-			d2_AddDirtyRect(x, y, *(int*) 0x6ed968, *(int*) 0x6ed96c);
+			d2_AddDirtyRect(x, y, d2_LastTextWidth, d2_LastTextHeight);
 #else
 			d2_DrawWordWrappedText(
 				(r[2] - r[0]) / 2 + r[0] - 0x50,
@@ -130,7 +132,7 @@ void d2_DrawBuildingItemLabels(void)
 				((WareName*) d2_ObjektNameTable)[u->slot].name,
 				0x28
 			);
-			d2_AddDirtyRect(x, y, *(int*) 0x6ed968, *(int*) 0x6ed96c);
+			d2_AddDirtyRect(x, y, d2_LastTextWidth, d2_LastTextHeight);
 #else
 			d2_DrawWordWrappedText(
 				(r[2] - r[0]) / 2 + r[0] - 0x50,

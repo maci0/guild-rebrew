@@ -23,11 +23,11 @@ extern int gm_CompareGameTime(pos14_7f4c00*, pos14_7f4c00*);
 extern pos14_7f4c00 gm_GameTime;
 
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x53a520: addresses read from its body (D18) */
-#define ADDR_6A5C7C 0x64feec
+#define ADDR_6A5C7C ((int) "Patrol")
 #elif defined(REBREW_GOLD) /* Gold twin GOLD 0x54c110: address read from its body */
 #define ADDR_6A5C7C 0x626c2c
 #else
-#define ADDR_6A5C7C 0x6a5c7c
+#define ADDR_6A5C7C ((int) "Patrol")
 #endif
 /* ADDRESS: GOLDTL 0x00554170 */
 /* ADDRESS: GOLDDE 0x0054bec0 */
@@ -141,8 +141,7 @@ void he_RunUmlandPatrol(char* obj)
 					((CM_CUTSCENE_PACKET_03*) msg)->f_14 = -1;
 					0x30 [msg] = 2;
 					msg[0x7c] = 4;
-					((CM_CUTSCENE_PACKET_03*) msg)->f_c =
-						*(int*) (gm_EntitySlotTable + gm_LocalPlayerSlot * 0x21c + 4);
+					((CM_CUTSCENE_PACKET_03*) msg)->f_c = *(int*) (gm_EntitySlotTable + gm_LocalPlayerSlot * 0x21c + 4);
 					((CM_CUTSCENE_PACKET_03*) msg)->f_34 = *(int*) (gm_EntitySlotTable + h_obj * 0x21c + 4);
 					((CM_CUTSCENE_PACKET_03*) msg)->f_38 = *(int*) (gm_EntitySlotTable + h_found * 0x21c + 4);
 					for (i = 0; i < 0x10; i++) {

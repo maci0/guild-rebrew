@@ -34,7 +34,7 @@ extern char gm_EntityIdField[];
 extern int gm_SlotTableKindView[768];
 
 #if defined(REBREW_GOLDDETL) /* German twins GOLDDETL 0x55f600: paired native operands (D18) */
-#define ADDR_7F4C00 0x79cca0
+#define ADDR_7F4C00 ((int) &gm_GameTime)
 #else
 #define ADDR_7F4C00 0x7f4c00
 #endif

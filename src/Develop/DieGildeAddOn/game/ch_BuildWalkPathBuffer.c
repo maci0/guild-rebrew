@@ -21,7 +21,7 @@ typedef struct PathPt PathPt;
 int ch_DownsamplePath(char* flags, PairRun* src, PathPt* dst, char* scale);
 
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x4081c0: addresses read from its body (D18) */
-#define ADDR_675AD8 0x620a50
+#define ADDR_675AD8 ((int) "ch_t:waypoints")
 #else
 #define ADDR_675AD8 0x675ad8
 #endif
@@ -52,7 +52,7 @@ unsigned int ch_BuildWalkPathBuffer(int walk_action)
 #define WALK_PATH_CAPACITY g_14696e4
 #define WALK_PATH_CELLS_PTR g_14696e8
 #define WALK_PATH_CELLS g_14686e0
-#define WALK_PATH_ALLOC_TAG 0x5f1a60
+#define WALK_PATH_ALLOC_TAG ((int) "ch_t:waypoints")
 #define d3sm_3D2SuperMap d3_SampleHeightmap
 #elif defined(REBREW_GOLDDETL)
 #define WALK_PATH_COUNT g_1475b20

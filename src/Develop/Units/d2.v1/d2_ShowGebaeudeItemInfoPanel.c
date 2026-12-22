@@ -57,7 +57,7 @@ int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short
 #include "Develop/Units/d2.v1/gold_window.h"
 /* clang-format on */
 #define ITEM_INFO_SCREEN_WIDTH d2_ViewportWidth
-#define ITEM_INFO_WINDOW_WIDTH (((GOLD_GUI_WINDOW*) 0xf8f120)[d2_CurrentWindowId].width)
+#define ITEM_INFO_WINDOW_WIDTH (((GOLD_GUI_WINDOW*) d2_Windows)[d2_CurrentWindowId].width)
 #define ITEM_INFO_CONTROL_VALUE(id) (((D2_CONTROL_GOLD*) d2_Controls)[id].value_04c)
 #else
 #define ITEM_INFO_SCREEN_WIDTH d2_ViewportWidth

@@ -1,5 +1,5 @@
 #ifdef REBREW_GOLD
-#define CAMERA_HELPER_LIST 0x5fb5b0
+#define CAMERA_HELPER_LIST ((int) &d3_ActiveScene)
 #define CAMERA_HELPER_CALLBACK 0x43b670
 #else
 extern int d3_ActiveScene;
@@ -10,6 +10,7 @@ char d3_InvalidateNodeRenderCacheCallback(char* p, char clearBit);
 
 void d3_VisitSceneObjects(int scene, int node, int flags, int callback, int context);
 #include "Develop/Units/d3/d3_gold_scene_visit.h"
+extern int d3_ActiveScene;
 
 /* ADDRESS: GOLDDETL 0x00431ca0 */
 /* ADDRESS: GOLDDE 0x0043b6b0 */

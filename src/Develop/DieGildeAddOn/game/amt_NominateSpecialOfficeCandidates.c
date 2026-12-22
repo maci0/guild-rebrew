@@ -29,13 +29,13 @@ int he_PostEntityMessage(int id, int arg, char* text1, unsigned char flags, int 
 #endif
 #if defined(REBREW_GOLD)
 #define OFFICE_TIME gm_CurrentYear
-#define OFFICE_ENTITY_BASE 0x770b80
+#define OFFICE_ENTITY_BASE ((int) gm_EntitySlotTable)
 #elif defined(REBREW_GOLDDETL)
 #define OFFICE_TIME gm_GameTime.a
-#define OFFICE_ENTITY_BASE 0x79cd40
+#define OFFICE_ENTITY_BASE ((int) gm_EntitySlotTable)
 #else
 #define OFFICE_TIME gm_GameTime.a
-#define OFFICE_ENTITY_BASE 0x7f4ca0
+#define OFFICE_ENTITY_BASE ((int) gm_EntitySlotTable)
 #endif
 /* ADDRESS: GOLDTL 0x004ad2e0 */
 /* ADDRESS: GOLDDETL 0x0049b620 */

@@ -1,10 +1,11 @@
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+extern int gm_MapBuildingCatToGuildSlot(int k);
 /* clang-format on */
 
 #ifdef REBREW_GOLD
-#define VA_507910 0x5048e0
+#define VA_507910 ((int) gm_MapBuildingCatToGuildSlot)
 #else
 #define VA_507910 0x507910
 #endif

@@ -1,5 +1,7 @@
 /* clang-format off */
 #include <stdio.h>
+extern int vfs_GzipMagic1f;
+extern int vfs_GzipMagic8b;
 /* clang-format on */
 extern char vfs_StreamPool[];
 
@@ -8,8 +10,8 @@ int inflateInit2_(void*, int, const char*, int);
 int deflateInit2_(void*, int, int, int, int, int, const char*, int);
 unsigned int crc32(unsigned int, const unsigned char*, unsigned int);
 /* Native Gold memory-stream pool, counter and helper entries. */
-#define VFS_CLIENT_GZIP_MAGIC_1F 0x5f9004
-#define VFS_CLIENT_GZIP_MAGIC_8B 0x5f9008
+#define VFS_CLIENT_GZIP_MAGIC_1F ((int) &vfs_GzipMagic1f)
+#define VFS_CLIENT_GZIP_MAGIC_8B ((int) &vfs_GzipMagic8b)
 extern int vfs_OpenStreamCount;
 void* m_PoolAlloc(void*, int, int);
 void m_pool_free(void*, void*);

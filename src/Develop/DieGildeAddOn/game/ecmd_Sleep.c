@@ -1,5 +1,6 @@
+extern int ecmd_Sleep(int* ticks);
 #ifdef REBREW_GOLD
-#define VA_40C630 0x40b710
+#define VA_40C630 ((int) ecmd_Sleep)
 #else
 #define VA_40C630 0x40c630
 #endif

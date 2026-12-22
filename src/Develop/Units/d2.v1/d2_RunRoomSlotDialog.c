@@ -8,10 +8,11 @@ extern char* lpGebaeudePROT;
 extern int io_RightButtonReleased;
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+extern int d2_RunRoomSlotDialog(unsigned short* room, unsigned char* building, int slotCountA, int slotCountB);
 /* clang-format on */
 
 #ifdef REBREW_GOLD
-#define VA_5BDFC0 0x5b2680
+#define VA_5BDFC0 ((int) d2_RunRoomSlotDialog)
 #else
 #define VA_5BDFC0 0x5bdfc0
 #endif

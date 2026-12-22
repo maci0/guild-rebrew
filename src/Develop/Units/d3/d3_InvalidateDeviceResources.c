@@ -1,10 +1,12 @@
+extern void* d3_LineVertexBuffer;
+extern void* d3_OverlayFont;
 extern unsigned long d3_LastReleaseRefCount;
 #if defined(REBREW_GOLDDETL)
-#define D3_FONT_PTR 0x65f104
-#define D3_VB_PTR 0x65f114
+#define D3_FONT_PTR ((int) &d3_OverlayFont)
+#define D3_VB_PTR ((int) &d3_LineVertexBuffer)
 #else
-#define D3_FONT_PTR 0x6b5de4
-#define D3_VB_PTR 0x6b5df4
+#define D3_FONT_PTR ((int) &d3_OverlayFont)
+#define D3_VB_PTR ((int) &d3_LineVertexBuffer)
 #endif
 
 typedef void(__stdcall* D3_FONT_LOST_FN)(void*);

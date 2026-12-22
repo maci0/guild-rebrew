@@ -1,3 +1,4 @@
+extern void main_RunGameLoop(int skipBuildingInit);
 #if defined(REBREW_GOLD)
 #include "Develop/DieGildeAddOn/command/command.h"
 extern char io_LastKeyScancode;
@@ -104,7 +105,7 @@ void d2_RunPauseOptionsMenu(void)
 					if (d2_ShowLoadGameMenu()) {
 						main_QuitAppFlag = 1;
 						main_ExitGameLoopFlag = 1;
-						main_ExitToFrameHandler(0x53bd80);
+						main_ExitToFrameHandler(((int) main_RunGameLoop));
 					}
 					else {
 						d2_SetFormVisibility(dialog, 1);
@@ -132,7 +133,7 @@ void d2_RunPauseOptionsMenu(void)
 							cm_StepCommandQueue();
 						}
 						main_ExitGameLoopFlag = 1;
-						main_ExitToFrameHandler(0x53bd80);
+						main_ExitToFrameHandler(((int) main_RunGameLoop));
 					}
 					else {
 						d2_SetFormVisibility(dialog, 1);

@@ -8,7 +8,7 @@
 int ch_AllocMap(int mapValue)
 {
 	char* e;
-	e = m_alloc(0x14, (void*) 0x5f1a48);
+	e = m_alloc(0x14, (void*) "ch_map");
 	*(int*) (e + 0x10) = mapValue;
 	return (int) e;
 }

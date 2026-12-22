@@ -227,10 +227,10 @@ void d3_UpsampleSurface24(unsigned int* destination, unsigned int* source)
 			drr = dr - br;
 			drg = dg - bg;
 			drb = db - bb;
-			lb = 0;
-			rr = 0;
 			dlb = cb - ab;
 			dlg = cg - ag;
+			lb = 0;
+			rr = 0;
 			rg = 0;
 			rb = 0;
 			lg = 0;

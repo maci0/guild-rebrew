@@ -1,15 +1,15 @@
 extern int d2_WindowMetricsView[1];
 extern int d2_WindowVerticalMetricsView[1];
 #if defined(REBREW_GOLDDETL)
-#define PROFESSION_FORM (0x656918)
+#define PROFESSION_FORM (((int) "privillegien\\CHOOSEPROFESSION2"))
 #define PROFESSION_STAT_FORMAT (0x1451764)
-#define PROFESSION_CALLBACK (0x5bb050)
+#define PROFESSION_CALLBACK (((int) d2_RunProfessionSelectDialog))
 #define PROFESSION_ENTITY_TABLE gm_EntitySlotTable
 #define PROFESSION_ICON_TABLE ((unsigned int*) 0x144aa3c)
 #else
-#define PROFESSION_FORM (0x6ace10)
+#define PROFESSION_FORM (((int) "privillegien\\CHOOSEPROFESSION2"))
 #define PROFESSION_STAT_FORMAT (0x14ac804)
-#define PROFESSION_CALLBACK (0x5d97f0)
+#define PROFESSION_CALLBACK (((int) d2_RunProfessionSelectDialog))
 #define PROFESSION_ENTITY_TABLE (gm_EntitySlotTable)
 #define PROFESSION_ICON_TABLE ((unsigned int*) g_14a5adc)
 #endif
@@ -44,6 +44,7 @@ int gm_GetRangeStatId(int, int);
 void d2_DestroyForm(int);
 /* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
+extern unsigned int d2_RunProfessionSelectDialog(unsigned short* actor);
 /* clang-format on */
 /* Build the stat-level button row for the character sheet: lay out the
    fourteen stat gauges, label them from the opposite-stat table, then run

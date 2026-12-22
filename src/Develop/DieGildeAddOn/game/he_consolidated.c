@@ -3,10 +3,11 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include <string.h>
+extern void cut_RegisterEventCallbacks( int idx, EVENT_RUN runEvent, void* a3, void* a4, EVENT_CHECK checkEvent, unsigned char a6 );
 /* clang-format on */
 
 #ifdef REBREW_GOLD
-#define VA_4E7160 0x4e5730
+#define VA_4E7160 ((int) cut_RegisterEventCallbacks)
 #else
 #define VA_4E7160 0x4e7160
 #endif

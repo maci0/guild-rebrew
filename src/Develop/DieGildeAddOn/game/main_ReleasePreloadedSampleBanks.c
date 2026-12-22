@@ -1,3 +1,4 @@
+extern unsigned int gm_RandomSeed;
 extern int main_PreloadedSampleBanks[0x80];
 /* Drop every entry of a second pointer table. */
 
@@ -9,7 +10,7 @@ int sb_ReleaseSampleBank(char* bank_to_release);
 void main_ReleasePreloadedSampleBanks(void)
 {
 	int p;
-	for (p = 0x75df20; p < 0x75e120; p += 4) {
+	for (p = ((int) main_PreloadedSampleBanks); p < ((int) &gm_RandomSeed); p += 4) {
 		if (*(int*) p != 0) {
 			sb_ReleaseSampleBank(*(char**) p);
 		}

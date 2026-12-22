@@ -6,6 +6,6 @@ void __stdcall d2_FrameTimerCallback(int timerId, int msg, int userData, int res
 	int previous;
 
 	previous = d2_RenderedFrameCounter;
-	*(int*) 0x77251c = 0;
+	d2_RenderedFrameCounter = 0;
 	*(int*) 0x772520 = previous;
 }

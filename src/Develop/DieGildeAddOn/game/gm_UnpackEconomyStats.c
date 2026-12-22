@@ -32,7 +32,7 @@ int gm_UnpackEconomyStats(char* src)
 	*(int*) 0x91b4dc = *(int*) (src - 0x10);
 	*(int*) 0x91b4e0 = *(int*) (src - 0xc);
 	*(int*) 0x91b4e4 = *(int*) (src - 0x8);
-	*(int*) 0x91aaf4 = *(int*) (src - 0x4);
+	*(int*) &gm_CityPopulationSlope = *(int*) (src - 0x4);
 	*(int*) gm_LastCityPopTime = *(int*) src;
 	*(int*) 0x91b474 = *(int*) (src + 0x4);
 	totals[2] = 0;
@@ -63,7 +63,7 @@ L_c6:
 		goto L_c6;
 	}
 	for (i = 0; i < 5; i++) {
-		*(unsigned char*) (0x91b460 + i) = (int) ((float) totals[i] / count);
+		*(unsigned char*) (((int) gm_CitySkillAverages) + i) = (int) ((float) totals[i] / count);
 	}
 	*(unsigned char*) 0x91b465 = (int) ((float) sum / count);
 	gm_PostPeriodicCityReport();

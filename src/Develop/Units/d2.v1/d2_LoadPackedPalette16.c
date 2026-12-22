@@ -1,4 +1,5 @@
 #include <string.h>
+extern char shp_ActivePalette[];
 
 extern int d2_PackColorForPixelFormat(char a, char b, char c);
 
@@ -12,7 +13,7 @@ int d2_LoadPackedPalette16(unsigned char* src)
 	if (src == 0) {
 		return 0;
 	}
-	memcpy((void*) 0x100eb80, src, 0x400);
+	memcpy((void*) shp_ActivePalette, src, 0x400);
 	out = (unsigned short*) 0x100efa0;
 	*(int*) 0x100f1b4 = (int) out;
 	end = (unsigned short*) 0x100f1a0;

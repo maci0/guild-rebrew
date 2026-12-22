@@ -3,6 +3,8 @@
 
 #include <math.h>
 #include <string.h>
+extern char* d3_TextureBank;
+extern int vfs_RootDir;
 extern char str_rb[3];
 extern char str_d3_io_LoadAGI_obj[19];
 extern char str_d3_io_LoadAGF_poi[19];
@@ -106,15 +108,15 @@ typedef struct BGF_OBJ {
 BGF_OBJ* d3_LoadFastChunk(char*, char*, char*, int, int);
 
 #if defined(REBREW_GOLDDETL)
-#define AGF_STREAM 0x6612fc
+#define AGF_STREAM ((int) &vfs_RootDir)
 #define AGF_ANGLE_B 0x615c08
 #define AGF_ANGLE_A 0x615bc8
-#define AGF_TEXTURES 0xfe58f8
+#define AGF_TEXTURES ((int) &d3_TextureBank)
 #else
-#define AGF_STREAM 0x6b7fdc
+#define AGF_STREAM ((int) &vfs_RootDir)
 #define AGF_ANGLE_B 0x662d08
 #define AGF_ANGLE_A 0x662cc8
-#define AGF_TEXTURES 0x104049c
+#define AGF_TEXTURES ((int) &d3_TextureBank)
 #endif
 
 #pragma optimize("y", off)
@@ -336,7 +338,7 @@ BGF_OBJ* d3_LoadAGF(char* name, char* objectName, char* nametab, int namestep, i
 		while (i < n) {
 			if (list[i] == 0) {
 				for (k = 0; k < hdr.anzahl_pol; k++) {
-					if (hdr.pol[k].material > i) {
+					if (i < hdr.pol[k].material) {
 						hdr.pol[k].material--;
 					}
 				}
@@ -588,8 +590,8 @@ BGF_OBJ* d3_LoadAGF(char* name, char* objectName, char* nametab, int namestep, i
 		obj->teile[i].wert[1] = hdr.teil[i].wert[1];
 		obj->teile[i].wert[2] = hdr.teil[i].wert[2];
 		obj->teile[i].wert[3] = hdr.teil[i].wert[3];
-		obj->teile[i].wert[4] = hdr.teil[i].wert[4];
 		obj->teile[i].wert[5] = hdr.teil[i].wert[5];
+		obj->teile[i].wert[4] = hdr.teil[i].wert[4];
 	}
 	d3_FinalizeStockObjectMesh(obj, 1);
 

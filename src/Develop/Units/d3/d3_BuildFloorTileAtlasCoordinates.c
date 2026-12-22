@@ -24,7 +24,7 @@ void d3_BuildFloorTileAtlasCoordinates(float* output)
 	float* out;
 	int record;
 
-	inset = flt_1 / (float) *(unsigned int*) 0x633748;
+	inset = flt_1 / (float) *(unsigned int*) &d3_FloorTileTexResolution;
 	extent = flt_1 - inset;
 	extent = extent - inset;
 	prod1 = extent;

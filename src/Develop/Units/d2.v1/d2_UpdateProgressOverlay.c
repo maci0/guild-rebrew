@@ -16,6 +16,8 @@ void d2_UpdateHudVisibility(int show);
 void d2_MarkDialogFormControls(int v);
 int d2_CreateValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags);
 #include "Develop/Units/d2.v1/d2_gui.h"
+extern float d3_ViewportWidthF;
+extern float d3_ViewportX;
 #ifdef REBREW_GOLD
 typedef struct D2_PROGRESS_SURF {
 	int pad0;
@@ -51,7 +53,7 @@ void d2_UpdateProgressOverlay(int phase, int cur, int max)
 	float x;
 
 	if (d2_ProgressOverlayGaugeId == -1) {
-		x = *(float*) 0xfe73c8 * 0.5f + *(float*) 0xfe73a8 - 205.0f;
+		x = d3_ViewportWidthF * 0.5f + d3_ViewportX - 205.0f;
 		d2_SuppressOverlay = 1;
 		d2_ProgressOverlayStepCounter = 0;
 		d2_ProgressOverlayGaugeId = d2_CreateValueGauge(x, d2_ScreenHeight - 0x40, 0x190, 0, 0x190, 0x83, 0x42);

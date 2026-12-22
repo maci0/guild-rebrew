@@ -16,7 +16,7 @@ int ahm_SaveAlchemyData(void)
 	int i;
 
 	magic = 0x61486d52;
-	file = vfs_Tfopen("/gamedata/ai/alchemy.dfn", 0x5f8324, (int) vfs_RootDir);
+	file = vfs_Tfopen("/gamedata/ai/alchemy.dfn", ((int) "wb"), (int) vfs_RootDir);
 	if (file != 0) {
 		if (vfs_fwrite(&magic, 4, 1, file) <= 0) {
 			goto fail;

@@ -2,6 +2,7 @@
 
 #include <math.h>
 #include <string.h>
+extern pos14_7f4c00 gm_CurrentYear;
 
 typedef struct {
 	char pad0[0x164];
@@ -13,7 +14,7 @@ typedef struct {
 
 extern unsigned char g_slot_table[];
 #define ACTION_ENTITIES ((Ent*) g_slot_table)
-#define ACTION_CLOCK (*(pos14_7f4c00*) 0x770ae0)
+#define ACTION_CLOCK (gm_CurrentYear)
 
 int gm_GetOppositeStatIndex(int stat);
 int gm_MapEntityStatRange(int stat);

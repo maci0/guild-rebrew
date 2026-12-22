@@ -7,7 +7,7 @@
 void ch_DroppingObject(char* ev);
 
 #if defined(REBREW_GOLD)
-#define CH_DROP_LEFT_CALLBACK ((void (*)(CH_ACTION*)) 0x00405fb0)
+#define CH_DROP_LEFT_CALLBACK ((void (*)(CH_ACTION*)) ch_DroppingObject)
 #else
 #define CH_DROP_LEFT_CALLBACK ch_DroppingObject
 #endif

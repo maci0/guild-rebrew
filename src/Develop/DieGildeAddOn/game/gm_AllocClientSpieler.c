@@ -111,9 +111,9 @@ short gm_AllocClientSpieler(
 #define GM_ALLOC_VA_69939D 0x64391d
 #define GM_ALLOC_VA_6999D8 0x643f58
 #define GM_ALLOC_VA_6999FC 0x643f7c
-#define GM_ALLOC_VA_7F4CA0 0x79cd40
-#define GM_ALLOC_VA_869480 ((char (*)[0x300]) 0x811520)
-#define GM_ALLOC_VA_90E0A0 ((char (*)[0x300]) 0x8b6140)
+#define GM_ALLOC_VA_7F4CA0 ((int) gm_EntitySlotTable)
+#define GM_ALLOC_VA_869480 ((char (*)[0x300]) gm_EntityRelationMatrix)
+#define GM_ALLOC_VA_90E0A0 ((char (*)[0x300]) gm_RelationDeltaMatrix)
 #define GM_ALLOC_VA_14A5DBC ((char**) 0x144ad1c)
 #define GM_ALLOC_VA_14A60D0 ((char**) 0x144b030)
 #define GM_ALLOC_VA_14A62D8 ((char**) 0x144b238)

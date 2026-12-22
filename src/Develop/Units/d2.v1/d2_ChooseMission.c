@@ -33,7 +33,7 @@ void d2_DestroyForm(int);
 #if defined(REBREW_GOLD)
 #define MISSION_FORM str_special_CHOOSE_MISSION
 #define MISSION_TEXT str_ia_s_N
-#define MISSION_OBJECT(k) (*(int**) (*(char**) 0xf8f080 + (k) * 0x2ec + 0x2e8))
+#define MISSION_OBJECT(k) (*(int**) (*(char**) &d2_Controls + (k) * 0x2ec + 0x2e8))
 #else
 #define MISSION_FORM str_special_CHOOSE_MISSION
 #define MISSION_TEXT str_ia_s_N

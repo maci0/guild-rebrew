@@ -40,7 +40,7 @@ void d3_ReleaseAnim(char* a, char force)
 			return;
 		}
 		((D3_ANIM*) a)->reference_count = 0;
-		for (e = *(char**) 0xfc26e0; e != (char*) 0xfe7440; e = *(char**) (e + 0x160)) {
+		for (e = d3_AnimListHead; e != (char*) d3_AnimListSentinel; e = *(char**) (e + 0x160)) {
 			if (*(int*) (e + 0x14c) == 0) {
 				n += d3_GetAnimSize(e);
 			}

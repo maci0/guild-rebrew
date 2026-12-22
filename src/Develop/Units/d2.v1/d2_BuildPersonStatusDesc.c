@@ -13,8 +13,8 @@ typedef struct {
 /* SIZE 0x2c */
 
 #ifdef REBREW_GOLD
-#define SND_TABLE_ADDR 0x770b80
-#define SND_INDEX_ADDR 0x6f25b8
+#define SND_TABLE_ADDR ((int) gm_EntitySlotTable)
+#define SND_INDEX_ADDR ((int) &gm_LocalPlayerSlot)
 #else
 #define SND_TABLE_ADDR gm_EntitySlotTable
 #define SND_INDEX_ADDR (&gm_LocalPlayerSlot)

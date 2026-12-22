@@ -90,8 +90,8 @@ void d2_DrawFieldSliderPopup(char* f, int surf)
 	y = io_CursorYGold - g3->h / 2;
 	x += g0->w / 2 - g3->w / 2;
 	d2_DrawShapeFrame(x, y, surf, font, 3);
-	*(int*) 0xfa5f08 = x;
-	*(int*) 0xfa5f0c = y;
+	d2_SliderCaptureX = x;
+	d2_SliderCaptureY = y;
 	if (*(int*) (f + 0x12c) < 100000 && *(int*) (f + 0x12c) > -100000) {
 		d2_SetCurrentFont(d2_DefaultFontId + 1);
 		_itoa(*(int*) (f + 0x12c), buf, 10);

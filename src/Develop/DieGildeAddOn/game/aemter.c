@@ -3949,11 +3949,11 @@ extern char* g_entity_type_table;
 #if defined(REBREW_GOLD)
 #define GUILD_ENTITY_BASE ((int) g_slot_table)
 #define GUILD_BUILDING_PROTOS g_entity_type_table
-#define GUILD_PREFIX_DWORD (*(int*) 0x5f8b10)
-#define GUILD_ASSET_FORMAT ((char*) 0x600444)
-#define GUILD_ASSET_ROOT ((char*) 0x75dca0)
+#define GUILD_PREFIX_DWORD (*(int*) "gb_")
+#define GUILD_ASSET_FORMAT ((char*) "%sgebaeude/*%s.ogr")
+#define GUILD_ASSET_ROOT ((char*) d3_GroupsPath)
 #define GUILD_DATE_DWORD gm_CurrentYear
-#define GUILD_NO_PLOT ((char*) 0x60f0fc)
+#define GUILD_NO_PLOT ((char*) "amt_calc_zuenfte(): could not find a free place...")
 #define GUILD_OFFICE_START ((char*) amt_OfficeSlots + 0x360)
 #define GUILD_OFFICE_END ((int) amt_OfficeSlots)
 #else

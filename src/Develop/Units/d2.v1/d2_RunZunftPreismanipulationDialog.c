@@ -39,10 +39,10 @@ int main_RunFrameLoop(void*, int);
 #define ZUNFT_BUTTON3 txt_TextEntries[5703]
 #define ZUNFT_BOUNDS d2_UpdateWindowSpriteBounds
 #define ZUNFT_CURRENT d2_CurrentElementId
-#define ZUNFT_FLAG(id) ((*(D2_CONTROL_GOLD**) 0xf8f080)[id].value_04c)
-#define ZUNFT_SELECTED(id) ((*(D2_CONTROL_GOLD**) 0xf8f080)[id].value_02c)
-#define ZUNFT_GENDER(n) (((ENTITY_SLOT*) 0x770b80)[n].gender.u8)
-#define ZUNFT_GRADE(n) (((ENTITY_SLOT*) 0x770b80)[n].grade.u8)
+#define ZUNFT_FLAG(id) ((*(D2_CONTROL_GOLD**) &d2_Controls)[id].value_04c)
+#define ZUNFT_SELECTED(id) ((*(D2_CONTROL_GOLD**) &d2_Controls)[id].value_02c)
+#define ZUNFT_GENDER(n) (((ENTITY_SLOT*) gm_EntitySlotTable)[n].gender.u8)
+#define ZUNFT_GRADE(n) (((ENTITY_SLOT*) gm_EntitySlotTable)[n].grade.u8)
 #else
 #define ZUNFT_ENTITIES ((ENTITY_RECORD*) gm_EntitySlotTable)
 #define ZUNFT_FORM "LOCATIONS\\ZUNFTHAUS\\LEVEL1"

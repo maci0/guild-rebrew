@@ -1,7 +1,7 @@
 #include "Develop/Units/d3/d3_object.h"
 
-#define X ((int*) 0xfc50d0)
-#define Y ((int*) 0xfc50e0)
+#define X ((int*) d3_RasterVertexX)
+#define Y ((int*) d3_RasterVertexY)
 #define NEXT_VERTEX_INDEX(i) (((int*) 0x5eba80)[(i) * 2])
 #define PREVIOUS_VERTEX_INDEX(i) (((int*) 0x5eba80)[(i) * 2 + 1])
 #define SET_LEFT_EDGE(a, b) ((void (*)(int, int)) 0x45a660)(a, b)

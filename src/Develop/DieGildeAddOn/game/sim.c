@@ -1158,11 +1158,11 @@ void gm_CollectPopulationStats(void)
 	int idx;
 	float* max_health_cursor;
 #if defined(REBREW_GOLDDETL)
-	const int entityTableEnd = 0x802140;
+	const int entityTableEnd = ((int) g_entity_base);
 #elif defined(REBREW_GOLD)
-	const int entityTableEnd = 0x7d5f80;
+	const int entityTableEnd = ((int) g_entity_base);
 #else
-	const int entityTableEnd = 0x85a0a0;
+	const int entityTableEnd = ((int) g_entity_base);
 #endif
 
 	entity_record = gm_EntitySlotTable;

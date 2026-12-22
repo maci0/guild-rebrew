@@ -10,7 +10,7 @@ typedef D2_CONTROL_GOLD D2_SCROLL_STEP_ENT;
 int d2_GetControlValue(int slot);
 void d2_MoveElement(short x, short y, int id);
 
-#define SCROLL_WINDOW(win) (&((D2_SCROLL_STEP_WIN*) 0xf8f120)[win])
+#define SCROLL_WINDOW(win) (&((D2_SCROLL_STEP_WIN*) d2_Windows)[win])
 #define SCROLL_ELEMENTS ((D2_SCROLL_STEP_ENT*) d2_Controls)
 #define SCROLL_X(w) ((w)->scroll)
 #define SCROLL_PREVIOUS_X(w) (*(int*) ((char*) (w) + 0x24c))

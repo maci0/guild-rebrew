@@ -65,20 +65,21 @@ int io_FormatTextBuffer(char*, int, ...);
 int __ftol(void);
 int sprintf(char*, char*, ...);
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+extern void d3_AnimateBuildStage(char* obj, char* buildAction);
 double sqrt(double);
 
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x55a440: addresses read from its body (D18) */
-#define ADDR_68149C 0x62baec
+#define ADDR_68149C ((int) "dummy_TUER")
 #elif defined(REBREW_GOLD)
-#define ADDR_68149C 0x602834
+#define ADDR_68149C ((int) "dummy_TUER")
 extern unsigned char* lpGebaeudeINST;
 #else
-#define ADDR_68149C 0x68149c
+#define ADDR_68149C ((int) "dummy_TUER")
 #endif
 #if defined(REBREW_GOLDDETL)
-#define HAUSBAU_VISITOR 0x57da80
+#define HAUSBAU_VISITOR ((int) lc_CollectVegetationObjects)
 #define HAUSBAU_SCRIPT_A 0x6a7dd4
-#define HAUSBAU_CALLBACK 0x559d10
+#define HAUSBAU_CALLBACK ((int) d3_AnimateBuildStage)
 #define HAUSBAU_FORMAT 0x6a7d60
 #define HAUSBAU_SCRIPT_B 0x6a7db8
 #define HAUSBAU_SCRIPT_C 0x6a7da0
@@ -86,25 +87,25 @@ extern unsigned char* lpGebaeudeINST;
 #define HAUSBAU_VOICE 0x6a7d7c
 #define HAUSBAU_FINAL 0x6a7d68
 #elif defined(REBREW_GOLD)
-#define HAUSBAU_VISITOR 0x58fa00
+#define HAUSBAU_VISITOR ((int) lc_CollectVegetationObjects)
 #define HAUSBAU_SCRIPT_A 0x628d84
-#define HAUSBAU_CALLBACK 0x56b9a0
-#define HAUSBAU_FORMAT 0x628d10
+#define HAUSBAU_CALLBACK ((int) d3_AnimateBuildStage)
+#define HAUSBAU_FORMAT ((int) "he_%i")
 #define HAUSBAU_SCRIPT_B 0x628d68
 #define HAUSBAU_SCRIPT_C 0x628d50
 #define HAUSBAU_MESSAGE 0x628d3c
 #define HAUSBAU_VOICE 0x628d2c
 #define HAUSBAU_FINAL 0x628d18
 #else
-#define HAUSBAU_VISITOR 0x5982d0
-#define HAUSBAU_SCRIPT_A 0x6a7dd4
-#define HAUSBAU_CALLBACK 0x573d90
-#define HAUSBAU_FORMAT 0x6a7d60
-#define HAUSBAU_SCRIPT_B 0x6a7db8
-#define HAUSBAU_SCRIPT_C 0x6a7da0
-#define HAUSBAU_MESSAGE 0x6a7d8c
+#define HAUSBAU_VISITOR ((int) lc_CollectVegetationObjects)
+#define HAUSBAU_SCRIPT_A ((int) "SpecialEvents\\Hausbau.esc")
+#define HAUSBAU_CALLBACK ((int) d3_AnimateBuildStage)
+#define HAUSBAU_FORMAT ((int) "he_%i")
+#define HAUSBAU_SCRIPT_B ((int) "SpecialEvents\\Hausbau_2.esc")
+#define HAUSBAU_SCRIPT_C ((int) "Effekte/geb_bauen.esc")
+#define HAUSBAU_MESSAGE ((int) "_NACHRICHTEN_HS_49")
 #define HAUSBAU_VOICE 0x6a7d7c
-#define HAUSBAU_FINAL 0x6a7d68
+#define HAUSBAU_FINAL ((int) "_NACHRICHTEN_HS_50")
 #endif
 /* ADDRESS: GOLDTL 0x005744c0 */
 /* ADDRESS: GOLDDETL 0x0055a440 */

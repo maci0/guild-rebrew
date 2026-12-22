@@ -29,7 +29,7 @@ int io_AppendText(char*, ...);
 #define LANDKARTE_FORM "Misc\\Landkarte2"
 #define LANDKARTE_WINDOW d2_CurrentWindowId
 #define LANDKARTE_CONTEXT (*(int*) 0x6ed930)
-#define LANDKARTE_MAP_CONTEXT (*(int*) 0x6f26ac)
+#define LANDKARTE_MAP_CONTEXT (d2_CityMapPreviewSurface)
 #define LANDKARTE_WINDOW_MODE (((GOLD_GUI_WINDOW*) d2_CurrentWindow)->map_preview_enabled)
 #else
 #define LANDKARTE_FORM s_6ab3e4

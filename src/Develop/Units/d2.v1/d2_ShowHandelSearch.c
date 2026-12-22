@@ -67,17 +67,17 @@ typedef struct {
 #if defined(REBREW_GOLDDETL)
 #define ADDR_1015F4C 0xfbb3ac
 #define ADDR_14A79C0 0x144c920
-#define ADDR_7F4CA0 0x79cd40
+#define ADDR_7F4CA0 ((int) gm_EntitySlotTable)
 #define ADDR_85A0A4 0x802144
 #define ADDR_14AB324 0x1450284
-#define ADDR_774654 0x71d770
+#define ADDR_774654 ((int) &d2_DialogCloseRequested)
 #else
 #define ADDR_1015F4C 0x1015f4c
 #define ADDR_14A79C0 0x14a79c0
-#define ADDR_7F4CA0 0x7f4ca0
+#define ADDR_7F4CA0 ((int) gm_EntitySlotTable)
 #define ADDR_85A0A4 0x85a0a4
 #define ADDR_14AB324 0x14ab324
-#define ADDR_774654 0x774654
+#define ADDR_774654 ((int) &d2_DialogCloseRequested)
 #endif
 /* ADDRESS: GOLDTL 0x0059e740 */
 /* ADDRESS: GOLDDETL 0x005835c0 */

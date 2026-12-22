@@ -1,3 +1,5 @@
+extern int main_NextVideoId;
+extern short main_MovieWindowClassAtom;
 __declspec(dllimport) long __stdcall CoInitialize(void*);
 
 #if defined(REBREW_GOLD)
@@ -13,12 +15,12 @@ int main_InitComMovieState(void)
 #else
 #if defined(REBREW_GOLDDETL)
 #define COINITIALIZE_SLOT 0x6153b4
-#define MOVIE_STATE 0x14714bc
-#define MOVIE_FLAGS 0x14714b8
+#define MOVIE_STATE ((int) &main_NextVideoId)
+#define MOVIE_FLAGS ((int) &main_MovieWindowClassAtom)
 #else
 #define COINITIALIZE_SLOT 0x662470
-#define MOVIE_STATE 0x14cc5bc
-#define MOVIE_FLAGS 0x14cc5b8
+#define MOVIE_STATE ((int) &main_NextVideoId)
+#define MOVIE_FLAGS ((int) &main_MovieWindowClassAtom)
 #endif
 
 /* ADDRESS: GOLDTL 0x0041e620 */

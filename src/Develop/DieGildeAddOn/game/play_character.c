@@ -14,21 +14,21 @@ void ch_RunAnimationScript();
 #include "Develop/Units/Error/error_message.h"
 
 #ifdef REBREW_GOLD
-#define VA_40D130 0x40c210
+#define VA_40D130 ((int) PlayCharacterAniScriptInt)
 #else
 #define VA_40D130 0x40d130
 #endif
 
 #ifdef REBREW_GOLD
-#define VA_40CFB0 0x40c090
-#define VA_40CFF0 0x40c0d0
+#define VA_40CFB0 ((int) ch_RunAnimationScript)
+#define VA_40CFF0 ((int) PlayCharacterAniScript)
 #else
 #define VA_40CFB0 0x40cfb0
 #define VA_40CFF0 0x40cff0
 #endif
 
 #ifdef REBREW_GOLD
-#define VA_40CEE0 0x40bfc0
+#define VA_40CEE0 ((int) PlayCharacterAniSound)
 #else
 #define VA_40CEE0 0x40cee0
 #endif

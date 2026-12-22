@@ -1,11 +1,12 @@
 /* clang-format off */
 #include "Develop/Units/d3/d3_object.h"
 #include <math.h>
+extern float d3_FrustumCornerRays[];
 /* clang-format on */
 
 /* shortcut: native views remain until Gold storage ownership is bound. */
-#define d3_SKY_VIEWPORT ((int*) 0xfc2930)
-#define d3_SKY_CORNER_RAYS ((float (*)[4]) 0xfc2960)
+#define d3_SKY_VIEWPORT ((int*) d3_ViewportRect)
+#define d3_SKY_CORNER_RAYS ((float (*)[4]) d3_FrustumCornerRays)
 
 /* ADDRESS: GOLDDE 0x0045d690 */
 void d3_ResetSkyDomeVertices(register char* sky, char flags)

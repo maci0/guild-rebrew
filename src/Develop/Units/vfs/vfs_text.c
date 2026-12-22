@@ -5,7 +5,7 @@
 /* clang-format on */
 
 #ifdef REBREW_GOLD
-#define VA_42D630 0x42e2e0
+#define VA_42D630 ((int) txt_FindTextBank)
 #else
 #define VA_42D630 0x42d630
 #endif
@@ -21,6 +21,7 @@ typedef struct {
 extern char txt_TextRecords[][0x50];
 /* clang-format off */
 #include "Develop/Units/vfs/txt_text_entries.h"
+extern int txt_FindTextBank(const char* name);
 /* clang-format on */
 typedef struct VFS_DIR VFS_DIR;
 extern VFS_DIR* vfs_RootDir;

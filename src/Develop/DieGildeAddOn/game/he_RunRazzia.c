@@ -37,7 +37,7 @@ void he_AssignActionSlot(char*, char*, unsigned int, char*);
 void he_FreeAction(char*);
 
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x534830: addresses read from its body (D18) */
-#define ADDR_6A5AD8 0x64fd48
+#define ADDR_6A5AD8 ((int) "Razzia")
 #define ADDR_7F4E0C 0x79ceac
 #define ADDR_85A20C 0x8022ac
 #elif defined(                                                                                                         \

@@ -1,6 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+extern int ai_ActiveMethodStack[];
 #ifdef REBREW_GOLD
-#define VA_100AF80 0xf86900
+#define VA_100AF80 ((int) ai_ActiveMethodStack)
 #else
 #define VA_100AF80 0x100af80
 #endif

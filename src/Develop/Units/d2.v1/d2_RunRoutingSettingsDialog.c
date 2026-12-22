@@ -31,9 +31,10 @@ void d2_SetValueGaugeStepLabels(int slot, int labelCount, int label1, int label2
 #endif
 int main_RunFrameLoop(void*, int);
 #include "Develop/DieGildeAddOn/game/spiel.h"
+extern void d2_RunRoutingSettingsDialog(char* p, int arg);
 
 #ifdef REBREW_GOLD
-#define VA_4BF8E0 0x4bf080
+#define VA_4BF8E0 ((int) d2_RunRoutingSettingsDialog)
 #else
 #define VA_4BF8E0 0x4bf8e0
 #endif

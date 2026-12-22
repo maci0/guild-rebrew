@@ -1,4 +1,5 @@
 #include "Develop/Units/d2.v1/d2_win.h"
+extern char d2_UiCenterScale[];
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d2.v1/gold_window.h"
@@ -15,7 +16,7 @@ void d2_MoveElement(short x, short y, int slot);
 #define CENTER_H(w) ((w)->height)
 #define CENTER_ID(w) ((w)->id)
 #define CENTER_ORIGIN (*(int*) &d2_ScreenHalfWidth)
-#define CENTER_SCALE (*(float*) 0x5fe708)
+#define CENTER_SCALE (*(float*) d2_UiCenterScale)
 #define CENTER_SCREEN_WIDTH d2_ViewportWidth
 #define CENTER_SCREEN_HEIGHT d2_ScreenHeight
 #define CENTER_MOVE d2_MoveElement

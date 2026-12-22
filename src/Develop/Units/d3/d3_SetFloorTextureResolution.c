@@ -17,7 +17,7 @@ void d3_SetFloorTextureResolution(unsigned int n)
 		++shift;
 	}
 	*(unsigned char*) 0x633751 = 2;
-	*(unsigned int*) 0x633748 = 1 << shift;
+	*(unsigned int*) &d3_FloorTileTexResolution = 1 << shift;
 	*(unsigned char*) 0x633750 = 6 - shift;
 	level = (n >> 7);
 	if (level <= 2) {

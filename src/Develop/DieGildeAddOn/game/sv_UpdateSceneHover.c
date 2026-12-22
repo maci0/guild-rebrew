@@ -35,7 +35,7 @@ int io_FormatTextBuffer(char* buf, int a, int b);
 #define ADDR_679060 0x623dd8
 #define ADDR_7E46C0 0x78c800
 #elif defined(REBREW_GOLD)
-#define ADDR_679060 0x5f8318
+#define ADDR_679060 ((int) "%s")
 #define ADDR_7E46C0 0x760640
 #else
 #define ADDR_679060 0x679060
@@ -358,13 +358,13 @@ int gm_FormatEntityTitleAndName(int a1, int a2, int a3, char* a4);
 int io_FormatTextBuffer(char* buf, int a, int b);
 
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x518760: addresses read from its body (D18) */
-#define ADDR_679060 0x623dd8
+#define ADDR_679060 ((int) "%s")
 #define ADDR_7E46C0 0x78c800
 #elif defined(REBREW_GOLD)
 #define ADDR_679060 0x5f8318
 #define ADDR_7E46C0 0x760640
 #else
-#define ADDR_679060 0x679060
+#define ADDR_679060 ((int) "%s")
 #define ADDR_7E46C0 0x7e46c0
 #endif
 typedef struct SV_STATUS_TEXT_CACHE {

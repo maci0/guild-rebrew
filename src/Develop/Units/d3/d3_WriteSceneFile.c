@@ -38,12 +38,12 @@ void d3_WriteSceneFile(char* path, int supplied)
 	vfs_WriteVec3(stream, (int*) 0x633b1c);
 	vfs_WriteDword(stream, *(unsigned int*) (d3_ActiveScene + 0xb4));
 	vfs_WriteDword(stream, *(unsigned int*) 0x6334a0);
-	vfs_WriteDword(stream, *(unsigned int*) 0xfc29bc);
-	vfs_WriteDword(stream, *(unsigned int*) 0xfc5340);
+	vfs_WriteDword(stream, *(unsigned int*) &d3_SceneFogStart);
+	vfs_WriteDword(stream, *(unsigned int*) &d3_SceneFogEnd);
 	for (k = 0; k < 7; k++) {
-		vfs_WriteVec3(stream, (int*) &((D3_SCENE_SLOT*) 0xfba9c0)[k].a);
-		vfs_WriteVec3(stream, (int*) &((D3_SCENE_SLOT*) 0xfba9c0)[k].b);
-		p = (unsigned int*) &((D3_SCENE_SLOT*) 0xfba9c0)[k].pal[0].f4;
+		vfs_WriteVec3(stream, (int*) &((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[k].a);
+		vfs_WriteVec3(stream, (int*) &((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[k].b);
+		p = (unsigned int*) &((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[k].pal[0].f4;
 		for (i = 0; i < 6; i++) {
 			vfs_WriteDword(stream, p[-1]);
 			vfs_WriteDword(stream, p[0]);

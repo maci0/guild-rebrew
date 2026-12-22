@@ -1,5 +1,6 @@
 /* clang-format off */
 #include "Develop/Units/m_alloc/m_alloc.h"
+extern int dd_ComResult;
 /* clang-format on */
 void d3_EvictOrCacheSurface(void*);
 
@@ -16,12 +17,12 @@ void d3_ReleaseSceneResourceData(char* s)
 	else {
 		p = *(int**) (s + 0x64);
 		if (p) {
-			*(int*) 0x146356c = (*(int(__stdcall**)(int*))(*p + 8))(p);
+			dd_ComResult = (*(int(__stdcall**)(int*))(*p + 8))(p);
 			*(int*) (s + 0x64) = 0;
 		}
 		p = *(int**) (s + 0x60);
 		if (p) {
-			*(int*) 0x146356c = (*(int(__stdcall**)(int*))(*p + 8))(p);
+			dd_ComResult = (*(int(__stdcall**)(int*))(*p + 8))(p);
 			*(int*) (s + 0x60) = 0;
 		}
 	}

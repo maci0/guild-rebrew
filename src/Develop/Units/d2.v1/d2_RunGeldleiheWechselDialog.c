@@ -68,7 +68,7 @@ void d2_BuildItemList(void*, int, int, int);
 #define WECHSEL_FONT(id) (((D2_CONTROL_GOLD*) d2_Controls)[id].font)
 #define WECHSEL_WINDOW_X (((GOLD_GUI_WINDOW*) d2_CurrentWindow)->x)
 #define WECHSEL_WINDOW_Y (((GOLD_GUI_WINDOW*) d2_CurrentWindow)->y)
-#define WECHSEL_MARGIN(n) (((GOLD_GUI_WINDOW*) 0xf8f120)[i].margin[n])
+#define WECHSEL_MARGIN(n) (((GOLD_GUI_WINDOW*) d2_Windows)[i].margin[n])
 #else
 #define WECHSEL_FORM str_locations_geldleihe_Wechsel
 #define WECHSEL_EMPTY str_empty

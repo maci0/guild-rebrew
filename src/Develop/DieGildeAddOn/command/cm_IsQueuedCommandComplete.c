@@ -1,5 +1,6 @@
 #include "Develop/DieGildeAddOn/command/client_queued_packet.h"
 #include "Develop/DieGildeAddOn/command/command.h"
+extern void main_RunGameLoop(int skipBuildingInit);
 
 /* ADDRESS: GOLD 0x004c3850 */
 /* ADDRESS: GOLDTL 0x004c41c0 */
@@ -56,13 +57,13 @@ extern int cm_LastRequCount;
 void main_ExitToFrameHandler(int);
 
 #if defined(REBREW_GOLD)
-#define CM_EXEC_EXIT_HANDLER 0x53bd80
+#define CM_EXEC_EXIT_HANDLER ((int) main_RunGameLoop)
 #define CM_EXEC_DISPATCH_TABLE 0x60bd78
 #elif defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x4b2510: addresses read from its body (D18) */
-#define CM_EXEC_EXIT_HANDLER 0x52a150
+#define CM_EXEC_EXIT_HANDLER ((int) main_RunGameLoop)
 #define CM_EXEC_DISPATCH_TABLE 0x635030
 #else
-#define CM_EXEC_EXIT_HANDLER 0x5438c0
+#define CM_EXEC_EXIT_HANDLER ((int) main_RunGameLoop)
 #define CM_EXEC_DISPATCH_TABLE 0x68a9e0
 #endif
 /* ADDRESS: GOLD 0x004c4190 */

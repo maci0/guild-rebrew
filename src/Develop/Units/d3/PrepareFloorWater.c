@@ -257,7 +257,7 @@ void PrepareFloorWater(char* floor)
 	}
 
 	outer_index = 0;
-	if (((D3_FLOOR_TL*) floor)->heightGridSide > 0) {
+	if (0 < ((D3_FLOOR_TL*) floor)->heightGridSide) {
 		do {
 			texture_slot_or_open_span = 0;
 			column_index = 0;
@@ -617,7 +617,7 @@ void PrepareFloorWater(char* floor)
 									if (mask_byte_or_vertex_index == 0) {
 										texture_slot_or_open_span = 0;
 										*(int*) (datensatz + 0xc) = sample_or_cell_cursor - 1;
-										if (sample_or_cell_cursor - 1 > *(int*) (datensatz + 8)) {
+										if (*(int*) (datensatz + 8) < sample_or_cell_cursor - 1) {
 											neighbor_or_vertex_count +=
 												sample_or_cell_cursor - 1 - *(int*) (datensatz + 8) + 1;
 											datensatz += 20;

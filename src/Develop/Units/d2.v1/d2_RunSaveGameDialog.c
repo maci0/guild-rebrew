@@ -78,8 +78,8 @@ void d2_DestroyForm(int);
 extern Blob g_766320;
 #define SAVE_MENU_COPY_PREVIEW(src) (g_766320 = *(src))
 #define SAVE_MENU_WINDOW_STATE(id) (*(int*) (0xf8f370 + (id) * 0x3c4))
-#define SAVE_MENU_HOVER_PARENT (d2_Controls[((GuiWin*) 0xf8f120)[d2_HoveredWindow].id].parent)
-#define SAVE_MENU_WINDOW(id) (&((GuiWin*) 0xf8f120)[id])
+#define SAVE_MENU_HOVER_PARENT (d2_Controls[((GuiWin*) d2_Windows)[d2_HoveredWindow].id].parent)
+#define SAVE_MENU_WINDOW(id) (&((GuiWin*) d2_Windows)[id])
 #define SAVE_MENU_CONTROL_X(id) (d2_Controls[id].x)
 #define SAVE_MENU_CONTROL_Y(id) (d2_Controls[id].y)
 #define s_6acfdc "menu\\loadgame_new"

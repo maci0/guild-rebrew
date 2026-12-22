@@ -10,7 +10,7 @@ void he_PostEntityMessage(int, int, void*, int, int, void*);
 
 #if defined(REBREW_GOLD)
 #define str_NACHRICHTEN_FRIEDHOF_08 "_NACHRICHTEN_FRIEDHOF_08"
-#define GRAVE_ACTION_NAME(i) (((int*) 0x5eecd0)[i])
+#define GRAVE_ACTION_NAME(i) (((int*) he_GraveSlotTextIds)[i])
 #else
 #define GRAVE_ACTION_NAME(i) (*(int*) ((int) &he_GraveSlotTextIds + (i) * 4))
 #endif

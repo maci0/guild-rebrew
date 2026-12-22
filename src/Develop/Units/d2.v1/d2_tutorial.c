@@ -32,11 +32,11 @@ void d2_CloseTutorialProgress(void)
 }
 
 #if defined(REBREW_GOLDDETL)
-#define TUTORIAL_STATE 0x618de0
+#define TUTORIAL_STATE ((int) &d2_TutorialState)
 #elif defined(REBREW_GOLD)
-#define TUTORIAL_STATE 0x5eec60
+#define TUTORIAL_STATE ((int) &d2_TutorialState)
 #else
-#define TUTORIAL_STATE 0x665f08
+#define TUTORIAL_STATE ((int) &d2_TutorialState)
 #endif
 
 /* ADDRESS: GOLDTL 0x005809d0 */

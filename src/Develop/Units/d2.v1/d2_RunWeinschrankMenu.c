@@ -1,6 +1,7 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
+extern void d2_RunWeinschrankMenu(void);
 #ifdef REBREW_GOLD
-#define VA_5A4030 0x59ae50
+#define VA_5A4030 ((int) d2_RunWeinschrankMenu)
 #else
 #define VA_5A4030 0x5a4030
 #endif

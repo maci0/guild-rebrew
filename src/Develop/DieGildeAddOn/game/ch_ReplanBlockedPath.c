@@ -2,6 +2,8 @@
 #include "Develop/DieGildeAddOn/game/ch_action.h"
 
 #include <math.h>
+extern char ch_WalkPathCells[];
+extern float ch_WalkPathWorldOffset[3];
 extern char str_ch_GetNewPath[14];
 extern char d3_Universes[];
 extern void* ch_PathGridMap;
@@ -32,30 +34,25 @@ char d3_SampleHeightmap(float*, float*, int*, int*, float*);
 	d3_SampleHeightmap((float*) (map), (float*) (pos), (int*) (x), (int*) (y), (float*) (height))
 #define m_alloc(size, tag) ((unsigned int) m_alloc(size, tag))
 #define m_FreeTracked(ptr) m_FreeTracked((void*) (ptr))
-#define ch_PathGridMap (*(void**) 0x63108c)
-#define flt_50_0 (*(float*) 0x5eb7f4)
-#define flt_0_5 (*(float*) 0x5eb7ac)
 #define flt_1_0 flt_1
 #define CH_PATH_CONTEXT_STRIDE 0x3e0
 #define CH_PATH_RESULT 0x14696e0
 #define CH_PATH_STORAGE 0x14686e0
-#define CH_PATH_OFFSET_X 0x631068
+#define CH_PATH_OFFSET_X ((int) ch_WalkPathWorldOffset)
 #define CH_PATH_OFFSET_Y 0x63106c
 #define CH_PATH_OFFSET_Z 0x631070
 #elif defined(REBREW_GOLDDETL)
 #define CH_PATH_CONTEXT_STRIDE 0x3dc
-#define ch_PathGridMap (*(void**) 0x0065ef7c)
-#define flt_1_0 (*(float*) 0x006157c0)
 #define CH_PATH_RESULT 0x01475b20
 #define CH_PATH_STORAGE 0x01474b20
-#define CH_PATH_OFFSET_X 0x0065ef58
+#define CH_PATH_OFFSET_X ((int) ch_WalkPathWorldOffset)
 #define CH_PATH_OFFSET_Y 0x0065ef5c
 #define CH_PATH_OFFSET_Z 0x0065ef60
 #else
 #define CH_PATH_CONTEXT_STRIDE 0x3dc
 #define CH_PATH_RESULT 0x014d0c20
-#define CH_PATH_STORAGE 0x014cfc20
-#define CH_PATH_OFFSET_X 0x006b5c38
+#define CH_PATH_STORAGE ((int) ch_WalkPathCells)
+#define CH_PATH_OFFSET_X ((int) ch_WalkPathWorldOffset)
 #define CH_PATH_OFFSET_Y 0x006b5c3c
 #define CH_PATH_OFFSET_Z 0x006b5c40
 #endif

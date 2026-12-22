@@ -101,9 +101,9 @@ int sbs_Compile(char* name)
 					if (result == 0) {
 						do {
 							*(*(char**) (sb_BankListHead + 0x138) + n1 + 0x36) = 1;
-							*(int*) (*(char**) (sb_BankListHead + 0x138) + n1) = offset;
-							*(int*) (*(char**) (sb_BankListHead + 0x138) + n1 + 0x38) = 0;
 							*(int*) (*(char**) (sb_BankListHead + 0x138) + n1 + 0x3c) = 0;
+							*(int*) (*(char**) (sb_BankListHead + 0x138) + n1 + 0x38) = 0;
+							*(int*) (*(char**) (sb_BankListHead + 0x138) + n1) = offset;
 							p = (char*) (root + offset);
 							result = sbs_ExtractBaseName(node, *(char**) (sb_BankListHead + 0x138) + n1 + 4, 0x32);
 							if (result == 0) {

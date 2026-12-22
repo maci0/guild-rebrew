@@ -63,13 +63,10 @@ void gm_ResetDynastySlot(int);
 #if defined(REBREW_GOLD)
 void d2_CenterTopLevelWindows(int);
 #define d2_CenterDialogWindows d2_CenterTopLevelWindows
-#define d2_StartScreenFade ((char* (*)(int, int, int, int, char*, int, int) ) 0x4767c0)
-#define d2_ReleaseOverlaySprite ((void (*)(unsigned char*)) 0x476850)
-#define gm_FindNextFilteredEntity ((int (*)(void)) 0x501030)
-#define d2_ToggleActionPopupBar ((void (*)(int)) 0x53dc50)
-#define d2_SetBackdropResource ((void (*)(int)) 0x46cfc0)
-#define d2_UpdateScrollPerga ((void (*)(void)) 0x52fb00)
-#define gm_GameTime ((char*) 0x770ae0)
+#define d2_StartScreenFade ((char* (*)(int, int, int, int, char*, int, int) ) d2_CreateOverlaySprite)
+#define d2_ReleaseOverlaySprite ((void (*)(unsigned char*)) d2_FreeOverlaySprite)
+#define d2_SetBackdropResource ((void (*)(int)) d2_DrawSpritesWithSurfaceRestore)
+#define gm_GameTime ((char*) &gm_CurrentYear)
 extern char str_BLACK[6];
 extern char str_RollenKurz_s_01[16];
 extern unsigned char g_slot_table[];
@@ -103,6 +100,8 @@ extern char str_L_s_i_R_T_A[18];
 #define ADDR_7F4E09 ((int) (gm_EntitySlotTable + 0x169))
 /* Keep this include here to preserve compiler declaration order. */
 #include "Develop/DieGildeAddOn/game/tax_slots.h"
+extern int gm_CurrentYear;
+extern unsigned char* d2_CreateOverlaySprite(int, int, int, int, char*, int, int);
 /* ADDRESS: GOLD 0x00539ad0 */
 /* ADDRESS: GOLDTL 0x00541620 */
 /* ADDRESS: GOLDDETL 0x00527eb0 */

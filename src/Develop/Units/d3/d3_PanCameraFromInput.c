@@ -26,21 +26,21 @@ extern float g_773e24[3];
 extern float g_774748;
 extern float g_773df4;
 #if defined(REBREW_GOLD)
-#define PAN_6A2570 0x623820
+#define PAN_6A2570 ((int) &d3_CameraPanSpeedScale)
 #define PAN_773E24 0x6f1c74
 #define PAN_773E28 0x6f1c78
 #define PAN_773E2C 0x6f1c7c
 #define PAN_774748 0x6f238c
 #define PAN_773DF4 0x6f1c44
 #elif defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x514440: 0x514aba, 0x514d40..0x514d69 */
-#define PAN_6A2570 0x64caa8
+#define PAN_6A2570 ((int) &d3_CameraPanSpeedScale)
 #define PAN_773E24 0x71d144
 #define PAN_773E28 0x71d148
 #define PAN_773E2C 0x71d14c
 #define PAN_774748 0x71d864
 #define PAN_773DF4 0x71d114
 #else
-#define PAN_6A2570 0x6a2570
+#define PAN_6A2570 ((int) &d3_CameraPanSpeedScale)
 #define PAN_773E24 0x773e24
 #define PAN_773E28 0x773e28
 #define PAN_773E2C 0x773e2c
@@ -84,8 +84,8 @@ int d3_PanCameraFromInput(void)
 	pos = io_ActiveCursorX;
 	d3_CameraPanLastTick = gm_GameTicks;
 	step = 5.0 * f;
-	if ((io_ActiveCursorY ==d2_MouseTopBoundary && pos < io_MouseLeftBound + 0x40) ||
-		(io_ActiveCursorY< d2_MouseTopBoundary + 0x40 && pos == io_MouseLeftBound)) {
+	if ((io_ActiveCursorY == d2_MouseTopBoundary && pos < io_MouseLeftBound + 0x40) ||
+		(io_ActiveCursorY < d2_MouseTopBoundary + 0x40 && pos == io_MouseLeftBound)) {
 		if (d3_CameraPanVelY == 0.0f) {
 			d3_CameraPanVelY = 10.0f;
 		}
@@ -101,8 +101,8 @@ int d3_PanCameraFromInput(void)
 		d2_CursorStateId = 5;
 		goto done;
 	}
-	if ((io_ActiveCursorY ==d2_MouseTopBoundary && pos > d2_MouseRightBoundary - 0x40) ||
-		(io_ActiveCursorY< d2_MouseTopBoundary + 0x40 && pos == d2_MouseRightBoundary)) {
+	if ((io_ActiveCursorY == d2_MouseTopBoundary && pos > d2_MouseRightBoundary - 0x40) ||
+		(io_ActiveCursorY < d2_MouseTopBoundary + 0x40 && pos == d2_MouseRightBoundary)) {
 		if (d3_CameraPanVelY == 0.0f) {
 			d3_CameraPanVelY = 10.0f;
 		}
@@ -118,8 +118,8 @@ int d3_PanCameraFromInput(void)
 		d2_CursorStateId = 6;
 		goto done;
 	}
-	if ((io_ActiveCursorY ==d2_MouseBottomBoundary && pos > d2_MouseRightBoundary - 0x40) ||
-		(io_ActiveCursorY> d2_MouseBottomBoundary - 0x40 && pos == d2_MouseRightBoundary)) {
+	if ((io_ActiveCursorY == d2_MouseBottomBoundary && pos > d2_MouseRightBoundary - 0x40) ||
+		(io_ActiveCursorY > d2_MouseBottomBoundary - 0x40 && pos == d2_MouseRightBoundary)) {
 		if (d3_CameraPanVelY == 0.0f) {
 			d3_CameraPanVelY = -10.0f;
 		}
@@ -135,8 +135,8 @@ int d3_PanCameraFromInput(void)
 		d2_CursorStateId = 8;
 		goto done;
 	}
-	if ((io_ActiveCursorY ==d2_MouseBottomBoundary && pos < io_MouseLeftBound + 0x40) ||
-		(io_ActiveCursorY> d2_MouseBottomBoundary - 0x40 && pos == io_MouseLeftBound)) {
+	if ((io_ActiveCursorY == d2_MouseBottomBoundary && pos < io_MouseLeftBound + 0x40) ||
+		(io_ActiveCursorY > d2_MouseBottomBoundary - 0x40 && pos == io_MouseLeftBound)) {
 		if (d3_CameraPanVelY == 0.0f) {
 			d3_CameraPanVelY = -10.0f;
 		}
@@ -154,8 +154,8 @@ int d3_PanCameraFromInput(void)
 	}
 	if (pos != io_MouseLeftBound && !io_LeftKeyDown) {
 		if (pos != d2_MouseRightBoundary && !io_RightKeyDown) {
-			if (io_ActiveCursorY!= d2_MouseBottomBoundary && !io_DownKeyDown) {
-				if (io_ActiveCursorY ==d2_MouseTopBoundary || io_UpKeyDown) {
+			if (io_ActiveCursorY != d2_MouseBottomBoundary && !io_DownKeyDown) {
+				if (io_ActiveCursorY == d2_MouseTopBoundary || io_UpKeyDown) {
 					if (d3_CameraPanVelY == 0.0f) {
 						d3_CameraPanVelY = 10.0f;
 					}

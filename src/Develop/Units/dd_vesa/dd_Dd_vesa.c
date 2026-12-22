@@ -709,8 +709,8 @@ int __stdcall dd_EnumDevicesCallback(
 	memcpy(dest[0], guid, size);
 	strcpy((char*) (device + 0x10), description);
 	strcpy((char*) (device + 0x110), name);
-	dest[0] = device + 0x210;
 	size = 0xfc;
+	dest[0] = device + 0x210;
 	memcpy(dest[0], caps, size);
 	device[0x30d] |= 4;
 	dd_ExtractDeviceCaps(device + 0x210, device);

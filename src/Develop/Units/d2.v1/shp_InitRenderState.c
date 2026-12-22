@@ -1,3 +1,4 @@
+extern unsigned short shp_HalfPixelMask16;
 extern int shp_ShapeBlendMode;
 extern int shp_SuppressDraw;
 #if defined(REBREW_GOLD)
@@ -56,7 +57,7 @@ int shp_InitRenderState(int suppressDraw, int blendMode)
 	shp_ShapeBlendMode = blendMode;
 	*(int*) 0x7725f4 = 1;
 	shp_SuppressDraw = suppressDraw;
-	*(unsigned short*) 0x100eb6c = 0xbdef;
+	shp_HalfPixelMask16 = 0xbdef;
 #endif
 	return 1;
 }

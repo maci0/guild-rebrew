@@ -22,10 +22,11 @@ typedef struct {
 
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+extern unsigned int d2_ShowExpelWorkerDialog(char* entity, int* action);
 /* clang-format on */
 
 #ifdef REBREW_GOLD
-#define VA_5D81F0 0x5cbf50
+#define VA_5D81F0 ((int) d2_ShowExpelWorkerDialog)
 #else
 #define VA_5D81F0 0x5d81f0
 #endif

@@ -4,58 +4,61 @@
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #if defined(REBREW_GOLDDETL)
 #define MEISTER_TRADE_ADDR_7F4CA2 0x79cd42
-#define MEISTER_TRADE_ADDR_7F4CA0 0x79cd40
+#define MEISTER_TRADE_ADDR_7F4CA0 ((int) gm_EntitySlotTable)
 #define MEISTER_TRADE_ADDR_7F4CA4 0x79cd44
-#define MEISTER_TRADE_ADDR_AED32C 0xa94eec
-#define MEISTER_TRADE_ADDR_100B0A4 0xfb2be4
-#define MEISTER_TRADE_ADDR_67E708 0x628d58
-#define MEISTER_TRADE_ADDR_67E6CC 0x628d1c
-#define MEISTER_TRADE_ADDR_67E6AC 0x628cfc
-#define MEISTER_TRADE_ADDR_67E674 0x628cc4
-#define MEISTER_TRADE_ADDR_67E634 0x628c84
+#define MEISTER_TRADE_ADDR_AED32C ((int) &cm_PacketDeltaBase)
+#define MEISTER_TRADE_ADDR_100B0A4 ((int) &ai_MeisterTradeAbortFlag)
+#define MEISTER_TRADE_ADDR_67E708 ((int) "Verkauf von %li Einheiten %s, weil der Preis f\374r den Boss ok ist")
+#define MEISTER_TRADE_ADDR_67E6CC ((int) "Verkauf wegen guter Gewinnspanne von %li Einheiten %s")
+#define MEISTER_TRADE_ADDR_67E6AC ((int) "Notverkauf von %li Einheiten %s")
+#define MEISTER_TRADE_ADDR_67E674 ((int) "Notverkauf von %li Einheiten %s wegen \374berf\374lltem Lager")
+#define MEISTER_TRADE_ADDR_67E634 ((int) "ai_MeisterTrade(): Von Auto in \"%s\" %li Einheiten %s entladen")
 #define MEISTER_TRADE_ADDR_67E600 0x628c50
-#define MEISTER_TRADE_ADDR_67E358 0x6289a8
-#define MEISTER_TRADE_ADDR_67E5D0 0x628c20
-#define MEISTER_TRADE_ADDR_67E588 0x628bd8
+#define MEISTER_TRADE_ADDR_67E358 ((int) "cm_RequestSellObjekt(%i, %i, %i, %i, %i, %i)")
+#define MEISTER_TRADE_ADDR_67E5D0 ((int) "ai_MeisterTrade(): \"%s\" hat leeren Slot f\374r %s")
+#define MEISTER_TRADE_ADDR_67E588 ((int) "ai_MeisterTrade(): Fake-Verkauf aus Lager in \"%s\" von %li Einheiten %s")
 #define MEISTER_TRADE_ADDR_67E540 0x628b90
-#define MEISTER_TRADE_ADDR_67E4E8 0x628b38
-#define MEISTER_TRADE_ADDR_67E4B8 0x628b08
+#define MEISTER_TRADE_ADDR_67E4E8                                                                                      \
+	((int) "ai_MeisterTrade(): Fake-Verkauf in \"%s\" von %li Einheiten %s, weil kein Marktlager")
+#define MEISTER_TRADE_ADDR_67E4B8 ((int) "Einkauf von %li Einheiten %s")
 #elif defined(REBREW_GOLD)
 #define MEISTER_TRADE_ADDR_7F4CA2 0x770b82
-#define MEISTER_TRADE_ADDR_7F4CA0 0x770b80
+#define MEISTER_TRADE_ADDR_7F4CA0 ((int) gm_EntitySlotTable)
 #define MEISTER_TRADE_ADDR_7F4CA4 0x770b84
-#define MEISTER_TRADE_ADDR_AED32C 0xa68d2c
+#define MEISTER_TRADE_ADDR_AED32C ((int) &cm_PacketDeltaBase)
 #define MEISTER_TRADE_ADDR_100B0A4 0xf86a24
-#define MEISTER_TRADE_ADDR_67E708 0x5ffaa0
-#define MEISTER_TRADE_ADDR_67E6CC 0x5ffa64
-#define MEISTER_TRADE_ADDR_67E6AC 0x5ffa44
-#define MEISTER_TRADE_ADDR_67E674 0x5ffa0c
-#define MEISTER_TRADE_ADDR_67E634 0x5ff9cc
+#define MEISTER_TRADE_ADDR_67E708 ((int) "Verkauf von %li Einheiten %s, weil der Preis f\374r den Boss ok ist")
+#define MEISTER_TRADE_ADDR_67E6CC ((int) "Verkauf wegen guter Gewinnspanne von %li Einheiten %s")
+#define MEISTER_TRADE_ADDR_67E6AC ((int) "Notverkauf von %li Einheiten %s")
+#define MEISTER_TRADE_ADDR_67E674 ((int) "Notverkauf von %li Einheiten %s wegen \374berf\374lltem Lager")
+#define MEISTER_TRADE_ADDR_67E634 ((int) "ai_MeisterTrade(): Von Auto in \"%s\" %li Einheiten %s entladen")
 #define MEISTER_TRADE_ADDR_67E600 0x5ff998
-#define MEISTER_TRADE_ADDR_67E358 0x5ff6f0
-#define MEISTER_TRADE_ADDR_67E5D0 0x5ff968
-#define MEISTER_TRADE_ADDR_67E588 0x5ff920
+#define MEISTER_TRADE_ADDR_67E358 ((int) "cm_RequestSellObjekt(%i, %i, %i, %i, %i, %i)")
+#define MEISTER_TRADE_ADDR_67E5D0 ((int) "ai_MeisterTrade(): \"%s\" hat leeren Slot f\374r %s")
+#define MEISTER_TRADE_ADDR_67E588 ((int) "ai_MeisterTrade(): Fake-Verkauf aus Lager in \"%s\" von %li Einheiten %s")
 #define MEISTER_TRADE_ADDR_67E540 0x5ff8d8
-#define MEISTER_TRADE_ADDR_67E4E8 0x5ff880
-#define MEISTER_TRADE_ADDR_67E4B8 0x5ff850
+#define MEISTER_TRADE_ADDR_67E4E8                                                                                      \
+	((int) "ai_MeisterTrade(): Fake-Verkauf in \"%s\" von %li Einheiten %s, weil kein Marktlager")
+#define MEISTER_TRADE_ADDR_67E4B8 ((int) "Einkauf von %li Einheiten %s")
 #else
 #define MEISTER_TRADE_ADDR_7F4CA2 0x7f4ca2
-#define MEISTER_TRADE_ADDR_7F4CA0 0x7f4ca0
+#define MEISTER_TRADE_ADDR_7F4CA0 ((int) gm_EntitySlotTable)
 #define MEISTER_TRADE_ADDR_7F4CA4 0x7f4ca4
-#define MEISTER_TRADE_ADDR_AED32C 0xaed32c
-#define MEISTER_TRADE_ADDR_100B0A4 0x100b0a4
-#define MEISTER_TRADE_ADDR_67E708 0x67e708
-#define MEISTER_TRADE_ADDR_67E6CC 0x67e6cc
-#define MEISTER_TRADE_ADDR_67E6AC 0x67e6ac
-#define MEISTER_TRADE_ADDR_67E674 0x67e674
-#define MEISTER_TRADE_ADDR_67E634 0x67e634
-#define MEISTER_TRADE_ADDR_67E600 0x67e600
-#define MEISTER_TRADE_ADDR_67E358 0x67e358
-#define MEISTER_TRADE_ADDR_67E5D0 0x67e5d0
-#define MEISTER_TRADE_ADDR_67E588 0x67e588
-#define MEISTER_TRADE_ADDR_67E540 0x67e540
-#define MEISTER_TRADE_ADDR_67E4E8 0x67e4e8
-#define MEISTER_TRADE_ADDR_67E4B8 0x67e4b8
+#define MEISTER_TRADE_ADDR_AED32C ((int) &cm_PacketDeltaBase)
+#define MEISTER_TRADE_ADDR_100B0A4 ((int) &ai_MeisterTradeAbortFlag)
+#define MEISTER_TRADE_ADDR_67E708 ((int) "Verkauf von %li Einheiten %s, weil der Preis f\374r den Boss ok ist")
+#define MEISTER_TRADE_ADDR_67E6CC ((int) "Verkauf wegen guter Gewinnspanne von %li Einheiten %s")
+#define MEISTER_TRADE_ADDR_67E6AC ((int) "Notverkauf von %li Einheiten %s")
+#define MEISTER_TRADE_ADDR_67E674 ((int) "Notverkauf von %li Einheiten %s wegen \374berf\374lltem Lager")
+#define MEISTER_TRADE_ADDR_67E634 ((int) "ai_MeisterTrade(): Von Auto in \"%s\" %li Einheiten %s entladen")
+#define MEISTER_TRADE_ADDR_67E600 ((int) "ai_MeisterTrade(): %s ist in \"%s\" schon vorhanden")
+#define MEISTER_TRADE_ADDR_67E358 ((int) "cm_RequestSellObjekt(%i, %i, %i, %i, %i, %i)")
+#define MEISTER_TRADE_ADDR_67E5D0 ((int) "ai_MeisterTrade(): \"%s\" hat leeren Slot f\374r %s")
+#define MEISTER_TRADE_ADDR_67E588 ((int) "ai_MeisterTrade(): Fake-Verkauf aus Lager in \"%s\" von %li Einheiten %s")
+#define MEISTER_TRADE_ADDR_67E540 ((int) "ai_MeisterTrade(): Fake-Verkauf aus Auto in \"%s\" von %li Einheiten %s")
+#define MEISTER_TRADE_ADDR_67E4E8                                                                                      \
+	((int) "ai_MeisterTrade(): Fake-Verkauf in \"%s\" von %li Einheiten %s, weil kein Marktlager")
+#define MEISTER_TRADE_ADDR_67E4B8 ((int) "Einkauf von %li Einheiten %s")
 #endif
 
 /*
@@ -73,6 +76,11 @@
 
 #include <stdio.h>
 #include <string.h>
+extern char ai_ProductionGoodsPlans[];
+extern char ai_ResourceRequests[];
+extern char gm_EntitySlotTable[];
+extern char* cm_PacketDeltaBase;
+extern int ai_MeisterTradeAbortFlag;
 extern int gm_GameTime, gm_GameTimeHour, gm_GameTimeSliceDword, ai_DispatchedTradeCount;
 extern short gm_GameTimeTailWord;
 /* Request message, 0xf8 bytes. */
@@ -198,22 +206,22 @@ char* gm_FindCityItemHolder(int who);
 double gm_RandomFloat01(void);
 
 #if defined(REBREW_GOLDDETL)
-#define PRODUCER_TABLE_BASE 0x00fb2c00
-#define TOWN_STOCK_TABLE_BASE 0x00fb4c00
+#define PRODUCER_TABLE_BASE ((int) ai_ResourceRequests)
+#define TOWN_STOCK_TABLE_BASE ((int) ai_ProductionGoodsPlans)
 #elif defined(REBREW_GOLD)
 #define PRODUCER_TABLE_BASE 0x00f86a40
-#define TOWN_STOCK_TABLE_BASE 0x00f88a40
+#define TOWN_STOCK_TABLE_BASE ((int) ai_ProductionGoodsPlans)
 #else
-#define PRODUCER_TABLE_BASE 0x0100b0c0
-#define TOWN_STOCK_TABLE_BASE 0x0100d0c0
+#define PRODUCER_TABLE_BASE ((int) ai_ResourceRequests)
+#define TOWN_STOCK_TABLE_BASE ((int) ai_ProductionGoodsPlans)
 #endif
 
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x478940: addresses read from its body (D18) */
-#define ADDR_67E4D8 0x628b28
+#define ADDR_67E4D8 ((int) "Verkauf von %s")
 #elif defined(REBREW_GOLD)
-#define ADDR_67E4D8 0x5ff870
+#define ADDR_67E4D8 ((int) "Verkauf von %s")
 #else
-#define ADDR_67E4D8 0x67e4d8
+#define ADDR_67E4D8 ((int) "Verkauf von %s")
 #endif
 /* ADDRESS: GOLDTL 0x00489a70 */
 /* ADDRESS: GOLDDETL 0x00478940 */

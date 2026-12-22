@@ -1,3 +1,4 @@
+extern float flt_252_0;
 #if defined(REBREW_GOLD)
 typedef struct HE_ACTION HE_ACTION;
 
@@ -76,12 +77,12 @@ void gm_AddTime(void* clock, int arg2, int arg3, int arg4);
 
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x537fd0: addresses read from its body (D18) */
 #define TB_SHADE_TABLE 0x79cdc0
-#define TB_SHADE_LIMIT 0x61702c
-#define TB_SHADE_SCALE 0x617058
+#define TB_SHADE_LIMIT ((int) &flt_252_0)
+#define TB_SHADE_SCALE ((int) &flt_inv_42)
 #else
 #define TB_SHADE_TABLE 0x7f4d20
-#define TB_SHADE_LIMIT 0x66413c
-#define TB_SHADE_SCALE 0x664168
+#define TB_SHADE_LIMIT ((int) &flt_252_0)
+#define TB_SHADE_SCALE ((int) &flt_inv_42)
 #endif
 
 /* ADDRESS: GOLDTL 0x00551c20 */

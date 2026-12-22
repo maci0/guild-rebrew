@@ -4,6 +4,7 @@
 #include "Develop/Units/d3/d3_object.h"
 
 #include <math.h>
+extern void d3_EvaluateAnimationPosition(char*, char*, int, int, float*);
 extern float d3_ZeroVec4[4];
 
 int d3_StepAnimFrame(D3_ANIMATION_OPTIONS flags, int v, int lo, int hi, int max);
@@ -15,7 +16,7 @@ void d3_TransformDirection(char*, float*, float*);
 void d3_ComputeSplineTangents(void*, void*, void*);
 void d3_FreeObjectAnimation(char*);
 
-#define d3_EvalAnimSlotPosition ((void (*)(char*, char*, int, int, float*)) 0x432190)
+#define d3_EvalAnimSlotPosition ((void (*)(char*, char*, int, int, float*)) d3_EvaluateAnimationPosition)
 
 #define SI(p) (*(int*) (p))
 #define SF(p) (*(float*) (p))
@@ -52,8 +53,8 @@ char d3_AdvanceSceneObjectAnimation(char* o, void* ctx)
 	unsigned char f74;
 	int zero;
 
-	signBit = ((unsigned int) ctx >> 31) & 1;
 	now = (unsigned int) ctx & 0x7fffffff;
+	signBit = ((unsigned int) ctx >> 31) & 1;
 	prev = SI(o + 0x40);
 	delta = (int) now - prev;
 	SI(o + 0x40) = now;

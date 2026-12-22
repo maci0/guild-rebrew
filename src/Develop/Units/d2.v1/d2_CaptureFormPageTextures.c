@@ -44,7 +44,7 @@ void d2_CaptureFormPageTextures(int slot, char* upper, char* lower)
 	char* upperTex;
 	char* lowerTex;
 
-	form = &((ObjGold*) 0xfb1020)[slot];
+	form = &((ObjGold*) d2_Forms)[slot];
 	upperTex = 0;
 	if (upper != 0) {
 		strcpy(form->name1, upper);

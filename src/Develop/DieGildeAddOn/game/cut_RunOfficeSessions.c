@@ -90,7 +90,7 @@ void cut_RunOfficeSessions(char* event)
 #define CUT_OFFICE_VA_9B0E30 0x958cb0
 #define CUT_OFFICE_VA_9B0EB4 0x958d34
 #define CUT_OFFICE_VA_9B43F0 0x95c270
-#define CUT_OFFICE_VA_1015EA0 0xfbb300
+#define CUT_OFFICE_VA_1015EA0 ((int) &d2_Controls)
 #define sprintf sprintf
 #define d2_SetForm d2_SetForm
 #define msx_RestoreMusicIfAllowed msx_RestoreMusicIfAllowed
@@ -120,7 +120,7 @@ void cut_RunOfficeSessions(char* event)
 #define CUT_OFFICE_VA_9B0E30 0x92caf0
 #define CUT_OFFICE_VA_9B0EB4 0x92cb74
 #define CUT_OFFICE_VA_9B43F0 0x9300b0
-#define CUT_OFFICE_VA_1015EA0 0xf8f080
+#define CUT_OFFICE_VA_1015EA0 ((int) &d2_Controls)
 #define CUT_OFFICE_VA_68C0E0 "_ABSETZEN_JA"
 #define CUT_OFFICE_VA_68C140 "cutscenes\\sitzungen\\%s"
 #define CUT_OFFICE_VA_9B0AD4 0x92caf0
@@ -145,7 +145,7 @@ void cut_RunOfficeSessions(char* event)
 #define CUT_OFFICE_VA_68C158 0x68c158
 #define CUT_OFFICE_VA_68C184 0x68c184
 #define CUT_OFFICE_VA_68C1B0 0x68c1b0
-#define CUT_OFFICE_VA_68C1C8 0x68c1c8
+#define CUT_OFFICE_VA_68C1C8 ((int) "%i %s")
 #define CUT_OFFICE_VA_68C1D0 0x68c1d0
 #define CUT_OFFICE_VA_68C1EC 0x68c1ec
 #define CUT_OFFICE_VA_68C204 0x68c204
@@ -158,7 +158,7 @@ void cut_RunOfficeSessions(char* event)
 #define CUT_OFFICE_VA_9B0E30 0x9b0e30
 #define CUT_OFFICE_VA_9B0EB4 0x9b0eb4
 #define CUT_OFFICE_VA_9B43F0 0x9b43f0
-#define CUT_OFFICE_VA_1015EA0 0x1015ea0
+#define CUT_OFFICE_VA_1015EA0 ((int) &d2_Controls)
 #endif
 	int slot_zeiger;
 	int kopf_set;

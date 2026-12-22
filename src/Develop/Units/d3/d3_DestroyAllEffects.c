@@ -9,10 +9,10 @@ void d3_DestroyAllEffects(void)
 	int v;
 
 	v = *(int*) &d3_SceneRenderListHead;
-	if (v != 0xfb9280) {
+	if (v != ((int) d3_SceneRenderListTailSentinel)) {
 		do {
 			d3_DestroyEffect(v);
 			v = *(int*) &d3_SceneRenderListHead;
-		} while (v != 0xfb9280);
+		} while (v != ((int) d3_SceneRenderListTailSentinel));
 	}
 }

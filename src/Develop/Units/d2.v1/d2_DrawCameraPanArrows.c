@@ -30,7 +30,7 @@ int d2_DrawSpriteFromSet(int, int, int, int, int);
 
 #if defined(REBREW_GOLD)
 #define CAM(off) ((float*) (d3_ActiveCamera + (off)))
-#define SAME(off) CompareVector3WithinTolerance(CAM(off), (float*) 0x5ebba4, 0.2f)
+#define SAME(off) CompareVector3WithinTolerance(CAM(off), (float*) d3_ZeroVec4, 0.2f)
 #define HALF_W (d2_ScreenHeight / 2)
 #define HALF_H (d2_ViewportWidth / 2)
 

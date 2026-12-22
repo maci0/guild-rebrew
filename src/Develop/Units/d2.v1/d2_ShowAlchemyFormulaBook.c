@@ -75,11 +75,8 @@ typedef struct D2_WIN {
 /* Absolute-address store: it may alias d2_DialogButtonAction, so the dialog loop
  * reloads that global as native does instead of caching it in a register. */
 #if defined(REBREW_GOLD)
-#define d2_DialogCloseRequested (*(int*) 0x006f22a0)
 #elif defined(REBREW_GOLDDETL)
-#define d2_DialogCloseRequested (*(int*) 0x0071d770)
 #else
-#define d2_DialogCloseRequested (*(int*) 0x00774654)
 #endif
 
 /* ADDRESS: GOLDTL 0x00585030 */

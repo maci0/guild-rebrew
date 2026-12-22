@@ -10,6 +10,7 @@ extern float* __stdcall D3DXMatrixMultiply(float*, const float*, const float*);
 extern void d3_MatrixToEulerAngles(float*, float*);
 extern char d3_QuadViewEnabled;
 #include "Develop/DieGildeAddOn/game/game_data.h"
+extern char* d3_MegaCamera;
 extern const float d3_UnitAxisVectors[3];
 
 /* Project one entity point through the active camera basis.  The view matrix
@@ -58,7 +59,7 @@ int d3_StepObjectBasisTransform(D3_OBJECT_VIEW_TL* self, float* dir, float* pos,
 			flag = 1;
 		}
 		if (same) {
-			if (((unsigned char*) self) == *(unsigned char**) 0x6b8484 && d3_QuadViewEnabled == 0) {
+			if (((unsigned char*) self) == *(unsigned char**) &d3_MegaCamera && d3_QuadViewEnabled == 0) {
 				t[0] = m[0] * d3_UnitAxisVectors[0] + m[4] * d3_UnitAxisVectors[1] + m[8] * d3_UnitAxisVectors[2];
 				t[2] = m[2] * d3_UnitAxisVectors[0] + m[6] * d3_UnitAxisVectors[1] + m[10] * d3_UnitAxisVectors[2];
 				t[1] = 0.0f;

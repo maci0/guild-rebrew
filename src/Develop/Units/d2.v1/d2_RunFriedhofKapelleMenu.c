@@ -6,10 +6,11 @@ extern int g_14b5874;
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
+extern void d2_RunFriedhofKapelleMenu(char* e);
 /* clang-format on */
 
 #ifdef REBREW_GOLD
-#define VA_58FDC0 0x587820
+#define VA_58FDC0 ((int) d2_RunFriedhofKapelleMenu)
 #else
 #define VA_58FDC0 0x58fdc0
 #endif

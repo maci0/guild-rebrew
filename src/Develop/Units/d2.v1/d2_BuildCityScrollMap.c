@@ -44,12 +44,12 @@ typedef struct ScrollSlot {
 char d3_SampleHeightmap(float*, float*, int*, int*, float*);
 void d2_MoveElement(short, short, int);
 char* d3_FindSceneObjectGold(char* rootObj, int flags, char* matchPtr, char* matchName);
-#define CITY_GRID (*(char**) 0xfd7c50)
+#define CITY_GRID (tp_ch_PathGrid)
 #define CITY_BASE_X 0x7e422c
 #define CITY_BASE_Y 0x7e4230
-#define CITY_SCALE (*(float*) 0x62c270)
-#define CITY_TOWNS ((char*) 0x7e3f40)
-#define CITY_ENTITY(i) ((ENTITY_RECORD*) (0x770b80 + (i) * 0x21c))
+#define CITY_SCALE (flt_5_33)
+#define CITY_TOWNS ((char*) gm_TownTable)
+#define CITY_ENTITY(i) ((ENTITY_RECORD*) (((int) gm_EntitySlotTable) + (i) * 0x21c))
 #define CITY_KIND(i) (((ENTITY_SLOT*) CITY_ENTITY(i))->grade.u8)
 #define CITY_WINDOW(i) ((char*) &d2_Windows[i])
 #define g_cur_dir d2_CurrentWindowId
@@ -74,11 +74,11 @@ char* d3_FindSceneObjectGold(char* rootObj, int flags, char* matchPtr, char* mat
 #define CITY_AMBUSH "sp_AUFLAUERLEGEN_NORDEN"
 #define CITY_AMBUSH_END "HE_NULL"
 #define CITY_OBJECTS (*(char**) 0x6f26b0)
-#define CITY_VISITED (*(char**) 0x6f2308)
-#define CITY_INTERIOR (*(char**) 0x6f230c)
+#define CITY_VISITED (d2_VisitedBuilding)
+#define CITY_INTERIOR (*(char**) &d2_InteriorBuilding)
 #define CITY_CAMERA d3_ActiveCamera
-#define CITY_MAP_WIDTH (*(int*) 0x6f4ee8)
-#define CITY_MAP_HEIGHT (*(int*) 0x6f4ee4)
+#define CITY_MAP_WIDTH (d2_CityMapWidth)
+#define CITY_MAP_HEIGHT (d2_CityMapHeight)
 #define CITY_SAMPLE d3_SampleHeightmap
 #define CITY_POSITION d2_MoveElement
 #define CITY_FORMAT d2_FormatCityScrollEntryText

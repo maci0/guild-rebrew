@@ -89,7 +89,8 @@ void gm_LiquidateEntityEstate(unsigned short* entity, char* outputText, int rese
 		else {
 			mask = 1 << tb;
 		}
-		if (((*(unsigned int*) (0x5eed78)) & mask) == 0 && ((*(unsigned int*) (0x5eed7c)) & bit) == 0) {
+		if (((*(unsigned int*) (((int) &gm_ResidenceBuildingMaskLo))) & mask) == 0 &&
+			((*(unsigned int*) (((int) &gm_ResidenceBuildingMaskHi))) & bit) == 0) {
 			goto ElseBlock;
 		}
 		idx = gm_CalculateGebaeudeValue((int) p, (char) p[0x5c]);
@@ -129,7 +130,7 @@ void gm_LiquidateEntityEstate(unsigned short* entity, char* outputText, int rese
 					memset(&pkt, 0, sizeof(pkt));
 					pkt.type = 0x31;
 					pkt.x8 = *(int*) (gm_CityEntity + 4);
-					*(int*) pkt.name.b = *(int*) (0x770ae0);
+					*(int*) pkt.name.b = *(int*) (((int) &gm_CurrentYear));
 					pkt.xc = *(int*) (cur + 1);
 					*(int*) (pkt.name.b + 8) = *(int*) (0x770ae8);
 					*(short*) (pkt.name.b + 12) = *(short*) (0x770aec);
@@ -145,7 +146,12 @@ void gm_LiquidateEntityEstate(unsigned short* entity, char* outputText, int rese
 		p = gm_FindNextFilteredEntity();
 		cur = 0;
 	}
-	cm_RequestMoveCredits(*(int*) (sp + 4), -1, (*(unsigned char*) (0x6f1bc5)), gm_SumTreasury(entity));
+	cm_RequestMoveCredits(
+		*(int*) (sp + 4),
+		-1,
+		(*(unsigned char*) (((int) &gm_ActiveTownIndex))),
+		gm_SumTreasury(entity)
+	);
 	{
 		int group_id = *(int*) (entity + 0xbc);
 		p = (unsigned char*) gm_QueryEntities(group_id, 1, 5);
@@ -157,8 +163,8 @@ void gm_LiquidateEntityEstate(unsigned short* entity, char* outputText, int rese
 	cm_RequestMoveCredits(
 		*(int*) (entity + 2),
 		-1,
-		(*(unsigned char*) (0x6f1bc5)),
-		gm_ConvertUnitsToAmount(0x5dc, (*(unsigned char*) (0x6f1bc5)))
+		(*(unsigned char*) (((int) &gm_ActiveTownIndex))),
+		gm_ConvertUnitsToAmount(0x5dc, (*(unsigned char*) (((int) &gm_ActiveTownIndex))))
 	);
 	if (resetStats != 0) {
 		unsigned char ui_pos, ui_b0a, ui_b0b, ui_b34;
@@ -215,7 +221,7 @@ void gm_LiquidateEntityEstate(unsigned short* entity, char* outputText, int rese
 		cm_SendSetAttribute();
 	}
 	{
-		int amt = gm_ConvertUnitsToAmount(0x5dc, (*(unsigned char*) (0x6f1bc5)));
+		int amt = gm_ConvertUnitsToAmount(0x5dc, (*(unsigned char*) (((int) &gm_ActiveTownIndex))));
 		io_FormatTextBuffer(outputText, 0x1c4f, *entity, amt);
 	}
 	if (prev != 0) {

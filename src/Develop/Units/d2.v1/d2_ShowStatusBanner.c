@@ -1,19 +1,21 @@
 /* clang-format off */
 #include <string.h>
+extern char d2_StatusBannerText[];
+extern int d2_StatusBannerStartTick;
 /* clang-format on */
 extern volatile int gm_GameTicks;
 
 #ifdef REBREW_GOLD
-#define VA_6A251C 0x6237cc
-#define VA_7E5FC0 0x761f40
+#define VA_6A251C ((int) &d2_StatusBannerStartTick)
+#define VA_7E5FC0 ((int) d2_StatusBannerText)
 #else
 #define VA_6A251C 0x6a251c
 #define VA_7E5FC0 0x7e5fc0
 #endif
 
 #if defined(REBREW_GOLDDETL)
-#define STATUS_BANNER_TEXT 0x78e100
-#define STATUS_BANNER_TIME 0x64ca54
+#define STATUS_BANNER_TEXT ((int) d2_StatusBannerText)
+#define STATUS_BANNER_TIME ((int) &d2_StatusBannerStartTick)
 #else
 #define STATUS_BANNER_TEXT VA_7E5FC0
 #define STATUS_BANNER_TIME VA_6A251C

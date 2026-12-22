@@ -74,11 +74,11 @@ char* itoa(int, char*, int);
 #define EXCH_SUCCESS (*(char**) 0x14405b8)
 #define EXCH_LOG "kredit"
 #define EXCH_REGIONS 0x7e3f94
-#define EXCH_PLAYER_ID (((ENTITY_SLOT*) 0x770b80)[gm_LocalPlayerSlot].entity_id.s32)
-#define EXCH_PLAYER_LIST (((ENTITY_SLOT*) 0x770b80)[gm_LocalPlayerSlot].linked_list_head)
-#define EXCH_HOVER (*(char*) 0xf8aae0)
+#define EXCH_PLAYER_ID (((ENTITY_SLOT*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id.s32)
+#define EXCH_PLAYER_LIST (((ENTITY_SLOT*) gm_EntitySlotTable)[gm_LocalPlayerSlot].linked_list_head)
+#define EXCH_HOVER (*(char*) d2_HoverTextBuffer)
 #include "Develop/Units/d2.v1/gold_window.h"
-#define EXCH_CONTROLS (*(D2_CONTROL_GOLD**) 0xf8f080)
+#define EXCH_CONTROLS (*(D2_CONTROL_GOLD**) &d2_Controls)
 #define EXCH_X(id) (EXCH_CONTROLS[id].x)
 #define EXCH_Y(id) (EXCH_CONTROLS[id].y)
 #define EXCH_HEIGHT(id) (EXCH_CONTROLS[id].height)
@@ -86,7 +86,7 @@ char* itoa(int, char*, int);
 #define EXCH_VALUE54(id) (*(int*) &EXCH_CONTROLS[id].unk_044[0])
 #define EXCH_WINDOW_X (((GOLD_GUI_WINDOW*) d2_CurrentWindow)->x)
 #define EXCH_WINDOW_Y (((GOLD_GUI_WINDOW*) d2_CurrentWindow)->y)
-#define EXCH_MARGIN(offset) (((GOLD_GUI_WINDOW*) ((char*) 0xf8f120 + offset_or_control_id))->margin[(offset) / 4])
+#define EXCH_MARGIN(offset) (((GOLD_GUI_WINDOW*) ((char*) d2_Windows + offset_or_control_id))->margin[(offset) / 4])
 #else
 #define EXCH_FRAME d2_DrawPanelFrame
 #define EXCH_VISIBLE d2_SetSlotVisibility

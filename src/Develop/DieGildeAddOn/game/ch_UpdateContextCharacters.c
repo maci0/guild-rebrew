@@ -43,7 +43,7 @@ void ch_UpdateContextCharacters(void)
 	int t;
 	unsigned char c;
 
-	if (*(int*) ((*(char**) &cut_ActivePlayerEntity) + 4) == (*(int*) 0x60cb3c)) {
+	if (*(int*) ((*(char**) &cut_ActivePlayerEntity) + 4) == (cut_CombatActive)) {
 		if ((unsigned int) gm_GameTicks % 350 == 0) {
 			for (cp = ch_ContextCharacters; (int) cp < (int) &d3_DaylightCloudFactor; cp++) {
 				e = *cp;

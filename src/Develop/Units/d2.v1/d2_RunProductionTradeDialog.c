@@ -63,13 +63,13 @@ typedef struct {
 } PRODUCTION_TRADE_REQUEST;
 
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x580ce0: addresses read from its body (D18) */
-#define PROD_ENTITY_BASE 0x79cd40
+#define PROD_ENTITY_BASE ((int) gm_EntitySlotTable)
 #define ADDR_10162E8 0xfbb748
 #define ADDR_10162EC 0xfbb74c
 #define ADDR_10162F0 0xfbb750
 #define ADDR_10162F4 0xfbb754
 #else
-#define PROD_ENTITY_BASE 0x7f4ca0
+#define PROD_ENTITY_BASE ((int) gm_EntitySlotTable)
 #define ADDR_10162E8 0x10162e8
 #define ADDR_10162EC 0x10162ec
 #define ADDR_10162F0 0x10162f0

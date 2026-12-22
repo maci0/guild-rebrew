@@ -1,5 +1,9 @@
 #include <stdio.h>
 #include <string.h>
+extern char* txt_TextEntries[];
+extern int crt_CtypeTablePtr;
+extern int crt_MbCurMax;
+extern int d2_SuppressTextOutput;
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/d2_gui.h"
 
@@ -16,8 +20,8 @@ int d2_DrawShapeFrame(int x, int y, int surf, void* bank, int index);
 int _isctype(int c, int type);
 
 /* These native entries have no active Gold source binding. */
-#define MARKUP_RESIZE ((void (*)(short, short, int)) 0x4727f0)
-#define MARKUP_INPUT_ICON ((int (*)(int, int, int, int, int, int)) 0x46a350)
+#define MARKUP_RESIZE ((void (*)(short, short, int)) d2_ResizeWindow)
+#define MARKUP_INPUT_ICON ((int (*)(int, int, int, int, int, int)) d2_AddWindowInputIcon)
 #define MARKUP_ITEMS ((D2_CONTROL_GOLD*) d2_Controls)
 #define MARKUP_MOVE d2_MoveElement
 #define MARKUP_FONT d2_SetCurrentFont
@@ -43,11 +47,11 @@ int _isctype(int c, int type);
 #define MARKUP_GAP d2_DefaultFontSpaceWidth
 #define MARKUP_DEFAULT_FONT d2_DefaultFontId
 #define MARKUP_ICON_ID d2_MiscResourceId
-#define MARKUP_CTYPE (*(int*) 0x62e194)
-#define MARKUP_MB_CUR_MAX (*(int*) 0x62e3a0)
+#define MARKUP_CTYPE (crt_CtypeTablePtr)
+#define MARKUP_MB_CUR_MAX (crt_MbCurMax)
 #define MARKUP_FILE_TABLE (*(int*) &d2_FileObjTable)
 #define MARKUP_RUNS (*(int*) 0x6ed954)
-#define MARKUP_SKIP_DRAW (*(int*) 0x6ed978)
+#define MARKUP_SKIP_DRAW (d2_SuppressTextOutput)
 #define MARKUP_COLOR (*(int*) 0x6ed9c0)
 #define MARKUP_TEXT 0xf8abe0
 #define MARKUP_TEXT_END 0xf8abe2
@@ -55,17 +59,17 @@ int _isctype(int c, int type);
 #define MARKUP_BLUE 0xf8ace2
 #define MARKUP_STYLE 0xf8ace4
 #define MARKUP_WIDTH 0xf8ace8
-#define MARKUP_UNKNOWN_COMMAND 0x5fe8c4
-#define MARKUP_CLOSE 0x5fe8e0
+#define MARKUP_UNKNOWN_COMMAND ((int) "Unknown textparameter: %%%c")
+#define MARKUP_CLOSE ((int) "$]")
 #define MARKUP_CLOSE_END 0x5fe8e2
 #define MARKUP_OPEN 0x5fe8e4
 #define MARKUP_OPEN_END 0x5fe8e6
 #define MARKUP_TAB 0x5fe8e8
 #define MARKUP_TAB_END 0x5fe8ea
-#define MARKUP_TAB_TEXT 0x5fe8ec
+#define MARKUP_TAB_TEXT ((int) "M")
 #define MARKUP_M 0x5fe8f0
 #define MARKUP_M_END 0x5fe8f2
-#define MARKUP_MISSING_BRACKET 0x5fe900
+#define MARKUP_MISSING_BRACKET ((int) "Missing ']'")
 #define MARKUP_IMAGE_TABLE 0x631090
 #define MARKUP_FIELD_WIDTH 0xfa6030
 #define MARKUP_FIELD_TEXT_BUFFER 0xfa604c
@@ -75,7 +79,7 @@ int _isctype(int c, int type);
 #define MARKUP_FIELD_LABEL 0xfa616c
 #define MARKUP_FIELD_INDEX 0xfa6170
 #define MARKUP_FIELD_CURSOR 0xfa6174
-#define MARKUP_TEXT_IDS 0x143a1c0
+#define MARKUP_TEXT_IDS ((int) txt_TextEntries)
 #define MARKUP_FONT_NAME "_FONT"
 #define MARKUP_IMAGE_NAME "_BUTTON_RED"
 #define MARKUP_FLAGS_OFFSET 0xc
@@ -239,10 +243,10 @@ int d2_GetResourceData(int table, int index);
 #if !defined(REBREW_GOLD)
 #pragma optimize("y", off)
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x45fc20: addresses read from its body (D18) */
-#define ADDR_67D52C 0x627d34
+#define ADDR_67D52C ((int) "M")
 #define ADDR_67D526 0x627d2e
 #else
-#define ADDR_67D52C 0x67d52c
+#define ADDR_67D52C ((int) "M")
 #define ADDR_67D526 0x67d526
 #endif
 #endif
@@ -262,25 +266,25 @@ int d2_GetResourceData(int table, int index);
 #undef MARKUP_WIDTH
 #define MARKUP_WIDTH 0xfb6f68
 #undef MARKUP_UNKNOWN_COMMAND
-#define MARKUP_UNKNOWN_COMMAND 0x627d0c
+#define MARKUP_UNKNOWN_COMMAND ((int) "Unknown textparameter: %%%c")
 #undef MARKUP_CLOSE
-#define MARKUP_CLOSE 0x627d28
+#define MARKUP_CLOSE ((int) "$]")
 #undef MARKUP_CLOSE_END
 #define MARKUP_CLOSE_END 0x627d2a
 #undef MARKUP_OPEN
-#define MARKUP_OPEN 0x627d2c
+#define MARKUP_OPEN ((int) "$[")
 #undef MARKUP_TAB
-#define MARKUP_TAB 0x627d30
+#define MARKUP_TAB ((int) "$T")
 #undef MARKUP_TAB_END
 #define MARKUP_TAB_END 0x627d32
 #undef MARKUP_M
-#define MARKUP_M 0x627d38
+#define MARKUP_M ((int) "$M")
 #undef MARKUP_M_END
 #define MARKUP_M_END 0x627d3a
 #undef MARKUP_MISSING_BRACKET
-#define MARKUP_MISSING_BRACKET 0x627d48
+#define MARKUP_MISSING_BRACKET ((int) "Missing ']'")
 #undef MARKUP_IMAGE_TABLE
-#define MARKUP_IMAGE_TABLE 0x65ef80
+#define MARKUP_IMAGE_TABLE ((int) "")
 #undef MARKUP_FIELD_WIDTH
 #define MARKUP_FIELD_WIDTH 0xfd25b0
 #undef MARKUP_FIELD_TEXT_BUFFER
@@ -298,7 +302,7 @@ int d2_GetResourceData(int table, int index);
 #undef MARKUP_FIELD_CURSOR
 #define MARKUP_FIELD_CURSOR 0xfd26f4
 #undef MARKUP_TEXT_IDS
-#define MARKUP_TEXT_IDS 0x144a280
+#define MARKUP_TEXT_IDS ((int) txt_TextEntries)
 #endif
 
 #if defined(REBREW_GOLD)
@@ -391,9 +395,9 @@ void d2_RenderMarkupText(int run_arg, int fenster)
 		content_top = MARKUP_POS(slot, 6, 8) + 0xc;
 	}
 	saved_clip_left = d2_ClipLeft;
-	saved_clip_top = *(int*) 0x6f045c;
+	saved_clip_top = d2_ClipTop;
 	saved_clip_right = d2_ClipRight;
-	saved_clip_bottom = *(int*) 0x5fed60;
+	saved_clip_bottom = d2_ClipBottom;
 #else
 	xr = MARKUP_POS(slot, 0x10, 0x18) + MARKUP_POS(slot, 0x4, 0x4);
 	yr = (MARKUP_POS(slot, 0x8, 0xc) - MARKUP_POS(slot, 0x12, 0x1c)) + MARKUP_POS(slot, 0x4, 0x4);

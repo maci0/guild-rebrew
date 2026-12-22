@@ -2139,7 +2139,7 @@ char* d3_SpawnModelObject(char*, float*, float*, char*);
 #define OBJ_ENTITY_ID_FIELD (*(int*) ((char*) g_slot_table + 4))
 #define OBJ_FIND_SCENE d3_FindSceneObjectGold
 #define OBJ_CREATE_MODEL(parent, pos, rot, name) ((D3_OBJECT*) d3_SpawnModelObject((char*) (parent), pos, rot, name))
-#define OBJ_BIND_SCENE ((void (*)(char*, unsigned char*, int)) 0x50d380)
+#define OBJ_BIND_SCENE ((void (*)(char*, unsigned char*, int)) d3_BindEntitySceneObject)
 #else
 #define OBJ_NEXT_ID gm_NextObjectId
 #define OBJ_ENTITY_ID_FIELD g_entity_id_field

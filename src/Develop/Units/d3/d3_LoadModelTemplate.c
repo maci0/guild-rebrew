@@ -1,4 +1,8 @@
 #include <string.h>
+extern char* d3_TransformMorphBoundsCorners(char* object, char* mesh, float* matrix);
+extern void d3_BlendObjectMorphVertices(char* object, char* mesh, float* matrix);
+extern void d3_ReleaseStockModel(int);
+extern void d3_TransformMeshNormalsToView(char* object, char* mesh);
 
 extern int g_fc4c40;
 extern int g_fc4a40;
@@ -36,10 +40,10 @@ int d3_LoadModelTemplate(int model_asset_name, int texture_asset_name)
 			if ((loaded_texture_set != 0) && (*(int*) (model_template + 0x204) != loaded_texture_set)) {
 				m_FreeTracked(loaded_texture_set);
 			}
-			*(int*) (model_template + 0x1e8) = 0x44cd40;
-			*(int*) (model_template + 0x1ec) = 0x4598c0;
-			*(int*) (model_template + 0x1f0) = 0x4592f0;
-			*(int*) (model_template + 0x1f4) = 0x459aa0;
+			*(int*) (model_template + 0x1e8) = ((int) d3_ReleaseStockModel);
+			*(int*) (model_template + 0x1ec) = ((int) d3_TransformMeshNormalsToView);
+			*(int*) (model_template + 0x1f0) = ((int) d3_BlendObjectMorphVertices);
+			*(int*) (model_template + 0x1f4) = ((int) d3_TransformMorphBoundsCorners);
 			*(int*) (model_template + 0x1f8) = 0x44df20;
 		}
 		else {

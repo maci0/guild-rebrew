@@ -265,9 +265,9 @@ typedef struct {
 #if defined(REBREW_GOLD)
 #define IO_MOUSE_SCALE 0x5f3234
 #elif defined(REBREW_GOLDDETL)
-#define IO_MOUSE_SCALE 0x622224
+#define IO_MOUSE_SCALE ((int) &io_MouseSensitivityLevel)
 #else
-#define IO_MOUSE_SCALE 0x6772b8
+#define IO_MOUSE_SCALE ((int) &io_MouseSensitivityLevel)
 #endif
 
 #if defined(REBREW_GOLD)

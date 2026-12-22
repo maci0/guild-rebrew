@@ -89,7 +89,7 @@ unsigned char d3_GetObjectScreenRect(char* e, int* rect)
 		rect[3] = y1;
 		p += 0x14;
 	} while (--n);
-	t = *(int*) 0xfc2930;
+	t = *(int*) d3_ViewportRect;
 	if (x0 > t) {
 		t = x0;
 	}

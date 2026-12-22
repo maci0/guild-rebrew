@@ -73,7 +73,6 @@ extern short g_770aec;
 #define g_664e10 g_5edb78
 #define amt_SpecialOfficeFlagMasks g_5edb9c
 #define gm_EntitySlotTable ((char*) g_770b80)
-#define g_entity_base 0x7d5f80
 #define gm_GameTime g_770ae0
 #define gm_GameTimeHour g_770ae4
 #define gm_GameTimeSliceDword g_770ae8

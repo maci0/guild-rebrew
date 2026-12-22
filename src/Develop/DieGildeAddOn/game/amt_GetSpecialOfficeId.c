@@ -1,16 +1,17 @@
+extern int amt_SelectedSpecialOfficeIdx;
 #ifdef REBREW_GOLD
 #define VA_664E10 0x5edb78
-#define VA_7728D0 0x6f0720
+#define VA_7728D0 ((int) &amt_SelectedSpecialOfficeIdx)
 #else
 #define VA_664E10 0x664e10
 #define VA_7728D0 0x7728d0
 #endif
 
 #if defined(REBREW_GOLD)
-#define SPECIAL_OFFICE_HOLDER 0x6f0720
+#define SPECIAL_OFFICE_HOLDER ((int) &amt_SelectedSpecialOfficeIdx)
 #define SPECIAL_OFFICE_IDS 0x5edb78
 #elif defined(REBREW_GOLDDETL)
-#define SPECIAL_OFFICE_HOLDER 0x71bbf0
+#define SPECIAL_OFFICE_HOLDER ((int) &amt_SelectedSpecialOfficeIdx)
 #define SPECIAL_OFFICE_IDS 0x617d00
 #else
 #define SPECIAL_OFFICE_HOLDER VA_7728D0

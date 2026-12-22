@@ -356,10 +356,8 @@ __inline static void fill0(char* dst, int size)
 int hst_ParseCommandline_2nd_Pass(int textRef)
 {
 #if defined(REBREW_GOLDDETL)
-#define hst_CommandlineErrorFlag (*(int*) 0xff7ce0)
 #define hst_CommandTagFourcc (*(int*) 0x62ad9d)
 #define hst_HistoryTextBase (*(int*) 0x62a2f0)
-#define hst_CommandNames ((char (*)[64]) 0x62a308)
 #define HST_COMMAND_CALLBACKS 0x62ade8
 #elif defined(REBREW_GOLD)
 #define HST_COMMAND_CALLBACKS 0x601b30

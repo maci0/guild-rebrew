@@ -62,7 +62,7 @@ int d3_StepAnimFrame(D3_ANIMATION_OPTIONS flags, int v, int lo, int hi, int max)
 int* d3_CreateObjectAnimation(char* object, D3_ANIMATION_OPTIONS flags, int frameCount, void* srcFrames)
 {
 	int* animation;
-	int* frame_data;
+	int* frame_data = 0;
 	int last_frame;
 	int i;
 	int copy_count;

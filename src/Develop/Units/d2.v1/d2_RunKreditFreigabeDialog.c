@@ -32,7 +32,7 @@ void d2_DestroyForm(int a);
 #define FREIGABE_PENDING d2_PendingTradeCartCostDelta
 #define FREIGABE_ACCEPT 0
 #define FREIGABE_CONTROL d2_SetElementValue
-#define FREIGABE_ENTITIES 0x770b80
+#define FREIGABE_ENTITIES ((int) gm_EntitySlotTable)
 #else
 #define FREIGABE_FORM "locations\\geldleihe\\geldleihe_KreditFreigabe"
 #define FREIGABE_REGIONS ((int) &gm_TownRegionTable)
@@ -65,7 +65,7 @@ void d2_DestroyForm(int a);
 #define FREIGABE_PENDING d2_PendingTradeCartCostDelta
 #define FREIGABE_ACCEPT 0
 #define FREIGABE_CONTROL d2_SetElementValue
-#define FREIGABE_ENTITIES 0x770b80
+#define FREIGABE_ENTITIES ((int) gm_EntitySlotTable)
 #else
 #define FREIGABE_FORM "locations\\geldleihe\\geldleihe_KreditFreigabe"
 #define FREIGABE_REGIONS ((int) &gm_TownRegionTable)

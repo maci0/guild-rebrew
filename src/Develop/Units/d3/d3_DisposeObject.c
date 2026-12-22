@@ -63,7 +63,7 @@ void d3_DisposeObject(D3_OBJECT_VIEW_GOLD* obj)
 		*(void**) 0xfb9900 = 0;
 		*(void**) 0xfb9904 = 0;
 	}
-	for (p = *(char**) (u + 0xa4); p != (char*) 0xfb9280; p = next) {
+	for (p = *(char**) (u + 0xa4); p != (char*) d3_SceneRenderListTailSentinel; p = next) {
 		next = *(char**) (p + 0x314);
 		if (*(char**) (p + 0x2e0) == ((char*) obj)) {
 			d3_DestroyEffect(p);
@@ -91,7 +91,7 @@ void d3_DisposeObject(D3_OBJECT_VIEW_GOLD* obj)
 	}
 	d3_VisitSceneObjectsUntilStopped(u, 0, 0x87, (char (*)(char*, void*)) d3_FreeObjectLightNodes, obj);
 	if (obj->f_218.s32 == 8) {
-		d3_VisitSceneObjectsUntilStopped(u, 0, 0xc0, (char (*)(char*, void*)) 0x45cd50, obj);
+		d3_VisitSceneObjectsUntilStopped(u, 0, 0xc0, (char (*)(char*, void*)) d3_ClearMatchingAuxSlot, obj);
 	}
 	if (obj->f_211.u8 & 4) {
 		d3_CleanupObjectAuxSlots((D3_OBJECT*) obj);

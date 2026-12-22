@@ -24,6 +24,7 @@ typedef struct {
 /* SIZE 0x58 */
 
 #include "Develop/client_types.h"
+extern int d2_RunMetalProduktionDialog(char* building);
 typedef Slot_778da0 Slot;
 /* SIZE 0x38 */
 
@@ -197,7 +198,7 @@ typedef struct {
 } Req_59c000;
 #include "Develop/Units/d2.v1/d2_gui.h"
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x5812a0: addresses read from its body (D18) */
-#define FRAME_TOKEN 0x5812a0
+#define FRAME_TOKEN ((int) d2_RunMetalProduktionDialog)
 #else
 #define FRAME_TOKEN 0x59c000
 #endif
@@ -205,7 +206,7 @@ typedef struct {
 #define PROD_ROW_INGREDIENT_IDS 0x7214e4
 #define PROD_ROW_INGREDIENT_AMOUNTS 0x7214f4 /* table delta 0x57c80, as 0x779164/0x77918c */
 #define PROD_ROW_FILTER_INDEX 0x72150c
-#define METAL_ACTION_PRODUCTS 0x721c40
+#define METAL_ACTION_PRODUCTS ((int) d2_WareProdSlots)
 #define PROD_ENTITY_ID_BASE 0x79cd44
 #define PROD_ENTITY_ACTION_BASE 0x79cebc
 #define PROD_ENTITY_SELECTED_BASE 0x79cec8
@@ -215,7 +216,7 @@ typedef struct {
 #define PROD_ROW_INGREDIENT_IDS 0x779164
 #define PROD_ROW_INGREDIENT_AMOUNTS 0x779174
 #define PROD_ROW_FILTER_INDEX 0x77918c
-#define METAL_ACTION_PRODUCTS 0x7798c0
+#define METAL_ACTION_PRODUCTS ((int) d2_WareProdSlots)
 #define PROD_ENTITY_ID_BASE 0x7f4ca4
 #define PROD_ENTITY_ACTION_BASE 0x7f4e1c
 #define PROD_ENTITY_SELECTED_BASE 0x7f4e28

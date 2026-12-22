@@ -53,7 +53,7 @@ extern int g_14b55f8;
 #define FOG_14B5630 0x144a4d0
 #define FOG_14B5634 0x144a4d4
 #define FOG_14B5638 0x144a4d8
-#define FOG_58DBE0 0x585640
+#define FOG_58DBE0 ((int) d2_OpenFriedhofFogDialog)
 #elif defined(REBREW_GOLDDETL)
 #define FOG_14B55F8 0x145a558
 #define FOG_14B561C 0x145a57c
@@ -64,7 +64,7 @@ extern int g_14b55f8;
 #define FOG_14B5630 0x145a590
 #define FOG_14B5634 0x145a594
 #define FOG_14B5638 0x145a598
-#define FOG_58DBE0 0x5738a0
+#define FOG_58DBE0 ((int) d2_OpenFriedhofFogDialog)
 #else
 #define FOG_14B55F8 0x14b55f8
 #define FOG_14B561C 0x14b561c
@@ -75,7 +75,7 @@ extern int g_14b55f8;
 #define FOG_14B5630 0x14b5630
 #define FOG_14B5634 0x14b5634
 #define FOG_14B5638 0x14b5638
-#define FOG_58DBE0 0x58dbe0
+#define FOG_58DBE0 ((int) d2_OpenFriedhofFogDialog)
 #endif
 /* ADDRESS: GOLDTL 0x0058dbe0 */
 /* ADDRESS: GOLDDETL 0x005738a0 */

@@ -33,7 +33,7 @@ int d2_ShowPersonTooltip(int*);
 #define ADDR_774A28 0x6f2670
 #define ADDR_6A99EC 0x62a8d0
 #define ADDR_6A99F0 0x62a8d4
-#define ADDR_7F4CA0 0x770b80
+#define ADDR_7F4CA0 ((int) gm_EntitySlotTable)
 #define ADDR_85A09F 0x7d5f7f
 #else
 #define ADDR_774A28 0x774a28

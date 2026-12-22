@@ -39,7 +39,6 @@ void m_FreeTracked(void*);
 #define evt_LoadedScriptLen (*(int*) 0x14602f0)
 #define evt_NormalizeDebugOffsets ((int*) 0x145e260)
 #define evt_NextScriptId (*(int*) 0x5f8434)
-#define evt_ScriptPath ((char*) 0x5f8330)
 #endif
 
 /* Inferred name: loads and normalizes a VFS script resource. */

@@ -8,10 +8,12 @@ int d2_WaitHistoryMissionDialog(void);
 int d2_ShowMissionDialog(void);
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
+extern int d2_DispatchMissionBriefing(void);
+extern int d2_DispatchMissionDialog(void);
 
 #ifdef REBREW_GOLD
-#define VA_4B60C0 0x4b5ef0
-#define VA_4B62C0 0x4b60f0
+#define VA_4B60C0 ((int) d2_DispatchMissionDialog)
+#define VA_4B62C0 ((int) d2_DispatchMissionBriefing)
 #else
 #define VA_4B60C0 0x4b60c0
 #define VA_4B62C0 0x4b62c0

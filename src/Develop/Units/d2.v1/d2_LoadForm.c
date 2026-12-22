@@ -127,7 +127,7 @@ int d2_LoadForm(short x, short y, char* name)
 		}
 	}
 	dialogOff = slot * 0x2ac;
-	I32(dialogOff + 0xfb11b4) = I32(0x6ed94c) - 1;
+	I32(dialogOff + 0xfb11b4) = I32(((int) &d2_MaxAllocatedElementId)) - 1;
 	if (count > 0) {
 		legacy_form_record = (char*) 0x633f18;
 		form_v2_parent_slot = (char*) 0x68dd68;

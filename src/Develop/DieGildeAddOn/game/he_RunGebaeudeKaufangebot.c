@@ -41,7 +41,7 @@ void cm_RequestTransferCurrencyNoKill(
 void cm_SendSetGebBesitzer(int a, int b, int c);
 
 #ifdef REBREW_GOLD
-#define OFFER_OWNER_BUILDING(i) (((ENTITY_SLOT*) 0x770b80)[(i)].current_building.up)
+#define OFFER_OWNER_BUILDING(i) (((ENTITY_SLOT*) gm_EntitySlotTable)[(i)].current_building.up)
 #define OFFER_ACCEPT_ACTION 0
 #else
 #define OFFER_OWNER_BUILDING(i) (*(unsigned char**) ((i) * 0x21c + 0x7f4e10))

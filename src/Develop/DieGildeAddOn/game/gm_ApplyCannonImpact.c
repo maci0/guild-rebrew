@@ -3,6 +3,7 @@
 #include "Develop/client_types.h"
 
 #include <math.h>
+extern float flt_0_6;
 extern float flt_0_0002;
 extern float flt_0_005;
 extern float flt_0_03;
@@ -22,13 +23,13 @@ extern char gm_EntityIdField[];
 extern char str_Explosion[];
 #define CANNON_SND_NAME str_Explosion
 #if defined(REBREW_GOLD)
-#define CANNON_FLT_662D34 0x5ee020
+#define CANNON_FLT_662D34 ((int) &flt_0_6)
 #define CANNON_FLT_66414C 0x5ebb30
 #elif defined(REBREW_GOLDDETL)
-#define CANNON_FLT_662D34 0x615c34
+#define CANNON_FLT_662D34 ((int) &flt_0_6)
 #define CANNON_FLT_66414C 0x61703c
 #else
-#define CANNON_FLT_662D34 0x662d34
+#define CANNON_FLT_662D34 ((int) &flt_0_6)
 #define CANNON_FLT_66414C 0x66414c
 #endif
 

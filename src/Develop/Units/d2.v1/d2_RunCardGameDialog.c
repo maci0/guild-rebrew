@@ -1,23 +1,23 @@
 #include "Develop/DieGildeAddOn/game/entity_table_entry.h"
 #if defined(REBREW_GOLDDETL)
-#define CARDGAME_CHANCE_SCALE (0x617068)
-#define CARDGAME_SELECTED_ACTION (0x627b78)
-#define CARDGAME_CONTROLS (0x657070)
+#define CARDGAME_CHANCE_SCALE (((int) &flt_0_66))
+#define CARDGAME_SELECTED_ACTION (((int) &d2_CurrentElementId))
+#define CARDGAME_CONTROLS (((int) &d2_CardGameFormId))
 #define CARDGAME_FORM (0x6570fc)
 #define CARDGAME_ROUND (0x71f6c0)
 #define CARDGAME_TIME (0x79cca4)
-#define CARDGAME_CONTROL_TABLE (0xfbb300)
+#define CARDGAME_CONTROL_TABLE (((int) &d2_Controls))
 #define CARDGAME_TEXT (0x145abbc)
 #define CARDGAME_ESCAPE_KEY_DOWN (0x1474601)
 #define CARDGAME_A_KEY_DOWN (0x147461e)
 #else
-#define CARDGAME_CHANCE_SCALE (0x664178)
-#define CARDGAME_SELECTED_ACTION (0x67d370)
-#define CARDGAME_CONTROLS (0x6ad568)
-#define CARDGAME_FORM (0x6ad5f4)
+#define CARDGAME_CHANCE_SCALE (((int) &flt_0_66))
+#define CARDGAME_SELECTED_ACTION (((int) &d2_CurrentElementId))
+#define CARDGAME_CONTROLS (((int) &d2_CardGameFormId))
+#define CARDGAME_FORM (((int) "Misc\\Messagebox"))
 #define CARDGAME_ROUND (0x7765a0)
 #define CARDGAME_TIME (0x7f4c04)
-#define CARDGAME_CONTROL_TABLE (0x1015ea0)
+#define CARDGAME_CONTROL_TABLE (((int) &d2_Controls))
 #define CARDGAME_TEXT (0x14b5c5c)
 #define CARDGAME_ESCAPE_KEY_DOWN (0x14cf701)
 #define CARDGAME_A_KEY_DOWN (0x14cf71e)
@@ -29,6 +29,8 @@
 
 #include <stdio.h>
 #include <string.h>
+extern float flt_0_66;
+extern int d2_CardGameFormId;
 #define D(a) (*(int*) (a))
 #define B(a) (*(unsigned char*) (a))
 #define W(a) (*(unsigned short*) (a))

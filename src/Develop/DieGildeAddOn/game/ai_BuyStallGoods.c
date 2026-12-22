@@ -32,11 +32,11 @@ void cm_SendCopyEntityData(void*);
  * current shop; the first pass prefers a partner that the guild filter does
  * not already lock out, the fallback pass only accepts the first free one. */
 #if defined(REBREW_GOLD)
-#define ENTITY_TABLE_BASE 0x770b80
+#define ENTITY_TABLE_BASE ((int) gm_EntitySlotTable)
 #elif defined(REBREW_GOLDDETL)
-#define ENTITY_TABLE_BASE 0x79cd40
+#define ENTITY_TABLE_BASE ((int) gm_EntitySlotTable)
 #else
-#define ENTITY_TABLE_BASE 0x7f4ca0
+#define ENTITY_TABLE_BASE ((int) gm_EntitySlotTable)
 #endif
 
 /* ADDRESS: GOLDDETL 0x00476420 */

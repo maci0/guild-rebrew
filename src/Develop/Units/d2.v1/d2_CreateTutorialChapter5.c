@@ -42,7 +42,7 @@ void d2_FocusTutorialBuilding0x02(void);
 void d2_SendTutorialTownMsgA0(void);
 
 #if defined(REBREW_GOLD)
-#define TUTORIAL_SCREEN_WIDTH (*(unsigned short*) 0xfb9072)
+#define TUTORIAL_SCREEN_WIDTH (*(unsigned short*) &d2_ViewportWidth)
 #else
 #define TUTORIAL_SCREEN_WIDTH d2_ViewportWidth
 #endif

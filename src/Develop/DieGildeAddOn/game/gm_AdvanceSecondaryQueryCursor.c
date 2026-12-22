@@ -1,7 +1,7 @@
-#define hst_HistoricalRulerEntryCount (*(int*) 0x600f44)
+extern int gm_CurrentHistoricalRulerId;
+extern int gm_NextHistoricalRulerId;
+extern int hst_HistoricalRulerEntryCount;
 #define hst_HistoricalRulerEntries (*(int**) 0x600f4c)
-#define gm_CurrentHistoricalRulerId (*(int*) 0x6f0718)
-#define gm_NextHistoricalRulerId (*(int*) 0x6f071c)
 
 /* ADDRESS: GOLD 0x004ade60 */
 /* ADDRESS: GOLDDE 0x004ade60 */

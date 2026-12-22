@@ -1,6 +1,7 @@
 #include <string.h>
+extern int d3_RasterLeftX;
 
-#define LEFT_X (*(int*) 0xfc5334)
+#define LEFT_X (d3_RasterLeftX)
 #define RIGHT_X (*(int*) 0xfc533c)
 #define WIDTH (*(int*) 0xfe73a0)
 #define CEIL16(v) ((int) ((unsigned int) (v) + 65535U) >> 16)

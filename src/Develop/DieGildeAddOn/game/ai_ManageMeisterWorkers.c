@@ -44,19 +44,19 @@ void cm_SendCopyEntityData(char*);
 #define ADDR_85A205 0x7d60e5
 #define ADDR_7F4E0C 0x770cec
 #define ADDR_85A20C 0x7d60ec
-#define ADDR_7F4CA0 0x770b80
+#define ADDR_7F4CA0 ((int) gm_EntitySlotTable)
 #elif defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x475fb0: addresses read from its body (D18) */
 #define ADDR_7F4E05 0x79cea5
 #define ADDR_85A205 0x8022a5
 #define ADDR_7F4E0C 0x79ceac
 #define ADDR_85A20C 0x8022ac
-#define ADDR_7F4CA0 0x79cd40
+#define ADDR_7F4CA0 ((int) gm_EntitySlotTable)
 #else
 #define ADDR_7F4E05 0x7f4e05
 #define ADDR_85A205 0x85a205
 #define ADDR_7F4E0C 0x7f4e0c
 #define ADDR_85A20C 0x85a20c
-#define ADDR_7F4CA0 0x7f4ca0
+#define ADDR_7F4CA0 ((int) gm_EntitySlotTable)
 #endif
 /* ADDRESS: GOLDTL 0x00487000 */
 /* ADDRESS: GOLDDETL 0x00475fb0 */

@@ -171,3 +171,4 @@ GOLDTL 0x0052f7b0 Matching edit 2026-12-22 (round 14): d2_UpdateSelectionPanels 
 GOLD 0x0052a080 Matching edit 2026-12-22 (round 14): d2_UpdateSelectionPanels NEAR_MATCHING to SIZE_MISMATCH; graded similarity rose, instruction differences did not.
 GOLDDE 0x0052a050 Matching edit 2026-12-22 (round 14): d2_UpdateSelectionPanels NEAR_MATCHING to SIZE_MISMATCH; graded similarity rose, instruction differences did not.
 GOLDDETL 0x00518130 Matching edit 2026-12-22 (round 14): d2_UpdateSelectionPanels NEAR_MATCHING to SIZE_MISMATCH; graded similarity rose, instruction differences did not.
+GOLDTL 0x005d6c50 Stale verdict corrected 2026-12-22: d2_RunUnterschlagungDialog stored NEAR_MATCHING measures SIZE_MISMATCH; its source did not change.

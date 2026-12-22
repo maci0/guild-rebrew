@@ -1,6 +1,8 @@
 /* clang-format off */
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/client_script_runtime.h"
+extern int crt_CtypeTablePtr;
+extern int crt_MbCurMax;
 /* clang-format on */
 
 void evt_CallScriptFunction(char* o, int n, ...);
@@ -28,7 +30,7 @@ void evt_RunScriptCommandLine(char* o, char* line)
 	int i;
 	int num;
 
-	*(unsigned short*) delim = *(const unsigned short*) 0x5f70c4;
+	*(unsigned short*) delim = *(const unsigned short*) " ";
 	count = 0;
 	strcpy(buf, line);
 	p = strtok(buf, delim);
@@ -48,11 +50,11 @@ void evt_RunScriptCommandLine(char* o, char* line)
 	}
 	for (i = 0; i < count; i++) {
 		p = tokens + i * 0x40;
-		if (*(int*) 0x62e3a0 > 1) {
+		if (crt_MbCurMax > 1) {
 			num = _isctype(*p, 4);
 		}
 		else {
-			num = *(*(unsigned char**) 0x62e194 + *p * 2) & 4;
+			num = *(*(unsigned char**) &crt_CtypeTablePtr + *p * 2) & 4;
 		}
 		if (num != 0) {
 			values[i] = atoi(p);

@@ -2,20 +2,21 @@ extern char str_Game[5];
 extern char str_message_filter_mask[20];
 #if defined(REBREW_GOLDDETL)
 #define FILTER_INI_ADDR 0x7262a0
-#define FILTER_MASK_ADDR 0x71db14
+#define FILTER_MASK_ADDR ((int) &main_MessageFilterMask)
 #define PROFILE_READER_IAT 0x6150a8
 #elif defined(REBREW_GOLD)
 #define FILTER_INI_ADDR 0x6fa0e0
-#define FILTER_MASK_ADDR 0x6f263c
+#define FILTER_MASK_ADDR ((int) &main_MessageFilterMask)
 #define PROFILE_READER_IAT 0x5eb0a0
 #else
 #define FILTER_INI_ADDR 0x77df20
-#define FILTER_MASK_ADDR 0x7749f4
+#define FILTER_MASK_ADDR ((int) &main_MessageFilterMask)
 #define PROFILE_READER_IAT 0x6620b0
 #endif
 
 /* clang-format off */
 #include <string.h>
+extern int main_MessageFilterMask;
 /* clang-format on */
 
 #pragma intrinsic(strcpy)

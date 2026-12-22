@@ -1,5 +1,6 @@
+extern int d3_LastRenderedVertexCount;
 /* ADDRESS: GOLDTL 0x00438a40 */
 int d3_GetLastRenderedVertexCount(void)
 {
-	return *(int*) 0x6b8044;
+	return d3_LastRenderedVertexCount;
 }

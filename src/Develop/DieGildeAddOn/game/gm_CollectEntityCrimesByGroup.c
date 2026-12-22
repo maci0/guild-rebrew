@@ -2,12 +2,12 @@
 
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x4e1fa0: addresses read from its body (D18) */
 #define ADDR_9A3800 0x94b8c0
-#define CRIME_ENTITY_BASE 0x79cd40
+#define CRIME_ENTITY_BASE ((int) gm_EntitySlotTable)
 #define CRIME_PAIR_BEGIN 0x9478a4
 #define CRIME_PAIR_END 0x94b8a4
 #else
 #define ADDR_9A3800 0x9a3800
-#define CRIME_ENTITY_BASE 0x7f4ca0
+#define CRIME_ENTITY_BASE ((int) gm_EntitySlotTable)
 #define CRIME_PAIR_BEGIN 0x99f804
 #define CRIME_PAIR_END 0x9a3804
 #endif

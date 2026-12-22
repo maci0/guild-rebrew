@@ -37,7 +37,7 @@ extern float flt_128_0;
 #define F_STEP_BIAS flt_128_0
 #define F_STEP_K flt_0_007843138
 #else
-#define F_STEP_BIAS (*(float*) 0x662a7c)
+#define F_STEP_BIAS (flt_128_0)
 #define F_STEP_K (*(float*) 0x662c78)
 #endif
 
@@ -165,9 +165,9 @@ void d3_BlendMeshVertices(int entity, int* vertexCounts, Vertex* vertices, float
 			wC[entity_i][1][2] = m[entity_i][1] * t11;
 
 			tapA[entity_i][1] = r1->p0;
-			tapB[entity_i][1] = r1->p1;
-			tapA[entity_i][0] = r0->p0;
 			tapB[entity_i][0] = r0->p1;
+			tapA[entity_i][0] = r0->p0;
+			tapB[entity_i][1] = r1->p1;
 
 			if (bounds != 0) {
 				*bounds = MAX(*bounds, MAX(*(float*) ((char*) r0 + 0x38), *(float*) ((char*) r1 + 0x38)));

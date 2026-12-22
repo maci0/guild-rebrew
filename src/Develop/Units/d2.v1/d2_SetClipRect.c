@@ -6,9 +6,9 @@
 void d2_SetClipRect(int left, int top, int right, int bottom)
 {
 	d2_ClipLeft = left;
-	*(int*) 0x6f045c = top;
+	d2_ClipTop = top;
 	d2_ClipRight = right;
-	*(int*) 0x5fed60 = bottom;
+	d2_ClipBottom = bottom;
 }
 #else
 /* ADDRESS: GOLDTL 0x0047a040 */

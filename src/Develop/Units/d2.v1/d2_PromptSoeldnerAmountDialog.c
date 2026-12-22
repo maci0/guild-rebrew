@@ -34,7 +34,7 @@ void d2_DestroyForm(int);
 
 #if defined(REBREW_GOLD)
 #define SOELDNER_FORM str_misc_Messagebox
-#define SOELDNER_PLAYER ((Player*) &((ENTITY_RECORD_VIEW*) 0x770b80)[gm_LocalPlayerSlot])
+#define SOELDNER_PLAYER ((Player*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot])
 #define SOELDNER_LOOP main_LoopFlags
 #define SOELDNER_MESSAGE ((int) txt_TextEntries[6709])
 #define SOELDNER_KEY io_LastKeyScancode

@@ -3,10 +3,11 @@
 #include "Develop/DieGildeAddOn/game/ch_motion.h"
 #include "Develop/Units/d3/d3_animation.h"
 #include "Develop/Units/vfs/vfs.h"
+extern int AttachAnimLooped(char** character, char** animation, int* kind);
 /* clang-format on */
 
 #ifdef REBREW_GOLD
-#define VA_40EFF0 0x40e0e0
+#define VA_40EFF0 ((int) AttachAnimLooped)
 #else
 #define VA_40EFF0 0x40eff0
 #endif

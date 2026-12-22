@@ -15,6 +15,7 @@ extern int d2_LoadingScreenFormId;
 
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/client_timer.h"
+extern void d2_NoOp(void);
 /* clang-format on */
 #ifdef REBREW_GOLD
 /* clang-format off */
@@ -39,11 +40,10 @@ void d2_ReleaseOverlaySprite(unsigned char*);
 void d2_FreeWindowSlot(int);
 unsigned char* d2_CreateOverlaySprite(int, int, int, int, char*, int, int);
 void d2_FreeOverlaySprite(unsigned char*);
-#define d2_LoadingScreenTimerCallback ((TIMER_CALLBACK) 0x541cb0)
+#define d2_LoadingScreenTimerCallback ((TIMER_CALLBACK) d2_NoOp)
 #define d2_StartScreenFade d2_CreateOverlaySprite
 #define d2_DestroyForm d2_FreeWindowSlot
 #define d2_ReleaseOverlaySprite d2_FreeOverlaySprite
-#define d2_LoadingScreenFormId (*(int*) 0x75df00)
 #define FADE_BLACK_NAME str_BLACK
 #else
 #define FADE_BLACK_NAME "BLACK"

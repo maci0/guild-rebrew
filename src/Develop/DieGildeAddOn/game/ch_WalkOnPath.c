@@ -44,12 +44,9 @@ void ch_WalkOnPath(char* obj)
 #if defined(REBREW_GOLD)
 #define CH_WALK_MODEL_FIELD 0x200
 #define dbl_1_0_alt 1.0
-#define flt_0_7 (*(float*) 0x5eb8a0)
 #define flt_1_7 (*(float*) 0x5eb89c)
 #define flt_1_9 (*(float*) 0x5eb898)
 #define g_6629b4 (*(float*) 0x5eb894)
-#define flt_2_5 (*(float*) 0x5eb890)
-#define ch_GameWalkSpeedScale (*(float*) 0x5f1290)
 #define str_s_s_4 "%s_%s"
 #define str_bewegung_gehen "bewegung/gehen"
 #else

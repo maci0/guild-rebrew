@@ -19,7 +19,7 @@ void d3_UnlinkEffect(char* node)
 		*(int*) (prev + 0x314) = *(int*) (node + 0x314);
 	}
 	prev = *(char**) (node + 0x314);
-	if (prev == (char*) 0xfb9280) {
+	if (prev == (char*) d3_SceneRenderListTailSentinel) {
 		*(int*) (owner + 0xa8) = *(int*) (node + 0x318);
 	}
 	else {

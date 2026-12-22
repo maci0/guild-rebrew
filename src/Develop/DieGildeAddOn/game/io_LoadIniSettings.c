@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+extern int cm_StartingBonusChoices[];
 __declspec(dllimport) unsigned int __stdcall GetPrivateProfileIntA(const char*, const char*, int, const char*);
 __declspec(dllimport) unsigned int __stdcall GetPrivateProfileStringA(
 	const char*,
@@ -18,7 +19,7 @@ extern char str_cur_res[8];
 #define INI_CFG(off) (0x71f780 + (off))
 #define INI_KEY(off) ((char*) (0x656b34 + (off)))
 #define INI_PATH io_GameIniPath
-#define INI_ARR(off) (0x78a320 + (off))
+#define INI_ARR(off) (((int) cm_StartingBonusChoices) + (off))
 #define INI_SEC_GFX str_Gfx
 #define INI_SEC_SND str_Sound
 #define INI_SEC_GAME str_Game

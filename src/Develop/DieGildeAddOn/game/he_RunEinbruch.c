@@ -59,7 +59,7 @@ float gm_GetSeasonPrice(int id, unsigned char a);
 int gm_GetMsgField(char*, char*);
 
 #if defined(REBREW_GOLDDETL)
-#define EINBRUCH_AMOUNT_FORMAT (0x6364dc)
+#define EINBRUCH_AMOUNT_FORMAT (((int) "$Z%T$A"))
 #define EINBRUCH_EMPTY_LOOT_TEXT (0x1450a30)
 #define EINBRUCH_TIME_SLICE gm_GameTimeSliceDword
 #elif defined(REBREW_GOLD) /* Gold twin GOLD 0x561cc0: loads at 0x561d7e..0x561f3b and 0x5627c6..0x562878 */
@@ -68,7 +68,7 @@ int gm_GetMsgField(char*, char*);
 #define EINBRUCH_TIME_SLICE (gm_GameTimeSliceDword)
 #define flt_0_01 0.01f
 #else
-#define EINBRUCH_AMOUNT_FORMAT (0x68bea4)
+#define EINBRUCH_AMOUNT_FORMAT (((int) "$Z%T$A"))
 #define EINBRUCH_EMPTY_LOOT_TEXT (0x14abad0)
 #define EINBRUCH_TIME_SLICE (gm_GameTimeSliceDword)
 #endif

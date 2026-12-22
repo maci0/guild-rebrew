@@ -12,6 +12,7 @@ void he_AllocProduktion(char*);
 void he_RunProduktion(char*);
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/he_action.h"
+extern void d2_NoOp(void);
 /* clang-format on */
 void he_RunFreieArbeit(char*);
 void he_StartSuchen(char*);
@@ -33,7 +34,7 @@ void he_FreeActionHandlerThunk(char*);
 
 /* 1-byte ret no-op handler pushed at +0x1a8; Gold and GoldDETL fold it into a shared no-op. */
 #if defined(REBREW_GOLD)
-#define HE_NOOP_RUN_HANDLER ((handler) 0x00541cb0)
+#define HE_NOOP_RUN_HANDLER ((handler) d2_NoOp)
 #elif defined(REBREW_GOLDDETL)
 #define HE_NOOP_RUN_HANDLER ((handler) 0x00413700)
 #else

@@ -10,16 +10,16 @@ void io_FormatTextBuffer(char* buf, char* fmt, ...);
 void he_PostEntityMessage();
 
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x55dd40: addresses read from its body (D18) */
-#define ADDR_6A7EA8 0x652118
-#define ADDR_6A7E3C 0x6520ac
+#define ADDR_6A7EA8 ((int) "_NACHRICHTEN_DOMIZIL_10")
+#define ADDR_6A7E3C ((int) "Spy Killer")
 #elif defined(REBREW_GOLD) /* Gold twin GOLD 0x56f9d0: lea at 0x56fabc, pushes at 0x56fb52/0x56fb83/0x56fbd7 */
 extern char g_628e58[];
 #define ADDR_6A7EA8 g_628e58
 extern char g_628dec[];
 #define ADDR_6A7E3C g_628dec
 #else
-#define ADDR_6A7EA8 0x6a7ea8
-#define ADDR_6A7E3C 0x6a7e3c
+#define ADDR_6A7EA8 ((int) "_NACHRICHTEN_DOMIZIL_10")
+#define ADDR_6A7E3C ((int) "Spy Killer")
 #endif
 /* ADDRESS: GOLDTL 0x00577e70 */
 /* ADDRESS: GOLDDETL 0x0055dd40 */

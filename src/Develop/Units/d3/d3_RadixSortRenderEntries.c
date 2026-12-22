@@ -296,9 +296,9 @@ void d3_RadixSortRenderEntries(unsigned int count, unsigned char short_keys)
 #endif
 	}
 
-	src_ptr = *(unsigned char**) 0xfe73c0 + size;
-	counter = count;
 	*(unsigned int*) &short_keys = 3;
+	counter = count;
+	src_ptr = *(unsigned char**) 0xfe73c0 + size;
 	index = 0;
 	do {
 		offset = *src_ptr;

@@ -1,3 +1,4 @@
+extern int am_RunBuergermeisterUpgrade(void);
 #ifndef REBREW_SERVER
 #include "ch_script.h"
 
@@ -8,9 +9,9 @@
 #include <string.h>
 
 #ifdef REBREW_GOLD
-#define VA_40CAE0 0x40bbc0
-#define VA_40D980 0x40ca60
-#define VA_40DAC0 0x49dee0
+#define VA_40CAE0 ((int) WalkToDummy)
+#define VA_40D980 ((int) MoveCharacterCamera)
+#define VA_40DAC0 ((int) am_RunBuergermeisterUpgrade)
 #else
 #define VA_40CAE0 0x40cae0
 #define VA_40D980 0x40d980

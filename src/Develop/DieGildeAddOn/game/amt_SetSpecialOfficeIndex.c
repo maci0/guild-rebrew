@@ -9,9 +9,9 @@ void amt_SetSpecialOfficeIndex(int value)
 }
 #else
 #if defined(REBREW_GOLDDETL)
-#define SPECIAL_OFFICE_INDEX 0x71bbf0
+#define SPECIAL_OFFICE_INDEX ((int) &amt_SelectedSpecialOfficeIdx)
 #else
-#define SPECIAL_OFFICE_INDEX 0x7728d0
+#define SPECIAL_OFFICE_INDEX ((int) &amt_SelectedSpecialOfficeIdx)
 #endif
 
 /* ADDRESS: GOLDTL 0x004ad2d0 */

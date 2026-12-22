@@ -30,13 +30,14 @@ extern int d2_OpenMessageBox(int a, int b);
 extern int d2_RunParentProfessionSelection(void);
 extern char io_LastKeyScancode;
 #include "Develop/DieGildeAddOn/game/game_data.h"
+extern int d2_RunChooseMissionDialogGold(void);
+extern int main_GetLanguageId(void);
+extern unsigned char hst_HistoryTextActive;
 /* Absolute-address store: it may alias d2_DialogButtonAction, so the dialog loop
  * reloads that global as native does instead of caching it in a register.
  * Gold keeps the symbol, where the absolute store lowers the match. */
 #if defined(REBREW_GOLDDETL)
-#define d2_DialogCloseRequested (*(int*) 0x0071d770)
 #elif !defined(REBREW_GOLD)
-#define d2_DialogCloseRequested (*(int*) 0x00774654)
 #endif
 
 extern int g_7e242c;
@@ -46,16 +47,15 @@ extern int d2_PlayerHeadIcon;
 void hst_SetHistoryScrollMode(unsigned char);
 #define d2_CenterDialogWindows d2_CenterTopLevelWindows
 #define d2_DestroyForm d2_FreeWindowSlot
-#define d2_CreateRadioGroup ((int (*)(int, ...)) 0x46c480)
-#define main_GetLanguage ((int (*)(void)) 0x5190d0)
+#define main_GetLanguage ((int (*)(void)) main_GetLanguageId)
 #define hst_SetHistoryScrollModeFlag hst_SetHistoryScrollMode
-#define d2_RunChooseMissionDialog ((int (*)(void)) 0x4b4040)
+#define d2_RunChooseMissionDialog ((int (*)(void)) d2_RunChooseMissionDialogGold)
 #define cut_PlayEventScript ((int (*)(const char*)) 0x4e2bf0)
-#define d2_RunChooseCharacterIntroDialog ((int (*)(int)) 0x536fe0)
-#define d2_RunParentProfessionSelection ((int (*)(int)) 0x535a60)
+#define d2_RunChooseCharacterIntroDialog ((int (*)(int)) d2_RunChooseCharacterIntroDialog)
+#define d2_RunParentProfessionSelection ((int (*)(int)) d2_RunParentProfessionSelection)
 #define g_7e242c (*(int*) 0x75e5ec)
 #define d2_PlayerHeadIcon (*(int*) 0x75e628)
-#define HISTORY_SCROLL_MODE_VALUE (*(unsigned char*) 0x6f0724)
+#define HISTORY_SCROLL_MODE_VALUE (hst_HistoryTextActive)
 #define HISTORY_PARENT_DIALOG_ADDRESS 0x624940
 #define HISTORY_PARENT_TEXT_ADDRESS 0x1440da4
 #define HISTORY_ENTER_SCRIPT "Startmenu/B_Persoenliches.esc"
@@ -65,7 +65,7 @@ void hst_SetHistoryScrollMode(unsigned char);
 extern int d2_HistoryMessageBoxForm;
 extern char str_Startmenu_B_Persoenliches_esc[30];
 extern char str_Startmenu_A_Stadtwahl_esc[26];
-#define HISTORY_SCROLL_MODE_VALUE (*(int*) 0x71bbf4)
+#define HISTORY_SCROLL_MODE_VALUE (*(int*) &hst_HistoryTextActive)
 #define HISTORY_PARENT_DIALOG_ADDRESS ((int) &d2_HistoryMessageBoxForm)
 #define HISTORY_PARENT_TEXT_ADDRESS 0x1450e64
 #define HISTORY_ENTER_SCRIPT ((int) str_Startmenu_B_Persoenliches_esc)
@@ -75,7 +75,7 @@ extern char str_Startmenu_A_Stadtwahl_esc[26];
 extern int d2_HistoryMessageBoxForm;
 extern char str_Startmenu_B_Persoenliches_esc[30];
 extern char str_Startmenu_A_Stadtwahl_esc[26];
-#define HISTORY_SCROLL_MODE_VALUE (*(int*) 0x7728d4)
+#define HISTORY_SCROLL_MODE_VALUE (*(int*) &hst_HistoryTextActive)
 #define HISTORY_PARENT_DIALOG_ADDRESS ((int) &d2_HistoryMessageBoxForm)
 #define HISTORY_PARENT_TEXT_ADDRESS 0x14abf04
 #define HISTORY_ENTER_SCRIPT ((int) str_Startmenu_B_Persoenliches_esc)

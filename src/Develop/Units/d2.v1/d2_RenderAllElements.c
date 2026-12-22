@@ -16,6 +16,7 @@ typedef struct {
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d8_vesa/d3d_device_view.h"
+extern char* d2_CurrentFontBank;
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 
@@ -520,7 +521,7 @@ done_loop:
 		d2_DrawFieldSliderPopup((char*) tp_d2_SelectedControl, d2_ScreenSurface);
 	}
 	d2_SetClipRect(0, 0, d2_ViewportWidth, d2_ScreenHeight);
-	*(int*) 0x6ed948 = (int) d2_GetResourceData(d2_FindResourceByName(str_FONT));
+	*(int*) &d2_CurrentFontBank = (int) d2_GetResourceData(d2_FindResourceByName(str_FONT));
 	d2_FontHeight = 0x18;
 	(d2_RenderedFrameCounter)++;
 #else

@@ -9,6 +9,8 @@ extern int d2_SliderCaptureX, d2_SliderCaptureY, d2_HitWindowResult, d2_CurrentE
 char* d3_FindTextureByName(char*);
 /* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
+extern int d2_SliderCaptureX;
+extern int d2_SliderCaptureY;
 /* clang-format on */
 #if defined(REBREW_GOLD)
 /* clang-format off */
@@ -36,8 +38,8 @@ extern Win_1015f40 d2_Windows[0x60];
 #define HIT_LINK_OFFSET 0x30
 #define HIT_TEXTURE_SIZE_OFFSET 0x74
 #define HIT_PICK_Y(y) ((float) (y) + 5.0f)
-#define HIT_PX (*(int*) 0xfa5f08)
-#define HIT_PY (*(int*) 0xfa5f0c)
+#define HIT_PX (d2_SliderCaptureX)
+#define HIT_PY (d2_SliderCaptureY)
 #define HIT_RESULT d2_HitWindowResult
 #else
 #define HIT_FORM_STRIDE 0x2bc

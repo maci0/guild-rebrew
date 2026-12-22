@@ -10,10 +10,10 @@ char d3_SampleHeightmap(float*, float*, int*, int*, float*);
 #elif defined(REBREW_GOLDDETL)
 /* German twin GOLDDETL 0x4122c0 reads 0x615958 and 0x6157c8 where the English twin reads 0x662a38 and 0x6628a8 (D18) */
 #define D3_AVERAGE_HEIGHT_FACTOR 0x615958
-#define D3_EMPTY_HEIGHT 0x6157c8
+#define D3_EMPTY_HEIGHT ((int) &flt_0_0)
 #else
 #define D3_AVERAGE_HEIGHT_FACTOR 0x662a38
-#define D3_EMPTY_HEIGHT 0x6628a8
+#define D3_EMPTY_HEIGHT ((int) &flt_0_0)
 #endif
 
 /* ADDRESS: GOLDTL 0x00413d10 */

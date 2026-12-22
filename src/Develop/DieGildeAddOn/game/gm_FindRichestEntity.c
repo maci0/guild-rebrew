@@ -4,23 +4,24 @@
 #define RICHEST_CACHE_VALUE 0x6409c0
 #define RICHEST_SCAN_START 0x79cd42
 #define RICHEST_SCAN_END 0x802142
-#define RICHEST_ENTITY_BASE 0x79cd40
+#define RICHEST_ENTITY_BASE ((int) gm_EntitySlotTable)
 #elif defined(REBREW_GOLD)
 #define RICHEST_CACHE 0x6f1bac
 #define RICHEST_CACHE_YEAR 0x61770c
 #define RICHEST_CACHE_VALUE 0x617710
 #define RICHEST_SCAN_START 0x770b82
 #define RICHEST_SCAN_END 0x7d5f82
-#define RICHEST_ENTITY_BASE 0x770b80
+#define RICHEST_ENTITY_BASE ((int) gm_EntitySlotTable)
 #else
 #define RICHEST_CACHE 0x773d5c
 #define RICHEST_CACHE_YEAR 0x69643c
 #define RICHEST_CACHE_VALUE 0x696440
 #define RICHEST_SCAN_START 0x7f4ca2
 #define RICHEST_SCAN_END 0x85a0a2
-#define RICHEST_ENTITY_BASE 0x7f4ca0
+#define RICHEST_ENTITY_BASE ((int) gm_EntitySlotTable)
 #endif
 #include "Develop/client_types.h"
+extern char gm_EntitySlotTable[];
 extern pos14_7f4c00 gm_GameTime;
 int gm_CalcPersonWealth(int idx);
 

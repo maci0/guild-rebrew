@@ -22,8 +22,8 @@ void d3_InvalidateSceneRenderCache(unsigned char a)
 		(char (*)(char*, void*)) d3_InvalidateObjectState,
 		(void*) (unsigned int) a
 	);
-	if (*(void**) 0x633dd4 != 0) {
-		d3_ResetSkyDomeVertices(*(void**) 0x633dd4, 0);
+	if (*(void**) &d3_ActiveSky != 0) {
+		d3_ResetSkyDomeVertices(*(void**) &d3_ActiveSky, 0);
 	}
 	if (*(char**) &d3_CurrentFloor != 0) {
 		(*(D3_FLOOR_GOLD**) &d3_CurrentFloor)->renderFlags.c |= 1;

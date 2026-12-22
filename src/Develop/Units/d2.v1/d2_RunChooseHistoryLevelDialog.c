@@ -1,3 +1,4 @@
+extern int d2_RunChooseMissionDialogGold(void);
 #if defined(REBREW_GOLD)
 extern int main_LoopFlags;
 extern int d2_DialogButtonAction;
@@ -70,7 +71,7 @@ int d2_RunChooseHistoryLevelDialog(int n)
 		sel = 0;
 	}
 	d2_SelectRadioGroup(list, sel);
-	if (main_RunFrameLoop(0x4b4040, main_LoopFlags) != 0) {
+	if (main_RunFrameLoop(((int) d2_RunChooseMissionDialogGold), main_LoopFlags) != 0) {
 		do {
 			d2_UpdateRadioGroup(list);
 			if (d2_DialogButtonAction == 0) {
@@ -107,7 +108,7 @@ int d2_RunChooseHistoryLevelDialog(int n)
 					}
 				}
 			}
-		} while (main_RunFrameLoop(0x4b4040, main_LoopFlags) != 0);
+		} while (main_RunFrameLoop(((int) d2_RunChooseMissionDialogGold), main_LoopFlags) != 0);
 	}
 	d2_ClearRadioGroup(list);
 	d2_FreeWindowSlot(dlg);

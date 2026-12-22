@@ -1,8 +1,12 @@
+extern char* ch_PathGridSceneCache;
+extern char* ch_RenderContextSceneCache;
+extern int ch_RenderSceneId;
+extern int ch_RenderSectorId;
 #ifdef REBREW_GOLD
-#define VA_67530C 0x5f1294
-#define VA_675310 0x5f1298
-#define VA_6B5C54 0x631084
-#define VA_6B5C58 0x631088
+#define VA_67530C ((int) &ch_RenderSceneId)
+#define VA_675310 ((int) &ch_RenderSectorId)
+#define VA_6B5C54 ((int) &ch_PathGridSceneCache)
+#define VA_6B5C58 ((int) &ch_RenderContextSceneCache)
 #else
 #define VA_67530C 0x67530c
 #define VA_675310 0x675310
@@ -11,10 +15,10 @@
 #endif
 
 #if defined(REBREW_GOLDDETL)
-#define GRID_CACHE_X 0x620284
-#define GRID_CACHE_Y 0x620288
-#define UNIVERSE_CACHE_A 0x65ef74
-#define UNIVERSE_CACHE_B 0x65ef78
+#define GRID_CACHE_X ((int) &ch_RenderSceneId)
+#define GRID_CACHE_Y ((int) &ch_RenderSectorId)
+#define UNIVERSE_CACHE_A ((int) &ch_PathGridSceneCache)
+#define UNIVERSE_CACHE_B ((int) &ch_RenderContextSceneCache)
 #else
 #define GRID_CACHE_X VA_67530C
 #define GRID_CACHE_Y VA_675310

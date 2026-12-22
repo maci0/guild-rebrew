@@ -5,7 +5,8 @@
 #include "Develop/client_types.h"
 
 #include <string.h>
-#define gm_GameTime (*(pos14_7f4c00*) 0x770ae0)
+extern pos14_7f4c00 gm_CurrentYear;
+#define gm_GameTime (gm_CurrentYear)
 extern char gm_EntityIdField[];
 extern char gm_EntityRelationMatrix[0x300][0x300];
 extern unsigned short gm_LocalPlayerSlot;

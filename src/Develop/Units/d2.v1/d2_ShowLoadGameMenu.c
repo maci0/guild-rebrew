@@ -47,8 +47,8 @@ void d2_DestroyForm(int);
 /* Gold native hover test: window stride 0x3c4/id +0x26c, control stride 0x2ec/parent +0x30. */
 #if defined(REBREW_GOLD)
 #define d2_Controls ((char*) d2_Controls)
-#define LOAD_MENU_HOVER_PARENT ((char*) ((GuiEnt*) d2_Controls)[((GuiWin*) 0xf8f120)[d2_HoveredWindow].id].parent)
-#define LOAD_MENU_WINDOW(slot) ((char*) &((GuiWin*) 0xf8f120)[slot])
+#define LOAD_MENU_HOVER_PARENT ((char*) ((GuiEnt*) d2_Controls)[((GuiWin*) d2_Windows)[d2_HoveredWindow].id].parent)
+#define LOAD_MENU_WINDOW(slot) ((char*) &((GuiWin*) d2_Windows)[slot])
 #define g_14ac644 (*(int*) 0x14414e4)
 #else
 #define LOAD_MENU_HOVER_PARENT                                                                                         \
@@ -115,8 +115,8 @@ int d2_ShowLoadGameMenu(void)
 					(d2_CurrentElementId == items[i].id || d2_HoveredWindow == items[i].slot ||
 					 (d2_HoveredWindow != -1 &&
 					  (char*) ((D2_LOADMENU_CTL_GOLD*)
-								   d2_Controls)[((D2_LOADMENU_WIN_GOLD*) 0xf8f120)[d2_HoveredWindow].id]
-							  .parent == (char*) &((D2_LOADMENU_WIN_GOLD*) 0xf8f120)[items[i].slot]))) {
+								   d2_Controls)[((D2_LOADMENU_WIN_GOLD*) d2_Windows)[d2_HoveredWindow].id]
+							  .parent == (char*) &((D2_LOADMENU_WIN_GOLD*) d2_Windows)[items[i].slot]))) {
 					goto found;
 				}
 			}

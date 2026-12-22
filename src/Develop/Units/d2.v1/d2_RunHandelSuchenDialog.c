@@ -183,7 +183,7 @@ void d2_RunHandelSuchenDialog(int gebaeude, int a1)
 				io_FormatTextBuffer(text, 0x1808, ids[i + 3], (int) ids[i] * 2 + 0x9a8);
 			}
 			else {
-				io_FormatTextBuffer(text, (int) 0x5f8318, (int) ids[i] * 2 + 0x9a8);
+				io_FormatTextBuffer(text, (int) ((int) "%s"), (int) ids[i] * 2 + 0x9a8);
 			}
 			d2_SetControlText(handles[i], text);
 		}

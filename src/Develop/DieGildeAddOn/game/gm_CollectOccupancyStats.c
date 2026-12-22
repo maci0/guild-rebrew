@@ -11,19 +11,18 @@ typedef struct StatsProto {
 	char tail[4];
 } StatsProto;
 #include "Develop/DieGildeAddOn/game/game_data.h"
+extern double dbl_0_3;
+extern double dbl_1_0_alt;
+extern float flt_0_7;
+extern unsigned char* g_entity_ptr;
+extern unsigned short gm_BuildingSlotLimits[];
 #if defined(REBREW_GOLD)
 #define g_7f4e0c ((int*) 0x770cec)
-#define lpGebaeudeINST (*(char**) 0x889f74)
-#define gm_BuildingSlotLimits ((unsigned short*) 0x617448)
+#define lpGebaeudeINST (*(char**) &g_entity_ptr)
 #define g_696180 (*(unsigned short*) 0x617450)
 #define g_99ef90 ((float*) 0x91ae70)
 #define g_99ef94 ((float*) 0x91ae74)
-#define flt_0_7 (*(float*) 0x5eb8a0)
-#define dbl_1_0_alt (*(double*) 0x5eb8a8)
-#define dbl_0_3 (*(double*) 0x5edbc8)
 #define flt_1_0 1.0f
-#define flt_0_25 (*(float*) 0x5eb79c)
-#define flt_one_third (*(float*) 0x5eb948)
 #else
 extern int g_7f4e0c[];                         /* record array base + 0x16c, stride 0x21c */
 extern unsigned short gm_BuildingSlotLimits[]; /* per-kind counters, 4 words each */

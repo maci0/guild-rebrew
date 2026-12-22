@@ -404,7 +404,7 @@ void d3_BuildTerrainTileMeshes(Tile* tile)
 					}
 					for (col = tile->H * x; col < limitX2; col++) {
 						p = &tile->material_ptr[row * tile->W + col];
-						if (p[0] == i && i == p[1] && tile->material_ptr[(row + 1) * tile->W + col] == i &&
+						if (p[0] == i && i == p[1] && i == tile->material_ptr[(row + 1) * tile->W + col] &&
 							i == tile->material_ptr[(row + 1) * tile->W + col + 1]) {
 							map_ptr[(row - tile->H * y) * tile->H + (col - tile->H * x)] = 1;
 							count1++;

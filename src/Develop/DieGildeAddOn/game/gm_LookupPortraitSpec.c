@@ -31,9 +31,9 @@ CHARACTER_PORTRAIT_SPEC* gm_LookupPortraitSpec(unsigned int player)
 	off = player * 0x21c;
 	if (!gm_EntityOccupationCode[off] &&
 		(float) *(unsigned short*) (gm_EntityAgeField + off) < *(float*) (gm_EntityAgeLimitField + off)) {
-		result = (CHARACTER_PORTRAIT_SPEC*) 0x611888;
+		result = (CHARACTER_PORTRAIT_SPEC*) &gm_BoyHeadSet;
 		if (gm_EntitySlotTable[off + 9]) {
-			result = (CHARACTER_PORTRAIT_SPEC*) 0x6118d0;
+			result = (CHARACTER_PORTRAIT_SPEC*) &gm_GirlHeadSet;
 		}
 		return result;
 	}

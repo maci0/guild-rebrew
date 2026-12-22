@@ -5,7 +5,7 @@
 
 #if defined(REBREW_GOLD)
 /* Native Gold camera, viewport and unit-float loads. */
-#define d3_ViewportLeft (*(int*) 0xfc2930)
+#define d3_ViewportLeft (*(int*) d3_ViewportRect)
 #define d3_ViewportTop (*(int*) 0xfc2934)
 #define d3_ViewportRight (*(int*) 0xfc2938)
 #define d3_ViewportBottom (*(int*) 0xfc293c)

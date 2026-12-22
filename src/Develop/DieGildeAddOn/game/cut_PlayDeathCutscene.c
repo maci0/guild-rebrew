@@ -11,16 +11,17 @@ extern int g_6b5c60;
 #define DEATH_SAMPLE_BANK 0x637900
 #define DEATH_SCRIPT_NAME 0x6378cc
 #define DEATH_DIALOG_ARGUMENT 0x1450d48
-#define DEATH_FRAME_CALLBACK 0x52a150
+#define DEATH_FRAME_CALLBACK ((int) main_RunGameLoop)
 #else
 #define DEATH_TIME_WORD 0x7f4c04
-#define DEATH_SAMPLE_BANK 0x68d2d0
-#define DEATH_SCRIPT_NAME 0x68d29c
+#define DEATH_SAMPLE_BANK ((int) "tod.sbf")
+#define DEATH_SCRIPT_NAME ((int) "cutscenes\\tod\\enter_TOD.esc")
 #define DEATH_DIALOG_ARGUMENT 0x14abde8
-#define DEATH_FRAME_CALLBACK 0x5438c0
+#define DEATH_FRAME_CALLBACK ((int) main_RunGameLoop)
 #endif
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
+extern void main_RunGameLoop(int skipBuildingInit);
 /* TOD cutscene setup handler, 0x4e2b70..0x4e301e (1199 bytes).  Registered
  * with id 8 through cut_RegisterEventCallbacks at 0x4e7299; frame is a 0x23EC-byte local
  * block (single `add esp,0x23EC; ret` exit at 0x4e3018/0x4e301e). */
@@ -105,22 +106,23 @@ void cut_PlayDeathCutscene(void* arg)
 		state = cut_WaitForTimeoutOrInput(0x2af8, idxval, idxval);
 	}
 	if (state == 0) {
-			float f10;
-			start = gm_GameTicks;
-			while (*(volatile unsigned int*) &gm_GameTicks < (unsigned int) (start + 0x339) && state == 0) {
-				main_RunFrameLoop(0, cut_EventLoopFlags);
-				if (io_RightButtonReleased != 0) {
-					state = 1;
-				}
-				if ((float) (unsigned int) (gm_GameTicks - start) * (1.0f / 825.0f) < 1.0f) {
-					f10 = (float) (unsigned int) (gm_GameTicks - start) * (1.0f / 825.0f);
-				} else {
-					f10 = 1.0f;
-				}
-				d3_InterpolateSceneFog(0, 1, f10);
+		float f10;
+		start = gm_GameTicks;
+		while (*(volatile unsigned int*) &gm_GameTicks < (unsigned int) (start + 0x339) && state == 0) {
+			main_RunFrameLoop(0, cut_EventLoopFlags);
+			if (io_RightButtonReleased != 0) {
+				state = 1;
 			}
-			d3_InterpolateSceneFog(0, 1, 1.0f);
-			cut_WaitForTimeoutOrInput(0x2cec, 0, 0);
+			if ((float) (unsigned int) (gm_GameTicks - start) * (1.0f / 825.0f) < 1.0f) {
+				f10 = (float) (unsigned int) (gm_GameTicks - start) * (1.0f / 825.0f);
+			}
+			else {
+				f10 = 1.0f;
+			}
+			d3_InterpolateSceneFog(0, 1, f10);
+		}
+		d3_InterpolateSceneFog(0, 1, 1.0f);
+		cut_WaitForTimeoutOrInput(0x2cec, 0, 0);
 	}
 	idxval = 0;
 	sb_PlayVoice(idxval, str_GLOCKEN_r, 1, 0x3f, 0x7f, idxval, idxval);
@@ -134,8 +136,14 @@ void cut_PlayDeathCutscene(void* arg)
 			r = d2_ShowMessageBox(buf1, 0x10);
 		}
 		if (r == 0) {
-			d2_RunStammbaumDialog(*(int*) (gm_EntityIdField + 540 * gm_LocalPlayerSlot), 0xa, *(int*) DEATH_DIALOG_ARGUMENT, cut_EventLoopFlags);
-		} else {
+			d2_RunStammbaumDialog(
+				*(int*) (gm_EntityIdField + 540 * gm_LocalPlayerSlot),
+				0xa,
+				*(int*) DEATH_DIALOG_ARGUMENT,
+				cut_EventLoopFlags
+			);
+		}
+		else {
 			float f10;
 			int alo;
 			alo = 0;
@@ -149,7 +157,8 @@ void cut_PlayDeathCutscene(void* arg)
 			cm_RequestChangeAttribute();
 			cm_RequestChangeBits(obj->entity_id.s32, 0x1cc, 4, 2, 0);
 		}
-	} else {
+	}
+	else {
 		if ((obj->entity_flags.s32 & 1) != 0 && (obj->entity_flags.s32 & 2) == 0) {
 			int f10;
 			float alo;
@@ -165,17 +174,20 @@ void cut_PlayDeathCutscene(void* arg)
 #if !defined(REBREW_GOLDDETL)
 			obj->health.c = 100;
 #endif
-		} else if ((gm_ClientModeFlags & 8) != 0) {
+		}
+		else if ((gm_ClientModeFlags & 8) != 0) {
 			obj->health.c = 0;
 			main_ExitGameLoopFlag = 1;
 			if (yslot != 0) {
 				io_FormatTextBuffer(buf1, 0x1ab4);
-			} else {
+			}
+			else {
 				io_FormatTextBuffer(buf1, 0x1ab3, obj->entity_index.u16);
 			}
 			d2_ShowMessageBox(buf1, 0);
 			main_ExitToFrameHandler(DEATH_FRAME_CALLBACK);
-		} else {
+		}
+		else {
 			gm_LiquidateEntityAssets(obj, buf2, 1);
 			d2_ShowMessageBox(buf2, 0x10);
 		}
@@ -190,4 +202,3 @@ void cut_PlayDeathCutscene(void* arg)
 	msx_RestoreMusicIfAllowed();
 	cut_StartTick = 0;
 }
-

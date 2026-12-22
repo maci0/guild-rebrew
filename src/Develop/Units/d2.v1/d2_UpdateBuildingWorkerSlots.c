@@ -41,11 +41,11 @@ void gm_FormatEntityTitleAndName(int id, int a, int b, char* gear_icons);
 
 #if defined(REBREW_GOLD)
 #define WORKER_SLOTS_BASE 0x75f280
-#define WORKER_ENTITY_BASE 0x770b80
+#define WORKER_ENTITY_BASE ((int) gm_EntitySlotTable)
 #define WORKER_ENTITY_END 0x7d60e5
-#define WORKER_ACTION_ADDRESS 0xf8a668
-#define WORKER_SELECTION_ADDRESS 0x7662c0
-#define WORKER_PERCENT_SCALE 0x5eba38
+#define WORKER_ACTION_ADDRESS ((int) &d2_DialogButtonAction)
+#define WORKER_SELECTION_ADDRESS ((int) &d2_SelectedPerson)
+#define WORKER_PERCENT_SCALE ((int) &dbl_100_0)
 #else
 typedef struct {
 	int a;
@@ -65,9 +65,9 @@ extern WorkerRow d2_PlayerBarWorkerSlots[32];
 #define WORKER_ACTION_ADDRESS ((int) &d2_DialogButtonAction)
 #define WORKER_SELECTION_ADDRESS ((int) &d2_SelectedPerson)
 #if defined(REBREW_GOLDDETL)
-#define WORKER_PERCENT_SCALE 0x615b38
+#define WORKER_PERCENT_SCALE ((int) &dbl_100_0)
 #else
-#define WORKER_PERCENT_SCALE 0x662c38
+#define WORKER_PERCENT_SCALE ((int) &dbl_100_0)
 #endif
 #endif
 #define ADDR_7E30D0 (WORKER_SLOTS_BASE + 0x10)

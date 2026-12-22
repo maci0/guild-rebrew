@@ -3,6 +3,7 @@
 #include "Develop/Units/vfs/vfs.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 #include "Develop/Units/Error/error_message.h"
+extern volatile int gm_GameTicks;
 extern void* vfs_RootDir;
 
 /* clang-format on */
@@ -69,6 +70,6 @@ char* d3_LoadObjectAnimFromFile(char* path, char* object, int flag)
 		CloseVfsStream(h);
 	}
 	*(char**) (object + 0x1d0) = r;
-	*(int*) (object + 0x40) = *(int*) 0x6333cc;
+	*(int*) (object + 0x40) = *(int*) &gm_GameTicks;
 	return r;
 }

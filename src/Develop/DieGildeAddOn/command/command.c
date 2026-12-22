@@ -5640,7 +5640,7 @@ void d2_ShowStatusBanner(char* a);
 #define ADDR_79CCAA 0x79ccaa
 #define ADDR_79CD44 0x79cd44
 #define ADDR_71DA90 0x71da90
-#define ADDR_71C1A4 0x71c1a4
+#define ADDR_71C1A4 ((int) &main_FrameCountdownTicks)
 #else
 #define ADDR_79CCAA 0x79ccaa
 #define ADDR_79CD44 0x79cd44
@@ -6055,10 +6055,6 @@ int cut_NextCutsceneId = 1;
 int cm_ExAllocCutscene(int* obj, char* result)
 {
 #if defined(REBREW_GOLDDETL)
-#define cm_IncomingPacketData ((unsigned char*) 0xa94f00)
-#define nt_ClientSocket (*(int*) 0x1470ba0)
-#define gm_ClientModeFlags (*(unsigned char*) 0x71d8d0)
-#define gm_LocalPlayerSlot (*(unsigned short*) 0x71da90)
 #define gm_EntityIdField ((char*) 0x79cd44)
 #endif
 	unsigned int payload[69];
@@ -6994,8 +6990,8 @@ extern char g_7e1ae0[];
 int cm_ExCreateGeb(char* request, char* out)
 {
 #if defined(REBREW_GOLDDETL)
-#define CREATE_GEB_ID_SLOT (*(int*) 0x635024)
-#define CREATE_GEB_DATA_ROOT 0x789e60
+#define CREATE_GEB_ID_SLOT (*(int*) cm_LastBuildingId)
+#define CREATE_GEB_DATA_ROOT ((int) d3_GroupsPath)
 #elif defined(REBREW_GOLD)
 #define CREATE_GEB_ID_SLOT g_60bd6c
 #define CREATE_GEB_DATA_ROOT g_75dca0

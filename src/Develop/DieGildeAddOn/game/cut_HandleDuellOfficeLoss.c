@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #if defined(REBREW_GOLD)
-#define DUEL_ENTITY_TABLE 0x770b80
+#define DUEL_ENTITY_TABLE ((int) gm_EntitySlotTable)
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
 

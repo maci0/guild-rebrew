@@ -1,6 +1,8 @@
+extern short d2_LastDrawnShapeHeight;
+extern short d2_LastDrawnShapeWidth;
 /* ADDRESS: GOLDTL 0x00477500 */
 void d2_ClearDrawnShapeSize(void)
 {
-	*(short*) 0x7725f0 = 0;
-	*(short*) 0x7725f2 = 0;
+	d2_LastDrawnShapeWidth = 0;
+	d2_LastDrawnShapeHeight = 0;
 }

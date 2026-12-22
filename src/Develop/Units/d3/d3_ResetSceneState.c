@@ -2,6 +2,7 @@
 #include "Develop/Units/d3/d3_object.h"
 
 #include <string.h>
+extern int lb_LobbySessionParam;
 
 #pragma intrinsic(memcpy, memset)
 
@@ -41,8 +42,8 @@ void d3_ResetSceneState(void)
 {
 	memset((void*) 0x9baa20, 0, 36);
 	memset(d3_SceneEntries, 0, 0x2b8);
-	*(int*) 0x9baa00 = 0;
+	d3_LobbySceneState = 0;
 	lb_LocalClientId = 0;
-	*(int*) 0x9badd4 = 0;
+	lb_LobbySessionParam = 0;
 }
 #endif
