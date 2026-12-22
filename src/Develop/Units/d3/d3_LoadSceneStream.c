@@ -19,7 +19,7 @@ void vfs_ReadCString(void*, char*);
 int vfs_ReadDword(void*, void*);
 void vfs_ReadVec3(void*, void*);
 void ReportClientMessage(const char*);
-void d3_SetFogParameters(float, float, int);
+void d3_SetFog(float, float, int);
 void d3_SetNodePosition(char*, int*);
 void d3_SetObjectRotation(char*, int*);
 void d3_DisposeObject(char*);
@@ -27,8 +27,8 @@ char* rd_object(void*, char*, unsigned int, unsigned char);
 char* d3_int_io_LoadFloor(void*, int);
 char* d3_GetNextSceneNode(char*);
 char* d3_DuplicateObject(char*);
-void d3sm_Build(char*, int);
-char* d3sm_Create(int, int, int);
+void d3sm_Rebuild(char*, int);
+char* d3sm_CreateMap(int, int, int);
 
 /* Reader scratch. The reference frame reserves sixteen bytes for it and never
  * touches the fourth float; only x/y/z reach the scene tables. */
@@ -41,7 +41,7 @@ typedef struct {
 
 /* ADDRESS: GOLD 0x0044be60 */
 /* ADDRESS: GOLDDE 0x0044be60 */
-char d3_LoadSceneStream(const char* filename, void* stream, SCENE_PROGRESS progress)
+char d3_LoadScene(const char* filename, void* stream, SCENE_PROGRESS progress)
 {
 	char name[256];
 	VEC4 vec;
@@ -103,7 +103,7 @@ char d3_LoadSceneStream(const char* filename, void* stream, SCENE_PROGRESS progr
 			vfs_ReadDword(s, &fog_color);
 			vfs_ReadDword(s, &fog_a);
 			vfs_ReadDword(s, &fog_b);
-			d3_SetFogParameters(fog_a, fog_b, fog_color);
+			d3_SetFog(fog_a, fog_b, fog_color);
 		}
 		/* The reference writes the row count into index before the loop
 		 * and never reads it back. */
@@ -206,10 +206,10 @@ char d3_LoadSceneStream(const char* filename, void* stream, SCENE_PROGRESS progr
 	if (d3_CurrentFloor == 0) {
 		clone = *(char**) 0x633df8;
 		if (clone != 0) {
-			d3sm_Build(clone, 0);
+			d3sm_Rebuild(clone, 0);
 		}
 		else {
-			(*(char**) 0x633df8) = d3sm_Create(0, -d3_ShadowSupermapDepth, 1);
+			(*(char**) 0x633df8) = d3sm_CreateMap(0, -d3_ShadowSupermapDepth, 1);
 		}
 	}
 	else {

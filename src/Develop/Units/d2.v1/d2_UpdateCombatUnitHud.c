@@ -65,11 +65,11 @@ void d2_UpdateCombatUnitHud(void)
 	for (i = 0; i < 6; i++) {
 		if (d2_CombatUnitCards[i].win != -1) {
 			if (*(int*) (*(int*) (*(int*) (d2_CombatUnitCards[i].unit + 0x184) + 0x34) + 0x218) == 1) {
-				d2_ApplyElementEnabled(
+				d2_SetSlotVisibility(
 					((int*) d2_GoldWindowElementIdView)[d2_CombatUnitCards[i].win * (HUD_WINDOW_STRIDE / 4)],
 					0
 				);
-				d2_ApplyElementEnabled(
+				d2_SetSlotVisibility(
 					((int*) d2_GoldWindowElementIdView)[d2_CombatUnitCards[i].frame * (HUD_WINDOW_STRIDE / 4)],
 					0
 				);
@@ -97,7 +97,7 @@ void d2_UpdateCombatUnitHud(void)
 						if (val != *r + 0xdf) {
 							saved = d2_CombatUnitCards[i].name;
 							if (saved != -1) {
-								d2_DestroyGuiElement(saved);
+								d2_DestroyElement(saved);
 							}
 							goto relabel;
 						}

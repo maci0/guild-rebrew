@@ -38,7 +38,6 @@ extern int g_633444;
 extern float g_5ecedc;
 
 extern char* gm_LookupEntityRecordById(int);
-extern void he_AssignActionSlot(int, int, int, char*);
 extern int ch_StartMovement(int, int, int, char*, int, char*);
 extern int cm_SendSetHE(int, char*);
 extern int cm_GetCommandStatus(int);
@@ -48,7 +47,6 @@ extern void gm_AddTime(pos14_7f4c00*, int, int, int);
 extern int gm_CompareGameTime(pos14_7f4c00*, pos14_7f4c00*);
 extern void he_FreeAction(char*);
 extern void d3_SelectSceneContext(int, int);
-extern char* d3_FindSceneObject(int, int, int, char*);
 extern void d3_TransformPoint(char*, char*, float*);
 extern char* he_StartHandlungSearch(int, int, int);
 extern char* he_fn_Handlung(void);
@@ -58,9 +56,8 @@ extern char* gm_QueryEntities(int, int, int, int, int);
 extern char* gm_StartFilteredEntitySearch(int, int, int);
 extern void* cut_FindCutscene(int, int);
 extern int gm_RandomMod(unsigned short);
-extern int cm_SendAllocCutscene(char*);
+extern int cm_EnqueueStagedPacket(char*);
 extern int CompareVector3WithinTolerance(float*, float*, float);
-extern void gm_EquipDuelist(char*, char);
 /* ADDRESS: GOLDTL 0x0056b700 */
 /* ADDRESS: GOLDDETL 0x00551700 */
 /* ADDRESS: GOLD 0x005633d0 */
@@ -338,7 +335,7 @@ check_raid_proximity:
 				memcpy(buf.msg + 0xc0, obj + 0x8c, 0x20);
 				*(pos14_7f4c00*) (buf.msg + 0x18) = g_770ae0;
 				gm_AddTime((pos14_7f4c00*) (buf.msg + 0x18), 0, 0xf, 0);
-				((HE_ACTION_RECORD*) obj)->f_dc.s32 = cm_SendAllocCutscene((char*) buf.msg);
+				((HE_ACTION_RECORD*) obj)->f_dc.s32 = cm_EnqueueStagedPacket((char*) buf.msg);
 				*(pos14_7f4c00*) (obj + 0x52) = g_770ae0;
 				((HE_ACTION_RECORD*) obj)->action_state = 2;
 				return;

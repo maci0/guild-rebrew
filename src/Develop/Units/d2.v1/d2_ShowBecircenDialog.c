@@ -17,7 +17,6 @@ int d2_GetWindowListItem(int dlg, int a, int b);
 void io_FormatTextBuffer(char* out, int id, ...);
 int d2_ShowModalMessageBox(char* buf, int a);
 int main_RunFrameLoop(void* handler_fn, int flags);
-int d2_DestroyForm(int dlg);
 int d2_GetControlValue(int h);
 int d2_CheckActionBlocker(void* tbl, int player);
 int gm_CalcBecircenFavor(void* tbl, int second_entity, int player);
@@ -61,7 +60,7 @@ int d2_ShowBecircenDialog(unsigned short* target)
 	}
 	dlg = (int) d2_LoadForm(0, 0, BECIRCEN_FORM);
 	d2_SetOverlayAnimation(0, 0);
-	d2_CenterTopLevelWindows(dlg);
+	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 1);
 	wnd = d2_GetWindowListItem(dlg, 1, io_AppendText((char*) (0x1db4), *target, *target));
 	d2_SetElementValue(wnd, 1, 5, 1);
@@ -100,7 +99,7 @@ int d2_ShowBecircenDialog(unsigned short* target)
 			break;
 		}
 	}
-	d2_FreeWindowSlot(dlg);
+	d2_DestroyForm(dlg);
 	return result;
 #else
 	int entity = (int) target;

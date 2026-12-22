@@ -4,7 +4,7 @@ Generated from [`data/characters/ch-context-characters-update.json`](../../data/
 
 [Atlas](../../README.md) / [characters](README.md) / [All systems of the game](../app/game-systems.md) / [Characters overview](characters-overview.md)
 
-ch_UpdateContextCharacters (GOLD; cut_UpdateCombatEffects in GOLDTL and GOLDDETL) runs once per frame over the 32 entries of ch_ContextCharacters. Every 350 game ticks it steps a per character counter, then for each character it updates the visibility of a special gear effect and turns the character toward its current target, and it ends with the floating damage popups. Read from the native body because the C body is a STUB.
+cut_UpdateCombatEffects (GOLD; cut_UpdateCombatEffects in GOLDTL and GOLDDETL) runs once per frame over the 32 entries of ch_ContextCharacters. Every 350 game ticks it steps a per character counter, then for each character it updates the visibility of a special gear effect and turns the character toward its current target, and it ends with the floating damage popups. Read from the native body because the C body is a STUB.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ch-context-characters-update)
 
@@ -55,15 +55,15 @@ stateDiagram-v2
 | 3 | Gear 0x172 visibility | next |  | Turn toward target | The gear effect of this character is settled and the pass looks at its target. | `turned = 0` | `gm_GetEquippedCombatGear` `gm_GetEntityControlMask` `d3_SetSubtreeVisible` `d3_ChangeObjectTransparency` | `0x004cf260` |
 | 4 | Turn toward target | next | `more_chars && has_target && !target_close && !walking && yaw_large` | Gear 0x172 visibility | The character stands away from its target and looks elsewhere, so it turns toward it. Then the next character follows. | `turned = 1` | `gm_FindEntitySlot` `gm_LookupEntityRecordIn32SlotTable` `d3_ComputeYawToTarget` `d3_SetObjectEulerRotation` | `0x004cf343` |
 | 5 | Turn toward target | next | `more_chars` | Gear 0x172 visibility | The character needs no turn and the next character follows. |  |  | `0x004cf260` |
-| 6 | Turn toward target | next | `has_target && !target_close && !walking && yaw_large` | Floating damage popups | The last character turns toward its target and the pass goes on to the damage numbers. | `turned = 1` | `d3_SetObjectEulerRotation` `d2_UpdateFloatingDamagePopups` | `0x004cf343` |
-| 7 | Turn toward target | next |  | Floating damage popups | The last character needs no turn and the pass goes on to the damage numbers. |  | `d2_UpdateFloatingDamagePopups` | `0x004cf260` |
-| 8 | Floating damage popups | next |  | Between calls | d2_UpdateFloatingDamagePopups (0x004cee20) is reached by a tail call. |  |  | `0x004cf000` |
+| 6 | Turn toward target | next | `has_target && !target_close && !walking && yaw_large` | Floating damage popups | The last character turns toward its target and the pass goes on to the damage numbers. | `turned = 1` | `d3_SetObjectEulerRotation` `d2_UpdateFloatingStatTexts` | `0x004cf343` |
+| 7 | Turn toward target | next |  | Floating damage popups | The last character needs no turn and the pass goes on to the damage numbers. |  | `d2_UpdateFloatingStatTexts` | `0x004cf260` |
+| 8 | Floating damage popups | next |  | Between calls | d2_UpdateFloatingStatTexts (0x004cee20) is reached by a tail call. |  |  | `0x004cf000` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `update` | ch_UpdateContextCharacters() | The per frame update of the characters that take part in the current fight or scene context. |
+| `update` | cut_UpdateCombatEffects() | The per frame update of the characters that take part in the current fight or scene context. |
 | `next` | next step | The update moves on to its next step or its next character. |
 
 ## Variables
@@ -83,7 +83,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ch_UpdateContextCharacters` | native disassembly | RELOC | GOLD `0x004cf000` | [`ch_UpdateContextCharacters.c`](../../../../src/Develop/DieGildeAddOn/game/ch_UpdateContextCharacters.c) |
+| `cut_UpdateCombatEffects` | native disassembly | RELOC | GOLD `0x004cf000` | [`ch_UpdateContextCharacters.c`](../../../../src/Develop/DieGildeAddOn/game/ch_UpdateContextCharacters.c) |
 | `cut_UpdateCombatEffects` | C source | RELOC | GOLDTL `0x004d0070` | [`cut_UpdateCombatEffects.c`](../../../../src/Develop/DieGildeAddOn/game/cut_UpdateCombatEffects.c) |
 
 ## Sub-machines
@@ -93,6 +93,6 @@ stateDiagram-v2
 
 ## Notes
 
-- The feature is not GOLD only. GOLDTL cut_UpdateCombatEffects (0x004d0070, 877 bytes) has the same instruction sequence and callees, with gm_CalcEntityFlatDistance in place of gm_GetCharacterDistFromTarget and a tail call to d2_UpdateFloatingStatTexts. GOLDDETL has it at 0x004bd360 (877 bytes, not compared). The cutscenes slice documents that body as cut-combat-poison-countdown and cut-combat-cloak-visibility.
+- The feature is not GOLD only. GOLDTL cut_UpdateCombatEffects (0x004d0070, 877 bytes) has the same instruction sequence and callees, with gm_CalcEntityFlatDistance in place of gm_CalcEntityFlatDistance and a tail call to d2_UpdateFloatingStatTexts. GOLDDETL has it at 0x004bd360 (877 bytes, not compared). The cutscenes slice documents that body as cut-combat-poison-countdown and cut-combat-cloak-visibility.
 - Native evidence: Europa1400Gold.exe 0x004cf000, 877 bytes, decompiler output plus the call list of the disassembly. Its GOLDTL and GOLDDETL counterpart is cut_UpdateCombatEffects at another address.
 - The table spans 0x007603a0 to 0x00760420 in GOLD, 32 pointers.

@@ -113,7 +113,7 @@ unsigned char _dpad_6a2be8[4] = {0xff, 0xff, 0xff, 0xff};
 #define SCROLL_CREATE_TOP d2_ScrollPergaTopElem
 #define SCROLL_CREATE_BOTTOM d2_ScrollPergaBottomElem
 #define SCROLL_CREATE_NAME "misc\\scroll_perga"
-#define SCROLL_CREATE_CENTER d2_CenterTopLevelWindows
+#define SCROLL_CREATE_CENTER d2_CenterDialogWindows
 #else
 #define SCROLL_CREATE_FORM d2_ScrollPergaForm
 #define SCROLL_CREATE_TOP d2_ScrollPergaTopElem

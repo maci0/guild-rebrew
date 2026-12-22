@@ -20,7 +20,7 @@ int d2_ShowModalMessageBox(char*, int);
 /* Inferred name; native Gold guild-uprising command handler. */
 /* ADDRESS: GOLD 0x004e9a00 */
 /* ADDRESS: GOLDDE 0x004e9a00 */
-int gm_ApplyZunftUprising(char* e, int* msg)
+int gm_ExecZunftAufruhr(char* e, int* msg)
 {
 	BUILDING_RECORD* h;
 	int cnt;

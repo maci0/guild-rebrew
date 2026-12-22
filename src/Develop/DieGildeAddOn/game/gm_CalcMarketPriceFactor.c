@@ -9,7 +9,7 @@ float eval_ObjektPreis2Credits(int id, int percentage);
 
 /* ADDRESS: GOLD 0x004ffa10 */
 /* ADDRESS: GOLDDE 0x004ffa10 */
-float gm_CalcMarketPriceFactor(int season, int slot)
+float gm_CalcMarketSlotPrice(int season, int slot)
 {
 	char* def;
 	char* store;

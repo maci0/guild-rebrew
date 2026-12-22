@@ -10,7 +10,9 @@ typedef struct {
 	char name[0x40];
 } Query;
 
+#if !defined(REBREW_GOLD)
 void d3_VisitSceneObjects(int scene, int node, int flags, void (*cb)(void), Query* context);
+#endif
 #include "Develop/Units/d3/d3_gold_scene_visit.h"
 void d3_CollectMatchingSubObjects(void);
 

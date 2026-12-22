@@ -231,7 +231,7 @@
     }
   ],
   "notes": [
-    "GOLD d3_UpdateScene (0x0043e4d0, STUB in C) was read natively and has the GOLDTL instruction sequence with relocated addresses. The differences are the names of two callees (d3_VisitSceneObjectsUntilStopped at 0x0043e542 and 0x0043e596, d3_ResetSceneState at 0x0043e662 where GOLDTL calls d3_IncrementScenePass), the next object link at +0x1f0 instead of +0x1f4 and the 0x3e0 context stride. The lock is 0x00633b04.",
+    "GOLD d3_UpdateScene (0x0043e4d0, STUB in C) was read natively and has the GOLDTL instruction sequence with relocated addresses. The differences are the names of two callees (d3_VisitSceneObjects at 0x0043e542 and 0x0043e596, d3_ResetSceneState at 0x0043e662 where GOLDTL calls d3_IncrementScenePass), the next object link at +0x1f0 instead of +0x1f4 and the 0x3e0 context stride. The lock is 0x00633b04.",
     "GOLDDETL uses the context table at 0xfe8240 and its own counter addresses. Same flow."
   ]
 }

@@ -37,7 +37,6 @@ void cm_RequestChangeBits(int, int, int, int, int);
 int cm_AppendPacketFieldDelta(unsigned char, unsigned char, unsigned short, void*);
 void cm_RequestChangeAttribute(void);
 int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
-void gm_TryRecordCrime(int, int, int, int, int);
 void io_FormatTextBuffer(char*, int, ...);
 
 /* ADDRESS: GOLDDETL 0x005bd4b0 */

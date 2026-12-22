@@ -16,20 +16,20 @@ struct CHARACTER_PORTRAIT_SPEC;
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
 unsigned int cut_RandMod(unsigned int);
 void cut_StartSceneCutscene(char*);
-int d3_BlendLightSet(int, int, float, int);
+int d3_BlendSceneLightingPreset(int, int, float, int);
 char d3_InterpolateSceneFog(unsigned int, unsigned int, float);
 void d3_InitSkyLayer(char*);
 void msx_StartMusicIfAllowed(char*);
-void d3_CreateRainIfAllowed(int);
-struct CHARACTER_PORTRAIT_SPEC* gm_LookupPortraitSpec(unsigned int);
+void d3_CreateSceneRain(int);
+struct CHARACTER_PORTRAIT_SPEC* gm_SelectEntityHeadSet(unsigned int);
 int gm_RandomMod(unsigned short);
 HEAD_SET* gm_FindOrAllocHeadSet(int, int);
 int evt_StartGfxScript(char*, char*);
 void cut_WaitForScript(int);
 float gm_ApplyEntityHealthDelta(unsigned short, int);
 void cut_WaitSeconds(int);
-void cut_WaitForBlackOverlay(void);
-void d3_DestroyRainIfAllowed(void);
+void cut_FadeToBlack(void);
+void d3_DestroySceneRain(void);
 void d3_DestroySkyLayer(void);
 void cut_CleanupCutscene(void);
 void msx_RestoreMusicIfAllowed(void);
@@ -66,7 +66,7 @@ void cut_PlayHinrichtung(int eventRecord)
 	cut_EventLoopFlags = 0x702c6;
 	d2_SuppressOverlay = 1;
 	cut_StartSceneCutscene("Richtplatz.ed3");
-	d3_BlendLightSet(0, 0, 1.0f, 1);
+	d3_BlendSceneLightingPreset(0, 0, 1.0f, 1);
 	d3_InterpolateSceneFog(0, 0, 0.0f);
 	if (mode == 1) {
 		d3_InitSkyLayer((char*) (cut_RandMod(3) * 0x4c + (int) g_623ac8));
@@ -79,10 +79,10 @@ void cut_PlayHinrichtung(int eventRecord)
 	}
 	msx_StartMusicIfAllowed("cd2\\ArmerDelinquent.mp3");
 	if (mode == 1) {
-		d3_CreateRainIfAllowed(500);
+		d3_CreateSceneRain(500);
 	}
 	if (q != 0) {
-		id = (int) gm_LookupPortraitSpec(q->entity_index.u16);
+		id = (int) gm_SelectEntityHeadSet(q->entity_index.u16);
 	}
 	else {
 		id = (int) gm_FindOrAllocHeadSet(gm_RandomMod(2) & 0xffff, (gm_RandomMod(0x5e) & 0xffff) + 1);
@@ -90,11 +90,11 @@ void cut_PlayHinrichtung(int eventRecord)
 	sprintf(buf, "%s ", id + 4);
 
 	r_dst = buf + strlen(buf);
-	sprintf(r_dst, "%s ", (int) gm_LookupPortraitSpec(p->entity_index.u16) + 4);
+	sprintf(r_dst, "%s ", (int) gm_SelectEntityHeadSet(p->entity_index.u16) + 4);
 
 	r_dst = buf + strlen(buf);
 	if (r != 0) {
-		id = (int) gm_LookupPortraitSpec(r->entity_index.u16);
+		id = (int) gm_SelectEntityHeadSet(r->entity_index.u16);
 	}
 	else {
 		id = (int) gm_FindOrAllocHeadSet(gm_RandomMod(2) & 0xffff, (gm_RandomMod(0x5e) & 0xffff) + 1);
@@ -103,7 +103,7 @@ void cut_PlayHinrichtung(int eventRecord)
 
 	s_dst = buf + strlen(buf);
 	if (s != 0) {
-		id = (int) gm_LookupPortraitSpec(s->entity_index.u16);
+		id = (int) gm_SelectEntityHeadSet(s->entity_index.u16);
 	}
 	else {
 		id = (int) gm_FindOrAllocHeadSet(gm_RandomMod(2) & 0xffff, (gm_RandomMod(0x5e) & 0xffff) + 1);
@@ -130,10 +130,10 @@ void cut_PlayHinrichtung(int eventRecord)
 		break;
 	}
 	cut_WaitSeconds(ranges[*(signed char*) (eventRecord + 0x7c)]);
-	cut_WaitForBlackOverlay();
+	cut_FadeToBlack();
 	cut_WaitForScript(evt_StartGfxScript("cutscenes\\hinrichtung\\hinrichtung-exit.esc", str_empty));
 	if (mode != 0) {
-		d3_DestroyRainIfAllowed();
+		d3_DestroySceneRain();
 	}
 	d3_DestroySkyLayer();
 	cut_StartTick = 0;

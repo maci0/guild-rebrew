@@ -17,7 +17,7 @@ extern int d2_DialogCloseRequested;
 int gs_CollectEvidenceIndicesForTarget(int targetId, int* outIndices, unsigned short holderSlot);
 void d2_SortCrimeRecordsByKind(int n, Rec2d_9a3800* arr);
 int d2_LoadForm(short x, short y, char* name);
-void d2_CenterTopLevelWindows(int k);
+void d2_CenterDialogWindows(int k);
 int d2_SetForm(int k, int i);
 void d2_AddWindowScrollButtons(int x, int y, int win, int target, int id);
 void d2_SetOverlayAnimation(int unused_arg, int resource_id);
@@ -27,10 +27,10 @@ int gm_GetLawEntry(int idx, void* dst);
 int d2_AddElementToWindow(short x, short y, int image, int window);
 int gm_CheckPrivilege(int index, char* a2, int a3);
 int d2_GetWindowListItem(int group, int item, int index);
-void d2_SetElementEnabledVisibility(int idx, int flag);
+void d2_SetElementEnabled(int idx, int flag);
 int gs_StartCourtTrial(char* ent, char* other, int count, int flag);
 int main_RunFrameLoop(void* handler_fn, unsigned int flags);
-void d2_FreeWindowSlot(int index);
+void d2_DestroyForm(int index);
 
 #if defined(REBREW_GOLD)
 #define g_14aa314 ((CRIME_DESCRIPTION_VIEW*) ((char*) txt_TextEntries + 0x4ff4))
@@ -72,7 +72,7 @@ int d2_RunBeweiseDetailsTrialDialog(char* actor, char* target)
 	}
 	d2_SortCrimeRecordsByKind(n, rows);
 	dlg = d2_LoadForm(0, 0, str_privillegien_Beweise_Details);
-	d2_CenterTopLevelWindows(dlg);
+	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 2);
 	w = d2_CurrentWindowId;
 	d2_SetForm(dlg, 4);
@@ -98,7 +98,7 @@ int d2_RunBeweiseDetailsTrialDialog(char* actor, char* target)
 	else {
 		sel = d2_GetWindowListItem(dlg, 3, io_AppendText((char*) (0x1745)));
 		if (flag == 0) {
-			d2_SetElementEnabledVisibility(sel, 0);
+			d2_SetElementEnabled(sel, 0);
 		}
 	}
 	d2_DialogButtonAction = -1;
@@ -113,7 +113,7 @@ int d2_RunBeweiseDetailsTrialDialog(char* actor, char* target)
 			}
 		}
 	} while (main_RunFrameLoop(d2_RunBeweiseDetailsTrialDialog, 0x657c7) != 0);
-	d2_FreeWindowSlot(dlg);
+	d2_DestroyForm(dlg);
 	return 0;
 }
 #else

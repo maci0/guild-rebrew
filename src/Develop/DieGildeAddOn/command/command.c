@@ -3371,7 +3371,7 @@ int cm_ExChangePlayerIdentity(int cmd, char* result)
 
 #if !defined(REBREW_SERVER)
 int gv_FindEntityGraveyardSlot(int h, char** obj, int** val);
-unsigned char gm_GetEntitySlotIndex(int a, int* b);
+int gm_GetEntitySlotIndex(int owner, void* item);
 void gv_RequestAddCandidateToOfficePool(int h, char* obj, int v, int flag);
 
 /* ADDRESS: GOLD 0x004c6e10 */
@@ -3396,7 +3396,8 @@ int cm_ExChangePlayerIdentity(char* cmd, char* result)
 					target_entity,
 					graveyard_building,
 					*graveyard_slot,
-					gm_GetEntitySlotIndex(*(int*) (graveyard_building + 0x65), graveyard_slot)
+					((unsigned char (*)(int, int*))
+						 gm_GetEntitySlotIndex)(*(int*) (graveyard_building + 0x65), graveyard_slot)
 				);
 			}
 			result[1] = 1;

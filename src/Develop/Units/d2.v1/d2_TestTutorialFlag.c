@@ -2,7 +2,7 @@ extern unsigned int g_6f263c;
 
 /* ADDRESS: GOLD 0x00575900 */
 /* ADDRESS: GOLDDE 0x00575640 */
-unsigned int d2_TestTutorialFlag(unsigned int id)
+unsigned int d2_IsPrivilegeMessageEnabled(unsigned int id)
 {
 	unsigned int v;
 

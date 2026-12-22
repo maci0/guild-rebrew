@@ -47,8 +47,11 @@ extern D2_FORM_RECORD d2_Forms[];
 extern int d3_RenderPixelFormat;
 
 int d2_LoadForm(int, int, char*);
-int gfx_CreateSurface(void*, int);
+#if defined(REBREW_GOLD)
+int d2_CreateSurface(void*, int);
+#else
 int d2_CreateSurface(D2_FORM_TEX_DESC* d, int flags);
+#endif
 
 #if defined(REBREW_GOLD)
 /* Opens a screen page: creates it, flags its window and every child GUI entity
@@ -79,11 +82,11 @@ int d2_CreateRenderableForm(int x, int y, char* formName)
 		memset(buf, 0, sizeof(buf));
 		buf[1] = w->width;
 		buf[2] = w->height;
-		*(int*) (rec + 0x1a4) = gfx_CreateSurface(buf, 3);
+		*(int*) (rec + 0x1a4) = d2_CreateSurface(buf, 3);
 		memset(buf, 0, sizeof(buf));
 		buf[1] = w->width;
 		buf[2] = w->height;
-		*(int*) (rec + 0x1a8) = gfx_CreateSurface(buf, 3);
+		*(int*) (rec + 0x1a8) = d2_CreateSurface(buf, 3);
 		return r;
 	}
 	return 0;

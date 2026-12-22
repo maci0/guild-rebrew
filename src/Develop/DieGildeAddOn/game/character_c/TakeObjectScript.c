@@ -22,12 +22,6 @@ void d3_UpdateObjectLighting(char*);
 #include "../../../Units/d3/d3_object.h"
 /* clang-format on */
 
-#ifdef REBREW_GOLD
-#define d3_GetContextIndex d3_GetSceneContextIndex
-#define ch_EnsureCharacterMeshes ch_EnsureCharacterMeshes
-#define ch_RunAnimationScript ch_RunAnimationScript
-#endif
-
 int d3_GetContextIndex(void*);
 void ch_EnsureCharacterMeshes(char*);
 char* ch_CreateQueuedAction(char*, void (*)(), unsigned char, int, ...);

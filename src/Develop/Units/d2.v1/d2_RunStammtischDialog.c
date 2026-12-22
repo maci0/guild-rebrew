@@ -7,9 +7,8 @@ extern int d2_DialogCloseRequested;
 
 void* memset(void*, int, unsigned int);
 void* d2_LoadForm(short x, short y, char* name);
-void d2_CenterTopLevelWindows(void* k);
 int d2_SetForm(void* k, int i);
-void d2_UpdateWindowSpriteBounds(int index);
+void d2_InitWindowBounds(int index);
 void d2_SetOverlayAnimation(int unused_arg, int resource_id);
 int gm_LookupEntityRecordById(int);
 int d2_ClearWindowChildren(int win, int keep);
@@ -17,7 +16,6 @@ int io_AppendText(int format_selector, ...);
 int d2_BuildPersonStatusDesc(void* s);
 void d2_DrawPersonCard(int, int, int, int, void*, int);
 int main_RunFrameLoop(void (*handler_fn)(int, int*), unsigned int flags);
-void d2_FreeWindowSlot(void* index);
 
 typedef struct PersonCard {
 	int entity;
@@ -45,9 +43,9 @@ void d2_RunStammtischDialog(int gebaeude, int* objekt)
 
 	memset(sel, 0, sizeof(sel));
 	dlg = d2_LoadForm(0, 0, "locations\\Wirtshaus\\Stammtisch");
-	d2_CenterTopLevelWindows(dlg);
+	d2_CenterDialogWindows((int) dlg);
 	d2_SetForm(dlg, 0);
-	d2_UpdateWindowSpriteBounds(d2_CurrentWindowId);
+	d2_InitWindowBounds(d2_CurrentWindowId);
 	d2_SetOverlayAnimation(0, 0);
 	src = objekt + 7;
 	do {
@@ -109,7 +107,7 @@ void d2_RunStammtischDialog(int gebaeude, int* objekt)
 			d2_DialogCloseRequested = 1;
 		}
 	} while (main_RunFrameLoop(d2_RunStammtischDialog, 0x677c7));
-	d2_FreeWindowSlot(dlg);
+	d2_DestroyForm((int) dlg);
 }
 #else
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -119,7 +117,6 @@ extern char* d2_CurrentWindow;
 
 void* memset(void*, int, unsigned int);
 void* d2_LoadForm(int, int, char*);
-void d2_CenterDialogWindows(void*);
 void d2_SetForm(void*, int);
 void d2_InitWindowBounds(int);
 void d2_SetOverlayAnimation(int, int);
@@ -129,7 +126,6 @@ int io_AppendText(int, ...);
 void d2_BuildPersonStatusDesc(void*);
 void d2_DrawPersonCard(int, int, int, int, void*, int);
 int main_RunFrameLoop(void (*)(int, int*), unsigned int);
-void d2_DestroyForm(void*);
 
 typedef struct PersonCard {
 	int entity;
@@ -157,7 +153,7 @@ void d2_RunStammtischDialog(int gebaeude, int* objekt)
 
 	memset(sel, 0, sizeof(sel));
 	dlg = d2_LoadForm(0, 0, "locations\\Wirtshaus\\Stammtisch");
-	d2_CenterDialogWindows(dlg);
+	d2_CenterDialogWindows((int) dlg);
 	d2_SetForm(dlg, 0);
 	d2_InitWindowBounds(d2_CurrentWindowId);
 	d2_SetOverlayAnimation(0, 0);
@@ -221,6 +217,6 @@ void d2_RunStammtischDialog(int gebaeude, int* objekt)
 			d2_DialogCloseRequested = 1;
 		}
 	} while (main_RunFrameLoop(d2_RunStammtischDialog, 0x677c7));
-	d2_DestroyForm(dlg);
+	d2_DestroyForm((int) dlg);
 }
 #endif

@@ -1000,7 +1000,7 @@
     "file": "src/Develop/Units/d2.v1/d2_RemoveElement.c",
     "verdict": "part-of",
     "machine": "ui-element-destroy",
-    "reason": "Wrapper that destroys one GUI control slot through d2_DestroyElement (d2_DestroyGuiElement in GOLD)."
+    "reason": "Wrapper that destroys one GUI control slot through d2_DestroyElement (d2_DestroyElement in GOLD)."
   },
   {
     "file": "src/Develop/Units/d2.v1/d2_RemoveShapeFromBank.c",

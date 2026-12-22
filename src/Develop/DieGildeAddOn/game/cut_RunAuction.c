@@ -35,7 +35,6 @@ int cut_RandMod(int a);
 void msx_StartMusicIfAllowed(int a);
 int gm_LookupEntityRecordById(int id);
 void* sb_LoadLocalizedSampleBankIfAllowed(char* name, int a);
-void* d3_FindSceneObject(int rootObj, int flags, int matchPtr, char* name);
 void SelectTextureSet(int a, int b, int c, int d);
 void d3_TransformPoint(int a, int b, int* c);
 void* cut_CreateCharacterAtPosition(char* name, int* b);

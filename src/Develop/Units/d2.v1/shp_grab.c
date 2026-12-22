@@ -22,9 +22,12 @@ extern char str_d2_shp_NewShape[16];
 #endif
 
 #if defined(REBREW_GOLD)
-unsigned int d3_PackSurfaceRgb(unsigned char r, unsigned char g, unsigned char b);
+#if defined(REBREW_GOLD)
+unsigned int d2_PackColorForPixelFormat(unsigned char r, unsigned char g, unsigned char b);
+#else
 int d2_PackColorForPixelFormat(unsigned char r, unsigned char g, unsigned char b);
-#define SHP_PACK_RGB d3_PackSurfaceRgb
+#endif
+#define SHP_PACK_RGB d2_PackColorForPixelFormat
 #else
 short d2_PackColorForPixelFormat(unsigned char r, unsigned char g, unsigned char b);
 #define SHP_PACK_RGB d2_PackColorForPixelFormat

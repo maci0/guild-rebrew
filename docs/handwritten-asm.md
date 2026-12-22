@@ -60,7 +60,7 @@ and 16-bit math on 32-bit values.
   [esi+0xa]` are 16-bit adds of 32-bit values; `bt ecx, 0` and `rep movsd`
   copy each span (0x47a422-0x47a436). Three loops after the `jmp` at
   0x47a440 (0x47a445 and 0x47a4a5 blend, 0x47a502 shadow) are unreachable:
-  this is the Gold d2_BlitRleShape16 with its mode dispatch removed.
+  this is the Gold d2_BlitRleSprite with its mode dispatch removed.
 - Reconstruction: one `__asm` block for the whole body, dead loops
   included. The scratch words became the named globals
   `d2_RleSpriteRowSkip` (0x100eb60), `d2_RleSpriteRows` (0x100eb68) and
@@ -98,7 +98,7 @@ compile.
 
 | Function | Gold VA | Native evidence | Before | After |
 |---|---|---|---|---|
-| d2_BlitRleShape16 | 0x47cef0 | hand pushes at 0x47cef6, mode dispatch on header byte 0xd (copy, blend, shadow, remap, fill), bt, 16-bit `and bp` | SIZE_MISMATCH 17/788 | RELOC 772/772 |
+| d2_BlitRleSprite | 0x47cef0 | hand pushes at 0x47cef6, mode dispatch on header byte 0xd (copy, blend, shadow, remap, fill), bt, 16-bit `and bp` | SIZE_MISMATCH 17/788 | RELOC 772/772 |
 | d2_BlitRleShape16Clipped | 0x47d200 | as above plus per-pixel ClipLeft/ClipRight column counter | SIZE_MISMATCH 52/1037 | RELOC 994/994 |
 | d2_BlitRleShape8 | 0x47d5f0 | hand pushes, `rep movsw` of 8-bit pairs, 16-bit add of the 32-bit row table offset | SIZE_MISMATCH 25/284 | RELOC 258/258 |
 | d2_BlitRleShapePal16 | 0x47d700 | hand pushes, palette lookup `mov bx, [ebx+edx*2]`, shadow loop | SIZE_MISMATCH 32/594 | RELOC 585/585 |

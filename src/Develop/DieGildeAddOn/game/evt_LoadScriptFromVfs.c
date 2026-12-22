@@ -43,7 +43,7 @@ void m_FreeTracked(void*);
 
 /* Inferred name: loads and normalizes a VFS script resource. */
 /* ADDRESS: GOLDDE 0x00428530 */
-Script* evt_LoadScriptFromVfs(char* name)
+Script* evt_LoadScript(char* name)
 {
 	void* f;
 	char* out;

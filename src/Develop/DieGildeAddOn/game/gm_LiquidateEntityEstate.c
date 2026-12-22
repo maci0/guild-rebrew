@@ -51,7 +51,7 @@ extern char* cm_PacketDeltaBase;
 extern char* gm_CityEntity;
 /* ADDRESS: GOLD 0x00506e70 */
 /* ADDRESS: GOLDDE 0x00506e70 */
-void gm_LiquidateEntityEstate(unsigned short* entity, char* outputText, int resetStats)
+void gm_LiquidateEntityAssets(unsigned short* entity, char* outputText, int resetStats)
 {
 	char buf[0x800];
 	Packet pkt;

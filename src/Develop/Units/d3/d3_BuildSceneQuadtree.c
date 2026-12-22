@@ -8,7 +8,9 @@ typedef struct Link {
 	struct Link* next;
 } Link;
 
+#if !defined(REBREW_GOLD)
 void d3_VisitSceneObjects(int scene, int node, int flags, void* callback, void* context);
+#endif
 #include "Develop/Units/d3/d3_gold_scene_visit.h"
 void d3_SplitQuadtreeNode(unsigned int* node, unsigned int splitLimit, unsigned int depth, unsigned int maxDepth);
 

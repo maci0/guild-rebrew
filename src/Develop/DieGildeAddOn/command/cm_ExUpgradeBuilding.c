@@ -48,14 +48,8 @@ void d3_CreateEntityFlagPennant(void*);
 void gm_UpdateBuildingSmokeEffect(char*);
 int gm_GetSeason(char*);
 void d3_ApplySeasonTextureSet(int);
-char d3_VisitSceneNodes(char*, char*, unsigned int, void (*)(char*));
-char d3_VisitSceneObjectsUntilStopped(
-	char* scene,
-	char* node,
-	unsigned int flags,
-	char (*callback)(char*, void*),
-	void* context
-);
+char d3_TraverseSceneObjects(char*, char*, unsigned int, void (*)(char*));
+char d3_VisitSceneObjects(char* scene, char* node, unsigned int flags, char (*callback)(char*, void*), void* context);
 void* evt_FindScriptById(int);
 int evt_RequestScriptExit(int);
 void gm_ObjectsAvailble(int);
@@ -186,14 +180,14 @@ int cm_ExUpgradeBuilding(char* upgradeCmd, char* replyData)
 				d3_CurrentSeason = res;
 			}
 			d3_ApplySeasonTextureSet(upgradeBuilding->scene_object.s32);
-			d3_VisitSceneNodes(
+			d3_TraverseSceneObjects(
 				(char*) d3_ActiveScene,
 				(char*) upgradeBuilding->scene_object.s32,
 				0x2c0,
 				(void (*)(char*)) d3_ReparentFackelLights
 			);
 			f = (float) d3_DaylightPhaseIndex + d3_DaylightPhaseFraction;
-			d3_VisitSceneObjectsUntilStopped(
+			d3_VisitSceneObjects(
 				(char*) d3_ActiveScene,
 				upgradeBuilding->scene_object.p,
 				0x21e,

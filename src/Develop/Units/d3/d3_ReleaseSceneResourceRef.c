@@ -4,7 +4,7 @@ void d3_ReleaseSceneResourceData(SCENE_RESOURCE*);
 
 /* ADDRESS: GOLD 0x0045fbb0 */
 /* ADDRESS: GOLDDE 0x0045fbc0 */
-void d3_ReleaseSceneResourceRef(SCENE_RESOURCE* resource)
+void d3_ReleaseTexture(SCENE_RESOURCE* resource)
 {
 	SCENE_RESOURCE* candidate;
 	unsigned int candidate_index, alias_index;
@@ -16,7 +16,7 @@ void d3_ReleaseSceneResourceRef(SCENE_RESOURCE* resource)
 		candidate = d3_TextureBank;
 		for (candidate_index = 0; candidate_index < d3_TextureBankCount; ++candidate_index, ++candidate) {
 			if (candidate->level > 0 && candidate->id == resource->id && candidate->animation_frame_index > 0) {
-				d3_ReleaseSceneResourceRef(candidate);
+				d3_ReleaseTexture(candidate);
 			}
 		}
 	}

@@ -21,8 +21,8 @@ void d3_ChangeObjectTransparency(char*, char*, SUNRAY_COLOR);
 
 /* Gold and TL name the scene lookup, the sun-ray teardown and the state flag differently. */
 #if defined(REBREW_GOLD)
-D3_OBJECT_VIEW_GOLD* d3_FindSceneObjectGold(char* rootObj, int flags, char* matchPtr, char* matchName);
-void d3_DestroySonnenstrahlen(char*);
+D3_OBJECT_VIEW_GOLD* d3_FindSceneObject(char* rootObj, int flags, char* matchPtr, char* matchName);
+void d3_DestroySunRayObject(char*);
 
 /* ADDRESS: GOLD 0x004172e0 */
 /* ADDRESS: GOLDDE 0x004172e0 */
@@ -49,7 +49,7 @@ void d3_UpdateSunRays(char* object)
 		D3_OBJECT_VIEW_GOLD* light;
 		float rotation[3];
 
-		light = d3_FindSceneObjectGold(0, 8, 0, "pLicht");
+		light = d3_FindSceneObject(0, 8, 0, "pLicht");
 		if (light != 0) {
 			a = light->rotationY.f32 - *(float*) (object + 0x88);
 			if (fabs(a) >= 0.009999999776482582) {
@@ -85,7 +85,7 @@ void d3_UpdateSunRays(char* object)
 		a = 1.0f - (float) ((double) (unsigned int) gm_GameTicks - SonnenstrahlenStartZeit) * 0.002f;
 		if (a <= 0.0f) {
 			SonnenstrahlenAktiv = 0;
-			d3_DestroySonnenstrahlen(object);
+			d3_DestroySunRayObject(object);
 			SonnenstrahlenObjekt = 0;
 			return;
 		}

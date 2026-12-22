@@ -6,7 +6,9 @@ extern int g_14ad280;
 extern int g_14ad218;
 extern int sv_ClickedObjekt;
 
+#if !defined(REBREW_GOLD)
 int d3_FindSceneObject(int rootObj, int flags, int matchPtr, char* matchName);
+#endif
 #include "Develop/Units/d3/d3_gold_scene_lookup.h"
 int RegisterStatusText(char*, int, int);
 void d2_OpenTransportPanel(char*);

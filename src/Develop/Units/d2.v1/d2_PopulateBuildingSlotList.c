@@ -3,7 +3,7 @@ extern Win_1015f40 d2_Windows[0x60];
 #if defined(REBREW_GOLD)
 int d2_SetForm(int k, int i);
 int io_AppendText(char* format_selector, ...);
-int d2_AddSpinControl(int x, int y, int owner, int other, int arg5, int* id2, int* id1, int* id3);
+int d2_CreateWindowScrollbar(int x, int y, int owner, int other, int arg5, int* id2, int* id1, int* id3);
 void* gv_FindSlotEntryFiltered(
 	void* predicate_context,
 	void* building_record,
@@ -11,7 +11,7 @@ void* gv_FindSlotEntryFiltered(
 	int (*predicate)(void*, void*),
 	int kind
 );
-int gv_GetEntryIndexByKind(int owner, void* item);
+int gm_GetEntitySlotIndex(int owner, void* item);
 int d2_AddElementToWindow(short x, short y, int image, int window);
 int he_HasActiveGrabpflege(char* p, int a, int b);
 void d2_UpdateWindowScroll(int win);
@@ -83,7 +83,7 @@ void d2_PopulateBuildingSlotList(char* building, DialogState* st, int type)
 	io_AppendText("$C");
 	d2_SetForm(st->handle, 4);
 	io_AppendText("$C");
-	d2_AddSpinControl(0, 0, st->owner, st->slot, 0x35, &id2, &id1, &type);
+	d2_CreateWindowScrollbar(0, 0, st->owner, st->slot, 0x35, &id2, &id1, &type);
 	item = (SlotItem*) gv_FindSlotEntryFiltered(0, building, 0, 0, st->type);
 	count = 0;
 	if (item != 0) {
@@ -91,7 +91,7 @@ void d2_PopulateBuildingSlotList(char* building, DialogState* st, int type)
 		do {
 			de->item = item;
 			de->id = item->id;
-			de->kind = gv_GetEntryIndexByKind(*(int*) (building + 0x65), item);
+			de->kind = gm_GetEntitySlotIndex(*(int*) (building + 0x65), item);
 			if (item->flag == -1) {
 				de->btn = d2_AddElementToWindow(1, count * 0x35 + 2, d2_GraveSlotIconIds[st->type], st->slot);
 			}

@@ -46,7 +46,7 @@ char* vfs_GetDirPath(VFS_DIR*, VFS_DIR*, char*);
 
 /* Inferred name: inserts or updates sorted/pending directory file records. */
 /* ADDRESS: GOLDDE 0x0042ef10 */
-void vfs_InsertDirectoryFile(
+void vfs_AddFile(
 	char* name,
 	VFS_DIR* dir,
 	VFS_DIR* source,

@@ -45,7 +45,7 @@ unsigned int d2_UpdateActiveItemSlots(void)
 			if (gm_QueryEntities(*(int*) (container + 0x178), 1, 0, (int) *(unsigned short*) (*slot)) == 0) {
 				handle = slot[-1];
 				*slot = 0;
-				d2_DestroyGuiElement(handle);
+				d2_DestroyElement(handle);
 				slot[-1] = -1;
 			}
 			else {
@@ -61,12 +61,12 @@ unsigned int d2_UpdateActiveItemSlots(void)
 				special = (float*) gm_LookupSpecialObject((int) *(unsigned short*) (*slot));
 				if (special != 0) {
 					if (*(int*) (*slot + 0x21) != 0) {
-						d2_SetElementEnabledVisibility(slot[-1], 0);
+						d2_SetElementEnabled(slot[-1], 0);
 						*(float*) ((char*) (&((D2_CTRL_2EC*) d2_Controls)[slot[-1]]) + 0x1e4) =
 							1.0 - (float) *(int*) (*slot + 0x1c) / *(int*) ((char*) special + 4);
 					}
 					else {
-						d2_SetElementEnabledVisibility(slot[-1], 1);
+						d2_SetElementEnabled(slot[-1], 1);
 						*(int*) ((char*) (&((D2_CTRL_2EC*) d2_Controls)[slot[-1]]) + 0x50) = 0;
 						*(int*) ((char*) (&((D2_CTRL_2EC*) d2_Controls)[slot[-1]]) + 0x1e4) = 0;
 					}
@@ -114,13 +114,13 @@ unsigned int d2_UpdateActiveItemSlots(void)
 							(float*) gm_LookupSpecialObject((int) *(unsigned short*) (d2_InventoryItemButtons[i].item));
 						if (special != 0) {
 							if (*(int*) (d2_InventoryItemButtons[i].item + 0x21) != 0) {
-								d2_SetElementEnabledVisibility(d2_InventoryItemButtons[i].btn, 0);
+								d2_SetElementEnabled(d2_InventoryItemButtons[i].btn, 0);
 								*(float*) ((char*) (&((D2_CTRL_2EC*) d2_Controls)[d2_InventoryItemButtons[i].btn]) +
 										   0x1e4) = 1.0 - (float) *(int*) (d2_InventoryItemButtons[i].item + 0x1c) /
 															  *(int*) ((char*) special + 4);
 							}
 							else {
-								d2_SetElementEnabledVisibility(d2_InventoryItemButtons[i].btn, 1);
+								d2_SetElementEnabled(d2_InventoryItemButtons[i].btn, 1);
 							}
 						}
 						break;

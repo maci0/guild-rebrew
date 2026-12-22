@@ -13,7 +13,7 @@ int d2_LoadForm();
 int d2_CenterForm();
 int d2_DestroyForm();
 int d2_GetWindowListItem();
-int d2_CreateGuiWindow();
+int d2_CreateWindow();
 int d2_SetElementEnabled();
 int d2_SetForm();
 int d2_ClearSurface();

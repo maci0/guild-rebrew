@@ -4,7 +4,7 @@
 #include "Develop/Units/d3/d3_object.h"
 /* clang-format on */
 
-char d3_VisitSceneNodes(char*, char*, unsigned int, void (*)(char*));
+char d3_TraverseSceneObjects(char*, char*, unsigned int, void (*)(char*));
 
 typedef struct G_FE7671 {
 	unsigned char filter : 3;
@@ -26,7 +26,7 @@ void d3_SetTextureQuality(
 {
 	if (g_fe7671.filter != filtering || g_63342c != detail) {
 		g_fe7671.filter = filtering;
-		d3_VisitSceneNodes(*(char**) &d3_ActiveScene, 0, 0xc0, (void (*)(char*)) d3_ClearObjectOverlayCoords);
+		d3_TraverseSceneObjects(*(char**) &d3_ActiveScene, 0, 0xc0, (void (*)(char*)) d3_ClearAuxSlotState);
 	}
 	d3_SetFloorTextureMode(floorMode);
 	d3_SetFloorTextureResolution(resolution & 255);

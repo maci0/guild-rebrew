@@ -47,16 +47,16 @@ typedef struct {
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d2.v1/gold_window.h"
 typedef D2_CONTROL_GOLD ResizeControl;
-int gfx_CreateSurface(int* descriptor, int flags);
+int d2_CreateSurface(int* descriptor, int flags);
 void d2_BlitSurfaceToSurface(int src_x, int src_y, int width, int height, int src, int dst_x, int dst_y, int dst);
-void d2_DestroySurface(int surface);
+void d2_ReleaseSurface(int surface);
 void d2_AddDirtyRect(int x, int y, int w, int h);
 
 /* The Gold dirty-rectangle entry takes four arguments. */
 #define RESIZE_DIRTY d2_AddDirtyRect
 #define RESIZE_BLIT d2_BlitSurfaceToSurface
-#define RESIZE_CREATE(d) ((D2_SURF_VIEW*) gfx_CreateSurface((int*) (d), 0xb))
-#define RESIZE_RELEASE(surface) d2_DestroySurface((int) (surface))
+#define RESIZE_CREATE(d) ((D2_SURF_VIEW*) d2_CreateSurface((int*) (d), 0xb))
+#define RESIZE_RELEASE(surface) d2_ReleaseSurface((int) (surface))
 #define RESIZE_WINDOWS ((D2_WIN_VIEW*) d2_Windows)
 #define RESIZE_CONTROLS ((ResizeControl*) d2_Controls)
 #define RESIZE_SIZE(v) ((short) (v))

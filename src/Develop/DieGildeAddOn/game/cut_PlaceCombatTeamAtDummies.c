@@ -7,7 +7,6 @@ extern float d3_UnitAxisVectors[3];
 extern int gm_LookupEntityRecordIn32SlotTable(int);
 extern void* gm_GetEquippedCombatGear(void*);
 extern int sprintf(char*, const char*, ...);
-extern void* d3_FindSceneObject(int, int, int, char*);
 extern int d3_TransformPoint(void*, void*, float*);
 extern char d3sm_3D2SuperMap(void*, float*, int*, int*, float*);
 extern int ch_FindWalkableCell(void*, float*, float*, int, int, int*, int*, int, int);

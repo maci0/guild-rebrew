@@ -1,6 +1,6 @@
 /* ADDRESS: GOLD 0x00478cb0 */
 /* ADDRESS: GOLDDE 0x00478cc0 */
-int gfx_CreateSurface(void)
+int d2_CreateSurface(void)
 {
 	typedef void*(__cdecl * FnAlloc)(int, char*);
 	typedef void(__cdecl * FnLog)(char*, int, char*);

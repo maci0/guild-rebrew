@@ -28,7 +28,7 @@ char* strcpy(char* a, const char* b);
 
 /* Inferred name: blends bound object animation tracks into child poses. */
 /* ADDRESS: GOLDDE 0x00431ae0 */
-void d3_UpdateObjectTrackPose(int obj)
+void d3_UpdateObjectAnimPose(int obj)
 {
 	PathRec rec[4];
 	float left[0xc];

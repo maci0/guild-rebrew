@@ -25,7 +25,7 @@ typedef struct {
 /* Inferred name; native Gold office application command. */
 /* ADDRESS: GOLD 0x004e6180 */
 /* ADDRESS: GOLDDE 0x004e6180 */
-int amt_SubmitOfficeApplication(char* entityRecord, int officeKind)
+int amt_ApplyForOffice(char* entityRecord, int officeKind)
 {
 	OFFICE_APPLICATION_INFO info;
 	int i;

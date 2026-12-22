@@ -208,7 +208,7 @@
         "filled = 0"
       ],
       "calls": [
-        "d3_ReleaseSceneResourceRef",
+        "d3_ReleaseTexture",
         "d3_InvalidateFloorChunks"
       ],
       "doc": "Every * texture is released until unreferenced, every entry is cleared, and all floors are marked dirty so tiles are requested again.",
@@ -222,7 +222,7 @@
         "filled = 0"
       ],
       "calls": [
-        "d3_ReleaseSceneResourceRef",
+        "d3_ReleaseTexture",
         "d3_InvalidateFloorChunks"
       ],
       "doc": "Every * texture is released until unreferenced, every entry is cleared, and all floors are marked dirty so tiles are requested again.",

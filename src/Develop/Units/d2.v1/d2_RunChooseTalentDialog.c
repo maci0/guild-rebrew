@@ -11,16 +11,16 @@ extern int g_75e198[6];
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
 int d2_LoadForm(short x, short y, char* name);
-void d2_CenterTopLevelWindows(int k);
+void d2_CenterDialogWindows(int k);
 int d2_SetForm(int k, int i);
-void d2_UpdateWindowSpriteBounds(int index);
+void d2_InitWindowBounds(int index);
 int io_AppendText(char* format_selector, ...);
 int main_RunFrameLoop(int handler_fn, unsigned int flags);
 void d2_DrawSegmentedBar(int x0, int y, int len, int t);
 int d2_AddElementToWindow(short x, short y, int image, int window);
 int d2_GetWindowListItem(int group, int item, int index);
-void d2_SetElementEnabledVisibility(int idx, int flag);
-void d2_FreeWindowSlot(int index);
+void d2_SetElementEnabled(int idx, int flag);
+void d2_DestroyForm(int index);
 
 #include "Develop/Units/d2.v1/d2_gui.h"
 
@@ -66,9 +66,9 @@ int d2_RunChooseTalentDialog(void)
 	memcpy((void*) g_75e180, st, 44);
 
 	dlg = d2_LoadForm(0, 0, "menu\\choosecharacter_talent");
-	d2_CenterTopLevelWindows(dlg);
+	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 0);
-	d2_UpdateWindowSpriteBounds(d2_CurrentWindowId);
+	d2_InitWindowBounds(d2_CurrentWindowId);
 	d2_SetForm(dlg, 2);
 	io_AppendText((char*) 0x1ae2);
 
@@ -131,10 +131,10 @@ int d2_RunChooseTalentDialog(void)
 			}
 
 			if (v_len != 0) {
-				d2_SetElementEnabledVisibility(v_id, 0);
+				d2_SetElementEnabled(v_id, 0);
 			}
 			else {
-				d2_SetElementEnabledVisibility(v_id, 1);
+				d2_SetElementEnabled(v_id, 1);
 			}
 
 			act = d2_DialogButtonAction;
@@ -214,7 +214,7 @@ int d2_RunChooseTalentDialog(void)
 		} while (main_RunFrameLoop((int) d2_RunChooseTalentDialog, 0x12d6) != 0);
 	}
 
-	d2_FreeWindowSlot(dlg);
+	d2_DestroyForm(dlg);
 	return v_ret;
 }
 #else
@@ -251,14 +251,10 @@ int main_RunFrameLoop(void*, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* clang-format on */
 #if defined(REBREW_GOLD)
-void d2_CenterTopLevelWindows(int);
-void d2_FreeWindowSlot(int);
-void d2_SetElementEnabledVisibility(int, int);
-void d2_UpdateWindowSpriteBounds(int);
-#define d2_CenterDialogWindows d2_CenterTopLevelWindows
-#define d2_DestroyForm d2_FreeWindowSlot
-#define d2_SetElementEnabled d2_SetElementEnabledVisibility
-#define d2_InitWindowBounds d2_UpdateWindowSpriteBounds
+void d2_CenterDialogWindows(int);
+void d2_DestroyForm(int);
+void d2_SetElementEnabled(int, int);
+void d2_InitWindowBounds(int);
 extern char str_menu_choosecharacter_talent[];
 extern char str_C_A[];
 extern char str_s_N[];

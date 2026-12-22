@@ -58,7 +58,7 @@ void d3_InitShadowSystem(int bpp, int a, int b, int c, int d, int e, int f);
 void d3_AddObjectDrawData(char* object);
 void d3_AllocObjectGeometry(char* geometry);
 void d3_SetHardwareRendering(int on);
-void d3_SetViewportProjectionParams(float, float, float, float, int, int, int, unsigned int, unsigned int);
+void d3_SetViewport(float, float, float, float, int, int, int, unsigned int, unsigned int);
 void d3_ResetRenderGeometryScratch(void);
 
 extern char d3_SceneRootSentinel[];
@@ -233,7 +233,7 @@ char d3_Init(D3_GOLD_INIT_CONFIG* cfg, int a2, int a3)
 	*(int*) (*(char**) (GOLD_SHADOW_OBJECT + 0x1cc) + 8) = 0;
 	d3_SetHardwareRendering(GOLD_HARDWARE);
 	d3_Initialized = 1;
-	d3_SetViewportProjectionParams(
+	d3_SetViewport(
 		GOLD_CONFIG.x,
 		GOLD_CONFIG.y,
 		GOLD_CONFIG.cw,

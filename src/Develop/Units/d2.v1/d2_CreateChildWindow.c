@@ -13,16 +13,18 @@ typedef struct {
 } D2_CHILD_WIN_ENT;
 /* SIZE 0x2f4 */
 
-#ifdef REBREW_GOLD
-#endif
 #ifndef REBREW_GOLD
 extern Win_1015f40 d2_Windows[0x60];
 #endif
 
-int d2_CreateGuiWindow(int x, int y, int width, int height, unsigned int flags);
+#if defined(REBREW_GOLD)
+int d2_CreateWindow(int x, int y, int width, int height, unsigned int flags);
+#endif
 void d2_ReorderControlInWindow(int, GuiWin*);
 void d2_GetWindowBorderSize(void* context, int* out_v, int* out_h);
+#if !defined(REBREW_GOLD)
 int d2_CreateWindow(int x, int y, int w, int h, int flags);
+#endif
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00472a90 */
@@ -36,7 +38,7 @@ int d2_CreateChildWindow(short x, short y, short width, short height, unsigned i
 	if (p->active == 0) {
 		return -1;
 	}
-	idx = d2_CreateGuiWindow(
+	idx = d2_CreateWindow(
 		p->x - *(int*) ((char*) p + 0x258) + x,
 		p->y - *(int*) ((char*) p + 0x248) + y,
 		width,

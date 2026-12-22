@@ -10,11 +10,11 @@ void d2_DestroyControlPanel(int obj)
 	int n;
 
 	*(int*) 0x6ed930 = *(int*) (obj + 0x27a8);
-	d2_FreeWindowSlot(*(int*) obj);
+	d2_DestroyForm(*(int*) obj);
 	p = (int*) (obj + 0x18dc);
 	for (n = 0x300; n != 0; n--) {
 		if (*p != -1) {
-			d2_DestroyGuiElement(*p);
+			d2_DestroyElement(*p);
 			*p = -1;
 		}
 		p++;

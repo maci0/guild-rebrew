@@ -60,7 +60,7 @@
   {
     "file": "src/Develop/Units/d3/d3_FindAnimByName.c",
     "verdict": "stateless",
-    "reason": "d3_FindAnimByName walks the loaded animation list for a case-insensitive name match; the GOLD-only d3_CreateMorphTransition in the same file allocates and fills a two-frame morph animation from source and target meshes. Neither keeps state of its own."
+    "reason": "d3_FindAnimByName walks the loaded animation list for a case-insensitive name match; the GOLD-only d3_CreateMorphAnimation in the same file allocates and fills a two-frame morph animation from source and target meshes. Neither keeps state of its own."
   },
   {
     "file": "src/Develop/Units/d3/d3_FindAnimTrackIndex.c",
@@ -154,7 +154,7 @@
   {
     "file": "src/Develop/Units/d3/d3_FindSceneObjectI.c",
     "verdict": "stateless",
-    "reason": "Same name-or-pointer child search as d3_FindSceneObjectGold with d3_FindSceneObjectMatchCallback; the sibling link at +0x1f0 is saved and restored around the visit."
+    "reason": "Same name-or-pointer child search as d3_FindSceneObject with d3_FindSceneObjectMatchCallback; the sibling link at +0x1f0 is saved and restored around the visit."
   },
   {
     "file": "src/Develop/Units/d3/d3_FindTextureByName.c",
@@ -219,7 +219,7 @@
     "file": "src/Develop/Units/d3/d3_FreeObjectInflatedBanks.c",
     "verdict": "part-of",
     "machine": "d3-universe-state-flags",
-    "reason": "GOLD: frees the four inflated geometry banks of an object, restoring opacity first, clears its context, and drops its light nodes; d3_SetSceneVisitFlags runs it on every node when universe flag bit 1 is cleared."
+    "reason": "GOLD: frees the four inflated geometry banks of an object, restoring opacity first, clears its context, and drops its light nodes; d3_DeinitUniverse runs it on every node when universe flag bit 1 is cleared."
   },
   {
     "file": "src/Develop/Units/d3/d3_FreeObjectLightNodes.c",
@@ -747,7 +747,7 @@
   {
     "file": "src/Develop/Units/d3/d3_LoadStadtScene.c",
     "verdict": "stateless",
-    "reason": "GOLD wrapper: loads the formatted city scene with d3_LoadSceneStream and fills default light rates of kind 6 objects."
+    "reason": "GOLD wrapper: loads the formatted city scene with d3_LoadScene and fills default light rates of kind 6 objects."
   },
   {
     "file": "src/Develop/Units/d3/d3_LoadTexture.c",
@@ -1446,7 +1446,7 @@
   {
     "file": "src/Develop/Units/d3/d3_ReleaseSceneResource.c",
     "verdict": "stateless",
-    "reason": "GOLD null check wrapper around d3_ReleaseSceneResourceRef."
+    "reason": "GOLD null check wrapper around d3_ReleaseTexture."
   },
   {
     "file": "src/Develop/Units/d3/d3_ReleaseSceneResourceData.c",

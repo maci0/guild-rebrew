@@ -4113,16 +4113,7 @@ int __cdecl cm_RunDummyUnversehrtheit(void)
 	return 0;
 }
 
-int __cdecl cm_SendAllocCutscene(char* a)
-{
-	return 0;
-}
-
 void __cdecl cut_NoopTobyCutsceneStep(void)
-{
-}
-
-void __cdecl cut_WaitForBlackOverlay(void)
 {
 }
 
@@ -4142,19 +4133,6 @@ void __cdecl d2_NoopTargetPickerCallback(void)
 int __cdecl d2_ReleaseQuadVertexBufferThunk(void)
 {
 	return 0;
-}
-
-int __cdecl d3_BlendLightSet(void)
-{
-	return 0;
-}
-
-void __cdecl d3_CreateRainIfAllowed(int a)
-{
-}
-
-void __cdecl d3_DestroyRainIfAllowed(void)
-{
 }
 
 void* __cdecl d3_GetSceneState(void)
@@ -4216,11 +4194,6 @@ void __cdecl gm_ClearMissionJobs(void)
 }
 
 int __cdecl gm_GetGameSpeedSetting(void)
-{
-	return 0;
-}
-
-int __cdecl gm_LookupPortraitSpec(unsigned int a)
 {
 	return 0;
 }

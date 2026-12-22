@@ -59,12 +59,17 @@ int main_RunFrameLoop(void*, int);
 
 #ifdef REBREW_GOLD
 void d2_AssignElementFont(int id, int value);
-int d2_AddWindowSlider(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int windowId);
+int d2_AddWindowValueGauge(
+	int x,
+	int y,
+	int barLength,
+	int value,
+	int maxValue,
+	int resourceId,
+	int flags,
+	int windowId
+);
 #define d2_SetElementFont d2_AssignElementFont
-#define d2_DestroyForm d2_FreeWindowSlot
-#define d2_AddWindowValueGauge d2_AddWindowSlider
-#define d2_CenterDialogWindows d2_CenterTopLevelWindows
-#define d2_InitWindowBounds d2_UpdateWindowSpriteBounds
 #else
 void d2_SetElementFont(int, int);
 void d2_DestroyForm(int);

@@ -12,7 +12,7 @@ extern char str_Z_s_2[5];
 #define CTRL(n, off) (((int (*)[0xbb]) d2_Controls)[n][(off) / 4])
 OBJECT_INSTANCE* gm_QueryEntities(int, int, ...);
 int d2_LoadForm(short, short, char*);
-void d2_CenterTopLevelWindows(int);
+void d2_CenterDialogWindows(int);
 void d2_DispatchTutorialInput(int, char*, int, int);
 int d2_SetForm(int, int);
 int d2_CreateButtonRow(int, int, int*, int, ...);
@@ -33,7 +33,7 @@ int gm_IsWarehouse(int);
 int gm_CanTradeWithObject(int, int);
 void d2_CloseWindow(int);
 int he_StartHandlungSearch(int, int, int, int, int, ...);
-int d2_AddWindowSlider(int, ...);
+int d2_AddWindowValueGauge(int, ...);
 int d2_CreateChildWindow(short, short, short, short, int, int);
 int d2_AssignElementFont(int, int);
 int he_fn_Handlung(void);
@@ -190,7 +190,7 @@ extern char* d2_SelectedBuilding;
 #define TRADE_STALL_FORM_NAME 0x62cccc
 /* ADDRESS: GOLD 0x005af320 */
 /* ADDRESS: GOLDDE 0x005af1d0 */
-int d2_RunTradeTransportPanel(int buildingArg, int modeFlags)
+int d2_RunTradeInventoryPanel(int buildingArg, int modeFlags)
 {
 	TRADE_PANEL_STATE panel;
 	struct {
@@ -389,7 +389,7 @@ int d2_RunTradeTransportPanel(int buildingArg, int modeFlags)
 			/* 0x5bacd6: open the panel window and select its fourth page */
 			d2_DispatchTutorialInput(0x23, (char*) buildingArg, 0, 0);
 			s1.panel_form_id = d2_LoadForm(0, 0, (char*) TRADE_FORM_NAME);
-			d2_CenterTopLevelWindows(s1.panel_form_id);
+			d2_CenterDialogWindows(s1.panel_form_id);
 			d2_SetForm(s1.panel_form_id, 4);
 
 			if (s3.cart_management_mode != 0) {
@@ -447,13 +447,13 @@ int d2_RunTradeTransportPanel(int buildingArg, int modeFlags)
 				}
 				s1.v3c = 1;
 				if (s1.repair_button_id != -1) {
-					d2_ApplyElementEnabled(s1.repair_button_id, 0);
+					d2_SetSlotVisibility(s1.repair_button_id, 0);
 				}
 				if (s3.new_cart_button_id != -1) {
-					d2_ApplyElementEnabled(s3.new_cart_button_id, 0);
+					d2_SetSlotVisibility(s3.new_cart_button_id, 0);
 				}
 				if (s1.sell_button_id != -1) {
-					d2_ApplyElementEnabled(s1.sell_button_id, 0);
+					d2_SetSlotVisibility(s1.sell_button_id, 0);
 				}
 			}
 			else {
@@ -556,7 +556,7 @@ int d2_RunTradeTransportPanel(int buildingArg, int modeFlags)
 			s5.trade_control_id = d2_AddElementToWindow(0x261, 0x104, 0x527, *(int*) ((int) &d2_CurrentWindowId));
 			s3.trade_control_offset = s5.trade_control_id * 0x2ec;
 			*(int*) (*(int*) ((int) &d2_Controls) + s3.trade_control_offset + 0x1c0) = 3;
-			d2_ResetScreenInputState();
+			d2_ResetUiInputAndBounds();
 
 			do {
 				/* 0x5bb193: entity gate, then the trade-row lookup for the status code */
@@ -637,13 +637,13 @@ int d2_RunTradeTransportPanel(int buildingArg, int modeFlags)
 							 gm_CanTradeWithObject(buildingArg, entity_slots[i].entity_ptr) == 0)) {
 							if (entity_slots[i].entity_control_id != -1) {
 								entity_slots[i].entity_ptr = 0;
-								d2_DestroyGuiElement(entity_slots[i].entity_control_id);
+								d2_DestroyElement(entity_slots[i].entity_control_id);
 								entity_slots[i].entity_control_id = -1;
 								entity_slots[i].action_ptr = 0;
 							}
 							for (j = 0; j < 3; j++) {
 								if (entity_slots[i].item_control_ids[j] != -1) {
-									d2_DestroyGuiElement(entity_slots[i].item_control_ids[j]);
+									d2_DestroyElement(entity_slots[i].item_control_ids[j]);
 									d2_RemoveElement(entity_slots[i].item_capacity_gauge_ids[j]);
 									entity_slots[i].item_control_ids[j] = -1;
 									entity_slots[i].item_capacity_gauge_ids[j] = -1;
@@ -651,9 +651,9 @@ int d2_RunTradeTransportPanel(int buildingArg, int modeFlags)
 							}
 							d2_RemoveElement(entity_slots[i].entity_gauge_id);
 							entity_slots[i].entity_gauge_id = -1;
-							d2_DestroyGuiElement(entity_slots[i].entity_icon_id);
+							d2_DestroyElement(entity_slots[i].entity_icon_id);
 							entity_slots[i].entity_icon_id = -1;
-							d2_DestroyGuiElement(entity_slots[i].trade_route_control_id);
+							d2_DestroyElement(entity_slots[i].trade_route_control_id);
 							entity_slots[i].trade_route_control_id = -1;
 							if (entity_slots[i].child_window_id != -1) {
 								d2_CloseWindow(entity_slots[i].child_window_id);
@@ -741,7 +741,7 @@ int d2_RunTradeTransportPanel(int buildingArg, int modeFlags)
 						CTRL(route_id, 0x1c0) = 0x43;
 						strcpy((char*) &CTRL(route_id, 0xbc), *(char**) TRADE_ROUTE_DEFAULT_NAME);
 						d2_AssignElementFont(route_id, 0x54);
-						entity_slots[v24].entity_gauge_id = d2_AddWindowSlider(
+						entity_slots[v24].entity_gauge_id = d2_AddWindowValueGauge(
 							0x4b,
 							v24 * h + 0x59,
 							0x50,
@@ -898,7 +898,7 @@ int d2_RunTradeTransportPanel(int buildingArg, int modeFlags)
 								}
 								if (j == -1) {
 									if (entity_slots[v30].item_control_ids[v20] != -1) {
-										d2_DestroyGuiElement(entity_slots[v30].item_control_ids[v20]);
+										d2_DestroyElement(entity_slots[v30].item_control_ids[v20]);
 										if (entity_slots[v30].item_capacity_gauge_ids[v20] != -1) {
 											d2_RemoveElement(entity_slots[v30].item_capacity_gauge_ids[v20]);
 										}
@@ -960,7 +960,7 @@ int d2_RunTradeTransportPanel(int buildingArg, int modeFlags)
 									j -= d2_Windows[*(int*) ((int) &d2_CurrentWindowId)].x;
 									j += *(short*) &CTRL(entity_slots[v30].entity_control_id, 0x10);
 									y = ((int) (*(short*) (*(int*) ADDR_772500 + 0x1ee7a)) + 0x16) * v30 + 0x1e;
-									entity_slots[v30].item_capacity_gauge_ids[i] = d2_AddWindowSlider(
+									entity_slots[v30].item_capacity_gauge_ids[i] = d2_AddWindowValueGauge(
 										j - 8,
 										y - 5,
 										0x2f,
@@ -996,14 +996,14 @@ int d2_RunTradeTransportPanel(int buildingArg, int modeFlags)
 						i = d2_GetControlValue(s3.option_control_id);
 						if (s3.previous_option_value != i) {
 							if (i != 0) {
-								d2_ApplyElementEnabled(d2_Windows[*(int*) ADDR_6ABB00].id, 1);
+								d2_SetSlotVisibility(d2_Windows[*(int*) ADDR_6ABB00].id, 1);
 								d2_SetForm(s1.panel_form_id, 2);
-								d2_ApplyElementEnabled(d2_Windows[*(int*) ((int) &d2_CurrentWindowId)].id, 0);
+								d2_SetSlotVisibility(d2_Windows[*(int*) ((int) &d2_CurrentWindowId)].id, 0);
 							}
 							else {
-								d2_ApplyElementEnabled(d2_Windows[*(int*) ADDR_6ABB00].id, 0);
+								d2_SetSlotVisibility(d2_Windows[*(int*) ADDR_6ABB00].id, 0);
 								d2_SetForm(s1.panel_form_id, 2);
-								d2_ApplyElementEnabled(d2_Windows[*(int*) ((int) &d2_CurrentWindowId)].id, 1);
+								d2_SetSlotVisibility(d2_Windows[*(int*) ((int) &d2_CurrentWindowId)].id, 1);
 							}
 						}
 						s3.previous_option_value = i;
@@ -1885,24 +1885,24 @@ int d2_RunTradeTransportPanel(int buildingArg, int modeFlags)
 				/* 0x5bd632: release the dialog selection and hand the panel back */
 				if (*(short*) (trade_building + 0x27) != *(short*) ((int) &gm_LocalPlayerSlot)) {
 					if (s1.repair_button_id != -1) {
-						d2_ApplyElementEnabled(s1.repair_button_id, 0);
+						d2_SetSlotVisibility(s1.repair_button_id, 0);
 					}
 					if (s3.new_cart_button_id != -1) {
-						d2_ApplyElementEnabled(s3.new_cart_button_id, 0);
+						d2_SetSlotVisibility(s3.new_cart_button_id, 0);
 					}
 					if (s1.sell_button_id != -1) {
-						d2_ApplyElementEnabled(s1.sell_button_id, 0);
+						d2_SetSlotVisibility(s1.sell_button_id, 0);
 					}
 				}
 				if (d2_GetControlValue(s3.option_control_id) != 0) {
-					d2_ApplyElementEnabled(d2_Windows[*(int*) ADDR_6ABB00].id, 1);
+					d2_SetSlotVisibility(d2_Windows[*(int*) ADDR_6ABB00].id, 1);
 					d2_SetForm(s1.panel_form_id, 2);
-					d2_ApplyElementEnabled(d2_Windows[*(int*) ((int) &d2_CurrentWindowId)].id, 0);
+					d2_SetSlotVisibility(d2_Windows[*(int*) ((int) &d2_CurrentWindowId)].id, 0);
 				}
 				else {
-					d2_ApplyElementEnabled(d2_Windows[*(int*) ADDR_6ABB00].id, 0);
+					d2_SetSlotVisibility(d2_Windows[*(int*) ADDR_6ABB00].id, 0);
 					d2_SetForm(s1.panel_form_id, 2);
-					d2_ApplyElementEnabled(d2_Windows[*(int*) ((int) &d2_CurrentWindowId)].id, 1);
+					d2_SetSlotVisibility(d2_Windows[*(int*) ((int) &d2_CurrentWindowId)].id, 1);
 				}
 				if (s1.v3c != 0 && s1.v38 != 0) {
 					d2_CalcTradeCartCost(trade_building, s1.production_bonus, modeFlags);
@@ -1910,13 +1910,13 @@ int d2_RunTradeTransportPanel(int buildingArg, int modeFlags)
 				else {
 					*(int*) ADDR_774698 = 0;
 				}
-			} while (main_RunFrameLoop((int) d2_RunTradeTransportPanel, 0x657c7) != 0);
+			} while (main_RunFrameLoop((int) d2_RunTradeInventoryPanel, 0x657c7) != 0);
 			d2_CloseInventoryPanel();
 			ResetDisplayCounters();
-			d2_FreeWindowSlot(s1.panel_form_id);
+			d2_DestroyForm(s1.panel_form_id);
 			*(int*) ADDR_774698 = 0;
 			if (s3.market_stall_mode != 0) {
-				d2_FreeWindowSlot(vA4);
+				d2_DestroyForm(vA4);
 				*(int*) ((int) &sv_SelectedBuilding) = s3.v88;
 			}
 			d2_DispatchTutorialInput(0x23, (char*) 0, 1, 0);

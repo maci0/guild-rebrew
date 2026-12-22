@@ -976,7 +976,7 @@
   {
     "file": "src/Develop/DieGildeAddOn/game/gv_FindGraveyardFieldSlot.c",
     "verdict": "stateless",
-    "reason": "GOLD variant of the graveyard scan that matches a slot entry by the entity's slot index through gv_IsSameField."
+    "reason": "GOLD variant of the graveyard scan that matches a slot entry by the entity's slot index through gv_MatchEntityGraveyardSlot."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/gv_FindGraveyardWorkerSlot.c",

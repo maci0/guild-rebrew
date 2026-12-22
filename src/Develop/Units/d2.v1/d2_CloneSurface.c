@@ -13,7 +13,7 @@ typedef struct {
 	int f8;
 } res_small;
 
-res_small* gfx_CreateSurface(req40*, int);
+res_small* d2_CreateSurface(req40*, int);
 void d2_BlitSurfaceToSurface(int src_x, int src_y, int width, int height, int src, int dst_x, int dst_y, int dst);
 
 /* ADDRESS: GOLD 0x00479770 */
@@ -26,7 +26,7 @@ res_small* d2_CloneSurface(req40* req)
 	copy = *req;
 	copy.f20 = 0;
 	copy.f1c = 0;
-	r = gfx_CreateSurface(&copy, req->f0);
+	r = d2_CreateSurface(&copy, req->f0);
 	d2_BlitSurfaceToSurface(0, 0, r->f4, r->f8, req, 0, 0, r);
 	return r;
 }

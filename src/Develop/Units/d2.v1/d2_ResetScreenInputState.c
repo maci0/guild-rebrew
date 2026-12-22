@@ -8,7 +8,7 @@ void d2_SetMouseTooltip(char* text);
 extern void d2_ShowStatusBanner(char*);
 /* ADDRESS: GOLD 0x00520f50 */
 /* ADDRESS: GOLDDE 0x00520f20 */
-void d2_ResetScreenInputState(void)
+void d2_ResetUiInputAndBounds(void)
 {
 	d2_SetOverlayAnimation(0, 0);
 	ResetDisplayCounters();

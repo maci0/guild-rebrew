@@ -52,7 +52,7 @@ void d2_SetClipRect(int x0, int y0, int x1, int y1);
 void d2_SetCurrentFont(int font);
 void d2_DrawDefaultFontText(int x, int y, void* surf, char* text, int flags);
 void d2_AddDirtyRect(int x, int y, int w, int h);
-unsigned int d3_PackSurfaceRgb(unsigned char r, unsigned char g, unsigned char b);
+unsigned int d2_PackColorForPixelFormat(unsigned char r, unsigned char g, unsigned char b);
 void d2_WritePixel16(int x, int y, unsigned int col, void* surf);
 void d2_SetPixel16(int x, int y, unsigned int col, void* surf);
 void d2_DrawWrappedText(int slot, int val, char* out);
@@ -269,7 +269,7 @@ void d2_DrawValueGauge(int slotIndex, int surfaceArg)
 	}
 	else {
 		ratio = (double) fillPx / (double) fLen + (double) fillPx / (double) fLen;
-		d3_PackSurfaceRgb(0xff, 0x80, 0);
+		d2_PackColorForPixelFormat(0xff, 0x80, 0);
 		if (ratio < 1.0) {
 			cg = (int) (220.0 * ratio);
 			cr = (0xc4 - (int) (-24.0 * ratio));
@@ -285,7 +285,7 @@ void d2_DrawValueGauge(int slotIndex, int surfaceArg)
 		if (h + ((short*) elem)[9] <= ((int*) surface)[0xc] && ((short*) elem)[9] >= ((int*) surface)[10]) {
 			for (y = 0; y < h; y++) {
 				for (x = 0; (double) fillPx > (double) x; x++) {
-					packed = d3_PackSurfaceRgb(cr, cg, cb);
+					packed = d2_PackColorForPixelFormat(cr, cg, cb);
 					d2_WritePixel16(
 						((short*) elem)[8] + x + ((SHP_SHAPE_HEADER*) ende_form)->f_6.u16,
 						((short*) elem)[9] + y +
@@ -301,7 +301,7 @@ void d2_DrawValueGauge(int slotIndex, int surfaceArg)
 		else {
 			for (y = 0; y < h; y++) {
 				for (x = 0; (double) fillPx > (double) x; x++) {
-					packed = d3_PackSurfaceRgb(cr, cg, cb);
+					packed = d2_PackColorForPixelFormat(cr, cg, cb);
 					d2_SetPixel16(
 						((short*) elem)[8] + x + ((SHP_SHAPE_HEADER*) ende_form)->f_6.u16,
 						((short*) elem)[9] + y +

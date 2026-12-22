@@ -122,7 +122,7 @@
   {
     "file": "src/Develop/Units/d2.v1/d2_BlitRleShape16Clipped.c",
     "verdict": "stateless",
-    "reason": "Same as d2_BlitRleShape16 with a per-pixel x counter in 0xf8a108 for left and right clipping; all those globals are reset at entry. Native GOLD 0x0047d200 checked."
+    "reason": "Same as d2_BlitRleSprite with a per-pixel x counter in 0xf8a108 for left and right clipping; all those globals are reset at entry. Native GOLD 0x0047d200 checked."
   },
   {
     "file": "src/Develop/Units/d2.v1/d2_BlitRleShapePal16.c",
@@ -148,7 +148,7 @@
   {
     "file": "src/Develop/Units/d2.v1/d2_CalcTradeCartCost.c",
     "verdict": "stateless",
-    "reason": "Sums season price times count over the 8 trade cart and 16 stock slots and stores the negated sum in d2_PendingTradeCartCostDelta, which d2_RefreshTownView adds to the shown money and d2_RunTradeTransportPanel resets to 0. A computed value, no mode."
+    "reason": "Sums season price times count over the 8 trade cart and 16 stock slots and stores the negated sum in d2_PendingTradeCartCostDelta, which d2_RefreshTownView adds to the shown money and d2_RunTradeInventoryPanel resets to 0. A computed value, no mode."
   },
   {
     "file": "src/Develop/Units/d2.v1/d2_CheckKanoneFireInput.c",
@@ -200,7 +200,7 @@
     "file": "src/Develop/Units/d2.v1/d2_CloseExpelWorkersWindow.c",
     "verdict": "part-of",
     "machine": "ui-window-lifecycle",
-    "reason": "GOLD: frees one window slot through d2_FreeWindowSlot and resets its id to -1."
+    "reason": "GOLD: frees one window slot through d2_DestroyForm and resets its id to -1."
   },
   {
     "file": "src/Develop/Units/d2.v1/d2_CloseInventoryPanel.c",

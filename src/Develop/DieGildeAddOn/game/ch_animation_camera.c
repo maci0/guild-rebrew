@@ -8,6 +8,7 @@ void d3_SetObjectAnimationActive(char*, char*, char);
 #include "Develop/Units/d3/client_scene_transform.h"
 /* clang-format on */
 
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x00405540 */
 /* ADDRESS: GOLDDETL 0x00404950 */
 void ch_SetAnimationPaused(unsigned char* object, int paused)
@@ -37,6 +38,7 @@ void ch_SetAnimationPaused(unsigned char* object, int paused)
 		*(unsigned short*) (object + 0x8c) &= ~4;
 	}
 }
+#endif
 
 /* Returns the camera offset and rotation for one of the four character
  * views, relative to the character's node. */

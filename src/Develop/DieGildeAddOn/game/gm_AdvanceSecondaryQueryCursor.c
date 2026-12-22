@@ -6,7 +6,7 @@ extern int hst_HistoricalRulerEntryCount;
 
 /* ADDRESS: GOLD 0x004ade60 */
 /* ADDRESS: GOLDDE 0x004ade60 */
-void gm_AdvanceSecondaryQueryCursor(void)
+void gm_AdvanceRulerHistoricalEntry(void)
 {
 	int i;
 	int count;

@@ -2,21 +2,17 @@
 #include "Develop/Units/d2.v1/rgb.h"
 #include "Develop/Units/d3/d3_object.h"
 
+#if !defined(REBREW_GOLD)
 void d3_VisitSceneObjects(int scene, char* node, int mask, void (*cb)(void), RGB_COLOR* context);
+#endif
 
 #if defined(REBREW_GOLD)
 /* Native Gold uses flags210 and sibling1f0; TL uses214 and1f4. */
 #define SUBTREE_COLOR_FLAGS 0x210
 #define SUBTREE_COLOR_LINK 0x1f0
-char d3_VisitSceneObjectsUntilStopped(
-	char* scene,
-	char* node,
-	unsigned int flags,
-	char (*callback)(char*, void*),
-	void* context
-);
+char d3_VisitSceneObjects(char* scene, char* node, unsigned int flags, char (*callback)(char*, void*), void* context);
 #define d3_VisitSceneObjects(scene, node, mask, callback, context)                                                     \
-	d3_VisitSceneObjectsUntilStopped((char*) (scene), node, mask, (char (*)(char*, void*))(callback), context)
+	d3_VisitSceneObjects((char*) (scene), node, mask, (char (*)(char*, void*))(callback), context)
 #else
 #define SUBTREE_COLOR_FLAGS 0x214
 #define SUBTREE_COLOR_LINK 0x1f4

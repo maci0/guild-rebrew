@@ -606,7 +606,7 @@ void amt_SetOfficeType0x27Handle(int v);
 void amt_SetSpecialOfficeIndex(int value);
 void amt_SetType26OfficeHolder(int holder);
 void amt_SpawnHistoricalOfficeHolders(void);
-int amt_SubmitOfficeApplication(char* entityRecord, int officeKind);
+int amt_ApplyForOffice(char* entityRecord, int officeKind);
 void amt_SyncAllOfficeSlots(void);
 void amt_TriggerOfficeActionByType(int type);
 void amt_VacateSpecialOffice(void);
@@ -776,8 +776,7 @@ int gm_CalcEntityTaxSlots(unsigned short id, int* out, int flag);
 int gm_CalcEscortCost(int v, int mode);
 float gm_CalcGoodBaseValue(int goodId);
 float gm_CalcLevelProductionBonus(int idx);
-int gm_CalcMarketPopulationDemand(int a, int b);
-float gm_CalcMarketPriceFactor(int season, int slot);
+int gm_CalcTownSlotTargetStock(int a, int b);
 float gm_CalcMarketSlotPrice(int season, int slot);
 float gm_CalcMarketSlotPriceByObjektId(int a, int id);
 int gm_CalcProzessBasePenalty(char* action);
@@ -813,7 +812,7 @@ int gm_CountBuildingExtensions(char* p);
 void gm_CountBuildingWorkers(char* o);
 int gm_CountMissionEntriesByKey(int key);
 int gm_CountStraftatenForEntity(int a);
-short gm_CreateCharacterEntity(
+unsigned short gm_AllocClientSpieler(
 	int type,
 	int mother_id,
 	int father_id,
@@ -881,7 +880,7 @@ int gm_GetBuildingProtLevel(unsigned char* arg);
 int gm_GetBuildingSlotCapacity(char* p);
 int gm_GetBuildingSlotLimits(int idx, int* out);
 float gm_GetCannonPowerScale(char* p);
-float gm_GetCharacterDistFromTarget(char* b, char* a);
+float gm_CalcEntityFlatDistance(char* b, char* a);
 unsigned char gm_GetCitySkillAverage(int index);
 float gm_GetEntityGridDistance(void* a0, int gridX, int gridZ);
 float gm_GetEntityHealthRatio(char* ent);
@@ -1012,10 +1011,9 @@ int gm_AlwaysAllowSpecialObjectUse(void);
 void gm_StartGroundCollectAction(int* args);
 void gm_StartGroundPickupAnimation(int* a);
 void gm_StepCityPopulation(void);
-int gm_SubmitCrimeReport(int idx, int id, int actorId, int targetId, int locationId);
+int gm_TryRecordCrime(int idx, int id, int actorId, int targetId, int locationId);
 int gm_SumBuildingComponentValues(int idx, int type);
 int gm_SumContainerCredits(int containerId);
-int gm_SumContainerGold(int containerId);
 int gm_SumStraftatSeverity(int entityId);
 extern float gm_TargetCityPopulation;
 extern __int64 gm_TargetPersonTypeMask;
@@ -1046,10 +1044,12 @@ int gv_BuryInGrave(char* e);
 float gv_CalcDecayReduction(char* graveyard);
 int gv_CalcGraveUpgradePrice(int entity, int currentTier, int targetTier, int* ownerShareOut);
 float gv_CalcSeanceBonus(char* p);
+#if !defined(REBREW_GOLD)
 int gv_FindEntityGraveSlot(int entity, unsigned char** out_building, void** out_slot);
+#endif
 void gv_FreeFieldAllocs(int* slot);
-int gv_GetEntryIndexByKind(int owner, void* item);
-int gv_IsSameField(void* a0, void* a1);
+int gm_GetEntitySlotIndex(int owner, void* item);
+int gv_MatchEntityGraveyardSlot(void* a0, void* a1);
 int gv_RentGravePlot(char* req);
 void gv_UpdateGraveyardPlots(char* entity);
 void he_AbortActionIfFlag2(char* e);
@@ -1496,7 +1496,7 @@ extern char gm_EntitySlotTableEnd[];
 extern int gm_GameSessionRunning;
 extern int gm_GameTimeMinute;
 extern int gm_HeadIconAllocCursor;
-unsigned int gm_IsBuildingTypeAllowed(int buildingType, int playerIndex);
+unsigned int gm_CanBuildBuildingType(int buildingType, int playerIndex);
 extern int gm_ItemSupplierCount;
 extern int gm_LastDomizilActionTick;
 extern unsigned short gm_LastGameTimeHour;

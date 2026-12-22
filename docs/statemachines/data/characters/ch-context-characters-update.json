@@ -5,11 +5,11 @@
   "parent": "characters-overview",
   "subsystem": "characters",
   "kind": "sequence",
-  "summary": "ch_UpdateContextCharacters (GOLD; cut_UpdateCombatEffects in GOLDTL and GOLDDETL) runs once per frame over the 32 entries of ch_ContextCharacters. Every 350 game ticks it steps a per character counter, then for each character it updates the visibility of a special gear effect and turns the character toward its current target, and it ends with the floating damage popups. Read from the native body because the C body is a STUB.",
+  "summary": "cut_UpdateCombatEffects (GOLD; cut_UpdateCombatEffects in GOLDTL and GOLDDETL) runs once per frame over the 32 entries of ch_ContextCharacters. Every 350 game ticks it steps a per character counter, then for each character it updates the visibility of a special gear effect and turns the character toward its current target, and it ends with the floating damage popups. Read from the native body because the C body is a STUB.",
   "sources": [
     {
       "file": "src/Develop/DieGildeAddOn/game/ch_UpdateContextCharacters.c",
-      "function": "ch_UpdateContextCharacters",
+      "function": "cut_UpdateCombatEffects",
       "module": "GOLD",
       "va": "0x004cf000",
       "basis": "native"
@@ -83,7 +83,7 @@
   "events": [
     {
       "id": "update",
-      "label": "ch_UpdateContextCharacters()",
+      "label": "cut_UpdateCombatEffects()",
       "doc": "The per frame update of the characters that take part in the current fight or scene context."
     },
     {
@@ -201,7 +201,7 @@
       ],
       "calls": [
         "d3_SetObjectEulerRotation",
-        "d2_UpdateFloatingDamagePopups"
+        "d2_UpdateFloatingStatTexts"
       ],
       "src": "0x004cf343",
       "doc": "The last character turns toward its target and the pass goes on to the damage numbers."
@@ -211,7 +211,7 @@
       "to": "popups",
       "event": "next",
       "calls": [
-        "d2_UpdateFloatingDamagePopups"
+        "d2_UpdateFloatingStatTexts"
       ],
       "src": "0x004cf260",
       "doc": "The last character needs no turn and the pass goes on to the damage numbers."
@@ -220,12 +220,12 @@
       "from": "popups",
       "to": "idle",
       "event": "next",
-      "doc": "d2_UpdateFloatingDamagePopups (0x004cee20) is reached by a tail call.",
+      "doc": "d2_UpdateFloatingStatTexts (0x004cee20) is reached by a tail call.",
       "src": "0x004cf000"
     }
   ],
   "notes": [
-    "The feature is not GOLD only. GOLDTL cut_UpdateCombatEffects (0x004d0070, 877 bytes) has the same instruction sequence and callees, with gm_CalcEntityFlatDistance in place of gm_GetCharacterDistFromTarget and a tail call to d2_UpdateFloatingStatTexts. GOLDDETL has it at 0x004bd360 (877 bytes, not compared). The cutscenes slice documents that body as cut-combat-poison-countdown and cut-combat-cloak-visibility.",
+    "The feature is not GOLD only. GOLDTL cut_UpdateCombatEffects (0x004d0070, 877 bytes) has the same instruction sequence and callees, with gm_CalcEntityFlatDistance in place of gm_CalcEntityFlatDistance and a tail call to d2_UpdateFloatingStatTexts. GOLDDETL has it at 0x004bd360 (877 bytes, not compared). The cutscenes slice documents that body as cut-combat-poison-countdown and cut-combat-cloak-visibility.",
     "Native evidence: Europa1400Gold.exe 0x004cf000, 877 bytes, decompiler output plus the call list of the disassembly. Its GOLDTL and GOLDDETL counterpart is cut_UpdateCombatEffects at another address.",
     "The table spans 0x007603a0 to 0x00760420 in GOLD, 32 pointers."
   ]

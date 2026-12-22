@@ -23,7 +23,7 @@ int cm_RequestAhmCommand(void* m);
 /* Inferred name; native Gold recipe-slot fraction request. */
 /* ADDRESS: GOLD 0x004ecc30 */
 /* ADDRESS: GOLDDE 0x004ecc30 */
-int ahm_RequestRecipeSlotFraction(void* obj, int id, float fraction)
+int ahm_RequestSetMatchingSlotValue(void* obj, int id, float fraction)
 {
 	Msg18F m;
 

@@ -2,7 +2,9 @@
 
 void d3_FreeQuadtreeNode(int* n);
 char d3_CollectActiveMeshObjects(void* p, int* n);
+#if !defined(REBREW_GOLD)
 void d3_VisitSceneObjects(int scene, int node, int mask, char (*fn)(void*, int*), int* arg);
+#endif
 #include "Develop/Units/d3/d3_gold_scene_visit.h"
 void d3_SplitQuadtreeNode(unsigned int* node, unsigned int splitLimit, unsigned int depth, unsigned int maxDepth);
 

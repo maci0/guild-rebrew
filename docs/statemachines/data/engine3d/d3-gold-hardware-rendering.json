@@ -78,7 +78,7 @@
         "hw = 1"
       ],
       "calls": [
-        "d3_VisitSceneNodes(d3_CleanupObjectAuxSlots)",
+        "d3_TraverseSceneObjects(d3_CleanupObjectAuxSlots)",
         "d3_ResetFloorTileCache",
         "d3_ResetSkyDomeVertices",
         "d3_InvalidateSceneRenderCache",
@@ -94,7 +94,7 @@
       "event": "set",
       "guard": "device && enabled",
       "calls": [
-        "d3_VisitSceneNodes(d3_CleanupObjectAuxSlots)",
+        "d3_TraverseSceneObjects(d3_CleanupObjectAuxSlots)",
         "d3_ResetFloorTileCache",
         "d3_ResetSkyDomeVertices"
       ],

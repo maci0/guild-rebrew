@@ -4,7 +4,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 #include <stdlib.h>
-int gm_AllocClientSpieler(int, int, int, unsigned short, int, int, int, int);
 
 /* ADDRESS: GOLDTL 0x004c7790 */
 /* ADDRESS: GOLDDETL 0x004b4f70 */
@@ -35,7 +34,7 @@ int cm_ExAllocSpieler(CM_ALLOC_SPIELER_CMD* packet, char* reply)
 			return 1;
 		}
 	}
-	r = (unsigned short) gm_AllocClientSpieler(
+	r = (unsigned short) ((int (*)(int, int, int, unsigned short, int, int, int, int)) gm_AllocClientSpieler)(
 		packet->player_type,
 		packet->mother_id,
 		packet->father_id,

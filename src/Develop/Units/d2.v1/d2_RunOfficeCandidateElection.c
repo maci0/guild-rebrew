@@ -33,14 +33,14 @@ void d2_CenterForm(int handle, int flag);
 int d2_SetForm(int handle, int mode);
 int io_AppendText(char* format_selector, ...);
 int d2_GetWindowListItem(int handle, int item, int index);
-int d2_AddWindowSlider(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int win_id);
+int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int win_id);
 int d2_UpdateProgressBar(int h, int total, int reset);
 int main_RunFrameLoop(int (*callback)(void), int flags);
-void d2_FreeWindowSlot(int handle);
+void d2_DestroyForm(int handle);
 int d2_RunCouncilVoteDialog(void);
 /* ADDRESS: GOLD 0x004dab50 */
 /* ADDRESS: GOLDDE 0x004dab50 */
-int d2_RunOfficeCandidateElection(int key, unsigned short* out, int* ids, int* param_4)
+int cut_ShowSessionDialog(int key, unsigned short* out, int* ids, int* param_4)
 {
 	LOCALS l;
 	int i;
@@ -94,7 +94,7 @@ int d2_RunOfficeCandidateElection(int key, unsigned short* out, int* ids, int* p
 		l.items[i] = -1;
 	}
 
-	slider = d2_AddWindowSlider(
+	slider = d2_AddWindowValueGauge(
 		(*(short*) (d2_CurrentWindow + 8) - 300) / 2 - 8,
 		8,
 		300,
@@ -123,6 +123,6 @@ int d2_RunOfficeCandidateElection(int key, unsigned short* out, int* ids, int* p
 		}
 		result = main_RunFrameLoop(d2_RunCouncilVoteDialog, cut_EventLoopFlags);
 	}
-	d2_FreeWindowSlot(handle);
+	d2_DestroyForm(handle);
 	return (int) param_4;
 }

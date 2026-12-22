@@ -3,7 +3,7 @@ void d3_SetObjectAnimationActive(char*, char*, int);
 
 /* ADDRESS: GOLD 0x00404c20 */
 /* ADDRESS: GOLDDE 0x00404c20 */
-void ch_SetObjectAnimationPaused(char* obj, int paused)
+void ch_SetAnimationPaused(char* obj, int paused)
 {
 	char* stream;
 

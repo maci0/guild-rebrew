@@ -46,7 +46,7 @@ void ReversePathLinks(PathGrid*, unsigned short);
 /* Inferred Gold name; full native twin is GoldTL 4214c0. */
 /* ADDRESS: GOLD 0x004250a0 */
 /* ADDRESS: GOLDDE 0x004250a0 */
-unsigned short SearchGridPathBidirectionally(PathGrid* grid, int x, int y, int goal_x, int goal_y, int kind)
+unsigned short RunBidirectionalPathSearch(PathGrid* grid, int x, int y, int goal_x, int goal_y, int kind)
 {
 	int fail;
 	int shift;

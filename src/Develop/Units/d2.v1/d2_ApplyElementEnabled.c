@@ -7,7 +7,7 @@
 
 /* ADDRESS: GOLD 0x00475a90 */
 /* ADDRESS: GOLDDE 0x00475aa0 */
-void d2_ApplyElementEnabled(int id, int flag)
+void d2_SetSlotVisibility(int id, int flag)
 {
 	GuiEnt* e;
 	GOLD_GUI_WINDOW* w;
@@ -23,15 +23,15 @@ void d2_ApplyElementEnabled(int id, int flag)
 	}
 	w = &d2_Windows[e->bild_offset];
 	for (i = 0; i < w->count; i++) {
-		d2_ApplyElementEnabled(w->list[i], flag);
+		d2_SetSlotVisibility(w->list[i], flag);
 	}
 	if (*(int*) ((char*) w + 0x3b8) != -1) {
-		d2_ApplyElementEnabled(*(int*) ((char*) w + 0x3b8), flag);
+		d2_SetSlotVisibility(*(int*) ((char*) w + 0x3b8), flag);
 	}
 	if (*(int*) ((char*) w + 0x3bc) != -1) {
-		d2_ApplyElementEnabled(*(int*) ((char*) w + 0x3bc), flag);
+		d2_SetSlotVisibility(*(int*) ((char*) w + 0x3bc), flag);
 	}
 	if (*(int*) ((char*) w + 0x3c0) != -1) {
-		d2_ApplyElementEnabled(*(int*) ((char*) w + 0x3c0), flag);
+		d2_SetSlotVisibility(*(int*) ((char*) w + 0x3c0), flag);
 	}
 }

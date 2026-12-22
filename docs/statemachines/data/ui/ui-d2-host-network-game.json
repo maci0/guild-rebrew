@@ -8,7 +8,7 @@
   "summary": "GOLD main menu path for hosting a network game. The player first picks the number of players, then the city and character. If both dialogs are confirmed the local session record is filled and published, otherwise the menu backdrop is restored.",
   "sources": [
     {
-      "function": "d2_HostNetworkGame",
+      "function": "d2_StartLocalSessionSetup",
       "file": "src/Develop/Units/d2.v1/d2_HostNetworkGame.c",
       "module": "GOLD",
       "va": "0x00532960",
@@ -45,7 +45,7 @@
   "events": [
     {
       "id": "host",
-      "label": "d2_HostNetworkGame()",
+      "label": "d2_StartLocalSessionSetup()",
       "doc": "The player picked the host entry in the GOLD network menu."
     },
     {

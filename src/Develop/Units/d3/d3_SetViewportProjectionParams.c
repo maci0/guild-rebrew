@@ -27,17 +27,7 @@ void d3_UpdateViewFrustum(void);
 void d3_InvalidateSceneRenderCache(int);
 /* ADDRESS: GOLD 0x0043b950 */
 /* ADDRESS: GOLDDE 0x0043b950 */
-void d3_SetViewportProjectionParams(
-	float w,
-	float h,
-	float x,
-	float y,
-	float znear,
-	float zfar,
-	float dist,
-	int sw,
-	int sh
-)
+void d3_SetViewport(float w, float h, float x, float y, float znear, float zfar, float dist, int sw, int sh)
 {
 	int left;
 	int top;

@@ -108,7 +108,7 @@ int cm_RunDummyBeruf(void);
 int cm_RunDummyUnversehrtheit(void);
 extern int cm_SaveRequestSlot;
 int cm_SendAllocClientSpieler(int a, int b, short c, char d, int e, char f, char g, char* s1, char* s2);
-int cm_SendAllocCutscene(void* source);
+int cm_EnqueueStagedPacket(void* source);
 void cm_SendBlockCharacter(int entityId, int delta, int vacateOffices);
 void cm_SendCancelCharacterActions(int characterId);
 int cm_SendChainRecordLookup(

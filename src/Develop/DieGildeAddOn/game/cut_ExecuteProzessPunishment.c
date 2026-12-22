@@ -21,7 +21,6 @@ void cm_SendCopyEntityData(char*);
 void cm_BeginPacketFieldDelta(void*, int);
 void cm_AppendPacketFieldDelta(int, int, int, void*);
 void cm_RequestChangeAttribute(void);
-void cm_EnqueueStagedPacket(void*);
 int srv_GetEntityOfficeSlot(unsigned char*, void*, void*);
 int amt_SendOfficeCommand(unsigned char, int, int, int, int);
 

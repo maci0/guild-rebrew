@@ -3,7 +3,6 @@
 #include "Develop/Units/d3/d3_object.h"
 
 void d3_SelectSceneContext(int, int);
-int d3_FindSceneObject(int rootObj, int flags, char* matchPtr, int matchName);
 #include "Develop/Units/d3/d3_gold_scene_lookup.h"
 
 /* ADDRESS: GOLDDETL 0x0052ce60 */
@@ -18,7 +17,7 @@ void d3_FreeEventGfxSlot(int* s)
 		save = d3_CurrentContextIndex;
 		s[2] = 0;
 		d3_SelectSceneContext(0, 1);
-		if (h != 0 && (int) d3_FindSceneObject(0, 0x1c0, h, 0) != 0) {
+		if (h != 0 && (int) d3_FindSceneObject(0, 0x1c0, (char*) h, 0) != 0) {
 			he_ArrangeEntityMarkers(h);
 		}
 		d3_DestroyObject((D3_OBJECT*) ((char*) s[3]));

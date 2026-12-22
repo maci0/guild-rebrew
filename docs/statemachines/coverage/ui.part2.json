@@ -412,7 +412,7 @@
   {
     "file": "src/Develop/Units/d2.v1/d2_ReadSurfacePixel.c",
     "verdict": "lookup",
-    "reason": "Switch on the surface bit depth. Native GOLDTL 0x00476a50 checked: 24 bpp copies three bytes, 32 bpp copies them reversed (b[2], b[1], b[0]), 15, 16 and other depths write the low byte of y to all three outputs. GOLD decodes 16 bpp with d3_UnpackSurfaceRgb. No state."
+    "reason": "Switch on the surface bit depth. Native GOLDTL 0x00476a50 checked: 24 bpp copies three bytes, 32 bpp copies them reversed (b[2], b[1], b[0]), 15, 16 and other depths write the low byte of y to all three outputs. GOLD decodes 16 bpp with gfx_UnpackPixelRgb. No state."
   },
   {
     "file": "src/Develop/Units/d2.v1/d2_LayoutScrolledItemDialog.c",

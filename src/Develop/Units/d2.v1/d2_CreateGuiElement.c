@@ -5,7 +5,7 @@
 #include "Develop/Units/d2.v1/shp_shape_header.h"
 /* clang-format on */
 void d2_ResolveResourceData(int, void**, int*);
-int d2_AllocAnimSlot(int, int, void*, int);
+int d2_AllocAnimationSlot(int, int, void*, int);
 char* d2_GetResourceBankEntry(void*, unsigned short);
 extern int d2_ResourceCount;
 /* ADDRESS: GOLD 0x0046cb10 */
@@ -56,7 +56,7 @@ int d2_CreateGuiElement(int x, int y, int type)
 		s->f16 = *(short*) (resource + 0x2e);
 		return id;
 	case 4:
-		handle = d2_AllocAnimSlot(x, y, d2_Controls[id].data, 0);
+		handle = d2_AllocAnimationSlot(x, y, d2_Controls[id].data, 0);
 		d2_Controls[id].bild_offset = handle;
 		resource = d2_Controls[id].data;
 		d2_Controls[id].w = *(short*) (resource + 0x2c);

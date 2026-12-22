@@ -21,11 +21,11 @@ void d3_ChangeObjectTransparency(char*, char*, OBJECT_COLOR);
 char* gm_FindEntitySlot(char*);
 char* gm_LookupEntityRecordIn32SlotTable(int);
 void d3_SetObjectEulerRotation(char*, int, float, int);
-void d2_UpdateFloatingDamagePopups(void);
+void d2_UpdateFloatingStatTexts(void);
 
 /* ADDRESS: GOLDDE 0x004cf000 */
 /* ADDRESS: GOLD 0x004cf000 */
-void ch_UpdateContextCharacters(void)
+void cut_UpdateCombatEffects(void)
 {
 	OBJECT_COLOR color;
 	float rot;
@@ -106,7 +106,7 @@ void ch_UpdateContextCharacters(void)
 					if (g[8] == 0) {
 						continue;
 					}
-					v = gm_GetCharacterDistFromTarget(e, *(char**) (*(char**) (g + 0x184) + 0x34));
+					v = gm_CalcEntityFlatDistance(e, *(char**) (*(char**) (g + 0x184) + 0x34));
 					if (v < flt_100_0) {
 						found = 1;
 						if (v < best) {
@@ -162,5 +162,5 @@ void ch_UpdateContextCharacters(void)
 			}
 		}
 	}
-	d2_UpdateFloatingDamagePopups();
+	d2_UpdateFloatingStatTexts();
 }

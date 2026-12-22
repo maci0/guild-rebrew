@@ -6,15 +6,9 @@
 extern int d3_GfxDetails;
 
 #ifdef REBREW_GOLD
-char d3_VisitSceneObjectsUntilStopped(
-	char* scene,
-	char* node,
-	unsigned int flags,
-	char (*callback)(char*, void*),
-	void* context
-);
+char d3_VisitSceneObjects(char* scene, char* node, unsigned int flags, char (*callback)(char*, void*), void* context);
 #define lc_Collect lc_CollectVegetationObjects
-#define lc_WalkScene d3_VisitSceneObjectsUntilStopped
+#define lc_WalkScene d3_VisitSceneObjects
 #else
 char d3_VisitSceneObjects(char* scene, char* node, unsigned int flags, char (*callback)(char*, void*), void* context);
 #define lc_Collect lc_CollectVegetationObjects

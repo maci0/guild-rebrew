@@ -11,7 +11,7 @@ void gm_AddTime(int, int, int, int);
 
 /* ADDRESS: GOLD 0x00557d80 */
 /* ADDRESS: GOLDDE 0x00557b30 */
-void he_ScheduleActionFromStartTime(char* e)
+void he_StartLagerErweitern(char* e)
 {
 	*(struct blk14*) (e + 0x52) = *(struct blk14*) (e + 0x44);
 	gm_AddTime(e + 0x52, 2, 0, 0);

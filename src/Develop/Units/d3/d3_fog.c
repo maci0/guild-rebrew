@@ -52,7 +52,7 @@ extern unsigned char g_fe798d;
 
 /* ADDRESS: GOLD 0x0043a6f0 */
 /* ADDRESS: GOLDDE 0x0043a6f0 */
-void d3_SetFogParameters(float fog_start, float fog_end, int fog_color)
+void d3_SetFog(float fog_start, float fog_end, int fog_color)
 {
 	char on;
 
@@ -86,7 +86,7 @@ void d3_SetFogParameters(float fog_start, float fog_end, int fog_color)
 	d3_FogEnabled = on;
 	d3_FogColor = fog_color;
 }
-#endif
+#else
 
 /* ADDRESS: GOLDTL 0x00438920 */
 /* ADDRESS: GOLDDETL 0x00431b70 */
@@ -125,3 +125,4 @@ void d3_SetFog(float fog_start, float fog_end, int fog_color)
 	d3_FogEnabled = on;
 	d3_FogColor = fog_color;
 }
+#endif

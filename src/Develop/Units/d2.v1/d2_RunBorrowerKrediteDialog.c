@@ -10,7 +10,6 @@ int io_AppendText(char*, ...);
 void d2_SetOverlayAnimation(int a, int b);
 int main_RunFrameLoop(void* handler_fn, int flags);
 void d2_CloseWindow(int w);
-int d2_DestroyElement(int id);
 int d2_AddElementToWindow(int a, int b, int c, int d);
 int d2_CreateChildWindow(int a, int b, int c, int d, int e, int f);
 void d2_DestroyForm(int a);

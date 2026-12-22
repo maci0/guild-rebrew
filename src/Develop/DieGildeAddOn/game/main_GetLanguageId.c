@@ -3,7 +3,7 @@
 /* clang-format on */
 /* ADDRESS: GOLD 0x005190d0 */
 /* ADDRESS: GOLDDE 0x005190a0 */
-int main_GetLanguageId(void)
+int main_GetLanguage(void)
 {
 	return main_LanguageId;
 }

@@ -37,17 +37,17 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | Not running |  | initial | The dialog function has not been called. Nothing of it is on screen. |  |
 | Menu loop |  | normal | Frame mask main_LoopFlags. d2_UpdateRadioGroup runs every frame. |  |
-| Closed |  | final | d2_ClearRadioGroup and d2_FreeWindowSlot. |  |
+| Closed |  | final | d2_ClearRadioGroup and d2_DestroyForm. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter |  | Menu loop | The mission menu appears with the free game entry preselected. | `result = 0`<br>`close_requested = 0` | `d2_LoadForm` `d2_CenterTopLevelWindows` `d2_SetForm` `io_AppendText` `d2_GetWindowListItem` `d2_CreateRadioGroup` `d2_SelectRadioGroup` `d2_AddToRadioGroup` | `d2_RunChooseMissionDialogGold.c:42` |
+| 0 | Not running | enter |  | Menu loop | The mission menu appears with the free game entry preselected. | `result = 0`<br>`close_requested = 0` | `d2_LoadForm` `d2_CenterDialogWindows` `d2_SetForm` `io_AppendText` `d2_GetWindowListItem` `d2_CreateRadioGroup` `d2_SelectRadioGroup` `d2_AddToRadioGroup` | `d2_RunChooseMissionDialogGold.c:42` |
 | 1 | Menu loop | cancel |  | Menu loop | The player backs out of the mission menu. The caller receives 0xff, which means no choice. | `result = 0xff`<br>`close_requested = 1` |  | `d2_RunChooseMissionDialogGold.c:72` |
 | 2 | Menu loop | pick-free-game |  | Menu loop | The player picks the free game without a mission. Mission index -1 stands for no mission. | `selected_mission = -1`<br>`result = 0`<br>`close_requested = 1` |  | `d2_RunChooseMissionDialogGold.c:77` |
 | 3 | Menu loop | pick-mission | `mission_slot < 5 \|\| multiplayer` | Menu loop | The player picks a mission. The mission briefing (d2_ChooseMission) runs; if the player backs out of it the menu stays open, otherwise it closes with the briefing result. | `selected_mission = mission_slot`<br>`result = choose_result`<br>`close_requested = choose_result != 0xff` | `d2_SelectRadioGroup` `d2_ChooseMission` | `d2_RunChooseMissionDialogGold.c:82` |
-| 4 | Menu loop | frame | `close_requested` | Closed | The menu closes and its radio group and window are released. |  | `d2_ClearRadioGroup` `d2_FreeWindowSlot` | `d2_RunChooseMissionDialogGold.c:111` |
+| 4 | Menu loop | frame | `close_requested` | Closed | The menu closes and its radio group and window are released. |  | `d2_ClearRadioGroup` `d2_DestroyForm` | `d2_RunChooseMissionDialogGold.c:111` |
 | 5 | Menu loop | frame |  | Menu loop | A frame without a decision. The highlighted entry follows mouse and keyboard. |  | `d2_UpdateRadioGroup` | `d2_RunChooseMissionDialogGold.c:109` |
 
 ## Events

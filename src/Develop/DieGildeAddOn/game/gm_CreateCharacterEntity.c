@@ -52,7 +52,7 @@ extern int gm_DynastySequenceCounter;
 /* Inferred name; native Gold character entity allocation and inheritance. */
 /* ADDRESS: GOLD 0x00507690 */
 /* ADDRESS: GOLDDE 0x00507690 */
-short gm_CreateCharacterEntity(
+unsigned short gm_AllocClientSpieler(
 	int type,
 	int mother_id,
 	int father_id,

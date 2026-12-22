@@ -9,18 +9,12 @@ extern float d3_UnitAxisVectors[3];
 
 void d3_TransformDirection(char* node, float* input, float* output);
 char d3_CollectFloorLightCallback(char* node, void* context);
-char d3_VisitSceneObjectsUntilStopped(
-	char* scene,
-	char* node,
-	unsigned int flags,
-	char (*callback)(char*, void*),
-	void* context
-);
+char d3_VisitSceneObjects(char* scene, char* node, unsigned int flags, char (*callback)(char*, void*), void* context);
 
 /* Inferred: Gold rebuilds the light mask and three levels of triangle flags. */
 /* ADDRESS: GOLD 0x00441860 */
 /* ADDRESS: GOLDDE 0x00441860 */
-void d3_RebuildFloorLightMask(D3_FLOOR_GOLD* self)
+void d3_UpdateFloorLighting(D3_FLOOR_GOLD* self)
 {
 	char* context[2];
 	char* light;
@@ -88,7 +82,7 @@ void d3_RebuildFloorLightMask(D3_FLOOR_GOLD* self)
 	}
 	context[1] = 0;
 	context[0] = (char*) self;
-	d3_VisitSceneObjectsUntilStopped(*(char**) &d3_ActiveScene, 0, 0xe, d3_CollectFloorLightCallback, context);
+	d3_VisitSceneObjects(*(char**) &d3_ActiveScene, 0, 0xe, d3_CollectFloorLightCallback, context);
 	light = context[1];
 	if (light != 0) {
 		strength = *(float*) (light + 0x94) * 0.5f;

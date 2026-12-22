@@ -2,7 +2,7 @@
 
 /* Inferred name: builds a file or directory path up to a stop ancestor. */
 /* ADDRESS: GOLDDE 0x0042fa10 */
-char* vfs_BuildFilePath(unsigned int* file, char* rootDirectory, char* stopDirectory, char* outputPath)
+char* vfs_FormatFilePath(unsigned int* file, char* rootDirectory, char* stopDirectory, char* outputPath)
 {
 	char buf[0x100];
 	char* currentDirectory;

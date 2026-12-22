@@ -11,19 +11,19 @@ void io_AppendText(int);
 int main_RunFrameLoop(void*, int);
 
 /* ADDRESS: GOLDDE 0x004b58b0 */
-void d2_ShowMissionDeclineDialog(int flags)
+void d2_RunSpecialMissionDialog(int flags)
 {
 	int h;
 
 	h = d2_LoadForm(0, 0, str_special_mission);
-	d2_CenterTopLevelWindows(h);
+	d2_CenterDialogWindows(h);
 	d2_SetForm(h, 1);
 	io_AppendText(0x1b99);
 	io_AppendText((int) str_N);
 	d2_SetForm(h, 2);
 	io_AppendText(0x7d);
 	flags |= 0x80;
-	while (main_RunFrameLoop(d2_ShowMissionDeclineDialog, flags) != 0) {
+	while (main_RunFrameLoop(d2_RunSpecialMissionDialog, flags) != 0) {
 		/* NOLINTNEXTLINE(bugprone-branch-clone): identical branches reproduce the native code */
 		if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;
@@ -32,5 +32,5 @@ void d2_ShowMissionDeclineDialog(int flags)
 			d2_DialogCloseRequested = 1;
 		}
 	}
-	d2_FreeWindowSlot(h);
+	d2_DestroyForm(h);
 }

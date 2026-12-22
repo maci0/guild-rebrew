@@ -25,7 +25,7 @@ int he_fn_Handlung(void);
 int d2_LoadForm(int, int, char*);
 void d2_SetForm(int, int);
 int io_AppendText(int, ...);
-void d2_OpenPlayerBar(int, int);
+void d2_InitPlayerBar(int, int);
 void d2_ResetBuildingUiSlots(void);
 int d2_AddElementToWindow(short, short, int, int);
 void d2_SetControlText(int, int);
@@ -59,7 +59,7 @@ typedef struct {
 
 /* ADDRESS: GOLD 0x00585030 */
 /* ADDRESS: GOLDDE 0x00584d70 */
-void d2_OpenTradeSearch(unsigned char* gebaeude)
+void d2_RunRohstoffsuchenDialog(unsigned char* gebaeude)
 {
 	RAW_MAT_SEARCH_REQ req;
 	int ids[3] = {0x225, 0x226, 0x227};
@@ -121,7 +121,7 @@ void d2_OpenTradeSearch(unsigned char* gebaeude)
 		h = he_fn_Handlung();
 	}
 	menu = d2_LoadForm(0, 0, "HANDEL\\HANDEL_SUCHEN");
-	d2_CenterTopLevelWindows(menu);
+	d2_CenterDialogWindows(menu);
 	d2_SetForm(menu, 0);
 	d2_DrawWindowFrame(d2_CurrentWindowId, 0x70f, 0x741);
 	d2_SetForm(menu, 3);
@@ -131,9 +131,9 @@ void d2_OpenTradeSearch(unsigned char* gebaeude)
 	else {
 		io_AppendText(0x4128);
 	}
-	d2_OpenPlayerBar((int) gebaeude, 0);
+	d2_InitPlayerBar((int) gebaeude, 0);
 	d2_ResetBuildingUiSlots();
-	d2_CenterTopLevelWindows(menu);
+	d2_CenterDialogWindows(menu);
 	d2_SetForm(menu, 2);
 	i = d2_Windows[d2_CurrentWindowId].width / 2 - 0xa8;
 	for (count = 0; count < n; count++) {
@@ -145,12 +145,12 @@ void d2_OpenTradeSearch(unsigned char* gebaeude)
 		((D2_CONTROL_GOLD*) d2_Controls)[h].font = 0x54;
 		d2_SetControlText(h, *(int*) (((int) txt_TextEntries + 0x26a0) + ids[count] * 8));
 		handles[count] = h;
-		d2_SetElementEnabledVisibility(h, 1);
+		d2_SetElementEnabled(h, 1);
 	}
 	d2_SetOverlayAnimation(0, 0);
 	d2_SyncWareProduktionSlotGrid((int) gebaeude, storage);
 	d2_RefreshWorkshopInventoryGrids(menu, 1, 0, (int) gebaeude);
-	while (main_RunFrameLoop((int) d2_OpenTradeSearch, 0x677c7)) {
+	while (main_RunFrameLoop((int) d2_RunRohstoffsuchenDialog, 0x677c7)) {
 		d2_SyncWareProduktionSlotGrid((int) gebaeude, storage);
 		d2_RefreshWorkshopInventoryGrids(menu, 1, 0, (int) gebaeude);
 		memset(counts, 0, sizeof(counts));
@@ -174,7 +174,7 @@ void d2_OpenTradeSearch(unsigned char* gebaeude)
 		}
 		d2_SetForm(menu, 2);
 		for (i = 0; i < n; i++) {
-			d2_SetElementEnabledVisibility(handles[i], 1);
+			d2_SetElementEnabled(handles[i], 1);
 			if (ents->category == 0x1f) {
 				if (counts[i] == 1) {
 					io_FormatTextBuffer(text, 0x421f, 0x22d, ids[i] * 2 + 0x9a8);
@@ -258,6 +258,6 @@ void d2_OpenTradeSearch(unsigned char* gebaeude)
 	}
 	sv_ClearObjectSelection();
 	d2_RestoreHudAfterDialog();
-	d2_FreeWindowSlot(menu);
+	d2_DestroyForm(menu);
 	d3_EndCameraAndUiMode();
 }

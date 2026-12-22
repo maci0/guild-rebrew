@@ -83,7 +83,7 @@ int d2_ShowChooseProfessionDialog2(void* actor, void* request)
 
 	wealth_amount = (gm_CalcPersonWealth(actor_view->id) * 0.015f);
 	form_index = d2_LoadForm(0, 0, PROFESSION_FORM);
-	d2_CenterTopLevelWindows(form_index);
+	d2_CenterDialogWindows(form_index);
 	d2_SetForm(form_index, 0);
 	column_width = (PROFESSION_WIDTH - 0x40) / 5;
 	row_height = (PROFESSION_HEIGHT - 0x84) / 3;
@@ -129,7 +129,7 @@ int d2_ShowChooseProfessionDialog2(void* actor, void* request)
 			}
 		}
 	}
-	d2_FreeWindowSlot(form_index);
+	d2_DestroyForm(form_index);
 	return clicked;
 }
 #else

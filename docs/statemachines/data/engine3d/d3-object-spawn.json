@@ -15,7 +15,7 @@
       "basis": "source"
     },
     {
-      "function": "d3_SpawnModelObject",
+      "function": "d3_CreateSceneModelObject",
       "file": "src/Develop/Units/d3/d3_SpawnModelObject.c",
       "module": "GOLD",
       "va": "0x00446e10",
@@ -95,7 +95,7 @@
       "id": "plain",
       "label": "Kind as requested",
       "value": "0..4",
-      "doc": "No extension block. Kind 3 is a camera (d3_SetActiveCamera is applied to nodes of kind 3) and GOLD d3_SpawnModelObject requests kind 4 for models.",
+      "doc": "No extension block. Kind 3 is a camera (d3_SetActiveCamera is applied to nodes of kind 3) and GOLD d3_CreateSceneModelObject requests kind 4 for models.",
       "machine": "d3-spawn-model-object"
     },
     {

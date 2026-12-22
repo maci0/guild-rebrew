@@ -17,7 +17,7 @@ typedef struct D3_LIGHT_QUERY {
 	char** list;
 } D3_LIGHT_QUERY;
 
-void d3_TransformPointToView(char* object, char* camera, float* position, float* out);
+void d3_TransformPointToRef(char* object, char* camera, float* position, float* out);
 void d3_TransformDirectionToView(char* o, char* ref, D3_LIGHT_VEC3* v, D3_LIGHT_VEC3* out);
 
 /* ADDRESS: GOLD 0x00453100 */
@@ -32,7 +32,7 @@ char d3_CollectAffectingLights(char* o, D3_LIGHT_QUERY* q)
 
 	if (q->list == 0) {
 		*(*(char**) (o + 0x1e8) + 0x1a8) = 0;
-		d3_TransformPointToView(o, d3_ActiveCamera, (float*) (o + 0x4c), (float*) (o + 0x1d8));
+		d3_TransformPointToRef(o, d3_ActiveCamera, (float*) (o + 0x4c), (float*) (o + 0x1d8));
 		if (*(int*) (o + 0x218) == 7) {
 			if (*(float*) (o + 0x94) != dbl_0_0 && (*(unsigned char*) (o + 0x211) & 0x10) == 0) {
 				d3_TransformDirectionToView(

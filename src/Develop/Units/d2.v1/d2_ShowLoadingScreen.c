@@ -54,10 +54,17 @@ void d2_ResetDisplaySurface(void);
 #define d2_ClearScreen d2_ResetDisplaySurface
 void d2_DrawSpritesWithSurfaceRestore(int);
 #define d2_SetBackdropResource d2_DrawSpritesWithSurfaceRestore
-int d2_AddWindowSlider(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int windowId);
-#define d2_AddWindowValueGauge d2_AddWindowSlider
-void d2_UpdateUiAndPresent(void);
-#define d2_RenderAndPresentFrame d2_UpdateUiAndPresent
+int d2_AddWindowValueGauge(
+	int x,
+	int y,
+	int barLength,
+	int value,
+	int maxValue,
+	int resourceId,
+	int flags,
+	int windowId
+);
+void d2_RenderAndPresentFrame(void);
 void d2_NoOp(int, int, int, char*); /* GOLD 0x00541cb0 */
 #define d2_LoadingScreenTimerCallback d2_NoOp
 extern int d2_GoldDirtyMaxX;

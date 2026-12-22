@@ -7,16 +7,10 @@ int sprintf(char*, const char*, ...);
 #ifdef REBREW_GOLD
 void d3_SelectSceneContext(int, int);
 void d3_TransformPoint(char*, float*, float*);
-char d3_VisitSceneObjectsUntilStopped(
-	char* scene,
-	char* node,
-	unsigned int flags,
-	char (*callback)(char*, void*),
-	void* context
-);
+char d3_VisitSceneObjects(char* scene, char* node, unsigned int flags, char (*callback)(char*, void*), void* context);
 #define lc_RenderState d3_SelectSceneContext
 #define lc_ScenePoint d3_TransformPoint
-#define lc_WalkScene d3_VisitSceneObjectsUntilStopped
+#define lc_WalkScene d3_VisitSceneObjects
 #define lc_SavedRender d3_CurrentContextIndex
 #else
 void d3_SelectSceneContext(int, int);

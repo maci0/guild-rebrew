@@ -725,14 +725,9 @@ cut_PlayDeathCutscene.c.obj : error LNK2001: unresolved external symbol _g_6b5c6
 cut_PlayDeathCutscene.c.obj : error LNK2001: unresolved external symbol _str_Sky_Schoen_02
 cut_PlayDeathCutscene.c.obj : error LNK2001: unresolved external symbol _str_Tod_ed3
 d2_UpdateProgressOverlay.c.obj : error LNK2001: unresolved external symbol _d2_SuppressOverlay
-cut_PlayHinrichtung.c.obj : error LNK2001: unresolved external symbol _d3_DestroyRainIfAllowed
-cut_PlayHinrichtung.c.obj : error LNK2001: unresolved external symbol _cut_WaitForBlackOverlay
-cut_PlayHinrichtung.c.obj : error LNK2001: unresolved external symbol _gm_LookupPortraitSpec
-cut_PlayHinrichtung.c.obj : error LNK2001: unresolved external symbol _d3_CreateRainIfAllowed
 cut_PlayHinrichtung.c.obj : error LNK2001: unresolved external symbol _g_6238b0
 cut_PlayHinrichtung.c.obj : error LNK2001: unresolved external symbol _g_6239e0
 cut_PlayHinrichtung.c.obj : error LNK2001: unresolved external symbol _g_623ac8
-cut_PlayHinrichtung.c.obj : error LNK2001: unresolved external symbol _d3_BlendLightSet
 d2_ShowCombatEndCutscene.c.obj : error LNK2001: unresolved external symbol _cut_CombatAttackerEntity
 d2_quick_slots_gelage.c.obj : error LNK2001: unresolved external symbol _d2_CurrentWindowId
 d2_duell_prompts.c.obj : error LNK2001: unresolved external symbol _d2_CurrentWindow
@@ -1499,7 +1494,6 @@ he_RunTitleGrantEvent.c.obj : error LNK2001: unresolved external symbol _str_VER
 he_RunTitleGrantEvent.c.obj : error LNK2001: unresolved external symbol _str_FanfarePositivHeldenhaftKurz
 he_RunTitleGrantEvent.c.obj : error LNK2001: unresolved external symbol _str_SPECIAL_TITEL_ANDERE
 he_RunTitleGrantEvent.c.obj : error LNK2001: unresolved external symbol _str_SPECIAL_TITEL
-he_RunUeberfall.c.obj : error LNK2001: unresolved external symbol _cm_SendAllocCutscene
 he_RunUeberfall.c.obj : error LNK2001: unresolved external symbol _g_6f2448
 he_RunUeberfall.c.obj : error LNK2001: unresolved external symbol _g_5ecedc
 he_RunUeberfall.c.obj : error LNK2001: unresolved external symbol _g_633444

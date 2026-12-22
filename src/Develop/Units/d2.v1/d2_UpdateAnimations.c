@@ -5,7 +5,7 @@ extern volatile int tb_AnimationTicks;
 extern int d2_AnimLastTick;
 
 #if defined(REBREW_GOLD)
-void d2_FreeAnimationSlot(int index);
+void d2_ClearAnimationSlot(int index);
 #else
 void d2_ClearAnimationSlot(int index);
 typedef struct {
@@ -75,7 +75,7 @@ void d2_UpdateAnimations(void)
 			if (obj[0x42] == 3) {
 				p[0] = 0;
 				*(unsigned short*) (p + 2) = (unsigned char) frames[0];
-				d2_FreeAnimationSlot(index);
+				d2_ClearAnimationSlot(index);
 			}
 			flag = 0;
 		}
@@ -93,7 +93,7 @@ void d2_UpdateAnimations(void)
 			if (obj[0x42] == 3) {
 				p[0] = 0;
 				*(unsigned short*) (p + 2) = (unsigned char) frames[0];
-				d2_FreeAnimationSlot(index);
+				d2_ClearAnimationSlot(index);
 			}
 			flag = 0;
 		}

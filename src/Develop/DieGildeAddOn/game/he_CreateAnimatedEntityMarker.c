@@ -37,9 +37,9 @@ typedef struct {
 extern float g_5ebba4[4];
 void d3_TransformPoint(char* obj, float* in, float* out);
 void d3_GetObjectVerticalBounds(char* obj, float* lo, float* hi);
-char* d3_SpawnModelObject(int parent, float* pos, float* dir, char* name);
+char* d3_CreateSceneModelObject(int parent, float* pos, float* dir, char* name);
 void d3_ChangeObjectTransparency(char* obj, char* context, MarkerColor color);
-void d3_SetObjectColor(char* obj, unsigned char r, unsigned char g, unsigned char b);
+void d3_SetObjectColorRgb(char* obj, unsigned char r, unsigned char g, unsigned char b);
 int d3_CreateObjectAnimation(char* obj, AnimationFlags flags, int count, AnimationFrame* frames);
 void he_ArrangeEntityMarkers(char* entity);
 #else
@@ -104,7 +104,7 @@ char* he_CreateAnimatedEntityMarker(char* effectState, char* name, char* entity)
 	d3_TransformPoint(entity, (float*) (entity + 0x4c), pos);
 	d3_GetObjectVerticalBounds(entity, &lo, &hi);
 	pos[1] = hi;
-	obj = d3_SpawnModelObject(0, pos, g_5ebba4, name);
+	obj = d3_CreateSceneModelObject(0, pos, g_5ebba4, name);
 	*(char**) (effectState + 0xc) = obj;
 	*(char**) (effectState + 8) = entity;
 	if (obj != 0) {
@@ -117,7 +117,7 @@ char* he_CreateAnimatedEntityMarker(char* effectState, char* name, char* entity)
 		color.f0 = 1;
 		color.r = 0x80;
 		d3_ChangeObjectTransparency(obj, *(char**) (obj + 0x1cc), color);
-		d3_SetObjectColor(obj, 0xc0, 0xa0, 0x80);
+		d3_SetObjectColorRgb(obj, 0xc0, 0xa0, 0x80);
 		memset(&flags, 0, sizeof(flags));
 		flags.f2 = 0;
 		flags.f4 = 0;

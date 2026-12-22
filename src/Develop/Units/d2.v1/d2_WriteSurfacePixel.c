@@ -26,8 +26,11 @@ typedef struct Surf {
 } Surf;
 /* SIZE 0x3c */
 
-int d3_PackSurfaceRgb(unsigned char r, unsigned char g, unsigned char b);
+#if defined(REBREW_GOLD)
+int d2_PackColorForPixelFormat(unsigned char r, unsigned char g, unsigned char b);
+#else
 short d2_PackColorForPixelFormat(unsigned char r, unsigned char g, unsigned char b);
+#endif
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x004799d0 */
@@ -41,7 +44,7 @@ int d2_WriteSurfacePixel(int x, int y, unsigned char r, unsigned char g, unsigne
 		return 0;
 	}
 	n = s->bpp >> 3;
-	c = d3_PackSurfaceRgb(r, g, b);
+	c = d2_PackColorForPixelFormat(r, g, b);
 	switch (s->bpp) {
 	case 8:
 		s->bits[s->pitch * y + x] = (r + g + b) / 3;

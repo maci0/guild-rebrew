@@ -78,7 +78,7 @@ stateDiagram-v2
 | `d2_CreateWindow` | native disassembly | NEAR_MATCHING | GOLDTL `0x0046e940` | [`d2_CreateWindow.c`](../../../../src/Develop/Units/d2.v1/d2_CreateWindow.c) |
 | `d2_CloseWindow` | C source | RELOC | GOLDTL `0x0046f280` | [`d2_CloseWindow.c`](../../../../src/Develop/Units/d2.v1/d2_CloseWindow.c) |
 | `d2_CloseAllWindows` | C source | RELOC | GOLDTL `0x0046f490` | [`d2_CloseAllWindows.c`](../../../../src/Develop/Units/d2.v1/d2_CloseAllWindows.c) |
-| `d2_DestroyGuiElement` | C source | RELOC | GOLD `0x0046e700` | [`d2_DestroyGuiElement.c`](../../../../src/Develop/Units/d2.v1/d2_DestroyGuiElement.c) |
+| `d2_DestroyElement` | C source | RELOC | GOLD `0x0046e700` | [`d2_DestroyGuiElement.c`](../../../../src/Develop/Units/d2.v1/d2_DestroyGuiElement.c) |
 
 ## Sub-machines
 
@@ -88,7 +88,7 @@ stateDiagram-v2
 
 - d2_CreateWindow is NEAR_MATCHING in GOLDTL and GOLDDETL. The call order (three d2_CreateSurface calls, d2_ClearSurface, d2_AllocateElement, m_alloc, three d2_AddElementToWindow calls, m_alloc) and the flag tests and field writes were checked in the GOLDTL listing (0x0046e940 to 0x0046ecf5) and match the C body: record fields +4 to +0x24, +0x270, +0x274, +0x288, +0x254 to +0x25c, +0x3a4 = 0.65f, surfaces +0x30, +0x34, +0x38, the kind 0x40 control (+8 = index + 0x400, +0x88 = index, clip, mode 2, data = record), +0x278 to +0x290 (+0x290 is the used flag the free slot scan tests), -1 in +0x398, +0x3b8, +0x3bc, +0x3c0, child storage +0x28 and text storage +0x3c.
 - Flags seen in the body: 1 translucent (alpha 0.65, plus overlay surface with 0x1000), 4 border resource, 8 icon at the top left, 0x10 text storage, 0x20 two scroll icons at the right edge, 0x200 scrolling content, 0x1000 own background surface, 0x10000 effect surface.
-- Small owners that only close their window and reset the stored id to -1: d2_CloseInventoryPanel (d2_CloseWindow), d2_CloseExpelWorkersWindow (GOLD, through d2_FreeWindowSlot) and d2_CloseAllEntityStatusPopups (32 ids, d2_CloseWindow).
+- Small owners that only close their window and reset the stored id to -1: d2_CloseInventoryPanel (d2_CloseWindow), d2_CloseExpelWorkersWindow (GOLD, through d2_DestroyForm) and d2_CloseAllEntityStatusPopups (32 ids, d2_CloseWindow).
 - d2_CreateWindow returns the window table index, not the control id: eax is the slot index saved at 0x0046e98b and returned at 0x0046ece6, also stored in d2_CurrentWindowId (0x772514). The window's control id is kept in record +0x27c. d2_CloseWindow takes the same index, so callers need no conversion.
 - GOLD uses 0x3c4 byte records (d2_CloseWindow GOLD 0x00472cd0), the add-on editions 0x3cc bytes.
-- Record +0x280 (GOLD +0x270) is a redraw countdown: d2_CreateWindow sets it to 1 (GOLDTL 0x0046ec0b; GOLD d2_CreateGuiWindow 0x0047264e) and d2_DrawWindow lowers it by one while it is nonzero (GOLDTL 0x0046e712, GOLD 0x0047219a). A scan of every GOLDTL function for displacement 0x280 and for the absolute address 0x10161c0 (table base 0x1015f40 + 0x280) found no other reader or writer, so in GOLDTL the value is written and counted down but never used.
+- Record +0x280 (GOLD +0x270) is a redraw countdown: d2_CreateWindow sets it to 1 (GOLDTL 0x0046ec0b; GOLD d2_CreateWindow 0x0047264e) and d2_DrawWindow lowers it by one while it is nonzero (GOLDTL 0x0046e712, GOLD 0x0047219a). A scan of every GOLDTL function for displacement 0x280 and for the absolute address 0x10161c0 (table base 0x1015f40 + 0x280) found no other reader or writer, so in GOLDTL the value is written and counted down but never used.

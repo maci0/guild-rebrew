@@ -183,7 +183,7 @@
   ],
   "notes": [
     "RELOC in GOLD (0x00532850), GOLDDETL (0x00520b80) and GOLDTL.",
-    "GOLD uses accept code 0, centers with d2_CenterTopLevelWindows and frees the form with d2_FreeWindowSlot.",
+    "GOLD uses accept code 0, centers with d2_CenterDialogWindows and frees the form with d2_DestroyForm.",
     "The frame mask is 0x24087. The cancel test comes before the accept test, and a right click sets the close request before either."
   ]
 }

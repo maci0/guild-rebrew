@@ -1,8 +1,8 @@
 char* d3_SpawnObject(int type, char* name);
 void d3_AttachSceneNode(char* parent, char* child);
-int d3_FindModelByName(char* name);
+int d3_FindCachedModel(char* name);
 void d3_LoadModel(char* name, char* path);
-void d3_AssignObjectMesh(char* object, int texture_set_destination, char* asset_name);
+void d3_AttachCachedModelParts(char* object, int texture_set_destination, char* asset_name);
 void d3_LoadTextureSurface(char* tex, int flags);
 void d3_SetNodePosition(char* obj, float* pos);
 void d3_SetObjectRotation(char* obj, float* rot);
@@ -11,7 +11,7 @@ void d3_DisposeObject(char* obj);
 
 /* ADDRESS: GOLD 0x00446e10 */
 /* ADDRESS: GOLDDE 0x00446e10 */
-char* d3_SpawnModelObject(char* parent, float* pos, float* rot, char* name)
+char* d3_CreateSceneModelObject(char* parent, float* pos, float* rot, char* name)
 {
 	char* obj;
 	char* model;
@@ -28,10 +28,10 @@ char* d3_SpawnModelObject(char* parent, float* pos, float* rot, char* name)
 	if (parent != 0) {
 		d3_AttachSceneNode(parent, obj);
 	}
-	if (d3_FindModelByName(name) == 0) {
+	if (d3_FindCachedModel(name) == 0) {
 		d3_LoadModel(name, name);
 	}
-	d3_AssignObjectMesh(obj, 0, name);
+	d3_AttachCachedModelParts(obj, 0, name);
 	model = *(char**) (obj + 0x1ec);
 	if (model == 0 || *(int*) (model + 0x104) == 0) {
 		d3_DisposeObject(obj);

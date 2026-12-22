@@ -26,7 +26,6 @@ int io_FormatTextBuffer();
 int d2_ShowCenteredText();
 int d2_AddWindowValueGauge();
 float gm_CalcEntityFavor(unsigned int, unsigned int, unsigned int);
-int d2_SetElementEnabled();
 int gm_MatchesTargetFilter(unsigned short, unsigned short, unsigned char*, int);
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"

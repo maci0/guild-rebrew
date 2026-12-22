@@ -5,7 +5,7 @@
 
 #if defined(REBREW_GOLD)
 extern char* txt_TextEntries[];
-void d2_OpenPlayerBar(char*, int);
+void d2_InitPlayerBar(char*, int);
 #else
 extern int g_14abd70;
 void d2_InitPlayerBar(char*, int);
@@ -22,7 +22,7 @@ void d2_OpenUeberfallDialog(char* a)
 {
 	if (d2_CheckOwnerBlocked(a) == 0) {
 #if defined(REBREW_GOLD)
-		d2_OpenPlayerBar(a, 0);
+		d2_InitPlayerBar(a, 0);
 		d2_RunCityScrollMapDialog(4, 0, (int) txt_TextEntries[6804], (void*) d2_ConfirmUeberfall, 0);
 #else
 		d2_InitPlayerBar(a, 0);

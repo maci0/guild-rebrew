@@ -140,7 +140,7 @@
     "file": "src/Develop/Units/d3/d3_CloseBookPagerDialog.c",
     "verdict": "part-of",
     "machine": "ui-d2-book-lifecycle",
-    "reason": "Direct3D 8 edition counterpart (GoldTL 0x00534f30, GOLDDETL 0x0051d820) of the GOLD d2_CloseBook modelled in ui-d2-book-lifecycle: finishes a pending page swap, destroys the page forms and buttons, frees the book record and plays the closing sound. The book dialog machines of the ui slice call it on their close transition."
+    "reason": "Direct3D 8 edition counterpart (GoldTL 0x00534f30, GOLDDETL 0x0051d820) of the GOLD d3_CloseBookPagerDialog modelled in ui-d2-book-lifecycle: finishes a pending page swap, destroys the page forms and buttons, frees the book record and plays the closing sound. The book dialog machines of the ui slice call it on their close transition."
   },
   {
     "file": "src/Develop/Units/d3/d3_CollectObjectScreenCorners.c",
@@ -328,7 +328,7 @@
   {
     "file": "src/Develop/Units/d3/d3_QuantizeImagePixels.c",
     "verdict": "stateless",
-    "reason": "Colour quantization pixel loop, same algorithm as d3_MapImageToOctreePalette; the dithering direction toggle is local. Native GOLDTL 0x0041c470 checked: no global writes."
+    "reason": "Colour quantization pixel loop, same algorithm as d3_QuantizeImagePixels; the dithering direction toggle is local. Native GOLDTL 0x0041c470 checked: no global writes."
   },
   {
     "file": "src/Develop/Units/d3/d3_RasterizeHeightRows.c",

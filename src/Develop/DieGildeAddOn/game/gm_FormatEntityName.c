@@ -8,7 +8,7 @@ extern char* txt_TextEntries[];
 #include <stdio.h>
 #include <string.h>
 extern char str_empty[];
-char* txt_GetPackedStringEntry(char*, int, int);
+char* io_SelectDelimitedString(char*, int, int);
 
 /* Native cases3-9 compare the zero-extended byte to -33 (514807/51491c); preserve that failed sharp-s test. */
 #define ENDS_APOSTROPHE(x)                                                                                             \
@@ -17,7 +17,7 @@ char* txt_GetPackedStringEntry(char*, int, int);
 
 /* ADDRESS: GOLD 0x00514400 */
 /* ADDRESS: GOLDDE 0x005143d0 */
-int gm_FormatEntityName(int entityId, unsigned char gramCase, unsigned char formatMode, char* outBuf)
+int gm_FormatEntityTitleAndName(int entityId, unsigned char gramCase, unsigned char formatMode, char* outBuf)
 {
 	unsigned char b1[0x100];
 	unsigned char b3[0x100];
@@ -70,7 +70,7 @@ int gm_FormatEntityName(int entityId, unsigned char gramCase, unsigned char form
 				sprintf(
 					outBuf,
 					"%s %s",
-					txt_GetPackedStringEntry(
+					io_SelectDelimitedString(
 						txt_TextEntries[(p[9] != 0 ? 0x11e : 0x114) + ((ENTITY_SLOT*) p)->is_active.u8],
 						1,
 						4
@@ -82,7 +82,7 @@ int gm_FormatEntityName(int entityId, unsigned char gramCase, unsigned char form
 				sprintf(
 					outBuf,
 					"%s %s %s",
-					txt_GetPackedStringEntry(
+					io_SelectDelimitedString(
 						txt_TextEntries[(p[9] != 0 ? 0x11e : 0x114) + ((ENTITY_SLOT*) p)->is_active.u8],
 						1,
 						4
@@ -102,7 +102,7 @@ int gm_FormatEntityName(int entityId, unsigned char gramCase, unsigned char form
 				sprintf(
 					outBuf,
 					"%s %s %s",
-					txt_GetPackedStringEntry(
+					io_SelectDelimitedString(
 						txt_TextEntries[(p[9] != 0 ? 0x27b : 0x253) + ((ENTITY_SLOT*) p)->f_166.u8],
 						1,
 						4
@@ -115,7 +115,7 @@ int gm_FormatEntityName(int entityId, unsigned char gramCase, unsigned char form
 				sprintf(
 					outBuf,
 					"%s %s",
-					txt_GetPackedStringEntry(
+					io_SelectDelimitedString(
 						txt_TextEntries[(p[9] != 0 ? 0x27b : 0x253) + ((ENTITY_SLOT*) p)->f_166.u8],
 						1,
 						4
@@ -143,13 +143,13 @@ int gm_FormatEntityName(int entityId, unsigned char gramCase, unsigned char form
 		if (((ENTITY_SLOT*) p)->occupation_code.u8) {
 			i = ((ENTITY_SLOT*) p)->occupation_code.u8;
 			i += p[9] != 0 ? 0x18f : 0x130;
-			sprintf(outBuf, "%s %s", txt_GetPackedStringEntry(txt_TextEntries[i], 1, 4), p + 0x30);
+			sprintf(outBuf, "%s %s", io_SelectDelimitedString(txt_TextEntries[i], 1, 4), p + 0x30);
 		}
 		else if (((ENTITY_SLOT*) p)->role_id.u8) {
 			sprintf(
 				outBuf,
 				"%s %s",
-				txt_GetPackedStringEntry(
+				io_SelectDelimitedString(
 					txt_TextEntries[(p[9] != 0 ? 0x230 : 0x20d) + ((ENTITY_SLOT*) p)->role_id.u8],
 					1,
 					4
@@ -173,7 +173,7 @@ int gm_FormatEntityName(int entityId, unsigned char gramCase, unsigned char form
 		sprintf(
 			outBuf,
 			"%s",
-			txt_GetPackedStringEntry(txt_TextEntries[(p[9] != 0 ? 0x27b : 0x253) + ((ENTITY_SLOT*) p)->f_166.u8], 1, 4)
+			io_SelectDelimitedString(txt_TextEntries[(p[9] != 0 ? 0x27b : 0x253) + ((ENTITY_SLOT*) p)->f_166.u8], 1, 4)
 		);
 		break;
 	case 6:
@@ -232,7 +232,7 @@ int gm_FormatEntityName(int entityId, unsigned char gramCase, unsigned char form
 		if (((ENTITY_SLOT*) p)->is_active.u8) {
 			strcpy(
 				(char*) b3,
-				txt_GetPackedStringEntry(
+				io_SelectDelimitedString(
 					txt_TextEntries[(p[9] != 0 ? 0x11e : 0x114) + ((ENTITY_SLOT*) p)->is_active.u8],
 					gramCase,
 					4
@@ -242,7 +242,7 @@ int gm_FormatEntityName(int entityId, unsigned char gramCase, unsigned char form
 		if (((ENTITY_SLOT*) p)->f_166.u8) {
 			strcpy(
 				(char*) b2,
-				txt_GetPackedStringEntry(
+				io_SelectDelimitedString(
 					txt_TextEntries[(p[9] != 0 ? 0x27b : 0x253) + ((ENTITY_SLOT*) p)->f_166.u8],
 					gramCase,
 					4
@@ -291,7 +291,7 @@ int gm_FormatEntityName(int entityId, unsigned char gramCase, unsigned char form
 		if (((ENTITY_SLOT*) p)->is_active.u8) {
 			strcpy(
 				(char*) b3,
-				txt_GetPackedStringEntry(
+				io_SelectDelimitedString(
 					txt_TextEntries[(p[9] != 0 ? 0x11e : 0x114) + ((ENTITY_SLOT*) p)->is_active.u8],
 					gramCase,
 					4
@@ -299,7 +299,7 @@ int gm_FormatEntityName(int entityId, unsigned char gramCase, unsigned char form
 			);
 		}
 		if (i != 0) {
-			strcpy((char*) b2, txt_GetPackedStringEntry(txt_TextEntries[(p[9] != 0 ? 0x27b : 0x253) + i], gramCase, 4));
+			strcpy((char*) b2, io_SelectDelimitedString(txt_TextEntries[(p[9] != 0 ? 0x27b : 0x253) + i], gramCase, 4));
 		}
 		if (gramCase == 2) {
 			if (ENDS_APOSTROPHE((char*) p + 0x30)) {

@@ -59,8 +59,6 @@ int io_AppendText(char*, ...);
 int d2_AddElementToWindow(int, int, int, int);
 int gm_GetBuildingTypeCategory(int);
 unsigned int gm_CanBuildBuildingType(int, int);
-#ifndef REBREW_GOLD
-#endif
 int gm_CalcBuildingCost(unsigned char*, int);
 void d2_FormatCurrencyString(int value, unsigned char mode, char* dst);
 int d2_SetElementFont(int, int);
@@ -80,8 +78,8 @@ int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 
 #if defined(REBREW_GOLD)
-void d2_AddSpinControl(int, int, int, int, int, int*, int*, int*);
-unsigned int gm_IsBuildingTypeAllowed(int, int);
+void d2_CreateWindowScrollbar(int, int, int, int, int, int*, int*, int*);
+unsigned int gm_CanBuildBuildingType(int, int);
 int d2_AssignElementFont(int, int);
 #define ADDR_6AA298 "BAUEN\\GEB_BAUEN"
 #define ADDR_10162E8 ((int) d2_Windows + 0x398)
@@ -92,12 +90,12 @@ int d2_AssignElementFont(int, int);
 #define BUILD_MENU_NAMES ((int) txt_TextEntries + 0x1238)
 #define BUILD_MENU_NAMES_END 0x143c738
 #define D2_WIN_STRIDE 0x3c4
-#define D2_CENTER_DLG d2_CenterTopLevelWindows
-#define D2_GET_FORM_WIN d2_GetWindowChildByIndex
-#define D2_CREATE_SCROLLBAR d2_AddSpinControl
-#define GM_CAN_BUILD gm_IsBuildingTypeAllowed
+#define D2_CENTER_DLG d2_CenterDialogWindows
+#define D2_GET_FORM_WIN d2_GetFormWindow
+#define D2_CREATE_SCROLLBAR d2_CreateWindowScrollbar
+#define GM_CAN_BUILD gm_CanBuildBuildingType
 #define D2_SET_ELEM_FONT d2_AssignElementFont
-#define D2_DESTROY_FORM d2_FreeWindowSlot
+#define D2_DESTROY_FORM d2_DestroyForm
 #define D2_CTL_V038(id) (((D2_CONTROL_GOLD*) d2_Controls)[(id)].value_028)
 #define D2_CTL_V03C(id) (((D2_CONTROL_GOLD*) d2_Controls)[(id)].value_02c)
 #define D2_CTL_DISABLED(id) (((D2_CONTROL_GOLD*) d2_Controls)[(id)].hidden)

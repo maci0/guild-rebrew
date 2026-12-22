@@ -53,18 +53,18 @@ void msx_InitAIL(void);
 int sb_Init(int, int, int, int, int);
 void d3snd_InitSoundSources(int);
 void d3sndw_Init(int);
-int sb_LoadSampleBankFromFile(char*, int);
+int sb_LoadSampleBank(char*, int);
 void msx_InitDrivers(int, int, int);
 void d3_ResetSceneContextIndices(void);
 void ch_InitActionQueue(void);
 void d3_InitSnowMipMaps(void);
 void ai_InitGoodsAndContext(void);
 void ahm_ReloadAlchemyPrototypes(int);
-void d2_FreeWindowSlot(int);
+void d2_DestroyForm(int);
 unsigned char* d2_CreateOverlaySprite(int, int, int, int, char*, int, int);
 void evt_InitScriptEngine(void);
 int evt_GetLoadAndRunGfxScriptFunc(void);
-void main_DrainWindowMessages(void);
+void main_PumpWindowMessages(void);
 
 /* ADDRESS: GOLD 0x005321c0 */
 /* ADDRESS: GOLDDE 0x00532160 */
@@ -127,7 +127,7 @@ int main_OpenEngine(void)
 		d3sndw_Init(0x30);
 		sprintf(path, "%ssfx\\", str_project_game);
 		sb_SetSampleBasePath(path);
-		d3snd_SystemSampleBank = sb_LoadSampleBankFromFile("system.sbf", 0);
+		d3snd_SystemSampleBank = sb_LoadSampleBank("system.sbf", 0);
 		sprintf(ini, "%s\\include_sfx.ini", main_IniDirPath);
 		main_PreloadSound(ini);
 	}
@@ -149,7 +149,7 @@ int main_OpenEngine(void)
 	ahm_ReloadProtoFlag = 0;
 	gm_LoadHistoricalTable();
 	cut_InitCombatActionWeights();
-	d2_FreeWindowSlot(screen);
+	d2_DestroyForm(screen);
 	fade = d2_CreateOverlaySprite(0, 0, d2_ViewportWidth, d2_ScreenHeight, "BLACK", 0x5a, 1);
 	while ((*fade & 4) == 0) {
 		main_RunFrameLoop(0, 0x24087);
@@ -205,7 +205,7 @@ int main_OpenEngine(void)
 	d3e_EventHandlerResolver = (int) evt_GetLoadAndRunGfxScriptFunc;
 	d3_AnimCacheBudget = 0x400000;
 	gm_ApplyGameSettings();
-	main_DrainWindowMessages();
+	main_PumpWindowMessages();
 	return 1;
 }
 

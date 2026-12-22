@@ -45,14 +45,14 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | any state | update | `!has_gear` | No gear effect | The character does not wear the special gear and is drawn as usual. |  |  | `0x004cf0d4` |
 | 1 | any state | update | `controlled` | Half transparent for the controlling player | The viewing player controls the wearer, so it stays visible as a half transparent figure. | `alpha = 128` | `gm_GetEntityControlMask` `d3_SetSubtreeVisible` `d3_ChangeObjectTransparency` | `0x004cf12a` |
-| 2 | any state | update | `nearest < 100` | Revealed by a close opponent | An opponent came close enough to notice the wearer, so it fades into view. | `alpha = 255 - nearest * 255 / 100` | `gm_EntitiesDifferByOwnerPtr` `gm_GetCharacterDistFromTarget` `d3_SetSubtreeVisible` `d3_ChangeObjectTransparency` | `0x004cf247` |
+| 2 | any state | update | `nearest < 100` | Revealed by a close opponent | An opponent came close enough to notice the wearer, so it fades into view. | `alpha = 255 - nearest * 255 / 100` | `gm_EntitiesDifferByOwnerPtr` `gm_CalcEntityFlatDistance` `d3_SetSubtreeVisible` `d3_ChangeObjectTransparency` | `0x004cf247` |
 | 3 | any state | update |  | Invisible | No opponent is close, so the wearer is invisible to players who do not control it. |  | `d3_SetSubtreeVisible` | `0x004cf1e1` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `update` | ch_UpdateContextCharacters() pass | The per frame context character update recomputes how the gear wearer is drawn. |
+| `update` | cut_UpdateCombatEffects() pass | The per frame context character update recomputes how the gear wearer is drawn. |
 
 ## Variables
 
@@ -67,11 +67,11 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ch_UpdateContextCharacters` | native disassembly | RELOC | GOLD `0x004cf000` | [`ch_UpdateContextCharacters.c`](../../../../src/Develop/DieGildeAddOn/game/ch_UpdateContextCharacters.c) |
+| `cut_UpdateCombatEffects` | native disassembly | RELOC | GOLD `0x004cf000` | [`ch_UpdateContextCharacters.c`](../../../../src/Develop/DieGildeAddOn/game/ch_UpdateContextCharacters.c) |
 | `cut_UpdateCombatEffects` | C source | RELOC | GOLDTL `0x004d0070` | [`cut_UpdateCombatEffects.c`](../../../../src/Develop/DieGildeAddOn/game/cut_UpdateCombatEffects.c) |
 
 ## Notes
 
-- The feature is not GOLD only. GOLDTL cut_UpdateCombatEffects (0x004d0070, 877 bytes) has the same instruction sequence and callees, with gm_CalcEntityFlatDistance in place of gm_GetCharacterDistFromTarget and a tail call to d2_UpdateFloatingStatTexts. GOLDDETL has it at 0x004bd360 (877 bytes, not compared). The cutscenes slice documents that body as cut-combat-cloak-visibility.
+- The feature is not GOLD only. GOLDTL cut_UpdateCombatEffects (0x004d0070, 877 bytes) has the same instruction sequence and callees, with gm_CalcEntityFlatDistance in place of gm_CalcEntityFlatDistance and a tail call to d2_UpdateFloatingStatTexts. GOLDDETL has it at 0x004bd360 (877 bytes, not compared). The cutscenes slice documents that body as cut-combat-cloak-visibility.
 - In the two visible states mask 2 of the node byte +0x212 is cleared before the transparency call and set again after it (0x004cf141, 0x004cf22b, 0x004cf258).
 - The meaning of gear kind 0x172 is not named in the code.

@@ -29,9 +29,9 @@ extern void* g_fba940;
 #include "Develop/Units/m_alloc/m_alloc.h"
 void d3_SelectSceneContext(int, int);
 void d3_DisposeObject(char*);
-void d3_DestroyEffect(char*);
+void d3_FreeMeshObject(char*);
 void d3_DestroyFloor(char*);
-void d3_DestroySky(char*);
+void d3_FreeSkyDome(char*);
 void d3_DestroyAllEffects(void);
 void d3_DestroyActiveSky(void);
 void d3_ShutdownFloorTiles(void);
@@ -67,7 +67,7 @@ void d3_Shutdown(void)
 			}
 			g_6338c4 = 0;
 			while ((temp = g_fb98f4) != g_fb9280) {
-				d3_DestroyEffect(temp);
+				d3_FreeMeshObject(temp);
 			}
 			temp = g_633738;
 			if (temp != 0) {
@@ -76,7 +76,7 @@ void d3_Shutdown(void)
 			}
 			temp = g_633dd4;
 			if (temp != 0) {
-				d3_DestroySky(temp);
+				d3_FreeSkyDome(temp);
 				g_633dd4 = 0;
 			}
 			temp = *(char**) (g_5fb5b0 + 0x3c8);
@@ -101,7 +101,7 @@ void d3_Shutdown(void)
 	}
 	temp = g_633dd4;
 	if (temp != 0) {
-		d3_DestroySky(temp);
+		d3_FreeSkyDome(temp);
 		g_633dd4 = 0;
 	}
 	d3_DestroyAllEffects();

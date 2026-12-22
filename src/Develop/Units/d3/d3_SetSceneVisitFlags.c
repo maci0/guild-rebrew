@@ -6,11 +6,11 @@ extern int d3_CurrentFloor;
 
 int sprintf(char* buf, const char* fmt, ...);
 void d3_ReleaseFloorGeometryBuffers(int p);
-void d3_VisitSceneNodes(int scene, int a, int b, int cb);
+void d3_TraverseSceneObjects(int scene, int a, int b, int cb);
 void d3_FreeObjectInflatedBanks(char* object);
 /* ADDRESS: GOLD 0x0043db30 */
 /* ADDRESS: GOLDDE 0x0043db30 */
-char d3_SetSceneVisitFlags(int flags)
+char d3_DeinitUniverse(int flags)
 {
 	char buf[256];
 
@@ -27,7 +27,7 @@ char d3_SetSceneVisitFlags(int flags)
 		d3_ReleaseFloorGeometryBuffers(d3_CurrentFloor);
 	}
 	if ((flags & 1) != 0) {
-		d3_VisitSceneNodes(d3_ActiveScene, 0, 0x1ff, (int) d3_FreeObjectInflatedBanks);
+		d3_TraverseSceneObjects(d3_ActiveScene, 0, 0x1ff, (int) d3_FreeObjectInflatedBanks);
 	}
 	d3_UniverseStateFlags = flags;
 	return 1;

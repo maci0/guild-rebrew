@@ -9,7 +9,7 @@
   "stateVar": "d2_PlayerBarFormId",
   "sources": [
     {
-      "function": "d2_OpenPlayerBar",
+      "function": "d2_InitPlayerBar",
       "file": "src/Develop/Units/d2.v1/d2_OpenPlayerBar.c",
       "module": "GOLD",
       "va": "0x00525260",
@@ -50,7 +50,7 @@
   "events": [
     {
       "id": "open",
-      "label": "d2_OpenPlayerBar(filter)",
+      "label": "d2_InitPlayerBar(filter)",
       "doc": "A dialog that needs workers asks for the player bar."
     }
   ],

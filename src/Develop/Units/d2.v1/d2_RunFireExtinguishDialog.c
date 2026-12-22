@@ -41,7 +41,7 @@ void d2_RunFireExtinguishDialog(BUILDING_RECORD* e)
 
 	id = e->entity_id.s32;
 	win = d2_LoadForm(0, 0, "Panel\\Gebaeude_Brand_loeschen");
-	d2_CenterTopLevelWindows(win);
+	d2_CenterDialogWindows(win);
 	d2_SetForm(win, 1);
 	io_AppendText((char*) (0x17e4), e);
 	d2_SetForm(win, 2);
@@ -107,7 +107,7 @@ void d2_RunFireExtinguishDialog(BUILDING_RECORD* e)
 			break;
 		}
 	} while (1);
-	d2_FreeWindowSlot(win);
+	d2_DestroyForm(win);
 }
 #else
 #include "Develop/DieGildeAddOn/game/building_record.h"

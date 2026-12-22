@@ -273,7 +273,7 @@
     "file": "src/Develop/DieGildeAddOn/game/ch_CollectSceneContextCharacters.c",
     "verdict": "part-of",
     "machine": "ch-context-characters-update",
-    "reason": "Gold variant that refills ch_ContextCharacters with the small-table characters whose model belongs to the active scene, the list ch_UpdateContextCharacters walks."
+    "reason": "Gold variant that refills ch_ContextCharacters with the small-table characters whose model belongs to the active scene, the list cut_UpdateCombatEffects walks."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/ch_ConvertGridPointToCharacterGrid.c",
@@ -1110,6 +1110,6 @@
     "file": "src/Develop/DieGildeAddOn/game/ecmd_CharacterSitting.c",
     "verdict": "part-of",
     "machine": "ch-character-flags",
-    "reason": "Gold script command, same body as ecmd_CharacterSitsDown: reports sitting flag 0x10 of the character flag word."
+    "reason": "Gold script command, same body as CharacterSitsDown: reports sitting flag 0x10 of the character flag word."
   }
 ]

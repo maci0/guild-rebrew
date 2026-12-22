@@ -23,7 +23,9 @@ extern char s_6ab214[];
 extern char s_6aa34c[];
 extern char s_6a9924[];
 
+#if !defined(REBREW_GOLD)
 int d3_FindSceneObject(int rootObj, int flags, int matchPtr, char* matchName);
+#endif
 #include "Develop/Units/d3/d3_gold_scene_lookup.h"
 void d3_SetSubtreeVisible(int, int);
 int main_RunFrameLoop(void*, int);

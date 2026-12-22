@@ -1,10 +1,10 @@
-/* gm_SumContainerGold -- sum [n+0xe] over iteration. */
+/* gm_SumQueryEntryValues -- sum [n+0xe] over iteration. */
 
 int gm_QueryEntities(int, int, int, int);
 void* gm_NextEntityQueryMatch(void);
 
 /* ADDRESS: GOLDDE 0x00509e30 */
-int gm_SumContainerGold(int containerId)
+int gm_SumQueryEntryValues(int containerId)
 {
 	int total;
 	char* entry;

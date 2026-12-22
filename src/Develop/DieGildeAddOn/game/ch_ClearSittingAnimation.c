@@ -3,7 +3,7 @@ void d3_RemoveObjectAnimation(int, int);
 
 /* ADDRESS: GOLD 0x004059c0 */
 /* ADDRESS: GOLDDE 0x004059c0 */
-void ch_ClearSittingAnimation(int s)
+void ch_ClearSitting(int s)
 {
 	int a;
 

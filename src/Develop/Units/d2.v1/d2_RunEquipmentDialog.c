@@ -47,7 +47,6 @@ void d2_ClearSelectedControl(void);
 int ch_UpdateHeldObjectAttachment(int);
 int d2_UpdateTrainingRows(int, int);
 int d2_SetLabelText(int, char*);
-int d2_DestroyForm(int);
 int main_RunFrameLoop(int, int);
 char* _itoa(int, char*, int);
 #include "Develop/Units/d2.v1/d2_gui.h"

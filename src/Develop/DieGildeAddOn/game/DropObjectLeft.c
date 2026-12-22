@@ -3,8 +3,7 @@
 extern char* evt_WaitingScriptTask;
 extern char* evt_CurrentScript;
 #if defined(REBREW_GOLD)
-char* d3_FindSceneObjectGold(char* rootObj, int flags, char* ptr, char* name);
-#define d3_FindSceneObject d3_FindSceneObjectGold
+char* d3_FindSceneObject(char* rootObj, int flags, char* ptr, char* name);
 #else
 int d3_FindSceneObject(int rootObj, int flags, char* matchPtr, int matchName);
 #endif

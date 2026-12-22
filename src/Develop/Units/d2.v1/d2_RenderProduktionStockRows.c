@@ -67,7 +67,7 @@ extern int gm_GameTimeHour;
 #define D2_CTL_OVERLAY_SPRITE_OFFSET_X(i) (*&((D2_CONTROL_GOLD*) d2_Controls)[(i)].overlay_sprite_offset_x)
 #define D2_CTL_OVERLAY_SPRITE_OFFSET_Y(i) (*&((D2_CONTROL_GOLD*) d2_Controls)[(i)].overlay_sprite_offset_y)
 #define D2_CTL_V1F4(i) (*&((D2_CONTROL_GOLD*) d2_Controls)[(i)].value_1e4.real)
-#define D2_DESTROY_ELEM d2_DestroyGuiElement
+#define D2_DESTROY_ELEM d2_DestroyElement
 #define ADDR_6AA164 "$C %i %ii %s zu$A %1S"
 #define ADDR_6AA17C "$C %i %ii %1s$A %1S ab"
 #define ADDR_6AA194 "$C %i %ii %1s$A %1S"

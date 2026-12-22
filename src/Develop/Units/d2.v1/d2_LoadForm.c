@@ -10,8 +10,6 @@ extern char d2_FormPageWindows[];
 extern char d2_Forms[];
 extern char* txt_TextEntries[];
 
-#ifdef REBREW_GOLD
-#endif
 extern char str_empty[];
 extern int d2_LoadFormDirectFlag;
 extern int g_1038580;
@@ -26,15 +24,19 @@ void* vfs_Tfopen(const char* name, const char* mode, void* root);
 unsigned int vfs_ReadData(void* buf, unsigned int size, unsigned int count, void* stream);
 int vfs_fseek(void* f, int off, int whence);
 void CloseVfsStream(void* f);
-int d2_CreateGuiWindow(short, short, short, short, unsigned int);
+#if defined(REBREW_GOLD)
+int d2_CreateWindow(short, short, short, short, unsigned int);
+#else
 int d2_CreateWindow(int a, int b, int c, int d, int e);
+#endif
 int d2_CreateChildWindow(short, short, short, short, unsigned int, int);
 void d2_SetBackgroundTexture(const char* name, int win);
 int d2_FindResourceByName(const char* name);
 int d2_AddElementToWindow(short, short, int, int);
 int txt_FindEntryIndex(const char*);
 int d2_AttachWindowInputIcon(int, int, int, int, unsigned char, int);
-int d2_AddWindowSlider(
+#if defined(REBREW_GOLD)
+int d2_AddWindowValueGauge(
 	int x,
 	int y,
 	unsigned char barLength,
@@ -44,7 +46,9 @@ int d2_AddWindowSlider(
 	unsigned char flags,
 	int windowId
 );
+#else
 int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int win);
+#endif
 void d2_MoveElement(short, short, int);
 void d2_PositionControl(int x, int y, int slot);
 
@@ -150,7 +154,7 @@ int d2_LoadForm(short x, short y, char* name)
 					p = pWin;
 				}
 				if (!I32(legacy_form_record + 0xe94)) {
-					*winSlot = d2_CreateGuiWindow(
+					*winSlot = d2_CreateWindow(
 						S16(legacy_form_record),
 						S16(legacy_form_record + 2),
 						S16(legacy_form_record + 4),
@@ -183,7 +187,7 @@ int d2_LoadForm(short x, short y, char* name)
 					);
 				}
 				else {
-					windowID = d2_CreateGuiWindow(
+					windowID = d2_CreateWindow(
 						S16(record),
 						S16(form_v2_parent_slot - 0xece),
 						S16(form_v2_parent_slot - 0xecc),
@@ -266,7 +270,7 @@ int d2_LoadForm(short x, short y, char* name)
 						aux = (unsigned char*) q;
 						aux0 = aux[0];
 						resource = d2_FindResourceByName(imageName);
-						element = d2_AddWindowSlider(
+						element = d2_AddWindowValueGauge(
 							S16(coords),
 							S16(coords + 0x60),
 							U8(record + 0xf1c + j),

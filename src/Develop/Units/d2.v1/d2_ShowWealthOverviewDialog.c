@@ -17,14 +17,11 @@ int io_AppendText(char*, ...);
 int d2_GetWindowListItem(int, int, int);
 int d2_GetFormWindow(int, int);
 int d2_CreateWindowScrollbar(int, int, int, int, int, int*, int*, int*);
-int d2_CenterDialogWindows(int);
 int d2_CloseWindow(int);
-int d2_DestroyElement(int);
 int d2_ClearWindowChildren(int, int);
 int d2_PopulateOwnerBuildingList(int, int, int);
 int d2_PopulateKreditCards(int, int, int, int, int);
 int main_RunFrameLoop(int, int);
-int d2_DestroyForm(int);
 
 /* ADDRESS: GOLDTL 0x005a6e90 */
 /* ADDRESS: GOLDDETL 0x0058bba0 */
@@ -162,7 +159,7 @@ int d2_ShowWealthOverviewDialog(unsigned short* subjectRecord)
 			}
 		}
 
-		return d2_DestroyForm(dialogWindow);
+		return ((int (*)(int)) d2_DestroyForm)(dialogWindow);
 	}
 
 done:

@@ -4,7 +4,9 @@
 
 #include <math.h>
 
+#if !defined(REBREW_GOLD)
 void d3_VisitSceneObjects(char* scene, int node, int flags, char (*callback)(char*, char**), char** context);
+#endif
 #ifdef REBREW_GOLD
 #include "d3_gold_scene_visit.h"
 #endif

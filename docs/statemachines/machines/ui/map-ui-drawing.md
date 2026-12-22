@@ -197,7 +197,7 @@ stateDiagram-v2
 | `shp_ShowShapeFromBankMode2` | C source | RELOC | GOLDTL `0x00479d70` | [`shp_ShowShapeFromBankMode2.c`](../../../../src/Develop/Units/d2.v1/shp_ShowShapeFromBankMode2.c) |
 | `shp_InitRenderState` | C source | RELOC | GOLDTL `0x00477520` | [`shp_InitRenderState.c`](../../../../src/Develop/Units/d2.v1/shp_InitRenderState.c) |
 | `shp_CreateSpriteFromSurface` | C source | RELOC | GOLDTL `0x004788b0` | [`shp_CreateSpriteFromSurface.c`](../../../../src/Develop/Units/d2.v1/shp_CreateSpriteFromSurface.c) |
-| `gfx_CreateSurface` | native disassembly | STUB | GOLD `0x00478cb0` | [`gfx_CreateSurface.c`](../../../../src/Develop/Units/d2.v1/gfx_CreateSurface.c) |
+| `d2_CreateSurface` | native disassembly | STUB | GOLD `0x00478cb0` | [`gfx_CreateSurface.c`](../../../../src/Develop/Units/d2.v1/gfx_CreateSurface.c) |
 | `d2_WriteSurfacePixel` | C source | RELOC | GOLDTL `0x00476b10` | [`d2_WriteSurfacePixel.c`](../../../../src/Develop/Units/d2.v1/d2_WriteSurfacePixel.c) |
 | `d2_RenderAllElements` | native disassembly | SIZE_MISMATCH | GOLDTL `0x0046a110` | [`d2_RenderAllElements.c`](../../../../src/Develop/Units/d2.v1/d2_RenderAllElements.c) |
 | `d2_LockSurface` | C source | EXACT | GOLDTL `0x00475fd0` | [`d2_LockSurface.c`](../../../../src/Develop/Units/d2.v1/d2_LockSurface.c) |

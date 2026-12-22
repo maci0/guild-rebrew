@@ -2,7 +2,7 @@
 
 /* ADDRESS: GOLD 0x00423e70 */
 /* ADDRESS: GOLDDE 0x00423e70 */
-void msx_SetAudioFadeDuration(int value)
+void msx_SetFadeDuration(int value)
 {
 	msx_TrackFadeDuration = value;
 }

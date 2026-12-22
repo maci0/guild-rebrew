@@ -3,14 +3,14 @@
 
 /* ADDRESS: GOLD 0x0045da90 */
 /* ADDRESS: GOLDDE 0x0045daa0 */
-void d3_DestroySky(char* owner)
+void d3_FreeSkyDome(char* owner)
 {
 	char* node;
 	if (owner == 0) {
 		return;
 	}
 	while ((node = *(char**) (owner + 0xac0)) != 0) {
-		d3_UnlinkSkyLayer(owner, node);
+		d3_RemoveSkyLayer(owner, node);
 	}
 	m_FreeTracked(owner);
 }

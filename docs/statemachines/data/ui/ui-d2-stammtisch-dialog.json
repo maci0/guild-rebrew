@@ -180,6 +180,6 @@
   ],
   "notes": [
     "The change test compares each resolved record with the card at the current write position, and the cards start zeroed. With an empty table on the first frame nothing differs, so nothing is drawn, not even text 0x188e. Text 0x188e appears only after the table had guests and lost them.",
-    "GOLD variant (GOLD.d2_RunStammtischDialog.c, 0x00598c60): the available width is read as a short at d2_CurrentWindow+8 instead of an int at +0xc, and the helpers have other names (d2_CenterTopLevelWindows, d2_UpdateWindowSpriteBounds, fcn_005be500, d2_FreeWindowSlot). The control flow is the same."
+    "GOLD variant (GOLD.d2_RunStammtischDialog.c, 0x00598c60): the available width is read as a short at d2_CurrentWindow+8 instead of an int at +0xc, and the helpers have other names (d2_CenterDialogWindows, d2_InitWindowBounds, fcn_005be500, d2_DestroyForm). The control flow is the same."
   ]
 }

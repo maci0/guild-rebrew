@@ -21,7 +21,6 @@ ENTITY_SLOT* gm_LookupEntityRecordById(int);
 OBJECT_INSTANCE* gm_QueryEntities(int, int, int, int);
 void io_FormatTextBuffer(char*, int, ...);
 void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, int);
-void gm_TryRecordCrime(int, int, int, int, int);
 
 /* ADDRESS: GOLDDETL 0x0054ab80 */
 /* ADDRESS: GOLDDE 0x0055c540 */

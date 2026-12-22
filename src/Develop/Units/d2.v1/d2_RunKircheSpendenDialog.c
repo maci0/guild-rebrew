@@ -46,7 +46,7 @@ extern char g_5f320c[];
 extern char g_7e3f94[];
 #define SPEND_FORM g_62beb8
 #define SPEND_FORMAT g_5f320c
-#define SPEND_BOUNDS d2_UpdateWindowSpriteBounds
+#define SPEND_BOUNDS d2_InitWindowBounds
 #define SPEND_VALUE d2_SetElementValue
 #define SPEND_ENTITIES ((ENTITY_SLOT*) g_slot_table)
 #define SPEND_ENTITY(n) ((char*) &SPEND_ENTITIES[n])

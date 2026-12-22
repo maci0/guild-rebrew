@@ -5,7 +5,7 @@ extern int gm_NextHistoricalOfficeId;
 extern int hst_HistoricalEntryCount;
 /* ADDRESS: GOLD 0x004adec0 */
 /* ADDRESS: GOLDDE 0x004adec0 */
-void gm_AdvancePrimaryQueryCursor(void)
+void gm_AdvanceHistoricalEntry(void)
 {
 	int i;
 	int count;

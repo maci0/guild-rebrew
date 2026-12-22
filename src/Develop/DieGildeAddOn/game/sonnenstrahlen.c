@@ -2,10 +2,6 @@
 
 #include "Develop/Units/d3/d3_object.h"
 
-#if defined(REBREW_GOLD)
-#define d3_FindSceneObject d3_FindSceneObjectGold
-#endif
-
 extern volatile int gm_GameTicks;
 int SonnenstrahlenAktiv = 0;
 int SonnenstrahlenStartZeit = 0xffffffff;

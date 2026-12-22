@@ -35,8 +35,6 @@ unsigned char gm_GetRangeStatId(int, int);
 void d2_DestroyForm(int);
 
 #if defined(REBREW_GOLD)
-#define d2_CenterDialogWindows d2_CenterTopLevelWindows
-#define d2_DestroyForm d2_FreeWindowSlot
 #define g_14a5ad8 ((char**) ((char*) txt_TextEntries + 0x7b8))
 #define str_Menu_CHOOSEPROFESSION "Menu\\CHOOSEPROFESSION"
 #define g_7e23e3 (*(char*) ((char*) d2_MenuPlayerSetup + 0x3))
@@ -99,7 +97,7 @@ int d2_ShowChooseProfessionDialog(int flags)
 	entries[9] = 14;
 	entries[10] = 15;
 	window = d2_LoadForm(0, 0, g_6250b4);
-	d2_CenterTopLevelWindows(window);
+	d2_CenterDialogWindows(window);
 	d2_SetForm(window, 0);
 	io_AppendText((char*) 0x1afa);
 	list = d2_CreateRadioGroup(0);
@@ -142,7 +140,7 @@ int d2_ShowChooseProfessionDialog(int flags)
 		}
 	}
 	d2_ClearRadioGroup(list);
-	d2_FreeWindowSlot(window);
+	d2_DestroyForm(window);
 	return result;
 #else
 	int list;

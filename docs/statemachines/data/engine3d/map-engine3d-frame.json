@@ -70,7 +70,7 @@
     },
     {
       "file": "src/Develop/Units/d3/UpdateSceneLighting.c",
-      "function": "d3_UpdateSceneLighting",
+      "function": "UpdateSceneLighting",
       "module": "GOLD",
       "va": "0x00453890",
       "status": "RELOC",
@@ -262,7 +262,7 @@
     {
       "id": "d3-gold-scene-lighting-update",
       "label": "Scene relight request",
-      "doc": "GOLD d3_UpdateSceneLighting is called when lights change. Depending on its mode it relights every object at once, or drops the per-object light lists and sets d3_LightingUpdatePending so each object is relit when it is next drawn.",
+      "doc": "GOLD UpdateSceneLighting is called when lights change. Depending on its mode it relights every object at once, or drops the per-object light lists and sets d3_LightingUpdatePending so each object is relit when it is next drawn.",
       "machine": "d3-gold-scene-lighting-update"
     },
     {

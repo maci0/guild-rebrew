@@ -26,7 +26,7 @@ void d3_ShutdownFloorTileCache(void)
 			if (record != 0) {
 				if (record[0] == 0x2a) {
 					while (*(int*) (record + 0x40) > 0) {
-						d3_ReleaseSceneResourceRef((SCENE_RESOURCE*) record);
+						d3_ReleaseTexture((SCENE_RESOURCE*) record);
 						table = *(D3_FLOOR_CACHE_SLOT**) GOLD_FLOOR_CACHE_SLOTS_ADDRESS;
 						record = table[slot_index].record;
 					}

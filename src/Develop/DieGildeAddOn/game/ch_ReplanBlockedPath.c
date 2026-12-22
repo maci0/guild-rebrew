@@ -27,11 +27,11 @@ char d3sm_3D2SuperMap();
 #if defined(REBREW_GOLD)
 /* Native Gold uses scene stride992 and its own grid/path-buffer views. */
 #include "Develop/Units/m_alloc/m_alloc.h"
-int d3_GetSceneContextIndex(char*);
-char d3_SampleHeightmap(float*, float*, int*, int*, float*);
-#define d3_GetContextIndex(object) d3_GetSceneContextIndex((char*) (object))
+int d3_GetContextIndex(char*);
+char d3sm_3D2SuperMap(float*, float*, int*, int*, float*);
+#define d3_GetContextIndex(object) d3_GetContextIndex((char*) (object))
 #define d3sm_3D2SuperMap(map, pos, x, y, height)                                                                       \
-	d3_SampleHeightmap((float*) (map), (float*) (pos), (int*) (x), (int*) (y), (float*) (height))
+	d3sm_3D2SuperMap((float*) (map), (float*) (pos), (int*) (x), (int*) (y), (float*) (height))
 #define m_alloc(size, tag) ((unsigned int) m_alloc(size, tag))
 #define m_FreeTracked(ptr) m_FreeTracked((void*) (ptr))
 #define flt_1_0 flt_1

@@ -100,7 +100,7 @@
       ],
       "calls": [
         "m_FreeTracked",
-        "d2_DestroyGuiElement"
+        "d2_DestroyElement"
       ],
       "doc": "The hold time is over. The element and both pictures are freed and the dword at 0xf8abc8 is cleared.",
       "src": "d2_StepFadeOverlay.c:49"

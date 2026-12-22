@@ -19,17 +19,17 @@ extern char io_LastKeyScancode;
 extern int d2_DialogCloseRequested;
 
 extern int d2_LoadForm(int, int, char*);
-extern void d2_CenterTopLevelWindows(int);
+extern void d2_CenterDialogWindows(int);
 extern int d2_SetForm(int, int);
 extern int d2_AddElementToWindow(short, short, int, int);
 extern void d2_AssignElementFont(int, int);
 extern void d2_SetControlText(int, char*);
-extern int d2_TestTutorialFlag(int);
+extern int d2_IsPrivilegeMessageEnabled(int);
 extern void d2_SetElementValue(int, int);
 extern int main_RunFrameLoop(void (*)(void), int);
 extern int d2_GetControlValue(int);
 extern void d2_ToggleMessageFilterFlag(int, int);
-extern void d2_FreeWindowSlot(int);
+extern void d2_DestroyForm(int);
 
 /* ADDRESS: GOLD 0x005d8060 */
 /* ADDRESS: GOLDDE 0x005d7f10 */
@@ -41,7 +41,7 @@ void d2_ShowTutorialOptionsDialog(void)
 	int slots[16];
 
 	window = d2_LoadForm(0, 0, g_62dbc8);
-	d2_CenterTopLevelWindows(window);
+	d2_CenterDialogWindows(window);
 	d2_SetForm(window, 2);
 	i = 0;
 	do {
@@ -54,7 +54,7 @@ void d2_ShowTutorialOptionsDialog(void)
 		((Control*) d2_Controls)[control].width = 0x78;
 		((Control*) d2_Controls)[control].height = 0x1e;
 		((Control*) d2_Controls)[control].style = 3;
-		d2_SetElementValue(control, d2_TestTutorialFlag(i + 0x605) == 0);
+		d2_SetElementValue(control, d2_IsPrivilegeMessageEnabled(i + 0x605) == 0);
 		++i;
 	} while (i < 9);
 
@@ -68,5 +68,5 @@ void d2_ShowTutorialOptionsDialog(void)
 			} while (i < 9);
 		}
 	}
-	d2_FreeWindowSlot(window);
+	d2_DestroyForm(window);
 }

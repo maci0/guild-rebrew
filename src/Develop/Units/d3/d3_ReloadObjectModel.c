@@ -2,12 +2,12 @@ extern void d3_DisposeObject(int);
 extern int d3_GetNextSceneNode(int);
 extern void d3_CleanupObjectDrawData(int);
 extern void d3_LoadModel(int, int);
-void d3_AssignObjectMesh(char* object, int texture_set_destination, char* asset_name);
+void d3_AttachCachedModelParts(char* object, int texture_set_destination, char* asset_name);
 extern void d3_ReloadAllTextures(int, int);
 extern void d3_UpdateObjectLighting(int);
 /* ADDRESS: GOLD 0x00447340 */
 /* ADDRESS: GOLDDE 0x00447340 */
-unsigned char d3_ReloadObjectModel(int object, int name)
+unsigned char d3_ReplaceObjectModel(int object, int name)
 {
 	int iVar1;
 	int iVar2;
@@ -26,7 +26,7 @@ unsigned char d3_ReloadObjectModel(int object, int name)
 		}
 		d3_CleanupObjectDrawData(object);
 		d3_LoadModel(name, name);
-		d3_AssignObjectMesh((char*) object, 0, (char*) name);
+		d3_AttachCachedModelParts((char*) object, 0, (char*) name);
 		d3_ReloadAllTextures(0, 0);
 		iVar2 = *(int*) (object + 0x1ec);
 		if (iVar2 != 0 && *(int*) (iVar2 + 0x104) != 0) {

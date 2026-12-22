@@ -8,7 +8,7 @@
   "summary": "Timed prompt in a council session (form cutscenes\\sitzungen). It lists up to four candidates for an office as buttons under a countdown gauge. The AI choice is computed first and stays the result unless the player clicks a candidate before the gauge runs out.",
   "sources": [
     {
-      "function": "d2_RunOfficeCandidateElection",
+      "function": "cut_ShowSessionDialog",
       "file": "src/Develop/Units/d2.v1/d2_RunOfficeCandidateElection.c",
       "module": "GOLD",
       "va": "0x004dab50",
@@ -75,7 +75,7 @@
   "events": [
     {
       "id": "enter",
-      "label": "d2_RunOfficeCandidateElection(key, out, ids, flag)",
+      "label": "cut_ShowSessionDialog(key, out, ids, flag)",
       "doc": "A council session reaches a vote in which the local player may choose a candidate."
     },
     {
@@ -182,7 +182,7 @@
         "d2_SetForm",
         "io_AppendText",
         "d2_GetWindowListItem",
-        "d2_AddWindowSlider",
+        "d2_AddWindowValueGauge",
         "d2_UpdateProgressBar"
       ],
       "doc": "Headline text 0x12dc when fewer than two holders qualify (amt_CollectOfficeCandidates looks at no more than two office slots of the kind named in the role template and counts the holders for whom this office is the next step), 0x12dd otherwise. d2_DialogButtonAction is reset to -1.",
@@ -216,7 +216,7 @@
       "event": "frame",
       "guard": "close_requested",
       "calls": [
-        "d2_FreeWindowSlot"
+        "d2_DestroyForm"
       ],
       "doc": "The prompt window is removed and the session continues.",
       "src": "d2_RunOfficeCandidateElection.c:126"

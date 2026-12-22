@@ -18,11 +18,11 @@ void d3_SetNodePosition(char*, float*);
 void d3_SetObjectRotation(char*, float*);
 void d3_SetActiveCamera(char*);
 void d3sm_Destroy(void*);
-void d3sm_Build(void*, int);
-void* d3sm_Create(int, int, int);
-void d3_ClearObjectOverlayCoords(char*);
-void d3_VisitSceneNodes(char*, int, int, void*);
-void d3_SetFogParameters(int, int, int);
+void d3sm_Rebuild(void*, int);
+void* d3sm_CreateMap(int, int, int);
+void d3_ClearAuxSlotState(char*);
+void d3_TraverseSceneObjects(char*, int, int, void*);
+void d3_SetFog(int, int, int);
 #define I32(p) (*(int*) (p))
 #define U32(p) (*(unsigned int*) (p))
 #define U8(p) (*(unsigned char*) (p))
@@ -296,11 +296,11 @@ char d3_SelectSceneContext(int index, char force)
 		}
 		if (d3_CurrentFloor == 0) {
 			if (I32(0x633df8) != 0) {
-				d3sm_Build((void*) I32(0x633df8), 0);
+				d3sm_Rebuild((void*) I32(0x633df8), 0);
 			}
 			else {
-				I32(0x633df8) = (int) d3sm_Create(0, -I32(d3_ShadowSupermapDepth), 1);
-				d3_VisitSceneNodes((char*) d3_ActiveScene, 0, 0xc0, (void*) d3_ClearObjectOverlayCoords);
+				I32(0x633df8) = (int) d3sm_CreateMap(0, -I32(d3_ShadowSupermapDepth), 1);
+				d3_TraverseSceneObjects((char*) d3_ActiveScene, 0, 0xc0, (void*) d3_ClearAuxSlotState);
 			}
 		}
 		else if (I32(0x633df8) != 0) {
@@ -309,7 +309,7 @@ char d3_SelectSceneContext(int index, char force)
 		}
 		I32(0xfc2dc8) = I32(0xfc2de0);
 		I32(0xfc2dcc) = 0;
-		d3_SetFogParameters(
+		d3_SetFog(
 			I32(d3_Universes + index * 0x3e0 + 0xd8),
 			I32(d3_Universes + index * 0x3e0 + 0xdc),
 			I32(d3_Universes + index * 0x3e0 + 0xd4)

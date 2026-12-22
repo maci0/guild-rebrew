@@ -9,7 +9,7 @@ extern int main_QuitRequested;
 
 /* ADDRESS: GOLD 0x0052fbb0 */
 /* ADDRESS: GOLDDE 0x0052fb80 */
-int main_DrainWindowMessages(void)
+int main_PumpWindowMessages(void)
 {
 	while (PeekMessageA((void*) 0x75ec40, main_GameWindow, 0, 0, 0) != 0) {
 		if (GetMessageA((void*) 0x75ec40, main_GameWindow, 0, 0) == 0) {

@@ -9,7 +9,7 @@ int amt_GetRoleTemplate(int, OFFICE_ROLE_TEMPLATE*);
 /* Inferred name; Gold office and title tables are native operands 4e5e81..4e5f84. */
 /* ADDRESS: GOLD 0x004e5e50 */
 /* ADDRESS: GOLDDE 0x004e5e50 */
-float amt_CalcRoleFavor(int actor, int target, unsigned int buildingQual, int includeRoleBonus)
+float amt_CalcOfficeFavor(int actor, int target, unsigned int buildingQual, int includeRoleBonus)
 {
 	float favor_score;
 	OFFICE_ROLE_TEMPLATE office_role_template;

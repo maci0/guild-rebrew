@@ -17,9 +17,8 @@ extern float flt_0_44;
 extern int gm_PowerOfTwoMasks[];
 #if defined(REBREW_GOLD)
 extern void* gv_FindSlotEntryFiltered(void* a, void* b, int c, void* d, int e);
-extern int gv_GetEntryIndexByKind(char* a, void* e);
+extern int gm_GetEntitySlotIndex(char* a, void* e);
 #define FindSlotEntryFiltered gv_FindSlotEntryFiltered
-#define gm_GetEntitySlotIndex gv_GetEntryIndexByKind
 #define flt_inv_255 (*(float*) 0x5eba6c)
 #define gv_GravePlotProgressDecayByType ((float*) 0x5ee044)
 #else

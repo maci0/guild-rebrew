@@ -157,12 +157,6 @@ void d2_SetFormVisibility(int, int);
 int d2_GetControlValue(int);
 void d2_DestroyForm(int);
 
-#if defined(REBREW_GOLD)
-#define d2_DestroyForm d2_FreeWindowSlot
-#define d2_SetSlotVisibility d2_ApplyElementEnabled
-#define d2_SetValueGaugeStepLabels d2_SetElementPipeStrings
-#endif
-
 extern char d3_GfxDetails[];
 /* ADDRESS: GOLDTL 0x005e2b60 */
 /* ADDRESS: GOLDDETL 0x005c40b0 */

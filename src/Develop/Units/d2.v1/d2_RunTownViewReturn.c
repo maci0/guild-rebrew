@@ -18,7 +18,7 @@ void main_RunFrameLoop(int, int);
 
 /* ADDRESS: GOLD 0x005d71d0 */
 /* ADDRESS: GOLDDE 0x005d7080 */
-void d2_RunTownViewReturn(void)
+void d2_RestoreHudAfterPause(void)
 {
 	unsigned char* node;
 

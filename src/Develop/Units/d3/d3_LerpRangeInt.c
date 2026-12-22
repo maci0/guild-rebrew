@@ -14,7 +14,7 @@ int d3_LerpRangeInt(float a, float b, float c, float d)
 
 #if defined(REBREW_GOLD)
 
-unsigned int d3_PackSurfaceRgb(unsigned int r, unsigned int g, unsigned int b);
+unsigned int d2_PackColorForPixelFormat(unsigned int r, unsigned int g, unsigned int b);
 void* m_alloc(int, char*);
 
 /* ADDRESS: GOLDDE 0x0045fe10 */
@@ -42,7 +42,7 @@ unsigned char d3_AddPaletteColor(unsigned char r, unsigned char g, unsigned char
 		}
 	}
 	if (idx == used) {
-		((unsigned short*) entry[0])[0x3f00 + idx] = d3_PackSurfaceRgb(r, g, b);
+		((unsigned short*) entry[0])[0x3f00 + idx] = d2_PackColorForPixelFormat(r, g, b);
 		lut = (unsigned short*) entry[0] + idx;
 		((unsigned char*) entry)[idx * 3 + 5] = g;
 		((unsigned char*) entry)[idx * 3 + 4] = r;
@@ -51,7 +51,7 @@ unsigned char d3_AddPaletteColor(unsigned char r, unsigned char g, unsigned char
 		blueValue = b;
 		redValue = r;
 		for (level = 0; level < 0x3f; level++) {
-			lut[level * 0x100] = d3_PackSurfaceRgb(
+			lut[level * 0x100] = d2_PackColorForPixelFormat(
 				d3_LerpRangeInt(0.0f, redValue, 62.0f, level),
 				d3_LerpRangeInt(0.0f, greenValue, 62.0f, level),
 				d3_LerpRangeInt(0.0f, blueValue, 62.0f, level)

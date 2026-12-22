@@ -2,7 +2,7 @@
 #define D2_WINDOW_SCROLLBAR_H
 
 #if defined(REBREW_GOLD)
-#define D2_WINDOW_SCROLLBAR d2_AddSpinControl
+#define D2_WINDOW_SCROLLBAR d2_CreateWindowScrollbar
 #else
 #define D2_WINDOW_SCROLLBAR d2_CreateWindowScrollbar
 #endif

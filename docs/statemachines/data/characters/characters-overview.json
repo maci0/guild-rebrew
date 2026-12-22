@@ -44,7 +44,7 @@
     },
     {
       "file": "src/Develop/DieGildeAddOn/game/ch_UpdateContextCharacters.c",
-      "function": "ch_UpdateContextCharacters",
+      "function": "cut_UpdateCombatEffects",
       "module": "GOLD",
       "va": "0x004cf000",
       "basis": "native"
@@ -211,7 +211,7 @@
     {
       "id": "ch-context-characters-update",
       "label": "Context character update",
-      "doc": "ch_UpdateContextCharacters (GOLD; cut_UpdateCombatEffects in GOLDTL and GOLDDETL) runs once per frame over the 32 entries of ch_ContextCharacters.",
+      "doc": "cut_UpdateCombatEffects (GOLD; cut_UpdateCombatEffects in GOLDTL and GOLDDETL) runs once per frame over the 32 entries of ch_ContextCharacters.",
       "machine": "ch-context-characters-update"
     },
     {

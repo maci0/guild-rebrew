@@ -96,7 +96,12 @@ typedef struct D3_SHADOW_MAP_COLOR {
 	unsigned char d;
 } D3_SHADOW_MAP_COLOR;
 
-D3_SHADOW_MAP_TEX* d3_LoadTexture(char* name, D3_SHADOW_MAP_COLOR style, unsigned int flags, unsigned int control);
+D3_SHADOW_MAP_TEX* d3_LoadOrReuseTexture(
+	char* name,
+	D3_SHADOW_MAP_COLOR style,
+	unsigned int flags,
+	unsigned int control
+);
 void d3_LoadTextureSurface(D3_SHADOW_MAP_TEX* texture, int selector);
 int d3_AcquireCachedShadowTexture(int a, char b, unsigned int key, unsigned int stamp, int unused);
 void d3_TransformPoint(char* object, float* in, float* out);
@@ -167,7 +172,7 @@ char d3_UpdateNodeShadowMap(D3_SHADOW_MAP_NODE* node, D3_SHADOW_MAP_NODE* other,
 				memset(&c, 0, sizeof(c));
 				c.a = 0x7f;
 				c.c1 = 1;
-				t = d3_LoadTexture("Schatten", c, 0, 0);
+				t = d3_LoadOrReuseTexture("Schatten", c, 0, 0);
 				rec->f0 = t;
 				if (t != 0 && t->f50 == 0) {
 					d3_LoadTextureSurface(t, 0);
@@ -440,7 +445,12 @@ typedef struct D3_SHADOW_MAP_COLOR {
 void d3_TransformPoint(char* object, float* in, float* out);
 void d3_TransformDirection(char* node, float* in, float* out);
 #if defined(REBREW_GOLD)
-D3_SHADOW_MAP_TEX* d3_LoadTexture(char* name, D3_SHADOW_MAP_COLOR style, unsigned int flags, unsigned int control);
+D3_SHADOW_MAP_TEX* d3_LoadOrReuseTexture(
+	char* name,
+	D3_SHADOW_MAP_COLOR style,
+	unsigned int flags,
+	unsigned int control
+);
 void d3_LoadTextureSurface(D3_SHADOW_MAP_TEX* texture, int selector);
 void d3_RenderObjectShadowMap(
 	char* a0,
@@ -537,7 +547,7 @@ char d3_UpdateNodeShadowMap(D3_SHADOW_MAP_NODE* node, D3_SHADOW_MAP_NODE* other,
 				c.a = 0x7f;
 				c.c1 = 1;
 #if defined(REBREW_GOLD)
-				t = d3_LoadTexture("Schatten", c, 0, 0);
+				t = d3_LoadOrReuseTexture("Schatten", c, 0, 0);
 				rec->f0 = t;
 				if (t != 0 && t->f50 == 0) {
 					d3_LoadTextureSurface(t, 0);

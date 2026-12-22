@@ -2,7 +2,7 @@
 
 /* ADDRESS: GOLD 0x00423a50 */
 /* ADDRESS: GOLDDE 0x00423a50 */
-void msx_SetAmbientVolumeImpl(int lautstaerke)
+void msx_SetAmbientVolume(int lautstaerke)
 {
 	if (msx_AmbientDriver) {
 		EnterCriticalSection(&msx_TrackLock);

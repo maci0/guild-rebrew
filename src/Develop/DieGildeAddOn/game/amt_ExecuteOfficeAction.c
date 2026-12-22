@@ -19,7 +19,7 @@ int d2_ShowModalMessageBox(char*, int);
 /* Inferred name; native Gold office-action and notification handler. */
 /* ADDRESS: GOLD 0x004e9ce0 */
 /* ADDRESS: GOLDDE 0x004e9ce0 */
-unsigned int amt_ExecuteOfficeAction(ENTITY_SLOT* e, unsigned int* target)
+unsigned int amt_HandleOfficeAction(ENTITY_SLOT* e, unsigned int* target)
 {
 	float f;
 	int sign;

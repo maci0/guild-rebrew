@@ -45,7 +45,7 @@ void d2_FreeAnimTrackList(void* p);
 void d2_CloseWindow(int index);
 void d2_ReleaseSurface(void* o);
 #if defined(REBREW_GOLD)
-void d2_DestroySurface(void* o);
+void d2_ReleaseSurface(void* o);
 void d3_ReleaseSceneResource(void* resource);
 #endif
 
@@ -156,7 +156,7 @@ void vfs_ShutdownResources(void)
 
 	i = 0;
 	do {
-		d2_DestroyGuiElement(i);
+		d2_DestroyElement(i);
 		++i;
 	} while (i < 0x2ff);
 
@@ -171,19 +171,19 @@ void vfs_ShutdownResources(void)
 	}
 
 	if (d2_GoldUiDrawingSurface != 0) {
-		d2_DestroySurface(d2_GoldUiDrawingSurface);
+		d2_ReleaseSurface(d2_GoldUiDrawingSurface);
 		d2_GoldUiDrawingSurface = 0;
 	}
 	if (d2_ScreenSurface != 0) {
-		d2_DestroySurface((void*) d2_ScreenSurface);
+		d2_ReleaseSurface((void*) d2_ScreenSurface);
 		d2_ScreenSurface = 0;
 	}
 	if (g_6ed928 != 0) {
-		d2_DestroySurface(g_6ed928);
+		d2_ReleaseSurface(g_6ed928);
 		g_6ed928 = 0;
 	}
 	if (g_6ed930 != 0) {
-		d2_DestroySurface(g_6ed930);
+		d2_ReleaseSurface(g_6ed930);
 		g_6ed930 = 0;
 	}
 	d2_FreeSpriteRemapLut();

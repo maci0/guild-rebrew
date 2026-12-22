@@ -4,7 +4,7 @@
 
 /* ADDRESS: GOLD 0x0045cc80 */
 /* ADDRESS: GOLDDE 0x0045cc90 */
-void d3_ReleaseResourceSlot(int* holder)
+void d3_ReleaseMeshSlotTextures(int* holder)
 {
 	int* p;
 
@@ -17,7 +17,7 @@ void d3_ReleaseResourceSlot(int* holder)
 		p[0] = 0;
 		p[3] = 0;
 	}
-	d3_ReleaseSceneResourceRef((SCENE_RESOURCE*) *holder);
+	d3_ReleaseTexture((SCENE_RESOURCE*) *holder);
 	holder[0] = 0;
 	holder[2] = 0;
 }

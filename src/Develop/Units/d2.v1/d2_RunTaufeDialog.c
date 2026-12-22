@@ -43,14 +43,14 @@ int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 
 #if defined(REBREW_GOLD)
-void d2_UpdateWindowSpriteBounds(int);
+void d2_InitWindowBounds(int);
 extern char g_62bef0[];
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity.h"
 /* clang-format on */
 extern int g_770ae0;
 #define TAUFE_FORM g_62bef0
-#define TAUFE_BOUNDS d2_UpdateWindowSpriteBounds
+#define TAUFE_BOUNDS d2_InitWindowBounds
 #define TAUFE_TABLE g_slot_table
 #define TAUFE_YEAR g_770ae0
 #else

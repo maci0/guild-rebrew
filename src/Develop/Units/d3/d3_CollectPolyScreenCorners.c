@@ -152,13 +152,7 @@ done:
 }
 
 #include <math.h>
-char d3_VisitSceneObjectsUntilStopped(
-	char* scene,
-	char* node,
-	unsigned int flags,
-	char (*callback)(char*, void*),
-	void* context
-);
+char d3_VisitSceneObjects(char* scene, char* node, unsigned int flags, char (*callback)(char*, void*), void* context);
 
 extern char* d3_ActiveScene;
 /* Inferred: recover a texture's coordinates at a screen point from its four corners. */
@@ -222,13 +216,7 @@ char d3_PickTextureCoordinates(float screenX, float screenY, char* node, int tex
 	corners.br_y = 0;
 	corners.found = 0;
 
-	d3_VisitSceneObjectsUntilStopped(
-		d3_ActiveScene,
-		node,
-		0x40,
-		(char (*)(char*, void*)) d3_CollectPolyScreenCorners,
-		&corners
-	);
+	d3_VisitSceneObjects(d3_ActiveScene, node, 0x40, (char (*)(char*, void*)) d3_CollectPolyScreenCorners, &corners);
 
 	if (!corners.found) {
 		return 0;

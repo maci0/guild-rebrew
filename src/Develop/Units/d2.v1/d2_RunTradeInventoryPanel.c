@@ -1,6 +1,8 @@
+#include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/game/object_prototype.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/Units/d2.v1/d2_form_window.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
@@ -13,11 +15,9 @@ extern char str_Handel_Handel_Transport[24];
 extern char str_Z_s_2[5];
 OBJECT_INSTANCE* gm_QueryEntities(int, int, ...);
 int d2_LoadForm(int, int, char*);
-void d2_CenterDialogWindows(int);
 void d2_DispatchTutorialInput(int, char*, int, int);
 int d2_SetForm(int, int);
 int d2_CreateButtonRow(int, int, int*, int, ...);
-int d2_SetSlotVisibility(int, int);
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int, ...);
 void d2_DrawPanelFrame(int, int, int);
 int io_AppendText(char*, ...);
@@ -69,7 +69,6 @@ int cm_SendCopyEntityData(int);
 float eval_ObjektPreis2Credits(int, int);
 int sb_PlayVoice(int, int, int, int, int, int, int);
 int gm_CheckEntityStock(int, int, char);
-int d2_DestroyForm(int);
 int d2_SellObjectsDialog(int, int);
 int cm_DispatchCartTransfer(int, int, int, int);
 void cm_CompleteAction0x0f(int);

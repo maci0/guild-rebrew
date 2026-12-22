@@ -9,9 +9,6 @@ typedef struct {
 
 extern Timer14 d3_ActionTimers[16];
 
-#ifdef REBREW_GOLD
-#define d2_DestroyElement d2_DestroyGuiElement
-#endif
 void d2_DestroyElement(int);
 
 /* ADDRESS: GOLDDETL 0x004bd300 */

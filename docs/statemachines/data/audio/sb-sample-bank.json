@@ -17,7 +17,7 @@
     },
     {
       "file": "src/Develop/Units/Msx/sb_LoadSampleBankFromFile.c",
-      "function": "sb_LoadSampleBankFromFile",
+      "function": "sb_LoadSampleBank",
       "module": "GOLD",
       "va": "0x00426950",
       "basis": "source"
@@ -343,6 +343,6 @@
     "sb_LoadEntry allocates the sound data even when sb_EnsureSampleMemory fails (sb_LoadEntry.c:182 for single samples, line 229 for variation groups), so MemUsed can exceed sb_MaxSampleMemory. For a variation group the -1 from sb_EnsureSampleMemory becomes the return value although the data was loaded (line 229), so sb_StartVoice fails and that first play is silent; the next start finds the data in memory.",
     "sb_FindBankByPath matches with strstr on the stored full path, so a short name that is part of another loaded bank's path returns that bank and raises its count.",
     "sb_ReleaseSampleBank returns -1 when MemUsed is 0 or the handle is 0; with a loaded bank MemUsed includes its record, so this only catches null handles.",
-    "GOLD keeps the loader as sb_LoadSampleBankFromFile (0x00426950) with the same body; GOLDDETL has sb_LoadSampleBank at 0x0041fc40."
+    "GOLD keeps the loader as sb_LoadSampleBank (0x00426950) with the same body; GOLDDETL has sb_LoadSampleBank at 0x0041fc40."
   ]
 }

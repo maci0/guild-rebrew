@@ -56,8 +56,8 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `to-town` | d2_RunTownViewFadeIn() | The in-game options menu opens: GOLD 0x005d78c0, which loads form menu\options, calls it first at 0x005d78e5. d2_ShowGameOptions also calls it at 0x005d7060 after rebuilding the HUD controls when byte 0x6f25ac is set. |
-| `to-hud` | d2_RunTownViewReturn() | The options menu loop in 0x005d78c0 has ended (call at 0x005d7c72, after main_RunFrameLoop at 0x005d7c62). |
+| `to-town` | d2_EnterMenuScreen() | The in-game options menu opens: GOLD 0x005d78c0, which loads form menu\options, calls it first at 0x005d78e5. d2_ShowGameOptions also calls it at 0x005d7060 after rebuilding the HUD controls when byte 0x6f25ac is set. |
+| `to-hud` | d2_RestoreHudAfterPause() | The options menu loop in 0x005d78c0 has ended (call at 0x005d7c72, after main_RunFrameLoop at 0x005d7c62). |
 | `fade-done` | Overlay sprite flag 4 set | The black overlay has finished fading, so the screen content can be swapped or released. |
 
 ## Variables
@@ -73,8 +73,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunTownViewFadeIn` | C source | RELOC | GOLD `0x005d70f0` | [`d2_RunTownViewFadeIn.c`](../../../../src/Develop/Units/d2.v1/d2_RunTownViewFadeIn.c) |
-| `d2_RunTownViewReturn` | C source | RELOC | GOLD `0x005d71d0` | [`d2_RunTownViewReturn.c`](../../../../src/Develop/Units/d2.v1/d2_RunTownViewReturn.c) |
+| `d2_EnterMenuScreen` | C source | RELOC | GOLD `0x005d70f0` | [`d2_RunTownViewFadeIn.c`](../../../../src/Develop/Units/d2.v1/d2_RunTownViewFadeIn.c) |
+| `d2_RestoreHudAfterPause` | C source | RELOC | GOLD `0x005d71d0` | [`d2_RunTownViewReturn.c`](../../../../src/Develop/Units/d2.v1/d2_RunTownViewReturn.c) |
 
 ## Notes
 

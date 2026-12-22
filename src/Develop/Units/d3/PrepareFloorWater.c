@@ -33,7 +33,9 @@ extern char str_PrepareFloorWater_removed_region[69];
  * pointer ebx and spills the counter.
  */
 char* d3_FindTextureByName(const char* name);
+#if !defined(REBREW_GOLD)
 int d3_LoadOrReuseTexture(char* name, unsigned int style, unsigned int flags, unsigned int control);
+#endif
 void d3_LoadTextureSurfaceTl(void* obj);
 void d3_AddRefTexture(void* tex, char all);
 
@@ -1418,7 +1420,7 @@ void PrepareFloorWater(char* floor)
 			}
 			texture = (SCENE_RESOURCE*) d3_FindTextureByName(str_EF_WASS_06A_2T_W_AN0);
 			if (texture == 0) {
-				texture = d3_LoadTexture(str_EF_WASS_06A_2T_W_AN0, 0xac, 0, 0);
+				texture = (SCENE_RESOURCE*) d3_LoadOrReuseTexture(str_EF_WASS_06A_2T_W_AN0, 0xac, 0, 0);
 				if (texture != 0) {
 					d3_LoadTextureSurface(texture, 0);
 				}
@@ -1832,8 +1834,8 @@ teardown:
 			for (row_region_or_vertex_index = 0;
 				 row_region_or_vertex_index < ((D3_FLOOR_GOLD*) floor_local)->waterRegionCount;
 				 row_region_or_vertex_index++) {
-				d3_ReleaseSceneResourceRef(*(SCENE_RESOURCE**) (((D3_FLOOR_GOLD*) floor_local)->waterRegions.p +
-																row_region_or_vertex_index * 0x158));
+				d3_ReleaseTexture(*(SCENE_RESOURCE**) (((D3_FLOOR_GOLD*) floor_local)->waterRegions.p +
+													   row_region_or_vertex_index * 0x158));
 			}
 			m_FreeTracked(((D3_FLOOR_GOLD*) floor_local)->waterRegions.vp);
 			((D3_FLOOR_GOLD*) floor_local)->waterRegions.vp = 0;

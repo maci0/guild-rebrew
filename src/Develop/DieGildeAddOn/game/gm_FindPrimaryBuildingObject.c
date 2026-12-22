@@ -12,7 +12,7 @@ int gm_QueryEntities(int, int, int, int);
 /* Inferred name; native Gold primary building object lookup. */
 /* ADDRESS: GOLD 0x00501b50 */
 /* ADDRESS: GOLDDE 0x00501b50 */
-int gm_FindPrimaryBuildingObject(unsigned char* building)
+int gm_FindBuildingPrimarySlot(unsigned char* building)
 {
 	BUILDING_PROTOTYPE* type;
 	unsigned short* slot;

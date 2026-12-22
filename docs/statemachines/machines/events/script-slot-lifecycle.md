@@ -112,7 +112,7 @@ stateDiagram-v2
 | `evt_InvokeExternalCommand` | C source | RELOC | GOLDTL `0x00429490` | [`evt_InvokeExternalCommand.c`](../../../../src/Develop/DieGildeAddOn/game/evt_InvokeExternalCommand.c) |
 | `evt_CloseAllScripts` | C source | RELOC | GOLDTL `0x004298e0` | [`evt_CloseAllScripts.c`](../../../../src/Develop/DieGildeAddOn/game/evt_CloseAllScripts.c) |
 | `ProcessActiveContexts` | C source | RELOC | GOLDTL `0x004297c0` | [`ProcessActiveContexts.c`](../../../../src/Develop/DieGildeAddOn/game/ProcessActiveContexts.c) |
-| `ecmd_ExitScript` | C source | RELOC | GOLD `0x0040b6f0` | [`ecmd_ExitScript.c`](../../../../src/Develop/DieGildeAddOn/game/ecmd_ExitScript.c) |
+| `StopScript` | C source | RELOC | GOLD `0x0040b6f0` | [`ecmd_ExitScript.c`](../../../../src/Develop/DieGildeAddOn/game/ecmd_ExitScript.c) |
 
 ## Sub-machines
 
@@ -124,5 +124,5 @@ stateDiagram-v2
 
 - Native check of evt_AllocScriptEngineBuffers (GOLDTL 0x00429920, SIZE_MISMATCH in C): it allocates 0x64c00 bytes of slots and writes -1 at offset 0x100 of each 0xc98 byte slot (0x00429991 to 0x004299ac). The rest of the function has no branches; it copies the keyword and delimiter spellings into fixed tables.
 - evt_RunGfxScript only steps a script when its context id at +0x104 is -1 or equals evt_ActiveContextId, or +0xc8c is set, or the exit flag is set, or the text pointer is 0. Even then it returns without a step when the linked scene record at +0xc94 exists and neither its +0x30 nor its +0x2c equals the script context id (evt_RunGfxScript.c:27-34); this also holds for a script in the exiting state.
-- ecmd_ExitScript is the script command that raises exit_request for a script handle. It exists as a separate function in GOLD (0x0040b6f0).
+- StopScript is the script command that raises exit_request for a script handle. It exists as a separate function in GOLD (0x0040b6f0).
 - Load and free are single steps, read from the C bodies (all RELOC in GOLDTL): evt_LoadGfxScript (0x00426fd0) prefixes x:\engine\gfx\scripts\ and calls evt_LoadScript (0x00426d50). evt_LoadScript finds a slot by an empty name, not by id -1; when all 128 are used it formats a message but does not report it. evt_ParseScript (0x00427f00) builds the variable and function tables and returns 0 on a failed top level variable declaration, a closing brace without an opening one, or an unequal brace count, freeing both tables; evt_RunScript then frees the slot. evt_FreeScript (0x00429d30) frees variable data, up to 8 child scripts at +0xc3c, the tables, the text, the buffers at +0xc30 and +0xc34, clears all 0xc98 bytes and sets the id at +0x100 back to -1.

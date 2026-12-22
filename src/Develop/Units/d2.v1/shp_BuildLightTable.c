@@ -32,7 +32,7 @@ int shp_BuildLightTable(signed char bias)
 	shp_LightTable = m_alloc(0x20000, "d2:shp:shp_LightTable");
 	if (shp_LightTable != 0) {
 		for (i = 0; i < 0x10000; i++) {
-			d3_UnpackSurfaceRgb(i, &red, &green, &blue);
+			gfx_UnpackPixelRgb(i, &red, &green, &blue);
 			if (blue < 255 - bias) {
 				blue += bias;
 			}
@@ -51,7 +51,7 @@ int shp_BuildLightTable(signed char bias)
 			else {
 				red = 255;
 			}
-			shp_LightTable[i] = d3_PackSurfaceRgb(red, green, blue);
+			shp_LightTable[i] = d2_PackColorForPixelFormat(red, green, blue);
 		}
 		return 1;
 	}

@@ -5,7 +5,9 @@ char* gm_FindNextFilteredEntity(void);
 int gm_CheckEntityType(char*);
 int gm_IsWarehouse(char*);
 unsigned short gm_RandomMod(unsigned short);
+#if !defined(REBREW_GOLD)
 char* d3_FindSceneObject(int rootObj, int flags, int matchPtr, char* matchName);
+#endif
 #include "Develop/Units/d3/d3_gold_scene_lookup.h"
 void d3_TransformPoint(char*, char*, float*);
 

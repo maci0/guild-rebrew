@@ -5,6 +5,7 @@ extern char evt_CurrentScript[];
 #include <string.h>
 void evt_LogScriptError(void*, int, char*);
 
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDDETL 0x0040cf10 */
 int CharacterSitsDown(char** object)
 {
@@ -24,6 +25,7 @@ int CharacterSitsDown(char** object)
 	}
 	return 0;
 }
+#endif
 
 /* ADDRESS: GOLDDETL 0x0040cf50 */
 /* ADDRESS: GOLD 0x0040d220 */

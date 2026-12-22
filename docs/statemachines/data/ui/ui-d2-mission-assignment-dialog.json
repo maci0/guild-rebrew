@@ -99,7 +99,7 @@
       "calls": [
         "gm_LookupMissionSpec",
         "d2_LoadForm",
-        "d2_CenterTopLevelWindows",
+        "d2_CenterDialogWindows",
         "d2_SetForm",
         "io_AppendText",
         "d3snd_PlaySoundEffect"
@@ -137,7 +137,7 @@
         "voice_stopped = voice_playing"
       ],
       "calls": [
-        "d2_FreeWindowSlot",
+        "d2_DestroyForm",
         "sb_CheckVoicePlaying",
         "sb_StopVoice"
       ],

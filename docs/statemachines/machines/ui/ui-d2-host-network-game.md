@@ -57,7 +57,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `host` | d2_HostNetworkGame() | The player picked the host entry in the GOLD network menu. |
+| `host` | d2_StartLocalSessionSetup() | The player picked the host entry in the GOLD network menu. |
 | `closed` | Dialog returns | The dialog that was on screen has ended with accept or cancel. |
 
 ## Variables
@@ -72,7 +72,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_HostNetworkGame` | C source | RELOC | GOLD `0x00532960` | [`d2_HostNetworkGame.c`](../../../../src/Develop/Units/d2.v1/d2_HostNetworkGame.c) |
+| `d2_StartLocalSessionSetup` | C source | RELOC | GOLD `0x00532960` | [`d2_HostNetworkGame.c`](../../../../src/Develop/Units/d2.v1/d2_HostNetworkGame.c) |
 
 ## Sub-machines
 

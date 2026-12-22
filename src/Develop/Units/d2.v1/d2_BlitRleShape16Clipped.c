@@ -12,7 +12,7 @@ extern unsigned short* shp_ColorRemapTable16;
 extern unsigned int shp_FillColor32;
 extern unsigned int shp_HalfPixelMask32;
 
-/* Draws an RLE shape on a 16-bit surface like d2_BlitRleShape16, also
+/* Draws an RLE shape on a 16-bit surface like d2_BlitRleSprite, also
  * clipped per pixel against d2_ClipLeft and d2_ClipRight with the
  * column counter d2_RleClipCurX. The original is one inline assembly
  * block inside a compiler frame (docs/handwritten-asm.md). NOASM builds

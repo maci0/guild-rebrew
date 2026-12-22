@@ -11,7 +11,7 @@ extern char s_67a9b4[];
 char* d3_SpawnObject(int kind, char* name);
 void d3_SetNodePositionXYZ(char* o, float x, float y, float z);
 void d3_SetObjectEulerRotation(char* o, float x, float y, float z);
-void d3_RegisterSceneObjectTl(char* o);
+void d3_RegisterSceneObject(char* o);
 
 #if defined(REBREW_GOLD)
 #define CAM_VIS_OFF 0x211
@@ -30,22 +30,22 @@ void d3_CreateSceneCameras(void)
 	d3_MegaCamera = d3_SpawnObject(3, s_67a9ac);
 	d3_SetNodePositionXYZ(d3_MegaCamera, 0.0f, 0.0f, -256.0f);
 	d3_SetObjectEulerRotation(d3_MegaCamera, 0.0f, 0.0f, 0.0f);
-	d3_RegisterSceneObjectTl(d3_MegaCamera);
+	d3_RegisterSceneObject(d3_MegaCamera);
 	if (d3_EditorModeEnabled != 0) {
 		d3_TopViewCamera = d3_SpawnObject(3, s_67a9c4);
 		d3_SetNodePositionXYZ(d3_TopViewCamera, 0.0f, 256.0f, 0.0f);
 		d3_SetObjectEulerRotation(d3_TopViewCamera, -1.5707964f, 0.0f, 0.0f);
-		d3_RegisterSceneObjectTl(d3_TopViewCamera);
+		d3_RegisterSceneObject(d3_TopViewCamera);
 		d3_TopViewCamera[CAM_VIS_OFF] &= CAM_VIS_MASK;
 		d3_FrontViewCamera = d3_SpawnObject(3, s_67a9bc);
 		d3_SetNodePositionXYZ(d3_FrontViewCamera, 0.0f, 0.0f, -256.0f);
 		d3_SetObjectEulerRotation(d3_FrontViewCamera, 0.0f, 0.0f, 0.0f);
-		d3_RegisterSceneObjectTl(d3_FrontViewCamera);
+		d3_RegisterSceneObject(d3_FrontViewCamera);
 		d3_FrontViewCamera[CAM_VIS_OFF] &= CAM_VIS_MASK;
 		d3_SideViewCamera = d3_SpawnObject(3, s_67a9b4);
 		d3_SetNodePositionXYZ(d3_SideViewCamera, 256.0f, 0.0f, 0.0f);
 		d3_SetObjectEulerRotation(d3_SideViewCamera, 0.0f, 1.5707964f, 0.0f);
-		d3_RegisterSceneObjectTl(d3_SideViewCamera);
+		d3_RegisterSceneObject(d3_SideViewCamera);
 		d3_SideViewCamera[CAM_VIS_OFF] &= CAM_VIS_MASK;
 	}
 }

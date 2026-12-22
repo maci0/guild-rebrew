@@ -35,9 +35,13 @@ void vfs_WriteByte(int, unsigned char);
 #else
 void vfs_WriteByte(void* s, char v);
 #endif
-void vfs_WriteDword(int, unsigned int);
+#if defined(REBREW_GOLD)
+void vfs_WriteInt(int, unsigned int);
+#endif
 void vfs_WriteInt32(void* s, int v);
+#if !defined(REBREW_GOLD)
 void vfs_WriteInt(void* s, int v);
+#endif
 
 #define PART(i) ((*(FLOOR_PART_REC**) (o + 0x7da0))[i])
 
@@ -61,14 +65,14 @@ void d3_SaveFloor(int stream, char* model)
 	vfs_WriteCString(stream, name);
 	if (*name) {
 		count = ((D3_FLOOR_GOLD*) model)->heightGridSide.s32;
-		vfs_WriteDword(stream, count);
+		vfs_WriteInt(stream, count);
 		count = ((D3_FLOOR_GOLD*) model)->heightGridSide.s32;
 		vfs_WriteArray(stream, count, count, ((D3_FLOOR_GOLD*) model)->heightMap.s32);
 		count = ((D3_FLOOR_GOLD*) model)->heightGridSide.s32;
 		vfs_WriteArray(stream, count * 4, count, ((D3_FLOOR_GOLD*) model)->lightOffsets.s32);
 		vfs_WriteByte(stream, ((D3_FLOOR_GOLD*) model)->waterHeightMap.s32 != 0);
 		if (((D3_FLOOR_GOLD*) model)->waterHeightMap.s32) {
-			vfs_WriteDword(stream, ((D3_FLOOR_GOLD*) model)->waterRegionCount);
+			vfs_WriteInt(stream, ((D3_FLOOR_GOLD*) model)->waterRegionCount);
 			if (0 < ((D3_FLOOR_GOLD*) model)->waterRegionCount) {
 				count = ((D3_FLOOR_GOLD*) model)->heightGridSide.s32;
 				vfs_WriteArray(stream, count, count, ((D3_FLOOR_GOLD*) model)->waterHeightMap.s32);
@@ -103,17 +107,17 @@ void d3_SaveFloor(int stream, char* model)
 				row = ((D3_FLOOR_GOLD*) model)->waterRegions.p + offset;
 				vfs_WriteByte(stream, ((unsigned char) row[0xa] >> 1) & 1);
 				row = ((D3_FLOOR_GOLD*) model)->waterRegions.p + offset;
-				vfs_WriteDword(stream, *(unsigned int*) (row + 0x14));
+				vfs_WriteInt(stream, *(unsigned int*) (row + 0x14));
 				row = ((D3_FLOOR_GOLD*) model)->waterRegions.p + offset;
-				vfs_WriteDword(stream, *(unsigned int*) (row + 0xc));
+				vfs_WriteInt(stream, *(unsigned int*) (row + 0xc));
 				row = ((D3_FLOOR_GOLD*) model)->waterRegions.p + offset;
-				vfs_WriteDword(stream, *(unsigned int*) (row + 0x10));
+				vfs_WriteInt(stream, *(unsigned int*) (row + 0x10));
 				row = ((D3_FLOOR_GOLD*) model)->waterRegions.p + offset;
 				vfs_WriteVec4(stream, (int*) (row + 0x18));
 				row = ((D3_FLOOR_GOLD*) model)->waterRegions.p + offset;
 				vfs_WriteVec4(stream, (int*) (row + 0x28));
 				row = ((D3_FLOOR_GOLD*) model)->waterRegions.p + offset;
-				vfs_WriteDword(stream, *(unsigned int*) (row + 0x154));
+				vfs_WriteInt(stream, *(unsigned int*) (row + 0x154));
 				index++;
 			}
 		}
@@ -132,8 +136,8 @@ void d3_SaveFloor(int stream, char* model)
 		vfs_WriteCString(stream, name);
 		name += 0x40;
 	} while (--count);
-	vfs_WriteDword(stream, ((D3_FLOOR_GOLD*) model)->horizontalCellSize.u32);
-	vfs_WriteDword(stream, ((D3_FLOOR_GOLD*) model)->heightUnitScale.u32);
+	vfs_WriteInt(stream, ((D3_FLOOR_GOLD*) model)->horizontalCellSize.u32);
+	vfs_WriteInt(stream, ((D3_FLOOR_GOLD*) model)->heightUnitScale.u32);
 	vfs_WriteVec3(stream, (int*) (model + 0x90));
 }
 #else

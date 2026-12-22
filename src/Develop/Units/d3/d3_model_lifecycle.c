@@ -11,7 +11,7 @@ void d3_AttachModelPart(char*, int, char*);
 
 /* ADDRESS: GOLD 0x0044c5d0 */
 /* ADDRESS: GOLDDE 0x0044c5d0 */
-char* d3_FindModelByName(char* name)
+char* d3_FindCachedModel(char* name)
 {
 	char* e;
 
@@ -25,7 +25,7 @@ char* d3_FindModelByName(char* name)
 
 /* ADDRESS: GOLD 0x0044cbb0 */
 /* ADDRESS: GOLDDE 0x0044cbb0 */
-void d3_AssignObjectMesh(char* object, int texture_set_destination, char* asset_name)
+void d3_AttachCachedModelParts(char* object, int texture_set_destination, char* asset_name)
 {
 	char asset_name_buffer[256];
 	char has_variant_name;
@@ -33,7 +33,7 @@ void d3_AssignObjectMesh(char* object, int texture_set_destination, char* asset_
 	int lod_slot_offset;
 
 	if (texture_set_destination != 0) {
-		if (d3_FindModelByName(asset_name) == 0) {
+		if (d3_FindCachedModel(asset_name) == 0) {
 			return;
 		}
 		if (*(int*) (object + 0x1ec) == 0) {
@@ -44,7 +44,7 @@ void d3_AssignObjectMesh(char* object, int texture_set_destination, char* asset_
 	}
 
 	d3_FormatModelVariantName(asset_name, 0, 0, asset_name_buffer, (char*) 0);
-	if (d3_FindModelByName(asset_name_buffer) == 0) {
+	if (d3_FindCachedModel(asset_name_buffer) == 0) {
 		return;
 	}
 
@@ -55,7 +55,7 @@ void d3_AssignObjectMesh(char* object, int texture_set_destination, char* asset_
 
 	has_variant_name = d3_FormatModelVariantName(asset_name, 0, -1, asset_name_buffer, (char*) 0);
 	if (has_variant_name != 0) {
-		if (d3_FindModelByName(asset_name_buffer) != 0) {
+		if (d3_FindCachedModel(asset_name_buffer) != 0) {
 			d3_AttachModelPart(object, *(int*) (object + 0x1ec) + 0x5bc, asset_name_buffer);
 		}
 	}
@@ -67,7 +67,7 @@ void d3_AssignObjectMesh(char* object, int texture_set_destination, char* asset_
 			}
 			has_variant_name = d3_FormatModelVariantName(asset_name, 0, lod_variant, asset_name_buffer, (char*) 0);
 			if (has_variant_name != 0) {
-				if (d3_FindModelByName(asset_name_buffer) != 0) {
+				if (d3_FindCachedModel(asset_name_buffer) != 0) {
 					d3_AttachModelPart(object, *(int*) (object + 0x1ec) + 0xf4 + lod_slot_offset, asset_name_buffer);
 					lod_slot_offset += 0x198;
 				}
@@ -102,7 +102,7 @@ void d3_ReleaseStockModel(char* model)
 	for (i = 0; i < *(int*) (model + 0x4c); i++) {
 		index = *(int*) (*(char**) (model + 0x48) + i * 0x38 + 0x24);
 		if (index != -1 && released[index] == 0) {
-			d3_ReleaseSceneResourceRef(&d3_TextureBank[index]);
+			d3_ReleaseTexture(&d3_TextureBank[index]);
 			index = *(int*) (*(char**) (model + 0x48) + i * 0x38 + 0x24);
 			released[index] = 1;
 		}

@@ -51,9 +51,8 @@ void io_ClearInputButtonFlags(int);
 #if defined(REBREW_GOLD)
 #define WERBUNG_ACCEPT 0
 #define WERBUNG_FORM str_privillegien_werbung2
-int gm_ComputeWerbungSteps(int, int);
+int gm_CalcWerbungSteps(int, int);
 void io_ClearInputAxes(int);
-#define gm_CalcWerbungSteps gm_ComputeWerbungSteps
 #define io_ClearInputButtonFlags io_ClearInputAxes
 #else
 #define WERBUNG_ACCEPT 2

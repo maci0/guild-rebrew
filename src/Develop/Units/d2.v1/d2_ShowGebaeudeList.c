@@ -17,7 +17,6 @@ int d2_LoadForm(int, int, char*);
 void d2_CenterDialogWindows(int);
 void d2_SetForm(int, int);
 int io_AppendText(char*, ...);
-int d2_InitWindowBounds(int);
 int d2_PopulateOwnerBuildingList(char*, int, int*);
 int d2_GetFormWindow(int, int);
 void d2_CreateWindowScrollbar(int, int, int, int, int, int*, int*, int*);

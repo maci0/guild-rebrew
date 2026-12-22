@@ -50,9 +50,9 @@ extern char* txt_TextEntries[];
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/gold_window.h"
 void d2_BuildItemList(void*, int, int, int);
-#define gm_SumContainerCredits gm_SumContainerGold
+int gm_SumQueryEntryValues(int containerId);
+#define gm_SumContainerCredits gm_SumQueryEntryValues
 #define d2_PopulateGeldleiheRows d2_BuildItemList
-#define d2_SetElementEnabled d2_SetElementEnabledVisibility
 #define WECHSEL_FORM str_locations_geldleihe_Wechsel
 #define WECHSEL_EMPTY str_empty
 #define WECHSEL_BUTTON1 (*(int*) ((char*) txt_TextEntries + 0x6418))
@@ -60,7 +60,7 @@ void d2_BuildItemList(void*, int, int, int);
 #define WECHSEL_ACCEPT 0
 #define WECHSEL_FRAME d2_DrawWindowFrame
 #define WECHSEL_TEXT d2_ShowTxt
-#define WECHSEL_VISIBLE d2_ApplyElementEnabled
+#define WECHSEL_VISIBLE d2_SetSlotVisibility
 #define WECHSEL_CLEAR d2_ResetSelectedControl
 #define WECHSEL_VALUE d2_SetElementValue
 #define WECHSEL_X(id) (((D2_CONTROL_GOLD*) d2_Controls)[id].x)

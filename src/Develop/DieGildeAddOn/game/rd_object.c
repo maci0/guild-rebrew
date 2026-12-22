@@ -22,13 +22,12 @@ void vfs_ReadVec3(void* stream, void* dst);
 void ReportClientMessage(const char* msg);
 void d3_SetNodePosition(char* object, void* vector);
 void d3_SetObjectRotation(char* object, void* vector);
-void d3_RegisterSceneObjectTl(char* object);
+void d3_RegisterSceneObject(char* object);
 void d3_AppendObjectSibling(char* object, char* sibling);
 void d3_AttachSceneNode(char* object, char* child);
 void d3_AddObjectDrawData(char* object);
 char d3_SetObjectVisible(char* object, char on);
 int d3_GetSceneVersionSlotCount(unsigned int version);
-void d3_AttachCachedModelParts(char* object, void* part, char* name);
 int d3_LoadModel(char* a, char* b);
 void d3_LoadTextureSurfaceTl(void* resource);
 
@@ -181,14 +180,14 @@ char* rd_object(void* stream, char* parent, unsigned int version, unsigned char 
 					for (i = 0; i < type; i++) {
 						vfs_ReadCString(stream, name);
 						d3_LoadModel(name, name);
-						d3_AttachCachedModelParts(object, RD_DRAW(object) + i * 0x4a4 + 0xf4, name);
+						d3_AttachCachedModelParts(object, (int) (RD_DRAW(object) + i * 0x4a4 + 0xf4), name);
 					}
 					if (version >= 0x3a6c00a3u) {
 						vfs_ReadByte(stream, &b);
 						if (b != 0) {
 							vfs_ReadCString(stream, name);
 							d3_LoadModel(name, name);
-							d3_AttachCachedModelParts(object, RD_DRAW(object) + 0xee0, name);
+							d3_AttachCachedModelParts(object, (int) (RD_DRAW(object) + 0xee0), name);
 						}
 					}
 					else {
@@ -196,7 +195,7 @@ char* rd_object(void* stream, char* parent, unsigned int version, unsigned char 
 							strcpy(name, *(char**) (RD_DRAW(object) + 0x40c));
 							strcat(name, "_s");
 							if (d3_LoadModel(name, name) != 0) {
-								d3_AttachCachedModelParts(object, RD_DRAW(object) + 0xee0, name);
+								d3_AttachCachedModelParts(object, (int) (RD_DRAW(object) + 0xee0), name);
 							}
 						}
 					}
@@ -367,7 +366,7 @@ char* rd_object(void* stream, char* parent, unsigned int version, unsigned char 
 			d3_AttachSceneNode(object, rd_object(stream, object, version, resources));
 		}
 		if (((D3_OBJECT_VIEW_TL*) object)->eltern.p == 0 && synthetic_parent == 0) {
-			d3_RegisterSceneObjectTl(object);
+			d3_RegisterSceneObject(object);
 		}
 		vfs_ReadByte(stream, &sibling);
 		if (sibling != 0) {
@@ -378,7 +377,7 @@ char* rd_object(void* stream, char* parent, unsigned int version, unsigned char 
 			object = 0;
 		}
 		else if (synthetic_parent != 0) {
-			d3_RegisterSceneObjectTl(object);
+			d3_RegisterSceneObject(object);
 		}
 		if (version >= 0x3a6c00a7u) {
 			d3_ReadObjectEvents(stream, object);

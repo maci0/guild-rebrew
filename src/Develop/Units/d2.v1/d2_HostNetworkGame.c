@@ -41,7 +41,7 @@ void d2_ClearSurface(int);
 void d2_SetBackdropResource(int);
 
 /* ADDRESS: GOLDDE 0x005328f0 */
-int d2_HostNetworkGame(void)
+int d2_StartLocalSessionSetup(void)
 {
 	if (d2_ChoosePlayerCount() != 0) {
 		d2_ClearBackdropResource();

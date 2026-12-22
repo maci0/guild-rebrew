@@ -10,8 +10,11 @@ typedef struct Vec3 {
 	float z;
 } Vec3;
 
-void d3_TransformPointToView(char* object, char* camera, float* position, float* out);
+#if defined(REBREW_GOLD)
+void d3_TransformPointToRef(char* object, char* camera, float* position, float* out);
+#else
 void d3_TransformPointToRef(char*, char*, Vec3*, Vec3*);
+#endif
 void d3_UpdateObjectCameraTransform(char* object, char* parent, int force);
 
 #if defined(REBREW_GOLD)
@@ -43,7 +46,7 @@ unsigned char d3_GetObjectScreenRect(char* e, int* rect)
 		return 0;
 	}
 	if (*(int*) (e + 0x218) == 0) {
-		d3_TransformPointToView(e, d3_ActiveCamera, (float*) (e + 0x4c), v);
+		d3_TransformPointToRef(e, d3_ActiveCamera, (float*) (e + 0x4c), v);
 		inv = 1.0f / v[2];
 		x = d3_ProjectionDist * v[0] * inv + d3_ViewportCenterX;
 		y = d3_ProjectionScaleY * v[1] * inv + d3_ViewportCenterY;

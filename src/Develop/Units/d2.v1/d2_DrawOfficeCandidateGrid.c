@@ -20,7 +20,6 @@ int d2_AddElementToWindow();
 extern char str_1N7[5];
 extern char str_s_1N7[8];
 extern char str_1N5[5];
-int d2_SetElementEnabled();
 float gm_CalcEntityFavor(unsigned int, unsigned int, unsigned int);
 int io_FormatTextBuffer();
 int d2_ShowCenteredText();
@@ -29,7 +28,14 @@ int gm_MatchesTargetFilter(unsigned short, unsigned short, unsigned char*, int);
 /* ADDRESS: GOLDTL 0x005c9f10 */
 /* ADDRESS: GOLDDETL 0x005ab9a0 */
 /* ADDRESS: GOLDDE 0x005bdb60 */
-int d2_DrawOfficeCandidateGrid(int unused_window_id, int layout_mode, int target_filter_address, int candidate_count, void* itemsArg, unsigned short* reference_entity)
+int d2_DrawOfficeCandidateGrid(
+	int unused_window_id,
+	int layout_mode,
+	int target_filter_address,
+	int candidate_count,
+	void* itemsArg,
+	unsigned short* reference_entity
+)
 {
 	D2_OFFICE_CARD_ITEM* items = (D2_OFFICE_CARD_ITEM*) itemsArg;
 	D2_OFFICE_CARD_ITEM* item;
@@ -161,11 +167,7 @@ int d2_DrawOfficeCandidateGrid(int unused_window_id, int layout_mode, int target
 				}
 				io_FormatTextBuffer(buf, (int) str_1N7, *(unsigned short*) item->obj);
 				d2_ShowCenteredText(buf, x, item->y, 0xca, 0x56);
-				io_FormatTextBuffer(
-					buf,
-					(int) str_fmt_s,
-					(*(char*) ((int) item->obj + 9) ? 0x27b : 0x253) + title
-				);
+				io_FormatTextBuffer(buf, (int) str_fmt_s, (*(char*) ((int) item->obj + 9) ? 0x27b : 0x253) + title);
 				d2_ShowCenteredText(buf, x, item->y + 0xf, 0xca, 0x56);
 			}
 			if (item->obj != (int*) reference_entity && *(char*) ((int) item->obj + 2) != 6) {

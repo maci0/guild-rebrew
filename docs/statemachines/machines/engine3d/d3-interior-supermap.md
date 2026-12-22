@@ -82,4 +82,4 @@ stateDiagram-v2
 
 ## Notes
 
-- GOLD keeps the same test in d3_RefreshSceneForFlags with g_633df8 and d3sm_Build (d3_RefreshSceneForFlags.c:39).
+- GOLD keeps the same test in d3_InitUniverse with g_633df8 and d3sm_Rebuild (d3_RefreshSceneForFlags.c:39).

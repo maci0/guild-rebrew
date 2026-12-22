@@ -14,7 +14,7 @@ extern int d3_ObjectBasePathDir;
 
 /* ADDRESS: GOLD 0x00411960 */
 /* ADDRESS: GOLDDE 0x00411960 */
-int d3_AttachObjectAnim(char* object, char* name, unsigned int flags)
+int d3_ApplyObjectAnimation(char* object, char* name, unsigned int flags)
 {
 	char key[256];
 	char path[512];

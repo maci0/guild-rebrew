@@ -1,11 +1,11 @@
 /* clang-format off */
 #include "Develop/Units/d3/d3_object.h"
 /* clang-format on */
-char* d3_LoadModelTemplate(char*, char*);
+char* d3_LoadCachedModel(char*, char*);
 
 /* ADDRESS: GOLD 0x0044e190 */
 /* ADDRESS: GOLDDE 0x0044e190 */
-char* d3_AcquireModelTemplate(char* name, char* path)
+char* d3_AcquireModel(char* name, char* path)
 {
 	char first[256];
 	char second[256];
@@ -14,16 +14,16 @@ char* d3_AcquireModelTemplate(char* name, char* path)
 	int i;
 
 	d3_FormatModelVariantName(name, (int) path, 0, second, first);
-	result = d3_FindModelByName(first);
+	result = d3_FindCachedModel(first);
 	if (result == 0) {
-		result = d3_FindModelByName(second);
+		result = d3_FindCachedModel(second);
 		if (result == 0) {
-			result = d3_LoadModelTemplate(second, first);
+			result = d3_LoadCachedModel(second, first);
 			if (result != 0) {
 				++*(int*) (result + 0x1dc);
 			}
 			if (d3_FormatModelVariantName(name, (int) path, -1, second, first) != 0) {
-				extra = d3_LoadModelTemplate(second, first);
+				extra = d3_LoadCachedModel(second, first);
 				if (extra != 0) {
 					++*(int*) (extra + 0x1dc);
 				}
@@ -31,7 +31,7 @@ char* d3_AcquireModelTemplate(char* name, char* path)
 			if ((d3_ModelDetailMode & 0x7f) == 1) {
 				for (i = 1; i < 3; i++) {
 					if (d3_FormatModelVariantName(name, (int) path, i, second, first) != 0) {
-						extra = d3_LoadModelTemplate(second, first);
+						extra = d3_LoadCachedModel(second, first);
 						if (extra != 0) {
 							++*(int*) (extra + 0x1dc);
 						}

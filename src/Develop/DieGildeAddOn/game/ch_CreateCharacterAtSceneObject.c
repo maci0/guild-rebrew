@@ -34,8 +34,7 @@ void ch_PreloadCharacterMotions(Figure*, int, char*);
 void RegisterStatusText(Model*, int, int);
 
 #if defined(REBREW_GOLD)
-char* d3_FindSceneObjectGold(char* rootObj, int flags, char* matchPtr, char* matchName);
-#define d3_FindSceneObject d3_FindSceneObjectGold
+char* d3_FindSceneObject(char* rootObj, int flags, char* matchPtr, char* matchName);
 #endif
 
 /* ADDRESS: GOLDDETL 0x00522890 */

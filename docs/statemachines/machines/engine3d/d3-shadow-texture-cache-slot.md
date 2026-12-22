@@ -70,6 +70,6 @@ stateDiagram-v2
 - Binding (line 47) clears the previous owner's pointer (*t->owner = 0), so the shadow that lost its texture sees an empty record and has to ask again.
 - If nothing can be taken the function returns 0 and the shadow gets no texture in this frame (line 126).
 - The owner field index differs: owner[3] in the TL builds, owner[2] in Gold.
-- The texture is recreated only when size or flag differ (line 61). Gold calls d3_CreateSceneTexture and d3_ReleaseSceneResourceRef.
+- The texture is recreated only when size or flag differ (line 61). Gold calls d3_CreateSceneTexture and d3_ReleaseTexture.
 - The parent machine d3-shadow-map-slot belongs to another part. It has no state link to this machine. The caller is d3_UpdateNodeShadowMap.c line 194.
 - max_age has a placeholder initial value. The real one is set by d3s_CreateCache.

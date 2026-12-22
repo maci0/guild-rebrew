@@ -22,7 +22,7 @@ void d3_ReleaseAllRenderTextures(void)
 	texture = d3_TextureBank;
 	for (texture_index = 0; texture_index < d3_TextureBankCount; texture_index++, texture++) {
 		while (texture->level > 0) {
-			d3_ReleaseSceneResourceRef(texture);
+			d3_ReleaseTexture(texture);
 		}
 	}
 	m_FreeTracked(d3_TextureBank);

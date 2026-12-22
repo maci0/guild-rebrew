@@ -7,7 +7,7 @@
 void m_FreeTracked(void*);
 
 /* ADDRESS: GOLDDE 0x0045d800 */
-void d3_UnlinkSkyLayer(char* owner, char* n)
+void d3_RemoveSkyLayer(char* owner, char* n)
 {
 	char* p;
 
@@ -26,14 +26,14 @@ void d3_UnlinkSkyLayer(char* owner, char* n)
 			*(char**) (p + 0x28) = *(char**) (n + 0x28);
 		}
 	}
-	d3_ReleaseSceneResourceRef(*(SCENE_RESOURCE**) (n + 0x1c));
+	d3_ReleaseTexture(*(SCENE_RESOURCE**) (n + 0x1c));
 	m_FreeTracked(n);
 }
 
 void* m_alloc(int, int);
 
 /* ADDRESS: GOLDDE 0x0045d880 */
-void* d3_AddSkyLayer(
+void* d3_CreateSkyLayer(
 	char* owner,
 	int prepend,
 	const char* texName,
@@ -63,7 +63,7 @@ void* d3_AddSkyLayer(
 			node[3] = 0x3f800000;
 			node[4] = 0;
 			node[8] = style;
-			tex = d3_LoadTexture(texName, style, 0, 0);
+			tex = d3_LoadOrReuseTexture(texName, style, 0, 0);
 			node[7] = (unsigned int) tex;
 			if (tex != 0) {
 				d3_LoadTextureSurface(tex, 0);

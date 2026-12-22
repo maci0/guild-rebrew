@@ -9,7 +9,7 @@ int init_SpawnBuildingCharacter(int, int, int, int, int);
 /* Inferred name; native Gold citizen creation controlled by flags. */
 /* ADDRESS: GOLD 0x004fddb0 */
 /* ADDRESS: GOLDDE 0x004fddb0 */
-char* sim_CreateCitizenFromFlags(
+char* sim_CreateCitizenClient(
 	unsigned char flags,
 	int citizen_type,
 	int initial_age,
@@ -30,7 +30,7 @@ char* sim_CreateCitizenFromFlags(
 		}
 	}
 	else {
-		new_entity_slot = gm_CreateCharacterEntity(
+		new_entity_slot = gm_AllocClientSpieler(
 							  citizen_type,
 							  -1,
 							  -1,

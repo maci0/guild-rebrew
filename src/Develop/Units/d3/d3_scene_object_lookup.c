@@ -30,6 +30,7 @@ int d3_MatchSceneObjectCallback(char* obj, char** state)
 	return state[2] != obj;
 }
 
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x00445600 */
 /* ADDRESS: GOLDDETL 0x0043d390 */
 char* d3_FindSceneObject(char* rootObj, int flags, char* matchPtr, char* matchName)
@@ -53,3 +54,4 @@ char* d3_FindSceneObject(char* rootObj, int flags, char* matchPtr, char* matchNa
 	}
 	return state[2];
 }
+#endif

@@ -20,12 +20,12 @@ extern int g_5fe710;
 extern int d2_DialogButtonAction;
 
 int d2_LoadForm(short x, short y, char* name);
-void d2_CenterTopLevelWindows(int k);
+void d2_CenterDialogWindows(int k);
 void d2_SetOverlayAnimation(int unused_arg, int resource_id);
 int d2_SetForm(int k, int i);
 int io_AppendText(char* format_selector, ...);
-int d2_GetWindowChildByIndex(int a, int b);
-int d2_AddSpinControl(int x, int y, int owner, int other, int arg5, int* id2, int* id1, int* id3);
+int d2_GetFormWindow(int a, int b);
+int d2_CreateWindowScrollbar(int x, int y, int owner, int other, int arg5, int* id2, int* id1, int* id3);
 int vfs_ListFilesByExtension(char* dir, char* ext, FileSlot* out);
 int d2_GetWindowListItem(int group, int item, int index);
 void d2_SetElementValue(int id, ...);
@@ -36,7 +36,7 @@ void d2_AssignElementFont(int id, int value);
 int main_RunFrameLoop(int handler_fn, unsigned int flags);
 int sprintf(char* buffer, const char* format, ...);
 int d2_GetControlValue(int slot);
-void d2_FreeWindowSlot(int index);
+void d2_DestroyForm(int index);
 
 #define SELECT_CONTROL (d2_Controls + recs[i].id * 0x2ec)
 #define SELECT_SHOWN (*(int*) (SELECT_CONTROL + 0x4c))
@@ -66,12 +66,12 @@ int d2_OpenFileSelector(int wait, int mode, int title, char* a4, char* a5, char*
 	ok = -1;
 	result = 0;
 	dlg = d2_LoadForm(0, 0, "menu\\fileselector");
-	d2_CenterTopLevelWindows(dlg);
+	d2_CenterDialogWindows(dlg);
 	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(dlg, 2);
 	io_AppendText((char*) title);
 	d2_SetForm(dlg, 0);
-	d2_AddSpinControl(0x140, 0x100, d2_CurrentWindowId, d2_GetWindowChildByIndex(dlg, 1), 0x18, &w, &h, &field);
+	d2_CreateWindowScrollbar(0x140, 0x100, d2_CurrentWindowId, d2_GetFormWindow(dlg, 1), 0x18, &w, &h, &field);
 	memset(recs, 0, sizeof(recs));
 	count = vfs_ListFilesByExtension(a4, a5, recs);
 	flag = mode & 1;
@@ -120,7 +120,7 @@ int d2_OpenFileSelector(int wait, int mode, int title, char* a4, char* a5, char*
 			result = 1;
 		}
 	}
-	d2_FreeWindowSlot(dlg);
+	d2_DestroyForm(dlg);
 	return result;
 }
 #else

@@ -1,4 +1,3 @@
-#include <string.h>
 #include "Develop/DieGildeAddOn/command/cm_cutscene_packet_04.h"
 #include "Develop/DieGildeAddOn/command/cm_cutscene_packet_06.h"
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
@@ -6,6 +5,8 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 #include "Develop/client_types.h"
+
+#include <string.h>
 extern unsigned char io_LastKeyScancode;
 extern char str_empty[];
 extern char* d2_SelectedBuilding;
@@ -30,7 +31,6 @@ void d3_DestroyObject(int);
 void gm_SetMissionOverrideFlag(void);
 void cm_SendCopyEntityData(void*);
 int cm_RequestSysMessage(int, void*);
-void cm_EnqueueStagedPacket(void*);
 char* cm_GetCommandResult(int);
 int cm_SendAllocCharacter(int, int, int, int, int, int, char*);
 void gm_AddTime(pos14_7f4c00*, int, int, int);
@@ -39,23 +39,23 @@ extern char str_sitzend_aufstehen[];
 
 /* The slot table fields the hotkeys touch. */
 typedef struct HOTKEY_SLOT {
-	unsigned short id;       /* +0x000 */
-	unsigned char kind;      /* +0x002 */
-	unsigned char pad_3;     /* +0x003 */
-	int entity_id;           /* +0x004 */
-	unsigned char f_8;       /* +0x008 */
-	unsigned char f_9;       /* +0x009 */
-	char pad_a[0x1a];        /* +0x00a */
-	int f_24;                /* +0x024 */
-	char pad_28[0x28];       /* +0x028 */
-	unsigned short f_50;     /* +0x050 */
-	char pad_52[0xa];        /* +0x052 */
-	int f_5c;                /* +0x05c */
-	char pad_60[0x106];      /* +0x060 */
-	unsigned char f_166;     /* +0x166 */
-	char pad_167[0x4a];      /* +0x167 */
-	unsigned char f_1b1;     /* +0x1b1 */
-	char pad_1b2[0x6a];      /* +0x1b2 */
+	unsigned short id;   /* +0x000 */
+	unsigned char kind;  /* +0x002 */
+	unsigned char pad_3; /* +0x003 */
+	int entity_id;       /* +0x004 */
+	unsigned char f_8;   /* +0x008 */
+	unsigned char f_9;   /* +0x009 */
+	char pad_a[0x1a];    /* +0x00a */
+	int f_24;            /* +0x024 */
+	char pad_28[0x28];   /* +0x028 */
+	unsigned short f_50; /* +0x050 */
+	char pad_52[0xa];    /* +0x052 */
+	int f_5c;            /* +0x05c */
+	char pad_60[0x106];  /* +0x060 */
+	unsigned char f_166; /* +0x166 */
+	char pad_167[0x4a];  /* +0x167 */
+	unsigned char f_1b1; /* +0x1b1 */
+	char pad_1b2[0x6a];  /* +0x1b2 */
 } HOTKEY_SLOT;
 
 #define SLOTS ((HOTKEY_SLOT*) gm_EntitySlotTable)

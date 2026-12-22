@@ -17,13 +17,14 @@ extern unsigned char g_slot_table[];
 
 char* gm_SearchTable67(int id);
 unsigned short* gm_LookupEntityRecordById(int id);
+#if !defined(REBREW_GOLD)
 int d3_FindSceneObject(int rootObj, int flags, int matchPtr, char* name);
+#endif
 void he_CreateGfxInfo(unsigned char* p, char* fmt, int v);
 
 #if defined(REBREW_GOLD)
 #define g_7f4e68 ((int*) (g_slot_table + 0x1c8))
-char* d3_FindSceneObjectGold(char* rootObj, int flags, char* ptr, char* name);
-#define d3_FindSceneObject d3_FindSceneObjectGold
+char* d3_FindSceneObject(char* rootObj, int flags, char* ptr, char* name);
 #endif
 
 /* ADDRESS: GOLD 0x0053eb10 */

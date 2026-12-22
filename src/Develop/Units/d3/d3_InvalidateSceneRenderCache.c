@@ -2,24 +2,18 @@
 #include "Develop/Units/d3/d3_floor_gold.h"
 #include "Develop/Units/d3/d3_floor_tl.h"
 #ifdef REBREW_GOLD
-char d3_VisitSceneObjectsUntilStopped(
-	char* scene,
-	char* node,
-	unsigned int flags,
-	char (*callback)(char*, void*),
-	void* context
-);
-char d3_InvalidateObjectState(char* a, char b);
+char d3_VisitSceneObjects(char* scene, char* node, unsigned int flags, char (*callback)(char*, void*), void* context);
+char d3_InvalidateNodeRenderCacheCallback(char* a, char b);
 void d3_ResetSkyDomeVertices(char*, char);
 /* ADDRESS: GOLD 0x0043b6e0 */
 /* ADDRESS: GOLDDE 0x0043b6e0 */
 void d3_InvalidateSceneRenderCache(unsigned char a)
 {
-	d3_VisitSceneObjectsUntilStopped(
+	d3_VisitSceneObjects(
 		*(char**) &d3_ActiveScene,
 		0,
 		0x1ff,
-		(char (*)(char*, void*)) d3_InvalidateObjectState,
+		(char (*)(char*, void*)) d3_InvalidateNodeRenderCacheCallback,
 		(void*) (unsigned int) a
 	);
 	if (*(void**) &d3_ActiveSky != 0) {

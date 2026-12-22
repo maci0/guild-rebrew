@@ -36,10 +36,14 @@ extern unsigned int d3_TextureBankCount;
 /* ADDRESS: GOLD 0x00633f00 */
 extern int d3_TextureReloadResetState;
 
-void d3_ReleaseSceneResourceRef(SCENE_RESOURCE* resource);
-SCENE_RESOURCE* d3_LoadTexture(const char* name, unsigned int style, unsigned char flags, unsigned char control);
+#if defined(REBREW_GOLD)
+void d3_ReleaseTexture(SCENE_RESOURCE* resource);
+SCENE_RESOURCE* d3_LoadOrReuseTexture(const char* name, unsigned int style, unsigned char flags, unsigned char control);
+#endif
 void d3_ReleaseSceneResource(SCENE_RESOURCE* resource);
-void d3_ReplaceOwnerTexture(char* owner, const char* name);
+#if defined(REBREW_GOLD)
+void d3_SetSkyLayerTexture(char* owner, const char* name);
+#endif
 void d3_LoadTexturePaletteBmp(const char* name, void* tex);
 void d3_LoadTextureSurface(SCENE_RESOURCE* resource, int selector);
 

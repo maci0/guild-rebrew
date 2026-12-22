@@ -33,9 +33,6 @@ void d2_CenterDialogWindows(int);
 int d2_GetWindowListItem(int, int, int);
 void d2_SetForm(int, int);
 void d2_DrawPanelFrame(int, int, int);
-#if defined(REBREW_GOLD)
-#else
-#endif
 void d2_SetOverlayAnimation(int, int);
 void d2_SetMouseTooltip(char*);
 int io_AppendText(char*, ...);
@@ -45,7 +42,6 @@ int d2_PopulateInventoryGrid(int, void*, int, int, int);
 int d2_FindSelectedListRow(void*);
 int d2_CountActiveListRows(void*);
 int d2_SetLabelText(int, char*);
-int d2_SetSlotVisibility(int, int);
 int cm_GetCommandStatus(int);
 int cm_SendLogAction(char*);
 int cm_SendTraceEnd(char*);
@@ -66,7 +62,7 @@ char* itoa(int, char*, int);
 #define ADDR_7F4E18 ((int) (gm_EntitySlotTable + 0x178))
 #if defined(REBREW_GOLD)
 #define EXCH_FRAME d2_DrawWindowFrame
-#define EXCH_VISIBLE d2_ApplyElementEnabled
+#define EXCH_VISIBLE d2_SetSlotVisibility
 #define EXCH_CLEAR d2_ResetSelectedControl
 #define EXCH_FORM "locations\\geldleihe\\geldleihe_Wechsel"
 #define EXCH_EMPTY ""

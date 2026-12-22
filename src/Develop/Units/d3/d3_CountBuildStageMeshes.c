@@ -17,9 +17,10 @@ struct list {
 #include "Develop/Units/d3/client_scene_loader.h"
 
 void d3_SelectSceneContext(int, int);
-int d3_FindSceneObject(int rootObj, int flags, int matchPtr, char* matchName);
 #include "Develop/Units/d3/d3_gold_scene_lookup.h"
+#if !defined(REBREW_GOLD)
 void d3_VisitSceneObjects(int scene, int node, int flags, void* callback, struct list* context);
+#endif
 #ifdef REBREW_GOLD
 #include "d3_gold_scene_visit.h"
 #endif

@@ -54,16 +54,16 @@ stateDiagram-v2
 | 1 | Prechecks | automatic | `!slot_found` | Returned -1 | The office slot for the given key does not exist, so there is nothing to vote on. | `chosen = -1` |  | `d2_RunOfficeCandidateElection.c:55` |
 | 2 | Prechecks | automatic | `!template_found` | Returned -1 | The role of the office has no template entry, so the vote cannot be described. | `chosen = -1` |  | `d2_RunOfficeCandidateElection.c:58` |
 | 3 | Prechecks | automatic | `candidates == 0` | Returned -1 | None of the four candidate ids belongs to a living entity. | `chosen = -1` |  | `d2_RunOfficeCandidateElection.c:74` |
-| 4 | Prechecks | automatic |  | Countdown prompt | Headline text 0x12dc when fewer than two holders qualify (amt_CollectOfficeCandidates looks at no more than two office slots of the kind named in the role template and counts the holders for whom this office is the next step), 0x12dd otherwise. d2_DialogButtonAction is reset to -1. | `chosen = 4` | `amt_CollectOfficeCandidates` `ai_SelectOfficeCandidate` `d2_LoadForm` `d2_CenterForm` `d2_SetForm` `io_AppendText` `d2_GetWindowListItem` `d2_AddWindowSlider` `d2_UpdateProgressBar` | `d2_RunOfficeCandidateElection.c:78` |
+| 4 | Prechecks | automatic |  | Countdown prompt | Headline text 0x12dc when fewer than two holders qualify (amt_CollectOfficeCandidates looks at no more than two office slots of the kind named in the role template and counts the holders for whom this office is the next step), 0x12dd otherwise. d2_DialogButtonAction is reset to -1. | `chosen = 4` | `amt_CollectOfficeCandidates` `ai_SelectOfficeCandidate` `d2_LoadForm` `d2_CenterForm` `d2_SetForm` `io_AppendText` `d2_GetWindowListItem` `d2_AddWindowValueGauge` `d2_UpdateProgressBar` | `d2_RunOfficeCandidateElection.c:78` |
 | 5 | Countdown prompt | timeout |  | Countdown prompt | The countdown ran out before the player clicked. The vote the AI computed for the player is used. | `close_requested = 1` |  | `d2_RunOfficeCandidateElection.c:112` |
 | 6 | Countdown prompt | pick | `picked < candidates` | Countdown prompt | The result becomes the entity id of the clicked candidate (record +4). | `chosen = picked`<br>`close_requested = 1` |  | `d2_RunOfficeCandidateElection.c:117` |
-| 7 | Countdown prompt | frame | `close_requested` | Closed | The prompt window is removed and the session continues. |  | `d2_FreeWindowSlot` | `d2_RunOfficeCandidateElection.c:126` |
+| 7 | Countdown prompt | frame | `close_requested` | Closed | The prompt window is removed and the session continues. |  | `d2_DestroyForm` | `d2_RunOfficeCandidateElection.c:126` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `enter` | d2_RunOfficeCandidateElection(key, out, ids, flag) | A council session reaches a vote in which the local player may choose a candidate. |
+| `enter` | cut_ShowSessionDialog(key, out, ids, flag) | A council session reaches a vote in which the local player may choose a candidate. |
 | `pick` | Candidate button clicked | The player clicks one of the candidate buttons before the time is up. |
 | `timeout` | d2_UpdateProgressBar returns 0 | The countdown gauge ran out. The choice computed for the computer player stands. |
 | `frame` | main_RunFrameLoop returns | One pass of the modal frame loop has drawn the screen and read the mouse and keyboard. The dialog now looks at the result. |
@@ -83,7 +83,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunOfficeCandidateElection` | C source | RELOC | GOLD `0x004dab50` | [`d2_RunOfficeCandidateElection.c`](../../../../src/Develop/Units/d2.v1/d2_RunOfficeCandidateElection.c) |
+| `cut_ShowSessionDialog` | C source | RELOC | GOLD `0x004dab50` | [`d2_RunOfficeCandidateElection.c`](../../../../src/Develop/Units/d2.v1/d2_RunOfficeCandidateElection.c) |
 
 ## Notes
 

@@ -4,7 +4,7 @@
 
 #include <string.h>
 
-void d3_VisitSceneObjectsUntilStopped(int scene, int node, int flags, void* callback, int context);
+void d3_VisitSceneObjects(int scene, int node, int flags, void* callback, int context);
 void d3_TransformPoint(char* src, char* pos, float* out);
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int);
 BUILDING_RECORD* gm_FindNextFilteredEntity(void);
@@ -27,7 +27,7 @@ void d3_CollectUnusedSceneObjects(int name_prefix, char** list)
 
 	d3_PrefixObjectCount = 0;
 	d3_PrefixObjectList = list;
-	d3_VisitSceneObjectsUntilStopped((int) d3_ActiveScene, 0, 0x180, (void*) d3_CollectPrefixSceneObjects, name_prefix);
+	d3_VisitSceneObjects((int) d3_ActiveScene, 0, 0x180, (void*) d3_CollectPrefixSceneObjects, name_prefix);
 	for (i = 0; i < d3_PrefixObjectCount; i++) {
 		e = d3_PrefixObjectList[i];
 		if (e == 0) {

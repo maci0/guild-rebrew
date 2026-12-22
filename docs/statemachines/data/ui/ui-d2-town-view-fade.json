@@ -8,14 +8,14 @@
   "summary": "Screen transition between the 3D world HUD and the in-game options menu in the GOLD edition (the only callers are the options menu at 0x005d78c0 and d2_ShowGameOptions). Each direction creates a full screen BLACK overlay sprite, runs frames until the sprite reports that its fade is done (flag 4), swaps the screen content, then starts the opposite fade.",
   "sources": [
     {
-      "function": "d2_RunTownViewFadeIn",
+      "function": "d2_EnterMenuScreen",
       "file": "src/Develop/Units/d2.v1/d2_RunTownViewFadeIn.c",
       "module": "GOLD",
       "va": "0x005d70f0",
       "basis": "source"
     },
     {
-      "function": "d2_RunTownViewReturn",
+      "function": "d2_RestoreHudAfterPause",
       "file": "src/Develop/Units/d2.v1/d2_RunTownViewReturn.c",
       "module": "GOLD",
       "va": "0x005d71d0",
@@ -55,12 +55,12 @@
   "events": [
     {
       "id": "to-town",
-      "label": "d2_RunTownViewFadeIn()",
+      "label": "d2_EnterMenuScreen()",
       "doc": "The in-game options menu opens: GOLD 0x005d78c0, which loads form menu\\options, calls it first at 0x005d78e5. d2_ShowGameOptions also calls it at 0x005d7060 after rebuilding the HUD controls when byte 0x6f25ac is set."
     },
     {
       "id": "to-hud",
-      "label": "d2_RunTownViewReturn()",
+      "label": "d2_RestoreHudAfterPause()",
       "doc": "The options menu loop in 0x005d78c0 has ended (call at 0x005d7c72, after main_RunFrameLoop at 0x005d7c62)."
     },
     {

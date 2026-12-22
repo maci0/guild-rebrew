@@ -13,7 +13,7 @@ extern struct GOLD_SCENE_CONTEXT_SLOT g_fd7c50[64];
 
 void d3_SelectSceneContext(int, int);
 void d3_FreeQuadtreeNode(int);
-void d3_ClearScene(void);
+void d3_ClearSceneState(void);
 void d3sm_Destroy(int);
 
 /* ADDRESS: GOLD 0x0050d490 */
@@ -27,18 +27,18 @@ void d3_ClearAllSceneContexts(void)
 		d3_FreeQuadtreeNode(d3_SceneCellTree);
 		d3_SceneCellTree = 0;
 	}
-	d3_ClearScene();
+	d3_ClearSceneState();
 	for (i = 0; i < 0x2dc; i++) {
 		if (init_SceneContextIndices[i] > 0) {
 			d3_SelectSceneContext(init_SceneContextIndices[i], 0);
-			d3_ClearScene();
+			d3_ClearSceneState();
 			init_SceneContextIndices[i] = -1;
 		}
 	}
 	for (i = 0; i < 0x22; i++) {
 		if (d3_BuildingCategorySceneIndices[i] > 0) {
 			d3_SelectSceneContext(d3_BuildingCategorySceneIndices[i], 0);
-			d3_ClearScene();
+			d3_ClearSceneState();
 			d3_BuildingCategorySceneIndices[i] = -1;
 		}
 	}

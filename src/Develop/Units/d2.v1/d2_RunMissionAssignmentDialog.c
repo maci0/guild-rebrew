@@ -5,13 +5,13 @@ extern char str_N[3];
 
 char* gm_LookupMissionSpec(int key);
 int d2_LoadForm(int, int, char*);
-void d2_CenterTopLevelWindows(int);
+void d2_CenterDialogWindows(int);
 int d2_SetForm(int, int);
 void io_AppendText(int);
 int sprintf(char*, char*, ...);
 int d3snd_PlaySoundEffect(int, int, char*, int);
 int main_RunFrameLoop(int (*)(int, int), int);
-void d2_FreeWindowSlot(int);
+void d2_DestroyForm(int);
 int sb_CheckVoicePlaying(int);
 void sb_StopVoice(int, int);
 
@@ -29,7 +29,7 @@ int d2_RunMissionAssignmentDialog(int key, int context)
 	result = 0;
 	spec = gm_LookupMissionSpec(key);
 	form = d2_LoadForm(0, 0, "special\\mission");
-	d2_CenterTopLevelWindows(form);
+	d2_CenterDialogWindows(form);
 	d2_SetForm(form, 1);
 	io_AppendText(*(int*) (spec + 8) + 1);
 	io_AppendText((int) &str_N);
@@ -50,7 +50,7 @@ int d2_RunMissionAssignmentDialog(int key, int context)
 		loop = main_RunFrameLoop(d2_RunMissionAssignmentDialog, context);
 	}
 	if (form != -1) {
-		d2_FreeWindowSlot(form);
+		d2_DestroyForm(form);
 	}
 	if (sb_CheckVoicePlaying(sound) != 0) {
 		sb_StopVoice(sound, 0x19);

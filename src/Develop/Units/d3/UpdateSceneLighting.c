@@ -26,21 +26,21 @@ extern int d3_ActiveScene;
 extern unsigned char d3_LightingUpdatePending;
 extern int d3_CurrentFloor;
 
-extern char d3_VisitSceneObjectsUntilStopped(
+extern char d3_VisitSceneObjects(
 	char* scene,
 	char* node,
 	unsigned int flags,
 	char (*callback)(char*, void*),
 	void* context
 );
-extern char d3_VisitSceneNodes(char* scene, char* node, unsigned int flags, void (*callback)(char*));
-extern void d3_RebuildFloorLightMask(D3_FLOOR_GOLD* self);
+extern char d3_TraverseSceneObjects(char* scene, char* node, unsigned int flags, void (*callback)(char*));
+extern void d3_UpdateFloorLighting(D3_FLOOR_GOLD* self);
 extern char d3_FreeObjectLightNodes(char* node, void* context);
 extern void d3_UpdateObjectLighting(char* node);
 
 /* ADDRESS: GOLD 0x00453890 */
 /* ADDRESS: GOLDDE 0x004538a0 */
-void d3_UpdateSceneLighting(byte mode)
+void UpdateSceneLighting(byte mode)
 {
 	d3_SceneRenderLock = d3_SceneRenderLock + 1;
 	LightingUpdateCount = LightingUpdateCount + 1;
@@ -51,16 +51,16 @@ void d3_UpdateSceneLighting(byte mode)
 		}
 	}
 	else if (mode > 1) {
-		d3_VisitSceneNodes((char*) d3_ActiveScene, (char*) 0, 0x40, d3_UpdateObjectLighting);
+		d3_TraverseSceneObjects((char*) d3_ActiveScene, (char*) 0, 0x40, d3_UpdateObjectLighting);
 		goto lDone;
 	}
 
-	d3_VisitSceneObjectsUntilStopped((char*) d3_ActiveScene, (char*) 0, 2, d3_FreeObjectLightNodes, (void*) 0);
+	d3_VisitSceneObjects((char*) d3_ActiveScene, (char*) 0, 2, d3_FreeObjectLightNodes, (void*) 0);
 	d3_LightingUpdatePending = 1;
 
 lDone:
 	if (d3_CurrentFloor != 0) {
-		d3_RebuildFloorLightMask((D3_FLOOR_GOLD*) d3_CurrentFloor);
+		d3_UpdateFloorLighting((D3_FLOOR_GOLD*) d3_CurrentFloor);
 	}
 
 	d3_SceneRenderLock = d3_SceneRenderLock - 1;

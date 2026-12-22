@@ -73,5 +73,5 @@ stateDiagram-v2
 - There is one marker slot for each of 0x300 character slots. A slot whose character vanished is skipped, so its marker element is left as it is until the dialog ends.
 - World coordinates are stretched outward by up to 51 pixels toward the map edge before they are used.
 - The emblem picture is the owner's field +0x54 minus 0x53.
-- GOLD uses d2_CreateElementAt, d2_MoveElement and d2_DestroyGuiElement and other field offsets; the logic is the same.
+- GOLD uses d2_CreateElementAt, d2_MoveElement and d2_DestroyElement and other field offsets; the logic is the same.
 - No marker is created when the character has no related object (+0x204 is 0), when the employer slot is 0xffff, or when d2_CreateElement returns -1; the slot then stays free and is tried again next frame.

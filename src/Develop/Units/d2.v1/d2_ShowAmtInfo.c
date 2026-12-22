@@ -40,7 +40,7 @@ void d2_RunAmtCandidatesDialog(int office);
 
 /* ADDRESS: GOLD 0x005c1c70 */
 /* ADDRESS: GOLDDE 0x005c1b20 */
-void d2_RunModalDialogAndRestoreCamera(void)
+void d2_RunAmtCandidatesMenu(void)
 {
 	d2_RunAmtChamberMenu((void*) d2_RunAmtCandidatesDialog, (int) txt_TextEntries[140], 1);
 	d3_EndCameraAndUiMode();

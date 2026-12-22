@@ -4,7 +4,7 @@ Generated from [`data/game-rules/character-entity-create.json`](../../data/game-
 
 [Atlas](../../README.md) / [game-rules](README.md) / [All systems of the game](../app/game-systems.md) / [Game rules overview](game-rules-overview.md) / [People and dynasties](map-game-rules-people.md)
 
-gm_CreateCharacterEntity (Gold) claims one of the 768 entity slots and fills a new character. Preset characters and rulers take short paths. Everyone else is built from the parents when both exist, otherwise as a founder with a new family id.
+gm_AllocClientSpieler (Gold) claims one of the 768 entity slots and fills a new character. Preset characters and rulers take short paths. Everyone else is built from the parents when both exist, otherwise as a founder with a new family id.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/character-entity-create)
 
@@ -80,7 +80,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `create` | gm_CreateCharacterEntity(kind, mother, father, ...) | The game needs a new person: a townsman at start, a newborn child, a player or a ruler. |
+| `create` | gm_AllocClientSpieler(kind, mother, father, ...) | The game needs a new person: a townsman at start, a newborn child, a player or a ruler. |
 
 ## Variables
 
@@ -100,7 +100,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_CreateCharacterEntity` | native disassembly | SIZE_MISMATCH | GOLD `0x00507690` | [`gm_CreateCharacterEntity.c`](../../../../src/Develop/DieGildeAddOn/game/gm_CreateCharacterEntity.c) |
+| `gm_AllocClientSpieler` | native disassembly | SIZE_MISMATCH | GOLD `0x00507690` | [`gm_CreateCharacterEntity.c`](../../../../src/Develop/DieGildeAddOn/game/gm_CreateCharacterEntity.c) |
 
 ## Notes
 

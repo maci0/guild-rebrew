@@ -117,7 +117,7 @@
       "to": "freed",
       "event": "exit-done",
       "src": "evt_RequestScriptExit.c:38",
-      "doc": "A later evt_RequestScriptExit call for the script (from the script itself through ecmd_ExitScript, or from another stop command) finds mask 2 set and frees it."
+      "doc": "A later evt_RequestScriptExit call for the script (from the script itself through StopScript, or from another stop command) finds mask 2 set and frees it."
     }
   ]
 }

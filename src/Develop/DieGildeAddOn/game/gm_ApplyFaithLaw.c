@@ -22,8 +22,8 @@ typedef struct FAITH_SLOT {
 } FAITH_SLOT;
 extern FAITH_SLOT g_slot_table[];
 #if defined(REBREW_GOLD)
-int gm_SubmitCrimeReport(int, int, int, int, int);
-#define GM_RECORD_CRIME gm_SubmitCrimeReport
+int gm_TryRecordCrime(int, int, int, int, int);
+#define GM_RECORD_CRIME gm_TryRecordCrime
 #define FAITH_SCAN_START 0x770b82
 #else
 int gm_TryRecordCrime(int, int, int, int, int);

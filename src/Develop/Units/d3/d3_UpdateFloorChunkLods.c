@@ -3,7 +3,7 @@
 #include <math.h>
 
 float* d3_BuildFloorChunkBounds(char* floor, char* chunk, int gridX, int gridY);
-unsigned char d3_CalcBoxFrustumMask(float* box, float* pmin, float* pmax);
+unsigned char d3_TestBoxAgainstFrustum(float* box, float* pmin, float* pmax);
 unsigned char d3_SelectFloorChunkLod(char* floor, char* cell, float meanRadius, int count);
 
 /* ADDRESS: GOLD 0x004437f0 */
@@ -30,7 +30,7 @@ unsigned char d3_UpdateFloorChunkLods(char* floor)
 	for (y = 0; y < 8; y++) {
 		for (x = 0; x < 8; x++) {
 			box = d3_BuildFloorChunkBounds(floor, cell - 0x50, x, y);
-			cell[0x12] = d3_CalcBoxFrustumMask(box, (float*) cell, (float*) (cell + 4));
+			cell[0x12] = d3_TestBoxAgainstFrustum(box, (float*) cell, (float*) (cell + 4));
 			if (cell[0x12] & 0x40) {
 				cell[0x0e] = 0;
 			}

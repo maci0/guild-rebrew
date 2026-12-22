@@ -5,13 +5,7 @@
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 char d3_FreeObjectLightNodes(char*, int);
-char d3_VisitSceneObjectsUntilStopped(
-	char* scene,
-	char* node,
-	unsigned int flags,
-	char (*callback)(char*, void*),
-	void* context
-);
+char d3_VisitSceneObjects(char* scene, char* node, unsigned int flags, char (*callback)(char*, void*), void* context);
 char d3_ClearMatchingAuxSlot(char* this, int id);
 
 /* ADDRESS: GOLD 0x0043c670 */
@@ -48,9 +42,9 @@ void d3_CleanupObjectResources(D3_OBJECT_VIEW_GOLD* o)
 	if (o->f_218.s32 == 6 || (o->f_218.s32 == 5 && o->f_0 == 'r')) {
 		d3_FreeObjectLightNodes((char*) o, 0);
 	}
-	d3_VisitSceneObjectsUntilStopped(scene, 0, 7, (char (*)(char*, void*)) d3_FreeObjectLightNodes, o);
+	d3_VisitSceneObjects(scene, 0, 7, (char (*)(char*, void*)) d3_FreeObjectLightNodes, o);
 	if (o->f_218.s32 == 8) {
-		d3_VisitSceneObjectsUntilStopped(scene, 0, 0x40, (char (*)(char*, void*)) d3_ClearMatchingAuxSlot, o);
+		d3_VisitSceneObjects(scene, 0, 0x40, (char (*)(char*, void*)) d3_ClearMatchingAuxSlot, o);
 	}
 	if ((o->f_211.c & 4) != 0) {
 		d3_CleanupObjectAuxSlots((D3_OBJECT*) o);

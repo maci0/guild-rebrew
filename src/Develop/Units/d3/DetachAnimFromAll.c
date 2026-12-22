@@ -12,7 +12,9 @@ struct query_40f400 {
 	char flag;
 };
 
+#if !defined(REBREW_GOLD)
 void d3_VisitSceneObjects(char* scene, int node, int flags, char (*callback)(int, int), struct query_40f400* context);
+#endif
 #include "Develop/Units/d3/d3_gold_scene_visit.h"
 
 /* Script command: runs the name query callback over every object of the

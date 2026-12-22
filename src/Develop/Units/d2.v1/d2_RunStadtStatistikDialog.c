@@ -61,7 +61,6 @@ int d2_TutorialAllowsFlag(int a1);
 void d2_DispatchTutorialInput(int a, int b, int c, int d);
 int d2_LoadForm(short x, short y, char* name);
 void d2_SetOverlayAnimation(int unused_arg, int resource_id);
-void d2_CenterTopLevelWindows(int k);
 int d2_SetForm(int k, int i);
 int io_AppendText(char* format_selector, ...);
 float gm_GetCityStatsSummary(char* p);
@@ -73,7 +72,6 @@ void d2_SetElementValue(int id, ...);
 void d2_DrawLine(int x0, int y0, int x1, int y1, unsigned char a4, unsigned char a5, unsigned char a6);
 int d2_GetControlValue(int slot);
 int main_RunFrameLoop(int a0, unsigned int flags);
-void d2_FreeWindowSlot(int index);
 /* ADDRESS: GOLD 0x005c8050 */
 /* ADDRESS: GOLDDE 0x005c7f00 */
 void d2_RunStadtStatistikDialog(void)
@@ -116,7 +114,7 @@ void d2_RunStadtStatistikDialog(void)
 	d2_DispatchTutorialInput(0x0c, 0, 0, 0);
 	dlg = d2_LoadForm(0, 0, "panel\\statistik_stadt");
 	d2_SetOverlayAnimation(0, 0);
-	d2_CenterTopLevelWindows(dlg);
+	d2_CenterDialogWindows((int) dlg);
 	d2_SetForm(dlg, 1);
 	io_AppendText((char*) 0x1f0e, (char*) &g_7e3f60[g_6f1bc5], &g_770ae0);
 	gm_GetCityStatsSummary((char*) gfx.f);
@@ -174,7 +172,7 @@ void d2_RunStadtStatistikDialog(void)
 			g_6f22a0 = 1;
 		}
 	} while (main_RunFrameLoop((int) d2_RunStadtStatistikDialog, 0x657c7) != 0);
-	d2_FreeWindowSlot(dlg);
+	d2_DestroyForm((int) dlg);
 	d2_DispatchTutorialInput(0x0c, 0, 1, 0);
 }
 #else
@@ -203,7 +201,6 @@ extern double dbl_2_5;
 int d2_TutorialAllowsFlag(int a);
 void d2_DispatchTutorialInput(int a, int b, int c, int d);
 char* d2_LoadForm(int a, int b, char* name);
-void d2_CenterDialogWindows(char* dlg);
 void d2_SetForm(char* dlg, int page);
 void d2_SetOverlayAnimation(int a, int b);
 int io_AppendText(char*, ...);
@@ -214,7 +211,6 @@ void d2_DrawLine(int x1, int y1, int x2, int y2, int r, int g, int b);
 void io_FormatTextBuffer(char* buf, int id, ...);
 int d2_GetControlValue(int id);
 int main_RunFrameLoop(void* handler_fn, int flags);
-void d2_DestroyForm(char* dlg);
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern double dbl_1_0_alt;
 extern char gm_CityDisplayNames[];
@@ -228,16 +224,12 @@ extern double dbl_2_5;
 #define STATS_WINDOW_WIDTH (((GOLD_GUI_WINDOW*) d2_Windows)[d2_CurrentWindowId].width)
 #define STATS_POSITIVE_VALUE gfx.f[3]
 #define dbl_1_0 dbl_1_0_alt
-#elif defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x5b5b40: addresses read from its body (D18) */
-#else
 #endif
-#if !defined(REBREW_GOLD)
 #define STATS_FORM "panel\\statistik_stadt"
 #define STATS_VALUE_05C (((D2_CONTROL_TL*) d2_Controls)[n].value_05c)
 #define STATS_VALUE_058 (((D2_CONTROL_TL*) d2_Controls)[n].value_058)
 #define STATS_WINDOW_WIDTH (((D2_WIN*) d2_Windows)[d2_CurrentWindowId].width)
 #define STATS_POSITIVE_VALUE gfx.f[3]
-#endif
 /* ADDRESS: GOLDTL 0x005d42e0 */
 /* ADDRESS: GOLDDETL 0x005b5b40 */
 void d2_RunStadtStatistikDialog(void)
@@ -277,7 +269,7 @@ void d2_RunStadtStatistikDialog(void)
 	d2_DispatchTutorialInput(0xc, 0, 0, 0);
 	dlg = d2_LoadForm(0, 0, STATS_FORM);
 	d2_SetOverlayAnimation(0, 0);
-	d2_CenterDialogWindows(dlg);
+	d2_CenterDialogWindows((int) dlg);
 	d2_SetForm(dlg, 1);
 	io_AppendText((char*) (0x1f0e), (int) gm_ActiveTownIndex * 0x2f4 + (int) gm_CityDisplayNames, (int) &gm_GameTime);
 	gm_GetCityStatsSummary(&gfx);
@@ -338,7 +330,7 @@ void d2_RunStadtStatistikDialog(void)
 			break;
 		}
 	}
-	d2_DestroyForm(dlg);
+	d2_DestroyForm((int) dlg);
 	d2_DispatchTutorialInput(0xc, 0, 1, 0);
 }
 #endif

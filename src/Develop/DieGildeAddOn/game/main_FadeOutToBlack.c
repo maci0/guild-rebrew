@@ -37,12 +37,11 @@ void d2_ClearSurface(int);
 void d2_ReleaseOverlaySprite(unsigned char*);
 
 #if defined(REBREW_GOLD)
-void d2_FreeWindowSlot(int);
+void d2_DestroyForm(int);
 unsigned char* d2_CreateOverlaySprite(int, int, int, int, char*, int, int);
 void d2_FreeOverlaySprite(unsigned char*);
 #define d2_LoadingScreenTimerCallback ((TIMER_CALLBACK) d2_NoOp)
 #define d2_StartScreenFade d2_CreateOverlaySprite
-#define d2_DestroyForm d2_FreeWindowSlot
 #define d2_ReleaseOverlaySprite d2_FreeOverlaySprite
 #define FADE_BLACK_NAME str_BLACK
 #else

@@ -55,7 +55,7 @@ void d2_StepFadeOverlay(FadeOverlay* s)
 			m_FreeTracked(s->src);
 			s->src = 0;
 		}
-		d2_DestroyGuiElement(s->gui_id);
+		d2_DestroyElement(s->gui_id);
 		m_FreeTracked(s);
 		*(int*) 0xf8abc8 = 0;
 	}

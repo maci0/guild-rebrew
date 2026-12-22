@@ -43,14 +43,20 @@ int d2_LoadForm(int, int, char*);
 void d2_PositionFormWindows(int, int);
 void d2_CenterForm(int, int);
 void d2_SetForm(int, int);
+#if !defined(REBREW_GOLD)
 int d2_InitWindowBounds(int);
+#endif
 int io_AppendText(char*, ...);
 int d2_CreateButtonRow(int, int, int*, int, int, int, int);
+#if !defined(REBREW_GOLD)
 int d2_SetElementEnabled(int, int);
+#endif
 int main_RunFrameLoop(int, int);
 int d2_OpenMessageBox(int, int);
 int nt_ListenForServerAnnouncements(int, int, char*, int);
+#if !defined(REBREW_GOLD)
 int d2_DestroyForm(int);
+#endif
 int d2_ClearWindowChildren(int, int);
 int d2_ClearRadioGroup(int);
 int d2_CreateRadioGroup(int n, ...);
@@ -81,13 +87,10 @@ extern char lb_SavedPlayerLastName[16];
 #define ADDR_9BADA0 ((int) lb_SavedPlayerFirstName)
 #define ADDR_9BADB0 ((int) lb_SavedPlayerLastName)
 #if defined(REBREW_GOLD)
-void d2_UpdateWindowSpriteBounds(int);
-void d2_SetElementEnabledVisibility(int, int);
-void d2_FreeWindowSlot(int);
+void d2_InitWindowBounds(int);
+void d2_SetElementEnabled(int, int);
+void d2_DestroyForm(int);
 void d2_AssignElementFont(int, int);
-#define d2_InitWindowBounds d2_UpdateWindowSpriteBounds
-#define d2_SetElementEnabled d2_SetElementEnabledVisibility
-#define d2_DestroyForm d2_FreeWindowSlot
 #define d2_SetElementFont d2_AssignElementFont
 #define BROWSER_CONTROL_STRIDE 0x2ec
 #define BROWSER_CONTROL_FLAGS 0x4c

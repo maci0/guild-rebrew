@@ -75,7 +75,6 @@ char* gm_StartFilteredEntitySearch(int, int, int);
 char* gm_FindNextFilteredEntity(void);
 void d3_TransformPoint(int, int, float*);
 int gm_GetEntityRelation(int a, int i);
-int gm_AllocClientSpieler(int a, int b, int c, int d, int e, int f, int g, int h);
 int init_SpawnBuildingCharacter(int, int, int, int, int);
 int d2_ReadBmp24Dimensions(const char* name);
 int d2_LoadBmp24Surface(char* path);

@@ -2,8 +2,6 @@
 #include <string.h>
 #include "Develop/Units/d2.v1/d2_file_obj.h"
 /* clang-format on */
-#ifndef REBREW_GOLD
-#endif
 /* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* clang-format on */
@@ -14,7 +12,7 @@
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 /* clang-format on */
 
-void* gfx_CreateSurface(int* desc, int mode);
+void* d2_CreateSurface(int* desc, int mode);
 void d2_ClearSurface(void* surf);
 void d2_LockSurface(void* surf);
 void d2_DrawShapeFrame(int x, int y, void* surf, void* res, int frame);
@@ -98,7 +96,7 @@ int d2_CreateValueGauge(int x, int y, int barLength, int value, int maxValue, in
 	memset(desc, 0, sizeof(desc));
 	desc[1] = surfW * 3;
 	desc[2] = surfH * 3;
-	*(void**) ((char*) &d2_Controls[id] + 0x98) = gfx_CreateSurface(desc, 0xb);
+	*(void**) ((char*) &d2_Controls[id] + 0x98) = d2_CreateSurface(desc, 0xb);
 	if (*(void**) ((char*) &d2_Controls[id] + 0x98) == 0) {
 		ReportClientMessage("d2_OpenSlider:Could not create surface...");
 		return -1;

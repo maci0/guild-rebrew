@@ -10,22 +10,27 @@ struct room_4066d0 {
 extern char tp_ch_PathGrid[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
+#if !defined(REBREW_GOLD)
 int d3_GetContextIndex(int);
+#endif
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
 void d3_SelectSceneContext(int, int);
+#if !defined(REBREW_GOLD)
 char* d3_FindSceneObject(int rootObj, int flags, int matchPtr, char* matchName);
+#endif
 void d3_TransformPoint(char*, char*, float*);
+#if !defined(REBREW_GOLD)
 char d3sm_3D2SuperMap(char*, float*, int*, int*, float*);
+#endif
 
 #if defined(REBREW_GOLD)
 /* Native405bb0..405bbd select the 992-byte Gold scene record. */
 #define GATE_SCENE_MAP(room) (((char**) tp_ch_PathGrid)[(room) * 248])
-int d3_GetSceneContextIndex(char*);
-char* d3_FindSceneObjectGold(char* rootObj, int flags, char* matchPtr, char* matchName);
-char d3_SampleHeightmap(float*, float*, int*, int*, float*);
-#define d3_GetContextIndex(object) d3_GetSceneContextIndex((char*) (object))
-#define d3_FindSceneObject d3_FindSceneObjectGold
-#define d3sm_3D2SuperMap(map, pos, x, y, height) d3_SampleHeightmap((float*) (map), pos, x, y, height)
+int d3_GetContextIndex(char*);
+char* d3_FindSceneObject(char* rootObj, int flags, char* matchPtr, char* matchName);
+char d3sm_3D2SuperMap(float*, float*, int*, int*, float*);
+#define d3_GetContextIndex(object) d3_GetContextIndex((char*) (object))
+#define d3sm_3D2SuperMap(map, pos, x, y, height) d3sm_3D2SuperMap((float*) (map), pos, x, y, height)
 #else
 #define GATE_SCENE_MAP(room) (((struct room_4066d0*) tp_ch_PathGrid)[room].map)
 #endif

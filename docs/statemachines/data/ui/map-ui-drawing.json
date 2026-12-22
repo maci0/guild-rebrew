@@ -116,7 +116,7 @@
     },
     {
       "file": "src/Develop/Units/d2.v1/gfx_CreateSurface.c",
-      "function": "gfx_CreateSurface",
+      "function": "d2_CreateSurface",
       "module": "GOLD",
       "va": "0x00478cb0",
       "basis": "native"

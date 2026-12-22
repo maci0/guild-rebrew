@@ -82,7 +82,7 @@ struct Node {
 void vfs_WriteByte(int, unsigned char);
 void vfs_WriteCString(int, char*);
 void vfs_WriteVec3(int, float*);
-void vfs_WriteDword(int, int);
+void vfs_WriteInt(int, int);
 void ReportClientMessage(const char*);
 void d3_WriteEventTable(int, void*);
 
@@ -113,9 +113,9 @@ void wr_object(int stream, Node* n)
 	else {
 		vfs_WriteCString(stream, n->name);
 	}
-	vfs_WriteDword(stream, n->i200);
-	vfs_WriteDword(stream, n->i220);
-	vfs_WriteDword(stream, kind);
+	vfs_WriteInt(stream, n->i200);
+	vfs_WriteInt(stream, n->i220);
+	vfs_WriteInt(stream, kind);
 	vfs_WriteByte(stream, n->type == 1);
 	switch (kind) {
 	case d3_OBJECT_HIDDEN:
@@ -127,9 +127,9 @@ void wr_object(int stream, Node* n)
 		vfs_WriteByte(stream, (n->b212 >> 4) & 1);
 		vfs_WriteByte(stream, (n->b212 >> 5) & 1);
 		vfs_WriteByte(stream, (n->b212 >> 6) & 1);
-		vfs_WriteDword(stream, n->i214);
+		vfs_WriteInt(stream, n->i214);
 		if (n->model != 0) {
-			vfs_WriteDword(stream, n->model->count);
+			vfs_WriteInt(stream, n->model->count);
 			if (n->model->count > 0) {
 				strcpy(buf, n->model->name);
 				p = strrchr(buf, '_');
@@ -140,7 +140,7 @@ void wr_object(int stream, Node* n)
 			}
 		}
 		else {
-			vfs_WriteDword(stream, 0);
+			vfs_WriteInt(stream, 0);
 		}
 	case 2:
 	case d3_OBJECT_CAMERA:
@@ -158,7 +158,7 @@ void wr_object(int stream, Node* n)
 		break;
 	case 0:
 		vfs_WriteByte(stream, n->b211 & 1);
-		vfs_WriteDword(stream, n->i68);
+		vfs_WriteInt(stream, n->i68);
 		vfs_WriteVec3(stream, &n->pos.x);
 		vfs_WriteVec3(stream, &n->v5c.x);
 		vfs_WriteVec3(stream, &n->v90.x);
@@ -169,23 +169,23 @@ void wr_object(int stream, Node* n)
 	case 8:
 		vfs_WriteByte(stream, (n->flags >> 5) & 1);
 		vfs_WriteByte(stream, (n->b211 >> 4) & 1);
-		vfs_WriteDword(stream, *(int*) &n->v90.x);
-		vfs_WriteDword(stream, *(int*) &n->v90.y);
-		vfs_WriteDword(stream, *(int*) &n->v90.z);
+		vfs_WriteInt(stream, *(int*) &n->v90.x);
+		vfs_WriteInt(stream, *(int*) &n->v90.y);
+		vfs_WriteInt(stream, *(int*) &n->v90.z);
 		vfs_WriteVec3(stream, &n->v5c.x);
 		vfs_WriteVec3(stream, &n->pos.x);
 		vfs_WriteVec3(stream, &n->v84.x);
-		vfs_WriteDword(stream, n->data->i19c);
-		vfs_WriteDword(stream, n->data->i1a0);
+		vfs_WriteInt(stream, n->data->i19c);
+		vfs_WriteInt(stream, n->data->i1a0);
 		for (i = 0; i < 7; i++) {
-			vfs_WriteDword(stream, n->data->items[i].i28);
-			vfs_WriteDword(stream, n->data->items[i].i24);
-			vfs_WriteDword(stream, n->data->items[i].i2c);
+			vfs_WriteInt(stream, n->data->items[i].i28);
+			vfs_WriteInt(stream, n->data->items[i].i24);
+			vfs_WriteInt(stream, n->data->items[i].i2c);
 			vfs_WriteVec3(stream, &n->data->items[i].c.x);
 			vfs_WriteVec3(stream, &n->data->items[i].a.x);
 			vfs_WriteVec3(stream, &n->data->items[i].b.x);
-			vfs_WriteDword(stream, n->data->items[i].i30);
-			vfs_WriteDword(stream, n->data->items[i].i34);
+			vfs_WriteInt(stream, n->data->items[i].i30);
+			vfs_WriteInt(stream, n->data->items[i].i34);
 		}
 		break;
 	default:

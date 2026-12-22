@@ -3,9 +3,9 @@ extern int d3_CurrentContextIndex;
 extern char str_sp_fmt_i[];
 
 void d3_SelectSceneContext(int, int);
-int d3_FindSceneObjectGold(char*, int, char*, char*);
+int d3_FindSceneObject(char*, int, char*, char*);
 void d3_TransformPoint(char*, char*, int*);
-int gm_LookupPortraitSpec(unsigned int);
+int gm_SelectEntityHeadSet(unsigned int);
 char* ch_CreateAtPosition(char*, float*);
 int sprintf(char*, const char*, ...);
 void d3_SetObjectRotation(char*, int*);
@@ -44,7 +44,7 @@ int ch_SpawnEntityCharacter(char* entity, int sceneCtx, int* posPtr, int* rotPtr
 	}
 	d3_SelectSceneContext(sceneCtx, 1);
 	if (dummyName != 0) {
-		dummy_or_head_set = (int) d3_FindSceneObjectGold((char*) parentObj, 0x100, (char*) 0, (char*) dummyName);
+		dummy_or_head_set = (int) d3_FindSceneObject((char*) parentObj, 0x100, (char*) 0, (char*) dummyName);
 		if (dummy_or_head_set != 0) {
 			found = 1;
 		}
@@ -58,7 +58,7 @@ int ch_SpawnEntityCharacter(char* entity, int sceneCtx, int* posPtr, int* rotPtr
 			*(int*) &opt[1] = pos[1];
 			*(int*) &opt[2] = pos[2];
 		}
-		dummy_or_head_set = gm_LookupPortraitSpec(*(unsigned short*) entity);
+		dummy_or_head_set = gm_SelectEntityHeadSet(*(unsigned short*) entity);
 		if (dummy_or_head_set != 0) {
 			character_asset_name = (char*) (dummy_or_head_set + 4);
 			*(char**) (entity + 0x184) = ch_CreateAtPosition(character_asset_name, opt);

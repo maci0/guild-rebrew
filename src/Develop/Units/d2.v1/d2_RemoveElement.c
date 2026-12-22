@@ -1,5 +1,5 @@
 #ifdef REBREW_GOLD
-void d2_DestroyGuiElement(int slot);
+void d2_DestroyElement(int slot);
 #else
 void d2_DestroyElement(int slot);
 #endif
@@ -11,7 +11,7 @@ void d2_DestroyElement(int slot);
 void d2_RemoveElement(int slot)
 {
 #ifdef REBREW_GOLD
-	d2_DestroyGuiElement(slot);
+	d2_DestroyElement(slot);
 #else
 	d2_DestroyElement(slot);
 #endif

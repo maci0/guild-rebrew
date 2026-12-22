@@ -6,7 +6,7 @@ extern int evt_CallScriptFunction(char*, int, int);
 extern char* evt_CurrentScript;
 /* ADDRESS: GOLD 0x0040b680 */
 /* ADDRESS: GOLDDE 0x0040b680 */
-char* ecmd_RunScriptWithArgument(int* name, int* value)
+char* ecmd_RunScriptInt(int* name, int* value)
 {
 	EVT_SCRIPT_RECORD* p;
 	p = evt_LoadGfxScript(*name);

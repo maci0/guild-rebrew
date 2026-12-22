@@ -1,5 +1,5 @@
 #if defined(REBREW_GOLD)
-void d3_ReleaseResourceSlot(int* holder);
+void d3_ReleaseMeshSlotTextures(int* holder);
 /* ADDRESS: GOLD 0x0045cd50 */
 /* ADDRESS: GOLDDE 0x0045cd60 */
 char d3_ClearMatchingAuxSlot(char* this, int id)
@@ -10,7 +10,7 @@ char d3_ClearMatchingAuxSlot(char* this, int id)
 		for (i = 0; i < 0x200; i += 0x80) {
 			if (*(int*) (*(int*) (this + 0x1ec) + i + 0x754) != 0 &&
 				*(int*) (*(int*) (this + 0x1ec) + i + 0x758) == id) {
-				d3_ReleaseResourceSlot((int*) (*(int*) (this + 0x1ec) + i + 0x754));
+				d3_ReleaseMeshSlotTextures((int*) (*(int*) (this + 0x1ec) + i + 0x754));
 				*(int*) (*(int*) (this + 0x1ec) + i + 0x758) = 0;
 				*(int*) (*(int*) (this + 0x1ec) + i + 0x76c) = 0;
 				*(int*) (*(int*) (this + 0x1ec) + i + 0x770) = 0;

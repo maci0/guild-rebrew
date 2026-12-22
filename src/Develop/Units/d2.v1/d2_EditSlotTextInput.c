@@ -20,7 +20,6 @@ void d2_DestroyElement(int);
 #define SLOT_INPUT_ARG2 ((char*) 0xfa617c)
 void d2_AssignElementFont(int, int);
 #define d2_SetElementFont d2_AssignElementFont
-#define d2_DestroyElement d2_DestroyGuiElement
 #else
 #define SLOT_INPUT_BILD_INDEX(h) (*(int*) ((char*) &((D2_CONTROL_TL*) d2_Controls)[h].value_088))
 #define SLOT_INPUT_ARG1 d2_SlotInputArg1

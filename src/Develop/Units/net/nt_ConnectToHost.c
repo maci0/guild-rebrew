@@ -85,7 +85,7 @@ int nt_ConnectToHost(char* host, int port)
 	if (connect(sock, (struct sockaddr*) &l.address, 16) != 0) {
 		lasterror = WSAGetLastError;
 		if (lasterror() != 10035) {
-			nt_ReportWinsockError(lasterror());
+			nt_LogWinsockError(lasterror());
 			goto fail;
 		}
 	}
@@ -122,7 +122,7 @@ poll:
 	return sock;
 
 report:
-	nt_ReportWinsockError(WSAGetLastError());
+	nt_LogWinsockError(WSAGetLastError());
 
 fail:
 	shutdown(sock, 2);

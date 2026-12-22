@@ -4,7 +4,7 @@
 extern GuiObj d2_Forms[]; /* 0x00fb1020 */
 
 /* ADDRESS: GOLDDE 0x004754d0 */
-void d2_SetFormVisible(int k, int flag)
+void d2_SetGroupVisibility(int k, int flag)
 {
 	GuiObj* o;
 	GOLD_GUI_WINDOW* w;

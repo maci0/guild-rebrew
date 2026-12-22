@@ -6,9 +6,9 @@ extern int d3_CurrentContextIndex;
 extern char str_empty[];
 
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
-int d3_GetSceneContextIndex(int);
+int d3_GetContextIndex(int);
 void d3_SelectSceneContext(int, int);
-char* d3_SpawnModelObject(int, float*, float*, char*);
+char* d3_CreateSceneModelObject(int, float*, float*, char*);
 
 void d3_UpdateObjectLighting(char*);
 
@@ -29,7 +29,7 @@ int cm_ExReplaceCharacterModel(char* cmd, char* result)
 		return 1;
 	}
 	saved = d3_CurrentContextIndex;
-	d3_SelectSceneContext(d3_GetSceneContextIndex(*(int*) (o->character_instance.p + 0x88)), 1);
+	d3_SelectSceneContext(d3_GetContextIndex(*(int*) (o->character_instance.p + 0x88)), 1);
 	{
 		float pos[4];
 		float rot[3];
@@ -41,7 +41,7 @@ int cm_ExReplaceCharacterModel(char* cmd, char* result)
 		rot[1] = *(float*) (*(char**) (o->character_instance.p + 0x34) + 0x88);
 		rot[2] = *(float*) (*(char**) (o->character_instance.p + 0x34) + 0x8c);
 		keep = *(int*) (*(char**) (o->character_instance.p + 0x34) + 0x200);
-		n = d3_SpawnModelObject(0, pos, rot, cmd + 0x14);
+		n = d3_CreateSceneModelObject(0, pos, rot, cmd + 0x14);
 	}
 	if (n != 0) {
 		strcpy(n, *(char**) (o->character_instance.p + 0x34));

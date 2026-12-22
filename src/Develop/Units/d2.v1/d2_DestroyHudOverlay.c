@@ -4,9 +4,6 @@ extern int d2_HudMsgFilterBtnId;
 extern int d2_HudTreasuryLabelId;
 
 void d2_SetFormVisibility(int h, int v);
-#ifdef REBREW_GOLD
-#define d2_DestroyElement d2_DestroyGuiElement
-#endif
 void d2_DestroyElement(int h);
 void d2_SetSlotVisibility(int h, int v);
 

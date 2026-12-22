@@ -42,11 +42,13 @@ void cm_BeginPacketFieldDelta(char*, int);
 void cm_AppendPacketFieldDelta(int, int, int, int*);
 void cm_RequestChangeAttribute(void);
 int main_RunFrameLoop(void*, int);
+#if !defined(REBREW_GOLD)
 int d2_DestroyForm(int);
+#endif
 
 #if defined(REBREW_GOLD)
-void d2_CenterTopLevelWindows(int);
-void d2_FreeWindowSlot(int);
+void d2_CenterDialogWindows(int);
+void d2_DestroyForm(int);
 extern char* g_14408e0;
 extern char* g_14408e8;
 extern char g_62c170[];
@@ -54,8 +56,6 @@ extern double g_5eed10;
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity.h"
 /* clang-format on */
-#define d2_CenterDialogWindows d2_CenterTopLevelWindows
-#define d2_DestroyForm d2_FreeWindowSlot
 #define RANSOM_MISSING g_14408e0
 #define RANSOM_NO_ACTION g_14408e8
 #define RANSOM_FORM g_62c170

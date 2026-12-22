@@ -44,7 +44,6 @@ void d3_SetObjectRotation(Obj* o, V6* v);
 #define CLONE_EXT_PARTS 0x96c
 #define CLONE_EXT_MODEL 0x104
 #define CLONE_FLAG1_MASK 0x9f
-#define d3_AttachCachedModelParts d3_AssignObjectMesh
 #else
 #define CLONE_EXT_A 0x15f4
 #define CLONE_EXT_B 0x15f8

@@ -18,7 +18,9 @@ char* gm_AddObjekt(void);
 char* gm_FindNextFilteredEntity(void);
 char* gm_QueryEntities(int, int, int, int, int, int, int);
 char* gm_NextEntityQueryMatch(void);
+#if !defined(REBREW_GOLD)
 void d3_VisitSceneObjects(int scene, char* node, int flags, void* callback, char* context);
+#endif
 #include "Develop/Units/d3/d3_gold_scene_visit.h"
 int d3_GetContextIndex(int);
 void SelectTextureSet(char*, int, int, int);

@@ -18,10 +18,10 @@ char* d2_OpenTargetPicker(void*, int, int, int);
 void d3_EndCameraAndUiMode(void);
 int d2_LoadForm(short, short, char*);
 void d2_SetOverlayAnimation(int, int);
-void d2_CenterTopLevelWindows(int);
+void d2_CenterDialogWindows(int);
 int d2_SetForm(int, int);
-void d2_UpdateWindowSpriteBounds(int);
-int d2_AddWindowSlider(int, int, int, int, int, int, int, int);
+void d2_InitWindowBounds(int);
+int d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
 void d2_SetElementValue(int, ...);
 void d2_CreateButtonRow(int, int, int*, int, ...);
 int d2_GetControlValue(int);
@@ -33,7 +33,7 @@ void cm_RequestCopyEntityData(int, int, int, int);
 void io_FormatTextBuffer(char*, int, ...);
 int he_PostEntityMessage(int, int, char*, unsigned char, int, char*);
 int main_RunFrameLoop(void*, unsigned int);
-void d2_FreeWindowSlot(int);
+void d2_DestroyForm(int);
 /* ADDRESS: GOLD 0x005d96f0 */
 /* ADDRESS: GOLDDE 0x005d95a0 */
 void d2_RunEhrerbietungDialog(char* entity)
@@ -77,11 +77,11 @@ void d2_RunEhrerbietungDialog(char* entity)
 	}
 	dialog = d2_LoadForm(0, 0, str_Locations_zigeuner_blutrache);
 	d2_SetOverlayAnimation(0, 0);
-	d2_CenterTopLevelWindows(dialog);
+	d2_CenterDialogWindows(dialog);
 	d2_SetForm(dialog, 0);
-	d2_UpdateWindowSpriteBounds(d2_CurrentWindowId);
+	d2_InitWindowBounds(d2_CurrentWindowId);
 	d2_SetForm(dialog, 2);
-	control = d2_AddWindowSlider(0x57, 7, 0xc8, 0, 0x64, 0x7b, 2, d2_CurrentWindowId);
+	control = d2_AddWindowValueGauge(0x57, 7, 0xc8, 0, 0x64, 0x7b, 2, d2_CurrentWindowId);
 	d2_SetElementValue(control, 2, 8, 2, 1);
 	d2_SetForm(dialog, 3);
 	d2_CreateButtonRow(d2_CurrentWindowId, 0, ids, 2, (int) txt_TextEntries[16908], (int) txt_TextEntries[16909]);
@@ -122,7 +122,7 @@ void d2_RunEhrerbietungDialog(char* entity)
 			}
 		}
 	} while (main_RunFrameLoop((void*) d2_RunEhrerbietungDialog, 0x677c7) != 0);
-	d2_FreeWindowSlot(dialog);
+	d2_DestroyForm(dialog);
 	d3_EndCameraAndUiMode();
 }
 #else

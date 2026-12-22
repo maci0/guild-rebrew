@@ -118,7 +118,7 @@ stateDiagram-v2
 | `amt_InitRulerEntity` | C source | RELOC | GOLDTL `0x004adcd0` | [`amt_InitRulerEntity.c`](../../../../src/Develop/DieGildeAddOn/game/amt_InitRulerEntity.c) |
 | `amt_NominateSpecialOfficeCandidates` | C source | RELOC | GOLDTL `0x004ad2e0` | [`amt_NominateSpecialOfficeCandidates.c`](../../../../src/Develop/DieGildeAddOn/game/amt_NominateSpecialOfficeCandidates.c) |
 | `amt_ApplyOfficeSupportEffect` | C source | RELOC | GOLDTL `0x005dab30` | [`amt_ApplyOfficeSupportEffect.c`](../../../../src/Develop/DieGildeAddOn/game/amt_ApplyOfficeSupportEffect.c) |
-| `amt_CalcRoleFavor` | C source | RELOC | GOLD `0x004e5e50` | [`amt_CalcRoleFavor.c`](../../../../src/Develop/DieGildeAddOn/game/amt_CalcRoleFavor.c) |
+| `amt_CalcOfficeFavor` | C source | RELOC | GOLD `0x004e5e50` | [`amt_CalcRoleFavor.c`](../../../../src/Develop/DieGildeAddOn/game/amt_CalcRoleFavor.c) |
 
 ## Notes
 
@@ -127,5 +127,5 @@ stateDiagram-v2
 - amt_InitOfficeHolders also writes +0x167 by attribute change for the extra characters it spawns at game start (amt_InitOfficeHolders.c:350, 375): a random role 1 to 9 for each of the 16 extra citizens. Not modelled.
 - Bits 0x40, 0x80 and 0x100 are never cleared in this slice. A character keeps them after losing the office.
 - No code in this slice clears 0x80000. ai_CheckAction031Predicate reads it.
-- amt_ProcessPrivilegeIncome decodes the title with priority 0x1000, 0x2000, 0x800, 0x400, 0x200. amt_CalcRoleFavor (Gold only) uses the same order.
+- amt_ProcessPrivilegeIncome decodes the title with priority 0x1000, 0x2000, 0x800, 0x400, 0x200. amt_CalcOfficeFavor (Gold only) uses the same order.
 - amt_ProcessPrivilegeIncome computes a salary only for a character with an entity index, type below 0xa and health above 0 besides the office test (amt_ProcessPrivilegeIncome.c:79-84). It pays only when its pay argument is nonzero, a guild hall exists and gm_QueryEntities finds an object 0x115 there. Characters of type 3 also get (random(level + 2) + level) * 6400 and gain action points equal to the level (cm_RequestModifyHealth); level is the role level of the title template fetched last (out->c), not of the city or council office.

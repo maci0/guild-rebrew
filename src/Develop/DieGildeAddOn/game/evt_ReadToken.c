@@ -212,9 +212,8 @@ int evt_EvaluateExpression(int a);
 #define LEX_427280 ((((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_zeiger.s32))
 
 #if defined(REBREW_GOLD)
-int evt_EvaluateScriptExpression(int a);
+int evt_EvaluateExpression(int a);
 #define evt_KeywordIf ((char*) 0x1460280)
-#define evt_EvaluateExpression evt_EvaluateScriptExpression
 #endif
 
 /* Parses an if head: evaluates the condition and pushes a block level. */

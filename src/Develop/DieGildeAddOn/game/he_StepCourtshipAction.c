@@ -16,7 +16,7 @@ extern unsigned short gm_LocalPlayerSlot;
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
 int cm_GetCommandStatus(int);
 int gm_CanCourtEntity(int, int);
-int gm_ComputeWerbungSteps(int, int);
+int gm_CalcWerbungSteps(int, int);
 void gm_AddTime(pos14_7f4c00*, int, int, int);
 int cm_SendSetHE(char, char*);
 void io_FormatTextBuffer(char*, int, ...);
@@ -31,9 +31,9 @@ void cm_RequestCopyEntityData(int, int, int, int);
 void cm_RequestChangeFloat(int, int, float);
 void he_FreeAction(char*);
 void he_RollTripletEventScores(char*, char*, char*);
-int cm_SendAllocCutscene(void*);
-int gv_FindGraveyardWorkerSlot(int, unsigned char**, void**);
-int gv_GetEntryIndexByKind(int, void*);
+int cm_EnqueueStagedPacket(void*);
+int gv_FindEntityGraveSlot(int, unsigned char**, void**);
+int gm_GetEntitySlotIndex(int, void*);
 int gv_SendSetGraveOwner(int*, char*, int, int);
 unsigned short gm_RandomMod(int);
 
@@ -123,10 +123,8 @@ void he_StepCourtshipAction(char* e)
 				goto Lsend;
 			}
 			if (v == 1) {
-				e_local[0xb9] = gm_ComputeWerbungSteps(
-					((HE_ACTION_RECORD*) e_local)->f_ac.s32,
-					((HE_ACTION_RECORD*) e_local)->f_b0
-				);
+				e_local[0xb9] =
+					gm_CalcWerbungSteps(((HE_ACTION_RECORD*) e_local)->f_ac.s32, ((HE_ACTION_RECORD*) e_local)->f_b0);
 				e_local[0xb8] = e_local[0xb8] + 1;
 			}
 			if (e_local[0xb8] >= e_local[0xb9]) {
@@ -229,8 +227,8 @@ void he_StepCourtshipAction(char* e)
 				he_PostEntityMessage(a->entity_id.s32, a->entity_id.s32, buf, 0, 0x5f4, 0);
 				cm_RequestChangeFloat(pb->entity_id.s32, 0x7c, flt_1_1 - pb->f_7c.f32);
 			}
-			if (gv_FindGraveyardWorkerSlot((int) b, &rec, &hit) != 0) {
-				v = gv_GetEntryIndexByKind(*(int*) (rec + 0x65), hit);
+			if (gv_FindEntityGraveSlot((int) b, &rec, &hit) != 0) {
+				v = gm_GetEntitySlotIndex(*(int*) (rec + 0x65), hit);
 				gv_SendSetGraveOwner(0, (char*) rec, *(int*) hit, v);
 			}
 			fill_dst = msg;
@@ -296,7 +294,7 @@ void he_StepCourtshipAction(char* e)
 			*(pos14_7f4c00*) (e_local + 0x52) = *(pos14_7f4c00*) (msg + 0x18);
 			((HE_ACTION_RECORD*) e_local)->pending_command_id = -1;
 			cm_SendSetHE(4, e_local);
-			cm_SendAllocCutscene(msg);
+			cm_EnqueueStagedPacket(msg);
 			return;
 		}
 		if (a->entity_state.u8 != 6) {

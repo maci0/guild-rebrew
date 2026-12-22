@@ -50,7 +50,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Idle | update | `!has_page \|\| no_light_flag` | Idle | The object has no mesh to light or is marked as unlit (for example self-lit effects), so it keeps its colours. | `ret = 0` |  | `0x0045329b` |
 | 1 | Idle | update |  | LOD and view | The object needs new vertex colours, for example after it moved or the daylight changed. Scene drawing is locked meanwhile. |  | `d3_SelectObjectLod` `d3_UpdateObjectLodAndLighting` | `0x004532c5` |
-| 2 | LOD and view | step |  | Collect lights | Mesh detail level and view position are current and every vertex holds the ambient colour; now find the lamps and fires near the object. |  | `d3_VisitSceneObjectsUntilStopped` `d3_CollectAffectingLights` | `0x00453339` |
+| 2 | LOD and view | step |  | Collect lights | Mesh detail level and view position are current and every vertex holds the ambient colour; now find the lamps and fires near the object. |  | `d3_VisitSceneObjects` `d3_CollectAffectingLights` | `0x00453339` |
 | 3 | Collect lights | step | `light_count > 0` | Accumulate lights | At least one light reaches the object: add each light's contribution to the vertices. |  | `m_alloc` `d3_AccumulateObjectLights` `m_FreeTracked` | `0x0045337e` |
 | 4 | Collect lights | step |  | Vertex colours | No light reaches the object: it keeps the plain ambient colour. |  |  | `0x00453347` |
 | 5 | Accumulate lights | step |  | Vertex colours | All light contributions are summed; convert the sums into displayable vertex colours. |  |  | `0x00453394` |

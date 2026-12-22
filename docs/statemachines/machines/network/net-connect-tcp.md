@@ -111,5 +111,5 @@ stateDiagram-v2
 ## Notes
 
 - The write set is rebuilt before every select call and the same 500000 microsecond timeout structure is reused (nt_ConnectTcp.c:130).
-- GOLD: nt_ConnectToHost.c has the same steps and calls nt_ReportWinsockError. It was read as source only.
+- GOLD: nt_ConnectToHost.c has the same steps and calls nt_LogWinsockError. It was read as source only.
 - The server build's nt_Connect (net.c:451) writes the wait as a for loop with the same 16 rounds and logs each failed step through NT_LAYOUT_LOG. That code is discarded at link time.

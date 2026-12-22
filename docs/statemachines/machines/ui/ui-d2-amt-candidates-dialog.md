@@ -97,5 +97,5 @@ stateDiagram-v2
 
 - Status texts per candidate: 0x6c9/0x6ca from byte +0xc, 0x6cc for a type 0x6f action (HE_GELIEBTE, lover) with the player, 0x6cd/0x6ce for crimes or a type 0x18 action (HE_SPIONAGE, espionage), 0x6cb for a type 0x45 action (HE_ERPRESSUNG, blackmail), else a health band 0x6d2, 0x6d1, 0x6d0, 0x6cf at 100, 350 and 650 (lines 129-185).
 - A right button hold on a card whose record has slot 0xffff still forces a rebuild but sets no focus person (lines 241-246).
-- GOLD (0x005c1650) centers with d2_CenterTopLevelWindows and frees the form with d2_FreeWindowSlot.
+- GOLD (0x005c1650) centers with d2_CenterDialogWindows and frees the form with d2_DestroyForm.
 - The two early returns in the rebuild step leave the loaded form alive.

@@ -16,7 +16,7 @@ void d3_SetSkyLayerScrollSpeed(char* skyCtx, char* output, float value)
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLDDE 0x0045d9a0 */
-void d3_SetSkyLayerFade(int owner, char* layer, char targetAlpha, float duration)
+void d3_SetSkyLayerTransition(int owner, char* layer, char targetAlpha, float duration)
 {
 	if (owner == 0 || layer == 0) {
 		return;

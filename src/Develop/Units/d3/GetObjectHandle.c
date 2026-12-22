@@ -1,6 +1,8 @@
 extern char str_GetObjectHandle_not_found[];
 
+#if !defined(REBREW_GOLD)
 int d3_FindSceneObject(int rootObj, int flags, int matchPtr, int matchName);
+#endif
 #include "Develop/Units/d3/d3_gold_scene_lookup.h"
 int sprintf(char*, const char*, ...);
 extern char* evt_CurrentScript;

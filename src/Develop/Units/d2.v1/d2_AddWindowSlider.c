@@ -23,7 +23,16 @@ extern char d2_Windows[];
 #endif
 /* ADDRESS: GOLD 0x0046a950 */
 /* ADDRESS: GOLDDE 0x0046a960 */
-int d2_AddWindowSlider(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int windowId)
+int d2_AddWindowValueGauge(
+	int x,
+	int y,
+	int barLength,
+	int value,
+	int maxValue,
+	int resourceId,
+	int flags,
+	int windowId
+)
 {
 	D2_SLIDER_WIN* win;
 	int id;

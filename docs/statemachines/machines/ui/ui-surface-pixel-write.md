@@ -75,4 +75,4 @@ stateDiagram-v2
 ## Notes
 
 - No state persists between calls. The machine documents the format dispatch only.
-- GOLD (0x004799d0): the clip rectangle is at +0x24..+0x30, the packer is d3_PackSurfaceRgb, the 24 bit case uses pitch * y + x * (bpp >> 3) as the byte offset, and the 32 bit case stores the packed color as one dword without forcing alpha to 0xff.
+- GOLD (0x004799d0): the clip rectangle is at +0x24..+0x30, the packer is d2_PackColorForPixelFormat, the 24 bit case uses pitch * y + x * (bpp >> 3) as the byte offset, and the 32 bit case stores the packed color as one dword without forcing alpha to 0xff.

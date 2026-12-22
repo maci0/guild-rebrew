@@ -11,14 +11,13 @@ extern int d3_FrontViewCamera;
 extern int d3_TopViewCamera;
 /* clang-format on */
 void d3_DisposeObject(void*);
-void d3_DestroyEffect(void*);
 void d3_DestroyFloor(void*);
-void d3_DestroySky(void*);
+void d3_FreeSkyDome(void*);
 void d3_InitSceneCameras(void);
 
 /* ADDRESS: GOLD 0x004473f0 */
 /* ADDRESS: GOLDDE 0x004473f0 */
-void d3_ClearScene(void)
+void d3_ClearSceneState(void)
 {
 	unsigned int* p;
 	char* copyDst;
@@ -29,14 +28,14 @@ void d3_ClearScene(void)
 		d3_DisposeObject(*(void**) 0xfc52f0);
 	}
 	while (*(void**) 0xfb98f4 != (void*) 0xfb9280) {
-		d3_DestroyEffect(*(void**) 0xfb98f4);
+		d3_FreeMeshObject(*(void**) 0xfb98f4);
 	}
 	if (d3_CurrentFloor != 0) {
 		d3_DestroyFloor((void*) d3_CurrentFloor);
 		d3_CurrentFloor = 0;
 	}
 	if (*(void**) 0x633dd4 != 0) {
-		d3_DestroySky(*(void**) 0x633dd4);
+		d3_FreeSkyDome(*(void**) 0x633dd4);
 		*(void**) 0x633dd4 = 0;
 	}
 	if (*(void**) (d3_ActiveScene + 0x3c8) != 0) {

@@ -1,8 +1,4 @@
 #include "Develop/DieGildeAddOn/game/ch_action_record.h"
-#if defined(REBREW_GOLD)
-#define d3sm_3D2SuperMap d3_SampleHeightmap
-#define d3_GetContextIndex d3_GetSceneContextIndex
-#endif
 
 void d3_TransformPoint(char* src, char* pos, float* out);
 char* d3sm_GetSceneSuperMap(char* p);

@@ -83,11 +83,11 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `gm_TryRecordCrime` | C source | RELOC | GOLDTL `0x004f4f60` | [`gm_TryRecordCrime.c`](../../../../src/Develop/DieGildeAddOn/game/gm_TryRecordCrime.c) |
-| `gm_SubmitCrimeReport` | C source | RELOC | GOLD `0x004f2e30` | [`gm_SubmitCrimeReport.c`](../../../../src/Develop/DieGildeAddOn/game/gm_SubmitCrimeReport.c) |
+| `gm_TryRecordCrime` | C source | RELOC | GOLD `0x004f2e30` | [`gm_SubmitCrimeReport.c`](../../../../src/Develop/DieGildeAddOn/game/gm_SubmitCrimeReport.c) |
 
 ## Notes
 
-- gm_SubmitCrimeReport is the Gold edition body of the same function (GOLD 0x004f2e30, name inferred). It differs only in how the time stamp is copied and in reading the 0.5 from a global double.
+- gm_TryRecordCrime is the Gold edition body of the same function (GOLD 0x004f2e30, name inferred). It differs only in how the time stamp is copied and in reading the 0.5 from a global double.
 - The Straftat record itself and its later states are documented in gs-straftat-record-state (offices slice). The record is created with field h = 1, which that machine treats as active.
 - Callers pass the deed kind as law index, for example 4 insult (action 0x47, HE_BELEIDIGUNG), 0x16 blackmail (action 0x45, HE_ERPRESSUNG), 0x14 duel (cut_NotifyDuell), 0xe loan (param is a loan figure), 0x13 threat (action 0x2e, HE_DROHEN) and 0x1c from action 0x9d.
 - Special object 0x22a is the Skull Candle (Schaedelkerze), read from the object prototype data and the game's text data; its help text says it works for 2 years. It is a craftable item of the producer group with target 0x2db, the occult market stall (spiel_data.c:159, beside 0x228 to 0x22e) and one of the ten protective objects the AI buys in ai_StartUseObjectSicherheit (ai_StartUseObjectSicherheit.c:59).

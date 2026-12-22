@@ -4,7 +4,7 @@
 
 /* ADDRESS: GOLD 0x005127b0 */
 /* ADDRESS: GOLDDE 0x00512780 */
-void d3_MarkGateNodes(char* e)
+void d3_InitGateNodeFlags(char* e)
 {
 	if (strstr(e, "gate")) {
 		e[0x211] &= 0xfe;

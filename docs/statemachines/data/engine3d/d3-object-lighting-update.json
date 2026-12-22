@@ -150,7 +150,7 @@
       "to": "collect",
       "event": "step",
       "calls": [
-        "d3_VisitSceneObjectsUntilStopped",
+        "d3_VisitSceneObjects",
         "d3_CollectAffectingLights"
       ],
       "src": "0x00453339",

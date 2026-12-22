@@ -215,13 +215,13 @@ void d3_CleanupObjectDrawData(D3_OBJECT* object)
 	if (object->zeichendaten != 0) {
 		for (i = 0; i < object->zeichendaten->teile_anzahl; i++) {
 #ifdef REBREW_GOLD
-			d3_ClearObjectDrawRecord((char*) &object->zeichendaten->teile[i]);
+			d3_ReleaseObjectResources((char*) &object->zeichendaten->teile[i]);
 #else
 			d3_ReleaseObjectResources((char*) &object->zeichendaten->teile[i]);
 #endif
 		}
 #ifdef REBREW_GOLD
-		d3_ClearObjectDrawRecord((char*) &object->zeichendaten->teile[3]);
+		d3_ReleaseObjectResources((char*) &object->zeichendaten->teile[3]);
 #else
 		d3_ReleaseObjectResources((char*) &object->zeichendaten->teile[3]);
 #endif
@@ -277,8 +277,7 @@ char d3_DestroyObject(D3_OBJECT* object)
 
 /* Inferred auxiliary cleanup; per-record providers retain their native identities. */
 #ifdef REBREW_GOLD
-void d3_ReleaseResourceSlot(char*);
-#else
+void d3_ReleaseMeshSlotTextures(char*);
 #endif
 /* ADDRESS: GOLDDETL 0x0044c340 */
 /* ADDRESS: GOLDDE 0x0045ccd0 */
@@ -289,7 +288,7 @@ void d3_CleanupObjectAuxSlots(D3_OBJECT* object)
 		for (i = 0; i < 4; i++) {
 			if (object->zeichendaten->zusatz[i].unbekannt_000 != 0) {
 #ifdef REBREW_GOLD
-				d3_ReleaseResourceSlot((char*) &object->zeichendaten->zusatz[i]);
+				d3_ReleaseMeshSlotTextures((char*) &object->zeichendaten->zusatz[i]);
 #else
 				d3_ReleaseMeshSlotTextures((char*) &object->zeichendaten->zusatz[i]);
 #endif

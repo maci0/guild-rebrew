@@ -64,4 +64,4 @@ stateDiagram-v2
 ## Notes
 
 - The buttons are family tree, ranking, city statistics, inventory, player statistics, message filter, one unused button, city map, compass and player title.
-- GOLD has the same logic in d2_SetHudVisibility (GOLD 0x00522140, RELOC, d2_SetHudVisibility.c:29): it stores show in d2_HudVisibleFlag, calls d2_SetTooltipPanelVisible where GOLDTL calls d2_SetEventLeisteVisibility, and uses d2_ApplyElementEnabled for the buttons, label, top bar and floor plan elements; the event bar toggle is again touched only on hide.
+- GOLD has the same logic in d2_SetHudVisibility (GOLD 0x00522140, RELOC, d2_SetHudVisibility.c:29): it stores show in d2_HudVisibleFlag, calls d2_SetTooltipPanelVisible where GOLDTL calls d2_SetEventLeisteVisibility, and uses d2_SetSlotVisibility for the buttons, label, top bar and floor plan elements; the event bar toggle is again touched only on hide.

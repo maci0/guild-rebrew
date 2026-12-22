@@ -39,13 +39,13 @@ extern TexSlot d2_OverlayLargeTexSlot;
 #if defined(REBREW_GOLD)
 extern int d2_ExtraSymbolsResourceId;
 extern int d2_HeadlineGoldBigResourceId;
-int gfx_CreateSurface(int* descriptor, int flags);
+int d2_CreateSurface(int* descriptor, int flags);
 #define OVERLAY_BANK (*(void**) &d2_CursorShapeBank)
 #define OVERLAY_CURSOR_STATE (*(short*) &d2_CursorStateId)
 #define OVERLAY_CURSOR_SURFACE d2_OverlayCursorSurface
 #define OVERLAY_SLOTS d2_OverlayTexSlots
 #define OVERLAY_LARGE_SLOT d2_OverlayLargeTexSlot
-#define OVERLAY_CREATE(desc, fmt) ((void*) gfx_CreateSurface((int*) (desc), (fmt)))
+#define OVERLAY_CREATE(desc, fmt) ((void*) d2_CreateSurface((int*) (desc), (fmt)))
 #else
 void* d2_CreateSurface(TexDesc* d, int fmt);
 #define OVERLAY_BANK (*(void**) &d2_CursorShapeBank)

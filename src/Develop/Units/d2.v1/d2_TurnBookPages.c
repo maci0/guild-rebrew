@@ -44,8 +44,8 @@ typedef struct {
 
 extern char str_empty[];
 
-void d2_UpdateFormPageTextures(int, char*, char*);
-void d3_AttachObjectAnim(Model*, char*, int);
+void d2_SetFormTextures(int, char*, char*);
+void d3_ApplyObjectAnimation(Model*, char*, int);
 void d2_SetFormTextures(int, char*, char*);
 void d3_ApplyObjectAnimation(Model*, char*, int);
 void d2_HandleBookPageButton(Book*);
@@ -102,19 +102,19 @@ int d2_TurnBookPages(Book* book, signed char dir)
 		if (i >= (dir > 0 ? book->page : book->page - 2) && i <= (dir > 0 ? book->page + 4 : book->page + 2)) {
 			sprintf(top, "Buch_Seite%i_oben_ns_nm", (i & 3) + 1);
 			sprintf(bottom, "Buch_Seite%i_unten_ns_nm", (i & 3) + 1);
-			d2_UpdateFormPageTextures(book->widgets[i], top, bottom);
-			d2_SetFormVisible(book->widgets[i], 1);
+			d2_SetFormTextures(book->widgets[i], top, bottom);
+			d2_SetGroupVisibility(book->widgets[i], 1);
 		}
 		else {
-			d2_UpdateFormPageTextures(book->widgets[i], &(*str_empty), &(*str_empty));
-			d2_SetFormVisible(book->widgets[i], 0);
+			d2_SetFormTextures(book->widgets[i], &(*str_empty), &(*str_empty));
+			d2_SetGroupVisibility(book->widgets[i], 0);
 		}
 	}
 	if (dir > 0) {
-		d3_AttachObjectAnim(book->model, "buch\\Buch_vorblaettern.baf", 0x12);
+		d3_ApplyObjectAnimation(book->model, "buch\\Buch_vorblaettern.baf", 0x12);
 	}
 	else {
-		d3_AttachObjectAnim(book->model, "buch\\Buch_zurueckblaettern.baf", 0x12);
+		d3_ApplyObjectAnimation(book->model, "buch\\Buch_zurueckblaettern.baf", 0x12);
 	}
 	book->page += dir;
 	d2_HandleBookPageButton(book);

@@ -29,11 +29,11 @@ VFS_FILE* vfs_LookupPath(char*, VFS_DIR*, VFS_DIR**);
 
 char* vfs_fgets(char* buf, int size, void* f);
 int vfs_ReadData(char* buf, int size, int count, char* stream);
-int vfs_fwrite(void* buf, int size, int count, char* stream);
+unsigned int vfs_fwrite(void* buf, int size, int count, char* stream);
 void vfs_WriteInt32(int, int);
 #ifdef REBREW_GOLD
-void vfs_WriteDword(int, int);
-#define stream_write vfs_WriteDword
+void vfs_WriteInt(int, int);
+#define stream_write vfs_WriteInt
 #else
 #define stream_write vfs_WriteInt32
 #endif
@@ -179,7 +179,7 @@ int vfs_ReadDwordTL(void* a, void* x)
 /* ADDRESS: GOLDDE 0x004011f0 */
 void vfs_WriteByte(int a, int b)
 {
-	vfs_fwrite(&b, 1, 1, a);
+	vfs_fwrite(&b, 1, 1, (char*) a);
 }
 
 /* ADDRESS: GOLDDETL 0x00401210 */
@@ -188,13 +188,13 @@ void vfs_WriteByte(int a, int b)
 /* ADDRESS: GOLDDE 0x00401210 */
 void vfs_WriteCString(int stream, char* text)
 {
-	vfs_fwrite(text, strlen(text) + 1, 1, stream);
+	vfs_fwrite(text, strlen(text) + 1, 1, (char*) stream);
 }
 
 #if defined(REBREW_GOLDDE)
 /* The German link places this writer before the vector readers. */
 /* ADDRESS: GOLDDE 0x00401240 */
-void vfs_WriteDword(int a, int b)
+void vfs_WriteInt(int a, int b)
 {
 	vfs_fwrite(&b, 4, 1, (char*) a);
 }
@@ -203,7 +203,7 @@ void vfs_WriteDword(int a, int b)
 /* ADDRESS: GOLDTL 0x00401260 */
 void vfs_WriteInt32(int a, int b)
 {
-	vfs_fwrite(&b, 4, 1, a);
+	vfs_fwrite(&b, 4, 1, (char*) a);
 }
 
 /* ADDRESS: GOLDDETL 0x00401240 */
@@ -254,18 +254,13 @@ void vfs_WriteVec4(int stream, int* values)
 
 #if !defined(REBREW_GOLDDE)
 /* ADDRESS: GOLD 0x00401320 */
-void vfs_WriteDword(int a, int b)
-{
-	vfs_fwrite(&b, 4, 1, a);
-}
-#endif
-
 /* ADDRESS: GOLDDETL 0x00401320 */
 /* ADDRESS: GOLDTL 0x00401360 */
 void vfs_WriteInt(int a, int b)
 {
-	vfs_fwrite(&b, 4, 1, a);
+	vfs_fwrite(&b, 4, 1, (char*) a);
 }
+#endif
 
 /* ADDRESS: GOLDDETL 0x00401340 */
 /* ADDRESS: GOLD 0x00401340 */
@@ -275,7 +270,7 @@ int vfs_WriteArray(int stream, int size, int count, int buffer)
 {
 	vfs_WriteInt(stream, count);
 	vfs_WriteInt(stream, size);
-	return vfs_fwrite(buffer, size, count, stream);
+	return vfs_fwrite((void*) buffer, size, count, (char*) stream);
 }
 
 /* ADDRESS: GOLDDETL 0x00401410 */

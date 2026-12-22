@@ -30,7 +30,7 @@ extern char* gm_LookupEntityRecordById(int);
 extern int gs_CollectEvidenceIndicesForTarget(int, int*, short);
 extern int gs_StartCourtTrial(char*, char*, int, int);
 extern int d2_LoadForm(int, int, char*);
-extern void d2_CenterTopLevelWindows(int);
+extern void d2_CenterDialogWindows(int);
 extern void d2_SetForm(int, int);
 extern int io_AppendText(int, ...);
 extern void d2_AddWindowScrollButtons(int, int, int, int, int);
@@ -43,7 +43,7 @@ extern void d2_SetOverlayAnimation(int, int);
 extern int d2_RunBeweiseDetailsTrialDialog(char*, char*);
 extern int d2_RunBeweiseSichtenDialog(char*, char*);
 extern int main_RunFrameLoop(int (*)(char*, char*), int);
-extern void d2_FreeWindowSlot(int);
+extern void d2_DestroyForm(int);
 #else
 /* SIZE 0x38 */
 typedef struct Row {
@@ -132,7 +132,7 @@ int d2_RunBeweiseSichtenAltDialog(char* e, char* request)
 		return gs_StartCourtTrial(e, who, b[0], 1);
 	}
 	dlg = d2_LoadForm(0, 0, g_62cda8);
-	d2_CenterTopLevelWindows(dlg);
+	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 1);
 	io_AppendText(0x173f);
 	d2_SetForm(dlg, 2);
@@ -183,7 +183,7 @@ int d2_RunBeweiseSichtenAltDialog(char* e, char* request)
 			}
 		}
 	} while (main_RunFrameLoop(d2_RunBeweiseSichtenDialog, 0x657c7));
-	d2_FreeWindowSlot(dlg);
+	d2_DestroyForm(dlg);
 	return result;
 #else
 	int result;

@@ -76,7 +76,7 @@ void d2_RunAmtCandidatesDialog(int office)
 	selectedEntity = 0;
 	formId = d2_LoadForm(0, 0, "special\\amt2");
 #if defined(REBREW_GOLD)
-	d2_CenterTopLevelWindows(formId);
+	d2_CenterDialogWindows(formId);
 #else
 	d2_CenterDialogWindows(formId);
 #endif
@@ -208,13 +208,13 @@ void d2_RunAmtCandidatesDialog(int office)
 			}
 			for (i = 0; i < candidateCount; i++) {
 #if defined(REBREW_GOLD)
-				d2_SetElementEnabledVisibility(candidates[i].infoElementId, 1);
+				d2_SetElementEnabled(candidates[i].infoElementId, 1);
 #else
 				d2_SetElementEnabled(candidates[i].infoElementId, 1);
 #endif
 				if (candidates[i].selectionElementId != -1) {
 #if defined(REBREW_GOLD)
-					d2_SetElementEnabledVisibility(candidates[i].selectionElementId, 1);
+					d2_SetElementEnabled(candidates[i].selectionElementId, 1);
 #else
 					d2_SetElementEnabled(candidates[i].selectionElementId, 1);
 #endif
@@ -281,7 +281,7 @@ void d2_RunAmtCandidatesDialog(int office)
 	loopend:
 		if (!main_RunFrameLoop((int) d2_RunAmtCandidatesDialog, 0x657c7)) {
 #if defined(REBREW_GOLD)
-			d2_FreeWindowSlot(formId);
+			d2_DestroyForm(formId);
 #else
 			d2_DestroyForm(formId);
 #endif

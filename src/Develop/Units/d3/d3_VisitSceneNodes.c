@@ -11,7 +11,7 @@ char d3_MatchObjectTypeMask(int, unsigned int);
 
 /* ADDRESS: GOLD 0x00438e60 */
 /* ADDRESS: GOLDDE 0x00438e60 */
-char d3_VisitSceneNodes(char* scene, char* node, unsigned int flags, void (*callback)(char*))
+char d3_TraverseSceneObjects(char* scene, char* node, unsigned int flags, void (*callback)(char*))
 {
 	char* p;
 	unsigned int single;
@@ -27,7 +27,7 @@ char d3_VisitSceneNodes(char* scene, char* node, unsigned int flags, void (*call
 				callback(p);
 			}
 			if (*(char**) (p + 0x1fc) != 0) {
-				d3_VisitSceneNodes(scene, *(char**) (p + 0x1fc), flags & ~0x200U, callback);
+				d3_TraverseSceneObjects(scene, *(char**) (p + 0x1fc), flags & ~0x200U, callback);
 			}
 			if (single != 0) {
 				break;
@@ -47,7 +47,7 @@ char d3_VisitSceneNodes(char* scene, char* node, unsigned int flags, void (*call
 		}
 		p = *(char**) (scene + 0x80);
 		while (p != 0 && p != d3_SceneRootSentinel) {
-			d3_VisitSceneNodes(scene, p, flags, callback);
+			d3_TraverseSceneObjects(scene, p, flags, callback);
 			p = *(char**) (p + 0x1f0);
 		}
 	}

@@ -5,7 +5,7 @@ extern Win_1015f40 d2_Windows[0x60];
 /* clang-format on */
 /* ADDRESS: GOLD 0x0052ea60 */
 /* ADDRESS: GOLDDE 0x0052ea30 */
-void d2_UpdateWindowSpriteBounds(int index)
+void d2_InitWindowBounds(int index)
 {
 	int offset;
 	int id;

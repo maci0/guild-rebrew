@@ -75,10 +75,10 @@ stateDiagram-v2
 | `cut_RandMod` | C source | RELOC | GOLDTL `0x004e6cb0` | [`cut_RandMod.c`](../../../../src/Develop/DieGildeAddOn/game/cut_RandMod.c) |
 | `cut_RandFloat` | C source | RELOC | GOLDTL `0x004e6d20` | [`cut_RandFloat.c`](../../../../src/Develop/DieGildeAddOn/game/cut_RandFloat.c) |
 | `cut_GetRandSeed` | C source | RELOC | GOLDTL `0x004e6c80` | [`cut_GetRandSeed.c`](../../../../src/Develop/DieGildeAddOn/game/cut_GetRandSeed.c) |
-| `cut_SetCutsceneRandSeed` | C source | RELOC | GOLD `0x004e52a0` | [`cut_SetCutsceneRandSeed.c`](../../../../src/Develop/DieGildeAddOn/game/cut_SetCutsceneRandSeed.c) |
+| `cut_SetRandSeed` | C source | RELOC | GOLD `0x004e52a0` | [`cut_SetCutsceneRandSeed.c`](../../../../src/Develop/DieGildeAddOn/game/cut_SetCutsceneRandSeed.c) |
 
 ## Notes
 
 - Callers that seed: cut_ExecuteCutscene.c:414 (from cutscene record +0x78); cut_RunTurnRound.c:261 and cut_RunCombatCutscene.c:165 restore a saved seed.
 - Every draw and the seed calls format a debug string with sprintf into a local buffer that is never shown.
-- cut_SetCutsceneRandSeed (Gold 0x4e52a0) has the same body as cut_SetRandSeed; GoldTL and GoldDeTL list only cut_SetRandSeed.
+- cut_SetRandSeed (Gold 0x4e52a0) has the same body as cut_SetRandSeed; GoldTL and GoldDeTL list only cut_SetRandSeed.

@@ -7,10 +7,19 @@ extern int g_6f35a4;
 extern int g_6f35a8;
 
 int d2_SetForm(int k, int i);
-int d2_AddWindowSlider(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int windowId);
+int d2_AddWindowValueGauge(
+	int x,
+	int y,
+	int barLength,
+	int value,
+	int maxValue,
+	int resourceId,
+	int flags,
+	int windowId
+);
 int gm_AmountToUnits(int a, unsigned char k);
 void d2_SetElementValue(int id, ...);
-void d2_ApplyElementEnabled(int id, int flag);
+void d2_SetSlotVisibility(int id, int flag);
 /* ADDRESS: GOLD 0x005da0a0 */
 /* ADDRESS: GOLDDE 0x005d9f50 */
 void d2_UpdateCardGameBetGauge(int param_1)
@@ -18,7 +27,7 @@ void d2_UpdateCardGameBetGauge(int param_1)
 	if (param_1 != 0) {
 		if (d2_CardGameBetGaugeId == -1) {
 			d2_SetForm(d2_CardGameFormId, 5);
-			d2_CardGameBetGaugeId = d2_AddWindowSlider(
+			d2_CardGameBetGaugeId = d2_AddWindowValueGauge(
 				0,
 				0,
 				d2_Windows[d2_CurrentWindowId].width - 0xb4,
@@ -37,7 +46,7 @@ void d2_UpdateCardGameBetGauge(int param_1)
 			);
 		}
 		else {
-			d2_ApplyElementEnabled(d2_CardGameBetGaugeId, param_1);
+			d2_SetSlotVisibility(d2_CardGameBetGaugeId, param_1);
 		}
 	}
 }

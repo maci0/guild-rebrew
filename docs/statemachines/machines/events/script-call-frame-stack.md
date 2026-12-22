@@ -84,12 +84,12 @@ stateDiagram-v2
 | `evt_EnterFunction` | C source | RELOC | GOLDTL `0x00427c40` | [`evt_EnterFunction.c`](../../../../src/Develop/DieGildeAddOn/game/evt_EnterFunction.c) |
 | `evt_PopCallFrame` | C source | RELOC | GOLDTL `0x00427b40` | [`evt_PopCallFrame.c`](../../../../src/Develop/DieGildeAddOn/game/evt_PopCallFrame.c) |
 | `evt_ReturnFromFunction` | C source | RELOC | GOLDTL `0x00427530` | [`evt_ReturnFromFunction.c`](../../../../src/Develop/DieGildeAddOn/game/evt_ReturnFromFunction.c) |
-| `evt_BindScriptCallArguments` | C source | RELOC | GOLD `0x004293b0` | [`evt_BindScriptCallArguments.c`](../../../../src/Develop/DieGildeAddOn/game/evt_BindScriptCallArguments.c) |
+| `evt_EnterFunction` | C source | RELOC | GOLD `0x004293b0` | [`evt_BindScriptCallArguments.c`](../../../../src/Develop/DieGildeAddOn/game/evt_BindScriptCallArguments.c) |
 
 ## Notes
 
 - evt_EnterFunction ends by setting the script position (+0x118) and the frame position to the function's start offset (+0x20 of the descriptor) and clearing the frame flags.
 - evt_ReturnFromFunction evaluates the return expression first, then pops the frame and stores the value in evt_ReturnValue.
-- GOLD compiles the same routine as evt_BindScriptCallArguments (0x004293b0); it differs only in calling evt_EvaluateScriptExpression, the GOLD name of the expression evaluator.
+- GOLD compiles the same routine as evt_EnterFunction (0x004293b0); it differs only in calling evt_EvaluateExpression, the GOLD name of the expression evaluator.
 - On an allocation failure the new frame is already claimed (function pointer, +0xc28 and splice set at evt_EnterFunction.c:104-106) and the parameters allocated before stay in place; only the exit request ends the script.
 - evt_PopCallFrame finds the top frame by scanning from slot 15 down for a non null function pointer.

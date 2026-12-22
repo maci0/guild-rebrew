@@ -9,12 +9,14 @@
 #include "Develop/Units/d3/d3_building_anim_slot.h"
 /* clang-format on */
 extern int ch_AttachAniFrameValue;
+#if !defined(REBREW_GOLD)
 int d3_GetContextIndex(int object);
+#endif
 
 #if defined(REBREW_GOLD)
 /* Gold4045f9 calls the scene-context helper;40460e loads this frame. */
-int d3_GetSceneContextIndex(char*);
-#define d3_GetContextIndex(object) d3_GetSceneContextIndex((char*) (object))
+int d3_GetContextIndex(char*);
+#define d3_GetContextIndex(object) d3_GetContextIndex((char*) (object))
 #define ch_AttachAniFrameValue ch_AttachFrameValue
 #endif
 

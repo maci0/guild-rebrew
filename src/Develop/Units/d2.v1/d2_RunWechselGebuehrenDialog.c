@@ -12,13 +12,13 @@ int d2_GetControlValue(int w);
 void cm_BeginPacketFieldDelta(char* o, int v);
 void cm_AppendPacketFieldDelta(int a, int b, int c, void* p);
 void cm_RequestChangeAttribute(void);
+#if !defined(REBREW_GOLD)
 int d2_DestroyForm(int dlg);
+#endif
 
 #if defined(REBREW_GOLD)
-void d2_CenterTopLevelWindows(int);
-void d2_FreeWindowSlot(int);
-#define d2_CenterDialogWindows d2_CenterTopLevelWindows
-#define d2_DestroyForm d2_FreeWindowSlot
+void d2_CenterDialogWindows(int);
+void d2_DestroyForm(int);
 void d2_SetElementValue(int, ...);
 #define WECHSEL_FORM "locations\\geldleihe\\geldleihe_WechselGebuehren"
 #define WECHSEL_ACCEPT 0

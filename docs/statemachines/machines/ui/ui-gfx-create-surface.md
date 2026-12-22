@@ -57,7 +57,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Idle | create | `!allocOk` | Idle | No memory for the record: return null. | `ret = 0`<br>`storage = 0` |  | `0x00478cd9` |
 | 1 | Idle | create |  | Route by flags | Copy 16 dwords from the template. Flag 0x04 sets +0x38 to 1. Flag 0x01 replaces the bit depth with the screen depth. | `storage = 0`<br>`pfFlags = 0`<br>`redMask = 0`<br>`greenMask = 0`<br>`caps = 0`<br>`external = templateExternal \|\| ((flags & 4) != 0)`<br>`bpp = (flags & 1) ? screenBpp : templateBpp` |  | `0x00478cf4` |
-| 2 | Route by flags | automatic | `!templateDd && !external && !(flags & 2)` | Fill derived fields | Heap surface: pitch (+0x0c) = (bpp >> 3) * width (+0x04), pixel block of height (+0x08) * pitch bytes tagged "gfx:gfx_CreateSurface:s->data" goes to +0x1c. | `storage = 1` | `m_alloc` | `0x00478d2b` |
+| 2 | Route by flags | automatic | `!templateDd && !external && !(flags & 2)` | Fill derived fields | Heap surface: pitch (+0x0c) = (bpp >> 3) * width (+0x04), pixel block of height (+0x08) * pitch bytes tagged "gfx:d2_CreateSurface:s->data" goes to +0x1c. | `storage = 1` | `m_alloc` | `0x00478d2b` |
 | 3 | Route by flags | automatic | `external && templateDd` | Fill derived fields | Adopt the DirectDraw surface from the template: GetSurfaceDesc (vtable +0x58) supplies height, width, bit depth and pitch, and the pixel pointer +0x1c is cleared. | `storage = 2` |  | `0x00478d5b` |
 | 4 | Route by flags | automatic | `(flags & 2) && !external` | Describe DirectDraw surface | New DirectDraw surface: description size 0x7c, flags 0x1007 (caps, height, width, pixel format), height and width from the record. | `caps = ((flags & 8) << 8) \| 0x40` |  | `0x00478db4` |
 | 5 | Route by flags | automatic |  | Fill derived fields | No storage branch applies (for example external without a DirectDraw surface). The record keeps the template's pointers. |  |  | `0x00478da5` |
@@ -67,20 +67,20 @@ stateDiagram-v2
 | 9 | Describe DirectDraw surface | automatic | `bpp == 16` | CreateSurface result | 16 bit: RGB 565, masks 0xf800, 0x7e0, 0x1f, alpha mask 0. | `pfFlags = 0x40`<br>`redMask = 0xf800`<br>`greenMask = 0x7e0` |  | `0x00478e55` |
 | 10 | Describe DirectDraw surface | automatic |  | CreateSurface result | Any other depth: only the pixel format size 0x20 and the bit count are set. |  |  | `0x00478e9f` |
 | 11 | CreateSurface result | automatic | `!ddCreated` | Idle | CreateSurface left the pointer null. The code still tags it, stores 0 at +0x20 and loads the vtable through the null pointer for the SetColorKey call at 0x00478f00, which faults before the null test at 0x00478f09. The free and return null branch at 0x00478f0f is therefore reached only if that call does not fault. | `ret = 0`<br>`storage = 0` | `d3d_LogResultError` `dd_SetSurfaceStringTag` `m_FreeTracked` | `0x00478f0f` |
-| 12 | CreateSurface result | automatic |  | Fill derived fields | The surface is tagged "gfx_CreateSurface", stored at +0x20, SetColorKey (vtable +0x74) makes colour 0 transparent, and GetSurfaceDesc supplies the real height, width, bit depth and pitch. A nonzero HRESULT from CreateSurface is logged on this path too. | `storage = 3` | `d3d_LogResultError` `dd_SetSurfaceStringTag` | `0x00478f25` |
+| 12 | CreateSurface result | automatic |  | Fill derived fields | The surface is tagged "d2_CreateSurface", stored at +0x20, SetColorKey (vtable +0x74) makes colour 0 transparent, and GetSurfaceDesc supplies the real height, width, bit depth and pitch. A nonzero HRESULT from CreateSurface is logged on this path too. | `storage = 3` | `d3d_LogResultError` `dd_SetSurfaceStringTag` | `0x00478f25` |
 | 13 | Fill derived fields | automatic |  | Idle | The new surface is ready to be drawn on and is returned to the caller. The last fields are set: +0x24 = 0, +0x10 = pitch / (bpp >> 3), +0x28 = 0, +0x2c = template +0x04, +0x30 = template +0x08 (clip rectangle 0, 0, width, height). | `ret = 1` |  | `0x00478f6b` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `create` | gfx_CreateSurface(template, flags) | The game needs a new picture buffer, in normal memory or on the graphics card. |
+| `create` | d2_CreateSurface(template, flags) | The game needs a new picture buffer, in normal memory or on the graphics card. |
 
 ## Variables
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `allocOk` | input | bool | 1 |  | m_alloc(0x40, "gfx:gfx_CreateSurface:s") returned a block. |
+| `allocOk` | input | bool | 1 |  | m_alloc(0x40, "gfx:d2_CreateSurface:s") returned a block. |
 | `flags` | input | int | 3 |  | Second argument. 0x01 take the bit depth from the screen, 0x02 create a DirectDraw surface, 0x04 mark the record as external, 0x08 request system memory for the DirectDraw surface. Callers pass 3, 0xb or a stored value. |
 | `templateDd` | input | bool | 0 |  | The template's field +0x20 (DirectDraw surface pointer) is not null. |
 | `templateExternal` | input | bool | 0 |  | The template's field +0x38 is nonzero. |
@@ -100,12 +100,12 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gfx_CreateSurface` | native disassembly | STUB | GOLD `0x00478cb0` | [`gfx_CreateSurface.c`](../../../../src/Develop/Units/d2.v1/gfx_CreateSurface.c) |
+| `d2_CreateSurface` | native disassembly | STUB | GOLD `0x00478cb0` | [`gfx_CreateSurface.c`](../../../../src/Develop/Units/d2.v1/gfx_CreateSurface.c) |
 
 ## Notes
 
 - The C body is a STUB and only GOLD has an address row. Everything here was read from the GOLD bytes at 0x00478cb0 (target Europa1400Gold.exe).
 - After CreateSurface the code calls vtable slot +0x74 of the new surface with the arguments (8, pointer to a local) at 0x00478f06. Slot +0x74 is method 29 of the IDirectDrawSurface interfaces, SetColorKey; 8 is DDCKEY_SRCBLT, and the local DDCOLORKEY is zeroed at 0x00478cc3, so colour 0 (black) becomes the transparent source colour for blits. The slot +0x58 call is GetSurfaceDesc (method 22), which fits the same layout.
 - The blue mask 0x1f is the same for 15 and 16 bit and is not shown as an output variable.
-- The GOLDTL counterpart is not listed under this file in functions.tsv. Callers in the shared sources (d2_CreateGuiWindow, d2_CreateRenderableForm, d2_CloneSurface, d2_LoadCityMapImage) pass flags 0xb, 3 or a copied value.
+- The GOLDTL counterpart is not listed under this file in functions.tsv. Callers in the shared sources (d2_CreateWindow, d2_CreateRenderableForm, d2_CloneSurface, d2_LoadCityMapImage) pass flags 0xb, 3 or a copied value.
 - The CreateSurface HRESULT is stored in 0x14661a4 and logged (GFX.C line 0x43f) whenever it is nonzero, independent of whether a surface pointer came back (0x00478ebe..0x00478ed6).

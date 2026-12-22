@@ -66,7 +66,7 @@ stateDiagram-v2
 | 8 | Dialog not running | request-unwind |  | Dialog not running | Outside code asks for open dialogs to close while this dialog is not running. The request stays pending and blocks the next dialog from starting. | `close_requested = unwind_levels` |  | `main_RunFrameLoop.c:261` |
 | 9 | Form loaded, handler not registered | request-unwind |  | Form loaded, handler not registered | A close request arrives after the form was built but before the first frame call. The dialog will not register and ends at once. | `close_requested = unwind_levels` |  | `main_RunFrameLoop.c:261` |
 | 10 | Handler on top of the stack | request-unwind |  | Handler on top of the stack | Line 240: local player in entity state 6 or 7 with a kind 8 cutscene. Line 301: cut_UpdateCutscenes with main_AdvanceDialogActive. Line 590: round end while d2_RunWorldHudLoop is on top. | `close_requested = unwind_levels` | `cut_FindCutsceneById` `d2_ShowStatusBanner` | `main_RunFrameLoop.c:261` |
-| 11 | main_RunFrameLoop returned 0 | destroy |  | Form destroyed | The dialog removes its windows from the screen and returns. |  | `d2_DestroyForm` `d2_FreeWindowSlot` | `d2_ChoosePlayerCount.c:79` |
+| 11 | main_RunFrameLoop returned 0 | destroy |  | Form destroyed | The dialog removes its windows from the screen and returns. |  | `d2_DestroyForm` `d2_DestroyForm` | `d2_ChoosePlayerCount.c:79` |
 
 ## Events
 
@@ -76,7 +76,7 @@ stateDiagram-v2
 | `frame` | main_RunFrameLoop(handler, flags) | One call from the dialog loop condition. |
 | `request-close` | Dialog body writes d2_DialogCloseRequested = 1 | Typical causes: right button released, Escape, a button action. |
 | `request-unwind` | Outside code writes d2_DialogCloseRequested | Jail cutscene rule, cutscene start, round end and d2_EnterBuildingObjekt close several nested dialogs at once. |
-| `destroy` | Dialog frees its form | d2_DestroyForm or d2_FreeWindowSlot after the loop. |
+| `destroy` | Dialog frees its form | d2_DestroyForm or d2_DestroyForm after the loop. |
 
 ## Variables
 

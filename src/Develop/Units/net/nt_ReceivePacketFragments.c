@@ -8,7 +8,7 @@
 /* Inferred Gold name; native twin is GoldTL 4210a0. */
 /* ADDRESS: GOLD 0x00424c80 */
 /* ADDRESS: GOLDDE 0x00424c80 */
-int nt_ReceivePacketFragments(void)
+int nt_Recv(void)
 {
 	unsigned int recv_result;
 	char(buf)[256];
@@ -66,7 +66,7 @@ int nt_ReceivePacketFragments(void)
 			}
 			return 0;
 		}
-		nt_ReportWinsockError(winsock_error);
+		nt_LogWinsockError(winsock_error);
 	fail:
 		nt_CloseClientConnection();
 	ret1:

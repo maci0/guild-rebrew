@@ -11,7 +11,7 @@ void sb_LoadEntry(char*, char*);
 
 /* ADDRESS: GOLD 0x00426950 */
 /* ADDRESS: GOLDDE 0x00426950 */
-char* sb_LoadSampleBankFromFile(char* name, int preload_samples)
+char* sb_LoadSampleBank(char* name, int preload_samples)
 {
 	SB_SAMPLE_BANK* bank;
 	SB_SAMPLE_BANK* tail;

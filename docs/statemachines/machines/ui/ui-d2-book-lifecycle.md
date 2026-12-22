@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-book-lifecycle.json`](../../data/ui/ui-d2-book-li
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Books and lists](map-ui-books.md)
 
-GOLD: a book is a 3D model in a room whose pages are UI forms rendered to textures. d2_OpenBook builds the book record and its pages and plays the opening sound. d2_CloseBook restores the room object, frees the pages and plays the closing sound.
+GOLD: a book is a 3D model in a room whose pages are UI forms rendered to textures. d2_OpenJournalBook builds the book record and its pages and plays the opening sound. d3_CloseBookPagerDialog restores the room object, frees the pages and plays the closing sound.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-book-lifecycle)
 
@@ -46,15 +46,15 @@ stateDiagram-v2
 | 1 | Build the book | automatic | `!alloc_ok` | No book | No memory for the book record. The caller gets no book. |  |  | `d2_OpenBook.c:34` |
 | 2 | Build the book | automatic | `!model_found` | No book | The room has no model with that name. The record is freed and the caller gets no book. |  | `m_FreeTracked` | `d2_OpenBook.c:40` |
 | 3 | Build the book | automatic | `!pages_ok` | No book | A page form cannot be created. The record is freed and the caller gets no book. |  | `m_FreeTracked` | `d2_OpenBook.c:65` |
-| 4 | Build the book | automatic |  | Book open | Every page form is drawn into the upper and lower page textures of the model and the opening sound Aufklappen_s plays. | `result = 1` | `d3_SetObjectVisible` `d3_SpawnModelObject` `d3_UpdateObjectLighting` `d2_CreateRenderableForm` `d2_CaptureFormPageTextures` `d2_RenderFormToTextures` `d2_SetFormVisible` `d3_SetZEnable` `sb_PlayVoice` | `d2_OpenBook.c:86` |
-| 5 | Book open | close |  | No book | The page animation stops, a spawned copy is destroyed and the room's own book is shown again. Page textures and forms are released and the closing sound plays. |  | `d3_RemoveObjectAnim` `d3_SetObjectVisible` `d3_DestroyObject` `d2_RestoreFormPageTextures` `d2_FreeWindowSlot` `d2_DestroyGuiElement` `d3_SetZEnable` `m_FreeTracked` `sb_PlayVoice` | `d2_OpenBook.c:123` |
+| 4 | Build the book | automatic |  | Book open | Every page form is drawn into the upper and lower page textures of the model and the opening sound Aufklappen_s plays. | `result = 1` | `d3_SetObjectVisible` `d3_CreateSceneModelObject` `d3_UpdateObjectLighting` `d2_CreateRenderableForm` `d2_CaptureFormPageTextures` `d2_RenderFormToTextures` `d2_SetGroupVisibility` `d3_SetZEnable` `sb_PlayVoice` | `d2_OpenBook.c:86` |
+| 5 | Book open | close |  | No book | The page animation stops, a spawned copy is destroyed and the room's own book is shown again. Page textures and forms are released and the closing sound plays. |  | `d3_RemoveObjectAnim` `d3_SetObjectVisible` `d3_DestroyObject` `d2_RestoreFormPageTextures` `d2_DestroyForm` `d2_DestroyElement` `d3_SetZEnable` `m_FreeTracked` `sb_PlayVoice` | `d2_OpenBook.c:123` |
 
 ## Events
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `open` | d2_OpenBook(model, parent, count, forms...) | A room menu opens one of its books, for example the worker roster. |
-| `close` | d2_CloseBook(book) | The book dialog ends. |
+| `open` | d2_OpenJournalBook(model, parent, count, forms...) | A room menu opens one of its books, for example the worker roster. |
+| `close` | d3_CloseBookPagerDialog(book) | The book dialog ends. |
 
 ## Variables
 
@@ -64,17 +64,17 @@ stateDiagram-v2
 | `model_found` | input | bool | 1 |  | d3_FindSceneObjectByName found the book model in the scene. |
 | `has_parent` | input | bool | 0 |  | A parent object was passed. The room's book is hidden and a copy is spawned under the parent. |
 | `pages_ok` | input | bool | 1 |  | d2_CreateRenderableForm succeeded for every page form. |
-| `result` | output | bool | 0 |  | d2_OpenBook returned a book record. |
+| `result` | output | bool | 0 |  | d2_OpenJournalBook returned a book record. |
 
 ## Sources
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_OpenBook` | C source | RELOC | GOLD `0x0052f390` | [`d2_OpenBook.c`](../../../../src/Develop/Units/d2.v1/d2_OpenBook.c) |
-| `d2_CloseBook` | C source | RELOC | GOLD `0x0052f560` | [`d2_OpenBook.c`](../../../../src/Develop/Units/d2.v1/d2_OpenBook.c) |
+| `d2_OpenJournalBook` | C source | RELOC | GOLD `0x0052f390` | [`d2_OpenBook.c`](../../../../src/Develop/Units/d2.v1/d2_OpenBook.c) |
+| `d3_CloseBookPagerDialog` | C source | RELOC | GOLD `0x0052f560` | [`d2_OpenBook.c`](../../../../src/Develop/Units/d2.v1/d2_OpenBook.c) |
 
 ## Notes
 
 - GOLD only. No GOLDTL row exists for these functions in functions.tsv.
-- When the byte at 0x63342d is nonzero the Z buffer is switched off while the book is open and on again in d2_CloseBook (lines 77-81 and 117-119).
+- When the byte at 0x63342d is nonzero the Z buffer is switched off while the book is open and on again in d3_CloseBookPagerDialog (lines 77-81 and 117-119).
 - A failed page leaves the page forms created so far allocated (line 62 frees only the record). With a parent the room's own book was already hidden and a copy spawned (lines 40-45); a failed page leaves the room book hidden and the copy in the scene.

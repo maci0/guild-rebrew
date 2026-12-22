@@ -14,10 +14,6 @@ extern char str_Handel_Handel_Lageroptionen[28];
 
 int d2_SetControlText();
 int d2_LoadForm();
-int d2_CenterDialogWindows();
-int d2_DestroyForm();
-int d2_SetSlotVisibility();
-int d2_SetElementEnabled();
 int d2_SetForm();
 int d2_SetOverlayAnimation();
 int cm_GetCommandStatus();
@@ -523,10 +519,6 @@ extern pos14_7f4c00 gm_GameTime;
 
 void d2_SetControlText(int idx, char* text);
 int d2_LoadForm(int posX, int posY, char* formName);
-void d2_CenterDialogWindows(int k);
-void d2_DestroyForm(int dialogIndex);
-void d2_SetSlotVisibility(int slot, int flag);
-void d2_SetElementEnabled(int elementId, int enabled);
 int d2_SetForm(int k, int i);
 void d2_SetOverlayAnimation(int unused_arg, int resource_id);
 int cm_GetCommandStatus(int command_handle);

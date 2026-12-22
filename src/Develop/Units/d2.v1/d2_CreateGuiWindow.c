@@ -5,9 +5,7 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
 
 #include <string.h>
-#ifdef REBREW_GOLD
-#endif
-int gfx_CreateSurface(int*, int);
+int d2_CreateSurface(int*, int);
 void d2_ClearSurface(int);
 int d2_AddElementToWindow(short, short, int, int);
 #define I32(p) (*(int*) (p))
@@ -19,7 +17,7 @@ extern char d2_WinBorderResourceId[];
 extern char d2_WinIconsResourceId[];
 /* ADDRESS: GOLD 0x00472380 */
 /* ADDRESS: GOLDDE 0x00472390 */
-int d2_CreateGuiWindow(short x, short y, short width, short height, unsigned int flags)
+int d2_CreateWindow(short x, short y, short width, short height, unsigned int flags)
 {
 	unsigned char _mk_40 = 0x10;
 	int index;
@@ -72,7 +70,7 @@ int d2_CreateGuiWindow(short x, short y, short width, short height, unsigned int
 		memset(descriptor, 0, sizeof(descriptor));
 		descriptor[1] = width;
 		descriptor[2] = height;
-		I32(window + 0x20) = gfx_CreateSurface(descriptor, 0xb);
+		I32(window + 0x20) = d2_CreateSurface(descriptor, 0xb);
 		if (I32(window + 0x20) == 0) {
 			return 0;
 		}
@@ -81,7 +79,7 @@ int d2_CreateGuiWindow(short x, short y, short width, short height, unsigned int
 		memset(descriptor, 0, sizeof(descriptor));
 		descriptor[1] = *(short*) (window + 8);
 		descriptor[2] = *(short*) (window + 0xa);
-		I32(window + 0x24) = gfx_CreateSurface(descriptor, 0xb);
+		I32(window + 0x24) = d2_CreateSurface(descriptor, 0xb);
 		if (I32(window + 0x24) == 0) {
 			return 0;
 		}
@@ -90,7 +88,7 @@ int d2_CreateGuiWindow(short x, short y, short width, short height, unsigned int
 		memset(descriptor, 0, sizeof(descriptor));
 		descriptor[1] = *(short*) (window + 8);
 		2 [descriptor] = *(short*) (window + 0xa);
-		I32(window + 0x28) = gfx_CreateSurface(descriptor, 0xb);
+		I32(window + 0x28) = d2_CreateSurface(descriptor, 0xb);
 		d2_ClearSurface(I32(window + 0x28));
 		if (!(I32(window + 0x28) == 0)) {
 			return 0;

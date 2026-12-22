@@ -19,7 +19,6 @@ extern void* d2_NetLobbyForm;
 extern void* d2_LoadForm(int, int, char*);
 extern void d2_CenterDialogWindows(void*);
 int io_AppendText(char*, ...);
-extern int d2_DestroyForm(void*);
 extern int d2_GetControlValue(void*);
 extern int d2_GetWindowListItem(void*, int, int);
 extern int d2_SetForm(void*, int);

@@ -24,7 +24,7 @@
     },
     {
       "file": "src/Develop/Units/d2.v1/d2_TestTutorialFlag.c",
-      "function": "d2_TestTutorialFlag",
+      "function": "d2_IsPrivilegeMessageEnabled",
       "module": "GOLD",
       "va": "0x00575900",
       "basis": "source"
@@ -105,7 +105,7 @@
     },
     {
       "id": "test",
-      "label": "d2_IsPrivilegeMessageEnabled(id) (GOLD: d2_TestTutorialFlag)",
+      "label": "d2_IsPrivilegeMessageEnabled(id) (GOLD: d2_IsPrivilegeMessageEnabled)",
       "doc": "Code asks whether the bit of a message type is set."
     },
     {
@@ -204,7 +204,7 @@
     }
   ],
   "notes": [
-    "The id reader is d2_IsPrivilegeMessageEnabled in GOLDTL (0x0057de80) and GOLDDETL (0x00563c70); GOLD has the same body as d2_TestTutorialFlag (0x00575900), reading g_6f263c, the GOLD address of the mask. io_SaveMessageFilterMask (GOLDTL 0x0057de00) writes the mask back to the ini file.",
+    "The id reader is d2_IsPrivilegeMessageEnabled in GOLDTL (0x0057de80) and GOLDDETL (0x00563c70); GOLD has the same body as d2_IsPrivilegeMessageEnabled (0x00575900), reading g_6f263c, the GOLD address of the mask. io_SaveMessageFilterMask (GOLDTL 0x0057de00) writes the mask back to the ini file.",
     "The nine message types by their senders in the recovered C (all pass the id to he_MessageBoxQuickjump or a similar message call): 0x605 law changes (he_NotifyLawChange); 0x606 warehouse extension finished (he_RunLagerErweitern), building upgrade (he_RunUpgradeDummy); 0x607 house construction (gm_HandleHausbau, he_RunSetGebUpgrade); 0x608 transport arrival (he_RunTransport, he_TransportStadtStadt, he_StepTransportCart); 0x609 carrier transport steps (he_StepTransportCarrier, he_StepTransportEntry); 0x60a accidents and aging of persons (he_HandleAccidentOutcome, gm_AgeAndUpdateEntity); 0x60b building repair and upgrade messages used instead of 0x5f6 or 0x606 when the building owner has bit 0 of entity byte +0x1b4 set (he_RunGebaeudeReparieren, he_RunSetGebUpgrade, he_RunLagerErweitern, he_RunUpgradeDummy, gm_TryAutoUpgradeBuildingSlots); 0x60c worker hiring (he_RunHireWorkerJob); 0x60d production messages used instead of 0x5f1 under the same owner bit (he_RunProduktion). The check box texts are in ui-d2-message-filter-dialog."
   ]
 }

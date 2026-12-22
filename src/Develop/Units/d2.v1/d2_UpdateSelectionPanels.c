@@ -27,7 +27,6 @@ extern int d2_ScratchEntityUiFlags;
 extern char str_empty[];
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 void* gm_QueryEntities(int, int, int, ...);
-int d2_SetElementEnabled(int, int);
 int gm_GetBuildingTypeCategory(int);
 int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short* object, int actor);
 void d2_DispatchTutorialInput(int, int, int, int);

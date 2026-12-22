@@ -248,11 +248,11 @@
     "CreateSonnenstrahlen and StopSonnenstrahlen are called from d3_UpdateLightningAndThunder (GOLDTL 0x00537080, RELOC) lines 58 and 65. The trigger condition is in the create and stop event docs; d3_LastStormHour remembers the hour of the last start condition.",
     "StopSonnenstrahlen itself does not check for a ray object, but its only caller (d3_UpdateLightningAndThunder) calls it only while SonnenstrahlenObjekt is nonzero.",
     "SonnenstrahlenPhase is written by start (0) and stop (the argument) and has no reader in the files of this part.",
-    "Gold d3_UpdateSunRays (0x004172e0, STUB in C) and GOLDDETL 0x00416660 were read natively and have the GOLDTL instruction sequence with relocated addresses. GOLD calls d3_FindSceneObjectGold and d3_DestroySonnenstrahlen and compares the fade out limit with a float 0.0 (0x005eb788) where GOLDTL uses a double 0.0; the fade step is 0.002 per tick in both (500 ticks).",
+    "Gold d3_UpdateSunRays (0x004172e0, STUB in C) and GOLDDETL 0x00416660 were read natively and have the GOLDTL instruction sequence with relocated addresses. GOLD calls d3_FindSceneObject and d3_DestroySunRayObject and compares the fade out limit with a float 0.0 (0x005eb788) where GOLDTL uses a double 0.0; the fade step is 0.002 per tick in both (500 ticks).",
     "d3_UpdateSunRays is SIZE_MISMATCH in GoldTL and GOLDDETL and a STUB in Gold. The state part of the GoldTL code (0x00418a02 to 0x00418ac4) was read natively and agrees with the C body: SonnenstrahlenAktiv at 0x006b5cfc, object pointer at 0x006b5cf8, start tick at 0x0067754c.",
     "The part before 0x00418a02 was read natively too and agrees: the model follows the camera, turns toward pLicht by 0.0002 per frame while the angles differ by 0.01 or more, and two smoothstep factors are computed, from 1.0995574 to pi for the angle to the sun and from -1.1780972 to 0 for the camera pitch.",
     "Final alpha byte = fade * smoothstep(camera pitch) * smoothstep(angle to sun) * 128.",
-    "Gold names the destroy function d3_DestroySonnenstrahlen; GoldTL and GOLDDETL name it d3_DestroySunRayObject. Both clear SonnenstrahlenAktiv.",
+    "Gold names the destroy function d3_DestroySunRayObject; GoldTL and GOLDDETL name it d3_DestroySunRayObject. Both clear SonnenstrahlenAktiv.",
     "The value 0 of SonnenstrahlenAktiv is also the idle value when no object exists; the object pointer tells the two apart."
   ]
 }

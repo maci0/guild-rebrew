@@ -10740,7 +10740,7 @@
       {
         "old_size": 483,
         "new_size": 921,
-        "reason": "Gold inventory listed eleven interior switch-case bodies of d2_RenderAllElements (0x46d3c0) as functions, 0x46d5a3 through 0x46df8e (no prologue, no callers, targets of its jump table 0x46e0c4, dispatcher 0x46d59c); the function ends with its table at 0x46e13a and NOPs to d2_UpdateUiAndPresent at 0x46e140 (rebrew binary asm show; lane 189 and lane 184 logs).",
+        "reason": "Gold inventory listed eleven interior switch-case bodies of d2_RenderAllElements (0x46d3c0) as functions, 0x46d5a3 through 0x46df8e (no prologue, no callers, targets of its jump table 0x46e0c4, dispatcher 0x46d59c); the function ends with its table at 0x46e13a and NOPs to d2_RenderAndPresentFrame at 0x46e140 (rebrew binary asm show; lane 189 and lane 184 logs).",
         "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
         "changed_at": "2026-12-02T22:03:25.501041+00:00",
         "merged": {
@@ -10753,7 +10753,7 @@
       {
         "old_size": 921,
         "new_size": 1024,
-        "reason": "Gold inventory listed eleven interior switch-case bodies of d2_RenderAllElements (0x46d3c0) as functions, 0x46d5a3 through 0x46df8e (no prologue, no callers, targets of its jump table 0x46e0c4, dispatcher 0x46d59c); the function ends with its table at 0x46e13a and NOPs to d2_UpdateUiAndPresent at 0x46e140 (rebrew binary asm show; lane 189 and lane 184 logs).",
+        "reason": "Gold inventory listed eleven interior switch-case bodies of d2_RenderAllElements (0x46d3c0) as functions, 0x46d5a3 through 0x46df8e (no prologue, no callers, targets of its jump table 0x46e0c4, dispatcher 0x46d59c); the function ends with its table at 0x46e13a and NOPs to d2_RenderAndPresentFrame at 0x46e140 (rebrew binary asm show; lane 189 and lane 184 logs).",
         "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
         "changed_at": "2026-12-02T22:03:25.501041+00:00",
         "merged": {
@@ -10766,7 +10766,7 @@
       {
         "old_size": 1024,
         "new_size": 1126,
-        "reason": "Gold inventory listed eleven interior switch-case bodies of d2_RenderAllElements (0x46d3c0) as functions, 0x46d5a3 through 0x46df8e (no prologue, no callers, targets of its jump table 0x46e0c4, dispatcher 0x46d59c); the function ends with its table at 0x46e13a and NOPs to d2_UpdateUiAndPresent at 0x46e140 (rebrew binary asm show; lane 189 and lane 184 logs).",
+        "reason": "Gold inventory listed eleven interior switch-case bodies of d2_RenderAllElements (0x46d3c0) as functions, 0x46d5a3 through 0x46df8e (no prologue, no callers, targets of its jump table 0x46e0c4, dispatcher 0x46d59c); the function ends with its table at 0x46e13a and NOPs to d2_RenderAndPresentFrame at 0x46e140 (rebrew binary asm show; lane 189 and lane 184 logs).",
         "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
         "changed_at": "2026-12-02T22:03:25.501041+00:00",
         "merged": {
@@ -10779,7 +10779,7 @@
       {
         "old_size": 1126,
         "new_size": 2231,
-        "reason": "Gold inventory listed eleven interior switch-case bodies of d2_RenderAllElements (0x46d3c0) as functions, 0x46d5a3 through 0x46df8e (no prologue, no callers, targets of its jump table 0x46e0c4, dispatcher 0x46d59c); the function ends with its table at 0x46e13a and NOPs to d2_UpdateUiAndPresent at 0x46e140 (rebrew binary asm show; lane 189 and lane 184 logs).",
+        "reason": "Gold inventory listed eleven interior switch-case bodies of d2_RenderAllElements (0x46d3c0) as functions, 0x46d5a3 through 0x46df8e (no prologue, no callers, targets of its jump table 0x46e0c4, dispatcher 0x46d59c); the function ends with its table at 0x46e13a and NOPs to d2_RenderAndPresentFrame at 0x46e140 (rebrew binary asm show; lane 189 and lane 184 logs).",
         "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
         "changed_at": "2026-12-02T22:03:25.501041+00:00",
         "merged": {
@@ -10792,7 +10792,7 @@
       {
         "old_size": 2231,
         "new_size": 2473,
-        "reason": "Gold inventory listed eleven interior switch-case bodies of d2_RenderAllElements (0x46d3c0) as functions, 0x46d5a3 through 0x46df8e (no prologue, no callers, targets of its jump table 0x46e0c4, dispatcher 0x46d59c); the function ends with its table at 0x46e13a and NOPs to d2_UpdateUiAndPresent at 0x46e140 (rebrew binary asm show; lane 189 and lane 184 logs).",
+        "reason": "Gold inventory listed eleven interior switch-case bodies of d2_RenderAllElements (0x46d3c0) as functions, 0x46d5a3 through 0x46df8e (no prologue, no callers, targets of its jump table 0x46e0c4, dispatcher 0x46d59c); the function ends with its table at 0x46e13a and NOPs to d2_RenderAndPresentFrame at 0x46e140 (rebrew binary asm show; lane 189 and lane 184 logs).",
         "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
         "changed_at": "2026-12-02T22:03:25.501041+00:00",
         "merged": {
@@ -10805,7 +10805,7 @@
       {
         "old_size": 2473,
         "new_size": 2497,
-        "reason": "Gold inventory listed eleven interior switch-case bodies of d2_RenderAllElements (0x46d3c0) as functions, 0x46d5a3 through 0x46df8e (no prologue, no callers, targets of its jump table 0x46e0c4, dispatcher 0x46d59c); the function ends with its table at 0x46e13a and NOPs to d2_UpdateUiAndPresent at 0x46e140 (rebrew binary asm show; lane 189 and lane 184 logs).",
+        "reason": "Gold inventory listed eleven interior switch-case bodies of d2_RenderAllElements (0x46d3c0) as functions, 0x46d5a3 through 0x46df8e (no prologue, no callers, targets of its jump table 0x46e0c4, dispatcher 0x46d59c); the function ends with its table at 0x46e13a and NOPs to d2_RenderAndPresentFrame at 0x46e140 (rebrew binary asm show; lane 189 and lane 184 logs).",
         "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
         "changed_at": "2026-12-02T22:03:25.501041+00:00",
         "merged": {
@@ -10818,7 +10818,7 @@
       {
         "old_size": 2497,
         "new_size": 2853,
-        "reason": "Gold inventory listed eleven interior switch-case bodies of d2_RenderAllElements (0x46d3c0) as functions, 0x46d5a3 through 0x46df8e (no prologue, no callers, targets of its jump table 0x46e0c4, dispatcher 0x46d59c); the function ends with its table at 0x46e13a and NOPs to d2_UpdateUiAndPresent at 0x46e140 (rebrew binary asm show; lane 189 and lane 184 logs).",
+        "reason": "Gold inventory listed eleven interior switch-case bodies of d2_RenderAllElements (0x46d3c0) as functions, 0x46d5a3 through 0x46df8e (no prologue, no callers, targets of its jump table 0x46e0c4, dispatcher 0x46d59c); the function ends with its table at 0x46e13a and NOPs to d2_RenderAndPresentFrame at 0x46e140 (rebrew binary asm show; lane 189 and lane 184 logs).",
         "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
         "changed_at": "2026-12-02T22:03:25.501041+00:00",
         "merged": {
@@ -10831,7 +10831,7 @@
       {
         "old_size": 2853,
         "new_size": 2870,
-        "reason": "Gold inventory listed eleven interior switch-case bodies of d2_RenderAllElements (0x46d3c0) as functions, 0x46d5a3 through 0x46df8e (no prologue, no callers, targets of its jump table 0x46e0c4, dispatcher 0x46d59c); the function ends with its table at 0x46e13a and NOPs to d2_UpdateUiAndPresent at 0x46e140 (rebrew binary asm show; lane 189 and lane 184 logs).",
+        "reason": "Gold inventory listed eleven interior switch-case bodies of d2_RenderAllElements (0x46d3c0) as functions, 0x46d5a3 through 0x46df8e (no prologue, no callers, targets of its jump table 0x46e0c4, dispatcher 0x46d59c); the function ends with its table at 0x46e13a and NOPs to d2_RenderAndPresentFrame at 0x46e140 (rebrew binary asm show; lane 189 and lane 184 logs).",
         "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
         "changed_at": "2026-12-02T22:03:25.501041+00:00",
         "merged": {
@@ -10844,7 +10844,7 @@
       {
         "old_size": 2870,
         "new_size": 3006,
-        "reason": "Gold inventory listed eleven interior switch-case bodies of d2_RenderAllElements (0x46d3c0) as functions, 0x46d5a3 through 0x46df8e (no prologue, no callers, targets of its jump table 0x46e0c4, dispatcher 0x46d59c); the function ends with its table at 0x46e13a and NOPs to d2_UpdateUiAndPresent at 0x46e140 (rebrew binary asm show; lane 189 and lane 184 logs).",
+        "reason": "Gold inventory listed eleven interior switch-case bodies of d2_RenderAllElements (0x46d3c0) as functions, 0x46d5a3 through 0x46df8e (no prologue, no callers, targets of its jump table 0x46e0c4, dispatcher 0x46d59c); the function ends with its table at 0x46e13a and NOPs to d2_RenderAndPresentFrame at 0x46e140 (rebrew binary asm show; lane 189 and lane 184 logs).",
         "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
         "changed_at": "2026-12-02T22:03:25.501041+00:00",
         "merged": {
@@ -10857,7 +10857,7 @@
       {
         "old_size": 3006,
         "new_size": 3022,
-        "reason": "Gold inventory listed eleven interior switch-case bodies of d2_RenderAllElements (0x46d3c0) as functions, 0x46d5a3 through 0x46df8e (no prologue, no callers, targets of its jump table 0x46e0c4, dispatcher 0x46d59c); the function ends with its table at 0x46e13a and NOPs to d2_UpdateUiAndPresent at 0x46e140 (rebrew binary asm show; lane 189 and lane 184 logs).",
+        "reason": "Gold inventory listed eleven interior switch-case bodies of d2_RenderAllElements (0x46d3c0) as functions, 0x46d5a3 through 0x46df8e (no prologue, no callers, targets of its jump table 0x46e0c4, dispatcher 0x46d59c); the function ends with its table at 0x46e13a and NOPs to d2_RenderAndPresentFrame at 0x46e140 (rebrew binary asm show; lane 189 and lane 184 logs).",
         "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
         "changed_at": "2026-12-02T22:03:25.501041+00:00",
         "merged": {
@@ -10870,7 +10870,7 @@
       {
         "old_size": 3022,
         "new_size": 3456,
-        "reason": "Gold inventory listed eleven interior switch-case bodies of d2_RenderAllElements (0x46d3c0) as functions, 0x46d5a3 through 0x46df8e (no prologue, no callers, targets of its jump table 0x46e0c4, dispatcher 0x46d59c); the function ends with its table at 0x46e13a and NOPs to d2_UpdateUiAndPresent at 0x46e140 (rebrew binary asm show; lane 189 and lane 184 logs).",
+        "reason": "Gold inventory listed eleven interior switch-case bodies of d2_RenderAllElements (0x46d3c0) as functions, 0x46d5a3 through 0x46df8e (no prologue, no callers, targets of its jump table 0x46e0c4, dispatcher 0x46d59c); the function ends with its table at 0x46e13a and NOPs to d2_RenderAndPresentFrame at 0x46e140 (rebrew binary asm show; lane 189 and lane 184 logs).",
         "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
         "changed_at": "2026-12-02T22:03:25.501041+00:00",
         "merged": {

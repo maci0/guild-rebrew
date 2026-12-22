@@ -11,7 +11,9 @@ typedef struct {
 } Query;
 
 #include "Develop/Units/m_alloc/m_alloc_checks.h"
+#if !defined(REBREW_GOLD)
 void d3_VisitSceneObjects(int scene, int node, int flags, void (*cb)(void), Query* context);
+#endif
 #include "Develop/Units/d3/d3_gold_scene_visit.h"
 void d3_CollectMatchingSubObjects(void);
 

@@ -24,18 +24,20 @@ void d2_SetOverlayAnimation(int, int);
 void d2_SetForm(int, int);
 void d2_InitWindowBounds(int);
 int io_AppendText(char*, ...);
+#if !defined(REBREW_GOLD)
 void amt_HandleOfficeAction(char*, Req*);
+#endif
 int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 
 #if defined(REBREW_GOLD)
-void d2_UpdateWindowSpriteBounds(int);
-unsigned int amt_ExecuteOfficeAction(char*, unsigned int*);
+void d2_InitWindowBounds(int);
+unsigned int amt_HandleOfficeAction(char*, unsigned int*);
 #define DISCORD_FORM "LOCATIONS\\ZUNFTHAUS\\LEVEL3"
 #define DISCORD_ACCEPT 0
 #define DISCORD_ENTITIES ((ENTITY_SLOT*) g_slot_table)
-#define DISCORD_BOUNDS d2_UpdateWindowSpriteBounds
-#define DISCORD_EXECUTE(e, r) amt_ExecuteOfficeAction(e, (unsigned int*) (r))
+#define DISCORD_BOUNDS d2_InitWindowBounds
+#define DISCORD_EXECUTE(e, r) amt_HandleOfficeAction(e, (unsigned int*) (r))
 #else
 #define DISCORD_FORM s_6aaf90
 #define DISCORD_ACCEPT 2

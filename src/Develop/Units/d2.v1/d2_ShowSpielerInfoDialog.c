@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/client_data.h"
+#include "Develop/DieGildeAddOn/game/object_prototype.h"
 #include "Develop/Units/d2.v1/d2_win.h"
 extern int main_LoopFlags;
 #include "Develop/DieGildeAddOn/game/game_player.h"

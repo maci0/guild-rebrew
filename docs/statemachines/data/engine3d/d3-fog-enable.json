@@ -23,7 +23,7 @@
       "basis": "source"
     },
     {
-      "function": "d3_SetFogParameters",
+      "function": "d3_SetFog",
       "file": "src/Develop/Units/d3/d3_fog.c",
       "module": "GOLD",
       "va": "0x0043a6f0",
@@ -57,7 +57,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "Gold only: hardware rendering is on (byte 0x00633450) and the device caps byte 0x00fe798d has bit 0x20. d3_SetFogParameters does nothing otherwise. Always 1 in TL."
+      "doc": "Gold only: hardware rendering is on (byte 0x00633450) and the device caps byte 0x00fe798d has bit 0x20. d3_SetFog does nothing otherwise. Always 1 in TL."
     },
     {
       "name": "fog",
@@ -71,7 +71,7 @@
     {
       "id": "set-fog",
       "label": "d3_SetFog(start, end, colour)",
-      "doc": "Scene setup or a script sets the fog range and colour (Gold: d3_SetFogParameters)."
+      "doc": "Scene setup or a script sets the fog range and colour (Gold: d3_SetFog)."
     }
   ],
   "initial": "off",
@@ -152,7 +152,7 @@
   ],
   "notes": [
     "The far plane change in d3_SetFogRange (d3_fog.c:33) and the scene cache invalidation (line 63) are skipped when the range equals the stored one (line 36).",
-    "The Gold d3_SetFogParameters does not set render states 0x24 and 0x25; the TL d3_SetFog does (d3_fog.c:102 to 121).",
+    "The Gold d3_SetFog does not set render states 0x24 and 0x25; the TL d3_SetFog does (d3_fog.c:102 to 121).",
     "d3_SceneFogStart and d3_SceneFogEnd are stored in both branches; d3_FogColor is stored on every accepted call."
   ],
   "findings": []

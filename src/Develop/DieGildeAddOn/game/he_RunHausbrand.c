@@ -5,8 +5,6 @@
 #include "Develop/Units/d3/d3_object.h"
 #if defined(REBREW_GOLD)
 #define HAUSBRAND_VOICE_FIELD (0x20c)
-#elif defined(REBREW_GOLDDETL)
-#else
 #endif
 #if !defined(REBREW_GOLD)
 #define HAUSBRAND_VOICE_FIELD (0x210)
@@ -72,7 +70,6 @@ void cm_RequestPlayAnimation(int, char*, int);
 #define str_Brand_Betroffen "Brand_Betroffen"
 #define str_Stichflamme_s "Stichflamme_s"
 #define str_Brand_l "Brand_l"
-#define d3_FindSceneObject d3_FindSceneObjectGold
 #endif
 
 /* ADDRESS: GOLDTL 0x0056cfc0 */

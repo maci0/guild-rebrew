@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-void d3_VisitSceneObjectsUntilStopped(int scene, char* node, int flags, void* callback, void* context);
+void d3_VisitSceneObjects(int scene, char* node, int flags, void* callback, void* context);
 char d3_FindSceneObjectMatchCallback(char*, void*);
 
 /* ADDRESS: GOLD 0x00449770 */
@@ -20,7 +20,7 @@ char* d3_FindSceneObjectI(char* o, int flags, char* ptr, char* name)
 		saved = *(int*) (o + 0x1f0);
 		*(int*) (o + 0x1f0) = 0;
 	}
-	d3_VisitSceneObjectsUntilStopped((int) d3_ActiveScene, o, flags | 0x200, d3_FindSceneObjectMatchCallback, st);
+	d3_VisitSceneObjects((int) d3_ActiveScene, o, flags | 0x200, d3_FindSceneObjectMatchCallback, st);
 	if (o != 0) {
 		*(int*) (o + 0x1f0) = saved;
 	}

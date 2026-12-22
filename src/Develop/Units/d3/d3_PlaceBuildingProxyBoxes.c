@@ -17,11 +17,12 @@ typedef struct Query {
 	char path[0x80];
 } Query;
 
-void d3_VisitSceneObjects(int scene, int node, int flags, int (*callback)(), Query* context);
-#ifdef REBREW_GOLD
+#if defined(REBREW_GOLD)
 #include "d3_gold_scene_visit.h"
+#else
+void d3_VisitSceneObjects(int scene, int node, int flags, int (*callback)(), Query* context);
 #endif
-void d3_RegisterSceneObjectTl(char* o);
+void d3_RegisterSceneObject(char* o);
 void d3_SetNodePosition(char* o, float* pos);
 void d3_SetObjectRotation(char* o, float* rot);
 #if defined(REBREW_GOLD)
@@ -112,7 +113,7 @@ void d3_PlaceBuildingProxyBoxes(char* name)
 	for (j = 0; j < q.count; j++) {
 		oo = q.list[j];
 		e = d3_SpawnObject(2, name);
-		d3_RegisterSceneObjectTl(e);
+		d3_RegisterSceneObject(e);
 		d3_ReparentObject((struct Ent*) e, *(struct Ent**) (oo + D3_OBJ_PARENT_OFF));
 		d3_SetNodePosition(e, (float*) (oo + 0x4c));
 		d3_SetObjectRotation(e, (float*) (oo + 0x84));

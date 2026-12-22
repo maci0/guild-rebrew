@@ -7,18 +7,18 @@ extern signed char gm_SelectedMissionIndex;
 extern int d2_DialogCloseRequested;
 
 int d2_LoadForm(short, short, char*);
-void d2_CenterTopLevelWindows(int);
+void d2_CenterDialogWindows(int);
 int d2_SetForm(int, int);
 int io_AppendText(char*, ...);
 int d2_GetWindowListItem(int, int, int);
 int d2_CreateRadioGroup(int, int, int, int, int, int, int, int);
-void d2_SetElementEnabledVisibility(int, int);
+void d2_SetElementEnabled(int, int);
 void d2_SelectRadioGroup(int, int);
 int main_RunFrameLoop(int, unsigned int);
 void d2_UpdateRadioGroup(int);
 int d2_ChooseMission(int);
 void d2_ClearRadioGroup(int);
-void d2_FreeWindowSlot(int);
+void d2_DestroyForm(int);
 /* ADDRESS: GOLD 0x004b4280 */
 /* ADDRESS: GOLDDE 0x004b4280 */
 int d2_RunChooseHistoryLevelDialog(int n)
@@ -38,7 +38,7 @@ int d2_RunChooseHistoryLevelDialog(int n)
 
 	r = 0;
 	dlg = d2_LoadForm(0, 0, "Menu\\CHOOSEHISTORY");
-	d2_CenterTopLevelWindows(dlg);
+	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 0);
 	base = io_AppendText((char*) (0x1b9f));
 	b0 = d2_GetWindowListItem(dlg, 0, base);
@@ -51,23 +51,23 @@ int d2_RunChooseHistoryLevelDialog(int n)
 	list = d2_CreateRadioGroup(7, b0, b1, b2, b3, b4, b5, b6);
 	sel = 1;
 	if (n > 0) {
-		d2_SetElementEnabledVisibility(b1, 0);
+		d2_SetElementEnabled(b1, 0);
 		sel = 2;
 	}
 	if (n > 1) {
-		d2_SetElementEnabledVisibility(b2, 0);
+		d2_SetElementEnabled(b2, 0);
 		sel++;
 	}
 	if (n > 2) {
-		d2_SetElementEnabledVisibility(b3, 0);
+		d2_SetElementEnabled(b3, 0);
 		sel++;
 	}
 	if (n > 3) {
-		d2_SetElementEnabledVisibility(b4, 0);
+		d2_SetElementEnabled(b4, 0);
 		sel++;
 	}
 	if (n > 4) {
-		d2_SetElementEnabledVisibility(b5, 0);
+		d2_SetElementEnabled(b5, 0);
 		sel = 0;
 	}
 	d2_SelectRadioGroup(list, sel);
@@ -111,7 +111,7 @@ int d2_RunChooseHistoryLevelDialog(int n)
 		} while (main_RunFrameLoop(((int) d2_RunChooseMissionDialogGold), main_LoopFlags) != 0);
 	}
 	d2_ClearRadioGroup(list);
-	d2_FreeWindowSlot(dlg);
+	d2_DestroyForm(dlg);
 	return r;
 }
 #else

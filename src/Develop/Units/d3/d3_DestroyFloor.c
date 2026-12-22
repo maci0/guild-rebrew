@@ -3,8 +3,6 @@
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 
-void d3_ReleaseSceneResourceRef(void*);
-
 #define SLOT(p, off) (*(void**) ((char*) (p) + (off)))
 
 /* ADDRESS: GOLD 0x0043ff90 */
@@ -73,9 +71,9 @@ void d3_DestroyFloor(char* scene)
 	}
 	if (((D3_FLOOR_GOLD*) scene)->waterRegions.vp != 0) {
 		for (i = 0; i < ((volatile D3_FLOOR_GOLD*) scene)->waterRegionCount; i++) {
-			d3_ReleaseSceneResourceRef(((D3_FLOOR_MATERIAL*) ((char*) ((D3_FLOOR_GOLD*) scene)->waterRegions.vp +
-															  i * sizeof(D3_FLOOR_MATERIAL)))
-										   ->base_texture);
+			d3_ReleaseTexture(((D3_FLOOR_MATERIAL*) ((char*) ((D3_FLOOR_GOLD*) scene)->waterRegions.vp +
+													 i * sizeof(D3_FLOOR_MATERIAL)))
+								  ->base_texture);
 		}
 		m_FreeTracked(((D3_FLOOR_GOLD*) scene)->waterRegions.vp);
 		((D3_FLOOR_GOLD*) scene)->waterRegions.vp = 0;

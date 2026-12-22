@@ -87,5 +87,5 @@ stateDiagram-v2
 ## Notes
 
 - d2_RunBeweiseDetailsAltTrialDialog (d2_RunBeweiseDetailsAltTrialDialog.c:70-126) differs: it returns 0 without evidence, always creates the button and disables it when immune or nothing is usable (line 110), calls gs_StartCourtTrial with mode 1 and returns its result, 0x20 otherwise.
-- GOLD body: 0x005cdce0, lines 39-116 of the same file, with d2_CenterTopLevelWindows and d2_FreeWindowSlot.
+- GOLD body: 0x005cdce0, lines 39-116 of the same file, with d2_CenterDialogWindows and d2_DestroyForm.
 - The accuse guard models the disabled element. The C code itself only compares the element id.

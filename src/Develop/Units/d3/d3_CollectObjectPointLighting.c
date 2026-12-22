@@ -6,7 +6,7 @@
 #include "Develop/Units/d3/d3_object.h"
 /* clang-format on */
 extern double dbl_0_0;
-void d3_TransformPointToView(char*, char*, float*, float*);
+void d3_TransformPointToRef(char*, char*, float*, float*);
 
 /* Inferred: collect lit mesh vertices into the light's contribution list. */
 extern float d3_FloorLightFalloffTable[1024];
@@ -27,7 +27,7 @@ char d3_CollectObjectPointLighting(char* object, char* context)
 	if (mesh == 0) {
 		return 1;
 	}
-	d3_TransformPointToView(object, d3_ActiveCamera, (float*) (object + 0x4c), (float*) (object + 0x1d8));
+	d3_TransformPointToRef(object, d3_ActiveCamera, (float*) (object + 0x4c), (float*) (object + 0x1d8));
 
 	range_squared = *(float*) 0x633b18;
 	*(float*) (object + 0x1e4) = (range_squared + *(float*) (*(char**) (mesh + 0x10) + 0x1d4)) *

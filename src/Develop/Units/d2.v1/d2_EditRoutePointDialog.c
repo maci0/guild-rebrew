@@ -47,9 +47,9 @@ unsigned int d2_ChooseRoutingGood(char*, int, unsigned int);
 void d2_ClearRoutePointSlot(int);
 #include "Develop/Units/d2.v1/d2_gui.h"
 #if defined(REBREW_GOLD)
-#define POINT_FORM_WINDOW d2_GetWindowChildByIndex
-#define POINT_VISIBILITY d2_SetFormVisible
-#define POINT_CLEAR_SLOT d2_ClearRouteMarkerSlot
+#define POINT_FORM_WINDOW d2_GetFormWindow
+#define POINT_VISIBILITY d2_SetGroupVisibility
+#define POINT_CLEAR_SLOT d2_ClearRoutePointSlot
 #define POINT_CLEAR_GROUP d2_ResetRouteRadioGroup
 #define POINT_BUILDING_TABLE g_entity_type_table
 #define POINT_FIELD(index, field, offset) (*(int*) ((char*) &d2_Controls[index] + (offset)))

@@ -11,7 +11,7 @@ void d3_ChangeObjectTransparency(void*, void*, GOLD_RESET_COLOR);
 
 /* ADDRESS: GOLD 0x0043cc90 */
 /* ADDRESS: GOLDDE 0x0043cc90 */
-void d3_ClearObjectDrawRecord(char* record)
+void d3_ReleaseObjectResources(char* record)
 {
 	char* model;
 	char** object;
@@ -38,7 +38,7 @@ void d3_ClearObjectDrawRecord(char* record)
 		if (*(char**) (record + 0x10) != 0) {
 			for (i = 0; i < *(int*) (*(char**) (record + 0x10) + 0x1e0); i++) {
 				if ((*(void***) (record + 0x14))[i] != 0) {
-					d3_ReleaseSceneResourceRef((*(void***) (record + 0x14))[i]);
+					d3_ReleaseTexture((*(void***) (record + 0x14))[i]);
 				}
 			}
 		}

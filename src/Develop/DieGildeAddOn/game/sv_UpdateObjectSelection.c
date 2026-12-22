@@ -47,7 +47,6 @@ extern char str_dummy_s[9];
 
 void* evt_FindScriptById(int);
 int evt_RequestScriptExit(char*);
-int d3_FindSceneObject(char* rootObj, int flags, char* matchPtr, char* matchName);
 char d3sm_RaycastScreenPoint(int, int, int, int*, int*);
 void d2_AddDisplayCounter(int key, int amt);
 void ResetDisplayCounters(void);
@@ -291,10 +290,8 @@ La5d:
 					*(int*) (f + 1) == *(int*) (((SELECTION_ENTITY_SLOT*) gm_EntitySlotTable)[idx].owner + 0x2c) &&
 					!(d2_InteriorBuilding == 0 &&
 					  (sv_SelectedBuilding == 0 || *(unsigned short*) sv_SelectedBuilding == 0x120))) {
-					((void (*)(int, int)) d2_AddDisplayCounter)(
-						((SELECTION_ENTITY_SLOT*) gm_EntitySlotTable)[idx].f18c,
-						one
-					);
+					((void (*)(int, int))
+						 d2_AddDisplayCounter)(((SELECTION_ENTITY_SLOT*) gm_EntitySlotTable)[idx].f18c, one);
 				}
 			}
 		}

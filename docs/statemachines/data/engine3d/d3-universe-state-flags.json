@@ -26,7 +26,7 @@
     },
     {
       "file": "src/Develop/Units/d3/d3_SetSceneVisitFlags.c",
-      "function": "d3_SetSceneVisitFlags",
+      "function": "d3_DeinitUniverse",
       "module": "GOLD",
       "va": "0x0043db30",
       "status": "RELOC",
@@ -34,7 +34,7 @@
     },
     {
       "file": "src/Develop/Units/d3/d3_RefreshSceneForFlags.c",
-      "function": "d3_RefreshSceneForFlags",
+      "function": "d3_InitUniverse",
       "module": "GOLD",
       "va": "0x0043deb0",
       "status": "RELOC",
@@ -80,12 +80,12 @@
   "events": [
     {
       "id": "deinit",
-      "label": "d3_DeinitUniverse(arg) / GOLD d3_SetSceneVisitFlags(arg)",
+      "label": "d3_DeinitUniverse(arg) / GOLD d3_DeinitUniverse(arg)",
       "doc": "A scene that is not shown is told to release runtime buffers to save memory; the argument names which groups."
     },
     {
       "id": "init",
-      "label": "d3_InitUniverse(arg) / GOLD d3_RefreshSceneForFlags(arg)",
+      "label": "d3_InitUniverse(arg) / GOLD d3_InitUniverse(arg)",
       "doc": "A scene is about to be used again and the named buffer groups are rebuilt."
     },
     {
@@ -139,7 +139,7 @@
         "d3_UniverseCleanupNoop",
         "d3_ReleaseTerrainSurfaces",
         "d3_ReleaseFloorGeometryBuffers",
-        "d3_VisitSceneNodes",
+        "d3_TraverseSceneObjects",
         "d3_FreeObjectInflatedBanks"
       ],
       "doc": "GOLDTL and GOLDDETL: with a floor, bit 2 calls d3_UniverseCleanupNoop and d3_ReleaseTerrainSurfaces always runs. GOLD: bit 2 with a floor calls d3_ReleaseFloorGeometryBuffers, bit 1 visits all nodes (mask 0x1ff) with d3_FreeObjectInflatedBanks (d3_SetSceneVisitFlags.c:26-32). The argument is stored unmasked.",
@@ -157,11 +157,11 @@
         "d3_UniverseFloorInitNoop",
         "d3sm_Rebuild",
         "d3_InitFloorGeometryBuffers",
-        "d3_VisitSceneNodes",
+        "d3_TraverseSceneObjects",
         "d3_InflateObject",
-        "d3sm_Build"
+        "d3sm_Rebuild"
       ],
-      "doc": "GOLDTL and GOLDDETL: with a floor d3_RebuildFloorMeshes runs and bit 2 adds d3_UniverseFloorInitNoop. GOLD: bit 2 with a floor calls d3_InitFloorGeometryBuffers, bit 1 visits all nodes with d3_InflateObject (d3_RefreshSceneForFlags.c:29-37). If the result is 0, a supermap exists and there is no floor, the supermap is rebuilt (d3sm_Rebuild in GOLDTL and GOLDDETL, d3sm_Build in GOLD, d3_RefreshSceneForFlags.c:39-40).",
+      "doc": "GOLDTL and GOLDDETL: with a floor d3_RebuildFloorMeshes runs and bit 2 adds d3_UniverseFloorInitNoop. GOLD: bit 2 with a floor calls d3_InitFloorGeometryBuffers, bit 1 visits all nodes with d3_InflateObject (d3_RefreshSceneForFlags.c:29-37). If the result is 0, a supermap exists and there is no floor, the supermap is rebuilt (d3sm_Rebuild in GOLDTL and GOLDDETL, d3sm_Rebuild in GOLD, d3_RefreshSceneForFlags.c:39-40).",
       "src": "d3_InitUniverse.c:32"
     },
     {

@@ -53,7 +53,7 @@ void d2_ShowSellGebaeudeDialog(BUILDING_RECORD* e)
 
 	id = e->entity_id.s32;
 	win = d2_LoadForm(0, 0, "Panel\\Gebaeude_Verkaufen_pergament");
-	d2_CenterTopLevelWindows(win);
+	d2_CenterDialogWindows(win);
 	p = gm_CalculateGebaeudeValue((unsigned char*) e, e->condition_percent.c);
 	v = gm_AmountToUnits(p, gm_ActiveTownIndex);
 	d2_SetForm(win, 2);
@@ -93,7 +93,7 @@ void d2_ShowSellGebaeudeDialog(BUILDING_RECORD* e)
 			d2_DialogCloseRequested = 1;
 		}
 	} while (main_RunFrameLoop((int) (void*) d2_ShowSellGebaeudeDialog, 0x677c7) != 0);
-	d2_FreeWindowSlot(win);
+	d2_DestroyForm(win);
 }
 #else
 #include <string.h>

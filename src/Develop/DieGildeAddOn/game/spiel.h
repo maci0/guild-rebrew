@@ -350,7 +350,7 @@ unsigned int gm_FindSimilarEntities(
 );
 void gm_UpdateDaylightSchedule(int date);
 int gs_RemoveStraftat(int key, int force);
-int gv_MatchEntityGraveyardSlot(char* a1, char* a2);
+int gv_MatchEntityGraveyardSlot(void* a0, void* a1);
 int gv_SendAllocGraveyardWorker(char* obj, int fieldId, int slotIndex, int workerId, int actionKind);
 #endif
 

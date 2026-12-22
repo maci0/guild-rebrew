@@ -75,7 +75,7 @@ void d2_UpdateProgressOverlay(int phase, int cur, int max)
 	else if (phase == 1) {
 		d2_SetElementValue(d2_ProgressOverlayGaugeId, 0, 0x190, cur * 200 / max + 200);
 		if (cur >= max - 1) {
-			d2_DestroyGuiElement(d2_ProgressOverlayGaugeId);
+			d2_DestroyElement(d2_ProgressOverlayGaugeId);
 			d2_ProgressOverlayGaugeId = -1;
 			d2_SuppressOverlay = 0;
 			if (d2_HudThemeResourceId != -1) {

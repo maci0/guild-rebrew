@@ -151,13 +151,13 @@ extern int g_5fb5b0;
 extern char* g_fb9598;
 extern char g_fb9280[];
 
-SCENE_RESOURCE* d3_LoadTexture(const char* name, unsigned int style, unsigned char flags, unsigned char control);
+SCENE_RESOURCE* d3_LoadOrReuseTexture(const char* name, unsigned int style, unsigned char flags, unsigned char control);
 void d3_LoadTextureSurface(SCENE_RESOURCE* resource, int selector);
 void* m_alloc(unsigned int size, const char* file_and_line);
 void d3_InitSceneObject(char* o);
 /* ADDRESS: GOLD 0x00455820 */
 /* ADDRESS: GOLDDE 0x00455830 */
-char* d3_CreateGoldParticleSystem(
+char* d3_CreateParticleSystem(
 	unsigned int entryCount,
 	char* assetName,
 	unsigned int a2,
@@ -173,7 +173,7 @@ char* d3_CreateGoldParticleSystem(
 
 	s = 0;
 	if (initialPointSize > 0.0 && entryCount > 0) {
-		assetHandle = (int) d3_LoadTexture(assetName, a2, 0, 0);
+		assetHandle = (int) d3_LoadOrReuseTexture(assetName, a2, 0, 0);
 		if (assetHandle != 0) {
 			d3_LoadTextureSurface((SCENE_RESOURCE*) assetHandle, 0);
 			s = (D3_PARTICLE_SYSTEM*) m_alloc(0x31c, "d3_par:ParticleSystem");

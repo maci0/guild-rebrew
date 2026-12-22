@@ -6,7 +6,7 @@ typedef struct Res {
 } Res;
 
 void d3_UpdateObjectCameraTransform(char*, char*, int);
-Res d3_CalcBoxFrustumMask(float*, float*, float*);
+Res d3_TestBoxAgainstFrustum(float*, float*, float*);
 typedef float* (*GOLD_BOUNDS_QUERY)(char*, char*, char*);
 
 /* ADDRESS: GOLD 0x004399e0 */
@@ -31,7 +31,7 @@ Res d3_CalcObjectFrustumMask(char* object, char* model, int context)
 		r.b6 = 1;
 		return r;
 	}
-	return d3_CalcBoxFrustumMask(
+	return d3_TestBoxAgainstFrustum(
 		corners,
 		(float*) (*(char**) (object + 0x1ec) + 0x88),
 		(float*) (*(char**) (object + 0x1ec) + 0x8c)

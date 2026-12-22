@@ -48,8 +48,8 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | deinit |  | Store new value | GOLDTL and GOLDDETL: with a floor, bit 2 calls d3_UniverseCleanupNoop and d3_ReleaseTerrainSurfaces always runs. GOLD: bit 2 with a floor calls d3_ReleaseFloorGeometryBuffers, bit 1 visits all nodes (mask 0x1ff) with d3_FreeObjectInflatedBanks (d3_SetSceneVisitFlags.c:26-32). The argument is stored unmasked. | `f = arg` | `d3_UniverseCleanupNoop` `d3_ReleaseTerrainSurfaces` `d3_ReleaseFloorGeometryBuffers` `d3_VisitSceneNodes` `d3_FreeObjectInflatedBanks` | `d3_DeinitUniverse.c:45` |
-| 1 | any state | init |  | Store new value | GOLDTL and GOLDDETL: with a floor d3_RebuildFloorMeshes runs and bit 2 adds d3_UniverseFloorInitNoop. GOLD: bit 2 with a floor calls d3_InitFloorGeometryBuffers, bit 1 visits all nodes with d3_InflateObject (d3_RefreshSceneForFlags.c:29-37). If the result is 0, a supermap exists and there is no floor, the supermap is rebuilt (d3sm_Rebuild in GOLDTL and GOLDDETL, d3sm_Build in GOLD, d3_RefreshSceneForFlags.c:39-40). | `f = ~arg & 3` | `d3_RebuildFloorMeshes` `d3_UniverseFloorInitNoop` `d3sm_Rebuild` `d3_InitFloorGeometryBuffers` `d3_VisitSceneNodes` `d3_InflateObject` `d3sm_Build` | `d3_InitUniverse.c:32` |
+| 0 | any state | deinit |  | Store new value | GOLDTL and GOLDDETL: with a floor, bit 2 calls d3_UniverseCleanupNoop and d3_ReleaseTerrainSurfaces always runs. GOLD: bit 2 with a floor calls d3_ReleaseFloorGeometryBuffers, bit 1 visits all nodes (mask 0x1ff) with d3_FreeObjectInflatedBanks (d3_SetSceneVisitFlags.c:26-32). The argument is stored unmasked. | `f = arg` | `d3_UniverseCleanupNoop` `d3_ReleaseTerrainSurfaces` `d3_ReleaseFloorGeometryBuffers` `d3_TraverseSceneObjects` `d3_FreeObjectInflatedBanks` | `d3_DeinitUniverse.c:45` |
+| 1 | any state | init |  | Store new value | GOLDTL and GOLDDETL: with a floor d3_RebuildFloorMeshes runs and bit 2 adds d3_UniverseFloorInitNoop. GOLD: bit 2 with a floor calls d3_InitFloorGeometryBuffers, bit 1 visits all nodes with d3_InflateObject (d3_RefreshSceneForFlags.c:29-37). If the result is 0, a supermap exists and there is no floor, the supermap is rebuilt (d3sm_Rebuild in GOLDTL and GOLDDETL, d3sm_Rebuild in GOLD, d3_RefreshSceneForFlags.c:39-40). | `f = ~arg & 3` | `d3_RebuildFloorMeshes` `d3_UniverseFloorInitNoop` `d3sm_Rebuild` `d3_InitFloorGeometryBuffers` `d3_TraverseSceneObjects` `d3_InflateObject` `d3sm_Rebuild` | `d3_InitUniverse.c:32` |
 | 2 | any state | clear |  | 0 Everything live | Also d3_DisposeSceneContext.c:75. | `f = 0` |  | `d3_ClearSceneState.c:154` |
 | 3 | Store new value | automatic | `f == 0` | 0 Everything live | Nothing is released any more; the scene can be drawn. |  |  | `d3_InitUniverse.c:32` |
 | 4 | Store new value | automatic | `f == 1` | 1 Object banks released | Only the object render banks are marked released. |  |  | `d3_DeinitUniverse.c:45` |
@@ -60,8 +60,8 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `deinit` | d3_DeinitUniverse(arg) / GOLD d3_SetSceneVisitFlags(arg) | A scene that is not shown is told to release runtime buffers to save memory; the argument names which groups. |
-| `init` | d3_InitUniverse(arg) / GOLD d3_RefreshSceneForFlags(arg) | A scene is about to be used again and the named buffer groups are rebuilt. |
+| `deinit` | d3_DeinitUniverse(arg) / GOLD d3_DeinitUniverse(arg) | A scene that is not shown is told to release runtime buffers to save memory; the argument names which groups. |
+| `init` | d3_InitUniverse(arg) / GOLD d3_InitUniverse(arg) | A scene is about to be used again and the named buffer groups are rebuilt. |
 | `clear` | scene cleared | d3_ClearSceneState or d3_DisposeSceneContext zero the flags. |
 
 ## Variables
@@ -77,8 +77,8 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `d3_DeinitUniverse` | C source | RELOC | GOLDTL `0x0043a9c0` | [`d3_DeinitUniverse.c`](../../../../src/Develop/Units/d3/d3_DeinitUniverse.c) |
 | `d3_InitUniverse` | C source | RELOC | GOLDTL `0x0043aa30` | [`d3_InitUniverse.c`](../../../../src/Develop/Units/d3/d3_InitUniverse.c) |
-| `d3_SetSceneVisitFlags` | C source | RELOC | GOLD `0x0043db30` | [`d3_SetSceneVisitFlags.c`](../../../../src/Develop/Units/d3/d3_SetSceneVisitFlags.c) |
-| `d3_RefreshSceneForFlags` | C source | RELOC | GOLD `0x0043deb0` | [`d3_RefreshSceneForFlags.c`](../../../../src/Develop/Units/d3/d3_RefreshSceneForFlags.c) |
+| `d3_DeinitUniverse` | C source | RELOC | GOLD `0x0043db30` | [`d3_SetSceneVisitFlags.c`](../../../../src/Develop/Units/d3/d3_SetSceneVisitFlags.c) |
+| `d3_InitUniverse` | C source | RELOC | GOLD `0x0043deb0` | [`d3_RefreshSceneForFlags.c`](../../../../src/Develop/Units/d3/d3_RefreshSceneForFlags.c) |
 | `d3_ClearSceneState` | C source | RELOC | GOLDTL `0x00442e30` | [`d3_ClearSceneState.c`](../../../../src/Develop/Units/d3/d3_ClearSceneState.c) |
 | `d3_DisposeSceneContext` | C source | RELOC | GOLDTL `0x004437a0` | [`d3_DisposeSceneContext.c`](../../../../src/Develop/Units/d3/d3_DisposeSceneContext.c) |
 

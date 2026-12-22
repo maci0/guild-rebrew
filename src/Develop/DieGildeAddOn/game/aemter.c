@@ -2891,7 +2891,7 @@ unsigned int amt_SpawnOfficeCandidate(unsigned int role)
 #if !defined(REBREW_SERVER)
 /* Gold call 4e7c2a targets the recovered application body at 4e6180. */
 #if defined(REBREW_GOLD)
-#define OFFICE_PURCHASE_APPLY amt_SubmitOfficeApplication
+#define OFFICE_PURCHASE_APPLY amt_ApplyForOffice
 #else
 #define OFFICE_PURCHASE_APPLY amt_ApplyForOffice
 #endif
@@ -3628,15 +3628,21 @@ int amt_HasOccupiedOfficeType7(void)
 /* ADDRESS: GOLDTL 0x004ea4b0 */
 /* ADDRESS: GOLDDETL 0x004d6900 */
 /* ADDRESS: GOLDDE 0x004e8730 */
-void amt_NotifyOfficeAppointed(unsigned char* e, int k)
+void amt_NotifyOfficeAppointed(void* entity, int k)
 {
 	char buf[0x200];
 	int i;
 
-	if (e[2] != 6 && e[2] != 7 && e[2] != 5) {
+	if (((unsigned char*) entity)[2] != 6 && ((unsigned char*) entity)[2] != 7 && ((unsigned char*) entity)[2] != 5) {
 		return;
 	}
-	io_FormatTextBuffer(buf, 0x1c19, *(unsigned short*) e, 0x1c1b, (e[9] != 0 ? 0x27b : 0x253) + k);
+	io_FormatTextBuffer(
+		buf,
+		0x1c19,
+		*(unsigned short*) entity,
+		0x1c1b,
+		(((unsigned char*) entity)[9] != 0 ? 0x27b : 0x253) + k
+	);
 	for (i = 0; i < 0x300; i++) {
 		if (gm_EntityIdField[i * 0x21c - 2] == 6) {
 			he_PostEntityMessage(*(int*) (gm_EntityIdField + i * 0x21c), -1, buf, 0, 0x5fd, str_empty);
@@ -3653,7 +3659,7 @@ void amt_NotifyOfficeAppointed(unsigned char* e, int k)
 /* ADDRESS: GOLDTL 0x004ea560 */
 /* ADDRESS: GOLDDETL 0x004d69b0 */
 /* ADDRESS: GOLDDE 0x004e87e0 */
-void amt_NotifyOfficeLost(void* entity, char* role)
+void amt_NotifyOfficeLost(void* entity, int role)
 {
 	char buf[0x200];
 	char kind;

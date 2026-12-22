@@ -25,7 +25,7 @@ extern int msx_AmbientDriver;
 extern CRITICAL_SECTION msx_TrackLock;
 
 int msx_GetStreamMsPosition(int streamHandle, int* outMsPos);
-void msx_PauseStream(int handle, int mode);
+int msx_PauseStream(int handle, int mode);
 void msx_CloseStream(int handle);
 
 void msx_SetTrackVolume(Chan_14cc460* track, int mode);
@@ -119,7 +119,7 @@ int msx_ResumeSample(int a);
 extern int msx_SampleHandleLimit;
 extern int msx_SavedTrackState;
 void msx_SelectOutdoorTrack(void);
-void msx_SetAudioFadeDuration(int value);
+void msx_SetFadeDuration(int value);
 void msx_SetFadeDuration(int v);
 int msx_SetSampleData(int sampleHandle, int fileExt, int data, int size);
 int msx_SetSampleHandleLimit(int value);
@@ -152,7 +152,7 @@ char* sbs_GetNextSample(char* p, char* dst, int n);
 char* sbs_GetNextSet(char* p, char* dst, int n);
 int sbs_IsReady(void);
 int sbs_UpdateSampleSizes(char* lang);
-int msx_FindSampleIndex(int key);
+int msx_FindSampleHandleIndex(int key);
 #endif
 
 #ifndef REBREW_SERVER

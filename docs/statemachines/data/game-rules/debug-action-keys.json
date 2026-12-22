@@ -135,7 +135,7 @@
         "gm_LookupEntityRecordById",
         "gm_ApplyEntityHealthDelta"
       ],
-      "doc": "Key K takes 1000 health from the person whose id is in field +0x60 of the local player's record. gm_CreateCharacterEntity writes a parent's id there (+0x60 and +0x64 hold the two parents), so the key kills one parent of the player character.",
+      "doc": "Key K takes 1000 health from the person whose id is in field +0x60 of the local player's record. gm_AllocClientSpieler writes a parent's id there (+0x60 and +0x64 hold the two parents), so the key kills one parent of the player character.",
       "src": "gm_DispatchDebugActionKeys.c:69"
     },
     {

@@ -1,7 +1,9 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
 
+#if !defined(REBREW_GOLD)
 void d3_VisitSceneObjects(int scene, int node, int mask, char (*fn)(char*, char), int arg);
+#endif
 #include "Develop/Units/d3/client_lighting.h"
 #include "Develop/Units/d3/d3_gold_scene_visit.h"
 

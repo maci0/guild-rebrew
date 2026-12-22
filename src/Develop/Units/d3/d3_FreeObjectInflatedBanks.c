@@ -11,13 +11,7 @@ typedef struct {
 } D3_TRANSPARENCY;
 char d3_FreeObjectLightNodes(char*, void*);
 void d3_ChangeObjectTransparency(char*, char*, D3_TRANSPARENCY);
-char d3_VisitSceneObjectsUntilStopped(
-	char* scene,
-	char* node,
-	unsigned int flags,
-	char (*callback)(char*, void*),
-	void* context
-);
+char d3_VisitSceneObjects(char* scene, char* node, unsigned int flags, char (*callback)(char*, void*), void* context);
 
 /* Inferred: release the four inflated geometry banks. */
 /* ADDRESS: GOLD 0x0043da00 */
@@ -56,6 +50,6 @@ void d3_FreeObjectInflatedBanks(char* object)
 	}
 	((D3_OBJECT*) object)->kontext = 0;
 	if (changed) {
-		d3_VisitSceneObjectsUntilStopped((char*) d3_ActiveScene, 0, 0x86, d3_FreeObjectLightNodes, object);
+		d3_VisitSceneObjects((char*) d3_ActiveScene, 0, 0x86, d3_FreeObjectLightNodes, object);
 	}
 }

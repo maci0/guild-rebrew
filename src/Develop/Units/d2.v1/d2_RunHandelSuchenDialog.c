@@ -68,15 +68,15 @@ int d2_CheckOwnerBlocked(void* entity);
 HE_ACTION* he_StartHandlungSearch(int n, ...);
 HE_ACTION* he_fn_Handlung(void);
 int d2_LoadForm(short x, short y, char* name);
-void d2_CenterTopLevelWindows(int k);
+void d2_CenterDialogWindows(int k);
 int d2_SetForm(int k, int i);
 void d2_DrawWindowFrame(int wnd, int page, int icon);
 int io_AppendText(char* format_selector, ...);
-void d2_OpenPlayerBar(int unused, char arg);
+void d2_InitPlayerBar(int unused, char arg);
 void d2_ResetBuildingUiSlots(void);
 int d2_AddElementToWindow(short x, short y, int image, int window);
 void d2_SetControlText(int id, char* text);
-void d2_SetElementEnabledVisibility(int idx, int flag);
+void d2_SetElementEnabled(int idx, int flag);
 void d2_SetOverlayAnimation(int unused_arg, int resource_id);
 void d2_SyncWareProduktionSlotGrid(int a0, int a1);
 void d2_RefreshWorkshopInventoryGrids(int a0, int a1, int a2, int a3);
@@ -89,7 +89,7 @@ int cm_GetCommandStatus(int i);
 int cm_GetCommandResult(int slot_idx);
 void d2_ShowModalMessageBox(int a0, int a1);
 void d2_RestoreHudAfterDialog(void);
-void d2_FreeWindowSlot(int index);
+void d2_DestroyForm(int index);
 void d3_EndCameraAndUiMode(void);
 /* ADDRESS: GOLD 0x00595ae0 */
 /* ADDRESS: GOLDDE 0x00595a00 */
@@ -130,14 +130,14 @@ void d2_RunHandelSuchenDialog(int gebaeude, int a1)
 		h = (int) he_fn_Handlung();
 	}
 	total = d2_LoadForm(0, 0, "HANDEL\\HANDEL_SUCHEN");
-	d2_CenterTopLevelWindows(total);
+	d2_CenterDialogWindows(total);
 	d2_SetForm(total, 0);
 	d2_DrawWindowFrame(d2_CurrentWindowId, 0x70f, 0x741);
 	d2_SetForm(total, 3);
 	io_AppendText((char*) 0x1806);
-	d2_OpenPlayerBar(gebaeude, 0);
+	d2_InitPlayerBar(gebaeude, 0);
 	d2_ResetBuildingUiSlots();
-	d2_CenterTopLevelWindows(total);
+	d2_CenterDialogWindows(total);
 	d2_SetForm(total, 2);
 	x = *(short*) (g_f8f128 + d2_CurrentWindowId * 0x3c4) / 2 - 0xa8;
 	for (i = 0; i < 3; i++) {
@@ -149,7 +149,7 @@ void d2_RunHandelSuchenDialog(int gebaeude, int a1)
 		d2_Controls[h].f74 = 0x54;
 		d2_SetControlText(h, d2_ObjektNameTable[(int) ids[i] * 2]);
 		handles[i] = h;
-		d2_SetElementEnabledVisibility(h, 1);
+		d2_SetElementEnabled(h, 1);
 	}
 	d2_SetOverlayAnimation(0, 0);
 	d2_SyncWareProduktionSlotGrid(gebaeude, ids[6]);
@@ -175,7 +175,7 @@ void d2_RunHandelSuchenDialog(int gebaeude, int a1)
 		}
 		d2_SetForm(total, 2);
 		for (i = 0; i < 3; i++) {
-			d2_SetElementEnabledVisibility(handles[i], 1);
+			d2_SetElementEnabled(handles[i], 1);
 			if (ids[i + 3] == 1) {
 				io_FormatTextBuffer(text, 0x1807, ids[i + 3], (int) ids[i] * 2 + 0x9a8);
 			}
@@ -245,7 +245,7 @@ void d2_RunHandelSuchenDialog(int gebaeude, int a1)
 	}
 	sv_ClearObjectSelection();
 	d2_RestoreHudAfterDialog();
-	d2_FreeWindowSlot(total);
+	d2_DestroyForm(total);
 	return d3_EndCameraAndUiMode();
 }
 #else
@@ -310,17 +310,17 @@ void d2_ShowModalMessageBox(int, int);
 void d2_DestroyForm(int);
 
 #if defined(REBREW_GOLD)
-void d2_CenterTopLevelWindows(int);
+void d2_CenterDialogWindows(int);
 void d2_DrawWindowFrame(int, int, int);
-void d2_OpenPlayerBar(int, int);
-void d2_SetElementEnabledVisibility(int, int);
-void d2_FreeWindowSlot(int);
+void d2_InitPlayerBar(int, int);
+void d2_SetElementEnabled(int, int);
+void d2_DestroyForm(int);
 #define ADDR_6A9750 "HANDEL\\HANDEL_SUCHEN"
-#define D2_CENTER_DLG d2_CenterTopLevelWindows
+#define D2_CENTER_DLG d2_CenterDialogWindows
 #define D2_DRAW_FRAME d2_DrawWindowFrame
-#define D2_INIT_PBAR d2_OpenPlayerBar
-#define D2_SET_ENABLED d2_SetElementEnabledVisibility
-#define D2_DESTROY_FORM d2_FreeWindowSlot
+#define D2_INIT_PBAR d2_InitPlayerBar
+#define D2_SET_ENABLED d2_SetElementEnabled
+#define D2_DESTROY_FORM d2_DestroyForm
 #define D2_WIN_WIDTH(id) (*(short*) ((char*) d2_WindowMetricsView + (id) * 0x3c4))
 #define D2_CTL_V05C(h) (((D2_CONTROL_GOLD*) d2_Controls)[(h)].value_04c)
 #define D2_CTL_FLAGS1D0(h) (((D2_CONTROL_GOLD*) d2_Controls)[(h)].flags_1c0)

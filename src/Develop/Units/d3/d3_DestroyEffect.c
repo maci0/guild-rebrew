@@ -8,7 +8,7 @@
 
 /* ADDRESS: GOLD 0x00455750 */
 /* ADDRESS: GOLDDE 0x00455760 */
-void d3_DestroyEffect(char* object)
+void d3_FreeMeshObject(char* object)
 {
 	char* owner;
 
@@ -27,7 +27,7 @@ void d3_DestroyEffect(char* object)
 		d3_UnlinkEffect(object);
 	}
 	if (*(SCENE_RESOURCE**) (object + 0xd4) != 0) {
-		d3_ReleaseSceneResourceRef(*(SCENE_RESOURCE**) (object + 0xd4));
+		d3_ReleaseTexture(*(SCENE_RESOURCE**) (object + 0xd4));
 	}
 	m_FreeTracked(*(void**) (object + 0x28));
 	*(void**) (object + 0x28) = 0;

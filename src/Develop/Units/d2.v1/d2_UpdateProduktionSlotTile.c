@@ -53,7 +53,16 @@ void d2_PositionControl(int, int, int);
 int sprintf(char*, const char*, ...);
 #include "Develop/Units/d2.v1/d2_gui.h"
 #if defined(REBREW_GOLD)
-int d2_AddWindowSlider(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int windowId);
+int d2_AddWindowValueGauge(
+	int x,
+	int y,
+	int barLength,
+	int value,
+	int maxValue,
+	int resourceId,
+	int flags,
+	int windowId
+);
 void d2_AssignElementFont(int, int);
 void d2_MoveElement(int, int, int);
 #define D2_WIN_TYPE GuiWin
@@ -61,10 +70,10 @@ void d2_MoveElement(int, int, int);
 #define D2_WIN_TOP(w) ((w)->y)
 #define D2_FORM_PAGE_IDX(d, f) ((d) * 171 + (f))
 #define D2_WIN_SLOT_ID(obj) (*(int*) (d2_Windows + (obj) * 0x3c4 + 0x26c))
-#define D2_ADD_VALUE_GAUGE d2_AddWindowSlider
+#define D2_ADD_VALUE_GAUGE d2_AddWindowValueGauge
 #define D2_SET_ELEM_FONT d2_AssignElementFont
 #define D2_POS_CONTROL d2_MoveElement
-#define D2_DESTROY_ELEM d2_DestroyGuiElement
+#define D2_DESTROY_ELEM d2_DestroyElement
 #define D2_CTL_V05C(i) (((D2_CONTROL_GOLD*) (d2_Controls))[(i)].value_04c)
 #define D2_CTL_WIDTH(i) (((D2_CONTROL_GOLD*) (d2_Controls))[(i)].width)
 #define D2_CTL_FONT(i) (((D2_CONTROL_GOLD*) (d2_Controls))[(i)].font)

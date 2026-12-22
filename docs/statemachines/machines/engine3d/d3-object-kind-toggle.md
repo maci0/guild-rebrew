@@ -4,7 +4,7 @@ Generated from [`data/engine3d/d3-object-kind-toggle.json`](../../data/engine3d/
 
 [Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md) / [Scene objects](map-engine3d-objects.md)
 
-A scene object is hidden by replacing its kind word at +0x218 with d3_OBJECT_HIDDEN (1) after saving the real kind at +0x21c; showing it copies the saved kind back. Showing a hidden light (kind 5 or 6) relights the scene. In Gold, d3_ToggleObjectLightNodes also switches a visible light object whose name starts with 'r' between kind 5 and kind 6.
+A scene object is hidden by replacing its kind word at +0x218 with d3_OBJECT_HIDDEN (1) after saving the real kind at +0x21c; showing it copies the saved kind back. Showing a hidden light (kind 5 or 6) relights the scene. In Gold, d3_ToggleObjectHighlightCallback also switches a visible light object whose name starts with 'r' between kind 5 and kind 6.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/d3-object-kind-toggle)
 
@@ -55,8 +55,8 @@ stateDiagram-v2
 | --- | --- | --- |
 | `hide` | d3_SetObjectVisible(o, 0) | Script or game code hides the object, or a subtree walk hides it. |
 | `show` | d3_SetObjectVisible(o, 1) | Script or game code shows the object again, or a subtree walk shows it. |
-| `light-on` | d3_ToggleObjectLightNodes(o, 1) | Gold: switch a kind 5 'r' light to kind 6. |
-| `light-off` | d3_ToggleObjectLightNodes(o, 0) | Gold: switch a kind 6 light back to kind 5. |
+| `light-on` | d3_ToggleObjectHighlightCallback(o, 1) | Gold: switch a kind 5 'r' light to kind 6. |
+| `light-off` | d3_ToggleObjectHighlightCallback(o, 0) | Gold: switch a kind 6 light back to kind 5. |
 
 ## Variables
 
@@ -74,10 +74,10 @@ stateDiagram-v2
 | `d3_SetObjectVisible` | C source | RELOC | GOLDDETL `0x0043b050` | [`d3_SetObjectVisible.c`](../../../../src/Develop/Units/d3/d3_SetObjectVisible.c) |
 | `d3_SetSubObjectVisibleCallback` | C source | RELOC | GOLDDETL `0x0043b100` | [`d3_SetSubObjectVisibleCallback.c`](../../../../src/Develop/Units/d3/d3_SetSubObjectVisibleCallback.c) |
 | `d3_SetSubtreeVisible` | C source | RELOC | GOLDDETL `0x0043b1a0` | [`d3_SetSubtreeVisible.c`](../../../../src/Develop/Units/d3/d3_SetSubtreeVisible.c) |
-| `d3_ToggleObjectLightNodes` | C source | RELOC | GOLD `0x0043e110` | [`d3_ToggleObjectLightNodes.c`](../../../../src/Develop/Units/d3/d3_ToggleObjectLightNodes.c) |
+| `d3_ToggleObjectHighlightCallback` | C source | RELOC | GOLD `0x0043e110` | [`d3_ToggleObjectLightNodes.c`](../../../../src/Develop/Units/d3/d3_ToggleObjectLightNodes.c) |
 
 ## Notes
 
 - d3_SetSubtreeVisible applies d3_SetSubObjectVisibleCallback to every object below the given node with visit mask 0x3ff (d3_SetSubtreeVisible.c:12).
-- d3_ToggleObjectLightNodes is the GOLD callback of d3_SetHighlightMode; the GOLDTL and GOLDDETL counterpart is d3_ToggleObjectHighlightCallback (GOLDTL 0x0043ac80), the same toggle without the d3_FreeObjectLightNodes call (see d3-object-highlight-mode).
+- d3_ToggleObjectHighlightCallback is the GOLD callback of d3_SetHighlightMode; the GOLDTL and GOLDDETL counterpart is d3_ToggleObjectHighlightCallback (GOLDTL 0x0043ac80), the same toggle without the d3_FreeObjectLightNodes call (see d3-object-highlight-mode).
 - The '!' prefix is stripped on show but never added on hide in these functions; where it is added was not traced.

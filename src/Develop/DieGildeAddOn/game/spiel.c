@@ -115,7 +115,7 @@ void gm_AssignBuildingOwner(unsigned char*, unsigned short, unsigned int);
 int gm_CheckStatLevel(int, int);
 int gm_GetOppositeStatIndex(int);
 int gm_AddObjekt(int, int, int);
-#if defined(__clang__) && (defined(REBREW_SERVER) || defined(REBREW_GOLD))
+#if defined(__clang__) && defined(REBREW_SERVER)
 void gm_KillSpieler(unsigned int, int);
 #else
 void gm_KillSpieler(int, int);
@@ -1214,8 +1214,7 @@ int gm_ResolveEntityById(void** dynamic, void** existing, void** static_ptr, int
 
 /* Mark available market items and their four related IDs, allocate missing
  * objects and refresh counts. Each market has 85 slots of 0x80 bytes.
- * Gold needs the inventory initializer for the native stack slots. Both
- * servers rely on first-use order without it. See docs/msvc6-allocator.md. */
+ * See docs/msvc6-allocator.md for the stack slots. */
 /* ADDRESS: SERVERDE 0x10014830 */
 /* ADDRESS: GOLDDE 0x004ff190 */
 void gm_ObjectsAvailble(int season)
@@ -1223,11 +1222,7 @@ void gm_ObjectsAvailble(int season)
 	unsigned int counted_item_ids[8];
 	char* market_slots;
 	void* entity;
-#if defined(REBREW_GOLD)
-	void* inventory = 0;
-#else
 	void* inventory;
-#endif
 	unsigned short* result;
 	unsigned short* child_match;
 	char* item_def;
@@ -2127,18 +2122,21 @@ void d3_TransformPoint(char*, float*, float*);
 #include "Develop/DieGildeAddOn/game/ch_motion.h"
 void ch_PreloadCharacterMotions(char*, int, ...);
 void d3_BindEntitySceneObject(char* obj, unsigned char* ent, int kind);
+#if !defined(REBREW_GOLD)
 D3_OBJECT* d3_CreateSceneModelObject(D3_OBJECT*, float*, float*, char*);
+#endif
 void* ch_AttachTransport(char*, D3_OBJECT*);
 char SelectTextureSet(D3_OBJECT*, void*, unsigned char, char);
 void ch_SetVisible(char*, int);
 #endif
 #if defined(REBREW_GOLD)
-char* d3_FindSceneObjectGold(char* rootObj, int flags, char* matchPtr, char* matchName);
-char* d3_SpawnModelObject(char*, float*, float*, char*);
+char* d3_FindSceneObject(char* rootObj, int flags, char* matchPtr, char* matchName);
+char* d3_CreateSceneModelObject(char*, float*, float*, char*);
 #define OBJ_NEXT_ID gm_NextEntityId
 #define OBJ_ENTITY_ID_FIELD (*(int*) ((char*) g_slot_table + 4))
-#define OBJ_FIND_SCENE d3_FindSceneObjectGold
-#define OBJ_CREATE_MODEL(parent, pos, rot, name) ((D3_OBJECT*) d3_SpawnModelObject((char*) (parent), pos, rot, name))
+#define OBJ_FIND_SCENE d3_FindSceneObject
+#define OBJ_CREATE_MODEL(parent, pos, rot, name)                                                                       \
+	((D3_OBJECT*) d3_CreateSceneModelObject((char*) (parent), pos, rot, name))
 #define OBJ_BIND_SCENE ((void (*)(char*, unsigned char*, int)) d3_BindEntitySceneObject)
 #else
 #define OBJ_NEXT_ID gm_NextObjectId
@@ -3704,7 +3702,7 @@ void ch_EnsureCharacterMeshes(char*);
 void d3_DestroyEntityWimpelNodes(char* e);
 void d3_CreateEntityFlagPennant(Estate*);
 
-#if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
+#if !defined(REBREW_SERVER)
 /* ADDRESS: GOLDTL 0x00505840 */
 /* ADDRESS: GOLDDETL 0x004f0bc0 */
 /* ADDRESS: GOLDDE 0x005029f0 */
@@ -3997,7 +3995,7 @@ void gm_InitEntityIfValid(short* entity)
 }
 
 /* 0x1001a299 */
-#if defined(REBREW_SERVER) || defined(REBREW_GOLD)
+#if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x100166c0 */
 void gm_KillSpieler(unsigned int index, int removeMode)
 {
@@ -4062,12 +4060,15 @@ void gm_KillSpieler(unsigned int index, int removeMode)
 /* Initializes entity slots to default/empty values. Zeros
  * link fields and sets capacity counters. */
 #endif
-#if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
+#if !defined(REBREW_SERVER)
 #include "game_timestamp.h"
 /* Per-slot id list at slot + 0x5c: GOLDDETL lea edi,[ebp+0x79cd9c] at 0x4f1feb,
- * GOLDTL lea edi,[ebp+0x7f4cfc] at 0x506c6b. */
+ * GOLDTL lea edi,[ebp+0x7f4cfc] at 0x506c6b, GOLD and GOLDDE lea edi,[ebp+0x770bdc]
+ * at 0x503e1b. gm_EntitySlotTable + 0x5c + v12 is scheduled differently. */
 #if defined(REBREW_GOLDDETL)
 #define KILL_SLOT_IDS 0x79cd9c
+#elif defined(REBREW_GOLD)
+#define KILL_SLOT_IDS 0x770bdc
 #else
 #define KILL_SLOT_IDS 0x7f4cfc
 #endif

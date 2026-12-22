@@ -89,6 +89,6 @@ stateDiagram-v2
 
 ## Notes
 
-- GOLD accepts button action 0 instead of 2 (KREDIT_ACCEPT) and uses d2_DrawWindowFrame, d2_GetWindowChildByIndex and d2_AddSpinControl. GOLD.d2_RunKreditGeberDialog.c holds the same body with the GOLD address.
+- GOLD accepts button action 0 instead of 2 (KREDIT_ACCEPT) and uses d2_DrawWindowFrame, d2_GetFormWindow and d2_CreateWindowScrollbar. GOLD.d2_RunKreditGeberDialog.c holds the same body with the GOLD address.
 - The loop calls main_RunFrameLoop before the first rebuild, so the list appears after the first frame.
 - In the dirty state the rebuild and the button test run in the same frame. A button press in that frame is tested against the fresh rows.

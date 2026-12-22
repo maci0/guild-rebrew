@@ -105,4 +105,4 @@ stateDiagram-v2
 
 ## Notes
 
-- GOLD uses g_slot_table, form name g_62beb8 and d2_UpdateWindowSpriteBounds through macros. The control flow in the C body is shared by all three editions (all RELOC).
+- GOLD uses g_slot_table, form name g_62beb8 and d2_InitWindowBounds through macros. The control flow in the C body is shared by all three editions (all RELOC).

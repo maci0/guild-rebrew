@@ -110,7 +110,7 @@ void d3_UpdateViewFrustum(void)
 
 /* ADDRESS: GOLD 0x00439650 */
 /* ADDRESS: GOLDDE 0x00439650 */
-unsigned char d3_CalcBoxFrustumMask(float* p, float* pmin, float* pmax)
+unsigned char d3_TestBoxAgainstFrustum(float* p, float* pmin, float* pmax)
 {
 	union {
 		unsigned char b;

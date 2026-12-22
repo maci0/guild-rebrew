@@ -4,7 +4,7 @@ void d3_UnlockSurfaceHandle(void* s);
 
 /* ADDRESS: GOLD 0x00478fb0 */
 /* ADDRESS: GOLDDE 0x00478fc0 */
-int d2_DestroySurface(char* surface)
+int d2_ReleaseSurface(char* surface)
 {
 	if (surface == 0) {
 		return 0;

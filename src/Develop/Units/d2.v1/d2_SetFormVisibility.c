@@ -36,8 +36,6 @@ extern GuiObj d2_Forms[];
 #ifndef REBREW_GOLD
 extern D2_FORM_RECORD d2_Forms[];
 #endif
-#ifndef REBREW_GOLD
-#endif
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00475580 */
@@ -51,7 +49,7 @@ void d2_SetFormVisibility(int index, int value)
 	if (object->used != 0) {
 		for (i = 0; i < 0x300; i++) {
 			if (d2_Controls[i].kind != 0 && d2_Controls[i].f40 == (int) object) {
-				d2_ApplyElementEnabled(i, value);
+				d2_SetSlotVisibility(i, value);
 			}
 		}
 		*(int*) ((char*) object + 0x1a0) = value;

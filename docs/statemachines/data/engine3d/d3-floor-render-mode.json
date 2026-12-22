@@ -66,7 +66,7 @@
     {
       "id": "rebuild",
       "label": "Rebuilding buffers",
-      "doc": "d3_ReleaseFloorGeometryBuffers, mode nibble replaced, d3_InitFloorGeometryBuffers, optionally d3_RebuildFloorLightMask."
+      "doc": "d3_ReleaseFloorGeometryBuffers, mode nibble replaced, d3_InitFloorGeometryBuffers, optionally d3_UpdateFloorLighting."
     }
   ],
   "transitions": [
@@ -98,7 +98,7 @@
       "to": "steady",
       "guard": "relight",
       "calls": [
-        "d3_RebuildFloorLightMask"
+        "d3_UpdateFloorLighting"
       ],
       "src": "d3_SetFloorRenderMode.c:20",
       "doc": "The caller wants terrain lighting recomputed for the new buffers."

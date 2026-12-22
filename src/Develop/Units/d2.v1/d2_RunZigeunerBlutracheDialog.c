@@ -42,10 +42,6 @@ extern int d2_CurrentWindowId, io_RightButtonReleased;
 #define g_14b59f0 (&txt_TextEntries[0x41b4])
 #define g_14b59fc ((int) txt_TextEntries[0x41b7])
 #define g_14b5a00 ((int) txt_TextEntries[0x41b8])
-#define d2_CenterDialogWindows d2_CenterTopLevelWindows
-#define d2_InitWindowBounds d2_UpdateWindowSpriteBounds
-#define d2_SetElementEnabled d2_SetElementEnabledVisibility
-#define d2_DestroyForm d2_FreeWindowSlot
 #else
 extern int g_14b59e8, g_14b59ec, g_14b59fc, g_14b5a00;
 extern char* g_14b59f0[2];

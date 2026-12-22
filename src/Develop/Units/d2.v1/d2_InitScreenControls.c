@@ -23,7 +23,7 @@ extern char* d2_GoldHudAuxSurface;
 
 void d2_SetClipRect(int left, int top, int right, int bottom);
 int d2_AllocHudRectSlot(int x, int y, int w, int h, int flag);
-int d2_CreateGuiWindow(int x, int y, int w, int h, int flag);
+int d2_CreateWindow(int x, int y, int w, int h, int flag);
 void d2_CenterWindow(int window, int flag);
 void m_FreeTracked(void* ptr);
 char* d2_GetResourceData(int id);
@@ -32,9 +32,9 @@ int d2_ClearSurface(char* surface);
 int d2_DrawShapeFrame(int x, int y, char* surface, char* shape, unsigned char frame);
 void* shp_CreateShapeFromSurface(int originX, int originY, int width, int height, char* surface, int mode, int alpha);
 int d3_UnlockSurfaceHandle(void* surface);
-char* gfx_CreateSurface(int* desc, int type);
+char* d2_CreateSurface(int* desc, int type);
 int d2_CreateElementAt(int a, int b, int c);
-void d2_ApplyElementEnabled(int id, int flag);
+void d2_SetSlotVisibility(int id, int flag);
 /* ADDRESS: GOLD 0x00521eb0 */
 /* ADDRESS: GOLDDE 0x00521e70 */
 void d2_InitScreenControls(int resource_id)
@@ -45,7 +45,7 @@ void d2_InitScreenControls(int resource_id)
 
 	d2_SetClipRect(0, 0, d2_GoldViewportWidth, d2_GoldScreenHeight);
 	d2_GoldHudClockRectSlot = d2_AllocHudRectSlot(d2_GoldViewportWidth - 0x50, 0x11, 0x30, 0x30, 0);
-	d2_GoldHudTopBarWindowId = d2_CreateGuiWindow(4, 0xa, 0x288, 0x30, 0);
+	d2_GoldHudTopBarWindowId = d2_CreateWindow(4, 0xa, 0x288, 0x30, 0);
 	d2_CenterWindow(d2_GoldHudTopBarWindowId, 1);
 
 	if (d2_GoldHudRightBarShape != 0) {
@@ -90,10 +90,10 @@ void d2_InitScreenControls(int resource_id)
 	surface_description[1] = 0x68;
 	surface_description[2] = 0x6e;
 
-	d2_GoldHudAuxSurface = gfx_CreateSurface(surface_description, 3);
+	d2_GoldHudAuxSurface = d2_CreateSurface(surface_description, 3);
 	d2_ClearSurface(d2_GoldHudAuxSurface);
 
 	d2_GoldEventBarToggleButtonId = d2_CreateElementAt(0x286, 0x23c, 0x544);
 	*(int*) ((char*) (d2_GoldControlTable + d2_GoldEventBarToggleButtonId * 187) + 0x4c) = 1;
-	d2_ApplyElementEnabled(d2_GoldEventBarToggleButtonId, 0);
+	d2_SetSlotVisibility(d2_GoldEventBarToggleButtonId, 0);
 }

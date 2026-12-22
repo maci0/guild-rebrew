@@ -81,7 +81,6 @@ void d2_InitWindowBounds(int);
 int io_AppendText(char*, ...);
 void d2_InitGraveyardSelectionList(char*, SelDlg*);
 void d2_PopulateBuildingSlotList(char*, DialogState*, unsigned int);
-char gm_GetEntitySlotIndex(int, void*);
 void d2_SetFormVisibility(int, int);
 int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);

@@ -3,7 +3,7 @@
 /* clang-format on */
 extern int d2_CityMapPreviewSurface;
 #ifdef REBREW_GOLD
-int d2_DestroySurface(char* surface);
+int d2_ReleaseSurface(char* surface);
 #endif
 
 /* ADDRESS: GOLDDETL 0x005a9f30 */
@@ -11,7 +11,7 @@ void d2_ClearPreviewTexture(void)
 {
 #ifdef REBREW_GOLD
 	if (*&d2_CityMapPreviewSurface != 0) {
-		d2_DestroySurface((char*) *&d2_CityMapPreviewSurface);
+		d2_ReleaseSurface((char*) *&d2_CityMapPreviewSurface);
 	}
 	*&d2_CityMapPreviewSurface = 0;
 #else

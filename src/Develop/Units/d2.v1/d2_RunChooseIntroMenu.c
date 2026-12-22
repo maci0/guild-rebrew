@@ -18,8 +18,6 @@ void d2_UpdateRadioGroup(int);
 void d2_DestroyForm(int);
 
 #if defined(REBREW_GOLD)
-#define d2_CenterDialogWindows d2_CenterTopLevelWindows
-#define d2_DestroyForm d2_FreeWindowSlot
 #define INTRO_MENU_ACCEPT_ACTION 0
 #else
 #define INTRO_MENU_ACCEPT_ACTION 2

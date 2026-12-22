@@ -12,10 +12,9 @@ extern void* d3_ObjectBasePathDir;
 extern void* vfs_RootDir;
 
 void m_FreeTracked(void*);
-int d3_LoadFloorTextureMipmaps(char* p, int a, int b);
 /* ADDRESS: GOLD 0x00442210 */
 /* ADDRESS: GOLDDE 0x00442210 */
-int d3_RebuildFloorTextureLayer(char* p, int a, int b)
+int d3_ReloadFloorTextureSlot(char* p, int a, int b)
 {
 	void** slot;
 	int count, result;

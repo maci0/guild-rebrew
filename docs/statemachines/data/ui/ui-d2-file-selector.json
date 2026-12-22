@@ -202,6 +202,6 @@
   ],
   "notes": [
     "The loop tests main_RunFrameLoop before the body, so inputs are read one frame after they occur.",
-    "GOLD (0x005d3600, lines 48-124) has the same flow. It centers with d2_CenterTopLevelWindows, reads g_14673a0 for the right button and frees the form with d2_FreeWindowSlot."
+    "GOLD (0x005d3600, lines 48-124) has the same flow. It centers with d2_CenterDialogWindows, reads g_14673a0 for the right button and frees the form with d2_DestroyForm."
   ]
 }

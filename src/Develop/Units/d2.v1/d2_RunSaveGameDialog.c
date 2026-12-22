@@ -88,8 +88,6 @@ extern Blob g_766320;
 #define s_6acfb4 "Gamedata\\Saves\\%s.SAV"
 #define s_6ad004 "Gamedata/saves/GILDE_SAVEGAME_%i.SAV"
 #define g_14ac64c (*(char**) ((char*) txt_TextEntries + 0x732c))
-#define d2_DestroyForm d2_FreeWindowSlot
-#define d2_SetSlotVisibility d2_ApplyElementEnabled
 #else
 #define SAVE_MENU_COPY_PREVIEW(src) ((*(Blob*) ls_SavePreviewPixels) = *(src))
 #define SAVE_MENU_WINDOW_STATE(id) (*(int*) &((D2_WIN*) d2_Windows)[id].pad3c[0x224])

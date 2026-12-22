@@ -22,18 +22,20 @@ void d2_SetOverlayAnimation(int, int);
 void d2_SetForm(int, int);
 void d2_InitWindowBounds(int);
 int io_AppendText(char*, ...);
+#if !defined(REBREW_GOLD)
 void amt_HandleOfficeAction(char*, Req*);
+#endif
 int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 
 #if defined(REBREW_GOLD)
-void d2_UpdateWindowSpriteBounds(int);
-unsigned int amt_ExecuteOfficeAction(char*, unsigned int*);
+void d2_InitWindowBounds(int);
+unsigned int amt_HandleOfficeAction(char*, unsigned int*);
 #define FEUD_FORM "LOCATIONS\\ZUNFTHAUS\\LEVEL3"
 #define FEUD_ACCEPT 0
 #define FEUD_ENTITIES ((ENTITY_SLOT*) g_slot_table)
-#define FEUD_BOUNDS d2_UpdateWindowSpriteBounds
-#define FEUD_EXECUTE(e, r) amt_ExecuteOfficeAction(e, (unsigned int*) (r))
+#define FEUD_BOUNDS d2_InitWindowBounds
+#define FEUD_EXECUTE(e, r) amt_HandleOfficeAction(e, (unsigned int*) (r))
 #else
 #define FEUD_FORM s_6aaf90
 #define FEUD_ACCEPT 2

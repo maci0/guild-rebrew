@@ -1,10 +1,12 @@
+#if !defined(REBREW_GOLD)
 char d3sm_3D2SuperMap(char* map, float* pos, int* col, int* row, float* height);
+#endif
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
 #if defined(REBREW_GOLD)
-char d3_SampleHeightmap(float*, float*, int*, int*, float*);
-#define d3sm_3D2SuperMap(m, p, c, r, h) d3_SampleHeightmap((float*) (m), p, c, r, h)
+char d3sm_3D2SuperMap(float*, float*, int*, int*, float*);
+#define d3sm_3D2SuperMap(m, p, c, r, h) d3sm_3D2SuperMap((float*) (m), p, c, r, h)
 #define D3_AVERAGE_HEIGHT_FACTOR 0x5eb918
 #define D3_EMPTY_HEIGHT (&flt_0_0)
 #elif defined(REBREW_GOLDDETL)

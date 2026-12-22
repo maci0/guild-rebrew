@@ -7,7 +7,7 @@
 
 /* ADDRESS: GOLD 0x0046bc90 */
 /* ADDRESS: GOLDDE 0x0046bca0 */
-void d2_SetElementPipeStrings(int index, int count, ...)
+void d2_SetValueGaugeStepLabels(int index, int count, ...)
 {
 	GuiEnt* p;
 	int i;

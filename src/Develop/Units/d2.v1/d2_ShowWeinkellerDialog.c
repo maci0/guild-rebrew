@@ -11,7 +11,6 @@ int io_AppendText(char*, ...);
 int main_RunFrameLoop(void* handler_fn, int flags);
 int gm_CountChildren(char* e, int* out_count);
 int d2_ShowModalMessageBox(char* text, int flags);
-int d2_DestroyForm(int k);
 
 #if defined(REBREW_GOLD)
 #define WEINKELLER_OK_ACTION 0

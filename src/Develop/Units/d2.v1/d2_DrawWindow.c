@@ -17,7 +17,7 @@ extern int d2_WinBorderPergaResourceId;
 void d2_RenderMarkupText(int, int);
 void d2_UpdateWindowScroll(int);
 void d2_RenderFormRecord(void*, int);
-void d2_SetElementEnabledVisibility(int, int);
+void d2_SetElementEnabled(int, int);
 void d2_SetControlTextByIndex(int, char*);
 void d2_SetClipRect(int, int, int, int);
 void d2_DrawShapeFrame(int, int, int, int, int);
@@ -85,24 +85,24 @@ void d2_DrawWindow(int windowIndex, int destinationSurface)
 		sw = DRAW_WINDOW_AT(*(int*) (d2_Controls + rec * 0x2ec + 0x1e0));
 		if (rec != -1) {
 			if (*(int*) (sw + 0x244) < *(int*) (sw + 0x264) + *(short*) (sw + 0xa)) {
-				d2_SetElementEnabledVisibility(*(int*) (b + 0x3ac), 0);
+				d2_SetElementEnabled(*(int*) (b + 0x3ac), 0);
 			}
 			else {
-				d2_SetElementEnabledVisibility(*(int*) (b + 0x3ac), 1);
+				d2_SetElementEnabled(*(int*) (b + 0x3ac), 1);
 			}
 			if (*(int*) (sw + 0x250) + *(int*) (sw + 0x248) + *(short*) (sw + 0xa) < *(int*) (sw + 0x244)) {
-				d2_SetElementEnabledVisibility(*(int*) (b + 0x3ac), 1);
+				d2_SetElementEnabled(*(int*) (b + 0x3ac), 1);
 			}
 			else {
-				d2_SetElementEnabledVisibility(*(int*) (b + 0x3ac), 0);
+				d2_SetElementEnabled(*(int*) (b + 0x3ac), 0);
 			}
 		}
 		if (*(int*) (b + 0x3a8) != -1) {
 			if (*(int*) (sw + 0x248) == 0) {
-				d2_SetElementEnabledVisibility(*(int*) (b + 0x3a8), 0);
+				d2_SetElementEnabled(*(int*) (b + 0x3a8), 0);
 			}
 			else {
-				d2_SetElementEnabledVisibility(*(int*) (b + 0x3a8), 1);
+				d2_SetElementEnabled(*(int*) (b + 0x3a8), 1);
 			}
 		}
 		if (*(int*) (b + 0x3b0) != -1) {

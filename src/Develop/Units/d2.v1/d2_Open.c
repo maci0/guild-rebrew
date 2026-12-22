@@ -27,7 +27,7 @@ extern int d2_DefaultFontId;
 void ReportClientMessage(const char* text);
 int d2_FindResourceByName(const char* name);
 void d2_SetClipRect(int left, int top, int right, int bottom);
-int gfx_CreateSurface(int* descriptor, int flags);
+int d2_CreateSurface(int* descriptor, int flags);
 int d2_LockSurface(char* surface);
 int d2_ClearSurface(char* surface);
 int d3_UnlockSurfaceHandle(void* surface);
@@ -238,14 +238,14 @@ int d2_Open(int windowHandle, int screenWidth, int screenHeight, char* projectNa
 	memset(descriptor, 0, sizeof(descriptor));
 	descriptor[2] = OPEN_SCREEN_WIDTH;
 	descriptor[1] = OPEN_SCREEN_HEIGHT;
-	OPEN_TEMP_SURFACE = (char*) gfx_CreateSurface(descriptor, 0xb);
+	OPEN_TEMP_SURFACE = (char*) d2_CreateSurface(descriptor, 0xb);
 	if (OPEN_TEMP_SURFACE == 0) {
 		return 0;
 	}
 	memset(descriptor, 0, sizeof(descriptor));
 	descriptor[2] = 0x100;
 	descriptor[1] = 0x100;
-	*(int*) 0x6ed930 = gfx_CreateSurface(descriptor, 3);
+	*(int*) 0x6ed930 = d2_CreateSurface(descriptor, 3);
 	if (*(int*) 0x6ed930 == 0) {
 		return 0;
 	}
@@ -253,7 +253,7 @@ int d2_Open(int windowHandle, int screenWidth, int screenHeight, char* projectNa
 	descriptor[2] = OPEN_SCREEN_WIDTH;
 	descriptor[1] = OPEN_SCREEN_HEIGHT;
 	descriptor[10] = *(int*) 0x631208;
-	OPEN_MAIN_SURFACE = (char*) gfx_CreateSurface(descriptor, 4);
+	OPEN_MAIN_SURFACE = (char*) d2_CreateSurface(descriptor, 4);
 	if (OPEN_MAIN_SURFACE == 0) {
 		return 0;
 	}
@@ -261,7 +261,7 @@ int d2_Open(int windowHandle, int screenWidth, int screenHeight, char* projectNa
 	descriptor[2] = OPEN_SCREEN_WIDTH;
 	descriptor[1] = OPEN_SCREEN_HEIGHT;
 	descriptor[10] = *(int*) 0x631210;
-	*(int*) 0x6ed928 = gfx_CreateSurface(descriptor, 6);
+	*(int*) 0x6ed928 = d2_CreateSurface(descriptor, 6);
 	if (*(int*) 0x6ed928 == 0) {
 		return 0;
 	}

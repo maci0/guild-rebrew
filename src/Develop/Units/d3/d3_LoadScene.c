@@ -27,7 +27,7 @@ void d3_SetNodePosition(char* object, int* vector);
 void d3_SetObjectRotation(char* object, int* vector);
 char* d3_NextVisibleSceneNode(char* object);
 void d3_DisposeObject(char* object);
-void d3_RegisterSceneObjectTl(char* object);
+void d3_RegisterSceneObject(char* object);
 char* d3_CloneObject(char* object);
 int d3_GetSceneVersionSlotCount(unsigned version);
 char* rd_object(void* stream, char* parent, unsigned int version, unsigned char resources);
@@ -202,7 +202,7 @@ char d3_LoadScene(const char* filename, void* stream, SCENE_PROGRESS progress)
 				clone = d3_CloneObject(obj);
 				clone[0x215] |= 4;
 				strcat(clone, "boden");
-				d3_RegisterSceneObjectTl(clone);
+				d3_RegisterSceneObject(clone);
 				break;
 			}
 			obj = d3_NextVisibleSceneNode(obj);

@@ -4,7 +4,7 @@ extern int* evt_CommandLineArgs;
 extern char g_1460400[];
 
 void evt_LogScriptError(char* s, unsigned int pos, const char* msg);
-int evt_EvaluateScriptExpression(char* pEnd);
+int evt_EvaluateExpression(char* pEnd);
 char* evt_AllocateLocalVariable(char* obj, int mode, int size, char* name);
 int evt_RequestScriptExit(char* c);
 
@@ -48,7 +48,7 @@ typedef struct EvtSymbol {
  * the interpreter's depth to the function's stack size. */
 /* ADDRESS: GOLD 0x004293b0 */
 /* ADDRESS: GOLDDE 0x004293b0 */
-void evt_BindScriptCallArguments(EvtContext* context, EvtFunction* script_function)
+void evt_EnterFunction(EvtContext* context, EvtFunction* script_function)
 {
 	EvtSymbol* sym;
 	char* p;
@@ -74,7 +74,7 @@ void evt_BindScriptCallArguments(EvtContext* context, EvtFunction* script_functi
 	if (pos > 0) {
 		context->depth++;
 		for (k = 0; k < script_function->argc; k++) {
-			p = (char*) evt_EvaluateScriptExpression(0);
+			p = (char*) evt_EvaluateExpression(0);
 			if (script_function->types[k] == 6) {
 				strcpy(storage[k], p);
 			}

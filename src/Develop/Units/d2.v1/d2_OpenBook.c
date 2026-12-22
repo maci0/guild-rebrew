@@ -7,19 +7,19 @@
 /* clang-format on */
 int d3_FindSceneObjectByName(int, int);
 char d3_SetObjectVisible(char*, char);
-char* d3_SpawnModelObject(char*, float*, float*, char*);
+char* d3_CreateSceneModelObject(char*, float*, float*, char*);
 void d3_UpdateObjectLighting(char*);
 int d2_CreateRenderableForm(int, int, int);
 void d2_CaptureFormPageTextures(int, void*, void*);
 void d2_RenderFormToTextures(int);
-void d2_SetFormVisible(int, int);
+void d2_SetGroupVisibility(int, int);
 void d3_SetZEnable(int);
 SOUND_VOICE* sb_PlayVoice(char*, const char*, int, int, int, int, int);
 extern int d3snd_BookSampleBank;
 
 /* ADDRESS: GOLD 0x0052f390 */
 /* ADDRESS: GOLDDE 0x0052f360 */
-char* d2_OpenBook(int model, char* parent, signed char count, ...)
+char* d2_OpenJournalBook(int model, char* parent, signed char count, ...)
 {
 	D2_BOOK_RECORD* book;
 	char* object;
@@ -43,8 +43,12 @@ char* d2_OpenBook(int model, char* parent, signed char count, ...)
 		d3_SetObjectVisible(object, 0);
 		book->f_4.p = book->f_0;
 		object = book->f_0;
-		book->f_0 =
-			d3_SpawnModelObject(*(char**) (object + 0x1f8), (float*) (object + 0x4c), (float*) (object + 0x84), parent);
+		book->f_0 = d3_CreateSceneModelObject(
+			*(char**) (object + 0x1f8),
+			(float*) (object + 0x4c),
+			(float*) (object + 0x84),
+			parent
+		);
 	}
 	else {
 		book->f_4.s32 = 0;
@@ -69,7 +73,7 @@ char* d2_OpenBook(int model, char* parent, signed char count, ...)
 		d2_CaptureFormPageTextures(((int*) (((char*) book) + 0x228))[i], upper, lower);
 		d2_RenderFormToTextures(((int*) (((char*) book) + 0x228))[i]);
 		if (i > 2) {
-			d2_SetFormVisible(((int*) (((char*) book) + 0x228))[i], 0);
+			d2_SetGroupVisibility(((int*) (((char*) book) + 0x228))[i], 0);
 		}
 	}
 	va_end(ap);
@@ -91,13 +95,13 @@ char* d2_OpenBook(int model, char* parent, signed char count, ...)
 /* clang-format on */
 int d3_RemoveObjectAnim(char*);
 void d2_RestoreFormPageTextures(int);
-void d2_FreeWindowSlot(int);
-void d2_DestroyGuiElement(int);
+void d2_DestroyForm(int);
+void d2_DestroyElement(int);
 
 /* Inferred: close a book and release its temporary object and page resources. */
 /* ADDRESS: GOLD 0x0052f560 */
 /* ADDRESS: GOLDDE 0x0052f530 */
-void d2_CloseBook(char* book)
+void d3_CloseBookPagerDialog(char* book)
 {
 	int i;
 	if (book != 0) {
@@ -109,13 +113,13 @@ void d2_CloseBook(char* book)
 		}
 		for (i = 0; i < *(signed char*) (book + 0x271); ++i) {
 			d2_RestoreFormPageTextures(((int*) (book + 0x228))[i]);
-			d2_FreeWindowSlot(((int*) (book + 0x228))[i]);
+			d2_DestroyForm(((int*) (book + 0x228))[i]);
 		}
 		if (*(int*) (book + 0x268) != -1) {
-			d2_DestroyGuiElement(*(int*) (book + 0x268));
+			d2_DestroyElement(*(int*) (book + 0x268));
 		}
 		if (*(int*) (book + 0x26c) != -1) {
-			d2_DestroyGuiElement(*(int*) (book + 0x26c));
+			d2_DestroyElement(*(int*) (book + 0x26c));
 		}
 		if (book[0x272] != 0) {
 			d3_SetZEnable(1);

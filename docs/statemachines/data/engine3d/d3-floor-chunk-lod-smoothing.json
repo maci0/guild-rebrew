@@ -21,7 +21,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "Bit 0x40 of the frustum mask from d3_CalcBoxFrustumMask."
+      "doc": "Bit 0x40 of the frustum mask from d3_TestBoxAgainstFrustum."
     },
     {
       "name": "sel",
@@ -123,7 +123,7 @@
       ],
       "calls": [
         "d3_BuildFloorChunkBounds",
-        "d3_CalcBoxFrustumMask"
+        "d3_TestBoxAgainstFrustum"
       ],
       "src": "0x00443847",
       "doc": "The chunk lies outside the camera view or has no data: it is not drawn this frame."

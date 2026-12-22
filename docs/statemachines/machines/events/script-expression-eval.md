@@ -114,7 +114,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `evt_EvaluateExpression` | C source | RELOC | GOLDTL `0x00428800` | [`evt_EvaluateExpression.c`](../../../../src/Develop/DieGildeAddOn/game/evt_EvaluateExpression.c) |
-| `evt_EvaluateScriptExpression` | C source | RELOC | GOLD `0x00429f30` | [`evt_EvaluateScriptExpression.c`](../../../../src/Develop/DieGildeAddOn/game/evt_EvaluateScriptExpression.c) |
+| `evt_EvaluateExpression` | C source | RELOC | GOLD `0x00429f30` | [`evt_EvaluateScriptExpression.c`](../../../../src/Develop/DieGildeAddOn/game/evt_EvaluateScriptExpression.c) |
 | `evt_AllocScriptEngineBuffers` | native disassembly | RELOC | GOLDTL `0x00429920` | [`evt_AllocScriptEngineBuffers.c`](../../../../src/Develop/DieGildeAddOn/game/evt_AllocScriptEngineBuffers.c) |
 
 ## Notes
@@ -127,4 +127,4 @@ stateDiagram-v2
 - String operands are copied to the shared buffer evt_StringResult; the integer value is the buffer or element address.
 - An opening parenthesis (delimiter 12) is treated as an operand: the recursive result is combined by the pending operator at once (case 0xc of the first switch).
 - Delimiter ids are the positions in the 5 byte delimiter table filled by evt_AllocScriptEngineBuffers (order taken from the slot constants in the C file).
-- GOLD compiles the same routine as evt_EvaluateScriptExpression (0x00429f30), marked SIZE_MISMATCH. Its native code is instruction for instruction equal to GOLDTL evt_EvaluateExpression (0x00428800, RELOC) once addresses are masked: the same 22 calls in the same order (the self calls, and the formatter 0x005de7a2 in place of 0x0064d41a); only the 8 trailing padding bytes differ.
+- GOLD compiles the same routine as evt_EvaluateExpression (0x00429f30), marked SIZE_MISMATCH. Its native code is instruction for instruction equal to GOLDTL evt_EvaluateExpression (0x00428800, RELOC) once addresses are masked: the same 22 calls in the same order (the self calls, and the formatter 0x005de7a2 in place of 0x0064d41a); only the 8 trailing padding bytes differ.

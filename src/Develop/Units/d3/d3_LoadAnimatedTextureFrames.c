@@ -63,7 +63,7 @@ void d3_LoadAnimatedTextureFrames(SCENE_RESOURCE* texture, unsigned int style, u
 				sprintf(next_frame_path, "%s/%s%i.bmp", resolved_path, frame_name_prefix, frame_index + 1);
 				if ((char) vfs_FileExists(next_frame_path) != 0) {
 					sprintf(next_frame_path, "%s%i", frame_name_prefix, frame_index + 1);
-					d3_LoadTexture(next_frame_path, *(unsigned int*) &out, flags, flags2);
+					d3_LoadOrReuseTexture(next_frame_path, *(unsigned int*) &out, flags, flags2);
 				}
 				else {
 					candidate = d3_TextureBank;

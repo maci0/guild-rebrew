@@ -172,7 +172,7 @@ void* d2_CreateOverlaySprite(int, int, int, int, int, int, int);
 void d2_DrawSpritesWithSurfaceRestore(int);
 void d2_NoOp(void);
 void d2_FreeOverlaySprite(void*);
-int d2_GetWindowChildByIndex(int, int);
+int d2_GetFormWindow(int, int);
 void d2_SetHudVisibility(int);
 void d2_ShowTownOverviewOverlay(void);
 int gm_CanEvaluateMaster(void*);
@@ -186,7 +186,6 @@ extern char str_renovieren[11];
 #define d2_SetBackdropResource d2_DrawSpritesWithSurfaceRestore
 #define d2_ClearBackdropResource d2_NoOp
 #define d2_ReleaseOverlaySprite d2_FreeOverlaySprite
-#define d2_GetFormWindow d2_GetWindowChildByIndex
 #define d2_UpdateHudVisibility d2_SetHudVisibility
 #define d2_RestoreHudPanels d2_ShowTownOverviewOverlay
 #define gm_IsNpcEntityState gm_CanEvaluateMaster

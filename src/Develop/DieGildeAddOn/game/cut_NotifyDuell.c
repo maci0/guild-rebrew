@@ -36,7 +36,6 @@ extern char str_empty[];
 
 Ent* gm_LookupEntityRecordById(int);
 void he_SendCmdMessage(Ent*, Cmd*, char*, char*);
-void gm_TryRecordCrime(int, int, int, int, int);
 void he_PostEntityMessage(int, int, char*, int, int, int);
 void io_FormatTextBuffer(char*, int, ...);
 

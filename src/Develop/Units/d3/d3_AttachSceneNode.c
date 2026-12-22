@@ -14,7 +14,7 @@ typedef struct D3_SCENE_NODE {
 /* SIZE 0x218 */
 
 void d3_AppendObjectSibling(D3_SCENE_NODE* a, D3_SCENE_NODE* b);
-void d3_RegisterSceneObjectTl(D3_SCENE_NODE* b);
+void d3_RegisterSceneObject(D3_SCENE_NODE* b);
 
 /* ADDRESS: GOLDTL 0x00439c00 */
 /* ADDRESS: GOLDDETL 0x00432b10 */
@@ -32,5 +32,5 @@ void d3_AttachSceneNode(D3_SCENE_NODE* a, D3_SCENE_NODE* b)
 		b->parent = a;
 		return;
 	}
-	d3_RegisterSceneObjectTl(b);
+	d3_RegisterSceneObject(b);
 }

@@ -29,14 +29,13 @@ extern char d3_ShadowFormatSupported;
 extern char str_shadow_star[];
 
 #if defined(REBREW_GOLD)
-void d3_ReleaseSceneResourceRef(int);
+void d3_ReleaseTexture(int);
 int d3_CreateSceneTexture(char*, int, char, int, unsigned char, unsigned char, unsigned int, unsigned int, char);
 #else
 void d3_ReleaseTexture(int);
 int d3_CreateTexture(char*, unsigned int, int, int, Col, int, int, char);
 #endif
 #include "d3_shadow_textures.h"
-extern int d3_BindShadowMapTexture(D3_SHADOW_TEX_CACHE_SLOT* s, int a, char b, unsigned int key, unsigned int stamp);
 extern int d3_BindShadowMapTexture(D3_SHADOW_TEX_CACHE_SLOT* s, int a, char b, unsigned int key, unsigned int stamp);
 extern unsigned int d3s_ShadowCacheCapacity;
 extern unsigned int d3s_ShadowCacheSlotSize;
@@ -73,7 +72,7 @@ int d3_BindShadowMapTexture(Tex* t, int* owner, char flag, unsigned int id, int 
 	if (t->id != id || t->flag != flag) {
 		if (t->h != 0) {
 #if defined(REBREW_GOLD)
-			d3_ReleaseSceneResourceRef(t->h);
+			d3_ReleaseTexture(t->h);
 #else
 			d3_ReleaseTexture(t->h);
 #endif

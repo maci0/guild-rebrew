@@ -7,7 +7,7 @@ void d3_SetEffectDirection(char*, int, int);
 /* Inferred Gold factory; layout: configuration starts at 0x2c; callbacks are edition-specific. */
 /* ADDRESS: GOLD 0x00457b20 */
 /* ADDRESS: GOLDDE 0x00457b30 */
-int d3_CreateConfiguredParticleEmitter(
+int d3_CreateParticleEmitter(
 	int owner,
 	float* position,
 	int count,

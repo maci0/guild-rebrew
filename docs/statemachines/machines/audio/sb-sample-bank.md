@@ -87,7 +87,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `sb_LoadSampleBank` | C source | RELOC | GOLDTL `0x00422dc0` | [`sb_LoadSampleBank.c`](../../../../src/Develop/Units/Msx/sb_LoadSampleBank.c) |
-| `sb_LoadSampleBankFromFile` | C source | RELOC | GOLD `0x00426950` | [`sb_LoadSampleBankFromFile.c`](../../../../src/Develop/Units/Msx/sb_LoadSampleBankFromFile.c) |
+| `sb_LoadSampleBank` | C source | RELOC | GOLD `0x00426950` | [`sb_LoadSampleBankFromFile.c`](../../../../src/Develop/Units/Msx/sb_LoadSampleBankFromFile.c) |
 | `sb_ReleaseSampleBank` | C source | RELOC | GOLDTL `0x004230e0` | [`sb_FindVoiceBySample.c`](../../../../src/Develop/Units/Msx/sb_FindVoiceBySample.c) |
 | `snd_ReleaseAllSampleBanks` | C source | RELOC | GOLDTL `0x004232f0` | [`sb_FindVoiceBySample.c`](../../../../src/Develop/Units/Msx/sb_FindVoiceBySample.c) |
 | `sb_FindOldestUnusedSample` | C source | RELOC | GOLDTL `0x004227c0` | [`sb_FindVoiceBySample.c`](../../../../src/Develop/Units/Msx/sb_FindVoiceBySample.c) |
@@ -101,4 +101,4 @@ stateDiagram-v2
 - sb_LoadEntry allocates the sound data even when sb_EnsureSampleMemory fails (sb_LoadEntry.c:182 for single samples, line 229 for variation groups), so MemUsed can exceed sb_MaxSampleMemory. For a variation group the -1 from sb_EnsureSampleMemory becomes the return value although the data was loaded (line 229), so sb_StartVoice fails and that first play is silent; the next start finds the data in memory.
 - sb_FindBankByPath matches with strstr on the stored full path, so a short name that is part of another loaded bank's path returns that bank and raises its count.
 - sb_ReleaseSampleBank returns -1 when MemUsed is 0 or the handle is 0; with a loaded bank MemUsed includes its record, so this only catches null handles.
-- GOLD keeps the loader as sb_LoadSampleBankFromFile (0x00426950) with the same body; GOLDDETL has sb_LoadSampleBank at 0x0041fc40.
+- GOLD keeps the loader as sb_LoadSampleBank (0x00426950) with the same body; GOLDDETL has sb_LoadSampleBank at 0x0041fc40.

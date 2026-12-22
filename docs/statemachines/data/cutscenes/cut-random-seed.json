@@ -37,7 +37,7 @@
       "basis": "source"
     },
     {
-      "function": "cut_SetCutsceneRandSeed",
+      "function": "cut_SetRandSeed",
       "file": "src/Develop/DieGildeAddOn/game/cut_SetCutsceneRandSeed.c",
       "module": "GOLD",
       "va": "0x004e52a0",
@@ -186,6 +186,6 @@
   "notes": [
     "Callers that seed: cut_ExecuteCutscene.c:414 (from cutscene record +0x78); cut_RunTurnRound.c:261 and cut_RunCombatCutscene.c:165 restore a saved seed.",
     "Every draw and the seed calls format a debug string with sprintf into a local buffer that is never shown.",
-    "cut_SetCutsceneRandSeed (Gold 0x4e52a0) has the same body as cut_SetRandSeed; GoldTL and GoldDeTL list only cut_SetRandSeed."
+    "cut_SetRandSeed (Gold 0x4e52a0) has the same body as cut_SetRandSeed; GoldTL and GoldDeTL list only cut_SetRandSeed."
   ]
 }

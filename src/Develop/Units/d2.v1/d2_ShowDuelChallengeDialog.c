@@ -36,7 +36,7 @@ void io_FormatTextBuffer(char* output, int format_selector, ...);
 void d2_ShowModalMessageBox(char* output, int unused);
 int d2_LoadForm(short x, short y, char* name);
 void d2_SetOverlayAnimation(int unused_arg, int resource_id);
-void d2_CenterTopLevelWindows(int k);
+void d2_CenterDialogWindows(int k);
 int d2_SetForm(int k, int i);
 int io_AppendText(char* format_selector, ...);
 void d2_DrawLawCandidateStatus(int* o);
@@ -47,7 +47,7 @@ int cm_GetCommandStatus(int i);
 void cm_StepCommandQueue(void);
 void cm_RequestModifyHealth(int entityId, int delta);
 int main_RunFrameLoop(void* handler_fn, unsigned int flags);
-void d2_FreeWindowSlot(int index);
+void d2_DestroyForm(int index);
 /* ADDRESS: GOLD 0x005c9ae0 */
 /* ADDRESS: GOLDDE 0x005c9990 */
 int d2_ShowDuelChallengeDialog(unsigned char* e)
@@ -69,7 +69,7 @@ int d2_ShowDuelChallengeDialog(unsigned char* e)
 	kind = (e[9] != 0) + 0x1d68;
 	dlg = d2_LoadForm(0, 0, "misc\\perga_rolle");
 	d2_SetOverlayAnimation(0, 0);
-	d2_CenterTopLevelWindows(dlg);
+	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 1);
 	io_AppendText((char*) (0x1d67), *(unsigned short*) e, 2, *(unsigned short*) e, kind, *(unsigned short*) e);
 	{
@@ -125,7 +125,7 @@ int d2_ShowDuelChallengeDialog(unsigned char* e)
 			d2_DialogCloseRequested = 1;
 		}
 	} while (main_RunFrameLoop((void*) d2_ShowDuelChallengeDialog, 0x657c7) != 0);
-	d2_FreeWindowSlot(dlg);
+	d2_DestroyForm(dlg);
 	return result;
 }
 #else

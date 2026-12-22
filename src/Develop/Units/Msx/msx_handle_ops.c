@@ -17,13 +17,13 @@ __declspec(dllimport) void __stdcall AIL_stream_ms_position(int, int, int);
 
 /* ADDRESS: GOLD 0x0042bd00 */
 /* ADDRESS: GOLDDE 0x0042bd00 */
-int msx_InitSampleChecked(int sampleHandle)
+int msx_InitSample(int sampleHandle)
 {
 	int r;
 
 	r = 0;
 	if (msx_Initialized != 0) {
-		if (msx_FindSampleIndex(sampleHandle) >= 0) {
+		if (msx_FindSampleHandleIndex(sampleHandle) >= 0) {
 			AIL_init_sample(sampleHandle);
 		}
 		else {
@@ -38,13 +38,13 @@ int msx_InitSampleChecked(int sampleHandle)
 
 /* ADDRESS: GOLD 0x0042bd90 */
 /* ADDRESS: GOLDDE 0x0042bd90 */
-int msx_EndSampleChecked(int sampleHandle)
+int msx_EndSample(int sampleHandle)
 {
 	int r;
 
 	r = 0;
 	if (msx_Initialized != 0) {
-		if (msx_FindSampleIndex(sampleHandle) >= 0) {
+		if (msx_FindSampleHandleIndex(sampleHandle) >= 0) {
 			AIL_end_sample(sampleHandle);
 		}
 		else {
@@ -59,13 +59,13 @@ int msx_EndSampleChecked(int sampleHandle)
 
 /* ADDRESS: GOLD 0x0042bdc0 */
 /* ADDRESS: GOLDDE 0x0042bdc0 */
-int msx_SetSampleVolumeChecked(int sampleHandle, int volume)
+int msx_SetSampleVolume(int sampleHandle, int volume)
 {
 	int r;
 
 	r = 0;
 	if (msx_Initialized != 0) {
-		if (msx_FindSampleIndex(sampleHandle) >= 0) {
+		if (msx_FindSampleHandleIndex(sampleHandle) >= 0) {
 			AIL_set_sample_volume(sampleHandle, volume);
 		}
 		else {
@@ -80,13 +80,13 @@ int msx_SetSampleVolumeChecked(int sampleHandle, int volume)
 
 /* ADDRESS: GOLD 0x0042be00 */
 /* ADDRESS: GOLDDE 0x0042be00 */
-int msx_SetSamplePanChecked(int sampleHandle, int pan)
+int msx_SetSamplePan(int sampleHandle, int pan)
 {
 	int r;
 
 	r = 0;
 	if (msx_Initialized != 0) {
-		if (msx_FindSampleIndex(sampleHandle) >= 0) {
+		if (msx_FindSampleHandleIndex(sampleHandle) >= 0) {
 			AIL_set_sample_pan(sampleHandle, pan);
 		}
 		else {
@@ -101,13 +101,13 @@ int msx_SetSamplePanChecked(int sampleHandle, int pan)
 
 /* ADDRESS: GOLD 0x0042be40 */
 /* ADDRESS: GOLDDE 0x0042be40 */
-int msx_SetSampleLoopCountChecked(int sampleHandle, int loopCount)
+int msx_SetSampleLoopCount(int sampleHandle, int loopCount)
 {
 	int r;
 
 	r = 0;
 	if (msx_Initialized != 0) {
-		if (msx_FindSampleIndex(sampleHandle) >= 0) {
+		if (msx_FindSampleHandleIndex(sampleHandle) >= 0) {
 			AIL_set_sample_loop_count(sampleHandle, loopCount);
 		}
 		else {
@@ -122,13 +122,13 @@ int msx_SetSampleLoopCountChecked(int sampleHandle, int loopCount)
 
 /* ADDRESS: GOLD 0x0042bfe0 */
 /* ADDRESS: GOLDDE 0x0042bfe0 */
-int msx_StartStreamChecked(int streamHandle)
+int msx_StartStream(int streamHandle)
 {
 	int r;
 
 	r = 0;
 	if (msx_Initialized != 0) {
-		if (msx_FindRegisteredStreamIndex(streamHandle) >= 0) {
+		if (msx_FindStreamIndex(streamHandle) >= 0) {
 			AIL_start_stream(streamHandle);
 		}
 		else {
@@ -143,13 +143,13 @@ int msx_StartStreamChecked(int streamHandle)
 
 /* ADDRESS: GOLD 0x0042c010 */
 /* ADDRESS: GOLDDE 0x0042c010 */
-int msx_PauseStreamChecked(int streamHandle, int paused)
+int msx_PauseStream(int streamHandle, int paused)
 {
 	int r;
 
 	r = 0;
 	if (msx_Initialized != 0) {
-		if (msx_FindRegisteredStreamIndex(streamHandle) >= 0) {
+		if (msx_FindStreamIndex(streamHandle) >= 0) {
 			AIL_pause_stream(streamHandle, paused);
 		}
 		else {
@@ -164,13 +164,13 @@ int msx_PauseStreamChecked(int streamHandle, int paused)
 
 /* ADDRESS: GOLD 0x0042c050 */
 /* ADDRESS: GOLDDE 0x0042c050 */
-int msx_SetStreamVolumeChecked(int streamHandle, int volume)
+int msx_SetStreamVolume(int streamHandle, int volume)
 {
 	int r;
 
 	r = 0;
 	if (msx_Initialized != 0) {
-		if (msx_FindRegisteredStreamIndex(streamHandle) >= 0) {
+		if (msx_FindStreamIndex(streamHandle) >= 0) {
 			AIL_set_stream_volume(streamHandle, volume);
 		}
 		else {
@@ -185,13 +185,13 @@ int msx_SetStreamVolumeChecked(int streamHandle, int volume)
 
 /* ADDRESS: GOLD 0x0042c090 */
 /* ADDRESS: GOLDDE 0x0042c090 */
-int msx_SetStreamLoopCountChecked(int streamHandle, int loopCount)
+int msx_SetStreamLoopCount(int streamHandle, int loopCount)
 {
 	int r;
 
 	r = 0;
 	if (msx_Initialized != 0) {
-		if (msx_FindRegisteredStreamIndex(streamHandle) >= 0) {
+		if (msx_FindStreamIndex(streamHandle) >= 0) {
 			AIL_set_stream_loop_count(streamHandle, loopCount);
 		}
 		else {
@@ -206,13 +206,13 @@ int msx_SetStreamLoopCountChecked(int streamHandle, int loopCount)
 
 /* ADDRESS: GOLD 0x0042c0d0 */
 /* ADDRESS: GOLDDE 0x0042c0d0 */
-int msx_SetStreamPosition(int streamHandle, int positionMs)
+int msx_SetStreamMsPosition(int streamHandle, int positionMs)
 {
 	int result;
 
 	result = 0;
 	if (msx_Initialized != 0) {
-		if (msx_FindRegisteredStreamIndex(streamHandle) >= 0) {
+		if (msx_FindStreamIndex(streamHandle) >= 0) {
 			AIL_set_stream_ms_position(streamHandle, positionMs);
 		}
 		else {
@@ -227,13 +227,13 @@ int msx_SetStreamPosition(int streamHandle, int positionMs)
 
 /* ADDRESS: GOLD 0x0042c180 */
 /* ADDRESS: GOLDDE 0x0042c180 */
-int msx_GetStreamPosition(int streamHandle, int outPositionMs)
+int msx_GetStreamLengthMs(int streamHandle, int outPositionMs)
 {
 	int result;
 
 	result = 0;
 	if (msx_Initialized != 0) {
-		if (msx_FindRegisteredStreamIndex(streamHandle) >= 0) {
+		if (msx_FindStreamIndex(streamHandle) >= 0) {
 			AIL_stream_ms_position(streamHandle, outPositionMs, result);
 		}
 		else {
@@ -248,7 +248,7 @@ int msx_GetStreamPosition(int streamHandle, int outPositionMs)
 
 /* ADDRESS: GOLD 0x0042c280 */
 /* ADDRESS: GOLDDE 0x0042c280 */
-int msx_FindSampleIndex(int sample_handle)
+int msx_FindSampleHandleIndex(int sample_handle)
 {
 	int driver_index;
 	int slot_index;
@@ -269,7 +269,7 @@ int msx_FindSampleIndex(int sample_handle)
 
 /* ADDRESS: GOLD 0x0042c2c0 */
 /* ADDRESS: GOLDDE 0x0042c2c0 */
-int msx_FindRegisteredStreamIndex(int stream_handle)
+int msx_FindStreamIndex(int stream_handle)
 {
 	int driver_index;
 	int slot_index;

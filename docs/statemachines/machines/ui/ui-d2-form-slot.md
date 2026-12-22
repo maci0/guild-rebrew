@@ -4,7 +4,7 @@ Generated from [`data/ui/ui-d2-form-slot.json`](../../data/ui/ui-d2-form-slot.js
 
 [Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Windows and controls](map-ui-widgets.md)
 
-Every dialog is built from a .form file into one of the 0x30 records of d2_Forms (0x2bc bytes each). d2_LoadForm reads the file, claims the first slot from 1 up whose window count is 0, creates the form's windows and controls, marks the slot used and makes it the current form. d2_DestroyForm (GOLD: d2_FreeWindowSlot) closes the windows from last to first, releases the two page surfaces and zeroes the record. d2_LoadFormDirect sets a one-shot flag so the next load takes the name as a full path instead of a name under the forms directory.
+Every dialog is built from a .form file into one of the 0x30 records of d2_Forms (0x2bc bytes each). d2_LoadForm reads the file, claims the first slot from 1 up whose window count is 0, creates the form's windows and controls, marks the slot used and makes it the current form. d2_DestroyForm (GOLD: d2_DestroyForm) closes the windows from last to first, releases the two page surfaces and zeroes the record. d2_LoadFormDirect sets a one-shot flag so the next load takes the name as a full path instead of a name under the forms directory.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-form-slot)
 
@@ -57,7 +57,7 @@ stateDiagram-v2
 | --- | --- | --- |
 | `load` | d2_LoadForm(x, y, name) | A dialog opens its form. Returns the slot index or -1. |
 | `load-direct` | d2_LoadFormDirect(x, y, path) | Same as load with a full path. |
-| `destroy` | d2_DestroyForm(slot) | The dialog closes its form (GOLD: d2_FreeWindowSlot). |
+| `destroy` | d2_DestroyForm(slot) | The dialog closes its form (GOLD: d2_DestroyForm). |
 
 ## Variables
 
@@ -77,12 +77,12 @@ stateDiagram-v2
 | `d2_LoadForm` | native disassembly | SIZE_MISMATCH | GOLDTL `0x00470820` | [`d2_LoadForm.c`](../../../../src/Develop/Units/d2.v1/d2_LoadForm.c) |
 | `d2_LoadFormDirect` | C source | RELOC | GOLDTL `0x00471160` | [`d2_LoadFormDirect.c`](../../../../src/Develop/Units/d2.v1/d2_LoadFormDirect.c) |
 | `d2_DestroyForm` | C source | RELOC | GOLDTL `0x00471e30` | [`d2_DestroyForm.c`](../../../../src/Develop/Units/d2.v1/d2_DestroyForm.c) |
-| `d2_FreeWindowSlot` | C source | RELOC | GOLD `0x004758e0` | [`d2_FreeWindowSlot.c`](../../../../src/Develop/Units/d2.v1/d2_FreeWindowSlot.c) |
+| `d2_DestroyForm` | C source | RELOC | GOLD `0x004758e0` | [`d2_FreeWindowSlot.c`](../../../../src/Develop/Units/d2.v1/d2_FreeWindowSlot.c) |
 
 ## Notes
 
 - Native check of GOLDTL 0x470820 (SIZE_MISMATCH): the scan reads [0x1038580] (slot 1 +0x184) and steps by 0x2bc while the next slot's dword is not 0, giving up at 0x1040604 or when the index reaches 0x30; afterwards +0x190, +0x19c and +0x1a0 of the slot are set to 1 (0x471071), d2_CurrentFormIndex 0x772534 gets the slot (0x471092) and 0x772560 is cleared (0x471098).
 - Slot 0 is never handed out by the load.
 - The scan tests the window count at +0x184, not the used flag at +0x190. A form file with no window records would leave its slot looking free to the next load while it is marked used.
-- The range checks in d2_DestroyForm (index > 0x30 and then index < 1) and d2_FreeWindowSlot (index > 0x30 && index < 1) can never reject an index, so a negative or too large index reaches the record access.
+- The range checks in d2_DestroyForm (index > 0x30 and then index < 1) and d2_DestroyForm (index > 0x30 && index < 1) can never reject an index, so a negative or too large index reaches the record access.
 - GOLD d2_LoadForm (0x4741e0) is a STUB and was not used for this description.

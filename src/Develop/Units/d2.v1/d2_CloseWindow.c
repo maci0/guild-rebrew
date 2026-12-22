@@ -2,7 +2,7 @@
 extern char d2_GoldWindowActiveView[];    /* 0x00f8f3a0 */
 extern char d2_GoldWindowElementIdView[]; /* 0x00f8f38c */
 
-void d2_DestroyGuiElement(int);
+void d2_DestroyElement(int);
 
 /* ADDRESS: GOLD 0x00472cd0 */
 /* ADDRESS: GOLDDE 0x00472ce0 */
@@ -12,7 +12,7 @@ int d2_CloseWindow(int index)
 
 	entry = d2_GoldWindowActiveView + index * 0x3c4;
 	if (*(int*) entry != 0) {
-		d2_DestroyGuiElement(*(int*) (d2_GoldWindowElementIdView + index * 0x3c4));
+		d2_DestroyElement(*(int*) (d2_GoldWindowElementIdView + index * 0x3c4));
 		return 1;
 	}
 	return 0;

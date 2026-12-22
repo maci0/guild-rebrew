@@ -27,7 +27,7 @@ extern pos14_7f4c00 gm_CurrentYear;
 /* Inferred name; native Gold action completion fraction and timestamp. */
 /* ADDRESS: GOLD 0x00504510 */
 /* ADDRESS: GOLDDE 0x00504510 */
-float gm_EstimateActionCompletion(int idx, GAME_TIMESTAMP* out)
+float gm_CalcActionCompletionTime(int idx, GAME_TIMESTAMP* out)
 {
 	int r;
 	int k;

@@ -6,8 +6,8 @@ extern unsigned char gm_ActiveTownIndex;
 
 int gm_FindSlot170Entry(int);
 #if defined(REBREW_GOLD)
-void gm_SubmitCrimeReport(int, int, int, int, int);
-#define GM_RECORD_CRIME gm_SubmitCrimeReport
+void gm_TryRecordCrime(int, int, int, int, int);
+#define GM_RECORD_CRIME gm_TryRecordCrime
 #else
 void gm_TryRecordCrime(int, int, int, int, int);
 #define GM_RECORD_CRIME gm_TryRecordCrime

@@ -54,9 +54,7 @@ void d2_DestroyForm(int);
 /* clang-format off */
 #include "Develop/Units/d2.v1/gold_window.h"
 /* clang-format on */
-void d2_SetElementEnabledVisibility(int, int);
-#define d2_SetElementEnabled d2_SetElementEnabledVisibility
-#define amt_ApplyForOffice amt_SubmitOfficeApplication
+void d2_SetElementEnabled(int, int);
 #define AMT_ENTITIES ((ENTITY_RECORD*) g_slot_table)
 #define AMT_FORM str_locations_rathaus_amtsbewerbung2
 #define AMT_BUTTON1 ((int) txt_TextEntries[6664])

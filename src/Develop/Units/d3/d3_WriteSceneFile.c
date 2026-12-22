@@ -6,7 +6,7 @@ extern char* d3_MegaCamera;
 #include "Develop/client_types.h"
 extern void* vfs_RootDir;
 int vfs_Tfopen(char*, const char*, int);
-void vfs_WriteDword(int, unsigned int);
+void vfs_WriteInt(int, unsigned int);
 void vfs_WriteCString(int, char*);
 void vfs_WriteVec3(int, int*);
 void vfs_WriteByte(int, unsigned char);
@@ -31,23 +31,23 @@ void d3_WriteSceneFile(char* path, int supplied)
 	if (!stream && !(stream = vfs_Tfopen(path, str_wb, *(int*) &vfs_RootDir))) {
 		return;
 	}
-	vfs_WriteDword(stream, 0x3a6c00bb);
+	vfs_WriteInt(stream, 0x3a6c00bb);
 	vfs_WriteCString(stream, d3_MegaCamera);
-	vfs_WriteDword(stream, *(unsigned int*) 0x5fcc74);
+	vfs_WriteInt(stream, *(unsigned int*) 0x5fcc74);
 	vfs_WriteVec3(stream, (int*) &d3_SceneAmbientColor);
 	vfs_WriteVec3(stream, (int*) 0x633b1c);
-	vfs_WriteDword(stream, *(unsigned int*) (d3_ActiveScene + 0xb4));
-	vfs_WriteDword(stream, *(unsigned int*) 0x6334a0);
-	vfs_WriteDword(stream, *(unsigned int*) &d3_SceneFogStart);
-	vfs_WriteDword(stream, *(unsigned int*) &d3_SceneFogEnd);
+	vfs_WriteInt(stream, *(unsigned int*) (d3_ActiveScene + 0xb4));
+	vfs_WriteInt(stream, *(unsigned int*) 0x6334a0);
+	vfs_WriteInt(stream, *(unsigned int*) &d3_SceneFogStart);
+	vfs_WriteInt(stream, *(unsigned int*) &d3_SceneFogEnd);
 	for (k = 0; k < 7; k++) {
 		vfs_WriteVec3(stream, (int*) &((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[k].a);
 		vfs_WriteVec3(stream, (int*) &((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[k].b);
 		p = (unsigned int*) &((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[k].pal[0].f4;
 		for (i = 0; i < 6; i++) {
-			vfs_WriteDword(stream, p[-1]);
-			vfs_WriteDword(stream, p[0]);
-			vfs_WriteDword(stream, p[1]);
+			vfs_WriteInt(stream, p[-1]);
+			vfs_WriteInt(stream, p[0]);
+			vfs_WriteInt(stream, p[1]);
 			p += 3;
 		}
 	}
@@ -55,7 +55,7 @@ void d3_WriteSceneFile(char* path, int supplied)
 	for (node = (int) d3_ObjectListHead; node != (int) d3_SceneRootSentinel; node = d3_GetNextSceneNode(node)) {
 		count++;
 	}
-	vfs_WriteDword(stream, count);
+	vfs_WriteInt(stream, count);
 	node = (int) d3_ObjectListHead;
 	while (node != (int) d3_SceneRootSentinel) {
 		wr_object(stream, node);

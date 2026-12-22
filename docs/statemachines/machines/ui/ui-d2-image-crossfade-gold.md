@@ -44,7 +44,7 @@ stateDiagram-v2
 | 0 | No cross fade | create |  | Blending | The cross fade starts with the old background visible. | `step = 0` |  | `d2_StepFadeOverlay.c:26` |
 | 1 | Blending | draw | `step + 8 <= 0xff` | Blending | The picture is drawn a little stronger over the old background. | `step += 8` | `d2_SetBlitParams` | `d2_StepFadeOverlay.c:30` |
 | 2 | Blending | draw |  | Finished picture held | The blend is complete, so the picture is copied as it is. | `step += 8` |  | `d2_StepFadeOverlay.c:40` |
-| 3 | Finished picture held | draw | `step + 8 > 0x120` | No cross fade | The hold time is over. The element and both pictures are freed and the dword at 0xf8abc8 is cleared. | `step = 0` | `m_FreeTracked` `d2_DestroyGuiElement` | `d2_StepFadeOverlay.c:49` |
+| 3 | Finished picture held | draw | `step + 8 > 0x120` | No cross fade | The hold time is over. The element and both pictures are freed and the dword at 0xf8abc8 is cleared. | `step = 0` | `m_FreeTracked` `d2_DestroyElement` | `d2_StepFadeOverlay.c:49` |
 | 4 | Finished picture held | draw |  | Finished picture held | The finished picture stays on screen. | `step += 8` |  | `d2_StepFadeOverlay.c:41` |
 
 ## Events

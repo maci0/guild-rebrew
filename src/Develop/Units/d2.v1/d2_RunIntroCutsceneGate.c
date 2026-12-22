@@ -31,9 +31,9 @@ extern Object* ch_CharacterSlots[768];
 extern char d3_CameraPosPresets[], d3_CameraDirPresets[];
 extern float d3_CameraMinHeight, d3_CameraMaxHeight;
 
-extern void d3_ClearObjectOverlayCoords(void);
+extern void d3_ClearAuxSlotState(void);
 extern void d3_CleanupObjectAuxSlots(void);
-extern char d3_VisitSceneNodes(char*, char*, unsigned int, void (*)(void));
+extern char d3_TraverseSceneObjects(char*, char*, unsigned int, void (*)(void));
 extern void d3_InvalidateSceneRenderCache(Byte);
 extern void d3_UpdateSceneDetailLevel(int, int);
 extern void d3_SelectSceneContext(int, int);
@@ -83,8 +83,8 @@ void d2_RunIntroCutsceneGate(void)
 	}
 
 	if (shadowSize != d3_ShadowTextureSize) {
-		d3_VisitSceneNodes((char*) d3_ActiveScene, 0, 64, d3_ClearObjectOverlayCoords);
-		d3_VisitSceneNodes((char*) d3_ActiveScene, 0, 64, d3_CleanupObjectAuxSlots);
+		d3_TraverseSceneObjects((char*) d3_ActiveScene, 0, 64, d3_ClearAuxSlotState);
+		d3_TraverseSceneObjects((char*) d3_ActiveScene, 0, 64, d3_CleanupObjectAuxSlots);
 		d3_ShadowTextureSize = shadowSize;
 		if (shadowSize >= d3_ShadowMaxTextureSize) {
 			d3_ShadowTextureSize = d3_ShadowMaxTextureSize;

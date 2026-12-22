@@ -1,6 +1,10 @@
 extern char* d3_SpawnCityMarkerObject(char* name);
-extern char* d3_SpawnModelObject(char*, float*, float*, char*);
-extern int d3_BlendLightSet(void);
+#if defined(REBREW_GOLD)
+extern char* d3_CreateSceneModelObject(char*, float*, float*, char*);
+#endif
+#if defined(REBREW_GOLD)
+extern int d3_BlendSceneLightingPreset(void);
+#endif
 extern int ls_LoadSavegameHeader(void*, char*);
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/d2_gui.h"
@@ -36,7 +40,9 @@ void d3_ClearSceneObjectCache(void);
 void d3_SelectSceneContext(int, int);
 void d3_SetNodePosition(char*, int*);
 void d3_SetObjectRotation(char*, int*);
+#if !defined(REBREW_GOLD)
 void d3_BlendSceneLightingPreset(int, int, float, int);
+#endif
 int sprintf(char*, const char*, ...);
 char* strcpy(char*, const char*);
 typedef struct {
@@ -51,7 +57,9 @@ void CloseVfsStream(int);
 char* d3_SpawnCityMapMarker(char*);
 int txt_FindEntryIndex(char*);
 void RegisterStatusText(char*, char*, int);
+#if !defined(REBREW_GOLD)
 char* d3_CreateSceneModelObject(int, void*, void*, char*);
+#endif
 void d3_ApplyObjectAnimation(char*, char*, int);
 char d3_SetObjectVisible(char*, char);
 int cut_PlayEventScript(char*);
@@ -81,15 +89,14 @@ extern char str_NET[5];
 #define ADDR_6A41B0 ((int) str_NET)
 #endif
 #if defined(REBREW_GOLD)
-#define d3_BlendSceneLightingPreset ((void (*)(int, int, float, int)) d3_BlendLightSet)
+#define d3_BlendSceneLightingPreset ((void (*)(int, int, float, int)) d3_BlendSceneLightingPreset)
 #define ls_LoadSavegameHeader ((int (*)(void*, char*)) 0x51cf10)
 #define d3_SpawnCityMapMarker ((char* (*)(char*) ) d3_SpawnCityMarkerObject)
-#define d3_CreateSceneModelObject ((char* (*)(int, void*, void*, char*) ) d3_SpawnModelObject)
+#define d3_CreateSceneModelObject ((char* (*)(int, void*, void*, char*) ) d3_CreateSceneModelObject)
 #define d3_ApplyObjectAnimation ((void (*)(char*, char*, int)) 0x411960)
 #define cut_PlayEventScript ((int (*)(char*)) 0x4e2bf0)
 #define d2_CenterForm ((void (*)(int, int)) 0x475840)
 #define d3_SetViewport ((void (*)(float, float, float, float, int, int, int, int, int)) 0x43b950)
-#define d2_DestroyForm d2_FreeWindowSlot
 #define d2_ScreenHeight (*(short*) 0xfb9070)
 #define d2_ViewportWidth (*(short*) 0xfb9072)
 #define g_14b5e50 (*(int*) 0x144acf0)
@@ -461,7 +468,6 @@ extern char str_NET[5];
 #define cut_PlayEventScript ((int (*)(char*)) 0x4e2bf0)
 #define d2_CenterForm ((void (*)(int, int)) 0x475840)
 #define d3_SetViewport ((void (*)(float, float, float, float, int, int, int, int, int)) 0x43b950)
-#define d2_DestroyForm d2_FreeWindowSlot
 #define d2_ScreenHeight (*(short*) 0xfb9070)
 #define d2_ViewportWidth (*(short*) 0xfb9072)
 #define g_14b5e50 (*(int*) 0x144acf0)
@@ -770,7 +776,9 @@ void d2_ClearStatusTextSlots(void);
 void d3_SelectSceneContext(int, int);
 void d3_SetNodePosition(char*, int*);
 void d3_SetObjectRotation(char*, int*);
+#if !defined(REBREW_GOLD)
 void d3_BlendSceneLightingPreset(int, int, float, int);
+#endif
 int sprintf(char*, const char*, ...);
 char* strcpy(char*, const char*);
 typedef struct {
@@ -786,7 +794,9 @@ void CloseVfsStream(int);
 char* d3_SpawnCityMapMarker(char*);
 int txt_FindEntryIndex(char*);
 void RegisterStatusText(char*, char*, int);
+#if !defined(REBREW_GOLD)
 char* d3_CreateSceneModelObject(int, void*, void*, char*);
+#endif
 void d3_ApplyObjectAnimation(char*, char*, int);
 char d3_SetObjectVisible(char*, char);
 int cut_PlayEventScript(char*);
@@ -828,8 +838,7 @@ void d3_AnimateObjectTransform(char*, float*, float*, int, int);
 #define cut_PlayEventScript ((int (*)(char*)) 0x4e2bf0)
 #define d2_CenterForm ((void (*)(int, int)) 0x475840)
 #define d3_SetViewport ((void (*)(float, float, float, float, int, int, int, int, int)) 0x43b950)
-void d2_FreeWindowSlot(int);
-#define d2_DestroyForm d2_FreeWindowSlot
+void d2_DestroyForm(int);
 #define d3_ActiveCamera (*(char**) 0xfc2dec)
 #define d2_ScreenHeight (*(short*) 0xfb9070)
 #define d2_ViewportWidth (*(short*) 0xfb9072)

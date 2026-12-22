@@ -13,7 +13,7 @@ void main_RunFrameLoop(int, int);
 
 /* ADDRESS: GOLD 0x004e3060 */
 /* ADDRESS: GOLDDE 0x004e3060 */
-void cut_WaitForBlackOverlay(void)
+void cut_FadeToBlack(void)
 {
 	int r;
 

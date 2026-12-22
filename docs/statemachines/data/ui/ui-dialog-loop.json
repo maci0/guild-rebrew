@@ -128,7 +128,7 @@
     {
       "id": "destroy",
       "label": "Dialog frees its form",
-      "doc": "d2_DestroyForm or d2_FreeWindowSlot after the loop."
+      "doc": "d2_DestroyForm or d2_DestroyForm after the loop."
     }
   ],
   "initial": "idle",
@@ -316,7 +316,7 @@
       "event": "destroy",
       "calls": [
         "d2_DestroyForm",
-        "d2_FreeWindowSlot"
+        "d2_DestroyForm"
       ],
       "doc": "The dialog removes its windows from the screen and returns.",
       "src": "d2_ChoosePlayerCount.c:79"

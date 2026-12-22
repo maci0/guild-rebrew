@@ -82,4 +82,4 @@ stateDiagram-v2
 
 ## Notes
 
-- GOLD (0x0051d300) has the same order with d3_LoadSceneStream and d3sm_Create, adds d3_SetFloorTextureResolution(0x80) and uses d3_ApplyMatchingSceneBindings plus the callback at 0x51d560 for the two visits.
+- GOLD (0x0051d300) has the same order with d3_LoadScene and d3sm_CreateMap, adds d3_SetFloorTextureResolution(0x80) and uses d3_ApplyMatchingSceneBindings plus the callback at 0x51d560 for the two visits.

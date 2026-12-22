@@ -81,8 +81,6 @@ extern char* txt_TextEntries[];
 #define NETWORK_SAVE_WINDOW(id) (&((GuiWin*) d2_Windows)[id])
 #define NETWORK_SAVE_CONTROL_X(id) (d2_Controls[id].x)
 #define NETWORK_SAVE_CONTROL_Y(id) (d2_Controls[id].y)
-#define d2_DestroyForm d2_FreeWindowSlot
-#define d2_SetSlotVisibility d2_ApplyElementEnabled
 #else
 #define NETWORK_SAVE_WINDOW_STATE(id) (*(int*) &((D2_WIN*) d2_Windows)[id].pad3c[0x224])
 #define NETWORK_SAVE_HOVER_PARENT                                                                                      \

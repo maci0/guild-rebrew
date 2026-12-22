@@ -17,7 +17,6 @@ int cm_GetCommandResult(int);
 void cm_BeginPacketFieldDelta(int, int);
 void cm_AppendPacketFieldDelta(int, int, int, void*);
 void cm_RequestChangeAttribute(void);
-void cm_EnqueueStagedPacket(void*);
 
 /* ADDRESS: GOLDTL 0x004ff490 */
 /* ADDRESS: GOLDDETL 0x004eaea0 */

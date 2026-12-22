@@ -1680,7 +1680,7 @@ void dd_PresentDrawingBuffer(void)
 
 /* ADDRESS: GOLD 0x0041e670 */
 /* ADDRESS: GOLDDE 0x0041e670 */
-unsigned int d3_PackSurfaceRgb(unsigned int r, unsigned int g, unsigned int b)
+unsigned int d2_PackColorForPixelFormat(unsigned int r, unsigned int g, unsigned int b)
 {
 	return (((r & 0xff) >> g_14650e4) << g_1463579) | (((g & 0xff) >> g_1463581) << g_1463578) |
 		   (((b & 0xff) >> g_1464fc4) << g_1464fbc);
@@ -1688,7 +1688,7 @@ unsigned int d3_PackSurfaceRgb(unsigned int r, unsigned int g, unsigned int b)
 
 /* ADDRESS: GOLD 0x0041e6d0 */
 /* ADDRESS: GOLDDE 0x0041e6d0 */
-void d3_UnpackSurfaceRgb(int wert, unsigned char* ziel_0, unsigned char* ziel_1, unsigned char* ziel_2)
+void gfx_UnpackPixelRgb(int wert, unsigned char* ziel_0, unsigned char* ziel_1, unsigned char* ziel_2)
 {
 	unsigned int logisch;
 	unsigned char n;

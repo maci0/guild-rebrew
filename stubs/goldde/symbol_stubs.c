@@ -608,7 +608,6 @@ int d3_DaylightPhaseIndex = 0;
 int d3_DefaultEffectMaterial = 0;
 int d3_DefaultMipLevels = 0;
 float d3_DefaultParticleColor = 0;
-int d3_Direct3DDevice8 = 0;
 char d3_EditorModeEnabled = 0;
 char d3_FloorDetailStep = 0;
 char d3_FloorFogClampEnabled = 0;
@@ -840,9 +839,7 @@ unsigned short d3sndw_SlotCount = 0;
 char* d3sndw_SlotStates = 0;
 char* d3sndw_SlotWaterIds = 0;
 const char dbl_0_0[1] = {0};
-double dbl_0_0005 = 0;
 const double dbl_0_001 = 0;
-double dbl_0_0025 = 0;
 const char dbl_0_006[1] = {0};
 const double dbl_0_01 = 0;
 const double dbl_0_0254 = 0;
@@ -3928,11 +3925,6 @@ unsigned char IID_IDirect3D3[16] = {0};
 /* Placeholder for extern const GUID IID_IDirectDraw4. 16-byte GUID type, not an image owner. */
 unsigned char IID_IDirectDraw4[16] = {0};
 
-int __cdecl amt_ApplyForOffice(int a, int b)
-{
-	return 0;
-}
-
 int ch_MorphFrameValue = -1;
 
 int cm_LastBuildingId = 0;
@@ -3941,38 +3933,11 @@ int cm_LastEntityId = 0;
 
 int cm_LastObjectId = 0;
 
-int __cdecl d2_AddWindowValueGauge(int x, int y, int w, int a, int b, int c, int d, int ctx)
-{
-	return 0;
-}
-
-void __cdecl d2_CenterDialogWindows(void* obj)
-{
-}
-
 void __cdecl d2_CenterForm(int a, int b)
 {
 }
 
-void __cdecl d2_ClearRoutePointSlot(int a)
-{
-}
-
 int __cdecl d2_CreateElement(short a, short b, int c)
-{
-	return 0;
-}
-
-char* __cdecl d2_CreateSurface(void* d, int kind)
-{
-	return (void*) 0;
-}
-
-void __cdecl d2_DestroyElement(int a)
-{
-}
-
-int __cdecl d2_DestroyForm(void* a)
 {
 	return 0;
 }
@@ -3987,20 +3952,7 @@ void __cdecl d2_DrawSpriteFromSet(int a0, int a1, int a2, int a3, int a4)
 
 int d2_HudRectSlots[65][4] = {0};
 
-void __cdecl d2_InitPlayerBar(char* a, int b)
-{
-}
-
-void __cdecl d2_InitWindowBounds(int a)
-{
-}
-
 int __cdecl d2_MeasureTextWidth(char* text, int font)
-{
-	return 0;
-}
-
-int __cdecl d2_PackColorForPixelFormat(unsigned char r, unsigned char g, unsigned char b)
 {
 	return 0;
 }
@@ -4009,19 +3961,9 @@ void __cdecl d2_PositionControl(int a, int b, int c)
 {
 }
 
-int __cdecl d2_ReleaseSurface(void* o)
-{
-	return 0;
-}
-
 char* __cdecl d2_SelectFont(int idx)
 {
 	(void) idx;
-	return 0;
-}
-
-int __cdecl d2_SetElementEnabled(int element, int a)
-{
 	return 0;
 }
 
@@ -4030,46 +3972,14 @@ int __cdecl d2_SetElementFont(int a, int b)
 	return 0;
 }
 
-void __cdecl d2_SetGroupVisibility(int a0, int a1)
-{
-}
-
-int __cdecl d2_SetSlotVisibility(int slot, int flag)
-{
-	return 0;
-}
-
 int d2_TutorialSampleBanks[6] = {0};
-
-int __cdecl d3_CreateSceneModelObject(int a0, float* a1, float* a2, char* a3)
-{
-	return 0;
-}
-
-void __cdecl d3_VisitSceneObjects(int a, int b, int c, void* d, void* e)
-{
-}
 
 float d3_ZeroVec4[4] = {0};
 
-char __cdecl d3sm_3D2SuperMap(char* a, float* b, int* c, int* d, float* e)
-{
-	return 0;
-}
-
 unsigned char evt_DefaultEmitterConfig[0xa4] = {0};
-
-int __cdecl gm_CanBuildBuildingType(int k, int id)
-{
-	return 0;
-}
 
 /* Placeholder for gm_SlotTableKindView. Comparison capacity, not an image owner. */
 char gm_SlotTableKindView[3072] = {0};
-
-void __cdecl gm_TryRecordCrime(int a, int b, int c, int d, int e)
-{
-}
 
 void __cdecl init_SetPflanzenMap(void* slot, int mode)
 {
@@ -4091,11 +4001,6 @@ int __stdcall DirectDrawEnumerateExA(int a, int b, int c)
 	return 0;
 }
 
-int __cdecl KillSampleBank(void)
-{
-	return 0;
-}
-
 int __cdecl OpenMovieWindow(char* a, int b, int c, int d, int e, int f, int g, int h)
 {
 	return 0;
@@ -4106,34 +4011,7 @@ int __cdecl PrintInt(void)
 	return 0;
 }
 
-void __cdecl RunBidirectionalPathSearch(void)
-{
-}
-
-unsigned short __cdecl RunForwardPathSearch(char* a, int b, int c, int d, int e, int f)
-{
-	return 0;
-}
-
 int __cdecl RunScriptString(void)
-{
-	return 0;
-}
-
-int __cdecl StopScript(void)
-{
-	return 0;
-}
-
-void __cdecl UpdateSceneLighting(unsigned char a)
-{
-}
-
-void __cdecl ahm_RequestSetMatchingSlotValue(char* a, int b, float c)
-{
-}
-
-int __cdecl ahm_fio_SaveAlchemyData(void)
 {
 	return 0;
 }
@@ -4208,25 +4086,6 @@ int __cdecl am_StartBuyObjektAP(void)
 	return 0;
 }
 
-float __cdecl amt_CalcOfficeFavor(void* a, void* b, int c, unsigned int d)
-{
-	return 0.0f;
-}
-
-int __cdecl amt_GetEffectiveRoleLevel(int a, int b)
-{
-	return 0;
-}
-
-void __cdecl amt_HandleOfficeAction(int a, int* b)
-{
-}
-
-int __cdecl amt_RankAvailableOffices(void* a, int b, void* c, int* d)
-{
-	return 0;
-}
-
 int __cdecl amt_UpdateAllOffices(void)
 {
 	return 0;
@@ -4236,37 +4095,12 @@ void __cdecl ch_AssignHeadIcon(unsigned short* a)
 {
 }
 
-void __cdecl ch_ClearSitting(unsigned char* object)
-{
-}
-
-int __cdecl ch_CountCharacters(int a, int b)
-{
-	return 0;
-}
-
 int __cdecl ch_CreateCharacterAtUniverse(char* a, int b, int c, int d, int e, char* f)
 {
 	return 0;
 }
 
-void __cdecl ch_FreeMap(int allocation)
-{
-}
-
 void __cdecl ch_LeaveLowPolyUnchanged(char* e)
-{
-}
-
-void __cdecl ch_QueueWalkToDummyRotate(char* a, char* b)
-{
-}
-
-void __cdecl ch_SetBodyAttachment(char* e, int slot, int v)
-{
-}
-
-void __cdecl cm_EnqueueStagedPacket(void* a)
 {
 }
 
@@ -4298,14 +4132,6 @@ void __cdecl cut_DestroyAllActiveCharacters(void)
 {
 }
 
-void __cdecl cut_FadeToBlack(void)
-{
-}
-
-void __cdecl cut_InitShufflePool(int count)
-{
-}
-
 void __cdecl cut_NoopTobyCutsceneStep(void)
 {
 }
@@ -4314,21 +4140,8 @@ void __cdecl cut_PauseWorldAndCharacters(void)
 {
 }
 
-void __cdecl cut_RefreshCombatContextCharacters(void)
-{
-}
-
 void __cdecl cut_RunProzess(char* event)
 {
-}
-
-void __cdecl cut_SetRandSeed(int a)
-{
-}
-
-int __cdecl cut_ShowSessionDialog(char c, char* a, int* args, int* out)
-{
-	return 0;
 }
 
 void __cdecl cut_SpawnBombThrow(char* pos, int a, int b)
@@ -4336,10 +4149,6 @@ void __cdecl cut_SpawnBombThrow(char* pos, int a, int b)
 }
 
 void __cdecl cut_StartSceneCutscene(char* a)
-{
-}
-
-void __cdecl cut_UpdateCombatEffects(void)
 {
 }
 
@@ -4351,18 +4160,9 @@ void __cdecl d2_AddSlotDirtyRect(int x, int y, int w, int h)
 {
 }
 
-int __cdecl d2_AllocAnimationSlot(int a, int b, int c, int d)
-{
-	return 0;
-}
-
 int __cdecl d2_AttachWindowInputIcon(int a, int b, int c, int d, unsigned char e, int f)
 {
 	return 0;
-}
-
-void __cdecl d2_BlitRleSprite(int x, int y, int dst_bits, int sprite)
-{
 }
 
 int __cdecl d2_ChooseProfession(int a1)
@@ -4373,10 +4173,6 @@ int __cdecl d2_ChooseProfession(int a1)
 unsigned int __cdecl d2_ChooseRoutingGood(char* a, int b, unsigned int c)
 {
 	return 0;
-}
-
-void __cdecl d2_ClearAnimationSlot(int index)
-{
 }
 
 int __cdecl d2_ClearBackdropResource(void)
@@ -4408,14 +4204,6 @@ void __cdecl d2_CloseActionPopup(void* a)
 {
 }
 
-void __cdecl d2_CloseAllEntityStatusPopups(void)
-{
-}
-
-void __cdecl d2_CloseDependencyDiagram(void)
-{
-}
-
 int __cdecl d2_CreateActionPopupSlot(char* a, int b, int c, char* d, int e)
 {
 	return 0;
@@ -4433,11 +4221,6 @@ int __cdecl d2_CreateItemRowControls(int row, int id, int* out, int layer)
 
 void __cdecl d2_CreateRightAlignedText(char* a, int b, int c, int d, int e)
 {
-}
-
-int __cdecl d2_CreateWindow(int x, int y, int w, int h, int flags)
-{
-	return 0;
 }
 
 void __cdecl d2_DrawNetLobbyPlayerInfo(void)
@@ -4471,11 +4254,6 @@ void __cdecl d2_InitNetLobbyButtons(void)
 {
 }
 
-int __cdecl d2_IsPrivilegeMessageEnabled(int a)
-{
-	return 0;
-}
-
 int __cdecl d2_LayoutProduktionSlotGrid(int a, int b, int c, int d)
 {
 	return 0;
@@ -4486,15 +4264,6 @@ void __cdecl d2_LoadBmpToSurface(const char* name, void* t)
 }
 
 void __cdecl d2_NoopTargetPickerCallback(void)
-{
-}
-
-void* __cdecl d2_OpenJournalBook(char* a, char* b, int c, char* d, char* e)
-{
-	return (void*) 0;
-}
-
-void __cdecl d2_OpenLagerTradeMode2(void* p)
 {
 }
 
@@ -4537,20 +4306,7 @@ void __cdecl d2_ReleaseOverlaySprite(unsigned char* a)
 {
 }
 
-int __cdecl d2_RenderAndPresentFrame(void)
-{
-	return 0;
-}
-
-void __cdecl d2_ResetUiInputAndBounds(void)
-{
-}
-
 void __cdecl d2_RestoreHudPanels(void)
-{
-}
-
-void __cdecl d2_RunAmtCandidatesMenu(void)
 {
 }
 
@@ -4658,10 +4414,6 @@ unsigned int __cdecl d2_RunProfessionSelectDialog(unsigned short* actor)
 	return 0;
 }
 
-void __cdecl d2_RunRohstoffsuchenDialog(unsigned char* gebaeude)
-{
-}
-
 void __cdecl d2_RunRoomUpgradeDialog(unsigned char* productionBuilding)
 {
 }
@@ -4682,10 +4434,6 @@ void __cdecl d2_RunSoeldnerbuchDialog(int a, char* b)
 {
 }
 
-void __cdecl d2_RunSpecialMissionDialog(int flags)
-{
-}
-
 int __cdecl d2_RunSpionageDialog(char* rec)
 {
 	return 0;
@@ -4700,15 +4448,7 @@ void __cdecl d2_RunTalenteDialog(char* a, int b, int c)
 {
 }
 
-void __cdecl d2_RunTradeInventoryPanel(void* a, int b)
-{
-}
-
 void __cdecl d2_RunTradeRouteEditor(char* a)
-{
-}
-
-void __cdecl d2_SetActiveTextColor(unsigned char r, unsigned char g, unsigned char b)
 {
 }
 
@@ -4722,14 +4462,6 @@ void __cdecl d2_SetBackgroundTexture(const char* name, int win)
 }
 
 void __cdecl d2_SetLabelText(int a, char* b)
-{
-}
-
-void __cdecl d2_SetValueGaugeLabel(int id, int value)
-{
-}
-
-void __cdecl d2_SetValueGaugeStepLabels(int slot, int n, ...)
 {
 }
 
@@ -4763,17 +4495,9 @@ int __cdecl d2_ShowMissionBriefingDialog(int a1, int flags)
 	return 0;
 }
 
-void __cdecl d2_ShowMissionSpecDialog(int a1, int flags)
-{
-}
-
 int __cdecl d2_ShowModalMessageBox(char* a, int b)
 {
 	return 0;
-}
-
-void __cdecl d2_ShowPersonalbuch(char* a, char* b)
-{
 }
 
 void __cdecl d2_ShowTaschendiebstahlDialog(char* obj)
@@ -4790,11 +4514,6 @@ void __cdecl d2_ShowWealthOverviewDialog(void)
 
 void __cdecl d2_ShowWrappedText(int a, int b, int c, int d, int e)
 {
-}
-
-int __cdecl d2_StartLocalSessionSetup(void)
-{
-	return 0;
 }
 
 unsigned char* __cdecl d2_StartScreenFade(int a, int b, int c, int d, char* e, int f, int g)
@@ -4819,10 +4538,6 @@ void __cdecl d2_UnlockSurface(void* a)
 {
 }
 
-void __cdecl d2_UpdateFloatingStatTexts(void)
-{
-}
-
 void __cdecl d2_UpdateHudVisibility(int a)
 {
 }
@@ -4839,11 +4554,6 @@ void __cdecl d2_UpdateVoteTallyIcons(int a1, int reset, int row)
 {
 }
 
-int __cdecl d3_AcquireModel(char* a, char* b)
-{
-	return 0;
-}
-
 void* __cdecl d3_AllocMaterialClipBuffer(void* a, char* b)
 {
 	return (void*) 0;
@@ -4858,10 +4568,6 @@ char __cdecl d3_ApplyLightingVectorsToObject(char* e)
 	return 0;
 }
 
-void __cdecl d3_ApplyObjectAnimation(int object, char* name, int flags)
-{
-}
-
 void __cdecl d3_AttachModelPart(char* o, void* part, char* name)
 {
 }
@@ -4870,43 +4576,7 @@ void __cdecl d3_AttachObjectBone(char* a, char* b)
 {
 }
 
-char __cdecl d3_BindAnimTrackNodes(char* obj)
-{
-	return 0;
-}
-
-void __cdecl d3_BlendSceneLightingPreset(int a, float b, float c, int d)
-{
-}
-
-int __cdecl d3_CalcMeshBinarySize(char* mesh, char* obj)
-{
-	return 0;
-}
-
 void __cdecl d3_CalculateAnimNormals(char* anim, char* mesh)
-{
-}
-
-char __cdecl d3_ClassifyBuildingSceneObject(char* o)
-{
-	return 0;
-}
-
-void __cdecl d3_ClearAuxSlotState(char* a)
-{
-}
-
-int __cdecl d3_ClearSceneState(void)
-{
-	return 0;
-}
-
-void __cdecl d3_ClearSelectionBox(void)
-{
-}
-
-void __cdecl d3_CloseBookPagerDialog(void* a)
 {
 }
 
@@ -4915,40 +4585,11 @@ char __cdecl d3_CollectActiveMeshObjects(void* p, int* n)
 	return 0;
 }
 
-char __cdecl d3_CollectEnemyWareNode(char* node, char* entity)
-{
-	return 0;
-}
-
-int __cdecl d3_CollectEntityStageMeshNode(void)
-{
-	return 0;
-}
-
-char __cdecl d3_CollectFackelObjects(char* a, void* b)
-{
-	return 0;
-}
-
 void __cdecl d3_ComposeObserverMatrix(void* a, void* b, int c, float* d)
 {
 }
 
-char* __cdecl d3_ComputeNodeBoundsBox(char* e, int h, char* p)
-{
-	return (void*) 0;
-}
-
 char __cdecl d3_ComputeObjectBoundingSphere(int a, int b, void* c, void* d)
-{
-	return 0;
-}
-
-void __cdecl d3_CreateEntityFlagPennant(void* a)
-{
-}
-
-int __cdecl d3_CreateMorphAnimation(char* a, char* b, int c, int d, int e, int f, char* g, int h)
 {
 	return 0;
 }
@@ -4958,55 +4599,16 @@ int __cdecl d3_CreateObjectParticleEffect(void)
 	return 0;
 }
 
-void __cdecl d3_CreateParticleEmitter(int a, float* b, int c, int d, int tag, float e, void* buf)
-{
-}
-
-void* __cdecl d3_CreateParticleSystem(int a, const char* b, int c, float d, int e, void* f)
-{
-	return (void*) 0;
-}
-
-void __cdecl d3_CreateSceneRain(int count)
-{
-}
-
-int __cdecl d3_CreateSkyLayer(int a, int b, int c, int d, float e, int f, float g, float h)
-{
-	return 0;
-}
-
 int* __cdecl d3_CreateSnowEffect(int a)
 {
 	return (void*) 0;
-}
-
-void __cdecl d3_DeinitUniverse(int a)
-{
-}
-
-void __cdecl d3_DestroySceneRain(void)
-{
 }
 
 void __cdecl d3_DestroySnowEffect(int p)
 {
 }
 
-void __cdecl d3_DestroySunRayObject(char* p)
-{
-}
-
-void __cdecl d3_DetachEntitySceneSubtree(int sceneSlotId)
-{
-}
-
 char* __cdecl d3_DuplicateObject(char* a)
-{
-	return (void*) 0;
-}
-
-char* __cdecl d3_FindCachedModel(const char* name)
 {
 	return (void*) 0;
 }
@@ -5016,26 +4618,7 @@ int __cdecl d3_FindTextureVariant(int a, char b)
 	return 0;
 }
 
-int __cdecl d3_FreeMeshObject(int a)
-{
-	return 0;
-}
-
-void __cdecl d3_FreeSkyDome(int a)
-{
-}
-
-int __cdecl d3_GetContextIndex(void)
-{
-	return 0;
-}
-
 void* __cdecl d3_GetDefaultParticleColor(void)
-{
-	return (void*) 0;
-}
-
-void* __cdecl d3_GetSceneEntry(int a)
 {
 	return (void*) 0;
 }
@@ -5043,10 +4626,6 @@ void* __cdecl d3_GetSceneEntry(int a)
 void* __cdecl d3_GetSceneState(void)
 {
 	return (void*) 0;
-}
-
-void __cdecl d3_InitGateNodeFlags(void)
-{
 }
 
 void __cdecl d3_InitSceneCameras(void)
@@ -5057,32 +4636,9 @@ void __cdecl d3_InitSceneContext(char* a)
 {
 }
 
-void __cdecl d3_InitUniverse(int a)
-{
-}
-
 char* __cdecl d3_LoadAGF(char* buf, char* name, int a, int b, int c)
 {
 	return (void*) 0;
-}
-
-char* __cdecl d3_LoadCachedModel(char* path, char* name)
-{
-	return (void*) 0;
-}
-
-char __cdecl d3_LoadCityScene(char* a)
-{
-	return 0;
-}
-
-void __cdecl d3_LoadFlInfoChunks(void* a, void* b)
-{
-}
-
-char __cdecl d3_LoadScene(const char* filename, void* stream, int progress)
-{
-	return 0;
 }
 
 int __cdecl d3_ObjectNoopStub(int a)
@@ -5095,28 +4651,6 @@ unsigned char __cdecl d3_PickObjectSurfaceUV(float x, float y, int obj, int inde
 	return 0;
 }
 
-void __cdecl d3_PrecacheAllSceneTextures(int a)
-{
-}
-
-int __cdecl d3_QuantizeImagePixels(void* dst, void* src, int w, int h, int pitch)
-{
-	return 0;
-}
-
-void __cdecl d3_RegisterSceneObjectTl(char* object)
-{
-}
-
-void __cdecl d3_ReleaseTexture(void* a)
-{
-}
-
-int __cdecl d3_ReloadFloorTextureSlot(char* floor, int name, int idx)
-{
-	return 0;
-}
-
 void __cdecl d3_ReloadSceneResources(int a, int b, int c)
 {
 }
@@ -5124,10 +4658,6 @@ void __cdecl d3_ReloadSceneResources(int a, int b, int c)
 char __cdecl d3_RemoveObjectFromCellTree(char* a, char* b)
 {
 	return 0;
-}
-
-void __cdecl d3_RemoveSkyLayer(int a, int b)
-{
 }
 
 void __cdecl d3_RenderRainLines(void* a)
@@ -5146,10 +4676,6 @@ void __cdecl d3_RenderSortedTrianglesSW(void)
 {
 }
 
-void __cdecl d3_ReplaceObjectModel(char* object, int model_name)
-{
-}
-
 void __cdecl d3_ResetSkyDomeNormals(int a, int b)
 {
 }
@@ -5162,39 +4688,9 @@ void __cdecl d3_SetInteriorLightingDefaults(void)
 {
 }
 
-void __cdecl d3_SetObjectColorRgb(char* p, unsigned char r, unsigned char g, unsigned char b)
-{
-}
-
-void __cdecl d3_SetSkyLayerTexture(void* a1, int assetName)
-{
-}
-
-void __cdecl d3_SetSkyLayerTransition(int h, int s, int a, float b)
-{
-}
-
-void __cdecl d3_SetViewport(float a, float b, float c, float d, int e, int f, int g, int h, int i)
-{
-}
-
 char __cdecl d3_SpawnCombatFlagObjects(char* dummy)
 {
 	return 0;
-}
-
-unsigned char __cdecl d3_TestBoxAgainstFrustum(void* a, char* b, char* c)
-{
-	return 0;
-}
-
-char __cdecl d3_ToggleObjectHighlightCallback(char* a, char on)
-{
-	return 0;
-}
-
-void __cdecl d3_TraverseSceneObjects(int a, int b, int c, int d)
-{
 }
 
 char __cdecl d3_UpdateBloodSprayParticles(char* emitter, int timeNow)
@@ -5206,51 +4702,11 @@ void __cdecl d3_UpdateBuildingSlotVisibility(void)
 {
 }
 
-void __cdecl d3_UpdateFloorLighting(int a)
-{
-}
-
-int __cdecl d3_UpdateObjectAnimPose(char* a)
-{
-	return 0;
-}
-
-int __cdecl d3sm_CreateMap(int a, int b, int c)
-{
-	return 0;
-}
-
-char __cdecl d3sm_RaycastScreenPoint(int a, int b, int c, int* d, int* e)
-{
-	return 0;
-}
-
-void __cdecl d3sm_Rebuild(int a, int b)
-{
-}
-
 void __cdecl d3snd_PlayShopFavorGreeting(void* arg)
 {
 }
 
-int __cdecl d3snd_PlaySoundEffectIfAllowed(int a, int b, char* c, int d)
-{
-	return 0;
-}
-
 void __cdecl d3snd_PlayWorkerOrderVoice(void)
-{
-}
-
-void __cdecl d3snd_QueueSoundIfAllowed(int a, int b, char* s, int c, int d)
-{
-}
-
-void __cdecl d3snd_SetSourceVolume(int a, int b)
-{
-}
-
-void __cdecl d3snd_StopSceneObjectSfxVoice(void)
 {
 }
 
@@ -5277,71 +4733,11 @@ int __cdecl ecmd_PrintFloat(void)
 	return 0;
 }
 
-char* __cdecl ecmd_RunScriptInt(int* script_name, int* argument)
-{
-	return (void*) 0;
-}
-
-void __cdecl evt_EnterFunction(int context, int script_function)
-{
-}
-
-int __cdecl evt_EvaluateExpression(char* pEnd)
-{
-	return 0;
-}
-
 void __cdecl evt_GetLoadAndRunGfxScriptFunc(void)
 {
 }
 
-int __cdecl evt_LoadScript(char* path)
-{
-	return 0;
-}
-
 int __cdecl evt_PrintStub(void)
-{
-	return 0;
-}
-
-void __cdecl evt_RunScriptLine(char* a, int b)
-{
-}
-
-void __cdecl gfx_UnpackPixelRgb(unsigned int a, char* b, char* c, char* d)
-{
-}
-
-void __cdecl gm_AdvanceHistoricalEntry(void)
-{
-}
-
-void __cdecl gm_AdvanceRulerHistoricalEntry(void)
-{
-}
-
-unsigned short __cdecl gm_AllocClientSpieler(int a, int b, int c, int d, int e, int f, int g, int h)
-{
-	return 0;
-}
-
-float __cdecl gm_CalcActionCompletionTime(int a, int* b)
-{
-	return 0.0f;
-}
-
-float __cdecl gm_CalcEntityFlatDistance(int a, unsigned int b)
-{
-	return 0.0f;
-}
-
-float __cdecl gm_CalcMarketSlotPrice(int season, int slot)
-{
-	return 0.0f;
-}
-
-int __cdecl gm_CalcWerbungSteps(int sourceId, int targetId)
 {
 	return 0;
 }
@@ -5352,47 +4748,6 @@ int __cdecl gm_CollectEntityCrimesByGroup(int* ids, int* b, int* c, short kind)
 }
 
 void __cdecl gm_EntityMessageNoop(void)
-{
-}
-
-void __cdecl gm_ExecZunftAufruhr(int a, int* b)
-{
-}
-
-void* __cdecl gm_FindAvailableResidence(int a, int b)
-{
-	return (void*) 0;
-}
-
-int __cdecl gm_FindBuildingPrimarySlot(unsigned char* a)
-{
-	return 0;
-}
-
-void __cdecl gm_FormatEntityTitleAndName(int id, int a, int b, char* out)
-{
-}
-
-void __cdecl gm_FreeAmbientAnimalSlots(void)
-{
-}
-
-int __cdecl gm_GetEntitySlotIndex(char* a, void* e)
-{
-	return 0;
-}
-
-short __cdecl gm_GetGedichtCount(void)
-{
-	return 0;
-}
-
-int __cdecl gm_GetJobTrainingAttributes(int skill, int* first, int* second)
-{
-	return 0;
-}
-
-void __cdecl gm_LiquidateEntityAssets(void* a, void* b, int c)
 {
 }
 
@@ -5423,16 +4778,6 @@ int __cdecl gm_RunRoundPostActionsNoop(void)
 	return 0;
 }
 
-int __cdecl gm_SaveSceneSnapshot(int a)
-{
-	return 0;
-}
-
-int __cdecl gm_SelectEntityHeadSet(int a)
-{
-	return 0;
-}
-
 void __cdecl gm_SessionInitNoop(void)
 {
 }
@@ -5442,57 +4787,12 @@ int __cdecl gm_SumContainerCredits(int containerId)
 	return 0;
 }
 
-int __cdecl gm_SumQueryEntryValues(int a0, unsigned char a1)
-{
-	return 0;
-}
-
-void __cdecl gm_UpdateAllTownSeasonPrices(void)
-{
-}
-
-void __cdecl gm_UpdateCityEconomyStats(void* a)
-{
-}
-
-void __cdecl gm_UpdateMarketStockSlots(int player)
-{
-}
-
-int __cdecl gv_FindEntityGraveSlot(int entity, unsigned char** out_building, void** out_slot)
-{
-	return 0;
-}
-
-int __cdecl gv_FindEntityGraveyardSlot(int h, char** obj, int** val)
-{
-	return 0;
-}
-
-void __cdecl gv_IsGraveSlotFree(void)
-{
-}
-
-int __cdecl gv_MatchEntityGraveyardSlot(char* a1, char* a2)
-{
-	return 0;
-}
-
-void __cdecl gv_SpawnIfPending(int a)
-{
-}
-
 void __cdecl he_AllocBuildingDamageEvent(char* u)
 {
 }
 
 void __cdecl he_AllocDummyEvent(void)
 {
-}
-
-char __cdecl he_CollectTransporterDummies(char* a, void* b)
-{
-	return 0;
 }
 
 void __cdecl he_EventCreateHandler34Noop(void)
@@ -5666,10 +4966,6 @@ void __cdecl he_StartHireWorkerJob(char* object)
 {
 }
 
-void __cdecl he_StartLagerErweitern(void)
-{
-}
-
 void __cdecl he_StartLoesegeld(char* e)
 {
 }
@@ -5679,10 +4975,6 @@ void __cdecl he_StartMeisterpruefungNotice(void)
 }
 
 void __cdecl he_StartMeisterpruefungPrompt(char* object)
-{
-}
-
-void __cdecl he_StartNecromancerFog(char* p)
 {
 }
 
@@ -5714,11 +5006,6 @@ void __cdecl he_StartWorkerStealAction(void)
 {
 }
 
-float __cdecl hp_GetProdSellPriceFactor(char* a)
-{
-	return 0.0f;
-}
-
 void __cdecl hst_SetHistoryScrollModeFlag(unsigned char v)
 {
 }
@@ -5731,11 +5018,6 @@ void __cdecl init_LoadGebaeudeScene(int prototypeIndex)
 {
 }
 
-char* __cdecl io_SelectDelimitedString(char* a, int b, int c)
-{
-	return (void*) 0;
-}
-
 void* __cdecl lb_GetPlayerList(void)
 {
 	return (void*) 0;
@@ -5746,15 +5028,7 @@ int __cdecl lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 	return 0;
 }
 
-void __cdecl lc_UpdateBuildingVegetation(char* e)
-{
-}
-
 void __cdecl ls_CaptureSavePreview(void)
-{
-}
-
-void __cdecl ls_RebindSavedSceneRefs(void)
 {
 }
 
@@ -5772,11 +5046,6 @@ int __cdecl main_CreateGameWindowAndDevice(int topmost)
 	return 0;
 }
 
-int __cdecl main_GetLanguage(void)
-{
-	return 0;
-}
-
 void __cdecl main_NoopCrashCallback(void)
 {
 }
@@ -5786,84 +5055,7 @@ int __cdecl main_PlayOutroMovie(void)
 	return 0;
 }
 
-void __cdecl main_PumpWindowMessages(void)
-{
-}
-
-int __cdecl msx_EndSample(int sampleHandle)
-{
-	return 0;
-}
-
-int __cdecl msx_FindSampleHandleIndex(int key)
-{
-	return 0;
-}
-
-int __cdecl msx_FindStreamIndex(int key)
-{
-	return 0;
-}
-
-int __cdecl msx_GetStreamLengthMs(int streamHandle, int outLengthMs)
-{
-	return 0;
-}
-
 int __cdecl msx_GetTimerHighestDelay(void)
-{
-	return 0;
-}
-
-void __cdecl msx_InitSample(int sample_handle)
-{
-}
-
-void __cdecl msx_PauseStream(int handle, int mode)
-{
-}
-
-int __cdecl msx_ResumeSample(int a)
-{
-	return 0;
-}
-
-void __cdecl msx_SetAmbientVolume(int a)
-{
-}
-
-void __cdecl msx_SetFadeDuration(int v)
-{
-}
-
-void __cdecl msx_SetSampleLoopCount(int sampleHandle, int loopCount)
-{
-}
-
-void __cdecl msx_SetSamplePan(int sampleHandle, int pan)
-{
-}
-
-void __cdecl msx_SetSampleVolume(int sampleHandle, int volume)
-{
-}
-
-int __cdecl msx_SetStreamLoopCount(int streamHandle, int loopCount)
-{
-	return 0;
-}
-
-int __cdecl msx_SetStreamMsPosition(int streamHandle, int msPos)
-{
-	return 0;
-}
-
-int __cdecl msx_SetStreamVolume(int streamHandle, int volume)
-{
-	return 0;
-}
-
-int __cdecl msx_StartStream(int a1)
 {
 	return 0;
 }
@@ -5872,29 +5064,7 @@ void __cdecl nt_ConnectTcp(int a, int b)
 {
 }
 
-void __cdecl nt_LogWinsockError(int err_code)
-{
-}
-
-int __cdecl nt_Recv(void)
-{
-	return 0;
-}
-
 void __cdecl ob_HandleBepflanzung(char* gebaeude)
-{
-}
-
-int __cdecl sb_LoadLocalizedSampleBankIfAllowed(char* a, int b)
-{
-	return 0;
-}
-
-void __cdecl sb_LoadSampleBank(int a, int b)
-{
-}
-
-void __cdecl sb_StartVoice(void* voice_state, int fadeIn, int loopLimit)
 {
 }
 

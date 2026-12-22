@@ -79,7 +79,7 @@ stateDiagram-v2
 | `init` | d3_InitSceneObject(obj) | A scene object is set up after loading. |
 | `set-transient` | SetTransient(obj, tag) | Script command registered by evt_RegisterSceneCommands. |
 | `set-blocked` | SetBlocked(obj, tag) | Script command registered by evt_RegisterSceneCommands. |
-| `mark-building` | d3_MarkGebaeudeGateFlagsCb(obj) | Scene walk callback over objects whose name starts with gb_ (building parts). |
+| `mark-building` | d3_ClassifyBuildingSceneObject(obj) | Scene walk callback over objects whose name starts with gb_ (building parts). |
 | `project` | d3_ProjectObjectToSupermap(obj, smap) | The supermap (height and walk map) is rebuilt from the scene objects. |
 
 ## Variables
@@ -100,7 +100,7 @@ stateDiagram-v2
 | `ecmd_SetTransient` | C source | RELOC | GOLD `0x0040ef40` | [`ecmd_SetTransient.c`](../../../../src/Develop/DieGildeAddOn/game/ecmd_SetTransient.c) |
 | `ecmd_SetBlocked` | C source | RELOC | GOLD `0x0040eef0` | [`ecmd_SetBlocked.c`](../../../../src/Develop/DieGildeAddOn/game/ecmd_SetBlocked.c) |
 | `d3_InitSceneObject` | C source | RELOC | GOLD `0x0043ce60` | [`d3_InitSceneObject.c`](../../../../src/Develop/Units/d3/d3_InitSceneObject.c) |
-| `d3_MarkGebaeudeGateFlagsCb` | C source | RELOC | GOLD `0x00511730` | [`d3_MarkGebaeudeGateFlagsCb.c`](../../../../src/Develop/Units/d3/d3_MarkGebaeudeGateFlagsCb.c) |
+| `d3_ClassifyBuildingSceneObject` | C source | RELOC | GOLD `0x00511730` | [`d3_MarkGebaeudeGateFlagsCb.c`](../../../../src/Develop/Units/d3/d3_MarkGebaeudeGateFlagsCb.c) |
 | `d3_ExpandObjectBounds` | C source | EXACT | GOLD `0x0045e170` | [`d3_GetTerrainSurfaceType.c`](../../../../src/Develop/Units/d3/d3_GetTerrainSurfaceType.c) |
 | `d3_ProjectObjectToSupermap` | native disassembly | NEAR_MATCHING | GOLD `0x0045e200` | [`d3_GetTerrainSurfaceType.c`](../../../../src/Develop/Units/d3/d3_GetTerrainSurfaceType.c) |
 
@@ -108,6 +108,6 @@ stateDiagram-v2
 
 - GOLD only. The comment in d3_MarkGebaeudeGateFlagsCb.c says the GOLDTL twin (0x514e80) uses bits 0 and 1 of another layout; ecmd_SetBlocked and ecmd_SetTransient have only GOLD addresses.
 - Both script commands log a script error (string 0x5f2968 or 0x5f2988) and return 0 when the object handle is null.
-- Other C writers of the same byte: ch_SetAttachedObject, he_CreateAnimatedEntityMarker, sonnenstrahlen.c and d3_UpdateCannonProjectiles set layer 3 (|= 0xc); cm_ExReplaceCharacterModel, d2_RunKanoneUI and d2_RunChooseCityDialog set layer 1. Their target editions were not checked here.
+- Other C writers of the same byte: ch_SetBodyAttachment, he_CreateAnimatedEntityMarker, sonnenstrahlen.c and d3_UpdateCannonProjectiles set layer 3 (|= 0xc); cm_ExReplaceCharacterModel, d2_RunKanoneUI and d2_RunChooseCityDialog set layer 1. Their target editions were not checked here.
 - d3_ExpandObjectBounds (d3_GetTerrainSurfaceType.c:205) grows the scene bounds only from objects with layer 0 or the blocked bit.
 - d3_ProjectObjectToSupermap returns 1 at once for an object without a mesh (+0x1cc null, 0x0045e213), whatever its flags; d3_ExpandObjectBounds skips it as well.

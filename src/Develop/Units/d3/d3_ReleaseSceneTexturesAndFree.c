@@ -6,7 +6,7 @@ extern int d3_CurrentFloor;
 extern char* g_5f35ec;
 extern unsigned char g_fd7c4c[];
 
-extern void d3_ReleaseSceneResourceRef(int ref);
+extern void d3_ReleaseTexture(int ref);
 extern void m_FreeTracked(void* p);
 extern int strnicmp(void* a, void* b, int c);
 extern char d3_SetTextureColorKey(void* p, int ckey);
@@ -26,7 +26,7 @@ void d3_ReleaseSceneTexturesAndFree(int scene)
 	if (scene == 0) {
 		return;
 	}
-	d3_ReleaseSceneResourceRef(*(int*) (scene + 0x90));
+	d3_ReleaseTexture(*(int*) (scene + 0x90));
 	if (*(int*) (scene + 0x38) != 0) {
 		m_FreeTracked((void*) *(int*) (scene + 0x38));
 		*(int*) (scene + 0x38) = 0;

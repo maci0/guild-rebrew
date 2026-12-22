@@ -68,4 +68,4 @@ stateDiagram-v2
 ## Notes
 
 - The function name comes from the reconstruction. d3_ApplyGraphicsOptions.c:108-112 passes the d3_GfxDetails option, so with details on the r named lights flicker and with details off they shine steadily. d2_RunIntroCutsceneGate also calls it.
-- GOLD 0x0043e180 and GOLDDETL 0x00433aa0 are RELOC twins of d3_SetHighlightMode. GOLD passes d3_ToggleObjectLightNodes (0x0043e110, pushed at 0x0043e190) as the callback, which on switching off also frees the light nodes with d3_FreeObjectLightNodes (d3_ToggleObjectLightNodes.c:19).
+- GOLD 0x0043e180 and GOLDDETL 0x00433aa0 are RELOC twins of d3_SetHighlightMode. GOLD passes d3_ToggleObjectHighlightCallback (0x0043e110, pushed at 0x0043e190) as the callback, which on switching off also frees the light nodes with d3_FreeObjectLightNodes (d3_ToggleObjectLightNodes.c:19).

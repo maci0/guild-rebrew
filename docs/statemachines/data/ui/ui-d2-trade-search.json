@@ -8,7 +8,7 @@
   "summary": "GOLD only modal dialog (form HANDEL\\HANDEL_SUCHEN) that sends selected workers to search for one of two or three raw goods, action 0x8c. Each frame it recounts the running searches per good and rewrites the button labels.",
   "sources": [
     {
-      "function": "d2_OpenTradeSearch",
+      "function": "d2_RunRohstoffsuchenDialog",
       "file": "src/Develop/Units/d2.v1/d2_OpenTradeSearch.c",
       "module": "GOLD",
       "va": "0x00585030",
@@ -74,7 +74,7 @@
   "events": [
     {
       "id": "enter",
-      "label": "d2_OpenTradeSearch(building)",
+      "label": "d2_RunRohstoffsuchenDialog(building)",
       "doc": "Another part of the game calls this function, which starts the dialog or menu."
     },
     {
@@ -146,7 +146,7 @@
       "to": "open",
       "calls": [
         "d2_LoadForm",
-        "d2_OpenPlayerBar",
+        "d2_InitPlayerBar",
         "d2_ResetBuildingUiSlots",
         "d2_AddElementToWindow"
       ],
@@ -208,7 +208,7 @@
       "calls": [
         "sv_ClearObjectSelection",
         "d2_RestoreHudAfterDialog",
-        "d2_FreeWindowSlot",
+        "d2_DestroyForm",
         "d3_EndCameraAndUiMode"
       ],
       "doc": "The dialog is removed, the worker selection is cleared and the normal HUD and camera come back.",

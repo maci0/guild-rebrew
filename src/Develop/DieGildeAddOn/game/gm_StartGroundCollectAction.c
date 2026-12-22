@@ -10,7 +10,9 @@ extern blk24 ch_PickupAnimName;
 ENTITY_SLOT* gm_LookupEntityRecordIn32SlotTable(int);
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
 #include "Develop/DieGildeAddOn/game/event_callbacks.h"
+#if !defined(REBREW_GOLD)
 char* d3_FindSceneObject(int rootObj, int flags, int matchPtr, int* matchName);
+#endif
 #include "Develop/Units/d3/d3_gold_scene_lookup.h"
 char* ch_CreateQueuedAction(int, void*, int, int, int);
 

@@ -22,22 +22,22 @@ void d2_SetOverlayAnimation(int, int);
 void d2_SetForm(int, int);
 void d2_InitWindowBounds(int);
 int io_AppendText(char*, ...);
+#if !defined(REBREW_GOLD)
 void amt_HandleOfficeAction(char*, Req*);
+#endif
 int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 
 #if defined(REBREW_GOLD)
-void d2_CenterTopLevelWindows(int);
-void d2_FreeWindowSlot(int);
-void d2_UpdateWindowSpriteBounds(int);
-unsigned int amt_ExecuteOfficeAction(char*, unsigned int*);
-#define d2_CenterDialogWindows d2_CenterTopLevelWindows
-#define d2_DestroyForm d2_FreeWindowSlot
+void d2_CenterDialogWindows(int);
+void d2_DestroyForm(int);
+void d2_InitWindowBounds(int);
+unsigned int amt_HandleOfficeAction(char*, unsigned int*);
 #define DISMISS_FORM "LOCATIONS\\ZUNFTHAUS\\LEVEL3"
 #define DISMISS_ACCEPT 0
 #define DISMISS_ENTITIES ((ENTITY_SLOT*) g_slot_table)
-#define DISMISS_BOUNDS d2_UpdateWindowSpriteBounds
-#define DISMISS_EXECUTE(e, r) amt_ExecuteOfficeAction(e, (unsigned int*) (r))
+#define DISMISS_BOUNDS d2_InitWindowBounds
+#define DISMISS_EXECUTE(e, r) amt_HandleOfficeAction(e, (unsigned int*) (r))
 #else
 #define DISMISS_FORM s_6aaf90
 #define DISMISS_ACCEPT 2

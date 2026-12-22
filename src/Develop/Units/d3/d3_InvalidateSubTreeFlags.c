@@ -8,7 +8,9 @@ char d3_InvalidateNodeRenderCacheCallback(char* p, char clearBit);
 #define CAMERA_HELPER_CALLBACK (int) d3_InvalidateNodeRenderCacheCallback
 #endif
 
+#if !defined(REBREW_GOLD)
 void d3_VisitSceneObjects(int scene, int node, int flags, int callback, int context);
+#endif
 #include "Develop/Units/d3/d3_gold_scene_visit.h"
 extern int d3_ActiveScene;
 

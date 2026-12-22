@@ -8,7 +8,7 @@ extern unsigned short* gm_LookupEntityRecordById(int id);
 
 /* ADDRESS: GOLD 0x00505e60 */
 /* ADDRESS: GOLDDE 0x00505e60 */
-int amt_GetOfficeScore(unsigned short entity, int local_only)
+int amt_GetEffectiveRoleLevel(unsigned short entity, int local_only)
 {
 	int offset;
 	int score;
@@ -34,7 +34,7 @@ int amt_GetOfficeScore(unsigned short entity, int local_only)
 
 	other = gm_LookupEntityRecordById(*(int*) ((char*) g_770be0 + offset));
 	if (other) {
-		return score > amt_GetOfficeScore(*other, 1) ? score : amt_GetOfficeScore(*other, 1);
+		return score > amt_GetEffectiveRoleLevel(*other, 1) ? score : amt_GetEffectiveRoleLevel(*other, 1);
 	}
 	return score;
 }

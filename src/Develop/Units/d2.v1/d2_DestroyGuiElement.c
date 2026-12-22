@@ -38,17 +38,17 @@ extern Control* d2_GoldControlTable;
 extern Control** d2_ZOrderStack;
 extern int d2_MaxAllocatedElementId;
 extern UI_FIELD* tp_d2_GoldSelectedControl;
-void d2_FreeAnimationSlot(int);
+void d2_ClearAnimationSlot(int);
 void d2_DestroyElementWindow(int);
 void d2_DecrementRefcount(int);
-int d2_DestroySurface(char*);
+int d2_ReleaseSurface(char*);
 void d2_QueueDirtyRect(int, int, int, int, Window*);
 void d2_AddDirtyRect(int, int, int, int);
 void m_FreeTracked(void*);
 
 /* ADDRESS: GOLD 0x0046e700 */
 /* ADDRESS: GOLDDE 0x0046e710 */
-void d2_DestroyGuiElement(int slot)
+void d2_DestroyElement(int slot)
 {
 	Control* element;
 	Parent* parent;
@@ -70,7 +70,7 @@ void d2_DestroyGuiElement(int slot)
 		}
 		break;
 	case 4:
-		d2_FreeAnimationSlot(element->data);
+		d2_ClearAnimationSlot(element->data);
 		break;
 	case 0x40:
 		d2_DestroyElementWindow(element->data);
@@ -87,7 +87,7 @@ void d2_DestroyGuiElement(int slot)
 		memset(&d2_UiFields[field_index], 0, sizeof(UI_FIELD));
 		break;
 	case 0x45:
-		d2_DestroySurface(element->surface);
+		d2_ReleaseSurface(element->surface);
 		break;
 	case 9:
 		if (element->parent) {

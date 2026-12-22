@@ -25,7 +25,7 @@
     },
     {
       "file": "src/Develop/Units/d3/d3_ClearObjectDrawRecord.c",
-      "function": "d3_ClearObjectDrawRecord",
+      "function": "d3_ReleaseObjectResources",
       "module": "GOLD",
       "va": "0x0043cc90",
       "status": "RELOC",
@@ -218,8 +218,8 @@
     }
   ],
   "notes": [
-    "GOLD (0x0043c7a0) differs: slot stride 0x3e0, effects are freed with d3_DestroyEffect by owner at +0x2e0, the global slot at 0xfb9900 is cleared when it names the object, the +0x960 and +0x964 blocks of the +0x1ec extension are freed, and light nodes are freed (scene kind 6, or kind 5 whose name starts with 'r', plus a visit of mask 0x87) before the kind 8 visit.",
-    "d3_CleanupObjectDrawData releases every draw part and part 3: GOLD calls d3_ClearObjectDrawRecord, the other editions d3_ReleaseObjectResources (d3_object.c:215-225).",
-    "GOLD d3_ClearObjectDrawRecord resets transparency when alpha (+0x190) is below 0xff or bit 1 of +0x192 is set, frees the two tracked buffers, releases each material reference and the list, calls the model's release callback at +0x1e8 and releases up to three animations at +0x84 with stride 0x7c."
+    "GOLD (0x0043c7a0) differs: slot stride 0x3e0, effects are freed with d3_FreeMeshObject by owner at +0x2e0, the global slot at 0xfb9900 is cleared when it names the object, the +0x960 and +0x964 blocks of the +0x1ec extension are freed, and light nodes are freed (scene kind 6, or kind 5 whose name starts with 'r', plus a visit of mask 0x87) before the kind 8 visit.",
+    "d3_CleanupObjectDrawData releases every draw part and part 3: GOLD calls d3_ReleaseObjectResources, the other editions d3_ReleaseObjectResources (d3_object.c:215-225).",
+    "GOLD d3_ReleaseObjectResources resets transparency when alpha (+0x190) is below 0xff or bit 1 of +0x192 is set, frees the two tracked buffers, releases each material reference and the list, calls the model's release callback at +0x1e8 and releases up to three animations at +0x84 with stride 0x7c."
   ]
 }

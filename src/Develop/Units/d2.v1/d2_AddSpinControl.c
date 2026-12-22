@@ -33,7 +33,7 @@ int d2_AddElementToWindow(int x, int y, int kind, int owner);
 /* clang-format on */
 
 /* ADDRESS: GOLDDE 0x0052e860 */
-int d2_AddSpinControl(int x, int y, int owner, int other, int arg5, int* id2, int* id1, int* id3)
+int d2_CreateWindowScrollbar(int x, int y, int owner, int other, int arg5, int* id2, int* id1, int* id3)
 {
 	GOLD_GUI_WINDOW* s;
 

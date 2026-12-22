@@ -25,18 +25,18 @@ void d3_SelectSceneContext(int, int);
 void d3_DisposeObject(void*);
 void d3_FreeMeshObject(void*);
 void d3_ReleaseRenderDeviceContext(int);
+#if !defined(REBREW_GOLD)
 void d3_FreeSkyDome(int);
+#endif
 void m_FreeTracked(int);
 
 #if defined(REBREW_GOLD)
-void d3_ClearScene(void);
-void d3_DestroyEffect(void*);
+void d3_ClearSceneState(void);
+void d3_FreeMeshObject(void*);
 void d3_DestroyFloor(char*);
-void d3_DestroySky(char*);
-#define d3_ClearSceneState d3_ClearScene
-#define d3_FreeMeshObject d3_DestroyEffect
+void d3_FreeSkyDome(char*);
 #define d3_ReleaseRenderDeviceContext(value) d3_DestroyFloor((char*) (value))
-#define d3_FreeSkyDome(value) d3_DestroySky((char*) (value))
+#define d3_FreeSkyDome(value) d3_FreeSkyDome((char*) (value))
 #endif
 
 /* ADDRESS: GOLD 0x00447e60 */

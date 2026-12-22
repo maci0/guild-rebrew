@@ -18,7 +18,9 @@ extern char d3_CurrentSeason;
 int gm_GetSeason(char*);
 int gm_GetBuildingTypeCategory(int);
 unsigned short* gm_QueryEntities(int, int, ...);
+#if !defined(REBREW_GOLD)
 char* d3_FindSceneObject(char* rootObj, int flags, char* matchPtr, char* matchName);
+#endif
 #include "Develop/Units/d3/d3_gold_scene_lookup.h"
 char d3_SetSubtreeVisible(int, unsigned char);
 int gm_CheckEntityType(char*);

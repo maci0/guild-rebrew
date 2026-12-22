@@ -7,8 +7,8 @@ extern char str_he_TransportStadtStadt_character_action_not_atta[90];
 #define SELECTED_BUILDING_ADDRESS ((int) &sv_SelectedBuilding)
 #if defined(REBREW_GOLD)
 extern char* txt_TextEntries[]; /* game_data.h declares it for the other editions */
-int d2_RunTradeTransportPanel(void);
-#define TRADE_FRAME_HANDLER_ADDRESS ((int) d2_RunTradeTransportPanel)
+int d2_RunTradeInventoryPanel(void);
+#define TRADE_FRAME_HANDLER_ADDRESS ((int) d2_RunTradeInventoryPanel)
 #else
 int d2_RunTradeInventoryPanel(int, int);
 #define TRADE_FRAME_HANDLER_ADDRESS ((int) d2_RunTradeInventoryPanel)
@@ -21,7 +21,6 @@ extern void* gm_FindRecordById(int);
 extern int gm_IsWarehouse(unsigned char*);
 extern void* gm_QueryEntities(int, int, ...);
 extern char* d3sm_GetObjectSuperMap(char*);
-extern char d3sm_3D2SuperMap(char*, float*, int*, int*, float*);
 extern void d3_SelectSceneContext(int, int);
 extern void d3_TransformPoint(char*, char*, float*);
 extern void cm_SendCreateAction0x38(int, int);
@@ -102,7 +101,7 @@ void he_TransportStadtStadt(char* transportEvent)
 			he_ApplyTransportSpeedModifiers(transportEvent, transporter);
 			scene_object = d3sm_GetObjectSuperMap((char*) loc.scene_object);
 			transportEvent[0xd0] = 1;
-			d3sm_3D2SuperMap(scene_object, loc.destination, &path_cell_x, &path_cell_y, &loc.height);
+			d3sm_3D2SuperMap((float*) scene_object, loc.destination, &path_cell_x, &path_cell_y, &loc.height);
 			((HE_ACTION_RECORD*) transportEvent)->f_d8 = *(int*) &loc.destination[0];
 			((HE_ACTION_RECORD*) transportEvent)->f_dc.s32 = *(int*) &loc.destination[1];
 			((HE_ACTION_RECORD*) transportEvent)->f_e0 = *(int*) &loc.destination[2];

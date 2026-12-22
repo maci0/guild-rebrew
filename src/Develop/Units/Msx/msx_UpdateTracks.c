@@ -5,8 +5,6 @@ extern volatile int gm_GameTicks;
 #if defined(REBREW_GOLD)
 /* Gold uses independently bound stream wrappers and its native fade-duration global. */
 #include "msx_handle_ops.h"
-#define msx_PauseStream msx_PauseStreamChecked
-#define msx_SetStreamVolume msx_SetStreamVolumeChecked
 #endif
 
 /* ADDRESS: GOLDDETL 0x0041d170 */

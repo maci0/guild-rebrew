@@ -7,13 +7,14 @@ extern int crt_CtypeTablePtr;
 #include <stdio.h>
 #include <string.h>
 
+#if !defined(REBREW_GOLD)
 void d3_VisitSceneObjects(int scene, int node, int flags, int callback, void* context);
+#endif
 #ifdef REBREW_GOLD
 #include "d3_gold_scene_visit.h"
 #endif
 void d3_SetSubtreeVisible(int, int);
 void d3_SelectSceneContext(int, int);
-int d3_FindSceneObject(int rootObj, int flags, int matchPtr, char* matchName);
 #include "Develop/Units/d3/d3_gold_scene_lookup.h"
 void d3_RemoveSubTreeFromCellTree(int, int);
 int gm_SearchTable67(int);

@@ -2,9 +2,6 @@
 #include "Develop/Units/d3/client_scene_loader.h"
 #include "client_script_runtime.h"
 /* clang-format on */
-#if defined(REBREW_GOLD)
-#define d3_LoadScene d3_LoadSceneStream
-#endif
 
 /* ADDRESS: GOLDTL 0x0040ed00 */
 /* ADDRESS: GOLDDETL 0x0040db00 */

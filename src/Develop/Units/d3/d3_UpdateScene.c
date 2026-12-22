@@ -14,11 +14,9 @@ extern char d3_AnimListSentinel[];
 #define SCENE_SHORT_RATE 0x633490
 #define SCENE_NODE_NEXT 0x1f0
 #define d3_SceneObjectSentinel d3_SceneRootSentinel
-#define d3_VisitSceneObjects d3_VisitSceneObjectsUntilStopped
-#define d3_UpdateSceneObjectAnimCallback d3_AdvanceSceneObjectAnimation
 #define d3_IncrementScenePass d3_ResetSceneState
 #define SCENE_CONTEXT_SIZE 0x3e0
-char d3_AdvanceSceneObjectAnimation(char* object, void* ctx);
+char d3_UpdateSceneObjectAnimCallback(char* object, void* ctx);
 #elif defined(REBREW_GOLDDETL)
 #define SCENE_CONTEXT_END ((int) d3_AnimListSentinel)
 #define SCENE_CONTEXT_START 0xfe8240

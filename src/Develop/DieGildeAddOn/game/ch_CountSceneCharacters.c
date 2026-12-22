@@ -4,7 +4,7 @@ extern char d3_Universes[];
 /* clang-format on */
 /* ADDRESS: GOLD 0x004026c0 */
 /* ADDRESS: GOLDDE 0x004026c0 */
-int ch_CountSceneCharacters(int id, int flag)
+int ch_CountCharacters(int id, int flag)
 {
 	int n;
 	int p;

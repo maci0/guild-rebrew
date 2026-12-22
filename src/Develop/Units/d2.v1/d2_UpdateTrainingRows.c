@@ -69,15 +69,15 @@ unsigned int d2_UpdateTrainingRows(unsigned int dialog, unsigned int form)
 		if (!found) {
 			d2_TrainingRows[i].entity = 0;
 			if (d2_TrainingRows[i].portrait_element != -1) {
-				d2_DestroyGuiElement(d2_TrainingRows[i].portrait_element);
+				d2_DestroyElement(d2_TrainingRows[i].portrait_element);
 				d2_TrainingRows[i].portrait_element = -1;
 			}
 			if (d2_TrainingRows[i].row_element != -1) {
-				d2_DestroyGuiElement(d2_TrainingRows[i].row_element);
+				d2_DestroyElement(d2_TrainingRows[i].row_element);
 				d2_TrainingRows[i].row_element = -1;
 			}
 			if (d2_TrainingRows[i].window != -1) {
-				d2_DestroyGuiElement(d2_TrainingRows[i].window);
+				d2_DestroyElement(d2_TrainingRows[i].window);
 				d2_TrainingRows[i].window = -1;
 			}
 			continue;
@@ -90,7 +90,7 @@ unsigned int d2_UpdateTrainingRows(unsigned int dialog, unsigned int form)
 																 0,
 																 d2_TrainingRows[i].item[j].objekt_id
 															 )) {
-				d2_DestroyGuiElement(d2_TrainingRows[i].item[j].button);
+				d2_DestroyElement(d2_TrainingRows[i].item[j].button);
 				d2_TrainingRows[i].item[j].button = -1;
 				d2_TrainingRows[i].item[j].objekt_id = 0;
 			}

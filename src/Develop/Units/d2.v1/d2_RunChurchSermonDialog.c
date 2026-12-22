@@ -91,8 +91,8 @@ int gm_RandomMod(unsigned short range);
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/gold_window.h"
 #define SERMON_FORM "Locations\\Kirche\\Predigt"
-#define SERMON_BOUNDS d2_UpdateWindowSpriteBounds
-#define SERMON_ENABLED d2_SetElementEnabledVisibility
+#define SERMON_BOUNDS d2_InitWindowBounds
+#define SERMON_ENABLED d2_SetElementEnabled
 #define SERMON_TIME gm_GameTime
 #define SERMON_CITY_ID (*(int*) (gm_CityEntity + 4))
 #define SERMON_CLEAR str_dollar_C

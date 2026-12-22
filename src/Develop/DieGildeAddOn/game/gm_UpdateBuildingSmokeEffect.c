@@ -14,7 +14,9 @@ extern int g_6b8010;
 
 int gm_GetSeason(int*);
 char d3_SelectSceneContext(int, int);
+#if !defined(REBREW_GOLD)
 char* d3_FindSceneObject(char* rootObj, int flags, int matchPtr, char* matchName);
+#endif
 #include "Develop/Units/d3/d3_gold_scene_lookup.h"
 void* evt_LoadGfxScript(char*);
 int evt_CallScriptFunction(void*, int, int, int, int);

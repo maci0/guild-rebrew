@@ -59,9 +59,9 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `gm_SelectEntityHeadSet` | native disassembly | NEAR_MATCHING | GOLDTL `0x004fda30` | [`gm_SelectEntityHeadSet.c`](../../../../src/Develop/DieGildeAddOn/game/gm_SelectEntityHeadSet.c) |
-| `gm_LookupPortraitSpec` | native disassembly | SIZE_MISMATCH | GOLD `0x004fb390` | [`gm_LookupPortraitSpec.c`](../../../../src/Develop/DieGildeAddOn/game/gm_LookupPortraitSpec.c) |
+| `gm_SelectEntityHeadSet` | native disassembly | SIZE_MISMATCH | GOLD `0x004fb390` | [`gm_LookupPortraitSpec.c`](../../../../src/Develop/DieGildeAddOn/game/gm_LookupPortraitSpec.c) |
 
 ## Notes
 
 - gm_SelectEntityHeadSet is NEAR_MATCHING; the cursor update was checked in GOLDTL native code at 0x004fdaa8..0x004fdac0 (load 0x773d60, add 1, signed modulo 8, store).
-- GOLD names the function gm_LookupPortraitSpec (NEAR_MATCHING) and keeps the cursor at 0x6f1bb0 and the entries at 0x91ac40; the cursor update was checked in GOLD native code at 0x004fb408..0x004fb420.
+- GOLD names the function gm_SelectEntityHeadSet (NEAR_MATCHING) and keeps the cursor at 0x6f1bb0 and the entries at 0x91ac40; the cursor update was checked in GOLD native code at 0x004fb408..0x004fb420.

@@ -37,7 +37,7 @@ typedef struct MAIN_GRAPHICS_CONFIG {
 } MAIN_GRAPHICS_CONFIG;
 
 char dd_EnumerateDisplayModes(int, int, HWND, int);
-void main_DrainWindowMessages(void);
+void main_PumpWindowMessages(void);
 void d3_CreateSceneCameras(void);
 void io_InitDirectInputMouse(HWND, int, int);
 void d3_SetTextureDir(int);
@@ -174,7 +174,7 @@ int main_InitGraphicsAndUi(int mode)
 		else {
 			SetWindowPos(main_GameWindow, HWND_TOP, abs(width - dx) / 2, abs(height - dy) / 2, dx, dy, 0);
 		}
-		main_DrainWindowMessages();
+		main_PumpWindowMessages();
 		config.width = main_ScreenWidth;
 		config.height = main_ScreenHeight;
 		config.viewport_width = main_ScreenWidth;
@@ -247,7 +247,7 @@ int main_InitGraphicsAndUi(int mode)
 		io_MouseRightBound = width;
 		io_MouseBottomBound = height;
 		d2_InitOverlayState();
-		main_DrainWindowMessages();
+		main_PumpWindowMessages();
 		return 1;
 	}
 fail:

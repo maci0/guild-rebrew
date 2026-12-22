@@ -44,7 +44,7 @@ void d2_DestroyForm(int);
 #define GUILD_FORM "locations\\diebesgilde\\diebesgilde_informationen"
 #define GUILD_CLEAR str_dollar_C
 #define GUILD_WINDOW d2_CurrentWindowId
-#define GUILD_CHILD d2_GetWindowChildByIndex
+#define GUILD_CHILD d2_GetFormWindow
 #define GUILD_CONTROL(i) (((D2_CONTROL_GOLD*) d2_Controls)[i])
 #define GUILD_OBJECT(i) (*(unsigned char**) GUILD_CONTROL(i).unknown_2e8)
 #define GUILD_SHOWN(i) GUILD_CONTROL(i).value_028

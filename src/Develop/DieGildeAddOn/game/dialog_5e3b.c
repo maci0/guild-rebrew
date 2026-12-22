@@ -29,6 +29,7 @@ int cm_RequestSysMessage(int, void*);
 void cm_StepCommandQueue(void);
 void ls_CaptureSavePreview(void);
 
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x005e3b70 */
 /* ADDRESS: GOLDDETL 0x005c50c0 */
 void d2_EnterMenuScreen(void)
@@ -53,6 +54,7 @@ void d2_EnterMenuScreen(void)
 	d2_UpdateHudVisibility(0);
 	d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, str_BLACK, 0x32, 0xa);
 }
+#endif
 
 /* ADDRESS: GOLD 0x005d7580 */
 /* ADDRESS: GOLDTL 0x005e40b0 */

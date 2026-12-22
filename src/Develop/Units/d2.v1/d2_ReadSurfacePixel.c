@@ -13,7 +13,7 @@ typedef struct Surf {
 } Surf;
 
 #if defined(REBREW_GOLD)
-void d3_UnpackSurfaceRgb(int color, unsigned char* red, unsigned char* green, unsigned char* blue);
+void gfx_UnpackPixelRgb(int color, unsigned char* red, unsigned char* green, unsigned char* blue);
 #endif
 /* ADDRESS: GOLD 0x004798e0 */
 /* ADDRESS: GOLDDE 0x004798f0 */
@@ -27,7 +27,7 @@ void d2_ReadSurfacePixel(int x, int y, Surf* s, unsigned char* dst)
 	case 15:
 	case 16:
 #if defined(REBREW_GOLD)
-		d3_UnpackSurfaceRgb(((unsigned short*) s->bits)[s->pitch * y + x], &c0, &c1, &c2);
+		gfx_UnpackPixelRgb(((unsigned short*) s->bits)[s->pitch * y + x], &c0, &c1, &c2);
 #else
 		c0 = y;
 		c1 = y;
@@ -64,7 +64,7 @@ typedef struct Surf {
 } Surf;
 
 #if defined(REBREW_GOLD)
-void d3_UnpackSurfaceRgb(int color, unsigned char* red, unsigned char* green, unsigned char* blue);
+void gfx_UnpackPixelRgb(int color, unsigned char* red, unsigned char* green, unsigned char* blue);
 #endif
 
 /* ADDRESS: GOLDTL 0x00476a50 */

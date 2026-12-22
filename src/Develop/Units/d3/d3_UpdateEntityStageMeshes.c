@@ -19,7 +19,9 @@ typedef struct {
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 int d3_CollectEntityStageMeshNode(void);
+#if !defined(REBREW_GOLD)
 void d3_VisitSceneObjects(int scene, int node, int flags, int (*cb)(void), Hits* out);
+#endif
 #include "Develop/Units/d3/d3_gold_scene_visit.h"
 void d3_SetSubtreeVisible(int id, int on);
 

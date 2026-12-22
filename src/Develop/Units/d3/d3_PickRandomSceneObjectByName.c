@@ -10,7 +10,9 @@ typedef struct {
 /* SIZE 0xa4 */
 
 int d3_CollectSceneObjectsByName(char*, pickctx*);
+#if !defined(REBREW_GOLD)
 void d3_VisitSceneObjects(int scene, int node, int flags, int (*callback)(char*, pickctx*), pickctx* context);
+#endif
 #include "Develop/Units/d3/d3_gold_scene_visit.h"
 unsigned short gm_RandomMod(int);
 

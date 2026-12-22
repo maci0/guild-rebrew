@@ -8,7 +8,9 @@ typedef struct CH_DUMMY_PICKS {
 } CH_DUMMY_PICKS;
 /* Inferred 32-pointer result view; native stack allocation is 0x84 bytes. */
 
+#if !defined(REBREW_GOLD)
 void d3_VisitSceneObjects(char* scene, int node, int flags, void* callback, CH_DUMMY_PICKS* context);
+#endif
 #include "Develop/Units/d3/d3_gold_scene_visit.h"
 int ch_CollectMatchingDummyNodes(char*, CH_DUMMY_PICKS*);
 

@@ -42,7 +42,9 @@ double fabs(double);
 int abs(int);
 #pragma intrinsic(fabs, abs)
 
+#if !defined(REBREW_GOLD)
 void d3_VisitSceneObjects(int scene, int node, int mask, char (*fn)(char*, int), int arg);
+#endif
 #ifdef REBREW_GOLD
 #include "d3_gold_scene_visit.h"
 #endif

@@ -15,7 +15,6 @@ void io_FormatTextBuffer(char*, int, ...);
 char* d2_OpenTargetPicker(int*, char*, int, int);
 char* gm_LookupEntityRecordById(int);
 int gm_HasActiveSpecialObject(char*, int);
-void gm_TryRecordCrime(int, int, int, int, int);
 void he_PostEntityMessage(int, int, char*, int, int, int);
 
 /* ADDRESS: GOLDDETL 0x005c07e0 */

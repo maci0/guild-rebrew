@@ -43,7 +43,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | No object |  | initial | Before the call: no scene node exists for the requested name. |  |
 | Requested kind? |  | choice | The fresh node is sorted into a node kind. Callers ask for a generic kind 5 and the first letter of the object name refines it. |  |
-| Kind as requested | `0..4` | normal | No extension block. Kind 3 is a camera (d3_SetActiveCamera is applied to nodes of kind 3) and GOLD d3_SpawnModelObject requests kind 4 for models. | [GOLD model object creation](d3-spawn-model-object.md) |
+| Kind as requested | `0..4` | normal | No extension block. Kind 3 is a camera (d3_SetActiveCamera is applied to nodes of kind 3) and GOLD d3_CreateSceneModelObject requests kind 4 for models. | [GOLD model object creation](d3-spawn-model-object.md) |
 | Kind 5 | `5` | normal | Default for requested kinds 5 and above. Also used for r objects while the editor is on. | [Node kind 5 and 6 switch](d3-object-highlight-mode.md) |
 | Kind 6 (name r...) | `6` | normal | The int at +0x194 of the extension block is cleared. | [Node kind 5 and 6 switch](d3-object-highlight-mode.md) |
 | Kind 7 (name p...) | `7` | normal | Node kind 7, chosen for names starting with p. The editor status line shows angles and intensity for it; what it draws is not established in this part. |  |
@@ -82,13 +82,13 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `d3_SpawnObject` | C source | RELOC | GOLDTL `0x00439750` | [`d3_SpawnObject.c`](../../../../src/Develop/Units/d3/d3_SpawnObject.c) |
-| `d3_SpawnModelObject` | C source | RELOC | GOLD `0x00446e10` | [`d3_SpawnModelObject.c`](../../../../src/Develop/Units/d3/d3_SpawnModelObject.c) |
+| `d3_CreateSceneModelObject` | C source | RELOC | GOLD `0x00446e10` | [`d3_SpawnModelObject.c`](../../../../src/Develop/Units/d3/d3_SpawnModelObject.c) |
 
 ## Sub-machines
 
 - [Animation weight blend start](d3-anim-weight-blend-start.md): d3_StartAnimWeightBlend stores a weight ramp (from, to, start tick, end tick) on an animation record and sets the current weight for the present tick: the start weight before the ramp, a linear mix inside it, the end weight after it.
 - [Attach point binding and child pose](d3-child-anim-pose.md): A child object can follow a named attach point of its parent model (for example d3_LeftHand, d3_RightHand, d3_Head). d3_StartChildAnimByName binds the name, and d3_UpdateObjectAnimPose places every bound child from the blended animation tracks or from the rest pose.
-- [GOLD model object creation](d3-spawn-model-object.md): GOLD d3_SpawnModelObject creates a kind 4 node, loads the model of the same name on demand, assigns the mesh, loads all LOD textures and places the object. A model without a first LOD mesh disposes the node again.
+- [GOLD model object creation](d3-spawn-model-object.md): GOLD d3_CreateSceneModelObject creates a kind 4 node, loads the model of the same name on demand, assigns the mesh, loads all LOD textures and places the object. A model without a first LOD mesh disposes the node again.
 - [Node kind 5 and 6 switch](d3-object-highlight-mode.md): d3_SetHighlightMode visits every scene node with mask 6 and switches r named nodes between kind 5 and kind 6, then relights the scene. The graphics options call it with 0 or 1.
 - [Object LOD page selection](d3-object-lod-select.md): d3_SelectObjectLod picks one LOD page of a model: a forced index from two flag bits, otherwise the camera distance scaled to the LOD count. When the pick differs from the page stored on the object it raises a changed flag, and the mesh update stores the new page.
 - [Object world and camera matrix cache](d3-object-view-matrix-cache.md): Two flag masks of +0x216 remember that an object's world matrix (0x20) and its camera relative matrix (0x40) are up to date. d3_UpdateObjectCameraTransform rebuilds only what is missing unless forced or asked for a different camera.

@@ -99,7 +99,9 @@ extern float flt_inv_127;
 
 extern void* memcpy(void*, const void*, unsigned int);
 
+#if !defined(REBREW_GOLD)
 extern void main_PumpWindowMessages();
+#endif
 extern void io_PopQueuedInputState();
 extern void io_ClearInputState();
 extern char* cut_FindCutsceneById(int);
@@ -199,7 +201,7 @@ extern int d2_ScreenSurface;
 extern int g_624584;
 extern short g_f8a674;
 extern short g_f8a676;
-extern int main_DrainWindowMessages(void);
+extern int main_PumpWindowMessages(void);
 extern void d2_UpdateHoverSlotDialogs(void);
 extern void d2_FlushDirtyRects(void);
 extern void d3_UpdateControllableBoxHighlights(void);
@@ -241,7 +243,7 @@ int main_RunFrameLoop(int handler_fn, unsigned int flags)
 
 	main_LoopFlags = flags;
 #if defined(REBREW_GOLD)
-	main_DrainWindowMessages();
+	main_PumpWindowMessages();
 #else
 	main_PumpWindowMessages();
 #endif

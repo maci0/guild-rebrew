@@ -211,7 +211,7 @@
   "size": 739,
   "verdict": "part-of",
   "machine": "d3-object-lighting-update",
-  "reason": "Lights one animated object with the same steps. d3_AdvanceSceneObjectAnimation calls it when the animation frame changes."
+  "reason": "Lights one animated object with the same steps. d3_UpdateSceneObjectAnimCallback calls it when the animation frame changes."
  },
  {
   "module": "GOLD",
@@ -265,7 +265,7 @@
   "twin": "GOLDTL 0x00453d80",
   "function": "d3_StepParticleEmitter",
   "file": "src/Develop/Units/d3/d3_StepParticleEmitter.c",
-  "reason": "Same 476 instructions and calls; only field offsets of the emitter record (8 bytes lower in GOLD) and addresses of globals differ. GOLD d3_CreateConfiguredParticleEmitter pushes it at 0x00457b86 in the slot where GOLDTL d3_CreateParticleEmitter pushes d3_StepParticleEmitter."
+  "reason": "Same 476 instructions and calls; only field offsets of the emitter record (8 bytes lower in GOLD) and addresses of globals differ. GOLD d3_CreateParticleEmitter pushes it at 0x00457b86 in the slot where GOLDTL d3_CreateParticleEmitter pushes d3_StepParticleEmitter."
  },
  {
   "module": "GOLD",
@@ -1220,7 +1220,7 @@
   "twin": "GOLDTL 0x0054c240",
   "function": "he_StartPamphlet",
   "file": "src/Develop/DieGildeAddOn/game/he_StartPamphlet.c",
-  "reason": "Same instructions; only the addresses of globals differ. GOLD names the crime call gm_SubmitCrimeReport, GOLDTL gm_TryRecordCrime (same size, 424 bytes)."
+  "reason": "Same instructions; only the addresses of globals differ. GOLD names the crime call gm_TryRecordCrime, GOLDTL gm_TryRecordCrime (same size, 424 bytes)."
  },
  {
   "module": "GOLD",
@@ -1840,7 +1840,7 @@
   "twin": "GOLDTL 0x005c02a0",
   "function": "d2_RunPaymentTargetDialog",
   "file": "src/Develop/Units/d2.v1/d2_RunPaymentTargetDialog.c",
-  "reason": "Same calls, constants and texts; only the addresses of globals differ. GOLD names the crime call gm_SubmitCrimeReport, GOLDTL gm_TryRecordCrime."
+  "reason": "Same calls, constants and texts; only the addresses of globals differ. GOLD names the crime call gm_TryRecordCrime, GOLDTL gm_TryRecordCrime."
  },
  {
   "module": "GOLD",

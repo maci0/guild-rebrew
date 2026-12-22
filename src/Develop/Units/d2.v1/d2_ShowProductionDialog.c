@@ -71,15 +71,15 @@ typedef struct Msg59b {
 } Msg59b;
 
 #if defined(REBREW_GOLD)
-void d2_OpenPlayerBar(int, int);
+void d2_InitPlayerBar(int, int);
 #define PRODUCTION_FORM_PATH "Handel\\Handel_PRODUKTION"
 #define D2_WIN_STRIDE 0x3c4
 #define D2_WIN_MARGIN(k, off) (*(int*) (((int) d2_Windows + 0x398) + (k) + (off)))
 #define D2_CTL_FONT(item) (((D2_CONTROL_GOLD*) d2_Controls)[(item)].font)
-#define D2_CENTER_DLG d2_CenterTopLevelWindows
-#define D2_INIT_PBAR d2_OpenPlayerBar
+#define D2_CENTER_DLG d2_CenterDialogWindows
+#define D2_INIT_PBAR d2_InitPlayerBar
 #define D2_DRAW_FRAME d2_DrawWindowFrame
-#define D2_DESTROY_FORM d2_FreeWindowSlot
+#define D2_DESTROY_FORM d2_DestroyForm
 #else
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x580500: addresses read from its body (D18) */
 #define PRODUCTION_FORM_PATH "Handel\\Handel_PRODUKTION"
@@ -499,14 +499,14 @@ typedef struct PanelRow59b {
 #define PANEL_PROTO(row) (((OBJECT_PROTOTYPE*) g_item_def_table)[PANEL_ROW(row).product_id])
 
 #if defined(REBREW_GOLD)
-void d2_OpenPlayerBar(int, int);
+void d2_InitPlayerBar(int, int);
 #define PRODUCTION_FORM_PATH "Handel\\Handel_PRODUKTION"
 #define D2_WIN_MARGIN(win, side) (((int (*)[241]) 0xf8f4b8)[(win)][(side)])
 #define D2_CTL_FONT(item) (((D2_CONTROL_GOLD*) d2_Controls)[(item)].font)
-#define D2_CENTER_DLG d2_CenterTopLevelWindows
-#define D2_INIT_PBAR d2_OpenPlayerBar
+#define D2_CENTER_DLG d2_CenterDialogWindows
+#define D2_INIT_PBAR d2_InitPlayerBar
 #define D2_DRAW_FRAME d2_DrawWindowFrame
-#define D2_DESTROY_FORM d2_FreeWindowSlot
+#define D2_DESTROY_FORM d2_DestroyForm
 #else
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x580500: addresses read from its body (D18) */
 #define PRODUCTION_FORM_PATH "Handel\\Handel_PRODUKTION"

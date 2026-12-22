@@ -5,10 +5,10 @@
   "parent": "d3-object-spawn",
   "subsystem": "engine3d",
   "kind": "lifecycle",
-  "summary": "GOLD d3_SpawnModelObject creates a kind 4 node, loads the model of the same name on demand, assigns the mesh, loads all LOD textures and places the object. A model without a first LOD mesh disposes the node again.",
+  "summary": "GOLD d3_CreateSceneModelObject creates a kind 4 node, loads the model of the same name on demand, assigns the mesh, loads all LOD textures and places the object. A model without a first LOD mesh disposes the node again.",
   "sources": [
     {
-      "function": "d3_SpawnModelObject",
+      "function": "d3_CreateSceneModelObject",
       "file": "src/Develop/Units/d3/d3_SpawnModelObject.c",
       "module": "GOLD",
       "va": "0x00446e10",
@@ -35,14 +35,14 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "d3_FindModelByName found the model."
+      "doc": "d3_FindCachedModel found the model."
     },
     {
       "name": "mesh_ok",
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "Model data and its first LOD mesh (+0x104) exist after d3_AssignObjectMesh."
+      "doc": "Model data and its first LOD mesh (+0x104) exist after d3_AttachCachedModelParts."
     },
     {
       "name": "ret",
@@ -55,7 +55,7 @@
   "events": [
     {
       "id": "spawn",
-      "label": "d3_SpawnModelObject(parent, pos, rot, name)",
+      "label": "d3_CreateSceneModelObject(parent, pos, rot, name)",
       "doc": "Game code asks for a visible model, for example a building part or prop, at a position and rotation."
     },
     {
@@ -79,7 +79,7 @@
     {
       "id": "meshed",
       "label": "Mesh assigned",
-      "doc": "Model loaded with d3_LoadModel when it was not cached, then d3_AssignObjectMesh."
+      "doc": "Model loaded with d3_LoadModel when it was not cached, then d3_AttachCachedModelParts."
     },
     {
       "id": "placed",
@@ -119,7 +119,7 @@
       "event": "step",
       "guard": "model_cached",
       "calls": [
-        "d3_AssignObjectMesh"
+        "d3_AttachCachedModelParts"
       ],
       "src": "d3_SpawnModelObject.c:34",
       "doc": "The model file is already in memory from an earlier object, so only the mesh is attached."
@@ -130,7 +130,7 @@
       "event": "step",
       "calls": [
         "d3_LoadModel",
-        "d3_AssignObjectMesh"
+        "d3_AttachCachedModelParts"
       ],
       "src": "d3_SpawnModelObject.c:32",
       "doc": "First object of this model: the model file is loaded from disk before the mesh is attached."

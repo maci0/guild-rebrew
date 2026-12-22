@@ -39,47 +39,47 @@ void d2_SetHudVisibility(int show)
 		d2_SetFormVisibility(d2_InfoPanelFormId, show);
 	}
 	if (d2_HudFamilyTreeButtonId != -1) {
-		d2_ApplyElementEnabled(d2_HudFamilyTreeButtonId, show);
+		d2_SetSlotVisibility(d2_HudFamilyTreeButtonId, show);
 	}
 	if (d2_HudRankingButtonId != -1) {
-		d2_ApplyElementEnabled(d2_HudRankingButtonId, show);
+		d2_SetSlotVisibility(d2_HudRankingButtonId, show);
 	}
 	if (d2_HudCityStatsButtonId != -1) {
-		d2_ApplyElementEnabled(d2_HudCityStatsButtonId, show);
+		d2_SetSlotVisibility(d2_HudCityStatsButtonId, show);
 	}
 	if (d2_HudInventoryButtonId != -1) {
-		d2_ApplyElementEnabled(d2_HudInventoryButtonId, show);
+		d2_SetSlotVisibility(d2_HudInventoryButtonId, show);
 	}
 	if (d2_HudPlayerStatsButtonId != -1) {
-		d2_ApplyElementEnabled(d2_HudPlayerStatsButtonId, show);
+		d2_SetSlotVisibility(d2_HudPlayerStatsButtonId, show);
 	}
 	if (d2_HudMsgFilterBtnId != -1) {
-		d2_ApplyElementEnabled(d2_HudMsgFilterBtnId, show);
+		d2_SetSlotVisibility(d2_HudMsgFilterBtnId, show);
 	}
 	if (d2_HudUnusedBtnId != -1) {
-		d2_ApplyElementEnabled(d2_HudUnusedBtnId, show);
+		d2_SetSlotVisibility(d2_HudUnusedBtnId, show);
 	}
 	if (d2_HudCityMapButtonId != -1) {
-		d2_ApplyElementEnabled(d2_HudCityMapButtonId, show);
+		d2_SetSlotVisibility(d2_HudCityMapButtonId, show);
 	}
 	if (d2_HudCompassButtonId != -1) {
-		d2_ApplyElementEnabled(d2_HudCompassButtonId, show);
+		d2_SetSlotVisibility(d2_HudCompassButtonId, show);
 	}
 	if (d2_EventBarToggleButtonId != -1 && show == 0) {
-		d2_ApplyElementEnabled(d2_EventBarToggleButtonId, show);
+		d2_SetSlotVisibility(d2_EventBarToggleButtonId, show);
 	}
 	if (d2_HudPlayerTitleButtonId != -1) {
-		d2_ApplyElementEnabled(d2_HudPlayerTitleButtonId, show);
+		d2_SetSlotVisibility(d2_HudPlayerTitleButtonId, show);
 	}
 	if (d2_HudTreasuryLabelId != -1) {
-		d2_ApplyElementEnabled(d2_HudTreasuryLabelId, show);
+		d2_SetSlotVisibility(d2_HudTreasuryLabelId, show);
 	}
 	if (d2_HudTopBarWindowId != -1) {
-		d2_ApplyElementEnabled(d2_Windows[d2_HudTopBarWindowId].id, show);
+		d2_SetSlotVisibility(d2_Windows[d2_HudTopBarWindowId].id, show);
 	}
 	for (i = 0; i < 15; i++) {
 		if (d2_GroundplanElements[i] != -1) {
-			d2_ApplyElementEnabled(d2_GroundplanElements[i], show);
+			d2_SetSlotVisibility(d2_GroundplanElements[i], show);
 		}
 	}
 }

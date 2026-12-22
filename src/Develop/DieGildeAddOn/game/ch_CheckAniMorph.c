@@ -11,7 +11,6 @@ extern char str_ch_CheckAniMorph_huston_we_got_a_problem[];         /* huston we
 
 int d3_GetContextIndex(char*);
 int d3_CreateMorphAnimation(char*, char*, int, int, int, int, char*, int);
-int d3_UpdateObjectAnimPose(char*);
 void ReportClientMessage(const char*);
 
 #if defined(REBREW_GOLD)
@@ -19,8 +18,7 @@ void ReportClientMessage(const char*);
 #define MORPH_MODEL_STREAM 0x10
 #define MORPH_MODEL_FIELD1 0x84
 #define MORPH_MODEL_FIELD2 0x100
-int d3_GetSceneContextIndex(char*);
-#define d3_GetContextIndex d3_GetSceneContextIndex
+int d3_GetContextIndex(char*);
 #else
 #define MORPH_MODEL_STREAM 0x318
 #define MORPH_MODEL_FIELD1 0x390
@@ -166,7 +164,7 @@ void ch_CheckAniMorph(char* obj)
 			if (frame != -1 && cleared != 0) {
 				*(int*) *(char**) (obj + 0x70) = frame;
 				*(int*) (*(char**) (obj + 0x70) + 4) = frame + 1;
-				d3_UpdateObjectAnimPose(*(char**) (obj + 0x34));
+				d3_UpdateObjectAnimPose(*(int*) (obj + 0x34));
 			}
 		}
 		else {

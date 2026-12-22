@@ -3,7 +3,7 @@
  * mode == 8. */
 /* ADDRESS: GOLD 0x0042c3b0 */
 /* ADDRESS: GOLDDE 0x0042c3b0 */
-char* txt_GetPackedStringEntry(char* entries, int index, char mode)
+char* io_SelectDelimitedString(char* entries, int index, char mode)
 {
 	char* p;
 	int i;

@@ -14,7 +14,7 @@
 #endif
 
 /* ADDRESS: GOLDDE 0x004319e0 */
-char d3_BindObjectTrackNodes(char* obj)
+char d3_BindAnimTrackNodes(char* obj)
 {
 	char* child;
 	char* rec;

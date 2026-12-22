@@ -39,7 +39,7 @@ void d2_MoveElement(short, short, int);
 #define MAP_PERSON ShowPersonTooltip
 #define MAP_CREATE d2_CreateElementAt
 #define MAP_MOVE d2_MoveElement
-#define MAP_DESTROY d2_DestroyGuiElement
+#define MAP_DESTROY d2_DestroyElement
 #define MAP_WIN_X (((GOLD_GUI_WINDOW*) d2_CurrentWindow)->x)
 #define MAP_WIN_Y (((GOLD_GUI_WINDOW*) d2_CurrentWindow)->y)
 #define MAP_WIN_WIDTH (((GOLD_GUI_WINDOW*) d2_CurrentWindow)->width)

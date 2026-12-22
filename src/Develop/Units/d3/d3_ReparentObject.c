@@ -51,13 +51,11 @@ struct Ent {
 	int kind;
 };
 
-int d3_FindSceneObject(Ent* rootObj, int flags, Ent* matchPtr, int matchName);
 #include "Develop/Units/d3/d3_gold_scene_lookup.h"
 void d3_TransformPoint(Ent*, void*, Vec4*);
 void d3_SetObjectRotation(Ent*, void*);
 void d3_ComposeObserverMatrix(Ent*, char*, int, Mat*);
 
-void d3_RegisterSceneObjectTl(Ent*);
 void d3_AttachSceneNode(Ent*, Ent*);
 void d3_ApplyWorldTransformToObject(Ent*, Vec4*, Mat*);
 void d3_TransformWorldToParent(Ent*, Vec4*, Mat*, Slot*, char*);
@@ -85,7 +83,7 @@ char d3_ReparentObject(Ent* e, Ent* parent)
 				return 1;
 			}
 		}
-		if ((int) d3_FindSceneObject(e, 0x1ff, parent, 0) != 0) {
+		if ((int) d3_FindSceneObject((char*) e, 0x1ff, (char*) parent, 0) != 0) {
 			return 0;
 		}
 	}
@@ -104,7 +102,7 @@ char d3_ReparentObject(Ent* e, Ent* parent)
 	d3_ComposeObserverMatrix(e, 0, 1, &wm);
 	d3_UnlinkObject((D3_OBJECT*) (e));
 	if (parent == 0) {
-		d3_RegisterSceneObjectTl(e);
+		d3_RegisterSceneObject((char*) e);
 	}
 	else {
 		d3_AttachSceneNode(parent, e);

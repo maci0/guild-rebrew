@@ -17,7 +17,9 @@ typedef struct Ctx {
 #include "Develop/Units/d3/d3_camera.h"
 #include "Develop/Units/d3/d3_object.h"
 
+#if !defined(REBREW_GOLD)
 void d3_VisitSceneObjects(int scene, int node, int flags, void* callback, void* context);
+#endif
 #include "Develop/Units/d3/d3_gold_scene_visit.h"
 
 /* ADDRESS: GOLDDETL 0x0043c040 */

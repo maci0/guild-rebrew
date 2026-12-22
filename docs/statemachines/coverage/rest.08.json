@@ -425,7 +425,7 @@
     "file": "src/Develop/Units/d2.v1/d2_ShowAmtInfo.c",
     "verdict": "part-of",
     "machine": "ui-d2-amt-candidates-dialog",
-    "reason": "Office info dialog (form special_amtinfo) showing the office name and two description texts for office k until a right click; the GOLD file also holds d2_RunModalDialogAndRestoreCamera, which opens the office chamber menu with the candidates dialog."
+    "reason": "Office info dialog (form special_amtinfo) showing the office name and two description texts for office k until a right click; the GOLD file also holds d2_RunAmtCandidatesMenu, which opens the office chamber menu with the candidates dialog."
   },
   {
     "file": "src/Develop/Units/d2.v1/d2_ShowApPanel.c",
@@ -894,7 +894,7 @@
     "file": "src/Develop/Units/d2.v1/d2_ShowTradeTransportMode2.c",
     "verdict": "part-of",
     "machine": "ui-d2-trade-inventory-panel",
-    "reason": "One-line wrapper that calls d2_RunTradeTransportPanel(obj, 2)."
+    "reason": "One-line wrapper that calls d2_RunTradeInventoryPanel(obj, 2)."
   },
   {
     "file": "src/Develop/Units/d2.v1/d2_ShowTrainingDialog.c",

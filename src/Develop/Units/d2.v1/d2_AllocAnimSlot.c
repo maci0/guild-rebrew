@@ -1,7 +1,7 @@
 extern int shp_SuppressDraw;
 /* ADDRESS: GOLD 0x0047cd10 */
 /* ADDRESS: GOLDDE 0x0047cd20 */
-int d2_AllocAnimSlot(unsigned short a, unsigned short b, int rec, unsigned char flags)
+int d2_AllocAnimationSlot(unsigned short a, unsigned short b, int rec, unsigned char flags)
 {
 	int i;
 	int v;

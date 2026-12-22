@@ -79,7 +79,7 @@
     {
       "id": "resolve",
       "label": "gm_ResolveHeadSetIcons()",
-      "doc": "Head set selection (gm_SelectEntityHeadSet, gm_LookupPortraitSpec, gm_FindOrAllocHeadSet) makes sure the set's icons are known, without assigning a portrait."
+      "doc": "Head set selection (gm_SelectEntityHeadSet, gm_SelectEntityHeadSet, gm_FindOrAllocHeadSet) makes sure the set's icons are known, without assigning a portrait."
     }
   ],
   "initial": "unresolved",

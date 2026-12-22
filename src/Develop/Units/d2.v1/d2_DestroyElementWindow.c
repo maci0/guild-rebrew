@@ -7,7 +7,7 @@ extern char* d2_GoldUiDrawingSurface;
 extern int d2_OpenWindowCount;
 
 void m_FreeTracked(void* p);
-void d2_DestroySurface(int surf);
+void d2_ReleaseSurface(int surf);
 void d3_ReleaseSceneResource(int res);
 void d2_BlitSurfaceToSurface(int src_x, int src_y, int width, int height, int src, int dst_x, int dst_y, int dst);
 
@@ -25,7 +25,7 @@ int d2_DestroyElementWindow(int win)
 		return 0;
 	}
 	while (w->count != 0) {
-		d2_DestroyGuiElement(w->list[0]);
+		d2_DestroyElement(w->list[0]);
 	}
 	if (w->list != 0) {
 		m_FreeTracked(w->list);
@@ -35,13 +35,13 @@ int d2_DestroyElementWindow(int win)
 		d2_BlitSurfaceToSurface(0, 0, w->width, w->height, *(int*) &w->unk_01e[2], 0, 0, (int) d2_GoldUiDrawingSurface);
 	}
 	if (*(int*) &w->unk_01e[2] != 0) {
-		d2_DestroySurface(*(int*) &w->unk_01e[2]);
+		d2_ReleaseSurface(*(int*) &w->unk_01e[2]);
 	}
 	if (*(int*) &w->unk_01e[6] != 0) {
-		d2_DestroySurface(*(int*) &w->unk_01e[6]);
+		d2_ReleaseSurface(*(int*) &w->unk_01e[6]);
 	}
 	if (w->surface != 0) {
-		d2_DestroySurface(w->surface);
+		d2_ReleaseSurface(w->surface);
 	}
 	if ((int) w->background_texture != 0) {
 		d3_ReleaseSceneResource((int) w->background_texture);
@@ -51,13 +51,13 @@ int d2_DestroyElementWindow(int win)
 		w->text_buffer = 0;
 	}
 	if (w->control[0] != -1) {
-		d2_DestroyGuiElement(w->control[0]);
+		d2_DestroyElement(w->control[0]);
 	}
 	if (w->control[1] != -1) {
-		d2_DestroyGuiElement(w->control[1]);
+		d2_DestroyElement(w->control[1]);
 	}
 	if (w->control[2] != -1) {
-		d2_DestroyGuiElement(w->control[2]);
+		d2_DestroyElement(w->control[2]);
 	}
 	memset(w, 0, sizeof(GOLD_GUI_WINDOW));
 	*(int*) w = win;

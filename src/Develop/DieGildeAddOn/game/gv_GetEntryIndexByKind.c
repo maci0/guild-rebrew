@@ -3,7 +3,7 @@
 
 /* ADDRESS: GOLD 0x004ef6b0 */
 /* ADDRESS: GOLDDE 0x004ef6b0 */
-int gv_GetEntryIndexByKind(int owner, void* item)
+int gm_GetEntitySlotIndex(int owner, void* item)
 {
 	if (*(int*) item == 0) {
 		return ((int) item - *(int*) (owner + 8)) / 20;

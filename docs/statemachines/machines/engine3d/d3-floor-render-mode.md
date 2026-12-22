@@ -32,7 +32,7 @@ stateDiagram-v2
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
 | Buffers match mode |  | initial | The terrain vertex buffers were built for the stored detail mode. This is the normal state. |  |
-| Rebuilding buffers |  | normal | d3_ReleaseFloorGeometryBuffers, mode nibble replaced, d3_InitFloorGeometryBuffers, optionally d3_RebuildFloorLightMask. |  |
+| Rebuilding buffers |  | normal | d3_ReleaseFloorGeometryBuffers, mode nibble replaced, d3_InitFloorGeometryBuffers, optionally d3_UpdateFloorLighting. |  |
 
 ## Transitions
 
@@ -40,7 +40,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Buffers match mode | set | `tag != mode` | Rebuilding buffers | The detail setting changed: the terrain buffers are thrown away and built again for the new mode. | `mode = tag`<br>`rebuilds++` | `d3_ReleaseFloorGeometryBuffers` `d3_InitFloorGeometryBuffers` | `d3_SetFloorRenderMode.c:17` |
 | 1 | Buffers match mode | set |  | Buffers match mode | The same mode is requested again: nothing to rebuild. |  |  | `d3_SetFloorRenderMode.c:14` |
-| 2 | Rebuilding buffers | automatic | `relight` | Buffers match mode | The caller wants terrain lighting recomputed for the new buffers. |  | `d3_RebuildFloorLightMask` | `d3_SetFloorRenderMode.c:20` |
+| 2 | Rebuilding buffers | automatic | `relight` | Buffers match mode | The caller wants terrain lighting recomputed for the new buffers. |  | `d3_UpdateFloorLighting` | `d3_SetFloorRenderMode.c:20` |
 | 3 | Rebuilding buffers | automatic |  | Buffers match mode | The caller will relight the terrain itself later. |  |  | `d3_SetFloorRenderMode.c:22` |
 
 ## Events

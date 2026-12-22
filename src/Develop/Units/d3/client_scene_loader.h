@@ -6,7 +6,7 @@ typedef void (*SCENE_PROGRESS)(int stage, int done, int total);
 
 #ifdef REBREW_GOLD
 void d3_ReloadAllTextures(int selector, SCENE_PROGRESS progress);
-char d3_LoadSceneStream(const char* filename, void* stream, SCENE_PROGRESS progress);
+char d3_LoadScene(const char* filename, void* stream, SCENE_PROGRESS progress);
 #else
 /* Inferred context names; native callback reads match these five slots. */
 typedef struct SCENE_PROGRESS_CONTEXT {
@@ -81,9 +81,6 @@ void d3_SetNodeScale(char* p, int* v);
 
 #ifndef REBREW_SERVER
 char d3_SetupD3DLight(int index, char* e, float scale, float* m4, float* m7);
-#endif
-
-#ifndef REBREW_SERVER
 #endif
 
 #ifndef REBREW_SERVER

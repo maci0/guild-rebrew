@@ -4,7 +4,7 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
 /* clang-format on */
 
-void d3sm_Build(void*, int);
+void d3sm_Rebuild(void*, int);
 
 /* d3sm shadow map record, 0x34 bytes; fields before 0x20 are unrecovered. */
 typedef struct D3SM {
@@ -18,7 +18,7 @@ typedef struct D3SM {
 
 /* ADDRESS: GOLD 0x0045eea0 */
 /* ADDRESS: GOLDDE 0x0045eeb0 */
-D3SM* d3sm_Create(int src, int n, int flag)
+D3SM* d3sm_CreateMap(int src, int n, int flag)
 {
 	D3SM* sm;
 
@@ -35,7 +35,7 @@ D3SM* d3sm_Create(int src, int n, int flag)
 			sm->entries = 0;
 		}
 		if (sm->height != 0) {
-			d3sm_Build(sm, src);
+			d3sm_Rebuild(sm, src);
 		}
 		if (n < 0) {
 			OutputDebugStringA("d3sm_Create(shadow)");

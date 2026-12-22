@@ -8,7 +8,7 @@
   "summary": "GOLD: the book in which the player manages the workers of a building, hires and fires them, sets wages and can hire Soeldner (mercenaries). It runs as a modal loop over a 3D book whose pages are turned with the arrow keys or the page buttons. On exit the wage gauges are sent to the server and the book closes.",
   "sources": [
     {
-      "function": "d2_OpenWorkerRosterBook",
+      "function": "d2_ShowPersonalbuch",
       "file": "src/Develop/Units/d2.v1/d2_OpenWorkerRosterBook.c",
       "module": "GOLD",
       "va": "0x005aacd0",
@@ -110,7 +110,7 @@
   "events": [
     {
       "id": "enter",
-      "label": "d2_OpenWorkerRosterBook(building)",
+      "label": "d2_ShowPersonalbuch(building)",
       "doc": "The player clicks the roster book in a building."
     },
     {
@@ -205,13 +205,13 @@
       "to": "open",
       "event": "enter",
       "calls": [
-        "d2_OpenBook",
+        "d2_OpenJournalBook",
         "d2_UpdatePagedPanel",
         "d2_DispatchTutorialInput",
-        "gm_FormatEntityName",
+        "gm_FormatEntityTitleAndName",
         "gm_FindBuildingOwner",
         "d2_SetElementValue",
-        "d2_SetElementPipeStrings",
+        "d2_SetValueGaugeStepLabels",
         "d2_CreateGauge",
         "d2_AddToRadioGroup",
         "d2_SelectRadioGroup",
@@ -329,7 +329,7 @@
         "cm_BeginPacketFieldDelta",
         "cm_RequestChangeAttribute",
         "d2_DispatchTutorialInput",
-        "d2_CloseBook",
+        "d3_CloseBookPagerDialog",
         "d3_EndCameraAndUiMode"
       ],
       "doc": "The loop ends. The radio group is released, the two gauge values are sent as an attribute change, the tutorial is told, the book closes and the camera returns to the room.",
@@ -499,7 +499,7 @@
   ],
   "notes": [
     "GOLD only (Europa1400Gold.exe, 5520 bytes). The C body is truncated and has status SIZE_MISMATCH, so this machine is read from native code.",
-    "Verified natively: the loop frame 0x005ab218 to 0x005ac1b4 (right button test with d2_CanCloseWindowDuringTutorial, the calls fcn.005aaaf0, d2_UpdatePagedPanel and d2_HandleBookPageButton, scancodes 0xcd and 0xcb, the button action global 0xf8a668 and current element 0x5fe710), the call of d2_PromptSoeldnerAmountDialog at 0x005ab4f7, the calls of d2_PopulateBookActionGauge at 0x005abb12 and 0x005abb33, and the exit sequence from 0x005ac1ba to the tail jump into d3_EndCameraAndUiMode after d2_CloseBook at 0x005ac247.",
+    "Verified natively: the loop frame 0x005ab218 to 0x005ac1b4 (right button test with d2_CanCloseWindowDuringTutorial, the calls fcn.005aaaf0, d2_UpdatePagedPanel and d2_HandleBookPageButton, scancodes 0xcd and 0xcb, the button action global 0xf8a668 and current element 0x5fe710), the call of d2_PromptSoeldnerAmountDialog at 0x005ab4f7, the calls of d2_PopulateBookActionGauge at 0x005abb12 and 0x005abb33, and the exit sequence from 0x005ac1ba to the tail jump into d3_EndCameraAndUiMode after d3_CloseBookPagerDialog at 0x005ac247.",
     "Verified natively since: the handlers 0x005ab275 to 0x005ab97e (field +0x3d update, pay button with stock check and per worker share, kind 7 request, master dismissal with kind 0x31) and the person slot rebuild 0x005ab97e to 0x005abb33. Despite the prompt function's name, the amount is a bonus paid to the listed workers and the master (log actions pay_worker and pay_meister), not a mercenary hire. The set up code 0x005aacd0 to 0x005ab218 and the slot handlers 0x005abba3 to 0x005ac16d were read since and are modelled by the enter, slot-click, search-click, dismiss-click and promote-click transitions.",
     "While byte +0x270 of the book record is nonzero (a page turn is running), the frame skips every button handler from 0x005ab275 to 0x005ab97e, including the master and pay buttons; the person slot handlers after 0x005ab97e still run.",
     "On exit the five step setting (field +0x41) and the wage gauge (field +0x3d) are read with d2_GetControlValue and appended with cm_AppendPacketFieldDelta before cm_RequestChangeAttribute (0x005ac1d0 to 0x005ac230).",

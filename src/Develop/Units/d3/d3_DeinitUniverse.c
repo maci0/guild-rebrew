@@ -6,7 +6,7 @@ extern char str_du_universe_fmt[];
 int sprintf(char*, const char*, ...);
 #ifdef REBREW_GOLD
 void d3_ReleaseFloorGeometryBuffers(int p);
-char d3_VisitSceneNodes(char*, char*, unsigned int, void*);
+char d3_TraverseSceneObjects(char*, char*, unsigned int, void*);
 void d3_FreeObjectInflatedBanks(char* object);
 #else
 void d3_UniverseCleanupNoop(int);
@@ -32,7 +32,7 @@ char d3_DeinitUniverse(int flags)
 		d3_ReleaseFloorGeometryBuffers(d3_CurrentFloor);
 	}
 	if ((flags & 1) != 0) {
-		d3_VisitSceneNodes((char*) d3_ActiveScene, 0, 0x1ff, (void*) d3_FreeObjectInflatedBanks);
+		d3_TraverseSceneObjects((char*) d3_ActiveScene, 0, 0x1ff, (void*) d3_FreeObjectInflatedBanks);
 	}
 #else
 	if (d3_CurrentFloor != 0) {

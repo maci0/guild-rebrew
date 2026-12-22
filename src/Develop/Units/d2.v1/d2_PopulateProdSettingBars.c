@@ -28,7 +28,7 @@ extern char* lpObjektePROT;
 int d2_SetForm(int k, int i);
 int io_AppendText(char* format_selector, ...);
 int d2_AddElementToWindow(short x, short y, int image, int window);
-int d2_AddWindowSlider(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int win_id);
+int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int win_id);
 /* ADDRESS: GOLD 0x005c2b60 */
 /* ADDRESS: GOLDDE 0x005c2a10 */
 void d2_PopulateProdSettingBars(int dlg, int* rawList, int* bars, int* icons)
@@ -50,13 +50,13 @@ void d2_PopulateProdSettingBars(int dlg, int* rawList, int* bars, int* icons)
 			h = d2_AddElementToWindow(0xf, i * 0x30, list[i].id + 0xdf, d2_CurrentWindowId);
 			((Ctl*) d2_Controls)[h].x1c0 = 3;
 			((Ctl*) d2_Controls)[h].x2e8 = (char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[list[i].id];
-			d2_SetElementEnabledVisibility(h, 1);
+			d2_SetElementEnabled(h, 1);
 			((Ctl*) d2_Controls)[h].x4c = 1;
 			((Ctl*) d2_Controls)[h].x28 = list[i].b5 == 0;
 			icons[i] = h;
-			bars[i] = d2_AddWindowSlider(0x64, i * 0x30 + 0xc, 0xc8, 0, 0x64, 0x7b, 0x802, d2_CurrentWindowId);
+			bars[i] = d2_AddWindowValueGauge(0x64, i * 0x30 + 0xc, 0xc8, 0, 0x64, 0x7b, 0x802, d2_CurrentWindowId);
 			d2_SetElementValue(bars[i], 0, 0x64, list[i].b4);
-			d2_SetElementEnabledVisibility(bars[i], list[i].b5 == 0);
+			d2_SetElementEnabled(bars[i], list[i].b5 == 0);
 		}
 		else {
 			bars[i] = -1;

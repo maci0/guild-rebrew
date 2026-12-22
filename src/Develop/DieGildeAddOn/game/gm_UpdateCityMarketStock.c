@@ -1,6 +1,6 @@
 /* ADDRESS: GOLD 0x004fec10 */
 /* ADDRESS: GOLDDE 0x004fec10 */
-int gm_UpdateCityMarketStock(void)
+int gm_UpdateMarketStockSlots(void)
 {
 	typedef char*(__cdecl * P0)(void);
 	typedef char*(__cdecl * P1)(int);

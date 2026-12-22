@@ -1,7 +1,9 @@
 #include <stdio.h>
 
 extern char* evt_CurrentScript;
+#if !defined(REBREW_GOLD)
 int d3_FindSceneObject(int rootObj, int flags, int matchPtr, char* name);
+#endif
 #include "Develop/Units/d3/d3_gold_scene_lookup.h"
 void evt_LogScriptError(char* g, int h, const char* msg);
 

@@ -2,7 +2,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
 /* clang-format on */
-void d3_ReloadFloorTextureSlot(void);
+void d3_ResetFloorTileCache(void);
 
 /* ADDRESS: GOLD 0x0043f930 */
 /* ADDRESS: GOLDDE 0x0043f930 */
@@ -14,7 +14,7 @@ void d3_SetFloorTextureMode(unsigned char c)
 	if (c == *(unsigned char*) 0x63373c) {
 		return;
 	}
-	d3_ReloadFloorTextureSlot();
+	d3_ResetFloorTileCache();
 	p = d3_CurrentFloor;
 	*(unsigned char*) 0x63373c = c;
 	if (p != 0) {

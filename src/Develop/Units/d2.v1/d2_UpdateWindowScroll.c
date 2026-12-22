@@ -143,10 +143,10 @@ y_axis:
 			SCROLL_X(w) = ((double) (w->limit - w->height) * (100 - pos) * flt_0_01);
 		}
 		if (w->limit < w->height) {
-			d2_ApplyElementEnabled(slot, 0);
+			d2_SetSlotVisibility(slot, 0);
 		}
 		else if (SCROLL_ELEMENTS[w->id].value_038 == 0) {
-			d2_ApplyElementEnabled(slot, 1);
+			d2_SetSlotVisibility(slot, 1);
 		}
 		if (SCROLL_X((w)) >> 31) {
 			SCROLL_X(w) = 0;

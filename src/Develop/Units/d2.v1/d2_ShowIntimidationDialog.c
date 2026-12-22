@@ -41,7 +41,7 @@ extern int io_RightButtonReleased;
 
 int d2_LoadForm(short x, short y, char* name);
 void d2_SetOverlayAnimation(int unused_arg, int resource_id);
-void d2_CenterTopLevelWindows(int k);
+void d2_CenterDialogWindows(int k);
 int d2_SetForm(int k, int i);
 int io_AppendText(char* format_selector, ...);
 int d2_CheckActionBlocker(void* obj, int value);
@@ -51,7 +51,7 @@ void gm_AddTime(Time* clock, int hours_to_add, int minutes_to_add, int seconds_t
 void io_FormatTextBuffer(char* output, int format_selector, ...);
 void d2_ShowModalMessageBox(char* text, int mode);
 int main_RunFrameLoop(int handler_fn, unsigned int flags);
-void d2_FreeWindowSlot(int index);
+void d2_DestroyForm(int index);
 /* ADDRESS: GOLD 0x005c9f40 */
 /* ADDRESS: GOLDDE 0x005c9df0 */
 int d2_ShowIntimidationDialog(unsigned short* param_1)
@@ -65,7 +65,7 @@ int d2_ShowIntimidationDialog(unsigned short* param_1)
 	result = 0;
 	form = d2_LoadForm(0, 0, "privillegien\\furcht_einfloessen");
 	d2_SetOverlayAnimation(0, 0);
-	d2_CenterTopLevelWindows(form);
+	d2_CenterDialogWindows(form);
 	d2_SetForm(form, 1);
 
 	io_AppendText((char*) 0x1d62, *param_1, *param_1, 2, *param_1);
@@ -118,7 +118,7 @@ int d2_ShowIntimidationDialog(unsigned short* param_1)
 		}
 	}
 
-	d2_FreeWindowSlot(form);
+	d2_DestroyForm(form);
 	return result;
 }
 #else

@@ -34,7 +34,9 @@ char* d3_LoadCachedModel(char* path, char* name);
 
 void d3_ReleaseAGFMesh(char* e);
 
+#if !defined(REBREW_GOLD)
 void d3_SetSkyLayerTexture(void* a1, int assetName);
+#endif
 
 int evt_FreeScript(char* script);
 
@@ -109,7 +111,9 @@ char d3e_RegisterSceneEvent(char* scene, int idx, int id, char* name);
 void d3s_AllocCache(int count, int maxAge);
 void d3s_CreateCache(int a, int b);
 void d3s_FreeCache(void);
+#if !defined(REBREW_GOLD)
 char* d3sm_CreateMap(int* floor, int n, int mode);
+#endif
 void d3snd_Shutdown(void);
 void d3snd_StopTrackedVoices(void);
 void d3sndw_Shutdown(void);

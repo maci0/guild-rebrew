@@ -13,13 +13,15 @@ extern char d3_Universes[];
 void d3_SelectSceneContext(int a, int b);
 void d3_FreeObjectAnimation(char* obj);
 void d3_ClearMatchingAuxSlot(void);
+#if !defined(REBREW_GOLD)
 void d3_VisitSceneObjects(char* scene, int node, int flags, void (*cb)(void), char* obj);
+#endif
 
 void d3snd_StopSourceVoiceSafe(int a);
 
 #if defined(REBREW_GOLD)
 char d3_FreeObjectLightNodes(char* obj, int id);
-char d3_VisitSceneObjectsUntilStopped(char* scene, char* node, unsigned int flags, char (*cb)(char*, void*), void* ctx);
+char d3_VisitSceneObjects(char* scene, char* node, unsigned int flags, char (*cb)(char*, void*), void* ctx);
 
 /* ADDRESS: GOLD 0x0043c7a0 */
 /* ADDRESS: GOLDDE 0x0043c7a0 */
@@ -66,7 +68,7 @@ void d3_DisposeObject(D3_OBJECT_VIEW_GOLD* obj)
 	for (p = *(char**) (u + 0xa4); p != (char*) d3_SceneRenderListTailSentinel; p = next) {
 		next = *(char**) (p + 0x314);
 		if (*(char**) (p + 0x2e0) == ((char*) obj)) {
-			d3_DestroyEffect(p);
+			d3_FreeMeshObject(p);
 		}
 	}
 	if (obj->f_1d0 != 0) {
@@ -89,9 +91,9 @@ void d3_DisposeObject(D3_OBJECT_VIEW_GOLD* obj)
 	if (state == 6 || (state == 5 && obj->f_0 == 'r')) {
 		d3_FreeObjectLightNodes((char*) obj, 0);
 	}
-	d3_VisitSceneObjectsUntilStopped(u, 0, 0x87, (char (*)(char*, void*)) d3_FreeObjectLightNodes, obj);
+	d3_VisitSceneObjects(u, 0, 0x87, (char (*)(char*, void*)) d3_FreeObjectLightNodes, obj);
 	if (obj->f_218.s32 == 8) {
-		d3_VisitSceneObjectsUntilStopped(u, 0, 0xc0, (char (*)(char*, void*)) d3_ClearMatchingAuxSlot, obj);
+		d3_VisitSceneObjects(u, 0, 0xc0, (char (*)(char*, void*)) d3_ClearMatchingAuxSlot, obj);
 	}
 	if (obj->f_211.u8 & 4) {
 		d3_CleanupObjectAuxSlots((D3_OBJECT*) obj);

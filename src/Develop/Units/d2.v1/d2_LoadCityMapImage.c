@@ -13,7 +13,9 @@ extern float flt_5_33;
 
 int* d2_LoadBmp24Surface(char*);
 int d2_CreateTiledSurface(int, int, int, int, int*, int);
+#if !defined(REBREW_GOLD)
 void d2_ReleaseSurface(int*);
+#endif
 
 #ifdef REBREW_GOLD
 typedef struct {
@@ -23,10 +25,10 @@ typedef struct {
 	int f0c[4];
 	int pixels;
 } D2_BMP24_SURFACE;
-int gfx_CreateSurface(int*, int);
+int d2_CreateSurface(int*, int);
 void d2_LockSurface(int);
 void d2_CopyRgb24ToSurface16(int, int, int, int, int, int, int, int);
-void d2_DestroySurface(D2_BMP24_SURFACE*);
+void d2_ReleaseSurface(D2_BMP24_SURFACE*);
 #endif
 /* ADDRESS: GOLD 0x005b21e0 */
 /* ADDRESS: GOLDTL 0x005bd820 */
@@ -46,7 +48,7 @@ void d2_LoadCityMapImage(void)
 			memset(desc, 0, sizeof(desc));
 			desc[1] = img->w;
 			desc[2] = img->h;
-			d2_CityMapPreviewSurface = gfx_CreateSurface(desc, 0xb);
+			d2_CityMapPreviewSurface = d2_CreateSurface(desc, 0xb);
 			d2_LockSurface(d2_CityMapPreviewSurface);
 			d2_CopyRgb24ToSurface16(0, 0, img->w, img->h, img->pixels, 0, 0, d2_CityMapPreviewSurface);
 			d2_CityMapWidth = img->w;
@@ -54,7 +56,7 @@ void d2_LoadCityMapImage(void)
 		}
 		flt_5_33 = (d2_CityMapWidth >= 0x780) ? 7.5f : 5.33f;
 		d3_UnlockSurfaceHandle((void*) d2_CityMapPreviewSurface);
-		d2_DestroySurface(img);
+		d2_ReleaseSurface(img);
 	}
 #else
 	char path[0x104];

@@ -9,7 +9,7 @@ BUILDING_RECORD* gm_FindNextFilteredEntity(void);
 #include "Develop/Units/d3/client_scene_transform.h"
 
 /* ADDRESS: GOLDDE 0x0058fa20 */
-void lc_RefreshBuildingVegetation(char* sceneNode)
+void lc_UpdateBuildingVegetation(char* sceneNode)
 {
 	float pa[4];
 	float pb[4];

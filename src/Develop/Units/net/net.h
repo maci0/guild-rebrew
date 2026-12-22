@@ -47,7 +47,7 @@ void nt_FormatPacketStats(void);
 extern char nt_IniHostName[128];
 extern unsigned int nt_LocalShardIndex;
 void nt_RecordPacketStats(unsigned char* packetData, unsigned int packetLength, char wasReceived);
-void nt_ReportWinsockError(int err_code);
+void nt_LogWinsockError(int err_code);
 void nt_ResetPacketStats(void);
 extern int nt_WsaInitialized;
 #endif

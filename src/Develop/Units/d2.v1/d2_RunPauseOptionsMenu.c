@@ -15,17 +15,17 @@ extern unsigned char g_766320[];
 extern char* txt_TextEntries[];
 
 void ls_CaptureSavePreview(void);
-void d2_RunTownViewFadeIn(void);
+void d2_EnterMenuScreen(void);
 int d2_LoadForm(short, short, char*);
 void d2_UpdateViewportCenter(int);
 void d2_PositionFormWindows(int, int);
 void d2_CenterForm(int, int);
 int d2_SetForm(int, int);
-void d2_ResetScreenInputState(void);
-int d2_AddDialogChoiceButton(int, int, int);
-void d2_ClearFlag0x6f2660(void);
+void d2_ResetUiInputAndBounds(void);
+int d2_AddMenuOptionButton(int, int, int);
+void d2_PauseTutorialUpdates(void);
 int d2_CreateRadioGroup(int, ...);
-void msx_SetAmbientVolumeImpl(int);
+void msx_SetAmbientVolume(int);
 int main_RunFrameLoop(int, unsigned int);
 void d2_UpdateRadioGroup(int);
 void d2_SetFormVisibility(int, int);
@@ -35,8 +35,8 @@ void io_FormatTextBuffer(char*, int, ...);
 int d2_ConfirmTextIdMessageBox(int, unsigned int);
 int cm_SendQuitGameCommand(void);
 void cm_StepCommandQueue(void);
-void d2_RunTownViewReturn(void);
-void d2_SetFlag0x6f2660(void);
+void d2_RestoreHudAfterPause(void);
+void d2_ResumeTutorialUpdates(void);
 /* ADDRESS: GOLD 0x005d78c0 */
 /* ADDRESS: GOLDDE 0x005d7770 */
 void d2_RunPauseOptionsMenu(void)
@@ -48,37 +48,37 @@ void d2_RunPauseOptionsMenu(void)
 
 	ls_CaptureSavePreview();
 	memcpy(preview, g_766320, 0x9600);
-	d2_RunTownViewFadeIn();
+	d2_EnterMenuScreen();
 	dialog = d2_LoadForm(0, 0, "menu\\options");
 	d2_UpdateViewportCenter(0x24087);
 	d2_PositionFormWindows(dialog, 1);
 	d2_CenterForm(dialog, 2);
 	d2_SetForm(dialog, 0);
-	d2_UpdateWindowSpriteBounds(d2_CurrentWindowId);
-	d2_ResetScreenInputState();
+	d2_InitWindowBounds(d2_CurrentWindowId);
+	d2_ResetUiInputAndBounds();
 	d2_SetForm(0, 0);
-	load_button = d2_AddDialogChoiceButton(0, (int) txt_TextEntries[7260], d2_CurrentWindowId);
-	save_button = d2_AddDialogChoiceButton(1, (int) txt_TextEntries[7261], d2_CurrentWindowId);
+	load_button = d2_AddMenuOptionButton(0, (int) txt_TextEntries[7260], d2_CurrentWindowId);
+	save_button = d2_AddMenuOptionButton(1, (int) txt_TextEntries[7261], d2_CurrentWindowId);
 	if (gm_ClientModeFlags & 4) {
-		d2_SetElementEnabledVisibility(load_button, 0);
+		d2_SetElementEnabled(load_button, 0);
 		if (!(gm_ClientModeFlags & 0x10)) {
-			d2_SetElementEnabledVisibility(save_button, 0);
+			d2_SetElementEnabled(save_button, 0);
 		}
 	}
 	if (*(signed char*) &gm_ClientModeFlags & 0x80) {
-		d2_ClearFlag0x6f2660();
-		d2_SetElementEnabledVisibility(load_button, 0);
-		d2_SetElementEnabledVisibility(save_button, 0);
+		d2_PauseTutorialUpdates();
+		d2_SetElementEnabled(load_button, 0);
+		d2_SetElementEnabled(save_button, 0);
 	}
 	main_PauseMenuOpen = 1;
-	game_options_button = d2_AddDialogChoiceButton(2, (int) txt_TextEntries[7262], d2_CurrentWindowId);
-	graphics_options_button = d2_AddDialogChoiceButton(3, (int) txt_TextEntries[7263], d2_CurrentWindowId);
-	sound_options_button = d2_AddDialogChoiceButton(4, (int) txt_TextEntries[7264], d2_CurrentWindowId);
-	quit_button = d2_AddDialogChoiceButton(5, (int) txt_TextEntries[7265], d2_CurrentWindowId);
+	game_options_button = d2_AddMenuOptionButton(2, (int) txt_TextEntries[7262], d2_CurrentWindowId);
+	graphics_options_button = d2_AddMenuOptionButton(3, (int) txt_TextEntries[7263], d2_CurrentWindowId);
+	sound_options_button = d2_AddMenuOptionButton(4, (int) txt_TextEntries[7264], d2_CurrentWindowId);
+	quit_button = d2_AddMenuOptionButton(5, (int) txt_TextEntries[7265], d2_CurrentWindowId);
 	if (!(gm_ClientModeFlags & 4)) {
 		tb_TimerPaused = 1;
 	}
-	resume_button = d2_AddDialogChoiceButton(7, (int) txt_TextEntries[7266], d2_CurrentWindowId);
+	resume_button = d2_AddMenuOptionButton(7, (int) txt_TextEntries[7266], d2_CurrentWindowId);
 	radio_group_id = d2_CreateRadioGroup(
 		7,
 		load_button,
@@ -89,7 +89,7 @@ void d2_RunPauseOptionsMenu(void)
 		quit_button,
 		resume_button
 	);
-	msx_SetAmbientVolumeImpl(0);
+	msx_SetAmbientVolume(0);
 	ambient_was_enabled = d3snd_AmbientEnabled;
 	d3snd_AmbientEnabled = 0;
 	snd_StopMarketAmbient();
@@ -161,18 +161,18 @@ void d2_RunPauseOptionsMenu(void)
 			}
 		}
 	}
-	d2_RunTownViewReturn();
+	d2_RestoreHudAfterPause();
 	if (!(gm_ClientModeFlags & 4)) {
 		tb_TimerPaused = 0;
 	}
 	main_PauseMenuOpen = 0;
 	d2_ClearRadioGroup(radio_group_id);
-	d2_FreeWindowSlot(dialog);
-	msx_SetAmbientVolumeImpl((unsigned int) msx_AudioVolumeSettings[1]);
+	d2_DestroyForm(dialog);
+	msx_SetAmbientVolume((unsigned int) msx_AudioVolumeSettings[1]);
 	d3snd_AmbientEnabled = ambient_was_enabled;
 	snd_PlayMarketAmbient();
 	if ((*(signed char*) &gm_ClientModeFlags & 0x80) && !main_ExitGameLoopFlag) {
-		d2_SetFlag0x6f2660();
+		d2_ResumeTutorialUpdates();
 	}
 }
 #else
@@ -191,7 +191,6 @@ int d2_LoadForm(int, int, char*);
 void d2_CenterForm(int, int);
 int d2_SetForm(int, int);
 void d2_InitWindowBounds(int);
-int d2_SetElementEnabled(int, int);
 int d2_CreateRadioGroup(int, ...);
 void msx_SetAmbientVolume(void*);
 int main_RunFrameLoop(void*, int);

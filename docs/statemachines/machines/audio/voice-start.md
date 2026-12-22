@@ -121,8 +121,8 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `sb_StartVoice` | C source | RELOC | GOLDTL `0x00423670` | [`sb_StartVoice.c`](../../../../src/Develop/Units/Msx/sb_StartVoice.c) |
-| `sb_InitializeVoicePlayback` | C source | RELOC | GOLD `0x00427110` | [`sb_InitializeVoicePlayback.c`](../../../../src/Develop/Units/Msx/sb_InitializeVoicePlayback.c) |
+| `sb_StartVoice` | C source | RELOC | GOLD `0x00427110` | [`sb_InitializeVoicePlayback.c`](../../../../src/Develop/Units/Msx/sb_InitializeVoicePlayback.c) |
 
 ## Notes
 
-- sb_InitializeVoicePlayback is the GOLD build's copy of this function (GOLD 0x00427110, C status SIZE_MISMATCH, its C body uses goto exits). Disassembled natively, it has exactly the GOLDTL sb_StartVoice instruction sequence (371 bytes) with relocated addresses; GOLD names the callees msx_SetSampleVolumeChecked, msx_SetSamplePanChecked, msx_SetSampleLoopCountChecked and msx_StartSamplePlayback.
+- sb_StartVoice is the GOLD build's copy of this function (GOLD 0x00427110, C status SIZE_MISMATCH, its C body uses goto exits). Disassembled natively, it has exactly the GOLDTL sb_StartVoice instruction sequence (371 bytes) with relocated addresses; GOLD names the callees msx_SetSampleVolume, msx_SetSamplePan, msx_SetSampleLoopCount and msx_StartSamplePlayback.

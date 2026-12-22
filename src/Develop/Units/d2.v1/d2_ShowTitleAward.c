@@ -98,7 +98,7 @@ void d2_ShowTitleAward(char* o)
 		he_FreeAction(o);
 		return;
 	}
-	d2_CenterTopLevelWindows(*(int*) (*(int*) (o + 0x74) + 8));
+	d2_CenterDialogWindows(*(int*) (*(int*) (o + 0x74) + 8));
 	d2_SetForm(*(int*) (*(int*) (o + 0x74) + 8), 1);
 	if (g == (char*) slot) {
 		kind = 0;

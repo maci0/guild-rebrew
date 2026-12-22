@@ -12,7 +12,7 @@ int msx_StartSamplePlayback(int sampleHandle)
 	int result = 0;
 
 	if (*&msx_Initialized != 0) {
-		if (msx_FindSampleIndex(sampleHandle) >= 0) {
+		if (msx_FindSampleHandleIndex(sampleHandle) >= 0) {
 			AIL_start_sample(sampleHandle);
 		}
 		else {

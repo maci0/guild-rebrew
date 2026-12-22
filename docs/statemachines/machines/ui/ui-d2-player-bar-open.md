@@ -45,7 +45,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `open` | d2_OpenPlayerBar(filter) | A dialog that needs workers asks for the player bar. |
+| `open` | d2_InitPlayerBar(filter) | A dialog that needs workers asks for the player bar. |
 
 ## Variables
 
@@ -60,7 +60,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_OpenPlayerBar` | C source | RELOC | GOLD `0x00525260` | [`d2_OpenPlayerBar.c`](../../../../src/Develop/Units/d2.v1/d2_OpenPlayerBar.c) |
+| `d2_InitPlayerBar` | C source | RELOC | GOLD `0x00525260` | [`d2_OpenPlayerBar.c`](../../../../src/Develop/Units/d2.v1/d2_OpenPlayerBar.c) |
 
 ## Notes
 

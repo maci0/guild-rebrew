@@ -10,7 +10,7 @@ struct path_421350 {
 char* d3sm_GetObjectSuperMap(int);
 char d3sm_3D2SuperMap(float*, float*, int*, int*, float*);
 #if defined(REBREW_GOLD)
-char d3_SampleHeightmap(float*, float*, int*, int*, float*);
+char d3sm_3D2SuperMap(float*, float*, int*, int*, float*);
 #endif
 #include "Develop/DieGildeAddOn/game/ch_action.h"
 #include "Develop/Units/d3/d3_object.h"
@@ -53,7 +53,6 @@ unsigned int ch_BuildWalkPathBuffer(int walk_action)
 #define WALK_PATH_CELLS_PTR g_14696e8
 #define WALK_PATH_CELLS g_14686e0
 #define WALK_PATH_ALLOC_TAG ((int) "ch_t:waypoints")
-#define d3sm_3D2SuperMap d3_SampleHeightmap
 #elif defined(REBREW_GOLDDETL)
 #define WALK_PATH_COUNT g_1475b20
 #define WALK_PATH_CAPACITY g_1475b24

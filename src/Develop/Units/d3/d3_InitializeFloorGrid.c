@@ -4,7 +4,7 @@
 
 #include <string.h>
 void d3_InitFloorChunkGeometry(char* chunk, unsigned int width, unsigned char lod);
-void d3_RebuildFloorLightMask(char* floor);
+void d3_UpdateFloorLighting(char* floor);
 
 /* Inferred: allocate Gold's initial floor masks and clear/init its raw chunks. */
 /* ADDRESS: GOLD 0x00441f50 */
@@ -82,6 +82,6 @@ void d3_InitializeFloorGrid(D3_FLOOR_GOLD* floor)
 		} while (--j != 0);
 	} while (--i != 0);
 	d3_BuildFloorGeometry((int*) floor);
-	d3_RebuildFloorLightMask((char*) floor);
+	d3_UpdateFloorLighting((char*) floor);
 	floor->renderFlags.c |= 1;
 }

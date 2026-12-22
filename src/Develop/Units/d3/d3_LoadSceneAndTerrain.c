@@ -18,8 +18,12 @@ void d3_SelectSceneContext(int, int);
 #include "Develop/Units/d3/client_scene_loader.h"
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"
 /* clang-format on */
+#if !defined(REBREW_GOLD)
 int d3sm_CreateMap(struct D3_FLOOR_HEADER*, int, int);
+#endif
+#if !defined(REBREW_GOLD)
 void d3_TraverseSceneObjects(int, int, int, void*);
+#endif
 
 #if defined(REBREW_GOLD)
 struct D3SM;
@@ -29,8 +33,8 @@ struct D3_FLOOR_HEADER_GOLD {
 	unsigned char lo : 2;
 	unsigned char mode : 3;
 };
-struct D3SM* d3sm_Create(int, int, int);
-char d3_VisitSceneNodes(char*, char*, unsigned int, void (*)(char*));
+struct D3SM* d3sm_CreateMap(int, int, int);
+char d3_TraverseSceneObjects(char*, char*, unsigned int, void (*)(char*));
 void d3_SetFloorTextureResolution(unsigned int);
 void d3_ApplyMatchingSceneBindings(char*);
 
@@ -44,18 +48,18 @@ int d3_LoadSceneAndTerrain(void* stream)
 	d3_SelectSceneContext(1, 0);
 	d3_DisposeSceneContext(0);
 	d3_SelectSceneContext(0, 0);
-	d3_LoadSceneStream(0, stream, (SCENE_PROGRESS) d2_UpdateSceneLoadProgress);
+	d3_LoadScene(0, stream, (SCENE_PROGRESS) d2_UpdateSceneLoadProgress);
 	d3_SelectSceneContext(1, 0);
 	d3_SelectSceneContext(0, 0);
 	/* NOLINTNEXTLINE(bugprone-branch-clone): the native code repeats this branch body; merging the branches changes the jump layout */
 	if (((struct D3_FLOOR_HEADER_GOLD*) d3_CurrentFloor)->kind == 0x80) {
-		*(struct D3SM**) tp_ch_PathGrid = d3sm_Create(d3_CurrentFloor, 0x100, 2);
+		*(struct D3SM**) tp_ch_PathGrid = d3sm_CreateMap(d3_CurrentFloor, 0x100, 2);
 	}
 	else if (((struct D3_FLOOR_HEADER_GOLD*) d3_CurrentFloor)->kind == 0x40) {
-		*(struct D3SM**) tp_ch_PathGrid = d3sm_Create(d3_CurrentFloor, 0x80, 2);
+		*(struct D3SM**) tp_ch_PathGrid = d3sm_CreateMap(d3_CurrentFloor, 0x80, 2);
 	}
 	else {
-		*(struct D3SM**) tp_ch_PathGrid = d3sm_Create(d3_CurrentFloor, 0x100, 2);
+		*(struct D3SM**) tp_ch_PathGrid = d3sm_CreateMap(d3_CurrentFloor, 0x100, 2);
 	}
 	save = d3_CurrentContextIndex;
 	d3_SelectSceneContext(0, 0);
@@ -63,8 +67,8 @@ int d3_LoadSceneAndTerrain(void* stream)
 		((struct D3_FLOOR_HEADER_GOLD*) d3_CurrentFloor)->mode = *"_HS_66";
 		d3_SetFloorTextureResolution(0x80);
 	}
-	d3_VisitSceneNodes(*(char**) &d3_ActiveScene, 0, 0x1c0, d3_ApplyMatchingSceneBindings);
-	d3_VisitSceneNodes(*(char**) &d3_ActiveScene, 0, 0xc0, (void (*)(char*)) 0x51d560);
+	d3_TraverseSceneObjects(*(char**) &d3_ActiveScene, 0, 0x1c0, d3_ApplyMatchingSceneBindings);
+	d3_TraverseSceneObjects(*(char**) &d3_ActiveScene, 0, 0xc0, (void (*)(char*)) 0x51d560);
 	d3_SelectSceneContext(save, 0);
 	return 1;
 }

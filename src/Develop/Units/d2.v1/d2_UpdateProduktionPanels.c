@@ -39,7 +39,7 @@ extern Win_1015f40 d2_Windows[0x60];
 #define D2_CTL_OVERLAY_SPRITE_OFFSET_X(i) (((D2_CONTROL_GOLD*) (d2_Controls))[(i)].overlay_sprite_offset_x)
 #define D2_CTL_OVERLAY_SPRITE_OFFSET_Y(i) (((D2_CONTROL_GOLD*) (d2_Controls))[(i)].overlay_sprite_offset_y)
 #define D2_CTL_V1F4(i) (((D2_CONTROL_GOLD*) (d2_Controls))[(i)].value_1e4.real)
-#define D2_DESTROY_ELEM d2_DestroyGuiElement
+#define D2_DESTROY_ELEM d2_DestroyElement
 #else
 #if defined(REBREW_GOLDDETL)
 #define D2_WIN_FONT(w) (*(int*) (((int) d2_Windows + 0x28c) + (w) * 0x3cc))

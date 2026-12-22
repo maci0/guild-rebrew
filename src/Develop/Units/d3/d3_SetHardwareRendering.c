@@ -6,7 +6,7 @@
 extern char g_63345c;
 extern char d3_Initialized;
 
-char d3_VisitSceneNodes(char*, char*, unsigned int, void (*)(char*));
+char d3_TraverseSceneObjects(char*, char*, unsigned int, void (*)(char*));
 void d3_ResetFloorTileCache(void);
 void d3_InvalidateSceneRenderCache(unsigned char);
 void d3_CleanupObjectAuxSlots(char*);
@@ -26,7 +26,7 @@ void d3_SetHardwareRendering(int enabled)
 		active = d3_Initialized;
 		*(unsigned char*) 0x633450 = 1;
 		if (active != 0) {
-			d3_VisitSceneNodes(*(char**) &d3_ActiveScene, 0, 0x40, d3_CleanupObjectAuxSlots);
+			d3_TraverseSceneObjects(*(char**) &d3_ActiveScene, 0, 0x40, d3_CleanupObjectAuxSlots);
 		}
 		d3_ResetFloorTileCache();
 		if (d3_ActiveSky != 0) {

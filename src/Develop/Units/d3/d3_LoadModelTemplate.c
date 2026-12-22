@@ -1,5 +1,5 @@
 #include <string.h>
-extern char* d3_TransformMorphBoundsCorners(char* object, char* mesh, float* matrix);
+extern char* d3_ComputeNodeBoundsBox(char* object, char* mesh, float* matrix);
 extern void d3_BlendObjectMorphVertices(char* object, char* mesh, float* matrix);
 extern void d3_ReleaseStockModel(int);
 extern void d3_TransformMeshNormalsToView(char* object, char* mesh);
@@ -13,7 +13,7 @@ int d3_LoadAGF(char*, int, int, int, int);
 void m_FreeTracked(int);
 /* ADDRESS: GOLD 0x0044df40 */
 /* ADDRESS: GOLDDE 0x0044df40 */
-int d3_LoadModelTemplate(int model_asset_name, int texture_asset_name)
+int d3_LoadCachedModel(int model_asset_name, int texture_asset_name)
 {
 	int loaded_texture_set;
 	char* model_vfs_path;
@@ -43,7 +43,7 @@ int d3_LoadModelTemplate(int model_asset_name, int texture_asset_name)
 			*(int*) (model_template + 0x1e8) = ((int) d3_ReleaseStockModel);
 			*(int*) (model_template + 0x1ec) = ((int) d3_TransformMeshNormalsToView);
 			*(int*) (model_template + 0x1f0) = ((int) d3_BlendObjectMorphVertices);
-			*(int*) (model_template + 0x1f4) = ((int) d3_TransformMorphBoundsCorners);
+			*(int*) (model_template + 0x1f4) = ((int) d3_ComputeNodeBoundsBox);
 			*(int*) (model_template + 0x1f8) = 0x44df20;
 		}
 		else {

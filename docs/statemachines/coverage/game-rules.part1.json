@@ -251,7 +251,7 @@
   {
     "file": "src/Develop/DieGildeAddOn/game/gm_FormatEntityTitleAndName.c",
     "verdict": "lookup",
-    "reason": "Text formatter: GOLDTL and GOLDDETL twin of gm_FormatEntityName with the same nine modes. Native GOLDTL 0x00517c00 checked: no global writes."
+    "reason": "Text formatter: GOLDTL and GOLDDETL twin of gm_FormatEntityTitleAndName with the same nine modes. Native GOLDTL 0x00517c00 checked: no global writes."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/gm_FormatLawName.c",

@@ -7,7 +7,6 @@ extern int d3d_LastResult;
 
 int d3d_LogResultError(char* source, int line, char* expression);
 void d3d_EndScene(void);
-void d3_PrecacheAllSceneTextures(int flag);
 void d3_PrecacheObjectTextures(char* object);
 #ifndef REBREW_SERVER
 void d3d_SetViewportProjection(float width, float height, float x, float y, float nearClip, float farClip);

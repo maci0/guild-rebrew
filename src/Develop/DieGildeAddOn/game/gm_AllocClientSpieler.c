@@ -95,7 +95,7 @@ typedef struct {
 extern int gm_ActiveCharacterCount;
 /* ADDRESS: GOLDTL 0x0050a7e0 */
 /* ADDRESS: GOLDDETL 0x004f5860 */
-short gm_AllocClientSpieler(
+unsigned short gm_AllocClientSpieler(
 	int type,
 	int mother_id,
 	int father_id,

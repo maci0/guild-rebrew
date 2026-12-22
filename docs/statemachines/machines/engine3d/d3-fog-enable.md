@@ -50,7 +50,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `set-fog` | d3_SetFog(start, end, colour) | Scene setup or a script sets the fog range and colour (Gold: d3_SetFogParameters). |
+| `set-fog` | d3_SetFog(start, end, colour) | Scene setup or a script sets the fog range and colour (Gold: d3_SetFog). |
 
 ## Variables
 
@@ -59,7 +59,7 @@ stateDiagram-v2
 | `start_lt_end` | input | bool | 0 |  | The requested fog start is below the fog end, so the range is not empty. |
 | `range_changed` | input | bool | 1 |  | The requested start or end differs from d3_FogStart or d3_FogEnd. d3_SetFogRange returns at once when both are equal. |
 | `end_before_cutoff` | input | bool | 0 |  | The fog end is nearer than the far plane limit (d3_FogCutoffZ while fog is on, the current far plane while it is off). |
-| `gold_hw` | input | bool | 1 |  | Gold only: hardware rendering is on (byte 0x00633450) and the device caps byte 0x00fe798d has bit 0x20. d3_SetFogParameters does nothing otherwise. Always 1 in TL. |
+| `gold_hw` | input | bool | 1 |  | Gold only: hardware rendering is on (byte 0x00633450) and the device caps byte 0x00fe798d has bit 0x20. d3_SetFog does nothing otherwise. Always 1 in TL. |
 | `fog` | output | bool | 0 |  | d3_FogEnabled. Read by the scene frame renderer to fog the floor and objects. |
 
 ## Sources
@@ -68,10 +68,10 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `d3_SetFog` | C source | RELOC | GOLDTL `0x00438920` | [`d3_fog.c`](../../../../src/Develop/Units/d3/d3_fog.c) |
 | `d3_SetFogRange` | C source | RELOC | GOLDTL `0x00438840` | [`d3_fog.c`](../../../../src/Develop/Units/d3/d3_fog.c) |
-| `d3_SetFogParameters` | C source | RELOC | GOLD `0x0043a6f0` | [`d3_fog.c`](../../../../src/Develop/Units/d3/d3_fog.c) |
+| `d3_SetFog` | C source | RELOC | GOLD `0x0043a6f0` | [`d3_fog.c`](../../../../src/Develop/Units/d3/d3_fog.c) |
 
 ## Notes
 
 - The far plane change in d3_SetFogRange (d3_fog.c:33) and the scene cache invalidation (line 63) are skipped when the range equals the stored one (line 36).
-- The Gold d3_SetFogParameters does not set render states 0x24 and 0x25; the TL d3_SetFog does (d3_fog.c:102 to 121).
+- The Gold d3_SetFog does not set render states 0x24 and 0x25; the TL d3_SetFog does (d3_fog.c:102 to 121).
 - d3_SceneFogStart and d3_SceneFogEnd are stored in both branches; d3_FogColor is stored on every accepted call.

@@ -4,7 +4,7 @@
 #include "Develop/Units/dd_vesa/dd_vesa.h"
 
 /* ADDRESS: GOLDDE 0x0052eed0 */
-void d3_ResetSelectionBox(void)
+void d3_ClearSelectionBox(void)
 {
 	d3_SelectionBoxActive = 0;
 }

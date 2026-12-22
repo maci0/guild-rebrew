@@ -1,6 +1,6 @@
 #if defined(REBREW_GOLD)
 #include "Develop/Units/m_alloc/m_alloc_checks.h"
-void d3_DestroyEffect(int);
+void d3_FreeMeshObject(int);
 void evt_LogScriptError(int, int, int);
 
 extern char* evt_CurrentScript;
@@ -11,7 +11,7 @@ int ecmd_KillParticle(int* p)
 	int g;
 
 	if (m_is_tracked((void*) *p) != 0) {
-		d3_DestroyEffect(*p);
+		d3_FreeMeshObject(*p);
 		return 0;
 	}
 	g = *(int*) &evt_CurrentScript;

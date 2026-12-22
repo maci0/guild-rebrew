@@ -3,7 +3,7 @@
 #include "Develop/Units/d3/d3_object.h"
 /* clang-format on */
 char* d3_SelectObjectLod(char* object);
-void d3_TransformPointToView(char* object, char* camera, float* position, float* out);
+void d3_TransformPointToRef(char* object, char* camera, float* position, float* out);
 
 /* ADDRESS: GOLD 0x00452ee0 */
 /* ADDRESS: GOLDDE 0x00452ef0 */
@@ -20,7 +20,7 @@ void d3_UpdateObjectLodAndLighting(char* o)
 			return;
 		}
 	}
-	d3_TransformPointToView(o, d3_ActiveCamera, (float*) (o + 0x4c), (float*) (o + 0x1d8));
+	d3_TransformPointToRef(o, d3_ActiveCamera, (float*) (o + 0x4c), (float*) (o + 0x1d8));
 	rec = *(char**) (o + 0x1cc);
 	vt = *(char**) (rec + 0x10);
 	if (vt != 0) {

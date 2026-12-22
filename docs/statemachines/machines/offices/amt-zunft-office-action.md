@@ -101,11 +101,11 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `amt_HandleOfficeAction` | C source | RELOC | GOLDTL `0x004eba60` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
-| `amt_ExecuteOfficeAction` | C source | RELOC | GOLD `0x004e9ce0` | [`amt_ExecuteOfficeAction.c`](../../../../src/Develop/DieGildeAddOn/game/amt_ExecuteOfficeAction.c) |
+| `amt_HandleOfficeAction` | C source | RELOC | GOLD `0x004e9ce0` | [`amt_ExecuteOfficeAction.c`](../../../../src/Develop/DieGildeAddOn/game/amt_ExecuteOfficeAction.c) |
 
 ## Notes
 
-- amt_ExecuteOfficeAction (GOLD 0x004e9ce0) is the Gold body of the same handler. d2_RunOfficeDismissalDialog, d2_RunOfficeFeudDialog and d2_RunOfficeDiscordDialog call the GoldTL or the Gold function through a macro.
+- amt_HandleOfficeAction (GOLD 0x004e9ce0) is the Gold body of the same handler. d2_RunOfficeDismissalDialog, d2_RunOfficeFeudDialog and d2_RunOfficeDiscordDialog call the GoldTL or the Gold function through a macro.
 - The council office selects the dialog (d2_RunHighOfficePrivilegeDialog.c:51 to 61): 0x1e opens dismissal, 0x1f and 0x21 open discord, 0x20 opens favour. The names dismissal, favour and discord used in this machine describe the code effect.
 - Every accepted attempt costs 8 action points and sets bit 0x10000000 at +0x1c8 before the outcome is reported.
 - The group name in the texts is text id 0x1663 + group number.

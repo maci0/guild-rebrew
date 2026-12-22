@@ -9,13 +9,7 @@ char d3_MatchObjectTypeMask(int type, unsigned int flags);
 
 /* ADDRESS: GOLD 0x00438d40 */
 /* ADDRESS: GOLDDE 0x00438d40 */
-char d3_VisitSceneObjectsUntilStopped(
-	char* scene,
-	char* node,
-	unsigned int flags,
-	char (*callback)(char*, void*),
-	void* context
-)
+char d3_VisitSceneObjects(char* scene, char* node, unsigned int flags, char (*callback)(char*, void*), void* context)
 {
 	char* n;
 	char result;
@@ -32,13 +26,7 @@ char d3_VisitSceneObjectsUntilStopped(
 				}
 			}
 			if (*(char**) (node + 0x1fc) != 0 && (result & 0x80) == 0) {
-				result = d3_VisitSceneObjectsUntilStopped(
-					scene,
-					*(char**) (node + 0x1fc),
-					flags & ~0x200,
-					callback,
-					context
-				);
+				result = d3_VisitSceneObjects(scene, *(char**) (node + 0x1fc), flags & ~0x200, callback, context);
 			}
 			if (!result) {
 				return 0;
@@ -60,7 +48,7 @@ char d3_VisitSceneObjectsUntilStopped(
 			*(int*) (scene + 0xa8) = g_fb9598;
 		}
 		for (n = *(char**) (scene + 0x80); n != 0 && n != (char*) &d3_SceneRootSentinel; n = *(char**) (n + 0x1f0)) {
-			if (!d3_VisitSceneObjectsUntilStopped(scene, n, flags, callback, context)) {
+			if (!d3_VisitSceneObjects(scene, n, flags, callback, context)) {
 				return 0;
 			}
 		}

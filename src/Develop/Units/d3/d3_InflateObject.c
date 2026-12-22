@@ -72,7 +72,7 @@ void d3_InflateObject(char* object)
 		return;
 	}
 	object[0x210] |= 4;
-	d3_ClearObjectOverlayCoords(object);
+	d3_ClearAuxSlotState(object);
 	for (group = 0; group <= 3; group++) {
 		bank = (INFLATED_BANK*) (*(char**) (object + 0x1ec) + 0xf4 + group * 0x198);
 		source = bank->source;

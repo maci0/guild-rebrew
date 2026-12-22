@@ -97,4 +97,4 @@ stateDiagram-v2
 ## Notes
 
 - The client steps were read from the GOLDTL bytes (0x005032db..0x00503583). Call order and string arguments match the C body at spiel.c:2358..2436. The exact flag bits set on the cart model (spiel.c:2413..2419, different for GOLD) were not rechecked against the bytes.
-- GOLD uses d3_FindSceneObjectGold and d3_SpawnModelObject and binds through a raw function address (spiel.c:2135..2142). GOLD is SIZE_MISMATCH for this function.
+- GOLD uses d3_FindSceneObject and d3_CreateSceneModelObject and binds through a raw function address (spiel.c:2135..2142). GOLD is SIZE_MISMATCH for this function.

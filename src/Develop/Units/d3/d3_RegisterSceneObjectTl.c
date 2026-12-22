@@ -6,7 +6,7 @@
 void d3_SetObjectRotation(char*, char*);
 
 /* ADDRESS: GOLDDETL 0x004329b0 */
-void d3_RegisterSceneObjectTl(char* o)
+void d3_RegisterSceneObject(char* o)
 {
 	if (*(int*) (o + 0x218) == 3 && d3_ActiveCamera == 0) {
 		d3_SetActiveCamera(o);

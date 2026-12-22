@@ -85,10 +85,10 @@ void evt_ReadToken(char* source_text, void* token_out);
 int evt_ExecuteCommand(Cmd* c);
 void evt_LogScriptError(char* s, unsigned int pos, const char* msg);
 int evt_RequestScriptExit(char* c);
-int evt_EvaluateScriptExpression(char* pEnd);
+int evt_EvaluateExpression(char* pEnd);
 /* ADDRESS: GOLD 0x00429f30 */
 /* ADDRESS: GOLDDE 0x00429f30 */
-int evt_EvaluateScriptExpression(char* pEnd)
+int evt_EvaluateExpression(char* pEnd)
 {
 	struct tok_428800 t;
 	char msg[0x200];
@@ -116,7 +116,7 @@ int evt_EvaluateScriptExpression(char* pEnd)
 		if (end != 0) {
 			p = evt_FindLogicalOp(((EVT_SCRIPT_RECORD*) g)->skript_text_zeiger.p, (int) g_5f88c8, end);
 			if (p != 0 && p < end) {
-				value = n = evt_EvaluateScriptExpression(p);
+				value = n = evt_EvaluateExpression(p);
 				g = evt_CurrentScript;
 			}
 		}
@@ -127,7 +127,7 @@ int evt_EvaluateScriptExpression(char* pEnd)
 				((EVT_SCRIPT_RECORD*) g)->skript_text_basis.p + ((EVT_SCRIPT_RECORD*) g)->skript_text_laenge
 			);
 			if (p != 0) {
-				value = n = evt_EvaluateScriptExpression(p);
+				value = n = evt_EvaluateExpression(p);
 				g = evt_CurrentScript;
 			}
 		}
@@ -147,7 +147,7 @@ int evt_EvaluateScriptExpression(char* pEnd)
 
 			evt_ReadToken(((EVT_SCRIPT_RECORD*) evt_CurrentScript)->skript_text_zeiger.p, &t);
 			if (t.type == 1 && t.u.num == 0x1b) {
-				index = evt_EvaluateScriptExpression(0);
+				index = evt_EvaluateExpression(0);
 			}
 			else {
 				((EVT_SCRIPT_RECORD*) evt_CurrentScript)->skript_text_zeiger.s32 = pos;
@@ -231,27 +231,27 @@ int evt_EvaluateScriptExpression(char* pEnd)
 		}
 		switch (level) {
 		case 0xc:
-			n = evt_EvaluateScriptExpression(end);
+			n = evt_EvaluateExpression(end);
 			break;
 		case 0xd:
 		case 0x1c:
 			return value;
 		case 0x11:
-			return value < evt_EvaluateScriptExpression(end);
+			return value < evt_EvaluateExpression(end);
 		case 0x13:
-			return value > evt_EvaluateScriptExpression(end);
+			return value > evt_EvaluateExpression(end);
 		case 1:
-			return value == evt_EvaluateScriptExpression(end);
+			return value == evt_EvaluateExpression(end);
 		case 7:
-			return value != evt_EvaluateScriptExpression(end);
+			return value != evt_EvaluateExpression(end);
 		case 0x10:
-			return value <= evt_EvaluateScriptExpression(end);
+			return value <= evt_EvaluateExpression(end);
 		case 0x12:
-			return value >= evt_EvaluateScriptExpression(end);
+			return value >= evt_EvaluateExpression(end);
 		case 0x17:
-			return evt_EvaluateScriptExpression(end) & value;
+			return evt_EvaluateExpression(end) & value;
 		case 0x16:
-			return evt_EvaluateScriptExpression(end) | value;
+			return evt_EvaluateExpression(end) | value;
 		}
 		switch (op) {
 		case 2:

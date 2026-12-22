@@ -632,7 +632,7 @@
     "file": "src/Develop/Units/d3/d3_BlendLightSet.c",
     "verdict": "part-of",
     "machine": "d3-gold-scene-lighting-update",
-    "reason": "The C body is a stub; native GOLD 0x00449de0 takes a preset index below 7 and a fraction in 0..1, blends lighting preset i with (i+1) mod 7 into the ambient color at 0x5fcc78, stores a value at 0x5fbcfc, calls d3_UpdateSceneLighting and returns 1 (0 on bad input)."
+    "reason": "The C body is a stub; native GOLD 0x00449de0 takes a preset index below 7 and a fraction in 0..1, blends lighting preset i with (i+1) mod 7 into the ambient color at 0x5fcc78, stores a value at 0x5fbcfc, calls UpdateSceneLighting and returns 1 (0 on bad input)."
   },
   {
     "file": "src/Develop/Units/d3/d3_BlendObjectMorphVertices.c",

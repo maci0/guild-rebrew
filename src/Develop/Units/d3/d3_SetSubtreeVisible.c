@@ -1,6 +1,8 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
+#if !defined(REBREW_GOLD)
 void d3_VisitSceneObjects(int scene, int node, int mask, char (*fn)(void*, int), int arg);
+#endif
 #include "Develop/Units/d3/d3_gold_scene_visit.h"
 
 /* ADDRESS: GOLDTL 0x00442d50 */

@@ -5,7 +5,7 @@
 /* clang-format on */
 
 /* ADDRESS: GOLDDE 0x004d0a30 */
-void ch_CollectSceneContextCharacters(void)
+void cut_RefreshCombatContextCharacters(void)
 {
 	int self;
 	int n;

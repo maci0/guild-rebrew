@@ -62,9 +62,9 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `cut_InitShufflePool` | C source | RELOC | GOLDTL `0x004dfef0` | [`cut_InitShufflePool.c`](../../../../src/Develop/DieGildeAddOn/game/cut_InitShufflePool.c) |
 | `gm_NextCyclicShuffledIndex` | C source | RELOC | GOLDTL `0x004dff20` | [`gm_NextCyclicShuffledIndex.c`](../../../../src/Develop/DieGildeAddOn/game/gm_NextCyclicShuffledIndex.c) |
-| `gm_InitShuffledIndexPool` | C source | RELOC | GOLD `0x004de5e0` | [`gm_InitShuffledIndexPool.c`](../../../../src/Develop/DieGildeAddOn/game/gm_InitShuffledIndexPool.c) |
+| `cut_InitShufflePool` | C source | RELOC | GOLD `0x004de5e0` | [`gm_InitShuffledIndexPool.c`](../../../../src/Develop/DieGildeAddOn/game/gm_InitShuffledIndexPool.c) |
 
 ## Notes
 
-- The GOLD edition names the initializer gm_InitShuffledIndexPool and uses the globals 0x92bcc0 (table), 0x60d350 (size) and 0x6f0db0 (cursor); GOLDDETL uses 0x957e80, 0x636600 and 0x71c280.
+- The GOLD edition names the initializer cut_InitShufflePool and uses the globals 0x92bcc0 (table), 0x60d350 (size) and 0x6f0db0 (cursor); GOLDDETL uses 0x957e80, 0x636600 and 0x71c280.
 - Callers of the draw: cut_PlayDuelIntroMove (ranges 7 and 8), cut_MainDuell (6) and cut_ResolveDuelShot (6 and 9).

@@ -30,18 +30,14 @@ typedef struct {
 extern char d3_SceneObjectHeadSentinel;
 extern char d3_SceneRootSentinel[];
 
+#if !defined(REBREW_GOLD)
 void d3_VisitSceneObjects(D3_SCENE_CTX* scene, D3_SCENE_OBJ* node, int mask, void* callback, void* ctx);
+#endif
 void d3_TransferObjectSceneCallback(void);
 void d3_InitSceneLevel(D3_SCENE_CTX* s);
 
 #if defined(REBREW_GOLD)
-char d3_VisitSceneObjectsUntilStopped(
-	char* scene,
-	char* node,
-	unsigned int flags,
-	char (*callback)(char*, void*),
-	void* context
-);
+char d3_VisitSceneObjects(char* scene, char* node, unsigned int flags, char (*callback)(char*, void*), void* context);
 unsigned char d3_RefreshObjectEffects(int, int*);
 char d3_InitializeSceneLevel(char*);
 void d3_InflateObject(char*);
@@ -51,7 +47,7 @@ void d3_InflateObject(char*);
 #define d3_SceneObjectSentinel d3_SceneRootSentinel
 #define d3_SceneObjectHeadSentinel (*(char*) 0xfc5100)
 #define d3_VisitSceneObjects(s, o, mask, fn, ctx)                                                                      \
-	d3_VisitSceneObjectsUntilStopped((char*) (s), (char*) (o), (mask), (char (*)(char*, void*))(fn), (ctx))
+	d3_VisitSceneObjects((char*) (s), (char*) (o), (mask), (char (*)(char*, void*))(fn), (ctx))
 #define d3_TransferObjectSceneCallback d3_RefreshObjectEffects
 #define d3_InitSceneLevel(ctx) d3_InitializeSceneLevel((char*) (ctx))
 #endif

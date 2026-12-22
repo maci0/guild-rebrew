@@ -12,7 +12,9 @@ typedef struct {
 	int found;
 } Query;
 
+#if !defined(REBREW_GOLD)
 void d3_VisitSceneObjects(int scene, int node, int flags, void (*cb)(void), Query* context);
+#endif
 #include "Develop/Units/d3/d3_gold_scene_visit.h"
 
 /* ADDRESS: GOLDDETL 0x0040e140 */

@@ -11,15 +11,15 @@ extern char* txt_TextEntries[];
 /* clang-format on */
 extern char str_Buch[5];
 
-D2_BOOK_RECORD* d2_OpenBook(int, int, int, int, int, int, int);
+D2_BOOK_RECORD* d2_OpenJournalBook(int, int, int, int, int, int, int);
 void d2_UpdatePagedPanel(int);
 void d2_DispatchTutorialInput(int, int, int, int);
-int gm_FormatEntityName(int, int, int, void*);
+int gm_FormatEntityTitleAndName(int, int, int, void*);
 int gm_FindBuildingOwner(void*);
 void d2_SetForm(int, int);
 int d2_GetWindowListItem(int, int, int);
 void d2_SetElementValue(int, int, int, int);
-void d2_SetElementPipeStrings(int, int, int, int, int, int, int);
+void d2_SetValueGaugeStepLabels(int, int, int, int, int, int, int);
 int io_AppendText(int, ...);
 
 typedef struct {
@@ -103,7 +103,7 @@ extern unsigned int g_entity_type_table;
 
 /* ADDRESS: GOLD 0x005aacd0 */
 /* ADDRESS: GOLDDE 0x005aab80 */
-int d2_OpenWorkerRosterBook(unsigned char* buildingRec, int modelId, int a3)
+int d2_ShowPersonalbuch(unsigned char* buildingRec, int modelId, int a3)
 {
 	FRAME f;
 	unsigned char* brec;
@@ -141,20 +141,20 @@ int d2_OpenWorkerRosterBook(unsigned char* buildingRec, int modelId, int a3)
 	f.row = rowp;
 
 	if (rowp[0] != 4 && rowp[0] != 0x13 && rowp[0] != 0x10) {
-		book = d2_OpenBook(modelId, (int) str_Buch, 4, 0x62cc04, 0x62cc18, 0x62cc2c, 0x62cc40);
+		book = d2_OpenJournalBook(modelId, (int) str_Buch, 4, 0x62cc04, 0x62cc18, 0x62cc2c, 0x62cc40);
 	}
 	else {
-		book = d2_OpenBook(modelId, (int) str_Buch, 4, 0x62cbe4, 0x62cc18, 0x62cc2c, 0x62cc40);
+		book = d2_OpenJournalBook(modelId, (int) str_Buch, 4, 0x62cbe4, 0x62cc18, 0x62cc2c, 0x62cc40);
 	}
 	f.book = (char*) book;
 	d2_UpdatePagedPanel((int) book);
 	d2_DispatchTutorialInput(0x21, (int) book, 0, 0);
 	ext1 = 0;
 	ext1 = *(unsigned short*) (brec + 0x27);
-	gm_FormatEntityName(ext1, 1, 2, f.txt7b0);
+	gm_FormatEntityTitleAndName(ext1, 1, 2, f.txt7b0);
 	ext2 = 0;
 	ext2 = *(unsigned short*) (brec + 0x25);
-	gm_FormatEntityName(ext2, 1, 2, f.txt760);
+	gm_FormatEntityTitleAndName(ext2, 1, 2, f.txt760);
 	r = (char*) gm_FindBuildingOwner(brec);
 	if (r == 0) {
 		src = *(char**) ((char*) txt_TextEntries + 0x6908);
@@ -169,7 +169,7 @@ int d2_OpenWorkerRosterBook(unsigned char* buildingRec, int modelId, int a3)
 	else {
 		ext2 = 0;
 		ext2 = *(unsigned short*) r;
-		gm_FormatEntityName(ext2, 1, 1, f.txt204);
+		gm_FormatEntityTitleAndName(ext2, 1, 1, f.txt204);
 	}
 	forms = &book->f_228;
 	d2_SetForm(book->f_228, 3);
@@ -178,7 +178,7 @@ int d2_OpenWorkerRosterBook(unsigned char* buildingRec, int modelId, int a3)
 	if (rowp[0] != 4 && rowp[0] != 0x13 && rowp[0] != 0x10) {
 		f.v44 = d2_GetWindowListItem(book->f_228, 3, 3);
 		d2_SetElementValue(f.v44, 0, 4, *(int*) (brec + 0x41));
-		d2_SetElementPipeStrings(
+		d2_SetValueGaugeStepLabels(
 			f.v44,
 			5,
 			*(int*) ((char*) txt_TextEntries + 0x68b8),

@@ -327,7 +327,7 @@ Game functions cited as the source of a machine.
 | `amt_AssignOfficeHolder` | [Office command round trip](machines/offices/amt-office-command.md) | source | RELOC |
 | `amt_AssignSpecialOffices` | [Title offices 0x23 to 0x25: nominate, vacate, assign](machines/offices/amt-title-office-cycle.md) | source | RELOC |
 | `amt_calc_zuenfte` | [Guild master selection (amt_calc_zuenfte)](machines/offices/amt-zunft-master-selection.md) | source | RELOC |
-| `amt_CalcRoleFavor` | [Office bytes and title bits of a character](machines/offices/amt-office-holder-flags.md) | source | RELOC |
+| `amt_CalcOfficeFavor` | [Office bytes and title bits of a character](machines/offices/amt-office-holder-flags.md) | source | RELOC |
 | `amt_CanUpgradeBuildingTier2` | [Guild master privileges (three tiers)](machines/offices/amt-zunft-privileges.md) | source | RELOC |
 | `amt_CheckHighOfficeEligibility` | [Guild master privileges (three tiers)](machines/offices/amt-zunft-privileges.md) | source | RELOC |
 | `amt_CheckZunftTaxLaw` | [Round update of the council offices](machines/offices/amt-council-office-reconcile.md) | source | RELOC |
@@ -336,7 +336,7 @@ Game functions cited as the source of a machine.
 | `amt_ClearEntityOffices` | [Office slot status](machines/offices/amt-office-slot-status.md) | source | RELOC |
 | `amt_ClearEntityOffices` | [Office slot status](machines/offices/amt-office-slot-status.md) | source | RELOC |
 | `amt_CollectOfficeGroup7` | [Round update of the council offices](machines/offices/amt-council-office-reconcile.md) | source | RELOC |
-| `amt_ExecuteOfficeAction` | [Guild office intrigue (tier 3)](machines/offices/amt-zunft-office-action.md) | source | RELOC |
+| `amt_HandleOfficeAction` | [Guild office intrigue (tier 3)](machines/offices/amt-zunft-office-action.md) | source | RELOC |
 | `amt_FillOffice0x1c0x1dFromRichest` | [Council offices 0x1c and 0x1d by wealth](machines/offices/amt-council-richest-fill.md) | source | RELOC |
 | `amt_FillOffice0x22FromRichest` | [Council office 0x22 by wealth](machines/offices/amt-council-office-22-fill.md) | source | RELOC |
 | `amt_FindOfficeWantingApplicants` | [Applicant counter of an office seat](machines/offices/amt-office-applicant-count.md) | source | RELOC |
@@ -391,7 +391,7 @@ Game functions cited as the source of a machine.
 | `amt_SpawnHistoricalOfficeHolders` | [Offices and court overview](machines/offices/offices-overview.md) | source | RELOC |
 | `amt_SpawnOfficeCandidate` | [Alternating spawn argument of office candidates](machines/offices/amt-office-candidate-spawn-toggle.md) | source | RELOC |
 | `amt_SpawnOfficeCandidate` | [Outside candidates for unwanted offices](machines/offices/amt-office-npc-candidate.md) | source | RELOC |
-| `amt_SubmitOfficeApplication` | [Office application (Amtsbewerbung)](machines/offices/amt-office-application.md) | source | RELOC |
+| `amt_ApplyForOffice` | [Office application (Amtsbewerbung)](machines/offices/amt-office-application.md) | source | RELOC |
 | `amt_SwapOfficeHolders` | [Office swap between two holders](machines/offices/amt-office-swap.md) | source | EXACT |
 | `amt_SwapOfficeOccupants` | [Office bytes and title bits of a character](machines/offices/amt-office-holder-flags.md) | source | RELOC |
 | `amt_SwapOfficeOccupants` | [Office swap between two holders](machines/offices/amt-office-swap.md) | source | RELOC |
@@ -492,10 +492,10 @@ Game functions cited as the source of a machine.
 | `ch_Update` | [Idle noise animation](machines/characters/ch-idle-noise-animation.md) | source | RELOC |
 | `ch_UpdateAttachedModelPosition` | [Attached model follow (cart)](machines/characters/ch-attached-model-follow.md) | source | RELOC |
 | `ch_UpdateCharacterObjectPositions` | [Pending separation offset](machines/characters/ch-pending-position.md) | source | RELOC |
-| `ch_UpdateContextCharacters` | [Characters overview](machines/characters/characters-overview.md) | native | RELOC |
-| `ch_UpdateContextCharacters` | [Context character counter (+8)](machines/characters/ch-context-counter-e8.md) | native | RELOC |
-| `ch_UpdateContextCharacters` | [Context character update (Gold combat scene)](machines/characters/ch-context-characters-update.md) | native | RELOC |
-| `ch_UpdateContextCharacters` | [Gear 0x172 visibility](machines/characters/ch-context-stealth-visibility.md) | native | RELOC |
+| `cut_UpdateCombatEffects` | [Characters overview](machines/characters/characters-overview.md) | native | RELOC |
+| `cut_UpdateCombatEffects` | [Context character counter (+8)](machines/characters/ch-context-counter-e8.md) | native | RELOC |
+| `cut_UpdateCombatEffects` | [Context character update (Gold combat scene)](machines/characters/ch-context-characters-update.md) | native | RELOC |
+| `cut_UpdateCombatEffects` | [Gear 0x172 visibility](machines/characters/ch-context-stealth-visibility.md) | native | RELOC |
 | `ch_UpdateFade` | [Character flag word (+0x8c)](machines/characters/ch-character-flags.md) | source | RELOC |
 | `ch_UpdateFade` | [Fade action (kind 56)](machines/characters/ch-fade-action.md) | source | RELOC |
 | `ch_UpdateFades` | [Character flag word (+0x8c)](machines/characters/ch-character-flags.md) | source | RELOC |
@@ -768,7 +768,7 @@ Game functions cited as the source of a machine.
 | `cut_RunTurnRound` | [Turn round of a cutscene](machines/cutscenes/cut-combat-turn-round.md) | native | SIZE_MISMATCH |
 | `cut_ScoreCombatUnitMode` | [Task mix of a computer-led party](machines/cutscenes/cut-combat-team-mode-assignment.md) | source | RELOC |
 | `cut_SelectDuellResponse` | [Duel (Duell)](machines/cutscenes/cut-duel.md) | source | RELOC |
-| `cut_SetCutsceneRandSeed` | [Cutscene random seed](machines/cutscenes/cut-random-seed.md) | source | RELOC |
+| `cut_SetRandSeed` | [Cutscene random seed](machines/cutscenes/cut-random-seed.md) | source | RELOC |
 | `cut_SetRandSeed` | [Cutscene random seed](machines/cutscenes/cut-random-seed.md) | source | RELOC |
 | `cut_SetupBattleArena` | [Battle arena setup](machines/cutscenes/cut-battle-arena-setup.md) | native | SIZE_MISMATCH |
 | `cut_SkipCombatCutscene` | [Battle screen loop](machines/cutscenes/cut-combat-tactical-loop.md) | source | RELOC |
@@ -823,7 +823,7 @@ Game functions cited as the source of a machine.
 | `d2_ClearSelectedControl` | [Selected field control (text input, spin value, cycle field)](machines/ui/ui-selected-control.md) | source | RELOC |
 | `d2_ClearStatusTextSlots` | [Interior hotspot status text slots](machines/ui/ui-d2-status-text-hotspot-cache.md) | source | RELOC |
 | `d2_CloseAllWindows` | [GUI window slot lifecycle](machines/ui/ui-window-lifecycle.md) | source | RELOC |
-| `d2_CloseBook` | [3D book open and close (GOLD)](machines/ui/ui-d2-book-lifecycle.md) | source | RELOC |
+| `d3_CloseBookPagerDialog` | [3D book open and close (GOLD)](machines/ui/ui-d2-book-lifecycle.md) | source | RELOC |
 | `d2_CloseWindow` | [GUI window slot lifecycle](machines/ui/ui-window-lifecycle.md) | source | RELOC |
 | `d2_ConfirmMeisterbrief` | [Meisterbrief request dialog](machines/ui/ui-d2-confirm-meisterbrief-dialog.md) | source | RELOC |
 | `d2_CreateElementCore` | [GUI control slot lifecycle by kind](machines/ui/ui-element-lifecycle.md) | native | NEAR_MATCHING |
@@ -836,8 +836,8 @@ Game functions cited as the source of a machine.
 | `d2_DestroyElement` | [GUI element destroy by control kind](machines/ui/ui-element-destroy.md) | source | RELOC |
 | `d2_DestroyElement` | [Windows and controls](machines/ui/map-ui-widgets.md) | source | RELOC |
 | `d2_DestroyForm` | [Form slot](machines/ui/ui-d2-form-slot.md) | source | RELOC |
-| `d2_DestroyGuiElement` | [GUI control slot lifecycle by kind](machines/ui/ui-element-lifecycle.md) | source | RELOC |
-| `d2_DestroyGuiElement` | [GUI window slot lifecycle](machines/ui/ui-window-lifecycle.md) | source | RELOC |
+| `d2_DestroyElement` | [GUI control slot lifecycle by kind](machines/ui/ui-element-lifecycle.md) | source | RELOC |
+| `d2_DestroyElement` | [GUI window slot lifecycle](machines/ui/ui-window-lifecycle.md) | source | RELOC |
 | `d2_DestroyHudForm` | [Combat command popup form](machines/ui/ui-d2-combat-command-form.md) | source | RELOC |
 | `d2_DestroyHudOverlay` | [HUD city coat of arms button](machines/ui/ui-d2-hud-city-arms-button.md) | source | RELOC |
 | `d2_DestroySelectionPanel` | [Info panel slot (right side panel)](machines/ui/ui-d2-info-panel-open.md) | source | RELOC |
@@ -877,7 +877,7 @@ Game functions cited as the source of a machine.
 | `d2_FrameTimerCallback` | [Surfaces, shapes and start-up](machines/ui/map-ui-drawing.md) | source | RELOC |
 | `d2_FreeAnimTrackList` | [2D resource cache entry](machines/ui/ui-d2-resource-cache.md) | source | RELOC |
 | `d2_FreeHudRectSlot` | [HUD click rectangle slots](machines/ui/ui-d2-hud-rect-slots.md) | source | RELOC |
-| `d2_FreeWindowSlot` | [Form slot](machines/ui/ui-d2-form-slot.md) | source | RELOC |
+| `d2_DestroyForm` | [Form slot](machines/ui/ui-d2-form-slot.md) | source | RELOC |
 | `d2_GetBMPData` | [BMP pixel loader with RLE8 decoder](machines/ui/ui-bmp-rle8-decode.md) | source | RELOC |
 | `d2_GetBMPData` | [Surfaces, shapes and start-up](machines/ui/map-ui-drawing.md) | source | RELOC |
 | `d2_GetCurrentTextLogRecord` | [Network lobby chat log ring](machines/ui/ui-d2-lobby-chat-log.md) | source | RELOC |
@@ -895,7 +895,7 @@ Game functions cited as the source of a machine.
 | `d2_HandleSliderInput` | [Windows and controls](machines/ui/map-ui-widgets.md) | source | RELOC |
 | `d2_HandleTalentLevelDialog` | [Talent level popup](machines/ui/ui-d2-talent-level-dialog.md) | source | RELOC |
 | `d2_HandleTextInput` | [Input field key handling](machines/ui/ui-d2-text-input-keys.md) | source | RELOC |
-| `d2_HostNetworkGame` | [Host a network game (GOLD)](machines/ui/ui-d2-host-network-game.md) | source | RELOC |
+| `d2_StartLocalSessionSetup` | [Host a network game (GOLD)](machines/ui/ui-d2-host-network-game.md) | source | RELOC |
 | `d2_InitOverlayState` | [Mouse cursor shape bank](machines/ui/ui-d2-cursor-shape-bank.md) | source | RELOC |
 | `d2_InitPlayerBar` | [Player bar form for person pick dialogs](machines/ui/ui-d2-player-bar-form.md) | source | RELOC |
 | `d2_InitPlayerBar` | [Town view and HUD](machines/ui/map-ui-hud.md) | source | RELOC |
@@ -917,9 +917,9 @@ Game functions cited as the source of a machine.
 | `d2_OpenAngriffDialog` | [Angriff (attack) order dialog from the city map](machines/ui/ui-d2-taschendiebstahl-order-dialog.md) | source | RELOC |
 | `d2_OpenBeichteDialog` | [Beichte (confession) dialog](machines/ui/ui-d2-beichte-dialog.md) | source | RELOC |
 | `d2_OpenBlutracheDialog` | [Betteln (begging tour) order dialog, action 0xa1](machines/ui/ui-d2-blutrache-order-dialog.md) | source | RELOC |
-| `d2_OpenBook` | [3D book open and close (GOLD)](machines/ui/ui-d2-book-lifecycle.md) | source | RELOC |
-| `d2_OpenBook` | [Books and lists](machines/ui/map-ui-books.md) | source | RELOC |
-| `d2_OpenBook` | [User interface overview](machines/ui/ui-overview.md) | source | RELOC |
+| `d2_OpenJournalBook` | [3D book open and close (GOLD)](machines/ui/ui-d2-book-lifecycle.md) | source | RELOC |
+| `d2_OpenJournalBook` | [Books and lists](machines/ui/map-ui-books.md) | source | RELOC |
+| `d2_OpenJournalBook` | [User interface overview](machines/ui/ui-overview.md) | source | RELOC |
 | `d2_OpenBuildingInfoPanel` | [Info panel slot (right side panel)](machines/ui/ui-d2-info-panel-open.md) | source | RELOC |
 | `d2_OpenBuildingInfoPanel` | [Town view and HUD](machines/ui/map-ui-hud.md) | source | RELOC |
 | `d2_OpenContactEinkaufPanel` | [Einkauf (purchase) hotspot of foreign buildings](machines/ui/ui-d2-contact-einkauf-hotspot.md) | source | RELOC |
@@ -939,8 +939,8 @@ Game functions cited as the source of a machine.
 | `d2_OpenMarktstandPanel` | [Marktstand (market stall) trade panel loop](machines/ui/ui-d2-marktstand-panel.md) | source | RELOC |
 | `d2_OpenMeisterbriefDialog` | [Meisterbrief dialog dispatch](machines/ui/ui-d2-open-meisterbrief-dialog.md) | source | RELOC |
 | `d2_OpenPersonInfoPanel` | [Info panel slot (right side panel)](machines/ui/ui-d2-info-panel-open.md) | source | RELOC |
-| `d2_OpenPlayerBar` | [Player bar open (GOLD)](machines/ui/ui-d2-player-bar-open.md) | source | RELOC |
-| `d2_OpenPlayerBar` | [Town view and HUD](machines/ui/map-ui-hud.md) | source | RELOC |
+| `d2_InitPlayerBar` | [Player bar open (GOLD)](machines/ui/ui-d2-player-bar-open.md) | source | RELOC |
+| `d2_InitPlayerBar` | [Town view and HUD](machines/ui/map-ui-hud.md) | source | RELOC |
 | `d2_OpenPlayerStats` | [Player statistics panel tabs](machines/ui/ui-d2-player-stats-tabs.md) | source | RELOC |
 | `d2_OpenPokerDialog` | [Poker dialog form slot](machines/ui/ui-d2-poker-dialog-open.md) | source | RELOC |
 | `d2_OpenRathausGebInfo` | [Rathaus (town hall) building sale list](machines/ui/ui-d2-rathaus-geb-info.md) | source | RELOC |
@@ -952,14 +952,14 @@ Game functions cited as the source of a machine.
 | `d2_OpenTagesordnungDialog` | [Amt (office) chamber overview menu](machines/ui/ui-d2-amt-chamber-menu.md) | source | RELOC |
 | `d2_OpenTargetPicker` | [Office overview target picker](machines/ui/ui-d2-target-picker.md) | source | RELOC |
 | `d2_OpenTaschendiebstahlDialog` | [Angriff (attack) order dialog from the city map](machines/ui/ui-d2-taschendiebstahl-order-dialog.md) | source | RELOC |
-| `d2_OpenTradeSearch` | [Handel suchen (raw material search) dialog](machines/ui/ui-d2-trade-search.md) | source | RELOC |
+| `d2_RunRohstoffsuchenDialog` | [Handel suchen (raw material search) dialog](machines/ui/ui-d2-trade-search.md) | source | RELOC |
 | `d2_OpenTransporterInfoPanel` | [Info panel slot (right side panel)](machines/ui/ui-d2-info-panel-open.md) | source | RELOC |
 | `d2_OpenTutorialMainDialog` | [New game, mission and network screens](machines/ui/map-ui-session.md) | source | RELOC |
 | `d2_OpenTutorialMainDialog` | [Tutorial main dialog: open and wait for continue](machines/ui/ui-d2-tutorial-main-dialog.md) | source | RELOC |
 | `d2_OpenUeberfallDialog` | [City map order launchers (Razzia, Ueberfall, Friedhof Gehilfen)](machines/ui/ui-d2-city-map-order-launcher.md) | source | RELOC |
 | `d2_OpenVerhoerDialog` | [Orders and intrigue dialogs](machines/ui/map-ui-intrigue.md) | source | RELOC |
 | `d2_OpenVerhoerDialog` | [Verhoer (interrogation) privilege dialog](machines/ui/ui-d2-verhoer-dialog.md) | source | RELOC |
-| `d2_OpenWorkerRosterBook` | [Worker roster book (GOLD)](machines/ui/ui-d2-worker-roster-book.md) | native | SIZE_MISMATCH |
+| `d2_ShowPersonalbuch` | [Worker roster book (GOLD)](machines/ui/ui-d2-worker-roster-book.md) | native | SIZE_MISMATCH |
 | `d2_PauseGameLoop` | [Crafts overview](machines/crafts/crafts-overview.md) | source | RELOC |
 | `d2_PauseGameLoop` | [Game pause](machines/crafts/game-pause-loop.md) | source | RELOC |
 | `d2_Plot` | [Paintbox plot brush](machines/ui/ui-d2-plot-brush.md) | source | RELOC |
@@ -1170,7 +1170,7 @@ Game functions cited as the source of a machine.
 | `d2_RunNetLobbySetup` | [Lobby chat input toggle](machines/ui/ui-d2-net-lobby-setup-chat-input.md) | native | SIZE_MISMATCH |
 | `d2_RunNetLobbySetup` | [Lobby chat target selection](machines/ui/ui-d2-net-lobby-setup-chat-target.md) | native | SIZE_MISMATCH |
 | `d2_RunNetLobbySetup` | [Network lobby setup screen](machines/ui/ui-d2-net-lobby-setup.md) | native | SIZE_MISMATCH |
-| `d2_RunOfficeCandidateElection` | [Office candidate vote prompt](machines/ui/ui-d2-office-candidate-election.md) | source | RELOC |
+| `cut_ShowSessionDialog` | [Office candidate vote prompt](machines/ui/ui-d2-office-candidate-election.md) | source | RELOC |
 | `d2_RunOfficeDiscordDialog` | [Office discord dialog](machines/ui/ui-d2-office-discord-dialog.md) | source | RELOC |
 | `d2_RunOfficeDismissalDialog` | [Office dismissal dialog](machines/ui/ui-d2-office-dismissal-dialog.md) | source | RELOC |
 | `d2_RunOfficeFeudDialog` | [Office feud dialog](machines/ui/ui-d2-office-feud-dialog.md) | source | RELOC |
@@ -1256,9 +1256,9 @@ Game functions cited as the source of a machine.
 | `d2_RunTheatreCutscenePicker` | [Theatre cutscene picker (test menu)](machines/ui/ui-d2-theatre-cutscene-picker.md) | source | RELOC |
 | `d2_RunTischlereiInteriorHud` | [Tischlerei (joinery) interior HUD](machines/ui/ui-d2-tischlerei-interior-hud.md) | source | RELOC |
 | `d2_RunTischlereiInteriorHud` | [Workshop and guard rooms](machines/ui/map-ui-workshops.md) | source | RELOC |
-| `d2_RunTownViewFadeIn` | [Options menu fade transition (GOLD)](machines/ui/ui-d2-town-view-fade.md) | source | RELOC |
-| `d2_RunTownViewFadeIn` | [Town view and HUD](machines/ui/map-ui-hud.md) | source | RELOC |
-| `d2_RunTownViewReturn` | [Options menu fade transition (GOLD)](machines/ui/ui-d2-town-view-fade.md) | source | RELOC |
+| `d2_EnterMenuScreen` | [Options menu fade transition (GOLD)](machines/ui/ui-d2-town-view-fade.md) | source | RELOC |
+| `d2_EnterMenuScreen` | [Town view and HUD](machines/ui/map-ui-hud.md) | source | RELOC |
+| `d2_RestoreHudAfterPause` | [Options menu fade transition (GOLD)](machines/ui/ui-d2-town-view-fade.md) | source | RELOC |
 | `d2_RunTradeInventoryPanel` | [Handel/Transport panel (carts, storage and trade)](machines/ui/ui-d2-trade-inventory-panel.md) | native | RELOC |
 | `d2_RunTradeInventoryPanel` | [Trade panel: moving goods by click](machines/ui/ui-d2-trade-inventory-transfer.md) | native | RELOC |
 | `d2_RunTradeInventoryPanel` | [Trade panel: who may move goods in which direction](machines/ui/ui-d2-trade-panel-mode.md) | native | RELOC |
@@ -1394,7 +1394,7 @@ Game functions cited as the source of a machine.
 | `d2_SweepFadeOverlays` | [Full screen fade overlay](machines/ui/ui-d2-screen-fade-overlay.md) | source | RELOC |
 | `d2_SyncWareProduktionSlotGrid` | [Produktion stock grid slot](machines/ui/ui-d2-produktion-stock-slot.md) | source | RELOC |
 | `d2_SyncWareProduktionSlotGrid` | [Ware lane header of the stock grid](machines/ui/ui-d2-produktion-ware-lane-header.md) | source | RELOC |
-| `d2_TestTutorialFlag` | [Message filter mask bits](machines/ui/ui-d2-message-filter-mask.md) | source | RELOC |
+| `d2_IsPrivilegeMessageEnabled` | [Message filter mask bits](machines/ui/ui-d2-message-filter-mask.md) | source | RELOC |
 | `d2_TickFadeOverlays` | [Full screen fade overlay](machines/ui/ui-d2-screen-fade-overlay.md) | source | RELOC |
 | `d2_ToggleMessageFilterFlag` | [Message filter mask bits](machines/ui/ui-d2-message-filter-mask.md) | source | RELOC |
 | `d2_ToggleMessageFilterFlag` | [Windows and controls](machines/ui/map-ui-widgets.md) | source | RELOC |
@@ -1432,7 +1432,7 @@ Game functions cited as the source of a machine.
 | `d2_UpdateDealSummaryLog` | [Hit result log box](machines/ui/ui-d2-deal-summary-log.md) | source | RELOC |
 | `d2_UpdateDependencyDiagram` | [Books and lists](machines/ui/map-ui-books.md) | native | RELOC |
 | `d2_UpdateDependencyDiagram` | [Dependency diagram node state](machines/ui/ui-d2-dependency-node-state.md) | native | RELOC |
-| `d2_UpdateFloatingDamagePopups` | [Floating stat text over a character](machines/ui/ui-floating-stat-text.md) | source | RELOC |
+| `d2_UpdateFloatingStatTexts` | [Floating stat text over a character](machines/ui/ui-floating-stat-text.md) | source | RELOC |
 | `d2_UpdateFloatingStatTexts` | [Floating stat text over a character](machines/ui/ui-floating-stat-text.md) | source | RELOC |
 | `d2_UpdateFloatingStatTexts` | [Town view and HUD](machines/ui/map-ui-hud.md) | source | RELOC |
 | `d2_UpdateGauge` | [Person relation gauge widget](machines/ui/ui-relation-gauge.md) | source | RELOC |
@@ -1561,7 +1561,7 @@ Game functions cited as the source of a machine.
 | `d3_CleanupObjectDrawData` | [Scene object dispose sequence](machines/engine3d/d3-object-dispose.md) | source | RELOC |
 | `d3_CleanupObjectDrawData` | [Scene object unlink and teardown](machines/engine3d/d3-object-teardown.md) | source | RELOC |
 | `d3_ClearActionTimers` | [Floating stat text over a character](machines/ui/ui-floating-stat-text.md) | source | RELOC |
-| `d3_ClearObjectDrawRecord` | [Scene object dispose sequence](machines/engine3d/d3-object-dispose.md) | source | RELOC |
+| `d3_ReleaseObjectResources` | [Scene object dispose sequence](machines/engine3d/d3-object-dispose.md) | source | RELOC |
 | `d3_ClearSceneObjectCache` | [Interior hotspot status text slots](machines/ui/ui-d2-status-text-hotspot-cache.md) | source | EXACT |
 | `d3_ClearSceneState` | [Scene context (universe) slot lifecycle](machines/engine3d/d3-scene-context.md) | source | RELOC |
 | `d3_ClearSceneState` | [Universe state flags (released scene buffers)](machines/engine3d/d3-universe-state-flags.md) | source | RELOC |
@@ -1644,14 +1644,14 @@ Game functions cited as the source of a machine.
 | `d3_LockSurface` | [Drawing buffer lock (GOLD)](machines/engine3d/dd-gold-drawing-buffer.md) | source | RELOC |
 | `d3_LockSurface` | [Surface lock with lost surface recovery (GOLD)](machines/engine3d/dd-gold-surface-lock-retry.md) | source | RELOC |
 | `d3_MarkFloorUniformBlocks` | [Floor geometry dirty bit](machines/engine3d/d3-floor-geometry-dirty.md) | source | RELOC |
-| `d3_MarkGebaeudeGateFlagsCb` | [Scene object supermap flags (GOLD)](machines/engine3d/d3-object-supermap-flags.md) | source | RELOC |
+| `d3_ClassifyBuildingSceneObject` | [Scene object supermap flags (GOLD)](machines/engine3d/d3-object-supermap-flags.md) | source | RELOC |
 | `d3_PanCameraFromInput` | [Camera edge scrolling and scroll cursor](machines/engine3d/d3-camera-edge-pan.md) | native | RELOC |
 | `d3_ParseMatBlendMode` | [Text model block parser](machines/engine3d/d3-text-block-parser.md) | source | RELOC |
 | `d3_ParseTextBlock` | [Model, scene and texture files](machines/engine3d/map-engine3d-loading.md) | source | RELOC |
 | `d3_ParseTextBlock` | [Text model block parser](machines/engine3d/d3-text-block-parser.md) | source | RELOC |
 | `d3_PrecacheAllSceneTextures` | [Resource visit marks for memory count and precache](machines/engine3d/d3-resource-visit-marks.md) | source | RELOC |
 | `d3_PrecacheObjectTextures` | [Resource visit marks for memory count and precache](machines/engine3d/d3-resource-visit-marks.md) | source | EXACT |
-| `d3_PrecacheSceneTextures` | [Resource visit marks for memory count and precache](machines/engine3d/d3-resource-visit-marks.md) | source | RELOC |
+| `d3_PrecacheAllSceneTextures` | [Resource visit marks for memory count and precache](machines/engine3d/d3-resource-visit-marks.md) | source | RELOC |
 | `d3_PreloadLowPolyAnims` | [Animation stream preload and attach](machines/engine3d/d3-anim-stream-preload.md) | source | RELOC |
 | `d3_PrepareObjectMaterialClipPlane` | [Frame and scene rendering](machines/engine3d/map-engine3d-frame.md) | source | RELOC |
 | `d3_PrepareObjectMaterialClipPlane` | [Per-frame clip plane object (GOLD)](machines/engine3d/d3-gold-material-clip-plane.md) | source | RELOC |
@@ -1661,9 +1661,9 @@ Game functions cited as the source of a machine.
 | `d3_QuantizeImageOctree` | [Octree color quantization](machines/engine3d/d3-octree-color-quantize.md) | source | RELOC |
 | `d3_ReadObjectEvents` | [Scene and object script event table](machines/engine3d/d3-scene-event-table.md) | source | RELOC |
 | `d3_ReadRegistryConfig` | [Model LOD mode](machines/engine3d/d3-lod-mode.md) | source | RELOC |
-| `d3_RebuildFloorLightMask` | [Scene relight request (GOLD)](machines/engine3d/d3-gold-scene-lighting-update.md) | source | SIZE_MISMATCH |
+| `d3_UpdateFloorLighting` | [Scene relight request (GOLD)](machines/engine3d/d3-gold-scene-lighting-update.md) | source | SIZE_MISMATCH |
 | `d3_ReduceOctreeColors` | [Octree color quantization](machines/engine3d/d3-octree-color-quantize.md) | source | RELOC |
-| `d3_RefreshSceneForFlags` | [Universe state flags (released scene buffers)](machines/engine3d/d3-universe-state-flags.md) | source | RELOC |
+| `d3_InitUniverse` | [Universe state flags (released scene buffers)](machines/engine3d/d3-universe-state-flags.md) | source | RELOC |
 | `d3_ReleaseAGFMesh` | [Blended mesh of an animated model](machines/engine3d/d3-blended-mesh-lifecycle.md) | source | RELOC |
 | `d3_ReleaseAGFMesh` | [Cached AGF model reference count](machines/engine3d/d3-cached-model-refcount.md) | source | RELOC |
 | `d3_ReleaseAllRenderTextures` | [GOLD hicolor palette pool](machines/engine3d/d3-gold-hicolor-palette-pool.md) | source | RELOC |
@@ -1700,7 +1700,7 @@ Game functions cited as the source of a machine.
 | `d3_ResetMemoryCountFlags` | [Resource visit marks for memory count and precache](machines/engine3d/d3-resource-visit-marks.md) | source | RELOC |
 | `d3_ResetRenderStates` | [Render material state cache](machines/engine3d/d3-render-material-state.md) | source | RELOC |
 | `d3_ResetSceneState` | [Scene relight request (GOLD)](machines/engine3d/d3-gold-scene-lighting-update.md) | source | RELOC |
-| `d3_ResetSelectionBox` | [Drag selection box](machines/engine3d/d3-selection-box.md) | source | RELOC |
+| `d3_ClearSelectionBox` | [Drag selection box](machines/engine3d/d3-selection-box.md) | source | RELOC |
 | `d3_ResetSkyDomeVertices` | [Sky dome update and draw](machines/engine3d/d3-sky-dome-update.md) | native | NEAR_MATCHING |
 | `d3_ResetWorldSceneState` | [Camera and view](machines/engine3d/map-engine3d-camera.md) | source | RELOC |
 | `d3_ResetWorldSceneState` | [World and building view setup](machines/engine3d/d3-scene-view-context.md) | source | RELOC |
@@ -1721,7 +1721,7 @@ Game functions cited as the source of a machine.
 | `d3_SetFog` | [Scene fog and far plane cutoff](machines/engine3d/d3-fog-enable.md) | source | RELOC |
 | `d3_SetFogEnabled` | [Display device and options](machines/engine3d/map-engine3d-device.md) | source | RELOC |
 | `d3_SetFogEnabled` | [W-buffer depth mode switch](machines/engine3d/d3-wbuffer-mode.md) | source | RELOC |
-| `d3_SetFogParameters` | [Scene fog and far plane cutoff](machines/engine3d/d3-fog-enable.md) | source | RELOC |
+| `d3_SetFog` | [Scene fog and far plane cutoff](machines/engine3d/d3-fog-enable.md) | source | RELOC |
 | `d3_SetFogRange` | [Scene fog and far plane cutoff](machines/engine3d/d3-fog-enable.md) | source | RELOC |
 | `d3_SetHardwareRendering` | [Display device and options](machines/engine3d/map-engine3d-device.md) | source | RELOC |
 | `d3_SetHardwareRendering` | [Gold hardware rendering switch](machines/engine3d/d3-gold-hardware-rendering.md) | source | RELOC |
@@ -1732,7 +1732,7 @@ Game functions cited as the source of a machine.
 | `d3_SetRainEffectOptions` | [Rain effect option list](machines/engine3d/d3-rain-effect-options.md) | source | RELOC |
 | `d3_SetRainEffectOptions` | [Rain effect option list](machines/engine3d/d3-rain-effect-options.md) | source | RELOC |
 | `d3_SetRenderMaterialState` | [Render material state cache](machines/engine3d/d3-render-material-state.md) | source | RELOC |
-| `d3_SetSceneVisitFlags` | [Universe state flags (released scene buffers)](machines/engine3d/d3-universe-state-flags.md) | source | RELOC |
+| `d3_DeinitUniverse` | [Universe state flags (released scene buffers)](machines/engine3d/d3-universe-state-flags.md) | source | RELOC |
 | `d3_SetSkyLayerTransition` | [Sky layer alpha fade](machines/engine3d/d3-sky-layer-alpha-fade.md) | source | RELOC |
 | `d3_SetSnowEffectOptions` | [Snow effect lifecycle](machines/engine3d/d3-snow-effect.md) | source | RELOC |
 | `d3_SetSnowEffectOptions` | [Snow effect option list](machines/engine3d/d3-snow-effect-options.md) | source | RELOC |
@@ -1747,8 +1747,8 @@ Game functions cited as the source of a machine.
 | `d3_ShutdownSurfaceCache` | [GOLD render surface cache](machines/engine3d/d3-gold-surface-cache.md) | source | RELOC |
 | `d3_ShutdownTextures` | [Texture bank reload and shutdown](machines/engine3d/d3-texture-bank-reload.md) | source | RELOC |
 | `d3_SpawnBombObject` | [Thrown bomb slot](machines/engine3d/cut-active-bombs.md) | source | RELOC |
-| `d3_SpawnModelObject` | [GOLD model object creation](machines/engine3d/d3-spawn-model-object.md) | source | RELOC |
-| `d3_SpawnModelObject` | [Scene object spawn and node kind](machines/engine3d/d3-object-spawn.md) | source | RELOC |
+| `d3_CreateSceneModelObject` | [GOLD model object creation](machines/engine3d/d3-spawn-model-object.md) | source | RELOC |
+| `d3_CreateSceneModelObject` | [Scene object spawn and node kind](machines/engine3d/d3-object-spawn.md) | source | RELOC |
 | `d3_SpawnObject` | [Scene object spawn and node kind](machines/engine3d/d3-object-spawn.md) | source | RELOC |
 | `d3_SpawnObject` | [Scene objects](machines/engine3d/map-engine3d-objects.md) | source | RELOC |
 | `d3_SpawnRockDebrisEffect` | [Particle effect object lifecycle](machines/engine3d/d3-particle-effect-lifecycle.md) | source | RELOC |
@@ -1767,7 +1767,7 @@ Game functions cited as the source of a machine.
 | `d3_StopCameraFlight` | [Scripted camera animation](machines/engine3d/d3-camera-animation.md) | source | RELOC |
 | `d3_StoreSurfaceCacheSlot` | [GOLD render surface cache](machines/engine3d/d3-gold-surface-cache.md) | source | RELOC |
 | `d3_ToggleObjectHighlightCallback` | [Node kind 5 and 6 switch](machines/engine3d/d3-object-highlight-mode.md) | source | RELOC |
-| `d3_ToggleObjectLightNodes` | [Scene object hide and light kind toggle](machines/engine3d/d3-object-kind-toggle.md) | source | RELOC |
+| `d3_ToggleObjectHighlightCallback` | [Scene object hide and light kind toggle](machines/engine3d/d3-object-kind-toggle.md) | source | RELOC |
 | `d3_ToggleSceneObjFlag` | [Daily lamp fade stage](machines/engine3d/d3-daylight-lamp-stage.md) | source | RELOC |
 | `d3_TraceTerrainSegment` | [Cannonball flight state](machines/engine3d/d3-projectile-flight.md) | source | RELOC |
 | `d3_TriggerFriedhofChatScript` | [Friedhof bystander chat cooldown](machines/ui/ui-friedhof-chat-cooldown.md) | source | RELOC |
@@ -1842,7 +1842,7 @@ Game functions cited as the source of a machine.
 | `d3_UpdateObjectLodAndLighting` | [Object LOD page selection](machines/engine3d/d3-object-lod-select.md) | source | RELOC |
 | `d3_UpdateObjectLodMesh` | [Object LOD page selection](machines/engine3d/d3-object-lod-select.md) | source | RELOC |
 | `d3_UpdateObjectShadowMaps` | [Shadow map slot per object and light](machines/engine3d/d3-shadow-map-slot.md) | source | RELOC |
-| `d3_UpdateObjectTrackPose` | [Attach point binding and child pose](machines/engine3d/d3-child-anim-pose.md) | native | SIZE_MISMATCH |
+| `d3_UpdateObjectAnimPose` | [Attach point binding and child pose](machines/engine3d/d3-child-anim-pose.md) | native | SIZE_MISMATCH |
 | `d3_UpdateParticleEmitter` | [Continuous spark particle respawn](machines/engine3d/d3-spark-particle-respawn.md) | source | RELOC |
 | `d3_UpdateParticleSystem` | [Bouncing particle system](machines/engine3d/d3-bounce-particle-system.md) | native | SIZE_MISMATCH |
 | `d3_UpdateParticleTimeAndAlpha` | [Emitter particle life phases](machines/engine3d/d3-emitter-particle-life.md) | source | RELOC |
@@ -1854,8 +1854,8 @@ Game functions cited as the source of a machine.
 | `d3_UpdateSceneDetailLevel` | [Terrain mesh detail step](machines/engine3d/d3-floor-detail-level.md) | source | RELOC |
 | `d3_UpdateSceneDetailLevel` | [Terrain, sky and light](machines/engine3d/map-engine3d-terrain.md) | source | RELOC |
 | `d3_UpdateSceneLightFlickers` | [Flickering lights](machines/engine3d/d3-light-flicker.md) | source | RELOC |
-| `d3_UpdateSceneLighting` | [Frame and scene rendering](machines/engine3d/map-engine3d-frame.md) | source | RELOC |
-| `d3_UpdateSceneLighting` | [Scene relight request (GOLD)](machines/engine3d/d3-gold-scene-lighting-update.md) | source | RELOC |
+| `UpdateSceneLighting` | [Frame and scene rendering](machines/engine3d/map-engine3d-frame.md) | source | RELOC |
+| `UpdateSceneLighting` | [Scene relight request (GOLD)](machines/engine3d/d3-gold-scene-lighting-update.md) | source | RELOC |
 | `d3_UpdateSceneObjectAnimCallback` | [Animation slot blend weight fade](machines/engine3d/d3-anim-slot-weight-fade.md) | native | SIZE_MISMATCH |
 | `d3_UpdateSceneObjectAnimCallback` | [Animation slot node follow window](machines/engine3d/d3-anim-slot-node-follow.md) | native | SIZE_MISMATCH |
 | `d3_UpdateSceneObjectAnimCallback` | [Model animation slot playback](machines/engine3d/d3-anim-slot-playback.md) | native | SIZE_MISMATCH |
@@ -1948,9 +1948,9 @@ Game functions cited as the source of a machine.
 | `dd_UnlockDrawingBuffer` | [Drawing buffer lock (GOLD)](machines/engine3d/dd-gold-drawing-buffer.md) | source | RELOC |
 | `DispatchLogOutput` | [Log output sink selection](machines/runtime/runtime-err-log-output-sinks.md) | source | RELOC |
 | `DumpErrorContext` | [Error context stack](machines/runtime/runtime-err-context-stack.md) | source | RELOC |
-| `ecmd_ExitScript` | [Event script slot lifecycle](machines/events/script-slot-lifecycle.md) | source | RELOC |
+| `StopScript` | [Event script slot lifecycle](machines/events/script-slot-lifecycle.md) | source | RELOC |
 | `ecmd_RunScriptInt` | [Script start line](machines/events/script-run-line.md) | source | RELOC |
-| `ecmd_RunScriptWithArgument` | [Script start line](machines/events/script-run-line.md) | source | RELOC |
+| `ecmd_RunScriptInt` | [Script start line](machines/events/script-run-line.md) | source | RELOC |
 | `ecmd_SetBlocked` | [Scene object supermap flags (GOLD)](machines/engine3d/d3-object-supermap-flags.md) | source | RELOC |
 | `ecmd_SetTransient` | [Scene object supermap flags (GOLD)](machines/engine3d/d3-object-supermap-flags.md) | source | RELOC |
 | `ecmd_SetTransient` | [Scene objects](machines/engine3d/map-engine3d-objects.md) | source | RELOC |
@@ -1963,13 +1963,13 @@ Game functions cited as the source of a machine.
 | `evt_AllocScriptEngineBuffers` | [Event scripts overview](machines/events/events-overview.md) | native | RELOC |
 | `evt_AllocScriptEngineBuffers` | [Script expression evaluator](machines/events/script-expression-eval.md) | native | RELOC |
 | `evt_AllocScriptEngineBuffers` | [Script keyword dispatch](machines/events/script-keyword-dispatch.md) | native | RELOC |
-| `evt_BindScriptCallArguments` | [Script call frame stack](machines/events/script-call-frame-stack.md) | source | RELOC |
+| `evt_EnterFunction` | [Script call frame stack](machines/events/script-call-frame-stack.md) | source | RELOC |
 | `evt_CallScriptFunction` | [Script start line](machines/events/script-run-line.md) | native | RELOC |
 | `evt_ClearScriptFlowState` | [Script step mode](machines/events/script-step-mode.md) | source | RELOC |
 | `evt_CloseAllScripts` | [Event script slot lifecycle](machines/events/script-slot-lifecycle.md) | source | RELOC |
 | `evt_EnterFunction` | [Script call frame stack](machines/events/script-call-frame-stack.md) | source | RELOC |
 | `evt_EvaluateExpression` | [Script expression evaluator](machines/events/script-expression-eval.md) | source | RELOC |
-| `evt_EvaluateScriptExpression` | [Script expression evaluator](machines/events/script-expression-eval.md) | source | RELOC |
+| `evt_EvaluateExpression` | [Script expression evaluator](machines/events/script-expression-eval.md) | source | RELOC |
 | `evt_ExecuteCommand` | [Script engine command call](machines/events/script-command-call.md) | source | RELOC |
 | `evt_ExecuteStatements` | [Event script slot lifecycle](machines/events/script-slot-lifecycle.md) | source | RELOC |
 | `evt_ExecuteStatements` | [Script keyword dispatch](machines/events/script-keyword-dispatch.md) | source | RELOC |
@@ -1989,7 +1989,7 @@ Game functions cited as the source of a machine.
 | `evt_RunScript` | [Event script slot lifecycle](machines/events/script-slot-lifecycle.md) | source | RELOC |
 | `evt_RunScript` | [Script start line](machines/events/script-run-line.md) | source | RELOC |
 | `evt_RunScript` | [Script step mode](machines/events/script-step-mode.md) | source | RELOC |
-| `evt_RunScriptCommandLine` | [Script start line](machines/events/script-run-line.md) | source | RELOC |
+| `evt_RunScriptLine` | [Script start line](machines/events/script-run-line.md) | source | RELOC |
 | `evt_RunScriptLine` | [Script start line](machines/events/script-run-line.md) | source | RELOC |
 | `evt_SetScriptFlowState1` | [Script step mode](machines/events/script-step-mode.md) | source | RELOC |
 | `evt_SetScriptFlowState2` | [Script step mode](machines/events/script-step-mode.md) | source | RELOC |
@@ -2004,8 +2004,8 @@ Game functions cited as the source of a machine.
 | `FadeMasterVolume` | [Sound and music overview](machines/audio/audio-overview.md) | source | RELOC |
 | `FreeVideoListNode` | [Movie playback client](machines/ui/ui-video-client-lifecycle.md) | source | RELOC |
 | `GetDebugRecordByIndex` | [Crash dump frame line filter](machines/runtime/runtime-err-crash-frame-filter.md) | source | EXACT |
-| `gfx_CreateSurface` | [Surface creation by storage flags and pixel format](machines/ui/ui-gfx-create-surface.md) | native | STUB |
-| `gfx_CreateSurface` | [Surfaces, shapes and start-up](machines/ui/map-ui-drawing.md) | native | STUB |
+| `d2_CreateSurface` | [Surface creation by storage flags and pixel format](machines/ui/ui-gfx-create-surface.md) | native | STUB |
+| `d2_CreateSurface` | [Surfaces, shapes and start-up](machines/ui/map-ui-drawing.md) | native | STUB |
 | `gm_AddObjekt` | [Objekt (object) record lifecycle](machines/game-core/gm-objekt-lifecycle.md) | source | RELOC |
 | `gm_AddTime` | [All systems of the game](machines/app/game-systems.md) | source | EXACT |
 | `gm_AddTime` | [Game clock and season](machines/game-core/gm-game-clock.md) | source | EXACT |
@@ -2099,9 +2099,9 @@ Game functions cited as the source of a machine.
 | `gm_ComputeCannonShot` | [Fights and movement](machines/game-rules/map-game-rules-combat.md) | source | RELOC |
 | `gm_ConsumeRandomEntitySlotBit` | [Entity defect levels](machines/game-rules/entity-defect-flags.md) | source | RELOC |
 | `gm_CreateBuildingEntity` | [Gebaeude (building) record lifecycle](machines/game-core/gm-gebaeude-lifecycle.md) | native | SIZE_MISMATCH |
-| `gm_CreateCharacterEntity` | [Character entity creation](machines/game-rules/character-entity-create.md) | native | SIZE_MISMATCH |
-| `gm_CreateCharacterEntity` | [Character kind changes](machines/game-rules/entity-kind-lifecycle.md) | native | SIZE_MISMATCH |
-| `gm_CreateCharacterEntity` | [People and dynasties](machines/game-rules/map-game-rules-people.md) | native | SIZE_MISMATCH |
+| `gm_AllocClientSpieler` | [Character entity creation](machines/game-rules/character-entity-create.md) | native | SIZE_MISMATCH |
+| `gm_AllocClientSpieler` | [Character kind changes](machines/game-rules/entity-kind-lifecycle.md) | native | SIZE_MISMATCH |
+| `gm_AllocClientSpieler` | [People and dynasties](machines/game-rules/map-game-rules-people.md) | native | SIZE_MISMATCH |
 | `gm_DamageRandomBuilding` | [Random turn event handlers 0x1d to 0x2c, 0x31 and 0x36 to 0x38](machines/game-rules/entity-turn-event-handlers-1d-38.md) | source | RELOC |
 | `gm_DaytimeMinutesBetween` | [Game clock and season](machines/game-core/gm-game-clock.md) | source | UNKNOWN |
 | `gm_DealInitialCards` | [Card deck slot owner](machines/game-rules/card-deck-slot.md) | source | RELOC |
@@ -2276,7 +2276,7 @@ Game functions cited as the source of a machine.
 | `gm_InitCardGame` | [Tavern games](machines/game-rules/map-game-rules-games.md) | source | RELOC |
 | `gm_InitDisasterState` | [Random disaster scheduler](machines/game-rules/disaster-scheduler.md) | source | RELOC |
 | `gm_InitObjektHersteller` | [gm_Open load sequence](machines/game-core/gm-open-load-sequence.md) | source | EXACT |
-| `gm_InitShuffledIndexPool` | [Duel shuffled index pool](machines/cutscenes/gm-cyclic-shuffled-index.md) | source | RELOC |
+| `cut_InitShufflePool` | [Duel shuffled index pool](machines/cutscenes/gm-cyclic-shuffled-index.md) | source | RELOC |
 | `gm_InitWeatherWave` | [Daily weather roll](machines/game-rules/weather-day.md) | source | RELOC |
 | `gm_IsDiceStageValid` | [Dice game player stage](machines/game-rules/dice-game-player-stage.md) | source | RELOC |
 | `gm_IsNpcEntityState` | [Character kind changes](machines/game-rules/entity-kind-lifecycle.md) | source | EXACT |
@@ -2290,7 +2290,7 @@ Game functions cited as the source of a machine.
 | `gm_KillSpieler` | [Spieler (character) slot lifecycle](machines/game-core/gm-spieler-slot-lifecycle.md) | source | RELOC |
 | `gm_KillSpieler` | [Spieler (character) slot lifecycle](machines/game-core/gm-spieler-slot-lifecycle.md) | source | RELOC |
 | `gm_LoadHistoricalTable` | [Historical entry cursor](machines/game-rules/historical-entry-cursor.md) | source | RELOC |
-| `gm_LookupPortraitSpec` | [Custom portrait head set ring](machines/characters/gm-portrait-scratch-ring.md) | native | SIZE_MISMATCH |
+| `gm_SelectEntityHeadSet` | [Custom portrait head set ring](machines/characters/gm-portrait-scratch-ring.md) | native | SIZE_MISMATCH |
 | `gm_NextCyclicShuffledIndex` | [Duel shuffled index pool](machines/cutscenes/gm-cyclic-shuffled-index.md) | source | RELOC |
 | `gm_NextEntityQueryMatch` | [gm_ff_Objekt object query iterator](machines/game-core/gm-objekt-query-iterator.md) | source | RELOC |
 | `gm_NextEntityQueryMatch` | [Object query traversal stack](machines/game-core/gm-objekt-query-traversal.md) | source | RELOC |
@@ -2366,7 +2366,7 @@ Game functions cited as the source of a machine.
 | `gm_StepCardGameRound` | [Tavern card game session](machines/game-rules/card-game-session.md) | source | RELOC |
 | `gm_StepCardGameRound` | [Tavern games](machines/game-rules/map-game-rules-games.md) | source | RELOC |
 | `gm_StepCityPopulation` | [City population drift](machines/game-rules/city-population.md) | source | RELOC |
-| `gm_SubmitCrimeReport` | [Crime report attempt](machines/game-rules/crime-report-attempt.md) | source | RELOC |
+| `gm_TryRecordCrime` | [Crime report attempt](machines/game-rules/crime-report-attempt.md) | source | RELOC |
 | `gm_SubObjectNoKill` | [Objekt (object) record lifecycle](machines/game-core/gm-objekt-lifecycle.md) | source | RELOC |
 | `gm_SubObjekt` | [Objekt (object) record lifecycle](machines/game-core/gm-objekt-lifecycle.md) | source | EXACT |
 | `gm_TickStampedItems` | [Rounds, time and weather](machines/game-rules/map-game-rules-time.md) | source | RELOC |
@@ -3205,11 +3205,11 @@ Game functions cited as the source of a machine.
 | `sb_CheckVoicePlaying` | [Sample voice playback](machines/audio/voice-playback.md) | source | RELOC |
 | `sb_EnsureSampleMemory` | [Sound effect sample bank](machines/audio/sb-sample-bank.md) | source | RELOC |
 | `sb_FindOldestUnusedSample` | [Sound effect sample bank](machines/audio/sb-sample-bank.md) | source | RELOC |
-| `sb_InitializeVoicePlayback` | [sb_StartVoice start sequence](machines/audio/voice-start.md) | source | RELOC |
+| `sb_StartVoice` | [sb_StartVoice start sequence](machines/audio/voice-start.md) | source | RELOC |
 | `sb_LoadEntry` | [Sound effect sample bank](machines/audio/sb-sample-bank.md) | source | RELOC |
 | `sb_LoadSampleBank` | [Sound and music overview](machines/audio/audio-overview.md) | source | RELOC |
 | `sb_LoadSampleBank` | [Sound effect sample bank](machines/audio/sb-sample-bank.md) | source | RELOC |
-| `sb_LoadSampleBankFromFile` | [Sound effect sample bank](machines/audio/sb-sample-bank.md) | source | RELOC |
+| `sb_LoadSampleBank` | [Sound effect sample bank](machines/audio/sb-sample-bank.md) | source | RELOC |
 | `sb_ReleaseSampleBank` | [Sound effect sample bank](machines/audio/sb-sample-bank.md) | source | RELOC |
 | `sb_ResetVoice` | [Sample voice playback](machines/audio/voice-playback.md) | source | RELOC |
 | `sb_ResumeOrStartVoice` | [Sample voice playback](machines/audio/voice-playback.md) | source | RELOC |
@@ -3283,7 +3283,7 @@ Game functions cited as the source of a machine.
 | `sim_ClaimResident` | [Citizen reserved for hiring flag](machines/game-core/gm-spieler-reserved-flag.md) | source | UNKNOWN |
 | `sim_CreateCitizen` | [Citizen creation by flags](machines/game-core/sim-create-citizen.md) | source | EXACT |
 | `sim_CreateCitizenClient` | [Citizen creation by flags](machines/game-core/sim-create-citizen.md) | source | RELOC |
-| `sim_CreateCitizenFromFlags` | [Citizen creation by flags](machines/game-core/sim-create-citizen.md) | source | RELOC |
+| `sim_CreateCitizenClient` | [Citizen creation by flags](machines/game-core/sim-create-citizen.md) | source | RELOC |
 | `sim_FindAndMatchParents` | [Random parent pair search](machines/game-core/sim-find-and-match-parents.md) | source | RELOC |
 | `sim_FindAndMatchParents` | [Random parent pair search](machines/game-core/sim-find-and-match-parents.md) | source | RELOC |
 | `sim_LoadBmpShape` | [Character name table lifecycle](machines/game-core/gm-head-icon-table.md) | source | RELOC |

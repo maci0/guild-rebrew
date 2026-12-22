@@ -24,7 +24,7 @@ void d3_WriteSceneFile(int, int);
 
 /* ADDRESS: GOLD 0x00519ad0 */
 /* ADDRESS: GOLDDE 0x00519aa0 */
-void ls_ResolveSavedSceneRefs(void)
+void ls_RebindSavedSceneRefs(void)
 {
 	int saved_context_index;
 	int building_or_reference_index;
@@ -63,7 +63,7 @@ void ls_ResolveSavedSceneRefs(void)
 
 /* ADDRESS: GOLD 0x00519b80 */
 /* ADDRESS: GOLDDE 0x00519b50 */
-int ls_SaveSceneWithBuildingIds(int scene_stream)
+int gm_SaveSceneSnapshot(int scene_stream)
 {
 	int saved_context_index;
 	int building_index;

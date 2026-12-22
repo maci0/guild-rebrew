@@ -17,7 +17,7 @@ extern unsigned int shp_HalfPixelMask32;
  * (docs/handwritten-asm.md). NOASM builds a C version. */
 /* ADDRESS: GOLD 0x0047cef0 */
 /* ADDRESS: GOLDDE 0x0047cf00 */
-void d2_BlitRleShape16(int x, int y, int dstBase, void* shape)
+void d2_BlitRleSprite(int x, int y, int dstBase, int shape)
 {
 #ifdef NOASM
 	unsigned int* dst;

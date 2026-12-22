@@ -32,7 +32,7 @@ int d2_CalcTextWidth(const char* text, int font);
 #define ACTIVE_TOOLTIP_OFFSET (*(int*) 0x5febac)
 #define ACTIVE_TOOLTIP_IMAGE (*(int*) 0x5fe758)
 #define ACTIVE_RESET d2_ResetSelectedControl
-#define ACTIVE_DESTROY d2_DestroyGuiElement
+#define ACTIVE_DESTROY d2_DestroyElement
 #define ACTIVE_MOVE d2_MoveElement
 #define ACTIVE_CREATE d2_CreateElementAt
 #define ACTIVE_SET_FIELD d2_SetFieldEntryText

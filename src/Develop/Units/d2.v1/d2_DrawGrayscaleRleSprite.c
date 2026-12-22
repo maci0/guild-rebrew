@@ -29,8 +29,8 @@ typedef struct Surf16 {
 } Surf16;
 
 #if defined(REBREW_GOLD)
-void d3_UnpackSurfaceRgb(int, unsigned char*, unsigned char*, unsigned char*);
-unsigned int d3_PackSurfaceRgb(unsigned int, unsigned int, unsigned int);
+void gfx_UnpackPixelRgb(int, unsigned char*, unsigned char*, unsigned char*);
+unsigned int d2_PackColorForPixelFormat(unsigned int, unsigned int, unsigned int);
 #else
 void gfx_UnpackPixelRgb(int, unsigned char*, unsigned char*, unsigned char*);
 short d2_PackColorForPixelFormat(int, int, int);
@@ -64,9 +64,9 @@ void d2_DrawGrayscaleRleSprite(int x, int y, Surf16* s, Block* b)
 			p += seg->offset >> 1;
 			for (k = 0; k < seg->count; k++) {
 #if defined(REBREW_GOLD)
-				d3_UnpackSurfaceRgb(*px, &cb, &cg, &cr);
+				gfx_UnpackPixelRgb(*px, &cb, &cg, &cr);
 				v = (((float) cr + (float) cb) * flt_0_2 + (float) cg * 0.59f);
-				*p = d3_PackSurfaceRgb(v, v, v);
+				*p = d2_PackColorForPixelFormat(v, v, v);
 #else
 				gfx_UnpackPixelRgb(*px, &cb, &cg, &cr);
 				v = (((double) cr + (double) cb) * 0.2 + (double) cg * dbl_0_59);

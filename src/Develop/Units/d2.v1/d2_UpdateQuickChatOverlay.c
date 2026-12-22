@@ -21,7 +21,7 @@ void d2_SetForm(int, int);
 int io_AppendText(char*, ...);
 
 #if defined(REBREW_GOLD)
-#define QUICK_DESTROY d2_FreeWindowSlot
+#define QUICK_DESTROY d2_DestroyForm
 #else
 #define QUICK_DESTROY d2_DestroyForm
 #endif

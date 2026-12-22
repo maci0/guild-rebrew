@@ -1,5 +1,5 @@
 int m_is_tracked(void*);
-void d3_DestroyEffect(int);
+void d3_FreeMeshObject(int);
 void evt_LogScriptError(int, int, int);
 
 extern char* evt_CurrentScript;
@@ -10,7 +10,7 @@ int ecmd_KillEmitter(int* p)
 	int g;
 
 	if (m_is_tracked((void*) *p) != 0) {
-		d3_DestroyEffect(*p);
+		d3_FreeMeshObject(*p);
 		return 0;
 	}
 	g = *(int*) &evt_CurrentScript;

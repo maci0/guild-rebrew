@@ -53,8 +53,11 @@ struct D3_BOUNDING_OBJ {
 	int x218;
 };
 
-void d3_TransformPointToView(D3_BOUNDING_OBJ* o, int arg, int* p, D3_SPHERE_VEC4* out);
+#if defined(REBREW_GOLD)
+void d3_TransformPointToRef(D3_BOUNDING_OBJ* o, int arg, int* p, D3_SPHERE_VEC4* out);
+#else
 void d3_TransformPointToRef(D3_BOUNDING_OBJ* o, char* arg, int* p, D3_SPHERE_VEC4* out);
+#endif
 void d3_UpdateObjectCameraTransform(D3_BOUNDING_OBJ* o, int arg, int z);
 
 #if defined(REBREW_GOLD)
@@ -78,7 +81,7 @@ char d3_GetObjectBoundingSphere(D3_BOUNDING_OBJ* o, int arg, D3_SPHERE_VEC4* out
 	ok = 0;
 	if (o != 0 && (out != 0 || radius != 0)) {
 		if (o->x218 == 0) {
-			d3_TransformPointToView(o, arg, &o->x4c, &c);
+			d3_TransformPointToRef(o, arg, &o->x4c, &c);
 			r = o->radius;
 			goto done;
 		}

@@ -1,13 +1,13 @@
 #include "Develop/Units/d3/d3_object.h"
-int d3_GetSceneContextIndex(char*);
+int d3_GetContextIndex(char*);
 void d3_SelectSceneContext(int, int);
-char* d3_SpawnModelObject(int, float*, float*, int);
+char* d3_CreateSceneModelObject(int, float*, float*, int);
 void d3_UpdateObjectLighting(char*);
 void d3_AttachObjectBone(char*, char*);
 extern int d3_CurrentContextIndex;
 /* ADDRESS: GOLD 0x00406c60 */
 /* ADDRESS: GOLDDE 0x00406c60 */
-void ch_SetAttachedObject(char* owner, int selector, int id)
+void ch_SetBodyAttachment(char* owner, int selector, int id)
 {
 	char** slot = 0;
 	float position[4] = {0, 0, 0, 0};
@@ -25,12 +25,12 @@ void ch_SetAttachedObject(char* owner, int selector, int id)
 	}
 	if (id) {
 		previous = d3_CurrentContextIndex;
-		d3_SelectSceneContext(d3_GetSceneContextIndex(*(char**) (owner + 0x88)), 1);
+		d3_SelectSceneContext(d3_GetContextIndex(*(char**) (owner + 0x88)), 1);
 		if (*slot) {
 			d3_DestroyObject((D3_OBJECT*) *slot);
 			*slot = 0;
 		}
-		*slot = d3_SpawnModelObject(*(int*) (owner + 0x34), position, rotation, id);
+		*slot = d3_CreateSceneModelObject(*(int*) (owner + 0x34), position, rotation, id);
 		if (!*slot) {
 			d3_SelectSceneContext(previous, 1);
 			return;
@@ -53,7 +53,7 @@ void ch_SetAttachedObject(char* owner, int selector, int id)
 		return;
 	}
 	previous = d3_CurrentContextIndex;
-	d3_SelectSceneContext(d3_GetSceneContextIndex(*(char**) (owner + 0x88)), 1);
+	d3_SelectSceneContext(d3_GetContextIndex(*(char**) (owner + 0x88)), 1);
 	if (*slot) {
 		d3_DestroyObject((D3_OBJECT*) *slot);
 		*slot = 0;

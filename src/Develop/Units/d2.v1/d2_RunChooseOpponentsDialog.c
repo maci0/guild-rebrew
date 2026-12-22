@@ -35,9 +35,6 @@ int d2_GetControlValue(int);
 void d2_DestroyForm(int);
 
 #if defined(REBREW_GOLD)
-#define d2_CenterDialogWindows d2_CenterTopLevelWindows
-#define d2_DestroyForm d2_FreeWindowSlot
-#define d2_InitWindowBounds d2_UpdateWindowSpriteBounds
 #define OPPONENTS_WINDOW_HEIGHT (*(short*) (d2_CurrentWindow + 0xa))
 #define OPPONENTS_NAME_FORMAT "%s %c"
 #define OPPONENTS_ACCEPT_ACTION 0

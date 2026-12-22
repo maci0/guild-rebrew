@@ -5,11 +5,11 @@
   "parent": "map-game-rules-people",
   "subsystem": "game-rules",
   "kind": "sequence",
-  "summary": "gm_CreateCharacterEntity (Gold) claims one of the 768 entity slots and fills a new character. Preset characters and rulers take short paths. Everyone else is built from the parents when both exist, otherwise as a founder with a new family id.",
+  "summary": "gm_AllocClientSpieler (Gold) claims one of the 768 entity slots and fills a new character. Preset characters and rulers take short paths. Everyone else is built from the parents when both exist, otherwise as a founder with a new family id.",
   "sources": [
     {
       "file": "src/Develop/DieGildeAddOn/game/gm_CreateCharacterEntity.c",
-      "function": "gm_CreateCharacterEntity",
+      "function": "gm_AllocClientSpieler",
       "module": "GOLD",
       "va": "0x00507690",
       "basis": "native"
@@ -99,7 +99,7 @@
   "events": [
     {
       "id": "create",
-      "label": "gm_CreateCharacterEntity(kind, mother, father, ...)",
+      "label": "gm_AllocClientSpieler(kind, mother, father, ...)",
       "doc": "The game needs a new person: a townsman at start, a newborn child, a player or a ruler."
     }
   ],

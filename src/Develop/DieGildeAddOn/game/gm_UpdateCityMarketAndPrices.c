@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 void gm_PackGameTime(int*, char*);
-void gm_UpdateCityMarketStock(int);
+void gm_UpdateMarketStockSlots(int);
 void cm_SendRandomMarktSlotDelta(int);
 /* DATA TODO: native .data virtual-tail city table0x7e3fa0 stride0x2f4,
  * city outputs0x7d6a60 stride0x2a90, item records through0x2a90;
@@ -130,7 +130,7 @@ void gm_UpdateCityMarketAndPrices(int town_index, int* time_source)
 		item_kind = *(unsigned char*) ((unsigned char*) g_item_def_table + *(unsigned short*) (p - 12) * 64 +
 									   *(unsigned short*) (p - 12));
 		if (item_kind != 0x17 && item_kind != 0x25) {
-			population_demand = gm_CalcMarketPopulationDemand(town_index, slot_index);
+			population_demand = gm_CalcTownSlotTargetStock(town_index, slot_index);
 			*(float*) (p - 4) = (((double) population_demand - *(float*) (p - 4)) * 0.5 + *(float*) (p - 4));
 		}
 		if (town_index == gm_ActiveTownIndex) {
@@ -139,7 +139,7 @@ void gm_UpdateCityMarketAndPrices(int town_index, int* time_source)
 		else {
 			p[1] = p[0];
 		}
-		*(float*) (p + 2) = gm_CalcMarketPriceFactor(town_index, slot_index);
+		*(float*) (p + 2) = gm_CalcMarketSlotPrice(town_index, slot_index);
 		if (*(char*) (p + 4)) {
 			*(float*) (p - 4) = p[1];
 		}
@@ -149,7 +149,7 @@ void gm_UpdateCityMarketAndPrices(int town_index, int* time_source)
 		p[-6] = 0;
 	}
 	if (nt_ClientSocket == -1) {
-		gm_UpdateCityMarketStock(town_index);
+		gm_UpdateMarketStockSlots(town_index);
 		cm_SendRandomMarktSlotDelta(town_index);
 	}
 }

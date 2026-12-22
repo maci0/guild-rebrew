@@ -84,7 +84,7 @@ stateDiagram-v2
 | `d2_UpdateFloatingStatTexts` | C source | RELOC | GOLDTL `0x004cfca0` | [`d2_UpdateFloatingStatTexts.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateFloatingStatTexts.c) |
 | `d3_ScheduleActionTimer` | C source | RELOC | GOLDTL `0x004cfc40` | [`d3_ScheduleActionTimer.c`](../../../../src/Develop/Units/d3/d3_ScheduleActionTimer.c) |
 | `d3_ClearActionTimers` | C source | RELOC | GOLDTL `0x004cfe20` | [`d3_ClearActionTimers.c`](../../../../src/Develop/Units/d3/d3_ClearActionTimers.c) |
-| `d2_UpdateFloatingDamagePopups` | C source | RELOC | GOLD `0x004cee20` | [`d2_UpdateFloatingDamagePopups.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateFloatingDamagePopups.c) |
+| `d2_UpdateFloatingStatTexts` | C source | RELOC | GOLD `0x004cee20` | [`d2_UpdateFloatingDamagePopups.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateFloatingDamagePopups.c) |
 
 ## Notes
 
@@ -92,5 +92,5 @@ stateDiagram-v2
 - If d2_CreateShowTxtElement returns -1 the slot stays without an element, still loses 0.5 per update and a new create is tried on the next update; when its speed reaches 0 the code calls d2_DestroyElement(-1) (line 66). The model does not show that failure.
 - d3_ScheduleActionTimer does nothing when all 16 slots are in use.
 - The ADDRESS comments in the two d3 files name GOLDDETL only. The GOLDTL addresses come from functions.tsv (both RELOC). GOLDDETL: d2_UpdateFloatingStatTexts 0x004bd180.
-- d2_UpdateFloatingDamagePopups (GOLD 0x004cee20) is the GOLD version on the same slots. Its unstyled text is "-%i" where the other editions show the plain number.
+- d2_UpdateFloatingStatTexts (GOLD 0x004cee20) is the GOLD version on the same slots. Its unstyled text is "-%i" where the other editions show the plain number.
 - d3_ScheduleActionTimer does not write the handle; it relies on the -1 left by expiry or d3_ClearActionTimers. When duration / (owner +0x1c * 0.01) truncates to 0 the slot keeps ticks 0 and stays free although owner, speed and arg were written.

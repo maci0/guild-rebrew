@@ -1,6 +1,6 @@
 /* ADDRESS: GOLD 0x00504100 */
 /* ADDRESS: GOLDDE 0x00504100 */
-int gm_MapJobClassToSkillPair(unsigned int jobClass, int* primarySkill, int* secondarySkill)
+int gm_GetJobTrainingAttributes(unsigned int jobClass, int* primarySkill, int* secondarySkill)
 {
 	switch (jobClass) {
 	case 11:

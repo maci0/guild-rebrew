@@ -964,7 +964,7 @@
     "file": "src/Develop/DieGildeAddOn/loadsave/gold_client.c",
     "verdict": "part-of",
     "machine": "ls-save-game",
-    "reason": "Gold-only helpers around the scene snapshot: ls_SaveSceneWithBuildingIds writes building ids into the scene objects' back pointers (+0x200) while the scene file is written and restores the pointers afterwards; ls_ResolveSavedSceneRefs turns the 0x8000 saved references back into entity, record, building or cutscene pointers by kind 1, 3, 2 or 9."
+    "reason": "Gold-only helpers around the scene snapshot: gm_SaveSceneSnapshot writes building ids into the scene objects' back pointers (+0x200) while the scene file is written and restores the pointers afterwards; ls_RebindSavedSceneRefs turns the 0x8000 saved references back into entity, record, building or cutscene pointers by kind 1, 3, 2 or 9."
   },
   {
     "file": "src/Develop/DieGildeAddOn/loadsave/ls_AssignSavegameSlot.c",

@@ -155,7 +155,7 @@
   {
     "file": "src/Develop/Units/d3/d3_SampleHeightmap.c",
     "verdict": "stateless",
-    "reason": "Gold heightmap probe that converts a point to a cell and returns a bilinear height, plus d3_PickSupermapCell, which marches a screen ray through the height grid until it falls below the terrain; both only compute from their inputs."
+    "reason": "Gold heightmap probe that converts a point to a cell and returns a bilinear height, plus d3sm_RaycastScreenPoint, which marches a screen ray through the height grid until it falls below the terrain; both only compute from their inputs."
   },
   {
     "file": "src/Develop/Units/d3/d3_SaveObjectKeyframe.c",
@@ -363,7 +363,7 @@
   {
     "file": "src/Develop/Units/d3/d3_SetObjectColorBytes.c",
     "verdict": "stateless",
-    "reason": "Callback that passes a three byte colour to d3_SetObjectColorRgb (d3_SetObjectColor in Gold)."
+    "reason": "Callback that passes a three byte colour to d3_SetObjectColorRgb (d3_SetObjectColorRgb in Gold)."
   },
   {
     "file": "src/Develop/Units/d3/d3_SetObjectColorCallback.c",
@@ -438,7 +438,7 @@
     "file": "src/Develop/Units/d3/d3_SetSkyLayerScrollSpeed.c",
     "verdict": "part-of",
     "machine": "d3-sky-layer-alpha-fade",
-    "reason": "Stores a sky layer's scroll speed (value times -0.000001, or 0); the Gold build of the file also holds d3_SetSkyLayerFade, which starts the layer alpha fade towards a target over a duration or jumps to it at once."
+    "reason": "Stores a sky layer's scroll speed (value times -0.000001, or 0); the Gold build of the file also holds d3_SetSkyLayerTransition, which starts the layer alpha fade towards a target over a duration or jumps to it at once."
   },
   {
     "file": "src/Develop/Units/d3/d3_SetSkyLayerTexture.c",
@@ -734,7 +734,7 @@
     "file": "src/Develop/Units/d3/d3_UnlinkEffect.c",
     "verdict": "part-of",
     "machine": "d3-object-dispose",
-    "reason": "Gold function that removes an effect node from its scene's render list and refreshes the active list head and tail, as d3_DestroyEffect requires."
+    "reason": "Gold function that removes an effect node from its scene's render list and refreshes the active list head and tail, as d3_FreeMeshObject requires."
   },
   {
     "file": "src/Develop/Units/d3/d3_UnlinkFromRenderList.c",
@@ -746,7 +746,7 @@
     "file": "src/Develop/Units/d3/d3_UnlinkSkyLayer.c",
     "verdict": "part-of",
     "machine": "d3-sky-layer-alpha-fade",
-    "reason": "Removes a layer from the Gold sky layer list and frees it; d3_AddSkyLayer (NEAR_MATCHING, init stores checked in native 0x0045d870) creates a layer with both alpha bytes at the start style, fade position 1.0 and rate 0, loads its texture and appends or prepends it."
+    "reason": "Removes a layer from the Gold sky layer list and frees it; d3_CreateSkyLayer (NEAR_MATCHING, init stores checked in native 0x0045d870) creates a layer with both alpha bytes at the start style, fade position 1.0 and rate 0, loads its texture and appends or prepends it."
   },
   {
     "file": "src/Develop/Units/d3/d3_UnlockSurfaceHandle.c",
@@ -820,7 +820,7 @@
     "file": "src/Develop/Units/d3/d3_fog.c",
     "verdict": "machine",
     "machine": "d3-fog-enable",
-    "reason": "d3_SetFog and the Gold d3_SetFogParameters switch d3_FogEnabled and move the far plane to the fog end or back to the saved cutoff; d3_SetFogRange updates the range only when it changed."
+    "reason": "d3_SetFog and the Gold d3_SetFog switch d3_FogEnabled and move the far plane to the fog end or back to the saved cutoff; d3_SetFogRange updates the range only when it changed."
   },
   {
     "file": "src/Develop/Units/d3/d3_io_a_AllocateMaterialBuffer.c",
@@ -837,7 +837,7 @@
     "file": "src/Develop/Units/d3/d3_model_lifecycle.c",
     "verdict": "part-of",
     "machine": "d3-spawn-model-object",
-    "reason": "Gold model helpers: d3_FindModelByName searches the model list, d3_AssignObjectMesh attaches the base, alternative and LOD texture sets of a model to an object, and d3_ReleaseStockModel drops a model reference and frees the model with its textures when the count reaches zero."
+    "reason": "Gold model helpers: d3_FindCachedModel searches the model list, d3_AttachCachedModelParts attaches the base, alternative and LOD texture sets of a model to an object, and d3_ReleaseStockModel drops a model reference and frees the model with its textures when the count reaches zero."
   },
   {
     "file": "src/Develop/Units/d3/d3_physics_particle.c",
@@ -909,7 +909,7 @@
     "file": "src/Develop/Units/d3/d3sm_Create.c",
     "verdict": "part-of",
     "machine": "d3-interior-supermap",
-    "reason": "Gold supermap allocation: record, height plane and (for a positive size) cell entries, then builds it with d3sm_Build."
+    "reason": "Gold supermap allocation: record, height plane and (for a positive size) cell entries, then builds it with d3sm_Rebuild."
   },
   {
     "file": "src/Develop/Units/d3/d3sm_Destroy.c",

@@ -48,7 +48,6 @@ void cm_SendSetGebBesitzer(int, int, int);
 void io_FormatTextBuffer(char*, int, ...);
 int d2_ShowMessageBox(char*, unsigned int);
 void io_ClearInputButtonFlags(int);
-int d2_DestroyForm(int);
 int cut_RandMod(int);
 int gm_AccumulateTyped2(char*);
 void cm_RequestMoveCredits(int, int, int, int);

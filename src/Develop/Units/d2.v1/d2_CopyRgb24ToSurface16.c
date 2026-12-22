@@ -1,7 +1,6 @@
 /* clang-format off */
 #include "Develop/Units/d3/d3_object.h"
 /* clang-format on */
-unsigned int d3_PackSurfaceRgb(unsigned char r, unsigned char g, unsigned char b);
 
 /* ADDRESS: GOLD 0x00478bc0 */
 /* ADDRESS: GOLDDE 0x00478bd0 */
@@ -22,7 +21,7 @@ void d2_CopyRgb24ToSurface16(
 
 	for (y = 0; y < height; y++) {
 		for (x = 0; x < width; x++) {
-			color = d3_PackSurfaceRgb(
+			color = ((unsigned int (*)(unsigned char, unsigned char, unsigned char)) d2_PackColorForPixelFormat)(
 				pixels[y * width * 3 + x * 3],
 				pixels[y * width * 3 + x * 3 + 1],
 				pixels[y * width * 3 + x * 3 + 2]
@@ -50,7 +49,7 @@ void d2_CopySurface16ToRgb24(
 
 	for (y = 0; y < height; y++) {
 		for (x = 0; x < width; x++) {
-			d3_UnpackSurfaceRgb(
+			gfx_UnpackPixelRgb(
 				surface[y * *(int*) 0x14661a0 + x],
 				&pixels[y * width * 3 + x * 3],
 				&pixels[y * width * 3 + x * 3 + 1],

@@ -10,7 +10,7 @@ typedef D3_OBJECT_VIEW_TL SCENE_OBJECT_VIEW;
 
 void d3_CleanupObjectResources(char* o);
 int d3_LoadModel(int baseName, int altName);
-void d3_AssignObjectMesh(char* object, int texture_set_destination, char* asset_name);
+void d3_AttachCachedModelParts(char* object, int texture_set_destination, char* asset_name);
 void d3_InvalidateSubTreeFlags(char* o, int flag);
 /* ADDRESS: GOLD 0x0043df60 */
 /* ADDRESS: GOLDDE 0x0043df60 */
@@ -57,7 +57,7 @@ char d3_RefreshObjectMesh(char* object, int* state)
 	d3_CleanupObjectResources(object);
 
 	if (d3_LoadModel((int) acStack_100, (int) acStack_100) != 0) {
-		d3_AssignObjectMesh(object, 0, acStack_100);
+		d3_AttachCachedModelParts(object, 0, acStack_100);
 	}
 
 	d3_InvalidateSubTreeFlags(object, 1);

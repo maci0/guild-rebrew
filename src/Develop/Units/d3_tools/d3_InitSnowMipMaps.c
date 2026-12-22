@@ -40,7 +40,7 @@ void d3_InitSnowMipMaps(void)
 	float negative_minimum;
 	float scale;
 	float value;
-	texture = d3_LoadTexture("snow_256_ns", 0, 0, 0);
+	texture = d3_LoadOrReuseTexture("snow_256_ns", 0, 0, 0);
 	palette_object = 0;
 	if (texture != 0) {
 		d3_SetTextureColorKey(texture, 1);
@@ -139,7 +139,7 @@ void d3_InitSnowMipMaps(void)
 	}
 	goto allocate_source;
 release_texture:
-	d3_ReleaseSceneResourceRef(texture);
+	d3_ReleaseTexture(texture);
 	texture = 0;
 allocate_source:
 	descriptor[0] = 124;
@@ -252,7 +252,7 @@ source_ready:
 				"snow_tex->surf->lpVtbl->Unlock(snow_tex->surf, NULL)"
 			);
 		}
-		d3_ReleaseSceneResourceRef(texture);
+		d3_ReleaseTexture(texture);
 	}
 	else {
 		m_FreeTracked((void*) descriptor[9]);

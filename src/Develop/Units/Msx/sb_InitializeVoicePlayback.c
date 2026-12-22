@@ -4,17 +4,11 @@ extern volatile int gm_GameTicks;
 #include "Develop/Units/Msx/sb_bank_sample_slot.h"
 int sb_LoadEntry(int bankHandle, int* sampleRecord);
 int rand(void);
-void msx_SetSampleVolume(int sampleHandle, int volume);
-void msx_SetSamplePan(int sampleHandle, int pan);
-void msx_SetSampleLoopCount(int sampleHandle, int loopCount);
 void msx_StartSample(int sampleHandle);
 
 #if defined(REBREW_GOLD)
 #include "msx_handle_ops.h"
 /* Native Gold callees have independent provider names. */
-#define msx_SetSampleVolume msx_SetSampleVolumeChecked
-#define msx_SetSamplePan msx_SetSamplePanChecked
-#define msx_SetSampleLoopCount msx_SetSampleLoopCountChecked
 int msx_StartSamplePlayback(int sampleHandle);
 #define msx_StartSample msx_StartSamplePlayback
 #endif
@@ -22,7 +16,7 @@ int msx_StartSamplePlayback(int sampleHandle);
 /* Inferred name: configures and starts an allocated voice. */
 /* ADDRESS: GOLD 0x00427110 */
 /* ADDRESS: GOLDDE 0x00427110 */
-int sb_InitializeVoicePlayback(int* voice, int fadeIn, int loopLimit)
+int sb_StartVoice(int* voice, int fadeIn, int loopLimit)
 {
 	SOUND_VOICE* voiceState;
 	int result;

@@ -29,7 +29,7 @@ void d3_FreeObjectAnimation(char*);
 extern void d3_EvaluateAnimationPosition(char*, char*, int, int, float*);
 /* Inferred Gold scene callback; clocks, animation poses and expiry updates. */
 /* ADDRESS: GOLDDE 0x00432750 */
-char d3_AdvanceSceneObjectAnimation(char* o, void* ctx)
+char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 {
 	char* slot;
 	char* owner;
@@ -362,7 +362,7 @@ char d3_AdvanceSceneObjectAnimation(char* o, void* ctx)
 	}
 
 	/* half two: walk state */
-	d3_UpdateObjectTrackPose((int) o);
+	d3_UpdateObjectAnimPose((int) o);
 	st = SP(o + 0x1d0);
 	if (st == 0) {
 		goto finish;

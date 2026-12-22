@@ -2,7 +2,7 @@ void d3_UpdateObjectLighting(void*);
 
 /* ADDRESS: GOLD 0x00413550 */
 /* ADDRESS: GOLDDE 0x00413550 */
-void d3_SetObjectColor(char* obj, char r, char g, char b)
+void d3_SetObjectColorRgb(char* obj, char r, char g, char b)
 {
 	char* mesh;
 	char** faces;

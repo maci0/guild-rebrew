@@ -1,6 +1,6 @@
 #include "Develop/Units/d3/client_lighting.h"
 #include "Develop/Units/d3/d3_gold_cache_views.h"
-void d3_ReleaseSceneResourceRef(void*);
+void d3_ReleaseTexture(void*);
 void d3_InvalidateFloorChunks(void*);
 
 /* ADDRESS: GOLD 0x0043f990 */
@@ -21,7 +21,7 @@ void d3_ResetFloorTileCache(void)
 		if (resource != 0) {
 			if (*resource == '*') {
 				while (*(int*) (resource + 0x40) > 0) {
-					d3_ReleaseSceneResourceRef(resource);
+					d3_ReleaseTexture(resource);
 					base = *(char**) GOLD_FLOOR_CACHE_SLOTS_ADDRESS;
 					resource = *(char**) (base + offset);
 				}

@@ -16,7 +16,7 @@
     },
     {
       "file": "src/Develop/Units/Msx/sb_InitializeVoicePlayback.c",
-      "function": "sb_InitializeVoicePlayback",
+      "function": "sb_StartVoice",
       "module": "GOLD",
       "va": "0x00427110",
       "basis": "source"
@@ -421,6 +421,6 @@
     }
   ],
   "notes": [
-    "sb_InitializeVoicePlayback is the GOLD build's copy of this function (GOLD 0x00427110, C status SIZE_MISMATCH, its C body uses goto exits). Disassembled natively, it has exactly the GOLDTL sb_StartVoice instruction sequence (371 bytes) with relocated addresses; GOLD names the callees msx_SetSampleVolumeChecked, msx_SetSamplePanChecked, msx_SetSampleLoopCountChecked and msx_StartSamplePlayback."
+    "sb_StartVoice is the GOLD build's copy of this function (GOLD 0x00427110, C status SIZE_MISMATCH, its C body uses goto exits). Disassembled natively, it has exactly the GOLDTL sb_StartVoice instruction sequence (371 bytes) with relocated addresses; GOLD names the callees msx_SetSampleVolume, msx_SetSamplePan, msx_SetSampleLoopCount and msx_StartSamplePlayback."
   ]
 }

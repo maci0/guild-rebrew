@@ -1,6 +1,6 @@
 /* ADDRESS: GOLD 0x0045cdf0 */
 /* ADDRESS: GOLDDE 0x0045ce00 */
-void d3_ClearObjectOverlayCoords(char* object)
+void d3_ClearAuxSlotState(char* object)
 {
 	int offset;
 

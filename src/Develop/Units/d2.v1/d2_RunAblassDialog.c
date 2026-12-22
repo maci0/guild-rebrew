@@ -35,7 +35,7 @@ void cm_StepCommandQueue(void);
 #if defined(REBREW_GOLD)
 #define ABLASS_ENTITY(n) (&((ENTITY_SLOT*) gm_EntitySlotTable)[n])
 #define ABLASS_ID(n) (ABLASS_ENTITY(n)->entity_id.s32)
-#define ABLASS_BOUNDS d2_UpdateWindowSpriteBounds
+#define ABLASS_BOUNDS d2_InitWindowBounds
 #else
 #define ABLASS_ENTITY(n) (&((ENTITY_RECORD*) gm_EntitySlotTable)[n])
 #define ABLASS_ID(n) (*(int*) ((char*) ABLASS_ENTITY(n) + 4))

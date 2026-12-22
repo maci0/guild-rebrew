@@ -44,7 +44,7 @@ stateDiagram-v2
 | 0 | Script present | cleanup | `active && state == -2 && has_exit` | Playing the exit part | The scene is over and the script may leave the stage in an orderly way. |  | `evt_RequestScriptExit` | `cut_ExitPendingEvtScripts.c:26` |
 | 1 | Script present | cleanup | `active && state == -2` | Slot free | The script has no closing part and is removed at once. |  | `evt_RequestScriptExit` | `evt_RequestScriptExit.c:38` |
 | 2 | Script present | cleanup |  | Script present | The script is not waiting, so it is left alone. |  |  | `cut_ExitPendingEvtScripts.c:26` |
-| 3 | Playing the exit part | exit-done |  | Slot free | A later evt_RequestScriptExit call for the script (from the script itself through ecmd_ExitScript, or from another stop command) finds mask 2 set and frees it. |  |  | `evt_RequestScriptExit.c:38` |
+| 3 | Playing the exit part | exit-done |  | Slot free | A later evt_RequestScriptExit call for the script (from the script itself through StopScript, or from another stop command) finds mask 2 set and frees it. |  |  | `evt_RequestScriptExit.c:38` |
 
 ## Events
 

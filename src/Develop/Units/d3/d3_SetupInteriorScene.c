@@ -25,14 +25,15 @@ typedef struct {
 #include "Develop/DieGildeAddOn/game/game_player.h"
 
 void* gm_QueryEntities(int, int, int, ...);
-Contact* d3_FindSceneObject(int rootObj, int flags, int matchPtr, char* matchName);
 #include "Develop/Units/d3/d3_gold_scene_lookup.h"
 void d3_SetObjectVisible(Contact*, int);
 void evt_StartShopIntroScript(Player*, void*);
 void d3_TraverseSceneObjects(int, int, int, void*);
 void d3snd_PlayBuildingAmbient(Player*);
 int gm_CheckEntityType(Player*);
+#if !defined(REBREW_GOLD)
 void d3_VisitSceneObjects(int scene, int node, int flags, void* callback, Player* context);
+#endif
 #include "Develop/Units/d3/d3_gold_scene_visit.h"
 void d3_UpdateSceneDetailLevel(int, char);
 void d3_UpdateTerrainSeasonTextures(void);

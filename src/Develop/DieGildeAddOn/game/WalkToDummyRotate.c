@@ -3,9 +3,6 @@
 extern char* evt_WaitingScriptTask;
 extern char* evt_CurrentScript;
 #include "Develop/Units/m_alloc/m_alloc_checks.h"
-#if defined(REBREW_GOLD)
-#define ch_QueueWalkToDummyRotate ch_QueueObjectWalkAndFace
-#endif
 void ch_QueueWalkToDummyRotate(char* a, char* b);
 void evt_LogScriptError(char* g, int h, const char* msg);
 

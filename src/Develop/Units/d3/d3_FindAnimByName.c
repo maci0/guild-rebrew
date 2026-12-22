@@ -47,7 +47,7 @@ extern char* d3_AnimListTail;
 /* Inferred name; C-only recovery of the native morph transition builder. */
 /* ADDRESS: GOLD 0x00433f80 */
 /* ADDRESS: GOLDDE 0x00433f80 */
-char* d3_CreateMorphTransition(
+char* d3_CreateMorphAnimation(
 	char* source_mesh,
 	char* source_attachment_animation,
 	char* source_frame,

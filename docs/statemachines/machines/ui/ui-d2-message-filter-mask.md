@@ -54,7 +54,7 @@ stateDiagram-v2
 | Event | Label | Notes |
 | --- | --- | --- |
 | `set` | d2_ToggleMessageFilterFlag(id, on) | The filter dialog stores one check box. |
-| `test` | d2_IsPrivilegeMessageEnabled(id) (GOLD: d2_TestTutorialFlag) | Code asks whether the bit of a message type is set. |
+| `test` | d2_IsPrivilegeMessageEnabled(id) (GOLD: d2_IsPrivilegeMessageEnabled) | Code asks whether the bit of a message type is set. |
 | `load` | main_LoadMessageFilterMask(ini_path) | The ini path is stored and the whole mask is read from the ini file. |
 | `set-mask` | io_SetMessageFilterMask(bits, on) | Code sets or clears a raw group of bits. |
 | `test-mask` | io_TestMessageFilterMask(bits) | Code asks which of a raw group of bits are set. |
@@ -76,12 +76,12 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `d2_ToggleMessageFilterFlag` | C source | RELOC | GOLDTL `0x0057df50` | [`d2_ToggleMessageFilterFlag.c`](../../../../src/Develop/Units/d2.v1/d2_ToggleMessageFilterFlag.c) |
 | `d2_IsPrivilegeMessageEnabled` | C source | RELOC | GOLDTL `0x0057de80` | [`d2_IsPrivilegeMessageEnabled.c`](../../../../src/Develop/Units/d2.v1/d2_IsPrivilegeMessageEnabled.c) |
-| `d2_TestTutorialFlag` | C source | RELOC | GOLD `0x00575900` | [`d2_TestTutorialFlag.c`](../../../../src/Develop/Units/d2.v1/d2_TestTutorialFlag.c) |
+| `d2_IsPrivilegeMessageEnabled` | C source | RELOC | GOLD `0x00575900` | [`d2_TestTutorialFlag.c`](../../../../src/Develop/Units/d2.v1/d2_TestTutorialFlag.c) |
 | `main_LoadMessageFilterMask` | C source | RELOC | GOLDTL `0x0057ddc0` | [`main_LoadMessageFilterMask.c`](../../../../src/Develop/DieGildeAddOn/game/main_LoadMessageFilterMask.c) |
 | `io_SetMessageFilterMask` | C source | RELOC | GOLDTL `0x0057de50` | [`io_SetMessageFilterMask.c`](../../../../src/Develop/DieGildeAddOn/game/io_SetMessageFilterMask.c) |
 | `io_TestMessageFilterMask` | C source | RELOC | GOLDTL `0x0057de40` | [`io_TestMessageFilterMask.c`](../../../../src/Develop/DieGildeAddOn/game/io_TestMessageFilterMask.c) |
 
 ## Notes
 
-- The id reader is d2_IsPrivilegeMessageEnabled in GOLDTL (0x0057de80) and GOLDDETL (0x00563c70); GOLD has the same body as d2_TestTutorialFlag (0x00575900), reading g_6f263c, the GOLD address of the mask. io_SaveMessageFilterMask (GOLDTL 0x0057de00) writes the mask back to the ini file.
+- The id reader is d2_IsPrivilegeMessageEnabled in GOLDTL (0x0057de80) and GOLDDETL (0x00563c70); GOLD has the same body as d2_IsPrivilegeMessageEnabled (0x00575900), reading g_6f263c, the GOLD address of the mask. io_SaveMessageFilterMask (GOLDTL 0x0057de00) writes the mask back to the ini file.
 - The nine message types by their senders in the recovered C (all pass the id to he_MessageBoxQuickjump or a similar message call): 0x605 law changes (he_NotifyLawChange); 0x606 warehouse extension finished (he_RunLagerErweitern), building upgrade (he_RunUpgradeDummy); 0x607 house construction (gm_HandleHausbau, he_RunSetGebUpgrade); 0x608 transport arrival (he_RunTransport, he_TransportStadtStadt, he_StepTransportCart); 0x609 carrier transport steps (he_StepTransportCarrier, he_StepTransportEntry); 0x60a accidents and aging of persons (he_HandleAccidentOutcome, gm_AgeAndUpdateEntity); 0x60b building repair and upgrade messages used instead of 0x5f6 or 0x606 when the building owner has bit 0 of entity byte +0x1b4 set (he_RunGebaeudeReparieren, he_RunSetGebUpgrade, he_RunLagerErweitern, he_RunUpgradeDummy, gm_TryAutoUpgradeBuildingSlots); 0x60c worker hiring (he_RunHireWorkerJob); 0x60d production messages used instead of 0x5f1 under the same owner bit (he_RunProduktion). The check box texts are in ui-d2-message-filter-dialog.

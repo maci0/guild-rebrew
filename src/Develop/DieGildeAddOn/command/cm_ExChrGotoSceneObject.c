@@ -14,7 +14,9 @@ int gm_LookupEntityRecordById(int);
 void d3_UpdateEntityTextureVariant(char*);
 char* ch_CreateAction(char*, int, ...);
 void d3_SelectSceneContext(int, int);
+#if !defined(REBREW_GOLD)
 char* d3_FindSceneObject(int rootObj, int flags, int matchPtr, char* matchName);
+#endif
 #include "Develop/Units/d3/d3_gold_scene_lookup.h"
 void d3_TransformPoint(char*, char*, char*);
 

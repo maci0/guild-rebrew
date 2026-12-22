@@ -20,7 +20,7 @@ void d2_MoveElement(int x, int y, int slot);
 
 /* ADDRESS: GOLD 0x004cee20 */
 /* ADDRESS: GOLDDE 0x004cee20 */
-void d2_UpdateFloatingDamagePopups(void)
+void d2_UpdateFloatingStatTexts(void)
 {
 	int r[4];
 	char buf[64];
@@ -36,7 +36,7 @@ void d2_UpdateFloatingDamagePopups(void)
 		owner = d3_ActionTimers[i].owner;
 		if (!d3_GetObjectScreenRect((void*) *(int*) (*(char**) (owner + 0x184) + 0x34), r)) {
 			if (d3_ActionTimers[i].handle != -1) {
-				d2_ApplyElementEnabled(d3_ActionTimers[i].handle, 0);
+				d2_SetSlotVisibility(d3_ActionTimers[i].handle, 0);
 			}
 			return;
 		}
@@ -58,11 +58,11 @@ void d2_UpdateFloatingDamagePopups(void)
 			d2_MoveElement(px, ((float) py + d3_ActionTimers[i].speed), d3_ActionTimers[i].handle);
 		}
 		if (d3_ActionTimers[i].handle != -1) {
-			d2_ApplyElementEnabled(d3_ActionTimers[i].handle, 1);
+			d2_SetSlotVisibility(d3_ActionTimers[i].handle, 1);
 		}
 		d3_ActionTimers[i].speed = d3_ActionTimers[i].speed - 0.5;
 		if (d3_ActionTimers[i].speed <= 0.0f) {
-			d2_DestroyGuiElement(d3_ActionTimers[i].handle);
+			d2_DestroyElement(d3_ActionTimers[i].handle);
 			d3_ActionTimers[i].ticks = 0;
 			d3_ActionTimers[i].handle = -1;
 			d3_ActionTimers[i].owner = 0;

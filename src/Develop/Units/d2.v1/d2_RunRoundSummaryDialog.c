@@ -61,8 +61,7 @@ void gm_ResetDynastySlot(int);
 /* Black editor panel for the current 0x7f4ca0 entity: prints the building
  * and unit counters, then runs the modal 0x24087 message loop. */
 #if defined(REBREW_GOLD)
-void d2_CenterTopLevelWindows(int);
-#define d2_CenterDialogWindows d2_CenterTopLevelWindows
+void d2_CenterDialogWindows(int);
 #define d2_StartScreenFade ((char* (*)(int, int, int, int, char*, int, int) ) d2_CreateOverlaySprite)
 #define d2_ReleaseOverlaySprite ((void (*)(unsigned char*)) d2_FreeOverlaySprite)
 #define d2_SetBackdropResource ((void (*)(int)) d2_DrawSpritesWithSurfaceRestore)

@@ -25,9 +25,9 @@ extern int d2_DialogCloseRequested;
 extern char* g_143b3f4;
 
 int d2_LoadForm(short, short, char*);
-void d2_CenterTopLevelWindows(int);
+void d2_CenterDialogWindows(int);
 int d2_SetForm(int, int);
-void d2_UpdateWindowSpriteBounds(int);
+void d2_InitWindowBounds(int);
 void d2_SetOverlayAnimation(int, int);
 void gm_GetKircheTop5(int*, int*);
 int d2_ClearWindowChildren(int, int);
@@ -38,7 +38,7 @@ void io_FormatTextBuffer(char*, int, ...);
 void d2_ShowTxtLeftAligned(char*, int, int, int, int);
 int main_RunFrameLoop(void*, int);
 void d3_EndCameraAndUiMode(void);
-void d2_FreeWindowSlot(int);
+void d2_DestroyForm(int);
 /* ADDRESS: GOLD 0x005a2a40 */
 /* ADDRESS: GOLDDE 0x005a28f0 */
 void d2_ShowKircheTop5(void)
@@ -57,9 +57,9 @@ void d2_ShowKircheTop5(void)
 	int left;
 
 	dlg = d2_LoadForm(0, 0, "Locations\\Kirche\\Top5");
-	d2_CenterTopLevelWindows(dlg);
+	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 0);
-	d2_UpdateWindowSpriteBounds(d2_CurrentWindowId);
+	d2_InitWindowBounds(d2_CurrentWindowId);
 	d2_SetOverlayAnimation(0, 0);
 	dirty = 1;
 	d2_DialogButtonAction = -1;
@@ -107,7 +107,7 @@ void d2_ShowKircheTop5(void)
 		}
 	} while (main_RunFrameLoop((void*) d2_ShowKircheTop5, 0x677c7) != 0);
 	d3_EndCameraAndUiMode();
-	d2_FreeWindowSlot(dlg);
+	d2_DestroyForm(dlg);
 }
 #else
 /* clang-format off */

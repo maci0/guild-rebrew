@@ -54,7 +54,7 @@ stateDiagram-v2
 | Event | Label | Notes |
 | --- | --- | --- |
 | `set` | d3e_RegisterSceneEvent / d3_SetObjectEvent | A slot is set or cleared, by the scene file loaders or by script commands. |
-| `free` | scene or object teardown | d3_ClearScene, d3_ResetScene and d3_Shutdown free the scene table; d3_DisposeObject frees the object table. |
+| `free` | scene or object teardown | d3_ClearSceneState, d3_ResetScene and d3_Shutdown free the scene table; d3_DisposeObject frees the object table. |
 
 ## Variables
 

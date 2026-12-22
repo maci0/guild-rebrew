@@ -8,12 +8,12 @@ __declspec(dllimport) void __stdcall AIL_resume_sample(int);
  * GOLDTL msx_ResumeSample); name kept, slot corrected to resume. */
 /* ADDRESS: GOLD 0x0042bd60 */
 /* ADDRESS: GOLDDE 0x0042bd60 */
-int msx_StopSamplePlayback(int key)
+int msx_ResumeSample(int key)
 {
 	int r = 0;
 
 	if (msx_Initialized != 0) {
-		if (msx_FindSampleIndex(key) >= 0) {
+		if (msx_FindSampleHandleIndex(key) >= 0) {
 			AIL_resume_sample(key);
 		}
 		else {

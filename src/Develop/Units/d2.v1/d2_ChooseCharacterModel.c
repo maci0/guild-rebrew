@@ -15,7 +15,9 @@ void* ch_CreateAtPosition(char* name, void* pos);
 void ch_CreateAction(void* obj, int mode, int value);
 void* evt_LoadGfxScript(char* script);
 void evt_CallScriptFunction(void* obj, int argc, ...);
+#if !defined(REBREW_GOLD)
 void* d3_FindSceneObject(void* rootObj, int flags, void* ptr, char* name);
+#endif
 void d3_TransformPoint(void* dev, void* pos, void* out);
 int d2_CreateElement(int x, int y, int resourceId);
 void d2_DestroyElement(int kind);
@@ -24,10 +26,8 @@ int main_RunFrameLoop(int handler_fn, int flags);
 
 #if defined(REBREW_GOLD)
 extern float d2_UiCenterScale;
-char* d3_FindSceneObjectGold(char* rootObj, int flags, char* matchPtr, char* matchName);
-#define d3_FindSceneObject d3_FindSceneObjectGold
+char* d3_FindSceneObject(char* rootObj, int flags, char* matchPtr, char* matchName);
 #define d2_CreateElement d2_CreateElementAt
-#define d2_DestroyElement d2_DestroyGuiElement
 #define evt_CallScriptFunction ((void (*)(void*, int, ...)) evt_CallScriptFunction)
 #define d2_UiScale d2_UiCenterScale
 #define d2_PlayerHeadIcon (*(int*) ((char*) d2_MenuPlayerSetup + 0x88))
@@ -45,7 +45,6 @@ char* d3_FindSceneObjectGold(char* rootObj, int flags, char* matchPtr, char* mat
 #define MODEL_SELECTION_FLAG_OFFSET 0x215
 #define MODEL_SELECTION_FLAG_MASK 0xfe
 #endif
-int d2_ChooseCharacterModel(void);
 #define MODEL_SELECTION_CALLBACK ((int) d2_ChooseCharacterModel)
 
 /* ADDRESS: GOLDTL 0x0053b6b0 */

@@ -33,23 +33,18 @@ extern char io_LastKeyScancode;
 extern char d2_MenuPlayerSetup[];
 extern char* txt_TextEntries[];
 extern int d2_RunChooseMissionDialogGold(void);
-extern int main_GetLanguageId(void);
+extern int main_GetLanguage(void);
 extern unsigned char hst_HistoryTextActive;
 /* Absolute-address store: it may alias d2_DialogButtonAction, so the dialog loop
  * reloads that global as native does instead of caching it in a register.
  * Gold keeps the symbol, where the absolute store lowers the match. */
-#if defined(REBREW_GOLDDETL)
-#elif !defined(REBREW_GOLD)
-#endif
 
 extern int g_7e242c;
 extern int d2_PlayerHeadIcon;
 
 #if defined(REBREW_GOLD)
 void hst_SetHistoryScrollMode(unsigned char);
-#define d2_CenterDialogWindows d2_CenterTopLevelWindows
-#define d2_DestroyForm d2_FreeWindowSlot
-#define main_GetLanguage ((int (*)(void)) main_GetLanguageId)
+#define main_GetLanguage ((int (*)(void)) main_GetLanguage)
 #define hst_SetHistoryScrollModeFlag hst_SetHistoryScrollMode
 #define d2_RunChooseMissionDialog ((int (*)(void)) d2_RunChooseMissionDialogGold)
 #define cut_PlayEventScript ((int (*)(const char*)) 0x4e2bf0)

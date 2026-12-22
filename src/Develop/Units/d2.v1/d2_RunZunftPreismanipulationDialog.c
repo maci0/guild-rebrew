@@ -37,7 +37,7 @@ int main_RunFrameLoop(void*, int);
 #define ZUNFT_BUTTON1 txt_TextEntries[5701]
 #define ZUNFT_BUTTON2 txt_TextEntries[5702]
 #define ZUNFT_BUTTON3 txt_TextEntries[5703]
-#define ZUNFT_BOUNDS d2_UpdateWindowSpriteBounds
+#define ZUNFT_BOUNDS d2_InitWindowBounds
 #define ZUNFT_CURRENT d2_CurrentElementId
 #define ZUNFT_FLAG(id) ((*(D2_CONTROL_GOLD**) &d2_Controls)[id].value_04c)
 #define ZUNFT_SELECTED(id) ((*(D2_CONTROL_GOLD**) &d2_Controls)[id].value_02c)

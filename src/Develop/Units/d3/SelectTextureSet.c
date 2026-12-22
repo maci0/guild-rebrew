@@ -138,7 +138,7 @@ char SelectTextureSet(SelectTexEnt* e, SelectTexObj* o, unsigned char lod, char 
 				t = o->tex[i];
 				if (t != 0) {
 					d3_EncodeTextureFlags((unsigned char*) t, (unsigned char*) &flags, (unsigned char*) &control);
-					r = d3_LoadTexture(d->name, *(unsigned int*) ((char*) t + 0x6c), flags, control);
+					r = d3_LoadOrReuseTexture(d->name, *(unsigned int*) ((char*) t + 0x6c), flags, control);
 					if (r != 0) {
 						found = 0;
 						if (refresh) {
@@ -154,7 +154,7 @@ char SelectTextureSet(SelectTexEnt* e, SelectTexObj* o, unsigned char lod, char 
 						if (found == 0) {
 							sprintf(buf1, "SelectTextureSet: no polys w/ %s found to replace w/ %s in %s", t, d, e);
 						}
-						d3_ReleaseSceneResourceRef(t);
+						d3_ReleaseTexture(t);
 					}
 					else {
 						sprintf(buf2, "SelectTextureSet: cannot replace %s with %s (new not found) in %s", t, d, e);

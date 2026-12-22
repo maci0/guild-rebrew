@@ -6,7 +6,9 @@ ENTITY_SLOT* gm_LookupEntityRecordById(int);
 int d2_AddWindowTextButton(int offsetX, int offsetY, int resourceId, int text, int windowId);
 void d2_SetElementWidth(int, int);
 void d2_UpdateWindowScroll(int);
+#if !defined(REBREW_GOLD)
 void d2_CreateWindowScrollbar(int, int, int, int, int, int*, int*, int*);
+#endif
 void d2_SetElementFont(int, int);
 #ifdef REBREW_GOLD
 int d2_AddElementToWindow(short, short, int, int);
@@ -30,9 +32,8 @@ extern int gm_PowerOfTwoMasks[];
 #endif
 #ifdef REBREW_GOLD
 #include "Develop/Units/d2.v1/gold_window.h"
-int d2_AddSpinControl(int, int, int, int, int, int*, int*, int*);
+int d2_CreateWindowScrollbar(int, int, int, int, int, int*, int*, int*);
 int d2_AddWindowTextButton(int offsetX, int offsetY, int resourceId, int text, int windowId);
-#define d2_CreateWindowScrollbar d2_AddSpinControl
 #define HIRE_WIDTH(n) (d2_Windows[(n)].width)
 #define HIRE_HEIGHT(n) (d2_Windows[(n)].height)
 #define HIRE_SCROLL(n) (d2_Windows[(n)].scroll)

@@ -57,7 +57,7 @@
       "basis": "source"
     },
     {
-      "function": "d3_PrecacheSceneTextures",
+      "function": "d3_PrecacheAllSceneTextures",
       "file": "src/Develop/Units/d3/d3_PrecacheSceneTextures.c",
       "module": "GOLD",
       "va": "0x00447860",

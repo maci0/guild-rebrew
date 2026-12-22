@@ -6,7 +6,6 @@ int d2_SetForm(int, int);
 int d2_GetWindowListItem(int, int, int);
 int d2_AddElementToWindow(int, int, int, int);
 int io_AppendText(char*, ...);
-int d2_DestroyForm(int);
 int main_RunFrameLoop(int, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
 #ifndef REBREW_GOLD

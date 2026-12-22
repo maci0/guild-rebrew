@@ -24,10 +24,10 @@ void d2_SetFormVisibility(int, int);
 void d2_DestroyForm(int);
 
 #if defined(REBREW_GOLD)
-void d2_CenterTopLevelWindows(int);
-void d2_FreeWindowSlot(int);
-#define COUNT_CENTER d2_CenterTopLevelWindows
-#define COUNT_DESTROY d2_FreeWindowSlot
+void d2_CenterDialogWindows(int);
+void d2_DestroyForm(int);
+#define COUNT_CENTER d2_CenterDialogWindows
+#define COUNT_DESTROY d2_DestroyForm
 #define COUNT_ACCEPT_ACTION 0
 #define COUNT_INITIAL_VALUE (*(int*) &gm_PlayerCount & 0xff)
 #else

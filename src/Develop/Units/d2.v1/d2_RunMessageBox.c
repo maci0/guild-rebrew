@@ -84,18 +84,27 @@ extern GuiEnt* d2_Controls;
 
 int d2_LoadForm(short x, short y, char* name);
 int io_AppendText(char* format_selector, ...);
-void d2_CenterTopLevelWindows(int k);
+void d2_CenterDialogWindows(int k);
 int d2_CreateRadioGroup(int n, ...);
 void d2_AddToRadioGroup(int g, int id);
 void d2_SelectRadioGroup(int g, int sel);
 int d2_SetForm(int k, int i);
-int d2_AddWindowSlider(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int windowId);
+int d2_AddWindowValueGauge(
+	int x,
+	int y,
+	int barLength,
+	int value,
+	int maxValue,
+	int resourceId,
+	int flags,
+	int windowId
+);
 int main_RunFrameLoop(int handler_fn, unsigned int flags);
 void d2_UpdateRadioGroup(int groupIndex);
 void d2_BringFormToFront(int k);
 void d2_SetElementValue(int id, ...);
 void d2_ClearRadioGroup(int i);
-void d2_FreeWindowSlot(int index);
+void d2_DestroyForm(int index);
 
 /* Modal message box: flags pick the layout, 0x80 adds a progress slider,
  * 0x40 brings the form forward each frame, 4 closes after 500 ticks. */
@@ -135,7 +144,7 @@ int d2_RunMessageBox(int parent, int flags)
 		style = 0x717c6;
 	}
 	io_AppendText((char*) (parent));
-	d2_CenterTopLevelWindows(dlg);
+	d2_CenterDialogWindows(dlg);
 	d2_RunMsgBoxActiveLock = 1;
 	list = d2_CreateRadioGroup(0);
 	for (i = 0; i < ((GuiWin*) d2_CurrentWindow)->count; i++) {
@@ -147,7 +156,7 @@ int d2_RunMessageBox(int parent, int flags)
 	d2_SelectRadioGroup(list, 0);
 	d2_SetForm(dlg, 0);
 	if (flags & 0x80) {
-		h = d2_AddWindowSlider(
+		h = d2_AddWindowValueGauge(
 			0x1c,
 			((GuiWin*) d2_CurrentWindow)->height - 0x20,
 			((GuiWin*) d2_CurrentWindow)->width - 0x40,
@@ -187,7 +196,7 @@ int d2_RunMessageBox(int parent, int flags)
 	}
 	d2_RunMsgBoxActiveLock = 0;
 	d2_ClearRadioGroup(list);
-	d2_FreeWindowSlot(dlg);
+	d2_DestroyForm(dlg);
 	return n;
 }
 #else

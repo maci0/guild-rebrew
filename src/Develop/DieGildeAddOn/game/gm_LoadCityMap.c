@@ -37,7 +37,6 @@ extern char* gm_CityEntity;
 void d3_SelectSceneContext(int, int);
 char d3_LoadCityScene(char*);
 void srv_InitBuildingTypeTable(void);
-void* d3_FindSceneObject(int rootObj, int flags, int matchPtr, char* matchName);
 #include "Develop/Units/d3/d3_gold_scene_lookup.h"
 
 void d3_TraverseSceneObjects(int, int, int, void*);

@@ -5,7 +5,6 @@ extern char* d2_TutorialState;
 extern int main_FrameLoopDepth;
 extern volatile unsigned int gm_GameTicks;
 
-int d2_SetSlotVisibility(int, int);
 #if defined(REBREW_GOLD)
 int d2_CreateElement(short, short, int);
 void d2_PositionControl(short, short, int);
@@ -13,7 +12,6 @@ void d2_PositionControl(short, short, int);
 int d2_CreateElement(int, int, int);
 void d2_PositionControl(int, int, int);
 #endif
-int d2_DestroyElement(int);
 
 /* ADDRESS: GOLDTL 0x00584160 */
 /* ADDRESS: GOLDDETL 0x00569ed0 */

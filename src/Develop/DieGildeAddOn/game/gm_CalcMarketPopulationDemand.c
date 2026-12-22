@@ -4,7 +4,7 @@
 
 /* ADDRESS: GOLD 0x004ff8c0 */
 /* ADDRESS: GOLDDE 0x004ff8c0 */
-int gm_CalcMarketPopulationDemand(int town_index, int slot_index)
+int gm_CalcTownSlotTargetStock(int town_index, int slot_index)
 {
 	unsigned short item_id;
 	OBJECT_PROTOTYPE* item_prototype;

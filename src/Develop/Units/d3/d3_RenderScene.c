@@ -11,13 +11,7 @@ void d3_ClearViewport(void*);
 void d3_ClearSoftwareViewport(void*, unsigned char, unsigned char, unsigned char);
 void d3_RenderFloor(void*, int);
 void d3_CollectFlaggedObjects(void);
-char d3_VisitSceneObjectsUntilStopped(
-	char* scene,
-	char* node,
-	unsigned int flags,
-	char (*callback)(char*, void*),
-	void* context
-);
+char d3_VisitSceneObjects(char* scene, char* node, unsigned int flags, char (*callback)(char*, void*), void* context);
 char d3_RenderSceneObject(char*, void*);
 char d3_RenderMirroredObject(char*, void*);
 void d3_UpdateAndRenderEffect(char*);
@@ -92,7 +86,7 @@ void d3_RenderScene(unsigned int pass, int overlay)
 	d3_CollectFlaggedObjects();
 	g_633498 = 0;
 	g_633494 = 0;
-	d3_VisitSceneObjectsUntilStopped((char*) d3_ActiveScene, 0, pass, d3_RenderSceneObject, 0);
+	d3_VisitSceneObjects((char*) d3_ActiveScene, 0, pass, d3_RenderSceneObject, 0);
 	object = g_633448;
 	if (*(int*) (*(char**) (object + 0x1ec) + 0x100) > 0 && (g_fe7671 & 7)) {
 		d3_RenderSceneObject(object, 0);
@@ -112,7 +106,7 @@ void d3_RenderScene(unsigned int pass, int overlay)
 		d3_UpdateSceneOverlayObjects();
 	}
 	if ((g_fe7670 & 0x40) == 0x40 && g_63344c && g_fb9904 && g_fb9908 && (g_fb9928 & 1)) {
-		d3_VisitSceneObjectsUntilStopped((char*) d3_ActiveScene, 0, pass, d3_RenderMirroredObject, g_fb9900);
+		d3_VisitSceneObjects((char*) d3_ActiveScene, 0, pass, d3_RenderMirroredObject, g_fb9900);
 	}
 	if (g_fc5344 == 10000000000.0f) {
 		g_fc5344 = 0.0f;

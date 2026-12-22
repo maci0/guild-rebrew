@@ -9,7 +9,7 @@ unsigned int vfs_fwrite(void* ptr, unsigned int size, unsigned int count, void* 
 void CloseVfsStream(void* stream);
 /* ADDRESS: GOLD 0x004ebd60 */
 /* ADDRESS: GOLDDE 0x004ebd60 */
-int ahm_SaveAlchemyData(void)
+int ahm_fio_SaveAlchemyData(void)
 {
 	unsigned int magic;
 	void* file;

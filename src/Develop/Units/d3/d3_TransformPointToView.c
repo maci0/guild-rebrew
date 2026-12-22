@@ -3,7 +3,7 @@ void d3_TransformPoint(char* object, float* position, float* out);
 
 /* ADDRESS: GOLD 0x00458b10 */
 /* ADDRESS: GOLDDE 0x00458b20 */
-void d3_TransformPointToView(char* object, D3_OBJECT_VIEW_GOLD* camera, float* position, float* out)
+void d3_TransformPointToRef(char* object, D3_OBJECT_VIEW_GOLD* camera, float* position, float* out)
 {
 	float v[4];
 

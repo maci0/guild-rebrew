@@ -37,16 +37,16 @@ extern int g_5fe710;
 
 int d2_LoadForm(int, int, char*);
 void d2_SetOverlayAnimation(int, int);
-void d2_CenterTopLevelWindows(int);
+void d2_CenterDialogWindows(int);
 int d2_SetForm(int, int);
 int io_AppendText(char*, ...);
 void d2_CreateButtonRow(int, int, int*, int, ...);
-int d2_AddSpinControl(int, int, int, int, int, int*, int*, int*);
+int d2_CreateWindowScrollbar(int, int, int, int, int, int*, int*, int*);
 int d2_AddElementToWindow(int, int, int, int);
 int d2_ShowTxt(int, int, char*, int);
 void d2_AssignElementFont(int, int);
 int main_RunFrameLoop(void*, int);
-void d2_FreeWindowSlot(int);
+void d2_DestroyForm(int);
 /* ADDRESS: GOLD 0x005db260 */
 /* ADDRESS: GOLDDE 0x005db110 */
 void d2_ShowPokerHandsDialog(void)
@@ -57,7 +57,7 @@ void d2_ShowPokerHandsDialog(void)
 		return;
 	}
 	d2_SetOverlayAnimation(0, 0);
-	d2_CenterTopLevelWindows(window_id);
+	d2_CenterDialogWindows(window_id);
 	d2_SetForm(window_id, 1);
 	io_AppendText((char*) 0x423e);
 	d2_SetForm(window_id, 3);
@@ -66,7 +66,16 @@ void d2_ShowPokerHandsDialog(void)
 	text_width = g_f8f128[d2_CurrentWindowId].width0 - 0xd2;
 	ui_index = d2_CurrentWindowId;
 	d2_SetForm(window_id, 4);
-	d2_AddSpinControl(0, 0, d2_CurrentWindowId, ui_index, 0x35, &lower_button_id, &upper_button_id, &spin_text_id);
+	d2_CreateWindowScrollbar(
+		0,
+		0,
+		d2_CurrentWindowId,
+		ui_index,
+		0x35,
+		&lower_button_id,
+		&upper_button_id,
+		&spin_text_id
+	);
 	d2_SetForm(window_id, 2);
 	io_AppendText((char*) 0x4247);
 	io_AppendText((char*) 0x4248);
@@ -184,7 +193,7 @@ void d2_ShowPokerHandsDialog(void)
 			d2_DialogCloseRequested = 1;
 		}
 	} while (main_RunFrameLoop((void*) d2_ShowPokerHandsDialog, 0x777c7));
-	d2_FreeWindowSlot(window_id);
+	d2_DestroyForm(window_id);
 }
 #else
 #include "Develop/DieGildeAddOn/game/game_data.h"

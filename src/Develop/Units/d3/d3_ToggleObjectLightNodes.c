@@ -4,7 +4,7 @@ void d3_FreeObjectLightNodes(int, int);
 extern volatile int gm_GameTicks;
 /* ADDRESS: GOLD 0x0043e110 */
 /* ADDRESS: GOLDDE 0x0043e110 */
-unsigned char d3_ToggleObjectLightNodes(int obj, unsigned char flag)
+unsigned char d3_ToggleObjectHighlightCallback(int obj, unsigned char flag)
 {
 	if (flag != 0) {
 		if (*(int*) (obj + 0x218) == 5 && *(unsigned char*) obj == 0x72) {

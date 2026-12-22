@@ -353,6 +353,7 @@ VFS_FILE* vfs_FindFile(const char* name, VFS_DIR* dir, VFS_DIR** found_dir, char
  * already present is overwritten when the new offset is larger or -1 or its
  * archive index is lower, and cleared when it repeats the offset with no
  * source; a pending-list collision also formats a message that is unused. */
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDDETL 0x00428200 */
 void vfs_AddFile(
 	char* name,
@@ -586,6 +587,7 @@ void vfs_AddFile(
 	it->offset = offset;
 	it->next = 0;
 }
+#endif
 
 /* Adds a file path below parent: creates the directories of its path, then the file. */
 void vfs_AddPath(
@@ -1102,7 +1104,7 @@ char* vfs_GetFilePathOf(char* path, VFS_DIR* root, VFS_DIR* stop, char* out)
 
 #if !defined(REBREW_SERVER)
 #if defined(REBREW_GOLD)
-char* vfs_BuildFilePath(unsigned int*, char*, char*, char*);
+char* vfs_FormatFilePath(unsigned int*, char*, char*, char*);
 #endif
 
 /* ADDRESS: GOLDTL 0x0042f690 */
@@ -1116,7 +1118,7 @@ int vfs_ResolvePath(int path, int root, int a3, int a4)
 	file = vfs_LookupPath((char*) path, (VFS_DIR*) root, (VFS_DIR**) &root);
 	if (file != 0) {
 #if defined(REBREW_GOLD)
-		vfs_BuildFilePath((unsigned int*) file, (char*) root, (char*) a3, (char*) a4);
+		vfs_FormatFilePath((unsigned int*) file, (char*) root, (char*) a3, (char*) a4);
 #else
 		vfs_FormatFilePath((VFS_FILE*) file, (VFS_DIR*) root, (VFS_DIR*) a3, (char*) a4);
 #endif

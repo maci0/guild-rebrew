@@ -16,7 +16,9 @@ void d2_CenterDialogWindows(int);
 void d2_SetForm(int, int);
 void d2_DrawPanelFrame(int, int, int);
 int d2_GetFormWindow(int, int);
+#if !defined(REBREW_GOLD)
 void d2_CreateWindowScrollbar(int, int, int, int, int, int*, int*, int*);
+#endif
 int io_AppendText(char*, ...);
 int d2_CreateButtonRow(int, int, int*, int, int);
 int main_RunFrameLoop(void*, int);
@@ -26,10 +28,10 @@ int d2_GetWindowListItem(int, int, int);
 void d2_DestroyForm(int);
 
 #if defined(REBREW_GOLD)
-int d2_AddSpinControl(int, int, int, int, int, int*, int*, int*);
+int d2_CreateWindowScrollbar(int, int, int, int, int, int*, int*, int*);
 #define KREDIT_FRAME d2_DrawWindowFrame
-#define KREDIT_WINDOW d2_GetWindowChildByIndex
-#define KREDIT_SCROLL d2_AddSpinControl
+#define KREDIT_WINDOW d2_GetFormWindow
+#define KREDIT_SCROLL d2_CreateWindowScrollbar
 #define KREDIT_FORM "locations\\geldleihe\\geldleihe_KreditGeber"
 #define KREDIT_MARGIN(offset) (*(int*) (((int) d2_Windows + 0x398) + v + (offset)))
 #define KREDIT_BUTTON (*(int*) ((char*) txt_TextEntries + 0x6374))

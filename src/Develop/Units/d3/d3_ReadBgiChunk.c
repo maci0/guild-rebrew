@@ -6,7 +6,7 @@ int d3_DispatchBinaryChunks(void* stream, void* table, int kind, int extra);
 
 /* ADDRESS: GOLD 0x0044f860 */
 /* ADDRESS: GOLDDE 0x0044f870 */
-void d3_ReadBgiChunk(void* stream, int value)
+void d3_LoadFlInfoChunks(void* stream, int value)
 {
 	void* saved;
 	int field;

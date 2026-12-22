@@ -17,6 +17,7 @@ extern char* lpObjektePROT;
 extern double dbl_0_0025;
 extern double dbl_0_0005;
 
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x00502450 */
 /* ADDRESS: GOLDDETL 0x004eda90 */
 int gm_CalcTownSlotTargetStock(int a, int b)
@@ -34,6 +35,7 @@ int gm_CalcTownSlotTargetStock(int a, int b)
 	}
 	return (gm_SeasonTable[a].unk_00 * gm_SeasonTable[a].slots[b].unk_08 * dbl_0_0005);
 }
+#endif
 
 unsigned char* gm_StartFilteredEntitySearch(int, ...);
 unsigned char* gm_FindNextFilteredEntity(void);

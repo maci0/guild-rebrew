@@ -36,7 +36,6 @@ int d2_GetWindowListItem(int, int, int);
 void d2_CreateButtonRow(int, int, int*, int, ...);
 int d2_CreateRadioGroup(int, ...);
 int d2_AddElementToWindow(int, int, int, int);
-int d2_SetSlotVisibility(int, int);
 char* d2_GetControlValue(int);
 void d2_DestroyForm(int);
 void d2_UpdateRadioGroup(int);
@@ -48,10 +47,9 @@ int main_RunFrameLoop(int (*)(void), int);
 char* itoa(int, char*, int);
 
 #if defined(REBREW_GOLD)
-int d2_ApplyElementEnabled(int, int);
-#define D2_CENTER_DIALOG_WINDOWS d2_CenterTopLevelWindows
-#define D2_SET_SLOT_VISIBILITY d2_ApplyElementEnabled
-#define D2_DESTROY_FORM d2_FreeWindowSlot
+#define D2_CENTER_DIALOG_WINDOWS d2_CenterDialogWindows
+#define D2_SET_SLOT_VISIBILITY d2_SetSlotVisibility
+#define D2_DESTROY_FORM d2_DestroyForm
 #define D2_WIN_WIDTH_VIEW(id) (*(short*) ((id) * 0x3c4 + (int) d2_WindowMetricsView))
 #define D2_CTL_PTR(idx) ((char*) &((D2_CONTROL_GOLD*) d2_Controls)[(idx)])
 #define D2_CTL_V008(idx) (((D2_CONTROL_GOLD*) d2_Controls)[(idx)].resource_id)

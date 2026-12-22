@@ -33,7 +33,7 @@ void d3_AttachCachedModelParts(MODEL_SCENE_OBJ* o, int z, int id);
 void d3_LoadTextureSurfaceTl(int* t);
 void d3_SetNodePosition(MODEL_SCENE_OBJ* o, int a);
 void d3_SetObjectRotation(MODEL_SCENE_OBJ* o, int a);
-void d3_RegisterSceneObjectTl(MODEL_SCENE_OBJ* o);
+void d3_RegisterSceneObject(MODEL_SCENE_OBJ* o);
 void d3_DisposeObject(MODEL_SCENE_OBJ* o);
 
 /* ADDRESS: GOLDDETL 0x0043ad60 */
@@ -74,7 +74,7 @@ MODEL_SCENE_OBJ* d3_CreateSceneModelObject(MODEL_SCENE_OBJ* parent, int a, int b
 		d3_SetNodePosition(o, a);
 		d3_SetObjectRotation(o, b);
 		if (parent == 0) {
-			d3_RegisterSceneObjectTl(o);
+			d3_RegisterSceneObject(o);
 		}
 		return o;
 	}

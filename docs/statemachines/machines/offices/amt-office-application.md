@@ -102,7 +102,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `amt_ApplyForOffice` | C source | RELOC | GOLDTL `0x004e7d40` | [`amt_ApplyForOffice.c`](../../../../src/Develop/DieGildeAddOn/game/amt_ApplyForOffice.c) |
 | `amt_ValidateOfficeApplication` | native disassembly | SIZE_MISMATCH | GOLDTL `0x004e7ff0` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
-| `amt_SubmitOfficeApplication` | C source | RELOC | GOLD `0x004e6180` | [`amt_SubmitOfficeApplication.c`](../../../../src/Develop/DieGildeAddOn/game/amt_SubmitOfficeApplication.c) |
+| `amt_ApplyForOffice` | C source | RELOC | GOLD `0x004e6180` | [`amt_SubmitOfficeApplication.c`](../../../../src/Develop/DieGildeAddOn/game/amt_SubmitOfficeApplication.c) |
 | `amt_ValidateAndAssignOffice` | C source | EXACT | SERVER `0x1000b290` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 | `amt_ValidateOfficeCandidate` | C source | RELOC | GOLDTL `0x004e7f20` | [`aemter.c`](../../../../src/Develop/DieGildeAddOn/game/aemter.c) |
 | `cm_ExAssignOffice` | C source | RELOC | GOLDTL `0x004cc410` | [`cm_ExAssignOffice.c`](../../../../src/Develop/DieGildeAddOn/command/cm_ExAssignOffice.c) |
@@ -114,7 +114,7 @@ stateDiagram-v2
 ## Notes
 
 - amt_ValidateOfficeApplication is SIZE_MISMATCH in C. The checks and writes were read from GoldTL 0x004e7ff0 and agree with the C body.
-- amt_SubmitOfficeApplication (GOLD 0x004e6180) is the Gold twin of amt_ApplyForOffice with the same decisions.
+- amt_ApplyForOffice (GOLD 0x004e6180) is the Gold twin of amt_ApplyForOffice with the same decisions.
 - The server uses amt_ValidateAndAssignOffice (aemter.c:395) with the same tests and writes. amt_ValidateOfficeCandidate (aemter.c:342) is a read only pre-check used by cm_ValidateOfficeCandidateCmd and cm_ChkOfficeCandidateGold: it also requires the alternate seat to have status 3.
 - In amt_ApplyForOffice, when a two seat role has no second slot, the loop index ends at 30 and the fallthrough test at lines 82 to 90 reads slot 30. With the fixed table every two seat role (1, 4 and 7) has two slots, so this path needs both seats closed and then tests the second seat again.
 - Callers: d2_RunAmtsbewerbungDialog, ai_RunAmtsbewerbung, d2_RunTutorialOfficeStep and amt_PurchaseOfficeApplication.

@@ -55,7 +55,7 @@ void d2_DestroyForm(int handle);
 #define EVIDENCE_LOG "buy dunkle ecke"
 #define EVIDENCE_GONE_MESSAGE "$Z$NDiese Information steht nicht mehr zum verkauf!"
 #define EVIDENCE_CALLBACK ((void*) 0x5993a0)
-#define EVIDENCE_BOUNDS d2_UpdateWindowSpriteBounds
+#define EVIDENCE_BOUNDS d2_InitWindowBounds
 #else
 #define EVIDENCE_FORM "locations\\Wirtshaus\\DUNKLEECKE"
 #define EVIDENCE_WINDOW_WIDTH (*(int*) (d2_CurrentWindow + 0xc))

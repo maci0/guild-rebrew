@@ -9,7 +9,7 @@ extern int main_LoopFlags;
 
 int d2_RunChooseMissionDialogGold(void);
 int d2_LoadForm(int, int, char*);
-void d2_CenterTopLevelWindows(int);
+void d2_CenterDialogWindows(int);
 void d2_SetForm(int, int);
 int io_AppendText();
 int d2_GetWindowListItem(int, int, int);
@@ -20,7 +20,7 @@ int main_RunFrameLoop(int (*)(void), int);
 void d2_UpdateRadioGroup(int);
 int d2_ChooseMission(int);
 void d2_ClearRadioGroup(int);
-void d2_FreeWindowSlot(int);
+void d2_DestroyForm(int);
 /* ADDRESS: GOLD 0x004b4040 */
 /* ADDRESS: GOLDDE 0x004b4040 */
 int d2_RunChooseMissionDialogGold(void)
@@ -40,7 +40,7 @@ int d2_RunChooseMissionDialogGold(void)
 	selection_result = 0;
 	multiplayer_mission_control = -1;
 	dialog = d2_LoadForm(0, 0, "Menu\\CHOOSEHISTORY");
-	d2_CenterTopLevelWindows(dialog);
+	d2_CenterDialogWindows(dialog);
 	d2_SetForm(dialog, 0);
 	list_base_or_mission_four_control = io_AppendText(0x1ac5, 0x1ac7, 0x1ac8, 0x1ac9, 0x1aca, 0x1acb, 0x1acc);
 	default_mission_control = d2_GetWindowListItem(dialog, 0, list_base_or_mission_four_control);
@@ -109,6 +109,6 @@ int d2_RunChooseMissionDialogGold(void)
 		back_control_or_frame_result = main_RunFrameLoop(d2_RunChooseMissionDialogGold, main_LoopFlags);
 	}
 	d2_ClearRadioGroup(label_index_or_radio_group);
-	d2_FreeWindowSlot(dialog);
+	d2_DestroyForm(dialog);
 	return selection_result;
 }

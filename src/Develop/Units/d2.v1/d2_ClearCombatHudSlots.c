@@ -13,7 +13,7 @@ typedef struct GUI_ENTRY {
 extern GUI_ENTRY d2_CombatUnitCards[6];
 #ifdef REBREW_GOLD
 int d2_CloseWindow(int slot);
-void d2_DestroyGuiElement(int slot);
+void d2_DestroyElement(int slot);
 #else
 int d2_CloseWindow(int slot);
 void d2_DestroyElement(int slot);
@@ -36,7 +36,7 @@ void d2_ClearCombatHudSlots(void)
 #endif
 			d2_CombatUnitCards[i].win = -1;
 #ifdef REBREW_GOLD
-			d2_DestroyGuiElement(d2_CombatUnitCards[i].frame);
+			d2_DestroyElement(d2_CombatUnitCards[i].frame);
 #else
 			d2_DestroyElement(d2_CombatUnitCards[i].frame);
 #endif

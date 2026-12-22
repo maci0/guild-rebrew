@@ -8,8 +8,6 @@ extern int g_14abe74;
 extern int g_14abe78;
 extern int g_14abe80;
 extern int g_14abe84;
-#ifndef REBREW_GOLD
-#endif
 extern char io_LastKeyScancode;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
@@ -20,9 +18,6 @@ extern int d2_RadioGroupItems[1];
 /* Absolute-address store: it may alias d2_DialogButtonAction, so the dialog loop
  * reloads that global as native does instead of caching it in a register.
  * Gold keeps the symbol, where the absolute store lowers the match. */
-#if defined(REBREW_GOLDDETL)
-#elif !defined(REBREW_GOLD)
-#endif
 
 extern char io_GameIniPath[];
 extern char d2_PlayerFirstName[];
@@ -71,9 +66,6 @@ int d2_CreateButtonRow(int, int, int*, int, int, int);
 int main_RunFrameLoop(int (*)(void), int);
 
 #if defined(REBREW_GOLD)
-#define d2_CenterDialogWindows d2_CenterTopLevelWindows
-#define d2_DestroyForm d2_FreeWindowSlot
-#define d2_SetSlotVisibility d2_ApplyElementEnabled
 extern char str_Network[8];
 extern char str_Name[5];
 extern char str_Familienname[13];

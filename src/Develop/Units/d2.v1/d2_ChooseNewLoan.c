@@ -69,7 +69,7 @@ void d2_ChooseNewLoan(char* p)
 		}
 	}
 	h = d2_LoadForm(0, 0, "locations\\geldleihe\\geldleihe_neuerkredit");
-	d2_CenterTopLevelWindows(h);
+	d2_CenterDialogWindows(h);
 	d2_SetForm(h, 1);
 	io_AppendText((char*) (0x18d0));
 	d2_SetForm(h, 2);
@@ -118,9 +118,9 @@ void d2_ChooseNewLoan(char* p)
 			while (cm_GetCommandStatus(r) == 0) {
 				main_RunFrameLoop(0, 0x677c7);
 			}
-			d2_SetFormVisible(h, 0);
+			d2_SetGroupVisibility(h, 0);
 			d2_ShowModalMessageBox(g_1440510, 4);
-			d2_SetFormVisible(h, 1);
+			d2_SetGroupVisibility(h, 1);
 			*(int*) (p + list[i].slot * 0xc + 0x71) = -1;
 			d2_DialogCloseRequested = 1;
 		}
@@ -128,7 +128,7 @@ void d2_ChooseNewLoan(char* p)
 			d2_DialogCloseRequested = 1;
 		}
 	}
-	d2_FreeWindowSlot(h);
+	d2_DestroyForm(h);
 }
 #else
 #include "Develop/DieGildeAddOn/game/he_message_23.h"
