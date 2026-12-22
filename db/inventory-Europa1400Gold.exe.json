@@ -6572,7 +6572,7 @@
   {
     "va": 4450992,
     "size": 704,
-    "name": "fcn.0043eab0"
+    "name": "d3_BlitWeightedFloorRows16NoMMX"
   },
   {
     "va": 4451696,
@@ -7765,7 +7765,7 @@
   {
     "va": 4529920,
     "size": 924,
-    "name": "fcn.00451f00"
+    "name": "d3_ApplyLightFlicker"
   },
   {
     "va": 4530848,
@@ -7856,7 +7856,7 @@
   {
     "va": 4535712,
     "size": 739,
-    "name": "fcn.004535a0"
+    "name": "d3_UpdateAnimatedObjectLighting"
   },
   {
     "va": 4536464,
@@ -7983,7 +7983,7 @@
   {
     "va": 4540544,
     "size": 844,
-    "name": "fcn.00454880",
+    "name": "d3_CreateOutline",
     "extent_history": [
       {
         "old_size": 848,
@@ -8016,7 +8016,7 @@
   {
     "va": 4542304,
     "size": 358,
-    "name": "fcn.00454f60",
+    "name": "d3_IsMirroredObjectVisible",
     "extent_history": [
       {
         "old_size": 368,
@@ -8314,7 +8314,7 @@
   {
     "va": 4561264,
     "size": 303,
-    "name": "fcn.00459970",
+    "name": "d3_TransformMorphNormalsToView",
     "extent_history": [
       {
         "old_size": 304,
@@ -8367,7 +8367,7 @@
   {
     "va": 4564576,
     "size": 204,
-    "name": "fcn.0045a660"
+    "name": "d3_SetupShadowLeftEdgeStep"
   },
   {
     "va": 4564784,
@@ -8478,7 +8478,7 @@
   {
     "va": 4573616,
     "size": 48,
-    "name": "fcn.0045c9b0",
+    "name": "d3_CollectFlaggedObjectCallback",
     "extent_history": [
       {
         "old_size": null,

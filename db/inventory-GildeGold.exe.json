@@ -4537,7 +4537,7 @@
   {
     "va": 4450992,
     "size": 704,
-    "name": "fcn.0043eab0"
+    "name": "d3_BlitWeightedFloorRows16NoMMX"
   },
   {
     "va": 4451696,
@@ -5375,7 +5375,7 @@
   {
     "va": 4529936,
     "size": 924,
-    "name": "fcn.00451f10"
+    "name": "d3_ApplyLightFlicker"
   },
   {
     "va": 4530864,
@@ -5430,7 +5430,7 @@
   {
     "va": 4535728,
     "size": 739,
-    "name": "fcn.004535b0"
+    "name": "d3_UpdateAnimatedObjectLighting"
   },
   {
     "va": 4536480,
@@ -5530,7 +5530,7 @@
   {
     "va": 4540560,
     "size": 844,
-    "name": "fcn.00454890"
+    "name": "d3_CreateOutline"
   },
   {
     "va": 4541408,
@@ -5545,7 +5545,7 @@
   {
     "va": 4542320,
     "size": 358,
-    "name": "fcn.00454f70"
+    "name": "d3_IsMirroredObjectVisible"
   },
   {
     "va": 4542688,
@@ -5753,7 +5753,7 @@
   {
     "va": 4561280,
     "size": 303,
-    "name": "fcn.00459980"
+    "name": "d3_TransformMorphNormalsToView"
   },
   {
     "va": 4561584,
@@ -5788,7 +5788,7 @@
   {
     "va": 4564592,
     "size": 204,
-    "name": "fcn.0045a670"
+    "name": "d3_SetupShadowLeftEdgeStep"
   },
   {
     "va": 4564800,
@@ -5863,7 +5863,7 @@
   {
     "va": 4573632,
     "size": 48,
-    "name": "fcn.0045c9c0"
+    "name": "d3_CollectFlaggedObjectCallback"
   },
   {
     "va": 4573680,
