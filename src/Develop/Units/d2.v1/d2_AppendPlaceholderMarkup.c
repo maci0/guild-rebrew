@@ -257,9 +257,9 @@ int d2_AppendPlaceholderMarkup(int text_id)
 			e = i - k;
 			memmove(buf + e + strlen(arbeits_buf), buf + i, strlen(buf) - e);
 			memcpy(buf + e, arbeits_buf, strlen(arbeits_buf));
-			i = e;
-			state = 0;
 			flag = 0;
+			state = 0;
+			i = e;
 			break;
 		case 'F':
 			i++;
@@ -523,8 +523,8 @@ int d2_AppendPlaceholderMarkup(int text_id)
 			break;
 		case 'r':
 			memset(tab78, 0, 0x20);
-			e = 0;
 			k = buf[i + 1] - '1';
+			e = 0;
 			if (k >= 0 && k <= 9) {
 				e = k + 9;
 			}

@@ -73,7 +73,6 @@ int d2_LoadForm(short x, short y, char* name)
 	char* legacy_form_record;
 	char* form_v2_parent_slot;
 	char* window;
-	char* parent;
 	char* current;
 	int parentID;
 	int windowID;
@@ -127,7 +126,7 @@ int d2_LoadForm(short x, short y, char* name)
 	}
 	dialogOff = slot * 0x2ac;
 	I32(dialogOff + 0xfb11b4) = I32(0x6ed94c) - 1;
-	if (count > 0) {
+	if (count >= (0) + 1) {
 		legacy_form_record = (char*) 0x633f18;
 		form_v2_parent_slot = (char*) 0x68dd68;
 		dialogWords = slot * 0xab;
@@ -141,13 +140,13 @@ int d2_LoadForm(short x, short y, char* name)
 				parentID = I32(legacy_form_record + 0xe94);
 				if (parentID) {
 					int pWin = I32((dialogWords + parentID) * 4 + 0xfb1020);
-					parent = (char*) &d2_Windows[pWin];
+					file = (char*) &d2_Windows[pWin];
 					parentID = pWin;
 				}
 				if (I32(legacy_form_record + 0xe94)) {
 					*winSlot = d2_CreateChildWindow(
-						(S16(legacy_form_record) - S16(parent + 4)),
-						(S16(legacy_form_record + 2) - S16(parent + 6)),
+						(S16(legacy_form_record) - S16(file + 4)),
+						(S16(legacy_form_record + 2) - S16(file + 6)),
 						S16(legacy_form_record + 4),
 						S16(legacy_form_record + 6),
 						I32(legacy_form_record + 8),
@@ -167,10 +166,10 @@ int d2_LoadForm(short x, short y, char* name)
 			else if (ver == 2) {
 				if (I32(form_v2_parent_slot)) {
 					parentID = I32((dialogWords + I32(form_v2_parent_slot)) * 4 + 0xfb1020);
-					parent = (char*) &d2_Windows[parentID];
+					file = (char*) &d2_Windows[parentID];
 					windowID = d2_CreateChildWindow(
-						(S16(record) - S16(parent + 4)),
-						(S16(form_v2_parent_slot - 0xece) - S16(parent + 6)),
+						(S16(record) - S16(file + 4)),
+						(S16(form_v2_parent_slot - 0xece) - S16(file + 6)),
 						S16(form_v2_parent_slot - 0xecc),
 						S16(form_v2_parent_slot - 0xeca),
 						I32(form_v2_parent_slot - 0xec8),
@@ -524,8 +523,8 @@ int d2_LoadForm(int posX, int posY, char* formName)
 				}
 				form_window_setting_1 = *(short*) ((char*) form_record_base + 0xf14);
 				form_window_setting_3 = *(short*) ((char*) form_record_base + 0xf18);
-				form_window_setting_2 = *(short*) ((char*) form_record_base + 0xf16);
 				form_window_setting_4 = *(short*) ((char*) form_record_base + 0xf1a);
+				form_window_setting_2 = *(short*) ((char*) form_record_base + 0xf16);
 				*(int*) (current_window_record + 0x18) = form_window_setting_1;
 				*(int*) (current_window_record + 0x20) = form_window_setting_3;
 				*(int*) (current_window_record + 0x1c) = form_window_setting_2;
@@ -547,9 +546,9 @@ int d2_LoadForm(int posX, int posY, char* formName)
 			*(int*) (form_slot_byte_offset + FORM_ADDR(0x10382c4, 0xfdd724)) =
 				*(int*) (form_slot_byte_offset + FORM_ADDR(0x10382c4, 0xfdd724)) + 1;
 			if (*(short*) ((char*) current_form_record + 0xcc) > 0) {
-				control_position_cursor = (int*) ((char*) current_form_record + 0xc);
-				control_name_cursor = (int) ((char*) current_form_record + 0x190);
 				control_descriptor_cursor = (int*) ((char*) current_form_record + 0xd90);
+				control_name_cursor = (int) ((char*) current_form_record + 0x190);
+				control_position_cursor = (int*) ((char*) current_form_record + 0xc);
 				do {
 					if (control_descriptor_cursor[-0x330] < 0x40) {
 						created_control_id = d2_AddElementToWindow(

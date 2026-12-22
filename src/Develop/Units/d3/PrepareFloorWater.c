@@ -619,9 +619,9 @@ void PrepareFloorWater(char* floor)
 				region_record_byte_offset = 0;
 				do {
 					if (used_region_labels[region_label] != 0) {
-						first_index = written_index_count;
-						minimum_vertex_index = 0x40000000;
 						maximum_vertex_index = 0;
+						minimum_vertex_index = 0x40000000;
+						first_index = written_index_count;
 						grid_y = ((D3_FLOOR_TL*) floor)->floorCellSpan * outer_index;
 						if (grid_y < ((D3_FLOOR_TL*) floor)->floorCellSpan * (outer_index + 1)) {
 							do {
@@ -898,8 +898,8 @@ void PrepareFloorWater(char* floor)
 							*(unsigned char*) (sample_or_cell_cursor - 0x244) = 1;
 						}
 						water_mask[grid_or_region_cursor] = 0xff;
-						neighbor_or_vertex_count = column_or_triangle_count + 1;
 						grid_or_region_cursor = column_or_triangle_count - 1;
+						neighbor_or_vertex_count = column_or_triangle_count + 1;
 						water_mask
 							[((D3_FLOOR_GOLD*) floor_local)->heightGridSide.s32 * row_region_or_vertex_index +
 							 (grid_or_region_cursor & ((D3_FLOOR_GOLD*) floor_local)->gridWrapMask)] = 0xff;
@@ -1012,7 +1012,7 @@ void PrepareFloorWater(char* floor)
 						);
 					}
 					column_index++;
-				} while (column_index < ((D3_FLOOR_GOLD*) floor_local)->heightGridSide.s32);
+				} while (((D3_FLOOR_GOLD*) floor_local)->heightGridSide.s32 > column_index);
 			}
 			if (texture_slot_or_open_span) {
 				span_end_value_or_grid_size =
@@ -1038,9 +1038,9 @@ void PrepareFloorWater(char* floor)
 			column_index = 0;
 			if (((D3_FLOOR_GOLD*) floor_local)->heightGridSide.s32 > 0) {
 				do {
-					neighbor_or_vertex_count = (column_index + 1) & ((D3_FLOOR_GOLD*) floor_local)->gridWrapMask;
-					scan_limit_or_buffer = ((D3_FLOOR_GOLD*) floor_local)->heightGridSide.s32 * outer_index;
 					span_end_value_or_grid_size = (outer_index + 1) & ((D3_FLOOR_GOLD*) floor_local)->gridWrapMask;
+					scan_limit_or_buffer = ((D3_FLOOR_GOLD*) floor_local)->heightGridSide.s32 * outer_index;
+					neighbor_or_vertex_count = (column_index + 1) & ((D3_FLOOR_GOLD*) floor_local)->gridWrapMask;
 					mask_or_region_value =
 						(*(unsigned char*) (((D3_FLOOR_GOLD*) floor_local)->textureMap + scan_limit_or_buffer +
 											column_index) == ((D3_FLOOR_GOLD*) floor_local)->waterTextureSlot.u8);
@@ -1209,8 +1209,8 @@ void PrepareFloorWater(char* floor)
 				span_end_value_or_grid_size = ((D3_FLOOR_GOLD*) floor_local)->floorCellSpan.s32;
 				mask_or_region_value = (outer_index == 7) ? ((D3_FLOOR_GOLD*) floor_local)->heightGridSide.s32 - 4
 														  : (outer_index + 1) * span_end_value_or_grid_size;
-				row_region_or_vertex_index = span_end_value_or_grid_size * outer_index;
 				datensatz = (char*) *(int*) scan_limit_or_buffer;
+				row_region_or_vertex_index = span_end_value_or_grid_size * outer_index;
 				if (row_region_or_vertex_index <= mask_or_region_value) {
 					do {
 						texture_slot_or_open_span = 0;

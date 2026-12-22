@@ -162,9 +162,9 @@ void d2_RunPersonalbuchDialog(char* gebaeude, char* fenster_kontext)
 		int fenster
 	);
 
-	anzahl = 0;
-	entity_zeiger = (unsigned char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) gebaeude];
 	slot_zahl = 0;
+	entity_zeiger = (unsigned char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) gebaeude];
+	anzahl = 0;
 	handle_a = -1;
 	auswahl = -1;
 	handle_b = -1;
@@ -384,8 +384,8 @@ void d2_RunPersonalbuchDialog(char* gebaeude, char* fenster_kontext)
 				io_AppendText((char*) ((int) str_dollar_C));
 				iterator++;
 			}
-			handle_a = -1;
 			auswahl = anzahl;
+			handle_a = -1;
 			if (zeile_vorlage.entity_record == 0 && zeile_vorlage.row_state != 2) {
 				steuerwert = (int) gm_GetHireWage(
 					(unsigned char*) (((int) gm_EntitySlotTable) + *(unsigned short*) (gebaeude + 0x27) * 0x21c),
@@ -417,7 +417,7 @@ void d2_RunPersonalbuchDialog(char* gebaeude, char* fenster_kontext)
 		if (*(int*) ((int) &d2_DialogButtonAction) == -1) {
 			goto after2;
 		}
-		if (*(int*) ((int) &d2_CurrentElementId) != handle_d || zeiger != 0) {
+		if (handle_d != *(int*) ((int) &d2_CurrentElementId) || zeiger != 0) {
 			goto packet2;
 		}
 		zeiger = he_StartHandlungSearch(2, (int) zeiger, 7, 3, *(int*) (gebaeude + 1));
@@ -484,8 +484,8 @@ void d2_RunPersonalbuchDialog(char* gebaeude, char* fenster_kontext)
 			d2_SetForm(*(int*) (fenster + 0x228 + i * 4), 2);
 			io_AppendText((char*) ((int) str_dollar_C));
 		}
-		handle_a = -1;
 		handle_f = -1;
+		handle_a = -1;
 		auswahl = -1;
 
 	after2:

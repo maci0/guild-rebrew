@@ -268,8 +268,8 @@ void d2_RunRoundSummaryDialog(void)
 		ent = (char*) gm_FindNextFilteredEntity();
 	}
 	n = he_GetActiveKrediteByLender(((unsigned short) gm_LocalPlayerSlot) & 0xffff, 0, 0xffff, v1d0);
-	i = 0;
 	k = 0;
+	i = 0;
 	if (n > 0) {
 		do {
 			dbl = (double) *(int*) ((char*) v1d0[i] + 0xc0) * 0.01;

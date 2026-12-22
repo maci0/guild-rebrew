@@ -214,9 +214,9 @@ void cut_RunOfficeSessions(char* event)
 		int teilnehmer[6];
 		/* native 0x9c: second-pass packet struct (12 bytes) */
 		struct {
+			int slot_sub;
 			int paket_art;
 			unsigned char paket_byte;
-			int slot_sub;
 		} blkD;
 		int stimmen_ids[4];
 	} blkA;
@@ -264,8 +264,8 @@ void cut_RunOfficeSessions(char* event)
 		amts_gruppe = gruppen_ordnung[gruppen_index];
 		slot_zahl = amt_FindOfficeSlotsByKind(amts_gruppe, 6, &mid[0x38]);
 		teilnehmer_zahl = 0;
-		k = 0;
 		n = 0;
+		k = 0;
 		if (slot_zahl > 0) {
 			do {
 				int rr = gm_LookupEntityRecordById(*(int*) (&mid[0x3c] + n * 0x18));
@@ -843,9 +843,9 @@ void cut_RunOfficeSessions(char* event)
 									(sichtbare_kandidaten + 1);
 								if (teilnehmer_zahl > 0) {
 									i = 0;
-									karten_x = karten_abstand;
-									lane = (int*) ((char*) &mid + 0x3a8);
 									lp = blkA.teilnehmer;
+									lane = (int*) ((char*) &mid + 0x3a8);
+									karten_x = karten_abstand;
 									do {
 										if (amt_IsNextOfficeStep((void*) *lp, blkA.blkD.slot_sub) != 0) {
 											lane[0] = *lp;

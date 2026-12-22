@@ -131,9 +131,9 @@ char* d2_BuildShapeBank(char* list)
 	maxw = -1;
 	if (((D2_SHAPE_LIST*) list)->count > 1 &&
 		(((D2_SHAPE_LIST*) list)->width >= 0x80 || ((D2_SHAPE_LIST*) list)->height >= 0x80)) {
-		minw = 0x800;
-		maxw = -1;
 		minh = 0x800;
+		maxw = -1;
+		minw = 0x800;
 		maxh = -1;
 		for (i = 0; i < (int) ((D2_SHAPE_LIST*) list)->count; i++) {
 			shape = d2_GetShapeListEntry(list, i);

@@ -75,10 +75,10 @@ int txt_OpenText(char* definitionPath, char* writeHeader)
 	indentation_limits[7] = 0x8c;
 	indentation_limits[8] = 0xa0;
 	indentation_limits[9] = 0xb4;
-	define_zahl = 0;
-	start_eintrag = 0;
-	block_comment_depth = 0;
 	label_count = 0;
+	define_zahl = 0;
+	block_comment_depth = 0;
+	start_eintrag = 0;
 	entry_needs_semicolon = 0;
 	datei_zahl = 0;
 	txt_EntryCount = 0;

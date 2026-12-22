@@ -106,11 +106,11 @@ extern char d2_WindowElementIdView[];
 int d2_ShowServerBrowser(int load_saved_game)
 {
 	int server_row_controls[24];
+	char crestName[128];
 	char hosts[8][0x80];
 	char header1[0xfc], header2[0xfc];
 	char path[260];
 	char mapName[128];
-	char crestName[128];
 	char savePath[260];
 	int last_refresh_tick;
 	int count;
@@ -163,8 +163,8 @@ int d2_ShowServerBrowser(int load_saved_game)
 			}
 			group = (int) d2_CreateRadioGroup(0);
 			if (count > 0) {
-				copy_delta_or_host_offset = -0x116;
 				host_record_offset = 0;
+				copy_delta_or_host_offset = -0x116;
 				row_y = 0xc;
 				server_row_cursor = server_row_controls;
 				do {

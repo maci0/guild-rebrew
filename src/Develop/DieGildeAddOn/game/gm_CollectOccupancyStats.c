@@ -174,7 +174,7 @@ void gm_CollectOccupancyStats(float* out)
 			if (cell < *(float*) (rec - 4)) {
 				cell = *(float*) (rec - 4);
 			}
-			f = *(float*) rec > flt_1_0 ? *(float*) rec : flt_1_0;
+			f = flt_1_0 < *(float*) rec ? *(float*) rec : flt_1_0;
 			*(float*) rec = f;
 			*(float*) (rec + 4) = scale * *(float*) (rec + 4);
 			accum = (*(float*) (rec - 4) / f) * *(float*) (rec + 4) + accum;
@@ -183,8 +183,8 @@ void gm_CollectOccupancyStats(float* out)
 	} while ((int) rec < ADDR_99F590);
 	lit = gm_CalcWeightedLawFactor(buf_a);
 	out[2] = ((1.0 - (gm_CalcLaw00And01Factor(buf_a) * dbl_0_3 + lit * flt_0_7)) * (double) accum);
-	accum = flt_1_0 - out[2];
 	cell = flt_1_0 - out[1];
+	accum = flt_1_0 - out[2];
 	f = out[0];
 	scale = flt_1_0 - out[3];
 	lit = scale * cell * f * accum;

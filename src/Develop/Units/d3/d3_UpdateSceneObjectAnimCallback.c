@@ -487,8 +487,8 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 
 	if (*(unsigned char*) (anim_zustand + 0x2d) & 4) {
 		if (sbit) {
-			prev = *(int*) (anim_zustand + 4);
 			cur = *(int*) (anim_zustand + 8);
+			prev = *(int*) (anim_zustand + 4);
 			fs->neg[0] = -*(float*) (sfr2 + cur * 0x58 + 0x20);
 			fs->neg[1] = -*(float*) (sfr2 + cur * 0x58 + 0x24);
 			fs->neg[2] = -*(float*) (sfr2 + cur * 0x58 + 0x28);
@@ -618,7 +618,7 @@ char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 				fs->vec[2] = f;
 				fs->vec[0] += *(float*) (anim_zustand + 0x20);
 				fs->vec[1] += *(float*) (anim_zustand + 0x24);
-				fs->vec[2] += *(float*) (anim_zustand + 0x28);
+				fs->vec[2] = (*(float*) (anim_zustand + 0x28)) + fs->vec[2];
 				d3_SetObjectRotation(o, fs->vec);
 			}
 		}

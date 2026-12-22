@@ -146,8 +146,8 @@ int d2_RunNetLobbySetup(void)
 	}
 	/* clang-format on */
 #endif
-	lb_LobbyPlayerList = (unsigned*) 0;
 	d2_NetLobbySelectedPlayerId = -1;
+	lb_LobbyPlayerList = (unsigned*) 0;
 	tp_d3_SceneState = d3_GetSceneState();
 	if (tp_d3_SceneState == 0) {
 		h = d2_LoadForm(0, 0, (char*) ADDR_68D714);
@@ -368,7 +368,7 @@ int d2_RunNetLobbySetup(void)
 					if (i >= 0) {
 						int k;
 						for (k = 0; k < *lb_LobbyPlayerList; k++) {
-							if (i != k) {
+							if (k != i) {
 								*(int*) ((char*) d2_Controls + d2_LobbyPlayerSlotButtons[k] * 0x2f4 + 0x38) = 0;
 							}
 						}

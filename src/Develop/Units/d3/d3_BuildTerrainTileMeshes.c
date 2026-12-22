@@ -150,8 +150,8 @@ void d3_BuildTerrainTileMeshes(Tile* tile)
 			unsigned char* p;
 
 			vertex0 = -1;
-			count_b = SCORE_LIMIT;
 			vert_count = 1;
+			count_b = SCORE_LIMIT;
 			for (; vert_count < MASK_LIMIT; vert_count++) {
 				if (count_b <= 0) {
 					break;
@@ -504,8 +504,8 @@ void d3_BuildTerrainTileMeshes(Tile* tile)
 							if (map_ptr[row * tile->H + col] != 1) {
 								continue;
 							}
-							vertex0 = (tile->H + 1) * row + col;
 							next_row_vertex = (row + 1) * (tile->H + 1) + col;
+							vertex0 = (tile->H + 1) * row + col;
 							if (index_ptr[vertex0] == -1) {
 								region->p04[vert_count] = tile->H * x + (row + tile->H * y) * tile->W + col - 0x1000000;
 								index_ptr[vertex0] = vert_count;
@@ -608,9 +608,9 @@ void d3_BuildTerrainTileMeshes(Tile* tile)
 					unsigned char* v;
 
 					region->n28 = 0;
-					nn = count_b * 4;
-					fill_value = -1;
 					nbytes = (tile->H + 1) * (tile->H + 1) * 4;
+					fill_value = -1;
+					nn = count_b * 4;
 #ifdef NOASM
 					{
 						char* fill_dst_ = (char*) (index_ptr);
@@ -684,8 +684,8 @@ void d3_BuildTerrainTileMeshes(Tile* tile)
 					region->n30 = count_b * 2;
 					region->p10 = m_alloc(region->n30 * 6, MESH_STR_67A5F8);
 					region->base_ptr = m_alloc(region->n30 * 4, MESH_STR_67A5E0);
-					base_ptr = region->base_ptr;
 					out_indices = region->p10;
+					base_ptr = region->base_ptr;
 					limitX2 = x == 7 ? tile->H - 4 : tile->H;
 					limitY2 = y == 7 ? tile->H - 4 : tile->H;
 					vert_count = 0;

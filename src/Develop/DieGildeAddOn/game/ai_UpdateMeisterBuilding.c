@@ -357,7 +357,7 @@ done:
 			 he_AssignActionSlot)(bld->building_context, 0, *(unsigned short*) (goods - 2), 0);
 		put.eligible_worker_count = ++r;
 	} while ((int) (goods += sizeof(ENTITY_RECORD)) < ENTITY_SCAN_END);
-	if (ai_MeisterDebugState.owner == bld->building_context) {
+	if (bld->building_context == ai_MeisterDebugState.owner) {
 		ai_MeisterHelperCount = r;
 	}
 	put.flagged_plan_count = 0;

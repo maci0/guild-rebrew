@@ -331,8 +331,8 @@ BGF_OBJ* d3_LoadAGF(char* name, char* objectName, char* nametab, int namestep, i
 				list[idx] = 1;
 			}
 		}
-		i = 0;
 		off = 0;
+		i = 0;
 		while (i < n) {
 			if (list[i] == 0) {
 				for (k = 0; k < hdr.anzahl_pol; k++) {
@@ -450,9 +450,9 @@ BGF_OBJ* d3_LoadAGF(char* name, char* objectName, char* nametab, int namestep, i
 					obj->polys[m].material = newn;
 				}
 			}
-			copy_dst = (char*) hdr.tex + copyoff;
-			copy_src = snapshot + idx * 0xe0;
 			copy_size = 0xe0;
+			copy_src = snapshot + idx * 0xe0;
+			copy_dst = (char*) hdr.tex + copyoff;
 #ifdef NOASM
 			{
 				char* copy_dst_ = (char*) (copy_dst);

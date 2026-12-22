@@ -221,15 +221,19 @@ void ai_DispatchMeisterAction(int* actionCtx)
 		((HE_MESSAGE_ENVELOPE*) m)->game_time_tail = gm_GameTimeTailWord;
 		m[0x36] = 1;
 		*(short*) (m + 0x58) = *(short*) actionCtx[2];
-		for (w = 0; actionCtx[8] < n && w < 0x300; w++) {
-			e = (char*) WORKER_SCAN_BEGIN - 0x165 + w * 0x21c;
-			if (*(short*) e != -1 && *(int*) (e + 0x16c) == *(int*) (actionCtx[1] + 0x16c) &&
-				*(char*) (e + 0x165) != 0 && *(int*) (e + 0x17c) == 0 && *(int*) (e + 0x184) != 0 &&
-				*(int*) (*(int*) (e + 0x184) + 0x2c) == *(int*) (*(int*) (e + 0x16c) + 1)) {
-				*(int*) (m + 0x38 + ((HE_MESSAGE_ENVELOPE*) m)->target_count * 4) = *(int*) (e + 4);
-				((HE_MESSAGE_ENVELOPE*) m)->target_count = ((HE_MESSAGE_ENVELOPE*) m)->target_count + 1;
-				actionCtx[8] = actionCtx[8] + 1;
-			}
+		w = 0;
+		if (actionCtx[8] < n && w < 0x300) {
+			do {
+				e = (char*) WORKER_SCAN_BEGIN - 0x165 + w * 0x21c;
+				if (*(short*) e != -1 && *(int*) (e + 0x16c) == *(int*) (actionCtx[1] + 0x16c) &&
+					*(char*) (e + 0x165) != 0 && *(int*) (e + 0x17c) == 0 && *(int*) (e + 0x184) != 0 &&
+					*(int*) (*(int*) (e + 0x184) + 0x2c) == *(int*) (*(int*) (e + 0x16c) + 1)) {
+					*(int*) (m + 0x38 + ((HE_MESSAGE_ENVELOPE*) m)->target_count * 4) = *(int*) (e + 4);
+					((HE_MESSAGE_ENVELOPE*) m)->target_count = ((HE_MESSAGE_ENVELOPE*) m)->target_count + 1;
+					actionCtx[8] = actionCtx[8] + 1;
+				}
+				w++;
+			} while (actionCtx[8] < n && w < 0x300);
 		}
 		if (((HE_MESSAGE_ENVELOPE*) m)->target_count == 0) {
 			actionCtx[7] = actionCtx[7] + 1;

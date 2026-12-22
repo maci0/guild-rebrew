@@ -141,9 +141,9 @@ void ai_ScheduleLevelTraining(void)
 					related_entity_wealth_score = ((float) raw_wealth * flt_0_015);
 					if (record_range_stat_id &&
 						!related_entity_range_stat_id) { /* NOLINT(bugprone-branch-clone): keep native branch order. */
-						selected_entity = entity_cursor;
 						selected_wealth_score = training_blocked_or_wealth_score;
 						selected_range_stat_id = record_range_stat_id;
+						selected_entity = entity_cursor;
 					}
 					else if (
 						!record_range_stat_id && related_entity_range_stat_id

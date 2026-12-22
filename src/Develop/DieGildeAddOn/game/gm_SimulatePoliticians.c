@@ -98,7 +98,7 @@ void gm_SimulatePoliticians(struct job* job)
 	if (state.record != 0) {
 		int divisor;
 
-		count =(POLITICIAN_RAIN_EFFECT != 0 ? 2 : 0) + (POLITICIAN_SNOW_EFFECT != 0);
+		count = (POLITICIAN_RAIN_EFFECT != 0 ? 2 : 0) + (POLITICIAN_SNOW_EFFECT != 0);
 		divisor = (gm_RandomMod(6) & 0xffff) + count + 2;
 		if (gm_IsEntityAtBuilding(entity, state.record) == 0) {
 			return;
@@ -136,7 +136,7 @@ void gm_SimulatePoliticians(struct job* job)
 	}
 	job->flags &= 0xef;
 	cm_SendCancelCharacterActions(entity->entity_id.u32);
-	if ((float) gm_RandomFloat01() > POLITICIAN_CHANCE) {
+	if (POLITICIAN_CHANCE < (float) gm_RandomFloat01()) {
 		int pick;
 
 		candidate = gm_StartFilteredEntitySearch(1, 5, 0x16);

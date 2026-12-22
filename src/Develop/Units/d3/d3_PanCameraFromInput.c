@@ -80,8 +80,8 @@ int d3_PanCameraFromInput(void)
 	}
 	pos = io_ActiveCursorX;
 	d3_CameraPanLastTick = gm_GameTicks;
-	typ = io_ActiveCursorY;
 	step = (f * 5.0);
+	typ = io_ActiveCursorY;
 	if ((typ == d2_MouseTopBoundary && pos < io_MouseLeftBound + 0x40) ||
 		(typ < d2_MouseTopBoundary + 0x40 && pos == io_MouseLeftBound)) {
 		if (d3_CameraPanVelY == 0.0f) {

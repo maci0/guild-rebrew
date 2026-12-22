@@ -112,8 +112,8 @@ void cut_RunAuction(int* arg)
 
 	auctioneer = arg[0x7c / 4];
 	npc = (int) gm_StartFilteredEntitySearch(1, 1, auctioneer);
-	building = npc;
 	besti = -1;
+	building = npc;
 	bid[0] = bid[1] = bid[2] = bid[3] = 0;
 	result = cut_RandMod(3);
 	msx_StartMusicIfAllowed(0);
@@ -263,7 +263,7 @@ void cut_RunAuction(int* arg)
 			if (table[1] != 0 && bidders[i] != 0) {
 				cand = table[0];
 				bids.states[i] = cand;
-				if (cand > best) {
+				if (best < cand) {
 					best = cand;
 					besti = i;
 					bids.price = cand;
@@ -303,8 +303,8 @@ void cut_RunAuction(int* arg)
 	} while (start > 5);
 	if (besti > -1) {
 		table = &bids.states[besti];
-		done = *table;
 		cur = gm_GameTime.a;
+		done = *table;
 		d3snd_QueueSoundIfAllowed(result, bank_bids, "_VERSTEIGERUNG_GEBOTE", 6, 200);
 		d2_SetForm(dlg, 0);
 		io_AppendText((void*) 0x1aa4, (void*) (*(unsigned short*) (char*) bidders[besti]), (void*) bids.price);
@@ -327,7 +327,7 @@ void cut_RunAuction(int* arg)
 			);
 			other = gm_GetGuildHall(1);
 			other = gm_QueryEntities(*(int*) ((char*) other + 0x5d), 2, 6, 0, 0x115);
-			if (found == bidders[besti]) {
+			if (bidders[besti] == found) {
 				cm_RequestTransferCurrencyNoKill(
 					*(int*) ((char*) other + 2),
 					*(int*) ((char*) bidders[besti] + 4),
