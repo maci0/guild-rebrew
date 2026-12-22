@@ -18,13 +18,15 @@ int msx_OpenDigOutput(int* out, int channels, int bits, int rate)
 	int index;
 	int block;
 	int loaded;
+	int count;
+	int limit;
 
 	*out = 0;
 	if (msx_Initialized == 0) {
 		goto fail;
 	}
 	index = msx_FindFreeWaveDriver();
-	if (((unsigned int) index) >> 31) {
+	if (index < 0) {
 		goto fail;
 	}
 	rec = (MSX_DIG_DRIVER*) m_alloc(0x1c, str_sfx_OpenDigOutput);
@@ -43,8 +45,10 @@ int msx_OpenDigOutput(int* out, int channels, int bits, int rate)
 	fail:
 		return -1;
 	}
-	if (msx_CountActiveWaveDrivers() == 1 && msx_SampleHandleLimit == 0) {
-		msx_SetSampleHandleLimit(AIL_get_preference(1));
+	count = msx_CountActiveWaveDrivers();
+	if (count == 1 && msx_SampleHandleLimit == 0) {
+		limit = AIL_get_preference(count);
+		msx_SetSampleHandleLimit(limit);
 	}
 	msx_SampleHandles[index] = m_alloc(msx_SampleHandleLimit * 4, str_sfx_OpenDigOutput);
 	msx_StreamHandles[index] = m_alloc(msx_SampleHandleLimit * 4, str_sfx_OpenDigOutput);

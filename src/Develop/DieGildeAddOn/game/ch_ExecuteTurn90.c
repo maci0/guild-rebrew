@@ -18,6 +18,18 @@ typedef struct {
 	float v[4];
 } VEC4_4079f0;
 
+typedef struct {
+	float v[3];
+} TURN_VEC3;
+
+/* One 0xc0 byte frame record of an animation stream. */
+typedef struct {
+	int time;
+	char unbekannt_004[0x2c - 0x4];
+	float rot[3];
+	char unbekannt_038[0xc0 - 0x38];
+} TURN_ANIM_FRAME;
+
 extern float d3_UnitAxisVectors[3];
 
 void d3_TransformDirection(char*, float*, float*);
@@ -31,16 +43,15 @@ void d3_SetObjectRotation(char*, float*);
 /* ADDRESS: GOLDTL 0x004079f0 */
 /* ADDRESS: GOLDDETL 0x00406b90 */
 /* ADDRESS: GOLDDE 0x00406e60 */
+/* ADDRESS: GOLD 0x00406e60 */
 void ch_ExecuteTurn90(char* task)
 {
 	D3_OBJ_ANIM_FRAME frames[2];
 	int type;
-	VEC4_4079f0 dir;
 	D3_OBJ_ANIM_FLAGS flags;
 	float angle;
 	char* owner;
 	char* stream;
-	char* frame;
 
 	owner = *(char**) (task + 0x14);
 	if ((*(char**) (owner + 0x70) != 0 || *(int*) (owner + 0x7c) != 0) && *(unsigned char*) (task + 0xf0) == 0) {
@@ -50,6 +61,8 @@ void ch_ExecuteTurn90(char* task)
 	if (*(int*) (task + 0xc) == 0) {
 		angle = (float) *(int*) (task + 0x30) * 0.017453292f;
 		if (*(int*) (task + 0x34) != 0) {
+			VEC4_4079f0 dir;
+
 			d3_TransformDirection(*(char**) (owner + 0x34), d3_UnitAxisVectors, dir.v);
 			angle = -d3_SignedPlanarAngle(d3_UnitAxisVectors, dir.v) - angle;
 			if (angle > 3.1415927f) {
@@ -77,35 +90,32 @@ void ch_ExecuteTurn90(char* task)
 		}
 		*(unsigned char*) (task + 0xf0) = 1;
 		if (*(char**) (owner + 0x70) != 0) {
-			{
-				char* base;
-				int idx;
-				stream = *(char**) (*(char**) (owner + 0x70) + 0x68);
-				base = *(char**) (stream + 0x15c);
-				idx = *(int*) (stream + 0x148);
-				frame = base + idx * 0xc0;
-			}
-			*(int*) &dir.v[2] = *(int*) (frame - 0x8c);
+			TURN_VEC3 rot;
+
+			stream = *(char**) (*(char**) (owner + 0x70) + 0x68);
+			rot.v[0] = (*(TURN_ANIM_FRAME**) (stream + 0x15c))[*(int*) (stream + 0x148) - 1].rot[0];
+			rot.v[1] = (*(TURN_ANIM_FRAME**) (stream + 0x15c))[*(int*) (stream + 0x148) - 1].rot[1];
+			rot.v[2] = (*(TURN_ANIM_FRAME**) (stream + 0x15c))[*(int*) (stream + 0x148) - 1].rot[2];
+			type = (*(TURN_ANIM_FRAME**) (stream + 0x15c))[*(int*) (stream + 0x148) - 1].time - 0x1e;
+			rot.v[0] = -rot.v[0];
+			rot.v[1] = angle - rot.v[1];
+			rot.v[2] = -rot.v[2];
 			memset(&flags, 0, sizeof(flags));
-			*(int*) &dir.v[1] = *(int*) (frame - 0x90);
-			dir.v[0] = *(float*) (frame - 0x94);
-			type = *(int*) (frame - 0xc0) - 0x1e;
-			frames[0].unbekannt_000 = type;
 			flags.bit_1_2 = 1;
 			flags.bit_1_4 = 1;
-			frames[1].drehung[0] = -dir.v[0];
-			dir.v[2] = -dir.v[2];
-			frames[1].drehung[1] = angle - dir.v[1];
 			flags.bit_8_1 = 1;
 			flags.bit_1_3 = 1;
-			frames[1].drehung[2] = dir.v[2];
+			frames[0].unbekannt_000 = type;
 			frames[0].drehung[0] = 0.0f;
 			frames[0].drehung[1] = 0.0f;
 			frames[0].drehung[2] = 0.0f;
 			frames[0].position[0] = 0.0f;
 			frames[0].position[1] = 0.0f;
-			frames[1].position[0] = 0.0f;
 			frames[0].position[2] = 0.0f;
+			frames[1].drehung[0] = rot.v[0];
+			frames[1].drehung[1] = rot.v[1];
+			frames[1].drehung[2] = rot.v[2];
+			frames[1].position[0] = 0.0f;
 			frames[1].position[1] = 0.0f;
 			frames[1].position[2] = 0.0f;
 			*(int*) (owner + 0x78) =

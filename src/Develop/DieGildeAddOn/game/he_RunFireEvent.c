@@ -45,7 +45,6 @@ void he_RunFireEvent(char* a0)
 	float dx;
 	float dy;
 	float dz;
-	char m[0xf8];
 	char* rec;
 	BUILDING_RECORD* cand;
 	char* e;
@@ -107,22 +106,38 @@ void he_RunFireEvent(char* a0)
 						break;
 					}
 					if (*(int*) e == *(int*) (rec + 1)) {
-						hi = ((HE_ACTION_RECORD*) a0)->house;
-						((HE_MESSAGE_HEADER*) m)->game_time = *(int*) &gm_GameTime;
-						((HE_MESSAGE_HEADER*) m)->game_time_slice = gm_GameTimeSliceDword;
+						struct {
+							int f_0;
+							char type;
+							char pad_5[3];
+							int sender;
+							int recipient;
+							char pad_10[0x18];
+							pos14_7f4c00 when; /* +0x028 */
+							char mode;         /* +0x036 */
+							char pad_37[0x21];
+							int target; /* +0x058 */
+							int f_5c;
+							char pad_60[0x44];
+							int f_a4;
+							char pad_a8[0x8];
+							char f_b0;
+							char pad_b1[0x47];
+						} m; /* 0xf8 */
+
 						*(int*) e = -1;
-						m[4] = 0x4f;
-						m[0x36] = 2;
-						*(int*) (m + 0x5c) = 0x19;
-						m[0xb0] = 1;
-						((HE_MESSAGE_HEADER*) m)->f_8.s32 = *(int*) (gm_EntityIdField + hi * 0x21c);
+						hi =((HE_ACTION_RECORD*) a0)->house;
+						m.type = 0x4f;
+						m.sender = *(int*) (gm_EntityIdField + hi * 0x21c);
 						hi = *(int*) (rec + 1);
-						((HE_MESSAGE_HEADER*) m)->f_c.s32 = hi;
-						((HE_MESSAGE_HEADER*) m)->game_time_hour.s32 = gm_GameTimeHour;
-						*(int*) (m + 0x58) = hi;
-						((HE_MESSAGE_HEADER*) m)->game_time_tail.s16 = gm_GameTimeTailWord;
-						*(int*) (m + 0xa4) = ((HE_ACTION_RECORD*) a0)->serial;
-						cm_SendCopyEntityData(m);
+						m.recipient = hi;
+						m.when = gm_GameTime;
+						m.mode = 2;
+						m.target = hi;
+						m.f_5c = 0x19;
+						m.f_b0 = 1;
+						m.f_a4 = ((HE_ACTION_RECORD*) a0)->serial;
+						cm_SendCopyEntityData((char*) &m);
 					}
 					n++;
 					e += 4;

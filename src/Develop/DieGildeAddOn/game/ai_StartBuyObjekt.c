@@ -25,9 +25,8 @@ int ai_StartBuyObjekt(int actionKind, int unused, int argCount, char* itemCmd, c
 	BUILDING_RECORD* ent;
 	unsigned char* tbl;
 	unsigned int id;
-	unsigned char kind;
+	OBJECT_PROTOTYPE* op;
 	int i;
-	int cnt;
 	int owner;
 	char* bld;
 
@@ -52,8 +51,8 @@ int ai_StartBuyObjekt(int actionKind, int unused, int argCount, char* itemCmd, c
 		if (rec == 0) {
 			return 0;
 		}
-		kind = (*(char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[(unsigned int) rec->type.u16].kind);
-		if (kind != 2 && kind != 6) {
+		op = &((OBJECT_PROTOTYPE*) lpObjektePROT)[rec->type.u16];
+		if (op->kind != 2 && op->kind != 6) {
 			goto done;
 		}
 		if (gm_QueryEntities(rec->children, 1, 0, *(unsigned int*) (itemCmd + 4)) != 0) {
@@ -64,20 +63,19 @@ int ai_StartBuyObjekt(int actionKind, int unused, int argCount, char* itemCmd, c
 			return 0;
 		}
 		tbl = (unsigned char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[(unsigned int) ent->type.u8];
-		cnt = ((BUILDING_PROTOTYPE*) tbl)->component_count;
 		i = 0;
-		while (i < cnt && (*(unsigned short*) (tbl + 0x23 + i * 2) & 0x7fff) != rec->type.u16) {
-			i++;
+		for (; i < ((BUILDING_PROTOTYPE*) tbl)->component_count; i++) {
+			if ((unsigned short) (*(unsigned short*) (tbl + 0x23 + i * 2) & 0x7fff) == rec->type.u16) {
+				break;
+			}
 		}
 		if (i >= ((BUILDING_PROTOTYPE*) tbl)->component_count) {
 			return 0;
 		}
-		i++;
-		if (i >= cnt) {
-			return 0;
-		}
-		while (i < cnt && (*(unsigned short*) (tbl + 0x23 + i * 2) & 0x7fff) != *(unsigned int*) (itemCmd + 4)) {
-			i++;
+		for (i++; i < ((BUILDING_PROTOTYPE*) tbl)->component_count; i++) {
+			if ((*(unsigned short*) (tbl + 0x23 + i * 2) & 0x7fff) == *(unsigned int*) (itemCmd + 4)) {
+				break;
+			}
 		}
 		if (i >= ((BUILDING_PROTOTYPE*) tbl)->component_count) {
 			return 0;
@@ -102,10 +100,11 @@ int ai_StartBuyObjekt(int actionKind, int unused, int argCount, char* itemCmd, c
 			return 0;
 		}
 		tbl = (unsigned char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[(unsigned int) ent->type.u8];
-		cnt = ((BUILDING_PROTOTYPE*) tbl)->component_count;
 		i = 0;
-		while (i < cnt && (*(unsigned short*) (tbl + 0x23 + i * 2) & 0x7fff) != *(unsigned int*) (itemCmd + 4)) {
-			i++;
+		for (; i < ((BUILDING_PROTOTYPE*) tbl)->component_count; i++) {
+			if ((*(unsigned short*) (tbl + 0x23 + i * 2) & 0x7fff) == *(unsigned int*) (itemCmd + 4)) {
+				break;
+			}
 		}
 		if (i >= ((BUILDING_PROTOTYPE*) tbl)->component_count) {
 			return 0;

@@ -23,6 +23,36 @@ long __stdcall D3DXCreateTexture(
 	int** target
 );
 
+typedef struct TexDesc {
+	int format;
+	char pad[0xc];
+	int pitch;
+	char pad2[4];
+	int width;
+	int height;
+} TexDesc;
+
+/* Reads the size and pixel format of the wrapped texture back into the
+ * surface record. A separate inline function: with `tex` a parameter and the
+ * descriptor local to it, the compiler treats the two as not overlapping, as
+ * the native code order needs. */
+static __inline void d2_ReadTextureDesc(int* tex)
+{
+	TexDesc desc;
+
+	(*(int(__stdcall**)(void*, TexDesc*))(*(int*) tex[9] + 0x20))((void*) tex[9], &desc);
+	tex[2] = desc.height;
+	tex[1] = desc.width;
+	if (desc.format == 0x16) {
+		((D2_SURFACE_RECORD*) tex)->f_14 = 0x20;
+	}
+	else if (desc.format == 0x17) {
+		((D2_SURFACE_RECORD*) tex)->f_14 = 0x10;
+	}
+	tex[7] = 0;
+	tex[0x14] = 0;
+}
+
 /* Texture wrapper: copies the source descriptor, derives the surface format,
  * rounds the size up to the power of two the device needs and allocates.
  * The descriptor filled by the resource callback is an inferred view. */
@@ -30,15 +60,6 @@ long __stdcall D3DXCreateTexture(
 /* ADDRESS: GOLDDETL 0x00468e70 */
 int d2_CreateSurface(int* src, int flags)
 {
-	typedef struct TexDesc {
-		int format;
-		char pad[0xc];
-		int pitch;
-		char pad2[4];
-		int width;
-		int height;
-	} TexDesc;
-
 	int* tex;
 	int width;
 	int height;
@@ -46,7 +67,6 @@ int d2_CreateSurface(int* src, int flags)
 	int rh;
 	int rw;
 	int n;
-	TexDesc desc;
 
 	tex = m_alloc(0x5c, str_gfx_gfx_CreateSurface_s);
 	if (tex == 0) {
@@ -111,26 +131,17 @@ int d2_CreateSurface(int* src, int flags)
 		}
 	}
 	if (d2_CreateSurfFlagBit5 != 0 || (flags & 0x10) != 0) {
-		if (rh <= rw) {
-			rh = rw;
+		int side;
+		side = rw;
+		if (rw <= rh) {
+			side = rh;
 		}
-		rw = rh;
+		rh = side;
+		rw = side;
 	}
 	if (tex[0x10] != 0) {
 		if (tex[9] != 0) {
-			(*(int(__stdcall**)(void*, TexDesc*))(*(int*) tex[9] + 0x20))((void*) tex[9], &desc);
-			height = desc.height;
-			width = desc.width;
-			tex[1] = width;
-			tex[2] = height;
-			if (desc.format == 0x16) {
-				((D2_SURFACE_RECORD*) tex)->f_14 = 0x20;
-			}
-			else if (desc.format == 0x17) {
-				((D2_SURFACE_RECORD*) tex)->f_14 = 0x10;
-			}
-			tex[7] = 0;
-			tex[0x14] = 0;
+			d2_ReadTextureDesc(tex);
 		}
 		if (tex[0x10] != 0) {
 			goto done;
@@ -138,6 +149,7 @@ int d2_CreateSurface(int* src, int flags)
 	}
 	{
 		int* target;
+		TexDesc desc;
 		target = 0;
 		if (flags & 0x10) {
 			D3DXCreateTexture(d3_Direct3DDevice8, rw, rh, 1, 1, format, 0, &target);

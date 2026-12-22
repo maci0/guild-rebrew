@@ -2397,7 +2397,7 @@ char* gm_AllocObjekt(int parent_id, int type, int amount)
 		}
 		*(char**) (slot + 0x3b) = model;
 		ch_PreloadCharacterMotions(model, 1, "bewegung/karren_ziehen");
-		OBJ_BIND_SCENE(*(char**) (model + 0x34), (unsigned char*) slot, 1);
+		d3_BindEntitySceneObject(*(char**) (model + 0x34), (unsigned char*) slot, 1);
 		sprintf(*(char**) (model + 0x34), "sp_%i", *(int*) (slot + 2));
 		scene = NULL;
 		if (type == 0x134) {
@@ -2425,12 +2425,15 @@ char* gm_AllocObjekt(int parent_id, int type, int amount)
 			if (owner_entity != NULL && *(int*) (owner_entity + 0x54) != 0 &&
 				(owner_entity[2] == 5 || owner_entity[2] == 6 || owner_entity[2] == 7)) {
 				lod = (unsigned char) (owner_entity[0x54] + 0x67);
-				if (lod != 0) {
-					SelectTextureSet(scene, scene->kontext, lod, 1);
-				}
+			}
+			else {
+				lod = 0;
+			}
+			if (lod != 0) {
+				SelectTextureSet(scene, scene->kontext, lod, 1);
 			}
 			scene->pick_mask = 1;
-			OBJ_BIND_SCENE((char*) scene, (unsigned char*) slot, 1);
+			d3_BindEntitySceneObject((char*) scene, (unsigned char*) slot, 1);
 		}
 		if (existing != NULL && gm_CheckEntityType((unsigned char*) existing) == 0) {
 			ch_SetVisible(model, 0);
@@ -2438,9 +2441,8 @@ char* gm_AllocObjekt(int parent_id, int type, int amount)
 			*(int*) (model + 0x2c) = -1;
 		}
 		else if (existing != NULL && gm_CheckEntityType((unsigned char*) existing) != 0) {
-			owner_ref = *(int*) ((char*) existing + 1);
+			*(int*) (model + 0x2c) = *(int*) ((char*) existing + 1);
 			*(int*) (model + 0x30) = -1;
-			*(int*) (model + 0x2c) = owner_ref;
 		}
 		else {
 			*(int*) (model + 0x30) = -1;

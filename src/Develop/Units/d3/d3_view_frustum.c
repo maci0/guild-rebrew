@@ -356,10 +356,11 @@ unsigned char d3_TestBoxAgainstFrustum(float* p, float* pmin, float* pmax)
 		q = p + 2;
 		for (i = 0; i < 8; i++) {
 			if (!(q[0] > lo)) {
-				lo = q[0];
+				double z = q[0];
+				lo = (float)z;
 			}
-			if (!(q[0] < hi)) {
-				hi = q[0];
+			if (!((double)q[0] < hi)) {
+				hi = (double)q[0];
 			}
 			q += 0x14;
 		}
@@ -371,9 +372,7 @@ unsigned char d3_TestBoxAgainstFrustum(float* p, float* pmin, float* pmax)
 		}
 		if (pmax) {
 			*pmax = hi;
-			if (!(d3_FrameMaxDepth > hi)) {
-				d3_FrameMaxDepth = hi;
-			}
+			d3_FrameMaxDepth = d3_FrameMaxDepth > hi ? d3_FrameMaxDepth : hi;
 		}
 	}
 	return flags.b;

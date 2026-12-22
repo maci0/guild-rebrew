@@ -178,6 +178,7 @@ void gm_AdvanceGameClock(void);
 #define LOOP_CREDIT_END ((int) (gm_SlotTableKindView + 0x65400))
 #define LOOP_FRAME_CALLBACK ((int) main_RunGameLoop)
 #define LOOP_PAUSE_CALLBACK ((int) gm_AdvanceGameClock)
+/* ADDRESS: GOLD 0x0053bd80 */
 /* ADDRESS: GOLDTL 0x005438c0 */
 /* ADDRESS: GOLDDETL 0x0052a150 */
 /* ADDRESS: GOLDDE 0x0053bb20 */
@@ -496,8 +497,7 @@ void main_RunGameLoop(int skipBuildingInit)
 		if (gm_TurnTickCounter >= 0x320) {
 			break;
 		}
-		c = 0;
-		(*(int*) &main_PlayerTurnIndex) = c;
+		(*(int*) &main_PlayerTurnIndex) = 0;
 		if (!(gm_ClientModeFlags & 0x42)) {
 			gm_LocalPlayerSlot = 0;
 			(*(int*) &main_PlayerTurnIndex) = 0;
@@ -509,11 +509,10 @@ void main_RunGameLoop(int skipBuildingInit)
 				p = ((int) gm_SlotTableKindView);
 				do {
 					if (*(char*) p == 6) {
-						++c;
+						(*(int*) &main_PlayerTurnIndex)++;
 					}
 					p += 0x21c;
 				} while (--count != 0);
-				(*(int*) &main_PlayerTurnIndex) = c;
 			}
 		}
 		if (gm_LocalPlayerSlot < 0x300) {
@@ -641,9 +640,7 @@ void main_RunGameLoop(int skipBuildingInit)
 		if (main_QuitAppFlag != c) {
 			goto l_inc;
 		}
-		*(int*) &gm_ClientModeFlags &= 0xbd;
-		(*(int*) &main_PlayerTurnIndex) += 1;
-		goto l_gate;
+		*(int*) &gm_ClientModeFlags &= ~0x42;
 	l_inc:
 		(*(int*) &main_PlayerTurnIndex) += 1;
 	l_gate:
@@ -669,7 +666,7 @@ void main_RunGameLoop(int skipBuildingInit)
 			cm_RequestUpdateGameTime(&r[0]);
 			tb_SetCallbackPaused((void*) LOOP_PAUSE_CALLBACK, 0);
 		}
-		if ((nt_ClientSocket == -1) || ((nt_NetSyncFlags & 8) != 0)) {
+		if (((nt_NetSyncFlags & 8) != 0) || (nt_ClientSocket == -1)) {
 			if (amt_ProcessOfficeElections() != 0) {
 				_t647 = buf + 0x16c;
 				memset(_t647, 0, 0x114);
@@ -695,15 +692,13 @@ void main_RunGameLoop(int skipBuildingInit)
 				*(int*) ((buf + 0x16c) + 0x1c) = *(int*) ((int) (gm_GameTime + 4));
 				main_LoopFlags = 0x24087;
 				(0x16c + buf)[8] = 1;
+				(buf + 0x16c)[0x26] = 0x61;
+				*(int*) ((buf + 0x16c) + 0x14) = -1;
 				*(int*) ((buf + 0x16c) + 0x20) = *(int*) ((int) (gm_GameTime + 8));
 				*(short*) (buf + (0x16c + _mk_20)) = *(short*) ((int) (gm_GameTime + 12));
-				*(int*) ((buf + 0x16c) + 0x14) = -1;
-				(buf + 0x16c)[0x26] = 0x61;
 				x = ((int (*)(short)) cm_EnqueueStagedPacket)(buf + 0x16c);
 				while (cm_GetCommandStatus(x) == 0) {
 					cm_StepCommandQueue();
-
-					break;
 				}
 			}
 			else {
@@ -719,11 +714,6 @@ void main_RunGameLoop(int skipBuildingInit)
 		if (main_ExitGameLoopFlag != 0) {
 			break;
 		}
-	}
-	{
-		volatile register int dummy;
-		dummy = 0;
-		(void) dummy;
 	}
 	if (gm_ClientModeFlags & 4) {
 		if (!(cm_SessionQuitEntityId == -1)) {

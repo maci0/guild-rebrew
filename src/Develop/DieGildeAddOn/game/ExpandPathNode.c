@@ -1,15 +1,18 @@
-/* clang-format off */
 #include <stdlib.h>
-/* clang-format on */
-extern double dbl_0_0;
-extern unsigned char ch_PathForwardFlag, ch_PathReverseFlag;
-extern float* ch_PathCostTable;
-extern short ch_PathSearchMark, ch_PathNeighborRowOffsets[8];
-extern unsigned short ch_PathGoalNode, ch_PathMeetNode;
-extern float ch_PathHeuristicScale;
-extern int ch_PathGridMask, ch_PathGridShift;
 
-/* SIZE 0x1c */
+extern short ch_PathNeighborRowOffsets[8];
+extern short ch_PathSearchMark;
+extern unsigned char ch_PathReverseFlag;
+extern float* ch_PathCostTable;
+extern int ch_PathGridShift;
+extern unsigned short ch_PathGoalNode;
+extern int ch_PathGridMask;
+extern float ch_PathHeuristicScale;
+extern unsigned char ch_PathForwardFlag;
+extern unsigned short ch_PathMeetNode;
+extern short g_678c10[8];
+extern float g_678c30[8];
+
 typedef struct PathNode {
 	int type;
 	short mark;
@@ -25,31 +28,9 @@ typedef struct PathNode {
 } PathNode;
 
 typedef struct PathGrid {
-	char pad00[0x20];
-	int width;
+	char pad00[0x24];
 	PathNode* nodes;
 } PathGrid;
-#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x41ea70: addresses read from its body (D18) */
-#define ADDR_678C10 0xfd0c8d
-#else
-#define ADDR_678C10 0x678c10
-#endif
-#if defined(REBREW_GOLD)
-/* Native Gold path state and neighbor/cost tables. */
-#define ch_PathForwardFlag (*(unsigned char*) 0x01460aa0)
-#define ch_PathCostTable (*(float**) 0x01460aa4)
-#define ch_PathReverseFlag (*(unsigned char*) 0x01460aa8)
-#define ch_PathSearchMark (*(short*) 0x01460ab2)
-#define ch_PathGoalNode (*(unsigned short*) 0x01460abc)
-#define ch_PathMeetNode (*(unsigned short*) 0x01460abe)
-#define ch_PathHeuristicScale (*(float*) 0x01460ac0)
-#define PATH_X_ADDRESS ((int) ((char*) ch_PathNeighborRowOffsets - 0x10))
-#define PATH_STEP_ADDRESS ((int) ((char*) ch_PathNeighborRowOffsets + 0x10))
-#else
-#define PATH_X_ADDRESS ADDR_678C10
-#define PATH_STEP_ADDRESS 0x00678c30
-#endif
-
 /* ADDRESS: GOLDTL 0x00421ba0 */
 /* ADDRESS: GOLDDETL 0x0041ea70 */
 /* ADDRESS: GOLDDE 0x00425780 */
@@ -57,121 +38,99 @@ unsigned short ExpandPathNode(PathGrid* grid, unsigned short node)
 {
 	PathNode* p;
 	PathNode* q;
-	unsigned short cursor;
-	unsigned short* link;
 	PathNode* r;
-	float* cost;
-	int dist;
-	float ng;
-	float x;
-	int i;
-	int j;
-	unsigned short t;
-	unsigned short h;
-	float score;
 	unsigned short idx;
+	unsigned short start;
+	unsigned short cursor;
+	float score;
+	float x;
+	float ng;
+	float* cost;
+	int i;
+	int shift;
+
+	start = node;
 	p = &grid->nodes[node];
-	h = p->f16;
-	p->flags = ((p->flags & 0xfe) | 2);
-	if (h != 0xffff) {
-		grid->nodes[h].f18 = p->f18;
+	node = p->f16;
+	p->flags = (p->flags & 0xfe) | 2;
+	if (node != 0xffff) {
+		grid->nodes[node].f18 = p->f18;
 	}
 	for (i = 0; i < 8; i++) {
-		j = (i & 7) * 2;
-		t = *(short*) ((char*) ch_PathNeighborRowOffsets + j);
-		t += *(short*) ((char*) PATH_X_ADDRESS + j);
-		idx = node + t;
+		idx = start + g_678c10[i & 7] + ch_PathNeighborRowOffsets[i & 7];
 		q = &grid->nodes[idx];
 		if (q->mark == ch_PathSearchMark && (q->flags & ch_PathReverseFlag) != 0) {
-			q->flags = (q->flags | ch_PathForwardFlag);
-			p->flags = (p->flags | ch_PathReverseFlag);
+			q->flags |= ch_PathForwardFlag;
+			p->flags |= ch_PathReverseFlag;
 			ch_PathMeetNode = idx;
-			return node;
+			return start;
 		}
 		cost = &ch_PathCostTable[q->type];
-		ng = *(float*) ((char*) PATH_STEP_ADDRESS + i * 4) * *cost + p->g;
-		if (*cost >= dbl_0_0) {
-			if (q->mark == ch_PathSearchMark) {
-				if (ng < q->g) {
-					if (q->mark == ch_PathSearchMark && (q->flags & 1) != 0) {
-						x = q->h;
-						if (q->f18 != 0xffff) {
-							grid->nodes[q->f18].f16 = q->f16;
-						}
-						else {
-							h = q->f16;
-						}
-						if (q->f16 != 0xffff) {
-							grid->nodes[q->f16].f18 = q->f18;
-						}
-					}
-					else {
-						goto calc;
-					}
+		ng = g_678c30[i] * *cost + p->g;
+		if (*cost >= 0.0) {
+			if (q->mark == ch_PathSearchMark && !(ng < q->g)) {
+				continue;
+			}
+			if (q->mark == ch_PathSearchMark && (q->flags & 1) != 0) {
+				x = q->h;
+				if (q->f18 != 0xffff) {
+					grid->nodes[q->f18].f16 = q->f16;
 				}
 				else {
-					continue;
+					node = q->f16;
+				}
+				if (q->f16 != 0xffff) {
+					grid->nodes[q->f16].f18 = q->f18;
 				}
 			}
 			else {
-			calc:
-				j = ch_PathGridShift;
-				t = ch_PathGoalNode;
-				j &= 0xffff;
-				dist = abs((int) (((unsigned int) t >> j) - ((unsigned int) idx >> j)));
-				dist += abs((t & ch_PathGridMask) - (idx & ch_PathGridMask));
-				x = (float) dist * ch_PathHeuristicScale;
+				shift = ch_PathGridShift & 0xffff;
+				x = (float)(abs((ch_PathGoalNode >> shift) - (idx >> shift)) + abs((ch_PathGoalNode & ch_PathGridMask) - (idx & ch_PathGridMask))) * ch_PathHeuristicScale;
 			}
-			q->parent = node;
-			score = (x + ng);
+			score = x + ng;
 			q->f = score;
 			q->g = ng;
 			q->h = x;
+			q->parent = start;
 			if (q->mark != ch_PathSearchMark || (q->flags & 2) == 0) {
 				q->mark = ch_PathSearchMark;
 				q->flags = (q->flags & 0xfd);
 				q->flags = ((q->flags & ~ch_PathReverseFlag) | 1);
 				q->flags = (q->flags | ch_PathForwardFlag);
-				if (h == 0xffff) {
+				if (node == 0xffff) {
 					q->f18 = 0xffff;
 					q->f16 = 0xffff;
-					h = idx;
+					node = idx;
 				}
 				else {
-					cursor = h;
-					r = &grid->nodes[cursor];
-					link = &r->f16;
-					for (;;) {
-						if (*link == 0xffff) {
-							break;
-						}
+					cursor = node;
+					while (grid->nodes[cursor].f16 != 0xffff) {
+						r = &grid->nodes[cursor];
 						if (score < r->f) {
-							q->f16 = cursor;
 							q->f18 = r->f18;
+							q->f16 = cursor;
 							if (r->f18 != 0xffff) {
 								grid->nodes[r->f18].f16 = idx;
 							}
 							else {
-								h = idx;
+								node = idx;
 							}
 							r->f18 = idx;
 							break;
 						}
-						cursor = *link;
-						link = &grid->nodes[cursor].f16;
-						r = &grid->nodes[cursor];
+						cursor = grid->nodes[cursor].f16;
 					}
-					if (grid->nodes[cursor].f16 == 0xffff) {
+					if (((PathNode*) (cursor * sizeof(PathNode) + (int) grid->nodes))->f16 == 0xffff) {
 						q->f18 = cursor;
 						q->f16 = 0xffff;
-						grid->nodes[cursor].f16 = idx;
+						((PathNode*) (cursor * sizeof(PathNode) + (int) grid->nodes))->f16 = idx;
 					}
 				}
 			}
 			if (idx == ch_PathGoalNode) {
-				return h;
+				return node;
 			}
 		}
 	}
-	return h;
+	return node;
 }
