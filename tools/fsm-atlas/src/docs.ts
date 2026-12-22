@@ -114,7 +114,7 @@ export function indexMarkdown(machines: Machine[], report: CoverageReport): stri
     "binaries, from process lifecycle down to single flags. Scope is the game's",
     "code under `src/Develop/`.",
     "",
-    `**[Interactive simulator](${SITE_URL})** · [Coverage](coverage.md) · [Function index](functions.md) · [Open questions](open-questions.md) · [Curiosities](curiosities.md) · [Glossary](GLOSSARY.md) · [Authoring guide](AUTHORING.md)`,
+    `**[Interactive simulator](${SITE_URL})** · **[Knowledge graph](${SITE_URL}#/graph)** · [Coverage](coverage.md) · [Function index](functions.md) · [Open questions](open-questions.md) · [Curiosities](curiosities.md) · [Glossary](GLOSSARY.md) · [Authoring guide](AUTHORING.md)`,
     "",
     "![Atlas](svg/atlas.svg)",
     "",

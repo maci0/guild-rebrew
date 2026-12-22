@@ -1,7 +1,9 @@
 import type { CoverageReport } from "../coverage";
+import type { KnowledgeGraph } from "../graph";
 import { mermaidOf } from "../mermaid";
 import type { Curiosity, Machine, State, Transition } from "../schema";
 import { Sim, type Step } from "../sim";
+import { renderGraphView } from "./graph-view";
 
 type Entry = {
   id: string;
@@ -62,6 +64,8 @@ let index: Entry[] = [];
 const byId = new Map<string, Entry>();
 const kids = new Map<string, Entry[]>();
 let coverage: CoverageReport | undefined;
+let knowledgeGraph: KnowledgeGraph | undefined;
+let cleanupView: (() => void) | undefined;
 const fnMachine = new Map<string, string>();
 
 function toast(text: string): void {
@@ -249,6 +253,7 @@ async function viewHome(): Promise<void> {
       { class: "hero" },
       h("h1", {}, h("em", {}, "8B 45 FC → states, events, guards"), "State Machine Atlas"),
       h("p", {}, "Every state machine, dispatcher and sequenced flow recovered from Europa 1400: The Guild Gold, from the process lifecycle down to single flags. Each one is a diagram you can run."),
+      h("div", { class: "controls" }, h("a", { class: "btn primary", href: "#/graph" }, "Explore knowledge graph"), h("a", { class: "btn", href: "#/curiosities" }, "Browse curiosities")),
       h("div", { class: "orn", "aria-hidden": "true" }, "⚙"),
     ),
     h(
@@ -300,7 +305,7 @@ function viewSlice(slice: string): void {
   const groups = [0, 1, 2, 3, 4].map((l) => list.filter((e) => e.level === l).sort((a, b) => a.title.localeCompare(b.title)));
   page(
     h("div", { class: "crumbs" }, h("a", { href: "#/" }, "Atlas"), h("span", {}, slice)),
-    h("div", { class: "section-h" }, h("h1", { style: "font-size:40px" }, slice), kindLegend()),
+    h("div", { class: "section-h" }, h("h1", { style: "font-size:40px" }, slice), h("div", { class: "controls" }, h("a", { class: "btn", href: `#/graph?slice=${encodeURIComponent(slice)}` }, "View slice in graph"), kindLegend())),
     h("p", { class: "empty" }, `${list.length} machines · ${list.reduce((a, e) => a + e.states, 0)} states · ${list.reduce((a, e) => a + e.transitions, 0)} transitions`),
     kindBar(list),
     ...groups.flatMap((g, l) => (g.length ? [h("div", { class: "section-h" }, h("h2", {}, `Level ${l}: ${LEVELS[l]}`), h("span", { class: "eyebrow" }, `${g.length}`)), machineList(g)] : [])),
@@ -312,6 +317,17 @@ function viewSlice(slice: string): void {
 async function loadCoverage(): Promise<CoverageReport> {
   coverage ??= await getJson<CoverageReport>("data/coverage.json");
   return coverage;
+}
+
+async function loadGraph(): Promise<KnowledgeGraph> {
+  knowledgeGraph ??= await getJson<KnowledgeGraph>("data/graph.json");
+  return knowledgeGraph;
+}
+
+async function viewGraph(query: URLSearchParams): Promise<void> {
+  const [graph, curios] = await Promise.all([loadGraph(), loadCuriosities()]);
+  if (!location.hash.startsWith("#/graph")) return;
+  cleanupView = renderGraphView({ main, index, byId, graph, curiosities: curios, query });
 }
 
 async function viewCoverage(): Promise<void> {
@@ -1077,6 +1093,7 @@ async function viewMachine(id: string, query: URLSearchParams): Promise<void> {
       h("span", { class: "tag" }, `${m.transitions.length} transitions`),
       byId.get(m.id)?.reviewed ? h("span", { class: "tag teal", title: "A second reader compared every transition with the code" }, "reviewed") : byId.get(m.id)?.reviewed === false ? h("span", { class: "tag", title: "No second reader has compared this machine with the code yet" }, "not yet reviewed") : null,
       m.sources.some((s) => s.basis === "native") ? h("span", { class: "tag teal", title: "Parts were read from native disassembly" }, "native evidence") : null,
+      h("a", { class: "tag gold", href: `#/graph?focus=${encodeURIComponent(m.id)}`, title: "Inspect this machine's callers, callees, and neighborhood in the knowledge graph" }, "View in graph"),
     ),
     h("p", {}, m.summary),
     ownCurios.length
@@ -1117,16 +1134,21 @@ async function viewMachine(id: string, query: URLSearchParams): Promise<void> {
 // ---------- router ----------
 
 async function route(): Promise<void> {
+  cleanupView?.();
+  cleanupView = undefined;
   const [path, qs = ""] = location.hash.replace(/^#\/?/, "").split("?");
   const [kind, arg] = path.split("/");
   const pages: Record<string, () => Promise<void>> = { coverage: viewCoverage, functions: viewFunctions, questions: viewQuestions, curiosities: viewCuriosities, glossary: viewGlossary };
   side.classList.remove("open");
   results.hidden = true;
-  for (const a of document.querySelectorAll(".nav a[data-nav]")) a.classList.toggle("on", a.getAttribute("data-nav") === (kind in pages ? kind : kind ? "" : "home"));
+  for (const a of document.querySelectorAll(".nav a[data-nav]")) a.classList.toggle("on", a.getAttribute("data-nav") === (kind === "graph" || kind in pages ? kind : kind ? "" : "home"));
   try {
     if (!kind) {
       markSide(null, null);
       await viewHome();
+    } else if (kind === "graph") {
+      markSide(null, null);
+      await viewGraph(new URLSearchParams(qs));
     } else if (kind === "m" && arg) {
       markSide(decodeURIComponent(arg), null);
       await viewMachine(decodeURIComponent(arg), new URLSearchParams(qs));
@@ -1140,7 +1162,12 @@ async function route(): Promise<void> {
   } catch (err) {
     page(h("div", { class: "hero" }, h("h1", {}, "Could not load this page"), h("p", {}, (err as Error).message)));
   }
-  document.title = kind === "m" && arg && byId.has(arg) ? `${byId.get(arg)?.title} · State Machine Atlas` : "The Guild: State Machine Atlas";
+  document.title =
+    kind === "graph"
+      ? "Knowledge Graph · State Machine Atlas"
+      : kind === "m" && arg && byId.has(arg)
+        ? `${byId.get(arg)?.title} · State Machine Atlas`
+        : "The Guild: State Machine Atlas";
 }
 
 async function boot(): Promise<void> {

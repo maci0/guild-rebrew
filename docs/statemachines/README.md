@@ -4,7 +4,7 @@ Every state machine, dispatcher and sequenced flow recovered from the game
 binaries, from process lifecycle down to single flags. Scope is the game's
 code under `src/Develop/`.
 
-**[Interactive simulator](https://maci0.github.io/guild-rebrew/)** · [Coverage](coverage.md) · [Function index](functions.md) · [Open questions](open-questions.md) · [Curiosities](curiosities.md) · [Glossary](GLOSSARY.md) · [Authoring guide](AUTHORING.md)
+**[Interactive simulator](https://maci0.github.io/guild-rebrew/)** · **[Knowledge graph](https://maci0.github.io/guild-rebrew/#/graph)** · [Coverage](coverage.md) · [Function index](functions.md) · [Open questions](open-questions.md) · [Curiosities](curiosities.md) · [Glossary](GLOSSARY.md) · [Authoring guide](AUTHORING.md)
 
 ![Atlas](svg/atlas.svg)
 
