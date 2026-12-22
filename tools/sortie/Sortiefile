@@ -3,7 +3,7 @@ services:
   worker:
     backend: grok
     profile: ./tools/sortie/worker.sh
-    profile_lock: cf388a6399834d6efe7feef9b5324b06b1f7ae5ac89765d37d0bfd81961384ed
+    profile_lock: de373ff5363fd07babb4c23a8bcad43f8eaa4ff9f9a32e8d900b2106ae36af81
     replicas: 20
     labels:
       project: guild-rebrew
@@ -40,6 +40,6 @@ services:
       ./tools/sortie/provision.sh: 13c69784c62e7e30e42455682d7d93c434e43334024dc8cfd193da4e254ac770
       ./.scratch/sortie/fixed.sums: 26f96ab50f4ed49bcf7426729ef1f27417968313087a5294748a03bbece26b7c
     healthcheck:
-      command: test -f ready
+      command: test -f guild-ready
       interval: 5s
       timeout: 20m

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # worker.sh: sortie profile for a provisioned guild-rebrew worker. Runs one client
-# and one server compile, records what was installed, then writes ./ready, which
+# and one server compile, records what was installed, then writes ~/guild-ready, which
 # the Compose healthcheck waits for. The VM stays up for later `sortie ssh` jobs.
 set -euo pipefail
 . "$HOME/guild-env.sh"
@@ -14,7 +14,6 @@ check() { # target va expected
 }
 check Europa1400Gold_TL.exe 0x00495180 "RELOC 625/625"
 check server.dll 0x10001000 "EXACT 302/302"
-out="$OLDPWD"
 {
   echo "base-commit=$(cat .base-commit)"
   echo "bundle=$(cat "$HOME/stage/fixed.sums" "$HOME/stage/repo.sums" | sha256sum | cut -d' ' -f1)"
@@ -22,6 +21,6 @@ out="$OLDPWD"
   echo "python=$(uv run --frozen python -c 'import platform; print(platform.python_version())')"
   echo "rebrew=$(uv run --frozen rebrew --version)"
   echo "apt-closure=$(sha256sum "$HOME/guild-apt-installed.txt" | cut -d' ' -f1)"
-} > "$HOME/guild-ready"
-cp "$HOME/guild-ready" "$out/ready"
-cat "$out/ready"
+} > "$HOME/guild-ready.part"
+mv "$HOME/guild-ready.part" "$HOME/guild-ready"
+cat "$HOME/guild-ready"
