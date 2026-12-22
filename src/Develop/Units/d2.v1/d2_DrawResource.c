@@ -24,8 +24,8 @@ extern signed char g_6ed934;
 
 extern char* d2_GetResourceData(int);
 extern int d2_LockSurface(char*);
-extern void d3_UnlockSurfaceHandle(void*);
-extern void d2_DrawShapeFrame(int, int, int, char*, unsigned char);
+extern void d2_UnlockSurface(void*);
+extern void d2_DrawSpriteFromSet(int, int, int, char*, unsigned char);
 extern void d2_AddDirtyRect(int, int, int, int);
 extern void d2_NoOp(int, int, int, char*);
 
@@ -98,7 +98,7 @@ DrawResourceResult d2_DrawResource(
 			switch (type) {
 			case 1:
 			case 4:
-				d2_DrawShapeFrame((short) pos.x, (short) pos.y, surface, data, 0);
+				d2_DrawSpriteFromSet((short) pos.x, (short) pos.y, surface, data, 0);
 				break;
 			case 17:
 				d2_NoOp(pos.x, pos.y, surface, data);
@@ -106,10 +106,10 @@ DrawResourceResult d2_DrawResource(
 			case 5:
 			case 8:
 				if (base != -1) {
-					d2_DrawShapeFrame((short) pos.x, (short) pos.y, surface, data, base - idx);
+					d2_DrawSpriteFromSet((short) pos.x, (short) pos.y, surface, data, base - idx);
 				}
 				else {
-					d2_DrawShapeFrame((short) pos.x, (short) pos.y, surface, data, 0);
+					d2_DrawSpriteFromSet((short) pos.x, (short) pos.y, surface, data, 0);
 				}
 				break;
 			}
@@ -119,7 +119,7 @@ DrawResourceResult d2_DrawResource(
 				((Rec*) d2_FileObjTable)[idx].width,
 				((Rec*) d2_FileObjTable)[idx].height
 			);
-			d3_UnlockSurfaceHandle((void*) surface);
+			d2_UnlockSurface((void*) surface);
 		}
 	}
 #else

@@ -39,7 +39,7 @@ extern unsigned char ahm_AvatarTable[];
 #define AVATAR_BASE 4
 #endif
 
-int* ahm_LookupEntityInTable(int);
+int* gm_LookupWeaponSpec(int);
 
 /* SIZE 0x8 */
 typedef struct {
@@ -61,7 +61,7 @@ typedef struct {
 	PAIR entries[6];
 } TGT;
 
-unsigned short* gm_ff_Objekt(int, int, int, ...);
+unsigned short* gm_QueryEntities(int, int, ...);
 
 /* Clamps a floating-point alchemy value to valid bounds.
  * Prevents stat overflow/underflow during recipe processing.
@@ -301,6 +301,7 @@ void ch_AssignHeadIcon(unsigned short*);
  *
  * Matches the reference (1002 bytes).  The inline comments at each block say
  * which spelling is load-bearing. */
+/* ADDRESS: GOLD 0x004ec500 */
 /* ADDRESS: SERVERDE 0x1000b0d0 */
 /* ADDRESS: GOLDTL 0x004ee290 */
 /* ADDRESS: GOLDDETL 0x004da6d0 */
@@ -564,7 +565,7 @@ unsigned int ahm_ExAllocAlchemist(int cmd_payload)
 	/* The client re-registers the slot with the building it belongs to and then
 	 * releases the query record; the server reference has neither the query nor
 	 * the two calls, and its body is 80 bytes shorter. */
-	query_result = (int*) gm_ff_Objekt(*(int*) ((char*) dynamic + 0x5d), 1, 0, 0x24b);
+	query_result = (int*) gm_QueryEntities(*(int*) ((char*) dynamic + 0x5d), 1, 0, 0x24b);
 	init_SpawnBuildingCharacter(
 		*(int*) (slot + 4),
 		*(int*) ((char*) dynamic + 1),
@@ -604,7 +605,7 @@ unsigned int ahm_ExAllocAlchemist(int cmd_payload)
 	alch_data_ptr = *(int*) ((char*) dynamic + 0x65);
 	*(int*) (alch_data_ptr + 0xc) = *(int*) (cmd_payload + 0x14);
 
-	query_result = (int*) gm_ff_Objekt(*(int*) ((char*) dynamic + 0x5d), 2, 6, 0, 0xff);
+	query_result = (int*) gm_QueryEntities(*(int*) ((char*) dynamic + 0x5d), 2, 6, 0, 0xff);
 	found_record = (int) query_result;
 
 	if (found_record != 0) {
@@ -668,7 +669,7 @@ int ahm_AllocateEntitySlot(int obj, int tgt, int src)
 
 	for (i = 0; i < 6; i++) {
 		if (*(int*) (tgt + 0xc + i * 8) == 0) {
-			query = gm_ff_Objekt(*(int*) (src + 0x5d), 2, 6, 0, 0xff);
+			query = gm_QueryEntities(*(int*) (src + 0x5d), 2, 6, 0, 0xff);
 			*(int*) (obj + 0x14) = gm_NextObjectId;
 			*(int*) (tgt + 0xc + i * 8) = *(int*) (obj + 8);
 			*(int*) (tgt + 0x10 + i * 8) = *(int*) (obj + 0x10);
@@ -683,7 +684,6 @@ int ahm_AllocateEntitySlot(int obj, int tgt, int src)
 }
 #endif
 #if !defined(REBREW_SERVER)
-char* gm_QueryEntities(int container_id, int arg_count, int filter_kind, int filter_word_2, int filter_word_3);
 
 /* ADDRESS: GOLDTL 0x004ee8c0 */
 /* ADDRESS: GOLD 0x004ecb30 */
@@ -696,7 +696,7 @@ int ahm_AllocateEntitySlot(char* obj, char* tgt, char* src)
 
 	for (i = 0; i < 6; i++) {
 		if (*(int*) (tgt + 0xc + i * 8) == 0) {
-			query = gm_QueryEntities(*(int*) (src + 0x5d), 2, 6, 0, 0xff);
+			query = (char*) gm_QueryEntities(*(int*) (src + 0x5d), 2, 6, 0, 0xff);
 			if (nt_ClientSocket != -1) {
 				gm_NextEntityId = *(int*) (obj + 0x14);
 			}
@@ -705,7 +705,7 @@ int ahm_AllocateEntitySlot(char* obj, char* tgt, char* src)
 			if (query != 0) {
 				gm_AddObjekt(*(int*) (query + 2), *(int*) (obj + 8), 2);
 			}
-			gm_RefreshLocalMarketStock(gm_ActiveTownIndex);
+			gm_ObjectsAvailble(gm_ActiveTownIndex);
 			return 1;
 		}
 	}
@@ -734,7 +734,7 @@ int ahm_SlotClearMatch(char* data, char* target, char* src)
 	}
 	return 0;
 found:
-	ent = (int) gm_ff_Objekt(*(int*) (src + 0x5d), 2, 6, 0, 0xff);
+	ent = (int) gm_QueryEntities(*(int*) (src + 0x5d), 2, 6, 0, 0xff);
 	if (ent) {
 		gm_RemoveObjectByType((int*) (ent + 0x14), *(unsigned int*) (data + 8));
 	}
@@ -818,7 +818,7 @@ int ahm_FireEntityAndCleanup(int cmd, int* entity_id_ptr, int parent_record)
 	(void) cmd;
 	entity = (unsigned short*) gm_LookupEntityRecordById(*entity_id_ptr);
 	if (entity != (unsigned short*) 0) {
-		query_result = gm_ff_Objekt(*(int*) (parent_record + 0x5d), 2, 6, 0, 0xff);
+		query_result = gm_QueryEntities(*(int*) (parent_record + 0x5d), 2, 6, 0, 0xff);
 		*(int*) (entity + 0xb8) = 0;
 		*(int*) (entity + 0xb6) = 0;
 		slot_iter = (unsigned int*) (entity_id_ptr + 3);
@@ -1176,8 +1176,10 @@ int ahm_fio_LoadAvatars(void* file)
 	return 1;
 }
 
+/* The clients define this in gm_GetUnitWeaponSpec.c. */
+#if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x1000b930 */
-int* ahm_LookupEntityInTable(int entity_id)
+int* gm_LookupWeaponSpec(int entity_id)
 {
 	int i;
 	int* table_cursor;
@@ -1191,6 +1193,7 @@ int* ahm_LookupEntityInTable(int entity_id)
 	}
 	return (int*) 0;
 }
+#endif
 
 /* Client-only alchemist trait and worker-pick helpers (discarded; see above). */
 
@@ -1283,23 +1286,23 @@ void ahm_GetLabUpgrades(char* lab, int* furnace, int* tools)
 {
 	*tools = 0;
 	*furnace = 0;
-	if (gm_ff_Objekt(*(int*) (lab + 0x5d), 2, 6, 0, 0x265)) {
+	if (gm_QueryEntities(*(int*) (lab + 0x5d), 2, 6, 0, 0x265)) {
 		*furnace = 2;
 	}
 	else {
-		*furnace = gm_ff_Objekt(*(int*) (lab + 0x5d), 2, 6, 0, 0x263) != 0;
+		*furnace = gm_QueryEntities(*(int*) (lab + 0x5d), 2, 6, 0, 0x263) != 0;
 	}
-	if (gm_ff_Objekt(*(int*) (lab + 0x5d), 2, 6, 0, 0x264)) {
+	if (gm_QueryEntities(*(int*) (lab + 0x5d), 2, 6, 0, 0x264)) {
 		*tools = 4;
 	}
-	else if (gm_ff_Objekt(*(int*) (lab + 0x5d), 2, 6, 0, 0x262)) {
+	else if (gm_QueryEntities(*(int*) (lab + 0x5d), 2, 6, 0, 0x262)) {
 		*tools = 3;
 	}
-	else if (gm_ff_Objekt(*(int*) (lab + 0x5d), 2, 6, 0, 0x25e)) {
+	else if (gm_QueryEntities(*(int*) (lab + 0x5d), 2, 6, 0, 0x25e)) {
 		*tools = 2;
 	}
 	else {
-		*tools = gm_ff_Objekt(*(int*) (lab + 0x5d), 2, 6, 0, 0x25a) != 0;
+		*tools = gm_QueryEntities(*(int*) (lab + 0x5d), 2, 6, 0, 0x25a) != 0;
 	}
 }
 
@@ -1310,15 +1313,15 @@ void ahm_GetLabRisk(char* lab, float* explode, float* fail)
 
 	x = 0.02f;
 	y = 0.2f;
-	if (gm_ff_Objekt(*(int*) (lab + 0x5d), 2, 6, 0, 0x25c)) {
+	if (gm_QueryEntities(*(int*) (lab + 0x5d), 2, 6, 0, 0x25c)) {
 		x = 0.02f - 0.003f;
 		y = 0.17f;
 	}
-	if (gm_ff_Objekt(*(int*) (lab + 0x5d), 2, 6, 0, 0x25f)) {
+	if (gm_QueryEntities(*(int*) (lab + 0x5d), 2, 6, 0, 0x25f)) {
 		x -= 0.003f;
 		y -= 0.03f;
 	}
-	if (gm_ff_Objekt(*(int*) (lab + 0x5d), 2, 6, 0, 0x260)) {
+	if (gm_QueryEntities(*(int*) (lab + 0x5d), 2, 6, 0, 0x260)) {
 		x -= 0.004f;
 		y -= 0.04f;
 	}
@@ -1331,13 +1334,13 @@ float ahm_GetLabYieldFactor(char* lab)
 	float v;
 
 	v = 1.0f;
-	if (gm_ff_Objekt(*(int*) (lab + 0x5d), 2, 6, 0, 0x259)) {
+	if (gm_QueryEntities(*(int*) (lab + 0x5d), 2, 6, 0, 0x259)) {
 		v = 1.05f;
 	}
-	if (gm_ff_Objekt(*(int*) (lab + 0x5d), 2, 6, 0, 0x25b)) {
+	if (gm_QueryEntities(*(int*) (lab + 0x5d), 2, 6, 0, 0x25b)) {
 		v = v + 0.05f;
 	}
-	if (gm_ff_Objekt(*(int*) (lab + 0x5d), 2, 6, 0, 0x261)) {
+	if (gm_QueryEntities(*(int*) (lab + 0x5d), 2, 6, 0, 0x261)) {
 		return v + 0.05f;
 	}
 	return v;
@@ -1440,30 +1443,30 @@ int ahm_CompareBestWorkers(char* a, int na, char* b, int nb)
 	return (sum_b >= sum_a) - 1;
 }
 
+#if defined(REBREW_SERVER)
 /* Queries what building type an alchemy entity belongs to.
  * Returns the building type category for alchemy purposes. */
 
-int* ahm_QueryEntityBuildingType(int arg1)
+int* gm_GetEquippedCombatGear(int arg1)
 {
 	unsigned short* query;
 	int* entry;
 
-	query = gm_ff_Objekt(*(int*) (arg1 + 0x178), 1, 5);
+	query = gm_QueryEntities(*(int*) (arg1 + 0x178), 1, 5);
 	while (query != 0) {
-		entry = ahm_LookupEntityInTable(*(unsigned short*) query);
+		entry = gm_LookupWeaponSpec(*(unsigned short*) query);
 		if (entry != 0) {
 			if ((*(int*) ((char*) entry + 0x58) == 1 || *(int*) ((char*) entry + 0x58) == 2) &&
 				*(int*) ((char*) query + 0x20) <= 0) {
-				entry = ahm_LookupEntityInTable(0);
+				entry = gm_LookupWeaponSpec(0);
 			}
 			return entry;
 		}
 		query = gm_NextEntityQueryMatch();
 	}
-	return ahm_LookupEntityInTable(0);
+	return gm_LookupWeaponSpec(0);
 }
 
-#if defined(REBREW_SERVER)
 /* RELOC 752/752.  The switch-byte/index register pair (dl/ecx in the target,
  * cl/edx before this fix) is decided by which case-0x16 statement reads
  * cmd_payload first: assigning `cursor` from the `*cmd_payload == 0x16`

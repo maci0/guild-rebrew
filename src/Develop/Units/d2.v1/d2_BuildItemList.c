@@ -43,7 +43,7 @@ int d2_AddElementToWindow(short, short, int, int);
 /* clang-format on */
 void io_FormatTextBuffer(void*, char*, ...);
 void d2_SetLabelText(int, char*);
-void d2_AssignElementFont(int, int);
+void d2_SetElementFont(int, int);
 
 /* ADDRESS: GOLDDE 0x0059c450 */
 void d2_BuildItemList(Row* rows, int form_id, int sub_form, int mode)
@@ -79,15 +79,15 @@ void d2_BuildItemList(Row* rows, int form_id, int sub_form, int mode)
 			d2_ShowTxt((((Screen*) d2_CurrentWindow)->width - 0xbe) >> 1, i * 0x4c + 0x30, "", d2_CurrentWindowId);
 		io_FormatTextBuffer(buf, "%S", d2_ObjektNameTable[rows[i].id * 2]);
 		d2_SetLabelText(rows[i].name, buf);
-		d2_AssignElementFont(rows[i].icon, 0x54);
-		d2_AssignElementFont(rows[i].name, 0x54);
+		d2_SetElementFont(rows[i].icon, 0x54);
+		d2_SetElementFont(rows[i].name, 0x54);
 		((Ctl*) d2_Controls)[rows[i].name].x5c = 1;
 		((Ctl*) d2_Controls)[rows[i].name].x14 = 0xbe;
 		rows[i].info =
 			d2_ShowTxt((((Screen*) d2_CurrentWindow)->width - 0xbe) >> 1, i * 0x4c + 0x3f, "", d2_CurrentWindowId);
 		io_FormatTextBuffer(buf, "%s", gm_TownTable + rows[i].owner * 0x2f4);
 		d2_SetLabelText(rows[i].info, buf);
-		d2_AssignElementFont(rows[i].info, 0x54);
+		d2_SetElementFont(rows[i].info, 0x54);
 		((Ctl*) d2_Controls)[rows[i].info].x5c = 1;
 		((Ctl*) d2_Controls)[rows[i].info].x14 = 0xbe;
 	}

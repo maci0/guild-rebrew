@@ -66,7 +66,7 @@ typedef struct FLOOR_OBJ {
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
-int ReportClientMessage(char*);
+int ReportMessage(char*);
 char* vfs_ReadCString(char*, char*);
 int vfs_ReadByte(char*, char*);
 int vfs_ReadDwordTL(char*, int*);
@@ -288,7 +288,7 @@ int d3_int_io_LoadFloor(char* stream, unsigned int version)
 		}
 	}
 	else {
-		ReportClientMessage("Incompatible Floor-Versions... Sorry!");
+		ReportMessage("Incompatible Floor-Versions... Sorry!");
 	}
 	result = (int) obj;
 done:

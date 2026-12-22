@@ -10,13 +10,12 @@ extern char str_d2_Plot_Window_is_not_a_paintbox[34];
 
 typedef D2_FORM_RECORD Obj;
 
-void ReportClientMessage(char*);
+void ReportMessage(const char*);
 void d2_LockSurface(void*);
-int d3_UnlockSurfaceHandle(void*);
+int d2_UnlockSurface(void*);
 int d2_WriteSurfacePixel(int x, int y, unsigned char r, unsigned char g, unsigned char b, void* s);
 void d3_SafeReleaseSceneResource(void* tex);
 void* d3_LoadTextureWithDefaultTint(const char* name, int force_full_resolution);
-void d2_UnlockSurface(void*);
 
 #if defined(REBREW_GOLD)
 
@@ -32,7 +31,7 @@ void d2_Plot(int x, int y, int r, int g, int b)
 		return;
 	}
 	if (win->surface == 0) {
-		ReportClientMessage(str_d2_Plot_Window_is_not_a_paintbox);
+		ReportMessage(str_d2_Plot_Window_is_not_a_paintbox);
 		return;
 	}
 	border = *(unsigned int*) 0x6ed97c & 0xff;
@@ -67,7 +66,7 @@ void d2_Plot(int x, int y, int r, int g, int b)
 		d2_WriteSurfacePixel(x + 1, y - 1, r, g, b, (void*) win->surface);
 		break;
 	}
-	d3_UnlockSurfaceHandle((void*) win->surface);
+	d2_UnlockSurface((void*) win->surface);
 }
 #else
 extern Win_1015f40 d2_Windows[0x60];
@@ -83,7 +82,7 @@ void d2_Plot(int x, int y, unsigned char r, unsigned char g, unsigned char b)
 		return;
 	}
 	if (w->surf == 0) {
-		ReportClientMessage("d2_Plot:Window is not a paintbox!");
+		ReportMessage("d2_Plot:Window is not a paintbox!");
 		return;
 	}
 	if (x < (unsigned char) d2_PlotRadius || x > w->width - (unsigned char) d2_PlotRadius ||

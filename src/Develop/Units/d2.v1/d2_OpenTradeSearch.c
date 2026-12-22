@@ -123,7 +123,7 @@ void d2_RunRohstoffsuchenDialog(unsigned char* gebaeude)
 	menu = d2_LoadForm(0, 0, "HANDEL\\HANDEL_SUCHEN");
 	d2_CenterDialogWindows(menu);
 	d2_SetForm(menu, 0);
-	d2_DrawWindowFrame(d2_CurrentWindowId, 0x70f, 0x741);
+	d2_DrawPanelFrame(d2_CurrentWindowId, 0x70f, 0x741);
 	d2_SetForm(menu, 3);
 	if (ents->category == 0x1f) {
 		io_AppendText(0x421e);

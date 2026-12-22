@@ -15,7 +15,7 @@ void d2_TickFadeOverlays(void)
 		if (n != 0) {
 			f = *(int*) n;
 			if (f & 8) {
-				d2_FreeOverlaySprite(n);
+				d2_ReleaseOverlaySprite(n);
 				*p = 0;
 			}
 			else {

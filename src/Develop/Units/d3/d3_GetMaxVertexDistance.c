@@ -38,7 +38,7 @@ void d3_CalculateTriangleNormal(float*, float*, float*, float*);
 /* Inferred name; native Gold mesh layout uses full-width face indices. */
 /* ADDRESS: GOLD 0x00434d60 */
 /* ADDRESS: GOLDDE 0x00434d60 */
-void d3_BuildMorphFrameNormals(D3_ANIM* anim, D3_MESH* mesh)
+void d3_CalculateAnimNormals(D3_ANIM* anim, D3_MESH* mesh)
 {
 	float* points;
 	float* normals;

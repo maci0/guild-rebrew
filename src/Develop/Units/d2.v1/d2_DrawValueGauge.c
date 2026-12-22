@@ -46,18 +46,18 @@ extern char str_fmt_i[3];
 
 #if defined(REBREW_GOLD)
 char* d2_GetResourceBankEntry(int bank, int idx);
-int d2_DrawShapeFrame(int x, int y, void* surf, int bank, int idx);
+int d2_DrawSpriteFromSet(int x, int y, void* surf, int bank, int idx);
 int d2_DrawShapeFrameHighlighted(int x, int y, void* surf, int bank, int idx);
 void d2_SetClipRect(int x0, int y0, int x1, int y1);
-void d2_SetCurrentFont(int font);
+void d2_SelectFont(int font);
 void d2_DrawDefaultFontText(int x, int y, void* surf, char* text, int flags);
 void d2_AddDirtyRect(int x, int y, int w, int h);
 unsigned int d2_PackColorForPixelFormat(unsigned char r, unsigned char g, unsigned char b);
 void d2_WritePixel16(int x, int y, unsigned int col, void* surf);
 void d2_SetPixel16(int x, int y, unsigned int col, void* surf);
 void d2_DrawWrappedText(int slot, int val, char* out);
-void d2_RenderWrappedText(int x, int y, int w, int h, void* surf, char* text, int flags);
-int d2_CalcTextWidth(char* text, int font);
+void d2_DrawWordWrappedText(int x, int y, int w, int h, void* surf, char* text, int flags);
+int d2_MeasureTextWidth(char* text, int font);
 int sprintf(char* buf, const char* fmt, ...);
 char* itoa(int value, char* buf, int radix);
 
@@ -184,20 +184,20 @@ void d2_DrawValueGauge(int slotIndex, int surfaceArg)
 					 (int) ((SHP_SHAPE_HEADER*) ende_form)->f_6.u16) /
 						2 +
 					(int) ((short*) elem)[8];
-				d2_DrawShapeFrame(x, ((short*) elem)[9], surface, bank, 0);
+				d2_DrawSpriteFromSet(x, ((short*) elem)[9], surface, bank, 0);
 				y = ((short*) elem)[9] + barLen + (int) ((SHP_SHAPE_HEADER*) ende_form)->f_a.u16;
-				if (!d2_DrawShapeFrame(x, y, surface, bank, 5)) {
-					d2_DrawShapeFrame(x, y, surface, bank, 0);
+				if (!d2_DrawSpriteFromSet(x, y, surface, bank, 5)) {
+					d2_DrawSpriteFromSet(x, y, surface, bank, 0);
 				}
 				if (hoverA) {
-					d2_DrawShapeFrame(x, ((short*) elem)[9], surface, bank, 6);
+					d2_DrawSpriteFromSet(x, ((short*) elem)[9], surface, bank, 6);
 				}
 				if (hoverB) {
-					d2_DrawShapeFrame(x, y, surface, bank, 7);
+					d2_DrawSpriteFromSet(x, y, surface, bank, 7);
 				}
 			}
 			if ((flags & 0x48) == 0) {
-				d2_DrawShapeFrame(
+				d2_DrawSpriteFromSet(
 					((short*) elem)[8],
 					(((double) ((int) ((short*) elem)[11] - (int) ((SHP_SHAPE_HEADER*) ende_form)->f_a.u16 +
 								(int) ((short*) elem)[9]) -
@@ -212,7 +212,7 @@ void d2_DrawValueGauge(int slotIndex, int surfaceArg)
 				if (elem[0x19] != 0 && (flags & 8) == 0) {
 					itoa(curVal, numBuf, 10);
 					d2_SetClipRect(0, 0, d2_ViewportWidth, d2_ScreenHeight);
-					d2_SetCurrentFont(d2_DefaultFontId + 1);
+					d2_SelectFont(d2_DefaultFontId + 1);
 					px = ((short*) elem)[8] - 0x18;
 					py = ((double) ((int) ((short*) elem)[11] + (int) ((short*) elem)[9]) - (double) fillPx);
 					d2_DrawDefaultFontText(px, py, surface, numBuf, 0);
@@ -322,7 +322,7 @@ void d2_DrawValueGauge(int slotIndex, int surfaceArg)
 		);
 		tileW = ((SHP_SHAPE_HEADER*) fuell_kachel)->f_6.u16;
 		for (k = 0; (double) k <= (double) (barLen / tileW) + 0.5; k++) {
-			d2_DrawShapeFrame(
+			d2_DrawSpriteFromSet(
 				tileW * k + ((SHP_SHAPE_HEADER*) ende_form)->f_6.u16 + ((short*) elem)[8],
 				((int) ((SHP_SHAPE_HEADER*) rahmen_form)->f_a.u16 - (int) ((SHP_SHAPE_HEADER*) fuell_kachel)->f_a.u16) /
 						2 +
@@ -358,13 +358,13 @@ void d2_DrawValueGauge(int slotIndex, int surfaceArg)
 		((unsigned char*) elem)[0x2e1] = hoverB;
 		y = ((int) ((SHP_SHAPE_HEADER*) rahmen_form)->f_a.u16 - (int) ((SHP_SHAPE_HEADER*) ende_form)->f_a.u16) / 2 +
 			((short*) elem)[9];
-		d2_DrawShapeFrame(((short*) elem)[8], y, surface, bank, 0);
+		d2_DrawSpriteFromSet(((short*) elem)[8], y, surface, bank, 0);
 		if (hoverA) {
 			d2_DrawShapeFrameHighlighted(((short*) elem)[8], y, surface, bank, 6);
 		}
 		x = ((short*) elem)[8] + barLen + ((SHP_SHAPE_HEADER*) ende_form)->f_6.u16;
-		if (!d2_DrawShapeFrame(x, y, surface, bank, 5)) {
-			d2_DrawShapeFrame(x, y, surface, bank, 0);
+		if (!d2_DrawSpriteFromSet(x, y, surface, bank, 5)) {
+			d2_DrawSpriteFromSet(x, y, surface, bank, 0);
 		}
 		if (hoverB) {
 			d2_DrawShapeFrameHighlighted(
@@ -377,7 +377,7 @@ void d2_DrawValueGauge(int slotIndex, int surfaceArg)
 		}
 	}
 	if ((flags & 0x48) == 0) {
-		d2_DrawShapeFrame(
+		d2_DrawSpriteFromSet(
 			(((double) ((SHP_SHAPE_HEADER*) ende_form)->f_6.u16 + (double) ((short*) elem)[8] + (double) fillPx) -
 			 (double) (((SHP_SHAPE_HEADER*) rahmen_form)->f_6.u16 >> 1) + 0.5),
 			((short*) elem)[9],
@@ -386,14 +386,14 @@ void d2_DrawValueGauge(int slotIndex, int surfaceArg)
 			3
 		);
 		fnt = ((short*) elem)[0x3a] ? ((short*) elem)[0x3a] : (d2_DefaultFontId + 1);
-		d2_SetCurrentFont(fnt);
+		d2_SelectFont(fnt);
 		px =
 			(((double) ((SHP_SHAPE_HEADER*) ende_form)->f_6.u16 + (double) ((short*) elem)[8] + (double) fillPx) -
 			 (double) (((SHP_SHAPE_HEADER*) rahmen_form)->f_6.u16 >> 1));
 		if (((char*) elem)[0xdc] != 0) {
 			d2_DrawWrappedText(slotIndex, curVal, buf);
 			py = ((short*) elem)[9] + 1 + ((((SHP_SHAPE_HEADER*) rahmen_form)->f_a.u16 >> 1) - d2_FontHeight / 2);
-			d2_RenderWrappedText(
+			d2_DrawWordWrappedText(
 				px,
 				py,
 				((SHP_SHAPE_HEADER*) rahmen_form)->f_6.u16,
@@ -418,7 +418,7 @@ void d2_DrawValueGauge(int slotIndex, int surfaceArg)
 				fmt = str_fmt_i;
 			}
 			sprintf(buf, fmt, val);
-			d2_RenderWrappedText(
+			d2_DrawWordWrappedText(
 				px,
 				py,
 				((SHP_SHAPE_HEADER*) rahmen_form)->f_6.u16,
@@ -440,7 +440,7 @@ void d2_DrawValueGauge(int slotIndex, int surfaceArg)
 		else {
 			fnt = d2_DefaultFontId + 1;
 		}
-		d2_SetCurrentFont(fnt);
+		d2_SelectFont(fnt);
 		if (elem[0x19] != 0) {
 			itoa(elem[0xb9] * curVal, numBuf, 10);
 			d2_SetClipRect(0, 0, d2_ViewportWidth, d2_ScreenHeight);
@@ -451,7 +451,7 @@ void d2_DrawValueGauge(int slotIndex, int surfaceArg)
 		}
 		sprintf(numBuf, str_fmt_i, minVal);
 		n = (d2_FontHeight - (int) ((SHP_SHAPE_HEADER*) ende_form)->f_a.u16) / 2 - 1;
-		tw = d2_CalcTextWidth(numBuf, *(int*) 0x5fe718);
+		tw = d2_MeasureTextWidth(numBuf, *(int*) 0x5fe718);
 		d2_DrawDefaultFontText(((short*) elem)[8] - tw - 4, ((short*) elem)[9] - n, surface, numBuf, 0);
 		d2_AddDirtyRect(((short*) elem)[8] - 0x16, ((short*) elem)[9] + n, d2_LastTextWidth, d2_LastTextHeight);
 		sprintf(numBuf, str_fmt_i, maxVal);
@@ -471,12 +471,12 @@ void d2_DrawValueGauge(int slotIndex, int surfaceArg)
 	}
 	if (((char*) elem)[0x9c] != 0) {
 		fnt = ((short*) elem)[0x3a] ? ((short*) elem)[0x3a] : (d2_DefaultFontId + 1);
-		d2_SetCurrentFont(fnt);
+		d2_SelectFont(fnt);
 		px = ((short*) elem)[8];
 		w = ((short*) elem)[10];
 		py = ((short*) elem)[9] - 0xd;
 		if ((char) flags < 0) {
-			w = d2_CalcTextWidth((char*) &elem[0x27], d2_DefaultFontId);
+			w = d2_MeasureTextWidth((char*) &elem[0x27], d2_DefaultFontId);
 			py = ((short*) elem)[9];
 			px = ((short*) elem)[8] - w - 0x18;
 			textFlag = 0x10;
@@ -484,7 +484,7 @@ void d2_DrawValueGauge(int slotIndex, int surfaceArg)
 		else {
 			textFlag = 8;
 		}
-		d2_RenderWrappedText(px, py, w, 0x20, surface, (char*) &elem[0x27], textFlag);
+		d2_DrawWordWrappedText(px, py, w, 0x20, surface, (char*) &elem[0x27], textFlag);
 		d2_AddDirtyRect(px, py, d2_LastTextWidth, d2_LastTextHeight);
 	}
 	elem[0x19] = 0;

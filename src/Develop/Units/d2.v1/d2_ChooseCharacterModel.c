@@ -27,7 +27,6 @@ int main_RunFrameLoop(int handler_fn, int flags);
 #if defined(REBREW_GOLD)
 extern float d2_UiCenterScale;
 char* d3_FindSceneObject(char* rootObj, int flags, char* matchPtr, char* matchName);
-#define d2_CreateElement d2_CreateElementAt
 #define evt_CallScriptFunction ((void (*)(void*, int, ...)) evt_CallScriptFunction)
 #define d2_UiScale d2_UiCenterScale
 #define d2_PlayerHeadIcon (*(int*) ((char*) d2_MenuPlayerSetup + 0x88))

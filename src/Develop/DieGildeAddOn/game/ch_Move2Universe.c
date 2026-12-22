@@ -4,7 +4,7 @@
 
 extern char d3_Universes[];
 
-void ReportClientMessage(const char* msg);
+void ReportMessage(const char* msg);
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
 char* d3_FindSceneObject(char* rootObj, int flags, char* matchPtr, char* matchName);
 void d3_TransformPoint(char* src, char* pos, float* out);
@@ -44,24 +44,24 @@ void ch_Move2Universe(char* handlung_rec)
 	action = handlung_rec;
 	character = *(char**) (handlung_rec + 0x14);
 	if (*(int*) (action + 0x30) < 0) {
-		ReportClientMessage(str_ch_Move2Universe_Invalid_universe_0);
+		ReportMessage(str_ch_Move2Universe_Invalid_universe_0);
 		ch_RemoveQueueEntry(action);
 		return;
 	}
 	if ((*(int*) (action + 0x30) == 0 && (contextIndex = *(int*) (action + 0x34)) != -1) ||
 		(*(int*) (action + 0x30) != 0 && (contextIndex = *(int*) (action + 0x34)) == -1)) {
 		if (*(int*) (action + 0x30) != 0 || contextIndex == -1) {
-			ReportClientMessage(str_ch_Move2Universe_invalid_combination_of_ids_and);
+			ReportMessage(str_ch_Move2Universe_invalid_combination_of_ids_and);
 		}
 		else {
-			ReportClientMessage(str_ch_Move2Universe_invalid_combination_of_ids_and_2);
+			ReportMessage(str_ch_Move2Universe_invalid_combination_of_ids_and_2);
 		}
 		ch_RemoveQueueEntry(action);
 		return;
 	}
 	move_result = ch_MoveCharacter2Universe(character, &d3_Universes[*(int*) (action + 0x30) * ch_UNIVERSE_STRIDE]);
 	if (move_result == 0) {
-		ReportClientMessage(str_ch_Move2Universe_Could_not_change_universe);
+		ReportMessage(str_ch_Move2Universe_Could_not_change_universe);
 		ch_RemoveQueueEntry(action);
 		return;
 	}

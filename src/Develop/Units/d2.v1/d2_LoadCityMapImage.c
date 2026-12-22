@@ -55,7 +55,7 @@ void d2_LoadCityMapImage(void)
 			d2_CityMapHeight = img->h;
 		}
 		flt_5_33 = (d2_CityMapWidth >= 0x780) ? 7.5f : 5.33f;
-		d3_UnlockSurfaceHandle((void*) d2_CityMapPreviewSurface);
+		d2_UnlockSurface((void*) d2_CityMapPreviewSurface);
 		d2_ReleaseSurface(img);
 	}
 #else

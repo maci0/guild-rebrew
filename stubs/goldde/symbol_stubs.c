@@ -14,12 +14,19 @@
 /* Global variable stubs */
 #include <time.h>
 
+const int CLSID_FilterGraph = 0;
 int CursorOsBypass = 0;
 short CursorY2 = 0;
 int DialogArgument1 = 0;
 char DialogArgument4 = 0;
 int DialogArgument5 = 0;
 unsigned short GOLD_limit = 0;
+const int IID_IBasicAudio = 0;
+const int IID_IBasicVideo = 0;
+const int IID_IGraphBuilder = 0;
+const int IID_IMediaControl = 0;
+const int IID_IMediaEventEx = 0;
+const int IID_IVideoWindow = 0;
 int LightingUpdateCount = 0;
 int MemUsed = 0;
 int ahm_AlchemyRngSeed = 0;
@@ -287,6 +294,7 @@ int d2_FontHeight = 0;
 int d2_FormPageWindows[1] = {0};
 int d2_Forms[1] = {0};
 char d2_FormsPath[256] = {0};
+int d2_GeldInfoSlots[16] = {0};
 void* d2_GoldControlTable = 0;
 int d2_GoldDirtyMaxX = 0;
 int d2_GoldDirtyMaxY = 0;
@@ -376,6 +384,8 @@ char* d2_LastFocusedEntityObject = 0;
 char* d2_LastSelectedBuilding = 0;
 unsigned short* d2_LastSelectedItem = 0;
 int d2_LastTextHeight = 0;
+int d2_LastTextMinX = 0;
+int d2_LastTextMinY = 0;
 int d2_LastTextWidth = 0;
 int d2_LoadingScreenFormId = 0;
 char* d2_LobbyLocalPlayerEntry = 0;
@@ -545,6 +555,7 @@ unsigned int d3_AnimCacheBudget = 0;
 char* d3_AnimListHead = 0;
 char d3_AnimListSentinel[1] = {0};
 char* d3_AnimListTail = 0;
+char d3_AnimationBaseDir[1] = {0};
 const float d3_BasisUpX = 0;
 const float d3_BasisUpY = 0;
 const float d3_BasisUpZ = 0;
@@ -1122,7 +1133,6 @@ int g_100e764 = 0;
 int g_100f1a0 = 0;
 char g_1016198[1] = {0};
 char g_10161b4[1] = {0};
-int g_10161cc[1] = {0};
 int g_102cbc4[8] = {0};
 int g_1038150[1] = {0};
 float g_10404c4[15] = {0};
@@ -1143,13 +1153,10 @@ char* g_143a978[1] = {0};
 char* g_143a97c[1] = {0};
 char* g_143b3d8[1] = {0};
 char* g_143b3f4 = 0;
-int g_143f030 = 0;
 int g_14400d8 = 0;
 int g_144019c = 0;
 int g_14401a0 = 0;
 int g_1440510 = 0;
-int g_144089c = 0;
-int g_14408cc = 0;
 char* g_14408e0 = 0;
 char* g_14408e8 = 0;
 char* g_1440ab4 = 0;
@@ -1157,7 +1164,6 @@ char* g_14413f0[1] = {0};
 char* g_14414e0 = 0;
 char* g_14414f4 = 0;
 char* g_1441500[1] = {0};
-int g_144a17c = 0;
 char* g_144aabc = 0;
 char* g_144aac0 = 0;
 char* g_144aac4 = 0;
@@ -1280,6 +1286,7 @@ char* g_14a9a5c = 0;
 char* g_14a9aa8 = 0;
 char* g_14a9ab4 = 0;
 char* g_14a9ac0 = 0;
+int g_14aa190 = 0;
 int g_14aa2ec = 0;
 int g_14aa2f0 = 0;
 int g_14aa2f4 = 0;
@@ -1307,6 +1314,8 @@ int g_14ab314 = 0;
 char* g_14ab4ec = 0;
 char* g_14ab54c = 0;
 char* g_14ab5cc = 0;
+int g_14ab658 = 0;
+int g_14ab65c = 0;
 int g_14ab750 = 0;
 int g_14ab89c = 0;
 int g_14ab8c8 = 0;
@@ -1451,6 +1460,7 @@ int g_14b57e4 = 0;
 int g_14b57fc = 0;
 char g_14b5828[1] = {0};
 int g_14b5874 = 0;
+char g_14b58c4[1] = {0};
 int g_14b59d0[1] = {0};
 int g_14b59e0 = 0;
 int g_14b59e4 = 0;
@@ -1606,9 +1616,6 @@ int g_62aab4 = 0;
 char g_62beb8[1] = {0};
 char g_62bef0[1] = {0};
 char g_62c170[1] = {0};
-int g_62c19c = 0;
-int g_62c1b0 = 0;
-int g_62c1c4 = 0;
 char g_62cd9c[1] = {0};
 char g_62cda8[1] = {0};
 char g_62dbc8[1] = {0};
@@ -1750,7 +1757,6 @@ int g_6f1bfc = 0;
 int g_6f1c00 = 0;
 int g_6f22a0 = 0;
 int g_6f22bc = 0;
-unsigned int g_6f231c = 0;
 unsigned char g_6f23f8 = 0;
 int g_6f23fc = 0;
 int g_6f2448 = 0;
@@ -2005,7 +2011,6 @@ double g_dbl_6653e8 = 0;
 unsigned char g_entity_base[1] = {0};
 int g_entity_id_field = 0;
 unsigned char* g_entity_ptr = 0;
-unsigned int g_entity_records[768] = {0};
 int g_entity_ref_table = 0;
 unsigned int g_entity_slot_table[1] = {0};
 char* g_entity_type_table = 0;
@@ -2365,7 +2370,6 @@ int gm_TownWeatherChance = 0;
 int gm_TradeRouteInitGateFlag = 0;
 int gm_TurnTickCounter = 0;
 const char gm_ValidDiceStages[1] = {0};
-char gm_WeaponSpecs[1] = {0};
 int gm_WeatherState = 0;
 int gm_WeatherWave = 0;
 unsigned char gm_WirtshausGuestScratch[1] = {0};
@@ -2574,7 +2578,6 @@ char io_UpKeyDown = 0;
 int lb_ChatLogCount = 0;
 int lb_ChatLogRecords[15] = {0};
 int lb_ChatLogWriteIndex = 0;
-int lb_LobbyPlayerIdTable = 0;
 char* lb_LobbyPlayerList = 0;
 int lb_LobbySessionParam = 0;
 int lb_LocalClientId = 0;
@@ -2635,8 +2638,10 @@ int main_LanguageId = 0;
 int main_LoopFlags = 0;
 int main_MessageFilterMask = 0;
 char main_MoviePath[1] = {0};
+short main_MovieWindowClassAtom = 0;
 int main_MultiplayerSyncGateFlag = 0;
 int main_NetworkModeGateFlag = 0;
+int main_NextVideoId = 0;
 char main_PauseMenuOpen = 0;
 unsigned int main_PlayerTurnIndex = 0;
 int main_PostInitMenuFlag = 0;
@@ -2773,6 +2778,7 @@ char str_A[2] = {0};
 char str_AI_Kredit[1] = {0};
 char str_AI_Slots[1] = {0};
 char str_AI_kapazitaet[1] = {0};
+char str_ARBEITER_KOMMENTARE_BEFEHL_HANDWERK_sbf[40] = {0};
 char str_ARBEITER_KOMMENTARE_KLICK[1] = {0};
 char str_ASSASSIN[9] = {0};
 char str_ATTR0[1] = {0};
@@ -2900,6 +2906,7 @@ char str_CreateObjectAtDummy[20] = {0};
 char str_CreateObjectGroupAtDummy[25] = {0};
 char str_CreateParticle[15] = {0};
 char str_CreateRain[11] = {0};
+char str_D3D8_1_failed[15] = {0};
 char str_DUELL_INTRO_C2_AUSWAHL_SCHIESSEN_DANEBEN[42] = {0};
 char str_DUELL_INTRO_C2_AUSWAHL_SCHIESSEN_TREFFER[42] = {0};
 char str_DUELL_INTRO_D2[16] = {0};
@@ -2968,6 +2975,7 @@ char str_GLOCKEN_r[10] = {0};
 char str_GOTO_NEXT_i[14] = {0};
 char str_GOTO_START_i[15] = {0};
 char str_GOTO_TARGET_i[16] = {0};
+char str_GUTE_GUNST[11] = {0};
 char str_Game[5] = {0};
 char str_Gamedata_Saves_Autosave_SAV[1] = {0};
 char str_Gamedata_network_s_SAV[1] = {0};
@@ -3015,6 +3023,7 @@ char str_Loesegeld[9] = {0};
 char str_MAIN_PLAYER_SPECS[1] = {0};
 char str_MAIN_RECIPES_SPECS[1] = {0};
 char str_MASTER_Function_already_registrated[1] = {0};
+char str_MITTLERE_GUNST[15] = {0};
 char str_MausclickLinks_s_01[1] = {0};
 char str_MegaCam[8] = {0};
 char str_Meister_s_s_kauft_fuer_li_Credits_hat_li_li_Einh[65] = {0};
@@ -3080,7 +3089,9 @@ char str_Outdoortrack_s_stopped_because_of_seasonchange[1] = {0};
 char str_PAKT_MIT_DEM_TOD[17] = {0};
 char str_PFLANZBAR[10] = {0};
 char str_PLR_li[1] = {0};
+char str_Panel_Gebaeude_Raum_Erweitern[1] = {0};
 char str_Panel_gebaeude_optionen_pergament[34] = {0};
+char str_Panel_geld_info_2[1] = {0};
 char str_Panel_player_stats[19] = {0};
 char str_Pause[1] = {0};
 char str_Pause_starting_at_d_pauseLength_is_d[1] = {0};
@@ -3103,12 +3114,14 @@ char str_RotateObject[13] = {0};
 char str_RotateObjectRelative[21] = {0};
 char str_Run_script_s[15] = {0};
 char str_Runde_i_T_N[1] = {0};
+char str_SCHLECHTE_GUNST[16] = {0};
 char str_SEANCE_FORMEL_PART_i_0_i[1] = {0};
 char str_SET_cmd[5] = {0};
 char str_SIM_WIRTSHAUS[1] = {0};
 char str_SPIONAGE[1] = {0};
 char str_STADTAUSWAHL_s_INFO_0[24] = {0};
 char str_Schmerzschrei[14] = {0};
+char str_Schneeflocke[1] = {0};
 char str_Schuss[7] = {0};
 char str_Schutzgeld[11] = {0};
 char str_SelectAllTextureSets[21] = {0};
@@ -3249,9 +3262,11 @@ char str_comment_end[1] = {0};
 char str_contact_ABBAUEN[1] = {0};
 char str_contact_ABLASS[1] = {0};
 char str_contact_ANSCHWAERZEN[1] = {0};
+int str_contact_AUSBRECHEN = 0;
 char str_contact_BEICHTE[1] = {0};
 char str_contact_BEWEISE_FAELSCHEN[1] = {0};
 char str_contact_DROHBRIEF[1] = {0};
+int str_contact_ENTFUEHREN = 0;
 char str_contact_FESTGEBEN[1] = {0};
 char str_contact_FLUCH_WIRKEN[1] = {0};
 char str_contact_GEHILFEN_VERBESSERN[1] = {0};
@@ -3259,6 +3274,7 @@ char str_contact_INFORMATION[1] = {0};
 char str_contact_KAMPF[1] = {0};
 char str_contact_KARTENSPIEL[1] = {0};
 char str_contact_LAGER[1] = {0};
+int str_contact_LOESEGELD = 0;
 char str_contact_NACHT[1] = {0};
 char str_contact_NEBEL_DES_GRAUENS[1] = {0};
 char str_contact_PAMPHLET[1] = {0};
@@ -3297,6 +3313,7 @@ char str_d3s_Cache[1] = {0};
 char str_d3sndw_Init[1] = {0};
 char str_d3t_RainDropList[17] = {0};
 char str_d3t_SnowFlakeList[1] = {0};
+char str_d3t_SnowInfo[1] = {0};
 char str_dd_DD_EnumDisplayModes_bpp[1] = {0};
 char str_dieb_MANN2[11] = {0};
 char str_dollar_A[3] = {0};
@@ -3350,6 +3367,7 @@ char str_fmt_02i[1] = {0};
 char str_fmt_i[1] = {0};
 char str_fmt_i_pct[5] = {0};
 char str_fmt_s_i[1] = {0};
+char str_forms[7] = {0};
 char str_gamedata_network[1] = {0};
 char str_gamedata_network_s_SAV[1] = {0};
 char str_gamedata_network_s_SRV[1] = {0};
@@ -3358,6 +3376,7 @@ int str_gb_prefix = 0;
 char str_gestik_mit_faust_droh[1] = {0};
 char str_gestikg_herranwinken[1] = {0};
 char str_gift[5] = {0};
+char str_gilde_add_on_s_gfx[20] = {0};
 char str_gm_AddObjekt_Parent_not_found_ObjProt_i_Meng[1] = {0};
 char str_gm_ChangeObjektZustand_Could_not_find_Object[1] = {0};
 char str_gs_AddBeweis_Executed_owner_i_st_id_i_slot_i[1] = {0};
@@ -3385,6 +3404,7 @@ char str_hst_ParseContext_failed_Wrong_slot_reference_i[1] = {0};
 char str_hst_ParseText_Fake_1st_Pass_failed_Label_i_i[1] = {0};
 char str_hst_ParseText_Fake_1st_Pass_failed_Syntax_Er[1] = {0};
 char str_hund_HUND[1] = {0};
+char str_hwnd_ungueltig_filename_s_HWND_d[37] = {0};
 char str_i_c[5] = {0};
 char str_i_s[1] = {0};
 char str_ia_s_N[1] = {0};
@@ -3496,6 +3516,7 @@ char str_ob_TERRARIUM[1] = {0};
 char str_ob_TRIBUENE[1] = {0};
 char str_ob_ZIELSCHEIBE[1] = {0};
 char str_ob_s[1] = {0};
+char str_objects[9] = {0};
 char str_panel_infopanel_gebaeude[1] = {0};
 char str_panel_infopanel_personen[1] = {0};
 char str_panel_infopanel_standard[1] = {0};
@@ -3525,6 +3546,7 @@ char str_rb[1] = {0};
 char str_rbn[1] = {0};
 char str_rd_GetBKSize_Unbekannter_Bauplatz_s[1] = {0};
 char str_renovieren[1] = {0};
+char str_room_upgrade[1] = {0};
 char str_rt[3] = {0};
 char str_rt_point[9] = {0};
 char str_s[1] = {0};
@@ -3583,6 +3605,7 @@ char str_stammtisch_supervisor[1] = {0};
 char str_stat_id_name_fmt[1] = {0};
 char str_stehen_stehen_newnoise[1] = {0};
 char str_tb_OpenFunction_Too_many_TimeBaseProcs[1] = {0};
+char str_textures[10] = {0};
 char str_tmp[4] = {0};
 char str_tr_startup[1] = {0};
 char str_track_s_has_reached_its_end[1] = {0};
@@ -3761,6 +3784,10 @@ char s_6903e8[1] = "";
 char s_699760[1] = "";
 char s_699770[1] = "";
 char s_699784[1] = "";
+char s_699820[1] = "";
+char s_69982c[1] = "";
+char s_69983c[1] = "";
+char s_699858[1] = "";
 char s_6a1fdc[1] = "";
 char s_6a2308[1] = "";
 char s_6a23e0[1] = "";
@@ -3937,40 +3964,7 @@ void __cdecl d2_CenterForm(int a, int b)
 {
 }
 
-int __cdecl d2_CreateElement(short a, short b, int c)
-{
-	return 0;
-}
-
-void __cdecl d2_DrawPanelFrame(int a0, int a1, int a2)
-{
-}
-
-void __cdecl d2_DrawSpriteFromSet(int a0, int a1, int a2, int a3, int a4)
-{
-}
-
 int d2_HudRectSlots[65][4] = {0};
-
-int __cdecl d2_MeasureTextWidth(char* text, int font)
-{
-	return 0;
-}
-
-void __cdecl d2_PositionControl(int a, int b, int c)
-{
-}
-
-char* __cdecl d2_SelectFont(int idx)
-{
-	(void) idx;
-	return 0;
-}
-
-int __cdecl d2_SetElementFont(int a, int b)
-{
-	return 0;
-}
 
 int d2_TutorialSampleBanks[6] = {0};
 
@@ -4001,22 +3995,12 @@ int __stdcall DirectDrawEnumerateExA(int a, int b, int c)
 	return 0;
 }
 
-int __cdecl OpenMovieWindow(char* a, int b, int c, int d, int e, int f, int g, int h)
-{
-	return 0;
-}
-
 int __cdecl PrintInt(void)
 {
 	return 0;
 }
 
 int __cdecl RunScriptString(void)
-{
-	return 0;
-}
-
-int __cdecl ai_GatherEligibleEntities(char* a, int b, char* c, float d, float e, int f, unsigned short* g)
 {
 	return 0;
 }
@@ -4086,20 +4070,6 @@ int __cdecl am_StartBuyObjektAP(void)
 	return 0;
 }
 
-int __cdecl amt_UpdateAllOffices(void)
-{
-	return 0;
-}
-
-void __cdecl ch_AssignHeadIcon(unsigned short* a)
-{
-}
-
-int __cdecl ch_CreateCharacterAtUniverse(char* a, int b, int c, int d, int e, char* f)
-{
-	return 0;
-}
-
 void __cdecl ch_LeaveLowPolyUnchanged(char* e)
 {
 }
@@ -4144,19 +4114,11 @@ void __cdecl cut_RunProzess(char* event)
 {
 }
 
-void __cdecl cut_SpawnBombThrow(char* pos, int a, int b)
-{
-}
-
 void __cdecl cut_StartSceneCutscene(char* a)
 {
 }
 
 void __cdecl d2_AddCouncilSeatMarker(int a1, void* ctx)
-{
-}
-
-void __cdecl d2_AddSlotDirtyRect(int x, int y, int w, int h)
 {
 }
 
@@ -4180,26 +4142,6 @@ int __cdecl d2_ClearBackdropResource(void)
 	return 0;
 }
 
-void __cdecl d2_ClearDrawnShapeSize(int a, int b, int c, void* d)
-{
-}
-
-void __cdecl d2_ClearDrawnSpriteSize(void)
-{
-}
-
-void __cdecl d2_ClearLastSpriteSize(int a, int b, int c, void* d)
-{
-}
-
-void __cdecl d2_ClearPreviewTexture(void)
-{
-}
-
-void __cdecl d2_ClearScreen(void)
-{
-}
-
 void __cdecl d2_CloseActionPopup(void* a)
 {
 }
@@ -4214,12 +4156,7 @@ int __cdecl d2_CreateBitmapElement(int x, int y, int w, int h, char* src)
 	return 0;
 }
 
-int __cdecl d2_CreateItemRowControls(int row, int id, int* out, int layer)
-{
-	return 0;
-}
-
-void __cdecl d2_CreateRightAlignedText(char* a, int b, int c, int d, int e)
+void __cdecl d2_DestroyCardGameForm(void)
 {
 }
 
@@ -4232,25 +4169,11 @@ int __cdecl d2_DrawPersonCard(int a, int b, int c, int d, void* e, int f)
 	return 0;
 }
 
-int __cdecl d2_DrawWordWrappedText(int a, int b, int c, int d, int e, int f, int g)
-{
-	return 0;
-}
-
-int __cdecl d2_FinishHistoryMissionDialog(void)
-{
-	return 0;
-}
-
-void __cdecl d2_HandleMarketSquareObjects(int arg)
-{
-}
-
-void __cdecl d2_InitHudPanels(void* a)
-{
-}
-
 void __cdecl d2_InitNetLobbyButtons(void)
+{
+}
+
+void __cdecl d2_LayoutCardGameRow(int a, int b, void* c)
 {
 }
 
@@ -4264,10 +4187,6 @@ void __cdecl d2_LoadBmpToSurface(const char* name, void* t)
 }
 
 void __cdecl d2_NoopTargetPickerCallback(void)
-{
-}
-
-void __cdecl d2_OpenTagesordnungDialog(void)
 {
 }
 
@@ -4302,26 +4221,8 @@ void __cdecl d2_RefreshWorkshopInventoryGrids(int a, int b, int c, int d)
 {
 }
 
-void __cdecl d2_ReleaseOverlaySprite(unsigned char* a)
-{
-}
-
-void __cdecl d2_RestoreHudPanels(void)
-{
-}
-
-int __cdecl d2_RunBeweiseSichtenDialog(char* a, char* b)
-{
-	return 0;
-}
-
 void __cdecl d2_RunBorrowerKrediteDialog(char* owner, int id)
 {
-}
-
-int __cdecl d2_RunCardGameDialog(void)
-{
-	return 0;
 }
 
 char* __cdecl d2_RunCityScrollMapDialog(int a, int* b, char* c, int d, int e)
@@ -4329,36 +4230,7 @@ char* __cdecl d2_RunCityScrollMapDialog(int a, int* b, char* c, int d, int e)
 	return (void*) 0;
 }
 
-void __cdecl d2_RunDunkleEckeOwnerDialog(char* building, char* context, char* entry)
-{
-}
-
 void __cdecl d2_RunEquipmentDialog(char* a)
-{
-}
-
-void __cdecl d2_RunFriedhofSeanceMenu(void* a)
-{
-}
-
-int __cdecl d2_RunGeldInfoDialog(void)
-{
-	return 0;
-}
-
-void __cdecl d2_RunIdleBuildingInterior0x4d(int a, void* b)
-{
-}
-
-void __cdecl d2_RunIdleBuildingInterior0xbb(int a, void* b)
-{
-}
-
-void __cdecl d2_RunIdleBuildingInterior0xd6(int a, void* b)
-{
-}
-
-void __cdecl d2_RunKerkerZelleMenu(char* a, char* b)
 {
 }
 
@@ -4367,23 +4239,9 @@ int __cdecl d2_RunLawTargetSelectDialog(char* s, int a2, int a3, int a4)
 	return 0;
 }
 
-int __cdecl d2_RunMeisterListeDialog(void)
-{
-	return 0;
-}
-
 int __cdecl d2_RunMetalProduktionDialog(char* building)
 {
 	return 0;
-}
-
-unsigned short* __cdecl d2_RunOfficeListDialog(int a, void* b, int c, char* d, int e)
-{
-	return (void*) 0;
-}
-
-void __cdecl d2_RunOwnBeweiseSichtenDialog(char* unused)
-{
 }
 
 int __cdecl d2_RunPaymentTargetDialog(char* entity)
@@ -4414,19 +4272,11 @@ unsigned int __cdecl d2_RunProfessionSelectDialog(unsigned short* actor)
 	return 0;
 }
 
-void __cdecl d2_RunRoomUpgradeDialog(unsigned char* productionBuilding)
-{
-}
-
 void __cdecl d2_RunSabotageDialog(void)
 {
 }
 
 void __cdecl d2_RunSchwarzesBrettDialog(void)
-{
-}
-
-void __cdecl d2_RunSellGebaeudeDialog(char* a)
 {
 }
 
@@ -4452,26 +4302,12 @@ void __cdecl d2_RunTradeRouteEditor(char* a)
 {
 }
 
-int __cdecl d2_SetBackdropResource(int a)
-{
-	return 0;
-}
-
-void __cdecl d2_SetBackgroundTexture(const char* name, int win)
-{
-}
-
-void __cdecl d2_SetLabelText(int a, char* b)
-{
-}
-
 void __cdecl d2_Show(int resource_id, int arg)
 {
 }
 
-int __cdecl d2_ShowCenteredText(char* text, int x, int y, int color, int flags)
+void __cdecl d2_ShowBeweiseDetails(unsigned short* a, unsigned short* b)
 {
-	return 0;
 }
 
 void __cdecl d2_ShowCityTradeInfoDialog(char* building)
@@ -4486,22 +4322,9 @@ void __cdecl d2_ShowHandelSearch(char* a, int b)
 {
 }
 
-void __cdecl d2_ShowLoanDialog(char* p)
-{
-}
-
-int __cdecl d2_ShowMissionBriefingDialog(int a1, int flags)
-{
-	return 0;
-}
-
 int __cdecl d2_ShowModalMessageBox(char* a, int b)
 {
 	return 0;
-}
-
-void __cdecl d2_ShowTaschendiebstahlDialog(char* obj)
-{
 }
 
 void __cdecl d2_ShowTechTreeEffects(int a)
@@ -4512,41 +4335,12 @@ void __cdecl d2_ShowWealthOverviewDialog(void)
 {
 }
 
-void __cdecl d2_ShowWrappedText(int a, int b, int c, int d, int e)
-{
-}
-
-unsigned char* __cdecl d2_StartScreenFade(int a, int b, int c, int d, char* e, int f, int g)
-{
-	return (void*) 0;
-}
-
 int __cdecl d2_StepTutorialStateMachine(void)
 {
 	return 0;
 }
 
-void __cdecl d2_StoreShapeSize(int x, int y, int surf, short* shape)
-{
-}
-
-void __cdecl d2_SubRefcount(int bild)
-{
-}
-
-void __cdecl d2_UnlockSurface(void* a)
-{
-}
-
-void __cdecl d2_UpdateHudVisibility(int a)
-{
-}
-
 void __cdecl d2_UpdateProduktionPanels(int a, int b, int c, char* d)
-{
-}
-
-void __cdecl d2_UpdateProduktionSlotTile(int a, int b, int* c, int d, int e, int f)
 {
 }
 
@@ -4559,10 +4353,6 @@ void* __cdecl d3_AllocMaterialClipBuffer(void* a, char* b)
 	return (void*) 0;
 }
 
-void __cdecl d3_ApplyGraphicsOptions(void)
-{
-}
-
 char __cdecl d3_ApplyLightingVectorsToObject(char* e)
 {
 	return 0;
@@ -4572,15 +4362,11 @@ void __cdecl d3_AttachModelPart(char* o, void* part, char* name)
 {
 }
 
-void __cdecl d3_AttachObjectBone(char* a, char* b)
+void __cdecl d3_ClearDisplayAdapterList(void)
 {
 }
 
-void __cdecl d3_CalculateAnimNormals(char* anim, char* mesh)
-{
-}
-
-char __cdecl d3_CollectActiveMeshObjects(void* p, int* n)
+int __cdecl d3_CollectObjectScreenCorners(int a, int* b)
 {
 	return 0;
 }
@@ -4589,38 +4375,14 @@ void __cdecl d3_ComposeObserverMatrix(void* a, void* b, int c, float* d)
 {
 }
 
-char __cdecl d3_ComputeObjectBoundingSphere(int a, int b, void* c, void* d)
+char __cdecl d3_CreateGraphicsDevice(int a, void* b, unsigned char c, unsigned char d)
 {
 	return 0;
 }
 
-int __cdecl d3_CreateObjectParticleEffect(void)
+int __cdecl d3_EnumerateDisplayAdapters(unsigned int minWidth, unsigned int minHeight, unsigned char windowed)
 {
 	return 0;
-}
-
-int* __cdecl d3_CreateSnowEffect(int a)
-{
-	return (void*) 0;
-}
-
-void __cdecl d3_DestroySnowEffect(int p)
-{
-}
-
-char* __cdecl d3_DuplicateObject(char* a)
-{
-	return (void*) 0;
-}
-
-int __cdecl d3_FindTextureVariant(int a, char b)
-{
-	return 0;
-}
-
-void* __cdecl d3_GetDefaultParticleColor(void)
-{
-	return (void*) 0;
 }
 
 void* __cdecl d3_GetSceneState(void)
@@ -4641,14 +4403,8 @@ char* __cdecl d3_LoadAGF(char* buf, char* name, int a, int b, int c)
 	return (void*) 0;
 }
 
-int __cdecl d3_ObjectNoopStub(int a)
+void __cdecl d3_LoadTextureSurfaceTl(void* resource)
 {
-	return 0;
-}
-
-unsigned char __cdecl d3_PickObjectSurfaceUV(float x, float y, int obj, int index, float* outx, float* outy)
-{
-	return 0;
 }
 
 void __cdecl d3_ReloadSceneResources(int a, int b, int c)
@@ -4676,8 +4432,9 @@ void __cdecl d3_RenderSortedTrianglesSW(void)
 {
 }
 
-void __cdecl d3_ResetSkyDomeNormals(int a, int b)
+int __cdecl d3_SelectDisplayMode(int count, char* list)
 {
+	return 0;
 }
 
 void __cdecl d3_SetExteriorLightingDefaults(void)
@@ -4688,7 +4445,20 @@ void __cdecl d3_SetInteriorLightingDefaults(void)
 {
 }
 
+void __cdecl d3_SetObjectBasePath(int path)
+{
+}
+
+void __cdecl d3_SetTextureRootPath(int path)
+{
+}
+
 char __cdecl d3_SpawnCombatFlagObjects(char* dummy)
+{
+	return 0;
+}
+
+int __cdecl d3_UnlockSurfaceHandle(int surface)
 {
 	return 0;
 }
@@ -4703,10 +4473,6 @@ void __cdecl d3_UpdateBuildingSlotVisibility(void)
 }
 
 void __cdecl d3snd_PlayShopFavorGreeting(void* arg)
-{
-}
-
-void __cdecl d3snd_PlayWorkerOrderVoice(void)
 {
 }
 
@@ -4742,11 +4508,6 @@ int __cdecl evt_PrintStub(void)
 	return 0;
 }
 
-int __cdecl gm_CollectEntityCrimesByGroup(int* ids, int* b, int* c, short kind)
-{
-	return 0;
-}
-
 void __cdecl gm_EntityMessageNoop(void)
 {
 }
@@ -4760,13 +4521,9 @@ void __cdecl gm_PlayerActionCleanupNoop(unsigned short* a)
 {
 }
 
-int __cdecl gm_QuerySeason(int* clock)
+int __cdecl gm_ReplaceActivePlayerCardSlot(int a1)
 {
 	return 0;
-}
-
-void __cdecl gm_RefreshLocalMarketStock(int season)
-{
 }
 
 void __cdecl gm_ResumeGame(void)
@@ -5006,21 +4763,8 @@ void __cdecl he_StartWorkerStealAction(void)
 {
 }
 
-void __cdecl hst_SetHistoryScrollModeFlag(unsigned char v)
-{
-}
-
 void __cdecl hst_ShowDueTextScroll(void)
 {
-}
-
-void __cdecl init_LoadGebaeudeScene(int prototypeIndex)
-{
-}
-
-void* __cdecl lb_GetPlayerList(void)
-{
-	return (void*) 0;
 }
 
 int __cdecl lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
@@ -5032,16 +4776,7 @@ void __cdecl ls_CaptureSavePreview(void)
 {
 }
 
-int __cdecl ls_SaveAvatarStatesThunk(void* stream)
-{
-	return 0;
-}
-
-void __cdecl main_ClearStartupBuffer(void)
-{
-}
-
-int __cdecl main_CreateGameWindowAndDevice(int topmost)
+int __cdecl main_IsScreensaverActive(void)
 {
 	return 0;
 }
@@ -5058,10 +4793,6 @@ int __cdecl main_PlayOutroMovie(void)
 int __cdecl msx_GetTimerHighestDelay(void)
 {
 	return 0;
-}
-
-void __cdecl nt_ConnectTcp(int a, int b)
-{
 }
 
 void __cdecl ob_HandleBepflanzung(char* gebaeude)

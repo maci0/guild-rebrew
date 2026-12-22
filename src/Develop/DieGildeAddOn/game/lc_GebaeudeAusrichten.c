@@ -106,11 +106,11 @@ int vfs_ResolvePath(char*, int, int, char*);
 void d3_SetNodePosition(char*, float*);
 void d3_SetObjectRotation(char*, float*);
 void d3_ApplyObjectAnimation(char*, char*, int);
-void d3_ObjectNoopStub(char*);
+void d3_InflateObjectTree(char*);
 char d3_DestroyObject(char*);
 void d3_ChangeObjectTransparency(char*, char*, Key4_5988b0);
 void d2_ShowStatusBanner(char*);
-void ReportClientMessage(char*);
+void ReportMessage(char*);
 void io_ClearInputButtonFlags(char);
 void UpdateSceneLighting(unsigned char);
 int gm_CalcBuildingCost(int, int);
@@ -191,7 +191,7 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 	}
 	if (f.iAnzahl == 0) {
 		sprintf(f.cName, str_lc_GebaeudeAusrichten_Could_not_find_any_3D_Obje, f.cPfad);
-		ReportClientMessage(f.cName);
+		ReportMessage(f.cName);
 		return 0;
 	}
 	f.iKennung = (unsigned short) gm_RandomMod(f.iAnzahl);
@@ -220,7 +220,7 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 				sprintf(f.cBafPfad, str_s_sp_BAU_WIMPEL_ogr, d3_GroupsPath);
 				pTemp = ((void* (*)(char*, int, int) ) d3_LoadObjectFile)(f.cBafPfad, 0, 0);
 				f.pObjekte[i] = pTemp;
-				d3_ObjectNoopStub(pTemp);
+				d3_InflateObjectTree(pTemp);
 				d3_SetNodePosition(pTemp, f.fPos);
 				cFlag = *(unsigned char*) (pTemp + 0x214) & 0x7f;
 				memset(&f.key, 0, sizeof(f.key));
@@ -420,7 +420,7 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 
 laden_fehlgeschlagen:
 	sprintf(f.cName, str_lc_GebaeudeAusrichten_Could_not_load_3D_Object_G, f.cPfad);
-	ReportClientMessage(f.cName);
+	ReportMessage(f.cName);
 	iCount = f.iTreffer;
 	i = 0;
 	do {

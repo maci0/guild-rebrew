@@ -20,7 +20,9 @@ int d2_AddElementToWindow(int, int, int, int);
 #endif
 void d2_ProjectMapCoordToScreen(char*, int, int);
 void d2_FormatPriceText(int, int);
+#if !defined(REBREW_GOLD)
 void d2_PositionControl(int, int, int);
+#endif
 #if !defined(REBREW_GOLD)
 char* d3_FindSceneObject(int rootObj, int flags, int matchPtr, char* matchName);
 #endif
@@ -46,7 +48,7 @@ typedef struct ScrollSlot {
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/Units/d2.v1/gold_window.h"
 char d3sm_3D2SuperMap(float*, float*, int*, int*, float*);
-void d2_MoveElement(short, short, int);
+void d2_PositionControl(short, short, int);
 char* d3_FindSceneObject(char* rootObj, int flags, char* matchPtr, char* matchName);
 #define CITY_GRID (tp_ch_PathGrid)
 #define CITY_BASE_X 0x7e422c
@@ -84,7 +86,7 @@ char* d3_FindSceneObject(char* rootObj, int flags, char* matchPtr, char* matchNa
 #define CITY_MAP_WIDTH (d2_CityMapWidth)
 #define CITY_MAP_HEIGHT (d2_CityMapHeight)
 #define CITY_SAMPLE d3sm_3D2SuperMap
-#define CITY_POSITION d2_MoveElement
+#define CITY_POSITION d2_PositionControl
 #define CITY_FORMAT d2_FormatCityScrollEntryText
 #define CITY_FIND d3_FindSceneObject
 #else

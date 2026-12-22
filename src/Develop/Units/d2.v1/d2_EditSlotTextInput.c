@@ -18,8 +18,7 @@ void d2_DestroyElement(int);
 #define SLOT_INPUT_BILD_INDEX(h) (d2_Controls[h].bild_offset)
 #define SLOT_INPUT_ARG1 ((char*) 0xfa6030)
 #define SLOT_INPUT_ARG2 ((char*) 0xfa617c)
-void d2_AssignElementFont(int, int);
-#define d2_SetElementFont d2_AssignElementFont
+void d2_SetElementFont(int, int);
 #else
 #define SLOT_INPUT_BILD_INDEX(h) (*(int*) ((char*) &((D2_CONTROL_TL*) d2_Controls)[h].value_088))
 #define SLOT_INPUT_ARG1 d2_SlotInputArg1

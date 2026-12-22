@@ -15,6 +15,8 @@ extern Rec2d_9a3800 cm_CrimeRecords[512];
 #endif
 /* ADDRESS: GOLDTL 0x004f61c0 */
 /* ADDRESS: GOLDDETL 0x004e1fa0 */
+/* ADDRESS: GOLD 0x004f3dd0 */
+/* ADDRESS: GOLDDE 0x004f3dd0 */
 int gm_CollectEntityCrimesByGroup(int* groupIds, int* flagCounts, int* totals, unsigned int entityIndex)
 {
 	int found[0x200];

@@ -26,14 +26,14 @@ int d2_AddStatusTextButton(int buttonIndex, int textId, int windowId)
 #include <windows.h>
 
 typedef struct Sprite Sprite;
-Sprite* d2_CreateOverlaySprite(int, int, int, int, int, int, int);
+Sprite* d2_StartScreenFade(int, int, int, int, int, int, int);
 void main_PumpWindowMessages(void);
 void io_PopQueuedInputState(void);
 void evt_ResetCurrentContextId(void);
 int main_RunFrameLoop(int, unsigned int);
 char d3_SelectSceneContext(int, char);
 void d3_ClearSceneState(void);
-void ReportClientMessage(const char*);
+void ReportMessage(const char*);
 int d2_LoadForm(short, short, char*);
 int d2_SetForm(int, int);
 void d2_UpdateRadioGroup(int);
@@ -102,15 +102,8 @@ void main_Menue(void)
 	io_PopQueuedInputState();
 	io_LastKeyScancode = 0;
 	evt_ResetCurrentContextId();
-	fade_sprite = (char*) d2_CreateOverlaySprite(
-		0,
-		0,
-		(*(short*) &d2_ViewportWidth),
-		(*(short*) &d2_ScreenHeight),
-		(int) str_BLACK,
-		0,
-		1
-	);
+	fade_sprite = (char*)
+		d2_StartScreenFade(0, 0, (*(short*) &d2_ViewportWidth), (*(short*) &d2_ScreenHeight), (int) str_BLACK, 0, 1);
 	while ((*(unsigned char*) fade_sprite & 4) == 0) {
 		main_RunFrameLoop(0, 0x24087);
 	}
@@ -127,7 +120,7 @@ void main_Menue(void)
 	d3_SelectSceneContext(1, 0);
 	d3_ClearSceneState();
 	if (!d3_LoadScene("scenes/*spielerauswahl.ed3", 0, 0)) {
-		ReportClientMessage("main_Menue:Could not load 3D-scene...");
+		ReportMessage("main_Menue:Could not load 3D-scene...");
 	}
 	d3_SetViewport(
 		(*(short*) &d2_ViewportWidth),
@@ -184,8 +177,8 @@ void main_Menue(void)
 	d2_DirtyMinX = 0;
 	d2_DirtyMaxY = 0;
 	d2_DirtyMinY = (*(short*) &d2_ScreenHeight);
-	d2_ResetDisplaySurface();
-	d2_DrawSpritesWithSurfaceRestore(0x797);
+	d2_ClearScreen();
+	d2_SetBackdropResource(0x797);
 	restore_backdrop = 0;
 	dialog_id_or_music_track = d2_LoadForm(0, 0, "MENU\\MAIN_MENU");
 	d2_CenterForm(dialog_id_or_music_track, 3);
@@ -244,23 +237,15 @@ void main_Menue(void)
 			break;
 		}
 	}
-	d2_FreeOverlaySprite(fade_sprite);
-	d2_CreateOverlaySprite(
-		0,
-		0,
-		(*(short*) &d2_ViewportWidth),
-		(*(short*) &d2_ScreenHeight),
-		(int) str_BLACK,
-		0x5a,
-		10
-	);
+	d2_ReleaseOverlaySprite(fade_sprite);
+	d2_StartScreenFade(0, 0, (*(short*) &d2_ViewportWidth), (*(short*) &d2_ScreenHeight), (int) str_BLACK, 0x5a, 10);
 	io_LastKeyScancode = 0;
 	msx_SetFadeDuration(2000);
 	read_profile = GetPrivateProfileStringA;
 	do {
 		d2_UpdateRadioGroup(setup_bytes_or_radio_group_id);
 		if (restore_backdrop) {
-			d2_DrawSpritesWithSurfaceRestore(0x797);
+			d2_SetBackdropResource(0x797);
 			restore_backdrop = 0;
 		}
 		if (io_LeftButtonPressed != 0 && d2_CurrentElementId != -1) {
@@ -394,7 +379,7 @@ void main_Menue(void)
 	} while (main_RunFrameLoop((int) (void*) main_Menue, 0x24087) != 0);
 	d2_ClearRadioGroup(setup_bytes_or_radio_group_id);
 	d2_DestroyForm(dialog_id_or_music_track);
-	d2_ResetDisplaySurface();
+	d2_ClearScreen();
 	d3_SelectSceneContext(0, 0);
 	d3_ClearSceneState();
 	d3_SelectSceneContext(1, 0);
@@ -468,15 +453,14 @@ int d3_ClearSceneState(void);
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/client_scene_loader.h"
 extern char str_BLACK[6];
-void ReportClientMessage(char*);
+void ReportMessage(const char*);
 void d3_SetViewport(float, float, int, int, int, int, int, int, int);
-int d2_SetBackdropResource(int);
 int d2_LoadForm(int, int, char*);
 int d2_CenterForm(int, int);
 int d2_SetForm(int, int);
 int d2_CreateRadioGroup(int, int, int, int, int, int, int, int, int, int);
 int msx_StartTrack(char*, int);
-void d2_ReleaseOverlaySprite(int);
+void d2_ReleaseOverlaySprite(void*);
 void msx_SetFadeDuration(int);
 int d2_UpdateRadioGroup(int);
 void d2_SetSlotVisibility(int, int);
@@ -555,7 +539,7 @@ void main_Menue(void)
 	d3_SelectSceneContext(1, 0);
 	d3_ClearSceneState();
 	if (!d3_LoadScene(str_scenes_spielerauswahl_ed3, 0, 0)) {
-		ReportClientMessage(str_main_Menue_Could_not_load_3D_scene);
+		ReportMessage(str_main_Menue_Could_not_load_3D_scene);
 	}
 	d3_SetViewport(
 		d2_ViewportWidth,
@@ -676,7 +660,7 @@ void main_Menue(void)
 			break;
 		}
 	}
-	d2_ReleaseOverlaySprite((int) fade_sprite);
+	d2_ReleaseOverlaySprite((void*) fade_sprite);
 	d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, str_BLACK, 0x5a, 10);
 	*(unsigned char*) &io_LastKeyScancode = 0;
 	msx_SetFadeDuration(2000);

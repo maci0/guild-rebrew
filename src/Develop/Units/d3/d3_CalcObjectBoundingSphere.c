@@ -24,7 +24,7 @@ extern float flt_0_0;
 void d3_UpdateObjectCameraTransform(char* obj, char* cam, int flag);
 
 /* ADDRESS: GOLDDE 0x00411eb0 */
-char d3_CalcObjectBoundingSphere(char* obj, char* cam, float* center, float* radius)
+char d3_ComputeObjectBoundingSphere(char* obj, char* cam, float* center, float* radius)
 {
 	char r;
 	char* m;

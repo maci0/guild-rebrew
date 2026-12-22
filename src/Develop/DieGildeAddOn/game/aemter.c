@@ -240,14 +240,14 @@ int d3_TransformPoint(char*, char*, int*);
 void lc_GetBauplatzPrefix(int, char*);
 int d3_CollectUnusedSceneObjects(char*, int*);
 char* strupr(char*);
-void ReportClientMessage(const char*);
+void ReportMessage(const char*);
 int ai_SelectOfficeCandidate(int, unsigned short*, int*, int*);
 void amt_ResolveOfficeApplications(int, int, OFFICE_SLOT*);
 int gm_GetRangeStatId(int, int);
 int cm_RequestAllocSpieler(char, int, int, short, int, char, char, char);
 #endif
 
-#if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
+#if !defined(REBREW_SERVER)
 extern char str_sgebaeude_s_ogr[];
 extern char str_amt_calc_zuenfte_could_not_find_a_free_place[];
 
@@ -4113,7 +4113,7 @@ void amt_calc_zuenfte(unsigned int kind)
 					cm_SendCopyEntityData(req);
 				}
 				else {
-					ReportClientMessage(GUILD_NO_PLOT);
+					ReportMessage(GUILD_NO_PLOT);
 				}
 				return;
 			}
@@ -4163,9 +4163,11 @@ void amt_calc_zuenfte(unsigned int kind)
 }
 #endif
 
-#if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
+#if !defined(REBREW_SERVER)
 /* ADDRESS: GOLDTL 0x004eafe0 */
 /* ADDRESS: GOLDDETL 0x004d7430 */
+/* ADDRESS: GOLD 0x004e9260 */
+/* ADDRESS: GOLDDE 0x004e9260 */
 void amt_UpdateAllOffices(void)
 {
 	Rec_4eafe0 out[7];
@@ -4180,7 +4182,7 @@ void amt_UpdateAllOffices(void)
 	int x;
 	int tt;
 
-	n = amt_CollectOfficeGroup7(1, 7, out);
+	n = amt_CollectOfficeGroup7(1, 7, (Rec18_68da68*) out);
 	if (n > 0) {
 		for (i = 0; i < n; i++) {
 			x = out[i].x4;
@@ -4256,8 +4258,6 @@ void amt_UpdateAllOffices(void)
 
 #if !defined(REBREW_SERVER)
 #if defined(REBREW_GOLD)
-struct HE_ACTION;
-struct HE_ACTION* he_StartHandlungSearch(int, ...);
 #define TAX_LAW_ROLE17_CASE 5
 #define TAX_LAW_NO_OFFICE_CASE 4
 #else

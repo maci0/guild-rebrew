@@ -2,9 +2,9 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* clang-format on */
 extern volatile int gm_GameTicks;
-void d2_SetCurrentFont(int);
+void d2_SelectFont(int);
 unsigned char d3_GetObjectScreenRect(char*, int*);
-void d2_RenderWrappedText(int, int, int, int, int, char*, int);
+void d2_DrawWordWrappedText(int, int, int, int, int, char*, int);
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/ch_motion.h"
 extern int d2_LastTextHeight;
@@ -35,7 +35,7 @@ void d2_RenderFloatingMessages(void)
 			slots[i].actor = 0;
 		}
 	}
-	d2_SetCurrentFont(0x54);
+	d2_SelectFont(0x54);
 	for (i = 0; i < 0x40; i++) {
 		if (!slots[i].actor) {
 			continue;
@@ -58,11 +58,11 @@ void d2_RenderFloatingMessages(void)
 		y = rect[1] - 0x40;
 		x = (rect[2] - rect[0]) / 2 + rect[0] - 0x50;
 		if (slots[i].text[0]) {
-			d2_RenderWrappedText(x, y, 0xa0, 0x60, d2_ScreenSurface, slots[i].text, 0x28);
+			d2_DrawWordWrappedText(x, y, 0xa0, 0x60, d2_ScreenSurface, slots[i].text, 0x28);
 		}
 		else {
-			d2_RenderWrappedText(x, y, 0xa0, 0x60, d2_ScreenSurface, txt_TextEntries[slots[i].textId], 0x28);
+			d2_DrawWordWrappedText(x, y, 0xa0, 0x60, d2_ScreenSurface, txt_TextEntries[slots[i].textId], 0x28);
 		}
-		d2_AddSlotDirtyRect(x, y, d2_LastTextWidth, d2_LastTextHeight);
+		d2_AddDirtyRect(x, y, d2_LastTextWidth, d2_LastTextHeight);
 	}
 }

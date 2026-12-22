@@ -16,20 +16,22 @@ extern Slot_778da0 d2_StockUiSlots[16];
 extern void d2_SetForm(int, int);
 extern int d2_AddElementToWindow(int, int, int, int);
 extern void d2_SetElementImage(int, int);
+#if !defined(REBREW_GOLD)
 extern void d2_PositionControl(int, int, int);
+#endif
 extern void d2_UpdateProduktionSlotTile(int, int, int*, int, int, int);
 extern int d2_GetControlValue(int);
 extern void d2_SetDisplayCounter(int, int);
 
 #if defined(REBREW_GOLD)
-extern void d2_MoveElement(short, short, int);
+extern void d2_PositionControl(short, short, int);
 #define D2_FORM_PAGE_STRIDE 0xab
 #define D2_WIN_STRIDE 0x3c4
 #define D2_WIN_WIDTH(r) (((short*) (r))[4])
 #define D2_CTL_STRIDE 0x2ec
 #define D2_CTL_HIDE_OFF 0x38
 #define D2_MOVE_SLOT(r, p)                                                                                             \
-	d2_MoveElement((short) ((p)[-4] + ((short*) (r))[2]), (short) (((short*) (r))[3] + (p)[-3]), *(p))
+	d2_PositionControl((short) ((p)[-4] + ((short*) (r))[2]), (short) (((short*) (r))[3] + (p)[-3]), *(p))
 #else
 #define D2_FORM_PAGE_STRIDE 0xaf
 #define D2_WIN_STRIDE 0x3cc
@@ -165,20 +167,22 @@ extern Slot_778da0 d2_StockUiSlots[16];
 extern void d2_SetForm(int, int);
 extern int d2_AddElementToWindow(int, int, int, int);
 extern void d2_SetElementImage(int, int);
+#if !defined(REBREW_GOLD)
 extern void d2_PositionControl(int, int, int);
+#endif
 extern void d2_UpdateProduktionSlotTile(int, int, int*, int, int, int);
 extern int d2_GetControlValue(int);
 extern void d2_SetDisplayCounter(int, int);
 
 #if defined(REBREW_GOLD)
-extern void d2_MoveElement(short, short, int);
+extern void d2_PositionControl(short, short, int);
 #define D2_FORM_PAGE_STRIDE 0xab
 #define D2_WIN_STRIDE 0x3c4
 #define D2_WIN_WIDTH(r) (((short*) (r))[4])
 #define D2_CTL_STRIDE 0x2ec
 #define D2_CTL_HIDE_OFF 0x38
 #define D2_MOVE_SLOT(r, p)                                                                                             \
-	d2_MoveElement((short) ((p)[-4] + ((short*) (r))[2]), (short) (((short*) (r))[3] + (p)[-3]), *(p))
+	d2_PositionControl((short) ((p)[-4] + ((short*) (r))[2]), (short) (((short*) (r))[3] + (p)[-3]), *(p))
 #else
 #define D2_FORM_PAGE_STRIDE 0xaf
 #define D2_WIN_STRIDE 0x3cc

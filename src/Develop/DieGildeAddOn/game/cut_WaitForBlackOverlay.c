@@ -8,7 +8,7 @@ extern int cut_SkipMode;
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* clang-format on */
 extern char str_BLACK[6];
-int d2_CreateOverlaySprite(int, int, int, int, int, int, int);
+int d2_StartScreenFade(int, int, int, int, int, int, int);
 void main_RunFrameLoop(int, int);
 
 /* ADDRESS: GOLD 0x004e3060 */
@@ -20,7 +20,7 @@ void cut_FadeToBlack(void)
 	if (cut_SkipMode != 0) {
 		return;
 	}
-	r = d2_CreateOverlaySprite(0, 0, d2_ViewportWidth, d2_ScreenHeight, (int) str_BLACK, 0x5a, 1);
+	r = d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, (int) str_BLACK, 0x5a, 1);
 	cut_BlackFadeOverlay = (unsigned char*) r;
 	if ((*(unsigned char*) r & 4) == 0) {
 		do {

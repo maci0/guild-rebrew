@@ -10,7 +10,7 @@ char d3_TraverseSceneObjects(char*, char*, unsigned int, void (*)(char*));
 void d3_ResetFloorTileCache(void);
 void d3_InvalidateSceneRenderCache(unsigned char);
 void d3_CleanupObjectAuxSlots(char*);
-void d3_ResetSkyDomeVertices(char*, char);
+void d3_ResetSkyDomeNormals(char*, char);
 void UpdateSceneLighting(unsigned char);
 
 /* Inferred name; switches between hardware and software scene rendering. */
@@ -30,7 +30,7 @@ void d3_SetHardwareRendering(int enabled)
 		}
 		d3_ResetFloorTileCache();
 		if (d3_ActiveSky != 0) {
-			d3_ResetSkyDomeVertices((char*) d3_ActiveSky, 1);
+			d3_ResetSkyDomeNormals((char*) d3_ActiveSky, 1);
 		}
 	}
 	else {

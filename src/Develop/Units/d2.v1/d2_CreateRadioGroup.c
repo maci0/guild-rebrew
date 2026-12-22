@@ -37,7 +37,7 @@ int d2_CreateRadioGroup(int n, ...)
 		return -1;
 	}
 	if (n > 0x20) {
-		ReportClientMessage(s_67d4b0);
+		ReportMessage(s_67d4b0);
 		return -1;
 	}
 	g_102cbc4[i].count = n;
@@ -94,7 +94,7 @@ int d2_CreateRadioGroup(int n, ...)
 		return -1;
 	}
 	if (n > 0x20) {
-		ReportClientMessage(s_67d4b0);
+		ReportMessage(s_67d4b0);
 		return -1;
 	}
 	g_102cbc4[i].count = n;

@@ -211,15 +211,15 @@ void d2_EnterGebaeudeInterior(unsigned char* building)
 		d3_CameraVerticalStep = 0;
 	}
 	switch (*buildingPtr) {
-	case 0x1f:
-		d2_RunSteinbruchInteriorHud(*(int*) &d2_InteriorBuilding);
+	case 0x20:
+		d2_RunSchmiedeInteriorHud(*(int*) &d2_InteriorBuilding);
 		break;
 	case 0x1e:
 		d2_RunHolzfaellerInteriorHud(*(int*) &d2_InteriorBuilding);
 		d3_HideSubtreeEntries(*(int*) (buildingPtr + 0x71));
 		break;
-	case 0x20:
-		d2_RunSchmiedeInteriorHud(*(int*) &d2_InteriorBuilding);
+	case 0x1f:
+		d2_RunSteinbruchInteriorHud(*(int*) &d2_InteriorBuilding);
 		break;
 	case 0x27:
 		d2_RunRaeuberInteriorHud(*(int*) &d2_InteriorBuilding);

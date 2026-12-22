@@ -33,7 +33,9 @@ unsigned short gm_RandomMod(int);
 void d2_SetBackdropResource(int);
 void d3_SetViewport(float, float, float, float, int, int, int, int, int);
 int d2_LoadForm(int, int, char*);
+#if !defined(REBREW_GOLD)
 void d2_PositionControl(int, int, int);
+#endif
 void d2_PositionWindow(int, int);
 void d2_SetForm(int, int);
 int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int win);
@@ -48,12 +50,10 @@ void d2_RenderAndPresentFrame(void);
 void d2_LoadingScreenTimerCallback(void);
 
 #if defined(REBREW_GOLD)
-void d2_MoveElement(short, short, int);
+void d2_PositionControl(short, short, int);
 void d2_CenterWindowAxes(int, unsigned char);
-void d2_ResetDisplaySurface(void);
-#define d2_ClearScreen d2_ResetDisplaySurface
-void d2_DrawSpritesWithSurfaceRestore(int);
-#define d2_SetBackdropResource d2_DrawSpritesWithSurfaceRestore
+void d2_ClearScreen(void);
+void d2_SetBackdropResource(int);
 int d2_AddWindowValueGauge(
 	int x,
 	int y,
@@ -123,7 +123,7 @@ void d2_ShowLoadingScreen(void)
 		d2_LoadingScreenFormId = d2_LoadForm(0, 0, str_Misc_Loading_game);
 	}
 #if defined(REBREW_GOLD)
-	d2_MoveElement(
+	d2_PositionControl(
 		0,
 		(d2_ScreenHeight - *(short*) (g_f8f12a + LOADING_WINDOW_INDEX * 0x3c4) - 0x30),
 		*(int*) (g_f8f38c + LOADING_WINDOW_INDEX * 0x3c4)

@@ -10,7 +10,7 @@ extern const float g_const_0_0;
 extern int gm_NextObjectId;
 extern int cut_ServerNextCutsceneId;
 
-unsigned short* gm_ff_Objekt(int, int, int, ...);
+unsigned short* gm_QueryEntities(int, int, int, ...);
 #include "rebrew_globals.h"
 #include "rebrew_types.h"
 
@@ -64,7 +64,7 @@ typedef struct coords_16 {
 
 char* sim_CreateCitizen(char, unsigned int, int, unsigned char, unsigned char, unsigned short*);
 void sim_StartEntityQueryByType(uchar*);
-int* ahm_QueryEntityBuildingType(int);
+int* gm_GetEquippedCombatGear(int);
 int sim_PriorityUpdate(char*, char*);
 int ahm_ResetEntityState(char*);
 
@@ -112,7 +112,7 @@ int gm_ChangePlayerIdentityImpl(int, int);
 #pragma clang diagnostic pop
 #endif
 
-int compute_size(char*, int);
+int gm_GetStorageSlotCapacity(char*, int);
 int gm_RemoveObjectWrapper(int, uint);
 char* gm_AllocRaum(char*, int);
 
@@ -1977,11 +1977,12 @@ error:
 	return 1;
 }
 
+#if defined(REBREW_SERVER)
 /* Resolves a field value by type from a command packet.
  * Performs entity ID resolution through the global entity
  * tables. Returns the resolved value or 0 on failure. */
 /* ADDRESS: SERVERDE 0x1000bd50 */
-int gm_GetFieldByType(char* packet, int value_or_selector)
+int cm_ResolveSpecialEntityId(char* packet, int value_or_selector)
 {
 	unsigned int byte_value;
 	unsigned int i;
@@ -2018,6 +2019,7 @@ int gm_GetFieldByType(char* packet, int value_or_selector)
 	}
 	return value_or_selector;
 }
+#endif
 
 int cm_ChkMoveCredits();
 int cm_ChkSellObjekt();
@@ -2317,7 +2319,7 @@ int amt_ApplyOfficeAssignment(char*);
 #pragma clang diagnostic ignored "-Wvoid-pointer-to-int-cast"
 #endif
 
-unsigned short* gm_ff_Objekt(int, int, int, ...);
+unsigned short* gm_QueryEntities(int, int, int, ...);
 
 int cm_ChkCutsceneReady(char*);
 
@@ -2406,7 +2408,7 @@ int cm_ChkMoveCredits(int cmd, char* result)
 	(void) result;
 
 	if (*(int*) (cmd + 0x14) != -1) {
-		field = gm_GetFieldByType((char*) cmd, *(int*) (cmd + 0x14));
+		field = cm_ResolveSpecialEntityId((char*) cmd, *(int*) (cmd + 0x14));
 		*(int*) (cmd + 0x14) = field;
 		if (gm_ResolveEntityById((void**) &resolved, &entity_or_node, &ent_c, field) == 0) {
 			LogMessageInternal(
@@ -2440,7 +2442,7 @@ int cm_ChkMoveCredits(int cmd, char* result)
 }
 #endif
 #if !defined(REBREW_SERVER)
-int cm_ResolveSpecialEntityId(int, int);
+int cm_ResolveSpecialEntityId(char*, int);
 /* ADDRESS: GOLDTL 0x004c6ee0 */
 /* ADDRESS: GOLD 0x004c6350 */
 /* ADDRESS: GOLDDETL 0x004b46d0 */
@@ -2453,7 +2455,7 @@ int cm_ChkMoveCredits(char* x)
 	int* p;
 
 	if (*(int*) (x + 0x14) != -1) {
-		*(int*) (x + 0x14) = cm_ResolveSpecialEntityId((int) x, *(int*) (x + 0x14));
+		*(int*) (x + 0x14) = cm_ResolveSpecialEntityId((char*) x, *(int*) (x + 0x14));
 		if (gm_ResolveEntityById((void**) (&e1), (void**) (&e2), (void**) (&e3), *(int*) (x + 0x14)) == 0) {
 			return 1;
 		}
@@ -2485,7 +2487,7 @@ int cm_ChkSellObjekt(char* cmd)
 	unsigned short slot_index;
 
 	if (*(int*) (cmd + 0x14) != -1) {
-		*(int*) (cmd + 0x14) = gm_GetFieldByType(cmd, *(int*) (cmd + 0x14));
+		*(int*) (cmd + 0x14) = cm_ResolveSpecialEntityId(cmd, *(int*) (cmd + 0x14));
 		if (!gm_ResolveEntityById((void**) &t_b, (void**) &t_d, (void**) &t_a, *(int*) (cmd + 0x14))) {
 			LogMessageInternal(
 				"D:\\Develop\\DieGildeAddOn\\command\\command.c",
@@ -2496,7 +2498,7 @@ int cm_ChkSellObjekt(char* cmd)
 			return 1;
 		}
 		list_head = t_b ? t_b + 0x5d : (t_d ? t_d + 0x14 : t_a + 0x178);
-		query_result = (char*) gm_ff_Objekt(*(int*) list_head, 1, 0, *(unsigned short*) (cmd + 0x18));
+		query_result = (char*) gm_QueryEntities(*(int*) list_head, 1, 0, *(unsigned short*) (cmd + 0x18));
 		if (query_result == 0) {
 			LogMessageInternal(
 				"D:\\Develop\\DieGildeAddOn\\command\\command.c",
@@ -2517,7 +2519,7 @@ int cm_ChkSellObjekt(char* cmd)
 		}
 	}
 	if (*(int*) (cmd + 0x10) != -1) {
-		*(int*) (cmd + 0x10) = gm_GetFieldByType(cmd, *(int*) (cmd + 0x10));
+		*(int*) (cmd + 0x10) = cm_ResolveSpecialEntityId(cmd, *(int*) (cmd + 0x10));
 		if (!gm_ResolveEntityById((void**) &t_c, (void**) &t_d, (void**) &t_a, *(int*) (cmd + 0x10))) {
 			LogMessageInternal(
 				"D:\\Develop\\DieGildeAddOn\\command\\command.c",
@@ -2603,7 +2605,7 @@ int cm_ChkChangeAttribute(int cmd, char* result)
 	char* partner_entity_record;
 	int partner_entity_id;
 
-	*(int*) (cmd + 0x10) = gm_GetFieldByType((char*) cmd, *(int*) (cmd + 0x10));
+	*(int*) (cmd + 0x10) = cm_ResolveSpecialEntityId((char*) cmd, *(int*) (cmd + 0x10));
 	if (!gm_ResolveEntityById(
 			(void**) &dynamic_record,
 			(void**) &existing_record,
@@ -2701,7 +2703,7 @@ int cm_ChkChangeBits(int cmd, char* result)
 	int field;
 
 	(void) result;
-	field = gm_GetFieldByType((char*) cmd, *(int*) (cmd + 0x10));
+	field = cm_ResolveSpecialEntityId((char*) cmd, *(int*) (cmd + 0x10));
 	*(int*) (cmd + 0x10) = field;
 	if (gm_ResolveEntityById(&ent_a, &entity_or_node, &ent_c, field) == 0) {
 		LogMessageInternal(
@@ -2739,7 +2741,7 @@ int cm_ChkChangeBits(char* cmd)
 	char* e3;
 	char* target;
 
-	*(int*) (cmd + 0x10) = cm_ResolveSpecialEntityId((int) cmd, *(int*) (cmd + 0x10));
+	*(int*) (cmd + 0x10) = cm_ResolveSpecialEntityId((char*) cmd, *(int*) (cmd + 0x10));
 	if (gm_ResolveEntityById((void**) (&e1), (void**) (&e2), (void**) (&e3), *(int*) (cmd + 0x10)) == 0) {
 		return 1;
 	}
@@ -2829,7 +2831,7 @@ int cm_ChkElectionOrTrade(int cmd)
 	if (*(int*) (cmd + 0x10) == 0x636c6572) {
 		entity = gm_StartFilteredEntitySearch(1, 1, *(int*) (cmd + 0x18));
 		if (entity != (ushort*) 0x0) {
-			entity = gm_ff_Objekt(*(int*) ((int) entity + 0x5d), 2, 6, 0, 300);
+			entity = gm_QueryEntities(*(int*) ((int) entity + 0x5d), 2, 6, 0, 300);
 			if (entity != (ushort*) 0x0) {
 				return (int) (gm_CurrentYear - *(int*) (entity + 0x14) <= 1);
 			}
@@ -2838,7 +2840,7 @@ int cm_ChkElectionOrTrade(int cmd)
 	else if (*(int*) (cmd + 0x10) == 0x62757920) {
 		entity = gm_StartFilteredEntitySearch(1, 1, *(int*) (cmd + 0x18));
 		if (entity != (ushort*) 0x0) {
-			entity = gm_ff_Objekt(*(int*) ((int) entity + 0x5d), 2, 6, 0, 300);
+			entity = gm_QueryEntities(*(int*) ((int) entity + 0x5d), 2, 6, 0, 300);
 			if (entity != (ushort*) 0x0) {
 				cmd = *(int*) (cmd + 0x1c);
 				idx = 0;
@@ -2877,7 +2879,7 @@ int cm_ChkJoinLeaveElection(int* cmd)
 		if (query_result == 0) {
 			return 1;
 		}
-		query_result = (char*) gm_ff_Objekt(*(int*) (query_result + 0x5d), 2, 6, 0, 0x12d);
+		query_result = (char*) gm_QueryEntities(*(int*) (query_result + 0x5d), 2, 6, 0, 0x12d);
 		if (query_result == 0) {
 			return 1;
 		}
@@ -2901,7 +2903,7 @@ int cm_ChkJoinLeaveElection(int* cmd)
 		if (query_result == 0) {
 			return 1;
 		}
-		query_result = (char*) gm_ff_Objekt(*(int*) (query_result + 0x5d), 2, 6, 0, 0x12d);
+		query_result = (char*) gm_QueryEntities(*(int*) (query_result + 0x5d), 2, 6, 0, 0x12d);
 		if (query_result == 0) {
 			return 1;
 		}
@@ -2941,7 +2943,7 @@ int cm_ChkJoinLeaveElection(int* cmd)
 	}
 	return 1;
 cler_query:
-	return gm_ff_Objekt(*(int*) (query_result + 0x5d), 2, 6, 0, 0x12d) == 0;
+	return gm_QueryEntities(*(int*) (query_result + 0x5d), 2, 6, 0, 0x12d) == 0;
 }
 #endif
 #if !defined(REBREW_SERVER)
@@ -2964,7 +2966,7 @@ int cm_ChkJoinLeaveElection(int* cmd)
 		if (query_result == 0) {
 			return 1;
 		}
-		query_result = (char*) gm_ff_Objekt(*(int*) (query_result + 0x5d), 2, 6, 0, 0x12d);
+		query_result = (char*) gm_QueryEntities(*(int*) (query_result + 0x5d), 2, 6, 0, 0x12d);
 		if (query_result == 0) {
 			return 1;
 		}
@@ -2988,7 +2990,7 @@ int cm_ChkJoinLeaveElection(int* cmd)
 		if (query_result == 0) {
 			return 1;
 		}
-		query_result = (char*) gm_ff_Objekt(*(int*) (query_result + 0x5d), 2, 6, 0, 0x12d);
+		query_result = (char*) gm_QueryEntities(*(int*) (query_result + 0x5d), 2, 6, 0, 0x12d);
 		if (query_result == 0) {
 			return 1;
 		}
@@ -3028,7 +3030,7 @@ int cm_ChkJoinLeaveElection(int* cmd)
 	}
 	return 1;
 cler_query:
-	return gm_ff_Objekt(*(int*) (query_result + 0x5d), 2, 6, 0, 0x12d) == 0;
+	return gm_QueryEntities(*(int*) (query_result + 0x5d), 2, 6, 0, 0x12d) == 0;
 }
 #endif
 
@@ -3175,7 +3177,7 @@ int cm_ExAllocRaum(int cmd, char* result)
 		i = 0xffff;
 	}
 	else {
-		resolved_entity_id = gm_GetFieldByType((char*) cmd, *(int*) (cmd + 0x16));
+		resolved_entity_id = cm_ResolveSpecialEntityId((char*) cmd, *(int*) (cmd + 0x16));
 		*(int*) (cmd + 0x16) = resolved_entity_id;
 		i = 0;
 		while ((ushort) i < 0x300) {
@@ -3234,7 +3236,7 @@ int cm_ExAllocSpieler(int cmd, char* result)
 		seed = 0;
 	}
 	else {
-		resolved_entity_id = gm_GetFieldByType((char*) cmd, seed);
+		resolved_entity_id = cm_ResolveSpecialEntityId((char*) cmd, seed);
 		*(int*) (cmd + 0x1f) = resolved_entity_id;
 		seed = (int) gm_StartFilteredEntitySearch(1, 1, resolved_entity_id);
 		if (seed == 0) {
@@ -3424,7 +3426,7 @@ int cm_ExFree(int cmd, char* result)
 	int field;
 	int rc;
 
-	field = gm_GetFieldByType((char*) cmd, (unsigned short) *(unsigned short*) (cmd + 0x10));
+	field = cm_ResolveSpecialEntityId((char*) cmd, (unsigned short) *(unsigned short*) (cmd + 0x10));
 	*(unsigned short*) (cmd + 0x10) = (unsigned short) field;
 	field &= 0xffff;
 	rc = gm_ResolveEntityById(&dyn, &exist, &static_rec, field);
@@ -3438,7 +3440,7 @@ int cm_ExFree(int cmd, char* result)
 		return 1;
 	}
 	if (dyn != 0) {
-		rc = gm_CleanupBuildingEntity((unsigned char*) dyn);
+		rc = gm_FreeGebaeude((unsigned char*) dyn);
 		if (rc != 0) {
 			return 1;
 		}
@@ -3476,10 +3478,10 @@ int cm_ExMoveCredits(int cmd, char* result)
 	*(int*) (cmd + 0x18) = gm_NextObjectId;
 
 	if (*(int*) (cmd + 0x14) != -1) {
-		entity_ptr = (void*) gm_GetFieldByType((char*) cmd, *(int*) (cmd + 0x14));
+		entity_ptr = (void*) cm_ResolveSpecialEntityId((char*) cmd, *(int*) (cmd + 0x14));
 		*(void**) (cmd + 0x14) = entity_ptr;
 		field_result = gm_SubObjekt(
-			entity_ptr,
+			(int) entity_ptr,
 			(unsigned int) *(unsigned short*) ((char*) g_entity_slot_table +
 											   (unsigned int) *(unsigned char*) (cmd + 0x1c) * 0x2f4),
 			*(int*) (cmd + 0x1d)
@@ -3490,7 +3492,7 @@ int cm_ExMoveCredits(int cmd, char* result)
 	}
 
 	if (*(int*) (cmd + 0x10) != -1) {
-		field_result = gm_GetFieldByType((char*) cmd, *(int*) (cmd + 0x10));
+		field_result = cm_ResolveSpecialEntityId((char*) cmd, *(int*) (cmd + 0x10));
 		*(int*) (cmd + 0x10) = field_result;
 		entity_ptr = gm_AddObjekt(
 			field_result,
@@ -3516,7 +3518,7 @@ int cm_ExTransferCurrencyNoKill(int cmd, char* result)
 
 	*(int*) (cmd + 0x18) = gm_NextObjectId;
 	if (*(int*) (cmd + 0x14) != -1) {
-		field_result = gm_GetFieldByType((char*) cmd, *(int*) (cmd + 0x14));
+		field_result = cm_ResolveSpecialEntityId((char*) cmd, *(int*) (cmd + 0x14));
 		*(int*) (cmd + 0x14) = field_result;
 		gm_SubObjectNoKill(
 			field_result,
@@ -3525,7 +3527,7 @@ int cm_ExTransferCurrencyNoKill(int cmd, char* result)
 		);
 	}
 	if (*(int*) (cmd + 0x10) != -1) {
-		field_result = gm_GetFieldByType((char*) cmd, *(int*) (cmd + 0x10));
+		field_result = cm_ResolveSpecialEntityId((char*) cmd, *(int*) (cmd + 0x10));
 		*(int*) (cmd + 0x10) = field_result;
 		gm_AddObjekt(
 			field_result,
@@ -3551,7 +3553,7 @@ int cm_ExTransferCurrencyNoKill(int cmd, char* result)
  *    resolved_dynamic out-param, so the dest block re-checks the DEST's
  *    dynamic entity (semantic: the other order fails symbolic proving).
  *  - The source-weight check is ONE expression with both calls in it.
- *    msvc6 evaluates the compute_size product first and keeps it in a
+ *    msvc6 evaluates the gm_GetStorageSlotCapacity product first and keeps it in a
  *    compiler temporary across the gm_GetMsgField call: that temporary is
  *    the 4-byte frame slot between the locals and log_buffer
  *    (`mov [esp+0x44],edx` / `mov ecx,[esp+0x44]`), and it is what makes
@@ -3596,7 +3598,7 @@ int cm_ExTransferCurrencyNoKill(int cmd, char* result)
  * Semantically PROVEN equivalent (Z3, EAX) as of 2026-08-29; not
  * re-proven after the 2026-09-25 reshaping, whose edits keep every call,
  * load and store (the weight check relies on msvc6 evaluating the
- * compute_size operand first, as the reference does). */
+ * gm_GetStorageSlotCapacity operand first, as the reference does). */
 
 /* ADDRESS: GOLDTL 0x004c7c50 */
 /* ADDRESS: GOLDDETL 0x004b5430 */
@@ -3637,7 +3639,7 @@ uint cm_ExSellObjekt(char* cmd, uchar* result)
 	dest_existing_entity = (char*) 0;
 	source_static_entity = (short*) 0;
 	if (*(int*) (cmd + 0x14) != -1) {
-		resolve_result = gm_GetFieldByType(cmd, *(int*) (cmd + 0x14));
+		resolve_result = cm_ResolveSpecialEntityId(cmd, *(int*) (cmd + 0x14));
 		*(int*) (cmd + 0x14) = resolve_result;
 		resolve_result = gm_ResolveEntityById(
 			&source_existing_entity,
@@ -3686,7 +3688,7 @@ uint cm_ExSellObjekt(char* cmd, uchar* result)
 			source_owner_entity = source_static_entity;
 			source_container_ptr = (char**) (source_static_entity + 0xbc);
 		}
-		source_object = (ushort*) gm_ff_Objekt((int) *source_container_ptr, 1, 0, (uint) * (ushort*) (cmd + 0x18));
+		source_object = (ushort*) gm_QueryEntities((int) *source_container_ptr, 1, 0, (uint) * (ushort*) (cmd + 0x18));
 		if (source_object == (ushort*) 0) {
 			sprintf(
 				log_buffer,
@@ -3729,7 +3731,7 @@ uint cm_ExSellObjekt(char* cmd, uchar* result)
 		}
 	}
 	if (*(int*) (cmd + 0x10) != -1) {
-		resolve_result = gm_GetFieldByType(cmd, *(int*) (cmd + 0x10));
+		resolve_result = cm_ResolveSpecialEntityId(cmd, *(int*) (cmd + 0x10));
 		*(int*) (cmd + 0x10) = resolve_result;
 		resolve_result = gm_ResolveEntityById(
 			(void**) &dest_existing_entity,
@@ -3784,7 +3786,7 @@ uint cm_ExSellObjekt(char* cmd, uchar* result)
 			dest_game_object = (ushort*) 0;
 		}
 		else {
-			dest_game_object = (ushort*) gm_ff_Objekt(*linked_list_ptr, 1, 0, (uint) * (ushort*) (cmd + 0x18));
+			dest_game_object = (ushort*) gm_QueryEntities(*linked_list_ptr, 1, 0, (uint) * (ushort*) (cmd + 0x18));
 		}
 		if (*(int*) (cmd + 0x23) != 0 && dest_owner_entity != (short*) 0) {
 			resolve_result =
@@ -3805,7 +3807,10 @@ uint cm_ExSellObjekt(char* cmd, uchar* result)
 			parent_check = gm_ResolveParentEntity((short*) source_object);
 			if (parent_check != dest_owner_entity && *(int*) (source_object + 0xe) != 0) {
 				if ((uint) gm_GetMsgField((int) source_dynamic_entity, (int) source_object) -
-						((uint) (compute_size((char*) source_dynamic_entity, (int) *(ushort*) source_object) *
+						((uint) (gm_GetStorageSlotCapacity(
+									 (char*) source_dynamic_entity,
+									 (int) *(ushort*) source_object
+								 ) *
 								 *(int*) (source_object + 0xe)) >>
 						 2) <
 					(uint) * (int*) (cmd + 0x1f)) {
@@ -3956,7 +3961,7 @@ uint cm_ExSellObjekt(char* cmd, uchar* result)
 			*(int*) (dest_game_object + 1);
 		if (*(int*) (cmd + 0x23) != 0 && dest_owner_entity != (short*) 0) {
 			gm_SubObjekt(
-				*(void**) (dest_owner_entity + 2),
+				*(int*) (dest_owner_entity + 2),
 				(uint) (unsigned short) g_entity_slot_table[(unsigned char) cmd[0x1e] * 189],
 				*(int*) (cmd + 0x23) * *(int*) (cmd + 0x1f)
 			);
@@ -4028,7 +4033,7 @@ write_sale_result:
 		gm_NextEntityId = *(int*) (cmd + 0x1a);
 	}
 	if (*(int*) (cmd + 0x14) != -1) {
-		resolve_result = gm_GetFieldByType(cmd, *(int*) (cmd + 0x14));
+		resolve_result = cm_ResolveSpecialEntityId(cmd, *(int*) (cmd + 0x14));
 		*(int*) (cmd + 0x14) = resolve_result;
 		if (gm_ResolveEntityById(
 				(void**) &source_existing_entity,
@@ -4064,7 +4069,7 @@ write_sale_result:
 			source_owner_entity = source_static_entity;
 			source_container_ptr = (char**) (source_static_entity + 0xbc);
 		}
-		source_object = (ushort*) gm_ff_Objekt((int) *source_container_ptr, 1, 0, (uint) * (ushort*) (cmd + 0x18));
+		source_object = (ushort*) gm_QueryEntities((int) *source_container_ptr, 1, 0, (uint) * (ushort*) (cmd + 0x18));
 		if (source_object == (ushort*) 0) {
 			((int (*)(char*, char*, unsigned short, int, int)) sprintf)(
 				log_buffer,
@@ -4102,7 +4107,7 @@ write_sale_result:
 		}
 	}
 	if (*(int*) (cmd + 0x10) != -1) {
-		resolve_result = gm_GetFieldByType(cmd, *(int*) (cmd + 0x10));
+		resolve_result = cm_ResolveSpecialEntityId(cmd, *(int*) (cmd + 0x10));
 		*(int*) (cmd + 0x10) = resolve_result;
 		if (gm_ResolveEntityById(
 				(void**) &dest_existing_entity,
@@ -4146,7 +4151,8 @@ write_sale_result:
 			dest_game_object = (ushort*) 0;
 		}
 		else {
-			dest_game_object = (ushort*) gm_ff_Objekt(*(int*) dest_container, 1, 0, (uint) * (ushort*) (cmd + 0x18));
+			dest_game_object =
+				(ushort*) gm_QueryEntities(*(int*) dest_container, 1, 0, (uint) * (ushort*) (cmd + 0x18));
 		}
 		if (*(int*) (cmd + 0x23) != 0 && dest_owner_entity != (short*) 0) {
 			if (((int (*)(int, unsigned char)) gm_QueryEntitySum)(*(int*) (dest_owner_entity + 0xbc), cmd[0x1e]) <
@@ -4160,7 +4166,10 @@ write_sale_result:
 			if (gm_ResolveParentEntity((short*) source_object) != dest_owner_entity &&
 				*(int*) (source_object + 0xe) != 0) {
 				if ((uint) gm_GetMsgField((int) source_dynamic_entity, (int) source_object) -
-						((uint) (compute_size((char*) source_dynamic_entity, (int) *(ushort*) source_object) *
+						((uint) (gm_GetStorageSlotCapacity(
+									 (char*) source_dynamic_entity,
+									 (int) *(ushort*) source_object
+								 ) *
 								 *(int*) (source_object + 0xe)) >>
 						 2) <
 					(uint) * (int*) (cmd + 0x1f)) {
@@ -4279,7 +4288,7 @@ write_sale_result:
 		*(int*) cm_LastObjectId = *(int*) (dest_game_object + 1);
 		if (*(int*) (cmd + 0x23) != 0 && dest_owner_entity != (short*) 0) {
 			gm_SubObjekt(
-				*(void**) (dest_owner_entity + 2),
+				*(int*) (dest_owner_entity + 2),
 				(uint) (unsigned short) g_entity_slot_table[(unsigned char) cmd[0x1e] * 189],
 				*(int*) (cmd + 0x1f) * *(int*) (cmd + 0x23)
 			);
@@ -4349,7 +4358,7 @@ notify_local_seller:
  *   void *pvStack_4;
  *
  *   iVar6 = param_1;
- *   iVar2 = gm_GetFieldByType((char *)param_1,*(int *)(param_1 + 0x14));
+ *   iVar2 = cm_ResolveSpecialEntityId((char *)param_1,*(int *)(param_1 + 0x14));
  *   *(int *)(iVar6 + 0x14) = iVar2;
  *   iVar2 = gm_ResolveEntityById(&pvStack_8,(void **)&param_1,&pvStack_4,iVar2);
  *   if (iVar2 == 0) {
@@ -4369,7 +4378,7 @@ notify_local_seller:
  *     else {
  *       piVar4 = (int *)((int)pvStack_8 + 0x5d);
  *     }
- *     iVar2 = gm_GetFieldByType((char *)iVar6,*(int *)(iVar6 + 0x10));
+ *     iVar2 = cm_ResolveSpecialEntityId((char *)iVar6,*(int *)(iVar6 + 0x10));
  *     *(int *)(iVar6 + 0x10) = iVar2;
  *     iVar2 = gm_ResolveEntityById(&pvStack_8,(void **)&param_1,&pvStack_4,iVar2);
  *     if (iVar2 == 0) {
@@ -4402,7 +4411,7 @@ int cm_ExProdObjekt(int msg, char* result)
 	uint recipe_idx;
 
 	*(int*) (msg + 0x1a) = gm_NextObjectId;
-	quantity = gm_GetFieldByType((char*) msg, *(int*) (msg + 0x10));
+	quantity = cm_ResolveSpecialEntityId((char*) msg, *(int*) (msg + 0x10));
 	*(int*) (msg + 0x10) = quantity;
 	quantity = gm_ResolveEntityById((void**) 0, (void**) &lager, (void**) 0, quantity);
 	if (quantity == 0) {
@@ -4440,7 +4449,7 @@ int cm_ExProdObjekt(int msg, char* result)
 	material_iter = (ushort*) (recipe_def + 0x26);
 	for (loop_count = 0; loop_count < 4; loop_count++) {
 		if (material_iter[4] != 0) {
-			obj_entry = (ushort*) gm_ff_Objekt(*(int*) (lager + 10), 1, 0, (uint) material_iter[4]);
+			obj_entry = (ushort*) gm_QueryEntities(*(int*) (lager + 10), 1, 0, (uint) material_iter[4]);
 			if (obj_entry != (ushort*) 0) {
 				recipe = (char*) gm_GetMsgField((int) lager, (int) obj_entry);
 				if (quantity >= (int) recipe / (int) (uint) *material_iter) {
@@ -4480,7 +4489,7 @@ int cm_ExProdObjekt(int msg, char* result)
 	material_iter = (ushort*) (recipe_def + 0x2e);
 	for (; production_cap < 4; production_cap++, material_iter++) {
 		if (*material_iter != 0) {
-			obj_entry = (ushort*) gm_ff_Objekt(*(int*) (lager + 10), 1, 0, (uint) *material_iter);
+			obj_entry = (ushort*) gm_QueryEntities(*(int*) (lager + 10), 1, 0, (uint) *material_iter);
 			if (obj_entry == (ushort*) 0) {
 				LogMessageInternal(
 					"D:\\Develop\\DieGildeAddOn\\command\\command.c",
@@ -4503,7 +4512,7 @@ int cm_ExProdObjekt(int msg, char* result)
 			}
 		}
 	}
-	material_iter = (ushort*) gm_ff_Objekt(*(int*) (lager + 10), 1, 0, (uint) * (ushort*) (msg + 0x14));
+	material_iter = (ushort*) gm_QueryEntities(*(int*) (lager + 10), 1, 0, (uint) * (ushort*) (msg + 0x14));
 	recipe = recipe_def;
 	if (material_iter != (ushort*) 0) {
 		*(uint*) (material_iter + 7) = *(int*) (material_iter + 7) + (uint) * (ushort*) (recipe_def + 0x36) * quantity;
@@ -4560,7 +4569,7 @@ int cm_ExMoveObjekt(int cmd, char* result)
 	int* dst_list;
 	int prev;
 
-	object_id = gm_GetFieldByType((char*) cmd, *(int*) (cmd + 0x14));
+	object_id = cm_ResolveSpecialEntityId((char*) cmd, *(int*) (cmd + 0x14));
 	*(int*) (cmd + 0x14) = object_id;
 	if (gm_ResolveEntityById(&ent_a, (void**) &entity_or_node, &ent_c, object_id) == 0) {
 		LogMessageInternal(
@@ -4582,7 +4591,7 @@ int cm_ExMoveObjekt(int cmd, char* result)
 		src_list = (int*) ((char*) ent_c + 0x178);
 	}
 
-	object_id = gm_GetFieldByType((char*) cmd, *(int*) (cmd + 0x10));
+	object_id = cm_ResolveSpecialEntityId((char*) cmd, *(int*) (cmd + 0x10));
 	*(int*) (cmd + 0x10) = object_id;
 	if (gm_ResolveEntityById(&ent_a, (void**) &entity_or_node, &ent_c, object_id) == 0) {
 		LogMessageInternal(
@@ -4604,7 +4613,7 @@ int cm_ExMoveObjekt(int cmd, char* result)
 		dst_list = (int*) ((char*) ent_c + 0x178);
 	}
 
-	object_id = gm_GetFieldByType((char*) cmd, *(int*) (cmd + 0x18));
+	object_id = cm_ResolveSpecialEntityId((char*) cmd, *(int*) (cmd + 0x18));
 	*(int*) (cmd + 0x18) = object_id;
 
 	prev = 0;
@@ -4665,7 +4674,7 @@ int cm_ExClearLagerslot(short* cmd, uchar* result)
 	short* resolved;
 	unsigned short* query_result;
 
-	field = gm_GetFieldByType((char*) cmd, *(int*) (cmd + 8));
+	field = cm_ResolveSpecialEntityId((char*) cmd, *(int*) (cmd + 8));
 	*(int*) (cmd + 8) = field;
 	field = gm_ResolveEntityById(0, (void**) &resolved, 0, field);
 	if (field == 0) {
@@ -4678,7 +4687,7 @@ int cm_ExClearLagerslot(short* cmd, uchar* result)
 		return 1;
 	}
 	if ((*resolved == 0x2a) || (*resolved == 0x116)) {
-		query_result = gm_ff_Objekt(*(int*) ((char*) resolved + 0x14), 1, 0, (uint) (ushort) cmd[0x14 / 2]);
+		query_result = gm_QueryEntities(*(int*) ((char*) resolved + 0x14), 1, 0, (uint) (ushort) cmd[0x14 / 2]);
 		if (query_result == 0) {
 			return 1;
 		}
@@ -4713,7 +4722,7 @@ int cm_ExAllocObjekt(int cmd, char* result)
 	unsigned int slot_idx;
 
 	*(int*) (cmd + 0x35) = gm_NextObjectId;
-	resolved_entity_id = gm_GetFieldByType((char*) cmd, *(int*) (cmd + 0x10));
+	resolved_entity_id = cm_ResolveSpecialEntityId((char*) cmd, *(int*) (cmd + 0x10));
 	*(int*) (cmd + 0x10) = resolved_entity_id;
 	game_obj = gm_AllocObjekt(resolved_entity_id, (unsigned int) *(unsigned short*) (cmd + 0x14), 1);
 	if (game_obj == (char*) 0) {
@@ -4764,7 +4773,7 @@ int cm_ExChangeAttribute(int cmd, char* result)
 	unsigned int off;
 
 	base = cmd;
-	field = gm_GetFieldByType((char*) cmd, *(int*) (cmd + 0x10));
+	field = cm_ResolveSpecialEntityId((char*) cmd, *(int*) (cmd + 0x10));
 	ok = gm_ResolveEntityById((void**) &resolved, &entity_or_node, &ent_c, field);
 	if (ok == 0) {
 		LogMessageInternal(
@@ -4859,7 +4868,7 @@ int cm_ExSetAttribute(int cmd, char* result)
 	unsigned int off;
 
 	base = cmd;
-	field = gm_GetFieldByType((char*) cmd, *(int*) (cmd + 0x10));
+	field = cm_ResolveSpecialEntityId((char*) cmd, *(int*) (cmd + 0x10));
 	*(int*) (base + 0x10) = field;
 	ok = gm_ResolveEntityById((void**) &resolved, &entity_or_node, &ent_c, field);
 	if (ok == 0) {
@@ -4944,7 +4953,7 @@ int cm_ExSetAttribute(char* x, char* out)
 	int type;
 	int n;
 
-	v = cm_ResolveSpecialEntityId((int) x, *(int*) (x + 0x10));
+	v = cm_ResolveSpecialEntityId((char*) x, *(int*) (x + 0x10));
 	*(int*) (x + 0x10) = v;
 	if (gm_ResolveEntityById((void**) (&e1), (void**) (&e2), (void**) (&e3), v) == 0) {
 		return 1;
@@ -5033,7 +5042,7 @@ int cm_ExChangeDesire(uchar* cmd, uchar* result)
 	float delta;
 	double clamped;
 
-	field = gm_GetFieldByType((char*) cmd, *(int*) (cmd + 0x10));
+	field = cm_ResolveSpecialEntityId((char*) cmd, *(int*) (cmd + 0x10));
 	*(int*) (cmd + 0x10) = field;
 	ok = gm_ResolveEntityById(0, 0, (void**) &resolved, field);
 	if (ok == 0) {
@@ -5101,7 +5110,7 @@ int cm_ExChangeDesire(char* x, char* out)
 	int k;
 	unsigned int i;
 
-	*(int*) (x + 0x10) = cm_ResolveSpecialEntityId((int) x, *(int*) (x + 0x10));
+	*(int*) (x + 0x10) = cm_ResolveSpecialEntityId((char*) x, *(int*) (x + 0x10));
 	if (gm_ResolveEntityById(0, 0, (void**) (&e), *(int*) (x + 0x10)) == 0) {
 		return 1;
 	}
@@ -5148,7 +5157,7 @@ int cm_ExChangeBits(int cmd, char* result)
 	int size;
 
 	base = cmd;
-	field = gm_GetFieldByType((char*) cmd, *(int*) (cmd + 0x10));
+	field = cm_ResolveSpecialEntityId((char*) cmd, *(int*) (cmd + 0x10));
 	*(int*) (cmd + 0x10) = field;
 	field = gm_ResolveEntityById((void**) &resolved, &ent_a, &ent_c, field);
 	if (field == 0) {
@@ -5200,7 +5209,7 @@ int cm_ClientExChangeFloat(char* m, char* out)
 	void* st;
 	char* p;
 
-	*(int*) (m + 0x10) = cm_ResolveSpecialEntityId((int) m, *(int*) (m + 0x10));
+	*(int*) (m + 0x10) = cm_ResolveSpecialEntityId((char*) m, *(int*) (m + 0x10));
 	if (gm_ResolveEntityById(&dyn, &ex, &st, *(int*) (m + 0x10)) == 0) {
 		return 1;
 	}
@@ -5235,7 +5244,7 @@ int cm_ExChangeFloat(int cmd, char* result)
 	int entity;
 
 	cmd_base = cmd;
-	object_id = gm_GetFieldByType((char*) cmd, *(int*) (cmd + 0x10));
+	object_id = cm_ResolveSpecialEntityId((char*) cmd, *(int*) (cmd + 0x10));
 	*(int*) (cmd + 0x10) = object_id;
 	object_id = gm_ResolveEntityById(&ent_c, &ent_a, (void**) &resolved, object_id);
 	if (object_id == 0) {
@@ -5315,9 +5324,9 @@ int cm_ExCopyEntityData(char* cmd_ptr, char* response)
 #else
 		char* cmd = (char*) cmd_ptr;
 #endif
-		rel_value = gm_GetFieldByType((char*) cmd, *(int*) (cmd + 0x10));
+		rel_value = cm_ResolveSpecialEntityId((char*) cmd, *(int*) (cmd + 0x10));
 		*(int*) (cmd + 0x10) = rel_value;
-		target_field = gm_GetFieldByType(cmd, *(int*) (cmd + 0x14));
+		target_field = cm_ResolveSpecialEntityId(cmd, *(int*) (cmd + 0x14));
 		*(int*) (cmd + 0x14) = target_field;
 		ebx_type = *(int*) (cmd + 0x1c);
 #if defined(REBREW_SERVERDE)
@@ -5633,7 +5642,7 @@ int tb_IsCallbackPaused(void* fn);
 int tb_SetCallbackPaused(void* fn, int flag);
 void d3_SelectSceneContext(int a, int b);
 void d3sm_Rebuild(int a, int b);
-unsigned short* gm_QueryEntities(int, int, ...);
+unsigned short* gm_QueryEntities(int, int, int, ...);
 void d3_UpdateBuildingView(unsigned char* building, int queryId);
 void d3_UpdateBuildingWimpelTextures(int idx);
 void d2_ShowStatusBanner(char* a);
@@ -6133,7 +6142,7 @@ int cm_ExRemoveLinkedObject(int cmd, char* status_ptr)
 			result = gm_RemoveLinkedNodeById((int*) (cmd + 0x5d), *(int*) (result + 0x18));
 		}
 		else {
-			status_ptr = (char*) gm_ff_Objekt(*(int*) (cmd + 0x5d), 2, 6, 1, *(int*) (result + 0x14));
+			status_ptr = (char*) gm_QueryEntities(*(int*) (cmd + 0x5d), 2, 6, 1, *(int*) (result + 0x14));
 			/* Positive guard: the target falls through on success and keeps
 			 * the -2 return out of line after it (`je` to the error block). */
 			if (status_ptr != (char*) 0x0) {
@@ -6270,7 +6279,7 @@ int cm_ExAllocThemaPredigt(int cmd, char* result)
 	uint f;
 
 	*(int*) (cmd + 0x10) = gm_NextObjectId;
-	field = gm_GetFieldByType((char*) cmd, *(int*) (cmd + 0x14));
+	field = cm_ResolveSpecialEntityId((char*) cmd, *(int*) (cmd + 0x14));
 	*(int*) (cmd + 0x14) = field;
 	obj = gm_AllocObjekt(field, 0x1b5, 1);
 	if (obj == 0) {
@@ -6321,7 +6330,7 @@ int cm_ExAllocThemaPredigt(char* x, char* out)
 	if (nt_ClientSocket != -1) {
 		gm_NextEntityId = *(int*) (x + 0x10);
 	}
-	*(int*) (x + 0x14) = cm_ResolveSpecialEntityId((int) x, *(int*) (x + 0x14));
+	*(int*) (x + 0x14) = cm_ResolveSpecialEntityId((char*) x, *(int*) (x + 0x14));
 	obj = gm_AllocObjekt(*(int*) (x + 0x14), 0x1b5, 1);
 	if (obj == 0) {
 		return 1;
@@ -6546,13 +6555,13 @@ int cm_ExSetGebUpgrade(int cmd, char* result)
 }
 
 /* Execution handler: destroys a building entity. Resolves
- * building by ID, calls gm_CleanupBuildingEntity to deallocate
+ * building by ID, calls gm_FreeGebaeude to deallocate
  * contents, and removes it from the game world. */
 
 #ifndef REBREW_SERVER
 
 extern char* d2_SelectedBuilding;
-unsigned short* gm_QueryEntities(int, int, ...);
+unsigned short* gm_QueryEntities(int, int, int, ...);
 void d3_SelectSceneContext(int, int);
 void d3_RemoveSubTreeFromCellTree(int, int*);
 #include "../../Units/d3/d3_object.h"
@@ -6597,7 +6606,7 @@ int cm_ExDestroyBuilding(int cmd, char* result)
 #endif
 
 #ifdef REBREW_SERVER
-	match = gm_ff_Objekt(0, 2, 7, 4, 0x1d);
+	match = gm_QueryEntities(0, 2, 7, 4, 0x1d);
 #else
 	match = gm_QueryEntities(0, 2, 7, 4, 0x1d);
 #endif
@@ -6636,7 +6645,7 @@ int cm_ExDestroyBuilding(int cmd, char* result)
 	d3_SelectSceneContext(saved_mode, 1);
 #endif
 #ifdef REBREW_SERVER
-	gm_CleanupBuildingEntity((uchar*) building);
+	gm_FreeGebaeude((uchar*) building);
 #else
 	gm_FreeGebaeude((uchar*) building);
 #endif
@@ -6728,15 +6737,15 @@ int cm_ExEmployWorker(int cmd, char* result)
 	worker_role_id = *(char*) (cmd + 0x1d);
 	if (worker_role_id == '\x02' || worker_role_id == '\x01' || worker_role_id == '\x10' || worker_role_id == '\x0f' ||
 		worker_role_id == '\x14' || worker_role_id == '\x13') {
-		building_type_ptr = ahm_QueryEntityBuildingType((int) citizen_entity);
+		building_type_ptr = gm_GetEquippedCombatGear((int) citizen_entity);
 		if (*building_type_ptr == 0) {
 			gm_AllocObjekt(*(int*) (citizen_entity + 4), 0x154, 1);
 		}
 	}
 	else {
-		building_type_ptr = ahm_QueryEntityBuildingType((int) citizen_entity);
+		building_type_ptr = gm_GetEquippedCombatGear((int) citizen_entity);
 		if (*building_type_ptr != 0) {
-			gm_SubObjekt(*(void**) (citizen_entity + 4), (uint) *building_type_ptr, 1);
+			gm_SubObjekt(*(int*) (citizen_entity + 4), (uint) *building_type_ptr, 1);
 		}
 	}
 	*(ushort**) (citizen_entity + 0x16c) = building_entity;
@@ -6813,7 +6822,7 @@ int cm_ExAllocCharacter(int cmd, char* result)
 	}
 	srv_SeedRandom(*(int*) (cmd + 0x22));
 	if (*(int*) (cmd + 0x17) != -1) {
-		field = gm_GetFieldByType((char*) cmd, *(int*) (cmd + 0x17));
+		field = cm_ResolveSpecialEntityId((char*) cmd, *(int*) (cmd + 0x17));
 		*(int*) (cmd + 0x17) = field;
 		if (gm_StartFilteredEntitySearch(1, 1, field) == 0) {
 			LogMessageInternal(
@@ -6974,7 +6983,7 @@ void d3_SetObjectRotation(int h, void* p);
 void lc_GetBauplatzPrefix(int id, char* dst);
 int lc_GetGebaeudeBauplatz(char* name, void* p);
 void d3_VisitSceneObjects(int a, int b, int c, int d, void* out);
-void ReportClientMessage(char* msg);
+void ReportMessage(const char* msg);
 void d3_CreateEntityFlagPennant(void* p);
 int rd_ConnectBuildingToSupermap(int sceneObjectArg, int typeIdArg);
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
@@ -7096,7 +7105,7 @@ load:
 		}
 	}
 	else {
-		ReportClientMessage("cm_ExCreateGeb(): could not lc_GetGebaeudeBauplatz()...");
+		ReportMessage("cm_ExCreateGeb(): could not lc_GetGebaeudeBauplatz()...");
 	}
 	d3_CreateEntityFlagPennant(geb);
 	rd_ConnectBuildingToSupermap(*(int*) (geb + 0x61), *geb);
@@ -7207,7 +7216,7 @@ int cm_ExElectionOrTrade(int cmd, char* result)
 		if (entity == (void*) 0x0) {
 			return 1;
 		}
-		entity = gm_ff_Objekt(*(int*) ((char*) entity + 0x5d), 2, 6, 0, 0x12c);
+		entity = gm_QueryEntities(*(int*) ((char*) entity + 0x5d), 2, 6, 0, 0x12c);
 		if (entity == (void*) 0x0) {
 			return 1;
 		}
@@ -7230,7 +7239,7 @@ int cm_ExElectionOrTrade(int cmd, char* result)
 		if (entity == (void*) 0x0) {
 			return 1;
 		}
-		entity = gm_ff_Objekt(*(int*) ((char*) entity + 0x5d), 2, 6, 0, 0x12c);
+		entity = gm_QueryEntities(*(int*) ((char*) entity + 0x5d), 2, 6, 0, 0x12c);
 		if (entity == (void*) 0x0) {
 			return 1;
 		}
@@ -7278,7 +7287,7 @@ int cm_ExJoinLeaveElection(int cmd, char* result)
 		if (query_result == 0) {
 			return 1;
 		}
-		query_result = (char*) gm_ff_Objekt(*(int*) (query_result + 0x5d), 2, 6, 0, 0x12d);
+		query_result = (char*) gm_QueryEntities(*(int*) (query_result + 0x5d), 2, 6, 0, 0x12d);
 		if (query_result == 0) {
 			return 1;
 		}
@@ -7307,7 +7316,7 @@ int cm_ExJoinLeaveElection(int cmd, char* result)
 		if (query_result == 0) {
 			return 1;
 		}
-		query_result = (char*) gm_ff_Objekt(*(int*) (query_result + 0x5d), 2, 6, 0, 0x12d);
+		query_result = (char*) gm_QueryEntities(*(int*) (query_result + 0x5d), 2, 6, 0, 0x12d);
 		if (query_result == 0) {
 			return 1;
 		}
@@ -7351,7 +7360,7 @@ int cm_ExJoinLeaveElection(int cmd, char* result)
 	}
 	return 1;
 cler_query:
-	query_result = (char*) gm_ff_Objekt(*(int*) (query_result + 0x5d), 2, 6, 0, 0x12d);
+	query_result = (char*) gm_QueryEntities(*(int*) (query_result + 0x5d), 2, 6, 0, 0x12d);
 	if (query_result == 0) {
 		return 1;
 	}
@@ -7619,7 +7628,7 @@ int cm_ExAllocWarEvent(int cmd, char* result)
 	if (target == 0) {
 		return 1;
 	}
-	query_result = gm_ff_Objekt(*(int*) ((char*) target + 0x5d), 1, 0, 0xca);
+	query_result = gm_QueryEntities(*(int*) ((char*) target + 0x5d), 1, 0, 0xca);
 	while (query_result != 0) {
 		if (*(int*) ((char*) query_result + 0x2a) == *(int*) ((char*) attacker + 1)) {
 			break;

@@ -25,7 +25,7 @@ extern int cut_CombatSelectedUnitCount;
 
 void d2_AddDisplayCounter(int key, int amt);
 void io_FormatTextBuffer(char* output, int format_selector, ...);
-void d2_SetControlTextByIndex(int index, char* text);
+void d2_SetLabelText(int index, char* text);
 int d2_AddElementToWindow(short x, short y, int image, int window);
 unsigned short* gm_FindEntityActiveItem(char* entity);
 
@@ -89,7 +89,7 @@ void d2_UpdateCombatUnitHud(void)
 					*(unsigned short*) d2_CombatUnitCards[i].unit,
 					(int) (gm_GetEntityHealthRatio(d2_CombatUnitCards[i].unit) * dbl_100_0)
 				);
-				d2_SetControlTextByIndex(d2_CombatUnitCards[i].text, buf);
+				d2_SetLabelText(d2_CombatUnitCards[i].text, buf);
 				r = (int*) gm_GetUnitWeaponSpec(d2_CombatUnitCards[i].unit);
 				if (r != 0 && *r != 0) {
 					if (d2_CombatUnitCards[i].name != -1) {
@@ -114,19 +114,19 @@ void d2_UpdateCombatUnitHud(void)
 							item = gm_FindEntityActiveItem(d2_CombatUnitCards[i].unit);
 							if (item != 0) {
 								sprintf(buf, str_fmt_i, *(int*) ((char*) item + 0x20));
-								d2_SetControlTextByIndex(d2_CombatUnitCards[i].label, buf);
+								d2_SetLabelText(d2_CombatUnitCards[i].label, buf);
 							}
 							else {
 								saved = d2_CombatUnitCards[i].label;
 								if (saved != -1) {
-									d2_SetControlTextByIndex(saved, str_empty);
+									d2_SetLabelText(saved, str_empty);
 								}
 							}
 						}
 						else {
 							saved = d2_CombatUnitCards[i].label;
 							if (saved != -1) {
-								d2_SetControlTextByIndex(saved, str_empty);
+								d2_SetLabelText(saved, str_empty);
 							}
 						}
 					}

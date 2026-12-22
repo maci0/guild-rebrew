@@ -228,7 +228,7 @@ unsigned short gm_AllocClientSpieler(
 			}
 		}
 		else if (arg6 != 0) {
-			t = gm_CheckStatInRange(arg6);
+			t = gm_IsInRange(arg6);
 			if (t != 2) {
 				B(slot, 9) = (char) t;
 			}

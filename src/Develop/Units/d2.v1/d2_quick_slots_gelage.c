@@ -242,6 +242,7 @@ void d2_RunGelageDialog(char* a)
 	d2_DestroyForm(dlg);
 }
 
+#ifndef REBREW_GOLD /* d2_CreateInfoPanelChild.c has the Gold version */
 /* ADDRESS: GOLDTL 0x005c5da0 */
 /* ADDRESS: GOLDDETL 0x005a8020 */
 void d2_OpenEntityQuickSlots(int layer, int x, int y, unsigned short who, int text)
@@ -261,3 +262,4 @@ void d2_OpenEntityQuickSlots(int layer, int x, int y, unsigned short who, int te
 		io_AppendText((char*) (text));
 	}
 }
+#endif

@@ -584,8 +584,9 @@ int __stdcall d3d_SelectDepthPixelFormat(unsigned int* format, unsigned int* sel
 	return 1;
 }
 
+#if !defined(REBREW_GOLD)
 /* Inferred function name; native unit and buffer name are attested. */
-void d3d_PrecacheTexture(void* t)
+void d3_PrecacheTexture(void* t)
 {
 	int result;
 	void* device;
@@ -617,6 +618,7 @@ void d3d_PrecacheTexture(void* t)
 		);
 	}
 }
+#endif
 
 /* ADDRESS: GOLD 0x004360e0 */
 /* ADDRESS: GOLDDE 0x004360e0 */
@@ -1966,7 +1968,7 @@ void d3d_LoadTextureResources(
 	destination_mip_surface = (int*) *surface_format_or_extent;
 	if (!destination_mip_surface) {
 		sprintf(error_message, ("Could not load create surface for %s"), bitmap_path);
-		ReportClientMessage(error_message);
+		ReportMessage(error_message);
 		return;
 	}
 	dd_SetSurfaceStringTag(destination_mip_surface, bitmap_path, 0);
@@ -2569,7 +2571,7 @@ void d3d_CreateSquareTexture(
 		requestedLevels &= 0xffffff00;
 	}
 	if ((format[1] & 4) != 0) {
-		ReportClientMessage("Bad dynamic pixel format...");
+		ReportMessage("Bad dynamic pixel format...");
 	}
 	{
 		int n;

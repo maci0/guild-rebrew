@@ -8,7 +8,7 @@ int d2_CreateRadioGroup(int n, ...);
 extern int main_RunFrameLoop(int handler_fn, int flags);
 extern void d2_DestroyForm(int obj);
 extern void d2_UpdateRadioGroup(int obj);
-extern void hst_SetHistoryScrollModeFlag(int a);
+extern void hst_SetHistoryScrollModeFlag(unsigned char a);
 extern void d2_SetFormVisibility(int obj, int a);
 extern int cut_PlayEventScript(const char* name);
 extern void cut_WaitForScript(int a);
@@ -43,9 +43,8 @@ extern int g_7e242c;
 extern int d2_PlayerHeadIcon;
 
 #if defined(REBREW_GOLD)
-void hst_SetHistoryScrollMode(unsigned char);
+void hst_SetHistoryScrollModeFlag(unsigned char);
 #define main_GetLanguage ((int (*)(void)) main_GetLanguage)
-#define hst_SetHistoryScrollModeFlag hst_SetHistoryScrollMode
 #define d2_RunChooseMissionDialog ((int (*)(void)) d2_RunChooseMissionDialogGold)
 #define cut_PlayEventScript ((int (*)(const char*)) 0x4e2bf0)
 #define d2_RunChooseCharacterIntroDialog ((int (*)(int)) d2_RunChooseCharacterIntroDialog)

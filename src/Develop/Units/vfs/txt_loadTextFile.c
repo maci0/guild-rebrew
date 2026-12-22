@@ -11,7 +11,7 @@ struct VFS_DIR;
 
 extern int vfs_ReadData(char* buf, int size, int count, char* stream);
 extern int vfs_fseek(char* stream, int offset, int origin);
-extern int ReportClientMessage(char* text);
+extern int ReportMessage(char* text);
 
 /* Loader of one text table set: finds the next free name slot, opens the
  * record file for it, then reads counts, pointer tables and record payloads
@@ -69,7 +69,7 @@ unsigned int txt_loadTextFile(char* name)
 		stream = vfs_Tfopen(path, "rb", vfs_RootDir);
 		if (!stream) {
 			sprintf(msg, "Could not open textfile:%s", path);
-			ReportClientMessage(msg);
+			ReportMessage(msg);
 			return 0;
 		}
 		vfs_fseek(stream, 0, 0);

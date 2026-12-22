@@ -25,7 +25,7 @@ typedef short D2_TEXT_COORD;
 /* clang-format on */
 extern char s_5fe7ac[];
 
-int d2_CalcTextWidth(char* text, int font);
+int d2_MeasureTextWidth(char* text, int font);
 void d2_ReorderControlInWindow(int id, GuiWin* parent);
 
 #define d2_TEXT_WINDOWS ((D2_TEXT_WINDOW*) d2_Windows)
@@ -34,7 +34,7 @@ void d2_ReorderControlInWindow(int id, GuiWin* parent);
 #define d2_TEXT_DEFAULT_FONT d2_DefaultFontId
 #define d2_TEXT_TAG "d2:ShowTxt"
 #define d2_TEXT_ALLOCATE_INDEX d2_AllocGuiElement
-#define d2_TEXT_MEASURE d2_CalcTextWidth
+#define d2_TEXT_MEASURE d2_MeasureTextWidth
 #define d2_TEXT_INSERT d2_ReorderControlInWindow
 #else
 /* Field spellings follow the existing Gold view's roles, not TL offsets. */
@@ -114,7 +114,7 @@ int d2_ShowTxt(D2_TEXT_COORD x, D2_TEXT_COORD y, char* text, int win)
 		return -1;
 	}
 	if (w->count >= 0x180) {
-		ReportClientMessage(d2_TEXT_ERROR);
+		ReportMessage(d2_TEXT_ERROR);
 		return -1;
 	}
 	id = d2_TEXT_ALLOCATE_INDEX();

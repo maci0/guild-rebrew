@@ -10,7 +10,7 @@ extern char* cm_PacketDeltaBase;
 int gm_CompareGameTime(void* first_time, char* second_time);
 void gm_AddTime(void*, int, int, int);
 int gm_ResolveEntityById(void**, void**, void**, int);
-void ReportClientMessage(const char*);
+void ReportMessage(const char*);
 void he_FreeAction(char*);
 void cm_BeginPacketFieldDelta(char*, int);
 int cm_AppendPacketFieldValue(unsigned char, unsigned char, int, void*);
@@ -111,7 +111,7 @@ void he_RunLagerErweitern(char* action)
 		}
 	}
 	else {
-		ReportClientMessage("he_RunLagerErweitern():Wrong LagerID...");
+		ReportMessage("he_RunLagerErweitern():Wrong LagerID...");
 		he_FreeAction(action);
 		return;
 	}

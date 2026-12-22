@@ -16,7 +16,7 @@ CH_ACTION* ch_NewAction(char* e)
 
 	t = (CH_ACTION*) ch_GetFreeQueueEntry();
 	if (t == 0) {
-		ReportClientMessage("no free task slot");
+		ReportMessage("no free task slot");
 		return 0;
 	}
 	memset(t, 0, sizeof(CH_ACTION));

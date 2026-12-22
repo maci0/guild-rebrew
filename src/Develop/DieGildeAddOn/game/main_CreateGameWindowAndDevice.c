@@ -8,7 +8,7 @@
 /* clang-format on */
 extern void main_PumpWindowMessages(void);
 extern char d3_CreateGraphicsDevice(HWND, void*, unsigned char, unsigned char);
-extern void ReportClientMessage(char*);
+extern void ReportMessage(const char*);
 extern void m_ShutdownAllocator(void);
 extern char d3_Init(void*, HWND, int);
 extern void io_InitDirectInputMouse(HWND, int, int);
@@ -62,6 +62,8 @@ typedef struct D3_WINDOW_GFX_CONFIG {
  * style round-trip, render-state defaults and the gfx file list. */
 /* ADDRESS: GOLDTL 0x00538850 */
 /* ADDRESS: GOLDDETL 0x00520050 */
+/* ADDRESS: GOLD 0x00531cb0 */
+/* ADDRESS: GOLDDE 0x00531c50 */
 int main_CreateGameWindowAndDevice(int topmost)
 {
 	D3_WINDOW_GFX_CONFIG g;
@@ -149,7 +151,7 @@ int main_CreateGameWindowAndDevice(int topmost)
 	g.f7c = (512.0 / (640.0 / (double) (unsigned int) main_ScreenWidth));
 	d3_EnumerateDisplayAdapters(main_ScreenWidth, main_ScreenHeight, topmost == 1);
 	if (!d3_CreateGraphicsDevice((HWND) main_GameWindow, (void*) d3_SelectDisplayMode, topmost == 1, 1)) {
-		ReportClientMessage(str_D3D8_1_failed);
+		ReportMessage(str_D3D8_1_failed);
 		d3_ClearDisplayAdapterList();
 		m_ShutdownAllocator();
 		ShutdownClientLogAndErrorHandler();

@@ -16,7 +16,7 @@ extern void d3_SetActiveCamera(int);
 extern void d3sm_Rebuild(int, int);
 extern int d3sm_CreateMap(int, int, int);
 extern void d3_TraverseSceneObjects(int, int, int, int);
-extern void gv_Free3Fields(int);
+extern void d3sm_Destroy(int);
 extern int d3_SetFog(int, int, int);
 
 extern char d3_Universes[];
@@ -324,7 +324,7 @@ char d3_SelectSceneContext(int contextIndex, char a1)
 				}
 			}
 			else if (*(int*) &d3_InteriorSupermap != 0) {
-				gv_Free3Fields(*(int*) &d3_InteriorSupermap);
+				d3sm_Destroy(*(int*) &d3_InteriorSupermap);
 				*(int*) &d3_InteriorSupermap = 0;
 			}
 			d3_RenderedFaceCount = 0;

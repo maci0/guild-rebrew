@@ -11,7 +11,7 @@ typedef struct Link {
 
 /* ADDRESS: GOLD 0x00457c80 */
 /* ADDRESS: GOLDDE 0x00457c90 */
-char d3_CollectQuadtreeNode(char* e, char* ctx)
+char d3_CollectActiveMeshObjects(char* e, char* ctx)
 {
 	char* d;
 	Link* n;

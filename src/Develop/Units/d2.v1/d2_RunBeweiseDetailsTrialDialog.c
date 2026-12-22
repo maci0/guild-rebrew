@@ -22,7 +22,7 @@ int d2_SetForm(int k, int i);
 void d2_AddWindowScrollButtons(int x, int y, int win, int target, int id);
 void d2_SetOverlayAnimation(int unused_arg, int resource_id);
 int io_AppendText(char* format_selector, ...);
-void d2_ShowTxtLeftAligned(int text_address, int left_x, int y, unsigned short width, int font_id);
+void d2_ShowWrappedText(int text_address, int left_x, int y, unsigned short width, int font_id);
 int gm_GetLawEntry(int idx, void* dst);
 int d2_AddElementToWindow(short x, short y, int image, int window);
 int gm_CheckPrivilege(int index, char* a2, int a3);
@@ -82,7 +82,7 @@ int d2_RunBeweiseDetailsTrialDialog(char* actor, char* target)
 	io_AppendText((char*) (0x1742), *other);
 	d2_SetForm(dlg, 2);
 	for (k = 0; k < n; k++) {
-		d2_ShowTxtLeftAligned(g_14aa314[rows[k].x1c].name, 10, k * 0x28 + 10, 0x13b, 0x55);
+		d2_ShowWrappedText(g_14aa314[rows[k].x1c].name, 10, k * 0x28 + 10, 0x13b, 0x55);
 		if (gm_GetLawEntry(rows[k].x1c, law) != 0 && *(int*) (law + 12) != 0) {
 			for (i = 0; i < *(int*) (law + 12); i++) {
 				d2_AddElementToWindow(i * 0x10 + 0x154, k * 0x28 + 10, 0x526, d2_CurrentWindowId);

@@ -71,7 +71,7 @@ int cm_ExGebUpgrade(char* upgradeCmd, char* replyData)
 	}
 	rec = &((BUILDING_UPGRADE_PROTO*) lpGebaeudePROT)[upgradeBuilding->type.u8];
 	if (rec->level >= rec->max_level) {
-		ReportClientMessage("cm_ExSetGebUpgrade(): already highest level");
+		ReportMessage("cm_ExSetGebUpgrade(): already highest level");
 		return 1;
 	}
 	upgradeBuilding->type.u8 = (upgradeBuilding->type.u8 + 1);
@@ -117,7 +117,7 @@ int cm_ExGebUpgrade(char* upgradeCmd, char* replyData)
 	obj = ((int (*)(char*, int, int)) d3_LoadObjectFile)(path, 0, 0);
 	if (obj == 0) {
 		sprintf(name, "cm_ExGebUpgrade(): Could not load 3D-Object-Group '%s'...", path);
-		ReportClientMessage(name);
+		ReportMessage(name);
 		goto restore;
 	}
 	else {
@@ -191,7 +191,7 @@ int cm_ExGebUpgrade(char* upgradeCmd, char* replyData)
 restore:
 	d3_SelectSceneContext(saved, 1);
 done:
-	gm_RefreshLocalMarketStock(gm_ActiveTownIndex);
+	gm_ObjectsAvailble(gm_ActiveTownIndex);
 	if (replyData != 0) {
 		replyData[0] = 2;
 		replyData[1] = 0;

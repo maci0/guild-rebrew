@@ -43,7 +43,7 @@ char* gm_FindBuildingOwner(unsigned char*);
 int d2_AddElementToWindow(short x, short y, int id, int win);
 void io_FormatTextBuffer(char*, char*, ...);
 
-void d2_AssignElementFont(int, int);
+void d2_SetElementFont(int, int);
 int d2_AddWindowInputIcon(int x, int y, int width, int height, int flags, int win);
 int gm_AmountToUnits(int, unsigned char);
 #include "Develop/Units/d2.v1/d2_gui.h"
@@ -51,7 +51,7 @@ int d2_GetControlValue(int);
 void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDE 0x005bc9c0 */
-int d2_InitMeisterListeDialog(void)
+int d2_RunMeisterListeDialog(void)
 {
 	int n;
 	char* m;
@@ -100,7 +100,7 @@ int d2_InitMeisterListeDialog(void)
 				io_FormatTextBuffer(buf, str_s_tilde_s, *e * 14 + 0x48e, e + 5);
 				d2_MeisterListeRows[n].name_text = d2_ShowTxt(0x40, n * 0x3e + 8, buf, d2_CurrentWindowId);
 				((Font5c89*) d2_Controls)[d2_MeisterListeRows[n].name_text].w = 0xa0;
-				d2_AssignElementFont(d2_MeisterListeRows[n].name_text, 0x54);
+				d2_SetElementFont(d2_MeisterListeRows[n].name_text, 0x54);
 				io_FormatTextBuffer(buf, str_pct_T, ((ENTITY_SLOT*) m)->ai_spending_budget);
 				d2_MeisterListeRows[n].value_text = d2_ShowTxt(0x180, n * 0x3e + 0x14, buf, d2_CurrentWindowId);
 				d2_MeisterListeRows[n].bar =

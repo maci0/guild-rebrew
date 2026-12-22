@@ -22,7 +22,7 @@ extern int txt_LabelCount;
 
 char* m_alloc(int size, char* tag);
 void m_FreeTracked(void* p);
-void ReportClientMessage(char* msg);
+void ReportMessage(char* msg);
 char* fgets(char* buf, int n, FILE* f);
 int fputs(char* s, FILE* f);
 char* strncat(char* dst, char* src, int n);
@@ -492,7 +492,7 @@ pass2_start:;
 			txt_TextEntries[zeilen_pos] = BANK(datei_index).text + offset;
 			offset += len + 1;
 			if (offset > txt_TextBufferSize) {
-				ReportClientMessage("txt_OpenText():Zugriffsverletzung!");
+				ReportMessage("txt_OpenText():Zugriffsverletzung!");
 			}
 			len = (int) strlen(&txt_TextBuffer[zeilen_pos * 0x1000]);
 			for (k = 0; k < len; k++) {

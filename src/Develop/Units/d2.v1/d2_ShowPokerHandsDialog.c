@@ -44,7 +44,7 @@ void d2_CreateButtonRow(int, int, int*, int, ...);
 int d2_CreateWindowScrollbar(int, int, int, int, int, int*, int*, int*);
 int d2_AddElementToWindow(int, int, int, int);
 int d2_ShowTxt(int, int, char*, int);
-void d2_AssignElementFont(int, int);
+void d2_SetElementFont(int, int);
 int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 /* ADDRESS: GOLD 0x005db260 */
@@ -91,7 +91,7 @@ void d2_ShowPokerHandsDialog(void)
 	d2_GoldControlTable[ui_index].value_050 = 1;
 	ui_index = d2_ShowTxt(0xcb, 0xc9, g_144aabc, d2_CurrentWindowId);
 	d2_GoldControlTable[ui_index].width = text_width;
-	d2_AssignElementFont(ui_index, 0x54);
+	d2_SetElementFont(ui_index, 0x54);
 	ui_index = d2_AddElementToWindow(5, 0x10d, 0x779, d2_CurrentWindowId);
 	d2_GoldControlTable[ui_index].value_02c = 1;
 	ui_index = d2_AddElementToWindow(0x25, 0x10d, 0x77a, d2_CurrentWindowId);
@@ -104,7 +104,7 @@ void d2_ShowPokerHandsDialog(void)
 	d2_GoldControlTable[ui_index].value_050 = 1;
 	ui_index = d2_ShowTxt(0xcb, 0x136, g_144aac0, d2_CurrentWindowId);
 	d2_GoldControlTable[ui_index].width = text_width;
-	d2_AssignElementFont(ui_index, 0x54);
+	d2_SetElementFont(ui_index, 0x54);
 	ui_index = d2_AddElementToWindow(5, 0x17a, 0x781, d2_CurrentWindowId);
 	d2_GoldControlTable[ui_index].value_02c = 1;
 	ui_index = d2_AddElementToWindow(0x25, 0x17a, 0x782, d2_CurrentWindowId);
@@ -117,7 +117,7 @@ void d2_ShowPokerHandsDialog(void)
 	d2_GoldControlTable[ui_index].value_050 = 1;
 	ui_index = d2_ShowTxt(0xcb, 0x1a3, g_144aac4, d2_CurrentWindowId);
 	d2_GoldControlTable[ui_index].width = text_width;
-	d2_AssignElementFont(ui_index, 0x54);
+	d2_SetElementFont(ui_index, 0x54);
 	ui_index = d2_AddElementToWindow(5, 0x1e7, 0x775, d2_CurrentWindowId);
 	d2_GoldControlTable[ui_index].value_02c = 1;
 	ui_index = d2_AddElementToWindow(0x25, 0x1e7, 0x77a, d2_CurrentWindowId);
@@ -130,7 +130,7 @@ void d2_ShowPokerHandsDialog(void)
 	d2_GoldControlTable[ui_index].value_02c = 1;
 	ui_index = d2_ShowTxt(0xcb, 0x210, g_144aac8, d2_CurrentWindowId);
 	d2_GoldControlTable[ui_index].width = text_width;
-	d2_AssignElementFont(ui_index, 0x54);
+	d2_SetElementFont(ui_index, 0x54);
 	ui_index = d2_AddElementToWindow(5, 0x254, 0x781, d2_CurrentWindowId);
 	d2_GoldControlTable[ui_index].value_02c = 1;
 	ui_index = d2_AddElementToWindow(0x25, 0x254, 0x782, d2_CurrentWindowId);
@@ -143,7 +143,7 @@ void d2_ShowPokerHandsDialog(void)
 	d2_GoldControlTable[ui_index].value_02c = 1;
 	ui_index = d2_ShowTxt(0xcb, 0x27d, g_144aacc, d2_CurrentWindowId);
 	d2_GoldControlTable[ui_index].width = text_width;
-	d2_AssignElementFont(ui_index, 0x54);
+	d2_SetElementFont(ui_index, 0x54);
 	ui_index = d2_AddElementToWindow(5, 0x2c1, 0x777, d2_CurrentWindowId);
 	d2_GoldControlTable[ui_index].value_02c = 1;
 	ui_index = d2_AddElementToWindow(0x25, 0x2c1, 0x77b, d2_CurrentWindowId);
@@ -156,7 +156,7 @@ void d2_ShowPokerHandsDialog(void)
 	d2_GoldControlTable[ui_index].value_02c = 1;
 	ui_index = d2_ShowTxt(0xcb, 0x2ea, g_144aad0, d2_CurrentWindowId);
 	d2_GoldControlTable[ui_index].width = text_width;
-	d2_AssignElementFont(ui_index, 0x54);
+	d2_SetElementFont(ui_index, 0x54);
 	ui_index = d2_AddElementToWindow(5, 0x32e, 0x789, d2_CurrentWindowId);
 	d2_GoldControlTable[ui_index].value_02c = 1;
 	ui_index = d2_AddElementToWindow(0x25, 0x32e, 0x78a, d2_CurrentWindowId);
@@ -169,7 +169,7 @@ void d2_ShowPokerHandsDialog(void)
 	d2_GoldControlTable[ui_index].value_050 = 1;
 	ui_index = d2_ShowTxt(0xcb, 0x357, g_144aad4, d2_CurrentWindowId);
 	d2_GoldControlTable[ui_index].width = text_width;
-	d2_AssignElementFont(ui_index, 0x54);
+	d2_SetElementFont(ui_index, 0x54);
 	ui_index = d2_AddElementToWindow(5, 0x39b, 0x778, d2_CurrentWindowId);
 	d2_GoldControlTable[ui_index].value_02c = 1;
 	ui_index = d2_AddElementToWindow(0x25, 0x39b, 0x77c, d2_CurrentWindowId);
@@ -182,7 +182,7 @@ void d2_ShowPokerHandsDialog(void)
 	d2_GoldControlTable[ui_index].value_02c = 1;
 	ui_index = d2_ShowTxt(0xcb, 0x3c4, g_144aad8, d2_CurrentWindowId);
 	d2_GoldControlTable[ui_index].width = text_width;
-	d2_AssignElementFont(ui_index, 0x54);
+	d2_SetElementFont(ui_index, 0x54);
 	d2_DialogButtonAction = 1;
 	g_f8f128[d2_CurrentWindowId].field_23c += 8;
 	do {

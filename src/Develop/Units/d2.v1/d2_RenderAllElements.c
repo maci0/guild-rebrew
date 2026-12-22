@@ -27,13 +27,13 @@ extern void* d2_TooltipTargetElement;
 extern void** d2_ZOrderStack;
 
 void d2_SetClipRect(int left, int top, int right, int bottom);
-void d2_DrawShapeFrame(int x, int y, int surf, char* font, unsigned char c);
+void d2_DrawSpriteFromSet(int x, int y, int surf, char* font, unsigned char c);
 int shp_ShowShapeFromBankMode2(int x, int y, int surface, void* bank, int idx);
 int d2_GetResourceBankEntry(int obj, unsigned int idx);
 int d2_FindResourceByName(const char* name);
-int d2_SetCurrentFont(int font);
+int d2_SelectFont(int font);
 void d2_SetTextColor(unsigned char r, unsigned char g, unsigned char b);
-int d2_RenderWrappedText();
+int d2_DrawWordWrappedText();
 void d2_AddDirtyRect();
 void d2_DrawWindow(int a0, int a1);
 void d2_StepFadeOverlay(void* s);
@@ -159,7 +159,7 @@ void d2_RenderAllElements(int clearAll)
 			case 1:
 				if (((D2_CONTROL_VIEW_GOLD*) ent)->overlay_sprite_resource_id != -1) {
 					font = d2_GetResourceData(((D2_CONTROL_VIEW_GOLD*) ent)->overlay_sprite_resource_id);
-					d2_DrawShapeFrame(
+					d2_DrawSpriteFromSet(
 						dx + ((D2_CONTROL_VIEW_GOLD*) ent)->overlay_sprite_offset_x,
 						dy + ((D2_CONTROL_VIEW_GOLD*) ent)->overlay_sprite_offset_y,
 						surf,
@@ -210,7 +210,7 @@ void d2_RenderAllElements(int clearAll)
 				}
 				else {
 					if (!((D2_CONTROL_VIEW_GOLD*) ent)->f_58) {
-						d2_DrawShapeFrame(dx, dy, surf, ((D2_CONTROL_VIEW_GOLD*) ent)->data.p, 0);
+						d2_DrawSpriteFromSet(dx, dy, surf, ((D2_CONTROL_VIEW_GOLD*) ent)->data.p, 0);
 					}
 					if (((D2_CONTROL_VIEW_GOLD*) ent)->f_2c) {
 						d2_DrawShapeFrameHighlighted(dx, dy, surf, ((D2_CONTROL_VIEW_GOLD*) ent)->data.p, 0);
@@ -230,7 +230,7 @@ void d2_RenderAllElements(int clearAll)
 			case 8:
 				if (((D2_CONTROL_VIEW_GOLD*) ent)->overlay_sprite_resource_id != -1) {
 					font = d2_GetResourceData(((D2_CONTROL_VIEW_GOLD*) ent)->overlay_sprite_resource_id);
-					d2_DrawShapeFrame(
+					d2_DrawSpriteFromSet(
 						dx + ((D2_CONTROL_VIEW_GOLD*) ent)->overlay_sprite_offset_x,
 						dy + ((D2_CONTROL_VIEW_GOLD*) ent)->overlay_sprite_offset_y,
 						surf,
@@ -287,7 +287,7 @@ void d2_RenderAllElements(int clearAll)
 						);
 					}
 					else {
-						d2_DrawShapeFrame(
+						d2_DrawSpriteFromSet(
 							dx,
 							dy,
 							surf,
@@ -297,7 +297,7 @@ void d2_RenderAllElements(int clearAll)
 					}
 				}
 				else {
-					d2_DrawShapeFrame(
+					d2_DrawSpriteFromSet(
 						dx,
 						dy,
 						surf,
@@ -327,8 +327,8 @@ void d2_RenderAllElements(int clearAll)
 							f = 0.99f;
 						}
 						sprintf(buf, "%d%%", (int) (f * 100.0));
-						d2_SetCurrentFont(d2_DefaultFontId + 1);
-						d2_RenderWrappedText(
+						d2_SelectFont(d2_DefaultFontId + 1);
+						d2_DrawWordWrappedText(
 							dx,
 							dy + ((D2_CONTROL_VIEW_GOLD*) ent)->height - 0xf,
 							*(unsigned short*) (((D2_CONTROL_VIEW_GOLD*) ent)->data.p + 6),
@@ -341,7 +341,7 @@ void d2_RenderAllElements(int clearAll)
 				}
 				if (ent[0x7c]) {
 					if (((D2_CONTROL_VIEW_GOLD*) ent)->font) {
-						d2_SetCurrentFont(((D2_CONTROL_VIEW_GOLD*) ent)->font);
+						d2_SelectFont(((D2_CONTROL_VIEW_GOLD*) ent)->font);
 					}
 					if (((D2_CONTROL_VIEW_GOLD*) ent)->parent.s32) {
 						d2_SetClipRect(left, top, right, bottom);
@@ -375,7 +375,7 @@ void d2_RenderAllElements(int clearAll)
 					else {
 						v = dy - 1;
 					}
-					d2_RenderWrappedText(
+					d2_DrawWordWrappedText(
 						t,
 						v,
 						((D2_CONTROL_VIEW_GOLD*) ent)->width,
@@ -440,7 +440,7 @@ void d2_RenderAllElements(int clearAll)
 				if (((D2_CONTROL_VIEW_GOLD*) ent)->mode == 2) {
 					((D2_CONTROL_VIEW_GOLD*) ent)->mode = 1;
 				}
-				d2_SetCurrentFont(((D2_CONTROL_VIEW_GOLD*) ent)->font);
+				d2_SelectFont(((D2_CONTROL_VIEW_GOLD*) ent)->font);
 				flags = 0;
 				if (((D2_CONTROL_VIEW_GOLD*) ent)->f_2c) {
 					flags = 2;
@@ -464,7 +464,7 @@ void d2_RenderAllElements(int clearAll)
 						((D2_CONTROL_VIEW_GOLD*) ent)->f_1e2
 					);
 				}
-				d2_RenderWrappedText(
+				d2_DrawWordWrappedText(
 					dx,
 					dy,
 					((D2_CONTROL_VIEW_GOLD*) ent)->width,
@@ -474,7 +474,7 @@ void d2_RenderAllElements(int clearAll)
 					flags
 				);
 				d2_AddDirtyRect(dx, dy, ((D2_CONTROL_VIEW_GOLD*) ent)->width, ((D2_CONTROL_VIEW_GOLD*) ent)->height);
-				d2_SetCurrentFont(d2_DefaultFontId);
+				d2_SelectFont(d2_DefaultFontId);
 				break;
 			case 0x44:
 				d2_StepFadeOverlay(((D2_CONTROL_VIEW_GOLD*) ent)->data.vp);

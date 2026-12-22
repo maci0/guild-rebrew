@@ -27,7 +27,6 @@ void d2_SetForm(int, int);
 int d2_GetWindowListItem(int, int, int);
 int io_AppendText(char*, ...);
 int main_RunFrameLoop(void*, int);
-int d2_DrawPanelFrame(int, int, int);
 void d2_CreateButtonRow(int, int, int*, int, ...);
 void d2_PopulateGeldleiheRows(void*, int, int, int);
 void d2_SetElementEnabled(int, int);
@@ -58,7 +57,7 @@ int gm_SumQueryEntryValues(int containerId);
 #define WECHSEL_BUTTON1 (*(int*) ((char*) txt_TextEntries + 0x6418))
 #define WECHSEL_BUTTON2 (*(int*) ((char*) txt_TextEntries + 0xff58))
 #define WECHSEL_ACCEPT 0
-#define WECHSEL_FRAME d2_DrawWindowFrame
+#define WECHSEL_FRAME d2_DrawPanelFrame
 #define WECHSEL_TEXT d2_ShowTxt
 #define WECHSEL_VISIBLE d2_SetSlotVisibility
 #define WECHSEL_CLEAR d2_ResetSelectedControl

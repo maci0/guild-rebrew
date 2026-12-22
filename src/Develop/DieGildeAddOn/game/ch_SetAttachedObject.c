@@ -3,7 +3,7 @@ int d3_GetContextIndex(char*);
 void d3_SelectSceneContext(int, int);
 char* d3_CreateSceneModelObject(int, float*, float*, int);
 void d3_UpdateObjectLighting(char*);
-void d3_AttachObjectBone(char*, char*);
+void d3_StartChildAnimByName(char*, char*);
 extern int d3_CurrentContextIndex;
 /* ADDRESS: GOLD 0x00406c60 */
 /* ADDRESS: GOLDDE 0x00406c60 */
@@ -41,13 +41,13 @@ void ch_SetBodyAttachment(char* owner, int selector, int id)
 		((D3_OBJECT*) *slot)->scene_kind = 5;
 		d3_UpdateObjectLighting(*slot);
 		if (selector == 1) {
-			d3_AttachObjectBone(*slot, "d3_LeftHand");
+			d3_StartChildAnimByName(*slot, "d3_LeftHand");
 		}
 		else if (selector == 2) {
-			d3_AttachObjectBone(*slot, "d3_RightHand");
+			d3_StartChildAnimByName(*slot, "d3_RightHand");
 		}
 		else if (selector == 3) {
-			d3_AttachObjectBone(*slot, "d3_Head");
+			d3_StartChildAnimByName(*slot, "d3_Head");
 		}
 		d3_SelectSceneContext(previous, 1);
 		return;

@@ -108,7 +108,7 @@ extern char* cut_FindCutsceneById(int);
 extern void d2_ShowStatusBanner(char*);
 extern void d2_ProcessMouseInput();
 extern void d2_UpdateBuildingCameraAndUi(unsigned int);
-extern void ReportClientMessage(const char*);
+extern void ReportMessage(const char*);
 extern void d2_UpdateActionPopupFocus();
 extern void he_RunQueuedActions();
 /* takes Quad4* stamp; void* keeps this header-free view; caller passes gm_SyncGameTime */
@@ -208,7 +208,7 @@ extern void d3_UpdateControllableBoxHighlights(void);
 extern void d3_UpdateSelectionBoxHighlights(void);
 extern void d3_DrawDragSelectionBox(void);
 extern int d2_LockSurface(char*);
-extern int d3_UnlockSurfaceHandle(void*);
+extern int d2_UnlockSurface(void*);
 extern void d2_DrawAllSprites(void);
 extern void d2_TickFadeOverlays(void);
 extern void d2_RenderFloatingMessages(void);
@@ -303,7 +303,7 @@ int main_RunFrameLoop(int handler_fn, unsigned int flags)
 				 handler_slot_address < (int) main_FrameHandlerStack + 0x400;
 				 handler_slot_address += 8) {
 				if (*(int*) handler_slot_address == handler_fn) {
-					ReportClientMessage(str_MASTER_Function_already_registrated);
+					ReportMessage(str_MASTER_Function_already_registrated);
 					result = 0;
 					break;
 				}
@@ -501,7 +501,7 @@ int main_RunFrameLoop(int handler_fn, unsigned int flags)
 		if (g_624584 != 0) {
 			d2_RenderAllElements();
 		}
-		d3_UnlockSurfaceHandle((void*) d2_ScreenSurface);
+		d2_UnlockSurface((void*) d2_ScreenSurface);
 		d2_DrawAllSprites();
 	}
 	else if (d2_InsideBuildingActive != 0) {
@@ -542,7 +542,7 @@ int main_RunFrameLoop(int handler_fn, unsigned int flags)
 			}
 			d2_DrawStatusBannerText();
 			d2_UpdateMouseCursorOffset();
-			d3_UnlockSurfaceHandle((void*) d2_ScreenSurface);
+			d2_UnlockSurface((void*) d2_ScreenSurface);
 		}
 		dd_PresentDrawingBuffer();
 	}

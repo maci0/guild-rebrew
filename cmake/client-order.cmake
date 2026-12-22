@@ -42,7 +42,7 @@ function(rebrew_client_path_order sources)
     d2_NoOp.c
     d2_PopulateSubformListA.c
     d2_PopulateSubformListB.c
-    d2_RunAbductionDialog.c
+    d2_RunKerkerZelleMenu.c
     d2_RunAmtChamberMenuEntry.c
     d2_RunChooseMissionDialogGold.c
     d2_RunIntroCutsceneGate.c

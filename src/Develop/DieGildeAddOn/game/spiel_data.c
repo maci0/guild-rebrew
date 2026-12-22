@@ -272,7 +272,7 @@ unsigned char g_spiel_byte_table[16] = {
 	0x00,
 };
 
-/* Entity query filter defaults (gm_ff_Objekt, gm_StartFilteredEntitySearch,
+/* Entity query filter defaults (gm_QueryEntities, gm_StartFilteredEntitySearch,
  * gm_NextEntityQueryMatch, spiel_dumpD.c); 0xff / -1 / 0x7fff mean "any". */
 unsigned char gm_FilterBuildingType = 0xff;
 

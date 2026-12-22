@@ -55,7 +55,7 @@ int plt_FindPlantInfo(int a);
 void d3_DestroyObject(int a);
 int d3_LoadObjectFile(char* path, void* stream, char* parent);
 void d3_VisitObjectAttachments(int a, int p);
-void ReportClientMessage(char* a);
+void ReportMessage(char* a);
 void d2_ClearRadioGroup(int a);
 void d2_DestroyForm(int a);
 #include "Develop/Units/d2.v1/d2_gui.h"
@@ -292,7 +292,7 @@ void ob_HandleBepflanzung(char* building)
 					"ob_HandleBepflanzung(): Could not load 3D-Objekt-roup '%s'...",
 					preview_object_path
 				);
-				ReportClientMessage(load_error_message);
+				ReportMessage(load_error_message);
 				d2_DialogCloseRequested = 1;
 			}
 			else {

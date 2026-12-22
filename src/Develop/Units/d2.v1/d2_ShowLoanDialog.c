@@ -53,6 +53,8 @@ int main_RunFrameLoop(void*, int);
 #define ADDR_1015F58 ((int) d2_Windows + 0x18)
 #endif
 /* ADDRESS: GOLDTL 0x005a4490 */
+/* ADDRESS: GOLD 0x0059b2b0 */
+/* ADDRESS: GOLDDE 0x0059b160 */
 /* ADDRESS: GOLDDETL 0x005891a0 */
 void d2_ShowLoanDialog(char* p)
 {

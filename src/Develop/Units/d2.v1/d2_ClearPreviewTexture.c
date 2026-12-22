@@ -6,6 +6,8 @@ extern int d2_CityMapPreviewSurface;
 int d2_ReleaseSurface(char* surface);
 #endif
 
+/* ADDRESS: GOLD 0x005bc240 */
+/* ADDRESS: GOLDDE 0x005bc0f0 */
 /* ADDRESS: GOLDDETL 0x005a9f30 */
 void d2_ClearPreviewTexture(void)
 {

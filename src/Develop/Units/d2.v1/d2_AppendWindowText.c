@@ -8,8 +8,8 @@
 
 extern char s_005fe7ac[]; /* 0x005fe7ac */
 
-void ReportClientMessage(const char* msg);
-int d2_CalcTextWidth(char* s, int font);
+void ReportMessage(const char* msg);
+int d2_MeasureTextWidth(char* s, int font);
 void d2_ReorderControlInWindow(int slot, GuiWin* parent);
 
 /* ADDRESS: GOLDDE 0x00473980 */
@@ -23,7 +23,7 @@ int d2_AppendWindowText(int x, int y, char* text, int win)
 		return -1;
 	}
 	if (w->count >= 0x180) {
-		ReportClientMessage(s_005fe7ac);
+		ReportMessage(s_005fe7ac);
 		return -1;
 	}
 	id = d2_AllocGuiElement();
@@ -37,7 +37,7 @@ int d2_AppendWindowText(int x, int y, char* text, int win)
 	d2_Controls[id].kind = 0x46;
 	d2_Controls[id].x = w->x + x;
 	d2_Controls[id].y = w->y - (short) w->scroll + y;
-	d2_Controls[id].w = d2_CalcTextWidth(text, d2_Controls[id].font) + 0x60;
+	d2_Controls[id].w = d2_MeasureTextWidth(text, d2_Controls[id].font) + 0x60;
 	d2_Controls[id].f16 = d2_FontHeight;
 	d2_Controls[id].f1c = 2;
 	d2_Controls[id].parent = (void*) w;

@@ -6,7 +6,7 @@
 extern GuiEnt** d2_ZOrderStack;
 
 #if defined(REBREW_GOLDDE)
-void ReportClientMessage(char*);
+void ReportMessage(char*);
 
 /* ADDRESS: GOLDDE 0x004730e0 */
 void d2_ReorderControlInWindow(int index, char* owner)
@@ -33,7 +33,7 @@ void d2_ReorderControlInWindow(int index, char* owner)
 		}
 	}
 	if (i < 0) {
-		ReportClientMessage("Toby, wir haben ein Problem...");
+		ReportMessage("Toby, wir haben ein Problem...");
 		return;
 	}
 	memmove(&((char**) d2_ZOrderStack)[i + 2], &((char**) d2_ZOrderStack)[i + 1], 0xbf8 - i * 4);

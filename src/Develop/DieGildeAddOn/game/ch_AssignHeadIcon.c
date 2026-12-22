@@ -27,6 +27,8 @@ extern char str_s_HEAD_i_ICON_bmp[];
 HEAD_SET* gm_SelectEntityHeadSet(int id);
 
 /* ADDRESS: GOLDTL 0x004fdfe0 */
+/* ADDRESS: GOLD 0x004fb890 */
+/* ADDRESS: GOLDDE 0x004fb890 */
 /* ADDRESS: GOLDDETL 0x004e9a60 */
 void ch_AssignHeadIcon(Figure* f)
 {

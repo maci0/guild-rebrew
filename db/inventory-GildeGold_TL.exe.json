@@ -204,6 +204,20 @@
     "name": "fcn.00402910"
   },
   {
+    "va": 4205984,
+    "size": 3,
+    "name": "fcn.00402da0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 3,
+        "reason": "Native code ends before alignment padding; the preceding matched row has the same reviewed size",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T19:47:03.945987+00:00"
+      }
+    ]
+  },
+  {
     "va": 4206000,
     "size": 777,
     "name": "fcn.00402db0"
@@ -2276,8 +2290,31 @@
   },
   {
     "va": 4273504,
-    "size": 544,
-    "name": "fcn.00413560"
+    "size": 416,
+    "name": "fcn.00413560",
+    "extent_history": [
+      {
+        "old_size": 544,
+        "new_size": 416,
+        "reason": "Native code ends before alignment padding; the preceding matched row has the same reviewed size",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T19:47:03.945987+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4273920,
+    "size": 1,
+    "name": "fcn.00413700",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 1,
+        "reason": "Native code ends before alignment padding; the preceding matched row has the same reviewed size",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T19:47:03.945987+00:00"
+      }
+    ]
   },
   {
     "va": 4273936,
@@ -12247,6 +12284,20 @@
     "name": "fcn.004b22d0"
   },
   {
+    "va": 4924160,
+    "size": 6,
+    "name": "fcn.004b2300",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 6,
+        "reason": "Native code ends before alignment padding; the preceding matched row has the same reviewed size",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T19:47:03.945987+00:00"
+      }
+    ]
+  },
+  {
     "va": 4924176,
     "size": 50,
     "name": "fcn.004b2310"
@@ -18428,6 +18479,20 @@
     "va": 5272240,
     "size": 144,
     "name": "fcn.005072b0"
+  },
+  {
+    "va": 5272384,
+    "size": 6,
+    "name": "fcn.00507340",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 6,
+        "reason": "Native code ends before alignment padding; the preceding matched row has the same reviewed size",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-22T19:47:03.945987+00:00"
+      }
+    ]
   },
   {
     "va": 5272400,

@@ -128,7 +128,7 @@ int ch_Update(void)
 			}
 		}
 		if (*p != 0 && *(int*) (*p + 0x88) != *(int*) (*(char**) (*p + 0x34) + CH_UPDATE_SCENE_OFF)) {
-			ReportClientMessage(str_ch_Update_invalid_c_universe);
+			ReportMessage(str_ch_Update_invalid_c_universe);
 		}
 	}
 	ch_UpdateFades();

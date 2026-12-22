@@ -14,7 +14,7 @@ extern unsigned int d3_ShadowMaxTextureSize;
 /* clang-format on */
 extern int* d3_InteriorSupermap;
 
-void gv_Free3Fields(int* slot);
+void d3sm_Destroy(int* slot);
 
 /* ADDRESS: GOLDTL 0x00456cf0 */
 /* ADDRESS: GOLDDETL 0x0044c4b0 */
@@ -34,7 +34,7 @@ void d3s_ReleaseCache(void)
 	(*(int*) &d3_ShadowTextureSize) = 0;
 	d3s_FreeCache();
 	if (d3_InteriorSupermap != 0) {
-		gv_Free3Fields(d3_InteriorSupermap);
+		d3sm_Destroy(d3_InteriorSupermap);
 		d3_InteriorSupermap = 0;
 	}
 }

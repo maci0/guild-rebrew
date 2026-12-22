@@ -7,7 +7,7 @@
 /* clang-format on */
 #if defined(REBREW_GOLD)
 int d2_GetResourceBankEntry(int, unsigned int);
-int d2_CalcTextWidth(const char*, int);
+int d2_MeasureTextWidth(const char*, int);
 /* clang-format off */
 #include <string.h>
 /* clang-format on */
@@ -29,7 +29,7 @@ void d2_SetControlText(int id, char* text)
 		data = (int) entry->data;
 		left = (char*) d2_GetResourceBankEntry(data, 0);
 		right = (char*) d2_GetResourceBankEntry(data, 1);
-		id = d2_CalcTextWidth(text, d2_DefaultFontId) + ((SHP_SHAPE_HEADER*) right)->f_6.u16 + 4 +
+		id = d2_MeasureTextWidth(text, d2_DefaultFontId) + ((SHP_SHAPE_HEADER*) right)->f_6.u16 + 4 +
 			 ((SHP_SHAPE_HEADER*) left)->f_6.u16;
 		strncpy((char*) entry + 0x7c, text, 0x3f);
 		d2_Controls[idx].w = id;
@@ -41,7 +41,7 @@ void d2_SetControlText(int id, char* text)
 	strncpy((char*) &d2_Controls[idx] + 0x7c, text, 0x3f);
 	entry = &d2_Controls[idx];
 	if (*(int*) ((char*) entry + 0x5c) == 0) {
-		d2_Controls[idx].w = (d2_CalcTextWidth(text, entry->font) + id + 6);
+		d2_Controls[idx].w = (d2_MeasureTextWidth(text, entry->font) + id + 6);
 	}
 	else {
 		entry->w = id;

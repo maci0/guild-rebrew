@@ -10,7 +10,7 @@ void* vfs_Tfopen(const char*, const char*, void*);
 int vfs_ReadDwordTL(void*, void*);
 char* m_alloc(int, char*);
 int bio_rd_array_quick(void*, int, void**);
-void ReportClientMessage(const char*);
+void ReportMessage(const char*);
 void CloseVfsStream(void*);
 
 typedef struct {
@@ -48,7 +48,7 @@ char* d3_LoadObjectAnim(char* path, char* object, char loop)
 				((((unsigned char*) r)[0x34] ^ ((unsigned char) loop << 1)) & 2) ^ ((unsigned char*) r)[0x34];
 			n = bio_rd_array_quick(h, 0x58, (void**) (r + 0x40));
 			if (n != ((D3_OBJECT_ANIMATION*) r)->f_0) {
-				ReportClientMessage("d3_LoadObjectAnim: Wrong number of KeyFrames in saved array!");
+				ReportMessage("d3_LoadObjectAnim: Wrong number of KeyFrames in saved array!");
 			}
 			*(int*) (((D3_OBJECT_ANIMATION*) r)->f_40.p + (((D3_OBJECT_ANIMATION*) r)->f_0 - 1) * 0x58) =
 				*(int*) (((D3_OBJECT_ANIMATION*) r)->f_40.p + (((D3_OBJECT_ANIMATION*) r)->f_0 - 2) * 0x58);

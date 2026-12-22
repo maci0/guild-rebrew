@@ -22,7 +22,7 @@ char* vfs_ReadCString(void* stream, char* dst);
 int vfs_ReadDword(void* stream, void* dst);
 int vfs_ReadDwordTL(void* stream, void* dst);
 void vfs_ReadVec3(void* stream, void* dst);
-void ReportClientMessage(const char* msg);
+void ReportMessage(const char* msg);
 void d3_SetNodePosition(char* object, int* vector);
 void d3_SetObjectRotation(char* object, int* vector);
 char* d3_NextVisibleSceneNode(char* object);
@@ -33,7 +33,7 @@ int d3_GetSceneVersionSlotCount(unsigned version);
 char* rd_object(void* stream, char* parent, unsigned int version, unsigned char resources);
 char* d3_int_io_LoadFloor(void* stream, int version);
 void d3sm_Rebuild(char* resource, int mode);
-void gv_Free3Fields(int* slot);
+void d3sm_Destroy(char* object);
 int _strcmpi(const char* a, const char* b);
 
 /* Reader scratch. The reference frame reserves sixteen bytes for it and never
@@ -190,7 +190,7 @@ char d3_LoadScene(const char* filename, void* stream, SCENE_PROGRESS progress)
 		}
 	}
 	else {
-		ReportClientMessage("Scene too old... Sorry!");
+		ReportMessage("Scene too old... Sorry!");
 	}
 	if (stream == 0) {
 		CloseVfsStream(s);
@@ -217,7 +217,7 @@ char d3_LoadScene(const char* filename, void* stream, SCENE_PROGRESS progress)
 		}
 	}
 	else if (d3_InteriorSupermap != 0) {
-		gv_Free3Fields((int*) d3_InteriorSupermap);
+		d3sm_Destroy((char*) d3_InteriorSupermap);
 		d3_InteriorSupermap = 0;
 	}
 	universe = (char*) d3_ActiveScene;

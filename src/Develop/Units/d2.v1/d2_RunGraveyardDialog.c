@@ -18,7 +18,7 @@ typedef struct Elem {
 	char pad[0x10];
 } Elem;
 
-void* FindSlotEntryFiltered(int a, unsigned char* rec, void* prev, void* filter, int mask);
+void* gv_FindSlotEntryFiltered(int a, unsigned char* rec, void* prev, void* filter, int mask);
 int gm_GetEntitySlotIndex(char* a, Elem* e);
 int gv_FindEntityGraveSlot(int a, unsigned char** out1, void** out2);
 void io_FormatTextBuffer(void* dest, int id, ...);
@@ -39,7 +39,7 @@ void d2_RunGraveyardDialog(unsigned char* input)
 	unsigned char* rec;
 	void* obj;
 
-	obj = FindSlotEntryFiltered(
+	obj = gv_FindSlotEntryFiltered(
 		((int) &gm_EntitySlotTable + (*(unsigned short*) &gm_LocalPlayerSlot) * 0x21c),
 		input,
 		0,

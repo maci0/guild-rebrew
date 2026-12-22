@@ -46,7 +46,7 @@ void d3_PrecacheObjectTextures(char* object)
 					resource = *(void**) (texture + d3_RESOURCE_OFFSET);
 					if (resource != 0 && !(texture[d3_FLAG_OFFSET] & d3_FLAG_BIT)) {
 #ifdef REBREW_GOLD
-						d3d_PrecacheTexture(resource);
+						d3_PrecacheTexture(resource);
 #else
 						((int(__stdcall*)(void*))(*(void***) resource)[9])(resource);
 #endif

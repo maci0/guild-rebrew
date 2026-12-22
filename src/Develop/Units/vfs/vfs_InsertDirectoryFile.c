@@ -42,7 +42,7 @@ typedef struct VFS_DIR {
 #define vfs_ServerItemPool vfs_ItemPool
 extern const char str_dot_BIN5[];
 VFS_FILE* vfs_FindFile(const char*, VFS_DIR*, VFS_DIR**, char);
-char* vfs_GetDirPath(VFS_DIR*, VFS_DIR*, char*);
+char* vfs_BuildDirPath(VFS_DIR*, VFS_DIR*, char*);
 
 /* Inferred name: inserts or updates sorted/pending directory file records. */
 /* ADDRESS: GOLDDE 0x0042ef10 */
@@ -236,15 +236,15 @@ void vfs_AddFile(
 			char old_path[0x400] = "";
 			char new_path[0x400] = "";
 
-			vfs_GetDirPath(dir, g_vfs_root, dir_path);
+			vfs_BuildDirPath(dir, g_vfs_root, dir_path);
 			if (it->source != 0) {
-				vfs_GetDirPath(it->source, g_vfs_root, old_path);
+				vfs_BuildDirPath(it->source, g_vfs_root, old_path);
 				*strrchr(old_path, '/') = 0;
 				strcat(old_path, str_dot_BIN5 + it->archive * 6);
 				strcat(old_path, " ");
 			}
 			if (source != 0) {
-				vfs_GetDirPath(source, g_vfs_root, new_path);
+				vfs_BuildDirPath(source, g_vfs_root, new_path);
 				*strrchr(new_path, '/') = 0;
 				strcat(new_path, str_dot_BIN5 + archive * 6);
 			}

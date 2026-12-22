@@ -52,6 +52,8 @@ int d2_AddElementToWindow(int x, int y, int id, int win);
 int d2_CreateChildWindow(int x, int y, int cx, int cy, int flags, int win);
 char* gm_SearchTable67(int);
 
+/* ADDRESS: GOLD 0x005bc570 */
+/* ADDRESS: GOLDDE 0x005bc420 */
 /* ADDRESS: GOLDDETL 0x005aa260 */
 int d2_RunGeldInfoDialog(void)
 {

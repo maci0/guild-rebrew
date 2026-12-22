@@ -51,7 +51,7 @@ void init_SetPflanzenMap(char* slot, int mode)
 	obj = ((void* (*)(char*, int, int) ) d3_LoadObjectFile)(model_path, 0, 0);
 	if (obj == NULL) {
 		sprintf(text_buffer, s_6815c8, model_path);
-		ReportClientMessage(text_buffer);
+		ReportMessage(text_buffer);
 		return;
 	}
 	*(char**) (slot + 0x14) = obj;

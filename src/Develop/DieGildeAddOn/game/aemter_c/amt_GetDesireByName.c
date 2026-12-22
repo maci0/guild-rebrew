@@ -11,7 +11,7 @@ void d3_GetObjectWorldPosition(char* a, int b);
 void d3_ComputeObjectYawToTarget(float* out, int obj);
 void cm_SendCopyEntityData(int a1);
 
-void ReportClientMessage(const char*);
+void ReportMessage(const char*);
 int gm_RandomMod(int);
 int d3_SelectSceneContext(int, int);
 int d3_TransformPoint(char*, char*, int*);

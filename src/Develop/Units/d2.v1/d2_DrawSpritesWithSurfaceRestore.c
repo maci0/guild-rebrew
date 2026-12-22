@@ -6,7 +6,7 @@ extern void dd_PresentDrawingBuffer(void);
 #define BACK (*(D2_SURF_VIEW**) 0x6ed92c)
 /* ADDRESS: GOLD 0x0046cfc0 */
 /* ADDRESS: GOLDDE 0x0046cfd0 */
-void d2_DrawSpritesWithSurfaceRestore(int arg)
+void d2_SetBackdropResource(int arg)
 {
 	d2_DrawResource(0, 0, arg, d2_ScreenSurface);
 	d2_BlitSurfaceToSurface(0, 0, ((int*) FRONT)[1], ((int*) FRONT)[2], FRONT, 0, 0, BACK);

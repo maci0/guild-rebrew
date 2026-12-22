@@ -28,7 +28,7 @@ unsigned short* gm_StartFilteredEntitySearch(int arg_count, ...);
 int gm_EntityAccumulate(void* entity);
 void io_FormatTextBuffer(char* output, int format_selector, ...);
 int d2_ShowTxt(D2_TEXT_COORD x, D2_TEXT_COORD y, char* text, int win);
-void d2_AssignElementFont(int id, int value);
+void d2_SetElementFont(int id, int value);
 void d2_SetControlText(int id, char* text);
 /* ADDRESS: GOLD 0x005aa850 */
 /* ADDRESS: GOLDDE 0x005aa700 */
@@ -90,13 +90,13 @@ void d2_InitWorkerOverlaySlots(char* window_context, char* building)
 		}
 		element_id = d2_ShowTxt(0, cart_index * 0x78 + 0x48, label_text, d2_CurrentWindowId);
 		g_6f40bc[cart_index] = element_id;
-		d2_AssignElementFont(element_id, 0x56);
+		d2_SetElementFont(element_id, 0x56);
 		if (building != display_entity) {
 			element_id = d2_AddElementToWindow(0, cart_index * 0x78 + 0x5a, 5, d2_CurrentWindowId);
 			g_6f40b0[cart_index] = element_id;
 			d2_Controls[element_id].field_004c = 1;
 			d2_Controls[g_6f40b0[cart_index]].field_02e8 = display_entity;
-			d2_AssignElementFont(g_6f40b0[cart_index], 0x56);
+			d2_SetElementFont(g_6f40b0[cart_index], 0x56);
 			d2_SetControlText(g_6f40b0[cart_index], g_1440ab4);
 			d2_Controls[g_6f40b0[cart_index]].field_01c0 = 3;
 		}

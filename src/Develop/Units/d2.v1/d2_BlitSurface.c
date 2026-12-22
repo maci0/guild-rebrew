@@ -63,7 +63,7 @@ struct BlitDirectDrawSurface {
 };
 
 int d2_LockSurface(char* s);
-int d3_UnlockSurfaceHandle(void* s);
+int d2_UnlockSurface(void* s);
 #else
 int d2_LockSurface(BlitSurf* s);
 int d2_UnlockSurface(BlitSurf* s);
@@ -128,10 +128,10 @@ int d2_BlitSurface(int x, int y, int w, int h, BlitSurf* src, int sx, int sy, Bl
 	dstLocked = dst->locked;
 	if ((srcLocked = src->locked, dst->a != 0) && src->a != 0 && dst->flag == 0 && src->flag == 0) {
 		if (dstLocked) {
-			d3_UnlockSurfaceHandle(dst);
+			d2_UnlockSurface(dst);
 		}
 		if (src->locked) {
-			d3_UnlockSurfaceHandle(src);
+			d2_UnlockSurface(src);
 		}
 
 		source.top = y;
@@ -171,13 +171,13 @@ restore_locks:
 		d2_LockSurface((char*) dst);
 	}
 	else {
-		d3_UnlockSurfaceHandle(dst);
+		d2_UnlockSurface(dst);
 	}
 	if (srcLocked) {
 		d2_LockSurface((char*) src);
 	}
 	else {
-		d3_UnlockSurfaceHandle(src);
+		d2_UnlockSurface(src);
 	}
 #else
 	dstLocked = dst->locked;

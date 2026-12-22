@@ -68,6 +68,8 @@ typedef struct {
  * layout, the owner's position block and the per-type fields. */
 /* ADDRESS: GOLDTL 0x005043d0 */
 /* ADDRESS: GOLDDETL 0x004ef750 */
+/* ADDRESS: GOLD 0x00501580 */
+/* ADDRESS: GOLDDE 0x00501580 */
 char* gm_AllocGebaeude(unsigned char geb_type, unsigned short owner)
 {
 	char tmp[0x100];

@@ -39,7 +39,7 @@ int d2_AddWindowText(int x, int y, char* text, int win)
 		return -1;
 	}
 	if (w->count >= 0x180) {
-		ReportClientMessage(s_67d420);
+		ReportMessage(s_67d420);
 		return -1;
 	}
 	id = d2_AllocateElement();

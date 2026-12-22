@@ -30,7 +30,7 @@ int d2_CreateWindow(short, short, short, short, unsigned int);
 int d2_CreateWindow(int a, int b, int c, int d, int e);
 #endif
 int d2_CreateChildWindow(short, short, short, short, unsigned int, int);
-void d2_SetBackgroundTexture(const char* name, int win);
+void d2_SetBackgroundTexture(char* name, int win);
 int d2_FindResourceByName(const char* name);
 int d2_AddElementToWindow(short, short, int, int);
 int txt_FindEntryIndex(const char*);
@@ -49,8 +49,11 @@ int d2_AddWindowValueGauge(
 #else
 int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int win);
 #endif
-void d2_MoveElement(short, short, int);
+#if defined(REBREW_GOLD)
+void d2_PositionControl(short, short, int);
+#else
 void d2_PositionControl(int x, int y, int slot);
+#endif
 
 #define I32(p) (*(int*) (p))
 #define S16(p) (*(short*) (p))
@@ -197,7 +200,7 @@ int d2_LoadForm(short x, short y, char* name)
 				}
 				*winSlot = windowID;
 				if (form_v2_parent_slot[0x7c]) {
-					d2_LoadBackgroundTexture(form_v2_parent_slot + 0x7c, d2_CurrentWindowId);
+					d2_SetBackgroundTexture(form_v2_parent_slot + 0x7c, d2_CurrentWindowId);
 				}
 				current = (char*) &d2_Windows[d2_CurrentWindowId];
 				if ((U8(current + 0xc) & 1) && F32(form_v2_parent_slot + 0xbc) == flt_0_0) {
@@ -327,10 +330,10 @@ int d2_LoadForm(short x, short y, char* name)
 	strcpy((char*) (dialogOff + ((int) d2_Forms + 0x22c)), name);
 	window = (char*) &d2_Windows[I32(dialogOff + 0xfb1024)];
 	if (x != 0 && y != 0) {
-		d2_MoveElement(x, y, I32(window + 0x26c));
+		d2_PositionControl(x, y, I32(window + 0x26c));
 	}
 	if ((int) S16(window + 4) + S16(window + 8) > (int) S16(((int) &d2_ViewportWidth))) {
-		d2_MoveElement((S16(((int) &d2_ViewportWidth)) - S16(window + 8)), S16(window + 6), I32(window + 0x26c));
+		d2_PositionControl((S16(((int) &d2_ViewportWidth)) - S16(window + 8)), S16(window + 6), I32(window + 0x26c));
 	}
 	return slot;
 }

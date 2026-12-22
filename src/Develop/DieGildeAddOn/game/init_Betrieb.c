@@ -20,7 +20,7 @@ OBJECT_INSTANCE* gm_NextEntityQueryMatch(void);
 float eval_ObjektPreis2Credits(int id, int a1);
 int gm_GetStorageSlotCapacity(char* slot, int unused);
 int cm_SendSellObjekt(int targetId, int buildingId, int itemId, int amount, unsigned char marketId, int flags);
-void ReportClientMessage(const char* msg);
+void ReportMessage(const char* msg);
 
 /* ADDRESS: GOLDTL 0x00512b40 */
 /* ADDRESS: GOLDDETL 0x004fd6e0 */
@@ -99,6 +99,6 @@ void init_Betrieb(unsigned char* building)
 		} while (i < 4);
 	}
 	else {
-		ReportClientMessage("init_Betrieb(): costs are zero");
+		ReportMessage("init_Betrieb(): costs are zero");
 	}
 }

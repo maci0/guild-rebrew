@@ -78,7 +78,7 @@ char* d2_StartScreenFade(int, int, int, int, char*, int, int);
 int ch_DestroyCharacter(char*);
 void* evt_FindScriptById(int);
 int evt_RequestScriptExit(char*);
-void gv_Free3Fields(void*);
+void d3sm_Destroy(void*);
 void d3_DestroySkyLayer(void);
 
 extern int d2_HistoryMessageBoxForm;
@@ -336,7 +336,7 @@ int d2_RunParentProfessionSelection(void)
 		evt_WaitForScriptExit(oldSound);
 	}
 	if (*(int*) (d3_ActiveScene + 0xb0) != 0) {
-		gv_Free3Fields((void*) *(int*) (d3_ActiveScene + 0xb0));
+		d3sm_Destroy((void*) *(int*) (d3_ActiveScene + 0xb0));
 		*(int*) (d3_ActiveScene + 0xb0) = 0;
 	}
 	d3_DestroySkyLayer();

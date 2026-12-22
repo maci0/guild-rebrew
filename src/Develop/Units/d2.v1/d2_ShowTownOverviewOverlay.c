@@ -10,14 +10,14 @@ typedef struct D2_SURFACE_DIM {
 
 int d2_ClearSurface(char* surface);
 int d2_LockSurface(char* s);
-void d3_UnlockSurfaceHandle(void* s);
+void d2_UnlockSurface(void* s);
 void d2_BlitSurfaceToSurface(int src_x, int src_y, int width, int height, int src, int dst_x, int dst_y, int dst);
-void* d2_CreateOverlaySprite(int x, int y, int w, int h, char* textureName, int duration, int flags);
+void* d2_StartScreenFade(int x, int y, int w, int h, char* textureName, int duration, int flags);
 int main_RunFrameLoop(void* handler_fn, int flags);
 
 /* ADDRESS: GOLD 0x00524050 */
 /* ADDRESS: GOLDDE 0x00524010 */
-void d2_ShowTownOverviewOverlay(void)
+void d2_RestoreHudPanels(void)
 {
 	void* sprite;
 	D2_SURFACE_DIM* dst;
@@ -26,13 +26,13 @@ void d2_ShowTownOverviewOverlay(void)
 	d2_DrawResource(0, 0, d2_HudThemeResourceId, d2_ScreenSurface);
 	if (d2_LockSurface(*(char**) &d2_ScreenSurface) != 0) {
 		d2_RefreshTownView(1, 0);
-		d3_UnlockSurfaceHandle(*(void**) &d2_ScreenSurface);
+		d2_UnlockSurface(*(void**) &d2_ScreenSurface);
 	}
 	dst = *(D2_SURFACE_DIM**) 0x6ed92c;
 	d2_BlitSurfaceToSurface(0, 0, dst->width, dst->height, *(void**) &d2_ScreenSurface, 0, 0, dst);
-	sprite = d2_CreateOverlaySprite(0, 0, d2_ViewportWidth, d2_ScreenHeight, "BLACK", 0, 1);
+	sprite = d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, "BLACK", 0, 1);
 	main_RunFrameLoop(0, 0x1c6);
-	d2_FreeOverlaySprite(sprite);
+	d2_ReleaseOverlaySprite(sprite);
 	d2_CenterWindowAxes(d2_HudTopBarWindowId, 1);
 	d2_BlitSurfaceToSurface(
 		0,

@@ -12,7 +12,7 @@ extern char str_Building_name_too_long_s[27];
 unsigned char* gm_StartFilteredEntitySearch(int, ...);
 unsigned char* gm_FindNextFilteredEntity(void);
 int gm_RandomMod(int);
-void ReportClientMessage(char*);
+void ReportMessage(char*);
 
 #define BUILDING_NAME_FORMAT str_Building_name_too_long_s
 #if defined(REBREW_GOLD)
@@ -87,7 +87,7 @@ void init_AssignBuildingNames(void)
 				}
 				else {
 					sprintf(tmp, BUILDING_NAME_FORMAT, q);
-					ReportClientMessage(tmp);
+					ReportMessage(tmp);
 				}
 			}
 		}

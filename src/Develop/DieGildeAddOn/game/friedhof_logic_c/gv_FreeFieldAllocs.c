@@ -2,7 +2,7 @@
 
 /* Frees a field slot's three allocations: the worker table at +0x1c, the
  * entry table at +0x20, then the slot itself.  The client's gv_UpgradeField
- * (0x4f2060) calls this; the +0x24/+0x28 variant that gv_Free3Fields
+ * (0x4f2060) calls this; the +0x24/+0x28 variant that d3sm_Destroy
  * (0x45b790) frees belongs to a different structure. */
 
 /* ADDRESS: GOLDDETL 0x004de350 */

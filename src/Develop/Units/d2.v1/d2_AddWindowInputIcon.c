@@ -79,7 +79,7 @@ int d2_AddWindowInputIcon(int x, int y, int width, int height, int flags, int wi
 		return -1;
 	}
 	if (par->count >= 0x180) {
-		ReportClientMessage(str_Too_many_objects_on_window);
+		ReportMessage(str_Too_many_objects_on_window);
 		return -1;
 	}
 	id = d2_OpenInputIcon(par->left + x, par->top - par->scroll_y + y, width, height, flags);
@@ -105,7 +105,7 @@ int d2_AddWindowInputIcon(int x, int y, int width, int height, int flags, int wi
 		return -1;
 	}
 	if (par->count >= 0x180) {
-		ReportClientMessage(s_67d420);
+		ReportMessage(s_67d420);
 		return -1;
 	}
 	id = d2_OpenInputIcon(par->left + x, par->top - (*(int*) &par->pad3c[0x21c]) + y, width, height, flags);

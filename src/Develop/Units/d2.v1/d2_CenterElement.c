@@ -34,7 +34,7 @@ void d2_PositionControl(int x, int y, int slot);
 /* clang-format off */
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 /* clang-format on */
-void d2_MoveElement(int x, int y, int slot);
+void d2_PositionControl(int x, int y, int slot);
 #endif
 /* ADDRESS: GOLDDETL 0x0045ca10 */
 /* ADDRESS: GOLD 0x0046c1c0 */
@@ -57,7 +57,7 @@ void d2_CenterElement(int slot)
 			x = d2_ViewportWidth / 2 - *(short*) (s + 0x14) / 2;
 			y = *(short*) (s + 0x12);
 		}
-		d2_MoveElement(x, y, slot);
+		d2_PositionControl(x, y, slot);
 	}
 #else
 	D2_CENTER_ELEMENT_SLOT* s;

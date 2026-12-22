@@ -59,6 +59,8 @@ int d2_SetForm(int, int);
 int d2_GetControlValue(int);
 
 /* ADDRESS: GOLDTL 0x005e6e00 */
+/* ADDRESS: GOLD 0x005da180 */
+/* ADDRESS: GOLDDE 0x005da030 */
 /* ADDRESS: GOLDDETL 0x005c80b0 */
 int d2_RunCardGameDialog(void)
 {

@@ -9,7 +9,7 @@ void d2_ClearOverlaySprites(void)
 	/* Native comparison treats the cursor addresses as signed 32-bit values. */
 	for (p = d2_OverlaySprites; (int) p < (int) (d2_OverlaySprites + 32); p++) {
 		if (*p != 0) {
-			d2_FreeOverlaySprite(*p);
+			d2_ReleaseOverlaySprite(*p);
 			*p = 0;
 		}
 	}

@@ -168,13 +168,13 @@ void msx_FadeMasterVolumeIfTrackActive(float, int);
 #define OBJBYTE (*(unsigned char*) objekt)
 
 #if defined(REBREW_GOLD)
-void* d2_CreateOverlaySprite(int, int, int, int, int, int, int);
-void d2_DrawSpritesWithSurfaceRestore(int);
+void* d2_StartScreenFade(int, int, int, int, int, int, int);
+void d2_SetBackdropResource(int);
 void d2_NoOp(void);
-void d2_FreeOverlaySprite(void*);
+void d2_ReleaseOverlaySprite(void*);
 int d2_GetFormWindow(int, int);
-void d2_SetHudVisibility(int);
-void d2_ShowTownOverviewOverlay(void);
+void d2_UpdateHudVisibility(int);
+void d2_RestoreHudPanels(void);
 int gm_CanEvaluateMaster(void*);
 void gm_BeginPlayerTurn(void);
 void gm_AdvanceGameClock(void);
@@ -182,12 +182,7 @@ extern char str_renovieren[11];
 #define TURN_CALLBACK ((int) gm_BeginPlayerTurn)
 #define TURN_PAUSED_CALLBACK ((int) gm_AdvanceGameClock)
 #define TURN_TRACE_NAME ((int) str_renovieren)
-#define d2_StartScreenFade d2_CreateOverlaySprite
-#define d2_SetBackdropResource d2_DrawSpritesWithSurfaceRestore
 #define d2_ClearBackdropResource d2_NoOp
-#define d2_ReleaseOverlaySprite d2_FreeOverlaySprite
-#define d2_UpdateHudVisibility d2_SetHudVisibility
-#define d2_RestoreHudPanels d2_ShowTownOverviewOverlay
 #define gm_IsNpcEntityState gm_CanEvaluateMaster
 #define TURN_ACCEPT_ACTION 0
 #define TURN_WINDOW_STRIDE 0x3c4

@@ -47,7 +47,7 @@ extern void d3_SetHighlightMode(Byte);
 
 /* ADDRESS: GOLD 0x005d5d90 */
 /* ADDRESS: GOLDDE 0x005d5c40 */
-void d2_RunIntroCutsceneGate(void)
+void d3_ApplyGraphicsOptions(void)
 {
 	Byte shadowOption;
 	unsigned int oldSize;

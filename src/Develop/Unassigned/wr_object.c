@@ -83,7 +83,7 @@ void vfs_WriteByte(int, unsigned char);
 void vfs_WriteCString(int, char*);
 void vfs_WriteVec3(int, float*);
 void vfs_WriteInt(int, int);
-void ReportClientMessage(const char*);
+void ReportMessage(const char*);
 void d3_WriteEventTable(int, void*);
 
 /* ADDRESS: GOLD 0x0044a2c0 */
@@ -189,7 +189,7 @@ void wr_object(int stream, Node* n)
 		}
 		break;
 	default:
-		ReportClientMessage("unknown object type");
+		ReportMessage("unknown object type");
 		break;
 	}
 tail:

@@ -4,8 +4,8 @@ extern unsigned char io_OptShowCursorTxt;
 extern int d2_LastTextHeight;
 extern int d2_LastTextWidth;
 /* clang-format on */
-void d2_SetCurrentFont(int);
-void d2_RenderWrappedText(int, int, int, int, int, char*, int);
+void d2_SelectFont(int);
+void d2_DrawWordWrappedText(int, int, int, int, int, char*, int);
 void d2_AddDirtyRect(int, int, int, int);
 
 /* ADDRESS: GOLD 0x0052e080 */
@@ -13,8 +13,8 @@ void d2_AddDirtyRect(int, int, int, int);
 void d2_DrawHoverTooltip(void)
 {
 	if (d2_HoverTextBuffer[0] && *(char*) &io_OptShowCursorTxt) {
-		d2_SetCurrentFont(0x54);
-		d2_RenderWrappedText(
+		d2_SelectFont(0x54);
+		d2_DrawWordWrappedText(
 			*(short*) 0xf8a674 - 0x36,
 			*(short*) 0xf8a676 + 0x34,
 			0xa0,

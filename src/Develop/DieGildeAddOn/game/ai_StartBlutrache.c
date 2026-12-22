@@ -13,7 +13,7 @@ extern unsigned char* g_entity_ptr;
 extern char* g_entity_type_table;
 unsigned short* gm_QueryEntities(int, int, ...);
 int ai_SelectRankedCandidates(char*, int, char**, int, float, unsigned short*);
-int ai_GatherEligibleEntities(char*, int, char*, float, float, int, unsigned short*);
+int ai_CollectEligibleEntities(char*, int, char*, float, float, int, unsigned short*);
 typedef struct GOLD_ACTION_PROTO {
 	unsigned char kind;
 	unsigned char unknown01[0x24c];
@@ -94,7 +94,7 @@ int ai_StartBlutrache(int action, char* actor, int busy, char* primary_request, 
 		return 0;
 	}
 	eligible_entity_count =
-		ai_GatherEligibleEntities(actor, 4, candidate_filter, 25.0f, 75.0f, host_extension_count, eligible_entity_ids);
+		ai_CollectEligibleEntities(actor, 4, candidate_filter, 25.0f, 75.0f, host_extension_count, eligible_entity_ids);
 	if (!eligible_entity_count) {
 		return 0;
 	}

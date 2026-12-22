@@ -47,9 +47,9 @@ int cm_ExUpdateRelationMatrix(int* packet_words, unsigned char* changed)
 	int lower_adjustment;
 
 	cmd = (CM_RELATION_MATRIX_CMD*) packet_words;
-	source_entity_id = cm_ResolveSpecialEntityId((int) cmd, cmd->source_id);
+	source_entity_id = cm_ResolveSpecialEntityId((char*) cmd, cmd->source_id);
 	cmd->source_id = source_entity_id;
-	target_entity_id = cm_ResolveSpecialEntityId((int) cmd, cmd->target_id);
+	target_entity_id = cm_ResolveSpecialEntityId((char*) cmd, cmd->target_id);
 	cmd->target_id = target_entity_id;
 	kind = cmd->kind;
 

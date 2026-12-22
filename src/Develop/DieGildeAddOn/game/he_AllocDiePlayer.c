@@ -20,7 +20,7 @@ void he_AllocDiePlayer(char* e)
 
 	p = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) e)->f_ac.s32);
 	if (p == 0) {
-		ReportClientMessage("he_AllocDiePlayer: player not found!");
+		ReportMessage("he_AllocDiePlayer: player not found!");
 		he_FreeAction(e);
 		return;
 	}

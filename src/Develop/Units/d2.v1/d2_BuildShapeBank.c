@@ -63,7 +63,7 @@ extern int d2_TextureMemoryBytes;
 
 void* m_alloc(int, char*);
 void m_FreeTracked(void*);
-void ReportClientMessage(char*);
+void ReportMessage(char*);
 int d2_DrawShapeToArgbSurface(int, int, char*, char*);
 int d2_BlitRgb24ShapeToSurface(int, int, char*, char*);
 D2_SHAPE_ENTRY* d2_AllocShapeBuffer(int, int);
@@ -395,7 +395,7 @@ char* d2_BuildShapeBank(char* list)
 	}
 done:
 	if (((D2_SHAPE_BANK*) bank)->count != ((D2_SHAPE_LIST*) list)->count) {
-		ReportClientMessage("Invalid shapebank created...");
+		ReportMessage("Invalid shapebank created...");
 	}
 	return bank;
 }

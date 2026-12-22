@@ -40,7 +40,7 @@ extern int d2_MaxAllocatedElementId;
 extern UI_FIELD* tp_d2_GoldSelectedControl;
 void d2_ClearAnimationSlot(int);
 void d2_DestroyElementWindow(int);
-void d2_DecrementRefcount(int);
+void d2_SubRefcount(int);
 int d2_ReleaseSurface(char*);
 void d2_QueueDirtyRect(int, int, int, int, Window*);
 void d2_AddDirtyRect(int, int, int, int);
@@ -82,7 +82,7 @@ void d2_DestroyElement(int slot)
 			tp_d2_GoldSelectedControl = 0;
 		}
 		if (field->def != -1) {
-			d2_DecrementRefcount(field->def);
+			d2_SubRefcount(field->def);
 		}
 		memset(&d2_UiFields[field_index], 0, sizeof(UI_FIELD));
 		break;
@@ -102,7 +102,7 @@ void d2_DestroyElement(int slot)
 		break;
 	}
 	if (element->kind < 0x40) {
-		d2_DecrementRefcount(element->resource);
+		d2_SubRefcount(element->resource);
 	}
 	parent = element->parent;
 	if (parent) {

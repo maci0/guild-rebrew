@@ -30,7 +30,7 @@ int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue,
 		return -1;
 	}
 	if (window->count >= 0x180) {
-		ReportClientMessage(s_67d420);
+		ReportMessage(s_67d420);
 		return -1;
 	}
 	id = d2_CreateValueGauge(

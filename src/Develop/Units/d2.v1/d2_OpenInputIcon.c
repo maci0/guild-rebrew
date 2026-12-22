@@ -46,7 +46,7 @@ extern char s_67d46c[];
 int d2_FindResourceByName(char* name);
 int d2_MeasureTextWidth(char* s, int font);
 #if defined(REBREW_GOLD)
-int d2_CalcTextWidth(char* s, int font);
+int d2_MeasureTextWidth(char* s, int font);
 #endif
 
 /* ADDRESS: GOLDTL 0x00467240 */
@@ -68,7 +68,7 @@ int d2_OpenInputIcon(int x, int y, int w, int h, unsigned char flags)
 		input_field_slot++;
 	}
 	if (input_field_slot > 0x7f) {
-		ReportClientMessage(str_d2_OpenInputIcon_Too_many_inputs_on_screen);
+		ReportMessage(str_d2_OpenInputIcon_Too_many_inputs_on_screen);
 		return -1;
 	}
 	input_field = &((D2_INPUT_FIELD*) 0xfa6020)[input_field_slot];
@@ -100,7 +100,7 @@ int d2_OpenInputIcon(int x, int y, int w, int h, unsigned char flags)
 		input_field->digits = decimal_digit_count;
 		sprintf(buf, str_0_ii, input_field->digits);
 		sprintf(buf + 8, buf, input_field->f12c * input_field->f140);
-		input_field->w = d2_CalcTextWidth(buf + 8, input_field->font);
+		input_field->w = d2_MeasureTextWidth(buf + 8, input_field->font);
 	}
 	if (flags & 1) {
 		input_field->max = 0x20;
@@ -137,7 +137,7 @@ int d2_OpenInputIcon(int x, int y, int w, int h, unsigned char flags)
 			input_field_slot++;
 		}
 		if (input_field_slot > 0x7f) {
-			ReportClientMessage(s_67d47c);
+			ReportMessage(s_67d47c);
 			return -1;
 		}
 	}

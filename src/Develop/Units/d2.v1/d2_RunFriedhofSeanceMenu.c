@@ -8,6 +8,8 @@ int RegisterStatusText(void*, int, int);
 /* clang-format on */
 
 /* ADDRESS: GOLDDETL 0x00575bc0 */
+/* ADDRESS: GOLD 0x00587960 */
+/* ADDRESS: GOLDDE 0x005876a0 */
 void d2_RunFriedhofSeanceMenu(int a)
 {
 	int v;

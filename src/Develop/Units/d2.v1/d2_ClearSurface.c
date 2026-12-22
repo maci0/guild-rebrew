@@ -50,7 +50,6 @@ typedef struct Tex {
 /* SIZE 0x58 */
 
 int d2_LockSurface(void* surface);
-void d2_UnlockSurface(Tex* tex);
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x004796b0 */
@@ -72,7 +71,7 @@ int d2_ClearSurface(char* surface)
 	}
 	else {
 		if (saved != 0) {
-			d3_UnlockSurfaceHandle(surface);
+			d2_UnlockSurface(surface);
 		}
 		memset(effects, 0, sizeof(effects));
 		effects[20] = 0;
@@ -91,7 +90,7 @@ int d2_ClearSurface(char* surface)
 		d2_LockSurface(surface);
 	}
 	else {
-		d3_UnlockSurfaceHandle(surface);
+		d2_UnlockSurface(surface);
 	}
 	return 1;
 }

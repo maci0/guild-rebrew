@@ -7,7 +7,7 @@
 extern void DispatchLogOutput(const char* msg, int output_mask, int level);
 extern void LogMessageInternal(char* file, unsigned int line, char* msg, int level);
 extern void ReportFatalError(char* modulePath, unsigned int lineNumber, char* message);
-extern void ReportMessage(char* msg);
+extern void ReportMessage(const char* msg);
 
 /* Initialization */
 #ifdef REBREW_SERVERDE

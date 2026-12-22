@@ -29,7 +29,7 @@ void d2_DestroyForm(int);
 
 #if defined(REBREW_GOLD)
 int d2_CreateWindowScrollbar(int, int, int, int, int, int*, int*, int*);
-#define KREDIT_FRAME d2_DrawWindowFrame
+#define KREDIT_FRAME d2_DrawPanelFrame
 #define KREDIT_WINDOW d2_GetFormWindow
 #define KREDIT_SCROLL d2_CreateWindowScrollbar
 #define KREDIT_FORM "locations\\geldleihe\\geldleihe_KreditGeber"

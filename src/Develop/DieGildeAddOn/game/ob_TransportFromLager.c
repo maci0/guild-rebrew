@@ -21,7 +21,7 @@ extern float flt_0_0;                               /* 0x006628a8 */
 extern double dbl_1_0;                              /* 0x006629c8 */
 
 unsigned short* gm_QueryEntities(int, int, ...);
-void ReportClientMessage(const char*);
+void ReportMessage(const char*);
 void cm_StepCommandQueue(void);
 int d2_GetControlValue(int);
 int gm_CheckInventoryCapacity(char*, int, int);
@@ -65,7 +65,7 @@ int ob_TransportFromLager(
 	if (!destination_inventory) {
 		destination_storage_slot = (int) gm_QueryEntities(0, 2, 7, 1, destination_entity_id);
 		if (!destination_storage_slot) {
-			ReportClientMessage("ob_TransportFromLager(): Could not find lager by id...");
+			ReportMessage("ob_TransportFromLager(): Could not find lager by id...");
 			return 0;
 		}
 	}

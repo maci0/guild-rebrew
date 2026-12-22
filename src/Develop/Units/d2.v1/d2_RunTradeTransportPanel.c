@@ -17,12 +17,12 @@ void d2_DispatchTutorialInput(int, char*, int, int);
 int d2_SetForm(int, int);
 int d2_CreateButtonRow(int, int, int*, int, ...);
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int, ...);
-void d2_DrawWindowFrame(int, int, int);
+void d2_DrawPanelFrame(int, int, int);
 int io_AppendText(char*, ...);
 void d2_ResetBuildingUiSlots(void);
 void d2_SetOverlayAnimation(int, int);
 int d2_AddElementToWindow(short, short, int, int);
-void d2_CreateInfoPanelChild(int, int, int, short, int);
+void d2_OpenEntityQuickSlots(int, int, int, short, int);
 int gm_HasActiveSpecialObject(char*, int);
 int d2_BuildProduktionSlotGrid(int, int);
 int d2_LayoutProduktionSlotGrid(int, int, int, int);
@@ -35,7 +35,7 @@ void d2_CloseWindow(int);
 int he_StartHandlungSearch(int, int, int, int, int, ...);
 int d2_AddWindowValueGauge(int, ...);
 int d2_CreateChildWindow(short, short, short, short, int, int);
-int d2_AssignElementFont(int, int);
+int d2_SetElementFont(int, int);
 int he_fn_Handlung(void);
 int gm_NextEntityQueryMatch(void);
 void io_FormatTextBuffer(int, int, ...);
@@ -76,7 +76,7 @@ int gm_ConvertUnitsToAmount(int, unsigned char);
 int cm_RequestClearLagerslot(int, int);
 int d2_RunCityScrollMapDialog(int, int, int, int, int);
 int gm_CheckEntityType(int);
-int d3snd_PlayWorkerOrderVoice(void);
+void d3snd_PlayWorkerOrderVoice(void);
 void gm_CalcEntityInventoryStats(int, int*);
 int main_RunFrameLoop(int, int);
 
@@ -464,7 +464,7 @@ int d2_RunTradeInventoryPanel(int buildingArg, int modeFlags)
 
 			/* 0x5baec2: status-line message id for the current container state */
 			if (*(int*) ((int) &d2_VisitedBuilding) == 0 && *(int*) ((int) &d2_InteriorBuilding) == 0) {
-				d2_DrawWindowFrame(*(int*) ((int) &d2_CurrentWindowId), 0x70b, 0x73f);
+				d2_DrawPanelFrame(*(int*) ((int) &d2_CurrentWindowId), 0x70b, 0x73f);
 			}
 			else {
 				int msg;
@@ -492,10 +492,10 @@ int d2_RunTradeInventoryPanel(int buildingArg, int modeFlags)
 				}
 				/* the native arms push 0x73f when the trade flag is set */
 				if (s1.v3c == 0) {
-					d2_DrawWindowFrame(*(int*) ((int) &d2_CurrentWindowId), msg, 0x741);
+					d2_DrawPanelFrame(*(int*) ((int) &d2_CurrentWindowId), msg, 0x741);
 				}
 				else {
-					d2_DrawWindowFrame(*(int*) ((int) &d2_CurrentWindowId), msg, 0x73f);
+					d2_DrawPanelFrame(*(int*) ((int) &d2_CurrentWindowId), msg, 0x73f);
 				}
 			}
 
@@ -538,7 +538,7 @@ int d2_RunTradeInventoryPanel(int buildingArg, int modeFlags)
 			d2_SetOverlayAnimation(0, 0);
 			d2_SetForm(s1.panel_form_id, 0);
 
-			d2_CreateInfoPanelChild(
+			d2_OpenEntityQuickSlots(
 				*(int*) ((int) &d2_CurrentWindowId),
 				0x172,
 				0x64,
@@ -740,7 +740,7 @@ int d2_RunTradeInventoryPanel(int buildingArg, int modeFlags)
 						CTRL(route_id, 0x4c) = 1;
 						CTRL(route_id, 0x1c0) = 0x43;
 						strcpy((char*) &CTRL(route_id, 0xbc), *(char**) TRADE_ROUTE_DEFAULT_NAME);
-						d2_AssignElementFont(route_id, 0x54);
+						d2_SetElementFont(route_id, 0x54);
 						entity_slots[v24].entity_gauge_id = d2_AddWindowValueGauge(
 							0x4b,
 							v24 * h + 0x59,
@@ -760,7 +760,7 @@ int d2_RunTradeInventoryPanel(int buildingArg, int modeFlags)
 							*(int*) ((int) &d2_CurrentWindowId)
 						);
 						entity_slots[v24].child_window_id = child_win;
-						d2_AssignElementFont(d2_Windows[child_win].id, 0x53);
+						d2_SetElementFont(d2_Windows[child_win].id, 0x53);
 						CTRL(ctrl_id, 0x4c) = 1;
 					}
 					i = he_StartHandlungSearch(2, 3, *(int*) (v20 + 2), 0, 0x11);
@@ -980,7 +980,7 @@ int d2_RunTradeInventoryPanel(int buildingArg, int modeFlags)
 											*(int*) ((int) &d2_CurrentWindowId)
 										);
 										entity_slots[v30].item_control_ids[i] = d;
-										d2_AssignElementFont(d, 0x54);
+										d2_SetElementFont(d, 0x54);
 									}
 									break;
 								}

@@ -12,7 +12,7 @@ extern Win_1015f40 d2_Windows[0x60];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char s_67d7a0[];
 
-void ReportClientMessage(char* text);
+void ReportMessage(char* text);
 void d2_ClearOwnerDirtyRects(char* base);
 void d2_DrawField(int idx, int surf);
 void d2_DrawValueGauge(int idx, int surf);
@@ -80,7 +80,7 @@ void d2_RenderFormToTextures(int k)
 	do {
 		surf = pp[-2];
 		if ((*(unsigned char*) surf & 0x10) == 0) {
-			ReportClientMessage(s_67d7a0);
+			ReportMessage(s_67d7a0);
 			return;
 		}
 		d2_BlitBufferToSurface(0, 0, *(int*) (pp[0] + 4), *(int*) (pp[0] + 8), *(int*) (pp[0] + 0x20), 0, 0, surf);

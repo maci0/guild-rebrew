@@ -37,7 +37,7 @@ void cm_RequestTransferCurrencyNoKill(int, int, char, int);
 void cm_RequestChangeBits(int, int, int, int, int);
 int gm_GetBuildingTechEffect(unsigned char*, int, int);
 int gm_CalcEntityInventoryStats(char*, void*);
-void ReportClientMessage(const char*);
+void ReportMessage(const char*);
 
 typedef struct Span14 {
 	unsigned short x[2];
@@ -171,7 +171,7 @@ void he_AllocTransport(char* action)
 	else {
 		((HE_ACTION_RECORD*) action)->f_c8.s32 = 4;
 		if (search.first == second) {
-			ReportClientMessage("he_AllocTransport(): Start and goal are the same!");
+			ReportMessage("he_AllocTransport(): Start and goal are the same!");
 			he_FreeAction(action);
 			return;
 		}

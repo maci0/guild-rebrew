@@ -16,7 +16,7 @@ typedef struct {
 extern Timer14 d3_ActionTimers[16];
 
 char d3_GetObjectScreenRect(void*, int*);
-void d2_MoveElement(int x, int y, int slot);
+void d2_PositionControl(int x, int y, int slot);
 
 /* ADDRESS: GOLD 0x004cee20 */
 /* ADDRESS: GOLDDE 0x004cee20 */
@@ -55,7 +55,7 @@ void d2_UpdateFloatingStatTexts(void)
 			d3_ActionTimers[i].handle = d2_CreateShowTxtElement(px, ((float) py + d3_ActionTimers[i].speed), buf);
 		}
 		else {
-			d2_MoveElement(px, ((float) py + d3_ActionTimers[i].speed), d3_ActionTimers[i].handle);
+			d2_PositionControl(px, ((float) py + d3_ActionTimers[i].speed), d3_ActionTimers[i].handle);
 		}
 		if (d3_ActionTimers[i].handle != -1) {
 			d2_SetSlotVisibility(d3_ActionTimers[i].handle, 1);

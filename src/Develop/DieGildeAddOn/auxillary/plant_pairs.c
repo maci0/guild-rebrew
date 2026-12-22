@@ -107,6 +107,10 @@ int plt_PlantPairsEnabled = 1;
 
 /* ADDRESS: SERVER 0x100151b0 */
 /* ADDRESS: SERVERDE 0x10013c30 */
+/* ADDRESS: GOLD 0x004f8890 */
+/* ADDRESS: GOLDDE 0x004f8890 */
+/* ADDRESS: GOLDDETL 0x004e6a60 */
+/* ADDRESS: GOLDTL 0x004fac80 */
 int gm_GetBuildingSlotLimits(int index, int* out)
 {
 	if (index >= 0x58) {

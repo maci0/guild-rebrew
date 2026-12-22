@@ -22,7 +22,7 @@ int vfs_ReadDwordTL(void*, void*);
 int vfs_ReadByte(void*, void*);
 void vfs_ReadCString(void*, char*);
 void vfs_ReadVec3(void*, void*);
-void ReportClientMessage(const char*);
+void ReportMessage(const char*);
 void CloseVfsStream(void*);
 
 #if defined(REBREW_GOLDDETL)
@@ -198,7 +198,7 @@ char* d3_LoadBinaryAnimStream(char* path, char* name, char loop)
 							else if (
 								vertex_count_override == -1 && ((D3_ANIM*) animation)->vertex_count != vertex_count
 							) {
-								ReportClientMessage(ANIM_VERTEX_COUNT_ERROR);
+								ReportMessage(ANIM_VERTEX_COUNT_ERROR);
 							}
 						}
 						token_or_frame_value = vfs_ReadStreamToken(stream);
@@ -263,7 +263,7 @@ char* d3_LoadBinaryAnimStream(char* path, char* name, char loop)
 						vertex_count_or_output_offset += vertex_count;
 						token_or_frame_value = vfs_ReadStreamToken(stream);
 						if (token_or_frame_value != 0x28) {
-							ReportClientMessage(ANIM_VERTEX_END_TOKEN_ERROR);
+							ReportMessage(ANIM_VERTEX_END_TOKEN_ERROR);
 						}
 						else {
 							token_or_frame_value = vfs_ReadStreamToken(stream);
@@ -284,7 +284,7 @@ char* d3_LoadBinaryAnimStream(char* path, char* name, char loop)
 							token_or_frame_value = vfs_ReadStreamToken(stream);
 						}
 						if (token_or_frame_value != 0x28) {
-							ReportClientMessage(ANIM_UV_END_TOKEN_ERROR);
+							ReportMessage(ANIM_UV_END_TOKEN_ERROR);
 						}
 						else {
 							token_or_frame_value = vfs_ReadStreamToken(stream);
@@ -345,7 +345,7 @@ char* d3_LoadBinaryAnimStream(char* path, char* name, char loop)
 				token_or_frame_value = vfs_ReadStreamToken(stream);
 			}
 			if (token_or_frame_value != 0x2f) {
-				ReportClientMessage(ANIM_CHUNK_END_TOKEN_ERROR);
+				ReportMessage(ANIM_CHUNK_END_TOKEN_ERROR);
 			}
 			if (animation != 0) {
 				if (vertex_count_override >= 0) {

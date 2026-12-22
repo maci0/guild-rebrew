@@ -17,11 +17,8 @@ int cm_ClientExMoveCredits(unsigned char* command, char* result)
 	if (*(int*) (command + 0x14) != -1) {
 		v = cm_ResolveSpecialEntityId((char*) command, *(int*) (command + 0x14));
 		*(int*) (command + 0x14) = v;
-		if (gm_RemoveObjectQuantity(
-				v,
-				*(unsigned short*) (gm_TownTable + command[0x1c] * 756 + 0x54),
-				*(int*) (command + 0x1d)
-			) == 0) {
+		if (gm_SubObjekt(v, *(unsigned short*) (gm_TownTable + command[0x1c] * 756 + 0x54), *(int*) (command + 0x1d)) ==
+			0) {
 			return 1;
 		}
 	}

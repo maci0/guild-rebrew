@@ -78,7 +78,7 @@ void d2_InitPlayerBar(int, int);
 #define D2_CTL_FONT(item) (((D2_CONTROL_GOLD*) d2_Controls)[(item)].font)
 #define D2_CENTER_DLG d2_CenterDialogWindows
 #define D2_INIT_PBAR d2_InitPlayerBar
-#define D2_DRAW_FRAME d2_DrawWindowFrame
+#define D2_DRAW_FRAME d2_DrawPanelFrame
 #define D2_DESTROY_FORM d2_DestroyForm
 #else
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x580500: addresses read from its body (D18) */
@@ -505,7 +505,7 @@ void d2_InitPlayerBar(int, int);
 #define D2_CTL_FONT(item) (((D2_CONTROL_GOLD*) d2_Controls)[(item)].font)
 #define D2_CENTER_DLG d2_CenterDialogWindows
 #define D2_INIT_PBAR d2_InitPlayerBar
-#define D2_DRAW_FRAME d2_DrawWindowFrame
+#define D2_DRAW_FRAME d2_DrawPanelFrame
 #define D2_DESTROY_FORM d2_DestroyForm
 #else
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x580500: addresses read from its body (D18) */

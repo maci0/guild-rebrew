@@ -72,7 +72,7 @@ int he_PostEntityMessage(int id, int arg, char* t1, int flags, int value, char* 
 int cut_DestroyActiveCharacter(int a);
 void evt_StopScriptIfActive(int a);
 void sb_ReleaseSampleBank(char* p);
-void ReportClientMessage(char* msg);
+void ReportMessage(char* msg);
 int msx_RestoreMusicIfAllowed(void);
 
 extern char str_cd2_AmKuehlenGrabe_mp3[23];
@@ -413,7 +413,7 @@ void cut_MainDuell(char* a0)
 		msx_RestoreMusicIfAllowed();
 		return;
 	}
-	ReportClientMessage(str_cut_MainDuell_Could_not_create_character);
+	ReportMessage(str_cut_MainDuell_Could_not_create_character);
 fail:
 	return;
 }

@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
-void d2_AddSlotDirtyRect(int x, int y, int w, int h)
+void d2_AddDirtyRect(int x, int y, int w, int h)
 {
 	int slot;
 	int n;

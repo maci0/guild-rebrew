@@ -32,10 +32,10 @@ extern char s_67d420[];
 
 void d2_ReorderControlInWindow(int, GuiWin*);
 void d2_GetWindowBorderSize(GuiWin*, int*, int*);
-int d2_CreateElement(int x, int y, int resourceId);
 void d2_InsertControlAfterWindow(int slot, void* parent);
 
 #if defined(REBREW_GOLD)
+int d2_CreateElement(short x, short y, int type);
 /* ADDRESS: GOLD 0x00473340 */
 /* ADDRESS: GOLDDE 0x00473350 */
 int d2_AddWindowImage(int x, int y, int image, int window_id, int context)
@@ -48,10 +48,10 @@ int d2_AddWindowImage(int x, int y, int image, int window_id, int context)
 		return -1;
 	}
 	if (window->count >= 0x180) {
-		ReportClientMessage("Too many objects on window!");
+		ReportMessage("Too many objects on window!");
 		return -1;
 	}
-	window->list[window->count] = d2_CreateElementAt((window->x + x), (window->y - (short) window->scroll + y), image);
+	window->list[window->count] = d2_CreateElement((window->x + x), (window->y - (short) window->scroll + y), image);
 	element = window->list[window->count];
 	if (element != -1) {
 		d2_ReorderControlInWindow(element, (void*) window);
@@ -84,7 +84,7 @@ int d2_AddWindowImage(int x, int y, int resourceId, int win, int scaleType)
 		return -1;
 	}
 	if (w->count >= 0x180) {
-		ReportClientMessage(s_67d420);
+		ReportMessage(s_67d420);
 		return -1;
 	}
 	w->children[w->count] =

@@ -16,7 +16,7 @@ int cm_ExMoveObjekt(CM_MOVE_OBJECT_CMD* command, char* result)
 	OBJECT_INSTANCE* prev;
 	int key;
 
-	command->source_owner_id = cm_ResolveSpecialEntityId((int) command, command->source_owner_id);
+	command->source_owner_id = cm_ResolveSpecialEntityId((char*) command, command->source_owner_id);
 	if (gm_ResolveEntityById((void**) (&dyn), (void**) (&exist), (void**) (&stat), command->source_owner_id) == 0) {
 		return 1;
 	}
@@ -29,7 +29,7 @@ int cm_ExMoveObjekt(CM_MOVE_OBJECT_CMD* command, char* result)
 	else {
 		src = (char**) (stat + 0x178);
 	}
-	command->destination_owner_id = cm_ResolveSpecialEntityId((int) command, command->destination_owner_id);
+	command->destination_owner_id = cm_ResolveSpecialEntityId((char*) command, command->destination_owner_id);
 	if (gm_ResolveEntityById((void**) (&dyn), (void**) (&exist), (void**) (&stat), command->destination_owner_id) ==
 		0) {
 		return 1;
@@ -43,7 +43,7 @@ int cm_ExMoveObjekt(CM_MOVE_OBJECT_CMD* command, char* result)
 	else {
 		dst = (char**) (stat + 0x178);
 	}
-	key = cm_ResolveSpecialEntityId((int) command, command->object_id);
+	key = cm_ResolveSpecialEntityId((char*) command, command->object_id);
 	command->object_id = key;
 	prev = 0;
 	for (exist = (OBJECT_INSTANCE*) *src; exist != 0; exist = (OBJECT_INSTANCE*) exist->next) {

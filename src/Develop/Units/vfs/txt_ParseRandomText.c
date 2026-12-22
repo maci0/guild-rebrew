@@ -20,7 +20,7 @@ void txt_ParseRandomText(char* s)
 			kind = v + 9;
 		}
 		else {
-			ReportClientMessage(str_txt_ParseRandomText_Syntax_error);
+			ReportMessage(str_txt_ParseRandomText_Syntax_error);
 		}
 	}
 	txt_EntryVariantKinds[txt_EntryCount] = kind;

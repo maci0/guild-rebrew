@@ -14,15 +14,17 @@ extern char* d2_CurrentWindow;
 int d2_UpdateWindowDrag(char*);
 void d2_RunPersonDialog(char*);
 void d3_TransformPoint(char*, char*, float*);
-int d2_CreateElement(int, int, int);
+#ifndef REBREW_GOLD
 void d2_PositionControl(int, int, int);
+#endif
 
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/gold_window.h"
 
 #include <math.h>
 void ShowPersonTooltip(char*);
-void d2_MoveElement(short, short, int);
+void d2_PositionControl(short, short, int);
+int d2_CreateElement(short x, short y, int type);
 #define ADDR_86834C 0x7e422c
 #define ADDR_868350 0x7e4230
 #define ADDR_1015F40 ((int) d2_Windows)
@@ -37,8 +39,8 @@ void d2_MoveElement(short, short, int);
 #define MAP_RELATED_OFFSET 0x200
 #define MAP_SCROLL d2_ScrollMinimapViewport
 #define MAP_PERSON ShowPersonTooltip
-#define MAP_CREATE d2_CreateElementAt
-#define MAP_MOVE d2_MoveElement
+#define MAP_CREATE d2_CreateElement
+#define MAP_MOVE d2_PositionControl
 #define MAP_DESTROY d2_DestroyElement
 #define MAP_WIN_X (((GOLD_GUI_WINDOW*) d2_CurrentWindow)->x)
 #define MAP_WIN_Y (((GOLD_GUI_WINDOW*) d2_CurrentWindow)->y)

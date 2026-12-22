@@ -45,7 +45,6 @@ int d2_CreateWindow(int, int, int, int, int);
 D2_SURFACE_HUD* d2_CreateSurface(D2_SURFACE_DESC_HUD*, int);
 int d2_LockSurface(D2_SURFACE_HUD*);
 void d2_DrawShapeToArgbSurface(int, int, char*, D2_SURFACE_HUD*);
-void d2_UnlockSurface(D2_SURFACE_HUD*);
 int d2_CreateTiledSurface(int, int, int, int, D2_SURFACE_HUD*, int);
 void d2_ReleaseSurface(D2_SURFACE_HUD*);
 void d2_ClearSurface(D2_SURFACE_HUD*);

@@ -72,7 +72,7 @@ int d2_AddWindowField(int x, int y, int def, int flags, int win)
 		return -1;
 	}
 	if (w->count >= 0x180) {
-		ReportClientMessage(str_Too_many_objects_on_window);
+		ReportMessage(str_Too_many_objects_on_window);
 		return -1;
 	}
 	id = d2_CreateField(w->left + x, w->top - w->scroll_y + y, def, flags);
@@ -95,7 +95,7 @@ int d2_AddWindowField(int x, int y, int def, int flags, int win)
 		return -1;
 	}
 	if (w->count >= 0x180) {
-		ReportClientMessage(s_67d420);
+		ReportMessage(s_67d420);
 		return -1;
 	}
 	id = d2_CreateField(w->left + x, w->top - (*(int*) &w->pad3c[0x21c]) + y, def, flags);

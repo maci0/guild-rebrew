@@ -135,7 +135,7 @@ void d2_PopulateBuildingSlotList(char* building, DialogState* st, int type)
 int d2_SetForm(int, int);
 int io_AppendText(char*, ...);
 void d2_CreateWindowScrollbar(int, int, int, int, int, int*, int*, int*);
-void* FindSlotEntryFiltered(int, char*, void*, void*, int);
+void* gv_FindSlotEntryFiltered(int, char*, void*, void*, int);
 char gm_GetEntitySlotIndex(int, int*);
 int d2_AddElementToWindow(int, int, int, int);
 int he_HasActiveGrabpflege(char*, int, int);
@@ -201,7 +201,7 @@ void d2_PopulateBuildingSlotList(char* building, DialogState* st, unsigned int t
 	io_AppendText((char*) ((int) str_dollar_C));
 	d2_CreateWindowScrollbar(0, 0, st->owner, st->slot, 0x35, &count, &id1, (int*) &type);
 
-	item = FindSlotEntryFiltered(0, building, 0, 0, st->type);
+	item = gv_FindSlotEntryFiltered(0, building, 0, 0, st->type);
 	count = 0;
 	if (item != 0) {
 		y = 2;
@@ -222,7 +222,7 @@ void d2_PopulateBuildingSlotList(char* building, DialogState* st, unsigned int t
 			}
 			*(int*) ((char*) d2_Controls + 0x5c + de->btn * 0x2f4) = 1;
 			*(int*) ((char*) d2_Controls + 0x1d0 + de->btn * 0x2f4) = 3;
-			item = FindSlotEntryFiltered(0, *(char* volatile*) &building, item, 0, st->type);
+			item = gv_FindSlotEntryFiltered(0, *(char* volatile*) &building, item, 0, st->type);
 			count++;
 			y += 0x35;
 			de++;

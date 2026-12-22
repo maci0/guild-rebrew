@@ -2,7 +2,7 @@
 #include <string.h>
 #include "Develop/Units/d2.v1/gold_gui.h"
 /* clang-format on */
-int d2_CalcTextWidth(const char*, int);
+int d2_MeasureTextWidth(const char*, int);
 
 #if defined(REBREW_GOLD)
 extern char* txt_TextEntries[18432];
@@ -41,6 +41,6 @@ void d2_SetFieldEntryText(int index, int text_index)
 		strlen(*(char**) (window + 0x2c)) - (*(char**) (record + 0x154) - *(char**) (window + 0x2c)) + 1
 	);
 	memcpy(*(char**) (record + 0x154), txt_TextEntries[text_index], *(int*) (record + 0x158));
-	*(int*) (record + 0x10) = d2_CalcTextWidth(txt_TextEntries[text_index], *(int*) (record + 0x138));
+	*(int*) (record + 0x10) = d2_MeasureTextWidth(txt_TextEntries[text_index], *(int*) (record + 0x138));
 	d2_Controls[*(int*) (record + 0x134)].w = *(short*) (record + 0x10);
 }

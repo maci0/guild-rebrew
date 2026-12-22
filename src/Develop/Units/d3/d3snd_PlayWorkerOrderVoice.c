@@ -13,6 +13,8 @@ float gm_CalcEntityFavor(unsigned int entity_id, unsigned int target_id, unsigne
 extern char str_MITTLERE_GUNST[15];
 extern float d3_DaylightCloudFactor;
 /* ADDRESS: GOLDTL 0x004c35f0 */
+/* ADDRESS: GOLD 0x004c2d20 */
+/* ADDRESS: GOLDDE 0x004c2d20 */
 /* ADDRESS: GOLDDETL 0x004b10a0 */
 void d3snd_PlayWorkerOrderVoice(void)
 {

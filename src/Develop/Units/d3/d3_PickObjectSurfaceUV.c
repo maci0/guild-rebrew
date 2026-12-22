@@ -25,6 +25,8 @@ typedef struct {
 
 /* ADDRESS: GOLDTL 0x00444860 */
 /* ADDRESS: GOLDDETL 0x0043c5f0 */
+/* ADDRESS: GOLD 0x00448e60 */
+/* ADDRESS: GOLDDE 0x00448e60 */
 unsigned char d3_PickObjectSurfaceUV(float x, float y, int obj, int index, float* outx, float* outy)
 {
 	float r;

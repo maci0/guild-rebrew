@@ -86,7 +86,7 @@ extern int d2_HudTopBarWindowId;
 void d2_InitHudPanels(char* name);
 void d2_LoadCityMapImage(void);
 void d2_RefreshTownView(unsigned char a0, int a1);
-void d2_ReleaseOverlaySprite(char* p);
+void d2_ReleaseOverlaySprite(void* node);
 int d2_Show(int idx, char* path);
 void d2_UpdateFloatingStatTexts(void);
 extern void* d3_ActiveLights;

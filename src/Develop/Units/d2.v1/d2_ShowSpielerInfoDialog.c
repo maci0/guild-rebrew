@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/command/cm_change_player_identity_cmd.h"
 #include "Develop/DieGildeAddOn/game/client_data.h"
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 #include "Develop/Units/d2.v1/d2_win.h"

@@ -2,10 +2,10 @@
 #if defined(REBREW_GOLD)
 extern int d2_DefaultFontId;
 extern char* d2_BlackTexture;
-int d2_SetCurrentFont(int font);
+int d2_SelectFont(int font);
 int d2_LockSurface(char* s);
-int d3_UnlockSurfaceHandle(void* obj);
-int d2_RenderWrappedText();
+int d2_UnlockSurface(void* obj);
+int d2_DrawWordWrappedText();
 char d3_DrawRotatedTextureQuad(char* tex, int x, int y, int a4, float sx, float sy, float alpha);
 #else
 extern char* d2_BlackTexture;
@@ -59,9 +59,9 @@ void d2_DrawElementTooltip(char* e)
 			y = *(short*) (e + 0x12) - 0x10;
 		}
 		fnt = *(int*) (e + 0x1bc);
-		d2_SetCurrentFont(fnt != 0 ? fnt : d2_DefaultFontId + 1);
+		d2_SelectFont(fnt != 0 ? fnt : d2_DefaultFontId + 1);
 		if (*(int*) (e + 0x1c0) & backdrop) {
-			d3_UnlockSurfaceHandle(*(void**) &d2_ScreenSurface);
+			d2_UnlockSurface(*(void**) &d2_ScreenSurface);
 			d3_DrawRotatedTextureQuad(
 				d2_BlackTexture,
 				*(short*) (e + 0x10) + *(int*) (e + 0x1c4) / 2,
@@ -74,7 +74,7 @@ void d2_DrawElementTooltip(char* e)
 			d2_LockSurface(*(char**) &d2_ScreenSurface);
 		}
 		if (*(int*) (e + 0x1c0) & 4) {
-			d2_RenderWrappedText(
+			d2_DrawWordWrappedText(
 				*(short*) (e + 0x10) - 0x30,
 				*(short*) (e + 0x12) + *(short*) (e + 0x16),
 				*(int*) (e + 0x1c4) + 0x60,
@@ -85,7 +85,7 @@ void d2_DrawElementTooltip(char* e)
 			);
 		}
 		else {
-			d2_RenderWrappedText(
+			d2_DrawWordWrappedText(
 				x - 0x30,
 				y,
 				*(int*) (e + 0x1c4) + 0x60,

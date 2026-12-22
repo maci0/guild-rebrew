@@ -14,19 +14,19 @@ extern unsigned short* cut_CombatDefenderEntity;
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x004ceb70 */
 /* ADDRESS: GOLDDE 0x004ceb70 */
-int d3_GetObjectEntity(int param)
+int d3_GetObjectEntity(char* param)
 {
 	int* ptr = (int*) (param + 0x200);
 	return *ptr;
 }
-#define d3_GetObjectEntity cut_GetObjectEntity
-#endif
+#else
 /* ADDRESS: GOLDTL 0x004cf9f0 */
 /* ADDRESS: GOLDDETL 0x004bced0 */
 int d3_GetObjectEntity(char* p)
 {
 	return *(int*) (p + 0x204);
 }
+#endif
 
 /* 0x4d4790 lives in this file because it calls d3_GetObjectEntity and keeps a value
  * in edx across that call: msvc6 does that only for a callee compiled earlier in

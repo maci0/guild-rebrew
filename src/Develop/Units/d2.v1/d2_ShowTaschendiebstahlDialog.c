@@ -20,6 +20,8 @@ void d2_DestroyForm(int);
 void d3_EndCameraAndUiMode(void);
 
 /* ADDRESS: GOLDTL 0x005ae000 */
+/* ADDRESS: GOLD 0x005a4ce0 */
+/* ADDRESS: GOLDDE 0x005a4b90 */
 /* ADDRESS: GOLDDETL 0x00592b10 */
 void d2_ShowTaschendiebstahlDialog(char* obj)
 {

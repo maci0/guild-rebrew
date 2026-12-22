@@ -22,9 +22,9 @@ extern int d2_PersonSubformTitleText;
 extern int d2_PersonSubformRightText[];
 
 int d2_ClearAndScrollSubform(int, int, int);
-int d2_ShowCenteredTxt(int, int, int, int, int);
+int d2_ShowCenteredText(int, int, int, int, int);
 int d2_DrawPersonCard(int, int, int, int, int*, int);
-int d2_ShowRightAlignedTxt(int, int, int, int, int);
+int d2_CreateRightAlignedText(int, int, int, int, int);
 void d2_EnableDialogItems(unsigned int, int);
 /* ADDRESS: GOLD 0x005c06a0 */
 /* ADDRESS: GOLDDE 0x005c0550 */
@@ -41,7 +41,7 @@ int d2_PopulateSubformListB(int dialog, int selectedForm, int textForm, unsigned
 
 	savedScrollLimit = d2_ClearAndScrollSubform(dialog, selectedForm, textForm);
 
-	d2_ShowCenteredTxt(
+	d2_ShowCenteredText(
 		d2_PersonSubformTitleText,
 		(int) ((D2_SUBFORM_WINDOW_VIEW*) g_f8f128)[d2_CurrentWindowId].breite / 2,
 		8,
@@ -58,7 +58,7 @@ int d2_PopulateSubformListB(int dialog, int selectedForm, int textForm, unsigned
 			itemPosition[-1] = d2_PERSON_SUBFORM_CARD_X;
 			*itemPosition = y;
 			d2_DrawPersonCard(d2_PERSON_SUBFORM_CARD_X, y, d2_CurrentWindowId, 0x56, itemPosition - 5, 1);
-			d2_ShowRightAlignedTxt(
+			d2_CreateRightAlignedText(
 				d2_PersonSubformRightText[itemPosition[6]],
 				d2_PERSON_SUBFORM_LABEL_X,
 				y + d2_PERSON_SUBFORM_LABEL_Y_OFFSET,

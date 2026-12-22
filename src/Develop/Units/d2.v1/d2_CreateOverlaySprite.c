@@ -22,7 +22,7 @@ void* d3_CreateSceneResource(int name, int top);
  * argument of the texture load. */
 /* ADDRESS: GOLD 0x004767c0 */
 /* ADDRESS: GOLDDE 0x004767d0 */
-Sprite* d2_CreateOverlaySprite(int x, int y, int w, int h, int textureName, int duration, int flags)
+Sprite* d2_StartScreenFade(int x, int y, int w, int h, int textureName, int duration, int flags)
 {
 	int i;
 	Sprite* p;

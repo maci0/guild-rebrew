@@ -17,7 +17,7 @@ void d3_DrawBuildingUpgradeLabel(void);
 #if defined(REBREW_GOLD)
 extern int d2_LastTextWidth;
 extern int d2_LastTextHeight;
-void d2_AddSlotDirtyRect(int x, int y, int w, int h);
+void d2_AddDirtyRect(int x, int y, int w, int h);
 #endif
 
 /* ADDRESS: GOLDDETL 0x0051b280 */
@@ -43,7 +43,7 @@ void d2_DrawBuildingUpgradeLabels(void)
 				y = r[1];
 				x = r[0] + (r[2] - r[0]) / 2 - 0x50;
 				d2_DrawWordWrappedText(x, y, 0xa0, 0x60, d2_ScreenSurface, p->name, 0x28);
-				d2_AddSlotDirtyRect(x, y, d2_LastTextWidth, d2_LastTextHeight);
+				d2_AddDirtyRect(x, y, d2_LastTextWidth, d2_LastTextHeight);
 			}
 		}
 #else

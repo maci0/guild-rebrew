@@ -22,7 +22,9 @@ extern D2_ACTION_POPUP_SLOT d2_ActionPopupSlots[16];
 extern s_1015f4c d2_WindowMetricsView[];
 
 void d2_SetForm(int, int);
+#if !defined(REBREW_GOLD)
 void d2_PositionControl(int, int, int);
+#endif
 void d2_SetFormVisibility(int, int);
 
 #if defined(REBREW_GOLD)
@@ -30,10 +32,9 @@ void d2_SetFormVisibility(int, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d2.v1/gold_window.h"
 /* clang-format on */
-void d2_MoveElement(short, short, int);
+void d2_PositionControl(short, short, int);
 #define d2_ActionPopupCount (*(int*) 0x625718)
 #define POPUP_BAR_WINDOW_HANDLE (((GOLD_GUI_WINDOW*) d2_Windows)[d2_CurrentWindowId].id)
-#define d2_PositionControl d2_MoveElement
 #else
 #define POPUP_BAR_WINDOW_HANDLE d2_WindowMetricsView[d2_CurrentWindowId].f270
 #endif

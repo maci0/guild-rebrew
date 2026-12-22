@@ -179,14 +179,14 @@ int gv_eval_SameOwner(int* wanted, int* entry)
 }
 
 /* gv_eval_SlotFrei -- 14 bytes at 0x10010700, between this function and
- * FindSlotEntryFiltered, in the same translation unit in the reference.  The 7
+ * gv_FindSlotEntryFiltered, in the same translation unit in the reference.  The 7
  * bytes of `nop` that separate the two are msvc6's 16-byte intra-section
  * function alignment.
  *
  * It is a filter CALLBACK, not an unreferenced helper.  An earlier version of
  * this comment said "no caller", which was wrong: it has three, none of them a
  * `call` instruction, because all three pass its ADDRESS as the fourth argument
- * of FindSlotEntryFiltered -- gv_SpawnEntities.c:41, gv_HireProductionWorker.c:55
+ * of gv_FindSlotEntryFiltered -- gv_SpawnEntities.c:41, gv_HireProductionWorker.c:55
  * and gv_MoveSlotEntry.c:121.  That is also why the catalogue has no name for it
  * and why the callee invokes it indirectly:
  *
@@ -264,13 +264,14 @@ extern int cm_GetBuildingSlotCount(unsigned char* entity);
 #define gv_SlotTableEnd (gm_CityEntity)
 #endif
 
+#if !defined(REBREW_GOLD)
 /* Scans a graveyard slot list for an entry matching the filter callback.
  * The slot list is selected by type (0..3) or derived from the building
  * stats for type 0xff.  Returns the first slot for which the filter
  * returns non-zero, or NULL. */
 /* ADDRESS: GOLDDETL 0x004dd990 */
 /* ADDRESS: SERVERDE 0x1000f520 */
-void* FindSlotEntryFiltered(void* filter_arg, void* entity, void* cursor, void* filter, int type)
+void* gv_FindSlotEntryFiltered(void* filter_arg, void* entity, void* cursor, void* filter, int type)
 {
 	unsigned char* entry;
 	unsigned char* limit;
@@ -350,8 +351,7 @@ void* FindSlotEntryFiltered(void* filter_arg, void* entity, void* cursor, void* 
 	}
 	return 0;
 }
-
-#if defined(REBREW_GOLD)
+#else
 #include "Develop/DieGildeAddOn/command/command.h"
 
 /* ADDRESS: GOLD 0x004ef7c0 */
@@ -360,7 +360,7 @@ void* gv_FindSlotEntryFiltered(
 	void* predicate_context,
 	void* building_record,
 	void* slot_cursor,
-	int (*predicate)(void*, void*),
+	void* filter,
 	int kind
 )
 {
@@ -413,10 +413,10 @@ void* gv_FindSlotEntryFiltered(
 		slot_cursor = (char*) slot_cursor + 0x14;
 	}
 	while ((unsigned char*) slot_cursor < end) {
-		if (!predicate) {
+		if (!filter) {
 			return slot_cursor;
 		}
-		if (predicate(predicate_context, slot_cursor)) {
+		if (((int (*)(void*, void*)) filter)(predicate_context, slot_cursor)) {
 			return slot_cursor;
 		}
 		slot_cursor = (char*) slot_cursor + 0x14;
@@ -424,7 +424,7 @@ void* gv_FindSlotEntryFiltered(
 	return 0;
 }
 #endif
-void* FindSlotEntryFiltered(void* filter_arg, void* entity, void* cursor, void* filter, int type);
+void* gv_FindSlotEntryFiltered(void* filter_arg, void* entity, void* cursor, void* filter, int type);
 /* Client-only: the first slot of the building holding worker `entity`
  * (discarded, like the helpers above). */
 void* gv_FindWorkerSlot(void* building, int* entity)
@@ -432,7 +432,7 @@ void* gv_FindWorkerSlot(void* building, int* entity)
 	if (entity == 0 || *entity == -1) {
 		return 0;
 	}
-	return FindSlotEntryFiltered(entity, building, 0, (void*) gv_eval_HasWorkerId, 0xff);
+	return gv_FindSlotEntryFiltered(entity, building, 0, (void*) gv_eval_HasWorkerId, 0xff);
 }
 
 int gm_RandomMod(unsigned short range);
@@ -473,7 +473,7 @@ int gv_SpawnEntities(void* entity, int count)
 	if ((*taddr == 0x1d) && (*(taddr + 0x247) >= 1) && (*(taddr + 0x247) <= 3)) {
 		spawned = 0;
 		while (spawned < count) {
-			slot = FindSlotEntryFiltered(0, entity, 0, (void*) gv_eval_SlotFrei, 0);
+			slot = gv_FindSlotEntryFiltered(0, entity, 0, (void*) gv_eval_SlotFrei, 0);
 			if (slot == 0) {
 				break;
 			}
@@ -660,7 +660,7 @@ int gv_AllocGraveyardField(unsigned char* field)
 }
 
 int gv_AllocGraveyardField(unsigned char* field);
-void gv_Free3Fields(int* slot);
+void d3sm_Destroy(int* slot);
 
 /* Upgrades a graveyard field to the next maturity level: allocates a new
  * field slot via gv_AllocGraveyardField, copies the worker data across, then
@@ -842,7 +842,7 @@ int gv_UpgradeField(unsigned char* field)
 	((char*) new_alloc)[0x19] = ((char*) old_alloc)[0x19];
 	((char*) new_alloc)[0x1a] = ((char*) old_alloc)[0x1a];
 	((char*) new_alloc)[0x1b] = ((char*) old_alloc)[0x1b];
-	gv_Free3Fields((int*) old_alloc);
+	d3sm_Destroy((int*) old_alloc);
 	return *(int*) (field + 0x65);
 
 fail:
@@ -853,7 +853,7 @@ fail:
 
 /* Client (GOLDTL/GOLD) twin: same shape as the server build, but the old field
  * allocation is released by gv_FreeFieldAllocs (0x4f2290, frees +0x1c/+0x20),
- * not by gv_Free3Fields (0x45b790, frees +0x24/+0x28).
+ * not by d3sm_Destroy (0x45b790, frees +0x24/+0x28).
  */
 /* ADDRESS: GOLDTL 0x004f2060 */
 /* ADDRESS: GOLD 0x004eff50 */
@@ -999,9 +999,9 @@ fail:
 
 /* Frees a 3-field slot: releases the two tracked pointers at
  * +0x1c and +0x20 (if set), then the slot itself. */
-#if defined(REBREW_SERVER) || defined(REBREW_GOLD)
+#if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x1000fd50 */
-void gv_Free3Fields(int* slot)
+void d3sm_Destroy(int* slot)
 {
 	if (slot == 0) {
 		return;
@@ -1100,7 +1100,7 @@ int AssignProductionSlot(void* req)
 }
 
 /* 189 4-byte entries per object type; only the low word of each entry is read. */
-extern void* FindSlotEntryFiltered(void* a, void* b, void* c, void* d, int e);
+extern void* gv_FindSlotEntryFiltered(void* a, void* b, void* c, void* d, int e);
 extern int gm_SubObjectNoKill(int parent_entity_id, int object_type, int amount); /* 0x10016ea0 */
 extern int gm_AddObjekt(int parent_entity_id, int object_type, int amount);
 
@@ -1140,7 +1140,7 @@ int gv_HireProductionWorker(void* req)
 	if (*(int*) ((char*) req + 0xc) < 0 || *(int*) ((char*) req + 0xc) > 3) {
 		return -5;
 	}
-	slot = FindSlotEntryFiltered(entity2, entity1, 0, (void*) gv_eval_SlotFrei, *(int*) ((char*) req + 0xc));
+	slot = gv_FindSlotEntryFiltered(entity2, entity1, 0, (void*) gv_eval_SlotFrei, *(int*) ((char*) req + 0xc));
 	if (!slot) {
 		return -7;
 	}
@@ -1681,7 +1681,7 @@ int gv_MoveSlotEntry(void* a)
 	/* The source bound is computed before the call (0x10011a4d) and spilled
 	 * to [esp+0x10]. */
 	src_count = gv_GraveWorkerEntryCapacityByType[*(int*) ((char*) cmd + 8)];
-	found2 = FindSlotEntryFiltered(a, rec2, 0, (void*) gv_eval_SlotFrei, *(int*) ((char*) cmd + 0xd));
+	found2 = gv_FindSlotEntryFiltered(a, rec2, 0, (void*) gv_eval_SlotFrei, *(int*) ((char*) cmd + 0xd));
 	if (found2 == 0) {
 		goto fail7;
 	}
@@ -1801,7 +1801,7 @@ fail1:
 
 	src_entry = *(int**) ((char*) found + 0x10);
 	src_count = gv_GraveWorkerEntryCapacityByType[*(int*) ((char*) a + 8)];
-	found2 = FindSlotEntryFiltered(entity, rec2, 0, (void*) gv_eval_SlotFrei, *(int*) ((char*) a + 0xd));
+	found2 = gv_FindSlotEntryFiltered(entity, rec2, 0, (void*) gv_eval_SlotFrei, *(int*) ((char*) a + 0xd));
 	if (found2 == 0) {
 		goto fail7;
 	}
@@ -1909,7 +1909,7 @@ fail1:
 
 	src_entry = *(int**) ((char*) found + 0x10);
 	src_count = gv_GraveWorkerEntryCapacityByType[*(int*) ((char*) cmd + 8)];
-	found2 = FindSlotEntryFiltered(entity, rec2, 0, (void*) gv_eval_SlotFrei, *(int*) ((char*) cmd + 0xd));
+	found2 = gv_FindSlotEntryFiltered(entity, rec2, 0, (void*) gv_eval_SlotFrei, *(int*) ((char*) cmd + 0xd));
 	if (found2 == 0) {
 		goto fail7;
 	}
@@ -2307,29 +2307,29 @@ float gv_GetUpgradeBonus(char*);
 
 float gv_GetUpgradeBonus(char* graveyard)
 {
-	unsigned short* gm_ff_Objekt(int container, int arg_count, int first_arg, ...);
+	unsigned short* gm_QueryEntities(int container, int arg_count, int first_arg, ...);
 	int sum;
 
 	sum = 0;
-	if (gm_ff_Objekt(*(int*) (graveyard + 0x5d), 2, 6, 0, 0x1ff) != 0) {
+	if (gm_QueryEntities(*(int*) (graveyard + 0x5d), 2, 6, 0, 0x1ff) != 0) {
 		sum = 10;
 	}
-	if (gm_ff_Objekt(*(int*) (graveyard + 0x5d), 2, 6, 0, 0x202) != 0) {
+	if (gm_QueryEntities(*(int*) (graveyard + 0x5d), 2, 6, 0, 0x202) != 0) {
 		sum += 10;
 	}
-	if (gm_ff_Objekt(*(int*) (graveyard + 0x5d), 2, 6, 0, 0x208) != 0) {
+	if (gm_QueryEntities(*(int*) (graveyard + 0x5d), 2, 6, 0, 0x208) != 0) {
 		sum += 10;
 	}
-	if (gm_ff_Objekt(*(int*) (graveyard + 0x5d), 2, 6, 0, 0x20d) != 0) {
+	if (gm_QueryEntities(*(int*) (graveyard + 0x5d), 2, 6, 0, 0x20d) != 0) {
 		sum += 15;
 	}
-	if (gm_ff_Objekt(*(int*) (graveyard + 0x5d), 2, 6, 0, 0x214) != 0) {
+	if (gm_QueryEntities(*(int*) (graveyard + 0x5d), 2, 6, 0, 0x214) != 0) {
 		sum += 10;
 	}
-	if (gm_ff_Objekt(*(int*) (graveyard + 0x5d), 2, 6, 0, 0x216) != 0) {
+	if (gm_QueryEntities(*(int*) (graveyard + 0x5d), 2, 6, 0, 0x216) != 0) {
 		sum += 10;
 	}
-	if (gm_ff_Objekt(*(int*) (graveyard + 0x5d), 2, 6, 0, 0x219) != 0) {
+	if (gm_QueryEntities(*(int*) (graveyard + 0x5d), 2, 6, 0, 0x219) != 0) {
 		sum += 15;
 	}
 	return sum * 0.0125f;
@@ -2350,7 +2350,6 @@ float gv_GetUpgradeBonus(char* graveyard)
 #define lpGebaeudePROT g_entity_type_table
 #define gv_MatchEntityGraveyardSlot gv_eval_SameField
 #define gm_SameEntityId gv_eval_SameOwner
-#define gm_QueryEntities gm_ff_Objekt
 #define gm_IsSlotEntryValid gv_eval_SlotBelegt
 
 #include "gv_CalcGravePrice.c"

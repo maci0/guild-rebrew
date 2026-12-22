@@ -8,7 +8,7 @@ int sprintf(char* buf, const char* fmt, ...);
 
 /* ADDRESS: GOLDDETL 0x004eec10 */
 /* ADDRESS: GOLDDE 0x00500a40 */
-int gm_RemoveObjectQuantity(int a, int b, int c)
+int gm_SubObjekt(int a, int b, int c)
 {
 	char* list_head;
 	void* exi;

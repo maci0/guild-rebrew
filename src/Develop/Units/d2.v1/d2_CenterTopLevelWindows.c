@@ -7,7 +7,7 @@ extern GuiObj d2_Forms[];       /* 0x00fb1020 */
 extern int d2_ScreenHalfHeight; /* 0x00f8f088 */
 extern int d2_ScreenHalfWidth;  /* 0x00f8f08c */
 
-void d2_MoveElement(int x, int y, int slot);
+void d2_PositionControl(int x, int y, int slot);
 
 /* ADDRESS: GOLDDE 0x00475600 */
 void d2_CenterDialogWindows(int k)
@@ -20,7 +20,7 @@ void d2_CenterDialogWindows(int k)
 	for (i = 0; i < o->count; i++) {
 		w = &d2_Windows[o->wins[i]];
 		if (d2_Controls[w->id].parent == 0) {
-			d2_MoveElement(d2_ScreenHalfWidth - w->width / 2, d2_ScreenHalfHeight - w->height / 2, w->id);
+			d2_PositionControl(d2_ScreenHalfWidth - w->width / 2, d2_ScreenHalfHeight - w->height / 2, w->id);
 		}
 	}
 }

@@ -47,7 +47,7 @@ int cm_ExAllocCharacter(unsigned char* request, char* response)
 		e = 0;
 	}
 	else {
-		*(int*) (request + 0x17) = cm_ResolveSpecialEntityId((int) request, *(int*) (request + 0x17));
+		*(int*) (request + 0x17) = cm_ResolveSpecialEntityId((char*) request, *(int*) (request + 0x17));
 		e = (BUILDING_RECORD*) gm_StartFilteredEntitySearch(1, 1, *(int*) (request + 0x17));
 		if (e == 0) {
 			return 1;

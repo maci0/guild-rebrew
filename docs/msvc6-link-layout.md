@@ -35,6 +35,25 @@ archive selection separate. A global address match does not identify its owner.
 An initialized zero is not automatically BSS. Adjacent constants need not
 share an owner.
 
+## Identical functions
+
+The English T&L client was linked without identical-code folding; the other three
+clients have the result of it. Functions below 0x5e0000 with equal bytes and equal
+call targets, library rows excluded:
+
+| Client | Groups | Extra copies |
+|---|---:|---:|
+| GOLDTL | 44 | 147 |
+| GOLD | 2 | 2 |
+| GOLDDE | 2 | 2 |
+| GOLDDETL | 2 | 2 |
+
+Two GOLDTL functions can therefore share one address elsewhere, for example
+`d3_RecalculateMeshNormals` and `d3_CalculateMeshNormals`. Two names at one address
+in GOLD, GOLDDE or GOLDDETL are not evidence of a duplicate name: check whether
+GOLDTL has both before merging them. `cmake/clients.cmake` still passes
+`/OPT:NOREF` to all four, so the reconstructed links keep both copies.
+
 ## Validate a layout change
 
 Preserve a baseline, rebuild affected targets and compare complete files plus

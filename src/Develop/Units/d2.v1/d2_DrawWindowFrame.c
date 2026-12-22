@@ -10,7 +10,7 @@ extern unsigned char* d2_InteriorBuilding;
 void d2_AddElementToWindow(int, int, int, int);
 
 /* ADDRESS: GOLDDE 0x0052e6d0 */
-void d2_DrawWindowFrame(int wnd, int page, int icon)
+void d2_DrawPanelFrame(int wnd, int page, int icon)
 {
 	unsigned char* p;
 

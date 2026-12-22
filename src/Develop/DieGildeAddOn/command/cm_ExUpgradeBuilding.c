@@ -30,7 +30,7 @@ typedef struct {
 } BUILDING_UPGRADE_PROTO;
 
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int);
-void ReportClientMessage(const char*);
+void ReportMessage(const char*);
 void gm_SetBuildingWorkerLimits(unsigned char*);
 void gm_InitBuildingStartingGoods(unsigned char*);
 void gv_UpgradeField(unsigned char*);
@@ -83,7 +83,7 @@ int cm_ExUpgradeBuilding(char* upgradeCmd, char* replyData)
 	}
 	rec = &((BUILDING_UPGRADE_PROTO*) lpGebaeudePROT)[upgradeBuilding->type.u8];
 	if (rec->level >= rec->max_level) {
-		ReportClientMessage("cm_ExSetGebUpgrade(): already highest level");
+		ReportMessage("cm_ExSetGebUpgrade(): already highest level");
 		return 1;
 	}
 	upgradeBuilding->type.u8 = (upgradeBuilding->type.u8 + 1);
@@ -129,7 +129,7 @@ int cm_ExUpgradeBuilding(char* upgradeCmd, char* replyData)
 	obj = ((int (*)(char*, int, int)) d3_LoadObjectFile)(path, 0, 0);
 	if (obj == 0) {
 		sprintf(name, "cm_ExGebUpgrade(): Could not load 3D-Object-Group '%s'...", path);
-		ReportClientMessage(name);
+		ReportMessage(name);
 		goto restore;
 	}
 	else {
@@ -151,7 +151,7 @@ int cm_ExUpgradeBuilding(char* upgradeCmd, char* replyData)
 			d3_InflateObject((char*) obj);
 		}
 		if (*(int*) (obj + 0x1ec) != 0 &&
-			d3_CalcObjectBoundingSphere((char*) obj, (char*) d3_ActiveCamera, vec, &radius)) {
+			d3_ComputeObjectBoundingSphere((char*) obj, (char*) d3_ActiveCamera, vec, &radius)) {
 			res = (radius * 1.8);
 			h = (int) evt_LoadGfxScript((int) str_Effekte_geb_upgrade_esc);
 			if (h != 0) {

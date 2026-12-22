@@ -10,7 +10,7 @@ struct VFS_DIR;
 extern char s_6790b0[];
 
 void vfs_WriteInt(int, int);
-void ReportClientMessage(const char*);
+void ReportMessage(const char*);
 void d3_AttachSceneNode(ITEM_448a00*, ITEM_448a00*);
 void d3_UnlinkObject(ITEM_448a00*);
 
@@ -31,7 +31,7 @@ void SaveGroup(void* name, int count, ITEM_448a00** list)
 		p = list[i];
 		if (found != 0) {
 			if (kinder != p->kinder) {
-				ReportClientMessage(str_SaveGroup_is_not_possible_because_root_objects_h);
+				ReportMessage(str_SaveGroup_is_not_possible_because_root_objects_h);
 				return;
 			}
 		}

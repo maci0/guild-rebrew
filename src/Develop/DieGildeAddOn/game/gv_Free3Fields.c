@@ -1,4 +1,4 @@
-/* gv_Free3Fields - proper C */
+/* d3sm_Destroy - proper C */
 
 /* clang-format off */
 #include "Develop/Units/m_alloc/m_alloc.h"
@@ -8,7 +8,7 @@
  * +0x24 and +0x28 (if set), then the slot itself. */
 
 /* ADDRESS: GOLDDETL 0x00450850 */
-void gv_Free3Fields(int* slot)
+void d3sm_Destroy(int* slot)
 {
 	if (slot == 0) {
 		return;

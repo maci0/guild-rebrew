@@ -31,7 +31,6 @@ int io_AppendText(char*, ...);
 void d2_ResetTrainingRows(int);
 int d2_SetOverlayAnimation(int, int);
 int d2_ResetBuildingUiSlots(void);
-int d2_DrawPanelFrame(int, int, int);
 int d2_GetFormWindow(int, int);
 int d2_CreateWindowScrollbar(int, int, int, int, int, int*, int*, int*);
 int d2_SyncWareProduktionSlotGrid(int, int);

@@ -5,7 +5,7 @@ extern int d2_VoteRow2Count;
 void d2_ClearWindowChildren(int, int);
 void io_FormatTextBuffer(void*, int, ...);
 #include "Develop/Units/d2.v1/d2_gui.h"
-void d2_AssignElementFont(int, int);
+void d2_SetElementFont(int, int);
 void d2_AddElementToWindow(int, int, int, int);
 
 /* ADDRESS: GOLD 0x004d8cb0 */
@@ -21,13 +21,13 @@ void d2_UpdateVoteTallyMarkers(int a1, int resetMarkers, int voteRowIndex)
 		d2_ClearWindowChildren(d2_CurrentWindowId, 1);
 		io_FormatTextBuffer(buf, 0x12d3);
 		h = d2_ShowTxt(0, 0x20, buf, d2_CurrentWindowId);
-		d2_AssignElementFont(h, 0x54);
+		d2_SetElementFont(h, 0x54);
 		io_FormatTextBuffer(buf, 0x12d4);
 		h = d2_ShowTxt(0, 0x3e, buf, d2_CurrentWindowId);
-		d2_AssignElementFont(h, 0x54);
+		d2_SetElementFont(h, 0x54);
 		io_FormatTextBuffer(buf, 0x12d5);
 		h = d2_ShowTxt(0, 0x2f, buf, d2_CurrentWindowId);
-		d2_AssignElementFont(h, 0x54);
+		d2_SetElementFont(h, 0x54);
 		d2_VoteRow0Count = 0;
 		d2_VoteRow1Count = 0;
 		d2_VoteRow2Count = 0;

@@ -6,7 +6,7 @@ typedef struct D2Rect {
 } D2Rect;
 
 int d2_LockSurface(char* s);
-int d3_UnlockSurfaceHandle(void* obj);
+int d2_UnlockSurface(void* obj);
 /* ADDRESS: GOLD 0x004794b0 */
 /* ADDRESS: GOLDDE 0x004794c0 */
 int d2_BlitSurfaceClipped(int x, int y, int w, int h, char* s, int sx, int sy, int* dds)
@@ -43,7 +43,7 @@ int d2_BlitSurfaceClipped(int x, int y, int w, int h, char* s, int sx, int sy, i
 		locked = *(int*) (s + 0x34);
 		if (*(int*) (s + 0x20) != 0 && *(int*) (s + 0x3c) == 0) {
 			if (locked != 0) {
-				d3_UnlockSurfaceHandle(s);
+				d2_UnlockSurface(s);
 			}
 			src.left = x;
 			src.top = y;
@@ -68,7 +68,7 @@ int d2_BlitSurfaceClipped(int x, int y, int w, int h, char* s, int sx, int sy, i
 			d2_LockSurface(s);
 			return 1;
 		}
-		d3_UnlockSurfaceHandle(s);
+		d2_UnlockSurface(s);
 		return 1;
 	}
 	return 0;

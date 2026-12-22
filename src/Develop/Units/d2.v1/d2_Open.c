@@ -24,14 +24,14 @@ extern void** d2_ZOrderStack;
 #include "Develop/Units/m_alloc/m_alloc.h"
 extern int d2_DefaultFontId;
 
-void ReportClientMessage(const char* text);
+void ReportMessage(const char* text);
 int d2_FindResourceByName(const char* name);
 void d2_SetClipRect(int left, int top, int right, int bottom);
 int d2_CreateSurface(int* descriptor, int flags);
 int d2_LockSurface(char* surface);
 int d2_ClearSurface(char* surface);
-int d3_UnlockSurfaceHandle(void* surface);
-int d2_SetCurrentFont(int id);
+int d2_UnlockSurface(void* surface);
+int d2_SelectFont(int id);
 SCENE_RESOURCE* d3_CreateSceneResource(const char* name, unsigned char flag);
 
 #define OPEN_Z_ORDER (*(void***) 0x6ed964)
@@ -115,7 +115,7 @@ extern char s_6750e8[];
 extern char s_679070[];
 
 char* m_alloc(int size, const char* tag);
-int ReportClientMessage(const char* text);
+int ReportMessage(const char* text);
 int d2_FindResourceByName(const char* name);
 int d2_Show(int idx, char* path);
 void d2_InitQuadVertexBuffer(void);
@@ -204,7 +204,7 @@ int d2_Open(int windowHandle, int screenWidth, int screenHeight, char* projectNa
 	fread(&OPEN_RESOURCE_COUNT, 4, 1, OPEN_RESOURCE_FILE);
 	if (OPEN_RESOURCE_COUNT > 0x800) {
 		fclose(OPEN_RESOURCE_FILE);
-		ReportClientMessage("d2_Open:Too many Objects in GFX-File...");
+		ReportMessage("d2_Open:Too many Objects in GFX-File...");
 		return 0;
 	}
 	for (i = 0; i < OPEN_RESOURCE_COUNT; i++) {
@@ -269,12 +269,12 @@ int d2_Open(int windowHandle, int screenWidth, int screenHeight, char* projectNa
 	d2_QuerySurfaceDesc(OPEN_TEMP_SURFACE, temporary_info);
 	if (d2_LockSurface(OPEN_MAIN_SURFACE)) {
 		d2_ClearSurface(OPEN_MAIN_SURFACE);
-		d3_UnlockSurfaceHandle(OPEN_MAIN_SURFACE);
+		d2_UnlockSurface(OPEN_MAIN_SURFACE);
 	}
-	d2_SetCurrentFont(d2_FindResourceByName(OPEN_FONT));
+	d2_SelectFont(d2_FindResourceByName(OPEN_FONT));
 	*(SCENE_RESOURCE**) 0x6ed960 = d3_CreateSceneResource("BLACK", 0);
 	if (*(SCENE_RESOURCE**) 0x6ed960 == 0) {
-		ReportClientMessage("d2_Open: Could not init transparency...");
+		ReportMessage("d2_Open: Could not init transparency...");
 	}
 	*(int*) 0x5fe734 = d2_FindResourceByName("_WIN_ICONS");
 	d2_SliderInputResourceId = d2_FindResourceByName("_SLIDER_INPUT");
@@ -367,7 +367,7 @@ int d2_Open(int windowHandle, int screenWidth, int screenHeight, char* projectNa
 	fread(&d2_ResourceCount, 4, 1, d2_ResourceFile);
 	if (0x800 < d2_ResourceCount) {
 		fclose(d2_ResourceFile);
-		ReportClientMessage(s_67d6ac);
+		ReportMessage(s_67d6ac);
 		return 0;
 	}
 	for (i = 0; i < d2_ResourceCount; i++) {
@@ -490,7 +490,7 @@ int d2_Open(int windowHandle, int screenWidth, int screenHeight, char* projectNa
 	d2_SelectFont(d2_FindResourceByName(s_67d474));
 	d2_BlackTexture = d3_LoadTextureWithDefaultTint(s_67d67c, 0);
 	if (d2_BlackTexture == 0) {
-		ReportClientMessage(s_67d654);
+		ReportMessage(s_67d654);
 	}
 	d2_WinIconsResourceId = d2_FindResourceByName(s_67d648);
 	d2_SliderInputResourceId = d2_FindResourceByName(s_67d638);

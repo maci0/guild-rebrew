@@ -17,7 +17,7 @@ int bio_rd_array_debug(void* stream, int expected_count, void** array_out, const
 	if (stored_count != expected_count) {
 		vfs_fseek(stream, stored_count * element_size, 1);
 		*array_out = 0;
-		ReportClientMessage("array count mismatch");
+		ReportMessage("array count mismatch");
 		return 0;
 	}
 	*array_out = m_alloc(element_size * expected_count, tag);

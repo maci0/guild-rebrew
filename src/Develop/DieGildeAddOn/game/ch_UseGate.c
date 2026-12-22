@@ -24,7 +24,7 @@ CH_ACTION* ch_UseGate(char* e, const char* name, const char* name2, int a, int b
 	t->unbekannt_170 = a;
 	t->unbekannt_174 = b;
 	if (*(int*) &t->unbekannt_178 == -1) {
-		ReportClientMessage("task value unset");
+		ReportMessage("task value unset");
 	}
 	*(int*) &t->unbekannt_178 = c;
 	return t;

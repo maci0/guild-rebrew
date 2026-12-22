@@ -52,7 +52,7 @@ int he_MessageBoxQuickjump(
 	m.code = 9;
 	if (name != 0) {
 		if (strlen(name) + 1 > 0x30) {
-			ReportClientMessage("he_MessageBoxQuickjump(): contactname is too long!");
+			ReportMessage("he_MessageBoxQuickjump(): contactname is too long!");
 		}
 		else {
 			strcpy(m.name, name);

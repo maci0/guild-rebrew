@@ -19,7 +19,7 @@ char* vfs_ReadCString(void* stream, char* dst);
 int vfs_ReadDword(void* stream, void* dst);
 int vfs_ReadDwordTL(void* stream, void* dst);
 void vfs_ReadVec3(void* stream, void* dst);
-void ReportClientMessage(const char* msg);
+void ReportMessage(const char* msg);
 void d3_SetNodePosition(char* object, void* vector);
 void d3_SetObjectRotation(char* object, void* vector);
 void d3_RegisterSceneObject(char* object);
@@ -337,7 +337,7 @@ char* rd_object(void* stream, char* parent, unsigned int version, unsigned char 
 				}
 				break;
 			default:
-				ReportClientMessage("Unkown Object-Type in rd_object()!");
+				ReportMessage("Unkown Object-Type in rd_object()!");
 				break;
 			}
 			d3_SetObjectRotation(object, object + 0x84);

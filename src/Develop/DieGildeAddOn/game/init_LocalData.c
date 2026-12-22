@@ -60,10 +60,10 @@ void init_LocalData(void)
 		}
 	}
 	if ((*(ENTITY_RECORD**) &gm_RichterKatholisch) == 0) {
-		ReportClientMessage("init_LocalData(): gm_RichterKatholisch==NULL");
+		ReportMessage("init_LocalData(): gm_RichterKatholisch==NULL");
 	}
 	if ((*(ENTITY_RECORD**) &gm_RichterEvangelisch) == 0) {
-		ReportClientMessage("init_LocalData(): gm_RichterEvangelisch==NULL");
+		ReportMessage("init_LocalData(): gm_RichterEvangelisch==NULL");
 	}
 	if ((gm_ClientModeFlags & 0x44) == 0) {
 		init_AssignBuildingNames();

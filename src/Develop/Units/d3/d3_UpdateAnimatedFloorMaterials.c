@@ -9,14 +9,16 @@ extern double dbl_2_4;
 extern double dbl_2_5;
 extern double dbl_2_6;
 
+#if !defined(REBREW_GOLD)
 int d3_FindTextureVariant(int, int);
+#endif
 
 #if defined(REBREW_GOLD)
 #define d3_TextureFramePeriodByRate ((unsigned int*) ((char*) d3_TextureScrollSpeeds + 0x38))
 #define dbl_2_4 2.4
 #define dbl_2_5 (2.5)
 #define dbl_2_6 (2.6)
-#define d3_FindTextureVariant(index, frame) ((int) d3_FindTextureFrame((index), (char) (frame)))
+#define d3_FindTextureVariant(index, frame) ((int) d3_FindTextureVariant((index), (char) (frame)))
 #define FLOOR_TEXTURE_FRAME_COUNT 0x70
 #define FLOOR_TEXTURE_FRAME_RATE 0x72
 #define FLOOR_TEXTURE_RECORD_SIZE 0x80

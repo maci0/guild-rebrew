@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/command/command_ids.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"

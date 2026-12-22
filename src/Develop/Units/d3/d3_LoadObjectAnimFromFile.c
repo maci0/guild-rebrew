@@ -41,7 +41,7 @@ char* d3_LoadObjectAnimFromFile(char* path, char* object, int flag)
 				((((unsigned char*) r)[0x34] ^ ((unsigned char) flag << 1)) & 2) ^ ((unsigned char*) r)[0x34];
 			n = bio_rd_array_quick(h, 0x58, (void**) (r + 0x40));
 			if (n != *(int*) r) {
-				ReportClientMessage("d3_LoadObjectAnim: Wrong number of KeyFrames in saved array!");
+				ReportMessage("d3_LoadObjectAnim: Wrong number of KeyFrames in saved array!");
 			}
 			*(int*) (*(char**) (r + 0x40) + (*(int*) r - 1) * 0x58) =
 				*(int*) (*(char**) (r + 0x40) + (*(int*) r - 2) * 0x58);

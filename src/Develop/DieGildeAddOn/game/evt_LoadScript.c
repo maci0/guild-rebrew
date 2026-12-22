@@ -28,7 +28,6 @@ typedef struct {
 
 extern int evt_NormalizeDebugOffsets[0x800];
 #include "Develop/DieGildeAddOn/game/game_data.h"
-
 #include "Develop/Units/Error/error_message.h"
 #include "Develop/Units/vfs/vfs.h"
 char* m_alloc(int, char*);
@@ -49,7 +48,7 @@ Script* evt_LoadScript(char* name)
 	f = vfs_Tfopen(name, "rb", vfs_RootDir);
 	if (f == 0) {
 		sprintf(msg, "evt_LoadScript: Could not open t_vfs_file: %s!", name);
-		ReportClientMessage(msg);
+		ReportMessage(msg);
 		return 0;
 	}
 	for (i = 0; i < 0x80; i++) {

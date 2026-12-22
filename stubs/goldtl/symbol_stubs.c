@@ -13,9 +13,6 @@
 
 /* Global variable stubs */
 #include <time.h>
-char str_hst_ParseContext_failed_Unknown_Replacement[1] = {0};
-char str_hst_ParseContext_failed_Wrong_group_reference[1] = {0};
-char str_hst_ParseContext_failed_Wrong_slot_reference_i[1] = {0};
 
 int CursorOsBypass = 0;
 int GUID_Key = 0;
@@ -589,7 +586,7 @@ char* d2_TutorialNodeList = 0;
 int d2_TutorialPaused = 0;
 int* const d2_TutorialState = 0;
 char d2_UiActionModalActive = 0;
-float d2_UiCenterScale = 0;
+char d2_UiCenterScale[1] = {0};
 int d2_UiFields[1] = {0};
 float d2_UiScale = 0;
 int d2_UseDxt5Textures = 0;
@@ -706,7 +703,7 @@ char* d3_CombatFlagObjects[1] = {0};
 unsigned char d3_CullDisabled = 0;
 char* d3_CulledObjectListHead = 0;
 int d3_CurrentContextIndex = 0;
-char* d3_CurrentFloor = 0;
+int d3_CurrentFloor = 0;
 char d3_CurrentLightingPreset[1] = {0};
 char d3_CurrentSeason = 0;
 int d3_CurrentTick = 0;
@@ -784,7 +781,7 @@ int d3_FrameVertexCount = 0;
 int d3_FreeCamLastMouseX = 0;
 int d3_FreeCamLastMouseY = 0;
 unsigned int d3_FriedhofChatLastTick = 0;
-char* d3_FrontViewCamera = 0;
+int d3_FrontViewCamera = 0;
 float d3_FrustumCornerRays[1] = {0};
 float d3_FrustumHalfFovX = 0;
 float d3_FrustumHalfFovY = 0;
@@ -862,13 +859,13 @@ unsigned char d3_OptLodHandling = 0;
 unsigned char d3_OptShadowDetail = 0;
 unsigned char d3_OptTextureScale = 0;
 void* d3_OverlayFont = 0;
-int d3_PlanarReflectionTarget = 0;
+void* d3_PlanarReflectionTarget = 0;
 int d3_PointLightCount = 0;
 float d3_PointLightPowerScale = 0;
 int d3_PrefixObjectCount = 0;
 char** d3_PrefixObjectList = 0;
 float d3_ProjectileTimeScale = 0;
-int d3_ProjectionDist = 0;
+float d3_ProjectionDist = 0;
 float d3_ProjectionMatrix[16] = {0};
 float d3_ProjectionScaleY = 0;
 char d3_QuadViewEnabled = 0;
@@ -981,7 +978,7 @@ int d3_TextureScrollLastTick = 0;
 const float d3_TextureScrollSpeeds[15] = {0};
 float d3_TextureScrollUOffsets[32] = {0};
 float d3_TextureScrollVOffsets[32] = {0};
-char* d3_TopViewCamera = 0;
+int d3_TopViewCamera = 0;
 int d3_TransformedBoundsCorners[8] = {0};
 const int d3_TriangleVertexNeighbors[1] = {0};
 const float d3_TwoPi = 0;
@@ -1319,7 +1316,6 @@ const float flt_neg_2_5 = 0;
 const float flt_neg_3_0 = 0;
 const float flt_neg_4_0 = 0;
 const float flt_neg_5_0 = 0;
-const int flt_neg_64_0 = 0;
 const float flt_neg_twelfth_pi = 0;
 const float flt_one_third = 0;
 const float flt_pi = 0;
@@ -1868,8 +1864,6 @@ int g_6995bc[1] = {0};
 int g_6a2394 = 0;
 int g_6a2398 = 0;
 int g_6a23ac = 0;
-int g_6a23bc = 0;
-int g_6a23c0 = 0;
 int g_6a2902 = 0;
 int g_6a290c = 0;
 int g_6a2916 = 0;
@@ -2149,7 +2143,6 @@ double g_dbl_665fb8 = 0;
 unsigned char g_entity_base[1] = {0};
 int g_entity_id_field = 0;
 unsigned char* g_entity_ptr = 0;
-unsigned int g_entity_records[768] = {0};
 unsigned int g_entity_slot_table[1] = {0};
 char* g_entity_type_table = 0;
 char* g_f31140 = 0;
@@ -2370,7 +2363,6 @@ int gm_TownWeatherChance = 0;
 int gm_TradeRouteInitGateFlag = 0;
 int gm_TurnTickCounter = 0;
 const char gm_ValidDiceStages[1] = {0};
-char gm_WeaponSpecs[1] = {0};
 int gm_WeatherState = 0;
 int gm_WeatherWave = 0;
 unsigned char gm_WirtshausGuestScratch[1] = {0};
@@ -2605,7 +2597,7 @@ unsigned short* lpObjekteINST = 0;
 char* lpObjektePROT = 0;
 char ls_CurrentSaveTitle[1] = {0};
 int ls_DynamicEntitySaveEntries[16] = {0};
-int ls_NetSavePeerChecksums[8] = {0};
+char ls_NetSavePeerChecksums[1] = {0};
 char ls_NetworkSavePath[1] = {0};
 unsigned short ls_SavePreviewPixels[1] = {0};
 char ls_SaveSessionState[1] = {0};
@@ -2742,15 +2734,8 @@ short nt_ServerPort = 0;
 int nt_WsaInitialized = 0;
 int plt_NextDynamicMapEntryId = 0;
 int plt_NextPlantSlotId = 0;
-int rd_SupermapNodeKindA = 0;
-int rd_SupermapNodeKindB = 0;
-int rd_SupermapPathLength = 0;
-char* rd_SupermapPathMap = 0;
-unsigned char rd_SupermapPathOutputBuf[1] = {0};
 int* rd_SupermapScenePtr = 0;
 int* rd_SupermapSceneSource = 0;
-unsigned char rd_SupermapScratchBuf[1] = {0};
-int rd_SupermapSubpathLength = 0;
 char* sb_BankListHead = 0;
 int sb_DummyVoice = 0;
 char* sb_DummyVoice_sample = 0;
@@ -2932,7 +2917,6 @@ char str_CHAPTER_5_F_MAIN[1] = {0};
 char str_CHAPTER_5_F_REMIND[1] = {0};
 char str_CHAPTER_5_G_MAIN[1] = {0};
 char str_CHAPTER_5_INTRO[1] = {0};
-char str_CTY[5] = {0};
 char str_CZ_s[1] = {0};
 char str_C_i_ii_1s_A_1S[20] = {0};
 char str_C_i_ii_1s_A_1S_ab[23] = {0};
@@ -3143,7 +3127,6 @@ char str_NACHRICHTEN_HS_84[19] = {0};
 char str_NACHRICHTEN_HS_85[19] = {0};
 char str_NACHRICHTEN_NEU_04[1] = {0};
 char str_NACHTWAECHTER_NACHTS_ENDE[1] = {0};
-char str_NET[5] = {0};
 char str_NPC_s_i_waehlt_s[21] = {0};
 char str_NUM_OF_PLAYER_PROTOTYPES[1] = {0};
 char str_NUM_OF_RECIPES_PROTOTYPES[1] = {0};
@@ -3182,7 +3165,6 @@ char str_RegisterStatusText_Too_many_Objects_s[1] = {0};
 char str_RollenKurz_s_01[1] = {0};
 char str_Run_script_s[15] = {0};
 char str_Runde_i_T_N[1] = {0};
-int str_SCENARIO = 0;
 char str_SCHLECHTE_GUNST[16] = {0};
 char str_SEANCE_FORMEL_PART_i_0_i[1] = {0};
 char str_SET_cmd[5] = {0};
@@ -3350,11 +3332,11 @@ char str_comment_end[1] = {0};
 char str_contact_ABBAUEN[1] = {0};
 char str_contact_ABLASS[1] = {0};
 char str_contact_ANSCHWAERZEN[1] = {0};
-char str_contact_AUSBRECHEN[1] = {0};
+int str_contact_AUSBRECHEN = 0;
 char str_contact_BEICHTE[1] = {0};
 char str_contact_BEWEISE_FAELSCHEN[1] = {0};
 char str_contact_DROHBRIEF[1] = {0};
-char str_contact_ENTFUEHREN[1] = {0};
+int str_contact_ENTFUEHREN = 0;
 char str_contact_FESTGEBEN[1] = {0};
 char str_contact_FLUCH_WIRKEN[1] = {0};
 char str_contact_GEHILFEN_VERBESSERN[1] = {0};
@@ -3362,7 +3344,7 @@ char str_contact_INFORMATION[1] = {0};
 char str_contact_KAMPF[1] = {0};
 char str_contact_KARTENSPIEL[1] = {0};
 char str_contact_LAGER[1] = {0};
-char str_contact_LOESEGELD[1] = {0};
+int str_contact_LOESEGELD = 0;
 char str_contact_NACHT[1] = {0};
 char str_contact_NEBEL_DES_GRAUENS[1] = {0};
 char str_contact_PAMPHLET[1] = {0};
@@ -3390,7 +3372,6 @@ char str_cutscenes_kampf_Kampf_outro_flug_esc[1] = {0};
 char str_cutscenes_sitzungen[1] = {0};
 char str_d2_ShowTxt[1] = {0};
 char str_d2_Show_Memory_could_not_be_allocated_for_objectID_i_s[1] = {0};
-char str_d2_SubRefcount_invalid_refcount[1] = {0};
 char str_d2_d2_LoadObj[1] = {0};
 char str_d2_fadeinfo[1] = {0};
 char str_d2_shp_GrabBit8_ShapeHeader[29] = {0};
@@ -3415,8 +3396,6 @@ char str_d3_fl_Water_Regions[21] = {0};
 char str_d3_fl_Water_height[20] = {0};
 char str_d3_fl_Water_strips[20] = {0};
 char str_d3_fl_Water_water_mask[24] = {0};
-char str_d3_int_CrObjAnimFrameData[26] = {0};
-char str_d3_int_CreateObjAnim[21] = {0};
 char str_d3_io_LoadAGF_poi[19] = {0};
 char str_d3_io_LoadAGF_pol[19] = {0};
 char str_d3_io_LoadAGF_texref[22] = {0};
@@ -3580,9 +3559,11 @@ char str_historie_prefix[1] = {0};
 char str_historie_text_H_s[1] = {0};
 char str_hmt_CreateBinaryFile[1] = {0};
 char str_hp_AddProdSetting[1] = {0};
+char str_hst_ParseContext_failed_Unknown_Replacement[1] = {0};
+char str_hst_ParseContext_failed_Wrong_group_reference[1] = {0};
+char str_hst_ParseContext_failed_Wrong_slot_reference_i[1] = {0};
 char str_hst_ParseText_Fake_1st_Pass_failed_Label_i_i[1] = {0};
 char str_hst_ParseText_Fake_1st_Pass_failed_Syntax_Er[1] = {0};
-char str_hst_ParseText_Fake_2nd_Pass_failed_Syntax_Er[1] = {0};
 char str_hund_HUND[1] = {0};
 char str_hwnd_ungueltig_filename_s_HWND_d[37] = {0};
 char str_i_c[5] = {0};
@@ -4115,9 +4096,7 @@ char s_6a2e68[1] = "";
 char s_6a2e70[1] = "";
 char s_6a2f5c[1] = "";
 char s_6a2ff8[1] = "";
-char s_6a3004[1] = "";
 char s_6a300c[1] = "";
-char s_6a301c[1] = "";
 char s_6a3a4c[1] = "";
 char s_6a3a54[1] = "";
 char s_6a3a6c[1] = "";
@@ -4409,33 +4388,6 @@ float* __stdcall D3DXMatrixTranslationDispatch(float* a, float b, float c, float
 float* __stdcall D3DXVec3ProjectDispatch(float* a, float* b, void* c, float* d, float* e, float* f)
 {
 	return (void*) 0;
-}
-
-int __cdecl cm_SendAllocCutscene(char* a)
-{
-	return 0;
-}
-
-void __cdecl cut_WaitForBlackOverlay(void)
-{
-}
-
-int __cdecl d3_BlendLightSet(int a, int b, float c, int d)
-{
-	return 0;
-}
-
-void __cdecl d3_CreateRainIfAllowed(int a)
-{
-}
-
-void __cdecl d3_DestroyRainIfAllowed(void)
-{
-}
-
-int __cdecl gm_LookupPortraitSpec(unsigned int a)
-{
-	return 0;
 }
 
 /* Comparison scaffold only. Placeholder storage and functions so one

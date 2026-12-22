@@ -11,7 +11,7 @@ extern char str_ch_CheckAniMorph_huston_we_got_a_problem[];         /* huston we
 
 int d3_GetContextIndex(char*);
 int d3_CreateMorphAnimation(char*, char*, int, int, int, int, char*, int);
-void ReportClientMessage(const char*);
+void ReportMessage(const char*);
 
 #if defined(REBREW_GOLD)
 /* Model views differ at native Gold403f60/404058/404062. */
@@ -127,7 +127,7 @@ void ch_CheckAniMorph(char* obj)
 		d3_RemoveObjectAnimation(*(char**) (entity + 0x1ec) + 0xf4, frames);
 		name = *(char**) (entity + 0x1cc);
 		if (name != 0 && *(int*) (name + MORPH_MODEL_FIELD1) != 0 && *(int*) (name + MORPH_MODEL_FIELD2) != 0) {
-			ReportClientMessage(str_ch_CheckAniMorph_huston_we_got_a_problem);
+			ReportMessage(str_ch_CheckAniMorph_huston_we_got_a_problem);
 		}
 		*(char**) (obj + 0x70) = 0;
 		return;

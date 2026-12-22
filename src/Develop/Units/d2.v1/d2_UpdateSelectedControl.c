@@ -17,10 +17,10 @@ int CountDisplayCounters(void)
 }
 
 #if defined(REBREW_GOLD)
-void d2_MoveElement(short x, short y, int id);
+void d2_PositionControl(short x, short y, int id);
 void d2_SetMouseTooltip(char* text);
 void io_ClearInputAxes(unsigned char mask);
-int d2_CalcTextWidth(const char* text, int font);
+int d2_MeasureTextWidth(const char* text, int font);
 
 #define ACTIVE_CONTROL(i) (((D2_CONTROL_GOLD*) d2_Controls)[i])
 #define ACTIVE_CONTROL_MARK(i) (ACTIVE_CONTROL(i).value_02c)
@@ -33,11 +33,11 @@ int d2_CalcTextWidth(const char* text, int font);
 #define ACTIVE_TOOLTIP_IMAGE (*(int*) 0x5fe758)
 #define ACTIVE_RESET d2_ResetSelectedControl
 #define ACTIVE_DESTROY d2_DestroyElement
-#define ACTIVE_MOVE d2_MoveElement
-#define ACTIVE_CREATE d2_CreateElementAt
+#define ACTIVE_MOVE d2_PositionControl
+#define ACTIVE_CREATE d2_CreateElement
 #define ACTIVE_SET_FIELD d2_SetFieldEntryText
 #define ACTIVE_CLEAR_BUTTON io_ClearInputAxes
-#define ACTIVE_MEASURE d2_CalcTextWidth
+#define ACTIVE_MEASURE d2_MeasureTextWidth
 extern int tp_d2_SelectedControl;
 extern int d2_ActiveDragState;
 extern int io_LeftButtonDragLock;

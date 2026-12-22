@@ -20,7 +20,7 @@
  */
 
 /* Entity resolution and lookup */
-extern int gm_GetFieldByType(char* packet, int value_or_selector);
+extern int cm_ResolveSpecialEntityId(char* packet, int value_or_selector);
 extern int gm_ResolveEntityById(void**, void**, void**, int);
 extern int gm_LookupEntityRecordById(int);
 /* NOTE (round 183): this declaration is WRONG and is kept deliberately.
@@ -47,8 +47,8 @@ extern unsigned short* gm_NextEntityQueryMatch(void);
 extern char* gm_FindSlotById(unsigned int, unsigned int);
 
 /* Entity management */
-extern int gm_SubObjekt(void*, unsigned int, int);
-extern int gm_CleanupBuildingEntity(unsigned char*);
+extern int gm_SubObjekt(int, int, int);
+extern int gm_FreeGebaeude(unsigned char*);
 extern void gm_RemoveEntityLink(int);
 extern int gm_CheckInventoryCapacity(char*, unsigned int, int);
 extern int gm_GetMsgField(int, int);

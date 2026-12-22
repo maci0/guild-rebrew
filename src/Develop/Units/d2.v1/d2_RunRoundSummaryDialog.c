@@ -21,7 +21,6 @@ extern char gm_EntitySlotTable[];
 extern char gm_EntityIdField[];
 
 int io_AppendText(char*, ...);
-#ifndef REBREW_GOLD
 char* d2_StartScreenFade(
 	int left,
 	int top,
@@ -31,8 +30,7 @@ char* d2_StartScreenFade(
 	int duration_ticks,
 	int fade_flags
 );
-#endif
-void d2_ReleaseOverlaySprite(unsigned char* sprite);
+void d2_ReleaseOverlaySprite(void* sprite);
 int main_RunFrameLoop(int, int);
 ENTITY_TABLE_ENTRY* gm_GetEntityTableEntry(int);
 void d3_SetNodePosition(char*, int*);
@@ -62,9 +60,8 @@ void gm_ResetDynastySlot(int);
  * and unit counters, then runs the modal 0x24087 message loop. */
 #if defined(REBREW_GOLD)
 void d2_CenterDialogWindows(int);
-#define d2_StartScreenFade ((char* (*)(int, int, int, int, char*, int, int) ) d2_CreateOverlaySprite)
-#define d2_ReleaseOverlaySprite ((void (*)(unsigned char*)) d2_FreeOverlaySprite)
-#define d2_SetBackdropResource ((void (*)(int)) d2_DrawSpritesWithSurfaceRestore)
+#define d2_ReleaseOverlaySprite ((void (*)(unsigned char*)) d2_ReleaseOverlaySprite)
+#define d2_SetBackdropResource ((void (*)(int)) d2_SetBackdropResource)
 #define gm_GameTime ((char*) &gm_CurrentYear)
 extern char str_BLACK[6];
 extern char str_RollenKurz_s_01[16];
@@ -102,7 +99,6 @@ extern char str_L_s_i_R_T_A[18];
 #include "Develop/client_types.h"
 extern Win_1015f40 d2_Windows[0x60];
 extern int gm_CurrentYear;
-extern unsigned char* d2_CreateOverlaySprite(int, int, int, int, char*, int, int);
 /* ADDRESS: GOLD 0x00539ad0 */
 /* ADDRESS: GOLDTL 0x00541620 */
 /* ADDRESS: GOLDDETL 0x00527eb0 */

@@ -158,7 +158,7 @@ int PlayCharacterAniScriptInt(char** ch, char** script, int* kind, unsigned char
 	task = ch_CreateQueuedAction(*ch, ch_RunQueuedAniScript, *level, 0x2e, *kind);
 	if (task != 0) {
 		if (strlen(*script) >= 0x5f) {
-			ReportClientMessage("PlayCharacterAniScript(): script name too long");
+			ReportMessage("PlayCharacterAniScript(): script name too long");
 			return 1;
 		}
 		strncpy(task + 0xf0, *script, 0x3f);

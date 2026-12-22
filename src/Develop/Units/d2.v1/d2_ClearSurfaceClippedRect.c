@@ -1,7 +1,7 @@
 #include <string.h>
 
 extern int d2_LockSurface(char* s);
-extern int d3_UnlockSurfaceHandle(void* obj);
+extern int d2_UnlockSurface(void* obj);
 
 typedef struct tagRECT {
 	int left;
@@ -53,7 +53,7 @@ int d2_ClearSurfaceClippedRect(int x, int y, int width, int height, char* surfac
 
 	handle = *(int*) (surface + 0x34);
 	if (handle != 0) {
-		d3_UnlockSurfaceHandle(surface);
+		d2_UnlockSurface(surface);
 	}
 
 	if (*(int*) (surface + 0x20) == 0) {
@@ -86,6 +86,6 @@ int d2_ClearSurfaceClippedRect(int x, int y, int width, int height, char* surfac
 		d2_LockSurface(surface);
 		return 1;
 	}
-	d3_UnlockSurfaceHandle(surface);
+	d2_UnlockSurface(surface);
 	return 1;
 }

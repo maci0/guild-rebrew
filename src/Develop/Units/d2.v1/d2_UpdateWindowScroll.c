@@ -8,7 +8,7 @@ typedef GOLD_GUI_WINDOW D2_SCROLL_STEP_WIN;
 typedef D2_CONTROL_GOLD D2_SCROLL_STEP_ENT;
 
 int d2_GetControlValue(int slot);
-void d2_MoveElement(short x, short y, int id);
+void d2_PositionControl(short x, short y, int id);
 
 #define SCROLL_WINDOW(win) (&((D2_SCROLL_STEP_WIN*) d2_Windows)[win])
 #define SCROLL_ELEMENTS ((D2_SCROLL_STEP_ENT*) d2_Controls)
@@ -22,7 +22,7 @@ void d2_MoveElement(short x, short y, int id);
 #define SCROLL_STEP(w) ((unsigned char) (w)->scroll_state[0x14])
 #define SCROLL_FLAGS(w) (*(char*) &(w)->window_flags)
 #define SCROLL_SLOT(w, i) ((w)->list[i])
-#define SCROLL_MOVE d2_MoveElement
+#define SCROLL_MOVE d2_PositionControl
 #define SCROLL_KIND(e) ((e)->kind)
 #define SCROLL_ANIM(e) ((e)->value_078)
 #else

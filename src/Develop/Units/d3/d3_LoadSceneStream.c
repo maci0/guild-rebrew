@@ -18,7 +18,7 @@ int vfs_ReadByte(void*, void*);
 void vfs_ReadCString(void*, char*);
 int vfs_ReadDword(void*, void*);
 void vfs_ReadVec3(void*, void*);
-void ReportClientMessage(const char*);
+void ReportMessage(const char*);
 void d3_SetFog(float, float, int);
 void d3_SetNodePosition(char*, int*);
 void d3_SetObjectRotation(char*, int*);
@@ -26,7 +26,7 @@ void d3_DisposeObject(char*);
 char* rd_object(void*, char*, unsigned int, unsigned char);
 char* d3_int_io_LoadFloor(void*, int);
 char* d3_GetNextSceneNode(char*);
-char* d3_DuplicateObject(char*);
+char* d3_CloneObject(char*);
 void d3sm_Rebuild(char*, int);
 char* d3sm_CreateMap(int, int, int);
 
@@ -185,7 +185,7 @@ char d3_LoadScene(const char* filename, void* stream, SCENE_PROGRESS progress)
 		}
 	}
 	else {
-		ReportClientMessage("Scene too old... Sorry!");
+		ReportMessage("Scene too old... Sorry!");
 	}
 	if (stream == 0) {
 		CloseVfsStream(s);
@@ -194,7 +194,7 @@ char d3_LoadScene(const char* filename, void* stream, SCENE_PROGRESS progress)
 		obj = d3_ObjectListHead;
 		while (obj != d3_SceneRootSentinel) {
 			if (*(int*) (obj + 0x218) == 7) {
-				clone = d3_DuplicateObject(obj);
+				clone = d3_CloneObject(obj);
 				clone[0x211] |= 0x10;
 				strcat(clone, "boden");
 				d3_RegisterSceneObject(clone);

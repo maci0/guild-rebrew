@@ -57,7 +57,7 @@ provenance; W031: unchecked/stale type bindings).
 3. Recheck shared-source candidates against all affected targets. Prior
    regressions involved `gm_SubObjekt`, `gm_AllocBuildingDefaults`,
    `cm_ExProdObjekt`, `gm_ResolveEntityRecord`, `gm_AssignBuildingOwner` and
-   `gm_ResolveEntitySlot`. The earlier `gm_ff_Objekt` review was incomplete.
+   `gm_ResolveEntitySlot`. The earlier `gm_QueryEntities` review was incomplete.
    Check current bindings and whole-TU results first. [Provenance](provenance.md)
 4. Review unknown names and source placement as evidence becomes available.
    Check shared declarations and data bindings before renaming a file or

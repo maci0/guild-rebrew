@@ -46,6 +46,8 @@ extern char str_Z_s[];
 extern char gm_SlotTableKindView[];
 
 /* ADDRESS: GOLDTL 0x005cadc0 */
+/* ADDRESS: GOLD 0x005beba0 */
+/* ADDRESS: GOLDDE 0x005bea50 */
 /* ADDRESS: GOLDDETL 0x005ac850 */
 char* d2_RunOfficeListDialog(int officeKind, int arg1, int titleId, int fallbackTitleId, int (*cb)(char*, int))
 {

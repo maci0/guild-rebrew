@@ -37,8 +37,7 @@ extern char* d2_SelectedBuilding;
 int d2_LoadForm(int, int, char*);
 void d2_CenterDialogWindows(int);
 #if defined(REBREW_GOLD)
-void d2_MoveElement(short, short, int);
-#define d2_PositionControl d2_MoveElement
+void d2_PositionControl(short, short, int);
 #else
 void d2_PositionControl(int, int, int);
 #endif

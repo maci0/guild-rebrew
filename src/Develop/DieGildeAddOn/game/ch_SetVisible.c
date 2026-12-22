@@ -14,7 +14,7 @@ void d3_UpdateObjectLighting(int model);
 void ch_SetVisible(char* character, int visible)
 {
 	if (character == 0 || *(int*) (character + 0x34) == 0) {
-		ReportClientMessage("ch_SetVisible(): invalid character");
+		ReportMessage("ch_SetVisible(): invalid character");
 		return;
 	}
 	d3_SetSubtreeVisible(*(void**) (character + 0x34), visible);
@@ -66,6 +66,6 @@ void ch_SetVisible(char* e, int on)
 		ch_Updatelowpoly(e);
 		return;
 	}
-	ReportClientMessage(str_ch_SetVisible_invalid_character);
+	ReportMessage(str_ch_SetVisible_invalid_character);
 }
 #endif

@@ -70,7 +70,7 @@ HE_ACTION* he_fn_Handlung(void);
 int d2_LoadForm(short x, short y, char* name);
 void d2_CenterDialogWindows(int k);
 int d2_SetForm(int k, int i);
-void d2_DrawWindowFrame(int wnd, int page, int icon);
+void d2_DrawPanelFrame(int wnd, int page, int icon);
 int io_AppendText(char* format_selector, ...);
 void d2_InitPlayerBar(int unused, char arg);
 void d2_ResetBuildingUiSlots(void);
@@ -132,7 +132,7 @@ void d2_RunHandelSuchenDialog(int gebaeude, int a1)
 	total = d2_LoadForm(0, 0, "HANDEL\\HANDEL_SUCHEN");
 	d2_CenterDialogWindows(total);
 	d2_SetForm(total, 0);
-	d2_DrawWindowFrame(d2_CurrentWindowId, 0x70f, 0x741);
+	d2_DrawPanelFrame(d2_CurrentWindowId, 0x70f, 0x741);
 	d2_SetForm(total, 3);
 	io_AppendText((char*) 0x1806);
 	d2_InitPlayerBar(gebaeude, 0);
@@ -311,13 +311,13 @@ void d2_DestroyForm(int);
 
 #if defined(REBREW_GOLD)
 void d2_CenterDialogWindows(int);
-void d2_DrawWindowFrame(int, int, int);
+void d2_DrawPanelFrame(int, int, int);
 void d2_InitPlayerBar(int, int);
 void d2_SetElementEnabled(int, int);
 void d2_DestroyForm(int);
 #define ADDR_6A9750 "HANDEL\\HANDEL_SUCHEN"
 #define D2_CENTER_DLG d2_CenterDialogWindows
-#define D2_DRAW_FRAME d2_DrawWindowFrame
+#define D2_DRAW_FRAME d2_DrawPanelFrame
 #define D2_INIT_PBAR d2_InitPlayerBar
 #define D2_SET_ENABLED d2_SetElementEnabled
 #define D2_DESTROY_FORM d2_DestroyForm

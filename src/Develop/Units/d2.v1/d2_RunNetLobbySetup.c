@@ -22,7 +22,7 @@ int io_AppendText(char*, ...);
 extern int d2_GetControlValue(void*);
 extern int d2_GetWindowListItem(void*, int, int);
 extern int d2_SetForm(void*, int);
-extern int d2_SetBackdropResource(int);
+extern void d2_SetBackdropResource(int);
 extern int d2_ClearBackdropResource(void);
 extern int d2_ResetTextLog(void);
 extern void* lb_GetPlayerList(void);

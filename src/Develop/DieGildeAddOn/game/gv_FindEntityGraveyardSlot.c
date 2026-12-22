@@ -7,7 +7,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
 
-void* FindSlotEntryFiltered(void* argument, void* record, void* prev, void* filter, int mask);
+void* gv_FindSlotEntryFiltered(void* argument, void* record, void* prev, void* filter, int mask);
 #endif
 
 /* ADDRESS: GOLDDETL 0x004e0710 */
@@ -22,7 +22,7 @@ int gv_FindEntityGraveyardSlot(int entity, unsigned char** out1, void** out2)
 	rec = lpGebaeudeINST;
 	for (i = 0; i < 256; i++, rec += 0xa9) {
 		if (rec[0] != 0 && ((BUILDING_PROTOTYPE*) lpGebaeudePROT)[rec[0]].category == 0x1d) {
-			slot = FindSlotEntryFiltered((void*) entity, rec, 0, (void*) gv_MatchEntityGraveyardSlot, 0xff);
+			slot = gv_FindSlotEntryFiltered((void*) entity, rec, 0, (void*) gv_MatchEntityGraveyardSlot, 0xff);
 			if (slot != 0) {
 				*out1 = rec;
 				*out2 = slot;

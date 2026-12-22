@@ -24,7 +24,7 @@ void cm_RequestChrMoveToUniverse(
 		strcpy(buf + 0x1c, dummy_name);
 	}
 	else {
-		ReportClientMessage("cm_RequestChrMoveToUniverse(): dummyname is too long...");
+		ReportMessage("cm_RequestChrMoveToUniverse(): dummyname is too long...");
 	}
 	cm_EnqueueClientPacket((struct pkt99*) buf);
 }

@@ -7,11 +7,11 @@ extern char d2_Windows[];
 
 void d3_ReleaseSceneResource(void* resource);
 void* d3_CreateSceneResource(const char* name, int flag);
-void ReportClientMessage(char* text);
+void ReportMessage(char* text);
 
 /* ADDRESS: GOLD 0x004721d0 */
 /* ADDRESS: GOLDDE 0x004721e0 */
-void d2_LoadBackgroundTexture(char* name, int index)
+void d2_SetBackgroundTexture(char* name, int index)
 {
 	char text[0x400];
 	char* win;
@@ -31,7 +31,7 @@ void d2_LoadBackgroundTexture(char* name, int index)
 		((GOLD_GUI_WINDOW*) win)->background_texture = loaded;
 		if (loaded == 0) {
 			sprintf(text, "d2_SetBackgroundTexture(): Could not open %s.BMP name");
-			ReportClientMessage(text);
+			ReportMessage(text);
 		}
 		*(int*) (win + 0x394) = 0x3f000000;
 	}

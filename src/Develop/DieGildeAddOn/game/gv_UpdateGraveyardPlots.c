@@ -18,13 +18,12 @@ extern int gm_PowerOfTwoMasks[];
 #if defined(REBREW_GOLD)
 extern void* gv_FindSlotEntryFiltered(void* a, void* b, int c, void* d, int e);
 extern int gm_GetEntitySlotIndex(char* a, void* e);
-#define FindSlotEntryFiltered gv_FindSlotEntryFiltered
 #define flt_inv_255 (*(float*) 0x5eba6c)
 #define gv_GravePlotProgressDecayByType ((float*) 0x5ee044)
 #else
 extern float flt_inv_255;
 extern float gv_GravePlotProgressDecayByType[];
-extern void* FindSlotEntryFiltered(void* a, void* b, int c, void* d, int e);
+extern void* gv_FindSlotEntryFiltered(void* a, void* b, int c, void* d, int e);
 extern int gm_GetEntitySlotIndex(char* a, void* e);
 #endif
 
@@ -75,7 +74,7 @@ void gv_UpdateGraveyardPlots(char* entity)
 		*(unsigned short*) (entity + 0x27) != *(unsigned short*) gm_CityEntity) {
 		home = (ENTITY_SLOT*) ((ENTITY_RECORD*) gm_EntitySlotTable + *(unsigned short*) (entity + 0x27));
 	}
-	entry = (int*) FindSlotEntryFiltered(0, entity, 0, (void*) gm_IsSlotEntryValid, 0xff);
+	entry = (int*) gv_FindSlotEntryFiltered(0, entity, 0, (void*) gm_IsSlotEntryValid, 0xff);
 	if (entry != 0) {
 		do {
 			if (n >= 0x40 && handle != -1) {
@@ -201,7 +200,8 @@ void gv_UpdateGraveyardPlots(char* entity)
 			}
 			n++;
 		next_entry:;
-		} while ((entry = (int*) FindSlotEntryFiltered(0, entity, entry, (void*) gm_IsSlotEntryValid, 0xff)) != 0);
+		} while ((entry = (int*) gv_FindSlotEntryFiltered(0, entity, (int) entry, (void*) gm_IsSlotEntryValid, 0xff)) !=
+				 0);
 	}
 	if (cm_CountOccupiedBuildingStats(entity) < 4) {
 		gv_SendSpawnEntities(entity, gm_RandomMod(2) + 1);

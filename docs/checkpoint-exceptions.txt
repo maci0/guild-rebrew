@@ -173,3 +173,11 @@ GOLDDE 0x0052a050 Matching edit 2026-12-22 (round 14): d2_UpdateSelectionPanels 
 GOLDDETL 0x00518130 Matching edit 2026-12-22 (round 14): d2_UpdateSelectionPanels NEAR_MATCHING to SIZE_MISMATCH; graded similarity rose, instruction differences did not.
 GOLDTL 0x005d6c50 Stale verdict corrected 2026-12-22: d2_RunUnterschlagungDialog stored NEAR_MATCHING measures SIZE_MISMATCH; its source did not change.
 GOLD 0x00561cc0 he_RunEinbruch SIZE_MISMATCH to STUB: the body now has the native size, which exposes the 60% matched STUB threshold the other three clients already have an exception for; similarity rose from 81.12 to 81.69.
+GOLD 0x004f3dd0 Matching edit 2026-12-23: gm_CollectEntityCrimesByGroup NEAR_MATCHING to SIZE_MISMATCH; it now uses the T&L body and graded similarity rises from 86.9 to 98.6.
+GOLDDE 0x004f3dd0 Matching edit 2026-12-23: gm_CollectEntityCrimesByGroup NEAR_MATCHING to SIZE_MISMATCH; it now uses the T&L body and graded similarity rises from 86.9 to 98.6.
+GOLD 0x005993a0 d2_RunDunkleEckeOwnerDialog newly bound 2026-12-23 as STUB: it shares the T&L body, and the blocker names what Gold does differently.
+GOLDDE 0x005992c0 d2_RunDunkleEckeOwnerDialog newly bound 2026-12-23 as STUB: it shares the T&L body, and the blocker names what Gold does differently.
+GOLD 0x005b7130 d2_RunRoomUpgradeDialog newly bound 2026-12-23 as STUB: it shares the T&L body, and the blocker names what Gold does differently.
+GOLDDE 0x005b6fe0 d2_RunRoomUpgradeDialog newly bound 2026-12-23 as STUB: it shares the T&L body, and the blocker names what Gold does differently.
+GOLD 0x005a4ce0 d2_ShowTaschendiebstahlDialog newly bound 2026-12-23 as STUB: it shares the T&L body, and the blocker names what Gold does differently.
+GOLDDE 0x005a4b90 d2_ShowTaschendiebstahlDialog newly bound 2026-12-23 as STUB: it shares the T&L body, and the blocker names what Gold does differently.

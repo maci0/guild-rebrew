@@ -31,11 +31,11 @@ int evt_ImportCommand(const char* name, void* fn, int flags, int nargs, ...)
 
 	i = 0;
 	if (strlen(name) > 0x1f) {
-		ReportClientMessage("evt_ImportCommand: Commandnamelength is invalid...");
+		ReportMessage("evt_ImportCommand: Commandnamelength is invalid...");
 		return 0;
 	}
 	if (evt_FindCommand(name)) {
-		ReportClientMessage("evt_ImportCommand: Commandname already exists...");
+		ReportMessage("evt_ImportCommand: Commandname already exists...");
 		return 0;
 	}
 	for (; i < 0x100; i++) {
@@ -44,7 +44,7 @@ int evt_ImportCommand(const char* name, void* fn, int flags, int nargs, ...)
 		}
 	}
 	if (i >= 0x100) {
-		ReportClientMessage("evt_ImportCommand: Too many commands!");
+		ReportMessage("evt_ImportCommand: Too many commands!");
 		return 0;
 	}
 	((struct cmd_429ed0*) evt_CommandEntryTable)[i].fn = fn;

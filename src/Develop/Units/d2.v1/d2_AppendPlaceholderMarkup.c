@@ -49,7 +49,7 @@ int io_CopyTrailingDigits(char*, int, char*);
 int main_GetLanguage(void);
 int d2_ClearWindowChildren(int, int);
 int d2_SetForm(int, int);
-int ReportClientMessage(char*);
+int ReportMessage(char*);
 int gm_RandomMod(int);
 int gm_PackGameTime(void*, void*);
 int gm_GetSeasonFromDate(void*, int);
@@ -291,7 +291,7 @@ int d2_AppendPlaceholderMarkup(int text_id)
 			if (buf[i + 1] == 'i' || buf[i + 1] == 'c' || buf[i + 1] == 'b' || buf[i + 1] == 'a' || buf[i + 1] == 'n' ||
 				buf[i + 1] == 't') {
 				if (*(int*) ((char*) base + 0x10162d4) > 0x40) {
-					ReportClientMessage(str_io_Text_too_many_icons_before_redraw);
+					ReportMessage(str_io_Text_too_many_icons_before_redraw);
 					i += 2;
 					break;
 				}
@@ -545,7 +545,7 @@ int d2_AppendPlaceholderMarkup(int text_id)
 				}
 			}
 			if (j >= txt_EntryCount) {
-				ReportClientMessage(str_io_Text_Missing_Random_Text_e_g_r1);
+				ReportMessage(str_io_Text_Missing_Random_Text_e_g_r1);
 				break;
 			}
 			ergebnis = gm_RandomMod(ergebnis) & 0xffff;

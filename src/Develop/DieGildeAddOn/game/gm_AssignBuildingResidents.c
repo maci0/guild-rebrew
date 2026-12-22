@@ -15,7 +15,7 @@ extern char* g_14a5dbc[];
 extern char* gm_FemaleNames[];
 
 int gm_RandomMod(int n);
-GV_SLOT_ENTRY* FindSlotEntryFiltered(int mode, void* table, int flags, void* filter, int extra);
+GV_SLOT_ENTRY* gv_FindSlotEntryFiltered(int mode, void* table, int flags, void* filter, int extra);
 char* gm_FindOrAllocHeadSet(int gender, int age);
 
 /* ADDRESS: GOLDTL 0x004f1ad0 */
@@ -40,7 +40,7 @@ int gm_AssignBuildingResidents(BUILDING_RECORD* building, int count)
 	i = 0;
 
 	for (; i < count; i++) {
-		hit = FindSlotEntryFiltered(0, building, 0, (void*) gv_IsGraveSlotFree, 0);
+		hit = gv_FindSlotEntryFiltered(0, building, 0, (void*) gv_IsGraveSlotFree, 0);
 		if (hit == 0) {
 			return i;
 		}

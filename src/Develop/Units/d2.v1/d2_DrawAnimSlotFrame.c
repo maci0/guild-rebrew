@@ -1,5 +1,5 @@
 void shp_ShowShapeFromBankMode2(int x, int y, int dst, void* rec, unsigned char frame);
-int d2_DrawShapeFrame(int x, int y, int dst, void* rec, unsigned char frame);
+int d2_DrawSpriteFromSet(int x, int y, int dst, void* rec, unsigned char frame);
 
 /* ADDRESS: GOLD 0x0047cda0 */
 /* ADDRESS: GOLDDE 0x0047cdb0 */
@@ -18,6 +18,6 @@ void d2_DrawAnimSlotFrame(int slot, int dst)
 		if (*(int*) (0x00f8a528 + off) != 0) {
 			shp_ShowShapeFromBankMode2(x + 6, y + 6, dst, rec, *(unsigned char*) (0x00f8a526 + off));
 		}
-		d2_DrawShapeFrame(x, y, dst, *(void**) (0x00f8a520 + off), *(unsigned char*) (0x00f8a526 + off));
+		d2_DrawSpriteFromSet(x, y, dst, *(void**) (0x00f8a520 + off), *(unsigned char*) (0x00f8a526 + off));
 	}
 }

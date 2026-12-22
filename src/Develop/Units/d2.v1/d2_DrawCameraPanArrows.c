@@ -25,8 +25,11 @@ extern float d2_UiCenterScale;
 #endif
 
 void d2_SetClipRect(int, int, int, int);
-int d2_DrawShapeFrame(int, int, int, void*, int);
+#if defined(REBREW_GOLD)
+int d2_DrawSpriteFromSet(int, int, int, void*, int);
+#else
 int d2_DrawSpriteFromSet(int, int, int, int, int);
+#endif
 
 #if defined(REBREW_GOLD)
 #define CAM(off) ((float*) (d3_ActiveCamera + (off)))
@@ -100,28 +103,28 @@ void d2_DrawCameraPanArrows(void)
 	}
 	d2_SetClipRect(0, 0, ((int*) d2_ScreenSurface)[1], ((int*) d2_ScreenSurface)[2]);
 	if (c == 2) {
-		d2_DrawShapeFrame(HALF_H - 0x14, (d2_UiCenterScale * 525.0f - 30.0f), d2_ScreenSurface, rec, 0);
+		d2_DrawSpriteFromSet(HALF_H - 0x14, (d2_UiCenterScale * 525.0f - 30.0f), d2_ScreenSurface, rec, 0);
 	}
 	else if (c == 1) {
-		d2_DrawShapeFrame(HALF_H - 0x14, (d2_UiCenterScale * 525.0f - 30.0f), d2_ScreenSurface, rec, c);
+		d2_DrawSpriteFromSet(HALF_H - 0x14, (d2_UiCenterScale * 525.0f - 30.0f), d2_ScreenSurface, rec, c);
 	}
 	if (b == 2) {
-		d2_DrawShapeFrame(8, HALF_W + 0x14, d2_ScreenSurface, rec, b);
+		d2_DrawSpriteFromSet(8, HALF_W + 0x14, d2_ScreenSurface, rec, b);
 	}
 	else if (b == 1) {
-		d2_DrawShapeFrame(8, HALF_W + 0x14, d2_ScreenSurface, rec, 3);
+		d2_DrawSpriteFromSet(8, HALF_W + 0x14, d2_ScreenSurface, rec, 3);
 	}
 	if (a == 2) {
-		d2_DrawShapeFrame(d2_ViewportWidth - 0x28, HALF_W + 0x14, d2_ScreenSurface, rec, 4);
+		d2_DrawSpriteFromSet(d2_ViewportWidth - 0x28, HALF_W + 0x14, d2_ScreenSurface, rec, 4);
 	}
 	else if (a == 1) {
-		d2_DrawShapeFrame(d2_ViewportWidth - 0x28, HALF_W + 0x14, d2_ScreenSurface, rec, 5);
+		d2_DrawSpriteFromSet(d2_ViewportWidth - 0x28, HALF_W + 0x14, d2_ScreenSurface, rec, 5);
 	}
 	if (d == 2) {
-		d2_DrawShapeFrame(HALF_H - 0x14, (d2_UiCenterScale * 75.0f), d2_ScreenSurface, rec, 6);
+		d2_DrawSpriteFromSet(HALF_H - 0x14, (d2_UiCenterScale * 75.0f), d2_ScreenSurface, rec, 6);
 	}
 	else if (d == 1) {
-		d2_DrawShapeFrame(HALF_H - 0x14, (d2_UiCenterScale * 75.0f), d2_ScreenSurface, rec, 7);
+		d2_DrawSpriteFromSet(HALF_H - 0x14, (d2_UiCenterScale * 75.0f), d2_ScreenSurface, rec, 7);
 	}
 }
 #else

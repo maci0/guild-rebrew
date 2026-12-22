@@ -49,7 +49,7 @@ int d2_SetForm(int k, int i)
 		k = d2_CurrentFormIndex;
 	}
 	if (i > d2_Forms[k].count || i < 0) {
-		ReportClientMessage(s_005feaf4);
+		ReportMessage(s_005feaf4);
 		return 0;
 	}
 	d2_CurrentWindowId = d2_Forms[k].wins[i];
@@ -68,7 +68,7 @@ int d2_SetForm(int k, int i)
 		k = d2_CurrentFormIndex;
 	}
 	if (i > d2_Forms[k].count || i < 0) {
-		ReportClientMessage(s_67d7d0);
+		ReportMessage(s_67d7d0);
 		return 0;
 	}
 	d2_CurrentWindowId = d2_Forms[k].wins[i];

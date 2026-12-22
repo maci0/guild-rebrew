@@ -16,7 +16,7 @@ HE_AP_EVENT* he_RegisterApEvent(int a, char* name, int b, int c)
 		}
 	}
 	if (i >= 256) {
-		ReportClientMessage("he_RegisterApEvent(): Too many ApEvents...");
+		ReportMessage("he_RegisterApEvent(): Too many ApEvents...");
 		return 0;
 	}
 	r = &he_ApEvents[i];

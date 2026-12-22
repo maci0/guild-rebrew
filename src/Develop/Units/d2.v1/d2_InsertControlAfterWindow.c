@@ -82,6 +82,6 @@ void d2_InsertControlAfterWindow(int slot, char* parent)
 		((Slot**) d2_ZOrderStack)[i + 1] = (Slot*) &((D2_CONTROL_TL*) d2_Controls)[slot];
 	}
 	else {
-		ReportClientMessage(s_67d59c);
+		ReportMessage(s_67d59c);
 	}
 }

@@ -90,8 +90,6 @@ extern char lb_SavedPlayerLastName[16];
 void d2_InitWindowBounds(int);
 void d2_SetElementEnabled(int, int);
 void d2_DestroyForm(int);
-void d2_AssignElementFont(int, int);
-#define d2_SetElementFont d2_AssignElementFont
 #define BROWSER_CONTROL_STRIDE 0x2ec
 #define BROWSER_CONTROL_FLAGS 0x4c
 #define BROWSER_CONTROL_KIND 0x1c0

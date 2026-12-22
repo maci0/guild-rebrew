@@ -47,7 +47,7 @@ struct Device {
 void dd_Line(int x1, int y1, int x2, int y2, int color)
 {
 	if (dd_LineVertexCount == -1) {
-		ReportClientMessage("dd_Line called w/o dd_BeginLines!");
+		ReportMessage("dd_Line called w/o dd_BeginLines!");
 	}
 	if (dd_LineVertexCount < 0x40) {
 		(*(DD_LINE_VERTEX**) &dd_LineVertexData)[dd_LineVertexCount].x = x1;
@@ -64,7 +64,7 @@ void dd_Line(int x1, int y1, int x2, int y2, int color)
 		dd_LineVertexCount++;
 	}
 	else {
-		ReportClientMessage("Too many lines in dd_Line(): Increase dd_MAX_LINES in d8_vesa.c!");
+		ReportMessage("Too many lines in dd_Line(): Increase dd_MAX_LINES in d8_vesa.c!");
 	}
 }
 
@@ -73,7 +73,7 @@ void dd_Line(int x1, int y1, int x2, int y2, int color)
 void dd_EndLines(void)
 {
 	if (dd_LineVertexCount == -1) {
-		ReportClientMessage("dd_EndLines called w/o dd_BeginLines!");
+		ReportMessage("dd_EndLines called w/o dd_BeginLines!");
 	}
 	if (dd_LineVertexCount >= 0) {
 		((Vb*) d3_LineVertexBuffer)->vtbl->Unlock((d3_LineVertexBuffer));

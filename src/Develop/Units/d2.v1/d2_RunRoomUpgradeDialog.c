@@ -82,6 +82,8 @@ typedef struct D2_CONTROL_TL {
 #endif
 
 /* ADDRESS: GOLDTL 0x005c2a40 */
+/* ADDRESS: GOLD 0x005b7130 */
+/* ADDRESS: GOLDDE 0x005b6fe0 */
 /* ADDRESS: GOLDDETL 0x005a4e80 */
 void d2_RunRoomUpgradeDialog(unsigned char* productionBuilding)
 {

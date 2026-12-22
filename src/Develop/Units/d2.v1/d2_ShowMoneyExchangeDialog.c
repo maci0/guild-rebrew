@@ -61,7 +61,7 @@ char* itoa(int, char*, int);
 #endif
 #define ADDR_7F4E18 ((int) (gm_EntitySlotTable + 0x178))
 #if defined(REBREW_GOLD)
-#define EXCH_FRAME d2_DrawWindowFrame
+#define EXCH_FRAME d2_DrawPanelFrame
 #define EXCH_VISIBLE d2_SetSlotVisibility
 #define EXCH_CLEAR d2_ResetSelectedControl
 #define EXCH_FORM "locations\\geldleihe\\geldleihe_Wechsel"

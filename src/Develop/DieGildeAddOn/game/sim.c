@@ -22,7 +22,7 @@ int gm_GetBuildingSlotLimits(int, int*);
 extern unsigned char g_slot_table[];
 /* Worker role byte in each entity slot. */
 #define SIM_WORKER_ROLE_IDS ((unsigned char*) g_slot_table + 0x165)
-unsigned short* gm_ff_Objekt(int, int, int, ...);
+unsigned short* gm_QueryEntities(int, int, ...);
 
 #if !defined(REBREW_SERVER)
 #if defined(REBREW_GOLD)
@@ -735,16 +735,16 @@ unsigned short* sim_StartEntityQueryByType(unsigned char* entity)
 	slot = base + off;
 	cls = *(volatile unsigned char*) slot;
 	if (cls == 1) {
-		result = gm_ff_Objekt(*(int*) (entity + 0x5d), 1, 0, 0x12);
+		result = gm_QueryEntities(*(int*) (entity + 0x5d), 1, 0, 0x12);
 	}
 	else if (cls == 2) {
-		result = gm_ff_Objekt(*(int*) (entity + 0x5d), 1, 0, 0x13);
+		result = gm_QueryEntities(*(int*) (entity + 0x5d), 1, 0, 0x13);
 	}
 	else if (cls == 0x1d) {
-		result = gm_ff_Objekt(*(int*) (entity + 0x5d), 1, 0, 0xfd);
+		result = gm_QueryEntities(*(int*) (entity + 0x5d), 1, 0, 0xfd);
 	}
 	else if (cls == 0x16) {
-		result = gm_ff_Objekt(*(int*) (entity + 0x5d), 1, 0, 0x120);
+		result = gm_QueryEntities(*(int*) (entity + 0x5d), 1, 0, 0x120);
 	}
 	return result;
 }
@@ -829,6 +829,7 @@ char* gm_FindFallbackPublicBuilding(char* entity, int* id, int* sub)
  * from parent entities. Allocates entity memory, assigns random
  * stats via gm_AllocSpieler, and links to home. */
 
+#if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x10013f80 */
 char* sim_CreateCitizen(
 	char flags,
@@ -879,17 +880,20 @@ error:
 	);
 	return (void*) 0;
 }
+#endif
 
-#if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
+#if !defined(REBREW_SERVER)
 /* ADDRESS: GOLDTL 0x00500580 */
 /* ADDRESS: GOLDDETL 0x004ebf90 */
-char* sim_CreateCitizenClient(
-	unsigned char flags,
-	int citizen_type,
+/* ADDRESS: GOLD 0x004fddb0 */
+/* ADDRESS: GOLDDE 0x004fddb0 */
+char* sim_CreateCitizen(
+	char flags,
+	unsigned int citizen_type,
 	int initial_age,
-	int occupation_code,
-	int worker_role_id,
-	char* query_entity
+	unsigned char occupation_code,
+	unsigned char worker_role_id,
+	unsigned short* workplace
 )
 {
 	int new_entity_slot;
@@ -905,17 +909,8 @@ char* sim_CreateCitizenClient(
 		}
 	}
 	else {
-		new_entity_slot = gm_AllocClientSpieler(
-							  citizen_type,
-							  -1,
-							  -1,
-							  initial_age,
-							  0,
-							  occupation_code & 0xff,
-							  worker_role_id & 0xff,
-							  2
-						  ) &
-						  0xffff;
+		new_entity_slot =
+			gm_AllocClientSpieler(citizen_type, -1, -1, initial_age, 0, occupation_code, worker_role_id, 2) & 0xffff;
 	}
 	if (new_entity_slot == 0xffff) {
 		return 0;
@@ -925,12 +920,12 @@ char* sim_CreateCitizenClient(
 		return citizen_record;
 	}
 	{
-		if (query_entity != 0) {
-			query_result = (char*) sim_StartEntityQueryByType((unsigned char*) query_entity);
+		if (workplace != 0) {
+			query_result = (char*) sim_StartEntityQueryByType((unsigned char*) workplace);
 			if (query_result != 0) {
 				init_SpawnBuildingCharacter(
 					*(int*) (citizen_record + 4),
-					*(int*) (query_entity + 1),
+					*(int*) ((char*) workplace + 1),
 					*(int*) (query_result + 2),
 					0,
 					0
@@ -1473,7 +1468,6 @@ extern unsigned char* lpObjektePROT;
 #include "Develop/DieGildeAddOn/game/object_prototype.h" /* NOLINT(readability-duplicate-include): no second copy in this file; the check misreports the first include after declarations. */
 /* clang-format on */
 
-OBJECT_INSTANCE* gm_QueryEntities(int, int, ...);
 HE_ACTION_RECORD* he_StartHandlungSearch(int, int, int, int, int);
 HE_ACTION_RECORD* he_fn_Handlung(void);
 #if defined(REBREW_GOLD)

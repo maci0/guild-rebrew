@@ -14,7 +14,7 @@ extern struct GOLD_SCENE_CONTEXT_SLOT g_fd7c50[64];
 void d3_SelectSceneContext(int, int);
 void d3_FreeQuadtreeNode(int);
 void d3_ClearSceneState(void);
-void d3sm_Destroy(int);
+void d3sm_Destroy(char*);
 
 /* ADDRESS: GOLD 0x0050d490 */
 /* ADDRESS: GOLDDE 0x0050d490 */
@@ -44,7 +44,7 @@ void d3_ClearAllSceneContexts(void)
 	}
 	for (i = 0; i < 64; i++) {
 		if (g_fd7c50[i].p != 0) {
-			d3sm_Destroy(g_fd7c50[i].p);
+			d3sm_Destroy((char*) g_fd7c50[i].p);
 			g_fd7c50[i].p = 0;
 		}
 	}
@@ -65,7 +65,7 @@ extern char tp_ch_PathGrid[];
 
 void d3_SelectSceneContext(int, int);
 void d3_FreeQuadtreeNode(int);
-void gv_Free3Fields(int);
+void d3sm_Destroy(char*);
 
 /* ADDRESS: GOLDDETL 0x004fb600 */
 void d3_ClearAllSceneContexts(void)
@@ -94,7 +94,7 @@ void d3_ClearAllSceneContexts(void)
 	}
 	for (i = 0; i < 64; i++) {
 		if (((struct SCENE_CONTEXT_SLOT*) tp_ch_PathGrid)[i].p != 0) {
-			gv_Free3Fields(((struct SCENE_CONTEXT_SLOT*) tp_ch_PathGrid)[i].p);
+			d3sm_Destroy((char*) ((struct SCENE_CONTEXT_SLOT*) tp_ch_PathGrid)[i].p);
 			((struct SCENE_CONTEXT_SLOT*) tp_ch_PathGrid)[i].p = 0;
 		}
 	}

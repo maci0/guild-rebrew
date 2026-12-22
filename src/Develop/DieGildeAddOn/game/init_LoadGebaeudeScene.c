@@ -20,18 +20,18 @@ extern int d2_InsideBuildingActive;
 int tb_IsCallbackPaused(void*);
 int tb_SetCallbackPaused(void*, int);
 unsigned char* d2_StartScreenFade(int, int, int, int, char*, int, int);
-void d2_ReleaseOverlaySprite(unsigned char*);
+void d2_ReleaseOverlaySprite(void*);
 int init_GetGebaeudeSceneName(int idx, char* out);
 void d3_SelectSceneContext(int a, int b);
 char d3_LoadScene(const char* filename, void* stream, int progress);
 void d3_UpdateSceneDetailLevel(char* scene, unsigned char force);
-void gv_Free3Fields(int);
+void d3sm_Destroy(char*);
 void d3sm_Rebuild(int, int);
 void d3_TraverseSceneObjects(int, int, int, void*);
 void d3_TransformPoint(char* src, char* pos, float* out);
 void ch_SetPosition(int, void*, int);
 char* ch_SelectRandomDummy(void);
-void ReportClientMessage(const char* msg);
+void ReportMessage(const char* msg);
 int main_RunFrameLoop(void*, int);
 char* d3_FindSceneObject(int rootObj, int flags, int matchPtr, char* matchName);
 
@@ -60,6 +60,8 @@ typedef struct {
 #endif
 /* ADDRESS: GOLDTL 0x005110d0 */
 /* ADDRESS: GOLDDETL 0x004fbda0 */
+/* ADDRESS: GOLD 0x0050dc30 */
+/* ADDRESS: GOLDDE 0x0050dc30 */
 void init_LoadGebaeudeScene(int prototypeIndex)
 {
 	char name[260];
@@ -95,7 +97,7 @@ void init_LoadGebaeudeScene(int prototypeIndex)
 		}
 		v = d3_FindFreeSceneContext();
 		if (v == -1) {
-			ReportClientMessage("init_LoadGebaeudeScene:Could not find a free universe...");
+			ReportMessage("init_LoadGebaeudeScene:Could not find a free universe...");
 		}
 		d3_SelectSceneContext(v, 0);
 		init_GetGebaeudeSceneName(prototypeIndex, tmp);
@@ -154,7 +156,7 @@ void init_LoadGebaeudeScene(int prototypeIndex)
 		d3_UpdateSceneDetailLevel(d3_CurrentFloor, 1);
 	}
 	d3_SelectSceneContext(d3_CurrentContextIndex, 0);
-	gv_Free3Fields(*(int*) (d3_ActiveScene + 0xb0));
+	d3sm_Destroy(*(char**) (d3_ActiveScene + 0xb0));
 	*(int*) (d3_ActiveScene + 0xb0) = 0;
 	d3sm_GetSceneSuperMap((char*) d3_ActiveScene);
 	d3sm_Rebuild(*(int*) (d3_ActiveScene + 0xb0), (int) d3_CurrentFloor);

@@ -1071,7 +1071,6 @@ void m_ReportGroupInfo(const char* toggle)
 
 #ifndef REBREW_SERVER
 #include "Develop/Units/Error/error_message.h"
-#define ReportMessage ReportClientMessage
 #endif
 /* ADDRESS: GOLD 0x00422910 */
 /* ADDRESS: GOLDTL 0x0041e0c0 */

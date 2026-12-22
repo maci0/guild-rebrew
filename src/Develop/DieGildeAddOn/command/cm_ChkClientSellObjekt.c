@@ -24,7 +24,7 @@ int cm_ChkClientSellObjekt(CM_SELL_OBJEKT_CMD* request)
 	char* owner_object;
 
 	if (request->source_owner_id != -1) {
-		resolved_owner_id = cm_ResolveSpecialEntityId((int) request, request->source_owner_id);
+		resolved_owner_id = cm_ResolveSpecialEntityId((char*) request, request->source_owner_id);
 		request->source_owner_id = resolved_owner_id;
 		if (gm_ResolveEntityById(
 				(void**) &source_building,
@@ -52,7 +52,7 @@ int cm_ChkClientSellObjekt(CM_SELL_OBJEKT_CMD* request)
 		}
 	}
 	if (request->target_owner_id != -1) {
-		resolved_owner_id = cm_ResolveSpecialEntityId((int) request, request->target_owner_id);
+		resolved_owner_id = cm_ResolveSpecialEntityId((char*) request, request->target_owner_id);
 		request->target_owner_id = resolved_owner_id;
 		if (gm_ResolveEntityById(
 				(void**) &target_building,

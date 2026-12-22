@@ -22,7 +22,7 @@ void he_AllocKillPlayer(char* e)
 	char* o;
 
 	if (gm_LookupEntityRecordById(((HE_ACTION_RECORD*) e)->f_ac.s32) == 0) {
-		ReportClientMessage("he_AllocKillPlayer: player not found!");
+		ReportMessage("he_AllocKillPlayer: player not found!");
 		he_FreeAction(e);
 		return;
 	}

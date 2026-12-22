@@ -80,7 +80,7 @@ void gm_PackGameTime(void*, void*);
 int gm_GetSeasonFromDate(char*, int);
 void d2_FormatCurrencyString(int value, unsigned char mode, char* dst);
 int gm_FormatEntityTitleAndName(int, int, int, char*);
-int ReportClientMessage(char*);
+int ReportMessage(char*);
 int gm_RandomMod(int);
 int _isctype(int, int);
 int sprintf(char*, const char*, ...);
@@ -754,7 +754,7 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 					}
 				}
 				if (r >= txt_EntryCount) {
-					ReportClientMessage(str_io_Text_Missing_Random_Text_e_g_r1);
+					ReportMessage(str_io_Text_Missing_Random_Text_e_g_r1);
 					break;
 				}
 				j = gm_RandomMod(j) & 0xffff;

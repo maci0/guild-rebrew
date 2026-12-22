@@ -2,6 +2,6 @@
 #define ERROR_MESSAGE_H
 
 /* Inferred declaration home; one read-only message argument, no result. */
-void ReportClientMessage(const char* message);
+void ReportMessage(const char* message);
 
 #endif

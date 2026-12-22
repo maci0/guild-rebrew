@@ -148,7 +148,7 @@ char* ch_InsertAction(char* object, char* position, int kind, ...)
 	}
 	action = (CH_ACTION_RECORD*) ch_GetFreeQueueEntry();
 	if (action == 0) {
-		ReportClientMessage("ch_InsertAction(): Could not ch_GetFreeQueueEntry()");
+		ReportMessage("ch_InsertAction(): Could not ch_GetFreeQueueEntry()");
 		return 0;
 	}
 	previous = *(char**) (position + 0x24);
@@ -174,7 +174,7 @@ char* ch_InsertAction(char* object, char* position, int kind, ...)
 		i = -1;
 		if ((action->parameter == 0 && action->unbekannt_034 != i) ||
 			(action->parameter != 0 && action->unbekannt_034 == i)) {
-			ReportClientMessage("ch_InsertAction(): move2universe: invalid combination of ids and universeindex");
+			ReportMessage("ch_InsertAction(): move2universe: invalid combination of ids and universeindex");
 			ch_RemoveQueueEntry((char*) action);
 			return 0;
 		}

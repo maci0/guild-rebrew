@@ -60,11 +60,11 @@
 /INCLUDE:_ahm_FireEntityAndCleanup
 /INCLUDE:_ahm_AllocAhmInfo
 /INCLUDE:_ahm_InitRandomEntity
-/INCLUDE:_ahm_LookupEntityInTable
-/INCLUDE:_ahm_QueryEntityBuildingType
+/INCLUDE:_gm_LookupWeaponSpec
+/INCLUDE:_gm_GetEquippedCombatGear
 /INCLUDE:_ahm_GetCommandPayloadSize
 /INCLUDE:_cm_CheckCommandGroup
-/INCLUDE:_gm_GetFieldByType
+/INCLUDE:_cm_ResolveSpecialEntityId
 /INCLUDE:_cm_ChkMoveCredits
 /INCLUDE:_cm_ChkSellObjekt
 /INCLUDE:_cm_ChkChangeAttribute
@@ -136,11 +136,11 @@
 /INCLUDE:_gv_CheckSlotActive
 /INCLUDE:_gv_GetSlotEntry
 /INCLUDE:_gv_eval_SlotFrei
-/INCLUDE:_FindSlotEntryFiltered
+/INCLUDE:_gv_FindSlotEntryFiltered
 /INCLUDE:_gv_SpawnEntities
 /INCLUDE:_gv_AllocGraveyardField
 /INCLUDE:_gv_UpgradeField
-/INCLUDE:_gv_Free3Fields
+/INCLUDE:_d3sm_Destroy
 /INCLUDE:_AssignProductionSlot
 /INCLUDE:_gv_HireProductionWorker
 /INCLUDE:_gv_ExtendProductionTime
@@ -191,7 +191,7 @@
 /INCLUDE:_gm_ObjectsAvailble
 /INCLUDE:_gm_FindSlotById
 /INCLUDE:_gm_NextEntityQueryMatch
-/INCLUDE:_gm_ff_Objekt
+/INCLUDE:_gm_QueryEntities
 /INCLUDE:_gm_AllocateObjectSlot
 /INCLUDE:_gm_RemoveObjectByType
 /INCLUDE:_gm_ClearObjektResources
@@ -204,7 +204,7 @@
 /INCLUDE:_gm_FindNextFilteredEntity
 /INCLUDE:_gm_StartFilteredEntitySearch
 /INCLUDE:_gm_SearchStruct
-/INCLUDE:_gm_CleanupBuildingEntity
+/INCLUDE:_gm_FreeGebaeude
 /INCLUDE:_gm_AllocBuildingDefaults
 /INCLUDE:_gm_SetBuildingWorkerLimits
 /INCLUDE:_gm_AllocGebaeude
@@ -231,7 +231,7 @@
 /INCLUDE:_gm_AllocSpieler
 /INCLUDE:_gm_QueryEntitySum
 /INCLUDE:_eval_ObjektPreis2Credits
-/INCLUDE:_gm_SumBuildingProductionValues
+/INCLUDE:_gm_CalculateGebaeudeValue
 /INCLUDE:_gm_AccumulateTyped2
 /INCLUDE:_gm_EntityQuerySum
 /INCLUDE:_gm_ResolveParentEntity
@@ -240,7 +240,7 @@
 /INCLUDE:_gm_CalcPersonWealth
 /INCLUDE:_gm_FindEntityByOwner
 /INCLUDE:_gm_GetMsgField
-/INCLUDE:_compute_size
+/INCLUDE:_gm_GetStorageSlotCapacity
 /INCLUDE:_gm_eval_SlotVoll
 /INCLUDE:_gm_CheckInventoryCapacity
 /INCLUDE:_gm_EntitySetField

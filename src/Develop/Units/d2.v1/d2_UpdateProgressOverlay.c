@@ -28,7 +28,7 @@ typedef struct D2_PROGRESS_SURF {
 void d2_BlitSurfaceToSurface(int src_x, int src_y, int width, int height, int src, int dst_x, int dst_y, int dst);
 int d2_ClearSurface(char* surface);
 int d2_LockSurface(char* s);
-void d3_UnlockSurfaceHandle(void* s);
+void d2_UnlockSurface(void* s);
 void dd_PresentDrawingBuffer(void);
 #else
 void d2_DestroyElement(int h);
@@ -83,7 +83,7 @@ void d2_UpdateProgressOverlay(int phase, int cur, int max)
 				d2_DrawResource(0, 0, d2_HudThemeResourceId, d2_ScreenSurface);
 				d2_LockSurface((char*) d2_ScreenSurface);
 				d2_RefreshTownView(1, 0);
-				d3_UnlockSurfaceHandle((void*) d2_ScreenSurface);
+				d2_UnlockSurface((void*) d2_ScreenSurface);
 				back = *(D2_PROGRESS_SURF**) 0x6ed92c;
 				d2_BlitSurfaceToSurface(0, 0, back->width, back->height, (void*) d2_ScreenSurface, 0, 0, back);
 			}
@@ -94,7 +94,7 @@ void d2_UpdateProgressOverlay(int phase, int cur, int max)
 		if (d2_LockSurface((char*) d2_ScreenSurface)) {
 			d2_DrawValueGauge(d2_ProgressOverlayGaugeId, d2_ScreenSurface);
 			d2_UpdateMouseCursorOffset();
-			d3_UnlockSurfaceHandle((void*) d2_ScreenSurface);
+			d2_UnlockSurface((void*) d2_ScreenSurface);
 			dd_PresentDrawingBuffer();
 		}
 	}

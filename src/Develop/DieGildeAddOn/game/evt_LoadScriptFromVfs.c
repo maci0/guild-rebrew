@@ -56,7 +56,7 @@ Script* evt_LoadScript(char* name)
 	f = vfs_Tfopen(name, "rb", vfs_RootDir);
 	if (f == 0) {
 		sprintf(msg, "evt_LoadScript: Could not open t_vfs_file: %s!", name);
-		ReportClientMessage(msg);
+		ReportMessage(msg);
 		return 0;
 	}
 	sc = (Script*) evt_ScriptSlots;

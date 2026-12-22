@@ -10,7 +10,7 @@
 /* ADDRESS: GOLDTL 0x004c4dc0 */
 /* ADDRESS: GOLDDETL 0x004b27d0 */
 /* ADDRESS: GOLDDE 0x004c4450 */
-int cm_ResolveSpecialEntityId(int unused_packet, int value)
+int cm_ResolveSpecialEntityId(char* unused_packet, int value)
 {
 	if (value == -2) {
 		return cm_LastEntityId;
@@ -42,7 +42,7 @@ int cm_ExFreeEntity(void* e, char* flag)
 	void* stat;
 	unsigned short id;
 
-	id = cm_ResolveSpecialEntityId((int) e, ((CM_FREE_ENTITY_CMD*) e)->entity_id);
+	id = cm_ResolveSpecialEntityId((char*) e, ((CM_FREE_ENTITY_CMD*) e)->entity_id);
 	((CM_FREE_ENTITY_CMD*) e)->entity_id = id;
 	if (!gm_ResolveEntityById(&e, &existing, &stat, id)) {
 		return 1;

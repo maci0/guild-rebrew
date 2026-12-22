@@ -42,7 +42,7 @@ int ls_AssignSavegameSlot(int, void*, int, void*);
 int d2_SetForm(int, int);
 int d2_CreateChildWindow(short, short, short, short, unsigned int, int);
 int d2_ShowTxt(int, int, char*, int);
-void d2_AssignElementFont(int, int);
+void d2_SetElementFont(int, int);
 int d2_AddWindowRawElement(int, int, int, int, void*, int);
 int d2_AddElementToWindow(short, short, int, int);
 int io_AppendText(char*, ...);
@@ -85,7 +85,7 @@ void d2_PopulateSaveSlotList(int a, int b, void* slots, void* files, char* path,
 		g_f8f134[element].font = 0x54;
 		element = d2_ShowTxt(0xa8, -2, header + 0x9c, g_6ed938);
 		items[index].txt_id = element;
-		d2_AssignElementFont(element, 0x53);
+		d2_SetElementFont(element, 0x53);
 		strcpy(items[index].title, header + 0x9c);
 		items[index].used = 1;
 		if (g_623658 >= 0x10028) {
@@ -142,7 +142,7 @@ void d2_PopulateSaveSlotList(int a, int b, void* slots, void* files, char* path,
 		g_f8f134[element].font = 0x54;
 		element = d2_ShowTxt(0xa8, 0, items[index].label, g_6ed938);
 		items[index].txt_id = element;
-		d2_AssignElementFont(element, 0x53);
+		d2_SetElementFont(element, 0x53);
 		d2_AddWindowRawElement(0, 0, 160, 120, g_766320, g_6ed938);
 		d2_AddElementToWindow(0x3c, 0x20, 0x4fb, g_6ed938);
 		*(int*) (g_f8f080 + items[index].txt_id * 0x2ec + 0x4c) = 1;

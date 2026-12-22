@@ -44,6 +44,8 @@ extern char str_Panel_Gebaeude_Verkaufen_pergament[35];
 #endif
 
 /* ADDRESS: GOLDTL 0x005c35d0 */
+/* ADDRESS: GOLD 0x005b7cd0 */
+/* ADDRESS: GOLDDE 0x005b7b80 */
 /* ADDRESS: GOLDDETL 0x005a5a10 */
 void d2_RunSellGebaeudeDialog(BUILDING_RECORD* e)
 {

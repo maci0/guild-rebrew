@@ -10,7 +10,7 @@ extern int hst_CommandlineErrorFlag;
 extern int txt_EntryVariantKinds[];
 extern unsigned char gm_ActiveTownIndex;
 
-void ReportClientMessage(char*);
+void ReportMessage(char*);
 int io_SelectDelimitedString(char*, int, int);
 int gm_RandomMod(int);
 void d2_DrawWindow(int, int);
@@ -435,7 +435,7 @@ int io_AppendText(char* format_selector, ...)
 		icon:
 			format_or_render = *(int*) (window_offset + IO_APPEND_ADDRESS(0x10162d4, 0xfbb734));
 			if (format_or_render > 0x40) {
-				ReportClientMessage((char*) "io_Text(): too many icons before redraw!");
+				ReportMessage((char*) "io_Text(): too many icons before redraw!");
 				text_index += 2;
 				continue;
 			}
@@ -723,7 +723,7 @@ int io_AppendText(char* format_selector, ...)
 				}
 			}
 			if (format_or_render >= arg_or_form_index) {
-				ReportClientMessage((char*) "io_Text(): Missing Random-Text (e.g. {r1})...");
+				ReportMessage((char*) "io_Text(): Missing Random-Text (e.g. {r1})...");
 				continue;
 			}
 			arg_len_or_result = (gm_RandomMod(window_offset) & 0xffff) + format_or_render;

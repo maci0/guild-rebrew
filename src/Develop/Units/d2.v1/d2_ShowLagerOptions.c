@@ -29,7 +29,6 @@ int gm_CheckEntityStock();
 int d2_ShowModalMessageBox();
 void d3_EndCameraAndUiMode(void);
 int d2_CreateButtonRow();
-int d2_DrawPanelFrame();
 int cm_StepCommandQueue();
 int main_RunFrameLoop();
 int he_fn_Handlung();

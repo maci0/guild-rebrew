@@ -17,6 +17,8 @@ typedef struct {
 void d2_SetElementFont(int, int);
 
 /* ADDRESS: GOLDDETL 0x005ab020 */
+/* ADDRESS: GOLD 0x005bd340 */
+/* ADDRESS: GOLDDE 0x005bd1f0 */
 void d2_ShowWrappedText(int text, int x, int y, int d, int e)
 {
 	int idx;

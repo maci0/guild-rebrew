@@ -17,7 +17,7 @@ void sb_StopVoice(int, int);
 
 /* ADDRESS: GOLD 0x004b3d50 */
 /* ADDRESS: GOLDDE 0x004b3d50 */
-int d2_RunMissionAssignmentDialog(int key, int context)
+int d2_ShowMissionBriefingDialog(int key, int context)
 {
 	int result;
 	char* spec;
@@ -38,7 +38,7 @@ int d2_RunMissionAssignmentDialog(int key, int context)
 	io_AppendText(0x7e);
 	sprintf(buffer, "_AUFTRAEGE_VERGABE_HS_%.2d", *(int*) (spec + 0xc));
 	sound = d3snd_PlaySoundEffect(-7, 0, buffer, -1);
-	loop = main_RunFrameLoop(d2_RunMissionAssignmentDialog, context);
+	loop = main_RunFrameLoop(d2_ShowMissionBriefingDialog, context);
 	while (loop != 0) {
 		if (io_RightButtonReleased != 0 || d2_DialogButtonAction == 1) {
 			d2_DialogCloseRequested = 1;
@@ -47,7 +47,7 @@ int d2_RunMissionAssignmentDialog(int key, int context)
 			result = 1;
 			d2_DialogCloseRequested = 1;
 		}
-		loop = main_RunFrameLoop(d2_RunMissionAssignmentDialog, context);
+		loop = main_RunFrameLoop(d2_ShowMissionBriefingDialog, context);
 	}
 	if (form != -1) {
 		d2_DestroyForm(form);

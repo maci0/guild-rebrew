@@ -14,7 +14,7 @@ typedef void (*hook_4e4910)(char*, int, char*, int);
 char* evt_FindScriptById(int);
 void evt_RequestScriptExit(char*);
 int main_RunFrameLoop(void*, int);
-void gv_Free3Fields(int);
+void d3sm_Destroy(char*);
 void d3_FreeObjectAnimation(void*);
 
 /* ADDRESS: GOLDTL 0x004e4910 */
@@ -58,7 +58,7 @@ void cut_CleanupCutscene(void)
 		}
 	}
 	if (*(int*) (((char*) d3_ActiveScene) + 0xb0) != 0) {
-		gv_Free3Fields(*(int*) (((char*) d3_ActiveScene) + 0xb0));
+		d3sm_Destroy(*(char**) (((char*) d3_ActiveScene) + 0xb0));
 		*(int*) (((char*) d3_ActiveScene) + 0xb0) = 0;
 	}
 	d3_FreeObjectAnimation(d3_ActiveCamera);

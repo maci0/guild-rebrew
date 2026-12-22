@@ -15,7 +15,7 @@ extern char str_FONT[];
 
 int d2_FindResourceByName(const char* name);
 int d2_GetResourceBankEntry(int obj, unsigned short idx);
-int d2_DrawShapeFrame(int x, int y, int surf, void* font, unsigned char c);
+int d2_DrawSpriteFromSet(int x, int y, int surf, void* font, unsigned char c);
 int shp_ShowShapeFromBankMode2(int x, int y, int surface, void* bank, unsigned char idx);
 
 #define D2_DRAW_DIMMED shp_ShowShapeFromBankMode2
@@ -94,7 +94,7 @@ void d2_DrawDefaultFontText(int x, int y, int surf, char* text, unsigned char fl
 				if (flags & 4) {
 					D2_DRAW_DIMMED(x + 6, y + 6, surf, DEFAULT_FONT_BANK, c);
 				}
-				d2_DrawShapeFrame(x, y, surf, DEFAULT_FONT_BANK, c);
+				d2_DrawSpriteFromSet(x, y, surf, DEFAULT_FONT_BANK, c);
 				if (flags & 2) {
 					d2_DrawShapeFrameHighlighted(x, y, surf, DEFAULT_FONT_BANK, c);
 				}

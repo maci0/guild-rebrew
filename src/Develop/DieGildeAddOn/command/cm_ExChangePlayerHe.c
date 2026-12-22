@@ -6,7 +6,7 @@
 #include "Develop/Units/Error/error_message.h"
 /* clang-format on */
 
-/* Literal: invalid sp id message for ReportClientMessage. */
+/* Literal: invalid sp id message for ReportMessage. */
 extern char str_cm_ExChangePlayerHe_invalid_sp_id[];
 
 /* ADDRESS: GOLD 0x004cb940 */
@@ -19,7 +19,7 @@ int cm_ExChangePlayerHe(CM_CHANGE_PLAYER_HE_CMD* x, char* out)
 
 	e = (ENTITY_SLOT*) gm_LookupEntityRecordById(x->entity_id);
 	if (e == 0) {
-		ReportClientMessage(str_cm_ExChangePlayerHe_invalid_sp_id);
+		ReportMessage(str_cm_ExChangePlayerHe_invalid_sp_id);
 	}
 	if (e->entity_index.u16 != 0xffff) {
 		he_AssignActionSlot(

@@ -6,7 +6,7 @@ extern char* txt_TextEntries[];
 #include <string.h>
 /* clang-format on */
 
-extern int ReportClientMessage(char* text);
+extern int ReportMessage(char* text);
 int vfs_ReadData(char* buffer, int size, int count, char* file);
 struct VFS_DIR;
 void* vfs_Tfopen(char* path, char* mode, struct VFS_DIR* root);
@@ -55,7 +55,7 @@ unsigned int txt_LoadTextPointerTable(char* name)
 	f = vfs_Tfopen(path, "rb", vfs_RootDir);
 	if (f == 0) {
 		sprintf(msg, "Could not open textfile:%s", path);
-		ReportClientMessage(msg);
+		ReportMessage(msg);
 		return 0;
 	}
 	vfs_fseek(f, i, i);

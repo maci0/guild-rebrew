@@ -11334,8 +11334,31 @@
   },
   {
     "va": 4940016,
-    "size": 432,
-    "name": "fcn.004b60f0"
+    "size": 19,
+    "name": "fcn.004b60f0",
+    "extent_history": [
+      {
+        "old_size": 432,
+        "new_size": 19,
+        "reason": "Native code ends before alignment padding; the preceding matched row has the same reviewed size",
+        "binary_hash": "d6f20fda136cd7ced612b96094e527a137f129543753f0fec0e357f6aecb3074",
+        "changed_at": "2026-12-22T19:47:03.186776+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4940048,
+    "size": 394,
+    "name": "fcn.004b6110",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 394,
+        "reason": "Native code ends before alignment padding; the preceding matched row has the same reviewed size",
+        "binary_hash": "d6f20fda136cd7ced612b96094e527a137f129543753f0fec0e357f6aecb3074",
+        "changed_at": "2026-12-22T19:47:03.186776+00:00"
+      }
+    ]
   },
   {
     "va": 4940448,
@@ -18451,8 +18474,17 @@
   },
   {
     "va": 5356976,
-    "size": 16,
-    "name": "ls_SaveAvatarStatesThunk"
+    "size": 5,
+    "name": "ls_SaveAvatarStatesThunk",
+    "extent_history": [
+      {
+        "old_size": 16,
+        "new_size": 5,
+        "reason": "Native code ends before alignment padding; the preceding matched row has the same reviewed size",
+        "binary_hash": "d6f20fda136cd7ced612b96094e527a137f129543753f0fec0e357f6aecb3074",
+        "changed_at": "2026-12-22T19:47:03.186776+00:00"
+      }
+    ]
   },
   {
     "va": 5356992,
@@ -18771,8 +18803,31 @@
   },
   {
     "va": 5395520,
-    "size": 208,
-    "name": "fcn.00525440"
+    "size": 55,
+    "name": "fcn.00525440",
+    "extent_history": [
+      {
+        "old_size": 208,
+        "new_size": 55,
+        "reason": "Native code ends before alignment padding; the preceding matched row has the same reviewed size",
+        "binary_hash": "d6f20fda136cd7ced612b96094e527a137f129543753f0fec0e357f6aecb3074",
+        "changed_at": "2026-12-22T19:47:03.186776+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5395584,
+    "size": 5,
+    "name": "fcn.00525480",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 5,
+        "reason": "Native code ends before alignment padding; the preceding matched row has the same reviewed size",
+        "binary_hash": "d6f20fda136cd7ced612b96094e527a137f129543753f0fec0e357f6aecb3074",
+        "changed_at": "2026-12-22T19:47:03.186776+00:00"
+      }
+    ]
   },
   {
     "va": 5395728,
@@ -23847,8 +23902,31 @@
   },
   {
     "va": 5870144,
-    "size": 1136,
-    "name": "fcn.00599240"
+    "size": 124,
+    "name": "fcn.00599240",
+    "extent_history": [
+      {
+        "old_size": 1136,
+        "new_size": 124,
+        "reason": "Native code ends before alignment padding; the preceding matched row has the same reviewed size",
+        "binary_hash": "d6f20fda136cd7ced612b96094e527a137f129543753f0fec0e357f6aecb3074",
+        "changed_at": "2026-12-22T19:47:03.186776+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5870272,
+    "size": 1007,
+    "name": "fcn.005992c0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 1007,
+        "reason": "Native code ends before alignment padding; the preceding matched row has the same reviewed size",
+        "binary_hash": "d6f20fda136cd7ced612b96094e527a137f129543753f0fec0e357f6aecb3074",
+        "changed_at": "2026-12-22T19:47:03.186776+00:00"
+      }
+    ]
   },
   {
     "va": 5871280,
@@ -23972,8 +24050,17 @@
   },
   {
     "va": 5878112,
-    "size": 1232,
-    "name": "d2_ShowLoanDialog"
+    "size": 1224,
+    "name": "d2_ShowLoanDialog",
+    "extent_history": [
+      {
+        "old_size": 1232,
+        "new_size": 1224,
+        "reason": "Native code ends before alignment padding; the preceding matched row has the same reviewed size",
+        "binary_hash": "d6f20fda136cd7ced612b96094e527a137f129543753f0fec0e357f6aecb3074",
+        "changed_at": "2026-12-22T19:47:03.186776+00:00"
+      }
+    ]
   },
   {
     "va": 5879344,
@@ -24322,8 +24409,31 @@
   },
   {
     "va": 5917488,
-    "size": 517,
-    "name": "fcn.005a4b30"
+    "size": 95,
+    "name": "fcn.005a4b30",
+    "extent_history": [
+      {
+        "old_size": 517,
+        "new_size": 95,
+        "reason": "Native code ends before alignment padding; the preceding matched row has the same reviewed size",
+        "binary_hash": "d6f20fda136cd7ced612b96094e527a137f129543753f0fec0e357f6aecb3074",
+        "changed_at": "2026-12-22T19:47:03.186776+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5917584,
+    "size": 422,
+    "name": "fcn.005a4b90",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 422,
+        "reason": "Native code ends before alignment padding; the preceding matched row has the same reviewed size",
+        "binary_hash": "d6f20fda136cd7ced612b96094e527a137f129543753f0fec0e357f6aecb3074",
+        "changed_at": "2026-12-22T19:47:03.186776+00:00"
+      }
+    ]
   },
   {
     "va": 5918016,
@@ -26274,6 +26384,20 @@
     "va": 6140176,
     "size": 2806,
     "name": "fcn.005db110"
+  },
+  {
+    "va": 6142992,
+    "size": 6,
+    "name": "fcn.005dbc10",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 6,
+        "reason": "Native code ends before alignment padding; the preceding matched row has the same reviewed size",
+        "binary_hash": "d6f20fda136cd7ced612b96094e527a137f129543753f0fec0e357f6aecb3074",
+        "changed_at": "2026-12-22T19:47:03.186776+00:00"
+      }
+    ]
   },
   {
     "va": 6143008,

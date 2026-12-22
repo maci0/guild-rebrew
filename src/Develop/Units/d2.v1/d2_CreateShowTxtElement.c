@@ -14,7 +14,7 @@ typedef struct {
 /* clang-format off */
 #include "Develop/Units/m_alloc/m_alloc.h"
 /* clang-format on */
-int d2_CalcTextWidth(const char*, int);
+int d2_MeasureTextWidth(const char*, int);
 
 #define SHOWTXT_ENTRY(i) (((D2_CONTROL_GOLD*) d2_Controls)[i])
 #define SHOWTXT_FIELD(i, member) (SHOWTXT_ENTRY(i).member)
@@ -26,7 +26,7 @@ int d2_CalcTextWidth(const char*, int);
 #define SHOWTXT_HEIGHT d2_FontHeight
 #define SHOWTXT_SCREEN_HEIGHT d2_ScreenHeight
 #define SHOWTXT_SCREEN_WIDTH d2_ViewportWidth
-#define SHOWTXT_MEASURE d2_CalcTextWidth
+#define SHOWTXT_MEASURE d2_MeasureTextWidth
 #else
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"

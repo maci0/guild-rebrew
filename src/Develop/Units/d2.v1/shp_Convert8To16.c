@@ -35,7 +35,7 @@ int shp_Convert8To16(char* raw)
 
 	src = (int*) raw;
 	if (((SHP_SHAPE_HEADER*) src)->f_26.s32 == -1) {
-		ReportClientMessage(str_shp_Convert8To16_Converting_of_NoReadAndSkip_Sha);
+		ReportMessage(str_shp_Convert8To16_Converting_of_NoReadAndSkip_Sha);
 		return 0;
 	}
 	size = ((SHP_SHAPE_HEADER*) src)->f_2e.u32;

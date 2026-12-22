@@ -34,11 +34,11 @@ extern void d2_CenterDialogWindows(int);
 extern void d2_SetForm(int, int);
 extern int io_AppendText(int, ...);
 extern void d2_AddWindowScrollButtons(int, int, int, int, int);
-extern int gm_CollectGroupedEntityCrimes(int*, int*, int*, short);
+extern int gm_CollectEntityCrimesByGroup(int*, int*, int*, short);
 extern int d2_BuildPersonStatusDesc(Row*);
 extern void io_FormatTextBuffer(char*, char*, ...);
 extern int d2_DrawPersonCard(int, int, int, int, Row*, int);
-extern void d2_ShowRightAlignedTxt(char*, int, int, int, int);
+extern void d2_CreateRightAlignedText(char*, int, int, int, int);
 extern void d2_SetOverlayAnimation(int, int);
 extern int d2_RunBeweiseDetailsTrialDialog(char*, char*);
 extern int d2_RunBeweiseSichtenDialog(char*, char*);
@@ -139,7 +139,7 @@ int d2_RunBeweiseSichtenAltDialog(char* e, char* request)
 	win = d2_CurrentWindowId;
 	d2_SetForm(dlg, 3);
 	d2_AddWindowScrollButtons(-1, -1, d2_CurrentWindowId, win, 0x767);
-	n = gm_CollectGroupedEntityCrimes(ids, b, c, *(short*) e);
+	n = gm_CollectEntityCrimesByGroup(ids, b, c, *(short*) e);
 	for (i = 0, count = 0; i < n; i++) {
 		who = gm_LookupEntityRecordById(ids[i]);
 		if (who != 0) {
@@ -158,7 +158,7 @@ int d2_RunBeweiseSichtenAltDialog(char* e, char* request)
 			rows[i].x = 0x32;
 			rows[i].y = i * 0x69 + 10;
 			d2_DrawPersonCard(0x32, i * 0x69 + 10, d2_CurrentWindowId, 0x56, &rows[i], 1);
-			d2_ShowRightAlignedTxt(text, g_f8f128[d2_CurrentWindowId].width - 0xf, i * 0x69 + 10 + 0x2d, 0xc8, 0x55);
+			d2_CreateRightAlignedText(text, g_f8f128[d2_CurrentWindowId].width - 0xf, i * 0x69 + 10 + 0x2d, 0xc8, 0x55);
 		}
 	}
 	else {

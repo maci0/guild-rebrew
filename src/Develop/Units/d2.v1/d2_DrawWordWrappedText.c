@@ -23,8 +23,31 @@ int d2_DrawDimmedSpriteFrame(int x, int y, int surface, void* font, int c);
 int d2_DrawHighlightSprite(int x, int y, int surface, void* font, int c);
 int d2_DrawBankSpriteColored(int x, int y, int surface, void* font, int c);
 
+#ifdef REBREW_GOLD
+/* Gold draws from the older shape bank: other record offsets and draw calls. */
+#define WRAP_FONT_HEIGHT 0x2e
+#define WRAP_DRAW_COLORED ((int (*)(int, int, int, void*, int)) shp_ShowShapeFromBankWithMode)
+#define WRAP_GLYPH_OVERLAP(glyph) (*(unsigned short*) ((char*) (glyph) + 0x16))
+#define WRAP_GLYPH_ADVANCE(glyph) (*(unsigned short*) ((char*) (glyph) + 0x1a))
+#define WRAP_GET_GLYPH(bank, c) ((D2_SHAPE_ENTRY*) d2_GetResourceBankEntry(bank, c))
+char* d2_GetResourceBankEntry(char* bank, unsigned short c);
+char d3_DrawRotatedTextureQuad(char* texture, int x, int y, int a4, float sx, float sy, float alpha);
+int shp_ShowShapeFromBankMode2(int x, int y, int surface, void* bank, int c);
+int shp_ShowShapeFromBankWithMode(int x, int y, int surface, void* bank, int c);
+int d3_UnlockSurfaceHandle(int surface);
+int d2_LockSurface(int surface);
+#else
+#define WRAP_FONT_HEIGHT 8
+#define WRAP_DRAW_COLORED d2_DrawBankSpriteColored
+#define WRAP_GLYPH_OVERLAP(glyph) ((glyph)->f_11)
+#define WRAP_GLYPH_ADVANCE(glyph) ((glyph)->f_15)
+#define WRAP_GET_GLYPH d2_GetBankEntry
+#endif
+
 /* ADDRESS: GOLDTL 0x0046bd20 */
 /* ADDRESS: GOLDDETL 0x0045f3a0 */
+/* ADDRESS: GOLD 0x0046f190 */
+/* ADDRESS: GOLDDE 0x0046f1a0 */
 int d2_DrawWordWrappedText(int x, int y, int width, int height, int surface, int text_address, int flags)
 {
 	char words[16][0x60];
@@ -65,15 +88,26 @@ int d2_DrawWordWrappedText(int x, int y, int width, int height, int surface, int
 	if (!d2_CurrentFontBank) {
 		d2_CurrentFontBank = d2_GetResourceData(d2_FindResourceByName("_FONT"));
 	}
-	d2_FontHeight = *(unsigned short*) (d2_CurrentFontBank + 8);
+	d2_FontHeight = *(unsigned short*) (d2_CurrentFontBank + WRAP_FONT_HEIGHT);
 	memset(words, 0, sizeof(words));
 	if (surface && (flags & 0xa0)) {
 		visible = 1;
-		d2_DrawWordWrappedText(x, y, width, height, 0, text_address, flags);
-		bg_x = d2_LastTextWidth - d2_LastTextMinX + x;
-		bg_width = d2_LastTextMinX;
-		bg_height = d2_LastTextHeight;
-		bg_y = d2_LastTextMinY;
+#ifdef REBREW_GOLD
+		if (flags & 0x100) {
+			bg_height = height;
+			bg_width = x;
+			bg_y = y;
+			bg_x = width;
+		}
+		else
+#endif
+		{
+			d2_DrawWordWrappedText(x, y, width, height, 0, text_address, flags);
+			bg_x = d2_LastTextWidth - d2_LastTextMinX + x;
+			bg_width = d2_LastTextMinX;
+			bg_height = d2_LastTextHeight;
+			bg_y = d2_LastTextMinY;
+		}
 		if (flags & 0x80) {
 			if (bg_width + bg_x > d2_ViewportWidth) {
 				bg_width = d2_ViewportWidth - bg_x;
@@ -102,14 +136,31 @@ int d2_DrawWordWrappedText(int x, int y, int width, int height, int surface, int
 			bg_height = d2_ClipBottom - bg_y;
 		}
 		if (visible) {
+#ifdef REBREW_GOLD
+			float size;
+
+			d3_UnlockSurfaceHandle(surface);
+			size = (float) *(unsigned int*) (d2_BlackTexture + 0x74);
+			d3_DrawRotatedTextureQuad(
+				d2_BlackTexture,
+				bg_width + bg_x / 2,
+				bg_y + bg_height / 2,
+				0,
+				bg_x / size,
+				bg_height / size,
+				0.7f
+			);
+			d2_LockSurface(surface);
+#else
 			d2_DrawTexturedQuad(bg_width, bg_y, bg_x, bg_height, *(int*) (d2_BlackTexture + 0x50), 0.7f);
+#endif
 		}
 		d2_LastTextWidth = bg_x;
 		d2_LastTextHeight = bg_height;
 	}
 	offset = 0;
 	word_count = 0;
-	draw = d2_DrawBankSpriteColored;
+	draw = WRAP_DRAW_COLORED;
 	if (!(flags & 0x40)) {
 		draw = d2_DrawSpriteFromSet;
 	}
@@ -210,12 +261,30 @@ int d2_DrawWordWrappedText(int x, int y, int width, int height, int surface, int
 					for (j = 0; j < (int) strlen(words[i]); j++) {
 						c = words[i][j];
 						if (c != '~') {
-							glyph = d2_GetBankEntry(d2_CurrentFontBank, c);
+							glyph = WRAP_GET_GLYPH(d2_CurrentFontBank, c);
 							if (j) {
-								draw_x -= glyph->f_11;
+								draw_x -= WRAP_GLYPH_OVERLAP(glyph);
 							}
 							if (c != ' ') {
 								if (surface) {
+#ifdef REBREW_GOLD
+									if (flags & 4) {
+										shp_ShowShapeFromBankMode2(
+											draw_x + 6,
+											draw_y + 6,
+											surface,
+											d2_CurrentFontBank,
+											c
+										);
+									}
+									draw(draw_x, draw_y, surface, d2_CurrentFontBank, c);
+									if (flags & 2) {
+										d2_DrawShapeFrameHighlighted(draw_x, draw_y, surface, d2_CurrentFontBank, c);
+									}
+									else if (flags & 1) {
+										shp_ShowShapeFromBankMode2(draw_x, draw_y, surface, d2_CurrentFontBank, c);
+									}
+#else
 									if (flags & 2) {
 										d2_DrawHighlightSprite(draw_x, draw_y, surface, d2_CurrentFontBank, c);
 									}
@@ -225,8 +294,9 @@ int d2_DrawWordWrappedText(int x, int y, int width, int height, int surface, int
 									else if (draw(draw_x, draw_y, surface, d2_CurrentFontBank, c)) {
 										d2_DrawDepthIndex--;
 									}
+#endif
 								}
-								draw_x += glyph->f_15;
+								draw_x += WRAP_GLYPH_ADVANCE(glyph);
 								draw_x += d2_DefaultFontSpacing;
 							}
 						}

@@ -34,7 +34,7 @@ int d2_GetControlValue(int);
 OBJECT_INSTANCE* gm_NextEntityQueryMatch(void);
 int d2_AddElementToWindow(int, int, int, int);
 int d2_CreateChildWindow(int, int, int, int, int, int);
-void d2_AssignElementFont(int, int);
+void d2_SetElementFont(int, int);
 int gm_MapEntityToCategorySlot(int);
 void d2_AddDisplayCounter(int key, int amt);
 /* ADDRESS: GOLD 0x005bafa0 */
@@ -160,7 +160,7 @@ unsigned int d2_UpdateTrainingRows(unsigned int dialog, unsigned int form)
 			d2_AddElementToWindow(0x10, i * 0x78 + 5, *(int*) (d2_TrainingRows[i].entity + 0x18c), d2_CurrentWindowId);
 		h = d2_CreateChildWindow(0x40, i * 0x78, 0xb4, 0x50, 0x10, d2_CurrentWindowId);
 		d2_TrainingRows[i].window = h;
-		d2_AssignElementFont(*(int*) (d2_WindowElementIdView + h * 0x3c4), 0x54);
+		d2_SetElementFont(*(int*) (d2_WindowElementIdView + h * 0x3c4), 0x54);
 		io_AppendText(
 			(char*) (0x16ab),
 			*(unsigned short*) d2_TrainingRows[i].entity,

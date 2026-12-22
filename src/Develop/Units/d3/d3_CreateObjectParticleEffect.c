@@ -33,6 +33,8 @@ extern float d3_ZeroVec4[4];
 System* d3_CreateParticleSystem(int n, const char* name, Bytes4 f, int a, char* e, void (*cb)(void));
 void d3_SetEffectPosition(System* s, float* pos);
 
+/* ADDRESS: GOLD 0x00415ad0 */
+/* ADDRESS: GOLDDE 0x00415ad0 */
 /* ADDRESS: GOLDDETL 0x00415580 */
 System* d3_CreateObjectParticleEffect(
 	char* e,

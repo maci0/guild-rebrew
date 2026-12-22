@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 #if defined(REBREW_SERVERDE)
-unsigned short* gm_ff_Objekt(int container, int count, int first, ...);
+unsigned short* gm_QueryEntities(int container, int count, int first, ...);
 #else
 int gm_QueryEntities(int container_id, int arg_count, int filter_kind, int filter_word_2, int filter_word_3);
 #endif

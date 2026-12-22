@@ -481,7 +481,7 @@ seed_params = [
     "gm_InitBuildingStartingGoods:0",
     "gm_RemoveObjectWrapper:0",
     "gm_SetBuildingWorkerLimits:0",
-    "gm_SumBuildingProductionValues:0",
+    "gm_CalculateGebaeudeValue:0",
     "gm_UpdateBuildingSmokeEffect:0",
     "gv_AllocGraveyardField:0",
     "gv_FindLowestCostSlot:0",
@@ -554,7 +554,6 @@ producer_functions = [
     "gm_FindBuildingPrimarySlot",
     "gm_QueryEntities",
     "gm_NextEntityQueryMatch",
-    "gm_ff_Objekt",
     "gm_FindRecordById",
     "gm_AllocateObjectSlot",
     "gm_AllocObjekt",
@@ -570,7 +569,7 @@ seed_params = [
     "ai_SelectThemaPredigt:1",
     "can_start:1",
     "ch_IsEntityNearBuildingDoor:0",
-    "compute_size:0",
+    "gm_GetStorageSlotCapacity:0",
     "d2_BuildDependencyDiagram:1",
     "d2_CreateRouteWareSlot:0",
     "d2_CreateRouteWareSlot:1",
@@ -678,7 +677,7 @@ tables = []
 table_addrs = []
 table_struct_types = []
 producer_functions = [
-    "FindSlotEntryFiltered",
+    "gv_FindSlotEntryFiltered",
     "gv_GetSlotEntry",
     "gv_FindWorkerSlot",
 ]
@@ -1360,9 +1359,8 @@ table_addrs = []
 table_struct_types = []
 producer_functions = []
 seed_params = [
-    "d3_BuildMorphFrameNormals:1",
-    "d3_BuildStockObjectMesh:0",
     "d3_CalculateAnimNormals:1",
+    "d3_BuildStockObjectMesh:0",
     "d3_ComputeBoundsAndBox:0",
     "d3_RecalculateObjectBounds:0",
     "d3_ReleaseAGFMesh:0",
@@ -1400,7 +1398,6 @@ producer_functions = [
     "d3_FindAnimByName",
 ]
 seed_params = [
-    "d3_BuildMorphFrameNormals:0",
     "d3_CalculateAnimNormals:0",
     "d3_ReleaseAnim:0",
 ]

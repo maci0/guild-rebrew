@@ -14,7 +14,7 @@ typedef struct CM_WORKPLACE_COORDS {
 char* sim_StartEntityQueryByType(uchar*);
 char* gm_FindBuildingPrimarySlot(ushort*);
 char* init_SpawnBuildingCharacter(int, int, int, int, int);
-int* ahm_QueryEntityBuildingType(char*);
+int* gm_GetEquippedCombatGear(char*);
 int sim_PriorityUpdate(char*, char*);
 int ahm_ResetEntityState(char*);
 
@@ -113,16 +113,16 @@ int cm_ClientExEmployWorker(CM_EMPLOY_WORKER_CMD* cmd, char* result)
 	worker_role_id = cmd->role_id;
 	if (worker_role_id == '\x02' || worker_role_id == '\x01' || worker_role_id == '\x10' || worker_role_id == '\x0f' ||
 		worker_role_id == '\x14' || worker_role_id == '\x13') {
-		building_type_ptr = ahm_QueryEntityBuildingType((char*) citizen_entity);
+		building_type_ptr = gm_GetEquippedCombatGear((char*) citizen_entity);
 		if (*building_type_ptr == 0) {
 			gm_AllocObjekt(citizen_entity->entity_id.s32, 0x154, 1);
 			ch_UpdateHeldObjectAttachment((char*) citizen_entity);
 		}
 	}
 	else {
-		building_type_ptr = ahm_QueryEntityBuildingType((char*) citizen_entity);
+		building_type_ptr = gm_GetEquippedCombatGear((char*) citizen_entity);
 		if (*building_type_ptr != 0) {
-			gm_SubObjekt((void*) citizen_entity->entity_id.s32, (uint) *building_type_ptr, 1);
+			gm_SubObjekt(citizen_entity->entity_id.s32, (uint) *building_type_ptr, 1);
 			ch_UpdateHeldObjectAttachment((char*) citizen_entity);
 		}
 	}

@@ -43,6 +43,8 @@ int cm_RequestSysMessage(int, Req*);
 void cm_StepCommandQueue(void);
 
 /* ADDRESS: GOLDTL 0x004b62e0 */
+/* ADDRESS: GOLD 0x004b6110 */
+/* ADDRESS: GOLDDE 0x004b6110 */
 /* ADDRESS: GOLDDETL 0x004a4570 */
 void d2_FinishHistoryMissionDialog(int flags)
 {

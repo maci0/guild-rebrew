@@ -24,14 +24,14 @@ extern char* g_143a51c;
 
 int d2_LockSurface(char*);
 void d2_SetClipRect(int, int, int, int);
-int d2_DrawShapeFrame(int, int, int, char*, unsigned char);
+int d2_DrawSpriteFromSet(int, int, int, char*, unsigned char);
 void d2_DrawAnimSlotFrame(int, int);
-int d3_UnlockSurfaceHandle(void*);
-int d2_SetCurrentFont(int);
+int d2_UnlockSurface(void*);
+int d2_SelectFont(int);
 void* d2_GetResourceData(int);
 int d2_DrawOrMeasureSpriteFrame(int, int, char*, char*, unsigned char, char, int);
 int sprintf(char*, const char*, ...);
-int d2_RenderWrappedText(int, int, int, int, char*, char*, int);
+int d2_DrawWordWrappedText(int, int, int, int, char*, char*, int);
 void d2_AddDirtyRect(int, int, int, int);
 /* ADDRESS: GOLD 0x00476ca0 */
 /* ADDRESS: GOLDDE 0x00476cb0 */
@@ -65,7 +65,7 @@ void d2_DrawSpriteGridSlot(char* obj, int x, int y)
 	old_height = g_5fed60;
 	d2_SetClipRect(0, 0, *(int*) (obj + 4), *(int*) (obj + 8));
 	if (g_5feba8 == -1) {
-		d2_DrawShapeFrame(x, y, (int) obj, g_6ed9cc, g_6ed9d0);
+		d2_DrawSpriteFromSet(x, y, (int) obj, g_6ed9cc, g_6ed9d0);
 	}
 	else {
 		*(short*) (g_f8a52d + g_5feba8 * 17) = x;
@@ -73,7 +73,7 @@ void d2_DrawSpriteGridSlot(char* obj, int x, int y)
 		d2_DrawAnimSlotFrame(g_5feba8, (int) obj);
 	}
 	old_font = g_5fe718;
-	d2_SetCurrentFont(g_5fe73c + 1);
+	d2_SelectFont(g_5fe73c + 1);
 	index = 0;
 	cur = (char*) g_f8ab80;
 	for (;;) {
@@ -104,7 +104,7 @@ void d2_DrawSpriteGridSlot(char* obj, int x, int y)
 				else {
 					sprintf(label, "%i", font);
 				}
-				d2_RenderWrappedText(px - 8, py + 24, 40, g_f8f084, obj, label, 8);
+				d2_DrawWordWrappedText(px - 8, py + 24, 40, g_f8f084, obj, label, 8);
 			}
 			index++;
 		}
@@ -114,9 +114,9 @@ void d2_DrawSpriteGridSlot(char* obj, int x, int y)
 		}
 	}
 	d2_AddDirtyRect(x, y, 128, 128);
-	d2_SetCurrentFont(old_font);
+	d2_SelectFont(old_font);
 	d2_SetClipRect(old_x, old_y, old_width, old_height);
 	if (had_surface == 0) {
-		d3_UnlockSurfaceHandle(obj);
+		d2_UnlockSurface(obj);
 	}
 }

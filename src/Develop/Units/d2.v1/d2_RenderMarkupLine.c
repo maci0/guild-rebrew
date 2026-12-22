@@ -70,7 +70,7 @@ typedef struct {
 #if defined(REBREW_GOLD)
 int d2_GetResourceBankEntry(int, unsigned int);
 void d2_SetTextColor(unsigned char, unsigned char, unsigned char);
-int d2_DrawShapeFrame(int, int, int, void*, int);
+int d2_DrawSpriteFromSet(int, int, int, void*, int);
 int d2_DrawShapeFrameHighlighted(int, int, int, char*, unsigned char);
 typedef int (*D2_MARKUP_DRAW)(int, int, int, void*, int);
 
@@ -92,9 +92,9 @@ typedef int (*D2_MARKUP_DRAW)(int, int, int, void*, int);
 #define MARKUP_SKIP_DRAW (d2_SuppressTextOutput)
 #define MARKUP_FONT_BANK (*(char**) 0x6ed948)
 #define MARKUP_GLYPH(bank, index) ((D2_MARKUP_GLYPH*) d2_GetResourceBankEntry((int) (bank), (index)))
-#define MARKUP_DRAW_PLAIN d2_DrawShapeFrame
+#define MARKUP_DRAW_PLAIN d2_DrawSpriteFromSet
 #define MARKUP_DRAW_COLORED ((D2_MARKUP_DRAW) 0x47ca30)
-#define MARKUP_DRAW_HIGHLIGHT d2_DrawShapeFrame
+#define MARKUP_DRAW_HIGHLIGHT d2_DrawSpriteFromSet
 #else
 typedef D2_WIN D2_MARKUP_WINDOW;
 extern char* d2_CurrentFontBank;

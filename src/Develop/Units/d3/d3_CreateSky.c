@@ -1,6 +1,6 @@
 #if defined(REBREW_GOLD)
 #include "Develop/Units/m_alloc/m_alloc.h"
-void d3_ResetSkyDomeVertices(char* sky, char flags);
+void d3_ResetSkyDomeNormals(char* sky, char flags);
 extern volatile int gm_GameTicks;
 
 /* ADDRESS: GOLD 0x0045da20 */
@@ -16,7 +16,7 @@ int* d3_CreateSky(float a, float b, float c)
 		*(int*) (p + 0xac8) = 0;
 		*(float*) (p + 0xab8) = b;
 		*(float*) (p + 0xabc) = c;
-		d3_ResetSkyDomeVertices(p, 1);
+		d3_ResetSkyDomeNormals(p, 1);
 	}
 	return (int*) p;
 }

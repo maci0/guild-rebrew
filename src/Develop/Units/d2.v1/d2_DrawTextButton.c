@@ -14,7 +14,9 @@ typedef struct Glyph {
 
 void d2_SelectFont(int font);
 Glyph* d2_GetBankEntry(char* font, int c);
+#if !defined(REBREW_GOLD)
 void d2_DrawSpriteFromSet(int x, int y, int surf, char* font, int c);
+#endif
 void d2_SetClipRect(int left, int top, int right, int bottom);
 void d2_DrawWordWrappedText(int x, int y, int w, int h, int surf, char* text, int flags);
 #if defined(REBREW_GOLD)
@@ -27,10 +29,10 @@ typedef struct GlyphGold {
 	unsigned short height;
 } GlyphGold;
 
-void d2_SetCurrentFont(int font);
+void d2_SelectFont(int font);
 GlyphGold* d2_GetResourceBankEntry(char* font, int c);
-void d2_DrawShapeFrame(int x, int y, int surf, char* font, unsigned char c);
-void d2_RenderWrappedText(int x, int y, int w, int h, int surf, char* text, int flags);
+void d2_DrawSpriteFromSet(int x, int y, int surf, char* font, unsigned char c);
+void d2_DrawWordWrappedText(int x, int y, int w, int h, int surf, char* text, int flags);
 #endif
 
 /* ADDRESS: GOLDTL 0x00468e40 */
@@ -75,7 +77,7 @@ void d2_DrawTextButton(int slotIndex, int surface)
 	else if (*(int*) (slot + 0x50) != 0) {
 		color = 9;
 	}
-	d2_SetCurrentFont(*(short*) (slot + 0x74));
+	d2_SelectFont(*(short*) (slot + 0x74));
 	font = *(char**) (slot + 0x0c);
 	leftGlyph = d2_GetResourceBankEntry(font, 0);
 	rightGlyph = d2_GetResourceBankEntry(font, 1);
@@ -84,8 +86,8 @@ void d2_DrawTextButton(int slotIndex, int surface)
 	if (*(int*) (slot + 0x2c) != 0) {
 		glyphBase = 3;
 	}
-	d2_DrawShapeFrame(*(short*) (slot + 0x10), *(short*) (slot + 0x12), surface, font, glyphBase);
-	d2_DrawShapeFrame(
+	d2_DrawSpriteFromSet(*(short*) (slot + 0x10), *(short*) (slot + 0x12), surface, font, glyphBase);
+	d2_DrawSpriteFromSet(
 		(*(short*) (slot + 0x14) - rightGlyph->width) + *(short*) (slot + 0x10),
 		*(short*) (slot + 0x12),
 		surface,
@@ -102,7 +104,7 @@ void d2_DrawTextButton(int slotIndex, int surface)
 	i = 0;
 	if (0.0 < (double) (innerWidth / middleGlyph->width) + 0.5) {
 		do {
-			d2_DrawShapeFrame(
+			d2_DrawSpriteFromSet(
 				middleGlyph->width * i + leftGlyph->width + *(short*) (slot + 0x10),
 				*(short*) (slot + 0x12),
 				surface,
@@ -112,7 +114,7 @@ void d2_DrawTextButton(int slotIndex, int surface)
 			i++;
 		} while ((double) i < (double) (innerWidth / middleGlyph->width) + 0.5);
 	}
-	d2_RenderWrappedText(
+	d2_DrawWordWrappedText(
 		*(short*) (slot + 0x10),
 		((leftGlyph->height >> 1) - d2_FontHeight / 2) + 1 + *(short*) (slot + 0x12),
 		*(short*) (slot + 0x14),

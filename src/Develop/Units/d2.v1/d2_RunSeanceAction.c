@@ -41,7 +41,7 @@ extern int g_14b5650;
 extern int g_14b5674;
 extern int he_GraveSlotTextIds[];
 
-GV_SLOT_ENTRY* FindSlotEntryFiltered(int, char*, unsigned char*, void*, int);
+GV_SLOT_ENTRY* gv_FindSlotEntryFiltered(int, char*, unsigned char*, void*, int);
 int gm_GetEntitySlotIndex(int, void*);
 void io_FormatTextBuffer(void*, int, ...);
 void d2_DestroyForm(int);
@@ -64,7 +64,7 @@ void d2_RunSeanceAction(char* e)
 	int r;
 	unsigned char v;
 
-	rec = FindSlotEntryFiltered(
+	rec = gv_FindSlotEntryFiltered(
 		(int) (g_slot_table + gm_LocalPlayerSlot * 0x21c),
 		e,
 		0,

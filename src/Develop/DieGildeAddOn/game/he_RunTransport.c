@@ -320,7 +320,7 @@ void he_StepTransportCart(char*);
 void he_StepTransportCarrier(char*);
 void he_StepTransportEntry(char*);
 void he_TransportStadtStadt(char*);
-void ReportClientMessage(char*);
+void ReportMessage(char*);
 void sb_PlayVoice(int, char*, int, int, int, int, int);
 void d2_CloseWindow(int);
 int gm_IsGebaeudeOpen(char*, int, int);
@@ -412,7 +412,7 @@ void he_RunTransport(char* action)
 			he_StepTransportEntry(action);
 		}
 		else {
-			ReportClientMessage(TRANSPORT_ERROR_TEXT);
+			ReportMessage(TRANSPORT_ERROR_TEXT);
 		}
 		((HE_ACTION_RECORD*) action)->f_d4 = ((HE_ACTION_RECORD*) action)->f_d4 + 1;
 		*(pos14_7f4c00*) (action + 0x60) = TRANSPORT_GAME_TIME;

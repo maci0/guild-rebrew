@@ -51,10 +51,10 @@ extern struct GuiEnt* d2_Controls;
 extern short io_CursorYGold;
 
 D2_POPUP_GLYPH_GOLD* d2_GetResourceBankEntry(char* font, int c);
-void d2_DrawShapeFrame(int x, int y, int surf, char* font, int c);
+void d2_DrawSpriteFromSet(int x, int y, int surf, char* font, int c);
 void d2_AddDirtyRect(int x, int y, int w, int h);
-void d2_SetCurrentFont(int font);
-void d2_RenderWrappedText(int x, int y, int w, int h, int surf, char* text, int flags);
+void d2_SelectFont(int font);
+void d2_DrawWordWrappedText(int x, int y, int w, int h, int surf, char* text, int flags);
 #endif
 
 /* ADDRESS: GOLDTL 0x004663e0 */
@@ -83,19 +83,19 @@ void d2_DrawFieldSliderPopup(char* f, int surf)
 	x = e->x - 0x20;
 	y = *(int*) (f + 0x20) - g0->h - 0x64;
 	d2_SetClipRect(0, 0, d2_ViewportWidth, d2_ScreenHeight);
-	d2_DrawShapeFrame(x, y, surf, font, 0);
-	d2_DrawShapeFrame(x, g0->h + y + 0x64, surf, font, 1);
-	d2_DrawShapeFrame(x, g0->h + y, surf, font, 2);
+	d2_DrawSpriteFromSet(x, y, surf, font, 0);
+	d2_DrawSpriteFromSet(x, g0->h + y + 0x64, surf, font, 1);
+	d2_DrawSpriteFromSet(x, g0->h + y, surf, font, 2);
 	d2_AddDirtyRect(x - 0xc, y, 0x40, g1->h + g0->h + 0x64);
 	y = io_CursorYGold - g3->h / 2;
 	x += g0->w / 2 - g3->w / 2;
-	d2_DrawShapeFrame(x, y, surf, font, 3);
+	d2_DrawSpriteFromSet(x, y, surf, font, 3);
 	d2_SliderCaptureX = x;
 	d2_SliderCaptureY = y;
 	if (*(int*) (f + 0x12c) < 100000 && *(int*) (f + 0x12c) > -100000) {
-		d2_SetCurrentFont(d2_DefaultFontId + 1);
+		d2_SelectFont(d2_DefaultFontId + 1);
 		_itoa(*(int*) (f + 0x12c), buf, 10);
-		d2_RenderWrappedText(d2_SliderCaptureX, d2_SliderCaptureY, g3->w, g3->h, surf, buf, 8);
+		d2_DrawWordWrappedText(d2_SliderCaptureX, d2_SliderCaptureY, g3->w, g3->h, surf, buf, 8);
 	}
 #else
 	D2_POPUP_ELEMENT* e;

@@ -2,7 +2,7 @@
 #include "client_sprites.h"
 
 /* Sprites flagged 8 are released and their slot cleared; the rest get flag 4.
- * Calls d2_ReleaseOverlaySprite (GOLDTL 0x00473150), not Gold's d2_FreeOverlaySprite. */
+ * Calls d2_ReleaseOverlaySprite (GOLDTL 0x00473150), not Gold's d2_ReleaseOverlaySprite. */
 
 /* ADDRESS: GOLDDETL 0x00466330 */
 void d2_SweepFadeOverlays(void)

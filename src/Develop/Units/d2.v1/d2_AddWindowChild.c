@@ -46,7 +46,7 @@ int d2_AddWindowChild(int id, int win)
 		return 0;
 	}
 	if (w->count >= 0x180) {
-		ReportClientMessage("Too many objects on window!");
+		ReportMessage("Too many objects on window!");
 		return 0;
 	}
 	d2_ReorderControlInWindow(id, (GuiWin*) w);
@@ -76,7 +76,7 @@ int d2_AddWindowChild(int id, int win)
 		return 0;
 	}
 	if (w->count >= 0x180) {
-		ReportClientMessage(s_67d420);
+		ReportMessage(s_67d420);
 		return 0;
 	}
 	d2_InsertControlAfterWindow(id, w);

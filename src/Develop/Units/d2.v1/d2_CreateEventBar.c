@@ -36,14 +36,15 @@ extern s_1015f4c d2_WindowMetricsView[];
 
 int d2_LoadForm(int, int, char*);
 void d2_SetForm(int, int);
+#if !defined(REBREW_GOLD)
 void d2_PositionControl(int, int, int);
+#endif
 void d2_SetFormVisibility(int, int);
 
 #if defined(REBREW_GOLD)
-void d2_MoveElement(short, short, int);
+void d2_PositionControl(short, short, int);
 #define EVENT_BAR_FORM "Panel\\Event_Leiste"
 #define EVENT_BAR_WINDOW_HANDLE (*(int*) (((int) d2_Windows + 0x26c) + d2_CurrentWindowId * 0x3c4))
-#define d2_PositionControl d2_MoveElement
 #else
 #define EVENT_BAR_FORM "Panel\\Event_Leiste"
 #define EVENT_BAR_WINDOW_HANDLE d2_WindowMetricsView[d2_CurrentWindowId].f270

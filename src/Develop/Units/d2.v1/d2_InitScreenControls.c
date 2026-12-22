@@ -29,15 +29,15 @@ void m_FreeTracked(void* ptr);
 char* d2_GetResourceData(int id);
 int d2_LockSurface(char* surface);
 int d2_ClearSurface(char* surface);
-int d2_DrawShapeFrame(int x, int y, char* surface, char* shape, unsigned char frame);
+int d2_DrawSpriteFromSet(int x, int y, char* surface, char* shape, unsigned char frame);
 void* shp_CreateShapeFromSurface(int originX, int originY, int width, int height, char* surface, int mode, int alpha);
-int d3_UnlockSurfaceHandle(void* surface);
+int d2_UnlockSurface(void* surface);
 char* d2_CreateSurface(int* desc, int type);
-int d2_CreateElementAt(int a, int b, int c);
+int d2_CreateElement(int a, int b, int c);
 void d2_SetSlotVisibility(int id, int flag);
 /* ADDRESS: GOLD 0x00521eb0 */
 /* ADDRESS: GOLDDE 0x00521e70 */
-void d2_InitScreenControls(int resource_id)
+void d2_InitHudPanels(int resource_id)
 {
 	int i;
 	int surface_description[16];
@@ -56,7 +56,7 @@ void d2_InitScreenControls(int resource_id)
 	shape = d2_GetResourceData(resource_id);
 	if (d2_LockSurface(d2_GoldUiDrawingSurface)) {
 		d2_ClearSurface(d2_GoldUiDrawingSurface);
-		d2_DrawShapeFrame(0, 0, d2_GoldUiDrawingSurface, shape, 0);
+		d2_DrawSpriteFromSet(0, 0, d2_GoldUiDrawingSurface, shape, 0);
 		shp_GoldKeyColorRed = 0;
 		shp_GoldKeyColorGreen = 0;
 		shp_GoldKeyColorBlue = 0;
@@ -70,7 +70,7 @@ void d2_InitScreenControls(int resource_id)
 			1
 		);
 		d2_ClearSurface(d2_GoldUiDrawingSurface);
-		d3_UnlockSurfaceHandle(d2_GoldUiDrawingSurface);
+		d2_UnlockSurface(d2_GoldUiDrawingSurface);
 	}
 
 	for (i = 0; i < 15; i++) {
@@ -93,7 +93,7 @@ void d2_InitScreenControls(int resource_id)
 	d2_GoldHudAuxSurface = d2_CreateSurface(surface_description, 3);
 	d2_ClearSurface(d2_GoldHudAuxSurface);
 
-	d2_GoldEventBarToggleButtonId = d2_CreateElementAt(0x286, 0x23c, 0x544);
+	d2_GoldEventBarToggleButtonId = d2_CreateElement(0x286, 0x23c, 0x544);
 	*(int*) ((char*) (d2_GoldControlTable + d2_GoldEventBarToggleButtonId * 187) + 0x4c) = 1;
 	d2_SetSlotVisibility(d2_GoldEventBarToggleButtonId, 0);
 }

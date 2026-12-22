@@ -26,7 +26,7 @@ extern int d2_HudTreasuryLabelId;
 void d2_SetFormVisibility(int h, int v);
 
 /* ADDRESS: GOLDDE 0x00522100 */
-void d2_SetHudVisibility(int show)
+void d2_UpdateHudVisibility(int show)
 {
 	int i;
 

@@ -19,7 +19,7 @@ extern int g_14a7860;
 char* RegisterStatusText(char*, int, int);
 
 /* ADDRESS: GOLDDE 0x0059a800 */
-void d2_UpdateMarktplatzInteractions(int buildingId)
+void d2_HandleMarketSquareObjects(int buildingId)
 {
 	char* c;
 	char* a;

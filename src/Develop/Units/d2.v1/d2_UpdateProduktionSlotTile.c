@@ -63,16 +63,16 @@ int d2_AddWindowValueGauge(
 	int flags,
 	int windowId
 );
-void d2_AssignElementFont(int, int);
-void d2_MoveElement(int, int, int);
+void d2_SetElementFont(int, int);
+void d2_PositionControl(int, int, int);
 #define D2_WIN_TYPE GuiWin
 #define D2_WIN_LEFT(w) ((w)->x)
 #define D2_WIN_TOP(w) ((w)->y)
 #define D2_FORM_PAGE_IDX(d, f) ((d) * 171 + (f))
 #define D2_WIN_SLOT_ID(obj) (*(int*) (d2_Windows + (obj) * 0x3c4 + 0x26c))
 #define D2_ADD_VALUE_GAUGE d2_AddWindowValueGauge
-#define D2_SET_ELEM_FONT d2_AssignElementFont
-#define D2_POS_CONTROL d2_MoveElement
+#define D2_SET_ELEM_FONT d2_SetElementFont
+#define D2_POS_CONTROL d2_PositionControl
 #define D2_DESTROY_ELEM d2_DestroyElement
 #define D2_CTL_V05C(i) (((D2_CONTROL_GOLD*) (d2_Controls))[(i)].value_04c)
 #define D2_CTL_WIDTH(i) (((D2_CONTROL_GOLD*) (d2_Controls))[(i)].width)
@@ -108,6 +108,8 @@ void d2_MoveElement(int, int, int);
 #define D2_CTL_NAME(i) ((char*) &((D2_CONTROL_TL*) d2_Controls)[(i)] + 0xcc)
 #endif
 /* ADDRESS: GOLDTL 0x00596d70 */
+/* ADDRESS: GOLD 0x0058e780 */
+/* ADDRESS: GOLDDE 0x0058e6a0 */
 /* ADDRESS: GOLDDETL 0x0057c830 */
 void d2_UpdateProduktionSlotTile(
 	int dialog,

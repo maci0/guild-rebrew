@@ -16,7 +16,7 @@ typedef struct {
 #pragma pack(pop)
 extern char* gm_CityEntity;
 char d3_ComputeObjectBoundingSphere(int, int, void*, void*);
-int d3_ObjectNoopStub(int);
+int d3_InflateObjectTree(int);
 void d3_InflateObject(char*);
 int sb_PlayVoice(int, int, int, int, int, int, int);
 int evt_FindScriptById(int);
@@ -493,7 +493,7 @@ void gm_HandleHausbau(char* action_record)
 				((HE_ACTION_RECORD*) buildAction)->f_bc = -1;
 			}
 			if (savedContext) {
-				d3_ObjectNoopStub(((BUILDING_RECORD*) construction_building)->scene_object.s32);
+				d3_InflateObjectTree(((BUILDING_RECORD*) construction_building)->scene_object.s32);
 #if defined(REBREW_GOLD)
 				*(unsigned char*) (((BUILDING_RECORD*) construction_building)->scene_object.s32 + 0x213) |= 4;
 #else

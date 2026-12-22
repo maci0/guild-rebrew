@@ -34,13 +34,13 @@ void lc_PlayerInJail(void)
 					return;
 				}
 			}
-			ReportClientMessage("lc_PlayerInJail(): Could not find ob_DIEBESGILDE_GEFAENGNIS...");
+			ReportMessage("lc_PlayerInJail(): Could not find ob_DIEBESGILDE_GEFAENGNIS...");
 			return;
 		}
 	}
 	e = gm_StartFilteredEntitySearch(1, 5, 6);
 	if (e == 0) {
-		ReportClientMessage("lc_PlayerInJail(): Could not find a jail...");
+		ReportMessage("lc_PlayerInJail(): Could not find a jail...");
 		return;
 	}
 	d = gm_QueryEntities(((BUILDING_RECORD*) e)->object_list_head.s32, 1, 0, 0xba);

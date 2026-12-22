@@ -12,7 +12,7 @@ typedef struct D2_SLIDER_WIN {
 	char pad284[0x3c4 - 0x284];
 } D2_SLIDER_WIN;
 
-void ReportClientMessage(const char* msg);
+void ReportMessage(const char* msg);
 int d2_CreateValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags);
 void d2_AddWindowChild(int child, int win_id);
 
@@ -45,7 +45,7 @@ int d2_AddWindowValueGauge(
 		return -1;
 	}
 	if (win->count >= 0x180) {
-		ReportClientMessage(str_Too_many_objects_on_window);
+		ReportMessage(str_Too_many_objects_on_window);
 		return -1;
 	}
 	id = d2_CreateValueGauge(win->x + x, win->y - win->base + y, barLength, value, maxValue, resourceId, flags);

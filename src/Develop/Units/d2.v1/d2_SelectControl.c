@@ -43,9 +43,9 @@ extern int g_5febac;
 extern int d2_HeadlineGoldBigResourceId;
 
 Pair CountDisplayCounters(void);
-int d2_CalcTextWidth(char* text, int font);
-int d2_CreateElementAt(int x, int y, int type);
-void d2_MoveElement(int x, int y, int id);
+int d2_MeasureTextWidth(char* text, int font);
+int d2_CreateElement(int x, int y, int type);
+void d2_PositionControl(int x, int y, int id);
 void d2_DestroyElement(int index);
 /* ADDRESS: GOLD 0x00478310 */
 /* ADDRESS: GOLDDE 0x00478320 */
@@ -93,14 +93,14 @@ void d2_SelectControl(int slot)
 		cur = tp_d2_SelectedControl;
 	}
 	if (cur->flags & 1) {
-		d2_EditCursorPosX = d2_CalcTextWidth(cur->text, cur->font) + tp_d2_SelectedControl->x;
+		d2_EditCursorPosX = d2_MeasureTextWidth(cur->text, cur->font) + tp_d2_SelectedControl->x;
 		d2_EditCursorPosY = tp_d2_SelectedControl->y;
 		if (d2_TextCaretElementId == -1) {
 			d2_TextCaretElementId =
-				d2_CreateElementAt(d2_EditCursorPosX, d2_EditCursorPosY - g_5febac, d2_HeadlineGoldBigResourceId);
+				d2_CreateElement(d2_EditCursorPosX, d2_EditCursorPosY - g_5febac, d2_HeadlineGoldBigResourceId);
 			return;
 		}
-		d2_MoveElement(d2_EditCursorPosX, d2_EditCursorPosY - g_5febac, d2_TextCaretElementId);
+		d2_PositionControl(d2_EditCursorPosX, d2_EditCursorPosY - g_5febac, d2_TextCaretElementId);
 		return;
 	}
 	if (d2_TextCaretElementId != -1) {
@@ -148,10 +148,10 @@ extern int tp_d2_SelectedControl;
 #include "Develop/Units/d2.v1/d2_gui.h"
 
 typedef D2_CONTROL_GOLD Slot0474cf0;
-int d2_CalcTextWidth(const char*, int);
+int d2_MeasureTextWidth(const char*, int);
 void d2_DestroyElement(int);
-int d2_CreateElementAt(short, short, int);
-void d2_MoveElement(short, short, int);
+int d2_CreateElement(short, short, int);
+void d2_PositionControl(short, short, int);
 
 #define SELECT_SLOTS ((Slot0474cf0*) d2_Controls)
 #define SELECT_CURRENT (*(Item0474cf0**) &tp_d2_SelectedControl)
@@ -169,10 +169,10 @@ extern int d2_HeadlineGoldBigResourceId;
 #define SELECT_CURSOR_SLOT d2_TextCaretElementId
 #define SELECT_CURSOR_OFFSET (*(int*) 0x5febac)
 #define SELECT_CURSOR_IMAGE d2_HeadlineGoldBigResourceId
-#define SELECT_MEASURE d2_CalcTextWidth
+#define SELECT_MEASURE d2_MeasureTextWidth
 #define SELECT_DESTROY d2_DestroyElement
-#define SELECT_CREATE d2_CreateElementAt
-#define SELECT_MOVE d2_MoveElement
+#define SELECT_CREATE d2_CreateElement
+#define SELECT_MOVE d2_PositionControl
 #else
 int d2_MeasureTextWidth(char*, int);
 void d2_DestroyElement(int);

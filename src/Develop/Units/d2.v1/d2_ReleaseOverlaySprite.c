@@ -4,8 +4,9 @@
 
 /* ADDRESS: GOLDTL 0x00473150 */
 /* ADDRESS: GOLDDETL 0x00466160 */
-void d2_ReleaseOverlaySprite(char* p)
+void d2_ReleaseOverlaySprite(void* node)
 {
+	char* p = node;
 	int i;
 
 	for (i = 0; i < 32; i++) {

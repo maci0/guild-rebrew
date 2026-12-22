@@ -1480,9 +1480,10 @@ void ReportError(char* modulePath, unsigned int lineNumber, char* message)
 /* Reports a non-fatal message through the logging system.
  * Dispatches to DispatchLogOutput with default severity. */
 
+#if defined(REBREW_SERVER)
 /* ADDRESS: SERVER 0x100035c0 */
 /* ADDRESS: SERVERDE 0x10003430 */
-void ReportMessage(char* msg)
+void ReportMessage(const char* msg)
 {
 	if (!g_panic_callback) {
 		MessageBoxA(0, "ERROR-Handler has not been started...", "Error!", 0x10030);
@@ -1499,12 +1500,13 @@ void ReportMessage(char* msg)
 		MessageBoxA(0, msg, "Message:", 0x1030);
 	}
 }
+#endif
 #if !defined(REBREW_SERVER)
 /* ADDRESS: GOLD 0x004222b0 */
 /* ADDRESS: GOLDTL 0x0041d9e0 */
 /* ADDRESS: GOLDDETL 0x0041b550 */
 /* ADDRESS: GOLDDE 0x004222b0 */
-void ReportClientMessage(const char* msg)
+void ReportMessage(const char* msg)
 {
 	if (err_PanicCallback == 0) {
 		MessageBoxA(0, "ERROR-Handler has not been started...", "Error!", 0x10030);

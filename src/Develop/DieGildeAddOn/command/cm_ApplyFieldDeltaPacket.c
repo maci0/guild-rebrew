@@ -19,7 +19,7 @@ int cm_ApplyFieldDeltaPacket(unsigned char* msg, char* done)
 	unsigned int value_index;
 	unsigned int field_offset;
 
-	resolved_entity_id = cm_ResolveSpecialEntityId((int) msg, *(int*) (msg + 0x10));
+	resolved_entity_id = cm_ResolveSpecialEntityId((char*) msg, *(int*) (msg + 0x10));
 	{
 		char* building_record;
 

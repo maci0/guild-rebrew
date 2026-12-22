@@ -9,7 +9,7 @@ extern int d2_DefaultFontSpacing;
 extern int g_f8f084;
 /* ADDRESS: GOLD 0x00476020 */
 /* ADDRESS: GOLDDE 0x00476030 */
-int d2_SetCurrentFont(int index)
+int d2_SelectFont(int index)
 {
 	int rec;
 	int slot;

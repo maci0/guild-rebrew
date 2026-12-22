@@ -68,11 +68,11 @@ typedef struct {
 
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 
-int d2_CalcTextWidth(char* s, int font);
-void d2_SetCurrentFont(int font);
+int d2_MeasureTextWidth(char* s, int font);
+void d2_SelectFont(int font);
 D2_FIELD_GLYPH_GOLD* d2_GetResourceBankEntry(char* font, int c);
-void d2_DrawShapeFrame(int x, int y, int surf, char* font, int c);
-void d2_RenderWrappedText(int x, int y, int w, int h, int surf, char* text, int flags);
+void d2_DrawSpriteFromSet(int x, int y, int surf, char* font, int c);
+void d2_DrawWordWrappedText(int x, int y, int w, int h, int surf, char* text, int flags);
 #endif
 
 extern char str_fmt_i_pct[5];
@@ -126,11 +126,11 @@ void d2_DrawField(int idx, int surf)
 	char buf3[40];
 
 	f = &((UI_FIELD*) 0xfa6020)[idx];
-	d2_SetCurrentFont(f->font);
+	d2_SelectFont(f->font);
 	flags = f->flags;
 	if (flags & 1) {
 		if (f->def == -1 && !(flags & 0x200)) {
-			f->w = d2_CalcTextWidth(((char*) f + 0x2c), f->font);
+			f->w = d2_MeasureTextWidth(((char*) f + 0x2c), f->font);
 		}
 		else {
 			f->w = ((D2_FIELD_ENT_GOLD*) d2_Controls)[f->ent].w;
@@ -192,19 +192,19 @@ void d2_DrawField(int idx, int surf)
 			e->w = f->w;
 			e->x = f->x;
 			v = e->w - g0->w - g1->w;
-			d2_DrawShapeFrame(f->x, e->y, surf, font, 0);
-			d2_DrawShapeFrame(f->x + e->w - g1->w, e->y, surf, font, 1);
+			d2_DrawSpriteFromSet(f->x, e->y, surf, font, 0);
+			d2_DrawSpriteFromSet(f->x + e->w - g1->w, e->y, surf, font, 1);
 			w0 = e->x + g0->w;
 			d2_SetClipRect(w0 - 1, d2_ClipTop, w0 + v, d2_ClipBottom);
 			i = 0;
 			if (0.0 < (double) (v / g2->w) + 0.5) {
 				do {
-					d2_DrawShapeFrame(g2->w * i + g0->w + e->x, e->y, surf, font, 2);
+					d2_DrawSpriteFromSet(g2->w * i + g0->w + e->x, e->y, surf, font, 2);
 					i++;
 				} while ((double) i < (double) (v / g2->w) + 0.5);
 			}
-			d2_SetCurrentFont(d2_DefaultFontId);
-			d2_RenderWrappedText(f->x, e->y + 1, v, e->h, surf, buf, 0x10);
+			d2_SelectFont(d2_DefaultFontId);
+			d2_DrawWordWrappedText(f->x, e->y + 1, v, e->h, surf, buf, 0x10);
 		}
 		else {
 			font = d2_GetResourceData(f->def);
@@ -215,7 +215,7 @@ void d2_DrawField(int idx, int surf)
 					 shp_ShowShapeFromBankMode2)(f->x, f->y, d2_ScreenSurface, font, *(unsigned char*) 0x6ed98c);
 			}
 			else {
-				d2_DrawShapeFrame(f->x, f->y, surf, font, *(unsigned char*) 0x6ed98c);
+				d2_DrawSpriteFromSet(f->x, f->y, surf, font, *(unsigned char*) 0x6ed98c);
 			}
 			if (e->progress != flt_0_0) {
 				y = ((dbl_1_0_alt - e->progress) * e->h + f->y);
@@ -233,8 +233,8 @@ void d2_DrawField(int idx, int surf)
 							  : ((D2_FIELD_ENT_GOLD*) d2_Controls)[f->ent].progress) *
 						 *(double*) &dbl_100_0);
 					sprintf(buf3, "%i%%", width);
-					d2_SetCurrentFont(d2_DefaultFontId + 1);
-					d2_RenderWrappedText(
+					d2_SelectFont(d2_DefaultFontId + 1);
+					d2_DrawWordWrappedText(
 						f->x,
 						e->y + e->h - 0xf,
 						*(unsigned short*) (font + 6),

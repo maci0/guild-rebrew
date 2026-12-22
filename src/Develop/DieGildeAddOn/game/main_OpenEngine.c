@@ -36,17 +36,17 @@ extern int d3e_EventHandlerResolver;
 
 void txt_CompileTextResources(char*, int);
 int txt_LoadTextDefinitionList(char*);
-void ReportClientMessage(char*);
+void ReportMessage(char*);
 void txt_ResetHistoryTextBanks(void);
-void d2_ResetDisplaySurface(void);
+void d2_ClearScreen(void);
 void d2_CenterWindowAxes(int, int);
-void d2_MoveElement(int, short, int);
+void d2_PositionControl(int, short, int);
 #if defined(REBREW_GOLDDE)
 void io_AppendText(char*, ...);
 #else
 void io_AppendText(int, char*);
 #endif
-void nt_ConnectToHost(int, int);
+void nt_ConnectTcp(int, int);
 void cm_ResetCommandQueue(void);
 void gm_InitializeGameTables(char*);
 void msx_InitAIL(void);
@@ -61,7 +61,7 @@ void d3_InitSnowMipMaps(void);
 void ai_InitGoodsAndContext(void);
 void ahm_ReloadAlchemyPrototypes(int);
 void d2_DestroyForm(int);
-unsigned char* d2_CreateOverlaySprite(int, int, int, int, char*, int, int);
+unsigned char* d2_StartScreenFade(int, int, int, int, char*, int, int);
 void evt_InitScriptEngine(void);
 int evt_GetLoadAndRunGfxScriptFunc(void);
 void main_PumpWindowMessages(void);
@@ -84,14 +84,14 @@ int main_OpenEngine(void)
 	else {
 		sprintf(path, "%s%s", str_project_game, "die_gilde_add_on_text.def");
 		if (txt_LoadTextDefinitionList(path) == 0) {
-			ReportClientMessage("main_OpenEngine(): could not open txt-engine!");
+			ReportMessage("main_OpenEngine(): could not open txt-engine!");
 		}
 	}
 	txt_ResetHistoryTextBanks();
-	d2_ResetDisplaySurface();
+	d2_ClearScreen();
 	screen = d2_LoadForm(0, 0, "Misc\\Loading_main");
 	d2_CenterWindowAxes(g_fb1024[screen].image, 3);
-	d2_MoveElement(
+	d2_PositionControl(
 		0,
 		d2_ScreenHeight - d2_Windows[g_fb1024[screen].window].height - 0x30,
 		d2_Windows[g_fb1024[screen].window].id
@@ -102,7 +102,7 @@ int main_OpenEngine(void)
 #else
 	io_AppendText(0x73, g_75e760);
 #endif
-	nt_ConnectToHost(0, 0);
+	nt_ConnectTcp(0, 0);
 	cm_ResetCommandQueue();
 	main_ClearStartupBuffer();
 	sprintf(path, "%sdata\\", str_project_game);
@@ -150,11 +150,11 @@ int main_OpenEngine(void)
 	gm_LoadHistoricalTable();
 	cut_InitCombatActionWeights();
 	d2_DestroyForm(screen);
-	fade = d2_CreateOverlaySprite(0, 0, d2_ViewportWidth, d2_ScreenHeight, "BLACK", 0x5a, 1);
+	fade = d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, "BLACK", 0x5a, 1);
 	while ((*fade & 4) == 0) {
 		main_RunFrameLoop(0, 0x24087);
 	}
-	d2_FreeOverlaySprite(fade);
+	d2_ReleaseOverlaySprite(fade);
 	n = 0x8c;
 	/*
 	 * The reference zero-fills with the hand-written block-fill prelude no
@@ -279,7 +279,7 @@ int main_OpenEngine(void)
 	else {
 		sprintf(path, "%s%s", str_project_game, "die_gilde_add_on_text.def");
 		if (txt_LoadTextFileDefinition(path) == 0) {
-			ReportClientMessage("main_OpenEngine(): could not open txt-engine!");
+			ReportMessage("main_OpenEngine(): could not open txt-engine!");
 		}
 	}
 	txt_ResetHistoryTextBanks();

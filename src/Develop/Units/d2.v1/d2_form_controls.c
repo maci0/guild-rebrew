@@ -7,7 +7,7 @@ extern char d2_UiCenterScale[];
 typedef GOLD_GUI_WINDOW CenterWindow;
 extern char d2_ScreenHalfWidth[];
 extern char d2_UiCenterScale[];
-void d2_MoveElement(short x, short y, int slot);
+void d2_PositionControl(short x, short y, int slot);
 
 #define CENTER_WINDOW(idx) (&((CenterWindow*) d2_Windows)[idx])
 #define CENTER_X(w) ((w)->x)
@@ -19,7 +19,7 @@ void d2_MoveElement(short x, short y, int slot);
 #define CENTER_SCALE (*(float*) d2_UiCenterScale)
 #define CENTER_SCREEN_WIDTH (*(short*) &d2_ViewportWidth)
 #define CENTER_SCREEN_HEIGHT (*(short*) &d2_ScreenHeight)
-#define CENTER_MOVE d2_MoveElement
+#define CENTER_MOVE d2_PositionControl
 #else
 extern char d2_ScreenHalfWidth[];
 extern char d2_UiCenterScale[];

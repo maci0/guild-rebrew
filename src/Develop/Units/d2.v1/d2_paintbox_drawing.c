@@ -10,7 +10,7 @@ extern int d2_CurrentWindowId; /* 0x006ed938 */
 extern char s_005feb68[];      /* 0x005feb68 */
 extern char s_005feb3c[];      /* 0x005feb3c */
 
-void ReportClientMessage(const char* msg);
+void ReportMessage(const char* msg);
 int d2_ClearSurfaceClippedRect(int x, int y, int width, int height, char* surface);
 
 #else
@@ -78,11 +78,11 @@ void d2_ClearPaintbox(void)
 
 	m = &d2_Windows[d2_CurrentWindowId];
 	if (m->active == 0) {
-		ReportClientMessage(s_005feb68);
+		ReportMessage(s_005feb68);
 		return;
 	}
 	if (m->surface == 0) {
-		ReportClientMessage(s_005feb3c);
+		ReportMessage(s_005feb3c);
 		return;
 	}
 	d2_ClearSurface(m->surface);
@@ -97,12 +97,12 @@ void d2_ClearPaintboxRect(int x, int y, int width, int height)
 
 	window = (char*) d2_Windows + d2_CurrentWindowId * 0x3c4;
 	if (!*(int*) (window + 0x280)) {
-		ReportClientMessage("d2_ClearPaintbox:Invalidate window!");
+		ReportMessage("d2_ClearPaintbox:Invalidate window!");
 		return;
 	}
 	paintbox = *(int*) (window + 0x28);
 	if (!paintbox) {
-		ReportClientMessage("d2_ClearPaintbox:Window has no paintbox!");
+		ReportMessage("d2_ClearPaintbox:Window has no paintbox!");
 		return;
 	}
 	d2_ClearSurfaceClippedRect(x, y, width, height, (char*) paintbox);
@@ -117,11 +117,11 @@ void d2_ClearPaintbox(void)
 
 	m = ((char*) d2_Windows) + d2_CurrentWindowId * 0x3cc;
 	if (((D2_WIN_VIEW_TL*) m)->active == 0) {
-		ReportClientMessage("d2_ClearPaintbox:Invalidate window!");
+		ReportMessage("d2_ClearPaintbox:Invalidate window!");
 		return;
 	}
 	if (((D2_WIN_VIEW_TL*) m)->surf.s32 == 0) {
-		ReportClientMessage("d2_ClearPaintbox:Window has no paintbox!");
+		ReportMessage("d2_ClearPaintbox:Window has no paintbox!");
 		return;
 	}
 	d2_ClearSurface(((D2_WIN_VIEW_TL*) m)->surf.s32);
@@ -135,11 +135,11 @@ void d2_ClearPaintboxRect(int x, int y, int width, int height)
 
 	w = &((Win*) d2_Windows)[d2_CurrentWindowId];
 	if (!w->used) {
-		ReportClientMessage(s_67d844);
+		ReportMessage(s_67d844);
 		return;
 	}
 	if (!w->surface) {
-		ReportClientMessage(s_67d818);
+		ReportMessage(s_67d818);
 		return;
 	}
 	d2_ClearSurfaceRect(x, y, width, height, w->surface);
@@ -153,11 +153,11 @@ void d2_DrawShape(int x, int y, int id)
 
 	w = &((D2_PAINTBOX_WIN*) d2_Windows)[d2_CurrentWindowId];
 	if (w->i[0x290 / 4] == 0) {
-		ReportClientMessage(s_67d890);
+		ReportMessage(s_67d890);
 		return;
 	}
 	if (w->i[0x38 / 4] == 0) {
-		ReportClientMessage(s_67d868);
+		ReportMessage(s_67d868);
 		return;
 	}
 	src = d2_GetResourceData(id);

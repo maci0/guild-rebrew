@@ -4,7 +4,7 @@
 #ifdef REBREW_GOLD
 char d3_VisitSceneObjects(char* scene, char* node, unsigned int flags, char (*callback)(char*, void*), void* context);
 char d3_InvalidateNodeRenderCacheCallback(char* a, char b);
-void d3_ResetSkyDomeVertices(char*, char);
+void d3_ResetSkyDomeNormals(char*, char);
 /* ADDRESS: GOLD 0x0043b6e0 */
 /* ADDRESS: GOLDDE 0x0043b6e0 */
 void d3_InvalidateSceneRenderCache(unsigned char a)
@@ -17,7 +17,7 @@ void d3_InvalidateSceneRenderCache(unsigned char a)
 		(void*) (unsigned int) a
 	);
 	if (*(void**) &d3_ActiveSky != 0) {
-		d3_ResetSkyDomeVertices(*(void**) &d3_ActiveSky, 0);
+		d3_ResetSkyDomeNormals(*(void**) &d3_ActiveSky, 0);
 	}
 	if (*(char**) &d3_CurrentFloor != 0) {
 		(*(D3_FLOOR_GOLD**) &d3_CurrentFloor)->renderFlags.c |= 1;

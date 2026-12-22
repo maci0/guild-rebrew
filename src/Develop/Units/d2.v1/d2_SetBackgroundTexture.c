@@ -33,7 +33,7 @@ void d2_SetBackgroundTexture(const char* name, int win)
 		w->tex = d3_LoadTextureWithDefaultTint(name, 1);
 		if (!w->tex) {
 			sprintf(msg, s_67d54c);
-			ReportClientMessage(msg);
+			ReportMessage(msg);
 		}
 		w->alpha = 0.5f;
 	}

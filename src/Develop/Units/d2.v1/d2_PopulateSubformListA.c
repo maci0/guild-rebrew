@@ -17,9 +17,9 @@ extern int g_f8f384[];
 int d2_ClearAndScrollSubform(int, int, int);
 void d2_EnableDialogItems(unsigned int, int*);
 void io_FormatTextBuffer(char*, const char*, ...);
-void d2_ShowCenteredTxt(char*, int, int, int, int);
+void d2_ShowCenteredText(char*, int, int, int, int);
 int d2_DrawPersonCard(int, int, int, int, int*, int);
-void d2_ShowRightAlignedTxt(int, int, int, int, int);
+void d2_CreateRightAlignedText(int, int, int, int, int);
 /* ADDRESS: GOLD 0x005c0530 */
 /* ADDRESS: GOLDDE 0x005c03e0 */
 int d2_PopulateSubformListA(int dialog, int selectedForm, int textForm, unsigned int itemCount, int* items)
@@ -39,10 +39,10 @@ int d2_PopulateSubformListA(int dialog, int selectedForm, int textForm, unsigned
 	halfWidth = *(short*) ((char*) g_f8f128 + d2_CurrentWindowId * 0x3c4) / 2;
 	io_FormatTextBuffer(personName, "%1N3", (int) *(unsigned short*) *items);
 	labelWidth = halfWidth + halfWidth;
-	d2_ShowCenteredTxt(personName, halfWidth, 8, labelWidth, 0x55);
-	d2_ShowCenteredTxt(d2_SubformNamePairSeparatorText, halfWidth, 0x20, labelWidth, 0x55);
+	d2_ShowCenteredText(personName, halfWidth, 8, labelWidth, 0x55);
+	d2_ShowCenteredText(d2_SubformNamePairSeparatorText, halfWidth, 0x20, labelWidth, 0x55);
 	io_FormatTextBuffer(personName, "%1N3", (int) *(unsigned short*) items[14]);
-	d2_ShowCenteredTxt(personName, halfWidth, 0x38, labelWidth, 0x55);
+	d2_ShowCenteredText(personName, halfWidth, 0x38, labelWidth, 0x55);
 	if (itemCount > 0) {
 		cardY = d2_NAME_PAIR_FIRST_CARD_Y;
 		itemPosition = items + 5;
@@ -51,7 +51,7 @@ int d2_PopulateSubformListA(int dialog, int selectedForm, int textForm, unsigned
 			itemPosition[-1] = d2_NAME_PAIR_CARD_X;
 			*itemPosition = cardY;
 			d2_DrawPersonCard(d2_NAME_PAIR_CARD_X, cardY, d2_CurrentWindowId, 0x56, itemPosition - 5, 1);
-			d2_ShowRightAlignedTxt(
+			d2_CreateRightAlignedText(
 				d2_SubformNamePairRightText[itemPosition[6]],
 				d2_NAME_PAIR_LABEL_X,
 				cardY + d2_NAME_PAIR_LABEL_Y_OFFSET,

@@ -80,7 +80,7 @@ void d2_DestroyForm(int);
 #if defined(REBREW_GOLD)
 void d2_CreateWindowScrollbar(int, int, int, int, int, int*, int*, int*);
 unsigned int gm_CanBuildBuildingType(int, int);
-int d2_AssignElementFont(int, int);
+int d2_SetElementFont(int, int);
 #define ADDR_6AA298 "BAUEN\\GEB_BAUEN"
 #define ADDR_10162E8 ((int) d2_Windows + 0x398)
 #define ADDR_10162EC ((int) d2_Windows + 0x39c)
@@ -94,7 +94,7 @@ int d2_AssignElementFont(int, int);
 #define D2_GET_FORM_WIN d2_GetFormWindow
 #define D2_CREATE_SCROLLBAR d2_CreateWindowScrollbar
 #define GM_CAN_BUILD gm_CanBuildBuildingType
-#define D2_SET_ELEM_FONT d2_AssignElementFont
+#define D2_SET_ELEM_FONT d2_SetElementFont
 #define D2_DESTROY_FORM d2_DestroyForm
 #define D2_CTL_V038(id) (((D2_CONTROL_GOLD*) d2_Controls)[(id)].value_028)
 #define D2_CTL_V03C(id) (((D2_CONTROL_GOLD*) d2_Controls)[(id)].value_02c)

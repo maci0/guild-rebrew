@@ -4,7 +4,7 @@
 /* clang-format on */
 extern int d2_ScreenHalfWidth;
 extern int d2_ScreenHalfHeight;
-void d2_MoveElement(int, int, int);
+void d2_PositionControl(int, int, int);
 
 /* ADDRESS: GOLD 0x004756a0 */
 /* ADDRESS: GOLDDE 0x004756b0 */
@@ -26,5 +26,5 @@ void d2_CenterWindowAxes(int index, unsigned char flags)
 	else {
 		y = window->y;
 	}
-	d2_MoveElement(x, y, window->id);
+	d2_PositionControl(x, y, window->id);
 }

@@ -6,7 +6,7 @@
 #include "Develop/DieGildeAddOn/game/game_timestamp.h"
 #include "Develop/client_types.h"
 
-unsigned short* gm_ff_Objekt(int, int, int, ...);
+unsigned short* gm_QueryEntities(int, int, int, ...);
 #include "Develop/DieGildeAddOn/command/command_internal.h"
 void he_NotifyPlotSlotPurchase(ENTITY_SLOT*, ENTITY_SLOT*, int, int);
 typedef struct {
@@ -25,7 +25,6 @@ typedef struct {
 	int amount;
 } CM_ELECTION_TRADE_CMD;
 
-void* gm_QueryEntities(int container_id, int arg_count, int filter_kind, int filter_word_2, ...);
 void gm_HandleAllianceCommand(
 	int a,
 	int b,
@@ -56,7 +55,7 @@ int cm_ClientExElectionOrTrade(CM_ELECTION_TRADE_CMD* cmd, char* result)
 		if (entity == (void*) 0x0) {
 			return 1;
 		}
-		entity = gm_ff_Objekt(*(int*) ((char*) entity + 0x5d), 2, 6, 0, 0x12c);
+		entity = gm_QueryEntities(*(int*) ((char*) entity + 0x5d), 2, 6, 0, 0x12c);
 		if (entity == (void*) 0x0) {
 			return 1;
 		}
@@ -80,7 +79,7 @@ int cm_ClientExElectionOrTrade(CM_ELECTION_TRADE_CMD* cmd, char* result)
 		if (site == 0) {
 			return 1;
 		}
-		entity = gm_ff_Objekt(site->object_list_head.s32, 2, 6, 0, 0x12c);
+		entity = gm_QueryEntities(site->object_list_head.s32, 2, 6, 0, 0x12c);
 		if (entity == (void*) 0x0) {
 			return 1;
 		}

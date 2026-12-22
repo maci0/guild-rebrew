@@ -53,7 +53,7 @@ int d2_CreateField(int x, int y, int def, unsigned char flags)
 			i++;
 		} while (d2_UiFields[i].used != 0);
 		if (i > 0x7f) {
-			ReportClientMessage(str_d2_OpenInputIcon_Too_many_inputs_on_screen);
+			ReportMessage(str_d2_OpenInputIcon_Too_many_inputs_on_screen);
 			return -1;
 		}
 	}
@@ -120,7 +120,7 @@ int d2_CreateField(int x, int y, int def, unsigned char flags)
 			i++;
 		}
 		if (i > 0x7f) {
-			ReportClientMessage(s_67d47c);
+			ReportMessage(s_67d47c);
 			return -1;
 		}
 	}

@@ -84,7 +84,7 @@ void vfs_WriteCString(int, char*);
 void vfs_WriteInt32(int, int);
 void vfs_WriteVec3(int, float*);
 void vfs_WriteInt(int, int);
-void ReportClientMessage(const char*);
+void ReportMessage(const char*);
 void d3_WriteEventTable(int, void*);
 
 /* ADDRESS: GOLDTL 0x00446540 */
@@ -191,7 +191,7 @@ void d3_WriteSceneNodeTree(int stream, Node* n)
 		}
 		break;
 	default:
-		ReportClientMessage("unknown object type");
+		ReportMessage("unknown object type");
 		break;
 	}
 tail:

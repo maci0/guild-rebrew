@@ -1,6 +1,6 @@
 #include "Develop/Units/dd_vesa/dd_vesa.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
-void d3_UnlockSurfaceHandle(void* s);
+void d2_UnlockSurface(void* s);
 
 /* ADDRESS: GOLD 0x00478fb0 */
 /* ADDRESS: GOLDDE 0x00478fc0 */
@@ -10,7 +10,7 @@ int d2_ReleaseSurface(char* surface)
 		return 0;
 	}
 	if (*(int*) (surface + 0x34) != 0) {
-		d3_UnlockSurfaceHandle(surface);
+		d2_UnlockSurface(surface);
 	}
 	if (*(int*) (surface + 0x38) == 0) {
 		if (*(void**) (surface + 0x1c) != 0) {

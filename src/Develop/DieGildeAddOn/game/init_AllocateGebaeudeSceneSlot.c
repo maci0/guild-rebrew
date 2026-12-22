@@ -18,7 +18,7 @@ struct s_fd7ba0 {
 
 extern struct s_fd7ba0 d3_Universes[];
 
-void init_LoadBuildingScene(int);
+void init_LoadGebaeudeScene(int);
 
 /* Twin of GOLDTL 0x5155e0; the GOLD slot records are 0x3e0 bytes, not 0x3dc. */
 /* ADDRESS: GOLD 0x00511e90 */
@@ -31,7 +31,7 @@ int init_AllocateGebaeudeSceneSlot(unsigned char* e)
 	k = ((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*e].category;
 	if ((d3_BuildingCategorySceneIndices)[k] == -1) {
 		if (e == d2_InteriorBuilding || *e == 0x1e) {
-			init_LoadBuildingScene(*e);
+			init_LoadGebaeudeScene(*e);
 		}
 		else {
 			r = d3_FindFreeSceneContext();

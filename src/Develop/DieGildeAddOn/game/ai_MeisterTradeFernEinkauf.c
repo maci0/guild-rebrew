@@ -91,6 +91,7 @@ extern char str_Fernhaendler[12];
 #define FERN_TRACE_TAG ((int) str_Fernhaendler)
 
 /* ADDRESS: GOLDTL 0x0048c5b0 */
+/* ADDRESS: GOLD 0x0048d000 */
 /* ADDRESS: GOLDDETL 0x0047b480 */
 /* ADDRESS: GOLDDE 0x0048d010 */
 int ai_MeisterTradeFernEinkauf(void* meisterArg, void* warehouseArg)

@@ -11,7 +11,7 @@ extern char s_681658[];
 extern char s_68149c[];
 
 char* d3sm_CreateMap(int* floor, int n, int mode);
-void gv_Free3Fields(char* p);
+void d3sm_Destroy(char* p);
 int lc_GetBauplatzPrefix(int key, char* out);
 int d3_TransformPoint(char* object, char* pos, float* result);
 char d3_VisitSceneObjects(char* scene, char* node, unsigned int flags, char (*cb)(char*, char*), char* ctx);
@@ -97,7 +97,7 @@ int rd_ConnectBuildingToSupermap(int sceneObjectArg, int typeIdArg)
 	}
 	rd_AddUnusedBauplatzToSupermap((int) &rd_SupermapScenePtr);
 	if (lc_GetBauplatzPrefix(typeIdArg, ctx) == 0) {
-		gv_Free3Fields(SUPERMAP->map);
+		d3sm_Destroy(SUPERMAP->map);
 		return 0;
 	}
 	pos[0] = 0.0f;
@@ -107,12 +107,12 @@ int rd_ConnectBuildingToSupermap(int sceneObjectArg, int typeIdArg)
 	*(int*) (ctx + 0x50) = 0;
 	d3_VisitSceneObjects((char*) d3_ActiveScene, 0, 0x180, d3_MatchObjectByNameAndPos, ctx);
 	if (*(int*) (ctx + 0x50) == 0) {
-		gv_Free3Fields(SUPERMAP->map);
+		d3sm_Destroy(SUPERMAP->map);
 		return 0;
 	}
 	box = rd_GetBKSize(*(char**) (ctx + 0x50));
 	if (box == 0) {
-		gv_Free3Fields(SUPERMAP->map);
+		d3sm_Destroy(SUPERMAP->map);
 		return 0;
 	}
 	t = *(float*) (SUPERMAP->scene + 0x18) + *(float*) (box + 0x40);
@@ -130,13 +130,13 @@ int rd_ConnectBuildingToSupermap(int sceneObjectArg, int typeIdArg)
 	pos[2] = t;
 	rd_ProjectWorldToSupermap(&oy2, &ox2, pos, *(char**) (ctx + 0x50), (char**) &rd_SupermapScenePtr);
 	if (ai_FindPathFromNearestWalkable((int) &rd_SupermapScenePtr, oy1, ox1, -1, -1) == 0) {
-		gv_Free3Fields(SUPERMAP->map);
+		d3sm_Destroy(SUPERMAP->map);
 		return 0;
 	}
 	memcpy(SUPERMAP->path, SUPERMAP->subpath, 0x800);
 	SUPERMAP->pathLength = SUPERMAP->subpathLength;
 	if (ai_FindPathFromNearestWalkable((int) &rd_SupermapScenePtr, oy2, ox2, -1, -1) == 0) {
-		gv_Free3Fields(SUPERMAP->map);
+		d3sm_Destroy(SUPERMAP->map);
 		return 0;
 	}
 	if (SUPERMAP->pathLength > SUPERMAP->subpathLength) {
@@ -189,15 +189,15 @@ int rd_ConnectBuildingToSupermap(int sceneObjectArg, int typeIdArg)
 	}
 	d3_TransformPoint(dst, dst + 0x4c, pos);
 	if (d3sm_3D2SuperMap(SUPERMAP->map, pos, &i, &j, 0) == 0) {
-		gv_Free3Fields(SUPERMAP->map);
+		d3sm_Destroy(SUPERMAP->map);
 		return 0;
 	}
 	if (ai_FindPathFromNearestWalkable((int) &rd_SupermapScenePtr, i, j, -1, -1) == 0) {
-		gv_Free3Fields(SUPERMAP->map);
+		d3sm_Destroy(SUPERMAP->map);
 		return 0;
 	}
 	{
-		gv_Free3Fields(SUPERMAP->map);
+		d3sm_Destroy(SUPERMAP->map);
 		if (d2_CityMapWidth >= 0x780) {
 			for (n = 0; n < SUPERMAP->pathLength; n++) {
 				*(*(char**) (SUPERMAP->scene + 5) + (unsigned int) SUPERMAP->path[n * 2 + 1] * *SUPERMAP->scene +

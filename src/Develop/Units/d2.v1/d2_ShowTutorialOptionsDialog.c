@@ -22,7 +22,7 @@ extern int d2_LoadForm(int, int, char*);
 extern void d2_CenterDialogWindows(int);
 extern int d2_SetForm(int, int);
 extern int d2_AddElementToWindow(short, short, int, int);
-extern void d2_AssignElementFont(int, int);
+extern void d2_SetElementFont(int, int);
 extern void d2_SetControlText(int, char*);
 extern int d2_IsPrivilegeMessageEnabled(int);
 extern void d2_SetElementValue(int, int);
@@ -49,7 +49,7 @@ void d2_ShowTutorialOptionsDialog(void)
 		slots[i] = control;
 		((Control*) d2_Controls)[control].flag_48 = 1;
 		((Control*) d2_Controls)[control].flag_4c = 1;
-		d2_AssignElementFont(control, 0x55);
+		d2_SetElementFont(control, 0x55);
 		d2_SetControlText(control, g_1441500[i]);
 		((Control*) d2_Controls)[control].width = 0x78;
 		((Control*) d2_Controls)[control].height = 0x1e;

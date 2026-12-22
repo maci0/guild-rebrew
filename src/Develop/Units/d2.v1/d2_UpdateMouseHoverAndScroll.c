@@ -50,7 +50,7 @@ extern Control* d2_GoldControlTable;
 extern Win d2_Windows[];
 
 void io_ClearInputAxes(unsigned char flags);
-int d2_SetCurrentFont(int index);
+int d2_SelectFont(int index);
 void d2_ScrollWindow(int delta, int step, int k);
 #if defined(REBREW_GOLD)
 extern int io_MiddleButtonHeld;
@@ -108,7 +108,7 @@ done:
 	}
 	for (i = 0; i < 0x60; i++) {
 		if ((d2_Windows[i].window_flags & 0x200) != 0 && d2_Windows[i].active == 1 && d2_Windows[i].font != 0) {
-			d2_SetCurrentFont(d2_Windows[i].font);
+			d2_SelectFont(d2_Windows[i].font);
 		}
 	}
 	if (d2_HoveredWindow != -1 && (w = &d2_Windows[d2_HoveredWindow]) != 0 && io_LeftButtonHeld != 0 &&
@@ -138,7 +138,7 @@ done:
 		}
 	}
 	if (sel != -1) {
-		d2_SetCurrentFont(sel);
+		d2_SelectFont(sel);
 	}
 }
 #else
@@ -149,11 +149,11 @@ done:
 
 typedef GOLD_GUI_WINDOW Win;
 void io_ClearInputAxes(unsigned char mask);
-int d2_SetCurrentFont(int idx);
+int d2_SelectFont(int idx);
 
 #define HOVER_WINDOW(i) (((Win*) 0xf8f120)[i])
 #define HOVER_CLEAR_BUTTON io_ClearInputAxes
-#define HOVER_SELECT_FONT d2_SetCurrentFont
+#define HOVER_SELECT_FONT d2_SelectFont
 #define HOVER_WINDOW_STYLE(w) ((w)->window_flags)
 #define HOVER_WINDOW_TIP(w) ((w)->font)
 #define HOVER_WINDOW_ACTIVE(w) ((w)->active)

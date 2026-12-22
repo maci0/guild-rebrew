@@ -37,7 +37,7 @@ void d3_TransformPoint(char*, char*, float*);
 char d3sm_3D2SuperMap(char*, float*, int*, int*, float*);
 char* ch_CreateAction(char*, int, ...);
 char* strupr(char*);
-void ReportClientMessage(char*);
+void ReportMessage(char*);
 
 extern char str_sitzend_aufstehen[];
 extern char str_dummy_EINGANG[];
@@ -215,7 +215,7 @@ int cm_ExChrGotoBuilding(char* e, char* out)
 				d3_TransformPoint(C->scene_object.p, C->scene_object.p + 0x4c, pos);
 			}
 			else {
-				ReportClientMessage(str_cm_ExChrGotoBuilding_start_D3Object_is_NULL);
+				ReportMessage(str_cm_ExChrGotoBuilding_start_D3Object_is_NULL);
 			}
 			r[0x17c] = 1;
 			*(float*) (r + 0x180) = pos[0];
@@ -266,10 +266,10 @@ after:
 		}
 		if (k >= 0) {
 			if (*(int*) (e + 0x18) == -1) {
-				ReportClientMessage(str_cm_ExChrGotoBuilding_invalid_room_id_cm_ID_NONE);
+				ReportMessage(str_cm_ExChrGotoBuilding_invalid_room_id_cm_ID_NONE);
 			}
 			else if (gm_QueryEntities(B->object_list_head.s32, 1, 1, *(int*) (e + 0x18)) == 0) {
-				ReportClientMessage(str_cm_ExChrGotoBuilding_invalid_room_id_raum_NULL);
+				ReportMessage(str_cm_ExChrGotoBuilding_invalid_room_id_raum_NULL);
 			}
 			ch_CreateAction(o, 0x38, 0);
 			r = ch_CreateAction(o, 0x33, k, B->entity_id.s32, *(int*) (e + 0x18));
@@ -279,7 +279,7 @@ after:
 			ch_CreateAction(o, 0x38, 1);
 		}
 		else {
-			ReportClientMessage(str_cm_ExChrGotoBuilding_Could_not_find_universe);
+			ReportMessage(str_cm_ExChrGotoBuilding_Could_not_find_universe);
 		}
 		r = ch_CreateAction(o, 0x39, k);
 		if (r != 0) {

@@ -15,8 +15,8 @@
 void* d2_CreateSurface(int* desc, int mode);
 void d2_ClearSurface(void* surf);
 void d2_LockSurface(void* surf);
-void d2_DrawShapeFrame(int x, int y, void* surf, void* res, int frame);
-void d3_UnlockSurfaceHandle(void* surf);
+void d2_DrawSpriteFromSet(int x, int y, void* surf, void* res, int frame);
+void d2_UnlockSurface(void* surf);
 #endif
 
 /* ADDRESS: GOLDTL 0x004675f0 */
@@ -98,7 +98,7 @@ int d2_CreateValueGauge(int x, int y, int barLength, int value, int maxValue, in
 	desc[2] = surfH * 3;
 	*(void**) ((char*) &d2_Controls[id] + 0x98) = d2_CreateSurface(desc, 0xb);
 	if (*(void**) ((char*) &d2_Controls[id] + 0x98) == 0) {
-		ReportClientMessage("d2_OpenSlider:Could not create surface...");
+		ReportMessage("d2_OpenSlider:Could not create surface...");
 		return -1;
 	}
 	res = d2_GetResourceData(resourceId);
@@ -107,17 +107,17 @@ int d2_CreateValueGauge(int x, int y, int barLength, int value, int maxValue, in
 	d2_LockSurface(*(void**) ((char*) &d2_Controls[id] + 0x98));
 	for (i = 0; i < segs; i++) {
 		if (flags & 2) {
-			d2_DrawShapeFrame(p1->f_50 * i, 0, *(void**) ((char*) &d2_Controls[id] + 0x98), res, 2);
-			d2_DrawShapeFrame(p1->f_50 * i, p1->f_52, *(void**) ((char*) &d2_Controls[id] + 0x98), res, 1);
-			d2_DrawShapeFrame(p1->f_50 * i, p1->f_52 * 2, *(void**) ((char*) &d2_Controls[id] + 0x98), res, 4);
+			d2_DrawSpriteFromSet(p1->f_50 * i, 0, *(void**) ((char*) &d2_Controls[id] + 0x98), res, 2);
+			d2_DrawSpriteFromSet(p1->f_50 * i, p1->f_52, *(void**) ((char*) &d2_Controls[id] + 0x98), res, 1);
+			d2_DrawSpriteFromSet(p1->f_50 * i, p1->f_52 * 2, *(void**) ((char*) &d2_Controls[id] + 0x98), res, 4);
 		}
 		else if (flags & 1) {
-			d2_DrawShapeFrame(0, p1->f_52 * i, *(void**) ((char*) &d2_Controls[id] + 0x98), res, 2);
-			d2_DrawShapeFrame(p1->f_50, p1->f_52 * i, *(void**) ((char*) &d2_Controls[id] + 0x98), res, 1);
-			d2_DrawShapeFrame(p1->f_50 * 2, p1->f_52 * i, *(void**) ((char*) &d2_Controls[id] + 0x98), res, 4);
+			d2_DrawSpriteFromSet(0, p1->f_52 * i, *(void**) ((char*) &d2_Controls[id] + 0x98), res, 2);
+			d2_DrawSpriteFromSet(p1->f_50, p1->f_52 * i, *(void**) ((char*) &d2_Controls[id] + 0x98), res, 1);
+			d2_DrawSpriteFromSet(p1->f_50 * 2, p1->f_52 * i, *(void**) ((char*) &d2_Controls[id] + 0x98), res, 4);
 		}
 	}
-	d3_UnlockSurfaceHandle(*(void**) ((char*) &d2_Controls[id] + 0x98));
+	d2_UnlockSurface(*(void**) ((char*) &d2_Controls[id] + 0x98));
 	return id;
 #else
 	int id;

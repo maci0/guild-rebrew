@@ -1,4 +1,4 @@
-/* The T&L build of gm_ff_Objekt (SERVER 0x10016460): the invalid flag
+/* The T&L build of gm_QueryEntities (SERVER 0x10016460): the invalid flag
  * combination returns NULL without the LogMessageInternal call. */
 
 extern char* lpObjektePROT;

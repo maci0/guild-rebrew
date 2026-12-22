@@ -21,11 +21,6 @@ void hst_ResetHistoryGroup(int n);
 #if defined(REBREW_GOLD)
 extern unsigned char hst_HistoryTextActive; /* 0x006f0724 */
 
-/* ADDRESS: GOLDDE 0x004b1f90 */
-void hst_SetHistoryScrollMode(unsigned char value)
-{
-	hst_HistoryTextActive = value;
-}
 #endif
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"

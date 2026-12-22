@@ -42,7 +42,7 @@ typedef struct D3_GOLD_TEXTURE_FRAME {
 } D3_GOLD_TEXTURE_FRAME;
 
 /* ADDRESS: GOLDDE 0x00460b00 */
-char* d3_FindTextureFrame(int texture_index, char frame_index)
+char* d3_FindTextureVariant(int texture_index, char frame_index)
 {
 	D3_GOLD_TEXTURE_FRAME* candidate;
 	int animation_group_id;

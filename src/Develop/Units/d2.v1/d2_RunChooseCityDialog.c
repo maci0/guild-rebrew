@@ -788,7 +788,7 @@ typedef struct {
 } CITY_MAP_FILE_SLOT;
 int vfs_ListFilesByExtension(char*, char*, CITY_MAP_FILE_SLOT*);
 int vfs_Tfopen(char*, char*, int);
-int d2_InitScreenControls(int, char*);
+int d2_InitHudPanels(int, char*);
 int ls_LoadSavegameHeader(void*, char*);
 void CloseVfsStream(int);
 char* d3_SpawnCityMapMarker(char*);
@@ -831,7 +831,7 @@ void d3_AnimateObjectTransform(char*, float*, float*, int, int);
 #if defined(REBREW_GOLD)
 #define d2_ClearStatusTextSlots ((void (*)(void)) 0x52e1c0)
 #define d3_BlendSceneLightingPreset ((void (*)(int, int, float, int)) 0x449de0)
-#define d2_InitScreenControls ((int (*)(int, char*)) 0x51cf10)
+#define d2_InitHudPanels ((int (*)(int, char*)) 0x51cf10)
 #define d3_SpawnCityMapMarker ((char* (*)(char*) ) 0x59a3a0)
 #define d3_CreateSceneModelObject ((char* (*)(int, void*, void*, char*) ) 0x446e10)
 #define d3_ApplyObjectAnimation ((void (*)(char*, char*, int)) 0x411960)

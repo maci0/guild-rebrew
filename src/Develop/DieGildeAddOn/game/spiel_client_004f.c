@@ -10,7 +10,7 @@ extern float gv_GraveOwnerShare[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
-void* FindSlotEntryFiltered(void* a, void* b, int c, void* d, int e);
+void* gv_FindSlotEntryFiltered(void* a, void* b, int c, void* d, int e);
 int gv_IsGraveSlotFree(void*, int*);
 void gm_SubObjectNoKill(int, int, int);
 void gm_AddObjekt(int, int, int);
@@ -53,7 +53,7 @@ int gv_RentGravePlot(char* req)
 	if (*(int*) (req + 0xc) < 0 || *(int*) (req + 0xc) > 3) {
 		return -5;
 	}
-	slot = FindSlotEntryFiltered(entity2, entity1, 0, (void*) gv_IsGraveSlotFree, *(int*) (req + 0xc));
+	slot = gv_FindSlotEntryFiltered(entity2, entity1, 0, (void*) gv_IsGraveSlotFree, *(int*) (req + 0xc));
 	if (slot == 0) {
 		return -7;
 	}

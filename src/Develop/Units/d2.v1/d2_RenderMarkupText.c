@@ -11,24 +11,24 @@ extern int d2_SuppressTextOutput;
 #include "Develop/Units/d2.v1/d2_gui.h"
 
 int d2_FindResourceByName(const char* name);
-int d2_SetCurrentFont(int font);
-int d2_CalcTextWidth(const char* text, int font);
-void d2_MoveElement(short x, short y, int slot);
+int d2_SelectFont(int font);
+int d2_MeasureTextWidth(const char* text, int font);
+void d2_PositionControl(short x, short y, int slot);
 void d2_SetClipRect(int left, int top, int right, int bottom);
 void d2_EqualizeWindowButtonWidths(int a1);
 int d2_AddElementToWindow(short x, short y, int image, int window);
 void d2_SetControlText(int img, char* text);
 int d2_AddWindowTextButton(int x, int y, int image, int table, int win);
-int d2_DrawShapeFrame(int x, int y, int surf, void* bank, int index);
+int d2_DrawSpriteFromSet(int x, int y, int surf, void* bank, int index);
 int _isctype(int c, int type);
 
 /* These native entries have no active Gold source binding. */
 #define MARKUP_RESIZE ((void (*)(short, short, int)) d2_ResizeWindow)
 #define MARKUP_INPUT_ICON ((int (*)(int, int, int, int, int, int)) d2_AddWindowInputIcon)
 #define MARKUP_ITEMS ((D2_CONTROL_GOLD*) d2_Controls)
-#define MARKUP_MOVE d2_MoveElement
-#define MARKUP_FONT d2_SetCurrentFont
-#define MARKUP_MEASURE d2_CalcTextWidth
+#define MARKUP_MOVE d2_PositionControl
+#define MARKUP_FONT d2_SelectFont
+#define MARKUP_MEASURE d2_MeasureTextWidth
 #define MARKUP_BUTTON d2_AddWindowTextButton
 #define MARKUP_FIELD_TEXT d2_SetFieldEntryText
 #define MARKUP_APPEND(x, y, img, win) d2_AppendWindowText((x), (y), (char*) (img), (win))
@@ -40,7 +40,8 @@ int _isctype(int c, int type);
 #define MARKUP_ITEM_FIELD(id, gold, tl) (MARKUP_ITEMS[id].gold)
 #define MARKUP_COORD(p, gold, tl) (*(short*) ((p) + (gold)))
 #define MARKUP_RECORD_WIDTH *(short*)
-#define MARKUP_DECORATION(y, x, surface) d2_DrawShapeFrame((y), (x), (surface), d2_GetResourceData(*(int*) 0x5fe734), 5)
+#define MARKUP_DECORATION(y, x, surface)                                                                               \
+	d2_DrawSpriteFromSet((y), (x), (surface), d2_GetResourceData(*(int*) 0x5fe734), 5)
 #define MARKUP_X d2_SharedTempX
 #define MARKUP_Y d2_SharedTempY
 #define MARKUP_HEIGHT d2_FontHeight

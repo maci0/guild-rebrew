@@ -58,7 +58,7 @@ void d2_SetFormVisibility(int, int);
 int main_RunFrameLoop(void*, int);
 
 #ifdef REBREW_GOLD
-void d2_AssignElementFont(int id, int value);
+void d2_SetElementFont(int id, int value);
 int d2_AddWindowValueGauge(
 	int x,
 	int y,
@@ -69,7 +69,6 @@ int d2_AddWindowValueGauge(
 	int flags,
 	int windowId
 );
-#define d2_SetElementFont d2_AssignElementFont
 #else
 void d2_SetElementFont(int, int);
 void d2_DestroyForm(int);

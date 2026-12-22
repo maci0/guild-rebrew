@@ -19,7 +19,7 @@ int bio_rd_array_quick(void* f, int count, void** out)
 	if (n != count) {
 		vfs_fseek(stream, n * *(int*) &f, 1);
 		*out = 0;
-		ReportClientMessage("bio_rd_array_quick: Tried to load invalid array-sizes...");
+		ReportMessage("bio_rd_array_quick: Tried to load invalid array-sizes...");
 		return 0;
 	}
 	*out = m_alloc(*(int*) &f * count, "bio:bio_rd_array_quick");
@@ -44,7 +44,7 @@ int bio_rd_array_quick(void* f, int count, void** out)
 	if (n != count) {
 		vfs_fseek(f, n * size, 1);
 		*out = 0;
-		ReportClientMessage("bio_rd_array_quick: Tried to load invalid array-sizes...");
+		ReportMessage("bio_rd_array_quick: Tried to load invalid array-sizes...");
 		return 0;
 	}
 	*out = m_alloc(size * count, "bio:bio_rd_array_quick");

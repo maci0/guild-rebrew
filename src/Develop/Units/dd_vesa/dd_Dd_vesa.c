@@ -1055,7 +1055,7 @@ char dd_SelectDirectDrawDriver(int mode, int dialog_argument, HWND owner, int di
 		selected = dd_Drivers[0].guid;
 	}
 	if (DirectDrawCreate(selected, (IDirectDraw**) 0x631200, 0) != 0) {
-		ReportClientMessage("Unable to create DirectDraw-Object");
+		ReportMessage("Unable to create DirectDraw-Object");
 		return 0;
 	}
 	object = *(void**) 0x631200;

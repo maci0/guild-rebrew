@@ -16724,8 +16724,31 @@
   },
   {
     "va": 4940016,
-    "size": 432,
-    "name": "fcn.004b60f0"
+    "size": 19,
+    "name": "fcn.004b60f0",
+    "extent_history": [
+      {
+        "old_size": 432,
+        "new_size": 19,
+        "reason": "Native code ends before alignment padding; the preceding matched row has the same reviewed size",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T19:47:02.403874+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4940048,
+    "size": 394,
+    "name": "fcn.004b6110",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 394,
+        "reason": "Native code ends before alignment padding; the preceding matched row has the same reviewed size",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T19:47:02.403874+00:00"
+      }
+    ]
   },
   {
     "va": 4940448,
@@ -26996,7 +27019,7 @@
   },
   {
     "va": 5357024,
-    "size": 16,
+    "size": 5,
     "name": "ls_SaveAvatarStatesThunk",
     "extent_history": [
       {
@@ -27005,6 +27028,13 @@
         "reason": "Rizin full analysis finds a function entry on a code boundary inside this row; split the wrapped span into its owning routine and the hidden entries",
         "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
         "changed_at": "2026-10-23T18:41:27.300340+00:00"
+      },
+      {
+        "old_size": 16,
+        "new_size": 5,
+        "reason": "Native code ends before alignment padding; the preceding matched row has the same reviewed size",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T19:47:02.403874+00:00"
       }
     ]
   },
@@ -27600,8 +27630,31 @@
   },
   {
     "va": 5395584,
-    "size": 208,
-    "name": "fcn.00525480"
+    "size": 55,
+    "name": "fcn.00525480",
+    "extent_history": [
+      {
+        "old_size": 208,
+        "new_size": 55,
+        "reason": "Native code ends before alignment padding; the preceding matched row has the same reviewed size",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T19:47:02.403874+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5395648,
+    "size": 5,
+    "name": "fcn.005254c0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 5,
+        "reason": "Native code ends before alignment padding; the preceding matched row has the same reviewed size",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T19:47:02.403874+00:00"
+      }
+    ]
   },
   {
     "va": 5395792,
@@ -34800,8 +34853,31 @@
   },
   {
     "va": 5870368,
-    "size": 1136,
-    "name": "fcn.00599320"
+    "size": 124,
+    "name": "fcn.00599320",
+    "extent_history": [
+      {
+        "old_size": 1136,
+        "new_size": 124,
+        "reason": "Native code ends before alignment padding; the preceding matched row has the same reviewed size",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T19:47:02.403874+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5870496,
+    "size": 1007,
+    "name": "fcn.005993a0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 1007,
+        "reason": "Native code ends before alignment padding; the preceding matched row has the same reviewed size",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T19:47:02.403874+00:00"
+      }
+    ]
   },
   {
     "va": 5871504,
@@ -34950,7 +35026,7 @@
   },
   {
     "va": 5878448,
-    "size": 1232,
+    "size": 1224,
     "name": "d2_ShowLoanDialog",
     "extent_history": [
       {
@@ -34959,6 +35035,13 @@
         "reason": "Rizin full analysis finds a function entry on a code boundary inside this row; split the wrapped span into its owning routine and the hidden entries",
         "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
         "changed_at": "2026-10-23T18:41:27.371303+00:00"
+      },
+      {
+        "old_size": 1232,
+        "new_size": 1224,
+        "reason": "Native code ends before alignment padding; the preceding matched row has the same reviewed size",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T19:47:02.403874+00:00"
       }
     ]
   },
@@ -35433,8 +35516,31 @@
   },
   {
     "va": 5917824,
-    "size": 517,
-    "name": "fcn.005a4c80"
+    "size": 95,
+    "name": "fcn.005a4c80",
+    "extent_history": [
+      {
+        "old_size": 517,
+        "new_size": 95,
+        "reason": "Native code ends before alignment padding; the preceding matched row has the same reviewed size",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T19:47:02.403874+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5917920,
+    "size": 422,
+    "name": "fcn.005a4ce0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 422,
+        "reason": "Native code ends before alignment padding; the preceding matched row has the same reviewed size",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T19:47:02.403874+00:00"
+      }
+    ]
   },
   {
     "va": 5918352,
@@ -38415,6 +38521,20 @@
     "va": 6140512,
     "size": 2806,
     "name": "fcn.005db260"
+  },
+  {
+    "va": 6143328,
+    "size": 6,
+    "name": "fcn.005dbd60",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 6,
+        "reason": "Native code ends before alignment padding; the preceding matched row has the same reviewed size",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T19:47:02.403874+00:00"
+      }
+    ]
   },
   {
     "va": 6143344,

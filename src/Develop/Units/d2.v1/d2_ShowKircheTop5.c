@@ -35,7 +35,7 @@ int io_AppendText(char*, ...);
 void d2_BuildPersonStatusDesc(Item*);
 int d2_DrawPersonTile(int, int, int, Item*);
 void io_FormatTextBuffer(char*, int, ...);
-void d2_ShowTxtLeftAligned(char*, int, int, int, int);
+void d2_ShowWrappedText(char*, int, int, int, int);
 int main_RunFrameLoop(void*, int);
 void d3_EndCameraAndUiMode(void);
 void d2_DestroyForm(int);
@@ -96,9 +96,9 @@ void d2_ShowKircheTop5(void)
 				else {
 					strcpy(buf, g_143b3f4);
 				}
-				d2_ShowTxtLeftAligned(buf, left, i * 0x4c + 0x34, *(short*) (d2_CurrentWindow + 8) - left + 0x14, 0x53);
+				d2_ShowWrappedText(buf, left, i * 0x4c + 0x34, *(short*) (d2_CurrentWindow + 8) - left + 0x14, 0x53);
 				io_FormatTextBuffer(buf, 0x196e, b[i]);
-				d2_ShowTxtLeftAligned(buf, left, i * 0x4c + 0x4d, *(short*) (d2_CurrentWindow + 8) - left + 0x14, 0x53);
+				d2_ShowWrappedText(buf, left, i * 0x4c + 0x4d, *(short*) (d2_CurrentWindow + 8) - left + 0x14, 0x53);
 			}
 			dirty = 0;
 		}

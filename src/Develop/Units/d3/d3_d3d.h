@@ -16,7 +16,7 @@ void d3d_SetViewportProjection(float width, float height, float x, float y, floa
 /* Attested name; accessed buffer view, complete allocation/owner unresolved. */
 /* ADDRESS: GOLD 0x00fe7a20 */
 extern char d3d_PrecacheBuffer[];
-void d3d_PrecacheTexture(void* t);
+void d3_PrecacheTexture(void* t);
 #endif
 
 #endif

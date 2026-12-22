@@ -22,7 +22,7 @@ typedef struct Slot {
 extern char* d2_Controls;
 #endif
 
-int d2_CalcTextWidth(const char* text, int font);
+int d2_MeasureTextWidth(const char* text, int font);
 int d2_MeasureTextWidth(const char* text, int font);
 
 #if defined(REBREW_GOLD)
@@ -48,7 +48,7 @@ void d2_SetEditControlText(int slot, char* text)
 		s->u.edit.len = n;
 		memmove(s->buf + n, s->buf, strlen(*(char**) (par + 0x2c)) - (s->buf - *(char**) (par + 0x2c)) + 1);
 		memcpy(s->buf, text, n);
-		s->w = d2_CalcTextWidth(text, s->font);
+		s->w = d2_MeasureTextWidth(text, s->font);
 		strcpy(s->u.edit.copy, text);
 	}
 }

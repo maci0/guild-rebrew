@@ -2099,7 +2099,6 @@ double g_dbl_6653e8 = 0;
 unsigned char g_entity_base[1] = {0};
 int g_entity_id_field = 0;
 unsigned char* g_entity_ptr = 0;
-unsigned int g_entity_records[768] = {0};
 unsigned int g_entity_slot_table[1] = {0};
 char* g_entity_type_table = 0;
 char* g_f31140 = 0;
@@ -2324,7 +2323,6 @@ int gm_TownWeatherChance = 0;
 int gm_TradeRouteInitGateFlag = 0;
 int gm_TurnTickCounter = 0;
 const char gm_ValidDiceStages[1] = {0};
-char gm_WeaponSpecs[1] = {0};
 int gm_WeatherState = 0;
 int gm_WeatherWave = 0;
 unsigned char gm_WirtshausGuestScratch[1] = {0};
@@ -3214,11 +3212,11 @@ char str_comment_end[1] = {0};
 char str_contact_ABBAUEN[1] = {0};
 char str_contact_ABLASS[1] = {0};
 char str_contact_ANSCHWAERZEN[1] = {0};
-char str_contact_AUSBRECHEN[1] = {0};
+int str_contact_AUSBRECHEN = 0;
 char str_contact_BEICHTE[1] = {0};
 char str_contact_BEWEISE_FAELSCHEN[1] = {0};
 char str_contact_DROHBRIEF[1] = {0};
-char str_contact_ENTFUEHREN[1] = {0};
+int str_contact_ENTFUEHREN = 0;
 char str_contact_FESTGEBEN[1] = {0};
 char str_contact_FLUCH_WIRKEN[1] = {0};
 char str_contact_GEHILFEN_VERBESSERN[1] = {0};
@@ -3226,7 +3224,7 @@ char str_contact_INFORMATION[1] = {0};
 char str_contact_KAMPF[1] = {0};
 char str_contact_KARTENSPIEL[1] = {0};
 char str_contact_LAGER[1] = {0};
-char str_contact_LOESEGELD[1] = {0};
+int str_contact_LOESEGELD = 0;
 char str_contact_NACHT[1] = {0};
 char str_contact_NEBEL_DES_GRAUENS[1] = {0};
 char str_contact_PAMPHLET[1] = {0};
@@ -3254,7 +3252,6 @@ char str_cutscenes_kampf_Kampf_outro_flug_esc[1] = {0};
 char str_cutscenes_sitzungen[1] = {0};
 char str_d2_ShowTxt[1] = {0};
 char str_d2_Show_Memory_could_not_be_allocated_for_objectID_i_s[1] = {0};
-char str_d2_SubRefcount_invalid_refcount[1] = {0};
 char str_d2_d2_LoadObj[1] = {0};
 char str_d2_fadeinfo[1] = {0};
 char str_d3_AddObjectDrawData[21] = {0};
@@ -4140,7 +4137,7 @@ void* __cdecl d3_GetSceneState(void)
 	return (void*) 0;
 }
 
-int __cdecl d3_ObjectNoopStub(int a)
+int __cdecl d3_InflateObjectTree(int a)
 {
 	return 0;
 }
@@ -4191,11 +4188,6 @@ int __cdecl evt_PrintStub(void)
 
 void __cdecl gm_ClearMissionJobs(void)
 {
-}
-
-int __cdecl gm_GetGameSpeedSetting(void)
-{
-	return 0;
 }
 
 int __cdecl gm_PickRandomHeadPortrait(void)
@@ -4315,11 +4307,6 @@ void __cdecl he_RunGebaeudeBauen(char* a)
 {
 }
 
-int __cdecl he_ShutdownCoreActionHandlers(void)
-{
-	return 0;
-}
-
 void __cdecl he_StartBuildingExpansion(char* e)
 {
 }
@@ -4376,11 +4363,6 @@ void __cdecl main_FrameLoopNoop(void)
 {
 }
 
-int __cdecl main_GetLanguage(void)
-{
-	return 0;
-}
-
 void __cdecl main_NoopCrashCallback(void)
 {
 }
@@ -4396,10 +4378,6 @@ int __cdecl shp_CreateSpriteFromSurface(
 )
 {
 	return 0;
-}
-
-void __cdecl vfs_ResourceShutdownNoop(void)
-{
 }
 
 /* Comparison scaffold only. Placeholder storage and functions so one

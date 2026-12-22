@@ -57,6 +57,8 @@ __declspec(dllimport) int __stdcall closesocket(unsigned int s);
  * half-second select rounds; returns the socket or -1. */
 /* ADDRESS: GOLDTL 0x00420db0 */
 /* ADDRESS: GOLDDETL 0x0041dc80 */
+/* ADDRESS: GOLD 0x00424990 */
+/* ADDRESS: GOLDDE 0x00424990 */
 int nt_ConnectTcp(char* host, int port)
 {
 	char startup_data[0x190];

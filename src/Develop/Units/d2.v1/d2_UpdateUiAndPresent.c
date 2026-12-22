@@ -12,7 +12,7 @@ void d2_RenderAndPresentFrame(void)
 	d2_FlushDirtyRects();
 	if (d2_LockSurface(d2_ScreenSurface) != 0) {
 		d2_RenderAllElements();
-		d3_UnlockSurfaceHandle(*(void**) &d2_ScreenSurface);
+		d2_UnlockSurface(*(void**) &d2_ScreenSurface);
 		dd_PresentDrawingBuffer();
 	}
 }

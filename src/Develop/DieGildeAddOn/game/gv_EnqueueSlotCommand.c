@@ -4,6 +4,7 @@
 
 void cm_EnqueueClientPacket(void*);
 
+/* ADDRESS: GOLD 0x004c60b0 */
 /* ADDRESS: GOLDDETL 0x004b4430 */
 /* ADDRESS: GOLDDE 0x004c60b0 */
 void gv_EnqueueSlotCommand(char* data)

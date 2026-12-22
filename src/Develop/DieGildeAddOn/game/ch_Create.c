@@ -26,7 +26,7 @@ void* ch_Create(void)
 		return p;
 	}
 	m_FreeTracked(p);
-	ReportClientMessage(str_ch_Create_Too_many_characters);
+	ReportMessage(str_ch_Create_Too_many_characters);
 	return 0;
 }
 #else
@@ -49,7 +49,7 @@ void* ch_Create(void)
 		return p;
 	}
 	m_FreeTracked(p);
-	ReportClientMessage(str_ch_Create_Too_many_characters);
+	ReportMessage(str_ch_Create_Too_many_characters);
 	return 0;
 }
 #endif

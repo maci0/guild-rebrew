@@ -48,6 +48,8 @@ char d3_GridPointToWorld(int map, int x, int y, float* out);
 int d3_CreateObjectAnimation(char* obj, Flags4cf450 fl, int n, Ent4cf450* ents);
 
 #pragma optimize("y", off)
+/* ADDRESS: GOLD 0x004ce5d0 */
+/* ADDRESS: GOLDDE 0x004ce5d0 */
 /* ADDRESS: GOLDDETL 0x004bc930 */
 Slot4cf450* cut_SpawnBombThrow(float* pos, int x, int y)
 {

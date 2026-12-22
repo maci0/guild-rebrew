@@ -77,7 +77,7 @@ void d3_LoadTextureFromFile(
 		read = vfs_ReadData(buf, size, 1, f);
 		if (read >= size) {
 			sprintf(msg, "Memory size estimate for \"%s\" is too small!", name);
-			ReportClientMessage(msg);
+			ReportMessage(msg);
 		}
 		CloseVfsStream(f);
 	}

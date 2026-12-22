@@ -4,7 +4,7 @@ extern HE_ACTION* he_HandlungSearchCursor;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char str_he_fn_Handlung_invalid_Handlungen_LAST[42];
 
-void ReportClientMessage(const char* msg);
+void ReportMessage(const char* msg);
 
 /* ADDRESS: GOLDTL 0x005462a0 */
 /* ADDRESS: GOLDDETL 0x0052c920 */
@@ -29,7 +29,7 @@ HE_ACTION* he_fn_Handlung(void)
 		base = (HE_ACTION*) ((char*) he_ActionSlots + (he_LastEventSlot) * sizeof(HE_ACTION));
 	}
 	else {
-		ReportClientMessage((const char*) str_he_fn_Handlung_invalid_Handlungen_LAST);
+		ReportMessage((const char*) str_he_fn_Handlung_invalid_Handlungen_LAST);
 	}
 	if ((!e || e == base) || ((unsigned int) e > base)) {
 		return 0;

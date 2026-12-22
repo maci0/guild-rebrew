@@ -8,7 +8,7 @@ extern GOLD_GUI_WINDOW d2_Windows[];
 
 /* ADDRESS: GOLD 0x0046cd90 */
 /* ADDRESS: GOLDDE 0x0046cda0 */
-void d2_MoveElement(short x, short y, int id)
+void d2_PositionControl(short x, short y, int id)
 {
 	int kind;
 	GuiEnt* rec;
@@ -67,7 +67,7 @@ void d2_MoveElement(short x, short y, int id)
 		}
 		for (i = 0; i < win->count; i++) {
 			child = win->list[i];
-			d2_MoveElement((d2_Controls[child].x - old_x + win->x), (d2_Controls[child].y - old_y + win->y), child);
+			d2_PositionControl((d2_Controls[child].x - old_x + win->x), (d2_Controls[child].y - old_y + win->y), child);
 		}
 		return;
 	case 0x41:

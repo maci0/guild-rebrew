@@ -6,7 +6,7 @@
 double eval_ObjektPreis2Credits(uint, int);
 int gm_EntityAccumulate(void*);
 
-OBJECT_INSTANCE* gm_ff_Objekt(int, int, int, ...);
+OBJECT_INSTANCE* gm_QueryEntities(int, int, int, ...);
 int gm_eval_SlotVoll(char*, int, int);
 
 /* ADDRESS: GOLD 0x004c78c0 */
@@ -34,7 +34,7 @@ int cm_ExProdObjekt(int msg, char* result)
 	if (nt_ClientSocket != -1) {
 		gm_NextEntityId = packet->next_entity_id;
 	}
-	quantity = gm_GetFieldByType((char*) msg, packet->building_id);
+	quantity = cm_ResolveSpecialEntityId((char*) msg, packet->building_id);
 	packet->building_id = quantity;
 	quantity = gm_ResolveEntityById((void**) 0, (void**) &lager, (void**) 0, quantity);
 	if (quantity == 0) {
@@ -54,7 +54,7 @@ int cm_ExProdObjekt(int msg, char* result)
 	material_iter = (ushort*) (recipe_def + 0x26);
 	for (loop_count = 0; loop_count < 4; loop_count++) {
 		if (material_iter[4] != 0) {
-			obj_entry = (ushort*) gm_ff_Objekt(lager->children, 1, 0, (uint) material_iter[4]);
+			obj_entry = (ushort*) gm_QueryEntities(lager->children, 1, 0, (uint) material_iter[4]);
 			if (obj_entry != (ushort*) 0) {
 				recipe = (char*) gm_GetMsgField((int) lager, (int) obj_entry);
 				if (quantity >= (int) recipe / (int) (uint) *material_iter) {
@@ -85,7 +85,7 @@ int cm_ExProdObjekt(int msg, char* result)
 	material_iter = (ushort*) (recipe_def + 0x2e);
 	for (; production_cap < 4; production_cap++, material_iter++) {
 		if (*material_iter != 0) {
-			obj_entry = (ushort*) gm_ff_Objekt(lager->children, 1, 0, (uint) *material_iter);
+			obj_entry = (ushort*) gm_QueryEntities(lager->children, 1, 0, (uint) *material_iter);
 			if (obj_entry == (ushort*) 0) {
 				if (result != (char*) 0) {
 					result[1] = '\b';
@@ -102,7 +102,7 @@ int cm_ExProdObjekt(int msg, char* result)
 			}
 		}
 	}
-	material_iter = (ushort*) gm_ff_Objekt(lager->children, 1, 0, (uint) packet->item_id);
+	material_iter = (ushort*) gm_QueryEntities(lager->children, 1, 0, (uint) packet->item_id);
 	recipe = recipe_def;
 	if (material_iter != (ushort*) 0) {
 		*(uint*) (material_iter + 7) = *(int*) (material_iter + 7) + (uint) * (ushort*) (recipe_def + 0x36) * quantity;

@@ -3,7 +3,6 @@
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/d8_vesa/d3d_device_view.h"
 void d3_FreeMeshObject(void*);
-int d3_FindTextureVariant(int, char);
 void d3_ComposeObserverMatrix(char*, char*, int, float*);
 
 #if defined(REBREW_GOLD)
@@ -51,7 +50,7 @@ void d3_UpdateAndRenderEffect(void* arg)
 		for (; n < *(int*) (obj + 0xd8); n++, p += 0x54) {
 			if ((*(unsigned char*) (p + 0x51) & 1) != 0 && *(unsigned char*) (p + 0x4f) > 0) {
 				if (*(unsigned char*) (p + 0x50) > 0) {
-					v = d3_FindTextureVariant(*(int*) (obj + 0xe0), *(char*) (p + 0x50));
+					v = (int) d3_FindTextureVariant(*(int*) (obj + 0xe0), *(char*) (p + 0x50));
 				}
 				else {
 					v = *(int*) (obj + 0xdc);

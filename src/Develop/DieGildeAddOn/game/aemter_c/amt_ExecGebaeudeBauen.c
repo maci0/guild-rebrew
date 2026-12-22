@@ -20,7 +20,7 @@ extern char str_sgebaeude_s_ogr[19];
 extern char str_amt_ExecGebaeudeBauen_Keine_Group_fuer_s_gefunde[53];
 extern char str_sgebaeude_s_ogr[];
 
-void ReportClientMessage(const char*);
+void ReportMessage(const char*);
 int gm_RandomMod(int);
 int d3_SelectSceneContext(int, int);
 int d3_TransformPoint(char*, char*, int*);
