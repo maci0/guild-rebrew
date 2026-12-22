@@ -1,3 +1,4 @@
+extern int d2_CompletedTutorialFlags[5];
 extern char str_dollar_C[];
 extern int* d2_TutorialState;
 void d2_SetForm(int, int);
@@ -62,7 +63,7 @@ int d2_StartTutorialWithPages(int count, int flags)
 	if (count != 5) {
 		return -2;
 	}
-	*(int*) 0x6a81dc = *(int*) flags;
-	*(char*) 0x6a81e0 = *(char*) (flags + 4);
+	*(int*) d2_CompletedTutorialFlags = *(int*) flags;
+	*(char*) ((char*) d2_CompletedTutorialFlags + 0x4) = *(char*) (flags + 4);
 	return d2_StartTutorial();
 }

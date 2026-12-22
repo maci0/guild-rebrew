@@ -95,8 +95,15 @@ void d2_InitPlayerBar(unsigned char*, int);
 int sv_ClearObjectSelection(void);
 void d2_DrawPanelFrame(int, int, int);
 
+#if defined(REBREW_GOLD)
+#define WINDOW_FADE_OFFSET 0x394
+#else
+#define WINDOW_FADE_OFFSET 0x3a4
+#endif
+
 /* ADDRESS: GOLDTL 0x005c79a0 */
 /* ADDRESS: GOLDDETL 0x005a9840 */
+/* ADDRESS: GOLD 0x005bbb50 */
 /* ADDRESS: GOLDDE 0x005bba00 */
 void d2_RunWorkerTrainingDialog(unsigned char* obj)
 {
@@ -147,7 +154,7 @@ void d2_RunWorkerTrainingDialog(unsigned char* obj)
 	else {
 		d2_SetBackgroundTexture(s_6ac7ec, *(int*) d2_CurrentWindow);
 	}
-	*(int*) (d2_CurrentWindow + 0x3a4) = 0;
+	*(int*) (d2_CurrentWindow + WINDOW_FADE_OFFSET) = 0;
 	start = gm_GameTicks;
 	if (gm_QueryEntities(*(int*) (obj + 0x5d), 2, 6, 0, 0x35) != 0) {
 		btnA = 1;
@@ -193,7 +200,7 @@ void d2_RunWorkerTrainingDialog(unsigned char* obj)
 		if (!(alpha < 0.4)) {
 			alpha = 0.4;
 		}
-		*(float*) (d2_CurrentWindow + 0x3a4) = alpha;
+		*(float*) (d2_CurrentWindow + WINDOW_FADE_OFFSET) = alpha;
 
 		if (io_RightButtonReleased != 0) {
 			if (CountDisplayCounters() == 0) {

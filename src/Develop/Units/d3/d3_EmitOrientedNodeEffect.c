@@ -4,6 +4,7 @@ extern const float d3_UnitAxisVectors[3];
 extern void d3_TransformPoint(char*, char*, float*);
 #include <math.h>
 #include <stdlib.h>
+extern float flt_1_0;
 extern int d3_CameraAnimDuration;
 extern void d3_AnimateObjectTransform(int, float*, float*, int, int);
 extern float flt_0_0;
@@ -38,7 +39,7 @@ void d3_EmitOrientedNodeEffect(char* effectNode)
 		   ((D3_OBJECT_VIEW_TL*) effectNode)->transformZY * *(float*) 0x6628a0;
 	dir[1] = 0.0f;
 	s[2] = (((D3_OBJECT_VIEW_TL*) effectNode)->transformYZ + ((D3_OBJECT_VIEW_TL*) effectNode)->transformXZ) * flt_0_0 -
-		   ((D3_OBJECT_VIEW_TL*) effectNode)->transformZZ * *(float*) 0x6628a0;
+		   ((D3_OBJECT_VIEW_TL*) effectNode)->transformZZ * *(float*) &flt_1_0;
 	pos[0] = s[0] * *(float*) 0x665e1c;
 	pos[1] = s[1] * *(float*) 0x665e1c;
 	pos[2] = s[2] * *(float*) 0x665e1c;
@@ -49,7 +50,9 @@ void d3_EmitOrientedNodeEffect(char* effectNode)
 	dir[0] = base[0] - pos[0];
 	dir[2] = base[2] - pos[2];
 	d3_NormalizeVector(dir);
-	dot = (*((float*) 0x662d48) * dir[2] + *((float*) 0x662d44) * dir[1]) + d3_UnitAxisVectors[0] * dir[0];
+	dot = (*((float*) ((char*) d3_UnitAxisVectors + 0x8)) * dir[2] +
+		   *((float*) ((char*) d3_UnitAxisVectors + 0x4)) * dir[1]) +
+		  d3_UnitAxisVectors[0] * dir[0];
 	angles[1] = acos(__min(dot < -1.0 ? -1.0 : dot, 1.0));
 	if (dir[0] > 0.0) {
 		angles[1] = -angles[1];

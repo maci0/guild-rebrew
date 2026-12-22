@@ -43,6 +43,8 @@ void io_FormatTextBuffer(char* buf, int id, ...);
 
 /* ADDRESS: GOLDTL 0x00553cd0 */
 /* ADDRESS: GOLDDETL 0x0053a080 */
+/* ADDRESS: GOLDDE 0x0054ba20 */
+/* ADDRESS: GOLD 0x0054bc70 */
 void he_RunBetriebsPruefung(char* event)
 {
 	char buf[1024];

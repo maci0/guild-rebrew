@@ -9,7 +9,7 @@ extern int AttachAnimLooped(char** character, char** animation, int* kind);
 #ifdef REBREW_GOLD
 #define VA_40EFF0 ((int) AttachAnimLooped)
 #else
-#define VA_40EFF0 0x40eff0
+#define VA_40EFF0 ((int) AttachAnimLooped)
 #endif
 
 void evt_LogScriptError(char* script, unsigned int position, const char* message);

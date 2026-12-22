@@ -11,6 +11,7 @@ void he_PostEntityMessage(int, int, char*, int, int, int);
 /* ADDRESS: GOLD 0x004bb4f0 */
 /* ADDRESS: GOLDTL 0x004bb8e0 */
 /* ADDRESS: GOLDDETL 0x004a9950 */
+/* ADDRESS: GOLDDE 0x004bb4f0 */
 int gm_HandleMsg40ConsumeSlotBit(int* request)
 {
 	char buf[0x400];

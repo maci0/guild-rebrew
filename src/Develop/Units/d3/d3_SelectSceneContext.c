@@ -1,6 +1,7 @@
 /* clang-format off */
 #include <string.h>
 #include "Develop/Units/d3/d3_d3d.h"
+extern char d3_SceneRenderListTailSentinel[];
 /* clang-format on */
 extern char d3_Universes[];
 extern int d3_CurrentContextIndex;
@@ -67,8 +68,8 @@ char d3_SelectSceneContext(int index, char force)
 		}
 		I32(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0xa4) = (int) d3_SceneRenderListHead;
 		I32(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0xa8) = g_fb9598;
-		if (I32(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0xa4) == 0xfb9280 &&
-			I32(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0xa8) == 0xfb9280) {
+		if (I32(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0xa4) == ((int) d3_SceneRenderListTailSentinel) &&
+			I32(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0xa8) == ((int) d3_SceneRenderListTailSentinel)) {
 			I32(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0xa8) = 0;
 			I32(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0xa4) = 0;
 		}

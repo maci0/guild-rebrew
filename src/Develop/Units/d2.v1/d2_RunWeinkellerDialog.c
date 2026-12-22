@@ -27,7 +27,15 @@ void cm_RequestMoveCredits(int, int, char, int);
 int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 
+#if defined(REBREW_GOLD)
+#define DIALOG_BUTTON_OK 0
+#else
+#define DIALOG_BUTTON_OK 2
+#endif
+
+/* ADDRESS: GOLDTL 0x005a3e10 */
 /* ADDRESS: GOLDDETL 0x00588b20 */
+/* ADDRESS: GOLD 0x0059ac30 */
 /* ADDRESS: GOLDDE 0x0059aae0 */
 void d2_RunWeinkellerDialog(void)
 {
@@ -59,7 +67,7 @@ void d2_RunWeinkellerDialog(void)
 			if (io_RightButtonReleased != 0 || d2_DialogButtonAction == 1) {
 				d2_DialogCloseRequested = 1;
 			}
-			if (d2_DialogButtonAction == 2) {
+			if (d2_DialogButtonAction == DIALOG_BUTTON_OK) {
 				v = gm_ConvertUnitsToAmount(d2_GetControlValue(sl), gm_ActiveTownIndex);
 				if (stock < v) {
 					cm_RequestMoveCredits(

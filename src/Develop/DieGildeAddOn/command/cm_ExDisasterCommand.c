@@ -13,6 +13,7 @@ typedef struct {
 /* ADDRESS: GOLD 0x004cc8e0 */
 /* ADDRESS: GOLDTL 0x004cd460 */
 /* ADDRESS: GOLDDETL 0x004bac40 */
+/* ADDRESS: GOLDDE 0x004cc8e0 */
 int cm_ExDisasterCommand(void* command, char* result)
 {
 	if (result != 0) {

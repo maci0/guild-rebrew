@@ -8,6 +8,8 @@ int gm_AllocClientSpieler(int, int, int, unsigned short, int, int, int, int);
 
 /* ADDRESS: GOLDTL 0x004c7790 */
 /* ADDRESS: GOLDDETL 0x004b4f70 */
+/* ADDRESS: GOLDDE 0x004c6bf0 */
+/* ADDRESS: GOLD 0x004c6bf0 */
 int cm_ExAllocSpieler(CM_ALLOC_SPIELER_CMD* packet, char* reply)
 {
 	int v;

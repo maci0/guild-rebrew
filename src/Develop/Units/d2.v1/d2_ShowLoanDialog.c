@@ -8,6 +8,8 @@ extern char* d2_CurrentWindow;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/client_types.h"
+extern Win_1015f40 d2_Windows[0x60];
 /* clang-format on */
 extern int g_14ab658;
 extern int g_14ab65c;
@@ -36,19 +38,19 @@ int main_RunFrameLoop(void*, int);
 
 /* Inferred name and source home; the native registry selects this callback. */
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x5891a0: addresses read from its body */
-#define ADDR_10162E8 0xfbb748
-#define ADDR_10162EC 0xfbb74c
-#define ADDR_10162F0 0xfbb750
-#define ADDR_10162F4 0xfbb754
-#define ADDR_10161CC 0xfbb62c
-#define ADDR_1015F58 0xfbb3b8
+#define ADDR_10162E8 ((int) d2_Windows + 0x3a8)
+#define ADDR_10162EC ((int) d2_Windows + 0x3ac)
+#define ADDR_10162F0 ((int) d2_Windows + 0x3b0)
+#define ADDR_10162F4 ((int) d2_Windows + 0x3b4)
+#define ADDR_10161CC ((int) d2_Windows + 0x28c)
+#define ADDR_1015F58 ((int) d2_Windows + 0x18)
 #else
-#define ADDR_10162E8 0x10162e8
-#define ADDR_10162EC 0x10162ec
-#define ADDR_10162F0 0x10162f0
-#define ADDR_10162F4 0x10162f4
-#define ADDR_10161CC 0x10161cc
-#define ADDR_1015F58 0x1015f58
+#define ADDR_10162E8 ((int) d2_Windows + 0x3a8)
+#define ADDR_10162EC ((int) d2_Windows + 0x3ac)
+#define ADDR_10162F0 ((int) d2_Windows + 0x3b0)
+#define ADDR_10162F4 ((int) d2_Windows + 0x3b4)
+#define ADDR_10161CC ((int) d2_Windows + 0x28c)
+#define ADDR_1015F58 ((int) d2_Windows + 0x18)
 #endif
 /* ADDRESS: GOLDTL 0x005a4490 */
 /* ADDRESS: GOLDDETL 0x005891a0 */

@@ -7,6 +7,7 @@
 void m_ShutdownAllocator(void);
 
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
+extern void d2_RunIntroCutsceneGate(void);
 
 /* ADDRESS: GOLDDETL 0x0051ff90 */
 /* ADDRESS: GOLD 0x00531c80 */
@@ -231,10 +232,10 @@ int main_InitGraphicsAndUi(int mode)
 		height = *(int*) 0x624a08;
 		*(int*) 0x75dca0 = dx;
 		selected = *"ures/";
-		*(int*) 0x5f8330 = width;
-		*(int*) 0x5f8334 = height;
-		*(char*) 0x5f8338 = selected;
-		((void (*)(void)) 0x5d5d90)();
+		*(int*) evt_ScriptPath = width;
+		*(int*) ((char*) evt_ScriptPath + 0x4) = height;
+		*(char*) ((char*) evt_ScriptPath + 0x8) = selected;
+		((void (*)(void)) d2_RunIntroCutsceneGate)();
 		sprintf(d2_FormsPath, "forms\\");
 		sprintf(text, "gilde_add_on_%s.gfx", main_IniLanguage);
 		if (!d2_Open((int) main_GameWindow, main_ScreenWidth, main_ScreenHeight, str_project_game, text)) {

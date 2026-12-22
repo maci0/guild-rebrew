@@ -18,6 +18,8 @@ void cm_SendCopyEntityData(void*);
 
 /* ADDRESS: GOLDTL 0x004b1a90 */
 /* ADDRESS: GOLDDETL 0x0049fdb0 */
+/* ADDRESS: GOLDDE 0x004b1950 */
+/* ADDRESS: GOLD 0x004b1950 */
 int gm_SendPlayerMorningEvents(void)
 {
 	char msg[0xf8];

@@ -29,6 +29,7 @@ void d2_SetOverlayAnimation(int, int);
 int io_AppendText(char*, ...);
 #include "Develop/Units/d2.v1/d2_form_window.h"
 #include "Develop/Units/d2.v1/d2_window_scrollbar.h"
+extern char* txt_TextEntries[];
 void d2_PopulateSaveSlotList(int, int, void*, void*, char*, int);
 int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
@@ -37,7 +38,7 @@ void d2_DestroyForm(int);
 #if defined(REBREW_GOLD)
 #define NETWORK_MENU_HOVER_PARENT ((char*) d2_Controls[((GuiWin*) d2_Windows)[d2_HoveredWindow].id].parent)
 #define NETWORK_MENU_WINDOW(slot) ((char*) &((GuiWin*) d2_Windows)[slot])
-#define g_14ac644 (*(int*) 0x14414e4)
+#define g_14ac644 (*(int*) ((char*) txt_TextEntries + 0x7324))
 #else
 #define NETWORK_MENU_HOVER_PARENT                                                                                      \
 	(*(char**) (&((D2_CONTROL_TL*) d2_Controls)[((D2_WIN*) d2_Windows)[d2_HoveredWindow].slot].parent))

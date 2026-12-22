@@ -265,10 +265,7 @@ int* d3_LoadFloorPatch(D3_FLOOR_SPEC* floorSpec)
 			}
 		}
 		*(unsigned char*) (raw + 0x8035) = floorSpec->water_record_count.u8;
-		dst = m_alloc(
-			(unsigned int) *(unsigned char*) (raw + 0x8035) * 0x158,
-			(char*) FLOOR_PATCH_VALUE(0x67a88c, 0x62546c)
-		);
+		dst = m_alloc((unsigned int) *(unsigned char*) (raw + 0x8035) * 0x158, (char*) "d3_fl:Water(regions)");
 		floor_patch[0x1f68] = (int) dst;
 		copy_43fa10(dst, floorSpec->water_records, (unsigned int) *(unsigned char*) (raw + 0x8035) * 0x158);
 	}

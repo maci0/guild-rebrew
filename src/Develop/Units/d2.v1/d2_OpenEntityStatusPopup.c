@@ -1,19 +1,21 @@
 #if defined(REBREW_GOLD)
-#define D2_POPUP_WINDOW_VALUE_ADDRESS 0x00f8f39c
+#define D2_POPUP_WINDOW_VALUE_ADDRESS ((int) d2_Windows + 0x27c)
 #define D2_POPUP_WINDOW_STRIDE 0x3c4
 #define D2_POPUP_WINDOW_VALUE_TYPE short
 #elif defined(REBREW_GOLDDETL)
-#define D2_POPUP_WINDOW_VALUE_ADDRESS 0x00fbb62c
+#define D2_POPUP_WINDOW_VALUE_ADDRESS ((int) d2_Windows + 0x28c)
 #define D2_POPUP_WINDOW_STRIDE 0x3cc
 #define D2_POPUP_WINDOW_VALUE_TYPE int
 #else
-#define D2_POPUP_WINDOW_VALUE_ADDRESS 0x010161cc
+#define D2_POPUP_WINDOW_VALUE_ADDRESS ((int) d2_Windows + 0x28c)
 #define D2_POPUP_WINDOW_STRIDE 0x3cc
 #define D2_POPUP_WINDOW_VALUE_TYPE int
 #endif
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/client_types.h"
+extern Win_1015f40 d2_Windows[0x60];
 extern int d2_EntityStatusPopupWinIds[0x20];
 
 char d3_GetObjectScreenRect(int, int*);

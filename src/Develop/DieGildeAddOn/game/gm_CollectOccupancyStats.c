@@ -11,17 +11,19 @@ typedef struct StatsProto {
 	char tail[4];
 } StatsProto;
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/client_types.h"
+extern CRIME_GRID_CELL gm_CrimeGrid[9][8];
 extern double dbl_0_3;
 extern double dbl_1_0_alt;
 extern float flt_0_7;
 extern unsigned char* g_entity_ptr;
 extern unsigned short gm_BuildingSlotLimits[];
 #if defined(REBREW_GOLD)
-#define g_7f4e0c ((int*) 0x770cec)
+#define g_7f4e0c ((int*) ((char*) gm_EntitySlotTable + 0x16c))
 #define lpGebaeudeINST (*(char**) &g_entity_ptr)
-#define g_696180 (*(unsigned short*) 0x617450)
-#define g_99ef90 ((float*) 0x91ae70)
-#define g_99ef94 ((float*) 0x91ae74)
+#define g_696180 (*(unsigned short*) ((char*) gm_BuildingSlotLimits + 0x8))
+#define g_99ef90 ((float*) ((char*) gm_CrimeGrid + 0x10))
+#define g_99ef94 ((float*) ((char*) gm_CrimeGrid + 0x14))
 #define flt_1_0 1.0f
 #else
 extern int g_7f4e0c[];                         /* record array base + 0x16c, stride 0x21c */
@@ -100,9 +102,9 @@ void gm_CollectOccupancyStats(float* out)
 					if ((proto->category < 0x0b || proto->category > 0x0d) && proto->category != 0x10) {
 						if (gm_PosToStatsGrid(pos + 0x4c, &x, &y) != 0) {
 							idx = y + x * 8;
-							lit = ((float*) 0x99ef94)[idx * 6];
+							lit = ((float*) ((char*) gm_CrimeGrid + 0x14))[idx * 6];
 							lit += flt_1_0;
-							((float*) 0x99ef94)[idx * 6] = lit;
+							((float*) ((char*) gm_CrimeGrid + 0x14))[idx * 6] = lit;
 						}
 					}
 				}
@@ -120,9 +122,9 @@ void gm_CollectOccupancyStats(float* out)
 					if ((proto->category < 0x0b || proto->category > 0x0d) && proto->category != 0x10) {
 						if (gm_PosToStatsGrid(pos + 0x4c, &x2, &y2) != 0) {
 							idx = y2 + x2 * 8;
-							lit = ((float*) 0x99ef94)[idx * 6];
+							lit = ((float*) ((char*) gm_CrimeGrid + 0x14))[idx * 6];
 							lit += flt_1_0;
-							((float*) 0x99ef94)[idx * 6] = lit;
+							((float*) ((char*) gm_CrimeGrid + 0x14))[idx * 6] = lit;
 						}
 					}
 				}
@@ -139,20 +141,21 @@ void gm_CollectOccupancyStats(float* out)
 		if (*(unsigned char*) rec != 0 && *(unsigned char*) rec < 0x44 && *(unsigned short*) (rec + 0x27) != 0xffff) {
 			proto = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) rec];
 			weight_a = weight_a + gm_BuildingSlotLimits[*(unsigned char*) rec * 4];
-			weight_b = weight_b + *((unsigned short*) 0x69617c + *(unsigned char*) rec * 4);
-			sum_c = sum_c + *((unsigned short*) 0x69617a + *(unsigned char*) rec * 4);
-			if (*((unsigned short*) 0x69617a + *(unsigned char*) rec * 4) > 0) {
+			weight_b =
+				weight_b + *((unsigned short*) ((char*) gm_BuildingSlotLimits + 0x4) + *(unsigned char*) rec * 4);
+			sum_c = sum_c + *((unsigned short*) ((char*) gm_BuildingSlotLimits + 0x2) + *(unsigned char*) rec * 4);
+			if (*((unsigned short*) ((char*) gm_BuildingSlotLimits + 0x2) + *(unsigned char*) rec * 4) > 0) {
 				sum_a = sum_a + proto->level;
 				sum_b = sum_b + proto->level_limit;
 			}
-			if (*((unsigned short*) 0x69617e + *(unsigned char*) rec * 4) != 0) {
+			if (*((unsigned short*) ((char*) gm_BuildingSlotLimits + 0x6) + *(unsigned char*) rec * 4) != 0) {
 				sum_d = sum_d + proto->level;
 				slot0_e = slot0_e + proto->level_limit;
 			}
 		}
 		rec += 0xa9;
 	}
-	limit = (*(int*) 0x696180 & 0xffff) * 2;
+	limit = (*(int*) ((char*) gm_BuildingSlotLimits + 0x8) & 0xffff) * 2;
 	if (weight_a <= limit) {
 		weight_a = limit;
 	}
@@ -167,7 +170,7 @@ void gm_CollectOccupancyStats(float* out)
 	out[3] = flt_1_0 - (float) slot1_count / f;
 	out[1] = flt_1_0 - (float) slot0_count / f;
 	scale = flt_1_0 / (f + f);
-	rec = (char*) 0x99ef90;
+	rec = (char*) ((char*) gm_CrimeGrid + 0x10);
 	do {
 		for (n = 8; n != 0; n--) {
 			if (!(cell >= *(float*) (rec - 4))) {

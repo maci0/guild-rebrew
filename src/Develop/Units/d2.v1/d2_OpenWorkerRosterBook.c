@@ -7,6 +7,7 @@
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/Units/d2.v1/d2_book_record.h"
+extern char* txt_TextEntries[];
 /* clang-format on */
 extern char str_Buch[5];
 
@@ -156,7 +157,7 @@ int d2_OpenWorkerRosterBook(unsigned char* buildingRec, int modelId, int a3)
 	gm_FormatEntityName(ext2, 1, 2, f.txt760);
 	r = (char*) gm_FindBuildingOwner(brec);
 	if (r == 0) {
-		src = *(char**) 0x1440ac8;
+		src = *(char**) ((char*) txt_TextEntries + 0x6908);
 		dst = f.txt204;
 		t = (int) dst - (int) src;
 		do {
@@ -180,11 +181,11 @@ int d2_OpenWorkerRosterBook(unsigned char* buildingRec, int modelId, int a3)
 		d2_SetElementPipeStrings(
 			f.v44,
 			5,
-			*(int*) 0x1440a78,
-			*(int*) 0x1440a7c,
-			*(int*) 0x1440a80,
-			*(int*) 0x1440a84,
-			*(int*) 0x1440a88
+			*(int*) ((char*) txt_TextEntries + 0x68b8),
+			*(int*) ((char*) txt_TextEntries + 0x68bc),
+			*(int*) ((char*) txt_TextEntries + 0x68c0),
+			*(int*) ((char*) txt_TextEntries + 0x68c4),
+			*(int*) ((char*) txt_TextEntries + 0x68c8)
 		);
 	}
 	d2_SetForm(book->f_228, 3);

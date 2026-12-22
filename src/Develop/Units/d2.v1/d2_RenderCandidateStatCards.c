@@ -27,16 +27,18 @@ void d2_SetElementFont(int element, int value);
 int io_AppendText(char*, ...);
 void io_FormatTextBuffer(char* buf, char* fmt, ...);
 #include "Develop/Units/d2.v1/d2_window_scrollbar.h"
+#include "Develop/client_types.h"
+extern Win_1015f40 d2_Windows[0x60];
 
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x571c90: addresses read from its body (D18) */
-#define CARD_SCROLL_POSITION_BASE 0xfbb5f8
-#define CARD_WINDOW_HEIGHT_BASE 0xfbb3b0
+#define CARD_SCROLL_POSITION_BASE ((int) d2_Windows + 0x258)
+#define CARD_WINDOW_HEIGHT_BASE ((int) d2_Windows + 0x10)
 #elif defined(REBREW_GOLD)
-#define CARD_SCROLL_POSITION_BASE 0xf8f368
-#define CARD_WINDOW_HEIGHT_BASE 0xf8f12a
+#define CARD_SCROLL_POSITION_BASE ((int) d2_Windows + 0x248)
+#define CARD_WINDOW_HEIGHT_BASE ((int) d2_Windows + 0xa)
 #else
-#define CARD_SCROLL_POSITION_BASE 0x1016198
-#define CARD_WINDOW_HEIGHT_BASE 0x1015f50
+#define CARD_SCROLL_POSITION_BASE ((int) d2_Windows + 0x258)
+#define CARD_WINDOW_HEIGHT_BASE ((int) d2_Windows + 0x10)
 #endif
 #if defined(REBREW_GOLD)
 #define CARD_WINDOW_STRIDE 0x3c4

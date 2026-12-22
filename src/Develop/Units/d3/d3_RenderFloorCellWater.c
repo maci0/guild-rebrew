@@ -4,6 +4,10 @@
 #include "Develop/client_types.h"
 
 #include <math.h>
+extern float d3_FloorCellAxisZ[3];
+extern int d3_FrameFaceCount;
+extern int d3_FrameVertexCount;
+extern int d3_RenderedVertexCount;
 typedef struct IDev IDev;
 /* SIZE 0x158 */
 typedef struct IDevVtbl {
@@ -39,46 +43,46 @@ extern void* d3_Direct3DDevice8;
 void d3_SetRenderMaterialState(int, int, int, int, int);
 
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x439230: addresses read from its body (D18) */
-#define FLOOR_CELL_AXIS_Z_X_VA 0xfe7470
+#define FLOOR_CELL_AXIS_Z_X_VA ((int) d3_FloorCellAxisZ)
 #define SCENE_LIGHTING_Y_VA 0x6619e8
 #define SCENE_AMBIENT_BLUE_VA 0x62649c
 #else
-#define FLOOR_CELL_AXIS_Z_X_VA 0x1042160
+#define FLOOR_CELL_AXIS_Z_X_VA ((int) d3_FloorCellAxisZ)
 #define SCENE_LIGHTING_Y_VA 0x6b86c8
 #define SCENE_AMBIENT_BLUE_VA 0x67bbe4
 #endif
 #if defined(REBREW_GOLDDETL) /* German twins GOLDDETL 0x439230: paired native operands (D18) */
-#define WATER_COLOR_CHANNEL_MAX_VA 0x6157c4
-#define UNIT_AXIS_X_VA 0x615c40
+#define WATER_COLOR_CHANNEL_MAX_VA ((int) &flt_255_0)
+#define UNIT_AXIS_X_VA ((int) d3_UnitAxisVectors)
 #define UNIT_AXIS_Y_VA 0x615c44
 #define UNIT_AXIS_Z_VA 0x615c48
-#define SCENE_AMBIENT_RED_VA 0x626494
+#define SCENE_AMBIENT_RED_VA ((int) &d3_SceneAmbientColor)
 #define SCENE_AMBIENT_GREEN_VA 0x626498
-#define DIRECT3D_DEVICE_VA 0x65f100
-#define SCENE_LIGHTING_X_VA 0x6619e4
+#define DIRECT3D_DEVICE_VA ((int) &d3_Direct3DDevice8)
+#define SCENE_LIGHTING_X_VA ((int) &d3_SceneLightingVec)
 #define SCENE_LIGHTING_Z_VA 0x6619ec
-#define FLOOR_CELL_AXIS_Z_Y_VA 0xfe7474
+#define FLOOR_CELL_AXIS_Z_Y_VA ((int) d3_FloorCellAxisZ + 0x4)
 #define FLOOR_CELL_AXIS_Z_Z_VA 0xfe7478
-#define FRAME_VERTEX_COUNT_VA 0xfe7904
+#define FRAME_VERTEX_COUNT_VA ((int) &d3_FrameVertexCount)
 #define RENDERED_FACE_COUNT_VA 0xfe7908
-#define FRAME_FACE_COUNT_VA 0xfe81a8
-#define RENDERED_VERTEX_COUNT_VA 0xff7aac
+#define FRAME_FACE_COUNT_VA ((int) &d3_FrameFaceCount)
+#define RENDERED_VERTEX_COUNT_VA ((int) &d3_RenderedVertexCount)
 #else
-#define WATER_COLOR_CHANNEL_MAX_VA 0x6628a4
-#define UNIT_AXIS_X_VA 0x662d40
+#define WATER_COLOR_CHANNEL_MAX_VA ((int) &flt_255_0)
+#define UNIT_AXIS_X_VA ((int) d3_UnitAxisVectors)
 #define UNIT_AXIS_Y_VA 0x662d44
 #define UNIT_AXIS_Z_VA 0x662d48
-#define SCENE_AMBIENT_RED_VA 0x67bbdc
+#define SCENE_AMBIENT_RED_VA ((int) &d3_SceneAmbientColor)
 #define SCENE_AMBIENT_GREEN_VA 0x67bbe0
-#define DIRECT3D_DEVICE_VA 0x6b5de0
-#define SCENE_LIGHTING_X_VA 0x6b86c4
+#define DIRECT3D_DEVICE_VA ((int) &d3_Direct3DDevice8)
+#define SCENE_LIGHTING_X_VA ((int) &d3_SceneLightingVec)
 #define SCENE_LIGHTING_Z_VA 0x6b86cc
-#define FLOOR_CELL_AXIS_Z_Y_VA 0x1042164
+#define FLOOR_CELL_AXIS_Z_Y_VA ((int) d3_FloorCellAxisZ + 0x4)
 #define FLOOR_CELL_AXIS_Z_Z_VA 0x1042168
-#define FRAME_VERTEX_COUNT_VA 0x1042a04
+#define FRAME_VERTEX_COUNT_VA ((int) &d3_FrameVertexCount)
 #define RENDERED_FACE_COUNT_VA 0x1042a08
-#define FRAME_FACE_COUNT_VA 0x10432a8
-#define RENDERED_VERTEX_COUNT_VA 0x1052bac
+#define FRAME_FACE_COUNT_VA ((int) &d3_FrameFaceCount)
+#define RENDERED_VERTEX_COUNT_VA ((int) &d3_RenderedVertexCount)
 #endif
 /* ADDRESS: GOLDTL 0x00440870 */
 /* ADDRESS: GOLDDETL 0x00439230 */

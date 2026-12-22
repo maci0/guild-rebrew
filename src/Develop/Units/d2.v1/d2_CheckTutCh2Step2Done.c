@@ -8,6 +8,8 @@ extern int* d2_TutorialState;
 
 /* ADDRESS: GOLDTL 0x0057f090 */
 /* ADDRESS: GOLDDETL 0x00564e60 */
+/* ADDRESS: GOLDDE 0x00576830 */
+/* ADDRESS: GOLD 0x00576af0 */
 int d2_CheckTutCh2Step2Done(register int* p)
 {
 	if (*p == 0x17) {

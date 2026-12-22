@@ -1,6 +1,7 @@
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
+extern signed char gm_SelectedMissionIndex;
 typedef struct {
 	int f0;
 	int f4;
@@ -17,6 +18,8 @@ unsigned int vfs_fwrite(void* buf, int size, int count, char* stream);
 
 /* ADDRESS: GOLDTL 0x004b64b0 */
 /* ADDRESS: GOLDDETL 0x004a4740 */
+/* ADDRESS: GOLDDE 0x004b62e0 */
+/* ADDRESS: GOLD 0x004b62e0 */
 int ls_SaveMissionJobs(char* file)
 {
 	int i;

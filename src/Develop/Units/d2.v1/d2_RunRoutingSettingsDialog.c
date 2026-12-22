@@ -36,7 +36,7 @@ extern void d2_RunRoutingSettingsDialog(char* p, int arg);
 #ifdef REBREW_GOLD
 #define VA_4BF8E0 ((int) d2_RunRoutingSettingsDialog)
 #else
-#define VA_4BF8E0 0x4bf8e0
+#define VA_4BF8E0 ((int) d2_RunRoutingSettingsDialog)
 #endif
 
 void d2_AddRoutePointMarker(int, char*, ROUTING_NODE*, ROUTING_NODE*);

@@ -19,16 +19,16 @@ void d3_CaptureSceneLightingPreset(unsigned presetIndex, int visitFilter, char s
 	base = presetIndex * 96;
 	t1 = *(int*) &d3_SceneAmbientColor.x;
 	t2 = *(int*) &d3_SceneAmbientColorG;
-	*(int*) (base + 0x1041d80) = t1;
+	*(int*) (base + ((int) d3_CurrentLightingPreset)) = t1;
 	t1 = *(int*) &d3_SceneAmbientColorB;
-	*(int*) (base + 0x1041d84) = t2;
+	*(int*) (base + ((int) d3_CurrentLightingPreset + 0x4)) = t2;
 	t2 = *(int*) &d3_SceneLightingVec.x;
-	*(int*) (base + 0x1041d88) = t1;
-	t1 = *(int*) 0x6b86c8;
-	*(int*) (base + 0x1041d8c) = t2;
-	t2 = *(int*) 0x6b86cc;
-	*(int*) (base + 0x1041d90) = t1;
-	*(int*) (base + 0x1041d94) = t2;
+	*(int*) (base + ((int) d3_CurrentLightingPreset + 0x8)) = t1;
+	t1 = *(int*) ((char*) &d3_SceneLightingVec + 0x4);
+	*(int*) (base + ((int) d3_CurrentLightingPreset + 0xc)) = t2;
+	t2 = *(int*) ((char*) &d3_SceneLightingVec + 0x8);
+	*(int*) (base + ((int) d3_CurrentLightingPreset + 0x10)) = t1;
+	*(int*) (base + ((int) d3_CurrentLightingPreset + 0x14)) = t2;
 	if (savePreset) {
 		d3_SaveSceneLightingPreset(presetIndex);
 	}

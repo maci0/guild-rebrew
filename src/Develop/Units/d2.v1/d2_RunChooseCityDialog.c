@@ -1,3 +1,7 @@
+extern char* d3_SpawnCityMarkerObject(char* name);
+extern char* d3_SpawnModelObject(char*, float*, float*, char*);
+extern int d3_BlendLightSet(void);
+extern int ls_LoadSavegameHeader(void*, char*);
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/d2_gui.h"
 
@@ -77,10 +81,10 @@ extern char str_NET[5];
 #define ADDR_6A41B0 ((int) str_NET)
 #endif
 #if defined(REBREW_GOLD)
-#define d3_BlendSceneLightingPreset ((void (*)(int, int, float, int)) 0x449de0)
+#define d3_BlendSceneLightingPreset ((void (*)(int, int, float, int)) d3_BlendLightSet)
 #define ls_LoadSavegameHeader ((int (*)(void*, char*)) 0x51cf10)
-#define d3_SpawnCityMapMarker ((char* (*)(char*) ) 0x59a3a0)
-#define d3_CreateSceneModelObject ((char* (*)(int, void*, void*, char*) ) 0x446e10)
+#define d3_SpawnCityMapMarker ((char* (*)(char*) ) d3_SpawnCityMarkerObject)
+#define d3_CreateSceneModelObject ((char* (*)(int, void*, void*, char*) ) d3_SpawnModelObject)
 #define d3_ApplyObjectAnimation ((void (*)(char*, char*, int)) 0x411960)
 #define cut_PlayEventScript ((int (*)(char*)) 0x4e2bf0)
 #define d2_CenterForm ((void (*)(int, int)) 0x475840)
@@ -777,7 +781,7 @@ typedef struct {
 int vfs_ListFilesByExtension(char*, char*, CITY_MAP_FILE_SLOT*);
 int vfs_Tfopen(char*, char*, int);
 int d2_InitScreenControls(int, char*);
-int ls_LoadSavegameHeader(int, char*);
+int ls_LoadSavegameHeader(void*, char*);
 void CloseVfsStream(int);
 char* d3_SpawnCityMapMarker(char*);
 int txt_FindEntryIndex(char*);
@@ -807,11 +811,11 @@ void d3_AnimateObjectTransform(char*, float*, float*, int, int);
 #define ADDR_6A41B0 0x625264
 #else
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDE 0x525880: addresses read from its body (D18) */
-#define ADDR_6A41B8 0x64e50c
-#define ADDR_6A41B0 0x64e504
+#define ADDR_6A41B8 ((int) ".CTY")
+#define ADDR_6A41B0 ((int) ".NET")
 #else
-#define ADDR_6A41B8 0x6a41b8
-#define ADDR_6A41B0 0x6a41b0
+#define ADDR_6A41B8 ((int) ".CTY")
+#define ADDR_6A41B0 ((int) ".NET")
 #endif
 #endif
 #if defined(REBREW_GOLD)
@@ -862,15 +866,15 @@ void d2_FreeWindowSlot(int);
 #define CITY_ANIMATION_SLOT 0x625210
 #else
 #define CITY_ACCEPT_ACTION 2
-#define CITY_HIGHLIGHT_MODEL 0x6a40a0
-#define CITY_HIGHLIGHT_ANIMATION 0x6a4080
-#define CITY_LEAVE_SCRIPT 0x6a4024
-#define CITY_MAIN_FORM 0x6a3dd4
-#define CITY_INFO_FORM 0x6a4194
-#define CITY_OBJECT_PREFIX 0x6a418c
-#define CITY_CLEAR_TEXT 0x6811b0
-#define CITY_INFO_KEY_FORMAT 0x6a4170
-#define CITY_ANIMATION_SLOT 0x6a415c
+#define CITY_HIGHLIGHT_MODEL ((int) "sp_STADTTURM")
+#define CITY_HIGHLIGHT_ANIMATION ((int) "sonstiges\\wimpel_STADTTURM.baf")
+#define CITY_LEAVE_SCRIPT ((int) "Startmenu/A_Stadtwahl.esc")
+#define CITY_MAIN_FORM ((int) "Menu\\CHOOSECITY_HEADER")
+#define CITY_INFO_FORM ((int) "Menu\\CHOOSECITY")
+#define CITY_OBJECT_PREFIX ((int) "stadt_")
+#define CITY_CLEAR_TEXT ((int) "$C")
+#define CITY_INFO_KEY_FORMAT ((int) "_STADTAUSWAHL_%s_BESCHR+0")
+#define CITY_ANIMATION_SLOT ((int) "wimpel_STADTTURM")
 #endif
 /* ADDRESS: GOLDTL 0x0053ed60 */
 /* ADDRESS: GOLDDETL 0x00525880 */
@@ -921,7 +925,7 @@ int d2_RunChooseCityDialog(int unused, int network)
 		if (h == 0) {
 			return 0;
 		}
-		if (ls_LoadSavegameHeader(h, hdr) == 0) {
+		if (ls_LoadSavegameHeader((void*) h, hdr) == 0) {
 			CloseVfsStream(h);
 			return 0;
 		}

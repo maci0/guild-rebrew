@@ -1,3 +1,14 @@
+#include "Develop/DieGildeAddOn/game/event_deal.h"
+extern char* d2_InteriorBuilding;
+extern char* d2_VisitedBuilding;
+extern float flt_100_0;
+extern float flt_10_0;
+extern float flt_15_0_alt;
+extern int d3snd_CartSampleBank;
+extern int* d3_RainEffect;
+extern int* d3_SnowEffect;
+extern unsigned char gm_ActiveTownIndex;
+extern unsigned short* gm_CityEntity;
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00556850 */
 /* ADDRESS: GOLDDE 0x00556600 */
@@ -58,7 +69,7 @@ int he_RunTransport(void)
 			return eax;
 		}
 		edi = (int) (esi + 0x52);
-		eax = (*(F2*) 0x5a79c0)(edi, *(int*) 0x756210);
+		eax = (*(F2*) 0x5a79c0)(edi, *(int*) ((char*) he_EventDeals + 0x8030));
 		if (eax >= 0) {
 			return eax;
 		}
@@ -89,18 +100,18 @@ int he_RunTransport(void)
 				(*(F1*) 0x47639c)(0x62739c);
 			}
 			edx = *(int*) (esi + 0xd4) + 1;
-			eax = *(int*) 0x756210;
+			eax = *(int*) ((char*) he_EventDeals + 0x8030);
 			ebx = 5;
 			*(int*) (esi + 0xd4) = edx;
 			edx = (int) (esi + 0x60);
 			*(int*) (edx) = eax;
 			*(int*) (edx + 4) = *(int*) 0x756268;
-			*(int*) (edx + 8) = *(int*) 0x75626c;
+			*(int*) (edx + 8) = *(int*) ((char*) he_EventDeals + 0x808c);
 			*(short*) (edx + 12) = *(short*) 0x756270;
 			eax = *(int*) 0x756210;
-			*(int*) (esi + 0x56) = *(int*) 0x756268;
+			*(int*) (esi + 0x56) = *(int*) ((char*) he_EventDeals + 0x8088);
 			*(int*) (edi) = eax;
-			*(int*) (esi + 0x5a) = *(int*) 0x75626c;
+			*(int*) (esi + 0x5a) = *(int*) ((char*) he_EventDeals + 0x808c);
 			*(short*) (esi + 0x5e) = *(short*) 0x756270;
 			(*(int(__cdecl**)(void*, int, int, int)) 0x5a78f0)(esi + 0x60, 0, 5, 0);
 			if (*(unsigned char*) (esi + 0xf1) == 0 && *(int*) (esi + 0xd4) >= 5) {
@@ -129,7 +140,7 @@ int he_RunTransport(void)
 		*(int*) (buf + 0x1c) = *(int*) 0x756268;
 		*(short*) (buf + 0x24) = *(short*) 0x756270;
 		*(int*) (buf + 0x20) = *(int*) 0x75626c;
-		*(int*) (buf + 0x18) = *(int*) 0x756210;
+		*(int*) (buf + 0x18) = *(int*) ((char*) he_EventDeals + 0x8030);
 		(*(int(__cdecl**)(void*, int, int, int)) 0x5a78f0)(buf + 0x18, 0, 0, 1);
 		eax = (*(F3*) 0x5aa940)(1, 1, *(int*) (esi + 0xb4));
 		edi = eax;
@@ -187,13 +198,13 @@ int he_RunTransport(void)
 		eax = (*(int(__cdecl**)(int, int, int)) 0x47a70)(edi, 0, 0);
 		if (eax == 0) {
 			*(int*) (esi + 0x52) = *(int*) 0x756210;
-			*(int*) (esi + 0x56) = *(int*) 0x756268;
-			*(int*) (esi + 0x5a) = *(int*) 0x75626c;
-			*(short*) (esi + 0x5e) = *(short*) 0x756270;
+			*(int*) (esi + 0x56) = *(int*) ((char*) he_EventDeals + 0x8088);
+			*(int*) (esi + 0x5a) = *(int*) ((char*) he_EventDeals + 0x808c);
+			*(short*) (esi + 0x5e) = *(short*) ((char*) he_EventDeals + 0x8090);
 			(*(int(__cdecl**)(void*, int, int, int)) 0x5a78f0)(esi + 0x52, 0, 0xf, 0);
 			return eax;
 		}
-		*(unsigned char*) (buf + 8) = *(unsigned char*) 0x756210;
+		*(unsigned char*) (buf + 8) = *(unsigned char*) ((char*) he_EventDeals + 0x8030);
 		if (*(unsigned char*) edi == 0x47) {
 			*(unsigned char*) (buf + 8) = *(unsigned char*) (edi + 0x65);
 		}
@@ -230,16 +241,16 @@ L786:
 #define TRANSPORT_GAME_TIME (gm_GameTime)
 #if defined(REBREW_GOLDDETL)
 #define TRANSPORT_ENTITY_SLOTS (((Slot21c*) 0x79cd40))
-#define TRANSPORT_VOICE_HANDLE ((*(int*) 0x71d8ec))
-#define TRANSPORT_VISITED_BUILDING ((*(char**) 0x71d7e0))
-#define TRANSPORT_INTERIOR_BUILDING ((*(char**) 0x71d7e4))
-#define TRANSPORT_ACTIVE_TOWN ((*(unsigned char*) 0x71d095))
-#define TRANSPORT_CITY_ENTITY ((*(unsigned short**) 0x71d0c8))
-#define TRANSPORT_SNOW_EFFECT ((*(int**) 0x78c7dc))
-#define TRANSPORT_RAIN_EFFECT ((*(int**) 0x78c7d8))
-#define TRANSPORT_BASE_CHANCE ((*(float*) 0x615bf8))
-#define TRANSPORT_SNOW_PENALTY ((*(float*) 0x615858))
-#define TRANSPORT_RAIN_PENALTY ((*(float*) 0x616fbc))
+#define TRANSPORT_VOICE_HANDLE ((d3snd_CartSampleBank))
+#define TRANSPORT_VISITED_BUILDING ((d2_VisitedBuilding))
+#define TRANSPORT_INTERIOR_BUILDING ((d2_InteriorBuilding))
+#define TRANSPORT_ACTIVE_TOWN ((gm_ActiveTownIndex))
+#define TRANSPORT_CITY_ENTITY ((gm_CityEntity))
+#define TRANSPORT_SNOW_EFFECT ((d3_SnowEffect))
+#define TRANSPORT_RAIN_EFFECT ((d3_RainEffect))
+#define TRANSPORT_BASE_CHANCE ((flt_100_0))
+#define TRANSPORT_SNOW_PENALTY ((flt_15_0_alt))
+#define TRANSPORT_RAIN_PENALTY ((flt_10_0))
 #define TRANSPORT_ERROR_TEXT "he_RunTransport: invalid type!"
 #define TRANSPORT_VOICE_TAG "Karrenrumpeln_r"
 #else

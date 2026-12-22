@@ -39,6 +39,8 @@ void d2_RefreshWorkshopInventoryGrids(int, int, int, char*);
 void d2_DestroyForm(int);
 char* itoa(int, char*, int);
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+#include "Develop/client_types.h"
+extern Win_1015f40 d2_Windows[0x60];
 typedef struct {
 	int kind;
 	char flag4;
@@ -64,16 +66,16 @@ typedef struct {
 
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x580ce0: addresses read from its body (D18) */
 #define PROD_ENTITY_BASE ((int) gm_EntitySlotTable)
-#define ADDR_10162E8 0xfbb748
-#define ADDR_10162EC 0xfbb74c
-#define ADDR_10162F0 0xfbb750
-#define ADDR_10162F4 0xfbb754
+#define ADDR_10162E8 ((int) d2_Windows + 0x3a8)
+#define ADDR_10162EC ((int) d2_Windows + 0x3ac)
+#define ADDR_10162F0 ((int) d2_Windows + 0x3b0)
+#define ADDR_10162F4 ((int) d2_Windows + 0x3b4)
 #else
 #define PROD_ENTITY_BASE ((int) gm_EntitySlotTable)
-#define ADDR_10162E8 0x10162e8
-#define ADDR_10162EC 0x10162ec
-#define ADDR_10162F0 0x10162f0
-#define ADDR_10162F4 0x10162f4
+#define ADDR_10162E8 ((int) d2_Windows + 0x3a8)
+#define ADDR_10162EC ((int) d2_Windows + 0x3ac)
+#define ADDR_10162F0 ((int) d2_Windows + 0x3b0)
+#define ADDR_10162F4 ((int) d2_Windows + 0x3b4)
 #endif
 /* ADDRESS: GOLDTL 0x0059ba40 */
 /* ADDRESS: GOLDDETL 0x00580ce0 */

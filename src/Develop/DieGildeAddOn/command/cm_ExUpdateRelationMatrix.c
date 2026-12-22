@@ -26,6 +26,7 @@ typedef struct {
 /* ADDRESS: GOLD 0x004c8240 */
 /* ADDRESS: GOLDTL 0x004c8de0 */
 /* ADDRESS: GOLDDETL 0x004b65c0 */
+/* ADDRESS: GOLDDE 0x004c8240 */
 int cm_ExUpdateRelationMatrix(int* packet_words, unsigned char* changed)
 {
 	CM_RELATION_MATRIX_CMD* cmd;

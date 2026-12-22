@@ -7,16 +7,18 @@ BUILDING_RECORD* gm_StartFilteredEntitySearch(int arg_count, int filter_kind, in
 int gm_PosToStatsGrid(char* a1, int* a2, int* a3);
 int gm_GetLawEntry(int idx, void* dst);
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+#include "Develop/client_types.h"
+extern CRIME_GRID_CELL gm_CrimeGrid[9][8];
 extern int d2_ActiveCannonUiState[8];
 extern char cm_CrimeRecords[];
 #if defined(REBREW_GOLD)
-#define CRIME_GRID_START 0x91ae6c
+#define CRIME_GRID_START ((int) gm_CrimeGrid + 0xc)
 #define CRIME_REC_END ((int) d2_ActiveCannonUiState)
 #elif defined(REBREW_GOLDDETL)
-#define CRIME_GRID_START 0x94702c
+#define CRIME_GRID_START ((int) gm_CrimeGrid + 0xc)
 #define CRIME_REC_END ((int) d2_ActiveCannonUiState)
 #else
-#define CRIME_GRID_START 0x99ef8c
+#define CRIME_GRID_START ((int) gm_CrimeGrid + 0xc)
 #define CRIME_REC_END ((int) d2_ActiveCannonUiState)
 #endif
 typedef struct {

@@ -12,6 +12,8 @@ void he_PostEntityMessage(int, int, char*, int, int, int);
 
 /* ADDRESS: GOLDTL 0x004b6af0 */
 /* ADDRESS: GOLDDETL 0x004a4d80 */
+/* ADDRESS: GOLDDE 0x004b6920 */
+/* ADDRESS: GOLD 0x004b6920 */
 int gm_HandleMsg04DebitWealth(int* request)
 {
 	double d;

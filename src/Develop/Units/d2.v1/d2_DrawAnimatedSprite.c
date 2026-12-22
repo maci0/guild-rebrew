@@ -26,13 +26,13 @@ int d2_DrawAnimatedSprite(void)
 	int frame;
 	int ticks;
 
-	ticks = *(volatile int*) 0x6333d8;
+	ticks = *(volatile int*) &tb_TimerTicks;
 	sprite = (int*) tb_TimerTicks;
 	anim = sprite;
 	has_frame = 0;
 	tmp = (unsigned int) (ticks - *(int*) ((char*) sprite + 0x58));
 	ftmp = (float) tmp;
-	if ((unsigned int) (*(volatile int*) 0x6333d8 - *(int*) ((char*) sprite + 0x5c)) > 3) {
+	if ((unsigned int) (*(volatile int*) &tb_TimerTicks - *(int*) ((char*) sprite + 0x5c)) > 3) {
 		frame = *(int*) ((char*) sprite + 0x5c) - *(int*) ((char*) sprite + 0x58) + 3;
 		ftmp = (float) frame;
 	}
@@ -116,6 +116,6 @@ int d2_DrawAnimatedSprite(void)
 				*(int*) ((char*) sprite + 0x48) + *(int*) ((char*) sprite + 0x50) - *(int*) 0xfb906c
 			);
 		}
-		*(int*) ((char*) sprite + 0x5c) = *(int*) 0x6333d8;
+		*(int*) ((char*) sprite + 0x5c) = tb_TimerTicks;
 	};
 }

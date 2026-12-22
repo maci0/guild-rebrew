@@ -12,6 +12,12 @@
 
 #include <stdio.h>
 #include <string.h>
+extern char ai_ProductionGoodsPlans[];
+extern char ai_ResourceRequests[];
+extern char gm_EntitySlotTable[];
+extern char* ai_CurrentMeisterBuilding;
+extern int ai_MeisterTradeAbortFlag;
+extern int ai_ProductionGoodsCount;
 extern char str_Verkauf_wegen_guter_Gewinnspanne_von_li_Einheite[54];
 extern char str_Notverkauf_von_li_Einheiten_s[32];
 extern char str_Notverkauf_von_li_Einheiten_s_wegen_ueberfuellte[56];
@@ -142,18 +148,18 @@ char* he_StartHandlungSearch(int, int, int, int, int);
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x47a0f0: addresses read from its body (D18) */
 #define ADDR_100B0FC 0xfb2c3c
 #define PRODUCTION_GOODS_COUNT_ADDR 0xfb2bec
-#define ADDR_100B0C0 0xfb2c00
-#define ADDR_67E358 0x6289a8
+#define ADDR_100B0C0 ((int) ai_ResourceRequests)
+#define ADDR_67E358 ((int) "cm_RequestSellObjekt(%i, %i, %i, %i, %i, %i)")
 #elif defined(REBREW_GOLD)
 #define ADDR_100B0FC 0xf86a7c
 #define PRODUCTION_GOODS_COUNT_ADDR 0xf86a2c
 #define ADDR_100B0C0 0xf86a40
-#define ADDR_67E358 0x5ff6f0
+#define ADDR_67E358 ((int) "cm_RequestSellObjekt(%i, %i, %i, %i, %i, %i)")
 #else
 #define ADDR_100B0FC 0x100b0fc
-#define PRODUCTION_GOODS_COUNT_ADDR 0x100b0ac
-#define ADDR_100B0C0 0x100b0c0
-#define ADDR_67E358 0x67e358
+#define PRODUCTION_GOODS_COUNT_ADDR ((int) &ai_ProductionGoodsCount)
+#define ADDR_100B0C0 ((int) ai_ResourceRequests)
+#define ADDR_67E358 ((int) "cm_RequestSellObjekt(%i, %i, %i, %i, %i, %i)")
 #endif
 #if defined(REBREW_GOLD)
 #define TOWN_STOCK_TABLE_BASE 0xf88a40
@@ -163,23 +169,23 @@ char* he_StartHandlungSearch(int, int, int, int, int);
 #define TOWN_STOCK_TABLE_BASE 0x100d0c0
 #endif
 #if defined(REBREW_GOLDDETL)
-#define TRADE_MARKET 0xfb6288
-#define TRADE_ENTITIES 0x79cd40
-#define TRADE_PRODUCER_END 0xfb4c3c
+#define TRADE_MARKET ((int) &ai_CurrentMeisterBuilding)
+#define TRADE_ENTITIES ((int) gm_EntitySlotTable)
+#define TRADE_PRODUCER_END ((int) ai_ProductionGoodsPlans + 0x3c)
 #define TRADE_QUANTITY 0xfb2c14
-#define TRADE_COUNT 0xfb2be4
+#define TRADE_COUNT ((int) &ai_MeisterTradeAbortFlag)
 #elif defined(REBREW_GOLD)
-#define TRADE_MARKET 0xf8a0c8
-#define TRADE_ENTITIES 0x770b80
+#define TRADE_MARKET ((int) &ai_CurrentMeisterBuilding)
+#define TRADE_ENTITIES ((int) gm_EntitySlotTable)
 #define TRADE_PRODUCER_END 0xf88a7c
 #define TRADE_QUANTITY 0xf86a54
 #define TRADE_COUNT 0xf86a24
 #else
-#define TRADE_MARKET 0x100e748
-#define TRADE_ENTITIES 0x7f4ca0
-#define TRADE_PRODUCER_END 0x100d0fc
+#define TRADE_MARKET ((int) &ai_CurrentMeisterBuilding)
+#define TRADE_ENTITIES ((int) gm_EntitySlotTable)
+#define TRADE_PRODUCER_END ((int) ai_ProductionGoodsPlans + 0x3c)
 #define TRADE_QUANTITY 0x100b0d4
-#define TRADE_COUNT 0x100b0a4
+#define TRADE_COUNT ((int) &ai_MeisterTradeAbortFlag)
 #endif
 /* ADDRESS: GOLDTL 0x0048b220 */
 /* ADDRESS: GOLDDETL 0x0047a0f0 */

@@ -3,6 +3,8 @@
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/d8_vesa/d3d_device_view.h"
 #pragma optimize("y", off)
+#include "Develop/Units/d3/display_adapter_info.h"
+
 #include <stdlib.h>
 #include <string.h>
 typedef int (*INDEXFN)(int count, int ptr);
@@ -20,7 +22,7 @@ extern char d3_ShowDisplaySetupDialog(int a, int b);
 #define DEVICE_TYPE_VA 0x147362c
 #define PRESENT_WINDOW_HANDLE_VA 0x1473630
 #define SELECTED_DEVICE_CAPS_VA 0x1473640
-#define CAPS_MAX_ACTIVE_LIGHTS_VA 0x14736e0
+#define CAPS_MAX_ACTIVE_LIGHTS_VA ((int) &d3d_CapsMaxActiveLights)
 #define PRESENT_BACK_BUFFER_HEIGHT_VA 0x1473724
 #define PRESENT_BACK_BUFFER_FORMAT_VA 0x1473728
 #define PRESENT_BACK_BUFFER_COUNT_VA 0x147372c
@@ -39,7 +41,7 @@ extern char d3_ShowDisplaySetupDialog(int a, int b);
 #define DEVICE_TYPE_VA 0x14ce72c
 #define PRESENT_WINDOW_HANDLE_VA 0x14ce730
 #define SELECTED_DEVICE_CAPS_VA 0x14ce740
-#define CAPS_MAX_ACTIVE_LIGHTS_VA 0x14ce7e0
+#define CAPS_MAX_ACTIVE_LIGHTS_VA ((int) &d3d_CapsMaxActiveLights)
 #define PRESENT_BACK_BUFFER_HEIGHT_VA 0x14ce824
 #define PRESENT_BACK_BUFFER_FORMAT_VA 0x14ce828
 #define PRESENT_BACK_BUFFER_COUNT_VA 0x14ce82c

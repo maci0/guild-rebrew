@@ -46,6 +46,7 @@ void d2_ScrollWindow(int, int, int);
 void d2_RunWechselGebuehrenDialog(char*);
 void d2_ShowMoneyExchangeDialog(char*);
 #include "Develop/Units/d2.v1/d2_gui.h"
+extern char* txt_TextEntries[];
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/gold_window.h"
 void d2_BuildItemList(void*, int, int, int);
@@ -54,8 +55,8 @@ void d2_BuildItemList(void*, int, int, int);
 #define d2_SetElementEnabled d2_SetElementEnabledVisibility
 #define WECHSEL_FORM str_locations_geldleihe_Wechsel
 #define WECHSEL_EMPTY str_empty
-#define WECHSEL_BUTTON1 (*(int*) 0x14405d8)
-#define WECHSEL_BUTTON2 (*(int*) 0x144a118)
+#define WECHSEL_BUTTON1 (*(int*) ((char*) txt_TextEntries + 0x6418))
+#define WECHSEL_BUTTON2 (*(int*) ((char*) txt_TextEntries + 0xff58))
 #define WECHSEL_ACCEPT 0
 #define WECHSEL_FRAME d2_DrawWindowFrame
 #define WECHSEL_TEXT d2_ShowTxt

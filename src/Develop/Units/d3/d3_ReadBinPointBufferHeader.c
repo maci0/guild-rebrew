@@ -11,6 +11,8 @@ int m_alloc(int flags, const char* name);
 
 /* ADDRESS: GOLDTL 0x0044df60 */
 /* ADDRESS: GOLDDETL 0x00443c70 */
+/* ADDRESS: GOLDDE 0x0044f660 */
+/* ADDRESS: GOLD 0x0044f630 */
 void d3_ReadBinPointBufferHeader(void* stream, D3_BIN_POINT_BUF* r)
 {
 	vfs_ReadDwordTL(stream, &r->n);

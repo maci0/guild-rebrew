@@ -18,6 +18,7 @@ typedef struct {
 /* ADDRESS: GOLD 0x0044f2a0 */
 /* ADDRESS: GOLDTL 0x0044dbd0 */
 /* ADDRESS: GOLDDETL 0x00443910 */
+/* ADDRESS: GOLDDE 0x0044f300 */
 int d3_ReadMatScrollY(void* stream, D3_MAT_CHUNK_CTX* c)
 {
 	return vfs_ReadByte(stream, &c->materials[c->material_index].scroll_y);

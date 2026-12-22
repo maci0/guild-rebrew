@@ -1,3 +1,5 @@
+#include "Develop/client_types.h"
+extern s_7e46c0 d2_StatusTextObjectCache[32];
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d3/d3_object_view_gold.h"
 typedef D3_OBJECT_VIEW_GOLD STATUS_TEXT_VIEW;
@@ -9,11 +11,11 @@ typedef D3_OBJECT_VIEW_TL STATUS_TEXT_VIEW;
 #endif
 
 #if defined(REBREW_GOLDDETL)
-#define STATUS_TEXT_TABLE_VA 0x78c800
+#define STATUS_TEXT_TABLE_VA ((int) d2_StatusTextObjectCache)
 #elif defined(REBREW_GOLD)
-#define STATUS_TEXT_TABLE_VA 0x760640
+#define STATUS_TEXT_TABLE_VA ((int) d2_StatusTextObjectCache)
 #else
-#define STATUS_TEXT_TABLE_VA 0x7e46c0
+#define STATUS_TEXT_TABLE_VA ((int) d2_StatusTextObjectCache)
 #endif
 
 /* ADDRESS: GOLDTL 0x005338a0 */

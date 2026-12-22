@@ -15,6 +15,8 @@ extern int d2_CurrentWindowId;
 /* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
+extern Win_1015f40 d2_Windows[0x60];
+extern char* txt_TextEntries[];
 /* clang-format on */
 extern pos14_7f4c00 gm_GameTime;
 /* SIZE 0xf8 */
@@ -69,8 +71,8 @@ void io_FormatTextBuffer(char*, int, ...);
 
 #if defined(REBREW_GOLD)
 #define ERPRESSUNG_FORM "privillegien\\erpressung"
-#define ERPRESSUNG_WIDTH (*(short*) (0xf8f128 + d2_CurrentWindowId * 0x3c4))
-#define ERPRESSUNG_MESSAGE (*(char**) 0x1441704)
+#define ERPRESSUNG_WIDTH (*(short*) (((int) d2_Windows + 0x8) + d2_CurrentWindowId * 0x3c4))
+#define ERPRESSUNG_MESSAGE (*(char**) ((char*) txt_TextEntries + 0x7544))
 #else
 #define ERPRESSUNG_FORM "privillegien\\erpressung"
 #define ERPRESSUNG_WIDTH (*(int*) (d2_CurrentWindowId * 0x3cc + (int) &d2_WindowMetricsView))

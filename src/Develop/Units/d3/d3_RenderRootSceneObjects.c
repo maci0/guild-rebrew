@@ -4,6 +4,8 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
+extern int d3_RenderedRootObjectCount;
+extern void* d3_PlanarReflectionTarget;
 extern int d3_RenderedVertexCount, d3_RenderedFaceCount;
 typedef struct {
 	char pad0[0x1dc];
@@ -45,13 +47,13 @@ void* d3_GetObjectMesh(char* o, float* r);
 void d3_SelectActiveObjectLights(float a, float b, char* c, void* d, void* e);
 
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x431830: addresses read from its body (D18) */
-#define ADDR_1043028 0xfe7f28
+#define ADDR_1043028 ((int) &d3_PlanarReflectionTarget)
 #define D3_DEVICE8_VA 0x65f100
-#define ADDR_6B8054 0x661374
+#define ADDR_6B8054 ((int) &d3_RenderedRootObjectCount)
 #else
-#define ADDR_1043028 0x1043028
+#define ADDR_1043028 ((int) &d3_PlanarReflectionTarget)
 #define D3_DEVICE8_VA 0x6b5de0
-#define ADDR_6B8054 0x6b8054
+#define ADDR_6B8054 ((int) &d3_RenderedRootObjectCount)
 #endif
 /* ADDRESS: GOLDTL 0x004385e0 */
 /* ADDRESS: GOLDDETL 0x00431830 */

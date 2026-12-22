@@ -15,6 +15,8 @@ extern char str_empty[];
 
 /* ADDRESS: GOLDTL 0x004e32c0 */
 /* ADDRESS: GOLDDETL 0x004cfcd0 */
+/* ADDRESS: GOLDDE 0x004e19a0 */
+/* ADDRESS: GOLD 0x004e19a0 */
 int cut_BroadcastCutsceneNotice(char* cutscene)
 {
 	char buf[0x200];

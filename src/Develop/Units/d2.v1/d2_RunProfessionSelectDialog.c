@@ -2,13 +2,13 @@ extern int d2_WindowMetricsView[1];
 extern int d2_WindowVerticalMetricsView[1];
 #if defined(REBREW_GOLDDETL)
 #define PROFESSION_FORM (((int) "privillegien\\CHOOSEPROFESSION2"))
-#define PROFESSION_STAT_FORMAT (0x1451764)
+#define PROFESSION_STAT_FORMAT (((int) txt_TextEntries + 0x74e4))
 #define PROFESSION_CALLBACK (((int) d2_RunProfessionSelectDialog))
 #define PROFESSION_ENTITY_TABLE gm_EntitySlotTable
-#define PROFESSION_ICON_TABLE ((unsigned int*) 0x144aa3c)
+#define PROFESSION_ICON_TABLE ((unsigned int*) ((char*) txt_TextEntries + 0x7bc))
 #else
 #define PROFESSION_FORM (((int) "privillegien\\CHOOSEPROFESSION2"))
-#define PROFESSION_STAT_FORMAT (0x14ac804)
+#define PROFESSION_STAT_FORMAT (((int) txt_TextEntries + 0x74e4))
 #define PROFESSION_CALLBACK (((int) d2_RunProfessionSelectDialog))
 #define PROFESSION_ENTITY_TABLE (gm_EntitySlotTable)
 #define PROFESSION_ICON_TABLE ((unsigned int*) g_14a5adc)

@@ -3,14 +3,15 @@
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 
 #include <math.h>
+extern char gm_EntitySlotTable[];
 #if defined(REBREW_GOLDDETL)
-#define CITY_EVENT_SLOT_008 0x79cd48
-#define CITY_EVENT_SLOT_16C 0x79ceac
-#define CITY_EVENT_SLOT_170 0x79ceb0
+#define CITY_EVENT_SLOT_008 ((int) gm_EntitySlotTable + 0x8)
+#define CITY_EVENT_SLOT_16C ((int) gm_EntitySlotTable + 0x16c)
+#define CITY_EVENT_SLOT_170 ((int) gm_EntitySlotTable + 0x170)
 #else
-#define CITY_EVENT_SLOT_008 0x7f4ca8
-#define CITY_EVENT_SLOT_16C 0x7f4e0c
-#define CITY_EVENT_SLOT_170 0x7f4e10
+#define CITY_EVENT_SLOT_008 ((int) gm_EntitySlotTable + 0x8)
+#define CITY_EVENT_SLOT_16C ((int) gm_EntitySlotTable + 0x16c)
+#define CITY_EVENT_SLOT_170 ((int) gm_EntitySlotTable + 0x170)
 #endif
 extern int lpGebaeudeINST;
 extern int lpGebaeudePROT;
@@ -108,8 +109,7 @@ void he_RunCityPopulationEvent(char* p)
 		f = gm_RandomFloat01();
 		if (f > *(float*) (p + 0xb0)) {
 			((HE_ACTION_RECORD*) p)->f_b8 = -1;
-			((HE_ACTION_RECORD*) p)->f_b8 =
-				cm_RequestAllocSpieler(0xff, -1, -1, gm_RandomMod(0xc) + 0xf, -1, 0, 0, 2);
+			((HE_ACTION_RECORD*) p)->f_b8 = cm_RequestAllocSpieler(0xff, -1, -1, gm_RandomMod(0xc) + 0xf, -1, 0, 0, 2);
 			COPY_UI(p);
 			gm_AddTime(p + 0x52, 0, 0, 1);
 			((HE_ACTION_RECORD*) p)->pending_command_id = cm_SendSetHE(3, p);
@@ -229,7 +229,7 @@ void he_RunCityPopulationEvent(char* p)
 		n = 0x300;
 		do {
 			key = v * 0x21c;
-			if (*(unsigned short*) (key + gm_EntitySlotTable) != 0xffff &&*(char*) (key + CITY_EVENT_SLOT_008) != 0 &&
+			if (*(unsigned short*) (key + gm_EntitySlotTable) != 0xffff && *(char*) (key + CITY_EVENT_SLOT_008) != 0 &&
 				((*(key + (char*) gm_SlotTableKindView) == 0 && *(int*) (key + CITY_EVENT_SLOT_170) == 0) ||
 				 (*(key + (char*) gm_SlotTableKindView) == 1 && *(int*) (key + CITY_EVENT_SLOT_170) == 0))) {
 				found = 0;

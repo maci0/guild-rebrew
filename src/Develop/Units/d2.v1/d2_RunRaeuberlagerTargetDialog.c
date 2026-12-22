@@ -59,6 +59,8 @@ extern void d2_DestroyForm(int);
  * und schickt beim Anklicken das Nachrichtenpaket 0x62. */
 /* ADDRESS: GOLDTL 0x0059d380 */
 /* ADDRESS: GOLDDETL 0x00582620 */
+/* ADDRESS: GOLDDE 0x005944e0 */
+/* ADDRESS: GOLD 0x005945c0 */
 int d2_RunRaeuberlagerTargetDialog(int unusedFlags, char* object)
 {
 	Msg_59d380 message;

@@ -24,6 +24,7 @@ typedef struct {
 /* SIZE 0x58 */
 
 #include "Develop/client_types.h"
+extern char gm_EntitySlotTable[];
 extern int d2_RunMetalProduktionDialog(char* building);
 typedef Slot_778da0 Slot;
 /* SIZE 0x38 */
@@ -207,9 +208,9 @@ typedef struct {
 #define PROD_ROW_INGREDIENT_AMOUNTS 0x7214f4 /* table delta 0x57c80, as 0x779164/0x77918c */
 #define PROD_ROW_FILTER_INDEX 0x72150c
 #define METAL_ACTION_PRODUCTS ((int) d2_WareProdSlots)
-#define PROD_ENTITY_ID_BASE 0x79cd44
+#define PROD_ENTITY_ID_BASE ((int) gm_EntitySlotTable + 0x4)
 #define PROD_ENTITY_ACTION_BASE 0x79cebc
-#define PROD_ENTITY_SELECTED_BASE 0x79cec8
+#define PROD_ENTITY_SELECTED_BASE ((int) gm_EntitySlotTable + 0x188)
 #define METAL_PRODUCT_IDS 0x8b55c0
 #define ADDR_10162E8 0xfbb748
 #else
@@ -217,9 +218,9 @@ typedef struct {
 #define PROD_ROW_INGREDIENT_AMOUNTS 0x779174
 #define PROD_ROW_FILTER_INDEX 0x77918c
 #define METAL_ACTION_PRODUCTS ((int) d2_WareProdSlots)
-#define PROD_ENTITY_ID_BASE 0x7f4ca4
+#define PROD_ENTITY_ID_BASE ((int) gm_EntitySlotTable + 0x4)
 #define PROD_ENTITY_ACTION_BASE 0x7f4e1c
-#define PROD_ENTITY_SELECTED_BASE 0x7f4e28
+#define PROD_ENTITY_SELECTED_BASE ((int) gm_EntitySlotTable + 0x188)
 #define METAL_PRODUCT_IDS 0x90d520
 #define ADDR_10162E8 0x10162e8
 #endif

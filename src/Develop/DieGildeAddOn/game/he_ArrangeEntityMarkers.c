@@ -15,6 +15,8 @@ void d3_SetNodePosition(char*, int*);
 
 /* ADDRESS: GOLDTL 0x00546480 */
 /* ADDRESS: GOLDDETL 0x0052cb00 */
+/* ADDRESS: GOLDDE 0x0053e4e0 */
+/* ADDRESS: GOLD 0x0053e740 */
 void he_ArrangeEntityMarkers(char* entity)
 {
 	Rec7dc6e0* list[32];

@@ -25,8 +25,8 @@ typedef struct Stats {
 #define VA_100E720 0xf8a0a0
 #define VA_100E760 0xf8a0e0
 #else
-#define VA_100E720 0x100e720
-#define VA_100E760 0x100e760
+#define VA_100E720 ((int) ai_ArmorGoodsIds)
+#define VA_100E760 ((int) ai_WeaponGoodsIds)
 #endif
 
 float gm_GetSeasonPrice(int id, unsigned char k);

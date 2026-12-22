@@ -37,6 +37,7 @@ typedef struct copy_12_dwords {
 #pragma clang diagnostic pop
 #endif
 #include "../game/entity.h" /* NOLINT(readability-duplicate-include): This translation unit needs the entity declarations. */
+extern char* txt_TextEntries[];
 
 ushort gm_AllocSpieler(uint, int, int, ushort, int, uint, uint, uint);
 char* gm_AllocGebaeude(uchar, unsigned short);
@@ -5638,13 +5639,13 @@ void d2_ShowStatusBanner(char* a);
 
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x4b6d30: addresses read from its body (D18) */
 #define ADDR_79CCAA 0x79ccaa
-#define ADDR_79CD44 0x79cd44
-#define ADDR_71DA90 0x71da90
+#define ADDR_79CD44 ((int) gm_EntitySlotTable + 0x4)
+#define ADDR_71DA90 ((int) &gm_LocalPlayerSlot)
 #define ADDR_71C1A4 ((int) &main_FrameCountdownTicks)
 #else
 #define ADDR_79CCAA 0x79ccaa
 #define ADDR_79CD44 0x79cd44
-#define ADDR_71DA90 0x71da90
+#define ADDR_71DA90 ((int) he_ActionSlots + 0x22f50)
 #define ADDR_71C1A4 0x71c1a4
 #endif
 extern int ai_SysMessageRoundFlag;
@@ -5694,7 +5695,7 @@ int cm_ExSysMessage(char* pkt, char* out)
 		break;
 	}
 	case 2:
-		*(int*) SYSMSG_ADDRESS(((int) &ai_SysMessageRoundFlag), 0xf5d304, 0xf31144) = 1;
+		*(int*) SYSMSG_ADDRESS(((int) &ai_SysMessageRoundFlag), ((int) &ai_SysMessageRoundFlag), 0xf31144) = 1;
 		if (*(int*) (buf + 0x11) != 0) {
 			nt_NetSyncFlags = (nt_NetSyncFlags & 0xffffffef) | 8;
 		}
@@ -5733,7 +5734,7 @@ int cm_ExSysMessage(char* pkt, char* out)
 		hst_DueHistoryScrollActive = 0;
 		break;
 	case 7:
-		*(int*) SYSMSG_ADDRESS(((int) &nt_LocalShardIndex), 0x1470bb4, 0x1460af4) = *(int*) (buf + 0x11);
+		*(int*) &nt_LocalShardIndex = *(int*) (buf + 0x11);
 		break;
 	case 6:
 		gm_PlayerCount = (unsigned char) (cmd >> 8);
@@ -5750,7 +5751,7 @@ int cm_ExSysMessage(char* pkt, char* out)
 		break;
 	case 9:
 		gm_SelectedMissionIndex = (signed char) (cmd >> 8);
-		*(unsigned int*) SYSMSG_ADDRESS(((int) &gm_RandomSeed), 0x78a2e0, 0x75e120) = *(unsigned int*) (buf + 0x15);
+		*(unsigned int*) &gm_RandomSeed = *(unsigned int*) (buf + 0x15);
 		break;
 	case 10:
 		if (gm_ActiveMissionEntityId == *(int*) (buf + 0x11)) {
@@ -5765,21 +5766,20 @@ int cm_ExSysMessage(char* pkt, char* out)
 		}
 		if (gm_SelectedMissionIndex == 5) {
 			gm_SetFirstMissionJob(
-				*(int*) (SYSMSG_ADDRESS(gm_EntityIdField, ADDR_79CD44, 0x770b84) +
-						 (unsigned int) *(unsigned short*) SYSMSG_ADDRESS(0x774970, ADDR_71DA90, 0x6f25b8) * 0x21c),
+				*(int*) (SYSMSG_ADDRESS(gm_EntityIdField, ADDR_79CD44, ((int) gm_EntitySlotTable + 0x4)) +
+						 (unsigned int) *(unsigned short*)
+								 SYSMSG_ADDRESS(((int) &gm_LocalPlayerSlot), ADDR_71DA90, ((int) &gm_LocalPlayerSlot)) *
+							 0x21c),
 				*(int*) (buf + 0x31)
 			);
 		}
 		break;
 	case 12:
-		saved = *(int*) SYSMSG_ADDRESS(((int) &d3_CurrentContextIndex), 0x661330, 0x633444);
+		saved = *(int*) &d3_CurrentContextIndex;
 		d3_SelectSceneContext(0, 1);
-		d3sm_Rebuild(
-			*(int*) (*(int*) SYSMSG_ADDRESS(((int) &d3_ActiveScene), 0x624f50, 0x5fb5b0) + 0xb0),
-			*(int*) SYSMSG_ADDRESS(((int) &d3_CurrentFloor), 0x661620, 0x633738)
-		);
+		d3sm_Rebuild(*(int*) (*(int*) &d3_ActiveScene + 0xb0), *(int*) &d3_CurrentFloor);
 		d3_SelectSceneContext(saved, 1);
-		*(char**) SYSMSG_ADDRESS(((int) &ch_PathGridSceneCache), 0x65ef74, 0x631084) = 0;
+		*(char**) &ch_PathGridSceneCache = 0;
 		break;
 	case 13:
 		d3_UpdateBuildingWimpelTextures(*(int*) (buf + 0x11));
@@ -5802,7 +5802,7 @@ int cm_ExSysMessage(char* pkt, char* out)
 		int n;
 		int* arr;
 
-		arr = (int*) SYSMSG_ADDRESS(ls_NetSavePeerChecksums, 0x79bbe0, 0x76fa20);
+		arr = (int*) ls_NetSavePeerChecksums;
 		for (n = 0; n < 8; n++) {
 			if (arr[n * 2] == -1) {
 				arr[n * 2] = *(int*) (buf + 0x11);
@@ -5814,10 +5814,10 @@ int cm_ExSysMessage(char* pkt, char* out)
 	case 17: {
 		int slot;
 
-		slot = *(unsigned short*) SYSMSG_ADDRESS(0x774970, ADDR_71DA90, 0x6f25b8);
-		if (slot != 0xffff && (*(int*) (SYSMSG_ADDRESS(0x7f4eac, 0x79cf4c, 0x770d8c) + (unsigned int) slot * 0x21c) !=
-								   *(int*) (buf + 0x11) ||
-							   -1 == *(int*) (buf + 0x11))) {
+		slot = *(unsigned short*) SYSMSG_ADDRESS(((int) &gm_LocalPlayerSlot), ADDR_71DA90, ((int) &gm_LocalPlayerSlot));
+		if (slot != 0xffff &&
+			(*(int*) (((int) gm_EntitySlotTable + 0x20c) + (unsigned int) slot * 0x21c) != *(int*) (buf + 0x11) ||
+			 -1 == *(int*) (buf + 0x11))) {
 			main_FrameCountdownTicks++;
 		}
 	} break;
@@ -5828,13 +5828,13 @@ int cm_ExSysMessage(char* pkt, char* out)
 		}
 		saved = *(int*) (SYSMSG_ADDRESS(0x664ea8, 0x617d98, 0x5edc10) + v * 4);
 		*(int*) SYSMSG_ADDRESS(0x68a9cc, 0x63501c, 0x60bd64) = v;
-		v = *(int*) (SYSMSG_ADDRESS(0x14ac528, 0x1451488, 0x14413c8) + v * 4);
+		v = *(int*) (((int) txt_TextEntries + 0x7208) + v * 4);
 		*(int*) SYSMSG_ADDRESS(0x68a9c8, 0x635018, 0x60bd60) = saved;
 		d2_ShowStatusBanner((char*) v);
 		gm_ApplyGameSettings();
 		break;
 	case 19:
-		*(int*) SYSMSG_ADDRESS(((int) &cm_SessionQuitEntityId), 0x63502c, 0x60bd74) = *(int*) (buf + 0x11);
+		*(int*) &cm_SessionQuitEntityId = *(int*) (buf + 0x11);
 		break;
 	case 20:
 		amt_SetSpecialOfficeIndex(*(int*) (buf + 0x11));
@@ -6055,7 +6055,7 @@ int cut_NextCutsceneId = 1;
 int cm_ExAllocCutscene(int* obj, char* result)
 {
 #if defined(REBREW_GOLDDETL)
-#define gm_EntityIdField ((char*) 0x79cd44)
+#define gm_EntityIdField ((char*) ((char*) gm_EntitySlotTable + 0x4))
 #endif
 	unsigned int payload[69];
 	char* entry;
@@ -7808,7 +7808,7 @@ int cm_ExAllocAlchemist(int cmd, char* result)
 	if (result != 0) {
 		result[0] = 1;
 		result[1] = 1;
-		*(int*) (result + 6) = 0x7f4ca0 + id * 0x21c;
+		*(int*) (result + 6) = ((int) gm_EntitySlotTable) + id * 0x21c;
 	}
 	return 0;
 }

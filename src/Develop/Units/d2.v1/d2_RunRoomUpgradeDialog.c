@@ -47,6 +47,7 @@ void d2_DestroyForm(int);
 int gm_GetElapsedMinutes(char*, char*);
 void d2_SetLabelText(int, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
+extern char* txt_TextEntries[];
 #ifdef REBREW_GOLD
 typedef struct D2_CONTROL_TL {
 	char pad00[0x4c];
@@ -69,15 +70,15 @@ typedef struct D2_CONTROL_TL {
 #endif
 
 #if defined(REBREW_GOLDDETL)
-#define UPGRADE_TYPE_NAMES 0x144c920
-#define ROOM_LIMIT_MESSAGE 0x14501c0
-#define ROOM_IN_PROGRESS_LABEL 0x14501c4
-#define ROOM_INSTALLED_LABEL 0x14501c8
+#define UPGRADE_TYPE_NAMES ((int) txt_TextEntries + 0x26a0)
+#define ROOM_LIMIT_MESSAGE ((int) txt_TextEntries + 0x5f40)
+#define ROOM_IN_PROGRESS_LABEL ((int) txt_TextEntries + 0x5f44)
+#define ROOM_INSTALLED_LABEL ((int) txt_TextEntries + 0x5f48)
 #else
-#define UPGRADE_TYPE_NAMES 0x14a79c0
-#define ROOM_LIMIT_MESSAGE 0x14ab260
-#define ROOM_IN_PROGRESS_LABEL 0x14ab264
-#define ROOM_INSTALLED_LABEL 0x14ab268
+#define UPGRADE_TYPE_NAMES ((int) txt_TextEntries + 0x26a0)
+#define ROOM_LIMIT_MESSAGE ((int) txt_TextEntries + 0x5f40)
+#define ROOM_IN_PROGRESS_LABEL ((int) txt_TextEntries + 0x5f44)
+#define ROOM_INSTALLED_LABEL ((int) txt_TextEntries + 0x5f48)
 #endif
 
 /* ADDRESS: GOLDTL 0x005c2a40 */

@@ -1,6 +1,7 @@
 extern char str_fmt_i[];
 #include "Develop/Units/d2.v1/client_dialog_helpers.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+extern Win_1015f40 d2_Windows[0x60];
 /* Native chart code updates only the low byte of the plot radius. */
 #define PLOT_RADIUS_BYTE (*(unsigned char*) &d2_PlotRadius)
 extern int d2_WindowMetricsView;
@@ -36,7 +37,7 @@ void io_FormatTextBuffer(char*, char*, ...);
 #define CHART_WIDTH (*(short*) ((char*) d2_Controls + id * 0x2ec + 0x14))
 #define CHART_VALUE (*(int*) ((char*) d2_Controls + id * 0x2ec + 0x60))
 #define CHART_WINDOW_WIDTH (*(short*) ((char*) &d2_WindowMetricsView + win * 0x3c4))
-#define CHART_WINDOW_HEIGHT (*(short*) (0xf8f12a + win * 0x3c4))
+#define CHART_WINDOW_HEIGHT (*(short*) (((int) d2_Windows + 0xa) + win * 0x3c4))
 #define CHART_PERCENT "%i%"
 /* Gold d2_gui.h declares short coordinates; these calls pass ints. */
 #define CHART_SHOW_TXT ((int (*)(int, int, char*, int)) d2_ShowTxt)

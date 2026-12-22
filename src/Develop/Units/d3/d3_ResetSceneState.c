@@ -1,7 +1,9 @@
+#include "Develop/DieGildeAddOn/command/lb_lobby_player_id_table.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
 
 #include <string.h>
+extern LB_LOBBY_PLAYER_ID_TABLE lb_LobbyPlayerIdTable;
 extern int lb_LobbySessionParam;
 
 #pragma intrinsic(memcpy, memset)
@@ -40,7 +42,7 @@ void d3_ResetSceneState(char increment)
 /* ADDRESS: GOLDTL 0x004ce150 */
 void d3_ResetSceneState(void)
 {
-	memset((void*) 0x9baa20, 0, 36);
+	memset((void*) &lb_LobbyPlayerIdTable, 0, 36);
 	memset(d3_SceneEntries, 0, 0x2b8);
 	d3_LobbySceneState = 0;
 	lb_LocalClientId = 0;

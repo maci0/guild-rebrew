@@ -21,6 +21,8 @@ int he_MessageBoxQuickjump(
 
 /* ADDRESS: GOLDTL 0x00566b80 */
 /* ADDRESS: GOLDDETL 0x0054cc10 */
+/* ADDRESS: GOLDDE 0x0055e600 */
+/* ADDRESS: GOLD 0x0055e8a0 */
 void he_RunWorkerBonus(char* obj)
 {
 	char buf[0x100];

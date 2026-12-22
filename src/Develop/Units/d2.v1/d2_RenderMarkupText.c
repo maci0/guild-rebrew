@@ -1,5 +1,8 @@
+#include "Develop/client_types.h"
+
 #include <stdio.h>
 #include <string.h>
+extern char txt_TextRecords[][0x50];
 extern char* txt_TextEntries[];
 extern int crt_CtypeTablePtr;
 extern int crt_MbCurMax;
@@ -179,12 +182,12 @@ int d2_GetResourceData(int table, int index);
 #define MARKUP_COLOR d2_MarkupTextColor
 #define MARKUP_TEXT 0x10119e0
 #define MARKUP_TEXT_END 0x10119e2
-#define MARKUP_RGB 0x1011ae0
+#define MARKUP_RGB ((int) txt_TextRecords + 0x19be0)
 #define MARKUP_BLUE 0x1011ae2
 #define MARKUP_STYLE 0x1011ae4
 #define MARKUP_WIDTH 0x1011ae8
-#define MARKUP_UNKNOWN_COMMAND 0x67d504
-#define MARKUP_CLOSE 0x67d520
+#define MARKUP_UNKNOWN_COMMAND ((int) "Unknown textparameter: %%%c")
+#define MARKUP_CLOSE ((int) "$]")
 #define MARKUP_CLOSE_END 0x67d522
 #define MARKUP_OPEN 0x67d524
 #define MARKUP_OPEN_END ADDR_67D526
@@ -193,17 +196,17 @@ int d2_GetResourceData(int table, int index);
 #define MARKUP_TAB_TEXT ADDR_67D52C
 #define MARKUP_M 0x67d530
 #define MARKUP_M_END 0x67d532
-#define MARKUP_MISSING_BRACKET 0x67d540
+#define MARKUP_MISSING_BRACKET ((int) "Missing ']'")
 #define MARKUP_IMAGE_TABLE 0x6b5c60
 #define MARKUP_FIELD_WIDTH 0x102d150
-#define MARKUP_FIELD_TEXT_BUFFER 0x102d16c
+#define MARKUP_FIELD_TEXT_BUFFER ((int) txt_TextRecords + 0x3526c)
 #define MARKUP_FIELD_CONTROL 0x102d274
 #define MARKUP_FIELD_FONT 0x102d278
 #define MARKUP_FIELD_ID 0x102d288
 #define MARKUP_FIELD_LABEL 0x102d28c
 #define MARKUP_FIELD_INDEX 0x102d290
 #define MARKUP_FIELD_CURSOR 0x102d294
-#define MARKUP_TEXT_IDS 0x14a5320
+#define MARKUP_TEXT_IDS ((int) txt_TextEntries)
 #define MARKUP_FONT_NAME "_FONT"
 #define MARKUP_IMAGE_NAME "_IMG"
 #define MARKUP_FLAGS_OFFSET 0x14

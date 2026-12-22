@@ -1,3 +1,4 @@
+extern char* txt_TextEntries[];
 int main_RunFrameLoop(int, int);
 int RegisterStatusText(int, int, int);
 void d2_RunSeanceAction(int);
@@ -14,7 +15,7 @@ void d2_RunSeanceContactDialog(int a)
 		return;
 	}
 	do {
-		r = RegisterStatusText(0x62a83c, *(int*) 0x144a764, 0x16);
+		r = RegisterStatusText(0x62a83c, *(int*) ((char*) txt_TextEntries + 0x105a4), 0x16);
 		g = sv_ClickedObjekt;
 		if (g != 0 && g == r) {
 			d2_RunSeanceAction(a);

@@ -4,7 +4,7 @@ extern int d3_RasterHeightParam;
 #ifdef REBREW_GOLD
 #define VA_456590 ((int) d3_BindShadowMapTexture)
 #else
-#define VA_456590 0x456590
+#define VA_456590 ((int) d3_BindShadowMapTexture)
 #endif
 
 typedef struct Col {
@@ -36,6 +36,7 @@ void d3_ReleaseTexture(int);
 int d3_CreateTexture(char*, unsigned int, int, int, Col, int, int, char);
 #endif
 #include "d3_shadow_textures.h"
+extern int d3_BindShadowMapTexture(D3_SHADOW_TEX_CACHE_SLOT* s, int a, char b, unsigned int key, unsigned int stamp);
 extern int d3_BindShadowMapTexture(D3_SHADOW_TEX_CACHE_SLOT* s, int a, char b, unsigned int key, unsigned int stamp);
 extern unsigned int d3s_ShadowCacheCapacity;
 extern unsigned int d3s_ShadowCacheSlotSize;

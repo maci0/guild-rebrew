@@ -3,6 +3,7 @@
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 #include "game_data.h"
+extern char* lpObjektePROT;
 extern unsigned char g_slot_table[];
 typedef struct {
 	char x00[0x21];
@@ -20,6 +21,8 @@ struct unit* he_fn_Handlung(void);
 
 /* ADDRESS: GOLDTL 0x004974e0 */
 /* ADDRESS: GOLDDETL 0x00485f60 */
+/* ADDRESS: GOLDDE 0x00497af0 */
+/* ADDRESS: GOLD 0x00497ae0 */
 int ai_StartRaumKaufen(int unused, char* entity, int mode, char* itemReq, char* bldReq)
 {
 	BUILDING_RECORD* building;

@@ -4,6 +4,8 @@ void gm_AddTime(void*, int, int, int);
 
 /* ADDRESS: GOLDTL 0x0057ba50 */
 /* ADDRESS: GOLDDETL 0x005618b0 */
+/* ADDRESS: GOLDDE 0x00573280 */
+/* ADDRESS: GOLD 0x00573540 */
 void he_InitSpecialOffices(void* self)
 {
 	char* rec;

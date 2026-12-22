@@ -85,7 +85,13 @@ void d3_SetNodePosition(void*, void*);
 void d3_SetObjectRotation(void*, void*);
 char* gm_GetEntityTableEntry(void*);
 void d3_SetCameraHeightFraction(float);
+#if defined(REBREW_GOLD)
+void d3_TransposeMatrix4x4(int* src, int* dst);
+#define TRANSPOSE_MATRIX(out, in) d3_TransposeMatrix4x4((int*) (in), (int*) (out))
+#else
 float* __stdcall D3DXMatrixTranspose(float*, const float*);
+#define TRANSPOSE_MATRIX D3DXMatrixTranspose
+#endif
 float d3_WrapYawDelta(float*, float*);
 
 /* ADDRESS: GOLDTL 0x0052c060 */
@@ -276,7 +282,7 @@ predict:
 	if (io_LeftButtonHeld != 0) {
 		goto tail;
 	}
-	D3DXMatrixTranspose(transformMatrix, cam->transformMatrix);
+	TRANSPOSE_MATRIX(transformMatrix, cam->transformMatrix);
 	q.y = 0.0f;
 	t = (float) io_OptScrollSpeed * dbl_2_div_33;
 	d.x = (float) ((int) io_PolledCursorState - d3_CamDragLastMouseX) * t;

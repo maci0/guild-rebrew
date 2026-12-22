@@ -106,60 +106,68 @@ struct town_frame {
 	char buf[0x100];  /* 0x220 */
 };
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/client_types.h"
+extern Win_1015f40 d2_Windows[0x60];
+extern char gm_CityDisplayNames[];
+extern char gm_EntitySlotTable[];
+extern char* txt_TextEntries[];
+extern double dbl_0_8;
+extern double dbl_inv_60;
+extern double dbl_two_pi;
 extern int gm_GameTime;
 extern int d2_HudTopBarXOffsets[];
 #if defined(REBREW_GOLDDETL)
-#define REFRESH_ADDR_14AD034 0x1451f94
-#define REFRESH_ADDR_14AD040 0x1451fa0
-#define REFRESH_ADDR_14AD030 0x1451f90
-#define REFRESH_ADDR_14AD02C 0x1451f8c
-#define REFRESH_ADDR_14AD028 0x1451f88
-#define REFRESH_ADDR_14AD038 0x1451f98
-#define REFRESH_ADDR_14A5450 0x144a3b0
-#define REFRESH_ADDR_1015F44 0xfbb3a4
-#define REFRESH_ADDR_7F4C06 0x79cca6
-#define REFRESH_ADDR_664108 0x616ff8
-#define REFRESH_ADDR_7F4C04 0x79cca4
+#define REFRESH_ADDR_14AD034 ((int) txt_TextEntries + 0x7d14)
+#define REFRESH_ADDR_14AD040 ((int) txt_TextEntries + 0x7d20)
+#define REFRESH_ADDR_14AD030 ((int) txt_TextEntries + 0x7d10)
+#define REFRESH_ADDR_14AD02C ((int) txt_TextEntries + 0x7d0c)
+#define REFRESH_ADDR_14AD028 ((int) txt_TextEntries + 0x7d08)
+#define REFRESH_ADDR_14AD038 ((int) txt_TextEntries + 0x7d18)
+#define REFRESH_ADDR_14A5450 ((int) txt_TextEntries + 0x130)
+#define REFRESH_ADDR_1015F44 ((int) d2_Windows + 0x4)
+#define REFRESH_ADDR_7F4C06 ((int) &gm_GameTime + 0x6)
+#define REFRESH_ADDR_664108 ((int) &dbl_0_8)
+#define REFRESH_ADDR_7F4C04 ((int) &gm_GameTime + 0x4)
 #define REFRESH_ADDR_662AD0 0x6159d8
-#define REFRESH_ADDR_665DD0 0x618cb8
-#define REFRESH_ADDR_662958 0x615878
+#define REFRESH_ADDR_665DD0 ((int) &dbl_inv_60)
+#define REFRESH_ADDR_662958 ((int) &dbl_two_pi)
 #define REFRESH_ADDR_665DC8 0x618cb0
 #define REFRESH_ADDR_665DC0 0x618ca8
 #define REFRESH_ADDR_665DB8 0x618ca0
-#define REFRESH_ADDR_7F4E34 0x79ced4
+#define REFRESH_ADDR_7F4E34 ((int) gm_EntitySlotTable + 0x194)
 #define REFRESH_ADDR_868060 0x810100
-#define REFRESH_ADDR_14AD03C 0x1451f9c
+#define REFRESH_ADDR_14AD03C ((int) txt_TextEntries + 0x7d1c)
 #define REFRESH_ADDR_868080 0x810120
-#define REFRESH_ADDR_7F4E18 0x79ceb8
+#define REFRESH_ADDR_7F4E18 ((int) gm_EntitySlotTable + 0x178)
 #define REFRESH_ADDR_6A2E48 "%I~ %w"
-#define REFRESH_ADDR_14ACF20 0x1451e80
-#define REFRESH_ADDR_10161BC 0xfbb61c
+#define REFRESH_ADDR_14ACF20 ((int) txt_TextEntries + 0x7c00)
+#define REFRESH_ADDR_10161BC ((int) d2_Windows + 0x27c)
 #else
-#define REFRESH_ADDR_14AD034 0x14ad034
-#define REFRESH_ADDR_14AD040 0x14ad040
-#define REFRESH_ADDR_14AD030 0x14ad030
-#define REFRESH_ADDR_14AD02C 0x14ad02c
-#define REFRESH_ADDR_14AD028 0x14ad028
-#define REFRESH_ADDR_14AD038 0x14ad038
-#define REFRESH_ADDR_14A5450 0x14a5450
-#define REFRESH_ADDR_1015F44 0x1015f44
-#define REFRESH_ADDR_7F4C06 0x7f4c06
-#define REFRESH_ADDR_664108 0x664108
-#define REFRESH_ADDR_7F4C04 0x7f4c04
+#define REFRESH_ADDR_14AD034 ((int) txt_TextEntries + 0x7d14)
+#define REFRESH_ADDR_14AD040 ((int) txt_TextEntries + 0x7d20)
+#define REFRESH_ADDR_14AD030 ((int) txt_TextEntries + 0x7d10)
+#define REFRESH_ADDR_14AD02C ((int) txt_TextEntries + 0x7d0c)
+#define REFRESH_ADDR_14AD028 ((int) txt_TextEntries + 0x7d08)
+#define REFRESH_ADDR_14AD038 ((int) txt_TextEntries + 0x7d18)
+#define REFRESH_ADDR_14A5450 ((int) txt_TextEntries + 0x130)
+#define REFRESH_ADDR_1015F44 ((int) d2_Windows + 0x4)
+#define REFRESH_ADDR_7F4C06 ((int) &gm_GameTime + 0x6)
+#define REFRESH_ADDR_664108 ((int) &dbl_0_8)
+#define REFRESH_ADDR_7F4C04 ((int) &gm_GameTime + 0x4)
 #define REFRESH_ADDR_662AD0 0x662ad0
 #define REFRESH_ADDR_665DD0 0x665dd0
-#define REFRESH_ADDR_662958 0x662958
+#define REFRESH_ADDR_662958 ((int) &dbl_two_pi)
 #define REFRESH_ADDR_665DC8 0x665dc8
 #define REFRESH_ADDR_665DC0 0x665dc0
 #define REFRESH_ADDR_665DB8 0x665db8
-#define REFRESH_ADDR_7F4E34 0x7f4e34
+#define REFRESH_ADDR_7F4E34 ((int) gm_EntitySlotTable + 0x194)
 #define REFRESH_ADDR_868060 0x868060
-#define REFRESH_ADDR_14AD03C 0x14ad03c
-#define REFRESH_ADDR_868080 0x868080
-#define REFRESH_ADDR_7F4E18 0x7f4e18
+#define REFRESH_ADDR_14AD03C ((int) txt_TextEntries + 0x7d1c)
+#define REFRESH_ADDR_868080 ((int) gm_CityDisplayNames)
+#define REFRESH_ADDR_7F4E18 ((int) gm_EntitySlotTable + 0x178)
 #define REFRESH_ADDR_6A2E48 "%I~ %w"
-#define REFRESH_ADDR_14ACF20 0x14acf20
-#define REFRESH_ADDR_10161BC 0x10161bc
+#define REFRESH_ADDR_14ACF20 ((int) txt_TextEntries + 0x7c00)
+#define REFRESH_ADDR_10161BC ((int) d2_Windows + 0x27c)
 #endif
 /* ADDRESS: GOLDTL 0x00527f60 */
 /* ADDRESS: GOLDDETL 0x00511170 */

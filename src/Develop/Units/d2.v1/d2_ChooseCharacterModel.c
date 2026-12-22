@@ -4,6 +4,7 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 
 #include <string.h>
+extern char io_LastKeyScancode;
 extern char d2_MenuPlayerSetup[];
 extern int io_RightButtonReleased, d2_CurrentElementId, d2_PlayerHeadIcon;
 extern char str_empty[], d2_PlayerGender;
@@ -27,20 +28,14 @@ char* d3_FindSceneObjectGold(char* rootObj, int flags, char* matchPtr, char* mat
 #define d3_FindSceneObject d3_FindSceneObjectGold
 #define d2_CreateElement d2_CreateElementAt
 #define d2_DestroyElement d2_DestroyGuiElement
-#define evt_CallScriptFunction ((void (*)(void*, int, ...)) 0x429ab0)
-#define d2_Controls (*(char**) 0xf8f080)
+#define evt_CallScriptFunction ((void (*)(void*, int, ...)) evt_CallScriptFunction)
 #define d2_UiScale d2_UiCenterScale
-#define io_RightButtonReleased (*(int*) 0x14673a0)
-#define io_LastKeyScancode (*(char*) 0x1468410)
-#define d2_CurrentElementId (*(int*) 0x5fe710)
-#define d2_DialogButtonAction (*(int*) 0xf8a668)
-#define d2_DialogCloseRequested (*(int*) 0x6f22a0)
-#define d2_PlayerHeadIcon (*(int*) 0x75e628)
-#define d2_PlayerGender (*(char*) 0x75e5a8)
+#define d2_PlayerHeadIcon (*(int*) ((char*) d2_MenuPlayerSetup + 0x88))
+#define d2_PlayerGender (*(char*) ((char*) d2_MenuPlayerSetup + 0x8))
 #define str_empty ""
 #define MODEL_CONTROL_VALUE(id) (((D2_CONTROL_GOLD*) d2_Controls)[id].value_04c)
 #define MODEL_CONTROL_FLAGS(id) (((D2_CONTROL_GOLD*) d2_Controls)[id].flags_1c0)
-#define MODEL_SELECTION_NAME ((char*) 0x75e5f5)
+#define MODEL_SELECTION_NAME ((char*) ((char*) d2_MenuPlayerSetup + 0x55))
 #define MODEL_SELECTION_FLAG_OFFSET 0x211
 #define MODEL_SELECTION_FLAG_MASK 0xfb
 #else

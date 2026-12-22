@@ -14,6 +14,7 @@ typedef struct {
 /* ADDRESS: GOLD 0x004cb890 */
 /* ADDRESS: GOLDTL 0x004cc410 */
 /* ADDRESS: GOLDDETL 0x004b9bf0 */
+/* ADDRESS: GOLDDE 0x004cb890 */
 int cm_ExAssignOffice(char* command, char* result)
 {
 	CM_ASSIGN_OFFICE_BODY* body;

@@ -15,6 +15,7 @@
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/d3_object.h"
+extern char* txt_TextEntries[];
 typedef struct {
 	char p0[4];
 	int f4;
@@ -65,11 +66,11 @@ int d3snd_PlaySoundEffect(int, int, char*, int);
 void d2_DestroyForm(int);
 
 #if defined(REBREW_GOLDDETL)
-#define D2_LAEHMUNG_PICKER_TITLE_ADDR 0x145a330
+#define D2_LAEHMUNG_PICKER_TITLE_ADDR ((int) txt_TextEntries + 0x100b0)
 #elif defined(REBREW_GOLD)
-#define D2_LAEHMUNG_PICKER_TITLE_ADDR 0x144a270
+#define D2_LAEHMUNG_PICKER_TITLE_ADDR ((int) txt_TextEntries + 0x100b0)
 #else
-#define D2_LAEHMUNG_PICKER_TITLE_ADDR 0x14b53d0
+#define D2_LAEHMUNG_PICKER_TITLE_ADDR ((int) txt_TextEntries + 0x100b0)
 #endif
 
 /* ADDRESS: GOLDTL 0x0058a6b0 */

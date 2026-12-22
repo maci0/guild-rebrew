@@ -40,6 +40,8 @@ void cut_RegisterEventCallbacks(void);
 
 /* ADDRESS: GOLDTL 0x004e3020 */
 /* ADDRESS: GOLDDETL 0x004cfa30 */
+/* ADDRESS: GOLDDE 0x004e1700 */
+/* ADDRESS: GOLD 0x004e1700 */
 void cut_RunPleiteCutscene(void* arg)
 {
 	int table[6];

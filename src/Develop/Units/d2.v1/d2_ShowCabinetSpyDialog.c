@@ -72,14 +72,15 @@ int ai_FindEntityInFavorRange(unsigned short*, int, int, int, float, float, int*
 int cm_SendCopyEntityData(struct msg*);
 void d3snd_PlaySoundEffect(int, int, char*, int);
 #include "Develop/DieGildeAddOn/game/game_data.h"
+extern char* txt_TextEntries[];
 extern char str_KOMMENTARE[11];
 extern char str_Locations_Domizil_kabinett_spy[31];
 void d2_ShowCabinetSpyDialog(char*, char*);
 #define CABINET_CALLBACK ((int) d2_ShowCabinetSpyDialog)
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x56f5f0: addresses read from its body (D18) */
-#define CABINET_TEXT_TABLE 0x145a300
+#define CABINET_TEXT_TABLE ((int) txt_TextEntries + 0x10080)
 #else
-#define CABINET_TEXT_TABLE 0x14b53a0
+#define CABINET_TEXT_TABLE ((int) txt_TextEntries + 0x10080)
 #endif
 /* ADDRESS: GOLDTL 0x00589930 */
 /* ADDRESS: GOLDDETL 0x0056f5f0 */

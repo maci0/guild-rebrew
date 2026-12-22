@@ -73,6 +73,8 @@ found:
 #if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x004cd990 */
 /* ADDRESS: GOLDDETL 0x004bb170 */
+/* ADDRESS: GOLDDE 0x004cce10 */
+/* ADDRESS: GOLD 0x004cce10 */
 int cm_DispatchGraveyardCommand(char* input, char* response)
 {
 	int r;

@@ -17,15 +17,15 @@ int he_PostEntityMessage(int id, int arg, char* text1, unsigned char flags, int 
 #if defined(REBREW_GOLD)
 #define ADDR_664E18 0x5edb80
 #define ADDR_664E0C 0x5edb74
-#define ADDR_664E24 0x5edb8c
+#define ADDR_664E24 ((int) gm_OfficeCandidateIncludeMasks + 0x8)
 #elif defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x49b620: addresses read from its body (D18) */
 #define ADDR_664E18 0x617d08
-#define ADDR_664E0C 0x617cfc
-#define ADDR_664E24 0x617d14
+#define ADDR_664E0C ((int) gm_BardEventEntries + 0x98c)
+#define ADDR_664E24 ((int) gm_OfficeCandidateIncludeMasks + 0x8)
 #else
 #define ADDR_664E18 0x664e18
 #define ADDR_664E0C 0x664e0c
-#define ADDR_664E24 0x664e24
+#define ADDR_664E24 ((int) gm_OfficeCandidateIncludeMasks + 0x8)
 #endif
 #if defined(REBREW_GOLD)
 #define OFFICE_TIME gm_CurrentYear

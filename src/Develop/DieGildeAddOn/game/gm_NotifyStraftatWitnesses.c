@@ -1,6 +1,8 @@
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/client_types.h"
+extern Pair_99f800 cm_CrimeEvidenceLinks[0x800];
 /* clang-format on */
 extern char str_empty[];
 
@@ -30,9 +32,10 @@ void gm_NotifyStraftatWitnesses(int straftatId, int excludedId, int mask)
 	for (e = gm_EntityIdField; (int) e < (int) (gm_EntityIdField + 0x65400); e += 0x21c) {
 		if ((*(e - 2) == 6 || *(e - 2) == 7) && *(int*) e != excludedId && (*(int*) (e + 0x1e4) & mask) == 0) {
 			for (i = 0; i < 0x800; i++) {
-				if (*(int*) (0x99f800 + i * 8) == *(int*) e && *(int*) (0x99f804 + i * 8) == straftatId) {
+				if (*(int*) (((int) cm_CrimeEvidenceLinks) + i * 8) == *(int*) e &&
+					*(int*) (((int) cm_CrimeEvidenceLinks + 0x4) + i * 8) == straftatId) {
 					he_PostEntityMessage(*(int*) e, -1, buf, 0, 0x5ec, str_empty);
-					*(int*) (0x7f4e88 + i * 540) &= mask;
+					*(int*) (((int) gm_EntitySlotTable + 0x1e8) + i * 540) &= mask;
 					break;
 				}
 			}

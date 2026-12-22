@@ -27455,6 +27455,7 @@ note = "Type conflict canonicalized: majority .c declaration 'int' (2 of 3 .c fi
 updated_by = "data"
 updated_at = "2026-12-08T01:17:39+00:00"
 size = 4
+kind = "DATA"
 
 ["GOLDTL.0x006abb00".verification]
 status = "DISPLACED"

@@ -94,14 +94,14 @@ unsigned char d3_GetObjectScreenRect(char* e, int* rect)
 		t = x0;
 	}
 	rect[0] = t;
-	t = *(int*) 0xfc2938 - 1;
+	t = *(int*) ((char*) d3_ViewportRect + 0x8) - 1;
 	if (x1 < t) {
 		t = x1;
 	}
 	rect[2] = t;
-	y0 = y0 > *(int*) 0xfc2934 ? y0 : *(int*) 0xfc2934;
+	y0 = y0 > *(int*) ((char*) d3_ViewportRect + 0x4) ? y0 : *(int*) ((char*) d3_ViewportRect + 0x4);
 	rect[1] = y0;
-	t = *(int*) 0xfc293c - 1;
+	t = *(int*) ((char*) d3_ViewportRect + 0xc) - 1;
 	y1 = y1 < t ? y1 : t;
 	rect[3] = y1;
 	return 1;

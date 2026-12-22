@@ -2,6 +2,7 @@
 extern int* d2_TutorialState;
 extern char str_tutorial_progress[];
 #include "Develop/client_types.h"
+extern Win_1015f40 d2_Windows[0x60];
 extern s_1015f4c d2_WindowMetricsView[];
 
 int d2_LoadForm(int, int, char*);
@@ -17,7 +18,7 @@ void d2_OpenTutorialProgress(void)
 	d2_CenterForm(d2_TutorialState[26], 3);
 	d2_SetForm(d2_TutorialState[26], 0);
 #if defined(REBREW_GOLD)
-#define TUTORIAL_WIDTH() (*(short*) (0x00f8f128 + d2_CurrentWindowId * 964))
+#define TUTORIAL_WIDTH() (*(short*) (((int) d2_Windows + 0x8) + d2_CurrentWindowId * 964))
 #else
 #define TUTORIAL_WIDTH() (((int*) d2_WindowMetricsView)[d2_CurrentWindowId * 243])
 #endif

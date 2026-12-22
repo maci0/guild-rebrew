@@ -7,6 +7,7 @@
 /* ADDRESS: GOLD 0x0049d040 */
 /* ADDRESS: GOLDTL 0x0049ca80 */
 /* ADDRESS: GOLDDETL 0x0048b4c0 */
+/* ADDRESS: GOLDDE 0x0049d050 */
 int ai_ScorePamphlete(
 	float* firstScore,
 	float* secondScore,

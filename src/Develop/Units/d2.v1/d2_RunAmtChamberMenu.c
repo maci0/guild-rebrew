@@ -6,11 +6,12 @@ extern char* d2_CurrentWindow;
 /* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+extern char* txt_TextEntries[];
 /* clang-format on */
 extern char s_6ac994[];
 #if defined(REBREW_GOLD)
 #define CHAMBER_FORM "special\\amt1"
-#define CHAMBER_TITLES ((int*) 0x0143ec88)
+#define CHAMBER_TITLES ((int*) ((char*) txt_TextEntries + 0x4ac8))
 #else
 #define CHAMBER_FORM s_6ac994
 #define CHAMBER_TITLES ((int*) g_14a9de8)

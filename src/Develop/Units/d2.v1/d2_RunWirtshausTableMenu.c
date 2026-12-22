@@ -22,7 +22,9 @@ extern int g_14abb60;
  * localized name, then pumps the frame delay and dispatches the active dialog. */
 
 /* ADDRESS: GOLDTL 0x005a3820 */
+/* ADDRESS: GOLD 0x0059a640 */
 /* ADDRESS: GOLDDETL 0x005885a0 */
+/* ADDRESS: GOLDDE 0x0059a560 */
 void d2_RunWirtshausTableMenu(char* app)
 {
 #if !defined(REBREW_GOLDDETL)

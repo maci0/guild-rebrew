@@ -15,7 +15,13 @@ extern char io_LeftKeyDown;
 extern char io_UpKeyDown;
 #include <math.h>
 
+#if defined(REBREW_GOLD)
+void d3_TransposeMatrix4x4(int* src, int* dst);
+#define TRANSPOSE_MATRIX(out, in) d3_TransposeMatrix4x4((int*) (in), (int*) (out))
+#else
 float* __stdcall D3DXMatrixTranspose(float* out, const float* in);
+#define TRANSPOSE_MATRIX D3DXMatrixTranspose
+#endif
 void d3_SetNodePosition(char* p, int* v);
 
 extern int d3_CameraPanLastTick;
@@ -49,6 +55,7 @@ extern float g_773df4;
 #endif
 /* ADDRESS: GOLDTL 0x0052b720 */
 /* ADDRESS: GOLDDETL 0x00514440 */
+/* ADDRESS: GOLD 0x005263e0 */
 /* ADDRESS: GOLDDE 0x005263a0 */
 int d3_PanCameraFromInput(void)
 {
@@ -240,7 +247,7 @@ done:
 		f = f * 0.25;
 	}
 	step = d3_CameraPanSpeedScale * f * (d3_CameraHeightFraction * 1.5 + 0.6f);
-	D3DXMatrixTranspose(mat, (float*) ((char*) d3_ActiveCamera + 0x18c));
+	TRANSPOSE_MATRIX(mat, (float*) ((char*) d3_ActiveCamera + 0x18c));
 	d[0] = d3_CameraPanVelX * step * 1.1;
 	d[1] = d3_CameraPanVelY * step * 1.1;
 	q[0] = d3_UnitAxisVectors[0] * mat[0] + d3_UnitAxisVectors[1] * mat[4] + d3_UnitAxisVectors[2] * mat[8];

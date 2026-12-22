@@ -34,6 +34,7 @@ extern char* sv_ClickedObjekt;
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_player.h"
 /* clang-format on */
+extern char io_LastKeyScancode;
 extern pos14_7f4c00 gm_GameTime;
 
 int main_RunFrameLoop(void*, int);
@@ -47,6 +48,8 @@ void cm_SendCopyEntityData(Msg5a2db0* m);
  * office markers and dispatching on the active contact. */
 /* ADDRESS: GOLDTL 0x005a2db0 */
 /* ADDRESS: GOLDDETL 0x00587c30 */
+/* ADDRESS: GOLDDE 0x00599af0 */
+/* ADDRESS: GOLD 0x00599bd0 */
 void d2_RunWirtshausContactMenu(char* target, char* actor)
 {
 	Msg5a2db0 m;

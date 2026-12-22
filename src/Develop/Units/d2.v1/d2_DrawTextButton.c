@@ -95,9 +95,9 @@ void d2_DrawTextButton(int slotIndex, int surface)
 
 	d2_SetClipRect(
 		*(short*) (slot + 0x10) + leftGlyph->width - 1,
-		*(int*) 0x6f045c,
+		d2_ClipTop,
 		*(short*) (slot + 0x10) + leftGlyph->width + innerWidth,
-		*(int*) 0x5fed60
+		d2_ClipBottom
 	);
 	i = 0;
 	if (0.0 < (double) (innerWidth / middleGlyph->width) + 0.5) {
@@ -114,7 +114,7 @@ void d2_DrawTextButton(int slotIndex, int surface)
 	}
 	d2_RenderWrappedText(
 		*(short*) (slot + 0x10),
-		((leftGlyph->height >> 1) - *(int*) 0xf8f084 / 2) + 1 + *(short*) (slot + 0x12),
+		((leftGlyph->height >> 1) - d2_FontHeight / 2) + 1 + *(short*) (slot + 0x12),
 		*(short*) (slot + 0x14),
 		*(short*) (slot + 0x16),
 		surface,

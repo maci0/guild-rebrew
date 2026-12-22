@@ -15,6 +15,8 @@ HE_ACTION_RECORD* he_StartHandlungSearch(int, int, int);
 
 /* ADDRESS: GOLDTL 0x0054c800 */
 /* ADDRESS: GOLDDETL 0x00532ca0 */
+/* ADDRESS: GOLDDE 0x00544630 */
+/* ADDRESS: GOLD 0x00544880 */
 void he_StartCourtship(char* e)
 {
 	ENTITY_SLOT* a;

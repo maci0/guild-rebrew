@@ -16,21 +16,21 @@ void ch_RunAnimationScript();
 #ifdef REBREW_GOLD
 #define VA_40D130 ((int) PlayCharacterAniScriptInt)
 #else
-#define VA_40D130 0x40d130
+#define VA_40D130 ((int) PlayCharacterAniScriptInt)
 #endif
 
 #ifdef REBREW_GOLD
 #define VA_40CFB0 ((int) ch_RunAnimationScript)
 #define VA_40CFF0 ((int) PlayCharacterAniScript)
 #else
-#define VA_40CFB0 0x40cfb0
-#define VA_40CFF0 0x40cff0
+#define VA_40CFB0 ((int) ch_RunAnimationScript)
+#define VA_40CFF0 ((int) PlayCharacterAniScript)
 #endif
 
 #ifdef REBREW_GOLD
 #define VA_40CEE0 ((int) PlayCharacterAniSound)
 #else
-#define VA_40CEE0 0x40cee0
+#define VA_40CEE0 ((int) PlayCharacterAniSound)
 #endif
 
 /* PlayCharacterAniSound(): queues a character animation task with a sound;

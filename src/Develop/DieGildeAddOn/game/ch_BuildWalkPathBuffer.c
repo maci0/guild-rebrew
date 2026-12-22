@@ -23,7 +23,7 @@ int ch_DownsamplePath(char* flags, PairRun* src, PathPt* dst, char* scale);
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x4081c0: addresses read from its body (D18) */
 #define ADDR_675AD8 ((int) "ch_t:waypoints")
 #else
-#define ADDR_675AD8 0x675ad8
+#define ADDR_675AD8 ((int) "ch_t:waypoints")
 #endif
 #if defined(REBREW_GOLD)
 extern unsigned int g_14696e0;

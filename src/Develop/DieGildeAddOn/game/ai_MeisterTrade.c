@@ -3,7 +3,7 @@
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #if defined(REBREW_GOLDDETL)
-#define MEISTER_TRADE_ADDR_7F4CA2 0x79cd42
+#define MEISTER_TRADE_ADDR_7F4CA2 ((int) gm_EntitySlotTable + 0x2)
 #define MEISTER_TRADE_ADDR_7F4CA0 ((int) gm_EntitySlotTable)
 #define MEISTER_TRADE_ADDR_7F4CA4 0x79cd44
 #define MEISTER_TRADE_ADDR_AED32C ((int) &cm_PacketDeltaBase)
@@ -22,7 +22,7 @@
 	((int) "ai_MeisterTrade(): Fake-Verkauf in \"%s\" von %li Einheiten %s, weil kein Marktlager")
 #define MEISTER_TRADE_ADDR_67E4B8 ((int) "Einkauf von %li Einheiten %s")
 #elif defined(REBREW_GOLD)
-#define MEISTER_TRADE_ADDR_7F4CA2 0x770b82
+#define MEISTER_TRADE_ADDR_7F4CA2 ((int) gm_EntitySlotTable + 0x2)
 #define MEISTER_TRADE_ADDR_7F4CA0 ((int) gm_EntitySlotTable)
 #define MEISTER_TRADE_ADDR_7F4CA4 0x770b84
 #define MEISTER_TRADE_ADDR_AED32C ((int) &cm_PacketDeltaBase)
@@ -41,7 +41,7 @@
 	((int) "ai_MeisterTrade(): Fake-Verkauf in \"%s\" von %li Einheiten %s, weil kein Marktlager")
 #define MEISTER_TRADE_ADDR_67E4B8 ((int) "Einkauf von %li Einheiten %s")
 #else
-#define MEISTER_TRADE_ADDR_7F4CA2 0x7f4ca2
+#define MEISTER_TRADE_ADDR_7F4CA2 ((int) gm_EntitySlotTable + 0x2)
 #define MEISTER_TRADE_ADDR_7F4CA0 ((int) gm_EntitySlotTable)
 #define MEISTER_TRADE_ADDR_7F4CA4 0x7f4ca4
 #define MEISTER_TRADE_ADDR_AED32C ((int) &cm_PacketDeltaBase)
@@ -76,6 +76,7 @@
 
 #include <stdio.h>
 #include <string.h>
+extern char gm_EntitySlotTable[];
 extern char ai_ProductionGoodsPlans[];
 extern char ai_ResourceRequests[];
 extern char gm_EntitySlotTable[];

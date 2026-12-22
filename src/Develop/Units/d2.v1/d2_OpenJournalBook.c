@@ -2,9 +2,11 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
+#include "Develop/client_types.h"
 
 #include <stdio.h>
 #include <string.h>
+extern D2_FORM_RECORD d2_Forms[];
 extern char str_Aufklappen_s[13];
 extern char str_Buch_Seite_i_oben_ns_nm[24];
 extern char str_Buch_Seite_i_unten_ns_nm[25];
@@ -16,7 +18,7 @@ extern void d3_SetFogEnabled(int on);
 extern void sb_PlayVoice(int bank, char* name, int loop, int pan, int vol, int fade_in, int repeat_interval);
 
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x51d530: addresses read from its body (D18) */
-#define D2_BOOK_FORM_TABLE_BASE 0xfdd744
+#define D2_BOOK_FORM_TABLE_BASE ((int) d2_Forms + 0x1a4)
 #else
 #define D2_BOOK_FORM_TABLE_BASE 0x10382e4
 #endif

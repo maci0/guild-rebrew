@@ -7,7 +7,7 @@ extern int gm_MapBuildingCatToGuildSlot(int k);
 #ifdef REBREW_GOLD
 #define VA_507910 ((int) gm_MapBuildingCatToGuildSlot)
 #else
-#define VA_507910 0x507910
+#define VA_507910 ((int) gm_MapBuildingCatToGuildSlot)
 #endif
 
 /* ADDRESS: GOLD 0x005048e0 */

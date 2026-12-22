@@ -17,6 +17,7 @@ int gm_IsNpcEntityState(char* a)
 /* Both TL clients keep the entity pointer in ECX across the adjacent helper. */
 /* ADDRESS: GOLDTL 0x0047d240 */
 /* ADDRESS: GOLDDETL 0x0046c200 */
+/* ADDRESS: GOLDDE 0x0047dd90 */
 int ai_IsEntityTurnActive(char* entity)
 {
 	int client_socket;

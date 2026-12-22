@@ -7,6 +7,8 @@ int RegisterStatusText(char*, int, int);
 void d2_RunEhrerbietungDialog(void*);
 /* ADDRESS: GOLDTL 0x005e6840 */
 /* ADDRESS: GOLDDETL 0x005c7b00 */
+/* ADDRESS: GOLDDE 0x005d9a80 */
+/* ADDRESS: GOLD 0x005d9bd0 */
 void d2_RunContactMenu(void* a)
 {
 	int x = 0, y = 0;

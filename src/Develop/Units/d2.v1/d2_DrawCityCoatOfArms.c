@@ -2,6 +2,7 @@
 
 #include <stdio.h>
 #include <string.h>
+extern char* txt_TextEntries[];
 
 struct NT_SESSION_INFO {
 	short a;
@@ -29,15 +30,15 @@ int d2_FindResourceByName(char* name);
 int d2_AddElementToWindow(int, int, int, int);
 
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x578eb0: native addresses 0x578ec6, 0x578fbc, 0x578fc7 */
-#define ADDR_14B5D34 0x145ac94
+#define ADDR_14B5D34 ((int) txt_TextEntries + 0x10a14)
 #define ADDR_6A9BB8 "%s: %d"
 #define D2_CTRL_ARR ((D2_CONTROL_TL*) (d2_Controls))
 #elif defined(REBREW_GOLD)
-#define ADDR_14B5D34 0x144abd4
+#define ADDR_14B5D34 ((int) txt_TextEntries + 0x10a14)
 #define ADDR_6A9BB8 "%s: %d"
 #define D2_CTRL_ARR ((D2_CONTROL_GOLD*) d2_Controls)
 #else
-#define ADDR_14B5D34 0x14b5d34
+#define ADDR_14B5D34 ((int) txt_TextEntries + 0x10a14)
 #define ADDR_6A9BB8 "%s: %d"
 #define D2_CTRL_ARR ((D2_CONTROL_TL*) (d2_Controls))
 #endif

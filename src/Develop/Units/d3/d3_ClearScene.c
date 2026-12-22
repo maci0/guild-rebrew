@@ -4,6 +4,11 @@
 extern char d3_SceneRootSentinel[];
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/client_types.h"
+extern char d3_Universes[];
+extern char* d3_MegaCamera;
+extern int d3_FrontViewCamera;
+extern int d3_TopViewCamera;
 /* clang-format on */
 void d3_DisposeObject(void*);
 void d3_DestroyEffect(void*);
@@ -44,8 +49,8 @@ void d3_ClearScene(void)
 	*(int*) 0x633b20 = 0;
 	*(int*) 0x633b24 = 0;
 	*(float*) 0x5fcc74 = 200.0f;
-	*(float*) 0x5fcc78 = 200.0f;
-	*(float*) 0x5fcc7c = 200.0f;
+	*(float*) &d3_SceneAmbientColor = 200.0f;
+	*(float*) ((char*) &d3_SceneAmbientColor + 0x4) = 200.0f;
 	*(float*) 0x5fcc80 = 200.0f;
 	for (p = (unsigned int*) 0xfba968; (int) p < 0xfba9b0; p += 3) {
 		p[-2] = 0;
@@ -100,18 +105,18 @@ void d3_ClearScene(void)
 		/* clang-format on */
 #endif
 	}
-	*(int*) 0x6338c4 = 0;
+	*(int*) &d3_MegaCamera = 0;
 	*(int*) 0x6338c0 = 0;
-	*(int*) 0x6338bc = 0;
-	*(int*) 0x6338b8 = 0;
+	d3_FrontViewCamera = 0;
+	d3_TopViewCamera = 0;
 	d3_InitSceneCameras();
 	offset = d3_CurrentContextIndex * 0x3e0;
 	*(int*) (offset + 0xfd7c24) = 0;
-	*(int*) 0x63349c = 0;
+	d3_UniverseStateFlags = 0;
 	*(int*) 0x5fb5c0 = 4;
 	*(int*) 0x5fb5c4 = 0xf;
 	*(int*) (offset + 0xfd7c20) = 0;
 	*(char*) (offset + 0xfd7f75) = 0;
 	*(char*) (offset + 0xfd7f74) = 0;
-	*(char*) (offset + 0xfd7ba0) = 0;
+	*(char*) (offset + ((int) d3_Universes)) = 0;
 }

@@ -75,7 +75,7 @@ extern unsigned char g_slot_table[];
 #define SUMMARY_BLACK str_BLACK
 #define SUMMARY_VOICE str_RollenKurz_s_01
 #define SUMMARY_WINDOW_STRIDE 0x3c4
-#define SUMMARY_SCROLL_FIELD 0xf8f384
+#define SUMMARY_SCROLL_FIELD ((int) d2_Windows + 0x264)
 #define SUMMARY_ACCEPT_ACTION 0
 #define SUMMARY_TAX_FORMAT 0x6253b8
 #else
@@ -86,9 +86,9 @@ extern char str_L_s_i_R_T_A[18];
 #define SUMMARY_ACCEPT_ACTION 2
 #define SUMMARY_TAX_FORMAT ((int) str_L_s_i_R_T_A)
 #if defined(REBREW_GOLDDETL)
-#define SUMMARY_SCROLL_FIELD 0xfbb614
+#define SUMMARY_SCROLL_FIELD ((int) d2_Windows + 0x274)
 #else
-#define SUMMARY_SCROLL_FIELD 0x10161b4
+#define SUMMARY_SCROLL_FIELD ((int) d2_Windows + 0x274)
 #endif
 #endif
 #define SUMMARY_INCOME_A ((int) (gm_EntitySlotTable + 0x1a4))
@@ -100,6 +100,8 @@ extern char str_L_s_i_R_T_A[18];
 #define ADDR_7F4E09 ((int) (gm_EntitySlotTable + 0x169))
 /* Keep this include here to preserve compiler declaration order. */
 #include "Develop/DieGildeAddOn/game/tax_slots.h"
+#include "Develop/client_types.h"
+extern Win_1015f40 d2_Windows[0x60];
 extern int gm_CurrentYear;
 extern unsigned char* d2_CreateOverlaySprite(int, int, int, int, char*, int, int);
 /* ADDRESS: GOLD 0x00539ad0 */

@@ -8,6 +8,8 @@ extern char str_empty[];
 
 /* ADDRESS: GOLDTL 0x0057f9a0 */
 /* ADDRESS: GOLDDETL 0x00565740 */
+/* ADDRESS: GOLDDE 0x00577110 */
+/* ADDRESS: GOLD 0x005773d0 */
 void cm_SendPlayerReturnToBuilding(int unused)
 {
 	char* cursor;

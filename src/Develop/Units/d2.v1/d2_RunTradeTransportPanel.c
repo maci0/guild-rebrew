@@ -152,6 +152,8 @@ extern int d2_RoutingCategoryLabels[];
 extern unsigned char cm_LastCartEscortCount;
 #include "Develop/Units/d2.v1/gold_window.h"
 #include "Develop/client_types.h"
+extern D2_FORM_RECORD d2_Forms[];
+extern char* txt_TextEntries[];
 extern float flt_0_008;
 extern int d2_InfoPanelChildWindowId;
 extern int d2_PendingTradeCartCostDelta;
@@ -170,15 +172,15 @@ extern char* d2_SelectedBuilding;
 #define ADDR_778DB0 0x6f4f70
 #define ADDR_7796F0 0x6f58b0
 #define ADDR_7798B0 0x6f5a70
-#define ADDR_1038148 0xfb1028
-#define TRADE_NEW_CART_TEXT 0x143a504
-#define TRADE_REPAIR_TEXT 0x143a508
-#define TRADE_DESTINATION_TEXT 0x143a50c
-#define TRADE_SELL_TEXT 0x143a510
+#define ADDR_1038148 ((int) d2_Forms + 0x8)
+#define TRADE_NEW_CART_TEXT ((int) txt_TextEntries + 0x344)
+#define TRADE_REPAIR_TEXT ((int) txt_TextEntries + 0x348)
+#define TRADE_DESTINATION_TEXT ((int) txt_TextEntries + 0x34c)
+#define TRADE_SELL_TEXT ((int) txt_TextEntries + 0x350)
 #define TRADE_STALL_BUTTON_TEXTS 0x143a588
-#define ADDR_14A5704 0x143a5a4
-#define TRADE_ITEM_NAMES 0x143c860
-#define TRADE_ITEM_SUFFIX 0x144a160
+#define ADDR_14A5704 ((int) txt_TextEntries + 0x3e4)
+#define TRADE_ITEM_NAMES ((int) txt_TextEntries + 0x26a0)
+#define TRADE_ITEM_SUFFIX ((int) txt_TextEntries + 0xffa0)
 #define TRADE_ROUTE_FLAG_CLEAR_TEXT 0x144ad68
 #define TRADE_ROUTE_FLAG_SET_TEXT 0x144ad6c
 #define TRADE_SELECTED_UI_FLAGS 0x6f231c

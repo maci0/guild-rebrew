@@ -3,6 +3,7 @@
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/vfs/vfs.h"
+extern char* txt_TextEntries[];
 /* clang-format on */
 extern char str_gate[5];
 extern char str_s_s[6];
@@ -18,17 +19,17 @@ extern char* lpObjektePROT;
 extern int d2_LastTextWidth;
 extern int d2_LastTextHeight;
 void d2_AddDirtyRect(int x, int y, int w, int h);
-#define UPGRADE_14A5530 0x143a3d0
-#define UPGRADE_TYPE_NAMES 0x143c860
+#define UPGRADE_14A5530 ((int) txt_TextEntries + 0x210)
+#define UPGRADE_TYPE_NAMES ((int) txt_TextEntries + 0x26a0)
 #define UPGRADE_BUILDING_NAMES ((char*) d2_ObjektNameTable - 0x1468)
 #elif defined(REBREW_GOLDDETL)
-#define UPGRADE_14A5530 0x144a490
-#define UPGRADE_TYPE_NAMES 0x144c920
-#define UPGRADE_BUILDING_NAMES 0x144b4b8
+#define UPGRADE_14A5530 ((int) txt_TextEntries + 0x210)
+#define UPGRADE_TYPE_NAMES ((int) txt_TextEntries + 0x26a0)
+#define UPGRADE_BUILDING_NAMES ((int) txt_TextEntries + 0x1238)
 #else
-#define UPGRADE_14A5530 0x14a5530
-#define UPGRADE_TYPE_NAMES 0x14a79c0
-#define UPGRADE_BUILDING_NAMES 0x14a6558
+#define UPGRADE_14A5530 ((int) txt_TextEntries + 0x210)
+#define UPGRADE_TYPE_NAMES ((int) txt_TextEntries + 0x26a0)
+#define UPGRADE_BUILDING_NAMES ((int) txt_TextEntries + 0x1238)
 #endif
 
 typedef struct UpgradeWareRecord {

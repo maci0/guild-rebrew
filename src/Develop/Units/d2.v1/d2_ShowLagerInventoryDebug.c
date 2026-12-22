@@ -41,7 +41,7 @@ void d2_ShowLagerInventoryDebug(void)
 			d2_CurrentWindowId = window_id;
 			io_AppendText(str_dollar_C);
 			/* First stock slot + 0x1c. The linked market table is a stub. */
-			town_slot_start = (char*) 0x85abac;
+			town_slot_start = (char*) ((char*) gm_MarketStockTable + 0x1c);
 			town = gm_TownTable;
 			do {
 				if (*town == 0) {

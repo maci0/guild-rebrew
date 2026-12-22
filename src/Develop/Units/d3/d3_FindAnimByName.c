@@ -10,7 +10,7 @@ char* d3_FindAnimByName(const char* name)
 	char* node;
 
 	node = *(char**) 0xfc26e0;
-	while (node != (char*) 0xfe7440) {
+	while (node != (char*) d3_AnimListSentinel) {
 		if (stricmp(name, node) == 0) {
 			return node;
 		}

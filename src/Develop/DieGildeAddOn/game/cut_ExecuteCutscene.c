@@ -5,6 +5,16 @@
 
 #include <stdio.h>
 #include <string.h>
+extern char d2_UiCenterScale[];
+extern char d3_FloorFogClampEnabled;
+extern char* cm_PacketDeltaBase;
+extern float d3_FogDistanceScale;
+extern float d3_ProjectionDist;
+extern int cut_SkipMode;
+extern int d2_HudVisibleFlag;
+extern int d3_FogDensitySetting;
+extern int d3_ViewportZFar;
+extern void cut_UpdateClock(void);
 
 extern double dbl_6640e8;
 extern double dbl_6629c8;
@@ -34,74 +44,74 @@ void cm_AppendCommandSyncField(int a, int b, char* c, int* d);
 void cut_ExecuteCutscene(int* event)
 {
 #if defined(REBREW_GOLDDETL)
-#define CUT_SCENE_VA_4E4A60 0x4d1400
+#define CUT_SCENE_VA_4E4A60 ((int) cut_UpdateClock)
 #define CUT_SCENE_VA_66291C 0x61583c
 #define CUT_SCENE_VA_662D98 0x615c98
-#define CUT_SCENE_VA_675308 0x620280
+#define CUT_SCENE_VA_675308 ((int) &ch_GameWalkSpeedScale)
 #define CUT_SCENE_VA_6791C8 0x623ef0
-#define CUT_SCENE_VA_67A964 0x625544
-#define CUT_SCENE_VA_67D368 0x627b70
-#define CUT_SCENE_VA_67D67C 0x627e84
+#define CUT_SCENE_VA_67A964 ((int) &d3_FogDistanceScale)
+#define CUT_SCENE_VA_67D368 ((int) d2_UiCenterScale)
+#define CUT_SCENE_VA_67D67C ((int) "BLACK")
 #define CUT_SCENE_VA_68BFB8 0x6365f0
-#define CUT_SCENE_VA_68BFBC 0x6365f4
-#define CUT_SCENE_VA_68BFC0 0x6365f8
+#define CUT_SCENE_VA_68BFBC ((int) &cut_TurnDurationTicks)
+#define CUT_SCENE_VA_68BFC0 ((int) &cut_DuelHudFormId)
 #define CUT_SCENE_VA_68D58C 0x637b80
 #define CUT_SCENE_VA_68D5B0 0x637ba4
 #define CUT_SCENE_VA_68D5C8 0x637bbc
 #define CUT_SCENE_VA_68D5EC 0x637be0
 #define CUT_SCENE_VA_68D604 0x637bf8
-#define CUT_SCENE_VA_6A2BE0 0x64d118
-#define CUT_SCENE_VA_6A3764 0x64db34
-#define CUT_SCENE_VA_6A3768 0x64db38
-#define CUT_SCENE_VA_6A376C 0x64db3c
-#define CUT_SCENE_VA_6A3770 0x64db40
+#define CUT_SCENE_VA_6A2BE0 ((int) &d2_HudVisibleFlag)
+#define CUT_SCENE_VA_6A3764 ((int) &d3_ViewportLeft_2)
+#define CUT_SCENE_VA_6A3768 ((int) &d3_ViewportTop_2)
+#define CUT_SCENE_VA_6A376C ((int) &d3_ViewportRight_2)
+#define CUT_SCENE_VA_6A3770 ((int) &d3_ViewportBottom_2)
 #define CUT_SCENE_VA_6B5C34 0x65ef54
-#define CUT_SCENE_VA_6B8010 0x661330
-#define CUT_SCENE_VA_6B8061 0x661381
-#define CUT_SCENE_VA_6B8300 0x661620
+#define CUT_SCENE_VA_6B8010 ((int) &d3_CurrentContextIndex)
+#define CUT_SCENE_VA_6B8061 ((int) &d3_FloorFogClampEnabled)
+#define CUT_SCENE_VA_6B8300 ((int) &d3_CurrentFloor)
 #define CUT_SCENE_VA_6B89C0 0x661ce0
-#define CUT_SCENE_VA_772F2C 0x71c24c
-#define CUT_SCENE_VA_772F3C 0x71c25c
+#define CUT_SCENE_VA_772F2C ((int) &cut_DuelTurnCounter)
+#define CUT_SCENE_VA_772F3C ((int) &cut_SkipMode)
 #define CUT_SCENE_VA_772F40 0x71c260
 #define CUT_SCENE_VA_772F50 0x71c270
-#define CUT_SCENE_VA_7746C4 0x71d7e0
-#define CUT_SCENE_VA_7746C8 0x71d7e4
-#define CUT_SCENE_VA_7747B0 0x71d8d0
-#define CUT_SCENE_VA_774970 0x71da90
-#define CUT_SCENE_VA_77666C 0x71f78c
+#define CUT_SCENE_VA_7746C4 ((int) &d2_VisitedBuilding)
+#define CUT_SCENE_VA_7746C8 ((int) &d2_InteriorBuilding)
+#define CUT_SCENE_VA_7747B0 ((int) &gm_ClientModeFlags)
+#define CUT_SCENE_VA_774970 ((int) &gm_LocalPlayerSlot)
+#define CUT_SCENE_VA_77666C ((int) &d3_FogDensitySetting)
 #define CUT_SCENE_VA_7E3A40 0x78bd40
 #define CUT_SCENE_VA_7E3A44 0x78bd44
 #define CUT_SCENE_VA_7E3A48 0x78bd48
-#define CUT_SCENE_VA_7E3A50 0x78bd50
+#define CUT_SCENE_VA_7E3A50 ((int) d3_CameraTargetRotation)
 #define CUT_SCENE_VA_7E3A54 0x78bd54
 #define CUT_SCENE_VA_7E3A58 0x78bd58
-#define CUT_SCENE_VA_7E46AC 0x78c7f8
-#define CUT_SCENE_VA_7F4CA0 0x79cd40
+#define CUT_SCENE_VA_7E46AC ((int) &main_LoopFlags)
+#define CUT_SCENE_VA_7F4CA0 ((int) gm_EntitySlotTable)
 #define CUT_SCENE_VA_9A9648 0x9516d0
 #define CUT_SCENE_VA_9B0020 0x9580a0
 #define CUT_SCENE_VA_9B0940 0x9587c0
 #define CUT_SCENE_VA_9B0E00 0x958c80
 #define CUT_SCENE_VA_9B0E20 0x958ca0
 #define CUT_SCENE_VA_9B43E0 0x95c260
-#define CUT_SCENE_VA_AED32C 0xa94eec
-#define CUT_SCENE_VA_100F8C0 0xfb6d60
-#define CUT_SCENE_VA_1015EA0 0xfbb300
-#define CUT_SCENE_VA_1040480 0xfe58e0
+#define CUT_SCENE_VA_AED32C ((int) &cm_PacketDeltaBase)
+#define CUT_SCENE_VA_100F8C0 ((int) d2_HoverTextBuffer)
+#define CUT_SCENE_VA_1015EA0 ((int) &d2_Controls)
+#define CUT_SCENE_VA_1040480 ((int) &d2_DirtyMaxX)
 #define CUT_SCENE_VA_1040484 0xfe58e4
-#define CUT_SCENE_VA_1040488 0xfe58e8
+#define CUT_SCENE_VA_1040488 ((int) &d2_DirtyMinX)
 #define CUT_SCENE_VA_104048C 0xfe58ec
 #define CUT_SCENE_VA_1040490 0xfe58f0
 #define CUT_SCENE_VA_1040494 0xfe58f4
-#define CUT_SCENE_VA_10421A0 0xfe74a0
-#define CUT_SCENE_VA_10432A4 0xfe81a4
+#define CUT_SCENE_VA_10421A0 ((int) &d3_ViewportZFar)
+#define CUT_SCENE_VA_10432A4 ((int) &d3_ProjectionDist)
 #define CUT_SCENE_VA_10529C8 0xff78c8
 #define CUT_SCENE_CONTROL_COUNT 0x300
 #define CUT_SCENE_DISPLAY_FLAGS 0x10080
 #else
-#define CUT_SCENE_VA_4E4A60 0x4e4a60
+#define CUT_SCENE_VA_4E4A60 ((int) cut_UpdateClock)
 #define CUT_SCENE_VA_66291C 0x66291c
 #define CUT_SCENE_VA_662D98 0x662d98
-#define CUT_SCENE_VA_675308 0x675308
+#define CUT_SCENE_VA_675308 ((int) &ch_GameWalkSpeedScale)
 #define CUT_SCENE_VA_6791C8 0x6791c8
 #define CUT_SCENE_VA_67A964 0x67a964
 #define CUT_SCENE_VA_67D368 0x67d368

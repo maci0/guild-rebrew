@@ -1,5 +1,6 @@
 /* clang-format off */
 #include "Develop/Units/d8_vesa/d3d_device_view.h"
+extern int d3_ViewportRect[4];
 /* clang-format on */
 extern void* g_633418;
 extern int g_14661a4;
@@ -99,12 +100,12 @@ void d3_SetRenderMaterialState(unsigned char, unsigned char, int, unsigned char,
 extern int d3_ViewportRect[4];
 #if defined(REBREW_GOLDDETL)
 #define SKY_VIEW_TOP 0xfe7874
-#define SKY_VIEW_RIGHT 0xfe7878
-#define SKY_VIEW_BOTTOM 0xfe787c
+#define SKY_VIEW_RIGHT ((int) d3_ViewportRect + 0x8)
+#define SKY_VIEW_BOTTOM ((int) d3_ViewportRect + 0xc)
 #else
 #define SKY_VIEW_TOP 0x1042574
-#define SKY_VIEW_RIGHT 0x1042578
-#define SKY_VIEW_BOTTOM 0x104257c
+#define SKY_VIEW_RIGHT ((int) d3_ViewportRect + 0x8)
+#define SKY_VIEW_BOTTOM ((int) d3_ViewportRect + 0xc)
 #endif
 /* ADDRESS: GOLDTL 0x00458e00 */
 /* ADDRESS: GOLDDETL 0x0044e5c0 */

@@ -1,3 +1,5 @@
+#include "Develop/client_types.h"
+extern Win_1015f40 d2_Windows[0x60];
 #if defined(REBREW_GOLD)
 int d2_SetForm(int k, int i);
 int io_AppendText(char* format_selector, ...);
@@ -191,7 +193,7 @@ void d2_PopulateBuildingSlotList(char* building, DialogState* st, unsigned int t
 
 	saved = 0;
 	if (type == (unsigned int) st->type) {
-		saved = *(int*) (0x1016198 + st->slot * 0x3cc);
+		saved = *(int*) (((int) d2_Windows + 0x258) + st->slot * 0x3cc);
 	}
 	d2_SetForm(st->handle, 2);
 	io_AppendText((char*) ((int) str_dollar_C));
@@ -240,8 +242,8 @@ void d2_PopulateBuildingSlotList(char* building, DialogState* st, unsigned int t
 			de->btn = -1;
 		}
 	}
-	*(int*) (0x1016198 + st->slot * 0x3cc) = saved;
-	*(int*) (0x1016198 + st->slot * 0x3cc + 0x1c) = 0x35;
+	*(int*) (((int) d2_Windows + 0x258) + st->slot * 0x3cc) = saved;
+	*(int*) (((int) d2_Windows + 0x258) + st->slot * 0x3cc + 0x1c) = 0x35;
 	d2_UpdateWindowScroll(st->slot);
 }
 #endif

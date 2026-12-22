@@ -17,15 +17,16 @@ void d2_SetForm(int, int);
 int io_AppendText(char*, ...);
 int io_FormatTextBuffer(void*, ...);
 #include "Develop/Units/d2.v1/d2_gui.h"
+extern char* txt_TextEntries[];
 extern int d2_WindowMetricsView[1];
 extern int he_GraveSlotTextIds[];
 extern int gm_PowerOfTwoMasks[];
 #if defined(REBREW_GOLD)
-#define HIRE_BTN_TEXT_ADDR 0x144ad84
+#define HIRE_BTN_TEXT_ADDR ((int) txt_TextEntries + 0x10bc4)
 #elif defined(REBREW_GOLDDETL)
-#define HIRE_BTN_TEXT_ADDR 0x145ae44
+#define HIRE_BTN_TEXT_ADDR ((int) txt_TextEntries + 0x10bc4)
 #else
-#define HIRE_BTN_TEXT_ADDR 0x14b5ee4
+#define HIRE_BTN_TEXT_ADDR ((int) txt_TextEntries + 0x10bc4)
 #endif
 #ifdef REBREW_GOLD
 #include "Develop/Units/d2.v1/gold_window.h"

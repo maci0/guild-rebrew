@@ -73,6 +73,7 @@ void d2_ShowStatusBanner(char*);
 int cm_RequestSysMessage(int, Msg*);
 void d2_DestroyForm(int);
 #include "Develop/Units/d2.v1/d2_gui.h"
+extern char* txt_TextEntries[];
 /* Gold native window/control/string operands verified at 0x005d4a70. */
 #if defined(REBREW_GOLD)
 #define NETWORK_SAVE_WINDOW_STATE(id) (*(int*) ((char*) d2_Windows + 0x250 + (id) * 0x3c4))
@@ -92,7 +93,7 @@ void d2_DestroyForm(int);
 #endif
 
 #if defined(REBREW_GOLD)
-#define g_14ac64c (*(char**) 0x14414ec)
+#define g_14ac64c (*(char**) ((char*) txt_TextEntries + 0x732c))
 #endif
 
 /* ADDRESS: GOLDDETL 0x005c24f0 */

@@ -11,6 +11,7 @@ void he_PostEntityMessage(int, int, char*, int, int, int);
 /* ADDRESS: GOLD 0x004bb590 */
 /* ADDRESS: GOLDTL 0x004bb980 */
 /* ADDRESS: GOLDDETL 0x004a99f0 */
+/* ADDRESS: GOLDDE 0x004bb590 */
 int gm_HandleMsg41ClearSickness(int* request)
 {
 	char buf[0x400];

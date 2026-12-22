@@ -13,9 +13,9 @@ extern int am_RunBuergermeisterUpgrade(void);
 #define VA_40D980 ((int) MoveCharacterCamera)
 #define VA_40DAC0 ((int) am_RunBuergermeisterUpgrade)
 #else
-#define VA_40CAE0 0x40cae0
-#define VA_40D980 0x40d980
-#define VA_40DAC0 0x40dac0
+#define VA_40CAE0 ((int) WalkToDummy)
+#define VA_40D980 ((int) MoveCharacterCamera)
+#define VA_40DAC0 ((int) PreloadSitMesh)
 #endif
 
 char* ch_QueueWalkToDummy(char*, char*);

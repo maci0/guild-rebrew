@@ -8,10 +8,10 @@ extern int ch_RenderSectorId;
 #define VA_6B5C54 ((int) &ch_PathGridSceneCache)
 #define VA_6B5C58 ((int) &ch_RenderContextSceneCache)
 #else
-#define VA_67530C 0x67530c
-#define VA_675310 0x675310
-#define VA_6B5C54 0x6b5c54
-#define VA_6B5C58 0x6b5c58
+#define VA_67530C ((int) &ch_RenderSceneId)
+#define VA_675310 ((int) &ch_RenderSectorId)
+#define VA_6B5C54 ((int) &ch_PathGridSceneCache)
+#define VA_6B5C58 ((int) &ch_RenderContextSceneCache)
 #endif
 
 #if defined(REBREW_GOLDDETL)

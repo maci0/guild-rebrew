@@ -26,10 +26,10 @@ extern char str_cur_res[8];
 #define INI_KEY_RES str_cur_res
 #define INI_DEF_STR str_Augsburg
 #else
-#define INI_CFG(off) (0x776660 + (off))
+#define INI_CFG(off) (((int) gm_EntitySlotTable + 0x5ae0) + (off))
 #define INI_KEY(off) ((char*) (0x6ad02c + (off)))
 #define INI_PATH io_IniLoadPath
-#define INI_ARR(off) (0x7e1fa0 + (off))
+#define INI_ARR(off) (((int) cm_StartingBonusChoices) + (off))
 #define INI_SEC_GFX str_ini_gfx_section
 #define INI_SEC_SND str_ini_sound_section
 #define INI_SEC_GAME str_ini_game_section

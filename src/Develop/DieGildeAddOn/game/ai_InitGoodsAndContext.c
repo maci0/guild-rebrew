@@ -1,3 +1,5 @@
+#include "Develop/DieGildeAddOn/game/game_timestamp.h"
+extern GAME_TIMESTAMP ai_LastTurnTimestamp;
 extern int g_f89580;
 extern int g_f89584;
 extern int g_f89594;
@@ -21,7 +23,7 @@ int ai_InitGoodsAndContext(void)
 {
 	g_f89580 = 0;
 	g_f89584 = 0;
-	sim_SetSyncParams(0xf89584, 6, 0, 0);
+	sim_SetSyncParams(((int) &ai_LastTurnTimestamp), 6, 0, 0);
 	g_f89594 = 0;
 	if (am_InitMethods() == 0) {
 		return 0;

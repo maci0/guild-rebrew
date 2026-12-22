@@ -7,6 +7,7 @@
 extern int d2_CityScrollMapDragEnabled;
 extern char* d2_SelectedRoutePointObj;
 #include <string.h>
+extern int d2_RadioGroupItems[1];
 
 void rt_FreeRoutePoints(void*);
 void d2_AddRoutePointMarker(void*, void*, void*, void*);
@@ -37,7 +38,7 @@ extern char* d2_TradeRouteDefaultName;
 #if defined(REBREW_GOLDDETL) /* German twins GOLDDETL 0x4ad980: paired native operands (D18) */
 #define ADDR_102CBC8 0xfd2028
 #else
-#define ADDR_102CBC8 0x102cbc8
+#define ADDR_102CBC8 ((int) d2_RadioGroupItems)
 #endif
 /* ADDRESS: GOLD 0x004bdaa0 */
 /* ADDRESS: GOLDTL 0x004be340 */

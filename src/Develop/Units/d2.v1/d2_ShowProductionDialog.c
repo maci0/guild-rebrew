@@ -74,7 +74,7 @@ typedef struct Msg59b {
 void d2_OpenPlayerBar(int, int);
 #define PRODUCTION_FORM_PATH "Handel\\Handel_PRODUKTION"
 #define D2_WIN_STRIDE 0x3c4
-#define D2_WIN_MARGIN(k, off) (*(int*) (0xf8f4b8 + (k) + (off)))
+#define D2_WIN_MARGIN(k, off) (*(int*) (((int) d2_Windows + 0x398) + (k) + (off)))
 #define D2_CTL_FONT(item) (((D2_CONTROL_GOLD*) d2_Controls)[(item)].font)
 #define D2_CENTER_DLG d2_CenterTopLevelWindows
 #define D2_INIT_PBAR d2_OpenPlayerBar

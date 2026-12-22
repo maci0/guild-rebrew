@@ -11,6 +11,7 @@
 extern char* g_entity_type_table;
 /* clang-format off */
 #include "Develop/Units/d2.v1/gold_window.h"
+extern char* txt_TextEntries[];
 /* clang-format on */
 #ifndef REBREW_GOLD
 extern GOLD_GUI_WINDOW d2_Windows[];
@@ -142,7 +143,7 @@ void d2_OpenTradeSearch(unsigned char* gebaeude)
 		((D2_CONTROL_GOLD*) d2_Controls)[h].value_1cc = 100;
 		((D2_CONTROL_GOLD*) d2_Controls)[h].value_1d0 = 0x10;
 		((D2_CONTROL_GOLD*) d2_Controls)[h].font = 0x54;
-		d2_SetControlText(h, *(int*) (0x143c860 + ids[count] * 8));
+		d2_SetControlText(h, *(int*) (((int) txt_TextEntries + 0x26a0) + ids[count] * 8));
 		handles[count] = h;
 		d2_SetElementEnabledVisibility(h, 1);
 	}

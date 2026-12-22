@@ -96,6 +96,8 @@ void ai_MeisterTrade(char*, char*);
 void ai_RequestProductionGoods(char*);
 void cm_SendCopyEntityData(char*);
 #include "Develop/DieGildeAddOn/game/he_action.h"
+extern char ai_MeisterDebugProdRecords[];
+extern int* rd_SupermapSceneSource;
 int cm_SendChainRecordLookup(
 	int entity_id,
 	char grid_x,
@@ -115,17 +117,17 @@ typedef struct Master47de Master47de;
 #define RESOURCE_SCENE_GRID 0xfd7c4c
 #define RESOURCE_SCENE_STRIDE 0x3e0
 #define RESOURCE_COPY_COUNT 0xf895bc
-#define RESOURCE_COPY_BUFFER 0xf89740
+#define RESOURCE_COPY_BUFFER ((int) ai_MeisterDebugProdRecords)
 #elif defined(REBREW_GOLDDETL)
 #define RESOURCE_SCENE_GRID 0xfe826c
 #define RESOURCE_SCENE_STRIDE 0x3dc
 #define RESOURCE_COPY_COUNT 0xfb577c
-#define RESOURCE_COPY_BUFFER 0xfb5900
+#define RESOURCE_COPY_BUFFER ((int) ai_MeisterDebugProdRecords)
 #else
-#define RESOURCE_SCENE_GRID 0x104336c
+#define RESOURCE_SCENE_GRID ((int) &rd_SupermapSceneSource)
 #define RESOURCE_SCENE_STRIDE 0x3dc
 #define RESOURCE_COPY_COUNT 0x100dc3c
-#define RESOURCE_COPY_BUFFER 0x100ddc0
+#define RESOURCE_COPY_BUFFER ((int) &ai_MeisterDebugState + 0x1a0)
 #endif
 
 /* ADDRESS: GOLDTL 0x0047f6b0 */

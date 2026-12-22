@@ -11,6 +11,8 @@ extern char str_CallUserFunctionExtended_Invalid_userfunction[];
  * for each active record whose owner differs from g_6b7e98's record. */
 /* ADDRESS: GOLDTL 0x0040c6d0 */
 /* ADDRESS: GOLDDETL 0x0040b4e0 */
+/* ADDRESS: GOLDDE 0x0040b7b0 */
+/* ADDRESS: GOLD 0x0040b7b0 */
 int KillLocalScripts(void)
 {
 	int i;

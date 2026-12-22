@@ -43,13 +43,14 @@ char* he_fn_Handlung(void);
 int d2_ShowGiftDialog(void*, void*);
 int __ftol(void);
 #include "Develop/Units/d2.v1/d2_gui.h"
+extern char* txt_TextEntries[];
 extern char str_minus[2];
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/gold_window.h"
 #define PLAYER_INFO_FLAG(id) (((D2_CONTROL_GOLD*) d2_Controls)[(id)].value_05c)
 #define PLAYER_INFO_WIDTH(id) (((D2_CONTROL_GOLD*) d2_Controls)[(id)].width)
 #define PLAYER_INFO_WINDOW_WIDTH (d2_Windows[d2_CurrentWindowId].width)
-#define PLAYER_INFO_PARTNER_LABEL (*(int*) 0x1441f24)
+#define PLAYER_INFO_PARTNER_LABEL (*(int*) ((char*) txt_TextEntries + 0x7d64))
 #else
 #define PLAYER_INFO_FLAG(id) (((D2_CONTROL_TL*) d2_Controls)[(id)].value_06c)
 #define PLAYER_INFO_WIDTH(id) (((D2_CONTROL_TL*) d2_Controls)[(id)].width)

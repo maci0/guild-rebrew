@@ -1,5 +1,7 @@
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/client_types.h"
+extern Win_1015f40 d2_Windows[0x60];
 /* clang-format on */
 extern char d2_FormPageWindows[];
 int d2_SelectFont(int);
@@ -25,8 +27,8 @@ void d2_DrawActiveFormLabels(void)
 			continue;
 		}
 		d2_DrawWordWrappedText(
-			*(int*) (0x1015f44 + idx),
-			*(int*) (0x1015f48 + idx) - 0x14,
+			*(int*) (((int) d2_Windows + 0x4) + idx),
+			*(int*) (((int) d2_Windows + 0x8) + idx) - 0x14,
 			0xa0,
 			0x60,
 			d2_ScreenSurface,

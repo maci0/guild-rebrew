@@ -2,7 +2,7 @@ extern char* d3snd_TrackedVoiceListHead;
 #ifdef REBREW_GOLD
 #define VA_772D34 ((int) &d3snd_TrackedVoiceListHead)
 #else
-#define VA_772D34 0x772d34
+#define VA_772D34 ((int) &d3snd_TrackedVoiceListHead)
 #endif
 
 #if defined(REBREW_GOLDDETL)

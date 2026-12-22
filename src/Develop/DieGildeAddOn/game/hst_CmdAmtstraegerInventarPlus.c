@@ -11,6 +11,8 @@ int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 
 /* ADDRESS: GOLDTL 0x004b0a90 */
 /* ADDRESS: GOLDDETL 0x0049edb0 */
+/* ADDRESS: GOLDDE 0x004b0950 */
+/* ADDRESS: GOLD 0x004b0950 */
 int hst_CmdAmtstraegerInventarPlus(int unused0, int unused1, char* arg)
 {
 	char* s;

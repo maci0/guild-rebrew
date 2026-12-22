@@ -14,6 +14,8 @@ void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, char*);
 void he_FreeAction(char*);
 
 /* ADDRESS: GOLDDETL 0x00537440 */
+/* ADDRESS: GOLDDE 0x00548de0 */
+/* ADDRESS: GOLD 0x00549030 */
 void he_RunBuildingDamageEvent(char* u)
 {
 	unsigned char* cand[16];

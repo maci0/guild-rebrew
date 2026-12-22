@@ -3,7 +3,7 @@ extern void d2_RunWeinschrankMenu(void);
 #ifdef REBREW_GOLD
 #define VA_5A4030 ((int) d2_RunWeinschrankMenu)
 #else
-#define VA_5A4030 0x5a4030
+#define VA_5A4030 ((int) d2_RunWeinschrankMenu)
 #endif
 
 extern char g_14abc4c[];

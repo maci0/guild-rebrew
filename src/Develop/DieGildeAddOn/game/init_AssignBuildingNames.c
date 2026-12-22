@@ -4,6 +4,7 @@
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 extern unsigned char* lpGebaeudeINST;
 #include "Develop/DieGildeAddOn/game/game_data.h"
+extern char* txt_TextEntries[];
 /* clang-format on */
 extern char str_empty[];
 extern char str_Building_name_too_long_s[27];
@@ -15,11 +16,11 @@ void ReportClientMessage(char*);
 
 #define BUILDING_NAME_FORMAT str_Building_name_too_long_s
 #if defined(REBREW_GOLD)
-#define BUILDING_NAME_TABLE 0x143b400
+#define BUILDING_NAME_TABLE ((int) txt_TextEntries + 0x1240)
 #elif defined(REBREW_GOLDDETL)
-#define BUILDING_NAME_TABLE 0x144b4c0
+#define BUILDING_NAME_TABLE ((int) txt_TextEntries + 0x1240)
 #else
-#define BUILDING_NAME_TABLE 0x14a6560
+#define BUILDING_NAME_TABLE ((int) txt_TextEntries + 0x1240)
 #endif
 
 /* ADDRESS: GOLDTL 0x00515010 */

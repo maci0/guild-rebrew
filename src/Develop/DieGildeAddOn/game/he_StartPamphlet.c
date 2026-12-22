@@ -22,6 +22,8 @@ extern pos14_7f4c00 gm_GameTime;
 
 /* ADDRESS: GOLDTL 0x0054c240 */
 /* ADDRESS: GOLDDETL 0x005326e0 */
+/* ADDRESS: GOLDDE 0x00544070 */
+/* ADDRESS: GOLD 0x005442c0 */
 void he_StartPamphlet(u8* action)
 {
 	char* target;

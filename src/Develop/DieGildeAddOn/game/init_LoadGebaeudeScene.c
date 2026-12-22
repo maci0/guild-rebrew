@@ -4,6 +4,7 @@
 
 #include <stdio.h>
 #include <string.h>
+extern void gm_AdvanceGameClock(void);
 extern char d3_Universes[];
 extern const float d3_ZeroVec4[4];
 extern int d3_CurrentContextIndex;
@@ -42,18 +43,18 @@ typedef struct {
 
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x4fbda0: addresses read from its body (D18) */
 #define ADDR_1043695 0xfe8595
-#define ADDR_538060 0x51f960
-#define ADDR_526BF0 0x50fea0
-#define ADDR_5105A0 0x4fb270
-#define ADDR_510BD0 0x4fb8a0
+#define ADDR_538060 ((int) gm_AdvanceGameClock)
+#define ADDR_526BF0 ((int) d2_UpdateProgressOverlay)
+#define ADDR_5105A0 ((int) d3_ResolveSceneObjectProtoId)
+#define ADDR_510BD0 ((int) d3_InitBuildingSceneAnimRates)
 #define ADDR_14D0020 0x1474f20
 #define ADDR_14D0C20 0x1475b20
 #else
 #define ADDR_1043695 0x1043695
-#define ADDR_538060 0x538060
-#define ADDR_526BF0 0x526bf0
-#define ADDR_5105A0 0x5105a0
-#define ADDR_510BD0 0x510bd0
+#define ADDR_538060 ((int) gm_AdvanceGameClock)
+#define ADDR_526BF0 ((int) d2_UpdateProgressOverlay)
+#define ADDR_5105A0 ((int) d3_ResolveSceneObjectProtoId)
+#define ADDR_510BD0 ((int) d3_InitBuildingSceneAnimRates)
 #define ADDR_14D0020 0x14d0020
 #define ADDR_14D0C20 0x14d0c20
 #endif

@@ -8,15 +8,16 @@ void cm_RequestTransferCurrencyNoKill(
 	int amount
 );
 #include "Develop/client_types.h"
+extern Card_1007ce0 gm_CardGameSlots[24];
 typedef Card_1007ce0 Card;
 
 /* The 0x180-byte native table is addressed literally; no data row owns it. */
 #ifdef REBREW_GOLD
-#define CARD_TABLE_8 0x00f83668
-#define CARD_TABLE_C 0x00f8366c
+#define CARD_TABLE_8 ((int) gm_CardGameSlots + 0x8)
+#define CARD_TABLE_C ((int) gm_CardGameSlots + 0xc)
 #else
-#define CARD_TABLE_8 0x01007ce8
-#define CARD_TABLE_C 0x01007cec
+#define CARD_TABLE_8 ((int) gm_CardGameSlots + 0x8)
+#define CARD_TABLE_C ((int) gm_CardGameSlots + 0xc)
 #endif
 /* ADDRESS: GOLDTL 0x004a7be0 */
 /* ADDRESS: GOLDDETL 0x00495f30 */

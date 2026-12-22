@@ -12,6 +12,7 @@ extern int gm_AllEntitiesControllable;
 #include "Develop/DieGildeAddOn/game/preset_character.h"
 #include "Develop/rebrew_globals.h"
 #include "Develop/rebrew_types.h"
+extern char* txt_TextEntries[];
 extern unsigned char g_slot_table[];
 
 int gm_RandomMod(unsigned short n);
@@ -38,9 +39,9 @@ void amt_InitRulerEntity(int type, int a, int b, char* rec);
 extern int gm_CurrentHumanFamilyCount;
 extern int gm_DynastySequenceCounter;
 #define CHARACTER_RELATION_FLAGS ((char*) gm_RelationDeltaMatrix)
-#define CHARACTER_MALE_NAMES 0x143ac5c
-#define CHARACTER_FEMALE_NAMES 0x143af70
-#define CHARACTER_SURNAMES 0x143b178
+#define CHARACTER_MALE_NAMES ((int) txt_TextEntries + 0xa9c)
+#define CHARACTER_FEMALE_NAMES ((int) txt_TextEntries + 0xdb0)
+#define CHARACTER_SURNAMES ((int) txt_TextEntries + 0xfb8)
 #define CHARACTER_ACTIVE_COUNT gm_ActiveCharacterCount
 #define CHARACTER_HUMAN_FAMILY_COUNT gm_CurrentHumanFamilyCount
 #define CHARACTER_FAMILY_SEQUENCE gm_DynastySequenceCounter
@@ -92,7 +93,7 @@ short gm_CreateCharacterEntity(
 			}
 		}
 	}
-	if (B((char*) 0x770b82 + idx * 0x21c, 0) == 0xf) {
+	if (B((char*) ((char*) gm_EntitySlotTable + 0x2) + idx * 0x21c, 0) == 0xf) {
 		(CHARACTER_ACTIVE_COUNT)--;
 	}
 	if (idx == 0x300) {

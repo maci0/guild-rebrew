@@ -16,7 +16,7 @@ void cut_CleanupCutscene(void);
 #ifdef REBREW_GOLD
 #define VA_4E4230 0x4e2910
 #else
-#define VA_4E4230 0x4e4230
+#define VA_4E4230 ((int) cut_SwitchEntityScene)
 #endif
 
 extern int cut_SkipMode;

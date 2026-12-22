@@ -6,20 +6,24 @@
  * compatible host (name, map, players, ping) and drive the modal dialog.
  */
 
-extern int d2_DialogButtonAction;                    /* 0x0100f1dc */
-extern char* d2_Controls;                            /* 0x01015ea0 */
-extern int g_14ac5e4;                                /* 0x014ac5e4 */
-extern int g_14ac614;                                /* 0x014ac614 */
-extern int g_14ac618;                                /* 0x014ac618 */
-extern int g_14ac61c;                                /* 0x014ac61c */
-extern int io_RightButtonReleased;                   /* 0x014ce8e0 */
-extern char io_LastKeyScancode;                      /* 0x014cf950 */
-extern int d2_CurrentElementId;                      /* 0x0067d370 */
-extern volatile unsigned int gm_GameTicks;           /* 0x006b7fac */
-extern int vfs_RootDir;                              /* 0x006b7fdc */
-extern int d2_CurrentWindowId;                       /* 0x00772514 */
-extern int d2_SuppressOverlay;                       /* 0x007725c8 */
+extern int d2_DialogButtonAction;          /* 0x0100f1dc */
+extern char* d2_Controls;                  /* 0x01015ea0 */
+extern int g_14ac5e4;                      /* 0x014ac5e4 */
+extern int g_14ac614;                      /* 0x014ac614 */
+extern int g_14ac618;                      /* 0x014ac618 */
+extern int g_14ac61c;                      /* 0x014ac61c */
+extern int io_RightButtonReleased;         /* 0x014ce8e0 */
+extern char io_LastKeyScancode;            /* 0x014cf950 */
+extern int d2_CurrentElementId;            /* 0x0067d370 */
+extern volatile unsigned int gm_GameTicks; /* 0x006b7fac */
+extern int vfs_RootDir;                    /* 0x006b7fdc */
+extern int d2_CurrentWindowId;             /* 0x00772514 */
+extern int d2_SuppressOverlay;             /* 0x007725c8 */
+#include "Develop/DieGildeAddOn/command/client_queued_packet.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h" /* 0x00774654 */
+#include "Develop/client_types.h"
+extern Win_1015f40 d2_Windows[0x60];
+extern int d2_RadioGroupItems[1];
 extern char str_rb[3];
 extern unsigned char gm_ClientModeFlags; /* 0x007747b0 */
 extern int lb_NetSessionFlags;           /* 0x009badc0 */
@@ -89,7 +93,7 @@ void d2_AssignElementFont(int, int);
 #define BROWSER_CONTROL_FLAGS 0x4c
 #define BROWSER_CONTROL_KIND 0x1c0
 #define BROWSER_WINDOW_STRIDE 0x3c4
-#define BROWSER_WINDOW_FONT 0xf8f38c
+#define BROWSER_WINDOW_FONT ((int) d2_Windows + 0x26c)
 #define BROWSER_RADIO_SELECTION 0xfa5aa8
 #define BROWSER_SESSION_BUFFER 0x936460
 #define BROWSER_SAVE_BUFFER 0x75e70a
@@ -100,39 +104,39 @@ extern char d2_WindowElementIdView[];
 #define BROWSER_CONTROL_KIND 0x1d0
 #define BROWSER_WINDOW_STRIDE 0x3cc
 #define BROWSER_WINDOW_FONT ((int) d2_WindowElementIdView)
-#define BROWSER_RADIO_SELECTION 0x102cbc8
+#define BROWSER_RADIO_SELECTION ((int) d2_RadioGroupItems)
 #define BROWSER_SESSION_BUFFER 0x9baa60
 #define BROWSER_SAVE_BUFFER 0x7e254a
 #endif
 
 /* One announced session, as nt_ListenForServerAnnouncements fills it. */
 typedef struct BrowserHost {
-	char address[0x16];             /* 0x00 */
-	char name[0x20];                /* 0x16 */
-	unsigned char player_limit;     /* 0x36 */
-	unsigned char player_count;     /* 0x37 */
-	char pad_38[2];                 /* 0x38 */
-	char save_name[0x20];           /* 0x3a */
-	char player_ids[0x22];          /* 0x5a: unaligned ints */
-	int size;                       /* 0x7c */
+	char address[0x16];         /* 0x00 */
+	char name[0x20];            /* 0x16 */
+	unsigned char player_limit; /* 0x36 */
+	unsigned char player_count; /* 0x37 */
+	char pad_38[2];             /* 0x38 */
+	char save_name[0x20];       /* 0x3a */
+	char player_ids[0x22];      /* 0x5a: unaligned ints */
+	int size;                   /* 0x7c */
 } BrowserHost;
 
 /* The savegame header fields the browser reads. */
 typedef struct BrowserSaveHeader {
-	int version;                    /* 0x00 */
-	char pad_04[0x2d];              /* 0x04 */
-	unsigned char player_count;     /* 0x31 */
-	char pad_32[0xe];               /* 0x32 */
-	char first_name[0x10];          /* 0x40 */
-	char last_name[0x10];           /* 0x50 */
-	unsigned char flags;            /* 0x60 */
-	char pad_61[2];                 /* 0x61 */
-	unsigned char map_or_speed;     /* 0x63 */
-	int start_year;                 /* 0x64 */
-	char pad_68[4];                 /* 0x68 */
-	unsigned char difficulty;       /* 0x6c */
-	char pad_6d[0xb];               /* 0x6d */
-	int player_ids[0x21];           /* 0x78 */
+	int version;                /* 0x00 */
+	char pad_04[0x2d];          /* 0x04 */
+	unsigned char player_count; /* 0x31 */
+	char pad_32[0xe];           /* 0x32 */
+	char first_name[0x10];      /* 0x40 */
+	char last_name[0x10];       /* 0x50 */
+	unsigned char flags;        /* 0x60 */
+	char pad_61[2];             /* 0x61 */
+	unsigned char map_or_speed; /* 0x63 */
+	int start_year;             /* 0x64 */
+	char pad_68[4];             /* 0x68 */
+	unsigned char difficulty;   /* 0x6c */
+	char pad_6d[0xb];           /* 0x6d */
+	int player_ids[0x21];       /* 0x78 */
 } BrowserSaveHeader;
 
 /* ADDRESS: GOLDTL 0x00539930 */

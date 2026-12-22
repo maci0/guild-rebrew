@@ -6,6 +6,7 @@ extern void cm_RequestCopyEntityData(int, int, int, int);
 /* ADDRESS: GOLD 0x004abe60 */
 /* ADDRESS: GOLDTL 0x004abf80 */
 /* ADDRESS: GOLDDETL 0x0049a2c0 */
+/* ADDRESS: GOLDDE 0x004abe60 */
 int ai_RunEhrerbietung(char* entity, char* action)
 {
 	unsigned short* p;

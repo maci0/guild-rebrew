@@ -106,11 +106,11 @@ extern char d2_WindowMetricsView[];
 extern char* txt_FireWorkerConfirmMsg;
 #define PERSONAL_CALLBACK ((int) d2_RunPersonalbuchDialog)
 #if defined(REBREW_GOLDDETL)
-#define ADDR_14ABBB0 0x1450b10
-#define ADDR_14ABBD4 0x1450b34
+#define ADDR_14ABBB0 ((int) txt_TextEntries + 0x6890)
+#define ADDR_14ABBD4 ((int) txt_TextEntries + 0x68b4)
 #else
-#define ADDR_14ABBB0 0x14abbb0
-#define ADDR_14ABBD4 0x14abbd4
+#define ADDR_14ABBB0 ((int) txt_TextEntries + 0x6890)
+#define ADDR_14ABBD4 ((int) txt_TextEntries + 0x68b4)
 #endif
 /* ADDRESS: GOLDTL 0x005b88b0 */
 /* ADDRESS: GOLDDETL 0x0059b0b0 */

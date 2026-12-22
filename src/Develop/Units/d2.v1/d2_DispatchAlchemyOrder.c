@@ -5,6 +5,7 @@ typedef unsigned short u16;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/alchemy_player_prototype.h"
 #include "Develop/DieGildeAddOn/command/command.h"
+extern char* txt_TextEntries[];
 /* clang-format on */
 
 struct BUILDING_RECORD;
@@ -16,17 +17,17 @@ int main_RunFrameLoop(int handler_fn, int flags);
 void cm_RequestMoveCredits(int destination_entity_id, int source_entity_id, char slot_kind, int amount);
 
 #if defined(REBREW_GOLD)
-#define AHM_ERR_BUSY_STR 0x144a2e0
-#define AHM_ORDER_NAME1_TBL 0x144a7a8
-#define AHM_ORDER_NAME2_TBL 0x144a80c
+#define AHM_ERR_BUSY_STR ((int) txt_TextEntries + 0x10120)
+#define AHM_ORDER_NAME1_TBL ((int) txt_TextEntries + 0x105e8)
+#define AHM_ORDER_NAME2_TBL ((int) txt_TextEntries + 0x1064c)
 #elif defined(REBREW_GOLDDETL)
-#define AHM_ERR_BUSY_STR 0x145a3a0
-#define AHM_ORDER_NAME1_TBL 0x145a868
-#define AHM_ORDER_NAME2_TBL 0x145a8cc
+#define AHM_ERR_BUSY_STR ((int) txt_TextEntries + 0x10120)
+#define AHM_ORDER_NAME1_TBL ((int) txt_TextEntries + 0x105e8)
+#define AHM_ORDER_NAME2_TBL ((int) txt_TextEntries + 0x1064c)
 #else
-#define AHM_ERR_BUSY_STR 0x14b5440
-#define AHM_ORDER_NAME1_TBL 0x14b5908
-#define AHM_ORDER_NAME2_TBL 0x14b596c
+#define AHM_ERR_BUSY_STR ((int) txt_TextEntries + 0x10120)
+#define AHM_ORDER_NAME1_TBL ((int) txt_TextEntries + 0x105e8)
+#define AHM_ORDER_NAME2_TBL ((int) txt_TextEntries + 0x1064c)
 #endif
 
 /* ADDRESS: GOLDTL 0x00584f00 */

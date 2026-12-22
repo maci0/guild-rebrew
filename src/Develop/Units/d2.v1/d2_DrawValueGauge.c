@@ -571,7 +571,7 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 #define d2_DefaultFont d2_DefaultFontId
 #define d2_MouseX (*(int*) 0xfb66e0)
 #define str_67d43c str_fmt_i_pct
-#define str_67d444 ((char*) 0x627c4c)
+#define str_67d444 ((char*) "%i")
 #endif
 	D2_GAUGE_DRAW_FRAME f;
 	int* e;

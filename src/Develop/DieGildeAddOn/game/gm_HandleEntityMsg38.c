@@ -4,6 +4,7 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
+extern char* lpObjektePROT;
 #pragma pack(push, 1)
 typedef struct Rec {
 	char type;
@@ -23,6 +24,7 @@ void he_PostEntityMessage(int, int, char*, int, int, int);
 
 /* ADDRESS: GOLDTL 0x004bb0b0 */
 /* ADDRESS: GOLDDETL 0x004a9120 */
+/* ADDRESS: GOLDDE 0x004bacc0 */
 int gm_HandleEntityMsg38(int* request)
 {
 	unsigned short* found[6];

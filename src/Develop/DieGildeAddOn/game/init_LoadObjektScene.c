@@ -72,7 +72,7 @@ void init_LoadObjektScene(int objectTypeIndex)
 		unsigned char* fadeSprite;
 
 		flags = (g_760638 & 0xfffffff7) | 0x100080;
-		fadeSprite = d2_CreateOverlaySprite(0, 0, g_fb9072, g_fb9070, 0x5fea18, 0x32, 1);
+		fadeSprite = d2_CreateOverlaySprite(0, 0, g_fb9072, g_fb9070, ((int) "BLACK"), 0x32, 1);
 		while ((*fadeSprite & 4) == 0) {
 			main_RunFrameLoop(0, flags);
 		}

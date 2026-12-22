@@ -1,6 +1,7 @@
 #include "Develop/Units/d2.v1/d2_window_scrollbar.h"
 
 #include <string.h>
+extern char* txt_TextEntries[];
 #pragma intrinsic(memset)
 
 /* ADDRESS: GOLDTL 0x00591c30 */
@@ -95,25 +96,25 @@ extern char io_LastKeyScancode;
 #define BOOKMARK_FORM_NAME 0x62aa38
 #define BOOKMARK_BUILDING_FORMAT 0x62aa2c
 #define BOOKMARK_ENTITY_FORMAT 0x62aa28
-#define BOOKMARK_SAVE_TEXT_SLOT 0x144236c
-#define BOOKMARK_CLEAR_TEXT_SLOT 0x1442368
-#define BOOKMARK_EMPTY_TEXT_SLOT 0x1442334
+#define BOOKMARK_SAVE_TEXT_SLOT ((int) txt_TextEntries + 0x81ac)
+#define BOOKMARK_CLEAR_TEXT_SLOT ((int) txt_TextEntries + 0x81a8)
+#define BOOKMARK_EMPTY_TEXT_SLOT ((int) txt_TextEntries + 0x8174)
 #elif defined(REBREW_GOLDDETL) /* German twins GOLDDETL 0x577b50, paired with GOLDTL operands (D18) */
 #define D2_CTRL_ARR ((D2_CONTROL_TL*) (*(int*) &d2_Controls))
 #define BOOKMARK_FORM_NAME 0x653cf8
 #define BOOKMARK_BUILDING_FORMAT 0x653cec
 #define BOOKMARK_ENTITY_FORMAT 0x653ce8
-#define BOOKMARK_SAVE_TEXT_SLOT 0x145242c
-#define BOOKMARK_CLEAR_TEXT_SLOT 0x1452428
-#define BOOKMARK_EMPTY_TEXT_SLOT 0x14523f4
+#define BOOKMARK_SAVE_TEXT_SLOT ((int) txt_TextEntries + 0x81ac)
+#define BOOKMARK_CLEAR_TEXT_SLOT ((int) txt_TextEntries + 0x81a8)
+#define BOOKMARK_EMPTY_TEXT_SLOT ((int) txt_TextEntries + 0x8174)
 #else
 #define D2_CTRL_ARR ((D2_CONTROL_TL*) (*(int*) &d2_Controls))
-#define BOOKMARK_FORM_NAME 0x6a9b54
+#define BOOKMARK_FORM_NAME ((int) "special\\geb_hotkeys")
 #define BOOKMARK_BUILDING_FORMAT 0x6a9b48
 #define BOOKMARK_ENTITY_FORMAT 0x6a9b44
-#define BOOKMARK_SAVE_TEXT_SLOT 0x14ad4cc
-#define BOOKMARK_CLEAR_TEXT_SLOT 0x14ad4c8
-#define BOOKMARK_EMPTY_TEXT_SLOT 0x14ad494
+#define BOOKMARK_SAVE_TEXT_SLOT ((int) txt_TextEntries + 0x81ac)
+#define BOOKMARK_CLEAR_TEXT_SLOT ((int) txt_TextEntries + 0x81a8)
+#define BOOKMARK_EMPTY_TEXT_SLOT ((int) txt_TextEntries + 0x8174)
 #endif
 /* ADDRESS: GOLDTL 0x00591ea0 */
 /* ADDRESS: GOLDDETL 0x00577b50 */

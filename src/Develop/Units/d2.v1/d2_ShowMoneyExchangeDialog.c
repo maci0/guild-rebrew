@@ -26,6 +26,7 @@ extern int d2_ExchSuccessText;
 extern int d2_ExchTooltipText;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+extern char* txt_TextEntries[];
 
 int d2_LoadForm(int, int, char*);
 void d2_CenterDialogWindows(int);
@@ -69,9 +70,9 @@ char* itoa(int, char*, int);
 #define EXCH_CLEAR d2_ResetSelectedControl
 #define EXCH_FORM "locations\\geldleihe\\geldleihe_Wechsel"
 #define EXCH_EMPTY ""
-#define EXCH_TOOLTIP (*(char**) 0x144059c)
-#define EXCH_SAME_CURRENCY (*(char**) 0x14405b0)
-#define EXCH_SUCCESS (*(char**) 0x14405b8)
+#define EXCH_TOOLTIP (*(char**) ((char*) txt_TextEntries + 0x63dc))
+#define EXCH_SAME_CURRENCY (*(char**) ((char*) txt_TextEntries + 0x63f0))
+#define EXCH_SUCCESS (*(char**) ((char*) txt_TextEntries + 0x63f8))
 #define EXCH_LOG "kredit"
 #define EXCH_REGIONS 0x7e3f94
 #define EXCH_PLAYER_ID (((ENTITY_SLOT*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id.s32)

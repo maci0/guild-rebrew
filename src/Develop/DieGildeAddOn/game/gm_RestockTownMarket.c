@@ -3,12 +3,15 @@
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 /* clang-format on */
+extern char* lpObjektePROT;
 char* gm_FindCityItemHolder(int id);
 double gm_RandomFloat01(char a, int b);
 void cm_SendSellObjekt(int a, int b, int c, int d);
 
 /* ADDRESS: GOLDTL 0x00515340 */
 /* ADDRESS: GOLDDETL 0x004ffdb0 */
+/* ADDRESS: GOLDDE 0x00511bc0 */
+/* ADDRESS: GOLD 0x00511bf0 */
 void gm_RestockTownMarket(int idx)
 {
 	char* rec;

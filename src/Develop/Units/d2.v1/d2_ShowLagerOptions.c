@@ -1,3 +1,5 @@
+extern char* txt_TextEntries[];
+extern void d2_ShowLagerOptions(unsigned char* buildingRecord, int ownerEntityId);
 #if defined(REBREW_GOLD)
 extern unsigned short gm_GameTimeHour;
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -639,8 +641,8 @@ void d2_ShowLagerOptions(unsigned char* buildingRecord, int ownerEntityId)
 		0,
 		ids,
 		2,
-		LAGER_TEXT(0x14a570c, 0x144a66c),
-		LAGER_TEXT(0x14a5710, 0x144a670)
+		LAGER_TEXT(((int) txt_TextEntries + 0x3ec), ((int) txt_TextEntries + 0x3ec)),
+		LAGER_TEXT(((int) txt_TextEntries + 0x3f0), ((int) txt_TextEntries + 0x3f0))
 	);
 	slot_button = ids[0];
 	capacity_button = ids[1];
@@ -848,7 +850,10 @@ void d2_ShowLagerOptions(unsigned char* buildingRecord, int ownerEntityId)
 				LAGER_CONTROL(capacity_button).value_060 = 1;
 				LAGER_CONTROL(capacity_button).disabled = 1;
 				if (pending_capacity) {
-					d2_SetControlText(capacity_button, LAGER_TEXT(0x14a5714, 0x144a674));
+					d2_SetControlText(
+						capacity_button,
+						LAGER_TEXT(((int) txt_TextEntries + 0x3f4), ((int) txt_TextEntries + 0x3f4))
+					);
 				}
 				else {
 					goto set_capacity_text;
@@ -860,7 +865,10 @@ void d2_ShowLagerOptions(unsigned char* buildingRecord, int ownerEntityId)
 				LAGER_CONTROL(capacity_button).value_060 = 0;
 				LAGER_CONTROL(capacity_button).disabled = 0;
 			set_capacity_text:
-				d2_SetControlText(capacity_button, LAGER_TEXT(0x14a5710, 0x144a670));
+				d2_SetControlText(
+					capacity_button,
+					LAGER_TEXT(((int) txt_TextEntries + 0x3f0), ((int) txt_TextEntries + 0x3f0))
+				);
 			}
 		}
 		if (storage->quantity >= 3 && storage->f_1c.u8[0] >= x_limit && storage->f_1c.u8[1] >= y_limit) {
@@ -882,7 +890,7 @@ void d2_ShowLagerOptions(unsigned char* buildingRecord, int ownerEntityId)
 		if (io_RightButtonReleased && d2_CanCloseWindowDuringTutorial() == 1) {
 			d2_DialogCloseRequested = 1;
 		}
-	} while (main_RunFrameLoop(LAGER_ADDR(0x5be140, 0x5a05a0), 0x657c7));
+	} while (main_RunFrameLoop(((int) d2_ShowLagerOptions), 0x657c7));
 	d3_EndCameraAndUiMode();
 	d2_DestroyForm(dialogId);
 	d2_DispatchTutorialInput(0x1d, (int) buildingRecord, 1, 0);

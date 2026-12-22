@@ -27,6 +27,8 @@ void d2_WaitHistoryMissionDialog(int);
 
 /* ADDRESS: GOLDTL 0x004b60e0 */
 /* ADDRESS: GOLDDETL 0x004a4370 */
+/* ADDRESS: GOLDDE 0x004b5f10 */
+/* ADDRESS: GOLD 0x004b5f10 */
 void d2_WaitHistoryMissionDialog(int flags)
 {
 	unsigned short* tab;

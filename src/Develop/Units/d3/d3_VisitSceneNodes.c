@@ -1,4 +1,8 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+extern float d3_FogInvRange;
+extern float d3_FogStart;
+extern float d3_FogStartSquared;
+extern float d3_ProjectionScaleY;
 extern int g_fb9598;
 extern float d3_ProjectionDist;
 extern char d3_SceneRootSentinel[];
@@ -82,14 +86,14 @@ void d3_ProjectObjectVertices(char* object)
 				inverse = 1.0f / *(float*) (vertex + 8);
 				*(float*) (vertex + 0x10) = d3_ProjectionDist * *(float*) vertex * inverse + d3_ViewportCenterX;
 				*(float*) (vertex + 0x14) =
-					*(volatile float*) 0xfc2944 * *(float*) (vertex + 4) * inverse + d3_ViewportCenterY;
+					*(volatile float*) &d3_ProjectionScaleY * *(float*) (vertex + 4) * inverse + d3_ViewportCenterY;
 				*(int*) (vertex + 0x40) = *(int*) (vertex + 0x44);
 				*(float*) (vertex + 0x1c) = inverse;
 				fog = *(float*) (vertex + 8);
 				*(volatile float*) 0xfc294c =
 					*(float*) (vertex + 4) * *(float*) (vertex + 4) + *(float*) vertex * *(float*) vertex + fog * fog;
-				if (*(volatile float*) 0xfc294c > *(float*) 0xfc5330) {
-					fog = (sqrt(*(volatile float*) 0xfc294c) - *(float*) 0xfc300c) * *(float*) 0xfc2948;
+				if (*(volatile float*) 0xfc294c > d3_FogStartSquared) {
+					fog = (sqrt(*(volatile float*) 0xfc294c) - d3_FogStart) * *(float*) &d3_FogInvRange;
 					if (255.0 < fog) {
 						fog = 255.0;
 					}
@@ -110,7 +114,7 @@ void d3_ProjectObjectVertices(char* object)
 				inverse = 1.0f / *(float*) (vertex + 8);
 				*(float*) (vertex + 0x10) = d3_ProjectionDist * *(float*) vertex * inverse + d3_ViewportCenterX;
 				*(float*) (vertex + 0x14) =
-					*(volatile float*) 0xfc2944 * *(float*) (vertex + 4) * inverse + d3_ViewportCenterY;
+					*(volatile float*) &d3_ProjectionScaleY * *(float*) (vertex + 4) * inverse + d3_ViewportCenterY;
 				*(int*) (vertex + 0x40) = *(int*) (vertex + 0x44);
 				*(float*) (vertex + 0x1c) = inverse;
 			}
@@ -141,7 +145,7 @@ void d3_ProjectObjectVertices(char* object)
 			vertex[0x42] = (unsigned char) vertex[0x46] >> 2;
 			*(float*) (vertex + 0x10) = d3_ProjectionDist * *(float*) vertex * inverse + d3_ViewportCenterX;
 			*(float*) (vertex + 0x14) =
-				*(volatile float*) 0xfc2944 * *(float*) (vertex + 4) * inverse + d3_ViewportCenterY;
+				*(volatile float*) &d3_ProjectionScaleY * *(float*) (vertex + 4) * inverse + d3_ViewportCenterY;
 			*(float*) (vertex + 0x1c) = inverse;
 		}
 	}

@@ -1,3 +1,4 @@
+extern float d3_DaylightCloudFactor;
 #if defined(REBREW_GOLD)
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
@@ -6,8 +7,8 @@
 #include "Develop/Units/d2.v1/d2_training_rows.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 
-#define TRAINING_ENTITY_LIST 0x7603a0
-#define TRAINING_ENTITY_LIST_END 0x760420
+#define TRAINING_ENTITY_LIST ((int) ch_ContextCharacters)
+#define TRAINING_ENTITY_LIST_END ((int) &d3_DaylightCloudFactor)
 #define TRAINING_HEALTH_FORMAT "$C%1N2 %i%%"
 
 extern unsigned char d2_WindowElementIdView[];

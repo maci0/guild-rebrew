@@ -21,6 +21,7 @@ extern float flt_neg_0_5;
 
 /* ADDRESS: GOLDTL 0x00498670 */
 /* ADDRESS: GOLDDETL 0x004870e0 */
+/* ADDRESS: GOLDDE 0x00498c70 */
 int ai_StartBetriebBauen(int target_action, short* ent, int mode, Cmd* out1, Cmd* out2)
 {
 	Cmd o1;
@@ -70,8 +71,9 @@ int ai_StartBetriebBauen(int target_action, short* ent, int mode, Cmd* out1, Cmd
 	for (idx = 0; idx < 0x100; idx++) {
 		if (((BUILDING_RECORD*) lpGebaeudeINST)[idx].type.u8 != 0 &&
 			((BUILDING_RECORD*) lpGebaeudeINST)[idx].slot_index.s16 == *ent) {
-			p = (unsigned char*) &((BUILDING_PROTOTYPE*)
-									   lpGebaeudePROT)[((BUILDING_RECORD*) lpGebaeudeINST)[idx].type.u8];
+			p = (unsigned char*) &(
+				(BUILDING_PROTOTYPE*) lpGebaeudePROT
+			)[((BUILDING_RECORD*) lpGebaeudeINST)[idx].type.u8];
 			type = gm_MapBuildingCatToGuildSlot(((BUILDING_PROTOTYPE*) p)->category);
 			if (type > 0 && type < 0x10) {
 				sum += ((BUILDING_PROTOTYPE*) p)->level;
@@ -87,32 +89,32 @@ int ai_StartBetriebBauen(int target_action, short* ent, int mode, Cmd* out1, Cmd
 
 		other = *(unsigned char**) ((char*) ent + 0x170);
 		if (other == 0 || (*other != 7 && (tmp = (int) ((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*other].level -
-												(int) ((BUILDING_PROTOTYPE*) lpGebaeudePROT)[4].level + 1,
-										  (float) tmp / (float) sum < 0.33f))) {
+												 (int) ((BUILDING_PROTOTYPE*) lpGebaeudePROT)[4].level + 1,
+										   (float) tmp / (float) sum < 0.33f))) {
 			{
-			Cmd* clear_destination;
-			int clear_byte_count;
+				Cmd* clear_destination;
+				int clear_byte_count;
 
-			clear_byte_count = 0x18;
-			clear_destination = &o1;
+				clear_byte_count = 0x18;
+				clear_destination = &o1;
 #ifdef NOASM
-			{
-				char* fill_dst_ = (char*) (clear_destination);
-				int fill_len_ = (int) (clear_byte_count);
+				{
+					char* fill_dst_ = (char*) (clear_destination);
+					int fill_len_ = (int) (clear_byte_count);
 
-				while (fill_len_-- > 0) {
-					*fill_dst_++ = 0;
+					while (fill_len_-- > 0) {
+						*fill_dst_++ = 0;
+					}
 				}
-			}
 #else
-			/* Block fill: zero (or, for the value variant, fill with the low
+				/* Block fill: zero (or, for the value variant, fill with the low
 			 * byte of eax) the ebx bytes at edi: bytewise up to a 4-byte
 			 * boundary, then dwords, then the tail. Inputs: edi destination,
 			 * ebx byte count. Clobbers eax, ebx, ecx and edi; the compiler
 			 * saves the ebx and edi it sees used. Asm because the original
 			 * likely used an inline asm fill macro, and no MSVC 6 memset
 			 * spelling emits this sequence (docs/handwritten-asm.md). */
-			/* clang-format off */
+				/* clang-format off */
 			__asm {
 				mov edi, clear_destination ; edi = destination
 				mov ebx, clear_byte_count  ; ebx = byte count
@@ -284,7 +286,8 @@ int ai_StartBetriebBauen(int target_action, short* ent, int mode, Cmd* out1, Cmd
 						if (ratio < price) {
 							value = gm_CalculateGebaeudeValue(p, (char) p[0x5c]);
 							ratio = price - ratio;
-							if ((float) ratio / (float) price < (((float) (price - value) / (float) value) * flt_neg_0_5 + 0.25f)) {
+							if ((float) ratio / (float) price <
+								(((float) (price - value) / (float) value) * flt_neg_0_5 + 0.25f)) {
 								out1->f2 = ratio;
 								out1->kind = 0x12;
 								return ai_StartKreditNehmen(0x13, ent, mode, out1, out2);

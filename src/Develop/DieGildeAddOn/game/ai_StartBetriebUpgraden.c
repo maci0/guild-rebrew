@@ -33,6 +33,8 @@ extern float flt_0_44;
 
 /* ADDRESS: GOLDTL 0x00498e20 */
 /* ADDRESS: GOLDDETL 0x00487870 */
+/* ADDRESS: GOLDDE 0x00499400 */
+/* ADDRESS: GOLD 0x004993f0 */
 int ai_StartBetriebUpgraden(int actionKind, char* actor, int busy, Blk24* out1, Blk24* out2)
 {
 	Blk24 b2;

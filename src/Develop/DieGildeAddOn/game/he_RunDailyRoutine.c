@@ -5,6 +5,7 @@
 #include "Develop/client_types.h"
 
 #include <math.h>
+extern char gm_EntitySlotTable[];
 extern pos14_7f4c00 gm_GameTime;
 extern int gm_GameTimeHour;
 extern int gm_GameTimeSliceDword;
@@ -46,21 +47,21 @@ int he_PickNearestWirtshaus(char*, int, char**, int*, int*);
 #define DAILY_7F4E24 0x79cec4
 #define DAILY_85A204 0x8022a4
 #define DAILY_85A224 0x8022c4
-#define DAILY_7F4CA2 0x79cd42
+#define DAILY_7F4CA2 ((int) gm_EntitySlotTable + 0x2)
 #elif defined(REBREW_GOLD)
 #define DAILY_7F4E0C 0x770cec
 #define DAILY_7F4E04 0x770ce4
 #define DAILY_7F4E24 0x770d04
 #define DAILY_85A204 0x7d60e4
 #define DAILY_85A224 0x7d6104
-#define DAILY_7F4CA2 0x770b82
+#define DAILY_7F4CA2 ((int) gm_EntitySlotTable + 0x2)
 #else
 #define DAILY_7F4E0C 0x7f4e0c
 #define DAILY_7F4E04 0x7f4e04
 #define DAILY_7F4E24 0x7f4e24
 #define DAILY_85A204 0x85a204
 #define DAILY_85A224 0x85a224
-#define DAILY_7F4CA2 0x7f4ca2
+#define DAILY_7F4CA2 ((int) gm_EntitySlotTable + 0x2)
 #endif
 
 /* ADDRESS: GOLDTL 0x00567590 */

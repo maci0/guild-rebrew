@@ -172,6 +172,9 @@ int d2_CreateRadioGroup(int, int);
 void d3_CloseBookPagerDialog(char*);
 int gm_CheckEntityType(char*);
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+#include "Develop/client_types.h"
+extern Win_1015f40 d2_Windows[0x60];
+extern char* txt_TextEntries[];
 extern char str_Buch[5];
 extern char str_Buch_Personalbuch_2[20];
 extern char str_Buch_Personalbuch_3[20];
@@ -187,16 +190,16 @@ extern int io_RightButtonReleased;
 extern unsigned char io_LastKeyScancode;
 #if defined(REBREW_GOLDDETL) /* German twins GOLDDETL 0x59a080: paired native  \
                                 operands (D18) */
-#define ADDR_1015F4C 0xfbb3ac
-#define ADDR_1015F50 0xfbb3b0 /* window-table delta 0x5aba0, as 0x1015f4c */
-#define ADDR_14ABBB0 0x1450b10
-#define ADDR_14ABBF8 0x1450b58
+#define ADDR_1015F4C ((int) d2_Windows + 0xc)
+#define ADDR_1015F50 ((int) d2_Windows + 0x10) /* window-table delta 0x5aba0, as 0x1015f4c */
+#define ADDR_14ABBB0 ((int) txt_TextEntries + 0x6890)
+#define ADDR_14ABBF8 ((int) txt_TextEntries + 0x68d8)
 #define ADDR_14ABC28 0x1450b88
 #else
-#define ADDR_1015F4C 0x1015f4c
-#define ADDR_1015F50 0x1015f50
-#define ADDR_14ABBB0 0x14abbb0
-#define ADDR_14ABBF8 0x14abbf8
+#define ADDR_1015F4C ((int) d2_Windows + 0xc)
+#define ADDR_1015F50 ((int) d2_Windows + 0x10)
+#define ADDR_14ABBB0 ((int) txt_TextEntries + 0x6890)
+#define ADDR_14ABBF8 ((int) txt_TextEntries + 0x68d8)
 #define ADDR_14ABC28 0x14abc28
 #endif
 /* ADDRESS: GOLDTL 0x005b7880 */

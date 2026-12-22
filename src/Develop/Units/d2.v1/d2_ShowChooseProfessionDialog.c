@@ -17,6 +17,7 @@ extern char str_Menu_CHOOSEPROFESSION[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char g_7e23e3;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+extern char d2_MenuPlayerSetup[];
 
 int d2_LoadForm(int, int, char*);
 void d2_CenterDialogWindows(int);
@@ -36,9 +37,9 @@ void d2_DestroyForm(int);
 #if defined(REBREW_GOLD)
 #define d2_CenterDialogWindows d2_CenterTopLevelWindows
 #define d2_DestroyForm d2_FreeWindowSlot
-#define g_14a5ad8 ((char**) 0x143a978)
+#define g_14a5ad8 ((char**) ((char*) txt_TextEntries + 0x7b8))
 #define str_Menu_CHOOSEPROFESSION "Menu\\CHOOSEPROFESSION"
-#define g_7e23e3 (*(char*) 0x75e5a3)
+#define g_7e23e3 (*(char*) ((char*) d2_MenuPlayerSetup + 0x3))
 #define PROFESSION_CONTROL_VALUE(id) (((D2_CONTROL_GOLD*) d2_Controls)[id].value_04c)
 #define PROFESSION_CONTROL_FLAGS(id) (((D2_CONTROL_GOLD*) d2_Controls)[id].flags_1c0)
 #define PROFESSION_CONTROL_LABEL(id) ((char*) &((D2_CONTROL_GOLD*) d2_Controls)[id] + 0xbc)

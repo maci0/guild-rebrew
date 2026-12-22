@@ -9,6 +9,8 @@ int gm_RandomMod(int);
 
 /* ADDRESS: GOLDTL 0x004903c0 */
 /* ADDRESS: GOLDDETL 0x0047f270 */
+/* ADDRESS: GOLDDE 0x00490e00 */
+/* ADDRESS: GOLD 0x00490df0 */
 int ai_EvaluateLaw0x00(char* obj, int unused, int* out)
 {
 	float skill;

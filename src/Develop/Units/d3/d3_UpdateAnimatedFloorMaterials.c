@@ -12,7 +12,7 @@ extern double dbl_2_6;
 int d3_FindTextureVariant(int, int);
 
 #if defined(REBREW_GOLD)
-#define d3_TextureFramePeriodByRate ((unsigned int*) 0x5ebc60)
+#define d3_TextureFramePeriodByRate ((unsigned int*) ((char*) d3_TextureScrollSpeeds + 0x38))
 #define dbl_2_4 2.4
 #define dbl_2_5 (2.5)
 #define dbl_2_6 (2.6)

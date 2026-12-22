@@ -41,7 +41,11 @@ void txt_ResetHistoryTextBanks(void);
 void d2_ResetDisplaySurface(void);
 void d2_CenterWindowAxes(int, int);
 void d2_MoveElement(int, short, int);
+#if defined(REBREW_GOLDDE)
+void io_AppendText(char*, ...);
+#else
 void io_AppendText(int, char*);
+#endif
 void nt_ConnectToHost(int, int);
 void cm_ResetCommandQueue(void);
 void gm_InitializeGameTables(char*);
@@ -93,7 +97,11 @@ int main_OpenEngine(void)
 		d2_Windows[g_fb1024[screen].window].id
 	);
 	d2_CenterWindowAxes(g_fb1024[screen].window, 1);
+#if defined(REBREW_GOLDDE)
+	io_AppendText("$ADie Gilde - Gold Edition - Version 2.05$X");
+#else
 	io_AppendText(0x73, g_75e760);
+#endif
 	nt_ConnectToHost(0, 0);
 	cm_ResetCommandQueue();
 	main_ClearStartupBuffer();

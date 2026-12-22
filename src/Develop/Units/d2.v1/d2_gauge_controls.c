@@ -73,6 +73,7 @@ typedef struct {
 } D2_GAUGE;
 
 #include "Develop/DieGildeAddOn/game/game_player.h"
+extern char* txt_TextEntries[];
 extern char str_i_s[];
 
 void d2_SetForm(int, int);
@@ -88,7 +89,7 @@ void io_FormatTextBuffer(char*, char*, ...);
 int gm_GetEntityRelation(int row, int column);
 
 #if defined(REBREW_GOLD)
-#define GAUGE_LABEL (*(char**) 0x1440ac8)
+#define GAUGE_LABEL (*(char**) ((char*) txt_TextEntries + 0x6908))
 #define GAUGE_EMPTY str_empty
 #define GAUGE_SAVED_WINDOW d2_CurrentFormIndex
 #define GAUGE_CONTROL(i) (((D2_CONTROL_GOLD*) d2_Controls)[i])

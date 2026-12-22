@@ -26,6 +26,8 @@ void he_PostEntityMessage(int, int, char*, int, int, int);
 
 /* ADDRESS: GOLDTL 0x004b9bd0 */
 /* ADDRESS: GOLDDETL 0x004a7c80 */
+/* ADDRESS: GOLDDE 0x004b9820 */
+/* ADDRESS: GOLD 0x004b9810 */
 int gm_HandleLostLongDistanceTransport(int* a1)
 {
 	BUILDING_RECORD* x1;

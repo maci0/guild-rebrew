@@ -16,6 +16,7 @@
 
 /* clang-format off */
 #include "Develop/client_types.h"
+extern Win_1015f40 d2_Windows[0x60];
 /* clang-format on */
 extern D2_ACTION_POPUP_SLOT d2_ActionPopupSlots[16];
 
@@ -41,7 +42,7 @@ void d2_SetFormVisibility(int, int);
 #if defined(REBREW_GOLD)
 void d2_MoveElement(short, short, int);
 #define EVENT_BAR_FORM "Panel\\Event_Leiste"
-#define EVENT_BAR_WINDOW_HANDLE (*(int*) (0xf8f38c + d2_CurrentWindowId * 0x3c4))
+#define EVENT_BAR_WINDOW_HANDLE (*(int*) (((int) d2_Windows + 0x26c) + d2_CurrentWindowId * 0x3c4))
 #define d2_PositionControl d2_MoveElement
 #else
 #define EVENT_BAR_FORM "Panel\\Event_Leiste"

@@ -21,9 +21,9 @@ void d2_DestroyForm(int);
 void d2_SetElementValue(int, ...);
 #include "Develop/Units/d2.v1/d2_gui.h"
 #if defined(REBREW_GOLDDETL) /* German twins GOLDDETL 0x5a5c60: paired native operands (D18) */
-#define ADDR_14A9180 0x144e0e0
+#define ADDR_14A9180 ((int) txt_TextEntries + 0x3e60)
 #else
-#define ADDR_14A9180 0x14a9180
+#define ADDR_14A9180 ((int) txt_TextEntries + 0x3e60)
 #endif
 /* ADDRESS: GOLDTL 0x005c3820 */
 /* ADDRESS: GOLDDETL 0x005a5c60 */

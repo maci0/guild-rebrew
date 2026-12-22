@@ -22,7 +22,7 @@ float gm_GetEntityAge(int a)
 #ifdef REBREW_GOLD
 	return *(unsigned short*) (gm_EntityAgeField + (a & 0xffff) * 540);
 #elif defined(REBREW_GOLDDETL)
-	return *(unsigned short*) (0x79cd4a + (a & 0xffff) * 540);
+	return *(unsigned short*) (((int) gm_EntitySlotTable + 0xa) + (a & 0xffff) * 540);
 #else
 	return *(unsigned short*) (gm_EntityAgeField + (a & 0xffff) * 540);
 #endif

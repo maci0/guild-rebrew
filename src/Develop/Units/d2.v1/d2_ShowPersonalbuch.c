@@ -149,6 +149,10 @@ int ch_StartMovement(int who, int key, int target, char* name, int mode, char* t
 int gm_CollectBuildingObjectSlots(int, void*);
 int gm_ConvertUnitsToAmount(int, char);
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/client_types.h"
+extern Win_1015f40 d2_Windows[0x60];
+extern char* d2_CurrentWindow;
+extern pos14_7f4c00 gm_GameTime;
 extern char str_Buch[5];
 extern char str_Buch_Personalbuch_1[20];
 extern char str_Buch_Personalbuch_1_Diebesgilde[32];
@@ -166,55 +170,55 @@ void d3_EndCameraAndUiMode(void);
 #define G(p) (*(int*) (p))
 
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x598b00: addresses read from its body (D18) */
-#define ADDR_773D75 0x71d095
-#define LOCAL_PLAYER_SLOT_ADDR 0x71da90
-#define ADDR_14ABBF8 0x1450b58
+#define ADDR_773D75 ((int) &gm_ActiveTownIndex)
+#define LOCAL_PLAYER_SLOT_ADDR ((int) &gm_LocalPlayerSlot)
+#define ADDR_14ABBF8 ((int) txt_TextEntries + 0x68d8)
 #define ADDR_67D370 0x627b78
 #define ADDR_7F4C00 0x79cca0
 #define ADDR_7F4CA4 0x79cd44
 #else
-#define ADDR_773D75 0x773d75
-#define LOCAL_PLAYER_SLOT_ADDR 0x774970
-#define ADDR_14ABBF8 0x14abbf8
+#define ADDR_773D75 ((int) &gm_ActiveTownIndex)
+#define LOCAL_PLAYER_SLOT_ADDR ((int) &gm_LocalPlayerSlot)
+#define ADDR_14ABBF8 ((int) txt_TextEntries + 0x68d8)
 #define ADDR_67D370 0x67d370
 #define ADDR_7F4C00 0x7f4c00
 #define ADDR_7F4CA4 0x7f4ca4
 #endif
 #if defined(REBREW_GOLDDETL)
 #define PERSONAL_ADDR_868050 0x8100f0
-#define PERSONAL_ADDR_14ABC28 0x1450b88
-#define PERSONAL_ADDR_14ABBD8 0x1450b38
-#define PERSONAL_ADDR_14ABBDC 0x1450b3c
-#define PERSONAL_ADDR_14ABBE0 0x1450b40
-#define PERSONAL_ADDR_14ABBE4 0x1450b44
-#define PERSONAL_ADDR_14ABBE8 0x1450b48
+#define PERSONAL_ADDR_14ABC28 ((int) txt_TextEntries + 0x6908)
+#define PERSONAL_ADDR_14ABBD8 ((int) txt_TextEntries + 0x68b8)
+#define PERSONAL_ADDR_14ABBDC ((int) txt_TextEntries + 0x68bc)
+#define PERSONAL_ADDR_14ABBE0 ((int) txt_TextEntries + 0x68c0)
+#define PERSONAL_ADDR_14ABBE4 ((int) txt_TextEntries + 0x68c4)
+#define PERSONAL_ADDR_14ABBE8 ((int) txt_TextEntries + 0x68c8)
 #define PERSONAL_ADDR_14ABBD4 0x1450b34
-#define PERSONAL_ADDR_1015F40 0xfbb3a0
-#define PERSONAL_ADDR_14CF950 0x1474850
+#define PERSONAL_ADDR_1015F40 ((int) d2_Windows)
+#define PERSONAL_ADDR_14CF950 ((int) &io_LastKeyScancode)
 #define PERSONAL_ADDR_7F4CA0 0x79cd40
-#define PERSONAL_ADDR_7747B0 0x71d8d0
+#define PERSONAL_ADDR_7747B0 ((int) &gm_ClientModeFlags)
 #define PERSONAL_ADDR_6AC2B0 "pay_meister"
-#define PERSONAL_ADDR_7F4C0C 0x79ccac
+#define PERSONAL_ADDR_7F4C0C ((int) &gm_GameTime + 0xc)
 #else
-#define PERSONAL_ADDR_868050 0x868050
-#define PERSONAL_ADDR_14ABC28 0x14abc28
-#define PERSONAL_ADDR_14ABBD8 0x14abbd8
-#define PERSONAL_ADDR_14ABBDC 0x14abbdc
-#define PERSONAL_ADDR_14ABBE0 0x14abbe0
-#define PERSONAL_ADDR_14ABBE4 0x14abbe4
-#define PERSONAL_ADDR_14ABBE8 0x14abbe8
+#define PERSONAL_ADDR_868050 ((int) &lpGebaeudePROT)
+#define PERSONAL_ADDR_14ABC28 ((int) txt_TextEntries + 0x6908)
+#define PERSONAL_ADDR_14ABBD8 ((int) txt_TextEntries + 0x68b8)
+#define PERSONAL_ADDR_14ABBDC ((int) txt_TextEntries + 0x68bc)
+#define PERSONAL_ADDR_14ABBE0 ((int) txt_TextEntries + 0x68c0)
+#define PERSONAL_ADDR_14ABBE4 ((int) txt_TextEntries + 0x68c4)
+#define PERSONAL_ADDR_14ABBE8 ((int) txt_TextEntries + 0x68c8)
 #define PERSONAL_ADDR_14ABBD4 0x14abbd4
-#define PERSONAL_ADDR_1015F40 0x1015f40
-#define PERSONAL_ADDR_14CF950 0x14cf950
+#define PERSONAL_ADDR_1015F40 ((int) d2_Windows)
+#define PERSONAL_ADDR_14CF950 ((int) &io_LastKeyScancode)
 #define PERSONAL_ADDR_7F4CA0 0x7f4ca0
-#define PERSONAL_ADDR_7747B0 0x7747b0
+#define PERSONAL_ADDR_7747B0 ((int) &gm_ClientModeFlags)
 #define PERSONAL_ADDR_6AC2B0 "pay_meister"
-#define PERSONAL_ADDR_7F4C0C 0x7f4c0c
+#define PERSONAL_ADDR_7F4C0C ((int) &gm_GameTime + 0xc)
 #endif
 #if defined(REBREW_GOLDDETL) /* German twins GOLDDETL 0x598b00: paired native operands (D18) */
-#define ADDR_77255C 0x71b87c
+#define ADDR_77255C ((int) &d2_CurrentWindow)
 #else
-#define ADDR_77255C 0x77255c
+#define ADDR_77255C ((int) &d2_CurrentWindow)
 #endif
 /* ADDRESS: GOLDTL 0x005b6300 */
 /* ADDRESS: GOLDDETL 0x00598b00 */

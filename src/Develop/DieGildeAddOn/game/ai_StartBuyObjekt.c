@@ -148,7 +148,7 @@ done:
 			if (ent->slot_index.u16 == 0xffff) {
 				return 0;
 			}
-			bld = (char*) ((unsigned int) ent->slot_index.u16 * 0x21c + 0x7f4ca0);
+			bld = (char*) ((unsigned int) ent->slot_index.u16 * 0x21c + ((int) gm_EntitySlotTable));
 		}
 		else {
 			if (owner == 0) {

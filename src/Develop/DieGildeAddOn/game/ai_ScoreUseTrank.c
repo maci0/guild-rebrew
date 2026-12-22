@@ -7,6 +7,7 @@
 /* ADDRESS: GOLD 0x0049c310 */
 /* ADDRESS: GOLDTL 0x0049bd50 */
 /* ADDRESS: GOLDDETL 0x0048a790 */
+/* ADDRESS: GOLDDE 0x0049c320 */
 int ai_ScoreUseTrank(
 	float* firstScore,
 	float* secondScore,

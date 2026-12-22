@@ -1,12 +1,13 @@
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+extern short io_ActiveInputCursorX;
 /* clang-format on */
 #if defined(REBREW_GOLDDETL)
-#define INPUT_STATE_C_ADDR 0x1473840
+#define INPUT_STATE_C_ADDR ((int) io_ActiveInputState + 0x20)
 #elif defined(REBREW_GOLD)
-#define INPUT_STATE_C_ADDR 0x1467400
+#define INPUT_STATE_C_ADDR ((int) &io_ActiveInputCursorX + 0x20)
 #else
-#define INPUT_STATE_C_ADDR 0x14ce940
+#define INPUT_STATE_C_ADDR ((int) io_ActiveInputState + 0x20)
 #endif
 
 /* ADDRESS: GOLD 0x00410690 */

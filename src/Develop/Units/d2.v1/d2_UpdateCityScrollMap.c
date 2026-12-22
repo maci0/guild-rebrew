@@ -2,6 +2,8 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
 extern int d2_HoverLatchedFlag;
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/client_types.h"
+extern D2_FORM_RECORD d2_Forms[];
 extern char d3_Universes[];
 extern char tp_ch_PathGrid[];
 extern int d2_SceneTooltipFormId;
@@ -23,12 +25,12 @@ void ShowPersonTooltip(char*);
 void d2_MoveElement(short, short, int);
 #define ADDR_86834C 0x7e422c
 #define ADDR_868350 0x7e4230
-#define ADDR_1015F40 0xf8f120
-#define ADDR_7F4CA2 0x770b82
-#define ADDR_7F4CF4 0x770bd4
-#define ADDR_7F4CA0 0x770b80
-#define ADDR_14D0020 0x1468ae0
-#define ADDR_1038140 0xfb1020
+#define ADDR_1015F40 ((int) d2_Windows)
+#define ADDR_7F4CA2 ((int) gm_EntitySlotTable + 0x2)
+#define ADDR_7F4CF4 ((int) gm_EntitySlotTable + 0x54)
+#define ADDR_7F4CA0 ((int) gm_EntitySlotTable)
+#define ADDR_14D0020 ((int) ch_CharacterSlots)
+#define ADDR_1038140 ((int) d2_Forms)
 #define ADDR_14D0C20 0x14696e0
 #define MAP_WINDOW_STRIDE 0x3c4
 #define MAP_FORM_STRIDE 684
@@ -53,21 +55,21 @@ void d2_MoveElement(short, short, int);
 #define ADDR_86834C 0x8103ec
 #define ADDR_868350 0x8103f0
 #define ADDR_1015F40 0xfbb3a0
-#define ADDR_7F4CA2 0x79cd42
-#define ADDR_7F4CF4 0x79cd94
-#define ADDR_7F4CA0 0x79cd40
-#define ADDR_14D0020 0x1474f20
-#define ADDR_1038140 0xfdd5a0
+#define ADDR_7F4CA2 ((int) gm_EntitySlotTable + 0x2)
+#define ADDR_7F4CF4 ((int) gm_EntitySlotTable + 0x54)
+#define ADDR_7F4CA0 ((int) gm_EntitySlotTable)
+#define ADDR_14D0020 ((int) ch_CharacterSlots)
+#define ADDR_1038140 ((int) d2_Forms)
 #define ADDR_14D0C20 0x1475b20
 #else
 #define ADDR_86834C 0x86834c
 #define ADDR_868350 0x868350
 #define ADDR_1015F40 0x1015f40
-#define ADDR_7F4CA2 0x7f4ca2
-#define ADDR_7F4CF4 0x7f4cf4
-#define ADDR_7F4CA0 0x7f4ca0
-#define ADDR_14D0020 0x14d0020
-#define ADDR_1038140 0x1038140
+#define ADDR_7F4CA2 ((int) gm_EntitySlotTable + 0x2)
+#define ADDR_7F4CF4 ((int) gm_EntitySlotTable + 0x54)
+#define ADDR_7F4CA0 ((int) gm_EntitySlotTable)
+#define ADDR_14D0020 ((int) ch_CharacterSlots)
+#define ADDR_1038140 ((int) d2_Forms)
 #define ADDR_14D0C20 0x14d0c20
 #endif
 #if !defined(REBREW_GOLD)

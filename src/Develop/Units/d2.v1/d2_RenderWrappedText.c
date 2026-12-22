@@ -193,7 +193,7 @@ int d2_RenderWrappedText(void)
 			}
 		}
 		if (dy - y > *(int*) 0x6ed8f8) {
-			*(int*) 0x6ed8f8 = dy - y - *(int*) 0x6ed978;
+			*(int*) 0x6ed8f8 = dy - y - d2_SuppressTextOutput;
 		}
 	}
 	return 0;

@@ -18,6 +18,8 @@ void cm_SendCopyEntityData(void*);
 
 /* ADDRESS: GOLDTL 0x004b19c0 */
 /* ADDRESS: GOLDDETL 0x0049fce0 */
+/* ADDRESS: GOLDDE 0x004b1880 */
+/* ADDRESS: GOLD 0x004b1880 */
 int hst_SendPlayerRoundNotice(void)
 {
 	char msg[0xf8];

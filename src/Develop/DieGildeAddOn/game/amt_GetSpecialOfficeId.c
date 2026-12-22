@@ -4,7 +4,7 @@ extern int amt_SelectedSpecialOfficeIdx;
 #define VA_7728D0 ((int) &amt_SelectedSpecialOfficeIdx)
 #else
 #define VA_664E10 0x664e10
-#define VA_7728D0 0x7728d0
+#define VA_7728D0 ((int) &amt_SelectedSpecialOfficeIdx)
 #endif
 
 #if defined(REBREW_GOLD)

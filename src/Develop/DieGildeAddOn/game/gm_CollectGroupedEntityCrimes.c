@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/client_types.h"
 
 extern char cm_CrimeRecords[];
 extern char gm_EntityIdField[];
@@ -48,7 +49,7 @@ int gm_CollectGroupedEntityCrimes(int* groupIds, int* flagCounts, int* totals, u
 			continue;
 		}
 		tmp = pos * 0x2d;
-		if (*(unsigned int*) (tmp + 0x91f725) <= 0) {
+		if (*(unsigned int*) (tmp + ((int) cm_CrimeRecords + 0x25)) <= 0) {
 			continue;
 		}
 		found[n] = (int) ((unsigned char*) cm_CrimeRecords + tmp);

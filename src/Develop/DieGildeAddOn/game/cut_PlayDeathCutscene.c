@@ -10,17 +10,18 @@ extern int g_6b5c60;
 #define DEATH_TIME_WORD 0x79cca4
 #define DEATH_SAMPLE_BANK 0x637900
 #define DEATH_SCRIPT_NAME 0x6378cc
-#define DEATH_DIALOG_ARGUMENT 0x1450d48
+#define DEATH_DIALOG_ARGUMENT ((int) txt_TextEntries + 0x6ac8)
 #define DEATH_FRAME_CALLBACK ((int) main_RunGameLoop)
 #else
 #define DEATH_TIME_WORD 0x7f4c04
 #define DEATH_SAMPLE_BANK ((int) "tod.sbf")
 #define DEATH_SCRIPT_NAME ((int) "cutscenes\\tod\\enter_TOD.esc")
-#define DEATH_DIALOG_ARGUMENT 0x14abde8
+#define DEATH_DIALOG_ARGUMENT ((int) txt_TextEntries + 0x6ac8)
 #define DEATH_FRAME_CALLBACK ((int) main_RunGameLoop)
 #endif
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
+extern char* txt_TextEntries[];
 extern void main_RunGameLoop(int skipBuildingInit);
 /* TOD cutscene setup handler, 0x4e2b70..0x4e301e (1199 bytes).  Registered
  * with id 8 through cut_RegisterEventCallbacks at 0x4e7299; frame is a 0x23EC-byte local
@@ -50,7 +51,9 @@ void cut_WaitForScript(void* h);
 void d3snd_StopTrackedVoices(void);
 void sb_ReleaseSampleBank(void* h);
 /* ADDRESS: GOLDTL 0x004e2b70 */
+/* ADDRESS: GOLD 0x004e1250 */
 /* ADDRESS: GOLDDETL 0x004cf580 */
+/* ADDRESS: GOLDDE 0x004e1250 */
 void cut_PlayDeathCutscene(void* arg)
 {
 	int yslot;

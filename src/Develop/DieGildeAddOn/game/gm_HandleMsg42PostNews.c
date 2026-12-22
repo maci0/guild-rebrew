@@ -9,6 +9,7 @@ void he_PostEntityMessage(int, int, char*, int, int, int);
 
 /* ADDRESS: GOLD 0x004bb630 */
 /* ADDRESS: GOLDTL 0x004bba20 */
+/* ADDRESS: GOLDDE 0x004bb630 */
 int gm_HandleMsg42PostNews(int* request)
 {
 	char buf[0x200];

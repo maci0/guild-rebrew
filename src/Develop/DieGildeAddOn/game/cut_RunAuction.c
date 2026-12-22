@@ -10,6 +10,7 @@
 #include "Develop/Units/Msx/msx.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
+extern float flt_0_9;
 extern char str_empty[];
 extern int cut_SkipMode;
 extern char* gm_CityEntity;
@@ -332,7 +333,7 @@ void cut_RunAuction(int* arg)
 					*(int*) ((char*) other + 2),
 					*(int*) ((char*) bidders[besti] + 4),
 					0,
-					(*table * *(float*) AUCTION_ADDR(0x664090, 0x5ebacc, 0x616f84))
+					(*table * *(float*) &flt_0_9)
 				);
 			}
 			else if (found != 0) {
@@ -340,7 +341,7 @@ void cut_RunAuction(int* arg)
 					*(int*) ((char*) other + 2),
 					*(int*) ((char*) bidders[besti] + 4),
 					0,
-					(*table * *(float*) AUCTION_ADDR(0x664090, 0x5ebacc, 0x616f84))
+					(*table * *(float*) &flt_0_9)
 				);
 				cm_RequestTransferCurrencyNoKill(
 					((ENTITY_SLOT*) found)->entity_id.s32,

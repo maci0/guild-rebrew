@@ -8,6 +8,8 @@ int gm_CheckPrivilege(int index, char* a2, int a3);
 
 /* ADDRESS: GOLDTL 0x00494740 */
 /* ADDRESS: GOLDDETL 0x00483200 */
+/* ADDRESS: GOLDDE 0x00494d90 */
+/* ADDRESS: GOLD 0x00494d80 */
 int gm_EvalSkill3PrivilegeCheck(int actor, int entity, int* level_out, int unused)
 {
 	float v;

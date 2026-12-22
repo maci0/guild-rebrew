@@ -17,8 +17,8 @@ void d2_MoveElement(short x, short y, int slot);
 #define CENTER_ID(w) ((w)->id)
 #define CENTER_ORIGIN (*(int*) &d2_ScreenHalfWidth)
 #define CENTER_SCALE (*(float*) d2_UiCenterScale)
-#define CENTER_SCREEN_WIDTH d2_ViewportWidth
-#define CENTER_SCREEN_HEIGHT d2_ScreenHeight
+#define CENTER_SCREEN_WIDTH (*(short*) &d2_ViewportWidth)
+#define CENTER_SCREEN_HEIGHT (*(short*) &d2_ScreenHeight)
 #define CENTER_MOVE d2_MoveElement
 #else
 extern char d2_ScreenHalfWidth[];
@@ -74,6 +74,7 @@ typedef int CenterWindow;
 
 /* ADDRESS: GOLDTL 0x00471c80 */
 /* ADDRESS: GOLDDETL 0x00465180 */
+/* ADDRESS: GOLD 0x00475720 */
 /* ADDRESS: GOLDDE 0x00475730 */
 void d2_CenterWindow(int idx, unsigned char flags)
 {

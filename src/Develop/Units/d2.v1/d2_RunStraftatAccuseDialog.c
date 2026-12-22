@@ -36,6 +36,8 @@ void d2_UnusedProbe5c06(void);
 
 /* ADDRESS: GOLDTL 0x005c06e0 */
 /* ADDRESS: GOLDDETL 0x005a2b20 */
+/* ADDRESS: GOLDDE 0x005b4c60 */
+/* ADDRESS: GOLD 0x005b4db0 */
 int d2_RunStraftatAccuseDialog(unsigned short* entityRecord)
 {
 	int result;

@@ -43,11 +43,11 @@ void he_FreeAction(char*);
 #elif defined(                                                                                                         \
 	REBREW_GOLD                                                                                                        \
 ) /* Gold twin GOLD 0x546410: pushes at 0x5464fd/0x546636/0x546e1b, mov 0x54691b, cmp 0x54694b */
-#define ADDR_6A5AD8 0x626a88
+#define ADDR_6A5AD8 ((int) "Razzia")
 #define ADDR_7F4E0C 0x770cec
 #define ADDR_85A20C 0x7d60ec
 #else
-#define ADDR_6A5AD8 0x6a5ad8
+#define ADDR_6A5AD8 ((int) "Razzia")
 #define ADDR_7F4E0C 0x7f4e0c
 #define ADDR_85A20C 0x85a20c
 #endif

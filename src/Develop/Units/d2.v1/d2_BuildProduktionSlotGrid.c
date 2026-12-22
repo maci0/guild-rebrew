@@ -71,40 +71,40 @@ int d2_BuildProduktionSlotGrid(char* arg0, char* arg1)
 	ent = gm_QueryEntities(*(int*) (arg1 + 0x14), 1, 5);
 	while (ent != 0) {
 		for (i = 0, id = *ent; i < 16; i++) {
-			if (*(int*) (0x6f4f60 + i * 0x38) == id) {
+			if (*(int*) (((int) d2_StockUiSlots) + i * 0x38) == id) {
 				break;
 			}
 		}
 		if (i >= 16) {
 			for (i = 0; i < 16; i++) {
-				if (*(int*) (0x6f4f60 + i * 0x38) == 0) {
+				if (*(int*) (((int) d2_StockUiSlots) + i * 0x38) == 0) {
 					break;
 				}
 			}
 			if (i < 16) {
-				*(int*) (0x6f4f60 + i * 0x38) = id;
-				*(int*) (0x6f4f8c + i * 0x38) = 0;
-				*(int*) (0x6f4f90 + i * 0x38) = 0;
-				*(int*) (0x6f4f94 + i * 0x38) = 0;
+				*(int*) (((int) d2_StockUiSlots) + i * 0x38) = id;
+				*(int*) (((int) d2_StockUiSlots + 0x2c) + i * 0x38) = 0;
+				*(int*) (((int) d2_StockUiSlots + 0x30) + i * 0x38) = 0;
+				*(int*) (((int) d2_StockUiSlots + 0x34) + i * 0x38) = 0;
 			}
 		}
 		else {
-			*(int*) (0x6f4f90 + i * 0x38) = 0;
+			*(int*) (((int) d2_StockUiSlots + 0x30) + i * 0x38) = 0;
 		}
 		ent = gm_NextEntityQueryMatch();
 	}
 
 	for (i = 0; i < 16; i++) {
-		ent = gm_QueryEntities(*(int*) (arg0 + 0x14), 1, 0, *(int*) (0x6f4f60 + i * 0x38));
+		ent = gm_QueryEntities(*(int*) (arg0 + 0x14), 1, 0, *(int*) (((int) d2_StockUiSlots) + i * 0x38));
 		if (ent != 0) {
-			*(int*) (0x6f4f90 + i * 0x38) = gm_GetMsgField(arg0, ent);
-			*(int*) (0x6f4f94 + i * 0x38) = gm_GetStorageSlotCapacity(arg0, *ent);
+			*(int*) (((int) d2_StockUiSlots + 0x30) + i * 0x38) = gm_GetMsgField(arg0, ent);
+			*(int*) (((int) d2_StockUiSlots + 0x34) + i * 0x38) = gm_GetStorageSlotCapacity(arg0, *ent);
 		}
 	}
 
 	found = 0;
 	for (i = 0; found == 0 && i < 16; i++) {
-		idx = *(int*) (0x6f4f70 + i * 0x38);
+		idx = *(int*) (((int) d2_StockUiSlots + 0x10) + i * 0x38);
 		if (idx != -1 && d2_Controls[idx].kind == 0x41 && d2_GetControlValue(idx) != 0) {
 			found = 1;
 		}

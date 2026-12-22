@@ -980,12 +980,12 @@ after_old_clear:
 
 /* Gold scan operands verified at 4e68d7,4e68e8,4e69b6..4e69cc,4e6a8e..4e6ab2,4e6b14..4e6b22. */
 #if defined(REBREW_GOLD)
-#define OFFICE_ASSIGN_OWNER_BASE 0x925124
-#define OFFICE_ASSIGN_COUNCIL_BASE 0x9253f4
-#define OFFICE_ASSIGN_KIND_BASE 0x925128
+#define OFFICE_ASSIGN_OWNER_BASE ((int) amt_OfficeSlots + 0x4)
+#define OFFICE_ASSIGN_COUNCIL_BASE ((int) amt_OfficeSlots + 0x2d4)
+#define OFFICE_ASSIGN_KIND_BASE ((int) amt_OfficeSlots + 0x8)
 #define OFFICE_ASSIGN_KIND_END 0x9253f8
 #define OFFICE_ASSIGN_COUNCIL_END 0x92549c
-#define OFFICE_ASSIGN_ENTITY_FLAGS 0x770d4c
+#define OFFICE_ASSIGN_ENTITY_FLAGS ((int) gm_EntitySlotTable + 0x1cc)
 #else
 #define OFFICE_ASSIGN_OWNER_BASE ((char*) amt_OfficeSlots + 4)
 #define OFFICE_ASSIGN_COUNCIL_BASE ((char*) amt_OfficeSlots + 0x2d4)
@@ -1697,7 +1697,7 @@ int amt_GetOfficeGroup(int role)
 	if (role >= 0x28) {
 		return 0;
 	}
-	return *(int*) (0x68da6c + role * 0x18);
+	return *(int*) (((int) amt_OfficeRoleTemplates + 0x4) + role * 0x18);
 }
 #endif
 
@@ -2723,7 +2723,7 @@ void amt_LoadOfficeSlots(int count, OFFICE_SLOT_EXPAND* p)
 		return;
 	}
 	for (i = 0; i < count; i++) {
-		p[i] = ((OFFICE_SLOT_EXPAND*) 0x9a9220)[*(unsigned char*) &p[i]];
+		p[i] = ((OFFICE_SLOT_EXPAND*) amt_OfficeSlots)[*(unsigned char*) &p[i]];
 	}
 }
 #endif

@@ -68,7 +68,7 @@ typedef struct TreeRec {
 /* TL0x5d0660 / DE0x5b1ec0 native operand views; no storage is allocated. */
 extern char str_Special_Stammbaum[18];
 #if defined(REBREW_GOLDDETL)
-#define d2_WindowMetricsView ((s_1015f4c*) 0xfbb3ac)
+#define d2_WindowMetricsView ((s_1015f4c*) ((char*) d2_Windows + 0xc))
 #define TREE_ADDRESS(tl, de, gold) (de)
 #elif defined(REBREW_GOLD)
 #define TREE_ADDRESS(tl, de, gold) (gold)
@@ -595,7 +595,7 @@ void d2_RunStammbaumDialog(int wurzel_entity_id, int baum_anzeige_flags, int tit
 								: 0;
 						io_FormatTextBuffer(
 							text_buf + 0x100,
-							TREE_ADDRESS(0x6ac96c, 0x6564b4, 0x62d1fc),
+							TREE_ADDRESS(((int) "%1N7"), ((int) "%1N7"), 0x62d1fc),
 							*(unsigned short*) zeiger
 						);
 						mitte_zahl = *(unsigned short*) (zeiger + 8);
@@ -629,7 +629,7 @@ void d2_RunStammbaumDialog(int wurzel_entity_id, int baum_anzeige_flags, int tit
 						}
 						io_FormatTextBuffer(
 							text_buf,
-							TREE_ADDRESS(0x6ac96c, 0x6564b4, 0x62d1fc),
+							TREE_ADDRESS(((int) "%1N7"), ((int) "%1N7"), 0x62d1fc),
 							*(unsigned short*) zeiger
 						);
 						mitte_zahl = *(unsigned short*) (zeiger + 8);
@@ -661,7 +661,7 @@ void d2_RunStammbaumDialog(int wurzel_entity_id, int baum_anzeige_flags, int tit
 								: 0;
 						io_FormatTextBuffer(
 							text_buf + 0x200,
-							TREE_ADDRESS(0x6ac96c, 0x6564b4, 0x62d1fc),
+							TREE_ADDRESS(((int) "%1N7"), ((int) "%1N7"), 0x62d1fc),
 							*(unsigned short*) zeiger
 						);
 						mitte_zahl = *(unsigned short*) (zeiger + 8);

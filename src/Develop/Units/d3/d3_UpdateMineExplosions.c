@@ -1,4 +1,5 @@
 #include <math.h>
+extern float d3_DaylightCloudFactor;
 
 typedef struct {
 	int o;
@@ -190,7 +191,7 @@ int d3_UpdateMineExplosions(void)
 						}
 					}
 					q++;
-				} while ((int) q < 0x7e42e0);
+				} while ((int) q < ((int) &d3_DaylightCloudFactor));
 				d3_DestroyObject(p->o);
 				p->o = 0;
 			}

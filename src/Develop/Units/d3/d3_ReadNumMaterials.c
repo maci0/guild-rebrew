@@ -4,6 +4,8 @@ extern char str_d3_io_b_BGIMaterialBuffer;
 
 /* ADDRESS: GOLDTL 0x0044dcf0 */
 /* ADDRESS: GOLDDETL 0x00443a30 */
+/* ADDRESS: GOLDDE 0x0044f420 */
+/* ADDRESS: GOLD 0x0044f3c0 */
 void d3_ReadNumMaterials(void* p, char* obj)
 {
 	int count;

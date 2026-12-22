@@ -162,6 +162,8 @@ void vfs_ScanArchive(char* path, VFS_DIR* parent, unsigned int archive);
 
 /* Compares two VFS names: case-insensitively when g_vfs_case_sensitive is set. */
 /* ADDRESS: GOLDDETL 0x00427f90 */
+/* ADDRESS: GOLDDE 0x0042eca0 */
+/* ADDRESS: GOLD 0x0042eca0 */
 int vfs_CompareNames(const char* a, const char* b)
 {
 	/* placeholder: inferred server log call, see archived msvc6-link-layout 5f */
@@ -311,6 +313,8 @@ int vfs_ComparePathNoCase(int lookup_path, int* entry_path)
 /* Binary-searches dir's sorted files for name, optionally recursing into subdirectories; stores the
  * owning directory in *found_dir. */
 /* ADDRESS: GOLDDETL 0x00428150 */
+/* ADDRESS: GOLDDE 0x0042ee60 */
+/* ADDRESS: GOLD 0x0042ee60 */
 VFS_FILE* vfs_FindFile(const char* name, VFS_DIR* dir, VFS_DIR** found_dir, char recurse)
 {
 	VFS_FILE* f;
@@ -3174,9 +3178,9 @@ int vfs_init(char* name, char flag)
 #include "Develop/Units/Error/error_message.h"
 
 #ifdef REBREW_GOLD
-#define VA_42F420 0x42fbf0
+#define VA_42F420 ((int) vfs_BuildDirPath)
 #else
-#define VA_42F420 0x42f420
+#define VA_42F420 ((int) vfs_BuildDirPath)
 #endif
 
 #define ReportMessage ReportClientMessage

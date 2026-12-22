@@ -99,6 +99,7 @@ int gm_QuerySeason(pos14_7f4c00*);
 #include "Develop/DieGildeAddOn/game/alchemistry_logic.h"
 #include "Develop/DieGildeAddOn/game/he_action.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
+extern Win_1015f40 d2_Windows[0x60];
 extern char str_BLACK[6];
 extern int d2_DialogCloseRequested;
 extern unsigned int(__stdcall* imp_timeGetTime)(void);
@@ -192,7 +193,7 @@ extern char str_renovieren[11];
 #define TURN_ACCEPT_ACTION 0
 #define TURN_WINDOW_STRIDE 0x3c4
 #define TURN_SUMMARY_BYTES 0x210
-#define ADDR_10161B4 0xf8f384
+#define ADDR_10161B4 ((int) d2_Windows + 0x264)
 #else
 void gm_BeginPlayerTurn(void);
 void gm_AdvanceGameClock(void);
@@ -204,9 +205,9 @@ extern char str_renovieren[11];
 #define TURN_WINDOW_STRIDE 972
 #define TURN_SUMMARY_BYTES 0x220
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x526b30: addresses read from its body (D18) */
-#define ADDR_10161B4 0xfbb614
+#define ADDR_10161B4 ((int) d2_Windows + 0x274)
 #else
-#define ADDR_10161B4 0x10161b4
+#define ADDR_10161B4 ((int) d2_Windows + 0x274)
 #endif
 #endif
 /* ADDRESS: GOLD 0x00538740 */

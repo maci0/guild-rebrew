@@ -1,6 +1,8 @@
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include <windows.h>
+#include "Develop/Units/d3/display_adapter_info.h"
+extern DISPLAY_ADAPTER_INFO* d3_DisplayAdapterTable;
 /* clang-format on */
 extern char str_i_x_i_x_i_s[18];
 extern char str_s_s_i_i_i_i[20];
@@ -55,7 +57,7 @@ int CALLBACK d3_DisplaySetupDlgProc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM l
 			d3_DisplaySetupLastAdapter = h;
 			SendMessageA(d3_DisplaySetupModeCombo, 0x14b, 0, 0);
 			h = h * 0x508;
-			for (i = 0; i < *(unsigned int*) (*(char**) 0x6b5dd0 + h + 0x500); i++) {
+			for (i = 0; i < *(unsigned int*) (*(char**) &d3_DisplayAdapterTable + h + 0x500); i++) {
 				v = d3_GetFormatBpp(
 					*(int*) (*(char**) 0x6b5dd0 + h + i * 0x10 + 0xc),
 					(int) d3_GetFormatName(*(int*) (*(char**) 0x6b5dd0 + h + i * 0x10 + 0xc))
@@ -68,7 +70,12 @@ int CALLBACK d3_DisplaySetupDlgProc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM l
 					v
 				);
 				v = (int) SendMessageA(d3_DisplaySetupModeCombo, 0x143, 0, (LPARAM) text);
-				SendMessageA(d3_DisplaySetupModeCombo, 0x151, v, *(int*) (*(char**) 0x6b5dd0 + h + 0x504) + i * 0x10);
+				SendMessageA(
+					d3_DisplaySetupModeCombo,
+					0x151,
+					v,
+					*(int*) (*(char**) &d3_DisplayAdapterTable + h + 0x504) + i * 0x10
+				);
 			}
 			SendMessageA(d3_DisplaySetupModeCombo, 0x14e, 0, 0);
 			return 1;
@@ -83,9 +90,9 @@ int CALLBACK d3_DisplaySetupDlgProc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM l
 	case 0x110:
 		*(HWND*) d3_DisplaySetupAdapterCombo = GetDlgItem(hwnd, 0x66);
 		d3_DisplaySetupModeCombo = GetDlgItem(hwnd, 0x67);
-		SetWindowTextA(hwnd, *(char**) 0x14b351c);
-		SetDlgItemTextA(hwnd, 0x68, *(char**) 0x14b3520);
-		SetDlgItemTextA(hwnd, 0x69, *(char**) 0x14b3528);
+		SetWindowTextA(hwnd, *(char**) ((char*) txt_TextEntries + 0xe1fc));
+		SetDlgItemTextA(hwnd, 0x68, *(char**) ((char*) txt_TextEntries + 0xe200));
+		SetDlgItemTextA(hwnd, 0x69, *(char**) ((char*) txt_TextEntries + 0xe208));
 		while (ShowCursor(1) < 1) {
 		}
 		SendMessageA(*(HWND*) d3_DisplaySetupAdapterCombo, 0x14b, 0, 0);
@@ -103,7 +110,7 @@ int CALLBACK d3_DisplaySetupDlgProc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM l
 				v
 			);
 			v = (int) SendMessageA(*(HWND*) d3_DisplaySetupAdapterCombo, 0x143, 0, (LPARAM) text);
-			r = (int) (*(char**) 0x6b5dd0 + i * 0x508 + 0x418);
+			r = (int) (*(char**) &d3_DisplayAdapterTable + i * 0x508 + 0x418);
 			SendMessageA(*(HWND*) d3_DisplaySetupAdapterCombo, 0x151, v, (LPARAM) r);
 		}
 		SendMessageA(*(HWND*) d3_DisplaySetupAdapterCombo, 0x14e, 0, 0);

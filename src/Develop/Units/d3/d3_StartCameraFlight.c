@@ -33,8 +33,16 @@ extern char* d3_ActiveCamera;
 int d3_FindSceneObject(int rootObj, int flags, int matchPtr, char* name);
 int d3_CreateObjectAnimation(char* obj, Flags4cf450 fl, int n, void* ents);
 
+/* The waypoint object's flag that marks a camera marker. */
+#if defined(REBREW_GOLD)
+#define WAYPOINT_MARKER(o) (*(unsigned char*) ((o) + 0x211) & 0x01)
+#else
+#define WAYPOINT_MARKER(o) (*(unsigned char*) ((o) + 0x214) & 0x40)
+#endif
+
 /* ADDRESS: GOLDTL 0x00414d20 */
 /* ADDRESS: GOLDDETL 0x004132d0 */
+/* ADDRESS: GOLD 0x004136d0 */
 /* ADDRESS: GOLDDE 0x004136d0 */
 int d3_StartCameraFlight(int duration, int count, ...)
 {
@@ -194,7 +202,7 @@ int d3_StartCameraFlight(int duration, int count, ...)
 		if (waypoint_object == 0) {
 			continue;
 		}
-		if ((*(unsigned char*) (waypoint_object + 0x214) & 0x40) != 0) {
+		if (WAYPOINT_MARKER(waypoint_object) != 0) {
 			keyframes[keyframe_index].pos[0] = *(float*) (waypoint_object + 0x5c);
 			keyframes[keyframe_index].pos[1] = *(float*) (waypoint_object + 0x60);
 			keyframes[keyframe_index].pos[2] = *(float*) (waypoint_object + 0x64);

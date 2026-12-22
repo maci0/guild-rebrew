@@ -13,6 +13,8 @@ extern pos14_7f4c00 gm_GameTime;
 
 /* ADDRESS: GOLDTL 0x00579690 */
 /* ADDRESS: GOLDDETL 0x0055f4f0 */
+/* ADDRESS: GOLDDE 0x00570ef0 */
+/* ADDRESS: GOLD 0x005711f0 */
 void he_StartRohstoffsuchen(char* event)
 {
 	void* h;

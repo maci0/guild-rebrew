@@ -9,6 +9,7 @@
 /* ADDRESS: GOLD 0x00499b70 */
 /* ADDRESS: GOLDTL 0x004995b0 */
 /* ADDRESS: GOLDDETL 0x00487ff0 */
+/* ADDRESS: GOLDDE 0x00499b80 */
 int ai_ScoreVerpruegeln(
 	float* outFirst,
 	float* outSecond,

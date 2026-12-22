@@ -1,4 +1,7 @@
+#include "Develop/Units/d2.v1/rgb.h"
+
 #include <string.h>
+extern RGB_COLOR shp_KeyColor;
 extern char shp_ActivePalette[];
 
 extern int d2_PackColorForPixelFormat(char a, char b, char c);
@@ -16,7 +19,7 @@ int d2_LoadPackedPalette16(unsigned char* src)
 	memcpy((void*) shp_ActivePalette, src, 0x400);
 	out = (unsigned short*) 0x100efa0;
 	*(int*) 0x100f1b4 = (int) out;
-	end = (unsigned short*) 0x100f1a0;
+	end = (unsigned short*) &shp_KeyColor;
 	p = src + 1;
 	do {
 		*out = d2_PackColorForPixelFormat(p[-1], p[0], p[1]);

@@ -28,7 +28,7 @@ extern unsigned int d2_ShowExpelWorkerDialog(char* entity, int* action);
 #ifdef REBREW_GOLD
 #define VA_5D81F0 ((int) d2_ShowExpelWorkerDialog)
 #else
-#define VA_5D81F0 0x5d81f0
+#define VA_5D81F0 ((int) d2_ShowExpelWorkerDialog)
 #endif
 
 extern const int gm_TargetPersonTypeMask;

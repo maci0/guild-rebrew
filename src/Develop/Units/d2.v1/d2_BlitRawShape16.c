@@ -1,5 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+extern unsigned short* shp_ColorRemapTable16;
 /* ADDRESS: GOLDDE 0x0047ba60 */
 void d2_BlitRawShape16(int x, int y, void* surface, void* shape)
 {
@@ -55,7 +56,7 @@ void d2_BlitRawShape16(int x, int y, void* surface, void* shape)
 		clipped = 1;
 	}
 	else {
-		if (y > *(int*) 0x5fed60) {
+		if (y > d2_ClipBottom) {
 			return;
 		}
 		end = drawHeight + y;
@@ -100,7 +101,7 @@ void d2_BlitRawShape16(int x, int y, void* surface, void* shape)
 			for (; drawHeight > 0; drawHeight--) {
 				for (col = width; col > 0; col--) {
 					if (*src != 0) {
-						*dst = (*(unsigned short**) 0x6f0460)[*dst];
+						*dst = (shp_ColorRemapTable16)[*dst];
 					}
 					dst++;
 					src++;
@@ -157,7 +158,7 @@ void d2_BlitRawShape16(int x, int y, void* surface, void* shape)
 					src = (unsigned short*) ((char*) src + step);
 					for (col = width; col > 0; col--) {
 						if (*src != 0) {
-							*dst = (*(unsigned short**) 0x6f0460)[*dst];
+							*dst = (shp_ColorRemapTable16)[*dst];
 						}
 						dst++;
 						src++;

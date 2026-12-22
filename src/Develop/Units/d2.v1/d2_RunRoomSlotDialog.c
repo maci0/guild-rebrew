@@ -14,7 +14,7 @@ extern int d2_RunRoomSlotDialog(unsigned short* room, unsigned char* building, i
 #ifdef REBREW_GOLD
 #define VA_5BDFC0 ((int) d2_RunRoomSlotDialog)
 #else
-#define VA_5BDFC0 0x5bdfc0
+#define VA_5BDFC0 ((int) d2_RunRoomSlotDialog)
 #endif
 
 int d2_LoadForm(int, int, char*);

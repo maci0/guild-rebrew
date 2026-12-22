@@ -78,31 +78,31 @@ int wsprintfA(char*, char*, ...);
 #define slot_at(id) ((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[(id)])
 
 #if defined(REBREW_GOLD)
-#define WORKSHOP_GOODS_END 0xf89540
-#define WORKSHOP_FMT_PRIMARY 0x5ff01c
-#define WORKSHOP_FMT_FALLBACK 0x5ff058
+#define WORKSHOP_GOODS_END ((int) ai_TradeCartList)
+#define WORKSHOP_FMT_PRIMARY ((int) "Produktion von %s starten, da Humanplayer es so will.")
+#define WORKSHOP_FMT_FALLBACK ((int) "Produktion von %s starten obwohl Rohstoffe fehlen, da der spieler es so will")
 #define WORKSHOP_FMT_RANDOM_PRIMARY 0x5ff000
-#define WORKSHOP_FMT_RANDOM_FALLBACK 0x5fefcc
+#define WORKSHOP_FMT_RANDOM_FALLBACK ((int) "Produktion von %s starten obwohl Rohstoffe fehlen")
 #define WORKSHOP_GOODS_SNAPSHOT 0xf895e0
 #define WORKSHOP_RESOURCE_SNAPSHOT 0xf898a0
 #define WORKSHOP_RESOURCE_BASE 0xf86a40
 #define WORKSHOP_DISPATCH_SNAPSHOT 0xf89740
 #elif defined(REBREW_GOLDDETL)
-#define WORKSHOP_GOODS_END 0xfb5700
-#define WORKSHOP_FMT_PRIMARY 0x6282d8
-#define WORKSHOP_FMT_FALLBACK 0x628310
-#define WORKSHOP_FMT_RANDOM_PRIMARY 0x6282bc
-#define WORKSHOP_FMT_RANDOM_FALLBACK 0x628288
+#define WORKSHOP_GOODS_END ((int) ai_TradeCartList)
+#define WORKSHOP_FMT_PRIMARY ((int) "Produktion von %s starten, da Humanplayer es so will.")
+#define WORKSHOP_FMT_FALLBACK ((int) "Produktion von %s starten obwohl Rohstoffe fehlen, da der spieler es so will")
+#define WORKSHOP_FMT_RANDOM_PRIMARY ((int) "Produktion von %s starten")
+#define WORKSHOP_FMT_RANDOM_FALLBACK ((int) "Produktion von %s starten obwohl Rohstoffe fehlen")
 #define WORKSHOP_GOODS_SNAPSHOT 0xfb57a0
 #define WORKSHOP_RESOURCE_SNAPSHOT 0xfb5a60
 #define WORKSHOP_RESOURCE_BASE 0xfb2c00
 #define WORKSHOP_DISPATCH_SNAPSHOT 0xfb5900
 #else
-#define WORKSHOP_GOODS_END 0x100dbc0
-#define WORKSHOP_FMT_PRIMARY 0x67dcc0
-#define WORKSHOP_FMT_FALLBACK 0x67dc88
-#define WORKSHOP_FMT_RANDOM_PRIMARY 0x67dc6c
-#define WORKSHOP_FMT_RANDOM_FALLBACK 0x67dc38
+#define WORKSHOP_GOODS_END ((int) ai_TradeCartList)
+#define WORKSHOP_FMT_PRIMARY ((int) "Produktion von %s starten obwohl Rohstoffe fehlen, da der spieler es so will")
+#define WORKSHOP_FMT_FALLBACK ((int) "Produktion von %s starten, da Humanplayer es so will.")
+#define WORKSHOP_FMT_RANDOM_PRIMARY ((int) "Produktion von %s starten")
+#define WORKSHOP_FMT_RANDOM_FALLBACK ((int) "Produktion von %s starten obwohl Rohstoffe fehlen")
 #define WORKSHOP_GOODS_SNAPSHOT 0x100dc60
 #define WORKSHOP_RESOURCE_SNAPSHOT 0x100df20
 #define WORKSHOP_RESOURCE_BASE 0x100b0c0

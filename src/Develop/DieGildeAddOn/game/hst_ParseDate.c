@@ -126,7 +126,6 @@ __inline static void copy0(char* d, char* s, int n)
 int hst_ParseDate(int key, int flags, int* out, char* text)
 {
 #if defined(REBREW_GOLDDETL)
-#define hst_CommandlineErrorFlag (*(int*) 0xff7ce0)
 #define hst_HistoryTextBase (*(int*) 0x62a2f0)
 #define gm_CityDisplayNames ((char*) 0x810120)
 #define HST_DATE_DIAGNOSTIC 0x62b1d4
@@ -134,7 +133,7 @@ int hst_ParseDate(int key, int flags, int* out, char* text)
 #define HST_DATE_FORMAT_MONTH 0x62b1c0
 #define HST_DATE_FORMAT_DAY 0x62b1b0
 #define HST_DATE_CACHE_ADDRESS 0xfaf6e0
-#define HST_DATE_CACHE_PTR ((char*) 0xfaf6e0)
+#define HST_DATE_CACHE_PTR ((char*) hst_EventHistoryFlags)
 #elif defined(REBREW_GOLD)
 #define HST_DATE_DIAGNOSTIC 0x601f1c
 #define HST_DATE_FORMAT_YEAR 0x601f14

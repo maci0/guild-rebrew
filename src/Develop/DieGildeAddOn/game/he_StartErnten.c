@@ -22,6 +22,8 @@ int cm_SendChainRecordLookup(
 void he_FreeAction(char* obj);
 
 /* ADDRESS: GOLDTL 0x00565980 */
+/* ADDRESS: GOLDDE 0x0055d490 */
+/* ADDRESS: GOLD 0x0055d710 */
 void he_StartErnten(char* obj)
 {
 	BUILDING_RECORD* e;

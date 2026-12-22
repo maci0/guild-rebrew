@@ -12,6 +12,9 @@ typedef struct {
 	int f184;
 	char pad188[0x21c - 0x188];
 } Ent525670;
+#include "Develop/DieGildeAddOn/command/command_status_queue.h"
+#include "Develop/DieGildeAddOn/game/event_deal.h"
+#include "Develop/DieGildeAddOn/game/he_action.h"
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 #if defined(REBREW_GOLD)
 extern char* lpObjektePROT;
@@ -72,7 +75,7 @@ unsigned int gm_RebuildLoadedReferences(void)
 				*(int*) p = gm_LookupEntityRecordById(*(int*) p);
 			}
 		}
-		p = (char*) 0x7f4e10;
+		p = (char*) ((char*) gm_EntitySlotTable + 0x170);
 		do {
 			e = (Ent525670*) (p - 0x170);
 			if (((e->id) & 0xFFFF) != 0xffff) {

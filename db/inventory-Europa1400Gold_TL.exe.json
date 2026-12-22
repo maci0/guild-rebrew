@@ -14248,8 +14248,17 @@
   },
   {
     "va": 4374304,
-    "size": 5840,
-    "name": "fcn.0042bf20"
+    "size": 5839,
+    "name": "fcn.0042bf20",
+    "extent_history": [
+      {
+        "old_size": 5840,
+        "new_size": 5839,
+        "reason": "reviewed native end: the function's last return, or its last jump or index table; alignment padding or the next function follows",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-22T15:35:47.404115+00:00"
+      }
+    ]
   },
   {
     "va": 4380144,
@@ -15325,7 +15334,7 @@
   },
   {
     "va": 4390736,
-    "size": 1584,
+    "size": 1573,
     "name": "fcn.0042ff50",
     "extent_history": [
       {
@@ -15341,6 +15350,13 @@
         "reason": "Reviewed native boundary repair: the inventory entry ends mid-body and the following gap continues the same function with no new prologue (capstone decodes the gap continuously as code and the next inventory entry is a split part). Extending the preceding entry restores one owner for the split span.",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-10-25T06:15:08.722253+00:00"
+      },
+      {
+        "old_size": 1584,
+        "new_size": 1573,
+        "reason": "reviewed native end: the function's last return, or its last jump or index table; alignment padding or the next function follows",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-22T15:35:47.404115+00:00"
       }
     ]
   },
@@ -18117,8 +18133,17 @@
   },
   {
     "va": 4447088,
-    "size": 4544,
-    "name": "fcn.0043db70"
+    "size": 4530,
+    "name": "fcn.0043db70",
+    "extent_history": [
+      {
+        "old_size": 4544,
+        "new_size": 4530,
+        "reason": "reviewed native end: the function's last return, or its last jump or index table; alignment padding or the next function follows",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-22T15:35:47.404115+00:00"
+      }
+    ]
   },
   {
     "va": 4451632,
@@ -28030,8 +28055,17 @@
   },
   {
     "va": 4628752,
-    "size": 2848,
-    "name": "fcn.0046a110"
+    "size": 2843,
+    "name": "fcn.0046a110",
+    "extent_history": [
+      {
+        "old_size": 2848,
+        "new_size": 2843,
+        "reason": "reviewed native end: the function's last return, or its last jump or index table; alignment padding or the next function follows",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-22T15:35:47.404115+00:00"
+      }
+    ]
   },
   {
     "va": 4631600,
@@ -28266,8 +28300,17 @@
   },
   {
     "va": 4634096,
-    "size": 1488,
-    "name": "fcn.0046b5f0"
+    "size": 1482,
+    "name": "fcn.0046b5f0",
+    "extent_history": [
+      {
+        "old_size": 1488,
+        "new_size": 1482,
+        "reason": "reviewed native end: the function's last return, or its last jump or index table; alignment padding or the next function follows",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-22T15:35:47.404115+00:00"
+      }
+    ]
   },
   {
     "va": 4635584,
@@ -28397,8 +28440,17 @@
   },
   {
     "va": 4638112,
-    "size": 6080,
-    "name": "fcn.0046c5a0"
+    "size": 6068,
+    "name": "fcn.0046c5a0",
+    "extent_history": [
+      {
+        "old_size": 6080,
+        "new_size": 6068,
+        "reason": "reviewed native end: the function's last return, or its last jump or index table; alignment padding or the next function follows",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-22T15:35:47.404115+00:00"
+      }
+    ]
   },
   {
     "va": 4644192,
@@ -29046,8 +29098,17 @@
   },
   {
     "va": 4658320,
-    "size": 1440,
-    "name": "fcn.00471490"
+    "size": 1429,
+    "name": "fcn.00471490",
+    "extent_history": [
+      {
+        "old_size": 1440,
+        "new_size": 1429,
+        "reason": "reviewed native end: the function's last return, or its last jump or index table; alignment padding or the next function follows",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-22T15:35:47.404115+00:00"
+      }
+    ]
   },
   {
     "va": 4659760,
@@ -64945,8 +65006,17 @@
   },
   {
     "va": 5260240,
-    "size": 1488,
-    "name": "fcn.005043d0"
+    "size": 1486,
+    "name": "fcn.005043d0",
+    "extent_history": [
+      {
+        "old_size": 1488,
+        "new_size": 1486,
+        "reason": "reviewed native end: the function's last return, or its last jump or index table; alignment padding or the next function follows",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-22T15:35:47.404115+00:00"
+      }
+    ]
   },
   {
     "va": 5261728,
@@ -65356,8 +65426,17 @@
   },
   {
     "va": 5268352,
-    "size": 1776,
-    "name": "fcn.00506380"
+    "size": 1773,
+    "name": "fcn.00506380",
+    "extent_history": [
+      {
+        "old_size": 1776,
+        "new_size": 1773,
+        "reason": "reviewed native end: the function's last return, or its last jump or index table; alignment padding or the next function follows",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-22T15:35:47.404115+00:00"
+      }
+    ]
   },
   {
     "va": 5270128,
@@ -69604,7 +69683,7 @@
   },
   {
     "va": 5359680,
-    "size": 6048,
+    "size": 6043,
     "name": "fcn.0051c840",
     "extent_history": [
       {
@@ -69627,6 +69706,13 @@
         "reason": "Reviewed native boundary repair: the inventory entry ends mid-body and the following gap continues the same function with no new prologue (capstone decodes the gap continuously as code and the next inventory entry is a split part). Extending the preceding entry restores one owner for the split span.",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-10-25T06:15:08.725631+00:00"
+      },
+      {
+        "old_size": 6048,
+        "new_size": 6043,
+        "reason": "reviewed native end: the function's last return, or its last jump or index table; alignment padding or the next function follows",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-22T15:35:47.404115+00:00"
       }
     ]
   },
@@ -71430,7 +71516,7 @@
   },
   {
     "va": 5411168,
-    "size": 1296,
+    "size": 1286,
     "name": "fcn.00529160",
     "extent_history": [
       {
@@ -71460,6 +71546,13 @@
         "reason": "Reviewed native boundary repair: the inventory entry ends mid-body and the following gap continues the same function with no new prologue (capstone decodes the gap continuously as code and the next inventory entry is a split part). Extending the preceding entry restores one owner for the split span.",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-10-25T06:15:08.725728+00:00"
+      },
+      {
+        "old_size": 1296,
+        "new_size": 1286,
+        "reason": "reviewed native end: the function's last return, or its last jump or index table; alignment padding or the next function follows",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-22T15:35:47.404115+00:00"
       }
     ]
   },
@@ -92135,8 +92228,17 @@
   },
   {
     "va": 5931216,
-    "size": 1488,
-    "name": "fcn.005a80d0"
+    "size": 1475,
+    "name": "fcn.005a80d0",
+    "extent_history": [
+      {
+        "old_size": 1488,
+        "new_size": 1475,
+        "reason": "reviewed native end: the function's last return, or its last jump or index table; alignment padding or the next function follows",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-22T15:35:47.404115+00:00"
+      }
+    ]
   },
   {
     "va": 5932704,

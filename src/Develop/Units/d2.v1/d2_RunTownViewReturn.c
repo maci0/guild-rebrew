@@ -10,6 +10,12 @@ void d2_SetHudVisibility(int);
 void d2_ShowTownOverviewOverlay(void);
 void d2_MarkDialogFormControls(int);
 void main_RunFrameLoop(int, int);
+#if defined(REBREW_GOLDDE)
+#define TOWN_VIEW_MODAL_COUNT 3
+#else
+#define TOWN_VIEW_MODAL_COUNT 6
+#endif
+
 /* ADDRESS: GOLD 0x005d71d0 */
 /* ADDRESS: GOLDDE 0x005d7080 */
 void d2_RunTownViewReturn(void)
@@ -25,7 +31,7 @@ void d2_RunTownViewReturn(void)
 	if (main_ExitGameLoopFlag != 0) {
 		d2_ResetDisplaySurface();
 		d2_FreeOverlaySprite(node);
-		d2_SceneOverlayModalCount = 6;
+		d2_SceneOverlayModalCount = TOWN_VIEW_MODAL_COUNT;
 		return;
 	}
 

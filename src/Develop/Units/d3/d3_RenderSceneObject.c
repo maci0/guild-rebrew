@@ -1,3 +1,4 @@
+extern char vfs_ConfigLineBuffer[];
 /* ADDRESS: GOLD 0x0043a160 */
 /* ADDRESS: GOLDDE 0x0043a160 */
 int d3_RenderSceneObject(void)
@@ -52,7 +53,7 @@ int d3_RenderSceneObject(void)
 		goto store96d;
 	}
 	if (bl || (al & 0x40)) {
-		((void(__cdecl*)(char*, char*, int)) 0x439fe0)(esi, edi, *(int*) 0x631004);
+		((void(__cdecl*)(char*, char*, int)) 0x439fe0)(esi, edi, *(int*) ((char*) vfs_ConfigLineBuffer + 0xb4));
 	store96d:
 		*(unsigned char*) (ebp + 0x96d) = al;
 	}
@@ -252,7 +253,7 @@ culled:
 	if (*(int*) (esi + 0x218) != 4) {
 		return 1;
 	}
-	if ((unsigned int) *(int*) (ebp + 0x95c) >= (unsigned int) *(int*) 0x631008) {
+	if ((unsigned int) *(int*) (ebp + 0x95c) >= (unsigned int) *(int*) ((char*) vfs_ConfigLineBuffer + 0xb8)) {
 		return 1;
 	}
 	eax = *(int*) 0x633b08;

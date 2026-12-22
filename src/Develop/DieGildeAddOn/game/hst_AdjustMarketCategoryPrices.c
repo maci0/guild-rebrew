@@ -34,6 +34,7 @@ float eval_ObjektPreis2Credits(int, int);
 
 /* ADDRESS: GOLDTL 0x004b1320 */
 /* ADDRESS: GOLDDETL 0x0049f640 */
+/* ADDRESS: GOLD 0x004b11e0 */
 /* ADDRESS: GOLDDE 0x004b11e0 */
 int hst_AdjustMarketCategoryPrices(int unused1, int unused2, char* argumentText)
 {

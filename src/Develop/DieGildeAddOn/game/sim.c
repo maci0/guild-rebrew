@@ -1488,7 +1488,7 @@ int d2_CloseWindow(int);
 int io_AppendText(char*, ...);
 
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x4f9bc0: addresses read from its body (D18) */
-#define ADDR_1038150 0xfdd5b0
+#define ADDR_1038150 ((int) d2_Forms + 0x10)
 #define ITEM_STRIDE 0x2bc
 #elif defined(REBREW_GOLD)
 #define ADDR_1038150 0xfb1030

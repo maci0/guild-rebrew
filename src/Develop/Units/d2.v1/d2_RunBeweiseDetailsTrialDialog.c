@@ -1,3 +1,4 @@
+extern char* txt_TextEntries[];
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/crime_description.h"
 #include "Develop/client_types.h"
@@ -32,7 +33,7 @@ int main_RunFrameLoop(void* handler_fn, unsigned int flags);
 void d2_FreeWindowSlot(int index);
 
 #if defined(REBREW_GOLD)
-#define g_14aa314 ((CRIME_DESCRIPTION_VIEW*) 0x143f1b4)
+#define g_14aa314 ((CRIME_DESCRIPTION_VIEW*) ((char*) txt_TextEntries + 0x4ff4))
 #define str_privillegien_Beweise_Details "privillegien\\Beweise_Details"
 #endif
 /* ADDRESS: GOLD 0x005cdce0 */

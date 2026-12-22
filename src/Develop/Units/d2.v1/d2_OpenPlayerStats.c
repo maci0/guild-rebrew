@@ -45,25 +45,26 @@ void d2_ClearRadioGroup(int);
 void d2_DestroyForm(int);
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+extern char* txt_TextEntries[];
 extern char str_Panel_player_stats[19];
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x5aaaa0: addresses read from its body (D18) */
-#define PLAYER_STATS_BUTTON_TEXT 0x145a1f4
+#define PLAYER_STATS_BUTTON_TEXT ((int) txt_TextEntries + 0xff74)
 #define ADDR_776AA0 0x71f840
-#define ADDR_7F4E18 0x79ceb8
+#define ADDR_7F4E18 ((int) gm_EntitySlotTable + 0x178)
 #define ADDR_778900 0x720ea0
 #define ADDR_777D14 0x7202b4
 #define ADDR_778914 0x720eb4
 #elif defined(REBREW_GOLD) /* Gold twin GOLD 0x5bcdc0: addresses read from its body */
-#define PLAYER_STATS_BUTTON_TEXT 0x144a134
+#define PLAYER_STATS_BUTTON_TEXT ((int) txt_TextEntries + 0xff74)
 #define ADDR_776AA0 0x6f3680
-#define ADDR_7F4E18 0x770cf8
+#define ADDR_7F4E18 ((int) gm_EntitySlotTable + 0x178)
 #define ADDR_778900 0x6f4ce0
 #define ADDR_777D14 0x6f40f4
 #define ADDR_778914 0x6f4cf4
 #else
-#define PLAYER_STATS_BUTTON_TEXT 0x14b5294
+#define PLAYER_STATS_BUTTON_TEXT ((int) txt_TextEntries + 0xff74)
 #define ADDR_776AA0 0x776aa0
-#define ADDR_7F4E18 0x7f4e18
+#define ADDR_7F4E18 ((int) gm_EntitySlotTable + 0x178)
 #define ADDR_778900 0x778900
 #define ADDR_777D14 0x777d14
 #define ADDR_778914 0x778914

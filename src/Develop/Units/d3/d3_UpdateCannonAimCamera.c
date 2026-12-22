@@ -16,7 +16,13 @@ extern float flt_half_pi;
 
 extern void d3_SetObjectRotation(void*, float*);
 extern void d3_SetNodePosition(void*, float*);
+#if defined(REBREW_GOLD)
+void d3_TransposeMatrix4x4(int* src, int* dst);
+#define TRANSPOSE_MATRIX(out, in) d3_TransposeMatrix4x4((int*) (in), (int*) (out))
+#else
 extern void __stdcall D3DXMatrixTranspose(float*, float*);
+#define TRANSPOSE_MATRIX D3DXMatrixTranspose
+#endif
 extern int d2_GetControlValue(int);
 
 #if defined(REBREW_GOLDDETL) /* German twins GOLDDETL 0x56d710: paired native operands (D18) */
@@ -64,7 +70,7 @@ void d3_UpdateCannonAimCamera(D2_CANNON_STATE* o)
 	*(int*) &v[7] = i;
 
 	p = (void**) d3_GetDefaultParticleColor();
-	D3DXMatrixTranspose(m, ((struct D3_CANNON_CAMERA_NODE*) o->f_98)->worldMatrix);
+	TRANSPOSE_MATRIX(m, ((struct D3_CANNON_CAMERA_NODE*) o->f_98)->worldMatrix);
 	f = d3_WrapYawDelta((int) d3_UnitAxisVectors, (int) p) - flt_half_pi;
 	*(int*) &v[2] = i;
 	*(int*) &v[4] = i;

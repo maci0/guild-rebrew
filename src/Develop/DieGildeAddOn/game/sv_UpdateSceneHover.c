@@ -1,3 +1,5 @@
+#include "Develop/client_types.h"
+extern s_7e46c0 d2_StatusTextObjectCache[32];
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/d3_object.h"
@@ -36,7 +38,7 @@ int io_FormatTextBuffer(char* buf, int a, int b);
 #define ADDR_7E46C0 0x78c800
 #elif defined(REBREW_GOLD)
 #define ADDR_679060 ((int) "%s")
-#define ADDR_7E46C0 0x760640
+#define ADDR_7E46C0 ((int) d2_StatusTextObjectCache)
 #else
 #define ADDR_679060 0x679060
 #define ADDR_7E46C0 0x7e46c0
@@ -359,13 +361,13 @@ int io_FormatTextBuffer(char* buf, int a, int b);
 
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x518760: addresses read from its body (D18) */
 #define ADDR_679060 ((int) "%s")
-#define ADDR_7E46C0 0x78c800
+#define ADDR_7E46C0 ((int) d2_StatusTextObjectCache)
 #elif defined(REBREW_GOLD)
 #define ADDR_679060 0x5f8318
 #define ADDR_7E46C0 0x760640
 #else
 #define ADDR_679060 ((int) "%s")
-#define ADDR_7E46C0 0x7e46c0
+#define ADDR_7E46C0 ((int) d2_StatusTextObjectCache)
 #endif
 typedef struct SV_STATUS_TEXT_CACHE {
 	char* obj;

@@ -6,6 +6,8 @@ int cut_RandMod(int);
 
 /* ADDRESS: GOLDTL 0x00493920 */
 /* ADDRESS: GOLDDETL 0x00482770 */
+/* ADDRESS: GOLDDE 0x00494300 */
+/* ADDRESS: GOLD 0x004942f0 */
 int cut_EvaluateTortureStep(char* e)
 {
 	float delta;

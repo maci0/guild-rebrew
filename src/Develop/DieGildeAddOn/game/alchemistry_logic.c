@@ -9,6 +9,7 @@
 #include "entity.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+extern char* txt_TextEntries[];
 /* clang-format on */
 
 extern unsigned int vfs_fwrite(void* buf, int size, int count, char* stream);
@@ -303,6 +304,7 @@ void ch_AssignHeadIcon(unsigned short*);
 /* ADDRESS: SERVERDE 0x1000b0d0 */
 /* ADDRESS: GOLDTL 0x004ee290 */
 /* ADDRESS: GOLDDETL 0x004da6d0 */
+/* ADDRESS: GOLDDE 0x004ec500 */
 unsigned int ahm_ExAllocAlchemist(int cmd_payload)
 {
 	void* dynamic;
@@ -485,9 +487,9 @@ unsigned int ahm_ExAllocAlchemist(int cmd_payload)
 		char c;
 
 #if defined(REBREW_GOLDDETL)
-		src = *(char**) (0x145a868 + *(int*) (cmd_payload + 0x18) * 4);
+		src = *(char**) (((int) txt_TextEntries + 0x105e8) + *(int*) (cmd_payload + 0x18) * 4);
 #else
-		src = *(char**) (0x14b5908 + *(int*) (cmd_payload + 0x18) * 4);
+		src = *(char**) (((int) txt_TextEntries + 0x105e8) + *(int*) (cmd_payload + 0x18) * 4);
 #endif
 		dst = slot + 0x30;
 		do {
@@ -495,9 +497,9 @@ unsigned int ahm_ExAllocAlchemist(int cmd_payload)
 			*dst++ = c;
 		} while (c != 0);
 #if defined(REBREW_GOLDDETL)
-		src = *(char**) (0x145a8cc + *(int*) (cmd_payload + 0x1c) * 4);
+		src = *(char**) (((int) txt_TextEntries + 0x1064c) + *(int*) (cmd_payload + 0x1c) * 4);
 #else
-		src = *(char**) (0x14b596c + *(int*) (cmd_payload + 0x1c) * 4);
+		src = *(char**) (((int) txt_TextEntries + 0x1064c) + *(int*) (cmd_payload + 0x1c) * 4);
 #endif
 		dst = slot + 0x40;
 		do {

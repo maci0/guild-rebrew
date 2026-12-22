@@ -12,6 +12,8 @@ unsigned short gm_RandomMod(int);
 
 /* ADDRESS: GOLDTL 0x005643e0 */
 /* ADDRESS: GOLDDETL 0x0054a590 */
+/* ADDRESS: GOLDDE 0x0055bf50 */
+/* ADDRESS: GOLD 0x0055c1a0 */
 void he_StartGebaeudeKaufangebot(char* e)
 {
 	BUILDING_RECORD* p;

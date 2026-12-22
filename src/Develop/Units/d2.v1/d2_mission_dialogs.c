@@ -15,8 +15,8 @@ extern int d2_DispatchMissionDialog(void);
 #define VA_4B60C0 ((int) d2_DispatchMissionDialog)
 #define VA_4B62C0 ((int) d2_DispatchMissionBriefing)
 #else
-#define VA_4B60C0 0x4b60c0
-#define VA_4B62C0 0x4b62c0
+#define VA_4B60C0 ((int) d2_DispatchMissionDialog)
+#define VA_4B62C0 ((int) d2_DispatchMissionBriefing)
 #endif
 
 int d2_DispatchMissionDialog(void);

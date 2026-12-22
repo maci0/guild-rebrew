@@ -63,6 +63,13 @@ int gm_AmountToUnits(int, char);
 /* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* clang-format on */
+
+/* d2_DialogButtonAction of the confirm button. */
+#if defined(REBREW_GOLD)
+#define DIALOG_BUTTON_OK 0
+#else
+#define DIALOG_BUTTON_OK 2
+#endif
 int d2_GetControlValue(int);
 int gm_ConvertUnitsToAmount(int, char);
 void cm_SendLogAction(char*);
@@ -167,6 +174,7 @@ unsigned char _dpad_6ab570[1424] = {
 
 /* ADDRESS: GOLDTL 0x005c5b10 */
 /* ADDRESS: GOLDDETL 0x005a7d90 */
+/* ADDRESS: GOLD 0x005ba080 */
 /* ADDRESS: GOLDDE 0x005b9f30 */
 void d2_RunGelageDialog(char* a)
 {
@@ -200,7 +208,7 @@ void d2_RunGelageDialog(char* a)
 	d2_SetElementValue(sl, 0x64, v, 0x64);
 	if (main_RunFrameLoop((void*) d2_RunGelageDialog, 0x677c7) != 0) {
 		do {
-			if (d2_DialogButtonAction == 2) {
+			if (d2_DialogButtonAction == DIALOG_BUTTON_OK) {
 				if (btn2 != -1 && d2_CurrentElementId == btn2) {
 					v = gm_ConvertUnitsToAmount(d2_GetControlValue(sl), gm_ActiveTownIndex);
 					memset(&pkt, 0, sizeof(pkt));

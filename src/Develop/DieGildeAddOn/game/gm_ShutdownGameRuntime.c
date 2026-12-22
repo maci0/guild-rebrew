@@ -57,6 +57,8 @@ void d2_SetOverlayAnimation(int a, int b);
 
 /* ADDRESS: GOLDTL 0x0053fa80 */
 /* ADDRESS: GOLDDETL 0x00526590 */
+/* ADDRESS: GOLDDE 0x00537f40 */
+/* ADDRESS: GOLD 0x005381a0 */
 void gm_ShutdownGameRuntime(void)
 {
 	register int _dummy_reg_88 = 0;

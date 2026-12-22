@@ -125,7 +125,7 @@ void gm_UpdateCityMarketAndPrices(int town_index, int* time_source)
 	*(int*) (market_row_offset + 0x7d6a68) =
 		*(int*) (market_row_offset + 0x7d6a6c) * *(int*) (market_row_offset + 0x7d6a68) / 1000;
 	slot_index = 0;
-	p = (int*) (market_row_offset + 0x7d6aa0);
+	p = (int*) (market_row_offset + ((int) gm_MarketStockTable + 0x30));
 	for (; slot_index < 0x55; ++slot_index, p += 0x20) {
 		item_kind = *(unsigned char*) ((unsigned char*) g_item_def_table + *(unsigned short*) (p - 12) * 64 +
 									   *(unsigned short*) (p - 12));

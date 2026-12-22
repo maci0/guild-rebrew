@@ -14,6 +14,7 @@ int gm_AddTime(char* sel, int a, int b, int c);
 /* ADDRESS: GOLD 0x0056a600 */
 /* ADDRESS: GOLDTL 0x005729e0 */
 /* ADDRESS: GOLDDETL 0x00558970 */
+/* ADDRESS: GOLDDE 0x0056a360 */
 void he_StartResourceSuchen(char* p)
 {
 	*(ACTION_CLOCK14*) (p + 0x52) = *(ACTION_CLOCK14*) (p + 0x44);

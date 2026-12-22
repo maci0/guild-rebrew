@@ -22,12 +22,14 @@ char* gm_GetGuildHall(int n);
 OBJECT_INSTANCE* gm_QueryEntities(int, int, int, int, int);
 int gm_SumQueryEntryValues(int a, unsigned char b);
 #include "Develop/DieGildeAddOn/game/client_method_selector.h"
+extern unsigned char* lpGebaeudeINST;
 int ai_PrepareBuildSite(char* action, char* e, int mode, Blk24* b1, Blk24* b2, int want);
 
 /* The fallback's b1.kind is never written (as in the reference). The
  * pair structs are block-scoped: at function scope the b1.kind store is
  * scheduled ahead of the b1.a load. */
 /* ADDRESS: GOLDDETL 0x0048cc10 */
+/* ADDRESS: GOLDDE 0x0049e7a0 */
 int ai_StartBaumeister(OBJECT_INSTANCE* a1, char* e, int a3, Blk24* o1, Blk24* o2)
 {
 	unsigned char* rec;

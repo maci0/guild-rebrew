@@ -9,6 +9,8 @@ void amt_ApplyForOffice(EntityStruct* slot, int value);
 
 /* ADDRESS: GOLDTL 0x0057fea0 */
 /* ADDRESS: GOLDDETL 0x00565c40 */
+/* ADDRESS: GOLDDE 0x00577610 */
+/* ADDRESS: GOLD 0x005778d0 */
 void d2_RunTutorialOfficeStep(int action)
 {
 	unsigned char* p;

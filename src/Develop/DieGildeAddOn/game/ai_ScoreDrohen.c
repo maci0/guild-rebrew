@@ -9,6 +9,7 @@
 /* ADDRESS: GOLD 0x0049cdc0 */
 /* ADDRESS: GOLDTL 0x0049c800 */
 /* ADDRESS: GOLDDETL 0x0048b240 */
+/* ADDRESS: GOLDDE 0x0049cdd0 */
 int ai_ScoreDrohen(
 	float* firstScore,
 	float* secondScore,

@@ -114,6 +114,7 @@ int cm_ClientExElectionOrTrade(CM_ELECTION_TRADE_CMD* cmd, char* result)
 /* ADDRESS: GOLD 0x004cc510 */
 /* ADDRESS: GOLDTL 0x004cd090 */
 /* ADDRESS: GOLDDETL 0x004ba870 */
+/* ADDRESS: GOLDDE 0x004cc510 */
 int cm_ClientExJoinLeaveElection(CM_JOIN_LEAVE_ELECTION_CMD* s, char* out)
 {
 	int h;

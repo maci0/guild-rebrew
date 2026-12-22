@@ -9,8 +9,8 @@ extern volatile int gm_GameTicks;
 #define VA_6A251C ((int) &d2_StatusBannerStartTick)
 #define VA_7E5FC0 ((int) d2_StatusBannerText)
 #else
-#define VA_6A251C 0x6a251c
-#define VA_7E5FC0 0x7e5fc0
+#define VA_6A251C ((int) &d2_StatusBannerStartTick)
+#define VA_7E5FC0 ((int) d2_StatusBannerText)
 #endif
 
 #if defined(REBREW_GOLDDETL)

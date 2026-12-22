@@ -32,6 +32,8 @@ int sprintf(char*, const char*, ...);
 
 /* ADDRESS: GOLDTL 0x0054da10 */
 /* ADDRESS: GOLDDETL 0x00533eb0 */
+/* ADDRESS: GOLDDE 0x00545840 */
+/* ADDRESS: GOLD 0x00545a90 */
 void he_UpdateRobberyAction(char* action)
 {
 	char text[0x40];

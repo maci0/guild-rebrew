@@ -3,6 +3,8 @@
 
 #include "Develop/Units/d2.v1/d2_cannon_state.h"
 #include "Develop/Units/d3/d3_object.h"
+extern float d3_UnitAxisVectors[3];
+extern int d2_DialogCloseRequested;
 int main_RunFrameLoop(void*, int);
 void d2_UpdateKanoneDialog(char*, char*, char*);
 void d3_SetNodePosition(char*, int*);
@@ -11,31 +13,31 @@ char d3_SetObjectVisible(char*, char);
 #if defined(REBREW_GOLD)
 #define ADDR_6B7FAC 0x6333cc
 #define ADDR_665F3C 0x5eec94
-#define ADDR_774654 0x6f22a0
+#define ADDR_774654 ((int) &d2_DialogCloseRequested)
 #define ADDR_665F40 0x5eec98
-#define ADDR_662D40 0x5ebb74
+#define ADDR_662D40 ((int) d3_UnitAxisVectors)
 #elif defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x56e3d0: addresses read from its body (D18) */
 #define ADDR_6B7FAC 0x6612cc
 #define ADDR_665F3C 0x618e14
-#define ADDR_774654 0x71d770
+#define ADDR_774654 ((int) &d2_DialogCloseRequested)
 #define ADDR_665F40 0x618e18
-#define ADDR_662D40 0x615c40
+#define ADDR_662D40 ((int) d3_UnitAxisVectors)
 #else
 #define ADDR_6B7FAC 0x6b7fac
 #define ADDR_665F3C 0x665f3c
-#define ADDR_774654 0x774654
+#define ADDR_774654 ((int) &d2_DialogCloseRequested)
 #define ADDR_665F40 0x665f40
-#define ADDR_662D40 0x662d40
+#define ADDR_662D40 ((int) d3_UnitAxisVectors)
 #endif
 #if defined(REBREW_GOLD)
 #define ADDR_662D44 0x5ebb78
-#define ADDR_662D48 0x5ebb7c
+#define ADDR_662D48 ((int) d3_UnitAxisVectors + 0x8)
 #define ADDR_665F28 0x5eec80
 #define ADDR_665F2C 0x5eec84
 #define ADDR_665F30 0x5eec88
 #else
 #define ADDR_662D44 0x662d44
-#define ADDR_662D48 0x662d48
+#define ADDR_662D48 ((int) d3_UnitAxisVectors + 0x8)
 #define ADDR_665F28 0x665f28
 #define ADDR_665F2C 0x665f2c
 #define ADDR_665F30 0x665f30

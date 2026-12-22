@@ -14,6 +14,7 @@ extern int d2_DialogButtonAction, d2_DirtyMaxX, d2_DirtyMaxY, d2_DirtyMinX, d2_D
 extern int d2_ActiveCannonUiState[8];
 extern char* d3_CurrentFloor;
 #include "Develop/Units/d2.v1/d2_gui.h"
+extern char d3_ZeroRotationVec4[];
 extern float d3_ProjectionDist;
 extern float d3_ViewportZFar;
 extern float d3_ViewportZNear;
@@ -68,7 +69,7 @@ void d3_UpdateSceneDetailLevel(int, int);
 void d3_PrecacheAllSceneTextures(int);
 
 #if defined(REBREW_GOLD)
-#define ADDR_662D80 0x5ebbb4
+#define ADDR_662D80 ((int) d3_ZeroRotationVec4)
 #define ADDR_6A93F8 "_ADDON\\AO_KANONE_WIMPEL_Aa.baf"
 #define KANONE_FLAG_BYTE 0x14681ef
 #define KANONE_CB_FN 0x57e4f0
@@ -84,7 +85,7 @@ void d3_PrecacheAllSceneTextures(int);
 #define KANONE_STR_9C "AO_KANONE_WIMPEL_Aa"
 #define KANONE_VEC_9C 0x5eec80
 #elif defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x56c8d0: addresses read from its body */
-#define ADDR_662D80 0x615c80
+#define ADDR_662D80 ((int) d3_ZeroRotationVec4)
 #define ADDR_6A93F8 "_ADDON\\AO_KANONE_WIMPEL_Aa.baf"
 #define KANONE_FLAG_BYTE 0x147462f
 #define KANONE_CB_FN 0x56c890
@@ -100,20 +101,20 @@ void d3_PrecacheAllSceneTextures(int);
 #define KANONE_STR_9C "AO_KANONE_WIMPEL_Aa"
 #define KANONE_VEC_9C 0x618e00
 #else
-#define ADDR_662D80 0x662d80
+#define ADDR_662D80 ((int) d3_ZeroRotationVec4)
 #define ADDR_6A93F8 "_ADDON\\AO_KANONE_WIMPEL_Aa.baf"
 #define KANONE_FLAG_BYTE 0x14cf72f
 #define KANONE_CB_FN 0x586bd0
 #define KANONE_CB_ARG 0x77de60
-#define KANONE_FADE_TAG 0x67d67c
+#define KANONE_FADE_TAG ((int) "BLACK")
 #define KANONE_TBL_START 0x10382e0
 #define KANONE_TBL_END 0x1040620
 #define KANONE_TBL_STRIDE 0x2bc
-#define KANONE_STR_98 0x6a946c
-#define KANONE_STR_8C 0x6a945c
-#define KANONE_STR_90 0x6a9444
-#define KANONE_STR_94 0x6a942c
-#define KANONE_STR_9C 0x6a9418
+#define KANONE_STR_98 ((int) "KANONE_UNTERBAU_Aa")
+#define KANONE_STR_8C ((int) "KANONE_ROHR_Aa")
+#define KANONE_STR_90 ((int) "KANONE_DOPPEL_ROHR_Aa")
+#define KANONE_STR_94 ((int) "KANONE_DREIFACH_ROHR_Aa")
+#define KANONE_STR_9C ((int) "AO_KANONE_WIMPEL_Aa")
 #define KANONE_VEC_9C 0x665f28
 #endif
 /* ADDRESS: GOLDTL 0x00586c10 */

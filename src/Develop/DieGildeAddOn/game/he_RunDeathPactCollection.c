@@ -6,6 +6,7 @@ void cm_RequestMoveCredits(int destination_entity_id, int source_entity_id, char
 void he_FreeAction(void* action);
 float gm_ApplyEntityHealthDelta(unsigned short id, int delta);
 /* ADDRESS: GOLDDETL 0x0055ffe0 */
+/* ADDRESS: GOLDDE 0x005719e0 */
 /* ADDRESS: GOLDTL 0x0057a180 */
 void he_RunDeathPactCollection(char* action)
 {

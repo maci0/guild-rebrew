@@ -17,7 +17,7 @@ extern float ch_WalkPathWorldOffset[3];
 #define VA_6B5C38 ((int) ch_WalkPathWorldOffset)
 #define VA_14D0C20 0x14696e0
 #else
-#define VA_6B5C38 0x6b5c38
+#define VA_6B5C38 ((int) ch_WalkPathWorldOffset)
 #define VA_14D0C20 0x14d0c20
 #endif
 

@@ -1,3 +1,5 @@
+#include "Develop/DieGildeAddOn/game/hst_historical_entry.h"
+extern HST_HISTORICAL_ENTRY* hst_HistoricalOfficeEntries;
 extern int gm_CurrentHistoricalOfficeId;
 extern int gm_NextHistoricalOfficeId;
 extern int hst_HistoricalEntryCount;
@@ -13,7 +15,7 @@ void gm_AdvancePrimaryQueryCursor(void)
 	count = hst_HistoricalEntryCount;
 	i = 0;
 	if (count > 0) {
-		base = *(int**) 0x600f48;
+		base = *(int**) &hst_HistoricalOfficeEntries;
 		selected = gm_NextHistoricalOfficeId;
 		p = base;
 		do {

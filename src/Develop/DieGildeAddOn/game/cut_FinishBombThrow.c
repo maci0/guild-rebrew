@@ -3,6 +3,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 /* clang-format on */
+extern int cut_BombSampleBank;
 extern char* cm_PacketDeltaBase;
 
 WEAPON_SPEC* gm_GetEquippedCombatGear(char*);
@@ -15,6 +16,8 @@ void cm_RequestChangeAttribute(void);
 
 /* ADDRESS: GOLDTL 0x004d4d80 */
 /* ADDRESS: GOLDDETL 0x004c1cd0 */
+/* ADDRESS: GOLDDE 0x004d3980 */
+/* ADDRESS: GOLD 0x004d3980 */
 void cut_FinishBombThrow(char* a0)
 {
 #if defined(REBREW_GOLDDETL)

@@ -50,6 +50,9 @@ typedef struct {
 
 /* SIZE 0x3cc */
 #include "Develop/Units/d2.v1/d2_win.h"
+extern char* d2_CurrentFontBank;
+extern int d2_DefaultFontSpacing;
+extern int d2_SuppressTextOutput;
 
 #pragma pack(push, 1)
 typedef struct {
@@ -83,10 +86,10 @@ typedef int (*D2_MARKUP_DRAW)(int, int, int, void*, int);
 #define MARKUP_COUNT (*(int*) 0x6ed954)
 #define MARKUP_TOKEN(i) (&((D2_MARKUP_TOKEN*) 0xf8abe0)[i])
 #define MARKUP_TOKEN_X_POSITION(i) (MARKUP_TOKEN(i)->x_position)
-#define MARKUP_GAP (*(int*) 0x5fe724)
+#define MARKUP_GAP (d2_DefaultFontSpaceWidth)
 #define MARKUP_SPACING (*(int*) 0x5fe728)
 #define MARKUP_FONT_HEIGHT d2_FontHeight
-#define MARKUP_SKIP_DRAW (*(int*) 0x6ed978)
+#define MARKUP_SKIP_DRAW (d2_SuppressTextOutput)
 #define MARKUP_FONT_BANK (*(char**) 0x6ed948)
 #define MARKUP_GLYPH(bank, index) ((D2_MARKUP_GLYPH*) d2_GetResourceBankEntry((int) (bank), (index)))
 #define MARKUP_DRAW_PLAIN d2_DrawShapeFrame

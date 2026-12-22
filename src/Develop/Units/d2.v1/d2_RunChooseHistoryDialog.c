@@ -30,6 +30,8 @@ extern int d2_OpenMessageBox(int a, int b);
 extern int d2_RunParentProfessionSelection(void);
 extern char io_LastKeyScancode;
 #include "Develop/DieGildeAddOn/game/game_data.h"
+extern char d2_MenuPlayerSetup[];
+extern char* txt_TextEntries[];
 extern int d2_RunChooseMissionDialogGold(void);
 extern int main_GetLanguageId(void);
 extern unsigned char hst_HistoryTextActive;
@@ -53,11 +55,11 @@ void hst_SetHistoryScrollMode(unsigned char);
 #define cut_PlayEventScript ((int (*)(const char*)) 0x4e2bf0)
 #define d2_RunChooseCharacterIntroDialog ((int (*)(int)) d2_RunChooseCharacterIntroDialog)
 #define d2_RunParentProfessionSelection ((int (*)(int)) d2_RunParentProfessionSelection)
-#define g_7e242c (*(int*) 0x75e5ec)
-#define d2_PlayerHeadIcon (*(int*) 0x75e628)
+#define g_7e242c (*(int*) ((char*) d2_MenuPlayerSetup + 0x4c))
+#define d2_PlayerHeadIcon (*(int*) ((char*) d2_MenuPlayerSetup + 0x88))
 #define HISTORY_SCROLL_MODE_VALUE (hst_HistoryTextActive)
 #define HISTORY_PARENT_DIALOG_ADDRESS 0x624940
-#define HISTORY_PARENT_TEXT_ADDRESS 0x1440da4
+#define HISTORY_PARENT_TEXT_ADDRESS ((int) txt_TextEntries + 0x6be4)
 #define HISTORY_ENTER_SCRIPT "Startmenu/B_Persoenliches.esc"
 #define HISTORY_LEAVE_SCRIPT "Startmenu/A_Stadtwahl.esc"
 #define HISTORY_ACCEPT_ACTION 0
@@ -67,7 +69,7 @@ extern char str_Startmenu_B_Persoenliches_esc[30];
 extern char str_Startmenu_A_Stadtwahl_esc[26];
 #define HISTORY_SCROLL_MODE_VALUE (*(int*) &hst_HistoryTextActive)
 #define HISTORY_PARENT_DIALOG_ADDRESS ((int) &d2_HistoryMessageBoxForm)
-#define HISTORY_PARENT_TEXT_ADDRESS 0x1450e64
+#define HISTORY_PARENT_TEXT_ADDRESS ((int) txt_TextEntries + 0x6be4)
 #define HISTORY_ENTER_SCRIPT ((int) str_Startmenu_B_Persoenliches_esc)
 #define HISTORY_LEAVE_SCRIPT ((int) str_Startmenu_A_Stadtwahl_esc)
 #define HISTORY_ACCEPT_ACTION 2
@@ -77,7 +79,7 @@ extern char str_Startmenu_B_Persoenliches_esc[30];
 extern char str_Startmenu_A_Stadtwahl_esc[26];
 #define HISTORY_SCROLL_MODE_VALUE (*(int*) &hst_HistoryTextActive)
 #define HISTORY_PARENT_DIALOG_ADDRESS ((int) &d2_HistoryMessageBoxForm)
-#define HISTORY_PARENT_TEXT_ADDRESS 0x14abf04
+#define HISTORY_PARENT_TEXT_ADDRESS ((int) txt_TextEntries + 0x6be4)
 #define HISTORY_ENTER_SCRIPT ((int) str_Startmenu_B_Persoenliches_esc)
 #define HISTORY_LEAVE_SCRIPT ((int) str_Startmenu_A_Stadtwahl_esc)
 #define HISTORY_ACCEPT_ACTION 2

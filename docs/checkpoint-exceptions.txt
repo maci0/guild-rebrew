@@ -172,3 +172,4 @@ GOLD 0x0052a080 Matching edit 2026-12-22 (round 14): d2_UpdateSelectionPanels NE
 GOLDDE 0x0052a050 Matching edit 2026-12-22 (round 14): d2_UpdateSelectionPanels NEAR_MATCHING to SIZE_MISMATCH; graded similarity rose, instruction differences did not.
 GOLDDETL 0x00518130 Matching edit 2026-12-22 (round 14): d2_UpdateSelectionPanels NEAR_MATCHING to SIZE_MISMATCH; graded similarity rose, instruction differences did not.
 GOLDTL 0x005d6c50 Stale verdict corrected 2026-12-22: d2_RunUnterschlagungDialog stored NEAR_MATCHING measures SIZE_MISMATCH; its source did not change.
+GOLD 0x00561cc0 he_RunEinbruch SIZE_MISMATCH to STUB: the body now has the native size, which exposes the 60% matched STUB threshold the other three clients already have an exception for; similarity rose from 81.12 to 81.69.

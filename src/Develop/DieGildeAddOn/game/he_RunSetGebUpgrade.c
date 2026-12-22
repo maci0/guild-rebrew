@@ -11,6 +11,8 @@ void he_FreeAction(char*);
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 /* ADDRESS: GOLDTL 0x00563cc0 */
 /* ADDRESS: GOLDDETL 0x00549e70 */
+/* ADDRESS: GOLDDE 0x0055b830 */
+/* ADDRESS: GOLD 0x0055ba80 */
 void he_RunSetGebUpgrade(char* action)
 {
 	char buf[0x400];

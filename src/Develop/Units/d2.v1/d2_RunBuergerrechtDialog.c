@@ -31,6 +31,13 @@ extern unsigned char gm_PlayerCount;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 /* clang-format on */
 
+/* d2_DialogButtonAction of the confirm button. */
+#if defined(REBREW_GOLD)
+#define DIALOG_BUTTON_OK 0
+#else
+#define DIALOG_BUTTON_OK 2
+#endif
+
 int gm_AccumulateTyped2(ENTITY_RECORD*);
 OBJECT_INSTANCE* gm_QueryEntities(int, int, int, int, int);
 void io_FormatTextBuffer(char*, int, ...);
@@ -51,6 +58,7 @@ int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDETL 0x0058ddd0 */
+/* ADDRESS: GOLD 0x0059ff90 */
 /* ADDRESS: GOLDDE 0x0059fe40 */
 void d2_RunBuergerrechtDialog(char* p)
 {
@@ -85,7 +93,8 @@ void d2_RunBuergerrechtDialog(char* p)
 			d2_DialogCloseRequested = 1;
 		}
 		if (d2_DialogButtonAction != -1) {
-			if (d2_DialogButtonAction == 2 && gm_CheckEntityStock(ent, 0x3e80, gm_ActiveTownIndex) != 0) {
+			if (d2_DialogButtonAction == DIALOG_BUTTON_OK &&
+				gm_CheckEntityStock(ent, 0x3e80, gm_ActiveTownIndex) != 0) {
 				char msg[0xf8];
 				char text[0x200];
 

@@ -1,7 +1,10 @@
+#include "Develop/DieGildeAddOn/command/client_queued_packet.h"
 #include "Develop/DieGildeAddOn/game/client_data.h"
 #include "Develop/Units/d2.v1/d2_cannon_state.h"
 #include "d2_gui.h"
 #include "d2_win.h"
+extern char* txt_TextEntries[];
+extern int d2_ActiveCannonUiState[8];
 #ifdef REBREW_GOLD
 typedef struct D2_CONTROL_TL {
 	char pad00[0x4c];
@@ -45,40 +48,40 @@ extern int gm_GameTicks;
 #define ADDR_9A9214 0xb08689
 #define ADDR_9A9218 0xb48689
 #elif defined(REBREW_GOLD)
-#define ADDR_9A9214 0x925114
-#define ADDR_9A9218 0x925118
+#define ADDR_9A9214 ((int) d2_ActiveCannonUiState + 0x14)
+#define ADDR_9A9218 ((int) d2_ActiveCannonUiState + 0x18)
 #else
-#define ADDR_9A9214 0x9a9214
-#define ADDR_9A9218 0x9a9218
+#define ADDR_9A9214 ((int) d2_ActiveCannonUiState + 0x14)
+#define ADDR_9A9218 ((int) d2_ActiveCannonUiState + 0x18)
 #endif
 #if defined(REBREW_GOLD)
 #define CANNON_MAIN_FORM "Locations\\domizil\\cannon_bottom"
 #define CANNON_WEATHER_FORM "Locations\\domizil\\cannon_top"
 #define CANNON_AIM_FORM "Locations\\domizil\\cannon_res"
-#define CANNON_LABEL_14B5498 0x144a338
-#define CANNON_LABEL_14B549C 0x144a33c
-#define CANNON_LABEL_14B54A0 0x144a340
-#define CANNON_LABEL_14B54A4 0x144a344
-#define CANNON_LABEL_14B54A8 0x144a348
-#define CANNON_LABEL_14B54AC 0x144a34c
-#define CANNON_LABEL_14B54B0 0x144a350
-#define CANNON_LABEL_14B54B4 0x144a354
-#define CANNON_LABEL_14B54B8 0x144a358
-#define CANNON_LABEL_14B54BC 0x144a35c
+#define CANNON_LABEL_14B5498 ((int) txt_TextEntries + 0x10178)
+#define CANNON_LABEL_14B549C ((int) txt_TextEntries + 0x1017c)
+#define CANNON_LABEL_14B54A0 ((int) txt_TextEntries + 0x10180)
+#define CANNON_LABEL_14B54A4 ((int) txt_TextEntries + 0x10184)
+#define CANNON_LABEL_14B54A8 ((int) txt_TextEntries + 0x10188)
+#define CANNON_LABEL_14B54AC ((int) txt_TextEntries + 0x1018c)
+#define CANNON_LABEL_14B54B0 ((int) txt_TextEntries + 0x10190)
+#define CANNON_LABEL_14B54B4 ((int) txt_TextEntries + 0x10194)
+#define CANNON_LABEL_14B54B8 ((int) txt_TextEntries + 0x10198)
+#define CANNON_LABEL_14B54BC ((int) txt_TextEntries + 0x1019c)
 #else
 #define CANNON_MAIN_FORM "Locations\\domizil\\cannon_bottom"
 #define CANNON_WEATHER_FORM "Locations\\domizil\\cannon_top"
 #define CANNON_AIM_FORM "Locations\\domizil\\cannon_res"
-#define CANNON_LABEL_14B5498 0x14b5498
-#define CANNON_LABEL_14B549C 0x14b549c
-#define CANNON_LABEL_14B54A0 0x14b54a0
-#define CANNON_LABEL_14B54A4 0x14b54a4
-#define CANNON_LABEL_14B54A8 0x14b54a8
-#define CANNON_LABEL_14B54AC 0x14b54ac
-#define CANNON_LABEL_14B54B0 0x14b54b0
-#define CANNON_LABEL_14B54B4 0x14b54b4
-#define CANNON_LABEL_14B54B8 0x14b54b8
-#define CANNON_LABEL_14B54BC 0x14b54bc
+#define CANNON_LABEL_14B5498 ((int) txt_TextEntries + 0x10178)
+#define CANNON_LABEL_14B549C ((int) txt_TextEntries + 0x1017c)
+#define CANNON_LABEL_14B54A0 ((int) txt_TextEntries + 0x10180)
+#define CANNON_LABEL_14B54A4 ((int) txt_TextEntries + 0x10184)
+#define CANNON_LABEL_14B54A8 ((int) txt_TextEntries + 0x10188)
+#define CANNON_LABEL_14B54AC ((int) txt_TextEntries + 0x1018c)
+#define CANNON_LABEL_14B54B0 ((int) txt_TextEntries + 0x10190)
+#define CANNON_LABEL_14B54B4 ((int) txt_TextEntries + 0x10194)
+#define CANNON_LABEL_14B54B8 ((int) txt_TextEntries + 0x10198)
+#define CANNON_LABEL_14B54BC ((int) txt_TextEntries + 0x1019c)
 #endif
 
 /* ADDRESS: GOLDTL 0x005893d0 */

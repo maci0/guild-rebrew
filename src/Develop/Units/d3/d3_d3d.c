@@ -11,6 +11,15 @@
 #include <stdlib.h>
 #include <string.h>
 #include <windows.h>
+extern int __stdcall dd_EnumDevicesCallback(
+	void* guid,
+	char* description,
+	char* name,
+	unsigned char* capsA,
+	unsigned char* capsB,
+	int depth
+);
+extern int dd_DeviceCount;
 
 extern char g_631222;
 extern char g_631223;
@@ -351,9 +360,10 @@ char d3d_SelectRenderDevice(int bits, HWND owner, int dialogOption)
 		return 0;
 	}
 	object = *(void**) 0x633414;
-	*(int*) 0x1464fa8 = 0;
-	d3d_LastResult =
-		((int(__stdcall*)(void*, void*, void*))(*(void***) object)[3])(object, (void*) 0x41c460, (void*) bits);
+	dd_DeviceCount = 0;
+	d3d_LastResult = ((int(__stdcall*)(void*, void*, void*))(
+		*(void***) object
+	)[3])(object, (void*) dd_EnumDevicesCallback, (void*) bits);
 	if (d3d_LastResult != 0) {
 		d3d_LogResultError(
 			"D:\\develop\\Units\\d3\\d3_d3d.c",
@@ -361,7 +371,7 @@ char d3d_SelectRenderDevice(int bits, HWND owner, int dialogOption)
 			"d3d_D3D->lpVtbl->EnumDevices(d3d_D3D, d3d_EnumDeviceCallback, (void *)bitplanes)"
 		);
 	}
-	if (d3d_LastResult != 0 || *(int*) 0x1464fa8 == 0) {
+	if (d3d_LastResult != 0 || dd_DeviceCount == 0) {
 		return 0;
 	}
 	selected = 0;
@@ -381,7 +391,7 @@ char d3d_SelectRenderDevice(int bits, HWND owner, int dialogOption)
 			key = io_OpenRegistryKey("dd_vesa", 1);
 			if (key != -1) {
 				if (io_ReadRegistryString((HKEY) key, "d3d_Guid", buffer) && d3_ParseGuid(buffer, &guid)) {
-					for (i = 0; i < *(int*) 0x1464fa8; ++i) {
+					for (i = 0; i < dd_DeviceCount; ++i) {
 						if (memcmp(&guid, (void*) (0x14635e0 + i * 0x338), 16) == 0) {
 							needPrompt = 0;
 							selected = i;

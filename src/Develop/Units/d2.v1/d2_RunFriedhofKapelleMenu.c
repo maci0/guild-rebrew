@@ -12,7 +12,7 @@ extern void d2_RunFriedhofKapelleMenu(char* e);
 #ifdef REBREW_GOLD
 #define VA_58FDC0 ((int) d2_RunFriedhofKapelleMenu)
 #else
-#define VA_58FDC0 0x58fdc0
+#define VA_58FDC0 ((int) d2_RunFriedhofKapelleMenu)
 #endif
 
 extern int sv_ClickedObjekt;

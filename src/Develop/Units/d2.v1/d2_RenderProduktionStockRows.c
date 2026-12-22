@@ -16,7 +16,10 @@ void d2_SetControlText(int, int);
 void d2_SetElementFont(int, int);
 int io_AppendText(char*, ...);
 int gm_GetSeason(int*);
+#include "Develop/client_types.h"
+
 #include <stdlib.h>
+extern Win_1015f40 d2_Windows[0x60];
 extern const double dbl_1_0_alt;
 extern int gm_GameTime;
 
@@ -69,7 +72,7 @@ extern int gm_GameTimeHour;
 #define ADDR_6AA17C "$C %i %ii %1s$A %1S ab"
 #define ADDR_6AA194 "$C %i %ii %1s$A %1S"
 #else
-#define D2_WIN_FONT(idx) (*(int*) ((idx) * 0x3cc + STOCK_ADDR(0x10161cc, 0xfbb62c)))
+#define D2_WIN_FONT(idx) (*(int*) ((idx) * 0x3cc + STOCK_ADDR(((int) d2_Windows + 0x28c), ((int) d2_Windows + 0x28c))))
 #define D2_CTL_V008(i) (*&((D2_CONTROL_TL*) d2_Controls)[(i)].value_008)
 #define D2_CTL_V03C(i) (*&((D2_CONTROL_TL*) d2_Controls)[(i)].value_03c)
 #define D2_CTL_V05C(i) (*&((D2_CONTROL_TL*) d2_Controls)[(i)].value_05c)
@@ -282,31 +285,13 @@ void d2_RenderProduktionStockRows(int windowId, int formId, int rowCount, int fi
 		if (d2_ProductionPanels[i].element_ids[0] < 0) {
 			d2_CurrentWindowId = d2_ProductionPanels[i].detail_window_id;
 			if (mode == 0) {
-				io_AppendText(
-					(char*) (ADDR_6AA194),
-					state,
-					0x51e,
-					0xb8,
-					d2_ProductionPanels[i].product_id * 2 + 0x9a8
-				);
+				io_AppendText((char*) (ADDR_6AA194), state, 0x51e, 0xb8, d2_ProductionPanels[i].product_id * 2 + 0x9a8);
 			}
 			else if (mode == 1) {
-				io_AppendText(
-					(char*) (ADDR_6AA17C),
-					state,
-					0x51e,
-					0xba,
-					d2_ProductionPanels[i].product_id * 2 + 0x9a8
-				);
+				io_AppendText((char*) (ADDR_6AA17C), state, 0x51e, 0xba, d2_ProductionPanels[i].product_id * 2 + 0x9a8);
 			}
 			else {
-				io_AppendText(
-					(char*) (ADDR_6AA164),
-					state,
-					0x51e,
-					0xbb,
-					d2_ProductionPanels[i].product_id * 2 + 0x9a8
-				);
+				io_AppendText((char*) (ADDR_6AA164), state, 0x51e, 0xbb, d2_ProductionPanels[i].product_id * 2 + 0x9a8);
 			}
 		}
 		else if (delta != 0) {

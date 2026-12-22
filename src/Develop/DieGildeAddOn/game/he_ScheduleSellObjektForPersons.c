@@ -22,6 +22,8 @@ extern short gm_GameTimeTailWord;
 
 /* ADDRESS: GOLDTL 0x004b1740 */
 /* ADDRESS: GOLDDETL 0x0049fa60 */
+/* ADDRESS: GOLDDE 0x004b1600 */
+/* ADDRESS: GOLD 0x004b1600 */
 int he_ScheduleSellObjektForPersons(void)
 {
 	char msg[0xf8];

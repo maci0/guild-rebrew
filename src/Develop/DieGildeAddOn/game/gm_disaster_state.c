@@ -9,6 +9,7 @@ extern pos14_7f4c00 gm_GameTime;
 
 /* ADDRESS: GOLDTL 0x004fb650 */
 /* ADDRESS: GOLDDETL 0x004e7360 */
+/* ADDRESS: GOLDDE 0x004f9190 */
 void gm_InitDisasterState(int enabled, int scaleA, int scaleB, int duration)
 {
 	int buf[10];

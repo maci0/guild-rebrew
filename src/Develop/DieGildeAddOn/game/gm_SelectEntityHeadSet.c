@@ -44,13 +44,15 @@ HEAD_SET* gm_SelectEntityHeadSet(unsigned int entityIndex)
 	headSet = 0;
 	idx = 0;
 	entOff = entityIndex * 0x21c;
-	if (!*(unsigned char*) (entOff + 0x7f4e04)) {
-		if ((float) *(unsigned short*) (entOff + 0x7f4caa) < *(float*) (entOff + 0x7f4cc0)) {
-			return *(unsigned char*) (entOff + 0x7f4ca9) == 0 ? &gm_BoyHeadSet : &gm_GirlHeadSet;
+	if (!*(unsigned char*) (entOff + ((int) gm_EntitySlotTable + 0x164))) {
+		if ((float) *(unsigned short*) (entOff + ((int) gm_EntitySlotTable + 0xa)) <
+			*(float*) (entOff + ((int) gm_EntitySlotTable + 0x20))) {
+			return *(unsigned char*) (entOff + ((int) gm_EntitySlotTable + 0x9)) == 0 ? &gm_BoyHeadSet
+																					  : &gm_GirlHeadSet;
 		}
 	}
-	srcName = (char*) (entOff + 0x7f4e94);
-	if (*srcName && (portraitId = *(int*) (entOff + 0x7f4e2c)) != -1) {
+	srcName = (char*) (entOff + ((int) gm_EntitySlotTable + 0x1f4));
+	if (*srcName && (portraitId = *(int*) (entOff + ((int) gm_EntitySlotTable + 0x18c))) != -1) {
 		char ch;
 		char* cp;
 		char* dst;
@@ -71,42 +73,42 @@ HEAD_SET* gm_SelectEntityHeadSet(unsigned int entityIndex)
 		gm_PortraitHeadSets[idx].head[3] = portraitId;
 		return &gm_PortraitHeadSets[idx];
 	}
-	if (*(char*) (entOff + 0x7f4ca2) == 0x11) {
+	if (*(char*) (entOff + ((int) gm_EntitySlotTable + 0x2)) == 0x11) {
 		dstOff = (gm_RandomMod(3) & 0xffff) * 0x44;
-		return (HEAD_SET*) (dstOff + 0x6960a8);
+		return (HEAD_SET*) (dstOff + ((int) gm_SpyHeadSets));
 	}
-	if (*(unsigned char*) (entOff + 0x7f4e04)) {
-		if (*(unsigned char*) (entOff + 0x7f4ca9) == 0) {
-			headSet = (HEAD_SET*) 0x6918e8;
+	if (*(unsigned char*) (entOff + ((int) gm_EntitySlotTable + 0x164))) {
+		if (*(unsigned char*) (entOff + ((int) gm_EntitySlotTable + 0x9)) == 0) {
+			headSet = (HEAD_SET*) gm_MaleHeadSets;
 		}
-		else if (*(unsigned char*) (entOff + 0x7f4ca9) == 1) {
-			headSet = (HEAD_SET*) 0x693228;
+		else if (*(unsigned char*) (entOff + ((int) gm_EntitySlotTable + 0x9)) == 1) {
+			headSet = (HEAD_SET*) gm_FemaleHeadSets;
 		}
 		headEntry = (int*) headSet;
 		for (; idx < 0x5f; idx++, headEntry = (int*) ((char*) headEntry + 0x44)) {
 			if (*headEntry == 0) {
 				break;
 			}
-			if (*headEntry == *(unsigned char*) (entOff + 0x7f4e04)) {
+			if (*headEntry == *(unsigned char*) (entOff + ((int) gm_EntitySlotTable + 0x164))) {
 				gm_ResolveHeadSetIcons(&headSet[idx]);
 				return &headSet[idx];
 			}
 		}
 		return &headSet[idx];
 	}
-	if (*(unsigned char*) (entOff + 0x7f4e05)) {
-		if (*(unsigned char*) (entOff + 0x7f4ca9) == 0) {
-			headSet = (HEAD_SET*) 0x690648;
+	if (*(unsigned char*) (entOff + ((int) gm_EntitySlotTable + 0x165))) {
+		if (*(unsigned char*) (entOff + ((int) gm_EntitySlotTable + 0x9)) == 0) {
+			headSet = (HEAD_SET*) gm_WorkerMaleHeadSets;
 		}
-		else if (*(unsigned char*) (entOff + 0x7f4ca9) == 1) {
-			headSet = (HEAD_SET*) 0x690f98;
+		else if (*(unsigned char*) (entOff + ((int) gm_EntitySlotTable + 0x9)) == 1) {
+			headSet = (HEAD_SET*) gm_WorkerFemaleHeadSets;
 		}
 		headEntry = (int*) headSet;
 		do {
 			if (*headEntry == 0) {
 				break;
 			}
-			if (*headEntry == *(unsigned char*) (entOff + 0x7f4e05)) {
+			if (*headEntry == *(unsigned char*) (entOff + ((int) gm_EntitySlotTable + 0x165))) {
 				gm_ResolveHeadSetIcons(&headSet[idx]);
 				return &headSet[idx];
 			}
@@ -117,11 +119,11 @@ HEAD_SET* gm_SelectEntityHeadSet(unsigned int entityIndex)
 			return &headSet[idx];
 		}
 	}
-	if (*(unsigned char*) (entOff + 0x7f4ca9) == 0) {
-		headSet = (HEAD_SET*) 0x690648;
+	if (*(unsigned char*) (entOff + ((int) gm_EntitySlotTable + 0x9)) == 0) {
+		headSet = (HEAD_SET*) gm_WorkerMaleHeadSets;
 	}
-	else if (*(unsigned char*) (entOff + 0x7f4ca9) == 1) {
-		headSet = (HEAD_SET*) 0x690f98;
+	else if (*(unsigned char*) (entOff + ((int) gm_EntitySlotTable + 0x9)) == 1) {
+		headSet = (HEAD_SET*) gm_WorkerFemaleHeadSets;
 	}
 	return headSet;
 }

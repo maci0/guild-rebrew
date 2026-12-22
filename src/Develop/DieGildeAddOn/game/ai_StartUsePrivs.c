@@ -22,6 +22,7 @@ int ai_SelectPrivTarget(int, int, int, void*, void*);
 /* ADDRESS: GOLD 0x0049d740 */
 /* ADDRESS: GOLDTL 0x0049d180 */
 /* ADDRESS: GOLDDETL 0x0048bbc0 */
+/* ADDRESS: GOLDDE 0x0049d750 */
 int ai_StartUsePrivs(int action_kind, int entity, int busy, void* firstOut, void* secondOut)
 {
 	PRIVILEGE_SELECTION_REQUEST selection_request;

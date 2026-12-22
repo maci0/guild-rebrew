@@ -6,6 +6,8 @@ void sb_StartVoice(void*, int, int);
 
 /* ADDRESS: GOLDTL 0x00410f50 */
 /* ADDRESS: GOLDDETL 0x0040fd50 */
+/* ADDRESS: GOLDDE 0x00410040 */
+/* ADDRESS: GOLD 0x00410040 */
 void* PlaySample(int* sampleId, int* playbackControl)
 {
 	void* h;

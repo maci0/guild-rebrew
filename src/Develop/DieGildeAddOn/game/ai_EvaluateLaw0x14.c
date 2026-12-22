@@ -6,6 +6,8 @@
 
 /* ADDRESS: GOLDTL 0x004918a0 */
 /* ADDRESS: GOLDDETL 0x00480750 */
+/* ADDRESS: GOLDDE 0x004922e0 */
+/* ADDRESS: GOLD 0x004922d0 */
 int ai_EvaluateLaw0x14(char* entity, int unused, int* out)
 {
 	float rechtschaffenheit_score;

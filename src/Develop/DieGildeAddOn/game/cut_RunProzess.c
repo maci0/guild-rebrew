@@ -296,7 +296,7 @@ int cut_RunProzess(int event)
 				skript_hnd = evt_StartGfxScript((int) "cutscenes\\prozess\\prozess-klaeger.esc", (int) "1");
 				gs_FormatStraftatText((int) format_buf, *(S2d*) gesetz_daten.c, skript_hnd);
 				d2_SetForm(cut_DuelHudFormId, 0);
-				io_AppendText((char*) (0x68c998));
+				io_AppendText((char*) (((int) "$C$Z")));
 				io_AppendText((char*) ((int) format_buf));
 				stimme_wartend = d3snd_PlaySoundEffectIfAllowed(
 					anklaeger->entity_index.u16,

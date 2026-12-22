@@ -43,13 +43,14 @@ int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 /* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
+extern char* txt_TextEntries[];
 /* clang-format on */
 /* Gold native hover test: window stride 0x3c4/id +0x26c, control stride 0x2ec/parent +0x30. */
 #if defined(REBREW_GOLD)
 #define d2_Controls ((char*) d2_Controls)
 #define LOAD_MENU_HOVER_PARENT ((char*) ((GuiEnt*) d2_Controls)[((GuiWin*) d2_Windows)[d2_HoveredWindow].id].parent)
 #define LOAD_MENU_WINDOW(slot) ((char*) &((GuiWin*) d2_Windows)[slot])
-#define g_14ac644 (*(int*) 0x14414e4)
+#define g_14ac644 (*(int*) ((char*) txt_TextEntries + 0x7324))
 #else
 #define LOAD_MENU_HOVER_PARENT                                                                                         \
 	(*(char**) (&((D2_CONTROL_TL*) d2_Controls)[((D2_WIN*) d2_Windows)[d2_HoveredWindow].slot].parent))

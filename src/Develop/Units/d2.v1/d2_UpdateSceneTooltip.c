@@ -39,7 +39,7 @@ int d2_ShowPersonTooltip(int*);
 #define ADDR_774A28 0x774a28
 #define ADDR_6A99EC 0x6a99ec
 #define ADDR_6A99F0 0x6a99f0
-#define ADDR_7F4CA0 0x7f4ca0
+#define ADDR_7F4CA0 ((int) gm_EntitySlotTable)
 #define ADDR_85A09F 0x85a09f
 #endif
 /* ADDRESS: GOLDTL 0x00590670 */

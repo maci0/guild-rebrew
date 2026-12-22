@@ -39,22 +39,22 @@ char d3_SampleHeightmap(float*, float*, int*, int*, float*);
 #define CH_PATH_RESULT 0x14696e0
 #define CH_PATH_STORAGE 0x14686e0
 #define CH_PATH_OFFSET_X ((int) ch_WalkPathWorldOffset)
-#define CH_PATH_OFFSET_Y 0x63106c
-#define CH_PATH_OFFSET_Z 0x631070
+#define CH_PATH_OFFSET_Y ((int) ch_WalkPathWorldOffset + 0x4)
+#define CH_PATH_OFFSET_Z ((int) ch_WalkPathWorldOffset + 0x8)
 #elif defined(REBREW_GOLDDETL)
 #define CH_PATH_CONTEXT_STRIDE 0x3dc
 #define CH_PATH_RESULT 0x01475b20
 #define CH_PATH_STORAGE 0x01474b20
 #define CH_PATH_OFFSET_X ((int) ch_WalkPathWorldOffset)
-#define CH_PATH_OFFSET_Y 0x0065ef5c
-#define CH_PATH_OFFSET_Z 0x0065ef60
+#define CH_PATH_OFFSET_Y ((int) ch_WalkPathWorldOffset + 0x4)
+#define CH_PATH_OFFSET_Z ((int) ch_WalkPathWorldOffset + 0x8)
 #else
 #define CH_PATH_CONTEXT_STRIDE 0x3dc
 #define CH_PATH_RESULT 0x014d0c20
 #define CH_PATH_STORAGE ((int) ch_WalkPathCells)
 #define CH_PATH_OFFSET_X ((int) ch_WalkPathWorldOffset)
-#define CH_PATH_OFFSET_Y 0x006b5c3c
-#define CH_PATH_OFFSET_Z 0x006b5c40
+#define CH_PATH_OFFSET_Y ((int) ch_WalkPathWorldOffset + 0x4)
+#define CH_PATH_OFFSET_Z ((int) ch_WalkPathWorldOffset + 0x8)
 #endif
 
 /* ADDRESS: GOLDTL 0x00408540 */

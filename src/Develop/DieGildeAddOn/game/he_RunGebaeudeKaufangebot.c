@@ -44,7 +44,7 @@ void cm_SendSetGebBesitzer(int a, int b, int c);
 #define OFFER_OWNER_BUILDING(i) (((ENTITY_SLOT*) gm_EntitySlotTable)[(i)].current_building.up)
 #define OFFER_ACCEPT_ACTION 0
 #else
-#define OFFER_OWNER_BUILDING(i) (*(unsigned char**) ((i) * 0x21c + 0x7f4e10))
+#define OFFER_OWNER_BUILDING(i) (*(unsigned char**) ((i) * 0x21c + ((int) gm_EntitySlotTable + 0x170)))
 #define OFFER_ACCEPT_ACTION 2
 #endif
 /* ADDRESS: GOLD 0x0055c220 */

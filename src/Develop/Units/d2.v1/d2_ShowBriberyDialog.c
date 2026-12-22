@@ -32,6 +32,8 @@ void d2_DestroyForm(int dlg);
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 /* ADDRESS: GOLDTL 0x0059d6b0 */
 /* ADDRESS: GOLDDETL 0x00582950 */
+/* ADDRESS: GOLDDE 0x00594810 */
+/* ADDRESS: GOLD 0x005948f0 */
 void d2_ShowBriberyDialog(unsigned int id, char* obj)
 {
 	char msg[0x400];
@@ -135,6 +137,6 @@ void d2_ShowBriberyDialog(unsigned int id, char* obj)
 				d2_DialogCloseRequested = 1;
 			}
 		}
-	} while (main_RunFrameLoop(BRIBERY_VA(0x59d6b0, 0x582950), 0x677c7));
+	} while (main_RunFrameLoop(((int) d2_ShowBriberyDialog), 0x677c7));
 	d2_DestroyForm(option);
 }

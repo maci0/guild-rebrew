@@ -165,6 +165,8 @@ extern char* gm_QueryEntities(int, int, int, int, int);
  * phase is 0, walks every matching cart and hands it to he_ProcessTradeCartRoute, then reschedules. */
 /* ADDRESS: GOLDTL 0x00570870 */
 /* ADDRESS: GOLDDETL 0x00556830 */
+/* ADDRESS: GOLDDE 0x00568220 */
+/* ADDRESS: GOLD 0x005684c0 */
 void he_RunRouteSupervisor(char* h)
 {
 	char* e;

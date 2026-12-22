@@ -24,6 +24,7 @@ int io_AppendText(char*, ...);
 int sprintf(char*, const char*, ...);
 int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int win);
 #include "Develop/Units/d2.v1/d2_gui.h"
+extern char* txt_TextEntries[];
 #ifndef REBREW_GOLD
 void d2_SetValueGaugeLabel(int, char*);
 void d2_SetValueGaugeStepLabels(int slot, int labelCount, int label1, int label2, int label3, int label4, int label5);
@@ -47,12 +48,12 @@ void d2_DestroyForm(int);
 #endif
 
 #if defined(REBREW_GOLD)
-#define g_14b5e3c (*(int*) 0x144acdc)
-#define g_14b5e40 (*(int*) 0x144ace0)
-#define g_14b5e44 (*(int*) 0x144ace4)
-#define g_14b5e48 (*(int*) 0x144ace8)
-#define g_14b5e4c (*(int*) 0x144acec)
-#define g_14b5e38 (*(char**) 0x144acd8)
+#define g_14b5e3c (*(int*) ((char*) txt_TextEntries + 0x10b1c))
+#define g_14b5e40 (*(int*) ((char*) txt_TextEntries + 0x10b20))
+#define g_14b5e44 (*(int*) ((char*) txt_TextEntries + 0x10b24))
+#define g_14b5e48 (*(int*) ((char*) txt_TextEntries + 0x10b28))
+#define g_14b5e4c (*(int*) ((char*) txt_TextEntries + 0x10b2c))
+#define g_14b5e38 (*(char**) ((char*) txt_TextEntries + 0x10b18))
 #endif
 
 /* ADDRESS: GOLDDETL 0x00525680 */

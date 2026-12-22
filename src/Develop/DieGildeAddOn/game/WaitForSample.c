@@ -8,6 +8,8 @@ extern int* evt_CurrentScript;
 
 /* ADDRESS: GOLDTL 0x004110e0 */
 /* ADDRESS: GOLDDETL 0x0040fee0 */
+/* ADDRESS: GOLDDE 0x004101d0 */
+/* ADDRESS: GOLD 0x004101d0 */
 void WaitForSample(int* sample)
 {
 	int handle;

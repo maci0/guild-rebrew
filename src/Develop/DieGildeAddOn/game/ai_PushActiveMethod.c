@@ -3,7 +3,7 @@ extern int ai_ActiveMethodStack[];
 #ifdef REBREW_GOLD
 #define VA_100AF80 ((int) ai_ActiveMethodStack)
 #else
-#define VA_100AF80 0x100af80
+#define VA_100AF80 ((int) ai_ActiveMethodStack)
 #endif
 
 #if defined(REBREW_GOLDDETL)

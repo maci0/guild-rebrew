@@ -31,6 +31,7 @@ int main_RunFrameLoop(int, int);
 void d2_DestroyForm(int);
 extern int g_14b55f8;
 #include "Develop/DieGildeAddOn/game/game_data.h"
+extern char* txt_TextEntries[];
 /* The reference frame keeps EBP; /O2 /Gd omits the frame pointer, so restore
  * it here instead of overriding the locked CFLAGS. */
 #if defined(REBREW_GOLD)
@@ -45,36 +46,36 @@ extern int g_14b55f8;
 #endif
 #if defined(REBREW_GOLD)
 #define FOG_14B55F8 0x144a498
-#define FOG_14B561C 0x144a4bc
-#define FOG_14B5620 0x144a4c0
-#define FOG_14B5624 0x144a4c4
-#define FOG_14B5628 0x144a4c8
-#define FOG_14B562C 0x144a4cc
-#define FOG_14B5630 0x144a4d0
-#define FOG_14B5634 0x144a4d4
-#define FOG_14B5638 0x144a4d8
+#define FOG_14B561C ((int) txt_TextEntries + 0x102fc)
+#define FOG_14B5620 ((int) txt_TextEntries + 0x10300)
+#define FOG_14B5624 ((int) txt_TextEntries + 0x10304)
+#define FOG_14B5628 ((int) txt_TextEntries + 0x10308)
+#define FOG_14B562C ((int) txt_TextEntries + 0x1030c)
+#define FOG_14B5630 ((int) txt_TextEntries + 0x10310)
+#define FOG_14B5634 ((int) txt_TextEntries + 0x10314)
+#define FOG_14B5638 ((int) txt_TextEntries + 0x10318)
 #define FOG_58DBE0 ((int) d2_OpenFriedhofFogDialog)
 #elif defined(REBREW_GOLDDETL)
 #define FOG_14B55F8 0x145a558
-#define FOG_14B561C 0x145a57c
-#define FOG_14B5620 0x145a580
-#define FOG_14B5624 0x145a584
-#define FOG_14B5628 0x145a588
-#define FOG_14B562C 0x145a58c
-#define FOG_14B5630 0x145a590
-#define FOG_14B5634 0x145a594
-#define FOG_14B5638 0x145a598
+#define FOG_14B561C ((int) txt_TextEntries + 0x102fc)
+#define FOG_14B5620 ((int) txt_TextEntries + 0x10300)
+#define FOG_14B5624 ((int) txt_TextEntries + 0x10304)
+#define FOG_14B5628 ((int) txt_TextEntries + 0x10308)
+#define FOG_14B562C ((int) txt_TextEntries + 0x1030c)
+#define FOG_14B5630 ((int) txt_TextEntries + 0x10310)
+#define FOG_14B5634 ((int) txt_TextEntries + 0x10314)
+#define FOG_14B5638 ((int) txt_TextEntries + 0x10318)
 #define FOG_58DBE0 ((int) d2_OpenFriedhofFogDialog)
 #else
 #define FOG_14B55F8 0x14b55f8
-#define FOG_14B561C 0x14b561c
-#define FOG_14B5620 0x14b5620
-#define FOG_14B5624 0x14b5624
-#define FOG_14B5628 0x14b5628
-#define FOG_14B562C 0x14b562c
-#define FOG_14B5630 0x14b5630
-#define FOG_14B5634 0x14b5634
-#define FOG_14B5638 0x14b5638
+#define FOG_14B561C ((int) txt_TextEntries + 0x102fc)
+#define FOG_14B5620 ((int) txt_TextEntries + 0x10300)
+#define FOG_14B5624 ((int) txt_TextEntries + 0x10304)
+#define FOG_14B5628 ((int) txt_TextEntries + 0x10308)
+#define FOG_14B562C ((int) txt_TextEntries + 0x1030c)
+#define FOG_14B5630 ((int) txt_TextEntries + 0x10310)
+#define FOG_14B5634 ((int) txt_TextEntries + 0x10314)
+#define FOG_14B5638 ((int) txt_TextEntries + 0x10318)
 #define FOG_58DBE0 ((int) d2_OpenFriedhofFogDialog)
 #endif
 /* ADDRESS: GOLDTL 0x0058dbe0 */

@@ -33,6 +33,7 @@ typedef struct Msg {
 
 void gm_CheckEntityObjectSlots(char* e, int n, Slot* slots, Counts* cnt);
 #include "Develop/DieGildeAddOn/game/client_method_selector.h"
+extern AM_METHOD am_Methods[];
 int gm_RandomMod(int n);
 
 typedef struct UseObjectQuery {
@@ -53,14 +54,16 @@ int gm_LookupSpecialObject(int);
  * type entry, queries it, and stores the resulting speed (+/-) in the shared float. */
 /* ADDRESS: GOLDTL 0x0049a7b0 */
 /* ADDRESS: GOLDDETL 0x004891f0 */
+/* ADDRESS: GOLDDE 0x0049ad80 */
+/* ADDRESS: GOLD 0x0049ad70 */
 int ai_RunUseObjectAps(char* ctx, int* arg)
 {
 #if defined(REBREW_GOLDDETL)
-#define g_1009638 (*(float*) 0xfb1178)
-#define g_1009658 (*(float*) 0xfb1198)
+#define g_1009638 (*(float*) ((char*) am_Methods + 0x10f8))
+#define g_1009658 (*(float*) ((char*) am_Methods + 0x1118))
 #define AI_USE_OBJECT_NEGATIVE_SCALE flt_0_5
 #else
-#define AI_USE_OBJECT_NEGATIVE_SCALE (*(float*) 0x6628cc)
+#define AI_USE_OBJECT_NEGATIVE_SCALE (flt_0_5)
 #endif
 	char* e;
 	char* rec;

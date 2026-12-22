@@ -52,7 +52,7 @@ void d2_RunTheatreCutscenePicker(void)
 	item[1] = d2_GetWindowListItem(item[7], 0, io_AppendText("%ia[Brand]$N"));
 	item[3] = d2_GetWindowListItem(item[7], 0, io_AppendText("%ia[Sturm]$N"));
 	item[5] = d2_GetWindowListItem(item[7], 0, io_AppendText("%ia[Duell]$N"));
-	while (main_RunFrameLoop(0x5b3b60, 0x657c7)) {
+	while (main_RunFrameLoop(((int) d2_RunTheatreCutscenePicker), 0x657c7)) {
 		if (io_RightButtonReleased) {
 			d2_DialogCloseRequested = 1;
 		}

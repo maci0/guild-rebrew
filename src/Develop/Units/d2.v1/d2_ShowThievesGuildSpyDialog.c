@@ -68,6 +68,8 @@ void sv_ClearObjectSelection(void);
 
 /* ADDRESS: GOLDTL 0x005ad640 */
 /* ADDRESS: GOLDDETL 0x00592150 */
+/* ADDRESS: GOLDDE 0x005a41d0 */
+/* ADDRESS: GOLD 0x005a4320 */
 int d2_ShowThievesGuildSpyDialog(void* a0, char* obj)
 {
 	int cnt;

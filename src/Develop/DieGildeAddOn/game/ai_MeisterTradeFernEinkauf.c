@@ -92,6 +92,7 @@ extern char str_Fernhaendler[12];
 
 /* ADDRESS: GOLDTL 0x0048c5b0 */
 /* ADDRESS: GOLDDETL 0x0047b480 */
+/* ADDRESS: GOLDDE 0x0048d010 */
 int ai_MeisterTradeFernEinkauf(void* meisterArg, void* warehouseArg)
 {
 	ENTITY_SLOT* meister = (ENTITY_SLOT*) meisterArg;
@@ -250,7 +251,8 @@ int ai_MeisterTradeFernEinkauf(void* meisterArg, void* warehouseArg)
 					m.goods_slot_ids[n + 3] = *(int*) (currency + 1);
 					m.goods_quantities[n] = tmp < *(int*) pPtr ? tmp : *(int*) pPtr;
 					if (*(char*) currency == 'G') {
-						currency_stock_totals[*(int*) (currency + 0x65)] += (float) m.goods_quantities[n] **(float*) (pPtr - 0x18);
+						currency_stock_totals[*(int*) (currency + 0x65)] +=
+							(float) m.goods_quantities[n] * *(float*) (pPtr - 0x18);
 					}
 					n++;
 				}
@@ -315,7 +317,6 @@ int ai_MeisterTradeFernEinkauf(void* meisterArg, void* warehouseArg)
 				}
 				if (m.goods_slot_ids[3] == *(int*) (*(int*) (pPtr - 0x38) + 1) && *(int*) pPtr != 0) {
 					int capacity = gm_GetStorageSlotCapacity((char*) cart_contents, *(int*) (pPtr - 0x4c));
-
 
 					for (j = 0; j < st.goods_count; j++) {
 						if (st.goods_ids[j] != 0) {

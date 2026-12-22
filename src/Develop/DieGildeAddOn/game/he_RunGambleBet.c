@@ -9,6 +9,8 @@ int he_FreeAction(char* entity);
 
 /* ADDRESS: GOLDTL 0x00550be0 */
 /* ADDRESS: GOLDDETL 0x00537010 */
+/* ADDRESS: GOLDDE 0x005489b0 */
+/* ADDRESS: GOLD 0x00548c00 */
 void he_RunGambleBet(char* entity)
 {
 	char buf[0x418];

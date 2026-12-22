@@ -8,6 +8,8 @@ void d2_ShowPrivilegMessage(void* buf, int a, char* b);
 
 /* ADDRESS: GOLDTL 0x004f8570 */
 /* ADDRESS: GOLDDETL 0x004e4350 */
+/* ADDRESS: GOLDDE 0x004f6180 */
+/* ADDRESS: GOLD 0x004f6180 */
 int gm_HandleTrialImmunityPrivilege(char* entity, int* request)
 {
 	char buf[0x200];

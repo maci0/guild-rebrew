@@ -49,9 +49,9 @@ extern char str_PAKT_MIT_DEM_TOD[17];
 /* Death-pact action state machine; resolves the target entity and reports the
  * chosen announcement to the message queue. */
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x55eda0: addresses read from its body (D18) */
-#define ADDR_7F4E6C 0x79cf0c
+#define ADDR_7F4E6C ((int) gm_EntitySlotTable + 0x1cc)
 #else
-#define ADDR_7F4E6C 0x7f4e6c
+#define ADDR_7F4E6C ((int) gm_EntitySlotTable + 0x1cc)
 #endif
 /* ADDRESS: GOLDTL 0x00578ed0 */
 /* ADDRESS: GOLDDETL 0x0055eda0 */

@@ -33,6 +33,9 @@ extern unsigned char* lpGebaeudePROT;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern int d2_BuildMenuSelectedCategory;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+#include "Develop/client_types.h"
+extern Win_1015f40 d2_Windows[0x60];
+extern char* txt_TextEntries[];
 extern unsigned char gm_EntityOccupationCode[1];
 extern int io_RightButtonReleased;
 extern int d2_HudTreasuryCitySlot;
@@ -81,12 +84,12 @@ void d2_AddSpinControl(int, int, int, int, int, int*, int*, int*);
 unsigned int gm_IsBuildingTypeAllowed(int, int);
 int d2_AssignElementFont(int, int);
 #define ADDR_6AA298 "BAUEN\\GEB_BAUEN"
-#define ADDR_10162E8 0xf8f4b8
-#define ADDR_10162EC 0xf8f4bc
-#define ADDR_10162F0 0xf8f4c0
-#define ADDR_10162F4 0xf8f4c4
-#define ADDR_7F4E06 0x770ce6
-#define BUILD_MENU_NAMES 0x143b3f8
+#define ADDR_10162E8 ((int) d2_Windows + 0x398)
+#define ADDR_10162EC ((int) d2_Windows + 0x39c)
+#define ADDR_10162F0 ((int) d2_Windows + 0x3a0)
+#define ADDR_10162F4 ((int) d2_Windows + 0x3a4)
+#define ADDR_7F4E06 ((int) gm_EntitySlotTable + 0x166)
+#define BUILD_MENU_NAMES ((int) txt_TextEntries + 0x1238)
 #define BUILD_MENU_NAMES_END 0x143c738
 #define D2_WIN_STRIDE 0x3c4
 #define D2_CENTER_DLG d2_CenterTopLevelWindows
@@ -110,21 +113,21 @@ int d2_AssignElementFont(int, int);
 #else
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x57eb00: addresses read from its body (D18) */
 #define ADDR_6AA298 "BAUEN\\GEB_BAUEN"
-#define ADDR_10162E8 0xfbb748
-#define ADDR_10162EC 0xfbb74c
-#define ADDR_10162F0 0xfbb750
-#define ADDR_10162F4 0xfbb754
-#define ADDR_7F4E06 0x79cea6
-#define BUILD_MENU_NAMES 0x144b4b8
+#define ADDR_10162E8 ((int) d2_Windows + 0x3a8)
+#define ADDR_10162EC ((int) d2_Windows + 0x3ac)
+#define ADDR_10162F0 ((int) d2_Windows + 0x3b0)
+#define ADDR_10162F4 ((int) d2_Windows + 0x3b4)
+#define ADDR_7F4E06 ((int) gm_EntitySlotTable + 0x166)
+#define BUILD_MENU_NAMES ((int) txt_TextEntries + 0x1238)
 #define BUILD_MENU_NAMES_END 0x144c7f8
 #else
 #define ADDR_6AA298 "BAUEN\\GEB_BAUEN"
-#define ADDR_10162E8 0x10162e8
-#define ADDR_10162EC 0x10162ec
-#define ADDR_10162F0 0x10162f0
-#define ADDR_10162F4 0x10162f4
-#define ADDR_7F4E06 0x7f4e06
-#define BUILD_MENU_NAMES 0x14a6558
+#define ADDR_10162E8 ((int) d2_Windows + 0x3a8)
+#define ADDR_10162EC ((int) d2_Windows + 0x3ac)
+#define ADDR_10162F0 ((int) d2_Windows + 0x3b0)
+#define ADDR_10162F4 ((int) d2_Windows + 0x3b4)
+#define ADDR_7F4E06 ((int) gm_EntitySlotTable + 0x166)
+#define BUILD_MENU_NAMES ((int) txt_TextEntries + 0x1238)
 #define BUILD_MENU_NAMES_END 0x14a7898
 #endif
 #define D2_WIN_STRIDE 0x3cc

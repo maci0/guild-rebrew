@@ -62,7 +62,7 @@ void gm_ChangeBuildingRoom(int n, int v);
 #ifdef REBREW_GOLDDETL
 #define D2_BUILDING_FRAME_HANDLER 0x57f660
 #elif defined(REBREW_GOLD)
-#define D2_BUILDING_FRAME_HANDLER 0x591600
+#define D2_BUILDING_FRAME_HANDLER ((int) d2_RunWorldHudLoop)
 #else
 #define D2_BUILDING_FRAME_HANDLER 0x59a340
 #endif
@@ -378,11 +378,11 @@ void d2_StepTutorialStateMachine(void);
 void gm_ChangeBuildingRoom(int n, int v);
 
 #ifdef REBREW_GOLDDETL
-#define D2_BUILDING_FRAME_HANDLER 0x57f660
+#define D2_BUILDING_FRAME_HANDLER ((int) d2_RunWorldHudLoop)
 #elif defined(REBREW_GOLD)
 #define D2_BUILDING_FRAME_HANDLER 0x591600
 #else
-#define D2_BUILDING_FRAME_HANDLER 0x59a340
+#define D2_BUILDING_FRAME_HANDLER ((int) d2_RunWorldHudLoop)
 #endif
 /* ADDRESS: GOLDTL 0x00533090 */
 /* ADDRESS: GOLDDETL 0x0051b980 */

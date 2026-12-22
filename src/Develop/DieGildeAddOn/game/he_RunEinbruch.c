@@ -37,6 +37,7 @@ BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int);
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
 BUILDING_RECORD* gm_SetupEntityQuery(char*);
 #include "Develop/DieGildeAddOn/game/he_action.h"
+extern char* txt_TextEntries[];
 int gm_IsEntityAtBuilding(char*, char*);
 int he_DetectNearbyPatrolAction(int*);
 int gm_TryRecordCrime(int, int, int, int, int);
@@ -60,16 +61,16 @@ int gm_GetMsgField(char*, char*);
 
 #if defined(REBREW_GOLDDETL)
 #define EINBRUCH_AMOUNT_FORMAT (((int) "$Z%T$A"))
-#define EINBRUCH_EMPTY_LOOT_TEXT (0x1450a30)
+#define EINBRUCH_EMPTY_LOOT_TEXT (((int) txt_TextEntries + 0x67b0))
 #define EINBRUCH_TIME_SLICE gm_GameTimeSliceDword
 #elif defined(REBREW_GOLD) /* Gold twin GOLD 0x561cc0: loads at 0x561d7e..0x561f3b and 0x5627c6..0x562878 */
 #define EINBRUCH_AMOUNT_FORMAT (0x60d224)
-#define EINBRUCH_EMPTY_LOOT_TEXT (0x1440970)
+#define EINBRUCH_EMPTY_LOOT_TEXT (((int) txt_TextEntries + 0x67b0))
 #define EINBRUCH_TIME_SLICE (gm_GameTimeSliceDword)
 #define flt_0_01 0.01f
 #else
 #define EINBRUCH_AMOUNT_FORMAT (((int) "$Z%T$A"))
-#define EINBRUCH_EMPTY_LOOT_TEXT (0x14abad0)
+#define EINBRUCH_EMPTY_LOOT_TEXT (((int) txt_TextEntries + 0x67b0))
 #define EINBRUCH_TIME_SLICE (gm_GameTimeSliceDword)
 #endif
 

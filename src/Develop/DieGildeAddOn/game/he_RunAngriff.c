@@ -40,18 +40,18 @@ void he_RunAngriff(char* ent)
 #if defined(REBREW_GOLD)
 #define ANGRIFF_VA_6A6AAC 0x627a5c
 #define ANGRIFF_VA_7F4CA0 0x770b80
-#define ANGRIFF_VA_7F4CA2 0x770b82
+#define ANGRIFF_VA_7F4CA2 ((int) gm_EntitySlotTable + 0x2)
 #define ANGRIFF_VA_7F4E0C 0x770cec
 #define gm_GameTime ((*(pos14_7f4c00*) &gm_CurrentYear))
 #elif defined(REBREW_GOLDDETL)
 #define ANGRIFF_VA_6A6AAC 0x650d1c
 #define ANGRIFF_VA_7F4CA0 0x79cd40
-#define ANGRIFF_VA_7F4CA2 0x79cd42
+#define ANGRIFF_VA_7F4CA2 ((int) gm_EntitySlotTable + 0x2)
 #define ANGRIFF_VA_7F4E0C 0x79ceac
 #else
 #define ANGRIFF_VA_6A6AAC 0x6a6aac
 #define ANGRIFF_VA_7F4CA0 0x7f4ca0
-#define ANGRIFF_VA_7F4CA2 0x7f4ca2
+#define ANGRIFF_VA_7F4CA2 ((int) gm_EntitySlotTable + 0x2)
 #define ANGRIFF_VA_7F4E0C 0x7f4e0c
 #endif
 	float value;

@@ -136,9 +136,9 @@ int cm_SendSetHE(int, int);
 void d2_DestroyForm(int);
 
 #if defined(REBREW_GOLDDETL)
-#define FIRE_SUCCESS_SLOT 0x145025c
+#define FIRE_SUCCESS_SLOT ((int) txt_TextEntries + 0x5fdc)
 #else
-#define FIRE_SUCCESS_SLOT 0x14ab2fc
+#define FIRE_SUCCESS_SLOT ((int) txt_TextEntries + 0x5fdc)
 #endif
 
 #if defined(REBREW_GOLD)

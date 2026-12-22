@@ -16,6 +16,8 @@ int cm_SendTraceEnd(char* name);
 
 /* ADDRESS: GOLDTL 0x00499950 */
 /* ADDRESS: GOLDDETL 0x00488390 */
+/* ADDRESS: GOLDDE 0x00499f20 */
+/* ADDRESS: GOLD 0x00499f10 */
 int ai_RunBeatUp(int actor, char* request)
 {
 	char buf[0xf8];

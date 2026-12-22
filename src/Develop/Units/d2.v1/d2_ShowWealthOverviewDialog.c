@@ -1,6 +1,8 @@
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/client_types.h"
+extern Win_1015f40 d2_Windows[0x60];
 /* clang-format on */
 #if defined(REBREW_GOLDDETL)
 #define WEALTH_VA(tl, de) (de)
@@ -52,14 +54,14 @@ int d2_ShowWealthOverviewDialog(unsigned short* subjectRecord)
 
 	edi = gm_CalcPersonWealth(*subjectRecord);
 	r = gm_AccumulateTyped2((int) subjectRecord);
-	dialogWindow = d2_LoadForm(0, 0, WEALTH_VA(0x6aad0c, 0x654e84));
+	dialogWindow = d2_LoadForm(0, 0, ((int) "locations\\geldleihe\\geldleihe_info"));
 	d2_SetForm(dialogWindow, 0);
 
 	g = d2_CurrentWindowId;
-	*(int*) (WEALTH_VA(0x10162e8, 0xfbb748) + g * 0x3cc) = 0xc;
-	*(int*) (WEALTH_VA(0x10162ec, 0xfbb74c) + g * 0x3cc) = 0x14;
-	*(int*) (WEALTH_VA(0x10162f0, 0xfbb750) + g * 0x3cc) = 0xc;
-	*(int*) (WEALTH_VA(0x10162f4, 0xfbb754) + g * 0x3cc) = 0xc;
+	*(int*) (((int) d2_Windows + 0x3a8) + g * 0x3cc) = 0xc;
+	*(int*) (((int) d2_Windows + 0x3ac) + g * 0x3cc) = 0x14;
+	*(int*) (((int) d2_Windows + 0x3b0) + g * 0x3cc) = 0xc;
+	*(int*) (((int) d2_Windows + 0x3b4) + g * 0x3cc) = 0xc;
 
 	d2_SetForm(dialogWindow, 1);
 	io_AppendText((char*) (0x18ed));
@@ -145,7 +147,7 @@ int d2_ShowWealthOverviewDialog(unsigned short* subjectRecord)
 			d2_DialogCloseRequested = 1;
 		}
 
-		if (main_RunFrameLoop(WEALTH_VA(0x5a6e90, 0x58bba0), 0x677c7) != 0) {
+		if (main_RunFrameLoop(((int) d2_ShowWealthOverviewDialog), 0x677c7) != 0) {
 			continue;
 		}
 

@@ -36,6 +36,9 @@ void cm_GetCommandResult(int handle);
 void io_FormatTextBuffer(char* buf, int id, ...);
 void d2_ShowModalMessageBox(char* buf, int flag);
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+#include "Develop/client_types.h"
+extern Win_1015f40 d2_Windows[0x60];
+extern char* txt_TextEntries[];
 extern char str_HANDEL_HANDEL_SUCHEN[21];
 extern char gm_EntityIdField[];
 extern char str_fmt_s[];
@@ -65,18 +68,18 @@ typedef struct {
 } HANDEL_SEARCH_REQ;
 
 #if defined(REBREW_GOLDDETL)
-#define ADDR_1015F4C 0xfbb3ac
-#define ADDR_14A79C0 0x144c920
+#define ADDR_1015F4C ((int) d2_Windows + 0xc)
+#define ADDR_14A79C0 ((int) txt_TextEntries + 0x26a0)
 #define ADDR_7F4CA0 ((int) gm_EntitySlotTable)
 #define ADDR_85A0A4 0x802144
-#define ADDR_14AB324 0x1450284
+#define ADDR_14AB324 ((int) txt_TextEntries + 0x6004)
 #define ADDR_774654 ((int) &d2_DialogCloseRequested)
 #else
-#define ADDR_1015F4C 0x1015f4c
-#define ADDR_14A79C0 0x14a79c0
+#define ADDR_1015F4C ((int) d2_Windows + 0xc)
+#define ADDR_14A79C0 ((int) txt_TextEntries + 0x26a0)
 #define ADDR_7F4CA0 ((int) gm_EntitySlotTable)
 #define ADDR_85A0A4 0x85a0a4
-#define ADDR_14AB324 0x14ab324
+#define ADDR_14AB324 ((int) txt_TextEntries + 0x6004)
 #define ADDR_774654 ((int) &d2_DialogCloseRequested)
 #endif
 /* ADDRESS: GOLDTL 0x0059e740 */

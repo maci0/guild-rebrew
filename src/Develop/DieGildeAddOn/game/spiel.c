@@ -3707,6 +3707,8 @@ void d3_CreateEntityFlagPennant(Estate*);
 #if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x00505840 */
 /* ADDRESS: GOLDDETL 0x004f0bc0 */
+/* ADDRESS: GOLDDE 0x005029f0 */
+/* ADDRESS: GOLD 0x005029f0 */
 unsigned char d3_CollectEntityStageMeshNode(char* obj, char* list)
 {
 	unsigned int idx;
@@ -4076,6 +4078,7 @@ void he_NotifyStraftatExpired(void*, void*);
 
 /* ADDRESS: GOLDTL 0x00506ab0 */
 /* ADDRESS: GOLDDETL 0x004f1e30 */
+/* ADDRESS: GOLDDE 0x00503c60 */
 void gm_KillSpieler(int slotIndex, int removeMode)
 {
 	char* e;

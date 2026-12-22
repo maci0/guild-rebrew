@@ -15,6 +15,8 @@ int cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
 
 /* ADDRESS: GOLDTL 0x004bb720 */
 /* ADDRESS: GOLDDETL 0x004a9790 */
+/* ADDRESS: GOLDDE 0x004bb330 */
+/* ADDRESS: GOLD 0x004bb330 */
 unsigned int gm_HandleMsg3eGrantBonus(void* request)
 {
 	char buf[1024];

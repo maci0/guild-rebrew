@@ -50,6 +50,8 @@ void cm_SendCopyEntityData(void* a);
 void d2_FormatCurrencyString(int value, unsigned char mode, char* dst);
 void d2_ScrollWindow(int a, int b, int c);
 #include "Develop/Units/d2.v1/d2_gui.h"
+extern Win_1015f40 d2_Windows[0x60];
+extern char* txt_TextEntries[];
 /* ADDRESS: GOLDTL 0x00599b00 */
 void d2_RunStadtBauenDialog(void)
 {
@@ -88,10 +90,10 @@ void d2_RunStadtBauenDialog(void)
 	i = d2_CurrentWindowId * 3;
 	d2_HudTreasuryCitySlot = 1;
 	i = i * 9 * 9 * 4;
-	*(int*) (i + 0x10162e8) = 0x18;
-	*(int*) (i + 0x10162ec) = 0x18;
-	*(int*) (i + 0x10162f0) = 0x18;
-	*(int*) (i + 0x10162f4) = 0x18;
+	*(int*) (i + ((int) d2_Windows + 0x3a8)) = 0x18;
+	*(int*) (i + ((int) d2_Windows + 0x3ac)) = 0x18;
+	*(int*) (i + ((int) d2_Windows + 0x3b0)) = 0x18;
+	*(int*) (i + ((int) d2_Windows + 0x3b4)) = 0x18;
 	d2_SetForm(dlg, 1);
 	io_AppendText((void*) 0x17f3);
 	d2_SetForm(dlg, 2);
@@ -112,7 +114,7 @@ void d2_RunStadtBauenDialog(void)
 		/* raw is the control index. */
 		((D2_CONTROL_TL*) d2_Controls)[raw].value_05c = 1;
 		((D2_CONTROL_TL*) d2_Controls)[raw].flags_1d0 = 3;
-		src = *(char**) (cat * 0x38 + 0x14a6558);
+		src = *(char**) (cat * 0x38 + ((int) txt_TextEntries + 0x1238));
 		dst = ((char*) &((D2_CONTROL_TL*) d2_Controls)[raw] + 0xcc);
 		do {
 			c = *src++;

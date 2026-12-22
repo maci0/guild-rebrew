@@ -9,6 +9,8 @@ float gm_GetCityStatsSummary(char* p);
 
 /* ADDRESS: GOLDTL 0x0049d220 */
 /* ADDRESS: GOLDDETL 0x0048bc60 */
+/* ADDRESS: GOLDDE 0x0049d7f0 */
+/* ADDRESS: GOLD 0x0049d7e0 */
 int ai_ScoreBuergermeister(
 	float* scoreFirst,
 	float* scoreSecond,

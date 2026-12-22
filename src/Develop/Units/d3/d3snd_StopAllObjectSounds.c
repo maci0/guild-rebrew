@@ -1,6 +1,4 @@
-/* ADDRESS: GOLD 0x005f38a0 */
 extern int d3snd_SourceCount;
-/* ADDRESS: GOLD 0x00631130 */
 extern char* tp_SoundSources;
 
 void d3snd_StopSourceVoice(char*);

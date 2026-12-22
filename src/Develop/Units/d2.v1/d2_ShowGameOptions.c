@@ -2,6 +2,7 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
+extern char* txt_TextEntries[];
 extern int d2_GroundplanDirtyFlag;
 #if defined(REBREW_GOLD)
 extern char io_LastKeyScancode;
@@ -30,13 +31,13 @@ void d2_DestroyForm(int);
 extern char str_menu_options_game[18];
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x5c4a70: addresses read from its body (D18) */
 #define GAME_OPTIONS_GROUNDPLAN_DIRTY ((int) &d2_GroundplanDirtyFlag)
-#define GAME_OPTIONS_TEXT_TABLE 0x1451458
+#define GAME_OPTIONS_TEXT_TABLE ((int) txt_TextEntries + 0x71d8)
 #elif defined(REBREW_GOLD)
 #define GAME_OPTIONS_GROUNDPLAN_DIRTY ((int) &d2_GroundplanDirtyFlag)
-#define GAME_OPTIONS_TEXT_TABLE 0x1441398
+#define GAME_OPTIONS_TEXT_TABLE ((int) txt_TextEntries + 0x71d8)
 #else
 #define GAME_OPTIONS_GROUNDPLAN_DIRTY ((int) &d2_GroundplanDirtyFlag)
-#define GAME_OPTIONS_TEXT_TABLE 0x14ac4f8
+#define GAME_OPTIONS_TEXT_TABLE ((int) txt_TextEntries + 0x71d8)
 #endif
 /* ADDRESS: GOLDTL 0x005e3520 */
 /* ADDRESS: GOLD 0x005d6aa0 */

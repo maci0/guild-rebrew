@@ -20,6 +20,8 @@ void gm_AddTime(void*, int, int, int);
 
 /* ADDRESS: GOLDTL 0x00571140 */
 /* ADDRESS: GOLDDETL 0x005570f0 */
+/* ADDRESS: GOLDDE 0x00568ae0 */
+/* ADDRESS: GOLD 0x00568d80 */
 void he_StartAbbau(char* obj)
 {
 	int value;

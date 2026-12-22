@@ -9,6 +9,8 @@ int ahm_CalcResearchDuration(char*, char*);
 
 /* ADDRESS: GOLDTL 0x004ecd50 */
 /* ADDRESS: GOLDDETL 0x004d91a0 */
+/* ADDRESS: GOLDDE 0x004eafd0 */
+/* ADDRESS: GOLD 0x004eafd0 */
 float ahm_CalcResearchStep(char* actor, ALCHEMY_RECIPE_PROTOTYPE* recipe, int* maxDuration)
 {
 	float x;

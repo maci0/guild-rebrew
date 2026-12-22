@@ -6,6 +6,8 @@ void d2_EnterBuildingObjekt(char* buildingRecord, int objektId, char* entryText)
 
 /* ADDRESS: GOLDTL 0x0057f3b0 */
 /* ADDRESS: GOLDDETL 0x005650b0 */
+/* ADDRESS: GOLDDE 0x00576a80 */
+/* ADDRESS: GOLD 0x00576d40 */
 void d2_FocusTutorialBuilding0x0a(int step)
 {
 	void* entry;

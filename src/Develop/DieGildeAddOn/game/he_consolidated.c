@@ -9,7 +9,7 @@ extern void cut_RegisterEventCallbacks( int idx, EVENT_RUN runEvent, void* a3, v
 #ifdef REBREW_GOLD
 #define VA_4E7160 ((int) cut_RegisterEventCallbacks)
 #else
-#define VA_4E7160 0x4e7160
+#define VA_4E7160 ((int) cut_RegisterEventCallbacks)
 #endif
 
 struct CUTSCENE_EVENT_SLOT {

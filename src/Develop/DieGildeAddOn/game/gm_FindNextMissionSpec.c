@@ -26,7 +26,7 @@ int* gm_FindNextMissionSpec(int key, int* previous)
 		}
 		return 0;
 	}
-	end = (char*) 0x6810f4;
+	end = (char*) ((char*) gm_MissionSpecs + 0x524);
 	if ((char*) previous >= end) {
 		return 0;
 	}

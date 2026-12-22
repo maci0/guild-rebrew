@@ -7,6 +7,8 @@ int ch_CreateAction(int a1, int a2, int a3, int a4, int a5);
 
 /* ADDRESS: GOLDTL 0x004ca360 */
 /* ADDRESS: GOLDDETL 0x004b7b40 */
+/* ADDRESS: GOLDDE 0x004c97c0 */
+/* ADDRESS: GOLD 0x004c97c0 */
 int cm_ExWalkToDummyAction(void* cmd, char* out)
 {
 	char buf[0x80];

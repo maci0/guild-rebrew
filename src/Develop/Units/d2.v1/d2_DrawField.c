@@ -20,6 +20,8 @@ extern UI_FIELD d2_UiFields[];
 #endif
 extern int tp_d2_SelectedControl;
 #include "Develop/DieGildeAddOn/game/game_data.h"
+extern double dbl_0_001;
+extern double dbl_1_0_alt;
 extern int d2_HitControlId;
 extern int d2_ButtonPulldownResourceId;
 extern int d2_TooltipTargetElemId;
@@ -80,14 +82,14 @@ extern char str_1f_t[7];
 extern char str_1f_kg[8];
 extern char str_li_g[6];
 #if defined(REBREW_GOLDDETL) /* German twins GOLDDETL 0x45a0d0: paired native operands (D18) */
-#define ADDR_6629C8 0x6158e8
+#define ADDR_6629C8 ((int) &dbl_1_0_alt)
 #define ADDR_662A20 0x615940
-#define ADDR_662C38 0x615b38
+#define ADDR_662C38 ((int) &dbl_100_0)
 #define ADDR_664060 0x616f60
 #else
-#define ADDR_6629C8 0x6629c8
+#define ADDR_6629C8 ((int) &dbl_1_0_alt)
 #define ADDR_662A20 0x662a20
-#define ADDR_662C38 0x662c38
+#define ADDR_662C38 ((int) &dbl_100_0)
 #define ADDR_664060 0x664060
 #endif
 #if defined(REBREW_GOLD)
@@ -229,7 +231,7 @@ void d2_DrawField(int idx, int surf)
 						(((((D2_FIELD_ENT_GOLD*) d2_Controls)[f->ent].progress > dbl_1_0_alt)
 							  ? dbl_1_0_alt
 							  : ((D2_FIELD_ENT_GOLD*) d2_Controls)[f->ent].progress) *
-						 *(double*) 0x5eba38);
+						 *(double*) &dbl_100_0);
 					sprintf(buf3, "%i%%", width);
 					d2_SetCurrentFont(d2_DefaultFontId + 1);
 					d2_RenderWrappedText(
@@ -258,9 +260,9 @@ void d2_DrawField(int idx, int surf)
 	}
 	if (d2_HitControlId != -1 && ((D2_FIELD_ENT_GOLD*) d2_Controls)[f->ent].tooltip != 0 &&
 		&((D2_FIELD_ENT_GOLD*) d2_Controls)[d2_HitControlId] == &((D2_FIELD_ENT_GOLD*) d2_Controls)[f->ent] &&
-		*(int*) 0x6ed9dc == 0) {
+		tp_d2_SelectedControl == 0) {
 		*(int*) 0x6ed9bc = (int) &((D2_FIELD_ENT_GOLD*) d2_Controls)[f->ent];
-		*(int*) 0x6ed9b8 = *(int*) ((char*) &((D2_FIELD_ENT_GOLD*) d2_Controls)[f->ent] + 0x18);
+		d2_TooltipTargetElemId = *(int*) ((char*) &((D2_FIELD_ENT_GOLD*) d2_Controls)[f->ent] + 0x18);
 	}
 #else
 	UI_FIELD* f;

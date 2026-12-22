@@ -136,11 +136,13 @@ char* d2_RunOfficeListDialog(int officeKind, int arg1, int titleId, int fallback
 				}
 				*(int*) (q + 0x1c) = *(unsigned char*) (ent + 0xc) != 0 ? 0x6c9 : 0x6ca;
 				*(int*) (q + 0x20) = 0;
-				if ((*(unsigned char*) (gm_LocalPlayerSlot * 0x21c + 0x7f4ca9) != *(unsigned char*) (ent + 9)) &&
+				if ((*(unsigned char*) (gm_LocalPlayerSlot * 0x21c + ((int) gm_EntitySlotTable + 0x9)) !=
+					 *(unsigned char*) (ent + 9)) &&
 					(*(unsigned int*) (ent + 0x1c8) & 0x800000)) {
 					j = 0;
 					for (j = he_StartHandlungSearch(1, 0, 0x6f); j; j = he_fn_Handlung()) {
-						if ((*(int*) (j + 0xac) == *(int*) (gm_LocalPlayerSlot * 0x21c + 0x7f4ca4)) &&
+						if ((*(int*) (j + 0xac) ==
+							 *(int*) (gm_LocalPlayerSlot * 0x21c + ((int) gm_EntitySlotTable + 0x4))) &&
 							(*(int*) (ent + 4) == *(int*) (j + 0xb0))) {
 							*(int*) (q + 0x20) = 0x6cc;
 							break;
@@ -162,7 +164,8 @@ char* d2_RunOfficeListDialog(int officeKind, int arg1, int titleId, int fallback
 				}
 				*(int*) (q + 0x28) = 0;
 				for (j = he_StartHandlungSearch(1, 0, 0x45); j; j = he_fn_Handlung()) {
-					if ((*(int*) (j + 0xac) == *(int*) (gm_LocalPlayerSlot * 0x21c + 0x7f4ca4)) &&
+					if ((*(int*) (j + 0xac) ==
+						 *(int*) (gm_LocalPlayerSlot * 0x21c + ((int) gm_EntitySlotTable + 0x4))) &&
 						(*(int*) (ent + 4) == *(int*) (j + 0xb0))) {
 						*(int*) (q + 0x28) = 0x6cb;
 						break;
@@ -191,7 +194,7 @@ char* d2_RunOfficeListDialog(int officeKind, int arg1, int titleId, int fallback
 					arg1,
 					count,
 					(int) rec,
-					p ? p : (short*) (gm_LocalPlayerSlot * 0x21c + 0x7f4ca0)
+					p ? p : (short*) (gm_LocalPlayerSlot * 0x21c + ((int) gm_EntitySlotTable))
 				);
 			}
 			else {
@@ -201,7 +204,7 @@ char* d2_RunOfficeListDialog(int officeKind, int arg1, int titleId, int fallback
 					arg1,
 					count,
 					(int) rec,
-					(int) (p ? p : (short*) (gm_LocalPlayerSlot * 0x21c + 0x7f4ca0))
+					(int) (p ? p : (short*) (gm_LocalPlayerSlot * 0x21c + ((int) gm_EntitySlotTable)))
 				);
 			}
 			again = 0;

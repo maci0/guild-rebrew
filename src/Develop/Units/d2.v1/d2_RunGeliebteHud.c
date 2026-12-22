@@ -6,6 +6,8 @@ extern int sv_ClickedObjekt;
 
 /* ADDRESS: GOLDTL 0x005a0250 */
 /* ADDRESS: GOLDDETL 0x005850d0 */
+/* ADDRESS: GOLDDE 0x00596f90 */
+/* ADDRESS: GOLD 0x00597070 */
 void d2_RunGeliebteHud(int building)
 {
 	int status;

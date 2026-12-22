@@ -45,6 +45,7 @@ void d2_DestroyForm(int);
  * buttons and runs the dialog loop until it closes. */
 /* ADDRESS: GOLDTL 0x0059fe60 */
 /* ADDRESS: GOLDDETL 0x00584ce0 */
+/* ADDRESS: GOLD 0x00596c80 */
 /* ADDRESS: GOLDDE 0x00596ba0 */
 void d2_ShowGeliebteDialog(char* building)
 {

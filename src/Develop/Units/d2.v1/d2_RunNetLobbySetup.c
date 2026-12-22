@@ -40,22 +40,29 @@ extern int main_RunFrameLoop(void*, int);
 extern int d2_InitNetLobbyScrollbar(void);
 extern int d3_FlushLoadAndPreloadQueue(void);
 #include "Develop/Units/d2.v1/d2_gui.h"
+extern char d2_MenuPlayerSetup[];
+extern char lb_SavedPlayerFirstName[];
+extern char lb_SavedPlayerLastName[];
+extern char txt_TextRecords[][0x50];
+extern int lb_NetSessionDifficulty;
+extern int lb_NetSessionFlags;
+extern int lb_NetSessionMapOrSpeed;
 extern char str_empty[];
 
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x5783a0: addresses read from its body (D18) */
 #define ADDR_779C60 0x721fe0
-#define ADDR_6A3FF4 0x64c398
+#define ADDR_6A3FF4 ((int) "Network")
 #define ADDR_6A1E4C 0x721ff0
-#define ADDR_779C6B 0x78a762
+#define ADDR_779C6B ((int) d2_MenuPlayerSetup + 0x2)
 #define ADDR_68D714 "misc\\Messagebox_NONE_PERGA"
 #define ADDR_102D168 0xfd25c8
-#define ADDR_14CBCA0 0x71d770
-#define ADDR_7E240A 0x78a768
+#define ADDR_14CBCA0 ((int) &d2_DialogCloseRequested)
+#define ADDR_7E240A ((int) d2_MenuPlayerSetup + 0x8)
 #define ADDR_100F1DC 0x722064
-#define ADDR_7E22C0 0x78a78a
-#define ADDR_7E23EA 0x64c388
-#define ADDR_6A1E54 0x64c398
-#define ADDR_6A81D8 0x64e394
+#define ADDR_7E22C0 ((int) d2_MenuPlayerSetup + 0x2a)
+#define ADDR_7E23EA ((int) "Familienname")
+#define ADDR_6A1E54 ((int) "Network")
+#define ADDR_6A81D8 ((int) "Wappen")
 #elif defined(REBREW_GOLD)
 #define d2_Controls ((char*) d2_Controls)
 #define ADDR_779C60 0x6f5e20
@@ -64,11 +71,11 @@ extern char str_empty[];
 #define ADDR_779C6B 0x6f5e2b
 #define ADDR_68D714 "misc\\Messagebox_NONE_PERGA"
 #define ADDR_102D168 0x102d168
-#define ADDR_14CBCA0 0x14cbca0
-#define ADDR_7E240A 0x75e5ca
-#define ADDR_100F1DC 0xf8a668
-#define ADDR_7E22C0 0x75e480
-#define ADDR_7E23EA 0x75e5aa
+#define ADDR_14CBCA0 ((int) ch_GridBackupLayerB + 0x21280)
+#define ADDR_7E240A ((int) d2_MenuPlayerSetup + 0x2a)
+#define ADDR_100F1DC ((int) &d2_DialogButtonAction)
+#define ADDR_7E22C0 ((int) io_GameIniPath)
+#define ADDR_7E23EA ((int) d2_MenuPlayerSetup + 0xa)
 #define ADDR_6A1E54 "Name"
 #define ADDR_6A81D8 0x6a81d8
 #else
@@ -78,11 +85,11 @@ extern char str_empty[];
 #define ADDR_779C6B 0x779c6b
 #define ADDR_68D714 "misc\\Messagebox_NONE_PERGA"
 #define ADDR_102D168 0x102d168
-#define ADDR_14CBCA0 0x14cbca0
-#define ADDR_7E240A 0x7e240a
-#define ADDR_100F1DC 0x100f1dc
-#define ADDR_7E22C0 0x7e22c0
-#define ADDR_7E23EA 0x7e23ea
+#define ADDR_14CBCA0 ((int) &nt_ClientSocket)
+#define ADDR_7E240A ((int) d2_MenuPlayerSetup + 0x2a)
+#define ADDR_100F1DC ((int) &d2_DialogButtonAction)
+#define ADDR_7E22C0 ((int) io_GameIniPath)
+#define ADDR_7E23EA ((int) d2_MenuPlayerSetup + 0xa)
 #define ADDR_6A1E54 "Name"
 #define ADDR_6A81D8 "%d"
 #endif
@@ -190,7 +197,7 @@ int d2_RunNetLobbySetup(void)
 	d = gm_MapEntityStatRange(*(unsigned char*) ADDR_779C6B);
 	*(unsigned char*) ADDR_779C6B = gm_GetRangeStatId(d, 1);
 
-	*(unsigned char*) 0x7e23e2 = 0x10;
+	*(unsigned char*) ((char*) d2_MenuPlayerSetup + 0x2) = 0x10;
 	*(unsigned char*) 0x779c6a = 0x10;
 	*(unsigned char*) 0x779c97 = 0x46;
 	*(unsigned char*) 0x779c99 = 0x46;
@@ -199,12 +206,12 @@ int d2_RunNetLobbySetup(void)
 	*(unsigned char*) 0x779c98 = 0x78;
 	*(unsigned char*) 0x779c9a = 0x5a;
 	if (*(int*) 0x9baadc == 0x7f) {
-		*(unsigned char*) ADDR_779C6B = *(unsigned char*) 0x9badc0;
-		*(unsigned char*) 0x779c70 = *(unsigned char*) 0x9badc4;
+		*(unsigned char*) ADDR_779C6B = *(unsigned char*) &lb_NetSessionFlags;
+		*(unsigned char*) 0x779c70 = *(unsigned char*) &lb_NetSessionDifficulty;
 		*(int*) 0x779c6c = lb_NetSessionStartYear - 0x59a;
-		*(unsigned char*) 0x779c71 = *(unsigned char*) 0x9badc8;
-		strcpy((char*) 0x779c72, (char*) 0x9bada0);
-		strcpy((char*) 0x779c82, (char*) 0x9badb0);
+		*(unsigned char*) 0x779c71 = *(unsigned char*) &lb_NetSessionMapOrSpeed;
+		strcpy((char*) 0x779c72, (char*) lb_SavedPlayerFirstName);
+		strcpy((char*) 0x779c82, (char*) lb_SavedPlayerLastName);
 	}
 
 	d = cm_SendSyncStamp0x5f((void*) ADDR_779C60);
@@ -259,8 +266,10 @@ int d2_RunNetLobbySetup(void)
 	d2_SetElementValue((int) h, str_empty);
 	*(int*) ((char*) d2_Controls + (int) h * 0x2f4 + 0x18) = 0x26c;
 	*(int*) ((char*) ADDR_102D168 + *(int*) ((char*) d2_Controls + (int) h * 0x2f4 + 0x88) * 0x220) |= 0x200;
-	*(int*) ((char*) 0x102d150 + *(int*) ((char*) d2_Controls + (int) h * 0x2f4 + 0x88) * 0x220) = 0x26c;
-	*(int*) ((char*) 0x102d29c + *(int*) ((char*) d2_Controls + (int) h * 0x2f4 + 0x88) * 0x220) = 0x26c;
+	*(int*) ((char*) ((char*) txt_TextRecords + 0x35250) +
+			 *(int*) ((char*) d2_Controls + (int) h * 0x2f4 + 0x88) * 0x220) = 0x26c;
+	*(int*) ((char*) ((char*) txt_TextRecords + 0x3539c) +
+			 *(int*) ((char*) d2_Controls + (int) h * 0x2f4 + 0x88) * 0x220) = 0x26c;
 	(*(int*) ADDR_100F1DC) = -1;
 
 	do {
@@ -332,15 +341,15 @@ int d2_RunNetLobbySetup(void)
 				if (*(int*) (d2_LobbyLocalPlayerEntry + 4) == 0 && d2_RunPlayerEditorDialog(0x24087, 1)) {
 					strcpy((char*) 0x779c72, (char*) ADDR_7E23EA);
 					strcpy((char*) 0x779c82, (char*) ADDR_7E240A);
-					*(unsigned char*) 0x779c70 = *(unsigned char*) 0x7e23e8;
-					*(int*) 0x779c6c = *(int*) 0x7e23e4 - 0x59a;
-					*(unsigned char*) 0x779c71 = *(unsigned char*) 0x7e23e9;
+					*(unsigned char*) 0x779c70 = *(unsigned char*) ((char*) d2_MenuPlayerSetup + 0x8);
+					*(int*) 0x779c6c = *(int*) ((char*) d2_MenuPlayerSetup + 0x4) - 0x59a;
+					*(unsigned char*) 0x779c71 = *(unsigned char*) ((char*) d2_MenuPlayerSetup + 0x9);
 					d = cm_SendUpdateSceneEntry((void*) ADDR_779C60);
 					while (cm_GetCommandStatus(d) == 0) {
 						cm_StepCommandQueue();
 					}
 					if (d2_ChooseProfession(0x24087)) {
-						*(unsigned char*) ADDR_779C6B = *(unsigned char*) 0x7e23e3;
+						*(unsigned char*) ADDR_779C6B = *(unsigned char*) ((char*) d2_MenuPlayerSetup + 0x3);
 						d = cm_SendUpdateSceneEntry((void*) ADDR_779C60);
 						while (cm_GetCommandStatus(d) == 0) {
 							cm_StepCommandQueue();
@@ -398,22 +407,22 @@ int d2_RunNetLobbySetup(void)
 	} while (main_RunFrameLoop((void*) d2_RunNetLobbySetup, 0x24087) != 0);
 
 	d2_DestroyForm(d2_NetLobbyForm);
-	*(unsigned char*) 0x7e23e2 = 0x12;
-	*(unsigned char*) 0x7e23e3 = *(unsigned char*) (d2_LobbyLocalPlayerEntry + 0xb);
-	*(unsigned char*) 0x7e23e8 = *(unsigned char*) (d2_LobbyLocalPlayerEntry + 0x10);
-	*(unsigned char*) 0x7e23e9 = *(unsigned char*) (d2_LobbyLocalPlayerEntry + 0x11);
-	*(int*) 0x7e23e4 = *(int*) (d2_LobbyLocalPlayerEntry + 0xc);
+	*(unsigned char*) ((char*) d2_MenuPlayerSetup + 0x2) = 0x12;
+	*(unsigned char*) ((char*) d2_MenuPlayerSetup + 0x3) = *(unsigned char*) (d2_LobbyLocalPlayerEntry + 0xb);
+	*(unsigned char*) ((char*) d2_MenuPlayerSetup + 0x8) = *(unsigned char*) (d2_LobbyLocalPlayerEntry + 0x10);
+	*(unsigned char*) ((char*) d2_MenuPlayerSetup + 0x9) = *(unsigned char*) (d2_LobbyLocalPlayerEntry + 0x11);
+	*(int*) ((char*) d2_MenuPlayerSetup + 0x4) = *(int*) (d2_LobbyLocalPlayerEntry + 0xc);
 	strcpy((char*) ADDR_7E240A, (d2_LobbyLocalPlayerEntry + 0x22));
 	strcpy((char*) ADDR_7E23EA, (d2_LobbyLocalPlayerEntry + 0x12));
 	WritePrivateProfileStringA((char*) ADDR_6A1E4C, (char*) ADDR_6A1E54, (char*) ADDR_7E23EA, (char*) ADDR_7E22C0);
 	WritePrivateProfileStringA((char*) ADDR_6A1E4C, "Familienname", (char*) ADDR_7E240A, (char*) ADDR_7E22C0);
-	sprintf(profileText, (char*) ADDR_6A81D8, *(int*) 0x7e23e4);
+	sprintf(profileText, (char*) ADDR_6A81D8, *(int*) ((char*) d2_MenuPlayerSetup + 0x4));
 	WritePrivateProfileStringA((char*) ADDR_6A1E4C, "Wappen", profileText, (char*) ADDR_7E22C0);
-	sprintf(profileText, (char*) ADDR_6A81D8, *(int*) 0x7e23e8 & 0xff);
+	sprintf(profileText, (char*) ADDR_6A81D8, *(int*) ((char*) d2_MenuPlayerSetup + 0x8) & 0xff);
 	WritePrivateProfileStringA((char*) ADDR_6A1E4C, "Geschlecht", profileText, (char*) ADDR_7E22C0);
-	sprintf(profileText, (char*) ADDR_6A81D8, *(int*) 0x7e23e8 >> 8 & 0xff);
+	sprintf(profileText, (char*) ADDR_6A81D8, *(int*) ((char*) d2_MenuPlayerSetup + 0x8) >> 8 & 0xff);
 	WritePrivateProfileStringA((char*) ADDR_6A1E4C, (char*) ADDR_6A3FF4, profileText, (char*) ADDR_7E22C0);
-	sprintf(profileText, (char*) ADDR_6A81D8, *(unsigned char*) 0x7e23e3);
+	sprintf(profileText, (char*) ADDR_6A81D8, *(unsigned char*) ((char*) d2_MenuPlayerSetup + 0x3));
 	WritePrivateProfileStringA((char*) ADDR_6A1E4C, "Beruf", profileText, (char*) ADDR_7E22C0);
 	d2_ClearBackdropResource();
 	return ret;

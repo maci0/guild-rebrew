@@ -11,6 +11,7 @@ char* strchr(const char* s, int c);
 /* ADDRESS: GOLD 0x0044f090 */
 /* ADDRESS: GOLDTL 0x0044d9c0 */
 /* ADDRESS: GOLDDETL 0x00443700 */
+/* ADDRESS: GOLDDE 0x0044f0f0 */
 void d3_ReadMatEnvMap(void* stream, D3_BIN_MAT_ENV_CTX* c)
 {
 	char buf[0x100];

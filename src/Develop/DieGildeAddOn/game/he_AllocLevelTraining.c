@@ -8,6 +8,8 @@ struct unit* he_StartHandlungSearch(int n, ...);
 
 /* ADDRESS: GOLDTL 0x00551650 */
 /* ADDRESS: GOLDDETL 0x00537a00 */
+/* ADDRESS: GOLDDE 0x005493a0 */
+/* ADDRESS: GOLD 0x005495f0 */
 void he_AllocLevelTraining(char* e)
 {
 	int entry;

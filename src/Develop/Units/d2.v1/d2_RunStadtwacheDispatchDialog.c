@@ -52,6 +52,8 @@ void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDTL 0x005af550 */
 /* ADDRESS: GOLDDETL 0x00593f50 */
+/* ADDRESS: GOLDDE 0x005a5fd0 */
+/* ADDRESS: GOLD 0x005a6120 */
 int d2_RunStadtwacheDispatchDialog(int unused, char* param)
 {
 	Packet pkt;

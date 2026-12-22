@@ -33,7 +33,7 @@ int gm_FormatEntityName(int entityId, unsigned char gramCase, unsigned char form
 	b2[0] = str_empty[0];
 	memset(&b2[1], 0, 255);
 	if (entityId < 0 || entityId == 0xffff) {
-		strcpy(outBuf, (*(char**) 0x1440ac8));
+		strcpy(outBuf, (*(char**) ((char*) txt_TextEntries + 0x6908)));
 		return 0;
 	}
 	if (entityId != 0xfffe) {
@@ -143,16 +143,7 @@ int gm_FormatEntityName(int entityId, unsigned char gramCase, unsigned char form
 		if (((ENTITY_SLOT*) p)->occupation_code.u8) {
 			i = ((ENTITY_SLOT*) p)->occupation_code.u8;
 			i += p[9] != 0 ? 0x18f : 0x130;
-			sprintf(
-				outBuf,
-				"%s %s",
-				txt_GetPackedStringEntry(
-					txt_TextEntries[i],
-					1,
-					4
-				),
-				p + 0x30
-			);
+			sprintf(outBuf, "%s %s", txt_GetPackedStringEntry(txt_TextEntries[i], 1, 4), p + 0x30);
 		}
 		else if (((ENTITY_SLOT*) p)->role_id.u8) {
 			sprintf(
@@ -308,10 +299,7 @@ int gm_FormatEntityName(int entityId, unsigned char gramCase, unsigned char form
 			);
 		}
 		if (i != 0) {
-			strcpy(
-				(char*) b2,
-				txt_GetPackedStringEntry(txt_TextEntries[(p[9] != 0 ? 0x27b : 0x253) + i], gramCase, 4)
-			);
+			strcpy((char*) b2, txt_GetPackedStringEntry(txt_TextEntries[(p[9] != 0 ? 0x27b : 0x253) + i], gramCase, 4));
 		}
 		if (gramCase == 2) {
 			if (ENDS_APOSTROPHE((char*) p + 0x30)) {

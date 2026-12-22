@@ -5,6 +5,7 @@
 void gv_IsGraveSlotFree();
 extern char gm_GameTime[];
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+extern unsigned char* lpGebaeudeINST;
 ENTITY_SLOT* gm_LookupEntityRecordById(int id);
 GV_SLOT_ENTRY* FindSlotEntryFiltered(char* filter_arg, char* entity, int cursor, int filter, int type);
 int gm_GetSeasonTreasury(int a, char b);
@@ -13,6 +14,8 @@ int gm_RandomMod(int a);
 extern float flt_0_22;
 /* ADDRESS: GOLDTL 0x0048fe70 */
 /* ADDRESS: GOLDDETL 0x0047ed40 */
+/* ADDRESS: GOLDDE 0x004908d0 */
+/* ADDRESS: GOLD 0x004908c0 */
 int ai_StartHandleGrave(int unused0, char* actorEntity, int busy, int* out1, int* out2, int* out3)
 {
 	int cand[8];

@@ -61,6 +61,7 @@ void d2_InitWindowBounds(int);
 void d2_SetOverlayAnimation(int, int);
 int io_AppendText(char*, ...);
 #include "Develop/Units/d2.v1/d2_form_window.h"
+extern char* txt_TextEntries[];
 void d2_PopulateSaveSlotList(int, int, void*, void*, char*, int);
 void d2_SetElementEnabled(int, int);
 int main_RunFrameLoop(void*, int);
@@ -77,7 +78,7 @@ void d2_DestroyForm(int);
 #include <string.h>
 extern Blob g_766320;
 #define SAVE_MENU_COPY_PREVIEW(src) (g_766320 = *(src))
-#define SAVE_MENU_WINDOW_STATE(id) (*(int*) (0xf8f370 + (id) * 0x3c4))
+#define SAVE_MENU_WINDOW_STATE(id) (*(int*) (((int) d2_Windows + 0x250) + (id) * 0x3c4))
 #define SAVE_MENU_HOVER_PARENT (d2_Controls[((GuiWin*) d2_Windows)[d2_HoveredWindow].id].parent)
 #define SAVE_MENU_WINDOW(id) (&((GuiWin*) d2_Windows)[id])
 #define SAVE_MENU_CONTROL_X(id) (d2_Controls[id].x)
@@ -86,7 +87,7 @@ extern Blob g_766320;
 #define s_6acfcc "gamedata/saves"
 #define s_6acfb4 "Gamedata\\Saves\\%s.SAV"
 #define s_6ad004 "Gamedata/saves/GILDE_SAVEGAME_%i.SAV"
-#define g_14ac64c (*(char**) 0x14414ec)
+#define g_14ac64c (*(char**) ((char*) txt_TextEntries + 0x732c))
 #define d2_DestroyForm d2_FreeWindowSlot
 #define d2_SetSlotVisibility d2_ApplyElementEnabled
 #else

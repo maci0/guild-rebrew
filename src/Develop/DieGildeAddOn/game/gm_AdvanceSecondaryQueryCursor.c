@@ -1,7 +1,8 @@
+#include "Develop/DieGildeAddOn/game/hst_historical_entry.h"
+extern HST_HISTORICAL_ENTRY* hst_HistoricalRulerEntries;
 extern int gm_CurrentHistoricalRulerId;
 extern int gm_NextHistoricalRulerId;
 extern int hst_HistoricalRulerEntryCount;
-#define hst_HistoricalRulerEntries (*(int**) 0x600f4c)
 
 /* ADDRESS: GOLD 0x004ade60 */
 /* ADDRESS: GOLDDE 0x004ade60 */
@@ -15,7 +16,7 @@ void gm_AdvanceSecondaryQueryCursor(void)
 	count = hst_HistoricalRulerEntryCount;
 	i = 0;
 	if (count > 0) {
-		base = hst_HistoricalRulerEntries;
+		base = (int*) hst_HistoricalRulerEntries;
 		selected = gm_NextHistoricalRulerId;
 		p = base;
 		do {

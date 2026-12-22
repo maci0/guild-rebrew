@@ -15,10 +15,13 @@ int gm_CalcMarketPopulationDemand(int town_index, int slot_index)
 		return 0;
 	}
 	if (town_index == 0) {
-		return (gm_CityPopulation * *(float*) ((char*) 0x7d6a78 + slot_index * 0x80) * 0.0025 + 0.5);
+		return (
+			gm_CityPopulation * *(float*) ((char*) ((char*) gm_MarketStockTable + 0x8) + slot_index * 0x80) * 0.0025 +
+			0.5
+		);
 	}
 	return (
 		*(int*) ((char*) 0x7d6a60 + town_index * 0x2a90) *
-		*(float*) ((char*) 0x7d6a78 + town_index * 0x2a90 + slot_index * 0x80) * 0.0005
+		*(float*) ((char*) ((char*) gm_MarketStockTable + 0x8) + town_index * 0x2a90 + slot_index * 0x80) * 0.0005
 	);
 }

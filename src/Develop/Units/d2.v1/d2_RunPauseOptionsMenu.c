@@ -1,3 +1,4 @@
+extern unsigned char msx_AudioVolumeSettings[];
 extern void main_RunGameLoop(int skipBuildingInit);
 #if defined(REBREW_GOLD)
 #include "Develop/DieGildeAddOn/command/command.h"
@@ -205,10 +206,10 @@ void d2_DestroyForm(int);
 
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x5c5800: addresses read from its body (D18) */
 #define ADDR_7EA3C0 0x7924e0
-#define ADDR_7766A1 0x71f7c1
+#define ADDR_7766A1 ((int) msx_AudioVolumeSettings + 0x1)
 #else
 #define ADDR_7EA3C0 0x7ea3c0
-#define ADDR_7766A1 0x7766a1
+#define ADDR_7766A1 ((int) msx_AudioVolumeSettings + 0x1)
 #endif
 /* ADDRESS: GOLDTL 0x005e43f0 */
 /* ADDRESS: GOLDDETL 0x005c5800 */

@@ -12,6 +12,8 @@ void d2_ShowMoneyExchangeDialog(char* obj);
 
 /* ADDRESS: GOLDTL 0x005a7200 */
 /* ADDRESS: GOLDDETL 0x0058bf10 */
+/* ADDRESS: GOLDDE 0x0059df80 */
+/* ADDRESS: GOLD 0x0059e0d0 */
 void d2_RunBankContactMenu(char* subject)
 {
 	char* s1;

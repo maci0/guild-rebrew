@@ -2,8 +2,10 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/game_law.h"
 #include "Develop/DieGildeAddOn/game/game_law_record.h"
+#include "Develop/client_types.h"
 
 #include <string.h>
+extern Rec2d_9a3800 cm_CrimeRecords[512];
 
 #pragma intrinsic(memcpy, memset)
 
@@ -76,14 +78,14 @@ int gm_SumStraftatSeverity(int entityId)
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #if defined(REBREW_GOLDDETL)
-#define EVIDENCE_KIND_FIELD 0x94b8dc
-#define EVIDENCE_ENTITY_FIELD 0x94b8d6
+#define EVIDENCE_KIND_FIELD ((int) cm_CrimeRecords + 0x1c)
+#define EVIDENCE_ENTITY_FIELD ((int) cm_CrimeRecords + 0x16)
 #elif defined(REBREW_GOLD)
-#define EVIDENCE_KIND_FIELD 0x91f71c
-#define EVIDENCE_ENTITY_FIELD 0x91f716
+#define EVIDENCE_KIND_FIELD ((int) cm_CrimeRecords + 0x1c)
+#define EVIDENCE_ENTITY_FIELD ((int) cm_CrimeRecords + 0x16)
 #else
-#define EVIDENCE_KIND_FIELD 0x9a381c
-#define EVIDENCE_ENTITY_FIELD 0x9a3816
+#define EVIDENCE_KIND_FIELD ((int) cm_CrimeRecords + 0x1c)
+#define EVIDENCE_ENTITY_FIELD ((int) cm_CrimeRecords + 0x16)
 #endif
 float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned int flags);
 

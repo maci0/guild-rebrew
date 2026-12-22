@@ -5,6 +5,7 @@
 #include "Develop/Units/d3/d3_object.h"
 #include <string.h>
 #include "Develop/Units/d2.v1/d2_gui.h"
+extern char* txt_TextEntries[];
 /* clang-format on */
 extern int d2_RadioGroupItems[1];
 extern int d2_WindowMetricsView[1];
@@ -38,25 +39,25 @@ extern char str_Locations_Domizil_Alchemistry1[];
 void d2_RunAlchemyDialog(int, int);
 #define ADDR_5848B0 ((int) d2_RunAlchemyDialog)
 #if defined(REBREW_GOLDDETL) /* German twins GOLDDETL 0x56a570: paired native operands (D18) */
-#define ADDR_14B5404 0x145a364
-#define ADDR_14B5428 0x145a388
-#define ADDR_14B542C 0x145a38c
-#define ADDR_14B58E8 0x145a848
-#define ADDR_14B58EC 0x145a84c
-#define ADDR_14B58F0 0x145a850
-#define ADDR_14B58F4 0x145a854
-#define ADDR_14B5908 0x145a868
-#define ADDR_14B596C 0x145a8cc
+#define ADDR_14B5404 ((int) txt_TextEntries + 0x100e4)
+#define ADDR_14B5428 ((int) txt_TextEntries + 0x10108)
+#define ADDR_14B542C ((int) txt_TextEntries + 0x1010c)
+#define ADDR_14B58E8 ((int) txt_TextEntries + 0x105c8)
+#define ADDR_14B58EC ((int) txt_TextEntries + 0x105cc)
+#define ADDR_14B58F0 ((int) txt_TextEntries + 0x105d0)
+#define ADDR_14B58F4 ((int) txt_TextEntries + 0x105d4)
+#define ADDR_14B5908 ((int) txt_TextEntries + 0x105e8)
+#define ADDR_14B596C ((int) txt_TextEntries + 0x1064c)
 #else
-#define ADDR_14B5404 0x14b5404
-#define ADDR_14B5428 0x14b5428
-#define ADDR_14B542C 0x14b542c
-#define ADDR_14B58E8 0x14b58e8
-#define ADDR_14B58EC 0x14b58ec
-#define ADDR_14B58F0 0x14b58f0
-#define ADDR_14B58F4 0x14b58f4
-#define ADDR_14B5908 0x14b5908
-#define ADDR_14B596C 0x14b596c
+#define ADDR_14B5404 ((int) txt_TextEntries + 0x100e4)
+#define ADDR_14B5428 ((int) txt_TextEntries + 0x10108)
+#define ADDR_14B542C ((int) txt_TextEntries + 0x1010c)
+#define ADDR_14B58E8 ((int) txt_TextEntries + 0x105c8)
+#define ADDR_14B58EC ((int) txt_TextEntries + 0x105cc)
+#define ADDR_14B58F0 ((int) txt_TextEntries + 0x105d0)
+#define ADDR_14B58F4 ((int) txt_TextEntries + 0x105d4)
+#define ADDR_14B5908 ((int) txt_TextEntries + 0x105e8)
+#define ADDR_14B596C ((int) txt_TextEntries + 0x1064c)
 #endif
 #if defined(REBREW_GOLD)
 /* Gold d2_gui.h declares short coordinates; these calls pass ints. */

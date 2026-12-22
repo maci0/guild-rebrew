@@ -8,6 +8,8 @@
 
 /* ADDRESS: GOLDTL 0x004cdda0 */
 /* ADDRESS: GOLDDETL 0x004bb580 */
+/* ADDRESS: GOLDDE 0x004cd220 */
+/* ADDRESS: GOLD 0x004cd220 */
 int cm_ExSetEntityRoute(char* command, unsigned char* response, unsigned char* unused)
 {
 	char route_buffer[0x240];

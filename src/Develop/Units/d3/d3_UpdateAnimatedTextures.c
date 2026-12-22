@@ -20,7 +20,7 @@ typedef D3_TEXTURE_TL D3_TEX_ANIM_SLOT;
 
 extern char* d3_TextureBank;
 #if defined(REBREW_GOLD)
-#define d3_TextureFramePeriodByRate ((unsigned int*) 0x5ebc60)
+#define d3_TextureFramePeriodByRate ((unsigned int*) ((char*) d3_TextureScrollSpeeds + 0x38))
 #define TEXTURE_OWNER_OFFSET 0x10
 #define TEXTURE_TABLE_OFFSET 0x14
 #define OWNER_TEXTURE_COUNT_OFFSET 0x1e0

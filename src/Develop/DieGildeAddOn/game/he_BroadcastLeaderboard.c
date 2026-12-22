@@ -27,6 +27,8 @@ typedef struct {
 
 /* ADDRESS: GOLDTL 0x00559200 */
 /* ADDRESS: GOLDDETL 0x0053f560 */
+/* ADDRESS: GOLDDE 0x00550ee0 */
+/* ADDRESS: GOLD 0x00551130 */
 void he_BroadcastLeaderboard(char* o)
 {
 	int n;

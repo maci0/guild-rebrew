@@ -7,6 +7,8 @@ int atoi(const char*);
 void cm_SendCopyEntityData(void*);
 
 /* ADDRESS: GOLDDETL 0x004a0030 */
+/* ADDRESS: GOLDDE 0x004b1bd0 */
+/* ADDRESS: GOLD 0x004b1bd0 */
 /* ADDRESS: GOLDTL 0x004b1d10 */
 int gm_ParsePlagueCommand(int a1, int a2, char* s)
 {

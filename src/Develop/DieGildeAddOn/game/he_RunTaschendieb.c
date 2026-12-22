@@ -43,6 +43,7 @@ int he_FreeAction(int);
 #define ADDR_7F4E05 ((int) (gm_EntitySlotTable + 0x165))
 /* ADDRESS: GOLDTL 0x00552a60 */
 /* ADDRESS: GOLDDETL 0x00538e10 */
+/* ADDRESS: GOLDDE 0x0054a7b0 */
 void he_RunTaschendieb(int event)
 {
 	int acting_entity;

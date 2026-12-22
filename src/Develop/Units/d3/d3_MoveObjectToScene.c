@@ -47,7 +47,7 @@ char d3_InitializeSceneLevel(char*);
 void d3_InflateObject(char*);
 #define d3_ObjectListHead (*(int*) 0xfc52f0)
 #define d3_SceneRootSentinelTail (*(int*) &d3_SceneRootSentinelTail)
-#define d3_SceneRenderListTail (*(int*) 0xfb9598)
+#define d3_SceneRenderListTail (*(int*) ((char*) d3_SceneRenderListTailSentinel + 0x318))
 #define d3_SceneObjectSentinel d3_SceneRootSentinel
 #define d3_SceneObjectHeadSentinel (*(char*) 0xfc5100)
 #define d3_VisitSceneObjects(s, o, mask, fn, ctx)                                                                      \

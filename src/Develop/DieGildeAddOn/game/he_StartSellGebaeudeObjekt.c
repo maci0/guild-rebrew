@@ -3,6 +3,7 @@
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/game/game_data.h"
+extern int gm_AllEntitiesControllable;
 
 void gm_AddTime(pos14_7f4c00* when, int h, int m, int s);
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int arg_count, int filter_kind, int filter_argument);
@@ -11,6 +12,8 @@ void he_FreeAction(void* p);
 
 /* ADDRESS: GOLDTL 0x00563e90 */
 /* ADDRESS: GOLDDETL 0x0054a040 */
+/* ADDRESS: GOLDDE 0x0055ba00 */
+/* ADDRESS: GOLD 0x0055bc50 */
 void he_StartSellGebaeudeObjekt(char* action)
 {
 	BUILDING_RECORD* rec;

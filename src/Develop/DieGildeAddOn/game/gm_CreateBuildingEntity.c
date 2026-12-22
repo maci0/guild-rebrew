@@ -8,6 +8,7 @@
 
 #include <stdio.h>
 #include <string.h>
+extern char* txt_TextEntries[];
 extern unsigned char g_slot_table[];
 extern char str_empty[];
 
@@ -51,7 +52,7 @@ typedef struct {
 #pragma pack(pop)
 
 /* View of the native Gold building-name table, not new storage. */
-#define BUILDING_NAMES ((BUILDING_NAME_ROW*) 0x143b3f8)
+#define BUILDING_NAMES ((BUILDING_NAME_ROW*) ((char*) txt_TextEntries + 0x1238))
 
 extern int gm_CurrentYear;
 /* Inferred name; native Gold building allocation and initialization. */

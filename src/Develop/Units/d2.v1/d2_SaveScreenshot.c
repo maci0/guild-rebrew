@@ -8,6 +8,7 @@ extern char str_sgamedata_screenshots_gilde_04i_bmp[];
 extern char* g_14b5f14;
 /* clang-format off */
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
+extern char* txt_TextEntries[];
 /* clang-format on */
 
 void d2_ShowStatusBanner(char*);
@@ -44,7 +45,7 @@ void d2_SaveScreenshot(void)
 	dd_UnlockDrawingBuffer();
 	SaveBMP24(buf, d2_ViewportWidth, d2_ScreenHeight, (unsigned char*) p);
 	m_FreeTracked(p);
-	d2_ShowStatusBanner(*(char**) 0x144adb4);
+	d2_ShowStatusBanner(*(char**) ((char*) txt_TextEntries + 0x10bf4));
 #else
 	d2_ShowStatusBanner(str_empty);
 	main_RunFrameLoop(0, main_LoopFlags);

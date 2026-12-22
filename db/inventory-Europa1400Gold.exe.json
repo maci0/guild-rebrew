@@ -646,8 +646,31 @@
   },
   {
     "va": 4219408,
-    "size": 304,
-    "name": "fcn.00406210"
+    "size": 191,
+    "name": "fcn.00406210",
+    "extent_history": [
+      {
+        "old_size": 304,
+        "new_size": 191,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4219600,
+    "size": 103,
+    "name": "fcn.004062d0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 103,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 4219712,
@@ -1102,8 +1125,31 @@
   },
   {
     "va": 4241312,
-    "size": 113,
-    "name": "fcn.0040b7a0"
+    "size": 15,
+    "name": "fcn.0040b7a0",
+    "extent_history": [
+      {
+        "old_size": 113,
+        "new_size": 15,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4241328,
+    "size": 97,
+    "name": "fcn.0040b7b0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 97,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 4241440,
@@ -1762,8 +1808,45 @@
   },
   {
     "va": 4252912,
-    "size": 336,
-    "name": "fcn.0040e4f0"
+    "size": 111,
+    "name": "fcn.0040e4f0",
+    "extent_history": [
+      {
+        "old_size": 336,
+        "new_size": 111,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4253024,
+    "size": 64,
+    "name": "fcn.0040e560",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 64,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4253088,
+    "size": 128,
+    "name": "fcn.0040e5a0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 128,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 4253248,
@@ -2133,8 +2216,31 @@
   },
   {
     "va": 4259840,
-    "size": 176,
-    "name": "fcn.00410000"
+    "size": 64,
+    "name": "fcn.00410000",
+    "extent_history": [
+      {
+        "old_size": 176,
+        "new_size": 64,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4259904,
+    "size": 97,
+    "name": "fcn.00410040",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 97,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 4260016,
@@ -2148,8 +2254,59 @@
   },
   {
     "va": 4260176,
-    "size": 208,
-    "name": "fcn.00410150"
+    "size": 15,
+    "name": "fcn.00410150",
+    "extent_history": [
+      {
+        "old_size": 208,
+        "new_size": 15,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4260192,
+    "size": 25,
+    "name": "fcn.00410160",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 25,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4260224,
+    "size": 78,
+    "name": "fcn.00410180",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 78,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4260304,
+    "size": 79,
+    "name": "fcn.004101d0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 79,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 4260384,
@@ -2938,7 +3095,7 @@
   },
   {
     "va": 4296336,
-    "size": 12096,
+    "size": 12082,
     "name": "fcn.00418e90",
     "extent_history": [
       {
@@ -3525,6 +3682,13 @@
           "name": "case.0x41a222._2005532244",
           "extent_history": []
         }
+      },
+      {
+        "old_size": 12096,
+        "new_size": 12082,
+        "reason": "reviewed native end: the function's last return, or its last jump or index table; alignment padding or the next function follows",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:34:14.953797+00:00"
       }
     ]
   },
@@ -3730,8 +3894,17 @@
   },
   {
     "va": 4318096,
-    "size": 736,
-    "name": "fcn.0041e390"
+    "size": 732,
+    "name": "fcn.0041e390",
+    "extent_history": [
+      {
+        "old_size": 736,
+        "new_size": 732,
+        "reason": "reviewed native end: the function's last return, or its last jump or index table; alignment padding or the next function follows",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:34:14.953797+00:00"
+      }
+    ]
   },
   {
     "va": 4318832,
@@ -5353,8 +5526,17 @@
   },
   {
     "va": 4377536,
-    "size": 5856,
-    "name": "fcn.0042cbc0"
+    "size": 5851,
+    "name": "fcn.0042cbc0",
+    "extent_history": [
+      {
+        "old_size": 5856,
+        "new_size": 5851,
+        "reason": "reviewed native end: the function's last return, or its last jump or index table; alignment padding or the next function follows",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:34:14.953797+00:00"
+      }
+    ]
   },
   {
     "va": 4383392,
@@ -5485,8 +5667,31 @@
   },
   {
     "va": 4385936,
-    "size": 96,
-    "name": "fcn.0042ec90"
+    "size": 5,
+    "name": "fcn.0042ec90",
+    "extent_history": [
+      {
+        "old_size": 96,
+        "new_size": 5,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4385952,
+    "size": 73,
+    "name": "fcn.0042eca0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 73,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 4386032,
@@ -5533,8 +5738,31 @@
   },
   {
     "va": 4386384,
-    "size": 192,
-    "name": "fcn.0042ee50"
+    "size": 15,
+    "name": "fcn.0042ee50",
+    "extent_history": [
+      {
+        "old_size": 192,
+        "new_size": 15,
+        "reason": "reviewed native end: the function's last return, or its last jump or index table; alignment padding or the next function follows",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:34:14.953797+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4386400,
+    "size": 161,
+    "name": "fcn.0042ee60",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 161,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 4386576,
@@ -5644,8 +5872,17 @@
   },
   {
     "va": 4392048,
-    "size": 1584,
-    "name": "fcn.00430470"
+    "size": 1573,
+    "name": "fcn.00430470",
+    "extent_history": [
+      {
+        "old_size": 1584,
+        "new_size": 1573,
+        "reason": "reviewed native end: the function's last return, or its last jump or index table; alignment padding or the next function follows",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:34:14.953797+00:00"
+      }
+    ]
   },
   {
     "va": 4393632,
@@ -5702,8 +5939,17 @@
   },
   {
     "va": 4395472,
-    "size": 704,
-    "name": "fcn.004311d0"
+    "size": 693,
+    "name": "fcn.004311d0",
+    "extent_history": [
+      {
+        "old_size": 704,
+        "new_size": 693,
+        "reason": "reviewed native end: the function's last return, or its last jump or index table; alignment padding or the next function follows",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:34:14.953797+00:00"
+      }
+    ]
   },
   {
     "va": 4396176,
@@ -6699,8 +6945,17 @@
   },
   {
     "va": 4457312,
-    "size": 3856,
-    "name": "fcn.00440360"
+    "size": 3854,
+    "name": "fcn.00440360",
+    "extent_history": [
+      {
+        "old_size": 3856,
+        "new_size": 3854,
+        "reason": "reviewed native end: the function's last return, or its last jump or index table; alignment padding or the next function follows",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:34:14.953797+00:00"
+      }
+    ]
   },
   {
     "va": 4461168,
@@ -7479,8 +7734,45 @@
   },
   {
     "va": 4515808,
-    "size": 320,
-    "name": "fcn.0044e7e0"
+    "size": 112,
+    "name": "fcn.0044e7e0",
+    "extent_history": [
+      {
+        "old_size": 320,
+        "new_size": 112,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4515920,
+    "size": 144,
+    "name": "fcn.0044e850",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 144,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4516064,
+    "size": 53,
+    "name": "fcn.0044e8e0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 53,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 4516128,
@@ -7529,8 +7821,31 @@
   },
   {
     "va": 4516720,
-    "size": 256,
-    "name": "fcn.0044eb70"
+    "size": 142,
+    "name": "fcn.0044eb70",
+    "extent_history": [
+      {
+        "old_size": 256,
+        "new_size": 142,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4516864,
+    "size": 108,
+    "name": "fcn.0044ec00",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 108,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 4516976,
@@ -7593,13 +7908,73 @@
   },
   {
     "va": 4517936,
-    "size": 208,
-    "name": "fcn.0044f030"
+    "size": 95,
+    "name": "fcn.0044f030",
+    "extent_history": [
+      {
+        "old_size": 208,
+        "new_size": 95,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4518032,
+    "size": 98,
+    "name": "fcn.0044f090",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 98,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 4518144,
-    "size": 257,
-    "name": "fcn.0044f100"
+    "size": 38,
+    "name": "fcn.0044f100",
+    "extent_history": [
+      {
+        "old_size": 257,
+        "new_size": 38,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4518192,
+    "size": 38,
+    "name": "fcn.0044f130",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 38,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4518240,
+    "size": 161,
+    "name": "fcn.0044f160",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 161,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 4518416,
@@ -7608,8 +7983,115 @@
   },
   {
     "va": 4518512,
-    "size": 404,
-    "name": "fcn.0044f270"
+    "size": 38,
+    "name": "fcn.0044f270",
+    "extent_history": [
+      {
+        "old_size": 404,
+        "new_size": 38,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4518560,
+    "size": 38,
+    "name": "fcn.0044f2a0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 38,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4518608,
+    "size": 38,
+    "name": "fcn.0044f2d0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 38,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4518656,
+    "size": 38,
+    "name": "fcn.0044f300",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 38,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4518704,
+    "size": 38,
+    "name": "fcn.0044f330",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 38,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4518752,
+    "size": 38,
+    "name": "fcn.0044f360",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 38,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4518800,
+    "size": 38,
+    "name": "fcn.0044f390",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 38,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4518848,
+    "size": 68,
+    "name": "fcn.0044f3c0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 68,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 4518928,
@@ -7623,8 +8105,31 @@
   },
   {
     "va": 4519200,
-    "size": 208,
-    "name": "fcn.0044f520"
+    "size": 31,
+    "name": "fcn.0044f520",
+    "extent_history": [
+      {
+        "old_size": 208,
+        "new_size": 31,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4519232,
+    "size": 171,
+    "name": "fcn.0044f540",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 171,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 4519408,
@@ -7633,8 +8138,31 @@
   },
   {
     "va": 4519456,
-    "size": 82,
-    "name": "fcn.0044f620"
+    "size": 16,
+    "name": "fcn.0044f620",
+    "extent_history": [
+      {
+        "old_size": 82,
+        "new_size": 16,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4519472,
+    "size": 66,
+    "name": "fcn.0044f630",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 66,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 4519552,
@@ -10427,8 +10955,17 @@
   },
   {
     "va": 4647616,
-    "size": 1328,
-    "name": "fcn.0046eac0"
+    "size": 1318,
+    "name": "fcn.0046eac0",
+    "extent_history": [
+      {
+        "old_size": 1328,
+        "new_size": 1318,
+        "reason": "reviewed native end: the function's last return, or its last jump or index table; alignment padding or the next function follows",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:34:14.953797+00:00"
+      }
+    ]
   },
   {
     "va": 4648944,
@@ -10482,8 +11019,17 @@
   },
   {
     "va": 4651920,
-    "size": 6176,
-    "name": "fcn.0046fb90"
+    "size": 6169,
+    "name": "fcn.0046fb90",
+    "extent_history": [
+      {
+        "old_size": 6176,
+        "new_size": 6169,
+        "reason": "reviewed native end: the function's last return, or its last jump or index table; alignment padding or the next function follows",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:34:14.953797+00:00"
+      }
+    ]
   },
   {
     "va": 4658096,
@@ -11984,8 +12530,17 @@
   },
   {
     "va": 4748288,
-    "size": 880,
-    "name": "fcn.00487400"
+    "size": 870,
+    "name": "fcn.00487400",
+    "extent_history": [
+      {
+        "old_size": 880,
+        "new_size": 870,
+        "reason": "reviewed native end: the function's last return, or its last jump or index table; alignment padding or the next function follows",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:34:14.953797+00:00"
+      }
+    ]
   },
   {
     "va": 4749168,
@@ -12252,8 +12807,31 @@
   },
   {
     "va": 4779776,
-    "size": 720,
-    "name": "fcn.0048ef00"
+    "size": 255,
+    "name": "fcn.0048ef00",
+    "extent_history": [
+      {
+        "old_size": 720,
+        "new_size": 255,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4780032,
+    "size": 456,
+    "name": "fcn.0048f000",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 456,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 4780496,
@@ -12368,13 +12946,59 @@
   },
   {
     "va": 4785648,
-    "size": 560,
-    "name": "fcn.004905f0"
+    "size": 143,
+    "name": "fcn.004905f0",
+    "extent_history": [
+      {
+        "old_size": 560,
+        "new_size": 143,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4785792,
+    "size": 402,
+    "name": "fcn.00490680",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 402,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 4786208,
-    "size": 864,
-    "name": "fcn.00490820"
+    "size": 160,
+    "name": "fcn.00490820",
+    "extent_history": [
+      {
+        "old_size": 864,
+        "new_size": 160,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4786368,
+    "size": 694,
+    "name": "fcn.004908c0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 694,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 4787072,
@@ -12383,8 +13007,31 @@
   },
   {
     "va": 4787200,
-    "size": 944,
-    "name": "fcn.00490c00"
+    "size": 496,
+    "name": "fcn.00490c00",
+    "extent_history": [
+      {
+        "old_size": 944,
+        "new_size": 496,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4787696,
+    "size": 434,
+    "name": "fcn.00490df0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 434,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 4788144,
@@ -12545,8 +13192,31 @@
   },
   {
     "va": 4792768,
-    "size": 576,
-    "name": "fcn.004921c0"
+    "size": 270,
+    "name": "fcn.004921c0",
+    "extent_history": [
+      {
+        "old_size": 576,
+        "new_size": 270,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4793040,
+    "size": 292,
+    "name": "fcn.004922d0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 292,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 4793344,
@@ -12701,8 +13371,31 @@
   },
   {
     "va": 4801168,
-    "size": 368,
-    "name": "fcn.00494290"
+    "size": 84,
+    "name": "fcn.00494290",
+    "extent_history": [
+      {
+        "old_size": 368,
+        "new_size": 84,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4801264,
+    "size": 264,
+    "name": "fcn.004942f0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 264,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 4801536,
@@ -12769,8 +13462,31 @@
   },
   {
     "va": 4803888,
-    "size": 304,
-    "name": "fcn.00494d30"
+    "size": 69,
+    "name": "fcn.00494d30",
+    "extent_history": [
+      {
+        "old_size": 304,
+        "new_size": 69,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4803968,
+    "size": 213,
+    "name": "fcn.00494d80",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 213,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 4804192,
@@ -13028,8 +13744,31 @@
   },
   {
     "va": 4815296,
-    "size": 688,
-    "name": "fcn.004979c0"
+    "size": 287,
+    "name": "fcn.004979c0",
+    "extent_history": [
+      {
+        "old_size": 688,
+        "new_size": 287,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4815584,
+    "size": 387,
+    "name": "fcn.00497ae0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 387,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 4815984,
@@ -13123,8 +13862,31 @@
   },
   {
     "va": 4821632,
-    "size": 656,
-    "name": "fcn.00499280"
+    "size": 366,
+    "name": "fcn.00499280",
+    "extent_history": [
+      {
+        "old_size": 656,
+        "new_size": 366,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4822000,
+    "size": 282,
+    "name": "fcn.004993f0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 282,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 4822288,
@@ -13157,8 +13919,31 @@
   },
   {
     "va": 4823680,
-    "size": 384,
-    "name": "fcn.00499a80"
+    "size": 240,
+    "name": "fcn.00499a80",
+    "extent_history": [
+      {
+        "old_size": 384,
+        "new_size": 240,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4823920,
+    "size": 131,
+    "name": "fcn.00499b70",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 131,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 4824064,
@@ -13274,6 +14059,20 @@
     ]
   },
   {
+    "va": 4828528,
+    "size": 201,
+    "name": "fcn.0049ad70",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 201,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
+  },
+  {
     "va": 4828736,
     "size": 505,
     "name": "fcn.0049ae40",
@@ -13371,8 +14170,31 @@
   },
   {
     "va": 4833664,
-    "size": 560,
-    "name": "fcn.0049c180"
+    "size": 399,
+    "name": "fcn.0049c180",
+    "extent_history": [
+      {
+        "old_size": 560,
+        "new_size": 399,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4834064,
+    "size": 145,
+    "name": "fcn.0049c310",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 145,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 4834224,
@@ -13466,8 +14288,31 @@
   },
   {
     "va": 4836768,
-    "size": 160,
-    "name": "fcn.0049cda0"
+    "size": 31,
+    "name": "fcn.0049cda0",
+    "extent_history": [
+      {
+        "old_size": 160,
+        "new_size": 31,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4836800,
+    "size": 120,
+    "name": "fcn.0049cdc0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 120,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 4836928,
@@ -13485,8 +14330,31 @@
   },
   {
     "va": 4837408,
-    "size": 192,
-    "name": "fcn.0049d020"
+    "size": 31,
+    "name": "fcn.0049d020",
+    "extent_history": [
+      {
+        "old_size": 192,
+        "new_size": 31,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4837440,
+    "size": 153,
+    "name": "fcn.0049d040",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 153,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 4837600,
@@ -13547,8 +14415,31 @@
   },
   {
     "va": 4838864,
-    "size": 192,
-    "name": "fcn.0049d5d0"
+    "size": 31,
+    "name": "fcn.0049d5d0",
+    "extent_history": [
+      {
+        "old_size": 192,
+        "new_size": 31,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4838896,
+    "size": 153,
+    "name": "fcn.0049d5f0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 153,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 4839056,
@@ -13557,13 +14448,59 @@
   },
   {
     "va": 4839200,
-    "size": 160,
-    "name": "fcn.0049d720"
+    "size": 31,
+    "name": "fcn.0049d720",
+    "extent_history": [
+      {
+        "old_size": 160,
+        "new_size": 31,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4839232,
+    "size": 117,
+    "name": "fcn.0049d740",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 117,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 4839360,
-    "size": 256,
-    "name": "fcn.0049d7c0"
+    "size": 31,
+    "name": "fcn.0049d7c0",
+    "extent_history": [
+      {
+        "old_size": 256,
+        "new_size": 31,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4839392,
+    "size": 213,
+    "name": "fcn.0049d7e0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 213,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 4839616,
@@ -14212,8 +15149,17 @@
   },
   {
     "va": 4882832,
-    "size": 912,
-    "name": "fcn.004a8190"
+    "size": 908,
+    "name": "fcn.004a8190",
+    "extent_history": [
+      {
+        "old_size": 912,
+        "new_size": 908,
+        "reason": "reviewed native end: the function's last return, or its last jump or index table; alignment padding or the next function follows",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:34:14.953797+00:00"
+      }
+    ]
   },
   {
     "va": 4883744,
@@ -14594,8 +15540,31 @@
   },
   {
     "va": 4898048,
-    "size": 464,
-    "name": "fcn.004abd00"
+    "size": 352,
+    "name": "fcn.004abd00",
+    "extent_history": [
+      {
+        "old_size": 464,
+        "new_size": 352,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4898400,
+    "size": 105,
+    "name": "fcn.004abe60",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 105,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 4898512,
@@ -15045,8 +16014,31 @@
   },
   {
     "va": 4917472,
-    "size": 272,
-    "name": "fcn.004b08e0"
+    "size": 111,
+    "name": "fcn.004b08e0",
+    "extent_history": [
+      {
+        "old_size": 272,
+        "new_size": 111,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4917584,
+    "size": 155,
+    "name": "fcn.004b0950",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 155,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 4917744,
@@ -15084,8 +16076,31 @@
   },
   {
     "va": 4919776,
-    "size": 1280,
-    "name": "fcn.004b11e0"
+    "size": 1055,
+    "name": "fcn.004b11e0",
+    "extent_history": [
+      {
+        "old_size": 1280,
+        "new_size": 1055,
+        "reason": "reviewed native end: the function's last return, or its last jump or index table; alignment padding or the next function follows",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:34:14.953797+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4920832,
+    "size": 213,
+    "name": "fcn.004b1600",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 213,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 4921056,
@@ -15094,13 +16109,73 @@
   },
   {
     "va": 4921280,
-    "size": 608,
-    "name": "fcn.004b17c0"
+    "size": 190,
+    "name": "fcn.004b17c0",
+    "extent_history": [
+      {
+        "old_size": 608,
+        "new_size": 190,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4921472,
+    "size": 207,
+    "name": "fcn.004b1880",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 207,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4921680,
+    "size": 207,
+    "name": "fcn.004b1950",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 207,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 4921888,
-    "size": 624,
-    "name": "fcn.004b1a20"
+    "size": 430,
+    "name": "fcn.004b1a20",
+    "extent_history": [
+      {
+        "old_size": 624,
+        "new_size": 430,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4922320,
+    "size": 187,
+    "name": "fcn.004b1bd0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 187,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 4922512,
@@ -15616,8 +16691,31 @@
   },
   {
     "va": 4939504,
-    "size": 336,
-    "name": "fcn.004b5ef0"
+    "size": 19,
+    "name": "fcn.004b5ef0",
+    "extent_history": [
+      {
+        "old_size": 336,
+        "new_size": 19,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4939536,
+    "size": 296,
+    "name": "fcn.004b5f10",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 296,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 4939840,
@@ -15631,8 +16729,31 @@
   },
   {
     "va": 4940448,
-    "size": 272,
-    "name": "fcn.004b62a0"
+    "size": 57,
+    "name": "fcn.004b62a0",
+    "extent_history": [
+      {
+        "old_size": 272,
+        "new_size": 57,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4940512,
+    "size": 204,
+    "name": "fcn.004b62e0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 204,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 4940720,
@@ -15641,8 +16762,73 @@
   },
   {
     "va": 4940928,
-    "size": 1440,
-    "name": "fcn.004b6480"
+    "size": 239,
+    "name": "fcn.004b6480",
+    "extent_history": [
+      {
+        "old_size": 1440,
+        "new_size": 239,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4941168,
+    "size": 239,
+    "name": "fcn.004b6570",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 239,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4941408,
+    "size": 463,
+    "name": "fcn.004b6660",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 463,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4941872,
+    "size": 239,
+    "name": "fcn.004b6830",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 239,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4942112,
+    "size": 251,
+    "name": "fcn.004b6920",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 251,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 4942368,
@@ -15884,8 +17070,31 @@
   },
   {
     "va": 4950128,
-    "size": 416,
-    "name": "fcn.004b8870"
+    "size": 222,
+    "name": "fcn.004b8870",
+    "extent_history": [
+      {
+        "old_size": 416,
+        "new_size": 222,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4950352,
+    "size": 184,
+    "name": "fcn.004b8950",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 184,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 4950544,
@@ -15950,8 +17159,31 @@
   },
   {
     "va": 4953648,
-    "size": 1136,
-    "name": "fcn.004b9630"
+    "size": 480,
+    "name": "fcn.004b9630",
+    "extent_history": [
+      {
+        "old_size": 1136,
+        "new_size": 480,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4954128,
+    "size": 649,
+    "name": "fcn.004b9810",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 649,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 4954784,
@@ -16002,8 +17234,31 @@
   },
   {
     "va": 4956864,
-    "size": 864,
-    "name": "fcn.004ba2c0"
+    "size": 415,
+    "name": "fcn.004ba2c0",
+    "extent_history": [
+      {
+        "old_size": 864,
+        "new_size": 415,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4957280,
+    "size": 436,
+    "name": "fcn.004ba460",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 436,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 4957728,
@@ -16026,8 +17281,31 @@
   },
   {
     "va": 4958560,
-    "size": 560,
-    "name": "fcn.004ba960"
+    "size": 270,
+    "name": "fcn.004ba960",
+    "extent_history": [
+      {
+        "old_size": 560,
+        "new_size": 270,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4958832,
+    "size": 282,
+    "name": "fcn.004baa70",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 282,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 4959120,
@@ -16064,8 +17342,31 @@
   },
   {
     "va": 4960048,
-    "size": 544,
-    "name": "fcn.004baf30"
+    "size": 255,
+    "name": "fcn.004baf30",
+    "extent_history": [
+      {
+        "old_size": 544,
+        "new_size": 255,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4960304,
+    "size": 283,
+    "name": "fcn.004bb030",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 283,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 4960592,
@@ -16074,13 +17375,87 @@
   },
   {
     "va": 4960848,
-    "size": 480,
-    "name": "fcn.004bb250"
+    "size": 222,
+    "name": "fcn.004bb250",
+    "extent_history": [
+      {
+        "old_size": 480,
+        "new_size": 222,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4961072,
+    "size": 248,
+    "name": "fcn.004bb330",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 248,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 4961328,
-    "size": 656,
-    "name": "fcn.004bb430"
+    "size": 190,
+    "name": "fcn.004bb430",
+    "extent_history": [
+      {
+        "old_size": 656,
+        "new_size": 190,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4961520,
+    "size": 158,
+    "name": "fcn.004bb4f0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 158,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4961680,
+    "size": 158,
+    "name": "fcn.004bb590",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 158,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4961840,
+    "size": 131,
+    "name": "fcn.004bb630",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 131,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 4961984,
@@ -17653,8 +19028,31 @@
   },
   {
     "va": 5008160,
-    "size": 432,
-    "name": "fcn.004c6b20"
+    "size": 206,
+    "name": "fcn.004c6b20",
+    "extent_history": [
+      {
+        "old_size": 432,
+        "new_size": 206,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5008368,
+    "size": 210,
+    "name": "fcn.004c6bf0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 210,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 5008592,
@@ -17682,8 +19080,31 @@
   },
   {
     "va": 5009248,
-    "size": 336,
-    "name": "fcn.004c6f60"
+    "size": 174,
+    "name": "fcn.004c6f60",
+    "extent_history": [
+      {
+        "old_size": 336,
+        "new_size": 174,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5009424,
+    "size": 152,
+    "name": "fcn.004c7010",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 152,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 5009584,
@@ -17711,8 +19132,31 @@
   },
   {
     "va": 5012864,
-    "size": 272,
-    "name": "fcn.004c7d80"
+    "size": 159,
+    "name": "fcn.004c7d80",
+    "extent_history": [
+      {
+        "old_size": 272,
+        "new_size": 159,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5013024,
+    "size": 107,
+    "name": "fcn.004c7e20",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 107,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 5013136,
@@ -17745,8 +19189,31 @@
   },
   {
     "va": 5013968,
-    "size": 1008,
-    "name": "fcn.004c81d0"
+    "size": 110,
+    "name": "fcn.004c81d0",
+    "extent_history": [
+      {
+        "old_size": 1008,
+        "new_size": 110,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5014080,
+    "size": 889,
+    "name": "fcn.004c8240",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 889,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 5014976,
@@ -17788,8 +19255,17 @@
   },
   {
     "va": 5015984,
-    "size": 1072,
-    "name": "fcn.004c89b0"
+    "size": 1060,
+    "name": "fcn.004c89b0",
+    "extent_history": [
+      {
+        "old_size": 1072,
+        "new_size": 1060,
+        "reason": "reviewed native end: the function's last return, or its last jump or index table; alignment padding or the next function follows",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:34:14.953797+00:00"
+      }
+    ]
   },
   {
     "va": 5017056,
@@ -17907,8 +19383,31 @@
   },
   {
     "va": 5019456,
-    "size": 240,
-    "name": "fcn.004c9740"
+    "size": 127,
+    "name": "fcn.004c9740",
+    "extent_history": [
+      {
+        "old_size": 240,
+        "new_size": 127,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5019584,
+    "size": 108,
+    "name": "fcn.004c97c0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 108,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 5019696,
@@ -18041,8 +19540,31 @@
   },
   {
     "va": 5026976,
-    "size": 656,
-    "name": "fcn.004cb4a0"
+    "size": 574,
+    "name": "fcn.004cb4a0",
+    "extent_history": [
+      {
+        "old_size": 656,
+        "new_size": 574,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5027552,
+    "size": 74,
+    "name": "fcn.004cb6e0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 74,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 5027632,
@@ -18061,8 +19583,31 @@
   },
   {
     "va": 5027920,
-    "size": 128,
-    "name": "fcn.004cb850"
+    "size": 64,
+    "name": "fcn.004cb850",
+    "extent_history": [
+      {
+        "old_size": 128,
+        "new_size": 64,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5027984,
+    "size": 53,
+    "name": "fcn.004cb890",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 53,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 5028048,
@@ -18154,8 +19699,31 @@
   },
   {
     "va": 5030800,
-    "size": 912,
-    "name": "fcn.004cc390"
+    "size": 383,
+    "name": "fcn.004cc390",
+    "extent_history": [
+      {
+        "old_size": 912,
+        "new_size": 383,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5031184,
+    "size": 528,
+    "name": "fcn.004cc510",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 528,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 5031712,
@@ -18164,8 +19732,31 @@
   },
   {
     "va": 5031856,
-    "size": 368,
-    "name": "fcn.004cc7b0"
+    "size": 304,
+    "name": "fcn.004cc7b0",
+    "extent_history": [
+      {
+        "old_size": 368,
+        "new_size": 304,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5032160,
+    "size": 61,
+    "name": "fcn.004cc8e0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 61,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 5032224,
@@ -18236,8 +19827,31 @@
   },
   {
     "va": 5033472,
-    "size": 208,
-    "name": "fcn.004cce00"
+    "size": 5,
+    "name": "fcn.004cce00",
+    "extent_history": [
+      {
+        "old_size": 208,
+        "new_size": 5,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5033488,
+    "size": 180,
+    "name": "fcn.004cce10",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 180,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 5033680,
@@ -18298,8 +19912,31 @@
   },
   {
     "va": 5034464,
-    "size": 272,
-    "name": "fcn.004cd1e0"
+    "size": 64,
+    "name": "fcn.004cd1e0",
+    "extent_history": [
+      {
+        "old_size": 272,
+        "new_size": 64,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5034528,
+    "size": 199,
+    "name": "fcn.004cd220",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 199,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 5034736,
@@ -19006,8 +20643,45 @@
   },
   {
     "va": 5059472,
-    "size": 1696,
-    "name": "fcn.004d3390"
+    "size": 447,
+    "name": "fcn.004d3390",
+    "extent_history": [
+      {
+        "old_size": 1696,
+        "new_size": 447,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5059920,
+    "size": 1070,
+    "name": "fcn.004d3550",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 1070,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5060992,
+    "size": 170,
+    "name": "fcn.004d3980",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 170,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 5061168,
@@ -19569,8 +21243,59 @@
   },
   {
     "va": 5116448,
-    "size": 2144,
-    "name": "fcn.004e1220"
+    "size": 46,
+    "name": "fcn.004e1220",
+    "extent_history": [
+      {
+        "old_size": 2144,
+        "new_size": 46,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5116496,
+    "size": 1199,
+    "name": "fcn.004e1250",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 1199,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5117696,
+    "size": 671,
+    "name": "fcn.004e1700",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 671,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5118368,
+    "size": 218,
+    "name": "fcn.004e19a0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 218,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 5118592,
@@ -19594,8 +21319,31 @@
   },
   {
     "va": 5123024,
-    "size": 96,
-    "name": "fcn.004e2bd0"
+    "size": 22,
+    "name": "fcn.004e2bd0",
+    "extent_history": [
+      {
+        "old_size": 96,
+        "new_size": 22,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5123056,
+    "size": 50,
+    "name": "fcn.004e2bf0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 50,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 5123120,
@@ -20167,8 +21915,17 @@
   },
   {
     "va": 5141280,
-    "size": 496,
-    "name": "fcn.004e7320"
+    "size": 487,
+    "name": "fcn.004e7320",
+    "extent_history": [
+      {
+        "old_size": 496,
+        "new_size": 487,
+        "reason": "reviewed native end: the function's last return, or its last jump or index table; alignment padding or the next function follows",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:34:14.953797+00:00"
+      }
+    ]
   },
   {
     "va": 5141776,
@@ -20588,8 +22345,31 @@
   },
   {
     "va": 5156768,
-    "size": 272,
-    "name": "fcn.004eafa0"
+    "size": 37,
+    "name": "fcn.004eafa0",
+    "extent_history": [
+      {
+        "old_size": 272,
+        "new_size": 37,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5156816,
+    "size": 221,
+    "name": "fcn.004eafd0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 221,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 5157040,
@@ -21001,8 +22781,17 @@
   },
   {
     "va": 5173248,
-    "size": 144,
-    "name": "fcn.004ef000"
+    "size": 133,
+    "name": "fcn.004ef000",
+    "extent_history": [
+      {
+        "old_size": 144,
+        "new_size": 133,
+        "reason": "reviewed native end: the function's last return, or its last jump or index table; alignment padding or the next function follows",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:34:14.953797+00:00"
+      }
+    ]
   },
   {
     "va": 5173392,
@@ -21134,6 +22923,20 @@
         "reason": "Gold reference disassembly shows independent entries at the existing C anchors and terminal returns or tail jumps before alignment padding. Same-name Gold TL extents match all 14 entries. Preserve preceding jump tables through the split.",
         "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
         "changed_at": "2026-12-12T17:40:21.291896+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5175168,
+    "size": 52,
+    "name": "fcn.004ef780",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 52,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
       }
     ]
   },
@@ -21916,8 +23719,31 @@
   },
   {
     "va": 5200944,
-    "size": 720,
-    "name": "fcn.004f5c30"
+    "size": 286,
+    "name": "fcn.004f5c30",
+    "extent_history": [
+      {
+        "old_size": 720,
+        "new_size": 286,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5201232,
+    "size": 418,
+    "name": "fcn.004f5d50",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 418,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 5201664,
@@ -21935,8 +23761,31 @@
   },
   {
     "va": 5202096,
-    "size": 448,
-    "name": "fcn.004f60b0"
+    "size": 208,
+    "name": "fcn.004f60b0",
+    "extent_history": [
+      {
+        "old_size": 448,
+        "new_size": 208,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5202304,
+    "size": 236,
+    "name": "fcn.004f6180",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 236,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 5202544,
@@ -22187,8 +24036,45 @@
   },
   {
     "va": 5208672,
-    "size": 784,
-    "name": "fcn.004f7a60"
+    "size": 286,
+    "name": "fcn.004f7a60",
+    "extent_history": [
+      {
+        "old_size": 784,
+        "new_size": 286,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5208960,
+    "size": 286,
+    "name": "fcn.004f7b80",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 286,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5209248,
+    "size": 195,
+    "name": "fcn.004f7ca0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 195,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 5209456,
@@ -22337,7 +24223,7 @@
   },
   {
     "va": 5214240,
-    "size": 336,
+    "size": 333,
     "name": "fcn.004f9020",
     "extent_history": [
       {
@@ -22346,6 +24232,13 @@
         "reason": "Rizin full analysis finds a function entry on a code boundary inside this row; split the wrapped span into its owning routine and the hidden entries",
         "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
         "changed_at": "2026-10-23T18:41:27.287750+00:00"
+      },
+      {
+        "old_size": 336,
+        "new_size": 333,
+        "reason": "reviewed native end: the function's last return, or its last jump or index table; alignment padding or the next function follows",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:34:14.953797+00:00"
       }
     ]
   },
@@ -23165,8 +25058,17 @@
   },
   {
     "va": 5248384,
-    "size": 1488,
-    "name": "fcn.00501580"
+    "size": 1486,
+    "name": "fcn.00501580",
+    "extent_history": [
+      {
+        "old_size": 1488,
+        "new_size": 1486,
+        "reason": "reviewed native end: the function's last return, or its last jump or index table; alignment padding or the next function follows",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:34:14.953797+00:00"
+      }
+    ]
   },
   {
     "va": 5249872,
@@ -23243,8 +25145,31 @@
   },
   {
     "va": 5252464,
-    "size": 1264,
-    "name": "fcn.00502570"
+    "size": 1151,
+    "name": "fcn.00502570",
+    "extent_history": [
+      {
+        "old_size": 1264,
+        "new_size": 1151,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5253616,
+    "size": 103,
+    "name": "fcn.005029f0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 103,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 5253728,
@@ -23306,8 +25231,17 @@
   },
   {
     "va": 5256496,
-    "size": 1776,
-    "name": "fcn.00503530"
+    "size": 1773,
+    "name": "fcn.00503530",
+    "extent_history": [
+      {
+        "old_size": 1776,
+        "new_size": 1773,
+        "reason": "reviewed native end: the function's last return, or its last jump or index table; alignment padding or the next function follows",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:34:14.953797+00:00"
+      }
+    ]
   },
   {
     "va": 5258272,
@@ -24605,8 +26539,31 @@
   },
   {
     "va": 5315328,
-    "size": 405,
-    "name": "fcn.00511b00"
+    "size": 235,
+    "name": "fcn.00511b00",
+    "extent_history": [
+      {
+        "old_size": 405,
+        "new_size": 235,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5315568,
+    "size": 165,
+    "name": "fcn.00511bf0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 165,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 5315744,
@@ -24831,8 +26788,17 @@
   },
   {
     "va": 5331344,
-    "size": 7536,
-    "name": "fcn.00515990"
+    "size": 7527,
+    "name": "fcn.00515990",
+    "extent_history": [
+      {
+        "old_size": 7536,
+        "new_size": 7527,
+        "reason": "reviewed native end: the function's last return, or its last jump or index table; alignment padding or the next function follows",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:34:14.953797+00:00"
+      }
+    ]
   },
   {
     "va": 5338880,
@@ -25595,8 +27561,17 @@
   },
   {
     "va": 5391008,
-    "size": 1296,
-    "name": "fcn.005242a0"
+    "size": 1282,
+    "name": "fcn.005242a0",
+    "extent_history": [
+      {
+        "old_size": 1296,
+        "new_size": 1282,
+        "reason": "reviewed native end: the function's last return, or its last jump or index table; alignment padding or the next function follows",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:34:14.953797+00:00"
+      }
+    ]
   },
   {
     "va": 5392304,
@@ -26080,8 +28055,17 @@
   },
   {
     "va": 5429616,
-    "size": 1808,
-    "name": "fcn.0052d970"
+    "size": 1801,
+    "name": "fcn.0052d970",
+    "extent_history": [
+      {
+        "old_size": 1808,
+        "new_size": 1801,
+        "reason": "reviewed native end: the function's last return, or its last jump or index table; alignment padding or the next function follows",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:34:14.953797+00:00"
+      }
+    ]
   },
   {
     "va": 5431424,
@@ -26476,7 +28460,7 @@
   },
   {
     "va": 5446832,
-    "size": 1296,
+    "size": 1287,
     "name": "fcn.00531cb0",
     "extent_history": [
       {
@@ -26485,6 +28469,13 @@
         "reason": "Rizin full analysis finds a function entry on a code boundary inside this row; split the wrapped span into its owning routine and the hidden entries",
         "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
         "changed_at": "2026-10-23T18:41:27.321973+00:00"
+      },
+      {
+        "old_size": 1296,
+        "new_size": 1287,
+        "reason": "reviewed native end: the function's last return, or its last jump or index table; alignment padding or the next function follows",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:34:14.953797+00:00"
       }
     ]
   },
@@ -26704,8 +28695,31 @@
   },
   {
     "va": 5472320,
-    "size": 861,
-    "name": "fcn.00538040"
+    "size": 337,
+    "name": "fcn.00538040",
+    "extent_history": [
+      {
+        "old_size": 861,
+        "new_size": 337,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5472672,
+    "size": 509,
+    "name": "fcn.005381a0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 509,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 5473184,
@@ -26955,8 +28969,31 @@
   },
   {
     "va": 5498464,
-    "size": 486,
-    "name": "fcn.0053e660"
+    "size": 224,
+    "name": "fcn.0053e660",
+    "extent_history": [
+      {
+        "old_size": 486,
+        "new_size": 224,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5498688,
+    "size": 262,
+    "name": "fcn.0053e740",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 262,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 5498960,
@@ -27391,13 +29428,45 @@
   },
   {
     "va": 5523360,
-    "size": 752,
-    "name": "fcn.005447a0"
+    "size": 222,
+    "name": "fcn.005447a0",
+    "extent_history": [
+      {
+        "old_size": 752,
+        "new_size": 222,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5523584,
+    "size": 516,
+    "name": "fcn.00544880",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 516,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 5524112,
-    "size": 3488,
-    "name": "fcn.00544a90"
+    "size": 3480,
+    "name": "fcn.00544a90",
+    "extent_history": [
+      {
+        "old_size": 3488,
+        "new_size": 3480,
+        "reason": "reviewed native end: the function's last return, or its last jump or index table; alignment padding or the next function follows",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:34:14.953797+00:00"
+      }
+    ]
   },
   {
     "va": 5527600,
@@ -27411,8 +29480,31 @@
   },
   {
     "va": 5527744,
-    "size": 2704,
-    "name": "fcn.005458c0"
+    "size": 462,
+    "name": "fcn.005458c0",
+    "extent_history": [
+      {
+        "old_size": 2704,
+        "new_size": 462,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5528208,
+    "size": 2230,
+    "name": "fcn.00545a90",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 2230,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 5530448,
@@ -27526,8 +29618,31 @@
   },
   {
     "va": 5538944,
-    "size": 192,
-    "name": "fcn.00548480"
+    "size": 143,
+    "name": "fcn.00548480",
+    "extent_history": [
+      {
+        "old_size": 192,
+        "new_size": 143,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5539088,
+    "size": 44,
+    "name": "fcn.00548510",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 44,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 5539136,
@@ -27626,8 +29741,31 @@
   },
   {
     "va": 5541376,
-    "size": 832,
-    "name": "fcn.00548e00"
+    "size": 560,
+    "name": "fcn.00548e00",
+    "extent_history": [
+      {
+        "old_size": 832,
+        "new_size": 560,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5541936,
+    "size": 259,
+    "name": "fcn.00549030",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 259,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 5542208,
@@ -27701,8 +29839,31 @@
   },
   {
     "va": 5542752,
-    "size": 800,
-    "name": "fcn.00549360"
+    "size": 16,
+    "name": "fcn.00549360",
+    "extent_history": [
+      {
+        "old_size": 800,
+        "new_size": 16,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5543408,
+    "size": 135,
+    "name": "fcn.005495f0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 135,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 5543552,
@@ -27857,8 +30018,31 @@
   },
   {
     "va": 5553152,
-    "size": 1136,
-    "name": "fcn.0054bc00"
+    "size": 111,
+    "name": "fcn.0054bc00",
+    "extent_history": [
+      {
+        "old_size": 1136,
+        "new_size": 111,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5553264,
+    "size": 1017,
+    "name": "fcn.0054bc70",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 1017,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 5554288,
@@ -28158,8 +30342,31 @@
   },
   {
     "va": 5574896,
-    "size": 1056,
-    "name": "fcn.005510f0"
+    "size": 62,
+    "name": "fcn.005510f0",
+    "extent_history": [
+      {
+        "old_size": 1056,
+        "new_size": 62,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5574960,
+    "size": 978,
+    "name": "fcn.00551130",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 978,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 5575952,
@@ -28306,8 +30513,31 @@
   },
   {
     "va": 5581424,
-    "size": 256,
-    "name": "fcn.00552a70"
+    "size": 94,
+    "name": "fcn.00552a70",
+    "extent_history": [
+      {
+        "old_size": 256,
+        "new_size": 94,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5581520,
+    "size": 146,
+    "name": "fcn.00552ad0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 146,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 5581680,
@@ -28547,8 +30777,31 @@
   },
   {
     "va": 5599248,
-    "size": 2784,
-    "name": "fcn.00557010"
+    "size": 270,
+    "name": "fcn.00557010",
+    "extent_history": [
+      {
+        "old_size": 2784,
+        "new_size": 270,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5599520,
+    "size": 656,
+    "name": "fcn.00557120",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 656,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 5602032,
@@ -28581,13 +30834,45 @@
   },
   {
     "va": 5603440,
-    "size": 1712,
-    "name": "fcn.00558070"
+    "size": 1700,
+    "name": "fcn.00558070",
+    "extent_history": [
+      {
+        "old_size": 1712,
+        "new_size": 1700,
+        "reason": "reviewed native end: the function's last return, or its last jump or index table; alignment padding or the next function follows",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:34:14.953797+00:00"
+      }
+    ]
   },
   {
     "va": 5605152,
-    "size": 1008,
-    "name": "fcn.00558720"
+    "size": 126,
+    "name": "fcn.00558720",
+    "extent_history": [
+      {
+        "old_size": 1008,
+        "new_size": 126,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5605280,
+    "size": 872,
+    "name": "fcn.005587a0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 872,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 5606160,
@@ -28710,8 +30995,45 @@
   },
   {
     "va": 5618032,
-    "size": 944,
-    "name": "fcn.0055b970"
+    "size": 271,
+    "name": "fcn.0055b970",
+    "extent_history": [
+      {
+        "old_size": 944,
+        "new_size": 271,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5618304,
+    "size": 463,
+    "name": "fcn.0055ba80",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 463,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5618768,
+    "size": 193,
+    "name": "fcn.0055bc50",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 193,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 5618976,
@@ -28743,8 +31065,31 @@
   },
   {
     "va": 5619664,
-    "size": 592,
-    "name": "fcn.0055bfd0"
+    "size": 464,
+    "name": "fcn.0055bfd0",
+    "extent_history": [
+      {
+        "old_size": 592,
+        "new_size": 464,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5620128,
+    "size": 118,
+    "name": "fcn.0055c1a0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 118,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 5620256,
@@ -28811,13 +31156,45 @@
   },
   {
     "va": 5625360,
-    "size": 560,
-    "name": "fcn.0055d610"
+    "size": 256,
+    "name": "fcn.0055d610",
+    "extent_history": [
+      {
+        "old_size": 560,
+        "new_size": 256,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5625616,
+    "size": 299,
+    "name": "fcn.0055d710",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 299,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 5625920,
-    "size": 1568,
-    "name": "fcn.0055d840"
+    "size": 1560,
+    "name": "fcn.0055d840",
+    "extent_history": [
+      {
+        "old_size": 1568,
+        "new_size": 1560,
+        "reason": "reviewed native end: the function's last return, or its last jump or index table; alignment padding or the next function follows",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:34:14.953797+00:00"
+      }
+    ]
   },
   {
     "va": 5627488,
@@ -28878,8 +31255,31 @@
   },
   {
     "va": 5630048,
-    "size": 368,
-    "name": "fcn.0055e860"
+    "size": 62,
+    "name": "fcn.0055e860",
+    "extent_history": [
+      {
+        "old_size": 368,
+        "new_size": 62,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5630112,
+    "size": 301,
+    "name": "fcn.0055e8a0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 301,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 5630416,
@@ -28963,8 +31363,17 @@
   },
   {
     "va": 5632688,
-    "size": 2656,
-    "name": "fcn.0055f2b0"
+    "size": 2648,
+    "name": "fcn.0055f2b0",
+    "extent_history": [
+      {
+        "old_size": 2656,
+        "new_size": 2648,
+        "reason": "reviewed native end: the function's last return, or its last jump or index table; alignment padding or the next function follows",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:34:14.953797+00:00"
+      }
+    ]
   },
   {
     "va": 5635344,
@@ -29053,8 +31462,17 @@
   },
   {
     "va": 5643456,
-    "size": 3776,
-    "name": "fcn.00561cc0"
+    "size": 3772,
+    "name": "fcn.00561cc0",
+    "extent_history": [
+      {
+        "old_size": 3776,
+        "new_size": 3772,
+        "reason": "reviewed native end: the function's last return, or its last jump or index table; alignment padding or the next function follows",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:34:14.953797+00:00"
+      }
+    ]
   },
   {
     "va": 5647232,
@@ -29106,8 +31524,17 @@
   },
   {
     "va": 5654400,
-    "size": 896,
-    "name": "fcn.00564780"
+    "size": 892,
+    "name": "fcn.00564780",
+    "extent_history": [
+      {
+        "old_size": 896,
+        "new_size": 892,
+        "reason": "reviewed native end: the function's last return, or its last jump or index table; alignment padding or the next function follows",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:34:14.953797+00:00"
+      }
+    ]
   },
   {
     "va": 5655296,
@@ -29170,8 +31597,31 @@
   },
   {
     "va": 5660592,
-    "size": 1632,
-    "name": "fcn.00565fb0"
+    "size": 158,
+    "name": "fcn.00565fb0",
+    "extent_history": [
+      {
+        "old_size": 1632,
+        "new_size": 158,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5660752,
+    "size": 1312,
+    "name": "fcn.00566050",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 1312,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 5662224,
@@ -29189,13 +31639,45 @@
   },
   {
     "va": 5663440,
-    "size": 3568,
-    "name": "fcn.00566ad0"
+    "size": 3556,
+    "name": "fcn.00566ad0",
+    "extent_history": [
+      {
+        "old_size": 3568,
+        "new_size": 3556,
+        "reason": "reviewed native end: the function's last return, or its last jump or index table; alignment padding or the next function follows",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:34:14.953797+00:00"
+      }
+    ]
   },
   {
     "va": 5667008,
-    "size": 496,
-    "name": "fcn.005678c0"
+    "size": 62,
+    "name": "fcn.005678c0",
+    "extent_history": [
+      {
+        "old_size": 496,
+        "new_size": 62,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5667072,
+    "size": 425,
+    "name": "fcn.00567900",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 425,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 5667504,
@@ -29229,13 +31711,59 @@
   },
   {
     "va": 5668864,
-    "size": 496,
-    "name": "fcn.00568000"
+    "size": 416,
+    "name": "fcn.00568000",
+    "extent_history": [
+      {
+        "old_size": 496,
+        "new_size": 416,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5669280,
+    "size": 69,
+    "name": "fcn.005681a0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 69,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 5669360,
-    "size": 960,
-    "name": "fcn.005681f0"
+    "size": 718,
+    "name": "fcn.005681f0",
+    "extent_history": [
+      {
+        "old_size": 960,
+        "new_size": 718,
+        "reason": "reviewed native end: the function's last return, or its last jump or index table; alignment padding or the next function follows",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:34:14.953797+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5670080,
+    "size": 235,
+    "name": "fcn.005684c0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 235,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 5670320,
@@ -29253,8 +31781,31 @@
   },
   {
     "va": 5672256,
-    "size": 320,
-    "name": "fcn.00568d40"
+    "size": 62,
+    "name": "fcn.00568d40",
+    "extent_history": [
+      {
+        "old_size": 320,
+        "new_size": 62,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5672320,
+    "size": 243,
+    "name": "fcn.00568d80",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 243,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 5672576,
@@ -29287,8 +31838,31 @@
   },
   {
     "va": 5678096,
-    "size": 608,
-    "name": "fcn.0056a410"
+    "size": 496,
+    "name": "fcn.0056a410",
+    "extent_history": [
+      {
+        "old_size": 608,
+        "new_size": 496,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5678592,
+    "size": 104,
+    "name": "fcn.0056a600",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 104,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 5678704,
@@ -29607,8 +32181,31 @@
   },
   {
     "va": 5702592,
-    "size": 1456,
-    "name": "fcn.005703c0"
+    "size": 431,
+    "name": "fcn.005703c0",
+    "extent_history": [
+      {
+        "old_size": 1456,
+        "new_size": 431,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5703024,
+    "size": 1012,
+    "name": "fcn.00570570",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 1012,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 5704048,
@@ -29655,8 +32252,31 @@
   },
   {
     "va": 5706144,
-    "size": 352,
-    "name": "fcn.005711a0"
+    "size": 79,
+    "name": "fcn.005711a0",
+    "extent_history": [
+      {
+        "old_size": 352,
+        "new_size": 79,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5706224,
+    "size": 261,
+    "name": "fcn.005711f0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 261,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 5706496,
@@ -29832,8 +32452,31 @@
   },
   {
     "va": 5715232,
-    "size": 112,
-    "name": "fcn.00573520"
+    "size": 30,
+    "name": "fcn.00573520",
+    "extent_history": [
+      {
+        "old_size": 112,
+        "new_size": 30,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5715264,
+    "size": 68,
+    "name": "fcn.00573540",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 68,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 5715344,
@@ -30197,8 +32840,45 @@
   },
   {
     "va": 5728912,
-    "size": 256,
-    "name": "fcn.00576a90"
+    "size": 95,
+    "name": "fcn.00576a90",
+    "extent_history": [
+      {
+        "old_size": 256,
+        "new_size": 95,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5729008,
+    "size": 112,
+    "name": "fcn.00576af0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 112,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5729120,
+    "size": 33,
+    "name": "fcn.00576b60",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 33,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 5729168,
@@ -30235,8 +32915,31 @@
   },
   {
     "va": 5729408,
-    "size": 240,
-    "name": "fcn.00576c80"
+    "size": 192,
+    "name": "fcn.00576c80",
+    "extent_history": [
+      {
+        "old_size": 240,
+        "new_size": 192,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5729600,
+    "size": 42,
+    "name": "fcn.00576d40",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 42,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 5729648,
@@ -30285,8 +32988,31 @@
   },
   {
     "va": 5731232,
-    "size": 208,
-    "name": "fcn.005773a0"
+    "size": 47,
+    "name": "fcn.005773a0",
+    "extent_history": [
+      {
+        "old_size": 208,
+        "new_size": 47,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5731280,
+    "size": 153,
+    "name": "fcn.005773d0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 153,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 5731440,
@@ -30354,8 +33080,31 @@
   },
   {
     "va": 5732480,
-    "size": 208,
-    "name": "fcn.00577880"
+    "size": 79,
+    "name": "fcn.00577880",
+    "extent_history": [
+      {
+        "old_size": 208,
+        "new_size": 79,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5732560,
+    "size": 117,
+    "name": "fcn.005778d0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 117,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 5732688,
@@ -30555,7 +33304,7 @@
   },
   {
     "va": 5751232,
-    "size": 1632,
+    "size": 1629,
     "name": "fcn.0057c1c0",
     "extent_history": [
       {
@@ -30564,6 +33313,13 @@
         "reason": "Rizin full analysis finds a function entry on a code boundary inside this row; split the wrapped span into its owning routine and the hidden entries",
         "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
         "changed_at": "2026-10-23T18:41:27.324662+00:00"
+      },
+      {
+        "old_size": 1632,
+        "new_size": 1629,
+        "reason": "reviewed native end: the function's last return, or its last jump or index table; alignment padding or the next function follows",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:34:14.953797+00:00"
       }
     ]
   },
@@ -30629,8 +33385,31 @@
   },
   {
     "va": 5759904,
-    "size": 400,
-    "name": "fcn.0057e3a0"
+    "size": 336,
+    "name": "fcn.0057e3a0",
+    "extent_history": [
+      {
+        "old_size": 400,
+        "new_size": 336,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5760240,
+    "size": 61,
+    "name": "fcn.0057e4f0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 61,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 5760304,
@@ -30688,8 +33467,17 @@
   },
   {
     "va": 5768224,
-    "size": 2288,
-    "name": "fcn.00580420"
+    "size": 2286,
+    "name": "fcn.00580420",
+    "extent_history": [
+      {
+        "old_size": 2288,
+        "new_size": 2286,
+        "reason": "reviewed native end: the function's last return, or its last jump or index table; alignment padding or the next function follows",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:34:14.953797+00:00"
+      }
+    ]
   },
   {
     "va": 5770512,
@@ -30708,7 +33496,7 @@
   },
   {
     "va": 5772000,
-    "size": 992,
+    "size": 981,
     "name": "fcn.005812e0",
     "extent_history": [
       {
@@ -30717,6 +33505,13 @@
         "reason": "Rizin full analysis finds a function entry on a code boundary inside this row; split the wrapped span into its owning routine and the hidden entries",
         "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
         "changed_at": "2026-10-23T18:41:27.327666+00:00"
+      },
+      {
+        "old_size": 992,
+        "new_size": 981,
+        "reason": "reviewed native end: the function's last return, or its last jump or index table; alignment padding or the next function follows",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:34:14.953797+00:00"
       }
     ]
   },
@@ -30736,7 +33531,7 @@
   },
   {
     "va": 5774352,
-    "size": 1120,
+    "size": 1117,
     "name": "fcn.00581c10",
     "extent_history": [
       {
@@ -30745,12 +33540,19 @@
         "reason": "Rizin full analysis finds a function entry on a code boundary inside this row; split the wrapped span into its owning routine and the hidden entries",
         "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
         "changed_at": "2026-10-23T18:41:27.331196+00:00"
+      },
+      {
+        "old_size": 1120,
+        "new_size": 1117,
+        "reason": "reviewed native end: the function's last return, or its last jump or index table; alignment padding or the next function follows",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:34:14.953797+00:00"
       }
     ]
   },
   {
     "va": 5775472,
-    "size": 1056,
+    "size": 1047,
     "name": "fcn.00582070",
     "extent_history": [
       {
@@ -30759,6 +33561,13 @@
         "reason": "Rizin full analysis finds a function entry on a code boundary inside this row; split the wrapped span into its owning routine and the hidden entries",
         "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
         "changed_at": "2026-10-23T18:41:27.335310+00:00"
+      },
+      {
+        "old_size": 1056,
+        "new_size": 1047,
+        "reason": "reviewed native end: the function's last return, or its last jump or index table; alignment padding or the next function follows",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:34:14.953797+00:00"
       }
     ]
   },
@@ -30769,8 +33578,31 @@
   },
   {
     "va": 5777008,
-    "size": 591,
-    "name": "fcn.00582670"
+    "size": 429,
+    "name": "fcn.00582670",
+    "extent_history": [
+      {
+        "old_size": 591,
+        "new_size": 429,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5777440,
+    "size": 159,
+    "name": "fcn.00582820",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 159,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 5777600,
@@ -30979,7 +33811,7 @@
   },
   {
     "va": 5796096,
-    "size": 896,
+    "size": 894,
     "name": "fcn.00587100",
     "extent_history": [
       {
@@ -30988,6 +33820,13 @@
         "reason": "Rizin full analysis finds a function entry on a code boundary inside this row; split the wrapped span into its owning routine and the hidden entries",
         "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
         "changed_at": "2026-10-23T18:41:27.341140+00:00"
+      },
+      {
+        "old_size": 896,
+        "new_size": 894,
+        "reason": "reviewed native end: the function's last return, or its last jump or index table; alignment padding or the next function follows",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:34:14.953797+00:00"
       }
     ]
   },
@@ -31033,7 +33872,7 @@
   },
   {
     "va": 5797376,
-    "size": 544,
+    "size": 47,
     "name": "fcn.00587600",
     "extent_history": [
       {
@@ -31042,6 +33881,27 @@
         "reason": "Rizin full analysis finds a function entry on a code boundary inside this row; split the wrapped span into its owning routine and the hidden entries",
         "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
         "changed_at": "2026-10-23T18:41:27.349161+00:00"
+      },
+      {
+        "old_size": 544,
+        "new_size": 47,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5797424,
+    "size": 485,
+    "name": "fcn.00587630",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 485,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
       }
     ]
   },
@@ -31619,13 +34479,59 @@
   },
   {
     "va": 5850448,
-    "size": 800,
-    "name": "fcn.00594550"
+    "size": 99,
+    "name": "fcn.00594550",
+    "extent_history": [
+      {
+        "old_size": 800,
+        "new_size": 99,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5850560,
+    "size": 685,
+    "name": "fcn.005945c0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 685,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 5851248,
-    "size": 896,
-    "name": "fcn.00594870"
+    "size": 128,
+    "name": "fcn.00594870",
+    "extent_history": [
+      {
+        "old_size": 896,
+        "new_size": 128,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5851376,
+    "size": 759,
+    "name": "fcn.005948f0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 759,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 5852144,
@@ -31719,8 +34625,31 @@
   },
   {
     "va": 5860480,
-    "size": 1103,
-    "name": "fcn.00596c80"
+    "size": 1007,
+    "name": "fcn.00596c80",
+    "extent_history": [
+      {
+        "old_size": 1103,
+        "new_size": 1007,
+        "reason": "reviewed native end: the function's last return, or its last jump or index table; alignment padding or the next function follows",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:34:14.953797+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5861488,
+    "size": 95,
+    "name": "fcn.00597070",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 95,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 5861584,
@@ -31881,8 +34810,31 @@
   },
   {
     "va": 5872512,
-    "size": 520,
-    "name": "fcn.00599b80"
+    "size": 79,
+    "name": "fcn.00599b80",
+    "extent_history": [
+      {
+        "old_size": 520,
+        "new_size": 79,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5872592,
+    "size": 440,
+    "name": "fcn.00599bd0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 440,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 5873040,
@@ -31915,8 +34867,31 @@
   },
   {
     "va": 5874848,
-    "size": 946,
-    "name": "fcn.0059a4a0"
+    "size": 402,
+    "name": "fcn.0059a4a0",
+    "extent_history": [
+      {
+        "old_size": 946,
+        "new_size": 402,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5875264,
+    "size": 530,
+    "name": "fcn.0059a640",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 530,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 5875808,
@@ -31930,7 +34905,7 @@
   },
   {
     "va": 5876784,
-    "size": 544,
+    "size": 535,
     "name": "fcn.0059ac30",
     "extent_history": [
       {
@@ -31939,6 +34914,13 @@
         "reason": "Rizin full analysis finds a function entry on a code boundary inside this row; split the wrapped span into its owning routine and the hidden entries",
         "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
         "changed_at": "2026-10-23T18:41:27.367144+00:00"
+      },
+      {
+        "old_size": 544,
+        "new_size": 535,
+        "reason": "reviewed native end: the function's last return, or its last jump or index table; alignment padding or the next function follows",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:34:14.953797+00:00"
       }
     ]
   },
@@ -32073,13 +35055,45 @@
   },
   {
     "va": 5887792,
-    "size": 2339,
-    "name": "fcn.0059d730"
+    "size": 1557,
+    "name": "fcn.0059d730",
+    "extent_history": [
+      {
+        "old_size": 2339,
+        "new_size": 1557,
+        "reason": "reviewed native end: the function's last return, or its last jump or index table; alignment padding or the next function follows",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:34:14.953797+00:00"
+      }
+    ]
   },
   {
     "va": 5890144,
-    "size": 397,
-    "name": "fcn.0059e060"
+    "size": 107,
+    "name": "fcn.0059e060",
+    "extent_history": [
+      {
+        "old_size": 397,
+        "new_size": 107,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5890256,
+    "size": 285,
+    "name": "fcn.0059e0d0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 285,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 5890544,
@@ -32121,8 +35135,17 @@
   },
   {
     "va": 5894032,
-    "size": 1488,
-    "name": "fcn.0059ef90"
+    "size": 1483,
+    "name": "fcn.0059ef90",
+    "extent_history": [
+      {
+        "old_size": 1488,
+        "new_size": 1483,
+        "reason": "reviewed native end: the function's last return, or its last jump or index table; alignment padding or the next function follows",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:34:14.953797+00:00"
+      }
+    ]
   },
   {
     "va": 5895520,
@@ -32349,8 +35372,31 @@
   },
   {
     "va": 5915264,
-    "size": 944,
-    "name": "fcn.005a4280"
+    "size": 158,
+    "name": "fcn.005a4280",
+    "extent_history": [
+      {
+        "old_size": 944,
+        "new_size": 158,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5915424,
+    "size": 777,
+    "name": "fcn.005a4320",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 777,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 5916208,
@@ -32407,8 +35453,31 @@
   },
   {
     "va": 5919184,
-    "size": 864,
-    "name": "fcn.005a51d0"
+    "size": 158,
+    "name": "fcn.005a51d0",
+    "extent_history": [
+      {
+        "old_size": 864,
+        "new_size": 158,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5919344,
+    "size": 698,
+    "name": "fcn.005a5270",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 698,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 5920048,
@@ -32471,8 +35540,31 @@
   },
   {
     "va": 5922992,
-    "size": 656,
-    "name": "fcn.005a60b0"
+    "size": 112,
+    "name": "fcn.005a60b0",
+    "extent_history": [
+      {
+        "old_size": 656,
+        "new_size": 112,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5923104,
+    "size": 533,
+    "name": "fcn.005a6120",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 533,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 5923648,
@@ -32531,8 +35623,17 @@
   },
   {
     "va": 5926400,
-    "size": 3056,
-    "name": "fcn.005a6e00"
+    "size": 3049,
+    "name": "fcn.005a6e00",
+    "extent_history": [
+      {
+        "old_size": 3056,
+        "new_size": 3049,
+        "reason": "reviewed native end: the function's last return, or its last jump or index table; alignment padding or the next function follows",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:34:14.953797+00:00"
+      }
+    ]
   },
   {
     "va": 5929456,
@@ -32934,7 +36035,7 @@
   },
   {
     "va": 5942480,
-    "size": 5520,
+    "size": 5511,
     "name": "fcn.005aacd0",
     "extent_history": [
       {
@@ -32943,6 +36044,13 @@
         "reason": "Rizin full analysis finds a function entry on a code boundary inside this row; split the wrapped span into its owning routine and the hidden entries",
         "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
         "changed_at": "2026-10-23T18:41:27.390046+00:00"
+      },
+      {
+        "old_size": 5520,
+        "new_size": 5511,
+        "reason": "reviewed native end: the function's last return, or its last jump or index table; alignment padding or the next function follows",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:34:14.953797+00:00"
       }
     ]
   },
@@ -33177,8 +36285,31 @@
   },
   {
     "va": 5983552,
-    "size": 960,
-    "name": "fcn.005b4d40"
+    "size": 105,
+    "name": "fcn.005b4d40",
+    "extent_history": [
+      {
+        "old_size": 960,
+        "new_size": 105,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5983664,
+    "size": 844,
+    "name": "fcn.005b4db0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 844,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 5984512,
@@ -35205,8 +38336,31 @@
   },
   {
     "va": 6134240,
-    "size": 648,
-    "name": "fcn.005d99e0"
+    "size": 489,
+    "name": "fcn.005d99e0",
+    "extent_history": [
+      {
+        "old_size": 648,
+        "new_size": 489,
+        "reason": "reviewed native end: the matched function's own size; the following code is a separate function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:35.926989+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6134736,
+    "size": 152,
+    "name": "fcn.005d9bd0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 152,
+        "reason": "reviewed: uncovered code between two inventoried functions, instruction for instruction the body of a matched function of the T&L client, in the same link order",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-22T15:41:37.058283+00:00"
+      }
+    ]
   },
   {
     "va": 6134896,

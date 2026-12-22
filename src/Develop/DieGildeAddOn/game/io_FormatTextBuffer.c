@@ -87,11 +87,11 @@ int sprintf(char*, const char*, ...);
 
 /* Native operand pairs TL0x51af00 / DE0x505970; these are views, not storage. */
 #if defined(REBREW_GOLDDETL)
-#define io_DirectivePrefixB ((char**) 0x144a360)
-#define io_DirectivePrefixU ((char**) 0x144a36c)
-#define io_DirectivePrefixE ((char**) 0x144a378)
-#define g_14a5450 ((char**) 0x144a3b0)
-#define d2_ObjektNameTable ((char**) 0x144c920)
+#define io_DirectivePrefixB ((char**) ((char*) txt_TextEntries + 0xe0))
+#define io_DirectivePrefixU ((char**) ((char*) txt_TextEntries + 0xec))
+#define io_DirectivePrefixE ((char**) ((char*) txt_TextEntries + 0xf8))
+#define g_14a5450 ((char**) ((char*) txt_TextEntries + 0x130))
+#define d2_ObjektNameTable ((char**) ((char*) txt_TextEntries + 0x26a0))
 #define IO_FORMAT_ENTITY_BASE 0x810154
 #elif defined(REBREW_GOLD)
 #define IO_FORMAT_ENTITY_BASE 0x7e3f94

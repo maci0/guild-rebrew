@@ -16,6 +16,8 @@ void gm_AddTime(void*, int, int, int);
  * is queued and the record is marked busy. */
 /* ADDRESS: GOLDTL 0x0056fcb0 */
 /* ADDRESS: GOLDDETL 0x00555c70 */
+/* ADDRESS: GOLDDE 0x00567660 */
+/* ADDRESS: GOLD 0x00567900 */
 void he_RunEntityFatigue(char* e)
 {
 	int info[4];

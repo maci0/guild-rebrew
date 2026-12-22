@@ -16,6 +16,8 @@ void he_PostEntityMessage(int a, int b, char* buf, int overflow, int msg, int ze
 
 /* ADDRESS: GOLDTL 0x004ba830 */
 /* ADDRESS: GOLDDETL 0x004a88d0 */
+/* ADDRESS: GOLDDE 0x004ba470 */
+/* ADDRESS: GOLD 0x004ba460 */
 int gm_HandleMsg30DamageWorker(unsigned short* request)
 {
 	char buf[0x100];

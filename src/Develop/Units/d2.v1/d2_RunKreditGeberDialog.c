@@ -7,6 +7,7 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
+extern char* txt_TextEntries[];
 /* clang-format on */
 extern int d2_KreditButtonText;
 int d2_SetOverlayAnimation(int, int);
@@ -30,8 +31,8 @@ int d2_AddSpinControl(int, int, int, int, int, int*, int*, int*);
 #define KREDIT_WINDOW d2_GetWindowChildByIndex
 #define KREDIT_SCROLL d2_AddSpinControl
 #define KREDIT_FORM "locations\\geldleihe\\geldleihe_KreditGeber"
-#define KREDIT_MARGIN(offset) (*(int*) (0xf8f4b8 + v + (offset)))
-#define KREDIT_BUTTON (*(int*) 0x1440534)
+#define KREDIT_MARGIN(offset) (*(int*) (((int) d2_Windows + 0x398) + v + (offset)))
+#define KREDIT_BUTTON (*(int*) ((char*) txt_TextEntries + 0x6374))
 #define KREDIT_ENTITIES ((char*) gm_EntitySlotTable)
 #define KREDIT_REGIONS ((char*) 0x7e3f94)
 #define KREDIT_ACCEPT 0

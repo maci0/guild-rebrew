@@ -1,3 +1,4 @@
+extern char gm_EntitySlotTable[];
 #if defined(REBREW_GOLD)
 typedef struct PLAYER_RANK_ROW PLAYER_RANK_ROW;
 struct PLAYER_RANK_ROW {
@@ -20,10 +21,10 @@ int sprintf(char*, const char*, ...);
 
 #define ADDR_7F4CA2 0x770b82
 #define ADDR_85A0A2 0x7d5f82
-#define ADDR_7F4D20 0x770c00
-#define ADDR_7F4CAD 0x770b8d
-#define ADDR_7F4E06 0x770ce6
-#define ADDR_7F4E09 0x770ce9
+#define ADDR_7F4D20 ((int) gm_EntitySlotTable + 0x80)
+#define ADDR_7F4CAD ((int) gm_EntitySlotTable + 0xd)
+#define ADDR_7F4E06 ((int) gm_EntitySlotTable + 0x166)
+#define ADDR_7F4E09 ((int) gm_EntitySlotTable + 0x169)
 /* ADDRESS: GOLD 0x00506180 */
 /* ADDRESS: GOLDDE 0x00506180 */
 void gm_RankPlayers(int* pn, void* rowsArg)
@@ -157,17 +158,17 @@ int sprintf(char*, const char*, ...);
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x4f4350: addresses read from its body (D18) */
 #define ADDR_7F4CA2 0x79cd42
 #define ADDR_85A0A2 0x802142
-#define ADDR_7F4D20 0x79cdc0
-#define ADDR_7F4CAD 0x79cd4d
-#define ADDR_7F4E06 0x79cea6
-#define ADDR_7F4E09 0x79cea9
+#define ADDR_7F4D20 ((int) gm_EntitySlotTable + 0x80)
+#define ADDR_7F4CAD ((int) gm_EntitySlotTable + 0xd)
+#define ADDR_7F4E06 ((int) gm_EntitySlotTable + 0x166)
+#define ADDR_7F4E09 ((int) gm_EntitySlotTable + 0x169)
 #else
 #define ADDR_7F4CA2 0x7f4ca2
 #define ADDR_85A0A2 0x85a0a2
-#define ADDR_7F4D20 0x7f4d20
-#define ADDR_7F4CAD 0x7f4cad
-#define ADDR_7F4E06 0x7f4e06
-#define ADDR_7F4E09 0x7f4e09
+#define ADDR_7F4D20 ((int) gm_EntitySlotTable + 0x80)
+#define ADDR_7F4CAD ((int) gm_EntitySlotTable + 0xd)
+#define ADDR_7F4E06 ((int) gm_EntitySlotTable + 0x166)
+#define ADDR_7F4E09 ((int) gm_EntitySlotTable + 0x169)
 #endif
 /* ADDRESS: GOLDTL 0x005091d0 */
 /* ADDRESS: GOLDDETL 0x004f4350 */

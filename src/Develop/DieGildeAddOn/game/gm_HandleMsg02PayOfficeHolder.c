@@ -18,6 +18,8 @@ void he_PostEntityMessage(int, int, char*, int, int, int);
 
 /* ADDRESS: GOLDTL 0x004b6830 */
 /* ADDRESS: GOLDDETL 0x004a4ac0 */
+/* ADDRESS: GOLDDE 0x004b6660 */
+/* ADDRESS: GOLD 0x004b6660 */
 int gm_HandleMsg02PayOfficeHolder(int* request)
 {
 	unsigned char msg[0x90];

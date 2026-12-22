@@ -17,6 +17,7 @@ int sprintf(char*, const char*, ...);
 int main_RunFrameLoop(int, int);
 void d2_DestroyForm(int);
 #include "Develop/Units/d2.v1/d2_gui.h"
+extern char* txt_TextEntries[];
 extern char* g_entity_type_table;
 /* Route one enhanced-building selection through the query engine: build the
  * window, walk the candidate query, spawn one icon record per hit, then keep
@@ -28,7 +29,7 @@ unsigned int d2_ShowRoutingChooseGoodDialog(BUILDING_RECORD* building, int a1, u
 #if defined(REBREW_GOLD)
 #define lpGebaeudePROT (*(unsigned char**) &g_entity_type_table)
 #define gm_CollectedTradeItemIds ((int*) 0x889400)
-#define d2_ObjektNameTable ((int*) 0x143c860)
+#define d2_ObjektNameTable ((int*) ((char*) txt_TextEntries + 0x26a0))
 #define ROUTE_VALUE(t, field, offset) (*(unsigned int*) (*(char**) 0xf8f080 + (t) * 0x2ec + (offset)))
 #define ROUTE_NAME(t) (*(char**) 0xf8f080 + (t) * 0x2ec + 0xbc)
 #else
