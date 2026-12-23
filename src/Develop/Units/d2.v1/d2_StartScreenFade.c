@@ -41,7 +41,7 @@ Sprite* d2_StartScreenFade(
 	if (i >= OVERLAY_SPRITE_SLOT_COUNT) {
 		return 0;
 	}
-	sprite = m_alloc(100, str_d2_fadeinfo);
+	sprite = m_alloc(100, "d2:fadeinfo");
 	sprite->left = left;
 	sprite->top = top;
 	sprite->width = width;

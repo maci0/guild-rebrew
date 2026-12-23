@@ -1,6 +1,5 @@
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char str_NACHRICHTEN_HS_20[];
 
 #include <string.h>
 
@@ -102,25 +101,11 @@ int d2_ShowIncitingHatredDialog(char* actor, char* request)
 		cm_RequestModifyHealth(*(int*) (actor + 4), -4);
 		if (firstEntity->type == 6 || firstEntity->type == 7) {
 			io_FormatTextBuffer(buf, 0x1dd3, secondEntity->id, secondEntity->id);
-			he_PostEntityMessage(
-				firstEntity->handle,
-				firstEntity->handle,
-				buf,
-				0,
-				0x5fb,
-				(char*) &str_NACHRICHTEN_HS_20
-			);
+			he_PostEntityMessage(firstEntity->handle, firstEntity->handle, buf, 0, 0x5fb, "_NACHRICHTEN_HS_20");
 		}
 		if (secondEntity->type == 6 || secondEntity->type == 7) {
 			io_FormatTextBuffer(buf, 0x1dd3, firstEntity->id, firstEntity->id);
-			he_PostEntityMessage(
-				secondEntity->handle,
-				secondEntity->handle,
-				buf,
-				0,
-				0x5fb,
-				(char*) &str_NACHRICHTEN_HS_20
-			);
+			he_PostEntityMessage(secondEntity->handle, secondEntity->handle, buf, 0, 0x5fb, "_NACHRICHTEN_HS_20");
 		}
 		return 0x10;
 	}
@@ -173,7 +158,7 @@ int d2_ShowIncitingHatredDialog(char* actor, char* request)
 							buf,
 							0,
 							0x5fb,
-							(char*) &str_NACHRICHTEN_HS_20
+							"_NACHRICHTEN_HS_20"
 						);
 					}
 					if (secondEntity->type == 6 || secondEntity->type == 7) {
@@ -184,7 +169,7 @@ int d2_ShowIncitingHatredDialog(char* actor, char* request)
 							buf,
 							0,
 							0x5fb,
-							(char*) &str_NACHRICHTEN_HS_20
+							"_NACHRICHTEN_HS_20"
 						);
 					}
 					d2_DialogCloseRequested = 1;

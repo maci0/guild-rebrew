@@ -37,7 +37,7 @@ void d3_ResampleHeightMapRegion(
 	first_sample_column = first_column;
 	column_limit = MIN(image_size, MAX(first_sample_column + region_size, 0));
 	row_limit = MIN(image_size, MAX(first_row + region_size, 0));
-	parameter_step = flt_1_0 / (float) sample_spacing;
+	parameter_step = 1.0f / (float) sample_spacing;
 	wrap_mask = image_size - 1;
 	while (first_sample_column + sample_spacing <= 0) {
 		first_sample_column += sample_spacing;

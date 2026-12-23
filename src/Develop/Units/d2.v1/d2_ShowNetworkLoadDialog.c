@@ -2,7 +2,6 @@
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* clang-format on */
-extern char str_Menu_CHOOSENETWORK[];
 /* clang-format off */
 extern char io_LastKeyScancode;
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -33,7 +32,7 @@ int d2_ShowNetworkLoadDialog(void)
 	int host_btn;
 
 	result = 0;
-	dlg = d2_LoadForm(0, 0, str_Menu_CHOOSENETWORK);
+	dlg = d2_LoadForm(0, 0, "Menu\\CHOOSENETWORK");
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 0);
 	io_AppendText((char*) (0x1ca5));

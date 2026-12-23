@@ -10,7 +10,6 @@ extern unsigned short gm_GameTimeHour;
 
 #include <math.h>
 #include <string.h>
-extern char str_Handel_Handel_Lageroptionen[28];
 extern pos14_7f4c00 gm_GameTime;
 
 void d2_SetControlText(int idx, char* text);
@@ -112,7 +111,7 @@ void d2_ShowLagerOptions(unsigned char* buildingRecord, int ownerEntityId)
 		}
 	}
 	d2_DispatchTutorialInput(0x1d, (int) buildingRecord, 0, 0);
-	dialogId = d2_LoadForm(0, 0, str_Handel_Handel_Lageroptionen);
+	dialogId = d2_LoadForm(0, 0, "Handel\\Handel_Lageroptionen");
 	d2_CenterDialogWindows(dialogId);
 	d2_SetForm(dialogId, 3);
 	io_AppendText((char*) (0xfa));

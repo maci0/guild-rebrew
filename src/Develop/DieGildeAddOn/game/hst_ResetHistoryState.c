@@ -12,7 +12,6 @@ typedef struct {
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/vfs/vfs.h"
-extern char str_historie_text_H_s[];
 
 int sprintf(char*, char*, ...);
 
@@ -31,7 +30,7 @@ void hst_ResetHistoryState(void)
 			((rec44*) hst_HistoryGroups)[i].slot[j].context_index = 0xffff;
 		}
 	}
-	sprintf(buf, str_historie_text_H_s, gm_TownTable + gm_ActiveTownIndex * 0x2f4);
+	sprintf(buf, "historie\\text_H_%s", gm_TownTable + gm_ActiveTownIndex * 0x2f4);
 	txt_ReleaseTextBank(buf);
 	hst_HistoryTextBase = -1;
 	hst_HistoryTextSize = -1;

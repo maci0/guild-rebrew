@@ -4,7 +4,7 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
-extern float flt_0_002;
+static const float flt_0_002 = 0.002f;
 #include "Develop/DieGildeAddOn/game/client_straftat.h"
 #include "Develop/DieGildeAddOn/game/game_law.h"
 #ifdef REBREW_GOLD
@@ -86,7 +86,7 @@ typedef struct TrialLaw {
 #define min(a, b) ((a) < (b) ? (a) : (b))
 
 extern char gm_EntityIdField[];
-extern char str_N[];
+static char str_N[] = "$N";
 extern char str_dollar_C[];
 
 /* ADDRESS: GOLDTL 0x004dcf50 */

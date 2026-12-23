@@ -3,7 +3,6 @@ extern char io_LastKeyScancode;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* clang-format on */
-extern char str_menu_choosecharacter_intro[];
 /* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 /* clang-format on */
@@ -38,7 +37,7 @@ int d2_RunChooseIntroMenu(void)
 	int list;
 
 	result = 0;
-	h = d2_LoadForm(0, 0, str_menu_choosecharacter_intro);
+	h = d2_LoadForm(0, 0, "menu\\choosecharacter_intro");
 	d2_CenterDialogWindows(h);
 	gm_DifficultyLevel = io_OptDifficultyLevel;
 	s = io_AppendText((char*) (0x1abf));

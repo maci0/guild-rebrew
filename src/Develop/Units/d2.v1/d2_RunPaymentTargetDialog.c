@@ -41,7 +41,7 @@ int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 
 /* Inferred payment dialog callback; record accesses are slot +0, kind +2, id +4. */
-extern float flt_500_0;
+static const float flt_500_0 = 500.0f;
 
 /* ADDRESS: GOLDTL 0x005c02a0 */
 /* ADDRESS: GOLD 0x005b4970 */
@@ -122,8 +122,8 @@ int d2_RunPaymentTargetDialog(char* entity)
 					duration =
 						amount *
 						((*(int*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot].flags_1cc & 0x800)
-							 ? flt_6
-							 : flt_4) *
+							 ? 6.0f
+							 : 4.0f) *
 						flt_500_0;
 					command = gm_CalcPersonWealth(gm_LocalPlayerSlot);
 					command += gm_CalcPersonWealth(*(unsigned short*) entity);

@@ -3,8 +3,6 @@
 #include "Develop/Units/d3/d3_object.h"
 
 #include <math.h>
-extern double dbl_15_0;
-extern double dbl_25_0;
 
 void d3_VisitSceneObjects(char* scene, int node, int flags, char (*callback)(int), char* context);
 void d3_TransformPoint(char*, char*, float*);
@@ -59,10 +57,10 @@ char* d3_FindNearestConquerNode(char* e)
 			CONQUER_NODE_OWNER(c) != 0 && !gm_EntitiesDifferByOwnerPtr(e, CONQUER_NODE_OWNER(c)) &&
 			CONQUER_NODE_OWNER(c) != e
 		) {
-			d = d * dbl_15_0;
+			d = d * 15.0;
 		}
 		else if (CONQUER_NODE_OWNER(c) != 0) {
-			d = d * dbl_25_0;
+			d = d * 25.0;
 		}
 		if (d < best) {
 			best = d;

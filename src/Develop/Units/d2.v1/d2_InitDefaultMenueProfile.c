@@ -17,7 +17,6 @@ extern char d2_PlayerFirstName[];
 extern char d2_PlayerFamilyName[];
 extern int d2_PlayerHeadIcon;
 extern char* txt_TextEntries[];
-extern char str_patrizier_MANN2[];
 
 char* strcpy(char*, const char*);
 #pragma intrinsic(strcpy)
@@ -37,7 +36,7 @@ void d2_InitDefaultMenueProfile(void)
 	d2_PlayerCoatOfArms = 0x59a;
 	(*(unsigned char*) &d2_PlayerGender) = 0;
 	(*(unsigned char*) &d2_PlayerFaith) = 0;
-	d2_PlayerHeadIcon = gm_FindHeadIconIndex(str_patrizier_MANN2) + 0x639;
+	d2_PlayerHeadIcon = gm_FindHeadIconIndex("patrizier_MANN2") + 0x639;
 	strcpy(d2_PlayerFirstName, txt_TextEntries[16162]);
 	strcpy(d2_PlayerFamilyName, txt_TextEntries[16163]);
 	r = gm_GetStatRecord((*(unsigned char*) &d2_PlayerProfession));

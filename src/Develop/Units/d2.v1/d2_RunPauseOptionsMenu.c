@@ -183,7 +183,6 @@ void d2_RunPauseOptionsMenu(void)
 #include "Develop/Units/sound/sound.h"
 
 #include <string.h>
-extern char str_menu_options[13];
 
 void main_RunGameLoop(int skipBuildingInit);
 
@@ -222,7 +221,7 @@ void d2_RunPauseOptionsMenu(void)
 	ls_CaptureSavePreview();
 	memcpy(preview, (void*) ADDR_7EA3C0, 0x9600);
 	d2_EnterMenuScreen();
-	dialog = d2_LoadForm(0, 0, str_menu_options);
+	dialog = d2_LoadForm(0, 0, "menu\\options");
 	d2_UpdateViewportCenter(0x24087);
 	d2_PositionFormWindows(dialog, 1);
 	d2_CenterForm(dialog, 2);

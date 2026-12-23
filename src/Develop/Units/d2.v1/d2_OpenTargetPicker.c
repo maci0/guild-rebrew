@@ -4,7 +4,6 @@
 extern char* d2_CurrentWindow;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern char s_6ac994[];
 int d2_LoadForm(D2_COORD, D2_COORD, char*);
 void d2_CenterDialogWindows(int);
 void d2_SetForm(int, int);
@@ -44,7 +43,7 @@ int d2_OpenTargetPicker(char* query, int titleTextId, int unused, void* callback
 	order[6] = 2;
 	order[7] = 3;
 	order[8] = 7;
-	dlg = d2_LoadForm(0, 0, s_6ac994);
+	dlg = d2_LoadForm(0, 0, "special\\amt1");
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 2);
 	if (titleTextId) {

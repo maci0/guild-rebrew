@@ -2,7 +2,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
-extern char str_cutscenes_duell[];
 extern char str_empty[];
 extern char* d2_CurrentWindow;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
@@ -37,7 +36,7 @@ void d2_PromptDuellAcceptDialog(char* state)
 	int h;
 	int w;
 
-	h = d2_LoadForm(0, 0, str_cutscenes_duell);
+	h = d2_LoadForm(0, 0, "cutscenes\\duell");
 	d2_CenterForm(h, 3);
 	d2_SetForm(h, 0);
 	io_AppendText((char*) (0x10de), *cut_ActivePlayerEntity);
@@ -84,7 +83,7 @@ void d2_PromptDuellChoiceDialog(char* state, int* event)
 	else {
 		who = x;
 	}
-	h = d2_LoadForm(0, 0, str_cutscenes_duell);
+	h = d2_LoadForm(0, 0, "cutscenes\\duell");
 	d2_CenterForm(h, 3);
 	d2_SetForm(h, 0);
 	t = io_AppendText(

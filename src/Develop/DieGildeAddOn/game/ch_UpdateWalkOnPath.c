@@ -2,17 +2,17 @@ extern char d3_Universes[];
 extern int ch_UpdateTime;
 extern char flt_64_0[];
 extern char d3_ActiveScene[];
-extern float flt_30_0;
-extern float flt_15_0_alt;
-extern double dbl_3_0;
-extern float flt_50_0;
+static const float flt_30_0 = 30.0f;
+static const float flt_15_0_alt = 15.0f;
+static const double dbl_3_0 = 3.0;
+static const float flt_50_0 = 50.0f;
 extern float g_662918;
 extern char ch_SceneDebugSwitch;
 extern float ch_WalkPathWorldOffset[3];
-extern float flt_24_0;
+static const float flt_24_0 = 24.0f;
 extern float g_662924;
-extern float flt_45_0;
-extern float flt_75_0;
+static const float flt_45_0 = 45.0f;
+static const float flt_75_0 = 75.0f;
 #include <math.h>
 #include <string.h>
 

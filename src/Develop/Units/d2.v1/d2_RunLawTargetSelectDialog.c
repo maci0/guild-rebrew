@@ -1,6 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern unsigned char g_entity_base[];
-extern char str_1N3[5];
 
 int main_RunFrameLoop(void* handler, int flags);
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
@@ -219,7 +218,7 @@ int d2_RunLawTargetSelectDialog(unsigned char* rec, unsigned char* a2, int a3, v
 																			   slots[i].id * 0x21c + 0x18c),
 																	  d2_CurrentWindowId);
 						}
-						((int (*)(int, char, int)) io_FormatTextBuffer)((int) text, (int) str_1N3, slots[i].id);
+						((int (*)(int, char, int)) io_FormatTextBuffer)((int) text, (int) "%1N3", slots[i].id);
 						name = d2_ShowTxt(0x96 - (0xa0 - width) / 2, y + dy - 0x46, text, d2_CurrentWindowId);
 						slots[i].name = name;
 						((D2_GUI_CONTROL*) (d2_Controls))[name].value_06c = 1;

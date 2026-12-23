@@ -6,8 +6,6 @@ extern char* lpObjektePROT;
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 
 #include <string.h>
-extern char str_dummy_gate_ob_AUSSEN_RAUM[];
-extern char str_dummy_gate_ob_fmt_s[];
 char* ch_FindCharacterByName(char*);
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int, ...);
 OBJECT_INSTANCE* gm_QueryEntities(int, int, int, ...);
@@ -33,7 +31,7 @@ int cm_ExUseGate(char* command, char* result)
 	char* prototype_record;
 	int source_gate_entity_id;
 	int destination_scene_index;
-	sprintf(character_lookup_name, str_sp_fmt_i, *(int*) (command + 0x10));
+	sprintf(character_lookup_name, "sp_%i", *(int*) (command + 0x10));
 	character = ch_FindCharacterByName(character_lookup_name);
 	if (!character) {
 		return 1;
@@ -49,15 +47,15 @@ int cm_ExUseGate(char* command, char* result)
 	}
 	if (destination_gate_object->type.u16 == 0xfd) {
 		destination_scene_index = init_AllocateGebaeudeSceneSlot((char*) building);
-		sprintf(destination_gate_name, str_dummy_gate_ob_AUSSEN_RAUM);
+		sprintf(destination_gate_name, "dummy_gate_ob_AUSSEN_RAUM");
 	}
 	else {
 		prototype_record = (char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[destination_gate_object->type.u16];
 		destination_scene_index = init_EnsureObjektSceneContext((char*) destination_gate_object);
-		sprintf(destination_gate_name, str_dummy_gate_ob_fmt_s, strupr(prototype_record + 1));
+		sprintf(destination_gate_name, "dummy_gate_ob_%s", strupr(prototype_record + 1));
 	}
 	prototype_record = (char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[source_gate_object->type.u16];
-	sprintf(source_gate_name, str_dummy_gate_ob_fmt_s, strupr(prototype_record + 1));
+	sprintf(source_gate_name, "dummy_gate_ob_%s", strupr(prototype_record + 1));
 	if (destination_scene_index >= 0) {
 		ch_UseGate(
 			character,

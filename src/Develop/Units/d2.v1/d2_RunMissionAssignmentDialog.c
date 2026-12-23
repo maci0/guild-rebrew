@@ -1,7 +1,6 @@
 extern int io_RightButtonReleased;
 extern int d2_DialogButtonAction;
 extern int d2_DialogCloseRequested;
-extern char str_N[3];
 
 char* gm_LookupMissionSpec(int key);
 int d2_LoadForm(int, int, char*);
@@ -32,9 +31,9 @@ int d2_ShowMissionBriefingDialog(int key, int context)
 	d2_CenterDialogWindows(form);
 	d2_SetForm(form, 1);
 	io_AppendText(*(int*) (spec + 8) + 1);
-	io_AppendText((int) &str_N);
+	io_AppendText((int) "$N");
 	io_AppendText(0x7d);
-	io_AppendText((int) &str_N);
+	io_AppendText((int) "$N");
 	io_AppendText(0x7e);
 	sprintf(buffer, "_AUFTRAEGE_VERGABE_HS_%.2d", *(int*) (spec + 0xc));
 	sound = d3snd_PlaySoundEffect(-7, 0, buffer, -1);

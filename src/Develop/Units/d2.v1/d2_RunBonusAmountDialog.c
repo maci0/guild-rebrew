@@ -1,7 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern char gm_ActiveTownIndex[];
-extern char str_misc_Messagebox[];
 extern char main_LoopFlags[];
 extern char g_14b5828[];
 extern char gm_EntitySlotTable[];
@@ -41,7 +40,7 @@ int d2_RunBonusAmountDialog(void)
 		return 0;
 	}
 
-	form_id = d2_LoadForm(0, 0, str_misc_Messagebox);
+	form_id = d2_LoadForm(0, 0, "misc\\Messagebox");
 	dialog_value = io_AppendText(0x4141, *(unsigned char*) &gm_ActiveTownIndex);
 	control_id = d2_GetWindowListItem(form_id, 0, dialog_value);
 	dialog_value = gm_AccumulateTyped2((int*) &gm_EntitySlotTable + gm_LocalPlayerSlot * 135);

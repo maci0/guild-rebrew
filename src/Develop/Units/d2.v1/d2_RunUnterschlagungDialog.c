@@ -5,7 +5,7 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-extern float flt_0_005;
+static const float flt_0_005 = 0.005f;
 extern int io_RightButtonReleased;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 

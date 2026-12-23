@@ -47,7 +47,6 @@ extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/Units/vfs/txt_text_entries.h"
-extern char s_6ac79c[];
 
 char* he_StartHandlungSearch(int, int, int, int, int);
 char* he_fn_Handlung(void);
@@ -96,7 +95,7 @@ void d2_ShowTrainingDialog(unsigned char* obj, char* sceneObj, int targetId)
 		return;
 	}
 	d2_InitPlayerBar(obj, 1);
-	dlg = d2_LoadForm(0, 0, s_6ac79c);
+	dlg = d2_LoadForm(0, 0, "special\\training");
 	d2_CenterDialogWindows(dlg);
 	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(dlg, 1);

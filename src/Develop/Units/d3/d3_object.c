@@ -54,7 +54,7 @@ typedef struct D3_CLIP_VERTEX {
 /* ADDRESS: GOLDDE 0x00439c90 */
 int d3_ClipVertexList(unsigned int* a0)
 {
-	unsigned int pi;
+	float t;
 	unsigned int k;
 	float* pl;
 	D3_CLIP_VERTEX* tmp;
@@ -62,14 +62,14 @@ int d3_ClipVertexList(unsigned int* a0)
 	D3_CLIP_VERTEX** out;
 	D3_CLIP_VERTEX* v;
 	D3_CLIP_VERTEX* n;
-	float dc;
+	unsigned int pi;
 	float dn;
-	float t;
 	float delta[4];
 	float alpha_delta;
 	int inside;
 	int next_inside;
 	int channel;
+	float dc;
 
 	*(int*) 0x633454 = 0;
 	if (((unsigned int) a0 + 8 | *a0 | (unsigned int) a0) == 0) {
@@ -84,10 +84,10 @@ int d3_ClipVertexList(unsigned int* a0)
 			cur = (D3_CLIP_VERTEX**) ((pi & 1) * 0x200 + 0xfc4c60);
 			v = cur[0];
 			dc = v->z * pl[1] + v->y * pl[0] + v->x * pl[-1];
-			cur[*(int*) 0x633458] = v;
-			out = (D3_CLIP_VERTEX**) (((pi - 1) & 1) * 0x200 + 0xfc4c60);
 			inside = dc >= pl[2];
 			k = 0;
+			out = (D3_CLIP_VERTEX**) (((pi - 1) & 1) * 0x200 + 0xfc4c60);
+			cur[*(int*) 0x633458] = v;
 			if (k < *(unsigned int*) 0x633458) {
 				do {
 					v = cur[0];

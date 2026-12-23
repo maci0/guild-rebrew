@@ -3,14 +3,10 @@
 #include "Develop/Units/m_alloc/m_alloc_checks.h"
 /* clang-format on */
 extern char* evt_CurrentScript;
-extern char str_SetEmitterAcceleration_invalid_handle[];
-extern float flt_0_001;
 #define m_is_tracked m_is_tracked
 #define EMITTER_ACCELERATION_OFFSET 0x90
 #else
 extern char evt_CurrentScript[];
-extern char str_SetEmitterAcceleration_invalid_handle[];
-extern float flt_0_001;
 int m_is_tracked(void*);
 #define EMITTER_ACCELERATION_OFFSET 0x98
 #endif
@@ -30,13 +26,13 @@ int SetEmitterAcceleration(void** emitter, int* x, int* y, int* z)
 		evt_LogScriptError(
 			*(void**) &evt_CurrentScript,
 			*(int*) ((char*) *(void**) &evt_CurrentScript + 0x118),
-			(char*) &str_SetEmitterAcceleration_invalid_handle
+			"SetEmitterAcceleration: invalid handle..."
 		);
 		return 0;
 	}
-	scaledY = (float) *y * *(float*) &flt_0_001;
-	scaledZ = (float) *z * *(float*) &flt_0_001;
-	scaledX = (float) *x * *(float*) &flt_0_001;
+	scaledY = (float) *y * 0.001f;
+	scaledZ = (float) *z * 0.001f;
+	scaledX = (float) *x * 0.001f;
 	*(float*) (p + EMITTER_ACCELERATION_OFFSET) = scaledX;
 	*(float*) (p + EMITTER_ACCELERATION_OFFSET + 4) = scaledY;
 	*(float*) (p + EMITTER_ACCELERATION_OFFSET + 8) = scaledZ;

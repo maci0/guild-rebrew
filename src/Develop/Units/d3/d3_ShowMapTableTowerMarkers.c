@@ -8,12 +8,8 @@ typedef struct {
 } MAP_TABLE_MARKER;
 /* SIZE 0x2f4 */
 
-extern char str_dummy_Kartentisch_LINKS_OBEN[];
-extern char str_dummy_Kartentisch_RECHTS_UNTEN[];
-extern char str_sp_STADTTURM[];
-extern char str_sonstiges_wimpel_STADTTURM_baf[];
-extern float flt_inv_700;
-extern float flt_inv_750;
+static const float flt_inv_700 = 0.0014285714f;
+static const float flt_inv_750 = 0.0013333333f;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
@@ -38,8 +34,8 @@ void d3_ShowMapTableTowerMarkers(void)
 	pos[1] = 0.0f;
 	pos[2] = 0.0f;
 	pos[3] = 0.0f;
-	a = (D3_OBJECT_VIEW_TL*) d3_FindSceneObject(0, 0x140, 0, str_dummy_Kartentisch_LINKS_OBEN);
-	b = (D3_OBJECT_VIEW_TL*) d3_FindSceneObject(0, 0x140, 0, str_dummy_Kartentisch_RECHTS_UNTEN);
+	a = (D3_OBJECT_VIEW_TL*) d3_FindSceneObject(0, 0x140, 0, "dummy_Kartentisch_LINKS_OBEN");
+	b = (D3_OBJECT_VIEW_TL*) d3_FindSceneObject(0, 0x140, 0, "dummy_Kartentisch_RECHTS_UNTEN");
 	if (a == 0 || b == 0) {
 		return;
 	}
@@ -55,11 +51,11 @@ void d3_ShowMapTableTowerMarkers(void)
 		z = a->positionZ.f32;
 		pos[0] += ((MAP_TABLE_MARKER*) gm_TownTable)[i].a * flt_inv_700 * dx;
 		pos[2] = ((MAP_TABLE_MARKER*) gm_TownTable)[i].b * flt_inv_750 * dz + z;
-		o = d3_CreateSceneModelObject(0, pos, ((char*) a) + 0x84, str_sp_STADTTURM);
+		o = d3_CreateSceneModelObject(0, pos, ((char*) a) + 0x84, "sp_STADTTURM");
 		o[0x215] |= 1;
 		o[0x216] = (o[0x216] & ~2) | 1;
 		objs[i] = o;
-		d3_ApplyObjectAnimation(o, str_sonstiges_wimpel_STADTTURM_baf, 1);
+		d3_ApplyObjectAnimation(o, "sonstiges\\wimpel_STADTTURM.baf", 1);
 	}
 	while (main_RunFrameLoop(d3_ShowMapTableTowerMarkers, 0x67fff) != 0) {
 		if (io_RightButtonReleased != 0) {

@@ -52,9 +52,6 @@ typedef struct {
 
 #include "Develop/Units/d3/d3_camera.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
-extern char str_d3t_SnowInfo[];
-extern char str_d3t_SnowFlakeList[];
-extern char str_Schneeflocke[];
 int d3_LoadOrReuseTexture(char* name, LoadFlags style, int flags, int control);
 #if defined(REBREW_GOLD)
 void d3_LoadTextureSurface(void* resource, int selector);
@@ -74,7 +71,7 @@ int* d3_CreateSnowEffect(int count)
 	LoadFlags flags;
 	LoadFlags* fill;
 
-	s = m_alloc(0x94, str_d3t_SnowInfo);
+	s = m_alloc(0x94, "d3t:SnowInfo");
 	i = 0;
 	if (s == 0) {
 		return 0;
@@ -117,7 +114,7 @@ int* d3_CreateSnowEffect(int count)
 	if (count < 1) {
 		count = 1;
 	}
-	s->flakes = m_alloc(count * sizeof(Flake), str_d3t_SnowFlakeList);
+	s->flakes = m_alloc(count * sizeof(Flake), "d3t:SnowFlakeList");
 	if (s->flakes == 0) {
 		m_FreeTracked(s);
 		return 0;
@@ -178,7 +175,7 @@ int* d3_CreateSnowEffect(int count)
 	/* clang-format on */
 #endif
 	flags.b2 |= 2;
-	s->handle = d3_LoadOrReuseTexture(str_Schneeflocke, flags, 0, 0);
+	s->handle = d3_LoadOrReuseTexture("Schneeflocke", flags, 0, 0);
 	if (s->handle != 0) {
 #if defined(REBREW_GOLD)
 		d3_LoadTextureSurface((void*) s->handle, 0);

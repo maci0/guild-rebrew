@@ -3,7 +3,6 @@
 #include "Develop/DieGildeAddOn/game/client_data.h"
 
 #include <string.h>
-extern char str_Amtsbewerbung[14];
 
 typedef struct {
 	int v[6];
@@ -71,9 +70,9 @@ int amt_ApplyForOffice(char* entityRecord, int officeKind)
 				info.body.owner_id = *(int*) (entityRecord + 4);
 				info.body.office_slot_id = amt_OfficeSlots[i].id;
 			send_assign:
-				cm_SendLogAction(str_Amtsbewerbung);
+				cm_SendLogAction("Amtsbewerbung");
 				res = cm_SendAssignOffice(&info.body);
-				cm_SendTraceEnd(str_Amtsbewerbung);
+				cm_SendTraceEnd("Amtsbewerbung");
 				return res;
 			}
 		}
@@ -92,8 +91,8 @@ int amt_ApplyForOffice(char* entityRecord, int officeKind)
 	}
 	info.body.owner_id = *(int*) (entityRecord + 4);
 	info.body.office_slot_id = amt_OfficeSlots[i].id;
-	cm_SendLogAction(str_Amtsbewerbung);
+	cm_SendLogAction("Amtsbewerbung");
 	res = cm_SendAssignOffice(&info.body);
-	cm_SendTraceEnd(str_Amtsbewerbung);
+	cm_SendTraceEnd("Amtsbewerbung");
 	return res;
 }

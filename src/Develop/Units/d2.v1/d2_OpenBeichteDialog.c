@@ -10,7 +10,6 @@ extern int g_14ab930;
 /* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 /* clang-format on */
-extern char s_6ab060[];
 
 int d2_LoadForm(int, int, char*);
 void d2_CenterDialogWindows(int);
@@ -52,7 +51,7 @@ void d2_OpenBeichteDialog(unsigned char* e)
 		return;
 	}
 	amt = gm_CountStraftatenForEntity(((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id);
-	dlg = d2_LoadForm(0, 0, s_6ab060);
+	dlg = d2_LoadForm(0, 0, "Locations\\Kirche\\Beichte");
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 0);
 	d2_InitWindowBounds(d2_CurrentWindowId);

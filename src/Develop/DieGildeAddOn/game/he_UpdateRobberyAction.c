@@ -6,10 +6,6 @@
 #include "Develop/client_types.h"
 
 #include <string.h>
-extern char str_Streife[8];
-extern char str_GOTO_START_i[15];
-extern char str_GOTO_TARGET_i[16];
-extern char str_GOTO_NEXT_i[14];
 extern pos14_7f4c00 gm_GameTime;
 
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
@@ -108,14 +104,7 @@ void he_UpdateRobberyAction(char* action)
 					}
 					hits++;
 					cm_SendCancelCharacterActions(*(int*) memberPtr);
-					ch_StartMovement(
-						*(int*) memberPtr,
-						ent->entity_id.s32,
-						targetSlot->entity_id.s32,
-						0,
-						0,
-						str_Streife
-					);
+					ch_StartMovement(*(int*) memberPtr, ent->entity_id.s32, targetSlot->entity_id.s32, 0, 0, "Streife");
 					((void (*)(int, int, int, char*)) he_AssignActionSlot)(0, 0, actor->entity_index.u16, action);
 				}
 				else {
@@ -152,7 +141,7 @@ void he_UpdateRobberyAction(char* action)
 		*(pos14_7f4c00*) (action + 0x52) = gm_GameTime;
 		gm_AddTime(action + 0x52, 0, 2, 0);
 		((HE_ACTION_RECORD*) action)->pending_command_id = cm_SendSetHE(-1, action);
-		sprintf(text, str_GOTO_START_i, ent->entity_id.s32);
+		sprintf(text, "GOTO_START: %i", ent->entity_id.s32);
 		return;
 	case 0:
 		ent = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) action)->f_ac.s32);
@@ -170,7 +159,7 @@ void he_UpdateRobberyAction(char* action)
 				if (actor != 0 && actor->character_instance.s32 != 0) {
 					((void (*)(int, int, int, char*)) he_AssignActionSlot)(0, 0, actor->entity_index.u16, action);
 					cm_SendCancelCharacterActions(*(int*) memberPtr);
-					ch_StartMovement(*(int*) memberPtr, ent->entity_id.s32, -1, 0, 1, str_Streife);
+					ch_StartMovement(*(int*) memberPtr, ent->entity_id.s32, -1, 0, 1, "Streife");
 				}
 				else {
 					*(int*) memberPtr = -1;
@@ -178,7 +167,7 @@ void he_UpdateRobberyAction(char* action)
 			}
 			memberPtr += 4;
 		}
-		sprintf(text, str_GOTO_TARGET_i, ent->entity_id.s32);
+		sprintf(text, "GOTO_TARGET: %i", ent->entity_id.s32);
 		*(pos14_7f4c00*) (action + 0x52) = gm_GameTime;
 		gm_AddTime(action + 0x52, 0, 2, 0);
 		((HE_ACTION_RECORD*) action)->pending_command_id = cm_SendSetHE(2, action);
@@ -248,7 +237,7 @@ void he_UpdateRobberyAction(char* action)
 
 						((void (*)(int, int, int, char*)) he_AssignActionSlot)(0, 0, actor->entity_index.u16, action);
 						cm_SendCancelCharacterActions(*(int*) memberPtr);
-						ch_StartMovement(*(int*) memberPtr, ent->entity_id.s32, -1, 0, 1, str_Streife);
+						ch_StartMovement(*(int*) memberPtr, ent->entity_id.s32, -1, 0, 1, "Streife");
 						cm_RequestPlayAnimation(
 							*(int*) memberPtr,
 							gest[gm_RandomMod(3) & 0xffff],
@@ -264,7 +253,7 @@ void he_UpdateRobberyAction(char* action)
 			*(pos14_7f4c00*) (action + 0x52) = gm_GameTime;
 			gm_AddTime(action + 0x52, 0, 2, 0);
 			((HE_ACTION_RECORD*) action)->pending_command_id = cm_SendSetHE(2, action);
-			sprintf(text, str_GOTO_NEXT_i, ent->entity_id.s32);
+			sprintf(text, "GOTO_NEXT: %i", ent->entity_id.s32);
 			return;
 		}
 		if (gm_GetElapsedMinutes(action + 0x44, (char*) &gm_GameTime) > 0x1e0) {

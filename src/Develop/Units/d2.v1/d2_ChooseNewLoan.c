@@ -168,7 +168,6 @@ extern int g_14ab670;
 extern unsigned short gm_GameTimeHour;
 #endif
 extern pos14_7f4c00 gm_GameTime;
-extern char str_locations_geldleihe_geldleihe_neuerkredit[];
 
 void gm_GenerateLoanOffers(char*, ENTITY_RECORD*, int, struct want*);
 int d2_LoadForm(int, int, char*);
@@ -206,7 +205,7 @@ void d2_ChooseNewLoan(char* p)
 			j++;
 		}
 	}
-	h = d2_LoadForm(0, 0, str_locations_geldleihe_geldleihe_neuerkredit);
+	h = d2_LoadForm(0, 0, "locations\\geldleihe\\geldleihe_neuerkredit");
 	d2_CenterDialogWindows(h);
 	d2_SetForm(h, 1);
 	io_AppendText((char*) (0x18d0));

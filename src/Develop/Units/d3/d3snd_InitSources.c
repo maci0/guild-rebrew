@@ -1,6 +1,5 @@
-#include "Develop/Units/m_alloc/m_alloc.h"
-extern char str_d3snd_Init[];
 #include "Develop/Units/Msx/client_sound.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 
 #include <string.h>
 
@@ -21,7 +20,7 @@ int d3snd_InitSources(int requestedSourceCount)
 			requestedSourceCount = d3snd_SourceCount;
 		}
 		allocationBytes = (unsigned int) requestedSourceCount * 0x54;
-		tp_SoundSources = m_alloc(allocationBytes, (const char*) &str_d3snd_Init);
+		tp_SoundSources = m_alloc(allocationBytes, "d3snd_Init");
 		if (tp_SoundSources != 0) {
 			requestedSourceCount = d3snd_SourceCount * 0x54;
 #ifdef NOASM

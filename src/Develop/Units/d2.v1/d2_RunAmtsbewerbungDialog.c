@@ -27,7 +27,6 @@ extern int d2_AmtButton3Text;
 /* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 /* clang-format on */
-extern char str_locations_rathaus_amtsbewerbung2[];
 extern char* txt_TextEntries[];
 extern unsigned char g_slot_table[];
 
@@ -56,14 +55,14 @@ void d2_DestroyForm(int);
 /* clang-format on */
 void d2_SetElementEnabled(int, int);
 #define AMT_ENTITIES ((ENTITY_RECORD*) g_slot_table)
-#define AMT_FORM str_locations_rathaus_amtsbewerbung2
+#define AMT_FORM "locations\\rathaus\\amtsbewerbung2"
 #define AMT_BUTTON1 ((int) txt_TextEntries[6664])
 #define AMT_BUTTON2 ((int) txt_TextEntries[6665])
 #define AMT_BUTTON3 ((int) txt_TextEntries[6666])
 #define AMT_WINDOW_WIDTH (((GOLD_GUI_WINDOW*) d2_CurrentWindow)->width)
 #else
 #define AMT_ENTITIES ((ENTITY_RECORD*) gm_EntitySlotTable)
-#define AMT_FORM str_locations_rathaus_amtsbewerbung2
+#define AMT_FORM "locations\\rathaus\\amtsbewerbung2"
 #define AMT_BUTTON1 d2_AmtButton1Text
 #define AMT_BUTTON2 d2_AmtButton2Text
 #define AMT_BUTTON3 d2_AmtButton3Text

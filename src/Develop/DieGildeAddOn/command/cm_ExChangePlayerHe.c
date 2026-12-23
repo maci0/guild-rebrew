@@ -7,7 +7,6 @@
 /* clang-format on */
 
 /* Literal: invalid sp id message for ReportMessage. */
-extern char str_cm_ExChangePlayerHe_invalid_sp_id[];
 
 /* ADDRESS: GOLD 0x004cb940 */
 /* ADDRESS: GOLDTL 0x004cc4c0 */
@@ -19,7 +18,7 @@ int cm_ExChangePlayerHe(CM_CHANGE_PLAYER_HE_CMD* x, char* out)
 
 	e = (ENTITY_SLOT*) gm_LookupEntityRecordById(x->entity_id);
 	if (e == 0) {
-		ReportMessage(str_cm_ExChangePlayerHe_invalid_sp_id);
+		ReportMessage("cm_ExChangePlayerHe(): invalid sp->id");
 	}
 	if (e->entity_index.u16 != 0xffff) {
 		he_AssignActionSlot(

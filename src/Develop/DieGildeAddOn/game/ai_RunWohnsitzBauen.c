@@ -32,7 +32,7 @@ int ai_RunWohnsitzBauen(char* kontext, char* ziel, char* aktion)
 		((HE_MESSAGE_HEADER*) msg)->game_time_slice = gm_GameTimeSliceDword;
 		((HE_MESSAGE_HEADER*) msg)->game_time_tail.s16 = gm_GameTimeTailWord;
 		*(int*) (msg + 0x58) = *(int*) (aktion + 4);
-		cm_SendLogAction(str_building_upgrade);
+		cm_SendLogAction("building_upgrade");
 		cm_RequestMoveCredits(
 			-1,
 			*(int*) (kontext + 4),
@@ -40,7 +40,7 @@ int ai_RunWohnsitzBauen(char* kontext, char* ziel, char* aktion)
 			(gm_GetTypeProductValue(*(int*) (ziel + 4)) * 0.3f)
 		);
 		cm_SendCopyEntityData(msg);
-		cm_SendTraceEnd(str_building_upgrade);
+		cm_SendTraceEnd("building_upgrade");
 		return 0x11;
 	}
 	return ((int (*)(char* a1, char* a2, char* a3)) amt_ExecGebaeudeBauen)(kontext, ziel, aktion) ? 0x11 : 0;

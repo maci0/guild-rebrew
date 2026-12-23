@@ -1,4 +1,3 @@
-extern char str_fmt_s_i[];
 /* clang-format off */
 #include <stdio.h>
 #include <string.h>
@@ -32,9 +31,9 @@ char d3_FormatModelVariantName(char* baseName, int altName, int mode, char* key,
 			i = 2;
 			do {
 				if (i > 0) {
-					sprintf(key, (char*) &str_fmt_s_i, baseName, i - 1);
+					sprintf(key, "%s_%i", baseName, i - 1);
 					if (altName != 0 && val != 0) {
-						sprintf(val, (char*) &str_fmt_s_i, (char*) altName, i - 1);
+						sprintf(val, "%s_%i", (char*) altName, i - 1);
 					}
 				}
 				else {
@@ -61,9 +60,9 @@ char d3_FormatModelVariantName(char* baseName, int altName, int mode, char* key,
 		else {
 			i = mode;
 		}
-		sprintf(key, (char*) &str_fmt_s_i, baseName, i - 1);
+		sprintf(key, "%s_%i", baseName, i - 1);
 		if (altName != 0 && val != 0) {
-			sprintf(val, (char*) &str_fmt_s_i, (char*) altName, i - 1);
+			sprintf(val, "%s_%i", (char*) altName, i - 1);
 		}
 	}
 	return 1;

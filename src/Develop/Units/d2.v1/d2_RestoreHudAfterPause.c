@@ -22,7 +22,7 @@ void d2_RestoreHudAfterPause(void)
 {
 	unsigned char* p;
 
-	p = d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, str_BLACK, 0x1e, 1);
+	p = d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, "BLACK", 0x1e, 1);
 	while (!(*p & 4)) {
 		main_RunFrameLoop(0, 0x24087);
 	}
@@ -45,5 +45,5 @@ void d2_RestoreHudAfterPause(void)
 	d2_RestoreHudPanels();
 	d2_MarkDialogFormControls(0);
 	d2_ReleaseOverlaySprite(p);
-	d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, str_BLACK, 0x32, 0xa);
+	d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, "BLACK", 0x32, 0xa);
 }

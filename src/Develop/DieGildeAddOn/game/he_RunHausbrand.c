@@ -17,7 +17,6 @@ extern int d3_RainEffect;
 extern int gm_GameTime;
 extern char gm_EntityIdField[];
 extern char str_empty[];
-extern char str_dummy_TUER[];
 extern char str_dummy_FAHNE[];
 extern char str_Brand_Zerstoert[];
 extern char str_arbeit_schoepfen[];
@@ -278,7 +277,7 @@ void he_RunHausbrand(char* action)
 						r = gm_LookupEntityRecordById(*p);
 						if (r != 0 && (m = *(char**) (r + 0x184)) != 0 && *(int*) (m + 0x2c) == -1 &&
 							*(int*) (m + 0x128) == 0 &&
-							(m = d3_FindSceneObject((char*) e->scene_object.s32, 0x100, 0, str_dummy_TUER)) != 0) {
+							(m = d3_FindSceneObject((char*) e->scene_object.s32, 0x100, 0, "dummy_TUER")) != 0) {
 							d3_TransformPoint(m, m + 0x4c, pos);
 							if (CompareVector3WithinTolerance(
 									(float*) (*(int*) (*(int*) (r + 0x184) + 0x34) + 0x4c),

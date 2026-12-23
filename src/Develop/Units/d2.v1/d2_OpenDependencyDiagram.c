@@ -42,7 +42,6 @@ extern Item g_1038150[];
 #include "Develop/client_types.h"
 /* clang-format on */
 extern Win_1015f40 d2_Windows[0x60];
-extern char str_s[];
 
 int d2_LoadForm(int a, int b, int c);
 void d2_CenterDialogWindows(int h);
@@ -65,10 +64,10 @@ int d2_OpenDependencyDiagram(int arg, unsigned char* a, unsigned short* b)
 	s = &((Slot*) d2_Windows)[g_1038150[d2_DependencyDiagramFormId].owner];
 	d2_SetForm(0, 1);
 	if (*b == 0xfd) {
-		io_AppendText(str_s, 0x19, *a * 14 + 0x48e);
+		io_AppendText("$[%s$]", 0x19, *a * 14 + 0x48e);
 	}
 	else {
-		io_AppendText(str_s, 0x19, *b * 2 + 0x9a8);
+		io_AppendText("$[%s$]", 0x19, *b * 2 + 0x9a8);
 	}
 	d2_SetForm(0, 3);
 	if (d2_BuildDependencyDiagram(a, b, s->width, s->height)) {

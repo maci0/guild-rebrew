@@ -24,7 +24,6 @@ extern int d2_SuppressOverlay;             /* 0x007725c8 */
 #include "Develop/client_types.h"
 extern Win_1015f40 d2_Windows[0x60];
 extern int d2_RadioGroupItems[1];
-extern char str_rb[3];
 extern unsigned char gm_ClientModeFlags; /* 0x007747b0 */
 extern int lb_NetSessionFlags;           /* 0x009badc0 */
 extern int lb_NetSessionDifficulty;      /* 0x009badc4 */
@@ -32,12 +31,6 @@ extern int lb_NetSessionMapOrSpeed;      /* 0x009badc8 */
 extern int lb_NetSessionStartYear;       /* 0x009badcc */
 
 extern char io_GameIniPath[], ls_NetworkSavePath[], d2_SelectedPlayerName[];
-extern char s_6a1e4c[]; /* "Network" */
-extern char s_6a2e24[]; /* "_STADTWAPPEN_BERLIN" */
-extern char s_6a2e38[]; /* "_STADTWAPPEN_%s" */
-extern char s_6a3a4c[]; /* "Host" */
-extern char s_6a3a54[]; /* "Gamedata\\network\\%s.SAV" */
-extern char s_6a3a6c[]; /* "Menu\\SEARCH_NETWORK" */
 
 int d2_LoadForm(int, int, char*);
 void d2_PositionFormWindows(int, int);
@@ -179,7 +172,7 @@ int d2_ShowServerBrowser(int load_saved_game)
 	refresh = 1;
 	last_refresh_tick = gm_GameTicks;
 	group = -1;
-	dialog = d2_LoadForm(0, 0, s_6a3a6c);
+	dialog = d2_LoadForm(0, 0, "Menu\\SEARCH_NETWORK");
 	d2_PositionFormWindows(dialog, 1);
 	d2_CenterForm(dialog, 2);
 	d2_SetForm(dialog, 0);
@@ -216,8 +209,8 @@ int d2_ShowServerBrowser(int load_saved_game)
 					strcpy(mapName, hosts[row].name);
 				}
 				else {
-					sprintf(path, s_6a3a54, hosts[row].save_name);
-					stream = vfs_Tfopen(path, (int) str_rb, vfs_RootDir);
+					sprintf(path, "Gamedata\\network\\%s.SAV", hosts[row].save_name);
+					stream = vfs_Tfopen(path, (int) "rb", vfs_RootDir);
 					if (stream != 0) {
 						save_match = 1;
 						ls_LoadSavegameHeader((void*) stream, (char*) &header1);
@@ -239,10 +232,10 @@ int d2_ShowServerBrowser(int load_saved_game)
 					continue;
 				}
 				_strupr(mapName);
-				sprintf(crestName, s_6a2e38, mapName);
+				sprintf(crestName, "_STADTWAPPEN_%s", mapName);
 				element = d2_FindResourceByName(crestName);
 				if (element == -1) {
-					element = d2_FindResourceByName(s_6a2e24);
+					element = d2_FindResourceByName("_STADTWAPPEN_BERLIN");
 				}
 				d2_SetForm(dialog, 2);
 				element = d2_AddElementToWindow(8, row * 0x80, element, d2_CurrentWindowId);
@@ -269,7 +262,7 @@ int d2_ShowServerBrowser(int load_saved_game)
 				selection = *(int*) (group * 0x8c + BROWSER_RADIO_SELECTION);
 				if (selection != -1) {
 					strcpy(nt_IniHostName, hosts[selection].address);
-					WritePrivateProfileStringA(s_6a1e4c, s_6a3a4c, nt_IniHostName, io_GameIniPath);
+					WritePrivateProfileStringA("Network", "Host", nt_IniHostName, io_GameIniPath);
 					d2_DialogCloseRequested = 1;
 					host_confirmed = 1;
 					memcpy((void*) BROWSER_SESSION_BUFFER, &hosts[selection], 0x80);
@@ -278,9 +271,9 @@ int d2_ShowServerBrowser(int load_saved_game)
 						strcpy(ls_NetworkSavePath, hosts[selection].save_name);
 						strcpy((char*) BROWSER_SAVE_BUFFER, hosts[selection].save_name);
 						*(int*) &gm_ClientModeFlags |= 0x40;
-						sprintf(savePath, s_6a3a54, ls_NetworkSavePath);
+						sprintf(savePath, "Gamedata\\network\\%s.SAV", ls_NetworkSavePath);
 						memset(&header2, 0, sizeof(header2));
-						stream = vfs_Tfopen(savePath, (int) str_rb, vfs_RootDir);
+						stream = vfs_Tfopen(savePath, (int) "rb", vfs_RootDir);
 						if (stream != 0) {
 							ls_LoadSavegameHeader((void*) stream, (char*) &header2);
 							CloseVfsStream(stream);

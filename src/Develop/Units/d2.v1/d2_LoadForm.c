@@ -18,7 +18,6 @@ extern int d2_WinBorderResourceId;
 extern int vfs_RootDir;
 extern char s_67d268[];
 extern char s_67d774[];
-extern char s_67d474[];
 
 void* vfs_Tfopen(const char* name, const char* mode, void* root);
 unsigned int vfs_ReadData(void* buf, unsigned int size, unsigned int count, void* stream);
@@ -348,7 +347,6 @@ int d2_LoadForm(short x, short y, char* name)
 extern char d2_Forms[];
 extern char d2_WindowElementIdView[];
 extern char d3_RasterHeightGrid[];
-extern char str_rb[];
 /* ADDRESS: GOLDTL 0x00470820 */
 /* ADDRESS: GOLDDETL 0x00463d60 */
 int d2_LoadForm(int posX, int posY, char* formName)
@@ -409,7 +407,7 @@ int d2_LoadForm(int posX, int posY, char* formName)
 		strcat(formPath, formName);
 		strcat(formPath, ".form");
 	}
-	form_stream_handle = (int) vfs_Tfopen(formPath, (char*) FORM_ADDR(((int) "rb"), str_rb), (void*) vfs_RootDir);
+	form_stream_handle = (int) vfs_Tfopen(formPath, (char*) FORM_ADDR(((int) "rb"), "rb"), (void*) vfs_RootDir);
 	if (!form_stream_handle) {
 		sprintf(error_message_buffer, s_67d774, formName);
 		return -1;
@@ -526,7 +524,7 @@ int d2_LoadForm(int posX, int posY, char* formName)
 					font_resource_id = d2_FindResourceByName((char*) form_record_base + 0xe90);
 				}
 				else {
-					font_resource_id = d2_FindResourceByName(s_67d474);
+					font_resource_id = d2_FindResourceByName("_FONT");
 				}
 				*(unsigned int*) (current_window_record + 0x28c) = font_resource_id;
 				if (*((char*) form_record_base + 0xed4)) {
@@ -663,7 +661,7 @@ int d2_LoadForm(int posX, int posY, char* formName)
 					font_resource_id = *(short*) ((char*) current_form_record + 0xe90);
 				}
 				else {
-					font_resource_id = d2_FindResourceByName(s_67d474);
+					font_resource_id = d2_FindResourceByName("_FONT");
 				}
 				*(int*) (current_window_record + 0x28c) = font_resource_id;
 				if (current_form_record[0x3a6] > 0) {

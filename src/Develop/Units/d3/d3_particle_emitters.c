@@ -114,7 +114,7 @@ typedef struct EMITTER_TEXTURE_INFO {
 #pragma data_seg(".text")
 #include <stdlib.h>
 extern const float d3_TwoPi;
-extern const float flt_inv_32767;
+static const float flt_inv_32767 = 3.051851e-5f;
 
 #define PARTICLE_STRIDE 0x54
 #if defined(REBREW_GOLD)
@@ -423,7 +423,7 @@ char d3_UpdateDriftEmitter(void* emitter_arg, unsigned int tick)
 			((D3_EMITTER_PARTICLE*) particle)->alpha.u8 = 0;
 			((D3_EMITTER_PARTICLE*) particle)->lastUpdateTick = tick;
 			scratch_vector[0] = (float) rand() * RAND_TO_UNIT_FLOAT - 0.5f;
-			scratch_vector[1] = (float) rand() * RAND_TO_UNIT_FLOAT - 0.5f;
+			scratch_vector[1] = ((float) rand() * RAND_TO_UNIT_FLOAT) - 0.5f;
 			scratch_vector[2] = 0.0f;
 			d3_NormalizeVector(scratch_vector);
 			if (!(((D3_PARTICLE_EMITTER*) emitter)->f_d4 & 0x60)) {

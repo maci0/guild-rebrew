@@ -1,5 +1,3 @@
-extern char str_special_CHOOSE_MISSION[];
-extern char str_ia_s_N[];
 /* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern char io_LastKeyScancode;
@@ -31,12 +29,12 @@ void d2_UpdateRadioGroup(int);
 void d2_DestroyForm(int);
 
 #if defined(REBREW_GOLD)
-#define MISSION_FORM str_special_CHOOSE_MISSION
-#define MISSION_TEXT str_ia_s_N
+#define MISSION_FORM "special\\CHOOSE_MISSION"
+#define MISSION_TEXT "%ia[%s]$N"
 #define MISSION_OBJECT(k) (*(int**) (*(char**) &d2_Controls + (k) * 0x2ec + 0x2e8))
 #else
-#define MISSION_FORM str_special_CHOOSE_MISSION
-#define MISSION_TEXT str_ia_s_N
+#define MISSION_FORM "special\\CHOOSE_MISSION"
+#define MISSION_TEXT "%ia[%s]$N"
 #define MISSION_OBJECT(k) (*(int**) &((D2_CONTROL_TL*) d2_Controls)[k].associated_object)
 #endif
 

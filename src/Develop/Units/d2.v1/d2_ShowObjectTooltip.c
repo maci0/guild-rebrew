@@ -65,12 +65,6 @@ typedef struct {
 	(((id) == 0x225 || (id) == 0x226 || (id) == 0x227 || (id) == 0x293 || (id) == 0x294 || (id) == 0x295) ? 1 : 0)
 #define IS_GROUP_1C1(id) (((id) == 0x1c1 || (id) == 0x1c2 || (id) == 0x1c3) ? 1 : 0)
 
-extern char s_6811b0[]; /* "$C" */
-extern char s_6a9a28[]; /* "%s$N" */
-extern char s_6a9a30[]; /* "%i %s$N" */
-extern char s_6a9a38[]; /* "ToolTip\\ToolTip_Objekte_Handelsgut" */
-extern char s_6a9a5c[]; /* "ToolTip\\ToolTip_Objekte_Waffen" */
-
 int* gm_LookupWeaponSpec(int);
 void d2_PositionControl(int, int, int);
 int d2_LoadForm(int, int, char*);
@@ -110,10 +104,10 @@ int d2_ShowObjectTooltip(int itemId)
 	rec = gm_LookupWeaponSpec(itemId);
 	def = g_item_def_table + itemId * 0x41;
 	if (rec != 0 && *rec != 0) {
-		win = d2_LoadForm(0, 0, s_6a9a5c);
+		win = d2_LoadForm(0, 0, "ToolTip\\ToolTip_Objekte_Waffen");
 	}
 	else {
-		win = d2_LoadForm(0, 0, s_6a9a38);
+		win = d2_LoadForm(0, 0, "ToolTip\\ToolTip_Objekte_Handelsgut");
 	}
 	d2_CenterDialogWindows(win);
 	w = &((D2_WIN*) d2_Windows)[D2_FORM_WIN0(win)];
@@ -177,7 +171,7 @@ int d2_ShowObjectTooltip(int itemId)
 		v = ((unsigned short*) (def + 0x26))[i];
 		if (val != 0) {
 			d2_AddWindowImage(0, n * 0x16 + 0x28, val + 0xdf, d2_CurrentWindowId, -2);
-			io_AppendText(s_6a9a30, v, val * 2 + 0x9a8);
+			io_AppendText("%i %s$N", v, val * 2 + 0x9a8);
 			n++;
 		}
 	}
@@ -188,7 +182,7 @@ int d2_ShowObjectTooltip(int itemId)
 		for (count = 0; count < 10; count++) {
 			if (((unsigned short*) gm_BuildingDefaultsTable[i].goods)[count] == itemId && itemId != 0x1cd) {
 				d2_AddWindowImage(6, n * 0x16 + 0x28, gm_BuildingDefaultsTable[i].kind + 0x427, d2_CurrentWindowId, -2);
-				io_AppendText(s_6a9a28, gm_BuildingDefaultsTable[i].kind * 0xe + 0x48e);
+				io_AppendText("%s$N", gm_BuildingDefaultsTable[i].kind * 0xe + 0x48e);
 				n++;
 			}
 		}
@@ -230,7 +224,7 @@ int d2_ShowObjectTooltip(int itemId)
 	for (i = 0; i < slot; i++) {
 		item = arr[i];
 		d2_AddWindowImage(6, n * 0x16 + 0x28, item + 0x427, d2_CurrentWindowId, -2);
-		io_AppendText(s_6a9a28, item * 0xe + 0x48e);
+		io_AppendText("%s$N", item * 0xe + 0x48e);
 		n++;
 	}
 	if (((itemId != 0x1c1 && itemId != 0x1c2 && itemId != 0x1c3 &&
@@ -239,11 +233,11 @@ int d2_ShowObjectTooltip(int itemId)
 		 itemId == 0x1c7) &&
 		(def[0] == 0x17 || def[0] == 0x25)) {
 		d2_AddWindowImage(6, n * 0x16 + 0x28, 0x444, d2_CurrentWindowId, -2);
-		io_AppendText(s_6a9a28, 0x624);
+		io_AppendText("%s$N", 0x624);
 		n++;
 	}
 	if (n == 0) {
-		io_AppendText((char*) ((int) s_6811b0));
+		io_AppendText("$C");
 	}
 	return win;
 }

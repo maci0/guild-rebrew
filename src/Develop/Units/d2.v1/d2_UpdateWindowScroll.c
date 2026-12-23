@@ -4,7 +4,6 @@
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/gold_window.h"
 extern GOLD_GUI_WINDOW d2_Windows[];
-extern float flt_0_01;
 
 typedef GOLD_GUI_WINDOW D2_SCROLL_STEP_WIN;
 typedef D2_CONTROL_GOLD D2_SCROLL_STEP_ENT;
@@ -145,7 +144,7 @@ y_axis:
 		slot = w->control[0];
 		ctl = SCROLL_ELEMENTS;
 		if (*((unsigned char*) &ctl[slot] + 0x88) & 1) {
-			SCROLL_X(w) = (float) (w->limit - w->height) * (100 - pos) * flt_0_01;
+			SCROLL_X(w) = (float) (w->limit - w->height) * (100 - pos) * 0.01f;
 		}
 		if (w->limit < w->height) {
 			d2_SetSlotVisibility(slot, 0);

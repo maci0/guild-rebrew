@@ -1,10 +1,9 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/Msx/msx.h"
 #include "Develop/Units/Msx/sbs_sample_entry.h"
 #include "Develop/Units/Msx/sbs_set_record.h"
 
 #include <string.h>
-extern char str_pct_lang[];
-#include "Develop/DieGildeAddOn/game/game_data.h"
 
 char* fopen(char* path, char* mode);
 int msx_AllocateSampleHandle(int handle, void* out);
@@ -42,7 +41,7 @@ int sbs_PlaySample(char* name, char* ext)
 			sbs_PreviewSampleData = 0;
 		}
 		strcpy(path, name);
-		found = strstr(path, str_pct_lang);
+		found = strstr(path, "%lang");
 		if (found != 0) {
 			*found = 0;
 			strcat(path, ext);
@@ -56,7 +55,7 @@ int sbs_PlaySample(char* name, char* ext)
 		if (sbs_PreviewSampleData == 0) {
 			goto fail;
 		}
-		file = fopen(path, str_rb);
+		file = fopen(path, "rb");
 		if (file != 0) {
 			if (fread(sbs_PreviewSampleData, size, 1, file) == 1) {
 				if (sbs_GetAudioFormat(name) == 1) {

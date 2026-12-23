@@ -118,8 +118,6 @@ int d2_UpdateRentGraveOptions(char* building, int unlockedCount, int unused, int
 }
 
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern char str_Locations_Friedhof_RentAGrave[];
-extern char str_pct_ia_brackets_s[];
 
 int d2_LoadForm(int, int, char*);
 void d2_SetOverlayAnimation(int, int);
@@ -146,7 +144,7 @@ int d2_RunRentGraveDialog(char* p, int a1, int a2)
 
 	sel = 0;
 	res = 0;
-	d = d2_LoadForm(0, 0, str_Locations_Friedhof_RentAGrave);
+	d = d2_LoadForm(0, 0, "Locations\\Friedhof\\RentAGrave");
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(d);
 	d2_SetForm(d, 0);
@@ -155,7 +153,7 @@ int d2_RunRentGraveDialog(char* p, int a1, int a2)
 	io_AppendText((char*) (0x4113), 0x4112);
 	d2_RefreshRentAGraveOptions(p, d, 2, ids, &sel);
 	d2_SetForm(d, 3);
-	back = d2_GetWindowListItem(d, 3, io_AppendText(str_pct_ia_brackets_s, 0x4119));
+	back = d2_GetWindowListItem(d, 3, io_AppendText("%ia[%s]", 0x4119));
 	d2_SetElementEnabled(back, d2_UpdateRentGraveOptions(p, a1, a2, ids, &sel));
 	d2_DialogButtonAction = -1;
 	do {

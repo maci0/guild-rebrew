@@ -40,7 +40,6 @@ extern char* d2_CurrentWindow;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 /* clang-format on */
-extern char str_privillegien_werbung1[22];
 
 int d2_LoadForm(int, int, char*);
 void d2_CenterDialogWindows(int);
@@ -77,7 +76,7 @@ int d2_RunWerbungSelectDialog(char* a0)
 
 	res = 2;
 	gm_FindWerbungCandidates(a0, &count, ids);
-	dlg = d2_LoadForm(0, 0, str_privillegien_werbung1);
+	dlg = d2_LoadForm(0, 0, "privillegien\\werbung1");
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 1);
 	io_AppendText((char*) (0x1ce3));

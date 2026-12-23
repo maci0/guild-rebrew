@@ -19,7 +19,6 @@ extern Win_1015f40 d2_Windows[0x60];
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
-extern char s_67d420[];
 
 /* clang-format off */
 #include "Develop/Units/Error/error_message.h"
@@ -39,7 +38,7 @@ int d2_AddWindowText(int x, int y, char* text, int win)
 		return -1;
 	}
 	if (w->count >= 0x180) {
-		ReportMessage(s_67d420);
+		ReportMessage("Too many objects on window!");
 		return -1;
 	}
 	id = d2_AllocateElement();

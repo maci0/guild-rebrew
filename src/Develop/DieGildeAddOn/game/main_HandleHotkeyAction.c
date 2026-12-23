@@ -17,7 +17,7 @@ void main_HandleHotkeyAction(void)
 {
 	int lvl;
 
-	lvl = (io_OptGameSpeed / 40 + flt_0_5);
+	lvl = (io_OptGameSpeed / 40 + 0.5f);
 	if (io_LastKeyScancode == 0 || d2_InsideBuildingActive == 1) {
 		return;
 	}

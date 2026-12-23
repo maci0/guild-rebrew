@@ -4,7 +4,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 /* clang-format on */
-extern char str_locations_zunfthaus_gildenkasse[];
 
 OBJECT_INSTANCE* gm_QueryEntities(int, int, int, int, int);
 int gm_SumQueryEntryValues(int, char);
@@ -25,7 +24,7 @@ void d2_ShowGildenkasseDialog(char* e)
 
 	r = gm_QueryEntities(*(int*) (e + 0x5d), 2, 6, 0, 0x115);
 	v = gm_SumQueryEntryValues(r->children, (*(char*) &gm_ActiveTownIndex));
-	h = d2_LoadForm(0, 0, str_locations_zunfthaus_gildenkasse);
+	h = d2_LoadForm(0, 0, "locations\\zunfthaus\\gildenkasse");
 	d2_CenterDialogWindows(h);
 	d2_SetForm(h, 1);
 	io_AppendText((char*) (0x1a0f), v);

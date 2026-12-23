@@ -12,7 +12,6 @@ struct D3_CANNON_CAMERA_NODE {
 };
 
 extern float d3_UnitAxisVectors[3];
-extern float flt_half_pi;
 
 extern void d3_SetObjectRotation(void*, float*);
 extern void d3_SetNodePosition(void*, float*);
@@ -44,8 +43,7 @@ extern int d2_GetControlValue(int);
 #define BARREL_BASE_POS_VA 0x665f28
 #define CAMERA_DISTANCE_VA 0x665f54
 #endif
-extern float flt_neg_twelfth_pi;
-extern float flt_quarter_pi;
+static const float flt_quarter_pi = 0.7853982f;
 /* ADDRESS: GOLDTL 0x00587a50 */
 /* ADDRESS: GOLDDETL 0x0056d710 */
 /* ADDRESS: GOLDDE 0x0057f0e0 */
@@ -84,7 +82,7 @@ void d3_UpdateCannonAimCamera(D2_CANNON_STATE* o)
 
 	p = (void**) d3_GetDefaultParticleColor();
 	TRANSPOSE_MATRIX(m, ((struct D3_CANNON_CAMERA_NODE*) o->f_98)->worldMatrix);
-	f = d3_WrapYawDelta((int) d3_UnitAxisVectors, (int) p) - flt_half_pi;
+	f = d3_WrapYawDelta((int) d3_UnitAxisVectors, (int) p) - 1.5707964f;
 	*(int*) &v[2] = i;
 	*(int*) &v[4] = i;
 	v[3] = f - o->f_14.f32;
@@ -117,7 +115,7 @@ void d3_UpdateCannonAimCamera(D2_CANNON_STATE* o)
 	v[5] = v[5] + 20.0f;
 
 	f = (v[0] - *(float*) CAMERA_MIN_PITCH_VA) / (*(float*) CANNON_MAX_PITCH_VA - *(float*) CAMERA_MIN_PITCH_VA);
-	d1 = (v[0] - flt_neg_twelfth_pi) / (flt_quarter_pi - flt_neg_twelfth_pi);
+	d1 = (v[0] - -0.2617994f) / (flt_quarter_pi - -0.2617994f);
 	iv_scale = (float) d2_GetControlValue(o->f_b4) * 0.01f;
 	v[5] = ((0.5f - 0.25f * iv_scale) * d1 * o->f_20 + f) * 30.0f + v[5];
 	z = o->f_2c;

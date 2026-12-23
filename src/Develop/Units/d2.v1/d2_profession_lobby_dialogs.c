@@ -14,7 +14,6 @@ typedef struct {
 extern char* g_14a5ad8[];
 extern char d2_PlayerProfession;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern char s_6a3f8c[];
 
 int d2_LoadForm(int, int, char*);
 void d2_CenterDialogWindows(int);
@@ -93,7 +92,7 @@ int d2_ChooseProfession(int a1)
 	types[8] = 13;
 	types[9] = 14;
 	types[10] = 15;
-	dlg = d2_LoadForm(0, 0, s_6a3f8c);
+	dlg = d2_LoadForm(0, 0, "Menu\\CHOOSEPROFESSION");
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 0);
 	io_AppendText((char*) (0x1afa));

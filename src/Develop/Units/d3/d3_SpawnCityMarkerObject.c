@@ -19,7 +19,6 @@ typedef struct {
 /* SIZE 0x228 */
 
 extern float d3_ZeroVec4[4];
-extern char str_dummy_s[9];
 
 char* _strupr(char*);
 int sprintf(char*, const char*, ...);
@@ -32,7 +31,7 @@ Obj* d3_CreateSceneModelObject(int, float*, float*, char*);
 void d3_ApplyObjectAnimation(Obj*, char*, int);
 #if defined(REBREW_GOLD)
 char d3_UpdateObjectLighting(char*);
-#define MARKER_FORMAT str_dummy_s
+#define MARKER_FORMAT "dummy_%s"
 #define MARKER_MODEL "sp_STADTPUNKT_K"
 #define MARKER_ANIMATION "sonstiges\\STADTPUNKT_ANM_K.baf"
 #else

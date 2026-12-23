@@ -9,7 +9,6 @@ extern int d2_DialogButtonAction;
 extern int d2_CurrentElementId;
 extern unsigned char g_slot_table[];
 extern char str_dollar_C[];
-extern char str_Locations_zigeuner_blutrache[29];
 extern int d2_DialogCloseRequested;
 extern char* txt_TextEntries[];
 
@@ -75,7 +74,7 @@ void d2_RunEhrerbietungDialog(char* entity)
 		d3_EndCameraAndUiMode();
 		return;
 	}
-	dialog = d2_LoadForm(0, 0, str_Locations_zigeuner_blutrache);
+	dialog = d2_LoadForm(0, 0, "Locations\\zigeuner\\blutrache");
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(dialog);
 	d2_SetForm(dialog, 0);

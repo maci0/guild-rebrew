@@ -41,7 +41,7 @@ int cm_ExChrGotoSceneObject(char* x, char* out)
 	s = 0;
 	d = 0;
 	id = -1;
-	sprintf(buf, str_sp_fmt_i, *(int*) (x + 0x10));
+	sprintf(buf, "sp_%i", *(int*) (x + 0x10));
 	o = ch_FindCharacterByName(buf);
 	if (o == 0) {
 		return 1;

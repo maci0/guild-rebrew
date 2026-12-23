@@ -109,7 +109,8 @@ char* d3_ComputeNodeBoundsBox(char* object, char* mesh, float* matrix)
 			point = *(float**) (slot + 0x48);
 			*(float*) slot = point[1] * matrix[4] + matrix[0] * point[0] + matrix[8] * point[2] + matrix[12];
 			*(float*) (slot + 4) = matrix[1] * point[0] + point[1] * matrix[5] + point[2] * matrix[9] + matrix[13];
-			*(float*) (slot + 8) = matrix[2] * point[0] + point[1] * matrix[6] + point[2] * matrix[10] + matrix[14];
+			*(float*) (slot + 8) =
+				((point[2] * matrix[10]) + matrix[14]) + (matrix[2] * point[0]) + (point[1] * matrix[6]);
 		}
 	}
 	return *(char**) mesh + *(int*) (mesh + 8) * 0x50;

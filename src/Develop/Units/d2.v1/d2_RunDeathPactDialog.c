@@ -6,7 +6,6 @@
 
 #include <string.h>
 extern char* txt_TextEntries[];
-extern char str_Locations_Friedhof_Friedhof[28];
 extern unsigned char g_entity_base[];
 struct D2_DEATH_PACT_MSG {
 	char pad0[4];
@@ -58,7 +57,7 @@ void d2_RunDeathPactDialog(char* gebaeude)
 	int sel;
 
 	d2_InitPlayerBar(gebaeude, 0);
-	dlg = d2_LoadForm(0, 0, str_Locations_Friedhof_Friedhof);
+	dlg = d2_LoadForm(0, 0, "Locations\\Friedhof\\Friedhof");
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 0);

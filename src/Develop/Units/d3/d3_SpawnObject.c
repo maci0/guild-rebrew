@@ -4,8 +4,6 @@
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/d3/d3_object_view_gold.h"
 /* clang-format on */
-extern char s_5fb698[];
-extern char s_5fb67c[];
 
 char* m_alloc(int size, char* tag);
 void strncpy(char* dst, char* src, int n);
@@ -16,9 +14,9 @@ char* d3_SpawnObject(int kind, char* name)
 {
 	char* o;
 
-	o = m_alloc(0x228, s_5fb698);
+	o = m_alloc(0x228, "d3:SpawnObject");
 	if (kind >= 5) {
-		((D3_OBJECT_VIEW_GOLD*) o)->f_1e8.p = m_alloc(0x1ac, s_5fb67c);
+		((D3_OBJECT_VIEW_GOLD*) o)->f_1e8.p = m_alloc(0x1ac, "d3:SpawnObject(lightinfo)");
 	}
 	d3_InitSceneObject(o);
 	if (kind >= 5) {
@@ -62,8 +60,6 @@ char* d3_SpawnObject(int kind, char* name)
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/d3/d3_object_view_tl.h"
 /* clang-format on */
-extern char s_67a3a0[];
-extern char s_67a384[];
 
 char* m_alloc(int size, char* tag);
 void strncpy(char* dst, char* src, int n);
@@ -74,9 +70,9 @@ char* d3_SpawnObject(int kind, char* name)
 {
 	char* o;
 
-	o = m_alloc(0x228, s_67a3a0);
+	o = m_alloc(0x228, "d3:SpawnObject");
 	if (kind >= 5) {
-		((D3_OBJECT_VIEW_TL*) o)->f_1e8.p = m_alloc(0x1ac, s_67a384);
+		((D3_OBJECT_VIEW_TL*) o)->f_1e8.p = m_alloc(0x1ac, "d3:SpawnObject(lightinfo)");
 		*(float*) (((D3_OBJECT_VIEW_TL*) o)->f_1e8.p + 0x1a0) = 1.0f;
 	}
 	d3_InitSceneObject(o);

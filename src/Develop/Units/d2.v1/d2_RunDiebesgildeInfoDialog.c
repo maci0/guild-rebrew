@@ -19,7 +19,6 @@ extern D2_RADIO_GROUP g_102cbc4[8];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern char str_locations_diebesgilde_diebesgilde_informationen[];
 
 int d2_LoadForm(int, int, char*);
 void d2_CenterDialogWindows(int);
@@ -51,7 +50,7 @@ void d2_DestroyForm(int);
 #define GUILD_ACTIVE(i) GUILD_CONTROL(i).value_02c
 #define GUILD_SELECTION(i) (((D2_RADIO_GROUP*) 0xfa5aa4)[i].sel)
 #else
-#define GUILD_FORM str_locations_diebesgilde_diebesgilde_informationen
+#define GUILD_FORM "locations\\diebesgilde\\diebesgilde_informationen"
 #define GUILD_CLEAR str_dollar_C
 #define GUILD_WINDOW d2_CurrentWindowId
 #define GUILD_CHILD d2_GetFormWindow

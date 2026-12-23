@@ -22,8 +22,6 @@ int io_AppendText(char*, ...);
 extern void gm_AddTime(void*, int, int, int);
 extern int d3snd_PlaySoundEffect(int, int, char*, int);
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char str_Berufe_Messagebox_Meisterpruefung[34];
-extern char str_NACHRICHTEN_HS_28[19];
 #if defined(REBREW_GOLD)
 #define INVITATION_ACCEPT_ACTION 0
 #else
@@ -98,7 +96,7 @@ void he_RunInvitation(char* action)
 	}
 	switch (((HE_ACTION_RECORD*) invitation_action)->action_state) {
 	case 0:
-		d2_CreateActionPopupSlot(invitation_action, 0, 0, str_Berufe_Messagebox_Meisterpruefung, 0x5ec);
+		d2_CreateActionPopupSlot(invitation_action, 0, 0, "Berufe\\Messagebox_Meisterpruefung", 0x5ec);
 		if (*(int*) (invitation_action + 0x74) == 0) {
 			he_FreeAction(invitation_action);
 			return;
@@ -128,7 +126,7 @@ void he_RunInvitation(char* action)
 		*(pos14_7f4c00*) (invitation_action + 0x44) = gm_GameTime;
 		*(pos14_7f4c00*) (invitation_action + 0x52) = gm_GameTime;
 		gm_AddTime(invitation_action + 0x52, 0x18, 0, 0);
-		d3snd_PlaySoundEffect(-7, 0, str_NACHRICHTEN_HS_28, 0);
+		d3snd_PlaySoundEffect(-7, 0, "_NACHRICHTEN_HS_28", 0);
 		(((HE_ACTION_RECORD*) invitation_action)->action_state)++;
 		return;
 	case 1:

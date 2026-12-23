@@ -1,10 +1,7 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
-extern char s_6a5b84[];
-extern char s_6a5b8c[];
-#include "Develop/DieGildeAddOn/game/game_data.h"
-extern float flt_0_8;
 extern float g_6640b4;
 extern char* lpGebaeudePROT;
 extern char* lpGebaeudeINST;
@@ -123,13 +120,13 @@ void he_RunPlagueEvent(char* ev)
 			*(unsigned int*) (ev + 0x84) = cm_SendSetHE(-1, ev);
 			return;
 		}
-		io_FormatTextBuffer(buf, s_6a5b8c, rec);
+		io_FormatTextBuffer(buf, "EvtPest: next target = %G", rec);
 		count = 0;
 		for (i = 0; i < 4; i++) {
 			p = gm_LookupEntityRecordById(*(unsigned int*) (ev + 0xbc + i * 4));
 			if (p) {
 				cm_SendCancelCharacterActions(*(unsigned int*) ((char*) p + 4));
-				ch_StartMovement(*(unsigned int*) ((char*) p + 4), rec->entity_id.u32, -1, 0, 1, s_6a5b84);
+				ch_StartMovement(*(unsigned int*) ((char*) p + 4), rec->entity_id.u32, -1, 0, 1, "Pest");
 				count++;
 			}
 		}
@@ -183,7 +180,7 @@ void he_RunPlagueEvent(char* ev)
 				goto after_scan;
 			}
 			f = gm_RandomFloat01Squared();
-			if (f > flt_0_8) {
+			if (f > 0.8f) {
 				f = 1.0f;
 			}
 			f = f * nent;
@@ -237,7 +234,7 @@ void he_RunPlagueEvent(char* ev)
 				p = gm_LookupEntityRecordById(*(unsigned int*) (ev + 0xbc + i * 4));
 				if (p) {
 					cm_SendCancelCharacterActions(*(unsigned int*) ((char*) p + 4));
-					ch_StartMovement(*(unsigned int*) ((char*) p + 4), rec->entity_id.u32, -1, 0, 1, s_6a5b84);
+					ch_StartMovement(*(unsigned int*) ((char*) p + 4), rec->entity_id.u32, -1, 0, 1, "Pest");
 					count++;
 				}
 			}

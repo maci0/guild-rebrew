@@ -39,7 +39,6 @@ extern char* d2_InteriorBuilding;
 extern int io_RightButtonReleased;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern pos14_7f4c00 gm_GameTime;
-extern char s_6aa490[];
 
 int d2_ShowModalMessageBox(int, int);
 int d2_LoadForm(int, int, char*);
@@ -76,7 +75,7 @@ int d2_RunTaschendiebstahlDialog(int unused, char* param)
 	Player* slot;
 
 	flag = 0;
-	dlg = d2_LoadForm(0, 0, s_6aa490);
+	dlg = d2_LoadForm(0, 0, "locations\\diebesgilde\\taschendiebstahl");
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 1);

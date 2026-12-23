@@ -17,7 +17,6 @@ typedef struct BmpInfo {
 	int clr_important;
 } BmpInfo;
 
-extern char s_6750e8[];
 /* clang-format off */
 #include <stdlib.h>
 #include <string.h>
@@ -55,7 +54,7 @@ int d2_ReadBmp24Dimensions(const char* name)
 	BmpInfo bi;
 	FILE* f;
 
-	f = fopen(name, s_6750e8);
+	f = fopen(name, "rb");
 	if (f) {
 		fseek(f, 14, SEEK_SET);
 		fread(&bi, 1, 0x28, f);

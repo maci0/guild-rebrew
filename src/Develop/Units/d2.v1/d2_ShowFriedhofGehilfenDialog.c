@@ -15,9 +15,6 @@ typedef struct {
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 /* clang-format on */
-extern char s_6a9748[];
-extern char s_6a9714[];
-extern char s_6a96d8[];
 
 int gv_CanHireGraveyardWorker(int, int*);
 void io_FormatTextBuffer(void*, int, ...);
@@ -61,7 +58,7 @@ int d2_ShowFriedhofGehilfenDialog(int a1, Req* request)
 		}
 		return 0;
 	}
-	dlg = d2_LoadForm(0, 0, (int) s_6a96d8);
+	dlg = d2_LoadForm(0, 0, (int) "Locations\\Friedhof\\Friedhof");
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 0);
@@ -89,8 +86,8 @@ int d2_ShowFriedhofGehilfenDialog(int a1, Req* request)
 					}
 					p = cm_GetCommandResult(h);
 					if (p != 0) {
-						sprintf(line, s_6a9748, *(int*) (p + 4));
-						id = evt_LoadGfxScript(s_6a9714);
+						sprintf(line, "sp_%u", *(int*) (p + 4));
+						id = evt_LoadGfxScript("LOCATIONS\\FRIEDHOF\\Gehilfen_erschaffen_FRIEDHOF.esc");
 						evt_CallScriptFunction(id, 1, line);
 					}
 					result = 1;

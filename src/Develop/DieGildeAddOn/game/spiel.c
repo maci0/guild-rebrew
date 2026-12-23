@@ -2529,7 +2529,8 @@ int gm_AddObjekt(int parent_entity_id, int object_type, int amount)
 }
 #endif
 #if !defined(REBREW_SERVER)
-extern char str_gm_AddObjekt_Parent_not_found_ObjProt_i_Meng[];
+static char str_gm_AddObjekt_Parent_not_found_ObjProt_i_Meng[] =
+	"gm_AddObjekt(): Parent not found. ObjProt:%i Menge:%i";
 #if defined(__clang__)
 #else
 #endif

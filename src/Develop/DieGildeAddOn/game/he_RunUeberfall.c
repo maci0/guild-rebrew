@@ -2,9 +2,6 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/Units/d3/d3_object.h"
-
-extern char str_Ueberfall[9];
-
 #include "Develop/client_types.h"
 
 #include <string.h>
@@ -100,7 +97,15 @@ void he_RunUeberfall(char* obj)
 					rec = (ENTITY_SLOT*) gm_LookupEntityRecordById(*(int*) iter);
 					if (rec != 0) {
 						he_AssignActionSlot(0, 0, rec->entity_index.u16, obj);
-						ch_StartMovement(*(int*) iter, -1, -1, obj + 0xac, 1, str_Ueberfall);
+						ch_StartMovement(
+							*(int*) iter,
+							-1,
+							-1,
+							obj + 0xac,
+							1,
+							"\xdc"
+							"berfall"
+						);
 						((HE_ACTION_RECORD*) obj)->f_e4 += rec->slot_name.u8[2];
 						count++;
 					}
@@ -156,7 +161,15 @@ void he_RunUeberfall(char* obj)
 					rec = (ENTITY_SLOT*) gm_LookupEntityRecordById(*(int*) iter);
 					if (rec != 0) {
 						if (ent != 0) {
-							ch_StartMovement(rec->entity_id.s32, *(int*) (ent + 1), -1, 0, 0, str_Ueberfall);
+							ch_StartMovement(
+								rec->entity_id.s32,
+								*(int*) (ent + 1),
+								-1,
+								0,
+								0,
+								"\xdc"
+								"berfall"
+							);
 						}
 						he_AssignActionSlot(0, 0, rec->entity_index.u16, 0);
 					}

@@ -15,7 +15,7 @@
 /* clang-format off */
 #include <string.h>
 /* clang-format on */
-extern float flt_4_0;
+static const float flt_4_0 = 4.0f;
 
 typedef int i32;
 typedef unsigned int u32;
@@ -277,7 +277,7 @@ void ai_SpawnRoundImmigrants(void)
 				int two = 2;
 				ergebnis = (int*) cm_GetCommandResult(befehl_id);
 				cm_RequestMoveCredits(ergebnis[1], -1, gm_ActiveTownIndex, kredit_betrag);
-				cm_BeginPacketFieldDelta((char*) ergebnis,ergebnis[1]);
+				cm_BeginPacketFieldDelta((char*) ergebnis, ergebnis[1]);
 				cm_AppendPacketFieldDelta(1, 1, 0xd, (char*) &two);
 				cm_RequestChangeAttribute();
 			}
@@ -426,7 +426,7 @@ void ai_SpawnRoundImmigrants(void)
 				int two = 2;
 				ergebnis = (int*) cm_GetCommandResult(befehl_id);
 				cm_RequestMoveCredits(ergebnis[1], -1, gm_ActiveTownIndex, kredit_betrag);
-				cm_BeginPacketFieldDelta((char*) ergebnis,ergebnis[1]);
+				cm_BeginPacketFieldDelta((char*) ergebnis, ergebnis[1]);
 				cm_AppendPacketFieldDelta(1, 1, 0xd, (char*) &two);
 				cm_RequestChangeAttribute();
 			}
@@ -531,7 +531,7 @@ void ai_SpawnRoundImmigrants(void)
 				int two = 2;
 				ergebnis = (int*) cm_GetCommandResult(befehl_id);
 				cm_RequestMoveCredits(ergebnis[1], -1, gm_ActiveTownIndex, kredit_betrag);
-				cm_BeginPacketFieldDelta((char*) ergebnis,ergebnis[1]);
+				cm_BeginPacketFieldDelta((char*) ergebnis, ergebnis[1]);
 				cm_AppendPacketFieldDelta(1, 1, 0xd, (char*) &two);
 				cm_RequestChangeAttribute();
 			}
@@ -619,7 +619,8 @@ void ai_SpawnRoundImmigrants(void)
 							besitzer_id = *(u2*) (gebaeude_rec + 0x27);
 							if ((besitzer_id == 0xffff) || (besitzer_id == *(u2*) gm_CityEntity)) {
 								kredit_betrag = gm_CalculateGebaeudeValue(gebaeude_rec, 0x64) * 2;
-								stufe = gm_GetRangeStatId(7, (u32) ((BuildingProtoEntry*) proto_eintrag)->level * 2 - 1);
+								stufe =
+									gm_GetRangeStatId(7, (u32) ((BuildingProtoEntry*) proto_eintrag)->level * 2 - 1);
 								break;
 							}
 						}
@@ -666,7 +667,7 @@ void ai_SpawnRoundImmigrants(void)
 				int two = 2;
 				ergebnis = (int*) cm_GetCommandResult(befehl_id);
 				cm_RequestMoveCredits(ergebnis[1], -1, gm_ActiveTownIndex, kredit_betrag);
-				cm_BeginPacketFieldDelta((char*) ergebnis,ergebnis[1]);
+				cm_BeginPacketFieldDelta((char*) ergebnis, ergebnis[1]);
 				cm_AppendPacketFieldDelta(1, 1, 0xd, (char*) &two);
 				cm_AppendPacketFieldDelta(1, 1, 0xc, (char*) &vorrat);
 				cm_RequestChangeAttribute();
@@ -787,7 +788,7 @@ void ai_SpawnRoundImmigrants(void)
 				int two = 2;
 				ergebnis = (int*) cm_GetCommandResult(befehl_id);
 				cm_RequestMoveCredits(ergebnis[1], -1, gm_ActiveTownIndex, kredit_betrag);
-				cm_BeginPacketFieldDelta((char*) ergebnis,ergebnis[1]);
+				cm_BeginPacketFieldDelta((char*) ergebnis, ergebnis[1]);
 				cm_AppendPacketFieldDelta(1, 1, 0xd, (char*) &two);
 				cm_RequestChangeAttribute();
 			}

@@ -24,7 +24,6 @@ extern unsigned char gm_ActiveTownIndex;             /* 0x00773d75 */
 #include "Develop/Units/d2.v1/d2_gui_control.h"
 extern int d2_TrainingRowCount; /* 0x00775334 */
 extern int main_LoopFlags;      /* 0x007e46ac */
-extern char s_6ac7b0[];         /* 0x006ac7b0 */
 
 int d2_CheckOwnerBlocked(int);
 OBJECT_INSTANCE* gm_QueryEntities(int, int, int, int, int);
@@ -90,7 +89,7 @@ void d2_RunEquipmentDialog(int building_record)
 		d2_ShowModalMessageBox(g_14aba98, 0);
 		return;
 	}
-	dialog_id = d2_LoadForm(0, 0, s_6ac7b0);
+	dialog_id = d2_LoadForm(0, 0, "locations\\diebesgilde\\diebesgilde_equipment");
 	d2_CenterDialogWindows(dialog_id);
 	d2_SetForm(dialog_id, 3);
 	io_AppendText((char*) (0x19db));

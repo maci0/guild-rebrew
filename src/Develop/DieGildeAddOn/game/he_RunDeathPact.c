@@ -47,7 +47,6 @@ typedef struct Msg578 {
 } Msg578;
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char str_PAKT_MIT_DEM_TOD[17];
 
 #define ADDR_7F4E6C ((int) gm_EntitySlotTable + 0x1cc)
 /* ADDRESS: GOLDTL 0x00578ed0 */
@@ -83,14 +82,7 @@ void he_RunDeathPact(char* event)
 					((HE_ACTION_RECORD*) event)->action_state = -1;
 					break;
 				}
-				ch_StartMovement(
-					((HE_ACTION_RECORD*) event)->f_ac.s32,
-					*(int*) (e + 1),
-					-1,
-					0,
-					1,
-					str_PAKT_MIT_DEM_TOD
-				);
+				ch_StartMovement(((HE_ACTION_RECORD*) event)->f_ac.s32, *(int*) (e + 1), -1, 0, 1, "PAKT MIT DEM TOD");
 				((HE_ACTION_RECORD*) event)->action_state += 1;
 				return;
 			case 2:
@@ -168,14 +160,7 @@ void he_RunDeathPact(char* event)
 					goto fail_state;
 				}
 				e = (char*) *(int*) (e + 0x16c);
-				ch_StartMovement(
-					((HE_ACTION_RECORD*) event)->f_ac.s32,
-					*(int*) (e + 1),
-					-1,
-					0,
-					0,
-					str_PAKT_MIT_DEM_TOD
-				);
+				ch_StartMovement(((HE_ACTION_RECORD*) event)->f_ac.s32, *(int*) (e + 1), -1, 0, 0, "PAKT MIT DEM TOD");
 				((HE_ACTION_RECORD*) event)->action_state += 1;
 				return;
 			case 4:

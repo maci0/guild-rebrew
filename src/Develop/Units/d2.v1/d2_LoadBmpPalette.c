@@ -24,8 +24,6 @@ typedef struct Quad {
 } Quad;
 /* SIZE 4 */
 
-extern char s_6750e8[];
-
 /* ADDRESS: GOLDTL 0x004753f0 */
 void d2_LoadBmpPalette(const char* name, unsigned char* pal)
 {
@@ -35,7 +33,7 @@ void d2_LoadBmpPalette(const char* name, unsigned char* pal)
 	int i;
 
 	memset(pal, 0, 0x300);
-	f = fopen(name, s_6750e8);
+	f = fopen(name, "rb");
 	if (!f) {
 		return;
 	}

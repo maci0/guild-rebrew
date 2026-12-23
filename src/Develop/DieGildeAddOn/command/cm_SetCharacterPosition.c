@@ -14,7 +14,7 @@ int cm_SetCharacterPosition(char* packet, char* result)
 	char character_name[0x80];
 	char* character;
 
-	sprintf(character_name, str_sp_fmt_i, *(int*) (packet + 0x10));
+	sprintf(character_name, "sp_%i", *(int*) (packet + 0x10));
 	character = ch_FindCharacterByName(character_name);
 	if (character == 0) {
 		return 1;

@@ -14,8 +14,6 @@ typedef struct {
 extern char* lpObjektePROT;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
-extern double dbl_0_0025;
-extern double dbl_0_0005;
 
 #if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x00502450 */
@@ -31,9 +29,9 @@ int gm_CalcTownSlotTargetStock(int a, int b)
 		return 0;
 	}
 	if (a == 0) {
-		return (gm_CityPopulation * gm_SeasonTable[0].slots[b].unk_08 * dbl_0_0025 + 0.5);
+		return (gm_CityPopulation * gm_SeasonTable[0].slots[b].unk_08 * 0.0025 + 0.5);
 	}
-	return (gm_SeasonTable[a].unk_00 * gm_SeasonTable[a].slots[b].unk_08 * dbl_0_0005);
+	return (gm_SeasonTable[a].unk_00 * gm_SeasonTable[a].slots[b].unk_08 * 0.0005);
 }
 #endif
 

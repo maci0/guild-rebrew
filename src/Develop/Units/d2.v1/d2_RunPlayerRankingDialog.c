@@ -28,10 +28,6 @@ typedef struct {
 	House* house;
 } Slot;
 
-extern char s_6acc18[];
-extern char s_6acc08[];
-extern char s_6a9680[];
-extern char s_67d444[];
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
 void gm_RankPlayers(int*, Entry*);
@@ -80,10 +76,10 @@ void d2_RunPlayerRankingDialog(void)
 	}
 	d2_DispatchTutorialInput(10, 0, 0, 0);
 	if (count <= 6) {
-		dlg = d2_LoadForm(0, 0, s_6acc18);
+		dlg = d2_LoadForm(0, 0, "panel\\pcompare4plus6");
 	}
 	else {
-		dlg = d2_LoadForm(0, 0, s_6acc08);
+		dlg = d2_LoadForm(0, 0, "panel\\pcompare8");
 	}
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(dlg);
@@ -101,7 +97,7 @@ void d2_RunPlayerRankingDialog(void)
 		(*&((D2_CONTROL_TL*) d2_Controls)[h].value_05c) = 1;
 		(*&((D2_CONTROL_TL*) d2_Controls)[h].flags_1d0) = 3;
 		(*(House**) &((D2_CONTROL_TL*) d2_Controls)[h].associated_object) = &((House*) gm_EntitySlotTable)[list[i].id];
-		io_FormatTextBuffer(text, (int) s_6a9680, list[i].id);
+		io_FormatTextBuffer(text, (int) "%1N3", list[i].id);
 		d2_ShowCenteredText(text, 0x36, (count <= 4 ? 0x50 : 0x3a) * i + (count <= 4 ? 0x14 : 2) + 0x22, 0x12c, 0x56);
 		v = MIN(MAX(((House*) gm_EntitySlotTable)[list[i].id].f54 - 0x59a, 0), 7);
 		h = d2_AddWindowValueGauge(
@@ -115,7 +111,7 @@ void d2_RunPlayerRankingDialog(void)
 			d2_CurrentWindowId
 		);
 		d2_SetElementValue(h, 0, 0x64, fl);
-		io_FormatTextBuffer(text, (int) s_67d444, list[i].f20);
+		io_FormatTextBuffer(text, (int) "%i", list[i].f20);
 		d2_ShowCenteredText(text, 0x1f4, (count <= 4 ? 0x50 : 0x3a) * i + (count <= 4 ? 0x14 : 2), 0xc8, 0x55);
 	}
 	d2_DialogButtonAction = -1;

@@ -96,33 +96,6 @@ extern int d2_ExtraSymbolsResourceId;
 extern int d2_HeadlineGoldBigResourceId;
 extern int d3_ScreenWidth;
 extern int d3_ScreenHeight;
-extern float flt_0_00125;
-extern char s_67d474[];
-extern char s_67d5c8[];
-extern char s_67d5dc[];
-extern char s_67d5ec[];
-extern char s_67d5fc[];
-extern char s_67d604[];
-extern char s_67d618[];
-extern char s_67d624[];
-extern char s_67d638[];
-extern char s_67d648[];
-extern char s_67d654[];
-extern char s_67d67c[];
-extern char s_67d684[];
-extern char s_67d690[];
-extern char s_67d6ac[];
-extern char s_67d6d4[];
-extern char s_67d6f4[];
-extern char s_67d700[];
-extern char s_67d718[];
-extern char s_67d72c[];
-extern char s_67d740[];
-extern char s_67d754[];
-extern char s_67d760[];
-extern char s_67d768[];
-extern char s_6750e8[];
-extern char s_679070[];
 
 char* m_alloc(int size, const char* tag);
 int ReportMessage(const char* text);
@@ -311,13 +284,13 @@ int d2_Open(int windowHandle, int screenWidth, int screenHeight, char* projectNa
 	int j;
 
 	d2_MainHwnd = 0;
-	d2_ZOrderStack = (void**) m_alloc(d2_ELEMENT_CAPACITY * 4, s_67d768);
-	d2_Controls = m_alloc(d2_ELEMENT_CAPACITY * 0x2f4, s_67d760);
-	d2_FileObjTable = m_alloc(0x2a000, s_67d754);
-	d2_DirtyRectBuffers = m_alloc(d2_ELEMENT_CAPACITY * 0x10, s_67d740);
-	d2_RedrawInfo1 = m_alloc(d2_ELEMENT_CAPACITY * 0x10, s_67d72c);
-	d2_RedrawInfo2 = m_alloc(d2_ELEMENT_CAPACITY * 0x10, s_67d718);
-	d2_DirtyRects = m_alloc(d2_ELEMENT_CAPACITY * 0x14, s_67d700);
+	d2_ZOrderStack = (void**) m_alloc(d2_ELEMENT_CAPACITY * 4, "d2:zorder");
+	d2_Controls = m_alloc(d2_ELEMENT_CAPACITY * 0x2f4, "d2:obj");
+	d2_FileObjTable = m_alloc(0x2a000, "d2:fileobj");
+	d2_DirtyRectBuffers = m_alloc(d2_ELEMENT_CAPACITY * 0x10, "d2:d2_RedrawInfo0");
+	d2_RedrawInfo1 = m_alloc(d2_ELEMENT_CAPACITY * 0x10, "d2:d2_RedrawInfo1");
+	d2_RedrawInfo2 = m_alloc(d2_ELEMENT_CAPACITY * 0x10, "d2:d2_RedrawInfo2");
+	d2_DirtyRects = m_alloc(d2_ELEMENT_CAPACITY * 0x14, "d2:RedrawInfoVirtual");
 	d2_MaxTextureSize = d3_MaxTextureWidth;
 	if (!(d3_MaxTextureWidth < d3_CapsMaxTextureDim)) {
 		d2_MaxTextureSize = d3_CapsMaxTextureDim;
@@ -349,7 +322,7 @@ int d2_Open(int windowHandle, int screenWidth, int screenHeight, char* projectNa
 	if (d2_ResourceFile) {
 		return 0;
 	}
-	sprintf(path, s_67d6f4, projectName, resourceSubpath);
+	sprintf(path, "%sgfx\\%s", projectName, resourceSubpath);
 	i = 0;
 	do {
 		c = path[i];
@@ -366,23 +339,23 @@ int d2_Open(int windowHandle, int screenWidth, int screenHeight, char* projectNa
 	if (p) {
 		p[1] = 0;
 	}
-	d2_ResourceFile = fopen(path, s_6750e8);
+	d2_ResourceFile = fopen(path, "rb");
 	if (d2_ResourceFile == 0) {
-		sprintf(message, s_67d6d4, path);
+		sprintf(message, "Could not open graphicfile:%s", path);
 		return 0;
 	}
 	fread(&d2_ResourceCount, 4, 1, d2_ResourceFile);
 	if (0x800 < d2_ResourceCount) {
 		fclose(d2_ResourceFile);
-		ReportMessage(s_67d6ac);
+		ReportMessage("d2_Open:Too many Objects in GFX-File...");
 		return 0;
 	}
 	for (i = 0; i < d2_ResourceCount; i++) {
 		fread(d2_FileObjTable + i * 0x54, 0x54, 1, d2_ResourceFile);
 	}
 	fclose(d2_ResourceFile);
-	sprintf(path, s_67d690, projectName);
-	d2_ResourceFile = fopen(path, s_679070);
+	sprintf(path, "%sgfx\\no_compression.ini", projectName);
+	d2_ResourceFile = fopen(path, "rt");
 	if (d2_ResourceFile) {
 		d2_ExcludedShapeCount = 0;
 		fseek(d2_ResourceFile, 0, 0);
@@ -404,7 +377,7 @@ int d2_Open(int windowHandle, int screenWidth, int screenHeight, char* projectNa
 				d2_ExcludedShapeCount++;
 			}
 		} while (!(*(unsigned char*) ((char*) d2_ResourceFile + 0xc) & 0x10));
-		d2_ExcludedShapeNames = m_alloc(d2_ExcludedShapeCount * 0x30, s_67d684);
+		d2_ExcludedShapeNames = m_alloc(d2_ExcludedShapeCount * 0x30, "d2:compinfo");
 		fseek(d2_ResourceFile, 0, 0);
 		d2_ExcludedShapeCount = 0;
 		do {
@@ -440,7 +413,7 @@ int d2_Open(int windowHandle, int screenWidth, int screenHeight, char* projectNa
 			d2_Show(i, 0);
 		}
 	}
-	d2_UiScale = (float) screenWidth * flt_0_00125;
+	d2_UiScale = (float) screenWidth * 0.00125f;
 	if (screenWidth == 0x320) {
 		d2_ResourceResolutionTier = 0;
 	}
@@ -494,21 +467,21 @@ int d2_Open(int windowHandle, int screenWidth, int screenHeight, char* projectNa
 		}
 	}
 	d2_UnlockSurface((int) d2_WhiteSurface);
-	d2_SelectFont(d2_FindResourceByName(s_67d474));
-	d2_BlackTexture = d3_LoadTextureWithDefaultTint(s_67d67c, 0);
+	d2_SelectFont(d2_FindResourceByName("_FONT"));
+	d2_BlackTexture = d3_LoadTextureWithDefaultTint("BLACK", 0);
 	if (d2_BlackTexture == 0) {
-		ReportMessage(s_67d654);
+		ReportMessage("d2_Open: Could not init transparency...");
 	}
-	d2_WinIconsResourceId = d2_FindResourceByName(s_67d648);
-	d2_SliderInputResourceId = d2_FindResourceByName(s_67d638);
-	d2_DefaultFont = d2_FindResourceByName(s_67d474);
-	d2_ButtonPulldownResourceId = d2_FindResourceByName(s_67d624);
-	d2_WinBorderResourceId = d2_FindResourceByName(s_67d618);
-	d2_WinBorderPergaResourceId = d2_FindResourceByName(s_67d604);
-	d2_MiscResourceId = d2_FindResourceByName(s_67d5fc);
-	d2_MouseCursorResourceId = d2_FindResourceByName(s_67d5ec);
-	d2_ExtraSymbolsResourceId = d2_FindResourceByName(s_67d5dc);
-	d2_HeadlineGoldBigResourceId = d2_FindResourceByName(s_67d5c8);
+	d2_WinIconsResourceId = d2_FindResourceByName("_WIN_ICONS");
+	d2_SliderInputResourceId = d2_FindResourceByName("_SLIDER_INPUT");
+	d2_DefaultFont = d2_FindResourceByName("_FONT");
+	d2_ButtonPulldownResourceId = d2_FindResourceByName("_BUTTON_PULLDOWN");
+	d2_WinBorderResourceId = d2_FindResourceByName("_WIN_BORDER");
+	d2_WinBorderPergaResourceId = d2_FindResourceByName("_WIN_BORDER_PERGA");
+	d2_MiscResourceId = d2_FindResourceByName("_MISC");
+	d2_MouseCursorResourceId = d2_FindResourceByName("_MOUSE_CURSOR");
+	d2_ExtraSymbolsResourceId = d2_FindResourceByName("_EXTRA_SYMBOLS");
+	d2_HeadlineGoldBigResourceId = d2_FindResourceByName("_HEADLINE_GOLD_BIG");
 	return 1;
 #endif
 }

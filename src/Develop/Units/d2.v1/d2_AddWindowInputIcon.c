@@ -1,7 +1,6 @@
 /* clang-format off */
 #include "Develop/Units/d2.v1/d2_win.h"
 /* clang-format on */
-extern char str_Too_many_objects_on_window[28];
 
 /* SIZE 0x3cc */
 
@@ -23,7 +22,6 @@ extern Win_1015f40 d2_Windows[0x60];
 #endif
 extern Tex_102d278 g_102d278[];
 extern Tex_102d278 g_fa6158[];
-extern char s_67d420[];
 
 /* clang-format off */
 #include "Develop/Units/Error/error_message.h"
@@ -79,7 +77,7 @@ int d2_AddWindowInputIcon(int x, int y, int width, int height, int flags, int wi
 		return -1;
 	}
 	if (par->count >= 0x180) {
-		ReportMessage(str_Too_many_objects_on_window);
+		ReportMessage("Too many objects on window!");
 		return -1;
 	}
 	id = d2_OpenInputIcon(par->left + x, par->top - par->scroll_y + y, width, height, flags);
@@ -105,7 +103,7 @@ int d2_AddWindowInputIcon(int x, int y, int width, int height, int flags, int wi
 		return -1;
 	}
 	if (par->count >= 0x180) {
-		ReportMessage(s_67d420);
+		ReportMessage("Too many objects on window!");
 		return -1;
 	}
 	id = d2_OpenInputIcon(par->left + x, par->top - (*(int*) &par->pad3c[0x21c]) + y, width, height, flags);

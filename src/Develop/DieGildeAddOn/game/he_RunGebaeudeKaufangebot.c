@@ -12,8 +12,6 @@ extern char* lpGebaeudePROT;
 extern unsigned char gm_ActiveTownIndex;
 extern int he_ActivePromptActorId;
 extern int gm_GameTime;
-extern double dbl_1_5;
-extern float flt_0_01;
 extern char gm_EntityIdField[];
 extern char gm_EntitySlotTable[];
 extern int gm_SlotTableKindView[768];
@@ -126,8 +124,8 @@ void he_RunGebaeudeKaufangebot(char* e)
 				f = 1.6f;
 			}
 		}
-		favor = gm_CalcEntityFavor(q->entity_index.u16, p->owner_slot_index.u16, 1) * flt_0_01;
-		f = (dbl_1_5 - favor) * f;
+		favor = gm_CalcEntityFavor(q->entity_index.u16, p->owner_slot_index.u16, 1) * 0.01f;
+		f = (1.5 - favor) * f;
 		if (((HE_ACTION_RECORD*) e)->f_b0 > f * n) {
 			io_FormatTextBuffer(buf, 0x17e9, p->slot_index.u16, p);
 			he_MessageBoxQuickjump(q->entity_id.s32, -1, buf, 0, 0x5ec, p->entity_id.s32, -1, 0, 0);

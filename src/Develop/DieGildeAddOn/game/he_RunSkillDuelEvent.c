@@ -131,7 +131,6 @@ void he_RunSkillDuelEvent(char* action_record)
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern char str_NACHRICHTEN_HS_20[];
 #include "Develop/client_types.h"
 
 unsigned short* gm_LookupEntityRecordById(int);
@@ -178,7 +177,7 @@ void he_RunSkillDuelEvent(char* action_record)
 	}
 	switch (((HE_ACTION_RECORD*) duel_action)->action_state) {
 	case 0:
-		d2_CreateActionPopupSlot(duel_action, 0, 0, (char*) ((int) &str_NACHRICHTEN_HS_20 + 0x14), 0x5ec);
+		d2_CreateActionPopupSlot(duel_action, 0, 0, "Berufe\\Messagebox_Meisterpruefung", 0x5ec);
 		if (*(int*) (duel_action + 0x74) == 0) {
 			he_FreeAction(duel_action);
 			return;
@@ -188,7 +187,7 @@ void he_RunSkillDuelEvent(char* action_record)
 		*(pos14_7f4c00*) (duel_action + 0x44) = gm_GameTime;
 		*(pos14_7f4c00*) (duel_action + 0x52) = gm_GameTime;
 		gm_AddTime(duel_action + 0x52, 0x18, 0, 0);
-		d3snd_PlaySoundEffect(-7, 0, (char*) &str_NACHRICHTEN_HS_20, 0);
+		d3snd_PlaySoundEffect(-7, 0, "_NACHRICHTEN_HS_20", 0);
 		(((HE_ACTION_RECORD*) duel_action)->action_state)++;
 		return;
 	case 1:

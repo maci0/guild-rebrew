@@ -3,7 +3,6 @@ extern char* lpObjektePROT;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
 /* clang-format on */
-extern char str_ob_s[];
 
 int* gm_GetEquippedCombatGear(char*);
 
@@ -23,7 +22,7 @@ void ch_UpdateHeldObjectAttachment(char* entity)
 		if (*(char**) (entity + 0x184) == 0) {
 			return;
 		}
-		sprintf(buf, str_ob_s, _strupr(name + 1));
+		sprintf(buf, "ob_%s", _strupr(name + 1));
 		if (*(char**) (*(char**) (entity + 0x184) + 0x64) != 0 &&
 			strcmpi(*(char**) (*(char**) (entity + 0x184) + 0x64), buf) == 0) {
 			return;

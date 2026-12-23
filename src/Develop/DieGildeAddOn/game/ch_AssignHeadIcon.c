@@ -22,9 +22,6 @@ typedef struct Figure {
 /* clang-format on */
 
 extern char d3_Universes[];
-extern char str_s_HEAD_i_s_ICON_bmp[22];
-extern char str_zigeunermeister[16];
-extern char str_s_HEAD_i_ICON_bmp[19];
 
 HEAD_SET* gm_SelectEntityHeadSet(unsigned int player);
 /* ADDRESS: GOLD 0x004fb890 */
@@ -96,9 +93,9 @@ void ch_AssignHeadIcon(Figure* f)
 			}
 			hs->head[0] = 0;
 			for (i = 0; i < 4; i++) {
-				sprintf(icon, str_s_HEAD_i_s_ICON_bmp, base, i, kind);
-				if (strstr(base, str_zigeunermeister) != 0) {
-					sprintf(icon, str_s_HEAD_i_ICON_bmp, base, i);
+				sprintf(icon, "%s_HEAD%i_%s_ICON.bmp", base, i, kind);
+				if (strstr(base, "zigeunermeister") != 0) {
+					sprintf(icon, "%s_HEAD%i_ICON.bmp", base, i);
 				}
 				hs->head[i] = 0xff;
 				for (j = 0; j < gm_HeadIconCount; j++) {
@@ -147,9 +144,6 @@ typedef struct Figure {
 /* clang-format on */
 
 extern char d3_Universes;
-extern char str_s_HEAD_i_s_ICON_bmp[];
-extern char str_zigeunermeister[];
-extern char str_s_HEAD_i_ICON_bmp[];
 
 HEAD_SET* gm_SelectEntityHeadSet(int id);
 
@@ -221,9 +215,9 @@ void ch_AssignHeadIcon(Figure* f)
 			}
 			hs->head[0] = 0;
 			for (i = 0; i < 4; i++) {
-				sprintf(icon, str_s_HEAD_i_s_ICON_bmp, base, i, kind);
-				if (strstr(base, str_zigeunermeister) != 0) {
-					sprintf(icon, str_s_HEAD_i_ICON_bmp, base, i);
+				sprintf(icon, "%s_HEAD%i_%s_ICON.bmp", base, i, kind);
+				if (strstr(base, "zigeunermeister") != 0) {
+					sprintf(icon, "%s_HEAD%i_ICON.bmp", base, i);
 				}
 				hs->head[i] = 0xff;
 				for (j = 0; j < gm_HeadIconCount; j++) {

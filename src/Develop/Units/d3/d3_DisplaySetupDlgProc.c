@@ -4,8 +4,6 @@
 #include "Develop/Units/d3/display_adapter_info.h"
 extern DISPLAY_ADAPTER_INFO* d3_DisplayAdapterTable;
 /* clang-format on */
-extern char str_i_x_i_x_i_s[18];
-extern char str_s_s_i_i_i_i[20];
 extern char d3_DisplaySetupAdapterCombo[];
 extern int d3_DisplaySetupLastAdapter;
 extern unsigned char d3_WindowedModeFlag;
@@ -26,7 +24,6 @@ int sprintf(char* buf, const char* fmt, ...);
  * WM_CLOSE saves the chosen columns. Native extent 0x41adc0..0x41b1b4. */
 extern HWND d3_DisplaySetupModeCombo;
 extern unsigned int d3_DisplayAdapterCount;
-extern char str_d8_vesa[8];
 /* ADDRESS: GOLDTL 0x0041a950 */
 /* ADDRESS: GOLDDETL 0x00418690 */
 int d3_GetFormatBpp(int format)
@@ -66,7 +63,7 @@ int CALLBACK d3_DisplaySetupDlgProc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM l
 			for (i = 0; i < d3_DisplayAdapterTable[h].mode_count; i++) {
 				sprintf(
 					text,
-					str_i_x_i_x_i_s,
+					"%i x %i x %i (%s)",
 					d3_DisplayAdapterTable[h].modes[i].width,
 					d3_DisplayAdapterTable[h].modes[i].height,
 					d3_GetFormatBpp(d3_DisplayAdapterTable[h].modes[i].format),
@@ -99,7 +96,7 @@ int CALLBACK d3_DisplaySetupDlgProc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM l
 			v = *(unsigned short*) (row + 0x400);
 			sprintf(
 				text,
-				str_s_s_i_i_i_i,
+				"%s (%s %i.%i.%i.%i)",
 				row + 0x200,
 				row,
 				*(unsigned short*) (row + 0x406),
@@ -121,7 +118,7 @@ int CALLBACK d3_DisplaySetupDlgProc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM l
 		BringWindowToTop(hwnd);
 		return 1;
 	case 0x10:
-		h = io_OpenRegistryKey(str_d8_vesa, 2);
+		h = io_OpenRegistryKey("d8_vesa", 2);
 		if (h != 0) {
 			if ((r = (int) SendMessageA(*(HWND*) d3_DisplaySetupAdapterCombo, 0x147, 0, 0)) >= 0 &&
 				(r = (int) SendMessageA(*(HWND*) d3_DisplaySetupAdapterCombo, 0x150, r, 0)) != 0 &&

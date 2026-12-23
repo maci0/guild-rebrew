@@ -1,7 +1,4 @@
 #include <string.h>
-extern char str_Could_not_allocate_symbol_out_of_memory[43];
-extern char str_evt_EnterFunction_Callstack_overflow[41];
-extern char str_evt_EnterFunction_Unknown_function[39];
 
 void evt_LogScriptError(char* context, unsigned int depth, const char* message);
 int evt_EvaluateExpression(char* pEnd);
@@ -62,7 +59,7 @@ void evt_EnterFunction(EvtContext* context, EvtFunction* script_function)
 
 	frameIndex = 0;
 	if (script_function == 0) {
-		evt_LogScriptError((char*) context, (unsigned int) context->depth, str_evt_EnterFunction_Unknown_function);
+		evt_LogScriptError((char*) context, (unsigned int) context->depth, "evt_EnterFunction: Unknown function...");
 		return;
 	}
 	while (frameIndex < 16) {
@@ -72,7 +69,7 @@ void evt_EnterFunction(EvtContext* context, EvtFunction* script_function)
 		frameIndex++;
 	}
 	if (frameIndex >= 16) {
-		evt_LogScriptError((char*) context, (unsigned int) context->depth, str_evt_EnterFunction_Callstack_overflow);
+		evt_LogScriptError((char*) context, (unsigned int) context->depth, "evt_EnterFunction: Callstack overflow...");
 		return;
 	}
 	if (frameIndex > 0) {
@@ -115,7 +112,7 @@ void evt_EnterFunction(EvtContext* context, EvtFunction* script_function)
 			evt_LogScriptError(
 				(char*) context,
 				(unsigned int) context->depth,
-				str_Could_not_allocate_symbol_out_of_memory
+				"Could not allocate symbol...out of memory!"
 			);
 			evt_RequestScriptExit((char*) context);
 			return;

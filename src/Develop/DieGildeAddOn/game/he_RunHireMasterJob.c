@@ -1,7 +1,5 @@
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
-extern char str_NACHRICHTEN_HS_03[];
-extern char str_dummy_EINGANG[];
 /*
  * Kugel (ball) packet state machine, one step per frame.
  *
@@ -167,7 +165,7 @@ void he_RunHireMasterJob(char* self)
 					packet->handle,
 					((HE_ACTION_RECORD*) self)->f_b4.s32,
 					0,
-					(int) &str_NACHRICHTEN_HS_03
+					(int) "_NACHRICHTEN_HS_03"
 				);
 			}
 			cm_RequestTransferCurrencyNoKill(
@@ -199,7 +197,7 @@ void he_RunHireMasterJob(char* self)
 			((HE_ACTION_RECORD*) self)->f_bc,
 			((HE_ACTION_RECORD*) self)->f_10,
 			t,
-			(char*) &str_dummy_EINGANG
+			"dummy_EINGANG"
 		);
 		for (count = 0; count < 1; count++) {
 			if (((int*) (self + 0xb0))[count] > 0) {

@@ -234,7 +234,7 @@ void d3_UpdateBuildingSlotVisibility(char* record)
 				char* handle;
 
 				if (d3_ComputeObjectBoundingSphere(record, d3_ActiveCamera, buf, &value)) {
-					scaled = (value * dbl_1_5);
+					scaled = (value * 1.5);
 					handle = evt_LoadGfxScript("Effekte/upgrade2.esc");
 					if (handle != 0) {
 						evt_CallScriptFunction(

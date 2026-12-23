@@ -2,7 +2,7 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
 /* clang-format on */
 extern char gm_GameTicks[];
-extern float flt_inv_32767;
+static const float flt_inv_32767 = 3.051851e-5f;
 /* clang-format off */
 #include <stdlib.h>
 /* clang-format on */

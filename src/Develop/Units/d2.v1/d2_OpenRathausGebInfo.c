@@ -25,8 +25,6 @@ extern Win_1015f40 d2_Windows[0x60];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern char s_6aade4[];
-extern char s_6811b0[];
 extern char s_6b5c60[];
 
 int d2_LoadForm(int, int, char*);
@@ -60,7 +58,7 @@ void d2_OpenRathausGebInfo(void)
 
 	n = 0;
 	flag = 1;
-	dlg = d2_LoadForm(0, 0, s_6aade4);
+	dlg = d2_LoadForm(0, 0, "locations\\Rathaus\\Rathaus_Geb_Info");
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 2);
 	w = d2_CurrentWindowId;
@@ -77,7 +75,7 @@ void d2_OpenRathausGebInfo(void)
 			d2_SetForm(dlg, 1);
 			io_AppendText((char*) (0x17f6));
 			d2_SetForm(dlg, 2);
-			io_AppendText((char*) ((int) s_6811b0));
+			io_AppendText("$C");
 			d2_ClearWindowChildren(d2_CurrentWindowId, 1);
 			n = 0;
 			for (e = gm_StartFilteredEntitySearch(1, 6); e != 0; e = (BUILDING_RECORD*) gm_FindNextFilteredEntity()) {

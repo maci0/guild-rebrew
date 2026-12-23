@@ -11,12 +11,6 @@ extern int ch_RenderSceneId;
 extern int ch_FootstepVoicesThisFrame;
 
 /* Surface name pools referenced by the reference body. */
-extern char s_675ae8[]; /* "Pfuetze_s" */
-extern char s_675af4[]; /* "Stein_s" */
-extern char s_675afc[]; /* "Wiese_s" */
-extern char s_675b04[]; /* "Erde_s" */
-extern char s_675b0c[]; /* "Normal_s" */
-extern char s_6752a8[]; /* "normal_s" */
 
 int d3_GetContextIndex(int);
 char* sb_PrepareVoice(int, int);
@@ -56,27 +50,27 @@ void ch_PlayFootstepSound(char* obj, int surface)
 	if ((*(unsigned char*) (e + 4) & 1) && ch_FootstepVoicesThisFrame < 3 &&
 		d3_GetContextIndex(*(int*) (e + 0x88)) != 0) {
 		if (*(int*) (*(int*) (e + 0x88) + 0xac) != 0) {
-			memcpy(name, s_675b0c, 9);
+			memcpy(name, "Normal_s", 9);
 			/* NOLINTNEXTLINE(bugprone-branch-clone): identical branches reproduce the native code */
 			if (surface == 6 || surface == 0xb) {
-				memcpy(name, s_675af4, 8);
+				memcpy(name, "Stein_s", 8);
 			}
 			else if (surface == 3) {
-				memcpy(name, s_675b04, 7);
+				memcpy(name, "Erde_s", 7);
 			}
 			else if (surface == 4) {
-				memcpy(name, s_675afc, 8);
+				memcpy(name, "Wiese_s", 8);
 			}
 			else if (surface == 8) {
-				memcpy(name, s_675af4, 8);
+				memcpy(name, "Stein_s", 8);
 			}
 			else if (surface == 0xa) {
-				memcpy(name, s_675ae8, 10);
+				memcpy(name, "Pfuetze_s", 10);
 			}
 			r = sb_PrepareVoice(d3snd_FootstepSampleBank, (int) name);
 		}
 		else {
-			r = sb_PrepareVoice(d3snd_FootstepSampleBank, (int) s_6752a8);
+			r = sb_PrepareVoice(d3snd_FootstepSampleBank, (int) "normal_s");
 		}
 		if (r != 0) {
 			d3snd_PlayObjectSound(r, *(void**) (e + 0x34), 0x28, 500.0f);

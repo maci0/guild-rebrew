@@ -16,7 +16,6 @@ typedef struct {
 /* clang-format on */
 extern Slot_778da0 d2_TradeCartUiSlots[8];
 extern Slot_778da0 d2_StockUiSlots[16];
-extern double dbl_1_1;
 extern int d2_PendingTradeCartCostDelta;
 
 int d2_GetControlValue(int);
@@ -47,7 +46,7 @@ void d2_CalcTradeCartCost(unsigned char* building, int unused, int mode)
 			n = d2_GetControlValue(((TRADE_CART_SLOT*) d2_TradeCartUiSlots)[i].h);
 			if (n != 0) {
 				if (rec->category == 10) {
-					v = (gm_GetSeasonPrice(((TRADE_CART_SLOT*) d2_TradeCartUiSlots)[i].id, (char) kind) * dbl_1_1);
+					v = (gm_GetSeasonPrice(((TRADE_CART_SLOT*) d2_TradeCartUiSlots)[i].id, (char) kind) * 1.1);
 				}
 				else {
 					v = gm_GetSeasonPrice(((TRADE_CART_SLOT*) d2_TradeCartUiSlots)[i].id, (char) kind) *
@@ -66,7 +65,7 @@ void d2_CalcTradeCartCost(unsigned char* building, int unused, int mode)
 			n = d2_GetControlValue(((TRADE_CART_SLOT*) d2_StockUiSlots)[i].h);
 			if (n != 0) {
 				if (rec->category == 10) {
-					v = (gm_GetSeasonPrice(((TRADE_CART_SLOT*) d2_StockUiSlots)[i].id, (char) kind) * dbl_1_1);
+					v = (gm_GetSeasonPrice(((TRADE_CART_SLOT*) d2_StockUiSlots)[i].id, (char) kind) * 1.1);
 				}
 				else {
 					v = gm_GetSeasonPrice(((TRADE_CART_SLOT*) d2_StockUiSlots)[i].id, (char) kind) *

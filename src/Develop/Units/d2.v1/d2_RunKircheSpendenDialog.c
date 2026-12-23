@@ -4,7 +4,6 @@
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/d3_object.h"
-extern char str_s_s_2[];
 #if defined(REBREW_GOLD)
 extern unsigned char g_slot_table[414720];
 #else
@@ -56,7 +55,7 @@ extern char g_7e3f94[];
 #define SPEND_REGIONS g_7e3f94
 #else
 #define SPEND_FORM "Locations\\Kirche\\Spenden"
-#define SPEND_FORMAT str_s_s_2
+#define SPEND_FORMAT "%s%s"
 #define SPEND_BOUNDS d2_InitWindowBounds
 #define SPEND_VALUE d2_SetElementValue
 #define SPEND_ENTITY(n) ((char*) ((n) * 0x21c + (int) gm_EntitySlotTable))

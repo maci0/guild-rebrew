@@ -1,7 +1,6 @@
+#include "Develop/DieGildeAddOn/game/client_data.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "client_game_tables.h"
-extern char str_NACHTWAECHTER_NACHTS_ENDE[];
-#include "Develop/DieGildeAddOn/game/client_data.h"
 extern int gm_GetSeason(char*);
 extern void d3snd_QueueSound(int, int, char*, int, int);
 extern void he_FreeAction(char*);
@@ -57,32 +56,20 @@ void he_RunNightWatchmanAnnouncements(char* action)
 			goto sync_time;
 		}
 		if (*&gm_InWorldHud) {
-			d3snd_QueueSound(-7, 0, (char*) ((int) &str_NACHTWAECHTER_NACHTS_ENDE + 0x184), -1, 0xfa);
+			d3snd_QueueSound(-7, 0, "_NACHTWAECHTER_GLOCKEN_SFX_SHORT", -1, 0xfa);
 		}
 		if (*(char*) &io_OptNightWatchman != 0 && *&gm_InWorldHud != 0 && (gm_RandomMod(10) & 0xffff) > 7 &&
 			*&gm_InWorldHud != 0) {
-			d3snd_QueueSound(
-				((HE_ACTION_RECORD*) action)->f_ac.s32,
-				0,
-				(char*) ((int) &str_NACHTWAECHTER_NACHTS_ENDE + 0x164),
-				-1,
-				0xfa
-			);
+			d3snd_QueueSound(((HE_ACTION_RECORD*) action)->f_ac.s32, 0, "_NACHTWAECHTER_ANKUENDIGUNGEN", -1, 0xfa);
 			if (*(float*) (idx * 4 + (int) &gm_BuildingOpenHours) == 7.0f) {
-				d3snd_QueueSound(
-					((HE_ACTION_RECORD*) action)->f_ac.s32,
-					0,
-					(char*) ((int) &str_NACHTWAECHTER_NACHTS_ENDE + 0x144),
-					-1,
-					0xfa
-				);
+				d3snd_QueueSound(((HE_ACTION_RECORD*) action)->f_ac.s32, 0, "_NACHTWAECHTER_MORGENS_ZEIT_7", -1, 0xfa);
 			}
 			else if (*(float*) (idx * 4 + (int) &gm_BuildingOpenHours) == 8.0f) {
 				if (idx == 2) {
 					d3snd_QueueSound(
 						((HE_ACTION_RECORD*) action)->f_ac.s32,
 						0,
-						(char*) ((int) &str_NACHTWAECHTER_NACHTS_ENDE + 0x120),
+						"_NACHTWAECHTER_MORGENS_ZEIT_HERBST",
 						-1,
 						0xfa
 					);
@@ -91,26 +78,20 @@ void he_RunNightWatchmanAnnouncements(char* action)
 					d3snd_QueueSound(
 						((HE_ACTION_RECORD*) action)->f_ac.s32,
 						0,
-						(char*) ((int) &str_NACHTWAECHTER_NACHTS_ENDE + 0x100),
+						"_NACHTWAECHTER_MORGENS_ZEIT_8",
 						-1,
 						0xfa
 					);
 				}
 			}
 			else if (*(float*) (idx * 4 + (int) &gm_BuildingOpenHours) == 9.0f) {
-				d3snd_QueueSound(
-					((HE_ACTION_RECORD*) action)->f_ac.s32,
-					0,
-					(char*) ((int) &str_NACHTWAECHTER_NACHTS_ENDE + 0xe0),
-					-1,
-					0x3e8
-				);
+				d3snd_QueueSound(((HE_ACTION_RECORD*) action)->f_ac.s32, 0, "_NACHTWAECHTER_MORGENS_ZEIT_9", -1, 0x3e8);
 			}
 			if ((gm_RandomMod(10) & 0xffff) > 7) {
 				d3snd_QueueSound(
 					((HE_ACTION_RECORD*) action)->f_ac.s32,
 					0,
-					(char*) ((int) &str_NACHTWAECHTER_NACHTS_ENDE + 0xc0),
+					"_NACHTWAECHTER_MORGENS_SPRUECHE",
 					-1,
 					0x3e8
 				);
@@ -130,32 +111,20 @@ void he_RunNightWatchmanAnnouncements(char* action)
 			goto sync_time;
 		}
 		if (*&gm_InWorldHud) {
-			d3snd_QueueSound(-7, 0, (char*) ((int) &str_NACHTWAECHTER_NACHTS_ENDE + 0x184), -1, 0xfa);
+			d3snd_QueueSound(-7, 0, "_NACHTWAECHTER_GLOCKEN_SFX_SHORT", -1, 0xfa);
 		}
 		if (*(char*) &io_OptNightWatchman != 0 && *&gm_InWorldHud != 0 && (gm_RandomMod(10) & 0xffff) > 7 &&
 			*&gm_InWorldHud != 0) {
-			d3snd_QueueSound(
-				((HE_ACTION_RECORD*) action)->f_ac.s32,
-				0,
-				(char*) ((int) &str_NACHTWAECHTER_NACHTS_ENDE + 0x164),
-				-1,
-				0xfa
-			);
+			d3snd_QueueSound(((HE_ACTION_RECORD*) action)->f_ac.s32, 0, "_NACHTWAECHTER_ANKUENDIGUNGEN", -1, 0xfa);
 			if (*(float*) (idx * 4 + (int) gm_BuildingCloseHours) == 19.0f) {
-				d3snd_QueueSound(
-					((HE_ACTION_RECORD*) action)->f_ac.s32,
-					0,
-					(char*) ((int) &str_NACHTWAECHTER_NACHTS_ENDE + 0xa0),
-					-1,
-					0xfa
-				);
+				d3snd_QueueSound(((HE_ACTION_RECORD*) action)->f_ac.s32, 0, "_NACHTWAECHTER_ABENDS_ZEIT_7", -1, 0xfa);
 			}
 			else if (*(float*) (idx * 4 + (int) gm_BuildingCloseHours) == 20.0f) {
 				if (idx == 2) {
 					d3snd_QueueSound(
 						((HE_ACTION_RECORD*) action)->f_ac.s32,
 						0,
-						(char*) ((int) &str_NACHTWAECHTER_NACHTS_ENDE + 0x7c),
+						"_NACHTWAECHTER_ABENDS_ZEIT_8_HERBST",
 						-1,
 						0xfa
 					);
@@ -164,26 +133,20 @@ void he_RunNightWatchmanAnnouncements(char* action)
 					d3snd_QueueSound(
 						((HE_ACTION_RECORD*) action)->f_ac.s32,
 						0,
-						(char*) ((int) &str_NACHTWAECHTER_NACHTS_ENDE + 0x5c),
+						"_NACHTWAECHTER_ABENDS_ZEIT_8",
 						-1,
 						0xfa
 					);
 				}
 			}
 			else if (*(float*) (idx * 4 + (int) gm_BuildingCloseHours) == 21.0f) {
-				d3snd_QueueSound(
-					((HE_ACTION_RECORD*) action)->f_ac.s32,
-					0,
-					(char*) ((int) &str_NACHTWAECHTER_NACHTS_ENDE + 0x3c),
-					-1,
-					0xfa
-				);
+				d3snd_QueueSound(((HE_ACTION_RECORD*) action)->f_ac.s32, 0, "_NACHTWAECHTER_ABENDS_ZEIT_9", -1, 0xfa);
 			}
 			if ((gm_RandomMod(10) & 0xffff) > 7) {
 				d3snd_QueueSound(
 					((HE_ACTION_RECORD*) action)->f_ac.s32,
 					0,
-					(char*) ((int) &str_NACHTWAECHTER_NACHTS_ENDE + 0x1c),
+					"_NACHTWAECHTER_ABENDS_SPRUECHE",
 					-1,
 					0x3e8
 				);
@@ -200,15 +163,9 @@ void he_RunNightWatchmanAnnouncements(char* action)
 			goto sync_time;
 		}
 		if (*&gm_InWorldHud) {
-			d3snd_QueueSound(-7, 0, (char*) ((int) &str_NACHTWAECHTER_NACHTS_ENDE + 0x184), -1, 0xfa);
+			d3snd_QueueSound(-7, 0, "_NACHTWAECHTER_GLOCKEN_SFX_SHORT", -1, 0xfa);
 			if (*(char*) &io_OptNightWatchman != 0 && (gm_RandomMod(10) & 0xffff) > 7) {
-				d3snd_QueueSound(
-					((HE_ACTION_RECORD*) action)->f_ac.s32,
-					0,
-					(char*) &str_NACHTWAECHTER_NACHTS_ENDE,
-					-1,
-					0xfa
-				);
+				d3snd_QueueSound(((HE_ACTION_RECORD*) action)->f_ac.s32, 0, "_NACHTWAECHTER_NACHTS_ENDE", -1, 0xfa);
 			}
 		}
 		he_FreeAction(action);

@@ -24,7 +24,6 @@ extern char* d2_CurrentWindow;
 extern int g_14b546c;
 extern int g_14b5470;
 extern int g_14b59e0;
-extern float flt_252_0;
 
 #include "Develop/Units/d2.v1/d2_window_view.h"
 #include "Develop/client_types.h"
@@ -162,8 +161,8 @@ void d2_ShowAlchemyFormulaBook(int alchemyObjectArg)
 		dlg = d2_ShowTxt(x + 0x3c, y + 5, buf, wnd);
 		((D2_CONTROL_TL*) d2_Controls)[dlg].width = WINDOW_WIDTH(d2_Windows, wnd) / 2 - 10;
 		d2_SetElementFont(dlg, 0x54);
-		d2_DrawSegmentedBar(x + 0x3c, y + 0x19, (flt_252_0 * (*(float*) (src + 1))), 0x4df);
 		count++;
+		d2_DrawSegmentedBar(x + 0x3c, y + 0x19, 252.0f * (*(float*) (src + 1)), 0x4df);
 		ids++;
 	}
 	do {
@@ -206,9 +205,9 @@ void d2_ShowAlchemyFormulaBook(int alchemyObjectArg)
 			d2_SetForm(win, 2);
 			io_AppendText(str_dollar_C);
 			list = d2_CreateRadioGroup(0);
+			src = records + 3;
 			count = 0;
 			ids = items;
-			src = records + 3;
 			for (i = 6; i != 0; i--, src += 2) {
 				if (src[0] == 0) {
 					continue;
@@ -223,7 +222,7 @@ void d2_ShowAlchemyFormulaBook(int alchemyObjectArg)
 				dlg = d2_ShowTxt(x + 0x3c, y + 5, buf2, wnd);
 				((D2_CONTROL_TL*) d2_Controls)[dlg].width = WINDOW_WIDTH(d2_Windows, wnd) / 2 - 10;
 				d2_SetElementFont(dlg, 0x54);
-				d2_DrawSegmentedBar(x + 0x3c, y + 0x19, (flt_252_0 * (*(float*) (src + 1))), 0x4df);
+				d2_DrawSegmentedBar(x + 0x3c, y + 0x19, (252.0f * (*(float*) (src + 1))), 0x4df);
 				count++;
 				ids++;
 			}

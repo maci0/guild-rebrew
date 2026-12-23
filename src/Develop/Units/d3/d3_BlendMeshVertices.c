@@ -31,13 +31,11 @@
 
 #include "Develop/Units/d3/d3_mesh.h"
 
-extern float flt_0_007843138;
-extern float flt_128_0;
 #if defined(REBREW_GOLDDETL)
-#define F_STEP_BIAS flt_128_0
-#define F_STEP_K flt_0_007843138
+#define F_STEP_BIAS 128.0f
+#define F_STEP_K 0.007843138f
 #else
-#define F_STEP_BIAS (flt_128_0)
+#define F_STEP_BIAS (128.0f)
 #define F_STEP_K (*(float*) 0x662c78)
 #endif
 

@@ -12,5 +12,5 @@ int ahm_HasRecipeSlotCapacity(char* entity)
 		return 0;
 	}
 	count = ahm_CountActiveSlots(entity);
-	return (int) (ahm_GetEssenceValue(entity, 2) * flt_6) > count;
+	return (int) (ahm_GetEssenceValue(entity, 2) * 6.0f) > count;
 }

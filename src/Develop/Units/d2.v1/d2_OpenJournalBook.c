@@ -7,10 +7,6 @@
 #include <stdio.h>
 #include <string.h>
 extern D2_FORM_RECORD d2_Forms[];
-extern char str_Aufklappen_s[13];
-extern char str_Buch_Seite_i_oben_ns_nm[24];
-extern char str_Buch_Seite_i_unten_ns_nm[25];
-extern char str_f3_sv_OpenBook_b[17];
 extern void d3_SetObjectVisible(int object, int on);
 extern int d3_CreateSceneModelObject(int parent, int position, int rotation, int id);
 extern int d2_CreateRenderableForm(int x, int y, int formName);
@@ -35,7 +31,7 @@ int* d2_OpenJournalBook(unsigned int sceneObjectName, int createModelInstance, c
 	char bottomPageTextureName[96];
 	unsigned int* formHandleSlot;
 
-	journalBook = m_alloc(0x274, str_f3_sv_OpenBook_b);
+	journalBook = m_alloc(0x274, "f3_sv:OpenBook:b");
 	if (journalBook == 0) {
 		return 0;
 	}
@@ -73,8 +69,8 @@ int* d2_OpenJournalBook(unsigned int sceneObjectName, int createModelInstance, c
 				return 0;
 			}
 			v4 = renderedPageIndex + 1;
-			sprintf(topPageTextureName, str_Buch_Seite_i_oben_ns_nm, v4);
-			sprintf(bottomPageTextureName, str_Buch_Seite_i_unten_ns_nm, v4);
+			sprintf(topPageTextureName, "Buch_Seite%i_oben_ns_nm", v4);
+			sprintf(bottomPageTextureName, "Buch_Seite%i_unten_ns_nm", v4);
 			d2_CaptureFormPageTextures(*formHandleSlot, topPageTextureName, bottomPageTextureName);
 			{
 				int i;
@@ -116,6 +112,6 @@ finish:
 		*((char*) journalBook + 0x272) = (*(int*) &d3_WBufferEnabled);
 		d3_SetFogEnabled(0);
 	}
-	sb_PlayVoice(d3snd_BookSampleBank, str_Aufklappen_s, 1, 0x3f, 0x7f, 0, 0);
+	sb_PlayVoice(d3snd_BookSampleBank, "Aufklappen_s", 1, 0x3f, 0x7f, 0, 0);
 	return journalBook;
 }

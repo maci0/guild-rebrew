@@ -43,8 +43,6 @@ extern int gm_AllEntitiesControllable;
 #endif
 extern pos14_7f4c00 gm_GameTime;
 
-extern double dbl_0_3;
-
 int gm_GetBuildingTypeCategory(int);
 int gm_CanBuildBuildingType(int, int);
 void io_FormatTextBuffer(char*, int, ...);
@@ -118,7 +116,7 @@ void d2_RunBuildingUpgradeDialog(BUILDING_RECORD* buildingEntry)
 			return;
 		}
 	}
-	quotedCost = (gm_GetTypeProductValue(buildingEntry->type.u8 + 1) * dbl_0_3);
+	quotedCost = (gm_GetTypeProductValue(buildingEntry->type.u8 + 1) * 0.3);
 	io_FormatTextBuffer(buf, 0x17d5, quotedCost, buildingEntry, buildingEntry->type.u8 * 14 + 0x49c);
 	if (kind != 3 && kind != 5) {
 		if (d2_ShowModalMessageBox(buf, 0x11) == 0) {
@@ -148,7 +146,7 @@ void d2_RunBuildingUpgradeDialog(BUILDING_RECORD* buildingEntry)
 		msg.game_time_slice_dword = gm_GameTime.c;
 		msg.game_time_tail_word = gm_GameTime.d;
 		msg.building_entity_id_copy = msg.building_entity_id;
-		cm_SendLogAction(str_building_upgrade);
+		cm_SendLogAction("building_upgrade");
 		cm_RequestMoveCredits(
 			-1,
 			((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id,
@@ -156,7 +154,7 @@ void d2_RunBuildingUpgradeDialog(BUILDING_RECORD* buildingEntry)
 			quotedCost
 		);
 		cm_SendCopyEntityData((char*) &msg);
-		cm_SendTraceEnd(str_building_upgrade);
+		cm_SendTraceEnd("building_upgrade");
 		io_FormatTextBuffer(text, 0x17da, buildingEntry->type.u8 * 14 + 0x49c);
 		d2_ShowModalMessageBox(text, 4);
 		return;
@@ -190,8 +188,8 @@ void d2_RunBuildingUpgradeDialog(BUILDING_RECORD* buildingEntry)
 	msg.game_time_tail_word = gm_GameTime.d;
 	msg.f36 = 1;
 	msg.building_entity_id = msg.building_entity_id_copy;
-	cm_SendLogAction(str_building_upgrade);
+	cm_SendLogAction("building_upgrade");
 	cm_RequestMoveCredits(-1, *(int*) (m + 2), gm_ActiveTownIndex, quotedCost);
 	cm_SendCopyEntityData((char*) &msg);
-	cm_SendTraceEnd(str_building_upgrade);
+	cm_SendTraceEnd("building_upgrade");
 }

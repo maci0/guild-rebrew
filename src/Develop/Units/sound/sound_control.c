@@ -20,7 +20,7 @@ void snd_PlayMarketAmbient(void)
 	if (snd_MarketAmbientVoice == 0) {
 		h = *(int*) (gm_MarketEntity + 0x61);
 		if (h != 0) {
-			t = sb_PrepareVoice(0, str_Athmo_Marktplatz_Mono_4Bit);
+			t = sb_PrepareVoice(0, "Athmo_Marktplatz_Mono_4Bit");
 			snd_MarketAmbientVoice = d3snd_AttachSoundSource(t, h, 0x7f, 2200.0f);
 			if (snd_MarketAmbientVoice != 0) {
 				SetSoundControlValue(snd_MarketAmbientVoice, 1);

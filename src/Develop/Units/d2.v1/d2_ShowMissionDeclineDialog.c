@@ -1,8 +1,6 @@
 /* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* clang-format on */
-extern char str_special_mission[];
-extern char str_N[];
 extern int io_RightButtonReleased;
 
 int d2_LoadForm(int, int, char*);
@@ -15,11 +13,11 @@ void d2_RunSpecialMissionDialog(int flags)
 {
 	int h;
 
-	h = d2_LoadForm(0, 0, str_special_mission);
+	h = d2_LoadForm(0, 0, "special\\mission");
 	d2_CenterDialogWindows(h);
 	d2_SetForm(h, 1);
 	io_AppendText(0x1b99);
-	io_AppendText((int) str_N);
+	io_AppendText((int) "$N");
 	d2_SetForm(h, 2);
 	io_AppendText(0x7d);
 	flags |= 0x80;

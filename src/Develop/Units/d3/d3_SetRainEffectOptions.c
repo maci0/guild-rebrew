@@ -34,8 +34,6 @@ typedef struct {
 	int size_end_tick_plus;
 } Rain;
 
-extern char str_d3t_RainDropList[17];
-
 enum {
 	D3_RAIN_OPTION_SET_COUNT = 0,
 	D3_RAIN_OPTION_SET_COUNT_TRANSITION = 1,
@@ -76,7 +74,7 @@ void d3_SetRainEffectOptions(int* rainEffect, int optionCount, ...)
 			else {
 				if (va_arg(args, int) >= effect->cap) {
 					k = *((int*) args - 1) + 100;
-					resizedDrops = m_alloc(k * sizeof(Drop), str_d3t_RainDropList);
+					resizedDrops = m_alloc(k * sizeof(Drop), "d3t:RainDropList");
 					if (resizedDrops == 0) {
 						va_end(args);
 						return;
@@ -152,8 +150,6 @@ typedef struct {
 	int size_end_tick_plus;
 } Rain;
 
-extern char str_d3t_RainDropList[17];
-
 enum {
 	D3_RAIN_OPTION_SET_COUNT = 0,
 	D3_RAIN_OPTION_SET_COUNT_TRANSITION = 1,
@@ -193,7 +189,7 @@ void d3_SetRainEffectOptions(Rain* effect, int optionCount, ...)
 			else {
 				if (va_arg(args, int) >= effect->cap) {
 					k = *((int*) args - 1) + 100;
-					resizedDrops = m_alloc(k * sizeof(Drop), str_d3t_RainDropList);
+					resizedDrops = m_alloc(k * sizeof(Drop), "d3t:RainDropList");
 					if (resizedDrops == 0) {
 						va_end(args);
 						return;

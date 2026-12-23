@@ -3,11 +3,9 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
-extern char str_Getier[];
 extern char gm_ActiveTownIndex[];
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
-extern double dbl_1_0_alt;
 int gm_LookupEntityRecordById(int);
 void ch_StartMovement(int, int, int, int, int, char*);
 int gm_AddTime(unsigned int*, int, int, int);
@@ -58,7 +56,7 @@ void he_RunGetier(char* jobState)
 						((HE_ACTION_RECORD*) jobState)->f_b4.s32,
 						0,
 						0,
-						(char*) &str_Getier
+						"Getier"
 					);
 				}
 				i += 1;
@@ -104,7 +102,7 @@ void he_RunGetier(char* jobState)
 	ent = gm_QueryEntities(((BUILDING_RECORD*) rec)->object_list_head.s32, 2, 6, 0, 0x2a);
 	if (ent != 0) {
 		tmp = gm_FindBuildingOwner(rec);
-		f = (double) gm_GetBuildingTechEffect(rec, 0xb, 1) * 0.01 + dbl_1_0_alt;
+		f = (double) gm_GetBuildingTechEffect(rec, 0xb, 1) * 0.01 + 1.0;
 		len = ((gm_RandomMod(5) + 5) * f);
 		cm_SendSellObjekt(
 			*(int*) (ent + 2),

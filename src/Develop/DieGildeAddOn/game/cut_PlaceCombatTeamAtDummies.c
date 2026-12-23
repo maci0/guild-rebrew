@@ -1,8 +1,6 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
-extern char str_dummy_s_FERN_02i[19];
-extern char str_dummy_s_NAHK_02i[19];
 extern float d3_UnitAxisVectors[3];
 extern int gm_LookupEntityRecordIn32SlotTable(int);
 extern void* gm_GetEquippedCombatGear(void*);
@@ -41,10 +39,10 @@ void cut_PlaceCombatTeamAtDummies(int* arr, int teamTag)
 		q = p;
 		if (q != 0 && (*q == 0x174 || *q == 0x176 || *q == 0x15e || *q == 0x160)) {
 
-			sprintf(buf, str_dummy_s_FERN_02i, teamTag, special++);
+			sprintf(buf, "dummy_%s_FERN_%02i", teamTag, special++);
 		}
 		else {
-			sprintf(buf, str_dummy_s_NAHK_02i, teamTag, ordinary++);
+			sprintf(buf, "dummy_%s_NAHK_%02i", teamTag, ordinary++);
 		}
 		dummy = d3_FindSceneObject(0, 0x100, 0, buf);
 		if (dummy == 0) {

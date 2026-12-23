@@ -11,9 +11,8 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
 
 #include <string.h>
-extern char str_panel_infopanel_marktstand[27];
-extern char str_Handel_Handel_Transport[24];
-extern char str_Z_s_2[5];
+static char str_panel_infopanel_marktstand[] = "panel\\infopanel_marktstand";
+static char str_Handel_Handel_Transport[] = "Handel\\Handel_Transport";
 OBJECT_INSTANCE* gm_QueryEntities(int, int, ...);
 int d2_LoadForm(int, int, char*);
 void d2_DispatchTutorialInput(int, char*, int, int);
@@ -157,7 +156,7 @@ extern unsigned char cm_LastCartEscortCount;
 extern D2_FORM_RECORD d2_Forms[];
 extern Win_1015f40 d2_Windows[0x60];
 extern char* d2_InventoryPanelEntity;
-extern float flt_0_008;
+static const float flt_0_008 = 0.008f;
 extern int d2_PendingTradeCartCostDelta;
 extern D2_ITEM_BUTTON d2_InventoryItemButtons[6];
 extern int d2_ScrollbarDownButtonId;
@@ -845,7 +844,7 @@ int d2_RunTradeInventoryPanel(int buildingArg, int modeFlags)
 							}
 						}
 						if ((*(char*) (idx + 0x13) & 0x20) != 0) {
-							io_AppendText(str_Z_s_2, 0xde);
+							io_AppendText("$Z%s", 0xde);
 						}
 						if (entity_slots[v30].entity_gauge_id != -1) {
 							d2_SetElementValue(

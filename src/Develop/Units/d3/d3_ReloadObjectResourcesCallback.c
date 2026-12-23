@@ -3,8 +3,6 @@
 
 #include <string.h>
 
-extern char s_67a464[];
-
 void d3_CleanupObjectResources(char* o);
 int d3_LoadModel(char* a, char* b);
 void d3_AttachCachedModelParts(char* o, int a, char* name);
@@ -36,7 +34,7 @@ char d3_ReloadObjectResourcesCallback(char* o, SCENE_PROGRESS_CONTEXT* cb)
 	len = strlen(buf);
 	if (len > 2) {
 		ext = buf + len - 2;
-		if (!strcmp(ext, "_0") || !strcmp(ext, "_1") || strcmpi(ext, s_67a464) == 0) {
+		if (!strcmp(ext, "_0") || !strcmp(ext, "_1") || strcmpi(ext, "_S") == 0) {
 			*ext = 0;
 		}
 	}

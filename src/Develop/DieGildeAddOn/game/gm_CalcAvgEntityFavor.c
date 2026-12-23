@@ -26,5 +26,5 @@ float gm_CalcAvgEntityFavor(int entityIdx, int count, int* ids)
 	if (cnt != 0) {
 		return (sum * 0.01 / cnt);
 	}
-	return flt_0_5;
+	return 0.5f;
 }

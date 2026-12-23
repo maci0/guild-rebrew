@@ -9,8 +9,6 @@ typedef struct Cmd {
 	ENTITY_RECORD* target;
 } Cmd;
 
-extern char s_6a2f5c[];
-extern char s_6acd38[];
 /* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
@@ -93,11 +91,11 @@ int d2_RunGegenspionageDialog(ENTITY_RECORD* ent, Cmd* cmd)
 		return amt_SendAndWaitOfficeCommand(ent, pb, pa) ? 0x10 : 0x20;
 	}
 	if (left > 0) {
-		io_FormatTextBuffer(text, s_6a2f5c, 0x1dcb);
+		io_FormatTextBuffer(text, "$Z%s", 0x1dcb);
 		d2_ShowModalMessageBox(text, 0);
 		return 0;
 	}
-	h = d2_LoadForm(0, 0, s_6acd38);
+	h = d2_LoadForm(0, 0, "privillegien\\sessel_vertauschen");
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(h);
 	d2_SetForm(h, 1);
@@ -113,7 +111,7 @@ int d2_RunGegenspionageDialog(ENTITY_RECORD* ent, Cmd* cmd)
 						io_FormatTextBuffer(text, 0x1dca);
 					}
 					else {
-						io_FormatTextBuffer(text, s_6a2f5c, 0x1dcb);
+						io_FormatTextBuffer(text, "$Z%s", 0x1dcb);
 					}
 					d2_ShowModalMessageBox(text, 0);
 					d2_DialogCloseRequested = 1;

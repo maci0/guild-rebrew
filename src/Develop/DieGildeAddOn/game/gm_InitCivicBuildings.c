@@ -1,7 +1,6 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
-extern char str_Home_Sweet_Home[];
 /* SIZE 0x10: record copied from g_6a3bb4 */
 typedef struct {
 	int w[4];
@@ -29,7 +28,7 @@ void gm_InitCivicBuildings(unsigned int ownerSlot)
 
 	bld = gm_StartFilteredEntitySearch(1, 0, 6);
 	if (bld != 0) {
-		*(CIVIC_BLK16*) (((char*) bld) + 5) = *(CIVIC_BLK16*) str_Home_Sweet_Home;
+		*(CIVIC_BLK16*) (((char*) bld) + 5) = *(CIVIC_BLK16*) "Home-Sweet-Home";
 		gm_AssignBuildingOwner((char*) bld, ownerSlot, ownerSlot);
 		slot = (OBJECT_INSTANCE*) gm_QueryEntities(bld->object_list_head.s32, 1, 0, 0x13);
 		if (slot != 0) {

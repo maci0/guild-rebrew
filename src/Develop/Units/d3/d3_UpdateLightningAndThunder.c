@@ -9,8 +9,6 @@ extern unsigned short gm_GameTimeHour;
 extern int d3_LastStormHour;
 extern int d3snd_ThunderSampleBank;
 extern float d3snd_AmbientVolumeScale;
-extern float flt_127_0;
-extern char str_DonnerMittel_s[];
 
 void d3_RenderRainLines();
 void d3_RenderSnowLines();
@@ -35,15 +33,7 @@ void d3_UpdateLightningAndThunder(void)
 			(g_7e4408[(unsigned short) (*(int*) &gm_GameTimeHour)] == 3 && gm_RandomMod(100) == 0)) {
 			g_7e4468 = gm_GameTicks;
 			g_7e446c = gm_RandomMod(8) + 8;
-			sb_PlayVoice(
-				d3snd_ThunderSampleBank,
-				str_DonnerMittel_s,
-				1,
-				0x3f,
-				(flt_127_0 * d3snd_AmbientVolumeScale),
-				0,
-				0
-			);
+			sb_PlayVoice(d3snd_ThunderSampleBank, "DonnerMittel_s", 1, 0x3f, (127.0f * d3snd_AmbientVolumeScale), 0, 0);
 		}
 	}
 	if (d3_CurrentContextIndex == 0) {

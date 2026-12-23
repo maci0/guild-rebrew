@@ -1,8 +1,7 @@
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern char str_RollenKurz_s_01[];
 
-extern double dbl_1_1;
+static const double dbl_1_1 = 1.1;
 #include "Develop/client_types.h"
 extern Slot_778da0 d2_StockUiSlots[16];
 extern Slot_778da0 d2_TradeCartUiSlots[8];
@@ -16,9 +15,7 @@ extern Slot_778da0 d2_TradeCartUiSlots[8];
 extern char* g_entity_type_table;                   /* 0x00868050 */
 #include "Develop/DieGildeAddOn/game/game_player.h" /* 0x00774970 */
 extern unsigned char g_slot_table[];                /* 0x007f4ca0 */
-extern float flt_1;                                 /* 0x006628a0 */
 extern float flt_0_0;                               /* 0x006628a8 */
-extern double dbl_1_0;                              /* 0x006629c8 */
 
 unsigned short* gm_QueryEntities(int, int, ...);
 void ReportMessage(const char*);
@@ -111,7 +108,7 @@ int ob_TransportFromLager(
 					}
 					quantity_float = transfer_quantity;
 					base_total_price = quantity_float * unit_price;
-					inverse_bonus_factor = flt_1 / production_bonus_factor;
+					inverse_bonus_factor = 1.0f / production_bonus_factor;
 					if (gm_CheckEntityStock(
 							g_slot_table + gm_LocalPlayerSlot * 0x21c,
 							(inverse_bonus_factor * base_total_price),
@@ -159,14 +156,14 @@ int ob_TransportFromLager(
 							market_index,
 							(unit_price / production_bonus_factor)
 						);
-						if (unit_price != flt_0_0 && production_bonus_factor != dbl_1_0) {
+						if (unit_price != flt_0_0 && production_bonus_factor != 1.0) {
 							io_FormatTextBuffer(
 								price_message,
 								0xec,
 								(base_total_price * production_bonus_factor - base_total_price)
 							);
 							d2_ShowStatusBanner(price_message);
-							sb_PlayVoice(0, (char*) &str_RollenKurz_s_01, 1, 0x3f, 0x7f, 0, 0);
+							sb_PlayVoice(0, "RollenKurz_s_01", 1, 0x3f, 0x7f, 0, 0);
 						}
 						d2_SetElementValue(
 							trade_ui_slot[4],
@@ -206,7 +203,7 @@ int ob_TransportFromLager(
 					}
 					quantity_float = transfer_quantity;
 					base_total_price = quantity_float * unit_price;
-					inverse_bonus_factor = flt_1 / production_bonus_factor;
+					inverse_bonus_factor = 1.0f / production_bonus_factor;
 					if (gm_CheckEntityStock(
 							g_slot_table + gm_LocalPlayerSlot * 0x21c,
 							(inverse_bonus_factor * base_total_price),
@@ -254,14 +251,14 @@ int ob_TransportFromLager(
 							market_index,
 							(unit_price / production_bonus_factor)
 						);
-						if (unit_price != flt_0_0 && production_bonus_factor != dbl_1_0) {
+						if (unit_price != flt_0_0 && production_bonus_factor != 1.0) {
 							io_FormatTextBuffer(
 								price_message,
 								0xec,
 								(base_total_price * production_bonus_factor - base_total_price)
 							);
 							d2_ShowStatusBanner(price_message);
-							sb_PlayVoice(0, (char*) &str_RollenKurz_s_01, 1, 0x3f, 0x7f, 0, 0);
+							sb_PlayVoice(0, "RollenKurz_s_01", 1, 0x3f, 0x7f, 0, 0);
 						}
 						d2_SetElementValue(
 							trade_ui_slot[4],

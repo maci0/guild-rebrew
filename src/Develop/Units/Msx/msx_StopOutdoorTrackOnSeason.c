@@ -9,9 +9,7 @@
 
 #include <stdio.h>
 #include <string.h>
-extern float flt_240000_0;
 #ifdef REBREW_GOLD
-extern float flt_1_0;
 #endif
 
 int gm_GetSeason(int*);
@@ -25,11 +23,6 @@ typedef struct {
  * running channel changed, otherwise decides at random whether to interrupt
  * the current track and pick a new one. */
 /* Format strings are verified data rows on all three client targets. */
-extern char str_Outdoortrack_s_stopped_because_of_seasonchange[];
-extern char str_Track_still_running_after_seasonchange_is_s[];
-extern char str_track_s_has_reached_its_end[];
-extern char str_Pause_starting_at_d_pauseLength_is_d[];
-extern char str_Random_decision_interrupt_running_track_s_propab[];
 /* ADDRESS: GOLDTL 0x004c2860 */
 /* ADDRESS: GOLDDETL 0x004b0380 */
 /* ADDRESS: GOLD 0x004c2000 */
@@ -65,7 +58,7 @@ void msx_StopOutdoorTrackOnSeason(void)
 			if (msx_LocationTrackGroups[group_index].active != 0) {
 				sprintf(
 					msx_SeasonTrackLogBuf,
-					str_Outdoortrack_s_stopped_because_of_seasonchange,
+					"Outdoortrack %s stopped because of seasonchange !",
 					msx_LocationTrackGroups[group_index].name
 				);
 				current_track = tp_msx_CurrentTrack;
@@ -84,7 +77,7 @@ void msx_StopOutdoorTrackOnSeason(void)
 			}
 			msx_LocationTrackGroups[group_index].name[0] = 0;
 			if (current_track != 0) {
-				sprintf(msx_SeasonTrackLogBuf, str_Track_still_running_after_seasonchange_is_s, (char*) current_track);
+				sprintf(msx_SeasonTrackLogBuf, "Track still running after seasonchange is %s", (char*) current_track);
 			}
 			return;
 		}
@@ -102,14 +95,14 @@ void msx_StopOutdoorTrackOnSeason(void)
 			if (current_track->length_ms - current_track->position_ms < 0x4e20) {
 				msx_LocationTrackGroups[group_index].name[0] = 0;
 			}
-			sprintf(msx_SeasonTrackLogBuf, str_track_s_has_reached_its_end, msx_LocationTrackGroups[group_index].name);
+			sprintf(msx_SeasonTrackLogBuf, "track %s has reached its end!", msx_LocationTrackGroups[group_index].name);
 			current_track = tp_msx_CurrentTrack;
 		}
 		strcpy(msx_LastOutdoorTrackName, (char*) current_track);
 		tp_msx_CurrentTrack = 0;
 		msx_PauseStartTime = now_ms;
-		msx_PauseLengthMs = (int) ((flt_1_0 - msx_MusicFrequency) * flt_240000_0);
-		sprintf(msx_SeasonTrackLogBuf, str_Pause_starting_at_d_pauseLength_is_d, now_ms, msx_PauseLengthMs);
+		msx_PauseLengthMs = (int) ((1.0f - msx_MusicFrequency) * 240000.0f);
+		sprintf(msx_SeasonTrackLogBuf, "Pause starting at %d, pauseLength is %d ", now_ms, msx_PauseLengthMs);
 		return;
 	}
 	goto noptr;
@@ -161,7 +154,7 @@ restart:
 		if (msx_LocationTrackGroups[group_index].ids[id_index] == 0) {
 			sprintf(
 				msx_SeasonTrackLogBuf,
-				str_Random_decision_interrupt_running_track_s_propab,
+				"Random decision: interrupt running track %s, propability was %d.",
 				msx_LocationTrackGroups[group_index].name,
 				interrupt_threshold
 			);

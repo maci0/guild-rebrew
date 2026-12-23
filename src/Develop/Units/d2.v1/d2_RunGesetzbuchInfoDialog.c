@@ -1,6 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern char str_Gesetze_Gesetzbuch_Info[];
 
 int d2_LoadForm(int, int, char*);
 void d2_CenterDialogWindows(int);
@@ -17,7 +16,7 @@ void d2_RunGesetzbuchInfoDialog(int textId, int value)
 {
 	int h;
 
-	h = d2_LoadForm(0, 0, str_Gesetze_Gesetzbuch_Info);
+	h = d2_LoadForm(0, 0, "Gesetze\\Gesetzbuch_Info");
 	d2_CenterDialogWindows(h);
 	d2_SetForm(h, 1);
 	io_AppendText((char*) (textId + 1), textId, value);

@@ -1,5 +1,4 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern double dbl_0_75;
 
 char* gm_LookupTortureRecord(int);
 int cut_RandMod(int);
@@ -38,7 +37,7 @@ int cut_EvaluateTortureStep(char* e)
 		if (t >= limit) {
 			sum = sum + delta;
 			if (cut_RandMod(4) != 0) {
-				sum = sum * dbl_0_75;
+				sum = sum * 0.75;
 			}
 			*(int*) (e + 0x48) = 1;
 			goto done;

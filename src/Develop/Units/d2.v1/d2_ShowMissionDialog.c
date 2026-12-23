@@ -1,7 +1,6 @@
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
-extern char str_special_mission[];
 /* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
@@ -25,7 +24,7 @@ void d2_ShowMissionDialog(int arg)
 
 	mode = 0;
 	p = gm_LookupEntityRecordById(gm_ActiveMissionEntityId);
-	h = d2_LoadForm(mode, mode, &(*(int*) str_special_mission));
+	h = d2_LoadForm(mode, mode, &(*(int*) "special\\mission"));
 	d2_CenterDialogWindows(h);
 	d2_SetForm(h, 1);
 	io_AppendText((char*) (0x1b97), *p, *p);

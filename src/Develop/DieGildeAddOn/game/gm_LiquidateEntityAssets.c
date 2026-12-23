@@ -35,7 +35,6 @@ typedef struct {
 
 extern char* gm_CityEntity;
 extern char* cm_PacketDeltaBase;
-extern char s_6999a8[];
 /* clang-format off */
 #include "Develop/client_types.h"
 extern unsigned char g_entity_base[];
@@ -260,11 +259,11 @@ void gm_LiquidateEntityAssets(ENTITY_SLOT* subjectRecord, char* reportText, int 
 		gm_ConvertUnitsToAmount(0x5dc, gm_ActiveTownIndex)
 	);
 	if (prev != 0) {
-		io_FormatTextBuffer(buf, (int) s_6999a8, prev);
+		io_FormatTextBuffer(buf, (int) "%1G$A", prev);
 		strcat(reportText, buf);
 	}
 	if (stop != 0) {
-		io_FormatTextBuffer(buf, (int) s_6999a8, stop);
+		io_FormatTextBuffer(buf, (int) "%1G$A", stop);
 		strcat(reportText, buf);
 	}
 	if (n == 0) {
@@ -274,7 +273,7 @@ void gm_LiquidateEntityAssets(ENTITY_SLOT* subjectRecord, char* reportText, int 
 	strcat(reportText, buf);
 	for (i = 0; i < n; i++) {
 		if (i < 6) {
-			io_FormatTextBuffer(buf, (int) s_6999a8, list[i]);
+			io_FormatTextBuffer(buf, (int) "%1G$A", list[i]);
 			strcat(reportText, buf);
 		}
 		else {

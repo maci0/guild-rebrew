@@ -12,10 +12,6 @@ extern unsigned char gm_ActiveTownIndex;
 extern unsigned int d3_ActiveScene;
 extern float d3_UnitAxisVectors[3];
 extern char* lpGebaeudePROT;
-extern char str_Effekte_geb_upgrade_esc[24];
-extern char str_sgebaeude_s_c_ogr[22];
-extern char str_sgebaeude_s_ogr[19];
-extern int str_gb_prefix;
 extern int vfs_RootDir;
 extern unsigned char d3_CurrentSeason;
 extern int gm_CurrentYear;
@@ -95,7 +91,7 @@ int cm_ExUpgradeBuilding(char* upgradeCmd, char* replyData)
 	if (rec->kind == 0x1d) {
 		gv_UpgradeField((unsigned char*) upgradeBuilding);
 	}
-	*(int*) name = str_gb_prefix;
+	strcpy(name, "gb_");
 	strcat(name, &((BUILDING_UPGRADE_PROTO*) lpGebaeudePROT)[upgradeBuilding->type.u8].name);
 	_strupr(name + 2);
 	i = 0;
@@ -109,10 +105,10 @@ int cm_ExUpgradeBuilding(char* upgradeCmd, char* replyData)
 			}
 		}
 		else if (i != 0) {
-			sprintf(path, str_sgebaeude_s_c_ogr, d3_GroupsPath, name, (int) (char) (i + '@'));
+			sprintf(path, "%sgebaeude/*%s_%c.ogr", d3_GroupsPath, name, (int) (char) (i + '@'));
 		}
 		else {
-			sprintf(path, str_sgebaeude_s_ogr, d3_GroupsPath, name);
+			sprintf(path, "%sgebaeude/*%s.ogr", d3_GroupsPath, name);
 		}
 		if (vfs_ResolvePath(path, vfs_RootDir, vfs_RootDir, tmp) != 0) {
 			break;
@@ -153,7 +149,7 @@ int cm_ExUpgradeBuilding(char* upgradeCmd, char* replyData)
 		if (*(int*) (obj + 0x1ec) != 0 &&
 			d3_ComputeObjectBoundingSphere((char*) obj, (char*) d3_ActiveCamera, vec, &radius)) {
 			res = (radius * 1.8);
-			h = (int) evt_LoadGfxScript((int) str_Effekte_geb_upgrade_esc);
+			h = (int) evt_LoadGfxScript((int) "Effekte/geb_upgrade.esc");
 			if (h != 0) {
 				evt_CallScriptFunction((char*) h, 6, (int) vec[0], (int) vec[1], (int) vec[2], (int) radius, res, obj);
 				*(int*) (h + 0x104) = 0;

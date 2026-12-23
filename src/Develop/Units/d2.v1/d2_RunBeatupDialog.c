@@ -2,7 +2,6 @@
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
 /* clang-format on */
-extern char str_misc_perga_rolle[];
 int gm_CalcPersonWealth(unsigned short id);
 int gm_CheckPrivilege(int, int, void*);
 HE_ACTION_RECORD* he_StartHandlungSearch(int, int, int, int, int);
@@ -91,7 +90,7 @@ int d2_RunBeatupDialog(unsigned short* entity)
 		d2_ShowModalMessageBox((char*) evt, 0);
 		return 0;
 	}
-	hwnd = d2_LoadForm(0, 0, (char*) &str_misc_perga_rolle);
+	hwnd = d2_LoadForm(0, 0, "misc\\perga_rolle");
 	d2_CenterDialogWindows(hwnd);
 	d2_SetForm(hwnd, 1);
 	d2_SetOverlayAnimation(0, 0);
@@ -127,9 +126,9 @@ int d2_RunBeatupDialog(unsigned short* entity)
 			*(unsigned int*) (evt + 0x84) = timeout;
 			*(unsigned int*) (evt + 0x60) = *(unsigned int*) (entity + 2);
 			*(unsigned int*) (evt + 0x58) = gm_SelectRandomEntityCandidate(entity);
-			cm_SendLogAction((char*) ((int) &str_misc_perga_rolle + 0x2c));
+			cm_SendLogAction("beatup");
 			cm_SendCopyEntityData(evt);
-			cm_SendTraceEnd((char*) ((int) &str_misc_perga_rolle + 0x2c));
+			cm_SendTraceEnd("beatup");
 			io_FormatTextBuffer(text, 0x1709, *entity);
 			d2_ShowModalMessageBox(text, 0);
 			d2_DialogCloseRequested = 1;

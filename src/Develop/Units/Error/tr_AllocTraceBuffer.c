@@ -3,7 +3,6 @@
 
 extern char* err_TraceStackBase;
 extern char* err_TraceStackEnd;
-extern char str_tr_startup[];
 extern char* err_TraceGuardHeadStr;
 extern char* err_TraceGuardTailStr;
 
@@ -28,7 +27,7 @@ int tr_AllocTraceBuffer(unsigned short count)
 	if (err_TraceStackBase != 0) {
 		return -2;
 	}
-	err_TraceStackBase = m_alloc(count * 0x84, str_tr_startup);
+	err_TraceStackBase = m_alloc(count * 0x84, "tr_startup");
 	if (err_TraceStackBase == 0) {
 		return -3;
 	}

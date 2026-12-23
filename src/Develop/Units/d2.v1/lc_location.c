@@ -10,11 +10,9 @@ extern char gm_InWorldHud;
 /* clang-format on */
 extern int sv_ClickedObjekt;
 extern int g_14ab9d0;
-extern char str_ob_KERKERPLAN[];
 
 int main_RunFrameLoop(void*, int);
 int RegisterStatusText(char*, int, int);
-extern char str_Pause[];
 extern char str_empty[];
 
 void d2_ShowStatusBanner(char*);
@@ -29,7 +27,7 @@ void d2_RunKerkerplanHotspot(int a, void* msg)
 
 	d2_ClearStatusTextSlots();
 	while (main_RunFrameLoop(d2_RunKerkerplanHotspot, 0x67fff) != 0) {
-		x = RegisterStatusText(str_ob_KERKERPLAN, g_14ab9d0, 0x16);
+		x = RegisterStatusText("ob_KERKERPLAN", g_14ab9d0, 0x16);
 		if (sv_ClickedObjekt != 0 && sv_ClickedObjekt == x) {
 			d2_RunKerkerplanDialog(a);
 		}
@@ -46,7 +44,7 @@ void d2_PauseGameLoop(void)
 
 	flags = (main_LoopFlags & ~0x2000) | 0x100000;
 	tb_TimerPaused = 1;
-	d2_ShowStatusBanner(str_Pause);
+	d2_ShowStatusBanner("Pause");
 	(*(unsigned char*) &gm_InWorldHud) = 0;
 	while (main_RunFrameLoop(0, flags) != 0) {
 		if (io_LastKeyScancode == 0x39) {

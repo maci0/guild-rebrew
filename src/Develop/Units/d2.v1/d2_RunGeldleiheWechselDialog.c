@@ -13,7 +13,6 @@ typedef struct {
 } ListRow;
 /* SIZE 0x1c */
 
-extern char str_locations_geldleihe_Wechsel[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern char* d2_CurrentWindow;
@@ -52,7 +51,7 @@ void d2_BuildItemList(void*, int, int, int);
 int gm_SumQueryEntryValues(int containerId);
 #define gm_SumContainerCredits gm_SumQueryEntryValues
 #define d2_PopulateGeldleiheRows d2_BuildItemList
-#define WECHSEL_FORM str_locations_geldleihe_Wechsel
+#define WECHSEL_FORM "locations\\geldleihe\\geldleihe_Wechsel"
 #define WECHSEL_EMPTY str_empty
 #define WECHSEL_BUTTON1 (*(int*) ((char*) txt_TextEntries + 0x6418))
 #define WECHSEL_BUTTON2 (*(int*) ((char*) txt_TextEntries + 0xff58))
@@ -70,7 +69,7 @@ int gm_SumQueryEntryValues(int containerId);
 #define WECHSEL_WINDOW_Y (((GOLD_GUI_WINDOW*) d2_CurrentWindow)->y)
 #define WECHSEL_MARGIN(n) (((GOLD_GUI_WINDOW*) d2_Windows)[i].margin[n])
 #else
-#define WECHSEL_FORM str_locations_geldleihe_Wechsel
+#define WECHSEL_FORM "locations\\geldleihe\\geldleihe_Wechsel"
 #define WECHSEL_EMPTY str_empty
 #define WECHSEL_BUTTON1 d2_WechselButton1Text
 #define WECHSEL_BUTTON2 d2_WechselButton2Text

@@ -16,7 +16,6 @@ struct good {
 extern pos14_7f4c00 gm_GameTime;
 
 extern char str_empty[];
-extern char str_NACHRICHTEN_HS_43[];
 
 unsigned short gm_RandomMod(int);
 void gm_AddTime(pos14_7f4c00*, int, int, int);
@@ -64,7 +63,7 @@ void he_StartGebVerkaufen(char* u)
 								e->entity_id.s32,
 								-1,
 								str_empty,
-								str_NACHRICHTEN_HS_43
+								"_NACHRICHTEN_HS_43"
 							);
 						}
 					}

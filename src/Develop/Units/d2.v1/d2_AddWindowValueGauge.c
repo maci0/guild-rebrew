@@ -9,7 +9,6 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* clang-format on */
 extern Win_1015f40 d2_Windows[0x60];
-extern char s_67d420[];
 
 /* clang-format off */
 #include "Develop/Units/Error/error_message.h"
@@ -30,7 +29,7 @@ int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue,
 		return -1;
 	}
 	if (window->count >= 0x180) {
-		ReportMessage(s_67d420);
+		ReportMessage("Too many objects on window!");
 		return -1;
 	}
 	id = d2_CreateValueGauge(

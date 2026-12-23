@@ -8,7 +8,6 @@ typedef struct {
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 extern pos14_7f4c00 gm_GameTime;
 extern char* g_7f3b24;
-extern char s_6a1fdc[];
 extern char* d2_InteriorBuilding;
 extern unsigned char d3_GfxDetails;
 extern char d3_CurrentSeason;
@@ -73,7 +72,7 @@ void d3_UpdateBuildingView(unsigned char* building, int queryId)
 		(d2_InteriorBuilding != 0 && (unsigned char*) d2_InteriorBuilding != building)) {
 		return;
 	}
-	obj = (unsigned char*) d3_FindSceneObject(0, 0x180, 0, s_6a1fdc);
+	obj = (unsigned char*) d3_FindSceneObject(0, 0x180, 0, "ordner_DETAILS");
 	if (obj != 0) {
 		if (!d3_GfxDetails) {
 			d3_SetSubtreeVisible((int) obj, 0);

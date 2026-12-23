@@ -5,7 +5,6 @@ typedef struct {
 
 extern char* strtok(char* s, const char* delim);
 extern double atof(const char* s);
-extern char str_space;
 
 /* ADDRESS: GOLDTL 0x0044d480 */
 /* ADDRESS: GOLDDETL 0x00443220 */
@@ -16,9 +15,9 @@ void d3_ParseMeshCoords(int unused, char* obj)
 	int i;
 
 	for (i = 0; i < 3; i++) {
-		((PAIR*) (*(char**) (obj + 0x20)))[*(int*) (obj + 0x18) * 7 + i].x = atof(strtok(0, &str_space));
+		((PAIR*) (*(char**) (obj + 0x20)))[*(int*) (obj + 0x18) * 7 + i].x = atof(strtok(0, " "));
 	}
 	for (i = 0; i < 3; i++) {
-		((PAIR*) (*(char**) (obj + 0x20)))[*(int*) (obj + 0x18) * 7 + i].y = atof(strtok(0, &str_space));
+		((PAIR*) (*(char**) (obj + 0x20)))[*(int*) (obj + 0x18) * 7 + i].y = atof(strtok(0, " "));
 	}
 }

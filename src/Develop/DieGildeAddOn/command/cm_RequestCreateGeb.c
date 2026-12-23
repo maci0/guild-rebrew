@@ -13,8 +13,6 @@ typedef struct {
 } FLOAT3_PACK;
 /* SIZE 0xc */
 
-extern char str_cm_RequestCreateGeb_pos[40];
-
 /* ADDRESS: GOLDDETL 0x004b3e60 */
 /* ADDRESS: GOLD 0x004c5ae0 */
 /* ADDRESS: GOLDTL 0x004c65a0 */
@@ -31,6 +29,6 @@ int cm_RequestCreateGeb(int entity_id, int building_kind, float* position, FLOAT
 	packet[0x18] = building_kind;
 	*(FLOAT4_PACK*) (packet + 0x19) = *(FLOAT4_PACK*) position;
 	*(FLOAT3_PACK*) (packet + 0x29) = *rotation;
-	sprintf(packet + 0x9c, str_cm_RequestCreateGeb_pos, position[0], position[1], position[2]);
+	sprintf(packet + 0x9c, "cm_RequestCreateGeb(): pos %f   %f   %f", position[0], position[1], position[2]);
 	return cm_EnqueueClientPacket((CLIENT_QUEUED_PACKET*) packet);
 }

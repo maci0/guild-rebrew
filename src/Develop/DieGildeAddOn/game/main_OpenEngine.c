@@ -23,7 +23,6 @@ typedef struct {
 #include "Develop/Units/d2.v1/client_sprites.h"
 #include "Develop/Units/d2.v1/gold_window.h"
 
-extern char str_project_game[];
 extern Screen g_fb1024[];
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 
@@ -78,11 +77,11 @@ int main_OpenEngine(void)
 
 	d2_SuppressOverlay = 1;
 	if (main_SoundEnabledInitFlag != 0) {
-		sprintf(path, "%s%s", str_project_game, "die_gilde_add_on_text.def");
+		sprintf(path, "%s%s", "\\project\\game\\", "die_gilde_add_on_text.def");
 		txt_CompileTextResources(path, 0);
 	}
 	else {
-		sprintf(path, "%s%s", str_project_game, "die_gilde_add_on_text.def");
+		sprintf(path, "%s%s", "\\project\\game\\", "die_gilde_add_on_text.def");
 		if (txt_LoadTextDefinitionList(path) == 0) {
 			ReportMessage("main_OpenEngine(): could not open txt-engine!");
 		}
@@ -105,7 +104,7 @@ int main_OpenEngine(void)
 	nt_ConnectTcp(0, 0);
 	cm_ResetCommandQueue();
 	main_ClearStartupBuffer();
-	sprintf(path, "%sdata\\", str_project_game);
+	sprintf(path, "%sdata\\", "\\project\\game\\");
 	gm_InitializeGameTables(path);
 	gm_ResetSlot170Table();
 	init_LoadCharacterNames();
@@ -125,7 +124,7 @@ int main_OpenEngine(void)
 		}
 		d3snd_InitSoundSources(0x40);
 		d3sndw_Init(0x30);
-		sprintf(path, "%ssfx\\", str_project_game);
+		sprintf(path, "%ssfx\\", "\\project\\game\\");
 		sb_SetSampleBasePath(path);
 		d3snd_SystemSampleBank = sb_LoadSampleBank("system.sbf", 0);
 		sprintf(ini, "%s\\include_sfx.ini", main_IniDirPath);
@@ -133,7 +132,7 @@ int main_OpenEngine(void)
 	}
 	if (msx_MusicEnabled != 0) {
 		msx_InitDrivers(2, 0x10, 44100);
-		sprintf(path, "%smsx\\", str_project_game);
+		sprintf(path, "%smsx\\", "\\project\\game\\");
 		SetTrackPath(path);
 	}
 	msx_ApplyAudioSettings();
@@ -221,7 +220,6 @@ typedef struct {
 #include "Develop/Units/Error/error_message.h"
 #include "Develop/Units/d2.v1/d2_win.h"
 
-extern char str_project_game[];
 extern Page_1038144 d2_FormPageWindows[];
 extern Win_1015f40 d2_Windows[0x60];
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
@@ -273,11 +271,11 @@ int main_OpenEngine(void)
 
 	d2_SuppressOverlay = 1;
 	if (main_SoundEnabledInitFlag != 0) {
-		sprintf(path, "%s%s", str_project_game, "die_gilde_add_on_text.def");
+		sprintf(path, "%s%s", "\\project\\game\\", "die_gilde_add_on_text.def");
 		txt_OpenText(path, 0);
 	}
 	else {
-		sprintf(path, "%s%s", str_project_game, "die_gilde_add_on_text.def");
+		sprintf(path, "%s%s", "\\project\\game\\", "die_gilde_add_on_text.def");
 		if (txt_LoadTextFileDefinition(path) == 0) {
 			ReportMessage("main_OpenEngine(): could not open txt-engine!");
 		}
@@ -300,7 +298,7 @@ int main_OpenEngine(void)
 	nt_ConnectTcp(0, 0);
 	cm_ResetCommandQueue();
 	main_ClearStartupBuffer();
-	sprintf(path, "%sdata\\", str_project_game);
+	sprintf(path, "%sdata\\", "\\project\\game\\");
 	gm_InitGameData(path);
 	gm_ResetSlot170Table();
 	init_LoadCharacterNames();
@@ -320,7 +318,7 @@ int main_OpenEngine(void)
 		}
 		d3snd_InitSources(0x40);
 		d3sndw_Init(0x30);
-		sprintf(path, "%ssfx\\", str_project_game);
+		sprintf(path, "%ssfx\\", "\\project\\game\\");
 		sb_SetSampleBasePath(path);
 		(*(int*) &d3snd_SystemSampleBank) = sb_LoadSampleBank("system.sbf", 0);
 		sprintf(ini, "%s\\include_sfx.ini", main_IniDirPath);
@@ -328,7 +326,7 @@ int main_OpenEngine(void)
 	}
 	if (msx_MusicEnabled != 0) {
 		msx_InitDrivers(2, 0x10, 44100);
-		sprintf(path, "%smsx\\", str_project_game);
+		sprintf(path, "%smsx\\", "\\project\\game\\");
 		SetTrackPath(path);
 	}
 	msx_ApplyAudioSettings();

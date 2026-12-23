@@ -47,11 +47,6 @@ int d2_CreateRadioGroup(int, ...);
 void d2_NoOp(void);
 extern unsigned char io_LastKeyScancode;
 extern int io_LeftButtonPressed;
-extern char str_s_s_2[];
-extern char str_BLACK[];
-extern char str_A_ALLGEMEIN[];
-extern char str_Stadtname[];
-extern char str_Unknown[];
 extern char main_GfxPath[];
 extern unsigned char gm_PlayerCount;
 extern char main_CitiesDataPath[];
@@ -103,7 +98,7 @@ void main_Menue(void)
 	io_LastKeyScancode = 0;
 	evt_ResetCurrentContextId();
 	fade_sprite = (char*)
-		d2_StartScreenFade(0, 0, (*(short*) &d2_ViewportWidth), (*(short*) &d2_ScreenHeight), (int) str_BLACK, 0, 1);
+		d2_StartScreenFade(0, 0, (*(short*) &d2_ViewportWidth), (*(short*) &d2_ScreenHeight), (int) "BLACK", 0, 1);
 	while ((*(unsigned char*) fade_sprite & 4) == 0) {
 		main_RunFrameLoop(0, 0x24087);
 	}
@@ -238,7 +233,7 @@ void main_Menue(void)
 		}
 	}
 	d2_ReleaseOverlaySprite(fade_sprite);
-	d2_StartScreenFade(0, 0, (*(short*) &d2_ViewportWidth), (*(short*) &d2_ScreenHeight), (int) str_BLACK, 0x5a, 10);
+	d2_StartScreenFade(0, 0, (*(short*) &d2_ViewportWidth), (*(short*) &d2_ScreenHeight), (int) "BLACK", 0x5a, 10);
 	io_LastKeyScancode = 0;
 	msx_SetFadeDuration(2000);
 	read_profile = GetPrivateProfileStringA;
@@ -285,15 +280,8 @@ void main_Menue(void)
 						(int) ".INI",
 						selected_single_player_ini
 					)) {
-					sprintf(single_player_ini_path, str_s_s_2, main_GfxPath, selected_single_player_ini);
-					read_profile(
-						str_A_ALLGEMEIN,
-						str_Stadtname,
-						str_Unknown,
-						city_names[0],
-						0x60,
-						single_player_ini_path
-					);
+					sprintf(single_player_ini_path, "%s%s", main_GfxPath, selected_single_player_ini);
+					read_profile("A - ALLGEMEIN", "Stadtname", "Unknown", city_names[0], 0x60, single_player_ini_path);
 					main_LoadCitySelectionScene(city_names[0], 0);
 				}
 				goto reenable_menu_window;
@@ -308,8 +296,8 @@ void main_Menue(void)
 						(int) ".INI",
 						selected_network_ini
 					)) {
-					sprintf(network_ini_path, str_s_s_2, main_GfxPath, selected_network_ini);
-					read_profile(str_A_ALLGEMEIN, str_Stadtname, str_Unknown, city_names[1], 0x60, network_ini_path);
+					sprintf(network_ini_path, "%s%s", main_GfxPath, selected_network_ini);
+					read_profile("A - ALLGEMEIN", "Stadtname", "Unknown", city_names[1], 0x60, network_ini_path);
 					main_LoadCitySelectionScene(city_names[1], 1);
 				}
 				d2_SetSlotVisibility(menu_window_id, 1);
@@ -410,23 +398,7 @@ extern int d3_ViewportZFar;
 extern int d3_ProjectionDist;
 extern int d3_ViewportZNear;
 extern int d2_DialogCloseRequested;
-extern char str_scenes_spielerauswahl_ed3[27];
 extern char main_GfxPath[260];
-extern char str_main_Menue_Could_not_load_3D_scene[38];
-extern char str_MENU_MAIN_MENU[15];
-extern char str_Create_Save_with_INI[21];
-extern char str_Create_Save_for_Network[24];
-extern char str_Check_Textfile[15];
-extern char str_cd1_Rittersleut_mp3[20];
-extern char str_cd1_MauerUndTor_mp3[20];
-extern char str_cd2_KraeuterUndPhiolen_mp3[27];
-extern char str_cd2_ZumGutenEnd_mp3[20];
-extern char str_Z_Load_INI[15];
-extern char str_INI[5];
-extern char str_s_s_2[5];
-extern char str_A_ALLGEMEIN[14];
-extern char str_Stadtname[10];
-extern char str_Unknown[8];
 extern char d2_MenuPlayerSetup[140];
 #include <string.h>
 #include <windows.h>
@@ -452,7 +424,6 @@ void d3_SelectSceneContext(int, int);
 int d3_ClearSceneState(void);
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/client_scene_loader.h"
-extern char str_BLACK[6];
 void ReportMessage(const char*);
 void d3_SetViewport(float, float, int, int, int, int, int, int, int);
 int d2_LoadForm(int, int, char*);
@@ -522,7 +493,7 @@ void main_Menue(void)
 	io_PopQueuedInputState();
 	*(unsigned char*) &io_LastKeyScancode = 0;
 	evt_ResetCurrentContextId();
-	fade_sprite = d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, str_BLACK, 0, 1);
+	fade_sprite = d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, "BLACK", 0, 1);
 	while ((*(unsigned char*) fade_sprite & 4) == 0) {
 		main_RunFrameLoop(0, 0x24087);
 	}
@@ -538,8 +509,8 @@ void main_Menue(void)
 	main_PumpWindowMessages();
 	d3_SelectSceneContext(1, 0);
 	d3_ClearSceneState();
-	if (!d3_LoadScene(str_scenes_spielerauswahl_ed3, 0, 0)) {
-		ReportMessage(str_main_Menue_Could_not_load_3D_scene);
+	if (!d3_LoadScene("scenes/*spielerauswahl.ed3", 0, 0)) {
+		ReportMessage("main_Menue:Could not load 3D-scene...");
 	}
 	d3_SetViewport(
 		d2_ViewportWidth,
@@ -599,7 +570,7 @@ void main_Menue(void)
 	d2_ClearScreen();
 	d2_SetBackdropResource(0x797);
 	restore_backdrop = 0;
-	dialog_id_or_music_track = d2_LoadForm(0, 0, str_MENU_MAIN_MENU);
+	dialog_id_or_music_track = d2_LoadForm(0, 0, "MENU\\MAIN_MENU");
 	d2_CenterForm(dialog_id_or_music_track, 3);
 	d2_SetForm(dialog_id_or_music_track, 0);
 	menu_window_id = d2_CurrentWindowId;
@@ -630,10 +601,10 @@ void main_Menue(void)
 	}
 	else {
 		menu_button_ids[MENU_BUTTON_CREATE_SINGLE_SAVE] =
-			d2_AddMainMenuButton(4, (int) str_Create_Save_with_INI, menu_window_id);
+			d2_AddMainMenuButton(4, (int) "Create Save with INI", menu_window_id);
 		menu_button_ids[MENU_BUTTON_CREATE_NETWORK_SAVE] =
-			d2_AddMainMenuButton(5, (int) str_Create_Save_for_Network, menu_window_id);
-		menu_button_ids[MENU_BUTTON_CHECK_TEXT] = d2_AddMainMenuButton(6, (int) str_Check_Textfile, menu_window_id);
+			d2_AddMainMenuButton(5, (int) "Create Save for Network", menu_window_id);
+		menu_button_ids[MENU_BUTTON_CHECK_TEXT] = d2_AddMainMenuButton(6, (int) "Check Textfile", menu_window_id);
 		setup_bytes_or_radio_group_id = d2_CreateRadioGroup(
 			9,
 			menu_button_ids[MENU_BUTTON_NEW_GAME],
@@ -650,18 +621,18 @@ void main_Menue(void)
 	if (msx_MusicEnabled != 0) {
 		switch (rand() % 3) {
 		case 0:
-			main_MenuMusicTrack = msx_StartTrack(str_cd1_Rittersleut_mp3, 1);
+			main_MenuMusicTrack = msx_StartTrack("cd1\\Rittersleut.mp3", 1);
 			break;
 		case 1:
-			main_MenuMusicTrack = msx_StartTrack(str_cd1_MauerUndTor_mp3, 1);
+			main_MenuMusicTrack = msx_StartTrack("cd1\\MauerUndTor.mp3", 1);
 			break;
 		case 2:
-			main_MenuMusicTrack = msx_StartTrack(str_cd2_KraeuterUndPhiolen_mp3, 1);
+			main_MenuMusicTrack = msx_StartTrack("cd2\\KraeuterUndPhiolen.mp3", 1);
 			break;
 		}
 	}
 	d2_ReleaseOverlaySprite((void*) fade_sprite);
-	d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, str_BLACK, 0x5a, 10);
+	d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, "BLACK", 0x5a, 10);
 	*(unsigned char*) &io_LastKeyScancode = 0;
 	msx_SetFadeDuration(2000);
 	read_profile = GetPrivateProfileStringA;
@@ -703,20 +674,13 @@ void main_Menue(void)
 				if (d2_OpenFileSelector(
 						0x24087,
 						1,
-						(int) str_Z_Load_INI,
+						(int) "$Z$[Load INI$]",
 						(int) main_CitiesDataPath,
-						(int) str_INI,
+						(int) ".INI",
 						selected_single_player_ini
 					)) {
-					sprintf(single_player_ini_path, str_s_s_2, main_GfxPath, selected_single_player_ini);
-					read_profile(
-						str_A_ALLGEMEIN,
-						str_Stadtname,
-						str_Unknown,
-						city_names[0],
-						0x60,
-						single_player_ini_path
-					);
+					sprintf(single_player_ini_path, "%s%s", main_GfxPath, selected_single_player_ini);
+					read_profile("A - ALLGEMEIN", "Stadtname", "Unknown", city_names[0], 0x60, single_player_ini_path);
 					main_LoadCitySelectionScene(city_names[0], 0);
 				}
 				goto restore_menu_visibility;
@@ -726,13 +690,13 @@ void main_Menue(void)
 				if (d2_OpenFileSelector(
 						0x24087,
 						1,
-						(int) str_Z_Load_INI,
+						(int) "$Z$[Load INI$]",
 						(int) main_CitiesDataPath,
-						(int) str_INI,
+						(int) ".INI",
 						selected_network_ini
 					)) {
-					sprintf(network_ini_path, str_s_s_2, main_GfxPath, selected_network_ini);
-					read_profile(str_A_ALLGEMEIN, str_Stadtname, str_Unknown, city_names[1], 0x60, network_ini_path);
+					sprintf(network_ini_path, "%s%s", main_GfxPath, selected_network_ini);
+					read_profile("A - ALLGEMEIN", "Stadtname", "Unknown", city_names[1], 0x60, network_ini_path);
 					main_LoadCitySelectionScene(city_names[1], 1);
 				}
 				d2_SetSlotVisibility(menu_window_id, 1);
@@ -785,7 +749,7 @@ void main_Menue(void)
 				d2_SetSlotVisibility(menu_window_id, 0);
 				if (msx_MusicEnabled != 0) {
 					msx_SetFadeDuration(1000);
-					msx_StartTrack(str_cd2_ZumGutenEnd_mp3, 1);
+					msx_StartTrack("cd2\\ZumGutenEnd.mp3", 1);
 				}
 				d2_ShowCreditsScreen();
 				d2_SetSlotVisibility(menu_window_id, 1);

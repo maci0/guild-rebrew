@@ -32,8 +32,6 @@ typedef struct Tex {
 } Tex;
 /* SIZE 0x14 */
 
-extern char s_67da68[];
-
 void d2_DrawGrayscaleRleSprite(int x, int y, Tex* t, char* sh);
 
 /* ADDRESS: GOLDTL 0x00479b70 */
@@ -47,7 +45,7 @@ int d2_DrawGrayscaleShapeFrame(int x, int y, Tex* tex, Bank* bank, int idx)
 		return 0;
 	}
 	if (idx > bank->count) {
-		sprintf(msg, s_67da68, bank->name);
+		sprintf(msg, "shp_ShowShapeFromBank:Shapenr is invalidate! Bank:%s", bank->name);
 		return 0;
 	}
 	shape = (char*) bank + *(unsigned int*) ((char*) bank + 0x45 + idx * 4);

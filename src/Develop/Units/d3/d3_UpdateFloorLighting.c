@@ -144,7 +144,7 @@ void d3_UpdateFloorLighting(char* floor_data)
 						d2 = (int) (unsigned char) curRow[x] - (int) (unsigned char) prevRow[x];
 						s1 = (float) d1 * grad;
 						s2 = (float) d2 * kb;
-						nrm = flt_1_0 / (float) sqrt(s2 * s2 + s1 * s1 + kaa);
+						nrm = 1.0f / (float) sqrt(s2 * s2 + s1 * s1 + kaa);
 						n[0] = s1 * nrm;
 						n[1] = ka * nrm;
 						n[2] = s2 * nrm;

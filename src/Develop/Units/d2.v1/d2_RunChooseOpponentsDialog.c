@@ -1,7 +1,6 @@
 #ifdef REBREW_GOLD
 #include "Develop/Units/d2.v1/d2_gold_gauge_calls.h"
 #endif
-extern char str_menu_choose_opponents[];
 extern char* d2_CurrentWindow;
 extern char* g_14b5e38;
 extern int g_14b5e3c;
@@ -13,8 +12,6 @@ extern int cm_StartingBonusChoices[];
 extern char io_LastKeyScancode;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern float flt_10_0;
-extern float flt_24_0;
 
 int d2_LoadForm(int, int, char*);
 void d2_CenterDialogWindows(int);
@@ -65,14 +62,14 @@ void d2_RunChooseOpponentsDialog(int n)
 	int i;
 	int ok;
 
-	h = d2_LoadForm(0, 0, str_menu_choose_opponents);
+	h = d2_LoadForm(0, 0, "menu\\choose_opponents");
 	d2_CenterDialogWindows(h);
 	d2_SetForm(h, 0);
 	d2_InitWindowBounds(d2_CurrentWindowId);
 	d2_SetForm(h, 1);
 	io_AppendText((char*) (0x42c5));
 	d2_SetForm(h, 3);
-	w = (flt_10_0 / n * flt_24_0);
+	w = (10.0f / n * 24.0f);
 	x = (OPPONENTS_WINDOW_HEIGHT - w * n) / 2 + 0xe;
 	for (i = 0; i < n; i++) {
 		sprintf(buf, OPPONENTS_NAME_FORMAT, g_14b5e38, i + 0x41);

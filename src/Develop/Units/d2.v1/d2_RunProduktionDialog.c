@@ -84,7 +84,7 @@ extern char d2_Windows[];
 extern char d2_ProductionPanels[];
 #define PANEL_ROW(row) (((PRODUCTION_PANEL*) d2_ProductionPanels)[(row)])
 #define PANEL_PROTO(row) (((OBJECT_PROTOTYPE*) lpObjektePROT)[PANEL_ROW(row).product_id])
-extern char str_Handel_Handel_PRODUKTION[25];
+static char str_Handel_Handel_PRODUKTION[] = "Handel\\Handel_PRODUKTION";
 
 int d2_CheckOwnerBlocked(void*);
 void d2_DispatchTutorialInput(int, int, int, int);

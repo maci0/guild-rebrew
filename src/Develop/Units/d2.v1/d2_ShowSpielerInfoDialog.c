@@ -51,7 +51,7 @@ int d2_ShowTxt(short, short, char*, int);
 #endif
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern char* txt_TextEntries[];
-extern char str_minus[2];
+static char str_minus[] = "-";
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/gold_window.h"
 #define PLAYER_INFO_FLAG(id) (((D2_CONTROL_GOLD*) d2_Controls)[(id)].value_05c)

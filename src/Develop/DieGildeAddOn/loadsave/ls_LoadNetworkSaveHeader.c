@@ -1,7 +1,6 @@
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/vfs/vfs.h"
-extern char str_rb[3];
 
 /* Loads the network savegame header and publishes the net slot record (GOLD). */
 
@@ -30,8 +29,6 @@ extern struct NT_SESSION_INFO nt_LocalSessionInfo;
 extern struct NT_PUBLISHED_SESSION_SLOT nt_PublishedSessionSlot;
 
 extern char nt_IniHostName[];
-extern char str_gamedata_network_s_SAV[];
-extern char str_127_0_0_1[];
 extern char lb_SavedPlayerFirstName[];
 extern char lb_SavedPlayerLastName[];
 extern int gm_ClientModeFlags;
@@ -55,12 +52,12 @@ int ls_LoadNetworkSaveHeader(void)
 	char copiedCharacter;
 
 	if (d2_RunLoadNetworkGameDialog()) {
-		sprintf(networkSavePath, str_gamedata_network_s_SAV, ls_NetworkSavePath);
-		saveStream = vfs_Tfopen(networkSavePath, str_rb, vfs_RootDir);
+		sprintf(networkSavePath, "gamedata/network/%s.SAV", ls_NetworkSavePath);
+		saveStream = vfs_Tfopen(networkSavePath, "rb", vfs_RootDir);
 		if (saveStream != 0) {
 			ls_LoadSavegameHeader(saveStream, saveHeader);
 			gm_PlayerCount = saveHeader[0x31];
-			memcpy(nt_IniHostName, str_127_0_0_1, 10);
+			memcpy(nt_IniHostName, "127.0.0.1", 10);
 			gm_ClientModeFlags |= 0x50;
 			nt_LocalSessionInfo.player_count = gm_PlayerCount;
 			nt_LocalSessionInfo.record_size = 0x6a;

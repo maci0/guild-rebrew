@@ -17,8 +17,6 @@ typedef struct {
 } D3_MAT_PARSER_CTX;
 /* SIZE 0x14 */
 
-extern char s_662d1c[];
-
 void d3_ValidateTextureDimensions(char* name, int flag);
 
 /* ADDRESS: GOLD 0x0044e7e0 */
@@ -30,7 +28,7 @@ void d3_ParseMatEnvMap(void* stream, D3_MAT_PARSER_CTX* ctx)
 	char* tok;
 	char* dot;
 
-	tok = strtok(0, s_662d1c);
+	tok = strtok(0, "\"");
 	dot = strrchr(tok, '.');
 	if (dot != 0) {
 		*dot = 0;

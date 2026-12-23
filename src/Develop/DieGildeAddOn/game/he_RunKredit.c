@@ -1,8 +1,6 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
-extern char str_he_RunKredit_Could_not_find_GebaeudeId_i[];
-extern char str_NACHRICHTEN_HS_69[];
 extern char str_empty[];
 /* Run the credit window state machine: validate the open request, refresh the
  * slot message and record the activity time stamp. */
@@ -59,7 +57,7 @@ void he_RunKredit(int loanEvent)
 					((HE_ACTION_RECORD*) loanEvent)->pending_command_id = cm_SendSetHE(-1, loanEvent);
 					return;
 				}
-				f = (((HE_ACTION_RECORD*) loanEvent)->f_b4.s32 * (((HE_ACTION_RECORD*) loanEvent)->f_c0 * dbl_0_01));
+				f = (((HE_ACTION_RECORD*) loanEvent)->f_b4.s32 * (((HE_ACTION_RECORD*) loanEvent)->f_c0 * 0.01));
 				time = gm_AccumulateTyped2(n);
 				if ((float) time < f) {
 					time = f;
@@ -83,7 +81,7 @@ void he_RunKredit(int loanEvent)
 			else {
 				sprintf(
 					info,
-					(char*) &str_he_RunKredit_Could_not_find_GebaeudeId_i,
+					"he_RunKredit(): Could not find GebaeudeId '%i'",
 					((HE_ACTION_RECORD*) loanEvent)->f_ac.s32
 				);
 				he_FreeAction(loanEvent);
@@ -120,7 +118,7 @@ void he_RunKredit(int loanEvent)
 						buf,
 						0,
 						0x5ff,
-						(char*) &str_NACHRICHTEN_HS_69
+						"_NACHRICHTEN_HS_69"
 					);
 				}
 				else {

@@ -20,8 +20,6 @@ extern int gm_DifficultyLevel;
 extern unsigned char gm_ActiveTownIndex;
 extern int io_RightButtonReleased;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern char str_Panel_Gebaeude_Raum_Erweitern[];
-extern char str_room_upgrade[];
 
 int he_StartHandlungSearch(int, int, int, int, int);
 int he_fn_Handlung(void);
@@ -132,7 +130,7 @@ void d2_RunRoomUpgradeDialog(unsigned char* productionBuilding)
 		}
 		p = gm_NextEntityQueryMatch();
 	}
-	form_id = d2_LoadForm(0, 0, str_Panel_Gebaeude_Raum_Erweitern);
+	form_id = d2_LoadForm(0, 0, "Panel\\Gebaeude_Raum_Erweitern");
 	d2_CenterDialogWindows(form_id);
 	d2_SetForm(form_id, 1);
 	io_AppendText((char*) (0x17ce));
@@ -213,7 +211,7 @@ void d2_RunRoomUpgradeDialog(unsigned char* productionBuilding)
 							msg[0x36] = 1;
 							*(int*) (msg + 0x58) = ((BUILDING_RECORD*) productionBuilding)->entity_id.s32;
 							*(short*) (msg + 0x5c) = room_slots[room_index * 3];
-							cm_SendLogAction(str_room_upgrade);
+							cm_SendLogAction("room_upgrade");
 							cm_RequestMoveCredits(
 								-1,
 								*(int*) &gm_EntityIdField[(int) gm_LocalPlayerSlot * 0x21c],
@@ -221,7 +219,7 @@ void d2_RunRoomUpgradeDialog(unsigned char* productionBuilding)
 								room_price
 							);
 							cm_SendCopyEntityData(msg);
-							cm_SendTraceEnd(str_room_upgrade);
+							cm_SendTraceEnd("room_upgrade");
 						}
 						break;
 					}

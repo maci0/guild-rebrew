@@ -138,7 +138,7 @@ int gm_ObjInflictTargetAffliction(char* cmd, char* action)
 	cm_AppendPacketFieldDelta(4, 1, h - (short) (int) cm_PacketDeltaBase + 0x25, esi + 1);
 	cm_RequestChangeAttribute();
 	if (gm_HasActiveSpecialObject(gm_EntitySlotTable + *(unsigned short*) (esi + 0x27) * 0x21c, 0x2c4) == 0 ||
-		flt_0_75 < (float) gm_RandomFloat01()) {
+		0.75f < (float) gm_RandomFloat01()) {
 		gm_ApplyRandomDisease(gm_EntitySlotTable + *(unsigned short*) (esi + 0x27) * 0x21c, 0, 0);
 	}
 	if ((gm_EntitySlotTable + *(unsigned short*) (esi + 0x27) * 0x21c)[2] == 6 ||

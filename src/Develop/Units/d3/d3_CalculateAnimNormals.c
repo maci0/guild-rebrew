@@ -4,11 +4,6 @@
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 /* Attested .data literals for the m_alloc tags below; no canonical header. */
-extern char str_d3_anim_CalculateAnimNormals_bbox_points[];
-extern char str_d3_anim_CalculateAnimNormals[];
-extern char str_d3_anim_CalculateAnimNormals_normals[];
-extern char str_d3_anim_CalculateAnimNormals_points[];
-extern double dbl_127_5;
 
 extern float d3_GetMaxVertexDistance(float* v, int n);
 
@@ -32,11 +27,11 @@ void d3_CalculateAnimNormals(D3_ANIM* anim, D3_MESH* mesh)
 	int adjacent_face_index;
 	unsigned short* triangle_vertex_indices;
 
-	points = m_alloc(mesh->vertexCount << 4, str_d3_anim_CalculateAnimNormals_points);
-	normals = m_alloc(mesh->triangleCount << 4, str_d3_anim_CalculateAnimNormals_normals);
+	points = m_alloc(mesh->vertexCount << 4, "d3_anim:CalculateAnimNormals(points)");
+	normals = m_alloc(mesh->triangleCount << 4, "d3_anim:CalculateAnimNormals(normals)");
 	for (frame_index = 0; frame_index < anim->frame_count; frame_index++) {
 		frame = anim->frame_data + frame_index * 0xc0;
-		*(int*) (frame + 0xb8) = (int) m_alloc(mesh->vertexCount * 3, str_d3_anim_CalculateAnimNormals);
+		*(int*) (frame + 0xb8) = (int) m_alloc(mesh->vertexCount * 3, "d3_anim:CalculateAnimNormals");
 		if (*(int*) (frame + 0xbc) != 0) {
 			for (vertex_or_face_index = 0; vertex_or_face_index < anim->vertex_count; vertex_or_face_index++) {
 				points[vertex_or_face_index * 4 + 0] = *(float*) (mesh->vertexPositions + vertex_or_face_index * 12) +
@@ -119,9 +114,9 @@ void d3_CalculateAnimNormals(D3_ANIM* anim, D3_MESH* mesh)
 			working_vector[0] = working_vector[0] + 1.0f;
 			working_vector[1] = working_vector[1] + 1.0f;
 			working_vector[2] = working_vector[2] + 1.0f;
-			*(char*) (*(int*) (frame + 0xb8) + vertex_or_face_index * 3 + 0) = (working_vector[0] * dbl_127_5);
-			*(char*) (*(int*) (frame + 0xb8) + vertex_or_face_index * 3 + 1) = (working_vector[1] * dbl_127_5);
-			*(char*) (*(int*) (frame + 0xb8) + vertex_or_face_index * 3 + 2) = (working_vector[2] * dbl_127_5);
+			*(char*) (*(int*) (frame + 0xb8) + vertex_or_face_index * 3 + 0) = (working_vector[0] * 127.5);
+			*(char*) (*(int*) (frame + 0xb8) + vertex_or_face_index * 3 + 1) = (working_vector[1] * 127.5);
+			*(char*) (*(int*) (frame + 0xb8) + vertex_or_face_index * 3 + 2) = (working_vector[2] * 127.5);
 		}
 		*(float*) (frame + 0x3c) = bounds_min.x;
 		*(float*) (frame + 0x40) = bounds_min.y;
@@ -132,7 +127,7 @@ void d3_CalculateAnimNormals(D3_ANIM* anim, D3_MESH* mesh)
 	}
 	m_FreeTracked(normals);
 	m_FreeTracked(points);
-	frame_bounds = m_alloc(anim->frame_count << 5, str_d3_anim_CalculateAnimNormals_bbox_points);
+	frame_bounds = m_alloc(anim->frame_count << 5, "d3_anim:CalculateAnimNormals(bbox_points)");
 	for (frame_index = 0; frame_index < anim->frame_count; frame_index++) {
 		frame_bounds[frame_index * 8 + 0] = *(float*) (anim->frame_data + frame_index * 0xc0 + 0x3c);
 		frame_bounds[frame_index * 8 + 1] = *(float*) (anim->frame_data + frame_index * 0xc0 + 0x40);

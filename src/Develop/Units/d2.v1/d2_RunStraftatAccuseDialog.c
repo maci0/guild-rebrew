@@ -14,7 +14,6 @@ extern Slot5c06 gm_EntitySlotTable[];
 extern int io_RightButtonReleased;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern char str_misc_perga_rolle[];
 
 float gm_RandomFloat01(void);
 int d2_CheckActionBlocker(void*, int);
@@ -83,7 +82,7 @@ int d2_RunStraftatAccuseDialog(unsigned short* entityRecord)
 		if (!t) {
 			return t;
 		}
-		dlg = d2_LoadForm(0, 0, str_misc_perga_rolle);
+		dlg = d2_LoadForm(0, 0, "misc\\perga_rolle");
 		d2_CenterDialogWindows(dlg);
 		d2_SetOverlayAnimation(0, 0);
 		d2_SetForm(dlg, 1);

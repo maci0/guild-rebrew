@@ -1,6 +1,4 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char str_sfx_OpenDigOutput[18];
-
 #include "Develop/Units/Msx/msx.h"
 #include "Develop/Units/Msx/msx_dig_driver.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
@@ -29,7 +27,7 @@ int msx_OpenDigOutput(int* out, int channels, int bits, int rate)
 	if (index < 0) {
 		goto fail;
 	}
-	rec = (MSX_DIG_DRIVER*) m_alloc(0x1c, str_sfx_OpenDigOutput);
+	rec = (MSX_DIG_DRIVER*) m_alloc(0x1c, "sfx_OpenDigOutput");
 	msx_WaveDrivers[index] = (int*) rec;
 	((MSX_DIG_DRIVER*) msx_WaveDrivers[index])->format_tag = 1;
 	((MSX_DIG_DRIVER*) msx_WaveDrivers[index])->channels = (short) channels;
@@ -50,8 +48,8 @@ int msx_OpenDigOutput(int* out, int channels, int bits, int rate)
 		limit = AIL_get_preference(count);
 		msx_SetSampleHandleLimit(limit);
 	}
-	msx_SampleHandles[index] = m_alloc(msx_SampleHandleLimit * 4, str_sfx_OpenDigOutput);
-	msx_StreamHandles[index] = m_alloc(msx_SampleHandleLimit * 4, str_sfx_OpenDigOutput);
+	msx_SampleHandles[index] = m_alloc(msx_SampleHandleLimit * 4, "sfx_OpenDigOutput");
+	msx_StreamHandles[index] = m_alloc(msx_SampleHandleLimit * 4, "sfx_OpenDigOutput");
 	/* Reviewed native fill cores at 0x0042a24a-0x0042a26a and 0x0042a284-0x0042a2a4. */
 	{
 

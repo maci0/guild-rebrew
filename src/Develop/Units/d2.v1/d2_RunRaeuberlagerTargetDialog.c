@@ -38,7 +38,6 @@ extern int g_14abd04;
 /* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 /* clang-format on */
-extern char s_6aa4b8[];
 
 extern char* he_StartHandlungSearch(int, int, int);
 extern char* he_fn_Handlung(void);
@@ -99,7 +98,7 @@ int d2_RunRaeuberlagerTargetDialog(int unusedFlags, char* object)
 		d2_ShowModalMessageBox(buf, 0);
 		return 0;
 	}
-	dlg = d2_LoadForm(0, 0, s_6aa4b8);
+	dlg = d2_LoadForm(0, 0, "LOCATIONS\\RAEUBERLAGER\\STANDARD");
 	d2_CenterDialogWindows(dlg);
 	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(dlg, 1);

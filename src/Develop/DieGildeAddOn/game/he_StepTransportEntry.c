@@ -9,13 +9,6 @@
 #endif
 
 void d2_RunTradeInventoryPanel();
-extern char s_6a6310[];
-extern char s_6a6318[];
-extern char s_6a632c[];
-extern char s_6a6340[];
-extern char s_6a6354[];
-extern char s_6a6368[];
-extern char s_68b1e0[];
 /* building prototype row (0x24d bytes); only the leading type byte is read here. */
 typedef struct {
 	unsigned char type;
@@ -85,13 +78,13 @@ void he_StepTransportEntry(char* ev)
 	he_ApplyTransportSpeedModifiers(ev, (char*) e);
 	if (!ev[0xd0]) {
 		cm_SendCancelCharacterActions(e->entity_id.u32);
-		ch_StartMovement(e->entity_id.u32, v8->entity_id.u32, 0xffffffff, 0, 1, s_6a6310);
+		ch_StartMovement(e->entity_id.u32, v8->entity_id.u32, 0xffffffff, 0, 1, "Trans");
 		*(unsigned int*) (ev + 0xec) = cm_RequestMoveObjekt(v6->entity_id.s32, v7->entity_id.s32, e->entity_id.s32);
 		ev[0xd0] = 1;
 	}
 	else if (ch_IsEntityNearBuildingDoor((char*) e, (unsigned char*) v8)) {
 		*(unsigned int*) (ev + 0xec) = cm_RequestMoveObjekt(v8->entity_id.s32, v6->entity_id.s32, e->entity_id.s32);
-		cm_RequestChrMoveToUniverse(e->entity_id.s32, v8->entity_id.s32, 0xffffffff, s_68b1e0);
+		cm_RequestChrMoveToUniverse(e->entity_id.s32, v8->entity_id.s32, 0xffffffff, "dummy_TRANSPORTER_ENTRY");
 		n7 = init_AllocateGebaeudeSceneSlot((unsigned char*) v8);
 		d3_SelectSceneContext(n7, 1);
 		if (he_PickRandomTransporterDummy(0)) {
@@ -116,7 +109,7 @@ void he_StepTransportEntry(char* ev)
 					v8->entity_id.s32,
 					-1,
 					0,
-					s_6a6368
+					"_NACHRICHTEN_HS_59"
 				);
 			}
 		}
@@ -143,35 +136,20 @@ void he_StepTransportEntry(char* ev)
 					v8->entity_id.s32,
 					-1,
 					0,
-					s_6a6354
+					"_NACHRICHTEN_HS_60"
 				);
 			}
 		}
 		else {
 			prot = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[v8->type.u8];
 			if (v8->type.c == 0x1e) {
-				*(unsigned int*) (key + 0) = *(unsigned int*) (s_6a6340 + 0);
-				*(unsigned int*) (key + 4) = *(unsigned int*) (s_6a6340 + 4);
-				*(unsigned int*) (key + 8) = *(unsigned int*) (s_6a6340 + 8);
-				*(unsigned int*) (key + 12) = *(unsigned int*) (s_6a6340 + 12);
-				*(unsigned short*) (key + 16) = *(unsigned short*) (s_6a6340 + 16);
-				key[18] = s_6a6340[18];
+				strcpy(key, "_NACHRICHTEN_HS_58");
 			}
 			else if (v8->type.c == 0x1f) {
-				*(unsigned int*) (key + 0) = *(unsigned int*) (s_6a632c + 0);
-				*(unsigned int*) (key + 4) = *(unsigned int*) (s_6a632c + 4);
-				*(unsigned int*) (key + 8) = *(unsigned int*) (s_6a632c + 8);
-				*(unsigned int*) (key + 12) = *(unsigned int*) (s_6a632c + 12);
-				*(unsigned short*) (key + 16) = *(unsigned short*) (s_6a632c + 16);
-				key[18] = s_6a632c[18];
+				strcpy(key, "_NACHRICHTEN_HS_57");
 			}
 			else if (v8->type.c == 0x20) {
-				*(unsigned int*) (key + 0) = *(unsigned int*) (s_6a6318 + 0);
-				*(unsigned int*) (key + 4) = *(unsigned int*) (s_6a6318 + 4);
-				*(unsigned int*) (key + 8) = *(unsigned int*) (s_6a6318 + 8);
-				*(unsigned int*) (key + 12) = *(unsigned int*) (s_6a6318 + 12);
-				*(unsigned short*) (key + 16) = *(unsigned short*) (s_6a6318 + 16);
-				key[18] = s_6a6318[18];
+				strcpy(key, "_NACHRICHTEN_HS_56");
 			}
 			else {
 				key[0] = 0;
@@ -222,7 +200,7 @@ void he_StepTransportEntry(char* ev)
 	else if (
 		ev[0xd0] && ((HE_ACTION_RECORD*) ev)->f_d4 > 0x10 && (p = e->scene_object) != 0 && *(int*) (p + 0x128) == 0
 	) {
-		ch_StartMovement(e->entity_id.u32, v8->entity_id.u32, 0xffffffff, 0, 1, s_6a6310);
+		ch_StartMovement(e->entity_id.u32, v8->entity_id.u32, 0xffffffff, 0, 1, "Trans");
 		((HE_ACTION_RECORD*) ev)->f_d4 = 0;
 	}
 	d3_SelectSceneContext(v4, 1);

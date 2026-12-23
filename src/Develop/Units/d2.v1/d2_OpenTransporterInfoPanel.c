@@ -12,8 +12,6 @@ extern int d2_InfoPanelFormId;
 #ifndef REBREW_GOLD
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 #endif
-extern char str_panel_infopanel_transporter[];
-extern char str_Z_2N1_A_s[];
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/client_types.h"
 extern int g_14b5e84;
@@ -60,9 +58,9 @@ void d2_OpenTransporterInfoPanel(unsigned short* e)
 	if (d2_InfoPanelFormId == -1) {
 		parent = gm_ResolveParentEntity(e);
 		if (parent != 0) {
-			d2_InfoPanelFormId = d2_LoadForm(FORM_BASE_X - 0x68, 0x106, str_panel_infopanel_transporter);
+			d2_InfoPanelFormId = d2_LoadForm(FORM_BASE_X - 0x68, 0x106, "panel\\infopanel_transporter");
 			d2_SetForm(d2_InfoPanelFormId, 1);
-			io_AppendText(str_Z_2N1_A_s, *parent, *e * 2 + 0x9a8);
+			io_AppendText("$Z%2N1$A%s", *parent, *e * 2 + 0x9a8);
 			d2_SetForm(d2_InfoPanelFormId, 0);
 			x = ((((D2_WIN*) d2_Windows)[d2_CurrentWindowId].width - 0x30) >> 1) - 1;
 			id = d2_AddElementToWindow(x, 0x30, *e + 0xdf, d2_CurrentWindowId);

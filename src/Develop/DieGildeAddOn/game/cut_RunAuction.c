@@ -10,7 +10,6 @@
 #include "Develop/Units/Msx/msx.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
-extern float flt_0_9;
 extern char str_empty[];
 extern int cut_SkipMode;
 extern char* gm_CityEntity;
@@ -35,7 +34,6 @@ typedef struct {
 } AUCTION_SLOT;
 extern char cut_TrialVerdicts[];
 extern char str_fmt_s[];
-extern float flt_0_1;
 
 void* gm_StartFilteredEntitySearch(int arg_count, int filter_kind, int filter_argument);
 int sprintf(char* buf, char* fmt, ...);
@@ -64,9 +62,6 @@ void cut_DestroyActiveCharacter(int a);
 void cut_CleanupCutscene(void);
 void cut_UnloadSampleBank(int a);
 
-extern char str_dummy_RP_02i[14];
-extern char str_VERSTEIGERUNG_INTRO_s_00[27];
-extern char str_VERSTEIGERUNG_INTRO_s[24];
 #if defined(REBREW_GOLD)
 #define AUCTION_ADDR(tl, gold, de) (gold)
 #elif defined(REBREW_GOLDDETL)
@@ -194,7 +189,7 @@ void cut_RunAuction(int* arg)
 		strcpy(*(char**) ((char*) auctioneer + 0x34), "Auktionator");
 	}
 	for (i = 0; i < *(unsigned char*) (((char*) arg) + 0x30); i++) {
-		sprintf(temp, str_dummy_RP_02i, i);
+		sprintf(temp, "dummy_RP_%02i", i);
 		npc2 = d3_FindSceneObject(0, 0x100, 0, temp);
 		if (npc2 != 0) {
 			d3_TransformPoint((int) npc2, (int) npc2 + 0x4c, bid);
@@ -225,9 +220,9 @@ void cut_RunAuction(int* arg)
 	}
 	escBehavior = (int) evt_StartGfxScript("cutscenes\\auktion\\behavior_auktionator.esc", (int) str_empty);
 	script = (int) evt_StartGfxScript("cutscenes\\auktion\\Enterfly_auktion.esc", (int) str_empty);
-	sprintf(temp, str_VERSTEIGERUNG_INTRO_s_00, label);
+	sprintf(temp, "_VERSTEIGERUNG_INTRO_%s_00", label);
 	d3snd_QueueSoundIfAllowed(-7, bank_intro, temp, -1, 0);
-	sprintf(temp, str_VERSTEIGERUNG_INTRO_s, name);
+	sprintf(temp, "_VERSTEIGERUNG_INTRO_%s", name);
 	variant = cut_RandMod(3);
 	d3snd_QueueSoundIfAllowed(result, bank_intro, temp, variant, 500);
 	dlg = (int) d2_LoadForm(0, 0, "cutscenes\\pacht_main");
@@ -328,7 +323,7 @@ void cut_RunAuction(int* arg)
 					*(int*) ((char*) other + 2),
 					*(int*) ((char*) who + 4),
 					0,
-					(*bidPtr * *(float*) &flt_0_9)
+					(*bidPtr * 0.9f)
 				);
 			}
 			else if (found != 0) {
@@ -336,13 +331,13 @@ void cut_RunAuction(int* arg)
 					*(int*) ((char*) other + 2),
 					*(int*) ((char*) who + 4),
 					0,
-					(*bidPtr * *(float*) &flt_0_9)
+					(*bidPtr * 0.9f)
 				);
 				cm_RequestTransferCurrencyNoKill(
 					((ENTITY_SLOT*) found)->entity_id.s32,
 					*(int*) ((char*) who + 4),
 					0,
-					(*bidPtr * flt_0_1)
+					(*bidPtr * 0.1f)
 				);
 			}
 			else {

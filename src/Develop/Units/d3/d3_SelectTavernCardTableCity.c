@@ -11,7 +11,6 @@ extern int sv_ClickedObjekt;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* clang-format on */
-extern char s_6a41a4[];
 
 int sprintf(char*, const char*, ...);
 char* RegisterStatusText(char*, char*, int);
@@ -35,7 +34,7 @@ void d3_SelectTavernCardTableCity(void)
 	items[3] = 0;
 	for (i = 0; i < 3; i++) {
 		items[i] = d3_SpawnCityMarkerObject(g_868354[i]);
-		sprintf(items[i], s_6a41a4, g_868354[i]);
+		sprintf(items[i], "stadt_%s", g_868354[i]);
 		RegisterStatusText(items[i], g_868354[i], 0);
 	}
 	d2_SetOverlayAnimation(0, 0);

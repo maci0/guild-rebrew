@@ -20,9 +20,6 @@ extern int g_14b5f10;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/client_types.h"
 
-extern char str_panel_infopanel_personen[];
-extern char str_s_i_pct[];
-
 #if defined(REBREW_GOLD)
 int d2_LoadForm(short a, int b, char* s); /* Gold computes the x position in 16 bits */
 #else
@@ -86,7 +83,7 @@ void d2_OpenPersonInfoPanel(char* e)
 	if (d2_InfoPanelFormId != -1) {
 		return;
 	}
-	d2_InfoPanelFormId = d2_LoadForm(*(short*) &d2_ViewportWidth - 0x68, 0x106, str_panel_infopanel_personen);
+	d2_InfoPanelFormId = d2_LoadForm(*(short*) &d2_ViewportWidth - 0x68, 0x106, "panel\\infopanel_personen");
 	d2_SetForm(d2_InfoPanelFormId, 1);
 	if (e != 0 && sv_SelectedPersonCount < 2) {
 		rel = gm_GetEntityRelation(gm_LocalPlayerSlot, *(unsigned short*) e);
@@ -96,7 +93,7 @@ void d2_OpenPersonInfoPanel(char* e)
 		}
 		pct = (int) (gm_GetEntityHealthRatio(e) * 100.0);
 		io_FormatEntityNameMarkup(*(unsigned short*) e, 1, 4, buf);
-		io_AppendText(str_s_i_pct, buf, pct);
+		io_AppendText("%s %i%%", buf, pct);
 		d2_SetForm(d2_InfoPanelFormId, 0);
 		x = (g_f8f128[d2_CurrentWindowId].width - 0x30) >> 1;
 		g_623870 = d2_AddWindowValueGauge(0x18, 0x6c, 0x30, 0, 0x64, 0x75, 0x442, d2_CurrentWindowId);
@@ -130,7 +127,7 @@ void d2_OpenPersonInfoPanel(char* e)
 	if (d2_InfoPanelFormId != -1) {
 		return;
 	}
-	d2_InfoPanelFormId = d2_LoadForm(d2_ViewportWidth - 0x68, 0x106, str_panel_infopanel_personen);
+	d2_InfoPanelFormId = d2_LoadForm(d2_ViewportWidth - 0x68, 0x106, "panel\\infopanel_personen");
 	d2_SetForm(d2_InfoPanelFormId, 1);
 	if (e != 0 && sv_SelectedPersonCount < 2) {
 		rel = gm_GetEntityRelation(gm_LocalPlayerSlot, *(unsigned short*) e);
@@ -140,7 +137,7 @@ void d2_OpenPersonInfoPanel(char* e)
 		}
 		pct = (gm_GetEntityHealthRatio(e) * 100.0);
 		io_FormatEntityNameMarkup(*(unsigned short*) e, 1, 4, buf);
-		io_AppendText(str_s_i_pct, buf, pct);
+		io_AppendText("%s %i%%", buf, pct);
 		d2_SetForm(d2_InfoPanelFormId, 0);
 		x = (((D2_WIN*) d2_Windows)[d2_CurrentWindowId].width - 0x30) >> 1;
 		d2_CurrentValueBar = d2_AddWindowValueGauge(0x18, 0x6c, 0x30, 0, 0x64, 0x75, 0x442, d2_CurrentWindowId);

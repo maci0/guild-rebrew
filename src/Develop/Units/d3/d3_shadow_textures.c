@@ -26,7 +26,6 @@ typedef struct Tex {
 
 extern int d3_ShadowTextureFormat;
 extern char d3_ShadowFormatSupported;
-extern char str_shadow_star[];
 
 #if defined(REBREW_GOLD)
 void d3_ReleaseTexture(int);
@@ -94,8 +93,7 @@ int d3_BindShadowMapTexture(Tex* t, int* owner, char flag, unsigned int id, int 
 #if defined(REBREW_GOLD)
 		t->h = d3_CreateSceneTexture("*shadow", id, 1, *(int*) &c, 0, 0, 2, 0x5ebbe0, flag);
 #else
-		t->h =
-			d3_CreateTexture(str_shadow_star, id, d3_ShadowTextureFormat, d3_ShadowFormatSupported != 0, c, 0, 0, flag);
+		t->h = d3_CreateTexture("*shadow", id, d3_ShadowTextureFormat, d3_ShadowFormatSupported != 0, c, 0, 0, flag);
 #endif
 	}
 	return t->h;

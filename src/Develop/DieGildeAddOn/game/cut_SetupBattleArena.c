@@ -52,7 +52,6 @@ extern int cut_BombSampleBank;
 #ifdef REBREW_GOLD
 extern unsigned short* cut_CombatDefenderEntity;
 #endif
-extern double dbl_1_1;
 extern char cut_CameraUpdateEnabled[];
 typedef struct BuildingRow4d1ff0 {
 	unsigned char kind;
@@ -316,7 +315,7 @@ void cut_SetupBattleArena(COMBAT_CUTSCENE_DLG* arg)
 		*(int*) (*&d3_ActiveScene + 0xb0) = cur;
 		cur = *(int*) (*&d3_ActiveScene + 0xb0);
 	}
-	cut_BattleArenaScale = *(float*) (cur + 0x10) * dbl_1_1;
+	cut_BattleArenaScale = *(float*) (cur + 0x10) * 1.1;
 	d3_CameraPanSpeedScale = 0.15f;
 	cut_CameraUpdateEnabled[0] = 0;
 	cut_ActiveBattleContext = arg;

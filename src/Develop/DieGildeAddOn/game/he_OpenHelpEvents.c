@@ -13,7 +13,6 @@ struct helpev {
 };
 
 extern char he_HelpEvents[];
-extern char str_project_game[];
 
 int txt_FindEntryIndex(char*);
 int atoi(const char*);
@@ -32,7 +31,7 @@ void he_OpenHelpEvents(char* name)
 	char* tok;
 	int i;
 
-	sprintf(path, "%s\\tutorial\\%s.ini", str_project_game, name);
+	sprintf(path, "%s\\tutorial\\%s.ini", "\\project\\game\\", name);
 	memset(((struct helpev*) he_HelpEvents), 0, sizeof(struct helpev[0x80]));
 	f = fopen(path, "rt");
 	if (f == 0) {

@@ -2,8 +2,6 @@
 extern char io_LastKeyScancode;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern float flt_0_00625;
-extern char str_misc_advancegame[];
 
 void d2_DispatchTutorialInput(int, int, int, int);
 int d2_LoadForm(int, int, char*);
@@ -30,7 +28,7 @@ void main_RunAdvanceGameDialog(void)
 		main_AdvanceDialogActive = 1;
 		io_OptGameSpeed = 0x2ee;
 		ch_GameWalkSpeedScale = 4.9375f;
-		h = d2_LoadForm(0, 0, str_misc_advancegame);
+		h = d2_LoadForm(0, 0, "misc\\advancegame");
 		d2_CenterDialogWindows(h);
 		io_AppendText((char*) (0x82));
 		while (main_RunFrameLoop(main_RunAdvanceGameDialog, flags) != 0) {
@@ -40,7 +38,7 @@ void main_RunAdvanceGameDialog(void)
 		}
 		io_OptGameSpeed = saved;
 		main_AdvanceDialogActive = 0;
-		ch_GameWalkSpeedScale = (saved * flt_0_00625 + 0.25);
+		ch_GameWalkSpeedScale = (saved * 0.00625f + 0.25);
 		d2_DestroyForm(h);
 		d2_DispatchTutorialInput(0xb, 0, 1, 0);
 	}

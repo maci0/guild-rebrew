@@ -1,8 +1,6 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
 #include "Develop/Units/vfs/vfs.h"
 
-extern char str_bmp_GetColor_data[];
-
 /* Averages the palette colour of an 8-bit image, weighted by pixel count. */
 /* ADDRESS: GOLDTL 0x00402090 */
 char vfs_CalcBmpAverageColor(const char* name, unsigned char* out)
@@ -32,7 +30,7 @@ char vfs_CalcBmpAverageColor(const char* name, unsigned char* out)
 	else {
 		return 0;
 	}
-	pix = m_alloc(n, str_bmp_GetColor_data);
+	pix = m_alloc(n, "!bmp:GetColor(data)");
 	if (vfs_LoadBmpBuffer(name, pix, pal, 7)) {
 		{
 			int len;

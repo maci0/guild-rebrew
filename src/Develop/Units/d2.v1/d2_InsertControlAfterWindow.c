@@ -30,7 +30,6 @@ typedef struct Slot {
 /* SIZE 0x2f4 */
 
 extern void** d2_ZOrderStack;
-extern char s_67d59c[];
 
 /* clang-format off */
 #include "Develop/Units/Error/error_message.h"
@@ -82,6 +81,6 @@ void d2_InsertControlAfterWindow(int slot, char* parent)
 		((Slot**) d2_ZOrderStack)[i + 1] = (Slot*) &((D2_CONTROL_TL*) d2_Controls)[slot];
 	}
 	else {
-		ReportMessage(s_67d59c);
+		ReportMessage("Toby, wir haben ein Problem...");
 	}
 }

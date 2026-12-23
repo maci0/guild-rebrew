@@ -2,7 +2,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
 extern int* d3_InteriorSupermap;
-extern char str_iu_universe_fmt[];
 
 int sprintf(char*, const char*, ...);
 void d3_RebuildFloorMeshes(int);
@@ -16,7 +15,7 @@ char d3_InitUniverse(int flags)
 
 	sprintf(
 		buf,
-		str_iu_universe_fmt,
+		"iu %i %s (%i df: %i) -> %i",
 		d3_CurrentTick,
 		d3_ActiveScene,
 		d3_CurrentContextIndex,

@@ -100,7 +100,7 @@ void d2_InitProdSettingControls(
 		element = d2_AddWindowValueGauge(100, 300, 200, 50, 150, 123, 0x1002, d2_CurrentWindowId);
 		*handle = element;
 		f = ((D2_PROD_OPTION_SOURCE*) source)->value38;
-		d2_SetElementValue(element, 50, 150, (int) (f * flt_100_0));
+		d2_SetElementValue(element, 50, 150, (int) (f * 100.0f));
 		return;
 	}
 	*handle = -1;

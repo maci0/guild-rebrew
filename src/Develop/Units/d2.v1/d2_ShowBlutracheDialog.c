@@ -46,8 +46,6 @@ typedef struct {
 	char pad189[0x93];
 } House; /* SIZE 0x21c */
 
-extern char s_6ad434[];
-extern char s_6811b0[];
 extern char* d2_CurrentWindow;
 extern int g_14b5af8;
 extern int g_14b5afc;
@@ -97,7 +95,7 @@ void d2_ShowBlutracheDialog(char* participant)
 	st.hour = (gm_RandomMod(stage) + 0x15);
 	*(int*) ((char*) &st + 6) = 0;
 
-	dlg = d2_LoadForm(0, 0, s_6ad434);
+	dlg = d2_LoadForm(0, 0, "Locations\\zigeuner\\blutrache");
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 0);
@@ -158,7 +156,7 @@ void d2_ShowBlutracheDialog(char* participant)
 				d2_SetElementValue(timer1, 0, 100, 0);
 			}
 			d2_SetForm(dlg, 1);
-			io_AppendText((char*) ((int) s_6811b0));
+			io_AppendText("$C");
 			if (entity != 0) {
 				if (*(int*) (entity + 0x70) == 0) {
 					io_AppendText((char*) (0x41f8), 0x41f4, *(int*) (entity + 0xac) + 0x41fb, &st);

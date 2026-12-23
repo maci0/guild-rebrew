@@ -25,7 +25,6 @@ extern int g_14abd04;
 /* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 /* clang-format on */
-extern char s_6aa4e8[];
 
 int he_HasNoActiveAction0x62(char*);
 void io_FormatTextBuffer(char*, int, unsigned short, char*);
@@ -62,7 +61,7 @@ void d2_OpenRaubzugDialog(int unused, char* e)
 		d2_ShowModalMessageBox(buf, 0);
 		return;
 	}
-	dlg = d2_LoadForm(0, 0, s_6aa4e8);
+	dlg = d2_LoadForm(0, 0, "locations\\raeuberlager\\raubzug");
 	d2_CenterDialogWindows(dlg);
 	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(dlg, 1);

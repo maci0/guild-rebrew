@@ -1,4 +1,4 @@
-extern float flt_quarter_pi;
+static const float flt_quarter_pi = 0.7853982f;
 
 /* Normalize cannon progress between the configured limits. */
 

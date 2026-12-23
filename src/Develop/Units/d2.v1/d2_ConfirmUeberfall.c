@@ -42,7 +42,6 @@ extern pos14_7f4c00 gm_GameTime;
 /* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 /* clang-format on */
-extern char s_6aa464[];
 
 int d2_LoadForm(int, int, char*);
 void d2_CenterDialogWindows(int);
@@ -74,7 +73,7 @@ int d2_ConfirmUeberfall(char* name)
 	if (name == 0) {
 		return 0;
 	}
-	dlg = d2_LoadForm(0, 0, s_6aa464);
+	dlg = d2_LoadForm(0, 0, "locations\\diebesgilde\\diebesgilde_einbruch");
 	d2_CenterDialogWindows(dlg);
 	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(dlg, 1);

@@ -1,6 +1,5 @@
 #if defined(REBREW_GOLD)
 extern int d3_CurrentContextIndex;
-extern char str_sp_fmt_i[];
 
 void d3_SelectSceneContext(int, int);
 int d3_FindSceneObject(char*, int, char*, char*);
@@ -63,7 +62,7 @@ int ch_SpawnEntityCharacter(char* entity, int sceneCtx, int* posPtr, int* rotPtr
 			character_asset_name = (char*) (dummy_or_head_set + 4);
 			*(char**) (entity + 0x184) = ch_CreateAtPosition(character_asset_name, opt);
 			if (*(char**) (entity + 0x184) != 0) {
-				sprintf(*(char**) (*(char**) (entity + 0x184) + 0x34), str_sp_fmt_i, *(int*) (entity + 4));
+				sprintf(*(char**) (*(char**) (entity + 0x184) + 0x34), "sp_%i", *(int*) (entity + 4));
 				*(void**) (*(char**) (*(char**) (entity + 0x184) + 0x34) + 0x200) = (void*) entity;
 				*(int*) (*(char**) (*(char**) (entity + 0x184) + 0x34) + 0x48) = *(unsigned short*) entity | 0x3000000;
 				if (rotPtr != 0) {
@@ -143,7 +142,7 @@ int ch_SpawnEntityCharacter(char* entity, int sceneCtx, int* posPtr, int* rotPtr
 			character_asset_name = (char*) (dummy_or_head_set + 4);
 			*(char**) (entity + 0x184) = ch_CreateAtPosition(character_asset_name, opt);
 			if (*(char**) (entity + 0x184) != 0) {
-				sprintf(*(char**) (*(char**) (entity + 0x184) + 0x34), str_sp_fmt_i, *(int*) (entity + 4));
+				sprintf(*(char**) (*(char**) (entity + 0x184) + 0x34), "sp_%i", *(int*) (entity + 4));
 				*(void**) (*(char**) (*(char**) (entity + 0x184) + 0x34) + 0x204) = entity;
 				*(int*) (*(char**) (*(char**) (entity + 0x184) + 0x34) + 0x48) = *(unsigned short*) entity | 0x3000000;
 				if (rotPtr != 0) {

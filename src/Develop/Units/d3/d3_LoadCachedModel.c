@@ -2,7 +2,6 @@
 
 #include <string.h>
 
-extern char s_67ade8[];
 extern char* d3_ModelListTail;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
@@ -26,7 +25,7 @@ char* d3_LoadCachedModel(char* path, char* name)
 	char buf[0x100];
 
 	r = 0;
-	p = d3_AppendVfsAssetPath(path, s_67ade8);
+	p = d3_AppendVfsAssetPath(path, ".bgf");
 	if (p != 0) {
 		b = 0;
 		c = 0;

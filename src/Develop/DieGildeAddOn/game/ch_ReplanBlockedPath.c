@@ -4,15 +4,11 @@
 #include <math.h>
 extern char ch_WalkPathCells[];
 extern float ch_WalkPathWorldOffset[3];
-extern char str_ch_GetNewPath[14];
 extern char d3_Universes[];
 extern void* ch_PathGridMap;
 extern int d3_ActiveScene;
 extern char* d3_CurrentFloor;
-extern float flt_50_0;
-extern float flt_0_5;
 extern const float flt_1_0;
-extern float flt_1;
 int d3sm_GetObjectSuperMap();
 int ch_RestoreGridRegion();
 int ch_MarkGridDiamond();
@@ -34,7 +30,7 @@ char d3sm_3D2SuperMap(float*, float*, int*, int*, float*);
 	d3sm_3D2SuperMap((float*) (map), (float*) (pos), (int*) (x), (int*) (y), (float*) (height))
 #define m_alloc(size, tag) ((unsigned int) m_alloc(size, tag))
 #define m_FreeTracked(ptr) m_FreeTracked((void*) (ptr))
-#define flt_1_0 flt_1
+#define flt_1_0 1.0f
 #define CH_PATH_CONTEXT_STRIDE 0x3e0
 #define CH_PATH_RESULT 0x14696e0
 #define CH_PATH_STORAGE 0x14686e0
@@ -108,7 +104,7 @@ int ch_ReplanBlockedPath(int character, int blocker_count, int* blockers)
 	}
 	scene_supermap = d3sm_GetObjectSuperMap(character_radius_or_path_count);
 	ch_CopyMapBounds(((int) ch_PathGridMap), scene_supermap);
-	grid_search_radius = (0.5 + (flt_50_0 / *(float*) (scene_supermap + 0x10)));
+	grid_search_radius = (0.5 + (50.0f / *(float*) (scene_supermap + 0x10)));
 	if (grid_search_radius > 10) {
 		grid_search_radius = 10;
 	}
@@ -242,7 +238,7 @@ int ch_ReplanBlockedPath(int character, int blocker_count, int* blockers)
 									  *(float*) (**(int**) (*blocker_cursor_or_destination_x + 0x124) + 0x54);
 							distance_work = sqrt(distance_work * distance_work + delta_y * delta_y + delta_z * delta_z);
 							distance_work *= 0.01f;
-							distance_work *= flt_0_5;
+							distance_work *= 0.5f;
 							*(float*) (character_radius_or_path_count + 0x1a4) = distance_work;
 							if (flt_1_0 < distance_work) {
 								distance_work = flt_1_0;
@@ -282,7 +278,7 @@ int ch_ReplanBlockedPath(int character, int blocker_count, int* blockers)
 				  *(float*) (*(int*) (*blocker_cursor_or_destination_x + 0x34) + 0x54);
 		distance_work = sqrt(distance_work * distance_work + delta_y * delta_y + delta_z * delta_z);
 		distance_work *= 0.01f;
-		distance_work *= flt_0_5;
+		distance_work *= 0.5f;
 		*(float*) (character_radius_or_path_count + 0x1a4) = distance_work;
 		if (flt_1_0 < distance_work) {
 			distance_work = flt_1_0;
@@ -564,7 +560,7 @@ check_blocker_scan_result:
 				*(unsigned int*) (action_map_or_blocker_cursor + 0xf4) = 0;
 			}
 			grid_value_or_path_address =
-				m_alloc((character_radius_or_path_count + index_or_path_work) * 2, str_ch_GetNewPath);
+				m_alloc((character_radius_or_path_count + index_or_path_work) * 2, "ch:GetNewPath");
 			*(unsigned int*) (action_map_or_blocker_cursor + 0xf4) = grid_value_or_path_address;
 			linked_grid_y_or_path_count =
 				ch_DownsamplePath(character, CH_PATH_RESULT, grid_value_or_path_address, blocker_flags_or_supermap);

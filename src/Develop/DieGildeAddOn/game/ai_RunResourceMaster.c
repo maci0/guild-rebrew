@@ -14,7 +14,6 @@
 #pragma pack(push, 1)
 #include "Develop/DieGildeAddOn/auxillary/plant.h"
 #include "production_goods.h"
-extern char str_PFLANZBAR[10];
 
 /* g_7f4ca0: 0x21c-byte map records. */
 typedef struct Ent {
@@ -499,7 +498,7 @@ planned:
 		char* plant_info;
 
 		for (i = 0; i < 8; i++) {
-			if (strstr((char*) p2 + 0x7e24 + i * 0x40, str_PFLANZBAR) != 0) {
+			if (strstr((char*) p2 + 0x7e24 + i * 0x40, "PFLANZBAR") != 0) {
 				plantable_kind = i;
 			}
 		}

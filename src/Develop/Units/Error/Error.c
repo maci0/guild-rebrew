@@ -24,9 +24,6 @@ extern unsigned int err_LogOutputFlags;
 extern char err_LogMessageBuffer[];
 extern HWND err_OwnerWindow;
 extern char err_LogDirBuffer[];
-extern char s_fmt_path_join[];
-extern char s_LogFile_has_been_deleted[];
-extern char s_error_log_banner[];
 #endif
 
 void DispatchLogOutput(const char* text, int output_mask, int severity);
@@ -1343,18 +1340,23 @@ void InitializeLogAndErrorHandler(int a, int b, unsigned int c, unsigned int d)
 	GetWindowTextA((HWND) c, path, 0x100);
 	GetModuleFileNameA(0, err_LogDirBuffer, 0x104);
 	*strrchr(err_LogDirBuffer, 0x5c) = 0;
-	sprintf(err_LogMessageBuffer, s_error_log_banner, path, ctime((long*) &now));
+	sprintf(
+		err_LogMessageBuffer,
+		"* ------------------------------------------------------------ *\n[%s], Date: %s",
+		path,
+		ctime((long*) &now)
+	);
 	if (g_log_mode_flags & 1) {
 		string_cursor = g_log_format_table;
 		do {
-			sprintf(buf, s_fmt_path_join, err_LogDirBuffer, string_cursor);
+			sprintf(buf, "%s\\%s", err_LogDirBuffer, string_cursor);
 			file = fopen(buf, "at");
 			if (file != 0) {
 				fseek(file, 0, 2);
 				if (ftell(file) > 0x10000) {
 					fclose(file);
 					file = fopen(buf, "wt");
-					fputs(s_LogFile_has_been_deleted, file);
+					fputs("LogFile has been deleted!\n", file);
 				}
 				fclose(file);
 			}

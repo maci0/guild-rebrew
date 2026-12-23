@@ -3,7 +3,6 @@ int sprintf(char* buf, const char* fmt, ...);
 void d2_DrawGrayscaleRleSprite(int, int, void*, int);
 extern int shp_SuppressDraw;
 extern int d2_RenderSurfaceWidth;
-extern char str_shp_ShowShapeFromBank_Shapenr_is_invalidate_Bank[53];
 /* ADDRESS: GOLDDE 0x0047c770 */
 int d2_DrawShapeFrameDispatch(int x, int y, void* surf, void* bank, unsigned int frameIdx)
 {
@@ -16,7 +15,7 @@ int d2_DrawShapeFrameDispatch(int x, int y, void* surf, void* bank, unsigned int
 		return 0;
 	}
 	if ((unsigned short) (unsigned char) frameIdx > *(unsigned short*) ((char*) bank + 0x2a)) {
-		sprintf(buf, str_shp_ShowShapeFromBank_Shapenr_is_invalidate_Bank, (char*) bank + 10);
+		sprintf(buf, "shp_ShowShapeFromBank:Shapenr is invalidate! Bank:%s", (char*) bank + 10);
 		return 0;
 	}
 	entry = *(int*) ((char*) bank + (frameIdx & 0xff) * 4 + 0x45) + (int) bank;

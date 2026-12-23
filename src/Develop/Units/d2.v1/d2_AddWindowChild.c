@@ -15,7 +15,6 @@ typedef struct {
 #include "Develop/client_types.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* clang-format on */
-extern char s_67d420[];
 
 #if defined(REBREW_GOLD)
 void d2_ReorderControlInWindow(int slot, GuiWin* parent);
@@ -76,7 +75,7 @@ int d2_AddWindowChild(int id, int win)
 		return 0;
 	}
 	if (w->count >= 0x180) {
-		ReportMessage(s_67d420);
+		ReportMessage("Too many objects on window!");
 		return 0;
 	}
 	d2_InsertControlAfterWindow(id, w);

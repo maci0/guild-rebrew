@@ -16,7 +16,6 @@ typedef struct Slot {
 /* SIZE 0x2f4 */
 
 extern D2_RADIO_GROUP g_102cbc4[8];
-extern char s_67d4b0[];
 
 #include "Develop/Units/Error/error_message.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
@@ -37,7 +36,7 @@ int d2_CreateRadioGroup(int n, ...)
 		return -1;
 	}
 	if (n > 0x20) {
-		ReportMessage(s_67d4b0);
+		ReportMessage("d2_CreateRadioGroup: Too many objecthandles...");
 		return -1;
 	}
 	g_102cbc4[i].count = n;
@@ -71,7 +70,6 @@ typedef struct Slot {
 /* SIZE 0x2f4 */
 
 extern D2_RADIO_GROUP g_102cbc4[8];
-extern char s_67d4b0[];
 
 /* clang-format off */
 #include "Develop/Units/Error/error_message.h"
@@ -94,7 +92,7 @@ int d2_CreateRadioGroup(int n, ...)
 		return -1;
 	}
 	if (n > 0x20) {
-		ReportMessage(s_67d4b0);
+		ReportMessage("d2_CreateRadioGroup: Too many objecthandles...");
 		return -1;
 	}
 	g_102cbc4[i].count = n;

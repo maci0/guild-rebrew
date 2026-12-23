@@ -16,8 +16,6 @@ typedef struct {
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 /* clang-format on */
-extern char s_6ac850[];
-extern char s_6ac848[];
 
 int d2_LoadForm(int, int, char*);
 void d2_CenterDialogWindows(int);
@@ -38,10 +36,10 @@ void d2_ShowBuildingStatsDetail(unsigned char* a)
 	int dlg;
 
 	t = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[a[0]];
-	dlg = d2_LoadForm(0x3c, 0, s_6ac850);
+	dlg = d2_LoadForm(0x3c, 0, "panel\\player_stats_geb_detail");
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 2);
-	io_AppendText((char*) ((int) s_6ac848), a);
+	io_AppendText("$[%1G$]", a);
 	d2_SetForm(dlg, 1);
 	gm_GetBuildingTypeCategory(a[0]);
 	gm_CalcBuildingRoundBalance(a, gm_LocalPlayerSlot, st);

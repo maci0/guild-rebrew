@@ -11,8 +11,7 @@ typedef struct {
 } LOAN_OFFER;
 
 extern unsigned char gm_ActiveTownIndex;
-extern double dbl_0_01, dbl_1_0_alt, dbl_0_25, dbl_0_5, dbl_0_7, dbl_1_5;
-extern float flt_50_0, flt_5_0;
+static const float flt_5_0 = 5.0f;
 
 int gm_QueryEntitySum(int, unsigned char);
 int gm_CalcPersonWealth(unsigned short);
@@ -64,6 +63,7 @@ unsigned int gm_GenerateLoanOffers(
 	float bank_balance;
 	float principal_limit_float;
 	int discount_percent_delta;
+	double discount;
 	int principal_limit;
 
 	found_cached_offers = 0;
@@ -131,30 +131,30 @@ unsigned int gm_GenerateLoanOffers(
 				wealth_limit = 0.45000002f;
 			}
 			wealth_limit = (float) borrower_wealth * wealth_limit;
-			balance_limit = (double) available_bank_credits * dbl_0_5;
+			balance_limit = (double) available_bank_credits * 0.5;
 			principal_limit = (wealth_limit < balance_limit ? wealth_limit : balance_limit);
 
 			for (offer_index = 0; offer_index < maxOffers; offer_index++) {
 				principal_limit_float = (float) principal_limit;
 				discount_percent_delta = -gm_RandomMod(0x1e);
-				principal = (((double) discount_percent_delta * dbl_0_01 + 1.0) * principal_limit_float);
+				discount = discount_percent_delta * 0.01;
+				principal = ((discount + 1.0) * principal_limit_float);
 				if (offer_index == 0) {
 					principal = ((double) principal * 0.25);
 				}
 				else if (offer_index == 1) {
-					principal = ((double) principal * dbl_0_5);
+					principal = ((double) principal * 0.5);
 				}
 				term_days = gm_RandomMod(6) + 2;
-				interest_floor = bank->f_65.s32 * dbl_0_7;
+				interest_floor = bank->f_65.s32 * 0.7;
 				interest_rate_percent =
-					(interest_floor + (bank->f_65.s32 * dbl_1_5 - interest_floor) * ((float) term_days * 0.16666667f));
+					(interest_floor + (bank->f_65.s32 * 1.5 - interest_floor) * ((float) term_days * 0.16666667f));
 				lender_entity_kind = *((unsigned int) bank->slot_index.u16 * 0x21c + LENDER_KINDS);
 				if (lender_entity_kind != 6 && lender_entity_kind != 7 &&
 					((char) borrower[1] == 6 || (char) borrower[1] == 7)) {
 					interest_rate_percent =
 						(interest_rate_percent -
-						 (float) (((double) (gm_CalcEntityFavor(*borrower, bank->slot_index.u16, 1) - flt_50_0) *
-								   dbl_0_01) *
+						 (float) (((double) (gm_CalcEntityFavor(*borrower, bank->slot_index.u16, 1) - 50.0f) * 0.01) *
 								  flt_5_0));
 				}
 				((LOAN_OFFER*) outOffers)[offer_index].interest_rate_percent = interest_rate_percent;

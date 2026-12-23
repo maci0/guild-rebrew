@@ -33,8 +33,6 @@ int d2_MeasureTextWidth(const char*, int);
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 /* clang-format on */
 
-extern char str_d2_ShowTxt[];
-
 int m_alloc(int, char*);
 int d2_MeasureTextWidth(char*, int);
 
@@ -42,7 +40,7 @@ int d2_MeasureTextWidth(char*, int);
 #define SHOWTXT_FIELD(i, member) (*(int*) &SHOWTXT_ENTRY(i).member)
 #define SHOWTXT_TEXT(i) SHOWTXT_FIELD(i, value_088)
 #define SHOWTXT_ALLOCATE d2_AllocateElement
-#define SHOWTXT_TAG str_d2_ShowTxt
+#define SHOWTXT_TAG "d2:ShowTxt"
 #define SHOWTXT_FONT d2_DefaultFont
 #define SHOWTXT_HEIGHT d2_FontHeight
 #define SHOWTXT_SCREEN_HEIGHT d2_ScreenHeight

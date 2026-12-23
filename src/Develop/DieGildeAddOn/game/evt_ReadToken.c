@@ -278,9 +278,6 @@ int evt_ParseIfHead(void)
 #undef evt_EvaluateExpression
 #endif
 
-extern char str_Dublicate_symbolname[22];
-extern char str_Missing_operand[17];
-
 typedef struct {
 	int type;
 	union {
@@ -315,7 +312,7 @@ int evt_ParseFunctionArgs(char* script, int result_on_success)
 					evt_LogScriptError(
 						script,
 						(((EVT_SCRIPT_RECORD*) (script))->skript_text_zeiger.s32),
-						str_Dublicate_symbolname
+						"Dublicate symbolname!"
 					);
 					evt_RequestScriptExit(script);
 					return 0;
@@ -323,7 +320,7 @@ int evt_ParseFunctionArgs(char* script, int result_on_success)
 				evt_LogScriptError(
 					script,
 					(((EVT_SCRIPT_RECORD*) (script))->skript_text_zeiger.s32),
-					str_Missing_operand
+					"Missing operand!"
 				);
 				evt_RequestScriptExit(script);
 				return 0;

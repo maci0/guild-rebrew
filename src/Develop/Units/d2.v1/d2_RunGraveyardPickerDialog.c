@@ -71,7 +71,6 @@ void d2_RunGraveyardPickerDialog(PickResult*, char*, int, int, void (*)(char*, P
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 /* clang-format on */
-extern char str_Locations_Friedhof_Graves[];
 
 int d2_LoadForm(int, int, char*);
 void d2_SetOverlayAnimation(int, int);
@@ -119,7 +118,7 @@ void d2_RunGraveyardPickerDialog(
 		result->item = 0;
 		result->item2 = 0;
 	}
-	dlg = d2_LoadForm(0, 0, str_Locations_Friedhof_Graves);
+	dlg = d2_LoadForm(0, 0, "Locations\\Friedhof\\Graves");
 	st.handle = dlg;
 
 	d2_SetOverlayAnimation(0, 0);
@@ -129,7 +128,7 @@ void d2_RunGraveyardPickerDialog(
 	d2_SetForm(dlg, 1);
 	st.filter = d2_CurrentWindowId;
 
-	io_AppendText((char*) ((int) str_CZ_s), titleId);
+	io_AppendText("$C$Z%s", titleId);
 	d2_SetForm(dlg, 2);
 	st.slot = d2_CurrentWindowId;
 	d2_SetForm(dlg, 3);

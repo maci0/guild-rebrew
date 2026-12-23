@@ -13,7 +13,6 @@ extern float d3_ZeroVec4[4];
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 /* clang-format on */
 #endif
-extern float flt_30_0;
 #ifdef REBREW_GOLD
 /* clang-format off */
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
@@ -187,7 +186,7 @@ void d2_DrawCameraPanArrows(void)
 	if (up == 2) {
 		d2_DrawSpriteFromSet(
 			d2_ViewportWidth / 2 - 0x14,
-			(*(float*) &flt_525_0 * d2_UiScale - flt_30_0),
+			(*(float*) &flt_525_0 * d2_UiScale - 30.0f),
 			d2_ScreenSurface,
 			res,
 			0
@@ -196,7 +195,7 @@ void d2_DrawCameraPanArrows(void)
 	else if (up == 1) {
 		d2_DrawSpriteFromSet(
 			d2_ViewportWidth / 2 - 0x14,
-			(*(float*) &flt_525_0 * d2_UiScale - flt_30_0),
+			(*(float*) &flt_525_0 * d2_UiScale - 30.0f),
 			d2_ScreenSurface,
 			res,
 			1

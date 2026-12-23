@@ -1,7 +1,5 @@
 #include "Develop/DieGildeAddOn/game/gm_preset_character_slot.h"
 
-extern double dbl_0_001;
-
 unsigned short gm_RandomMod(unsigned short n);
 
 /* ADDRESS: GOLDDETL 0x004db340 */
@@ -29,7 +27,7 @@ found:
 	cursor = (float*) ((char*) gm_PresetCharacterSlots + 0x30 + off);
 	n = 0xe;
 	do {
-		*cursor = (cursor[-1] * dbl_0_001);
+		*cursor = (cursor[-1] * 0.001);
 		cursor += 3;
 		n--;
 	} while (n != 0);

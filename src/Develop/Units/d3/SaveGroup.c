@@ -1,13 +1,10 @@
 #include "Develop/Units/vfs/vfs.h"
-extern char str_SaveGroup_is_not_possible_because_root_objects_h[72];
 typedef struct {
 	char pad_000[0x1fc];
 	void* kinder;
 } ITEM_448a00;
 
 struct VFS_DIR;
-
-extern char s_6790b0[];
 
 void vfs_WriteInt(int, int);
 void ReportMessage(const char*);
@@ -31,7 +28,7 @@ void SaveGroup(void* name, int count, ITEM_448a00** list)
 		p = list[i];
 		if (found != 0) {
 			if (kinder != p->kinder) {
-				ReportMessage(str_SaveGroup_is_not_possible_because_root_objects_h);
+				ReportMessage("SaveGroup is not possible, because root-objects have different parents!");
 				return;
 			}
 		}
@@ -41,7 +38,7 @@ void SaveGroup(void* name, int count, ITEM_448a00** list)
 		}
 	}
 	if (kinder == 0) {
-		cont = vfs_Tfopen(name, s_6790b0, vfs_RootDir);
+		cont = vfs_Tfopen(name, "wb", vfs_RootDir);
 		vfs_WriteInt((int) cont, 0x3a6c00bb);
 		vfs_WriteInt((int) cont, count);
 		for (i = 0; i < count; i++) {
@@ -54,7 +51,7 @@ void SaveGroup(void* name, int count, ITEM_448a00** list)
 		d3_UnlinkObject(list[i]);
 		d3_AttachSceneNode(kinder, list[i]);
 	}
-	cont = vfs_Tfopen(name, s_6790b0, vfs_RootDir);
+	cont = vfs_Tfopen(name, "wb", vfs_RootDir);
 	vfs_WriteInt((int) cont, 0x3a6c00bb);
 	vfs_WriteInt((int) cont, 1);
 	d3_WriteSceneNodeTree((int) cont, (struct Node*) list[0]);

@@ -34,7 +34,7 @@ void d2_FormatCurrencyString(int value, unsigned char mode, char* dst)
 				itoa(scaled, digits, 10);
 				written = -1;
 				n = strlen(digits);
-				p = strlen(digits) + (flt_one_third * (strlen(digits) - 1));
+				p = strlen(digits) + (0.33333334f * (strlen(digits) - 1));
 
 				i = strlen(digits);
 				if (i >= 0) {
@@ -63,7 +63,7 @@ void d2_FormatCurrencyString(int value, unsigned char mode, char* dst)
 		itoa(scaled, digits, 10);
 		written = -1;
 		n = strlen(digits);
-		p = strlen(digits) + ((strlen(digits) - 1) * flt_one_third);
+		p = strlen(digits) + ((strlen(digits) - 1) * 0.33333334f);
 
 		i = strlen(digits);
 		if (i >= 0) {

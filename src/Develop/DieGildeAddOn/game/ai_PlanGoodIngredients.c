@@ -103,7 +103,7 @@ int ai_PlanGoodIngredients(char* actor, int* goodsPlan)
 							}
 							else {
 								scale = goodsPlan[16] >> 1;
-								if (scale < 1) {
+								if (scale < 2) {
 									scale = 1;
 								}
 								n = resource_request->capacity;

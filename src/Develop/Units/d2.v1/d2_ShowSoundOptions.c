@@ -1,8 +1,6 @@
 #ifdef REBREW_GOLD
 #include "Develop/Units/d2.v1/d2_gold_gauge_calls.h"
 #endif
-extern char s_6ad2f8[];
-extern char s_6ad2e8[];
 extern unsigned char msx_AudioVolumeSettings[4];
 extern char io_LastKeyScancode;
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -65,7 +63,7 @@ void d2_ShowSoundOptions(void)
 	changed = 0;
 	playing = 0;
 	wait = main_LoopFlags & ~0x2000;
-	dlg = d2_LoadForm(0, 0, s_6ad2f8);
+	dlg = d2_LoadForm(0, 0, "menu\\options_sfx");
 	d2_UpdateViewportCenter(wait);
 	d2_PositionFormWindows(dlg, 1);
 	d2_CenterForm(dlg, 2);
@@ -136,7 +134,7 @@ void d2_ShowSoundOptions(void)
 			sb_SetMasterVolume((int) (music * master));
 			SetMasterVolume((sfx * master));
 			if (d2_CurrentElementId == s1 && playing == 0) {
-				playing = sb_PlayVoice(d3snd_SystemSampleBank, s_6ad2e8, 1, 0x3f, 0x7f, 0, 0);
+				playing = sb_PlayVoice(d3snd_SystemSampleBank, "NeuesUpgrade_s", 1, 0x3f, 0x7f, 0, 0);
 			}
 		}
 	}

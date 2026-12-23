@@ -39,7 +39,7 @@ struct IDev {
 
 void d3_NormalizeVector(float* v);
 extern float d3_UnitAxisVectors[3];
-extern float flt_255_0;
+static const float flt_255_0 = 255.0f;
 extern VECTOR3 d3_SceneAmbientColor;
 extern float d3_SceneAmbientColorG;
 extern float d3_SceneAmbientColorB;

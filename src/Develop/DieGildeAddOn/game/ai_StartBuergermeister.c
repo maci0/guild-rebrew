@@ -3,8 +3,6 @@
 #include <string.h>
 extern unsigned char* lpGebaeudeINST;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern double dbl_0_4_f32;
-extern float flt_1_2_2;
 
 int gm_GetGuildHall(int);
 int gm_QueryEntities(int, int, int, int, int);
@@ -81,11 +79,11 @@ int ai_StartBuergermeister(
 			}
 		}
 	}
-	if ((float) ((*(float*) ((char*) actor + 0x100) - dbl_2_0) * dbl_0_4_f32) < buf[3]) {
+	if ((float) ((*(float*) ((char*) actor + 0x100) - 2.0) * 0.4f) < buf[3]) {
 		if (counts[0] != 0 && buildings[0] != 0) {
 			*(unsigned char*) primary_order = 4;
 			primary_order[1] = 2;
-			if ((float) gm_GetTypeProductValue(2) * flt_0_4 > method_or_treasury) {
+			if ((float) gm_GetTypeProductValue(2) * 0.4f > method_or_treasury) {
 				return 0;
 			}
 			primary_order[2] = 1;
@@ -97,7 +95,7 @@ int ai_StartBuergermeister(
 		else if (counts[1] != 0 && buildings[1] != 0) {
 			*(unsigned char*) primary_order = 4;
 			primary_order[1] = 3;
-			if ((float) gm_GetTypeProductValue(3) * flt_0_4 > method_or_treasury) {
+			if ((float) gm_GetTypeProductValue(3) * 0.4f > method_or_treasury) {
 				return 0;
 			}
 			primary_order[2] = 1;
@@ -113,7 +111,7 @@ int ai_StartBuergermeister(
 			*(unsigned char*) ptrs = 5;
 			ptrs[1] = 1;
 			n = gm_GetTypeProductValue(1);
-			if (n * flt_1_2_2 > method_or_treasury) {
+			if (n * 1.2f > method_or_treasury) {
 				return 0;
 			}
 			ptrs[2] = 1;

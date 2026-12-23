@@ -2,8 +2,6 @@
 #include "Develop/DieGildeAddOn/auxillary/bk_box.h"
 /* clang-format on */
 
-extern char str_rd_GetBKSize_Unbekannter_Bauplatz_s[];
-
 int strcmpi(char*, char*);
 int sprintf(char*, char*, ...);
 
@@ -19,6 +17,6 @@ char* rd_GetBKSize(char* name)
 			return (char*) g_aux_entity_buffer + i * 0x60;
 		}
 	}
-	sprintf(buf, str_rd_GetBKSize_Unbekannter_Bauplatz_s, name);
+	sprintf(buf, "rd_GetBKSize(): Unbekannter Bauplatz '%s'", name);
 	return 0;
 }

@@ -13,11 +13,9 @@ extern char ch_SceneDebugSwitch; /* scene debug switch */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
 extern double dbl_1_0_alt;
-extern float flt_0_7;
 extern float flt_1_7;
 extern float flt_1_9;
 extern float g_6629b4;
-extern float flt_2_5;
 
 extern char str_s_s_4[];          /* "%s_%s" */
 extern char str_bewegung_gehen[]; /* "bewegung/gehen" */
@@ -198,7 +196,7 @@ void ch_WalkOnPath(char* obj)
 		if (anim == 0) {
 			return;
 		}
-		speed = flt_0_7;
+		speed = 0.7f;
 		if (*(int*) (inst + 0x2c) == -1 && *(int*) (*(char**) (inst + 0x34) + CH_WALK_MODEL_FIELD) != 0) {
 			speed = ch_GameWalkSpeedScale;
 		}
@@ -214,18 +212,16 @@ void ch_WalkOnPath(char* obj)
 			*(float*) (anim + 0x60) = ((*(float*) (inst + 0x1a0) * *(float*) (inst + 0x1a4)) * speed) * g_6629b4;
 			return;
 		}
-		*(float*) (anim + 0x60) = ((*(float*) (inst + 0x1a0) * *(float*) (inst + 0x1a4)) * speed) * flt_2_5;
+		*(float*) (anim + 0x60) = ((*(float*) (inst + 0x1a0) * *(float*) (inst + 0x1a4)) * speed) * 2.5f;
 	}
 #undef CH_WALK_MODEL_FIELD
 #if defined(REBREW_GOLD)
 #undef ch_UpdateTime
 #undef d3_CurrentContextIndex
 #undef dbl_1_0_alt
-#undef flt_0_7
 #undef flt_1_7
 #undef flt_1_9
 #undef g_6629b4
-#undef flt_2_5
 #undef ch_GameWalkSpeedScale
 #undef str_s_s_4
 #undef str_bewegung_gehen

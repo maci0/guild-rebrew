@@ -66,7 +66,7 @@ void d2_ShowSellGebaeudeDialog(BUILDING_RECORD* e)
 			*(unsigned short*) ((char*) &g_7e3f94 + gm_ActiveTownIndex * 0x2f4) * 2 + 0x9a8
 		)
 	);
-	d2_SetElementValue(h, (int) (v * dbl_0_5), (int) (v * g_5eb8e8), v);
+	d2_SetElementValue(h, (int) (v * 0.5), (int) (v * g_5eb8e8), v);
 	d2_SetOverlayAnimation(0, 0);
 	main_RunFrameLoop(0, 0x677c7);
 	do {

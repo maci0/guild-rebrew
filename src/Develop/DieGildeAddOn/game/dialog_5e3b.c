@@ -38,7 +38,7 @@ void d2_EnterMenuScreen(void)
 	unsigned char* p;
 
 	flags = (main_LoopFlags & ~0x2000) | 0x100000;
-	p = d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, str_BLACK, 0x1e, 1);
+	p = d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, "BLACK", 0x1e, 1);
 	while (!(*p & 4)) {
 		main_RunFrameLoop(0, flags);
 	}
@@ -52,7 +52,7 @@ void d2_EnterMenuScreen(void)
 	d2_SetBackdropResource(0x794);
 	d2_ReleaseOverlaySprite(p);
 	d2_UpdateHudVisibility(0);
-	d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, str_BLACK, 0x32, 0xa);
+	d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, "BLACK", 0x32, 0xa);
 }
 #endif
 

@@ -31,7 +31,6 @@ void cm_RequestChangeBits(int, int, int, int, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern char* txt_TextEntries[];
 #endif
-extern char str_Panel_Gebaeude_Verkaufen_pergament[35];
 
 /* ADDRESS: GOLDTL 0x005c35d0 */
 /* ADDRESS: GOLD 0x005b7cd0 */
@@ -53,7 +52,7 @@ void d2_RunSellGebaeudeDialog(BUILDING_RECORD* e)
 		d2_ShowModalMessageBox(*(int*) ((int) txt_TextEntries + 0x5f7c), 0);
 		return;
 	}
-	dlg = d2_LoadForm(0, 0, str_Panel_Gebaeude_Verkaufen_pergament);
+	dlg = d2_LoadForm(0, 0, "Panel\\Gebaeude_Verkaufen_pergament");
 	d2_CenterDialogWindows(dlg);
 	x = gm_CalculateGebaeudeValue((char*) e, e->condition_percent.s8);
 	w = gm_AmountToUnits(x, gm_ActiveTownIndex);

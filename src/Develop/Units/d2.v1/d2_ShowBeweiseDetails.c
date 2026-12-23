@@ -29,7 +29,6 @@ extern Rec2d_9a3800 cm_CrimeRecords[512];
 /* clang-format off */
 #include "Develop/Units/d2.v1/crime_description.h"
 /* clang-format on */
-extern char str_privillegien_Beweise_Details[];
 /* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 /* clang-format on */
@@ -77,7 +76,7 @@ void d2_ShowBeweiseDetails(unsigned short* who, unsigned short* e)
 		recs[i] = ((Rec5bfd*) cm_CrimeRecords)[list[i]];
 	}
 	d2_SortCrimeRecordsByKind(n, recs);
-	h = d2_LoadForm(0, 0, str_privillegien_Beweise_Details);
+	h = d2_LoadForm(0, 0, "privillegien\\Beweise_Details");
 	d2_CenterDialogWindows(h);
 	d2_SetForm(h, 2);
 	w = d2_CurrentWindowId;

@@ -1,9 +1,3 @@
-extern char str_Menu_CHOOSEHISTORY[19];
-extern char str_it_s[8];
-extern char str_Startmenu_B_Persoenliches_esc[30];
-extern char str_Startmenu_A_Stadtwahl_esc[26];
-extern char str_patrizier_MANN2[16];
-extern char str_BLACK[6];
 extern int d2_PlayerHeadIcon;
 extern char d2_MenuPlayerSetup[];
 extern char d2_PlayerProfession;
@@ -65,7 +59,7 @@ int d2_RunChooseHistoryMenu(void)
 	accepted_selection = 0;
 	retry_selection = 0;
 	multiplayer_mission_control = -1;
-	dialog = d2_LoadForm(0, 0, (int) str_Menu_CHOOSEHISTORY);
+	dialog = d2_LoadForm(0, 0, (int) "Menu\\CHOOSEHISTORY");
 	d2_CenterDialogWindows(dialog);
 	d2_SetForm(dialog, 0);
 	list_base_or_final_control_or_fade = io_AppendText((char*) (0x1ac5), 0x1ac7, 0x1ac8, 0x1ac9, 0x1aca);
@@ -74,7 +68,7 @@ int d2_RunChooseHistoryMenu(void)
 	mission_two_control = d2_GetWindowListItem(dialog, 0, list_base_or_final_control_or_fade + 2);
 	list_base_or_final_control_or_fade = d2_GetWindowListItem(dialog, 0, list_base_or_final_control_or_fade + 3);
 	if (*&gm_PlayerCount > 1) {
-		multiplayer_mission_control = d2_GetWindowListItem(dialog, 0, io_AppendText(str_it_s, 2, 0x1acb));
+		multiplayer_mission_control = d2_GetWindowListItem(dialog, 0, io_AppendText("%it[%s]", 2, 0x1acb));
 	}
 	if (d2_HistoryMenuSelection <= -1) {
 		d2_HistoryMenuSelection = -1;
@@ -131,12 +125,12 @@ int d2_RunChooseHistoryMenu(void)
 			d2_SetFormVisibility(dialog, 0);
 			*&main_LoopFlags = 0x12d6;
 			cut_EventLoopFlags = 0x12d6;
-			cut_WaitForScript(cut_PlayEventScript((int) str_Startmenu_B_Persoenliches_esc));
+			cut_WaitForScript(cut_PlayEventScript((int) "Startmenu/B_Persoenliches.esc"));
 			accepted_selection = d2_RunChoosePlayerDialog(0xc6, 0);
 			if (accepted_selection == 0) {
 				*&main_LoopFlags = 0x12d6;
 				cut_EventLoopFlags = 0x12d6;
-				cut_WaitForScript(cut_PlayEventScript((int) str_Startmenu_A_Stadtwahl_esc));
+				cut_WaitForScript(cut_PlayEventScript((int) "Startmenu/A_Stadtwahl.esc"));
 			}
 			else {
 				r = d2_RunChooseCharacterIntroDialog(0);
@@ -152,7 +146,7 @@ int d2_RunChooseHistoryMenu(void)
 					if (d2_ShowChooseProfessionDialog(0xc6) != 0) {
 						profession_stats = gm_GetStatRecord((unsigned char) d2_PlayerProfession);
 						*(Name5_53e020*) (d2_MenuPlayerSetup + 0x50) = *(Name5_53e020*) &profession_stats;
-						d2_PlayerHeadIcon = gm_FindHeadIconIndex((int) str_patrizier_MANN2) + 0x639;
+						d2_PlayerHeadIcon = gm_FindHeadIconIndex((int) "patrizier_MANN2") + 0x639;
 					}
 					else {
 						d3_SelectSceneContext(0, 0);
@@ -185,7 +179,7 @@ int d2_RunChooseHistoryMenu(void)
 	d2_DestroyForm(dialog);
 	if (accepted_selection != 0) {
 		list_base_or_final_control_or_fade =
-			d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, (int) str_BLACK, 100, 1);
+			d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, (int) "BLACK", 100, 1);
 		*&main_LoopFlags = 0x12d6;
 		cut_EventLoopFlags = 0x12d6;
 		cut_WaitForScript(cut_PlayEventScript(0x6a4060));
@@ -197,7 +191,7 @@ int d2_RunChooseHistoryMenu(void)
 	else {
 		*&main_LoopFlags = 0x12d6;
 		cut_EventLoopFlags = 0x12d6;
-		cut_WaitForScript(cut_PlayEventScript((int) str_Startmenu_A_Stadtwahl_esc));
+		cut_WaitForScript(cut_PlayEventScript((int) "Startmenu/A_Stadtwahl.esc"));
 	}
 	return accepted_selection;
 }

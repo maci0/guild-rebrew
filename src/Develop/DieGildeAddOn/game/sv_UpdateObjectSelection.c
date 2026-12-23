@@ -43,7 +43,6 @@ typedef struct {
 extern int sv_ClickedObjekt;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
-extern char str_dummy_s[9];
 
 void* evt_FindScriptById(int);
 int evt_RequestScriptExit(char*);
@@ -221,7 +220,7 @@ L192f:
 		goto La50;
 	}
 	ei = -1;
-	sprintf(u.buf, str_dummy_s, (char*) sv_ClickedObjekt + 8);
+	sprintf(u.buf, "dummy_%s", (char*) sv_ClickedObjekt + 8);
 	if (d3_FindSceneObject((char*) sv_ClickedObjekt, 0x100, 0, u.buf) == 0) {
 		strcpy(u.buf, (char*) sv_ClickedObjekt);
 	}

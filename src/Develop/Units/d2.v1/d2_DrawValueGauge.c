@@ -17,8 +17,6 @@ extern int g_5fe718;
 #endif
 
 /* clang-format on */
-extern char str_fmt_i_pct[5];
-extern char str_fmt_i[3];
 /*
  * Value gauge / progress bar renderer for one HUD element.
  *
@@ -492,15 +490,15 @@ void d2_DrawValueGauge(int slotIndex, int surfaceArg)
 			py = ((((SHP_SHAPE_HEADER*) rahmen_form)->f_a.u16 >> 1) - d2_FontHeight / 2) + 2 + ((short*) elem)[9];
 			if (flags & 0x1000) {
 				val = elem[0xb9] * curVal;
-				fmt = str_fmt_i_pct;
+				fmt = "%i%%";
 			}
 			else if (flags & 0x800) {
-				fmt = str_fmt_i_pct;
+				fmt = "%i%%";
 				val = (((double) curVal * 100.0) / (double) maxVal + 0.5);
 			}
 			else {
 				val = elem[0xb9] * curVal;
-				fmt = str_fmt_i;
+				fmt = "%i";
 			}
 			sprintf(buf, fmt, val);
 			d2_DrawWordWrappedText(
@@ -543,7 +541,7 @@ void d2_DrawValueGauge(int slotIndex, int surfaceArg)
 				d2_LastTextHeight
 			);
 		}
-		sprintf(numBuf, str_fmt_i, minVal);
+		sprintf(numBuf, "%i", minVal);
 		n = (d2_FontHeight - (int) ((SHP_SHAPE_HEADER*) ende_form)->f_a.u16) / 2 - 1;
 		d2_DrawDefaultFontText(
 			((short*) elem)[8] - d2_MeasureTextWidth(numBuf, g_5fe718) - 4,
@@ -553,7 +551,7 @@ void d2_DrawValueGauge(int slotIndex, int surfaceArg)
 			0
 		);
 		d2_AddDirtyRect(((short*) elem)[8] - 0x16, ((short*) elem)[9] + n, d2_LastTextWidth, d2_LastTextHeight);
-		sprintf(numBuf, str_fmt_i, maxVal);
+		sprintf(numBuf, "%i", maxVal);
 		d2_DrawDefaultFontText(
 			((short*) elem)[8] + 4 + ((short*) elem)[10],
 			((short*) elem)[9] - n,
@@ -590,8 +588,6 @@ void d2_DrawValueGauge(int slotIndex, int surfaceArg)
 }
 #else
 extern float flt_0_0;         /* 0x006628a8 */
-extern float flt_1_0;         /* 0x006628a0 */
-extern float flt_100_0;       /* 0x00662cf8 */
 extern int d2_CurrentFont;    /* 0x0067d378 */
 extern int d2_DefaultFont;    /* 0x0067d398 */
 extern int d2_SharedTempX;    /* 0x0102d020 */
@@ -669,7 +665,7 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 #define d2_CurrentFont (*(int*) 0x627b80)
 #define d2_DefaultFont d2_DefaultFontId
 #define d2_MouseX (*(int*) 0xfb66e0)
-#define str_67d43c str_fmt_i_pct
+#define str_67d43c "%i%%"
 #define str_67d444 ((char*) "%i")
 #endif
 	D2_GAUGE_DRAW_FRAME f;
@@ -709,10 +705,10 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 		f.w8.i = (*(D2_CONTROL_TL*) e).payload.fields.value_0a0 - f.v38;
 		f.wc.f = (float) f.w8.i * ratio;
 	}
-	if (f.v18 > flt_0_0 && f.v18 < flt_1_0) {
+	if (f.v18 > flt_0_0 && f.v18 < 1.0f) {
 		f.v18 = 1.0f;
 	}
-	if (f.wc.f > flt_0_0 && f.wc.f < flt_1_0) {
+	if (f.wc.f > flt_0_0 && f.wc.f < 1.0f) {
 		f.wc.f = 1.0f;
 	}
 
@@ -731,7 +727,7 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 		f.w8.f = f.v24;
 		if (f.w8.f - f.v18 > 0.0f && !(f.v20 & 8)) {
 			f.w0.idx = GLYPH_W(fuell_kachel_tl);
-			n = (f.w8.f / (float) f.w0.idx + flt_1_0);
+			n = (f.w8.f / (float) f.w0.idx + 1.0f);
 			d2_SharedTempX = n;
 			if (f.v38 == f.v10) {
 				d2_SharedTempX = 1;
@@ -760,7 +756,7 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 					f.w8.i = (*(D2_CONTROL_TL*) e).x + GLYPH_W(ende_form_tl);
 					d2_SetClipRect((*(D2_CONTROL_TL*) e).x, b[0xc], ((float) f.w8.i + f.wc.f), b[0xe]);
 					f.w8.i = GLYPH_W(fuell_kachel_tl);
-					n = (f.wc.f / (float) f.w8.i + flt_1_0);
+					n = (f.wc.f / (float) f.w8.i + 1.0f);
 					d2_SharedTempX = n;
 					for (f.w0.idx = 0; f.w0.idx < d2_SharedTempX; f.w0.idx++) {
 						x = (*(D2_CONTROL_TL*) e).x + GLYPH_W(ende_form_tl) + GLYPH_W(fuell_kachel_tl) * f.w0.idx;
@@ -784,7 +780,7 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 					f.wc.i = (*(D2_CONTROL_TL*) e).x + GLYPH_W(ende_form_tl);
 					d2_SetClipRect(f.wc.i, b[0xc], ((float) f.wc.i + f.v18), b[0xe]);
 					f.w8.i = GLYPH_W(fuell_kachel_tl);
-					n = (f.v18 / (float) f.w8.i + flt_1_0);
+					n = (f.v18 / (float) f.w8.i + 1.0f);
 					d2_SharedTempX = n;
 					if ((*(D2_CONTROL_TL*) e).disabled) {
 						for (f.w0.idx = 0; f.w0.idx < d2_SharedTempX; f.w0.idx++) {
@@ -812,7 +808,7 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 					f.wc.i = (*(D2_CONTROL_TL*) e).x + GLYPH_W(ende_form_tl);
 					d2_SetClipRect(f.wc.i, b[0xc], ((float) f.wc.i + f.v18), b[0xe]);
 					f.w8.i = GLYPH_W(fuell_kachel_tl);
-					n = (f.v18 / (float) f.w8.i + flt_1_0);
+					n = (f.v18 / (float) f.w8.i + 1.0f);
 					d2_SharedTempX = n;
 					if ((*(D2_CONTROL_TL*) e).disabled) {
 						for (f.w0.idx = 0; f.w0.idx < d2_SharedTempX; f.w0.idx++) {
@@ -892,7 +888,7 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 			);
 			if (!(f.v20 & 8)) {
 				f.wc.i = GLYPH_W(fuell_kachel_tl);
-				f.w8.i = (f.w8.f / (float) f.wc.i + flt_1_0);
+				f.w8.i = (f.w8.f / (float) f.wc.i + 1.0f);
 				for (f.w0.idx = 0; f.w0.idx < f.w8.i; f.w0.idx++) {
 					x = (*(D2_CONTROL_TL*) e).x + GLYPH_W(ende_form_tl) + GLYPH_W(fuell_kachel_tl) * f.w0.idx;
 					y = (*(D2_CONTROL_TL*) e).y + (GLYPH_H(H3) - GLYPH_H(fuell_kachel_tl)) / 2;
@@ -1078,7 +1074,7 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 					sprintf(f.buf, str_67d43c, f.v30);
 				}
 				else if (f.v20 & 0x800) {
-					sprintf(f.buf, str_67d43c, (int) ((float) f.v30 * flt_100_0 / (float) f.v10 + 0.5));
+					sprintf(f.buf, str_67d43c, (int) ((float) f.v30 * 100.0f / (float) f.v10 + 0.5));
 				}
 				else {
 					sprintf(f.buf, str_67d444, f.v30);
@@ -1155,7 +1151,7 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 	f.w8.f = f.v24;
 	if (f.w8.f - f.v18 > 0.0f && !(f.v20 & 8)) {
 		f.v10 = GLYPH_H(fuell_kachel_tl);
-		d2_SharedTempY = (f.w8.f / (float) f.v10 + flt_1_0);
+		d2_SharedTempY = (f.w8.f / (float) f.v10 + 1.0f);
 		for (f.w0.idx = 0; f.w0.idx < d2_SharedTempY; f.w0.idx++) {
 			y = (*(D2_CONTROL_TL*) e).y + GLYPH_H(ende_form_tl) + GLYPH_H(fuell_kachel_tl) * (f.w0.idx - 1);
 			x = (*(D2_CONTROL_TL*) e).x + (GLYPH_W(H3) - GLYPH_W(fuell_kachel_tl)) / 2;
@@ -1171,7 +1167,7 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 			(*(D2_CONTROL_TL*) e).y + (*(D2_CONTROL_TL*) e).height - GLYPH_H(ende_form_tl)
 		);
 		f.v10 = GLYPH_H(fuell_kachel_tl);
-		d2_SharedTempY = (f.wc.f / (float) f.v10 + flt_1_0);
+		d2_SharedTempY = (f.wc.f / (float) f.v10 + 1.0f);
 		for (f.w0.idx = 0; f.w0.idx < d2_SharedTempY; f.w0.idx++) {
 			f.v10 = GLYPH_H(ende_form_tl);
 			f.w8.i = (*(D2_CONTROL_TL*) e).y + GLYPH_H(fuell_kachel_tl) * f.w0.idx;
@@ -1190,7 +1186,7 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 			f.v10
 		);
 		f.v10 = GLYPH_H(fuell_kachel_tl);
-		d2_SharedTempY = (f.v18 / (float) f.v10 + flt_1_0);
+		d2_SharedTempY = (f.v18 / (float) f.v10 + 1.0f);
 		for (f.w0.idx = 0; f.w0.idx < d2_SharedTempY; f.w0.idx++) {
 			f.v10 = GLYPH_H(ende_form_tl);
 			f.w8.i = (*(D2_CONTROL_TL*) e).y + GLYPH_H(fuell_kachel_tl) * f.w0.idx;

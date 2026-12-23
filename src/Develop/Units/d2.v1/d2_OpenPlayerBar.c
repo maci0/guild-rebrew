@@ -41,8 +41,6 @@ extern int d2_PlayerBarFormId;
 extern int d2_InfoPanelFormId;
 extern char d2_PlayerBarEntityFilterMode;
 extern unsigned char main_ResolutionIndex;
-extern char str_Misc_PlayerBar_1[];
-extern char str_Misc_PlayerBar[];
 extern Row d2_PlayerBarWorkerSlots[32];
 extern Obj gm_EntitySlotTable[];
 
@@ -61,10 +59,10 @@ void d2_InitPlayerBar(int unused, char arg)
 	if (d2_PlayerBarFormId == -1) {
 		d2_PlayerBarEntityFilterMode = arg;
 		if (main_ResolutionIndex == 0) {
-			d2_PlayerBarFormId = d2_LoadForm((d2_ViewportWidth - 0x68), 0x106, str_Misc_PlayerBar);
+			d2_PlayerBarFormId = d2_LoadForm((d2_ViewportWidth - 0x68), 0x106, "Misc\\PlayerBar");
 		}
 		else {
-			d2_PlayerBarFormId = d2_LoadForm((d2_ViewportWidth - 0x68), 0x106, str_Misc_PlayerBar_1);
+			d2_PlayerBarFormId = d2_LoadForm((d2_ViewportWidth - 0x68), 0x106, "Misc\\PlayerBar_1");
 		}
 		d2_SetForm(d2_PlayerBarFormId, 1);
 		owner = d2_CurrentWindowId;

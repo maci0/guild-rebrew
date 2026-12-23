@@ -2,7 +2,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
 #if !defined(REBREW_GOLD)
-extern double dbl_0_59;
+static const double dbl_0_59 = 0.59;
 #endif
 typedef struct Seg {
 	unsigned int offset;

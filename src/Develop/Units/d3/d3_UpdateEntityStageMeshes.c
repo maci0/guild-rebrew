@@ -37,7 +37,8 @@ void d3_UpdateEntityStageMeshes(int unused, int who, int id)
 
 	if ((*(int*) &sv_SelectedBuilding) == who) {
 		for (i = 0; i < 5; i++) {
-			t = (int) (((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[id].levels[i] * flt_inv_42 - flt_0_5) + i * 6 + 0x17f;
+			t = (int) ((float) (((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[id].levels[i] * 0.023809524f) - 0.5f) +
+				i * 6 + 0x17f;
 			if (((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[id].levels[i] == 0) {
 				t = 0;
 			}

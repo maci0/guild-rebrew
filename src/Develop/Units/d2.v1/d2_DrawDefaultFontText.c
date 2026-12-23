@@ -11,7 +11,6 @@ extern int d2_DefaultFontSpacing;
 extern int d2_DefaultFontSpaceWidth;
 extern int d2_LastTextHeight;
 extern int d2_LastTextWidth;
-extern char str_FONT[];
 
 int d2_FindResourceByName(const char* name);
 int d2_GetResourceBankEntry(int obj, unsigned short idx);
@@ -20,7 +19,7 @@ int shp_ShowShapeFromBankMode2(int x, int y, int surface, void* bank, unsigned c
 
 #define D2_DRAW_DIMMED shp_ShowShapeFromBankMode2
 #define DEFAULT_FONT_BANK d2_CurrentFontBank
-#define DEFAULT_FONT_DATA ((char*) d2_GetResourceData(d2_FindResourceByName(str_FONT)))
+#define DEFAULT_FONT_DATA ((char*) d2_GetResourceData(d2_FindResourceByName("_FONT")))
 #define DEFAULT_FONT_HEIGHT d2_FontHeight
 #define DEFAULT_FONT_GLYPH(c) ((char*) d2_GetResourceBankEntry((int) DEFAULT_FONT_BANK, (c)))
 #define DEFAULT_FONT_HEIGHT_OFFSET 0x2e
@@ -41,7 +40,6 @@ extern char* d2_CurrentFontBank;
 extern int d2_DefaultFontSpacing;
 extern int d2_LastTextHeight;
 extern int d2_LastTextWidth;
-extern char s_67d474[];
 
 int d2_FindResourceByName(char* name);
 char* d2_GetResourceData(int id);
@@ -51,7 +49,7 @@ void d2_DrawDimmedSpriteFrame(int x, int y, int surf, char* font, int c);
 void d2_DrawSpriteFromSet(int x, int y, int surf, char* font, int c);
 
 #define DEFAULT_FONT_BANK d2_CurrentFontBank
-#define DEFAULT_FONT_DATA d2_GetResourceData(d2_FindResourceByName(s_67d474))
+#define DEFAULT_FONT_DATA d2_GetResourceData(d2_FindResourceByName("_FONT"))
 #define DEFAULT_FONT_HEIGHT d2_FontHeight
 #define DEFAULT_FONT_GLYPH(c) d2_GetBankEntry(d2_CurrentFontBank, (c))
 #define DEFAULT_FONT_HEIGHT_OFFSET 8

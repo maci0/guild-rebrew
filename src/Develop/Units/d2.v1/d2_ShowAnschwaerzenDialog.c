@@ -18,7 +18,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 /* clang-format on */
-extern char str_misc_perga_rolle[];
 
 int d2_CheckActionBlocker(void*, int);
 void io_FormatTextBuffer(void*, int, ...);
@@ -83,7 +82,7 @@ void d2_ShowAnschwaerzenDialog(int selected_obj)
 		d3_EndCameraAndUiMode();
 		return;
 	}
-	dlg = d2_LoadForm(0, 0, str_misc_perga_rolle);
+	dlg = d2_LoadForm(0, 0, "misc\\perga_rolle");
 	d2_CenterDialogWindows(dlg);
 	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(dlg, 1);

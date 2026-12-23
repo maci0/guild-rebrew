@@ -1,9 +1,8 @@
 #include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/he_message_88.h"
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
-extern char str_Locations_Friedhof_Friedhof[];
-#include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/client_types.h"
 extern int d2_CurrentWindowId;
 #include "Develop/DieGildeAddOn/game/game_player.h"
@@ -96,7 +95,7 @@ void d2_ShowHauntingDialog(char* subject)
 		return;
 	}
 	d2_InitPlayerBar(subject, 0);
-	h = d2_LoadForm(0, 0, (char*) &str_Locations_Friedhof_Friedhof);
+	h = d2_LoadForm(0, 0, "Locations\\Friedhof\\Friedhof");
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(h);
 	d2_SetForm(h, 0);

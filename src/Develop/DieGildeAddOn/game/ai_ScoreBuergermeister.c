@@ -3,7 +3,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 /* clang-format on */
-extern double dbl_0_4_f32;
 
 float gm_GetCityStatsSummary(char* p);
 
@@ -32,12 +31,12 @@ int ai_ScoreBuergermeister(
 	*scoreFirst = 0.0f;
 	*scoreSecond = 0.0f;
 	gm_GetCityStatsSummary((char*) buf);
-	if ((float) ((*(float*) (candidateRecord + 0x100) - 2.0) * dbl_0_4_f32) < buf[3]) {
+	if ((float) ((*(float*) (candidateRecord + 0x100) - 2.0) * 0.4f) < buf[3]) {
 		ai_CalculateMatchingMethodEffects(scoreFirst, scoreSecond, a2, candidateRecord, a4, firstResult, secondResult);
 		t = *scoreFirst;
-		*scoreFirst = t * flt_3_0;
+		*scoreFirst = t * 3.0f;
 		t = *scoreSecond;
-		*scoreSecond = t * flt_3_0;
+		*scoreSecond = t * 3.0f;
 		return 1;
 	}
 	return ai_ComputeBaseActionScore(scoreFirst, scoreSecond, a2, candidateRecord, a4, firstResult, secondResult);

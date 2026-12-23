@@ -53,7 +53,7 @@ int gm_ObjApplyAction0x5b(char* e, char* action)
 	if (r == 0) {
 		return 0;
 	}
-	if (gm_HasActiveSpecialObject(r, 0x2c4) == 0 || gm_RandomFloat01() > flt_0_75) {
+	if (gm_HasActiveSpecialObject(r, 0x2c4) == 0 || gm_RandomFloat01() > 0.75f) {
 		cm_SendBlockCharacter(((ENTITY_SLOT*) r)->entity_id.s32, 1, 0);
 	}
 	*(int*) (action + 0x10) = 1;

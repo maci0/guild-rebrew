@@ -23,7 +23,6 @@ typedef struct {
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
-extern char str_misc_ShowSupermap[];
 
 int d2_LoadForm(int, int, char*);
 void d2_CenterForm(int, int);
@@ -46,7 +45,7 @@ void d2_ShowSupermap(Map5b52* m, int x0, int y0, int x1, int y1)
 	int k;
 
 	frame = 0;
-	h = d2_LoadForm(0, 0, str_misc_ShowSupermap);
+	h = d2_LoadForm(0, 0, "misc\\ShowSupermap");
 	d2_CenterForm(h, 3);
 	tb_TimerPaused = 1;
 	ch_UpdateCharactersEnabled = 0;
@@ -111,4 +110,3 @@ void d2_ShowSupermap(Map5b52* m, int x0, int y0, int x1, int y1)
 	tb_TimerPaused = 0;
 	ch_UpdateCharactersEnabled = 1;
 }
-

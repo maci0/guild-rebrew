@@ -2,37 +2,6 @@
 #include "Develop/Units/Msx/msx.h"
 #include "Develop/Units/d2.v1/client_dialog_helpers.h"
 
-extern char str_CHAPTER_5_G_MAIN[];
-extern char str_CHAPTER_5_F_DONE[];
-extern char str_CHAPTER_5_F_REMIND[];
-extern char str_CHAPTER_5_F_MAIN[];
-extern char str_CHAPTER_5_E_DONE[];
-extern char str_CHAPTER_5_E_REMIND[];
-extern char str_CHAPTER_5_E_MAIN[];
-extern char str_FTInitChapter5Step5[];
-extern char str_CHAPTER_5_C1_DONE[];
-extern char str_Chapter_5_C1_Step_Aux[];
-extern char str_CHAPTER_5_C1_REMIND[];
-extern char str_CHAPTER_5_C1_MAIN[];
-extern char str_FTInitChapter5Step4[];
-extern char str_CHAPTER_5_C_DONE[];
-extern char str_Chapter_5_C_Step_Aux[];
-extern char str_CHAPTER_5_C_REMIND[];
-extern char str_CHAPTER_5_C_MAIN[];
-extern char str_FTInitAnimChapter5Step2[];
-extern char str_CHAPTER_5_D_DONE[];
-extern char str_CHAPTER_5_D_REMIND[];
-extern char str_CHAPTER_5_D_MAIN[];
-extern char str_FTInitChapter5Step2[];
-extern char str_CHAPTER_5_B_DONE[];
-extern char str_CHAPTER_5_B_REMIND[];
-extern char str_CHAPTER_5_B_MAIN[];
-extern char str_FTInitChapter5Step3[];
-extern char str_CHAPTER_5_INTRO[];
-extern char str_FTInitChapter5Step1[];
-extern char str_FTInitChapter5Intro[];
-
-extern char str_TUTORIAL_CHAPTER_5_sbf[];
 extern int d2_TutorialSampleBanks[6];
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
@@ -55,7 +24,7 @@ int* d2_CreateTutorialChapter5(void)
 	int* p;
 
 	first = 0;
-	p = m_alloc(0x74, str_FTInitChapter5Intro);
+	p = m_alloc(0x74, "FTInitChapter5Intro");
 	if (p == 0) {
 		goto fail;
 	}
@@ -105,7 +74,7 @@ int* d2_CreateTutorialChapter5(void)
 	p[0x1] = 0x6e747235;
 	p[0x2] = 0;
 	p[0x3] = 0x3fb5;
-	p[0x4] = (int) str_CHAPTER_5_INTRO;
+	p[0x4] = (int) "CHAPTER_5_INTRO";
 	p[0x5] = 0;
 	p[0x6] = 0;
 	p[0x7] = 0;
@@ -121,7 +90,7 @@ int* d2_CreateTutorialChapter5(void)
 	p[0x1b] = 0x1f70;
 	p[0x1c] = 0;
 	first = p;
-	p[0x1c] = (int) m_alloc(0x74, str_FTInitChapter5Step1);
+	p[0x1c] = (int) m_alloc(0x74, "FTInitChapter5Step1");
 	if (p[0x1c] == 0) {
 		goto fail;
 	}
@@ -172,13 +141,13 @@ int* d2_CreateTutorialChapter5(void)
 	p[0x1] = 0x63357331;
 	p[0x2] = 1;
 	p[0x3] = 0x3fb7;
-	p[0x4] = (int) str_CHAPTER_5_B_MAIN;
+	p[0x4] = (int) "CHAPTER_5_B_MAIN";
 	p[0x5] = 0x3fb9;
-	p[0x6] = (int) str_CHAPTER_5_B_REMIND;
+	p[0x6] = (int) "CHAPTER_5_B_REMIND";
 	p[0x7] = 0;
 	p[0x8] = 0;
 	p[0x9] = 0x3fba;
-	p[0xa] = (int) str_CHAPTER_5_B_DONE;
+	p[0xa] = (int) "CHAPTER_5_B_DONE";
 	p[0xb] = 0x429;
 	p[0xc] = 0x163;
 	p[0xd] = 0;
@@ -189,7 +158,7 @@ int* d2_CreateTutorialChapter5(void)
 	p[0x1a] = 0x1877;
 	p[0x1b] = 0x1f78;
 	p[0x1c] = 0;
-	p[0x1c] = (int) m_alloc(0x74, str_FTInitChapter5Step3);
+	p[0x1c] = (int) m_alloc(0x74, "FTInitChapter5Step3");
 	if (p[0x1c] == 0) {
 		goto fail;
 	}
@@ -240,13 +209,13 @@ int* d2_CreateTutorialChapter5(void)
 	p[0x1] = 0x63357333;
 	p[0x2] = 1;
 	p[0x3] = 0x3fc5;
-	p[0x4] = (int) str_CHAPTER_5_D_MAIN;
+	p[0x4] = (int) "CHAPTER_5_D_MAIN";
 	p[0x5] = 0x3fc7;
-	p[0x6] = (int) str_CHAPTER_5_D_REMIND;
+	p[0x6] = (int) "CHAPTER_5_D_REMIND";
 	p[0x7] = 0;
 	p[0x8] = 0;
 	p[0x9] = 0x3fc8;
-	p[0xa] = (int) str_CHAPTER_5_D_DONE;
+	p[0xa] = (int) "CHAPTER_5_D_DONE";
 	p[0xb] = 0x429;
 	p[0xc] = 0x8e;
 	p[0xd] = 0;
@@ -257,7 +226,7 @@ int* d2_CreateTutorialChapter5(void)
 	p[0x1a] = 0x18f7;
 	p[0x1b] = 0x1f78;
 	p[0x1c] = 0;
-	p[0x1c] = (int) m_alloc(0x74, str_FTInitChapter5Step2);
+	p[0x1c] = (int) m_alloc(0x74, "FTInitChapter5Step2");
 	if (p[0x1c] == 0) {
 		goto fail;
 	}
@@ -308,13 +277,13 @@ int* d2_CreateTutorialChapter5(void)
 	p[0x1] = 0x63357332;
 	p[0x2] = 2;
 	p[0x3] = 0x3fbb;
-	p[0x4] = (int) str_CHAPTER_5_C_MAIN;
+	p[0x4] = (int) "CHAPTER_5_C_MAIN";
 	p[0x5] = 0x3fbe;
-	p[0x6] = (int) str_CHAPTER_5_C_REMIND;
+	p[0x6] = (int) "CHAPTER_5_C_REMIND";
 	p[0x7] = 0x3fbd;
-	p[0x8] = (int) str_Chapter_5_C_Step_Aux;
+	p[0x8] = (int) "Chapter_5_C_Step_Aux";
 	p[0x9] = 0x3fbf;
-	p[0xa] = (int) str_CHAPTER_5_C_DONE;
+	p[0xa] = (int) "CHAPTER_5_C_DONE";
 	p[0xb] = 0x429;
 	p[0xc] = 0xd5;
 	p[0xe] = 0;
@@ -329,7 +298,7 @@ int* d2_CreateTutorialChapter5(void)
 	p[0x15] = 0;
 	p[0x17] = 2;
 	p[0x18] = (int) d2_GetTutCh5SubStep;
-	p[0x19] = (int) m_alloc(0x58, str_FTInitAnimChapter5Step2);
+	p[0x19] = (int) m_alloc(0x58, "FTInitAnimChapter5Step2");
 	if (p[0x19] == 0) {
 		goto fail;
 	}
@@ -400,7 +369,7 @@ int* d2_CreateTutorialChapter5(void)
 	((float*) p[0x19])[20] = 7.0f;
 	((float*) p[0x19])[21] = 21.0f;
 	p[0x1c] = 0;
-	p[0x1c] = (int) m_alloc(0x74, str_FTInitChapter5Step2);
+	p[0x1c] = (int) m_alloc(0x74, "FTInitChapter5Step2");
 	if (p[0x1c] == 0) {
 		goto fail;
 	}
@@ -451,13 +420,13 @@ int* d2_CreateTutorialChapter5(void)
 	p[0x1] = 0x63357332;
 	p[0x2] = 2;
 	p[0x3] = 0x3fc0;
-	p[0x4] = (int) str_CHAPTER_5_C1_MAIN;
+	p[0x4] = (int) "CHAPTER_5_C1_MAIN";
 	p[0x5] = 0x3fc3;
-	p[0x6] = (int) str_CHAPTER_5_C1_REMIND;
+	p[0x6] = (int) "CHAPTER_5_C1_REMIND";
 	p[0x7] = 0x3fc2;
-	p[0x8] = (int) str_Chapter_5_C1_Step_Aux;
+	p[0x8] = (int) "Chapter_5_C1_Step_Aux";
 	p[0x9] = 0x3fc4;
-	p[0xa] = (int) str_CHAPTER_5_C1_DONE;
+	p[0xa] = (int) "CHAPTER_5_C1_DONE";
 	p[0xb] = 0x429;
 	p[0xc] = 0xd5;
 	p[0xe] = 0;
@@ -469,7 +438,7 @@ int* d2_CreateTutorialChapter5(void)
 	p[0x14] = 0;
 	p[0x15] = 0;
 	p[0x1c] = 0;
-	p[0x1c] = (int) m_alloc(0x74, str_FTInitChapter5Step4);
+	p[0x1c] = (int) m_alloc(0x74, "FTInitChapter5Step4");
 	if (p[0x1c] == 0) {
 		goto fail;
 	}
@@ -520,13 +489,13 @@ int* d2_CreateTutorialChapter5(void)
 	p[0x1] = 0x63357334;
 	p[0x2] = 1;
 	p[0x3] = 0x3fc9;
-	p[0x4] = (int) str_CHAPTER_5_E_MAIN;
+	p[0x4] = (int) "CHAPTER_5_E_MAIN";
 	p[0x5] = 0x3fcb;
-	p[0x6] = (int) str_CHAPTER_5_E_REMIND;
+	p[0x6] = (int) "CHAPTER_5_E_REMIND";
 	p[0x7] = 0;
 	p[0x8] = 0;
 	p[0x9] = 0x3fcc;
-	p[0xa] = (int) str_CHAPTER_5_E_DONE;
+	p[0xa] = (int) "CHAPTER_5_E_DONE";
 	p[0xb] = 0x429;
 	p[0xc] = 0x163;
 	p[0xd] = (int) d2_GrantTutorialCh5Reward;
@@ -537,7 +506,7 @@ int* d2_CreateTutorialChapter5(void)
 	p[0x1a] = 0x18f7;
 	p[0x1b] = 0x3f78;
 	p[0x1c] = 0;
-	p[0x1c] = (int) m_alloc(0x74, str_FTInitChapter5Step5);
+	p[0x1c] = (int) m_alloc(0x74, "FTInitChapter5Step5");
 	if (p[0x1c] == 0) {
 		goto fail;
 	}
@@ -588,13 +557,13 @@ int* d2_CreateTutorialChapter5(void)
 	p[0x1] = 0x63357335;
 	p[0x2] = 1;
 	p[0x3] = 0x3fcd;
-	p[0x4] = (int) str_CHAPTER_5_F_MAIN;
+	p[0x4] = (int) "CHAPTER_5_F_MAIN";
 	p[0x5] = 0x3fcf;
-	p[0x6] = (int) str_CHAPTER_5_F_REMIND;
+	p[0x6] = (int) "CHAPTER_5_F_REMIND";
 	p[0x7] = 0;
 	p[0x8] = 0;
 	p[0x9] = 0x3fd0;
-	p[0xa] = (int) str_CHAPTER_5_F_DONE;
+	p[0xa] = (int) "CHAPTER_5_F_DONE";
 	p[0xb] = 0x429;
 	p[0xc] = 0xd5;
 	p[0xd] = (int) d2_RunTutorialOfficeStep;
@@ -605,7 +574,7 @@ int* d2_CreateTutorialChapter5(void)
 	p[0x1a] = 0x18f7;
 	p[0x1b] = 0xbf78;
 	p[0x1c] = 0;
-	p[0x1c] = (int) m_alloc(0x74, str_FTInitChapter5Step5);
+	p[0x1c] = (int) m_alloc(0x74, "FTInitChapter5Step5");
 	if (p[0x1c] == 0) {
 		goto fail;
 	}
@@ -656,7 +625,7 @@ int* d2_CreateTutorialChapter5(void)
 	p[0x1] = 0x63357336;
 	p[0x2] = 1;
 	p[0x3] = 0x3fd1;
-	p[0x4] = (int) str_CHAPTER_5_G_MAIN;
+	p[0x4] = (int) "CHAPTER_5_G_MAIN";
 	p[0x5] = 0;
 	p[0x6] = 0;
 	p[0x7] = 0;
@@ -671,7 +640,7 @@ int* d2_CreateTutorialChapter5(void)
 	p[0x1a] = 0x18f7;
 	p[0x1b] = 0xbf78;
 	p[0x1c] = 0;
-	d2_TutorialSampleBanks[5] = sb_LoadLocalizedSampleBank(str_TUTORIAL_CHAPTER_5_sbf, 0);
+	d2_TutorialSampleBanks[5] = sb_LoadLocalizedSampleBank("TUTORIAL_CHAPTER_5.sbf", 0);
 	return first;
 fail:
 	d2_FreeTutorialNodes(first);

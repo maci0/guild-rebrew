@@ -28,7 +28,6 @@ void d2_SetFormVisibility(int, int);
 int d2_GetControlValue(int);
 void d2_DestroyForm(int);
 
-extern char str_menu_options_game[18];
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x5c4a70: addresses read from its body (D18) */
 #define GAME_OPTIONS_GROUNDPLAN_DIRTY ((int) &d2_GroundplanDirtyFlag)
 #define GAME_OPTIONS_TEXT_TABLE ((int) txt_TextEntries + 0x71d8)
@@ -51,7 +50,7 @@ void d2_ShowGameOptions(void)
 		hints_control, panel_help_control, clicked_control_id, frame_flags_or_panel_mode;
 	apply_settings = 0;
 	frame_flags_or_panel_mode = *(unsigned int*) &main_LoopFlags & ~0x2000;
-	dialog_id = d2_LoadForm(0, 0, str_menu_options_game);
+	dialog_id = d2_LoadForm(0, 0, "menu\\options_game");
 	d2_UpdateViewportCenter(frame_flags_or_panel_mode);
 	d2_PositionFormWindows(dialog_id, 1);
 	d2_CenterForm(dialog_id, 2);

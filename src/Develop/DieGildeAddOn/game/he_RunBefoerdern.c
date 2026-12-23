@@ -2,7 +2,6 @@
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 
 #include <string.h>
-extern char str_Effekte_befoerdern_esc[23];
 extern int d3_CurrentContextIndex;
 extern char str_empty[];
 
@@ -124,7 +123,7 @@ void he_RunBefoerdern(char* action)
 					if (name[0]) {
 						ch_SetBodyAttachment(ent->character_instance.s32, 2, name);
 					}
-					p = evt_LoadGfxScript(str_Effekte_befoerdern_esc);
+					p = evt_LoadGfxScript("Effekte/befoerdern.esc");
 					if (p != 0) {
 						evt_CallScriptFunction(p, 5, (int) pos[0], (int) pos[1], (int) pos[2], 0x28, 0xb4);
 						if (saved_visitor_id != -1) {

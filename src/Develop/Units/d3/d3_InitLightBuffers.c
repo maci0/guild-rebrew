@@ -4,9 +4,6 @@
 
 #include <math.h>
 
-extern char str_d3l_ActiveLights[];
-extern char str_d3l_LightList[];
-
 /* ADDRESS: GOLDTL 0x00450a30 */
 /* ADDRESS: GOLDDETL 0x00446650 */
 void d3_InitLightBuffers(int nlist, int nactive)
@@ -19,8 +16,8 @@ void d3_InitLightBuffers(int nlist, int nactive)
 	}
 	d3_MaxActiveLights = nactive;
 	d3_LightBufferResetSlot = 0;
-	d3_ActiveLights = m_alloc(nactive * 12, str_d3l_ActiveLights);
+	d3_ActiveLights = m_alloc(nactive * 12, "d3l:ActiveLights");
 	d3_MaxLightListCount = nlist;
 	d3_LightSortCount = 0;
-	d3_LightSortList = m_alloc(nlist * 12, str_d3l_LightList);
+	d3_LightSortList = m_alloc(nlist * 12, "d3l:LightList");
 }

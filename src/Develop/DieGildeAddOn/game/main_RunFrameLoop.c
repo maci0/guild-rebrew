@@ -24,7 +24,6 @@ extern unsigned int cm_NextLocalTickDeadline;
 extern volatile int gm_GameTicks;
 extern char gm_InWorldHud;
 extern char main_AdvanceDialogActive;
-extern char str_MASTER_Function_already_registrated[];
 extern int main_RenderSceneLayerFlag;
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
@@ -90,12 +89,8 @@ extern int g_538060;
 extern char g_5438c0[];
 extern char gm_SyncGameTime[];
 extern char str_empty[];
-extern char str_GILDE_SAVEGAME_i[];
-extern char str_AUTOSAVE[];
-extern char str_QUICKSAVE[];
 extern int CursorOsBypass;
 extern int msx_AudioVolumeSettings;
-extern float flt_inv_127;
 
 extern void* memcpy(void*, const void*, unsigned int);
 
@@ -303,7 +298,7 @@ int main_RunFrameLoop(int handler_fn, unsigned int flags)
 				 handler_slot_address < (int) main_FrameHandlerStack + 0x400;
 				 handler_slot_address += 8) {
 				if (*(int*) handler_slot_address == handler_fn) {
-					ReportMessage(str_MASTER_Function_already_registrated);
+					ReportMessage("MASTER(): Function already registrated!");
 					result = 0;
 					break;
 				}
@@ -607,13 +602,13 @@ int main_RunFrameLoop(int handler_fn, unsigned int flags)
 	}
 #endif
 	if (io_LastKeyScancode == 1 && (flags & 0x2000)) {
-		master_volume_factor = (float) (msx_AudioVolumeSettings & 0xff) * flt_inv_127;
+		master_volume_factor = (float) (msx_AudioVolumeSettings & 0xff) * 0.007874016f;
 		SetMasterVolume((int) (((float) *((unsigned char*) &msx_AudioVolumeSettings + 2) * master_volume_factor) *
 							   0.33333334f));
 		sb_SetMasterVolume((int) (((float) *((unsigned char*) &msx_AudioVolumeSettings + 1) * master_volume_factor) *
 								  0.33333334f));
 		d2_RunPauseOptionsMenu();
-		master_volume_factor = (float) (msx_AudioVolumeSettings & 0xff) * flt_inv_127;
+		master_volume_factor = (float) (msx_AudioVolumeSettings & 0xff) * 0.007874016f;
 		SetMasterVolume((int) ((float) *((unsigned char*) &msx_AudioVolumeSettings + 2) * master_volume_factor));
 		sb_SetMasterVolume((int) ((float) *((unsigned char*) &msx_AudioVolumeSettings + 1) * master_volume_factor));
 	}
@@ -740,13 +735,13 @@ int main_RunFrameLoop(int handler_fn, unsigned int flags)
 	}
 	if (g_774988[0] != 0 && !(main_LoopFlags & 0x200000)) {
 		if (cm_SaveRequestSlot == 1) {
-			memcpy(save_name, str_QUICKSAVE, 10);
+			memcpy(save_name, "QUICKSAVE", 10);
 		}
 		else if (cm_SaveRequestSlot == 0) {
-			memcpy(save_name, str_AUTOSAVE, 9);
+			memcpy(save_name, "AUTOSAVE", 9);
 		}
 		else {
-			sprintf(save_name, str_GILDE_SAVEGAME_i, cm_SaveRequestSlot);
+			sprintf(save_name, "GILDE_SAVEGAME_%i", cm_SaveRequestSlot);
 		}
 		title_index = 0;
 		do {

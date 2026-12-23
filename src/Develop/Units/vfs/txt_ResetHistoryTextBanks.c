@@ -15,7 +15,6 @@ typedef struct {
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/vfs/vfs.h"
-extern char str_historie_prefix[];
 
 #include <string.h>
 
@@ -35,7 +34,7 @@ void txt_ResetHistoryTextBanks(void)
 		}
 	}
 	for (i = 0; i < 128; i++) {
-		if (_strnicmp(((TXT_BANK_HEADER*) txt_TextBanks)[i].name, str_historie_prefix, 9) == 0) {
+		if (_strnicmp(((TXT_BANK_HEADER*) txt_TextBanks)[i].name, "historie\\", 9) == 0) {
 			txt_ReleaseTextBank((int) &((TXT_BANK_HEADER*) txt_TextBanks)[i]);
 		}
 	}

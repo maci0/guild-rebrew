@@ -1,4 +1,3 @@
-extern char str_SetEmitterPlane_invalid_handle[];
 
 int m_is_tracked(void* p);
 void evt_LogScriptError(void* vm, int line, char* file);
@@ -29,7 +28,7 @@ int SetEmitterPlane(void** pp, int* normalX, int* normalY, int* normalZ, int* di
 		evt_LogScriptError(
 			*(void**) &evt_CurrentScript,
 			*(int*) ((char*) *(void**) &evt_CurrentScript + 0x118),
-			(char*) &str_SetEmitterPlane_invalid_handle
+			"SetEmitterPlane: invalid handle..."
 		);
 		return 0;
 	}

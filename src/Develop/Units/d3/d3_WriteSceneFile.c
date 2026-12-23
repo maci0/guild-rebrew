@@ -1,7 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/client_lighting.h"
 #include "Develop/Units/d3/d3_object.h"
-extern char str_wb[3];
 extern char* d3_MegaCamera;
 #include "Develop/client_types.h"
 extern void* vfs_RootDir;
@@ -28,7 +27,7 @@ void d3_WriteSceneFile(char* path, int supplied)
 	unsigned int* p;
 
 	stream = supplied;
-	if (!stream && !(stream = vfs_Tfopen(path, str_wb, *(int*) &vfs_RootDir))) {
+	if (!stream && !(stream = vfs_Tfopen(path, "wb", *(int*) &vfs_RootDir))) {
 		return;
 	}
 	vfs_WriteInt(stream, 0x3a6c00bb);

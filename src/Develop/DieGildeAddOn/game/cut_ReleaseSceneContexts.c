@@ -1,7 +1,6 @@
 /* clang-format off */
 #include "Develop/Units/Msx/msx.h"
 /* clang-format on */
-extern char str_cutscenes_hochzeit_hochzeit_exit_esc[];
 extern char str_empty[];
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -30,7 +29,7 @@ int cut_ReleaseSceneContexts(int* scene)
 	if (scene[0] != -1) {
 		evt_StopScriptIfActive(scene[0]);
 	}
-	scene[0] = evt_StartGfxScript(str_cutscenes_hochzeit_hochzeit_exit_esc, str_empty);
+	scene[0] = evt_StartGfxScript("cutscenes\\hochzeit\\hochzeit-exit.esc", str_empty);
 	cut_WaitForScript(scene[0]);
 	scene[0] = -1;
 	scene[1] = -1;

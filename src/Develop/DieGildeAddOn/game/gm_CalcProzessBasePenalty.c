@@ -1,5 +1,3 @@
-extern float flt_1_0;
-extern float flt_0_5;
 
 double floor(double);
 int gm_LookupEntityRecordById(int);
@@ -25,11 +23,11 @@ int gm_CalcProzessBasePenalty(Action* action)
 	int v;
 	int k;
 
-	n = (int) (action->amount - flt_1_0);
+	n = (int) (action->amount - 1.0f);
 	f = action->amount;
 	frac = f - floor(f);
 	v = gm_LookupEntityRecordById(action->entity_id);
-	if (frac >= flt_0_5) {
+	if (frac >= 0.5f) {
 		n++;
 	}
 	if (n < 0) {

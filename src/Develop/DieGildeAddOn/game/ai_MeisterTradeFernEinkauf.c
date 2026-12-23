@@ -76,19 +76,15 @@ extern char ai_ResourceRequests[];
 extern char ai_ProductionGoodsPlans[];
 extern int ai_MeisterTradeAbortFlag;
 extern char gm_EntityIdField[];
-extern char str_ai_MeisterTradeFernEinkauf_Von_Auto_in_s_li_Einh[73];
-extern char str_ai_MeisterTradeFernEinkauf_Fake_Verkauf_aus_Auto[81];
-extern char str_cm_RequestSellObjekt_i_i_i_i_i_i[45];
-extern char str_Fernhaendler[12];
 #define FERN_RESOURCE_BASE ((int) ai_ResourceRequests)
 #define FERN_PRODUCTION_BASE ((int) ai_ProductionGoodsPlans)
 #define FERN_DISPATCH_FLAG ((int) &ai_MeisterTradeAbortFlag)
 #define FERN_ENTITY_IDS ((int) gm_EntityIdField)
 #define FERN_ENTITY_STOCK ((int) (gm_EntityIdField + 0x174))
-#define FERN_STOCK_FORMAT ((int) str_ai_MeisterTradeFernEinkauf_Von_Auto_in_s_li_Einh)
-#define FERN_SELL_FORMAT ((int) str_ai_MeisterTradeFernEinkauf_Fake_Verkauf_aus_Auto)
-#define FERN_TRADE_FORMAT ((int) str_cm_RequestSellObjekt_i_i_i_i_i_i)
-#define FERN_TRACE_TAG ((int) str_Fernhaendler)
+#define FERN_STOCK_FORMAT ((int) "ai_MeisterTradeFernEinkauf(): Von Auto in \"%s\" %li Einheiten %s entladen")
+#define FERN_SELL_FORMAT ((int) "ai_MeisterTradeFernEinkauf(): Fake-Verkauf aus Auto in \"%s\" von %li Einheiten %s")
+#define FERN_TRADE_FORMAT ((int) "cm_RequestSellObjekt(%i, %i, %i, %i, %i, %i)")
+#define FERN_TRACE_TAG ((int) "Fernh\xe4ndler")
 
 /* ADDRESS: GOLDTL 0x0048c5b0 */
 /* ADDRESS: GOLD 0x0048d000 */

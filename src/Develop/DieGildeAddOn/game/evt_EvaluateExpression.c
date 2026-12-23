@@ -4,7 +4,6 @@
 
 #include <stdio.h>
 #include <string.h>
-extern char str_and[3];
 
 /* SIZE 0x64 */
 struct tok_428800 {
@@ -88,7 +87,7 @@ int evt_EvaluateExpression(char* pEnd)
 				break;
 			}
 			if (end != 0) {
-				p = evt_FindLogicalOp(((EVT_SCRIPT_RECORD*) (g))->skript_text_zeiger.p, (int) str_and, end);
+				p = evt_FindLogicalOp(((EVT_SCRIPT_RECORD*) (g))->skript_text_zeiger.p, (int) "&&", end);
 				if (p != 0 && p < end) {
 					value = n = evt_EvaluateExpression(p);
 					g = evt_CurrentScript;
@@ -97,7 +96,7 @@ int evt_EvaluateExpression(char* pEnd)
 			else {
 				p = evt_FindLogicalOp(
 					((EVT_SCRIPT_RECORD*) (g))->skript_text_zeiger.p,
-					(int) str_and,
+					(int) "&&",
 					((EVT_SCRIPT_RECORD*) (g))->skript_text_basis.p + ((EVT_SCRIPT_RECORD*) (g))->skript_text_laenge
 				);
 				if (p != 0) {

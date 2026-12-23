@@ -1,6 +1,3 @@
-extern char str_Illegal_array_size[];
-extern char str_Missing_rbracket[];
-extern char str_Expecting_semicolon[];
 #include "Develop/DieGildeAddOn/game/ch_motion.h"
 #include "Develop/DieGildeAddOn/game/evt_script_record.h"
 
@@ -121,7 +118,7 @@ unsigned int evt_ParseVarDecl(int script, unsigned int kind)
 		evt_LogScriptError(
 			script,
 			*(unsigned int*) &(((EVT_SCRIPT_RECORD*) (script))->skript_text_zeiger.p),
-			(char*) &str_Illegal_array_size
+			"Illegal array size..."
 		);
 	}
 	if (!evt_FindSymbol(v2, name)) {
@@ -131,20 +128,12 @@ unsigned int evt_ParseVarDecl(int script, unsigned int kind)
 	}
 	evt_ReadToken(*(unsigned int*) &(((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_zeiger.p), &tok.status);
 	if (tok.data[0] != 0x1c) {
-		evt_LogScriptError(
-			v2,
-			*(unsigned int*) &(((EVT_SCRIPT_RECORD*) (v2))->skript_text_zeiger.p),
-			(char*) &str_Missing_rbracket
-		);
+		evt_LogScriptError(v2, *(unsigned int*) &(((EVT_SCRIPT_RECORD*) (v2))->skript_text_zeiger.p), "Missing ']'!");
 	}
 	evt_ReadToken(*(unsigned int*) &(((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_zeiger.p), &tok.status);
 	if (tok.data[0] == 10) {
 		return 1;
 	}
-	evt_LogScriptError(
-		v2,
-		*(unsigned int*) &(((EVT_SCRIPT_RECORD*) (v2))->skript_text_zeiger.p),
-		(char*) &str_Expecting_semicolon
-	);
+	evt_LogScriptError(v2, *(unsigned int*) &(((EVT_SCRIPT_RECORD*) (v2))->skript_text_zeiger.p), "Expecting ';'");
 	return 1;
 }

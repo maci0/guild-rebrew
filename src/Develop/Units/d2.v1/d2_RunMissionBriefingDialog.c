@@ -3,9 +3,6 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
 
 #include <stdio.h>
-extern char str_AUFTRAEGE_ALLGEMEIN[20];
-extern char str_AUFTRAEGE_ERFOLG_HS_2d[26];
-extern char str_special_mission[16];
 
 extern void* d2_LoadForm(int a, int b, const char* name);
 extern void d2_CenterDialogWindows(void* obj);
@@ -31,7 +28,7 @@ void d2_RunMissionBriefingDialog(int mission, unsigned loopFlags)
 	unsigned tickStart;
 
 	d3snd_StopTrackedVoices();
-	obj = d2_LoadForm(0, 0, (const char*) str_special_mission);
+	obj = d2_LoadForm(0, 0, "special\\mission");
 	d2_CenterDialogWindows(obj);
 	d2_SetForm(obj, 1);
 	io_AppendText((char*) (0x1b9b));
@@ -39,7 +36,7 @@ void d2_RunMissionBriefingDialog(int mission, unsigned loopFlags)
 	io_AppendText((char*) ((int) str_dollar_C));
 	tab = d2_GetWindowListItem(obj, 2, io_AppendText((char*) (0x7d)));
 	if (sbs_IsReady()) {
-		node = d3snd_PlaySoundEffect(-8, 0, (const char*) str_AUFTRAEGE_ALLGEMEIN, 0);
+		node = d3snd_PlaySoundEffect(-8, 0, "AUFTRAEGE_ALLGEMEIN", 0);
 		if (sb_CheckVoicePlaying(node)) {
 			do {
 				main_RunFrameLoop(0, loopFlags | 0x80);
@@ -67,7 +64,7 @@ void d2_RunMissionBriefingDialog(int mission, unsigned loopFlags)
 	d2_SetForm(obj, 1);
 	io_AppendText((char*) (0x1b9c));
 	if (sbs_IsReady()) {
-		node = d3snd_PlaySoundEffect(-8, 0, (const char*) str_AUFTRAEGE_ALLGEMEIN, 1);
+		node = d3snd_PlaySoundEffect(-8, 0, "AUFTRAEGE_ALLGEMEIN", 1);
 		if (sb_CheckVoicePlaying(node)) {
 			do {
 				main_RunFrameLoop(0, loopFlags | 0x80);
@@ -95,7 +92,7 @@ void d2_RunMissionBriefingDialog(int mission, unsigned loopFlags)
 	d2_SetForm(obj, 1);
 	io_AppendText((char*) (0x1b9d));
 	if (sbs_IsReady()) {
-		node = d3snd_PlaySoundEffect(-8, 0, (const char*) str_AUFTRAEGE_ALLGEMEIN, 2);
+		node = d3snd_PlaySoundEffect(-8, 0, "AUFTRAEGE_ALLGEMEIN", 2);
 		if (sb_CheckVoicePlaying(node)) {
 			do {
 				main_RunFrameLoop(0, loopFlags | 0x80);
@@ -125,7 +122,7 @@ void d2_RunMissionBriefingDialog(int mission, unsigned loopFlags)
 	io_AppendText((char*) (0x1b9e));
 	io_AppendText((char*) (*(int*) (mission + 8) + 2));
 	if (sbs_IsReady()) {
-		sprintf(buf, (const char*) str_AUFTRAEGE_ERFOLG_HS_2d, *(unsigned*) (mission + 0x10));
+		sprintf(buf, "_AUFTRAEGE_ERFOLG_HS_%.2d", *(unsigned*) (mission + 0x10));
 		node = d3snd_PlaySoundEffect(-7, 0, buf, -1);
 		if (sb_CheckVoicePlaying(node)) {
 			while (main_RunFrameLoop(0, loopFlags | 0x80), d2_DialogButtonAction == -1 || d2_CurrentElementId != tab) {

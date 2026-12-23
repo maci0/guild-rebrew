@@ -166,9 +166,8 @@ void d2_DestroyForm(int);
 /* Route one enhanced-building selection through the query engine: build the
  * window, walk the candidate query, spawn one icon record per hit, then keep
  * dispatching until the master loop closes the dialog. */
-extern char str_misc_routing_choose_good_enhanced[34];
 unsigned int d2_ShowRoutingChooseGoodDialog(void* buildingArg, int a1, unsigned int a2);
-#define ADDR_6816E8 ((int) str_misc_routing_choose_good_enhanced)
+#define ADDR_6816E8 ((int) "misc\\routing_choose_good_enhanced")
 #define ROUTE_CALLBACK ((int) d2_ShowRoutingChooseGoodDialog)
 #define ROUTE_VALUE(t, field, offset) (*(unsigned int*) &((D2_CONTROL_TL*) d2_Controls)[t].field)
 #define ROUTE_NAME(t) ((char*) &((D2_CONTROL_TL*) d2_Controls)[t] + 0xcc)

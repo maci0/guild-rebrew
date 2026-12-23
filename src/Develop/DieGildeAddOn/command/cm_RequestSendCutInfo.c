@@ -3,8 +3,6 @@
 
 #include <stdio.h>
 
-extern char str_cm_RequestSendCutInfo_PlayerId_Time[];
-
 /* ADDRESS: GOLD 0x004c4f50 */
 /* ADDRESS: GOLDTL 0x004c5930 */
 /* ADDRESS: GOLDDETL 0x004b32d0 */
@@ -16,6 +14,6 @@ int cm_RequestSendCutInfo(int playerId, int cutsceneId)
 	buf[0] = 0x26;
 	*(int*) (buf + 0x10) = playerId;
 	*(int*) (buf + 0x14) = cutsceneId;
-	sprintf(buf + 0x9c, str_cm_RequestSendCutInfo_PlayerId_Time, playerId, gm_GameTicks);
+	sprintf(buf + 0x9c, "cm_RequestSendCutInfo(): PlayerId:%i Time:%i", playerId, gm_GameTicks);
 	return cm_EnqueueClientPacket((struct pkt99*) buf);
 }

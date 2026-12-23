@@ -1,7 +1,6 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
-#include "Develop/DieGildeAddOn/game/object_instance.h"
-extern char s_67fb68[];
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 
 char* gm_StartFilteredEntitySearch(int, int, int);
 char* gm_QueryEntities(int, int, int, int);
@@ -56,7 +55,7 @@ int ai_RequestBuyGood(char* actor, char* good, char* target)
 	msg.who = *(int*) (actor + 4);
 	msg.what = *(int*) (good + 4);
 	msg.amount = *(int*) (good + 0x10);
-	cm_SendLogAction(s_67fb68);
+	cm_SendLogAction("buy dunkle ecke");
 	cm_RequestElectionOrTrade(&msg);
 	cm_RequestLinkEvidence(*(int*) (good + 4), *(int*) (actor + 4));
 	cm_RequestTransferCurrencyNoKill(
@@ -65,6 +64,6 @@ int ai_RequestBuyGood(char* actor, char* good, char* target)
 		0,
 		*(int*) (good + 0x10)
 	);
-	cm_SendTraceEnd(s_67fb68);
+	cm_SendTraceEnd("buy dunkle ecke");
 	return 1;
 }

@@ -32,7 +32,7 @@ void d2_DrawLawCandidateStatus(int* o)
 		}
 		if (o[4] <= 4) {
 			d2_SetForm(o[0], o[2]);
-			io_AppendText(str_CZ_s, o[4] + 0x16b7);
+			io_AppendText("$C$Z%s", o[4] + 0x16b7);
 			d2_SetForm(o[0], o[3]);
 			d2_DrawSkillBar(0, 6, (char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot], o[4], 0x4df);
 		}

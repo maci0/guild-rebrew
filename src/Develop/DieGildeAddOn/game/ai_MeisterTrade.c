@@ -139,7 +139,7 @@ typedef struct BuildingRow489a70 {
 	char fields[0x24c];
 } BuildingRow489a70;
 extern char* gm_MarketEntity;
-extern float flt_1_0;
+static const float flt_1_0 = 1.0f;
 extern float flt_1_25;
 extern char* ai_CurrentMeisterBuilding;
 extern char* lpObjektePROT;

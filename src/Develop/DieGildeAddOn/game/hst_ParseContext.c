@@ -7,10 +7,6 @@
 
 typedef int (*HST_HANDLER)(int, int*, int, char*, int*);
 
-extern char str_hst_ParseContext_failed_Wrong_slot_reference_i[];
-extern char str_hst_ParseContext_failed_Wrong_group_reference[];
-extern char str_hst_ParseContext_failed_Unknown_Replacement[];
-
 /* Attested name: hst_ParseContext (its log strings) */
 /* Four five-byte selector tags follow the context names, then the handlers. */
 #define HST_SELECTOR_NAMES hst_ContextNames[15]
@@ -94,10 +90,10 @@ int hst_ParseContext(char* line, int* arg, int* out)
 		if (id >= 0 && id < 8) {
 			goto lookup;
 		}
-		sprintf(buf, str_hst_ParseContext_failed_Wrong_slot_reference_i, id);
+		sprintf(buf, "hst_ParseContext() failed: Wrong slot reference %i", id);
 		return 0;
 	wrong_group:
-		sprintf(buf, str_hst_ParseContext_failed_Wrong_group_reference);
+		sprintf(buf, "hst_ParseContext() failed: Wrong group reference");
 	fail:
 		return 0;
 	}
@@ -113,7 +109,7 @@ lookup:
 				goto found;
 			}
 		}
-		sprintf(buf, str_hst_ParseContext_failed_Unknown_Replacement);
+		sprintf(buf, "hst_ParseContext() failed: Unknown Replacement");
 		return 0;
 	found:
 		text += strlen(hst_ContextNames[index]);
@@ -122,7 +118,7 @@ lookup:
 		}
 	}
 	if (index >= 0xf) {
-		sprintf(buf, str_hst_ParseContext_failed_Unknown_Replacement);
+		sprintf(buf, "hst_ParseContext() failed: Unknown Replacement");
 		return 0;
 	}
 	index = ((HST_HANDLER*) HST_HANDLERS)[index](sel, out, id, text, arg);

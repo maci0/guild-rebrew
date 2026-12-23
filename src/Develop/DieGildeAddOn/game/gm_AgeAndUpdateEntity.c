@@ -6,14 +6,11 @@
 extern pos14_7f4c00 gm_GameTime;
 extern float g_662a94;
 extern float flt_0_0;
-extern float flt_neg_3_0;
-extern float flt_0_0125;
 extern char gm_SlotTableKindView[];
 extern char gm_EntityIdField[];
 extern int gm_QueuedCommandCount;
 extern char* cm_PacketDeltaBase;
 extern char str_empty[];
-extern char str_NACHRICHTEN_DOMIZIL_05[];
 
 int gm_CanDeleteEntity(char*);
 int gm_DecayServantHealth(char*);
@@ -228,10 +225,13 @@ double gm_AgeAndUpdateEntity(char* entity)
 	}
 	else {
 		float adjusted;
+		float penalty;
 		adjusted = *(float*) (entity + 0x14);
 		if (*(int*) (entity + 0x170) != 0) {
 			check_or_tech_effect = gm_GetBuildingTechEffect(*(int*) (entity + 0x170), 8, 1);
-			adjusted = check_or_tech_effect * flt_neg_3_0 * flt_0_0125 + adjusted;
+			penalty = check_or_tech_effect * 0.0125f;
+			penalty *= -3.0f;
+			adjusted += penalty;
 		}
 		updated_health = adjusted / *(float*) (entity + 0x1c);
 		updated_health += *(float*) (entity + 0x1c) - adjusted;
@@ -283,7 +283,7 @@ double gm_AgeAndUpdateEntity(char* entity)
 						nb,
 						0,
 						0x60a,
-						str_NACHRICHTEN_DOMIZIL_05
+						"_NACHRICHTEN_DOMIZIL_05"
 					);
 				}
 				else {

@@ -1,7 +1,6 @@
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/d2_cannon_state.h"
 extern char g_14b54c0[];
-extern char str_T_a[];
 extern char g_14b54c4[];
 extern char g_9a9214[];
 extern char g_9a9218[];
@@ -92,7 +91,7 @@ void d2_UpdateKanoneDialog(char* obj, D2_CANNON_STATE* panel, char* a2)
 	((D2_CONTROL_TL*) (*(int*) &d2_Controls))[rec].width =
 		*(short*) (*&d2_CurrentWindowId * 0x3c4 + (unsigned long) &d2_WindowMetricsView) / 2;
 	d2_SetElementFont(rec, 0x54);
-	io_FormatTextBuffer(text, (char*) &str_T_a, v2, v1);
+	io_FormatTextBuffer(text, "%T %a", v2, v1);
 	rec = d2_ShowTxt(0, 0x23, text, *&d2_CurrentWindowId);
 	((D2_CONTROL_TL*) (*(int*) &d2_Controls))[rec].value_06c = 1;
 	((D2_CONTROL_TL*) (*(int*) &d2_Controls))[rec].width =
@@ -110,7 +109,7 @@ void d2_UpdateKanoneDialog(char* obj, D2_CANNON_STATE* panel, char* a2)
 	d2_SetElementFont(rec, 0x54);
 	io_FormatTextBuffer(
 		text,
-		(char*) &str_T_a,
+		"%T %a",
 		gm_GetSeasonTreasury(
 			(char*) (*&gm_LocalPlayerSlot * 0x21c + (unsigned long) &gm_EntitySlotTable),
 			*&gm_ActiveTownIndex
@@ -137,7 +136,6 @@ void d2_UpdateKanoneDialog(char* obj, D2_CANNON_STATE* panel, char* a2)
 #else
 #include "Develop/Units/d2.v1/d2_cannon_state.h"
 extern char g_14b54c0[];
-extern char str_T_a[];
 extern char g_14b54c4[];
 extern char g_9a9214[];
 extern char g_9a9218[];
@@ -227,7 +225,7 @@ void d2_UpdateKanoneDialog(char* obj, D2_CANNON_STATE* panel, char* a2)
 	((D2_CONTROL_TL*) (*(int*) &d2_Controls))[rec].width =
 		*(int*) (*&d2_CurrentWindowId * 0x3cc + (unsigned long) &d2_WindowMetricsView) / 2;
 	d2_SetElementFont(rec, 0x54);
-	io_FormatTextBuffer(text, (char*) &str_T_a, v2, v1);
+	io_FormatTextBuffer(text, "%T %a", v2, v1);
 	rec = d2_ShowTxt(0, 0x23, text, *&d2_CurrentWindowId);
 	((D2_CONTROL_TL*) (*(int*) &d2_Controls))[rec].value_06c = 1;
 	((D2_CONTROL_TL*) (*(int*) &d2_Controls))[rec].width =
@@ -245,7 +243,7 @@ void d2_UpdateKanoneDialog(char* obj, D2_CANNON_STATE* panel, char* a2)
 	d2_SetElementFont(rec, 0x54);
 	io_FormatTextBuffer(
 		text,
-		(char*) &str_T_a,
+		"%T %a",
 		gm_GetSeasonTreasury(
 			(char*) (*&gm_LocalPlayerSlot * 0x21c + (unsigned long) &gm_EntitySlotTable),
 			*&gm_ActiveTownIndex

@@ -5,8 +5,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 /* clang-format on */
-extern char s_6acc44[];
-extern char s_679060[];
 /* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
@@ -62,7 +60,7 @@ int d2_ShowMedicusDialog(unsigned char* e)
 		return 0x11;
 	}
 	money = (gm_CalcPersonWealth(*(unsigned short*) e) * 0.02f);
-	dlg = d2_LoadForm(0, 0, s_6acc44);
+	dlg = d2_LoadForm(0, 0, "privillegien\\medicus");
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 1);
@@ -77,13 +75,13 @@ int d2_ShowMedicusDialog(unsigned char* e)
 					cm_RequestModifyHealth(*(int*) (e + 4), -2);
 					io_FormatTextBuffer(text, 0x1d3c);
 					if (gm_RandomMod(2)) {
-						io_FormatTextBuffer(tmp, s_679060, 0x1d3d);
+						io_FormatTextBuffer(tmp, "%s", 0x1d3d);
 						strcat(text, tmp);
 						cm_RequestMoveCredits(-1, *(int*) (e + 4), gm_ActiveTownIndex, money);
 						gm_CureRandomAffliction(e);
 					}
 					else {
-						io_FormatTextBuffer(tmp, s_679060, 0x1d3e);
+						io_FormatTextBuffer(tmp, "%s", 0x1d3e);
 						strcat(text, tmp);
 					}
 					ok = -1;

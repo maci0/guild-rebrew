@@ -14,8 +14,6 @@ typedef struct {
 /* clang-format on */
 extern Pt5d36_99ec2c g_99ec2c[16];
 
-extern float flt_10_0;
-
 void d2_DrawLine(int, int, int, int, int, int, int);
 
 /* ADDRESS: GOLDDETL 0x005b50e0 */
@@ -41,7 +39,7 @@ void d2_DrawMoodHistoryGraph(MOOD_GRAPH_VALUES s, int w, int h)
 	}
 	x0 = 0x2d;
 	sy = (h - 0x1e);
-	by = (float) (h - 0x20) + flt_10_0;
+	by = (float) (h - 0x20) + 10.0f;
 	for (i = 0; i < 15; i++) {
 		x1 = x0 + step;
 		t = ((MOOD_GRAPH_SAMPLE*) g_99ec2c)[i].v;

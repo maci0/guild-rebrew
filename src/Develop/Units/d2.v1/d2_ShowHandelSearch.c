@@ -47,7 +47,6 @@ void d2_ShowModalMessageBox(char* buf, int flag);
 extern unsigned char g_entity_base[];
 extern Win_1015f40 d2_Windows[0x60];
 extern char* txt_TextEntries[];
-extern char str_HANDEL_HANDEL_SUCHEN[21];
 extern char gm_EntityIdField[];
 extern char str_fmt_s[];
 #define ADDR_679060 ((int) str_fmt_s)
@@ -172,7 +171,7 @@ void d2_ShowHandelSearch(unsigned char* targetBuilding, unsigned char* a1)
 			entity = he_fn_Handlung();
 		} while (entity != 0);
 	}
-	dlg = d2_LoadForm(0, 0, str_HANDEL_HANDEL_SUCHEN);
+	dlg = d2_LoadForm(0, 0, "HANDEL\\HANDEL_SUCHEN");
 	savedDlg = dlg;
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 0);

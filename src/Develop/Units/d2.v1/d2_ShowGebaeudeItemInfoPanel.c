@@ -16,10 +16,6 @@ extern int d2_InfoPanelFormId;
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 /* clang-format on */
 #endif
-extern char str_panel_infopanel_gebaeude[];
-extern char str_Z_s_A_gt_s_lt_A_s[];
-extern char str_Z_s_A_s[];
-extern char str_Z_s_2[];
 extern char* d2_VisitedBuilding;
 extern unsigned char* d2_InteriorBuilding;
 /* clang-format off */
@@ -85,7 +81,7 @@ void d2_ShowGebaeudeItemInfoPanel(unsigned short* item)
 	if (*item == 0x2db) {
 		return;
 	}
-	d2_InfoPanelFormId = d2_LoadForm(ITEM_INFO_SCREEN_WIDTH - 0x68, 0x106, str_panel_infopanel_gebaeude);
+	d2_InfoPanelFormId = d2_LoadForm(ITEM_INFO_SCREEN_WIDTH - 0x68, 0x106, "panel\\infopanel_gebaeude");
 	d2_SetForm(d2_InfoPanelFormId, 1);
 	if (((unsigned char*) d2_VisitedBuilding) != 0 || d2_InteriorBuilding != 0) {
 		store =
@@ -93,14 +89,14 @@ void d2_ShowGebaeudeItemInfoPanel(unsigned short* item)
 	}
 	if (store != 0) {
 		if (store[5] != 0) {
-			io_AppendText(str_Z_s_A_gt_s_lt_A_s, *store * 14 + 0x48e, store + 5, *item * 2 + 0x9a8);
+			io_AppendText("$Z%s$A>%s<$A%s", *store * 14 + 0x48e, store + 5, *item * 2 + 0x9a8);
 		}
 		else {
-			io_AppendText(str_Z_s_A_s, *store * 14 + 0x48e, *item * 2 + 0x9a8);
+			io_AppendText("$Z%s$A%s", *store * 14 + 0x48e, *item * 2 + 0x9a8);
 		}
 	}
 	else {
-		io_AppendText(str_Z_s_2, *item * 2 + 0x9a8);
+		io_AppendText("$Z%s", *item * 2 + 0x9a8);
 	}
 	d2_SetForm(d2_InfoPanelFormId, 0);
 	id = d2_AddElementToWindow(((ITEM_INFO_WINDOW_WIDTH - 0x30) >> 1) - 1, 0x48, *item + 0xdf, d2_CurrentWindowId);

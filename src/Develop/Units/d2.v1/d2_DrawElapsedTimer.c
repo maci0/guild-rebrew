@@ -1,7 +1,6 @@
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
-extern char str_2i_2i_3i_ms[];
 
 void d2_SelectFont(int c);
 int sprintf(char*, const char*, ...);
@@ -22,7 +21,7 @@ void d2_DrawElapsedTimer(void)
 	d2_SelectFont(0x54);
 	sprintf(
 		buf,
-		str_2i_2i_3i_ms,
+		"%2i : %2i : %3i ms",
 		(((unsigned int) gm_GameTicks) - (*(unsigned int*) &cut_StartTick)) * 14 / 60000,
 		(((unsigned int) gm_GameTicks) - (*(unsigned int*) &cut_StartTick)) * 14 / 1000 % 60,
 		(((unsigned int) gm_GameTicks) - (*(unsigned int*) &cut_StartTick)) * 14 % 1000

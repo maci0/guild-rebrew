@@ -9,7 +9,6 @@ typedef struct GameTime {
 extern GameTime g_7f4c00;
 extern const double g_662a20;
 extern const double g_662a08;
-extern float flt_1_0;
 
 void* gm_StartFilteredEntitySearch(int, int, int);
 char* gm_FindNearestBuildingByKind(char*, int);
@@ -56,7 +55,7 @@ void he_StartHausbrand(char* obj)
 		distance = (float) sqrt(z * z + y * y + x * x) * g_662a20;
 	}
 	else {
-		distance = flt_1_0;
+		distance = 1.0f;
 	}
 	if ((z = distance) > g_662a08) {
 		z = (float) g_662a08;

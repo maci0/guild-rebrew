@@ -7369,7 +7369,7 @@ int cm_ExCreateGeb(char* request, char* out)
 	CREATE_GEB_ID_SLOT = *(int*) (geb + 1);
 	kind = *geb;
 #if defined(REBREW_GOLD)
-	*(int*) name = str_gb_prefix;
+	strcpy(name, "gb_");
 #else
 	/* Prefix literal at native 0x6798d4. */
 	strcpy(name, "gb_");

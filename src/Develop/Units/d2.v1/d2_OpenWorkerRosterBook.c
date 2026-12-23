@@ -9,7 +9,6 @@
 #include "Develop/Units/d2.v1/d2_book_record.h"
 extern char* txt_TextEntries[];
 /* clang-format on */
-extern char str_Buch[5];
 
 D2_BOOK_RECORD* d2_OpenJournalBook(int, int, int, int, int, int, int);
 void d2_UpdatePagedPanel(int);
@@ -141,10 +140,10 @@ int d2_ShowPersonalbuch(unsigned char* buildingRec, int modelId, int a3)
 	f.row = rowp;
 
 	if (rowp[0] != 4 && rowp[0] != 0x13 && rowp[0] != 0x10) {
-		book = d2_OpenJournalBook(modelId, (int) str_Buch, 4, 0x62cc04, 0x62cc18, 0x62cc2c, 0x62cc40);
+		book = d2_OpenJournalBook(modelId, (int) "Buch", 4, 0x62cc04, 0x62cc18, 0x62cc2c, 0x62cc40);
 	}
 	else {
-		book = d2_OpenJournalBook(modelId, (int) str_Buch, 4, 0x62cbe4, 0x62cc18, 0x62cc2c, 0x62cc40);
+		book = d2_OpenJournalBook(modelId, (int) "Buch", 4, 0x62cbe4, 0x62cc18, 0x62cc2c, 0x62cc40);
 	}
 	f.book = (char*) book;
 	d2_UpdatePagedPanel((int) book);

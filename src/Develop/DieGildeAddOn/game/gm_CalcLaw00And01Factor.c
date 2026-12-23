@@ -1,6 +1,4 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern const double dbl_0_75;
-
 #include "Develop/DieGildeAddOn/game/game_law.h"
 #include "Develop/DieGildeAddOn/game/game_law_record.h"
 
@@ -13,5 +11,5 @@ double gm_CalcLaw00And01Factor(void)
 
 	gm_GetLawEntry(0, &a);
 	gm_GetLawEntry(1, &b);
-	return (4 - a.value) * 0.25f * dbl_0_75 + (1 - b.value) * 0.25;
+	return (4 - a.value) * 0.25f * 0.75 + (1 - b.value) * 0.25;
 }

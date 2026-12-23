@@ -2,7 +2,6 @@
 #include "Develop/client_types.h"
 extern HE_ACTION* he_HandlungSearchCursor;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char str_he_fn_Handlung_invalid_Handlungen_LAST[42];
 
 void ReportMessage(const char* msg);
 
@@ -29,7 +28,7 @@ HE_ACTION* he_fn_Handlung(void)
 		base = (HE_ACTION*) ((char*) he_ActionSlots + (he_LastEventSlot) * sizeof(HE_ACTION));
 	}
 	else {
-		ReportMessage((const char*) str_he_fn_Handlung_invalid_Handlungen_LAST);
+		ReportMessage("he_fn_Handlung(): invalid Handlungen_LAST");
 	}
 	if ((!e || e == base) || ((unsigned int) e > base)) {
 		return 0;

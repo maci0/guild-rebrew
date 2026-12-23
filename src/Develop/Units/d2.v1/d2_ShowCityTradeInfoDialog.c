@@ -17,8 +17,6 @@ extern char g_103814c[];
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern char d2_Windows[];
 #include "Develop/DieGildeAddOn/game/season_slots.h"
-extern double dbl_0_35;
-extern char str_dummy_Kartentisch_RECHTS_UNTEN[];
 
 char* d3_FindSceneObject(int rootObj, int flags, int matchPtr, char* matchName);
 void d3_AnimateCameraToNode(int, int);
@@ -59,7 +57,7 @@ void d2_ShowCityTradeInfoDialog(char* building)
 	if (building[0] != 'G') {
 		return;
 	}
-	p = (int) d3_FindSceneObject(0, 0x100, 0, str_dummy_Kartentisch_RECHTS_UNTEN);
+	p = (int) d3_FindSceneObject(0, 0x100, 0, "dummy_Kartentisch_RECHTS_UNTEN");
 	if (p != 0) {
 		d3_AnimateCameraToNode(p, d3_CameraAnimDuration);
 	}
@@ -147,8 +145,8 @@ void d2_ShowCityTradeInfoDialog(char* building)
 				k = 1;
 			}
 			dt = (double) ((unsigned int) gm_GameTicks - flag) * (1.0 / 650.0);
-			if (!(dt < dbl_0_35)) {
-				dt = dbl_0_35;
+			if (!(dt < 0.35)) {
+				dt = 0.35;
 			}
 			*(float*) (windowData + TRADE_WINDOW_ALPHA) = dt;
 		} while (main_RunFrameLoop((void*) d2_ShowCityTradeInfoDialog, 0x677c7));

@@ -3,7 +3,6 @@
 #include "Develop/DieGildeAddOn/game/entity_table_entry.h"
 #include "Develop/DieGildeAddOn/game/he_action.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
-extern char str_Spionage_next_target_G[];
 /* Spionage job.  Picks a spy target in the watched house's neighbourhood,
    books the operation and walks it through the spy states until the report
    is delivered.  State 1 scans the residential descriptors for a matching
@@ -20,7 +19,6 @@ typedef struct SpyProto {
 	unsigned char rest[0x24c];
 } SpyProto;
 extern pos14_7f4c00 gm_GameTime;
-extern char s_67ed14[];
 
 char* gm_LookupEntityRecordById(int);
 float gm_GetHireWage(unsigned char*, int, int, int);
@@ -135,11 +133,11 @@ void he_RunSpionage(char* ctx)
 			((HE_ACTION_RECORD*) ctx)->pending_command_id = cm_SendSetHE(-1, ctx);
 			return;
 		}
-		io_FormatTextBuffer(text, (int) &str_Spionage_next_target_G, hit);
+		io_FormatTextBuffer(text, (int) "Spionage: next target = %G", hit);
 		ent = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) ctx)->f_d8);
 		if (ent != 0) {
 			cm_SendCancelCharacterActions(*(int*) (ent + 4));
-			ch_StartMovement(*(int*) (ent + 4), hit->entity_id.s32, -1, 0, 1, s_67ed14);
+			ch_StartMovement(*(int*) (ent + 4), hit->entity_id.s32, -1, 0, 1, "Spionage");
 			gm_AddTime(ctx + 0x52, 0, 5, 0);
 			((HE_ACTION_RECORD*) ctx)->f_b4.s32 = hit->entity_id.s32;
 			((HE_ACTION_RECORD*) ctx)->pending_command_id = cm_SendSetHE(2, ctx);
@@ -172,7 +170,7 @@ void he_RunSpionage(char* ctx)
 		if (hit != 0 && hit->slot_index.u16 != 0xffff) {
 			if (gm_CompareGameTime(ctx + 0xc8, &gm_GameTime) == -1) {
 				cm_SendCancelCharacterActions(*(int*) (ent + 4));
-				ch_StartMovement(*(int*) (ent + 4), hit->entity_id.s32, -1, 0, 1, s_67ed14);
+				ch_StartMovement(*(int*) (ent + 4), hit->entity_id.s32, -1, 0, 1, "Spionage");
 				((HE_ACTION_RECORD*) ctx)->pending_command_id = cm_SendSetHE(3, ctx);
 				return;
 			}

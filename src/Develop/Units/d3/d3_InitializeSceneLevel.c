@@ -3,7 +3,6 @@
 #include "Develop/Units/d3/d3_universe_view_gold.h"
 #include "Develop/Units/d3/d3_object.h"
 /* clang-format on */
-extern char str_MegaCam[8];
 void d3_SetNodePosition(char*, float*);
 void d3_SetObjectRotation(char*, float*);
 
@@ -23,7 +22,7 @@ char d3_InitializeSceneLevel(D3_UNIVERSE_VIEW_GOLD* level)
 	if (!level || level->f_80 || level->f_a4) {
 		return 0;
 	}
-	camera = d3_SpawnObject(3, str_MegaCam);
+	camera = d3_SpawnObject(3, "MegaCam");
 	*(char**) (((char*) level) + 0x8c) = 0;
 	*(char**) (((char*) level) + 0x90) = 0;
 	*(char**) (((char*) level) + 0x94) = (char*) 0xc3800000;

@@ -160,7 +160,6 @@ int lb_ExLobbyServerCommand(unsigned int*, int);
 #include "../DieGildeAddOn/game/aemter.h"
 
 #if !defined(REBREW_SERVER)
-extern char str_stat_id_name_fmt[];
 extern char* txt_TextEntries_view_at_4660;
 
 char* gm_LookupEntityRecordById(int);
@@ -1967,10 +1966,10 @@ void srv_FormatStatFamily(char* x, char* out)
 	for (i = 0; i < 8; i++, p++) {
 		e = gm_LookupEntityRecordById(*p);
 		if (e != 0) {
-			sprintf(buf, str_stat_id_name_fmt, *(int*) (e + 4), e + 0x30);
+			sprintf(buf, "%i\t%s", *(int*) (e + 4), e + 0x30);
 		}
 		else {
-			sprintf(buf, str_stat_id_name_fmt, -1, txt_TextEntries_view_at_4660);
+			sprintf(buf, "%i\t%s", -1, txt_TextEntries_view_at_4660);
 		}
 		strcat(out, buf);
 	}

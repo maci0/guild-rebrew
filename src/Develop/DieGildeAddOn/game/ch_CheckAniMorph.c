@@ -1,13 +1,9 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_animation.h"
 #include "Develop/Units/d3/d3_object.h"
 
 #include <stdio.h>
 #include <string.h>
-
-extern char str_character_s_s_baf[];                                /* character/%s/%s.baf */
-extern char str_ch_CheckAniMorph_Could_not_attach_CurrentAnimStr[]; /* could not attach CurrentAnimStream */
-extern char str_ch_CheckAniMorph_huston_we_got_a_problem[];         /* huston we got a problem */
-#include "Develop/DieGildeAddOn/game/game_data.h"
 
 int d3_GetContextIndex(char*);
 int d3_CreateMorphAnimation(char*, char*, int, int, int, int, char*, int);
@@ -86,7 +82,7 @@ void ch_CheckAniMorph(char* obj)
 		d = *(int*) (*(char**) (*(char**) (obj + 0x80) + 0x15c) + step * 0xc0) -
 			*(int*) (*(char**) (frames + 0x15c) + *(int*) *(char**) (obj + 0x70) * 0xc0);
 		d = (*(int*) (*(char**) (frames + 0x15c) + (*(int*) (frames + 0x148) - 1) * 0xc0) + d) / 2;
-		interp = (float) d + flt_0_5;
+		interp = (float) d + 0.5f;
 		if (*(char**) (entity + 0x1cc) != 0) {
 			if (d3_CreateMorphAnimation(
 					*(char**) (*(char**) (entity + 0x1cc) + MORPH_MODEL_STREAM),
@@ -127,7 +123,7 @@ void ch_CheckAniMorph(char* obj)
 		d3_RemoveObjectAnimation(*(char**) (entity + 0x1ec) + 0xf4, frames);
 		name = *(char**) (entity + 0x1cc);
 		if (name != 0 && *(int*) (name + MORPH_MODEL_FIELD1) != 0 && *(int*) (name + MORPH_MODEL_FIELD2) != 0) {
-			ReportMessage(str_ch_CheckAniMorph_huston_we_got_a_problem);
+			ReportMessage("ch_CheckAniMorph(): huston we got a problem...");
 		}
 		*(char**) (obj + 0x70) = 0;
 		return;
@@ -147,7 +143,7 @@ void ch_CheckAniMorph(char* obj)
 		opt.reverse = 0;
 		*(int*) (anim + 0x14c) = *(int*) (anim + 0x14c) - 1;
 		if (d3_FindAnimByName(*(char**) (obj + 0x80)) == 0) {
-			sprintf(path, str_character_s_s_baf, obj + 0x130, *(char**) (obj + 0x80), obj + 0x130);
+			sprintf(path, "character/%s/%s.baf", obj + 0x130, *(char**) (obj + 0x80), obj + 0x130);
 			d3_LoadAnimStream(path, *(char**) (obj + 0x80), 0);
 		}
 		anim = d3_AttachAnimationToContext(*(char**) (entity + 0x1ec) + 0xf4, *(char**) (obj + 0x80), opt);
@@ -168,7 +164,7 @@ void ch_CheckAniMorph(char* obj)
 			}
 		}
 		else {
-			sprintf(path, str_ch_CheckAniMorph_Could_not_attach_CurrentAnimStr, *(char**) (obj + 0x80));
+			sprintf(path, "ch_CheckAniMorph(): Could not attach CurrentAnimStream: %s", *(char**) (obj + 0x80));
 		}
 		*(char**) (obj + 0x80) = 0;
 	}

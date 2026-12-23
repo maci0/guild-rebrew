@@ -2,7 +2,6 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern char gm_EntityIdField[];
-extern char str_Entlassen[];
 extern char* cm_PacketDeltaBase;
 
 ENTITY_SLOT* gm_LookupEntityRecordById(int a0);
@@ -64,17 +63,10 @@ void he_HandleEntlassen(int event)
 		cm_RequestCancelEntityEvent(ent->entity_id.s32);
 		if (gm_FindFallbackPublicBuilding((char*) ent, &fallback_building_id, &fallback_object_id) != 0) {
 			if (fallback_object_id != -1) {
-				ch_StartMovement(
-					ent->entity_id.s32,
-					fallback_building_id,
-					fallback_object_id,
-					0,
-					0,
-					(char*) &str_Entlassen
-				);
+				ch_StartMovement(ent->entity_id.s32, fallback_building_id, fallback_object_id, 0, 0, "Entlassen");
 			}
 			else {
-				ch_StartMovement(ent->entity_id.s32, fallback_building_id, -1, 0, 1, (char*) &str_Entlassen);
+				ch_StartMovement(ent->entity_id.s32, fallback_building_id, -1, 0, 1, "Entlassen");
 			}
 		}
 		he_FreeAction(event);

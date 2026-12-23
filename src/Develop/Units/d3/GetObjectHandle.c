@@ -1,4 +1,3 @@
-extern char str_GetObjectHandle_not_found[];
 
 #if !defined(REBREW_GOLD)
 int d3_FindSceneObject(int rootObj, int flags, int matchPtr, int matchName);
@@ -17,7 +16,7 @@ int GetObjectHandle(int* id)
 
 	r = (int) d3_FindSceneObject(0, 0x140, 0, *id);
 	if (r == 0) {
-		sprintf(buf, str_GetObjectHandle_not_found, *id);
+		sprintf(buf, "GetObjectHandle: Could not find object '%s'", *id);
 		evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), buf);
 		return 0;
 	}

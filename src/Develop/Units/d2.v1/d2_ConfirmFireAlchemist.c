@@ -1,7 +1,6 @@
 /* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* clang-format on */
-extern char str_Locations_Domizil_skill[];
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
@@ -34,7 +33,7 @@ int d2_ConfirmFireAlchemist(char* a, int* unused)
 	if (ahm_GetWorkshopOwner(a) == 0) {
 		return 0;
 	}
-	h = d2_LoadForm(0, 0, str_Locations_Domizil_skill);
+	h = d2_LoadForm(0, 0, "Locations\\Domizil\\skill");
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(h);
 	d2_SetForm(h, 0);

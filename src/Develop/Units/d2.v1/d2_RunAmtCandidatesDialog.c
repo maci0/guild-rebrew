@@ -9,9 +9,6 @@
 #else
 #define CANDIDATE_SLOTS gm_EntitySlotTable
 #endif
-extern char str_Z_s[9];
-extern float flt_350_0;
-extern float flt_650_0;
 
 int d2_LoadForm(int, int, char*);
 void d2_CenterDialogWindows(int);
@@ -90,7 +87,7 @@ void d2_RunAmtCandidatesDialog(int office)
 				io_AppendText((char*) (0xa0), (unsigned short) *selectedEntity);
 			}
 			else {
-				io_AppendText(str_Z_s, office + 0x12b2);
+				io_AppendText("$Z$[%s$]", office + 0x12b2);
 			}
 			d2_SetForm(formId, 3);
 			io_AppendText(str_dollar_C);
@@ -171,13 +168,13 @@ void d2_RunAmtCandidatesDialog(int office)
 			check4:
 				if (!candidate->text4) {
 					health = gm_GetEntityHealth(candidateEntity);
-					if (health < flt_100_0) {
+					if (health < 100.0f) {
 						candidate->text4 = 0x6d2;
 					}
-					else if (health < flt_350_0) {
+					else if (health < 350.0f) {
 						candidate->text4 = 0x6d1;
 					}
-					else if (health < flt_650_0) {
+					else if (health < 650.0f) {
 						candidate->text4 = 0x6d0;
 					}
 					else {

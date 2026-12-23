@@ -11,10 +11,6 @@ void d2_CloseWindow(int);
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/Units/d2.v1/d2_window_view.h"
 
-extern char str_N_s_A[];
-extern char str_sep_equals_dollar_A[];
-extern char str_s_3T_i_5T_2f_7T_T_9T_T_i_i_i_i_A[];
-
 /* ADDRESS: GOLDTL 0x005b39c0 */
 void d2_ShowLagerInventoryDebug(void)
 {
@@ -47,8 +43,8 @@ void d2_ShowLagerInventoryDebug(void)
 				if (*town == 0) {
 					break;
 				}
-				io_AppendText(str_N_s_A, town);
-				io_AppendText(str_sep_equals_dollar_A);
+				io_AppendText("$N%s:$A", town);
+				io_AppendText("=================$A");
 				slots_remaining = 0x55;
 				slot_cursor = town_slot_start;
 				do {
@@ -60,7 +56,7 @@ void d2_ShowLagerInventoryDebug(void)
 						fourth_stat = ((SEASON_SLOT*) stock_slot)->unk_18;
 
 						io_AppendText(
-							str_s_3T_i_5T_2f_7T_T_9T_T_i_i_i_i_A,
+							"%s:$3T %i $5T %2f$7T %T$9T %T  %i %i %i %i$A",
 							prototype + 1,
 							(int) stock_slot->basis,
 							stock_slot->price_factor,

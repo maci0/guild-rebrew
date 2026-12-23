@@ -44,8 +44,6 @@ extern char d2_PlayerBarEntityFilterMode;
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 /* clang-format on */
 #endif
-extern char str_Misc_PlayerBar_1[];
-extern char str_Misc_PlayerBar[];
 /* clang-format off */
 #include "Develop/client_types.h"
 /* clang-format on */
@@ -73,10 +71,10 @@ void d2_InitPlayerBar(int unused, char arg)
 	if (d2_PlayerBarFormId == -1) {
 		d2_PlayerBarEntityFilterMode = arg;
 		if ((*(char*) &main_ResolutionIndex) == 0) {
-			d2_PlayerBarFormId = d2_LoadForm(d2_ViewportWidth - 0x68, 0x106, str_Misc_PlayerBar);
+			d2_PlayerBarFormId = d2_LoadForm(d2_ViewportWidth - 0x68, 0x106, "Misc\\PlayerBar");
 		}
 		else {
-			d2_PlayerBarFormId = d2_LoadForm(d2_ViewportWidth - 0x68, 0x106, str_Misc_PlayerBar_1);
+			d2_PlayerBarFormId = d2_LoadForm(d2_ViewportWidth - 0x68, 0x106, "Misc\\PlayerBar_1");
 		}
 		d2_SetForm(d2_PlayerBarFormId, 1);
 		owner = d2_CurrentWindowId;

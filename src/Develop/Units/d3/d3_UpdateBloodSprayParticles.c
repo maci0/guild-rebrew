@@ -18,8 +18,6 @@ typedef struct {
 } Rec;
 
 extern int rand(void);
-extern float flt_0_8;
-extern float flt_1_5259255em6;
 
 /* Update the animated particle records of an emitter.  Each active record
  * integrates its position, ages the elapsed timer and re-seeds itself when it
@@ -58,7 +56,7 @@ char d3_UpdateBloodSprayParticles(char* emitter, int timeNow)
 				((Rec*) ((D3_PARTICLE_EMITTER*) emitter)->particles + i)->vz +
 				*(float*) (((D3_PARTICLE_EMITTER*) emitter)->particles + i * 0x54 + 8);
 			((Rec*) ((D3_PARTICLE_EMITTER*) emitter)->particles + i)->w =
-				flt_0_8 * v + ((Rec*) ((D3_PARTICLE_EMITTER*) emitter)->particles + i)->w;
+				0.8f * v + ((Rec*) ((D3_PARTICLE_EMITTER*) emitter)->particles + i)->w;
 			((Rec*) ((D3_PARTICLE_EMITTER*) emitter)->particles + i)->py =
 				((Rec*) ((D3_PARTICLE_EMITTER*) emitter)->particles + i)->py - v;
 			if (((Rec*) ((D3_PARTICLE_EMITTER*) emitter)->particles + i)->ny < -10.0) {
@@ -89,16 +87,16 @@ char d3_UpdateBloodSprayParticles(char* emitter, int timeNow)
 			}
 			if (!(rec->fl & 1)) {
 				rec->fl |= 1;
-				rec->nx = (float) rand() * 3.0518509447574615e-05f - flt_0_5;
+				rec->nx = (float) rand() * 3.0518509447574615e-05f - 0.5f;
 				rec->ny = (((D3_PARTICLE_EMITTER*) emitter)->f_4 + 1.0f) * (float) rand() * 3.0518509447574615e-05f +
 						  ((D3_PARTICLE_EMITTER*) emitter)->f_c;
-				rec->nz = (float) rand() * 3.0518509447574615e-05f - flt_0_5;
+				rec->nz = (float) rand() * 3.0518509447574615e-05f - 0.5f;
 				rec->px = (float) rand() * ((D3_PARTICLE_EMITTER*) emitter)->f_4 * 6.10370189e-05f -
 						  ((D3_PARTICLE_EMITTER*) emitter)->f_4;
 				v = (rec->ny - 55.0f) * ((D3_PARTICLE_EMITTER*) emitter)->f_8;
 				rec->py = v - ((float) rand() * 3.05185108e-06f + 0.2f);
 				rec->pz = ((rec->ny - 55.0f) + rec->py) * ((D3_PARTICLE_EMITTER*) emitter)->f_0 +
-						  (float) rand() * flt_1_5259255em6 + 0.4f;
+						  (float) rand() * 1.5259255e-6f + 0.4f;
 				rec->t = timeNow;
 				rec->w = ((D3_PARTICLE_EMITTER*) emitter)->f_e4.f32;
 				rec->vx = rec->nx;

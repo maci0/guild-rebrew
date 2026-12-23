@@ -1,4 +1,3 @@
-extern char str_dquote[];
 
 char* strtok(char*, char*);
 char* strrchr(char*, int);
@@ -14,7 +13,7 @@ void d3_ParseMatBaseMap(int unused, int* o)
 	char c;
 	char* q;
 
-	s = strtok(0, str_dquote);
+	s = strtok(0, "\"");
 	p = strrchr(s, '.');
 	if (p != 0) {
 		*p = 0;

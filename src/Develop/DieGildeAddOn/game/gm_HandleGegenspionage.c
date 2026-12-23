@@ -43,7 +43,6 @@ typedef struct {
 
 extern pos14_7f4c00 gm_GameTime;
 
-extern char s_6acd1c[];
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
@@ -105,7 +104,7 @@ int gm_HandleGegenspionage(unsigned char* e)
 		}
 		return result;
 	}
-	dlg = d2_LoadForm(0, 0, s_6acd1c);
+	dlg = d2_LoadForm(0, 0, "privillegien\\gegenspionage");
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 1);

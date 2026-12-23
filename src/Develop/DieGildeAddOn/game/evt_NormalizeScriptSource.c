@@ -2,8 +2,6 @@
 #include <string.h>
 /* clang-format on */
 
-extern char str_comment_end[];
-
 /* ADDRESS: GOLD 0x004282a0 */
 /* ADDRESS: GOLDTL 0x00426ac0 */
 /* ADDRESS: GOLDDETL 0x00421590 */
@@ -38,7 +36,7 @@ int evt_NormalizeScriptSource(char* src, char* dst, int* lines)
 			break;
 		case '/':
 			if (dst[i + 1] == '*') {
-				q = strstr(dst + i + 1, str_comment_end);
+				q = strstr(dst + i + 1, "*/");
 				if (q != 0) {
 					memset(dst + i, ' ', q - (dst + i) + 2);
 				}

@@ -1,8 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern char str_special_amtinfo[];
-extern char str_Z_s_A_Z[];
 
 int d2_LoadForm(int, int, char*);
 void d2_CenterDialogWindows(int);
@@ -17,10 +15,10 @@ void d2_ShowAmtInfo(int k)
 {
 	int h;
 
-	h = d2_LoadForm(0, 0, str_special_amtinfo);
+	h = d2_LoadForm(0, 0, "special\\amtinfo");
 	d2_CenterDialogWindows(h);
 	d2_SetForm(h, 2);
-	io_AppendText(str_Z_s_A_Z, k + 0x253);
+	io_AppendText("$Z$[ %s $]$A$Z", k + 0x253);
 	d2_SetForm(h, 1);
 	io_AppendText((char*) (k * 2 + 0x134b));
 	io_AppendText((char*) (k * 2 + 0x134c));

@@ -25,7 +25,7 @@ float gm_CalcCrimeReportChance(unsigned short* key)
 			((BUILDING_PROTOTYPE*) lpGebaeudePROT)[rec[0]].category == 7) {
 			v = gm_GetBuildingTechEffect(rec, 10, 1);
 			if (v == 0x4b) {
-				return flt_0_75;
+				return 0.75f;
 			}
 			if (v > best) {
 				best = v;

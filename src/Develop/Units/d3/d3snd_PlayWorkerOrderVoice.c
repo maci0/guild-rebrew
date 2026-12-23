@@ -2,15 +2,11 @@
 #include "Develop/Units/Msx/msx.h"
 extern int d3snd_WorkerOrderSampleBank;
 #include "Develop/DieGildeAddOn/game/game_player.h"
-extern char str_ARBEITER_KOMMENTARE_BEFEHL_HANDWERK_sbf[40];
-extern char str_SCHLECHTE_GUNST[16];
-extern char str_GUTE_GUNST[11];
 
 double gm_RandomFloat01(void);
 void d3snd_PlaySoundEffect(int, int, char*, int);
 float gm_CalcEntityFavor(unsigned int entity_id, unsigned int target_id, unsigned int flags);
 
-extern char str_MITTLERE_GUNST[15];
 extern float d3_DaylightCloudFactor;
 /* ADDRESS: GOLDTL 0x004c35f0 */
 /* ADDRESS: GOLD 0x004c2d20 */
@@ -35,7 +31,7 @@ void d3snd_PlayWorkerOrderVoice(void)
 		return;
 	}
 	if (*(volatile int*) &d3snd_WorkerOrderSampleBank == 0) {
-		d3snd_WorkerOrderSampleBank = sb_LoadLocalizedSampleBank(str_ARBEITER_KOMMENTARE_BEFEHL_HANDWERK_sbf, 0);
+		d3snd_WorkerOrderSampleBank = sb_LoadLocalizedSampleBank("ARBEITER_KOMMENTARE_BEFEHL_HANDWERK.sbf", 0);
 	}
 	for (context_character_slot = (int*) ch_ContextCharacters;
 		 (int) context_character_slot < (int) &d3_DaylightCloudFactor;
@@ -80,7 +76,7 @@ void d3snd_PlayWorkerOrderVoice(void)
 			d3snd_PlaySoundEffect(
 				female_speaker_id,
 				*(volatile int*) &d3snd_WorkerOrderSampleBank,
-				str_SCHLECHTE_GUNST,
+				"SCHLECHTE_GUNST",
 				-1
 			);
 			return;
@@ -89,13 +85,13 @@ void d3snd_PlayWorkerOrderVoice(void)
 			d3snd_PlaySoundEffect(
 				female_speaker_id,
 				*(volatile int*) &d3snd_WorkerOrderSampleBank,
-				str_MITTLERE_GUNST,
+				"MITTLERE_GUNST",
 				-1
 			);
 			return;
 		}
 		if (favor_sum_or_tier >= 2) {
-			d3snd_PlaySoundEffect(female_speaker_id, *(volatile int*) &d3snd_WorkerOrderSampleBank, str_GUTE_GUNST, -1);
+			d3snd_PlaySoundEffect(female_speaker_id, *(volatile int*) &d3snd_WorkerOrderSampleBank, "GUTE_GUNST", -1);
 		}
 	}
 	else {
@@ -108,22 +104,17 @@ void d3snd_PlayWorkerOrderVoice(void)
 			d3snd_PlaySoundEffect(
 				male_speaker_id,
 				*(volatile int*) &d3snd_WorkerOrderSampleBank,
-				str_SCHLECHTE_GUNST,
+				"SCHLECHTE_GUNST",
 				-1
 			);
 			return;
 		}
 		if (favor_sum_or_tier == 1) {
-			d3snd_PlaySoundEffect(
-				male_speaker_id,
-				*(volatile int*) &d3snd_WorkerOrderSampleBank,
-				str_MITTLERE_GUNST,
-				-1
-			);
+			d3snd_PlaySoundEffect(male_speaker_id, *(volatile int*) &d3snd_WorkerOrderSampleBank, "MITTLERE_GUNST", -1);
 			return;
 		}
 		if (favor_sum_or_tier >= 2) {
-			d3snd_PlaySoundEffect(male_speaker_id, *(volatile int*) &d3snd_WorkerOrderSampleBank, str_GUTE_GUNST, -1);
+			d3snd_PlaySoundEffect(male_speaker_id, *(volatile int*) &d3snd_WorkerOrderSampleBank, "GUTE_GUNST", -1);
 		}
 	}
 	return;

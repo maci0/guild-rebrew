@@ -2,7 +2,6 @@
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-extern char str_NACHRICHTEN_HS_82[];
 extern char str_empty[];
 
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int, ...);
@@ -45,7 +44,7 @@ void gm_RolloverBuilding0x16Stats(void)
 						e->entity_id.s32,
 						-1,
 						0,
-						str_NACHRICHTEN_HS_82
+						"_NACHRICHTEN_HS_82"
 					);
 				}
 				else {

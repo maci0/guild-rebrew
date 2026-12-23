@@ -2,7 +2,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/Units/d3/d3_object.h"
-extern char str_Loesegeld[];
 extern char* cm_PacketDeltaBase;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/he_action.h"
@@ -61,7 +60,7 @@ void d2_AttemptThiefRescue(char* rec)
 		cm_SendBlockCharacter(ent->entity_id.s32, -(int) ent->f_1b1.u8, 0);
 		if (ent->character_instance.s32 != 0) {
 			if (he_GetEntityHomeTarget((char*) ent, &a, &b, 0) != 0) {
-				ch_StartMovement(ent->entity_id.s32, a, b, 0, 0, (char*) &str_Loesegeld);
+				ch_StartMovement(ent->entity_id.s32, a, b, 0, 0, "L\xf6segeld");
 			}
 		}
 		act = he_StartHandlungSearch(1, 0, 0x3d);

@@ -97,8 +97,8 @@ void d3_RenderSortedTrianglesSW(void)
 				vertex->screen_y = d3_ProjectionScaleY * vertex->y * reciprocal + d3_ViewportCenterY;
 			}
 		}
-		clipped = *triangle;
 		vertex = list[0];
+		clipped = *triangle;
 		clipped.vertices[0] = vertex;
 		clipped.uv = clip_uv;
 		clip_uv[0] = vertex->clip_u;

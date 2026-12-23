@@ -1,7 +1,6 @@
 /* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* clang-format on */
-extern char str_special_mission[];
 extern int gm_MissionJobs;
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_player.h"
@@ -40,7 +39,7 @@ void d2_WaitHistoryMissionDialog(int flags)
 	r = 0;
 	tab = (unsigned short*) ((int) &gm_EntitySlotTable + (unsigned int) gm_LocalPlayerSlot * 0x21c);
 	tag = gm_LookupMissionSpec(gm_MissionJobs);
-	obj = d2_LoadForm(0, 0, (char*) &str_special_mission);
+	obj = d2_LoadForm(0, 0, "special\\mission");
 	d2_CenterDialogWindows(obj);
 	d2_SetForm(obj, 0);
 	v = (flags & 0xfffffff6) | 0x100;

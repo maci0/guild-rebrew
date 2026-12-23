@@ -10,7 +10,6 @@ extern unsigned short gm_GameTimeHour;
 #endif
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
 extern pos14_7f4c00 gm_GameTime;
-extern char str_upgr_ai_zunfthaus[];
 
 void cm_SendLogAction(char* s);
 void cm_SendTraceEnd(char* s);
@@ -57,7 +56,7 @@ int ai_RunUpgradeZunft(char* actor, char* primary_order, char* secondary_order)
 		((HE_MESSAGE_HEADER*) msg)->game_time_slice = gm_GameTimeSliceDword;
 		((HE_MESSAGE_HEADER*) msg)->game_time_tail.s16 = gm_GameTimeTailWord;
 		*(int*) (msg + 0x58) = *(int*) (primary_order + 0xc);
-		cm_SendLogAction(str_upgr_ai_zunfthaus);
+		cm_SendLogAction("upgr_ai_zunfthaus");
 		cm_RequestMoveCredits(
 			-1,
 			resolved->entity_id.s32,
@@ -65,7 +64,7 @@ int ai_RunUpgradeZunft(char* actor, char* primary_order, char* secondary_order)
 			(gm_GetTypeProductValue(*(int*) (primary_order + 4)) * 0.3f)
 		);
 		cm_SendCopyEntityData(msg);
-		cm_SendTraceEnd(str_upgr_ai_zunfthaus);
+		cm_SendTraceEnd("upgr_ai_zunfthaus");
 		return 0x39;
 	}
 	return 0;

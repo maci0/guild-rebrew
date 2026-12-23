@@ -4,7 +4,6 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
 
 #include <string.h>
-extern char str_ch_Create_Too_many_characters[];
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x004029c0 */
@@ -14,7 +13,7 @@ void* ch_Create(void)
 	int i = 0;
 	void* p;
 
-	p = m_alloc(0x244, str_ch_Create_Character);
+	p = m_alloc(0x244, "ch:Create:Character");
 	memset(p, 0, 0x244);
 	if (ch_CharacterSlots[i] != 0) {
 		while (i < 0x300 && ch_CharacterSlots[++i] != 0) {
@@ -26,7 +25,7 @@ void* ch_Create(void)
 		return p;
 	}
 	m_FreeTracked(p);
-	ReportMessage(str_ch_Create_Too_many_characters);
+	ReportMessage("ch_Create:Too many characters!");
 	return 0;
 }
 #else
@@ -37,7 +36,7 @@ void* ch_Create(void)
 	int i = 0;
 	void* p;
 
-	p = m_alloc(0x244, str_ch_Create_Character);
+	p = m_alloc(0x244, "ch:Create:Character");
 	memset(p, 0, 0x244);
 	if (ch_CharacterSlots[i] != 0) {
 		while (i < 0x300 && ch_CharacterSlots[++i] != 0) {
@@ -49,7 +48,7 @@ void* ch_Create(void)
 		return p;
 	}
 	m_FreeTracked(p);
-	ReportMessage(str_ch_Create_Too_many_characters);
+	ReportMessage("ch_Create:Too many characters!");
 	return 0;
 }
 #endif

@@ -1,7 +1,6 @@
 #include <stdio.h>
 extern unsigned char g_slot_table[];
 
-extern char str_he_AllocNone_Invalid_HE_Type[];
 #ifndef REBREW_GOLD
 extern char gm_EntityNameField[];
 #endif
@@ -15,8 +14,18 @@ void he_AllocNone(void* a1)
 
 	idx = *(unsigned short*) ((char*) a1 + 8);
 #ifdef REBREW_GOLD
-	sprintf(buf, str_he_AllocNone_Invalid_HE_Type, *(unsigned char*) a1, (char*) (g_slot_table + 0x30) + idx * 0x21c);
+	sprintf(
+		buf,
+		"he_AllocNone(): Invalid HE-Type : %i, von Spieler %s",
+		*(unsigned char*) a1,
+		(char*) (g_slot_table + 0x30) + idx * 0x21c
+	);
 #else
-	sprintf(buf, str_he_AllocNone_Invalid_HE_Type, *(unsigned char*) a1, gm_EntityNameField + idx * 0x21c);
+	sprintf(
+		buf,
+		"he_AllocNone(): Invalid HE-Type : %i, von Spieler %s",
+		*(unsigned char*) a1,
+		gm_EntityNameField + idx * 0x21c
+	);
 #endif
 }

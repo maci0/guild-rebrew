@@ -16,12 +16,6 @@
 #define NODE_FLAG_BIT 0x80
 #endif
 /* clang-format on */
-extern char str_sgebaeude_s_ogr[19];
-extern char str_lc_GebaeudeAusrichten_Could_not_find_any_3D_Obje[85];
-extern char str_s_sp_BAU_WIMPEL_ogr[21];
-extern char str_sonstiges_sp_WIMPEL_baf[24];
-extern char str_space_lit[2];
-extern char str_lc_GebaeudeAusrichten_Could_not_load_3D_Object_G[64];
 #pragma intrinsic(sqrt)
 
 /* Key4 view: d3_ChangeObjectTransparency takes the 4-byte colour key by value. */
@@ -53,7 +47,6 @@ typedef struct {
 
 extern unsigned char* lpGebaeudePROT;
 extern int d3_ActiveScene;
-extern int str_gb_prefix;
 extern int vfs_RootDir;
 extern int d3_ActiveCamera;
 extern char* d2_CityScrollMapObjects;
@@ -100,8 +93,7 @@ char d3_GridPointToWorld(char*, int, int, float*);
 void* d2_RunCityScrollMapDialog(int, char*, int, void*, int);
 int main_RunFrameLoop(int, int);
 
-extern char str_sgebaeude_s_c_ogr[];
-#define ADDR_67F0C0 ((int) str_sgebaeude_s_c_ogr)
+#define ADDR_67F0C0 ((int) "%sgebaeude/*%s_%c.ogr")
 /* ADDRESS: GOLD 0x0058ffe0 */
 /* ADDRESS: GOLDDE 0x0058ff00 */
 /* ADDRESS: GOLDTL 0x005988b0 */
@@ -179,7 +171,7 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 	}
 	memset(pListe, 0, sizeof(pListe));
 	memset(pObjekte, 0, sizeof(pObjekte));
-	*(int*) cName = str_gb_prefix;
+	strcpy(cName, "gb_");
 	strcat(cName, ((GebRow_5988b0*) lpGebaeudePROT)[gebaeudetyp].name);
 	_strupr(cName + 2);
 	for (fPruef = 0.0f; fPruef < 128.0f; fPruef += 1.0f) {
@@ -187,7 +179,7 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 			sprintf(cPfad, (char*) ADDR_67F0C0, d3_GroupsPath, cName, (char) (fPruef + 65.0f - 1.0f));
 		}
 		else {
-			sprintf(cPfad, str_sgebaeude_s_ogr, d3_GroupsPath, cName);
+			sprintf(cPfad, "%sgebaeude/*%s.ogr", d3_GroupsPath, cName);
 		}
 		if (vfs_ResolvePath(cPfad, vfs_RootDir, vfs_RootDir, cTmp) != 0) {
 			strcpy(cGruppen[iAnzahl++], cPfad);
@@ -199,7 +191,7 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 		}
 	}
 	if (iAnzahl == 0) {
-		sprintf(cName, str_lc_GebaeudeAusrichten_Could_not_find_any_3D_Obje, cPfad);
+		sprintf(cName, "lc_GebaeudeAusrichten(): Could not find any 3D-Object-Group fitting this building...", cPfad);
 		ReportMessage(cName);
 		return 0;
 	}
@@ -223,7 +215,7 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 				Key4_5988b0 key;
 
 				d3_TransformPoint(pNaechster, (float*) (pNaechster + 0x4c), fPos);
-				sprintf(cBafPfad, str_s_sp_BAU_WIMPEL_ogr, d3_GroupsPath);
+				sprintf(cBafPfad, "%s*sp_BAU_WIMPEL.ogr", d3_GroupsPath);
 				pObjekte[i] = (char*) d3_LoadObjectFile(cBafPfad, 0, 0);
 				d3_InflateObjectTree(pObjekte[i]);
 				d3_SetNodePosition(pObjekte[i], fPos);
@@ -243,7 +235,7 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 					pCandidate = pObjekte[i];
 					pPrev = pCandidate;
 				}
-				d3_ApplyObjectAnimation(pObjekte[i], str_sonstiges_sp_WIMPEL_baf, 1);
+				d3_ApplyObjectAnimation(pObjekte[i], "sonstiges\\sp_WIMPEL.baf", 1);
 			}
 			i++;
 		} while (i < iTreffer);
@@ -277,7 +269,7 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 						d3_ComputeObjectYawToTarget(fObjektPos, pNaechster);
 						d3_SetObjectRotation(pAktuell, fObjektPos);
 						d3_AlignObjectToTerrain(pAktuell, 1, 0);
-						d2_ShowStatusBanner(str_space_lit);
+						d2_ShowStatusBanner(" ");
 						if (iRot != 1) {
 							d3_SetSubtreeColor(pAktuell, 0x40, 0xc0, 0x40);
 							iRot = 1;
@@ -336,7 +328,7 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 						d3_SetObjectRotation(pAktuell, fAusrichtung);
 					}
 					iFrei = 1;
-					d2_ShowStatusBanner(str_space_lit);
+					d2_ShowStatusBanner(" ");
 					if (iRot != 1) {
 						d3_SetSubtreeColor(pAktuell, 0x40, 0xc0, 0x40);
 						iRot = 1;
@@ -419,7 +411,7 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 			}
 
 		laden_fehlgeschlagen:
-			sprintf(cName, str_lc_GebaeudeAusrichten_Could_not_load_3D_Object_G, cPfad);
+			sprintf(cName, "lc_GebaeudeAusrichten(): Could not load 3D-Object-Group '%s'...", cPfad);
 			ReportMessage(cName);
 			i = 0;
 			do {

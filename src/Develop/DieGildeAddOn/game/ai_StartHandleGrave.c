@@ -11,7 +11,6 @@ GV_SLOT_ENTRY* gv_FindSlotEntryFiltered(char* filter_arg, char* entity, int curs
 int gm_GetSeasonTreasury(int a, char b);
 int gm_GetEntitySlotIndex(int a, int* b);
 int gm_RandomMod(int a);
-extern float flt_0_22;
 /* ADDRESS: GOLDTL 0x0048fe70 */
 /* ADDRESS: GOLDDETL 0x0047ed40 */
 /* ADDRESS: GOLDDE 0x004908d0 */
@@ -94,7 +93,7 @@ int ai_StartHandleGrave(int unused0, char* actorEntity, int busy, int* out1, int
 		if (targetSlot != 0) {
 			out = gv_CalcGraveUpgradePrice((int) actorEntity, *graveSlot, targetSlot->f_0, &busy);
 			treasury = gm_GetSeasonTreasury((int) actorEntity, gm_ActiveTownIndex);
-			if ((int) ((float) treasury * flt_0_22) <= out) {
+			if ((int) ((float) treasury * 0.22f) <= out) {
 				return 0;
 			}
 			out1[4] = 5;
@@ -113,7 +112,7 @@ int ai_StartHandleGrave(int unused0, char* actorEntity, int busy, int* out1, int
 			int price, dummy;
 			price = gv_CalcGravePrice((int) actorEntity, 0xff, targetSlot->f_0, 1, &dummy);
 			treasury = gm_GetSeasonTreasury((int) actorEntity, gm_ActiveTownIndex);
-			if ((int) ((float) treasury * flt_0_22) < price) {
+			if ((int) ((float) treasury * 0.22f) < price) {
 				return 0;
 			}
 			out1[4] = 4;

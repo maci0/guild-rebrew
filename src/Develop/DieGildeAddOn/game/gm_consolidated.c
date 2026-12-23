@@ -7,7 +7,6 @@ extern unsigned short gm_GameTimeHour;
 #include "Develop/DieGildeAddOn/game/he_message_35.h"
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
 extern pos14_7f4c00 gm_GameTime;
-extern char s_67fb2c[];
 
 ENTITY_SLOT* gm_LookupEntityRecordById(int id);
 char* gm_StartFilteredEntitySearch(int arg_count, int filter_kind, int filter_argument);
@@ -15,12 +14,10 @@ unsigned short gm_RandomMod(int n);
 void cm_SendLogAction(char* s);
 void cm_SendCopyEntityData(char* msg);
 void cm_SendTraceEnd(char* s);
-extern char str_aip_ExecDrohen[];
 
 #include "Develop/DieGildeAddOn/game/spiel.h"
 float gm_RandomFloat01(void);
 void cm_RequestModifyHealth(int id, int k);
-extern char s_67fb50[];
 
 /* ADDRESS: GOLDTL 0x004aaa60 */
 /* ADDRESS: GOLDDETL 0x00498da0 */
@@ -48,9 +45,9 @@ int aip_ExecPamphlet(char* actor, int a2, char* x)
 	((HE_MESSAGE_35*) msg)->f_64 = gm_GameTimeTailWord;
 	msg[0x6d] = gm_RandomMod(0x1d);
 	((HE_MESSAGE_35*) msg)->f_68 = target->entity_id.s32;
-	cm_SendLogAction(s_67fb2c);
+	cm_SendLogAction("aip_ExecPamphlet");
 	cm_SendCopyEntityData(msg);
-	cm_SendTraceEnd(s_67fb2c);
+	cm_SendTraceEnd("aip_ExecPamphlet");
 	return 1;
 }
 
@@ -70,7 +67,7 @@ int aip_ExecDrohen(char* actor, int a2, char* x)
 	if (!target) {
 		return 0;
 	}
-	cm_SendLogAction(str_aip_ExecDrohen);
+	cm_SendLogAction("aip_ExecDrohen");
 	f = gm_CalcSkillDuelScore(actor, (char*) target, 4);
 	if (gm_RandomFloat01() + f >= 1.0f) {
 		msg[4] = 0x2e;
@@ -82,7 +79,7 @@ int aip_ExecDrohen(char* actor, int a2, char* x)
 		cm_SendCopyEntityData(msg);
 	}
 	cm_RequestModifyHealth(*(int*) (actor + 4), -2);
-	cm_SendTraceEnd(str_aip_ExecDrohen);
+	cm_SendTraceEnd("aip_ExecDrohen");
 	return 1;
 }
 
@@ -104,9 +101,9 @@ int aip_ExecAnschwaerzen(char* actor, int a2, char* x)
 	((HE_MESSAGE_HEADER*) msg)->game_time_hour.s32 = (*(int*) &gm_GameTimeHour);
 	((HE_MESSAGE_HEADER*) msg)->game_time_slice = gm_GameTimeSliceDword;
 	((HE_MESSAGE_HEADER*) msg)->game_time_tail.s16 = gm_GameTimeTailWord;
-	cm_SendLogAction(s_67fb50);
+	cm_SendLogAction("aip_ExecAnschwaerzen");
 	cm_SendCopyEntityData(msg);
 	cm_RequestModifyHealth(*(int*) (actor + 4), -3);
-	cm_SendTraceEnd(s_67fb50);
+	cm_SendTraceEnd("aip_ExecAnschwaerzen");
 	return 1;
 }

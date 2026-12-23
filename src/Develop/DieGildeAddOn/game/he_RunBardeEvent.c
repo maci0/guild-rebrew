@@ -95,7 +95,7 @@ void he_RunBardeEvent(char* obj)
 			if (e == 0 || e->f_0 != 0x68427244) {
 				((HE_ACTION_RECORD*) obj)->f_b4.s32 = -1;
 				x = gm_GetBardEventEntry(((HE_ACTION_RECORD*) obj)->f_ac.u16);
-				sprintf(buf, (char*) &str_fmt_i, x->f_8);
+				sprintf(buf, "%i", x->f_8);
 				t = *(int*) &d3_CurrentContextIndex;
 				d3_SelectSceneContext(0, 1);
 				q = evt_LoadGfxScript("SpecialEvents\\barde\\barde_create.esc");

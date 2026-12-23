@@ -6,12 +6,6 @@ extern int g_14ad118;
 extern int g_14ad160;
 extern int g_14ad140;
 extern int g_14a5554;
-extern char s_6a9580[];
-extern char s_6aa5ac[];
-extern char s_6ab3cc[];
-extern char s_6aa544[];
-extern char s_6ab3b0[];
-extern char s_6a956c[];
 
 int main_RunFrameLoop(void*, int);
 int RegisterStatusText(char*, int, int);
@@ -40,12 +34,12 @@ void d2_RunRazziaWacheMenu(int building)
 	if (main_RunFrameLoop((void*) d2_RunRazziaWacheMenu, 0x67fff) != 0) {
 		do {
 			if (d2_SelectedEntityUiFlags & 0x200) {
-				a = RegisterStatusText(s_6a9580, d2_ContactLagerTextId, 0xe);
-				b = RegisterStatusText(s_6aa5ac, g_14ad118, 0xd);
-				c = RegisterStatusText(s_6ab3cc, g_14ad160, 0x16);
-				d = RegisterStatusText(s_6aa544, g_14ad140, 0x17);
-				e = RegisterStatusText(s_6ab3b0, g_14a5554, 0xc);
-				f = RegisterStatusText(s_6a956c, d2_ContactTransportTextId, 0x15);
+				a = RegisterStatusText("contact_LAGER", d2_ContactLagerTextId, 0xe);
+				b = RegisterStatusText("contact_AUSRUESTEN", g_14ad118, 0xd);
+				c = RegisterStatusText("contact_RAZZIA", g_14ad160, 0x16);
+				d = RegisterStatusText("contact_GEBAEUDE_AUSSPIONIEREN", g_14ad140, 0x17);
+				e = RegisterStatusText("ub_INFORMATIONSPERGAMENT", g_14a5554, 0xc);
+				f = RegisterStatusText("contact_TRANSPORT", d2_ContactTransportTextId, 0x15);
 			}
 			if (sv_ClickedObjekt != 0 && (d2_SelectedEntityUiFlags & 0x200)) {
 				if (sv_ClickedObjekt == a) {

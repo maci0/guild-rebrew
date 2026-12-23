@@ -1,6 +1,6 @@
 extern char gm_GameTimeHour[];
-extern float flt_0_05;
-extern float flt_0_5;
+static const float flt_0_05 = 0.05f;
+static const float flt_0_5 = 0.5f;
 /* clang-format off */
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/building_prototype.h"

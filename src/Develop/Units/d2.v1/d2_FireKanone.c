@@ -82,7 +82,7 @@ int evt_LoadGfxScript(const char* name);
 int evt_CallScriptFunction(int h, int a, int b, int c, int d, int e);
 int sb_PlayPrioritizedVoice(char* bank, const char* name, int prio, int loop, int pan, int vol, int a);
 
-extern float flt_7874_0;
+static const float flt_7874_0 = 7874.0f;
 
 /* ADDRESS: GOLDTL 0x00588aa0 */
 /* ADDRESS: GOLDDETL 0x0056e760 */

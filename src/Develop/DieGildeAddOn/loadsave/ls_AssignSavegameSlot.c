@@ -1,8 +1,5 @@
 #include <string.h>
 
-extern char str_AUTOSAVE[];  /* 0x006a33dc */
-extern char str_QUICKSAVE[]; /* 0x006a33e8 */
-
 /* Stores a 0x210-byte save record in its slot (0x220 bytes per slot).
  * QUICKSAVE takes slot 1 and AUTOSAVE slot 0; any other name takes `slot`,
  * but slots 0 and 1 only accept their own name. Returns the slot, or -1 when
@@ -17,20 +14,20 @@ int ls_AssignSavegameSlot(int count, unsigned char* slots, int slot, const void*
 	unsigned char* entry;
 	int index;
 	int r;
-	if (_strcmpi(name, str_QUICKSAVE) == 0) {
+	if (_strcmpi(name, "QUICKSAVE") == 0) {
 		index = 1;
 	}
-	else if (_strcmpi(name, str_AUTOSAVE) == 0) {
+	else if (_strcmpi(name, "AUTOSAVE") == 0) {
 		index = 0;
 	}
 	else {
 		index = slot;
 	}
 	if (index == 0) {
-		r = _strcmpi(name, str_AUTOSAVE);
+		r = _strcmpi(name, "AUTOSAVE");
 	}
 	else if (index == 1) {
-		r = _strcmpi(name, str_QUICKSAVE);
+		r = _strcmpi(name, "QUICKSAVE");
 	}
 	else {
 		if (index == -1) {

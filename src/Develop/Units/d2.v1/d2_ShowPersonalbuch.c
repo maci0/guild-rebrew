@@ -3,9 +3,6 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 
 #include <string.h>
-extern char str_8A[4];
-extern char str_s_i[6];
-extern char str_pay_worker[11];
 /* Personnel/mercenary book controller. Native extent 0x005b6300..0x005b787b
  * (5499 bytes, chkstk frame 0x1a4c, no frame pointer).
  *
@@ -153,12 +150,6 @@ int gm_ConvertUnitsToAmount(int, char);
 extern Win_1015f40 d2_Windows[0x60];
 extern char* d2_CurrentWindow;
 extern pos14_7f4c00 gm_GameTime;
-extern char str_Buch[5];
-extern char str_Buch_Personalbuch_1[20];
-extern char str_Buch_Personalbuch_1_Diebesgilde[32];
-extern char str_Buch_Personalbuch_2[20];
-extern char str_Buch_Personalbuch_3[20];
-extern char str_Buch_Personalbuch_4[20];
 int gm_CheckEntityStock(int, int, char);
 int he_StartHandlungSearch(int, int, int, int, int);
 int he_fn_Handlung(void);
@@ -257,23 +248,23 @@ void d2_ShowPersonalbuch(unsigned char* entity, int page, int unused_arg)
 	if (typ_datensatz[0] != 4 && typ_datensatz[0] != 0x13 && typ_datensatz[0] != 0x10) {
 		book = (char*) d2_OpenJournalBook(
 			page,
-			(int) str_Buch,
+			(int) "Buch",
 			4,
-			(int) str_Buch_Personalbuch_1,
-			(int) str_Buch_Personalbuch_2,
-			(int) str_Buch_Personalbuch_3,
-			(int) str_Buch_Personalbuch_4
+			(int) "Buch\\Personalbuch_1",
+			(int) "Buch\\Personalbuch_2",
+			(int) "Buch\\Personalbuch_3",
+			(int) "Buch\\Personalbuch_4"
 		);
 	}
 	else {
 		book = (char*) d2_OpenJournalBook(
 			page,
-			(int) str_Buch,
+			(int) "Buch",
 			4,
-			(int) str_Buch_Personalbuch_1_Diebesgilde,
-			(int) str_Buch_Personalbuch_2,
-			(int) str_Buch_Personalbuch_3,
-			(int) str_Buch_Personalbuch_4
+			(int) "Buch\\Personalbuch_1_Diebesgilde",
+			(int) "Buch\\Personalbuch_2",
+			(int) "Buch\\Personalbuch_3",
+			(int) "Buch\\Personalbuch_4"
 		);
 	}
 	f.book = book;
@@ -306,8 +297,8 @@ void d2_ShowPersonalbuch(unsigned char* entity, int page, int unused_arg)
 		);
 	}
 	d2_SetForm(*(int*) (book + 0x228), 3);
-	io_AppendText(str_8A);
-	io_AppendText(str_8A);
+	io_AppendText("$8A");
+	io_AppendText("$8A");
 	f.handle_58 = d2_GetWindowListItem(*(int*) (book + 0x228), 3, io_AppendText((char*) (0x1a20)));
 	if (typ_datensatz[0] != 5 && typ_datensatz[0] != 9) {
 		d2_SetForm(*(int*) (book + 0x228), 3);
@@ -330,7 +321,7 @@ void d2_ShowPersonalbuch(unsigned char* entity, int page, int unused_arg)
 		else {
 			d2_SetForm(G(book + 0x228 + i * 4), 4);
 		}
-		io_AppendText(str_s_i, 0x1a37, i + 1);
+		io_AppendText("%s %i", 0x1a37, i + 1);
 	}
 	if (typ_datensatz[0] == 4 || typ_datensatz[0] == 0x13 || typ_datensatz[0] == 0x10) {
 		element = d2_GetWindowListItem(G(book + 0x228), 3, 3);
@@ -512,7 +503,7 @@ void d2_ShowPersonalbuch(unsigned char* entity, int page, int unused_arg)
 				do {
 					mitarbeiter = *(char**) f.zeile_i;
 					if (mitarbeiter != 0) {
-						cm_SendLogAction((int) str_pay_worker);
+						cm_SendLogAction((int) "pay_worker");
 						cm_RequestMoveCredits(
 							G(mitarbeiter + 4),
 							-1,
@@ -521,7 +512,7 @@ void d2_ShowPersonalbuch(unsigned char* entity, int page, int unused_arg)
 						);
 						zeilen_treffer = *(unsigned short*) LOCAL_PLAYER_SLOT_ADDR * 0x21c;
 						cm_RequestCopyEntityData(G(ADDR_7F4CA4 + zeilen_treffer), G(mitarbeiter + 4), pos_x, 0);
-						cm_SendTraceEnd((int) str_pay_worker);
+						cm_SendTraceEnd((int) "pay_worker");
 					}
 					f.zeile_i += 0x5c;
 				} while (--f.init_flag != 0);

@@ -20,8 +20,7 @@ extern UI_FIELD d2_UiFields[];
 #endif
 extern int tp_d2_SelectedControl;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern double dbl_0_001;
-extern double dbl_1_0_alt;
+static const double dbl_1_0_alt = 1.0;
 extern int d2_HitControlId;
 extern int d2_ButtonPulldownResourceId;
 extern int d2_TooltipTargetElemId;
@@ -82,12 +81,6 @@ D2_FIELD_GLYPH_GOLD* d2_GetResourceBankEntry(char* font, int c);
 void d2_DrawWordWrappedText(int x, int y, int w, int h, int surf, char* text, int flags);
 #endif
 
-extern char str_fmt_i_pct[5];
-extern char str_fmt_i[3];
-extern char str_0_ii_Stk[12];
-extern char str_1f_t[7];
-extern char str_1f_kg[8];
-extern char str_li_g[6];
 #if defined(REBREW_GOLDDETL) /* German twins GOLDDETL 0x45a0d0: paired native operands (D18) */
 #define ADDR_6629C8 ((int) &dbl_1_0_alt)
 #define ADDR_662A20 0x615940
@@ -100,10 +93,8 @@ extern char str_li_g[6];
 #define ADDR_664060 0x664060
 #endif
 #if defined(REBREW_GOLD)
-extern double dbl_0_001;
 #endif
 #if defined(REBREW_GOLD)
-extern double dbl_1_0_alt;
 extern double dbl_1e_6;
 #endif
 
@@ -175,7 +166,7 @@ void d2_DrawField(int idx, int surf)
 				sprintf(buf, "%li g", v);
 			}
 			else if (v < 1000000) {
-				sprintf(buf, "%.1f kg", (double) v * dbl_0_001);
+				sprintf(buf, "%.1f kg", (double) v * 0.001);
 			}
 			else {
 				sprintf(buf, "%.1f t", (double) v * dbl_1e_6);
@@ -337,21 +328,21 @@ void d2_DrawField(int idx, int surf)
 		if (flags & 4) {
 			v = f->f140 * f->f12c;
 			if (v < 1000) {
-				sprintf(buf, (char*) ((int) str_li_g), v);
+				sprintf(buf, "%li g", v);
 			}
 			else if (v < 1000000) {
-				sprintf(buf, (char*) ((int) str_1f_kg), (double) v * *(double*) ADDR_662A20);
+				sprintf(buf, "%.1f kg", (double) v * *(double*) ADDR_662A20);
 			}
 			else {
-				sprintf(buf, (char*) ((int) str_1f_t), (double) v * *(double*) ADDR_664060);
+				sprintf(buf, "%.1f t", (double) v * *(double*) ADDR_664060);
 			}
 		}
 		else if (flags & 8) {
-			sprintf(buf2, (char*) ((int) str_0_ii_Stk), f->digits);
+			sprintf(buf2, "%%0%ii Stk.", f->digits);
 			sprintf(buf, buf2, f->f140 * f->f12c);
 		}
 		else {
-			sprintf(buf, (char*) ((int) str_fmt_i), f->f12c);
+			sprintf(buf, "%i", f->f12c);
 		}
 		if (f->def == -1) {
 			e = (D2_GLYPH_ENT*) &((D2_CONTROL_TL*) d2_Controls)[f->ent];
@@ -426,7 +417,7 @@ void d2_DrawField(int idx, int surf)
 							  ? *(double*) ADDR_6629C8
 							  : ((D2_CONTROL_TL*) d2_Controls)[f->ent].value_1f4.real) *
 						 *(double*) ADDR_662C38);
-					sprintf(buf3, (char*) ((int) str_fmt_i_pct), width);
+					sprintf(buf3, "%i%%", width);
 					d2_SelectFont(d2_DefaultFont + 1);
 					d2_DrawWordWrappedText(
 						f->x,

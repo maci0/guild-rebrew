@@ -2,11 +2,9 @@
 #include "Develop/Units/Msx/msx.h"
 #include "Develop/Units/Msx/sbs_sample_entry.h"
 #include "Develop/Units/Msx/sbs_set_record.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 
 #include <string.h>
-extern char str_sbs_AddSampleToV[17];
-
-#include "Develop/Units/m_alloc/m_alloc.h"
 char* sbs_FindSet(int set_name_address);
 long sbs_GetFileSize(char* path);
 
@@ -25,7 +23,7 @@ unsigned int sbs_AddSampleToSet(unsigned int set_name_address, char* sample_path
 			last_sample = sbs_GetLastSetSample(set_name_address);
 
 			if (last_sample) {
-				new_sample = m_alloc(sizeof(SBS_SAMPLE_ENTRY), str_sbs_AddSampleToV);
+				new_sample = m_alloc(sizeof(SBS_SAMPLE_ENTRY), "sbs_AddSampleToV");
 				((SBS_SAMPLE_ENTRY*) last_sample)->next_sample = new_sample;
 				if (((SBS_SAMPLE_ENTRY*) last_sample)->next_sample) {
 					int clear_bytes = sizeof(SBS_SAMPLE_ENTRY);
@@ -85,7 +83,7 @@ unsigned int sbs_AddSampleToSet(unsigned int set_name_address, char* sample_path
 				}
 			}
 			else {
-				new_sample = m_alloc(sizeof(SBS_SAMPLE_ENTRY), str_sbs_AddSampleToV);
+				new_sample = m_alloc(sizeof(SBS_SAMPLE_ENTRY), "sbs_AddSampleToV");
 				((SBS_SET_RECORD*) sample_set)->first_sample.p = new_sample;
 				if (((SBS_SET_RECORD*) sample_set)->first_sample.p) {
 					int clear_bytes = sizeof(SBS_SAMPLE_ENTRY);

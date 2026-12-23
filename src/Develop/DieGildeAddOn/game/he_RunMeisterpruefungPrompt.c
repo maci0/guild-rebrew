@@ -7,8 +7,6 @@ extern pos14_7f4c00 gm_GameTime;
 
 extern char* gm_CityEntity;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern float flt_0_03;
-extern char str_Berufe_Messagebox_Meisterpruefung[];
 
 int gm_CompareGameTime(pos14_7f4c00* first_time, char* second_time);
 void he_FreeAction(char*);
@@ -37,9 +35,9 @@ void he_RunMeisterpruefungPrompt(char* u)
 		}
 		switch (((HE_ACTION_RECORD*) u)->action_state) {
 		case 0:
-			v = (gm_CalcPersonWealth(((HE_ACTION_RECORD*) u)->house) * flt_0_03);
+			v = (gm_CalcPersonWealth(((HE_ACTION_RECORD*) u)->house) * 0.03f);
 			if (*(char**) (u + 0x74) == 0) {
-				d2_CreateActionPopupSlot(u, 0, 0, str_Berufe_Messagebox_Meisterpruefung, 0x5ec);
+				d2_CreateActionPopupSlot(u, 0, 0, "Berufe\\Messagebox_Meisterpruefung", 0x5ec);
 			}
 			d2_SetForm(*(int*) (*(char**) (u + 0x74) + 8), 0);
 			io_AppendText((char*) ((int) str_dollar_C));
@@ -59,7 +57,7 @@ void he_RunMeisterpruefungPrompt(char* u)
 					*(int*) (gm_CityEntity + 4),
 					((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) u)->house].entity_id,
 					gm_ActiveTownIndex,
-					(gm_CalcPersonWealth(((HE_ACTION_RECORD*) u)->house) * flt_0_03)
+					(gm_CalcPersonWealth(((HE_ACTION_RECORD*) u)->house) * 0.03f)
 				);
 				gm_AdjustOfficeHoldersFavor(((HE_ACTION_RECORD*) u)->house, 8);
 				d2_CloseActionPopup(u);

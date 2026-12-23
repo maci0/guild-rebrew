@@ -4,7 +4,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char* d2_CityScrollMapObjects;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern float flt_5_33;
+static const float flt_5_33 = 5.33f;
 extern char* tp_ch_PathGrid;
 extern char* d2_CurrentWindow;
 unsigned char* gm_StartFilteredEntitySearch(int, ...);

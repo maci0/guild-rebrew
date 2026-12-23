@@ -3,7 +3,6 @@
 #include <stdlib.h>
 /* clang-format on */
 extern char d3_TwoPi[];
-extern float flt_1;
 
 /* Inferred: one inset base record followed by 63 randomized coordinate records. */
 /* ADDRESS: GOLD 0x0043f300 */
@@ -24,8 +23,8 @@ void d3_BuildFloorTileAtlasCoordinates(float* output)
 	float* out;
 	int record;
 
-	inset = flt_1 / (float) *(unsigned int*) &d3_FloorTileTexResolution;
-	extent = flt_1 - inset;
+	inset = 1.0f / (float) *(unsigned int*) &d3_FloorTileTexResolution;
+	extent = 1.0f - inset;
 	extent = extent - inset;
 	prod1 = extent;
 	prod2 = extent;

@@ -1,4 +1,3 @@
-extern char str_uxuxuxu[];
 
 int sprintf(char*, const char*, ...);
 
@@ -9,7 +8,7 @@ char* d3_FormatDisplayMode(int* mode, char* buf)
 
 	result = 0;
 	if (mode != 0 && buf != 0) {
-		sprintf(buf, (char*) &str_uxuxuxu, mode[0], mode[1], mode[3], mode[2]);
+		sprintf(buf, "%ux%ux%ux%u", mode[0], mode[1], mode[3], mode[2]);
 		result = buf;
 	}
 	return result;

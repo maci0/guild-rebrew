@@ -1,7 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
-extern char str_Sensenmann[11];
-extern char str_sensenmann_baf[16];
 extern float d3_UnitAxisVectors[3];
 
 extern int gm_ResolveEntityById(void** dynamic, int existing, int static_ptr, int entity_id);
@@ -109,7 +107,7 @@ int he_SpawnSensenmann(char* action)
 			dir.y = pos.y - cur.y;
 			dir.z = pos.z - cur.z;
 		}
-		v5 = d3_CreateSceneModelObject(0, &cur.x, &rot.x, str_Sensenmann);
+		v5 = d3_CreateSceneModelObject(0, &cur.x, &rot.x, "Sensenmann");
 		((HE_ACTION_RECORD*) v3)->f_c8.s32 = v5;
 		if (v5 == 0) {
 			d3_SelectSceneContext(savedContext, 1);
@@ -128,7 +126,7 @@ int he_SpawnSensenmann(char* action)
 				*(unsigned char*) (((HE_ACTION_RECORD*) v3)->f_c8.s32 + SENS_FLAG1_OFS) | SENS_FLAG1_OR;
 			*(unsigned char*) (((HE_ACTION_RECORD*) v3)->f_c8.s32 + SENS_FLAG2_OFS) =
 				*(unsigned char*) (((HE_ACTION_RECORD*) v3)->f_c8.s32 + SENS_FLAG2_OFS) & SENS_FLAG2_AND;
-			d3_ApplyObjectAnimation(((HE_ACTION_RECORD*) v3)->f_c8.s32, str_sensenmann_baf, 1);
+			d3_ApplyObjectAnimation(((HE_ACTION_RECORD*) v3)->f_c8.s32, "*sensenmann.baf", 1);
 			((HE_ACTION_RECORD*) v3)->f_ec = gm_GameTicks;
 			d3_SelectSceneContext(savedContext, 1);
 			return 1;

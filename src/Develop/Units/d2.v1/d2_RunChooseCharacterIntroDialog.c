@@ -1,7 +1,6 @@
 /* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* clang-format on */
-extern char str_menu_choosecharacter_intro[];
 /* clang-format off */
 extern signed char gm_SelectedMissionIndex;
 extern char io_LastKeyScancode;
@@ -39,7 +38,7 @@ int d2_RunChooseCharacterIntroDialog(void)
 	char key;
 
 	result = 0;
-	h = d2_LoadForm(0, 0, str_menu_choosecharacter_intro);
+	h = d2_LoadForm(0, 0, "menu\\choosecharacter_intro");
 	d2_CenterDialogWindows(h);
 	io_AppendText((char*) (0x1adf));
 	if ((*(char*) &gm_SelectedMissionIndex) != -1) {

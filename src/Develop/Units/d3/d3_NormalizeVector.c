@@ -3,7 +3,6 @@
 /* clang-format on */
 
 extern float flt_0_0;
-extern float flt_1_0;
 
 /* ADDRESS: GOLDTL 0x004518a0 */
 /* ADDRESS: GOLDDETL 0x00447480 */
@@ -20,7 +19,7 @@ void d3_NormalizeVector(float* v)
 	x = v[0];
 	len = sqrt(x * x + y * y + z * z);
 	if (len != flt_0_0) {
-		len = flt_1_0 / len;
+		len = 1.0f / len;
 		v[0] *= len;
 		v[1] *= len;
 		v[2] *= len;

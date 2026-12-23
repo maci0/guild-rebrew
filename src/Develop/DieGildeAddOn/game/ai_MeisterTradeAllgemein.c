@@ -18,17 +18,6 @@ extern char gm_EntitySlotTable[];
 extern char* ai_CurrentMeisterBuilding;
 extern int ai_MeisterTradeAbortFlag;
 extern int ai_ProductionGoodsCount;
-extern char str_Verkauf_wegen_guter_Gewinnspanne_von_li_Einheite[54];
-extern char str_Notverkauf_von_li_Einheiten_s[32];
-extern char str_Notverkauf_von_li_Einheiten_s_wegen_ueberfuellte[56];
-extern char str_ai_MeisterTradeAllgemein_Von_Auto_in_s_li_Einhei[71];
-extern char str_ai_MeisterTradeAllgemein_s_ist_in_s_schon_vorhan[59];
-extern char str_ai_MeisterTradeAllgemein_s_hat_leeren_Slot_fuer[56];
-extern char str_ai_MeisterTradeAllgemein_Fake_Verkauf_aus_Lager[80];
-extern char str_ai_MeisterTradeAllgemein_Fake_Verkauf_aus_Auto_i[79];
-extern char str_ai_MeisterTrade_Fake_Verkauf_in_s_von_li_Einheit[83];
-extern char str_Verkauf_von_s[15];
-extern char str_Einkauf_von_li_Einheiten_s[29];
 extern int ai_ResourceRequestCount;
 typedef struct {
 	int slot_limit;
@@ -123,7 +112,6 @@ extern char* lpObjektePROT;
 extern int gm_GameTimeSliceDword;
 extern short gm_GameTimeTailWord;
 extern int ai_DispatchedTradeCount;
-extern float flt_1_0;
 extern float flt_1_25;
 
 double gm_RandomFloat01(void);
@@ -249,13 +237,13 @@ int ai_MeisterTradeAllgemein(ENTITY_SLOT* besitzer, char* anfrage)
 						continue;
 					}
 					if ((preis_faktor = eval_ObjektPreis2Credits(lauf->id, 100) /
-										gm_GetSeasonPrice(lauf->id, gm_ActiveTownIndex)) < flt_1_0 &&
+										gm_GetSeasonPrice(lauf->id, gm_ActiveTownIndex)) < 1.0f &&
 						gm_RandomFloat01() * flt_1_25 >= preis_faktor) {
 						lauf->qty44 = lauf->qty3c;
 						if (((char*) besitzer) == *(char**) TRADE_MARKET) {
 							sprintf(
 								v.line,
-								str_Verkauf_wegen_guter_Gewinnspanne_von_li_Einheite,
+								"Verkauf wegen guter Gewinnspanne von %li Einheiten %s",
 								lauf->qty44,
 								lpObjektePROT + lauf->id * 0x40 + lauf->id + 1
 							);
@@ -312,7 +300,7 @@ int ai_MeisterTradeAllgemein(ENTITY_SLOT* besitzer, char* anfrage)
 						if (((char*) besitzer) == *(char**) TRADE_MARKET) {
 							sprintf(
 								v.line,
-								str_Notverkauf_von_li_Einheiten_s,
+								"Notverkauf von %li Einheiten %s",
 								lauf->qty44,
 								lpObjektePROT + lauf->id * 0x40 + lauf->id + 1
 							);
@@ -349,7 +337,8 @@ int ai_MeisterTradeAllgemein(ENTITY_SLOT* besitzer, char* anfrage)
 					if (((char*) besitzer) == *(char**) TRADE_MARKET) {
 						sprintf(
 							v.line,
-							str_Notverkauf_von_li_Einheiten_s_wegen_ueberfuellte,
+							"Notverkauf von %li Einheiten %s wegen \xfc"
+							"berf\xfclltem Lager",
 							price,
 							lpObjektePROT + lauf->id * 0x40 + lauf->id + 1
 						);
@@ -443,7 +432,7 @@ int ai_MeisterTradeAllgemein(ENTITY_SLOT* besitzer, char* anfrage)
 			}
 			sprintf(
 				v.line,
-				str_ai_MeisterTradeAllgemein_Von_Auto_in_s_li_Einhei,
+				"ai_MeisterTradeAllgemein(): Von Auto in \"%s\" %li Einheiten %s entladen",
 				besitzer->home_building.p + 5,
 				*p,
 				lpObjektePROT + *id_cursor * 0x40 + *id_cursor + 1
@@ -476,7 +465,7 @@ int ai_MeisterTradeAllgemein(ENTITY_SLOT* besitzer, char* anfrage)
 				}
 				sprintf(
 					v.line,
-					str_ai_MeisterTradeAllgemein_s_ist_in_s_schon_vorhan,
+					"ai_MeisterTradeAllgemein(): %s ist in \"%s\" schon vorhanden",
 					lpObjektePROT + *id_cursor * 0x40 + *id_cursor + 1,
 					besitzer->home_building.p + 5
 				);
@@ -519,7 +508,7 @@ int ai_MeisterTradeAllgemein(ENTITY_SLOT* besitzer, char* anfrage)
 				}
 				sprintf(
 					v.line,
-					str_ai_MeisterTradeAllgemein_s_hat_leeren_Slot_fuer,
+					"ai_MeisterTradeAllgemein(): \"%s\" hat leeren Slot f\xfcr %s",
 					besitzer->home_building.p + 5,
 					lpObjektePROT + *id_cursor * 0x40 + *id_cursor + 1
 				);
@@ -563,7 +552,7 @@ int ai_MeisterTradeAllgemein(ENTITY_SLOT* besitzer, char* anfrage)
 					}
 					sprintf(
 						v.line,
-						str_ai_MeisterTradeAllgemein_Fake_Verkauf_aus_Lager,
+						"ai_MeisterTradeAllgemein(): Fake-Verkauf aus Lager in \"%s\" von %li Einheiten %s",
 						besitzer->home_building.p + 5,
 						v.lager_b[j],
 						lpObjektePROT + (int) v.ids[j] * 0x40 + (int) v.ids[j] + 1
@@ -624,7 +613,7 @@ int ai_MeisterTradeAllgemein(ENTITY_SLOT* besitzer, char* anfrage)
 			if (*p != 0) {
 				sprintf(
 					v.line,
-					str_ai_MeisterTradeAllgemein_Fake_Verkauf_aus_Auto_i,
+					"ai_MeisterTradeAllgemein(): Fake-Verkauf aus Auto in \"%s\" von %li Einheiten %s",
 					besitzer->home_building.p + 5,
 					*p,
 					lpObjektePROT + (int) *id_cursor * 0x40 + (int) *id_cursor + 1
@@ -793,7 +782,7 @@ int ai_MeisterTradeAllgemein(ENTITY_SLOT* besitzer, char* anfrage)
 					if (!gm_FindCityItemHolder(lauf->id)) {
 						sprintf(
 							v.line,
-							str_ai_MeisterTrade_Fake_Verkauf_in_s_von_li_Einheit,
+							"ai_MeisterTrade(): Fake-Verkauf in \"%s\" von %li Einheiten %s, weil kein Marktlager",
 							besitzer->home_building.p + 5,
 							lauf->qty18,
 							lpObjektePROT + lauf->id * 0x40 + lauf->id + 1
@@ -901,7 +890,7 @@ int ai_MeisterTradeAllgemein(ENTITY_SLOT* besitzer, char* anfrage)
 					if (v.m.ids[i] != 0) {
 						sprintf(
 							v.line,
-							str_Verkauf_von_s,
+							"Verkauf von %s",
 							lpObjektePROT + (int) v.m.ids[i] * 0x40 + (int) v.m.ids[i] + 1
 						);
 					}
@@ -910,7 +899,7 @@ int ai_MeisterTradeAllgemein(ENTITY_SLOT* besitzer, char* anfrage)
 					if (v.m.ids[3 + i] != 0) {
 						sprintf(
 							v.line,
-							str_Einkauf_von_li_Einheiten_s,
+							"Einkauf von %li Einheiten %s",
 							v.m.f88[i],
 							lpObjektePROT + (int) v.m.ids[3 + i] * 0x40 + (int) v.m.ids[3 + i] + 1
 						);

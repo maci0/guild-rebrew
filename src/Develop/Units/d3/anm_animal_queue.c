@@ -4,12 +4,6 @@ extern int gm_QueuedAnimalModelCount;
 char* d3_AcquireModel(char* key, char* val);
 
 void gv_SpawnIfPending(char*);
-extern char str_hund_HUND[];
-extern char str_katze_KATZE[];
-extern char str_kuh_KUH[];
-extern char str_pferd_PFERD[];
-extern char str_schaf_SCHAF[];
-extern char str_schwein_SCHWEIN[];
 
 void anm_SpawnQueuedAnimals(void);
 char* anm_QueueAnimalModel(char*);
@@ -40,11 +34,11 @@ void anm_QueueDefaultAnimalModels(void)
 	if (gm_QueuedAnimalModelCount != 0) {
 		anm_SpawnQueuedAnimals();
 	}
-	anm_QueueAnimalModel(str_hund_HUND);
-	anm_QueueAnimalModel(str_katze_KATZE);
-	anm_QueueAnimalModel(str_kuh_KUH);
-	anm_QueueAnimalModel(str_pferd_PFERD);
-	anm_QueueAnimalModel(str_schaf_SCHAF);
-	anm_QueueAnimalModel(str_pferd_PFERD);
-	anm_QueueAnimalModel(str_schwein_SCHWEIN);
+	anm_QueueAnimalModel("hund_HUND");
+	anm_QueueAnimalModel("katze_KATZE");
+	anm_QueueAnimalModel("kuh_KUH");
+	anm_QueueAnimalModel("pferd_PFERD");
+	anm_QueueAnimalModel("schaf_SCHAF");
+	anm_QueueAnimalModel("pferd_PFERD");
+	anm_QueueAnimalModel("schwein_SCHWEIN");
 }

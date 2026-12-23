@@ -1,5 +1,4 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char str_ObjectFlight_Could_not_find_object[];
 int evt_LogScriptError(void*, int, char*);
 #if !defined(REBREW_GOLD)
 int d3_FindSceneObject(int rootObj, int flags, int matchPtr, int matchName);
@@ -54,7 +53,7 @@ int ObjectFlight(
 		evt_LogScriptError(
 			current_script,
 			*(int*) ((int) current_script + 0x118),
-			(char*) str_ObjectFlight_Could_not_find_object
+			"ObjectFlight(): Could not find object"
 		);
 		return 0;
 	}

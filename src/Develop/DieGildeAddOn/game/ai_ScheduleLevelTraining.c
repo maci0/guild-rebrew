@@ -24,7 +24,7 @@ typedef struct AI_LEVEL_TRAINING_MSG {
 	char pad64[0x94];
 } AI_LEVEL_TRAINING_MSG; /* SIZE 0xf8 */
 
-extern float flt_0_015;
+static const float flt_0_015 = 0.015f;
 extern char gm_SlotTableKindView[1];
 
 ENTITY_SLOT* gm_LookupEntityRecordById(unsigned int);

@@ -199,7 +199,6 @@ void d2_ShowPokerHandsDialog(void)
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/client_types.h"
-extern char str_Locations_zigeuner_poker2[26];
 extern s_1015f4c d2_WindowMetricsView[];
 
 int d2_LoadForm(int, int, char*);
@@ -244,7 +243,7 @@ void d2_ShowPokerHandsDialog(void)
 {
 	int dialog_id, content_window_or_control_id, close_button_id, scroll_count_label, scroll_up_control,
 		scroll_down_control, description_width;
-	dialog_id = d2_LoadForm(0, 0, str_Locations_zigeuner_poker2);
+	dialog_id = d2_LoadForm(0, 0, "Locations\\zigeuner\\poker2");
 	if (dialog_id == -1) {
 		return;
 	}

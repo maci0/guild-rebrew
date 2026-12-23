@@ -5,9 +5,6 @@
 #ifndef REBREW_GOLD
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 #endif
-extern char str_panel_infopanel_standard[];
-extern char str_panel_infopanel_gebaeude[];
-extern char str_Z_s_A_s_A_s_2[];
 extern int g_14ad0c8;
 extern int g_14ad0cc;
 extern int g_14ad0d0;
@@ -55,7 +52,7 @@ void d2_OpenBuildingInfoPanel(void)
 		if (((unsigned char*) d2_VisitedBuilding) != 0) {
 			return;
 		}
-		d2_InfoPanelFormId = d2_LoadForm(FORM_BASE_X - 0x68, 0x106, str_panel_infopanel_standard);
+		d2_InfoPanelFormId = d2_LoadForm(FORM_BASE_X - 0x68, 0x106, "panel\\infopanel_standard");
 		d2_SetForm(d2_InfoPanelFormId, 0);
 		d2_InfoPanelBuildBtnId = d2_CreateWindowTextButton(0, 0x8c, g_14ad0c8);
 		d2_InfoPanelPickerBtnId = d2_CreateWindowTextButton(0, 0xa6, g_14ad0dc);
@@ -65,11 +62,11 @@ void d2_OpenBuildingInfoPanel(void)
 		return;
 	}
 	pct = gm_GetEntityMood(d2_InteriorBuilding);
-	d2_InfoPanelFormId = d2_LoadForm(FORM_BASE_X - 0x68, 0x106, str_panel_infopanel_gebaeude);
+	d2_InfoPanelFormId = d2_LoadForm(FORM_BASE_X - 0x68, 0x106, "panel\\infopanel_gebaeude");
 	d2_SetForm(d2_InfoPanelFormId, 0);
 	d2_SetForm(d2_InfoPanelFormId, 1);
 	io_FormatEntityNameMarkup(*(unsigned short*) (d2_InteriorBuilding + 0x27), 2, 1, name);
-	io_AppendText(str_Z_s_A_s_A_s_2, name, *d2_InteriorBuilding * 14 + 0x48e, d2_InteriorBuilding + 5);
+	io_AppendText("$Z%s$A%s$A%s", name, *d2_InteriorBuilding * 14 + 0x48e, d2_InteriorBuilding + 5);
 	d2_SetForm(d2_InfoPanelFormId, 0);
 	d2_AddElementToWindow(
 		((((D2_WIN*) d2_Windows)[d2_CurrentWindowId].width - 0x30) >> 1) - 1,

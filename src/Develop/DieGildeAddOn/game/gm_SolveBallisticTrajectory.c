@@ -2,9 +2,8 @@
 #include "Develop/Units/d3/d3_object.h"
 #include <math.h>
 /* clang-format on */
-extern float flt_0_0254;
-extern float flt_2_5;
-extern float flt_9_81;
+static const float flt_0_0254 = 0.0254f;
+static const float flt_9_81 = 9.81f;
 extern float flt_neg_2_5;
 extern float d3_UnitAxisVectors[3];
 
@@ -64,7 +63,7 @@ int gm_SolveBallisticTrajectory(void* a, void* b, void* c, void* d, void* e, voi
 			time += (float) sqrt((apex - height) * (1.0f / gravity) * 2.0f);
 		}
 		delta = time * cs * current_speed - distance;
-		if (delta > flt_2_5) {
+		if (delta > 2.5f) {
 			if (current_speed > bounds[0]) {
 				current_speed -= dt;
 				dt *= 0.5f;

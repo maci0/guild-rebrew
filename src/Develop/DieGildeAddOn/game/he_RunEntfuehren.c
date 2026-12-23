@@ -8,8 +8,7 @@
 #include <string.h>
 extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern double dbl_1_0_alt;
-extern double dbl_0_7;
+static const double dbl_0_7 = 0.7;
 extern char* cm_PacketDeltaBase;
 
 int gm_RandomMod(unsigned short);
@@ -35,22 +34,16 @@ void he_FreeAction(int);
 int gm_HasActiveSpecialObject(char*, int);
 
 /* Gold operands verified in the native kidnapping handler at 0x00560bf0. */
-extern char str_Entfuehren[10];
-extern char str_dummy_EINGANG_ZELLE[20];
-extern char str_NACHRICHTEN_HS_71[19];
-extern char str_NACHRICHTEN_HS_26[19];
-extern char str_NACHRICHTEN_HS_73[19];
-extern char str_NACHRICHTEN_HS_72[19];
-#define ENTFUEHREN_MOVE_TAG ((int) str_Entfuehren)
-#define ENTFUEHREN_CAPTURE_TAG ((int) str_dummy_EINGANG_ZELLE)
-#define ENTFUEHREN_SUCCESS_TAG ((int) str_NACHRICHTEN_HS_71)
-#define ENTFUEHREN_VICTIM_TAG ((int) str_NACHRICHTEN_HS_26)
-#define ENTFUEHREN_WITNESS_TAG ((int) str_NACHRICHTEN_HS_73)
-#define ENTFUEHREN_FAILURE_TAG ((int) str_NACHRICHTEN_HS_72)
+#define ENTFUEHREN_MOVE_TAG ((int) "Entf\xfchren")
+#define ENTFUEHREN_CAPTURE_TAG ((int) "dummy_EINGANG_ZELLE")
+#define ENTFUEHREN_SUCCESS_TAG ((int) "_NACHRICHTEN_HS_71")
+#define ENTFUEHREN_VICTIM_TAG ((int) "_NACHRICHTEN_HS_26")
+#define ENTFUEHREN_WITNESS_TAG ((int) "_NACHRICHTEN_HS_73")
+#define ENTFUEHREN_FAILURE_TAG ((int) "_NACHRICHTEN_HS_72")
 #define ENTFUEHREN_PLAYER_ID_BASE ((int) gm_EntityIdField)
 #define ENTFUEHREN_PLAYER_ID_END ((int) (gm_EntityIdField + 0x65400))
 #if defined(REBREW_GOLD)
-extern float flt_1_0;
+static const float flt_1_0 = 1.0f;
 #endif
 
 /* queued scene action handed to the packet builder */
@@ -188,9 +181,9 @@ void he_RunEntfuehren(char* action)
 				p += 4;
 			} while (--n != 0);
 			countf = cnt;
-			chance = ((float) gm_GetBuildingTechEffect((unsigned char*) ent, 0xf, 1) * 0.01f + dbl_1_0_alt) *
+			chance = ((float) gm_GetBuildingTechEffect((unsigned char*) ent, 0xf, 1) * 0.01f + 1.0) *
 					 ((countf * 0.1f + flt_1_0) * (total / countf));
-			if (chance / (float) *(unsigned char*) (obj + 0x83) > gm_RandomFloat01() + flt_0_5) {
+			if (chance / (float) *(unsigned char*) (obj + 0x83) > gm_RandomFloat01() + 0.5f) {
 				sel = 1;
 			}
 			if (gm_HasActiveSpecialObject(obj, 0x17c) != 0) {

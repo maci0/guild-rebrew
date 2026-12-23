@@ -8,7 +8,7 @@
 #define BMP_SEEK fseek
 #define BMP_READ fread
 #define BMP_CLOSE fclose
-#define BMP_READ_MODE str_rb
+#define BMP_READ_MODE "rb"
 
 /* ADDRESS: GOLD 0x004789f0 */
 /* ADDRESS: GOLDTL 0x004758b0 */

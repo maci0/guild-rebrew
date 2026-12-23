@@ -6,7 +6,6 @@
 
 #include <string.h>
 /* clang-format on */
-extern char str_shp_Convert8To16_Converting_of_NoReadAndSkip_Sha[70];
 
 unsigned short d2_PackColorForPixelFormat(unsigned char, unsigned char, unsigned char);
 extern char shp_ActivePalette[];
@@ -35,7 +34,7 @@ int shp_Convert8To16(char* raw)
 
 	src = (int*) raw;
 	if (((SHP_SHAPE_HEADER*) src)->f_26.s32 == -1) {
-		ReportMessage(str_shp_Convert8To16_Converting_of_NoReadAndSkip_Sha);
+		ReportMessage("shp_Convert8To16: Converting of NoReadAndSkip Shapes not surported...");
 		return 0;
 	}
 	size = ((SHP_SHAPE_HEADER*) src)->f_2e.u32;

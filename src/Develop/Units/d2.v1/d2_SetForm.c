@@ -18,7 +18,6 @@ extern GuiObj d2_Forms[]; /* 0x00fb1020 */
 #ifdef REBREW_GOLD
 extern GOLD_GUI_WINDOW* d2_CurrentWindow; /* 0x006ed980 */
 #endif
-extern char s_005feaf4[]; /* 0x005feaf4 */
 
 #ifndef REBREW_GOLD
 extern Win_1015f40 d2_Windows[0x60];
@@ -29,7 +28,6 @@ extern D2_FORM_RECORD d2_Forms[];
 #ifndef REBREW_GOLD
 extern char* d2_CurrentWindow;
 #endif
-extern char s_67d7d0[];
 
 void d3_SafeReleaseSceneResource(void* tex);
 void* d3_LoadTextureWithDefaultTint(const char* name, int force_full_resolution);
@@ -49,7 +47,7 @@ int d2_SetForm(int k, int i)
 		k = d2_CurrentFormIndex;
 	}
 	if (i > d2_Forms[k].count || i < 0) {
-		ReportMessage(s_005feaf4);
+		ReportMessage("d2_SetForm(): invalid win number");
 		return 0;
 	}
 	d2_CurrentWindowId = d2_Forms[k].wins[i];
@@ -68,7 +66,7 @@ int d2_SetForm(int k, int i)
 		k = d2_CurrentFormIndex;
 	}
 	if (i > d2_Forms[k].count || i < 0) {
-		ReportMessage(s_67d7d0);
+		ReportMessage("d2_SetForm(): invalid win number");
 		return 0;
 	}
 	d2_CurrentWindowId = d2_Forms[k].wins[i];

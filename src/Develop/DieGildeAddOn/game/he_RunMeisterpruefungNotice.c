@@ -5,7 +5,6 @@
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char str_Berufe_Messagebox_Meisterpruefung[];
 extern char str_empty[];
 
 int gm_CompareGameTime(pos14_7f4c00* first_time, char* second_time);
@@ -41,7 +40,7 @@ void he_RunMeisterpruefungNotice(char* u)
 	}
 	switch (((HE_ACTION_RECORD*) u)->action_state) {
 	case 0:
-		d2_CreateActionPopupSlot(u, 0, 0, str_Berufe_Messagebox_Meisterpruefung, 0x5fd);
+		d2_CreateActionPopupSlot(u, 0, 0, "Berufe\\Messagebox_Meisterpruefung", 0x5fd);
 		if (*(char**) (u + 0x74) == 0) {
 			he_FreeAction(u);
 			return;

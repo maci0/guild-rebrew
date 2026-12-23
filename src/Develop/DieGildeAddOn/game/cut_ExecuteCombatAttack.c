@@ -122,7 +122,7 @@ melee:
 	}
 	roll = gm_RandomMod(0xff);
 	target_or_actor_building = *(int*) (actor + 0x16c);
-	weapon_id_hit_chance_or_slot = (*((unsigned char*) p + 4) * (*(unsigned char*) (actor + 0x83) * 0.01));
+	weapon_id_hit_chance_or_slot = (*((unsigned char*) p + 4) * 0.01) * *(unsigned char*) (actor + 0x83);
 	if (roll > 0xff - weapon_id_hit_chance_or_slot) {
 		hit = 1;
 		ev.amount =

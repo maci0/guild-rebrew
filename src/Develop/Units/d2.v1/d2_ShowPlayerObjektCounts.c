@@ -22,10 +22,6 @@ typedef struct {
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 /* clang-format on */
-extern char s_6811b0[];
-extern char s_6ab848[];
-extern char s_6ab834[];
-extern char s_6ab8fc[];
 
 int d2_CreateWindow(int, int, int, int, int);
 void d2_SetElementFont(int, int);
@@ -54,7 +50,7 @@ void d2_ShowPlayerObjektCounts(void)
 				d2_DialogCloseRequested = 1;
 			}
 			d2_CurrentWindowId = w;
-			io_AppendText(s_6811b0);
+			io_AppendText("$C");
 			for (i = 0; i < 768; i++) {
 				if (((Player*) gm_EntitySlotTable)[i].x0 != 0xffff) {
 					n = 0;
@@ -62,11 +58,11 @@ void d2_ShowPlayerObjektCounts(void)
 						 e = gm_NextEntityQueryMatch()) {
 						if (gm_LookupSpecialObject(e->type.u16) != 0 && e->f_21.s32 != 0) {
 							if (n == 0) {
-								io_AppendText(s_6ab848, ((Player*) gm_EntitySlotTable)[i].name);
-								io_AppendText(s_6ab834);
+								io_AppendText("$N%s:$A", ((Player*) gm_EntitySlotTable)[i].name);
+								io_AppendText("=================$A");
 							}
 							n++;
-							io_AppendText(s_6ab8fc, e->type.u16 * 2 + 0x9a8, e->f_1c.s32);
+							io_AppendText("%s$3T %i$A", e->type.u16 * 2 + 0x9a8, e->f_1c.s32);
 						}
 					}
 				}

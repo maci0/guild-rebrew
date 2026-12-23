@@ -2,7 +2,6 @@
 
 #pragma optimize("y", off)
 
-extern char s_689d24[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 void* m_alloc(int, char*);
@@ -21,7 +20,7 @@ int d3snd_TrackQueuedVoice(char* voice, int queue_delay)
 	int fill_byte;
 
 	if (voice != 0) {
-		queued_voice_node = m_alloc(0x10, s_689d24);
+		queued_voice_node = m_alloc(0x10, "f3snd: snd_AddToQueue");
 		if (queued_voice_node != 0) {
 			clear_size_bytes = 0x10;
 			fill_byte = 0;

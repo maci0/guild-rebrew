@@ -22,8 +22,6 @@ struct msg {
 extern pos14_7f4c00 gm_GameTime;
 extern char* gm_CityEntity;
 
-extern float flt_0_7;
-
 unsigned short gm_RandomMod(int);
 void* he_StartHandlungSearch(int, ...);
 char* gm_StartFilteredEntitySearch(int, ...);
@@ -78,7 +76,7 @@ void he_TriggerLeaseOffer(void)
 	idx = gm_RandomMod(n);
 	gm_GetLawEntry(7, &info);
 	pick = cand[idx];
-	amount = (int) ((*(int*) (pick + 0x65) + *(int*) (pick + 0x69)) * (((5 - info.value) * 0.1f + flt_0_7) * flt_0_5));
+	amount = (int) ((*(int*) (pick + 0x65) + *(int*) (pick + 0x69)) * (((5 - info.value) * 0.1f + 0.7f) * 0.5f));
 	m.kind = 0x67;
 	m.when = gm_GameTime;
 	m.player = *(int*) (gm_CityEntity + 4);

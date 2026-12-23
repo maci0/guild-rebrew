@@ -23,8 +23,6 @@ typedef struct Bank {
 } Bank;
 /* SIZE 0x35 */
 
-extern char s_67da68[];
-
 void d2_BlitShape(int x, int y, int surface, char* sh);
 
 #if defined(REBREW_GOLD)
@@ -44,7 +42,7 @@ int shp_ShowShapeFromBankMode2(int x, int y, int surface, Bank* bank, int idx)
 		return 0;
 	}
 	if (MODE2_CHECK_INDEX(idx) > bank->count) {
-		sprintf(msg, s_67da68, bank->name);
+		sprintf(msg, "shp_ShowShapeFromBank:Shapenr is invalidate! Bank:%s", bank->name);
 		return 0;
 	}
 #if defined(REBREW_GOLD)

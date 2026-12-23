@@ -101,8 +101,7 @@ int ai_SelectBestMethod(int who, int idx, int arg, void* out1_p, void* out2_p)
 unsigned short gm_RandomMod(int n);
 unsigned short* gm_QueryEntities(int container_id, int arg_count, ...);
 
-extern float flt_0_0085;
-extern float flt_0_22;
+static const float flt_0_22 = 0.22f;
 extern char* ai_FeudTargetEntity;
 
 int gm_GetSeasonTreasury(char*, char);
@@ -148,7 +147,7 @@ int ai_StartBeatUp(int unused0, char* e, int busy, AI_BEATUP_MSG* out1, AI_BEATU
 	}
 	memset(buf, 0, sizeof(buf));
 	buf[0] = 1;
-	vb = ((float) gm_CalcPersonWealth(*(unsigned short*) e) * flt_0_0085);
+	vb = ((float) gm_CalcPersonWealth(*(unsigned short*) e) * 0.0085f);
 	if ((gm_CheckPrivilege(0x1b, e, buf) & 2) != 0) {
 		vb /= 2;
 	}

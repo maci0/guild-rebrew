@@ -2,7 +2,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/Units/d3/d3_object.h"
-extern char str_he_TransportStadtStadt_character_action_not_atta[90];
 #define VISITED_BUILDING_ADDRESS ((int) &d2_VisitedBuilding)
 #define SELECTED_BUILDING_ADDRESS ((int) &sv_SelectedBuilding)
 #if defined(REBREW_GOLD)
@@ -227,7 +226,7 @@ void he_TransportStadtStadt(char* transportEvent)
 			)) {
 			sprintf(
 				diagnostic_message,
-				str_he_TransportStadtStadt_character_action_not_atta,
+				"he_TransportStadtStadt(): character-action not attached but target should be reached : %s",
 				txt_TextEntries[1166 + destination_building->type.u8 * 14]
 			);
 		}

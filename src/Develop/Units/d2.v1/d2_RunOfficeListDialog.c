@@ -21,8 +21,6 @@ typedef struct D2_AMT_TARGET_ROW {
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
 /* clang-format on */
-extern float flt_350_0;
-extern float flt_650_0;
 
 int d2_LoadForm(int, int, char*);
 void d2_CenterDialogWindows(int);
@@ -42,7 +40,6 @@ void d2_SetFormVisibility(int, int);
 int main_RunFrameLoop(int, int);
 void d2_DestroyForm(int);
 
-extern char str_Z_s[];
 extern char gm_SlotTableKindView[];
 
 /* ADDRESS: GOLDTL 0x005cadc0 */
@@ -77,7 +74,7 @@ char* d2_RunOfficeListDialog(int officeKind, int arg1, int titleId, int fallback
 				io_AppendText((char*) (0xa0), *(unsigned short*) p);
 			}
 			else {
-				io_AppendText(str_Z_s, officeKind + 0x12b2);
+				io_AppendText("$Z$[%s$]", officeKind + 0x12b2);
 			}
 			d2_SetForm(dlg, 3);
 			io_AppendText(str_dollar_C);
@@ -175,13 +172,13 @@ char* d2_RunOfficeListDialog(int officeKind, int arg1, int titleId, int fallback
 				}
 				if (!*(int*) (q + 0x28)) {
 					f = gm_GetEntityHealth(ent);
-					if (f < flt_100_0) {
+					if (f < 100.0f) {
 						*(int*) (q + 0x28) = 0x6d2;
 					}
-					else if (f < flt_350_0) {
+					else if (f < 350.0f) {
 						*(int*) (q + 0x28) = 0x6d1;
 					}
-					else if (f < flt_650_0) {
+					else if (f < 650.0f) {
 						*(int*) (q + 0x28) = 0x6d0;
 					}
 					else {

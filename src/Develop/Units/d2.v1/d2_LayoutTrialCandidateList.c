@@ -20,7 +20,6 @@ typedef struct {
 extern Win_1015f40 d2_Windows[0x60];
 extern int g_14aad98;
 extern int g_14aad9c[];
-extern char s_6a9680[];
 
 int d2_ClearAndScrollSubform(int, int, int);
 void io_FormatTextBuffer(void*, int, ...);
@@ -41,10 +40,10 @@ int d2_LayoutTrialCandidateList(int dialogId, int formId, int altFormId, unsigne
 	}
 	y = d2_ClearAndScrollSubform(dialogId, formId, altFormId);
 	half = ((D2_WIN*) d2_Windows)[d2_CurrentWindowId].width / 2;
-	io_FormatTextBuffer(buf, (int) s_6a9680, *items[0].x0);
+	io_FormatTextBuffer(buf, (int) "%1N3", *items[0].x0);
 	d2_ShowCenteredText((int) buf, half, 8, half * 2, 0x55);
 	d2_ShowCenteredText(g_14aad98, half, 0x20, half * 2, 0x55);
-	io_FormatTextBuffer(buf, (int) s_6a9680, *items[1].x0);
+	io_FormatTextBuffer(buf, (int) "%1N3", *items[1].x0);
 	d2_ShowCenteredText((int) buf, half, 0x38, half * 2, 0x55);
 	for (i = 0; i < n; i++) {
 		items[i].x10 = 0x4b;

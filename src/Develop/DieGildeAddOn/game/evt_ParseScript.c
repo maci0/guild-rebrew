@@ -3,12 +3,6 @@
 #include <string.h>
 
 extern char* evt_CurrentScript;
-extern char str_evt_t_funcs[];
-extern char str_evt_t_vars[];
-extern char str_Syntax_Error_Wrong_braces_count[];
-extern char str_Syntax_Error_too_many[];
-extern char str_evt_sc_Vars[];
-extern char str_evt_sc_Functions[];
 
 void* m_alloc(int size, char* tag);
 void m_FreeTracked(void* p);
@@ -29,12 +23,12 @@ int evt_ParseScript(char* script)
 	int brace_depth;
 
 	brace_depth = 0;
-	temporary_functions = m_alloc(0x5300, str_evt_t_funcs);
-	temporary_variables = m_alloc(0x1800, str_evt_t_vars);
+	temporary_functions = m_alloc(0x5300, "evt_t:funcs");
+	temporary_variables = m_alloc(0x1800, "evt_t:vars");
 	*temporary_functions = 0;
 	*temporary_variables = 0;
-	*(void**) (script + 0x108) = m_alloc(0x1800, str_evt_t_vars);
-	*(void**) (script + 0x10c) = m_alloc(0x5300, str_evt_t_funcs);
+	*(void**) (script + 0x108) = m_alloc(0x1800, "evt_t:vars");
+	*(void**) (script + 0x10c) = m_alloc(0x5300, "evt_t:funcs");
 	saved_current_script = evt_CurrentScript;
 	evt_CurrentScript = script;
 	(((EVT_SCRIPT_RECORD*) (script))->skript_text_zeiger.s32) =
@@ -65,7 +59,7 @@ int evt_ParseScript(char* script)
 			evt_LogScriptError(
 				script,
 				(((EVT_SCRIPT_RECORD*) (script))->skript_text_zeiger.s32),
-				str_Syntax_Error_too_many
+				"Syntax Error: too many '}'..."
 			);
 			m_FreeTracked(temporary_functions);
 			m_FreeTracked(temporary_variables);
@@ -85,7 +79,7 @@ int evt_ParseScript(char* script)
 		}
 	}
 	if (brace_depth != 0) {
-		evt_LogScriptError(script, 0, str_Syntax_Error_Wrong_braces_count);
+		evt_LogScriptError(script, 0, "Syntax Error: Wrong braces-count...");
 		m_FreeTracked(temporary_functions);
 		m_FreeTracked(temporary_variables);
 		m_FreeTracked(*(void**) (script + 0x108));
@@ -98,7 +92,7 @@ int evt_ParseScript(char* script)
 		memcpy(temporary_variables, *(void**) (script + 0x108), *(int*) (script + 0x114) * 0x30);
 		m_FreeTracked(*(void**) (script + 0x108));
 		*(void**) (script + 0x108) = 0;
-		*(void**) (script + 0x108) = m_alloc(*(int*) (script + 0x114) * 0x30, str_evt_sc_Vars);
+		*(void**) (script + 0x108) = m_alloc(*(int*) (script + 0x114) * 0x30, "evt:sc->Vars");
 		memcpy(*(void**) (script + 0x108), temporary_variables, *(int*) (script + 0x114) * 0x30);
 	}
 	else {
@@ -109,7 +103,7 @@ int evt_ParseScript(char* script)
 		memcpy(temporary_functions, *(void**) (script + 0x10c), *(int*) (script + 0x110) * 0x14c);
 		m_FreeTracked(*(void**) (script + 0x10c));
 		*(void**) (script + 0x10c) = 0;
-		*(void**) (script + 0x10c) = m_alloc(*(int*) (script + 0x110) * 0x14c, str_evt_sc_Functions);
+		*(void**) (script + 0x10c) = m_alloc(*(int*) (script + 0x110) * 0x14c, "evt:sc->Functions");
 		memcpy(*(void**) (script + 0x10c), temporary_functions, *(int*) (script + 0x110) * 0x14c);
 	}
 	else {

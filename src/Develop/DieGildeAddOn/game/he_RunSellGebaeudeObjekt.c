@@ -13,7 +13,6 @@ typedef struct Req {
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
-extern char str_NACHRICHTEN_HS_53[];
 
 typedef struct Ent {
 	unsigned short id;
@@ -86,7 +85,7 @@ void he_RunSellGebaeudeObjekt(char* o)
 					e->entity_id.s32,
 					p->entity_id.s32,
 					0,
-					str_NACHRICHTEN_HS_53
+					"_NACHRICHTEN_HS_53"
 				);
 			}
 			if (gm_CheckEntityType((unsigned char*) e)) {

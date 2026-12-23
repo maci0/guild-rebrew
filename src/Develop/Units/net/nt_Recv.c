@@ -5,17 +5,15 @@
 
 extern int(__stdcall* imp_recv)(unsigned int s, char* buf, int len, int flags);
 extern int(__stdcall* imp_WSAGetLastError)(void);
-extern char str_nt_Recv_Lost_a_Command_cmd_Count_is_li_nt_LastRe[70];
-extern char str_nt_Recv_Received_Sync_cmd_Count_is_li_LastRequCn[64];
-extern char str_nt_Recv_Received_a_Command_with_Count_cm_LastSyn[100];
 
 int sprintf(char* buf, char* fmt, ...);
 void nt_RecordPacketStats(char* buf, int len, int flag);
 
 #define NT_RECV_SYNC_COUNT cm_LastSyncCount
-#define NT_RECV_FORMAT_SYNC str_nt_Recv_Received_a_Command_with_Count_cm_LastSyn
-#define NT_RECV_FORMAT_TYPE_0E str_nt_Recv_Received_Sync_cmd_Count_is_li_LastRequCn
-#define NT_RECV_FORMAT_SEQUENCE str_nt_Recv_Lost_a_Command_cmd_Count_is_li_nt_LastRe
+#define NT_RECV_FORMAT_SYNC                                                                                            \
+	"nt_Recv(): Received a Command with Count == cm_LastSyncCount, cmd->Count is %li, LastRequCnt is %li"
+#define NT_RECV_FORMAT_TYPE_0E "nt_Recv(): Received Sync, cmd->Count is %li, LastRequCnt is %li"
+#define NT_RECV_FORMAT_SEQUENCE "nt_Recv(): Lost a Command, cmd->Count is %li, nt_LastRequCount is %li"
 
 /* ADDRESS: GOLDTL 0x004210a0 */
 /* ADDRESS: GOLDDETL 0x0041df70 */

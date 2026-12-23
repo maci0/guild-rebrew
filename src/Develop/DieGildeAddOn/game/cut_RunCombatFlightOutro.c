@@ -2,7 +2,6 @@
 #include "Develop/Units/Msx/client_sound.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
-extern char str_cutscenes_kampf_Kampf_outro_flug_esc[];
 
 /* clang-format off */
 #include "Develop/Units/Msx/msx.h"
@@ -21,7 +20,7 @@ void cut_RunCombatFlightOutro(void)
 	}
 	main_LoopFlags = 0x7d6c6;
 	d2_SuppressOverlay = 1;
-	p = evt_LoadGfxScript(str_cutscenes_kampf_Kampf_outro_flug_esc);
+	p = evt_LoadGfxScript("cutscenes\\kampf\\Kampf_outro_flug.esc");
 	if (p != 0) {
 		evt_RunScript(p);
 		evt_WaitAndCancelScript(*(int*) (p + 0x100));

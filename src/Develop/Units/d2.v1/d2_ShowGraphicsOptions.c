@@ -8,7 +8,6 @@ extern char d3_GfxDetails[];
 extern char gm_InWorldHud;
 extern char io_LastKeyScancode;
 extern char* txt_TextEntries[];
-extern char str_menu_options_gfx[17];
 #if defined(REBREW_GOLD)
 #define GFX_OPTIONS_FRAME_FLAGS (((int) &main_LoopFlags))
 #define GFX_OPTIONS_WINDOW_ID (((int) &d2_CurrentWindowId))
@@ -174,7 +173,7 @@ void d2_ShowGraphicsOptions(void)
 	int max_resolution_index, accept_button_id, cancel_button_id, clicked_control_id;
 	apply_settings = 0;
 	frame_flags_or_resolution = *(unsigned int*) GFX_OPTIONS_FRAME_FLAGS & ~0x2000;
-	dialog_id = d2_LoadForm(0, 0, str_menu_options_gfx);
+	dialog_id = d2_LoadForm(0, 0, "menu\\options_gfx");
 	d2_UpdateViewportCenter(frame_flags_or_resolution);
 	d2_PositionFormWindows(dialog_id, 1);
 	d2_CenterForm(dialog_id, 2);

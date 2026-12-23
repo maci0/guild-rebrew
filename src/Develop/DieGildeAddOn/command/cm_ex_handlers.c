@@ -6,7 +6,6 @@
 #include <string.h>
 
 extern char lb_QuickChatBuffer[];
-extern char str_dollar_A[3];
 
 unsigned short* gm_LookupEntityRecordById(int);
 void ch_AssignHeadIcon(unsigned short*);
@@ -46,11 +45,11 @@ int cm_ExBroadcastChatMessage(char* cmd, char* result)
 
 	n = 0;
 	found = 0;
-	p = strstr(lb_QuickChatBuffer, str_dollar_A);
+	p = strstr(lb_QuickChatBuffer, "$A");
 	if (p != 0) {
 		while (p != 0) {
 			n++;
-			p = strstr(p + 2, str_dollar_A);
+			p = strstr(p + 2, "$A");
 		}
 		if (n > 5) {
 			lb_QuickChatBuffer[0] = 0;

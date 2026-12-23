@@ -5,7 +5,6 @@ typedef struct {
 /* SIZE 0x8 */
 
 extern char d3_ActiveBombs[];
-extern char str_ob_BOMBE[];
 extern volatile int gm_GameTicks;
 
 int d3_CreateSceneModelObject(int, int, float*, char*);
@@ -22,7 +21,7 @@ rec8* d3_SpawnBombObject(int pos)
 	v[2] = 0;
 	for (i = 0; i < 32; i++) {
 		if (((rec8*) d3_ActiveBombs)[i].p == 0) {
-			((rec8*) d3_ActiveBombs)[i].p = d3_CreateSceneModelObject(0, pos, v, str_ob_BOMBE);
+			((rec8*) d3_ActiveBombs)[i].p = d3_CreateSceneModelObject(0, pos, v, "ob_BOMBE");
 			((rec8*) d3_ActiveBombs)[i].t = gm_GameTicks;
 			return &((rec8*) d3_ActiveBombs)[i];
 		}

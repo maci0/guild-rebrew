@@ -119,13 +119,9 @@ void sb_StopVoice(void*, int);
 #define STR_UNLOAD_BEFORE "Unloading Samplebank %s ... MemUsed before unloading %d bytes."
 #define STR_UNLOAD_AFTER "Finished unloading Samplebank %s ... MemUsed after unloading %d bytes."
 #else
-extern char str_Unloading_Samplebank_s_MemUsed_before_unloading
-	[]; /* Unloading Samplebank %s ... MemUsed before unloading %d bytes. */
-extern char str_Finished_unloading_Samplebank_s_MemUsed_after_un
-	[]; /* Finished unloading Samplebank %s ... MemUsed after unloading %d bytes. */
 
-#define STR_UNLOAD_BEFORE str_Unloading_Samplebank_s_MemUsed_before_unloading
-#define STR_UNLOAD_AFTER str_Finished_unloading_Samplebank_s_MemUsed_after_un
+#define STR_UNLOAD_BEFORE "Unloading Samplebank %s ... MemUsed before unloading %d bytes."
+#define STR_UNLOAD_AFTER "Finished unloading Samplebank %s ... MemUsed after unloading %d bytes."
 #endif
 
 /* ADDRESS: GOLD 0x00426ba0 */

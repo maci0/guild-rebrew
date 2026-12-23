@@ -44,7 +44,7 @@ void main_PlayOutroMovie(void)
 		main_InitComMovieState();
 	}
 	msx_FadeMasterVolumeIfTrackActive(0.0f, 0x3e8);
-	fade_overlay = d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, (char*) &str_BLACK, 0x5a, 1);
+	fade_overlay = d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, "BLACK", 0x5a, 1);
 	for (;;) {
 		if ((*fade_overlay & 4) && !(msx_MasterFadeTarget >= 0.0f)) {
 			break;

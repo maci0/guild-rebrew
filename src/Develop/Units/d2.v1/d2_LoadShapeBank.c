@@ -1,8 +1,6 @@
 #include <stdio.h>
 #include <string.h>
 
-extern char str_rb[3];
-
 char* m_alloc(int size, const char* tag);
 
 /* ADDRESS: GOLDTL 0x00479f70 */
@@ -12,7 +10,7 @@ char* d2_LoadShapeBank(const char* bank_path)
 	int bank_size;
 	char* bank_bytes;
 
-	bank_file = fopen(bank_path, str_rb);
+	bank_file = fopen(bank_path, "rb");
 	if (!bank_file) {
 		return 0;
 	}

@@ -92,9 +92,6 @@ void he_StartEvent0x85();
 void he_RunEvent0x85();
 void he_StartTradeCartRoutes();
 extern char he_RumorMessageOrder[];
-extern char s_6a6510[];
-extern char s_6a6ed8[];
-extern char s_6a6ed0[];
 
 unsigned int he_RegisterHandler(int, unsigned int, unsigned int);
 unsigned int he_RegisterActionMeta(unsigned int, char*, unsigned int, unsigned int, unsigned int);
@@ -136,11 +133,11 @@ unsigned int he_RegisterActionHandlers(void)
 	if (he_RegisterHandler(0x15, (int) he_StartGetier, (int) he_RunGetier)) {
 		return 1;
 	}
-	he_RegisterActionMeta(0x15, s_6a6510, 1, 0x500, 0xae);
+	he_RegisterActionMeta(0x15, "Getier", 1, 0x500, 0xae);
 	if (he_RegisterHandler(0x16, (int) he_InitTrainieren, (int) he_RunTrainierenSkill)) {
 		return 1;
 	}
-	he_RegisterActionMeta(0x16, s_6a6ed8, 0, 0x509, -1);
+	he_RegisterActionMeta(0x16, "Trainieren", 0, 0x509, -1);
 	if (he_RegisterHandler(0x17, (int) he_InitAction0x17, (int) he_RunAction0x17)) {
 		return 1;
 	}
@@ -252,7 +249,7 @@ unsigned int he_RegisterActionHandlers(void)
 	if (he_RegisterHandler(0x6c, (int) he_StartHeilen, (int) he_RunHeilen)) {
 		return 1;
 	}
-	he_RegisterActionMeta(0x6c, s_6a6ed0, 0, 0x505, -1);
+	he_RegisterActionMeta(0x6c, "Heilen", 0, 0x505, -1);
 	if (he_RegisterHandler(0x6e, (int) he_StartInitBetrieb, (int) he_RunInitBetrieb)) {
 		return 1;
 	}

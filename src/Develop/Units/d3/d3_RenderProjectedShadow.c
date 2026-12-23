@@ -157,9 +157,10 @@ void d3_RenderProjectedShadow(
 				}
 				rec[6] = mask;
 				if (mask > 1) {
-					rec[0x18] &= ~(mask - 1);
+					top = mask - 1;
+					rec[0x18] &= ~(top);
 					rec[0x19] = (rec[0x19] & (mask - 1)) ? (rec[0x19] + mask) & ~(mask - 1) : rec[0x19];
-					rec[0x1a] &= ~(mask - 1);
+					rec[0x1a] &= ~(top);
 					rec[0x1b] = (rec[0x1b] & (mask - 1)) ? (rec[0x1b] + mask) & ~(mask - 1) : rec[0x1b];
 				}
 				rec[4] = map->heightMap.s32;

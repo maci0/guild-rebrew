@@ -2,7 +2,6 @@
 #include "Develop/Units/d3/d3_object.h"
 /* clang-format on */
 extern char* evt_CurrentScript;
-extern char str_ecmd_KillObject_not_found[];
 
 void evt_LogScriptError(int*, int, char*);
 
@@ -20,7 +19,7 @@ int ecmd_KillObject(void* objectRef)
 	evt_LogScriptError(
 		((int*) evt_CurrentScript),
 		*(int*) ((char*) ((int*) evt_CurrentScript) + 0x118),
-		str_ecmd_KillObject_not_found
+		"ecmd_KillObject: Could not find object to kill..."
 	);
 	return 1;
 }

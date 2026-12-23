@@ -5,7 +5,7 @@ extern float gm_CannonShotVelocityY;
 extern float gm_CannonShotVelocityZ;
 extern float gm_CannonShotDirectionY;
 extern float gm_CannonShotDirectionZ;
-extern float flt_7874_0;
+static const float flt_7874_0 = 7874.0f;
 
 int gm_LookupSlot170ByKey(int);
 void gm_GetArtilleryLimits(char*, int*, int*);

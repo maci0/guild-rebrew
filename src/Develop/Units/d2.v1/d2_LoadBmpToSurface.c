@@ -3,7 +3,6 @@
 
 #include <stdio.h>
 #include <stdlib.h>
-extern char str_tmp[4];
 
 typedef struct BmpInfo {
 	int size;
@@ -50,7 +49,7 @@ int d2_LoadBmpToSurface(char* name, Surface* s)
 	unsigned char t;
 	void* f;
 
-	f = fopen(name, (char*) str_rb);
+	f = fopen(name, "rb");
 	if (f != 0) {
 		fseek(f, 0xe, 0);
 		fread(&bi, 1, 0x28, f);
@@ -59,7 +58,7 @@ int d2_LoadBmpToSurface(char* name, Surface* s)
 			h = bi.height;
 			rev = h >= 0;
 			bi.height = abs(h);
-			buf = (unsigned char*) m_alloc(abs(bi.height) * bi.width * 3, str_tmp);
+			buf = (unsigned char*) m_alloc(abs(bi.height) * bi.width * 3, "tmp");
 			i = 0;
 			row = bi.width * 3;
 			if (bi.height > 0) {

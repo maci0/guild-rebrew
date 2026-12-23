@@ -5,8 +5,6 @@
 extern int gm_AllEntitiesControllable;
 #endif
 extern unsigned int d3_FriedhofChatLastTick;
-extern float flt_0_9;
-extern char s_6a99c4[];
 
 double gm_RandomFloat01(void);
 unsigned short gm_RandomMod(int);
@@ -36,7 +34,7 @@ void d3_TriggerFriedhofChatScript(void)
 		return;
 	}
 	d3_FriedhofChatLastTick = gm_GameTicks;
-	if (gm_AllEntitiesControllable == 0 && (float) gm_RandomFloat01() < flt_0_9) {
+	if (gm_AllEntitiesControllable == 0 && (float) gm_RandomFloat01() < 0.9f) {
 		return;
 	}
 	for (i = 0; i < 32; i++) {
@@ -73,7 +71,7 @@ void d3_TriggerFriedhofChatScript(void)
 			vb = *(unsigned int*) (e2 + 4) % 3;
 		}
 	}
-	s = evt_LoadGfxScript(s_6a99c4);
+	s = evt_LoadGfxScript("locations\\friedhof\\gespraeche.esc");
 	if (s != 0) {
 		evt_CallScriptFunction(s, 3, *(int*) (e1 + 0x184), va, vb);
 	}

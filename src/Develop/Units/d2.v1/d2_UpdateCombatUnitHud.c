@@ -16,7 +16,6 @@ typedef struct {
 } GUI_ENTRY;
 
 extern GUI_ENTRY d2_CombatUnitCards[6];
-extern char str_1N1_i[9];
 extern char d2_GoldWindowElementIdView[];
 extern char str_empty[1];
 extern int cut_CombatSelectedUnitCount;
@@ -85,9 +84,9 @@ void d2_UpdateCombatUnitHud(void)
 				}
 				io_FormatTextBuffer(
 					buf,
-					(int) str_1N1_i,
+					(int) "%1N1 %i%",
 					*(unsigned short*) d2_CombatUnitCards[i].unit,
-					(int) (gm_GetEntityHealthRatio(d2_CombatUnitCards[i].unit) * dbl_100_0)
+					(int) (gm_GetEntityHealthRatio(d2_CombatUnitCards[i].unit) * 100.0)
 				);
 				d2_SetLabelText(d2_CombatUnitCards[i].text, buf);
 				r = (int*) gm_GetUnitWeaponSpec(d2_CombatUnitCards[i].unit);
@@ -113,7 +112,7 @@ void d2_UpdateCombatUnitHud(void)
 						if (val == 1 || val == 2) {
 							item = gm_FindEntityActiveItem(d2_CombatUnitCards[i].unit);
 							if (item != 0) {
-								sprintf(buf, str_fmt_i, *(int*) ((char*) item + 0x20));
+								sprintf(buf, "%i", *(int*) ((char*) item + 0x20));
 								d2_SetLabelText(d2_CombatUnitCards[i].label, buf);
 							}
 							else {
@@ -141,7 +140,6 @@ void d2_UpdateCombatUnitHud(void)
 #include "Develop/Units/m_alloc/m_alloc.h"
 
 #include <stdio.h>
-extern char str_1N1_i[9];
 
 typedef struct {
 	int icon;
@@ -243,9 +241,9 @@ void d2_UpdateCombatUnitHud(void)
 				v = d2_CombatUnitCards[i].unit;
 				io_FormatTextBuffer(
 					buf,
-					str_1N1_i,
+					"%1N1 %i%",
 					*(unsigned short*) d2_CombatUnitCards[i].unit,
-					(int) (gm_GetEntityHealthRatio(v) * dbl_100_0)
+					(int) (gm_GetEntityHealthRatio(v) * 100.0)
 				);
 				d2_SetLabelText(d2_CombatUnitCards[i].text, buf);
 				r = (int*) gm_GetUnitWeaponSpec(d2_CombatUnitCards[i].unit);
@@ -319,8 +317,6 @@ typedef struct {
 extern int cut_CombatSelectedUnitCount;
 extern GUI_ENTRY g_9b4840[6];
 extern int d2_WindowElementIdView[];
-extern char str_fmt_i[];
-extern char str_1N1_i[];
 extern char str_empty[];
 
 void d2_SetSlotVisibility(int slot, int flag);
@@ -379,7 +375,7 @@ void d2_UpdateCombatUnitHud(void)
 				}
 				io_FormatTextBuffer(
 					buf,
-					str_1N1_i,
+					"%1N1 %i%",
 					*(unsigned short*) g_9b4840[i].unit,
 					(int) (gm_GetEntityHealthRatio(g_9b4840[i].unit) * 100.0)
 				);
@@ -407,7 +403,7 @@ void d2_UpdateCombatUnitHud(void)
 						if (val == 1 || val == 2) {
 							item = gm_FindEntityActiveItem(g_9b4840[i].unit);
 							if (item != 0) {
-								sprintf(buf, str_fmt_i, *(int*) ((char*) item + 0x20));
+								sprintf(buf, "%i", *(int*) ((char*) item + 0x20));
 								d2_SetLabelText(g_9b4840[i].label, buf);
 							}
 							else {

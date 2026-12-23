@@ -1,5 +1,3 @@
-extern char str_FTInitMainOutro[];
-extern char str_TUTORIAL_MAIN_OUTRO[];
 
 #include "Develop/Units/m_alloc/m_alloc.h"
 void d2_FreeTutorialNodes(char* node);
@@ -15,7 +13,7 @@ int* d2_InitTutorialMainOutro(void)
 	char* fdest;
 	int flen;
 
-	p = (int*) m_alloc(0x74, str_FTInitMainOutro);
+	p = (int*) m_alloc(0x74, "FTInitMainOutro");
 	fdest = (char*) p;
 	if (p == 0) {
 		d2_FreeTutorialNodes(0);
@@ -72,7 +70,7 @@ int* d2_InitTutorialMainOutro(void)
 	p[1] = 0x4f555452;
 	p[2] = 5;
 	p[3] = 0x3f27;
-	p[4] = (int) str_TUTORIAL_MAIN_OUTRO;
+	p[4] = (int) "TUTORIAL_MAIN_OUTRO";
 	p[0xb] = -1;
 	p[0x12] = 0xb;
 	p[0x1a] = -9;

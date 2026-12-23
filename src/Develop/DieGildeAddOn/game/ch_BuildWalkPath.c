@@ -1,7 +1,6 @@
 #include "Develop/Units/d3/d3sm_map_record.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 extern char ch_WalkPathCells[];
-extern char str_ch_t_waypoints[];
 #include <string.h>
 
 extern int d3_RemoveObjectAnimation();
@@ -178,7 +177,7 @@ unsigned int ch_BuildWalkPath(int rec, int gridContext)
 			ch_RemoveQueueEntry((char*) rec);
 			return 0;
 		}
-		*(int*) (rec + 0xf4) = (int) m_alloc(ch_WalkPathState.n * 2, (char*) &str_ch_t_waypoints);
+		*(int*) (rec + 0xf4) = (int) m_alloc(ch_WalkPathState.n * 2, "ch_t:waypoints");
 		*(int*) (rec + 0xf0) =
 			ch_DownsamplePath(obj, (void*) &ch_WalkPathState, (void*) *(int*) (rec + 0xf4), gridContext);
 		*(int*) (rec + 0xf8) = 0;

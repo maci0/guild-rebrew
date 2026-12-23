@@ -23,7 +23,6 @@ extern unsigned short gm_GameTimeHour;
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* clang-format on */
 extern pos14_7f4c00 gm_GameTime;
-extern char str_misc_perga_rolle[];
 
 int he_HasNoActiveAction0x88(unsigned short*, void*);
 int d2_CheckActionBlocker(void*, int);
@@ -86,7 +85,7 @@ int d2_RunAction0x35Dialog(unsigned short* obj)
 		0) {
 		return 0;
 	}
-	d = d2_LoadForm(0, 0, str_misc_perga_rolle);
+	d = d2_LoadForm(0, 0, "misc\\perga_rolle");
 	d2_CenterDialogWindows(d);
 	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(d, 1);

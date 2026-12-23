@@ -1,11 +1,7 @@
 #include "Develop/DieGildeAddOn/game/gm_preset_character_slot.h"
+#include "Develop/DieGildeAddOn/loadsave/loadsave.h"
 
 #include <stdio.h>
-
-extern char str_Inconsistent_Avatar_count_fmt[];
-extern char str_Avatar_not_found_in_savegame[];
-
-#include "Develop/DieGildeAddOn/loadsave/loadsave.h"
 
 /* ADDRESS: GOLD 0x004ed270 */
 /* ADDRESS: GOLDTL 0x004ef0d0 */
@@ -28,7 +24,7 @@ int ls_LoadAvatarStates(void* file)
 		return 0;
 	}
 	if (savedAvatarCount != 32) {
-		sprintf(diagnosticMessage, str_Inconsistent_Avatar_count_fmt, 32, savedAvatarCount);
+		sprintf(diagnosticMessage, "Inconsisten Avatar count: <Expected: %i> <Found: %i>", 32, savedAvatarCount);
 	}
 	for (presetSlotIndex = 0; presetSlotIndex < 32; presetSlotIndex++) {
 		gm_PresetCharacterSlots[presetSlotIndex].state = 0xff;
@@ -52,12 +48,16 @@ int ls_LoadAvatarStates(void* file)
 		avatarKeyText[4] = 0;
 		avatarKeyText[1] = ((unsigned int) avatarKey >> 16);
 		avatarKeyText[0] = ((unsigned int) avatarKey >> 24);
-		sprintf(diagnosticMessage, str_Avatar_not_found_in_savegame, avatarKeyText);
+		sprintf(diagnosticMessage, "Avatar >%s< not found in savegame, initializing to >unused<", avatarKeyText);
 	next:;
 	}
 	for (presetSlotIndex = 0; presetSlotIndex < 32; presetSlotIndex++) {
 		if (gm_PresetCharacterSlots[presetSlotIndex].state == 0xff) {
-			sprintf(diagnosticMessage, str_Avatar_not_found_in_savegame, gm_PresetCharacterSlots[presetSlotIndex].name);
+			sprintf(
+				diagnosticMessage,
+				"Avatar >%s< not found in savegame, initializing to >unused<",
+				gm_PresetCharacterSlots[presetSlotIndex].name
+			);
 			gm_PresetCharacterSlots[presetSlotIndex].state = 0;
 		}
 	}

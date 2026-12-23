@@ -2,26 +2,19 @@ extern int* d2_TutorialState;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char* d2_TutorialExecStateNames[];
 extern char* d2_TutorialAnimStateNames[];
-extern char str_Tutorial_Framework_is_not_running[];
-extern char str_Cur_exec_state_s_A[];
-extern char str_Cur_exec_goal_state_s_A[];
-extern char str_Cur_anim_i_A[];
-extern char str_Cur_anim_state_s_A[];
-extern char str_Cur_anim_start_time_i_A[];
-extern char str_Cur_anim_obj_i_A[];
 
 int io_AppendText(char*, ...);
 
 void d2_RenderTutorialDebugInfo(void)
 {
 	if (d2_TutorialActive == 0) {
-		io_AppendText(str_Tutorial_Framework_is_not_running);
+		io_AppendText("Tutorial Framework is not running");
 		return;
 	}
-	io_AppendText(str_Cur_exec_state_s_A, d2_TutorialExecStateNames[d2_TutorialState[0]]);
-	io_AppendText(str_Cur_exec_goal_state_s_A, d2_TutorialExecStateNames[d2_TutorialState[1]]);
-	io_AppendText(str_Cur_anim_i_A, d2_TutorialState[21]);
-	io_AppendText(str_Cur_anim_state_s_A, d2_TutorialAnimStateNames[d2_TutorialState[22]]);
-	io_AppendText(str_Cur_anim_start_time_i_A, d2_TutorialState[23]);
-	io_AppendText(str_Cur_anim_obj_i_A, d2_TutorialState[24]);
+	io_AppendText("Cur exec state     : %s$A", d2_TutorialExecStateNames[d2_TutorialState[0]]);
+	io_AppendText("Cur exec goal state: %s$A", d2_TutorialExecStateNames[d2_TutorialState[1]]);
+	io_AppendText("Cur anim           : %i$A", d2_TutorialState[21]);
+	io_AppendText("Cur anim state     : %s$A", d2_TutorialAnimStateNames[d2_TutorialState[22]]);
+	io_AppendText("Cur anim start time: %i$A", d2_TutorialState[23]);
+	io_AppendText("Cur anim obj       : %i$A", d2_TutorialState[24]);
 }

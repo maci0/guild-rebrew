@@ -10,31 +10,26 @@ __declspec(dllimport) unsigned int __stdcall GetPrivateProfileStringA(
 	const char*
 );
 
-extern char str_Augsburg[9];
-extern char str_Game[5];
-extern char str_Gfx[4];
-extern char str_Sound[6];
-extern char str_cur_res[8];
 #if defined(REBREW_GOLDDETL)
 #define INI_CFG(off) (0x71f780 + (off))
 #define INI_KEY(off) ((char*) (0x656b34 + (off)))
 #define INI_PATH io_GameIniPath
 #define INI_ARR(off) (((int) cm_StartingBonusChoices) + (off))
-#define INI_SEC_GFX str_Gfx
-#define INI_SEC_SND str_Sound
-#define INI_SEC_GAME str_Game
-#define INI_KEY_RES str_cur_res
-#define INI_DEF_STR str_Augsburg
+#define INI_SEC_GFX "Gfx"
+#define INI_SEC_SND "Sound"
+#define INI_SEC_GAME "Game"
+#define INI_KEY_RES "cur_res"
+#define INI_DEF_STR "Augsburg"
 #else
 #define INI_CFG(off) (((int) gm_EntitySlotTable + 0x5ae0) + (off))
 #define INI_KEY(off) ((char*) (0x6ad02c + (off)))
 #define INI_PATH io_IniLoadPath
 #define INI_ARR(off) (((int) cm_StartingBonusChoices) + (off))
-#define INI_SEC_GFX str_ini_gfx_section
-#define INI_SEC_SND str_ini_sound_section
-#define INI_SEC_GAME str_ini_game_section
-#define INI_KEY_RES str_ini_current_resolution
-#define INI_DEF_STR str_ini_default_city
+#define INI_SEC_GFX "Gfx"
+#define INI_SEC_SND "Sound"
+#define INI_SEC_GAME "Game"
+#define INI_KEY_RES "cur_res"
+#define INI_DEF_STR "Augsburg"
 #endif
 
 #if defined(REBREW_GOLDDETL)
@@ -139,11 +134,6 @@ extern char str_cur_res[8];
 #define str_ini_opponent_g INI_KEY(0x000)
 #define io_IniCityName ((char*) INI_CFG(0x5c))
 #else
-extern char str_ini_game_section[5];
-extern char str_ini_default_city[9];
-extern char str_ini_current_resolution[8];
-extern char str_ini_sound_section[6];
-extern char str_ini_gfx_section[4];
 extern char io_IniLoadPath[260];
 extern unsigned char d3_OptTextureScale;
 extern unsigned char io_IniGfxDetails;

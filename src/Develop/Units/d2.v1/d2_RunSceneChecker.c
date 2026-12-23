@@ -25,14 +25,6 @@ typedef struct {
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 /* clang-format on */
-extern char str_misc_scenechecker[];
-extern char str_ib_Dummies_checken_N[];
-extern char str_ib_Script_Info_N[];
-extern char str_ib_Memory_Info_N[];
-extern char str_ib_Market_Info_N[];
-extern char str_ib_Theatre_N[];
-extern char str_ib_Show_potions_N[];
-extern char str_ib_Show_player_N[];
 
 int d2_LoadForm(int, int, char*);
 void d2_CenterDialogWindows(int);
@@ -68,16 +60,16 @@ void d2_RunSceneChecker(void)
 
 	frame = 0;
 	t = main_LoopFlags;
-	d = d2_LoadForm(0, 0, str_misc_scenechecker);
+	d = d2_LoadForm(0, 0, "misc\\scenechecker");
 	d2_CenterDialogWindows(d);
 	d2_SetForm(d, 0);
-	h1 = d2_GetWindowListItem(d, 0, io_AppendText(str_ib_Dummies_checken_N, 2));
-	h2 = d2_GetWindowListItem(d, 0, io_AppendText(str_ib_Script_Info_N, 2));
-	h3 = d2_GetWindowListItem(d, 0, io_AppendText(str_ib_Memory_Info_N, 2));
-	h4 = d2_GetWindowListItem(d, 0, io_AppendText(str_ib_Market_Info_N, 2));
-	h5 = d2_GetWindowListItem(d, 0, io_AppendText(str_ib_Theatre_N, 2));
-	h6 = d2_GetWindowListItem(d, 0, io_AppendText(str_ib_Show_potions_N, 2));
-	h7 = d2_GetWindowListItem(d, 0, io_AppendText(str_ib_Show_player_N, 2));
+	h1 = d2_GetWindowListItem(d, 0, io_AppendText("%ib Dummies checken...$N", 2));
+	h2 = d2_GetWindowListItem(d, 0, io_AppendText("%ib Script-Info$N", 2));
+	h3 = d2_GetWindowListItem(d, 0, io_AppendText("%ib Memory-Info$N", 2));
+	h4 = d2_GetWindowListItem(d, 0, io_AppendText("%ib Market-Info$N", 2));
+	h5 = d2_GetWindowListItem(d, 0, io_AppendText("%ib[Theatre]$N", 2));
+	h6 = d2_GetWindowListItem(d, 0, io_AppendText("%ib[Show potions]$N", 2));
+	h7 = d2_GetWindowListItem(d, 0, io_AppendText("%ib[Show player]$N", 2));
 	while (main_RunFrameLoop(d2_RunSceneChecker, t) != 0) {
 		if (d2_DialogButtonAction != -1) {
 			if (d2_CurrentElementId == h1) {

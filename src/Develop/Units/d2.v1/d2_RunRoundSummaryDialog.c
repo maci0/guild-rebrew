@@ -7,7 +7,6 @@ extern int gm_LocalPlayerSlot;
 extern int d2_RoundSummaryPendingFlag;
 extern int gm_RoundSummaryShown;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern char str_N[3];
 extern int d2_InsideBuildingActive;
 extern int main_LoopFlags;
 extern int cut_PendingCutscenesReady;
@@ -63,22 +62,20 @@ void gm_ResetDynastySlot(int);
 #if defined(REBREW_GOLD)
 void d2_CenterDialogWindows(int);
 #define gm_GameTime ((char*) &gm_CurrentYear)
-extern char str_BLACK[6];
-extern char str_RollenKurz_s_01[16];
+static char str_RollenKurz_s_01[] = "RollenKurz_s_01";
 #define gm_EntityIdField (gm_EntitySlotTable + 4)
-#define SUMMARY_BLACK str_BLACK
+#define SUMMARY_BLACK "BLACK"
 #define SUMMARY_VOICE str_RollenKurz_s_01
 #define SUMMARY_WINDOW_STRIDE 0x3c4
 #define SUMMARY_SCROLL_FIELD ((int) d2_Windows + 0x264)
 #define SUMMARY_ACCEPT_ACTION 0
 #define SUMMARY_TAX_FORMAT "$L%s %i%%:$R-%T$A"
 #else
-extern char str_L_s_i_R_T_A[18];
 #define SUMMARY_BLACK "BLACK"
 #define SUMMARY_VOICE "RollenKurz_s_01"
 #define SUMMARY_WINDOW_STRIDE 0x3cc
 #define SUMMARY_ACCEPT_ACTION 2
-#define SUMMARY_TAX_FORMAT ((int) str_L_s_i_R_T_A)
+#define SUMMARY_TAX_FORMAT ((int) "$L%s %i%%:$R-%T$A")
 #if defined(REBREW_GOLDDETL)
 #define SUMMARY_SCROLL_FIELD ((int) d2_Windows + 0x274)
 #else
@@ -255,7 +252,7 @@ void d2_RunRoundSummaryDialog(void)
 #endif
 	io_AppendText((char*) (0x2005));
 	d2_SetForm(dlg, 1);
-	io_AppendText(str_N);
+	io_AppendText("$N");
 	ent = (char*) gm_StartFilteredEntitySearch(1, 6);
 	while (ent != 0) {
 		if (*(short*) (ent + 0x27) == (short) (((unsigned short) gm_LocalPlayerSlot) & 0xffff) ||

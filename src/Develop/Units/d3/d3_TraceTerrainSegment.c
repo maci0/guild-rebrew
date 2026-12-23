@@ -17,7 +17,6 @@ typedef struct {
 } D3_TERRAIN_VECTOR4;
 
 extern float d3_TerrainTraceClearance;
-extern float flt_1_0;
 
 void d3sm_3D2SuperMap(void*, D3_TERRAIN_VECTOR3*, int*, int*, float*);
 
@@ -52,7 +51,7 @@ int d3_TraceTerrainSegment(
 		}
 		return 0;
 	}
-	step = flt_1_0 / (float) sqrt((float) (dy * dy) + dx * dx);
+	step = 1.0f / (float) sqrt((float) (dy * dy) + dx * dx);
 	d.x = to->x - from->x;
 	d.y = to->y - from->y;
 	d.z = to->z - from->z;
@@ -75,6 +74,6 @@ int d3_TraceTerrainSegment(
 			return 1;
 		}
 		t += step;
-	} while (t < flt_1_0);
+	} while (t < 1.0f);
 	return 0;
 }

@@ -92,10 +92,7 @@ extern Rec6 gm_GetStatRecord(int idx);
 extern void main_RunGameLoop(int skipBuildingInit);
 extern void main_SetScreensaverActive(void* p);
 extern short nt_ServerPort;
-extern char str_patrizier_MANN2[16];
-extern char str_BERUF[8];
 extern char main_GfxPath[];
-extern char str_project_game[];
 extern char main_CmdLineScenario[64];
 extern char d2_MenuPlayerSetup[];
 extern int g_6a3444;           /* 0x006a3444 */
@@ -166,7 +163,7 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, char* command, int sh
 	}
 
 	GetPrivateProfileStringA("General", "GfxPath", "\\project\\gfx\\", main_GfxPath, 0x104, io_GameIniPath);
-	GetPrivateProfileStringA("General", "GamePath", "\\project\\game\\", str_project_game, 0x104, io_GameIniPath);
+	GetPrivateProfileStringA("General", "GamePath", "\\project\\game\\", "\\project\\game\\", 0x104, io_GameIniPath);
 	GetPrivateProfileStringA("General", "MoviePath", "\\project\\movie\\", main_MoviePath, 0x104, io_GameIniPath);
 	GetPrivateProfileStringA("General", "Language", "german", main_IniLanguage, 0x40, io_GameIniPath);
 	main_SetLanguageByName(main_IniLanguage);
@@ -195,7 +192,7 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, char* command, int sh
 		*q = 0;
 	}
 
-	e = strstr(command, str_BERUF);
+	e = strstr(command, "BERUF=\"");
 	if (e != 0) {
 		p = e + 7;
 		q = main_CmdLineScenario;
@@ -298,7 +295,7 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, char* command, int sh
 			*(int*) (d2_MenuPlayerSetup + 4) = 0x59a;
 			d2_MenuPlayerSetup[8] = 0;
 			d2_MenuPlayerSetup[9] = 1;
-			*(int*) (d2_MenuPlayerSetup + 0x88) = gm_FindHeadIconIndex(str_patrizier_MANN2) + 0x639;
+			*(int*) (d2_MenuPlayerSetup + 0x88) = gm_FindHeadIconIndex("patrizier_MANN2") + 0x639;
 			strcpy(d2_MenuPlayerSetup + 0xa, "Tobias");
 			strcpy(d2_MenuPlayerSetup + 0x2a, "Severin");
 			r = gm_GetStatRecord(*(unsigned char*) (d2_MenuPlayerSetup + 3));

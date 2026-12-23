@@ -8,8 +8,6 @@ typedef struct D3E_SCENE_EVENT {
 	char name[0x80];
 } D3E_SCENE_EVENT;
 
-extern char str_d3e_RegisterSceneEvent_eventtable[35];
-
 /* ADDRESS: GOLD 0x0043e820 */
 /* ADDRESS: GOLDTL 0x0043b660 */
 /* ADDRESS: GOLDDETL 0x00434410 */
@@ -25,7 +23,7 @@ char d3e_RegisterSceneEvent(char* scene, int idx, int id, char* name)
 	if (idx != 0) {
 		if (id != 0) {
 			if (*(D3E_SCENE_EVENT**) (scene + 0x3c8) == 0) {
-				*(D3E_SCENE_EVENT**) (scene + 0x3c8) = m_alloc(0x39c, str_d3e_RegisterSceneEvent_eventtable);
+				*(D3E_SCENE_EVENT**) (scene + 0x3c8) = m_alloc(0x39c, "d3e:RegisterSceneEvent(eventtable)");
 			}
 			(*(D3E_SCENE_EVENT**) (scene + 0x3c8))[idx].name[0x7f] = 0;
 			strncpy((*(D3E_SCENE_EVENT**) (scene + 0x3c8))[idx].name, name, 0x7f);

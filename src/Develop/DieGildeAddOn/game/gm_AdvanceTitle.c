@@ -26,7 +26,6 @@ extern void cm_RequestChangeAttribute(void);
 extern void cm_SendCopyEntityData(void*);
 extern unsigned short gm_RandomMod(int);
 extern void gm_AddTime(void*, int, int, int);
-extern char s_6903e8[];
 
 #pragma optimize("y", off)
 
@@ -87,7 +86,7 @@ void gm_AdvanceTitle(unsigned int entityIndex)
 				found->entity_id.s32,
 				alloc->entity_id.s32,
 				0,
-				s_6903e8
+				"_NACHRICHTEN_HS_25"
 			);
 		}
 		return;

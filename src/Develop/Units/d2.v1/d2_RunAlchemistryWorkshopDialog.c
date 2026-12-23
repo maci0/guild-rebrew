@@ -21,7 +21,6 @@ extern char* d2_CurrentWindow;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
 char str_fmt_s[] = "%s";
-extern char str_Locations_Domizil_Alchemistry3[];
 
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d2.v1/d2_window_view.h"
@@ -126,7 +125,7 @@ void d2_RunAlchemistryWorkshopDialog(char* e)
 	progress.initial_tick = gm_GameTicks;
 	d2_DialogButtonAction = -1;
 	memset(ids, -1, 0x24);
-	ids[0] = d2_LoadForm(0, 0, str_Locations_Domizil_Alchemistry3);
+	ids[0] = d2_LoadForm(0, 0, "Locations\\Domizil\\Alchemistry3");
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(ids[0]);
 	d2_SetForm(ids[0], 0);
@@ -165,7 +164,7 @@ void d2_RunAlchemistryWorkshopDialog(char* e)
 		d2_CurrentWindowId
 	);
 	d2_SetElementValue(ids[2], 0, 0x64, (int) (*(float*) (workshop + 1) * 100.0f));
-	io_FormatTextBuffer(label, str_s_s, workshop_owner + 0x30, workshop_owner + 0x40);
+	io_FormatTextBuffer(label, "%s %s", workshop_owner + 0x30, workshop_owner + 0x40);
 	text_id = d2_ShowTxt(0, 0, label, ids[1]);
 #ifdef REBREW_GOLD
 	window_width = &((D2_WIN*) d2_Windows)[ids[1]].width;
@@ -284,7 +283,7 @@ void d2_RunAlchemistryWorkshopDialog(char* e)
 				d2_CurrentWindowId
 			);
 			d2_SetElementValue(ids[2], 0, 0x64, (int) (*(float*) (workshop + 1) * 100.0f));
-			io_FormatTextBuffer(label, str_s_s, workshop_owner + 0x30, workshop_owner + 0x40);
+			io_FormatTextBuffer(label, "%s %s", workshop_owner + 0x30, workshop_owner + 0x40);
 #if defined(REBREW_GOLD)
 			text_id = d2_ShowTxt(0, 0, label, ids[1]);
 			((D2_CONTROL_TL*) d2_Controls)[text_id].width = MAIN_WINDOW_WIDTH;

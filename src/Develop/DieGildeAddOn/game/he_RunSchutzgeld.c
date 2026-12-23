@@ -1,10 +1,6 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
-extern float flt_0_065;
-extern char str_NACHRICHTEN_HS_84[19];
-extern char str_NACHRICHTEN_HS_85[19];
-extern char str_Schutzgeld[11];
 #define SCHUTZGELD_SLOT_KIND ((unsigned long) &gm_SlotTableKindView)
 #define SCHUTZGELD_SLOT_CLASS (SCHUTZGELD_SLOT_KIND + 0x12e)
 #define SCHUTZGELD_SLOT_CHANCE (SCHUTZGELD_SLOT_KIND + 0x112)
@@ -92,7 +88,7 @@ void he_RunSchutzgeld(char* self)
 	case 1:
 		((void (*)(char*, int, int, int)) he_AssignActionSlot)((char*) p, 0, ent->entity_index.u16, (int) self);
 		cm_SendCancelCharacterActions(ent->entity_id.s32);
-		ch_StartMovement(ent->entity_id.s32, p->entity_id.s32, -1, 0, 1, str_Schutzgeld);
+		ch_StartMovement(ent->entity_id.s32, p->entity_id.s32, -1, 0, 1, "Schutzgeld");
 		*(pos14_7f4c00*) (self + 0x52) = (*&gm_GameTime);
 		gm_AddTime((pos14_7f4c00*) (self + 0x52), 0, 10, 0);
 		((HE_ACTION_RECORD*) self)->action_state = 2;
@@ -106,7 +102,7 @@ void he_RunSchutzgeld(char* self)
 			((HE_ACTION_RECORD*) self)->pending_command_id = cm_SendSetHE(2, self);
 			return;
 		}
-		((HE_ACTION_RECORD*) self)->f_b4.s32 = (gm_CalculateGebaeudeValue((char*) p, 100) * flt_0_065);
+		((HE_ACTION_RECORD*) self)->f_b4.s32 = (gm_CalculateGebaeudeValue((char*) p, 100) * 0.065f);
 		slotofs = p->slot_index.u16 * 0x21c;
 		kind = *(unsigned char*) (slotofs + SCHUTZGELD_SLOT_KIND);
 		if (kind != 6 && kind != 7) {
@@ -167,7 +163,7 @@ void he_RunSchutzgeld(char* self)
 			((HE_ACTION_RECORD*) self)->pending_command_id = cm_SendSetHE(step, self);
 			io_FormatTextBuffer(buf, 0x1a8d, p->slot_index.u16, p, ((HE_ACTION_RECORD*) self)->f_b4.s32);
 			i = *(int*) (((HE_ACTION_RECORD*) self)->house * 0x21c + SCHUTZGELD_OWNER_FIELD);
-			he_PostEntityMessage(i, i, buf, 0, 0x5f3, str_NACHRICHTEN_HS_84);
+			he_PostEntityMessage(i, i, buf, 0, 0x5f3, "_NACHRICHTEN_HS_84");
 			return;
 		}
 		if (((HE_ACTION_RECORD*) self)->f_b8 == 0) {
@@ -177,7 +173,7 @@ void he_RunSchutzgeld(char* self)
 			((HE_ACTION_RECORD*) self)->pending_command_id = cm_SendSetHE(step, self);
 			io_FormatTextBuffer(buf, 0x1a8e, p->slot_index.u16, p);
 			i = *(int*) (((HE_ACTION_RECORD*) self)->house * 0x21c + SCHUTZGELD_OWNER_FIELD);
-			he_PostEntityMessage(i, i, buf, 0, 0x5f3, str_NACHRICHTEN_HS_85);
+			he_PostEntityMessage(i, i, buf, 0, 0x5f3, "_NACHRICHTEN_HS_85");
 			return;
 		}
 		else {
@@ -187,7 +183,7 @@ void he_RunSchutzgeld(char* self)
 			((HE_ACTION_RECORD*) self)->pending_command_id = cm_SendSetHE(step, self);
 			io_FormatTextBuffer(buf, 0x1a8f, p->slot_index.u16, p);
 			i = *(int*) (((HE_ACTION_RECORD*) self)->house * 0x21c + SCHUTZGELD_OWNER_FIELD);
-			he_PostEntityMessage(i, i, buf, 0, 0x5f3, str_NACHRICHTEN_HS_85);
+			he_PostEntityMessage(i, i, buf, 0, 0x5f3, "_NACHRICHTEN_HS_85");
 			return;
 		}
 	case 4:
@@ -206,7 +202,7 @@ void he_RunSchutzgeld(char* self)
 			((HE_ACTION_RECORD*) self)->f_c0,
 			0,
 			0,
-			str_Schutzgeld
+			"Schutzgeld"
 		);
 		*(pos14_7f4c00*) (self + 0x52) = (*&gm_GameTime);
 		gm_AddTime((pos14_7f4c00*) (self + 0x52), 0, 2, 0);

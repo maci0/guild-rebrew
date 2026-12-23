@@ -1,5 +1,4 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char str_sp_CONQUER[];
 extern char* d3_CollectedNodes[];
 /* d3_CollectConquerNode -- register the game in the pending table unless it exists. */
 
@@ -13,7 +12,7 @@ char d3_CollectConquerNode(int node)
 {
 	int index;
 
-	if (strncmp(node, (int) &str_sp_CONQUER, 0xa) == 0) {
+	if (strncmp(node, (int) "sp_CONQUER", 0xa) == 0) {
 		index = *&d3_CollectedNodeCount;
 		*(int*) ((int) &d3_CollectedNodes + index * 4) = node;
 		*&d3_CollectedNodeCount = index + 1;

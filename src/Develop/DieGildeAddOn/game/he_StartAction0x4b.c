@@ -2,7 +2,6 @@
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
-extern char str_NACHRICHTEN_HS_20[];
 
 void gm_AddTime(pos14_7f4c00*, int, int, int);
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
@@ -34,7 +33,7 @@ void he_StartAction0x4b(char* u)
 		}
 		if (b->entity_state.c == 6 || b->entity_state.c == 7) {
 			io_FormatTextBuffer(text, 0x1d64, a->entity_index.u16, (pos14_7f4c00*) (u + 0x52), a->entity_index.u16);
-			he_PostEntityMessage(b->entity_id.s32, -1, text, 0, 0x5fb, str_NACHRICHTEN_HS_20);
+			he_PostEntityMessage(b->entity_id.s32, -1, text, 0, 0x5fb, "_NACHRICHTEN_HS_20");
 		}
 	}
 	cm_SendSetHE(0, u);

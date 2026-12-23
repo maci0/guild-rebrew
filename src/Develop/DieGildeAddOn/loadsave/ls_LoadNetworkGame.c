@@ -8,8 +8,6 @@ typedef struct {
 	char pad4[0x7c - 4];
 } Msg;
 
-extern char str_gamedata_network_s_SAV[];
-extern char str_gamedata_network_s_SRV[];
 extern unsigned char gm_PlayerCount;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"
@@ -31,7 +29,7 @@ int ls_LoadNetworkGame(char* name)
 	char path[260];
 	char text[512];
 
-	sprintf(path, str_gamedata_network_s_SAV, name);
+	sprintf(path, "gamedata/network/%s.SAV", name);
 	sprintf(text, txt_TextEntries[7352], gm_PlayerCount);
 	d2_ShowNetworkLoadStatus((unsigned int) text);
 	nt_NetSyncFlags = 0;
@@ -40,7 +38,7 @@ int ls_LoadNetworkGame(char* name)
 		cm_StepCommandQueue();
 	} while (nt_NetSyncFlags == 0);
 	if (nt_NetSyncFlags & 1) {
-		sprintf(save, str_gamedata_network_s_SRV, name);
+		sprintf(save, "gamedata/network/%s.SRV", name);
 		d2_ShowNetworkLoadStatus((unsigned int) txt_TextEntries[7348]);
 		if (ls_SendGame(save) == 0) {
 			return 1;

@@ -11,9 +11,8 @@ extern pos14_7f4c00 gm_GameTime;
 #if defined(REBREW_GOLD)
 extern int gm_AllEntitiesControllable;
 #endif
-#include "Develop/DieGildeAddOn/game/game_player.h"
-extern double dbl_1_0_alt;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+#include "Develop/DieGildeAddOn/game/game_player.h"
 char* gm_StartFilteredEntitySearch(int, int, int);
 char* gm_LookupEntityRecordById(int);
 char* gm_QueryEntities(int, int, ...);
@@ -223,7 +222,7 @@ void he_RunRazzia(char* e)
 			own = (BUILDING_RECORD*) gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) e)->f_ac.s32);
 			ownrow = (ENTITY_SLOT*) &((ENTITY_RECORD*) gm_EntitySlotTable)[own->slot_index.u16];
 			p = (char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) e)->house];
-			limit = (gm_GetBuildingTechEffect((char*) own, 5, 1) * 0.01 + dbl_1_0_alt);
+			limit = (gm_GetBuildingTechEffect((char*) own, 5, 1) * 0.01 + 1.0);
 			other = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) e)->f_b0);
 			rec = gm_QueryEntities(((BUILDING_RECORD*) other)->object_list_head.s32, 1, 0, 0xca);
 			while (rec != 0) {

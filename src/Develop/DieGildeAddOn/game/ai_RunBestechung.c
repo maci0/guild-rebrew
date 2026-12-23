@@ -42,10 +42,10 @@ int ai_RunBestechung(int obj, char* target_desc, int bribe_data)
 		*(int*) ((char*) bribe_data + 8)
 	);
 	if (*(int*) ((char*) obj + 0x1cc) & 0x800) {
-		f = flt_6;
+		f = 6.0f;
 	}
 	else {
-		f = flt_4;
+		f = 4.0f;
 	}
 	v = *(int*) ((char*) bribe_data + 0x10) + 1;
 	r = (v * f);

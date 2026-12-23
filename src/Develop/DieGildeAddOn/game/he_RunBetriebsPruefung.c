@@ -93,7 +93,7 @@ void he_RunBetriebsPruefung(char* event)
 			((HE_ACTION_RECORD*) event)->action_state = 1;
 			return;
 		}
-		f = (flt_100_0 - (float) gm_GetEntityMood((char*) e)) * 0.01f;
+		f = (100.0f - (float) gm_GetEntityMood((char*) e)) * 0.01f;
 		found = 0;
 		for (q = gm_QueryEntities(0, 2, 7, 4, 0x1d); q != 0; q = gm_NextEntityQueryMatch()) {
 			if (q->f_1c.s32 == e->entity_id.s32 && q->f_12.u8 < 0x50) {

@@ -3,7 +3,6 @@
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/Units/d3/d3_camera.h"
 /* clang-format on */
-extern char str_RaumWechseln_s[];
 
 short* gm_QueryEntities(int, int, int, int);
 short* gm_NextEntityQueryMatch(void);
@@ -39,5 +38,5 @@ void gm_ChangeBuildingRoom(int n, short v)
 	d3_SetObjectRotation(d3_ActiveCamera, ((char*) d3_CameraTargetRotation));
 	d3_CameraHorizontalIndex = 0;
 	d3_CameraVerticalStep = 0;
-	sb_PlayVoice(d3snd_DoorRoomSampleBank, str_RaumWechseln_s, 1, 0x3f, 0x7f, 0, 0);
+	sb_PlayVoice(d3snd_DoorRoomSampleBank, "RaumWechseln_s", 1, 0x3f, 0x7f, 0, 0);
 }

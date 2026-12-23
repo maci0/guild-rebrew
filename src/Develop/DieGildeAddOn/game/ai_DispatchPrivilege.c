@@ -2,12 +2,6 @@
 
 #include <stdio.h>
 #include <string.h>
-extern char str_NPC_s_i_waehlt_s[21];
-extern char str_prva_ANKLAGE_ERHEBEN[21];
-extern char str_prva_BELEIDIGUNG[17];
-extern char str_prva_ERPRESSUNG[16];
-extern char str_prva_FURCHT_EINFLOESSEN[24];
-extern char str_prva_WERBUNG[13];
 HE_ACTION_RECORD* he_StartHandlungSearch(int, int, int);
 HE_ACTION_RECORD* he_fn_Handlung(void);
 int gm_LookupEntityRecordById(int);
@@ -46,29 +40,29 @@ int ai_DispatchPrivilege(unsigned short* actor, char* request, char* context)
 	*(int*) privilege_query = *(int*) (request + 8);
 	switch (*(int*) (request + 4)) {
 	case 0:
-		sprintf(privilege_label, str_prva_WERBUNG);
+		sprintf(privilege_label, "prva_WERBUNG");
 		*(int*) (privilege_query + 0x214) = *(int*) (context + 4);
 		break;
 	case 3:
-		sprintf(privilege_label, str_prva_ANKLAGE_ERHEBEN);
+		sprintf(privilege_label, "prva_ANKLAGE_ERHEBEN");
 		*(int*) (privilege_query + 0x214) = *(int*) (context + 4);
 		break;
 	case 4:
-		sprintf(privilege_label, str_prva_ERPRESSUNG);
+		sprintf(privilege_label, "prva_ERPRESSUNG");
 		*(int*) (privilege_query + 0x214) = *(int*) (context + 4);
 		break;
 	case 7:
-		sprintf(privilege_label, str_prva_FURCHT_EINFLOESSEN);
+		sprintf(privilege_label, "prva_FURCHT_EINFLOESSEN");
 		*(int*) (privilege_query + 0x214) = *(int*) (context + 4);
 		break;
 	case 8:
-		sprintf(privilege_label, str_prva_BELEIDIGUNG);
+		sprintf(privilege_label, "prva_BELEIDIGUNG");
 		*(int*) (privilege_query + 0x214) = *(int*) (context + 4);
 		break;
 	default:
 		return 0;
 	}
-	sprintf(npc_selection_text, str_NPC_s_i_waehlt_s, actor + 0x18, (int) *actor, privilege_label);
+	sprintf(npc_selection_text, "NPC %s <%i> w\xe4hlt %s", actor + 0x18, (int) *actor, privilege_label);
 	privilege_result = gm_CheckPrivilege(*(int*) (request + 4), actor, privilege_query);
 	return 0 == (privilege_result & 0x60);
 }

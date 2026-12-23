@@ -45,8 +45,8 @@ void d3_RasterizeHeightRows(int rows, int stride, unsigned char flags, char capT
 	unsigned int step;
 	unsigned __int64 sum;
 
-	capped = 0;
 	capValue = 0;
+	capped = 0;
 	value = 0;
 	lastX = -1;
 	mark = (flags & 5) != 0;

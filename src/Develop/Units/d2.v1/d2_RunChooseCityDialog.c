@@ -295,10 +295,6 @@ extern int d3_ViewportZNear;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char io_LastKeyScancode;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern char str_STADTAUSWAHL_s_INFO_0[24];
-extern char str_dollar_A[3];
-extern char str_rb[3];
-extern char str_stadt_s[9];
 extern char* sv_ClickedObjekt;
 #include "Develop/Units/vfs/txt_text_entries.h"
 extern unsigned char gm_PlayerCount;
@@ -408,7 +404,7 @@ int d2_RunChooseCityDialog(int unused, int network)
 		count = vfs_ListFilesByExtension(main_CitiesDataPath, (char*) ADDR_6A41B0, names);
 	}
 	for (i = 0; i < count; i++) {
-		h = vfs_Tfopen(names[i].path, str_rb, vfs_RootDir);
+		h = vfs_Tfopen(names[i].path, "rb", vfs_RootDir);
 		if (h == 0) {
 			return 0;
 		}
@@ -422,7 +418,7 @@ int d2_RunChooseCityDialog(int unused, int network)
 		cities[i] = city;
 		if (city != 0) {
 			char keybuf[0x100];
-			sprintf(keybuf, str_STADTAUSWAHL_s_INFO_0, hdr + 5);
+			sprintf(keybuf, "_STADTAUSWAHL_%s_INFO+0", hdr + 5);
 			_strupr(keybuf);
 			idx = txt_FindEntryIndex(keybuf);
 			if (idx != -1) {
@@ -431,7 +427,7 @@ int d2_RunChooseCityDialog(int unused, int network)
 			else {
 				strcpy(langName, hdr + 5);
 			}
-			sprintf(namebuf, str_stadt_s, hdr + 5);
+			sprintf(namebuf, "stadt_%s", hdr + 5);
 			strcpy(city, namebuf);
 			RegisterStatusText(namebuf, langName, 0);
 		}
@@ -509,7 +505,7 @@ int d2_RunChooseCityDialog(int unused, int network)
 						if (idx != -1) {
 							d2_SetForm(win2, 1);
 							io_AppendText((char*) (idx));
-							io_AppendText(str_dollar_A);
+							io_AppendText("$A");
 							io_AppendText((char*) (idx + 1));
 						}
 						d3_SetObjectVisible(sel, 0);

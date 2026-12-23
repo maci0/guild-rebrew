@@ -13,7 +13,7 @@ int d2_GetBmpBitDepth(const char* name)
 	unsigned char hdr[40];
 	void* f;
 
-	f = fopen(name, str_rb);
+	f = fopen(name, "rb");
 	if (f != 0) {
 		fseek(f, 14, 0);
 		fread(hdr, 1, 40, f);

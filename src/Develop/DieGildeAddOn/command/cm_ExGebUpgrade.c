@@ -7,12 +7,9 @@
 
 #include <stdio.h>
 #include <string.h>
-extern char str_Effekte_geb_upgrade_esc[24];
-extern char str_sgebaeude_s_c_ogr[22];
 extern void* vfs_RootDir;
 extern char d3_CurrentSeason;
 extern float d3_UnitAxisVectors[3];
-extern char str_sgebaeude_s_ogr[19];
 typedef struct {
 	unsigned char kind;
 	char name;
@@ -83,7 +80,7 @@ int cm_ExGebUpgrade(char* upgradeCmd, char* replyData)
 	if (rec->kind == 0x1d) {
 		gv_UpgradeField((unsigned char*) upgradeBuilding);
 	}
-	*(int*) name = str_gb_prefix;
+	strcpy(name, "gb_");
 	strcat(name, &((BUILDING_UPGRADE_PROTO*) lpGebaeudePROT)[upgradeBuilding->type.u8].name);
 	_strupr(name + 2);
 	i = 0;
@@ -97,10 +94,10 @@ int cm_ExGebUpgrade(char* upgradeCmd, char* replyData)
 			}
 		}
 		else if (i != 0) {
-			sprintf(path, str_sgebaeude_s_c_ogr, d3_GroupsPath, name, (int) (char) (i + '@'));
+			sprintf(path, "%sgebaeude/*%s_%c.ogr", d3_GroupsPath, name, (int) (char) (i + '@'));
 		}
 		else {
-			sprintf(path, str_sgebaeude_s_ogr, d3_GroupsPath, name);
+			sprintf(path, "%sgebaeude/*%s.ogr", d3_GroupsPath, name);
 		}
 		if (vfs_ResolvePath(path, (int) vfs_RootDir, (int) vfs_RootDir, tmp) != 0) {
 			break;
@@ -138,7 +135,7 @@ int cm_ExGebUpgrade(char* upgradeCmd, char* replyData)
 		if (*(int*) (obj + 0x1ec) != 0 &&
 			d3_ComputeObjectBoundingSphere((char*) obj, (char*) d3_ActiveCamera, vec, &radius)) {
 			res = (radius * 1.8);
-			h = (int) evt_LoadGfxScript((int) str_Effekte_geb_upgrade_esc);
+			h = (int) evt_LoadGfxScript((int) "Effekte/geb_upgrade.esc");
 			if (h != 0) {
 				evt_CallScriptFunction((char*) h, 6, (int) vec[0], (int) vec[1], (int) vec[2], (int) radius, res, obj);
 				*(int*) (h + 0x104) = 0;

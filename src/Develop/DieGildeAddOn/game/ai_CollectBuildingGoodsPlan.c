@@ -37,7 +37,6 @@ typedef struct Lvl {
 extern char* lpObjektePROT;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char* lpGebaeudePROT;
-extern float flt_7_5;
 
 char* gm_QueryEntities(int, int, int, ...);
 char* gm_NextEntityQueryMatch(void);
@@ -312,7 +311,7 @@ void ai_CollectBuildingGoodsPlan(ENTITY_SLOT* entity, OBJECT_INSTANCE* prod, cha
 					continue;
 				}
 				ai_ResourceRequests[i].allocated =
-					(((float) gm_GetBuildingTechEffect(entity->home_building.p, 0xb, 1) * 0.01f + 1.0f) * flt_7_5 +
+					(((float) gm_GetBuildingTechEffect(entity->home_building.p, 0xb, 1) * 0.01f + 1.0f) * 7.5f +
 					 (float) ai_ResourceRequests[i].allocated);
 			}
 		}
@@ -327,7 +326,7 @@ void ai_CollectBuildingGoodsPlan(ENTITY_SLOT* entity, OBJECT_INSTANCE* prod, cha
 					continue;
 				}
 				ai_ResourceRequests[i].allocated =
-					(((float) gm_GetBuildingTechEffect(entity->home_building.p, 0xb, 1) * 0.01f + 1.0f) * flt_7_5 +
+					(((float) gm_GetBuildingTechEffect(entity->home_building.p, 0xb, 1) * 0.01f + 1.0f) * 7.5f +
 					 (float) ai_ResourceRequests[i].allocated);
 			}
 		}
@@ -342,7 +341,7 @@ void ai_CollectBuildingGoodsPlan(ENTITY_SLOT* entity, OBJECT_INSTANCE* prod, cha
 					continue;
 				}
 				ai_ResourceRequests[i].allocated =
-					(((float) gm_GetBuildingTechEffect(entity->home_building.p, 0xb, 1) * 0.01f + 1.0f) * flt_7_5 +
+					(((float) gm_GetBuildingTechEffect(entity->home_building.p, 0xb, 1) * 0.01f + 1.0f) * 7.5f +
 					 (float) ai_ResourceRequests[i].allocated);
 			}
 		}

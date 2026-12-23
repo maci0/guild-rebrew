@@ -34,7 +34,6 @@ int d2_ClearAndScrollSubform(int form, int stage, int textStage)
 }
 #else
 extern char g_1016198[];
-extern char s_6811b0[];
 
 /* ADDRESS: GOLDDETL 0x005adcd0 */
 int d2_ClearAndScrollSubform(int dlg, int sel, int alt)
@@ -44,13 +43,13 @@ int d2_ClearAndScrollSubform(int dlg, int sel, int alt)
 
 	d2_SetForm(dlg, sel);
 	prev = ((int (*)[243]) g_1016198)[d2_CurrentWindowId][0];
-	io_AppendText(s_6811b0);
+	io_AppendText("$C");
 	d2_ClearWindowChildren(d2_CurrentWindowId, 1);
 	if (alt != -1) {
 		((int (*)[243]) g_1016198)[d2_CurrentWindowId][0] = 0;
 		old = d2_CurrentWindowId;
 		d2_SetForm(dlg, alt);
-		io_AppendText(s_6811b0);
+		io_AppendText("$C");
 		d2_AddWindowScrollButtons(-1, -1, d2_CurrentWindowId, old, 0x767);
 		d2_SetForm(dlg, sel);
 		return 0;

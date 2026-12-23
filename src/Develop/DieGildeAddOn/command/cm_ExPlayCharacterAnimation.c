@@ -13,7 +13,7 @@ int cm_ExPlayCharacterAnimation(void* s, char* out)
 	char buf[0x80];
 	int r;
 
-	sprintf(buf, str_sp_fmt_i, *(int*) ((char*) s + 0x10));
+	sprintf(buf, "sp_%i", *(int*) ((char*) s + 0x10));
 	r = ch_FindCharacterByName(buf);
 	if (r == 0) {
 		return 2;

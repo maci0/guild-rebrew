@@ -6,8 +6,6 @@
 extern int* rd_SupermapSceneSource;
 extern char d3_Universes[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char s_681664[];
-extern char s_681658[];
 
 char* d3sm_CreateMap(int* floor, int n, int mode);
 void d3sm_Destroy(char* p);
@@ -84,10 +82,10 @@ int rd_ConnectBuildingToSupermap(int sceneObjectArg, int typeIdArg)
 		strcpy(name, (char*) SUPERMAP->scene + 0x7e24 + k * 0x40);
 #endif
 		_strupr(name);
-		if (strstr(name, s_681664) != 0) {
+		if (strstr(name, "EINFACHER_WEG") != 0) {
 			SUPERMAP->nodeKindB = k;
 		}
-		if (strstr(name, s_681658) != 0) {
+		if (strstr(name, "PRUNK_WEG") != 0) {
 			SUPERMAP->nodeKindA = k;
 		}
 	}

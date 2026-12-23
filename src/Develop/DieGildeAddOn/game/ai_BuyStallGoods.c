@@ -4,10 +4,8 @@
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
 
 #include <string.h>
-extern char str_upgrade_meister_ai[19];
 extern char* lpObjektePROT;
-extern float flt_0_005, flt_128_0, flt_0_75;
-extern char str_renovieren[];
+static const float flt_0_005 = 0.005f;
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 extern int lpGebaeudePROT;
@@ -86,10 +84,10 @@ void ai_BuyStallGoods(ENTITY_SLOT* actor)
 	}
 	if (gm_GetEntityMood((unsigned char*) p) < gm_RandomMod(0x14) + 0x4b) {
 		amountf = (float) gm_CalculateGebaeudeValue(actor->home_building.s32, 100) * flt_0_005 * flt_0_005;
-		if (flt_128_0 > amountf) {
+		if (128.0f > amountf) {
 			amountf = 128.0f;
 		}
-		if ((float) actor->ai_spending_budget * flt_0_75 > amountf) {
+		if ((float) actor->ai_spending_budget * 0.75f > amountf) {
 			memset(pkt1, 0, 0xf8);
 			p = actor->home_building.p;
 			pkt1[4] = 0x1c;
@@ -99,7 +97,7 @@ void ai_BuyStallGoods(ENTITY_SLOT* actor)
 			((HE_MESSAGE_HEADER*) pkt1)->f_8.s32 = ((ENTITY_RECORD*) ENTITY_TABLE_BASE)[slot].entity_id;
 			*(int*) (pkt1 + 0x58) = *(int*) (p + 1);
 			*(int*) (pkt1 + 0x5c) = 100 - p[0x5c];
-			cm_SendLogAction(str_renovieren);
+			cm_SendLogAction("renovieren");
 			p = actor->home_building.p;
 			cm_RequestMoveCredits(
 				-1,
@@ -108,7 +106,7 @@ void ai_BuyStallGoods(ENTITY_SLOT* actor)
 				amountf
 			);
 			cm_SendCopyEntityData(pkt1);
-			cm_SendTraceEnd(str_renovieren);
+			cm_SendTraceEnd("renovieren");
 			slot = *(unsigned short*) (actor->home_building.p + 0x27);
 			other = gm_GetEntityTableEntry((char*) (gm_EntitySlotTable + 0x21c * slot));
 			if (other != 0) {
@@ -202,7 +200,7 @@ have:
 			if (other != 0) {
 				other->f_40 = other->f_40 + amount;
 			}
-			cm_SendLogAction(str_upgrade_meister_ai);
+			cm_SendLogAction("upgrade_meister_ai");
 			building = (BUILDING_RECORD*) actor->home_building.p;
 			cm_RequestMoveCredits(
 				-1,
@@ -211,7 +209,7 @@ have:
 				amount
 			);
 			cm_SendCopyEntityData(pkt2);
-			cm_SendTraceEnd(str_upgrade_meister_ai);
+			cm_SendTraceEnd("upgrade_meister_ai");
 			actor->ai_spending_budget = actor->ai_spending_budget - amount;
 		}
 	}

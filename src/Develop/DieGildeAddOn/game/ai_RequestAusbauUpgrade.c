@@ -6,7 +6,6 @@
 
 #include <string.h>
 extern pos14_7f4c00 gm_GameTime;
-extern char str_AI_kapazitaet[];
 
 unsigned short gm_RandomMod(int n);
 struct unit;
@@ -50,7 +49,7 @@ void ai_RequestAusbauUpgrade(char* slot, ENTITY_SLOT* entity, int chance)
 	*(int*) (msg + 0x58) = *(int*) (slot + 2);
 	*(int*) (msg + 0x5c) = 1;
 	*(int*) (msg + 0x64) = 1;
-	cm_SendLogAction((int) str_AI_kapazitaet);
+	cm_SendLogAction((int) "AI-kapazit\xe4t");
 	cm_SendCopyEntityData((int) msg);
 	cm_RequestMoveCredits(
 		-1,
@@ -59,6 +58,6 @@ void ai_RequestAusbauUpgrade(char* slot, ENTITY_SLOT* entity, int chance)
 		0x3200
 	);
 	entity->ai_spending_budget += -0x3200;
-	cm_SendTraceEnd((int) str_AI_kapazitaet);
+	cm_SendTraceEnd((int) "AI-kapazit\xe4t");
 	entity->f_1c8.u32 |= 8;
 }

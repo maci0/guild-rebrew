@@ -4,7 +4,6 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
 
 #include <string.h>
-extern char str_sbs_AddVar[11];
 
 char* sbs_FindSet(char* set_name);
 
@@ -19,7 +18,7 @@ int sbs_CreateSet(char* set_name)
 	}
 	last_set = sbs_GetLastSet();
 	if (last_set != 0) {
-		new_set = m_alloc(sizeof(SBS_SET_RECORD), str_sbs_AddVar);
+		new_set = m_alloc(sizeof(SBS_SET_RECORD), "sbs_AddVar");
 		last_set->next_set.p = new_set;
 		if (new_set != 0) {
 			int zero_byte_count = sizeof(SBS_SET_RECORD);
@@ -68,7 +67,7 @@ int sbs_CreateSet(char* set_name)
 	}
 	else {
 		char* zero_destination;
-		new_set = m_alloc(sizeof(SBS_SET_RECORD), str_sbs_AddVar);
+		new_set = m_alloc(sizeof(SBS_SET_RECORD), "sbs_AddVar");
 		zero_destination = new_set;
 		if (new_set != 0) {
 			int zero_byte_count = sizeof(SBS_SET_RECORD);

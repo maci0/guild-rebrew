@@ -38,7 +38,6 @@ extern unsigned char* cut_BlackFadeOverlay;
 extern unsigned char* lpGebaeudePROT;
 extern int he_SalonSceneFlags;
 extern char ch_SceneBusyTable[];
-extern char str_BLACK[];
 
 int d2_ClearSurface(int);
 void d2_ReleaseOverlaySprite(unsigned char*);
@@ -114,7 +113,7 @@ void cut_SwitchEntityScene(unsigned char* entity, unsigned int sceneId)
 		if (cut_BlackFadeOverlay) {
 			d2_ReleaseOverlaySprite(cut_BlackFadeOverlay);
 			cut_BlackFadeOverlay = 0;
-			d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, str_BLACK, 0x5a, 0xa);
+			d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, "BLACK", 0x5a, 0xa);
 		}
 	}
 	else {
@@ -159,7 +158,7 @@ void cut_SwitchEntityScene(unsigned char* entity, unsigned int sceneId)
 		if (cut_BlackFadeOverlay) {
 			d2_ReleaseOverlaySprite(cut_BlackFadeOverlay);
 			cut_BlackFadeOverlay = 0;
-			d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, str_BLACK, 0x5a, 0xa);
+			d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, "BLACK", 0x5a, 0xa);
 		}
 	}
 }

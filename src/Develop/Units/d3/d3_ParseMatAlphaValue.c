@@ -11,6 +11,6 @@ void d3_ParseMatAlphaValue(int unused, char* p)
 	unsigned char v;
 
 	(void) unused;
-	v = atoi(strtok(0, str_space));
+	v = atoi(strtok(0, " "));
 	((char*) *(int*) (p + 0x10))[*(int*) (p + 8) * 0xe0 + 0xc1] = v;
 }

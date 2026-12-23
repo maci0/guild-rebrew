@@ -66,7 +66,7 @@ int ai_SelectThemaPredigt(char* actorEntity, char* sermonObj)
 				if (pick != 0) {
 					f = gm_CalcEntityFavor(*(unsigned short*) actorEntity, ((ENTITY_SLOT*) pick)->entity_index.u16, 1);
 					r = gm_RandomMod(0x1e);
-					if ((float) r + flt_40_0 > f) {
+					if ((float) r + 40.0f > f) {
 						break;
 					}
 					pick = 0;
@@ -86,7 +86,7 @@ int ai_SelectThemaPredigt(char* actorEntity, char* sermonObj)
 				1,
 				&code,
 				0.0f,
-				(float) gm_RandomMod(0x1e) + flt_40_0,
+				(float) gm_RandomMod(0x1e) + 40.0f,
 				(unsigned short*) &pos
 			) == 0) {
 			goto other;

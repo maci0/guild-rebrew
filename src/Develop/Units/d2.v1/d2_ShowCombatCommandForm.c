@@ -1,4 +1,3 @@
-extern char str_Cutscenes_combat_cmd[21];
 extern int d2_CombatCommandFormId;
 int d2_DestroyForm(int);
 char d3_GetObjectScreenRect(char*, int*);
@@ -18,6 +17,6 @@ void d2_ShowCombatCommandForm(int unused, void* object)
 	if (d3_GetObjectScreenRect((char*) *(int*) ((char*) *(int*) ((char*) object + 0x184) + 0x34), info) != 0) {
 		cx = info[0] + 0x30;
 		cy = info[1] - 0x1e;
-		d2_CombatCommandFormId = d2_LoadForm(cx, cy, str_Cutscenes_combat_cmd);
+		d2_CombatCommandFormId = d2_LoadForm(cx, cy, "Cutscenes\\combat_cmd");
 	}
 }

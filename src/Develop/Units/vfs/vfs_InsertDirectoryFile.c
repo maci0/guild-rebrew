@@ -40,7 +40,7 @@ typedef struct VFS_DIR {
 /* Native Gold directory-tree, pool and helper entry views. */
 #define g_vfs_root (*(VFS_DIR**) &vfs_RootDir)
 #define vfs_ServerItemPool vfs_ItemPool
-extern const char str_dot_BIN5[];
+static const char vfs_ArchiveExtensions[][6] = {".BIN5", ".BIN4", ".BIN3", ".BIN2", ".BIN1", ".BIN0", ".BIN"};
 VFS_FILE* vfs_FindFile(const char*, VFS_DIR*, VFS_DIR**, char);
 char* vfs_BuildDirPath(VFS_DIR*, VFS_DIR*, char*);
 
@@ -242,13 +242,13 @@ void vfs_AddFile(
 			if (it->source != 0) {
 				vfs_BuildDirPath(it->source, g_vfs_root, old_path);
 				*strrchr(old_path, '/') = 0;
-				strcat(old_path, str_dot_BIN5 + it->archive * 6);
+				strcat(old_path, vfs_ArchiveExtensions[it->archive]);
 				strcat(old_path, " ");
 			}
 			if (source != 0) {
 				vfs_BuildDirPath(source, g_vfs_root, new_path);
 				*strrchr(new_path, '/') = 0;
-				strcat(new_path, str_dot_BIN5 + archive * 6);
+				strcat(new_path, vfs_ArchiveExtensions[archive]);
 			}
 			sprintf(msg, "vfs: name collision: \"%s%s\" %s%s", dir_path, name, old_path, new_path);
 			if (offset > it->offset || offset == (unsigned int) -1 || archive < it->archive) {

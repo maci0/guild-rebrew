@@ -76,8 +76,8 @@ int gm_HandleEntityMsg18(unsigned int* request)
 		}
 	}
 	v = gm_RandomMod(4);
-	d = (double) v + dbl_2_0;
-	n = (((double) gm_CalcPersonWealth(ent->entity_index.u16) * d) * dbl_0_01);
+	d = (double) v + 2.0;
+	n = (((double) gm_CalcPersonWealth(ent->entity_index.u16) * d) * 0.01);
 	io_FormatTextBuffer(buf, *(unsigned short*) ((char*) request + 4) + 0x12e7, n);
 	he_PostEntityMessage(ent->entity_id.s32, ent->entity_id.s32, buf, strlen(buf) > 0x100, 0x603, 0);
 	cm_RequestTransferCurrencyNoKill(-1, *(int*) request, gm_ActiveTownIndex, n);

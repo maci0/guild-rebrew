@@ -5,8 +5,6 @@
 #include "Develop/Units/vfs/vfs.h"
 extern char* txt_TextEntries[];
 /* clang-format on */
-extern char str_gate[5];
-extern char str_s_s[6];
 
 unsigned short* gm_NextEntityQueryMatch(void);
 void* gm_QueryEntities(int, int, ...);
@@ -58,7 +56,7 @@ void d3_DrawBuildingUpgradeLabel(char* sceneNode)
 		}
 		ownerRec = d2_VisitedBuilding;
 	}
-	if (strstr(sceneNode, str_gate) == 0) {
+	if (strstr(sceneNode, "gate") == 0) {
 		return;
 	}
 	strcpy(key, sceneNode + 0x10);
@@ -88,7 +86,7 @@ found:
 		if ((int) sv_SelectedBuilding != 0) {
 			sprintf(
 				value,
-				str_s_s,
+				"%s %s",
 				*(char**) ((int) *(unsigned short*) (int) sv_SelectedBuilding * 8 + UPGRADE_TYPE_NAMES),
 				*(char**) UPGRADE_14A5530
 			);
@@ -96,14 +94,14 @@ found:
 		else {
 			sprintf(
 				value,
-				str_s_s,
+				"%s %s",
 				*(char**) (UPGRADE_BUILDING_NAMES + *(unsigned char*) ownerRec * 0x38),
 				*(char**) UPGRADE_14A5530
 			);
 		}
 	}
 	else {
-		sprintf(value, str_s_s, *(char**) ((int) *hit * 8 + UPGRADE_TYPE_NAMES), txt_HoverEnterBuildingHint);
+		sprintf(value, "%s %s", *(char**) ((int) *hit * 8 + UPGRADE_TYPE_NAMES), txt_HoverEnterBuildingHint);
 	}
 	if (d3_GetObjectScreenRect(sceneNode, rc)) {
 #if defined(REBREW_GOLD)

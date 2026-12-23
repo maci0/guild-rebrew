@@ -15,7 +15,7 @@ int cm_ExCancelCharacterActions(CM_CANCEL_CHARACTER_ACTIONS_CMD* command, char* 
 	char buf[0x80];
 	char* character;
 
-	sprintf(buf, str_sp_fmt_i, command->character_id);
+	sprintf(buf, "sp_%i", command->character_id);
 	character = ch_FindCharacterByName(buf);
 	if (character == 0) {
 		return 2;

@@ -1,7 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern char str_Gesetze_Antrag_Fehler[];
-extern char str_CEingabefehler_Quick_and_Dirty[];
 int d2_LoadForm(int, int, char*);
 void d2_CenterDialogWindows(int);
 void d2_SetForm(int, int);
@@ -15,14 +13,14 @@ void d2_ShowApplicationError(char* text)
 {
 	int h;
 
-	h = d2_LoadForm(0, 0, str_Gesetze_Antrag_Fehler);
+	h = d2_LoadForm(0, 0, "Gesetze\\Antrag_Fehler");
 	d2_CenterDialogWindows(h);
 	d2_SetForm(h, 1);
 	if (text != 0) {
 		io_AppendText(text);
 	}
 	else {
-		io_AppendText(str_CEingabefehler_Quick_and_Dirty);
+		io_AppendText("$CEingabefehler: Quick and Dirty .....");
 	}
 	do {
 		if (io_RightButtonReleased != 0) {

@@ -4,7 +4,6 @@
 
 #include <stdlib.h>
 #include <string.h>
-extern char str_d3t_SnowFlakeList[18];
 
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 
@@ -51,10 +50,6 @@ typedef struct {
 	int f6c;
 } D3_SNOW_EFFECT;
 
-extern float flt_inv_65534;
-extern float flt_0_01_over_32767;
-extern float flt_0_025;
-extern float flt_2500_0;
 enum {
 	D3_SNOW_OPTION_SET_COUNT = 0,
 	D3_SNOW_OPTION_SET_COUNT_TRANSITION = 1,
@@ -88,7 +83,7 @@ void d3_SetSnowEffectOptions(int* effect, int optionCount, ...)
 		case D3_SNOW_OPTION_SET_COUNT_TRANSITION:
 			if (*++optionCursor >= snowEffect->cap) {
 				k = *optionCursor + 100;
-				resizedFlakes = m_alloc(k * sizeof(D3_SNOW_FLAKE), str_d3t_SnowFlakeList);
+				resizedFlakes = m_alloc(k * sizeof(D3_SNOW_FLAKE), "d3t:SnowFlakeList");
 				if (resizedFlakes == 0) {
 					return;
 				}
@@ -101,12 +96,12 @@ void d3_SetSnowEffectOptions(int* effect, int optionCount, ...)
 					k -= snowEffect->count;
 					remaining = k;
 					do {
-						flake->x = ((float) rand() * flt_inv_32767 - flt_0_5) * 2.0f;
-						flake->y = ((float) rand() * flt_inv_32767 - flt_0_5) * 2.0f;
-						flake->z = ((float) rand() * flt_inv_32767 - flt_0_5) * 2.0f;
-						flake->speed = (float) rand() * flt_inv_65534 + flt_0_75;
-						flake->drift_a = (float) rand() * flt_0_01_over_32767 + flt_0_025;
-						flake->drift_b = (float) rand() * flt_0_01_over_32767 + flt_0_025;
+						flake->x = ((float) rand() * 3.051851e-5f - 0.5f) * 2.0f;
+						flake->y = ((float) rand() * 3.051851e-5f - 0.5f) * 2.0f;
+						flake->z = ((float) rand() * 3.051851e-5f - 0.5f) * 2.0f;
+						flake->speed = (float) rand() * 1.5259255e-5f + 0.75f;
+						flake->drift_a = (float) rand() * 3.051851e-7f + 0.025f;
+						flake->drift_b = (float) rand() * 3.051851e-7f + 0.025f;
 						flake++;
 					} while (--remaining);
 				}
@@ -131,7 +126,7 @@ void d3_SetSnowEffectOptions(int* effect, int optionCount, ...)
 			break;
 		case D3_SNOW_OPTION_RAISE_LIMIT:
 			optionMode = *++optionCursor;
-			snowEffect->limit54 = MAX(snowEffect->limit54, (float) optionMode * flt_2500_0);
+			snowEffect->limit54 = MAX(snowEffect->limit54, (float) optionMode * 2500.0f);
 			break;
 		}
 		optionIndex++;
@@ -143,7 +138,6 @@ void d3_SetSnowEffectOptions(int* effect, int optionCount, ...)
 
 #include <stdlib.h>
 #include <string.h>
-extern char str_d3t_SnowFlakeList[18];
 
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 
@@ -190,10 +184,6 @@ typedef struct {
 	int f6c;
 } D3_SNOW_EFFECT;
 
-extern float flt_inv_65534;
-extern float flt_0_01_over_32767;
-extern float flt_0_025;
-extern float flt_2500_0;
 enum {
 	D3_SNOW_OPTION_SET_COUNT = 0,
 	D3_SNOW_OPTION_SET_COUNT_TRANSITION = 1,
@@ -226,7 +216,7 @@ void d3_SetSnowEffectOptions(D3_SNOW_EFFECT* snowEffect, int optionCount, ...)
 		case D3_SNOW_OPTION_SET_COUNT_TRANSITION:
 			if (*++optionCursor >= snowEffect->cap) {
 				k = *optionCursor + 100;
-				resizedFlakes = m_alloc(k * sizeof(D3_SNOW_FLAKE), str_d3t_SnowFlakeList);
+				resizedFlakes = m_alloc(k * sizeof(D3_SNOW_FLAKE), "d3t:SnowFlakeList");
 				if (resizedFlakes == 0) {
 					return;
 				}
@@ -239,12 +229,12 @@ void d3_SetSnowEffectOptions(D3_SNOW_EFFECT* snowEffect, int optionCount, ...)
 					k -= snowEffect->count;
 					remaining = k;
 					do {
-						flake->x = ((float) rand() * flt_inv_32767 - flt_0_5) * 2.0f;
-						flake->y = ((float) rand() * flt_inv_32767 - flt_0_5) * 2.0f;
-						flake->z = ((float) rand() * flt_inv_32767 - flt_0_5) * 2.0f;
-						flake->speed = (float) rand() * flt_inv_65534 + flt_0_75;
-						flake->drift_a = (float) rand() * flt_0_01_over_32767 + flt_0_025;
-						flake->drift_b = (float) rand() * flt_0_01_over_32767 + flt_0_025;
+						flake->x = ((float) rand() * 3.051851e-5f - 0.5f) * 2.0f;
+						flake->y = ((float) rand() * 3.051851e-5f - 0.5f) * 2.0f;
+						flake->z = ((float) rand() * 3.051851e-5f - 0.5f) * 2.0f;
+						flake->speed = (float) rand() * 1.5259255e-5f + 0.75f;
+						flake->drift_a = (float) rand() * 3.051851e-7f + 0.025f;
+						flake->drift_b = (float) rand() * 3.051851e-7f + 0.025f;
 						flake++;
 					} while (--remaining);
 				}
@@ -269,7 +259,7 @@ void d3_SetSnowEffectOptions(D3_SNOW_EFFECT* snowEffect, int optionCount, ...)
 			break;
 		case D3_SNOW_OPTION_RAISE_LIMIT:
 			optionMode = *++optionCursor;
-			snowEffect->limit54 = MAX(snowEffect->limit54, (float) optionMode * flt_2500_0);
+			snowEffect->limit54 = MAX(snowEffect->limit54, (float) optionMode * 2500.0f);
 			break;
 		}
 		optionIndex++;

@@ -28,10 +28,6 @@ extern unsigned char hst_HistoryTextActive; /* 0x006f0724 */
 /* clang-format on */
 
 int hst_HistoryTextBase = 0xffffffff;
-extern char str_hst_ParseText_Fake_1st_Pass_failed_Syntax_Er
-	[]; /* hst_ParseText_Fake_1st_Pass() failed: Syntax Error in Label %i */
-extern char
-	str_hst_ParseText_Fake_1st_Pass_failed_Label_i_i[]; /* hst_ParseText_Fake_1st_Pass() failed: Label %i is too long */
 
 int sprintf(char*, const char*, ...);
 
@@ -98,7 +94,7 @@ int hst_ParseText_Fake_1st_Pass(char* out, int id)
 			return 0;
 		}
 		if (strlen(p) > 0x17c0) {
-			sprintf(msg, str_hst_ParseText_Fake_1st_Pass_failed_Label_i_i, id);
+			sprintf(msg, "hst_ParseText_Fake_1st_Pass() failed: Label %i is too long", id);
 			return 0;
 		}
 		strncpy(buf, p, 0x17c0);
@@ -110,7 +106,11 @@ int hst_ParseText_Fake_1st_Pass(char* out, int id)
 	while (*p != 0) {
 		if (*p == '[') {
 			if (open != 0) {
-				sprintf(msg, str_hst_ParseText_Fake_1st_Pass_failed_Syntax_Er, id - hst_HistoryTextBase);
+				sprintf(
+					msg,
+					"hst_ParseText_Fake_1st_Pass() failed: Syntax Error in Label %i",
+					id - hst_HistoryTextBase
+				);
 				return 0;
 			}
 			open = p;
@@ -118,7 +118,11 @@ int hst_ParseText_Fake_1st_Pass(char* out, int id)
 		}
 		else if (*p == '#') {
 			if (open == 0 || hash != 0) {
-				sprintf(msg, str_hst_ParseText_Fake_1st_Pass_failed_Syntax_Er, id - hst_HistoryTextBase);
+				sprintf(
+					msg,
+					"hst_ParseText_Fake_1st_Pass() failed: Syntax Error in Label %i",
+					id - hst_HistoryTextBase
+				);
 				return 0;
 			}
 			hash = p;
@@ -126,7 +130,11 @@ int hst_ParseText_Fake_1st_Pass(char* out, int id)
 		}
 		else if (*p == ']') {
 			if (open == 0 || hash == 0) {
-				sprintf(msg, str_hst_ParseText_Fake_1st_Pass_failed_Syntax_Er, id - hst_HistoryTextBase);
+				sprintf(
+					msg,
+					"hst_ParseText_Fake_1st_Pass() failed: Syntax Error in Label %i",
+					id - hst_HistoryTextBase
+				);
 				return 0;
 			}
 			memmove(p, p + 1, strlen(p + 1) + 1);
@@ -140,7 +148,7 @@ int hst_ParseText_Fake_1st_Pass(char* out, int id)
 		}
 	}
 	if (open != 0 || hash != 0) {
-		sprintf(msg, str_hst_ParseText_Fake_1st_Pass_failed_Syntax_Er, id - hst_HistoryTextBase);
+		sprintf(msg, "hst_ParseText_Fake_1st_Pass() failed: Syntax Error in Label %i", id - hst_HistoryTextBase);
 		return 0;
 	}
 	sprintf(out, "%s", buf);
@@ -295,7 +303,6 @@ Slot* hst_ParseCommandline_1st_Pass(int id)
 #include "client_table_names.h"
 #include "Develop/Units/vfs/txt_text_entries.h"
 /* clang-format on */
-extern char str_SET_cmd[5];
 
 /* Inferred helper name; the operand-homed fill is the reviewed original
  * inline assembly (see .scratch/sol/RULES.md, inline fill/copy block). */
@@ -397,7 +404,7 @@ int hst_ParseCommandline_2nd_Pass(int textRef)
 		strcpy(label, (char*) textRef);
 	}
 
-	if (*(int*) (label + 1) != *(int*) str_SET_cmd && *(int*) (label + 1) != hst_CommandTagFourcc) {
+	if (*(int*) (label + 1) != *(int*) "_SET" && *(int*) (label + 1) != hst_CommandTagFourcc) {
 		p = label;
 	}
 	else {
@@ -482,7 +489,6 @@ int hst_ParseCommandline_2nd_Pass(int textRef)
 #undef HST_COMMAND_CALLBACKS
 #if defined(REBREW_GOLDDETL)
 #undef hst_CommandlineErrorFlag
-#undef str_SET_cmd
 #undef hst_CommandTagFourcc
 #undef hst_HistoryTextBase
 #undef hst_CommandNames

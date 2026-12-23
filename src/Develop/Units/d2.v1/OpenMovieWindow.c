@@ -4,7 +4,6 @@
 #include <string.h>
 #include <windows.h>
 /* clang-format on */
-extern char str_hwnd_ungueltig_filename_s_HWND_d[37];
 
 typedef struct Com Com;
 
@@ -111,7 +110,7 @@ int OpenMovieWindow(char* name, void* hwnd, void* inst, int x, int y, int w, int
 	char msg[0x100];
 
 	result = 0;
-	fp = fopen(name, (char*) str_rb);
+	fp = fopen(name, "rb");
 	if (fp != (FILE*) 0) {
 		fclose(fp);
 		if (hwnd == (void*) 0) {
@@ -299,7 +298,7 @@ int OpenMovieWindow(char* name, void* hwnd, void* inst, int x, int y, int w, int
 			}
 		}
 		else {
-			sprintf(msg, str_hwnd_ungueltig_filename_s_HWND_d, name, hwnd);
+			sprintf(msg, "hwnd ung\xfcltig !\nfilename: %s\nHWND:%d", name, hwnd);
 		}
 	}
 	return result;

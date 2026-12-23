@@ -53,7 +53,6 @@ float d3_SignedPlanarAngle(float* a, float* b)
 	return acos(second[0] * first[0] + (second[2] * first[2] + second[1] * first[1])) - g_5eb838;
 }
 #else
-extern double dbl_two_pi;
 
 /* ADDRESS: GOLDTL 0x00451380 */
 /* ADDRESS: GOLDDETL 0x00446f60 */
@@ -91,6 +90,6 @@ float d3_SignedPlanarAngle(float* vecA, float* vecB)
 	if (cross > 0.0f) {
 		return (-asin(vb[2] * va[2] + vb[1] * va[1] + vb[0] * va[0]));
 	}
-	return (asin(vb[2] * va[2] + vb[1] * va[1] + vb[0] * va[0]) - dbl_two_pi);
+	return (asin(vb[2] * va[2] + vb[1] * va[1] + vb[0] * va[0]) - 6.2831855f);
 }
 #endif

@@ -1,11 +1,8 @@
 #include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
-extern char str_NACHRICHTEN_HS_54[];
-extern char str_ob_s[];
-extern char str_NACHRICHTEN_HS_53[];
-#include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/client_types.h"
 
 #include <stdio.h>
@@ -177,7 +174,7 @@ void he_RunUpgradeDummy(char* o)
 				}
 				strcpy(tmp, (char*) src + 1);
 				_strupr(tmp);
-				sprintf(name, (char*) &str_ob_s, tmp);
+				sprintf(name, "ob_%s", tmp);
 				io_FormatTextBuffer(buf, 0x1c2b, e, ((HE_ACTION_RECORD*) o)->f_ac.u16 * 2 + 0x9a8);
 				he_MessageBoxQuickjump(
 					*&((ENTITY_RECORD*) &gm_EntitySlotTable)[e->slot_index.u16].entity_id,
@@ -188,7 +185,7 @@ void he_RunUpgradeDummy(char* o)
 					e->entity_id.s32,
 					((HE_ACTION_RECORD*) o)->f_b0,
 					name,
-					(char*) &str_NACHRICHTEN_HS_53
+					"_NACHRICHTEN_HS_53"
 				);
 			}
 			else {
@@ -209,7 +206,7 @@ void he_RunUpgradeDummy(char* o)
 					e->entity_id.s32,
 					-1,
 					0,
-					(char*) &str_NACHRICHTEN_HS_54
+					"_NACHRICHTEN_HS_54"
 				);
 			}
 			rec[0x13] |= 0xa0;

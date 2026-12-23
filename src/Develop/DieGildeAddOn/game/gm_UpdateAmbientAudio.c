@@ -36,26 +36,6 @@ extern unsigned char* lpGebaeudePROT;
 extern char gm_AmbientLogBuf;
 extern char g_681820[];
 
-extern char s_689e18[];
-extern char s_689e68[];
-extern char s_689dfc[];
-extern char s_689ddc[];
-extern char s_689dc0[];
-extern char s_689f48[];
-extern char s_689ee8[];
-extern char s_689fac[];
-extern char s_68a0d0[];
-extern char s_68a0c4[];
-extern char s_68a09c[];
-extern char s_689ff0[];
-extern char s_68a03c[];
-extern char s_68a070[];
-extern char s_689ee0[];
-extern char s_689ed4[];
-extern char s_689ec8[];
-extern char s_689ebc[];
-extern char s_68a124[];
-
 #define flt_64 (64.0f)
 #define flt_time_scale (0.0005f)
 
@@ -104,7 +84,7 @@ void gm_UpdateAmbientAudio(void)
 				if (1.0f < (float) rand() * 3.0518509447574615e-05f + *(float*) (g_681820 + offset)) {
 					sb_PlayVoice(
 						0,
-						s_68a124,
+						"Voegel_s",
 						rand() % *(int*) (g_681820 + 0x8 + gm_AmbientLastSeason * 100) + 1,
 						0x3f,
 						((*(float*) (g_681820 + 0x4 + offset)) * 127.0f),
@@ -115,7 +95,7 @@ void gm_UpdateAmbientAudio(void)
 				if (rand() % 10 > 6) {
 					sb_PlayVoice(
 						0,
-						s_68a124,
+						"Voegel_s",
 						rand() % *(int*) (g_681820 + 0x8 + gm_AmbientLastSeason * 100) + 1,
 						0x3f,
 						(*(float*) (g_681820 + 0x4 + gm_AmbientLastSeason * 100) * 127.0f),
@@ -131,20 +111,35 @@ void gm_UpdateAmbientAudio(void)
 			metric >= 100) {
 			if (metric > 0x64 || gm_AmbientLastSeason == 3) {
 				if (gm_AmbientSecondaryVoice != 0) {
-					sprintf(&gm_AmbientLogBuf, s_689f48, gm_AmbientSecondaryVoice);
+					sprintf(
+						&gm_AmbientLogBuf,
+						"hpLocustsPerm stopped, reason: numDropsModifier > 100 || s_season == GM_WINTER ! Handlevalue "
+						"is %x",
+						gm_AmbientSecondaryVoice
+					);
 					sb_StopVoice(gm_AmbientSecondaryVoice, 0);
 					*(int*) ((char*) gm_AmbientSecondaryVoice + 0x18) = 0;
 					gm_AmbientSecondaryVoice = 0;
 				}
 				if (gm_AmbientPrimaryVoice != 0) {
-					sprintf(&gm_AmbientLogBuf, s_689ee8, gm_AmbientPrimaryVoice);
+					sprintf(
+						&gm_AmbientLogBuf,
+						"hpLocusts stopped, reason: numDropsModifier > 100 || s_season == GM_WINTER ! Handlevalue is "
+						"%x",
+						gm_AmbientPrimaryVoice
+					);
 					sb_StopVoice(gm_AmbientPrimaryVoice, 0);
 					*(int*) ((char*) gm_AmbientPrimaryVoice + 0x18) = 0;
 					gm_AmbientPrimaryVoice = 0;
 				}
 			}
 			else {
-				sprintf(&gm_AmbientLogBuf, s_689fac, gm_AmbientPrimaryVoice, gm_AmbientSecondaryVoice);
+				sprintf(
+					&gm_AmbientLogBuf,
+					"Adjusting Volume for hpLocusts (%x) and hpLocustsPerm (%x) !",
+					gm_AmbientPrimaryVoice,
+					gm_AmbientSecondaryVoice
+				);
 				if (gm_AmbientSecondaryVoice != 0) {
 					sb_SetVoiceVolume(
 						gm_AmbientSecondaryVoice,
@@ -172,42 +167,55 @@ void gm_UpdateAmbientAudio(void)
 				else {
 					i = 0;
 				}
-				sprintf(&gm_AmbientLogBuf, s_68a0d0, gm_AmbientPrimaryVoice, i);
+				sprintf(
+					&gm_AmbientLogBuf,
+					"About to trigger hpLocusts ! Handlevalue before triggering is %x, loopCount is %d.",
+					gm_AmbientPrimaryVoice,
+					i
+				);
 				gm_AmbientPrimaryVoice = sb_PlayVoice(
 					0,
-					s_68a0c4,
+					"Grillen_l",
 					rand() % *(int*) (g_681820 + 0x1c + gm_AmbientLastSeason * 100) + 2,
 					0x3f,
 					(f * *(float*) (g_681820 + 0x18 + gm_AmbientLastSeason * 100) * 127.0f),
 					0,
 					0
 				);
-				sprintf(&gm_AmbientLogBuf, s_68a09c, gm_AmbientPrimaryVoice);
+				sprintf(&gm_AmbientLogBuf, "hpLocusts triggered ! Handlevalue is %x", gm_AmbientPrimaryVoice);
 			}
 		join:
 			if (gm_AmbientLastSeason == 1) {
 				if (gm_AmbientSecondaryVoice == 0) {
 					gm_AmbientSecondaryVoice = sb_PlayVoice(
 						0,
-						s_68a0c4,
+						"Grillen_l",
 						0,
 						0x3f,
 						(int) (f * *(float*) (g_681820 + 0x18 + gm_AmbientLastSeason * 100) * 127.0f) >> 1,
 						0,
 						0
 					);
-					sprintf(&gm_AmbientLogBuf, s_68a070, gm_AmbientSecondaryVoice);
+					sprintf(&gm_AmbientLogBuf, "hpLocustsPerm triggered ! Handlevalue is %x", gm_AmbientSecondaryVoice);
 				}
 				else {
 					sb_SetVoiceVolume(
 						gm_AmbientSecondaryVoice,
 						(int) (f * *(float*) (g_681820 + 0x18 + gm_AmbientLastSeason * 100) * 127.0f) >> 1
 					);
-					sprintf(&gm_AmbientLogBuf, s_68a03c, gm_AmbientSecondaryVoice);
+					sprintf(
+						&gm_AmbientLogBuf,
+						"hpLocustsPerm volume adjusted ! Handlevalue is %x",
+						gm_AmbientSecondaryVoice
+					);
 				}
 			}
 			else if (gm_AmbientSecondaryVoice != 0) {
-				sprintf(&gm_AmbientLogBuf, s_689ff0, gm_AmbientSecondaryVoice);
+				sprintf(
+					&gm_AmbientLogBuf,
+					"hpLocustsPerm stopped, reason: s_season != GM_SUMMER ! Handlevalue is %x",
+					gm_AmbientSecondaryVoice
+				);
 				sb_StopVoice(gm_AmbientSecondaryVoice, 0);
 				gm_AmbientSecondaryVoice = 0;
 				*(int*) ((char*) gm_AmbientSecondaryVoice + 0x18) =
@@ -220,7 +228,7 @@ void gm_UpdateAmbientAudio(void)
 			*(int*) (g_681820 + 0x60 + offset) = tickOrOffset;
 			offset = gm_AmbientLastSeason * 100;
 			if (1.0f < (float) rand() * 3.0518509447574615e-05f + *(float*) (g_681820 + offset)) {
-				sb_PlayVoice(0, s_689ee0, 1, 0x3f, (f * *(float*) (g_681820 + 0x54 + offset) * 127.0f), 0, 0);
+				sb_PlayVoice(0, "Bellt_s", 1, 0x3f, (f * *(float*) (g_681820 + 0x54 + offset) * 127.0f), 0, 0);
 			}
 		}
 		offset = gm_AmbientLastSeason * 100;
@@ -229,7 +237,7 @@ void gm_UpdateAmbientAudio(void)
 			*(int*) (g_681820 + 0x4c + offset) = tickOrOffset;
 			if (1.0f <
 				(float) rand() * 3.0518509447574615e-05f + *(float*) (g_681820 + 0x3c + gm_AmbientLastSeason * 100)) {
-				p = rand() % 10 < 5 ? s_689ed4 : s_689ec8;
+				p = rand() % 10 < 5 ? "Wiehern_s" : "Schnauben_s";
 				sb_PlayVoice(
 					0,
 					p,
@@ -249,7 +257,7 @@ void gm_UpdateAmbientAudio(void)
 			if (1.0f < (float) rand() * 3.0518509447574615e-05f + *(float*) (g_681820 + 0x28 + offset)) {
 				sb_PlayVoice(
 					0,
-					s_689ebc,
+					"Gackern_s",
 					rand() % *(int*) (g_681820 + 0x30 + gm_AmbientLastSeason * 100) + 1,
 					0x3f,
 					(f * *(float*) (g_681820 + 0x2c + offset) * 127.0f),
@@ -274,13 +282,21 @@ void gm_UpdateAmbientAudio(void)
 			gm_AmbientLastSeason = gm_GetSeason(&gm_GameTime);
 		}
 		if (gm_AmbientSecondaryVoice != 0) {
-			sprintf(&gm_AmbientLogBuf, s_689e68, gm_AmbientSecondaryVoice);
+			sprintf(
+				&gm_AmbientLogBuf,
+				"hpLocustsPerm stopped, reason: !(boden && snd_AmbientActive) ! Handlevalue is %x",
+				gm_AmbientSecondaryVoice
+			);
 			sb_StopVoice(gm_AmbientSecondaryVoice, 0);
 			*(int*) ((char*) gm_AmbientSecondaryVoice + 0x18) = 0;
 			gm_AmbientSecondaryVoice = 0;
 		}
 		if (gm_AmbientPrimaryVoice != 0) {
-			sprintf(&gm_AmbientLogBuf, s_689e18, gm_AmbientPrimaryVoice);
+			sprintf(
+				&gm_AmbientLogBuf,
+				"hpLocusts stopped, reason: !(boden && snd_AmbientActive) ! Handlevalue is %x",
+				gm_AmbientPrimaryVoice
+			);
 			sb_StopVoice(gm_AmbientPrimaryVoice, 0);
 			*(int*) ((char*) gm_AmbientPrimaryVoice + 0x18) = 0;
 			gm_AmbientPrimaryVoice = 0;
@@ -298,7 +314,7 @@ void gm_UpdateAmbientAudio(void)
 		p = (unsigned char*) sv_SelectedBuilding;
 		if (CAT == 0x16 && p != 0 && *(short*) p == 0x120) {
 			if (msx_ActiveAmbientTrackIdx == 0) {
-				msx_ActiveAmbientTrackIdx = msx_StartAmbientTrack(s_689dfc, 5);
+				msx_ActiveAmbientTrackIdx = msx_StartAmbientTrack("Athmos\\Athmo_Witshaus.mp3", 5);
 				return;
 			}
 			fv = (float) (ch_CountCharacters(d3_CurrentContextIndex, 0) * 9);
@@ -313,7 +329,7 @@ void gm_UpdateAmbientAudio(void)
 			fv = (float) (ch_CountCharacters(d3_CurrentContextIndex, 0) * 6);
 			fv = flt_64 < fv ? flt_64 : fv;
 			if (msx_ActiveAmbientTrackIdx == 0) {
-				msx_ActiveAmbientTrackIdx = msx_StartAmbientTrack(s_689ddc, fv);
+				msx_ActiveAmbientTrackIdx = msx_StartAmbientTrack("Athmos\\Athmo_Schreibstube.mp3", fv);
 				return;
 			}
 			msx_SetTrackVolume(msx_ActiveAmbientTrackIdx, fv);
@@ -325,7 +341,7 @@ void gm_UpdateAmbientAudio(void)
 			if (*(int*) ((char*) d2_VisitedBuilding + 0x95) == -1) {
 				return;
 			}
-			msx_ActiveAmbientTrackIdx = msx_StartAmbientTrack(s_689dc0, fv);
+			msx_ActiveAmbientTrackIdx = msx_StartAmbientTrack("Athmos\\Athmo_Handwerk.mp3", fv);
 			return;
 		}
 		if (*(int*) ((char*) d2_VisitedBuilding + 0x95) == -1) {

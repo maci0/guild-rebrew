@@ -1,11 +1,9 @@
 extern float flt_0_0;
-extern float flt_0_1;
 #if defined(REBREW_GOLD)
 /* The linked float literal does not yet occupy the native address. */
 #define ART_MUL (*(float*) 0x5eb9fc)
 #else
-extern float flt_0_002;
-#define ART_MUL flt_0_002
+#define ART_MUL 0.002f
 #endif
 
 /* ADDRESS: GOLD 0x004eef50 */
@@ -50,7 +48,7 @@ float gm_CalcArtilleryVolleyCost(int level, int percent, int count)
 		count = 1;
 	}
 	step = k * percent_term;
-	step = step * ART_MUL + flt_0_1;
+	step = step * ART_MUL + 0.1f;
 	sum = flt_0_0;
 	while (count-- > 0) {
 		sum += step;

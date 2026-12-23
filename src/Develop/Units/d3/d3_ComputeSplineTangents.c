@@ -1,5 +1,4 @@
-extern float flt_1_0;
-#define K_6628A0 flt_1_0
+#define K_6628A0 1.0f
 #define K_6628CC 0.5f
 
 typedef struct {

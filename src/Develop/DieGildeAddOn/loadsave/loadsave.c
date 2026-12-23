@@ -1391,7 +1391,7 @@ int ls_ReadVfsDataChecked(void* outBuffer, int elementSize, int elementCount, vo
 
 #include <stdlib.h>
 #if !defined(REBREW_SERVER)
-extern char s_ls_tmp_1002d4fc; /* 0x1002d4fc */
+static char s_ls_tmp_1002d4fc[] = "ls:tmp";
 int d2_PackColorForPixelFormat(char a, char b, char c);
 #endif
 
@@ -1416,7 +1416,7 @@ int ls_LoadSavegameHeader(void* stream, char* dest)
 	int y;
 
 	n = 0;
-	buf = m_alloc(0xe100, &s_ls_tmp_1002d4fc);
+	buf = m_alloc(0xe100, s_ls_tmp_1002d4fc);
 #endif
 	if (!ls_ReadVfsDataChecked(dest, 4, 1, stream)) {
 		return 0;

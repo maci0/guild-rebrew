@@ -14,7 +14,6 @@ extern unsigned short gm_GameTimeHour;
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
 extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
-extern char str_AI_Kredit[];
 
 void cm_SendLogAction(char* s);
 void cm_SendTraceEnd(char* s);
@@ -56,7 +55,7 @@ int ai_RunKreditNehmen(char* actor, char* action, char* terms)
 			((HE_MESSAGE_23*) msg)->f_64 = credit_terms->term_days;
 			((HE_MESSAGE_23*) msg)->f_6c = credit_terms->interest_rate_percent;
 			v = credit_terms->principal_amount;
-			cm_SendLogAction(str_AI_Kredit);
+			cm_SendLogAction("AI Kredit");
 			cm_RequestMoveCredits(
 				*(int*) (actor + 4),
 				p1->entity_id.s32,
@@ -69,7 +68,7 @@ int ai_RunKreditNehmen(char* actor, char* action, char* terms)
 				cm_AppendPacketFieldValue(4, 1, p2 - cm_PacketDeltaBase + 0x39, &v);
 				cm_RequestChangeAttribute();
 			}
-			cm_SendTraceEnd(str_AI_Kredit);
+			cm_SendTraceEnd("AI Kredit");
 		}
 	}
 	return 0;

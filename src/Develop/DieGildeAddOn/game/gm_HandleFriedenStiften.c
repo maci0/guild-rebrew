@@ -13,7 +13,6 @@ typedef struct {
 } Req;
 
 extern char str_empty[];
-extern char s_6acdac[];
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
@@ -94,7 +93,7 @@ int gm_HandleFriedenStiften(unsigned char* e, unsigned char* ctx)
 	if (o2 == 0) {
 		return 0;
 	}
-	dlg = d2_LoadForm(0, 0, s_6acdac);
+	dlg = d2_LoadForm(0, 0, "privillegien\\frieden_stiften");
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 1);

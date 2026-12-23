@@ -1,4 +1,4 @@
-extern float flt_252_0;
+static const float flt_252_0 = 252.0f;
 #if defined(REBREW_GOLD)
 typedef struct HE_ACTION HE_ACTION;
 
@@ -115,7 +115,7 @@ void he_AllocTalentBoost(char* obj)
 		idx = ((HE_ACTION_RECORD*) obj)->house;
 		type = ((HE_ACTION_RECORD*) obj)->f_ac.u8[2];
 		shade = *(unsigned char*) (type + idx * 0x21c + TB_SHADE_TABLE);
-		t = ((float) shade * *(float*) TB_SHADE_SCALE + flt_1_0);
+		t = ((float) shade * *(float*) TB_SHADE_SCALE + 1.0f);
 		tilt = t;
 		tilt = (tilt + 2);
 		tilt = (tilt * 2);

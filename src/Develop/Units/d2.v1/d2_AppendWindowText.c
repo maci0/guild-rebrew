@@ -6,8 +6,6 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* clang-format on */
 
-extern char s_005fe7ac[]; /* 0x005fe7ac */
-
 void ReportMessage(const char* msg);
 int d2_MeasureTextWidth(char* s, int font);
 void d2_ReorderControlInWindow(int slot, GuiWin* parent);
@@ -23,7 +21,7 @@ int d2_AppendWindowText(int x, int y, char* text, int win)
 		return -1;
 	}
 	if (w->count >= 0x180) {
-		ReportMessage(s_005fe7ac);
+		ReportMessage("Too many objects on window!");
 		return -1;
 	}
 	id = d2_AllocGuiElement();

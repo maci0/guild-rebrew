@@ -1,7 +1,7 @@
 extern char gm_ActiveTownIndex[];
-extern float flt_0_01;
-extern float flt_0_015;
-extern float flt_0_02;
+static const float flt_0_01 = 0.01f;
+static const float flt_0_015 = 0.015f;
+static const float flt_0_02 = 0.02f;
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 /* clang-format on */

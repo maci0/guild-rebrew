@@ -35,7 +35,6 @@ extern int io_RightButtonReleased;
 /* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 /* clang-format on */
-extern char str_privillegien_werbung2[22];
 
 int gm_CalcWerbungSteps(int, int);
 int d2_LoadForm(int, int, char*);
@@ -50,7 +49,7 @@ void io_ClearInputButtonFlags(int);
 
 #if defined(REBREW_GOLD)
 #define WERBUNG_ACCEPT 0
-#define WERBUNG_FORM str_privillegien_werbung2
+#define WERBUNG_FORM "privillegien\\werbung2"
 int gm_CalcWerbungSteps(int, int);
 void io_ClearInputAxes(int);
 #define io_ClearInputButtonFlags io_ClearInputAxes

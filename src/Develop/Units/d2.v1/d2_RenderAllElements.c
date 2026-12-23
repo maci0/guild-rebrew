@@ -3,8 +3,6 @@
 #include "Develop/Units/d2.v1/shp_shape_header.h"
 
 #include <stdio.h>
-extern char str_FONT[6];
-extern char str_fmt_i_pct[5];
 
 typedef struct {
 	int left;
@@ -51,7 +49,6 @@ extern int d2_CursorHotspotOffsetY;
 extern int d2_TooltipTargetElemId;
 extern int d2_TooltipTargetElement;
 extern void* d2_BackdropSurface;
-extern double dbl_1_0_alt;
 extern float d2_SpriteQuadScaleTable[];
 
 void d2_SetClipRect(int left, int top, int right, int bottom);
@@ -521,7 +518,7 @@ done_loop:
 		d2_DrawFieldSliderPopup((char*) tp_d2_SelectedControl, d2_ScreenSurface);
 	}
 	d2_SetClipRect(0, 0, d2_ViewportWidth, d2_ScreenHeight);
-	*(int*) &d2_CurrentFontBank = (int) d2_GetResourceData(d2_FindResourceByName(str_FONT));
+	*(int*) &d2_CurrentFontBank = (int) d2_GetResourceData(d2_FindResourceByName("_FONT"));
 	d2_FontHeight = 0x18;
 	(d2_RenderedFrameCounter)++;
 #else
@@ -799,7 +796,7 @@ done_loop:
 				}
 			draw_dimmed_progress_overlay:
 				if (((D2_CONTROL_TL*) ent)->value_1f4.real != flt_0_0) {
-					y2 = (int) ((flt_1_0 - ((D2_CONTROL_TL*) ent)->value_1f4.real) *
+					y2 = (int) ((1.0f - ((D2_CONTROL_TL*) ent)->value_1f4.real) *
 								(float) ((D2_CONTROL_TL*) ent)->height) +
 						 dy;
 					if (bottom < y2) {
@@ -816,10 +813,8 @@ done_loop:
 					d2_SetClipRect(left, top, right, bottom);
 					if (d2_CurrentElementId != ((D2_CONTROL_TL*) ent)->value_000) {
 						child = *(char**) &((D2_CONTROL_TL*) ent)->data;
-						f = ((D2_CONTROL_TL*) ent)->value_1f4.real > dbl_1_0_alt
-								? dbl_1_0_alt
-								: ((D2_CONTROL_TL*) ent)->value_1f4.real;
-						sprintf(u.buf, str_fmt_i_pct, (int) (f * 100.0));
+						f = ((D2_CONTROL_TL*) ent)->value_1f4.real > 1.0 ? 1.0 : ((D2_CONTROL_TL*) ent)->value_1f4.real;
+						sprintf(u.buf, "%i%%", (int) (f * 100.0));
 						d2_SelectFont(d2_DefaultFont + 1);
 						d2_DrawWordWrappedText(
 							dx,
@@ -994,7 +989,7 @@ draw_target_tooltip:
 	d2_DrawMouseCursor(d2_CursorHotspotOffsetX, d2_CursorHotspotOffsetY);
 	d2_FlushQueuedQuads(0, 0, 0);
 	d2_UpdateAllScreenFades();
-	d2_CurrentFontBank = (char*) d2_GetResourceData(d2_FindResourceByName(str_FONT));
+	d2_CurrentFontBank = (char*) d2_GetResourceData(d2_FindResourceByName("_FONT"));
 	d2_FontHeight = 0x18;
 	d2_RenderedFrameCounter++;
 #endif

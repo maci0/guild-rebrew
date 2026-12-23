@@ -21,11 +21,9 @@ typedef struct {
 } D2_GOODS_PROTO_ROW;
 /* SIZE 0x2f4 */
 
-extern char str_locations_geldleihe_geldleihe_WechselGeldbote[];
 /* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 /* clang-format on */
-extern double dbl_0_03;
 
 int d2_LoadForm(int, int, char*);
 void d2_CenterDialogWindows(int);
@@ -37,13 +35,13 @@ void cm_SendCopyEntityData(char*);
 void d2_DestroyForm(int);
 
 #if defined(REBREW_GOLD)
-#define CONFIRM_FORM str_locations_geldleihe_geldleihe_WechselGeldbote
+#define CONFIRM_FORM "locations\\geldleihe\\geldleihe_WechselGeldbote"
 #define CONFIRM_FEE 0.03
 #define CONFIRM_ACCEPT 0
 #define CONFIRM_OWNER_ID (((ENTITY_SLOT*) g_slot_table)[((BUILDING_RECORD*) who)->slot_index.u16].entity_id.s32)
 #else
-#define CONFIRM_FORM str_locations_geldleihe_geldleihe_WechselGeldbote
-#define CONFIRM_FEE dbl_0_03
+#define CONFIRM_FORM "locations\\geldleihe\\geldleihe_WechselGeldbote"
+#define CONFIRM_FEE 0.03
 #define CONFIRM_ACCEPT 2
 #define CONFIRM_OWNER_ID (((ENTITY_RECORD*) gm_EntitySlotTable)[((BUILDING_RECORD*) who)->slot_index.u16].entity_id)
 #endif

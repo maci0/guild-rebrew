@@ -62,14 +62,6 @@ extern char* d2_ObjektNameTable[];
 extern int crt_MbCurMax;
 extern int crt_CtypeTablePtr;
 extern int txt_EntryCount;
-extern char str_s_s_s[9];
-extern char str_s_s[6];
-extern char str_s_s_3[8];
-extern char str_s_i[6];
-extern char str_io_Text_Missing_Random_Text_e_g_r1[46];
-extern char str_c[3];
-extern char str_0_ii_2[6];
-extern char str_i_c[5];
 extern char gm_ActiveTownIndex[];
 
 int io_SelectDelimitedString(char*, int, int);
@@ -251,11 +243,11 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 						ergebnis = io_SelectDelimitedString(io_DirectivePrefixU[art], r, 8);
 					}
 					if (e <= (0) - 1) {
-						sprintf(text.zwischen_buf, str_s_s, ergebnis, eingabe_zeiger);
+						sprintf(text.zwischen_buf, "%s %s", ergebnis, eingabe_zeiger);
 					}
 					else {
 						k = io_CopyTrailingDigits(text.haupt_buf, e, scratch.slot258);
-						sprintf(text.zwischen_buf, str_s_s_s, ergebnis, scratch.slot258, eingabe_zeiger);
+						sprintf(text.zwischen_buf, "%s %s %s", ergebnis, scratch.slot258, eingabe_zeiger);
 						k = i - k;
 					}
 					if (main_GetLanguage() == 0 && grammatik_zustand == 2) {
@@ -270,11 +262,11 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 						ergebnis = io_SelectDelimitedString(io_DirectivePrefixB[art], r, 8);
 					}
 					if (e <= -1) {
-						sprintf(text.zwischen_buf, str_s_s, ergebnis, eingabe_zeiger);
+						sprintf(text.zwischen_buf, "%s %s", ergebnis, eingabe_zeiger);
 					}
 					else {
 						k = io_CopyTrailingDigits(text.haupt_buf, e, scratch.slot198);
-						sprintf(text.zwischen_buf, str_s_s_s, ergebnis, scratch.slot198, eingabe_zeiger);
+						sprintf(text.zwischen_buf, "%s %s %s", ergebnis, scratch.slot198, eingabe_zeiger);
 						k = i - k;
 					}
 					if (main_GetLanguage() == 0 && grammatik_zustand == 4) {
@@ -289,11 +281,11 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 						ergebnis = io_SelectDelimitedString(io_DirectivePrefixE[art], r, 8);
 					}
 					if (e <= -1) {
-						sprintf(text.zwischen_buf, str_s_s, ergebnis, eingabe_zeiger);
+						sprintf(text.zwischen_buf, "%s %s", ergebnis, eingabe_zeiger);
 					}
 					else {
 						k = io_CopyTrailingDigits(text.haupt_buf, e, scratch.slot218);
-						sprintf(text.zwischen_buf, str_s_s_s, ergebnis, scratch.slot218, eingabe_zeiger);
+						sprintf(text.zwischen_buf, "%s %s %s", ergebnis, scratch.slot218, eingabe_zeiger);
 						k = i - k;
 					}
 					if (main_GetLanguage() == 0 && grammatik_zustand == 6) {
@@ -326,7 +318,7 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 					if (j > 1 || j == 0) {
 						erfolg_flag = 1;
 					}
-					sprintf(zahl_buf, str_0_ii_2, r);
+					sprintf(zahl_buf, "%0%ii", r);
 					sprintf(text.zwischen_buf, zahl_buf, j);
 					memmove(
 						text.haupt_buf + i - 2 + strlen(text.zwischen_buf),
@@ -582,7 +574,7 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 				if (text.haupt_buf[i - 1] == '%') {
 					cursor += 4;
 					ergebnis = *(int*) (cursor - 4);
-					sprintf(text.zwischen_buf, str_i_c, ergebnis, 0x14);
+					sprintf(text.zwischen_buf, "%i%c", ergebnis, 0x14);
 					memmove(
 						text.haupt_buf + i - 1 + strlen(text.zwischen_buf),
 						text.haupt_buf + i + 1,
@@ -591,7 +583,7 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 					memcpy(text.haupt_buf + i - 1, text.zwischen_buf, strlen(text.zwischen_buf));
 					break;
 				}
-				sprintf(text.zwischen_buf, str_c, 0x14);
+				sprintf(text.zwischen_buf, "%c", 0x14);
 				memmove(
 					text.haupt_buf + i - 1 + strlen(text.zwischen_buf),
 					text.haupt_buf + i + 1,
@@ -604,7 +596,7 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 				ergebnis = *(int*) (cursor - 4);
 				gm_PackGameTime(format_scratch + 0xc, (void*) ergebnis);
 				ergebnis = gm_GetSeasonFromDate(format_scratch + 0xc, *(short*) (format_scratch + 0xe));
-				sprintf(text.zwischen_buf, str_s_i, g_14a5450[ergebnis]);
+				sprintf(text.zwischen_buf, "%s %i", g_14a5450[ergebnis]);
 				memmove(
 					text.haupt_buf + i - 1 + strlen(text.zwischen_buf),
 					text.haupt_buf + i,
@@ -638,7 +630,7 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 					eingabe_zeiger = txt_TextEntries[j];
 				}
 				if (((char*) ergebnis)[5] != 0) {
-					sprintf(scratch.slot98, str_s_s_3, eingabe_zeiger, (char*) ergebnis + 5);
+					sprintf(scratch.slot98, "%s >%s<", eingabe_zeiger, (char*) ergebnis + 5);
 				}
 				else {
 					strcpy(scratch.slot98, eingabe_zeiger);
@@ -677,11 +669,11 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 				if (grammatik_zustand == 1 || grammatik_zustand == 2) {
 					ergebnis = io_SelectDelimitedString(io_DirectivePrefixU[art], r, 4);
 					if (e <= -1) {
-						sprintf(text.zwischen_buf, str_s_s, ergebnis, scratch.slot98);
+						sprintf(text.zwischen_buf, "%s %s", ergebnis, scratch.slot98);
 					}
 					else {
 						k = io_CopyTrailingDigits(text.haupt_buf, e, scratch.slot1d8);
-						sprintf(text.zwischen_buf, str_s_s_s, ergebnis, scratch.slot1d8, scratch.slot98);
+						sprintf(text.zwischen_buf, "%s %s %s", ergebnis, scratch.slot1d8, scratch.slot98);
 						k = i - k;
 					}
 					if (main_GetLanguage() == 0 && grammatik_zustand == 2) {
@@ -691,11 +683,11 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 				if (grammatik_zustand == 3 || grammatik_zustand == 4) {
 					ergebnis = io_SelectDelimitedString(io_DirectivePrefixB[art], r, 4);
 					if (e <= -1) {
-						sprintf(text.zwischen_buf, str_s_s, ergebnis, scratch.slot98);
+						sprintf(text.zwischen_buf, "%s %s", ergebnis, scratch.slot98);
 					}
 					else {
 						k = io_CopyTrailingDigits(text.haupt_buf, e, scratch.slot118);
-						sprintf(text.zwischen_buf, str_s_s_s, ergebnis, scratch.slot118, scratch.slot98);
+						sprintf(text.zwischen_buf, "%s %s %s", ergebnis, scratch.slot118, scratch.slot98);
 						k = i - k;
 					}
 					if (main_GetLanguage() == 0 && grammatik_zustand == 4) {
@@ -705,11 +697,11 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 				if (grammatik_zustand == 5 || grammatik_zustand == 6) {
 					ergebnis = io_SelectDelimitedString(io_DirectivePrefixE[art], r, 4);
 					if (e <= -1) {
-						sprintf(text.zwischen_buf, str_s_s, ergebnis, scratch.slot98);
+						sprintf(text.zwischen_buf, "%s %s", ergebnis, scratch.slot98);
 					}
 					else {
 						k = io_CopyTrailingDigits(text.haupt_buf, e, scratch.slot158);
-						sprintf(text.zwischen_buf, str_s_s_s, ergebnis, scratch.slot158, scratch.slot98);
+						sprintf(text.zwischen_buf, "%s %s %s", ergebnis, scratch.slot158, scratch.slot98);
 						k = i - k;
 					}
 					if (main_GetLanguage() == 0 && grammatik_zustand == 6) {
@@ -754,7 +746,7 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 					}
 				}
 				if (r >= txt_EntryCount) {
-					ReportMessage(str_io_Text_Missing_Random_Text_e_g_r1);
+					ReportMessage("io_Text(): Missing Random-Text (e.g. {r1})...");
 					break;
 				}
 				j = gm_RandomMod(j) & 0xffff;
@@ -796,13 +788,5 @@ done:
 #undef io_DirectivePrefixE
 #undef g_14a5450
 #undef d2_ObjektNameTable
-#undef str_s_s_s
-#undef str_s_s
-#undef str_s_s_3
-#undef str_s_i
-#undef str_io_Text_Missing_Random_Text_e_g_r1
-#undef str_c
-#undef str_0_ii_2
-#undef str_i_c
 #undef gm_ActiveTownIndex
 #endif

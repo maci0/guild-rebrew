@@ -50,7 +50,7 @@ int ai_RunBetriebBauen(char* actor, char* building_spec, char* target_arg)
 		((HE_MESSAGE_HEADER*) msg)->game_time_slice = gm_GameTimeSliceDword;
 		((HE_MESSAGE_HEADER*) msg)->game_time_tail.s16 = gm_GameTimeTailWord;
 		*(int*) (msg + 0x58) = *(int*) (target_arg + 4);
-		cm_SendLogAction(str_building_upgrade);
+		cm_SendLogAction("building_upgrade");
 		cm_RequestMoveCredits(
 			-1,
 			*(int*) (actor + 4),
@@ -58,7 +58,7 @@ int ai_RunBetriebBauen(char* actor, char* building_spec, char* target_arg)
 			(gm_GetTypeProductValue(*(int*) (building_spec + 4)) * 0.3f)
 		);
 		cm_SendCopyEntityData(msg);
-		cm_SendTraceEnd(str_building_upgrade);
+		cm_SendTraceEnd("building_upgrade");
 		return 0x13;
 	}
 	if (((int (*)(char* actor, char* building_spec, char* target_arg))

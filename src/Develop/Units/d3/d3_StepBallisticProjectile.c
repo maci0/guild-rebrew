@@ -17,7 +17,7 @@ typedef struct Sefde0Entry {
 } Sefde0Entry;
 
 extern float d3_ProjectileTimeScale;
-extern float flt_9_81;
+static const float flt_9_81 = 9.81f;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int tp_ch_PathGrid;
 
@@ -131,8 +131,8 @@ int d3_StepBallisticProjectile(Sefde0Entry* entry)
 		sum[0] = ((D3_PROJECTILE_ENTRY*) obj)->velocityX * 39.37008f * *(float*) PROJECTILE_TIME_STEP;
 		sum[1] = ((D3_PROJECTILE_ENTRY*) obj)->velocityY * 39.37008f * *(float*) PROJECTILE_TIME_STEP;
 		sum[2] = ((D3_PROJECTILE_ENTRY*) obj)->velocityZ * 39.37008f * *(float*) PROJECTILE_TIME_STEP;
-		pf[0] += sum[0];
 		pf[1] += sum[1];
+		pf[0] += sum[0];
 		pf[2] += sum[2];
 		if (d3_TraceTerrainSegment(map, (float*) (obj + 0x30), pf, ox, oy, &nx, &ny) != 0 &&
 			((D3_PROJECTILE_ENTRY*) obj)->f_64.u32 > 0x32) {

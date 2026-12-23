@@ -1,6 +1,5 @@
 #include "Develop/DieGildeAddOn/game/client_timer.h"
 #include "Develop/Units/Error/error_message.h"
-extern char str_tb_OpenFunction_Too_many_TimeBaseProcs[];
 
 /* ADDRESS: GOLDDETL 0x00427c60 */
 /* ADDRESS: GOLDDE 0x0042e970 */
@@ -12,7 +11,7 @@ int tb_OpenFunction(TIMER_CALLBACK a, unsigned int b)
 	while (tb_TimerCallbacks[i++].funktion != 0 && i < 32) {
 	}
 	if (i > 32) {
-		ReportMessage(str_tb_OpenFunction_Too_many_TimeBaseProcs);
+		ReportMessage("tb_OpenFunction: Too many TimeBaseProcs!");
 		return 0;
 	}
 	i--;

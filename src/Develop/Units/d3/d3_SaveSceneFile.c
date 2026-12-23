@@ -12,7 +12,6 @@ typedef struct {
 } D3_CAM;
 /* SIZE 0x60 */
 
-extern char s_6790b0[];
 #include "Develop/client_types.h"
 extern VECTOR3 d3_SceneLightingVec;
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -33,7 +32,7 @@ void d3_SaveSceneFile(char* name, void* stream)
 
 	s = stream;
 	if (s == 0) {
-		s = vfs_Tfopen(name, s_6790b0, vfs_RootDir);
+		s = vfs_Tfopen(name, "wb", vfs_RootDir);
 		if (s == 0) {
 			return;
 		}

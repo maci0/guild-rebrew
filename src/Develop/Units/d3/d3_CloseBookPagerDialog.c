@@ -33,7 +33,6 @@ extern Item g_10382e0[];
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
-extern char str_Zuklappen_s[];
 
 void d3_RemoveObjectAnim(char* o);
 void d3_SetObjectVisible(char* o, int v);
@@ -81,6 +80,6 @@ void d3_CloseBookPagerDialog(Pager* p)
 			d3_SetFogEnabled(1);
 		}
 		m_FreeTracked(p);
-		sb_PlayVoice(d3snd_BookSampleBank, str_Zuklappen_s, 1, 0x3f, 0x7f, 0, 0);
+		sb_PlayVoice(d3snd_BookSampleBank, "Zuklappen_s", 1, 0x3f, 0x7f, 0, 0);
 	}
 }

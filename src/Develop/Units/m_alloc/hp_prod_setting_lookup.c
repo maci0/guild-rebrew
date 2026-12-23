@@ -88,7 +88,7 @@ int hp_PickWeightedProdItem(char* p)
 	if (entry == 0) {
 		return 0;
 	}
-	thr = (gm_NextLCGFloat((char*) entry) * flt_100_0);
+	thr = (gm_NextLCGFloat((int*) entry) * 100.0f);
 	k = 0;
 	res = 0;
 	sum = 0;
@@ -117,6 +117,6 @@ float hp_GetProdSellPriceFactor(BUILDING_RECORD* a)
 	if (p != 0) {
 		return *(float*) (p + 0x38);
 	}
-	return flt_1_0;
+	return 1.0f;
 }
 #endif

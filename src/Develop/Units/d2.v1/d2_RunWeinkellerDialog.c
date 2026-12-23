@@ -7,7 +7,6 @@
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 /* clang-format on */
-extern char s_6aa830[];
 
 int d2_LoadForm(int, int, char*);
 int gm_AccumulateTyped2(ENTITY_RECORD*);
@@ -46,7 +45,7 @@ void d2_RunWeinkellerDialog(void)
 	int max;
 	int v;
 
-	dlg = d2_LoadForm(0, 0, s_6aa830);
+	dlg = d2_LoadForm(0, 0, "locations\\wohnsitz\\weinkeller");
 	have = gm_AccumulateTyped2(((ENTITY_RECORD*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot]));
 	stock = gm_SumContainerCredits(*(int*) (sv_SelectedBuilding + 0x14));
 	d2_CenterDialogWindows(dlg);

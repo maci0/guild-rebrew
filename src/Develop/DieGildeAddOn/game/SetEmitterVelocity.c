@@ -18,9 +18,9 @@ int SetEmitterVelocity(char** handle, int* x, int* y, int* z)
 		evt_LogScriptError(script, *(unsigned int*) (script + 0x118), "SetEmitterVelocity: invalid handle...");
 		return 0;
 	}
-	fy = *y * flt_0_01;
-	fz = *z * flt_0_01;
-	*(float*) (p + 0x78) = *x * flt_0_01;
+	fy = *y * 0.01f;
+	fz = *z * 0.01f;
+	*(float*) (p + 0x78) = *x * 0.01f;
 	*(float*) (p + 0x7c) = fy;
 	*(float*) (p + 0x80) = fz;
 	return 0;

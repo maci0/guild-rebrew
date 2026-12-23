@@ -3,7 +3,6 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
 
 #include <string.h>
-extern char str_sbs_CreateSB[];
 int sbs_DestroySB(void);
 
 /* ADDRESS: GOLDTL 0x00423d50 */
@@ -13,7 +12,7 @@ int sbs_CreateSB(char* root_set_name)
 
 	sbs_DestroySB();
 	if (sbs_BankManager == 0 && root_set_name != 0) {
-		sbs_BankManager = m_alloc(sizeof(SBS_SET_RECORD), str_sbs_CreateSB);
+		sbs_BankManager = m_alloc(sizeof(SBS_SET_RECORD), "sbs:CreateSB");
 		if (sbs_BankManager != 0) {
 			clear_bytes = sizeof(SBS_SET_RECORD);
 #ifdef NOASM

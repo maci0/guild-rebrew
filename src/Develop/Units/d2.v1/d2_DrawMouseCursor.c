@@ -13,7 +13,6 @@ void d2_DrawSpriteGridSlot(int a, int x, int y, int w, int h);
 #define CURSOR_DRAW d2_DrawSpriteGridSlot
 #else
 extern char* d2_CursorShapeBank;
-extern char s_67d5ec[];
 
 int d2_FindResourceByName(const char* name);
 char* d2_GetResourceData(int idx);
@@ -22,7 +21,7 @@ void d2_DrawCursorAndCounters(int a, int x, int y, int w, int h);
 #define CURSOR_X d2_MouseX
 #define CURSOR_Y d2_MouseY
 #define CURSOR_BANK d2_CursorShapeBank
-#define CURSOR_BANK_NAME s_67d5ec
+#define CURSOR_BANK_NAME "_MOUSE_CURSOR"
 #define CURSOR_MODE io_LeftButtonHeld
 #define CURSOR_SURFACE d2_ScreenSurface
 #define CURSOR_DRAW d2_DrawCursorAndCounters

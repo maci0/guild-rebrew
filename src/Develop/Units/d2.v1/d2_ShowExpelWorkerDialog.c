@@ -3,8 +3,6 @@
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* clang-format on */
-extern char str_NACHRICHTEN_HS_20[];
-extern char str_privillegien_arbeiter_ausweisen[];
 /* clang-format off */
 #include <string.h>
 #include "Develop/Units/d2.v1/client_dialog_state.h"
@@ -116,7 +114,7 @@ unsigned int d2_ShowExpelWorkerDialog(char* entity, int* action)
 				text,
 				0,
 				0x5fb,
-				(char*) &str_NACHRICHTEN_HS_20
+				"_NACHRICHTEN_HS_20"
 			);
 		}
 		gm_TransferEntityBuildings((char*) ent, (void*) gm_CityEntity);
@@ -158,7 +156,7 @@ unsigned int d2_ShowExpelWorkerDialog(char* entity, int* action)
 	}
 	state_ptr =
 		(ENTITY_SLOT*) ((ENTITY_RECORD*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[*(unsigned short*) (rec + 0x27)]);
-	j = d2_LoadForm(0, 0, (char*) &str_privillegien_arbeiter_ausweisen);
+	j = d2_LoadForm(0, 0, "privillegien\\arbeiter_ausweisen");
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(j);
 	d2_SetForm(j, 1);
@@ -199,7 +197,7 @@ unsigned int d2_ShowExpelWorkerDialog(char* entity, int* action)
 								text,
 								0,
 								0x5fb,
-								(char*) &str_NACHRICHTEN_HS_20
+								"_NACHRICHTEN_HS_20"
 							);
 						}
 						gm_TransferEntityBuildings((char*) ent, (void*) gm_CityEntity);

@@ -47,7 +47,7 @@ extern int d3snd_AmbientVoiceSlotB;
 extern volatile unsigned int gm_GameTicks;
 extern int d3snd_AmbientLastUpdateTick;
 extern float flt_1_0;
-extern float flt_0_0005;
+static const float flt_0_0005 = 0.0005f;
 extern float flt_63_0;
 extern float d3_TwoPi;
 extern float d3_UnitAxisVectors[3];
@@ -76,7 +76,7 @@ void d3snd_PlaySource(char* voice, int a2, int vol, int pan);
 
 #if defined(REBREW_GOLD)
 /* Gold native loads4183d0 onward and cell lookups418586/4187a5. */
-extern float flt_1;
+static const float flt_1 = 1.0f;
 #define flt_1_0 flt_1
 #define flt_677688 (*(float*) 0x5f38a8)
 #define flt_677684 ((float*) 0x5f38a4)

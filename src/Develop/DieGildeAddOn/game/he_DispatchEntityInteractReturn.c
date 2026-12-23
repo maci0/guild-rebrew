@@ -5,7 +5,6 @@
 #include "Develop/DieGildeAddOn/game/ch_action.h"
 #include "Develop/DieGildeAddOn/game/he_action.h"
 /* clang-format on */
-extern char str_locations_friedhof_schlag_FRIEDHOF_esc[];
 
 void cm_RequestCopyEntityData(int, int, int, int);
 
@@ -23,7 +22,7 @@ void he_DispatchEntityInteractReturn(void)
 			-5,
 			0
 		);
-		r = ch_AttachEntityGfxScript(sv_HoveredCharacter, str_locations_friedhof_schlag_FRIEDHOF_esc);
+		r = ch_AttachEntityGfxScript(sv_HoveredCharacter, (int) "locations/friedhof/schlag_FRIEDHOF.esc");
 		if (r != 0) {
 			*(int*) (r + 0xc8c) = 1;
 		}

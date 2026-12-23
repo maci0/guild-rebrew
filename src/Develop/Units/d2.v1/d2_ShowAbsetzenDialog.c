@@ -27,8 +27,6 @@ typedef struct {
 	char pad11[7];
 } Info;
 
-extern char s_6accdc[];
-
 int amt_GetRoleTemplate(int, Info*);
 unsigned char* gm_LookupEntityRecordById(int);
 /* clang-format off */
@@ -86,11 +84,11 @@ int d2_ShowAbsetzenDialog(unsigned char* e, int* o)
 		if (info.f4 != x.f4) {
 			return 0x60;
 		}
-		cm_SendLogAction(s_6accdc);
+		cm_SendLogAction("absetzen");
 		amt_AssignEntityOfficeDefault(q, t);
 		cm_RequestChangeBits(*(int*) (t + 4), 0x1c8, 4, 0x200000, 0);
 		cm_RequestCopyEntityData(*(int*) (e + 4), ((ENTITY_SLOT*) q)->entity_id.s32, -0x28, 1);
-		cm_SendTraceEnd(s_6accdc);
+		cm_SendTraceEnd("absetzen");
 		return 0x10;
 	}
 	memset(&req, 0, sizeof(req));
@@ -113,11 +111,11 @@ int d2_ShowAbsetzenDialog(unsigned char* e, int* o)
 		if (x.b10 != 1) {
 			goto refused;
 		}
-		cm_SendLogAction(s_6accdc);
+		cm_SendLogAction("absetzen");
 		amt_AssignEntityOfficeDefault((unsigned char*) g, t);
 		h1 = cm_RequestChangeBits(*(int*) (t + 4), 0x1c8, 4, 0x200000, 0);
 		cm_RequestCopyEntityData(*(int*) (e + 4), *(int*) (g + 2), -0x14, 1);
-		h = cm_SendTraceEnd(s_6accdc);
+		h = cm_SendTraceEnd("absetzen");
 		while (cm_GetCommandStatus(h) == 0) {
 			cm_StepCommandQueue();
 		}

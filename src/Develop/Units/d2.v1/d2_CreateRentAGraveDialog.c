@@ -1,6 +1,5 @@
-#include "Develop/Units/d2.v1/d2_gui.h"
-extern char str_Locations_Friedhof_RentAGrave2[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 
 int d2_LoadForm(int, int, char*);
 void d2_SetOverlayAnimation(int, int);
@@ -16,14 +15,14 @@ int d2_CreateRentAGraveDialog(int* dialogState, int locationText)
 	if (dialogState[7] == 0) {
 		return 0;
 	}
-	dialogState[0] = d2_LoadForm(0, 0, str_Locations_Friedhof_RentAGrave2);
+	dialogState[0] = d2_LoadForm(0, 0, "Locations\\Friedhof\\RentAGrave2");
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(dialogState[0]);
 	d2_SetForm(dialogState[0], 0);
 	d2_InitWindowBounds(d2_CurrentWindowId);
 	d2_SetForm(dialogState[0], 1);
 	dialogState[1] = d2_CurrentWindowId;
-	io_AppendText(str_CZ_s, locationText);
+	io_AppendText("$C$Z%s", locationText);
 	d2_SetForm(dialogState[0], 2);
 	dialogState[2] = d2_CurrentWindowId;
 	d2_SetForm(dialogState[0], 3);

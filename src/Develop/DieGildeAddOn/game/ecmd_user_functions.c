@@ -2,10 +2,8 @@ extern char evt_ScriptSlots[];
 extern char* evt_CurrentScript;
 
 void evt_RequestScriptExit(char*);
-extern char str_CallUserFunction_Invalid_userfunction[];
 
 void evt_LogScriptError(void*, int, void*);
-extern char str_CallUserFunctionExtended_Invalid_userfunction[];
 
 /* Iterate the 128 0xc98-byte records behind g_6b7e94 and call evt_RequestScriptExit
  * for each active record whose owner differs from g_6b7e98's record. */
@@ -49,7 +47,7 @@ int CallUserFunction(int** pp, int** pp2)
 
 	if (*pp == 0) {
 		g = evt_CurrentScript;
-		evt_LogScriptError(g, *(int*) ((char*) g + 0x118), str_CallUserFunction_Invalid_userfunction);
+		evt_LogScriptError(g, *(int*) ((char*) g + 0x118), "CallUserFunction(): Invalid userfunction");
 		return 0;
 	}
 	((int (*)(int*)) *pp)(*pp2);
@@ -66,7 +64,7 @@ int CallUserFunctionExtended(int** pp, int** pp2, int** pp3)
 
 	if (*pp == 0) {
 		g = evt_CurrentScript;
-		evt_LogScriptError(g, *(int*) ((char*) g + 0x118), str_CallUserFunctionExtended_Invalid_userfunction);
+		evt_LogScriptError(g, *(int*) ((char*) g + 0x118), "CallUserFunctionExtended(): Invalid userfunction");
 		return 0;
 	}
 	((int (*)(int*, int*)) *pp)(*pp2, *pp3);

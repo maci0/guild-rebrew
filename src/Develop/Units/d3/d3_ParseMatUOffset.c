@@ -13,7 +13,7 @@ void d3_ParseMatUOffset(int unused, int ctx)
 	char* base;
 	float value;
 
-	value = (float) atof(strtok(0, str_space));
+	value = (float) atof(strtok(0, " "));
 	base = *(char**) (ctx + 0x10);
 	*(float*) (base + *(int*) (ctx + 8) * 0xe0 + 0xd4) = value;
 }

@@ -18,10 +18,6 @@ extern char* lpGebaeudePROT;
 extern unsigned short* lpObjekteINST;
 extern char* lpObjektePROT;
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
-extern char str_ai_MeisterCollectTrans_Check_um_li_li_Uhr[47];
-extern char str_ai_MeisterCollectTrans_Transporter_fuer_s_gekauf[53];
-extern char str_ai_MeisterCollectTrans_Um_li_li_Uhr_zusaetzliche[81];
-extern char str_ai_MeisterCollectTrans_Verlorener_Transporter_wi[79];
 typedef struct BuildingRow489250 {
 	unsigned char kind;
 	char fields[0x246];
@@ -71,7 +67,7 @@ void ai_MeisterCollectTrans(ENTITY_SLOT* e)
 			return;
 		}
 		e->f_1b4.s32 = flags | 0x80;
-		sprintf(buf, str_ai_MeisterCollectTrans_Check_um_li_li_Uhr, *(unsigned short*) &gm_GameTimeHour, g_7f4c06);
+		sprintf(buf, "ai_MeisterCollectTrans(): Check um %li:%li Uhr", *(unsigned short*) &gm_GameTimeHour, g_7f4c06);
 		count = 0;
 		n136 = 0;
 		slot = (char*) lpObjekteINST;
@@ -131,7 +127,7 @@ void ai_MeisterCollectTrans(ENTITY_SLOT* e)
 						cm_SendCopyEntityData(pkt);
 						sprintf(
 							buf,
-							str_ai_MeisterCollectTrans_Verlorener_Transporter_wi,
+							"ai_MeisterCollectTrans(): Verlorener Transporter wird von %s nach %s geschickt",
 							(char*) found + 5,
 							e->home_building.p + 5
 						);
@@ -154,7 +150,7 @@ void ai_MeisterCollectTrans(ENTITY_SLOT* e)
 					t
 				);
 				cm_SendSellObjekt(*(int*) (e->home_building.p + 1), -1, 0x134, 1, gm_ActiveTownIndex, 0);
-				sprintf(buf, str_ai_MeisterCollectTrans_Transporter_fuer_s_gekauf, e->home_building.p + 5);
+				sprintf(buf, "ai_MeisterCollectTrans(): Transporter f\xfcr %s gekauft", e->home_building.p + 5);
 				return;
 			}
 			if (n136 == 0) {
@@ -181,7 +177,7 @@ void ai_MeisterCollectTrans(ENTITY_SLOT* e)
 				cm_SendSellObjekt(*(int*) (e->home_building.p + 1), -1, 0x136, 1, gm_ActiveTownIndex, 0);
 				sprintf(
 					buf,
-					str_ai_MeisterCollectTrans_Um_li_li_Uhr_zusaetzliche,
+					"ai_MeisterCollectTrans(): Um %li:%li Uhr zus\xe4tzlichen Transporter f\xfcr %s gekauft",
 					*(unsigned short*) &gm_GameTimeHour,
 					g_7f4c06,
 					e->home_building.p + 5
@@ -214,7 +210,7 @@ void ai_MeisterCollectTrans(ENTITY_SLOT* e)
 				cm_SendSellObjekt(*(int*) (e->home_building.p + 1), -1, id, 1, gm_ActiveTownIndex, 0);
 				sprintf(
 					buf,
-					str_ai_MeisterCollectTrans_Um_li_li_Uhr_zusaetzliche,
+					"ai_MeisterCollectTrans(): Um %li:%li Uhr zus\xe4tzlichen Transporter f\xfcr %s gekauft",
 					*(unsigned short*) &gm_GameTimeHour,
 					g_7f4c06,
 					e->home_building.p + 5
@@ -238,7 +234,7 @@ void ai_MeisterCollectTrans(ENTITY_SLOT* e)
 				t
 			);
 			cm_SendSellObjekt(*(int*) (e->home_building.p + 1), -1, 0x134, 1, gm_ActiveTownIndex, 0);
-			sprintf(buf, str_ai_MeisterCollectTrans_Transporter_fuer_s_gekauf, e->home_building.p + 5);
+			sprintf(buf, "ai_MeisterCollectTrans(): Transporter f\xfcr %s gekauft", e->home_building.p + 5);
 			return;
 		}
 		if (*(gm_SlotTableKindView + *(unsigned short*) (e->home_building.p + 0x27) * 0x21c) == 6 ||
@@ -270,7 +266,7 @@ void ai_MeisterCollectTrans(ENTITY_SLOT* e)
 		cm_SendSellObjekt(*(int*) (e->home_building.p + 1), -1, 0x135, 1, gm_ActiveTownIndex, 0);
 		sprintf(
 			buf,
-			str_ai_MeisterCollectTrans_Um_li_li_Uhr_zusaetzliche,
+			"ai_MeisterCollectTrans(): Um %li:%li Uhr zus\xe4tzlichen Transporter f\xfcr %s gekauft",
 			*(unsigned short*) &gm_GameTimeHour,
 			g_7f4c06,
 			e->home_building.p + 5

@@ -67,9 +67,8 @@ typedef struct GOLDTL_TileMap {
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
-extern float flt_1;
 #if defined(REBREW_GOLD)
-#define flt_1_0 flt_1
+#define flt_1_0 1.0f
 #endif
 
 /* ADDRESS: GOLDTL 0x00413870 */

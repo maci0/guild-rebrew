@@ -1,4 +1,3 @@
-extern char str_Error_hex[];
 
 /* clang-format off */
 #include <windows.h>
@@ -15,5 +14,5 @@ void io_FormatInputError(int unused, int hr, char* fmt, ...)
 	va_start(va, fmt);
 	s = buf;
 	s += wsprintfA(s, fmt, va);
-	wsprintfA(s, str_Error_hex, hr);
+	wsprintfA(s, "\n\nError = %08x", hr);
 }

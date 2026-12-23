@@ -1,10 +1,7 @@
 #include "Develop/DieGildeAddOn/game/ambient_animal_slot.h"
+#include "Develop/DieGildeAddOn/game/ch_motion.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
-
-extern char str_katze_KATZE[];
-
-#include "Develop/DieGildeAddOn/game/ch_motion.h"
 void ch_CreateAction(char*, int, int);
 
 /* ADDRESS: GOLDDETL 0x004aa130 */
@@ -16,7 +13,7 @@ void gm_SpawnAmbientCat(AMBIENT_ANIMAL_SLOT* s)
 	if (gm_PickRandomBuildingPoint(v) == 0) {
 		return;
 	}
-	s->objekt = ch_CreateAtPosition(str_katze_KATZE, v);
+	s->objekt = ch_CreateAtPosition("katze_KATZE", v);
 	if (s->objekt == 0) {
 		return;
 	}

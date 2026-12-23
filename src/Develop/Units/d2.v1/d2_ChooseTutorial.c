@@ -2,8 +2,6 @@
 extern char io_LastKeyScancode;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
-extern char str_Z_s_2[];
-extern char str_ia_s_N[];
 /* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 /* clang-format on */
@@ -24,8 +22,6 @@ typedef struct D2_CONTROL_TL {
 #define d2_Controls ((char*) d2_Controls)
 #endif
 char* d2_LoadForm(int, int, char*);
-void d2_CenterDialogWindows(char*);
-void d2_DestroyForm(char*);
 int d2_GetWindowListItem(char*, int, char*);
 void d2_SetElementEnabled(int, int);
 void d2_SetForm(char*, int);
@@ -54,22 +50,22 @@ int d2_ChooseTutorial(void)
 	i = 0;
 	flag = 0;
 	menu = d2_LoadForm(0, 0, "tutorial\\CHOOSE_tutorial");
-	d2_CenterDialogWindows(menu);
+	d2_CenterDialogWindows((int) menu);
 	d2_SetForm(menu, 1);
-	io_AppendText((char*) &str_Z_s_2, 0x3f1a);
+	io_AppendText("$Z%s", 0x3f1a);
 	d2_SetForm(menu, 2);
 	for (; i < 5; i++) {
-		item = io_AppendText((char*) &str_ia_s_N, 0x3f1b + i);
-		item = d2_GetWindowListItem(menu, 2, item);
+		item = (char*) io_AppendText("%ia[%s]$N", 0x3f1b + i);
+		item = (char*) d2_GetWindowListItem(menu, 2, item);
 		ids[i] = (int) item;
 		index = (int) item;
 		(*&((D2_CONTROL_TL*) d2_Controls)[index].value_058) = 1;
 		(*&((D2_CONTROL_TL*) d2_Controls)[index].value_038) = d2_CompletedTutorialFlags[i];
 		(*&((D2_CONTROL_TL*) d2_Controls)[index].flags_1d0) &= -3;
 	}
-	item = io_AppendText((char*) &str_ia_s_N, 0x3f20);
+	item = (char*) io_AppendText("%ia[%s]$N", 0x3f20);
 	result = d2_GetWindowListItem(menu, 2, item);
-	item = io_AppendText((char*) &str_ia_s_N, 0x3f21);
+	item = (char*) io_AppendText("%ia[%s]$N", 0x3f21);
 	result2 = d2_GetWindowListItem(menu, 2, item);
 	d2_SetForm(menu, 2);
 
@@ -85,13 +81,13 @@ int d2_ChooseTutorial(void)
 				index = index * 0xc;
 #endif
 				if (*&((D2_CONTROL_TL*) (d2_Controls + index))->value_038 != 0) {
-					d2_SetElementEnabled((char*) result, 1);
+					d2_SetElementEnabled(result, 1);
 					break;
 				}
 				n++;
 			}
 			if (n == 5) {
-				d2_SetElementEnabled((char*) result, 0);
+				d2_SetElementEnabled(result, 0);
 			}
 			if (io_RightButtonReleased != 0 || io_LastKeyScancode == 1 || d2_DialogButtonAction == 1) {
 				d2_DialogCloseRequested = 1;
@@ -126,6 +122,6 @@ int d2_ChooseTutorial(void)
 			}
 		} while (main_RunFrameLoop((char*) d2_ChooseTutorial, 0x86) != 0);
 	}
-	d2_DestroyForm(menu);
+	d2_DestroyForm((int) menu);
 	return flag;
 }

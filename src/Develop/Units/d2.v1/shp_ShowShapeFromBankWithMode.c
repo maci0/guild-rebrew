@@ -1,7 +1,6 @@
 int sprintf(char*, char*, ...);
 int d2_BlitShape(int x, int y, int surface, char* sprite);
 
-extern char str_shp_ShowShapeFromBank_Shapenr_is_invalidate_Bank[53];
 #if defined(REBREW_GOLD)
 #define WITH_MODE_CHECK_INDEX(index) ((unsigned short) (unsigned char) (index))
 #else
@@ -19,7 +18,7 @@ int shp_ShowShapeFromBankWithMode(void* x, void* y, int surface, char* record, i
 		return 0;
 	}
 	if (WITH_MODE_CHECK_INDEX(entryIndex) > *(unsigned short*) (record + 0x2a)) {
-		sprintf(buf, str_shp_ShowShapeFromBank_Shapenr_is_invalidate_Bank, record + 0xa);
+		sprintf(buf, "shp_ShowShapeFromBank:Shapenr is invalidate! Bank:%s", record + 0xa);
 		return 0;
 	}
 #if defined(REBREW_GOLD)

@@ -5,8 +5,7 @@
 #if defined(REBREW_SERVERDE)
 #define RAW_PACKET_ALLOC_TAG "tmp"
 #else
-extern char str_tmp[4];
-#define RAW_PACKET_ALLOC_TAG str_tmp
+#define RAW_PACKET_ALLOC_TAG "tmp"
 #endif
 #include <string.h>
 
@@ -22,7 +21,7 @@ ENTITY_SLOT* gm_LookupEntityRecordById(int value);
 #if defined(REBREW_SERVERDE)
 #define RAW_PACKET_ALLOC_TAG "tmp"
 #else
-#define RAW_PACKET_ALLOC_TAG str_tmp
+#define RAW_PACKET_ALLOC_TAG "tmp"
 #endif
 
 #if defined(REBREW_SERVERDE)

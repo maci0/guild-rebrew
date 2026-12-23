@@ -10,17 +10,11 @@ char* d3_FindSceneObject(char* rootObj, int flags, char* matchPtr, char* matchNa
 void d3_TransformPoint(char* src, char* pos, float* out);
 char SelectTextureSet(void* obj, void* ctx, unsigned char a, char b);
 #include "Develop/DieGildeAddOn/game/ch_action.h"
-extern char str_ch_Move2Universe_invalid_combination_of_ids_and_2[117];
-extern char str_ch_Move2Universe_invalid_combination_of_ids_and[117];
-extern char str_ch_Move2Universe_Could_not_change_universe[49];
-extern char str_dummy_EINGANG[14];
-extern char str_ch_Move2Universe_Invalid_universe_0[43];
 void ch_SetPosition(char* obj, float* position, int flag);
 void d3_SelectSceneContext(int a, int b);
 void ch_SetVisible(char* obj, int shown);
 
-extern char str_dummy_EINGANG[];
-#define MOVE_DEFAULT_NAME ((void*) str_dummy_EINGANG)
+#define MOVE_DEFAULT_NAME ((void*) "dummy_EINGANG")
 
 #ifdef REBREW_GOLD
 #define ch_UNIVERSE_STRIDE 0x3e0
@@ -44,24 +38,30 @@ void ch_Move2Universe(char* handlung_rec)
 	action = handlung_rec;
 	character = *(char**) (handlung_rec + 0x14);
 	if (*(int*) (action + 0x30) < 0) {
-		ReportMessage(str_ch_Move2Universe_Invalid_universe_0);
+		ReportMessage("ch_Move2Universe(): Invalid universe (<0)!");
 		ch_RemoveQueueEntry(action);
 		return;
 	}
 	if ((*(int*) (action + 0x30) == 0 && (contextIndex = *(int*) (action + 0x34)) != -1) ||
 		(*(int*) (action + 0x30) != 0 && (contextIndex = *(int*) (action + 0x34)) == -1)) {
 		if (*(int*) (action + 0x30) != 0 || contextIndex == -1) {
-			ReportMessage(str_ch_Move2Universe_invalid_combination_of_ids_and);
+			ReportMessage(
+				"ch_Move2Universe(): invalid combination of ids and universeindex (Action->Data[0]!=0 && "
+				"Action->Data[1]==CH_ID_NONE)"
+			);
 		}
 		else {
-			ReportMessage(str_ch_Move2Universe_invalid_combination_of_ids_and_2);
+			ReportMessage(
+				"ch_Move2Universe(): invalid combination of ids and universeindex (Action->Data[0]==0 && "
+				"Action->Data[1]!=CH_ID_NONE)"
+			);
 		}
 		ch_RemoveQueueEntry(action);
 		return;
 	}
 	move_result = ch_MoveCharacter2Universe(character, &d3_Universes[*(int*) (action + 0x30) * ch_UNIVERSE_STRIDE]);
 	if (move_result == 0) {
-		ReportMessage(str_ch_Move2Universe_Could_not_change_universe);
+		ReportMessage("ch_Move2Universe(): Could not change universe...");
 		ch_RemoveQueueEntry(action);
 		return;
 	}
@@ -103,14 +103,14 @@ void ch_Move2Universe(char* handlung_rec)
 				strcpy(entrance_name, action + 0xf0);
 			}
 			else {
-				*(int*) entrance_name = *(int*) str_dummy_EINGANG;
+				*(int*) entrance_name = *(int*) "dummy_EINGANG";
 				*(int*) (entrance_name + 4) = *(int*) ((char*) MOVE_DEFAULT_NAME + 4);
 				*(int*) (entrance_name + 8) = *(int*) ((char*) MOVE_DEFAULT_NAME + 8);
 				*(short*) (entrance_name + 12) = *(short*) ((char*) MOVE_DEFAULT_NAME + 12);
 			}
 			entrance_object = d3_FindSceneObject(0, 0x100, 0, entrance_name);
-			if (entrance_object != 0 || (entrance_object = d3_FindSceneObject(0, 0x100, 0, str_dummy_EINGANG)) != 0 ||
-				(entrance_object = d3_FindSceneObject(0, 0x100, 0, str_dummy_EINGANG)) != 0) {
+			if (entrance_object != 0 || (entrance_object = d3_FindSceneObject(0, 0x100, 0, "dummy_EINGANG")) != 0 ||
+				(entrance_object = d3_FindSceneObject(0, 0x100, 0, "dummy_EINGANG")) != 0) {
 				d3_TransformPoint(entrance_object, entrance_object + 0x4c, (float*) entrance_position);
 				ch_SetPosition(character, (float*) entrance_position, 0);
 			}

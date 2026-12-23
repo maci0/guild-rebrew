@@ -2,7 +2,6 @@
 #include "Develop/Units/d3/d3_object_view_gold.h"
 #include "Develop/Units/d3/d3_object_view_tl.h"
 /* clang-format on */
-extern char str_d3_AddObjectDrawData[21];
 #ifdef REBREW_GOLD
 /* clang-format off */
 #include "Develop/Units/m_alloc/m_alloc.h"
@@ -16,7 +15,7 @@ void d3_AddObjectDrawData(D3_OBJECT_VIEW_GOLD* o)
 	int i;
 
 	if (o->f_1ec.p == 0) {
-		o->f_1ec.p = m_alloc(0x970, str_d3_AddObjectDrawData);
+		o->f_1ec.p = m_alloc(0x970, "d3:AddObjectDrawData");
 		for (i = 0; i <= 3; ++i) {
 			d3_ResetObjectAnimationContext((unsigned char*) (o->f_1ec.p + i * 0x198 + 0xf4), (int) o);
 		}
@@ -44,8 +43,6 @@ void d3_AddObjectDrawData(D3_OBJECT_VIEW_GOLD* o)
 #include "Develop/Units/d3/d3_object.h"
 /* clang-format on */
 
-extern char str_d3_AddObjectDrawData[];
-
 void* m_alloc(int, void*);
 
 /* ADDRESS: GOLDDETL 0x00432eb0 */
@@ -54,7 +51,7 @@ void d3_AddObjectDrawData(D3_OBJECT_VIEW_TL* o)
 	int i;
 
 	if (o->zeichendaten.p == 0) {
-		o->zeichendaten.p = m_alloc(0x1640, str_d3_AddObjectDrawData);
+		o->zeichendaten.p = m_alloc(0x1640, "d3:AddObjectDrawData");
 		for (i = 0; i <= 3; i++) {
 			d3_ResetMorphExt(o->zeichendaten.p + i * 0x4a4 + 0xf4, (int) (char*) o);
 		}

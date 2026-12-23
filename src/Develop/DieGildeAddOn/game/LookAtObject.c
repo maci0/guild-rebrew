@@ -1,7 +1,6 @@
 #include "Develop/DieGildeAddOn/game/ch_script.h"
 
 extern char* evt_CurrentScript;
-extern float flt_rad_to_deg;
 void d3_TransformPoint(char* src, char* pos, float* out);
 float d3_ComputeYawToTarget(int h, float* pos);
 char* ch_CreateAction(char* e, int kind, ...);
@@ -23,7 +22,7 @@ int LookAtObject(char** character, char** target_object)
 		return 1;
 	}
 	d3_TransformPoint(*target_object, *target_object + 0x4c, target_position);
-	yaw_degrees = d3_ComputeYawToTarget(*(int*) (*character + 0x34), target_position) * flt_rad_to_deg;
+	yaw_degrees = d3_ComputeYawToTarget(*(int*) (*character + 0x34), target_position) * 57.295776f;
 	ch_CreateAction(*character, 7, (int) yaw_degrees, 0);
 	return 0;
 }

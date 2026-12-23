@@ -15,10 +15,6 @@ void d3_ComputeObjectYawToTarget(float* out, int obj);
 void cm_SendCopyEntityData(int a1);
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char str_sgebaeude_s_c_ogr[22];
-extern char str_sgebaeude_s_ogr[19];
-extern char str_amt_ExecGebaeudeBauen_Keine_Group_fuer_s_gefunde[53];
-extern char str_sgebaeude_s_ogr[];
 
 void ReportMessage(const char*);
 int gm_RandomMod(int);
@@ -58,16 +54,16 @@ int amt_ExecGebaeudeBauen(int actor, char* building_spec, char* site_spec)
 	if (*building_spec == 5) {
 		if (*site_spec == 12) {
 			site_object = *(unsigned int*) (site_spec + 4);
-			*(int*) buildingName = str_gb_prefix;
+			strcpy(buildingName, "gb_");
 			strcat(buildingName, ((char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(int*) (building_spec + 4)] + 1));
 			_strupr(buildingName + 2);
 			group_variant = 0;
 			for (;;) {
 				if (group_variant) {
-					sprintf(path, str_sgebaeude_s_c_ogr, d3_GroupsPath, buildingName, (char) (group_variant + '@'));
+					sprintf(path, "%sgebaeude/*%s_%c.ogr", d3_GroupsPath, buildingName, (char) (group_variant + '@'));
 				}
 				else {
-					sprintf(path, str_sgebaeude_s_ogr, d3_GroupsPath, buildingName);
+					sprintf(path, "%sgebaeude/*%s.ogr", d3_GroupsPath, buildingName);
 				}
 				path_found = vfs_ResolvePath(path, vfs_RootDir, vfs_RootDir, resolvedPath);
 				if (path_found) {
@@ -77,7 +73,7 @@ int amt_ExecGebaeudeBauen(int actor, char* building_spec, char* site_spec)
 					building_index = *(int*) (building_spec + 4);
 					prototype_name = (char*) lpGebaeudePROT + building_index;
 					prototype_name += building_index * 588 + 1;
-					sprintf(buildingName, str_amt_ExecGebaeudeBauen_Keine_Group_fuer_s_gefunde, prototype_name);
+					sprintf(buildingName, "amt_ExecGebaeudeBauen(): Keine Group f\xfcr %s gefunden", prototype_name);
 					return 0;
 				}
 				group_variant = 1;

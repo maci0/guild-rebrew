@@ -21,8 +21,6 @@ typedef struct {
 
 #include "Develop/client_types.h"
 extern s_7e46c0 d2_StatusTextObjectCache[32];
-extern char str_RegisterStatusText_Too_many_Objects_s[];
-extern char str_RegisterStatusText_Object_not_found_s[];
 
 char* d3_FindSceneObjectByName(char* name, int mode);
 
@@ -46,12 +44,12 @@ char* RegisterStatusText(char* name, char* path, int arg)
 		}
 	}
 	if (i >= 32) {
-		sprintf(buf, str_RegisterStatusText_Too_many_Objects_s, name);
+		sprintf(buf, "RegisterStatusText(): Too many Objects:%s", name);
 		return 0;
 	}
 	((Cache*) d2_StatusTextObjectCache)[i].obj = d3_FindSceneObjectByName(name, 2);
 	if (((Cache*) d2_StatusTextObjectCache)[i].obj == 0) {
-		sprintf(buf, str_RegisterStatusText_Object_not_found_s, name);
+		sprintf(buf, "RegisterStatusText(): Object not found: %s", name);
 		return 0;
 	}
 	((Cache*) d2_StatusTextObjectCache)[i].arg = arg;

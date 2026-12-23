@@ -47,9 +47,6 @@ struct msg {
 #ifndef REBREW_GOLD
 extern char* d2_Controls;
 #endif
-extern char s_6ace6c[];
-extern char s_679060[];
-extern char s_68be7c[];
 /* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 /* clang-format on */
@@ -83,7 +80,7 @@ int d2_RunStudiumDialog(int unused, unsigned short* p)
 	int i;
 
 	gm_CalcStudiumOffers(((ENTITY_RECORD*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot]), shares);
-	dlg = d2_LoadForm(0, 0, s_6ace6c);
+	dlg = d2_LoadForm(0, 0, "special\\uni");
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 1);
 	io_AppendText((char*) (0x1a9d), (((unsigned char*) p)[9] != 0) + 0x1aa0, *p, 5);
@@ -92,13 +89,13 @@ int d2_RunStudiumDialog(int unused, unsigned short* p)
 		ids[i] = d2_AddElementToWindow(0x14, i * 0x5a + 10, 0x4c6, d2_CurrentWindowId);
 		((Slot*) d2_Controls)[ids[i]].shown = 1;
 		((Slot*) d2_Controls)[ids[i]].style = 3;
-		io_FormatTextBuffer(text, s_679060, ((Player*) gm_TownTable)[i + 1].name);
+		io_FormatTextBuffer(text, "%s", ((Player*) gm_TownTable)[i + 1].name);
 		d2_ShowTxt(0xbe, i * 0x5a + 10, text, d2_CurrentWindowId);
-		io_FormatTextBuffer(text, s_679060, shares[i].kind + 0x16b7);
+		io_FormatTextBuffer(text, "%s", shares[i].kind + 0x16b7);
 		d2_ShowTxt(0xbe, i * 0x5a + 10 + 0x14, text, d2_CurrentWindowId);
-		io_FormatTextBuffer(text, s_679060, shares[i].goal + 0x16b7);
+		io_FormatTextBuffer(text, "%s", shares[i].goal + 0x16b7);
 		d2_ShowTxt(0xbe, i * 0x5a + 10 + 0x28, text, d2_CurrentWindowId);
-		io_FormatTextBuffer(text, s_68be7c, shares[i].amount);
+		io_FormatTextBuffer(text, "%T", shares[i].amount);
 		d2_ShowTxt(0xbe, i * 0x5a + 10 + 0x3c, text, d2_CurrentWindowId);
 	}
 	d2_SetForm(dlg, 3);

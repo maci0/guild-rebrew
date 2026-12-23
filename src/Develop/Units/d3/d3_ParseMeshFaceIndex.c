@@ -17,8 +17,6 @@ typedef struct {
 } D3_MESH_FACE_CTX;
 /* SIZE 0x30 */
 
-extern char s_662d18[];
-
 char* strtok(char* s, char* delim);
 int atoi(char* s);
 
@@ -30,10 +28,10 @@ void d3_ParseMeshFaceIndex(void* stream, D3_MESH_FACE_CTX* ctx)
 {
 	char* tok;
 
-	tok = strtok(0, s_662d18);
+	tok = strtok(0, " ");
 	ctx->recs[ctx->n].a = atoi(tok) + ctx->base;
-	tok = strtok(0, s_662d18);
+	tok = strtok(0, " ");
 	ctx->recs[ctx->n].b = atoi(tok) + ctx->base;
-	tok = strtok(0, s_662d18);
+	tok = strtok(0, " ");
 	ctx->recs[ctx->n].c = atoi(tok) + ctx->base;
 }

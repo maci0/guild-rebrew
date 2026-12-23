@@ -26,7 +26,6 @@ void d3_UpdateAndRenderEffect(char*);
 void d3_RenderSky(void*);
 void d3_UpdateSceneOverlayObjects(void);
 void d3_FlushRenderQueues(void);
-extern float flt_1_0000ep10;
 
 extern unsigned char g_633450, g_6334a2, d3_FogEnabled, d3_FloorFogClampEnabled;
 extern char d3_Initialized;
@@ -180,7 +179,7 @@ struct D3_SCENE_MESH {
 
 extern void* d3_Direct3DDevice8;
 extern char d3_Initialized, d3_FogEnabled, d3_FloorFogClampEnabled;
-extern float d3_SceneFogEnd, d3_SceneFogStart, d3_FrameMinDepth, flt_1_0000ep10;
+extern float d3_SceneFogEnd, d3_SceneFogStart, d3_FrameMinDepth;
 extern int d3_ActiveSky, d3_FrameUpdatedObjectCount, d3_RenderedFaceCount, d3_FrameFaceCount, d3_FrameVertexCount,
 	d3_AuxiliaryFrameStat;
 extern void* d3_AlphaRenderListHead;
@@ -310,7 +309,7 @@ void d3_RenderScene(unsigned int pass, int update_animated_materials)
 		d3_AlphaRenderListHead = 0;
 		d3_RenderSceneList();
 		d3_EndScenePass();
-		if (d3_FrameMinDepth == flt_1_0000ep10) {
+		if (d3_FrameMinDepth == 1.0e10f) {
 			d3_FrameMinDepth = 0.0f;
 		}
 

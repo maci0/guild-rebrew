@@ -76,8 +76,6 @@ extern pos14_7f4c00 gm_GameTime;            /* 0x007f4c00 */
 extern unsigned char* lpGebaeudePROT;       /* entity type table */
 extern float gm_BuildingOpenHours[];
 extern float gm_BuildingCloseHours[];
-extern float flt_0_005;
-extern float flt_0_75;
 extern int d2_DirtyMaxX;
 extern int d2_DirtyMaxY;
 extern int d2_DirtyMinX;
@@ -97,7 +95,6 @@ int gm_QuerySeason(pos14_7f4c00*);
 #include "Develop/DieGildeAddOn/game/he_action.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 extern Win_1015f40 d2_Windows[0x60];
-extern char str_BLACK[6];
 extern int d2_DialogCloseRequested;
 extern unsigned int(__stdcall* imp_timeGetTime)(void);
 extern int main_LoopFlags;
@@ -175,10 +172,9 @@ void d2_RestoreHudPanels(void);
 int gm_CanEvaluateMaster(void*);
 void gm_BeginPlayerTurn(void);
 void gm_AdvanceGameClock(void);
-extern char str_renovieren[11];
 #define TURN_CALLBACK ((int) gm_BeginPlayerTurn)
 #define TURN_PAUSED_CALLBACK ((int) gm_AdvanceGameClock)
-#define TURN_TRACE_NAME ((int) str_renovieren)
+#define TURN_TRACE_NAME ((int) "renovieren")
 #define d2_ClearBackdropResource d2_NoOp
 #define TURN_ACCEPT_ACTION 0
 #define TURN_WINDOW_STRIDE 0x3c4
@@ -187,10 +183,9 @@ extern char str_renovieren[11];
 #else
 void gm_BeginPlayerTurn(void);
 void gm_AdvanceGameClock(void);
-extern char str_renovieren[11];
 #define TURN_CALLBACK ((int) gm_BeginPlayerTurn)
 #define TURN_PAUSED_CALLBACK ((int) gm_AdvanceGameClock)
-#define TURN_TRACE_NAME ((int) str_renovieren)
+#define TURN_TRACE_NAME ((int) "renovieren")
 #define TURN_ACCEPT_ACTION 2
 #define TURN_WINDOW_STRIDE 972
 #define TURN_SUMMARY_BYTES 0x220
@@ -241,13 +236,13 @@ void gm_BeginPlayerTurn(void)
 		d2_DirtyMaxY = 0;
 		d2_DirtyMinY = d2_ScreenHeight;
 		if (gm_RoundSummaryShown == 0) {
-			fade_overlay = d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, (int) str_BLACK, 0, 1);
+			fade_overlay = d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, (int) "BLACK", 0, 1);
 			while (!(*(unsigned char*) fade_overlay & 4)) {
 				main_RunFrameLoop(0, 0x24087);
 			}
 			d2_SetBackdropResource(0x79d);
 			d2_ReleaseOverlaySprite(fade_overlay);
-			d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, (int) str_BLACK, 0x32, 0xa);
+			d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, (int) "BLACK", 0x32, 0xa);
 		}
 	}
 	if (gm_ClientModeFlags & 4) {
@@ -423,7 +418,7 @@ void gm_BeginPlayerTurn(void)
 				d2_DialogCloseRequested = 1;
 			}
 		}
-		fade_overlay = d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, (int) str_BLACK, 0x1e, 1);
+		fade_overlay = d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, (int) "BLACK", 0x1e, 1);
 		while (!(*(unsigned char*) fade_overlay & 4)) {
 			main_RunFrameLoop(0, main_LoopFlags | 0x80);
 		}
@@ -452,7 +447,7 @@ void gm_BeginPlayerTurn(void)
 		if (fade_overlay != 0) {
 			d2_ReleaseOverlaySprite(fade_overlay);
 		}
-		d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, (int) str_BLACK, 0x32, 0xa);
+		d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, (int) "BLACK", 0x32, 0xa);
 	}
 	if (d2_InfoPanelFormId != -1) {
 		d2_SetFormVisibility(d2_InfoPanelFormId, 1);
@@ -534,11 +529,11 @@ void gm_BeginPlayerTurn(void)
 						float kosten;
 						float guthaben;
 
-						kosten = (float) gm_CalculateGebaeudeValue(objekt, 0x64) * flt_0_005;
+						kosten = (float) gm_CalculateGebaeudeValue(objekt, 0x64) * 0.005f;
 						if (32.0f > kosten) {
 							kosten = 32.0f;
 						}
-						if ((guthaben = rest_breite) * flt_0_75 > kosten) {
+						if ((guthaben = rest_breite) * 0.75f > kosten) {
 							Ev ereignisse[2];
 
 							memset(ereignisse, 0, sizeof(ereignisse));

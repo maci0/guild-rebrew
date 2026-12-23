@@ -24,7 +24,6 @@ typedef struct {
 
 extern pos14_7f4c00 gm_GameTime;
 extern trade_868080 gm_CityDisplayNames[];
-extern char str_Locations_Rathaus_Buergerrecht[];
 /* clang-format off */
 extern unsigned char gm_PlayerCount;
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -82,7 +81,7 @@ void d2_RunBuergerrechtDialog(char* p)
 		d3_EndCameraAndUiMode();
 		return;
 	}
-	h = d2_LoadForm(0, 0, str_Locations_Rathaus_Buergerrecht);
+	h = d2_LoadForm(0, 0, "Locations\\Rathaus\\Buergerrecht");
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(h);
 	d2_SetForm(h, 1);

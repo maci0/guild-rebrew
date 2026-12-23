@@ -27,7 +27,7 @@ int gm_PickRandomBuildingPoint(float* out)
 		}
 	}
 	e = list[gm_RandomMod(n)];
-	r = d3_FindSceneObject(*(int*) (e + 0x61), 0x300, 0, str_dummy_TUER);
+	r = d3_FindSceneObject(*(int*) (e + 0x61), 0x300, 0, "dummy_TUER");
 	if (r != 0) {
 		d3_TransformPoint(r, r + 0x4c, out);
 	}

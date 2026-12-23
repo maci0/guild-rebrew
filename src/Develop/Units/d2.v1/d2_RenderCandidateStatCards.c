@@ -151,7 +151,7 @@ void d2_RenderCandidateStatCards(int* ctx)
 	io_FormatTextBuffer(
 		display_text,
 		"%i %%",
-		(int) (((float) *(unsigned char*) ((char*) candidate_group + 0xc) * flt_inv_255) * flt_100_0)
+		(int) (((float) *(unsigned char*) ((char*) candidate_group + 0xc) * 0.003921569f) * 100.0f)
 	);
 	io_AppendText("$7<$R%s$0<$4>$L%s$A$0>", 0x4103, display_text);
 }

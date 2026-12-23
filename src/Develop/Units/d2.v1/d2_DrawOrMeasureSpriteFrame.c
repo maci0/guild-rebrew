@@ -3,11 +3,10 @@
 #include <stdlib.h>
 /* clang-format on */
 
-extern int shp_SuppressDraw;                                        /* 0x00f8a630 */
-extern int d2_RenderSurfaceWidth;                                   /* 0x005fed64 */
-extern short d2_LastDrawnShapeWidth;                                /* 0x006f044c */
-extern short d2_LastDrawnShapeHeight;                               /* 0x006f044e */
-extern char str_shp_ShowShapeFromBank_Shapenr_is_invalidate_Bank[]; /* 0x005feea8 */
+extern int shp_SuppressDraw;          /* 0x00f8a630 */
+extern int d2_RenderSurfaceWidth;     /* 0x005fed64 */
+extern short d2_LastDrawnShapeWidth;  /* 0x006f044c */
+extern short d2_LastDrawnShapeHeight; /* 0x006f044e */
 
 int d2_DrawScaledRemappedRleSprite(int x, int y, char* surface, char* e, int s);
 int d2_DrawScaledRleSprite(int x, int y, char* surface, char* e, int s);
@@ -26,7 +25,7 @@ int d2_DrawOrMeasureSpriteFrame(int x, int y, char* context, char* h, unsigned c
 		return 0;
 	}
 	if (idx > *(unsigned short*) (h + 0x2a)) {
-		sprintf(buf, str_shp_ShowShapeFromBank_Shapenr_is_invalidate_Bank, h + 0xa);
+		sprintf(buf, "shp_ShowShapeFromBank:Shapenr is invalidate! Bank:%s", h + 0xa);
 		return 0;
 	}
 	e = h + *(int*) (h + idx * 4 + 0x45);

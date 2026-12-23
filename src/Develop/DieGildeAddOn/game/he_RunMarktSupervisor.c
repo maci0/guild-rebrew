@@ -41,9 +41,6 @@ extern char* lpObjektePROT;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 
-extern double dbl_0_75;
-extern double dbl_0_33;
-extern double dbl_inv_60;
 extern int d2_ObjektNameTable[];
 
 int gm_GetElapsedMinutes(void*, void*);
@@ -143,7 +140,7 @@ void he_RunMarktSupervisor(char* action)
 				ub.n = 0;
 			}
 			gm_RandomMod(10);
-			d = (double) v * dbl_inv_60;
+			d = (double) v * 0.016666666666666666;
 			umlauf_faktor = (rec.f34 * 0.0714285746f * d);
 			umlauf_faktor = ((gm_RandomMod(100) & 0xffff) + 80.0f) * umlauf_faktor * 0.01f;
 			if (umlauf_faktor != flt_0_0) {
@@ -151,9 +148,9 @@ void he_RunMarktSupervisor(char* action)
 					umlauf_faktor = 1.0f;
 				}
 			}
-			if (ub.n < rec.f34 * dbl_0_5) {
+			if (ub.n < rec.f34 * 0.5) {
 				rec.f10 = (rec.f10 + umlauf_faktor);
-				if (rec.f24 > rec.f20 * dbl_0_5) {
+				if (rec.f24 > rec.f20 * 0.5) {
 					cm_SendSellObjekt(
 						((OBJECT_INSTANCE*) ent)->entity_id.s32,
 						-1,
@@ -166,7 +163,7 @@ void he_RunMarktSupervisor(char* action)
 				umlauf_faktor = rec.f34 * 0.0714285746f * d;
 				rec.f24 = umlauf_faktor * 0.8f + rec.f24;
 			}
-			else if (ub.n > rec.f34 * dbl_0_75) {
+			else if (ub.n > rec.f34 * 0.75) {
 				rec.f24 = rec.f24 - (umlauf_faktor = (rec.f34 * 0.0714285746f * d)) * 0.6f;
 				rec.f24 = rec.f24 > rec.f20 * 0.25 ? rec.f24 : rec.f20 * 0.25;
 				if (flt_1_0 > rec.f24) {
@@ -226,7 +223,7 @@ void he_RunMarktSupervisor(char* action)
 				menge = 0;
 			}
 			gm_RandomMod(10);
-			gewichtung = (rec.f20 * 0.0714285746f * ((double) v * dbl_inv_60));
+			gewichtung = (rec.f20 * 0.0714285746f * ((double) v * 0.016666666666666666));
 			if (gewichtung != flt_0_0) {
 				rec.f2c = rec.f2c + gewichtung;
 			}
@@ -245,7 +242,7 @@ void he_RunMarktSupervisor(char* action)
 			if (menge != 0) {
 				rec.f14 = rec.f14 + menge;
 				rec.f24 = rec.f24 - gewichtung * 0.6f > 1.0 ? rec.f24 - gewichtung * 0.6f : 1.0;
-				units = (menge * dbl_0_33);
+				units = (menge * 0.33);
 				if (units < 1) {
 					units = 1;
 				}
@@ -274,11 +271,11 @@ void he_RunMarktSupervisor(char* action)
 					);
 					rec.f24 = units * gewichtung * 0.6f + rec.f24;
 				}
-				rec.f24 = rec.f24 < rec.f20 * dbl_3_0 ? rec.f24 : rec.f20 * dbl_3_0;
+				rec.f24 = rec.f24 < rec.f20 * 3.0 ? rec.f24 : rec.f20 * 3.0;
 			}
 			if (rec.f20 * 1.5f < rec.f24) {
 				if (gm_RandomFloat01() > (rec.f20 * 1.5f) / rec.f24) {
-					rec.f24 = menge > rec.f20 * dbl_0_5 ? rec.f20 * 0.400000006f : rec.f20 * 0.8f;
+					rec.f24 = menge > rec.f20 * 0.5 ? rec.f20 * 0.400000006f : rec.f20 * 0.8f;
 				}
 			}
 			else if (rec.f20 * 0.400000006f > rec.f24) {
@@ -319,7 +316,7 @@ void he_RunMarktSupervisor(char* action)
 					continue;
 				}
 				menge = gm_GetMsgField(ent, q);
-				gewichtung = (rec.f20 * 0.0714285746f * ((double) v * dbl_inv_60));
+				gewichtung = (rec.f20 * 0.0714285746f * ((double) v * 0.016666666666666666));
 				rec.f2c = rec.f2c + gewichtung;
 				if (rec.f2c >= flt_1_0) {
 					up.n = rec.f2c;
@@ -348,10 +345,10 @@ void he_RunMarktSupervisor(char* action)
 				}
 				if (menge < gewichtung) {
 					rec.f24 = rec.f24 + (gewichtung - menge) * 0.4;
-					rec.f24 = rec.f24 < rec.f20 * dbl_3_0 ? rec.f24 : rec.f20 * dbl_3_0;
+					rec.f24 = rec.f24 < rec.f20 * 3.0 ? rec.f24 : rec.f20 * 3.0;
 				}
 				else {
-					rec.f24 = rec.f24 - gewichtung * dbl_0_5;
+					rec.f24 = rec.f24 - gewichtung * 0.5;
 					rec.f24 = rec.f24 > rec.f20 * 0.25 ? rec.f24 : rec.f20 * 0.25;
 					if (flt_1_0 > rec.f24) {
 						rec.f24 = 1.0f;
@@ -387,10 +384,10 @@ void he_RunMarktSupervisor(char* action)
 				if (q == 0) {
 					continue;
 				}
-				gewichtung = (posten.f20 * 0.0714285746f * ((double) v * dbl_inv_60));
+				gewichtung = (posten.f20 * 0.0714285746f * ((double) v * 0.016666666666666666));
 				umlauf_faktor = (float) (gm_RandomMod(3) & 0xffff) + gewichtung;
 				umlauf_faktor = gm_eval_SlotVoll(ent, posten.id, flt_1_0 > umlauf_faktor ? flt_1_0 : umlauf_faktor);
-				if (gm_GetMsgField(ent, q) < posten.f20 * dbl_0_5) {
+				if (gm_GetMsgField(ent, q) < posten.f20 * 0.5) {
 					cm_SendSellObjekt(
 						((OBJECT_INSTANCE*) ent)->entity_id.s32,
 						-1,
@@ -400,7 +397,7 @@ void he_RunMarktSupervisor(char* action)
 						0
 					);
 					posten.f24 = posten.f24 + (gewichtung * 0.5);
-					posten.f24 = posten.f24 < posten.f20 * dbl_3_0 ? posten.f24 : posten.f20 * dbl_3_0;
+					posten.f24 = posten.f24 < posten.f20 * 3.0 ? posten.f24 : posten.f20 * 3.0;
 				}
 				else {
 					posten.f24 = posten.f24 - gewichtung * 0.1;

@@ -7,14 +7,13 @@ extern unsigned char* lpGebaeudeINST;
 extern char* txt_TextEntries[];
 /* clang-format on */
 extern char str_empty[];
-extern char str_Building_name_too_long_s[27];
 
 unsigned char* gm_StartFilteredEntitySearch(int, ...);
 unsigned char* gm_FindNextFilteredEntity(void);
 int gm_RandomMod(int);
 void ReportMessage(char*);
 
-#define BUILDING_NAME_FORMAT str_Building_name_too_long_s
+#define BUILDING_NAME_FORMAT "Building name too long: %s"
 #if defined(REBREW_GOLD)
 #define BUILDING_NAME_TABLE ((int) txt_TextEntries + 0x1240)
 #elif defined(REBREW_GOLDDETL)
@@ -54,10 +53,11 @@ void init_AssignBuildingNames(void)
 	}
 	do {
 		if (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*e].category != 0x1c) {
+			i = 0;
 			e[5] = str_empty[0];
 			cnt = 0;
 			p = tbl;
-			for (i = 0; i < 0xc; i++) {
+			for (; i < 0xc; i++) {
 				src = (char*) *(int*) ((i + (int) *e * 0xe) * 4 + BUILDING_NAME_TABLE);
 				if (*src == 0) {
 					continue;

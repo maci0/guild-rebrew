@@ -8,7 +8,6 @@ extern char io_LastKeyScancode;
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* clang-format on */
 
-extern char s_67d67c[];
 extern char* d2_CurrentWindow;
 
 unsigned char* d2_StartScreenFade(int, int, int, int, char*, int, int);
@@ -35,12 +34,12 @@ void d2_ShowCreditsScreen(void)
 	int i;
 
 	speed = 4;
-	fade = d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, s_67d67c, 0x3c, 1);
+	fade = d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, "BLACK", 0x3c, 1);
 	while ((*fade & 4) == 0) {
 		main_RunFrameLoop(0, 0x24087);
 	}
 	d2_ReleaseOverlaySprite(fade);
-	d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, s_67d67c, 0x3c, 10);
+	d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, "BLACK", 0x3c, 10);
 	d2_ClearScreen();
 	d2_SetBackdropResource(0x7ad);
 	win = d2_CreateWindow(100, 0, 0x258, d2_ScreenHeight, 0x10);
@@ -72,7 +71,7 @@ void d2_ShowCreditsScreen(void)
 			speed = 1;
 		}
 	}
-	fade = d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, s_67d67c, 0x3c, 1);
+	fade = d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, "BLACK", 0x3c, 1);
 	while ((*fade & 4) == 0) {
 		main_RunFrameLoop(0, 0x24087);
 		(*(GOLD_GUI_WINDOW**) &d2_CurrentWindow) = &d2_Windows[win];
@@ -93,7 +92,7 @@ void d2_ShowCreditsScreen(void)
 	d2_CloseWindow(win);
 	d2_SetBackdropResource(0x797);
 	d2_ReleaseOverlaySprite(fade);
-	d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, s_67d67c, 0x3c, 10);
+	d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, "BLACK", 0x3c, 10);
 	d2_SuppressOverlay = 0;
 }
 
@@ -115,12 +114,12 @@ void d2_ShowCreditsScreen(void)
 	int i;
 
 	speed = 4;
-	fade = d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, s_67d67c, 0x3c, 1);
+	fade = d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, "BLACK", 0x3c, 1);
 	while ((*fade & 4) == 0) {
 		main_RunFrameLoop(0, 0x24087);
 	}
 	d2_ReleaseOverlaySprite(fade);
-	d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, s_67d67c, 0x3c, 10);
+	d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, "BLACK", 0x3c, 10);
 	d2_ClearScreen();
 	d2_SetBackdropResource(0x7ad);
 	win = d2_CreateWindow(100, 0, 0x258, d2_ScreenHeight, 0x10);
@@ -152,7 +151,7 @@ void d2_ShowCreditsScreen(void)
 			speed = 1;
 		}
 	}
-	fade = d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, s_67d67c, 0x3c, 1);
+	fade = d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, "BLACK", 0x3c, 1);
 	while ((*fade & 4) == 0) {
 		main_RunFrameLoop(0, 0x24087);
 		(*(D2_WIN**) &d2_CurrentWindow) = &((D2_WIN*) d2_Windows)[win];
@@ -173,7 +172,7 @@ void d2_ShowCreditsScreen(void)
 	d2_CloseWindow(win);
 	d2_SetBackdropResource(0x797);
 	d2_ReleaseOverlaySprite(fade);
-	d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, s_67d67c, 0x3c, 10);
+	d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, "BLACK", 0x3c, 10);
 	d2_SuppressOverlay = 0;
 }
 

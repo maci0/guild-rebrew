@@ -2,10 +2,6 @@
 
 #include <math.h>
 #include <string.h>
-extern char str_s_A_D_i[10];
-extern char str_02i_02i[10];
-extern char str_fmt_i[3];
-extern char str_STADTWAPPEN_s[16];
 
 /*
  * Town view refresh: element teardown/rebuild plus the label texts.
@@ -144,13 +140,13 @@ extern int d2_HudTopBarXOffsets[];
 #elif defined(REBREW_GOLD)
 #define REFRESH_ADDR_662AD0 ((int) &dbl_4_0)
 #define REFRESH_ADDR_665DC8 ((int) &flt_0_1591549)
-extern float flt_0_1591549;
+static const float flt_0_1591549 = 0.15915494f;
 #else
 #define REFRESH_ADDR_662AD0 ((int) &dbl_4_0)
 #define REFRESH_ADDR_665DC8 0x665dc8
 #endif
 #include "Develop/client_types.h"
-extern double dbl_4_0;
+static const double dbl_4_0 = 4.0;
 #ifndef REBREW_GOLD
 extern Win_1015f40 d2_Windows[0x60];
 #endif
@@ -339,11 +335,11 @@ void d2_RefreshTownView(unsigned char refreshFlags, int groundplanId)
 		d2_SelectFont(0x55);
 		gm_PackGameTime(&gm_GameTime, date);
 		if (main_GetLanguage() == 2) {
-			sprintf(text, str_s_A_D_i, txt_TextEntries[0x4c + gm_GetSeasonFromDate(date)], *(short*) (date + 2));
+			sprintf(text, "%s A.D.%i", txt_TextEntries[0x4c + gm_GetSeasonFromDate(date)], *(short*) (date + 2));
 			d2_DrawDefaultFontText(WINDOW_X(d2_HudTopBarWindowId) + 0x181, 0x17, d2_ScreenSurface, text, 0);
 		}
 		else {
-			sprintf(text, str_s_A_D_i, txt_TextEntries[0x4c + gm_GetSeasonFromDate(date)], *(short*) (date + 2));
+			sprintf(text, "%s A.D.%i", txt_TextEntries[0x4c + gm_GetSeasonFromDate(date)], *(short*) (date + 2));
 			d2_DrawDefaultFontText(WINDOW_X(d2_HudTopBarWindowId) + 0x195, 0x17, d2_ScreenSurface, text, 0);
 		}
 
@@ -364,7 +360,7 @@ void d2_RefreshTownView(unsigned char refreshFlags, int groundplanId)
 #endif
 
 		if (sv_ActiveSceneDialogId == d2_HudClockRectSlot) {
-			sprintf(text, str_02i_02i, CLOCK_HOUR, CLOCK_MINUTE);
+			sprintf(text, "%02i:%02i", CLOCK_HOUR, CLOCK_MINUTE);
 			d2_SelectFont(0x54);
 			d2_DrawWordWrappedText(d2_ViewportWidth - 0x50, 2, 0x2e, 0x14, d2_ScreenSurface, text, 0x28);
 #ifdef REBREW_GOLD
@@ -398,7 +394,7 @@ void d2_RefreshTownView(unsigned char refreshFlags, int groundplanId)
 			strcpy(text, name);
 			d2_SetLabelText(d2_HudPlayerTitleButtonId, text);
 		}
-		sprintf(text, str_fmt_i, *(int*) (g_slot_table + 0x194 + gm_LocalPlayerSlot * 0x21c));
+		sprintf(text, "%i", *(int*) (g_slot_table + 0x194 + gm_LocalPlayerSlot * 0x21c));
 		d2_DrawDefaultFontText(WINDOW_X(d2_HudTopBarWindowId) + 0x23a, 0x17, d2_ScreenSurface, text, 0);
 		if (d2_HudRankingButtonId != -1) {
 			d2_PositionControl(WINDOW_X(d2_HudTopBarWindowId) + d2_LastTextWidth + 0x23d, 0x18, d2_HudRankingButtonId);
@@ -414,7 +410,7 @@ void d2_RefreshTownView(unsigned char refreshFlags, int groundplanId)
 			if (d2_HudCityStatsButtonId == -1) {
 				strcpy(name, ((TOWN_NAME_ROW*) gm_TownTable)[gm_ActiveTownIndex].name);
 				strupr(name);
-				sprintf(buf, str_STADTWAPPEN_s, name);
+				sprintf(buf, "_STADTWAPPEN_%s", name);
 				id = d2_FindResourceByName(buf);
 				if (id != -1) {
 					d2_HudCityStatsButtonId = d2_CreateElement((short) (d2_ViewportWidth - 0x6e), 0x5b, id);

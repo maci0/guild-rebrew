@@ -49,12 +49,8 @@ int gm_GetBuildingSlotLimits(int index, int* out)
 #if defined(REBREW_GOLD)
 extern unsigned char* lpGebaeudeINST;
 #endif
-extern char str_dot_BMP_upper[];
-extern char str_dot_bmp_lower[];
 extern RGB_COLOR shp_KeyColor;
 extern char d2_ResourceBaseDir[];
-extern char str_sCharacter_Names_dat[];
-extern char str_tmp[];
 
 typedef struct {
 	int word[2];
@@ -1043,7 +1039,7 @@ void sim_WalkDirectoryClient(char* dir, int arg, void (*visit)(char*))
 /* ADDRESS: GOLDTL 0x005007f0 */
 void sim_CountBmpFiles(char* path)
 {
-	if (strstr(path, str_dot_BMP_upper) != 0 || strstr(path, str_dot_bmp_lower) != 0) {
+	if (strstr(path, ".BMP") != 0 || strstr(path, ".bmp") != 0) {
 		gm_HeadIconCount++;
 	}
 }
@@ -1094,8 +1090,8 @@ void init_LoadCharacterNames(void)
 	shp_KeyColor.r = 0;
 	shp_KeyColor.b = 0;
 	gm_HeadIconCount = 0;
-	sprintf(path, str_sCharacter_Names_dat, d2_ResourceBaseDir);
-	file = fopen(path, str_rb);
+	sprintf(path, "%sCharacter_Names.dat", d2_ResourceBaseDir);
+	file = fopen(path, "rb");
 	if (file != 0) {
 		do {
 			fread(line, 0x80, 1, file);
@@ -1103,9 +1099,9 @@ void init_LoadCharacterNames(void)
 		} while (!feof(file));
 		fclose(file);
 	}
-	gm_HeadIconEntries = m_alloc(gm_HeadIconCount * 48, str_tmp);
+	gm_HeadIconEntries = m_alloc(gm_HeadIconCount * 48, "tmp");
 	gm_HeadIconCount = 0;
-	file = fopen(path, str_rb);
+	file = fopen(path, "rb");
 	if (file != 0) {
 		do {
 			fread(line, 0x80, 1, file);
@@ -1192,12 +1188,11 @@ void gm_CollectPopulationStats(void)
 	} while ((int) entity_record < entityTableEnd);
 	max_health_cursor = SIM_CITY_STATS_REC->max_health;
 	do {
-		*(max_health_cursor - 8) = (*(max_health_cursor - 8) / *max_health_cursor) * flt_100_0;
+		*(max_health_cursor - 8) = (*(max_health_cursor - 8) / *max_health_cursor) * 100.0f;
 		*max_health_cursor = *max_health_cursor / (float) *(int*) ((char*) max_health_cursor - 0x44);
 		max_health_cursor++;
 	} while ((int) max_health_cursor < (int) (SIM_CITY_STATS_REC->max_health + 8));
-	SIM_CITY_STATS_REC->over_age_pct =
-		(SIM_CITY_STATS_REC->over_age_pct / (float) SIM_CITY_STATS_REC->count) * flt_100_0;
+	SIM_CITY_STATS_REC->over_age_pct = (SIM_CITY_STATS_REC->over_age_pct / (float) SIM_CITY_STATS_REC->count) * 100.0f;
 }
 #endif
 

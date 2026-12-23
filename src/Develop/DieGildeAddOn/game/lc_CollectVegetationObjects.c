@@ -1,4 +1,3 @@
-extern char str_vg[];
 #include "Develop/DieGildeAddOn/game/client_placement.h"
 #include "Develop/Units/d3/d3_object.h"
 
@@ -11,7 +10,7 @@ char lc_CollectVegetationObjects(char* obj, void* list)
 {
 	D3_OBJECT* parent;
 
-	if (strstr(obj, (void*) &str_vg) != 0) {
+	if (strstr(obj, "vg_") != 0) {
 		parent = ((D3_OBJECT*) obj)->eltern;
 		if (parent == 0 || parent->scene_kind != 1) {
 			((LC_OBJECT_LIST*) list)->objects[((LC_OBJECT_LIST*) list)->count] = obj;

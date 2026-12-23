@@ -1,9 +1,6 @@
 #include "Develop/Units/d3/d3_object.h"
 
 #include <string.h>
-extern char str_7A[4];
-extern char str_6A[4];
-extern char str_s_i[6];
 extern char str_empty[];
 extern unsigned short gm_LocalPlayerSlot;
 
@@ -140,12 +137,6 @@ void d3_CloseBookPagerDialog(int*);
 int gm_CheckEntityType(unsigned char*);
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 extern char* txt_TextEntries[];
-extern char str_Buch[5];
-extern char str_Buch_Personalbuch_2[20];
-extern char str_Buch_Personalbuch_3[20];
-extern char str_Buch_Personalbuch_4[20];
-extern char str_Buch_Soeldnerbuch_1[20];
-extern char str_pay_worker[];
 extern int gm_GameTime;
 extern int gm_GameTimeHour;
 extern int gm_GameTimeSliceDword;
@@ -232,12 +223,12 @@ void d2_RunSoeldnerbuchDialog(unsigned char* gebaeude, int gebaeude_id)
 	typ = (unsigned char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[gebaeude[0]];
 	fenster = d2_OpenJournalBook(
 		gebaeude_id,
-		(int) str_Buch,
+		(int) "Buch",
 		4,
-		str_Buch_Soeldnerbuch_1,
-		str_Buch_Personalbuch_2,
-		str_Buch_Personalbuch_3,
-		str_Buch_Personalbuch_4
+		"Buch\\Soeldnerbuch_1",
+		"Buch\\Personalbuch_2",
+		"Buch\\Personalbuch_3",
+		"Buch\\Personalbuch_4"
 	);
 	d2_UpdatePagedPanel(fenster);
 	gm_FormatEntityTitleAndName(*(unsigned short*) (gebaeude + 0x27), 1, 2, zahl_a);
@@ -250,8 +241,8 @@ void d2_RunSoeldnerbuchDialog(unsigned char* gebaeude, int gebaeude_id)
 		gm_FormatEntityTitleAndName(*(unsigned short*) zeiger, 1, 1, name_text);
 	}
 	d2_SetForm(fenster[0x8a], 3);
-	io_AppendText(str_7A);
-	io_AppendText(str_6A);
+	io_AppendText("$7A");
+	io_AppendText("$6A");
 	handle_e = d2_GetWindowListItem(fenster[0x8a], 3, io_AppendText((char*) 0x1a20));
 	d2_SetForm(fenster[0x8a], 3);
 	for (buchseite = 0; buchseite < 4; buchseite++) {
@@ -263,7 +254,7 @@ void d2_RunSoeldnerbuchDialog(unsigned char* gebaeude, int gebaeude_id)
 		else {
 			d2_SetForm(fenster[0x8a + buchseite], 4);
 		}
-		io_AppendText(str_s_i, 0x1a37, buchseite + 1);
+		io_AppendText("%s %i", 0x1a37, buchseite + 1);
 	}
 	d2_SetForm(fenster[0x8c], 3);
 
@@ -348,7 +339,7 @@ void d2_RunSoeldnerbuchDialog(unsigned char* gebaeude, int gebaeude_id)
 					)) {
 					for (zahlung = 0; zahlung < anzahl; zahlung++) {
 						if (zeilen[zahlung].entity_record != 0) {
-							cm_SendLogAction(str_pay_worker);
+							cm_SendLogAction("pay_worker");
 							cm_RequestMoveCredits(
 								*(int*) (zeilen[zahlung].entity_record + 4),
 								-1,
@@ -361,7 +352,7 @@ void d2_RunSoeldnerbuchDialog(unsigned char* gebaeude, int gebaeude_id)
 								drittel,
 								0
 							);
-							cm_SendTraceEnd(str_pay_worker);
+							cm_SendTraceEnd("pay_worker");
 						}
 					}
 					cm_RequestMoveCredits(

@@ -1,7 +1,6 @@
 #include "Develop/Units/d3/d3_projectile_entry.h"
 extern float d3_ProjectileTimeScale;
-extern float flt_inv_148;
-extern float flt_9_81;
+static const float flt_inv_148 = 0.006756757f;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int tp_ch_PathGrid;
 
@@ -43,7 +42,7 @@ int d3_StepProjectileHeun(D3_PROJECTILE_ENTRY* obj)
 	int map;
 
 	map = tp_ch_PathGrid;
-	step = flt_9_81 * flt_inv_148;
+	step = 9.81f * flt_inv_148;
 	inv = flt_inv_148 / obj->f_54;
 	if (obj->f_5c != 1) {
 		return 0;

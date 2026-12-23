@@ -10,7 +10,7 @@ typedef D3_OBJECT_VIEW_TL SCENE_OBJECT_VIEW;
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern int cut_CombatSelectedUnitCount;
 extern void* cut_HoveredCombatObject;
-extern float flt_10_0;
+static const float flt_10_0 = 10.0f;
 #define ADDR_772EB8 ((int) &cut_CombatSelectedUnitCount)
 #define ADDR_772EA0 ((int) &cut_CombatMoveMarkerObject)
 #define ADDR_772E90 ((int) &cut_HoveredCombatObject)

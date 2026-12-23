@@ -27,10 +27,6 @@ typedef struct {
 
 extern char str_empty[];
 extern int vfs_RootDir;
-extern char str_d3_fl_Floor[12];
-extern char str_d3_fl_Height[13];
-extern char str_d3_fl_Texture[14];
-extern char str_d3_fl_Water_height[20];
 
 void d3_InitializeGridCell(char* cell, int a, unsigned char b);
 void d3_BuildFloorGeometry(void* g);
@@ -195,7 +191,7 @@ int* d3_LoadFloorPatch(void* floorSpecArg)
 	char* slot;
 	FloorMask* mask;
 
-	floor_patch = (int*) m_alloc(0x8038, str_d3_fl_Floor);
+	floor_patch = (int*) m_alloc(0x8038, "d3_fl:Floor");
 	raw = (char*) floor_patch;
 	strcpy(raw + 0x7da4, (char*) ((D3_FLOOR_SPEC*) floorSpecArg)->height_map_basename);
 	strcpy(raw + 0x7de4, (char*) ((D3_FLOOR_SPEC*) floorSpecArg)->texture_map_basename);
@@ -207,7 +203,7 @@ int* d3_LoadFloorPatch(void* floorSpecArg)
 	if (((D3_FLOOR_SPEC*) floorSpecArg)->height_map_data && ((D3_FLOOR_SPEC*) floorSpecArg)->grid_size > 0) {
 		n = ((D3_FLOOR_SPEC*) floorSpecArg)->grid_size;
 		*floor_patch = n;
-		dst = m_alloc(n * n, str_d3_fl_Height);
+		dst = m_alloc(n * n, "d3_fl:Height");
 		floor_patch[4] = (int) dst;
 		copy_43fa10(dst, ((D3_FLOOR_SPEC*) floorSpecArg)->height_map_data, *floor_patch * *floor_patch);
 	}
@@ -224,7 +220,7 @@ int* d3_LoadFloorPatch(void* floorSpecArg)
 		strcat(path, ".bmp");
 		if (vfs_ReadBmpInfo(path, &width, &height, 0) && width == height) {
 			*floor_patch = width;
-			dst = m_alloc(width * width, str_d3_fl_Height);
+			dst = m_alloc(width * width, "d3_fl:Height");
 			floor_patch[4] = (int) dst;
 			vfs_LoadBmpBuffer(path, dst, 0, 5);
 		}
@@ -237,7 +233,7 @@ int* d3_LoadFloorPatch(void* floorSpecArg)
 	mask->y = mask[-1].x - 1;
 	if (((D3_FLOOR_SPEC*) floorSpecArg)->water_record_count.s32 > 0 && ((D3_FLOOR_SPEC*) floorSpecArg)->water_records) {
 		if (((D3_FLOOR_SPEC*) floorSpecArg)->water_height_map_data && ((D3_FLOOR_SPEC*) floorSpecArg)->grid_size > 0) {
-			dst = m_alloc(*floor_patch * *floor_patch, str_d3_fl_Water_height);
+			dst = m_alloc(*floor_patch * *floor_patch, "d3_fl:Water(height)");
 			floor_patch[6] = (int) dst;
 			copy_43fa10(dst, ((D3_FLOOR_SPEC*) floorSpecArg)->water_height_map_data, *floor_patch * *floor_patch);
 		}
@@ -251,7 +247,7 @@ int* d3_LoadFloorPatch(void* floorSpecArg)
 			strcat(path, (char*) ((D3_FLOOR_SPEC*) floorSpecArg)->height_map_basename);
 			strcat(path, "_w.bmp");
 			if (vfs_ReadBmpInfo(path, &width, &height, 0) && width == height && width == *floor_patch) {
-				dst = m_alloc(*floor_patch * *floor_patch, str_d3_fl_Water_height);
+				dst = m_alloc(*floor_patch * *floor_patch, "d3_fl:Water(height)");
 				floor_patch[6] = (int) dst;
 				vfs_LoadBmpBuffer(path, dst, 0, 5);
 			}
@@ -269,7 +265,7 @@ int* d3_LoadFloorPatch(void* floorSpecArg)
 		);
 	}
 	if (((D3_FLOOR_SPEC*) floorSpecArg)->texture_map_data && ((D3_FLOOR_SPEC*) floorSpecArg)->grid_size > 0) {
-		dst = m_alloc(*floor_patch * *floor_patch, str_d3_fl_Texture);
+		dst = m_alloc(*floor_patch * *floor_patch, "d3_fl:Texture");
 		floor_patch[5] = (int) dst;
 		copy_43fa10(dst, ((D3_FLOOR_SPEC*) floorSpecArg)->texture_map_data, *floor_patch * *floor_patch);
 	}
@@ -283,7 +279,7 @@ int* d3_LoadFloorPatch(void* floorSpecArg)
 		strcat(path, (char*) ((D3_FLOOR_SPEC*) floorSpecArg)->texture_map_basename);
 		strcat(path, ".bmp");
 		if (vfs_ReadBmpInfo(path, &width, &height, 0) && width == height && width == *floor_patch) {
-			dst = m_alloc(*floor_patch * *floor_patch, str_d3_fl_Texture);
+			dst = m_alloc(*floor_patch * *floor_patch, "d3_fl:Texture");
 			floor_patch[5] = (int) dst;
 			vfs_LoadBmpBuffer(path, dst, 0, 5);
 		}

@@ -124,7 +124,7 @@ void d2_UpdateProgressOverlay(int phase, int cur, int max)
 			d2_DestroyElement(d2_ProgressOverlayGaugeId);
 			d2_ProgressOverlayGaugeId = -1;
 			d2_SuppressOverlay = 0;
-			d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, str_BLACK, 0x5a, 2);
+			d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, "BLACK", 0x5a, 2);
 			d2_UpdateHudVisibility(1);
 			d2_MarkDialogFormControls(0);
 			if (d2_HudThemeResourceId != -1) {

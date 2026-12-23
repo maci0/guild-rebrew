@@ -12,11 +12,6 @@
 #include "Develop/DieGildeAddOn/game/client_script_runtime.h"
 #include "Develop/DieGildeAddOn/game/evt_script_record.h"
 /* clang-format on */
-extern char s_6ab6b8[];
-extern char s_6ab67c[];
-extern char s_6ab63c[];
-extern char s_6ab624[];
-extern char s_6ab610[];
 
 int d2_CreateWindow(int, int, int, int, int);
 void d2_SetElementFont(int, int);
@@ -44,19 +39,19 @@ void d2_ShowScriptMemory(void)
 		}
 		d2_CurrentWindowId = h;
 		io_AppendText("$C");
-		io_AppendText(s_6ab6b8, evt_CountActiveScripts());
-		io_AppendText(s_6ab67c);
-		io_AppendText(s_6ab63c);
+		io_AppendText("Scripts running no:%i$N", evt_CountActiveScripts());
+		io_AppendText("Id       Name     \t\t\t      FunctionCnt  VarCnt   UsedMem$A");
+		io_AppendText("============================================================$A");
 		total = 0;
 		for (i = 0; i < 128; i++) {
 			e = (EVT_SCRIPT_RECORD*) (evt_ScriptSlots + i * 0xc98);
 			if ((((char*) e)[0] != 0 && e->f_100 != -1) || (e->f_124 & 1)) {
-				sprintf(buf, s_6ab624, e->f_100, e, e->f_110, e->f_114, evt_CalcScriptMemSize(e));
+				sprintf(buf, "%i  %s   %i   %i   %i$A", e->f_100, e, e->f_110, e->f_114, evt_CalcScriptMemSize(e));
 				io_AppendText(buf);
 				total += evt_CalcScriptMemSize(e);
 			}
 		}
-		io_AppendText(s_6ab610, total);
+		io_AppendText("Total-Memory:%i$N", total);
 		d2_UpdateWindowDrag((char*) w);
 	}
 	d2_CloseWindow(h);

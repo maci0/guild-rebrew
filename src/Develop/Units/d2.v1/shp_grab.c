@@ -5,12 +5,8 @@
 
 #include <string.h>
 
-extern char str_shp_t_GrabBit24NoRS_ShapeHeader[32];
-extern char str_shp_t_ShapeHeader[18];
 extern RGB_COLOR shp_KeyColor;
-extern char str_shp_t_GrabBit8_ShapeHeader[27];
 /* shp_HalfPixelMask16 declared in d2_gui.h */
-extern char str_d2_shp_NewShape[16];
 
 #define SHP_KEY_RGB shp_KeyColor
 #if defined(REBREW_GOLD)
@@ -169,7 +165,7 @@ unsigned int* shp_GrabBit24(
 	shp_WriteFrameOffsets(tbl, (char*) buf);
 	*((char*) buf + 0xd) = spriteMode;
 	((SHP_SHAPE_HEADER*) buf)->f_26.s32 = total;
-	out = m_alloc(buf[0], str_shp_t_ShapeHeader);
+	out = m_alloc(buf[0], "shp_t:ShapeHeader");
 	memcpy(out, buf, buf[0]);
 	m_FreeTracked(buf);
 	return out;
@@ -202,7 +198,7 @@ unsigned int* shp_GrabBit24NoRS(int x, int y, int width, int height, char* pixel
 	xmin = width;
 	ymax = 0;
 	ymin = height;
-	working_shape = m_alloc((width * 0xc + 4) * height + 0x32, str_shp_t_GrabBit24NoRS_ShapeHeader);
+	working_shape = m_alloc((width * 0xc + 4) * height + 0x32, "shp_t:GrabBit24NoRS:ShapeHeader");
 	for (row = 0; row < height; row++) {
 		for (col = 0; col < width; col++) {
 			source_pixel = &pixels[((y + row) * SHP_PITCH(stride) + x + col) * 3];
@@ -270,7 +266,7 @@ unsigned int* shp_GrabBit24NoRS(int x, int y, int width, int height, char* pixel
 	((SHP_SHAPE_HEADER*) working_shape)->f_2a.u32 = 0;
 	*((char*) working_shape + 0xd) = spriteMode;
 	((SHP_SHAPE_HEADER*) working_shape)->f_26.u32 = 0xffffffff;
-	result = m_alloc(*working_shape, str_shp_t_ShapeHeader);
+	result = m_alloc(*working_shape, "shp_t:ShapeHeader");
 	memcpy(result, working_shape, *working_shape);
 	m_FreeTracked(working_shape);
 	return result;
@@ -301,7 +297,7 @@ unsigned int* shp_GrabBit16(int x, int y, int width, int height, int srcBuf, cha
 	max_y = 0;
 	min_y = height;
 	min_x = width;
-	shapeBuf = m_alloc(height * (width * 8 + 4) + 0x32, str_shp_t_GrabBit8_ShapeHeader);
+	shapeBuf = m_alloc(height * (width * 8 + 4) + 0x32, "shp_t:GrabBit8:ShapeHeader");
 	row_index = 0;
 	if (height > 0) {
 #if defined(REBREW_GOLD)
@@ -414,7 +410,7 @@ unsigned int* shp_GrabBit16(int x, int y, int width, int height, int srcBuf, cha
 	((SHP_SHAPE_HEADER*) shapeBuf)->f_2a.u32 = 0;
 	shapeBuf[0xd] = flags;
 	((SHP_SHAPE_HEADER*) shapeBuf)->f_26.u32 = 0xffffffff;
-	result = (unsigned int*) m_alloc(((SHP_SHAPE_HEADER*) shapeBuf)->f_0.u32, str_shp_t_ShapeHeader);
+	result = (unsigned int*) m_alloc(((SHP_SHAPE_HEADER*) shapeBuf)->f_0.u32, "shp_t:ShapeHeader");
 	totalBytes = ((SHP_SHAPE_HEADER*) shapeBuf)->f_0.u32;
 	memcpy(result, shapeBuf, totalBytes);
 	m_FreeTracked(shapeBuf);
@@ -445,7 +441,7 @@ int shp_Convert24To16(char* raw)
 	src = (int*) raw;
 	if (*(int*) ((char*) src + 0x26) != -1) {
 		size = *src - *(int*) ((char*) src + 0x2e);
-		res = ((int (*)(int, char)) m_alloc)(size, str_d2_shp_NewShape);
+		res = m_alloc(size, "d2:shp:NewShape");
 		memcpy(res, src, 0x32);
 
 		*res = 0x32;
@@ -497,7 +493,7 @@ int shp_Convert24To16(char* raw)
 		return (int) res;
 	}
 	size = *src - *(int*) ((char*) src + 0x2e);
-	res = m_alloc(size, str_d2_shp_NewShape);
+	res = m_alloc(size, "d2:shp:NewShape");
 	memcpy(res, src, 0x32);
 
 	((SHP_SHAPE_HEADER*) res)->f_26.s32 = -1;

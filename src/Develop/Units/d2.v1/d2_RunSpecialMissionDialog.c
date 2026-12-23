@@ -1,5 +1,3 @@
-extern char str_special_mission[];
-extern char str_N[];
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
@@ -17,11 +15,11 @@ void d2_RunSpecialMissionDialog(int flags)
 {
 	int h;
 
-	h = d2_LoadForm(0, 0, str_special_mission);
+	h = d2_LoadForm(0, 0, "special\\mission");
 	d2_CenterDialogWindows(h);
 	d2_SetForm(h, 1);
 	io_AppendText((char*) (0x1b99));
-	io_AppendText((char*) ((int) str_N));
+	io_AppendText("$N");
 	d2_SetForm(h, 2);
 	io_AppendText((char*) (0x7d));
 	flags |= 0x80;

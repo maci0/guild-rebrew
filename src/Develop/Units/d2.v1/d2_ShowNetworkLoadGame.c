@@ -45,9 +45,6 @@ typedef struct {
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"
 #include "Develop/client_types.h"
 extern Win_1015f40 d2_Windows[0x60];
-extern char str_menu_loadgame_new[];
-extern char str_gamedata_network[];
-extern char str_Gamedata_network_s_SAV[];
 extern int vfs_RootDir;
 extern char* g_14ac64c;
 extern char* g_14ac604;
@@ -115,7 +112,7 @@ int d2_ShowNetworkLoadGame(const char* preview)
 	(void) preview;
 
 	wait = main_LoopFlags;
-	form_id = d2_LoadForm(0, 0, str_menu_loadgame_new);
+	form_id = d2_LoadForm(0, 0, "menu\\loadgame_new");
 	d2_PositionFormWindows(form_id, 1);
 	d2_CenterForm(form_id, 2);
 	d2_SetForm(form_id, 0);
@@ -134,7 +131,7 @@ int d2_ShowNetworkLoadGame(const char* preview)
 		&up_button_id,
 		&count_label_id
 	);
-	d2_PopulateSaveSlotList(form_id, 1, slots, recs, str_gamedata_network, 1);
+	d2_PopulateSaveSlotList(form_id, 1, slots, recs, "gamedata/network", 1);
 	d2_SetElementEnabled(slots[0].h, 0);
 	slot_list_window = D2_GET_FORM_WINDOW(form_id, 1);
 	while (main_RunFrameLoop((void*) d2_ShowNetworkLoadGame, wait) != 0) {
@@ -152,7 +149,7 @@ int d2_ShowNetworkLoadGame(const char* preview)
 					}
 				}
 				flag = 0;
-				sprintf(tmp, str_Gamedata_network_s_SAV, slots[i].rec.name);
+				sprintf(tmp, "Gamedata\\network\\%s.SAV", slots[i].rec.name);
 				if (vfs_LookupPath(tmp, (VFS_DIR*) vfs_RootDir, (VFS_DIR**) &st)) {
 					flag = 1;
 				}

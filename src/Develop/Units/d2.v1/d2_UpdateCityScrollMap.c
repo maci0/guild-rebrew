@@ -8,7 +8,6 @@ extern char d3_Universes[];
 extern char tp_ch_PathGrid[];
 extern int d2_SceneTooltipFormId;
 extern int d2_CityScrollMapDragEnabled;
-extern float flt_5_33;
 extern char* d2_CurrentWindow;
 
 int d2_UpdateWindowDrag(char*);
@@ -169,11 +168,11 @@ void d2_UpdateCityScrollMap(int* state)
 		x =
 			(((double) pos[0] - *(float*) view) / *(float*) (view + 0x10) -
 			 *(int*) (*(char**) tp_ch_PathGrid + 0x20) * 0.5);
-		x = x * flt_5_33;
+		x = x * 5.33f;
 		y =
 			(((double) pos[2] - *(float*) (view + 8)) / *(float*) (view + 0x18) -
 			 *(int*) (*(char**) tp_ch_PathGrid + 0x20) * 0.5);
-		y = y * flt_5_33;
+		y = y * 5.33f;
 		q = (fabs(x) / (d2_CityMapWidth * 0.5f));
 		qy = (fabs(y) / (d2_CityMapHeight * 0.5f));
 		if (x < 0) {

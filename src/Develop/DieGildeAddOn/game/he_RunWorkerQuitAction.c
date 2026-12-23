@@ -5,7 +5,6 @@
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/client_types.h"
-extern char str_Entlassen[10];
 
 char* gm_LookupEntityRecordById(int);
 int gm_GetEntityRelation(int, int);
@@ -39,7 +38,7 @@ void he_StartWorkerQuitAction(char* h)
 }
 
 #if defined(REBREW_GOLDDETL)
-#define QUIT_MOVE_TAG str_Entlassen
+#define QUIT_MOVE_TAG "Entlassen"
 #define QUIT_MESSAGE_TAG "_NACHRICHTEN_HS_01"
 #else
 #define QUIT_MOVE_TAG "Entlassen"

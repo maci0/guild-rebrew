@@ -17,12 +17,6 @@ extern void d2_RunFriedhofKapelleMenu(char* e);
 
 extern int sv_ClickedObjekt;
 
-extern char str_contact_PRODUKTION_FRIEDHOFSKAPELLE[];
-extern char str_contact_TRANSPORT[];
-extern char str_ob_MEISTERBRIEF[];
-extern char str_ob_GEHILFENBUCH[];
-extern char str_contact_LAGER[];
-
 int main_RunFrameLoop(void*, int);
 int RegisterStatusText(char*, int, int);
 void he_DispatchEntityInteractReturn(char*);
@@ -52,11 +46,11 @@ void d2_RunFriedhofKapelleMenu(char* e)
 	while (main_RunFrameLoop((void*) d2_RunFriedhofKapelleMenu, 0x67fff) != 0) {
 		d3_TriggerFriedhofChatScript(e);
 		if (d2_SelectedEntityUiFlags & 0x200) {
-			r1 = RegisterStatusText(str_contact_PRODUKTION_FRIEDHOFSKAPELLE, g_14b5874, 0x13);
-			r2 = RegisterStatusText(str_contact_TRANSPORT, d2_ContactTransportTextId, 0x15);
-			r3 = RegisterStatusText(str_ob_MEISTERBRIEF, d2_MeisterbriefTextId, 0xc);
-			r4 = RegisterStatusText(str_ob_GEHILFENBUCH, d2_PersonalbuchTextId, 0xc);
-			r5 = RegisterStatusText(str_contact_LAGER, d2_ContactLagerTextId, 0xe);
+			r1 = RegisterStatusText("contact_PRODUKTION_FRIEDHOFSKAPELLE", g_14b5874, 0x13);
+			r2 = RegisterStatusText("contact_TRANSPORT", d2_ContactTransportTextId, 0x15);
+			r3 = RegisterStatusText("ob_MEISTERBRIEF", d2_MeisterbriefTextId, 0xc);
+			r4 = RegisterStatusText("ob_GEHILFENBUCH", d2_PersonalbuchTextId, 0xc);
+			r5 = RegisterStatusText("contact_LAGER", d2_ContactLagerTextId, 0xe);
 			he_DispatchEntityInteractReturn(e);
 		}
 		if (sv_ClickedObjekt != 0) {
@@ -70,7 +64,7 @@ void d2_RunFriedhofKapelleMenu(char* e)
 				d2_OpenMeisterbriefDialog(e);
 			}
 			else if (sv_ClickedObjekt == r4) {
-				d2_RunPersonalbuchDialog(e, str_ob_GEHILFENBUCH);
+				d2_RunPersonalbuchDialog(e, "ob_GEHILFENBUCH");
 			}
 			else if (sv_ClickedObjekt == r5) {
 				d2_ShowLagerOptions(e, *(int*) (e + 0x5d));

@@ -1,7 +1,7 @@
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 
-extern float flt_60_0;
+static const float flt_60_0 = 60.0f;
 
 /* ADDRESS: GOLDTL 0x005ea460 */
 /* ADDRESS: GOLDDETL 0x005caf80 */

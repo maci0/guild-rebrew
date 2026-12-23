@@ -35,7 +35,6 @@ void d2_DestroyForm(int);
 void d3_EndCameraAndUiMode(void);
 int gm_ModifyHealth(int, int);
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char str_misc_pamphlet_brett[20];
 
 #define BLACKBOARD_ACTION_KIND 0x35
 #define BLACKBOARD_ENTRY_DESCRIPTION_TEXT_ID 0x1913
@@ -76,7 +75,7 @@ void d2_RunSchwarzesBrettDialog(void)
 	b[2] = -1;
 	b[3] = -1;
 	t = gm_GameTicks;
-	h = d2_LoadForm(0, 0, str_misc_pamphlet_brett);
+	h = d2_LoadForm(0, 0, "misc\\pamphlet_brett");
 	d2_CenterDialogWindows(h);
 	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(h, 0);

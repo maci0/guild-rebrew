@@ -9,9 +9,6 @@
 #include "Develop/client_types.h"
 extern unsigned char gm_ActiveTownIndex;
 extern pos14_7f4c00 gm_GameTime;
-extern char s_675908[];
-extern char s_6a625c[];
-extern char s_6a5b54[];
 
 int gm_CompareGameTime(void* first_time, void* second_time);
 void gm_AddTime(void*, int, int, int);
@@ -111,7 +108,7 @@ void he_RunHireWorkerJob(char* ctx)
 			he_PostEntityMessage(
 				((ENTITY_RECORD*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) ctx)->house].entity_id,
 				-1,
-				s_6a625c,
+				"$2AEinwohnerlimit erreicht!",
 				0,
 				0x5f2,
 				0
@@ -134,7 +131,7 @@ void he_RunHireWorkerJob(char* ctx)
 			((HE_ACTION_RECORD*) ctx)->f_e8,
 			((HE_ACTION_RECORD*) ctx)->f_10,
 			((HE_ACTION_RECORD*) ctx)->f_e0,
-			s_675908
+			"dummy_EINGANG"
 		);
 		((HE_ACTION_RECORD*) ctx)->action_state = 3;
 		*(pos14_7f4c00*) (ctx + 0x52) = gm_GameTime;
@@ -171,7 +168,7 @@ void he_RunHireWorkerJob(char* ctx)
 						rec->entity_id.s32,
 						((HE_ACTION_RECORD*) ctx)->f_e0,
 						0,
-						s_6a5b54
+						"_NACHRICHTEN_HS_00"
 					);
 				}
 				else {
@@ -184,7 +181,7 @@ void he_RunHireWorkerJob(char* ctx)
 						rec->entity_id.s32,
 						((HE_ACTION_RECORD*) ctx)->f_e0,
 						0,
-						s_6a5b54
+						"_NACHRICHTEN_HS_00"
 					);
 				}
 			}

@@ -8,7 +8,6 @@ typedef unsigned short u16;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char str_empty[];
-extern char str_locations_zirkuszelt_theaterauffuehrung_esc[];
 
 int cm_GetCommandStatus(int);
 BUILDING_RECORD* gm_SearchTable67(int);
@@ -71,7 +70,7 @@ void he_UpdateEvent0a0(char* p)
 			gfx = d3_CurrentContextIndex;
 			r = init_EnsureObjektSceneContext((int) wnd);
 			d3_SelectSceneContext(r, 1);
-			e = evt_LoadGfxScript(str_locations_zirkuszelt_theaterauffuehrung_esc);
+			e = evt_LoadGfxScript("locations/zirkuszelt/theaterauffuehrung.esc");
 			if (e != 0) {
 				e->f_104 = wnd->entity_id.s32;
 				e->f_c8c = 1;

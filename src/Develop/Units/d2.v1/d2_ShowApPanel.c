@@ -7,7 +7,6 @@ typedef struct {
 } D2_DEAL_SUMMARY_BTN;
 /* SIZE 0x8 */
 extern D2_DEAL_SUMMARY_BTN d2_DealSummaryButtons[256];
-extern char str_Panel_Panel_AP[15];
 extern int d2_LoadForm(int a, int b, char* name);
 void d2_CenterDialogWindows(int obj);
 void d2_SetForm(int obj, int a);
@@ -23,7 +22,7 @@ void d2_ShowApPanel(void)
 	int i;
 	int v;
 
-	dlg = d2_LoadForm(0, 0, str_Panel_Panel_AP);
+	dlg = d2_LoadForm(0, 0, "Panel\\Panel_AP");
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 1);
 	io_AppendText((char*) (0x1ef9));

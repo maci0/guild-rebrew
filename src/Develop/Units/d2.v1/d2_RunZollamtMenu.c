@@ -5,12 +5,6 @@ extern int g_14abcd8;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern int g_14abce4;
-extern char s_6ab3a0[];
-extern char s_6ab394[];
-extern char s_6aa34c[];
-extern char s_6a9924[];
-extern char s_6ab384[];
-extern char s_6ab368[];
 
 int main_RunFrameLoop(void*, int);
 int RegisterStatusText(char*, int, int);
@@ -38,20 +32,20 @@ void d2_RunZollamtMenu(char* building)
 	if (main_RunFrameLoop((void*) d2_RunZollamtMenu, 0x67fff) != 0) {
 		do {
 			if (d2_SelectedEntityUiFlags & 0x200) {
-				a = RegisterStatusText(s_6ab3a0, g_14abcbc, 0x16);
-				b = RegisterStatusText(s_6ab394, g_14abcd8, 0x16);
-				c = RegisterStatusText(s_6aa34c, d2_PersonalbuchTextId, 0xc);
-				d = RegisterStatusText(s_6a9924, d2_MeisterbriefTextId, 0x16);
+				a = RegisterStatusText("contact_PATROL", g_14abcbc, 0x16);
+				b = RegisterStatusText("ob_WACHPLAN", g_14abcd8, 0x16);
+				c = RegisterStatusText("ob_PERSONALBUCH", d2_PersonalbuchTextId, 0xc);
+				d = RegisterStatusText("ob_MEISTERBRIEF", d2_MeisterbriefTextId, 0x16);
 				if (gm_QueryEntities(*(int*) (building + 0x5d), 2, 6, 0, 0x147) != 0) {
-					e = RegisterStatusText(s_6ab384, g_14abce4, 0x16);
+					e = RegisterStatusText("ob_ZOLLKASSE", g_14abce4, 0x16);
 				}
 				else if (gm_QueryEntities(*(int*) (building + 0x5d), 2, 6, 0, 0x148) != 0) {
-					e = RegisterStatusText(s_6ab368, g_14abce4, 0x16);
+					e = RegisterStatusText("ob_ZOLLKASSE_MIT_GEHEIMFACH", g_14abce4, 0x16);
 				}
 			}
 			if ((d2_SelectedEntityUiFlags & 0x200) && sv_ClickedObjekt != 0) {
 				if (sv_ClickedObjekt == c) {
-					d2_ShowPersonalbuch(building, s_6aa34c);
+					d2_ShowPersonalbuch(building, "ob_PERSONALBUCH");
 				}
 				else if (sv_ClickedObjekt == a) {
 					d2_ShowProductionSelection(building);

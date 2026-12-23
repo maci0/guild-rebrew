@@ -8,7 +8,6 @@ extern int sv_ClickedObjekt;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 /* clang-format on */
 extern int g_14aac24;
-extern char str_contact_ZUNFTLEVEL1[];
 
 int main_RunFrameLoop(void*, int);
 int RegisterStatusText(char*, int, int);
@@ -26,7 +25,7 @@ void d2_RunZunftPreismanipMenu(int a)
 	while (main_RunFrameLoop(d2_RunZunftPreismanipMenu, 0x67fff) != 0) {
 		if (gm_CheckZunftPreismanipulation(((char*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot])) !=
 			0) {
-			x = RegisterStatusText(str_contact_ZUNFTLEVEL1, g_14aac24, 0x16);
+			x = RegisterStatusText("contact_ZUNFTLEVEL1", g_14aac24, 0x16);
 		}
 		if (sv_ClickedObjekt != 0 && sv_ClickedObjekt == x) {
 			d2_RunZunftPreismanipulationDialog(a);

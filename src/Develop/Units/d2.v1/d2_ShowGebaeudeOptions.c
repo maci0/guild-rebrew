@@ -7,7 +7,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 /* clang-format on */
-extern char str_Panel_gebaeude_optionen_pergament[];
 
 int d2_LoadForm(int, int, char*);
 void d2_CenterDialogWindows(int);
@@ -51,7 +50,7 @@ void d2_ShowGebaeudeOptions(unsigned char* p)
 	h4 = -1;
 	tbl = (unsigned char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[p[0]];
 	id = *(int*) (p + 1);
-	d = d2_LoadForm(0, 0, str_Panel_gebaeude_optionen_pergament);
+	d = d2_LoadForm(0, 0, "Panel\\gebaeude_optionen_pergament");
 	d2_CenterDialogWindows(d);
 	d2_SetOverlayAnimation(0, 0);
 	r = gm_CalculateGebaeudeValue(p, (char) p[0x5c]);

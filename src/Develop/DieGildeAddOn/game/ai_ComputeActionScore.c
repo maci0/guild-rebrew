@@ -2,9 +2,6 @@
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/game_law_record.h"
 extern AM_METHOD am_Methods[];
-extern float flt_50_0;
-extern const float flt_100_0;
-extern float flt_40_0;
 int gm_SumStraftatSeverity(int);
 
 /* ADDRESS: GOLDTL 0x004a4680 */
@@ -50,15 +47,15 @@ int ai_ComputeActionScore(
 	*second_score = 0.0f;
 	method = &am_Methods[method_index];
 	if (((unsigned char) method->flags) & (((const ENTITY_RECORD*) actor)->method_eligibility_mask)) {
-		matching_effect_divisor = flt_40_0;
+		matching_effect_divisor = 40.0f;
 		if (0) {
 		}
-		other_effect_divisor = flt_50_0;
+		other_effect_divisor = 50.0f;
 		has_relevant_effect = 1;
 	}
 	else {
-		matching_effect_divisor = flt_50_0;
-		other_effect_divisor = flt_100_0;
+		matching_effect_divisor = 50.0f;
+		other_effect_divisor = 100.0f;
 		has_relevant_effect = 0;
 	}
 	i = 0;

@@ -28,8 +28,6 @@ int cm_RequestLinkEvidence(int evidenceKey, int ownerId);
 void cm_RequestKillSpieler(int entityId, int flag);
 void he_FreeAction(int action);
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char str_NACHRICHTEN_HS_17[19];
-extern char str_Pruegel[7];
 /* ADDRESS: GOLDTL 0x00562ba0 */
 /* ADDRESS: GOLDDETL 0x00548d70 */
 /* ADDRESS: GOLD 0x0055a980 */
@@ -97,7 +95,7 @@ void he_RunPruegel(int eventCursor)
 				-1,
 				0,
 				1,
-				(int) str_Pruegel
+				(int) "Pr\xfcgel"
 			);
 			*(int*) (eventBase + 0x70) = *(int*) (eventBase + 0x70) + 1;
 			return;
@@ -175,13 +173,13 @@ void he_RunPruegel(int eventCursor)
 			gm_AddTime((int*) (eventBase + 0x52), 0, 6, 0);
 			return;
 		}
-		ch_StartMovement(*(int*) (eventBase + 0xc8), *(int*) (eventBase + 0x10), -1, 0, 1, (int) str_Pruegel);
+		ch_StartMovement(*(int*) (eventBase + 0xc8), *(int*) (eventBase + 0x10), -1, 0, 1, (int) "Pr\xfcgel");
 		*(pos14_7f4c00*) (eventBase + 0x52) = *&gm_GameTime;
 		gm_AddTime((int*) (eventBase + 0x52), 0, 4, 0);
 		*(int*) (eventBase + 0x70) = 5;
 		return;
 	case 3:
-		ch_StartMovement(*(int*) (eventBase + 0xc8), *(int*) (eventBase + 0x10), -1, 0, 1, (int) str_Pruegel);
+		ch_StartMovement(*(int*) (eventBase + 0xc8), *(int*) (eventBase + 0x10), -1, 0, 1, (int) "Pr\xfcgel");
 		*(int*) (eventBase + 0x70) = *(int*) (eventBase + 0x70) + 1;
 		return;
 	case 4:
@@ -204,7 +202,7 @@ void he_RunPruegel(int eventCursor)
 			}
 			if (*(char*) (target_entity + 2) == 6 || *(char*) (target_entity + 2) == 7) {
 				io_FormatTextBuffer(buf, 0x1010);
-				he_PostEntityMessage(*(int*) (target_entity + 4), -1, buf, 0, 0x5fb, str_NACHRICHTEN_HS_17);
+				he_PostEntityMessage(*(int*) (target_entity + 4), -1, buf, 0, 0x5fb, "_NACHRICHTEN_HS_17");
 			}
 			*(int*) (eventBase + 0x70) = *(int*) (eventBase + 0x70) + 1;
 			return;
@@ -222,7 +220,7 @@ void he_RunPruegel(int eventCursor)
 			if (privilege_result != 0) {
 				if (targetType == 6 || targetType == 7) {
 					io_FormatTextBuffer(buf, 0x173b, 2);
-					he_PostEntityMessage(*(int*) (target_entity + 4), -1, buf, 0, 0x5fb, str_NACHRICHTEN_HS_17);
+					he_PostEntityMessage(*(int*) (target_entity + 4), -1, buf, 0, 0x5fb, "_NACHRICHTEN_HS_17");
 				}
 				if (actionHouseEntity->entity_state.c == 6 || actionHouseEntity->entity_state.c == 7) {
 					io_FormatTextBuffer(buf, 0x173a, *(unsigned short*) target_entity);

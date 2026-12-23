@@ -5,7 +5,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/client_types.h"
 extern Pair_99f800 cm_CrimeEvidenceLinks[0x800];
-extern char str_gs_AddBeweis_Executed_owner_i_st_id_i_slot_i[];
 
 int sprintf(char* buf, const char* fmt, ...);
 
@@ -20,7 +19,7 @@ int gs_AddBeweis(int evidence_key, int owner)
 	if (slot > -1) {
 		cm_CrimeEvidenceLinks[slot].owner = owner;
 		cm_CrimeEvidenceLinks[slot].key = evidence_key;
-		sprintf(buf, str_gs_AddBeweis_Executed_owner_i_st_id_i_slot_i, owner, evidence_key, slot);
+		sprintf(buf, "gs_AddBeweis(): Executed---- owner = %i, st_id = %i, slot = %i", owner, evidence_key, slot);
 		return 1;
 	}
 	return 0;

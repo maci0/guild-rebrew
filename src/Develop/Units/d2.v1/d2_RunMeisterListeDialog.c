@@ -24,9 +24,6 @@ extern int d2_ScrollbarUpButtonId;
 extern int d2_ScrollbarCountLabelId;
 extern char g_1016198[];
 #include "Develop/DieGildeAddOn/game/game_player.h"
-extern char str_panel_meister_liste_2[];
-extern char str_s_tilde_s[];
-extern char str_pct_T[];
 
 int d2_LoadForm(int, int, char*);
 void d2_CenterDialogWindows(int);
@@ -57,7 +54,7 @@ int d2_RunMeisterListeDialog(void)
 	unsigned char* e;
 
 	n = 0;
-	h = d2_LoadForm(0, 0, str_panel_meister_liste_2);
+	h = d2_LoadForm(0, 0, "panel\\meister_liste_2");
 	d2_CenterDialogWindows(h);
 	d2_SetForm(h, 1);
 	io_AppendText((char*) (0x1934));
@@ -93,11 +90,11 @@ int d2_RunMeisterListeDialog(void)
 			if (m != 0 && ((ENTITY_SLOT*) m)->entity_index.u16 != gm_LocalPlayerSlot) {
 				d2_SetForm(h, 2);
 				d2_MeisterListeRows[n].btn = d2_AddElementToWindow(0, n * 0x3e, *e + 0x427, d2_CurrentWindowId);
-				io_FormatTextBuffer(buf, str_s_tilde_s, *e * 14 + 0x48e, e + 5);
+				io_FormatTextBuffer(buf, "%s~ %s", *e * 14 + 0x48e, e + 5);
 				d2_MeisterListeRows[n].name_text = d2_ShowTxt(0x40, n * 0x3e + 8, buf, d2_CurrentWindowId);
 				(*&((D2_CONTROL_TL*) d2_Controls)[d2_MeisterListeRows[n].name_text].width) = 0xa0;
 				d2_SetElementFont(d2_MeisterListeRows[n].name_text, 0x54);
-				io_FormatTextBuffer(buf, str_pct_T, ((ENTITY_SLOT*) m)->ai_spending_budget);
+				io_FormatTextBuffer(buf, "%T", ((ENTITY_SLOT*) m)->ai_spending_budget);
 				d2_MeisterListeRows[n].value_text = d2_ShowTxt(0x180, n * 0x3e + 0x14, buf, d2_CurrentWindowId);
 				d2_MeisterListeRows[n].bar =
 					d2_AddWindowInputIcon(0xea, n * 0x3e + 0x14, 0x40, 0x40, 0x82, d2_CurrentWindowId);

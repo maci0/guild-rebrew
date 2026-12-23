@@ -1,10 +1,7 @@
 #include "Develop/DieGildeAddOn/game/route_point.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 
 #include <string.h>
-
-extern char str_rt_point[9];
-
-#include "Develop/Units/m_alloc/m_alloc.h"
 
 /* ADDRESS: GOLD 0x004bd950 */
 /* ADDRESS: GOLDTL 0x004be1f0 */
@@ -26,7 +23,7 @@ ROUTING_NODE* rt_AllocRoutePoint(ROUTING_NODE* head)
 	if (head != 0 && routePointCount >= 8) {
 		return 0;
 	}
-	newPoint = m_alloc(0x40, str_rt_point);
+	newPoint = m_alloc(0x40, "rt_point");
 	memset(newPoint, 0, sizeof(*newPoint));
 	if (lastPoint != 0) {
 		lastPoint->next = newPoint;

@@ -13,8 +13,6 @@ extern char* d2_SelectedBuilding;
 #include "Develop/client_types.h"
 /* clang-format on */
 extern Slot_779d00 main_CameraBookmarks[];
-extern char s_6a9b3c[];
-extern char s_6a9b30[];
 
 char* gm_QueryEntities(int, int, int, int, int);
 void io_FormatTextBuffer(void*, int, ...);
@@ -59,10 +57,10 @@ void d2_SaveBookmarkSlot(int index)
 		((Tip*) main_CameraBookmarks)[index].x8 = -1;
 	}
 	if (t != 0 && *(unsigned short*) t != 0xfd) {
-		io_FormatTextBuffer(buf, (int) s_6a9b30, index + 0x205e, e, *(unsigned short*) t * 2 + 0x9a8);
+		io_FormatTextBuffer(buf, (int) "%s = %G, %s", index + 0x205e, e, *(unsigned short*) t * 2 + 0x9a8);
 	}
 	else {
-		io_FormatTextBuffer(buf, (int) s_6a9b3c, index + 0x205e, e);
+		io_FormatTextBuffer(buf, (int) "%s = %G", index + 0x205e, e);
 	}
 	d2_ShowStatusBanner(buf);
 }

@@ -13,7 +13,7 @@ extern int gm_GameTimeHour;
 extern int gm_GameTimeSliceDword;
 extern short gm_GameTimeTailWord;
 
-extern float flt_0_44;
+static const float flt_0_44 = 0.44f;
 extern int gm_PowerOfTwoMasks[];
 #if defined(REBREW_GOLD)
 extern void* gv_FindSlotEntryFiltered(void* a, void* b, int c, void* d, int e);

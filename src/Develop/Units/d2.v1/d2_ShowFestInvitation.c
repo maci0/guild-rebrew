@@ -9,17 +9,12 @@ extern unsigned char g_slot_table[];
 #define FEST_PICKER_LABEL "$ZZum Fest einladen"
 #else
 extern char gm_EntitySlotTable[];
-extern char str_locations_wohnsitz_fest2[25];
-extern char str_L_ia_s_A[12];
-extern char str_L_in_s[10];
-extern char str_locations_wohnsitz_fest[24];
-extern char str_ZZum_Fest_einladen[20];
 #define FEST_PLAYER_TABLE ((int) gm_EntitySlotTable)
-#define FEST_FORM ((int) str_locations_wohnsitz_fest2)
-#define FEST_LIST_LABEL ((int) str_L_ia_s_A)
-#define FEST_LAST_LABEL ((int) str_L_in_s)
-#define FEST_GUEST_FORM ((int) str_locations_wohnsitz_fest)
-#define FEST_PICKER_LABEL ((int) str_ZZum_Fest_einladen)
+#define FEST_FORM ((int) "locations\\wohnsitz\\fest2")
+#define FEST_LIST_LABEL ((int) "$L%ia[%s]$A")
+#define FEST_LAST_LABEL ((int) "$L%in[%s]")
+#define FEST_GUEST_FORM ((int) "locations\\wohnsitz\\fest")
+#define FEST_PICKER_LABEL ((int) "$ZZum Fest einladen")
 #endif
 
 /* Reconstructed from native disassembly; frame slots follow the decompiler map. */
@@ -377,8 +372,9 @@ void d2_ShowFestInvitation(int venue_record, int invitation_record)
 									*(int*) (message + 0x5c) = timer.b;
 									*(int*) (message + 0x60) = timer.c;
 									*(int*) (message + 0x58) = timer.a;
-									*(unsigned short*) (message + 0x64) = timer.d;
+									*(int*) (message + 0x5c) = timer.b;
 									choice_index_or_guest_type = *(unsigned char*) (action_record_or_list_value + 2);
+									*(unsigned short*) (message + 0x64) = timer.d;
 									if (choice_index_or_guest_type == 6) {
 										((HE_MESSAGE_HEADER*) message)->f_36.u8 = 9;
 									}

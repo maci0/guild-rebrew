@@ -4,7 +4,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern char gm_GameTime[];
-extern char str_Berufe_Messagebox_Meisterpruefung[];
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
 int gm_CompareGameTime(void* first_time, int second_time);
 void d2_CreateActionPopupSlot(int, int, int, int, int);
@@ -42,7 +41,7 @@ void he_RunCaptiveReleaseOffer(int action)
 	state = ((HE_ACTION_RECORD*) action)->action_state;
 	switch (state) {
 	case 0:
-		d2_CreateActionPopupSlot(action, 0, 0, (int) &str_Berufe_Messagebox_Meisterpruefung, 0x5ec);
+		d2_CreateActionPopupSlot(action, 0, 0, (int) "Berufe\\Messagebox_Meisterpruefung", 0x5ec);
 		d2_SetForm(*(int*) (*(int*) (action + 0x74) + 8), 0);
 		entityId = a->entity_index.u16;
 		io_AppendText((char*) (0x19b2), entityId, ((HE_ACTION_RECORD*) action)->f_b4.s32, entityId, entityId);
@@ -101,7 +100,6 @@ void he_RunCaptiveReleaseOffer(int action)
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern char gm_GameTime[];
-extern char str_Berufe_Messagebox_Meisterpruefung[];
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
 int gm_CompareGameTime(void* first_time, int second_time);
 void d2_CreateActionPopupSlot(int, int, int, int, int);
@@ -141,7 +139,7 @@ void he_RunCaptiveReleaseOffer(int action)
 	state = ((HE_ACTION_RECORD*) action)->action_state;
 	switch (state) {
 	case 0:
-		d2_CreateActionPopupSlot(action, 0, 0, (int) &str_Berufe_Messagebox_Meisterpruefung, 0x5ec);
+		d2_CreateActionPopupSlot(action, 0, 0, (int) "Berufe\\Messagebox_Meisterpruefung", 0x5ec);
 		d2_SetForm(*(int*) (*(int*) (action + 0x74) + 8), 0);
 		entityId = a->entity_index.u16;
 		io_AppendText((char*) (0x19b2), entityId, ((HE_ACTION_RECORD*) action)->f_b4.s32, entityId, entityId);

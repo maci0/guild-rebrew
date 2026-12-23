@@ -3,7 +3,7 @@
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/season_slots.h"
 #include "Develop/client_types.h"
-extern float flt_1;
+static const float flt_1 = 1.0f;
 
 char* gm_FindCityItemHolder(int id);
 char* gm_FindKind47ByOwner(int owner);

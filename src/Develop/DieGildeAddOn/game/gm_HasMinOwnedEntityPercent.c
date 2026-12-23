@@ -20,7 +20,7 @@ int gm_HasMinOwnedEntityPercent(char* entity, char* spec)
 			}
 		}
 	}
-	if ((float) match / total * flt_100_0 >= *(int*) (spec + 0x14)) {
+	if ((float) match / total * 100.0f >= *(int*) (spec + 0x14)) {
 		return 1;
 	}
 	return 0;

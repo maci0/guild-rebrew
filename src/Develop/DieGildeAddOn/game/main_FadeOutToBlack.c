@@ -27,7 +27,6 @@ extern void d2_NoOp(void);
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 /* clang-format on */
 #endif
-extern char str_BLACK[6];
 void d2_LoadingScreenTimerCallback(void);
 unsigned char* d2_StartScreenFade(int, int, int, int, char*, int, int);
 int main_RunFrameLoop(void*, int);
@@ -41,7 +40,7 @@ void d2_DestroyForm(int);
 unsigned char* d2_StartScreenFade(int, int, int, int, char*, int, int);
 void d2_ReleaseOverlaySprite(unsigned char*);
 #define d2_LoadingScreenTimerCallback ((TIMER_CALLBACK) d2_NoOp)
-#define FADE_BLACK_NAME str_BLACK
+#define FADE_BLACK_NAME "BLACK"
 #else
 #define FADE_BLACK_NAME "BLACK"
 #endif

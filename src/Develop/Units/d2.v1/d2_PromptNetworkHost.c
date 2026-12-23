@@ -8,7 +8,6 @@ extern char io_GameIniPath[];
 extern char io_LastKeyScancode;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
-extern char str_Menu_CHOOSENETWORK_IP[];
 /* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 /* clang-format on */
@@ -37,7 +36,7 @@ int d2_PromptNetworkHost(void)
 
 	result = 0;
 	GetPrivateProfileStringA("Network", "Host", "127.0.0.1", buf, 0x104, io_GameIniPath);
-	h = d2_LoadForm(0, 0, str_Menu_CHOOSENETWORK_IP);
+	h = d2_LoadForm(0, 0, "Menu\\CHOOSENETWORK_IP");
 	d2_CenterDialogWindows(h);
 	d2_SetForm(h, 2);
 	io_AppendText((char*) (0x1cae));

@@ -17,7 +17,7 @@ BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int);
 BUILDING_RECORD* gm_FindNextFilteredEntity(void);
 HE_ACTION_RECORD* he_StartHandlungSearch(int, int, int);
 HE_ACTION_RECORD* he_fn_Handlung(void);
-extern float flt_neg_0_5;
+static const float flt_neg_0_5 = -0.5f;
 
 /* ADDRESS: GOLDTL 0x00498670 */
 /* ADDRESS: GOLDDETL 0x004870e0 */

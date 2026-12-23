@@ -4,7 +4,6 @@
 #include <stdlib.h>
 #include <string.h>
 #include <windows.h>
-extern char str_gfx_tGetBMPData[16];
 
 /* ADDRESS: GOLDTL 0x004754b0 */
 unsigned char d2_GetBMPData(void* bitmapPath, void* pixelBuffer, unsigned char flipRows)
@@ -19,7 +18,7 @@ unsigned char d2_GetBMPData(void* bitmapPath, void* pixelBuffer, unsigned char f
 	int halfHeight;
 	int lastRow;
 
-	bitmapFile = fopen((const char*) bitmapPath, str_rb);
+	bitmapFile = fopen((const char*) bitmapPath, "rb");
 	if (bitmapFile) {
 		fseek(bitmapFile, 0xe, 0);
 		fread(&bitmapHeader, 1, 0x28, bitmapFile);
@@ -78,7 +77,7 @@ unsigned char d2_GetBMPData(void* bitmapPath, void* pixelBuffer, unsigned char f
 		}
 		fclose(bitmapFile);
 		if (flipRows && bitmapHeader.biHeight > 0) {
-			temporaryRow = m_alloc(bitmapHeader.biWidth, str_gfx_tGetBMPData);
+			temporaryRow = m_alloc(bitmapHeader.biWidth, "gfx:tGetBMPData");
 			rowIndex = 0;
 			halfHeight = bitmapHeader.biHeight / 2;
 			if (rowIndex < halfHeight) {

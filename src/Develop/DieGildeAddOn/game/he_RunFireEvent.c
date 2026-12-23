@@ -2,9 +2,6 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
-extern char str_Brand_Beginn[13];
-extern char str_Brand_Ende[11];
-
 #include "Develop/client_types.h"
 
 #include <math.h>
@@ -56,7 +53,7 @@ void he_RunFireEvent(char* a0)
 	n = 0;
 	switch (((HE_ACTION_RECORD*) a0)->action_state) {
 	case 0:
-		d3snd_QueueSound(-8, zero, str_Brand_Beginn, -1, 100);
+		d3snd_QueueSound(-8, zero, "Brand_Beginn", -1, 100);
 		((HE_ACTION_RECORD*) a0)->action_state += 1;
 		return;
 	case 1:
@@ -126,7 +123,7 @@ void he_RunFireEvent(char* a0)
 						} m; /* 0xf8 */
 
 						*(int*) e = -1;
-						hi =((HE_ACTION_RECORD*) a0)->house;
+						hi = ((HE_ACTION_RECORD*) a0)->house;
 						m.type = 0x4f;
 						m.sender = *(int*) (gm_EntityIdField + hi * 0x21c);
 						hi = *(int*) (rec + 1);
@@ -161,7 +158,7 @@ void he_RunFireEvent(char* a0)
 			} while (rec != (char*) zero);
 		}
 		if (rec == (char*) zero) {
-			d3snd_QueueSound(-8, zero, str_Brand_Ende, -1, 100);
+			d3snd_QueueSound(-8, zero, "Brand_Ende", -1, 100);
 			he_FreeAction(a0);
 			return;
 		}

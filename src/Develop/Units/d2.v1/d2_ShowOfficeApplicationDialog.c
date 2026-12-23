@@ -20,7 +20,6 @@ extern int g_14abb54;
 /* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 /* clang-format on */
-extern char s_6aaebc[];
 
 int d2_ShowModalMessageBox(int, int);
 int d2_RunAmtsbewerbungDialog(ENTITY_RECORD*, int);
@@ -73,7 +72,7 @@ void d2_ShowOfficeApplicationDialog(void)
 		}
 		return;
 	}
-	dlg = d2_LoadForm(0, 0, s_6aaebc);
+	dlg = d2_LoadForm(0, 0, "locations\\rathaus\\amtsbewerbung");
 	d2_CenterDialogWindows(dlg);
 	d2_SetOverlayAnimation(0, 0);
 	d2_DialogButtonAction = prev;

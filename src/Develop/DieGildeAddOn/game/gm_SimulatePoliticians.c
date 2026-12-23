@@ -1,23 +1,22 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-extern char str_Sim_Politicians[16];
 #if defined(REBREW_GOLDDETL)
 #define POLITICIAN_RAIN_EFFECT ((d3_RainEffect))
 #define POLITICIAN_SNOW_EFFECT ((d3_SnowEffect))
-#define POLITICIAN_CHANCE ((flt_0_5))
+#define POLITICIAN_CHANCE ((0.5f))
 #define POLITICIAN_BUILDING_INST ((lpGebaeudeINST))
 #define POLITICIAN_BUILDING_PROT ((lpGebaeudePROT))
 #define POLITICIAN_GAME_HOUR ((*(int*) ((char*) &gm_GameTime + 0x4)))
 #elif defined(REBREW_GOLD) /* Gold twin GOLD 0x5519d0: pushes at 0x551d74 and 0x551d99 */
 #define POLITICIAN_RAIN_EFFECT (d3_RainEffect)
 #define POLITICIAN_SNOW_EFFECT (d3_SnowEffect)
-#define POLITICIAN_CHANCE (flt_0_5)
+#define POLITICIAN_CHANCE (0.5f)
 #define POLITICIAN_BUILDING_INST (lpGebaeudeINST)
 #define POLITICIAN_BUILDING_PROT (lpGebaeudePROT)
 #define POLITICIAN_GAME_HOUR (gm_GameTimeHour)
 #else
 #define POLITICIAN_RAIN_EFFECT (d3_RainEffect)
 #define POLITICIAN_SNOW_EFFECT (d3_SnowEffect)
-#define POLITICIAN_CHANCE (flt_0_5)
+#define POLITICIAN_CHANCE (0.5f)
 #define POLITICIAN_BUILDING_INST (lpGebaeudeINST)
 #define POLITICIAN_BUILDING_PROT (lpGebaeudePROT)
 #define POLITICIAN_GAME_HOUR (gm_GameTimeHour)
@@ -26,7 +25,6 @@ extern char str_Sim_Politicians[16];
 #include "Develop/DieGildeAddOn/game/client_actions.h"
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
-extern float flt_0_5;
 extern int d3_RainEffect;
 extern int d3_SnowEffect;
 extern unsigned char* lpGebaeudeINST;
@@ -49,7 +47,6 @@ typedef struct {
 
 extern int d3_RainEffect;
 extern int d3_SnowEffect;
-extern float flt_0_5;
 extern unsigned char* lpGebaeudePROT;
 extern unsigned char* lpGebaeudeINST;
 
@@ -203,9 +200,9 @@ void gm_SimulatePoliticians(struct job* job)
 	job->f8 = (job->f8 + 1);
 	prot = (GebProt_559aa0*) POLITICIAN_BUILDING_PROT + (unsigned char) *state.record;
 	if (prot->type != 0x16 && prot->type != 7 && prot->type != 0x0f) {
-		ch_StartMovement(job->house, job->item, -1, 0, 1, str_Sim_Politicians);
+		ch_StartMovement(job->house, job->item, -1, 0, 1, "Sim Politicians");
 	}
 	else {
-		ch_StartMovement(job->house, job->item, -1, 0, 0, str_Sim_Politicians);
+		ch_StartMovement(job->house, job->item, -1, 0, 0, "Sim Politicians");
 	}
 }

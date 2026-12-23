@@ -3,7 +3,6 @@
 #include "Develop/Units/Error/error_message.h"
 /* clang-format on */
 
-extern char str_ch_SetVisible_invalid_character[];
 char d3_SetSubtreeVisible(void* model, int visible);
 char d3_SetObjectVisible(void* model, int visible);
 void d3_UpdateObjectLighting(int model);
@@ -66,6 +65,6 @@ void ch_SetVisible(char* e, int on)
 		ch_Updatelowpoly(e);
 		return;
 	}
-	ReportMessage(str_ch_SetVisible_invalid_character);
+	ReportMessage("ch_SetVisible(): invalid character");
 }
 #endif

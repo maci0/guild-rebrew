@@ -2,8 +2,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
 extern int* d2_TutorialState;
-extern char str_tutorial_main[];
-extern char str_Z_s_2[];
 
 void d2_CreateActionPopupSlot(int, int, int, char*, int);
 void d2_CenterForm(int, int);
@@ -27,7 +25,7 @@ int d2_OpenTutorialMainDialog(void)
 	if (*(int*) (o + 0x74) != 0) {
 		return -4;
 	}
-	d2_CreateActionPopupSlot(o, 0, 0, str_tutorial_main, 0x5ec);
+	d2_CreateActionPopupSlot(o, 0, 0, "tutorial\\main", 0x5ec);
 	v = *(int*) (d2_TutorialState[7] + 0x74);
 	if (v == 0) {
 		return -1;
@@ -38,6 +36,6 @@ int d2_OpenTutorialMainDialog(void)
 	d2_InitWindowBounds(d2_CurrentWindowId);
 	d2_SetForm(*(int*) (*(int*) (d2_TutorialState[7] + 0x74) + 8), 3);
 	d2_TutorialState[8] =
-		d2_GetWindowListItem(*(int*) (*(int*) (d2_TutorialState[7] + 0x74) + 8), 3, io_AppendText(str_Z_s_2, 0x7d));
+		d2_GetWindowListItem(*(int*) (*(int*) (d2_TutorialState[7] + 0x74) + 8), 3, io_AppendText("$Z%s", 0x7d));
 	return 0;
 }

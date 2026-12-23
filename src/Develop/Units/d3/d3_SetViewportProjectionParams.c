@@ -20,7 +20,6 @@ extern float d3_ViewportX;
 extern float d3_ViewportY;
 extern float g_fc2ddc;
 extern float g_5ebaa0;
-extern float flt_1;
 
 void d3d_SetViewportProjection(float, float, float, float, float, float);
 void d3_UpdateViewFrustum(void);
@@ -53,7 +52,7 @@ void d3_SetViewport(float w, float h, float x, float y, float znear, float zfar,
 	d3_ViewportZNear = znear;
 	d3_ViewportZFar = zfar;
 	d3_ViewportCenterY = (d3_ViewportHalfHeight = h * 0.5f) + y;
-	d3_InvViewportZFar = flt_1 / zfar;
+	d3_InvViewportZFar = 1.0f / zfar;
 	left = (int) (x + 0.5f);
 	top = (int) (y + 0.5f);
 	right = (int) (w + x);

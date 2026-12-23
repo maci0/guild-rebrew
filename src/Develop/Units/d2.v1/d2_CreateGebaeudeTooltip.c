@@ -5,7 +5,6 @@
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 /* clang-format on */
-extern char s_6a99f4[];
 
 int d2_LoadForm(int, int, char*);
 void d2_CenterDialogWindows(int);
@@ -23,7 +22,7 @@ int d2_CreateGebaeudeTooltip(int i)
 	int dlg;
 
 	rec = ((char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[i]);
-	dlg = d2_LoadForm(0, 0, s_6a99f4);
+	dlg = d2_LoadForm(0, 0, "ToolTip\\ToolTip_Gebaeude");
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(0, 1);
 	if (rec[0] != 10) {

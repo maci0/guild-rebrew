@@ -1,9 +1,6 @@
 #include "Develop/Units/d2.v1/d2_ui_fields.h"
 
 #include <stdio.h>
-extern char str_d2_OpenInputIcon_Too_many_inputs_on_screen[49];
-extern char str_FONT[6];
-extern char str_0_ii[7];
 typedef UI_FIELD D2_CREATED_FIELD;
 /* SIZE 0x160 */
 
@@ -20,12 +17,8 @@ typedef struct {
 /* SIZE 0x2f4 */
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
-#include "Develop/Units/d2.v1/d2_gui.h"
-extern char s_67d47c[];
-extern char s_67d474[];
-extern char s_67d46c[];
-
 #include "Develop/Units/Error/error_message.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 int d2_FindResourceByName(char* name);
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
@@ -53,7 +46,7 @@ int d2_CreateField(int x, int y, int def, unsigned char flags)
 			i++;
 		} while (d2_UiFields[i].used != 0);
 		if (i > 0x7f) {
-			ReportMessage(str_d2_OpenInputIcon_Too_many_inputs_on_screen);
+			ReportMessage("d2_OpenInputIcon(): Too many inputs on screen...");
 			return -1;
 		}
 	}
@@ -71,7 +64,7 @@ int d2_CreateField(int x, int y, int def, unsigned char flags)
 	f->digits = 3;
 	f->flags = flags | 0x100;
 	f->used = 1;
-	f->font = d2_FindResourceByName(str_FONT);
+	f->font = d2_FindResourceByName("_FONT");
 	d2_AddRefcount(def);
 	if (flags & 2) {
 		char buf[24];
@@ -84,7 +77,7 @@ int d2_CreateField(int x, int y, int def, unsigned char flags)
 			v /= 10;
 		}
 		f->digits = n;
-		sprintf(buf, str_0_ii, f->digits);
+		sprintf(buf, "%%0%ii", f->digits);
 		sprintf(buf + 8, buf, f->f140 * f->f12c);
 	}
 	if (flags & 0x80) {
@@ -120,7 +113,7 @@ int d2_CreateField(int x, int y, int def, unsigned char flags)
 			i++;
 		}
 		if (i > 0x7f) {
-			ReportMessage(s_67d47c);
+			ReportMessage("d2_OpenInputIcon(): Too many inputs on screen...");
 			return -1;
 		}
 	}
@@ -137,7 +130,7 @@ int d2_CreateField(int x, int y, int def, unsigned char flags)
 	f->digits = 3;
 	f->flags = flags | 0x100;
 	f->used = 1;
-	f->font = d2_FindResourceByName(s_67d474);
+	f->font = d2_FindResourceByName("_FONT");
 	d2_AddRefcount(def);
 	if (flags & 2) {
 		char buf[24];
@@ -150,7 +143,7 @@ int d2_CreateField(int x, int y, int def, unsigned char flags)
 			v /= 10;
 		}
 		f->digits = n;
-		sprintf(buf, s_67d46c, f->digits);
+		sprintf(buf, "%%0%ii", f->digits);
 		sprintf(buf + 8, buf, f->f140 * f->f12c);
 	}
 	if (flags & 0x80) {

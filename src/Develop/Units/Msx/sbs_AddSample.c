@@ -4,7 +4,6 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
 
 #include <string.h>
-extern char str_sbs_AddSample[14];
 
 char* sbs_FindRootSample(char* sample_name);
 int* sbs_GetLastRootSample(void);
@@ -25,7 +24,7 @@ unsigned int sbs_AddSample(char* sample_path)
 	}
 	last_sample = (SBS_SAMPLE_ENTRY*) sbs_GetLastRootSample();
 	if (last_sample != 0) {
-		new_sample = m_alloc(sizeof(SBS_SAMPLE_ENTRY), str_sbs_AddSample);
+		new_sample = m_alloc(sizeof(SBS_SAMPLE_ENTRY), "sbs_AddSample");
 		last_sample->next_sample = new_sample;
 		if (new_sample != 0) {
 			int clear_bytes = sizeof(SBS_SAMPLE_ENTRY);
@@ -81,7 +80,7 @@ unsigned int sbs_AddSample(char* sample_path)
 		}
 	}
 	else {
-		new_sample = m_alloc(sizeof(SBS_SAMPLE_ENTRY), str_sbs_AddSample);
+		new_sample = m_alloc(sizeof(SBS_SAMPLE_ENTRY), "sbs_AddSample");
 		((SBS_SET_RECORD*) sbs_BankManager)->first_sample.p = new_sample;
 		new_sample = ((SBS_SET_RECORD*) sbs_BankManager)->first_sample.p;
 		if (new_sample != 0) {

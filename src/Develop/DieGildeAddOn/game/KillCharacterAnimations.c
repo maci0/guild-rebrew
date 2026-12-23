@@ -1,7 +1,6 @@
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/ch_script.h"
 /* clang-format on */
-extern char str_DeleteCharacterAnimations_Invalid[];
 
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
@@ -22,7 +21,7 @@ int KillCharacterAnimations(char** target)
 		evt_LogScriptError(
 			evt_CurrentScript,
 			*(int*) (evt_CurrentScript + 0x118),
-			str_DeleteCharacterAnimations_Invalid
+			"DeleteCharacterAnimations(): Invalid character"
 		);
 	}
 	else {

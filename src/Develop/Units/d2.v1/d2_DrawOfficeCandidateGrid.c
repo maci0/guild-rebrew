@@ -23,9 +23,6 @@ int d2_AddWindowValueGauge();
 int d2_AddElementToWindow();
 #endif
 #include "d2_gui.h"
-extern char str_1N7[5];
-extern char str_s_1N7[8];
-extern char str_1N5[5];
 #if defined(REBREW_GOLD)
 #else
 int d2_SetElementEnabled();
@@ -166,13 +163,13 @@ int d2_DrawOfficeCandidateGrid(
 			if (layout_mode != 8) {
 				io_FormatTextBuffer(
 					buf,
-					(int) str_s_1N7,
+					(int) "%s %1N7",
 					(*(char*) ((int) item->obj + 9) ? 0x11e : 0x114) +
 						(unsigned int) *(unsigned char*) ((int) item->obj + 0xd),
 					*(unsigned short*) item->obj
 				);
 				d2_ShowCenteredText(buf, x, item->y, 0xca, 0x56);
-				io_FormatTextBuffer(buf, (int) str_1N5, *(unsigned short*) item->obj);
+				io_FormatTextBuffer(buf, (int) "%1N5", *(unsigned short*) item->obj);
 				d2_ShowCenteredText(buf, x, item->y + 0xf, 0xca, 0x56);
 			}
 			else {
@@ -191,7 +188,7 @@ int d2_DrawOfficeCandidateGrid(
 				else {
 					title = (*(int*) ((int) item->obj + 0x1cc) & 0x200) ? 0x23 : 0;
 				}
-				io_FormatTextBuffer(buf, (int) str_1N7, *(unsigned short*) item->obj);
+				io_FormatTextBuffer(buf, (int) "%1N7", *(unsigned short*) item->obj);
 				d2_ShowCenteredText(buf, x, item->y, 0xca, 0x56);
 				io_FormatTextBuffer(buf, (int) str_fmt_s, (*(char*) ((int) item->obj + 9) ? 0x27b : 0x253) + title);
 				d2_ShowCenteredText(buf, x, item->y + 0xf, 0xca, 0x56);
@@ -292,9 +289,6 @@ typedef struct D2_OFFICE_CARD_ITEM {
 int d2_AddWindowValueGauge();
 int d2_AddElementToWindow();
 #include "d2_gui.h"
-extern char str_1N7[5];
-extern char str_s_1N7[8];
-extern char str_1N5[5];
 float gm_CalcEntityFavor(unsigned int, unsigned int, unsigned int);
 int io_FormatTextBuffer();
 int d2_ShowCenteredText();
@@ -415,13 +409,13 @@ int d2_DrawOfficeCandidateGrid(
 			if (layout_mode != 8) {
 				io_FormatTextBuffer(
 					buf,
-					(int) str_s_1N7,
+					(int) "%s %1N7",
 					(*(char*) ((int) item->obj + 9) ? 0x11e : 0x114) +
 						(unsigned int) *(unsigned char*) ((int) item->obj + 0xd),
 					*(unsigned short*) item->obj
 				);
 				d2_ShowCenteredText(buf, x, item->y, 0xca, 0x56);
-				io_FormatTextBuffer(buf, (int) str_1N5, *(unsigned short*) item->obj);
+				io_FormatTextBuffer(buf, (int) "%1N5", *(unsigned short*) item->obj);
 				d2_ShowCenteredText(buf, x, item->y + 0xf, 0xca, 0x56);
 			}
 			else {
@@ -440,7 +434,7 @@ int d2_DrawOfficeCandidateGrid(
 				else {
 					title = (*(int*) ((int) item->obj + 0x1cc) & 0x200) ? 0x23 : 0;
 				}
-				io_FormatTextBuffer(buf, (int) str_1N7, *(unsigned short*) item->obj);
+				io_FormatTextBuffer(buf, (int) "%1N7", *(unsigned short*) item->obj);
 				d2_ShowCenteredText(buf, x, item->y, 0xca, 0x56);
 				io_FormatTextBuffer(buf, (int) str_fmt_s, (*(char*) ((int) item->obj + 9) ? 0x27b : 0x253) + title);
 				d2_ShowCenteredText(buf, x, item->y + 0xf, 0xca, 0x56);

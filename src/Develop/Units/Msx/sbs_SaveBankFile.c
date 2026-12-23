@@ -2,7 +2,6 @@
 #include "Develop/Units/Msx/msx.h"
 
 #include <stdio.h>
-extern char str_wb[3];
 
 /* ADDRESS: GOLDTL 0x004254c0 */
 int sbs_SaveBankFile(char* path)
@@ -12,7 +11,7 @@ int sbs_SaveBankFile(char* path)
 
 	r = 0;
 	if (MemUsed != 0) {
-		f = fopen(path, str_wb);
+		f = fopen(path, "wb");
 		if (f != 0) {
 			if (fwrite(*(void**) &sb_BankListHead, sbs_CalcCompiledSize(), 1, f) != 1) {
 				r = -1;

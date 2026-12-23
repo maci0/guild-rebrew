@@ -8,7 +8,6 @@
 #include <string.h>
 extern int gm_GameTime;
 extern char* cm_PacketDeltaBase;
-extern float flt_0_008;
 extern void* he_TradeCartSearchList;
 
 extern char* gm_ResolveParentEntity(void* record);
@@ -93,7 +92,7 @@ void he_ProcessTradeCartRoute(int action, OBJECT_INSTANCE* rec)
 		job.f64 = 5;
 		job.f84 = 0;
 		job.f5c = 100 - (unsigned char) rec->f_12.c;
-		price = eval_ObjektPreis2Credits(rec->type.u16, 100) * flt_0_008;
+		price = eval_ObjektPreis2Credits(rec->type.u16, 100) * 0.008f;
 		value = (price * (float) (100 - (unsigned char) rec->f_12.c));
 		cm_RequestMoveCredits(-1, ((ENTITY_SLOT*) entity)->entity_id.u32, gm_ActiveTownIndex, value);
 		cm_SendCopyEntityData((int) &job);

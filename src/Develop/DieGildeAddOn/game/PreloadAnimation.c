@@ -1,6 +1,5 @@
 #include "Develop/DieGildeAddOn/game/ch_script.h"
 extern char* evt_CurrentScript;
-extern char str_PreloadAnimation_Invalid_character[];
 
 void ch_PreloadCharacterMotions(void*, int, int, int, int, int);
 void evt_LogScriptError(void*, int, char*);
@@ -16,7 +15,7 @@ int PreloadAnimation(void** objectRef, int* motion_name_1, int* motion_name_2, i
 		evt_LogScriptError(
 			evt_CurrentScript,
 			*(int*) (evt_CurrentScript + 0x118),
-			str_PreloadAnimation_Invalid_character
+			"PreloadAnimation(): Invalid character"
 		);
 		return 1;
 	}

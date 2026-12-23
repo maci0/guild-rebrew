@@ -47,7 +47,6 @@ typedef struct D3_PROJECTILE_SLOT {
 
 extern Slot170_7731b8 gm_CannonTowers[8];
 extern pos14_7f4c00 gm_GameTime;
-extern float flt_inv_60;
 int gm_GetElapsedMinutes(char*, char*);
 void d3_SelectSceneContext(int, int);
 int d3_StepBallisticProjectile(Sefde0Entry*);
@@ -75,9 +74,9 @@ void d3_UpdateCannonProjectiles(void)
 	if (elapsed < 0) {
 		elapsed = 0;
 	}
-	step = (float) elapsed * flt_inv_60;
+	step = (float) elapsed * 0.016666668f;
 	*(pos14_7f4c00*) gm_CannonLastUpdateTime = gm_GameTime;
-	step *= flt_0_1;
+	step *= 0.1f;
 	save = d3_CurrentContextIndex;
 	d3_SelectSceneContext(0, 1);
 	for (slot = 0; slot < 8; slot++) {

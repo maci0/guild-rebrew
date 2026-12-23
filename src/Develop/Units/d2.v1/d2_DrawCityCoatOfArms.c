@@ -21,8 +21,6 @@ struct NT_PUBLISHED_SESSION_SLOT {
 
 extern int d2_NetLobbyForm;
 extern struct NT_PUBLISHED_SESSION_SLOT nt_PublishedSessionSlot;
-extern char s_6a2e24[];
-extern char s_6a2e38[];
 
 void d2_SetForm(int, int);
 int io_AppendText(char*, ...);
@@ -70,10 +68,10 @@ void d2_DrawCityCoatOfArms(void)
 		strupr(s1);
 		flag = nt_PublishedSessionSlot.info.player_count;
 	}
-	sprintf(s3, s_6a2e38, s1);
+	sprintf(s3, "_STADTWAPPEN_%s", s1);
 	slot = d2_FindResourceByName(s3);
 	if (slot == -1) {
-		slot = d2_FindResourceByName(s_6a2e24);
+		slot = d2_FindResourceByName("_STADTWAPPEN_BERLIN");
 	}
 	slot = d2_AddElementToWindow(5, 5, slot, d2_CurrentWindowId);
 	x = D2_CTRL_ARR[slot].width + 0xf;

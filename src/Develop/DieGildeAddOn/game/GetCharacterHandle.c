@@ -1,5 +1,4 @@
 #include "Develop/DieGildeAddOn/game/ch_script.h"
-extern char str_GetCharacterHandle_not_found[];
 
 int ch_FindCharacterByName(int);
 int sprintf(char*, char*, ...);
@@ -15,7 +14,7 @@ int GetCharacterHandle(int* character_name)
 
 	character_handle = ch_FindCharacterByName(*character_name);
 	if (character_handle == 0) {
-		sprintf(error_message, str_GetCharacterHandle_not_found, *character_name);
+		sprintf(error_message, "GetCharacterHandle(): character '%s' not found", *character_name);
 		evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), error_message);
 	}
 	return character_handle;

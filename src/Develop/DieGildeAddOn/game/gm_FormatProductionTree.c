@@ -6,8 +6,6 @@
 void* memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 
-extern char str_s_li[];
-
 int sprintf(char*, const char*, ...);
 
 void gm_FormatProductionTree(char* node, int depth)
@@ -19,7 +17,7 @@ void gm_FormatProductionTree(char* node, int depth)
 		memset(buf, ' ', sizeof(buf));
 		sprintf(
 			buf + depth * 2,
-			str_s_li,
+			"%s (%li)",
 			((char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[*(unsigned short*) node]) + 1,
 			*(int*) (node + 0xe)
 		);

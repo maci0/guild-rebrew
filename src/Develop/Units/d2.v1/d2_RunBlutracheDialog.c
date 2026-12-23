@@ -26,9 +26,6 @@ extern pos14_7f4c00 gm_GameTime;
 extern int io_RightButtonReleased;
 extern int gm_TargetPersonTypeMask;
 extern int gm_TargetPersonFilter;
-extern char str_Locations_zigeuner_blutrache[];
-extern char str_RAUSWURF[];
-extern char str_WAHRSAGERIN_FLUCH_0_d[];
 
 /* 0xf8-byte message panel record handed to cm_SendCopyEntityData. */
 typedef struct {
@@ -85,7 +82,7 @@ void d2_RunBlutracheDialog(char* entity)
 	int tid;
 
 	if ((((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_flags & 0x10) != 0) {
-		d3snd_PlaySoundEffect(-7, 0, str_RAUSWURF, -1);
+		d3snd_PlaySoundEffect(-7, 0, "RAUSWURF", -1);
 		d2_ShowGreenMessageBox(g_14b5a24, g_14b5a28, 0);
 		return;
 	}
@@ -101,7 +98,7 @@ void d2_RunBlutracheDialog(char* entity)
 		d3_EndCameraAndUiMode();
 		return;
 	}
-	dialog = d2_LoadForm(0, 0, str_Locations_zigeuner_blutrache);
+	dialog = d2_LoadForm(0, 0, "Locations\\zigeuner\\blutrache");
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(dialog);
 	d2_SetForm(dialog, 0);
@@ -165,7 +162,7 @@ void d2_RunBlutracheDialog(char* entity)
 					pkt.target_id = tid;
 					cm_SendCopyEntityData(&pkt);
 					io_FormatTextBuffer(text, 0x41da, 0x41c1);
-					sprintf(buf, str_WAHRSAGERIN_FLUCH_0_d, val);
+					sprintf(buf, "_WAHRSAGERIN_FLUCH_0%d", val);
 					d3snd_PlaySoundEffect(-7, 0, buf, -1);
 					d2_ShowModalMessageBox(text, 0);
 					d2_DialogCloseRequested = 1;

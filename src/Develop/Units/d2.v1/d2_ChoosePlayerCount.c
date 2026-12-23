@@ -6,8 +6,6 @@ extern unsigned char gm_PlayerCount;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 /* clang-format on */
-extern char str_Menu_CHOOSE_PLAYERCOUNT[];
-extern char str_s_A_s[];
 
 int d2_LoadForm(int, int, char*);
 void d2_CenterDialogWindows(int);
@@ -47,7 +45,7 @@ int d2_ChoosePlayerCount(void)
 	unsigned char mode;
 
 	result = 0;
-	h = d2_LoadForm(0, 0, str_Menu_CHOOSE_PLAYERCOUNT);
+	h = d2_LoadForm(0, 0, "Menu\\CHOOSE_PLAYERCOUNT");
 	COUNT_CENTER(h);
 	d = d2_GetWindowListItem(h, 0, 0);
 	mode = *(unsigned char*) &(*(int*) &gm_PlayerCount);
@@ -60,7 +58,7 @@ int d2_ChoosePlayerCount(void)
 	d2_SetForm(h, 1);
 	io_AppendText((char*) (0x1ab5));
 	d2_SetForm(h, 2);
-	io_AppendText((char*) ((int) str_s_A_s), 0x7d, 0x7e);
+	io_AppendText("%s$A%s", 0x7d, 0x7e);
 	while (main_RunFrameLoop(d2_ChoosePlayerCount, 0x24087) != 0) {
 		if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;

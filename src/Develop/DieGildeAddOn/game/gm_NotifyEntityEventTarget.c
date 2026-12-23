@@ -33,7 +33,7 @@ int gm_NotifyEntityEventTarget(void* request)
 	unsigned int len;
 
 	roll = gm_RandomMod(0x14) & 0xffff;
-	scale = (((double) roll + dbl_5_0) * 0.01);
+	scale = (((double) roll + 5.0) * 0.01);
 	entity = gm_LookupEntityRecordById(*(int*) request);
 	if (entity == 0) {
 		return 1;
@@ -45,7 +45,7 @@ int gm_NotifyEntityEventTarget(void* request)
 				float cur_scale;
 
 				cur_scale = scale;
-				scaled_val = (cur_scale * flt_100_0);
+				scaled_val = (cur_scale * 100.0f);
 				io_FormatTextBuffer(buf, *(unsigned short*) ((char*) request + 4) + 0x12e7, scaled_val, target);
 				len = strlen(buf);
 				he_MessageBoxQuickjump(

@@ -13,11 +13,6 @@ int gm_SumQueryEntryValues(int, char);
 int amt_CalcTotalOfficeSalaries(void);
 int gm_RandomMod(int);
 
-extern double dbl_0_66;
-extern float flt_0_22;
-extern float flt_0_33;
-extern float flt_0_44;
-extern float flt_0_66;
 /* ADDRESS: GOLDTL 0x00490c90 */
 /* ADDRESS: GOLDDETL 0x0047fb40 */
 /* ADDRESS: GOLDDE 0x004916d0 */
@@ -37,14 +32,14 @@ int ai_EvaluateLaw0x09(char* entity, int unused, int* outResult)
 		gm_GetLawEntry(9, &law);
 		levelRatio = gm_GetBuildingLevelRatio();
 		rangeSpan = law.maximum - law.minimum;
-		if (levelRatio < flt_0_33) {
-			scaledVal = (float) rangeSpan * flt_0_22 + law.minimum;
+		if (levelRatio < 0.33f) {
+			scaledVal = (float) rangeSpan * 0.22f + law.minimum;
 		}
-		else if (levelRatio < dbl_0_66) {
-			scaledVal = (float) rangeSpan * flt_0_44 + law.minimum;
+		else if (levelRatio < 0.66) {
+			scaledVal = (float) rangeSpan * 0.44f + law.minimum;
 		}
 		else {
-			scaledVal = (float) rangeSpan * flt_0_66 + law.minimum;
+			scaledVal = (float) rangeSpan * 0.66f + law.minimum;
 		}
 		targetVal = scaledVal;
 		if (mode != 1 && mode != 2 && mode != 3 && mode != 5) {

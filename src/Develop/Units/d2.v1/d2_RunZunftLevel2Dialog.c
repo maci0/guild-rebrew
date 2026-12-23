@@ -24,8 +24,6 @@ typedef struct {
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
 
-extern float flt_160_0;
-extern char str_LOCATIONS_ZUNFTHAUS_LEVEL2[];
 /* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
@@ -59,7 +57,7 @@ int d2_RunZunftLevel2Dialog(int unused, char* target)
 		gm_CalcPersonWealth(
 			(*(unsigned short*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_index)
 		) * 0.01f,
-		flt_160_0
+		160.0f
 	);
 	if (gm_CheckEntityStock(
 			((ZUNFT_ENTITY_VIEW*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[gm_LocalPlayerSlot]),
@@ -68,7 +66,7 @@ int d2_RunZunftLevel2Dialog(int unused, char* target)
 		) == 0) {
 		return 0;
 	}
-	h = d2_LoadForm(0, 0, str_LOCATIONS_ZUNFTHAUS_LEVEL2);
+	h = d2_LoadForm(0, 0, "LOCATIONS\\ZUNFTHAUS\\LEVEL2");
 	d2_CenterDialogWindows(h);
 	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(h, 0);

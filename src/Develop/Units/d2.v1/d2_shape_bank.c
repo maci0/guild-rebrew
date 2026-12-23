@@ -36,7 +36,6 @@ typedef struct Bank {
 } Bank;
 /* SIZE 0x35 */
 
-extern char s_67d8bc[];
 extern char shp_ActivePalette[];
 
 /* d2_SetShapeBankPalette must stay in this file: msvc6's same-TU callee analysis sees
@@ -48,7 +47,7 @@ int d2_AppendShapeToBank(Shape* shape, Bank* bank)
 {
 	char magic[9];
 
-	memcpy(magic, s_67d8bc, 9);
+	memcpy(magic, "SHAPBANK", 9);
 	if (bank->count >= 0xff) {
 		return 0;
 	}

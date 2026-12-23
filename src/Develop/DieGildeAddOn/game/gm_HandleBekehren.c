@@ -14,8 +14,6 @@ typedef struct {
 	char pad85[0x197];
 } House;
 
-extern float flt_0_06;
-extern char s_6acdcc[];
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
@@ -59,7 +57,7 @@ int gm_HandleBekehren(House* e)
 		if (*(int*) ((char*) e + 0x194) < 6) {
 			return 0x20;
 		}
-		money = (gm_CalcPersonWealth(e->id) * flt_0_06);
+		money = (gm_CalcPersonWealth(e->id) * 0.06f);
 		if (gm_AccumulateTyped2(e) < money) {
 			return 0x20;
 		}
@@ -95,8 +93,8 @@ int gm_HandleBekehren(House* e)
 		House* h;
 
 		result = 0;
-		money = (gm_CalcPersonWealth(e->id) * flt_0_06);
-		dlg = d2_LoadForm(0, 0, s_6acdcc);
+		money = (gm_CalcPersonWealth(e->id) * 0.06f);
+		dlg = d2_LoadForm(0, 0, "privillegien\\bekehren");
 		d2_SetOverlayAnimation(0, 0);
 		d2_CenterDialogWindows(dlg);
 		d2_SetForm(dlg, 1);

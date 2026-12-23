@@ -57,12 +57,12 @@ char d3_BlendSceneLightingPreset(unsigned int slot, float t, float scale, int up
 	if (!(t >= 0.0f)) {
 		return 0;
 	}
-	if (!(t <= flt_1_0)) {
+	if (!(t <= 1.0f)) {
 		return 0;
 	}
 	pos = (float) slot + t;
 	d3_VisitSceneObjects(d3_ActiveScene, 0, 0x1e, (void*) d3_InterpolateObjectSlotCallback, &pos);
-	if (scale != flt_1_0) {
+	if (scale != 1.0f) {
 		d3_VisitSceneObjects(d3_ActiveScene, 0, 8, (void*) d3_ScaleNodeIntensityCallback, &scale);
 	}
 	n = (slot + 1) % 7;
@@ -82,7 +82,7 @@ char d3_BlendSceneLightingPreset(unsigned int slot, float t, float scale, int up
 	light->x = c[0] * t + ((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[slot].b.x;
 	light->y = c[1] * t + ((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[slot].b.y;
 	light->z = c[2] * t + ((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[slot].b.z;
-	inv = flt_1_0 - t;
+	inv = 1.0f - t;
 	for (i = 0; i < 6; i++) {
 		((Pal*) d3_ActiveFogPalette)[i].c2 = (int) (((Slot445f50*) d3_CurrentLightingPreset)[slot].pal[i].c2 * inv +
 													((Slot445f50*) d3_CurrentLightingPreset)[n].pal[i].c2 * t);

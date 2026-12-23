@@ -5,7 +5,6 @@
 
 extern short d2_LastDrawnShapeWidth;
 extern short d2_LastDrawnShapeHeight;
-extern char str_shp_ShowShapeFromBank_Shapenr_is_invalidate_Bank[];
 
 int d2_DrawAlternateScaledSpriteNoop(int x, int y, char* surface, char* entry, int scale);
 int d2_DrawScaledRleSprite(int x, int y, char* a3, char* e, int s);
@@ -23,7 +22,7 @@ int shp_ShowScaledShapeFromBank(int x, int y, char* surface, char* bank, int sha
 		return 0;
 	}
 	if (shapeIndex > *(unsigned short*) (bank + 0x2a)) {
-		sprintf(buf, str_shp_ShowShapeFromBank_Shapenr_is_invalidate_Bank, bank + 0xa);
+		sprintf(buf, "shp_ShowShapeFromBank:Shapenr is invalidate! Bank:%s", bank + 0xa);
 		return 0;
 	}
 	entry = bank + *(int*) (bank + shapeIndex * 4 + 0x45);

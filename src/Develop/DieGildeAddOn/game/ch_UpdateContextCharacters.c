@@ -107,7 +107,7 @@ void cut_UpdateCombatEffects(void)
 						continue;
 					}
 					v = gm_CalcEntityFlatDistance(e, *(char**) (*(char**) (g + 0x184) + 0x34));
-					if (v < flt_100_0) {
+					if (v < 100.0f) {
 						found = 1;
 						if (v < best) {
 							best = v;

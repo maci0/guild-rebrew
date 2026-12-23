@@ -7,8 +7,6 @@ typedef struct {
 	int who;
 } Msg;
 
-extern char str_stammtisch_supervisor[];
-
 char* gm_StartFilteredEntitySearch(int, ...);
 char* gm_AddObjekt(void);
 char* gm_FindNextFilteredEntity(void);
@@ -47,9 +45,9 @@ void he_PruneStammtischSeats(void)
 				msg.tag = 0x6c656176;
 				msg.who = ((BUILDING_RECORD*) e)->entity_id.s32;
 				msg.id = ((int*) (w + 0x1c))[i];
-				cm_SendLogAction(str_stammtisch_supervisor);
+				cm_SendLogAction("stammtisch supervisor");
 				cm_RequestJoinLeaveElection(&msg);
-				cm_SendTraceEnd(str_stammtisch_supervisor);
+				cm_SendTraceEnd("stammtisch supervisor");
 			}
 		}
 	}

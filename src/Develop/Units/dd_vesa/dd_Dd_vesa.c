@@ -82,8 +82,6 @@ typedef int(__stdcall* SurfRestore)(void*);
 typedef int(__stdcall* DD_PRESENT_BLT)(void*, RECT*, void*, RECT*, unsigned int, void*);
 typedef int(__stdcall* DD_PRESENT_FLIP)(void*, void*, unsigned int);
 
-extern char str_D_develop_Units_dd_vesa_Dd_vesa_c[];
-extern char str_dd_DD_EnumDisplayModes_bpp[];
 extern HWND dd_DriverCombo;
 extern HWND dd_DeviceCombo;
 extern int dd_LastDriver;
@@ -1131,7 +1129,12 @@ char dd_EnumerateDisplayModes(int mode, int bpp, HWND owner, int dialogOption)
 			*(void***) direct_draw
 		)[8])(direct_draw, 2, 0, bpp, dd_EnumVideoModesCallback);
 		if (d3d_LastResult != 0) {
-			d3d_LogResultError(str_D_develop_Units_dd_vesa_Dd_vesa_c, 0x4b9, str_dd_DD_EnumDisplayModes_bpp);
+			d3d_LogResultError(
+				"D:\\develop\\Units\\dd_vesa\\Dd_vesa.c",
+				0x4b9,
+				"dd_DD->lpVtbl->EnumDisplayModes(dd_DD, DDEDM_STANDARDVGAMODES, NULL, (LPVOID)bpp, "
+				"dd_EnumVideoModesCallback)"
+			);
 		}
 		direct_draw = dd_DD;
 		if (direct_draw != 0 && created_here) {

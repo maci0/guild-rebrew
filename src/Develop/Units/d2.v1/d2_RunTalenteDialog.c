@@ -145,9 +145,9 @@ void d2_RunTalenteDialog(int a0, int a1, int broadcastSlot)
 	x = TALENTE_WINDOW_WIDTH;
 	f = (float) *(unsigned char*) (((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot]) + 0x80 +
 								   broadcastSlot) *
-		flt_inv_42;
-	if (!(f < flt_5_0)) {
-		f = flt_5_0;
+		0.023809524f;
+	if (!(f < 5.0f)) {
+		f = 5.0f;
 	}
 	found = d2_AddElementToWindow(x / 2 - 0x18, 4, ((float) yoff[broadcastSlot] + f), d2_CurrentWindowId);
 	d2_DrawSegmentedBar(

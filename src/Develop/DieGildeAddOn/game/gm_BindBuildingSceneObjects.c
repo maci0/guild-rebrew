@@ -3,7 +3,6 @@
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
-extern char str_f3_init_Gebaeude_des_Typs_s_allokiert[38];
 int gm_AllocGebaeude(int geb_type, int owner);
 char* strrchr(int a0, int a1);
 int strcmpi(const char* a0, const char* a1);
@@ -67,7 +66,7 @@ void gm_BindBuildingSceneObjects(int sceneObject)
 					v = gm_AllocGebaeude(id, 0xffff);
 				}
 				if (v != 0) {
-					sprintf(buf, str_f3_init_Gebaeude_des_Typs_s_allokiert, *(int*) (gm_BuildingNameTable + id * 56));
+					sprintf(buf, "f3_init:Geb\xe4ude des Typs %s allokiert", *(int*) (gm_BuildingNameTable + id * 56));
 					((BUILDING_RECORD*) v)->scene_object.s32 = sceneObject;
 					*(int*) ((D3_OBJECT*) sceneObject)->unbekannt_nach_kinder = v;
 				}

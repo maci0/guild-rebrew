@@ -3,7 +3,6 @@
 #include <string.h>
 #include "Develop/Units/d2.v1/d2_surface_record.h"
 /* clang-format on */
-extern char str_gfx_gfx_CreateSurface_s[24];
 
 extern int d3_RenderPixelFormat;
 extern signed char d2_CreateSurfFlagBit1;
@@ -36,7 +35,7 @@ typedef struct TexDesc {
  * surface record. A separate inline function: with `tex` a parameter and the
  * descriptor local to it, the compiler treats the two as not overlapping, as
  * the native code order needs. */
-static __inline void d2_ReadTextureDesc(int* tex)
+__inline static void d2_ReadTextureDesc(int* tex)
 {
 	TexDesc desc;
 
@@ -68,7 +67,7 @@ int d2_CreateSurface(int* src, int flags)
 	int rw;
 	int n;
 
-	tex = m_alloc(0x5c, str_gfx_gfx_CreateSurface_s);
+	tex = m_alloc(0x5c, "gfx:gfx_CreateSurface:s");
 	if (tex == 0) {
 		return 0;
 	}

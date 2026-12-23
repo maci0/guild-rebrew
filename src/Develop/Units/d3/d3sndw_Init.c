@@ -5,7 +5,6 @@
 /* clang-format on */
 
 extern unsigned short d3sndw_SlotCount;
-extern char str_d3sndw_Init[];
 
 /* ADDRESS: GOLD 0x00417ec0 */
 /* ADDRESS: GOLDTL 0x00419480 */
@@ -25,9 +24,9 @@ int d3sndw_Init(unsigned short n)
 		d3sndw_SlotCount = n;
 		cnt = n;
 		size = n * 4;
-		d3snd_ProbeSinTable = m_alloc(size, str_d3sndw_Init);
+		d3snd_ProbeSinTable = m_alloc(size, "d3sndw_Init");
 		if (d3snd_ProbeSinTable != 0) {
-			d3sndw_SlotWaterIds = m_alloc(size, str_d3sndw_Init);
+			d3sndw_SlotWaterIds = m_alloc(size, "d3sndw_Init");
 			if (d3sndw_SlotWaterIds != 0) {
 				len = size;
 #ifdef NOASM
@@ -68,7 +67,7 @@ int d3sndw_Init(unsigned short n)
 				}
 				/* clang-format on */
 #endif
-				d3sndw_SlotStates = m_alloc(size, str_d3sndw_Init);
+				d3sndw_SlotStates = m_alloc(size, "d3sndw_Init");
 				if (d3sndw_SlotStates != 0) {
 					a = 0;
 					step = 6.2831855f / (float) cnt;

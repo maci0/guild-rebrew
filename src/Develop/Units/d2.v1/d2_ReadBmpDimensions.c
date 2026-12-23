@@ -16,15 +16,13 @@ typedef struct BmpInfo {
 } BmpInfo;
 /* SIZE 0x28 */
 
-extern char s_6750e8[];
-
 /* ADDRESS: GOLDTL 0x00475360 */
 int d2_ReadBmpDimensions(const char* name)
 {
 	BmpInfo bi;
 	FILE* f;
 
-	f = fopen(name, s_6750e8);
+	f = fopen(name, "rb");
 	if (f) {
 		fseek(f, 14, SEEK_SET);
 		fread(&bi, 1, 0x28, f);

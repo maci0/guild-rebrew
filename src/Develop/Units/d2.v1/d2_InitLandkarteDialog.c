@@ -16,7 +16,6 @@ typedef struct {
 
 extern char* d2_CurrentWindow;
 extern int d2_CityMapPreviewSurface;
-extern char s_6ab3e4[];
 
 int d2_LoadForm(int, int, char*);
 void d2_CenterForm(int, int);
@@ -32,7 +31,7 @@ int io_AppendText(char*, ...);
 #define LANDKARTE_MAP_CONTEXT (d2_CityMapPreviewSurface)
 #define LANDKARTE_WINDOW_MODE (((GOLD_GUI_WINDOW*) d2_CurrentWindow)->map_preview_enabled)
 #else
-#define LANDKARTE_FORM s_6ab3e4
+#define LANDKARTE_FORM "Misc\\Landkarte2"
 #define LANDKARTE_WINDOW d2_CurrentWindowId
 #define LANDKARTE_WINDOW_MODE (*(int*) (d2_CurrentWindow + 0x3c8))
 #endif

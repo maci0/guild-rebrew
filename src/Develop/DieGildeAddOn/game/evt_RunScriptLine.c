@@ -1,4 +1,3 @@
-extern char str_space_lit[];
 extern int crt_CtypeTablePtr;
 extern int crt_MbCurMax;
 /* clang-format off */
@@ -29,7 +28,7 @@ void evt_RunScriptLine(char* o, char* line)
 	int i;
 	int num;
 
-	*(unsigned short*) delim = *(const unsigned short*) &str_space_lit;
+	strcpy(delim, " ");
 	count = 0;
 	strcpy(buf, line);
 	p = strtok(buf, delim);

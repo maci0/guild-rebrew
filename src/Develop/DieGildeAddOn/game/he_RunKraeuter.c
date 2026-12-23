@@ -1,14 +1,11 @@
 #include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/he_action.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
-extern double dbl_inv_90;
-extern char str_Kraeuter[8];
-
-#include "Develop/DieGildeAddOn/game/building_prototype.h"
-#include "Develop/DieGildeAddOn/game/entity_record.h"
 
 #include <math.h>
 #include <string.h>
@@ -108,7 +105,7 @@ void he_RunKraeuter(char* action)
 			for (idx = 0; idx < ((HE_ACTION_RECORD*) action)->f_ac.u8[0]; idx++) {
 				if (gm_LookupEntityRecordById(((int*) (action + 0x8c))[idx])) {
 					cm_SendCancelCharacterActions(((int*) (action + 0x8c))[idx]);
-					ch_StartMovement(((int*) (action + 0x8c))[idx], nearest->entity_id.s32, -1, 0, 0, str_Kraeuter);
+					ch_StartMovement(((int*) (action + 0x8c))[idx], nearest->entity_id.s32, -1, 0, 0, "Kr\xe4uter");
 				}
 			}
 			((HE_ACTION_RECORD*) action)->action_state = ((HE_ACTION_RECORD*) action)->action_state + 1;
@@ -156,7 +153,7 @@ void he_RunKraeuter(char* action)
 						((HE_ACTION_RECORD*) action)->f_b0,
 						0,
 						0,
-						str_Kraeuter
+						"Kr\xe4uter"
 					);
 				}
 			}
@@ -200,12 +197,12 @@ void he_RunKraeuter(char* action)
 			}
 			season = gm_GetSeason(&gm_GameTime);
 			if (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*target_building].category == 0x20) {
-				scale = (double) gm_GetBuildingTechEffect(target_building, 0x1e, 1) * dbl_inv_90 + 1.0;
+				scale = (double) gm_GetBuildingTechEffect(target_building, 0x1e, 1) * 0.011111111111111112 + 1.0;
 				amount = gm_RandomMod(6) & 0xffff;
 				amount = ((double) ((amount + 9) * ((HE_ACTION_RECORD*) action)->f_ac.u8[0]) * scale);
 			}
 			else {
-				scale = (double) gm_GetBuildingTechEffect(target_building, 0xb, 1) * dbl_inv_90 + 1.0;
+				scale = (double) gm_GetBuildingTechEffect(target_building, 0xb, 1) * 0.011111111111111112 + 1.0;
 				amount = gm_RandomMod(6) & 0xffff;
 				amount = ((double) ((amount + 9) * ((HE_ACTION_RECORD*) action)->f_ac.u8[0]) * scale);
 			}
@@ -268,7 +265,7 @@ void he_RunKraeuter(char* action)
 						((HE_ACTION_RECORD*) action)->f_b0,
 						0,
 						0,
-						str_Kraeuter
+						"Kr\xe4uter"
 					);
 				}
 			}

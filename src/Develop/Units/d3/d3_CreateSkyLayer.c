@@ -2,8 +2,6 @@
 void* d3_LoadOrReuseTexture(int name, unsigned int style, int flags, int control);
 void d3_LoadTextureSurfaceTl(void* texture);
 
-extern char str_d3_sky_CreateLayer[19];
-
 /* ADDRESS: GOLDTL 0x00459870 */
 /* ADDRESS: GOLDDETL 0x0044f030 */
 unsigned int* d3_CreateSkyLayer(
@@ -23,7 +21,7 @@ unsigned int* d3_CreateSkyLayer(
 
 	node = 0;
 	if (sceneObject != 0 && textureName != 0) {
-		node = m_alloc(0x2c, (const char*) str_d3_sky_CreateLayer);
+		node = m_alloc(0x2c, "d3_sky:CreateLayer");
 		if (node != 0) {
 			*node = a4;
 			node[1] = a5;

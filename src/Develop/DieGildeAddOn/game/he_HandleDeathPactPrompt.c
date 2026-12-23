@@ -12,8 +12,6 @@ struct house {
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/game/game_player.h"
-extern char str_Berufe_Messagebox_Meisterpruefung[];
-extern char str_NACHRICHTEN_FRIEDHOF_09[];
 
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
 void he_FreeAction(char*);
@@ -54,7 +52,7 @@ void he_HandleDeathPactPrompt(char* u)
 	switch (((HE_ACTION_RECORD*) u)->action_state) {
 	case 0:
 		if (*(char**) (u + 0x74) == 0) {
-			d2_CreateActionPopupSlot(u, 0, 0, str_Berufe_Messagebox_Meisterpruefung, 0x5ec);
+			d2_CreateActionPopupSlot(u, 0, 0, "Berufe\\Messagebox_Meisterpruefung", 0x5ec);
 		}
 		if (*(char**) (u + 0x74) == 0) {
 			he_FreeAction(u);
@@ -64,7 +62,7 @@ void he_HandleDeathPactPrompt(char* u)
 		d2_SetForm(*(int*) (*(char**) (u + 0x74) + 8), 0);
 		io_AppendText((char*) ((int) str_dollar_C));
 		io_AppendText((char*) (0x40fd), h->entity_index.u16, ((HE_ACTION_RECORD*) u)->f_b8);
-		d3snd_QueueSound(-7, 0, str_NACHRICHTEN_FRIEDHOF_09, -1, 0);
+		d3snd_QueueSound(-7, 0, "_NACHRICHTEN_FRIEDHOF_09", -1, 0);
 		((HE_ACTION_RECORD*) u)->action_state = 1;
 		break;
 	case 1:

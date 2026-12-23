@@ -1,7 +1,7 @@
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 /* clang-format on */
-extern double dbl_2_0;
+static const double dbl_2_0 = 2.0;
 extern char gm_ActiveTownIndex[];
 
 ENTITY_SLOT* gm_LookupEntityRecordById(int);

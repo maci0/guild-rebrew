@@ -1,7 +1,5 @@
 #include "Develop/Units/m_alloc/hp_prod_entry.h"
 
-extern char str_hp_AddProdSetting[];
-
 char* hp_LookupProdEntry(char*);
 char* m_alloc(int, char*);
 int rand(void);
@@ -42,7 +40,7 @@ char* hp_AddProdSetting(char* a)
 		if (hp_LookupProdEntry(a) == 0) {
 			return 0;
 		}
-		p = m_alloc(0x4c, str_hp_AddProdSetting);
+		p = m_alloc(0x4c, "hp_AddProdSetting");
 		if (p != 0) {
 			int n;
 
@@ -100,7 +98,7 @@ char* hp_AddProdSetting(char* a)
 		if (hp_LookupProdEntry(a) == 0) {
 			return 0;
 		}
-		p = m_alloc(0x4c, str_hp_AddProdSetting);
+		p = m_alloc(0x4c, "hp_AddProdSetting");
 		if (p == 0) {
 			return 0;
 		}

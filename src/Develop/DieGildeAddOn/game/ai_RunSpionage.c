@@ -1,6 +1,5 @@
 #include "Develop/DieGildeAddOn/game/client_method_registry.h"
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
-extern char str_spionage[];
 
 void cm_SendLogAction(char* s);
 void cm_SendCopyEntityData(char* msg);
@@ -28,8 +27,8 @@ int ai_RunSpionage(char* entity, char* request)
 	}
 	*(int*) (msg + 0x70) = *(int*) (request + 4);
 	*(int*) (msg + 0x90) = *(int*) (request + 0x10);
-	cm_SendLogAction(str_spionage);
+	cm_SendLogAction("spionage");
 	cm_SendCopyEntityData(msg);
-	cm_SendTraceEnd(str_spionage);
+	cm_SendTraceEnd("spionage");
 	return 0x25;
 }

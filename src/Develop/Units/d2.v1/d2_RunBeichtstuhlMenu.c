@@ -5,7 +5,6 @@
 extern int sv_ClickedObjekt;
 extern int d2_SelectedEntityUiFlags;
 extern int g_14ab918;
-extern char str_contact_BEICHTE[];
 
 int main_RunFrameLoop(void*, int);
 int RegisterStatusText(char*, int, int);
@@ -20,7 +19,7 @@ void d2_RunBeichtstuhlMenu(int building)
 	d2_ClearStatusTextSlots();
 	while (main_RunFrameLoop(d2_RunBeichtstuhlMenu, 0x67fff) != 0) {
 		if (!(d2_SelectedEntityUiFlags & 0x200)) {
-			x = RegisterStatusText(str_contact_BEICHTE, g_14ab918, 0x16);
+			x = RegisterStatusText("contact_BEICHTE", g_14ab918, 0x16);
 		}
 		if (sv_ClickedObjekt != 0 && !(d2_SelectedEntityUiFlags & 0x200) && sv_ClickedObjekt == x) {
 			d2_OpenBeichteDialog(building);

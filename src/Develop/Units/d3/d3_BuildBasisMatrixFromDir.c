@@ -2,7 +2,6 @@
 extern float d3_BasisUpX;
 extern float d3_BasisUpY;
 extern float d3_BasisUpZ;
-extern float flt_1em7;
 extern float d3_UnitAxisVectors[3];
 
 void d3_NormalizeVector(float* v);
@@ -31,17 +30,17 @@ void d3_BuildBasisMatrixFromDir(int dirArg, int angleArg, float* mat)
 	mat[4] = dotOffset * mat[8] + v[0];
 	mat[5] = dotOffset * mat[9] + v[1];
 	mat[6] = dotOffset * mat[10] + v[2];
-	if (flt_1em7 > (float) sqrt(mat[6] * mat[6] + mat[5] * mat[5] + mat[4] * mat[4])) {
+	if (1.0e-7f > (float) sqrt(mat[6] * mat[6] + mat[5] * mat[5] + mat[4] * mat[4])) {
 		t = -mat[9];
 		mat[4] = t * mat[8] + d3_BasisUpX;
 		mat[5] = t * mat[9] + d3_BasisUpY;
 		mat[6] = t * mat[10] + d3_BasisUpZ;
-		if ((float) sqrt(mat[6] * mat[6] + mat[4] * mat[4] + mat[5] * mat[5]) < flt_1em7) {
+		if ((float) sqrt(mat[6] * mat[6] + mat[4] * mat[4] + mat[5] * mat[5]) < 1.0e-7f) {
 			t = -mat[10];
 			mat[4] = t * mat[8] + d3_UnitAxisVectors[0];
 			mat[5] = t * mat[9] + d3_UnitAxisVectors[1];
 			mat[6] = t * mat[10] + d3_UnitAxisVectors[2];
-			if ((float) sqrt(mat[6] * mat[6] + mat[4] * mat[4] + mat[5] * mat[5]) < flt_1em7) {
+			if ((float) sqrt(mat[6] * mat[6] + mat[4] * mat[4] + mat[5] * mat[5]) < 1.0e-7f) {
 				d3_SetIdentityMatrix4x4(mat);
 				return;
 			}
@@ -62,7 +61,6 @@ void d3_BuildBasisMatrixFromDir(int dirArg, int angleArg, float* mat)
 #include <math.h>
 /* clang-format on */
 
-extern float flt_1em7;
 extern float d3_UnitAxisVectors[3];
 
 /* ADDRESS: GOLDTL 0x00451500 */
@@ -88,17 +86,17 @@ void d3_BuildBasisMatrixFromDir(float* dir, float angle, float* mat)
 	mat[4] = dotOffset * mat[8] + v[0];
 	mat[5] = dotOffset * mat[9] + v[1];
 	mat[6] = dotOffset * mat[10] + v[2];
-	if (flt_1em7 > (float) sqrt(mat[6] * mat[6] + mat[4] * mat[4] + mat[5] * mat[5])) {
+	if (1.0e-7f > (float) sqrt(mat[6] * mat[6] + mat[4] * mat[4] + mat[5] * mat[5])) {
 		t = -mat[9];
 		mat[4] = t * mat[8] + d3_BasisUpX;
 		mat[5] = t * mat[9] + d3_BasisUpY;
 		mat[6] = t * mat[10] + d3_BasisUpZ;
-		if ((float) sqrt(mat[6] * mat[6] + mat[4] * mat[4] + mat[5] * mat[5]) < flt_1em7) {
+		if ((float) sqrt(mat[6] * mat[6] + mat[4] * mat[4] + mat[5] * mat[5]) < 1.0e-7f) {
 			t = -mat[10];
 			mat[4] = t * mat[8] + d3_UnitAxisVectors[0];
 			mat[5] = t * mat[9] + d3_UnitAxisVectors[1];
 			mat[6] = t * mat[10] + d3_UnitAxisVectors[2];
-			if ((float) sqrt(mat[6] * mat[6] + mat[4] * mat[4] + mat[5] * mat[5]) < flt_1em7) {
+			if ((float) sqrt(mat[6] * mat[6] + mat[4] * mat[4] + mat[5] * mat[5]) < 1.0e-7f) {
 				mat[0xe] = 0.0f;
 				mat[0xd] = 0.0f;
 				mat[0xc] = 0.0f;

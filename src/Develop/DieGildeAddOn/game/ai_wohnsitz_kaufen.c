@@ -12,8 +12,8 @@ extern char* lpGebaeudeINST;
 extern char gm_ActiveTownIndex;
 extern int gm_ResidenceBuildingMaskLo;
 extern int gm_ResidenceBuildingMaskHi;
-extern float flt_0_66;
-extern float flt_neg_0_5;
+static const float flt_0_66 = 0.66f;
+static const float flt_neg_0_5 = -0.5f;
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 HE_ACTION_RECORD* he_StartHandlungSearch(int, ...);
 HE_ACTION_RECORD* he_fn_Handlung(void);
@@ -30,7 +30,6 @@ int gm_BuyBuilding(int, int, int, char*, int);
 /* ADDRESS: GOLDDE 0x00497fa0 */
 int ai_StartWohnsitzKaufen(int a1, char* entityRec, int phaseFlag, char* decisionMsg, int a5)
 {
-	extern float flt_0_25;
 	int A;
 	int v;
 	int w;
@@ -119,7 +118,7 @@ found:
 						B = t->f_b0;
 						if (A < B) {
 							v = gm_CalculateGebaeudeValue((char*) e, *(signed char*) (e + 0x5c));
-							if ((float) (B - A) / (float) B < (float) (B - v) / (float) v * flt_neg_0_5 + flt_0_25) {
+							if ((float) (B - A) / (float) B < (float) (B - v) / (float) v * flt_neg_0_5 + 0.25f) {
 								((AI_CREDIT_SHORTFALL_REQUEST*) decisionMsg)->kind = 0x12;
 								((AI_CREDIT_SHORTFALL_REQUEST*) decisionMsg)->credit_shortfall = B - A;
 								return ai_StartKreditNehmen(
@@ -163,7 +162,7 @@ found:
 							w = gm_CalculateGebaeudeValue((char*) e, *(signed char*) (e + 0x5c));
 							v = B - A;
 							r = v;
-							if ((float) r / (float) B < (float) (v = B - w) / (float) w * flt_neg_0_5 + flt_0_25) {
+							if ((float) r / (float) B < (float) (v = B - w) / (float) w * flt_neg_0_5 + 0.25f) {
 								((AI_CREDIT_SHORTFALL_REQUEST*) decisionMsg)->kind = 0x12;
 								((AI_CREDIT_SHORTFALL_REQUEST*) decisionMsg)->credit_shortfall = r;
 								return ai_StartKreditNehmen(

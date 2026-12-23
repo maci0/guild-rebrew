@@ -21,8 +21,6 @@ typedef struct {
 #endif
 #define SND_INDEX (*(unsigned short*) SND_INDEX_ADDR)
 #define SND_TABLE ((char*) SND_TABLE_ADDR)
-extern float flt_350_0;
-extern float flt_650_0;
 
 HE_ACTION_RECORD* he_StartHandlungSearch(int, int, int);
 HE_ACTION_RECORD* he_fn_Handlung(void);
@@ -72,15 +70,15 @@ int d2_BuildPersonStatusDesc(Sel* s)
 	}
 	if (s->x28 == 0) {
 		v = gm_GetEntityHealth(s->e);
-		if (v < flt_100_0) {
+		if (v < 100.0f) {
 			s->x28 = 0x6d2;
 			return 1;
 		}
-		if (v < flt_350_0) {
+		if (v < 350.0f) {
 			s->x28 = 0x6d1;
 			return 1;
 		}
-		if (v < flt_650_0) {
+		if (v < 650.0f) {
 			s->x28 = 0x6d0;
 			return 1;
 		}

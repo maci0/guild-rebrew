@@ -4,8 +4,6 @@
 /* clang-format on */
 #include "Develop/Units/Msx/sb_sample_bank.h"
 extern char* sb_BankListHead;
-extern char str_pct_lang[];    /* %lang */
-extern char str_sbs_Compile[]; /* sbs_Compile */
 
 int sb_ReleaseSampleBank(char*);
 char* sbs_CalcCompiledSize(void);
@@ -51,7 +49,7 @@ int sbs_Compile(char* name)
 			return -1;
 		}
 		text = sbs_CalcCompiledSize();
-		root = m_alloc(text, str_sbs_Compile);
+		root = m_alloc(text, "sbs_Compile");
 		if (root != 0) {
 			sb_BankListHead = root;
 			MemUsed += (int) text;
@@ -117,7 +115,7 @@ int sbs_Compile(char* name)
 						if (p->type_or_variation_count.u8 != 0) {
 							p->sample_data_or_group_size.vp = root + offset + 0xc;
 							strcpy(buf, node);
-							if ((m = strstr(buf, str_pct_lang)) != 0) {
+							if ((m = strstr(buf, "%lang")) != 0) {
 								*m = 0;
 								strcat(buf, name);
 								strcat(buf, node + (m - buf) + 5);
@@ -164,7 +162,7 @@ int sbs_Compile(char* name)
 									root + group->type_or_variation_count.s32 * 12 + sum + offset;
 								sum += *(int*) (node + 0x100);
 								strcpy(buf, node);
-								if ((m = strstr(buf, str_pct_lang)) != 0) {
+								if ((m = strstr(buf, "%lang")) != 0) {
 									*m = 0;
 									strcat(buf, name);
 									strcat(buf, node + (m - buf) + 5);

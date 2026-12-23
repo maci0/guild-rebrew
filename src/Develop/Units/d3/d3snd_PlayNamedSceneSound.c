@@ -2,9 +2,6 @@
 #include "Develop/Units/d3/d3_object.h"
 
 #include <string.h>
-extern char str_l[3];
-extern char str_r[3];
-extern char str_sfx[5];
 void* sb_PrepareVoice(int, char*);
 int d3snd_AttachSoundSource(void*, void*, int, float);
 int d3snd_PlaySource(int, int, int, int);
@@ -24,7 +21,7 @@ void d3snd_PlayNamedSceneSound(char* scene_object)
 	int playback_range;
 	int sound_source_handle;
 
-	if (strncmp(scene_object, str_sfx, 4) != 0) {
+	if (strncmp(scene_object, "sfx_", 4) != 0) {
 		return;
 	}
 
@@ -35,9 +32,9 @@ void d3snd_PlayNamedSceneSound(char* scene_object)
 		sample_name_cursor++;
 	} while (*name_cursor++ != 0);
 
-	loop_marker = strstr(sample_name, str_l);
+	loop_marker = strstr(sample_name, "_l");
 	/* name_cursor is dead here; MSVC reuses its register for the repeat marker */
-	name_cursor = strstr(sample_name, str_r);
+	name_cursor = strstr(sample_name, "_r");
 	loop_count = (loop_marker == 0);
 	if (name_cursor != 0) {
 		repeat_interval = 0x7d0;

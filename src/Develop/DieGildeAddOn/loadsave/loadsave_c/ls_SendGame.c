@@ -2,7 +2,6 @@
 
 #include <windows.h>
 
-extern char str_rbn[];
 typedef struct VFS_DIR VFS_DIR;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
@@ -33,7 +32,7 @@ int ls_SendGame(char* save_path)
 	int bytes_queued;
 
 	chunks_queued = 0;
-	save_stream = vfs_Tfopen(save_path, str_rbn, vfs_RootDir);
+	save_stream = vfs_Tfopen(save_path, "rbn", vfs_RootDir);
 	if (save_stream == 0) {
 		return 0;
 	}

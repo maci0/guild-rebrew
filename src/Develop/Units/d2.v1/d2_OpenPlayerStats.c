@@ -46,7 +46,6 @@ void d2_DestroyForm(int);
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern char* txt_TextEntries[];
-extern char str_Panel_player_stats[19];
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x5aaaa0: addresses read from its body (D18) */
 #define PLAYER_STATS_BUTTON_TEXT ((int) txt_TextEntries + 0xff74)
 #define ADDR_776AA0 0x71f840
@@ -94,7 +93,7 @@ void d2_OpenPlayerStats(void)
 	}
 	d2_DispatchTutorialInput(0x13, 0, 0, 0);
 	vars[1] = 0;
-	vars[0] = d2_LoadForm(0, 0, str_Panel_player_stats);
+	vars[0] = d2_LoadForm(0, 0, "Panel\\player_stats");
 	d2_CenterDialogWindows(vars[0]);
 	d2_SetForm(vars[0], 0);
 	d2_InitWindowBounds(*&d2_CurrentWindowId);

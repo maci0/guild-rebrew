@@ -35,7 +35,6 @@ char* cm_GetCommandResult(int);
 int cm_SendAllocCharacter(int, int, int, int, int, int, char*);
 void gm_AddTime(pos14_7f4c00*, int, int, int);
 void cm_StepCommandQueue(void);
-extern char str_sitzend_aufstehen[];
 
 /* The slot table fields the hotkeys touch. */
 typedef struct HOTKEY_SLOT {
@@ -235,7 +234,7 @@ void d2_DispatchDebugHotkey(void)
 		ch_CancelActionQueue(*(char**) (d2_SelectedPerson + 0x184));
 		m = *(char**) (d2_SelectedPerson + 0x184);
 		if (*(unsigned char*) (m + 0x8c) & 0x10) {
-			ch_QueueStandUpAnimation(m, str_sitzend_aufstehen);
+			ch_QueueStandUpAnimation(m, "sitzend/aufstehen");
 			return;
 		}
 		CreateAnimationEvent(m, "sitzend/hinsetzen");

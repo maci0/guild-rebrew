@@ -5,7 +5,6 @@
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
 /* clang-format on */
 extern float g_10092c0[16];
-extern char str_sabotage[];
 
 BUILDING_RECORD* gm_SearchTable67(int id);
 void cm_SendLogAction(char* s);
@@ -40,9 +39,9 @@ int ai_RunSabotieren(char* actor, char* cmd)
 	msg[0x36] = 1;
 	*(int*) (msg + 0x58) = t->entity_id.s32;
 	*(int*) (msg + 0x7c) = *(int*) (cmd + 0x10);
-	cm_SendLogAction(str_sabotage);
+	cm_SendLogAction("sabotage");
 	cm_SendCopyEntityData(msg);
-	cm_SendTraceEnd(str_sabotage);
+	cm_SendTraceEnd("sabotage");
 	g_10092c0[8] = g_10092c0[0] * *(float*) (cmd + 0x14);
 	g_10092c0[10] = g_10092c0[2] * *(float*) (cmd + 0x14);
 	g_10092c0[12] = g_10092c0[4] * *(float*) (cmd + 0x14);

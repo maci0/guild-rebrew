@@ -103,7 +103,7 @@ typedef struct D3_SHADOW_H_CTX {
 	D3_SHADOW_H_API* api;
 } D3_SHADOW_H_CTX;
 
-extern float flt_1_0000ep10;
+static const float flt_1_0000ep10 = 1.0e10f;
 
 void d3_TransformPoint(void* o, int* p, void* out);
 

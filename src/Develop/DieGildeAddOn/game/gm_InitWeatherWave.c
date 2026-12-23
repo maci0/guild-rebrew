@@ -17,7 +17,7 @@ typedef struct Wave {
 /* SIZE 0x1f0 */
 
 extern int gm_WeatherWave;
-extern float flt_60_0;
+static const float flt_60_0 = 60.0f;
 extern int g_7763c4;
 extern int g_776424;
 extern float g_7764e4;

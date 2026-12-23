@@ -50,7 +50,6 @@ char d2_GetResourceKind(char* buf)
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 /* clang-format on */
-extern char str_rb[3];
 typedef struct VfsEntry {
 	char name[0x30];
 	int offset;
@@ -68,7 +67,6 @@ typedef struct VfsEntry {
 /* SIZE 0x54 */
 
 extern int d2_ResourceCount;
-extern int str_ellipsis;
 
 D2_SHAPE_ENTRY* d2_GetBankEntry(char* p, int i);
 
@@ -85,7 +83,7 @@ int d2_LoadResourceFile(char* path, char* name)
 	int save;
 	int base;
 
-	f = fopen(path, str_rb);
+	f = fopen(path, "rb");
 	fseek(f, 0, 2);
 	size = ftell(f);
 	buf = malloc(size);
@@ -116,7 +114,7 @@ int d2_LoadResourceFile(char* path, char* name)
 			D2_SHAPE_ENTRY* p;
 			index++;
 			((VfsEntry*) d2_FileObjTable)[index].offset = 0;
-			*(int*) ((VfsEntry*) d2_FileObjTable)[index].name = str_ellipsis;
+			strcpy(((VfsEntry*) d2_FileObjTable)[index].name, "...");
 			size++;
 			p = d2_GetBankEntry(buf, size);
 			((VfsEntry*) d2_FileObjTable)[index].w50 = p->f_2.s16;

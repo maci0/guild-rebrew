@@ -17,8 +17,6 @@ typedef struct Table {
 	Rec* second;
 } Table;
 
-extern char str_hmt_CreateBinaryFile[];
-
 unsigned int vfs_ReadData(char* buf, int size, int count, char* stream);
 #include "Develop/Units/vfs/vfs.h"
 void* m_alloc(int size, char* tag);
@@ -60,11 +58,11 @@ int ai_LoadHistoricalDfn(Table* t)
 		m_FreeTracked(t->first);
 		t->first = 0;
 	}
-	t->second = m_alloc(t->n_second * sizeof(Rec), str_hmt_CreateBinaryFile);
+	t->second = m_alloc(t->n_second * sizeof(Rec), "hmt_CreateBinaryFile");
 	if (t->second == 0) {
 		goto fail_close;
 	}
-	t->first = m_alloc(t->n_first * sizeof(Rec), str_hmt_CreateBinaryFile);
+	t->first = m_alloc(t->n_first * sizeof(Rec), "hmt_CreateBinaryFile");
 	if (t->first == 0) {
 		goto fail_close;
 	}

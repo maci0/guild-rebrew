@@ -5,10 +5,6 @@
 #include "Develop/client_types.h"
 
 #include <string.h>
-extern char str_NACHRICHTEN_HS_11[19];
-extern char str_NACHRICHTEN_HS_12[19];
-extern char str_NACHRICHTEN_HS_15[19];
-extern char str_NACHRICHTEN_HS_16[19];
 extern char gm_EntityIdField[];
 
 int cm_GetCommandStatus(int id);
@@ -72,7 +68,7 @@ void he_RunAction0x2c(char* action)
 					d->entity_index.u16,
 					f->entity_index.u16
 				);
-				he_PostEntityMessage(a->entity_id.s32, a->entity_id.s32, text, 0, 0x5f5, str_NACHRICHTEN_HS_16);
+				he_PostEntityMessage(a->entity_id.s32, a->entity_id.s32, text, 0, 0x5f5, "_NACHRICHTEN_HS_16");
 			}
 			if (b->entity_state.u8 == 6 || a->entity_state.u8 == 7) {
 				io_FormatTextBuffer(
@@ -85,7 +81,7 @@ void he_RunAction0x2c(char* action)
 					d->entity_index.u16,
 					f->entity_index.u16
 				);
-				he_PostEntityMessage(b->entity_id.s32, b->entity_id.s32, text, 1, 0x5f5, str_NACHRICHTEN_HS_15);
+				he_PostEntityMessage(b->entity_id.s32, b->entity_id.s32, text, 1, 0x5f5, "_NACHRICHTEN_HS_15");
 			}
 			io_FormatTextBuffer(
 				text,
@@ -96,10 +92,10 @@ void he_RunAction0x2c(char* action)
 				((HE_ACTION_RECORD*) action)->f_56.u16
 			);
 			if (d->entity_state.u8 == 6 || d->entity_state.u8 == 7) {
-				he_PostEntityMessage(d->entity_id.s32, d->entity_id.s32, text, 0, 0x5f5, str_NACHRICHTEN_HS_11);
+				he_PostEntityMessage(d->entity_id.s32, d->entity_id.s32, text, 0, 0x5f5, "_NACHRICHTEN_HS_11");
 			}
 			if (f->entity_state.u8 == 6 || f->entity_state.u8 == 7) {
-				he_PostEntityMessage(f->entity_id.s32, f->entity_id.s32, text, 0, 0x5f5, str_NACHRICHTEN_HS_11);
+				he_PostEntityMessage(f->entity_id.s32, f->entity_id.s32, text, 0, 0x5f5, "_NACHRICHTEN_HS_11");
 			}
 			io_FormatTextBuffer(
 				text,
@@ -110,10 +106,10 @@ void he_RunAction0x2c(char* action)
 				((HE_ACTION_RECORD*) action)->f_56.u16
 			);
 			if (c->entity_state.u8 == 6 || c->entity_state.u8 == 7) {
-				he_PostEntityMessage(c->entity_id.s32, c->entity_id.s32, text, 0, 0x5f5, str_NACHRICHTEN_HS_12);
+				he_PostEntityMessage(c->entity_id.s32, c->entity_id.s32, text, 0, 0x5f5, "_NACHRICHTEN_HS_12");
 			}
 			if (g != 0 && (g->entity_state.u8 == 6 || g->entity_state.u8 == 7)) {
-				he_PostEntityMessage(g->entity_id.s32, g->entity_id.s32, text, 0, 0x5f5, str_NACHRICHTEN_HS_12);
+				he_PostEntityMessage(g->entity_id.s32, g->entity_id.s32, text, 0, 0x5f5, "_NACHRICHTEN_HS_12");
 			}
 			cm_SendSetHE(1, action);
 			return;

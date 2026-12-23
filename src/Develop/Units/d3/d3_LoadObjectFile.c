@@ -11,7 +11,6 @@ void d3_AppendObjectSibling(char* object, char* sibling);
 void d3_AttachSceneNode(char* object, char* child);
 
 /* Reads one object, or a list of objects, and attaches them under the parent. */
-extern char str_rb[3];
 /* ADDRESS: GOLDTL 0x004488e0 */
 /* ADDRESS: GOLDDETL 0x00440060 */
 /* ADDRESS: GOLDDE 0x0044c3f0 */
@@ -29,7 +28,7 @@ int d3_LoadObjectFile(char* path, void* stream, char* parent)
 		s = stream;
 	}
 	else {
-		s = vfs_Tfopen(path, str_rb, vfs_RootDir);
+		s = vfs_Tfopen(path, "rb", vfs_RootDir);
 	}
 	if (s != 0) {
 		vfs_ReadDwordTL(s, &magic);

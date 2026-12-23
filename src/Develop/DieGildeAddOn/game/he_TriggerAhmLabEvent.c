@@ -6,7 +6,6 @@
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 
 #include <string.h>
-extern float flt_0_05;
 
 unsigned short gm_RandomMod(int range);
 float gm_RandomFloat01(void);
@@ -132,7 +131,7 @@ void he_TriggerAhmLabEvent(int city, char* owner, char* object, int mode)
 			if (*(int*) (vertices + 0xc + index * 8) != 0 && *(float*) (vertices + 0x10 + index * 8) > 0.2f) {
 				float f;
 
-				f = *(float*) (vertices + 0x10 + index * 8) - (gm_RandomFloat01() * 0.1f + flt_0_05);
+				f = *(float*) (vertices + 0x10 + index * 8) - (gm_RandomFloat01() * 0.1f + 0.05f);
 				ahm_RequestSetMatchingSlotValue(city, *(int*) (vertices + 0xc + index * 8), f);
 				he_NotifyDomizilSkillGain(
 					(char*) (((BUILDING_RECORD*) object)->slot_index.u16 * 0x21c + (int) &gm_EntitySlotTable),

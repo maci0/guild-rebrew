@@ -6,7 +6,6 @@
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
 extern trade_868080 gm_CityDisplayNames[];
-extern char str_Berufe_Messagebox_Meisterpruefung[];
 
 int gm_CompareGameTime(pos14_7f4c00* first_time, char* second_time);
 void he_FreeAction(char*);
@@ -32,7 +31,7 @@ void he_RunMeisterpruefungNoticePrompt(char* u)
 		switch (((HE_ACTION_RECORD*) u)->action_state) {
 		case 0:
 			if (*(char**) (u + 0x74) == 0) {
-				d2_CreateActionPopupSlot(u, 0, 0, str_Berufe_Messagebox_Meisterpruefung, 0x5ec);
+				d2_CreateActionPopupSlot(u, 0, 0, "Berufe\\Messagebox_Meisterpruefung", 0x5ec);
 			}
 			if (*(char**) (u + 0x74) == 0) {
 				he_FreeAction(u);

@@ -27,20 +27,6 @@ extern char* g_14a5450[];
 extern char* g_14a7bb0[];
 extern int crt_MbCurMax;
 extern int crt_CtypeTablePtr;
-extern char str_XXXXXXXXX[];
-extern int str_Spielername;
-extern int g_6a2394;
-extern int g_6a2398;
-extern char str_s_s_3[];
-extern char str_s_i[];
-extern char str_io_Text_Missing_Random_Text_e_g_r1[];
-extern char str_c[];
-extern char str_0_ii_2[];
-extern char str_io_Text_too_many_icons_before_redraw[];
-extern char str_s_s[];
-extern char str_s_s_s[];
-extern char str_i_c[];
-extern char str_space_lit[];
 
 int sprintf(char*, const char*, ...);
 int io_SelectDelimitedString(char*, int, int);
@@ -89,7 +75,7 @@ int d2_AppendPlaceholderMarkup(int text_id)
 	char c;
 	int j;
 
-	memcpy(st.tmpl, str_XXXXXXXXX, 10);
+	memcpy(st.tmpl, "XXXXXXXXX", 10);
 	memset(st.zero_pad, 0, 6);
 	memset(st.spielzeit, 0, 0xc);
 	st.w54 = 0;
@@ -205,11 +191,11 @@ int d2_AppendPlaceholderMarkup(int text_id)
 					ergebnis = io_SelectDelimitedString(io_DirectivePrefixU[0], r, 8);
 				}
 				if (e <= -1) {
-					sprintf(arbeits_buf, str_s_s, ergebnis, st.tmpl);
+					sprintf(arbeits_buf, "%s %s", ergebnis, st.tmpl);
 				}
 				else {
 					k = i - io_CopyTrailingDigits(buf, e, prefix_u);
-					sprintf(arbeits_buf, str_s_s_s, ergebnis, prefix_u, st.tmpl);
+					sprintf(arbeits_buf, "%s %s %s", ergebnis, prefix_u, st.tmpl);
 				}
 				if (main_GetLanguage() == 0 && state == 2) {
 					arbeits_buf[0] = toupper(arbeits_buf[0]);
@@ -223,11 +209,11 @@ int d2_AppendPlaceholderMarkup(int text_id)
 					ergebnis = io_SelectDelimitedString(io_DirectivePrefixB[0], r, 8);
 				}
 				if (e <= -1) {
-					sprintf(arbeits_buf, str_s_s, ergebnis, st.tmpl);
+					sprintf(arbeits_buf, "%s %s", ergebnis, st.tmpl);
 				}
 				else {
 					k = i - io_CopyTrailingDigits(buf, e, prefix_b);
-					sprintf(arbeits_buf, str_s_s_s, ergebnis, prefix_b, st.tmpl);
+					sprintf(arbeits_buf, "%s %s %s", ergebnis, prefix_b, st.tmpl);
 				}
 				if (main_GetLanguage() == 0 && state == 4) {
 					arbeits_buf[0] = toupper(arbeits_buf[0]);
@@ -241,11 +227,11 @@ int d2_AppendPlaceholderMarkup(int text_id)
 					ergebnis = io_SelectDelimitedString(io_DirectivePrefixE[0], r, 8);
 				}
 				if (e <= -1) {
-					sprintf(arbeits_buf, str_s_s, ergebnis, st.tmpl);
+					sprintf(arbeits_buf, "%s %s", ergebnis, st.tmpl);
 				}
 				else {
 					k = i - io_CopyTrailingDigits(buf, e, prefix_e);
-					sprintf(arbeits_buf, str_s_s_s, ergebnis, prefix_e, st.tmpl);
+					sprintf(arbeits_buf, "%s %s %s", ergebnis, prefix_e, st.tmpl);
 				}
 				if (main_GetLanguage() == 0 && state == 6) {
 					arbeits_buf[0] = toupper(arbeits_buf[0]);
@@ -276,7 +262,7 @@ int d2_AppendPlaceholderMarkup(int text_id)
 			break;
 		case 'T':
 			if (buf[i - 1] == '%') {
-				sprintf(arbeits_buf, str_i_c, 0x3e8, 0x11);
+				sprintf(arbeits_buf, "%i%c", 0x3e8, 0x11);
 				memmove(buf + i - 1 + strlen(arbeits_buf), buf + i + 1, strlen(buf) - i + 1);
 				memcpy(buf + i - 1, arbeits_buf, strlen(arbeits_buf));
 			}
@@ -291,7 +277,7 @@ int d2_AppendPlaceholderMarkup(int text_id)
 			if (buf[i + 1] == 'i' || buf[i + 1] == 'c' || buf[i + 1] == 'b' || buf[i + 1] == 'a' || buf[i + 1] == 'n' ||
 				buf[i + 1] == 't') {
 				if (*(int*) ((char*) base + 0x10162d4) > 0x40) {
-					ReportMessage(str_io_Text_too_many_icons_before_redraw);
+					ReportMessage("io_Text(): too many icons before redraw!");
 					i += 2;
 					break;
 				}
@@ -381,7 +367,7 @@ int d2_AppendPlaceholderMarkup(int text_id)
 			break;
 		case 'I':
 			if (r != -1) {
-				sprintf(num, str_0_ii_2, r);
+				sprintf(num, "%0%ii", r);
 				sprintf(arbeits_buf, num, 0x270f);
 				memmove(buf + i - 3 + strlen(arbeits_buf), buf + i, strlen(buf) - i + 1);
 				memcpy(buf + i - 2, arbeits_buf, strlen(arbeits_buf));
@@ -424,7 +410,7 @@ int d2_AppendPlaceholderMarkup(int text_id)
 			if (strlen(cursor) + strlen(buf) < 0x17cf) {
 				strncpy(cursor, buf, i);
 				cursor = *(char**) ((char*) (d2_CurrentWindowId * 0x3cc) + 0x1015f7c);
-				*(short*) (cursor + strlen(cursor)) = *(short*) str_space_lit;
+				*(short*) (cursor + strlen(cursor)) = *(short*) " ";
 				*(int*) ((char*) (d2_CurrentWindowId * 0x3cc) + 0x10161b8) = 2;
 			}
 			memmove(buf, buf + i + 2, strlen(buf) - i);
@@ -502,20 +488,18 @@ int d2_AppendPlaceholderMarkup(int text_id)
 			if (buf[i - 3] != '%' || buf[i - 2] == '$') {
 				break;
 			}
-			*(int*) (arbeits_buf + 4) = g_6a2394;
-			*(int*) (arbeits_buf + 8) = g_6a2398;
-			*(int*) arbeits_buf = str_Spielername;
+			strcpy(arbeits_buf, "Spielername");
 			memmove(buf + i + strlen(arbeits_buf) - 4, buf + i, strlen(buf) + 2 - i);
 			cursor = buf + i - 3;
 			goto copytail;
 		case 'a':
 			cursor = buf + i - 1;
 			if (buf[i - 1] == '%') {
-				sprintf(arbeits_buf, str_i_c, 4, 0x14);
+				sprintf(arbeits_buf, "%i%c", 4, 0x14);
 				memmove(cursor + strlen(arbeits_buf), buf + i + 1, strlen(buf) - i + 1);
 			}
 			else {
-				sprintf(arbeits_buf, str_c, 0x14);
+				sprintf(arbeits_buf, "%c", 0x14);
 				memmove(cursor + strlen(arbeits_buf), buf + i + 1, strlen(buf) - i + 1);
 			}
 		copytail:
@@ -545,7 +529,7 @@ int d2_AppendPlaceholderMarkup(int text_id)
 				}
 			}
 			if (j >= txt_EntryCount) {
-				ReportMessage(str_io_Text_Missing_Random_Text_e_g_r1);
+				ReportMessage("io_Text(): Missing Random-Text (e.g. {r1})...");
 				break;
 			}
 			ergebnis = gm_RandomMod(ergebnis) & 0xffff;
@@ -559,7 +543,7 @@ int d2_AppendPlaceholderMarkup(int text_id)
 		case 'D':
 			gm_PackGameTime(st.spielzeit, zeit_rec);
 			ergebnis = gm_GetSeasonFromDate(zeit_rec, *(short*) (zeit_rec + 2));
-			sprintf(arbeits_buf, str_s_i, g_14a5450[ergebnis]);
+			sprintf(arbeits_buf, "%s %i", g_14a5450[ergebnis]);
 			memmove(buf + i - 2 + strlen(arbeits_buf), buf + i, strlen(buf) + 2 - i);
 			cursor = buf + i - 1;
 			goto copytail;
@@ -582,7 +566,7 @@ int d2_AppendPlaceholderMarkup(int text_id)
 				cursor = txt_TextEntries[e];
 			}
 			if (rec[5] != 0) {
-				sprintf(name_scratch, str_s_s_3, cursor, rec + 5);
+				sprintf(name_scratch, "%s >%s<", cursor, rec + 5);
 			}
 			else {
 				strcpy(name_scratch, cursor);
@@ -603,21 +587,21 @@ int d2_AppendPlaceholderMarkup(int text_id)
 			}
 			if (state == 1 || state == 2) {
 				ergebnis = io_SelectDelimitedString(io_DirectivePrefixU[(*(int*) (num + 0xc))], r, 4);
-				sprintf(arbeits_buf, str_s_s, ergebnis, name_scratch);
+				sprintf(arbeits_buf, "%s %s", ergebnis, name_scratch);
 				if (main_GetLanguage() == 0 && state == 2) {
 					arbeits_buf[0] = toupper(arbeits_buf[0]);
 				}
 			}
 			if (state == 3 || state == 4) {
 				ergebnis = io_SelectDelimitedString(io_DirectivePrefixB[(*(int*) (num + 0xc))], r, 4);
-				sprintf(arbeits_buf, str_s_s, ergebnis, name_scratch);
+				sprintf(arbeits_buf, "%s %s", ergebnis, name_scratch);
 				if (main_GetLanguage() == 0 && state == 4) {
 					arbeits_buf[0] = toupper(arbeits_buf[0]);
 				}
 			}
 			if (state == 5 || state == 6) {
 				ergebnis = io_SelectDelimitedString(io_DirectivePrefixE[(*(int*) (num + 0xc))], r, 4);
-				sprintf(arbeits_buf, str_s_s, ergebnis, name_scratch);
+				sprintf(arbeits_buf, "%s %s", ergebnis, name_scratch);
 				if (main_GetLanguage() == 0 && state == 6) {
 					arbeits_buf[0] = toupper(arbeits_buf[0]);
 				}

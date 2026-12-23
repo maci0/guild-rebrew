@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
 extern const float gm_CannonShotParameters[5][3];
-extern float flt_7874_0;
+static const float flt_7874_0 = 7874.0f;
 
 int d3_SpawnPhysicsParticle(char* o, float* pos, float* dir, float speed, float b, float a);
 int gm_SendCannonVolleys(
@@ -126,6 +126,7 @@ int ai_FireCannonVolley(char* actor, char* cannon)
 		return 1;
 	}
 	if (gm_CannonAmmoKind == 3) {
+		Vec4_4a6550 delta;
 		tx = gm_CannonShotVelocity[0] * 40.0f;
 		ty = gm_CannonShotVelocity[1] * 40.0f;
 		tz = gm_CannonShotVelocity[2] * 40.0f;

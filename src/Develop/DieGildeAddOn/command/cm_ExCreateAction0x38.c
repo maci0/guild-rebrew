@@ -16,7 +16,7 @@ int cm_ExCreateAction0x38(char* x, char* out)
 	char buf[0x80];
 	char* o;
 
-	sprintf(buf, str_sp_fmt_i, *(int*) (x + 0x10));
+	sprintf(buf, "sp_%i", *(int*) (x + 0x10));
 	o = ch_FindCharacterByName(buf);
 	if (o == 0) {
 		return 1;

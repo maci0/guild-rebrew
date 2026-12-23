@@ -29,7 +29,7 @@ unsigned int ai_FindMissingBuildingUpgrade(unsigned int* outItem, unsigned int* 
 #include "Develop/DieGildeAddOn/game/client_method_selector.h"
 void gm_ResolveEntityById(void** out, int, int, int id);
 
-extern float flt_0_44;
+float flt_0_44 = 0.44f;
 
 /* ADDRESS: GOLDTL 0x00498e20 */
 /* ADDRESS: GOLDDETL 0x00487870 */

@@ -10,7 +10,7 @@ int shp_SaveShapeFile(const char* name, char* data)
 {
 	void* f;
 
-	f = fopen(name, str_wb);
+	f = fopen(name, "wb");
 	if (f == 0) {
 		return 0;
 	}

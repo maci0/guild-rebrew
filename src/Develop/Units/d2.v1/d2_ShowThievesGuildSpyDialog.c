@@ -46,7 +46,6 @@ extern Ent gm_EntitySlotTable[];
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern int io_RightButtonReleased;
 extern int g_14abc98;
-extern char s_6ab1b8[];
 
 int he_HasNoActiveAction0x62(void*);
 void io_FormatTextBuffer(char* buf, int id, ...);
@@ -132,7 +131,7 @@ int d2_ShowThievesGuildSpyDialog(void* a0, char* obj)
 			}
 			else {
 				ent = &gm_EntitySlotTable[*(unsigned short*) (obj + 0x27)];
-				dlg = d2_LoadForm(0, 0, s_6ab1b8);
+				dlg = d2_LoadForm(0, 0, "locations\\diebesgilde\\diebesgilde_spionage");
 				d2_CenterDialogWindows((int) dlg);
 				d2_SetOverlayAnimation(0, 0);
 				d2_SetForm((int) dlg, 1);

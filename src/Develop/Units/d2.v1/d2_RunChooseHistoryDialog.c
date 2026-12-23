@@ -58,35 +58,29 @@ void hst_SetHistoryScrollModeFlag(unsigned char);
 #define HISTORY_LEAVE_SCRIPT "Startmenu/A_Stadtwahl.esc"
 #define HISTORY_ACCEPT_ACTION 0
 #elif defined(REBREW_GOLDDETL) /* German twins GOLDDETL 0x524ec0: paired native operands (D18) */
-extern char str_Startmenu_B_Persoenliches_esc[30];
-extern char str_Startmenu_A_Stadtwahl_esc[26];
 #define HISTORY_SCROLL_MODE_VALUE (*(int*) &hst_HistoryTextActive)
 #define HISTORY_PARENT_DIALOG_ADDRESS ((int) &d2_HistoryMessageBoxForm)
 #define HISTORY_PARENT_TEXT_ADDRESS ((int) txt_TextEntries + 0x6be4)
-#define HISTORY_ENTER_SCRIPT ((int) str_Startmenu_B_Persoenliches_esc)
-#define HISTORY_LEAVE_SCRIPT ((int) str_Startmenu_A_Stadtwahl_esc)
+#define HISTORY_ENTER_SCRIPT ((int) "Startmenu/B_Persoenliches.esc")
+#define HISTORY_LEAVE_SCRIPT ((int) "Startmenu/A_Stadtwahl.esc")
 #define HISTORY_ACCEPT_ACTION 2
 #else
-extern char str_Startmenu_B_Persoenliches_esc[30];
-extern char str_Startmenu_A_Stadtwahl_esc[26];
 #define HISTORY_SCROLL_MODE_VALUE (*(int*) &hst_HistoryTextActive)
 #define HISTORY_PARENT_DIALOG_ADDRESS ((int) &d2_HistoryMessageBoxForm)
 #define HISTORY_PARENT_TEXT_ADDRESS ((int) txt_TextEntries + 0x6be4)
-#define HISTORY_ENTER_SCRIPT ((int) str_Startmenu_B_Persoenliches_esc)
-#define HISTORY_LEAVE_SCRIPT ((int) str_Startmenu_A_Stadtwahl_esc)
+#define HISTORY_ENTER_SCRIPT ((int) "Startmenu/B_Persoenliches.esc")
+#define HISTORY_LEAVE_SCRIPT ((int) "Startmenu/A_Stadtwahl.esc")
 #define HISTORY_ACCEPT_ACTION 2
 #endif
 extern int d2_HistorySpeedMode;
 extern char d2_MenuPlayerSetup[];
-extern char str_patrizier_MANN2[16];
-extern char str_Menu_CHOOSEHISTORY[19];
 #define HISTORY_MODE_ADDRESS ((int) &d2_HistorySpeedMode)
 #define HISTORY_FLAGS_ADDRESS ((int) &gm_ClientModeFlags)
 #define HISTORY_PROFESSION_ADDRESS ((int) (d2_MenuPlayerSetup + 3))
 #define HISTORY_STATS_ADDRESS ((int) (d2_MenuPlayerSetup + 0x50))
-#define HISTORY_HEAD_NAME_ADDRESS ((int) str_patrizier_MANN2)
+#define HISTORY_HEAD_NAME_ADDRESS ((int) "patrizier_MANN2")
 #define HISTORY_CALLBACK ((int) d2_RunChooseHistoryDialog)
-#define ADDR_68116C ((int) str_Menu_CHOOSEHISTORY)
+#define ADDR_68116C ((int) "Menu\\CHOOSEHISTORY")
 extern unsigned char hst_HistoryTextActive;
 /* ADDRESS: GOLDTL 0x0053dc20 */
 /* ADDRESS: GOLDDETL 0x00524ec0 */
@@ -98,14 +92,14 @@ int d2_RunChooseHistoryDialog(void)
 #else
 	char buf[8];
 #endif
-	int obj;
+	int v4;
 	int dlg;
 	int firstOption;
 	int lastOption;
 	int v12;
 	int v13;
-	int v4;
 	int mode;
+	int obj;
 	int r;
 	int intro;
 	int retry;

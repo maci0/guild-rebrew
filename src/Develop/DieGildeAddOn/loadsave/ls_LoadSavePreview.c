@@ -20,9 +20,9 @@ void ls_LoadSavePreview(char* name)
 	int pixelY;
 
 	pixelIndex = 0;
-	previewStream = vfs_Tfopen(name, str_rb, vfs_RootDir);
+	previewStream = vfs_Tfopen(name, "rb", vfs_RootDir);
 	if (previewStream != 0) {
-		rgbBuffer = m_alloc(0xe100, str_ls_tmp);
+		rgbBuffer = m_alloc(0xe100, "ls:tmp");
 		ls_ReadVfsDataChecked(rgbBuffer, 0xe100, 1, previewStream);
 		for (pixelY = 0; pixelY < 120; pixelY++) {
 			for (pixelX = 0; pixelX < 160; pixelX++) {

@@ -70,9 +70,6 @@ int d2_CreateButtonRow(int, int, int*, int, int, int);
 int main_RunFrameLoop(int (*)(void), int);
 
 #if defined(REBREW_GOLD)
-extern char str_Network[8];
-extern char str_Name[5];
-extern char str_Familienname[13];
 #define d2_PlayerFirstName (d2_MenuPlayerSetup + 0x0a)
 #define d2_PlayerFamilyName (d2_MenuPlayerSetup + 0x2a)
 #define d2_PlayerCoatOfArms (*(int*) (d2_MenuPlayerSetup + 0x04))
@@ -80,9 +77,9 @@ extern char str_Familienname[13];
 #define d2_PlayerFaith (d2_MenuPlayerSetup[0x09])
 #define g_7e23e1 (*(unsigned char*) (d2_MenuPlayerSetup + 1))
 #define g_7e23e2 (*(unsigned char*) (d2_MenuPlayerSetup + 2))
-#define s_6a1e4c str_Network
-#define s_6a1e54 str_Name
-#define s_6a1e3c str_Familienname
+#define s_6a1e4c "Network"
+#define s_6a1e54 "Name"
+#define s_6a1e3c "Familienname"
 #define s_6a401c "Vorname"
 #define s_6a4010 "Nachname"
 #define s_6a4008 "Wappen"

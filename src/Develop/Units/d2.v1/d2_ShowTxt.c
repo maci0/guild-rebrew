@@ -23,14 +23,13 @@ typedef short D2_TEXT_COORD;
 /* clang-format off */
 #include "gold_window.h"
 /* clang-format on */
-extern char s_5fe7ac[];
 
 int d2_MeasureTextWidth(char* text, int font);
 void d2_ReorderControlInWindow(int id, GuiWin* parent);
 
 #define d2_TEXT_WINDOWS ((D2_TEXT_WINDOW*) d2_Windows)
 #define d2_TEXT_ENTRIES d2_Controls
-#define d2_TEXT_ERROR s_5fe7ac
+#define d2_TEXT_ERROR "Too many objects on window!"
 #define d2_TEXT_DEFAULT_FONT d2_DefaultFontId
 #define d2_TEXT_TAG "d2:ShowTxt"
 #define d2_TEXT_ALLOCATE_INDEX d2_AllocGuiElement
@@ -75,17 +74,15 @@ typedef int D2_TEXT_COORD;
 #include "Develop/client_types.h"
 /* clang-format on */
 extern Win_1015f40 d2_Windows[0x60];
-extern char str_d2_ShowTxt[];
-extern char s_67d420[];
 
 int d2_MeasureTextWidth(char* text, int font);
 void d2_InsertControlAfterWindow(int slot, D2_TEXT_WINDOW* parent);
 
 #define d2_TEXT_WINDOWS ((D2_TEXT_WINDOW*) d2_Windows)
 #define d2_TEXT_ENTRIES ((D2_TEXT_ENTRY*) d2_Controls)
-#define d2_TEXT_ERROR s_67d420
+#define d2_TEXT_ERROR "Too many objects on window!"
 #define d2_TEXT_DEFAULT_FONT d2_DefaultFont
-#define d2_TEXT_TAG str_d2_ShowTxt
+#define d2_TEXT_TAG "d2:ShowTxt"
 #define d2_TEXT_ALLOCATE_INDEX d2_AllocateElement
 #define d2_TEXT_MEASURE d2_MeasureTextWidth
 #define d2_TEXT_INSERT d2_InsertControlAfterWindow

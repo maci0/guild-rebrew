@@ -1,7 +1,6 @@
+#include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
-extern char str_slocations_s_Einkauf_s_esc[];
-#include "Develop/DieGildeAddOn/game/building_prototype.h"
 extern void* vfs_RootDir;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
@@ -70,7 +69,7 @@ found:
 			owner_prototype_or_script++;
 			sprintf(
 				path,
-				(char*) &str_slocations_s_Einkauf_s_esc,
+				"%slocations\\%s\\Einkauf_%s.esc",
 				evt_ScriptPath,
 				owner_prototype_or_script,
 				owner_prototype_or_script
@@ -80,7 +79,7 @@ found:
 			owner_prototype_or_script++;
 			sprintf(
 				path,
-				(char*) &str_slocations_s_Einkauf_s_esc,
+				"%slocations\\%s\\Einkauf_%s.esc",
 				evt_ScriptPath,
 				owner_prototype_or_script,
 				owner_prototype_or_script
@@ -91,7 +90,7 @@ found:
 	if (!script_file_or_instance) {
 		return;
 	}
-	sprintf(owner_scene_name, str_sp_fmt_i, *(int*) (context_character + 4));
+	sprintf(owner_scene_name, "sp_%i", *(int*) (context_character + 4));
 	script_file_or_instance = evt_LoadScript(path);
 	if (script_file_or_instance) {
 		owner_prototype_or_script = *(int*) (*(int*) (context_character + 0x184) + 0x28);

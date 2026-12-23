@@ -24,12 +24,12 @@
 /* ADDRESS: GOLDDE 0x004156a0 */
 char d3_UpdateParticleSystem(unsigned char* P, int pos)
 {
-	unsigned char* P_local = P;
-	float normal[4]; /* 16-byte slot: d3_NormalizeVector normalizes v3[0..2] */
-	unsigned char* E;
-	int spawned;
 	int killed;
+	float normal[4]; /* 16-byte slot: d3_NormalizeVector normalizes v3[0..2] */
+	unsigned char* P_local = P;
+	int spawned;
 	int i;
+	unsigned char* E;
 	unsigned int d;
 	float ratio;
 	float f, vx, vy, vz, nlen;
@@ -70,9 +70,9 @@ char d3_UpdateParticleSystem(unsigned char* P, int pos)
 					E[0x51] &= ~1u;
 				}
 				else {
-					*(float*) (E + 0x38) = *(float*) (P_local + 0xc) * normal[0];
-					*(float*) (E + 0x3c) = *(float*) (P_local + 0xc) * normal[1];
-					*(float*) (E + 0x40) = *(float*) (P_local + 0xc) * normal[2];
+					*(float*) (E + 0x38) = normal[0] * (*(float*) (P_local + 0xc));
+					*(float*) (E + 0x3c) = normal[1] * (*(float*) (P_local + 0xc));
+					*(float*) (E + 0x40) = normal[2] * (*(float*) (P_local + 0xc));
 					f = (normal[2] * *(float*) (E + 8) + (normal[1] * *(float*) (E + 4) + normal[0] * *(float*) E)) *
 						-2.0f;
 					vx = normal[0] * f + *(float*) E;

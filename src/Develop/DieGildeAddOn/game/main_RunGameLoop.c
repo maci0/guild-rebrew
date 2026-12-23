@@ -59,28 +59,24 @@ extern int ai_SysMessageRoundFlag;                    /* 0x00fb5744 */
 extern int cm_SessionQuitEntityId;                    /* 0x0068a9dc */
 extern int d2_LoadingScreenFormId;                    /* 0x007e1d40 */
 
-extern char str_misc_Messagebox_NONE_PERGA[];    /* 0x0068d714 */
-extern char str_Init[];                          /* 0x006a44f4 */
-extern char nt_LocalSessionInfo[];               /* 0x007e2520 */
-extern char main_CitiesDataPath[];               /* 0x006a3778 */
-extern char str_s_s_cty[];                       /* 0x006a44e8 */
-extern char d2_SelectedPlayerName[];             /* 0x007e1d00 */
-extern char str_s_gamedata_saves_autosave_sav[]; /* 0x006a44c8 */
-extern char main_GfxPath[];                      /* 0x006a3448 */
-extern char str_s_gamedata_saves_autosave_bak[]; /* 0x006a44a8 */
-extern char str_rb[];                            /* 0x006750e8 */
-extern char str_wb[];                            /* 0x006790b0 */
-extern char str_tmp[];                           /* 0x0067d940 */
-extern char str_s_standard_scr[];                /* 0x006a4498 */
-extern char str_Gamedata_Saves_Autosave_SAV[];   /* 0x006a4470 */
-extern char str_Autosave[];                      /* 0x006a448c */
-extern char str_empty[];                         /* 0x006b5c60 */
-extern char str_player_left_terminated[];        /* 0x006a4420 */
-extern char str_network_error_terminated[];      /* 0x006a43d0 */
-extern char g_7e254a[];                          /* 0x007e254a */
-extern char nt_IniHostName[];                    /* 0x007e2000 */
-extern char str_AUTOSAVE[];                      /* 0x006a33dc */
-extern char gm_GameTime[];                       /* 0x007f4c00 */
+extern char nt_LocalSessionInfo[];   /* 0x007e2520 */
+extern char main_CitiesDataPath[];   /* 0x006a3778 */
+extern char d2_SelectedPlayerName[]; /* 0x007e1d00 */
+extern char main_GfxPath[];          /* 0x006a3448 */
+extern char str_empty[];             /* 0x006b5c60 */
+#if defined(REBREW_GOLDDETL) || defined(REBREW_GOLDDE)
+#define str_player_left_terminated "$3AEin Spieler hat die Partie verlassen. Das Spiel wurde beendet...$2A%ia[Okay]"
+#else
+#define str_player_left_terminated "$3AA player has left the game. The game was terminated...          $2A%ia[Okay]"
+#endif
+#if defined(REBREW_GOLDDETL) || defined(REBREW_GOLDDE)
+#define str_network_error_terminated "$3AEs trat ein Netzwerkfehler auf! Das Spiel wurde beendet...$2A%ia[Okay]"
+#else
+#define str_network_error_terminated "$3AA network error has occured! The game was terminated......$2A%ia[Okay]"
+#endif
+extern char g_7e254a[];       /* 0x007e254a */
+extern char nt_IniHostName[]; /* 0x007e2000 */
+extern char gm_GameTime[];    /* 0x007f4c00 */
 
 void srv_InitBuildingTypeTable(void);
 void hst_SetHistoryScrollModeFlag(int);
@@ -208,7 +204,7 @@ void main_RunGameLoop(int skipBuildingInit)
 	unsigned short _mk_99 = 0x16c;
 	int p;
 	void* fp;
-	unsigned void* proc;
+	void* proc;
 	void* base;
 	_dummy_reg_67 = 0;
 
@@ -246,11 +242,11 @@ void main_RunGameLoop(int skipBuildingInit)
 				main_ExitGameLoopFlag = 1;
 				return;
 			}
-			h = d2_LoadForm(0, 0, str_misc_Messagebox_NONE_PERGA);
+			h = d2_LoadForm(0, 0, "misc\\Messagebox_NONE_PERGA");
 			d2_CenterDialogWindows(h);
 			io_AppendText((char*) (0x3ff6));
 			main_RunFrameLoop(0, 0x24087);
-			proc = GetProcAddress((void*) nt_ServerDllHandle, str_Init);
+			proc = GetProcAddress((void*) nt_ServerDllHandle, "Init");
 			if (proc == 0) {
 				FreeLibrary((void*) nt_ServerDllHandle);
 				nt_ServerDllHandle = 0;
@@ -339,8 +335,8 @@ void main_RunGameLoop(int skipBuildingInit)
 	d2_SetProgressPercent(0, 10);
 	if (gm_ClientModeFlags & 0x41) {
 		if (!(gm_ClientModeFlags & 4)) {
-			sprintf(name, str_s_s_cty, main_CitiesDataPath, d2_SelectedPlayerName);
-			if (ls_LoadSavegame(name, 2) == 0) {
+			sprintf(name, "%s/%s.cty", main_CitiesDataPath, d2_SelectedPlayerName);
+			if (((int (*)(char*, int)) ls_LoadSavegame)(name, 2) == 0) {
 				main_ShutdownEngine();
 				return;
 			}
@@ -386,7 +382,7 @@ void main_RunGameLoop(int skipBuildingInit)
 	}
 	else if (gm_ClientModeFlags & 2) {
 		gm_DifficultyLevel = io_OptDifficultyLevel;
-		if (ls_LoadSavegame(ls_NetworkSavePath, 1) == 0) {
+		if (((int (*)(char*, int)) ls_LoadSavegame)(ls_NetworkSavePath, 1) == 0) {
 			main_LoopFlags = 0x46086;
 			d2_ShowModalMessageBox(g_14ac630, 0);
 			main_ExitGameLoopFlag = 1;
@@ -394,7 +390,7 @@ void main_RunGameLoop(int skipBuildingInit)
 			main_FadeOutToBlack();
 			return;
 		}
-		gm_UpdateDaylightSchedule(gm_GameTime);
+		gm_UpdateDaylightSchedule((int) gm_GameTime);
 		gm_CachedSeasonIndex = gm_QuerySeason(gm_GameTime);
 	}
 	init_AllocateKind0bSceneSlot();
@@ -581,15 +577,15 @@ void main_RunGameLoop(int skipBuildingInit)
 			(!(gm_ClientModeFlags & 0x80))) {
 			ls_SaveSlotIndex &= (0);
 			if (!(gm_ClientModeFlags & 4)) {
-				sprintf(name, str_s_gamedata_saves_autosave_sav, main_GfxPath);
-				fp = fopen(name, str_rb);
+				sprintf(name, "%s\\gamedata\\saves\\autosave.sav", main_GfxPath);
+				fp = fopen(name, "rb");
 				if (fp != 0) {
-					sprintf(path, str_s_gamedata_saves_autosave_bak, main_GfxPath);
+					sprintf(path, "%s\\gamedata\\saves\\autosave.bak", main_GfxPath);
 					fseek(fp, 0, 2);
 					n = ftell(fp);
 					fseek(fp, 0, 0);
-					base = m_alloc(n, str_tmp);
-					c = fopen(path, str_wb);
+					base = m_alloc(n, "tmp");
+					c = (int) fopen(path, "wb");
 					if (base) {
 						if (c != 0) {
 							fread(base, n, 1, fp);
@@ -600,17 +596,15 @@ void main_RunGameLoop(int skipBuildingInit)
 					}
 					fclose(fp);
 				}
-				sprintf(name, str_s_standard_scr, main_CitiesDataPath);
+				sprintf(name, "%s/standard.scr", main_CitiesDataPath);
 				ls_LoadSavePreview(name);
-				ls_SaveGame(str_Gamedata_Saves_Autosave_SAV, str_Autosave, 1);
+				ls_SaveGame("Gamedata\\Saves\\Autosave.SAV", "Autosave", 1);
 			}
 			else {
 				if (gm_ClientModeFlags & 0x10) {
 					memset(buf + 0x6c, 0, 0x7c);
-					((HE_MESSAGE_HEADER*) (buf + 0x6c))->f_4.s32 = *(int*) str_AUTOSAVE;
 					*(int*) (buf + 0x6c) = 0;
-					((HE_MESSAGE_HEADER*) ((buf) + 0x6c))->f_8.s32 = *(int*) (str_AUTOSAVE + 4);
-					0x78 [buf] = str_AUTOSAVE[8];
+					strcpy(buf + 0x70, "AUTOSAVE");
 					x = cm_RequestSysMessage(15, buf + 0x6c);
 					while (cm_GetCommandStatus(x) == 0) {
 						cm_StepCommandQueue();
@@ -675,8 +669,8 @@ void main_RunGameLoop(int skipBuildingInit)
 		}
 		if (((nt_NetSyncFlags & 8) != 0) || (nt_ClientSocket == -1)) {
 			if (amt_ProcessOfficeElections() != 0) {
-				_t647 = buf + 0x16c;
-				memset(_t647, 0, 0x114);
+				_t647 = (int) (buf + 0x16c);
+				memset((void*) _t647, 0, 0x114);
 				c = 0;
 				p = ((int) (gm_SlotTableKindView + 2));
 				if (!(p >= ((int) (gm_SlotTableKindView + 0x65402)))) {
@@ -703,7 +697,7 @@ void main_RunGameLoop(int skipBuildingInit)
 				*(int*) ((buf + 0x16c) + 0x14) = -1;
 				*(int*) ((buf + 0x16c) + 0x20) = *(int*) ((int) (gm_GameTime + 8));
 				*(short*) (buf + (0x16c + _mk_20)) = *(short*) ((int) (gm_GameTime + 12));
-				x = ((int (*)(short)) cm_EnqueueStagedPacket)(buf + 0x16c);
+				x = cm_EnqueueStagedPacket(buf + 0x16c);
 				while (cm_GetCommandStatus(x) == 0) {
 					cm_StepCommandQueue();
 				}
@@ -730,7 +724,7 @@ void main_RunGameLoop(int skipBuildingInit)
 			}
 		}
 		else {
-			d2_ShowModalMessageBox((unsigned int) str_network_error_terminated, 0);
+			d2_ShowModalMessageBox(str_network_error_terminated, 0);
 		}
 	}
 	if (gm_ClientModeFlags & 0x80) {

@@ -2,8 +2,6 @@
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
-extern char str_NACHRICHTEN_HS_66[];
-extern char str_NACHRICHTEN_HS_67[];
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
@@ -42,11 +40,11 @@ void gm_AdjustGebaeudeCondition(char* o, int delta)
 				if (*(unsigned char*) (p - 2) == 6 || *(unsigned char*) (p - 2) == 7) {
 					if (*(unsigned short*) (p - 4) != *(unsigned short*) (o + 0x27)) {
 						io_FormatTextBuffer(other, 0x1c52, *(unsigned short*) (o + 0x27), o);
-						he_PostEntityMessage(*(int*) p, -1, other, 0, 0x5fe, str_NACHRICHTEN_HS_67);
+						he_PostEntityMessage(*(int*) p, -1, other, 0, 0x5fe, "_NACHRICHTEN_HS_67");
 					}
 					else {
 						io_FormatTextBuffer(same, 0x1c53, o);
-						he_PostEntityMessage(*(int*) p, -1, same, 0, 0x5fe, str_NACHRICHTEN_HS_66);
+						he_PostEntityMessage(*(int*) p, -1, same, 0, 0x5fe, "_NACHRICHTEN_HS_66");
 					}
 				}
 			}

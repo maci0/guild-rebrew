@@ -8,7 +8,6 @@
 #include "Develop/client_types.h"
 
 #include <string.h>
-extern char str_Meister_s_s_kauft_fuer_li_Credits_hat_li_li_Einh[65];
 typedef struct {
 	unsigned char kind;
 	unsigned char rest[0x24c];
@@ -284,7 +283,7 @@ void he_RunHandelsrouteTrade(char* a)
 			if (itm != 0 && itm->home_building.s32 != 0) {
 				sprintf(
 					buf,
-					str_Meister_s_s_kauft_fuer_li_Credits_hat_li_li_Einh,
+					"Meister %s (%s) kauft f\xfcr %li Credits (hat %li) %li Einheiten %s",
 					((char*) itm) + 0x30,
 					itm->home_building.s32 + 5,
 					amt * m,

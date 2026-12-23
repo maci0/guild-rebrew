@@ -2,7 +2,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 /* clang-format on */
-extern char str_NACHRICHTEN_FRIEDHOF_11[];
 
 unsigned short gm_RandomMod(int);
 void io_FormatTextBuffer(void*, int, int, int, void*, int);
@@ -41,6 +40,6 @@ void he_NotifyHeimsuchung(void* subject, void* recipient, void* target)
 		io_MessageFormatBuf,
 		1,
 		0x5fb,
-		str_NACHRICHTEN_FRIEDHOF_11
+		"_NACHRICHTEN_FRIEDHOF_11"
 	);
 }

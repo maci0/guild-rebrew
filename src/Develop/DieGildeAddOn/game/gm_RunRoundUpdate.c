@@ -73,7 +73,6 @@ typedef struct ResetProto {
 	unsigned char kind;
 	unsigned char rest[0x24c];
 } ResetProto;
-extern double dbl_2_5;
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 #else
@@ -229,7 +228,7 @@ void gm_RunRoundUpdate(void)
 		gm_UpdateEconomyStats();
 		gm_GetDisasterState(&st);
 		if (st.head == -1) {
-			gm_InitDisasterState(1, 0x3f800000, 0x3f000000, (10.0 - (double) (4 - gm_DifficultyLevel) * dbl_2_5));
+			gm_InitDisasterState(1, 0x3f800000, 0x3f000000, (10.0 - (double) (4 - gm_DifficultyLevel) * 2.5));
 		}
 		else {
 			gm_UpdateDisasterState();

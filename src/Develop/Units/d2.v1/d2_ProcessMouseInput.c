@@ -56,8 +56,7 @@ extern short g_f8a676;
 #define MOUSE_HANDLED io_MessageBoxClickPending
 #define MOUSE_FORM_ID d2_ActiveFormId
 #define MOUSE_SOUND_BANK d2_MouseSoundBank
-extern const char str_MausclickLinks_s_01[];
-#define MOUSE_CLICK_SOUND str_MausclickLinks_s_01
+#define MOUSE_CLICK_SOUND "MausclickLinks_s_01"
 #define MOUSE_ALTERNATE_SOUND "MausclickRechts_s_01"
 #define MOUSE_PREVIOUS_BUTTON d2_MousePreviousButton
 #define MOUSE_PRESSED_CHILD d2_MousePressedChildId
@@ -67,10 +66,9 @@ extern const char str_MausclickLinks_s_01[];
 #define MOUSE_FONT_HEIGHT d2_FontHeight
 #else
 #include "Develop/DieGildeAddOn/game/client_data.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d2.v1/d2_hud_rect_slot.h"
 #include "Develop/Units/d2.v1/d2_win.h"
-extern char str_MausclickLinks_s_01[];
-#include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/client_types.h"
 extern D2_RADIO_GROUP g_102cbc4[8];
 extern D2_HUD_RECT_SLOT d2_HudRectSlots[];
@@ -116,7 +114,7 @@ typedef D2_HUD_RECT_SLOT MouseRect;
 #define MOUSE_HANDLED (io_MessageBoxClickPending)
 #define MOUSE_FORM_ID (he_ActivePromptActorId)
 #define MOUSE_SOUND_BANK (d2_MouseSoundBank)
-#define MOUSE_CLICK_SOUND (str_MausclickLinks_s_01)
+#define MOUSE_CLICK_SOUND ("MausclickLinks_s_01")
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x467b80 pushes 0x6280a4 (D18) */
 #define MOUSE_ALTERNATE_SOUND "MausclickRechts_s_01"
 #else

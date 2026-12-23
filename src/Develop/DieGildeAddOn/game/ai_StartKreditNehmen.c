@@ -17,7 +17,7 @@ extern int ai_SmallCellSearchSteps[];
 extern int gm_GameTimeHour;
 extern unsigned char* lpGebaeudePROT;
 
-extern float flt_neg_1_0;
+static const float flt_neg_1_0 = -1.0f;
 extern float flt_0_0;
 
 extern unsigned short gm_RandomMod(int);

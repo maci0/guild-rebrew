@@ -2,11 +2,6 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
 
 #include <string.h>
-extern char str_evt_commandLine[16];
-extern char str_evt_command_entry[18];
-extern char str_evt_console[12];
-extern char str_evt_errorline[14];
-extern char str_evt_script[11];
 extern char str_space_lit[2];
 extern char g_014cb3a0[];
 extern char g_014cb3d0[];
@@ -276,11 +271,11 @@ int evt_AllocScriptEngineBuffers(void)
 	int i;
 	int n;
 
-	evt_CommandEntryTable = m_alloc(0x4c00, (const char*) str_evt_command_entry);
-	*(void**) EVT_COMMAND_LINE_ARGS_ADDRESS = m_alloc(0x20, (const char*) str_evt_commandLine);
-	evt_ConsoleBuffer = m_alloc(0x400, (const char*) str_evt_console);
-	evt_ScriptErrorLog = m_alloc(0x1080, (const char*) str_evt_errorline);
-	*(void**) &evt_ScriptSlots = m_alloc(0x64c00, (const char*) str_evt_script);
+	evt_CommandEntryTable = m_alloc(0x4c00, "evt:command_entry");
+	*(void**) EVT_COMMAND_LINE_ARGS_ADDRESS = m_alloc(0x20, "evt:commandLine");
+	evt_ConsoleBuffer = m_alloc(0x400, "evt:console");
+	evt_ScriptErrorLog = m_alloc(0x1080, "evt:errorline");
+	*(void**) &evt_ScriptSlots = m_alloc(0x64c00, "evt:script");
 	p = *(unsigned long**) &evt_ScriptSlots;
 	memset(p, 0, 0x19300 * 4);
 	n = 0xffffffff;

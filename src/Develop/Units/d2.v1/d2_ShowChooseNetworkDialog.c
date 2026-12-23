@@ -1,7 +1,6 @@
 /* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* clang-format on */
-extern char str_Menu_CHOOSENETWORK[];
 /* clang-format off */
 extern char io_LastKeyScancode;
 extern signed char gm_SelectedMissionIndex;
@@ -34,7 +33,7 @@ int d2_ShowChooseNetworkDialog(void)
 	int a;
 
 	result = 0;
-	h = d2_LoadForm(0, 0, str_Menu_CHOOSENETWORK);
+	h = d2_LoadForm(0, 0, "Menu\\CHOOSENETWORK");
 	d2_CenterDialogWindows(h);
 	d2_SetForm(h, 0);
 	io_AppendText((char*) (0x1ca5));

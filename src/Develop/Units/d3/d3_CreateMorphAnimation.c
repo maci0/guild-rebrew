@@ -8,13 +8,10 @@ int _ftol(void);
 
 extern char* d3_AnimListTail;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char str_d3_anim_CreateMorph_TempWPoints[33];
-extern char str_d3_anim_CreateMorphAnim[24];
-extern char str_d3_anim_CreateMorphAnimFrame[29];
-extern char str_d3_anim_CreateMorphAnimPoints0[31];
-extern char str_d3_anim_CreateMorphAnimPoints1[31];
-extern char str_d3_anim_CreateMorphAnimWPoints0[32];
-extern char str_d3_anim_CreateMorphAnimWPoints1[32];
+static char str_d3_anim_CreateMorph_TempWPoints[] = "d3_anim:CreateMorph(TempWPoints)";
+static char str_d3_anim_CreateMorphAnimFrame[] = "d3_anim:CreateMorphAnimFrame";
+static char str_d3_anim_CreateMorphAnimWPoints0[] = "d3_anim:CreateMorphAnimWPoints0";
+static char str_d3_anim_CreateMorphAnimWPoints1[] = "d3_anim:CreateMorphAnimWPoints1";
 
 /* The reference frame keeps EBP; /O2 /Gd omits the frame pointer, so restore
  * it here instead of overriding the locked CFLAGS. */
@@ -49,7 +46,7 @@ char* d3_CreateMorphAnimation(
 	p = 0;
 	if (source_frame != 0 && source_model != 0 && (target_model != 0 || (target_animation != 0 && target_frame != 0)) &&
 		end_frame > 1) {
-		p = m_alloc(0x16c, str_d3_anim_CreateMorphAnim);
+		p = m_alloc(0x16c, "d3_anim:CreateMorphAnim");
 		*(int*) (p + 0x140) = *(int*) (source_model + 0x44);
 		*(int*) (p + 0x148) = 2;
 		strcpy(p, name);
@@ -68,7 +65,7 @@ char* d3_CreateMorphAnimation(
 			char* copy_src;
 			char* copy_dst;
 			*(char**) (*(int*) (p + 0x15c) + 0xbc) =
-				m_alloc(*(int*) (p + 0x140) * 0xc, str_d3_anim_CreateMorphAnimPoints0);
+				m_alloc(*(int*) (p + 0x140) * 0xc, "d3_anim:CreateMorphAnimPoints0");
 			copy_len = *(int*) (p + 0x140) * 0xc;
 			copy_src = *(char**) (source_frame + 0xbc);
 			copy_dst = *(char**) (*(int*) (p + 0x15c) + 0xbc);
@@ -111,7 +108,7 @@ char* d3_CreateMorphAnimation(
 		/* clang-format on */
 #endif
 			*(char**) (*(int*) (p + 0x15c) + 0x17c) =
-				m_alloc(*(int*) (p + 0x140) * 0xc, str_d3_anim_CreateMorphAnimPoints1);
+				m_alloc(*(int*) (p + 0x140) * 0xc, "d3_anim:CreateMorphAnimPoints1");
 		}
 		if (*(int*) (source_frame + 0xb4) != 0) {
 			int copy_len;

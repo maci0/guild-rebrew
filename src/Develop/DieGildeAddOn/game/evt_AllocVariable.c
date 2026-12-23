@@ -6,8 +6,6 @@
 
 #pragma intrinsic(memset)
 
-extern char str_evt_var[8];
-
 /* SIZE 0x30 */
 typedef struct EVT_VAR_RECORD {
 	int type_word;
@@ -58,8 +56,7 @@ int evt_AllocVariable(char* obj, int type, int count)
 	((EVT_VAR_RECORD*) (*(int*) (obj + 0x114) * 0x30 + *(int*) (obj + 0x108)))->type_word =
 		(((EVT_VAR_RECORD*) (*(int*) (obj + 0x114) * 0x30 + *(int*) (obj + 0x108)))->type_word ^ type) & 0xf ^
 		((EVT_VAR_RECORD*) (*(int*) (obj + 0x114) * 0x30 + *(int*) (obj + 0x108)))->type_word;
-	((EVT_VAR_RECORD*) (*(int*) (obj + 0x114) * 0x30 + *(int*) (obj + 0x108)))->data =
-		m_alloc(size * count, str_evt_var);
+	((EVT_VAR_RECORD*) (*(int*) (obj + 0x114) * 0x30 + *(int*) (obj + 0x108)))->data = m_alloc(size * count, "evt:var");
 	memset(((EVT_VAR_RECORD*) (*(int*) (obj + 0x114) * 0x30 + *(int*) (obj + 0x108)))->data, 0, size * count);
 	((EVT_VAR_RECORD*) (*(int*) (obj + 0x114) * 0x30 + *(int*) (obj + 0x108)))->element_count = count;
 	return (*(int*) (obj + 0x114))++ * 0x30 + *(int*) (obj + 0x108);

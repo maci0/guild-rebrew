@@ -4,8 +4,6 @@
 #include "Develop/client_types.h"
 
 #include <string.h>
-extern char str_Taschendieb[12];
-extern char str_NACHRICHTEN_HS_19[19];
 extern char str_empty[];
 
 extern pos14_7f4c00 gm_GameTime;
@@ -177,7 +175,7 @@ void he_RunTaschendieb(int event)
 									message_buffer,
 									0,
 									0x5f0,
-									str_NACHRICHTEN_HS_19
+									"_NACHRICHTEN_HS_19"
 								);
 							}
 						}
@@ -218,7 +216,7 @@ void he_RunTaschendieb(int event)
 				-1,
 				0,
 				1,
-				str_Taschendieb
+				"Taschendieb"
 			);
 			*(int*) (event + 0xac + thief_index_or_remaining_count * 4) =
 				*(int*) ((char*) building_type_or_search_result + 1);
@@ -255,7 +253,7 @@ void he_RunTaschendieb(int event)
 						*(int*) ((char*) skill_gap_or_type_or_query + 2),
 						0,
 						0,
-						str_Taschendieb
+						"Taschendieb"
 					);
 					((int (*)(int, int, int, int))
 						 he_AssignActionSlot)(0, 0, thief_entity_or_converted_amount->entity_index.u16, 0);

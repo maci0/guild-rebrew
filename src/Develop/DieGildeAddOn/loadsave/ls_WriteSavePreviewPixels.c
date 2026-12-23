@@ -1,5 +1,4 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char str_ls_tmp[];
 
 void d2_SetBackdropResource(int);
 void ls_CaptureSavePreview(void);
@@ -20,9 +19,9 @@ void ls_WriteSavePreviewPixels(int previewMode, char* name)
 	pixelIndex = 0;
 	d2_SetBackdropResource(previewMode);
 	ls_CaptureSavePreview();
-	previewStream = vfs_Tfopen(name, str_wb, vfs_RootDir);
+	previewStream = vfs_Tfopen(name, "wb", vfs_RootDir);
 	if (previewStream != 0) {
-		rgbBuffer = m_alloc(0xe100, str_ls_tmp);
+		rgbBuffer = m_alloc(0xe100, "ls:tmp");
 		for (pixelY = 0; pixelY < 120; pixelY++) {
 			for (pixelX = 0; pixelX < 160; pixelX++) {
 				gfx_UnpackPixelRgb(

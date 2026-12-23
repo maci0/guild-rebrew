@@ -11,10 +11,6 @@ void evt_EnterFunction(int context, int script_function);
 int sprintf(char* a0, const char* a1, ...);
 char* strcpy(char* a0, const char* a1);
 
-extern char str_Run_script_s[15];
-extern char str_evt_RunScript_No_entrypoint_main_found_in_script[53];
-extern char str_evt_RunScript_Wrong_parameter_count[39];
-extern char str_main[5];
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x422da0: addresses read from its body (D18) */
 #define ADDR_14CB540 0x14704c0
 #else
@@ -37,13 +33,13 @@ int evt_CallScriptFunction(char* scriptCtx, int argCount, ...)
 	if (evt_ParseScript((int) scriptCtx) == 0) {
 		return 0;
 	}
-	obj = evt_FindDefinition((int) scriptCtx, str_main);
+	obj = evt_FindDefinition((int) scriptCtx, "main");
 	if (obj == 0) {
-		evt_LogScriptError((int) scriptCtx, 0, str_evt_RunScript_No_entrypoint_main_found_in_script);
+		evt_LogScriptError((int) scriptCtx, 0, "evt_RunScript:No entrypoint(main) found in script...");
 		return 0;
 	}
 	if (argCount != *(char*) (obj + 0x24)) {
-		evt_LogScriptError((int) scriptCtx, 0, str_evt_RunScript_Wrong_parameter_count);
+		evt_LogScriptError((int) scriptCtx, 0, "evt_RunScript:Wrong parameter count...");
 		evt_RequestScriptExit((int) scriptCtx);
 		return 0;
 	}
@@ -68,7 +64,7 @@ int evt_CallScriptFunction(char* scriptCtx, int argCount, ...)
 	*(int*) (scriptCtx + 0x124) = flags;
 	*(int*) (scriptCtx + 0xc28) = (int) scriptCtx + 0x128;
 	logIndex = (evt_ScriptErrorCount << 5) + evt_ScriptErrorCount;
-	sprintf((char*) ((char*) evt_ScriptErrorLog + (logIndex << 2)) + 4, str_Run_script_s, scriptCtx);
+	sprintf((char*) ((char*) evt_ScriptErrorLog + (logIndex << 2)) + 4, "Run script: %s", scriptCtx);
 	logIndex = (evt_ScriptErrorCount << 5) + evt_ScriptErrorCount;
 	*(int*) ((char*) evt_ScriptErrorLog + (logIndex << 2)) = 0;
 	evt_ScriptErrorCount = evt_ScriptErrorCount + 1;
@@ -94,13 +90,13 @@ int evt_CallScriptFunction(char* scriptCtx, int argCount, ...)
 	if (evt_ParseScript((int) scriptCtx) == 0) {
 		return 0;
 	}
-	obj = evt_FindDefinition((int) scriptCtx, str_main);
+	obj = evt_FindDefinition((int) scriptCtx, "main");
 	if (obj == 0) {
-		evt_LogScriptError((int) scriptCtx, 0, str_evt_RunScript_No_entrypoint_main_found_in_script);
+		evt_LogScriptError((int) scriptCtx, 0, "evt_RunScript:No entrypoint(main) found in script...");
 		return 0;
 	}
 	if (argCount != *(char*) (obj + 0x24)) {
-		evt_LogScriptError((int) scriptCtx, 0, str_evt_RunScript_Wrong_parameter_count);
+		evt_LogScriptError((int) scriptCtx, 0, "evt_RunScript:Wrong parameter count...");
 		evt_RequestScriptExit((int) scriptCtx);
 		return 0;
 	}
@@ -125,7 +121,7 @@ int evt_CallScriptFunction(char* scriptCtx, int argCount, ...)
 	*(int*) (scriptCtx + 0x124) = flags;
 	*(int*) (scriptCtx + 0xc28) = (int) scriptCtx + 0x128;
 	logIndex = (evt_ScriptErrorCount << 5) + evt_ScriptErrorCount;
-	sprintf((char*) ((char*) evt_ScriptErrorLog + (logIndex << 2)) + 4, str_Run_script_s, scriptCtx);
+	sprintf((char*) ((char*) evt_ScriptErrorLog + (logIndex << 2)) + 4, "Run script: %s", scriptCtx);
 	logIndex = (evt_ScriptErrorCount << 5) + evt_ScriptErrorCount;
 	*(int*) ((char*) evt_ScriptErrorLog + (logIndex << 2)) = 0;
 	evt_ScriptErrorCount = evt_ScriptErrorCount + 1;

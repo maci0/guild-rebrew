@@ -51,7 +51,6 @@ extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 /* clang-format on */
-extern char s_6aca6c[];
 
 int d2_LoadForm(int, int, char*);
 void d2_SetForm(int, int);
@@ -82,7 +81,7 @@ void d2_ConfirmMeisterbrief(unsigned char* obj, int mode)
 	char* p;
 
 	btn2 = -1;
-	dlg = d2_LoadForm(0, 0, s_6aca6c);
+	dlg = d2_LoadForm(0, 0, "berufe\\_meisterbrief_1");
 	d2_SetForm(dlg, 0);
 	d2_InitWindowBounds(d2_CurrentWindowId);
 	d2_CenterDialogWindows(dlg);

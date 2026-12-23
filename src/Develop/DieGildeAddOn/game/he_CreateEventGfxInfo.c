@@ -4,15 +4,6 @@
 #include "Develop/DieGildeAddOn/game/he_action.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern int g_7f4e68[];
-extern char str_he_muenze[];
-extern char str_he_hammer_gold[];
-extern char str_he_saege_hammer_gold[];
-extern char str_he_plus_hammer[];
-extern char str_he_fernglas[];
-extern char str_ob_SCHWARZES_BRETT[];
-extern char str_ob_TRIBUENE[];
-extern char str_he_schlaege[];
-extern char str_he_ausrufezeichen[];
 extern unsigned char g_slot_table[];
 
 char* gm_SearchTable67(int id);
@@ -45,68 +36,68 @@ void he_CreateEventGfxInfo(HE_ACTION* event)
 	case 0x1b:
 		r = (BUILDING_RECORD*) gm_SearchTable67(action->f_ac.s32);
 		if (r != 0) {
-			he_CreateGfxInfo(p, str_he_muenze, r->scene_object.s32);
+			he_CreateGfxInfo(p, "he_muenze", r->scene_object.s32);
 		}
 		break;
 	case 0x1c:
 		r = (BUILDING_RECORD*) gm_SearchTable67(action->f_ac.s32);
 		if (r != 0 && r->scene_object.s32 != 0) {
-			he_CreateGfxInfo(p, str_he_hammer_gold, r->scene_object.s32);
+			he_CreateGfxInfo(p, "he_hammer_gold", r->scene_object.s32);
 		}
 		break;
 	case 0x1e:
 		r = (BUILDING_RECORD*) gm_SearchTable67(action->f_ac.s32);
 		if (r != 0 && r->scene_object.s32 != 0) {
-			he_CreateGfxInfo(p, str_he_saege_hammer_gold, r->scene_object.s32);
+			he_CreateGfxInfo(p, "he_saege_hammer_gold", r->scene_object.s32);
 		}
 		break;
 	case 0x1f:
 		r = (BUILDING_RECORD*) gm_SearchTable67(action->f_ac.s32);
 		if (r != 0 && r->scene_object.s32 != 0) {
-			he_CreateGfxInfo(p, str_he_plus_hammer, r->scene_object.s32);
+			he_CreateGfxInfo(p, "he_plus_hammer", r->scene_object.s32);
 		}
 		break;
 	case 2:
 		r = (BUILDING_RECORD*) gm_SearchTable67(action->f_10);
 		if (r != 0 && r->scene_object.s32 != 0) {
-			he_CreateGfxInfo(p, str_he_plus_hammer, r->scene_object.s32);
+			he_CreateGfxInfo(p, "he_plus_hammer", r->scene_object.s32);
 		}
 		break;
 	case 0x40:
 		r = (BUILDING_RECORD*) gm_SearchTable67(action->f_ac.s32);
 		if (r != 0 && r->scene_object.s32 != 0 && (short) action->house == (short) gm_LocalPlayerSlot) {
-			he_CreateGfxInfo(p, str_he_fernglas, r->scene_object.s32);
+			he_CreateGfxInfo(p, "he_fernglas", r->scene_object.s32);
 		}
 		break;
 	case 0x35:
 		o = gm_LookupEntityRecordById(action->f_bc);
 		if (o != 0 && *o == gm_LocalPlayerSlot && d3_CurrentContextIndex == 0) {
-			v = (int) d3_FindSceneObject(0, 0x40, 0, str_ob_SCHWARZES_BRETT);
+			v = (int) d3_FindSceneObject(0, 0x40, 0, "ob_SCHWARZES_BRETT");
 			if (v != 0) {
-				he_CreateGfxInfo(p, str_he_ausrufezeichen, v);
+				he_CreateGfxInfo(p, "he_ausrufezeichen", v);
 			}
 		}
 		break;
 	case 0x6b:
 		if (action->action_state == 2 && d3_CurrentContextIndex == 0 &&
 			(g_7f4e68[gm_LocalPlayerSlot * 135] & 0x20000) == 0) {
-			v = (int) d3_FindSceneObject(0, 0x40, 0, str_ob_TRIBUENE);
+			v = (int) d3_FindSceneObject(0, 0x40, 0, "ob_TRIBUENE");
 			if (v != 0) {
-				he_CreateGfxInfo(p, str_he_ausrufezeichen, v);
+				he_CreateGfxInfo(p, "he_ausrufezeichen", v);
 			}
 		}
 		break;
 	case 0x1a:
 		r = (BUILDING_RECORD*) gm_SearchTable67(((HE_ACTION_RECORD*) p)->f_d0.s32);
 		if (r != 0 && r->scene_object.s32 != 0) {
-			he_CreateGfxInfo(p, str_he_schlaege, r->scene_object.s32);
+			he_CreateGfxInfo(p, "he_schlaege", r->scene_object.s32);
 		}
 		break;
 	case 4:
 		if (action->house == gm_LocalPlayerSlot && ((HE_ACTION_RECORD*) p)->f_c8.s32 != 0) {
 			r = (BUILDING_RECORD*) gm_SearchTable67(action->f_bc);
 			if (r != 0 && r->scene_object.s32 != 0) {
-				he_CreateGfxInfo(p, str_he_ausrufezeichen, r->scene_object.s32);
+				he_CreateGfxInfo(p, "he_ausrufezeichen", r->scene_object.s32);
 			}
 		}
 		break;

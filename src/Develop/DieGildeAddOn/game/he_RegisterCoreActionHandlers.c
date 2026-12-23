@@ -1,6 +1,3 @@
-extern char str_Abbau[];
-extern char str_Produktion[];
-extern char str_Suchen[];
 
 typedef void (*handler)(char*);
 
@@ -49,22 +46,22 @@ int he_RegisterCoreActionHandlers(void)
 	if (he_RegisterHandler(3, he_StartAbbau, he_RunAbbau) != 0) {
 		return 1;
 	}
-	he_RegisterActionMeta(3, str_Abbau, 1, 0x501, 0xac);
+	he_RegisterActionMeta(3, "Abbau", 1, 0x501, 0xac);
 	if (he_RegisterHandler(4, he_AllocProduktion, he_RunProduktion) != 0) {
 		return 1;
 	}
-	he_RegisterActionMeta(4, str_Produktion, 1, 0x4ff, 0xac);
+	he_RegisterActionMeta(4, "Produktion", 1, 0x4ff, 0xac);
 	if (he_RegisterHandler(5, he_FreeActionThunk, he_RunFreieArbeit) != 0) {
 		return 1;
 	}
 	if (he_RegisterHandler(8, he_StartSuchen, he_RunSuchen) != 0) {
 		return 1;
 	}
-	he_RegisterActionMeta(8, str_Suchen, 1, 0x500, 0xac);
+	he_RegisterActionMeta(8, "Suchen", 1, 0x500, 0xac);
 	if (he_RegisterHandler(9, he_StartResourceSuchen, he_RunResourceSuchen) != 0) {
 		return 1;
 	}
-	he_RegisterActionMeta(9, str_Suchen, 1, 0x500, -1);
+	he_RegisterActionMeta(9, "Suchen", 1, 0x500, -1);
 	if (he_RegisterHandler(0xa, he_StartVorkommenGefundenMsg, he_RunNeueVorkommenSuchen) != 0) {
 		return 1;
 	}

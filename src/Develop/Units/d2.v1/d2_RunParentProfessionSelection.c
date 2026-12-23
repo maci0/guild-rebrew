@@ -16,23 +16,6 @@
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
-extern char str_dummy_NACHT_UND_NEBEL_MANN[27];
-extern char str_dieb_MANN2[11];
-extern char str_dummy_NACHT_UND_NEBEL_FRAU[27];
-extern char str_dummy_HANDWERKSKUNST_MANN[26];
-extern char str_handwerker_MANN[16];
-extern char str_dummy_HANDWERKSKUNST_FRAU[26];
-extern char str_dummy_KAMPF_MANN[17];
-extern char str_dummy_VERHANDELN_MANN[22];
-extern char str_buerger3_DICKER[16];
-extern char str_dummy_VERHANDELN_FRAU[22];
-extern char str_buergerin2_FRAU[16];
-extern char str_dummy_RHETORIK_MANN[20];
-extern char str_priester_KUTTE[15];
-extern char str_dummy_RHETORIK_FRAU[20];
-extern char str_Menu_CHOOSECITY_HEADER[23];
-extern char str_Sky_Mittel_02[14];
-extern char str_BLACK[6];
 /* clang-format off */
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 /* clang-format on */
@@ -179,19 +162,19 @@ int d2_RunParentProfessionSelection(void)
 		*(unsigned char*) (base + PARENT_FLOOR_FLAGS) = ((*(unsigned char*) (base + PARENT_FLOOR_FLAGS) & 0xeb) | 8);
 	}
 	memset(&obj2, 0, sizeof(obj2));
-	nnMann = ch_CreateCharacterAtSceneObject(str_dummy_NACHT_UND_NEBEL_MANN, str_dieb_MANN2, (int) obj2);
-	nnFrau = ch_CreateCharacterAtSceneObject(str_dummy_NACHT_UND_NEBEL_FRAU, (char*) PARENT_MODEL_NN_FRAU, 8);
-	hwMann = ch_CreateCharacterAtSceneObject(str_dummy_HANDWERKSKUNST_MANN, str_handwerker_MANN, 1);
-	hwFrau = ch_CreateCharacterAtSceneObject(str_dummy_HANDWERKSKUNST_FRAU, (char*) PARENT_MODEL_HW_FRAU, 7);
-	kampfMann = ch_CreateCharacterAtSceneObject(str_dummy_KAMPF_MANN, (char*) PARENT_MODEL_KAMPF_MANN, 4);
-	vhMann = ch_CreateCharacterAtSceneObject(str_dummy_VERHANDELN_MANN, str_buerger3_DICKER, 3);
-	vhFrau = ch_CreateCharacterAtSceneObject(str_dummy_VERHANDELN_FRAU, str_buergerin2_FRAU, 5);
-	rhMann = ch_CreateCharacterAtSceneObject(str_dummy_RHETORIK_MANN, str_priester_KUTTE, 2);
-	rhFrau = ch_CreateCharacterAtSceneObject(str_dummy_RHETORIK_FRAU, (char*) PARENT_MODEL_RH_FRAU, 6);
-	obj = d2_LoadForm((int) obj2, (int) obj2, str_Menu_CHOOSECITY_HEADER);
+	nnMann = ch_CreateCharacterAtSceneObject("dummy_NACHT_UND_NEBEL_MANN", "dieb_MANN2", (int) obj2);
+	nnFrau = ch_CreateCharacterAtSceneObject("dummy_NACHT_UND_NEBEL_FRAU", (char*) PARENT_MODEL_NN_FRAU, 8);
+	hwMann = ch_CreateCharacterAtSceneObject("dummy_HANDWERKSKUNST_MANN", "handwerker_MANN", 1);
+	hwFrau = ch_CreateCharacterAtSceneObject("dummy_HANDWERKSKUNST_FRAU", (char*) PARENT_MODEL_HW_FRAU, 7);
+	kampfMann = ch_CreateCharacterAtSceneObject("dummy_KAMPF_MANN", (char*) PARENT_MODEL_KAMPF_MANN, 4);
+	vhMann = ch_CreateCharacterAtSceneObject("dummy_VERHANDELN_MANN", "buerger3_DICKER", 3);
+	vhFrau = ch_CreateCharacterAtSceneObject("dummy_VERHANDELN_FRAU", "buergerin2_FRAU", 5);
+	rhMann = ch_CreateCharacterAtSceneObject("dummy_RHETORIK_MANN", "priester_KUTTE", 2);
+	rhFrau = ch_CreateCharacterAtSceneObject("dummy_RHETORIK_FRAU", (char*) PARENT_MODEL_RH_FRAU, 6);
+	obj = d2_LoadForm((int) obj2, (int) obj2, "Menu\\CHOOSECITY_HEADER");
 	d2_CenterForm(obj, 1);
 	i = 4;
-	d3_InitSkyLayer(str_Sky_Mittel_02);
+	d3_InitSkyLayer("Sky_Mittel_02");
 	d3_BlendSceneLightingPreset(i, (int) obj2, 1.0f, 1);
 	if (PARENT_PREVIOUS_FORM != -1) {
 		d2_DestroyForm(PARENT_PREVIOUS_FORM);
@@ -312,7 +295,7 @@ int d2_RunParentProfessionSelection(void)
 	next_frame:;
 	}
 	if (ret == 1) {
-		spr = d2_StartScreenFade((int) obj2, (int) obj2, d2_ViewportWidth, d2_ScreenHeight, str_BLACK, 0x5a, 1);
+		spr = d2_StartScreenFade((int) obj2, (int) obj2, d2_ViewportWidth, d2_ScreenHeight, "BLACK", 0x5a, 1);
 		while ((*(unsigned char*) spr & 4) == 0) {
 			main_RunFrameLoop((int) obj2, 0xc6);
 		}

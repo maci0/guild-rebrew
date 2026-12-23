@@ -182,7 +182,7 @@ int ai_StartUpgradeZunft(int container_id, char* entity, int item_id, Blk24* ord
 	if (r < 80000) {
 		return 0;
 	}
-	if ((int) ((r - 80000) * flt_0_5) < t + 0x20) {
+	if ((int) ((r - 80000) * 0.5f) < t + 0x20) {
 		return 0;
 	}
 	order1->kind = 1;

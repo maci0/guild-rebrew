@@ -66,11 +66,6 @@ extern char* sv_SelectedBuilding;
 
 extern char gm_EntitySlotTable[];
 extern char gm_EntityIdField[];
-extern char s_6aa194[];
-extern char s_6ac79c[];
-extern char s_6ac7dc[];
-extern char s_6ac7ec[];
-extern char s_6ac7fc[];
 /* clang-format off */
 #include "Develop/client_types.h"
 /* clang-format on */
@@ -134,7 +129,7 @@ void d2_RunWorkerTrainingDialog(unsigned char* obj)
 	btnA = 0;
 	btnC &= 0;
 	t = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[obj[0]];
-	dlg = d2_LoadForm(0, 0, s_6ac79c);
+	dlg = d2_LoadForm(0, 0, "special\\training");
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 0);
 	d2_DrawPanelFrame(d2_CurrentWindowId, 0x72f, 0);
@@ -149,10 +144,10 @@ void d2_RunWorkerTrainingDialog(unsigned char* obj)
 	d2_CreateItemRowControls(2, 0x764, _t925, hwnd);
 	d2_SetForm(dlg, 1);
 	if (!((*t).category != 4 && t->category != 0x10)) {
-		d2_SetBackgroundTexture(s_6ac7fc, *(int*) d2_CurrentWindow);
+		d2_SetBackgroundTexture("Training_DIEB", *(int*) d2_CurrentWindow);
 	}
 	else {
-		d2_SetBackgroundTexture(s_6ac7ec, *(int*) d2_CurrentWindow);
+		d2_SetBackgroundTexture("Training_SOLDAT", *(int*) d2_CurrentWindow);
 	}
 	*(int*) (d2_CurrentWindow + WINDOW_FADE_OFFSET) = 0;
 	start = gm_GameTicks;
@@ -232,11 +227,11 @@ void d2_RunWorkerTrainingDialog(unsigned char* obj)
 		}
 		hwnd = d2_CurrentWindowId;
 		d2_CurrentWindowId = out[2];
-		io_AppendText((s_6aa194), cnt2, 0x51e, 0x1a47, 0x16b9);
+		io_AppendText(("$C %i %ii %1s$A %1S"), cnt2, 0x51e, 0x1a47, 0x16b9);
 		d2_CurrentWindowId = out[5];
-		io_AppendText((s_6aa194), cnt3, 0x51e, 0x1a47, 0x16ba);
+		io_AppendText(("$C %i %ii %1s$A %1S"), cnt3, 0x51e, 0x1a47, 0x16ba);
 		d2_CurrentWindowId = out[8];
-		io_AppendText((s_6ac7dc), cnt6c, 0x51e, 0x1a48);
+		io_AppendText(("$C %i %ii %1s"), cnt6c, 0x51e, 0x1a48);
 		if (d2_DialogButtonAction != -1 && CountDisplayCounters() != 0) {
 			for (i = 0; i < 3; i++) {
 				if (out[i * 3] != -1 && d2_CurrentElementId == out[i * 3]) {

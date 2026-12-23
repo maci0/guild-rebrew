@@ -69,10 +69,7 @@ extern float d3_CameraMaxHeight;
 extern float d3_CameraMaxPitch;
 extern float d3_UnitAxisVectors[3];
 extern float flt_20_0;
-extern double dbl_2_div_33;
-extern float flt_0_0035;
-extern float flt_0_0015;
-extern float flt_neg_2000_div_3;
+static const float flt_neg_2000_div_3 = -666.6667f;
 extern int d3_ActiveScene;
 extern unsigned short gm_LocalPlayerSlot;
 extern float d3_CamLastTrackedPosX;
@@ -208,7 +205,7 @@ main:
 	f = (float) dt * 5.0f;
 	f = f + s902;
 	f = f - d3_CamOrbitAnchorY;
-	f = f * flt_0_0015;
+	f = f * 0.0015f;
 	t = d3_CamOrbitStartHeightFrac + f;
 	d3_CameraHeightFraction = t;
 	pos.x = cam->position.x;
@@ -221,7 +218,7 @@ main:
 	rotation.y = cam->rotation.y;
 	rotation.z = cam->rotation.z;
 	rotation.x = (d3_CameraMaxPitch - d3_CameraMinPitch) * t2 + d3_CameraMinPitch;
-	rotation.y = d3_CamOrbitStartYaw - ((int) io_PolledCursorState - n) * flt_0_0035;
+	rotation.y = d3_CamOrbitStartYaw - ((int) io_PolledCursorState - n) * 0.0035f;
 	if (CompareVector3WithinTolerance((float*) &cam->position, (float*) &pos, 0.1f) == 0 ||
 		CompareVector3WithinTolerance(
 			(float*) &((D3_CAMERA_VIEW*) d3_ActiveCamera)->rotation,
@@ -284,7 +281,7 @@ predict:
 	}
 	TRANSPOSE_MATRIX(transformMatrix, cam->transformMatrix);
 	q.y = 0.0f;
-	t = (float) io_OptScrollSpeed * dbl_2_div_33;
+	t = (float) io_OptScrollSpeed * 0.06060606060606061;
 	d.x = (float) ((int) io_PolledCursorState - d3_CamDragLastMouseX) * t;
 	d.y = (-((float) ((int) io_PolledCursorY - d3_CamDragLastMouseY))) * t;
 	q.x = transformMatrix[0] * d3_UnitAxisVectors[0] + transformMatrix[4] * d3_UnitAxisVectors[1] +

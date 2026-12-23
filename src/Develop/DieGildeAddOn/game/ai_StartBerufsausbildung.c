@@ -2,7 +2,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/client_method_registry.h"
 /* clang-format on */
-extern float flt_0_015;
 
 char* gm_LookupEntityRecordById(int);
 int he_StartHandlungSearch(int, int, int, int, int);
@@ -68,7 +67,7 @@ int ai_StartBerufsausbildung(int busy, char* ent, int pending, char* out1, char*
 	if (best == 0) {
 		return 0;
 	}
-	scale = ((float) gm_CalcPersonWealth(*(unsigned short*) ent) * flt_0_015);
+	scale = ((float) gm_CalcPersonWealth(*(unsigned short*) ent) * 0.015f);
 	if (gm_GetSeasonTreasury(ent, gm_ActiveTownIndex) < scale * 6) {
 		return 0;
 	}

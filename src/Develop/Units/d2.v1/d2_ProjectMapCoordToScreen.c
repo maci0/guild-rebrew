@@ -3,7 +3,7 @@
 #include <math.h>
 
 extern char tp_ch_PathGrid[];
-extern float flt_5_33;
+static const float flt_5_33 = 5.33f;
 
 /* ADDRESS: GOLDTL 0x005b00f0 */
 /* ADDRESS: GOLD 0x005a6cc0 */

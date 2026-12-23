@@ -1,7 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_projectile_entry.h"
 extern int tp_ch_PathGrid;
-extern float flt_9_81;
 extern float flt_inv_74;
 extern float flt_1_2;
 extern float flt_inches_per_meter;
@@ -16,7 +15,7 @@ int d3_StepProjectilePhysics(D3_PROJECTILE_ENTRY* obj)
 	float fx, fy, fz;
 	float gx, gy, gz;
 	int map, remain, n, x, y, nx, ny, hit;
-	gravity = flt_9_81 * flt_inv_74;
+	gravity = 9.81f * flt_inv_74;
 	map = tp_ch_PathGrid;
 	if (obj->f_5c != 1) {
 		return 0;
@@ -27,14 +26,14 @@ int d3_StepProjectilePhysics(D3_PROJECTILE_ENTRY* obj)
 		obj->f_58.s32 = 0;
 		return 0;
 	}
-	fx = ((obj->f_40 > 0.0f) ? flt_1_0 : flt_neg_1_0) * (obj->f_50 * obj->f_40) * flt_0_5 * flt_1_2 *
+	fx = ((obj->f_40 > 0.0f) ? flt_1_0 : flt_neg_1_0) * (obj->f_50 * obj->f_40) * 0.5f * flt_1_2 *
 		 d3_ProjectileTimeScale * obj->f_40;
 	fy = ((obj->f_44 > 0.0f) ? flt_1_0 : flt_neg_1_0) * obj->f_44 * obj->f_44 * obj->f_50 * d3_ProjectileTimeScale *
-		 flt_1_2 * flt_0_5;
+		 flt_1_2 * 0.5f;
 	fz =
 		(((((obj->f_48 > 0.0f) ? flt_1_0 : flt_neg_1_0) * obj->f_50 * obj->f_48 * obj->f_48) * d3_ProjectileTimeScale) *
 		 flt_1_2) *
-		flt_0_5;
+		0.5f;
 	n = 0;
 	drag[0] = fx;
 	drag[1] = fy;
@@ -44,12 +43,12 @@ int d3_StepProjectilePhysics(D3_PROJECTILE_ENTRY* obj)
 	initial[2] = ((flt_1_0 / obj->f_54) * drag[2]) * flt_inv_74;
 	while (n < remain) {
 		gx = ((obj->velocityX > 0.0f) ? flt_1_0 : flt_neg_1_0) * obj->velocityX * obj->velocityX * obj->f_50 *
-			 d3_ProjectileTimeScale * flt_1_2 * flt_0_5;
+			 d3_ProjectileTimeScale * flt_1_2 * 0.5f;
 		gy = (((obj->velocityY > 0.0) ? flt_1_0 : flt_neg_1_0) * obj->f_50 * obj->velocityY * obj->velocityY) *
-			 d3_ProjectileTimeScale * flt_1_2 * flt_0_5;
+			 d3_ProjectileTimeScale * flt_1_2 * 0.5f;
 
 		gz = ((obj->velocityZ > 0.0f) ? flt_1_0 : flt_neg_1_0) * obj->f_50 * obj->velocityZ * obj->velocityZ *
-			 d3_ProjectileTimeScale * flt_1_2 * flt_0_5;
+			 d3_ProjectileTimeScale * flt_1_2 * 0.5f;
 		drag[3] = gx;
 		drag[4] = gy;
 		drag[5] = gz;
@@ -78,8 +77,8 @@ int d3_StepProjectilePhysics(D3_PROJECTILE_ENTRY* obj)
 			obj->positionZ = next[2];
 			obj->f_58.f32 = (((obj->velocityZ * obj->velocityZ + obj->velocityY * obj->velocityY) +
 							  obj->velocityX * obj->velocityX) *
-								 flt_0_5 +
-							 flt_100_0) *
+								 0.5f +
+							 100.0f) *
 							obj->f_54;
 			return 0;
 		}

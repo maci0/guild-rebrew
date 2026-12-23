@@ -1,5 +1,3 @@
-extern char str_Game[5];
-extern char str_message_filter_mask[20];
 #if defined(REBREW_GOLDDETL)
 #define FILTER_INI_ADDR 0x7262a0
 #define FILTER_MASK_ADDR ((int) &main_MessageFilterMask)
@@ -29,7 +27,6 @@ typedef int(__stdcall* MAIN_FILTER_FN)(int, int, int, char*);
 void main_LoadMessageFilterMask(char* text)
 {
 	strcpy((char*) FILTER_INI_ADDR, text);
-	*(int*) FILTER_MASK_ADDR = (*(
-		MAIN_FILTER_FN*
-	) PROFILE_READER_IAT)((int) str_Game, (int) str_message_filter_mask, 0, (char*) FILTER_INI_ADDR);
+	*(int*) FILTER_MASK_ADDR =
+		(*(MAIN_FILTER_FN*) PROFILE_READER_IAT)((int) "Game", (int) "message_filter_mask", 0, (char*) FILTER_INI_ADDR);
 }

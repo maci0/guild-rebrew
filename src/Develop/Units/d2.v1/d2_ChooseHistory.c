@@ -2,8 +2,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* clang-format on */
-extern char str_Menu_CHOOSEHISTORY[];
-extern char str_pct_ia_brackets_s[];
 extern int d2_HistorySelectedMission;
 /* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
@@ -34,7 +32,7 @@ int d2_ChooseHistory(void)
 	int radioGroup;
 
 	result = 0;
-	dialogHandle = d2_LoadForm(0, 0, str_Menu_CHOOSEHISTORY);
+	dialogHandle = d2_LoadForm(0, 0, "Menu\\CHOOSEHISTORY");
 	d2_CenterDialogWindows(dialogHandle);
 	d2_SetForm(dialogHandle, 0);
 	textStart = io_AppendText((char*) (0x1ac5), 0x1ac7, 0x1ac8, 0x1ac9, 0x1aca, 0x1acb, 0x1acc);
@@ -44,7 +42,7 @@ int d2_ChooseHistory(void)
 	option3 = d2_GetWindowListItem(dialogHandle, 0, textStart + 3);
 	option4 = d2_GetWindowListItem(dialogHandle, 0, textStart + 4);
 	option5 = d2_GetWindowListItem(dialogHandle, 0, textStart + 5);
-	option6 = d2_GetWindowListItem(dialogHandle, 0, io_AppendText((char*) ((int) str_pct_ia_brackets_s), 0x1acd));
+	option6 = d2_GetWindowListItem(dialogHandle, 0, io_AppendText("%ia[%s]", 0x1acd));
 	if (d2_HistorySelectedMission <= -1) {
 		d2_HistorySelectedMission = -1;
 	}

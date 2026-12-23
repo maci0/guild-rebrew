@@ -1,8 +1,6 @@
 #if defined(REBREW_GOLD)
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern char str_locations_wirtshaus_WSIntro[28];
-extern char str_locations_wirtshaus_WS[23];
 #if defined(REBREW_GOLD)
 extern unsigned char g_slot_table[];
 #define WIRT_ENTITY_BASE ((int) g_slot_table)
@@ -11,8 +9,8 @@ extern char gm_EntitySlotTable[];
 #define WIRT_ENTITY_BASE ((int) gm_EntitySlotTable)
 #endif
 #define WIRT_ENTITY_ACTIVE (WIRT_ENTITY_BASE + 8)
-#define WIRT_INTRO_FORM ((int) str_locations_wirtshaus_WSIntro)
-#define WIRT_GAME_FORM ((int) str_locations_wirtshaus_WS)
+#define WIRT_INTRO_FORM ((int) "locations\\wirtshaus\\WSIntro")
+#define WIRT_GAME_FORM ((int) "locations\\wirtshaus\\WS")
 #define WIRT_FRAME_CALLBACK ((int) d2_ShowWirtshausDialog)
 #define WIRT_CHOICE_ID ((int) &d2_CurrentElementId)
 #define WIRT_EMPTY_TEXT ((int) str_dollar_C)
@@ -528,8 +526,6 @@ destroy_tavern_dialog:
 #else
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern char str_locations_wirtshaus_WSIntro[28];
-extern char str_locations_wirtshaus_WS[23];
 #if defined(REBREW_GOLD)
 extern unsigned char g_slot_table[];
 #define WIRT_ENTITY_BASE ((int) g_slot_table)
@@ -538,8 +534,8 @@ extern char gm_EntitySlotTable[];
 #define WIRT_ENTITY_BASE ((int) gm_EntitySlotTable)
 #endif
 #define WIRT_ENTITY_ACTIVE (WIRT_ENTITY_BASE + 8)
-#define WIRT_INTRO_FORM ((int) str_locations_wirtshaus_WSIntro)
-#define WIRT_GAME_FORM ((int) str_locations_wirtshaus_WS)
+#define WIRT_INTRO_FORM ((int) "locations\\wirtshaus\\WSIntro")
+#define WIRT_GAME_FORM ((int) "locations\\wirtshaus\\WS")
 #define WIRT_FRAME_CALLBACK ((int) d2_ShowWirtshausDialog)
 #define WIRT_CHOICE_ID ((int) &d2_CurrentElementId)
 #define WIRT_EMPTY_TEXT ((int) str_dollar_C)

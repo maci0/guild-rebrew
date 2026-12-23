@@ -68,8 +68,6 @@ extern int gm_GameTime;
 extern int gm_GameTimeHour;
 extern int gm_GameTimeSliceDword;
 extern short gm_GameTimeTailWord;
-extern float flt_0_1;
-extern float flt_9_0;
 
 void d2_DispatchTutorialInput(int a, int b, int c, int d);
 int gm_GetBuildingTypeCategory(int a);
@@ -102,7 +100,6 @@ int gm_AccumulateTyped2(char* a);
 void d2_RunTechTreeDialog(char* a0, int a1);
 void d2_ShowSellGebaeudeDialog(BUILDING_RECORD* e);
 #include "Develop/DieGildeAddOn/game/spiel.h"
-extern char str_Panel_gebaeude_optionen_pergament[34];
 void d2_RunBuildingUpgradeDialog(BUILDING_RECORD* buildingEntry);
 void d2_RunSellGebaeudeDialog(char* a);
 void d2_ShowTechTreeEffects(int a);
@@ -166,7 +163,7 @@ void d2_RunGebaeudeOptionenDialog(BUILDING_RECORD* ent)
 		}
 	}
 	v.mode = gm_GetBuildingTypeCategory((unsigned char) ent->type.c);
-	dlg = d2_LoadForm(0, 0, str_Panel_gebaeude_optionen_pergament);
+	dlg = d2_LoadForm(0, 0, "Panel\\gebaeude_optionen_pergament");
 	d2_CenterDialogWindows(dlg);
 	d2_SetOverlayAnimation(0, 0);
 	v.ptr = gm_CalculateGebaeudeValue((char*) ent, ent->condition_percent.c);
@@ -214,7 +211,7 @@ void d2_RunGebaeudeOptionenDialog(BUILDING_RECORD* ent)
 			len = gm_GetEntityMood((char*) ent);
 			s = v.rec;
 			if (ent->slot_index.u16 != gm_LocalPlayerSlot && ent->owner_slot_index.u16 != gm_LocalPlayerSlot) {
-				t = flt_9_0 - len * flt_0_1 + 0.5;
+				t = 9.0f - len * 0.1f + 0.5;
 				if (s[0] == 0x21) {
 					io_AppendText(0x17fb, ent->owner_slot_index.u16, (int) ent, t + 0x17b1, t + 0x17bb, v.ptr);
 				}
@@ -237,7 +234,7 @@ void d2_RunGebaeudeOptionenDialog(BUILDING_RECORD* ent)
 				}
 			}
 			if (ent->owner_slot_index.u16 == gm_LocalPlayerSlot || ent->slot_index.u16 == gm_LocalPlayerSlot) {
-				t = flt_9_0 - len * flt_0_1 + 0.5;
+				t = 9.0f - len * 0.1f + 0.5;
 				if (s[0] == 0x21) {
 					io_AppendText(0x17f9, (int) ent, t + 0x17b1, t + 0x17bb, v.ptr);
 				}

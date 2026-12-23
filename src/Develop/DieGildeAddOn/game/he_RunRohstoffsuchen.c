@@ -1,13 +1,12 @@
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/game_timestamp.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "client_game_tables.h"
 
 #include <string.h>
-extern float flt_0_01667;
-#include "Develop/DieGildeAddOn/game/game_timestamp.h"
 extern char* lpGebaeudePROT;
 typedef struct BuildingRow5797 {
 	unsigned char kind;
@@ -123,7 +122,7 @@ void he_RunRohstoffsuchen(char* event)
 					fvalue = fvalue - 0.5f;
 				}
 			}
-			increment = (float) value * (fvalue + 1.0f) * flt_0_01667;
+			increment = (float) value * (fvalue + 1.0f) * 0.01667f;
 			has_yield_contributors = (yield_contributor_count > 0);
 			if (has_yield_contributors) {
 				accumulated_search_yield = *(float*) (event + 0xb0);

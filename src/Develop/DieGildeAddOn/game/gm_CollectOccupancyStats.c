@@ -13,7 +13,6 @@ typedef struct StatsProto {
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/client_types.h"
 extern CRIME_GRID_CELL gm_CrimeGrid[9][8];
-extern double dbl_0_3;
 extern double dbl_1_0_alt;
 extern float flt_0_7;
 extern unsigned char* g_entity_ptr;
@@ -24,8 +23,7 @@ extern unsigned short gm_BuildingSlotLimits[];
 #define g_696180 (*(unsigned short*) ((char*) gm_BuildingSlotLimits + 0x8))
 #define g_99ef90 ((float*) ((char*) gm_CrimeGrid + 0x10))
 #define g_99ef94 ((float*) ((char*) gm_CrimeGrid + 0x14))
-extern float flt_1;
-#define flt_1_0 flt_1
+#define flt_1_0 1.0f
 #else
 extern int g_7f4e0c[];                         /* record array base + 0x16c, stride 0x21c */
 extern unsigned short gm_BuildingSlotLimits[]; /* per-kind counters, 4 words each */
@@ -34,7 +32,6 @@ extern float g_99ef90[]; /* cell table, 6 floats per entry */
 extern float g_99ef94[];
 extern float flt_0_7;
 extern double dbl_1_0_alt;
-extern double dbl_0_3;
 #endif
 extern char gm_LastCityPopTime[];
 #define ADDR_99F590 ((int) gm_LastCityPopTime)
@@ -192,14 +189,14 @@ void gm_CollectOccupancyStats(float* out)
 		}
 	} while ((int) rec < ADDR_99F590);
 	lit = gm_CalcWeightedLawFactor(buf_a);
-	out[2] = ((1.0 - (gm_CalcLaw00And01Factor(buf_a) * dbl_0_3 + lit * 0.7f)) * (double) accum);
+	out[2] = ((1.0 - (gm_CalcLaw00And01Factor(buf_a) * 0.3 + lit * 0.7f)) * (double) accum);
 	{
 		float d = flt_1_0 - out[3];
 		float c = flt_1_0 - out[1];
 		float b = out[0];
 		float a = flt_1_0 - out[2];
 
-		out[9] = ((a + b + c + d) * flt_0_25 + a * b * c * d * 2.0f) * flt_one_third;
+		out[9] = ((a + b + c + d) * 0.25f + a * b * c * d * 2.0f) * 0.33333334f;
 	}
 }
 #if !defined(REBREW_GOLD)

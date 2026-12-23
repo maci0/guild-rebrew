@@ -22,11 +22,7 @@ extern char* d2_SelectedBuilding;
 extern int d2_ScratchEntityUiFlags;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "game_player.h"
-extern char s_6a2308[];
-extern char s_6a2ff8[];
 extern char s_6a3004[];
-extern char s_6a300c[];
-extern char s_68b3f8[];
 int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short* object, int actor);
 char* gm_QueryEntities(int container_id, int arg_count, int filter_kind, int filter_word_2);
 unsigned short* gm_NextEntityQueryMatch(void);
@@ -140,7 +136,7 @@ void sv_UpdateSceneHover(void)
 			v = *(unsigned short*) sv_HoveredObjekt;
 			name = g_item_def_table + (v << 6) + v;
 			if ((*name == 6 || *name == 2) && (d2_ScratchEntityUiFlags & 0x4000)) {
-				sprintf(d2_HoverTextBuffer, s_68b3f8, d2_ObjektNameTable[v * 2], txt_TextEntries[131]);
+				sprintf(d2_HoverTextBuffer, "%s %s", d2_ObjektNameTable[v * 2], txt_TextEntries[131]);
 				d2_CursorStateId = (short) eleven;
 			}
 			else {
@@ -158,7 +154,7 @@ void sv_UpdateSceneHover(void)
 				idx = *(unsigned char*) sv_HoveredBuilding;
 				sprintf(
 					d2_HoverTextBuffer,
-					s_6a2308,
+					"%s >%s<",
 					*(unsigned int*) (gm_BuildingNameTable + idx * 0x38),
 					sv_HoveredBuilding + 5
 				);
@@ -202,7 +198,7 @@ void sv_UpdateSceneHover(void)
 	target = d2_InteriorBuilding;
 	if (target || (target = d2_VisitedBuilding)) {
 		if (d2_HoveredSceneObject) {
-			if (!strncmp(d2_HoveredSceneObject, s_6a300c, 0xd)) {
+			if (!strncmp(d2_HoveredSceneObject, "contact_gate_", 0xd)) {
 				strcpy(key, d2_HoveredSceneObject + 0x10);
 				if (d2_InteriorBuilding) {
 					text = gm_QueryEntities(*(unsigned int*) (target + 0x5d), 1, 4, 6);
@@ -233,7 +229,7 @@ void sv_UpdateSceneHover(void)
 							if (sv_SelectedBuilding) {
 								sprintf(
 									d2_HoverTextBuffer,
-									s_68b3f8,
+									"%s %s",
 									d2_ObjektNameTable[*(unsigned short*) sv_SelectedBuilding * 2],
 									txt_TextEntries[132]
 								);
@@ -242,7 +238,7 @@ void sv_UpdateSceneHover(void)
 								idx = *(unsigned char*) target;
 								sprintf(
 									d2_HoverTextBuffer,
-									s_68b3f8,
+									"%s %s",
 									*(unsigned int*) (idx * 0x38 + (int) gm_BuildingNameTable),
 									txt_TextEntries[132]
 								);
@@ -251,7 +247,7 @@ void sv_UpdateSceneHover(void)
 						else {
 							sprintf(
 								d2_HoverTextBuffer,
-								s_68b3f8,
+								"%s %s",
 								d2_ObjektNameTable[*sv_HoveredInteriorItem * 2],
 								txt_TextEntries[131]
 							);
@@ -271,7 +267,7 @@ void sv_UpdateSceneHover(void)
 				idx = *(unsigned char*) target;
 				sprintf(
 					d2_HoverTextBuffer,
-					s_6a2ff8,
+					"%s >%s< %s",
 					*(unsigned int*) (idx * 0x38 + (int) gm_BuildingNameTable),
 					target + 5,
 					txt_TextEntries[131]
@@ -281,7 +277,7 @@ void sv_UpdateSceneHover(void)
 			idx = *(unsigned char*) target;
 			sprintf(
 				d2_HoverTextBuffer,
-				s_68b3f8,
+				"%s %s",
 				*(unsigned int*) (idx * 0x38 + (int) gm_BuildingNameTable),
 				txt_TextEntries[131]
 			);
@@ -291,7 +287,7 @@ void sv_UpdateSceneHover(void)
 				idx = *(unsigned char*) target;
 				sprintf(
 					d2_HoverTextBuffer,
-					s_6a2308,
+					"%s >%s<",
 					*(unsigned int*) (idx * 0x38 + (int) gm_BuildingNameTable),
 					target + 5
 				);
@@ -348,11 +344,7 @@ extern char* d2_SelectedBuilding;
 extern int d2_ScratchEntityUiFlags;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "game_player.h"
-extern char s_6a2308[];
-extern char s_6a2ff8[];
 extern char s_6a3004[];
-extern char s_6a300c[];
-extern char s_68b3f8[];
 int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short* object, int actor);
 char* gm_QueryEntities(int container_id, int arg_count, int filter_kind, int filter_word_2);
 unsigned short* gm_NextEntityQueryMatch(void);
@@ -468,7 +460,7 @@ void sv_UpdateSceneHover(void)
 			v = *(unsigned short*) sv_HoveredObjekt;
 			name = g_item_def_table + (v << 6) + v;
 			if ((*name == 6 || *name == 2) && (d2_ScratchEntityUiFlags & 0x4000)) {
-				sprintf(d2_HoverTextBuffer, s_68b3f8, d2_ObjektNameTable[v * 2], txt_TextEntries[131]);
+				sprintf(d2_HoverTextBuffer, "%s %s", d2_ObjektNameTable[v * 2], txt_TextEntries[131]);
 				d2_CursorStateId = (short) eleven;
 			}
 			else {
@@ -486,7 +478,7 @@ void sv_UpdateSceneHover(void)
 				idx = *(unsigned char*) sv_HoveredBuilding;
 				sprintf(
 					d2_HoverTextBuffer,
-					s_6a2308,
+					"%s >%s<",
 					*(unsigned int*) (gm_BuildingNameTable + idx * 0x38),
 					sv_HoveredBuilding + 5
 				);
@@ -530,7 +522,7 @@ void sv_UpdateSceneHover(void)
 	target = d2_InteriorBuilding;
 	if (target || (target = d2_VisitedBuilding)) {
 		if (d2_HoveredSceneObject) {
-			if (!strncmp(d2_HoveredSceneObject, s_6a300c, 0xd)) {
+			if (!strncmp(d2_HoveredSceneObject, "contact_gate_", 0xd)) {
 				strcpy(key, d2_HoveredSceneObject + 0x10);
 				if (d2_InteriorBuilding) {
 					text = gm_QueryEntities(*(unsigned int*) (target + 0x5d), 1, 4, 6);
@@ -561,7 +553,7 @@ void sv_UpdateSceneHover(void)
 							if (sv_SelectedBuilding) {
 								sprintf(
 									d2_HoverTextBuffer,
-									s_68b3f8,
+									"%s %s",
 									d2_ObjektNameTable[*(unsigned short*) sv_SelectedBuilding * 2],
 									txt_TextEntries[132]
 								);
@@ -570,7 +562,7 @@ void sv_UpdateSceneHover(void)
 								idx = *(unsigned char*) target;
 								sprintf(
 									d2_HoverTextBuffer,
-									s_68b3f8,
+									"%s %s",
 									*(unsigned int*) (idx * 0x38 + (int) gm_BuildingNameTable),
 									txt_TextEntries[132]
 								);
@@ -579,7 +571,7 @@ void sv_UpdateSceneHover(void)
 						else {
 							sprintf(
 								d2_HoverTextBuffer,
-								s_68b3f8,
+								"%s %s",
 								d2_ObjektNameTable[*sv_HoveredInteriorItem * 2],
 								txt_TextEntries[131]
 							);
@@ -599,7 +591,7 @@ void sv_UpdateSceneHover(void)
 				idx = *(unsigned char*) target;
 				sprintf(
 					d2_HoverTextBuffer,
-					s_6a2ff8,
+					"%s >%s< %s",
 					*(unsigned int*) (idx * 0x38 + (int) gm_BuildingNameTable),
 					target + 5,
 					txt_TextEntries[131]
@@ -609,7 +601,7 @@ void sv_UpdateSceneHover(void)
 			idx = *(unsigned char*) target;
 			sprintf(
 				d2_HoverTextBuffer,
-				s_68b3f8,
+				"%s %s",
 				*(unsigned int*) (idx * 0x38 + (int) gm_BuildingNameTable),
 				txt_TextEntries[131]
 			);
@@ -619,7 +611,7 @@ void sv_UpdateSceneHover(void)
 				idx = *(unsigned char*) target;
 				sprintf(
 					d2_HoverTextBuffer,
-					s_6a2308,
+					"%s >%s<",
 					*(unsigned int*) (idx * 0x38 + (int) gm_BuildingNameTable),
 					target + 5
 				);

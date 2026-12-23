@@ -14,7 +14,7 @@ void d2_RenderDialogIconsAndText(int a)
 	int y;
 
 	d2_ClearWindowChildren(d2_CurrentWindowId, 1);
-	io_AppendText(str_CZ_s, a);
+	io_AppendText("$C$Z%s", a);
 	i = 0;
 	x = 0x1c;
 	y = 0x1d;

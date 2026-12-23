@@ -1,4 +1,3 @@
-extern char str_SetEmitterIsTrigger_invalid_handle[];
 extern char* evt_CurrentScript;
 #ifdef REBREW_GOLD
 #define EMITTER_FLAGS_OFFSET 0xcc
@@ -26,7 +25,7 @@ int SetEmitterIsTrigger(int* o, unsigned char* p)
 	h = (H_4106b0*) o[0];
 	if (m_is_tracked(h) == 0) {
 		g = (int*) evt_CurrentScript;
-		evt_LogScriptError(g, *(int*) ((char*) g + 0x118), (int) &str_SetEmitterIsTrigger_invalid_handle);
+		evt_LogScriptError(g, *(int*) ((char*) g + 0x118), (int) "SetEmitterIsTrigger: invalid handle...");
 		return 0;
 	}
 	h->f7 = p[0];

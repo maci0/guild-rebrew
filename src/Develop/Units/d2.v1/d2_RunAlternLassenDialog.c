@@ -7,7 +7,6 @@
 
 #include <string.h>
 extern pos14_7f4c00 gm_GameTime;
-extern char str_Locations_Friedhof_Friedhof[28];
 extern unsigned char g_entity_base[];
 
 extern int dword_100f1dc;
@@ -114,7 +113,7 @@ void d2_RunAlternLassenDialog(const unsigned char* entity)
 		return;
 	}
 	d2_InitPlayerBar((int) entity, 0);
-	dlg = d2_LoadForm(0, 0, str_Locations_Friedhof_Friedhof);
+	dlg = d2_LoadForm(0, 0, "Locations\\Friedhof\\Friedhof");
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 0);

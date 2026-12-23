@@ -24,7 +24,6 @@ struct NT_PUBLISHED_SESSION_SLOT {
 
 extern struct NT_PUBLISHED_SESSION_SLOT nt_PublishedSessionSlot;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char str_s_slash_s_dot_net[];
 extern char main_CitiesDataPath[];
 extern short nt_ServerPort;
 
@@ -40,7 +39,7 @@ int d2_StartLocalSessionSetup(void)
 	if (d2_ChoosePlayerCount() != 0) {
 		d2_ClearBackdropResource();
 		if (d2_RunChooseCityDialog(1, 1) != 0) {
-			sprintf(ls_NetworkSavePath, str_s_slash_s_dot_net, main_CitiesDataPath, d2_SelectedPlayerName);
+			sprintf(ls_NetworkSavePath, "%s/%s.net", main_CitiesDataPath, d2_SelectedPlayerName);
 			strcpy(nt_IniHostName, "127.0.0.1");
 			(*(int*) &gm_ClientModeFlags) |= 0x10;
 			nt_LocalSessionInfo.player_count = *(char*) &(*(int*) &gm_PlayerCount);

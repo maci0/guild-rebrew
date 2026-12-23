@@ -7,10 +7,7 @@ extern int d3_CameraDragActive;
 #include <math.h>
 /* Scene camera; inferred owner in d3_camera.h. */
 
-extern double dbl_2_5;
-extern double dbl_neg_1_0;
 extern char io_TabKeyDown;
-extern float flt_0_0025;
 
 typedef struct {
 	float x;
@@ -65,7 +62,7 @@ int d3_UpdateMouseDragCamera(void)
 		p = d3_ActiveCamera;
 		if (p != 0 && io_MiddleButtonHeld != 0) {
 			if (io_TabKeyDown != 0) {
-				d[0] = (float) ((int) my - d3_CameraDragLastY) * flt_0_0025 + *(float*) (p + 0x84);
+				d[0] = (float) ((int) my - d3_CameraDragLastY) * 0.0025f + *(float*) (p + 0x84);
 				*(float*) 0x7e26f0 = d[0];
 				sc = (double) *(float*) (p + 0x88);
 				*(float*) 0x7e26f4 = (float) sc;
@@ -77,7 +74,7 @@ int d3_UpdateMouseDragCamera(void)
 				d[0] = (float) (double) *(float*) (p + 0x84);
 				i = (int) mx - d3_CameraDragLastX;
 				*(float*) 0x7e26f0 = d[0];
-				*(float*) 0x7e26f4 = *(float*) (p + 0x88) - (float) i * flt_0_0025;
+				*(float*) 0x7e26f4 = *(float*) (p + 0x88) - (float) i * 0.0025f;
 				sc = (double) *(float*) (p + 0x8c);
 				*(float*) 0x7e26f8 = (float) sc;
 				*(float*) 0x7e26f4 = fmod(*(float*) 0x7e26f4, 6.2831854820251465);
@@ -116,7 +113,7 @@ int d3_UpdateMouseDragCamera(void)
 		v.y = m[9] * d[2] + m[5] * d[1] + m[1] * d[0];
 		v.z = m[10] * d[2] + m[6] * d[1] + m[2] * d[0];
 		if (io_TabKeyDown != 0) {
-			sc = ((double) (d3_CameraDragLastY - (int) io_PolledCursorY) * dbl_2_5);
+			sc = ((double) (d3_CameraDragLastY - (int) io_PolledCursorY) * 2.5);
 			b[0] = ((double) sc * 0.0);
 			b[1] = (float) sc;
 			b[2] = ((double) sc * 0.0);
@@ -126,10 +123,10 @@ int d3_UpdateMouseDragCamera(void)
 			v.z = v.z + *(float*) (d3_ActiveCamera + 0x54);
 		}
 		else {
-			y = ((double) ((int) io_PolledCursorY - d3_CameraDragLastY) * dbl_2_5);
+			y = ((double) ((int) io_PolledCursorY - d3_CameraDragLastY) * 2.5);
 			d[0] = ((double) y * 0.0);
 			d[1] = ((double) y * 0.0);
-			d[2] = ((double) y * dbl_neg_1_0);
+			d[2] = ((double) y * -1.0);
 			b[0] = m[0] * d[0] + m[4] * d[1] + m[8] * d[2];
 			b[1] = m[1] * d[0] + m[5] * d[1] + m[9] * d[2];
 			b[2] = m[2] * d[0] + m[6] * d[1] + m[10] * d[2];

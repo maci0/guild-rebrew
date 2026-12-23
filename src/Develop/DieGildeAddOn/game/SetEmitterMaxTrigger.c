@@ -1,7 +1,6 @@
 #include "Develop/DieGildeAddOn/game/client_script_runtime.h"
 #include "Develop/Units/m_alloc/m_alloc_checks.h"
 
-extern char str_SetEmitterMaxTrigger_invalid_handle[40];
 #ifdef REBREW_GOLD
 #define EMITTER_MAX_TRIGGER 0xac
 #else
@@ -20,7 +19,7 @@ int SetEmitterMaxTrigger(char** a, int* c)
 		evt_LogScriptError(
 			evt_CurrentScript,
 			*(int*) (evt_CurrentScript + 0x118),
-			str_SetEmitterMaxTrigger_invalid_handle
+			"SetEmitterMaxTrigger: invalid handle..."
 		);
 		return 0;
 	}

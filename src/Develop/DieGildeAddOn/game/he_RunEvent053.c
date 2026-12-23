@@ -73,8 +73,7 @@ void he_RunEvent053(int a)
 				he_PostEntityMessage(*(int*) (p + 4), -1, buf, 0x20, 0x601, 0);
 			}
 			if (id != 0) {
-				n = (int) ((double) gm_CalcPersonWealth(*(unsigned short*) p) * flt_0_01) *
-					((gm_RandomMod(4) & 0xffff) + 2);
+				n = (int) (gm_CalcPersonWealth(*(unsigned short*) p) * 0.01f) * ((gm_RandomMod(4) & 0xffff) + 2);
 				cm_RequestTransferCurrencyNoKill(*(int*) (p + 4), -1, gm_ActiveTownIndex, n);
 				if (p[2] == 6 || p[2] == 7) {
 					io_FormatTextBuffer(msg, 0x10c3, id, n);
@@ -89,6 +88,5 @@ void he_RunEvent053(int a)
 #if defined(REBREW_GOLDDETL)
 #undef gm_ActiveTownIndex
 #undef gm_CityDisplayNames
-#undef flt_0_01
 #endif
 }

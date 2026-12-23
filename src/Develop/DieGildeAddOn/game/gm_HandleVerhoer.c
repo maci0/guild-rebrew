@@ -20,8 +20,6 @@ typedef struct {
 
 extern char* g_14acb58;
 extern int g_14ac6a0;
-extern char s_6acd74[];
-extern char s_6ace58[];
 /* clang-format off */
 extern unsigned short gm_GameTimeHour;
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -87,7 +85,7 @@ int gm_HandleVerhoer(unsigned char* e, unsigned char* action)
 		cm_RequestChangeBits(*(int*) (e + 4), 0x1cc, 4, 0x40000, 0);
 		if (o[2] == 6 || o[2] == 7) {
 			io_FormatTextBuffer(text, 0x1e10, *(unsigned short*) e, o[9] == 0 ? 0x253 : o[0x166] + 0x27b);
-			he_PostEntityMessage(*(int*) (o + 4), -1, text, 0, 0x5fb, s_6ace58);
+			he_PostEntityMessage(*(int*) (o + 4), -1, text, 0, 0x5fb, "_NACHRICHTEN_NEU_07");
 		}
 		return 0x10;
 	}
@@ -107,7 +105,7 @@ int gm_HandleVerhoer(unsigned char* e, unsigned char* action)
 	if (!amt_FindOfficeSlotByType(o[0x166], &info)) {
 		return 0x40;
 	}
-	dlg = d2_LoadForm(0, 0, s_6acd74);
+	dlg = d2_LoadForm(0, 0, "privillegien\\verhoer");
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 1);

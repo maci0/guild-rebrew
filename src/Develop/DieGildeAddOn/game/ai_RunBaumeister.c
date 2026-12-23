@@ -9,8 +9,6 @@ extern unsigned short gm_GameTimeHour;
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 extern pos14_7f4c00 gm_GameTime;
-extern char str_upgr_brunnen[];
-extern char str_bau_brunnen[];
 extern char* gm_CityEntity;
 extern float g_100a0a0;
 extern float g_100a0c0[];
@@ -44,7 +42,7 @@ int ai_RunBaumeister(char* entity, char* primary_order, char* secondary_order)
 		((HE_MESSAGE_HEADER*) msg)->game_time_slice = gm_GameTimeSliceDword;
 		((HE_MESSAGE_HEADER*) msg)->game_time_tail.s16 = gm_GameTimeTailWord;
 		*(int*) (msg + 0x58) = *(int*) (secondary_order + 4);
-		cm_SendLogAction(str_upgr_brunnen);
+		cm_SendLogAction("upgr_brunnen");
 		cm_RequestMoveCredits(
 			-1,
 			((OBJECT_INSTANCE*) b)->entity_id.s32,
@@ -52,14 +50,14 @@ int ai_RunBaumeister(char* entity, char* primary_order, char* secondary_order)
 			(gm_GetTypeProductValue(*(int*) (primary_order + 4)) * 0.3f)
 		);
 		cm_SendCopyEntityData(msg);
-		cm_SendTraceEnd(str_upgr_brunnen);
+		cm_SendTraceEnd("upgr_brunnen");
 		if (*(int*) (primary_order + 0x10) > 0 && *(int*) (primary_order + 0x10) < 4) {
 			g_100a0c0[*(int*) (primary_order + 0x10) * 2] = g_100a0a0 + g_100a0a0;
 		}
 		return 0x2f;
 	}
 	else {
-		cm_SendLogAction(str_bau_brunnen);
+		cm_SendLogAction("bau_brunnen");
 		if (((int (*)(char* a1, char* primary_order, char* secondary_order))
 				 amt_ExecGebaeudeBauen)(gm_CityEntity, primary_order, secondary_order)) {
 			cm_RequestMoveCredits(
@@ -68,14 +66,14 @@ int ai_RunBaumeister(char* entity, char* primary_order, char* secondary_order)
 				(*(char*) &gm_ActiveTownIndex),
 				gm_GetTypeProductValue(*(int*) (primary_order + 4))
 			);
-			cm_SendTraceEnd(str_bau_brunnen);
+			cm_SendTraceEnd("bau_brunnen");
 			if (*(int*) (primary_order + 0x10) > 0 && *(int*) (primary_order + 0x10) < 4) {
 				g_100a0c0[*(int*) (primary_order + 0x10) * 2] = g_100a0a0 + g_100a0a0;
 			}
 			return 0x2f;
 		}
 		else {
-			cm_SendTraceEnd(str_bau_brunnen);
+			cm_SendTraceEnd("bau_brunnen");
 			return 0;
 		}
 	}

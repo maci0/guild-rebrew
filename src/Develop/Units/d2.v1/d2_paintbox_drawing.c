@@ -7,8 +7,6 @@ void d2_ClearSurface(int a);
 #include "Develop/Units/d2.v1/gold_window.h"
 
 extern int d2_CurrentWindowId; /* 0x006ed938 */
-extern char s_005feb68[];      /* 0x005feb68 */
-extern char s_005feb3c[];      /* 0x005feb3c */
 
 void ReportMessage(const char* msg);
 int d2_ClearSurfaceClippedRect(int x, int y, int width, int height, char* surface);
@@ -50,17 +48,12 @@ typedef struct Win {
 	char pad3c4[0x3cc - 0x3c4];
 } Win;
 
-extern char s_67d844[];
-extern char s_67d818[];
-
 void d2_ClearSurfaceRect(int a, int b, int c, int d, int e);
 typedef struct {
 	int i[0x3cc / 4];
 } D2_PAINTBOX_WIN;
 
 extern int d2_ResourceOffset;
-extern char s_67d890[];
-extern char s_67d868[];
 
 int d2_GetResourceData(int id);
 void d2_LockSurface(int surf);
@@ -78,11 +71,11 @@ void d2_ClearPaintbox(void)
 
 	m = &d2_Windows[d2_CurrentWindowId];
 	if (m->active == 0) {
-		ReportMessage(s_005feb68);
+		ReportMessage("d2_ClearPaintbox:Invalidate window!");
 		return;
 	}
 	if (m->surface == 0) {
-		ReportMessage(s_005feb3c);
+		ReportMessage("d2_ClearPaintbox:Window has no paintbox!");
 		return;
 	}
 	d2_ClearSurface(m->surface);
@@ -135,11 +128,11 @@ void d2_ClearPaintboxRect(int x, int y, int width, int height)
 
 	w = &((Win*) d2_Windows)[d2_CurrentWindowId];
 	if (!w->used) {
-		ReportMessage(s_67d844);
+		ReportMessage("d2_ClearPaintbox:Invalidate window!");
 		return;
 	}
 	if (!w->surface) {
-		ReportMessage(s_67d818);
+		ReportMessage("d2_ClearPaintbox:Window has no paintbox!");
 		return;
 	}
 	d2_ClearSurfaceRect(x, y, width, height, w->surface);
@@ -153,11 +146,11 @@ void d2_DrawShape(int x, int y, int id)
 
 	w = &((D2_PAINTBOX_WIN*) d2_Windows)[d2_CurrentWindowId];
 	if (w->i[0x290 / 4] == 0) {
-		ReportMessage(s_67d890);
+		ReportMessage("d2_DrawShape:Invalidate window!");
 		return;
 	}
 	if (w->i[0x38 / 4] == 0) {
-		ReportMessage(s_67d868);
+		ReportMessage("d2_DrawShape:Window has no paintbox!");
 		return;
 	}
 	src = d2_GetResourceData(id);

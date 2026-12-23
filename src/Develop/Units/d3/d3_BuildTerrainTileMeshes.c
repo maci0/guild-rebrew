@@ -67,24 +67,15 @@ struct Tile {
 };
 
 #pragma optimize("y", byte_offset)
-extern char str_d3fl_BestOverDrawSubMap[24];
-extern char str_d3fl_BlendAttributes[21];
-extern char str_d3fl_BlendIndices[18];
-extern char str_d3fl_BlendVertexIndices[24];
-extern char str_d3fl_MaterialSubMap[20];
-extern char str_d3fl_OverDrawSubMap[20];
-extern char str_d3fl_UniqueIndices[19];
-extern char str_d3fl_UniqueVertexIndices[25];
-extern char str_d3fl_VertexSubMap[18];
-#define MESH_STR_67A694 str_d3fl_MaterialSubMap
-#define MESH_STR_67A680 str_d3fl_OverDrawSubMap
-#define MESH_STR_67A668 str_d3fl_BestOverDrawSubMap
-#define MESH_STR_67A654 str_d3fl_VertexSubMap
-#define MESH_STR_67A638 str_d3fl_UniqueVertexIndices
-#define MESH_STR_67A624 str_d3fl_UniqueIndices
-#define MESH_STR_67A60C str_d3fl_BlendVertexIndices
-#define MESH_STR_67A5F8 str_d3fl_BlendIndices
-#define MESH_STR_67A5E0 str_d3fl_BlendAttributes
+#define MESH_STR_67A694 "d3fl:MaterialSubMap"
+#define MESH_STR_67A680 "d3fl:OverDrawSubMap"
+#define MESH_STR_67A668 "d3fl:BestOverDrawSubMap"
+#define MESH_STR_67A654 "d3fl:VertexSubMap"
+#define MESH_STR_67A638 "d3fl:UniqueVertexIndices"
+#define MESH_STR_67A624 "d3fl:UniqueIndices"
+#define MESH_STR_67A60C "d3fl:BlendVertexIndices"
+#define MESH_STR_67A5F8 "d3fl:BlendIndices"
+#define MESH_STR_67A5E0 "d3fl:BlendAttributes"
 
 /* ADDRESS: GOLDTL 0x0043c640 */
 /* ADDRESS: GOLDDETL 0x00435210 */
@@ -514,13 +505,13 @@ void d3_BuildTerrainTileMeshes(Tile* tile)
 								jitter_x = col != 0 ? tile->jitter : 0;
 								half_height = tile->H;
 								hx = half_height * x;
-								scale = (float) rand() * flt_inv_32767 * jitter_x;
+								scale = (float) rand() * 3.051851e-5f * jitter_x;
 								tile->verts[2 * (tile->W * (row + half_height * y) + hx + col)] =
 									((float) (hx + col) * tile->vstep + scale + scale) - jitter_x;
 								half_height = tile->H;
 								hx = half_height * x;
 								hy = half_height * y + row;
-								scale = (float) rand() * flt_inv_32767 * jitter_y;
+								scale = (float) rand() * 3.051851e-5f * jitter_y;
 								tile->verts[2 * (tile->W * (row + tile->H * y) + hx + col) + 1] =
 									(hy * tile->vstep + scale + scale) - jitter_y;
 							}
@@ -533,13 +524,13 @@ void d3_BuildTerrainTileMeshes(Tile* tile)
 								jitter_y = row != 0 ? tile->jitter : 0;
 								half_height = tile->H;
 								hx = half_height * x;
-								scale = (float) rand() * flt_inv_32767 * jitter_x;
+								scale = (float) rand() * 3.051851e-5f * jitter_x;
 								tile->verts[2 * (tile->W * (row + half_height * y) + hx + col) + 2] =
 									((float) (hx + col + 1) * tile->vstep + scale + scale) - jitter_x;
 								half_height = tile->H;
 								hx = half_height * x;
 								hy = half_height * y + row;
-								scale = (float) rand() * flt_inv_32767 * jitter_y;
+								scale = (float) rand() * 3.051851e-5f * jitter_y;
 								tile->verts[2 * (tile->W * (row + tile->H * y) + hx + col) + 3] =
 									(hy * tile->vstep + scale + scale) - jitter_y;
 							}
@@ -552,13 +543,13 @@ void d3_BuildTerrainTileMeshes(Tile* tile)
 								jitter_y = row == tile->H - 1 ? 0 : tile->jitter;
 								half_height = tile->H;
 								hx = half_height * x;
-								scale = (float) rand() * flt_inv_32767 * jitter_x;
+								scale = (float) rand() * 3.051851e-5f * jitter_x;
 								tile->verts[2 * (tile->W * (row + 1 + half_height * y) + hx + col)] =
 									((float) (hx + col) * tile->vstep + scale + scale) - jitter_x;
 								half_height = tile->H;
 								hx = half_height * x;
 								hy = half_height * y + row + 1;
-								scale = (float) rand() * flt_inv_32767 * jitter_y;
+								scale = (float) rand() * 3.051851e-5f * jitter_y;
 								tile->verts[2 * (tile->W * (row + 1 + tile->H * y) + hx + col) + 1] =
 									(hy * tile->vstep + scale + scale) - jitter_y;
 							}
@@ -571,13 +562,13 @@ void d3_BuildTerrainTileMeshes(Tile* tile)
 								jitter_x = col == tile->H - 1 ? 0 : tile->jitter;
 								half_height = tile->H;
 								hx = half_height * x;
-								scale = (float) rand() * flt_inv_32767 * jitter_x;
+								scale = (float) rand() * 3.051851e-5f * jitter_x;
 								tile->verts[2 * (tile->W * (row + 1 + half_height * y) + hx + col) + 2] =
 									((float) (hx + col + 1) * tile->vstep + scale + scale) - jitter_x;
 								half_height = tile->H;
 								hx = half_height * x;
 								hy = half_height * y + row + 1;
-								scale = (float) rand() * flt_inv_32767 * jitter_y;
+								scale = (float) rand() * 3.051851e-5f * jitter_y;
 								tile->verts[2 * (tile->W * (row + 1 + tile->H * y) + hx + col) + 3] =
 									(hy * tile->vstep + scale + scale) - jitter_y;
 							}
@@ -709,13 +700,13 @@ void d3_BuildTerrainTileMeshes(Tile* tile)
 								jitter_y2 = row != 0 ? tile->jitter : 0;
 								half_height = tile->H;
 								hx = half_height * x;
-								scale = (float) rand() * flt_inv_32767 * jitter_x2;
+								scale = (float) rand() * 3.051851e-5f * jitter_x2;
 								tile->verts[2 * (tile->W * (row + half_height * y) + hx + col)] =
 									((float) (hx + col) * tile->vstep + scale + scale) - jitter_x2;
 								half_height = tile->H;
 								hx = half_height * x;
 								hy = half_height * y + row;
-								scale = (float) rand() * flt_inv_32767 * jitter_y2;
+								scale = (float) rand() * 3.051851e-5f * jitter_y2;
 								tile->verts[2 * (tile->W * (row + tile->H * y) + hx + col) + 1] =
 									(hy * tile->vstep + scale + scale) - jitter_y2;
 							}
@@ -731,13 +722,13 @@ void d3_BuildTerrainTileMeshes(Tile* tile)
 								jitter_y2 = row != 0 ? tile->jitter : 0;
 								half_height = tile->H;
 								hx = half_height * x;
-								scale = (float) rand() * flt_inv_32767 * jitter_x2;
+								scale = (float) rand() * 3.051851e-5f * jitter_x2;
 								tile->verts[2 * (tile->W * (row + half_height * y) + hx + col) + 2] =
 									((float) (hx + col + 1) * tile->vstep + scale + scale) - jitter_x2;
 								half_height = tile->H;
 								hx = half_height * x;
 								hy = half_height * y + row;
-								scale = (float) rand() * flt_inv_32767 * jitter_y2;
+								scale = (float) rand() * 3.051851e-5f * jitter_y2;
 								tile->verts[2 * (tile->W * (row + tile->H * y) + hx + col) + 3] =
 									(hy * tile->vstep + scale + scale) - jitter_y2;
 							}
@@ -753,13 +744,13 @@ void d3_BuildTerrainTileMeshes(Tile* tile)
 								jitter_y2 = row == tile->H - 1 ? 0 : tile->jitter;
 								half_height = tile->H;
 								hx = half_height * x;
-								scale = (float) rand() * flt_inv_32767 * jitter_x2;
+								scale = (float) rand() * 3.051851e-5f * jitter_x2;
 								tile->verts[2 * (tile->W * (row + 1 + half_height * y) + hx + col)] =
 									((float) (hx + col) * tile->vstep + scale + scale) - jitter_x2;
 								half_height = tile->H;
 								hx = half_height * x;
 								hy = half_height * y + row + 1;
-								scale = (float) rand() * flt_inv_32767 * jitter_y2;
+								scale = (float) rand() * 3.051851e-5f * jitter_y2;
 								tile->verts[2 * (tile->W * (row + 1 + tile->H * y) + hx + col) + 1] =
 									(hy * tile->vstep + scale + scale) - jitter_y2;
 							}
@@ -775,13 +766,13 @@ void d3_BuildTerrainTileMeshes(Tile* tile)
 								jitter_y2 = row == tile->H - 1 ? 0 : tile->jitter;
 								half_height = tile->H;
 								hx = half_height * x;
-								scale = (float) rand() * flt_inv_32767 * jitter_x2;
+								scale = (float) rand() * 3.051851e-5f * jitter_x2;
 								tile->verts[2 * (tile->W * (row + 1 + half_height * y) + hx + col) + 2] =
 									((float) (hx + col + 1) * tile->vstep + scale + scale) - jitter_x2;
 								half_height = tile->H;
 								hx = half_height * x;
 								hy = half_height * y + row + 1;
-								scale = (float) rand() * flt_inv_32767 * jitter_y2;
+								scale = (float) rand() * 3.051851e-5f * jitter_y2;
 								tile->verts[2 * (tile->W * (row + 1 + tile->H * y) + hx + col) + 3] =
 									(hy * tile->vstep + scale + scale) - jitter_y2;
 							}

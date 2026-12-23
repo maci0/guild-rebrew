@@ -170,7 +170,6 @@ typedef struct {
 extern D2_GELD_INFO_TAB d2_GeldInfoSlots[16];
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
-extern char str_Panel_geld_info_2[];
 extern char* d2_CurrentWindow;
 #include "Develop/Units/d2.v1/d2_win.h"
 #include "Develop/client_types.h"
@@ -218,7 +217,7 @@ int d2_RunGeldInfoDialog(void)
 		lines[k].btn = -1;
 		lines[k].e = 0;
 	}
-	h = d2_LoadForm(0, 0, str_Panel_geld_info_2);
+	h = d2_LoadForm(0, 0, "Panel\\geld_info_2");
 	d2_CenterDialogWindows(h);
 	d2_SetForm(h, 0);
 	d2_InitWindowBounds(d2_CurrentWindowId);

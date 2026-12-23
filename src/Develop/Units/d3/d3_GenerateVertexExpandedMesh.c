@@ -1,8 +1,6 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
 
 #include <math.h>
-extern char str_d3io_GenerateVertexExpandedMesh_PointRef[42];
-extern char str_d3io_StockObjectIndices[24];
 
 typedef struct {
 	float u;
@@ -31,8 +29,6 @@ typedef struct {
 	int* vrepeat;
 } D3_MESH_OBJ;
 
-extern char str_d3io_StockObjectVertexRepeat[29];
-extern char str_d3io_StockObjectUV[19];
 /* ADDRESS: GOLDTL 0x0044a9f0 */
 /* ADDRESS: GOLDDETL 0x00440fd0 */
 void d3_GenerateVertexExpandedMesh(void* meshArg)
@@ -55,8 +51,8 @@ void d3_GenerateVertexExpandedMesh(void* meshArg)
 	int otherCornerIndex;
 	unsigned short* ip;
 
-	repeat = m_alloc(mesh->nverts * 4, str_d3io_GenerateVertexExpandedMesh_PointRef);
-	mesh->indices = m_alloc(mesh->nfaces * 6, str_d3io_StockObjectIndices);
+	repeat = m_alloc(mesh->nverts * 4, "d3io:GenerateVertexExpandedMesh(PointRef)");
+	mesh->indices = m_alloc(mesh->nfaces * 6, "d3io:StockObjectIndices");
 	for (faceIndex = 0; faceIndex < mesh->nfaces; faceIndex++) {
 		for (cornerIndex = 0; cornerIndex < 3; cornerIndex++) {
 			mesh->indices[faceIndex * 3 + cornerIndex] = mesh->faces[faceIndex].idx[cornerIndex];
@@ -73,7 +69,7 @@ void d3_GenerateVertexExpandedMesh(void* meshArg)
 	}
 	maxRefsPerVertex++;
 	m_FreeTracked(repeat);
-	repeat = m_alloc(mesh->nverts * maxRefsPerVertex * 4, str_d3io_GenerateVertexExpandedMesh_PointRef);
+	repeat = m_alloc(mesh->nverts * maxRefsPerVertex * 4, "d3io:GenerateVertexExpandedMesh(PointRef)");
 	cornerReference = 0;
 	for (faceIndex = 0; faceIndex < mesh->nfaces; faceIndex++) {
 		for (cornerIndex = 0; cornerIndex < 3; cornerIndex++) {
@@ -117,8 +113,8 @@ void d3_GenerateVertexExpandedMesh(void* meshArg)
 	if (total <= mesh->nverts) {
 		total = mesh->nverts;
 	}
-	mesh->uvs = m_alloc(total * 8, str_d3io_StockObjectUV);
-	mesh->vrepeat = m_alloc(mesh->nverts * 4, str_d3io_StockObjectVertexRepeat);
+	mesh->uvs = m_alloc(total * 8, "d3io:StockObjectUV");
+	mesh->vrepeat = m_alloc(mesh->nverts * 4, "d3io:StockObjectVertexRepeat");
 	uvIndex = 0;
 	for (faceIndex = 0; faceIndex < mesh->nverts; faceIndex++) {
 		list = &repeat[faceIndex * maxRefsPerVertex];

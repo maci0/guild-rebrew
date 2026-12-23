@@ -12,8 +12,6 @@ extern int cut_PlunderedAmount;
 /* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 /* clang-format on */
-extern double dbl_0_75;
-extern double dbl_0_8;
 
 int d2_LoadForm(int, int, char*);
 void d2_CenterForm(int, int);
@@ -119,7 +117,7 @@ unsigned int cut_RunCombatStartDialog(int dialogState)
 					io_AppendText((char*) (0x1135));
 				}
 			}
-			if (v >= dbl_0_75) {
+			if (v >= 0.75) {
 				t = gm_GetScaledEntitySkill((char*) cut_CombatAttackerEntity, 3);
 				t = ((float) t * 0.023809524f);
 				if (t > 4) {
@@ -239,7 +237,7 @@ unsigned int cut_RunCombatStartDialog(int dialogState)
 		} while (i);
 		d2_SetForm(win, 2);
 		io_AppendText((char*) ((int) &str_dollar_C));
-		t = io_AppendText((char*) (0x1141), (int) (total * 0.1), (int) (total * 0.5), (int) (total * dbl_0_8));
+		t = io_AppendText((char*) (0x1141), (int) (total * 0.1), (int) (total * 0.5), (int) (total * 0.8));
 		sel = d2_GetWindowListItem(win, 2, t);
 		r = d2_GetWindowListItem(win, 2, t + 1);
 		n = d2_GetWindowListItem(win, 2, t + 2);

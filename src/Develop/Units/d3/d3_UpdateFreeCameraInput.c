@@ -1,11 +1,9 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/d3_camera.h"
 #include "Develop/Units/d3/d3_object.h"
-extern float flt_30_0;
-extern float flt_pi;
-extern float flt_3_0;
+static const float flt_30_0 = 30.0f;
+static const float flt_3_0 = 3.0f;
 #include <math.h>
-extern double dbl_1_0_alt;
 
 extern int io_LeftButtonPressed;
 extern int io_LeftButtonHeld;
@@ -100,8 +98,8 @@ char d3_UpdateFreeCameraInput(void)
 		}
 		d3_FreeCamLastMouseX = io_PolledCursorState[0];
 		d3_FreeCamLastMouseY = io_PolledCursorState[1];
-		horizontal_orbit_delta = (float) mouse_delta_x / (unsigned int) d3_ScreenWidth * flt_pi;
-		vertical_orbit_delta = (float) mouse_delta_y / (unsigned int) d3_ScreenHeight * flt_pi;
+		horizontal_orbit_delta = (float) mouse_delta_x / (unsigned int) d3_ScreenWidth * 3.1415927f;
+		vertical_orbit_delta = (float) mouse_delta_y / (unsigned int) d3_ScreenHeight * 3.1415927f;
 	}
 	if (io_RightButtonPressed != 0) {
 		d3_FreeCamLastMouseX = io_PolledCursorState[0];
@@ -132,11 +130,11 @@ char d3_UpdateFreeCameraInput(void)
 		vertical_ratio = (float) mouse_delta_y / (float) (unsigned int) d3_ScreenHeight;
 		horizontal_drag_scale = FREE_CAMERA_MIN(
 			flt_3_0,
-			(fabs((double) mouse_delta_x) + dbl_1_0_alt) * flt_30_0 / (float) (unsigned int) d3_ScreenWidth
+			(fabs((double) mouse_delta_x) + 1.0) * flt_30_0 / (float) (unsigned int) d3_ScreenWidth
 		);
 		vertical_drag_scale = FREE_CAMERA_MIN(
 			flt_3_0,
-			(fabs((double) mouse_delta_y) + dbl_1_0_alt) * flt_30_0 / (float) (unsigned int) d3_ScreenHeight
+			(fabs((double) mouse_delta_y) + 1.0) * flt_30_0 / (float) (unsigned int) d3_ScreenHeight
 		);
 		horizontal_drag_delta = horizontal_drag_scale * horizontal_ratio * 256.0f;
 		vertical_drag_delta = vertical_drag_scale * vertical_ratio * -256.0f;

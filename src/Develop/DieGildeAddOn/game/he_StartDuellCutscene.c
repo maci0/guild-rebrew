@@ -3,7 +3,6 @@
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
 #include "Develop/client_types.h"
-extern char str_DUELL_INTRO_EVENT_DUELLANTEN_HS_00[36];
 extern pos14_7f4c00 gm_GameTime;
 ENTITY_SLOT* gm_LookupEntityRecordById(int id);
 int gm_AddTime(char* sel, int a, int b, int c);
@@ -86,7 +85,7 @@ void he_StartDuellCutscene(char* action)
 				text,
 				0,
 				0x5fa,
-				(int) str_DUELL_INTRO_EVENT_DUELLANTEN_HS_00
+				(int) "_DUELL_INTRO_EVENT_DUELLANTEN_HS_00"
 			);
 		}
 		((HE_ACTION_RECORD*) action)->pending_command_id = cm_SendSetHE(2, action);

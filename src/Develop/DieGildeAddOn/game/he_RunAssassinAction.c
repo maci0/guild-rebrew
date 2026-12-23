@@ -3,11 +3,6 @@
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/client_types.h"
-extern char str_NACHRICHTEN_DOMIZIL_06[24];
-extern char str_NACHRICHTEN_DOMIZIL_09[24];
-extern char str_NACHRICHTEN_DOMIZIL_07[24];
-extern char str_NACHRICHTEN_DOMIZIL_08[24];
-extern char str_ASSASSIN[9];
 extern pos14_7f4c00 gm_GameTime;
 extern char* g_14b5304;
 
@@ -97,7 +92,7 @@ void he_RunAssassinAction(char* e)
 					break;
 				}
 				((HE_ACTION_RECORD*) e)->f_cc.s32 =
-					ch_StartMovement(*(int*) (p + 4), *(int*) (r + 1), -1, 0, 1, str_ASSASSIN);
+					ch_StartMovement(*(int*) (p + 4), *(int*) (r + 1), -1, 0, 1, "ASSASSIN");
 				cm_SendSetHE(1, e);
 				break;
 			}
@@ -140,15 +135,15 @@ void he_RunAssassinAction(char* e)
 			case 1:
 				if (gm_ApplyAssassinDamage((char*) h, (char*) q, ((HE_ACTION_RECORD*) e)->f_c0) != 0) {
 					io_FormatTextBuffer(text, (char*) 0x4004, q->entity_index.u16);
-					he_PostEntityMessage(h->entity_id.s32, -1, text, 1, 0x5fa, str_NACHRICHTEN_DOMIZIL_06);
+					he_PostEntityMessage(h->entity_id.s32, -1, text, 1, 0x5fa, "_NACHRICHTEN_DOMIZIL_06");
 					io_FormatTextBuffer(text, (char*) 0x4006, ((HE_ACTION_RECORD*) e)->f_c0 + 0x4007);
-					he_PostEntityMessage(q->entity_id.s32, -1, text, 1, 0x5fb, str_NACHRICHTEN_DOMIZIL_09);
+					he_PostEntityMessage(q->entity_id.s32, -1, text, 1, 0x5fb, "_NACHRICHTEN_DOMIZIL_09");
 				}
 				else {
 					io_FormatTextBuffer(text, (char*) 0x4005, q->entity_index.u16);
-					he_PostEntityMessage(h->entity_id.s32, -1, text, 1, 0x5fa, str_NACHRICHTEN_DOMIZIL_07);
+					he_PostEntityMessage(h->entity_id.s32, -1, text, 1, 0x5fa, "_NACHRICHTEN_DOMIZIL_07");
 					io_FormatTextBuffer(text, (char*) 0x400a);
-					he_PostEntityMessage(q->entity_id.s32, -1, text, 1, 0x5fb, str_NACHRICHTEN_DOMIZIL_09);
+					he_PostEntityMessage(q->entity_id.s32, -1, text, 1, 0x5fb, "_NACHRICHTEN_DOMIZIL_09");
 				}
 				break;
 			case 2:
@@ -182,7 +177,7 @@ void he_RunAssassinAction(char* e)
 			break;
 		}
 		((HE_ACTION_RECORD*) e)->f_cc.s32 =
-			ch_StartMovement(((HE_ACTION_RECORD*) e)->f_b8, ((HE_ACTION_RECORD*) e)->f_b0, -1, 0, 0, str_ASSASSIN);
+			ch_StartMovement(((HE_ACTION_RECORD*) e)->f_b8, ((HE_ACTION_RECORD*) e)->f_b0, -1, 0, 0, "ASSASSIN");
 		((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(5, e);
 		break;
 	case 5:
@@ -302,7 +297,7 @@ state_minus:
 				g_14b5304,
 				1,
 				0x5fa,
-				str_NACHRICHTEN_DOMIZIL_08
+				"_NACHRICHTEN_DOMIZIL_08"
 			);
 		}
 	}

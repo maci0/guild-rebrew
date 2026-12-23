@@ -9,8 +9,6 @@
 
 extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/game/game_player.h"
-extern char s_68a14c[];
-extern char s_68a130[];
 
 int gm_GetSeason(int*);
 unsigned short* gm_StartFilteredEntitySearch(int, ...);
@@ -93,7 +91,7 @@ void msx_StartLocationTrack(void)
 		}
 		track = msx_StartTrack(group_track_name, 0);
 		tp_msx_CurrentTrack = tp_msx_BackgroundTrack = track;
-		sprintf(msx_LocationTrackLogBuf, s_68a14c, group_track_name);
+		sprintf(msx_LocationTrackLogBuf, "Resuming location-track %s", group_track_name);
 		return;
 	}
 	if (msx_LocationTrackTable[0].kind == 0) {
@@ -132,7 +130,7 @@ void msx_StartLocationTrack(void)
 			}
 			track = msx_StartTrack(group_track_name, 0);
 			tp_msx_CurrentTrack = tp_msx_BackgroundTrack = track;
-			sprintf(msx_LocationTrackLogBuf, s_68a130, group_track_name);
+			sprintf(msx_LocationTrackLogBuf, "Starting location-track %s", group_track_name);
 			return;
 		}
 	}

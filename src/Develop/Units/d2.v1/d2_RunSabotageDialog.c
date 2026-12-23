@@ -1,9 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
-extern float flt_0_05;
-extern char str_misc_perga_rolle[];
-extern char str_sabotage[];
+static const float flt_0_05 = 0.05f;
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d2.v1/d2_gui_window.h"
 
@@ -114,7 +112,7 @@ int d2_RunSabotageDialog(unsigned short* obj, unsigned char* record)
 		d2_ShowModalMessageBox(text, 0);
 		return 0;
 	}
-	dlg = d2_LoadForm(0, 0, (char*) &str_misc_perga_rolle);
+	dlg = d2_LoadForm(0, 0, "misc\\perga_rolle");
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 1);
 	d2_SetOverlayAnimation(0, 0);
@@ -144,9 +142,9 @@ int d2_RunSabotageDialog(unsigned short* obj, unsigned char* record)
 			ev[0x36] = 1;
 			*(int*) (ev + 0x7c) = value;
 			*(int*) (ev + 0x58) = *(int*) (record + 1);
-			cm_SendLogAction((char*) &str_sabotage);
+			cm_SendLogAction("sabotage");
 			cm_SendCopyEntityData(ev);
-			cm_SendTraceEnd((char*) &str_sabotage);
+			cm_SendTraceEnd("sabotage");
 			io_FormatTextBuffer(text2, 0x1701, *(unsigned short*) (record + 0x25), *record * 0xe + 0x48e);
 			d2_ShowModalMessageBox(text2, 0);
 			d2_DialogCloseRequested = 1;

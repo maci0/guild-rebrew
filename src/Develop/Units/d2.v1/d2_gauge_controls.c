@@ -74,7 +74,6 @@ typedef struct {
 
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern char* txt_TextEntries[];
-extern char str_i_s[];
 
 void d2_SetForm(int, int);
 #ifdef REBREW_GOLD
@@ -168,10 +167,10 @@ void d2_UpdateGauge(int eArg, int gArg, int full)
 	((D2_CONTROL_TL*) d2_Controls)[g->icon].associated_object = (char*) e;
 	if (*(int*) (e + 0x174) != 0 && e[0x164] == 0) {
 		if (g->obj[0x165] == rec->role_230) {
-			io_FormatTextBuffer(buf, str_i_s, *(int*) (e + 0x174), 0x1a39);
+			io_FormatTextBuffer(buf, "%i %s", *(int*) (e + 0x174), 0x1a39);
 		}
 		else if (g->obj[0x165] == rec->role_22f) {
-			io_FormatTextBuffer(buf, str_i_s, *(int*) (e + 0x174), 0x1a3a);
+			io_FormatTextBuffer(buf, "%i %s", *(int*) (e + 0x174), 0x1a3a);
 		}
 		d2_SetLabelText(g->value, buf);
 		((D2_CONTROL_TL*) d2_Controls)[g->value].value_06c = 1;

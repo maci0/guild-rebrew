@@ -11,11 +11,7 @@ extern int gm_GameTimeSliceDword;
 extern short gm_GameTimeTailWord;
 
 extern int lpGebaeudePROT;
-extern char str_Sabotage[];
-extern char str_NACHRICHTEN_HS_18[];
-extern char str_NACHRICHTEN_HS_17[];
 extern char ch_PickupAnimName[];
-extern char str_Explosion[];
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 int cm_GetCommandResult(int);
@@ -166,7 +162,7 @@ void he_RunSabotage(void* action)
 			-1,
 			0,
 			1,
-			str_Sabotage
+			"Sabotage"
 		);
 		((HE_ACTION_RECORD*) action_record)->action_state = ((HE_ACTION_RECORD*) action_record)->action_state + 1;
 		return;
@@ -222,7 +218,7 @@ void he_RunSabotage(void* action)
 			-1,
 			0,
 			1,
-			str_Sabotage
+			"Sabotage"
 		);
 		((HE_ACTION_RECORD*) action_record)->action_state = ((HE_ACTION_RECORD*) action_record)->action_state + 1;
 		return;
@@ -272,7 +268,7 @@ void he_RunSabotage(void* action)
 			-1,
 			0,
 			1,
-			str_Sabotage
+			"Sabotage"
 		);
 		*(SABOTAGE_GAME_TIME*) (action_record + 0x52) = *(SABOTAGE_GAME_TIME*) &gm_GameTime;
 		gm_AddTime((action_record + 0x52), 0, 4, 0);
@@ -337,7 +333,7 @@ void he_RunSabotage(void* action)
 						*(int*) (target_building + 1),
 						-1,
 						0,
-						str_NACHRICHTEN_HS_18
+						"_NACHRICHTEN_HS_18"
 					);
 				}
 				gm_TryRecordCrime(
@@ -389,7 +385,7 @@ void he_RunSabotage(void* action)
 			}
 			if (target_entity->entity_state.u8 == 6 || target_entity->entity_state.u8 == 7) {
 				io_FormatTextBuffer(text_buf, 0x1011, target_building);
-				he_PostEntityMessage(target_entity->entity_id.s32, -1, text_buf, 0, 0x5fb, str_NACHRICHTEN_HS_17);
+				he_PostEntityMessage(target_entity->entity_id.s32, -1, text_buf, 0, 0x5fb, "_NACHRICHTEN_HS_17");
 			}
 		advance_action_state:
 			((HE_ACTION_RECORD*) action_record)->action_state = ((HE_ACTION_RECORD*) action_record)->action_state + 1;
@@ -468,7 +464,7 @@ void he_RunSabotage(void* action)
 				return;
 			}
 			if (action_record[0xc2] == 0 && d3_CurrentContextIndex == 0) {
-				n = sb_PrepareVoice(0, str_Explosion);
+				n = sb_PrepareVoice(0, "Explosion");
 				if (n != 0) {
 					d3snd_PlayObjectSound(n, *(int*) (target_building + 0x61), 0x6b, 0x463ea000);
 				}

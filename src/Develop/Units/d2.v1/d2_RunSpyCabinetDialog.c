@@ -12,7 +12,6 @@
 
 #include <string.h>
 extern int d2_WindowMetricsView[1];
-extern char str_KOMMENTARE[11];
 
 typedef struct F8 {
 	int mask;
@@ -40,7 +39,6 @@ struct msg {
 
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern char str_Locations_Domizil_kabinett_spy[31];
 extern pos14_7f4c00 gm_GameTime;
 
 void* d2_OpenTargetPicker(void*, char*, int, int);
@@ -110,7 +108,7 @@ void d2_RunSpyCabinetDialog(int a0)
 	ids[0] = n + 3;
 	ids[1] = n + 5;
 	ids[2] = n + 8;
-	dlg = d2_LoadForm(0, 0, str_Locations_Domizil_kabinett_spy);
+	dlg = d2_LoadForm(0, 0, "Locations\\Domizil\\kabinett_spy");
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 0);
@@ -184,7 +182,7 @@ void d2_RunSpyCabinetDialog(int a0)
 					while (i != -1 && cm_GetCommandStatus(i) == 0) {
 						main_RunFrameLoop(0, 0x20007);
 					}
-					d3snd_PlaySoundEffect(-7, 0, str_KOMMENTARE, 0);
+					d3snd_PlaySoundEffect(-7, 0, "KOMMENTARE", 0);
 					d2_DialogCloseRequested = 1;
 				}
 			}
@@ -208,7 +206,6 @@ void d2_RunSpyCabinetDialog(int a0)
 
 #include <string.h>
 extern int d2_WindowMetricsView[1];
-extern char str_KOMMENTARE[11];
 
 typedef struct F8 {
 	int mask;
@@ -236,7 +233,6 @@ struct msg {
 
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern char str_Locations_Domizil_kabinett_spy[31];
 extern pos14_7f4c00 gm_GameTime;
 
 void* d2_OpenTargetPicker(void*, char*, int, int);
@@ -308,7 +304,7 @@ void d2_RunSpyCabinetDialog(int a0)
 	ids[0] = n + 3;
 	ids[1] = n + 5;
 	ids[2] = n + 8;
-	dlg = d2_LoadForm(0, 0, str_Locations_Domizil_kabinett_spy);
+	dlg = d2_LoadForm(0, 0, "Locations\\Domizil\\kabinett_spy");
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 0);
@@ -382,7 +378,7 @@ void d2_RunSpyCabinetDialog(int a0)
 					while (i != -1 && cm_GetCommandStatus(i) == 0) {
 						main_RunFrameLoop(0, 0x20007);
 					}
-					d3snd_PlaySoundEffect(-7, 0, str_KOMMENTARE, 0);
+					d3snd_PlaySoundEffect(-7, 0, "KOMMENTARE", 0);
 					d2_DialogCloseRequested = 1;
 				}
 			}

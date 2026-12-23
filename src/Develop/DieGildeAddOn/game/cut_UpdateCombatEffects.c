@@ -1,8 +1,8 @@
 #include <math.h>
 
 /* SIZE 0x4 */
-#include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 typedef struct {
@@ -18,8 +18,6 @@ extern int cut_CombatActive;
 extern volatile int gm_GameTicks;
 extern char* ch_ContextCharacters[32];
 
-extern double dbl_0_08;
-
 char* gm_LookupWeaponSpec(int);
 unsigned int cut_RandMod(unsigned int);
 char* gm_GetEquippedCombatGear(char*);
@@ -31,7 +29,6 @@ float gm_CalcEntityFlatDistance(char*, char*);
 char* gm_FindEntitySlot(char*);
 char* gm_LookupEntityRecordIn32SlotTable(int);
 void d3_SetObjectEulerRotation(char*, int, float, int);
-
 
 /* Ages the effect timers of the 32 tracked records, then drives their
    proximity/visibility states against the current selection. */
@@ -73,8 +70,8 @@ void cut_UpdateCombatEffects(void)
 					continue;
 				}
 				d = gm_LookupWeaponSpec(0x16e);
-				t = (int) ((double) (cut_RandMod(((unsigned char) d[6] - (unsigned char) d[5])) + (unsigned char) d[5]
-						   ) *
+				t = (int) ((double) (cut_RandMod(((unsigned char) d[6] - (unsigned char) d[5])) +
+									 (unsigned char) d[5]) *
 						   *(float*) (e + 0x1c) * 0.01);
 				cm_RequestReduceLifespan(*(int*) (e + 4), t, *(unsigned char*) (e + 8));
 			}
@@ -158,7 +155,7 @@ void cut_UpdateCombatEffects(void)
 					o = *(char**) (e + 0x184);
 					s = (char*) *(int*) (o + 0x128);
 					if (s == 0 || (s[9] != 0x2d && s[9] != 0x3a)) {
-						if (dbl_0_08 < fabs(v)) {
+						if (0.08 < fabs(v)) {
 							rot = v * 0.25;
 							s = *(char**) (o + 0x34);
 							d3_SetObjectEulerRotation(
@@ -184,5 +181,3 @@ unsigned char _dpad_7e42e4[28];
 unsigned char _dpad_7e4324[92];
 unsigned char _dpad_7e4384[28];
 #endif
-
-

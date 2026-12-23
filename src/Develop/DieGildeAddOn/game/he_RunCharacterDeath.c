@@ -5,7 +5,6 @@
 #include "Develop/client_types.h"
 extern char gm_GameTime[];
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-extern char str_bewegung_zu_boden_sinken[];
 extern char str_empty[];
 extern int gm_CityEntity;
 
@@ -118,7 +117,7 @@ void he_RunCharacterDeath(char* eventState)
 			ch_CancelActionQueue(obj);
 			p = ch_CreateAction((int) *(char**) (s + 0x184), 0x36, 1);
 			if (p != 0) {
-				memcpy(p + 0xf0, str_bewegung_zu_boden_sinken, 0x19);
+				memcpy(p + 0xf0, "bewegung/zu_boden_sinken", 0x19);
 			}
 		}
 		*(pos14_7f4c00*) (eventState + 0x52) = *(pos14_7f4c00*) gm_GameTime;

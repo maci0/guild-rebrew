@@ -1,11 +1,6 @@
 /* clang-format off */
 #include "Develop/Units/d3/client_lighting.h"
 /* clang-format on */
-extern char str_Pos_6_2f_6_2f_6_2f_Radius_i_s[41];
-extern char str_Pos_6_2f_6_2f_6_2f_Ang_3_2f_3_2f_3_2f_s[57];
-extern char str_Pos_6_2f_6_2f_6_2f_Radius_i_Intensity_i_FallOff[70];
-extern char str_Pos_6_2f_6_2f_6_2f_Ang_3_2f_3_2f_3_2f_Intensity[71];
-extern char str_Pos_6_2f_6_2f_6_2f_Intensity_i_s[44];
 extern int d3_DebugSelectedNode;
 void d3_SetViewport(float, float, float, float, int, int, int, unsigned int, unsigned int);
 int d3_SetActiveCamera(int);
@@ -127,7 +122,7 @@ void d3_RenderSceneCameras(void)
 			case 4:
 				sprintf(
 					formatBuffer,
-					str_Pos_6_2f_6_2f_6_2f_Ang_3_2f_3_2f_3_2f_s,
+					"Pos: [ %6.2f %6.2f %6.2f ] Ang: [ %3.2f %3.2f %3.2f ] %s",
 					(double) *((float*) p + 0x13),
 					(double) *((float*) p + 0x14),
 					(double) *((float*) p + 0x15),
@@ -142,7 +137,7 @@ void d3_RenderSceneCameras(void)
 			case 6:
 				sprintf(
 					formatBuffer,
-					str_Pos_6_2f_6_2f_6_2f_Radius_i_Intensity_i_FallOff,
+					"Pos: [ %6.2f %6.2f %6.2f ] Radius: %i Intensity: %i FallOff: %1.4f %s",
 					(double) *((float*) p + 0x13),
 					(double) *((float*) p + 0x14),
 					(double) *((float*) p + 0x15),
@@ -157,7 +152,7 @@ void d3_RenderSceneCameras(void)
 				displayValue = *((float*) p + 0x1a);
 				sprintf(
 					formatBuffer,
-					str_Pos_6_2f_6_2f_6_2f_Radius_i_s,
+					"Pos: [ %6.2f %6.2f %6.2f ] Radius: %i %s",
 					(double) *((float*) p + 0x13),
 					(double) *((float*) p + 0x14),
 					(double) *((float*) p + 0x15),
@@ -171,7 +166,7 @@ void d3_RenderSceneCameras(void)
 					displayValue = *((float*) p + 0x25);
 					sprintf(
 						formatBuffer,
-						str_Pos_6_2f_6_2f_6_2f_Ang_3_2f_3_2f_3_2f_Intensity,
+						"Pos: [ %6.2f %6.2f %6.2f ] Ang: [ %3.2f %3.2f %3.2f ] Intensity: %i %s",
 						(double) *((float*) p + 0x13),
 						(double) *((float*) p + 0x14),
 						(double) *((float*) p + 0x15),
@@ -187,7 +182,7 @@ void d3_RenderSceneCameras(void)
 				displayValue = *((float*) p + 0x25);
 				sprintf(
 					formatBuffer,
-					str_Pos_6_2f_6_2f_6_2f_Intensity_i_s,
+					"Pos: [ %6.2f %6.2f %6.2f ] Intensity: %i %s",
 					(double) *((float*) p + 0x13),
 					(double) *((float*) p + 0x14),
 					(double) *((float*) p + 0x15),
@@ -200,7 +195,7 @@ void d3_RenderSceneCameras(void)
 				displayValue = *((float*) p + 0x25);
 				sprintf(
 					formatBuffer,
-					str_Pos_6_2f_6_2f_6_2f_Ang_3_2f_3_2f_3_2f_Intensity,
+					"Pos: [ %6.2f %6.2f %6.2f ] Ang: [ %3.2f %3.2f %3.2f ] Intensity: %i %s",
 					(double) *((float*) p + 0x13),
 					(double) *((float*) p + 0x14),
 					(double) *((float*) p + 0x15),

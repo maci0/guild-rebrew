@@ -28,7 +28,6 @@ int d2_RunWerbungSelectDialog(char* a0);
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern char str_privillegien_werbung2[22];
 extern pos14_7f4c00 gm_GameTime;
 
 /* ADDRESS: GOLDTL 0x005d3120 */
@@ -98,7 +97,7 @@ int d2_RunCourtshipDialog(int entity, int* request)
 	if (mode == 1) {
 		return d2_RunWerbungSelectDialog((char*) entity, request);
 	}
-	h = d2_LoadForm(0, 0, str_privillegien_werbung2);
+	h = d2_LoadForm(0, 0, "privillegien\\werbung2");
 	d2_CenterDialogWindows(h);
 	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(h, 1);
@@ -164,7 +163,7 @@ int d2_RunCourtshipDialog(int entity, int* request)
 						if (!(f > 0.0f)) {
 							f = 0.0f;
 						}
-						v = (f * flt_3_0 + flt_0_5);
+						v = (f * 3.0f + 0.5f);
 					}
 					if (v > 0) {
 						if (v < 3) {

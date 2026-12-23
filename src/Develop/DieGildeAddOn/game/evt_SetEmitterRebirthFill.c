@@ -1,5 +1,4 @@
 extern char* evt_CurrentScript;
-extern char str_SetEmitterRebirthFill_invalid_handle[];
 
 /* SIZE 0xcd */
 typedef struct {
@@ -21,7 +20,7 @@ int evt_SetEmitterRebirthFill(S410600** objectRef, char* flag)
 		evt_LogScriptError(
 			evt_CurrentScript,
 			*(int*) (evt_CurrentScript + 0x118),
-			str_SetEmitterRebirthFill_invalid_handle
+			"SetEmitterRebirthFill: invalid handle..."
 		);
 		return 0;
 	}

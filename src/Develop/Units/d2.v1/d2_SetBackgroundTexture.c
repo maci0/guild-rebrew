@@ -4,7 +4,6 @@
 
 #include <stdio.h>
 extern Win_1015f40 d2_Windows[0x60];
-extern char s_67d54c[];
 
 void d3_SafeReleaseSceneResource(void* tex);
 void* d3_LoadTextureWithDefaultTint(const char* name, int force_full_resolution);
@@ -32,7 +31,7 @@ void d2_SetBackgroundTexture(const char* name, int win)
 	if (name && *name) {
 		w->tex = d3_LoadTextureWithDefaultTint(name, 1);
 		if (!w->tex) {
-			sprintf(msg, s_67d54c);
+			sprintf(msg, "d2_SetBackgroundTexture(): Could not open %s.BMP name");
 			ReportMessage(msg);
 		}
 		w->alpha = 0.5f;

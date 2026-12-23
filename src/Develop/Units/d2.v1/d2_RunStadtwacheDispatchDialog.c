@@ -36,7 +36,6 @@ void* memset(void*, int, unsigned int);
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 /* clang-format on */
-extern char s_6ab348[];
 
 int d2_ShowModalMessageBox(int, int);
 int d2_LoadForm(int, int, char*);
@@ -80,7 +79,7 @@ int d2_RunStadtwacheDispatchDialog(int unused, char* param)
 		d2_ShowModalMessageBox(g_14abc98, 0);
 		return 0;
 	}
-	dlg = d2_LoadForm(0, 0, s_6ab348);
+	dlg = d2_LoadForm(0, 0, "LOCATIONS\\STADTWACHE\\STANDARD");
 	d2_CenterDialogWindows(dlg);
 	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(dlg, 1);

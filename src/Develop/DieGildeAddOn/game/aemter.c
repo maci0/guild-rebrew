@@ -69,7 +69,6 @@ int amt_IsNextRoleStep(unsigned char* entity, int role);
 #if !defined(REBREW_SERVER)
 extern char g_68de84[];
 extern char str_empty[];
-extern float flt_1_0;
 extern char* gm_CityEntity;
 
 typedef struct {
@@ -248,8 +247,6 @@ int cm_RequestAllocSpieler(char, int, int, short, int, char, char, char);
 #endif
 
 #if !defined(REBREW_SERVER)
-extern char str_sgebaeude_s_ogr[];
-extern char str_amt_calc_zuenfte_could_not_find_a_free_place[];
 
 typedef struct {
 	int x0;
@@ -3938,7 +3935,6 @@ extern char* g_entity_type_table;
 #if defined(REBREW_GOLD)
 #define GUILD_ENTITY_BASE ((int) g_slot_table)
 #define GUILD_BUILDING_PROTOS g_entity_type_table
-#define GUILD_PREFIX_DWORD (*(int*) "gb_")
 #define GUILD_ASSET_FORMAT ((char*) "%sgebaeude/*%s.ogr")
 #define GUILD_ASSET_ROOT ((char*) d3_GroupsPath)
 #define GUILD_DATE_DWORD gm_CurrentYear
@@ -3948,11 +3944,10 @@ extern char* g_entity_type_table;
 #else
 #define GUILD_ENTITY_BASE ((int) gm_EntitySlotTable)
 #define GUILD_BUILDING_PROTOS lpGebaeudePROT
-#define GUILD_PREFIX_DWORD str_gb_prefix
-#define GUILD_ASSET_FORMAT str_sgebaeude_s_ogr
+#define GUILD_ASSET_FORMAT "%sgebaeude/*%s.ogr"
 #define GUILD_ASSET_ROOT d3_GroupsPath
 #define GUILD_DATE_DWORD gm_GameTime.a
-#define GUILD_NO_PLOT str_amt_calc_zuenfte_could_not_find_a_free_place
+#define GUILD_NO_PLOT "amt_calc_zuenfte(): could not find a free place..."
 #define GUILD_OFFICE_START ((char*) amt_OfficeSlots + 0x360)
 #define GUILD_OFFICE_END ((int) amt_OfficeSlots)
 #endif
@@ -4075,7 +4070,7 @@ void amt_calc_zuenfte(unsigned int kind)
 					d3_TransformPoint(rec, (float*) (rec + 0x4c), info.position);
 					d3_ComputeObjectYawToTarget(rotation, (int) rec);
 					d3_SelectSceneContext((int) found, 1);
-					cand[0] = (unsigned int) GUILD_PREFIX_DWORD;
+					strcpy((char*) cand, "gb_");
 					strcat((char*) cand, rowbase + 1);
 					strupr((char*) cand + 2);
 					sprintf(buf, GUILD_ASSET_FORMAT, GUILD_ASSET_ROOT, (char*) cand);
@@ -4639,10 +4634,10 @@ found:
 	}
 	t = gm_GetEntitySkill(self, 2);
 	if (packet[2] == 1) {
-		scale = (float) (gm_RandomFloat01() + flt_1_0) * t * 0.4f + 1.2f;
+		scale = (float) (gm_RandomFloat01() + 1.0f) * t * 0.4f + 1.2f;
 	}
 	else {
-		scale = *(double*) &dbl_1_0_alt - ((float) (gm_RandomFloat01() + flt_1_0) * t * 0.3f + 0.2);
+		scale = *(double*) &dbl_1_0_alt - ((float) (gm_RandomFloat01() + 1.0f) * t * 0.3f + 0.2);
 	}
 
 	e = (slot80*) gm_FindSlotById(gm_ActiveTownIndex, v20);

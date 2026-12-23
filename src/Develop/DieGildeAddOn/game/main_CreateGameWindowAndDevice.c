@@ -28,12 +28,6 @@ extern int d2_MainHwnd;
 #endif
 /* clang-format on */
 extern char d2_FormsPath[256];
-extern char str_D3D8_1_failed[15];
-extern char str_forms[7];
-extern char str_gilde_add_on_s_gfx[20];
-extern char str_objects[9];
-extern char str_textures[10];
-extern char str_project_game[15];
 extern HWND main_GameWindow;
 
 #if defined(REBREW_GOLD)
@@ -201,7 +195,7 @@ int main_CreateGameWindowAndDevice(int mode)
 	sprintf(d2_FormsPath, "forms\\");
 	d3_ApplyGraphicsOptions();
 	sprintf(text, "gilde_add_on_%s.gfx", main_IniLanguage);
-	if (!d2_Open(main_GameWindow, main_ScreenWidth, main_ScreenHeight, str_project_game, text)) {
+	if (!d2_Open(main_GameWindow, main_ScreenWidth, main_ScreenHeight, "\\project\\game\\", text)) {
 		return 0;
 	}
 	d2_MainHwnd = (int) main_GameWindow;
@@ -328,7 +322,7 @@ int main_CreateGameWindowAndDevice(int topmost)
 	g.f7c = (512.0 / (640.0 / (double) (unsigned int) main_ScreenWidth));
 	d3_EnumerateDisplayAdapters(main_ScreenWidth, main_ScreenHeight, topmost == 1);
 	if (!d3_CreateGraphicsDevice((HWND) main_GameWindow, (void*) d3_SelectDisplayMode, topmost == 1, 1)) {
-		ReportMessage(str_D3D8_1_failed);
+		ReportMessage("D3D8.1 failed!");
 		d3_ClearDisplayAdapterList();
 		m_ShutdownAllocator();
 		ShutdownClientLogAndErrorHandler();
@@ -355,15 +349,15 @@ int main_CreateGameWindowAndDevice(int topmost)
 		io_InitDirectInputMouse((HWND) main_GameWindow, main_Instance, 6);
 	}
 	gm_ApplyGameSettings();
-	d3_SetTextureRootPath(str_textures);
+	d3_SetTextureRootPath((int) "textures/");
 	strcpy(d3_AnimationBaseDir, "animations/");
-	d3_SetObjectBasePath(str_objects);
+	d3_SetObjectBasePath((int) "objects/");
 	strcpy(d3_GroupsPath, "groups/");
 	strcpy(evt_ScriptPath, "scripts/");
-	sprintf(d2_FormsPath, str_forms);
+	sprintf(d2_FormsPath, "forms\\");
 	d3_ApplyGraphicsOptions();
-	sprintf(text, str_gilde_add_on_s_gfx, main_IniLanguage);
-	if (!d2_Open((HWND) main_GameWindow, main_ScreenWidth, main_ScreenHeight, str_project_game, text)) {
+	sprintf(text, "gilde_add_on_%s.gfx", main_IniLanguage);
+	if (!d2_Open((HWND) main_GameWindow, main_ScreenWidth, main_ScreenHeight, "\\project\\game\\", text)) {
 		return 0;
 	}
 	d2_MainHwnd = (int) main_GameWindow;

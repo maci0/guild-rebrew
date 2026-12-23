@@ -1,6 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern char str_berufe_meisterbrief_1[];
 int d2_LoadForm(int, int, char*);
 void d2_CenterDialogWindows(int);
 void d2_SetForm(int, int);
@@ -18,7 +17,7 @@ void d2_ShowMeisterbriefDialog(void)
 {
 	int h;
 
-	h = d2_LoadForm(0, 0, str_berufe_meisterbrief_1);
+	h = d2_LoadForm(0, 0, "berufe\\_meisterbrief_1");
 	d2_SetForm(h, 0);
 	d2_InitWindowBounds(d2_CurrentWindowId);
 	d2_CenterDialogWindows(h);

@@ -1,6 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern float d3snd_VoiceVolumeScale;
-extern float flt_127_0;
 
 int d3snd_PrepareVoiceSample(int code, int bank, char* text, int variation);
 void sb_StartVoice(int, int, int);
@@ -21,7 +20,7 @@ int d3snd_PlaySoundEffect(int sound_code, int sample_bank, int sample_text, int 
 	voice_handle = d3snd_PrepareVoiceSample(sound_code, sample_bank, (char*) sample_text, variation);
 	if (voice_handle != 0) {
 		sb_StartVoice(voice_handle, 0, 0);
-		sb_SetVoiceVolume(voice_handle, (flt_127_0 * d3snd_VoiceVolumeScale));
+		sb_SetVoiceVolume(voice_handle, (127.0f * d3snd_VoiceVolumeScale));
 	}
 	return voice_handle;
 }

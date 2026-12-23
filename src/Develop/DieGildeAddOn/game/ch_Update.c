@@ -7,9 +7,6 @@ int d3_ActiveScene = (int) d3_Universes;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
 extern char tp_ch_PathGrid[];
-extern char str_sitzend_sitz_newnoise[];
-extern char str_stehen_stehen_newnoise[];
-extern char str_ch_Update_invalid_c_universe[];
 
 void ch_BackupGrid(char* m);
 /* clang-format off */
@@ -105,7 +102,7 @@ int ch_Update(void)
 			if ((f & 0x1000) != 0 && (f & 2) == 0 &&
 				(*(*(char**) (*(char**) (*p + 0x34) + 0x1ec) + CH_UPDATE_FLAG_OFF) & 0x40) == 0) {
 				if ((f & 0x10) != 0) {
-					ch_AttachAni(*p, str_sitzend_sitz_newnoise, 0);
+					ch_AttachAni(*p, "sitzend/sitz_newnoise", 0);
 					if (*(char**) (*p + 0x70) != 0) {
 						*(*(char**) (*p + 0x70) + 0x6c) = 0;
 						*(*(char**) (*p + 0x70) + 0x6d) &= 0xef;
@@ -116,7 +113,7 @@ int ch_Update(void)
 					}
 				}
 				else {
-					ch_AttachAni(*p, str_stehen_stehen_newnoise, 0);
+					ch_AttachAni(*p, "stehen/stehen_newnoise", 0);
 					if (*(char**) (*p + 0x70) != 0) {
 						*(*(char**) (*p + 0x70) + 0x6c) = 0;
 						*(*(char**) (*p + 0x70) + 0x6d) &= 0xef;
@@ -129,7 +126,7 @@ int ch_Update(void)
 			}
 		}
 		if (*p != 0 && *(int*) (*p + 0x88) != *(int*) (*(char**) (*p + 0x34) + CH_UPDATE_SCENE_OFF)) {
-			ReportMessage(str_ch_Update_invalid_c_universe);
+			ReportMessage("ch_Update(): invalid c->universe!");
 		}
 	}
 	ch_UpdateFades();

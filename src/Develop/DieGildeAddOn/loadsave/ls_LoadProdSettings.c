@@ -1,7 +1,5 @@
 #include "Develop/Units/m_alloc/hp_prod_entry.h"
 
-extern char s_6ab408[];
-
 void ls_FreeProdSettings(void);
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"
 char* m_alloc(int, char*);
@@ -27,7 +25,7 @@ int ls_LoadProdSettings(void* fh)
 		char* newEntry;
 		int blockFillByteCount;
 
-		newEntry = m_alloc(0x4c, s_6ab408);
+		newEntry = m_alloc(0x4c, "hp_LoadProdSetting");
 		if (newEntry == 0) {
 			goto fail;
 		}

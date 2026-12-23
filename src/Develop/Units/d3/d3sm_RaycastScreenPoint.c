@@ -4,8 +4,6 @@
 
 #include <math.h>
 
-extern double dbl_0_0001f;
-
 float* __stdcall D3DXMatrixTranspose(float* out, const float* in);
 
 typedef struct {
@@ -46,7 +44,7 @@ char d3sm_RaycastScreenPoint(char* e, int gx, int gy, int* ox, int* oy)
 	p.x = p.x / *(float*) (e + 0x10);
 	p.y = p.y / *(float*) (e + 0x14);
 	p.z = p.z / *(float*) (e + 0x18);
-	if (fabs(p.x) < dbl_0_0001f && fabs(p.z) < dbl_0_0001f) {
+	if (fabs(p.x) < 0.0001f && fabs(p.z) < 0.0001f) {
 		ix = (int) o.x;
 		iz = (int) o.z;
 		if (p.y > flt_0_0) {

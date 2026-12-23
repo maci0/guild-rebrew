@@ -8,8 +8,6 @@
 #pragma pack(pop)
 
 extern pos14_7f4c00 gm_GameTime;
-extern char str_NACHRICHTEN_NEU_04[];
-extern char str_NACHRICHTEN_HS_21[];
 
 ENTITY_SLOT* gm_LookupEntityRecordById(int id);
 void gm_AddTime(pos14_7f4c00* s, int hours_to_add, int minutes_to_add, int seconds_to_add);
@@ -59,7 +57,7 @@ void he_StartDuellChallenge(char* t)
 		((HE_ACTION_RECORD*) t)->f_58 = 0;
 		if (secondEntity->entity_state.c == 6 || secondEntity->entity_state.c == 7) {
 			io_FormatTextBuffer(buf, 0x1e18, firstEntity->entity_index.u16);
-			he_PostEntityMessage(secondEntity->entity_id.s32, -1, buf, 0, 0x5fb, str_NACHRICHTEN_NEU_04);
+			he_PostEntityMessage(secondEntity->entity_id.s32, -1, buf, 0, 0x5fb, "_NACHRICHTEN_NEU_04");
 		}
 		impactValue = -4;
 	}
@@ -69,7 +67,7 @@ void he_StartDuellChallenge(char* t)
 		impactValue = -2;
 		if (secondEntity->entity_state.c == 6 || secondEntity->entity_state.c == 7) {
 			io_FormatTextBuffer(buf, 0x1d5b, firstEntity->entity_index.u16, firstEntity->entity_index.u16);
-			he_PostEntityMessage(secondEntity->entity_id.s32, -1, buf, 0, 0x5fb, str_NACHRICHTEN_HS_21);
+			he_PostEntityMessage(secondEntity->entity_id.s32, -1, buf, 0, 0x5fb, "_NACHRICHTEN_HS_21");
 		}
 		id = -1;
 		if (firstEntity->current_building.p != 0) {

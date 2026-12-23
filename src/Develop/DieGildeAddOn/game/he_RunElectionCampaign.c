@@ -12,7 +12,6 @@
 
 extern pos14_7f4c00 gm_GameTime;
 extern int gm_CityEntity;
-extern char str_stammtisch_clear_HE[];
 
 void he_FreeAction(char*);
 int cm_GetCommandStatus(int);
@@ -104,9 +103,9 @@ void he_RunElectionCampaign(char* o)
 		loc[0] = 0x636c6572;
 		loc[1] = none;
 		loc[2] = *(int*) (action + 1);
-		cm_SendLogAction(str_stammtisch_clear_HE);
+		cm_SendLogAction("stammtisch clear HE");
 		cm_RequestJoinLeaveElection(loc);
-		cm_SendTraceEnd(str_stammtisch_clear_HE);
+		cm_SendTraceEnd("stammtisch clear HE");
 		*(int*) (o + 0xc0) = *(int*) (o + 0xc0) + 1;
 	}
 	*(pos14_7f4c00*) (o + 0x52) = gm_GameTime;

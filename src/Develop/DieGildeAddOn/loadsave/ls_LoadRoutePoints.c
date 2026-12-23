@@ -2,7 +2,6 @@
 #include "Develop/DieGildeAddOn/game/route_point.h"
 
 #include <string.h>
-extern char str_rt_load[8];
 typedef struct LS_SAVED_ROUTE_POINT {
 	int owner_entity_id;
 	int target_table_id;
@@ -18,7 +17,7 @@ void m_FreeTracked(void* p);
 OBJECT_INSTANCE* gm_FindRecordById(int id);
 
 #if defined(REBREW_GOLDDETL)
-#define LS_ROUTE_ALLOC_TAG str_rt_load
+#define LS_ROUTE_ALLOC_TAG "rt_load"
 #elif defined(REBREW_GOLD)
 #define LS_ROUTE_ALLOC_TAG "rt_load"
 #else

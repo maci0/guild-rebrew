@@ -4,10 +4,6 @@
 #include <windows.h>
 #include "Develop/Units/m_alloc/m_alloc.h"
 /* clang-format on */
-extern char str_rt[3];
-extern char str_Error[6];
-extern char str_line_comment[3];
-extern char str_hash_include[9];
 extern char str_empty[];
 extern char* txt_TextBuffer;
 extern int txt_EntryCount;
@@ -39,9 +35,9 @@ int txt_LoadTextDefinitionList(const char* path)
 	else {
 		txt_TextSourceDir[0] = str_empty[0];
 	}
-	stream = fopen(path, str_rt);
+	stream = fopen(path, "rt");
 	if (stream == 0) {
-		MessageBoxA(0, "Could not open Textfiledefinition!", str_Error, 0x30);
+		MessageBoxA(0, "Could not open Textfiledefinition!", "Error", 0x30);
 		m_FreeTracked(*(void**) &txt_TextBuffer);
 		*(void**) &txt_TextBuffer = 0;
 		return 0;
@@ -49,8 +45,8 @@ int txt_LoadTextDefinitionList(const char* path)
 	do {
 		memset(line, 0, sizeof(line));
 		fgets(line, 200, stream);
-		if (strstr(line, str_line_comment) == 0) {
-			start = strstr(line, str_hash_include);
+		if (strstr(line, "//") == 0) {
+			start = strstr(line, "#include");
 			if (start != 0) {
 				start = strchr(start, '"');
 				if (start == 0) {

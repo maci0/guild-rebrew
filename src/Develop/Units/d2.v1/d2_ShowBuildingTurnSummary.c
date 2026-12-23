@@ -13,9 +13,6 @@ typedef struct {
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 /* clang-format on */
 extern char* d2_CurrentWindow;
-extern char s_6a4320[];
-extern char s_6a4310[];
-extern char s_6a4304[];
 
 int d2_LoadForm(int, int, char*);
 void d2_CenterDialogWindows(int);
@@ -38,17 +35,17 @@ void d2_ShowBuildingTurnSummary(unsigned char* a)
 	int dlg;
 
 	t = &((Shop*) lpGebaeudePROT)[a[0]];
-	dlg = d2_LoadForm(0x3c, 0, s_6a4320);
+	dlg = d2_LoadForm(0x3c, 0, "Runden\\Spielerrunde_Ende_geb");
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 1);
 	*(int*) (d2_CurrentWindow + 0x28c) = 0x56;
 	gm_GetBuildingTypeCategory(a[0]);
 	gm_CalcBuildingRoundBalance(a, gm_LocalPlayerSlot, st);
 	if (a[5] != 0) {
-		io_AppendText((char*) ((int) s_6a4310), a[0] * 14 + 0x48e, a + 5);
+		io_AppendText("$A$Z%1s >%s<$2A", a[0] * 14 + 0x48e, a + 5);
 	}
 	else {
-		io_AppendText((char*) ((int) s_6a4304), a[0] * 14 + 0x48e);
+		io_AppendText("$A$Z%1s$2A", a[0] * 14 + 0x48e);
 	}
 	io_AppendText((char*) (0xa3), gm_GetEntityMood(a));
 	if (st[0] != 0) {

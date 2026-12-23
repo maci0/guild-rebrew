@@ -36,8 +36,6 @@ extern pos14_7f4c00 gm_GameTime;
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_player.h"
 /* clang-format on */
-extern char s_6ad434[];
-extern char s_6811b0[];
 extern int g_14b5ac0;
 extern int g_14b5ac4;
 extern int g_14b5ac8;
@@ -70,13 +68,13 @@ void d2_OpenBlutracheDialog(char* e)
 	int i;
 
 	d2_InitPlayerBar(e, 0);
-	dlg = d2_LoadForm(0, 0, s_6ad434);
+	dlg = d2_LoadForm(0, 0, "Locations\\zigeuner\\blutrache");
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 0);
 	d2_InitWindowBounds(d2_CurrentWindowId);
 	d2_SetForm(dlg, 1);
-	io_AppendText((char*) ((int) s_6811b0));
+	io_AppendText("$C");
 	io_AppendText((char*) (0x41e7), 0x41e6, 0xed6);
 	d2_SetForm(dlg, 3);
 	d2_CreateButtonRow(d2_CurrentWindowId, 0, ids, 2, g_14b5ac0, g_14b5ac4);

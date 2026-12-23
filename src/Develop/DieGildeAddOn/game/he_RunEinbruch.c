@@ -11,7 +11,6 @@ extern char str_empty;
 #if defined(REBREW_GOLD)
 extern unsigned short gm_GameTimeHour;
 #endif
-extern double dbl_0_35;
 extern int d2_ObjektNameTable[];
 extern int gm_GameTime;
 
@@ -399,7 +398,7 @@ void he_RunEinbruch(char* aktions_rec)
 			zeiger_x = (char*) ((char*) &gm_EntitySlotTable + durchsuchtes_gebaeude->slot_index.u16 * 0x21c);
 			menge = gm_GetBuildingTechEffect((char*) durchsuchtes_gebaeude, 7, 1);
 			*(float*) &menge = (float) menge * flt_0_01;
-			erfolg_flag = gm_RandomFloat01() < (zufalls_float - *(float*) &menge * dbl_0_35);
+			erfolg_flag = gm_RandomFloat01() < (zufalls_float - *(float*) &menge * 0.35);
 		}
 		else {
 			erfolg_flag = 0;

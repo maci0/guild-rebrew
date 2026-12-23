@@ -1,9 +1,8 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_projectile_entry.h"
 extern char* tp_ch_PathGrid[];
-extern float flt_inv_148;
+static const float flt_inv_148 = 0.006756757f;
 extern float flt_1_2;
-extern float flt_9_81;
 extern float flt_inches_per_meter;
 extern float d3_ProjectileTimeScale;
 char d3sm_3D2SuperMap(int, float*, int*, int*, float*);
@@ -22,7 +21,7 @@ int d3_StepProjectile(D3_PROJECTILE_ENTRY* obj)
 	float force[4];
 	int map, n, remain, x, y, nx, ny, hit;
 	float height;
-	gravity = flt_9_81 * flt_inv_148;
+	gravity = 9.81f * flt_inv_148;
 	map = (int) tp_ch_PathGrid[0];
 	if (obj_local->f_5c != 1) {
 		return 0;
@@ -38,17 +37,17 @@ int d3_StepProjectile(D3_PROJECTILE_ENTRY* obj)
 		((obj_local->f_40 > 0.0f) ? flt_1_0 : flt_neg_1_0) * (obj_local->f_40 * obj_local->f_40 * obj_local->f_50);
 	force[0] *= d3_ProjectileTimeScale;
 	force[0] *= flt_1_2;
-	force[0] *= flt_0_5;
+	force[0] *= 0.5f;
 	force[1] =
 		((obj_local->f_44 > 0.0f) ? flt_1_0 : flt_neg_1_0) * (obj_local->f_50 * obj_local->f_44 * obj_local->f_44);
 	force[1] *= d3_ProjectileTimeScale;
 	force[1] *= flt_1_2;
-	force[1] *= flt_0_5;
+	force[1] *= 0.5f;
 	force[2] =
 		((obj_local->f_48 > 0.0f) ? flt_1_0 : flt_neg_1_0) * (obj_local->f_48 * obj_local->f_48 * obj_local->f_50);
 	force[2] *= d3_ProjectileTimeScale;
 	force[2] *= flt_1_2;
-	force[half_axis] *= flt_0_5;
+	force[half_axis] *= 0.5f;
 	inv = flt_1_0 / obj_local->f_54;
 	initial[0] = (inv * force[0]) * flt_inv_148;
 	initial[1] = (inv * force[1]) * flt_inv_148;
@@ -59,17 +58,17 @@ int d3_StepProjectile(D3_PROJECTILE_ENTRY* obj)
 				   (obj_local->velocityX * obj_local->velocityX * obj_local->f_50);
 		force[0] *= d3_ProjectileTimeScale;
 		force[0] *= flt_1_2;
-		force[0] *= flt_0_5;
+		force[0] *= 0.5f;
 		force[1] = ((obj_local->velocityY > 0.0f) ? flt_1_0 : flt_neg_1_0) *
 				   (obj_local->velocityY * obj_local->velocityY * obj_local->f_50);
 		force[1] *= d3_ProjectileTimeScale;
 		force[1] *= flt_1_2;
-		force[1] *= flt_0_5;
+		force[1] *= 0.5f;
 		force[2] = ((obj_local->velocityZ > 0.0f) ? flt_1_0 : flt_neg_1_0) *
 				   (obj_local->velocityZ * obj_local->velocityZ * obj_local->f_50);
 		force[scale_axis] *= d3_ProjectileTimeScale;
 		force[drag_axis] *= flt_1_2;
-		force[2] *= flt_0_5;
+		force[2] *= 0.5f;
 		inv = flt_1_0 / obj_local->f_54;
 		step[0] = (inv * force[0]) * flt_inv_148;
 		step[1] = (inv * force[1]) * flt_inv_148;
@@ -97,7 +96,7 @@ int d3_StepProjectile(D3_PROJECTILE_ENTRY* obj)
 			obj_local->f_58.f32 =
 				(obj_local->velocityZ * obj_local->velocityZ + obj_local->velocityY * obj_local->velocityY +
 				 obj_local->velocityX * obj_local->velocityX) *
-				obj_local->f_54 * flt_0_5;
+				obj_local->f_54 * 0.5f;
 			return 0;
 		}
 		obj_local->positionX = next[0];

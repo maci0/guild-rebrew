@@ -17,8 +17,6 @@ typedef struct Query {
 
 extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char str_Spionage[];
-extern char str_SPIONAGE[];
 
 unsigned char* gm_LookupEntityRecordById(int id);
 unsigned short gm_RandomMod(int);
@@ -117,9 +115,9 @@ void he_InitSpionage(char* u)
 	else if (p[2] == 6 || p[2] == 7 || count < 8) {
 		close = 1;
 	}
-	cm_SendLogAction(str_Spionage);
+	cm_SendLogAction("Spionage");
 	if (close != 0) {
-		((HE_ACTION_RECORD*) u)->f_d8 = cm_SendAllocCharacter(0x11, o->entity_id.s32, -1, 0, 0, 0, str_SPIONAGE);
+		((HE_ACTION_RECORD*) u)->f_d8 = cm_SendAllocCharacter(0x11, o->entity_id.s32, -1, 0, 0, 0, "SPIONAGE");
 		r = cm_SendSetHE(0, u);
 	}
 	else {
@@ -127,5 +125,5 @@ void he_InitSpionage(char* u)
 		r = cm_SendSetHE(4, u);
 	}
 	((HE_ACTION_RECORD*) u)->pending_command_id = r;
-	cm_SendTraceEnd(str_Spionage);
+	cm_SendTraceEnd("Spionage");
 }

@@ -1,5 +1,3 @@
-extern char str_Too_many_locals[];
-extern char str_Stack_Overflow[];
 #include "Develop/DieGildeAddOn/game/evt_script_record.h"
 
 #include <string.h>
@@ -30,11 +28,7 @@ char* evt_AllocateLocalVariable(char* obj, int mode, int size, char* name)
 		i++;
 		slot++;
 	} while (i < 8);
-	evt_LogScriptError(
-		obj,
-		*(int*) &(((EVT_SCRIPT_RECORD*) (obj))->skript_text_zeiger.p) - 1,
-		(char*) &str_Too_many_locals
-	);
+	evt_LogScriptError(obj, *(int*) &(((EVT_SCRIPT_RECORD*) (obj))->skript_text_zeiger.p) - 1, "Too many locals!");
 	goto done;
 found:
 	if (mode == 1) {
@@ -76,11 +70,7 @@ found:
 	sz = sz * size + 0x30;
 	*(int*) (obj + 0xc38) += sz;
 	if (*(unsigned int*) (obj + 0xc38) > *(unsigned int*) (obj + 0xc34) + 0x400) {
-		evt_LogScriptError(
-			obj,
-			*(int*) &(((EVT_SCRIPT_RECORD*) (obj))->skript_text_zeiger.p),
-			(char*) &str_Stack_Overflow
-		);
+		evt_LogScriptError(obj, *(int*) &(((EVT_SCRIPT_RECORD*) (obj))->skript_text_zeiger.p), "Stack Overflow!");
 		evt_RequestScriptExit(obj);
 	}
 	*(char**) (*(char**) (obj + 0xc28) + 0x10 + i * 4) = rec;

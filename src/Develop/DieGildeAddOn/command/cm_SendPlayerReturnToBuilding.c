@@ -3,7 +3,6 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
-extern char str_dummy_EINGANG[];
 extern char str_empty[];
 
 /* ADDRESS: GOLDTL 0x0057f9a0 */
@@ -40,7 +39,7 @@ void cm_SendPlayerReturnToBuilding(int unused)
 		return;
 	}
 	if (he_GetEntityReturnTarget((char*) slot, &posX, &posY)) {
-		cm_RequestChrMoveToUniverse(slot->entity_id.s32, posX, posY, str_dummy_EINGANG);
+		cm_RequestChrMoveToUniverse(slot->entity_id.s32, posX, posY, "dummy_EINGANG");
 		cm_RequestChrWalkToDummy(slot->entity_id.s32, posX, posY, str_empty);
 	}
 }

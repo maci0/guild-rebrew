@@ -7,26 +7,6 @@
 #include <string.h>
 #include <windows.h>
 
-extern char str_MAIN_PLAYER_SPECS[];
-extern char str_NUM_OF_PLAYER_PROTOTYPES[];
-extern char str_ahm_AllocPlayerPrototypes[];
-extern char str_PLR_li[];
-extern char str_ATTR0[];
-extern char str_ATTR1[];
-extern char str_ATTR2[];
-extern char str_ATTR3[];
-extern char str_ATTR4[];
-extern char str_20[];
-extern char str_ATTR5[];
-extern char str_ob_NULL[];
-extern char str_42[];
-extern char str_NUM_OF_RECIPES_PROTOTYPES[];
-extern char str_MAIN_RECIPES_SPECS[];
-extern char str_ahm_AllocRecipePrototypes[];
-extern char str_RCP_li[];
-extern char str_50[];
-extern char str_25[];
-extern char str_RCPID[];
 extern char s_6b5c60[];
 
 extern ALCHEMY_PLAYER_PROTOTYPE* ahm_PlayerPrototypes;
@@ -53,7 +33,7 @@ int ahm_LoadAlchemyDataIni(void)
 	p = strrchr(path, 0x5c);
 	p[1] = 0;
 	strcat(path, "alchemy_data.ini");
-	GetPrivateProfileStringA(str_MAIN_PLAYER_SPECS, str_NUM_OF_PLAYER_PROTOTYPES, s_6b5c60, out, 0x100, path);
+	GetPrivateProfileStringA("MAIN_PLAYER_SPECS", "NUM_OF_PLAYER_PROTOTYPES", s_6b5c60, out, 0x100, path);
 	ahm_PlayerPrototypeCount = atoi(out);
 	if (ahm_PlayerPrototypeCount <= 0) {
 		goto drop_first;
@@ -62,39 +42,39 @@ int ahm_LoadAlchemyDataIni(void)
 		m_FreeTracked(ahm_PlayerPrototypes);
 		ahm_PlayerPrototypes = 0;
 	}
-	ahm_PlayerPrototypes = m_alloc(ahm_PlayerPrototypeCount * 0xc, str_ahm_AllocPlayerPrototypes);
+	ahm_PlayerPrototypes = m_alloc(ahm_PlayerPrototypeCount * 0xc, "ahm_AllocPlayerPrototypes");
 	if (ahm_PlayerPrototypes == 0) {
 		goto drop_second;
 	}
 
 	for (i = 0; i < ahm_PlayerPrototypeCount; i++) {
-		sprintf(app, str_PLR_li, i);
-		GetPrivateProfileStringA(app, str_ATTR0, str_42, out, 0x100, path);
+		sprintf(app, "PLR_%li", i);
+		GetPrivateProfileStringA(app, "ATTR0", "42", out, 0x100, path);
 		v = atoi(out);
 		v = v <= 0 ? 0 : v;
 		ahm_PlayerPrototypes[i].essence_0 = (v >= 0xfc ? 0xfc : v);
-		GetPrivateProfileStringA(app, str_ATTR1, str_42, out, 0x100, path);
+		GetPrivateProfileStringA(app, "ATTR1", "42", out, 0x100, path);
 		v = atoi(out);
 		v = v <= 0 ? 0 : v;
 		ahm_PlayerPrototypes[i].essence_1 = (v >= 0xfc ? 0xfc : v);
-		GetPrivateProfileStringA(app, str_ATTR2, str_42, out, 0x100, path);
+		GetPrivateProfileStringA(app, "ATTR2", "42", out, 0x100, path);
 		v = atoi(out);
 		v = v <= 0 ? 0 : v;
 		ahm_PlayerPrototypes[i].essence_2 = (v >= 0xfc ? 0xfc : v);
-		GetPrivateProfileStringA(app, str_ATTR3, str_42, out, 0x100, path);
+		GetPrivateProfileStringA(app, "ATTR3", "42", out, 0x100, path);
 		v = atoi(out);
 		v = v <= 0 ? 0 : v;
 		ahm_PlayerPrototypes[i].essence_3 = (v >= 0xfc ? 0xfc : v);
-		GetPrivateProfileStringA(app, str_ATTR4, str_20, out, 0x100, path);
+		GetPrivateProfileStringA(app, "ATTR4", "20", out, 0x100, path);
 		v = atoi(out);
 		v = min(max(v, 0x12), 0x1e);
 
 		ahm_PlayerPrototypes[i].alchemist_kind = v;
-		GetPrivateProfileStringA(app, str_ATTR5, str_ob_NULL, out, 0x100, path);
+		GetPrivateProfileStringA(app, "ATTR5", "ob_NULL", out, 0x100, path);
 		ahm_PlayerPrototypes[i].recipe_object_id = ahm_FindObjektByObName(out);
 	}
 
-	GetPrivateProfileStringA(str_MAIN_RECIPES_SPECS, str_NUM_OF_RECIPES_PROTOTYPES, s_6b5c60, out, 0x100, path);
+	GetPrivateProfileStringA("MAIN_RECIPES_SPECS", "NUM_OF_RECIPES_PROTOTYPES", s_6b5c60, out, 0x100, path);
 	ahm_RecipePrototypeCount = atoi(out);
 	if (ahm_RecipePrototypeCount <= 0) {
 		goto drop_first;
@@ -103,7 +83,7 @@ int ahm_LoadAlchemyDataIni(void)
 		m_FreeTracked(ahm_RecipePrototypes);
 		ahm_RecipePrototypes = 0;
 	}
-	ahm_RecipePrototypes = m_alloc(ahm_RecipePrototypeCount * 0xc, str_ahm_AllocRecipePrototypes);
+	ahm_RecipePrototypes = m_alloc(ahm_RecipePrototypeCount * 0xc, "ahm_AllocRecipePrototypes");
 	if (ahm_RecipePrototypes == 0) {
 		goto drop_first;
 	}
@@ -111,14 +91,14 @@ int ahm_LoadAlchemyDataIni(void)
 	i = 0;
 	if (ahm_RecipePrototypeCount > 0) {
 		do {
-			sprintf(app, str_RCP_li, i);
-			GetPrivateProfileStringA(app, str_ATTR0, str_50, out, 0x100, path);
+			sprintf(app, "RCP_%li", i);
+			GetPrivateProfileStringA(app, "ATTR0", "50", out, 0x100, path);
 			f = min(max(atof(out) * 0.01, 0.0), 1.0);
 			*(float*) &ahm_RecipePrototypes[i].score_bonus_attr0_bits = f;
-			GetPrivateProfileStringA(app, str_ATTR1, str_25, out, 0x100, path);
+			GetPrivateProfileStringA(app, "ATTR1", "25", out, 0x100, path);
 			f = min(max(atof(out) * 0.01, 0.0), 1.0);
 			*(float*) &ahm_RecipePrototypes[i].score_bonus_attr1_bits = f;
-			GetPrivateProfileStringA(app, str_RCPID, str_ob_NULL, out, 0x100, path);
+			GetPrivateProfileStringA(app, "RCPID", "ob_NULL", out, 0x100, path);
 			ahm_RecipePrototypes[i].recipe_object_id = ahm_FindObjektByObName(out);
 
 		} while (++i < ahm_RecipePrototypeCount);

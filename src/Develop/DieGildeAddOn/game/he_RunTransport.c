@@ -1,9 +1,6 @@
 #include "Develop/DieGildeAddOn/game/event_deal.h"
 extern char* d2_InteriorBuilding;
 extern char* d2_VisitedBuilding;
-extern float flt_100_0;
-extern float flt_10_0;
-extern float flt_15_0_alt;
 extern int d3snd_CartSampleBank;
 extern int* d3_RainEffect;
 extern int* d3_SnowEffect;
@@ -22,9 +19,9 @@ extern unsigned short* gm_CityEntity;
 #define TRANSPORT_CITY_ENTITY ((gm_CityEntity))
 #define TRANSPORT_SNOW_EFFECT ((d3_SnowEffect))
 #define TRANSPORT_RAIN_EFFECT ((d3_RainEffect))
-#define TRANSPORT_BASE_CHANCE ((flt_100_0))
-#define TRANSPORT_SNOW_PENALTY ((flt_15_0_alt))
-#define TRANSPORT_RAIN_PENALTY ((flt_10_0))
+#define TRANSPORT_BASE_CHANCE ((100.0f))
+#define TRANSPORT_SNOW_PENALTY ((15.0f))
+#define TRANSPORT_RAIN_PENALTY ((10.0f))
 #define TRANSPORT_ERROR_TEXT "he_RunTransport: invalid type!"
 #define TRANSPORT_VOICE_TAG "Karrenrumpeln_r"
 #else
@@ -36,9 +33,9 @@ extern unsigned short* gm_CityEntity;
 #define TRANSPORT_CITY_ENTITY (gm_CityEntity)
 #define TRANSPORT_SNOW_EFFECT (d3_SnowEffect)
 #define TRANSPORT_RAIN_EFFECT (d3_RainEffect)
-#define TRANSPORT_BASE_CHANCE (flt_100_0)
-#define TRANSPORT_SNOW_PENALTY (flt_15_0_alt)
-#define TRANSPORT_RAIN_PENALTY (flt_10_0)
+#define TRANSPORT_BASE_CHANCE (100.0f)
+#define TRANSPORT_SNOW_PENALTY (15.0f)
+#define TRANSPORT_RAIN_PENALTY (10.0f)
 #define TRANSPORT_ERROR_TEXT "he_RunTransport: invalid type!"
 #define TRANSPORT_VOICE_TAG "Karrenrumpeln_r"
 #endif
@@ -63,9 +60,6 @@ extern unsigned char gm_ActiveTownIndex;
 extern unsigned short* gm_CityEntity;
 extern int* d3_SnowEffect;
 extern int* d3_RainEffect;
-extern float flt_100_0;
-extern float flt_15_0_alt;
-extern float flt_10_0;
 
 char* gm_StartFilteredEntitySearch(int, ...);
 OBJECT_INSTANCE* gm_FindRecordById(int);

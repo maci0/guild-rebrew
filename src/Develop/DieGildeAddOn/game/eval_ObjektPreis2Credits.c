@@ -156,7 +156,7 @@ float eval_ObjektPreis2Credits(int id, int percent)
 		}
 	}
 	else {
-		acc = flt_4;
+		acc = 4.0f;
 	}
 	price = q * (acc * 0.5);
 

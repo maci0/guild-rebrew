@@ -1,7 +1,6 @@
 /* clang-format off */
 #include "Develop/Units/d2.v1/d2_win.h"
 /* clang-format on */
-extern char str_Too_many_objects_on_window[28];
 
 /* SIZE 0x3cc */
 
@@ -20,7 +19,6 @@ typedef Tex_102d278 D2_WIN_FIELD_TEX;
 extern Win_1015f40 d2_Windows[0x60];
 #endif
 extern Tex_102d278 g_102d278[];
-extern char s_67d420[];
 
 /* clang-format off */
 #include "Develop/Units/Error/error_message.h"
@@ -72,7 +70,7 @@ int d2_AddWindowField(int x, int y, int def, int flags, int win)
 		return -1;
 	}
 	if (w->count >= 0x180) {
-		ReportMessage(str_Too_many_objects_on_window);
+		ReportMessage("Too many objects on window!");
 		return -1;
 	}
 	id = d2_CreateField(w->left + x, w->top - w->scroll_y + y, def, flags);
@@ -95,7 +93,7 @@ int d2_AddWindowField(int x, int y, int def, int flags, int win)
 		return -1;
 	}
 	if (w->count >= 0x180) {
-		ReportMessage(s_67d420);
+		ReportMessage("Too many objects on window!");
 		return -1;
 	}
 	id = d2_CreateField(w->left + x, w->top - (*(int*) &w->pad3c[0x21c]) + y, def, flags);

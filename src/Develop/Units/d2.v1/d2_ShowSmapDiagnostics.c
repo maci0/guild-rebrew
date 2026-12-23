@@ -11,9 +11,6 @@ extern char* d2_SmapDebugObjects[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern char s_6ab5f8[];
-extern char s_6ab5cc[];
-extern char s_6ab588[];
 
 int d2_CreateWindow(int, int, int, int, int);
 void d2_SetElementFont(int, int);
@@ -43,8 +40,8 @@ void d2_ShowSmapDiagnostics(void)
 	d2_SetElementFont(((D2_WIN*) d2_Windows)[w].slot, 0x54);
 	d2_SmapDebugObjectCount = 0;
 	d3_VisitSceneObjects(((char*) d3_ActiveScene), 0, 0x100, (void*) d2_CollectDebugObject, 0);
-	io_AppendText(s_6ab5f8);
-	io_AppendText(s_6ab5cc);
+	io_AppendText("Dummy\t\t\t\t\t\t\t\t\t\tInfo$A");
+	io_AppendText("========================================$A");
 	for (i = 0; i < d2_SmapDebugObjectCount; i++) {
 		memset(buf, 0, sizeof(buf));
 		d2_CurrentWindowId = w;
@@ -60,7 +57,7 @@ void d2_ShowSmapDiagnostics(void)
 		else {
 			strcat(buf, "No smap or pos out of range  ");
 		}
-		io_AppendText(s_6ab588, d2_SmapDebugObjects[i], buf);
+		io_AppendText("%s:$6T%s$A", d2_SmapDebugObjects[i], buf);
 	}
 	if (main_RunFrameLoop((void*) d2_ShowSmapDiagnostics, 0x657c7) != 0) {
 		win = &((D2_WIN*) d2_Windows)[w];

@@ -1,7 +1,4 @@
 #include <stdio.h>
-extern char str_d2_OpenInputIcon_Too_many_inputs_on_screen[49];
-extern char str_FONT[6];
-extern char str_0_ii[7];
 
 typedef struct {
 	int idx;
@@ -37,12 +34,8 @@ typedef struct {
 
 #include "Develop/client_types.h"
 extern UI_FIELD d2_UiFields[];
-#include "Develop/Units/d2.v1/d2_gui.h"
-extern char s_67d47c[];
-extern char s_67d474[];
-extern char s_67d46c[];
-
 #include "Develop/Units/Error/error_message.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 int d2_FindResourceByName(char* name);
 int d2_MeasureTextWidth(char* s, int font);
 #if defined(REBREW_GOLD)
@@ -68,7 +61,7 @@ int d2_OpenInputIcon(int x, int y, int w, int h, unsigned char flags)
 		input_field_slot++;
 	}
 	if (input_field_slot > 0x7f) {
-		ReportMessage(str_d2_OpenInputIcon_Too_many_inputs_on_screen);
+		ReportMessage("d2_OpenInputIcon(): Too many inputs on screen...");
 		return -1;
 	}
 	input_field = &((D2_INPUT_FIELD*) 0xfa6020)[input_field_slot];
@@ -85,7 +78,7 @@ int d2_OpenInputIcon(int x, int y, int w, int h, unsigned char flags)
 	input_field->digits = 3;
 	input_field->flags = flags;
 	input_field->used = 1;
-	input_field->font = d2_FindResourceByName(str_FONT);
+	input_field->font = d2_FindResourceByName("_FONT");
 	input_field->def = -1;
 	input_field->f154 = 0;
 	control_id = d2_AllocGuiElement();
@@ -98,7 +91,7 @@ int d2_OpenInputIcon(int x, int y, int w, int h, unsigned char flags)
 			remaining_max_value /= 10;
 		}
 		input_field->digits = decimal_digit_count;
-		sprintf(buf, str_0_ii, input_field->digits);
+		sprintf(buf, "%%0%ii", input_field->digits);
 		sprintf(buf + 8, buf, input_field->f12c * input_field->f140);
 		input_field->w = d2_MeasureTextWidth(buf + 8, input_field->font);
 	}
@@ -137,7 +130,7 @@ int d2_OpenInputIcon(int x, int y, int w, int h, unsigned char flags)
 			input_field_slot++;
 		}
 		if (input_field_slot > 0x7f) {
-			ReportMessage(s_67d47c);
+			ReportMessage("d2_OpenInputIcon(): Too many inputs on screen...");
 			return -1;
 		}
 	}
@@ -155,7 +148,7 @@ int d2_OpenInputIcon(int x, int y, int w, int h, unsigned char flags)
 	input_field->digits = 3;
 	input_field->flags = flags;
 	input_field->used = 1;
-	input_field->font = d2_FindResourceByName(s_67d474);
+	input_field->font = d2_FindResourceByName("_FONT");
 	input_field->def = -1;
 	input_field->f154 = 0;
 	control_id = d2_AllocateElement();
@@ -168,7 +161,7 @@ int d2_OpenInputIcon(int x, int y, int w, int h, unsigned char flags)
 			remaining_max_value /= 10;
 		}
 		input_field->digits = decimal_digit_count;
-		sprintf(buf, s_67d46c, input_field->digits);
+		sprintf(buf, "%%0%ii", input_field->digits);
 		sprintf(buf + 8, buf, input_field->f12c * input_field->f140);
 		input_field->w = d2_MeasureTextWidth(buf + 8, input_field->font);
 	}

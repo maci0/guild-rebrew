@@ -28,7 +28,6 @@ extern Win_1015f40 d2_Windows[0x60];
 #ifndef REBREW_GOLD
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 #endif
-extern char s_67d420[];
 
 void d2_ReorderControlInWindow(int, GuiWin*);
 void d2_GetWindowBorderSize(GuiWin*, int*, int*);
@@ -84,7 +83,7 @@ int d2_AddWindowImage(int x, int y, int resourceId, int win, int scaleType)
 		return -1;
 	}
 	if (w->count >= 0x180) {
-		ReportMessage(s_67d420);
+		ReportMessage("Too many objects on window!");
 		return -1;
 	}
 	w->children[w->count] =

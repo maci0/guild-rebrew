@@ -1,9 +1,6 @@
 #include "Develop/DieGildeAddOn/game/ambient_animal_slot.h"
 #include "Develop/Units/d3/d3_object.h"
 
-extern char str_dummy_COW[];
-extern char str_kuh_KUH[];
-
 void d3_TransformPoint(char*, char*, float*);
 #include "Develop/DieGildeAddOn/game/ch_motion.h"
 void ch_CreateAction(char*, int, int);
@@ -15,12 +12,12 @@ void ch_SpawnAmbientCow(AMBIENT_ANIMAL_SLOT* s)
 	float v[4];
 	char* o;
 
-	o = d3_PickRandomSceneObjectByName(str_dummy_COW);
+	o = d3_PickRandomSceneObjectByName("dummy_COW");
 	if (o == 0) {
 		return;
 	}
 	d3_TransformPoint(o, o + 0x4c, v);
-	s->objekt = ch_CreateAtPosition(str_kuh_KUH, v);
+	s->objekt = ch_CreateAtPosition("kuh_KUH", v);
 	if (s->objekt == 0) {
 		return;
 	}

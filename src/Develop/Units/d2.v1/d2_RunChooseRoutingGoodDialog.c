@@ -1,5 +1,4 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char str_misc_routing_choose_good_enhanced[];
 int d2_LoadForm(int, int, char*);
 void d2_CenterDialogWindows(int);
 int d2_SetForm(int, int);
@@ -17,7 +16,7 @@ int main_RunFrameLoop(int, int);
 #define ROUTE_STYLE(entry) (((D2_CONTROL_GOLD*) d2_Controls)[entry].flags_1c0)
 #define ROUTE_VALUE(entry) (((D2_CONTROL_GOLD*) d2_Controls)[entry].overlay_sprite_resource_id)
 #else
-#define ROUTE_FORM ((char*) &str_misc_routing_choose_good_enhanced)
+#define ROUTE_FORM ("misc\\routing_choose_good_enhanced")
 #define ROUTE_FIELD(entry, tl_offset, gold_offset)                                                                     \
 	(*(int*) ((char*) &((D2_CONTROL_TL*) d2_Controls)[entry] + (tl_offset)))
 #endif

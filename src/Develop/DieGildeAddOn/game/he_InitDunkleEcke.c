@@ -6,7 +6,6 @@
 extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char str_Dunkle_Ecke[];
 
 unsigned short gm_RandomMod(int);
 void gm_AddTime(pos14_7f4c00*, int, int, int);
@@ -58,11 +57,11 @@ void he_InitDunkleEcke(char* u)
 				cm_BeginPacketFieldDelta(q, ((OBJECT_INSTANCE*) q)->entity_id.s32);
 				cm_AppendPacketFieldDelta(4, 1, q - cm_PacketDeltaBase + 0x28, &t);
 				cm_RequestChangeAttribute();
-				cm_SendLogAction(str_Dunkle_Ecke);
+				cm_SendLogAction("Dunkle Ecke");
 				((HE_ACTION_RECORD*) u)->f_ac.s32 =
 					cm_SendAllocCharacter(0xe, o->entity_id.s32, -1, 0, 0, 0, "DunkleEcke");
 				((HE_ACTION_RECORD*) u)->pending_command_id = cm_SendSetHE(0, u);
-				cm_SendTraceEnd(str_Dunkle_Ecke);
+				cm_SendTraceEnd("Dunkle Ecke");
 				return;
 			}
 		}

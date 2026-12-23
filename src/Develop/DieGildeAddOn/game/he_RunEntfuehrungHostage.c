@@ -7,7 +7,6 @@ extern char* cm_PacketDeltaBase;
 extern float flt_665ecc;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/he_action.h"
-extern char str_Loesegeld[9];
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int);
 void io_FormatTextBuffer(char*, char*, ...);
@@ -70,7 +69,7 @@ void he_RunEntfuehrungHostage(char* eventTrack)
 					int heim_x;
 					int heim_y;
 					if (he_GetEntityHomeTarget((char*) geisel, &heim_x, &heim_y, 0) != 0) {
-						ch_StartMovement(geisel->entity_id.s32, heim_x, heim_y, 0, 0, (int) str_Loesegeld);
+						ch_StartMovement(geisel->entity_id.s32, heim_x, heim_y, 0, 0, (int) "L\xf6segeld");
 					}
 				}
 				cm_BeginPacketFieldDelta((char*) gebaeude, gebaeude->entity_id.s32);

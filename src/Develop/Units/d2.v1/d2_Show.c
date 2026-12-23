@@ -28,8 +28,6 @@ extern char d2_ResourceFilePath[];
 extern int d2_ExcludedShapeCount;
 extern char* d2_ExcludedShapeNames;
 extern int d2_UseDxt5Textures;
-extern char str_d2_d2_LoadObj[];
-extern char str_d2_Show_Memory_could_not_be_allocated_for_objectID_i_s[];
 
 /* vfs_EvictOldestCacheEntry and d2_BuildShapeBank: declared in m_alloc.h. */
 
@@ -51,11 +49,11 @@ int d2_Show(int idx, char* path)
 			}
 		}
 		((D2_FILE_DEF*) d2_FileObjTable)[idx].data =
-			(char*) m_alloc(((D2_FILE_DEF*) d2_FileObjTable)[idx].size, str_d2_d2_LoadObj);
+			(char*) m_alloc(((D2_FILE_DEF*) d2_FileObjTable)[idx].size, "d2:d2_LoadObj");
 		if (((D2_FILE_DEF*) d2_FileObjTable)[idx].data == 0) {
 			sprintf(
 				buf,
-				str_d2_Show_Memory_could_not_be_allocated_for_objectID_i_s,
+				"d2_Show: Memory could not be allocated for objectID(%i):%s",
 				idx,
 				&((D2_FILE_DEF*) d2_FileObjTable)[idx]
 			);

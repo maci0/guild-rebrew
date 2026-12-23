@@ -81,12 +81,9 @@ extern int gm_GameTimeHour;
 #define D2_CTL_OVERLAY_SPRITE_OFFSET_Y(i) (*&((D2_CONTROL_TL*) d2_Controls)[(i)].overlay_sprite_offset_y)
 #define D2_CTL_V1F4(i) (*&((D2_CONTROL_TL*) d2_Controls)[(i)].value_1f4.real)
 #define D2_DESTROY_ELEM d2_DestroyElement
-extern char str_C_i_ii_s_zu_A_1S[22];
-extern char str_C_i_ii_1s_A_1S_ab[23];
-extern char str_C_i_ii_1s_A_1S[20];
-#define ADDR_6AA164 ((int) str_C_i_ii_s_zu_A_1S)
-#define ADDR_6AA17C ((int) str_C_i_ii_1s_A_1S_ab)
-#define ADDR_6AA194 ((int) str_C_i_ii_1s_A_1S)
+#define ADDR_6AA164 ((int) "$C %i %ii %s zu$A %1S")
+#define ADDR_6AA17C ((int) "$C %i %ii %1s$A %1S ab")
+#define ADDR_6AA194 ((int) "$C %i %ii %1s$A %1S")
 #endif
 
 #define PANEL_PROTO(i) (((OBJECT_PROTOTYPE*) lpObjektePROT)[d2_ProductionPanels[i].product_id])

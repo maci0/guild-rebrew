@@ -26,7 +26,6 @@ extern int g_14abaac;
 /* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 /* clang-format on */
-extern char s_6aa464[];
 
 int he_HasNoActiveAction0x62(char*);
 void io_FormatTextBuffer(char*, int, ...);
@@ -71,7 +70,7 @@ int d2_ConfirmEinbruch(int unused, char* e)
 		d2_ShowModalMessageBox((char*) g_14abab4, 0);
 		return 0;
 	}
-	dlg = d2_LoadForm(0, 0, s_6aa464);
+	dlg = d2_LoadForm(0, 0, "locations\\diebesgilde\\diebesgilde_einbruch");
 	d2_CenterDialogWindows(dlg);
 	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(dlg, 1);

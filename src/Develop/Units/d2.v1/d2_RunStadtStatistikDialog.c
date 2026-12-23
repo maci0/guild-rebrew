@@ -196,7 +196,6 @@ typedef struct Ent {
 #include "Develop/Units/d2.v1/d2_window_view.h"
 extern unsigned short d2_CityStatsSeriesMask;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern double dbl_2_5;
 
 int d2_TutorialAllowsFlag(int a);
 void d2_DispatchTutorialInput(int a, int b, int c, int d);
@@ -212,18 +211,16 @@ void io_FormatTextBuffer(char* buf, int id, ...);
 int d2_GetControlValue(int id);
 int main_RunFrameLoop(void* handler_fn, int flags);
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern double dbl_1_0_alt;
 extern char gm_CityDisplayNames[];
 extern int gm_GameTime;
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/gold_window.h"
-extern double dbl_2_5;
 #define STATS_FORM "panel\\statistik_stadt"
 #define STATS_VALUE_05C (*(int*) (d2_Controls + n * 0x2ec + 0x4c))
 #define STATS_VALUE_058 (*(int*) (d2_Controls + n * 0x2ec + 0x48))
 #define STATS_WINDOW_WIDTH (((GOLD_GUI_WINDOW*) d2_Windows)[d2_CurrentWindowId].width)
 #define STATS_POSITIVE_VALUE gfx.f[3]
-#define dbl_1_0 dbl_1_0_alt
+#define dbl_1_0 1.0
 #endif
 #define STATS_FORM "panel\\statistik_stadt"
 #define STATS_VALUE_05C (((D2_CONTROL_TL*) d2_Controls)[n].value_05c)
@@ -275,7 +272,7 @@ void d2_RunStadtStatistikDialog(void)
 	gm_GetCityStatsSummary(&gfx);
 	d2_SetForm(dlg, 2);
 	io_AppendText((char*) (0x1f14), (int) gm_CityPopulation);
-	n = ((gfx.f[9] + dbl_1_0) * dbl_2_5);
+	n = ((gfx.f[9] + dbl_1_0) * 2.5);
 	if (n > 4) {
 		n = 4;
 	}
@@ -286,7 +283,7 @@ void d2_RunStadtStatistikDialog(void)
 	}
 	io_AppendText((char*) (0x1f1b), n + 0x1f1c);
 	io_AppendText((char*) (0x1f21), (int) (gfx.f[1] * 100.0f > 0.0 ? gfx.f[1] * 100.0f : 0.0));
-	n = ((gfx.f[3] > 0.0 ? STATS_POSITIVE_VALUE : 0.0) * dbl_100_0);
+	n = ((gfx.f[3] > 0.0 ? STATS_POSITIVE_VALUE : 0.0) * 100.0);
 	io_AppendText((char*) (0x1f22), n);
 	d2_SetForm(dlg, 3);
 	d2_DrawCityHistoryCharts(d2_CityStatsSeriesMask, gfx, d2_CurrentWindowId);

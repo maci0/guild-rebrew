@@ -1,7 +1,6 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/client_placement.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char s_6aa1b4[];
 
 int sprintf(char*, const char*, ...);
 #ifdef REBREW_GOLD
@@ -43,7 +42,13 @@ int lc_GetGebaeudeBauplatz(LC_GEBAEUDE_BAUPLATZ* out, unsigned char* obj)
 		(float*) (((BUILDING_RECORD*) obj)->scene_object.p + 0x4c),
 		out->position
 	);
-	sprintf(buf, s_6aa1b4, out->position[0], out->position[1], out->position[2]);
+	sprintf(
+		buf,
+		"lc_GetGebaeudeBauplatz(): FindPos->Pos:%f  %f  %f",
+		out->position[0],
+		out->position[1],
+		out->position[2]
+	);
 	out->node = 0;
 	lc_WalkScene((char*) d3_ActiveScene, 0, 0x180, lc_MatchGebaeudeBauplatzNode, out);
 	if (out->node == 0) {

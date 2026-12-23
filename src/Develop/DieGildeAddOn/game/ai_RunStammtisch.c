@@ -5,9 +5,6 @@ typedef struct Small3i {
 } Small3i;
 /* SIZE 0xc */
 
-extern char str_stammtisch_join_AI_Plr[];
-extern char str_stammtisch_leave_AI_Plr[];
-
 void cm_SendLogAction(char* s);
 void cm_SendTraceEnd(char* s);
 void cm_RequestJoinLeaveElection(Small3i* actor);
@@ -23,20 +20,20 @@ int ai_RunStammtisch(char* actor, char* request)
 		msg.operation_code = *(int*) (request + 8);
 		msg.actor_entity_id = *(int*) (actor + 4);
 		msg.meeting_entity_id = *(int*) (request + 4);
-		cm_SendLogAction(str_stammtisch_join_AI_Plr);
+		cm_SendLogAction("stammtisch join AI-Plr");
 		cm_RequestJoinLeaveElection(&msg);
 		cm_RequestChangeBits(*(int*) (actor + 4), 0x1c8, 4, 0x2000000, 0);
-		cm_SendTraceEnd(str_stammtisch_join_AI_Plr);
+		cm_SendTraceEnd("stammtisch join AI-Plr");
 		return 0x35;
 	}
 	if (*(int*) (request + 8) == 0x6c656176) {
 		msg.operation_code = *(int*) (request + 8);
 		msg.actor_entity_id = *(int*) (actor + 4);
 		msg.meeting_entity_id = *(int*) (request + 4);
-		cm_SendLogAction(str_stammtisch_leave_AI_Plr);
+		cm_SendLogAction("stammtisch leave AI-Plr");
 		cm_RequestJoinLeaveElection(&msg);
 		cm_RequestChangeBits(*(int*) (actor + 4), 0x1c8, 4, 0x2000000, 0);
-		cm_SendTraceEnd(str_stammtisch_leave_AI_Plr);
+		cm_SendTraceEnd("stammtisch leave AI-Plr");
 		return 0x35;
 	}
 	if (*(int*) (request + 8) == 0x6e6f6f70) {

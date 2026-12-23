@@ -15,9 +15,6 @@ typedef struct {
 	unsigned char triggerOnce : 1;
 } EMITTER_MODE_FLAGS;
 
-extern char str_SetEmitterInitFill_invalid[];
-extern char str_TriggerEmitter_invalid_handle[];
-
 /* ADDRESS: GOLD 0x0040f690 */
 /* ADDRESS: GOLDDE 0x0040f690 */
 int evt_SetEmitterInitFill(EMITTER_INIT_FILL** emitterRef, char* initFillValue)
@@ -26,7 +23,11 @@ int evt_SetEmitterInitFill(EMITTER_INIT_FILL** emitterRef, char* initFillValue)
 
 	emitter = *emitterRef;
 	if (m_is_tracked(emitter) == 0) {
-		evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), str_SetEmitterInitFill_invalid);
+		evt_LogScriptError(
+			evt_CurrentScript,
+			*(int*) (evt_CurrentScript + 0x118),
+			"SetEmitterInitFill: invalid handle..."
+		);
 		return 0;
 	}
 	emitter->initFill = *initFillValue;
@@ -60,7 +61,7 @@ int d3_TriggerEmitter(char** emitterRef)
 
 	emitter = *emitterRef;
 	if (m_is_tracked(emitter) == 0) {
-		evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), str_TriggerEmitter_invalid_handle);
+		evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "TriggerEmitter: invalid handle...");
 		return 0;
 	}
 	emitter[0xcd] |= 2;

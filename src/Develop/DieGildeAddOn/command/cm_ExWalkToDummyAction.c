@@ -14,7 +14,7 @@ int cm_ExWalkToDummyAction(void* cmd, char* out)
 	char buf[0x80];
 	int handle;
 
-	sprintf(buf, str_sp_fmt_i, *(int*) ((char*) cmd + 0x10));
+	sprintf(buf, "sp_%i", *(int*) ((char*) cmd + 0x10));
 	handle = ch_FindCharacterByName(buf);
 	if (handle == 0) {
 		return 0;

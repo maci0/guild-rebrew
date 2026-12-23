@@ -14,9 +14,6 @@ typedef struct {
 } Slot;
 /* SIZE 0x2f4 */
 
-extern char s_6ac948[];
-extern char s_68be7c[];
-
 char* gm_StartFilteredEntitySearch(int, int, int);
 char* gm_AddObjekt(void);
 char* gm_FindNextFilteredEntity(void);
@@ -55,9 +52,9 @@ int d2_PopulateOwnerBuildingList(unsigned short* who, int n, int* arr)
 		}
 		v = gm_CalculateGebaeudeValue(e, e[0x5c]);
 		h = d2_AddElementToWindow(0x20, cnt * 0x40, (unsigned char) e[0] + 0x427, d2_CurrentWindowId);
-		io_FormatTextBuffer(buf, s_6ac948, e);
+		io_FormatTextBuffer(buf, "%G", e);
 		d2_ShowTxt(0x80, cnt * 0x40, buf, d2_CurrentWindowId);
-		io_FormatTextBuffer(buf, s_68be7c, v);
+		io_FormatTextBuffer(buf, "%T", v);
 		d2_ShowTxt(0x80, cnt * 0x40 + 0x1b, buf, d2_CurrentWindowId);
 		if (flag == 1 && cnt < n) {
 #if defined(REBREW_GOLD)

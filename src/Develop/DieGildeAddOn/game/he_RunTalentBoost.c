@@ -9,9 +9,7 @@ extern int gm_GameTime;
 extern int gm_GameTimeHour;
 extern int gm_GameTimeSliceDword;
 extern short gm_GameTimeTailWord;
-extern char s_6a5b74[];
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-extern char str_s_s_2[5];
 
 int gm_RandomMod(unsigned short n);
 void he_FreeAction(void* u);
@@ -113,13 +111,8 @@ void he_RunTalentBoost(char* actionRecord)
 				cm_SendCopyEntityData(packet);
 			}
 			else {
-				sprintf(msg, s_6a5b74, byte);
-				io_FormatTextBuffer(
-					buf,
-					(int) str_s_s_2,
-					0x16f2,
-					((HE_ACTION_RECORD*) actionRecord)->f_ac.u8[2] + 0x16f3
-				);
+				sprintf(msg, "tal_0%i", byte);
+				io_FormatTextBuffer(buf, (int) "%s%s", 0x16f2, ((HE_ACTION_RECORD*) actionRecord)->f_ac.u8[2] + 0x16f3);
 				id = ((ENTITY_RECORD*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) actionRecord)->house].entity_id;
 				he_PostEntityMessage(id, id, buf, 0, 0x5fd, msg);
 			}

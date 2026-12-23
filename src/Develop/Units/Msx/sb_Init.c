@@ -7,8 +7,6 @@
 #include <time.h>
 extern char* sb_DummyVoice_sample;
 extern char sb_VoicePoolBase[];
-extern char str_sb_Init[];
-extern char str_sblib_successfully_initialzied[];
 int msx_AllocateSampleHandle(int h, char* slot);
 
 /* ADDRESS: GOLD 0x00425bc0 */
@@ -34,7 +32,7 @@ int sb_Init(int id, int count, int channels, int bits, int rate)
 		sb_MaxSampleMemory = 0x1fffcc;
 	}
 	sb_VoiceCount = count;
-	sb_Voices = m_alloc(count * 0x30, str_sb_Init);
+	sb_Voices = m_alloc(count * 0x30, "sb_Init");
 	if (sb_Voices != 0) {
 		n = sb_VoiceCount * 0x30;
 #ifdef NOASM
@@ -80,7 +78,7 @@ int sb_Init(int id, int count, int channels, int bits, int rate)
 			}
 		}
 		srand(time(0));
-		sprintf(sb_LogBuffer, str_sblib_successfully_initialzied, id);
+		sprintf(sb_LogBuffer, "sblib successfully initialzied ! May use %d bytes of memory", id);
 		return r;
 	}
 fail:

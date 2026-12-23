@@ -12,8 +12,6 @@ unsigned char* gm_LookupEntityRecordById(int);
 int ai_SelectRankedCandidates(unsigned short*, unsigned int, unsigned int*, float, float, unsigned short*);
 int amt_CollectOfficeCandidates(int, int, unsigned char**);
 extern char* ai_FeudTargetEntity;
-extern float flt_0_01;
-extern double dbl_10;
 
 /* ADDRESS: GOLDTL 0x00496810 */
 /* ADDRESS: GOLD 0x00496e30 */
@@ -105,7 +103,7 @@ int ai_StartBestechung(int targetSlot, short* ent, int mode, Cmd* out1, Cmd* out
 					1,
 					(unsigned int*) &selFlags,
 					0.0f,
-					(float) (unsigned short) gm_RandomMod(0x19) + dbl_10,
+					(float) (unsigned short) gm_RandomMod(0x19) + 10.0,
 					(unsigned short*) &selId
 				) == 0) {
 				return 0;
@@ -152,7 +150,7 @@ int ai_StartBestechung(int targetSlot, short* ent, int mode, Cmd* out1, Cmd* out
 	if (e == 0 || e == (unsigned char*) ai_FeudTargetEntity) {
 		return 0;
 	}
-	value = (float) strength * flt_0_01;
+	value = (float) strength * 0.01f;
 	if (!(value > 3200.0f)) {
 		value = 3200.0f;
 	}

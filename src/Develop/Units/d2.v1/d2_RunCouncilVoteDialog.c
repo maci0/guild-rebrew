@@ -1,7 +1,6 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern char str_cutscenes_sitzungen[];
 extern char* d2_CurrentWindow;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
@@ -34,7 +33,7 @@ int d2_RunCouncilVoteDialog(ENTITY_SLOT* a1, ENTITY_SLOT* a2, char* a3, int* out
 	int res;
 
 	*out = 0;
-	h = d2_LoadForm(0, 0, str_cutscenes_sitzungen);
+	h = d2_LoadForm(0, 0, "cutscenes\\sitzungen");
 	d2_CenterForm(h, 1);
 	d2_SetForm(h, 0);
 	t = io_AppendText((char*) (0x12c6), a2->entity_index.u16, a1->entity_index.u16);

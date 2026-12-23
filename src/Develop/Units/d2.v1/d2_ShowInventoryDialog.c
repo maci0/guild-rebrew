@@ -31,7 +31,6 @@ extern int g_14a92bc;
 /* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 /* clang-format on */
-extern char s_6ac77c[];
 
 int d2_TutorialAllowsFlag(int);
 void d2_DispatchTutorialInput(int, int, int, int);
@@ -65,7 +64,7 @@ void d2_ShowInventoryDialog(void)
 		return;
 	}
 	d2_DispatchTutorialInput(0x14, 0, 0, 0);
-	dlg = d2_LoadForm(d2_ViewportWidth - 0x158, d2_ScreenHeight - 0x108, s_6ac77c);
+	dlg = d2_LoadForm(d2_ViewportWidth - 0x158, d2_ScreenHeight - 0x108, "panel\\inventory_2");
 	d2_SetForm(dlg, 0);
 	*(int*) &((D2_WIN*) d2_Windows)[d2_CurrentWindowId].pad3a8[0] = 0x18;
 	*(int*) &((D2_WIN*) d2_Windows)[d2_CurrentWindowId].pad3a8[4] = 0x18;

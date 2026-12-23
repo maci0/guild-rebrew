@@ -3,7 +3,6 @@
 #include "Develop/DieGildeAddOn/game/weapon_spec.h"
 extern char ai_ResourceRequests[];
 extern char g_100b100[];
-extern char str_cm_RequestSellObjekt_i_i_i_i_i_i[];
 /* 0x21c-stride entity-table sweep from 0x7f4ca0 to 0x85a0a0: matches the
    record whose owner pointer equals the driver's, resolves its type row
    through 0x100e764/0x100e724 and reports the 0x39 event. */
@@ -98,7 +97,7 @@ void ai_ArmMeisterWorkers(char* meister_entity, char* supply_slot)
 			);
 			sprintf(
 				buf,
-				(char*) &str_cm_RequestSellObjekt_i_i_i_i_i_i,
+				"cm_RequestSellObjekt(%i, %i, %i, %i, %i, %i)",
 				worker->entity_id.s32,
 				*(int*) (supply_slot + 2),
 				*(int*) selected_request,

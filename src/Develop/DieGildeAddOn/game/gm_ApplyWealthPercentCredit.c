@@ -7,7 +7,6 @@ unsigned short gm_RandomMod(int);
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/spiel.h"
 /* clang-format on */
-extern double dbl_1_0_alt;
 int gm_HasActiveSpecialObject(void*, int);
 void io_FormatTextBuffer(void*, int, int);
 void cm_RequestTransferCurrencyNoKill(int, int, char, int);
@@ -33,8 +32,8 @@ int gm_ApplyWealthPercentCredit(void* request)
 		return 0x400;
 	}
 	roll = gm_RandomMod(2);
-	d = (double) roll + dbl_1_0_alt;
-	n = (((double) gm_CalcPersonWealth(p->entity_index.u16) * d) * dbl_0_01);
+	d = (double) roll + 1.0;
+	n = (((double) gm_CalcPersonWealth(p->entity_index.u16) * d) * 0.01);
 	io_FormatTextBuffer(buf, *(unsigned short*) ((char*) request + 4) + 0x12e7, n);
 	cm_RequestTransferCurrencyNoKill(-1, *(int*) request, *(char*) &gm_ActiveTownIndex, n);
 	he_PostEntityMessage(p->entity_id.s32, p->entity_id.s32, buf, strlen(buf) > 0x100, 0x603, 0);

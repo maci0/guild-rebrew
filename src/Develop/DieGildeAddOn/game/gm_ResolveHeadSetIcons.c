@@ -7,8 +7,6 @@
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/head_set.h"
 /* clang-format on */
-extern char str_s_HEAD_i_ICON_bmp[19];
-extern char str_s_HEAD_i_s_ICON_bmp[22];
 
 /* ADDRESS: GOLDTL 0x004fdd70 */
 /* ADDRESS: GOLDDETL 0x004e97f0 */
@@ -33,7 +31,7 @@ void gm_ResolveHeadSetIcons(HEAD_SET* hs)
 		*p = 0;
 	}
 	for (i = 0, slot = hs->head; i < 4; i++, slot++) {
-		sprintf(icon, str_s_HEAD_i_s_ICON_bmp, base, i, kind);
+		sprintf(icon, "%s_HEAD%i_%s_ICON.bmp", base, i, kind);
 		*slot = 0xff;
 		for (j = 0; j < gm_HeadIconCount; j++) {
 			if (gm_HeadIconEntries[j * 0x30] == 0) {
@@ -44,7 +42,7 @@ void gm_ResolveHeadSetIcons(HEAD_SET* hs)
 				goto next;
 			}
 		}
-		sprintf(icon, str_s_HEAD_i_ICON_bmp, base, i);
+		sprintf(icon, "%s_HEAD%i_ICON.bmp", base, i);
 		*slot = 0xff;
 		for (j = 0; j < gm_HeadIconCount; j++) {
 			if (gm_HeadIconEntries[j * 0x30] == 0) {

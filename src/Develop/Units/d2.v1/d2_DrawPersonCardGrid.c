@@ -1,4 +1,3 @@
-extern char str_1N5[];
 /* Item cell used by the gold-trade grid. */
 typedef struct D2_PERSON_CARD_ITEM {
 	int* obj;          /* +0x00 */
@@ -162,7 +161,7 @@ int d2_DrawPersonCardGrid(int a0, int mode, int filter, int itemCount, D2_PERSON
 			if (mode == 7) {
 				io_FormatTextBuffer(
 					buf,
-					((int) &str_1N5 + 0x8),
+					((int) "%s %1N7"),
 					(*(char*) ((int) item->obj + 9) ? 0x11e : 0x114) +
 						(unsigned int) *(unsigned char*) ((int) item->obj + 0xd),
 					*(unsigned short*) item->obj
@@ -179,13 +178,13 @@ int d2_DrawPersonCardGrid(int a0, int mode, int filter, int itemCount, D2_PERSON
 			else {
 				io_FormatTextBuffer(
 					buf,
-					((int) &str_1N5 + 0x8),
+					((int) "%s %1N7"),
 					(*(char*) ((int) item->obj + 9) ? 0x11e : 0x114) +
 						(unsigned int) *(unsigned char*) ((int) item->obj + 0xd),
 					*(unsigned short*) item->obj
 				);
 				d2_ShowCenteredText(buf, x, item->y, 0xca, 0x56);
-				io_FormatTextBuffer(buf, (int) &str_1N5, *(unsigned short*) item->obj);
+				io_FormatTextBuffer(buf, (int) "%1N5", *(unsigned short*) item->obj);
 				d2_ShowCenteredText(buf, x, item->y + 0xf, 0xca, 0x56);
 			}
 			if (item->obj != (int*) owner && *(char*) ((int) item->obj + 2) != 6) {

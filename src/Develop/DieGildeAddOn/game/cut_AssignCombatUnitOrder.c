@@ -1,7 +1,6 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/Units/d3/d3_object.h"
 extern char* d3_ActiveScene;
-extern float flt_500_0;
 
 char* gm_GetEquippedCombatGear(char*);
 unsigned short* gm_FindEntityActiveItem(char*);
@@ -47,14 +46,8 @@ void cut_AssignCombatUnitOrder(char* rec, char* e)
 						(int*) &grid_z,
 						&sampled_height
 					)) {
-					obj = (char*) gm_FindBestCombatCell(
-						e,
-						grid_x,
-						grid_z,
-						(flt_500_0 / *(float*) (map + 0x10)),
-						&grid_x,
-						&grid_z
-					);
+					obj = (char*)
+						gm_FindBestCombatCell(e, grid_x, grid_z, (500.0f / *(float*) (map + 0x10)), &grid_x, &grid_z);
 					if (obj != 0) {
 						cut_AssignTargetOrder(rec, e, 0, grid_x, grid_z);
 						return;

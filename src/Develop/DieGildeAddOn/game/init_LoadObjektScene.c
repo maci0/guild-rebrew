@@ -176,12 +176,6 @@ void init_LoadObjektScene(int objectTypeIndex)
 
 extern char* lpObjektePROT;
 extern char d3_Universes[];
-extern char s_67d67c[];
-extern char s_6a1c1c[];
-extern char s_6a1c30[];
-extern char s_68b0f4[];
-extern char s_675908[];
-extern char s_68b1e0[];
 
 int main_RunFrameLoop(void*, int);
 void d3_SelectSceneContext(int, int);
@@ -229,7 +223,7 @@ void init_LoadObjektScene(int objectTypeIndex)
 
 		flags = (main_LoopFlags & 0xfffffff7) | 0x100080;
 		fadeSprite =
-			(unsigned char*) d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, (int) s_67d67c, 0x32, 1);
+			(unsigned char*) d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, (int) "BLACK", 0x32, 1);
 		while ((*fadeSprite & 4) == 0) {
 			main_RunFrameLoop(0, flags);
 		}
@@ -243,10 +237,10 @@ void init_LoadObjektScene(int objectTypeIndex)
 	if (init_SceneContextIndices[objectTypeIndex] == -1) {
 		contextIndex = d3_FindFreeSceneContext();
 		if (contextIndex == -1) {
-			ReportMessage(s_6a1c30);
+			ReportMessage("init_LoadObjektScene:Could not find a free universe...");
 		}
 		d3_SelectSceneContext(contextIndex, 0);
-		sprintf(path, s_6a1c1c, name + 1);
+		sprintf(path, "scenes/*ob_%s.ed3", name + 1);
 		strupr(path);
 		if (d3_LoadScene(path, 0, (SCENE_PROGRESS) progressCallback)) {
 			d3_SelectSceneContext(d3_CurrentContextIndex, 0);
@@ -260,7 +254,7 @@ void init_LoadObjektScene(int objectTypeIndex)
 		if (d3_Universes[(signed char) init_SceneContextIndices[objectTypeIndex] * 0xf7 * 4 + 0x3d5] != 0) {
 			contextIndex = (signed char) init_SceneContextIndices[objectTypeIndex];
 			d3_SelectSceneContext(contextIndex, 0);
-			sprintf(path, s_6a1c1c, name + 1);
+			sprintf(path, "scenes/*ob_%s.ed3", name + 1);
 			strupr(path);
 			if (d3_LoadScene(path, 0, (SCENE_PROGRESS) progressCallback)) {
 				d3_SelectSceneContext(d3_CurrentContextIndex, 0);
@@ -277,10 +271,10 @@ void init_LoadObjektScene(int objectTypeIndex)
 						*(int*) (character + 0x88) == (int) (d3_Universes + contextIndex * 0xf7 * 4)) {
 						if (CompareVector3WithinTolerance((float*) (character + 0x38), d3_ZeroVec4, 0.5f) != 0) {
 							if ((*(int*) (character + 0x124) != 0 &&
-								 (placementNode = d3_FindSceneObject(0, 0x100, 0, s_68b0f4)) != 0) ||
+								 (placementNode = d3_FindSceneObject(0, 0x100, 0, "dummy_TRANSPORTER")) != 0) ||
 								(placementNode = ch_SelectRandomDummy()) != 0 ||
-								((placementNode = d3_FindSceneObject(0, 0x100, 0, s_675908)) != 0 ||
-								 (placementNode = d3_FindSceneObject(0, 0x100, 0, s_68b1e0)) != 0)) {
+								((placementNode = d3_FindSceneObject(0, 0x100, 0, "dummy_EINGANG")) != 0 ||
+								 (placementNode = d3_FindSceneObject(0, 0x100, 0, "dummy_TRANSPORTER_ENTRY")) != 0)) {
 								{
 									float* dst;
 									float* src;
@@ -325,12 +319,6 @@ void init_LoadObjektScene(int objectTypeIndex)
 #include <string.h>
 
 extern char d3_Universes[];
-extern char s_67d67c[];
-extern char s_6a1c1c[];
-extern char s_6a1c30[];
-extern char s_68b0f4[];
-extern char s_675908[];
-extern char s_68b1e0[];
 
 int main_RunFrameLoop(void*, int);
 void d3_SelectSceneContext(int, int);
@@ -376,7 +364,7 @@ void init_LoadObjektScene(int objectTypeIndex)
 
 		flags = (main_LoopFlags & 0xfffffff7) | 0x100080;
 		fadeSprite =
-			(unsigned char*) d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, (int) s_67d67c, 0x32, 1);
+			(unsigned char*) d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, (int) "BLACK", 0x32, 1);
 		while ((*fadeSprite & 4) == 0) {
 			main_RunFrameLoop(0, flags);
 		}
@@ -390,10 +378,10 @@ void init_LoadObjektScene(int objectTypeIndex)
 	if (init_SceneContextIndices[objectTypeIndex] == -1) {
 		contextIndex = d3_FindFreeSceneContext();
 		if (contextIndex == -1) {
-			ReportMessage(s_6a1c30);
+			ReportMessage("init_LoadObjektScene:Could not find a free universe...");
 		}
 		d3_SelectSceneContext(contextIndex, 0);
-		sprintf(path, s_6a1c1c, name + 1);
+		sprintf(path, "scenes/*ob_%s.ed3", name + 1);
 		strupr(path);
 		if (d3_LoadScene(path, 0, (SCENE_PROGRESS) progressCallback)) {
 			d3_SelectSceneContext(d3_CurrentContextIndex, 0);
@@ -411,7 +399,7 @@ void init_LoadObjektScene(int objectTypeIndex)
 		if (d3_Universes[(signed char) init_SceneContextIndices[objectTypeIndex] * 0xf7 * 4 + 0x3d5] != 0) {
 			contextIndex = (signed char) init_SceneContextIndices[objectTypeIndex];
 			d3_SelectSceneContext(contextIndex, 0);
-			sprintf(path, s_6a1c1c, name + 1);
+			sprintf(path, "scenes/*ob_%s.ed3", name + 1);
 			strupr(path);
 			if (d3_LoadScene(path, 0, (SCENE_PROGRESS) progressCallback)) {
 				d3_SelectSceneContext(d3_CurrentContextIndex, 0);
@@ -428,10 +416,10 @@ void init_LoadObjektScene(int objectTypeIndex)
 						*(int*) (character + 0x88) == (int) (d3_Universes + contextIndex * 0xf7 * 4)) {
 						if (CompareVector3WithinTolerance((float*) (character + 0x38), d3_ZeroVec4, 0.5f) != 0) {
 							if ((*(int*) (character + 0x124) != 0 &&
-								 (placementNode = d3_FindSceneObject(0, 0x100, 0, s_68b0f4)) != 0) ||
+								 (placementNode = d3_FindSceneObject(0, 0x100, 0, "dummy_TRANSPORTER")) != 0) ||
 								(placementNode = ch_SelectRandomDummy()) != 0 ||
-								((placementNode = d3_FindSceneObject(0, 0x100, 0, s_675908)) != 0 ||
-								 (placementNode = d3_FindSceneObject(0, 0x100, 0, s_68b1e0)) != 0)) {
+								((placementNode = d3_FindSceneObject(0, 0x100, 0, "dummy_EINGANG")) != 0 ||
+								 (placementNode = d3_FindSceneObject(0, 0x100, 0, "dummy_TRANSPORTER_ENTRY")) != 0)) {
 								{
 									float* dst;
 									float* src;

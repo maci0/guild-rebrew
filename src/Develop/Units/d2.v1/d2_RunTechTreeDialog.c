@@ -35,9 +35,6 @@ extern unsigned char gm_ActiveTownIndex;
 /* clang-format on */
 extern char g_7f3f24[];
 extern char* g_14a5398;
-extern char s_6aa330[];
-extern char s_6aa328[];
-extern char s_68b7ac[];
 extern pos14_7f4c00 gm_GameTime;
 
 void d2_DispatchTutorialInput(int, int, int, int);
@@ -106,7 +103,7 @@ void d2_RunTechTreeDialog(char* a0, int a1)
 			return;
 		}
 	}
-	h = d2_OpenDependencyDiagram(s_6aa330, a0, q);
+	h = d2_OpenDependencyDiagram("techtree\\TechTree", a0, q);
 	if (h < 0) {
 		d2_ShowModalMessageBox(g_14a5398, 0);
 		return;
@@ -198,7 +195,7 @@ void d2_RunTechTreeDialog(char* a0, int a1)
 
 							if (ok && d2_ShowModalMessageBox(buf, 1)) {
 								d2_DispatchTutorialInput(0x2b, (int) a0, 0, sel);
-								cm_SendLogAction(s_6aa328);
+								cm_SendLogAction("upgrade");
 								if (*(unsigned short*) (a0 + 0x27) != *(unsigned short*) gm_CityEntity) {
 									cm_RequestMoveCredits(
 										-1,
@@ -228,7 +225,7 @@ void d2_RunTechTreeDialog(char* a0, int a1)
 									}
 								}
 								s = cm_SendCopyEntityData(msg);
-								cm_SendTraceEnd(s_6aa328);
+								cm_SendTraceEnd("upgrade");
 								goto wait;
 							}
 						}
@@ -240,10 +237,10 @@ void d2_RunTechTreeDialog(char* a0, int a1)
 									d2_ShowModalMessageBox(buf, 0);
 								}
 								else {
-									cm_SendLogAction(s_6aa328);
+									cm_SendLogAction("upgrade");
 									cm_RequestModifyHealth(house->entity_id.s32, -req);
 									s = cm_SendCopyEntityData(msg);
-									cm_SendTraceEnd(s_6aa328);
+									cm_SendTraceEnd("upgrade");
 									goto wait;
 								}
 							}
@@ -254,7 +251,7 @@ void d2_RunTechTreeDialog(char* a0, int a1)
 							if (((q->type.u16 == 0) == 0xfd) || d2_InteriorBuilding) {
 								strcpy(name, proto + 1);
 								_strupr(name);
-								sprintf(text, s_68b7ac, name);
+								sprintf(text, "ob_%s", name);
 								d2_EnterBuildingObjekt(a0, q->entity_id.s32, text);
 							}
 						}

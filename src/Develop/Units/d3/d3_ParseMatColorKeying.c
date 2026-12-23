@@ -12,6 +12,6 @@ void d3_ParseMatColorKeying(int unused, char* ctx)
 {
 	char v;
 
-	v = atoi(strtok(0, str_space));
+	v = atoi(strtok(0, " "));
 	*(char*) (*(int*) (ctx + 0x10) + *(int*) (ctx + 8) * 0xe0 + 0xc2) = v;
 }

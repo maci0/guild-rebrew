@@ -7,10 +7,6 @@ extern int main_NextVideoId;
 #include <stdio.h>
 #include <string.h>
 /* clang-format on */
-extern char str_rb[3];
-extern char str_SetDDrawSurface_fehlgeschlagen_E_INVALIDARG[44];
-extern char str_SetDDrawSurface_fehlgeschlagen_DirectDraw_Error[51];
-extern char str_hwnd_ungueltig_filename_s_HWND_d[37];
 
 typedef struct Com Com;
 
@@ -83,7 +79,7 @@ int OpenVideo(char* name, void* hwnd, int x, int y, int w, int h, int flags, int
 	unsigned short wname[0x104];
 
 	id = 0;
-	fp = fopen(name, str_rb);
+	fp = fopen(name, "rb");
 	if (fp != 0) {
 		fclose(fp);
 		if (IsWindow(hwnd)) {
@@ -149,10 +145,10 @@ int OpenVideo(char* name, void* hwnd, int x, int y, int w, int h, int flags, int
 				res = (*(long(__stdcall**)(Com*, void*))(VCOM(0x134)->vt + 0x14 / 4))(VCOM(0x134), VCOM(0x140));
 				if (res < 0) {
 					if (res == 0x80070057L) {
-						sprintf(msg, str_SetDDrawSurface_fehlgeschlagen_E_INVALIDARG);
+						sprintf(msg, "SetDDrawSurface fehlgeschlagen\nE_INVALIDARG");
 					}
 					else {
-						sprintf(msg, str_SetDDrawSurface_fehlgeschlagen_DirectDraw_Error, res);
+						sprintf(msg, "SetDDrawSurface fehlgeschlagen\nDirectDraw-Error:%i", res);
 					}
 					VIDEO_FAIL();
 				}
@@ -271,7 +267,7 @@ int OpenVideo(char* name, void* hwnd, int x, int y, int w, int h, int flags, int
 			}
 		}
 		else {
-			sprintf(msg, str_hwnd_ungueltig_filename_s_HWND_d, name, hwnd);
+			sprintf(msg, "hwnd ung\xfcltig !\nfilename: %s\nHWND:%d", name, hwnd);
 		}
 	}
 	return id;

@@ -2,22 +2,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* clang-format on */
-extern char str_Update_He_on[13];
-extern char str_Update_He_off[14];
-extern char str_main_update_sim_on[19];
-extern char str_main_update_sim_off[20];
-extern char str_main_update_ai_on[18];
-extern char str_main_update_ai_off[19];
-extern char str_main_update_d2_on[18];
-extern char str_main_update_d2_off[19];
-extern char str_update_character_on[20];
-extern char str_update_character_off[21];
-extern char str_update_script_on[17];
-extern char str_update_script_off[18];
-extern char str_update_d3_on[13];
-extern char str_update_d3_off[14];
-extern char str_update_panel_on[16];
-extern char str_update_panel_off[17];
 void d2_ShowStatusBanner(char*);
 void d2_RunTradeRouteEditor(char*);
 unsigned short* gm_QueryEntities(int, int, ...);
@@ -40,10 +24,10 @@ void gm_DispatchDebugSubsystemKeys(void)
 		break;
 	case 35:
 		if (he_ActionsTickEnabled = (he_ActionsTickEnabled == 0)) {
-			d2_ShowStatusBanner(str_Update_He_on);
+			d2_ShowStatusBanner("Update He on");
 		}
 		else {
-			d2_ShowStatusBanner(str_Update_He_off);
+			d2_ShowStatusBanner("Update He off");
 		}
 		break;
 	case 19:
@@ -57,34 +41,34 @@ void gm_DispatchDebugSubsystemKeys(void)
 		break;
 	case 23:
 		if (gm_PopulationTickEnabled = (gm_PopulationTickEnabled == 0)) {
-			d2_ShowStatusBanner(str_main_update_sim_on);
+			d2_ShowStatusBanner("main_update_sim on");
 		}
 		else {
-			d2_ShowStatusBanner(str_main_update_sim_off);
+			d2_ShowStatusBanner("main_update_sim off");
 		}
 		break;
 	case 30:
 		if (ai_TickEnabled = (ai_TickEnabled == 0)) {
-			d2_ShowStatusBanner(str_main_update_ai_on);
+			d2_ShowStatusBanner("main_update_ai on");
 		}
 		else {
-			d2_ShowStatusBanner(str_main_update_ai_off);
+			d2_ShowStatusBanner("main_update_ai off");
 		}
 		break;
 	case 32:
 		if (*(int*) 0x6a343c = (*(int*) 0x6a343c == 0)) {
-			d2_ShowStatusBanner(str_main_update_d2_on);
+			d2_ShowStatusBanner("main_update_d2 on");
 		}
 		else {
-			d2_ShowStatusBanner(str_main_update_d2_off);
+			d2_ShowStatusBanner("main_update_d2 off");
 		}
 		break;
 	case 46:
 		if (ch_UpdateCharactersEnabled = (ch_UpdateCharactersEnabled == 0)) {
-			d2_ShowStatusBanner(str_update_character_on);
+			d2_ShowStatusBanner("update_character on");
 		}
 		else {
-			d2_ShowStatusBanner(str_update_character_off);
+			d2_ShowStatusBanner("update_character off");
 		}
 		break;
 	case 20:
@@ -101,26 +85,26 @@ void gm_DispatchDebugSubsystemKeys(void)
 		break;
 	case 18:
 		if (*(int*) 0x6a2c10 = (*(int*) 0x6a2c10 == 0)) {
-			d2_ShowStatusBanner(str_update_script_on);
+			d2_ShowStatusBanner("update_script on");
 		}
 		else {
-			d2_ShowStatusBanner(str_update_script_off);
+			d2_ShowStatusBanner("update_script off");
 		}
 		break;
 	case 4:
 		if (main_RenderSceneLayerFlag = (main_RenderSceneLayerFlag == 0)) {
-			d2_ShowStatusBanner(str_update_d3_on);
+			d2_ShowStatusBanner("update_d3 on");
 		}
 		else {
-			d2_ShowStatusBanner(str_update_d3_off);
+			d2_ShowStatusBanner("update_d3 off");
 		}
 		break;
 	case 25:
 		if (main_RenderHudLayerFlag = (main_RenderHudLayerFlag == 0)) {
-			d2_ShowStatusBanner(str_update_panel_on);
+			d2_ShowStatusBanner("update_panel on");
 		}
 		else {
-			d2_ShowStatusBanner(str_update_panel_off);
+			d2_ShowStatusBanner("update_panel off");
 		}
 		break;
 	default:

@@ -10,10 +10,6 @@
 
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
-extern char str_gestik_mit_faust_droh[];
-extern char str_gestikg_herranwinken[];
-extern char str_spezial_meckern[];
-extern char str_Leider_besitzt_Ihr_keinen_Lagerraum_und_mues[];
 extern char str_empty[];
 extern char s_6a6dc4[];
 extern char s_6a6a60[];
@@ -22,8 +18,6 @@ extern char s_6a6a40[];
 extern char s_68be9c[];
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char str_NACHRICHTEN_HS_77[19];
-extern char str_Z_T_A[7];
 extern int d2_ObjektNameTable[];
 
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int);
@@ -80,13 +74,13 @@ void he_RunRaubzug(char* actionRecord)
 	int treffer_zahl;
 
 	;
-	memcpy(gestik_buf[0], str_gestik_mit_faust_droh, 0x16);
+	memcpy(gestik_buf[0], "gestik/mit_faust_droh", 0x16);
 	memset(gestik_buf[0] + 0x16, 0, 0x2a);
-	memcpy(gestik_buf[1], str_gestikg_herranwinken, 0x15);
+	memcpy(gestik_buf[1], "gestikg/herranwinken", 0x15);
 	memset(gestik_buf[1] + 0x15, 0, 0x2b);
 	i = 0;
 	treffer_zahl = 0;
-	memcpy(gestik_buf[2], str_spezial_meckern, 0x10);
+	memcpy(gestik_buf[2], "spezial/meckern", 0x10);
 	memset(gestik_buf[2] + 0x10, 0, 0x30);
 
 	switch (((HE_ACTION_RECORD*) actionRecord)->action_state) {
@@ -249,7 +243,7 @@ void he_RunRaubzug(char* actionRecord)
 					text_buf,
 					1,
 					0x5f0,
-					str_NACHRICHTEN_HS_77
+					"_NACHRICHTEN_HS_77"
 				);
 				cm_RequestTransferCurrencyNoKill(
 					*(int*) (zeile + 4),
@@ -355,7 +349,7 @@ void he_RunRaubzug(char* actionRecord)
 		anfrage = (int) gm_QueryEntities(rec1->object_list_head.s32, 2, 6, 0, 0x2a);
 		gm_EvalEntityInventoryValue((char*) rec1, anforderung);
 		wert = (*anforderung * 0.35);
-		io_FormatTextBuffer(namen_buf, (int) str_Z_T_A, wert);
+		io_FormatTextBuffer(namen_buf, (int) "$Z%T$A", wert);
 		strcat(nachricht_buf, namen_buf);
 		cm_RequestMoveCredits(*(int*) (entity_id + 4), *(int*) (zeile + 4), gm_ActiveTownIndex, wert);
 		cm_BeginPacketFieldDelta(skript_hnd, *(int*) (skript_hnd + 1));
@@ -395,7 +389,12 @@ void he_RunRaubzug(char* actionRecord)
 				}
 			}
 			else {
-				memcpy(nachricht_buf, str_Leider_besitzt_Ihr_keinen_Lagerraum_und_mues, 0x4c);
+				memcpy(
+					nachricht_buf,
+					"Leider besitzt Ihr keinen Lagerraum und m\xfc\xdft einiges Diebsgut zur\xfc"
+					"cklassen!",
+					0x4c
+				);
 			}
 		}
 		anfrage = (int) gm_GetEntityTableEntry((char*) entity_id);

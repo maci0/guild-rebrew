@@ -44,11 +44,10 @@ int main_RunFrameLoop(int, int);
 int d2_DispatchAlchemyOrder(char*, ALCHEMY_DRAW_SLOT*, int);
 void d2_ShowGreenMessageBox(void*, char*, int);
 
-extern char str_Locations_Domizil_Alchemistry1[];
 #define ADDR_67D370 ((int) &d2_CurrentElementId)
 #define ADDR_679060 ((int) str_fmt_s)
-#define ADDR_68B3F8 ((int) str_s_s)
-#define ADDR_6A9380 ((int) str_Locations_Domizil_Alchemistry1)
+#define ADDR_68B3F8 ((int) "%s %s")
+#define ADDR_6A9380 ((int) "Locations\\Domizil\\Alchemistry1")
 #define ADDR_868060 ((int) gm_TownTable)
 #define ADDR_5848B0 ((int) d2_RunAlchemyDialog)
 #if defined(REBREW_GOLDDETL) /* German twins GOLDDETL 0x56a570: paired native operands (D18) */

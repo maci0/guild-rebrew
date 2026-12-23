@@ -1,7 +1,6 @@
 #include "Develop/DieGildeAddOn/game/ch_script.h"
 
 extern char* evt_CurrentScript;
-extern char str_SetLowPoly_invalid_character_or_dummy[];
 
 void evt_LogScriptError(void*, int, void*);
 
@@ -13,7 +12,7 @@ int SetLowPoly(char** target, int* on)
 
 	if (*target == 0) {
 		script = *(void**) ((char*) &evt_CurrentScript);
-		evt_LogScriptError(script, *(int*) ((char*) script + 0x118), str_SetLowPoly_invalid_character_or_dummy);
+		evt_LogScriptError(script, *(int*) ((char*) script + 0x118), "SetLowPoly(): invalid character or dummy");
 		return 1;
 	}
 	if (*on != 0) {

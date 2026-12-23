@@ -138,7 +138,6 @@ extern char* txt_TextEntries_view_at_4660;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* clang-format on */
-extern char s_6ab048[];
 
 int d2_LoadForm(int, int, char*);
 void d2_CenterDialogWindows(int);
@@ -169,7 +168,7 @@ void d2_ShowKircheTop5(void)
 	int x;
 	int left;
 
-	dlg = d2_LoadForm(0, 0, s_6ab048);
+	dlg = d2_LoadForm(0, 0, "Locations\\Kirche\\Top5");
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 0);
 	d2_InitWindowBounds(d2_CurrentWindowId);

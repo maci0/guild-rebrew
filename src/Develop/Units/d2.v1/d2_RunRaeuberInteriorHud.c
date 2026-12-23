@@ -11,18 +11,6 @@ extern int g_14ad140;
 extern int g_14abd28;
 extern int g_14ad168;
 extern int g_14ad0e8;
-extern char s_6aa5ac[];
-extern char s_6aa594[];
-extern char s_6aa584[];
-extern char s_6aa3c0[];
-extern char s_6aa3b0[];
-extern char s_6aa564[];
-extern char s_6aa544[];
-extern char s_6aa52c[];
-extern char s_6aa514[];
-extern char s_6a9580[];
-extern char s_6aa3d0[];
-extern char s_6aa508[];
 
 int main_RunFrameLoop(void*, int);
 int RegisterStatusText(char*, int, int);
@@ -66,24 +54,24 @@ void d2_RunRaeuberInteriorHud(char* e)
 	if (main_RunFrameLoop((void*) d2_RunRaeuberInteriorHud, 0x67fff) != 0) {
 		do {
 			if (d2_SelectedEntityUiFlags & 0x200) {
-				a = RegisterStatusText(s_6aa5ac, g_14ad118, 0xd);
-				b = RegisterStatusText(s_6aa594, g_14ad110, 0x15);
-				c = RegisterStatusText(s_6aa584, g_14ad108, 0x17);
+				a = RegisterStatusText("contact_AUSRUESTEN", g_14ad118, 0xd);
+				b = RegisterStatusText("contact_AUF_LAUER_LEGEN", g_14ad110, 0x15);
+				c = RegisterStatusText("contact_ANGRIFF", g_14ad108, 0x17);
 				if (gm_QueryEntities(*(int*) (e + 0x5d), 2, 6, 0, 0x35) != 0) {
-					d = RegisterStatusText(s_6aa3c0, g_14abc30, 0x17);
+					d = RegisterStatusText("ob_STROHPUPPE", g_14abc30, 0x17);
 				}
 				if (gm_QueryEntities(*(int*) (e + 0x5d), 2, 6, 0, 0x34) != 0) {
-					f = RegisterStatusText(s_6aa3b0, g_14abc2c, 0x17);
+					f = RegisterStatusText("ob_ZIELSCHEIBE", g_14abc2c, 0x17);
 				}
-				k = RegisterStatusText(s_6aa564, g_14ad170, 0x17);
-				l = RegisterStatusText(s_6aa544, g_14ad140, 0x17);
-				m = RegisterStatusText(s_6aa52c, g_14abd28, 0x17);
-				g = RegisterStatusText(s_6aa514, g_14ad168, 0x17);
+				k = RegisterStatusText("contact_SCHUTZGELD_ERPRESSEN", g_14ad170, 0x17);
+				l = RegisterStatusText("contact_GEBAEUDE_AUSSPIONIEREN", g_14ad140, 0x17);
+				m = RegisterStatusText("contact_RAUBUEBERFALL", g_14abd28, 0x17);
+				g = RegisterStatusText("contact_REGENERATION", g_14ad168, 0x17);
 			}
 			if (d2_SelectedEntityUiFlags & 0x400) {
-				h = RegisterStatusText(s_6a9580, d2_ContactLagerTextId, 0xe);
-				i = RegisterStatusText(s_6aa3d0, g_14ad0e8, 0xe);
-				j = RegisterStatusText(s_6aa508, d2_ContactTransportTextId, 0x15);
+				h = RegisterStatusText("contact_LAGER", d2_ContactLagerTextId, 0xe);
+				i = RegisterStatusText("contact_GELAGE", g_14ad0e8, 0xe);
+				j = RegisterStatusText("TRANSPORT", d2_ContactTransportTextId, 0x15);
 			}
 			d3_UpdateBuildingInteriorState();
 			if (sv_ClickedObjekt != 0) {

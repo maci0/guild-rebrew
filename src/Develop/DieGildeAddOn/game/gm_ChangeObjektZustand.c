@@ -1,4 +1,3 @@
-extern char str_gm_ChangeObjektZustand_Could_not_find_Object[];
 
 unsigned char* gm_QueryEntities(int list, int arg_count, int filter_kind, int filter_word_2, int filter_word_3);
 int sprintf(char* buf, const char* fmt, ...);
@@ -17,7 +16,7 @@ void gm_ChangeObjektZustand(int id, int delta)
 	v = delta;
 	r = gm_QueryEntities(0, 2, 7, 1, id);
 	if (r == 0) {
-		sprintf(buf, str_gm_ChangeObjektZustand_Could_not_find_Object, id);
+		sprintf(buf, "gm_ChangeObjektZustand():Could not find Object-ID: %i", id);
 		return;
 	}
 	if (r[0x12] + delta < 0) {

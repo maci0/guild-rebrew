@@ -19,11 +19,6 @@ extern int g_14aa2f4;
 extern int g_14aa2ec;
 extern int g_14ad240;
 extern int g_14ad248;
-extern char s_6aaf40[];
-extern char s_6aaf24[];
-extern char s_6aaf08[];
-extern char s_6aaef4[];
-extern char s_6aaedc[];
 
 int main_RunFrameLoop(void*, int);
 int RegisterStatusText(char*, int, int);
@@ -42,9 +37,9 @@ void d2_RunRathausCouncilMenu(int building)
 	if (main_RunFrameLoop((void*) d2_RunRathausCouncilMenu, 0x67fff) != 0) {
 		do {
 			if (d2_IsTutorialActionAllowed(0x1000) == 1) {
-				a = RegisterStatusText(s_6aaf40, g_14aa2f0, 0xc);
-				b = RegisterStatusText(s_6aaf24, g_14aa2f4, 0xc);
-				c = RegisterStatusText(s_6aaf08, g_14aa2ec, 0xc);
+				a = RegisterStatusText("ob_GESETZBUCH_STEUERN", g_14aa2f0, 0xc);
+				b = RegisterStatusText("ob_GESETZBUCH_STRAFRECHT", g_14aa2f4, 0xc);
+				c = RegisterStatusText("ob_GESETZBUCH_VERFASSUNG", g_14aa2ec, 0xc);
 			}
 			else {
 				c = 0;
@@ -52,14 +47,14 @@ void d2_RunRathausCouncilMenu(int building)
 				a = 0;
 			}
 			if (d2_IsTutorialActionAllowed(0x8000) == 1) {
-				e = RegisterStatusText(s_6aaef4, g_14ad240, 0x16);
+				e = RegisterStatusText("contact_BEWERBEN", g_14ad240, 0x16);
 			}
 			else {
 				e = 0;
 			}
 			if ((((Player*) gm_EntitySlotTable)[gm_LocalPlayerSlot].x1c8 & 0x4000) &&
 				((Player*) gm_EntitySlotTable)[gm_LocalPlayerSlot].xd == 1 && d2_IsTutorialActionAllowed(0x2000) == 1) {
-				d = RegisterStatusText(s_6aaedc, g_14ad248, 0x16);
+				d = RegisterStatusText("contact_BUERGERRECHT", g_14ad248, 0x16);
 			}
 			else {
 				d = 0;

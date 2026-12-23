@@ -2,11 +2,6 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
-extern float flt_2048000_0;
-extern float flt_0_07;
-extern float flt_0_03;
-extern double dbl_0_3;
-
 #include "Develop/DieGildeAddOn/game/spiel.h"
 char* gm_QueryEntities(int obj, int mode, ...);
 int gm_GetMsgField(char* pkt, char* q);
@@ -28,15 +23,15 @@ int gm_EvalEntityInventoryValue(BUILDING_RECORD* o, int* out)
 	v = flt_0_0;
 	if (o->slot_index.u16 != 0xffff) {
 		v = gm_CalcPersonWealth(o->slot_index.u16);
-		if (flt_2048000_0 < v) {
-			v = flt_2048000_0;
+		if (2048000.0f < v) {
+			v = 2048000.0f;
 		}
 	}
 	if (rec->category == 2) {
-		v *= flt_0_07;
+		v *= 0.07f;
 	}
 	else {
-		v *= flt_0_03;
+		v *= 0.03f;
 	}
 	if (flt_0_0 > v) {
 		v = flt_0_0;
@@ -46,7 +41,7 @@ int gm_EvalEntityInventoryValue(BUILDING_RECORD* o, int* out)
 	q = gm_QueryEntities(o->object_list_head.s32, 2, 6, 0, 0x2a);
 	if (q != 0) {
 		for (e = gm_QueryEntities(((OBJECT_INSTANCE*) q)->children, 1, 5); e != 0; e = gm_NextEntityQueryMatch()) {
-			c = (gm_GetMsgField(q, e) * dbl_0_3);
+			c = (gm_GetMsgField(q, e) * 0.3);
 			if (c < 1) {
 				c = 1;
 			}

@@ -5,9 +5,6 @@
 
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 /* clang-format on */
-extern float flt_inv_60;
-extern double dbl_75_0;
-extern double dbl_25_0;
 
 char* gm_LookupEntityRecordById(int);
 
@@ -35,11 +32,11 @@ void he_AccumulateEvent0a1Yield(char* u, int count)
 		return;
 	}
 	n = gm_GetBuildingTechEffect(found, 0x1d, 1);
-	mult = n * flt_inv_60 + 1.0f;
+	mult = n * 0.016666668f + 1.0f;
 	g = gm_GetEntitySkill(h, 2);
 	sq = g * g;
 	for (i = count; i > 0; i--) {
-		((HE_ACTION_RECORD*) u)->f_ac.s32 += (int) (((gm_RandomFloat01() + sq) * dbl_75_0 + dbl_25_0) * mult) << 5;
+		((HE_ACTION_RECORD*) u)->f_ac.s32 += (int) (((gm_RandomFloat01() + sq) * 75.0 + 25.0) * mult) << 5;
 	}
 	if (gm_RandomFloat01() + 1.0f < mult) {
 		for (i = 0; i < 4; i++) {

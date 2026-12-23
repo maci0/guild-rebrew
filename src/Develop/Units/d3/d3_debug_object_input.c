@@ -116,8 +116,8 @@ unsigned char d3_HandleDebugObjectInput(void)
 			d3_DebugObjLastMouseX = mx;
 			d3_DebugObjLastMouseY = my;
 			h = d3_DebugSelectedNode;
-			f14 = f14 * flt_pi;
-			f10 = (float) dy / (float) ht * flt_pi;
+			f14 = f14 * 3.1415927f;
+			f10 = (float) dy / (float) ht * 3.1415927f;
 		}
 	}
 	if (io_RightButtonHeld != 0) {

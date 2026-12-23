@@ -21,7 +21,6 @@
 #include "Develop/Units/d3/d3_object.h"
 extern int cut_CombatCancelledEntity; /* 0x00772ea4 */
 extern int d3_ActiveScene, cut_CombatActive, cut_ActivePlayerEntity;
-extern double dbl_0_01, dbl_0_9;
 extern float flt_1_25;
 void cm_RequestChangeBits(int, int, int, int, int);
 int cm_GetCommandStatus(int);
@@ -77,15 +76,12 @@ static int ent34(char* entity_zeiger)
 	return *(int*) (*(int*) (entity_zeiger + 0x184) + 0x34);
 }
 
-extern char str_cmb_i[7];
 extern unsigned short* cut_CombatAttackerEntity;
 extern float cut_CombatDamageScale;
 extern void* cut_ActiveBattleContext;
 extern char cut_ParticipantSlots[];
 extern int d2_SharedTempX;
 extern int d2_SharedTempY;
-extern char str_dummy_sp_OFF_WARENSAVE[23];
-extern char str_dummy_sp_DEF_WARENSAVE[23];
 extern int gm_TaskProgressCounter;
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x4c59f0: addresses read from its body (D18) */
 #define ADDR_664F20 0x617e08
@@ -164,7 +160,7 @@ void gm_UpdateTaskProgress(char* kontext)
 					if (!gm_FindNearestWalkableTile(aufgabe->f10, aufgabe->f14, &begehbare_spalte, &begehbare_zeile)) {
 						break;
 					}
-					sprintf(talk_buf_a, (char*) ((int) str_cmb_i), *(int*) (ziel_objekt + 4));
+					sprintf(talk_buf_a, "cmb_%i", *(int*) (ziel_objekt + 4));
 					aufgabe->c0c = 1;
 					cm_SendCutCommand55(ziel_objekt, 6, nachricht.f);
 					aufgabe->timer = cm_RequestChTalkAction(talk_buf_a, begehbare_spalte, begehbare_zeile, 0);
@@ -290,13 +286,13 @@ void gm_UpdateTaskProgress(char* kontext)
 							angriff_bereit_oder_wurf = gm_RandomMod(0xff) & 0xffff;
 							if (anzahl == *(int*) ((int) &cut_CombatAttackerEntity)) {
 								treffer_chance_oder_zeile =
-									((double) *((unsigned char*) waffe + 4) * dbl_0_01 *
+									((double) *((unsigned char*) waffe + 4) * 0.01 *
 									 (double) *((unsigned char*) ziel_objekt + 0x83) *
 									 *(float*) ((int) &cut_CombatDamageScale));
 							}
 							else {
 								treffer_chance_oder_zeile =
-									((double) *((unsigned char*) waffe + 4) * dbl_0_01 *
+									((double) *((unsigned char*) waffe + 4) * 0.01 *
 									 (double) *((unsigned char*) ziel_objekt + 0x83));
 							}
 							if (angriff_bereit_oder_wurf > 0xff - treffer_chance_oder_zeile) {
@@ -312,7 +308,7 @@ void gm_UpdateTaskProgress(char* kontext)
 							flags_u = cut_RandMod(*((unsigned char*) waffe + 6) - *((unsigned char*) waffe + 5));
 							flags_u += *((unsigned char*) waffe + 5);
 							if (!(!ziel)) {
-								aufgabe->f24 = ((double) flags_u * ((ENTITY_SLOT*) ziel)->scale.f32 * dbl_0_01);
+								aufgabe->f24 = ((double) flags_u * ((ENTITY_SLOT*) ziel)->scale.f32 * 0.01);
 							}
 							else {
 								aufgabe->f24 = ((double) flags_u * *(double*) ADDR_664F20);
@@ -372,7 +368,7 @@ void gm_UpdateTaskProgress(char* kontext)
 					}
 					aufgabe->f14 = begehbare_spalte;
 					aufgabe->f18 = begehbare_zeile;
-					sprintf(talk_buf_d, (char*) ((int) str_cmb_i), *(int*) (ziel_objekt + 4));
+					sprintf(talk_buf_d, "cmb_%i", *(int*) (ziel_objekt + 4));
 					aufgabe->timer = cm_RequestChTalkAction(
 						talk_buf_d,
 						begehbare_spalte,
@@ -414,7 +410,7 @@ void gm_UpdateTaskProgress(char* kontext)
 							ziel_objekt,
 							aufgabe->f14,
 							aufgabe->f18,
-							(waffe->f_c / *(float*) (szenen_basis + 0x10) * dbl_0_9),
+							(waffe->f_c / *(float*) (szenen_basis + 0x10) * 0.9),
 							&begehbare_spalte,
 							&begehbare_zeile
 						)) {
@@ -522,7 +518,7 @@ void gm_UpdateTaskProgress(char* kontext)
 								&begehbare_spalte,
 								&begehbare_zeile
 							)) {
-							sprintf(talk_buf_c, (char*) ((int) str_cmb_i), *(int*) (ziel_objekt + 4));
+							sprintf(talk_buf_c, "cmb_%i", *(int*) (ziel_objekt + 4));
 							aufgabe->c0c = 1;
 							aufgabe->timer = cm_SendCutCommand55(ziel_objekt, 6, nachricht.f);
 							aufgabe->timer = cm_RequestChTalkAction(talk_buf_c, begehbare_spalte, begehbare_zeile, 0);
@@ -597,10 +593,10 @@ void gm_UpdateTaskProgress(char* kontext)
 						break;
 					}
 					if (*(int*) (ziel_objekt + 0x16c) == *(int*) ((int) &cut_CombatDefenderEntity)) {
-						entity_zeiger = d3_FindSceneObject(0, 0x100, 0, (char*) ((int) str_dummy_sp_OFF_WARENSAVE));
+						entity_zeiger = d3_FindSceneObject(0, 0x100, 0, "dummy_sp_OFF_WARENSAVE");
 					}
 					else {
-						entity_zeiger = d3_FindSceneObject(0, 0x100, 0, (char*) ((int) str_dummy_sp_DEF_WARENSAVE));
+						entity_zeiger = d3_FindSceneObject(0, 0x100, 0, "dummy_sp_DEF_WARENSAVE");
 					}
 					d3_TransformPoint(entity_zeiger, (float*) (entity_zeiger + 0x4c), welt_vec);
 					if (!d3sm_3D2SuperMap(
@@ -758,7 +754,7 @@ void gm_UpdateTaskProgress(char* kontext)
 					if (!gm_FindNearestWalkableTile(aufgabe->f10, aufgabe->f14, &begehbare_spalte, &begehbare_zeile)) {
 						break;
 					}
-					sprintf(talk_buf_b, (char*) ((int) str_cmb_i), *(int*) (ziel_objekt + 4));
+					sprintf(talk_buf_b, "cmb_%i", *(int*) (ziel_objekt + 4));
 					aufgabe->c0c = 1;
 					cm_SendCutCommand55(ziel_objekt, 6, nachricht.f);
 					aufgabe->timer = cm_RequestChTalkAction(talk_buf_b, begehbare_spalte, begehbare_zeile, 0);

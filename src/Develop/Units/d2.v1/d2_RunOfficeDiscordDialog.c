@@ -15,7 +15,6 @@ typedef struct {
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 /* clang-format on */
-extern char s_6aaf90[];
 extern unsigned char g_slot_table[];
 
 int d2_LoadForm(int, int, char*);
@@ -39,7 +38,7 @@ unsigned int amt_HandleOfficeAction(char*, unsigned int*);
 #define DISCORD_BOUNDS d2_InitWindowBounds
 #define DISCORD_EXECUTE(e, r) amt_HandleOfficeAction(e, (unsigned int*) (r))
 #else
-#define DISCORD_FORM s_6aaf90
+#define DISCORD_FORM "LOCATIONS\\ZUNFTHAUS\\LEVEL3"
 #define DISCORD_ACCEPT 2
 #define DISCORD_ENTITIES ((ENTITY_SLOT*) gm_EntitySlotTable)
 #define DISCORD_BOUNDS d2_InitWindowBounds

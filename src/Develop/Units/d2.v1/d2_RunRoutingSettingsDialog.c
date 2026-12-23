@@ -5,7 +5,6 @@
 #include "Develop/Units/d2.v1/d2_radio_slot.h"
 #include "Develop/Units/d2.v1/d2_route_state.h"
 
-extern char s_681730[];
 extern int g_14b5e9c;
 extern int g_14b5eac;
 extern int g_14b5ed8[];
@@ -59,7 +58,7 @@ void d2_RunRoutingSettingsDialog(char* p, int arg)
 	int list;
 	int i;
 
-	dlg = d2_LoadForm(0, 0, s_681730);
+	dlg = d2_LoadForm(0, 0, "misc\\routing_settings");
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 1);
 	io_AppendText((char*) (0x42e2));

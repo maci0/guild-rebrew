@@ -8,8 +8,6 @@ typedef struct Event {
 	char name[0x80];
 } Event;
 
-extern char str_d3e_RegisterEvent_eventtable[];
-
 /* ADDRESS: GOLD 0x0043e740 */
 /* ADDRESS: GOLDTL 0x0043b580 */
 /* ADDRESS: GOLDDETL 0x00434330 */
@@ -25,7 +23,7 @@ char d3_SetObjectEvent(char* o, int idx, int id, char* name)
 	if (idx != 0) {
 		if (id != 0) {
 			if (*(Event**) (o + 0x1d4) == 0) {
-				*(Event**) (o + 0x1d4) = m_alloc(0x39c, str_d3e_RegisterEvent_eventtable);
+				*(Event**) (o + 0x1d4) = m_alloc(0x39c, "d3e:RegisterEvent(eventtable)");
 			}
 			(*(Event**) (o + 0x1d4))[idx].name[0x7f] = 0;
 			strncpy((*(Event**) (o + 0x1d4))[idx].name, name, 0x7f);

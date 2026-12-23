@@ -4,11 +4,8 @@
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 
 #include <string.h>
-extern char str_SIM_WIRTSHAUS[];
 extern char gm_ActiveTownIndex;
 extern char* cm_PacketDeltaBase;
-extern float flt_0_65;
-extern double dbl_1_5;
 
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int, ...);
 OBJECT_INSTANCE* gm_QueryEntities(int, ...);
@@ -119,21 +116,21 @@ void gm_SimulateWirtshaus(char* action)
 	for (; i < count; i++) {
 		if (gm_FindMatchingSimEntry((short*) ((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[i]), (int*) ent, &idx) !=
 			0) {
-			x1 = (gm_GetSeasonPrice(0x179, gm_ActiveTownIndex) * dbl_1_5);
-			y1 = (gm_GetSeasonPrice(0x17a, gm_ActiveTownIndex) * dbl_1_5);
+			x1 = (gm_GetSeasonPrice(0x179, gm_ActiveTownIndex) * 1.5);
+			y1 = (gm_GetSeasonPrice(0x17a, gm_ActiveTownIndex) * 1.5);
 			v = gm_RandomMod(4) + 3;
 			w = gm_AccumulateTyped2((int) ((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[i]));
 			mx = (x1 > y1) ? x1 : y1;
 			k = idx;
-			if ((float) w > (float) mx * flt_0_65 && ent[k].p4 != 0 && ent[k].p8 != 0) {
+			if ((float) w > (float) mx * 0.65f && ent[k].p4 != 0 && ent[k].p8 != 0) {
 				if ((unsigned short) gm_RandomMod(2) != 0) {
-					cm_SendLogAction((unsigned int) str_SIM_WIRTSHAUS);
+					cm_SendLogAction((unsigned int) "SIM_WIRTSHAUS");
 					cm_SendSellObjekt(-1, *(int*) (ent[k].p4 + 6), 0x179, 1, gm_ActiveTownIndex, 0);
 					cm_RequestTransferCurrencyNoKill(
 						-1,
 						*(unsigned int*) ((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[i] + 4),
 						gm_ActiveTownIndex,
-						((float) x1 * flt_0_65)
+						((float) x1 * 0.65f)
 					);
 					cm_RequestTransferCurrencyNoKill(
 						*(unsigned int*) ((char*) &((ENTITY_RECORD*)
@@ -147,19 +144,19 @@ void gm_SimulateWirtshaus(char* action)
 					cm_AppendPacketFieldValue(4, 1, (((char*) ent[k].p0 - cm_PacketDeltaBase) + 0x65), &x1);
 					cm_AppendPacketFieldValue(2, 1, (((char*) ent[k].p0 - cm_PacketDeltaBase) + 0x6b), &v);
 					cm_RequestChangeAttribute();
-					cm_SendTraceEnd((unsigned int) str_SIM_WIRTSHAUS);
+					cm_SendTraceEnd((unsigned int) "SIM_WIRTSHAUS");
 					cm_BeginPacketFieldDelta((int) ent[k].p0, *(int*) (ent[k].p0 + 1));
 					cm_AppendPacketFieldValue(2, 1, (((char*) ent[k].p0 - cm_PacketDeltaBase) + 0x69), &v);
 					cm_RequestChangeAttribute();
 				}
 				else {
-					cm_SendLogAction((unsigned int) str_SIM_WIRTSHAUS);
+					cm_SendLogAction((unsigned int) "SIM_WIRTSHAUS");
 					cm_SendSellObjekt(-1, *(int*) (ent[k].p8 + 6), 0x17a, 1, gm_ActiveTownIndex, 0);
 					cm_RequestTransferCurrencyNoKill(
 						-1,
 						*(unsigned int*) ((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[i] + 4),
 						gm_ActiveTownIndex,
-						((float) y1 * flt_0_65)
+						((float) y1 * 0.65f)
 					);
 					cm_RequestTransferCurrencyNoKill(
 						*(unsigned int*) ((char*) &((ENTITY_RECORD*)
@@ -173,20 +170,20 @@ void gm_SimulateWirtshaus(char* action)
 					cm_AppendPacketFieldValue(4, 1, (((char*) ent[k].p0 - cm_PacketDeltaBase) + 0x65), &y1);
 					cm_AppendPacketFieldValue(2, 1, (((char*) ent[k].p0 - cm_PacketDeltaBase) + 0x6b), &v);
 					cm_RequestChangeAttribute();
-					cm_SendTraceEnd((unsigned int) str_SIM_WIRTSHAUS);
+					cm_SendTraceEnd((unsigned int) "SIM_WIRTSHAUS");
 					cm_BeginPacketFieldDelta((int) ent[k].p0, *(int*) (ent[k].p0 + 1));
 					cm_AppendPacketFieldValue(2, 1, (((char*) ent[k].p0 - cm_PacketDeltaBase) + 0x69), &v);
 					cm_RequestChangeAttribute();
 				}
 			}
 			else if (w > x1 && ent[k].p4 != 0) {
-				cm_SendLogAction((unsigned int) str_SIM_WIRTSHAUS);
+				cm_SendLogAction((unsigned int) "SIM_WIRTSHAUS");
 				cm_SendSellObjekt(-1, *(int*) (ent[k].p4 + 6), 0x179, 1, gm_ActiveTownIndex, 0);
 				cm_RequestTransferCurrencyNoKill(
 					-1,
 					*(unsigned int*) ((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[i] + 4),
 					gm_ActiveTownIndex,
-					((float) x1 * flt_0_65)
+					((float) x1 * 0.65f)
 				);
 				cm_RequestTransferCurrencyNoKill(
 					*(unsigned int*) ((char*) &((ENTITY_RECORD*)
@@ -200,20 +197,20 @@ void gm_SimulateWirtshaus(char* action)
 				cm_AppendPacketFieldValue(4, 1, (((char*) ent[k].p0 - cm_PacketDeltaBase) + 0x65), &x1);
 				cm_AppendPacketFieldValue(2, 1, (((char*) ent[k].p0 - cm_PacketDeltaBase) + 0x6b), &v);
 				cm_RequestChangeAttribute();
-				cm_SendTraceEnd((unsigned int) str_SIM_WIRTSHAUS);
+				cm_SendTraceEnd((unsigned int) "SIM_WIRTSHAUS");
 				cm_BeginPacketFieldDelta((int) ent[k].p0, *(int*) (ent[k].p0 + 1));
 				cm_AppendPacketFieldValue(2, 1, (((char*) ent[k].p0 - cm_PacketDeltaBase) + 0x69), &v);
 				cm_RequestChangeAttribute();
 			}
 			else if (w > y1) {
 				if (ent[k].p8 != 0) {
-					cm_SendLogAction((unsigned int) str_SIM_WIRTSHAUS);
+					cm_SendLogAction((unsigned int) "SIM_WIRTSHAUS");
 					cm_SendSellObjekt(-1, *(int*) (ent[k].p8 + 6), 0x17a, 1, gm_ActiveTownIndex, 0);
 					cm_RequestTransferCurrencyNoKill(
 						-1,
 						*(unsigned int*) ((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[i] + 4),
 						gm_ActiveTownIndex,
-						((float) y1 * flt_0_65)
+						((float) y1 * 0.65f)
 					);
 					cm_RequestTransferCurrencyNoKill(
 						*(unsigned int*) ((char*) &((ENTITY_RECORD*)
@@ -227,7 +224,7 @@ void gm_SimulateWirtshaus(char* action)
 					cm_AppendPacketFieldValue(4, 1, (((char*) ent[k].p0 - cm_PacketDeltaBase) + 0x65), &y1);
 					cm_AppendPacketFieldValue(2, 1, (((char*) ent[k].p0 - cm_PacketDeltaBase) + 0x6b), &v);
 					cm_RequestChangeAttribute();
-					cm_SendTraceEnd((unsigned int) str_SIM_WIRTSHAUS);
+					cm_SendTraceEnd((unsigned int) "SIM_WIRTSHAUS");
 					cm_BeginPacketFieldDelta((int) ent[k].p0, *(int*) (ent[k].p0 + 1));
 					cm_AppendPacketFieldValue(2, 1, (((char*) ent[k].p0 - cm_PacketDeltaBase) + 0x69), &v);
 					cm_RequestChangeAttribute();

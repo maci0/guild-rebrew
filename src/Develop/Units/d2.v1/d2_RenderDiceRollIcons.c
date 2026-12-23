@@ -13,7 +13,7 @@ void d2_RenderDiceRollIcons(int a, unsigned char* p)
 	int y, x, i;
 
 	d2_ClearWindowChildren(d2_CurrentWindowId, 1);
-	io_AppendText(str_CZ_s, a);
+	io_AppendText("$C$Z%s", a);
 
 	if (*(char*) (*(int*) p + 2) == 6) {
 		i = 0;

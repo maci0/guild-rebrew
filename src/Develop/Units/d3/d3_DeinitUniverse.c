@@ -1,7 +1,6 @@
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
-extern char str_du_universe_fmt[];
 
 int sprintf(char*, const char*, ...);
 #ifdef REBREW_GOLD
@@ -20,7 +19,7 @@ char d3_DeinitUniverse(int flags)
 
 	sprintf(
 		buf,
-		str_du_universe_fmt,
+		"du %i %s (%i df: %i) -> %i",
 		d3_CurrentTick,
 		d3_ActiveScene,
 		d3_CurrentContextIndex,

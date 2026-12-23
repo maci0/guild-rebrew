@@ -33,8 +33,7 @@ typedef struct {
 	int age;
 } Particle;
 
-extern float flt_0_1_2;
-extern float flt_60_0;
+static const float flt_0_1_2 = 0.1f;
 extern float flt_0_0;
 extern volatile int gm_GameTicks;
 
@@ -77,7 +76,7 @@ int d3_SpawnPhysicsParticle(Particle* o, V3* pos, V3* dir, float speed, float b,
 	o->cur.z *= o->cur.w;
 	o->start = o->cur;
 	o->color = *c;
-	v = MAX(MIN(o->color.w, flt_60_0), flt_0_0);
+	v = MAX(MIN(o->color.w, 60.0f), flt_0_0);
 	o->color.w = v;
 	o->color.x *= v;
 	o->color.y *= v;

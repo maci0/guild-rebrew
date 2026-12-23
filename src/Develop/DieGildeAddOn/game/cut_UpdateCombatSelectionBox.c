@@ -1,6 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
-extern char str_K_C2C_BEFEHL_ERHALTEN[];
 
 int gm_GetEntityControlMask(int, char*);
 char cut_DispatchTacticalOrder(int, char*);
@@ -59,7 +58,7 @@ void cut_UpdateCombatSelectionBox(int a0)
 					d3snd_PlaySoundEffect(
 						*(unsigned short*) o,
 						cut_AttackerOrderSampleBank,
-						(int) str_K_C2C_BEFEHL_ERHALTEN,
+						(int) "_K_C2C_BEFEHL_ERHALTEN",
 						-1
 					);
 				}
@@ -67,7 +66,7 @@ void cut_UpdateCombatSelectionBox(int a0)
 					d3snd_PlaySoundEffect(
 						*(unsigned short*) o,
 						cut_DefenderOrderSampleBank,
-						(int) str_K_C2C_BEFEHL_ERHALTEN,
+						(int) "_K_C2C_BEFEHL_ERHALTEN",
 						-1
 					);
 				}

@@ -24,10 +24,6 @@ extern int g_14ab04c;
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
-extern char s_6aa714[];
-extern char s_6aa700[];
-extern char s_6aa6e4[];
-extern char s_6aa6d0[];
 
 int main_RunFrameLoop(void*, int);
 int RegisterStatusText(char*, int, int);
@@ -53,10 +49,10 @@ void d2_RunSabotageActionsHud(int entity, int mode)
 	d2_ClearStatusTextSlots();
 	if (main_RunFrameLoop((void*) d2_RunSabotageActionsHud, 0x67fff) != 0) {
 		do {
-			a = RegisterStatusText(s_6aa714, g_14aaf18, 0x17);
-			b = RegisterStatusText(s_6aa700, g_14aaf38, 0xd);
-			c = RegisterStatusText(s_6aa6e4, g_14ad2c0, 0xc);
-			d = RegisterStatusText(s_6aa6d0, g_14ab04c, 0x10);
+			a = RegisterStatusText("contact_SABOTAGE", g_14aaf18, 0x17);
+			b = RegisterStatusText("contact_VERPRUEGELN", g_14aaf38, 0xd);
+			c = RegisterStatusText("contact_BEI_NACHT_UND_NEBEL", g_14ad2c0, 0xc);
+			d = RegisterStatusText("contact_BESTECHUNG", g_14ab04c, 0x10);
 			if (sv_ClickedObjekt != 0) {
 				if (sv_ClickedObjekt == a) {
 					Req req;

@@ -13,8 +13,6 @@ typedef struct {
 	int pad14[15];
 } Req;
 
-extern char s_6acd74[];
-extern char s_6a59fc[];
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
@@ -67,7 +65,7 @@ int gm_HandleDrainTargetAP(unsigned char* actor, unsigned char* action)
 		cm_RequestChangeBits(*(int*) (actor + 4), 0x1c8, 4, 0x8000, 0);
 		if (o[2] == 6 || o[2] == 7) {
 			io_FormatTextBuffer(text, 0x1dda, *(unsigned short*) actor, 3);
-			he_PostEntityMessage(*(int*) (o + 4), *(int*) (o + 4), text, 0, 0x5fb, s_6a59fc);
+			he_PostEntityMessage(*(int*) (o + 4), *(int*) (o + 4), text, 0, 0x5fb, "_NACHRICHTEN_HS_20");
 		}
 		return 0x10;
 	}
@@ -86,7 +84,7 @@ int gm_HandleDrainTargetAP(unsigned char* actor, unsigned char* action)
 	if (o == 0) {
 		return 2;
 	}
-	dlg = d2_LoadForm(0, 0, s_6acd74);
+	dlg = d2_LoadForm(0, 0, "privillegien\\verhoer");
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 1);
@@ -116,7 +114,7 @@ int gm_HandleDrainTargetAP(unsigned char* actor, unsigned char* action)
 					d2_ShowModalMessageBox(text, 0);
 					if (o[2] == 6 || o[2] == 7) {
 						io_FormatTextBuffer(text, 0x1dda, *(unsigned short*) actor, 3);
-						he_PostEntityMessage(*(int*) (o + 4), *(int*) (o + 4), text, 0, 0x5fb, s_6a59fc);
+						he_PostEntityMessage(*(int*) (o + 4), *(int*) (o + 4), text, 0, 0x5fb, "_NACHRICHTEN_HS_20");
 					}
 					d2_DialogCloseRequested = 1;
 					result = 0x81;

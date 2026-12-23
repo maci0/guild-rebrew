@@ -5,14 +5,8 @@
 
 #include <stdio.h>
 #include <string.h>
-extern char str_EF_WASS_06A_2T_W_AN0[21];
-extern char str_WASSER[7];
-extern char str_d3_fl_Water_CalcRegions[25];
-extern char str_d3_fl_Water_Regions[21];
-extern char str_d3_fl_Water_height[20];
-extern char str_d3_fl_Water_strips[20];
-extern char str_d3_fl_Water_water_mask[24];
-extern char str_d3fl_TileRegions[17];
+static char str_d3_fl_Water_strips[] = "d3_fl:Water(strips)";
+static char str_d3fl_TileRegions[] = "d3fl:TileRegions";
 extern char str_d3_fl_Water_points[20];
 extern char str_d3_fl_Water_polys[19];
 extern char str_PrepareFloorWater_removed_region[69];
@@ -92,7 +86,7 @@ void PrepareFloorWater(char* floor)
 		do {
 			strcpy(textur_name, ((D3_FLOOR_TL*) floor)->textureNames + texture_slot_or_open_span * 0x40);
 			_strupr(textur_name);
-			if (strstr(textur_name, str_WASSER) != 0) {
+			if (strstr(textur_name, "WASSER") != 0) {
 				((D3_FLOOR_TL*) floor)->waterTextureSlot = texture_slot_or_open_span;
 				break;
 			}
@@ -116,7 +110,7 @@ void PrepareFloorWater(char* floor)
 
 	water_mask = m_alloc(
 		((D3_FLOOR_TL*) floor)->heightGridSide * ((D3_FLOOR_TL*) floor)->heightGridSide,
-		str_d3_fl_Water_water_mask
+		"d3_fl:Water(water_mask)"
 	);
 	row_or_region_index = 0;
 	texture_slot_or_open_span = 0;
@@ -210,7 +204,7 @@ void PrepareFloorWater(char* floor)
 	else {
 		((D3_FLOOR_TL*) floor)->waterHeightMap.s32 = (int) m_alloc(
 			((D3_FLOOR_TL*) floor)->heightGridSide * ((D3_FLOOR_TL*) floor)->heightGridSide,
-			str_d3_fl_Water_height
+			"d3_fl:Water(height)"
 		);
 		{
 			char* dst;
@@ -370,7 +364,7 @@ void PrepareFloorWater(char* floor)
 
 	region_labels = m_alloc(
 		((D3_FLOOR_TL*) floor)->heightGridSide * ((D3_FLOOR_TL*) floor)->heightGridSide,
-		str_d3_fl_Water_CalcRegions
+		"d3_fl:Water(CalcRegions)"
 	);
 	memset(region_labels, 0xff, ((D3_FLOOR_TL*) floor)->heightGridSide * ((D3_FLOOR_TL*) floor)->heightGridSide);
 	outer_index = 0;
@@ -435,7 +429,7 @@ void PrepareFloorWater(char* floor)
 
 	if (((D3_FLOOR_TL*) floor)->waterRegionCount != old_region_count_or_sample_index) {
 		span_start_value_or_region_table =
-			(int) m_alloc(((D3_FLOOR_TL*) floor)->waterRegionCount * 0x158, str_d3_fl_Water_Regions);
+			(int) m_alloc(((D3_FLOOR_TL*) floor)->waterRegionCount * 0x158, "d3_fl:Water(Regions)");
 		if (!(!(old_region_count_or_sample_index > ((D3_FLOOR_TL*) floor)->waterRegionCount))) {
 			{
 				char* dst;
@@ -531,9 +525,9 @@ void PrepareFloorWater(char* floor)
 				}
 				row_or_region_index = old_region_count_or_sample_index;
 			}
-			mask_or_region_value = (int) d3_FindTextureByName((const char*) str_EF_WASS_06A_2T_W_AN0);
+			mask_or_region_value = (int) d3_FindTextureByName("EF_WASS_06A_2T_W_AN0");
 			if (mask_or_region_value == 0) {
-				mask_or_region_value = d3_LoadOrReuseTexture(str_EF_WASS_06A_2T_W_AN0, 0xac, 0, 0);
+				mask_or_region_value = d3_LoadOrReuseTexture("EF_WASS_06A_2T_W_AN0", 0xac, 0, 0);
 				if (mask_or_region_value != 0) {
 					d3_LoadTextureSurfaceTl((void*) mask_or_region_value);
 				}
@@ -1002,7 +996,7 @@ void PrepareFloorWater(char* floor)
 		for (column_index = 0; column_index < 8; column_index++) {
 			strcpy(textur_name, ((D3_FLOOR_GOLD*) floor_local)->textureNames + column_index * 0x40);
 			_strupr(textur_name);
-			if (strstr(textur_name, str_WASSER) != 0) {
+			if (strstr(textur_name, "WASSER") != 0) {
 				((D3_FLOOR_GOLD*) floor_local)->waterTextureSlot.u8 = column_index;
 				break;
 			}
@@ -1019,7 +1013,7 @@ void PrepareFloorWater(char* floor)
 
 	water_mask = m_alloc(
 		((D3_FLOOR_GOLD*) floor_local)->heightGridSide.s32 * ((D3_FLOOR_GOLD*) floor_local)->heightGridSide.s32,
-		str_d3_fl_Water_water_mask
+		"d3_fl:Water(water_mask)"
 	);
 	row_region_or_vertex_index = 0;
 	texture_slot_or_open_span = 0;
@@ -1116,7 +1110,7 @@ void PrepareFloorWater(char* floor)
 	else {
 		((D3_FLOOR_GOLD*) floor_local)->waterHeightMap.s32 = (int) m_alloc(
 			((D3_FLOOR_GOLD*) floor_local)->heightGridSide.s32 * ((D3_FLOOR_GOLD*) floor_local)->heightGridSide.s32,
-			str_d3_fl_Water_height
+			"d3_fl:Water(height)"
 		);
 		{
 			int n;
@@ -1286,7 +1280,7 @@ void PrepareFloorWater(char* floor)
 
 	region_labels = m_alloc(
 		((D3_FLOOR_GOLD*) floor_local)->heightGridSide.s32 * ((D3_FLOOR_GOLD*) floor_local)->heightGridSide.s32,
-		str_d3_fl_Water_CalcRegions
+		"d3_fl:Water(CalcRegions)"
 	);
 	memset(
 		region_labels,
@@ -1324,7 +1318,7 @@ void PrepareFloorWater(char* floor)
 	}
 
 	if (((D3_FLOOR_GOLD*) floor_local)->waterRegionCount != old_region_count_or_sample_index) {
-		water_region_table = m_alloc(((D3_FLOOR_GOLD*) floor_local)->waterRegionCount * 0x158, str_d3_fl_Water_Regions);
+		water_region_table = m_alloc(((D3_FLOOR_GOLD*) floor_local)->waterRegionCount * 0x158, "d3_fl:Water(Regions)");
 		if (old_region_count_or_sample_index > ((D3_FLOOR_GOLD*) floor_local)->waterRegionCount) {
 			{
 				int n;
@@ -1418,9 +1412,9 @@ void PrepareFloorWater(char* floor)
 #endif
 				}
 			}
-			texture = (SCENE_RESOURCE*) d3_FindTextureByName(str_EF_WASS_06A_2T_W_AN0);
+			texture = (SCENE_RESOURCE*) d3_FindTextureByName("EF_WASS_06A_2T_W_AN0");
 			if (texture == 0) {
-				texture = (SCENE_RESOURCE*) d3_LoadOrReuseTexture(str_EF_WASS_06A_2T_W_AN0, 0xac, 0, 0);
+				texture = (SCENE_RESOURCE*) d3_LoadOrReuseTexture("EF_WASS_06A_2T_W_AN0", 0xac, 0, 0);
 				if (texture != 0) {
 					d3_LoadTextureSurface(texture, 0);
 				}

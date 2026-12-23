@@ -387,6 +387,8 @@ char dd_InitDisplayMode(
 			break;
 		}
 		break;
+	default:
+		break;
 	}
 	if (bits_per_pixel > 8 && g_14635ac != 0) {
 		memset(&format, 0, sizeof(format));

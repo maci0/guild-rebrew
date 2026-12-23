@@ -27,11 +27,6 @@ extern int gm_GameTimeHour;
 extern int gm_GameTimeSliceDword;
 extern short gm_GameTimeTailWord;
 extern int gm_EntityIdField[];
-extern char s_6a5930[];
-extern char s_6a594c[];
-extern char s_6a5960[];
-extern char s_6a5968[];
-extern char s_6a597c[];
 
 int evt_FindScriptById(int a);
 void evt_RequestScriptExit(int a);
@@ -98,7 +93,7 @@ void he_HandleAccidentOutcome(int action, char* subject, char* owner, char* home
 				*(int*) (home + 1),
 				-1,
 				0,
-				s_6a597c
+				"_NACHRICHTEN_FRIEDHOF_05"
 			);
 		}
 		else {
@@ -112,7 +107,7 @@ void he_HandleAccidentOutcome(int action, char* subject, char* owner, char* home
 				*(int*) (home + 1),
 				-1,
 				0,
-				s_6a5968
+				"_NACHRICHTEN_HS_62"
 			);
 		}
 		return;
@@ -129,10 +124,10 @@ void he_HandleAccidentOutcome(int action, char* subject, char* owner, char* home
 				}
 				cm_RequestChangeBits(*(int*) (p + 4), 0x1c8, 4, 0x800, 0);
 				if (home_object_id == -1) {
-					ch_StartMovement(*(int*) (p + 4), home_building_id, home_object_id, 0, 1, s_6a5960);
+					ch_StartMovement(*(int*) (p + 4), home_building_id, home_object_id, 0, 1, "Unfall");
 				}
 				else {
-					ch_StartMovement(*(int*) (p + 4), home_building_id, home_object_id, 0, 0, s_6a5960);
+					ch_StartMovement(*(int*) (p + 4), home_building_id, home_object_id, 0, 0, "Unfall");
 				}
 				if (owner[2] != 6 && owner[2] != 7) {
 					return;
@@ -147,7 +142,7 @@ void he_HandleAccidentOutcome(int action, char* subject, char* owner, char* home
 					*(int*) (home + 1),
 					-1,
 					0,
-					s_6a594c
+					"_NACHRICHTEN_HS_61"
 				);
 				return;
 			}
@@ -167,7 +162,7 @@ void he_HandleAccidentOutcome(int action, char* subject, char* owner, char* home
 			*(int*) (home + 1),
 			-1,
 			0,
-			s_6a5930
+			"_NACHRICHTEN_FRIEDHOF_04"
 		);
 	}
 	else {
@@ -181,7 +176,7 @@ void he_HandleAccidentOutcome(int action, char* subject, char* owner, char* home
 			*(int*) (home + 1),
 			-1,
 			0,
-			s_6a594c
+			"_NACHRICHTEN_HS_61"
 		);
 	}
 }

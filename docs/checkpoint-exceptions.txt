@@ -204,3 +204,8 @@ GOLDTL 0x00416540 Matching edit 2026-12-24: d3_UpdateSnowFlakes NEAR_MATCHING to
 GOLDDETL 0x00414940 Matching edit 2026-12-24: d3_UpdateSnowFlakes NEAR_MATCHING to SIZE_MISMATCH; graded similarity rises from 72.8 to 81.3.
 GOLD 0x00414ea0 Matching edit 2026-12-24: d3_UpdateSnowFlakes NEAR_MATCHING to SIZE_MISMATCH; graded similarity rises from 72.8 to 81.3.
 GOLDDE 0x00414ea0 Matching edit 2026-12-24: d3_UpdateSnowFlakes NEAR_MATCHING to SIZE_MISMATCH; graded similarity rises from 72.8 to 81.3.
+GOLDTL 0x005e9870 Matching edit 2026-12-24: d3_StepBallisticProjectile NEAR_MATCHING to SIZE_MISMATCH; graded similarity rises from 93.6 to 98.9.
+GOLD 0x005dc5f0 Matching edit 2026-12-24: d3_StepBallisticProjectile NEAR_MATCHING to SIZE_MISMATCH; graded similarity rises from 93.6 to 98.9.
+GOLDDE 0x005dc4a0 Matching edit 2026-12-24: d3_StepBallisticProjectile NEAR_MATCHING to SIZE_MISMATCH; graded similarity rises from 93.6 to 98.9.
+GOLD 0x00439c90 Matching edit 2026-12-24: d3_ClipVertexList SIZE_MISMATCH to STUB; graded similarity rises from 76.3 to 80.1.
+GOLDDE 0x00439c90 Matching edit 2026-12-24: d3_ClipVertexList SIZE_MISMATCH to STUB; graded similarity rises from 76.3 to 80.1.

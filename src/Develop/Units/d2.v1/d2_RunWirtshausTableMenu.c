@@ -2,7 +2,6 @@
 #include "Develop/Units/d3/d3_object.h"
 
 #include <string.h>
-extern char str_contact_TRANSPORT[], str_contact_LAGER[], str_ob_MEISTERBRIEF[];
 
 char* d3_FindSceneObject(char* rootObj, int flags, char* matchPtr, char* matchName);
 void d3_SetSubtreeVisible(void*, int);
@@ -92,9 +91,9 @@ ready:
 	for (;;) {
 		d2_OpenContactEinkaufPanel(app);
 		if ((d2_SelectedEntityUiFlags & 0x200) != 0) {
-			first = RegisterStatusText(str_contact_TRANSPORT, d2_ContactTransportTextId, 0x15);
-			second = RegisterStatusText(str_contact_LAGER, d2_ContactLagerTextId, 0xe);
-			third = RegisterStatusText(str_ob_MEISTERBRIEF, d2_MeisterbriefTextId, 0x16);
+			first = RegisterStatusText("contact_TRANSPORT", d2_ContactTransportTextId, 0x15);
+			second = RegisterStatusText("contact_LAGER", d2_ContactLagerTextId, 0xe);
+			third = RegisterStatusText("ob_MEISTERBRIEF", d2_MeisterbriefTextId, 0x16);
 #if defined(REBREW_GOLDDETL) || defined(REBREW_GOLDDE)
 			/* DE pushes ob_KARTENTISCH directly. */
 			fourth = RegisterStatusText("ob_KARTENTISCH", g_14abb60, 0x16);

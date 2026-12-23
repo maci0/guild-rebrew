@@ -1,7 +1,6 @@
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
-extern char str_SetEmitterRndVelocity_invalid_handle[];
 int m_is_tracked(void*);
 void evt_LogScriptError(void*, int, char*);
 
@@ -31,13 +30,13 @@ int SetEmitterRndVelocity(void** emitter, int* a2, int* a3, int* a4)
 		evt_LogScriptError(
 			*(void**) &evt_CurrentScript,
 			*(int*) ((char*) *(void**) &evt_CurrentScript + 0x118),
-			(char*) &str_SetEmitterRndVelocity_invalid_handle
+			"SetEmitterRndVelocity: invalid handle..."
 		);
 		return 0;
 	}
-	x = (float) *a3 * *(float*) &flt_0_01;
-	y = (float) *a4 * *(float*) &flt_0_01;
-	z = (float) *a2 * *(float*) &flt_0_01;
+	x = (float) *a3 * 0.01f;
+	y = (float) *a4 * 0.01f;
+	z = (float) *a2 * 0.01f;
 	*(float*) (p + EMITTER_RANDOM_VELOCITY) = z;
 	*(float*) (p + EMITTER_RANDOM_VELOCITY + 4) = x;
 	*(float*) (p + EMITTER_RANDOM_VELOCITY + 8) = y;

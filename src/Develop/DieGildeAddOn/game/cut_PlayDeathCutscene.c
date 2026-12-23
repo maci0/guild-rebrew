@@ -1,10 +1,5 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/Units/Msx/msx.h"
-extern char str_GLOCKEN_r[10];
-extern char str_Sky_Schoen_02[14];
-extern char str__TOD_HS[8];
-extern char str_Tod_ed3[8];
-extern char str_cd2_AmKuehlenGrabe_mp3[23];
 extern char str_empty[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
@@ -79,21 +74,21 @@ void cut_PlayDeathCutscene(void* arg)
 		}
 		i++;
 	}
-	msx_StartMusicIfAllowed(str_cd2_AmKuehlenGrabe_mp3);
+	msx_StartMusicIfAllowed("cd2\\AmKuehlenGrabe.mp3");
 	handle = sb_LoadLocalizedSampleBank("tod.sbf", 1);
-	cut_StartSceneCutscene(str_Tod_ed3);
-	d3_InitSkyLayer(str_Sky_Schoen_02);
+	cut_StartSceneCutscene("Tod.ed3");
+	d3_InitSkyLayer("Sky_Schoen_02");
 	d3_BlendSceneLightingPreset(state, idxval, 1.0f, 1);
 	d3_InterpolateSceneFog(idxval, idxval, 0.0f);
 	xslot = evt_StartGfxScript("cutscenes\\tod\\enter_TOD.esc", str_empty);
 	state = cut_WaitForTimeoutOrInput(3000, idxval, idxval);
 	if (state == 0) {
-		d3snd_QueueSoundIfAllowed(-8, handle, str__TOD_HS, idxval, idxval);
-		d3snd_QueueSoundIfAllowed(-8, handle, str__TOD_HS, 2, 4000);
-		d3snd_QueueSoundIfAllowed(-8, handle, str__TOD_HS, 3, 3000);
-		d3snd_QueueSoundIfAllowed(-8, handle, str__TOD_HS, 4, 2000);
-		d3snd_QueueSoundIfAllowed(-8, handle, str__TOD_HS, 5, 4000);
-		d3snd_QueueSoundIfAllowed(-8, handle, str__TOD_HS, 6, 500);
+		d3snd_QueueSoundIfAllowed(-8, handle, "_TOD_HS", idxval, idxval);
+		d3snd_QueueSoundIfAllowed(-8, handle, "_TOD_HS", 2, 4000);
+		d3snd_QueueSoundIfAllowed(-8, handle, "_TOD_HS", 3, 3000);
+		d3snd_QueueSoundIfAllowed(-8, handle, "_TOD_HS", 4, 2000);
+		d3snd_QueueSoundIfAllowed(-8, handle, "_TOD_HS", 5, 4000);
+		d3snd_QueueSoundIfAllowed(-8, handle, "_TOD_HS", 6, 500);
 		state = cut_WaitForTimeoutOrInput(0x2af8, idxval, idxval);
 	}
 	if (state == 0) {
@@ -116,7 +111,7 @@ void cut_PlayDeathCutscene(void* arg)
 		cut_WaitForTimeoutOrInput(0x2cec, 0, 0);
 	}
 	idxval = 0;
-	sb_PlayVoice(idxval, str_GLOCKEN_r, 1, 0x3f, 0x7f, idxval, idxval);
+	sb_PlayVoice(idxval, "GLOCKEN_r", 1, 0x3f, 0x7f, idxval, idxval);
 	d2_SuppressOverlay = idxval;
 	r = gm_CountChildren(obj, &yslot);
 	if (r != 0) {
