@@ -141,14 +141,14 @@
       "to": "route",
       "event": "enter",
       "doc": "A character uses the privilege to review evidence it holds against others.",
-      "src": "d2_RunBeweiseSichtenDialog.c:65"
+      "src": "d2_RunBeweiseSichtenDialog.c:199"
     },
     {
       "from": "route",
       "to": "ai",
       "guard": "!is_player",
       "doc": "The character is computer controlled, so no dialog is shown.",
-      "src": "d2_RunBeweiseSichtenDialog.c:66"
+      "src": "d2_RunBeweiseSichtenDialog.c:200"
     },
     {
       "from": "route",
@@ -164,7 +164,7 @@
         "io_AppendText"
       ],
       "doc": "The character is the human player. Every person the player holds evidence against is shown as a card with the number of proofs. With no such person text 0x1741 is shown instead.",
-      "src": "d2_RunBeweiseSichtenDialog.c:80"
+      "src": "d2_RunBeweiseSichtenDialog.c:214"
     },
     {
       "from": "ai",
@@ -174,7 +174,7 @@
         "result = 0x60"
       ],
       "doc": "The computer character is in state 0xd (probably dead or absent, not named in the code) and cannot accuse anyone.",
-      "src": "d2_RunBeweiseSichtenDialog.c:67"
+      "src": "d2_RunBeweiseSichtenDialog.c:201"
     },
     {
       "from": "ai",
@@ -187,7 +187,7 @@
         "gm_LookupEntityRecordById"
       ],
       "doc": "The requested target does not exist or is in state 0xd. There is no case.",
-      "src": "d2_RunBeweiseSichtenDialog.c:70"
+      "src": "d2_RunBeweiseSichtenDialog.c:204"
     },
     {
       "from": "ai",
@@ -200,7 +200,7 @@
         "gs_CollectEvidenceIndicesForTarget"
       ],
       "doc": "The computer character holds no evidence against the target. There is no case.",
-      "src": "d2_RunBeweiseSichtenDialog.c:74"
+      "src": "d2_RunBeweiseSichtenDialog.c:208"
     },
     {
       "from": "ai",
@@ -212,7 +212,7 @@
         "gs_StartCourtTrial"
       ],
       "doc": "The computer character has evidence. The court trial against the target starts at once.",
-      "src": "d2_RunBeweiseSichtenDialog.c:78"
+      "src": "d2_RunBeweiseSichtenDialog.c:212"
     },
     {
       "from": "open",
@@ -222,7 +222,7 @@
         "d2_RunBeweiseDetailsTrialDialog"
       ],
       "doc": "The player clicks a person's card. The list of evidence against that person opens.",
-      "src": "d2_RunBeweiseSichtenDialog.c:133"
+      "src": "d2_RunBeweiseSichtenDialog.c:267"
     },
     {
       "from": "details",
@@ -232,7 +232,7 @@
         "result = trial_result"
       ],
       "doc": "The details dialog closed. Its return value (0 when it was shown, whether or not a trial started, 0x60 without evidence) replaces the handler's result.",
-      "src": "d2_RunBeweiseSichtenDialog.c:134"
+      "src": "d2_RunBeweiseSichtenDialog.c:268"
     },
     {
       "from": "open",
@@ -242,7 +242,7 @@
         "close_requested = 1"
       ],
       "doc": "The player right-clicks to dismiss the dialog. It closes at the end of this frame.",
-      "src": "d2_RunBeweiseSichtenDialog.c:122"
+      "src": "d2_RunBeweiseSichtenDialog.c:256"
     },
     {
       "from": "open",
@@ -252,7 +252,7 @@
         "d2_DestroyForm"
       ],
       "doc": "The card list is removed from the screen and the handler returns its result.",
-      "src": "d2_RunBeweiseSichtenDialog.c:137"
+      "src": "d2_RunBeweiseSichtenDialog.c:271"
     }
   ],
   "notes": [

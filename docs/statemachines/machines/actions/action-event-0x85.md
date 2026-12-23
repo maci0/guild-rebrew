@@ -79,6 +79,6 @@ stateDiagram-v2
 ## Notes
 
 - GOLD 0x00568000, GOLDTL 0x005703b0 and GOLDDETL 0x00556370 are RELOC with the same size.
-- The action is a town tour for a demo: the code gives no name, and its flag has no writer (byte scan of GoldTL: reads in cut_PlayBirthCutscene, gm_BeginPlayerTurn and he_RunEvent0x85 only), so in the shipped game it ends at once. he_Event0x85Enabled is also read in gm_BeginPlayerTurn.c:319 and cut_birth_death_events.c:149.
+- The action is a town tour for a demo: the code gives no name, and its flag has no writer (byte scan of GoldTL: reads in cut_PlayBirthCutscene, gm_BeginPlayerTurn and he_RunEvent0x85 only), so in the shipped game it ends at once. he_Event0x85Enabled is also read in gm_BeginPlayerTurn.c:316 and cut_birth_death_events.c:149.
 - Externally written -1 or -2 also free the record (he_RunEvent0x85.c:70); no writer was found in this slice.
 - he_StartEvent0x85 sets +0x52 to gm_GameTime with the short at +0x56 = 7 and +0x58 = 0 (he_StartEvent0x85.c:11).

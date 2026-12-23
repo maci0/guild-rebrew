@@ -78,7 +78,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `d2_DrawProduktionSlotGrid` | C source | RELOC | GOLDTL `0x00597940` | [`d2_DrawProduktionSlotGrid.c`](../../../../src/Develop/Units/d2.v1/d2_DrawProduktionSlotGrid.c) |
 | `d2_LayoutProduktionSlotGrid` | C source | RELOC | GOLDTL `0x00596b10` | [`d2_LayoutProduktionSlotGrid.c`](../../../../src/Develop/Units/d2.v1/d2_LayoutProduktionSlotGrid.c) |
-| `d2_RefreshWorkshopInventoryGrids` | C source | SIZE_MISMATCH | GOLDTL `0x005963f0` | [`d2_RefreshWorkshopInventoryGrids.c`](../../../../src/Develop/Units/d2.v1/d2_RefreshWorkshopInventoryGrids.c) |
+| `d2_RefreshWorkshopInventoryGrids` | C source | RELOC | GOLDTL `0x005963f0` | [`d2_RefreshWorkshopInventoryGrids.c`](../../../../src/Develop/Units/d2.v1/d2_RefreshWorkshopInventoryGrids.c) |
 | `d2_DrawProduktionSlotGrid` | C source | RELOC | GOLD `0x0058f370` | [`d2_DrawProduktionSlotGrid.c`](../../../../src/Develop/Units/d2.v1/d2_DrawProduktionSlotGrid.c) |
 | `d2_SyncWareProduktionSlotGrid` | C source | RELOC | GOLDTL `0x00595e20` | [`d2_SyncWareProduktionSlotGrid.c`](../../../../src/Develop/Units/d2.v1/d2_SyncWareProduktionSlotGrid.c) |
 | `d2_ResetBuildingUiSlots` | C source | RELOC | GOLDTL `0x00594340` | [`d2_ResetBuildingUiSlots.c`](../../../../src/Develop/Units/d2.v1/d2_ResetBuildingUiSlots.c) |

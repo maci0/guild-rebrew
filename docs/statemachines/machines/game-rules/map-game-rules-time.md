@@ -116,7 +116,7 @@ stateDiagram-v2
 | `gm_UpdateWeatherAndSky` | C source | RELOC | GOLDTL `0x0052a3a0` | [`gm_UpdateWeatherAndSky.c`](../../../../src/Develop/DieGildeAddOn/game/gm_UpdateWeatherAndSky.c) |
 | `gm_AdvanceGameClock` | C source | RELOC | GOLDTL `0x00538060` | [`gm_AdvanceGameClock.c`](../../../../src/Develop/DieGildeAddOn/game/gm_AdvanceGameClock.c) |
 | `gm_UpdateAmbientAudio` | C source | RELOC | GOLDTL `0x004c16c0` | [`gm_UpdateAmbientAudio.c`](../../../../src/Develop/DieGildeAddOn/game/gm_UpdateAmbientAudio.c) |
-| `gm_BeginPlayerTurn` | native disassembly | NEAR_MATCHING | GOLDTL `0x00540020` | [`gm_BeginPlayerTurn.c`](../../../../src/Develop/DieGildeAddOn/game/gm_BeginPlayerTurn.c) |
+| `gm_BeginPlayerTurn` | native disassembly | RELOC | GOLDTL `0x00540020` | [`gm_BeginPlayerTurn.c`](../../../../src/Develop/DieGildeAddOn/game/gm_BeginPlayerTurn.c) |
 | `gm_DispatchEntityMessage` | C source | RELOC | GOLDTL `0x004bbbd0` | [`gm_entity_turn_events.c`](../../../../src/Develop/DieGildeAddOn/game/gm_entity_turn_events.c) |
 | `gm_RunRoundUpdate` | C source | RELOC | GOLDTL `0x00543080` | [`gm_RunRoundUpdate.c`](../../../../src/Develop/DieGildeAddOn/game/gm_RunRoundUpdate.c) |
 | `gm_UpdateWorkerArrival` | C source | RELOC | GOLDTL `0x004833a0` | [`gm_UpdateWorkerArrival.c`](../../../../src/Develop/DieGildeAddOn/game/gm_UpdateWorkerArrival.c) |

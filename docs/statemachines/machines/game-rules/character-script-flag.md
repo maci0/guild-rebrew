@@ -104,7 +104,7 @@ stateDiagram-v2
 | `gm_AllocClientSpieler` | native disassembly | RELOC | GOLDTL `0x0050a7e0` |  |
 | `cm_ClientExEmployWorker` | C source | RELOC | GOLDTL `0x004cbde0` | [`cm_ClientExEmployWorker.c`](../../../../src/Develop/DieGildeAddOn/command/cm_ClientExEmployWorker.c) |
 | `d2_RunProdSettingsDialog` | C source | RELOC | GOLDTL `0x005ceef0` | [`d2_RunProdSettingsDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunProdSettingsDialog.c) |
-| `gm_UpdateOwnerBuildings` | native disassembly | SIZE_MISMATCH | GOLDTL `0x005422c0` |  |
+| `gm_UpdateOwnerBuildings` | native disassembly | RELOC | GOLDTL `0x005422c0` |  |
 | `gm_AssignBuildingOwner` | C source | RELOC | GOLDTL `0x005059b0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 | `he_RunAction0x93` | native disassembly | NEAR_MATCHING | GOLDTL `0x0057b390` |  |
 | `gm_UpdateWorkerArrival` | C source | RELOC | GOLDTL `0x004833a0` | [`gm_UpdateWorkerArrival.c`](../../../../src/Develop/DieGildeAddOn/game/gm_UpdateWorkerArrival.c) |

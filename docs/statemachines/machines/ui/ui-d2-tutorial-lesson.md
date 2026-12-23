@@ -205,7 +205,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_StepTutorialStateMachine` | native disassembly | NEAR_MATCHING | GOLDTL `0x0057e0a0` | [`d2_StepTutorialStateMachine.c`](../../../../src/Develop/Units/d2.v1/d2_StepTutorialStateMachine.c) |
+| `d2_StepTutorialStateMachine` | native disassembly | RELOC | GOLDTL `0x0057e0a0` | [`d2_StepTutorialStateMachine.c`](../../../../src/Develop/Units/d2.v1/d2_StepTutorialStateMachine.c) |
 | `d2_StartTutorial` | C source | RELOC | GOLDTL `0x00580a30` | [`d2_StartTutorial.c`](../../../../src/Develop/Units/d2.v1/d2_StartTutorial.c) |
 | `d2_DispatchTutorialInput` | C source | RELOC | GOLDTL `0x0057e880` | [`d2_DispatchTutorialInput.c`](../../../../src/Develop/Units/d2.v1/d2_DispatchTutorialInput.c) |
 | `d2_DispatchTutorialEvent` | C source | RELOC | GOLDTL `0x0057eba0` | [`d2_DispatchTutorialEvent.c`](../../../../src/Develop/Units/d2.v1/d2_DispatchTutorialEvent.c) |

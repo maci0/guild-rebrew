@@ -173,13 +173,13 @@
         "amt_InitOfficeHolders"
       ],
       "doc": "A new game starts: the town gets its first generation of office holders.",
-      "src": "amt_InitOfficeHolders.c:36"
+      "src": "amt_InitOfficeHolders.c:54"
     },
     {
       "from": "populating",
       "to": "populated",
       "doc": "All 30 city offices have a holder. amt_InitOfficeHolders returns 1.",
-      "src": "amt_InitOfficeHolders.c:380"
+      "src": "amt_InitOfficeHolders.c:396"
     },
     {
       "from": "*",

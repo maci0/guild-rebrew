@@ -165,7 +165,7 @@
         "result = 0"
       ],
       "doc": "Nested call while a box is open: returns 0 without showing anything.",
-      "src": "d2_group.c:88"
+      "src": "d2_group.c:86"
     },
     {
       "from": "closing",
@@ -174,7 +174,7 @@
       "actions": [
         "result = 0"
       ],
-      "src": "d2_group.c:88",
+      "src": "d2_group.c:86",
       "doc": "Nested call during the close: returns 0."
     },
     {
@@ -185,7 +185,7 @@
         "result = 0",
         "gauge = 0"
       ],
-      "src": "d2_group.c:85",
+      "src": "d2_group.c:83",
       "doc": "Record the start tick, clear the result and pass the lock test."
     },
     {
@@ -206,7 +206,7 @@
         "d2_SelectRadioGroup",
         "d2_AddWindowValueGauge"
       ],
-      "src": "d2_group.c:93",
+      "src": "d2_group.c:91",
       "doc": "Flag 0x02: load misc\\Messagebox_Autosize."
     },
     {
@@ -227,7 +227,7 @@
         "d2_SelectRadioGroup",
         "d2_AddWindowValueGauge"
       ],
-      "src": "d2_group.c:96",
+      "src": "d2_group.c:94",
       "doc": "Flag 0x10: load misc\\Messagebox_BIG."
     },
     {
@@ -248,7 +248,7 @@
         "d2_SelectRadioGroup",
         "d2_AddWindowValueGauge"
       ],
-      "src": "d2_group.c:99",
+      "src": "d2_group.c:97",
       "doc": "Flag 0x20: load misc\\Messagebox_VERY_BIG."
     },
     {
@@ -270,7 +270,7 @@
         "d2_SelectRadioGroup",
         "d2_AddWindowValueGauge"
       ],
-      "src": "d2_group.c:102",
+      "src": "d2_group.c:100",
       "doc": "Flag 0x100: load misc\\Messagebox_NONE_PERGA and select it with d2_SetForm(h, 1)."
     },
     {
@@ -291,7 +291,7 @@
         "d2_AddWindowValueGauge"
       ],
       "doc": "Default form. In every branch: the text is appended, the windows are centered, every control of the form that is not of kind 0x40 (window) joins a new radio group, and entry 0 is selected.",
-      "src": "d2_group.c:106"
+      "src": "d2_group.c:104"
     },
     {
       "from": "open",
@@ -308,7 +308,7 @@
         "d2_SetElementValue"
       ],
       "doc": "Confirm: the result is the selected button index plus 1.",
-      "src": "d2_group.c:147"
+      "src": "d2_group.c:160"
     },
     {
       "from": "open",
@@ -325,7 +325,7 @@
         "d2_SetElementValue"
       ],
       "doc": "Cancel button over the box: result 0 and close.",
-      "src": "d2_group.c:151"
+      "src": "d2_group.c:164"
     },
     {
       "from": "open",
@@ -340,7 +340,7 @@
         "d2_SetElementValue"
       ],
       "doc": "Timeout. The result keeps its value (0 unless a confirm came first).",
-      "src": "d2_group.c:161"
+      "src": "d2_group.c:178"
     },
     {
       "from": "open",
@@ -352,7 +352,7 @@
         "d2_SetElementValue"
       ],
       "doc": "Nothing decided. With flag 0x40 the form is raised each frame. With flag 0x80 the gauge shows the elapsed ticks out of 500.",
-      "src": "d2_group.c:142"
+      "src": "d2_group.c:151"
     },
     {
       "from": "open",
@@ -362,7 +362,7 @@
         "result = 0",
         "closeRequested = 1"
       ],
-      "src": "d2_group.c:150",
+      "src": "d2_group.c:163",
       "doc": "The player presses Escape (last scancode 1) to dismiss the message box. The result is 0 and the box closes. The test is skipped in a frame that has a confirm over the box."
     },
     {
@@ -373,7 +373,7 @@
         "closeRequested = 1"
       ],
       "doc": "A right button release closes without changing the result.",
-      "src": "d2_group.c:155"
+      "src": "d2_group.c:168"
     },
     {
       "from": "closing",
@@ -383,7 +383,7 @@
       "actions": [
         "result = selIndex + 1"
       ],
-      "src": "d2_group.c:147",
+      "src": "d2_group.c:160",
       "doc": "A confirm on a later pass still overwrites the result."
     },
     {
@@ -394,7 +394,7 @@
       "actions": [
         "result = 0"
       ],
-      "src": "d2_group.c:150",
+      "src": "d2_group.c:163",
       "doc": "A cancel on a later pass sets the result back to 0."
     },
     {
@@ -404,7 +404,7 @@
       "actions": [
         "result = 0"
       ],
-      "src": "d2_group.c:150",
+      "src": "d2_group.c:163",
       "doc": "Escape on a later pass also sets the result back to 0."
     },
     {
@@ -420,7 +420,7 @@
         "d2_ClearRadioGroup",
         "d2_DestroyForm"
       ],
-      "src": "d2_group.c:164",
+      "src": "d2_group.c:181",
       "doc": "The loop ended: clear the lock, clear the radio group and destroy the form."
     },
     {
@@ -437,7 +437,7 @@
         "d2_DestroyForm"
       ],
       "doc": "The frame loop can also end for reasons outside this function.",
-      "src": "d2_group.c:164"
+      "src": "d2_group.c:181"
     }
   ],
   "notes": [

@@ -139,7 +139,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunNetLobbySetup` | native disassembly | SIZE_MISMATCH | GOLDTL `0x005926f0` | [`d2_RunNetLobbySetup.c`](../../../../src/Develop/Units/d2.v1/d2_RunNetLobbySetup.c) |
+| `d2_RunNetLobbySetup` | native disassembly | RELOC | GOLDTL `0x005926f0` | [`d2_RunNetLobbySetup.c`](../../../../src/Develop/Units/d2.v1/d2_RunNetLobbySetup.c) |
 
 ## Sub-machines
 

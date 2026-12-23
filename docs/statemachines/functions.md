@@ -48,7 +48,7 @@ Game functions cited as the source of a machine.
 | `ai_BuyStallGoods` | [AI Meister trade pass](machines/ai/ai-meister-trade.md) | source | RELOC |
 | `ai_BuyStallGoods` | [Upkeep purchase done bit (f_1c8 bit 8)](machines/ai/ai-buy-stall-goods-done-flag.md) | source | RELOC |
 | `ai_BuyStallGoods` | [Upkeep purchase hour latch (f_1b4 bit 0x400)](machines/ai/ai-buy-stall-goods-hour-latch.md) | source | RELOC |
-| `ai_CalcAngriff` | [Attack calculation of a guard master (ai_CalcAngriff)](machines/ai/ai-attack-calculation.md) | native | SIZE_MISMATCH |
+| `ai_CalcAngriff` | [Attack calculation of a guard master (ai_CalcAngriff)](machines/ai/ai-attack-calculation.md) | native | RELOC |
 | `ai_CalcMeisterDiebe` | [Weapon and armor request list](machines/ai/ai-collect-goods-resources.md) | native | SIZE_MISMATCH |
 | `ai_CalcMeisterLager` | [AI Meister trade pass](machines/ai/ai-meister-trade.md) | source | RELOC |
 | `ai_CalcMeisterRaeuber` | [Weapon and armor request list](machines/ai/ai-collect-goods-resources.md) | source | RELOC |
@@ -355,7 +355,7 @@ Game functions cited as the source of a machine.
 | `amt_HandleOfficeAction` | [Used marks of the guild privileges](machines/offices/amt-zunft-privilege-used-flags.md) | source | RELOC |
 | `amt_HandleOfficeSupport` | [Office support privilege](machines/offices/amt-office-support-privilege.md) | source | RELOC |
 | `amt_HandleOfficeSupport` | [Offices and court overview](machines/offices/offices-overview.md) | source | RELOC |
-| `amt_InitOfficeHolders` | [Starting office holders of a new game](machines/offices/amt-office-holders-init.md) | native | SIZE_MISMATCH |
+| `amt_InitOfficeHolders` | [Starting office holders of a new game](machines/offices/amt-office-holders-init.md) | native | RELOC |
 | `amt_InitRulerEntity` | [Historical rulers of slots 0x26 and 0x27](machines/offices/amt-historical-ruler-lifecycle.md) | source | RELOC |
 | `amt_InitRulerEntity` | [Office bytes and title bits of a character](machines/offices/amt-office-holder-flags.md) | source | RELOC |
 | `amt_IsCandidateInOffice` | [Daily office election round](machines/offices/amt-office-election-round.md) | source | RELOC |
@@ -703,8 +703,8 @@ Game functions cited as the source of a machine.
 | `cut_DispatchTacticalOrder` | [Order by mouse click](machines/cutscenes/cut-combat-order-click.md) | source | RELOC |
 | `cut_EvaluateTortureStep` | [Torture during a trial (Folter)](machines/cutscenes/cut-prozess-torture.md) | source | RELOC |
 | `cut_ExecuteCombatAttack` | [Combat gear wear](machines/cutscenes/combat-gear-wear.md) | native | SIZE_MISMATCH |
-| `cut_ExecuteCutscene` | [Low poly character mode](machines/engine3d/ch-low-poly-mode.md) | native | SIZE_MISMATCH |
-| `cut_ExecuteCutscene` | [Playing one cutscene](machines/cutscenes/cut-execute-cutscene.md) | native | SIZE_MISMATCH |
+| `cut_ExecuteCutscene` | [Low poly character mode](machines/engine3d/ch-low-poly-mode.md) | native | RELOC |
+| `cut_ExecuteCutscene` | [Playing one cutscene](machines/cutscenes/cut-execute-cutscene.md) | native | RELOC |
 | `cut_ExecuteProzessPunishment` | [Carrying out a sentence](machines/cutscenes/cut-prozess-punishment.md) | source | RELOC |
 | `cut_ExitPendingEvtScripts` | [Ending waiting gfx scripts](machines/cutscenes/cut-evt-script-exit.md) | source | RELOC |
 | `cut_FindPrevActiveSlot` | [Turn round of a cutscene](machines/cutscenes/cut-combat-turn-round.md) | source | EXACT |
@@ -749,8 +749,8 @@ Game functions cited as the source of a machine.
 | `cut_RunCombatStartDialog` | [Combat start dialog and escape offer](machines/cutscenes/cut-combat-start-dialog.md) | source | RELOC |
 | `cut_RunCombatTickLoop` | [Waiting for battle effects](machines/cutscenes/cut-combat-busy-loops.md) | source | RELOC |
 | `cut_RunGfxCutscene` | [Combat intro flight and battle music](machines/cutscenes/cut-gfx-combat-intro.md) | source | RELOC |
-| `cut_RunOfficeSessions` | [Council session cutscene sequence](machines/ui/ui-cut-office-sessions.md) | native | SIZE_MISMATCH |
-| `cut_RunOfficeSessions` | [Office, title and council screens](machines/ui/map-ui-office.md) | native | SIZE_MISMATCH |
+| `cut_RunOfficeSessions` | [Council session cutscene sequence](machines/ui/ui-cut-office-sessions.md) | native | RELOC |
+| `cut_RunOfficeSessions` | [Office, title and council screens](machines/ui/map-ui-office.md) | native | RELOC |
 | `cut_RunPendingCutscenes` | [Cutscenes played at the round change](machines/cutscenes/cut-pending-cutscenes.md) | source | RELOC |
 | `cut_RunPleiteCutscene` | [Bankruptcy scene (Pleite)](machines/cutscenes/cut-pleite-cutscene.md) | source | RELOC |
 | `cut_RunPleiteCutscene` | [Cutscenes overview](machines/cutscenes/cutscenes-overview.md) | source | RELOC |
@@ -988,7 +988,7 @@ Game functions cited as the source of a machine.
 | `d2_RefreshTownView` | [HUD city coat of arms button](machines/ui/ui-d2-hud-city-arms-button.md) | native | RELOC |
 | `d2_RefreshTownView` | [New game, mission and network screens](machines/ui/map-ui-session.md) | native | RELOC |
 | `d2_RefreshTownView` | [Town view and HUD](machines/ui/map-ui-hud.md) | native | RELOC |
-| `d2_RefreshWorkshopInventoryGrids` | [Ware lane header of the stock grid](machines/ui/ui-d2-produktion-ware-lane-header.md) | source | SIZE_MISMATCH |
+| `d2_RefreshWorkshopInventoryGrids` | [Ware lane header of the stock grid](machines/ui/ui-d2-produktion-ware-lane-header.md) | source | RELOC |
 | `d2_ReleaseOverlaySprite` | [Full screen fade overlay](machines/ui/ui-d2-screen-fade-overlay.md) | source | RELOC |
 | `d2_ReleaseSurfaceGroup` | [Shared texture surface reference count](machines/ui/ui-d2-texture-surface-refcount.md) | source | RELOC |
 | `d2_RenderAllElements` | [Full screen backdrop picture](machines/ui/ui-d2-backdrop-resource.md) | native | SIZE_MISMATCH |
@@ -1073,7 +1073,7 @@ Game functions cited as the source of a machine.
 | `d2_RunChooseOpponentsDialog` | [New game: opponent starting bonus](machines/ui/ui-d2-choose-opponents-dialog.md) | source | RELOC |
 | `d2_RunChoosePlayerDialog` | [New game: player data wizard](machines/ui/ui-d2-choose-player-dialog.md) | native | RELOC |
 | `d2_RunChooseRoutingGoodDialog` | [Trade route: choose good](machines/ui/ui-d2-choose-routing-good-dialog.md) | source | RELOC |
-| `d2_RunChooseTalentDialog` | [New game: distribute talent points](machines/ui/ui-d2-choose-talent-dialog.md) | native | SIZE_MISMATCH |
+| `d2_RunChooseTalentDialog` | [New game: distribute talent points](machines/ui/ui-d2-choose-talent-dialog.md) | native | RELOC |
 | `d2_RunChurchSermonDialog` | [Church sermon dialog](machines/ui/ui-d2-church-sermon-dialog.md) | source | RELOC |
 | `d2_RunCityScrollMapDialog` | [City scroll map dialog](machines/ui/ui-d2-city-scroll-map-dialog.md) | source | RELOC |
 | `d2_RunCompareDialog` | [Player ranking dialog](machines/ui/ui-d2-compare-dialog.md) | source | RELOC |
@@ -1174,16 +1174,16 @@ Game functions cited as the source of a machine.
 | `d2_RunMissionAssignmentDialog` | [Mission assignment dialog](machines/ui/ui-d2-mission-assignment-dialog.md) | source | UNKNOWN |
 | `d2_RunMissionBriefingDialog` | [Mission briefing dialog](machines/ui/ui-d2-mission-briefing-dialog.md) | source | RELOC |
 | `d2_RunMissionDialog` | [Mission end dialog](machines/ui/ui-d2-mission-dialog.md) | source | RELOC |
-| `d2_RunNetLobbySetup` | [Lobby chat input toggle](machines/ui/ui-d2-net-lobby-setup-chat-input.md) | native | SIZE_MISMATCH |
-| `d2_RunNetLobbySetup` | [Lobby chat target selection](machines/ui/ui-d2-net-lobby-setup-chat-target.md) | native | SIZE_MISMATCH |
-| `d2_RunNetLobbySetup` | [Network lobby setup screen](machines/ui/ui-d2-net-lobby-setup.md) | native | SIZE_MISMATCH |
+| `d2_RunNetLobbySetup` | [Lobby chat input toggle](machines/ui/ui-d2-net-lobby-setup-chat-input.md) | native | RELOC |
+| `d2_RunNetLobbySetup` | [Lobby chat target selection](machines/ui/ui-d2-net-lobby-setup-chat-target.md) | native | RELOC |
+| `d2_RunNetLobbySetup` | [Network lobby setup screen](machines/ui/ui-d2-net-lobby-setup.md) | native | RELOC |
 | `d2_RunOfficeDiscordDialog` | [Office discord dialog](machines/ui/ui-d2-office-discord-dialog.md) | source | RELOC |
 | `d2_RunOfficeDismissalDialog` | [Office dismissal dialog](machines/ui/ui-d2-office-dismissal-dialog.md) | source | RELOC |
 | `d2_RunOfficeFeudDialog` | [Office feud dialog](machines/ui/ui-d2-office-feud-dialog.md) | source | RELOC |
 | `d2_RunOfficeListDialog` | [Office list dialog](machines/ui/ui-d2-office-list-dialog.md) | native | SIZE_MISMATCH |
 | `d2_RunOfficeListDialog` | [Office list row status icons](machines/ui/ui-d2-office-list-dialog-row-status.md) | native | SIZE_MISMATCH |
 | `d2_RunOwnBeweiseSichtenDialog` | [Own Beweise sichten dialog](machines/ui/ui-d2-own-beweise-sichten-dialog.md) | source | RELOC |
-| `d2_RunParentProfessionSelection` | [Parent profession selection scene](machines/ui/ui-d2-parent-profession-selection.md) | native | SIZE_MISMATCH |
+| `d2_RunParentProfessionSelection` | [Parent profession selection scene](machines/ui/ui-d2-parent-profession-selection.md) | native | RELOC |
 | `d2_RunPauseOptionsMenu` | [Pause options menu](machines/ui/ui-d2-pause-options-menu.md) | source | RELOC |
 | `d2_RunPaymentTargetDialog` | [Payment to a person dialog](machines/ui/ui-d2-payment-target-dialog.md) | native | NEAR_MATCHING |
 | `d2_RunPersonalbuchDialog` | [Personalbuch dialog](machines/ui/ui-d2-personalbuch-dialog.md) | native | SIZE_MISMATCH |
@@ -1213,7 +1213,7 @@ Game functions cited as the source of a machine.
 | `d2_RunRoomSlotDialog` | [New storage slot dialog](machines/ui/ui-d2-room-slot-dialog.md) | source | RELOC |
 | `d2_RunRoomUpgradeDialog` | [Room upgrade dialog](machines/ui/ui-d2-room-upgrade-dialog.md) | source | RELOC |
 | `d2_RunRoomUpgradeDialog` | [Room upgrade row state](machines/ui/ui-d2-room-upgrade-dialog-row.md) | source | RELOC |
-| `d2_RunRoundSummaryDialog` | [Round summary scroll](machines/ui/ui-d2-round-summary-dialog.md) | native | SIZE_MISMATCH |
+| `d2_RunRoundSummaryDialog` | [Round summary scroll](machines/ui/ui-d2-round-summary-dialog.md) | native | RELOC |
 | `d2_RunRoutingSettingsDialog` | [Route settings dialog](machines/ui/ui-d2-routing-settings-dialog.md) | source | RELOC |
 | `d2_RunSabotageActionsHud` | [Sabotage actions menu loop](machines/ui/ui-d2-sabotage-actions-hud.md) | source | RELOC |
 | `d2_RunSabotageDialog` | [Sabotage order dialog](machines/ui/ui-d2-sabotage-dialog.md) | source | RELOC |
@@ -1238,7 +1238,7 @@ Game functions cited as the source of a machine.
 | `d2_RunSpecialMissionDialog` | [Special mission dialog](machines/ui/ui-d2-special-mission-dialog.md) | source | RELOC |
 | `d2_RunSpionageDialog` | [Spionage dialog](machines/ui/ui-d2-spionage-dialog.md) | native | NEAR_MATCHING |
 | `d2_RunSpyCabinetDialog` | [Spy cabinet dialog](machines/ui/ui-d2-spy-cabinet-dialog.md) | source | RELOC |
-| `d2_RunStadtBauenDialog` | [Stadt bauen dialog](machines/ui/ui-d2-stadt-bauen-dialog.md) | native | NEAR_MATCHING |
+| `d2_RunStadtBauenDialog` | [Stadt bauen dialog](machines/ui/ui-d2-stadt-bauen-dialog.md) | native | RELOC |
 | `d2_RunStadtkasseMenu` | [Stadtkasse menu loop](machines/ui/ui-d2-stadtkasse-menu.md) | source | RELOC |
 | `d2_RunStadtStatistikDialog` | [Stadt statistik dialog](machines/ui/ui-d2-stadt-statistik-dialog.md) | source | RELOC |
 | `d2_RunStadtwacheDispatchDialog` | [Stadtwache dispatch dialog](machines/ui/ui-d2-stadtwache-dispatch-dialog.md) | source | RELOC |
@@ -1329,12 +1329,12 @@ Game functions cited as the source of a machine.
 | `d2_Show` | [Surfaces, shapes and start-up](machines/ui/map-ui-drawing.md) | source | RELOC |
 | `d2_ShowBecircenDialog` | [Becircen action](machines/game-rules/becircen-action.md) | source | RELOC |
 | `d2_ShowBlutracheDialog` | [Theaterstueck (theatre performance) booking dialog, action 0xa0](machines/ui/ui-d2-show-blutrache-dialog.md) | source | RELOC |
-| `d2_ShowBuildingMenu` | [Building menu (construct a new building)](machines/ui/ui-d2-building-menu.md) | native | SIZE_MISMATCH |
+| `d2_ShowBuildingMenu` | [Building menu (construct a new building)](machines/ui/ui-d2-building-menu.md) | native | RELOC |
 | `d2_ShowCombatCommandForm` | [Combat command popup form](machines/ui/ui-d2-combat-command-form.md) | source | RELOC |
 | `d2_ShowCombatCommandForm` | [Fight and cannon screens](machines/ui/map-ui-combat.md) | source | RELOC |
 | `d2_ShowCombatCommandForm` | [User interface overview](machines/ui/ui-overview.md) | source | RELOC |
-| `d2_ShowCombatEndCutscene` | [Combat end cutscene (result pages and spoils)](machines/ui/ui-d2-combat-end-cutscene.md) | native | SIZE_MISMATCH |
-| `d2_ShowCombatEndCutscene` | [Fight and cannon screens](machines/ui/map-ui-combat.md) | native | SIZE_MISMATCH |
+| `d2_ShowCombatEndCutscene` | [Combat end cutscene (result pages and spoils)](machines/ui/ui-d2-combat-end-cutscene.md) | native | RELOC |
+| `d2_ShowCombatEndCutscene` | [Fight and cannon screens](machines/ui/map-ui-combat.md) | native | RELOC |
 | `d2_ShowCombatSlotStatus` | [Combat slot status banner](machines/ui/ui-d2-combat-slot-status.md) | source | RELOC |
 | `d2_ShowCombatSlotStatus` | [Fight and cannon screens](machines/ui/map-ui-combat.md) | source | RELOC |
 | `d2_ShowDuelChallengeDialog` | [Insult action (Beleidigung, may lead to a duel)](machines/game-rules/duel-challenge-action.md) | source | RELOC |
@@ -1348,7 +1348,7 @@ Game functions cited as the source of a machine.
 | `d2_ShowLagerOptions` | [Lageroptionen (storage options) dialog](machines/ui/ui-d2-lager-options.md) | native | RELOC |
 | `d2_ShowLoadingScreen` | [Loading screen form](machines/ui/ui-d2-loading-screen.md) | source | RELOC |
 | `d2_ShowLoadingScreen` | [New game, mission and network screens](machines/ui/map-ui-session.md) | source | RELOC |
-| `d2_ShowLoanDialog` | [Geldleihe (money lender) loan dialog](machines/ui/ui-d2-loan-dialog.md) | native | NEAR_MATCHING |
+| `d2_ShowLoanDialog` | [Geldleihe (money lender) loan dialog](machines/ui/ui-d2-loan-dialog.md) | native | RELOC |
 | `d2_ShowMessageBox` | [Message box dialog](machines/ui/ui-message-box.md) | source | RELOC |
 | `d2_ShowMissionDialog` | [Mission dialog](machines/ui/ui-d2-show-mission-dialog.md) | source | RELOC |
 | `d2_ShowModalMessageBox` | [Modal message box](machines/ui/ui-d2-modal-message-box.md) | source | RELOC |
@@ -1390,10 +1390,10 @@ Game functions cited as the source of a machine.
 | `d2_StartZunftLevel2Action` | [Public places and guild houses](machines/ui/map-ui-places.md) | source | RELOC |
 | `d2_StepFadeOverlay` | [Image cross fade element (GOLD)](machines/ui/ui-d2-image-crossfade-gold.md) | source | RELOC |
 | `d2_StepFadeOverlay` | [Surfaces, shapes and start-up](machines/ui/map-ui-drawing.md) | source | RELOC |
-| `d2_StepTutorialStateMachine` | [New game, mission and network screens](machines/ui/map-ui-session.md) | native | NEAR_MATCHING |
-| `d2_StepTutorialStateMachine` | [Tutorial hint box blink](machines/ui/ui-d2-tutorial-hint-blink.md) | native | NEAR_MATCHING |
-| `d2_StepTutorialStateMachine` | [Tutorial lesson sequencer](machines/ui/ui-d2-tutorial-lesson.md) | native | NEAR_MATCHING |
-| `d2_StepTutorialStateMachine` | [Tutorial lesson sub-step counter](machines/ui/ui-d2-tutorial-substep.md) | native | NEAR_MATCHING |
+| `d2_StepTutorialStateMachine` | [New game, mission and network screens](machines/ui/map-ui-session.md) | native | RELOC |
+| `d2_StepTutorialStateMachine` | [Tutorial hint box blink](machines/ui/ui-d2-tutorial-hint-blink.md) | native | RELOC |
+| `d2_StepTutorialStateMachine` | [Tutorial lesson sequencer](machines/ui/ui-d2-tutorial-lesson.md) | native | RELOC |
+| `d2_StepTutorialStateMachine` | [Tutorial lesson sub-step counter](machines/ui/ui-d2-tutorial-substep.md) | native | RELOC |
 | `d2_SubDisplayCounter` | [Cursor display counter slots](machines/ui/ui-d2-display-counter-slots.md) | source | RELOC |
 | `d2_SubRefcount` | [2D resource reference count](machines/ui/ui-d2-resource-refcount.md) | source | RELOC |
 | `d2_SubRefcount` | [2D resource reference count](machines/ui/ui-d2-resource-refcount.md) | source | RELOC |
@@ -1481,9 +1481,9 @@ Game functions cited as the source of a machine.
 | `d2_UpdateSelectedControlDrag` | [Selected field control (text input, spin value, cycle field)](machines/ui/ui-selected-control.md) | source | RELOC |
 | `d2_UpdateSelectionPanel` | [Building panel work icon](machines/ui/ui-d2-building-panel-work-icon.md) | native | RELOC |
 | `d2_UpdateSelectionPanel` | [Selection info panel content refresh](machines/ui/ui-d2-selection-panel-refresh.md) | native | RELOC |
-| `d2_UpdateSelectionPanels` | [Selection info panel](machines/ui/ui-d2-selection-info-panel.md) | native | SIZE_MISMATCH |
-| `d2_UpdateSelectionPanels` | [Selection info panel buttons](machines/ui/ui-d2-selection-panel-buttons.md) | native | SIZE_MISMATCH |
-| `d2_UpdateSelectionPanels` | [Town view and HUD](machines/ui/map-ui-hud.md) | native | SIZE_MISMATCH |
+| `d2_UpdateSelectionPanels` | [Selection info panel](machines/ui/ui-d2-selection-info-panel.md) | native | RELOC |
+| `d2_UpdateSelectionPanels` | [Selection info panel buttons](machines/ui/ui-d2-selection-panel-buttons.md) | native | RELOC |
+| `d2_UpdateSelectionPanels` | [Town view and HUD](machines/ui/map-ui-hud.md) | native | RELOC |
 | `d2_UpdateTrainingRows` | [Training dialog unit row](machines/ui/ui-d2-training-row.md) | source | RELOC |
 | `d2_UpdateTrainingRows` | [Training row item button](machines/ui/ui-d2-training-row-item-button.md) | source | RELOC |
 | `d2_UpdateTrainingRows` | [Workshop and guard rooms](machines/ui/map-ui-workshops.md) | source | RELOC |
@@ -1689,11 +1689,11 @@ Game functions cited as the source of a machine.
 | `d3_RemoveObjectFromList` | [Scene object unlink and teardown](machines/engine3d/d3-object-teardown.md) | source | RELOC |
 | `d3_RenderFloor` | [Floor geometry dirty bit](machines/engine3d/d3-floor-geometry-dirty.md) | native | STUB |
 | `d3_RenderFloor` | [Scene frame render pass order](machines/engine3d/d3-render-scene-frame.md) | native | STUB |
-| `d3_RenderScene` | [Frame and scene rendering](machines/engine3d/map-engine3d-frame.md) | native | NEAR_MATCHING |
-| `d3_RenderScene` | [Per-frame clip plane object (GOLD)](machines/engine3d/d3-gold-material-clip-plane.md) | source | NEAR_MATCHING |
-| `d3_RenderScene` | [Scene frame render pass order](machines/engine3d/d3-render-scene-frame.md) | native | NEAR_MATCHING |
-| `d3_RenderScene` | [Scene frame render pass order](machines/engine3d/d3-render-scene-frame.md) | source | NEAR_MATCHING |
-| `d3_RenderScene` | [Scene render lock counter](machines/engine3d/d3-scene-render-lock.md) | native | NEAR_MATCHING |
+| `d3_RenderScene` | [Frame and scene rendering](machines/engine3d/map-engine3d-frame.md) | native | RELOC |
+| `d3_RenderScene` | [Per-frame clip plane object (GOLD)](machines/engine3d/d3-gold-material-clip-plane.md) | source | RELOC |
+| `d3_RenderScene` | [Scene frame render pass order](machines/engine3d/d3-render-scene-frame.md) | native | RELOC |
+| `d3_RenderScene` | [Scene frame render pass order](machines/engine3d/d3-render-scene-frame.md) | source | RELOC |
+| `d3_RenderScene` | [Scene render lock counter](machines/engine3d/d3-scene-render-lock.md) | native | RELOC |
 | `d3_RenderSceneCameras` | [Scene render lock counter](machines/engine3d/d3-scene-render-lock.md) | source | RELOC |
 | `d3_RenderSceneCameras` | [Viewport and debug camera dispatch](machines/engine3d/d3-render-scene-cameras.md) | source | RELOC |
 | `d3_RenderSky` | [Scene render lock counter](machines/engine3d/d3-scene-render-lock.md) | source | RELOC |
@@ -1825,7 +1825,7 @@ Game functions cited as the source of a machine.
 | `d3_UpdateFloorChunkLods` | [GOLD floor chunk visibility and LOD pass](machines/engine3d/d3-floor-chunk-lod-smoothing.md) | native | SIZE_MISMATCH |
 | `d3_UpdateFloorLighting` | [Scene relight request (GOLD)](machines/engine3d/d3-gold-scene-lighting-update.md) | source | SIZE_MISMATCH |
 | `d3_UpdateFloorVisibility` | [Scene frame render pass order](machines/engine3d/d3-render-scene-frame.md) | native | NEAR_MATCHING |
-| `d3_UpdateFreeCameraInput` | [Scene editor free camera input](machines/engine3d/d3-free-camera-input.md) | native | NEAR_MATCHING |
+| `d3_UpdateFreeCameraInput` | [Scene editor free camera input](machines/engine3d/d3-free-camera-input.md) | native | RELOC |
 | `d3_UpdateFrustumCellVisibility` | [Scene cell tree frustum walk](machines/engine3d/d3-frustum-cell-visibility.md) | source | RELOC |
 | `d3_UpdateLensFlareParticles` | [Spark burst particles](machines/engine3d/d3-lens-flare-particles.md) | native | NEAR_MATCHING |
 | `d3_UpdateLightFlicker` | [Flickering lights](machines/engine3d/d3-light-flicker.md) | source | RELOC |
@@ -1896,8 +1896,8 @@ Game functions cited as the source of a machine.
 | `d3e_RegisterSceneEvent` | [Scene and object script event table](machines/engine3d/d3-scene-event-table.md) | source | RELOC |
 | `d3e_RegisterSceneEvent` | [Scene objects](machines/engine3d/map-engine3d-objects.md) | source | RELOC |
 | `d3s_ReleaseCache` | [Interior supermap presence](machines/engine3d/d3-interior-supermap.md) | source | RELOC |
-| `d3sm_DrawMeshTriangles` | [Frame and scene rendering](machines/engine3d/map-engine3d-frame.md) | native | SIZE_MISMATCH |
-| `d3sm_DrawMeshTriangles` | [Software height viewport: mesh and triangle gates](machines/engine3d/d3sm-mesh-draw-gate.md) | native | SIZE_MISMATCH |
+| `d3sm_DrawMeshTriangles` | [Frame and scene rendering](machines/engine3d/map-engine3d-frame.md) | native | RELOC |
+| `d3sm_DrawMeshTriangles` | [Software height viewport: mesh and triangle gates](machines/engine3d/d3sm-mesh-draw-gate.md) | native | RELOC |
 | `d3sm_GetCellMaterial` | [Terrain surface type cache](machines/engine3d/d3-terrain-surface-type-cache.md) | source | RELOC |
 | `d3sm_GetCellMaterial` | [Terrain, sky and light](machines/engine3d/map-engine3d-terrain.md) | source | RELOC |
 | `d3sm_GetObjectSuperMap` | [Scene path supermap on demand](machines/engine3d/d3sm-scene-supermap.md) | source | RELOC |
@@ -2067,10 +2067,10 @@ Game functions cited as the source of a machine.
 | `gm_AssignBuildingOwner` | [Gebaeude (building) record lifecycle](machines/game-core/gm-gebaeude-lifecycle.md) | source | RELOC |
 | `gm_AssignBuildingOwner` | [gm_AssignBuildingOwner steps](machines/game-core/gm-assign-building-owner.md) | source | RELOC |
 | `gm_AssignBuildingOwner` | [gm_AssignBuildingOwner steps](machines/game-core/gm-assign-building-owner.md) | source | RELOC |
-| `gm_BeginPlayerTurn` | [Daily routine per-worker flags (entity +0x1c8 bits 0x1000 and 0x800)](machines/actions/action-daily-routine-worker-flags.md) | native | NEAR_MATCHING |
-| `gm_BeginPlayerTurn` | [Player turn begin sequence](machines/game-rules/player-turn-begin.md) | native | NEAR_MATCHING |
-| `gm_BeginPlayerTurn` | [Rounds, time and weather](machines/game-rules/map-game-rules-time.md) | native | NEAR_MATCHING |
-| `gm_BeginPlayerTurn` | [Wirtshaus dice partner chance](machines/ui/ui-d2-wirtshaus-dice-partner-chance.md) | native | NEAR_MATCHING |
+| `gm_BeginPlayerTurn` | [Daily routine per-worker flags (entity +0x1c8 bits 0x1000 and 0x800)](machines/actions/action-daily-routine-worker-flags.md) | native | RELOC |
+| `gm_BeginPlayerTurn` | [Player turn begin sequence](machines/game-rules/player-turn-begin.md) | native | RELOC |
+| `gm_BeginPlayerTurn` | [Rounds, time and weather](machines/game-rules/map-game-rules-time.md) | native | RELOC |
+| `gm_BeginPlayerTurn` | [Wirtshaus dice partner chance](machines/ui/ui-d2-wirtshaus-dice-partner-chance.md) | native | RELOC |
 | `gm_BindBuildingSceneObjects` | [Gebaeude (building) record lifecycle](machines/game-core/gm-gebaeude-lifecycle.md) | source | RELOC |
 | `gm_BoostRandomBuildingLevel` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | source | RELOC |
 | `gm_CalcProzessBasePenalty` | [Court trial (Prozess)](machines/cutscenes/cut-prozess-trial.md) | source | RELOC |
@@ -2408,9 +2408,9 @@ Game functions cited as the source of a machine.
 | `gm_UpdateMarketStockSlots` | [Buildings, goods and the market](machines/game-rules/map-game-rules-economy.md) | native | SIZE_MISMATCH |
 | `gm_UpdateMarketStockSlots` | [Foreign town goods availability](machines/game-rules/market-foreign-slot.md) | native | SIZE_MISMATCH |
 | `gm_UpdateMarketStockSlots` | [Yearly town price update](machines/game-rules/town-season-price-update.md) | native | SIZE_MISMATCH |
-| `gm_UpdateOwnerBuildings` | [Character flag +0x1b4 bit 0: master active, assistant idling](machines/game-rules/character-script-flag.md) | native | SIZE_MISMATCH |
-| `gm_UpdateOwnerBuildings` | [Round change update](machines/game-rules/round-update.md) | native | SIZE_MISMATCH |
-| `gm_UpdateOwnerBuildings` | [Round pass over the buildings of one owner](machines/game-rules/owner-building-round-pass.md) | native | SIZE_MISMATCH |
+| `gm_UpdateOwnerBuildings` | [Character flag +0x1b4 bit 0: master active, assistant idling](machines/game-rules/character-script-flag.md) | native | RELOC |
+| `gm_UpdateOwnerBuildings` | [Round change update](machines/game-rules/round-update.md) | native | RELOC |
+| `gm_UpdateOwnerBuildings` | [Round pass over the buildings of one owner](machines/game-rules/owner-building-round-pass.md) | native | RELOC |
 | `gm_UpdateTaskProgress` | [Combat gear wear](machines/cutscenes/combat-gear-wear.md) | native | SIZE_MISMATCH |
 | `gm_UpdateTaskProgress` | [Fights and movement](machines/game-rules/map-game-rules-combat.md) | native | SIZE_MISMATCH |
 | `gm_UpdateTaskProgress` | [Loot carry phases](machines/game-rules/loot-carry-phase.md) | native | SIZE_MISMATCH |
@@ -2657,8 +2657,8 @@ Game functions cited as the source of a machine.
 | `he_RunKredit` | [Kredit (loan) action](machines/actions/action-kredit.md) | source | RELOC |
 | `he_RunLagerErweitern` | [Lager erweitern (warehouse extension) action](machines/actions/action-lager-erweitern.md) | source | RELOC |
 | `he_RunLevelTraining` | [Berufsausbildung (vocational training), kind 0x5e (HE_BERUFSAUSBILDUNG)](machines/actions/action-level-training.md) | source | RELOC |
-| `he_RunMarktSupervisor` | [Markt supervisor (market stock and price tick)](machines/actions/action-markt-supervisor.md) | native | SIZE_MISMATCH |
-| `he_RunMarktSupervisor` | [Markt supervisor: phases of one market pass](machines/actions/action-markt-supervisor-pass.md) | native | SIZE_MISMATCH |
+| `he_RunMarktSupervisor` | [Markt supervisor (market stock and price tick)](machines/actions/action-markt-supervisor.md) | native | RELOC |
+| `he_RunMarktSupervisor` | [Markt supervisor: phases of one market pass](machines/actions/action-markt-supervisor-pass.md) | native | RELOC |
 | `he_RunMeisterpruefung` | [Grave plot lease renewal, kind 0x92 (he_RunMeisterpruefung)](machines/actions/action-meisterpruefung.md) | source | RELOC |
 | `he_RunMeisterpruefungExam` | [Beteiligung (share in a venture): offer, kind 0x55 (HE_EVT_BETEILIGUNG_MSG)](machines/actions/action-meisterpruefung-exam.md) | source | RELOC |
 | `he_RunMeisterpruefungFinish` | [Meisterpruefung (master craftsman exam), kind 0x24 (HE_MEISTER_PRUEFUNG): delayed promotion](machines/actions/action-delayed-entity-demotion.md) | source | RELOC |

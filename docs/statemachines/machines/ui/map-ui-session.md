@@ -126,7 +126,7 @@ stateDiagram-v2
 | `d2_ShowLoadingScreen` | C source | RELOC | GOLDTL `0x0053f4c0` | [`d2_ShowLoadingScreen.c`](../../../../src/Develop/Units/d2.v1/d2_ShowLoadingScreen.c) |
 | `d2_HandleMissionTurnEnd` | C source | RELOC | GOLDTL `0x004b6470` | [`d2_mission_dialogs.c`](../../../../src/Develop/Units/d2.v1/d2_mission_dialogs.c) |
 | `d2_StartLocalSessionSetup` | C source | RELOC | GOLDTL `0x00539490` | [`d2_StartLocalSessionSetup.c`](../../../../src/Develop/Units/d2.v1/d2_StartLocalSessionSetup.c) |
-| `d2_StepTutorialStateMachine` | native disassembly | NEAR_MATCHING | GOLDTL `0x0057e0a0` | [`d2_StepTutorialStateMachine.c`](../../../../src/Develop/Units/d2.v1/d2_StepTutorialStateMachine.c) |
+| `d2_StepTutorialStateMachine` | native disassembly | RELOC | GOLDTL `0x0057e0a0` | [`d2_StepTutorialStateMachine.c`](../../../../src/Develop/Units/d2.v1/d2_StepTutorialStateMachine.c) |
 | `d2_OpenTutorialMainDialog` | C source | RELOC | GOLDTL `0x0057ffd0` | [`d2_OpenTutorialMainDialog.c`](../../../../src/Develop/Units/d2.v1/d2_OpenTutorialMainDialog.c) |
 | `d2_RunTutorialOfficeStep` | C source | RELOC | GOLDTL `0x0057fea0` | [`d2_RunTutorialOfficeStep.c`](../../../../src/Develop/Units/d2.v1/d2_RunTutorialOfficeStep.c) |
 | `d2_DispatchTutorialInput` | C source | RELOC | GOLDTL `0x0057e880` | [`d2_DispatchTutorialInput.c`](../../../../src/Develop/Units/d2.v1/d2_DispatchTutorialInput.c) |

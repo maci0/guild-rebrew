@@ -50,7 +50,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | page |  | 0 start | Every new lesson page starts the counter at 0 (d2_StepTutorialStateMachine.c:79, state 1 case). |  |  | `0x0057e0a0` |
+| 0 | any state | page |  | 0 start | Every new lesson page starts the counter at 0 (d2_StepTutorialStateMachine.c:82, state 1 case). |  |  | `0x0057e0a0` |
 | 1 | any state | build-event | `msg == 0x25 && element == 0x155` | 1 first click | The player used control 0x155, the first step of the build lesson. Any later repeat sets the counter back to 1. | `ret = 1` |  | `d2_CheckTutCh3Cat0aBuildGate.c:14` |
 | 2 | 1 first click | build-event | `msg == 0x24 && category == 0x0a` | 2 second step | The player placed the asked-for building. | `ret = 1` |  | `d2_CheckTutCh3Cat0aBuildGate.c:19` |
 | 3 | 2 second step | build-event | `msg == 0x24 && category == 0x0a` | 2 second step | Another building of the right category keeps the step at 2. | `ret = 1` |  | `d2_CheckTutCh3Cat0aBuildGate.c:19` |
@@ -88,7 +88,7 @@ stateDiagram-v2
 | `d2_CheckTutCh3Cat12BuyGate` | C source | RELOC | GOLDTL `0x0057fbc0` | [`d2_CheckTutCh3Cat12BuyGate.c`](../../../../src/Develop/Units/d2.v1/d2_CheckTutCh3Cat12BuyGate.c) |
 | `d2_CheckTutCh3Msg26Node1d0Gate` | C source | RELOC | GOLDTL `0x0057fce0` | [`d2_CheckTutCh3Msg26Node1d0Gate.c`](../../../../src/Develop/Units/d2.v1/d2_CheckTutCh3Msg26Node1d0Gate.c) |
 | `d2_GetTutSubStepIndex` | C source | RELOC | GOLDTL `0x0057fbb0` | [`d2_GetTutSubStepIndex.c`](../../../../src/Develop/Units/d2.v1/d2_GetTutSubStepIndex.c) |
-| `d2_StepTutorialStateMachine` | native disassembly | NEAR_MATCHING | GOLDTL `0x0057e0a0` | [`d2_StepTutorialStateMachine.c`](../../../../src/Develop/Units/d2.v1/d2_StepTutorialStateMachine.c) |
+| `d2_StepTutorialStateMachine` | native disassembly | RELOC | GOLDTL `0x0057e0a0` | [`d2_StepTutorialStateMachine.c`](../../../../src/Develop/Units/d2.v1/d2_StepTutorialStateMachine.c) |
 
 ## Notes
 

@@ -85,7 +85,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunChooseTalentDialog` | native disassembly | SIZE_MISMATCH | GOLDTL `0x0053b1b0` | [`d2_RunChooseTalentDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunChooseTalentDialog.c) |
+| `d2_RunChooseTalentDialog` | native disassembly | RELOC | GOLDTL `0x0053b1b0` | [`d2_RunChooseTalentDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunChooseTalentDialog.c) |
 
 ## Notes
 

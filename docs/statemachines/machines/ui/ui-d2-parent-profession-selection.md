@@ -118,7 +118,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunParentProfessionSelection` | native disassembly | SIZE_MISMATCH | GOLDTL `0x0053c560` | [`d2_RunParentProfessionSelection.c`](../../../../src/Develop/Units/d2.v1/d2_RunParentProfessionSelection.c) |
+| `d2_RunParentProfessionSelection` | native disassembly | RELOC | GOLDTL `0x0053c560` | [`d2_RunParentProfessionSelection.c`](../../../../src/Develop/Units/d2.v1/d2_RunParentProfessionSelection.c) |
 
 ## Notes
 

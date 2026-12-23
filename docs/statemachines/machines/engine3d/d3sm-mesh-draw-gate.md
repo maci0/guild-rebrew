@@ -80,7 +80,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3sm_DrawMeshTriangles` | native disassembly | SIZE_MISMATCH | GOLDTL `0x0045a9d0` | [`d3sm_DrawMeshTriangles.c`](../../../../src/Develop/Units/d3/d3sm_DrawMeshTriangles.c) |
+| `d3sm_DrawMeshTriangles` | native disassembly | RELOC | GOLDTL `0x0045a9d0` | [`d3sm_DrawMeshTriangles.c`](../../../../src/Develop/Units/d3/d3sm_DrawMeshTriangles.c) |
 
 ## Notes
 

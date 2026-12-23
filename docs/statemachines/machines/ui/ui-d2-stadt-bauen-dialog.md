@@ -92,7 +92,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunStadtBauenDialog` | native disassembly | NEAR_MATCHING | GOLDTL `0x00599b00` | [`d2_RunStadtBauenDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunStadtBauenDialog.c) |
+| `d2_RunStadtBauenDialog` | native disassembly | RELOC | GOLDTL `0x00599b00` | [`d2_RunStadtBauenDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunStadtBauenDialog.c) |
 
 ## Sub-machines
 

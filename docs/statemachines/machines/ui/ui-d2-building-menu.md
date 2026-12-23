@@ -95,7 +95,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_ShowBuildingMenu` | native disassembly | SIZE_MISMATCH | GOLDTL `0x00599350` | [`d2_ShowBuildingMenu.c`](../../../../src/Develop/Units/d2.v1/d2_ShowBuildingMenu.c) |
+| `d2_ShowBuildingMenu` | native disassembly | RELOC | GOLDTL `0x00599350` | [`d2_ShowBuildingMenu.c`](../../../../src/Develop/Units/d2.v1/d2_ShowBuildingMenu.c) |
 
 ## Notes
 

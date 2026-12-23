@@ -94,7 +94,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cut_ExecuteCutscene` | native disassembly | SIZE_MISMATCH | GOLDTL `0x004e5a00` | [`cut_ExecuteCutscene.c`](../../../../src/Develop/DieGildeAddOn/game/cut_ExecuteCutscene.c) |
+| `cut_ExecuteCutscene` | native disassembly | RELOC | GOLDTL `0x004e5a00` | [`cut_ExecuteCutscene.c`](../../../../src/Develop/DieGildeAddOn/game/cut_ExecuteCutscene.c) |
 
 ## Sub-machines
 
@@ -106,6 +106,6 @@ stateDiagram-v2
 
 ## Notes
 
-- The shipped code at 0x004e5b86 (cut_ExecuteCutscene.c:299) tests (flags == 0) & 2, which is never true, so the early return for events without a human player cannot happen. Such an event without flag 2 is therefore shown.
+- The shipped code at 0x004e5b86 (cut_ExecuteCutscene.c:202) tests (flags == 0) & 2, which is never true, so the early return for events without a human player cannot happen. Such an event without flag 2 is therefore shown.
 - The handler table is filled in src/Develop/DieGildeAddOn/game/he_consolidated.c:61 to 107.
 - cut_SkipMode and the turn counter are reset at 0x004e5a84 to 0x004e5abc, before the decision.

@@ -76,10 +76,10 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `ch_SetLowPolyMode` | C source | RELOC | GOLDTL `0x00403330` | [`ch_SetLowPolyMode.c`](../../../../src/Develop/DieGildeAddOn/game/ch_SetLowPolyMode.c) |
-| `cut_ExecuteCutscene` | native disassembly | SIZE_MISMATCH | GOLDTL `0x004e5a00` | [`cut_ExecuteCutscene.c`](../../../../src/Develop/DieGildeAddOn/game/cut_ExecuteCutscene.c) |
+| `cut_ExecuteCutscene` | native disassembly | RELOC | GOLDTL `0x004e5a00` | [`cut_ExecuteCutscene.c`](../../../../src/Develop/DieGildeAddOn/game/cut_ExecuteCutscene.c) |
 
 ## Notes
 
 - The function loops over all 0x300 character slots, selects each character's scene context quietly and restores the previous context at the end.
-- ch_LowPolyMode (0x006b5c34) lies in the initialized part of .data with the value 0, so before the first call characters have no stand-ins. Besides ch_SetLowPolyMode only cut_ExecuteCutscene writes it: 0 at 0x004e5cbf (cut_ExecuteCutscene.c:342) and the value read at entry back at 0x004e5ee3 (cut_ExecuteCutscene.c:424), skipped when the cutscene leaves through the jump at 0x004e5ed5.
+- ch_LowPolyMode (0x006b5c34) lies in the initialized part of .data with the value 0, so before the first call characters have no stand-ins. Besides ch_SetLowPolyMode only cut_ExecuteCutscene writes it: 0 at 0x004e5cbf (cut_ExecuteCutscene.c:224) and the value read at entry back at 0x004e5ee3 (cut_ExecuteCutscene.c:312), skipped when the cutscene leaves through the jump at 0x004e5ed5.
 - For an argument above 2 no stand-in work is done but 2 - mode is still stored.

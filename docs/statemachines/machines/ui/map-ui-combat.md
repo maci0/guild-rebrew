@@ -106,7 +106,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `d2_ShowCombatCommandForm` | C source | RELOC | GOLDTL `0x004cffe0` | [`d2_ShowCombatCommandForm.c`](../../../../src/Develop/Units/d2.v1/d2_ShowCombatCommandForm.c) |
-| `d2_ShowCombatEndCutscene` | native disassembly | SIZE_MISMATCH | GOLDTL `0x004d6170` | [`d2_ShowCombatEndCutscene.c`](../../../../src/Develop/Units/d2.v1/d2_ShowCombatEndCutscene.c) |
+| `d2_ShowCombatEndCutscene` | native disassembly | RELOC | GOLDTL `0x004d6170` | [`d2_ShowCombatEndCutscene.c`](../../../../src/Develop/Units/d2.v1/d2_ShowCombatEndCutscene.c) |
 | `d2_ShowCombatSlotStatus` | C source | RELOC | GOLDTL `0x004cfe60` | [`d2_ShowCombatSlotStatus.c`](../../../../src/Develop/Units/d2.v1/d2_ShowCombatSlotStatus.c) |
 | `d2_UpdateCombatFrame` | C source | RELOC | GOLDTL `0x004d7d70` | [`d2_UpdateCombatFrame.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateCombatFrame.c) |
 | `d2_UpdateCombatUnitHud` | C source | RELOC | GOLDTL `0x004d0a20` | [`d2_UpdateCombatUnitHud.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateCombatUnitHud.c) |

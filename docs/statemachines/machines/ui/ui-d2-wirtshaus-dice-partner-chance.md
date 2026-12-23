@@ -89,7 +89,7 @@ stateDiagram-v2
 | `gm_KillAllSpieler` | C source | RELOC | GOLDTL `0x00506cd0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 | `gm_AllocClientSpieler` | native disassembly | RELOC | GOLDTL `0x0050a7e0` |  |
 | `ls_LoadDynamicEntities` | C source | RELOC | GOLDTL `0x00522ac0` | [`loadsave.c`](../../../../src/Develop/DieGildeAddOn/loadsave/loadsave.c) |
-| `gm_BeginPlayerTurn` | native disassembly | NEAR_MATCHING | GOLDTL `0x00540020` |  |
+| `gm_BeginPlayerTurn` | native disassembly | RELOC | GOLDTL `0x00540020` |  |
 
 ## Notes
 
