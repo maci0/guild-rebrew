@@ -84,6 +84,18 @@ int d2_ShowServerBrowser(int load_saved_game);
 extern char lb_SavedPlayerFirstName[16];
 extern char lb_SavedPlayerLastName[16];
 #define BROWSER_CALLBACK ((int) d2_ShowServerBrowser)
+struct NT_SESSION_INFO;
+extern struct NT_SESSION_INFO nt_LocalSessionInfo;
+/* The copied host record starts 16 bytes before nt_PublishedSessionSlot. VC6 does not fold a
+ * negative symbol offset, so the start stays a literal until a symbol owns it. */
+#if defined(REBREW_GOLD)
+#define BROWSER_SESSION_BUFFER 0x936460
+#elif defined(REBREW_GOLDDETL)
+#define BROWSER_SESSION_BUFFER 0x962620
+#else
+#define BROWSER_SESSION_BUFFER 0x9baa60
+#endif
+#define BROWSER_SAVE_BUFFER ((int) &nt_LocalSessionInfo + 0x2a)
 #define ADDR_9BADA0 ((int) lb_SavedPlayerFirstName)
 #define ADDR_9BADB0 ((int) lb_SavedPlayerLastName)
 #if defined(REBREW_GOLD)
@@ -96,8 +108,6 @@ void d2_DestroyForm(int);
 #define BROWSER_WINDOW_STRIDE 0x3c4
 #define BROWSER_WINDOW_FONT ((int) d2_Windows + 0x26c)
 #define BROWSER_RADIO_SELECTION 0xfa5aa8
-#define BROWSER_SESSION_BUFFER 0x936460
-#define BROWSER_SAVE_BUFFER 0x75e70a
 #else
 extern char d2_WindowElementIdView[];
 #define BROWSER_CONTROL_STRIDE 0x2f4
@@ -106,8 +116,6 @@ extern char d2_WindowElementIdView[];
 #define BROWSER_WINDOW_STRIDE 0x3cc
 #define BROWSER_WINDOW_FONT ((int) d2_WindowElementIdView)
 #define BROWSER_RADIO_SELECTION ((int) d2_RadioGroupItems)
-#define BROWSER_SESSION_BUFFER 0x9baa60
-#define BROWSER_SAVE_BUFFER 0x7e254a
 #endif
 
 /* One announced session, as nt_ListenForServerAnnouncements fills it. */

@@ -3,6 +3,9 @@
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/vfs/txt_text_entries.h"
+
+/* Inline assembly takes the address of a complete type only. */
+extern char hst_EventHistoryFlags[16];
 /* clang-format on */
 extern char gm_CityDisplayNames[];
 
@@ -125,30 +128,8 @@ __inline static void copy0(char* d, char* s, int n)
 /* ADDRESS: GOLDDE 0x004b2ed0 */
 int hst_ParseDate(int key, int flags, int* out, char* text)
 {
-#if defined(REBREW_GOLDDETL)
-#define hst_HistoryTextBase (*(int*) 0x62a2f0)
-#define gm_CityDisplayNames ((char*) 0x810120)
-#define HST_DATE_DIAGNOSTIC 0x62b1d4
-#define HST_DATE_FORMAT_YEAR 0x62b1cc
-#define HST_DATE_FORMAT_MONTH 0x62b1c0
-#define HST_DATE_FORMAT_DAY 0x62b1b0
-#define HST_DATE_CACHE_ADDRESS 0xfaf6e0
-#define HST_DATE_CACHE_PTR ((char*) hst_EventHistoryFlags)
-#elif defined(REBREW_GOLD)
-#define HST_DATE_DIAGNOSTIC 0x601f1c
-#define HST_DATE_FORMAT_YEAR 0x601f14
-#define HST_DATE_FORMAT_MONTH 0x601f08
-#define HST_DATE_FORMAT_DAY 0x601ef8
 #define HST_DATE_CACHE_ADDRESS offset hst_EventHistoryFlags
 #define HST_DATE_CACHE_PTR ((char*) &hst_EventHistoryFlags)
-#else
-#define HST_DATE_DIAGNOSTIC 0x680b84
-#define HST_DATE_FORMAT_YEAR 0x680b7c
-#define HST_DATE_FORMAT_MONTH 0x680b70
-#define HST_DATE_FORMAT_DAY 0x680b60
-#define HST_DATE_CACHE_ADDRESS offset hst_EventHistoryFlags
-#define HST_DATE_CACHE_PTR ((char*) &hst_EventHistoryFlags)
-#endif
 	char buf[0x17d0];
 	Parts parts;
 	int mode;
@@ -248,17 +229,12 @@ int hst_ParseDate(int key, int flags, int* out, char* text)
 			else if ((flags & 2) != 0) {
 				switch (mode) {
 				case 2:
-					io_FormatTextBuffer(
-						text,
-						(char*) HST_DATE_FORMAT_YEAR,
-						gm_CityDisplayNames + gm_ActiveTownIndex * 0x2f4,
-						c
-					);
+					io_FormatTextBuffer(text, "%s, %i", gm_CityDisplayNames + gm_ActiveTownIndex * 0x2f4, c);
 					break;
 				case 1:
 					io_FormatTextBuffer(
 						text,
-						(char*) HST_DATE_FORMAT_MONTH,
+						"%s, %s %i",
 						gm_CityDisplayNames + gm_ActiveTownIndex * 0x2f4,
 						b + 0x4f,
 						c
@@ -267,7 +243,7 @@ int hst_ParseDate(int key, int flags, int* out, char* text)
 				case 0:
 					io_FormatTextBuffer(
 						text,
-						(char*) HST_DATE_FORMAT_DAY,
+						"%s, %i %s %i",
 						gm_CityDisplayNames + gm_ActiveTownIndex * 0x2f4,
 						a,
 						b + 0x4f,
@@ -361,22 +337,12 @@ int hst_ParseDate(int key, int flags, int* out, char* text)
 			}
 			return 1;
 		}
-		sprintf(buf, (char*) HST_DATE_DIAGNOSTIC, key - hst_HistoryTextBase);
+		sprintf(buf, "hst_ParseDate() failed: Label %i is not a <<DATE>> ", key - hst_HistoryTextBase);
 	} while (0);
 	return 0;
-#undef HST_DATE_DIAGNOSTIC
-#undef HST_DATE_FORMAT_YEAR
-#undef HST_DATE_FORMAT_MONTH
-#undef HST_DATE_FORMAT_DAY
 #undef HST_DATE_CACHE_ADDRESS
 #undef HST_DATE_CACHE_PTR
 #undef c
-#if defined(REBREW_GOLDDETL)
-#undef hst_CommandlineErrorFlag
-#undef hst_HistoryTextBase
-#undef gm_ActiveTownIndex
-#undef gm_CityDisplayNames
-#endif
 }
 #if !defined(REBREW_GOLDDETL)
 unsigned char _dpad_868080[5120];

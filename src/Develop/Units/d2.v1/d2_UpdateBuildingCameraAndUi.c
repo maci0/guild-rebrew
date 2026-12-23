@@ -59,13 +59,7 @@ void d2_HighlightSelectedControl(int);
 void d2_StepTutorialStateMachine(void);
 void gm_ChangeBuildingRoom(int n, int v);
 
-#ifdef REBREW_GOLDDETL
-#define D2_BUILDING_FRAME_HANDLER 0x57f660
-#elif defined(REBREW_GOLD)
 #define D2_BUILDING_FRAME_HANDLER ((int) d2_RunWorldHudLoop)
-#else
-#define D2_BUILDING_FRAME_HANDLER 0x59a340
-#endif
 /* ADDRESS: GOLD 0x0052d970 */
 void d2_UpdateBuildingCameraAndUi(unsigned int flags)
 {
@@ -115,8 +109,8 @@ void d2_UpdateBuildingCameraAndUi(unsigned int flags)
 	}
 	if (io_RightButtonReleased != 0 && d2_CurrentElementId != -1) {
 		i = 0;
-		ip = (int*) 0x6faa84;
-		while ((int) ip < 0x6fab44) {
+		ip = &d2_ActionPopupSlots[0].h;
+		while ((int) ip < (int) &d2_ActionPopupSlots[16].h) {
 			if (*ip != -1 && (ip - 1) != 0 &&
 				d2_CurrentElementId == *(int*) ((char*) &((D2_CONTROL_TL*) d2_Controls)[*ip])) {
 				*(int*) (d2_ActionPopupSlots[i].p + 0x70) = -1;
@@ -377,13 +371,7 @@ void d2_HighlightSelectedControl(int);
 void d2_StepTutorialStateMachine(void);
 void gm_ChangeBuildingRoom(int n, int v);
 
-#ifdef REBREW_GOLDDETL
 #define D2_BUILDING_FRAME_HANDLER ((int) d2_RunWorldHudLoop)
-#elif defined(REBREW_GOLD)
-#define D2_BUILDING_FRAME_HANDLER 0x591600
-#else
-#define D2_BUILDING_FRAME_HANDLER ((int) d2_RunWorldHudLoop)
-#endif
 /* ADDRESS: GOLDTL 0x00533090 */
 /* ADDRESS: GOLDDETL 0x0051b980 */
 /* ADDRESS: GOLDDE 0x0052d940 */
@@ -435,8 +423,8 @@ void d2_UpdateBuildingCameraAndUi(unsigned int flags)
 	}
 	if (io_RightButtonReleased != 0 && d2_CurrentElementId != -1) {
 		i = 0;
-		ip = (int*) 0x77e8c4;
-		while ((int) ip < 0x77e984) {
+		ip = &d2_ActionPopupSlots[0].h;
+		while ((int) ip < (int) &d2_ActionPopupSlots[16].h) {
 			if (*ip != -1 && (ip - 1) != 0 &&
 				d2_CurrentElementId == *(int*) ((char*) &((D2_CONTROL_TL*) d2_Controls)[*ip])) {
 				*(int*) (d2_ActionPopupSlots[i].p + 0x70) = -1;

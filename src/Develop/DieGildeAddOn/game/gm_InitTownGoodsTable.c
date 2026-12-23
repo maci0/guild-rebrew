@@ -7,16 +7,8 @@ extern char* lpObjektePROT;
 
 extern float eval_ObjektPreis2Credits(int a, int b);
 
-#if defined(REBREW_GOLDDETL)
-#define TOWN_GOODS_DEST_BASE 0x802c60
-#define TOWN_GOODS_TEMPLATE_BASE 0x640b88
-#elif defined(REBREW_GOLD)
-#define TOWN_GOODS_DEST_BASE 0x7d6aa0
-#define TOWN_GOODS_TEMPLATE_BASE 0x6178d8
-#else
-#define TOWN_GOODS_DEST_BASE 0x85abc0
-#define TOWN_GOODS_TEMPLATE_BASE 0x696608
-#endif
+#define TOWN_GOODS_DEST_BASE ((int) gm_MarketStockTable + 0x30)
+#define TOWN_GOODS_TEMPLATE_BASE ((int) gm_ProducerInitDataTable + 0x30)
 
 /* ADDRESS: GOLD 0x004feb60 */
 /* ADDRESS: GOLDTL 0x005016f0 */
@@ -35,7 +27,7 @@ void gm_InitTownGoodsTable(int which)
 		def = ((char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[*(unsigned short*) (dst - 0x30)]);
 		*(int*) (dst - 0x24) = *(int*) (TOWN_GOODS_TEMPLATE_BASE - 0x24 + i * 0x80);
 		*(int*) dst = *(int*) (TOWN_GOODS_TEMPLATE_BASE + i * 0x80);
-		kind = *def;
+		kind = *(volatile unsigned char*) def;
 		if (kind != 0x17 && kind != 0x25) {
 			*(float*) (dst - 0x10) = gm_CalcTownSlotTargetStock(which, i);
 		}

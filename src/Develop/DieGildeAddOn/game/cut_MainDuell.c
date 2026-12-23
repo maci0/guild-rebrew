@@ -87,22 +87,10 @@ void cut_ResolveDuelShot(void);
 #define DUEL_SPAWN_A ((int) str_dummy_DUELLANT_B_ENTRY)
 #define DUEL_QUEUED ((int) cut_ResolveDuelShot)
 #define DUEL_SNAPSHOT ((int) str_kampf_schiessen_pistole)
-#if defined(REBREW_GOLDDETL)
-#define DUEL_INTRO 0x637348
-#define DUEL_BETRUG 0x637314
-#define DUEL_BOTH 0x6372dc
-#define DUEL_SCAN_END 0x802142
-#elif defined(REBREW_GOLD)
-#define DUEL_INTRO 0x60e098
-#define DUEL_BETRUG 0x60e064
-#define DUEL_BOTH 0x60e02c
-#define DUEL_SCAN_END 0x7d5f82
-#else
-#define DUEL_INTRO 0x68cd18
-#define DUEL_BETRUG 0x68cce4
-#define DUEL_BOTH 0x68ccac
-#define DUEL_SCAN_END 0x85a0a2
-#endif
+#define DUEL_INTRO ((int) "_DUELL_INTRO_BEGRUESSUNG_RUECKEN")
+#define DUEL_BETRUG ((int) "_DUELL_INTRO_C2_SEKUNDANTEN")
+#define DUEL_BOTH ((int) "_DUELL_INTRO_C2_DOKTOR")
+#define DUEL_SCAN_END ((int) gm_SlotTableKindView + 0x65400)
 /* ADDRESS: GOLDTL 0x004e0620 */
 /* ADDRESS: GOLDDETL 0x004cd040 */
 /* ADDRESS: GOLDDE 0x004ded10 */

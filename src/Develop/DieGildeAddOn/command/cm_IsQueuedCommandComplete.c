@@ -55,17 +55,10 @@ extern int cm_LastRequCount;
 
 #include <stdio.h>
 void main_ExitToFrameHandler(int);
+extern int (*cm_CommandDispatchTable[106])(unsigned char* pkt, int param);
 
-#if defined(REBREW_GOLD)
 #define CM_EXEC_EXIT_HANDLER ((int) main_RunGameLoop)
-#define CM_EXEC_DISPATCH_TABLE 0x60bd78
-#elif defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x4b2510: addresses read from its body (D18) */
-#define CM_EXEC_EXIT_HANDLER ((int) main_RunGameLoop)
-#define CM_EXEC_DISPATCH_TABLE 0x635030
-#else
-#define CM_EXEC_EXIT_HANDLER ((int) main_RunGameLoop)
-#define CM_EXEC_DISPATCH_TABLE 0x68a9e0
-#endif
+#define CM_EXEC_DISPATCH_TABLE ((int) cm_CommandDispatchTable)
 /* ADDRESS: GOLD 0x004c4190 */
 /* ADDRESS: GOLDTL 0x004c4b00 */
 /* ADDRESS: GOLDDETL 0x004b2510 */

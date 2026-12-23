@@ -212,7 +212,6 @@ unsigned int cut_RandomSeed = 0;
 int cut_SceneCutsceneDepth = 0;
 int cut_SceneScriptId = 0;
 int cut_ServerNextCutsceneId = 0;
-char cut_ShufflePoolLimit[1] = {0};
 char cut_ShufflePoolPos[1] = {0};
 int cut_SkipMode = 0;
 int cut_StartTick = 0;

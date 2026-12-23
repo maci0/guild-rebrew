@@ -84,7 +84,14 @@ extern char gm_GameTime[];                       /* 0x007f4c00 */
 
 void srv_InitBuildingTypeTable(void);
 void hst_SetHistoryScrollModeFlag(int);
+#if defined(REBREW_GOLDDETL)
+/* The German disc check calls the return-one body at 0x529e60. */
+int ai_PrivilegeAction33AlwaysAllowed(void);
+#define main_CheckDisc ai_PrivilegeAction33AlwaysAllowed
+#else
 int CheckGameDisc(void);
+#define main_CheckDisc CheckGameDisc
+#endif
 void io_FormatTextBuffer(void*, int);
 int d2_ShowModalMessageBox(void*, int);
 void d2_RenderAndPresentFrame(void);
@@ -213,7 +220,7 @@ void main_RunGameLoop(int skipBuildingInit)
 		h = -1;
 		hst_SetHistoryScrollModeFlag(0);
 		if (gm_ClientModeFlags & 0x10) {
-			if (CheckGameDisc() != 1) {
+			if (main_CheckDisc() != 1) {
 				int r;
 
 				n = 0x24087;
@@ -275,7 +282,7 @@ void main_RunGameLoop(int skipBuildingInit)
 	}
 	else {
 		nt_ConnectTcp(0, 0);
-		if (CheckGameDisc() != 1) {
+		if (main_CheckDisc() != 1) {
 			int r;
 
 			n = 0x24087;

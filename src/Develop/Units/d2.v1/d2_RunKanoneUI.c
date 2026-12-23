@@ -14,6 +14,8 @@ extern int d2_DialogButtonAction, d2_DirtyMaxX, d2_DirtyMaxY, d2_DirtyMinX, d2_D
 extern int d2_ActiveCannonUiState[8];
 extern char* d3_CurrentFloor;
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/client_types.h"
+extern D2_FORM_RECORD d2_Forms[];
 extern char d3_ZeroRotationVec4[];
 extern float d3_ProjectionDist;
 extern float d3_ViewportZFar;
@@ -68,53 +70,34 @@ void d3_SetObjectRotation(char*, float*);
 void d3_UpdateSceneDetailLevel(int, int);
 void d3_PrecacheAllSceneTextures(int);
 
-#if defined(REBREW_GOLD)
+struct DATENSATZ_KOPIE;
+int d2_OnKanoneSlotUpdate(struct DATENSATZ_KOPIE* datensatz);
+
 #define ADDR_662D80 ((int) d3_ZeroRotationVec4)
 #define ADDR_6A93F8 "_ADDON\\AO_KANONE_WIMPEL_Aa.baf"
-#define KANONE_FLAG_BYTE 0x14681ef
-#define KANONE_CB_FN 0x57e4f0
-#define KANONE_CB_ARG 0x6fa020
-#define KANONE_FADE_TAG "BLACK"
-#define KANONE_TBL_START 0xfb11c0
-#define KANONE_TBL_END 0xfb9200
-#define KANONE_TBL_STRIDE 0x2ac
+#define KANONE_CB_FN d2_OnKanoneSlotUpdate
+#define KANONE_FADE_TAG ((int) "BLACK")
+#define KANONE_TBL_START ((int) d2_Forms + 0x1a0)
+#define KANONE_TBL_END (KANONE_TBL_START + 48 * KANONE_TBL_STRIDE)
 #define KANONE_STR_98 "KANONE_UNTERBAU_Aa"
 #define KANONE_STR_8C "KANONE_ROHR_Aa"
 #define KANONE_STR_90 "KANONE_DOPPEL_ROHR_Aa"
 #define KANONE_STR_94 "KANONE_DREIFACH_ROHR_Aa"
 #define KANONE_STR_9C "AO_KANONE_WIMPEL_Aa"
+#if defined(REBREW_GOLD)
+#define KANONE_FLAG_BYTE 0x14681ef
+#define KANONE_CB_ARG 0x6fa020
+#define KANONE_TBL_STRIDE 0x2ac
 #define KANONE_VEC_9C 0x5eec80
 #elif defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x56c8d0: addresses read from its body */
-#define ADDR_662D80 ((int) d3_ZeroRotationVec4)
-#define ADDR_6A93F8 "_ADDON\\AO_KANONE_WIMPEL_Aa.baf"
 #define KANONE_FLAG_BYTE 0x147462f
-#define KANONE_CB_FN 0x56c890
 #define KANONE_CB_ARG 0x7261e0
-#define KANONE_FADE_TAG "BLACK"
-#define KANONE_TBL_START 0xfdd740
-#define KANONE_TBL_END 0xfe5a80
 #define KANONE_TBL_STRIDE 0x2bc
-#define KANONE_STR_98 "KANONE_UNTERBAU_Aa"
-#define KANONE_STR_8C "KANONE_ROHR_Aa"
-#define KANONE_STR_90 "KANONE_DOPPEL_ROHR_Aa"
-#define KANONE_STR_94 "KANONE_DREIFACH_ROHR_Aa"
-#define KANONE_STR_9C "AO_KANONE_WIMPEL_Aa"
 #define KANONE_VEC_9C 0x618e00
 #else
-#define ADDR_662D80 ((int) d3_ZeroRotationVec4)
-#define ADDR_6A93F8 "_ADDON\\AO_KANONE_WIMPEL_Aa.baf"
 #define KANONE_FLAG_BYTE 0x14cf72f
-#define KANONE_CB_FN 0x586bd0
 #define KANONE_CB_ARG 0x77de60
-#define KANONE_FADE_TAG ((int) "BLACK")
-#define KANONE_TBL_START 0x10382e0
-#define KANONE_TBL_END 0x1040620
 #define KANONE_TBL_STRIDE 0x2bc
-#define KANONE_STR_98 ((int) "KANONE_UNTERBAU_Aa")
-#define KANONE_STR_8C ((int) "KANONE_ROHR_Aa")
-#define KANONE_STR_90 ((int) "KANONE_DOPPEL_ROHR_Aa")
-#define KANONE_STR_94 ((int) "KANONE_DREIFACH_ROHR_Aa")
-#define KANONE_STR_9C ((int) "AO_KANONE_WIMPEL_Aa")
 #define KANONE_VEC_9C 0x665f28
 #endif
 /* ADDRESS: GOLDTL 0x00586c10 */

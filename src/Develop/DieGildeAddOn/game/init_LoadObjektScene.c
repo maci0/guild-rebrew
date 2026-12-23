@@ -1,4 +1,8 @@
 #if defined(REBREW_GOLD)
+int d3_ResolveSceneObjectProtoId(char* obj);
+void d3_InitBuildingSceneAnimRates(char* o);
+void d2_UpdateProgressOverlay(int phase, int cur, int max);
+void gm_AdvanceGameClock(void);
 typedef struct ObjektPrototype65 {
 	char bytes[65];
 } ObjektPrototype65;
@@ -78,10 +82,10 @@ void init_LoadObjektScene(int objectTypeIndex)
 		}
 		d2_ReleaseOverlaySprite(fadeSprite);
 		d2_ClearScreen();
-		progressCallback = 0x521c50;
+		progressCallback = (int) d2_UpdateProgressOverlay;
 	}
-	if ((g_6f23f8 & 8) && !tb_IsCallbackPaused(0x5315f0)) {
-		tb_SetCallbackPaused(0x5315f0, 1);
+	if ((g_6f23f8 & 8) && !tb_IsCallbackPaused((int) gm_AdvanceGameClock)) {
+		tb_SetCallbackPaused((int) gm_AdvanceGameClock, 1);
 		clockPausedHere = 1;
 	}
 	if (g_76faa0[objectTypeIndex] == -1) {
@@ -94,13 +98,13 @@ void init_LoadObjektScene(int objectTypeIndex)
 		strupr(path);
 		if (d3_LoadScene(path, 0, progressCallback)) {
 			d3_SelectSceneContext(g_633444, 0);
-			d3_TraverseSceneObjects(g_5fb5b0, 0, 0x1e0, 0x50d100);
-			d3_TraverseSceneObjects(g_5fb5b0, 0, 6, 0x50d730);
+			d3_TraverseSceneObjects(g_5fb5b0, 0, 0x1e0, (int) d3_ResolveSceneObjectProtoId);
+			d3_TraverseSceneObjects(g_5fb5b0, 0, 6, (int) d3_InitBuildingSceneAnimRates);
 			g_76faa0[objectTypeIndex] = (signed char) contextIndex;
 			d3_SelectSceneContext(savedContext, 0);
 		}
 		if ((g_6f23f8 & 8) != 0 && clockPausedHere != 0) {
-			tb_SetCallbackPaused(0x5315f0, 0);
+			tb_SetCallbackPaused((int) gm_AdvanceGameClock, 0);
 		}
 		return;
 	}
@@ -116,8 +120,8 @@ void init_LoadObjektScene(int objectTypeIndex)
 				*(int*) (g_5fb5b0 + 0xb0) = 0;
 				d3sm_GetSceneSuperMap(g_5fb5b0);
 				d3sm_Rebuild((char*) *(int*) (g_5fb5b0 + 0xb0), g_633738);
-				d3_TraverseSceneObjects(g_5fb5b0, 0, 0x1e0, 0x50d100);
-				d3_TraverseSceneObjects(g_5fb5b0, 0, 6, 0x50d730);
+				d3_TraverseSceneObjects(g_5fb5b0, 0, 0x1e0, (int) d3_ResolveSceneObjectProtoId);
+				d3_TraverseSceneObjects(g_5fb5b0, 0, 6, (int) d3_InitBuildingSceneAnimRates);
 				characterSlot = g_1468ae0;
 				do {
 					character = *characterSlot;
@@ -153,7 +157,7 @@ void init_LoadObjektScene(int objectTypeIndex)
 		}
 	}
 	if ((g_6f23f8 & 8) != 0 && clockPausedHere != 0) {
-		tb_SetCallbackPaused(0x5315f0, 0);
+		tb_SetCallbackPaused((int) gm_AdvanceGameClock, 0);
 	}
 }
 #else

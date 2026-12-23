@@ -2845,13 +2845,8 @@ int amt_GetRankLimits(int role, OFFICE_RANK_LIMITS* out)
 }
 
 #if !defined(REBREW_SERVER)
-#if defined(REBREW_GOLD)
-#define SPAWN_TOGGLE 0x60f0f8
-#elif defined(REBREW_GOLDDETL)
-#define SPAWN_TOGGLE 0x6383a8
-#else
-#define SPAWN_TOGGLE 0x68de28
-#endif
+/* Alternates between 0 and 1 per candidate; 2 draws the first value. */
+extern int amt_NextCandidateFlag;
 /* ADDRESS: GOLD 0x004e7aa0 */
 /* ADDRESS: GOLDTL 0x004e9730 */
 /* ADDRESS: GOLDDETL 0x004d5c70 */
@@ -2866,8 +2861,8 @@ unsigned int amt_SpawnOfficeCandidate(unsigned int role)
 	if (amt_GetRankLimits((int) role, &t) == 0) {
 		return 0xffffffff;
 	}
-	if (*(int*) SPAWN_TOGGLE == 2) {
-		*(int*) SPAWN_TOGGLE = gm_RandomMod(2) & 0xffff;
+	if (amt_NextCandidateFlag == 2) {
+		amt_NextCandidateFlag = gm_RandomMod(2) & 0xffff;
 	}
 	x = t.c;
 	r = (gm_RandomMod(t.d - x + 1) & 0xffff) + x;
@@ -2880,10 +2875,10 @@ unsigned int amt_SpawnOfficeCandidate(unsigned int role)
 		-1,
 		(char) v,
 		0,
-		*(char*) SPAWN_TOGGLE
+		(char) amt_NextCandidateFlag
 	);
 
-	*(int*) SPAWN_TOGGLE = 1 - *(int*) SPAWN_TOGGLE;
+	amt_NextCandidateFlag = 1 - amt_NextCandidateFlag;
 	return v;
 }
 #endif
@@ -3374,16 +3369,8 @@ int amt_GetGroupVacancyFlags(int group)
 /* ADDRESS: GOLDDE 0x004e83b0 */
 unsigned int amt_GetOfficeGroupHumanFlags(unsigned int officeKind)
 {
-#if defined(REBREW_GOLD)
-#define OFFICE_ENTITY_SCAN_START 0x770b82
-#define OFFICE_ENTITY_SCAN_END 0x7d5f82
-#elif defined(REBREW_GOLDDETL)
-#define OFFICE_ENTITY_SCAN_START 0x79cd42
-#define OFFICE_ENTITY_SCAN_END 0x802142
-#else
-#define OFFICE_ENTITY_SCAN_START 0x7f4ca2
-#define OFFICE_ENTITY_SCAN_END 0x85a0a2
-#endif
+#define OFFICE_ENTITY_SCAN_START ((int) gm_EntitySlotTable + 0x2)
+#define OFFICE_ENTITY_SCAN_END ((int) gm_EntitySlotTable + 0x65402)
 	EVT_ARG args[6];
 	int flag;
 	int n;
@@ -5292,7 +5279,7 @@ int ahm_CountActiveSlots(char* entity)
 #if !defined(REBREW_SERVER)
 unsigned char _dpad_68da64[4] = {0x00, 0x00, 0x00, 0x00};
 
-unsigned char _dpad_68de28[4] = {0x02, 0x00, 0x00, 0x00};
+int amt_NextCandidateFlag = 2;
 unsigned char _dpad_68de2d[51] = {0x6d, 0x74, 0x5f, 0x63, 0x61, 0x6c, 0x63, 0x5f, 0x7a, 0x75, 0x65, 0x6e, 0x66,
 								  0x74, 0x65, 0x28, 0x29, 0x3a, 0x20, 0x63, 0x6f, 0x75, 0x6c, 0x64, 0x20, 0x6e,
 								  0x6f, 0x74, 0x20, 0x66, 0x69, 0x6e, 0x64, 0x20, 0x61, 0x20, 0x66, 0x72, 0x65,

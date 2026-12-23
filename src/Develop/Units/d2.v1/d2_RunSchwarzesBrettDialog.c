@@ -44,11 +44,6 @@ extern char str_misc_pamphlet_brett[20];
 #ifdef REBREW_GOLD
 extern unsigned char d2_WindowElementIdView[];
 #endif
-#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x5a3550: addresses read from its body (D18) */
-#define ADDR_6811B0 0x68ffec
-#else
-#define ADDR_6811B0 "$C"
-#endif
 extern int d2_CurrentElementId;
 /* ADDRESS: GOLDTL 0x005c1110 */
 /* ADDRESS: GOLDDETL 0x005a3550 */
@@ -100,14 +95,14 @@ void d2_RunSchwarzesBrettDialog(void)
 						p = gm_LookupEntityRecordById(ent->character_entity_id);
 						if (p != 0) {
 							d2_SetForm(h, i - 1);
-							io_AppendText((char*) (ADDR_6811B0));
+							io_AppendText("$C");
 							io_AppendText(
 								(char*) (0x1913),
 								BLACKBOARD_TEXT_VARIANT_BASE + (int) ent->message_text_variant,
 								(int) *p
 							);
 							d2_SetForm(h, i);
-							io_AppendText((char*) (ADDR_6811B0));
+							io_AppendText("$C");
 							*(int*) ((char*) a + k) =
 								d2_GetWindowListItem(h, i, io_AppendText((char*) (BLACKBOARD_ENTRY_ACTION_TEXT_ID), 2));
 							*(int*) ((char*) b + k) = ent->handlung_id;
@@ -126,7 +121,7 @@ void d2_RunSchwarzesBrettDialog(void)
 			}
 			for (; n < 5; n++) {
 				d2_SetForm(h, n * 2 - 1);
-				io_AppendText((char*) (ADDR_6811B0));
+				io_AppendText("$C");
 				d2_SetSlotVisibility(
 					*(int*) (d2_WindowElementIdView + *(int*) ((char*) &d2_Forms + n * 8 + h * 0x2bc) * 0x3cc),
 					0
