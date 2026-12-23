@@ -1662,11 +1662,11 @@ instruction, and edition differences.
 ### [Duty choice of the guard master (Wache)](machines/ai/ai-wache-duty.md)
 
 - ai_CalcMeisterWache is SIZE_MISMATCH. The duty block 0x004803d3 to 0x00480c53 was read natively from end to end and its decisions agree with the C body.
-- The inspection almost never happens. Before the worker search the code returns unless the stack slot tested at 0x00480a21 and 0x00480a38 is zero; that slot holds the last relation value stored at 0x00480924 (or the master's name pointer when none was stored). The C expresses this as 'name != 0' (ai_CalcMeisterWache.c:349). This is original behaviour, not a reconstruction error.
+- The inspection almost never happens. Before the worker search the code returns unless the stack slot tested at 0x00480a21 and 0x00480a38 is zero; that slot holds the last relation value stored at 0x00480924 (or the master's name pointer when none was stored). The C expresses this as 'name != 0' (ai_CalcMeisterWache.c:350). This is original behaviour, not a reconstruction error.
 - A test for draw 4 exists natively too (0x00480572). gm_RandomMod(3) never yields 4, so it is dead.
-- The patrol message (kind 0x43, HE_STREIFE) carries gm_RandomMod(4) + 2 in byte +0x89 (ai_CalcMeisterWache.c:238), which lands in action record byte +0xdd. Nothing reads that byte: no C source names it, and the native kind 0x43 handlers he_InitStreife (GOLDTL 0x0054d840), he_UpdateRobberyAction (0x0054da10) and he_RedirectStreifeSelection (0x00531320) only touch the neighbouring waypoint counter byte +0xdc. The value has no effect.
+- The patrol message (kind 0x43, HE_STREIFE) carries gm_RandomMod(4) + 2 in byte +0x89 (ai_CalcMeisterWache.c:239), which lands in action record byte +0xdd. Nothing reads that byte: no C source names it, and the native kind 0x43 handlers he_InitStreife (GOLDTL 0x0054d840), he_UpdateRobberyAction (0x0054da10) and he_RedirectStreifeSelection (0x00531320) only touch the neighbouring waypoint counter byte +0xdc. The value has no effect.
 - Patrol and inspection share the send call at 0x00480aa2, the Umland patrol sends at 0x00480c28.
-- Not modelled: when gm_SetupEntityQuery finds no main room for the guard house, the inspection and the Umland patrol return without a message ('gm_GetGebaeudeHauptraum() failed', ai_CalcMeisterWache.c:398).
+- Not modelled: when gm_SetupEntityQuery finds no main room for the guard house, the inspection and the Umland patrol return without a message ('gm_GetGebaeudeHauptraum() failed', ai_CalcMeisterWache.c:399).
 
 ### [Execute the stored method and book its effects](machines/ai/ai-run-selected-method.md)
 
@@ -3702,7 +3702,7 @@ instruction, and edition differences.
 ### [Floor geometry dirty bit](machines/engine3d/d3-floor-geometry-dirty.md)
 
 - Setters: d3_InvalidateFloorChunks.c:13 and :31, d3_IsFloorBlockUniform.c:155 and :158 (d3_BuildFloorGeometry), d3_MarkFloorUniformBlocks.c:30, d3_InitializeFloorGrid.c:86, d3_InitFloorGeometryBuffers.c:38, d3_InvalidateSceneRenderCache.c:23 and :49, PrepareFloorWater.c:970 and :1436. d3_CreateFloor.c:71 and d3_floor_grid.c:313 mask renderFlags with 0xe1, which keeps bit 0.
-- d3_RenderFloor is a STUB; the consumer was read from GOLD native 0x004439e0 (test at 0x00443d2b, clear and byte [eax+0x1c70],0xfe at 0x00445f79). The recovered lines d3_RenderFloor.c:115 and :237 show the same.
+- d3_RenderFloor is a STUB; the consumer was read from GOLD native 0x004439e0 (test at 0x00443d2b, clear and byte [eax+0x1c70],0xfe at 0x00445f79). The recovered lines d3_RenderFloor.c:115 and :236 show the same.
 - GOLDTL keeps renderFlags at floor+0x8036. A scan of every GOLDTL function for that displacement finds only setters (or 1 in d3_InvalidateSceneRenderCache 0x00438b32, d3_InvalidateFloorChunks 0x0043bf32, d3_MarkFloorUniformBlocks 0x0043c2af, d3_BuildFloorGeometry 0x0043c62c, PrepareFloorWater 0x0043ecfa, d3_InitFloorGrid 0x0043f7cc), masks that keep bit 0 (and 0xe1 in d3_LoadFloorPatch 0x0043ffe0 and d3_CreateFloor; and 0xeb or 0xe7 in the cutscene, interior and profession-selection code), and readers of bits 1 to 4 only (d3_SelectFloorChunkLod 0x0043bc3a reads bits 2 to 4, d3_UpdateFloorLighting 0x0043ef2a tests bit 1). No GOLDTL instruction tests or clears bit 0, so in the TL builds the bit is set and never consumed; the render and clean transitions hold for GOLD only. GOLDDETL shows the same set of accessing functions.
 
 ### [Floor tile texture build (GOLD)](machines/engine3d/d3-gold-floor-tile-texture-build.md)
@@ -4412,7 +4412,7 @@ instruction, and edition differences.
 ### [Chronicle execution](machines/events/history-execution-command.md)
 
 - SHAUFEN is the spelling in the program (short for Scheiterhaufen).
-- The handler adds 0x18 hours with gm_AddTime(&when, 0x18, 0, 0) and then sets the hour to 10 (hst_person_token_handlers.c:1258-1259, GOLDTL 0x004b0780, RELOC). The second argument of gm_AddTime (sim.c:1281, GOLDTL 0x00500bb0, EXACT) is hours, and 24 hours roll the day forward by one, so the execution is due at 10:00 on the next day.
+- The handler adds 0x18 hours with gm_AddTime(&when, 0x18, 0, 0) and then sets the hour to 10 (hst_person_token_handlers.c:1258-1259, GOLDTL 0x004b0780, RELOC). The second argument of gm_AddTime (sim.c:1287, GOLDTL 0x00500bb0, EXACT) is hours, and 24 hours roll the day forward by one, so the execution is due at 10:00 on the next day.
 
 ### [Chronicle gain or loss of a person](machines/events/history-signed-person-command.md)
 
@@ -4558,12 +4558,12 @@ instruction, and edition differences.
 ### [Character name table lifecycle](machines/game-core/gm-head-icon-table.md)
 
 - With a missing file the first pass leaves the count at 0 and m_alloc(0) is still called.
-- GOLD frees through a raw address (0x6f1b94) instead of the named global (sim.c:1121).
-- sim_CountBmpFiles (sim.c:1031) only increments gm_HeadIconCount for .BMP/.bmp paths. Its caller is outside this file.
+- GOLD frees through a raw address (0x6f1b94) instead of the named global (sim.c:1127).
+- sim_CountBmpFiles (sim.c:1037) only increments gm_HeadIconCount for .BMP/.bmp paths. Its caller is outside this file.
 
 ### [Citizen creation by flags](machines/game-core/sim-create-citizen.md)
 
-- The server version ignores its workplace argument and bit 2 (sim.c:845).
+- The server version ignores its workplace argument and bit 2 (sim.c:851).
 - sim_FindAndMatchParents returns 0 when it finds no mother or no father (sim.c:316, sim.c:345, sim.c:416, sim.c:447), and the callers test only for 0xffff. The record of slot 0 is then returned as the new citizen, and with bit 1 set its worker role and occupation are overwritten.
 - Clients allocate through gm_AllocClientSpieler, GOLD through gm_AllocClientSpieler (sim.c). The flag handling is the same in all three bodies.
 - GoldTL reachability: the only direct caller of sim_CreateCitizenClient passes flags 6 at 0x004cbe8f. The parent branch requires bit 0 (0x00500585), so GoldTL employment bypasses it.
@@ -4572,7 +4572,7 @@ instruction, and edition differences.
 
 - The client employ command cm_ClientExEmployWorker (GOLDTL 0x004cbde0, RELOC) was read in full. It clears the bit at cm_ClientExEmployWorker.c:134 on the citizen it employs. When the requested citizen no longer exists or already has a workplace (+0x16c set), it creates a new citizen through sim_CreateCitizen instead (lines 47-55) and clears the bit on that one, so the originally reserved citizen keeps bit 0x2000.
 - No path that releases a reservation when the hire does not happen was found in spiel.c or sim.c.
-- sim_ClaimResident (sim.c:600) is the server shaped twin without a row in functions.tsv.
+- sim_ClaimResident (sim.c:606) is the server shaped twin without a row in functions.tsv.
 
 ### [Component walk room flag](machines/game-core/gm-alloc-gebaeude-room-mode.md)
 
@@ -4581,8 +4581,8 @@ instruction, and edition differences.
 ### [Fallback public building cursor](machines/game-core/sim-service-building-cursor.md)
 
 - The stored cursor is idx + 1 without a wrap, so it can be 0x100. The next call then reads record 0x100, one past the table, before the index wraps. The model masks the start index instead.
-- The symbol gm_HeadIconAllocCursor is a shared name for this cursor on the clients (GoldTL 0x00773d64, read at 0x005004d1). sim_NextServiceBuilding (sim.c:755) is a reconstruction-only twin that the source marks as discarded; it keeps the cursor in the last dword of g_gap_10035410. Neither server.dll nor the German server.dll contains the function: the opening sequence mov ebx, 0xff; mov eax, [esi+0x170] (GoldTL 0x00500487) occurs only in the client.
-- sim_StartEntityQueryByType maps the building category to the main object: 1 to 0x12, 2 to 0x13, 0x1d to 0xfd, 0x16 to 0x120 (sim.c:737).
+- The symbol gm_HeadIconAllocCursor is a shared name for this cursor on the clients (GoldTL 0x00773d64, read at 0x005004d1). sim_NextServiceBuilding (sim.c:761) is a reconstruction-only twin that the source marks as discarded; it keeps the cursor in the last dword of g_gap_10035410. Neither server.dll nor the German server.dll contains the function: the opening sequence mov ebx, 0xff; mov eax, [esi+0x170] (GoldTL 0x00500487) occurs only in the client.
+- sim_StartEntityQueryByType maps the building category to the main object: 1 to 0x12, 2 to 0x13, 0x1d to 0xfd, 0x16 to 0x120 (sim.c:743).
 
 ### [Family number counters](machines/game-core/gm-family-id-counters.md)
 
@@ -4590,7 +4590,7 @@ instruction, and edition differences.
 
 ### [Game clock and season](machines/game-core/gm-game-clock.md)
 
-- The clients use gm_AddTime with two while loops (sim.c:1298..1305). SERVER divides once and loops over the carry (sim.c:1260..1273), SERVERDE uses a loop for the carry and one division for the borrow (sim.c:1242..1251). All three give the same result.
+- The clients use gm_AddTime with two while loops (sim.c:1304..1311). SERVER divides once and loops over the carry (sim.c:1266..1279), SERVERDE uses a loop for the carry and one division for the borrow (sim.c:1248..1257). All three give the same result.
 - Seconds and minutes are assumed non-negative by the code: the C remainder of a negative sum stays negative.
 - gm_GetSeason and gm_PackGameTime in spiel.c (lines 217 and 252) are compiled for the servers only. The clients link their own copies from gm_GetSeason.c (GOLDTL 0x00500e20) and gm_PackGameTime.c (GOLDTL 0x00500d60), both EXACT in all three client editions; their bodies are statement for statement the same as the server ones (year % 4, and year + 0x578 with month season * 3 + 1).
 - gm_DaytimeMinutesBetween (spiel.c:6870) counts only the minutes between 06:00 and 23:00 of each round: 360 and 1380 are the clamps and 1020 is one full day. This is the working day used for durations.
@@ -5266,7 +5266,7 @@ instruction, and edition differences.
 - The sweep visits 32 slots per call and then sets the cursor g_6f2f78 to (last + 1) mod 768, so it advances by 33 and skips one slot per call; when the window reaches slot 768 it stops there and the cursor becomes 1, skipping slot 0. The skipped slots shift from pass to pass, so every character is still reached, roughly every 23 calls but not at a fixed interval.
 - The whole function is skipped while the word at g_6f25b8 is 0x300 or more.
 - An object is timed when its entry in gm_SpecialObjectOffers (offer_tables.c:26, 66 entries, looked up by gm_LookupSpecialObject) has a positive second field. 39 entries do, with 90 to 8640 minutes: 0x155, 0x157, 0x159 to 0x15d, 0x15f, 0x165, 0x166, 0x16b, 0x16f, 0x171, 0x177 (180), 0x178 (180), 0x17b to 0x17d, 0x22a, 0x22c, 0x22e, 0x297, 0x299 (90), 0x29a to 0x29c, 0x2b3 to 0x2b7, 0x2b9, 0x2ba, 0x2be, 0x2c0, 0x2c1, 0x2c4 to 0x2c6. The other 26 have 0 and are never timed.
-- Object 0x178 (table entry offer_tables.c:55: 180 minutes, crime kind 24, text 0x1060, effect gm_UseSmokeOrUnkendunkEffect) sets mask 0x20 of the 2-byte field +0x5a on a building the user picks on the city map (gm_UseSmokeOrUnkendunkEffect.c:144, GoldTL 0x005dc8f7) and clears it here on expiry. Object 0x178 is the Stink Bomb (Unkendunk), read from the object prototype data and the game's text data; text 0x1060 is its use explanation, which says a bomb placed at a competitor's business has a 33 percent chance to drive all employees out. Flag 0x20 therefore marks the stinking building. The reader is he_RunProduktion (test at GoldTL 0x00571e16): while the flag is set and object 0x178 is still active on the building (gm_HasActiveSpecialObjectOnEntity), production runs at half rate (factor 0.5 at 0x00571e3a). The same use also sends actions 0x76 and 0x77 for the building (gm_UseSmokeOrUnkendunkEffect.c:120-138): 0x76 is the smoke effect and 0x77 sends home the staff who are inside, each on a random draw above 0.5 (maintainer's reading, not traced here).
+- Object 0x178 (table entry offer_tables.c:55: 180 minutes, crime kind 24, text 0x1060, effect gm_UseSmokeOrUnkendunkEffect) sets mask 0x20 of the 2-byte field +0x5a on a building the user picks on the city map (gm_UseSmokeOrUnkendunkEffect.c:146, GoldTL 0x005dc8f7) and clears it here on expiry. Object 0x178 is the Stink Bomb (Unkendunk), read from the object prototype data and the game's text data; text 0x1060 is its use explanation, which says a bomb placed at a competitor's business has a 33 percent chance to drive all employees out. Flag 0x20 therefore marks the stinking building. The reader is he_RunProduktion (test at GoldTL 0x00571e16): while the flag is set and object 0x178 is still active on the building (gm_HasActiveSpecialObjectOnEntity), production runs at half rate (factor 0.5 at 0x00571e3a). The same use also sends actions 0x76 and 0x77 for the building (gm_UseSmokeOrUnkendunkEffect.c:120-140): 0x76 is the smoke effect and 0x77 sends home the staff who are inside, each on a random draw above 0.5 (maintainer's reading, not traced here).
 
 ### [Title rank advance](machines/game-rules/title-rank-advance.md)
 

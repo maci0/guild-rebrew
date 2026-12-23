@@ -1231,7 +1231,7 @@ Game functions cited as the source of a machine.
 | `d2_RunSeanceItemsDialog` | [Seance result dialog: item](machines/ui/ui-d2-seance-items-dialog.md) | source | RELOC |
 | `d2_RunSeanceMenu` | [Seance menu loop](machines/ui/ui-d2-seance-menu.md) | source | RELOC |
 | `d2_RunSeanceTreasureDialog` | [Seance result dialog: treasure](machines/ui/ui-d2-seance-treasure-dialog.md) | source | RELOC |
-| `d2_RunSellGebaeudeDialog` | [Gebaeude purchase offer dialog](machines/ui/ui-d2-sell-gebaeude-dialog.md) | native | SIZE_MISMATCH |
+| `d2_RunSellGebaeudeDialog` | [Gebaeude purchase offer dialog](machines/ui/ui-d2-sell-gebaeude-dialog.md) | native | RELOC |
 | `d2_RunSocialActionsHud` | [Social actions HUD loop](machines/ui/ui-d2-social-actions-hud.md) | source | RELOC |
 | `d2_RunSoeldnerbuchDialog` | [Soeldnerbuch dialog](machines/ui/ui-d2-soeldnerbuch-dialog.md) | native | RELOC |
 | `d2_RunSoeldnerbuchDialog` | [Soeldnerbuch row state](machines/ui/ui-d2-soeldnerbuch-dialog-row.md) | native | RELOC |
@@ -2764,8 +2764,8 @@ Game functions cited as the source of a machine.
 | `he_StartCourtship` | [Werbung (courtship) action 0x41](machines/actions/action-courtship.md) | source | RELOC |
 | `he_StartCourtTrial` | [Action 0x2c (HE_PROZESS) court trial filing](machines/actions/action-0x2c-prozess.md) | source | RELOC |
 | `he_StartCourtTrial` | [Court trial: create decision (kind 0x2c)](machines/actions/he-start-court-trial.md) | source | RELOC |
-| `he_StartDeathPact` | [Death pact: create decision (kind 0x8a)](machines/actions/he-start-death-pact.md) | native | NEAR_MATCHING |
-| `he_StartDeathPact` | [Pakt mit dem Tod (death pact) collector walk, action 0x8a](machines/actions/action-death-pact.md) | native | NEAR_MATCHING |
+| `he_StartDeathPact` | [Death pact: create decision (kind 0x8a)](machines/actions/he-start-death-pact.md) | native | SIZE_MISMATCH |
+| `he_StartDeathPact` | [Pakt mit dem Tod (death pact) collector walk, action 0x8a](machines/actions/action-death-pact.md) | native | SIZE_MISMATCH |
 | `he_StartDeathPactPrompt` | [Pakt mit dem Tod (death pact) payment prompt, action 0x8b](machines/actions/action-death-pact-prompt.md) | source | RELOC |
 | `he_StartDuellChallenge` | [Erpressung (blackmail), kind 0x45 (HE_ERPRESSUNG)](machines/actions/action-duell-challenge.md) | source | RELOC |
 | `he_StartDuellCutscene` | [Beleidigung (insult) and duel, kind 0x47 (HE_BELEIDIGUNG)](machines/actions/action-duell-cutscene.md) | source | RELOC |

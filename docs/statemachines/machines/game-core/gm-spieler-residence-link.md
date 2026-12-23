@@ -48,10 +48,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No home | move-in | `has_room` | Has a home | The citizen moves into a house with a free place. | `residents++` |  | `sim.c:593` |
-| 1 | No home | move-in |  | No home | The house is full, nothing changes. |  |  | `sim.c:586` |
-| 2 | Has a home | move-in | `has_room` | Has a home | The citizen moves house. The old house loses a resident and the new one gains one. |  |  | `sim.c:587` |
-| 3 | Has a home | move-in |  | Has a home | The new house is full, the citizen stays. |  |  | `sim.c:586` |
+| 0 | No home | move-in | `has_room` | Has a home | The citizen moves into a house with a free place. | `residents++` |  | `sim.c:599` |
+| 1 | No home | move-in |  | No home | The house is full, nothing changes. |  |  | `sim.c:592` |
+| 2 | Has a home | move-in | `has_room` | Has a home | The citizen moves house. The old house loses a resident and the new one gains one. |  |  | `sim.c:593` |
+| 3 | Has a home | move-in |  | Has a home | The new house is full, the citizen stays. |  |  | `sim.c:592` |
 | 4 | No home | spawn-at |  | Has a home | A person created in a category 1 building lives there from the start. The resident counter is not raised on this path. |  |  | `spiel.c:5902` |
 | 5 | No home | set-wohnsitz | `is_house && !has_room` | No home | The house is full, so the command is refused with the log line "Residence is full" and nothing changes. |  |  | `command.c:6476` |
 | 6 | Has a home | set-wohnsitz | `is_house && !has_room` | Has a home | The new house is full, so the command is refused and the character keeps his home. |  |  | `command.c:6476` |

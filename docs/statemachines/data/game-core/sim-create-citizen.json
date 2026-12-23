@@ -123,14 +123,14 @@
       "event": "step",
       "guard": "(flags & 1) != 0",
       "doc": "The citizen is to be a child of residents.",
-      "src": "sim.c:847"
+      "src": "sim.c:853"
     },
     {
       "from": "start",
       "to": "direct-alloc",
       "event": "step",
       "doc": "The citizen is to be generated from scratch.",
-      "src": "sim.c:858"
+      "src": "sim.c:864"
     },
     {
       "from": "from-parents",
@@ -141,7 +141,7 @@
         "sim_FindAndMatchParents"
       ],
       "doc": "Both parents were found but no character slot is free. When no parents are found the routine does not fail: sim_FindAndMatchParents returns 0, and slot 0 takes the other exits as if it were the new child.",
-      "src": "sim.c:849"
+      "src": "sim.c:855"
     },
     {
       "from": "from-parents",
@@ -152,7 +152,7 @@
         "sim_FindAndMatchParents"
       ],
       "doc": "The child exists and the caller wants a specific job for it.",
-      "src": "sim.c:852"
+      "src": "sim.c:858"
     },
     {
       "from": "from-parents",
@@ -163,7 +163,7 @@
         "sim_FindAndMatchParents"
       ],
       "doc": "The child exists and is to appear in a building.",
-      "src": "sim.c:919"
+      "src": "sim.c:925"
     },
     {
       "from": "from-parents",
@@ -176,7 +176,7 @@
         "sim_FindAndMatchParents"
       ],
       "doc": "The child is born and needs no special job or place.",
-      "src": "sim.c:873"
+      "src": "sim.c:879"
     },
     {
       "from": "override-role",
@@ -184,7 +184,7 @@
       "event": "step",
       "guard": "(flags & 4) != 0 && is_client",
       "doc": "Job set, the figure is to appear in a building.",
-      "src": "sim.c:919"
+      "src": "sim.c:925"
     },
     {
       "from": "override-role",
@@ -194,7 +194,7 @@
         "ret = 1"
       ],
       "doc": "The child has the requested job and is returned.",
-      "src": "sim.c:873"
+      "src": "sim.c:879"
     },
     {
       "from": "direct-alloc",
@@ -205,7 +205,7 @@
         "gm_AllocSpieler"
       ],
       "doc": "The town is full: no free character slot is left for a new person.",
-      "src": "sim.c:870"
+      "src": "sim.c:876"
     },
     {
       "from": "direct-alloc",
@@ -216,7 +216,7 @@
         "gm_AllocSpieler"
       ],
       "doc": "The person exists and is to appear in a building.",
-      "src": "sim.c:919"
+      "src": "sim.c:925"
     },
     {
       "from": "direct-alloc",
@@ -229,7 +229,7 @@
         "gm_AllocSpieler"
       ],
       "doc": "The new person lives in the town and needs no special place.",
-      "src": "sim.c:873"
+      "src": "sim.c:879"
     },
     {
       "from": "spawn",
@@ -243,11 +243,11 @@
         "init_SpawnBuildingCharacter"
       ],
       "doc": "The figure stands in the building, if a building was given and it has a main object.",
-      "src": "sim.c:924"
+      "src": "sim.c:930"
     }
   ],
   "notes": [
-    "The server version ignores its workplace argument and bit 2 (sim.c:845).",
+    "The server version ignores its workplace argument and bit 2 (sim.c:851).",
     "sim_FindAndMatchParents returns 0 when it finds no mother or no father (sim.c:316, sim.c:345, sim.c:416, sim.c:447), and the callers test only for 0xffff. The record of slot 0 is then returned as the new citizen, and with bit 1 set its worker role and occupation are overwritten.",
     "Clients allocate through gm_AllocClientSpieler, GOLD through gm_AllocClientSpieler (sim.c). The flag handling is the same in all three bodies.",
     "GoldTL reachability: the only direct caller of sim_CreateCitizenClient passes flags 6 at 0x004cbe8f. The parent branch requires bit 0 (0x00500585), so GoldTL employment bypasses it."
