@@ -52,16 +52,16 @@ void ai_CalcMeisterWache(Master47de* master)
 {
 	char msg[0xf8];
 	char buf[0x400];
-	register int seen;
 	register int count;
 	register ENTITY_SLOT* meister;
+	int action;
 	BUILDING_RECORD* bld;
 	char* p;
 	register char* res;
 	char* cand;
 	register char* it;
 	volatile char* name;
-	int action;
+	register int seen;
 	unsigned char kind;
 	volatile int dist;
 	int idx1;
@@ -358,7 +358,7 @@ check:
 				}
 				if ((*(unsigned short*) p != 0xffff) && (*(int*) (p + 0x16c) == meister->home_building.s32) &&
 					(*(unsigned char*) (p + 0x165) != 0) && (*(int*) (p + 0x17c) == 0) && (*(int*) (p + 0x184) != 0) &&
-					(*(int*) (*(int*) (p + 0x16c) + 1) == *(int*) (*(int*) (p + 0x184) + 0x2c))) {
+					(*(int*) (*(int*) (p + 0x184) + 0x2c) == *(int*) (*(int*) (p + 0x16c) + 1))) {
 					j = *(int*) (p + 4);
 					*(int*) (msg + 0x58) = j;
 					n++;

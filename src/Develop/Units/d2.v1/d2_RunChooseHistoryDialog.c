@@ -152,7 +152,7 @@ int d2_RunChooseHistoryDialog(void)
 		if (io_RightButtonReleased || io_LastKeyScancode == 1) {
 			d2_DialogCloseRequested = 1;
 		}
-		if (d2_DialogButtonAction == HISTORY_ACCEPT_ACTION || io_LastKeyScancode == 0x1c || v2 || retry) {
+		if (v2 || d2_DialogButtonAction == HISTORY_ACCEPT_ACTION || io_LastKeyScancode == 0x1c || retry) {
 			if (!v2) {
 				if (d2_CurrentElementId == firstOption) {
 					hst_SetHistoryScrollModeFlag(1);

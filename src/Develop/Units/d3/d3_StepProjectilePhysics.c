@@ -51,7 +51,7 @@ int d3_StepProjectilePhysics(D3_PROJECTILE_ENTRY* obj)
 			   d3_ProjectileTimeScale) *
 			  flt_1_2) *
 			 flt_0_5;
-		gy = (((((obj->velocityY > 0.0) ? flt_1_0 : flt_neg_1_0) * ((obj->f_50 * obj->velocityY) * obj->velocityY)) *
+		gy = (((((obj->velocityY > 0.0f) ? flt_1_0 : flt_neg_1_0) * ((obj->f_50 * obj->velocityY) * obj->velocityY)) *
 			   d3_ProjectileTimeScale) *
 			  flt_1_2) *
 			 flt_0_5;

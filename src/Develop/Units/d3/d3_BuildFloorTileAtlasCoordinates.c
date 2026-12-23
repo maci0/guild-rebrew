@@ -137,7 +137,7 @@ void d3_BuildFloorTileAtlasCoordinates(float* output)
 
 		d3_BuildEulerRotationMatrix(angle3, matrix);
 
-		prod1 = matrix[8] * 0.0f;
+		prod1 = matrix[8] * 0.0;
 		out[4] = x3;
 		out[5] = y3;
 		sum1 = prod1 + matrix[4] + matrix[0];

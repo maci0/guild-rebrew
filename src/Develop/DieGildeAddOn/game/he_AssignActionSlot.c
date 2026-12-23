@@ -332,10 +332,10 @@ void he_AssignActionSlot(BUILDING_RECORD* activeRec, char* sceneObj, int index, 
 			strcpy((char*) rec + 0x70, "sv_ChangePlayerHE");
 			rec = (ACTION_CONTEXT_REC*) ch_CreateAction(slot->ptr_184, 0x39, contextIdx);
 			strcpy((char*) rec + 0x70, "sv_ChangePlayerHE");
-			obj = ((ACTION_CONTEXT_REC*) slot->ptr_184)->object;
-			if (obj != -1) {
+			cls = ((ACTION_CONTEXT_REC*) slot->ptr_184)->object;
+			if (cls != -1) {
 				prev = old;
-				old = evt_FindScriptById(obj);
+				old = evt_FindScriptById(cls);
 				if (old != 0) {
 					evt_RequestScriptExit(old);
 				}
@@ -368,7 +368,7 @@ void he_AssignActionSlot(BUILDING_RECORD* activeRec, char* sceneObj, int index, 
 		case 21:
 		case 140:
 			gm_CountBuildingWorkers((char*) old);
-			if (he_CountActionActors((char*) old) <= 0) {
+			if (he_CountActionActors((char*) old) < 1) {
 				*(pos14_7f4c00*) (old + 0x52) = gm_GameTime;
 				cm_SendSetHE(-1, (char*) old);
 			}
@@ -377,7 +377,7 @@ void he_AssignActionSlot(BUILDING_RECORD* activeRec, char* sceneObj, int index, 
 		case 73:
 		case 117:
 		case 161:
-			if (he_CountActionActors((char*) old) <= 0) {
+			if (he_CountActionActors((char*) old) < 1) {
 				cm_SendSetHE(-1, (char*) old);
 			}
 			break;

@@ -152,7 +152,7 @@ char d3_RenderSkyLayer(char* dome, char* layer)
 									   << 8 |
 								   ((unsigned char*) dome)[8];
 		}
-		xstep = (float) (*(int*) SKY_VIEW_RIGHT - d3_ViewportRect[0]) * 0.1428571492433548f;
+		xstep = 0.1428571492433548f * ((float) (*(int*) SKY_VIEW_RIGHT - d3_ViewportRect[0]));
 		ystep = (float) (*(int*) SKY_VIEW_BOTTOM - *(int*) SKY_VIEW_TOP) * 0.2f;
 		obj = *(void**) dome;
 		(*(void(__stdcall**)(void*, int, int, void**, int))(*(int*) obj + 0x2c))(

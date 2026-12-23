@@ -24,13 +24,13 @@ int d3_StepProjectileHeun(D3_PROJECTILE_ENTRY* obj)
 {
 	float pf[3];
 	float step;
-	float f[3];
 	float inv;
-	float q[3];
+	float f[3];
 	float m[3];
 	float r[3];
 	float t[3];
 	float v[3];
+	float q[3];
 	float a[3];
 	float d[3];
 	float h;
@@ -100,8 +100,8 @@ int d3_StepProjectileHeun(D3_PROJECTILE_ENTRY* obj)
 		a[2] = t[2] + m[2];
 		a[0] *= 0.5f;
 		a[1] = t[1] + m[1];
-		a[1] *= 0.5f;
 		a[2] *= 0.5f;
+		a[1] *= 0.5f;
 		obj->velocityX = a[0] + obj->velocityX;
 		d[0] = obj->velocityX;
 		obj->velocityY = a[1] + obj->velocityY;
@@ -109,7 +109,7 @@ int d3_StepProjectileHeun(D3_PROJECTILE_ENTRY* obj)
 		obj->velocityZ = a[2] + obj->velocityZ;
 		d[2] = obj->velocityZ;
 		pf[0] = pf[0] + ((d[0] * 39.37008f) * flt_inv_148);
-		pf[1] = ((d[1] * 39.37008f) * flt_inv_148) + pf[1];
+		pf[1] += (d[1] * 39.37008f) * flt_inv_148;
 		pf[2] = pf[2] + ((d[2] * 39.37008f) * flt_inv_148);
 		if (d3_TraceTerrainSegment(map, (float*) (((char*) obj) + 0x30), pf, ox, oy, &nx, &ny) == 0 ||
 			obj->f_64.u32 <= 0x32) {

@@ -1042,12 +1042,6 @@
     "reason": "Arms the fighters of an ambush: stores the mode at +0x110 and, for mode 1 (two items 0x156) or modes 2 and 3 (items 0x158 and 0x160), fills free fighter slots from gm_DuelistEquippedItems, consumes the items, takes their health cost and sets byte +0x83."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_EstimateActionCompletion.c",
-    "verdict": "part-of",
-    "machine": "meisterpruefung-trigger",
-    "reason": "GOLD twin of gm_CalcActionCompletionTime (NEAR_MATCHING): returns the completed fraction of the training for the next grade and its completion time."
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/gm_EstimateEntityDeathAge.c",
     "verdict": "stateless",
     "reason": "Estimates the age at which a person dies from his health decay values, used by the AI office application."

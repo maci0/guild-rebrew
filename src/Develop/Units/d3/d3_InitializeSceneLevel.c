@@ -24,9 +24,9 @@ char d3_InitializeSceneLevel(D3_UNIVERSE_VIEW_GOLD* level)
 		return 0;
 	}
 	camera = d3_SpawnObject(3, str_MegaCam);
+	*(char**) (((char*) level) + 0x8c) = 0;
 	*(char**) (((char*) level) + 0x90) = 0;
 	*(char**) (((char*) level) + 0x94) = (char*) 0xc3800000;
-	*(char**) (((char*) level) + 0x8c) = 0;
 	d3_SetNodePosition(camera, (float*) (((char*) level) + 0x8c));
 	*(char**) (((char*) level) + 0x9c) = 0;
 	*(char**) (((char*) level) + 0x98) = 0;

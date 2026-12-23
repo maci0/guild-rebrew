@@ -107,10 +107,10 @@ void d2_EnterGebaeudeInterior(unsigned char* building)
 	saved.position_y = *(int*) &d3_SavedCameraPosY;
 	saved.position_z = *(int*) &d3_SavedCameraPosZ;
 	saved.rotation_x = *(int*) &d3_CameraTargetRotation;
-	saved.rotation_y = *(int*) &d3_CameraTargetRotY;
-	saved.rotation_z = *(int*) &d3_CameraTargetRotZ;
 	*(int*) STEP_NAME_START = *(int*) NORMAL_STEP_NAME_START;
+	saved.rotation_z = *(int*) &d3_CameraTargetRotZ;
 	*(int*) STEP_NAME_SUFFIX = *(int*) NORMAL_STEP_NAME_SUFFIX;
+	saved.rotation_y = *(int*) &d3_CameraTargetRotY;
 	*(unsigned char*) STEP_NAME_TERMINATOR = *(unsigned char*) NORMAL_STEP_NAME_TERMINATOR;
 	context_index = init_AllocateGebaeudeSceneSlot(buildingPtr);
 	context_offset = context_index * SCENE_CONTEXT_STRIDE;

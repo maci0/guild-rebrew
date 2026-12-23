@@ -180,7 +180,7 @@ void ai_StartMeisterProduction(Master47de* master)
 				}
 				rec = (PRODUCTION_GOODS_RECORD*) ((char*) ai_ProductionGoodsPlans + i * 0x58);
 				val = (int) ((Craft*) craft)->x1c;
-				if (ai_ProductionGoodsPlans[i].min_1 > val) {
+				if (val < ai_ProductionGoodsPlans[i].min_1) {
 					break;
 				}
 				val = (int) ((Craft*) craft)->x1d;

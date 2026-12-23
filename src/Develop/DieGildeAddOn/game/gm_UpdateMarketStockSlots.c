@@ -96,7 +96,7 @@ void gm_UpdateMarketStockSlots(int player)
 		p = s;
 		n = 0x55;
 		do {
-			rec = *(Slot*) s;
+			rec = *(Slot*) p;
 			ent = (OBJECT_INSTANCE*) gm_QueryEntities(*(int*) (gm_MarketEntity + 0x5d), 1, 0, p->target_id);
 			if (ent != 0) {
 				ent2 = gm_QueryEntities(ent->children, 1, 0, 0xff);

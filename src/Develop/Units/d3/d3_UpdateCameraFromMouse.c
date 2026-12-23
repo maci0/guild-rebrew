@@ -105,14 +105,14 @@ int d3_UpdateCameraFromMouse(void)
 	Vec4 d;
 	Vec3 rotation;
 	Vec4 pos;
-	float transformMatrix[16];
+	float ang;
 	int dt;
-	int n;
+	float t2;
 	int ret;
 	float f;
-	float ang;
 	float t;
-	float t2;
+	int n;
+	float transformMatrix[16];
 	char* ent;
 	D3_CAMERA_VIEW* cam;
 
@@ -164,11 +164,11 @@ L2:
 L4:
 	if (d3_CamOrbitDragActive != 0) {
 		d3_CamOrbitDragActive = 0;
-		d3_CamDragLastMouseY = s902;
 		n = s902 - d3_CamOrbitAnchorY;
-		d2_MouseRightBoundary = 0x7d00;
-		d2_MouseBottomBoundary = 0x7d00;
 		d3_CamOrbitStartHeightFrac = d3_CamOrbitStartHeightFrac + n * 0.004;
+		d2_MouseRightBoundary = 0x7d00;
+		d3_CamDragLastMouseY = s902;
+		d2_MouseBottomBoundary = 0x7d00;
 		d3_CamDragLastMouseX = io_PolledCursorState;
 		io_MouseLeftBound = -0x7d00;
 		d2_MouseTopBoundary = -0x7d00;
@@ -315,7 +315,7 @@ predict:
 	if (CompareVector3WithinTolerance(&d3_CamLastTrackedPosX, (float*) &v, 0.1f) == 0) {
 		if (*(int*) ((char*) d3_ActiveScene + 0xb0) != 0) {
 			ent = *(char**) ((char*) d3_ActiveScene + 0xb0);
-			t = *(float*) ent + *(float*) (ent + 0x10) * flt_20_0;
+			t = *(float*) ent + flt_20_0 * (*(float*) (ent + 0x10));
 			if (v.x < t) {
 				v.x = t;
 			}

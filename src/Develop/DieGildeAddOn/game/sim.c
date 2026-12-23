@@ -1365,13 +1365,15 @@ int gm_GetElapsedMinutes(Time* start, Time* end)
 }
 #endif
 
-#if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
+#if !defined(REBREW_SERVER)
 /* Entity slot table viewed as entity records. */
 #define SIM_ENTITY(i) (((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[i])
 
 /* ADDRESS: GOLDTL 0x00507540 */
+/* ADDRESS: GOLD 0x00504510 */
 /* ADDRESS: GOLDDETL 0x004f26e0 */
-float gm_CalcActionCompletionTime(int entity_slot_index, Time* completion_time)
+/* ADDRESS: GOLDDE 0x00504510 */
+float gm_CalcActionCompletionTime(int entity_slot_index, int* completion_time)
 {
 	int opposite_stat_index;
 	int mapped_stat_range;
@@ -1438,7 +1440,7 @@ float gm_CalcActionCompletionTime(int entity_slot_index, Time* completion_time)
 			ratio = n / fd;
 			gm_AddTime(&duration_time, gm_GameTime.a * 24 + current_hour, 0, 0);
 			gm_AddTime(&duration_time, -current_hour - d * 24, 0, 0);
-			*completion_time = duration_time;
+			*(Time*) completion_time = duration_time;
 			return ratio;
 		}
 	}

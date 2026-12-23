@@ -95,9 +95,9 @@ int d3_CreateSceneTexture(
 		p[0x17] = 0;
 		p[0x16] = 0;
 		p[0x15] = 0;
-		flags->pad01 = 0;
 		flags->locked = flagBit0;
 		flags->frame_delay = frameDelay;
+		flags->pad01 = 0;
 		flags->alternate_format = (mipFlag != 0 && *(int*) 0xfe79c4 == 0) ? 0 : 1;
 		flags->mipmapped = noMipmaps == 0;
 		bpp = flags->alternate_format ? *(int*) 0xfe79e8 : *(int*) 0xfe79c0;
