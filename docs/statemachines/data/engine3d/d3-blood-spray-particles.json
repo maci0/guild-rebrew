@@ -84,7 +84,7 @@
       ],
       "returns": "0",
       "doc": "The last drop fell out of view and nobody asked for more: the spray is over.",
-      "src": "d3_UpdateBloodSprayParticles.c:80"
+      "src": "d3_UpdateBloodSprayParticles.c:82"
     },
     {
       "from": "spraying",
@@ -98,7 +98,7 @@
       ],
       "returns": "1",
       "doc": "Enough slots are free, so every free slot among the first burst-size slots is launched as a new drop with a random direction, and the request is cleared.",
-      "src": "d3_UpdateBloodSprayParticles.c:84"
+      "src": "d3_UpdateBloodSprayParticles.c:86"
     },
     {
       "from": "spraying",
@@ -109,7 +109,7 @@
       ],
       "returns": "1",
       "doc": "Drops are still flying, or a burst is requested but too few slots are free yet. The request stays pending.",
-      "src": "d3_UpdateBloodSprayParticles.c:114"
+      "src": "d3_UpdateBloodSprayParticles.c:116"
     }
   ],
   "notes": [

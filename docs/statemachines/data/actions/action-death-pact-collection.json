@@ -139,7 +139,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunDeathPactCollection.c:52",
+      "src": "he_RunDeathPactCollection.c:53",
       "doc": "The debtor no longer exists, so there is nobody to collect from and the action is dropped."
     },
     {
@@ -156,7 +156,7 @@
         "he_FreeAction"
       ],
       "doc": "The debtor has enough money and pays, so nobody has to die. cm_RequestMoveCredits(-1, owner id, g_773d75, amount) takes the amount from the debtor and gives it to nobody.",
-      "src": "he_RunDeathPactCollection.c:31"
+      "src": "he_RunDeathPactCollection.c:32"
     },
     {
       "from": "s0",
@@ -171,7 +171,7 @@
         "he_FreeAction"
       ],
       "doc": "The debtor cannot pay, so his living children die: each resolvable child id at owner +0x68 gets gm_ApplyEntityHealthDelta(index, -1001).",
-      "src": "he_RunDeathPactCollection.c:40"
+      "src": "he_RunDeathPactCollection.c:41"
     },
     {
       "from": "s0",
@@ -185,7 +185,7 @@
         "he_FreeAction"
       ],
       "doc": "The debtor cannot pay and has no living children: he takes the -1001 delta himself.",
-      "src": "he_RunDeathPactCollection.c:47"
+      "src": "he_RunDeathPactCollection.c:48"
     },
     {
       "from": "sm2",
@@ -198,7 +198,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunDeathPactCollection.c:52",
+      "src": "he_RunDeathPactCollection.c:53",
       "doc": "The debtor no longer exists, so the action is dropped."
     },
     {
@@ -214,7 +214,7 @@
         "he_FreeAction"
       ],
       "doc": "A cancelled record still collects: the handler runs the same path for any state from -2 to 0.",
-      "src": "he_RunDeathPactCollection.c:31"
+      "src": "he_RunDeathPactCollection.c:32"
     },
     {
       "from": "sm2",
@@ -228,7 +228,7 @@
         "gm_ApplyEntityHealthDelta",
         "he_FreeAction"
       ],
-      "src": "he_RunDeathPactCollection.c:40",
+      "src": "he_RunDeathPactCollection.c:41",
       "doc": "Death takes its due from the family: every listed child of the debtor receives a lethal health loss."
     },
     {
@@ -242,12 +242,12 @@
         "gm_ApplyEntityHealthDelta",
         "he_FreeAction"
       ],
-      "src": "he_RunDeathPactCollection.c:47",
+      "src": "he_RunDeathPactCollection.c:48",
       "doc": "The debtor has no living children listed, so the debtor receives the lethal health loss."
     }
   ],
   "notes": [
-    "The handler returns without doing anything when action_state < -2 or > 0 (he_RunDeathPactCollection.c:19-24). No writer of such a value was found in the files read, so those states are not modelled.",
+    "The handler returns without doing anything when action_state < -2 or > 0 (he_RunDeathPactCollection.c:20-25). No writer of such a value was found in the files read, so those states are not modelled.",
     "On the health penalty path he_FreeAction is called twice (lines 48 and 51). The second call runs on the zeroed record and decrements he_ActiveActionCount a second time.",
     "The 0x8e request is created by the third seance, d2_RunSeanceTreasureDialog (GOLDTL 0x0058e790, RELOC): it credits the player with a quarter of his wealth (0x0058e813, factor 0.25) clamped to 160000 (0x27100) .. 800000 (0xc3500) through cm_RequestMoveCredits (0x0058e8cd) and requests action 0x8e with the same amount (0x0058e8f2). See ui-d2-seance-treasure-dialog.",
     "GOLDDETL 0x0055ffe0 is the same function. No GOLD row exists in the function table."

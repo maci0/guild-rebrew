@@ -134,7 +134,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `lc_GebaeudeAusrichten` | native disassembly | SIZE_MISMATCH | GOLDTL `0x005988b0` | [`lc_GebaeudeAusrichten.c`](../../../../src/Develop/DieGildeAddOn/game/lc_GebaeudeAusrichten.c) |
+| `lc_GebaeudeAusrichten` | native disassembly | RELOC | GOLDTL `0x005988b0` | [`lc_GebaeudeAusrichten.c`](../../../../src/Develop/DieGildeAddOn/game/lc_GebaeudeAusrichten.c) |
 
 ## Notes
 

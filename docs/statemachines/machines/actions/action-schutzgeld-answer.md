@@ -54,8 +54,8 @@ stateDiagram-v2
 | 3 | -1 Unset | demand-npc | `coin == 1` | 1 Pays | A computer owner who did not give in outright still pays when the coin flip comes up 1. |  |  | `0x00553729` |
 | 4 | -1 Unset | demand-npc |  | 0 Refused | The coin flip comes up 0 and the computer owner refuses to pay. |  |  | `0x00553729` |
 | 5 | -1 Unset | demand-player |  | 2 No answer / already protected | Default while the dialog is open. |  |  | `0x005537f8` |
-| 6 | 2 No answer / already protected | dialog-pay |  | 1 Pays | The human owner pressed the pay button in the Schutzgeld dialog. The dialog itself already sets building bit 0x100 and transfers the demand, and state 3 then transfers it a second time (see action-schutzgeld). |  |  | `he_RunSchutzgeldDialog.c:87` |
-| 7 | 2 No answer / already protected | dialog-refuse |  | 0 Refused | The human owner pressed the refuse button in the Schutzgeld dialog. |  |  | `he_RunSchutzgeldDialog.c:104` |
+| 6 | 2 No answer / already protected | dialog-pay |  | 1 Pays | The human owner pressed the pay button in the Schutzgeld dialog. The dialog itself already sets building bit 0x100 and transfers the demand, and state 3 then transfers it a second time (see action-schutzgeld). |  |  | `he_RunSchutzgeldDialog.c:95` |
+| 7 | 2 No answer / already protected | dialog-refuse |  | 0 Refused | The human owner pressed the refuse button in the Schutzgeld dialog. |  |  | `he_RunSchutzgeldDialog.c:112` |
 
 ## Events
 
@@ -80,7 +80,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `he_InitSchutzgeld` | C source | RELOC | GOLDTL `0x00553420` | [`he_InitSchutzgeld.c`](../../../../src/Develop/DieGildeAddOn/game/he_InitSchutzgeld.c) |
-| `he_RunSchutzgeld` | native disassembly | NEAR_MATCHING | GOLDTL `0x00553490` | [`he_RunSchutzgeld.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunSchutzgeld.c) |
+| `he_RunSchutzgeld` | native disassembly | RELOC | GOLDTL `0x00553490` | [`he_RunSchutzgeld.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunSchutzgeld.c) |
 | `he_RunSchutzgeldDialog` | C source | RELOC | GOLDTL `0x00553110` | [`he_RunSchutzgeldDialog.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunSchutzgeldDialog.c) |
 
 ## Notes

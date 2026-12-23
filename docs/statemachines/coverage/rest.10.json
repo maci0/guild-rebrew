@@ -1648,5 +1648,68 @@
     "verdict": "part-of",
     "machine": "d3-gold-face-batch-render",
     "reason": "GOLD object render callback: updates the +0x210 visibility and LOD bits, draws or schedules the object, and queues its visible faces with sort keys into the render queue."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_AllocMaterialClipBuffer.c",
+    "verdict": "stateless",
+    "reason": "Builds the clipping planes of a mirror face from the visible outline and the view frustum; no state is kept."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ApplyLightFlicker.c",
+    "verdict": "part-of",
+    "machine": "d3-light-flicker",
+    "reason": "GOLD applies the flicker strength between the start and target value to the vertex colours and starts the next period."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_BlitWeightedFloorRows16NoMMX.c",
+    "verdict": "stateless",
+    "reason": "Writes one weighted 16 bit floor tile; no state is kept."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_CollectFlaggedObjectCallback.c",
+    "verdict": "stateless",
+    "reason": "Visitor callback: appends flagged objects to a list of four."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_CreateOutline.c",
+    "verdict": "stateless",
+    "reason": "Orders points into a polygon outline; no state is kept."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_IsMirroredObjectVisible.c",
+    "verdict": "stateless",
+    "reason": "Tests the mirrored bounding box of an object against the clipping planes; no state is kept."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_RenderSortedTrianglesHW.c",
+    "verdict": "part-of",
+    "machine": "d3-gold-face-batch-render",
+    "reason": "Draws the sorted faces first to last, one vertex buffer batch per texture."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_RenderSortedTrianglesSW.c",
+    "verdict": "stateless",
+    "reason": "Draws the sorted faces last to first with the software rasterizer; the rasterizer is chosen per face."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_SetupShadowLeftEdgeStep.c",
+    "verdict": "stateless",
+    "reason": "Computes the start value and step of one shadow edge; no state is kept."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_TransformMorphNormalsToView.c",
+    "verdict": "stateless",
+    "reason": "Rotates the normals of a morph frame into view space; no state is kept."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_UpdateAnimatedObjectLighting.c",
+    "verdict": "stateless",
+    "reason": "Recomputes the vertex colours of an animated object from the ambient and point lights; no state is kept."
+  },
+  {
+    "file": "src/Develop/Units/dd_vesa/dd_InitDisplayMode.c",
+    "verdict": "part-of",
+    "machine": "dd-gold-display-mode-setup",
+    "reason": "Sets the GOLD display mode and creates its surfaces."
   }
 ]

@@ -67,7 +67,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunBorrowerKrediteDialog` | native disassembly | NEAR_MATCHING | GOLDTL `0x005a4960` | [`d2_RunBorrowerKrediteDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunBorrowerKrediteDialog.c) |
+| `d2_RunBorrowerKrediteDialog` | native disassembly | RELOC | GOLDTL `0x005a4960` | [`d2_RunBorrowerKrediteDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunBorrowerKrediteDialog.c) |
 
 ## Notes
 

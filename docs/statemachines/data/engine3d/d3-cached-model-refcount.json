@@ -137,14 +137,14 @@
         "d3_AddRefTexture"
       ],
       "doc": "An object attaches the cached model: it copies the model texture set (raising each texture reference) and the model count rises by one, so this object holds its own reference.",
-      "src": "d3_AttachModelPart.c:161"
+      "src": "d3_AttachModelPart.c:371"
     },
     {
       "from": "absent",
       "to": "absent",
       "event": "attach",
       "doc": "The model is not in the cache, so nothing is attached and no count changes.",
-      "src": "d3_AttachModelPart.c:124"
+      "src": "d3_AttachModelPart.c:334"
     },
     {
       "from": "cached",

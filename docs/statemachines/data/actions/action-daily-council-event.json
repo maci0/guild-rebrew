@@ -209,7 +209,7 @@
       "from": "*",
       "to": "sm1",
       "event": "set-he-cancel",
-      "src": "command.c:5585",
+      "src": "command.c:5601",
       "doc": "Another part of the game ends the event through a state update. No sender was found in the reviewed code."
     },
     {
@@ -219,7 +219,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunDailyCouncilEvent.c:49",
+      "src": "he_RunDailyCouncilEvent.c:50",
       "doc": "The handler sees a cancel value and releases the record. Nothing else happens in the game."
     },
     {
@@ -229,7 +229,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunDailyCouncilEvent.c:49",
+      "src": "he_RunDailyCouncilEvent.c:50",
       "doc": "The handler sees a cancel value and releases the record. Nothing else happens in the game."
     },
     {
@@ -246,7 +246,7 @@
         "cm_SendSetHE"
       ],
       "doc": "Same reschedule as the next transition. Not reachable through the writers in these two functions.",
-      "src": "he_RunDailyCouncilEvent.c:69"
+      "src": "he_RunDailyCouncilEvent.c:70"
     },
     {
       "from": "s0",
@@ -262,7 +262,7 @@
         "cm_SendSetHE"
       ],
       "doc": "No office wants applicants: due + 24 hours at 17:00, fields reset, cm_SendSetHE(0).",
-      "src": "he_RunDailyCouncilEvent.c:81"
+      "src": "he_RunDailyCouncilEvent.c:82"
     },
     {
       "from": "s0",
@@ -280,7 +280,7 @@
         "cm_SendSetHE"
       ],
       "doc": "Spawns one candidate and, in 2 of 3 cases, a second one for the office at +0xac. Due = now.",
-      "src": "he_RunDailyCouncilEvent.c:132"
+      "src": "he_RunDailyCouncilEvent.c:133"
     },
     {
       "from": "s1",
@@ -300,7 +300,7 @@
         "cm_SendSetHE"
       ],
       "doc": "Every candidate who was created applies for the office; then the next office is looked for. Both commands are resolved (n == 2). Due in 5 minutes.",
-      "src": "he_RunDailyCouncilEvent.c:124"
+      "src": "he_RunDailyCouncilEvent.c:125"
     },
     {
       "from": "s1",
@@ -319,7 +319,7 @@
         "cm_SendSetHE"
       ],
       "doc": "At least one command still pending. Due = now, cm_SendSetHE(1) again.",
-      "src": "he_RunDailyCouncilEvent.c:132"
+      "src": "he_RunDailyCouncilEvent.c:133"
     }
   ],
   "notes": [

@@ -95,7 +95,7 @@
 <rect x="184.2" y="400" width="39.7" height="8" rx="2" fill="#7fa2ff"><title>lifecycle: 34</title></rect>
 <rect x="225.5" y="400" width="1.0" height="8" rx="2" fill="#c58cff"><title>protocol: 2</title></rect>
 <rect x="227.9" y="400" width="10.6" height="8" rx="2" fill="#98a2c6"><title>flags: 10</title></rect>
-<text class="s" x="46" y="424">67 with native evidence</text>
+<text class="s" x="46" y="424">65 with native evidence</text>
 <rect x="268" y="338" width="222" height="96" rx="8" fill="#121c46" stroke="#5a669a" stroke-width="1"/>
 <text class="h" x="282" y="364">events</text>
 <text class="n" x="476" y="367" text-anchor="end">21</text>

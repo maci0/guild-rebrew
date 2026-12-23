@@ -105,10 +105,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cut_RunAuction` | native disassembly | SIZE_MISMATCH | GOLDTL `0x004e33a0` | [`cut_RunAuction.c`](../../../../src/Develop/DieGildeAddOn/game/cut_RunAuction.c) |
+| `cut_RunAuction` | native disassembly | RELOC | GOLDTL `0x004e33a0` | [`cut_RunAuction.c`](../../../../src/Develop/DieGildeAddOn/game/cut_RunAuction.c) |
 | `cut_RunPleiteCutscene` | C source | RELOC | GOLDTL `0x004e3020` | [`cut_RunPleiteCutscene.c`](../../../../src/Develop/DieGildeAddOn/game/cut_RunPleiteCutscene.c) |
 | `cut_RunCombatCutscene` | C source | RELOC | GOLDTL `0x004d77e0` | [`cut_RunCombatCutscene.c`](../../../../src/Develop/DieGildeAddOn/game/cut_RunCombatCutscene.c) |
-| `cut_RunProzess` | native disassembly | SIZE_MISMATCH | GOLDTL `0x004dcf50` | [`cut_RunProzess.c`](../../../../src/Develop/DieGildeAddOn/game/cut_RunProzess.c) |
+| `cut_RunProzess` | native disassembly | RELOC | GOLDTL `0x004dcf50` | [`cut_RunProzess.c`](../../../../src/Develop/DieGildeAddOn/game/cut_RunProzess.c) |
 | `cut_UpdateCutscenes` | C source | RELOC | GOLDTL `0x004e6650` | [`cut_UpdateCutscenes.c`](../../../../src/Develop/DieGildeAddOn/game/cut_UpdateCutscenes.c) |
 | `cut_PlayDeathCutscene` | C source | RELOC | GOLDTL `0x004e2b70` | [`cut_PlayDeathCutscene.c`](../../../../src/Develop/DieGildeAddOn/game/cut_PlayDeathCutscene.c) |
 | `cut_MainDuell` | C source | RELOC | GOLDTL `0x004e0620` | [`cut_MainDuell.c`](../../../../src/Develop/DieGildeAddOn/game/cut_MainDuell.c) |

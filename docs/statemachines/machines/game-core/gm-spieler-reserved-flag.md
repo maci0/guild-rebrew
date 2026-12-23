@@ -43,9 +43,9 @@ stateDiagram-v2
 | 0 | Available | claim | `suitable` | Reserved | The first suitable citizen in slot order is reserved and returned to the caller. | `reserved = 1` |  | `sim.c:700` |
 | 1 | Available | claim |  | Available | This citizen does not fit the job and is passed over. |  |  | `sim.c:664` |
 | 2 | Reserved | claim |  | Reserved | A reserved citizen is never offered again. |  |  | `sim.c:665` |
-| 3 | Reserved | employ |  | Available | The citizen starts work and the reservation ends. | `reserved = 0` |  | `command.c:6756` |
+| 3 | Reserved | employ |  | Available | The citizen starts work and the reservation ends. | `reserved = 0` |  | `command.c:6769` |
 | 4 | Reserved | reset |  | Available | The whole flag word is cleared. | `reserved = 0` |  | `spiel.c:5657` |
-| 5 | Available | employ |  | Available | Hiring a citizen that was not reserved leaves the flag clear. |  |  | `command.c:6756` |
+| 5 | Available | employ |  | Available | Hiring a citizen that was not reserved leaves the flag clear. |  |  | `command.c:6769` |
 
 ## Events
 

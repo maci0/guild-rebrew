@@ -53,10 +53,10 @@ stateDiagram-v2
 | 2 | Has a home | move-in | `has_room` | Has a home | The citizen moves house. The old house loses a resident and the new one gains one. |  |  | `sim.c:593` |
 | 3 | Has a home | move-in |  | Has a home | The new house is full, the citizen stays. |  |  | `sim.c:592` |
 | 4 | No home | spawn-at |  | Has a home | A person created in a category 1 building lives there from the start. The resident counter is not raised on this path. |  |  | `spiel.c:5902` |
-| 5 | No home | set-wohnsitz | `is_house && !has_room` | No home | The house is full, so the command is refused with the log line "Residence is full" and nothing changes. |  |  | `command.c:6476` |
-| 6 | Has a home | set-wohnsitz | `is_house && !has_room` | Has a home | The new house is full, so the command is refused and the character keeps his home. |  |  | `command.c:6476` |
-| 7 | No home | set-wohnsitz |  | Has a home | The character gets the building as home. A house counts one more resident; any other building is linked without a count. | `residents = residents + (is_house ? 1 : 0)` |  | `command.c:6494` |
-| 8 | Has a home | set-wohnsitz |  | Has a home | The character moves. The new house gains a resident and the old one, if it is a house with residents, loses one. |  |  | `command.c:6494` |
+| 5 | No home | set-wohnsitz | `is_house && !has_room` | No home | The house is full, so the command is refused with the log line "Residence is full" and nothing changes. |  |  | `command.c:6489` |
+| 6 | Has a home | set-wohnsitz | `is_house && !has_room` | Has a home | The new house is full, so the command is refused and the character keeps his home. |  |  | `command.c:6489` |
+| 7 | No home | set-wohnsitz |  | Has a home | The character gets the building as home. A house counts one more resident; any other building is linked without a count. | `residents = residents + (is_house ? 1 : 0)` |  | `command.c:6507` |
+| 8 | Has a home | set-wohnsitz |  | Has a home | The character moves. The new house gains a resident and the old one, if it is a house with residents, loses one. |  |  | `command.c:6507` |
 | 9 | No home | own-residence |  | Has a home | The first residence becomes the dynasty's home. |  |  | `spiel.c:3771` |
 | 10 | Has a home | own-residence | `better` | Has a home | A residence of equal or higher prototype index replaces the current home. |  |  | `spiel.c:3770` |
 | 11 | Has a home | own-residence |  | Has a home | A lesser residence is owned but the home stays. |  |  | `spiel.c:3769` |

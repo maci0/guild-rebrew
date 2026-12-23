@@ -139,7 +139,7 @@
         "cm_ChkMoveCredits"
       ],
       "doc": "The server tests this member before anything in the group runs. The payer must exist and have the money. Otherwise a batch that spends it (a purchase, a fee) is refused as a whole.",
-      "src": "command.c:2181"
+      "src": "command.c:2183"
     },
     {
       "from": "idle",
@@ -157,7 +157,7 @@
       "to": "idle",
       "event": "return",
       "doc": "The verdict goes back to cm_CheckCommandGroup, which stops at the first refusal.",
-      "src": "command.c:1953"
+      "src": "command.c:1955"
     },
     {
       "from": "idle",
@@ -168,7 +168,7 @@
         "cm_ChkSellObjekt"
       ],
       "doc": "The server tests this member before anything in the group runs. The seller must own the wares, the buyer must have storage room and the money. A trade can therefore not half happen.",
-      "src": "command.c:2183"
+      "src": "command.c:2185"
     },
     {
       "from": "idle",
@@ -186,7 +186,7 @@
       "to": "idle",
       "event": "return",
       "doc": "The verdict goes back to cm_CheckCommandGroup, which stops at the first refusal.",
-      "src": "command.c:1953"
+      "src": "command.c:1955"
     },
     {
       "from": "idle",
@@ -197,7 +197,7 @@
         "cm_ChkChangeAttribute"
       ],
       "doc": "The server tests this member before anything in the group runs. A person's id may not be changed, and a marriage link may only point at an existing, unmarried partner.",
-      "src": "command.c:2188"
+      "src": "command.c:2190"
     },
     {
       "from": "idle",
@@ -215,7 +215,7 @@
       "to": "idle",
       "event": "return",
       "doc": "The verdict goes back to cm_CheckCommandGroup, which stops at the first refusal.",
-      "src": "command.c:1953"
+      "src": "command.c:1955"
     },
     {
       "from": "idle",
@@ -226,7 +226,7 @@
         "cm_ChkChangeBits"
       ],
       "doc": "The server tests this member before anything in the group runs. A person who already has a lover may not get the lover flag set again.",
-      "src": "command.c:2191"
+      "src": "command.c:2193"
     },
     {
       "from": "idle",
@@ -244,7 +244,7 @@
       "to": "idle",
       "event": "return",
       "doc": "The verdict goes back to cm_CheckCommandGroup, which stops at the first refusal.",
-      "src": "command.c:1953"
+      "src": "command.c:1955"
     },
     {
       "from": "idle",
@@ -255,7 +255,7 @@
         "cm_ChkSetGebBesitzer"
       ],
       "doc": "The server tests this member before anything in the group runs. The building must exist and have flag mask 2 set in its byte +0x5a before it changes hands. The new owner is not checked.",
-      "src": "command.c:2222"
+      "src": "command.c:2224"
     },
     {
       "from": "idle",
@@ -273,7 +273,7 @@
       "to": "idle",
       "event": "return",
       "doc": "The verdict goes back to cm_CheckCommandGroup, which stops at the first refusal.",
-      "src": "command.c:1953"
+      "src": "command.c:1955"
     },
     {
       "from": "idle",
@@ -284,7 +284,7 @@
         "cm_ChkOfficeCandidate"
       ],
       "doc": "The server tests this member before anything in the group runs. The office validator (amt_) must accept the candidate before a character is put into an office.",
-      "src": "command.c:2234"
+      "src": "command.c:2236"
     },
     {
       "from": "idle",
@@ -302,7 +302,7 @@
       "to": "idle",
       "event": "return",
       "doc": "The verdict goes back to cm_CheckCommandGroup, which stops at the first refusal.",
-      "src": "command.c:1953"
+      "src": "command.c:1955"
     },
     {
       "from": "idle",
@@ -313,7 +313,7 @@
         "cm_ValidateGeneric"
       ],
       "doc": "The server tests this member before anything in the group runs. The office validator (amt_) must accept the use of an office power.",
-      "src": "command.c:2235"
+      "src": "command.c:2237"
     },
     {
       "from": "idle",
@@ -331,7 +331,7 @@
       "to": "idle",
       "event": "return",
       "doc": "The verdict goes back to cm_CheckCommandGroup, which stops at the first refusal.",
-      "src": "command.c:1953"
+      "src": "command.c:1955"
     },
     {
       "from": "idle",
@@ -342,7 +342,7 @@
         "cm_ChkElectionOrTrade"
       ],
       "doc": "The server tests this member before anything in the group runs. The slots of object 0x12c may only be cleared after more than a year, and a buy needs a matching slot.",
-      "src": "command.c:2249"
+      "src": "command.c:2251"
     },
     {
       "from": "idle",
@@ -360,7 +360,7 @@
       "to": "idle",
       "event": "return",
       "doc": "The verdict goes back to cm_CheckCommandGroup, which stops at the first refusal.",
-      "src": "command.c:1953"
+      "src": "command.c:1955"
     },
     {
       "from": "idle",
@@ -371,7 +371,7 @@
         "cm_ChkJoinLeaveElection"
       ],
       "doc": "The server tests this member before anything in the group runs. A candidate can only join an election (object 0x12d) they are not yet in and that has a free slot of four, and only leave one they are in. The 'cler' action is allowed only when the election object exists and the building's slot owner is the city, empty or of type 0xf.",
-      "src": "command.c:2250"
+      "src": "command.c:2252"
     },
     {
       "from": "idle",
@@ -389,7 +389,7 @@
       "to": "idle",
       "event": "return",
       "doc": "The verdict goes back to cm_CheckCommandGroup, which stops at the first refusal.",
-      "src": "command.c:1953"
+      "src": "command.c:1955"
     },
     {
       "from": "idle",
@@ -400,7 +400,7 @@
         "cm_ChkCutsceneReady"
       ],
       "doc": "The server tests this member before anything in the group runs. The cutscene id must not be -1, and none of the up to 16 characters in state 6 or 7 may already be reserved for a different cutscene.",
-      "src": "command.c:2255"
+      "src": "command.c:2257"
     },
     {
       "from": "idle",
@@ -418,7 +418,7 @@
       "to": "idle",
       "event": "return",
       "doc": "The verdict goes back to cm_CheckCommandGroup, which stops at the first refusal.",
-      "src": "command.c:1953"
+      "src": "command.c:1955"
     },
     {
       "from": "idle",
@@ -429,7 +429,7 @@
         "cm_ChainNoop"
       ],
       "doc": "This command type has no precondition the server tests in advance. It can never make a group fail.",
-      "src": "command.c:2166"
+      "src": "command.c:2168"
     },
     {
       "from": "idle",
@@ -447,7 +447,7 @@
       "to": "idle",
       "event": "return",
       "doc": "The loop in cm_CheckCommandGroup moves on to the next member of the group.",
-      "src": "command.c:1953"
+      "src": "command.c:1955"
     }
   ],
   "notes": [

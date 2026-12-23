@@ -91,7 +91,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `GOLD 0x0043a7d0 (hardware face batches, no source file)` | native disassembly | UNKNOWN | GOLD `0x0043a7d0` |  |
+| `d3_RenderSortedTrianglesHW` | C source | SIZE_MISMATCH | GOLD `0x0043a7d0` | [`d3_RenderSortedTrianglesHW.c`](../../../../src/Develop/Units/d3/d3_RenderSortedTrianglesHW.c) |
 | `d3_FlushRenderQueues` | C source | RELOC | GOLD `0x0043b600` | [`d3_FlushRenderQueues.c`](../../../../src/Develop/Units/d3/d3_FlushRenderQueues.c) |
 
 ## Notes

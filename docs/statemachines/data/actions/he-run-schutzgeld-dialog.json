@@ -128,7 +128,7 @@
       "from": "*",
       "to": "cx",
       "event": "cancel",
-      "src": "he_RunSchutzgeldDialog.c:49",
+      "src": "he_RunSchutzgeldDialog.c:57",
       "doc": "Someone outside the handler asks the action to stop: the game cancels it (-1) or the entity's actions are cleared (-2)."
     },
     {
@@ -139,7 +139,7 @@
         "d2_CloseActionPopup",
         "he_FreeAction"
       ],
-      "src": "he_RunSchutzgeldDialog.c:49",
+      "src": "he_RunSchutzgeldDialog.c:57",
       "doc": "The demand was withdrawn while the owner had not answered: the message box disappears and the dialog action ends."
     },
     {
@@ -151,7 +151,7 @@
         "he_FreeAction"
       ],
       "doc": "The demanding action or its building is gone.",
-      "src": "he_RunSchutzgeldDialog.c:49"
+      "src": "he_RunSchutzgeldDialog.c:57"
     },
     {
       "from": "s0",
@@ -163,7 +163,7 @@
         "he_FreeAction"
       ],
       "doc": "No popup slot could be created.",
-      "src": "he_RunSchutzgeldDialog.c:113"
+      "src": "he_RunSchutzgeldDialog.c:121"
     },
     {
       "from": "s0",
@@ -177,7 +177,7 @@
         "d3snd_QueueSound"
       ],
       "doc": "Text 0x1a8c names the collector's house, the amount (f_b4 of the demand) and the building. Sound _NACHRICHTEN_HS_34.",
-      "src": "he_RunSchutzgeldDialog.c:130"
+      "src": "he_RunSchutzgeldDialog.c:138"
     },
     {
       "from": "s1",
@@ -188,7 +188,7 @@
         "d2_CloseActionPopup",
         "he_FreeAction"
       ],
-      "src": "he_RunSchutzgeldDialog.c:49",
+      "src": "he_RunSchutzgeldDialog.c:57",
       "doc": "The collector's demand or the building vanished while the player was reading: the message box is closed without an answer."
     },
     {
@@ -201,7 +201,7 @@
         "he_FreeAction"
       ],
       "doc": "No answer within three hours. Nothing is written to the demand.",
-      "src": "he_RunSchutzgeldDialog.c:68"
+      "src": "he_RunSchutzgeldDialog.c:76"
     },
     {
       "from": "s1",
@@ -209,7 +209,7 @@
       "event": "step",
       "guard": "!prompt_active || button == -1",
       "doc": "The owner has not answered the demand yet, or another popup has the input.",
-      "src": "he_RunSchutzgeldDialog.c:73"
+      "src": "he_RunSchutzgeldDialog.c:81"
     },
     {
       "from": "s1",
@@ -228,7 +228,7 @@
         "he_FreeAction"
       ],
       "doc": "The owner pays and the building is protected. The demand gets f_b8 = 1 and state 3, the protection bit 0x100 is set and the amount goes from the building owner to the collector's house. If the demand has a home building (f_bc, where the collector returns) its round activity value grows by the amount.",
-      "src": "he_RunSchutzgeldDialog.c:84"
+      "src": "he_RunSchutzgeldDialog.c:92"
     },
     {
       "from": "s1",
@@ -245,7 +245,7 @@
         "he_FreeAction"
       ],
       "doc": "The owner refuses to pay and no money moves. The demand gets f_b8 = 0 and state 3.",
-      "src": "he_RunSchutzgeldDialog.c:101"
+      "src": "he_RunSchutzgeldDialog.c:109"
     },
     {
       "from": "s1",
@@ -256,7 +256,7 @@
         "he_FreeAction"
       ],
       "doc": "Any other button value closes the popup without an answer.",
-      "src": "he_RunSchutzgeldDialog.c:107"
+      "src": "he_RunSchutzgeldDialog.c:115"
     }
   ],
   "notes": [

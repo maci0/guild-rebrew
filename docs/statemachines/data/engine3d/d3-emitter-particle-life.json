@@ -151,27 +151,27 @@
         "d3_NormalizeVector"
       ],
       "doc": "A new particle is born with random colour, direction and wave offsets, still invisible. Random phases, colour and direction. birthTick = tick, or tick - lifetimeEndAge * random when prewarm is set. The particle is not aged in the update that spawns it.",
-      "src": "d3_particle_emitters.c:171"
+      "src": "d3_particle_emitters.c:204"
     },
     {
       "from": "fade-in",
       "to": "age-check",
       "event": "update",
-      "src": "d3_particle_emitters.c:237",
+      "src": "d3_particle_emitters.c:270",
       "doc": "A frame passes for a young particle: it moves and its age is checked."
     },
     {
       "from": "steady",
       "to": "age-check",
       "event": "update",
-      "src": "d3_particle_emitters.c:237",
+      "src": "d3_particle_emitters.c:270",
       "doc": "A frame passes for a fully visible particle: it moves and its age is checked."
     },
     {
       "from": "fade-out",
       "to": "age-check",
       "event": "update",
-      "src": "d3_particle_emitters.c:237",
+      "src": "d3_particle_emitters.c:270",
       "doc": "A frame passes for a fading particle: it moves and its age is checked."
     },
     {
@@ -181,7 +181,7 @@
       "actions": [
         "alpha = max(0, min(255, (fade_in_end - (fade_in_end - age)) * opacity / fade_in_end))"
       ],
-      "src": "d3_particle_emitters.c:277",
+      "src": "d3_particle_emitters.c:310",
       "doc": "Still in the fade-in time: visibility grows with age."
     },
     {
@@ -191,7 +191,7 @@
       "actions": [
         "alpha = max(0, min(255, opacity))"
       ],
-      "src": "d3_particle_emitters.c:286",
+      "src": "d3_particle_emitters.c:319",
       "doc": "Between fade-in and fade-out: the particle shows at its wave opacity."
     },
     {
@@ -201,7 +201,7 @@
       "actions": [
         "alpha = max(0, min(255, (life_end - age) * opacity / (life_end - fade_out_start)))"
       ],
-      "src": "d3_particle_emitters.c:289",
+      "src": "d3_particle_emitters.c:322",
       "doc": "In the fade-out time: visibility shrinks as the end of life approaches."
     },
     {
@@ -210,15 +210,15 @@
       "actions": [
         "expired++"
       ],
-      "src": "d3_particle_emitters.c:294",
+      "src": "d3_particle_emitters.c:327",
       "doc": "The lifetime is over. The particle disappears and its slot can be reused."
     }
   ],
   "notes": [
-    "If more than 150 ticks passed since the particle's last update, birthTick is pushed forward by the gap and the elapsed time is treated as 0, so the particle does not age across the pause (d3_particle_emitters.c:233).",
+    "If more than 150 ticks passed since the particle's last update, birthTick is pushed forward by the gap and the elapsed time is treated as 0, so the particle does not age across the pause (d3_particle_emitters.c:266).",
     "When positionLimitZ is nonzero and the rendered z crosses it (below a negative limit, above a positive one), z is clamped to the limit and the velocity is multiplied by limitVelocityScale (lines 270 to 276).",
     "Bits 0x1f of +0xd4 give an animation frame period: frame = (age / period) % frameCount.",
-    "The drift variant runs the same phases at d3_particle_emitters.c:561 to 583.",
+    "The drift variant runs the same phases at d3_particle_emitters.c:596 to 583.",
     "Gold only: d3_UpdateParticleTimeAndAlpha is a script call that writes three ints at emitter+0xbc, +0xc0, +0xc4 and a float at +0xb8. Gold's emitter layout is 8 bytes shorter before these fields, so they are the fade ages and the base opacity. That mapping is inferred from the offset shift, not from a Gold struct definition."
   ]
 }

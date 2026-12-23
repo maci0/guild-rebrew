@@ -4,7 +4,7 @@ Generated from [`data/actions/he-run-spy-killer-check.json`](../../data/actions/
 
 [Atlas](../../README.md) / [actions](README.md) / [All systems of the game](../app/game-systems.md) / [Actions (Handlungen) overview](actions-overview.md) / [Action record lifecycle (he_ActionSlots)](action-record-lifecycle.md) / [Assassin action (kind 0x99)](action-assassin.md)
 
-Helper of the assassin action state 7 (he_RunAssassinAction.c:275). Each call counts one attempt in f_c4 of the assassin action, up to 0x14. Within 1850 units of the spy the two skill sums are compared and a win cancels the Spionage action; farther away the assassin is redirected to the spy's current target building.
+Helper of the assassin action state 7 (he_RunAssassinAction.c:276). Each call counts one attempt in f_c4 of the assassin action, up to 0x14. Within 1850 units of the spy the two skill sums are compared and a win cancels the Spionage action; farther away the assassin is redirected to the spy's current target building.
 
 [Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/he-run-spy-killer-check)
 
@@ -77,5 +77,5 @@ stateDiagram-v2
 ## Notes
 
 - The caller treats 0 as keep hunting (state 7 again) and both 1 and -1 as go to assassin state 6.
-- The caller passes f_c4 of the assassin action as the house filter of he_StartHandlungSearch and this function increments the same field as its attempt counter (he_RunAssassinAction.c:274, he_RunSpyKillerCheck.c:47).
+- The caller passes f_c4 of the assassin action as the house filter of he_StartHandlungSearch and this function increments the same field as its attempt counter (he_RunAssassinAction.c:275, he_RunSpyKillerCheck.c:47).
 - After a catch the caller leaves state 7, so the final state stands for the end of the hunt, not for a stored value.

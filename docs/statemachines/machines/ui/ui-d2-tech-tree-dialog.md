@@ -139,7 +139,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunTechTreeDialog` | native disassembly | SIZE_MISMATCH | GOLDTL `0x0059aa10` | [`d2_RunTechTreeDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunTechTreeDialog.c) |
+| `d2_RunTechTreeDialog` | native disassembly | RELOC | GOLDTL `0x0059aa10` | [`d2_RunTechTreeDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunTechTreeDialog.c) |
 
 ## Notes
 

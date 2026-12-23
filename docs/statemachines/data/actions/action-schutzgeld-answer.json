@@ -165,14 +165,14 @@
       "to": "b1",
       "event": "dialog-pay",
       "doc": "The human owner pressed the pay button in the Schutzgeld dialog. The dialog itself already sets building bit 0x100 and transfers the demand, and state 3 then transfers it a second time (see action-schutzgeld).",
-      "src": "he_RunSchutzgeldDialog.c:87"
+      "src": "he_RunSchutzgeldDialog.c:95"
     },
     {
       "from": "b2",
       "to": "b0",
       "event": "dialog-refuse",
       "doc": "The human owner pressed the refuse button in the Schutzgeld dialog.",
-      "src": "he_RunSchutzgeldDialog.c:104"
+      "src": "he_RunSchutzgeldDialog.c:112"
     }
   ],
   "notes": [

@@ -136,7 +136,7 @@
         "d2_SetControlText"
       ],
       "doc": "The worker is somewhere else: create the clickable overlay for that place.",
-      "src": "d2_UpdateWorkerOverlaySlots.c:80"
+      "src": "d2_UpdateWorkerOverlaySlots.c:149"
     },
     {
       "from": "link",
@@ -151,7 +151,7 @@
         "d2_SetControlText"
       ],
       "doc": "Refresh the label and the overlay text.",
-      "src": "d2_UpdateWorkerOverlaySlots.c:91"
+      "src": "d2_UpdateWorkerOverlaySlots.c:160"
     },
     {
       "from": "link",
@@ -165,7 +165,7 @@
         "d2_EnterBuildingObjekt"
       ],
       "doc": "The player clicks the place name and goes to the building where the worker or cart is. d2_EnterBuildingObjekt is called with the overlay's associated object, -1 and an empty string.",
-      "src": "d2_UpdateWorkerOverlaySlots.c:104"
+      "src": "d2_UpdateWorkerOverlaySlots.c:173"
     }
   ],
   "notes": [

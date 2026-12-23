@@ -88,7 +88,7 @@
       "from": "s0",
       "to": "s3",
       "event": "set-3",
-      "src": "command.c:5585",
+      "src": "command.c:5601",
       "doc": "The meeting moves to step 3. Which code sends this and what step 3 means for the player is unknown; the handler only keeps the record alive there."
     },
     {
@@ -108,14 +108,14 @@
       "from": "s0",
       "to": "s9",
       "event": "set-9",
-      "src": "command.c:5585",
+      "src": "command.c:5601",
       "doc": "The meeting is declared finished before it reached step 3. The sender is unknown."
     },
     {
       "from": "s3",
       "to": "s9",
       "event": "set-9",
-      "src": "command.c:5585",
+      "src": "command.c:5601",
       "doc": "The meeting is declared finished. The sender is unknown."
     },
     {

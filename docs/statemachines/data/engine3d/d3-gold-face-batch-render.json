@@ -9,10 +9,12 @@
   "stateVar": "local texture pointer [ebp-0x18] and vertex count [ebp-0x10]",
   "sources": [
     {
-      "function": "GOLD 0x0043a7d0 (hardware face batches, no source file)",
+      "file": "src/Develop/Units/d3/d3_RenderSortedTrianglesHW.c",
+      "function": "d3_RenderSortedTrianglesHW",
       "module": "GOLD",
       "va": "0x0043a7d0",
-      "basis": "native"
+      "basis": "source",
+      "status": "SIZE_MISMATCH"
     },
     {
       "file": "src/Develop/Units/d3/d3_FlushRenderQueues.c",

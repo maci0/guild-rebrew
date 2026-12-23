@@ -80,7 +80,7 @@
         "amt_SpawnOfficeCandidate"
       ],
       "doc": "Line 83 for +0xb4, line 84 for +0xb8.",
-      "src": "he_RunDailyCouncilEvent.c:84"
+      "src": "he_RunDailyCouncilEvent.c:85"
     },
     {
       "from": "pending",
@@ -95,7 +95,7 @@
         "amt_PurchaseOfficeApplication"
       ],
       "doc": "Lines 90-94 for +0xb4, 106-110 for +0xb8.",
-      "src": "he_RunDailyCouncilEvent.c:95"
+      "src": "he_RunDailyCouncilEvent.c:96"
     },
     {
       "from": "pending",
@@ -103,7 +103,7 @@
       "event": "poll",
       "guard": "status == 2",
       "doc": "Failed spawn: slot cleared without an application (line 97, line 113).",
-      "src": "he_RunDailyCouncilEvent.c:98"
+      "src": "he_RunDailyCouncilEvent.c:99"
     },
     {
       "from": "pending",
@@ -111,7 +111,7 @@
       "event": "poll",
       "guard": "status == 0",
       "doc": "Still running: the slot keeps its id and the event stays in state 1.",
-      "src": "he_RunDailyCouncilEvent.c:90"
+      "src": "he_RunDailyCouncilEvent.c:91"
     }
   ],
   "notes": []

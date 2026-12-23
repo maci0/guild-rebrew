@@ -40,11 +40,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | alloc-spieler |  | At least one id remembered | A new person was created. Later commands can call it -2. Also command.c:3324 (client Spieler) and command.c:6866 (character). | `last_spieler = new_id` |  | `command.c:3272` |
-| 1 | any state | alloc-gebaeude |  | At least one id remembered | A new building or room was created. Later commands can call it -3. Also command.c:6967 (cm_ExCreateGeb). | `last_gebaeude = new_id` |  | `command.c:3205` |
-| 2 | any state | alloc-objekt |  | At least one id remembered | A new object was created. Later commands can call it -4. Also command.c:3960 (object created at the destination by cm_ExSellObjekt), command.c:6298 (sermon topic object) and command.c:7644 (war event object). | `last_objekt = new_id` |  | `command.c:4732` |
-| 3 | Nothing created yet | resolve |  | Nothing created yet | A command refers to a record by placeholder before anything was created. It gets a stale value. | `resolved = field == -2 ? last_spieler : field == -3 ? last_gebaeude : field == -4 ? last_objekt : field` |  | `command.c:1990` |
-| 4 | At least one id remembered | resolve |  | At least one id remembered | A command refers to 'the one just created' and gets the real id. Ordinary ids pass through. | `resolved = field == -2 ? last_spieler : field == -3 ? last_gebaeude : field == -4 ? last_objekt : field` |  | `command.c:1990` |
+| 0 | any state | alloc-spieler |  | At least one id remembered | A new person was created. Later commands can call it -2. Also command.c:3326 (client Spieler) and command.c:6879 (character). | `last_spieler = new_id` |  | `command.c:3274` |
+| 1 | any state | alloc-gebaeude |  | At least one id remembered | A new building or room was created. Later commands can call it -3. Also command.c:6980 (cm_ExCreateGeb). | `last_gebaeude = new_id` |  | `command.c:3207` |
+| 2 | any state | alloc-objekt |  | At least one id remembered | A new object was created. Later commands can call it -4. Also command.c:3963 (object created at the destination by cm_ExSellObjekt), command.c:6311 (sermon topic object) and command.c:7656 (war event object). | `last_objekt = new_id` |  | `command.c:4748` |
+| 3 | Nothing created yet | resolve |  | Nothing created yet | A command refers to a record by placeholder before anything was created. It gets a stale value. | `resolved = field == -2 ? last_spieler : field == -3 ? last_gebaeude : field == -4 ? last_objekt : field` |  | `command.c:1992` |
+| 4 | At least one id remembered | resolve |  | At least one id remembered | A command refers to 'the one just created' and gets the real id. Ordinary ids pass through. | `resolved = field == -2 ? last_spieler : field == -3 ? last_gebaeude : field == -4 ? last_objekt : field` |  | `command.c:1992` |
 
 ## Events
 
@@ -78,7 +78,7 @@ stateDiagram-v2
 
 ## Notes
 
-- The server indexes the slot by packet byte 3, the sender's connection slot (command.c:1991-1998).
+- The server indexes the slot by packet byte 3, the sender's connection slot (command.c:1993-2000).
 - The client twin uses three globals instead (cm_free_entity.c:13-25).
 - cm_DistributeStartingWares relies on this: it sends the credit transfer for a new figure with target -2 right after the allocation request.
 - The server slots are never cleared. Before the first allocation they hold whatever the slot memory holds, 0 after a connection reset. The client keeps its three globals in the saved command queue: ls_LoadCommandQueue sets cm_LastEntityId to 0 and then reads all three from the save (GOLDTL 0x00525563 to 0x0052559d).

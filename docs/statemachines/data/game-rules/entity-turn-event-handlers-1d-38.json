@@ -1025,7 +1025,7 @@
       ],
       "returns": "1",
       "doc": "The entity the event was aimed at no longer exists. Code 1 tells the sender the target is gone.",
-      "src": "gm_HandleEntityMsg38.c:38"
+      "src": "gm_HandleEntityMsg38.c:39"
     },
     {
       "from": "op-38",
@@ -1036,7 +1036,7 @@
       ],
       "returns": "0x400",
       "doc": "The event does not fit this entity and is declined with code 0x400. It only happens when rand(0x100) is not below byte 2 of the slot name field (a per entity chance value) and the entity carries a matching object.",
-      "src": "gm_HandleEntityMsg38.c:41"
+      "src": "gm_HandleEntityMsg38.c:42"
     },
     {
       "from": "op-38",
@@ -1047,7 +1047,7 @@
       ],
       "returns": "0x400",
       "doc": "The entity owns the active special object 0x290, which wards off harmful random events. Code 0x400 tells the sender the event did not happen. Object 0x290 is the Crystal Ball.",
-      "src": "gm_HandleEntityMsg38.c:44"
+      "src": "gm_HandleEntityMsg38.c:45"
     },
     {
       "from": "op-38",
@@ -1061,7 +1061,7 @@
       ],
       "returns": "0",
       "doc": "The event happens. One random matching object of the entity is taken away (buyer -1). The entity is told by a message.",
-      "src": "gm_HandleEntityMsg38.c:59"
+      "src": "gm_HandleEntityMsg38.c:60"
     },
     {
       "from": "route",

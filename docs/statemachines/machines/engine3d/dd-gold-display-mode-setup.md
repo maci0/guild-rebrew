@@ -116,7 +116,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `GOLD 0x0041d2e0 (display mode setup, no source file)` | native disassembly | UNKNOWN | GOLD `0x0041d2e0` |  |
+| `dd_InitDisplayMode` | C source | SIZE_MISMATCH | GOLD `0x0041d2e0` | [`dd_InitDisplayMode.c`](../../../../src/Develop/Units/dd_vesa/dd_InitDisplayMode.c) |
 
 ## Notes
 

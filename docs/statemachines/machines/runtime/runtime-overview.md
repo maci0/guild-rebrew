@@ -146,7 +146,7 @@ stateDiagram-v2
 | `PrepareFloorWater` | native disassembly | SIZE_MISMATCH | GOLDTL `0x0043db70` | [`PrepareFloorWater.c`](../../../../src/Develop/Units/d3/PrepareFloorWater.c) |
 | `dd_EnumDevicesCallback` | native disassembly | SIZE_MISMATCH | GOLD `0x0041c460` | [`dd_Dd_vesa.c`](../../../../src/Develop/Units/dd_vesa/dd_Dd_vesa.c) |
 | `dd_LockPrimarySurface` | C source | RELOC | GOLD `0x0041ddb0` | [`dd_Dd_vesa.c`](../../../../src/Develop/Units/dd_vesa/dd_Dd_vesa.c) |
-| `txt_OpenText` | native disassembly | SIZE_MISMATCH | GOLDTL `0x0042bf20` | [`txt_OpenText.c`](../../../../src/Develop/Units/vfs/txt_OpenText.c) |
+| `txt_OpenText` | native disassembly | RELOC | GOLDTL `0x0042bf20` | [`txt_OpenText.c`](../../../../src/Develop/Units/vfs/txt_OpenText.c) |
 | `main_CreateGameWindowAndDevice` | C source | RELOC | GOLDTL `0x00538850` | [`main_CreateGameWindowAndDevice.c`](../../../../src/Develop/DieGildeAddOn/game/main_CreateGameWindowAndDevice.c) |
 | `ls_WaitAndLoadNetSave` | C source | RELOC | GOLDTL `0x00525b40` | [`ls_WaitAndLoadNetSave.c`](../../../../src/Develop/DieGildeAddOn/loadsave/ls_WaitAndLoadNetSave.c) |
 | `SetEmitterFlags` | C source | RELOC | GOLDTL `0x004104e0` | [`SetEmitterFlags.c`](../../../../src/Develop/DieGildeAddOn/game/SetEmitterFlags.c) |

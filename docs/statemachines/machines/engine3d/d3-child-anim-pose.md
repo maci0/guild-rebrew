@@ -72,8 +72,8 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `d3_StartChildAnimByName` | C source | RELOC | GOLDTL `0x0043a720` | [`d3_StartChildAnimByName.c`](../../../../src/Develop/Units/d3/d3_StartChildAnimByName.c) |
-| `d3_UpdateObjectAnimPose` | native disassembly | SIZE_MISMATCH | GOLDTL `0x004316c0` | [`d3_UpdateObjectAnimPose.c`](../../../../src/Develop/Units/d3/d3_UpdateObjectAnimPose.c) |
-| `d3_UpdateObjectAnimPose` | native disassembly | SIZE_MISMATCH | GOLD `0x00431ae0` | [`d3_UpdateObjectTrackPose.c`](../../../../src/Develop/Units/d3/d3_UpdateObjectTrackPose.c) |
+| `d3_UpdateObjectAnimPose` | native disassembly | RELOC | GOLDTL `0x004316c0` | [`d3_UpdateObjectAnimPose.c`](../../../../src/Develop/Units/d3/d3_UpdateObjectAnimPose.c) |
+| `d3_UpdateObjectAnimPose` | native disassembly | RELOC | GOLD `0x00431ae0` | [`d3_UpdateObjectTrackPose.c`](../../../../src/Develop/Units/d3/d3_UpdateObjectTrackPose.c) |
 
 ## Notes
 

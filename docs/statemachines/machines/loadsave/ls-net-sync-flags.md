@@ -80,7 +80,7 @@ stateDiagram-v2
 | `cm_OrCommandFlags` | C source | RELOC | GOLDTL `0x004c7600` | [`cm_OrCommandFlags.c`](../../../../src/Develop/DieGildeAddOn/command/cm_OrCommandFlags.c) |
 | `ls_StartNetworkGame` | C source | RELOC | GOLD `0x00510e80` | [`ls_StartNetworkGame.c`](../../../../src/Develop/DieGildeAddOn/loadsave/ls_StartNetworkGame.c) |
 | `ls_LoadNetworkGame` | C source | RELOC | GOLDTL `0x00514a20` | [`ls_LoadNetworkGame.c`](../../../../src/Develop/DieGildeAddOn/loadsave/ls_LoadNetworkGame.c) |
-| `cm_ExSysMessage` | native disassembly | SIZE_MISMATCH | GOLDTL `0x004c9550` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_ExSysMessage` | native disassembly | RELOC | GOLDTL `0x004c9550` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 
 ## Notes
 

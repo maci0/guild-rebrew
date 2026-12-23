@@ -83,7 +83,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunAlchemyDialog` | native disassembly | SIZE_MISMATCH | GOLDTL `0x005848b0` | [`d2_RunAlchemyDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunAlchemyDialog.c) |
+| `d2_RunAlchemyDialog` | native disassembly | RELOC | GOLDTL `0x005848b0` | [`d2_RunAlchemyDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunAlchemyDialog.c) |
 
 ## Notes
 
