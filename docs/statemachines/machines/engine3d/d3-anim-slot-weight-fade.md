@@ -39,7 +39,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | attach |  | Steady | A newly attached animation has full influence and no fade is running. | `t0 = 0`<br>`t1 = 0`<br>`from = 1000`<br>`to = 1000`<br>`weight = 1000`<br>`stop = 0` |  | `d3_anim_frames.c:296` |
+| 0 | any state | attach |  | Steady | A newly attached animation has full influence and no fade is running. | `t0 = 0`<br>`t1 = 0`<br>`from = 1000`<br>`to = 1000`<br>`weight = 1000`<br>`stop = 0` |  | `d3_anim_frames.c:294` |
 | 1 | Steady | fade-to-zero |  | Fading | Code asks for the animation to be blended out over a short time, typically when another animation takes over. Start values are examples. Only the test t0 != t1 is native evidence. | `t0 = now`<br>`t1 = now + 100`<br>`from = weight`<br>`to = 0` |  | `0x004325d9` |
 | 2 | Fading | update | `t1 <= now` | Steady | The fade time is over. The animation has its final influence, and if that is zero it is stopped. | `weight = to`<br>`t0 = 0`<br>`t1 = 0`<br>`stop = to == 0` |  | `0x004325f3` |
 | 3 | Fading | update |  | Fading | The fade is under way, so the influence is moved towards the target in proportion to the time passed. | `weight = from + (to - from) * (now - t0) / (t1 - t0)` |  | `0x00432613` |

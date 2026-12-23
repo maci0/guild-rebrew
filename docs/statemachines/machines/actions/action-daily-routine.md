@@ -54,7 +54,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Record allocated | create |  | 0 Morning: send workers to work | A new working day is prepared; the first workers leave home from 06:15. +0xb0 = 3, +0xac = 0, start time +0x44 = now, due = today at sim_SetSyncParams(6, 0xf, 0). |  | `gm_GetSeason` `sim_SetSyncParams` | `he_GetEntityReturnTarget.c:20` |
+| 0 | Record allocated | create |  | 0 Morning: send workers to work | A new working day is prepared; the first workers leave home from 06:15. +0xb0 = 3, +0xac = 0, start time +0x44 = now, due = today at sim_SetSyncParams(6, 0xf, 0). |  | `gm_GetSeason` `sim_SetSyncParams` | `he_GetEntityReturnTarget.c:21` |
 | 1 | 0 Morning: send workers to work | cancel |  | -2 Cancelled | The owner of the action no longer exists, so the framework marks the action as cancelled. Kind 0x3a is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction.c:75` |
 | 2 | 1 Evening: send workers home | cancel |  | -2 Cancelled | The owner of the action no longer exists, so the framework marks the action as cancelled. Kind 0x3a is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction.c:75` |
 | 3 | -2 Cancelled | tick |  | Record freed | Cleanup of a cancelled action: the record is released without further effect. |  | `he_FreeAction` | `0x00567fc4` |

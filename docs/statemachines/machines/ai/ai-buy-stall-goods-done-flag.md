@@ -43,7 +43,7 @@ stateDiagram-v2
 | 1 | Bit clear | pass-complete |  | Bit set | The master bought a component, or decided it could not. | `skipped = 0` |  | `ai_BuyStallGoods.c:216` |
 | 2 | Bit set | call |  | Bit set | The master is done for this round; the call returns at once. | `skipped = 1` |  | `ai_BuyStallGoods.c:66` |
 | 3 | Bit set | pass-complete |  | Bit set | Cannot be reached in the game: the call returns at the bit test first. | `skipped = 1` |  | `ai_BuyStallGoods.c:66` |
-| 4 | Bit set | round-change |  | Bit clear | The new round clears the bit; the master may buy again. | `skipped = 0` |  | `gm_RunRoundUpdate.c:112` |
+| 4 | Bit set | round-change |  | Bit clear | The new round clears the bit; the master may buy again. | `skipped = 0` |  | `gm_RunRoundUpdate.c:113` |
 
 ## Events
 

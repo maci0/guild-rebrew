@@ -156,7 +156,7 @@
         "refs++"
       ],
       "doc": "An object starts playing the cached animation; the use tick is set to d3_CurrentTick.",
-      "src": "d3_anim_frames.c:279"
+      "src": "d3_anim_frames.c:277"
     },
     {
       "from": "in-use",
@@ -167,7 +167,7 @@
         "refs++"
       ],
       "doc": "Another slot starts playing the same animation.",
-      "src": "d3_anim_frames.c:279"
+      "src": "d3_anim_frames.c:277"
     },
     {
       "from": "in-use",

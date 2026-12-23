@@ -108,7 +108,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `nt_Recv` | native disassembly | NEAR_MATCHING | GOLDTL `0x004210a0` | [`nt_Recv.c`](../../../../src/Develop/Units/net/nt_Recv.c) |
+| `nt_Recv` | native disassembly | RELOC | GOLDTL `0x004210a0` | [`nt_Recv.c`](../../../../src/Develop/Units/net/nt_Recv.c) |
 | `cm_PollCommandQueue` | C source | RELOC | GOLDTL `0x004c4940` | [`cm_PollCommandQueue.c`](../../../../src/Develop/DieGildeAddOn/command/cm_PollCommandQueue.c) |
 
 ## Notes

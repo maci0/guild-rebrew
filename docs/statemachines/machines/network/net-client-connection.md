@@ -84,7 +84,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `nt_ConnectTcp` | C source | RELOC | GOLDTL `0x00420db0` | [`nt_ConnectTcp.c`](../../../../src/Develop/Units/net/nt_ConnectTcp.c) |
 | `nt_CloseClientConnection` | C source | RELOC | GOLDTL `0x00421050` | [`nt_CloseClientConnection.c`](../../../../src/Develop/Units/net/nt_CloseClientConnection.c) |
-| `nt_Recv` | native disassembly | NEAR_MATCHING | GOLDTL `0x004210a0` | [`nt_Recv.c`](../../../../src/Develop/Units/net/nt_Recv.c) |
+| `nt_Recv` | native disassembly | RELOC | GOLDTL `0x004210a0` | [`nt_Recv.c`](../../../../src/Develop/Units/net/nt_Recv.c) |
 | `nt_FlushSend` | C source | RELOC | GOLDTL `0x00421290` | [`nt_FlushSend.c`](../../../../src/Develop/Units/net/nt_FlushSend.c) |
 
 ## Sub-machines
@@ -97,6 +97,6 @@ stateDiagram-v2
 ## Notes
 
 - nt_ConnectTcp overwrites nt_ClientSocket with -1 at its start without closing an open socket (nt_ConnectTcp.c:79).
-- Readers of nt_ConnectionClosed outside this unit: cm_IsQueuedCommandComplete.c:82, cm_EnqueueClientPacket.c:33, cm_FlushPendingDataPackets.c:34, hst_ShowDueHistoryScroll.c:20.
+- Readers of nt_ConnectionClosed outside this unit: cm_IsQueuedCommandComplete.c:82, cm_EnqueueClientPacket.c:33, cm_FlushPendingDataPackets.c:34, hst_ShowDueHistoryScroll.c:21.
 - GOLD builds the connect function as nt_ConnectTcp (nt_ConnectTcp.c, 0x00424990, RELOC) and the receive function as nt_Recv. GOLDDETL nt_ConnectTcp (0x0041dc80, NEAR_MATCHING) and GOLD nt_ConnectTcp (0x00424990) are instruction for instruction equal to GOLDTL nt_ConnectTcp (0x00420db0, RELOC) once addresses are masked; the calls go to the same functions under edition names (nt_LogWinsockError in GOLDTL and GOLDDETL, nt_LogWinsockError in GOLD) and only the trailing padding differs.
 - net.c holds the server build's copies (nt_Connect, nt_Disconnect, nt_Recv, nt_Send). The linker discards them from server.dll because nothing calls them (net.c:1).

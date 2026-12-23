@@ -55,12 +55,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | turn-end |  | Route | A mission turn ended while the world HUD is shown. |  |  | `d2_mission_dialogs.c:54` |
-| 1 | Route | automatic | `!online` | Done | In single player the history mission dialog is finished directly. |  | `d2_FinishHistoryMissionDialog` | `d2_mission_dialogs.c:62` |
-| 2 | Route | automatic | `holder && mission == 5` | Done | The holder of the history mission chooses a follow up mission, continues, or leaves. |  | `d2_RunActiveHistoryMissionDialog` | `d2_mission_dialogs.c:33` |
-| 3 | Route | automatic | `holder` | Done | The holder of an ordinary mission gets the mission dialog. |  | `d2_RunMissionDialog` | `d2_mission_dialogs.c:35` |
-| 4 | Route | automatic | `mission == 5` | Waiting for holder | Other players of the history mission see the briefing in the special_mission form and wait (d2_WaitHistoryMissionDialog.c:39-49). | `r = 0` | `d2_WaitHistoryMissionDialog` `gm_LookupMissionSpec` `d2_LoadForm` `d2_RunMissionBriefingDialog` `io_AppendText` | `d2_mission_dialogs.c:45` |
-| 5 | Route | automatic |  | Done | Other players of an ordinary mission only see the mission briefing. |  | `d2_ShowMissionDialog` | `d2_mission_dialogs.c:47` |
+| 0 | Idle | turn-end |  | Route | A mission turn ended while the world HUD is shown. |  |  | `d2_mission_dialogs.c:55` |
+| 1 | Route | automatic | `!online` | Done | In single player the history mission dialog is finished directly. |  | `d2_FinishHistoryMissionDialog` | `d2_mission_dialogs.c:63` |
+| 2 | Route | automatic | `holder && mission == 5` | Done | The holder of the history mission chooses a follow up mission, continues, or leaves. |  | `d2_RunActiveHistoryMissionDialog` | `d2_mission_dialogs.c:34` |
+| 3 | Route | automatic | `holder` | Done | The holder of an ordinary mission gets the mission dialog. |  | `d2_RunMissionDialog` | `d2_mission_dialogs.c:36` |
+| 4 | Route | automatic | `mission == 5` | Waiting for holder | Other players of the history mission see the briefing in the special_mission form and wait (d2_WaitHistoryMissionDialog.c:39-49). | `r = 0` | `d2_WaitHistoryMissionDialog` `gm_LookupMissionSpec` `d2_LoadForm` `d2_RunMissionBriefingDialog` `io_AppendText` | `d2_mission_dialogs.c:46` |
+| 5 | Route | automatic |  | Done | Other players of an ordinary mission only see the mission briefing. |  | `d2_ShowMissionDialog` | `d2_mission_dialogs.c:48` |
 | 6 | Waiting for holder | frame | `!missionActive && exitGame` | Closing | The holder finished and the game is being left, so the follow up is the exit to the game loop. | `r = 3` |  | `d2_WaitHistoryMissionDialog.c:53` |
 | 7 | Waiting for holder | frame | `!missionActive` | Closing | The holder finished. If the history mission is still selected the follow up is the mission spec dialog, otherwise the holder picked another mission and the special mission dialog follows. The close request is set at line 57. | `r = (mission != 5) + 1` |  | `d2_WaitHistoryMissionDialog.c:56` |
 | 8 | Waiting for holder | frame |  | Waiting for holder | The holder is still deciding; the frame loop keeps running the form. |  |  | `d2_WaitHistoryMissionDialog.c:60` |
@@ -69,7 +69,7 @@ stateDiagram-v2
 | 11 | Closing | close | `r == 2` | Done | Opens the special mission dialog. |  | `d2_DestroyForm` `d2_RunSpecialMissionDialog` | `d2_WaitHistoryMissionDialog.c:70` |
 | 12 | Closing | close |  | Done | Leaves to the game loop. |  | `d2_DestroyForm` `main_ExitToGameLoop` | `d2_WaitHistoryMissionDialog.c:74` |
 | 13 | Closing | frame |  | Closing | The close request is processed by the next frame. |  |  | `d2_WaitHistoryMissionDialog.c:60` |
-| 14 | Done | turn-end |  | Route | The frame loop calls again on a later frame while gm_ActiveMissionEntityId is still set. |  |  | `d2_mission_dialogs.c:54` |
+| 14 | Done | turn-end |  | Route | The frame loop calls again on a later frame while gm_ActiveMissionEntityId is still set. |  |  | `d2_mission_dialogs.c:55` |
 
 ## Events
 

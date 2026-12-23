@@ -59,7 +59,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Record allocated | create |  | 0 Setup | Due time = start time (+0x44) + 2 hours. |  | `gm_AddTime` | `he_StartBuildingExpansion.c:11` |
 | 1 | any state | cancel |  | -2 Owner invalid | The owner entity of the action no longer exists or was replaced. The framework marks the record so the handler removes it on this dispatch. Kind 0x12 is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction.c:75` |
-| 2 | any state | abort |  | -1 Cancelled | Another part of the game cancels this action. The handler sees the cancel value on its next dispatch. |  |  | `command.c:5918` |
+| 2 | any state | abort |  | -1 Cancelled | Another part of the game cancels this action. The handler sees the cancel value on its next dispatch. |  |  | `command.c:5921` |
 | 3 | -1 Cancelled | tick |  | Record freed | The cancelled action is removed and its record slot released. |  | `he_FreeAction` | `he_RunBuildingExpansion.c:135` |
 | 4 | -2 Owner invalid | tick |  | Record freed | The cancelled action is removed and its record slot released. |  | `he_FreeAction` | `he_RunBuildingExpansion.c:135` |
 | 5 | 0 Setup | tick |  | 1 Growing | The first dispatch, two hours after the order, starts the work phase. |  |  | `he_RunBuildingExpansion.c:47` |

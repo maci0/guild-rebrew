@@ -246,7 +246,7 @@
         "ahm_ResetEntityState"
       ],
       "doc": "A new master starts out running the business. ahm_ResetEntityState clears the word block again, sets +0x1c0 to -1 and sets bit 0 for kind 1 or 2 slots with the master byte.",
-      "src": "alchemistry_logic.c:103"
+      "src": "alchemistry_logic.c:104"
     },
     {
       "from": "*",
@@ -270,7 +270,7 @@
         "ahm_ResetEntityState"
       ],
       "doc": "The new employee takes over the master settings the building remembers from the last Meisterbrief, including 'allowed to meddle'. The bit set by ahm_ResetEntityState just before is overwritten.",
-      "src": "cm_ClientExEmployWorker.c:136"
+      "src": "cm_ClientExEmployWorker.c:137"
     },
     {
       "from": "*",
@@ -280,7 +280,7 @@
         "flag = 0"
       ],
       "doc": "The building's stored settings say the master stays out of the business.",
-      "src": "cm_ClientExEmployWorker.c:136"
+      "src": "cm_ClientExEmployWorker.c:137"
     },
     {
       "from": "*",

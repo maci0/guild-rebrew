@@ -29,13 +29,7 @@
     "file": "src/Develop/Units/net/nt_Recv.c",
     "verdict": "machine",
     "machine": "net-client-recv",
-    "reason": "NEAR_MATCHING in GOLDTL; the machine was read from the disassembly at 0x004210a0."
-  },
-  {
-    "file": "src/Develop/Units/net/nt_ReceivePacketFragments.c",
-    "verdict": "part-of",
-    "machine": "net-client-recv",
-    "reason": "GOLD edition variant of nt_Recv (SIZE_MISMATCH, not disassembled)."
+    "reason": "Matches in all four clients; the machine was read from the disassembly at 0x004210a0."
   },
   {
     "file": "src/Develop/Units/net/nt_FlushSend.c",

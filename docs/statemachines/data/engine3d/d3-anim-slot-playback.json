@@ -258,26 +258,26 @@
         "d3_UpdateObjectAnimPose"
       ],
       "doc": "A named animation is bound to the first free slot of the model part. Needs a free slot among the three, a found animation and a matching vertex count. Otherwise the call returns 0 and nothing changes.",
-      "src": "d3_anim_frames.c:270"
+      "src": "d3_anim_frames.c:268"
     },
     {
       "from": "attach-mode",
       "to": "paused",
       "guard": "!opt_play",
-      "src": "d3_anim_frames.c:289",
+      "src": "d3_anim_frames.c:287",
       "doc": "The animation is bound but its play flag is off, so the model shows the first frame and waits."
     },
     {
       "from": "attach-mode",
       "to": "reverse",
       "guard": "opt_reverse",
-      "src": "d3_anim_frames.c:309",
+      "src": "d3_anim_frames.c:307",
       "doc": "The animation was requested backward, so it starts at its last frame."
     },
     {
       "from": "attach-mode",
       "to": "forward",
-      "src": "d3_anim_frames.c:320",
+      "src": "d3_anim_frames.c:318",
       "doc": "Normal case: the animation starts at frame 0 and plays forward."
     },
     {
@@ -447,7 +447,7 @@
         "d3_InvalidateSubTreeFlags"
       ],
       "doc": "Code pins a waiting animation to a chosen frame, for example to show a specific pose. Index is clamped to frame_count - 1. The clock is 0, or the frame duration minus 1 on the last frame.",
-      "src": "d3_anim_frames.c:372"
+      "src": "d3_anim_frames.c:370"
     },
     {
       "from": "held",
@@ -457,7 +457,7 @@
         "d3_StepAnimFrame",
         "d3_InvalidateSubTreeFlags"
       ],
-      "src": "d3_anim_frames.c:372",
+      "src": "d3_anim_frames.c:370",
       "doc": "Code pins a finished animation to a chosen frame, for example to show a specific pose."
     },
     {

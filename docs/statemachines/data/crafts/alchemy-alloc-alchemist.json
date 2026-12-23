@@ -141,34 +141,34 @@
         "ok = 0"
       ],
       "doc": "A hire command reaches the server or the client's command executor.",
-      "src": "alchemistry_logic.c:332"
+      "src": "alchemistry_logic.c:333"
     },
     {
       "from": "target",
       "to": "failed",
       "guard": "!building",
       "doc": "The building id in the command matches nothing, for example because the building was destroyed meanwhile.",
-      "src": "alchemistry_logic.c:338"
+      "src": "alchemistry_logic.c:339"
     },
     {
       "from": "target",
       "to": "failed",
       "guard": "!is_lab",
       "doc": "The building is not an alchemist laboratory.",
-      "src": "alchemistry_logic.c:351"
+      "src": "alchemistry_logic.c:352"
     },
     {
       "from": "target",
       "to": "entry",
       "doc": "The laboratory is valid. A character entry is searched.",
-      "src": "alchemistry_logic.c:360"
+      "src": "alchemistry_logic.c:361"
     },
     {
       "from": "entry",
       "to": "character",
       "guard": "free_entry",
       "doc": "An unused character entry is taken.",
-      "src": "alchemistry_logic.c:389"
+      "src": "alchemistry_logic.c:390"
     },
     {
       "from": "entry",
@@ -178,13 +178,13 @@
         "reused = 1"
       ],
       "doc": "All entries were used once, so the entry of a dead character is recycled. The live character count is corrected first.",
-      "src": "alchemistry_logic.c:386"
+      "src": "alchemistry_logic.c:387"
     },
     {
       "from": "entry",
       "to": "failed",
       "doc": "All 0x300 character entries hold living characters. The hire is refused.",
-      "src": "alchemistry_logic.c:376"
+      "src": "alchemistry_logic.c:377"
     },
     {
       "from": "character",
@@ -195,7 +195,7 @@
         "gm_RandomQuadratic"
       ],
       "doc": "The laboratory already had a record from an earlier alchemist. It is cleared and reused.",
-      "src": "alchemistry_logic.c:584"
+      "src": "alchemistry_logic.c:585"
     },
     {
       "from": "character",
@@ -209,7 +209,7 @@
         "gm_RandomQuadratic"
       ],
       "doc": "The laboratory never had an alchemist. A record is allocated for it.",
-      "src": "alchemistry_logic.c:580"
+      "src": "alchemistry_logic.c:581"
     },
     {
       "from": "record",
@@ -224,7 +224,7 @@
         "gm_ObjectsAvailble"
       ],
       "doc": "Every product the laboratory offered before is removed and the product of the new alchemist's first recipe is added.",
-      "src": "alchemistry_logic.c:622"
+      "src": "alchemistry_logic.c:623"
     },
     {
       "from": "record",
@@ -236,7 +236,7 @@
         "gm_ObjectsAvailble"
       ],
       "doc": "The building has no product store, so only the record is set up.",
-      "src": "alchemistry_logic.c:628"
+      "src": "alchemistry_logic.c:629"
     }
   ],
   "notes": [

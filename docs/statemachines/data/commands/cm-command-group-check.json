@@ -150,7 +150,7 @@
         "head_mark = 2",
         "member_mark = 2"
       ],
-      "src": "command.c:1974",
+      "src": "command.c:1978",
       "doc": "A member's precondition does not hold."
     },
     {
@@ -160,7 +160,7 @@
         "head_mark = 1",
         "member_mark = 1"
       ],
-      "src": "command.c:1964",
+      "src": "command.c:1968",
       "doc": "Every command of the group may run, so the whole group is accepted."
     },
     {

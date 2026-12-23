@@ -346,7 +346,7 @@ Game functions cited as the source of a machine.
 | `amt_fio_LoadAemter` | [Office table lifecycle (reset, populate, save, load)](machines/offices/amt-office-table-lifecycle.md) | source | RELOC |
 | `amt_fio_LoadAemter` | [Offices and court overview](machines/offices/offices-overview.md) | source | RELOC |
 | `amt_fio_SaveAemter` | [Office table lifecycle (reset, populate, save, load)](machines/offices/amt-office-table-lifecycle.md) | source | RELOC |
-| `amt_GetOfficeGroupHumanFlags` | [Daily office election round](machines/offices/amt-office-election-round.md) | native | SIZE_MISMATCH |
+| `amt_GetOfficeGroupHumanFlags` | [Daily office election round](machines/offices/amt-office-election-round.md) | native | RELOC |
 | `amt_GetOfficeOverlord` | [Title offices 0x23 to 0x25: nominate, vacate, assign](machines/offices/amt-title-office-cycle.md) | source | RELOC |
 | `amt_GetRankLimits` | [Outside candidates for unwanted offices](machines/offices/amt-office-npc-candidate.md) | source | RELOC |
 | `amt_GetSpecialOfficeId` | [Title offices 0x23 to 0x25: nominate, vacate, assign](machines/offices/amt-title-office-cycle.md) | source | RELOC |
@@ -867,8 +867,8 @@ Game functions cited as the source of a machine.
 | `d2_DrawSpriteGridSlot` | [Mouse cursor shape bank](machines/ui/ui-d2-cursor-shape-bank.md) | source | RELOC |
 | `d2_DrawStatusBannerText` | [Status banner text](machines/ui/ui-d2-status-banner.md) | source | RELOC |
 | `d2_EditRoutePointDialog` | [Trade route stop editor](machines/ui/ui-d2-route-point-edit-dialog.md) | native | NEAR_MATCHING |
-| `d2_EnterBuildingObjekt` | [Building entry request](machines/ui/ui-d2-enter-building-objekt.md) | native | SIZE_MISMATCH |
-| `d2_EnterBuildingObjekt` | [Town view and HUD](machines/ui/map-ui-hud.md) | native | SIZE_MISMATCH |
+| `d2_EnterBuildingObjekt` | [Building entry request](machines/ui/ui-d2-enter-building-objekt.md) | native | RELOC |
+| `d2_EnterBuildingObjekt` | [Town view and HUD](machines/ui/map-ui-hud.md) | native | RELOC |
 | `d2_EnterGebaeudeInterior` | [Building interior visit](machines/ui/ui-d2-enter-gebaeude-interior.md) | native | NEAR_MATCHING |
 | `d2_EnterGebaeudeInterior` | [Town view and HUD](machines/ui/map-ui-hud.md) | native | NEAR_MATCHING |
 | `d2_EnterMenuScreen` | [Options menu fade transition (GOLD)](machines/ui/ui-d2-town-view-fade.md) | source | RELOC |
@@ -1599,7 +1599,7 @@ Game functions cited as the source of a machine.
 | `d3_EnumerateDisplayAdapters` | [Display device and options](machines/engine3d/map-engine3d-device.md) | native | RELOC |
 | `d3_EnumerateDisplayAdapters` | [Display mode filter per adapter](machines/engine3d/d3-display-adapter-enumeration.md) | native | RELOC |
 | `d3_EnumerateDisplayAdapters` | [Display mode filter per adapter](machines/engine3d/d3-display-adapter-enumeration.md) | native | RELOC |
-| `d3_EvictOrCacheSurface` | [GOLD render surface cache](machines/engine3d/d3-gold-surface-cache.md) | native | NEAR_MATCHING |
+| `d3_EvictOrCacheSurface` | [GOLD render surface cache](machines/engine3d/d3-gold-surface-cache.md) | native | RELOC |
 | `d3_ExpandObjectBounds` | [Scene object supermap flags (GOLD)](machines/engine3d/d3-object-supermap-flags.md) | source | EXACT |
 | `d3_FinalizeBinMeshSection` | [Binary model chunk dispatcher](machines/engine3d/d3-binary-chunk-dispatch.md) | source | EXACT |
 | `d3_FinalizeMeshSection` | [Text model block parser](machines/engine3d/d3-text-block-parser.md) | source | EXACT |
@@ -1627,7 +1627,7 @@ Game functions cited as the source of a machine.
 | `d3_Init` | [Display device and options](machines/engine3d/map-engine3d-device.md) | source | RELOC |
 | `d3_InitFloorGeometryBuffers` | [Floor geometry dirty bit](machines/engine3d/d3-floor-geometry-dirty.md) | source | RELOC |
 | `d3_InitFloorTileCache` | [GOLD floor tile texture cache](machines/engine3d/d3-gold-floor-tile-cache.md) | native | RELOC |
-| `d3_InitializeFloorGrid` | [Floor geometry dirty bit](machines/engine3d/d3-floor-geometry-dirty.md) | source | SIZE_MISMATCH |
+| `d3_InitializeFloorGrid` | [Floor geometry dirty bit](machines/engine3d/d3-floor-geometry-dirty.md) | source | RELOC |
 | `d3_InitRenderVertexBuffer` | [Effects and battle objects](machines/engine3d/map-engine3d-effects.md) | source | RELOC |
 | `d3_InitRenderVertexBuffer` | [Particle vertex buffer write cursor](machines/engine3d/d3-render-vertex-buffer-cursor.md) | source | RELOC |
 | `d3_InitSceneLevel` | [d3_SelectSceneContext call phases](machines/engine3d/d3-select-scene-context-steps.md) | source | RELOC |
@@ -2252,7 +2252,7 @@ Game functions cited as the source of a machine.
 | `gm_HandleRank5DomizilPrivilege` | [Information only privilege handler](machines/game-rules/privilege-info-handler.md) | source | RELOC |
 | `gm_HandleRank8Privilege` | [Information only privilege handler](machines/game-rules/privilege-info-handler.md) | source | RELOC |
 | `gm_HandleRank9Privilege` | [Information only privilege handler](machines/game-rules/privilege-info-handler.md) | source | RELOC |
-| `gm_HandleRankBelow3Privilege` | [Information only privilege handler](machines/game-rules/privilege-info-handler.md) | native | SIZE_MISMATCH |
+| `gm_HandleRankBelow3Privilege` | [Information only privilege handler](machines/game-rules/privilege-info-handler.md) | native | RELOC |
 | `gm_HandleResidence3Privilege` | [Information only privilege handler](machines/game-rules/privilege-info-handler.md) | source | RELOC |
 | `gm_HandleSecondaryLawPrivilege` | [Office privilege handler with per round use flag](machines/game-rules/privilege-action-handler.md) | source | RELOC |
 | `gm_HandleSeniorGegenspionagePrivilege` | [Office privilege handler with per round use flag](machines/game-rules/privilege-action-handler.md) | source | RELOC |
@@ -3149,8 +3149,8 @@ Game functions cited as the source of a machine.
 | `nt_ListenForServerAnnouncements` | [LAN server discovery](machines/network/net-server-discovery.md) | source | RELOC |
 | `nt_ListenForServerAnnouncements` | [Network overview](machines/network/network-overview.md) | source | RELOC |
 | `nt_RecordPacketStats` | [Client packet statistics counters](machines/network/net-packet-stats.md) | source | RELOC |
-| `nt_Recv` | [Client command receive (nt_Recv)](machines/network/net-client-recv.md) | native | NEAR_MATCHING |
-| `nt_Recv` | [Client TCP connection to the server](machines/network/net-client-connection.md) | native | NEAR_MATCHING |
+| `nt_Recv` | [Client command receive (nt_Recv)](machines/network/net-client-recv.md) | native | RELOC |
+| `nt_Recv` | [Client TCP connection to the server](machines/network/net-client-connection.md) | native | RELOC |
 | `nt_ResetPacketStats` | [Client packet statistics counters](machines/network/net-packet-stats.md) | source | RELOC |
 | `nt_SendBroadcast` | [Client UDP broadcast socket](machines/network/net-broadcast-socket.md) | source | RELOC |
 | `ob_HandleBepflanzung` | [All systems of the game](machines/app/game-systems.md) | source | RELOC |
@@ -3174,9 +3174,9 @@ Game functions cited as the source of a machine.
 | `PopErrorContext` | [Error context stack](machines/runtime/runtime-err-context-stack.md) | source | RELOC |
 | `PreloadAnim` | [Animation stream preload and attach](machines/engine3d/d3-anim-stream-preload.md) | source | RELOC |
 | `PreloadAnim` | [Scene objects](machines/engine3d/map-engine3d-objects.md) | source | RELOC |
-| `PrepareFloorWater` | [Floor geometry dirty bit](machines/engine3d/d3-floor-geometry-dirty.md) | source | SIZE_MISMATCH |
-| `PrepareFloorWater` | [Floor tile water build](machines/runtime/runtime-d3-floor-water-prepare.md) | native | SIZE_MISMATCH |
-| `PrepareFloorWater` | [Runtime services overview](machines/runtime/runtime-overview.md) | native | SIZE_MISMATCH |
+| `PrepareFloorWater` | [Floor geometry dirty bit](machines/engine3d/d3-floor-geometry-dirty.md) | source | NEAR_MATCHING |
+| `PrepareFloorWater` | [Floor tile water build](machines/runtime/runtime-d3-floor-water-prepare.md) | native | NEAR_MATCHING |
+| `PrepareFloorWater` | [Runtime services overview](machines/runtime/runtime-overview.md) | native | NEAR_MATCHING |
 | `ProcessActiveContexts` | [Event script slot lifecycle](machines/events/script-slot-lifecycle.md) | source | RELOC |
 | `ProcessSendData` | [Server outgoing command queue of a slot](machines/server/server-outgoing-queue.md) | source | EXACT |
 | `ProcessSendData` | [Server packet send framing](machines/server/server-send-framing.md) | source | EXACT |

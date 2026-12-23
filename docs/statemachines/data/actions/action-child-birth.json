@@ -154,7 +154,7 @@
       "from": "*",
       "to": "sm1",
       "event": "abort",
-      "src": "command.c:5918",
+      "src": "command.c:5921",
       "doc": "Another part of the game cancels this action. The handler sees the cancel value on its next dispatch."
     },
     {
@@ -245,7 +245,7 @@
         "cm_RequestAllocSpieler",
         "gm_RandomMod"
       ],
-      "doc": "The child is born and the couple can try again after 1 to 8 days. For an owner with entity state 6 a birth packet (byte 8 = 7, byte 0x26 = 0x20, both parents) is staged. The game time is copied to packet+0x18, but gm_AddTime adds the 30 minutes to the 14 bytes at packet+0x14, whose first int is -1, so the staged time is not now + 30 minutes (0x005514be to 0x005514d4, he_RunChildBirth.c:68-72). +0xac = 0. cm_RequestAllocSpieler(8, parent ids ordered by the owner's byte +9 (gender), 0, id of the owner's building at +0x170 or -1, 0, 0, 2). action_state = 0, day field of the due time += gm_RandomMod(8) + 1.",
+      "doc": "The child is born and the couple can try again after 1 to 8 days. For an owner with entity state 6 a birth packet (byte 8 = 7, byte 0x26 = 0x20, both parents) is staged. The game time is copied to packet+0x18, but gm_AddTime adds the 30 minutes to the 14 bytes at packet+0x14, whose first int is -1, so the staged time is not now + 30 minutes (0x005514be to 0x005514d4, he_RunChildBirth.c:80-84). +0xac = 0. cm_RequestAllocSpieler(8, parent ids ordered by the owner's byte +9 (gender), 0, id of the owner's building at +0x170 or -1, 0, 0, 2). action_state = 0, day field of the due time += gm_RandomMod(8) + 1.",
       "src": "0x0055152f"
     }
   ],

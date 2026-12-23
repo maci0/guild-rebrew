@@ -108,7 +108,7 @@
         "d3d_LogResultError"
       ],
       "doc": "The fog colour (state 0x22) is set, fog (0x1c) switched on and the depth buffer (state 7) set to the device's depth mode g_fe79a0.",
-      "src": "d3_d3d.c:2921"
+      "src": "d3_d3d.c:2920"
     },
     {
       "from": "*",
@@ -127,7 +127,7 @@
         "d3d_LogResultError"
       ],
       "doc": "Fog is switched on, depth testing and depth writes are switched off.",
-      "src": "d3_d3d.c:2935"
+      "src": "d3_d3d.c:2934"
     },
     {
       "from": "*",
@@ -146,7 +146,7 @@
         "d3d_LogResultError"
       ],
       "doc": "Fog is switched off and the fog colour left as it was. The depth buffer is on.",
-      "src": "d3_d3d.c:2946"
+      "src": "d3_d3d.c:2945"
     },
     {
       "from": "*",
@@ -164,7 +164,7 @@
         "d3d_LogResultError"
       ],
       "doc": "The frame is drawn flat, without fog and without depth: later drawing covers earlier drawing.",
-      "src": "d3_d3d.c:2969"
+      "src": "d3_d3d.c:2968"
     }
   ],
   "notes": [

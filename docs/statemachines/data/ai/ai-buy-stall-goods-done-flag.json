@@ -106,7 +106,7 @@
       "actions": [
         "skipped = 0"
       ],
-      "src": "gm_RunRoundUpdate.c:112",
+      "src": "gm_RunRoundUpdate.c:113",
       "doc": "The new round clears the bit; the master may buy again."
     }
   ],

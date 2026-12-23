@@ -99,7 +99,7 @@ stateDiagram-v2
 | `gm_HandlePrivilege51` | C source | RELOC | GOLDTL `0x004fa090` | [`gm_HandlePrivilege51.c`](../../../../src/Develop/DieGildeAddOn/game/gm_HandlePrivilege51.c) |
 | `gm_HandlePrivilege52` | C source | RELOC | GOLDTL `0x004fa160` | [`gm_HandlePrivilege52.c`](../../../../src/Develop/DieGildeAddOn/game/gm_HandlePrivilege52.c) |
 | `gm_HandlePrivilegeSlot56` | C source | RELOC | GOLDTL `0x004fa460` | [`gm_HandlePrivilegeSlot56.c`](../../../../src/Develop/DieGildeAddOn/game/gm_HandlePrivilegeSlot56.c) |
-| `gm_HandleRankBelow3Privilege` | native disassembly | SIZE_MISMATCH | GOLDTL `0x004f7310` | [`gm_HandleRankBelow3Privilege.c`](../../../../src/Develop/DieGildeAddOn/game/gm_HandleRankBelow3Privilege.c) |
+| `gm_HandleRankBelow3Privilege` | native disassembly | RELOC | GOLDTL `0x004f7310` | [`gm_HandleRankBelow3Privilege.c`](../../../../src/Develop/DieGildeAddOn/game/gm_HandleRankBelow3Privilege.c) |
 
 ## Notes
 

@@ -135,7 +135,7 @@
       "actions": [
         "message_sent = 0"
       ],
-      "src": "gm_RunRoundUpdate.c:112",
+      "src": "gm_RunRoundUpdate.c:113",
       "doc": "The new round clears the bit; the Meister may order the search again."
     },
     {

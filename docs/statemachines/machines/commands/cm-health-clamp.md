@@ -43,10 +43,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | modify |  | Clamp | An action is paid for, or the character gains action points, for example at the start of a round. | `action_points = min(max(action_points + delta, 0), 0x32)` |  | `command.c:7796` |
-| 1 | Clamp | automatic | `action_points >= 0x32` | At maximum 0x32 | The gain stops at 50 points. |  |  | `command.c:7799` |
-| 2 | Clamp | automatic | `action_points <= 0` | At 0 | A cost cannot push the points below zero. |  |  | `command.c:7797` |
-| 3 | Clamp | automatic |  | Between 1 and 0x31 | The character ends up somewhere in between. |  |  | `command.c:7801` |
+| 0 | any state | modify |  | Clamp | An action is paid for, or the character gains action points, for example at the start of a round. | `action_points = min(max(action_points + delta, 0), 0x32)` |  | `command.c:7797` |
+| 1 | Clamp | automatic | `action_points >= 0x32` | At maximum 0x32 | The gain stops at 50 points. |  |  | `command.c:7800` |
+| 2 | Clamp | automatic | `action_points <= 0` | At 0 | A cost cannot push the points below zero. |  |  | `command.c:7798` |
+| 3 | Clamp | automatic |  | Between 1 and 0x31 | The character ends up somewhere in between. |  |  | `command.c:7802` |
 
 ## Events
 
@@ -71,7 +71,7 @@ stateDiagram-v2
 
 ## Notes
 
-- An unknown entity id returns 1 without a change (command.c:7794).
-- Server 0x5b (cm_ExModifyStamina, command.c:7810): byte +0x1b1 plus delta, clamped to 0..0xff, then amt_ReleaseEntityOffices. Server 0x5d (cm_ExModifyStat, command.c:7870): stat index 0..4 at +0x80, clamped to 0..gm_CharacterStatScale.
+- An unknown entity id returns 1 without a change (command.c:7795).
+- Server 0x5b (cm_ExModifyStamina, command.c:7811): byte +0x1b1 plus delta, clamped to 0..0xff, then amt_ReleaseEntityOffices. Server 0x5d (cm_ExModifyStat, command.c:7871): stat index 0..4 at +0x80, clamped to 0..gm_CharacterStatScale.
 - The client handlers in those slots are cm_ExBlockCharacter (0x5b, GOLDTL 0x004cd690) and cm_ExModifyEntityLevel (0x5d, GOLDTL 0x004cd7a0), both RELOC. For 0x5b the client name fits and the server name cm_ExModifyStamina does not: byte +0x1b1 counts the terms a character is blocked (jailed). cut_ExecuteProzessPunishment sends +1, +2 and +3 for sentences 4, 6 and 8 and 0xff with office release for the death sentence (cut_ExecuteProzessPunishment.c:100 to 119), he_RunCaptiveReleaseOffer sends minus the current value to free a captive, and the office code skips characters whose +0x1b1 is nonzero (aemter.c:2505). For 0x5d the server name fits better: both handlers add a delta to one of the five skill bytes at +0x80 (senders gm_IncreaseEntitySkill, gm_HandleMsg3aBoostSkill, gm_HandleMsg3bReduceSkill); the client clamps to 0..252, the server to 0..gm_CharacterStatScale.
 - Reading +0x194 as action points follows from main_RundenBeginn.c:145 to 146, which adds 4 plus a bonus plus the event values each round, and from d2_CheckActionBlocker, which compares the same field with the cost of an action.

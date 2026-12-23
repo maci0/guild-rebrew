@@ -64,7 +64,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `reset` | d2_ResetTextLog() | Called once when d2_RunNetLobbySetup opens the lobby (d2_RunNetLobbySetup.c:105). |
+| `reset` | d2_ResetTextLog() | Called once when d2_RunNetLobbySetup opens the lobby (d2_RunNetLobbySetup.c:106). |
 | `append` | lb_AppendChatLog(scene_id, target, text) | A chat line arrives through d3_ApplyLobbySceneUpdate. The sender's two name fields are formatted from the scene entry, or ??????? when it is missing. |
 | `first` | d2_GetCurrentTextLogRecord() | The lobby chat refresh starts reading. |
 | `next` | d2_NextTextLogRecord() | The lobby chat refresh asks for the following line. |

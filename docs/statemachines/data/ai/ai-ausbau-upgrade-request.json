@@ -117,7 +117,7 @@
         "sent = 0"
       ],
       "doc": "The new round lifts the block; the master may spend again.",
-      "src": "gm_RunRoundUpdate.c:112"
+      "src": "gm_RunRoundUpdate.c:113"
     },
     {
       "from": "spent",

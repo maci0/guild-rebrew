@@ -46,18 +46,18 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Player not in the list | join | `list_ok && free_slots > 0` | Player holds a candidate slot | The character announces its candidacy and a slot is free. | `free_slots--`<br>`ret = 0` |  | `command.c:7631` |
-| 1 | Player not in the list | join |  | Player not in the list | The candidacy is refused. No building, no election object, or all four slots taken. | `ret = 1` |  | `command.c:7626` |
-| 2 | Player holds a candidate slot | join |  | Player holds a candidate slot | The character is already a candidate, so a second slot is refused. | `ret = 1` |  | `command.c:7617` |
-| 3 | Player holds a candidate slot | leave | `list_ok` | Player not in the list | The character withdraws its candidacy. | `free_slots++`<br>`ret = 0` |  | `command.c:7655` |
-| 4 | Player holds a candidate slot | leave |  | Player holds a candidate slot | The office building or its election record is missing, so the withdrawal fails. | `ret = 1` |  | `command.c:7641` |
-| 5 | Player not in the list | leave |  | Player not in the list | The character tries to withdraw without being a candidate, so the command is refused. | `ret = 1` |  | `command.c:7650` |
-| 6 | Player holds a candidate slot | clear | `list_ok && !owner_blocks` | Player not in the list | The candidacy is removed from outside, for example when the character can no longer stand. Every slot that holds the player id is set to -1. | `free_slots++`<br>`ret = 0` |  | `command.c:7692` |
-| 7 | Player holds a candidate slot | clear |  | Player holds a candidate slot | The removal is refused because the election record is missing or the building's owner blocks it. | `ret = 1` |  | `command.c:7676` |
-| 8 | Player not in the list | clear | `list_ok && !owner_blocks` | Player not in the list | The removal succeeds trivially, the character was not listed. | `ret = 0` |  | `command.c:7688` |
-| 9 | Player not in the list | clear |  | Player not in the list | The removal is refused and the character was not listed anyway. | `ret = 1` |  | `command.c:7676` |
-| 10 | Player holds a candidate slot | other |  | Player holds a candidate slot | An unknown action code is refused. | `ret = 1` |  | `command.c:7681` |
-| 11 | Player not in the list | other |  | Player not in the list | An unknown action code is refused. | `ret = 1` |  | `command.c:7681` |
+| 0 | Player not in the list | join | `list_ok && free_slots > 0` | Player holds a candidate slot | The character announces its candidacy and a slot is free. | `free_slots--`<br>`ret = 0` |  | `command.c:7632` |
+| 1 | Player not in the list | join |  | Player not in the list | The candidacy is refused. No building, no election object, or all four slots taken. | `ret = 1` |  | `command.c:7627` |
+| 2 | Player holds a candidate slot | join |  | Player holds a candidate slot | The character is already a candidate, so a second slot is refused. | `ret = 1` |  | `command.c:7618` |
+| 3 | Player holds a candidate slot | leave | `list_ok` | Player not in the list | The character withdraws its candidacy. | `free_slots++`<br>`ret = 0` |  | `command.c:7656` |
+| 4 | Player holds a candidate slot | leave |  | Player holds a candidate slot | The office building or its election record is missing, so the withdrawal fails. | `ret = 1` |  | `command.c:7642` |
+| 5 | Player not in the list | leave |  | Player not in the list | The character tries to withdraw without being a candidate, so the command is refused. | `ret = 1` |  | `command.c:7651` |
+| 6 | Player holds a candidate slot | clear | `list_ok && !owner_blocks` | Player not in the list | The candidacy is removed from outside, for example when the character can no longer stand. Every slot that holds the player id is set to -1. | `free_slots++`<br>`ret = 0` |  | `command.c:7693` |
+| 7 | Player holds a candidate slot | clear |  | Player holds a candidate slot | The removal is refused because the election record is missing or the building's owner blocks it. | `ret = 1` |  | `command.c:7677` |
+| 8 | Player not in the list | clear | `list_ok && !owner_blocks` | Player not in the list | The removal succeeds trivially, the character was not listed. | `ret = 0` |  | `command.c:7689` |
+| 9 | Player not in the list | clear |  | Player not in the list | The removal is refused and the character was not listed anyway. | `ret = 1` |  | `command.c:7677` |
+| 10 | Player holds a candidate slot | other |  | Player holds a candidate slot | An unknown action code is refused. | `ret = 1` |  | `command.c:7682` |
+| 11 | Player not in the list | other |  | Player not in the list | An unknown action code is refused. | `ret = 1` |  | `command.c:7682` |
 
 ## Events
 
@@ -87,7 +87,7 @@ stateDiagram-v2
 
 ## Notes
 
-- Check twins: client cm_ChkJoinLeaveElection at command.c:3272, server at command.c:3185. They return the same verdicts without writing.
+- Check twins: client cm_ChkJoinLeaveElection at command.c:3276, server at command.c:3189. They return the same verdicts without writing.
 - The client handler for slot 0x54 is cm_ClientExJoinLeaveElection in cm_election_trade_commands.c (GOLDTL 0x004cd090). That file was not a candidate of this slice; the transitions cite the server handler.
 - The handler presets status 2 and writes status 1 on the accepting paths.
-- For 'cler' the check returns 1 when the election object is missing, the handler likewise (command.c:3351, command.c:7684).
+- For 'cler' the check returns 1 when the election object is missing, the handler likewise (command.c:3355, command.c:7685).

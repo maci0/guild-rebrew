@@ -213,7 +213,7 @@
       ],
       "returns": "3",
       "doc": "Placeholder pleasure method: nothing happens in the world, but returning 3 lets the selector relieve the character's pleasure drive.",
-      "src": "ai_RunDummyVergnuegen.c:5"
+      "src": "ai_RunDummyVergnuegen.c:7"
     },
     {
       "from": "*",

@@ -179,7 +179,7 @@
     }
   ],
   "notes": [
-    "The guard compares the length with the type byte (packetLength > *packetData). Byte 0 of a command is its type and the word at +1 its total length including the 3 byte header: nt_Recv reads those 3 bytes first (nt_Recv.c:38-39) and nt_FlushSend counts a send as complete when the offset equals the word at +1 (nt_FlushSend.c:39). The guard therefore skips every command whose total length is not above its type number. Why it compares with the type is not visible in the code.",
+    "The guard compares the length with the type byte (packetLength > *packetData). Byte 0 of a command is its type and the word at +1 its total length including the 3 byte header: nt_Recv reads those 3 bytes first (nt_Recv.c:37-38) and nt_FlushSend counts a send as complete when the offset equals the word at +1 (nt_FlushSend.c:39). The guard therefore skips every command whose total length is not above its type number. Why it compares with the type is not visible in the code.",
     "The model shows one row. The real table has 106 rows, one per command type.",
     "nt_ReceivedPacketCount and nt_SentPacketCount are cleared and printed but no reviewed function increments them, so nt_FormatPacketStats divides by them as they are (nt_FormatPacketStats.c:32).",
     "nt_FormatPacketStats builds its lines with sprintf into a local buffer and does not pass them on in the client."

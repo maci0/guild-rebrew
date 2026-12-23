@@ -105,7 +105,7 @@
         "cm_RequestChangeBits"
       ],
       "doc": "Price manipulation is marked as used for this character.",
-      "src": "aemter.c:4654"
+      "src": "aemter.c:4657"
     },
     {
       "from": "*",
@@ -118,7 +118,7 @@
         "cm_RequestChangeBits"
       ],
       "doc": "The unrest privilege is marked as used for this character.",
-      "src": "aemter.c:4732"
+      "src": "aemter.c:4735"
     },
     {
       "from": "*",
@@ -131,7 +131,7 @@
         "cm_RequestChangeBits"
       ],
       "doc": "The office intrigue is marked as used, even when the attempt failed.",
-      "src": "aemter.c:4813"
+      "src": "aemter.c:4816"
     },
     {
       "from": "*",
@@ -141,11 +141,11 @@
         "bits = 0"
       ],
       "doc": "The round change ANDs +0x1c8 of every character with 0xe0874703, which clears all three marks, so each privilege can be used once per round (round-entity-flag-reset).",
-      "src": "gm_RunRoundUpdate.c:112"
+      "src": "gm_RunRoundUpdate.c:113"
     }
   ],
   "notes": [
-    "The bits are cleared at every round change: gm_RunRoundUpdate ANDs +0x1c8 of all characters with 0xe0874703 (gm_RunRoundUpdate.c:112, GoldTL 0x005430c3), a mask without 0x4000000, 0x8000000 and 0x10000000. The source search missed it because the mask is written as the kept bits.",
+    "The bits are cleared at every round change: gm_RunRoundUpdate ANDs +0x1c8 of all characters with 0xe0874703 (gm_RunRoundUpdate.c:113, GoldTL 0x005430c3), a mask without 0x4000000, 0x8000000 and 0x10000000. The source search missed it because the mask is written as the kept bits.",
     "Other bits of +0x1c8 belong to other features (0x40000 marriage, 0x400 duel, 0x4000 citizenship) and are not part of this machine."
   ]
 }

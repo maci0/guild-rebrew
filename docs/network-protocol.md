@@ -135,7 +135,7 @@ Native receive entry points are GoldTL `0x004210a0` and English server
 
 Sources: [queue record](../src/Develop/DieGildeAddOn/command/client_queued_packet.h),
 [client enqueue](../src/Develop/DieGildeAddOn/command/cm_EnqueueClientPacket.c),
-[client receive](../src/Develop/Units/net/nt_ReceivePacketFragments.c),
+[client receive](../src/Develop/Units/net/nt_Recv.c),
 [server I/O and routing](../src/Develop/DieGildeAddOnServer/server.c),
 [client dispatch](../src/Develop/DieGildeAddOn/command/cm_IsQueuedCommandComplete.c).
 

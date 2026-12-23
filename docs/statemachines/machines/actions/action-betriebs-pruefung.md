@@ -59,7 +59,7 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Record allocated | create |  | 0 Send inspector | Due time = now + 2 minutes. Sets bit 0x800 at building+0x5a when the building exists. |  | `gm_StartFilteredEntitySearch` `gm_AddTime` `cm_RequestChangeBits` | `he_AllocBetriebsPruefung.c:19` |
 | 1 | any state | cancel |  | -2 Owner invalid | The owner entity of the action no longer exists or was replaced. The framework marks the record so the handler removes it on this dispatch. Kind 0x64 is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction.c:75` |
-| 2 | any state | abort |  | -1 Cancelled (not handled) | Another part of the game cancels this action. The handler sees the cancel value on its next dispatch. |  |  | `command.c:5918` |
+| 2 | any state | abort |  | -1 Cancelled (not handled) | Another part of the game cancels this action. The handler sees the cancel value on its next dispatch. |  |  | `command.c:5921` |
 | 3 | any state | tick | `!refs_ok` | Record freed | The inspector, the building or the building's owner no longer exists, so the inspection is dropped. |  | `he_FreeAction` | `he_RunBetriebsPruefung.c:67` |
 | 4 | -2 Owner invalid | tick |  | Record freed | The cancelled action is removed and its record slot released. |  | `he_FreeAction` | `he_RunBetriebsPruefung.c:67` |
 | 5 | -1 Cancelled (not handled) | tick |  | -1 Cancelled (not handled) | The switch has no case for -1. |  |  | `he_RunBetriebsPruefung.c:70` |

@@ -43,10 +43,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | begin | `fog_arg && depth_arg` | Fog and depth | The fog colour (state 0x22) is set, fog (0x1c) switched on and the depth buffer (state 7) set to the device's depth mode g_fe79a0. | `fog = 1`<br>`depth = 1`<br>`zwrite = !no_zwrite` | `BeginScene` `SetTexture` `SetRenderState` `d3d_LogResultError` | `d3_d3d.c:2921` |
-| 1 | any state | begin | `fog_arg` | Fog only | Fog is switched on, depth testing and depth writes are switched off. | `fog = 1`<br>`depth = 0`<br>`zwrite = 0` | `BeginScene` `SetTexture` `SetRenderState` `d3d_LogResultError` | `d3_d3d.c:2935` |
-| 2 | any state | begin | `depth_arg` | Depth only | Fog is switched off and the fog colour left as it was. The depth buffer is on. | `fog = 0`<br>`depth = 1`<br>`zwrite = !no_zwrite` | `BeginScene` `SetTexture` `SetRenderState` `d3d_LogResultError` | `d3_d3d.c:2946` |
-| 3 | any state | begin |  | No fog, no depth | The frame is drawn flat, without fog and without depth: later drawing covers earlier drawing. | `fog = 0`<br>`depth = 0`<br>`zwrite = 0` | `BeginScene` `SetTexture` `SetRenderState` `d3d_LogResultError` | `d3_d3d.c:2969` |
+| 0 | any state | begin | `fog_arg && depth_arg` | Fog and depth | The fog colour (state 0x22) is set, fog (0x1c) switched on and the depth buffer (state 7) set to the device's depth mode g_fe79a0. | `fog = 1`<br>`depth = 1`<br>`zwrite = !no_zwrite` | `BeginScene` `SetTexture` `SetRenderState` `d3d_LogResultError` | `d3_d3d.c:2920` |
+| 1 | any state | begin | `fog_arg` | Fog only | Fog is switched on, depth testing and depth writes are switched off. | `fog = 1`<br>`depth = 0`<br>`zwrite = 0` | `BeginScene` `SetTexture` `SetRenderState` `d3d_LogResultError` | `d3_d3d.c:2934` |
+| 2 | any state | begin | `depth_arg` | Depth only | Fog is switched off and the fog colour left as it was. The depth buffer is on. | `fog = 0`<br>`depth = 1`<br>`zwrite = !no_zwrite` | `BeginScene` `SetTexture` `SetRenderState` `d3d_LogResultError` | `d3_d3d.c:2945` |
+| 3 | any state | begin |  | No fog, no depth | The frame is drawn flat, without fog and without depth: later drawing covers earlier drawing. | `fog = 0`<br>`depth = 0`<br>`zwrite = 0` | `BeginScene` `SetTexture` `SetRenderState` `d3d_LogResultError` | `d3_d3d.c:2968` |
 
 ## Events
 

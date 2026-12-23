@@ -102,7 +102,7 @@
         "d2_SetControlText"
       ],
       "doc": "The book opens and this cart is somewhere other than the building: its label and the clickable overlay for that place are created.",
-      "src": "d2_InitWorkerOverlaySlots.c:213"
+      "src": "d2_InitWorkerOverlaySlots.c:87"
     },
     {
       "from": "*",
@@ -119,7 +119,7 @@
         "d2_SetElementFont"
       ],
       "doc": "The book opens: the slot's ids are reset to -1. A cart in the building itself gets only its label; slots past the cart count stay empty.",
-      "src": "d2_InitWorkerOverlaySlots.c:159"
+      "src": "d2_InitWorkerOverlaySlots.c:87"
     },
     {
       "from": "none",
@@ -136,7 +136,7 @@
         "d2_SetControlText"
       ],
       "doc": "The worker is somewhere else: create the clickable overlay for that place.",
-      "src": "d2_UpdateWorkerOverlaySlots.c:140"
+      "src": "d2_UpdateWorkerOverlaySlots.c:60"
     },
     {
       "from": "link",
@@ -151,7 +151,7 @@
         "d2_SetControlText"
       ],
       "doc": "Refresh the label and the overlay text.",
-      "src": "d2_UpdateWorkerOverlaySlots.c:151"
+      "src": "d2_UpdateWorkerOverlaySlots.c:60"
     },
     {
       "from": "link",
@@ -165,7 +165,7 @@
         "d2_EnterBuildingObjekt"
       ],
       "doc": "The player clicks the place name and goes to the building where the worker or cart is. d2_EnterBuildingObjekt is called with the overlay's associated object, -1 and an empty string.",
-      "src": "d2_UpdateWorkerOverlaySlots.c:164"
+      "src": "d2_UpdateWorkerOverlaySlots.c:61"
     }
   ],
   "notes": [

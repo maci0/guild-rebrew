@@ -28,7 +28,7 @@
         "0": "no guild master title, no guild house of that class, house flagged (mask 1 at +0x5a) or house level below 3",
         "-2": "fewer than 8 points at entity +0x194"
       },
-      "doc": "amt_CheckHighOfficeEligibility for the local player (aemter.c:4501, RELOC)."
+      "doc": "amt_CheckHighOfficeEligibility for the local player (aemter.c:4504, RELOC)."
     },
     {
       "name": "grade",
