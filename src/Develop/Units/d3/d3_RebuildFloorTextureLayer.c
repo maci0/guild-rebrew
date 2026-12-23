@@ -480,6 +480,11 @@ float d3_FloorAxisX[4];
 float d3_FloorAxisY[4];
 float d3_FloorAxisZ[4];
 D3_FLOOR_BOX_VERTEX d3_FloorBoxVertices[8];
+float d3_FloorAmbient[4];
+float d3_FloorHighlight[4];
+float d3_FloorLight[4];
+unsigned char d3_FloorNoise[256][256];
+D3_FLOOR_FACE_UV d3_FloorTileUvs[64][4];
 
 /* Inferred Gold layout: eight projected floor-chunk box corners. */
 /* ADDRESS: GOLD 0x00442ac0 */
@@ -572,261 +577,204 @@ float* d3_BuildFloorChunkBounds(char* floor, char* chunk, int gridX, int gridY)
 	return &d3_FloorBoxVertices[0].x;
 }
 
+#include "Develop/Units/d3/client_scene_resources.h"
+
 #include <math.h>
 
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 
-extern float d3_ProjectionDist;
-extern float d3_ViewportCenterY;
+extern float d3_UnitAxisVectors[3];
+extern D3_CLIP_PLANE_SET d3_FrustumPlaneSets[64];
+extern volatile float g_fc294c;
+extern int* g_fc2dc8;
+extern int g_fc2dcc;
+extern int g_fc2dc4;
+extern int g_fc7b60;
+extern int g_fe75b0;
+extern int g_fe73f8;
 
-extern float d3_UnitAxisVectors[];
 /* Inferred: transform, light and queue the Gold floor chunk's water mesh. */
 /* ADDRESS: GOLD 0x004430c0 */
 /* ADDRESS: GOLDDE 0x004430c0 */
-void d3_PrepareFloorWaterBatch(char* floor, char* chunk)
+void d3_PrepareFloorWaterBatch(D3_FLOOR_GOLD* floor, D3_FLOOR_CHUNK* chunk)
 {
-	float base[4];
-	float normal[4];
-	float level, direction, alphaValue, inverse;
-	float shade;
+	float offset[4];
+	float position[4];
+	float scale;
+	float brightness;
+	float level;
+	float intensity;
+	float inverse;
 	double fog;
-	unsigned int packed;
-	char *vertex, *material, *face, *texture, *state, *heightBase, *lightBase;
-	int* span;
-	int* volatile cursor;
-	int count, faces, n, mask, row, x, i, offset, sample, limit, rowOffset;
+	int side;
+	int mask;
+	int count;
+	int face_count;
+	int row_cell;
+	int cell;
+	int row;
+	int x;
+	int i;
+	int limit;
 	int channel;
-	unsigned int temp;
-	unsigned char light, alpha;
-	unsigned int masked;
-	float point[4];
-	float height;
+	unsigned char* heights;
+	unsigned char* lights;
+	unsigned char light;
+	unsigned char alpha;
+	char* texture;
+	D3_FLOOR_WATER_ROW* water;
+	D3_FLOOR_MATERIAL* material;
+	D3_FLOOR_VERTEX* vertex;
+	D3_FLOOR_FACE* face;
+	D3_CLIP_PLANE_SET* clip_planes;
 
-	if (!floor || !chunk || chunk[0x5e] == 0 || chunk[0x60] == 0) {
+	if (floor == 0 || chunk == 0 || chunk->step == 0 || chunk->has_water == 0) {
 		return;
 	}
-
-	normal[0] = d3_FloorAxisZ[0];
-	normal[1] = d3_FloorAxisZ[1];
-	normal[2] = d3_FloorAxisZ[2];
-	d3_NormalizeVector(normal);
-
-	count = *(int*) (chunk + 0x14);
-	vertex = *(char**) (chunk + 0x1c);
-	n = *(int*) floor;
-	heightBase = *(char**) (floor + 0x18);
-	faces = *(int*) (chunk + 0x24);
-	lightBase = *(char**) (floor + 0x1c);
-	mask = *(int*) (floor + 0xc);
-	span = *(int**) (chunk + 0x34);
-
-	direction = *(float*) 0x5eb7ac - (float) fabs(
-										 normal[2] * *(float*) 0x5ebb7c + normal[1] * *(float*) 0x5ebb78 +
-										 normal[0] * (*(float*) d3_UnitAxisVectors)
-									 );
-
-	cursor = span + 2;
-	if (cursor[-1] >= 0) {
-		do {
-			temp = *(unsigned char*) (cursor + 2);
-			material = ((D3_FLOOR_GOLD*) floor)->waterRegions.p + temp * (int) sizeof(D3_FLOOR_MATERIAL);
-			row = cursor[-1];
-			x = cursor[0];
-			rowOffset = (row & mask) * n;
-
-			base[0] = (float) row * d3_FloorAxisY[0] + d3_FloorOrigin[0];
-			base[1] = (float) row * d3_FloorAxisY[1] + d3_FloorOrigin[1];
-			base[2] = (float) row * d3_FloorAxisY[2] + d3_FloorOrigin[2];
-
-			base[0] = (float) x * d3_FloorAxisX[0] + base[0];
-			base[1] = (float) x * d3_FloorAxisX[1] + base[1];
-			base[2] = (float) x * d3_FloorAxisX[2] + base[2];
-
-			temp = ((D3_FLOOR_MATERIAL*) material)->brightness_base;
-			level = direction * ((D3_FLOOR_MATERIAL*) material)->brightness_scale + (float) temp;
-
-			if (x <= cursor[1]) {
-
-				do {
-					sample = (x & mask) + rowOffset;
-					height = (float) (unsigned char) heightBase[sample];
-
-					point[0] = height * d3_FloorAxisZ[0];
-					point[1] = height * d3_FloorAxisZ[1];
-					point[2] = height * d3_FloorAxisZ[2];
-					point[0] = (((D3_FLOOR_MATERIAL*) material)->wave_output[(x & 3) + (row & 3) * 4][0]) + point[0];
-					point[1] += ((D3_FLOOR_MATERIAL*) material)->wave_output[(x & 3) + (row & 3) * 4][1];
-					point[2] += ((D3_FLOOR_MATERIAL*) material)->wave_output[(x & 3) + (row & 3) * 4][2];
-
-					*(float*) (vertex) = base[0] + point[0];
-					*(float*) (vertex + 4) = base[1] + point[1];
-					*(float*) (vertex + 8) = base[2] + point[2];
-
-					alphaValue = level + ((D3_FLOOR_MATERIAL*) material)->wave_output[(x & 3) + (row & 3) * 4][3];
-
-					alpha = (unsigned char) (int) MIN(255.0f, MAX(0.0f, alphaValue));
-
-					if ((material[0xa] & 1) != 0) {
-						temp = alpha;
-						packed = temp;
-						packed |= temp << 8;
-						packed |= temp << 16;
-						*(unsigned int*) (vertex + 0x40) = packed;
-					}
-					else {
-						light = (unsigned char) lightBase[sample];
-						masked = light & 0x7f;
-						shade = (float) (masked & 0xff) * 2.0f;
-
-						if ((char) light < 0) {
-							d3_FloatToInt(
-								&channel,
-								*(float*) 0xfbb860 * shade + *(float*) 0xfbbd20 + *(float*) 0xfbb880
-							);
-							if (channel > 255) {
-								channel = 255;
-							}
-							*(unsigned char*) (vertex + 0x42) = (unsigned char) channel;
-
-							d3_FloatToInt(
-								&channel,
-								*(float*) 0xfbb864 * shade + *(float*) 0xfbbd24 + *(float*) 0xfbb884
-							);
-							if (channel > 255) {
-								channel = 255;
-							}
-							*(unsigned char*) (vertex + 0x41) = (unsigned char) channel;
-
-							d3_FloatToInt(
-								&channel,
-								*(float*) 0xfbb868 * shade + *(float*) 0xfbbd28 + *(float*) 0xfbb888
-							);
-							if (channel > 255) {
-								channel = 255;
-							}
-							*(unsigned char*) (vertex + 0x40) = (unsigned char) channel;
-						}
-						else {
-							d3_FloatToInt(&channel, *(float*) 0xfbb860 * shade + *(float*) 0xfbbd20);
-							if (channel > 255) {
-								channel = 255;
-							}
-							*(unsigned char*) (vertex + 0x42) = (unsigned char) channel;
-
-							d3_FloatToInt(&channel, *(float*) 0xfbb864 * shade + *(float*) 0xfbbd24);
-							if (channel > 255) {
-								channel = 255;
-							}
-							*(unsigned char*) (vertex + 0x41) = (unsigned char) channel;
-
-							d3_FloatToInt(&channel, *(float*) 0xfbb868 * shade + *(float*) 0xfbbd28);
-							if (channel > 255) {
-								channel = 255;
-							}
-							*(unsigned char*) (vertex + 0x40) = (unsigned char) channel;
-						}
-
-						*(unsigned char*) (vertex + 0x43) = alpha;
-
-						temp = *(unsigned int*) (vertex + 0x40);
-						*(unsigned int*) (vertex + 0x44) = temp;
-					}
-
-					base[0] = d3_FloorAxisX[0] + base[0];
-					base[1] = d3_FloorAxisX[1] + base[1];
-					base[2] = d3_FloorAxisX[2] + base[2];
-
-					++x;
-					vertex += 0x50;
-				} while (x <= cursor[1]);
+	offset[0] = d3_FloorAxisZ[0];
+	offset[1] = d3_FloorAxisZ[1];
+	offset[2] = d3_FloorAxisZ[2];
+	d3_NormalizeVector(offset);
+	side = floor->heightGridSide.s32;
+	mask = floor->gridWrapMask;
+	heights = floor->waterHeightMap.up;
+	lights = floor->lightMask.up;
+	count = chunk->water_vertex_count;
+	face_count = chunk->water_face_count;
+	vertex = chunk->water_vertices;
+	brightness = 0.5f - (float) fabs(
+							offset[0] * d3_UnitAxisVectors[0] + offset[1] * d3_UnitAxisVectors[1] +
+							offset[2] * d3_UnitAxisVectors[2]
+						);
+	for (water = chunk->water_rows; water->row >= 0; water++) {
+		material = (D3_FLOOR_MATERIAL*) floor->waterRegions.p + water->material;
+		row = water->row & 3;
+		row_cell = (water->row & mask) * side;
+		scale = (float) water->row;
+		position[0] = scale * d3_FloorAxisY[0] + d3_FloorOrigin[0];
+		position[1] = scale * d3_FloorAxisY[1] + d3_FloorOrigin[1];
+		position[2] = scale * d3_FloorAxisY[2] + d3_FloorOrigin[2];
+		scale = (float) water->first;
+		position[0] = scale * d3_FloorAxisX[0] + position[0];
+		position[1] = scale * d3_FloorAxisX[1] + position[1];
+		position[2] = scale * d3_FloorAxisX[2] + position[2];
+		level = brightness * material->brightness_scale + material->brightness_base;
+		for (x = water->first; x <= water->last; x++) {
+			cell = (x & mask) + row_cell;
+			scale = (float) heights[cell];
+			offset[0] = scale * d3_FloorAxisZ[0];
+			offset[1] = scale * d3_FloorAxisZ[1];
+			offset[2] = scale * d3_FloorAxisZ[2];
+			offset[0] = offset[0] + material->wave_output[row * 4 + (x & 3)][0];
+			offset[1] = offset[1] + material->wave_output[row * 4 + (x & 3)][1];
+			offset[2] = offset[2] + material->wave_output[row * 4 + (x & 3)][2];
+			vertex->x = position[0] + offset[0];
+			vertex->y = position[1] + offset[1];
+			vertex->z = position[2] + offset[2];
+			alpha = (unsigned char) MIN(255.0f, MAX(0.0f, level + material->wave_output[row * 4 + (x & 3)][3]));
+			if (material->water_render_flags & 1) {
+				vertex->diffuse.color = (alpha << 16) | (alpha << 8) | alpha;
 			}
-			cursor += 5;
-		} while (cursor[-1] >= 0);
-	}
-
-	d3_ClassifyMeshClipFlags(chunk[0x62], *(char**) (chunk + 0x1c), count, *(char**) (chunk + 0x2c), faces);
-
-	state = (char*) 0xfc3020 + ((unsigned char) chunk[0x62] & 0x3f) * 0x68;
-
-	if (d3_FogEnabled) {
-		vertex = *(char**) (chunk + 0x1c);
-		for (i = 0; i < count; ++i) {
-			if ((unsigned char) vertex[0x4c] & 0x80) {
-				inverse = *(float*) 0x5eb780 / *(float*) (vertex + 8);
-				*(float*) (vertex + 0x10) = *(float*) vertex * d3_ProjectionDist * inverse + *(float*) 0xfe75fc;
-				*(float*) (vertex + 0x14) = *(float*) (vertex + 4) * *(float*) 0xfc2944 * inverse + d3_ViewportCenterY;
-				*(float*) (vertex + 0x1c) = inverse;
-
-				*(volatile float*) 0xfc294c = *(float*) vertex * *(float*) vertex +
-											  *(float*) (vertex + 4) * *(float*) (vertex + 4) +
-											  *(float*) (vertex + 8) * *(float*) (vertex + 8);
-
-				if (*(volatile float*) 0xfc294c > d3_FogStartSquared) {
-					fog = (sqrt(*(volatile float*) 0xfc294c) - d3_FogStart) * d3_FogInvRange;
-					if (fog > *(double*) 0x5eb978) {
-						fog = 0.0;
-					}
-					else {
-						fog = *(double*) 0x5eb978 - fog;
-					}
+			else {
+				light = lights[cell];
+				intensity = (float) (unsigned char) (light & 0x7f) * 2.0f;
+				if (light & 0x80) {
+					LIGHT_CHANNEL(
+						vertex->diffuse.c.red,
+						intensity * d3_FloorLight[0] + d3_FloorAmbient[0] + d3_FloorHighlight[0]
+					);
+					LIGHT_CHANNEL(
+						vertex->diffuse.c.green,
+						intensity * d3_FloorLight[1] + d3_FloorAmbient[1] + d3_FloorHighlight[1]
+					);
+					LIGHT_CHANNEL(
+						vertex->diffuse.c.blue,
+						intensity * d3_FloorLight[2] + d3_FloorAmbient[2] + d3_FloorHighlight[2]
+					);
 				}
 				else {
-					fog = *(double*) 0x5eb978;
+					LIGHT_CHANNEL(vertex->diffuse.c.red, intensity * d3_FloorLight[0] + d3_FloorAmbient[0]);
+					LIGHT_CHANNEL(vertex->diffuse.c.green, intensity * d3_FloorLight[1] + d3_FloorAmbient[1]);
+					LIGHT_CHANNEL(vertex->diffuse.c.blue, intensity * d3_FloorLight[2] + d3_FloorAmbient[2]);
 				}
-				vertex[0x4f] = (unsigned char) (int) fog;
+				vertex->diffuse.c.alpha = alpha;
+				vertex->specular = vertex->diffuse.color;
 			}
-			vertex += 0x50;
+			position[0] = position[0] + d3_FloorAxisX[0];
+			position[1] = position[1] + d3_FloorAxisX[1];
+			position[2] = position[2] + d3_FloorAxisX[2];
+			vertex++;
+		}
+	}
+	d3_ClassifyMeshClipFlags(
+		chunk->clip_mask,
+		(char*) chunk->water_vertices,
+		count,
+		(char*) chunk->water_faces,
+		face_count
+	);
+	clip_planes = &d3_FrustumPlaneSets[chunk->clip_mask & 0x3f];
+	if (d3_FogEnabled) {
+		vertex = chunk->water_vertices;
+		for (i = 0; i < count; i++, vertex++) {
+			if (vertex->flags & 0x80) {
+				inverse = 1.0f / vertex->z;
+				vertex->screen_x = inverse * (vertex->x * d3_ProjectionDist) + d3_ViewportCenterX;
+				vertex->screen_y = inverse * (vertex->y * d3_ProjectionScaleY) + d3_ViewportCenterY;
+				vertex->inverse_z = inverse;
+				g_fc294c = vertex->x * vertex->x + vertex->y * vertex->y + vertex->z * vertex->z;
+				if (g_fc294c > d3_FogStartSquared) {
+					fog = (sqrt(g_fc294c) - d3_FogStart) * d3_FogInvRange;
+					if (255.0 < fog) {
+						fog = 255.0;
+					}
+					fog = 255.0 - fog;
+				}
+				else {
+					fog = 255.0;
+				}
+				vertex->fog = (unsigned char) fog;
+			}
 		}
 	}
 	else {
-		vertex = *(char**) (chunk + 0x1c);
-		for (i = 0; i < count; ++i) {
-			if ((unsigned char) vertex[0x4c] & 0x80) {
-				inverse = *(float*) 0x5eb780 / *(float*) (vertex + 8);
-				*(float*) (vertex + 0x10) = *(float*) vertex * d3_ProjectionDist * inverse + *(float*) 0xfe75fc;
-				*(float*) (vertex + 0x14) = *(float*) (vertex + 4) * *(float*) 0xfc2944 * inverse + d3_ViewportCenterY;
-				*(float*) (vertex + 0x1c) = inverse;
+		vertex = chunk->water_vertices;
+		for (i = 0; i < count; i++, vertex++) {
+			if (vertex->flags & 0x80) {
+				inverse = 1.0f / vertex->z;
+				vertex->screen_x = inverse * (vertex->x * d3_ProjectionDist) + d3_ViewportCenterX;
+				vertex->screen_y = inverse * (vertex->y * d3_ProjectionScaleY) + d3_ViewportCenterY;
+				vertex->inverse_z = inverse;
 			}
-			vertex += 0x50;
 		}
 	}
-
-	*(int*) 0xfc7b60 += faces;
-	*(int*) 0xfe75b0 += count;
-	*(int*) 0xfc2dc4 += count;
-
-	limit = *(int*) 0xfe73f8 - *(int*) 0xfc2dcc;
-	if (faces >= limit) {
-		faces = limit;
+	g_fc7b60 += face_count;
+	g_fe75b0 += count;
+	g_fc2dc4 += count;
+	limit = g_fe73f8 - g_fc2dcc;
+	if (face_count >= limit) {
+		face_count = limit;
 	}
-
-	face = *(char**) (chunk + 0x2c);
-
-	for (i = 0; i < faces; ++i) {
-		if ((unsigned char) face[0x24] & 0x80) {
-			material =
-				((D3_FLOOR_GOLD*) floor)->waterRegions.p + (unsigned char) face[0x25] * (int) sizeof(D3_FLOOR_MATERIAL);
-			texture = (char*) ((D3_FLOOR_MATERIAL*) material)->active_texture;
-			(*(int**) 0xfc2dc8)[1] = (int) face;
-
-			if (texture) {
-				(*(int**) 0xfc2dc8)[0] = ((int) (texture - *(char**) 0xfb9074) >> 7) + 1;
-				*(int*) (texture + 0x54) = *(int*) GOLD_D3_TICK_ADDRESS;
+	face = chunk->water_faces;
+	for (i = 0; i < face_count; i++, face++) {
+		if (face->flags & 0x80) {
+			material = (D3_FLOOR_MATERIAL*) floor->waterRegions.p + face->material;
+			texture = (char*) material->active_texture;
+			g_fc2dc8[1] = (int) face;
+			if (texture != 0) {
+				g_fc2dc8[0] = ((SCENE_RESOURCE*) texture - d3_TextureBank) + 1;
+				*(unsigned int*) (texture + 0x54) = d3_CurrentTick;
 			}
 			else {
-				(*(int**) 0xfc2dc8)[0] = 0;
+				g_fc2dc8[0] = 0;
 			}
-
-			*(char**) (face + 0x14) = texture;
-			*(char**) (face + 0xc) = state;
-			*(int*) (face + 0x1c) = *(int*) &((D3_FLOOR_MATERIAL*) material)->u_scroll;
-			*(int*) (face + 0x20) = *(int*) &((D3_FLOOR_MATERIAL*) material)->v_scroll;
-			offset = *(int*) 0xfc2dcc;
-			cursor = *(int**) 0xfc2dc8;
-			*(int**) 0xfc2dc8 = cursor + 2;
-			*(int*) 0xfc2dcc = offset + 1;
+			face->texture = texture;
+			face->clip_planes = clip_planes;
+			face->u_scroll = material->u_scroll;
+			face->v_scroll = material->v_scroll;
+			g_fc2dc8 += 2;
+			g_fc2dcc++;
 		}
-		face += 0x28;
 	}
 }

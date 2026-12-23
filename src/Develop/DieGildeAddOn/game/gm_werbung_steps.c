@@ -79,7 +79,7 @@ int gm_CalcWerbungSteps(int sourceId, int targetId)
 	f10 = (100.0f - gm_CalcEntityFavor(((ENTITY_SLOT*) p)->entity_index.u16, ((ENTITY_SLOT*) q)->entity_index.u16, 1)) *
 			  0.05f +
 		  1.0f;
-	f8 = (1.0f - MIN(30.0f, MAX(gm_GetEntityAge(*(unsigned short*) q), 15.0f)) * (1.0f / 15.0f)) * 4.0f + 1.0f + f10 +
+	f8 = f10 + ((1.0f - MIN(30.0f, MAX(gm_GetEntityAge(*(unsigned short*) q), 15.0f)) * 1.0f / 15.0f) * 4.0f + 1.0f) +
 		 f8;
 	for (i = 0; i < 5; i++) {
 		n = (unsigned char) q[0x80 + i];

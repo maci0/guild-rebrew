@@ -358,9 +358,10 @@ void d2_RunStammbaumDialog(int wurzel_entity_id, int baum_anzeige_flags, int tit
 						}
 						pos_x[0] = mitte_zahl - bild_breite - 0x10;
 						pos_x[1] = zeitstempel + 0x10;
+						kind_i = 4;
 						px = pos_x;
 						zeiger = (char*) &gen_mitte[4];
-						for (kind_i = 4; kind_i < 6; kind_i++) {
+						for (; kind_i < 6; kind_i++) {
 							if (*(unsigned short*) zeiger == 0xffff) {
 								break;
 							}
@@ -685,8 +686,9 @@ void d2_RunStammbaumDialog(int wurzel_entity_id, int baum_anzeige_flags, int tit
 
 			verwandter = 0;
 			hid = -1;
+			kind_i = 0;
 			q = (char*) &gen_mitte[0].text;
-			for (kind_i = 0; kind_i < 6; kind_i++, q += 0x10) {
+			for (; kind_i < 6; kind_i++, q += 0x10) {
 				if (d2_CurrentElementId == *(int*) q) {
 					hid = kind_i;
 					verwandter = gm_LookupEntityRecordById(*(int*) (((char*) &(
@@ -696,8 +698,9 @@ void d2_RunStammbaumDialog(int wurzel_entity_id, int baum_anzeige_flags, int tit
 					break;
 				}
 			}
+			kind_i = 0;
 			q = (char*) &gen_eltern[0].text;
-			for (kind_i = 0; kind_i < 2 && hid == -1; kind_i++, q += 0x10) {
+			for (; kind_i < 2 && hid == -1; kind_i++, q += 0x10) {
 				if (d2_CurrentElementId == *(int*) q) {
 					hid = kind_i;
 					verwandter = gm_LookupEntityRecordById(*(int*) (((char*) &(
@@ -707,8 +710,9 @@ void d2_RunStammbaumDialog(int wurzel_entity_id, int baum_anzeige_flags, int tit
 					break;
 				}
 			}
+			kind_i = 0;
 			q = (char*) &gen_kinder[0].text;
-			for (kind_i = 0; kind_i < 5 && hid == -1; kind_i++, q += 0x10) {
+			for (; kind_i < 5 && hid == -1; kind_i++, q += 0x10) {
 				if (d2_CurrentElementId == *(int*) q) {
 					verwandter = gm_LookupEntityRecordById(*(int*) (((char*) &(
 																		(ENTITY_RECORD*) gm_EntitySlotTable

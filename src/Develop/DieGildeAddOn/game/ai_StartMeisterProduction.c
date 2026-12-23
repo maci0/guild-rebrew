@@ -351,8 +351,9 @@ done:
 		}
 	}
 	if (ai_MeisterDebugState.owner == bld->x16c && ai_TrackedGoodPlanCount < 4) {
+		i = 0;
 		wp = (char*) ai_ProductionGoodsPlans + 4;
-		for (i = 0; i < ai_ProductionGoodsCount; i++, wp += 0x58) {
+		for (; i < ai_ProductionGoodsCount; i++, wp += 0x58) {
 			rec = (PRODUCTION_GOODS_RECORD*) (wp - 4);
 			memcpy(ai_TrackedMeisterGoodsPlans + ai_TrackedGoodPlanCount * 0x58, rec, 0x58);
 			for (j = 0; j < 4; j++) {

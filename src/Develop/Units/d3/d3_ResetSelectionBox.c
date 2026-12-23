@@ -64,8 +64,8 @@ void d3_UpdateSelectionBoxHighlights(void)
 				continue;
 			}
 			center.x = 0.0f;
-			center.z = 0.0f;
 			center.y = 0.0f;
+			center.z = 0.0f;
 			vertex = **(D3_VERTEX80***) (owner + 0x1cc);
 			for (vertex_index = 0; vertex_index < 8; vertex_index++) {
 				center.x += vertex->x;
@@ -73,8 +73,8 @@ void d3_UpdateSelectionBoxHighlights(void)
 				center.z += vertex->z;
 				vertex++;
 			}
-			center.y *= 0.125;
 			center.x *= 0.125;
+			center.y *= 0.125;
 			/* Gold 0x52f081 converts inverse depth to int before projection. */
 			inverse_depth = (int) (1.0 / (center.z * 0.125));
 			screen_x = (d3_ProjectionDist * inverse_depth * center.x + d3_ViewportCenterX);
@@ -125,8 +125,8 @@ void d3_UpdateControllableBoxHighlights(void)
 				continue;
 			}
 			center.x = 0.0f;
-			center.z = 0.0f;
 			center.y = 0.0f;
+			center.z = 0.0f;
 			vertex = **(D3_VERTEX80***) (owner + 0x1cc);
 			for (vertex_index = 0; vertex_index < 8; vertex_index++) {
 				center.x += vertex->x;
@@ -134,8 +134,8 @@ void d3_UpdateControllableBoxHighlights(void)
 				center.z += vertex->z;
 				vertex++;
 			}
-			center.y *= 0.125;
 			center.x *= 0.125;
+			center.y *= 0.125;
 			/* Gold 0x52f26d converts inverse depth to int before projection. */
 			inverse_depth = (int) (1.0 / (center.z * 0.125));
 			screen_x = (d3_ProjectionDist * inverse_depth * center.x + d3_ViewportCenterX);

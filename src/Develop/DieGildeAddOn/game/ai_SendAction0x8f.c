@@ -110,9 +110,9 @@ void ai_SendAction0x8f(char* e)
 		}
 		*(int*) (s + 0x5c) = 2;
 		if (v >= *(unsigned char*) (p + 0x84)) {
-			*(int*) (s + 0x58) = *(int*) (p + 4);
-			*(int*) (s + 0x60) = 4;
+			*(int*) (s + 0x5c) = 4;
 		}
+		*(int*) (s + 0x58) = *(int*) (p + 4);
 		cm_SendCopyEntityData((int) s);
 		cnt--;
 		*(int*) (p + 0x1c8) |= 4;

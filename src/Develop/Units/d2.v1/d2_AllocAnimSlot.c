@@ -1,45 +1,44 @@
-extern int shp_SuppressDraw;
+#pragma pack(push, 1)
+/* SIZE 0x11 */
+typedef struct {
+	unsigned char* seq;
+	char frame;
+	char b5;
+	unsigned short w6;
+	int looping;
+	char padc;
+	short x;
+	short y;
+} Anim;
+#pragma pack(pop)
+
+/* ADDRESS: GOLD 0x00f8a520 */
+/* ADDRESS: GOLDDE 0x00f8a520 */
+Anim d2_AnimationSlots[16];
+
 /* ADDRESS: GOLD 0x0047cd10 */
 /* ADDRESS: GOLDDE 0x0047cd20 */
-int d2_AllocAnimationSlot(unsigned short a, unsigned short b, int rec, unsigned char flags)
+int d2_AllocAnimationSlot(short x, short y, unsigned char* img, unsigned char flag)
 {
 	int i;
-	int v;
-	unsigned short w;
-	unsigned char c;
-	unsigned char* p;
-	char* slot;
 
-	i = 0;
-	slot = (char*) 0xf8a520;
-	while (1) {
-		if (*(int*) slot == 0) {
+	for (i = 0; i < 16; i++) {
+		if (d2_AnimationSlots[i].seq == 0) {
 			break;
 		}
-		slot += 0x11;
-		i++;
-		if ((int) slot < ((int) &shp_SuppressDraw)) {
-			continue;
-		}
+	}
+	if (i >= 16) {
 		return -1;
 	}
-	if (i >= 0x10) {
-		return -1;
-	}
-	v = rec;
-	*(int*) (0xf8a520 + i + (i << 4)) = v;
-	w = a;
-	*(unsigned short*) (0xf8a52d + i + (i << 4)) = w;
-	*(char*) (0xf8a524 + i + (i << 4)) = 0;
-	*(char*) (0xf8a525 + i + (i << 4)) = 0;
-	*(unsigned short*) (0xf8a52f + i + (i << 4)) = b;
-	*(unsigned short*) (0xf8a526 + i + (i << 4)) = 0;
-	p = *(unsigned char**) (v + 0x3e);
-	c = *(unsigned char*) (p + v);
-	*(unsigned short*) (0xf8a526 + (i << 4) + i) = c;
-	w = 1;
-	if (flags & 1) {
-		*(int*) (0xf8a528 + i + (i << 4)) = w;
+	d2_AnimationSlots[i].seq = img;
+	d2_AnimationSlots[i].x = x;
+	d2_AnimationSlots[i].frame = 0;
+	d2_AnimationSlots[i].b5 = 0;
+	d2_AnimationSlots[i].y = y;
+	d2_AnimationSlots[i].w6 = 0;
+	d2_AnimationSlots[i].w6 = img[*(int*) (img + 0x3e)];
+	if (flag & 1) {
+		d2_AnimationSlots[i].looping = 1;
 	}
 	return i;
 }

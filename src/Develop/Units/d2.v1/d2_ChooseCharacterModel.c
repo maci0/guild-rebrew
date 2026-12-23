@@ -114,7 +114,7 @@ unsigned int d2_ChooseCharacterModel(int jobCode)
 	}
 
 	next_btn = d2_CreateElement(
-		(int) (*(volatile float*) &d2_UiScale * 150.0f + *(volatile float*) &d2_UiScale * 330.0f),
+		(int) ((*(volatile float*) &d2_UiScale * 150.0f) + *(volatile float*) &d2_UiScale * 330.0f),
 		(int) (*(volatile float*) &d2_UiScale * 370.0f),
 		0x1a
 	);
@@ -130,8 +130,8 @@ unsigned int d2_ChooseCharacterModel(int jobCode)
 	MODEL_CONTROL_FLAGS(prev_btn) = 3;
 
 	confirm_btn = d2_CreateElement(
-		(int) (*(volatile float*) &d2_UiScale * 70.0f + *(volatile float*) &d2_UiScale * 330.0f),
-		(int) (*(volatile float*) &d2_UiScale * 45.0f + *(volatile float*) &d2_UiScale * 370.0f),
+		(int) ((*(volatile float*) &d2_UiScale * 70.0f) + *(volatile float*) &d2_UiScale * 330.0f),
+		(int) ((*(volatile float*) &d2_UiScale * 45.0f) + *(volatile float*) &d2_UiScale * 370.0f),
 		0x51b
 	);
 	MODEL_CONTROL_VALUE(confirm_btn) = 1;

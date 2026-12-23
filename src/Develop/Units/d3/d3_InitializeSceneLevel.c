@@ -37,8 +37,7 @@ char d3_InitializeSceneLevel(D3_UNIVERSE_VIEW_GOLD* level)
 	*(void**) (camera + 0x1f0) = ((void*) d3_SceneRootSentinel);
 	*(void**) (camera + 0x1f4) = (void*) 0xfc5100;
 	camera[0x210] = flags | 3;
-	level->f_88 = level->f_80 = camera;
-	level->f_84 = camera;
+	level->f_80 = level->f_84 = level->f_88 = camera;
 	level->f_a4 = ((void*) d3_SceneRenderListTailSentinel);
 	level->f_a8 = (void*) 0xfb95e0;
 	glow = *(char*) 0x633450;
@@ -75,7 +74,6 @@ char d3_InitializeSceneLevel(D3_UNIVERSE_VIEW_GOLD* level)
 		*(int*) (slot + 0xc) = *(int*) (((char*) level) + 0xcc);
 		*(int*) (slot + 0x10) = *(int*) (((char*) level) + 0xd0);
 		dst = slot + 0x14;
-		slot += 0x60;
 		{
 			char* src2;
 			src2 = (char*) src;
@@ -116,6 +114,7 @@ char d3_InitializeSceneLevel(D3_UNIVERSE_VIEW_GOLD* level)
 			/* clang-format on */
 #endif
 		}
+		slot += 0x60;
 	}
 	level->f_3cc = 4;
 	level->f_3d0 = 15;

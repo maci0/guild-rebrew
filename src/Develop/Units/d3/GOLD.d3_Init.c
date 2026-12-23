@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_floor_gold.h"
 #include "Develop/Units/d3/d3_object.h"
 double atan2(double, double);
 #pragma intrinsic(atan2)
@@ -39,7 +40,6 @@ typedef struct {
 #define GOLD_CONFIG (*(D3_GOLD_INIT_CONFIG*) 0xfe73e0)
 #define GOLD_HARDWARE (*(unsigned char*) 0x63345c)
 #define GOLD_SHADOW_OBJECT (*(char**) 0x633448)
-#define GOLD_NOISE ((unsigned char*) 0xfc7b80)
 
 void d2_NoOp(void);
 int rand(void);
@@ -78,7 +78,7 @@ char d3_Init(D3_GOLD_INIT_CONFIG* cfg, int a2, int a3)
 {
 	D3_GOLD_INIT_CONFIG* cfg_local = cfg;
 	unsigned char* p;
-	unsigned char* q;
+	int row;
 	int i = 0;
 	int pass;
 	unsigned char a;
@@ -289,20 +289,19 @@ char d3_Init(D3_GOLD_INIT_CONFIG* cfg, int a2, int a3)
 		/* clang-format on */
 #endif
 	}
-	for (p = GOLD_NOISE; (int) p < 0xfd7b80; p += 0x100) {
+	for (row = 0; row < 0x100; row++) {
 		for (i = 0; i < 0x100; i++) {
-			p[i] = (rand() << 8) / 0x7fff;
+			d3_FloorNoise[row][i] = (rand() << 8) / 0x7fff;
 		}
 	}
 	for (pass = 15; pass != 0; pass--) {
-		for (p = GOLD_NOISE; (int) p < 0xfd7b80; p += 0x100) {
+		for (row = 0; row < 0x100; row++) {
 			for (i = 0; i < 0x100; i++) {
 				a = (rand() << 8) / 0x7fff;
 				b = (rand() << 8) / 0x7fff;
-				q = &GOLD_NOISE[a * 0x100 + b];
-				t = *q;
-				*q = p[i];
-				p[i] = t;
+				t = d3_FloorNoise[a][b];
+				d3_FloorNoise[a][b] = d3_FloorNoise[row][i];
+				d3_FloorNoise[row][i] = t;
 			}
 		}
 	}

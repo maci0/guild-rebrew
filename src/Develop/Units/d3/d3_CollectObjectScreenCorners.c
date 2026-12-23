@@ -126,9 +126,10 @@ unsigned char d3_CollectObjectScreenCorners(int sceneObject, int* selectionBound
 			f += 6;
 		}
 	}
+	i = 0;
 	mo = 0;
 	offo = 0;
-	for (i = 0; i < *(int*) (model + 0x4c); i++) {
+	for (; i < *(int*) (model + 0x4c); i++) {
 		if (((int*) ((D3_MESH*) model)->faceTextureIndices)[i] == index) {
 			*(char*) (selectionBounds_local + 0x21) = 1;
 			j = 3;

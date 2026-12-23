@@ -163,7 +163,7 @@ void cut_RunOfficeSessions(char* event)
 	int hoechst;
 	int gleichstand;
 	int befehl;
-	char* kopf_set;
+	char* kopf_set = 0;
 	SITZUNG_ENTITY* person;
 
 	memcpy(event_copy, event, 0x114);

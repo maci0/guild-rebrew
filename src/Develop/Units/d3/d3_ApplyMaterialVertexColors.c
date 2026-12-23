@@ -46,9 +46,10 @@ void d3_ApplyMaterialVertexColors(char* mesh, char* obj)
 					col = *(unsigned int*) (obj + 0x190);
 				}
 				if (((unsigned char*) &col)[2] & 1) {
+					c = 0;
 					bias = (float) ((unsigned char*) &col)[1];
 					scale = (float) ((unsigned char*) &col)[0];
-					for (c = 0; c < 3; c++) {
+					for (; c < 3; c++) {
 						dst = *(char**) (vert + c * 4);
 						v = (((float*) dst)[0xc] * 0.30f + ((float*) dst)[0xd] * 0.59f + ((float*) dst)[0xe] * 0.11f +
 							 bias) *

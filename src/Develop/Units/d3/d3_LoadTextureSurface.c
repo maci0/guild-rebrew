@@ -120,8 +120,7 @@ void d3_LoadTextureSurface(SCENE_RESOURCE* resource, int selector)
 		d3_PropagateTextureAliasState(resource);
 		g_63342c = saved_mip_skip;
 		if (resource->animation_frame_count > 1 && resource->animation_frame_index == 0) {
-			candidate = d3_TextureBank;
-			for (i = 0; i < d3_TextureBankCount; i++, candidate++) {
+			for (i = 0, candidate = d3_TextureBank; i < d3_TextureBankCount; i++, candidate++) {
 				if (candidate->level > 0 && candidate->id == resource->id && candidate->animation_frame_index > 0) {
 					d3_LoadTextureSurface(candidate, selector);
 				}

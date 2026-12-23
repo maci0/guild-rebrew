@@ -73,8 +73,9 @@ L_65:
 			bits >>= 1;
 		} while (bits);
 	}
+	row = 0;
 	first_y = 0;
-	for (row = 0; row < source[2]; row++) {
+	for (; row < source[2]; row++) {
 		end_y = destination[2] * (row + 1) / source[2];
 		first_x = 0;
 		input = (unsigned short*) (source[9] + source[4] * row);

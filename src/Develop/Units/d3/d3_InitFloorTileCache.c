@@ -4,36 +4,42 @@
 
 #include <string.h>
 
+/* SIZE 0x44 */
+typedef struct {
+	int f0;
+	int f4;
+	int f8;
+	char pad0c[0x18];
+	char patches[25];
+	char pad3d[3];
+	unsigned char f40;
+	char pad41[3];
+} FLOOR_TILE_SLOT;
+
+#define GOLD_FLOOR_CACHE_SLOTS (*(FLOOR_TILE_SLOT**) GOLD_FLOOR_CACHE_SLOTS_ADDRESS)
+
 /* Inferred from the floor-cache allocation and weight-table setup. */
 /* ADDRESS: GOLD 0x0043f180 */
 /* ADDRESS: GOLDDE 0x0043f180 */
 void d3_InitFloorTileCache(unsigned int count)
 {
-	unsigned int slot_index, offset;
-	char* patch_data;
-
-	unsigned int* patch_size_ptr;
-	char** patch_data_ptr;
+	unsigned int i;
 	unsigned char flag;
+
 	GOLD_FLOOR_CACHE_CAPACITY = count;
-	*(void**) GOLD_FLOOR_CACHE_SLOTS_ADDRESS = m_alloc(count * 68, "d3_fl:TextureCache");
-	patch_size_ptr = &count;
-	patch_data_ptr = &patch_data;
-	offset = 0;
-	for (slot_index = 0; slot_index < GOLD_FLOOR_CACHE_CAPACITY;) {
-		*(int*) (*(char**) GOLD_FLOOR_CACHE_SLOTS_ADDRESS + offset) = 0;
-		(*(char**) GOLD_FLOOR_CACHE_SLOTS_ADDRESS)[offset + 0x40] = 0;
-		*(int*) (*(char**) GOLD_FLOOR_CACHE_SLOTS_ADDRESS + offset + 4) = 0;
-		*(int*) (*(char**) GOLD_FLOOR_CACHE_SLOTS_ADDRESS + offset + 8) = 0;
-		*patch_data_ptr = *(char**) GOLD_FLOOR_CACHE_SLOTS_ADDRESS + offset + 0x24;
-		*patch_size_ptr = 25;
+	GOLD_FLOOR_CACHE_SLOTS = m_alloc(count * sizeof(FLOOR_TILE_SLOT), "d3_fl:TextureCache");
+	for (i = 0; i < GOLD_FLOOR_CACHE_CAPACITY; i++) {
+		GOLD_FLOOR_CACHE_SLOTS[i].f0 = 0;
+		GOLD_FLOOR_CACHE_SLOTS[i].f40 = 0;
+		GOLD_FLOOR_CACHE_SLOTS[i].f4 = 0;
+		GOLD_FLOOR_CACHE_SLOTS[i].f8 = 0;
 		{
-			int n;
-			n = (int) (*patch_size_ptr);
+			char* dst = GOLD_FLOOR_CACHE_SLOTS[i].patches;
+			int n = sizeof(GOLD_FLOOR_CACHE_SLOTS[i].patches);
 #ifdef NOASM
 			{
-				char* fill_dst_ = (char*) patch_data;
-				int fill_len_ = (int) n;
+				char* fill_dst_ = dst;
+				int fill_len_ = n;
 
 				while (fill_len_-- > 0) {
 					*fill_dst_++ = 0;
@@ -47,7 +53,7 @@ void d3_InitFloorTileCache(unsigned int count)
 			 * (docs/handwritten-asm.md). */
 			/* clang-format off */
 			__asm {
-				mov edi, patch_data  ; edi = destination
+				mov edi, dst         ; edi = destination
 				mov ebx, n           ; ebx = byte count
 				xor eax, eax         ; fill value 0
 				lea ecx, [edi+edi*2] ; ecx = 3 * destination
@@ -66,8 +72,6 @@ void d3_InitFloorTileCache(unsigned int count)
 			/* clang-format on */
 #endif
 		}
-		++slot_index;
-		offset += 0x44;
 	}
 	d3_BuildFloorBlendWeights((unsigned char*) 0xfbcd40, 64);
 	d3_BuildFloorBlendWeights((unsigned char*) 0xfbbd40, 32);

@@ -418,9 +418,10 @@ void cut_SetupBattleArena(COMBAT_CUTSCENE_DLG* arg)
 					}
 					e = ((int (*)(char*, int, int)) d3_LoadObjectFile)(buf, 0, 0);
 					d3_SetNodePosition(e, cart_spawn_position);
+					k = 0;
 					((SCENE_OBJECT_VIEW*) e)->SCENE_USER_VALUE = ent;
 					cp = ids;
-					for (k = 0; k < 3; k++, cp++) {
+					for (; k < 3; k++, cp++) {
 						sprintf(buf, "WARE_0%i", *cp + 1);
 						h = d3_FindSceneObject(0, 0xc0, 0, buf);
 						if (h != 0) {

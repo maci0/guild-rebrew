@@ -17,7 +17,7 @@ extern int g_1042a00, g_1052bb0;
 
 void d3_ClearViewport(void*);
 void d3_ClearSoftwareViewport(void*, unsigned char, unsigned char, unsigned char);
-void d3_RenderFloor(void*, int);
+void d3_RenderFloor(void*, unsigned char);
 void d3_CollectFlaggedObjects(void);
 char d3_VisitSceneObjects(char* scene, char* node, unsigned int flags, char (*callback)(char*, void*), void* context);
 char d3_RenderSceneObject(char*, void*);

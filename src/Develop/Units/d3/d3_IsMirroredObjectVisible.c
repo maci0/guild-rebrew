@@ -44,7 +44,7 @@ unsigned char d3_IsMirroredObjectVisible(char* object, char* context)
 	D3_CLIP_PLANE_SET* clip;
 	D3_BOX_VERTEX* box;
 	D3_MIRROR_PLANE* plane;
-	float offset;
+	float offset = 0.0f;
 	unsigned int i;
 	unsigned int k;
 	D3_VEC4 corners[8];
@@ -74,15 +74,15 @@ unsigned char d3_IsMirroredObjectVisible(char* object, char* context)
 	}
 	plane = (D3_MIRROR_PLANE*) (context + 0x18);
 	for (i = 0; i < 8; i++, box++) {
-		offset = (plane->x * box->x + plane->y * box->y + (box->z) * plane->z - plane->distance) * -2.0f;
+		offset = (plane->x * box->x + (plane->y * box->y + (box->z) * plane->z) - plane->distance) * -2.0f;
 		corners[i].x = offset * plane->x + box->x;
 		corners[i].y = offset * plane->y + box->y;
 		corners[i].z = offset * plane->z + box->z;
 	}
 	for (i = 0; i < clip->count; i++) {
 		for (k = 0; k < 8; k++) {
-			if (clip->planes[i].x * corners[k].x + clip->planes[i].y * corners[k].y +
-					(corners[k].z) * clip->planes[i].z >=
+			if ((clip->planes[i].x * corners[k].x) + (clip->planes[i].y * corners[k].y) +
+					((corners[k].z) * clip->planes[i].z) >=
 				clip->planes[i].distance) {
 				break;
 			}

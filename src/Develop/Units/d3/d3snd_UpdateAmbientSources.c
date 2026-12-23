@@ -281,7 +281,7 @@ void d3snd_UpdateAmbientSources(void)
 			entries[0].id = id;
 			entries[0].volume =
 				(((float) (unsigned int) int_67769c[id] -
-				  (float) (unsigned int) int_67769c[id] * 0.0f / (flt_677684[id] * flt_677684[id])) *
+				  ((float) (unsigned int) int_67769c[id] * 0.0f) / (flt_677684[id] * flt_677684[id])) *
 				 (2000 - hint) * flt_0_0005);
 			entries[0].pan = 63;
 			count = 1;

@@ -103,7 +103,7 @@ void d3_UpdateRain(Rain415710* self, float dt)
 	d0 = self->wind_z;
 	m = (float*) (d3_ActiveCamera + 0x18c);
 	t[0] = d0 * m[8] + wind_x * m[0] + m[4] * 0.0f;
-	t[1] = wind_x * m[1] + d0 * m[9] + m[5] * 0.0f;
+	t[1] = ((wind_x * m[1]) + d0 * m[9]) + m[5] * 0.0f;
 	t[2] = d0 * m[10] + wind_x * m[2] + m[6] * 0.0f;
 	u[0] = (m[8] + m[0]) * 0.0f - m[4] * 0.75f;
 	u[1] = (m[1] + m[9]) * 0.0f - m[5] * 0.75f;
@@ -153,7 +153,7 @@ void d3_UpdateRain(Rain415710* self, float dt)
 					s[1] -= 2.0;
 				} while (s[1] >= 1.0);
 			}
-			w[2] = t[2] * s[4] + u[2] * s[5];
+			w[2] = t[2] * s[4] + (u[2] * s[5]);
 			s[2] = (w[2] * dt + dz) + s[2];
 			if (s[2] < -1000.0 || s[2] > 1000.0) {
 				sprintf(msg[2], "Drop %li: Z is %f", (long) i, (double) s[2]);

@@ -595,9 +595,10 @@ char* d3_LoadAGF(char* name, char* objectName, char* nametab, int namestep, int 
 	else {
 		obj->anzahl_texnamen = hdr.anzahl_tex;
 		obj->tex_stride = 1;
+		i = 0;
 		obj->texnamen = m_alloc(hdr.anzahl_tex << 6, str_d3_io_LoadAGF_texset);
 		dst = obj->texnamen;
-		for (i = 0; i < hdr.anzahl_tex; i++) {
+		for (; i < hdr.anzahl_tex; i++) {
 			p = (char*) hdr.tex + i * 0xe0;
 			if (p[0x80]) {
 				strcpy(dst, p + 0x80);
@@ -612,8 +613,9 @@ char* d3_LoadAGF(char* name, char* objectName, char* nametab, int namestep, int 
 		}
 	}
 
+	i = 0;
 	list = m_alloc(obj->anzahl_polys, str_d3_io_LoadAGF_texref);
-	for (i = 0; i < obj->anzahl_texnamen; i++) {
+	for (; i < obj->anzahl_texnamen; i++) {
 		texture_style = 0;
 		((unsigned char*) &texture_style)[0] = 0xff;
 		tex = hdr.tex + i;

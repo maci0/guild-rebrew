@@ -40,6 +40,7 @@ HEAD_SET* gm_SelectEntityHeadSet(unsigned int entityIndex)
 	int idx;
 	int portraitId;
 	int dstOff;
+	int i;
 
 	headSet = 0;
 	idx = 0;
@@ -66,11 +67,9 @@ HEAD_SET* gm_SelectEntityHeadSet(unsigned int entityIndex)
 			cp++;
 			dst++;
 		} while (ch);
-		portraitId += -0x639;
-		gm_PortraitHeadSets[idx].head[0] = portraitId;
-		gm_PortraitHeadSets[idx].head[1] = portraitId;
-		gm_PortraitHeadSets[idx].head[2] = portraitId;
-		gm_PortraitHeadSets[idx].head[3] = portraitId;
+		for (i = 0; i < 4; i++) {
+			gm_PortraitHeadSets[idx].head[i] = portraitId - 0x639;
+		}
 		return &gm_PortraitHeadSets[idx];
 	}
 	if (*(char*) (entOff + ((int) gm_EntitySlotTable + 0x2)) == 0x11) {

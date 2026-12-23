@@ -45,15 +45,15 @@ int d3_SelectDebugLightAxis(int a1)
 unsigned char d3_HandleDebugObjectInput(void)
 {
 	unsigned int w;
-	unsigned int ht;
-	int h;
 	float p44[4];
-	float p34[3];
+	int h;
 	float p28[3];
 	int handle;
+	float p34[4];
+	float r;
 	float a18[3];
 	float f10;
-	float r;
+	unsigned int ht;
 	int dy;
 	int dx;
 	float f04;
@@ -152,9 +152,7 @@ unsigned char d3_HandleDebugObjectInput(void)
 				scale_x = 3.0f;
 			}
 			scale_y = ((float) fabs(dy) + 1.0f) * 30.0f / (float) ht;
-			if (3.0f < scale_y) {
-				scale_y = 3.0f;
-			}
+			scale_y = 3.0f < scale_y ? 3.0 : scale_y;
 			r = scale_x * f04 * 256.0f;
 			f04 = scale_y * a18[0] * -256.0f;
 		}

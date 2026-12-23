@@ -158,8 +158,8 @@ char d3_AccumulateObjectLights(char* o, D3_LIGHT_ACCUM_QUERY* q)
 			for (k = sunStart; k < q->count; k++) {
 				light = q->list[k];
 				if (*(int*) (light + 0x218) == 7) {
-					ltBase = *(char**) (light + 0x1e8);
 					intensity = *(float*) (*(char**) (o + 0x1ec) + 0x958) * *(float*) (light + 0x94) * 0.001f;
+					ltBase = *(char**) (light + 0x1e8);
 					dot = normal[2] * *(float*) (ltBase + 0x190) + normal[1] * *(float*) (ltBase + 0x18c) +
 						  normal[0] * *(float*) (ltBase + 0x188);
 					if (dot < 0.0f) {

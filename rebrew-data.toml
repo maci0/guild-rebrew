@@ -162984,3 +162984,203 @@ size = 640
 section = ".data"
 updated_by = "data"
 updated_at = "2026-12-23T15:57:58+00:00"
+
+["GOLD.0x00fbb860"]
+type = "float[4]"
+name = "d3_FloorLight"
+size = 16
+updated_by = "data"
+updated_at = "2026-12-23T17:40:03+00:00"
+
+["GOLD.0x00fbb880"]
+type = "float[4]"
+name = "d3_FloorHighlight"
+size = 16
+updated_by = "data"
+updated_at = "2026-12-23T17:40:03+00:00"
+
+["GOLD.0x00fbbd20"]
+type = "float[4]"
+name = "d3_FloorAmbient"
+size = 16
+updated_by = "data"
+updated_at = "2026-12-23T17:40:03+00:00"
+
+["GOLD.0x00fc0d60"]
+type = "D3_FLOOR_FACE_UV[64][4]"
+name = "d3_FloorTileUvs"
+size = 6144
+updated_by = "data"
+updated_at = "2026-12-23T17:40:03+00:00"
+
+["GOLD.0x00fc7b80"]
+type = "unsigned char[256][256]"
+name = "d3_FloorNoise"
+size = 65536
+updated_by = "data"
+updated_at = "2026-12-23T17:40:03+00:00"
+
+["GOLD.0x00633b1c"]
+type = "VECTOR3"
+name = "g_633b1c"
+size = 12
+updated_by = "data"
+updated_at = "2026-12-23T17:40:03+00:00"
+
+["GOLD.0x0063373c"]
+type = "unsigned char"
+name = "g_63373c"
+size = 1
+updated_by = "data"
+updated_at = "2026-12-23T17:40:03+00:00"
+
+["GOLD.0x00fc294c"]
+type = "float"
+name = "g_fc294c"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-23T17:40:03+00:00"
+
+["GOLD.0x00fc2dc4"]
+type = "int"
+name = "g_fc2dc4"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-23T17:40:03+00:00"
+
+["GOLD.0x00fc2dc8"]
+type = "int*"
+name = "g_fc2dc8"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-23T17:40:03+00:00"
+
+["GOLD.0x00fc2dcc"]
+type = "int"
+name = "g_fc2dcc"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-23T17:40:03+00:00"
+
+["GOLD.0x00fc7b60"]
+type = "int"
+name = "g_fc7b60"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-23T17:40:03+00:00"
+
+["GOLD.0x00fe73f8"]
+type = "int"
+name = "g_fe73f8"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-23T17:40:03+00:00"
+
+["GOLDDE.0x00fbb860"]
+type = "float[4]"
+name = "d3_FloorLight"
+size = 16
+updated_by = "data"
+updated_at = "2026-12-23T17:40:31+00:00"
+
+["GOLDDE.0x00fbb880"]
+type = "float[4]"
+name = "d3_FloorHighlight"
+size = 16
+updated_by = "data"
+updated_at = "2026-12-23T17:40:31+00:00"
+
+["GOLDDE.0x00fbbd20"]
+type = "float[4]"
+name = "d3_FloorAmbient"
+size = 16
+updated_by = "data"
+updated_at = "2026-12-23T17:40:31+00:00"
+
+["GOLDDE.0x00fc0d60"]
+type = "D3_FLOOR_FACE_UV[64][4]"
+name = "d3_FloorTileUvs"
+size = 6144
+updated_by = "data"
+updated_at = "2026-12-23T17:40:31+00:00"
+
+["GOLDDE.0x00fc7b80"]
+type = "unsigned char[256][256]"
+name = "d3_FloorNoise"
+size = 65536
+updated_by = "data"
+updated_at = "2026-12-23T17:40:31+00:00"
+
+["GOLDDE.0x00633b1c"]
+type = "VECTOR3"
+name = "g_633b1c"
+size = 12
+updated_by = "data"
+updated_at = "2026-12-23T17:40:31+00:00"
+
+["GOLDDE.0x0063373c"]
+type = "unsigned char"
+name = "g_63373c"
+size = 1
+updated_by = "data"
+updated_at = "2026-12-23T17:40:31+00:00"
+
+["GOLDDE.0x00fc294c"]
+type = "float"
+name = "g_fc294c"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-23T17:40:31+00:00"
+
+["GOLDDE.0x00fc2dc4"]
+type = "int"
+name = "g_fc2dc4"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-23T17:40:31+00:00"
+
+["GOLDDE.0x00fc2dc8"]
+type = "int*"
+name = "g_fc2dc8"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-23T17:40:31+00:00"
+
+["GOLDDE.0x00fc2dcc"]
+type = "int"
+name = "g_fc2dcc"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-23T17:40:31+00:00"
+
+["GOLDDE.0x00fc7b60"]
+type = "int"
+name = "g_fc7b60"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-23T17:40:31+00:00"
+
+["GOLDDE.0x00fe73f8"]
+type = "int"
+name = "g_fe73f8"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-23T17:40:31+00:00"
+
+["GOLD.0x00f8a520"]
+type = "Anim[16]"
+name = "d2_AnimationSlots"
+size = 272
+section = ".bss"
+file = "src/Develop/Units/d2.v1/d2_AllocAnimSlot.c"
+updated_by = "data"
+updated_at = "2026-12-23T18:03:32+00:00"
+
+["GOLDDE.0x00f8a520"]
+type = "Anim[16]"
+name = "d2_AnimationSlots"
+size = 272
+section = ".bss"
+file = "src/Develop/Units/d2.v1/d2_AllocAnimSlot.c"
+updated_by = "data"
+updated_at = "2026-12-23T18:03:52+00:00"

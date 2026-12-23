@@ -105,22 +105,22 @@ void d3_CalculateAnimNormals(D3_ANIM* anim, D3_MESH* mesh)
 		bounds_max[2] = -1e+10f;
 		for (vertex_or_face_index = 0; vertex_or_face_index < anim->vertex_count; vertex_or_face_index++) {
 			if (!(points[vertex_or_face_index * 4 + 0] > bounds_min[0])) {
-				bounds_min[0] = points[vertex_or_face_index * 4 + 0];
+				bounds_min[0] = (points[vertex_or_face_index * 4 + 0]);
 			}
 			if (!(points[vertex_or_face_index * 4 + 1] > bounds_min[1])) {
-				bounds_min[1] = points[vertex_or_face_index * 4 + 1];
+				bounds_min[1] = (points[vertex_or_face_index * 4 + 1]);
 			}
 			if (!(points[vertex_or_face_index * 4 + 2] > bounds_min[2])) {
-				bounds_min[2] = points[vertex_or_face_index * 4 + 2];
+				bounds_min[2] = (points[vertex_or_face_index * 4 + 2]);
 			}
 			if (!(points[vertex_or_face_index * 4 + 0] < bounds_max[0])) {
-				bounds_max[0] = points[vertex_or_face_index * 4 + 0];
+				bounds_max[0] = (points[vertex_or_face_index * 4 + 0]);
 			}
 			if (!(points[vertex_or_face_index * 4 + 1] < bounds_max[1])) {
-				bounds_max[1] = points[vertex_or_face_index * 4 + 1];
+				bounds_max[1] = (points[vertex_or_face_index * 4 + 1]);
 			}
 			if (!(points[vertex_or_face_index * 4 + 2] < bounds_max[2])) {
-				bounds_max[2] = points[vertex_or_face_index * 4 + 2];
+				bounds_max[2] = (points[vertex_or_face_index * 4 + 2]);
 			}
 			working_vector[0] = 0.0f;
 			working_vector[1] = 0.0f;

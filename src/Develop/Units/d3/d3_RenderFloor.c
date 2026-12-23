@@ -1,284 +1,789 @@
+#include "Develop/Units/d3/client_scene_resources.h"
 #include "Develop/Units/d3/d3_camera.h"
 #include "Develop/Units/d3/d3_float_to_int.h"
-#include "Develop/Units/d3/d3_floor_chunk_gold.h"
 #include "Develop/Units/d3/d3_floor_gold.h"
 #include "Develop/Units/d3/d3_object.h"
+#include "Develop/client_types.h"
+
+#include <math.h>
+#include <string.h>
+
+typedef struct FLOOR {
+	unsigned int side;
+	unsigned int span;
+	unsigned int mask;
+	int f0c;
+	unsigned char* heights;
+	unsigned char* textures;
+	void* water_heights;
+	unsigned char* lights;
+	void* light_offsets;
+	unsigned char* subdivision[3];
+	char pad30[0x60];
+	float position[4];
+	float axis_x[4];
+	float axis_y[4];
+	float axis_z[4];
+	float light[4];
+	D3_FLOOR_CHUNK chunks[8][8];
+	char* water_regions;
+	char pad19e4[0x288];
+	unsigned char water_texture_slot;
+	unsigned char water_region_count;
+	char pad1c6e[2];
+	unsigned char geometry_changed : 1;
+	unsigned char unlit : 1;
+	unsigned char render_flags : 6;
+} FLOOR;
+
+extern VECTOR3 g_633b1c;
+extern float g_fc294c;
+
+extern D3_CLIP_PLANE_SET d3_FrustumPlaneSets[64];
+extern unsigned int gm_GameTicks;
+extern unsigned char g_633450;
+extern unsigned char g_63373c;
+extern int* g_fc2dc8;
+extern int g_fc2dcc;
+extern int g_fc2dc4;
+extern int g_fc7b60;
+extern int g_fe75b0;
+extern int g_fe73f8;
+
+unsigned char d3_UpdateFloorChunkLods(FLOOR* floor);
+char* d3_AcquireFloorTileTexture(unsigned char*, unsigned int, unsigned int, unsigned int, unsigned int, void*);
+void d3_UpdateAnimatedFloorMaterials(unsigned int animation_time, unsigned int material_count, char* material);
+char* d3_EnsureTextureSurface(char* texture);
+void* d3_LockSurface(void* surface, unsigned int flags);
+void d3_BlitFloorTileCells(void* buffer, char* cells);
+void d3_BuildTextureMipMaps(void* surface, int back);
+void d3_PrepareFloorWaterBatch(D3_FLOOR_GOLD* floor, D3_FLOOR_CHUNK* chunk);
+
+__inline static void copy0(void* dst, void* src, int size)
+{
+	int n;
+
+	n = size;
+#ifdef NOASM
+	{
+		char* copy_dst_ = (char*) (dst);
+		const char* copy_src_ = (const char*) (src);
+		int copy_len_ = (int) (n);
+
+		while (copy_len_-- > 0) {
+			*copy_dst_++ = *copy_src_++;
+		}
+	}
+#else
+	/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
+	 * destination boundary, then dwords, then the tail. Inputs: edi
+	 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and edi;
+	 * the compiler saves the ebx, esi and edi it sees used. Asm because the
+	 * original likely used an inline asm copy macro, and no MSVC 6 memcpy
+	 * spelling emits this sequence (docs/handwritten-asm.md). */
+	/* clang-format off */
+	__asm {
+		mov edi, dst         ; edi = destination
+		mov esi, src         ; esi = source
+		mov ebx, n           ; ebx = byte count
+		lea ecx, [edi+edi*2] ; ecx = 3 * destination
+		and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+		sub ebx, ecx         ; bytes left after the head
+		jle short L1         ; too short for the aligned path: do it all bytewise
+		rep movsb            ; copy one byte at a time
+		mov ecx, ebx         ; ecx = bytes after the head
+		and ebx, 3           ; ebx = tail bytes
+		shr ecx, 2           ; ecx = whole dwords
+		rep movsd            ; copy four bytes at a time
+	L1:
+		add ecx, ebx         ; ecx = remaining bytes
+		rep movsb            ; copy one byte at a time
+	}
+	/* clang-format on */
+#endif
+}
+
+#define VEC_SCALE(out, scale, v)                                                                                       \
+	(out)[0] = (scale) * (v)[0];                                                                                       \
+	(out)[1] = (scale) * (v)[1];                                                                                       \
+	(out)[2] = (scale) * (v)[2]
+
+#define VEC_ADD(out, a, b)                                                                                             \
+	(out)[0] = (a)[0] + (b)[0];                                                                                        \
+	(out)[1] = (a)[1] + (b)[1];                                                                                        \
+	(out)[2] = (a)[2] + (b)[2]
+
+__inline static float float_min(float a, float b)
+{
+	return a > b ? b : a;
+}
+
+__inline static float float_max(float a, float b)
+{
+	return a < b ? b : a;
+}
+
+#define VEC_MADD(out, scale, v, base)                                                                                  \
+	(out)[0] = (scale) * (v)[0] + (base)[0];                                                                           \
+	(out)[1] = (scale) * (v)[1] + (base)[1];                                                                           \
+	(out)[2] = (scale) * (v)[2] + (base)[2]
+
+/* A vector in the camera's view space. */
+#define TO_VIEW(out, x, y, z)                                                                                          \
+	(out)[0] = (x) * *(float*) (d3_ActiveCamera + 0x18c) + (y) * *(float*) (d3_ActiveCamera + 0x19c) +                 \
+			   (z) * *(float*) (d3_ActiveCamera + 0x1ac);                                                              \
+	(out)[1] = (x) * *(float*) (d3_ActiveCamera + 0x190) + (y) * *(float*) (d3_ActiveCamera + 0x1a0) +                 \
+			   (z) * *(float*) (d3_ActiveCamera + 0x1b0);                                                              \
+	(out)[2] = (x) * *(float*) (d3_ActiveCamera + 0x194) + (y) * *(float*) (d3_ActiveCamera + 0x1a4) +                 \
+			   (z) * *(float*) (d3_ActiveCamera + 0x1b4)
+
 /* ADDRESS: GOLD 0x004439e0 */
 /* ADDRESS: GOLDDE 0x004439e0 */
-int d3_RenderFloor(void)
+void d3_RenderFloor(FLOOR* floor, unsigned char animate)
 {
-	char* ecx;
-	char* edi;
-	char* eax;
-	char* edx;
-	int* fp;
-	unsigned char* p;
-	int i;
-	int j;
-	int k;
-	int n;
-	int tmp;
-	int tmp2;
-	float f1;
-	float f2;
-	float f3;
-	unsigned char* q;
-	extern int d3_SceneAmbientColor;
-	extern int d3_SceneAmbientColorG;
-	extern int d3_SceneAmbientColorB;
-	extern char* d3_TextureBank;
-	extern int gm_GameTicks;
-	if (*(char*) 0x633450 == 0) {
-		return 0;
+	unsigned int span;
+	unsigned int side;
+	unsigned int mask;
+	unsigned char* heights;
+	unsigned char* lights;
+	unsigned char* textures;
+	unsigned char changed;
+	unsigned int row;
+	unsigned int col;
+	unsigned int step;
+	unsigned int half;
+	unsigned int nx;
+	unsigned int ny;
+	unsigned int x0;
+	unsigned int y0;
+	unsigned int x;
+	unsigned int y;
+	unsigned int i;
+	unsigned int j;
+	unsigned int cell;
+	unsigned int row_cell;
+	unsigned int count;
+	unsigned int face_count;
+	unsigned int tile_x;
+	unsigned int tile_y;
+	unsigned int variant;
+	unsigned char light;
+	unsigned char tile;
+	unsigned char* subdivision;
+	unsigned int offset;
+	int channel;
+	float intensity;
+	float height;
+	float scale;
+	float u;
+	float v;
+	float dx;
+	float dy;
+	float dz;
+	float a[4];
+	float b[4];
+	float base[4];
+	float position[4];
+	float step_x[4];
+	float step_y[4];
+	double fog;
+	char* texture;
+	char* tile_cells;
+	void* buffer;
+	D3_FLOOR_CHUNK* chunk;
+	D3_FLOOR_VERTEX* vertex;
+	D3_FLOOR_VERTEX* upper;
+	D3_FLOOR_VERTEX* lower;
+	D3_FLOOR_FACE* face;
+	D3_FLOOR_FACE* split_face;
+	D3_FLOOR_FACE* new_face;
+	D3_FLOOR_FACE_UV* uv;
+	D3_FLOOR_SPLIT* split;
+	D3_CLIP_PLANE_SET* clip_planes;
+
+	if (g_633450 == 0 || d3_ActiveCamera == 0) {
+		return;
 	}
-	eax = d3_ActiveCamera;
-	if (eax == 0) {
-		return 0;
-	}
-	fp = (int*) &fp;
-	edi = (char*) fp[2];
-	tmp = *(int*) (edi + 4);
-	tmp2 = *(int*) edi;
-	*(int*) ((char*) fp - 0xb0) = tmp;
-	tmp = *(int*) (edi + 0x1c);
-	*(int*) ((char*) fp - 0xb0) = *(int*) (edi + 4);
-	*(int*) ((char*) fp - 0xa0) = tmp;
-	tmp = *(int*) (edi + 0x14);
-	*(int*) ((char*) fp - 0x88) = tmp2;
-	tmp2 = *(int*) (edi + 0x10);
-	*(int*) ((char*) fp - 0x20) = tmp;
-	*(int*) ((char*) fp - 0xac) = tmp2;
-	tmp = *(int*) (edi + 8);
-	*(int*) ((char*) fp - 0xa8) = tmp;
-	if ((((D3_FLOOR_GOLD*) edi)->renderFlags.c & 2) != 0) {
-		*(int*) 0xfbbd20 = 0;
-		*(int*) 0xfbbd24 = 0;
-		*(int*) 0xfbbd28 = 0;
-		*(int*) 0xfbb880 = 0;
-		*(int*) 0xfbb884 = 0;
-		*(int*) 0xfbb888 = 0;
-		*(int*) 0xfbb860 = 0x3f800000;
-		*(int*) 0xfbb864 = 0x3f800000;
-		*(int*) 0xfbb868 = 0x3f800000;
+	span = floor->span;
+	side = floor->side;
+	lights = floor->lights;
+	textures = floor->textures;
+	heights = floor->heights;
+	mask = floor->mask;
+	if (floor->unlit) {
+		d3_FloorAmbient[0] = 0.0f;
+		d3_FloorAmbient[1] = 0.0f;
+		d3_FloorAmbient[2] = 0.0f;
+		d3_FloorHighlight[0] = 0.0f;
+		d3_FloorHighlight[1] = 0.0f;
+		d3_FloorHighlight[2] = 0.0f;
+		d3_FloorLight[0] = 1.0f;
+		d3_FloorLight[1] = 1.0f;
+		d3_FloorLight[2] = 1.0f;
 	}
 	else {
-		*(int*) 0xfbbd20 = d3_SceneAmbientColor;
-		*(int*) 0xfbbd24 = d3_SceneAmbientColorG;
-		*(int*) 0xfbbd28 = d3_SceneAmbientColorB;
-		*(int*) 0xfbb880 = *(int*) 0x633b1c;
-		*(int*) 0xfbb884 = *(int*) 0x633b20;
-		*(int*) 0xfbb888 = *(int*) 0x633b24;
-		*(int*) 0xfbb860 = *(int*) (edi + 0xd0);
-		*(int*) 0xfbb864 = *(int*) (edi + 0xd4);
-		*(int*) 0xfbb868 = *(int*) (edi + 0xd8);
+		d3_FloorAmbient[0] = d3_SceneAmbientColor.x;
+		d3_FloorAmbient[1] = d3_SceneAmbientColorG;
+		d3_FloorAmbient[2] = d3_SceneAmbientColorB;
+		d3_FloorHighlight[0] = g_633b1c.x;
+		d3_FloorHighlight[1] = g_633b1c.y;
+		d3_FloorHighlight[2] = g_633b1c.z;
+		d3_FloorLight[0] = floor->light[0];
+		d3_FloorLight[1] = floor->light[1];
+		d3_FloorLight[2] = floor->light[2];
 	}
-	f1 = *(float*) (edi + 0x90) - *(float*) (eax + 0x4c);
-	f2 = *(float*) (edi + 0x94) - *(float*) (eax + 0x50);
-	f3 = *(float*) (edi + 0x98) - *(float*) (eax + 0x54);
-	d3_FloorOrigin[0] = f3 * *(float*) (eax + 0x1ac) + f2 * *(float*) (eax + 0x19c) + f1 * *(float*) (eax + 0x18c);
-	d3_FloorOrigin[1] = f1 * *(float*) (eax + 0x190) + f3 * *(float*) (eax + 0x1b0) + f2 * *(float*) (eax + 0x1a0);
-	d3_FloorOrigin[2] = f3 * *(float*) (eax + 0x1b4) + f2 * *(float*) (eax + 0x1a4) + f1 * *(float*) (eax + 0x194);
-	d3_FloorAxisX[0] = *(float*) (edi + 0xa4) * *(float*) (eax + 0x19c) +
-					   *(float*) (edi + 0xa8) * *(float*) (eax + 0x1ac) +
-					   *(float*) (edi + 0xa0) * *(float*) (eax + 0x18c);
-	d3_FloorAxisX[1] = *(float*) (edi + 0xa0) * *(float*) (eax + 0x190) +
-					   *(float*) (edi + 0xa4) * *(float*) (eax + 0x1a0) +
-					   *(float*) (edi + 0xa8) * *(float*) (eax + 0x1b0);
-	d3_FloorAxisX[2] = *(float*) (edi + 0xa4) * *(float*) (eax + 0x1a4) +
-					   *(float*) (edi + 0xa8) * *(float*) (eax + 0x1b4) +
-					   *(float*) (edi + 0xa0) * *(float*) (eax + 0x194);
-	d3_FloorAxisY[0] = *(float*) (edi + 0xb4) * *(float*) (eax + 0x19c) +
-					   *(float*) (edi + 0xb8) * *(float*) (eax + 0x1ac) +
-					   *(float*) (edi + 0xb0) * *(float*) (eax + 0x18c);
-	d3_FloorAxisY[1] = *(float*) (edi + 0xb0) * *(float*) (eax + 0x190) +
-					   *(float*) (edi + 0xb4) * *(float*) (eax + 0x1a0) +
-					   *(float*) (edi + 0xb8) * *(float*) (eax + 0x1b0);
-	d3_FloorAxisY[2] = *(float*) (edi + 0xb4) * *(float*) (eax + 0x1a4) +
-					   *(float*) (edi + 0xb8) * *(float*) (eax + 0x1b4) +
-					   *(float*) (edi + 0xb0) * *(float*) (eax + 0x194);
-	d3_FloorAxisZ[0] = *(float*) (edi + 0xc4) * *(float*) (eax + 0x19c) +
-					   *(float*) (edi + 0xc8) * *(float*) (eax + 0x1ac) +
-					   *(float*) (edi + 0xc0) * *(float*) (eax + 0x18c);
-	d3_FloorAxisZ[1] = *(float*) (edi + 0xc0) * *(float*) (eax + 0x190) +
-					   *(float*) (edi + 0xc4) * *(float*) (eax + 0x1a0) +
-					   *(float*) (edi + 0xc8) * *(float*) (eax + 0x1b0);
-	d3_FloorAxisZ[2] = *(float*) (edi + 0xc4) * *(float*) (eax + 0x1a4) +
-					   *(float*) (edi + 0xc8) * *(float*) (eax + 0x1b4) +
-					   *(float*) (edi + 0xc0) * *(float*) (eax + 0x194);
-	if ((((D3_FLOOR_GOLD*) edi)->renderFlags.c & 1) != 0) {
-		for (i = 0; i < 8; i++) {
-			for (j = 0; j < 8; j++) {
-				p = (unsigned char*) (edi + 0xe0 + (j + i * 8) * 100);
-				tmp = (unsigned char) ((D3_FLOOR_CHUNK_GOLD*) p)->currentLodStep;
-				if (tmp == 0) {
-					*(int*) (p + 0x20) = 0;
-					*(int*) (p + 0x10) = 0;
+	dx = floor->position[0] - *(float*) (d3_ActiveCamera + 0x4c);
+	dy = floor->position[1] - *(float*) (d3_ActiveCamera + 0x50);
+	dz = floor->position[2] - *(float*) (d3_ActiveCamera + 0x54);
+	TO_VIEW(d3_FloorOrigin, dx, dy, dz);
+	TO_VIEW(d3_FloorAxisX, floor->axis_x[0], floor->axis_x[1], floor->axis_x[2]);
+	TO_VIEW(d3_FloorAxisY, floor->axis_y[0], floor->axis_y[1], floor->axis_y[2]);
+	TO_VIEW(d3_FloorAxisZ, floor->axis_z[0], floor->axis_z[1], floor->axis_z[2]);
+	if (floor->geometry_changed) {
+		changed = d3_UpdateFloorChunkLods(floor);
+		for (row = 0; row < 8; row++) {
+			y0 = row * span;
+			for (col = 0; col < 8; col++) {
+				chunk = &floor->chunks[row][col];
+				x0 = col * span;
+				step = chunk->step;
+				if (step == 0) {
+					chunk->face_count = 0;
+					chunk->vertex_count = 0;
 					continue;
 				}
-				*(int*) (p + 0x10) = (j + 1) * (i + 1);
-				for (k = 0; k < (i + 1) * (j + 1); k++) {
-					q = *(unsigned char**) (p + 0x18);
-					if (q == 0) {
-						continue;
+				half = step >> 1;
+				scale = (float) x0;
+				VEC_SCALE(a, scale, d3_FloorAxisX);
+				scale = (float) y0;
+				VEC_SCALE(b, scale, d3_FloorAxisY);
+				VEC_ADD(a, a, b);
+				VEC_ADD(base, d3_FloorOrigin, a);
+				count = span / step + 1;
+				nx = col == 7 ? count - 4 / step : count;
+				ny = row == 7 ? count - 4 / step : count;
+				if (chunk->previous_step != chunk->step || changed) {
+					chunk->vertex_count = ny * nx;
+				}
+				scale = (float) step;
+				VEC_SCALE(step_x, scale, d3_FloorAxisX);
+				VEC_SCALE(step_y, scale, d3_FloorAxisY);
+				vertex = chunk->vertices;
+				row_cell = (y0 * side + x0) & mask;
+				for (y = 0; y < ny; y++) {
+					position[0] = base[0];
+					position[1] = base[1];
+					position[2] = base[2];
+					cell = row_cell;
+					for (x = 0; x < nx; x++) {
+						height = (float) heights[cell];
+						VEC_SCALE(a, height, d3_FloorAxisZ);
+						vertex->x = position[0] + a[0];
+						vertex->y = position[1] + a[1];
+						vertex->z = position[2] + a[2];
+						LIGHT_VERTEX(vertex, lights[cell]);
+						VEC_ADD(position, position, step_x);
+						cell = (cell + step) & mask;
+						vertex++;
 					}
-					f1 = (float) (unsigned char) q[tmp];
-					tmp2 = (unsigned char) (q[0] & 0x7f);
-					f2 = (float) tmp2;
-					f2 = f2 + f2;
-					*(float*) (q + 0) = f1 * d3_FloorAxisZ[0];
-					*(float*) (q + 4) = f1 * d3_FloorAxisZ[1];
-					*(float*) (q + 8) = f1 * d3_FloorAxisZ[2];
-					if ((char) q[0] < 0) {
-						d3_FloatToInt(&tmp2, (f2 * *(float*) 0xfbb860 + *(float*) 0xfbb880) + *(float*) 0xfbbd20);
-						if (tmp2 > 255) {
-							tmp2 = 255;
+					VEC_ADD(base, base, step_y);
+					row_cell = (row_cell + step * side) & mask;
+				}
+				if (step > 0 && changed) {
+					chunk->face_count = 0;
+					vertex = chunk->vertices;
+					face = chunk->faces;
+					cell = (y0 / step * floor->side / step + x0 / step) & floor->mask;
+					subdivision = floor->subdivision[half];
+					for (y = 0; y < ny - 1; y++) {
+						for (x = 0; x < nx - 1; x++) {
+							tile = subdivision[cell + x];
+							if (tile & 0x40) {
+								variant = d3_FloorNoise[(y + y0) & 0xff][(x + x0) & 0xff] & 0x3f;
+							}
+							else {
+								variant = 0;
+							}
+							texture = d3_AcquireFloorTileTexture(
+								textures,
+								side,
+								x0 + x * step,
+								y0 + y * step,
+								step,
+								(char*) floor + 0x30
+							);
+							face[0].texture = texture;
+							face[1].texture = texture;
+							offset = variant * sizeof(d3_FloorTileUvs[0]);
+							if (tile & 0x80) {
+								face[0].diagonal = 0;
+								face[0].vertices[0] = &vertex[(y + 1) * nx + x];
+								face[0].vertices[1] = &vertex[y * nx + x];
+								face[0].vertices[2] = &vertex[y * nx + x + 1];
+								face[0].uv = (D3_FLOOR_FACE_UV*) ((char*) d3_FloorTileUvs + offset + 0);
+								face[1].vertices[0] = &vertex[y * nx + x + 1];
+								face[1].vertices[1] = &vertex[(y + 1) * nx + x + 1];
+								face[1].vertices[2] = &vertex[(y + 1) * nx + x];
+								face[1].uv = (D3_FLOOR_FACE_UV*) ((char*) d3_FloorTileUvs + offset + 24);
+							}
+							else {
+								face[0].diagonal = 1;
+								face[0].vertices[0] = &vertex[y * nx + x];
+								face[0].vertices[1] = &vertex[(y + 1) * nx + x + 1];
+								face[0].vertices[2] = &vertex[(y + 1) * nx + x];
+								face[0].uv = (D3_FLOOR_FACE_UV*) ((char*) d3_FloorTileUvs + offset + 48);
+								face[1].vertices[0] = &vertex[y * nx + x];
+								face[1].vertices[1] = &vertex[y * nx + x + 1];
+								face[1].vertices[2] = &vertex[(y + 1) * nx + x + 1];
+								face[1].uv = (D3_FLOOR_FACE_UV*) ((char*) d3_FloorTileUvs + offset + 72);
+							}
+							chunk->face_count += 2;
+							face += 2;
 						}
-						q[0x42] = (char) tmp2;
-						d3_FloatToInt(&tmp2, (f2 * *(float*) 0xfbb864 + *(float*) 0xfbb884) + *(float*) 0xfbbd24);
-						if (tmp2 > 255) {
-							tmp2 = 255;
+						cell += floor->side / step;
+					}
+				}
+			}
+		}
+		for (row = 0; row < 8; row++) {
+			for (col = 0; col < 8; col++) {
+				if (floor->chunks[row][col].step != 0 && changed) {
+					step = floor->chunks[row][col].step;
+					half = step >> 1;
+					count = span / step + 1;
+					nx = col == 7 ? count - 4 / step : count;
+					ny = row == 7 ? count - 4 / step : count;
+					x0 = col * span;
+					y0 = row * span;
+					floor->chunks[row][col].uv_count = 0;
+					floor->chunks[row][col].split_count = 0;
+					split = floor->chunks[row][col].splits;
+					if (col < 7 && floor->chunks[row][col + 1].step > 0 && floor->chunks[row][col + 1].step < step) {
+						VEC_SCALE(a, (float) (x0 + span), d3_FloorAxisX);
+						y = y0 + half;
+						VEC_ADD(a, a, d3_FloorOrigin);
+						VEC_SCALE(b, (float) (y0 + half), d3_FloorAxisY);
+						VEC_ADD(a, a, b);
+						scale = (float) step;
+						VEC_SCALE(step_y, scale, d3_FloorAxisY);
+						x = x0 + span;
+						cell = (y * side + x0 + span) & mask;
+						vertex = floor->chunks[row][col].vertices + floor->chunks[row][col].vertex_count;
+						new_face = floor->chunks[row][col].faces + floor->chunks[row][col].face_count;
+						uv = floor->chunks[row][col].uvs;
+						face = floor->chunks[row][col].faces + (nx - 2) * 2;
+						for (i = 0; i < ny - 1; i++) {
+							if (face->vertices[0] != 0) {
+								split_face = face + 1;
+								height = (float) heights[cell];
+								VEC_SCALE(b, height, d3_FloorAxisZ);
+								vertex->x = b[0] + a[0];
+								vertex->y = b[1] + a[1];
+								vertex->z = b[2] + a[2];
+								split->vertex = vertex;
+								split->x = x;
+								split->y = y;
+								LIGHT_VERTEX(vertex, lights[cell]);
+								copy0(uv, split_face->uv, sizeof(D3_FLOOR_FACE_UV));
+								if (face->diagonal) {
+									u = (uv->u1 + uv->u2) * 0.5f;
+									v = (uv->v1 + uv->v2) * 0.5f;
+									uv->u2 = u;
+									uv->v2 = v;
+									copy0(new_face, split_face, sizeof(D3_FLOOR_FACE));
+									split_face->vertices[2] = vertex;
+									split_face->uv = uv;
+									floor->chunks[row][col].uv_count++;
+									uv++;
+									copy0(uv, new_face->uv, sizeof(D3_FLOOR_FACE_UV));
+									new_face->uv = uv;
+									uv->u1 = u;
+									uv->v1 = v;
+									new_face->vertices[1] = vertex;
+								}
+								else {
+									u = (uv->u1 + uv->u0) * 0.5f;
+									v = (uv->v1 + uv->v0) * 0.5f;
+									uv->u0 = u;
+									uv->v0 = v;
+									copy0(new_face, split_face, sizeof(D3_FLOOR_FACE));
+									split_face->vertices[0] = vertex;
+									split_face->uv = uv;
+									floor->chunks[row][col].uv_count++;
+									uv++;
+									copy0(uv, new_face->uv, sizeof(D3_FLOOR_FACE_UV));
+									new_face->uv = uv;
+									uv->u1 = u;
+									uv->v1 = v;
+									new_face->vertices[1] = vertex;
+								}
+								new_face->f18 = 16.0f;
+								floor->chunks[row][col].uv_count++;
+								uv++;
+								new_face++;
+								floor->chunks[row][col].face_count++;
+								vertex++;
+								floor->chunks[row][col].vertex_count++;
+								split++;
+								floor->chunks[row][col].split_count++;
+							}
+							VEC_ADD(a, a, step_y);
+							cell += step * side;
+							y += step;
+							face += (nx - 1) * 2;
 						}
-						q[0x41] = (char) tmp2;
-						d3_FloatToInt(&tmp2, (f2 * *(float*) 0xfbb868 + *(float*) 0xfbb888) + *(float*) 0xfbbd28);
-						if (tmp2 > 255) {
-							tmp2 = 255;
+					}
+					if (col > 0 && floor->chunks[row][col - 1].step > 0 && floor->chunks[row][col - 1].step < step) {
+						y = y0 + half;
+						scale = (float) x0;
+						VEC_SCALE(a, scale, d3_FloorAxisX);
+						VEC_ADD(a, d3_FloorOrigin, a);
+						VEC_SCALE(b, (float) y, d3_FloorAxisY);
+						VEC_ADD(a, a, b);
+						scale = (float) step;
+						VEC_SCALE(step_y, scale, d3_FloorAxisY);
+						cell = (y * side + x0) & mask;
+						vertex = floor->chunks[row][col].vertices + floor->chunks[row][col].vertex_count;
+						new_face = floor->chunks[row][col].faces + floor->chunks[row][col].face_count;
+						uv = floor->chunks[row][col].uvs + floor->chunks[row][col].uv_count;
+						face = floor->chunks[row][col].faces;
+						for (i = 0; i < ny - 1; i++) {
+							if (face->vertices[0] != 0) {
+								split_face = face;
+								height = (float) heights[cell];
+								VEC_SCALE(b, height, d3_FloorAxisZ);
+								vertex->x = b[0] + a[0];
+								vertex->y = b[1] + a[1];
+								vertex->z = b[2] + a[2];
+								split->vertex = vertex;
+								split->x = x0;
+								split->y = y;
+								LIGHT_VERTEX(vertex, lights[cell]);
+								*uv = *face->uv;
+								if (face->diagonal) {
+									u = (uv->u2 + uv->u0) * 0.5f;
+									v = (uv->v2 + uv->v0) * 0.5f;
+									uv->u0 = u;
+									uv->v0 = v;
+									copy0(new_face, split_face, sizeof(D3_FLOOR_FACE));
+									face->vertices[0] = vertex;
+									face->uv = uv;
+									floor->chunks[row][col].uv_count++;
+									uv++;
+									copy0(uv, new_face->uv, sizeof(D3_FLOOR_FACE_UV));
+									new_face->uv = uv;
+									uv->u2 = u;
+									uv->v2 = v;
+									new_face->vertices[2] = vertex;
+								}
+								else {
+									u = (uv->u1 + uv->u0) * 0.5f;
+									v = (uv->v1 + uv->v0) * 0.5f;
+									uv->u0 = u;
+									uv->v0 = v;
+									copy0(new_face, split_face, sizeof(D3_FLOOR_FACE));
+									face->vertices[0] = vertex;
+									face->uv = uv;
+									floor->chunks[row][col].uv_count++;
+									uv++;
+									copy0(uv, new_face->uv, sizeof(D3_FLOOR_FACE_UV));
+									new_face->uv = uv;
+									uv->u1 = u;
+									uv->v1 = v;
+									new_face->vertices[1] = vertex;
+								}
+								new_face->f18 = 16.0f;
+								floor->chunks[row][col].uv_count++;
+								uv++;
+								new_face++;
+								floor->chunks[row][col].face_count++;
+								vertex++;
+								floor->chunks[row][col].vertex_count++;
+								split++;
+								floor->chunks[row][col].split_count++;
+							}
+							VEC_ADD(a, a, step_y);
+							cell += step * side;
+							y += step;
+							face += (nx - 1) * 2;
 						}
-						q[0x40] = (char) tmp2;
+					}
+					if (row > 0 && floor->chunks[row - 1][col].step > 0 && floor->chunks[row - 1][col].step < step) {
+						x = x0 + half;
+						VEC_SCALE(a, (float) (x0 + half), d3_FloorAxisX);
+						VEC_ADD(a, a, d3_FloorOrigin);
+						scale = (float) y0;
+						VEC_SCALE(b, scale, d3_FloorAxisY);
+						VEC_ADD(a, a, b);
+						VEC_SCALE(step_x, (float) step, d3_FloorAxisX);
+						cell = (y0 * side + x0 + half) & mask;
+						vertex = floor->chunks[row][col].vertices + floor->chunks[row][col].vertex_count;
+						new_face = floor->chunks[row][col].faces + floor->chunks[row][col].face_count;
+						uv = floor->chunks[row][col].uvs + floor->chunks[row][col].uv_count;
+						face = floor->chunks[row][col].faces;
+						for (i = 0; i < nx - 1; i++) {
+							if (face->vertices[0] != 0) {
+								height = (float) heights[cell];
+								VEC_SCALE(b, height, d3_FloorAxisZ);
+								vertex->x = b[0] + a[0];
+								vertex->y = b[1] + a[1];
+								vertex->z = b[2] + a[2];
+								split->vertex = vertex;
+								split->x = x;
+								split->y = y0;
+								LIGHT_VERTEX(vertex, lights[cell]);
+								if (face->diagonal) {
+									split_face = face + 1;
+									copy0(uv, split_face->uv, sizeof(D3_FLOOR_FACE_UV));
+									u = (uv->u1 + uv->u0) * 0.5f;
+									v = (uv->v1 + uv->v0) * 0.5f;
+									uv->u0 = u;
+									uv->v0 = v;
+									copy0(new_face, split_face, sizeof(D3_FLOOR_FACE));
+									split_face->uv = uv;
+									split_face->vertices[0] = vertex;
+									floor->chunks[row][col].uv_count++;
+									uv++;
+									copy0(uv, new_face->uv, sizeof(D3_FLOOR_FACE_UV));
+									new_face->uv = uv;
+									uv->u1 = u;
+									uv->v1 = v;
+									new_face->vertices[1] = vertex;
+								}
+								else {
+									split_face = face;
+									copy0(uv, face->uv, sizeof(D3_FLOOR_FACE_UV));
+									u = (uv->u1 + uv->u2) * 0.5f;
+									v = (uv->v1 + uv->v2) * 0.5f;
+									uv->u2 = u;
+									uv->v2 = v;
+									copy0(new_face, split_face, sizeof(D3_FLOOR_FACE));
+									face->uv = uv;
+									face->vertices[2] = vertex;
+									floor->chunks[row][col].uv_count++;
+									uv++;
+									copy0(uv, new_face->uv, sizeof(D3_FLOOR_FACE_UV));
+									new_face->uv = uv;
+									uv->u1 = u;
+									uv->v1 = v;
+									new_face->vertices[1] = vertex;
+								}
+								new_face->f18 = 16.0f;
+								floor->chunks[row][col].uv_count++;
+								uv++;
+								new_face++;
+								floor->chunks[row][col].face_count++;
+								vertex++;
+								floor->chunks[row][col].vertex_count++;
+								split++;
+								floor->chunks[row][col].split_count++;
+							}
+							VEC_ADD(a, a, step_x);
+							cell += step;
+							x += step;
+							face += 2;
+						}
+					}
+					if (row < 7 && floor->chunks[row + 1][col].step > 0 && floor->chunks[row + 1][col].step < step) {
+						x = x0 + half;
+						VEC_SCALE(a, (float) (x0 + half), d3_FloorAxisX);
+						VEC_ADD(a, a, d3_FloorOrigin);
+						VEC_SCALE(b, (float) (y0 + span), d3_FloorAxisY);
+						y = y0 + span;
+						VEC_ADD(a, a, b);
+						VEC_SCALE(step_x, (float) step, d3_FloorAxisX);
+						cell = (y * side + x0 + half) & mask;
+						vertex = floor->chunks[row][col].vertices + floor->chunks[row][col].vertex_count;
+						new_face = floor->chunks[row][col].faces + floor->chunks[row][col].face_count;
+						uv = floor->chunks[row][col].uvs + floor->chunks[row][col].uv_count;
+						face = floor->chunks[row][col].faces + (ny - 2) * (nx - 1) * 2;
+						for (i = 0; i < nx - 1; i++) {
+							if (face->vertices[0] != 0) {
+								height = (float) heights[cell];
+								VEC_SCALE(b, height, d3_FloorAxisZ);
+								vertex->x = b[0] + a[0];
+								vertex->y = b[1] + a[1];
+								vertex->z = b[2] + a[2];
+								split->vertex = vertex;
+								split->x = x;
+								split->y = y;
+								LIGHT_VERTEX(vertex, lights[cell]);
+								split_face = face->diagonal ? face : face + 1;
+								copy0(uv, split_face->uv, sizeof(D3_FLOOR_FACE_UV));
+								u = (uv->u1 + uv->u2) * 0.5f;
+								v = (uv->v1 + uv->v2) * 0.5f;
+								uv->u2 = u;
+								uv->v2 = v;
+								copy0(new_face, split_face, sizeof(D3_FLOOR_FACE));
+								split_face->uv = uv;
+								split_face->vertices[2] = vertex;
+								floor->chunks[row][col].uv_count++;
+								uv++;
+								copy0(uv, new_face->uv, sizeof(D3_FLOOR_FACE_UV));
+								new_face->uv = uv;
+								uv->u1 = u;
+								uv->v1 = v;
+								new_face->vertices[1] = vertex;
+								new_face->f18 = 16.0f;
+								floor->chunks[row][col].uv_count++;
+								uv++;
+								new_face++;
+								floor->chunks[row][col].face_count++;
+								vertex++;
+								floor->chunks[row][col].vertex_count++;
+								split++;
+								floor->chunks[row][col].split_count++;
+							}
+							VEC_ADD(a, a, step_x);
+							cell += step;
+							x += step;
+							face += 2;
+						}
+					}
+				}
+				else if (floor->chunks[row][col].step > 0 && floor->chunks[row][col].split_count > 0 && !changed) {
+					split = floor->chunks[row][col].splits;
+					for (i = 0; i < floor->chunks[row][col].split_count; i++) {
+						height = (float) heights[split->y * side + split->x];
+						VEC_MADD(a, (float) split->x, d3_FloorAxisX, d3_FloorOrigin);
+						VEC_MADD(b, (float) split->y, d3_FloorAxisY, a);
+						split->vertex->x = height * d3_FloorAxisZ[0] + b[0];
+						split->vertex->y = height * d3_FloorAxisZ[1] + b[1];
+						split->vertex->z = height * d3_FloorAxisZ[2] + b[2];
+						split++;
+					}
+				}
+				floor->chunks[row][col].previous_step = floor->chunks[row][col].step;
+			}
+		}
+		for (row = 0; row < 8; row++) {
+			for (col = 0; col < 8; col++) {
+				if (floor->chunks[row][col].step == 0) {
+					continue;
+				}
+				count = floor->chunks[row][col].vertex_count;
+				face_count = floor->chunks[row][col].face_count;
+				d3_ClassifyMeshClipFlags(
+					floor->chunks[row][col].clip_mask,
+					(char*) floor->chunks[row][col].vertices,
+					count,
+					(char*) floor->chunks[row][col].faces,
+					face_count
+				);
+				if (d3_FogEnabled) {
+					vertex = floor->chunks[row][col].vertices;
+					for (i = 0; i < count; i++, vertex++) {
+						if (vertex->flags & 0x80) {
+							height = 1.0f / vertex->z;
+							vertex->screen_x = height * vertex->x * d3_ProjectionDist + d3_ViewportCenterX;
+							vertex->screen_y = height * vertex->y * d3_ProjectionScaleY + d3_ViewportCenterY;
+							vertex->inverse_z = height;
+							g_fc294c = vertex->x * vertex->x + vertex->y * vertex->y + vertex->z * vertex->z;
+							if (g_fc294c > d3_FogStartSquared) {
+								fog = (sqrt(g_fc294c) - d3_FogStart) * d3_FogInvRange;
+								if (255.0 < fog) {
+									fog = 255.0;
+								}
+								fog = 255.0 - fog;
+							}
+							else {
+								fog = 255.0;
+							}
+							vertex->fog = (unsigned char) fog;
+						}
+					}
+				}
+				else {
+					vertex = floor->chunks[row][col].vertices;
+					for (i = 0; i < count; i++, vertex++) {
+						if (vertex->flags & 0x80) {
+							height = 1.0f / vertex->z;
+							vertex->screen_x = height * vertex->x * d3_ProjectionDist + d3_ViewportCenterX;
+							vertex->screen_y = height * vertex->y * d3_ProjectionScaleY + d3_ViewportCenterY;
+							vertex->inverse_z = height;
+						}
+					}
+				}
+				face = floor->chunks[row][col].faces;
+				for (i = 0; i < face_count; i++, face++) {
+					if (face->flags & 0x80) {
+						vertex = face->vertices[0];
+						upper = face->vertices[1];
+						lower = face->vertices[2];
+						if ((vertex->flags | upper->flags | lower->flags) & 0x10) {
+							face->flags |= 0x40;
+						}
+						else if (
+							(vertex->screen_x - upper->screen_x) * (vertex->screen_y - lower->screen_y) <
+							(vertex->screen_x - lower->screen_x) * (vertex->screen_y - upper->screen_y)
+						) {
+							face->flags &= 0x7f;
+						}
+						else {
+							face->flags &= 0xbf;
+						}
+					}
+				}
+			}
+		}
+		floor->geometry_changed = 0;
+	}
+	if (animate) {
+		d3_UpdateAnimatedFloorMaterials(gm_GameTicks, floor->water_region_count, floor->water_regions);
+	}
+	for (row = 0; row < 8; row++) {
+		for (col = 0; col < 8; col++) {
+			if (floor->chunks[row][col].step == 0) {
+				continue;
+			}
+			d3_FrameMinDepth = float_min(floor->chunks[row][col].min_depth, d3_FrameMinDepth);
+			d3_FrameMaxDepth = float_max(floor->chunks[row][col].max_depth, d3_FrameMaxDepth);
+			clip_planes = &d3_FrustumPlaneSets[floor->chunks[row][col].clip_mask & 0x3f];
+			face_count = floor->chunks[row][col].face_count;
+			count = floor->chunks[row][col].vertex_count;
+			g_fc7b60 += face_count;
+			g_fc2dc4 += count;
+			g_fe75b0 += count;
+			count = g_fe73f8 - g_fc2dcc;
+			if (face_count < count) {
+				count = face_count;
+			}
+			face = floor->chunks[row][col].faces;
+			for (i = 0; i < count; i++, face++) {
+				if (face->flags & 0x80) {
+					texture = face->texture;
+					if (texture != 0 && texture[0] == '*') {
+						tile_cells = *(char**) (texture + 0x4c);
+						if (tile_cells[0x40] == 0) {
+							*(int*) (texture + 0x58) = 0;
+							if (*(void**) (texture + 0x60) == 0) {
+								d3_EnsureTextureSurface(texture);
+							}
+							buffer = d3_LockSurface(*(void**) (texture + 0x60), 0x20);
+							if (buffer != 0) {
+								d3_BlitFloorTileCells(buffer, tile_cells + 0x10);
+								d3_UnlockSurface(*(void**) (texture + 0x60));
+								if (g_63373c) {
+									d3_BuildTextureMipMaps(*(void**) (texture + 0x60), 0);
+								}
+								tile_cells[0x40] = 1;
+							}
+						}
+					}
+					g_fc2dc8[1] = (int) face;
+					if (texture != 0) {
+						g_fc2dc8[0] = ((SCENE_RESOURCE*) texture - d3_TextureBank) + 1;
+						*(unsigned int*) (texture + 0x54) = d3_CurrentTick;
 					}
 					else {
-						d3_FloatToInt(&tmp2, f2 * *(float*) 0xfbb860 + *(float*) 0xfbbd20);
-						if (tmp2 > 255) {
-							tmp2 = 255;
-						}
-						q[0x42] = (char) tmp2;
-						d3_FloatToInt(&tmp2, f2 * *(float*) 0xfbb864 + *(float*) 0xfbbd24);
-						if (tmp2 > 255) {
-							tmp2 = 255;
-						}
-						q[0x41] = (char) tmp2;
-						d3_FloatToInt(&tmp2, f2 * *(float*) 0xfbb868 + *(float*) 0xfbbd28);
-						if (tmp2 > 255) {
-							tmp2 = 255;
-						}
-						q[0x40] = (char) tmp2;
+						g_fc2dc8[0] = 0;
 					}
-					*(int*) (q + 0x44) = *(int*) (q + 0x40);
+					face->clip_planes = clip_planes;
+					g_fc2dc8 += 2;
+					g_fc2dcc++;
 				}
 			}
+			d3_PrepareFloorWaterBatch((D3_FLOOR_GOLD*) floor, &floor->chunks[row][col]);
 		}
 	}
-	for (i = 0; i < 8; i++) {
-		for (j = 0; j < 8; j++) {
-			p = (unsigned char*) (edi + 0xe0 + (j + i * 8) * 100);
-			((D3_FLOOR_CHUNK_GOLD*) p)->previousLodStep = ((D3_FLOOR_CHUNK_GOLD*) p)->currentLodStep;
-		}
-	}
-	for (i = 0; i < 8; i++) {
-		p = (unsigned char*) (edi + 0xf0 + i * 100);
-		for (j = 0; j < 8; j++) {
-			q = p + j * 100;
-			if (q[0x4e] == 0) {
-				continue;
-			}
-			n = *(int*) (q + 0x10);
-			ecx = *(char**) (q + 0x18);
-			tmp = *(int*) q;
-			for (k = 0; k < tmp; k++) {
-				edx = ecx + k * 0x50;
-				if ((char) edx[0x4c] >= 0) {
-					continue;
-				}
-				if (d3_FogEnabled == 0) {
-					f1 = 1.0f / *(float*) (edx + 8);
-					*(float*) (edx + 0x10) = f1 * *(float*) edx * d3_ProjectionDist + d3_ViewportCenterX;
-					*(float*) (edx + 0x14) = f1 * *(float*) (edx + 4) * d3_ProjectionScaleY + d3_ViewportCenterY;
-					*(float*) (edx + 0x1c) = f1;
-				}
-				else {
-					f1 = 1.0f / *(float*) (edx + 8);
-					*(float*) (edx + 0x10) = f1 * *(float*) edx * d3_ProjectionDist + d3_ViewportCenterX;
-					*(float*) (edx + 0x14) = f1 * *(float*) (edx + 4) * d3_ProjectionScaleY + d3_ViewportCenterY;
-					*(float*) (edx + 0x1c) = f1;
-					f2 = *(float*) edx * *(float*) edx + *(float*) (edx + 4) * *(float*) (edx + 4) +
-						 *(float*) (edx + 8) * *(float*) (edx + 8);
-					*(float*) 0xfc294c = f2;
-				}
-			}
-			for (k = 0; k < n; k++) {
-				edx = ecx + k * 0x28;
-				if ((char) edx[0x24] >= 0) {
-					continue;
-				}
-				q = *(unsigned char**) edx;
-				p = *(unsigned char**) (edx + 4);
-				ecx = *(char**) (edx + 8);
-				p = *(unsigned char**) (edx + 4);
-				if (((int) q[0x4c] | (int) p[0x4c] | (int) ecx[0x4c]) & 0x10) {
-					edx[0x24] = (char) (edx[0x24] | 0x40);
-				}
-				else if (
-					(*(float*) (q + 0x10) - *(float*) (p + 0x10)) * (*(float*) (q + 0x14) - *(float*) (ecx + 0x14)) !=
-					(*(float*) (q + 0x10) - *(float*) (ecx + 0x10)) * (*(float*) (q + 0x14) - *(float*) (p + 0x14))
-				) {
-					edx[0x24] = (char) (edx[0x24] & 0x7f);
-					edx[0x24] = (char) (edx[0x24] & 0xbf);
-				}
-			}
-		}
-	}
-	((D3_FLOOR_GOLD*) edi)->renderFlags.c = (char) (((D3_FLOOR_GOLD*) edi)->renderFlags.c & 0xfe);
-	eax = edi + 0x130;
-	for (i = 0; i < 8; i++) {
-		for (j = 0; j < 8; j++) {
-			p = (unsigned char*) (edi + 0x130 + (i * 8 + j) * 100);
-			if (p[0xe] == 0) {
-				continue;
-			}
-			if (*(float*) p <= d3_FrameMinDepth) {
-				d3_FrameMinDepth = *(float*) p;
-			}
-			if (*(float*) (p + 4) >= *(float*) 0xfc5338) {
-				*(float*) 0xfc5338 = *(float*) (p + 4);
-			}
-			tmp = p[0x12] & 0x3f;
-			*(int*) 0xfc7b60 += *(int*) (p - 0x30);
-			*(int*) 0xfc2dc4 += *(int*) (p - 0x40);
-			*(int*) 0xfe75b0 += *(int*) (p - 0x40);
-			n = *(int*) (p - 0x30);
-			tmp = *(int*) 0xfe73f8 - *(int*) 0xfc2dcc;
-			if ((unsigned int) n >= (unsigned int) tmp) {
-				n = tmp;
-			}
-			ecx = *(char**) (p - 0x28);
-			for (k = 0; k < n; k++) {
-				edx = *(char**) ecx;
-				ecx += 0x28;
-				if (edx == 0) {
-					continue;
-				}
-				if ((edx[0x24] & 0x80) == 0) {
-					continue;
-				}
-				ecx = *(char**) (edx + 0x14);
-				*(int*) (*(int*) 0xfc2dc8 + 1) = (int) edx;
-				if (ecx != 0) {
-					*(int*) *(int*) 0xfc2dc8 = (((int) ecx - (int) d3_TextureBank) >> 7) + 1;
-					*(int*) (ecx + 0x54) = d3_CurrentTick;
-				}
-				else {
-					*(int*) *(int*) 0xfc2dc8 = 0;
-				}
-				*(int*) (edx + 0xc) = 0xfc3020 + (p[0x12] & 0x3f) * 104;
-				*(int*) 0xfc2dcc += 1;
-				*(int*) 0xfc2dc8 += 8;
-			}
-		}
-	}
-	(void) fp;
-	(void) d3_TextureBank;
-	(void) gm_GameTicks;
-	(void) d3_FogStart;
-	(void) d3_FogInvRange;
-	(void) d3_FogStartSquared;
-	return 0;
 }

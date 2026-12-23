@@ -3182,10 +3182,11 @@ void amt_ResolveOfficeApplications(int office, int count, OFFICE_SLOT* list)
 					}
 				}
 			}
+			i = 0;
 			best = -1;
 			pick = -1;
 			tie = 1;
-			for (i = 0; i < n; i++) {
+			for (; i < n; i++) {
 				if ((int) work.vote[i] > best) {
 					tie = 0;
 					best = work.vote[i];

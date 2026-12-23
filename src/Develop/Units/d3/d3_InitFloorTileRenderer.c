@@ -1,3 +1,5 @@
+#include "Develop/Units/d3/d3_floor_gold.h"
+
 extern unsigned int g_fe79fc;
 extern unsigned int g_fe7a00;
 extern unsigned int g_fe7a04;
@@ -16,7 +18,6 @@ extern float g_fbb8c8;
 extern float g_fbb8cc;
 extern float g_fbb8d0;
 extern float g_fbb8d4;
-extern float g_fc0d60;
 
 extern void dd_BuildPixelChannelTables(unsigned int red, unsigned int green, unsigned int blue, unsigned int* table);
 extern void d3_InitFloorTileCache(int count);
@@ -43,5 +44,5 @@ void d3_InitFloorTileRenderer(int count, unsigned int resolution, unsigned char 
 	g_fbb8cc = 0.0f;
 	g_fbb8d0 = 1.0f;
 	g_fbb8d4 = 1.0f;
-	d3_BuildFloorTileAtlasCoordinates(&g_fc0d60);
+	d3_BuildFloorTileAtlasCoordinates((float*) d3_FloorTileUvs);
 }

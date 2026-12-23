@@ -27,18 +27,14 @@ int d3_StepProjectilePhysics(D3_PROJECTILE_ENTRY* obj)
 		obj->f_58.s32 = 0;
 		return 0;
 	}
-	fx = (((((obj->f_40 > 0.0f) ? flt_1_0 : flt_neg_1_0) * (obj->f_50 * obj->f_40 * obj->f_40)) *
-		   d3_ProjectileTimeScale) *
-		  flt_1_2) *
-		 flt_0_5;
-	fy = (((((obj->f_44 > 0.0f) ? flt_1_0 : flt_neg_1_0) * (obj->f_44 * obj->f_44 * obj->f_50)) *
-		   d3_ProjectileTimeScale) *
-		  flt_1_2) *
-		 flt_0_5;
-	fz = (((((obj->f_48 > 0.0f) ? flt_1_0 : flt_neg_1_0) * (obj->f_50 * obj->f_48 * obj->f_48)) *
-		   d3_ProjectileTimeScale) *
-		  flt_1_2) *
-		 flt_0_5;
+	fx = ((obj->f_40 > 0.0f) ? flt_1_0 : flt_neg_1_0) * (obj->f_50 * obj->f_40) * flt_0_5 * flt_1_2 *
+		 d3_ProjectileTimeScale * obj->f_40;
+	fy = ((obj->f_44 > 0.0f) ? flt_1_0 : flt_neg_1_0) * obj->f_44 * obj->f_44 * obj->f_50 * d3_ProjectileTimeScale *
+		 flt_1_2 * flt_0_5;
+	fz =
+		(((((obj->f_48 > 0.0f) ? flt_1_0 : flt_neg_1_0) * obj->f_50 * obj->f_48 * obj->f_48) * d3_ProjectileTimeScale) *
+		 flt_1_2) *
+		flt_0_5;
 	n = 0;
 	drag[0] = fx;
 	drag[1] = fy;
@@ -47,19 +43,13 @@ int d3_StepProjectilePhysics(D3_PROJECTILE_ENTRY* obj)
 	initial[1] = ((flt_1_0 / obj->f_54) * drag[1]) * flt_inv_74;
 	initial[2] = ((flt_1_0 / obj->f_54) * drag[2]) * flt_inv_74;
 	while (n < remain) {
-		gx = (((((obj->velocityX > 0.0f) ? flt_1_0 : flt_neg_1_0) * (obj->velocityX * obj->velocityX * obj->f_50)) *
-			   d3_ProjectileTimeScale) *
-			  flt_1_2) *
-			 flt_0_5;
-		gy = (((((obj->velocityY > 0.0f) ? flt_1_0 : flt_neg_1_0) * ((obj->f_50 * obj->velocityY) * obj->velocityY)) *
-			   d3_ProjectileTimeScale) *
-			  flt_1_2) *
-			 flt_0_5;
+		gx = ((obj->velocityX > 0.0f) ? flt_1_0 : flt_neg_1_0) * obj->velocityX * obj->velocityX * obj->f_50 *
+			 d3_ProjectileTimeScale * flt_1_2 * flt_0_5;
+		gy = (((obj->velocityY > 0.0) ? flt_1_0 : flt_neg_1_0) * obj->f_50 * obj->velocityY * obj->velocityY) *
+			 d3_ProjectileTimeScale * flt_1_2 * flt_0_5;
 
-		gz = (((((obj->velocityZ > 0.0f) ? flt_1_0 : flt_neg_1_0) * (obj->f_50 * obj->velocityZ * obj->velocityZ)) *
-			   d3_ProjectileTimeScale) *
-			  flt_1_2) *
-			 flt_0_5;
+		gz = ((obj->velocityZ > 0.0f) ? flt_1_0 : flt_neg_1_0) * obj->f_50 * obj->velocityZ * obj->velocityZ *
+			 d3_ProjectileTimeScale * flt_1_2 * flt_0_5;
 		drag[3] = gx;
 		drag[4] = gy;
 		drag[5] = gz;

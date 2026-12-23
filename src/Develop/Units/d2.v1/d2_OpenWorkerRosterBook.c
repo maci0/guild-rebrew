@@ -112,7 +112,7 @@ int d2_ShowPersonalbuch(unsigned char* buildingRec, int modelId, int a3)
 	SEL* rp;
 	char* r;
 	char* rowp;
-	char* src;
+	char* src = 0;
 	char* dst;
 	char c;
 	int t;

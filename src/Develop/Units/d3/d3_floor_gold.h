@@ -2,6 +2,8 @@
 #ifndef D3_FLOOR_GOLD_H
 #define D3_FLOOR_GOLD_H
 
+#include "Develop/Units/d3/d3_floor_chunk.h"
+
 #if defined(REBREW_GOLD)
 #pragma pack(push, 1)
 /* SIZE 0x1c78 */
@@ -99,5 +101,16 @@ typedef struct D3_FLOOR_BOX_VERTEX {
 	char pad0c[0x44];
 } D3_FLOOR_BOX_VERTEX;
 extern D3_FLOOR_BOX_VERTEX d3_FloorBoxVertices[8];
+
+/* Floor light colours; a fourth element pads each to 16 bytes. */
+extern float d3_FloorAmbient[4];
+extern float d3_FloorHighlight[4];
+extern float d3_FloorLight[4];
+
+/* Random bytes that pick a tile variant. */
+extern unsigned char d3_FloorNoise[256][256];
+
+/* The four triangles of each tile variant. */
+extern D3_FLOOR_FACE_UV d3_FloorTileUvs[64][4];
 
 #endif /* D3_FLOOR_GOLD_H */

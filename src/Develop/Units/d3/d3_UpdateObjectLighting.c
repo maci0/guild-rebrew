@@ -76,9 +76,8 @@ char d3_UpdateObjectLighting(char* o)
 		m_FreeTracked(q.list);
 		q.list = 0;
 	}
-	p = *(char**) mesh;
 	if (*(unsigned char*) 0x633450) {
-		for (i = 0; i < *(int*) (mesh + 8); i++, p += 0x50) {
+		for (i = 0, p = *(char**) mesh; i < *(int*) (mesh + 8); i++, p += 0x50) {
 			v[0] = *(float*) (p + 0x30);
 			v[1] = *(float*) (p + 0x34);
 			v[2] = *(float*) (p + 0x38);
@@ -105,7 +104,7 @@ char d3_UpdateObjectLighting(char* o)
 		}
 	}
 	else {
-		for (i = 0; i < *(int*) (mesh + 8); i++, p += 0x50) {
+		for (i = 0, p = *(char**) mesh; i < *(int*) (mesh + 8); i++, p += 0x50) {
 			v[0] = *(float*) (p + 0x30);
 			v[1] = *(float*) (p + 0x34);
 			v[2] = *(float*) (p + 0x38);

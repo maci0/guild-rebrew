@@ -246,8 +246,9 @@ void ai_RunResourceMaster(Master47de* master)
 	if (gm_EntitySlotTable[h->slot_index.u16].f2 == 6) {
 		v = hp_PickWeightedProdItem((int) h);
 		if (q != 0) {
+			i = 0;
 			q = (char*) &ai_ProductionGoodsPlans[0];
-			for (i = 0; q < (char*) &ai_ProductionGoodsPlans[0x20]; i++) {
+			for (; q < (char*) &ai_ProductionGoodsPlans[0x20]; i++) {
 				if (*(int*) q == v) {
 					goto found;
 				}

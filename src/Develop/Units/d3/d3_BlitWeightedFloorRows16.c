@@ -50,8 +50,8 @@ void d3_BlitWeightedFloorRows16(char* output, unsigned char* weights, unsigned c
 			d = sources[3] + offset;
 			w0 = w[0];
 			pc = *(unsigned int*) c;
-			pd = *(unsigned int*) d;
 			w3 = w[3];
+			pd = *(unsigned int*) d;
 			offset += *(int*) 0xfc0d40;
 			w += *(int*) 0xfc0d40;
 			blue = (pa & 255) * w0;

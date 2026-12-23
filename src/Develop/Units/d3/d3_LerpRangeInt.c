@@ -42,13 +42,14 @@ unsigned char d3_AddPaletteColor(unsigned char r, unsigned char g, unsigned char
 	}
 	if (idx == used) {
 		((unsigned short*) entry[0])[0x3f00 + idx] = d2_PackColorForPixelFormat(r, g, b);
-		((unsigned char*) entry)[idx * 3 + 5] = g;
 		((unsigned char*) entry)[idx * 3 + 4] = r;
+		((unsigned char*) entry)[idx * 3 + 5] = g;
 		((unsigned char*) entry)[idx * 3 + 6] = b;
 		greenValue = g;
 		blueValue = b;
+		level = 0;
 		redValue = r;
-		for (level = 0; level < 0x3f; level++) {
+		for (; level < 0x3f; level++) {
 			((unsigned short*) entry[0])[level * 0x100 + idx] = d2_PackColorForPixelFormat(
 				d3_LerpRangeInt(0.0f, redValue, 62.0f, level),
 				d3_LerpRangeInt(0.0f, greenValue, 62.0f, level),

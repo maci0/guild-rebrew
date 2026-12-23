@@ -133,9 +133,9 @@ void gm_LiquidateEntityAssets(unsigned short* entity, char* outputText, int rese
 					pkt.x8 = *(int*) (gm_CityEntity + 4);
 					pkt.xc = *(int*) (cur + 1);
 					*(int*) pkt.name.b = *(int*) (((int) &gm_CurrentYear));
+					*(int*) (pkt.name.b + 4) = *(int*) (((int) &gm_CurrentYear + 0x4));
 					*(int*) (pkt.name.b + 8) = *(int*) (((int) &gm_CurrentYear + 0x8));
 					*(short*) (pkt.name.b + 12) = *(short*) (((int) &gm_CurrentYear + 0xc));
-					*(int*) (pkt.name.b + 4) = *(int*) (((int) &gm_CurrentYear + 0x4));
 					pkt.x36 = 1;
 					pkt.x58 = *(int*) q;
 					cm_SendCopyEntityData(&pkt);

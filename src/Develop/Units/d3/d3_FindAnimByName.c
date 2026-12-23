@@ -62,7 +62,7 @@ char* d3_CreateMorphAnimation(
 	char* source_frame_local = source_frame;
 	char* result = 0;
 	char* animation;
-	char* name_cursor_or_delta_buffer;
+	char* name_cursor_or_delta_buffer = 0;
 	int attachment_or_vertex_index;
 	int target_attachment_index;
 	char copied_character;
