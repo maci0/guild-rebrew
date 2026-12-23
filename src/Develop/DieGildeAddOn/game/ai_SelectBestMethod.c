@@ -101,7 +101,6 @@ int ai_SelectBestMethod(int who, int idx, int arg, void* out1_p, void* out2_p)
 unsigned short gm_RandomMod(int n);
 unsigned short* gm_QueryEntities(int container_id, int arg_count, ...);
 
-#ifndef REBREW_GOLD
 extern float flt_0_0085;
 extern float flt_0_22;
 extern char* ai_FeudTargetEntity;
@@ -126,6 +125,8 @@ typedef struct {
 
 /* ADDRESS: GOLDTL 0x00499640 */
 /* ADDRESS: GOLDDETL 0x00488080 */
+/* ADDRESS: GOLD 0x00499c00 */
+/* ADDRESS: GOLDDE 0x00499c10 */
 int ai_StartBeatUp(int unused0, char* e, int busy, AI_BEATUP_MSG* out1, AI_BEATUP_MSG* out2)
 {
 	int vb;
@@ -259,7 +260,6 @@ copy_out:
 ret_r:
 	return r;
 }
-#endif
 
 typedef struct Blk24 {
 	unsigned char kind;

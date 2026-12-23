@@ -1,6 +1,7 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+#include "Develop/Units/d2.v1/d2_gui_window.h"
 /* Dialog message loop for 0x6ac5d8: validates the click id through
    gm_CanBuildBuildingType, shows the dialog, then forwards the 0x39 packet to
    cm_SendCopyEntityData while main_RunFrameLoop keeps the loop alive. */
@@ -28,20 +29,9 @@ void cm_RequestChangeBits(int, int, int, int, int);
 
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/d2_gui.h"
-#define SELL_SET_VALUES d2_SetElementValue
-#define SELL_FORM 0x62ce8c
-#define SELL_REJECT_SLOT 0x144013c
-#elif defined(REBREW_GOLDDETL)
-extern char str_Panel_Gebaeude_Verkaufen_pergament[35];
-#define SELL_SET_VALUES d2_SetElementValue
-#define SELL_FORM ((int) str_Panel_Gebaeude_Verkaufen_pergament)
-#define SELL_REJECT_SLOT ((int) txt_TextEntries + 0x5f7c)
-#else
-extern char str_Panel_Gebaeude_Verkaufen_pergament[35];
-#define SELL_SET_VALUES d2_SetElementValue
-#define SELL_FORM ((int) str_Panel_Gebaeude_Verkaufen_pergament)
-#define SELL_REJECT_SLOT ((int) txt_TextEntries + 0x5f7c)
+extern char* txt_TextEntries[];
 #endif
+extern char str_Panel_Gebaeude_Verkaufen_pergament[35];
 
 /* ADDRESS: GOLDTL 0x005c35d0 */
 /* ADDRESS: GOLD 0x005b7cd0 */
@@ -60,10 +50,10 @@ void d2_RunSellGebaeudeDialog(BUILDING_RECORD* e)
 
 	id = e->entity_id.s32;
 	if (gm_CanBuildBuildingType(e->type.u8, gm_LocalPlayerSlot) != 1) {
-		d2_ShowModalMessageBox(*(int*) SELL_REJECT_SLOT, 0);
+		d2_ShowModalMessageBox(*(int*) ((int) txt_TextEntries + 0x5f7c), 0);
 		return;
 	}
-	dlg = d2_LoadForm(0, 0, (char*) SELL_FORM);
+	dlg = d2_LoadForm(0, 0, str_Panel_Gebaeude_Verkaufen_pergament);
 	d2_CenterDialogWindows(dlg);
 	x = gm_CalculateGebaeudeValue((char*) e, e->condition_percent.s8);
 	w = gm_AmountToUnits(x, gm_ActiveTownIndex);
@@ -72,7 +62,7 @@ void d2_RunSellGebaeudeDialog(BUILDING_RECORD* e)
 	ctl = d2_GetWindowListItem(dlg, 2, list_text);
 	x = ((double) w * 10.0);
 	y = ((double) w * 0.5);
-	SELL_SET_VALUES(ctl, y, x, w);
+	d2_SetElementValue(ctl, y, x, w);
 	d2_SetOverlayAnimation(0, 0);
 	main_RunFrameLoop(0, 0x677c7);
 	do {
@@ -83,7 +73,7 @@ void d2_RunSellGebaeudeDialog(BUILDING_RECORD* e)
 		if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;
 		}
-		if (d2_DialogButtonAction == 2) {
+		if (d2_DialogButtonAction == D2_ACTION_CONFIRM) {
 
 			if (gm_CheckEntityStock(
 					(gm_EntitySlotTable + gm_LocalPlayerSlot * 0x21c),

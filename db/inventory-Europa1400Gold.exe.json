@@ -13864,8 +13864,17 @@
   },
   {
     "va": 4820064,
-    "size": 1568,
-    "name": "ai_StartBetriebBauen"
+    "size": 1558,
+    "name": "ai_StartBetriebBauen",
+    "extent_history": [
+      {
+        "old_size": 1568,
+        "new_size": 1558,
+        "reason": "Last instruction of the function at this address; the rest is padding or the next function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-23T08:35:41.852312+00:00"
+      }
+    ]
   },
   {
     "va": 4821632,
@@ -29704,8 +29713,17 @@
   },
   {
     "va": 5537264,
-    "size": 832,
-    "name": "he_RunDuellCutscene"
+    "size": 820,
+    "name": "he_RunDuellCutscene",
+    "extent_history": [
+      {
+        "old_size": 832,
+        "new_size": 820,
+        "reason": "Last instruction of the function at this address; the rest is padding or the next function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-23T08:35:41.852312+00:00"
+      }
+    ]
   },
   {
     "va": 5538096,
@@ -30119,8 +30137,17 @@
   },
   {
     "va": 5551152,
-    "size": 2000,
-    "name": "fcn.0054b430"
+    "size": 1992,
+    "name": "fcn.0054b430",
+    "extent_history": [
+      {
+        "old_size": 2000,
+        "new_size": 1992,
+        "reason": "Last instruction of the function at this address; the rest is padding or the next function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-23T08:35:41.852312+00:00"
+      }
+    ]
   },
   {
     "va": 5553152,
@@ -30286,8 +30313,17 @@
   },
   {
     "va": 5562640,
-    "size": 2512,
-    "name": "fcn.0054e110"
+    "size": 2224,
+    "name": "fcn.0054e110",
+    "extent_history": [
+      {
+        "old_size": 2512,
+        "new_size": 2224,
+        "reason": "Last instruction of the function at this address; the rest is padding or the next function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-23T08:35:41.852312+00:00"
+      }
+    ]
   },
   {
     "va": 5565152,
@@ -30338,8 +30374,17 @@
   },
   {
     "va": 5567408,
-    "size": 2544,
-    "name": "fcn.0054f3b0"
+    "size": 2532,
+    "name": "fcn.0054f3b0",
+    "extent_history": [
+      {
+        "old_size": 2544,
+        "new_size": 2532,
+        "reason": "Last instruction of the function at this address; the rest is padding or the next function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-23T08:35:41.852312+00:00"
+      }
+    ]
   },
   {
     "va": 5569952,
@@ -32162,8 +32207,17 @@
   },
   {
     "va": 5695568,
-    "size": 2704,
-    "name": "fcn.0056e850"
+    "size": 2576,
+    "name": "fcn.0056e850",
+    "extent_history": [
+      {
+        "old_size": 2704,
+        "new_size": 2576,
+        "reason": "Last instruction of the function at this address; the rest is padding or the next function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-23T08:35:41.852312+00:00"
+      }
+    ]
   },
   {
     "va": 5698272,
@@ -32329,8 +32383,17 @@
   },
   {
     "va": 5704240,
-    "size": 1216,
-    "name": "fcn.00570a30"
+    "size": 1104,
+    "name": "fcn.00570a30",
+    "extent_history": [
+      {
+        "old_size": 1216,
+        "new_size": 1104,
+        "reason": "Last instruction of the function at this address; the rest is padding or the next function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-23T08:35:41.852312+00:00"
+      }
+    ]
   },
   {
     "va": 5705456,

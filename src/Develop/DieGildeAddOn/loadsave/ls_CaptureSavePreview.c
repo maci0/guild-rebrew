@@ -3,6 +3,95 @@
 
 #include <string.h>
 
+#if defined(REBREW_GOLD)
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
+
+typedef struct {
+	char pad0[0x10];
+	int pitch;
+	char pad1[8];
+	unsigned short* bits;
+} LockedSurface;
+
+/* DDSURFACEDESC2. SIZE 0x7c */
+typedef struct {
+	unsigned int size;
+	unsigned int flags;
+	unsigned int height;
+	unsigned int width;
+	unsigned int pitch;
+	unsigned int pad0[4];
+	unsigned short* surface;
+	unsigned int pad1[11];
+	unsigned int bit_count;
+	unsigned int red_mask;
+	unsigned int green_mask;
+	unsigned int blue_mask;
+	unsigned int pad2[6];
+} SurfaceDesc;
+
+/* Channel masks of the current display mode. */
+extern unsigned int dd_RedMask;
+extern unsigned int dd_GreenMask;
+extern unsigned int dd_BlueMask;
+
+int d2_LockSurface(LockedSurface*);
+void d2_UnlockSurface(LockedSurface*);
+void d3_ScaleSurface(void* destination, void* source);
+
+/* Samples the screen down to 320x240, then scales that to the 160x120 preview. */
+/* ADDRESS: GOLD 0x005d72b0 */
+/* ADDRESS: GOLDDE 0x005d7160 */
+void ls_CaptureSavePreview(void)
+{
+	SurfaceDesc dst;
+	SurfaceDesc src;
+	float step;
+	float x;
+	float y;
+	unsigned short* pixels;
+	int i;
+	int row;
+	int column;
+
+	i = 0;
+	y = 0.0f;
+	step = d2_ViewportWidth * (1.0f / 320.0f);
+	if (d2_LockSurface((LockedSurface*) d2_ScreenSurface) != 0) {
+		pixels = m_alloc(320 * 240 * sizeof(unsigned short), "!f3:ScreenShot");
+		for (row = 0; row < 240; row++) {
+			x = 0.0f;
+			for (column = 0; column < 320; column++) {
+				pixels[i++] = ((LockedSurface*) d2_ScreenSurface)
+								  ->bits[((LockedSurface*) d2_ScreenSurface)->pitch * (int) y + (int) x];
+				x += step;
+			}
+			y += step;
+		}
+		d2_UnlockSurface((LockedSurface*) d2_ScreenSurface);
+		memset(&src, 0, sizeof(src));
+		src.size = sizeof(src);
+		src.width = 320;
+		src.height = 240;
+		src.pitch = 320 * sizeof(unsigned short);
+		src.surface = pixels;
+		src.bit_count = 16;
+		src.red_mask = dd_RedMask;
+		src.green_mask = dd_GreenMask;
+		src.blue_mask = dd_BlueMask;
+		memset(&dst, 0, sizeof(dst));
+		dst.size = sizeof(dst);
+		dst.width = 160;
+		dst.height = 120;
+		dst.pitch = 160 * sizeof(unsigned short);
+		dst.surface = ls_SavePreviewPixels;
+		dst.bit_count = 16;
+		d3_ScaleSurface(&dst, &src);
+		m_FreeTracked(pixels);
+	}
+}
+#else
 /* SIZE 0x5c */
 typedef struct {
 	int pad0;
@@ -83,3 +172,4 @@ void ls_CaptureSavePreview(void)
 	d2_ReleaseSurface(small);
 	d2_ReleaseSurface(big);
 }
+#endif

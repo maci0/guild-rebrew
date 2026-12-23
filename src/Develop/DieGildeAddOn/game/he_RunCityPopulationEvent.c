@@ -52,6 +52,7 @@ extern int gm_SlotTableKindView[768];
 /* ADDRESS: GOLDTL 0x00556170 */
 /* ADDRESS: GOLDDETL 0x0053c520 */
 /* ADDRESS: GOLDDE 0x0054dec0 */
+/* ADDRESS: GOLD 0x0054e110 */
 void he_RunCityPopulationEvent(char* p)
 {
 	float ts[0xa];

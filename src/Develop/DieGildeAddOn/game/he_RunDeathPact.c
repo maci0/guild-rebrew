@@ -53,6 +53,7 @@ extern char str_PAKT_MIT_DEM_TOD[17];
 /* ADDRESS: GOLDTL 0x00578ed0 */
 /* ADDRESS: GOLDDETL 0x0055eda0 */
 /* ADDRESS: GOLDDE 0x005707a0 */
+/* ADDRESS: GOLD 0x00570a30 */
 void he_RunDeathPact(char* event)
 {
 	Msg578 msg;

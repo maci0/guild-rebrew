@@ -49,6 +49,7 @@ void he_FreeAction(char*);
 /* ADDRESS: GOLDTL 0x00553490 */
 /* ADDRESS: GOLDDETL 0x00539840 */
 /* ADDRESS: GOLDDE 0x0054b1e0 */
+/* ADDRESS: GOLD 0x0054b430 */
 void he_RunSchutzgeld(char* self)
 {
 	Msg553490 msg;

@@ -42,6 +42,26 @@ typedef struct {
 	char* pPrev;
 	int iAnzahl;
 	float fAbstand;
+#if defined(REBREW_GOLD)
+	union {
+		char* pKandidat;
+		int iSpalte;
+	} u28;
+	float fPos[3];
+	float fUnbenutzt;
+	int iTreffer;
+	int iErgebnis;
+	float fObjektPos[3];
+	int iKennung;
+	int iFlag48;
+	int iTypOffset;
+	int iFlag44;
+	float fVec[3];
+	char* pKontext;
+	float fAusrichtung[3];
+	float fMax[4];
+	float fMin[4];
+#else
 	int iKennung;
 	float fPos[3];
 	float fUnbenutzt;
@@ -57,6 +77,7 @@ typedef struct {
 	float fAusrichtung[3];
 	float fMin[4];
 	float fMax[4];
+#endif
 	char cName[0x100];
 	char cOgrName[0x40];
 	char cPfad[0x100];
@@ -68,6 +89,17 @@ typedef struct {
 	char cText[0x400];
 	char cGruppen[128][0x60];
 } LC_GEBAEUDE_FRAME;
+
+/* Object flag bytes cleared before the transparency change. */
+#if defined(REBREW_GOLD)
+#define OBJEKT_FLAGS_FAHNE 0x211
+#define OBJEKT_FLAGS_VORSCHAU 0x212
+#define OBJEKT_FLAG 0x02
+#else
+#define OBJEKT_FLAGS_FAHNE 0x214
+#define OBJEKT_FLAGS_VORSCHAU 0x215
+#define OBJEKT_FLAG 0x80
+#endif
 
 extern unsigned char* lpGebaeudePROT;
 extern int d3_ActiveScene;
@@ -109,7 +141,13 @@ char d3_DestroyObject(char*);
 void d3_ChangeObjectTransparency(char*, char*, Key4_5988b0);
 void d2_ShowStatusBanner(char*);
 void ReportMessage(char*);
+#if defined(REBREW_GOLD)
+void io_ClearInputAxes(unsigned char flags);
+void d3_UpdateObjectLighting(char* object);
+#define io_ClearInputButtonFlags io_ClearInputAxes
+#else
 void io_ClearInputButtonFlags(char);
+#endif
 void UpdateSceneLighting(unsigned char);
 int gm_CalcBuildingCost(int, int);
 char d3sm_RaycastScreenPoint(int, int, int, int*, int*);
@@ -121,6 +159,8 @@ extern char str_sgebaeude_s_c_ogr[];
 #define ADDR_67F0C0 ((int) str_sgebaeude_s_c_ogr)
 /* ADDRESS: GOLDTL 0x005988b0 */
 /* ADDRESS: GOLDDETL 0x0057e060 */
+/* ADDRESS: GOLD 0x0058ffe0 */
+/* ADDRESS: GOLDDE 0x0058ff00 */
 int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 {
 	LC_GEBAEUDE_FRAME f;
@@ -129,7 +169,13 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 	float dz;
 	float fDistanz;
 	char* pNaechster;
+#if defined(REBREW_GOLD)
+#define pCandidate f.u28.pKandidat
+#define iRasterSpalte f.u28.iSpalte
+#else
 	char* pCandidate;
+#define iRasterSpalte f.iKennung2
+#endif
 	char* pTemp;
 	char* pGruppe;
 	char* pAktuell;
@@ -220,11 +266,11 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 				f.pObjekte[i] = pTemp;
 				d3_InflateObjectTree(pTemp);
 				d3_SetNodePosition(pTemp, f.fPos);
-				cFlag = *(unsigned char*) (pTemp + 0x214) & 0x7f;
+				cFlag = *(unsigned char*) (pTemp + OBJEKT_FLAGS_FAHNE) & (0xff ^ OBJEKT_FLAG);
 				memset(&f.key, 0, sizeof(f.key));
 				*((unsigned char*) &f.key + 2) = 1;
 				*(unsigned char*) &f.key = 0x80;
-				*(unsigned char*) (pTemp + 0x214) = cFlag;
+				*(unsigned char*) (pTemp + OBJEKT_FLAGS_FAHNE) = cFlag;
 				d3_ChangeObjectTransparency(pTemp, *(char**) (pTemp + 0x1cc), f.key);
 				d3_SetSubtreeColor(pTemp, 0xc0, 0xa0, 0x80);
 				dx = f.fPos[0] - *(float*) (d3_ActiveCamera + 0x4c);
@@ -266,7 +312,7 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 			if (pAktuell == 0) {
 				goto laden_fehlgeschlagen;
 			}
-			*(unsigned char*) (pAktuell + 0x214) &= 0x7f;
+			*(unsigned char*) (pAktuell + OBJEKT_FLAGS_FAHNE) &= (0xff ^ OBJEKT_FLAG);
 			d3_SetNodePosition(pAktuell, f.fPos);
 			d3_AlignObjectToTerrain(pAktuell, 1, 0);
 			pNaechster = d3_FindNearestSceneObject(f.fPos, (void**) f.pListe);
@@ -352,13 +398,13 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 		}
 		if (pAktuell != 0) {
 			if (f.fPruef < 90.0f) {
-				cFlag = *(unsigned char*) (pAktuell + 0x215) & 0x7f;
+				cFlag = *(unsigned char*) (pAktuell + OBJEKT_FLAGS_VORSCHAU) & (0xff ^ OBJEKT_FLAG);
 				memset(&f.key, 0, sizeof(f.key));
 				*((unsigned char*) &f.key + 2) = 1;
 				*(unsigned char*) &f.key = 0xdd;
-				*(unsigned char*) (pAktuell + 0x215) = cFlag;
+				*(unsigned char*) (pAktuell + OBJEKT_FLAGS_VORSCHAU) = cFlag;
 				d3_ChangeObjectTransparency(pAktuell, *(char**) (pAktuell + 0x1cc), f.key);
-				*(unsigned char*) (pAktuell + 0x215) |= 0x80;
+				*(unsigned char*) (pAktuell + OBJEKT_FLAGS_VORSCHAU) |= OBJEKT_FLAG;
 				if (pNaechster != 0) {
 					if (f.iRot != 1) {
 						d3_SetSubtreeColor(pAktuell, 0x40, 0xc0, 0x40);
@@ -379,13 +425,16 @@ int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 					(int) f.pKontext,
 					io_ActiveCursorX,
 					io_ActiveCursorY,
-					(int*) &f.fAbstand,
-					&f.iKennung2
+					&iRasterSpalte,
+					(int*) &f.fAbstand
 				) != 0 &&
-				d3_GridPointToWorld(f.pKontext, f.iKennung2, *(int*) &f.fAbstand, f.fPos) != 0) {
+				d3_GridPointToWorld(f.pKontext, iRasterSpalte, *(int*) &f.fAbstand, f.fPos) != 0) {
 				d3_SetNodePosition(pAktuell, f.fPos);
 				d3_AlignObjectToTerrain(pAktuell, 1, 0);
 			}
+#if defined(REBREW_GOLD)
+			d3_UpdateObjectLighting(pAktuell);
+#endif
 			f.fVec[0] = *(float*) (pAktuell + 0x84);
 			f.fVec[1] = *(float*) (pAktuell + 0x88);
 			f.fVec[2] = *(float*) (pAktuell + 0x8c);

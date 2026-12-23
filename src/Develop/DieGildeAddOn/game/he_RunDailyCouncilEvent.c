@@ -40,6 +40,7 @@ short gm_RandomMod(int);
 
 /* ADDRESS: GOLDDETL 0x00540f50 */
 /* ADDRESS: GOLDDE 0x00552920 */
+/* ADDRESS: GOLD 0x00552b70 */
 void he_RunDailyCouncilEvent(Ent* e)
 {
 	int n;

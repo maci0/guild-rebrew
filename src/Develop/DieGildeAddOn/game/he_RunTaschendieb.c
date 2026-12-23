@@ -44,6 +44,7 @@ int he_FreeAction(int);
 /* ADDRESS: GOLDTL 0x00552a60 */
 /* ADDRESS: GOLDDETL 0x00538e10 */
 /* ADDRESS: GOLDDE 0x0054a7b0 */
+/* ADDRESS: GOLD 0x0054aa00 */
 void he_RunTaschendieb(int event)
 {
 	int acting_entity;

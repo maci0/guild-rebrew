@@ -10,7 +10,7 @@ extern int sv_ClickedObjekt;
 
 int main_RunFrameLoop(void*, int);
 int RegisterStatusText(char*, int, int);
-void d2_RunProduktionDialog(char*);
+unsigned int d2_RunProduktionDialog();
 void d2_OpenTransportPanel(char*);
 void d2_ShowPersonalbuch(char*, char*);
 void d2_ShowLagerOptions(unsigned char* buildingRecord, int ownerEntityId);

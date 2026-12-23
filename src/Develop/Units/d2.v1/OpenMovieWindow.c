@@ -210,11 +210,11 @@ int OpenMovieWindow(char* name, void* hwnd, void* inst, int x, int y, int w, int
 						  graph->vt)(graph, (void*) ADDR_66F910, (void**) pwindow) < 0) {
 					goto fail;
 				}
-				if ((*(long(__stdcall**)(Com*, void*))((*pwindow)->vt + 0x74 / 4))(*pwindow, *(void**) (v + 0x114)) <
-					0) {
+				window = *pwindow;
+				if ((*(long(__stdcall**)(Com*, void*))(window->vt + 0x74 / 4))(window, *(void**) (v + 0x114)) < 0) {
 					goto fail;
 				}
-				if ((*(long(__stdcall**)(Com*, int))((*pwindow)->vt + 0x24 / 4))(*pwindow, 0x40000000) < 0) {
+				if ((*(long(__stdcall**)(Com*, int))(window->vt + 0x24 / 4))(window, 0x40000000) < 0) {
 					goto fail;
 				}
 				if (flags & 2) {
@@ -282,7 +282,10 @@ int OpenMovieWindow(char* name, void* hwnd, void* inst, int x, int y, int w, int
 						rc.right - rc.left,
 						rc.bottom - rc.top
 					) < 0) {
-					goto fail;
+				fail:
+					ReleaseVideoInterfaces(v);
+					FreeVideoListNode(v);
+					return 0;
 				}
 				*(int*) (v + 8) = main_NextVideoId;
 				result = main_NextVideoId++;
@@ -299,12 +302,5 @@ int OpenMovieWindow(char* name, void* hwnd, void* inst, int x, int y, int w, int
 			sprintf(msg, str_hwnd_ungueltig_filename_s_HWND_d, name, hwnd);
 		}
 	}
-	else {
-		return result;
-
-	fail:
-		ReleaseVideoInterfaces(v);
-		FreeVideoListNode(v);
-		return 0;
-	}
+	return result;
 }

@@ -10,7 +10,7 @@ void he_StartDeathPact(char* action);
 void he_RunDeathPact(char* event);
 void he_StartDeathPactPrompt(void);
 void he_StartAction0x8e(void);
-void he_RunDeathPactCollection(void);
+void he_RunDeathPactCollection();
 void he_StartUpgraden(void);
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/he_action.h"

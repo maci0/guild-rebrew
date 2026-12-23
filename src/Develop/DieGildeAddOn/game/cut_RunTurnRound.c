@@ -72,6 +72,7 @@ int sprintf(char*, const char*, ...);
 
 /* ADDRESS: GOLDTL 0x004e51d0 */
 /* ADDRESS: GOLDDETL 0x004d1a20 */
+/* ADDRESS: GOLD 0x004e3830 */
 /* ADDRESS: GOLDDE 0x004e3830 */
 void cut_RunTurnRound(unsigned char* cutscene, int id)
 {

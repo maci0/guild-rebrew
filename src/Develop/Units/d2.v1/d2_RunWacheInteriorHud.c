@@ -8,7 +8,7 @@ extern char str_ub_STAENDER_WAFFEN[];
 
 int main_RunFrameLoop(void*, int);
 int RegisterStatusText(char*, int, int);
-void d2_RunSoeldnerbuchDialog(int, char*);
+void d2_RunSoeldnerbuchDialog();
 void d2_RunEquipmentDialog(int);
 
 /* ADDRESS: GOLDDETL 0x00580460 */

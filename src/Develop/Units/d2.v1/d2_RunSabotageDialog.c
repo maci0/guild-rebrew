@@ -5,6 +5,7 @@ extern float flt_0_05;
 extern char str_misc_perga_rolle[];
 extern char str_sabotage[];
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d2.v1/d2_gui_window.h"
 
 #include <string.h>
 
@@ -33,6 +34,8 @@ void cm_SendTraceEnd(char* s);
 void d2_DestroyForm(int dlg);
 
 /* ADDRESS: GOLDTL 0x005bf0d0 */
+/* ADDRESS: GOLD 0x005b3780 */
+/* ADDRESS: GOLDDE 0x005b3630 */
 /* ADDRESS: GOLDDETL 0x005a1510 */
 int d2_RunSabotageDialog(unsigned short* obj, unsigned char* record)
 {
@@ -134,7 +137,7 @@ int d2_RunSabotageDialog(unsigned short* obj, unsigned char* record)
 		if (io_RightButtonReleased != 0 || d2_DialogButtonAction == 1) {
 			d2_DialogCloseRequested = 1;
 		}
-		if (d2_DialogButtonAction == 2 && evid != -1 && d2_CurrentElementId == evid) {
+		if (d2_DialogButtonAction == D2_ACTION_CONFIRM && evid != -1 && d2_CurrentElementId == evid) {
 			ev[4] = 0x19;
 			((HE_MESSAGE_HEADER*) ev)->f_8.s32 = *(int*) (gm_EntityIdField + gm_LocalPlayerSlot * 0x21c);
 			((HE_MESSAGE_HEADER*) ev)->f_c.s32 = *(int*) (d2_VisitedBuilding + 1);

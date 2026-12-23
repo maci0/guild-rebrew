@@ -26,7 +26,7 @@ extern char str_contact_LAGER[];
 int main_RunFrameLoop(void*, int);
 int RegisterStatusText(char*, int, int);
 void he_DispatchEntityInteractReturn(char*);
-void d2_RunProduktionDialog(char*);
+unsigned int d2_RunProduktionDialog();
 void d2_OpenTransportPanel(char*);
 void d2_ShowLagerOptions(unsigned char* buildingRecord, int ownerEntityId);
 void d2_OpenMeisterbriefDialog(char*);

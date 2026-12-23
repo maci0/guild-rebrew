@@ -27,6 +27,7 @@ int ai_StartKreditNehmen(int code, short* target, char* ent, char* out1, char* o
 /* ADDRESS: GOLDTL 0x00497ec0 */
 /* ADDRESS: GOLDDETL 0x00486940 */
 /* ADDRESS: GOLDDE 0x004984d0 */
+/* ADDRESS: GOLD 0x004984c0 */
 int ai_StartWohnsitzBauen(int a0, short* entity, int a2, Cmd* request, Cmd* a4)
 {
 	int n;

@@ -68,6 +68,15 @@ typedef struct {
 	int special;
 } SLOTS;
 
+#if defined(REBREW_GOLD)
+/* SIZE 0x3c4 */
+typedef struct {
+	char pad00[8];
+	short w; /* +0x08 */
+	short h; /* +0x0a */
+	char pad0c[0x3c4 - 0xc];
+} WIN;
+#else
 /* SIZE 0x3cc */
 typedef struct {
 	char pad00[0xc];
@@ -75,8 +84,9 @@ typedef struct {
 	int h; /* +0x10 */
 	char pad14[0x3cc - 0x14];
 } WIN;
+#endif
 
-#define GUI(i) (((D2_CONTROL_TL*) d2_Controls)[i])
+#define GUI(i) (((D2_GUI_CONTROL*) d2_Controls)[i])
 #define ENTITY(i) (((ENTITY_RECORD*) gm_EntitySlotTable)[i])
 
 extern unsigned char* lpGebaeudePROT;
@@ -85,6 +95,7 @@ extern char d2_Windows[];
 extern char* txt_NoEntityName;
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d2.v1/d2_gui_control.h"
 int* d2_OpenJournalBook(unsigned int, int, char, ...);
 void d2_UpdatePagedPanel(int*);
 void d2_HandleBookPageButton(int*);
@@ -106,7 +117,7 @@ void cm_SendTraceEnd(char*);
 void cm_SendCopyEntityData(void*);
 void d2_DestroyElement(int);
 int gm_CollectBuildingObjectSlots(unsigned char*, SLOTS*);
-int d2_AddElementToWindow(int, int, int, int);
+int d2_AddElementToWindow(D2_COORD, D2_COORD, int, int);
 int d2_AddWindowValueGauge(
 	int x,
 	int zeile_y,
@@ -118,7 +129,7 @@ int d2_AddWindowValueGauge(
 	int fenster
 );
 void d2_SetLabelText(int, char*);
-int d2_ShowTxt(int, int, char*, int);
+int d2_ShowTxt(D2_COORD, D2_COORD, char*, int);
 char* he_StartHandlungSearch(int, ...);
 float gm_GetHireWage(unsigned char*, int, int, int);
 int d2_ShowModalMessageBox(char*, int);
@@ -159,6 +170,8 @@ extern char* txt_FireWorkerConfirmMsg;
 #define ADDR_14ABC28 ((int) txt_TextEntries + 0x6908)
 #endif
 /* ADDRESS: GOLDTL 0x005b7880 */
+/* ADDRESS: GOLD 0x005ac260 */
+/* ADDRESS: GOLDDE 0x005ac110 */
 /* ADDRESS: GOLDDETL 0x0059a080 */
 void d2_RunSoeldnerbuchDialog(unsigned char* gebaeude, int gebaeude_id)
 {
@@ -168,6 +181,7 @@ void d2_RunSoeldnerbuchDialog(unsigned char* gebaeude, int gebaeude_id)
 	int auswahl;
 	int* fenster;
 	int x;
+	int y;
 	int handle_b;
 	int handle_c;
 	int breite;
@@ -282,19 +296,20 @@ void d2_RunSoeldnerbuchDialog(unsigned char* gebaeude, int gebaeude_id)
 		zeilen[i].window_id = *iterator;
 		zeilen[i].row_x = spalte % 2 * breite + 0x10;
 		zeilen[i].row_y = zeile * hoehe + 0x11;
+		y = zeilen[i].row_y;
 		x = zeilen[i].row_x + 0x18;
-		zeilen[i].selection_element = d2_AddElementToWindow(x, zeilen[i].row_y, 0x5db, d2_CurrentWindowId);
+		zeilen[i].selection_element = d2_AddElementToWindow(x, y, 0x5db, d2_CurrentWindowId);
 		if (i == 0) {
 			radio_gruppe = d2_CreateRadioGroup(1, zeilen[i].selection_element);
 		}
 		else {
 			d2_AddToRadioGroup(radio_gruppe, zeilen[i].selection_element);
 		}
-		zeilen[i].name_label = d2_ShowTxt(x - 0x36, zeilen[i].row_y - 0x11, txt_NoEntityName, d2_CurrentWindowId);
+		zeilen[i].name_label = d2_ShowTxt(x - 0x36, y - 0x11, txt_NoEntityName, d2_CurrentWindowId);
 		GUI(zeilen[i].selection_element).value_05c = 1;
 		GUI(zeilen[i].name_label).width = 0xa0;
 		GUI(zeilen[i].name_label).value_06c = 1;
-		zeilen[i].value_label = d2_ShowTxt(x - 0x36, zeilen[i].row_y + 0x44, str_empty, d2_CurrentWindowId);
+		zeilen[i].value_label = d2_ShowTxt(x - 0x36, y + 0x44, str_empty, d2_CurrentWindowId);
 		zeilen[i].entity_record = 0;
 		GUI(zeilen[i].value_label).width = 0xa0;
 		GUI(zeilen[i].value_label).value_06c = 1;

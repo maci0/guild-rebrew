@@ -53,7 +53,7 @@ cut_SetupBattleArena.c.obj : error LNK2001: unresolved external symbol _d3_Group
 cm_ExGebUpgrade.c.obj : error LNK2001: unresolved external symbol _str_gb_prefix
 d2_UpdateBuildingCameraAndUi.c.obj : error LNK2001: unresolved external symbol _g_item_def_table
 d2_AppendPendingPlayerNames.c.obj : error LNK2001: unresolved external symbol _cut_ParticipantSlots
-d2_ShowSellGebaeudeDialog.c.obj : error LNK2001: unresolved external symbol _gm_EntityIdField
+d2_ShowWirtshausDiceStep.c.obj : error LNK2001: unresolved external symbol _gm_EntityIdField
 d2_RunKreditGeberDialog.c.obj : error LNK2001: unresolved external symbol _gm_TownRegionTable
 ls_LoadGameMatrices.c.obj : error LNK2001: unresolved external symbol _gm_RelationDeltaMatrix
 gm_GetEntityRelation.c.obj : error LNK2001: unresolved external symbol _gm_EntityRelationMatrix
@@ -278,7 +278,7 @@ ai_CheckLaw0x07.c.obj : error LNK2001: unresolved external symbol _g_662a98
 ai_CheckLaw0x07.c.obj : error LNK2001: unresolved external symbol _g_662918
 ai_CollectBuildingGoodsPlan.c.obj : error LNK2001: unresolved external symbol _flt_7_5
 ai_CollectEligibleEntities.c.obj : error LNK2001: unresolved external symbol _g_7f4e06
-d2_UpdateBuildingWorkerSlots.c.obj : error LNK2001: unresolved external symbol _dbl_100_0
+d2_UpdateSelectionPanel.c.obj : error LNK2001: unresolved external symbol _dbl_100_0
 ai_CollectEligibleEntities.c.obj : error LNK2001: unresolved external symbol _dbl_0_0
 ai_CollectEligibleEntities.c.obj : error LNK2001: unresolved external symbol _ai_SlotSearchStepTable
 ai_CollectGoodsResources.c.obj : error LNK2001: unresolved external symbol _ai_ArmorGoodsIds
@@ -2770,8 +2770,6 @@ d2_RunParentProfessionSelection.c.obj : error LNK2001: unresolved external symbo
 d2_RunParentProfessionSelection.c.obj : error LNK2001: unresolved external symbol _str_dummy_NACHT_UND_NEBEL_MANN
 d2_RunParentProfessionSelection.c.obj : error LNK2001: unresolved external symbol _str_dieb_MANN2
 d2_RunPauseOptionsMenu.c.obj : error LNK2001: unresolved external symbol _str_menu_options
-d2_RunPersonalbuchDialog.c.obj : error LNK2001: unresolved external symbol _dbl_0_00392156862745098
-d2_RunPersonalbuchDialog.c.obj : error LNK2001: unresolved external symbol _dbl_128_0
 d2_RunPersonalbuchDialog.c.obj : error LNK2001: unresolved external symbol _txt_FireWorkerConfirmMsg
 d2_RunPersonalbuchDialog.c.obj : error LNK2001: unresolved external symbol _str_pay_worker
 d2_RunPersonalbuchDialog.c.obj : error LNK2001: unresolved external symbol _str_6A

@@ -36,6 +36,7 @@ void cm_RequestLinkEvidence(int a, int b);
 /* ADDRESS: GOLDTL 0x00557460 */
 /* ADDRESS: GOLDDETL 0x0053d7c0 */
 /* ADDRESS: GOLDDE 0x0054f160 */
+/* ADDRESS: GOLD 0x0054f3b0 */
 void he_RunDunkleEcke(char* dlg)
 {
 	char* dlg_local = dlg;

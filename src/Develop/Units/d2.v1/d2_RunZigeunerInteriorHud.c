@@ -14,7 +14,7 @@ extern int g_14b5ab4;
 int main_RunFrameLoop(void*, int);
 int RegisterStatusText(char*, int, int);
 void d2_OpenTransportPanel(int);
-void d2_RunProduktionDialog(int);
+unsigned int d2_RunProduktionDialog();
 void d2_ShowLagerOptions(unsigned char* buildingRecord, int ownerEntityId);
 void d2_OpenMeisterbriefDialog(int);
 void d2_OpenBlutracheDialog(int);

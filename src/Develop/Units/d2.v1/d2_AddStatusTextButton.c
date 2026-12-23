@@ -456,7 +456,7 @@ extern char str_BLACK[6];
 void ReportMessage(const char*);
 void d3_SetViewport(float, float, int, int, int, int, int, int, int);
 int d2_LoadForm(int, int, char*);
-int d2_CenterForm(int, int);
+void d2_CenterForm();
 int d2_SetForm(int, int);
 int d2_CreateRadioGroup(int, int, int, int, int, int, int, int, int, int);
 int msx_StartTrack(char*, int);

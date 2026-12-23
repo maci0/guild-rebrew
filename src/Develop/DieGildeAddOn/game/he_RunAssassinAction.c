@@ -55,6 +55,7 @@ void he_FreeAction(char*);
 /* ADDRESS: GOLDTL 0x00576c90 */
 /* ADDRESS: GOLDDETL 0x0055cbc0 */
 /* ADDRESS: GOLDDE 0x0056e5b0 */
+/* ADDRESS: GOLD 0x0056e850 */
 void he_RunAssassinAction(char* e)
 {
 	char text[0x100];

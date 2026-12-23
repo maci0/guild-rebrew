@@ -41,11 +41,15 @@ extern char str_misc_pamphlet_brett[20];
 #define BLACKBOARD_ENTRY_DESCRIPTION_TEXT_ID 0x1913
 #define BLACKBOARD_ENTRY_ACTION_TEXT_ID 0x1914
 #define BLACKBOARD_TEXT_VARIANT_BASE 0x1916
-#ifdef REBREW_GOLD
-extern unsigned char d2_WindowElementIdView[];
+#include "Develop/Units/d2.v1/d2_gui_control.h"
+#if defined(REBREW_GOLD)
+#include "Develop/Units/d2.v1/gold_gui.h"
+extern GuiObj d2_Forms[];
 #endif
 extern int d2_CurrentElementId;
 /* ADDRESS: GOLDTL 0x005c1110 */
+/* ADDRESS: GOLD 0x005b57e0 */
+/* ADDRESS: GOLDDE 0x005b5690 */
 /* ADDRESS: GOLDDETL 0x005a3550 */
 void d2_RunSchwarzesBrettDialog(void)
 {
@@ -107,8 +111,8 @@ void d2_RunSchwarzesBrettDialog(void)
 								d2_GetWindowListItem(h, i, io_AppendText((char*) (BLACKBOARD_ENTRY_ACTION_TEXT_ID), 2));
 							*(int*) ((char*) b + k) = ent->handlung_id;
 							d2_SetSlotVisibility(
-								*(int*) (d2_WindowElementIdView +
-										 *(int*) ((char*) &d2_Forms + n * 8 + h * 0x2bc) * 0x3cc),
+								*(int*) (D2_WINDOW_FRAME_IDS +
+										 *(int*) ((char*) &d2_Forms + n * 8 + h * D2_FORM_SIZE) * D2_WINDOW_SIZE),
 								1
 							);
 							n++;
@@ -123,7 +127,8 @@ void d2_RunSchwarzesBrettDialog(void)
 				d2_SetForm(h, n * 2 - 1);
 				io_AppendText("$C");
 				d2_SetSlotVisibility(
-					*(int*) (d2_WindowElementIdView + *(int*) ((char*) &d2_Forms + n * 8 + h * 0x2bc) * 0x3cc),
+					*(int*) (D2_WINDOW_FRAME_IDS +
+							 *(int*) ((char*) &d2_Forms + n * 8 + h * D2_FORM_SIZE) * D2_WINDOW_SIZE),
 					0
 				);
 			}

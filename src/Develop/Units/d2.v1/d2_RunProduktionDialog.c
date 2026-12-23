@@ -17,6 +17,8 @@
 #endif
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d2.v1/d2_gui_control.h"
 #include "Develop/Units/d3/d3_object.h"
 extern int d2_DialogButtonAction, io_RightButtonReleased, d2_CurrentElementId;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
@@ -24,6 +26,13 @@ extern int d2_DialogButtonAction, io_RightButtonReleased, d2_CurrentElementId;
    list, draws the goods rows and processes input until the player closes it. */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int gm_GameTime;
+#ifdef REBREW_GOLD
+extern unsigned short gm_GameTimeHour;
+extern int gm_GameTimeSliceDword;
+extern short gm_GameTimeTailWord;
+extern char* txt_TextEntries[];
+extern char* lpObjektePROT;
+#endif
 #define PROD_ENTITY_INSTANCE ((int) (gm_EntitySlotTable + 0x17c))
 #define PROD_ENTITY_FLAGS ((int) (gm_EntitySlotTable + 0x1c8))
 #define PROD_ENTITY_UPDATE ((int) (gm_EntitySlotTable + 0x188))
@@ -49,6 +58,17 @@ typedef struct {
 	int producible;
 	int stock;
 } PRODUCTION_PANEL;
+#if defined(REBREW_GOLD)
+typedef struct {
+	char unknown000[0x248];
+	int offset;
+	int unknown24c;
+	int scroll;
+	int unknown254[4];
+	int step;
+	char unknown268[0x15c];
+} PRODUCTION_WINDOW;
+#else
 typedef struct {
 	char unknown000[0x258];
 	int offset;
@@ -58,6 +78,7 @@ typedef struct {
 	int step;
 	char unknown278[0x154];
 } PRODUCTION_WINDOW;
+#endif
 extern char d2_Windows[];
 #define PROD_WINDOW(window) (((PRODUCTION_WINDOW*) d2_Windows)[(window)])
 extern char d2_ProductionPanels[];
@@ -67,7 +88,7 @@ extern char str_Handel_Handel_PRODUKTION[25];
 
 int d2_CheckOwnerBlocked(void*);
 void d2_DispatchTutorialInput(int, int, int, int);
-int d2_LoadForm(int, int, char*);
+int d2_LoadForm(D2_COORD, D2_COORD, char*);
 void d2_CenterDialogWindows(int);
 void d2_InitPlayerBar(void*, unsigned int);
 void d2_SetForm(int, int);
@@ -81,7 +102,6 @@ int gm_QueryEntities(int, int, int, ...);
 int gm_eval_SlotVoll(int, int, int);
 int he_StartHandlungSearch(int, int, int, int, int);
 int he_fn_Handlung(void);
-int d2_DispatchTutorialEvent(int, void*, int, unsigned int);
 int cm_SendCopyEntityData(void*);
 int main_RunFrameLoop(void*, int);
 int cm_GetCommandResult(int);
@@ -100,6 +120,8 @@ void d2_DestroyForm(int);
 void d2_RestoreHudAfterDialog(void);
 
 /* ADDRESS: GOLDTL 0x005944d0 */
+/* ADDRESS: GOLD 0x0058be40 */
+/* ADDRESS: GOLDDE 0x0058bd60 */
 /* ADDRESS: GOLDDETL 0x00579f90 */
 unsigned int d2_RunProduktionDialog(unsigned char* building)
 {
@@ -171,7 +193,7 @@ unsigned int d2_RunProduktionDialog(unsigned char* building)
 		&rect1,
 		&listControl
 	);
-	*(unsigned int*) ((int) d2_Controls + 0x84 + listControl * 0x2f4) = 0x54;
+	((D2_GUI_CONTROL*) d2_Controls)[listControl].font = 0x54;
 	d2_SetOverlayAnimation(0, 0);
 	do {
 		int any;
@@ -281,8 +303,12 @@ unsigned int d2_RunProduktionDialog(unsigned char* building)
 										}
 										found = he_fn_Handlung();
 									} while (found != ok);
-									if (d2_DispatchTutorialEvent(0x20, building, ok, PANEL_ROW(panel).product_id) ==
-										1) {
+									if (d2_DispatchTutorialEvent(
+											0x20,
+											(int) building,
+											ok,
+											PANEL_ROW(panel).product_id
+										) == 1) {
 										for (i = 0; i < 0x3e; i++) {
 											*(int*) (tmpl + i * 4) = 0;
 										}
@@ -450,8 +476,8 @@ unsigned int d2_RunProduktionDialog(unsigned char* building)
 			}
 			itoa(count, list, 10);
 			d2_SetLabelText(listControl, list);
-			*(unsigned int*) ((int) d2_Controls + 0x6c + listControl * 0x2f4) = 1;
-			*(unsigned int*) ((int) d2_Controls + 0x18 + listControl * 0x2f4) = 0x30;
+			((D2_GUI_CONTROL*) d2_Controls)[listControl].value_06c = 1;
+			((D2_GUI_CONTROL*) d2_Controls)[listControl].width = 0x30;
 			d2_RenderProduktionStockRows(window, 2, count, entry, 0);
 			if (idx) {
 				d2_SetForm(window, 2);

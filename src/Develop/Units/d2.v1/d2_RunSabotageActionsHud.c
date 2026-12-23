@@ -36,7 +36,7 @@ void d2_RunCityScrollMapDialog(int, Req*, char*, void*, int);
 int d2_OpenTargetPicker(Req*, char*, int, void*);
 void d2_RunTalenteDialog(int, int, int);
 void d2_OpenPaymentTargetPicker(int);
-void d2_RunSabotageDialog(void);
+int d2_RunSabotageDialog();
 
 /* The first request's zero-fill is the original's hand-written block-fill
  * prelude; recorded C memset probes did not emit it (archived docs/codegen-walls.md

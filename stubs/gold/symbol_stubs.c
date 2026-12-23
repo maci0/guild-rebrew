@@ -409,6 +409,8 @@ int d2_LastTextMinX = 0;
 int d2_LastTextMinY = 0;
 int d2_LastTextWidth = 0;
 int d2_LoadingScreenFormId = 0;
+int d2_LobbyChatLineCount = 0;
+int d2_LobbyChatPrevLineCount = 0;
 char* d2_LobbyLocalPlayerEntry = 0;
 int d2_LobbyPlayerSlotButtons[1] = {0};
 int d2_MainHwnd = 0;
@@ -799,7 +801,7 @@ int d3_TextureScrollLastTick = 0;
 const float d3_TextureScrollSpeeds[15] = {0};
 int d3_TopViewCamera = 0;
 int d3_TransformedBoundsCorners[8] = {0};
-int d3_TriangleVertexNeighbors[1] = {0};
+const int d3_TriangleVertexNeighbors[1] = {0};
 const float d3_TwoPi = 0;
 const float d3_UnitAxisVectors[3] = {0};
 int d3_UniverseStateFlags = 0;
@@ -883,7 +885,6 @@ char* d3sndw_SlotStates = 0;
 char* d3sndw_SlotWaterIds = 0;
 const char dbl_0_0[1] = {0};
 const double dbl_0_001 = 0;
-double dbl_0_00392156862745098 = 0;
 const char dbl_0_006[1] = {0};
 const double dbl_0_01 = 0;
 const double dbl_0_0254 = 0;
@@ -902,7 +903,6 @@ const double dbl_0_8 = 0;
 const int dbl_0_9 = 0;
 double dbl_10 = 0;
 const double dbl_100_0 = 0;
-double dbl_128_0 = 0;
 const double dbl_15_0 = 0;
 double dbl_1_0 = 0;
 const char dbl_1_0_alt[1] = {0};
@@ -923,6 +923,7 @@ const double dbl_inv_60 = 0;
 const double dbl_inv_90 = 0;
 const double dbl_neg_0_3 = 0;
 const double dbl_two_pi = 0;
+unsigned int dd_BlueMask = 0;
 void* dd_ComResult = 0;
 void* dd_DD = 0;
 int dd_DeviceCombo = 0;
@@ -932,10 +933,12 @@ char* dd_DialogCaption = 0;
 int dd_DriverCombo = 0;
 int dd_DriverCount = 0;
 int dd_Drivers[1] = {0};
+unsigned int dd_GreenMask = 0;
 unsigned char dd_HasMode1024x768 = 0;
 unsigned char dd_HasMode1152x864 = 0;
 unsigned char dd_HasMode800x600 = 0;
 int dd_LastDriver = 0;
+unsigned int dd_RedMask = 0;
 char* dd_StaticText68 = 0;
 char* dd_StaticText69 = 0;
 int dword_100f1dc = 0;
@@ -1000,6 +1003,7 @@ const float flt_0_004 = 0;
 const float flt_0_005 = 0;
 const float flt_0_00625 = 0;
 const float flt_0_008 = 0;
+const float flt_0_0085 = 0;
 const float flt_0_01 = 0;
 const float flt_0_0125 = 0;
 const float flt_0_015 = 0;
@@ -1296,6 +1300,7 @@ int g_14a5554 = 0;
 char* g_14a5558 = 0;
 char* g_14a555c = 0;
 char* g_14a5590 = 0;
+char* g_14a5ad8[1] = {0};
 char* g_14a5adc[15] = {0};
 char* g_14a5dbc[1] = {0};
 char* g_14a62d8[1] = {0};
@@ -1334,6 +1339,7 @@ int g_14aa190 = 0;
 int g_14aa2ec = 0;
 int g_14aa2f0 = 0;
 int g_14aa2f4 = 0;
+int g_14aa314[1] = {0};
 int g_14aac24 = 0;
 int g_14aac94 = 0;
 int g_14aac9c = 0;
@@ -1540,6 +1546,7 @@ int g_14b5bc0 = 0;
 char* g_14b5bc8 = 0;
 int g_14b5be4 = 0;
 int g_14b5bfc = 0;
+char* g_14b5d58 = 0;
 int g_14b5e70 = 0;
 int g_14b5e84 = 0;
 int g_14b5e9c = 0;
@@ -2845,8 +2852,8 @@ char str_25[1] = {0};
 char str_2i_2i_3i_ms[1] = {0};
 char str_42[1] = {0};
 char str_50[1] = {0};
-char str_6A[1] = {0};
-char str_7A[1] = {0};
+char str_6A[4] = {0};
+char str_7A[4] = {0};
 char str_A[2] = {0};
 char str_AI_Kredit[1] = {0};
 char str_AI_Slots[1] = {0};
@@ -3065,6 +3072,7 @@ char str_Getier[1] = {0};
 char str_HANDEL_HANDEL_SUCHEN[21] = {0};
 char str_HILFE_s_0[1] = {0};
 char str_Handel_Handel_Lageroptionen[28] = {0};
+char str_Handel_Handel_PRODUKTION[25] = {0};
 char str_Home_Sweet_Home[1] = {0};
 char str_I_s[1] = {0};
 char str_Illegal_array_size[1] = {0};
@@ -3132,9 +3140,11 @@ char str_NACHRICHTEN_HS_12[19] = {0};
 char str_NACHRICHTEN_HS_15[19] = {0};
 char str_NACHRICHTEN_HS_16[19] = {0};
 char str_NACHRICHTEN_HS_17[19] = {0};
+char str_NACHRICHTEN_HS_19[19] = {0};
 char str_NACHRICHTEN_HS_20[1] = {0};
 char str_NACHRICHTEN_HS_21[1] = {0};
 char str_NACHRICHTEN_HS_26[19] = {0};
+char str_NACHRICHTEN_HS_28[19] = {0};
 char str_NACHRICHTEN_HS_30[1] = {0};
 char str_NACHRICHTEN_HS_43[1] = {0};
 char str_NACHRICHTEN_HS_53[1] = {0};
@@ -3166,6 +3176,7 @@ char str_PAKT_MIT_DEM_TOD[17] = {0};
 char str_PFLANZBAR[10] = {0};
 char str_PLR_li[1] = {0};
 char str_Panel_Gebaeude_Raum_Erweitern[1] = {0};
+char str_Panel_Gebaeude_Verkaufen_pergament[35] = {0};
 char str_Panel_gebaeude_optionen_pergament[34] = {0};
 char str_Panel_player_stats[19] = {0};
 char str_Pause[1] = {0};
@@ -3251,6 +3262,7 @@ char str_TUTORIAL_CHAPTER_4_sbf[1] = {0};
 char str_TUTORIAL_CHAPTER_5_sbf[1] = {0};
 char str_TUTORIAL_MAIN_OUTRO[1] = {0};
 char str_T_a[1] = {0};
+char str_Taschendieb[12] = {0};
 char str_Tod_ed3[8] = {0};
 char str_Too_many_locals[1] = {0};
 char str_Too_many_objects_on_window[28] = {0};
@@ -3545,6 +3557,8 @@ char str_kampf_taumeln[14] = {0};
 char str_katze_KATZE[1] = {0};
 char str_kuh_KUH[1] = {0};
 char str_l[3] = {0};
+char str_lc_GebaeudeAusrichten_Could_not_find_any_3D_Obje[85] = {0};
+char str_lc_GebaeudeAusrichten_Could_not_load_3D_Object_G[64] = {0};
 char str_line_comment[3] = {0};
 char str_locations_Wirtshaus_WS_regeln[1] = {0};
 char str_locations_friedhof_schlag_FRIEDHOF_esc[1] = {0};
@@ -3567,6 +3581,7 @@ char str_minus[2] = {0};
 char str_misc_Messagebox[1] = {0};
 char str_misc_advancegame[1] = {0};
 char str_misc_choosewappen[1] = {0};
+char str_misc_pamphlet_brett[20] = {0};
 char str_misc_perga_rolle[1] = {0};
 char str_misc_statistics_taxes[1] = {0};
 char str_network_error_terminated[1] = {0};
@@ -3598,6 +3613,7 @@ char str_pct_T[1] = {0};
 char str_pct_ia_brackets_s[1] = {0};
 char str_player_left_terminated[1] = {0};
 char str_priester_KUTTE[15] = {0};
+char str_privillegien_Beweise_Details[1] = {0};
 char str_privillegien_arbeiter_ausweisen[1] = {0};
 char str_privillegien_prv_big[1] = {0};
 char str_privillegien_prv_small[1] = {0};
@@ -3635,6 +3651,7 @@ char str_s_s_3[8] = {0};
 char str_s_s_cty[1] = {0};
 char str_s_s_s[9] = {0};
 char str_s_slash_s_dot_net[1] = {0};
+char str_s_sp_BAU_WIMPEL_ogr[21] = {0};
 char str_s_standard_scr[1] = {0};
 char str_s_tilde_s[1] = {0};
 char str_sabotage[1] = {0};
@@ -3655,11 +3672,13 @@ char str_shp_t_ShapeHeader[18] = {0};
 char str_sitzend_aufstehen[1] = {0};
 char str_sitzend_sitz_newnoise[1] = {0};
 char str_slocations_s_Einkauf_s_esc[1] = {0};
+char str_sonstiges_sp_WIMPEL_baf[24] = {0};
 char str_sonstiges_ub_Blutlache_baf[1] = {0};
 char str_sp_CONQUER[1] = {0};
 char str_sp_ESCAPE[1] = {0};
 char str_sp_fmt_i[1] = {0};
 const char str_space[1] = {0};
+char str_space_lit[2] = {0};
 char str_special_CHOOSE_MISSION[1] = {0};
 char str_special_amtinfo[1] = {0};
 char str_special_mission[16] = {0};
@@ -3870,6 +3889,7 @@ char s_6a2e70[1] = "";
 char s_6a2f5c[1] = "";
 char s_6a2ff8[1] = "";
 char s_6a300c[1] = "";
+char s_6a3f8c[1] = "";
 char s_6a41a4[1] = "";
 char s_6a5930[1] = "";
 char s_6a594c[1] = "";
@@ -4097,32 +4117,7 @@ int __cdecl ai_RunWohnsitzUpgraden(void)
 	return 0;
 }
 
-int __cdecl ai_StartBaumeister(void)
-{
-	return 0;
-}
-
-int __cdecl ai_StartBeatUp(void)
-{
-	return 0;
-}
-
-int __cdecl ai_StartBetriebBauen(void)
-{
-	return 0;
-}
-
-int __cdecl ai_StartBuergermeisterKerker(void)
-{
-	return 0;
-}
-
 int __cdecl ai_StartUseSeance(void)
-{
-	return 0;
-}
-
-int __cdecl ai_StartWohnsitzBauen(void)
 {
 	return 0;
 }
@@ -4202,11 +4197,6 @@ int __cdecl d2_AttachWindowInputIcon(int a, int b, int c, int d, unsigned char e
 	return 0;
 }
 
-int __cdecl d2_ChooseProfession(int a1)
-{
-	return 0;
-}
-
 int __cdecl d2_ClearBackdropResource(void)
 {
 	return 0;
@@ -4237,10 +4227,6 @@ void __cdecl d2_LayoutCardGameRow(int a, int b, int* c)
 {
 }
 
-void __cdecl d2_LayoutEntityList(void* rows)
-{
-}
-
 void __cdecl d2_LoadBmpToSurface(const char* name, void* t)
 {
 }
@@ -4252,10 +4238,6 @@ void __cdecl d2_NoopTargetPickerCallback(void)
 int __cdecl d2_PopulateNetLobbyPlayerList(void)
 {
 	return 0;
-}
-
-void __cdecl d2_RefreshNetLobbyChatLog(void)
-{
 }
 
 void __cdecl d2_RefreshTownView(unsigned char a, int b)
@@ -4280,23 +4262,6 @@ int __cdecl d2_RunPlayerEditorDialog(int msg, int param)
 	return 0;
 }
 
-int __cdecl d2_RunProduktionDialog(void)
-{
-	return 0;
-}
-
-void __cdecl d2_RunSabotageDialog(void)
-{
-}
-
-void __cdecl d2_RunSchwarzesBrettDialog(void)
-{
-}
-
-void __cdecl d2_RunSoeldnerbuchDialog(int a, char* b)
-{
-}
-
 int __cdecl d2_RunSpionageDialog(char* rec)
 {
 	return 0;
@@ -4305,10 +4270,6 @@ int __cdecl d2_RunSpionageDialog(char* rec)
 int __cdecl d2_RunStudiumOfferDialog(int unused, unsigned short* p)
 {
 	return 0;
-}
-
-void __cdecl d2_ShowBeweiseDetails(unsigned short* a, unsigned short* b)
-{
 }
 
 void __cdecl d2_ShowWealthOverviewDialog(void)
@@ -4622,18 +4583,6 @@ void __cdecl he_RunCourtship(char* e)
 {
 }
 
-void __cdecl he_RunDailyCouncilEvent(void)
-{
-}
-
-void __cdecl he_RunDeathPactCollection(void)
-{
-}
-
-void __cdecl he_RunDuellCutscene(void)
-{
-}
-
 void __cdecl he_RunDummyEvent(void)
 {
 }
@@ -4646,15 +4595,7 @@ void __cdecl he_RunFreieArbeit(char* a)
 {
 }
 
-void __cdecl he_RunGebSpionage(void)
-{
-}
-
 void __cdecl he_RunGebaeudeBauen(char* a)
-{
-}
-
-void __cdecl he_RunInvitation(char* action)
 {
 }
 
@@ -4662,19 +4603,7 @@ void __cdecl he_RunMeisterpruefung(char* a)
 {
 }
 
-void __cdecl he_RunMeisterpruefungPrompt(char* u)
-{
-}
-
 void __cdecl he_RunSabotage(void)
-{
-}
-
-void __cdecl he_RunSchutzgeldDialog(int dlg, int a1, int a2)
-{
-}
-
-void __cdecl he_RunTaschendieb(void)
 {
 }
 
@@ -4764,15 +4693,6 @@ void __cdecl he_StartVorkommenGefundenMsg(void)
 }
 
 void __cdecl he_StartWorkerStealAction(void)
-{
-}
-
-int __cdecl lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
-{
-	return 0;
-}
-
-void __cdecl ls_CaptureSavePreview(void)
 {
 }
 

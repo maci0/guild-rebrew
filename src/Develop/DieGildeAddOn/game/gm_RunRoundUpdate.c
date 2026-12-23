@@ -10,7 +10,7 @@ int d2_RenderAndPresentFrame();
 int d2_SetBackdropResource();
 int d2_AddElementToWindow();
 int d2_LoadForm();
-int d2_CenterForm();
+void d2_CenterForm();
 int d2_DestroyForm();
 int d2_GetWindowListItem();
 int d2_CreateWindow();

@@ -41,6 +41,7 @@ extern float gm_GetCityStatsSummary(float* city_stats_out);
 
 /* ADDRESS: GOLDTL 0x0049dd90 */
 /* ADDRESS: GOLDDETL 0x0048c7c0 */
+/* ADDRESS: GOLD 0x0049e350 */
 /* ADDRESS: GOLDDE 0x0049e350 */
 int ai_StartBuergermeisterKerker(
 	int a0,

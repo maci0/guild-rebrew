@@ -29,6 +29,7 @@ int ai_PrepareBuildSite(char* action, char* e, int mode, Blk24* b1, Blk24* b2, i
  * pair structs are block-scoped: at function scope the b1.kind store is
  * scheduled ahead of the b1.a load. */
 /* ADDRESS: GOLDDETL 0x0048cc10 */
+/* ADDRESS: GOLD 0x0049e7a0 */
 /* ADDRESS: GOLDDE 0x0049e7a0 */
 int ai_StartBaumeister(OBJECT_INSTANCE* a1, char* e, int a3, Blk24* o1, Blk24* o2)
 {

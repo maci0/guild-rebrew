@@ -17,7 +17,7 @@ void d2_OpenTransportPanel(char*);
 void d2_ShowLagerOptions(unsigned char* buildingRecord, int ownerEntityId);
 void d2_RunDomizilKabinettDialog(char*, char*);
 void d2_ShowModalMessageBox(int, int);
-void d2_RunProduktionDialog(char*);
+unsigned int d2_RunProduktionDialog();
 
 /* ADDRESS: GOLDDETL 0x00570790 */
 /* ADDRESS: GOLDDE 0x005821d0 */

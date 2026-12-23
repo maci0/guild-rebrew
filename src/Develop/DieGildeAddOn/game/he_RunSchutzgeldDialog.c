@@ -33,8 +33,16 @@ void cm_SendSetHE(int a, int b);
 void cm_RequestChangeBits(int entityId, int offset, int size, int setMask, int clearMask);
 void d3snd_QueueSound(int a, int b, char* name, int c, int d);
 
+#if defined(REBREW_GOLD)
+#define SCHUTZGELD_ACCEPT_ACTION 0
+#else
+#define SCHUTZGELD_ACCEPT_ACTION 2
+#endif
+
 /* ADDRESS: GOLDTL 0x00553110 */
 /* ADDRESS: GOLDDETL 0x005394c0 */
+/* ADDRESS: GOLD 0x0054b0b0 */
+/* ADDRESS: GOLDDE 0x0054ae60 */
 void he_RunSchutzgeldDialog(int dlg, int a1, int a2)
 {
 	BUILDING_RECORD* msg;
@@ -81,7 +89,7 @@ void he_RunSchutzgeldDialog(int dlg, int a1, int a2)
 			t.b0 = 6;
 			t.b1c0 = 0;
 		}
-		if (d2_DialogButtonAction == 2) {
+		if (d2_DialogButtonAction == SCHUTZGELD_ACCEPT_ACTION) {
 			((HE_ACTION_RECORD*) dlg)->action_state = 3;
 			*(Pos14*) (((int) actor) + 0x52) = t;
 			actor->f_b8 = 1;

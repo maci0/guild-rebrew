@@ -44,6 +44,8 @@ extern void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, char*, c
 
 /* ADDRESS: GOLDTL 0x0056aef0 */
 /* ADDRESS: GOLDDETL 0x00550ef0 */
+/* ADDRESS: GOLD 0x00562bc0 */
+/* ADDRESS: GOLDDE 0x005628e0 */
 void he_RunGebSpionage(char* action)
 {
 	char* e;

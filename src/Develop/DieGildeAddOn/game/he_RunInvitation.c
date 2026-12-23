@@ -24,8 +24,16 @@ extern int d3snd_PlaySoundEffect(int, int, char*, int);
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char str_Berufe_Messagebox_Meisterpruefung[34];
 extern char str_NACHRICHTEN_HS_28[19];
+#if defined(REBREW_GOLD)
+#define INVITATION_ACCEPT_ACTION 0
+#else
+#define INVITATION_ACCEPT_ACTION 2
+#endif
+
 /* ADDRESS: GOLDTL 0x0054bc90 */
 /* ADDRESS: GOLDDETL 0x00532130 */
+/* ADDRESS: GOLD 0x00543d10 */
+/* ADDRESS: GOLDDE 0x00543ac0 */
 void he_RunInvitation(char* action)
 {
 	char text[512];
@@ -136,7 +144,7 @@ void he_RunInvitation(char* action)
 		if (*&d2_DialogButtonAction == -1) {
 			return;
 		}
-		if (*&d2_DialogButtonAction == 2) {
+		if (*&d2_DialogButtonAction == INVITATION_ACCEPT_ACTION) {
 			if (((HE_ACTION_RECORD*) invitation_action)->f_bc == 0) {
 				for (idx = 0; idx < 4; idx++) {
 					if (*(int*) (guest_list_object + 0x1c + idx * 4) == guest_entity->entity_id.s32) {

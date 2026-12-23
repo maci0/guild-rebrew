@@ -27,7 +27,7 @@ extern int g_14abb60;
 /* ADDRESS: GOLDDE 0x0059a560 */
 void d2_RunWirtshausTableMenu(char* app)
 {
-#if !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLDDETL) && !defined(REBREW_GOLDDE)
 	/* Only English keeps the selected object name in a stack buffer. */
 	char name[0x100];
 #endif
@@ -38,7 +38,7 @@ void d2_RunWirtshausTableMenu(char* app)
 	char* third;
 	char* fourth;
 
-#if defined(REBREW_GOLDDETL)
+#if defined(REBREW_GOLDDETL) || defined(REBREW_GOLDDE)
 	/* DE initializes ESI first, then EBX, EDI and EBP. */
 	second = 0;
 	first = 0;
@@ -60,7 +60,7 @@ void d2_RunWirtshausTableMenu(char* app)
 	}
 
 	if (main_GetLanguage() == 0) {
-#if !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLDDETL) && !defined(REBREW_GOLDDE)
 		strcpy(name, "ob_KARTENTISCH_germ");
 #endif
 		obj = d3_FindSceneObject(0, 0xc0, 0, "ob_KARTENTISCH_germ");
@@ -73,7 +73,7 @@ void d2_RunWirtshausTableMenu(char* app)
 		d3_SetSubtreeVisible(obj, 1);
 	}
 	else {
-#if !defined(REBREW_GOLDDETL)
+#if !defined(REBREW_GOLDDETL) && !defined(REBREW_GOLDDE)
 		strcpy(name, "ob_KARTENTISCH");
 #endif
 
@@ -95,8 +95,8 @@ ready:
 			first = RegisterStatusText(str_contact_TRANSPORT, d2_ContactTransportTextId, 0x15);
 			second = RegisterStatusText(str_contact_LAGER, d2_ContactLagerTextId, 0xe);
 			third = RegisterStatusText(str_ob_MEISTERBRIEF, d2_MeisterbriefTextId, 0x16);
-#if defined(REBREW_GOLDDETL)
-			/* DE pushes ob_KARTENTISCH directly at 0x5886b4. */
+#if defined(REBREW_GOLDDETL) || defined(REBREW_GOLDDE)
+			/* DE pushes ob_KARTENTISCH directly. */
 			fourth = RegisterStatusText("ob_KARTENTISCH", g_14abb60, 0x16);
 #else
 			fourth = RegisterStatusText(name, g_14abb60, 0x16);

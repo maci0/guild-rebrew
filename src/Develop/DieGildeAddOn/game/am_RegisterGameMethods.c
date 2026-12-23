@@ -15,13 +15,13 @@ int ai_RunDummyVergnuegen(void);
 int am_StartBuyObjektAP(void);
 int am_RunBuyObjektAP(void);
 int ai_RunRaumKaufen(int unused, char* it, char* x);
-int ai_StartWohnsitzBauen(void);
+int ai_StartWohnsitzBauen();
 int ai_RunWohnsitzUpgraden(void);
-int ai_StartBetriebBauen(void);
+int ai_StartBetriebBauen();
 int am_StartBetriebUpgradenAP(void);
 int ai_RunBetriebUpgradenAP(void);
 int ai_RunBetriebUpgraden(void);
-int ai_StartBeatUp(void);
+int ai_StartBeatUp();
 int PrepareBuergerrecht(void*, char*, int, char*);
 int ai_StartUseObjectMilitary(int methodKindArg, char* e, int busy, void* target, void* destination);
 int ai_RunUseObjectMilitary(char* e, int* p, int* q);
@@ -53,8 +53,8 @@ int ai_ScoreBeleidigen(float* o1, float* o2, int method_index, char* e, int skip
 int ai_RunBeleidigen(int actor, int request, int context);
 #include "Develop/DieGildeAddOn/game/client_actions.h"
 int am_RunBuergermeisterUpgrade(void);
-int ai_StartBuergermeisterKerker(void);
-int ai_StartBaumeister(void);
+int ai_StartBuergermeisterKerker();
+int ai_StartBaumeister();
 int ai_RunDunkleEcke(char* e, char* a, char* b);
 int ai_StartKreditNehmen(int code, short* target, char* ent, char* out1, char* out2);
 int ai_ScoreChangeProfession(

@@ -1,5 +1,4 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-#include "Develop/Units/d3/d3_object_view_tl.h"
 typedef struct {
 	char pad0[0x5c];
 	int x5c;
@@ -38,7 +37,15 @@ extern int d2_LobbyChatPrevLineCount;
 extern char* d2_LobbyLocalPlayerEntry;
 extern char* g_14b5d58;
 
-D3_OBJECT_VIEW_TL* d3_GetSceneEntry(int);
+/* Leading members of the record that d3_GetSceneEntry returns. */
+typedef struct {
+	int id;
+	int unknown_04;
+	int unknown_08;
+	int color;
+} SCENE_ENTRY_HEAD;
+
+SCENE_ENTRY_HEAD* d3_GetSceneEntry(int);
 int sprintf(char*, const char*, ...);
 
 #if defined(REBREW_GOLD)
@@ -126,6 +133,8 @@ int d2_ChooseProfession(int a1)
 }
 
 /* ADDRESS: GOLDTL 0x005941e0 */
+/* ADDRESS: GOLD 0x0058bb50 */
+/* ADDRESS: GOLDDE 0x0058ba70 */
 /* ADDRESS: GOLDDETL 0x00579ca0 */
 void d2_RefreshNetLobbyChatLog(void)
 {
@@ -134,7 +143,7 @@ void d2_RefreshNetLobbyChatLog(void)
 	int h;
 	int n;
 	char* e;
-	D3_OBJECT_VIEW_TL* p;
+	SCENE_ENTRY_HEAD* p;
 
 	last = -1;
 	e = d2_GetCurrentTextLogRecord();
@@ -145,8 +154,8 @@ void d2_RefreshNetLobbyChatLog(void)
 	while (e != 0) {
 		d2_LobbyChatLineCount++;
 		p = d3_GetSceneEntry(((TEXT_LOG_RECORD*) e)->scene_entry_id);
-		if (p != 0 && p->f_0.s32 == ((TEXT_LOG_RECORD*) e)->scene_entry_id) {
-			n = p->f_c;
+		if (p != 0 && p->id == ((TEXT_LOG_RECORD*) e)->scene_entry_id) {
+			n = p->color;
 		}
 		else {
 			n = 9;

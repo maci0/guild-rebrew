@@ -161858,3 +161858,129 @@ section = ".data"
 kind = "DATA"
 updated_by = "data"
 updated_at = "2026-12-23T08:10:51+00:00"
+
+["GOLD.0x01464fa4"]
+type = "unsigned int"
+name = "dd_RedMask"
+size = 4
+section = ".data"
+kind = "DATA"
+updated_by = "data"
+updated_at = "2026-12-23T08:41:05+00:00"
+
+["GOLD.0x01464fb0"]
+type = "unsigned int"
+name = "dd_GreenMask"
+size = 4
+section = ".data"
+kind = "DATA"
+updated_by = "data"
+updated_at = "2026-12-23T08:41:05+00:00"
+
+["GOLD.0x0146359c"]
+type = "unsigned int"
+name = "dd_BlueMask"
+size = 4
+section = ".data"
+kind = "DATA"
+updated_by = "data"
+updated_at = "2026-12-23T08:41:05+00:00"
+
+["GOLD.0x00766320"]
+type = "unsigned short[19200]"
+name = "ls_SavePreviewPixels"
+size = 38400
+section = ".data"
+kind = "DATA"
+updated_by = "data"
+updated_at = "2026-12-23T08:41:05+00:00"
+
+["GOLD.0x0060040c"]
+type = "char[53]"
+name = "str_amt_ExecGebaeudeBauen_Keine_Group_fuer_s_gefunde"
+size = 53
+section = ".data"
+kind = "DATA"
+updated_by = "data"
+updated_at = "2026-12-23T08:41:05+00:00"
+
+["GOLD.0x0062b0d8"]
+type = "char[64]"
+name = "str_lc_GebaeudeAusrichten_Could_not_load_3D_Object_G"
+size = 64
+section = ".data"
+kind = "DATA"
+updated_by = "data"
+updated_at = "2026-12-23T08:41:05+00:00"
+
+["GOLD.0x0062b130"]
+type = "char[85]"
+name = "str_lc_GebaeudeAusrichten_Could_not_find_any_3D_Obje"
+size = 85
+section = ".data"
+kind = "DATA"
+updated_by = "data"
+updated_at = "2026-12-23T08:41:05+00:00"
+
+["GOLDDE.0x01464fa4"]
+type = "unsigned int"
+name = "dd_RedMask"
+size = 4
+section = ".data"
+kind = "DATA"
+updated_by = "data"
+updated_at = "2026-12-23T08:41:07+00:00"
+
+["GOLDDE.0x01464fb0"]
+type = "unsigned int"
+name = "dd_GreenMask"
+size = 4
+section = ".data"
+kind = "DATA"
+updated_by = "data"
+updated_at = "2026-12-23T08:41:07+00:00"
+
+["GOLDDE.0x0146359c"]
+type = "unsigned int"
+name = "dd_BlueMask"
+size = 4
+section = ".data"
+kind = "DATA"
+updated_by = "data"
+updated_at = "2026-12-23T08:41:07+00:00"
+
+["GOLDDE.0x00766320"]
+type = "unsigned short[19200]"
+name = "ls_SavePreviewPixels"
+size = 38400
+section = ".data"
+kind = "DATA"
+updated_by = "data"
+updated_at = "2026-12-23T08:41:07+00:00"
+
+["GOLDDE.0x0060042c"]
+type = "char[53]"
+name = "str_amt_ExecGebaeudeBauen_Keine_Group_fuer_s_gefunde"
+size = 53
+section = ".data"
+kind = "DATA"
+updated_by = "data"
+updated_at = "2026-12-23T08:41:07+00:00"
+
+["GOLDDE.0x0062b0d8"]
+type = "char[64]"
+name = "str_lc_GebaeudeAusrichten_Could_not_load_3D_Object_G"
+size = 64
+section = ".data"
+kind = "DATA"
+updated_by = "data"
+updated_at = "2026-12-23T08:41:07+00:00"
+
+["GOLDDE.0x0062b130"]
+type = "char[85]"
+name = "str_lc_GebaeudeAusrichten_Could_not_find_any_3D_Obje"
+size = 85
+section = ".data"
+kind = "DATA"
+updated_by = "data"
+updated_at = "2026-12-23T08:41:07+00:00"

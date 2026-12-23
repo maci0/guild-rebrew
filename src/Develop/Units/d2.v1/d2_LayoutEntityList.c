@@ -3,14 +3,25 @@
 #include <string.h>
 extern char* d2_CurrentWindow;
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d2.v1/d2_gui_control.h"
 extern int d2_ObjektNameTable[];
-void d2_PositionControl(int, int, int);
+void d2_PositionControl(D2_COORD, D2_COORD, int);
+#if defined(REBREW_GOLD)
+#include "Develop/Units/d2.v1/gold_window.h"
+#define CONTROL_X(id) (d2_Controls[id].x)
+#define WINDOW_Y (((GOLD_GUI_WINDOW*) d2_CurrentWindow)->y)
+#else
+#define CONTROL_X(id) (((D2_CONTROL_TL*) d2_Controls)[id].x)
+#define WINDOW_Y (*(int*) (d2_CurrentWindow + 8))
+#endif
 
 #include "Develop/Units/d2.v1/d2_entity_row.h"
 
 /* Sorts the used rows by object name (the active town's own key first, empty
  * keys last) and stacks their icon and label controls down the window. */
 /* ADDRESS: GOLDTL 0x005a51c0 */
+/* ADDRESS: GOLD 0x0059bfe0 */
+/* ADDRESS: GOLDDE 0x0059be90 */
 /* ADDRESS: GOLDDETL 0x00589ed0 */
 void d2_LayoutEntityList(D2_ENTITY_ROW* rows)
 {
@@ -60,16 +71,8 @@ void d2_LayoutEntityList(D2_ENTITY_ROW* rows)
 	y = 0;
 	for (i = 0; i < count; i++) {
 		if (rows[i].icon != -1) {
-			d2_PositionControl(
-				((D2_CONTROL_TL*) d2_Controls)[rows[i].icon].x,
-				*(int*) (d2_CurrentWindow + 8) + y * 76,
-				rows[i].icon
-			);
-			d2_PositionControl(
-				((D2_CONTROL_TL*) d2_Controls)[rows[i].label].x,
-				*(int*) (d2_CurrentWindow + 8) + y * 76 + 0x30,
-				rows[i].label
-			);
+			d2_PositionControl(CONTROL_X(rows[i].icon), WINDOW_Y + y * 76, rows[i].icon);
+			d2_PositionControl(CONTROL_X(rows[i].label), WINDOW_Y + y * 76 + 0x30, rows[i].label);
 			y++;
 		}
 	}

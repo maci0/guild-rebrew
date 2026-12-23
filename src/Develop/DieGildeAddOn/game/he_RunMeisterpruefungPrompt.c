@@ -18,7 +18,15 @@ int d2_CreateActionPopupSlot(char*, int, int, char*, int);
 void d2_SetForm(int, int);
 int io_AppendText(char*, ...);
 
+#if defined(REBREW_GOLD)
+#define PROMPT_ACCEPT_ACTION 0
+#else
+#define PROMPT_ACCEPT_ACTION 2
+#endif
+
 /* ADDRESS: GOLDDETL 0x00536bd0 */
+/* ADDRESS: GOLD 0x005487c0 */
+/* ADDRESS: GOLDDE 0x005485b0 */
 void he_RunMeisterpruefungPrompt(char* u)
 {
 	int v;
@@ -46,7 +54,7 @@ void he_RunMeisterpruefungPrompt(char* u)
 			if (he_ActivePromptActorId != *(int*) (*(char**) (u + 0x74) + 8) || d2_DialogButtonAction == -1) {
 				return;
 			}
-			if (d2_DialogButtonAction == 2) {
+			if (d2_DialogButtonAction == PROMPT_ACCEPT_ACTION) {
 				cm_RequestMoveCredits(
 					*(int*) (gm_CityEntity + 4),
 					((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) u)->house].entity_id,

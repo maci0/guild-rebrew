@@ -53,6 +53,8 @@ int cm_GetCommandStatus(int);
 
 /* ADDRESS: GOLDTL 0x0054fd60 */
 /* ADDRESS: GOLDDETL 0x00536200 */
+/* ADDRESS: GOLD 0x00547df0 */
+/* ADDRESS: GOLDDE 0x00547ba0 */
 void he_RunDuellCutscene(Order_54fd60* o)
 {
 	char msg[0x114];

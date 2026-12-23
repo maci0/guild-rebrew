@@ -16,10 +16,8 @@ BUILDING_RECORD* gm_SearchTable67(int);
 OBJECT_INSTANCE* gm_QueryEntities(int, int, int, int);
 OBJECT_INSTANCE* gm_NextEntityQueryMatch(void);
 
-#if !defined(REBREW_GOLD)
 int gv_ExtendProductionTime(char*);
 int gv_ActivateSection(char*);
-#endif
 
 /* ADDRESS: GOLD 0x004ccce0 */
 /* ADDRESS: GOLDTL 0x004cd860 */
@@ -70,7 +68,6 @@ found:
 	return 0;
 }
 
-#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x004cd990 */
 /* ADDRESS: GOLDDETL 0x004bb170 */
 /* ADDRESS: GOLDDE 0x004cce10 */
@@ -122,4 +119,3 @@ int cm_DispatchGraveyardCommand(char* input, char* response)
 	}
 	return r;
 }
-#endif

@@ -36,7 +36,7 @@ char* gm_QueryEntities(int, int, int, ...);
 int gm_GetMsgField(char*, char*);
 int main_RunFrameLoop(void*, int);
 #include "Develop/DieGildeAddOn/game/he_action.h"
-void d2_RunProduktionDialog(int);
+unsigned int d2_RunProduktionDialog();
 void d2_UpdateProduktionPanels(int, int, int, char*);
 int d2_SyncWareProduktionSlotGrid(char* building, char* a1);
 void d2_RefreshWorkshopInventoryGrids(int, int, int, int);

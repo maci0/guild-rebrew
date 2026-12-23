@@ -22,6 +22,7 @@ extern float flt_neg_0_5;
 /* ADDRESS: GOLDTL 0x00498670 */
 /* ADDRESS: GOLDDETL 0x004870e0 */
 /* ADDRESS: GOLDDE 0x00498c70 */
+/* ADDRESS: GOLD 0x00498c60 */
 int ai_StartBetriebBauen(int target_action, short* ent, int mode, Cmd* out1, Cmd* out2)
 {
 	Cmd o1;

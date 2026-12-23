@@ -23,6 +23,7 @@ typedef struct {
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d2.v1/d2_gui_control.h"
 /* clang-format on */
 extern Rec2d_9a3800 cm_CrimeRecords[512];
 /* clang-format off */
@@ -45,11 +46,13 @@ void d2_ShowWrappedText(int, int, int, int, int);
 #include "Develop/DieGildeAddOn/game/game_law.h"
 #include "Develop/DieGildeAddOn/game/game_law_record.h"
 /* clang-format on */
-int d2_AddElementToWindow(int x, int y, int id, int win);
+int d2_AddElementToWindow(D2_COORD x, D2_COORD y, int id, int win);
 int gm_CheckPrivilege(int, unsigned short*, int*);
 int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 
+/* ADDRESS: GOLD 0x005b4490 */
+/* ADDRESS: GOLDDE 0x005b4340 */
 /* ADDRESS: GOLDDETL 0x005a2230 */
 void d2_ShowBeweiseDetails(unsigned short* who, unsigned short* e)
 {
