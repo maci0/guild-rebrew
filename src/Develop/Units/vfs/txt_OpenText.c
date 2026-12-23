@@ -10,9 +10,9 @@ typedef struct {
 	char pad6c[8];
 } TextBank_42bf20;
 
-extern char txt_ResourceOutputDir[];
-extern char txt_TextSourceDir[];
-extern char txt_HeaderFileName[];
+extern char txt_ResourceOutputDir[0x100];
+extern char txt_TextSourceDir[0x100];
+extern char txt_HeaderFileName[0x100];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/vfs/txt_text_entries.h"
 extern char str_empty[];
@@ -32,6 +32,9 @@ char* strncat(char* dst, char* src, int n);
 
 #define BANK(i) ((TextBank_42bf20*) txt_TextBanks)[i]
 
+/* The text buffer holds 0x4800 rows of 0x1000 bytes. */
+#define TEXT_ROWS ((char (*)[0x4800][0x1000]) txt_TextBuffer)
+
 /* ADDRESS: GOLDTL 0x0042bf20 */
 /* ADDRESS: GOLDDETL 0x00425eb0 */
 int txt_OpenText(char* definitionPath, char* writeHeader)
@@ -44,50 +47,41 @@ int txt_OpenText(char* definitionPath, char* writeHeader)
 	char* cursor;
 	char* cursor_b;
 	char* cursor_c;
+	char* directive;
+	char* name_start;
+	char* name_end;
 	char* datei_name;
 	FILE* fp;
 	int datei_index;
 	int ende_pos;
 	int k;
+	int j;
 	int len;
 	int offset;
 	int datei_zahl;
 	int start_eintrag;
 	int define_zahl;
 	int entry_needs_semicolon;
-	int indentation_limits[10];
+	int indentation_limits[10] = {0, 0x14, 0x28, 0x3c, 0x50, 0x64, 0x78, 0x8c, 0xa0, 0xb4};
 	char line[0xc8];
 	char msg[0x100];
-	char path[0x104];
 	char label_pfad[0x80];
+	char path[0x104];
 	char label_paths_by_depth[10][0xc4];
 	char decimal_index_text[0x14];
 	char header_define_lines[0x60][0x100];
 	char included_source_paths[0x80][0x100];
 
-	indentation_limits[0] = 0;
-	indentation_limits[1] = 0x14;
-	indentation_limits[2] = 0x28;
-	indentation_limits[3] = 0x3c;
-	indentation_limits[4] = 0x50;
-	indentation_limits[5] = 0x64;
-	indentation_limits[6] = 0x78;
-	indentation_limits[7] = 0x8c;
-	indentation_limits[8] = 0xa0;
-	indentation_limits[9] = 0xb4;
 	label_count = 0;
-	define_zahl = 0;
-	block_comment_depth = 0;
 	start_eintrag = 0;
+	block_comment_depth = 0;
+	define_zahl = 0;
 	entry_needs_semicolon = 0;
 	datei_zahl = 0;
 	txt_EntryCount = 0;
-	zeilen_pos = 0x80;
-	cursor = (char*) &BANK(0).text;
-	do {
-		*(int*) cursor = 0;
-		cursor += 0x74;
-	} while ((int) cursor < (int) ((char*) &BANK(0).text + 0x3a00));
+	for (zeilen_pos = 0; zeilen_pos < 0x80; zeilen_pos++) {
+		BANK(zeilen_pos).text = 0;
+	}
 
 	cursor = m_alloc(0x4800000, "txt_txt_t:TextArray");
 	txt_TextBuffer = cursor;
@@ -96,18 +90,23 @@ int txt_OpenText(char* definitionPath, char* writeHeader)
 		return 0;
 	}
 	memset(txt_FullLabelNames, 0, 0x168000);
-	memset(cursor, 0, 0x4800000);
+	for (j = 0; j < 0x1200000; j++) {
+		((int*) cursor)[j] = 0;
+	}
 	memset(txt_TextRecords, 0, 0x168000);
 	memset(txt_LabelNames, 0, 0x168000);
-	memset(txt_TextEntries, 0, 0x12000);
-	memset(txt_TextBanks, 0, 0x3a00);
-	for (cursor = (char*) txt_EntryVariantKinds; cursor < (char*) (txt_EntryVariantKinds + 0x4800); cursor += 4) {
-		*(int*) cursor = 0xff;
+	for (j = 0; j < 0x4800; j++) {
+		txt_TextEntries[j] = 0;
 	}
-
+	for (j = 0; j < 0xe80; j++) {
+		((int*) txt_TextBanks)[j] = 0;
+	}
 	txt_EntryCount = 0;
 	txt_TextBufferSize = 0;
-	zeilen_pos = 0x4800;
+	for (zeilen_pos = 0; zeilen_pos < 0x4800; zeilen_pos++) {
+		txt_EntryVariantKinds[zeilen_pos] = 0xff;
+	}
+
 	cursor = strrchr(definitionPath, '\\');
 	if (cursor != 0) {
 		memset(txt_ResourceOutputDir, 0, 0x100);
@@ -124,7 +123,7 @@ int txt_OpenText(char* definitionPath, char* writeHeader)
 		if (cursor != 0) {
 			*cursor = 0;
 		}
-		sprintf(path, "german\\resources\\textbin_%s\\", main_IniLanguage);
+		sprintf(path, "%s\\resources\\textbin_%s\\", main_IniLanguage);
 		strcpy(txt_ResourceOutputDir, path);
 	}
 	else {
@@ -135,7 +134,9 @@ int txt_OpenText(char* definitionPath, char* writeHeader)
 	fp = (FILE*) fopen(definitionPath, "rt");
 	if (fp == 0) {
 		MessageBoxA((HWND) 0, "Could not open Textfiledefinition!", "Error", 0x30);
-		goto pass1_fail;
+		m_FreeTracked(txt_TextBuffer);
+		txt_TextBuffer = 0;
+		return 0;
 	}
 
 	/* Pass 1: collect output path, header path and the include list. */
@@ -145,72 +146,68 @@ int txt_OpenText(char* definitionPath, char* writeHeader)
 		if (strstr(line, "//") != 0) {
 			goto pass1_done;
 		}
-		cursor = strstr(line, "#outputpath");
-		if (cursor != 0) {
-			cursor = strchr(cursor, '"');
-			if (cursor == 0) {
+		directive = strstr(line, "#outputpath");
+		if (directive != 0) {
+			name_start = strchr(directive, '"');
+			if (name_start == 0) {
 				m_FreeTracked(txt_TextBuffer);
 				txt_TextBuffer = 0;
 				return 0;
 			}
-			cursor++;
-			cursor_b = strchr(cursor, '"');
-			if (cursor_b == 0) {
+			name_start++;
+			name_end = strchr(name_start, '"');
+			if (name_end == 0) {
 				m_FreeTracked(txt_TextBuffer);
 				txt_TextBuffer = 0;
 				return 0;
 			}
-			*cursor_b = 0;
-			strcpy(txt_ResourceOutputDir, cursor);
+			*name_end = 0;
+			strcpy(txt_ResourceOutputDir, name_start);
 		}
-		cursor = strstr(line, "#headerfile");
-		if (cursor != 0) {
-			cursor = strchr(cursor, '"');
-			if (cursor == 0) {
+		directive = strstr(line, "#headerfile");
+		if (directive != 0) {
+			name_start = strchr(directive, '"');
+			if (name_start == 0) {
 				m_FreeTracked(txt_TextBuffer);
 				txt_TextBuffer = 0;
 				return 0;
 			}
-			cursor++;
-			cursor_b = strchr(cursor, '"');
-			if (cursor_b == 0) {
+			name_start++;
+			name_end = strchr(name_start, '"');
+			if (name_end == 0) {
 				m_FreeTracked(txt_TextBuffer);
 				txt_TextBuffer = 0;
 				return 0;
 			}
-			*cursor_b = 0;
-			strcpy(txt_HeaderFileName, cursor);
+			*name_end = 0;
+			strcpy(txt_HeaderFileName, name_start);
 		}
-		cursor = strstr(line, "#include");
-		if (cursor != 0) {
-			cursor = strchr(cursor, '"');
-			if (cursor == 0) {
+		directive = strstr(line, "#include");
+		if (directive != 0) {
+			name_start = strchr(directive, '"');
+			if (name_start == 0) {
 				m_FreeTracked(txt_TextBuffer);
 				txt_TextBuffer = 0;
 				return 0;
 			}
-			cursor++;
-			cursor_b = strchr(cursor, '"');
-			if (cursor_b == 0) {
+			name_start++;
+			name_end = strchr(name_start, '"');
+			if (name_end == 0) {
 				m_FreeTracked(txt_TextBuffer);
 				txt_TextBuffer = 0;
 				return 0;
 			}
-			*cursor_b = 0;
-			strcpy(included_source_paths[datei_zahl++], cursor);
+			*name_end = 0;
+			strcpy(included_source_paths[datei_zahl++], name_start);
 			if (datei_zahl > 0x80) {
-				goto pass1_fail;
+				m_FreeTracked(txt_TextBuffer);
+				txt_TextBuffer = 0;
+				return 0;
 			}
 		}
 	pass1_done:;
 	} while ((STREAM_FLAG(fp) & 0x10) == 0);
 	fclose(fp);
-	goto pass2_start;
-pass1_fail:
-	m_FreeTracked(txt_TextBuffer);
-	txt_TextBuffer = 0;
-	return 0;
-pass2_start:;
 
 	/* Pass 2: compile every listed text file into its binary resource. */
 	for (datei_index = 0; datei_index < datei_zahl; datei_index++) {
@@ -266,7 +263,7 @@ pass2_start:;
 					break;
 				case '{':
 					txt_ParseRandomText(cursor);
-					zeilen_pos = spalten_pos + 4;
+					zeilen_pos += 4;
 					continue;
 				case '/':
 					if (line[zeilen_pos + 1] == '*') {
@@ -306,6 +303,9 @@ pass2_start:;
 					}
 					txt_LabelEntryIndices[label_count] = txt_EntryCount;
 					ende_pos = zeilen_pos;
+					if (txt_EntryCount == 0x71b) {
+						ende_pos = zeilen_pos;
+					}
 					while ((unsigned int) ende_pos < strlen(line) && line[ende_pos] != 0xa && line[ende_pos] != 0x20 &&
 						   line[ende_pos] != 9) {
 						ende_pos++;
@@ -317,15 +317,14 @@ pass2_start:;
 							txt_LabelDepths[label_count] = k;
 							memset(label_paths_by_depth[k], 0, 0x80);
 							indentation_limits[k] = spalten_pos;
-							indentation_limits[k + 1] = spalten_pos + 0xa;
 							memset(txt_FullLabelNames[label_count], 0, 0x50);
+							indentation_limits[k + 1] = spalten_pos + 0xa;
 							if (k == 0) {
 								strncpy(label_paths_by_depth[0], line + zeilen_pos, ende_pos - zeilen_pos);
 								strcpy(label_pfad, label_paths_by_depth[0]);
-								for (k = 1; k < 8; k++) {
-									indentation_limits[k] = spalten_pos + k * 0xa;
+								for (j = 1; j < 8; j++) {
+									indentation_limits[j] = spalten_pos + j * 0xa;
 								}
-								k = 0;
 							}
 							else {
 								strcpy(label_paths_by_depth[k], label_paths_by_depth[k - 1]);
@@ -353,9 +352,8 @@ pass2_start:;
 				case '"':
 					zeilen_pos++;
 					spalten_pos++;
-					cursor = strchr(line + zeilen_pos, '"');
-					k = (cursor - (line + zeilen_pos));
-					if (k < 0) {
+					k = strchr(line + zeilen_pos, '"') - (line + zeilen_pos);
+										if (k < 0) {
 						sprintf(msg, "Syntax error in file %s in line %i", datei_name, zeilen_nr);
 						MessageBoxA((HWND) 0, msg, "Error in textfile", 0x30);
 						break;
@@ -383,11 +381,13 @@ pass2_start:;
 								MessageBoxA((HWND) 0, msg, "Error in textfile", 0x30);
 								break;
 							}
-							memmove(cursor, cursor_c + 2, strlen(cursor_c + 2) + 1);
+							cursor_c += 2;
+							memmove(cursor, cursor_c, strlen(cursor_c) + 1);
 							cursor = strstr(msg, "/*");
 						}
 						k = strlen(msg);
-						if (strlen(&txt_TextBuffer[txt_EntryCount * 0x1000]) + k > 0xfff) {
+						cursor_b = TEXT_ROWS[0][txt_EntryCount];
+						if (strlen(cursor_b) + k > 0xfff) {
 							sprintf(
 								msg,
 								"String too long in file %s in line %i",
@@ -398,10 +398,11 @@ pass2_start:;
 							txt_TextBuffer = 0;
 							return 0;
 						}
-						strncat(&txt_TextBuffer[txt_EntryCount * 0x1000], msg, k);
+						strncat(cursor_b, msg, k);
 					}
 					else {
-						if (strlen(&txt_TextBuffer[txt_EntryCount * 0x1000]) + k > 0xfff) {
+						cursor_b = TEXT_ROWS[0][txt_EntryCount];
+						if (strlen(cursor_b) + k > 0xfff) {
 							sprintf(
 								msg,
 								"String too long in file %s in line %i",
@@ -412,7 +413,7 @@ pass2_start:;
 							txt_TextBuffer = 0;
 							return 0;
 						}
-						strncat(&txt_TextBuffer[txt_EntryCount * 0x1000], line + zeilen_pos, k);
+						strncat(cursor_b, line + zeilen_pos, k);
 						zeilen_pos += k + 1;
 						spalten_pos += k + 1;
 					}
@@ -421,9 +422,8 @@ pass2_start:;
 					if (line[zeilen_pos] == ',') {
 						do {
 							zeilen_pos += 2;
-							cursor = strchr(line + zeilen_pos, '"');
-							k = (cursor - (line + zeilen_pos));
-							if (k < 0) {
+							k = strchr(line + zeilen_pos, '"') - (line + zeilen_pos);
+														if (k < 0) {
 								sprintf(msg, "Syntax error in file %s in line %i", datei_name, zeilen_nr);
 								MessageBoxA((HWND) 0, msg, "Error in textfile", 0x30);
 								zeilen_pos = strlen(line);
@@ -431,7 +431,7 @@ pass2_start:;
 							}
 							msg[0] = '|';
 							strcpy(msg + 1, line + zeilen_pos);
-							if (strlen(&txt_TextBuffer[txt_EntryCount * 0x4800000]) + strlen(msg) > 0xfff) {
+							if (strlen((char*) TEXT_ROWS[txt_EntryCount]) + strlen(msg) > 0xfff) {
 								sprintf(
 									msg,
 									"String too long in file %s in line %i",
@@ -442,10 +442,10 @@ pass2_start:;
 								txt_TextBuffer = 0;
 								return 0;
 							}
-							strncat(&txt_TextBuffer[txt_EntryCount * 0x1000], msg, strlen(msg));
-							txt_TextBufferSize += (int) strlen(msg);
+							strncat(TEXT_ROWS[0][txt_EntryCount], msg, strlen(msg));
 							zeilen_pos += k + 1;
 							spalten_pos += k + 1;
+							txt_TextBufferSize += (int) strlen(msg);
 						} while (line[zeilen_pos] == ',');
 					}
 					zeilen_pos--;
@@ -465,8 +465,8 @@ pass2_start:;
 						fclose(fp);
 						return 0;
 					}
-					entry_needs_semicolon = 0;
 					spalten_pos++;
+					entry_needs_semicolon = 0;
 					continue;
 				default:
 					break;
@@ -487,14 +487,17 @@ pass2_start:;
 		memset(cursor, 0, txt_TextBufferSize);
 		offset = 0;
 		for (zeilen_pos = start_eintrag; zeilen_pos < txt_EntryCount; zeilen_pos++) {
-			len = (int) strlen(&txt_TextBuffer[zeilen_pos * 0x1000]);
-			memcpy(BANK(datei_index).text + offset, &txt_TextBuffer[zeilen_pos * 0x1000], len + 1);
+			memcpy(
+				BANK(datei_index).text + offset,
+				TEXT_ROWS[0][zeilen_pos],
+				strlen(TEXT_ROWS[0][zeilen_pos]) + 1
+			);
 			txt_TextEntries[zeilen_pos] = BANK(datei_index).text + offset;
-			offset += len + 1;
+			offset += strlen(TEXT_ROWS[0][zeilen_pos]) + 1;
 			if (offset > txt_TextBufferSize) {
 				ReportMessage("txt_OpenText():Zugriffsverletzung!");
 			}
-			len = (int) strlen(&txt_TextBuffer[zeilen_pos * 0x1000]);
+			len = (int) strlen(TEXT_ROWS[0][zeilen_pos]);
 			for (k = 0; k < len; k++) {
 				if (txt_TextEntries[zeilen_pos][k] == '|') {
 					txt_TextEntries[zeilen_pos][k] = 0;
@@ -528,8 +531,8 @@ pass2_start:;
 		fwrite(&BANK(datei_index).first, 4, 1, fp);
 		fwrite(&BANK(datei_index).count, 4, 1, fp);
 		for (zeilen_pos = start_eintrag; zeilen_pos < txt_EntryCount; zeilen_pos++) {
-			k = (txt_TextEntries[zeilen_pos] - BANK(datei_index).text);
-			fwrite(&k, 4, 1, fp);
+			offset = (txt_TextEntries[zeilen_pos] - BANK(datei_index).text);
+			fwrite(&offset, 4, 1, fp);
 		}
 		for (zeilen_pos = start_eintrag; zeilen_pos < txt_EntryCount; zeilen_pos++) {
 			fwrite(txt_TextRecords[zeilen_pos], 0x50, 1, fp);
@@ -540,9 +543,9 @@ pass2_start:;
 		fwrite(&txt_TextBufferSize, 4, 1, fp);
 		fwrite(BANK(datei_index).text, txt_TextBufferSize, 1, fp);
 		fclose(fp);
+		start_eintrag = txt_EntryCount;
 		txt_TextBufferSize = 0;
 		sprintf(msg, "txt_OpenText(): %s compiled!", datei_name);
-		start_eintrag = txt_EntryCount;
 	}
 
 	/* Pass 3: write the C header for the compiled resources. */
@@ -559,17 +562,15 @@ pass2_start:;
 		return 0;
 	}
 	fseek(fp, 0, 0);
-	if (label_count > 0) {
-		for (zeilen_pos = 0; zeilen_pos < label_count; zeilen_pos++) {
-			memset(line, 0, 0xc8);
-			strcpy(line, "#define ");
-			strcat(line, txt_FullLabelNames[zeilen_pos]);
-			strcat(line, "  ");
-			itoa(txt_LabelEntryIndices[zeilen_pos], decimal_index_text, 10);
-			strcat(line, decimal_index_text);
-			strcat(line, "\n");
-			fputs(line, fp);
-		}
+	for (zeilen_pos = 0; zeilen_pos < label_count; zeilen_pos++) {
+		memset(line, 0, 0xc8);
+		strcpy(line, "#define ");
+		strcat(line, txt_FullLabelNames[zeilen_pos]);
+		strcat(line, "  ");
+		itoa(txt_LabelEntryIndices[zeilen_pos], decimal_index_text, 10);
+		strcat(line, decimal_index_text);
+		strcat(line, "\n");
+		fputs(line, fp);
 	}
 	for (zeilen_pos = 0; zeilen_pos < define_zahl; zeilen_pos++) {
 		fputs(header_define_lines[zeilen_pos], fp);

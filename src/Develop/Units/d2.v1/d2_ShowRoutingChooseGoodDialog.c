@@ -1,3 +1,4 @@
+extern int g_90d520[];
 #if defined(REBREW_GOLD)
 typedef struct Control {
 	unsigned char pad_0[0x4c];
@@ -173,8 +174,10 @@ unsigned int d2_ShowRoutingChooseGoodDialog(BUILDING_RECORD* building, int a1, u
 #define ROUTE_NAME(t) ((char*) &((D2_CONTROL_TL*) d2_Controls)[t] + 0xcc)
 /* ADDRESS: GOLDTL 0x004be560 */
 /* ADDRESS: GOLDDETL 0x004ac0e0 */
-unsigned int d2_ShowRoutingChooseGoodDialog(BUILDING_RECORD* building, int a1, unsigned int a2)
+unsigned int d2_ShowRoutingChooseGoodDialog(void* buildingArg, int a1, unsigned int a2)
 {
+	BUILDING_RECORD* building = (BUILDING_RECORD*) buildingArg;
+#if defined(REBREW_GOLD)
 	int one;
 	int items[10];
 	unsigned char* src;
@@ -291,5 +294,111 @@ tail:
 	d2_DestroyForm(win);
 	io_ClearInputState();
 	return ret;
+#else
+	int items[10];
+	unsigned char* src;
+	OBJECT_INSTANCE* q;
+	OBJECT_INSTANCE* e;
+	int win;
+	int t;
+	int n;
+	int i;
+	unsigned int ret;
+
+	ret = a2;
+	src = (unsigned char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[(unsigned char) building->type.c];
+	a2 = d2_LoadForm(0, 0, (char*) ADDR_6816E8);
+	d2_CenterDialogWindows(a2);
+	d2_SetForm(a2, 4);
+	d2_GetWindowListItem(a2, 4, io_AppendText((char*) (0x7d)));
+	d2_SetForm(a2, 2);
+	win = a2;
+	if ((((BUILDING_PROTOTYPE*) src)->category) == 0x1c) {
+		q = gm_QueryEntities(building->object_list_head.s32, 2, 0, 0x1dc, 6);
+		n = 0;
+		if (q) {
+			e = gm_QueryEntities(q->children, 1, 5);
+			while (e) {
+				if (e->quantity > 1) {
+					t = d2_AddElementToWindow((n % 4) * 0x40, (n / 4) * 0x40, e->type.u16 + 0xdf, d2_CurrentWindowId);
+					items[n] = t;
+					ROUTE_VALUE(t, value_05c, 0x4c) = 1;
+					ROUTE_VALUE(t, flags_1d0, 0x1c0) = 3;
+					ROUTE_VALUE(t, overlay_sprite_resource_id, 0x1d4) = 0x525;
+					g_90d520[n++] = e->type.u16;
+				}
+				e = gm_NextEntityQueryMatch();
+			}
+		}
+		gm_CollectedTradeItemCount = n;
+	}
+	else if ((((BUILDING_PROTOTYPE*) src)->category) == 9) {
+		q = gm_QueryEntities(building->object_list_head.s32, 2, 0, 0x116, 6);
+		n = 0;
+		if (q) {
+			e = gm_QueryEntities(q->children, 1, 5);
+			while (e) {
+				if (e->quantity >= 1) {
+					t = d2_AddElementToWindow((n % 4) * 0x40, (n / 4) * 0x40, e->type.u16 + 0xdf, d2_CurrentWindowId);
+					items[n] = t;
+					ROUTE_VALUE(t, value_05c, 0x4c) = 1;
+					ROUTE_VALUE(t, flags_1d0, 0x1c0) = 3;
+					ROUTE_VALUE(t, overlay_sprite_resource_id, 0x1d4) = 0x525;
+					g_90d520[n] = e->type.u16;
+					n++;
+				}
+				e = gm_NextEntityQueryMatch();
+			}
+		}
+		gm_CollectedTradeItemCount = n;
+	}
+	else {
+		gm_CollectTradeItemsByKind((unsigned char*) building);
+		q = gm_QueryEntities(building->object_list_head.s32, 2, 0, 0xff, 6);
+		n = 0;
+		for (i = 0; i < gm_CollectedTradeItemCount; i++) {
+			e = gm_QueryEntities(q->children, 1, 0, g_90d520[n]);
+			if (e && e->quantity > 1) {
+				t = d2_AddElementToWindow(
+					(n % 4) * 0x40,
+					(n / 4) * 0x40,
+					g_90d520[n] + 0xdf,
+					d2_CurrentWindowId
+				);
+				items[n] = t;
+				ROUTE_VALUE(t, value_05c, 0x4c) = 1;
+				ROUTE_VALUE(t, flags_1d0, 0x1c0) = 0x23;
+				ROUTE_VALUE(t, overlay_sprite_resource_id, 0x1d4) = 0x525;
+				ROUTE_VALUE(t, value_1dc, 0x1cc) = 4;
+				ROUTE_VALUE(t, value_1e0, 0x1d0) = 0xf;
+				sprintf(ROUTE_NAME(t), "%s", d2_ObjektNameTable[g_90d520[n] * 2]);
+				n++;
+			}
+		}
+		gm_CollectedTradeItemCount = n;
+	}
+	g_90d520[n] = 0;
+	t = d2_AddElementToWindow((n % 4) * 0x40 + 7, (n / 4) * 0x40 + 7, 0x527, d2_CurrentWindowId);
+	items[n] = t;
+	ROUTE_VALUE(t, value_05c, 0x4c) = 1;
+	ROUTE_VALUE(t, flags_1d0, 0x1c0) = 3;
+	while (main_RunFrameLoop(ROUTE_CALLBACK, 0x657c7)) {
+		if (io_RightButtonReleased) {
+			d2_DialogCloseRequested = 1;
+		}
+		if (d2_DialogButtonAction != -1) {
+			for (t = 0; t < gm_CollectedTradeItemCount + 1; t++) {
+				if (d2_CurrentElementId == items[t]) {
+					ret = g_90d520[t];
+					d2_DialogCloseRequested = 1;
+					break;
+				}
+			}
+		}
+	}
+	d2_DestroyForm(win);
+	io_ClearInputState();
+	return ret;
+#endif
 }
 #endif

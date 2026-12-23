@@ -52,7 +52,6 @@ void he_FreeAction(char*);
 /* ADDRESS: GOLD 0x0054b430 */
 void he_RunSchutzgeld(char* self)
 {
-	Msg553490 msg;
 	char buf[0x200];
 	BUILDING_RECORD* p;
 	ENTITY_SLOT* ent;
@@ -130,20 +129,24 @@ void he_RunSchutzgeld(char* self)
 			((HE_ACTION_RECORD*) self)->pending_command_id = cm_SendSetHE(3, self);
 			return;
 		}
-		memset(&msg, 0, sizeof(msg));
-		msg.seed = *(int*) (slotofs + SCHUTZGELD_OWNER_FIELD);
-		msg.value = ((HE_ACTION_RECORD*) self)->serial;
-		msg.id = p->entity_id.s32;
-		msg.type = 0x63;
-		msg.code = 9;
-		msg.pos = (*&gm_GameTime);
-		cm_SendCopyEntityData((char*) &msg);
-		*(pos14_7f4c00*) (self + 0x52) = (*&gm_GameTime);
-		gm_AddTime((pos14_7f4c00*) (self + 0x52), 3, 0, 0);
-		((HE_ACTION_RECORD*) self)->action_state = 3;
-		((HE_ACTION_RECORD*) self)->f_b8 = 2;
-		((HE_ACTION_RECORD*) self)->pending_command_id = cm_SendSetHE(3, self);
-		return;
+		else {
+			Msg553490 msg;
+
+			memset(&msg, 0, sizeof(msg));
+			msg.seed = *(int*) (slotofs + SCHUTZGELD_OWNER_FIELD);
+			msg.id = p->entity_id.s32;
+			msg.type = 0x63;
+			msg.code = 9;
+			msg.value = ((HE_ACTION_RECORD*) self)->serial;
+			msg.pos = (*&gm_GameTime);
+			cm_SendCopyEntityData((char*) &msg);
+			*(pos14_7f4c00*) (self + 0x52) = (*&gm_GameTime);
+			gm_AddTime((pos14_7f4c00*) (self + 0x52), 3, 0, 0);
+			((HE_ACTION_RECORD*) self)->action_state = 3;
+			((HE_ACTION_RECORD*) self)->f_b8 = 2;
+			((HE_ACTION_RECORD*) self)->pending_command_id = cm_SendSetHE(3, self);
+			return;
+		}
 	case 3:
 		if (((HE_ACTION_RECORD*) self)->f_b8 == 1) {
 			cm_RequestChangeBits(p->entity_id.s32, 0x5a, 2, 0x100, 0);

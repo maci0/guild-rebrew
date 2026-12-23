@@ -25,15 +25,14 @@ char d3_DrawRotatedTextureQuad(char* texture, int x, int y, int a4, float sx, fl
 
 /* ADDRESS: GOLD 0x00476890 */
 /* ADDRESS: GOLDDE 0x004768a0 */
-void d2_DrawAnimatedSprite(OVERLAY_SPRITE* sprite, char* surface)
+int d2_DrawAnimatedSprite(void* spriteArg, char* surface)
 {
+	OVERLAY_SPRITE* sprite = (OVERLAY_SPRITE*) spriteArg;
 	float elapsed;
 	float alpha;
-	float size;
 	int x;
 	int y;
 	int unlocked;
-	int bottom;
 
 	unlocked = 0;
 	elapsed = (float) (unsigned int) (tb_TimerTicks - sprite->start_tick);
@@ -58,8 +57,7 @@ void d2_DrawAnimatedSprite(OVERLAY_SPRITE* sprite, char* surface)
 		d2_UnlockSurface(surface);
 		unlocked = 1;
 	}
-	size = (float) *(unsigned int*) (sprite->texture + 0x74);
-	d3_DrawRotatedTextureQuad(sprite->texture, x, y, 0, sprite->width / size, sprite->height / size, alpha);
+	d3_DrawRotatedTextureQuad(sprite->texture, x, y, 0, (float) sprite->width / *(unsigned int*) (sprite->texture + 0x74), (float) sprite->height / *(unsigned int*) (sprite->texture + 0x74), alpha);
 	if (unlocked) {
 		d2_LockSurface(surface);
 	}
@@ -70,9 +68,8 @@ void d2_DrawAnimatedSprite(OVERLAY_SPRITE* sprite, char* surface)
 		if (sprite->y < d2_DirtyMaxY) {
 			d2_AddDirtyRect(d2_DirtyMinX, sprite->y, d2_ViewportWidth - d2_DirtyMinX, d2_DirtyMaxY - sprite->y);
 		}
-		bottom = sprite->y + sprite->height;
-		if (bottom > d2_DirtyMinY) {
-			d2_AddDirtyRect(d2_DirtyMinX, d2_DirtyMinY, d2_ViewportWidth - d2_DirtyMinX, bottom - d2_DirtyMinY);
+		if (sprite->y + sprite->height > d2_DirtyMinY) {
+			d2_AddDirtyRect(d2_DirtyMinX, d2_DirtyMinY, d2_ViewportWidth - d2_DirtyMinX, sprite->y + sprite->height - d2_DirtyMinY);
 		}
 		d2_ReleaseOverlaySprite(sprite);
 	}
@@ -83,9 +80,8 @@ void d2_DrawAnimatedSprite(OVERLAY_SPRITE* sprite, char* surface)
 		if (sprite->x + sprite->width > d2_DirtyMinX) {
 			d2_AddDirtyRect(d2_DirtyMinX, 0, d2_ViewportWidth - d2_DirtyMinX, d2_ScreenHeight);
 		}
-		bottom = sprite->y + sprite->height;
-		if (bottom > d2_DirtyMinY) {
-			d2_AddDirtyRect(0, d2_DirtyMinY, d2_ViewportWidth, bottom - d2_DirtyMinY);
+		if (sprite->y + sprite->height > d2_DirtyMinY) {
+			d2_AddDirtyRect(0, d2_DirtyMinY, d2_ViewportWidth, sprite->y + sprite->height - d2_DirtyMinY);
 		}
 		sprite->last_tick = tb_TimerTicks;
 	}

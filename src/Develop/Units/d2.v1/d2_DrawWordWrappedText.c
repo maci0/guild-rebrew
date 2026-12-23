@@ -26,24 +26,29 @@ int d2_DrawBankSpriteColored(int x, int y, int surface, void* font, int c);
 #ifdef REBREW_GOLD
 /* Gold draws from the older shape bank: other record offsets and draw calls. */
 #define WRAP_FONT_HEIGHT 0x2e
-#define WRAP_DRAW_COLORED ((int (*)(int, int, int, void*, int)) shp_ShowShapeFromBankWithMode)
+#define WRAP_FRAME unsigned char
+#define WRAP_LENGTH(s) strlen(s)
+#define WRAP_DRAW_COLORED shp_ShowShapeFromBankWithMode
+#define WRAP_DRAW_PLAIN ((int (*)(int, int, int, void*, unsigned char)) d2_DrawSpriteFromSet)
 #define WRAP_GLYPH_OVERLAP(glyph) (*(unsigned short*) ((char*) (glyph) + 0x16))
 #define WRAP_GLYPH_ADVANCE(glyph) (*(unsigned short*) ((char*) (glyph) + 0x1a))
 #define WRAP_GET_GLYPH(bank, c) ((D2_SHAPE_ENTRY*) d2_GetResourceBankEntry(bank, c))
 char* d2_GetResourceBankEntry(char* bank, unsigned short c);
 char d3_DrawRotatedTextureQuad(char* texture, int x, int y, int a4, float sx, float sy, float alpha);
-int shp_ShowShapeFromBankMode2(int x, int y, int surface, void* bank, int c);
-int shp_ShowShapeFromBankWithMode(int x, int y, int surface, void* bank, int c);
+int shp_ShowShapeFromBankMode2(int x, int y, int surface, void* bank, unsigned char c);
+int shp_ShowShapeFromBankWithMode(int x, int y, int surface, void* bank, unsigned char c);
 int d2_UnlockSurface(int surface);
 int d2_LockSurface(int surface);
 #else
 #define WRAP_FONT_HEIGHT 8
+#define WRAP_FRAME int
+#define WRAP_LENGTH(s) ((int) strlen(s))
 #define WRAP_DRAW_COLORED d2_DrawBankSpriteColored
+#define WRAP_DRAW_PLAIN d2_DrawSpriteFromSet
 #define WRAP_GLYPH_OVERLAP(glyph) ((glyph)->f_11)
 #define WRAP_GLYPH_ADVANCE(glyph) ((glyph)->f_15)
 #define WRAP_GET_GLYPH d2_GetBankEntry
 #endif
-
 /* ADDRESS: GOLDTL 0x0046bd20 */
 /* ADDRESS: GOLDDETL 0x0045f3a0 */
 /* ADDRESS: GOLD 0x0046f190 */
@@ -75,7 +80,7 @@ int d2_DrawWordWrappedText(int x, int y, int width, int height, int surface, int
 	int bg_height;
 	int visible;
 	unsigned char c;
-	int (*draw)(int, int, int, void*, int);
+	int (*draw)(int, int, int, void*, WRAP_FRAME);
 
 	origin_x = x;
 	origin_y = y;
@@ -92,21 +97,22 @@ int d2_DrawWordWrappedText(int x, int y, int width, int height, int surface, int
 	if (surface && (flags & 0xa0)) {
 		visible = 1;
 #ifdef REBREW_GOLD
-		if (flags & 0x100) {
-			bg_height = height;
-			bg_width = x;
-			bg_y = y;
-			bg_x = width;
-		}
-		else
+		if (!(flags & 0x100)) {
 #endif
-		{
 			d2_DrawWordWrappedText(x, y, width, height, 0, text_address, flags);
 			bg_x = d2_LastTextWidth - d2_LastTextMinX + x;
 			bg_width = d2_LastTextMinX;
 			bg_height = d2_LastTextHeight;
 			bg_y = d2_LastTextMinY;
+#ifdef REBREW_GOLD
 		}
+		else {
+			bg_x = width;
+			bg_height = height;
+			bg_width = x;
+			bg_y = y;
+		}
+#endif
 		if (flags & 0x80) {
 			if (bg_width + bg_x > d2_ViewportWidth) {
 				bg_width = d2_ViewportWidth - bg_x;
@@ -158,7 +164,7 @@ int d2_DrawWordWrappedText(int x, int y, int width, int height, int surface, int
 	word_count = 0;
 	draw = WRAP_DRAW_COLORED;
 	if (!(flags & 0x40)) {
-		draw = d2_DrawSpriteFromSet;
+		draw = WRAP_DRAW_PLAIN;
 	}
 	text = (char*) text_address;
 	length = strlen(text);
@@ -253,7 +259,7 @@ int d2_DrawWordWrappedText(int x, int y, int width, int height, int surface, int
 					d2_LastTextMinX = draw_x;
 				}
 				for (i = 0; i < word_count; i++) {
-					for (j = 0; j < (int) strlen(words[i]); j++) {
+					for (j = 0; j < WRAP_LENGTH(words[i]); j++) {
 						c = words[i][j];
 						if (c != '~') {
 							glyph = WRAP_GET_GLYPH(d2_CurrentFontBank, c);

@@ -32,6 +32,7 @@ void d3_RemoveSkyLayer(char* owner, char* n)
 
 void* m_alloc(int, int);
 
+/* ADDRESS: GOLD 0x0045d870 */
 /* ADDRESS: GOLDDE 0x0045d880 */
 void* d3_CreateSkyLayer(
 	char* owner,
@@ -47,7 +48,6 @@ void* d3_CreateSkyLayer(
 	unsigned int* node;
 	SCENE_RESOURCE* tex;
 	char* cur;
-	char* next;
 
 	node = 0;
 	if (owner != 0 && texName != 0) {
@@ -70,19 +70,15 @@ void* d3_CreateSkyLayer(
 			}
 			if (prepend == 0) {
 				node[10] = 0;
-				cur = *(char**) (owner + 0xac0);
-				if (cur != 0) {
-					next = *(char**) (cur + 0x28);
-					if (next != 0) {
-						do {
-							cur = next;
-							next = *(char**) (cur + 0x28);
-						} while (next != 0);
-					}
-					*(unsigned int**) (cur + 0x28) = node;
+				if (*(char**) (owner + 0xac0) == 0) {
+					*(unsigned int**) (owner + 0xac0) = node;
 				}
 				else {
-					*(unsigned int**) (owner + 0xac0) = node;
+					cur = *(char**) (owner + 0xac0);
+					while (*(char**) (cur + 0x28) != 0) {
+						cur = *(char**) (cur + 0x28);
+					}
+					*(unsigned int**) (cur + 0x28) = node;
 				}
 			}
 			else {

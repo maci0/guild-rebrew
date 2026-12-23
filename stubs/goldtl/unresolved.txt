@@ -15926,3 +15926,15 @@ DINPUT.lib(dilib2.obj) : error LNK2001: unresolved external symbol _GUID_Key
 DINPUT.lib(dilib1.obj) : error LNK2001: unresolved external symbol _GUID_ZAxis
 DINPUT.lib(dilib1.obj) : error LNK2001: unresolved external symbol _GUID_YAxis
 DINPUT.lib(dilib1.obj) : error LNK2001: unresolved external symbol _GUID_XAxis
+command.c.obj : error LNK2001: unresolved external symbol _g_5edc10
+d2_ShowRoutingChooseGoodDialog.c.obj : error LNK2001: unresolved external symbol _g_90d520
+d2_UpdateSceneTooltip.c.obj : error LNK2001: unresolved external symbol _d2_SceneTooltipEntityId
+d2_UpdateSceneTooltip.c.obj : error LNK2001: unresolved external symbol _d2_SceneTooltipVisible
+d2_UpdateSceneTooltip.c.obj : error LNK2001: unresolved external symbol _d2_SceneTooltipWindowId
+d2_UpdateSceneTooltip.c.obj : error LNK2001: unresolved external symbol _d2_TooltipHoveredObject
+d2_UpdateSceneTooltip.c.obj : error LNK2001: unresolved external symbol _g_1038144
+d2_UpdateSceneTooltip.c.obj : error LNK2001: unresolved external symbol _g_7746ac
+d3_UpdateMouseDragCamera.c.obj : error LNK2001: unresolved external symbol _g_773e04
+lc_GebaeudeAusrichten.c.obj : error LNK2001: unresolved external symbol _g_14ab2d0
+lc_GebaeudeAusrichten.c.obj : error LNK2001: unresolved external symbol _g_14ab2e0
+lc_GebaeudeAusrichten.c.obj : error LNK2001: unresolved external symbol _g_14ab2e4

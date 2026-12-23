@@ -1,8 +1,5 @@
-extern int d3_ScreenHeight;
 extern int d3_ScreenWidth;
-extern float d3_ProjectionDist;
-extern float d3_ViewportCenterX;
-extern float d3_ViewportCenterY;
+extern int d3_ScreenHeight;
 
 typedef struct {
 	int p0;
@@ -55,8 +52,8 @@ typedef struct {
 	char found;
 	char pad85[3];
 } D3_TEXTURE_CORNER_BOUNDS;
-
 /* ADDRESS: GOLDDE 0x00448c20 */
+/* ADDRESS: GOLD 0x00448c20 */
 char d3_CollectPolyScreenCorners(char* node, D3_TEXTURE_CORNER_BOUNDS* out)
 {
 	int result;
@@ -72,7 +69,6 @@ char d3_CollectPolyScreenCorners(char* node, D3_TEXTURE_CORNER_BOUNDS* out)
 	int k;
 	int x;
 	int y;
-	volatile int saved;
 
 	obj = *(char**) (node + 0x1cc);
 	if (obj == 0) {
@@ -83,7 +79,6 @@ char d3_CollectPolyScreenCorners(char* node, D3_TEXTURE_CORNER_BOUNDS* out)
 	texs = *(int**) (obj + 0x14);
 	count = *(int*) (mesh + 0x1e0);
 	target = out_local->target_tex;
-	saved = target;
 	for (i = 0; i < count; i++) {
 		if (texs[i] == target) {
 			break;
@@ -132,8 +127,7 @@ char d3_CollectPolyScreenCorners(char* node, D3_TEXTURE_CORNER_BOUNDS* out)
 					out_local->bottomLeftVertex[1] = poly->verts[k]->p1;
 					out_local->bottomLeftVertex[2] = poly->verts[k]->p2;
 				}
-				if (d3_ScreenHeight - y - x + d3_ScreenWidth - 2 <
-					d3_ScreenHeight - out_local->br_y - out_local->br_x + d3_ScreenWidth - 2) {
+				if ((d3_ScreenHeight - y - x) + d3_ScreenWidth - 2 < (d3_ScreenHeight - out_local->br_y - out_local->br_x) + d3_ScreenWidth - 2) {
 					out_local->br_x = x;
 					out_local->br_y = y;
 					out_local->bottomRightUv[0] = poly->uv[k].u;
@@ -143,15 +137,9 @@ char d3_CollectPolyScreenCorners(char* node, D3_TEXTURE_CORNER_BOUNDS* out)
 					out_local->bottomRightVertex[2] = poly->verts[k]->p2;
 				}
 			}
-			target = saved;
 		}
 	}
 	result = 1;
 done:
 	return result;
 }
-
-#include <math.h>
-char d3_VisitSceneObjects(char* scene, char* node, unsigned int flags, char (*callback)(char*, void*), void* context);
-
-extern char* d3_ActiveScene;

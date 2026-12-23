@@ -19,6 +19,25 @@ void cm_RequestChangeAttribute(void);
 void cm_RequestChangeBits(int, int, int, int, int);
 void he_PostEntityMessage(int, int, char*, int, int, int);
 
+typedef struct {
+	int h;
+	unsigned char type;
+	char p5[3];
+	int id;
+	int target;
+	char p10[0x18];
+	int y28;
+	int y2c;
+	int y30;
+	short s34;
+	char x36;
+	char p37[0x21];
+	int i58;
+	char p5c[0x12];
+	short s6e;
+	char p70[0x88];
+} Msg;
+
 __inline static void fill0_5dc5e0(char* dst, int size)
 {
 	char* d;
@@ -70,7 +89,9 @@ __inline static void fill0_5dc5e0(char* dst, int size)
 /* ADDRESS: GOLDDE 0x005cff70 */
 int gm_UseSmokeOrUnkendunkEffect(char* entity, int* target)
 {
-	char buf[0xf8];
+	int set[0x14];
+	char name[0x100];
+	char text[0x800];
 	char* pkt;
 	unsigned int ent;
 	char kind;
@@ -78,9 +99,6 @@ int gm_UseSmokeOrUnkendunkEffect(char* entity, int* target)
 
 	res = 0;
 	if (entity[2] == 6) {
-		int set[0x14];
-		char name[0x100];
-
 		memset(set, 0, sizeof(set));
 		memset(&set[7], 0xff, 0x20);
 		io_FormatTextBuffer(name, 0x9b);
@@ -90,73 +108,91 @@ int gm_UseSmokeOrUnkendunkEffect(char* entity, int* target)
 		set[2] = 0xa0744300;
 		set[3] = 1;
 		pkt = (char*) d2_RunCityScrollMapDialog(1, set, name, 0, 0);
-		if (pkt == 0) {
-			goto done;
+		if (pkt != 0) {
+			Msg msg;
+
+			fill0_5dc5e0((char*) &msg, sizeof(msg));
+			msg.id = *(int*) (entity + 4);
+			msg.y28 = gm_GameTime;
+			msg.y2c = gm_GameTimeHour;
+			msg.y30 = gm_GameTimeSliceDword;
+			msg.type = 0x76;
+			msg.target = -1;
+			msg.s34 = gm_GameTimeTailWord;
+			msg.x36 = 0xa;
+			msg.i58 = ((BUILDING_RECORD*) pkt)->entity_id.s32;
+			msg.s6e = 0x178;
+			cm_SendCopyEntityData((char*) &msg);
+			fill0_5dc5e0((char*) &msg, sizeof(msg));
+			msg.id = *(int*) (entity + 4);
+			msg.y28 = gm_GameTime;
+			msg.y2c = gm_GameTimeHour;
+			msg.y30 = gm_GameTimeSliceDword;
+			msg.type = 0x77;
+			msg.target = -1;
+			msg.s34 = gm_GameTimeTailWord;
+			msg.x36 = 1;
+			msg.i58 = ((BUILDING_RECORD*) pkt)->entity_id.s32;
+			cm_SendCopyEntityData((char*) &msg);
+		cm_BeginPacketFieldDelta((char*) *target, *(int*) (*target + 2));
+		cm_AppendPacketFieldDelta(4, 1, (char*) *target + 0x25 - cm_PacketDeltaBase, pkt + 1);
+		cm_RequestChangeAttribute();
+		cm_RequestChangeBits(((BUILDING_RECORD*) pkt)->entity_id.s32, 0x5a, 2, 0x20, 0);
+		if (((BUILDING_RECORD*) pkt)->slot_index.u16 != 0xffff) {
+			ent = ((BUILDING_RECORD*) pkt)->slot_index.u16;
+			kind = gm_SlotTableKindView[ent * 0x21c];
+			if (kind == 6 || kind == 7) {
+				io_FormatTextBuffer(text, 0xff2, pkt);
+				ent = ((BUILDING_RECORD*) pkt)->slot_index.u16;
+				he_PostEntityMessage(*(int*) (&gm_EntityIdField[ent * 0x87]), -1, text, 0, 0x5fb, 0);
+			}
 		}
-		fill0_5dc5e0(buf, 0xf8);
-		((HE_MESSAGE_HEADER*) buf)->f_8.s32 = *(int*) (entity + 4);
-		((HE_MESSAGE_HEADER*) buf)->game_time = gm_GameTime;
-		((HE_MESSAGE_HEADER*) buf)->game_time_hour.s32 = gm_GameTimeHour;
-		((HE_MESSAGE_HEADER*) buf)->game_time_slice = gm_GameTimeSliceDword;
-		*(int*) (buf + 0x58) = ((BUILDING_RECORD*) pkt)->entity_id.s32;
-		((HE_MESSAGE_HEADER*) buf)->f_c.s32 = -1;
-		((HE_MESSAGE_HEADER*) buf)->game_time_tail.u16 = gm_GameTimeTailWord;
-		buf[0x36] = 0x0a;
-		buf[4] = 0x76;
-		*(unsigned short*) (buf + 0x6e) = 0x178;
-		cm_SendCopyEntityData(buf);
-		fill0_5dc5e0(buf, 0xf8);
+		res = 1;
+		}
 	}
 	else {
 		pkt = (char*) gm_StartFilteredEntitySearch(1, 1, target[1]);
-		if (pkt == 0) {
-			goto done;
-		}
-		fill0_5dc5e0(buf, 0xf8);
-		((HE_MESSAGE_HEADER*) buf)->game_time = gm_GameTime;
-		((HE_MESSAGE_HEADER*) buf)->f_8.s32 = *(int*) (entity + 4);
-		((HE_MESSAGE_HEADER*) buf)->game_time_slice = gm_GameTimeSliceDword;
-		((HE_MESSAGE_HEADER*) buf)->game_time_hour.s32 = gm_GameTimeHour;
-		buf[4] = 0x76;
-		((HE_MESSAGE_HEADER*) buf)->f_c.s32 = -1;
-		((HE_MESSAGE_HEADER*) buf)->game_time_tail.u16 = gm_GameTimeTailWord;
-		buf[0x36] = 0x0a;
-		*(int*) (buf + 0x58) = ((BUILDING_RECORD*) pkt)->entity_id.s32;
-		*(unsigned short*) (buf + 0x6e) = 0x178;
-		cm_SendCopyEntityData(buf);
-		fill0_5dc5e0(buf, 0xf8);
-	}
+		if (pkt != 0) {
+			Msg msg;
 
-	((HE_MESSAGE_HEADER*) buf)->game_time = gm_GameTime;
-	((HE_MESSAGE_HEADER*) buf)->f_8.s32 = *(int*) (entity + 4);
-	((HE_MESSAGE_HEADER*) buf)->game_time_hour.s32 = gm_GameTimeHour;
-	((HE_MESSAGE_HEADER*) buf)->game_time_slice = gm_GameTimeSliceDword;
-	buf[4] = 0x77;
-	((HE_MESSAGE_HEADER*) buf)->f_c.s32 = -1;
-	((HE_MESSAGE_HEADER*) buf)->game_time_tail.u16 = gm_GameTimeTailWord;
-	((HE_MESSAGE_HEADER*) buf)->game_time_hour.s32 = gm_GameTimeHour;
-	buf[0x36] = 1;
-	((HE_MESSAGE_HEADER*) buf)->game_time_slice = gm_GameTimeSliceDword;
-	*(int*) (buf + 0x58) = ((BUILDING_RECORD*) pkt)->entity_id.s32;
-	cm_SendCopyEntityData(buf);
-
-	cm_BeginPacketFieldDelta((char*) *target, *(int*) (*target + 2));
-	cm_AppendPacketFieldDelta(4, 1, (char*) *target + 0x25 - cm_PacketDeltaBase, pkt + 1);
-	cm_RequestChangeAttribute();
-	cm_RequestChangeBits(((BUILDING_RECORD*) pkt)->entity_id.s32, 0x5a, 2, 0x20, 0);
-
-	if (((BUILDING_RECORD*) pkt)->slot_index.u16 != 0xffff) {
-		ent = ((BUILDING_RECORD*) pkt)->slot_index.u16;
-		kind = gm_SlotTableKindView[ent * 0x21c];
-		if (kind == 6 || kind == 7) {
-			char text[0x800];
-
-			io_FormatTextBuffer(text, 0xff2, pkt);
+			fill0_5dc5e0((char*) &msg, sizeof(msg));
+			msg.id = *(int*) (entity + 4);
+			msg.y28 = gm_GameTime;
+			msg.y2c = gm_GameTimeHour;
+			msg.y30 = gm_GameTimeSliceDword;
+			msg.type = 0x76;
+			msg.target = -1;
+			msg.s34 = gm_GameTimeTailWord;
+			msg.x36 = 0xa;
+			msg.i58 = ((BUILDING_RECORD*) pkt)->entity_id.s32;
+			msg.s6e = 0x178;
+			cm_SendCopyEntityData((char*) &msg);
+			fill0_5dc5e0((char*) &msg, sizeof(msg));
+			msg.id = *(int*) (entity + 4);
+			msg.y28 = gm_GameTime;
+			msg.y2c = gm_GameTimeHour;
+			msg.y30 = gm_GameTimeSliceDword;
+			msg.type = 0x77;
+			msg.target = -1;
+			msg.s34 = gm_GameTimeTailWord;
+			msg.x36 = 1;
+			msg.i58 = ((BUILDING_RECORD*) pkt)->entity_id.s32;
+			cm_SendCopyEntityData((char*) &msg);
+		cm_BeginPacketFieldDelta((char*) *target, *(int*) (*target + 2));
+		cm_AppendPacketFieldDelta(4, 1, (char*) *target + 0x25 - cm_PacketDeltaBase, pkt + 1);
+		cm_RequestChangeAttribute();
+		cm_RequestChangeBits(((BUILDING_RECORD*) pkt)->entity_id.s32, 0x5a, 2, 0x20, 0);
+		if (((BUILDING_RECORD*) pkt)->slot_index.u16 != 0xffff) {
 			ent = ((BUILDING_RECORD*) pkt)->slot_index.u16;
-			he_PostEntityMessage(*(int*) (&gm_EntityIdField[ent * 0x87]), -1, text, 0, 0x5fb, 0);
+			kind = gm_SlotTableKindView[ent * 0x21c];
+			if (kind == 6 || kind == 7) {
+				io_FormatTextBuffer(text, 0xff2, pkt);
+				ent = ((BUILDING_RECORD*) pkt)->slot_index.u16;
+				he_PostEntityMessage(*(int*) (&gm_EntityIdField[ent * 0x87]), -1, text, 0, 0x5fb, 0);
+			}
+		}
+		res = 1;
 		}
 	}
-	res = 1;
-done:
 	return res;
 }

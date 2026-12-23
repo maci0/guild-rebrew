@@ -39,6 +39,26 @@ void d3_LoadTextureSurface(void* resource, int selector);
 /* ADDRESS: GOLDDE 0x0044abb0 */
 char* rd_object(void* stream, char* parent, unsigned int version, unsigned char resources)
 {
+	/* The flag bytes at object +0x210..+0x212. */
+	typedef struct RD_FLAGS {
+		unsigned char bit_0_0 : 1;
+		unsigned char bit_0_1 : 4;
+		unsigned char bit_0_5 : 1;
+		unsigned char bit_0_6 : 1;
+		unsigned char bit_0_7 : 1;
+		unsigned char bit_1_0 : 1;
+		unsigned char bit_1_1 : 1;
+		unsigned char bit_1_2 : 1;
+		unsigned char bit_1_3 : 1;
+		unsigned char bit_1_4 : 1;
+		unsigned char bit_1_5 : 3;
+		unsigned char bit_2_0 : 2;
+		unsigned char bit_2_2 : 2;
+		unsigned char bit_2_4 : 1;
+		unsigned char bit_2_5 : 1;
+		unsigned char bit_2_6 : 1;
+		unsigned char bit_2_7 : 1;
+	} RD_FLAGS;
 	unsigned char b;
 	unsigned char synthetic_parent;
 	unsigned char marker;
@@ -84,22 +104,20 @@ char* rd_object(void* stream, char* parent, unsigned int version, unsigned char 
 					kind = d3_OBJECT_CAMERA;
 					break;
 				case 3:
+				case 4:
 					kind = d3_OBJECT_MODEL;
 					break;
-				case 4:
+				case 5:
 					kind = 5;
 					break;
-				case 5:
+				case 6:
 					kind = 6;
 					break;
-				case 6:
+				case 7:
 					kind = 7;
 					break;
-				case 7:
+				case 8:
 					kind = 8;
-					break;
-				case 8: /* NOLINT(bugprone-branch-clone): preserve the native switch layout. */
-					kind = 2;
 					break;
 				default:
 					kind = 2;
@@ -126,27 +144,27 @@ char* rd_object(void* stream, char* parent, unsigned int version, unsigned char 
 			case d3_OBJECT_HIDDEN:
 			case d3_OBJECT_MODEL:
 				vfs_ReadByte(stream, &b);
-				object[0x210] = ((object[0x210] & ~0x80) | ((b << 7) & 0x80));
+				((RD_FLAGS*) (object + 0x210))->bit_0_7 = b;
 				vfs_ReadByte(stream, &b);
-				object[0x210] = ((object[0x210] & ~0x20) | ((b << 5) & 0x20));
+				((RD_FLAGS*) (object + 0x210))->bit_0_5 = b;
 				if (version >= 0x3a6c000du) {
 					vfs_ReadByte(stream, &b);
-					object[0x211] = ((object[0x211] & ~0x04) | ((b << 2) & 0x04));
+					((RD_FLAGS*) (object + 0x210))->bit_1_2 = b;
 					if (version >= 0x3a6c00a6u) {
 						vfs_ReadByte(stream, &b);
-						object[0x212] = ((object[0x212] & ~0x0c) | ((b << 2) & 0x0c));
+						((RD_FLAGS*) (object + 0x210))->bit_2_2 = b;
 						if (version <= 0x3a6c00b8u) {
 							object[0x212] = (object[0x212] | ((object[0x212] & 0x04) << 1));
 						}
 						vfs_ReadByte(stream, &b);
-						object[0x212] = ((object[0x212] & ~0x10) | ((b << 4) & 0x10));
+						((RD_FLAGS*) (object + 0x210))->bit_2_4 = b;
 						if (version >= 0x3a6c00b4u) {
 							vfs_ReadByte(stream, &b);
-							object[0x212] = ((object[0x212] & ~0x20) | ((b << 5) & 0x20));
+							((RD_FLAGS*) (object + 0x210))->bit_2_5 = b;
 						}
 						if (version >= 0x3a6c00b9u) {
 							vfs_ReadByte(stream, &b);
-							object[0x212] = ((object[0x212] & ~0x40) | ((b << 6) & 0x40));
+							((RD_FLAGS*) (object + 0x210))->bit_2_6 = b;
 						}
 					}
 				}
@@ -198,7 +216,7 @@ char* rd_object(void* stream, char* parent, unsigned int version, unsigned char 
 				vfs_ReadVec3(stream, object + 0x4c);
 				vfs_ReadVec3(stream, object + 0x84);
 				vfs_ReadByte(stream, &b);
-				object[0x211] = ((object[0x211] & ~0x01) | (b & 0x01));
+				((RD_FLAGS*) (object + 0x210))->bit_1_0 = b;
 				if (b != 0) {
 					vfs_ReadVec3(stream, object + 0x5c);
 					vfs_ReadVec3(stream, object + 0x90);
@@ -213,7 +231,7 @@ char* rd_object(void* stream, char* parent, unsigned int version, unsigned char 
 				break;
 			case 0:
 				vfs_ReadByte(stream, &b);
-				object[0x211] = ((object[0x211] & ~0x01) | (b & 0x01));
+				((RD_FLAGS*) (object + 0x210))->bit_1_0 = b;
 				if (version < 0x3a6c00a0u) {
 					object[0x211] = (object[0x211] | 0x01);
 				}
@@ -227,12 +245,12 @@ char* rd_object(void* stream, char* parent, unsigned int version, unsigned char 
 			case 7:
 			case 8:
 				vfs_ReadByte(stream, &b);
-				object[0x210] = ((object[0x210] & ~0x20) | ((b << 5) & 0x20));
+				((RD_FLAGS*) (object + 0x210))->bit_0_5 = b;
 				if (version >= 0x3a6c00a8u) {
 					count = d3_GetScenePresetCount(version);
 					if (version >= 0x3a6c00a9u) {
 						vfs_ReadByte(stream, &b);
-						object[0x211] = ((object[0x211] & ~0x10) | ((b << 4) & 0x10));
+						((RD_FLAGS*) (object + 0x210))->bit_1_4 = b;
 					}
 					vfs_ReadDword(stream, object + 0x90);
 					vfs_ReadDword(stream, object + 0x94);

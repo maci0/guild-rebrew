@@ -9,28 +9,37 @@ extern float d3_FrameMinDepth;
 /* ADDRESS: GOLDDE 0x004391d0 */
 void d3_UpdateViewFrustum(void)
 {
+	typedef struct FrustumPlaneSet {
+		int count;
+		char flag;
+		char pad05[3];
+		float planes[6][4];
+	} FrustumPlaneSet;
+	extern FrustumPlaneSet g_fc3020[64];
 	double angle_x;
 	double angle_y;
 	double s;
 	double c;
+	float fc;
 	float a[3];
 	float m[16];
 	unsigned int mask;
 	unsigned int bits;
-	unsigned int count;
-	unsigned int plane;
-	unsigned int i;
-	char* entry;
+	int count;
+	int n;
+	FrustumPlaneSet* entry;
 
 	angle_x = atan2((d3_ViewportHalfWidth), (d3_ProjectionDist));
 	(d3_FrustumHalfFovX) = angle_x;
 	s = sin(angle_x);
 	c = cos(angle_x);
-	d3_FrustumPlanes[0] = c;
+	fc = c;
+	d3_FrustumPlanes[0] = fc;
 	d3_FrustumPlanes[1] = 0.0f;
 	d3_FrustumPlanes[2] = s;
 	d3_FrustumPlanes[3] = (-2e-6f);
-	d3_FrustumPlanes[4] = -c;
+	fc = -c;
+	d3_FrustumPlanes[4] = fc;
 	d3_FrustumPlanes[5] = 0.0f;
 	d3_FrustumPlanes[6] = s;
 	d3_FrustumPlanes[7] = 2e-6f;
@@ -39,38 +48,43 @@ void d3_UpdateViewFrustum(void)
 	d3_FrustumPlanes[8] = 0.0f;
 	s = sin(angle_y);
 	c = cos(angle_y);
-	d3_FrustumPlanes[9] = c;
+	fc = c;
+	d3_FrustumPlanes[9] = fc;
 	d3_FrustumPlanes[10] = s;
 	d3_FrustumPlanes[11] = 2e-6f;
 	d3_FrustumPlanes[12] = 0.0f;
-	d3_FrustumPlanes[13] = -c;
+	fc = -c;
+	d3_FrustumPlanes[13] = fc;
 	d3_FrustumPlanes[14] = s;
 	d3_FrustumPlanes[15] = (-2e-6f);
 	a[0] = -angle_y;
 	a[1] = -angle_x;
 	a[2] = 0.0f;
 	d3_BuildEulerRotationMatrix(a, m);
-	d3_FrustumCornerRays[0] = (m[0] + m[4]) * (0.0f) + m[8];
-	d3_FrustumCornerRays[1] = (m[1] + m[5]) * (0.0f) + m[9];
-	d3_FrustumCornerRays[2] = (m[2] + m[6]) * (0.0f) + m[10];
+	d3_FrustumCornerRays[0] = m[0] * 0.0f + m[4] * 0.0f + m[8];
+	d3_FrustumCornerRays[1] = m[1] * 0.0f + m[5] * 0.0f + m[9];
+	d3_FrustumCornerRays[2] = m[2] * 0.0f + m[6] * 0.0f + m[10];
 	a[0] = -angle_y;
 	a[1] = angle_x;
 	a[2] = 0.0f;
 	d3_BuildEulerRotationMatrix(a, m);
-	d3_FrustumCornerRays[4] = (m[0] + m[4]) * (0.0f) + m[8];
-	d3_FrustumCornerRays[5] = (m[1] + m[5]) * (0.0f) + m[9];
-	d3_FrustumCornerRays[6] = (m[2] + m[6]) * (0.0f) + m[10];
+	d3_FrustumCornerRays[4] = m[0] * 0.0f + m[4] * 0.0f + m[8];
+	d3_FrustumCornerRays[5] = m[1] * 0.0f + m[5] * 0.0f + m[9];
+	d3_FrustumCornerRays[6] = m[2] * 0.0f + m[6] * 0.0f + m[10];
 	a[0] = angle_y;
 	a[1] = -angle_x;
 	a[2] = 0.0f;
 	d3_BuildEulerRotationMatrix(a, m);
-	d3_FrustumCornerRays[8] = (m[0] + m[4]) * (0.0f) + m[8];
-	d3_FrustumCornerRays[9] = (m[1] + m[5]) * (0.0f) + m[9];
-	d3_FrustumCornerRays[10] = (m[2] + m[6]) * (0.0f) + m[10];
+	d3_FrustumCornerRays[8] = m[0] * 0.0f + m[4] * 0.0f + m[8];
+	d3_FrustumCornerRays[9] = m[1] * 0.0f + m[5] * 0.0f + m[9];
+	d3_FrustumCornerRays[10] = m[2] * 0.0f + m[6] * 0.0f + m[10];
 	a[0] = angle_y;
 	a[1] = angle_x;
 	a[2] = 0.0f;
 	d3_BuildEulerRotationMatrix(a, m);
+	d3_FrustumCornerRays[12] = m[0] * 0.0f + m[4] * 0.0f + m[8];
+	d3_FrustumCornerRays[13] = m[1] * 0.0f + m[5] * 0.0f + m[9];
+	d3_FrustumCornerRays[14] = m[2] * 0.0f + m[6] * 0.0f + m[10];
 	d3_FrustumCornerRays[16] = 0.0f;
 	d3_FrustumCornerRays[17] = 0.0f;
 	d3_FrustumCornerRays[18] = 1.0f;
@@ -78,32 +92,64 @@ void d3_UpdateViewFrustum(void)
 	d3_FrustumPlanes[17] = 0.0f;
 	d3_FrustumPlanes[18] = 1.0f;
 	d3_FrustumPlanes[19] = (d3_ViewportZNear);
+	fc = -d3_ViewportZFar;
 	d3_FrustumPlanes[20] = 0.0f;
-	d3_FrustumCornerRays[12] = (m[0] + m[4]) * (0.0f) + m[8];
-	d3_FrustumCornerRays[13] = (m[1] + m[5]) * (0.0f) + m[9];
-	d3_FrustumCornerRays[14] = (m[2] + m[6]) * (0.0f) + m[10];
 	d3_FrustumPlanes[21] = 0.0f;
 	d3_FrustumPlanes[22] = -1.0f;
-	d3_FrustumPlanes[23] = -(d3_ViewportZFar);
+	d3_FrustumPlanes[23] = fc;
 
 	for (mask = 0; mask < 64; ++mask) {
-		entry = (char*) 0xfc3020 + mask * 0x68;
+		entry = &g_fc3020[mask];
 		count = 0;
-		for (bits = mask; bits != 0; bits >>= 1) {
+		for (bits = mask; bits > 0; bits >>= 1) {
 			if (bits & 1) {
 				++count;
 			}
 		}
-		*(unsigned int*) entry = count;
-		entry[4] = 0;
-		count = 0;
-		for (plane = 0; plane < 6; ++plane) {
-			if (mask & (1U << plane)) {
-				for (i = 0; i < 4; ++i) {
-					((int*) (entry + 8))[count * 4 + i] = ((int*) d3_FrustumPlanes)[plane * 4 + i];
-				}
-				++count;
-			}
+		entry->count = count;
+		entry->flag = 0;
+		n = 0;
+		if (mask & 1) {
+			entry->planes[n][0] = d3_FrustumPlanes[0];
+			entry->planes[n][1] = d3_FrustumPlanes[1];
+			entry->planes[n][2] = d3_FrustumPlanes[2];
+			entry->planes[n][3] = d3_FrustumPlanes[3];
+			++n;
+		}
+		if (mask & 2) {
+			entry->planes[n][0] = d3_FrustumPlanes[4];
+			entry->planes[n][1] = d3_FrustumPlanes[5];
+			entry->planes[n][2] = d3_FrustumPlanes[6];
+			entry->planes[n][3] = d3_FrustumPlanes[7];
+			++n;
+		}
+		if (mask & 4) {
+			entry->planes[n][0] = d3_FrustumPlanes[8];
+			entry->planes[n][1] = d3_FrustumPlanes[9];
+			entry->planes[n][2] = d3_FrustumPlanes[10];
+			entry->planes[n][3] = d3_FrustumPlanes[11];
+			++n;
+		}
+		if (mask & 8) {
+			entry->planes[n][0] = d3_FrustumPlanes[12];
+			entry->planes[n][1] = d3_FrustumPlanes[13];
+			entry->planes[n][2] = d3_FrustumPlanes[14];
+			entry->planes[n][3] = d3_FrustumPlanes[15];
+			++n;
+		}
+		if (mask & 16) {
+			entry->planes[n][0] = d3_FrustumPlanes[16];
+			entry->planes[n][1] = d3_FrustumPlanes[17];
+			entry->planes[n][2] = d3_FrustumPlanes[18];
+			entry->planes[n][3] = d3_FrustumPlanes[19];
+			++n;
+		}
+		if (mask & 32) {
+			entry->planes[n][0] = d3_FrustumPlanes[20];
+			entry->planes[n][1] = d3_FrustumPlanes[21];
+			entry->planes[n][2] = d3_FrustumPlanes[22];
+			entry->planes[n][3] = d3_FrustumPlanes[23];
+			++n;
 		}
 	}
 }
@@ -182,10 +228,11 @@ unsigned char d3_TestBoxAgainstFrustum(float* p, float* pmin, float* pmax)
 		q = p + 2;
 		for (i = 8; i != 0; --i) {
 			if (!(q[0] > lo)) {
-				lo = q[0];
+				double z = q[0];
+				lo = (float) z;
 			}
-			if (!(hi > q[0])) {
-				hi = q[0];
+			if (!((double) q[0] < hi)) {
+				hi = (double) q[0];
 			}
 			q += 0x14;
 		}
@@ -197,9 +244,7 @@ unsigned char d3_TestBoxAgainstFrustum(float* p, float* pmin, float* pmax)
 		}
 		if (pmax) {
 			*pmax = hi;
-			if (!(*(float*) 0xfc5338 > hi)) {
-				*(float*) 0xfc5338 = hi;
-			}
+			d3_FrameMaxDepth = d3_FrameMaxDepth > hi ? d3_FrameMaxDepth : hi;
 		}
 	}
 	return flags.b;
