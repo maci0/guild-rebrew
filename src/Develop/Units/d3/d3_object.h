@@ -219,7 +219,7 @@ void d3snd_StopObjectVoice(char* sound_obj);
 int CompareVector3WithinTolerance(float* a, float* b, float eps);
 void InitColorTable(void);
 extern int LightingUpdateCount;
-void PrepareFloorWater(char* e);
+void d3_InitSkyLayer(char* textureName);
 void ch_SetLowPolyMode(unsigned char mode);
 void cut_StartSceneCutscene(char* sceneName);
 int cut_UpdateActiveBombs(void);
@@ -343,7 +343,14 @@ void d3_EndCameraAndUiMode(void);
 void d3_EndScenePass(void);
 float d3_EvalHermiteSpline(float p0, float p1, float m0, float m1, float t);
 void d3_FillFlatTriangleRows(int rows);
-void d3_FillWaterRegion(unsigned char* regionen, int breite, int x, int y, int alte_region, int neue_region);
+void d3_FillWaterRegion(
+	unsigned char* regionen,
+	int breite,
+	int x,
+	int y,
+	unsigned char alte_region,
+	unsigned char neue_region
+);
 char* d3_FindEventName(int eventId);
 int d3_FindFreeSceneContext(void);
 char* d3_FindFreeSceneEntry(void);

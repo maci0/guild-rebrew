@@ -88,7 +88,6 @@ int* d3_CreateHardwareTexture(
 		dl = dl ^ al;
 		p[0x17] = 0;
 		dl = dl & 8;
-		p[0x16] = 0;
 		dl = dl ^ al;
 		p[0x15] = 0;
 		((unsigned char*) p)[0x6a] = bl;
@@ -96,6 +95,7 @@ int* d3_CreateHardwareTexture(
 		p[0x10] = 1;
 		p[0x1c] = 0;
 		p[0x14] = -1;
+		p[0x16] = 0;
 		((char*) p)[0x7c] = *(unsigned char*) 0xfe79e8;
 		d3_TextureCount = d3_TextureCount + 1;
 		return p;

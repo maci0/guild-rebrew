@@ -1,5 +1,6 @@
 #include "Develop/Units/d3/d3_floor_gold.h"
 #include "Develop/Units/d3/d3_floor_tl.h"
+#include "Develop/Units/d3/d3_floor_water.h"
 /* ADDRESS: GOLD 0x00441270 */
 /* ADDRESS: GOLDTL 0x0043c140 */
 /* ADDRESS: GOLDDETL 0x00434e00 */
@@ -33,8 +34,6 @@ char d3_IsFloorBlockUniform(int* img, int x, int y, int n)
 
 #include <stdlib.h>
 
-typedef struct Tile Tile;
-void d3_BuildTerrainTileMeshes(Tile*);
 void d3_RebuildFloorMeshes(char*);
 
 /* ADDRESS: GOLDTL 0x0043c2c0 */
@@ -97,7 +96,7 @@ void d3_BuildFloorGeometry(int* floor)
 			}
 		}
 	}
-	PrepareFloorWater((char*) floor);
+	PrepareFloorWater((void*) floor);
 #if defined(REBREW_GOLD)
 	/* Native 441553/44161c: Gold stores its bounds in 0x64-byte tiles. */
 	rec = (unsigned char*) floor + 0x13c;
@@ -146,7 +145,7 @@ void d3_BuildFloorGeometry(int* floor)
 #if !defined(REBREW_GOLD)
 	*(float*) ((char*) floor + 0x802c) = 0.05f;
 	*(float*) ((char*) floor + 0x8030) = 0.25f;
-	d3_BuildTerrainTileMeshes((Tile*) floor);
+	d3_BuildTerrainTileMeshes((D3_FLOOR_TL*) floor);
 	d3_RebuildFloorMeshes((char*) floor);
 	((D3_FLOOR_TL*) floor)->renderFlags |= 1;
 #else

@@ -24,7 +24,7 @@ void d3_SetSkyLayerTransition(int h, int s, int a, float b);
 /* ADDRESS: GOLDTL 0x004e4b60 */
 /* ADDRESS: GOLDDETL 0x004d14e0 */
 /* ADDRESS: GOLDDE 0x004e32f0 */
-void d3_InitSkyLayer(int textureName)
+void d3_InitSkyLayer(char* textureName)
 {
 	D3_SKY_COLOR c;
 
@@ -32,7 +32,7 @@ void d3_InitSkyLayer(int textureName)
 		d3_ActiveSky = d3_CutsceneSkyDome = (int) d3_CreateSky(-2.25f, -0.2f, 600.0f);
 		*(int*) &c = 0;
 		c.b = 0;
-		d3_CutsceneSkyLayer = d3_CreateSkyLayer(d3_CutsceneSkyDome, 0, textureName, c, 3.0f, 0, 0.8f, -0.25f);
+		d3_CutsceneSkyLayer = d3_CreateSkyLayer(d3_CutsceneSkyDome, 0, (int) textureName, c, 3.0f, 0, 0.8f, -0.25f);
 		d3_SetSkyLayerScrollSpeed(d3_CutsceneSkyDome, d3_CutsceneSkyLayer, 0);
 		d3_SetSkyLayerTransition(d3_CutsceneSkyDome, d3_CutsceneSkyLayer, 0xff, 10.0f);
 	}

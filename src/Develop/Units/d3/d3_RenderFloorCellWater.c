@@ -124,8 +124,8 @@ void d3_RenderFloorCellWater(char* o, D3_FLOOR_CELL* cell)
 				   d3_UnitAxisVectors[2] * cell_normal[2] + d3_UnitAxisVectors[1] * cell_normal[1] +
 				   d3_UnitAxisVectors[0] * cell_normal[0]
 			   );
-	((IDev*) cell->vertexBuffer)->v->Lock(cell->vertexBuffer, 0, 0, (void**) &o, 0x2000);
-	water_spans = cell->waterSpanMap;
+	((IDev*) cell->vertexBuffer)->v->Lock((IDev*) cell->vertexBuffer, 0, 0, (void**) &o, 0x2000);
+	water_spans = (char*) cell->waterSpanMap;
 	span_row_field = (int*) (water_spans + 4);
 	span_end_field = (int*) (water_spans + 12);
 	if (*span_row_field >= 0) {
@@ -236,7 +236,7 @@ void d3_RenderFloorCellWater(char* o, D3_FLOOR_CELL* cell)
 			span_row_field = (int*) ((char*) span_end_field - 8);
 		} while (*span_row_field >= 0);
 	}
-	((IDev*) cell->vertexBuffer)->v->Unlock(cell->vertexBuffer);
+	((IDev*) cell->vertexBuffer)->v->Unlock((IDev*) cell->vertexBuffer);
 	row = *(volatile int*) FRAME_FACE_COUNT_VA + cell->waterFaceCount;
 	*(volatile int*) FRAME_FACE_COUNT_VA = row;
 	idx = *(volatile int*) RENDERED_FACE_COUNT_VA + cell->waterFaceCount;
@@ -249,7 +249,7 @@ void d3_RenderFloorCellWater(char* o, D3_FLOOR_CELL* cell)
 	((IDev*) d3_Direct3DDevice8)->v->SetStreamSource(d3_Direct3DDevice8, 0, cell->vertexBuffer, 0x18);
 	((IDev*) d3_Direct3DDevice8)->v->SetIndices(d3_Direct3DDevice8, cell->indexBuffer, 0);
 	for (draw_index = 0; draw_index < cell->waterDrawRecordCount; draw_index++) {
-		material = *(char**) (cell->waterDrawRecords + draw_index * 0x14 + 0x10);
+		material = cell->waterDrawRecords[draw_index].material;
 		texture_record = (char*) ((D3_FLOOR_MATERIAL*) material)->active_texture;
 		d3_SetRenderMaterialState(
 			((D3_FLOOR_MATERIAL*) material)->brightness_base,
@@ -264,10 +264,10 @@ void d3_RenderFloorCellWater(char* o, D3_FLOOR_CELL* cell)
 			->v->DrawIndexedPrimitive(
 				d3_Direct3DDevice8,
 				4,
-				*(int*) (cell->waterDrawRecords + draw_index * 0x14),
-				*(int*) (cell->waterDrawRecords + draw_index * 0x14 + 4),
-				*(int*) (cell->waterDrawRecords + draw_index * 0x14 + 8),
-				*(int*) (cell->waterDrawRecords + draw_index * 0x14 + 0xc)
+				cell->waterDrawRecords[draw_index].first_vertex,
+				cell->waterDrawRecords[draw_index].vertex_count,
+				cell->waterDrawRecords[draw_index].first_index,
+				cell->waterDrawRecords[draw_index].face_count
 			);
 	}
 }

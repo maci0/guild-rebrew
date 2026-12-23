@@ -5540,8 +5540,8 @@ void gm_TransferEntityBuildings(void* fromEntity, void* toEntity)
 						pkt[4] = 0x31;
 						((HE_MESSAGE_HEADER*) pkt)->f_8.s32 = *(int*) (gm_CityEntity + 4);
 						((HE_MESSAGE_HEADER*) pkt)->f_c.s32 = ent->entity_id.s32;
-						*(pos14_7f4c00*) (pkt + 0x28) = *(pos14_7f4c00*) &gm_GameTime;
 						pkt[0x36] = 1;
+						*(pos14_7f4c00*) (pkt + 0x28) = *(pos14_7f4c00*) &gm_GameTime;
 						*(int*) (pkt + 0x58) = *(int*) it;
 						cm_SendCopyEntityData(pkt);
 					}

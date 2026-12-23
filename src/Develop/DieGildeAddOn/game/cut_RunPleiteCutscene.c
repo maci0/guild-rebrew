@@ -24,7 +24,6 @@ extern char g_5438c0[];
 ENTITY_SLOT* gm_LookupEntityRecordById(void* p);
 void msx_StartMusicIfAllowed(char* s);
 void d3_BlendSceneLightingPreset(int a, int b, float f, int c);
-void d3_InitSkyLayer(char* s);
 int evt_StartGfxScript(char* s, char* buf);
 int cut_WaitForTimeoutOrInput(int a, int b, int c);
 void d3snd_QueueSoundIfAllowed(int a, int b, char* s, int c, int d);

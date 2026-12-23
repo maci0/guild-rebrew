@@ -100,9 +100,9 @@ void d3_ReleaseRenderDeviceContext(D3_FLOOR_TL* a)
 		m_FreeTracked((void*) a->lightMask);
 		a->lightMask = 0;
 	}
-	if (a->f_20 != 0) {
-		m_FreeTracked((void*) a->f_20);
-		a->f_20 = 0;
+	if (a->textureCoords != 0) {
+		m_FreeTracked(a->textureCoords);
+		a->textureCoords = 0;
 	}
 	if (a->waterRegions != 0) {
 		for (i = 0; i < a->waterRegionCount; i++) {

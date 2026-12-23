@@ -3,6 +3,13 @@
 #define D3_FLOOR_TL_H
 
 #if !defined(REBREW_GOLD) && !defined(REBREW_SERVER)
+#include "Develop/Units/d3/d3_floor_cell.h"
+
+typedef struct D3_TEXTURE_COORD {
+	float u;
+	float v;
+} D3_TEXTURE_COORD;
+
 #pragma pack(push, 1)
 /* SIZE 0x8038 */
 typedef struct D3_FLOOR_TL {
@@ -17,18 +24,20 @@ typedef struct D3_FLOOR_TL {
 	} heightMap;
 	union { /* +0x014 */
 		int s32;
+		unsigned char* up;
 		void* vp;
 	} textureMap;
 	union { /* +0x018 */
 		int s32;
+		unsigned char* up;
 		void* vp;
 	} waterHeightMap;
-	int lightMask;             /* +0x01c */
-	int f_20;                  /* +0x020 */
-	int f_24;                  /* +0x024 */
-	unsigned char pad_28[0x8]; /* +0x028 */
-	int textureHandles[8];     /* +0x030 */
-	union {                    /* +0x050 */
+	int lightMask;                   /* +0x01c */
+	D3_TEXTURE_COORD* textureCoords; /* +0x020 */
+	unsigned char* subdivision;      /* +0x024 */
+	unsigned char pad_28[0x8];       /* +0x028 */
+	int textureHandles[8];           /* +0x030 */
+	union {                          /* +0x050 */
 		float f32;
 		int s32;
 	} floorOriginX;
@@ -61,7 +70,8 @@ typedef struct D3_FLOOR_TL {
 		int s32;
 	} cellZAxisY;
 	float cellZAxisZ;               /* +0x088 */
-	unsigned char pad_8c[0x7d14];   /* +0x08c */
+	unsigned char pad_8c[0x14];     /* +0x08c */
+	D3_FLOOR_CELL cells[8][8];      /* +0x0a0 */
 	int waterRegions;               /* +0x7da0 */
 	char f_7da4;                    /* +0x7da4 */
 	unsigned char pad_7da5[0x3f];   /* +0x7da5 */
@@ -70,7 +80,8 @@ typedef struct D3_FLOOR_TL {
 	char textureNames[0x200];       /* +0x7e24 */
 	float mediumLodDistance;        /* +0x8024 */
 	float coarseLodDistance;        /* +0x8028 */
-	unsigned char pad_802c[0x8];    /* +0x802c */
+	float textureJitter;            /* +0x802c */
+	float textureStep;              /* +0x8030 */
 	unsigned char waterTextureSlot; /* +0x8034 */
 	unsigned char waterRegionCount; /* +0x8035 */
 	unsigned char renderFlags;      /* +0x8036 */

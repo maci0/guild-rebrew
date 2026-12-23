@@ -37,7 +37,7 @@ typedef struct D3_FLOOR_VERTEX {
 		} c;
 	} diffuse;
 	unsigned int specular;
-	char pad48[4];
+	int f48;
 	unsigned char flags;
 	char pad4d[2];
 	unsigned char fog;

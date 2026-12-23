@@ -163,10 +163,10 @@ L4:
 		d3_CamOrbitDragActive = 0;
 		n = s902 - d3_CamOrbitAnchorY;
 		d3_CamOrbitStartHeightFrac = d3_CamOrbitStartHeightFrac + n * 0.004;
-		d2_MouseRightBoundary = 0x7d00;
+		d3_CamDragLastMouseX = io_PolledCursorState;
 		d3_CamDragLastMouseY = s902;
 		d2_MouseBottomBoundary = 0x7d00;
-		d3_CamDragLastMouseX = io_PolledCursorState;
+		d2_MouseRightBoundary = 0x7d00;
 		io_MouseLeftBound = -0x7d00;
 		d2_MouseTopBoundary = -0x7d00;
 	}

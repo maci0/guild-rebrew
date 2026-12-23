@@ -12,7 +12,6 @@ extern void main_RunGameLoop(int skipBuildingInit);
 
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
 void msx_StartMusicIfAllowed(char* s);
-void d3_InitSkyLayer(char* s);
 void d3_BlendSceneLightingPreset(int a, int b, float f, int c);
 int evt_StartGfxScript(char* s, void* p);
 int cut_WaitForTimeoutOrInput(int a, int b, int c);

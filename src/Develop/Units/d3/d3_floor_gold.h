@@ -22,8 +22,8 @@ typedef struct D3_FLOOR_GOLD {
 		int s32;
 		unsigned char* up;
 	} heightMap;
-	int textureMap; /* +0x014 */
-	union {         /* +0x018 */
+	unsigned char* textureMap; /* +0x014 */
+	union {                    /* +0x018 */
 		int s32;
 		unsigned char* up;
 		void* vp;
@@ -38,6 +38,7 @@ typedef struct D3_FLOOR_GOLD {
 	} lightOffsets;
 	union { /* +0x024 */
 		int s32;
+		unsigned char* up;
 		void* vp;
 	} fullResolutionSubdivision;
 	void* halfResolutionSubdivision;    /* +0x028 */
@@ -54,12 +55,13 @@ typedef struct D3_FLOOR_GOLD {
 		float f32;
 		unsigned int u32;
 	} heightUnitScale;
-	unsigned char pad_c8[0x8];    /* +0x0c8 */
-	float lightRed;               /* +0x0d0 */
-	float lightGreen;             /* +0x0d4 */
-	float lightBlue;              /* +0x0d8 */
-	unsigned char pad_dc[0x1904]; /* +0x0dc */
-	union {                       /* +0x19e0 */
+	unsigned char pad_c8[0x8];   /* +0x0c8 */
+	float lightRed;              /* +0x0d0 */
+	float lightGreen;            /* +0x0d4 */
+	float lightBlue;             /* +0x0d8 */
+	unsigned char pad_dc[0x4];   /* +0x0dc */
+	D3_FLOOR_CHUNK chunks[8][8]; /* +0x0e0 */
+	union {                      /* +0x19e0 */
 		char* p;
 		void* vp;
 	} waterRegions;
@@ -85,6 +87,7 @@ typedef struct D3_FLOOR_GOLD {
 #pragma pack(pop)
 
 typedef char D3_FLOOR_GOLD_size_check[(sizeof(D3_FLOOR_GOLD) == 0x1c78) ? 1 : -1];
+
 #endif
 
 /* The floor's origin and its three axes in view space. */
