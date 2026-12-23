@@ -85,7 +85,7 @@
     "d2_AddWindowTextButton"
    ],
    "doc": "d2_QuickChatLastTick is reset. A checkbox is added for every entity slot of kind 7, preset from d2_ChatFilterChannelFlags.",
-   "src": "d2_RunChatConsole.c:72"
+   "src": "d2_RunChatConsole.c:70"
   },
   {
    "from": "editing",
@@ -99,7 +99,7 @@
     "cm_RequestSendChat"
    ],
    "doc": "The player sends the typed line to the ticked receivers.",
-   "src": "d2_RunChatConsole.c:99"
+   "src": "d2_RunChatConsole.c:97"
   },
   {
    "from": "editing",
@@ -113,21 +113,21 @@
     "cm_RequestSendChat"
    ],
    "doc": "The player sends the typed line with Enter.",
-   "src": "d2_RunChatConsole.c:99"
+   "src": "d2_RunChatConsole.c:97"
   },
   {
    "from": "editing",
    "to": "closed",
    "event": "key-esc",
    "doc": "The player presses Esc to leave the dialog.",
-   "src": "d2_RunChatConsole.c:95"
+   "src": "d2_RunChatConsole.c:93"
   },
   {
    "from": "editing",
    "to": "closed",
    "event": "right-click",
    "doc": "The player right clicks, which dismisses the dialog.",
-   "src": "d2_RunChatConsole.c:95"
+   "src": "d2_RunChatConsole.c:93"
   }
  ],
  "notes": [

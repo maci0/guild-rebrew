@@ -370,7 +370,7 @@ instruction, and edition differences.
 - Unlike most handlers this one does not reset pending_command_id to -1 after the command completed.
 - State 0 treats a still pending spawn command (status 0) like a failed one and goes to state 4.
 - he_ClearDunkleEcke (daily maintenance, he_ClearDunkleEcke.c) removes a corner object whose day stamp (+0x28, written by he_InitDunkleEcke) is more than one day old. It does not touch the action record.
-- +0xb4 is the id of the room of the home building in which the Dunkle Ecke object (0x12c) stands; the informant walks to that room and the quickjump goes there. All three creators fill request +0x60 (record +0xb4) with it: d2_RunDunkleEckeOwnerDialog.c:224 with the context passed to d2_OpenDunkleEcke, which finds the corner object in that context's object list (d2_OpenDunkleEcke.c:13), ai_DispatchDunkleEcke with its third argument (an entity of type 1 inside a building of type 4, ai_RunDunkleEcke), and the debug key in d2_RunWirtshausContactMenu.c:129. Request +0x5c (record +0xb0) is the building.
+- +0xb4 is the id of the room of the home building in which the Dunkle Ecke object (0x12c) stands; the informant walks to that room and the quickjump goes there. All three creators fill request +0x60 (record +0xb4) with it: d2_RunDunkleEckeOwnerDialog.c:225 with the context passed to d2_OpenDunkleEcke, which finds the corner object in that context's object list (d2_OpenDunkleEcke.c:13), ai_DispatchDunkleEcke with its third argument (an entity of type 1 inside a building of type 4, ai_RunDunkleEcke), and the debug key in d2_RunWirtshausContactMenu.c:129. Request +0x5c (record +0xb0) is the building.
 
 ### [Dunkle Ecke evidence and visit counters](machines/actions/action-dunkle-ecke-evidence.md)
 
@@ -1651,7 +1651,7 @@ instruction, and edition differences.
 
 - GOLDTL status is SIZE_MISMATCH. Transitions were read from the GOLDTL decompile at 0x0047d2a0; ai_UpdateEntityFeud.c agrees with it.
 - Field writes go through the packet helpers (begin at 0x004c4510, set 0x004c4570, add 0x004c4670, commit 0x004c5360), so they replicate to network peers.
-- Byte +0x218 (method_eligibility_mask) filters which methods the character may choose: ai_SelectEntityMethod (RELOC, ai_SelectEntityMethod.c:77) and ai_CalculateMatchingMethodEffects (RELOC, line 28) skip a method when (method flags & +0x218) is 0, and ai_SelectBestMethod turns 0 into 1. The method flags come from am_RegisterGameMethods (RELOC): almost every method has bit 1, hostile ones add bits 0x40, 0x80 or 0x100 (Sabotieren 0x1c3, Verpruegeln 0x1c9, Beleidigen 0xc9, Erpressen 0xc9, UseObject (Gemeinheit) 0xc9). So 1 means ordinary behaviour. Byte +0x217 is the character's personal feud mask, drawn at creation from 0x3c, 0x3e, 0x4e, 0x56, 0x58, 0x5c and 0xc2 (gm_CreateCharacterEntity.c:168..268), none with bit 1. On escalation +0x218 takes that mask, so while the feud lasts the character only considers the methods of its own feud style, and when the feud ends or cools down it returns to 1.
+- Byte +0x218 (method_eligibility_mask) filters which methods the character may choose: ai_SelectEntityMethod (RELOC, ai_SelectEntityMethod.c:77) and ai_CalculateMatchingMethodEffects (RELOC, line 28) skip a method when (method flags & +0x218) is 0, and ai_SelectBestMethod turns 0 into 1. The method flags come from am_RegisterGameMethods (RELOC): almost every method has bit 1, hostile ones add bits 0x40, 0x80 or 0x100 (Sabotieren 0x1c3, Verpruegeln 0x1c9, Beleidigen 0xc9, Erpressen 0xc9, UseObject (Gemeinheit) 0xc9). So 1 means ordinary behaviour. Byte +0x217 is the character's personal feud mask, drawn at creation from 0x3c, 0x3e, 0x4e, 0x56, 0x58, 0x5c and 0xc2 (gm_CreateCharacterEntity.c:170..270), none with bit 1. On escalation +0x218 takes that mask, so while the feud lasts the character only considers the methods of its own feud style, and when the feud ends or cools down it returns to 1.
 - The candidate score is delta[candidate][self] (row candidate * 0x300 + self index, 0x0047d372) * (10 - 0.5 * |rank difference|) * 0.1, lower is worse. The rank values come from the function at 0x00508eb0.
 - During the active phase this routine does not raise the counter. ai_RunSelectedMethod (RELOC, ai_RunSelectedMethod.c:47-80, native 0x004957c5..0x00495878) does: when ai_FeudTargetEntity is set and its id equals +0x210 it adds 2 (method ran, current equals saved method), 1 (ran, methods differ) or 3 (no saved method or run returned 0). The active phase therefore lasts until those adds reach the length.
 
@@ -2887,7 +2887,7 @@ instruction, and edition differences.
 
 ### [Cutscene participant reservation (command 0x59)](machines/commands/cm-cutscene-entity-lock.md)
 
-- The server handles the release command 0x58 with cm_ChainNoop, so it never clears field +0x20c. Clients clear it in cut_RemoveCutsceneCommand (command 0x58, GOLDTL 0x004cd500, cut_RemoveCutsceneCommand.c:28) for each participant still holding that cutscene's id. Character creation (gm_CreateCharacterEntity.c:124) and loading saves older than version 0x1003e (loadsave.c:2082) also set -1. At the end of a cutscene cut_ExecuteCutscene (GOLDTL 0x004e5a00) also writes -1 into +0x20c of the participants through cm_SendSetAttribute (command 0x17) at 0x004e6143 and 0x004e6197.
+- The server handles the release command 0x58 with cm_ChainNoop, so it never clears field +0x20c. Clients clear it in cut_RemoveCutsceneCommand (command 0x58, GOLDTL 0x004cd500, cut_RemoveCutsceneCommand.c:28) for each participant still holding that cutscene's id. Character creation (gm_CreateCharacterEntity.c:126) and loading saves older than version 0x1003e (loadsave.c:2082) also set -1. At the end of a cutscene cut_ExecuteCutscene (GOLDTL 0x004e5a00) also writes -1 into +0x20c of the participants through cm_SendSetAttribute (command 0x17) at 0x004e6143 and 0x004e6197.
 - The handler calls the check itself (command.c:7441), so the test also runs outside a group.
 - Client handler: cm_ExCutsceneReady.c (GOLDTL 0x004cd590), not a candidate of this slice.
 
@@ -5320,7 +5320,7 @@ instruction, and edition differences.
 ### [ls_LoadNetworkSaveHeader: host picks a saved network game](machines/loadsave/ls-load-network-save-header.md)
 
 - The result of ls_LoadSavegameHeader is not checked.
-- lb_NetSessionFlags, lb_NetSessionDifficulty, lb_NetSessionMapOrSpeed and lb_NetSessionStartYear (GOLDTL 0x9badc0, 0x9badc4, 0x9badc8, 0x9badcc) are not session settings. Their only reader, d2_RunNetLobbySetup (0x005928b8 to 0x005928e6, d2_RunNetLobbySetup.c:207-214), copies them into the local player's lobby entry when the published slot state is 0x7f, in place of the values it reads from the [Network] section of the ini file: header +0x60 to Beruf (profession, entry +0xb), +0x6c to Geschlecht (gender, +0x10), +0x63 to Glauben (faith, +0x11) and +0x64 minus 0x59a to Wappen (coat of arms, +0xc), together with the saved first and family names. A loaded network game thus re-creates the saved player character in the lobby. The names are inherited and misleading.
+- lb_NetSessionFlags, lb_NetSessionDifficulty, lb_NetSessionMapOrSpeed and lb_NetSessionStartYear (GOLDTL 0x9badc0, 0x9badc4, 0x9badc8, 0x9badcc) are not session settings. Their only reader, d2_RunNetLobbySetup (0x005928b8 to 0x005928e6, d2_RunNetLobbySetup.c:210-217), copies them into the local player's lobby entry when the published slot state is 0x7f, in place of the values it reads from the [Network] section of the ini file: header +0x60 to Beruf (profession, entry +0xb), +0x6c to Geschlecht (gender, +0x10), +0x63 to Glauben (faith, +0x11) and +0x64 minus 0x59a to Wappen (coat of arms, +0xc), together with the saved first and family names. A loaded network game thus re-creates the saved player character in the lobby. The names are inherited and misleading.
 - GOLD 0x00532ae0 and GOLDDETL 0x00520e00 build the same body, status RELOC.
 
 ### [ls_LoadSavegame read sequence](machines/loadsave/ls-load-savegame.md)
@@ -5439,7 +5439,7 @@ instruction, and edition differences.
 
 ### [Ready and game start protocol](machines/lobby/lb-ready-protocol.md)
 
-- The lobby screen d2_RunNetLobbySetup (GOLDTL 0x005926f0, SIZE_MISMATCH, native read at 0x00592c62-0x00592d1b) calls lb_RequestToggleReady in two places and waits for each request with cm_GetCommandStatus and cm_StepCommandQueue. The control whose id is at 0x6a9b90 sends the opposite of the local ready field (0x00592c7b, d2_RunNetLobbySetup.c:321), copies the field into the control and closes the dialog when gm_AreAllMultiplayerReady returns true. The control at 0x6a9b94 first sends not ready when the player is ready (0x00592cf5, line 300) and then opens the player editor (line 307).
+- The lobby screen d2_RunNetLobbySetup (GOLDTL 0x005926f0, SIZE_MISMATCH, native read at 0x00592c62-0x00592d1b) calls lb_RequestToggleReady in two places and waits for each request with cm_GetCommandStatus and cm_StepCommandQueue. The control whose id is at 0x6a9b90 sends the opposite of the local ready field (0x00592c7b, d2_RunNetLobbySetup.c:324), copies the field into the control and closes the dialog when gm_AreAllMultiplayerReady returns true. The control at 0x6a9b94 first sends not ready when the player is ready (0x00592cf5, line 300) and then opens the player editor (line 307).
 - The simulator toggles shown_ready on each accepted round trip. The real value is the one carried in the packet.
 - The reject handler cited for the refusal is the client build of cm_RejectCommand in command.c.
 
@@ -6210,13 +6210,13 @@ instruction, and edition differences.
 
 ### [2D resource cache entry](machines/ui/ui-d2-resource-cache.md)
 
-- d2_Show evicts in a loop while size + d2_ResourceCacheBytes exceeds d2_ResourceCacheLimit and stops when vfs_EvictOldestCacheEntry finds no candidate, so a load can go over the limit (d2_Show.c:39).
+- d2_Show evicts in a loop while size + d2_ResourceCacheBytes exceeds d2_ResourceCacheLimit and stops when vfs_EvictOldestCacheEntry finds no candidate, so a load can go over the limit (d2_Show.c:48).
 - d2_GetResourceData shifts the index by d2_ResourceResolutionTier for entries with flag 2 and, for kinds 5 and 8 with offset 0, loads the linked entry (+0x4c) instead (d2_GetResourceData.c:40).
 - Entry 0 is never evicted: the eviction loop starts at index 1.
 - GOLD vfs_EvictOldestCacheEntry (0x00468790) frees every candidate with m_FreeTracked, without the shape bank branch, and its shutdown loop does the same.
 - Entry layout (VfsEntry, checked against GOLDTL vfs_EvictOldestCacheEntry 0x00465850): +0x30 file offset, +0x34 data, +0x38 size, +0x3c kind, +0x40 reference count, +0x44 flags, +0x48 stamp, +0x4c linked entry. Only d2_AddRefcount (0x00469942, 0x00469957) and d2_SubRefcount (0x004699a3) write the count, and only d2_AddRefcount writes the stamp (scan of the 158 GOLDTL functions that load d2_FileObjTable). Pin bit 0 of +0x44 is set, and bit 1 cleared, by d2_LoadResourceFile for every entry it registers (0x0047351f, 0x0047352f); d2_Open loads every pinned entry with a size at startup (0x00470516). Bit 1 of +0x44 is the resolution tier flag that d2_GetResourceData tests.
 - d2_ReleaseSurfaceGroup, called by d2_FreeAnimTrackList for each surface group, lowers the reference count at +0x48 of every surface of the group and releases a surface at 0, updating d2_TextureMemoryBytes and d2_TextureSurfaceCount.
-- Hazard: eviction and shutdown choose d2_FreeAnimTrackList by kind < 0x10 alone (vfs_ShutdownResources.c:118-119, 252-253), not by whether d2_Show converted the buffer. A shape kind entry left in allocated-unread (file could not be opened, d2_Show.c:61-62) holds raw unread bytes that d2_FreeAnimTrackList then walks as a surface bank.
+- Hazard: eviction and shutdown choose d2_FreeAnimTrackList by kind < 0x10 alone (vfs_ShutdownResources.c:118-119, 252-253), not by whether d2_Show converted the buffer. A shape kind entry left in allocated-unread (file could not be opened, d2_Show.c:70-71) holds raw unread bytes that d2_FreeAnimTrackList then walks as a surface bank.
 
 ### [2D resource reference count](machines/ui/ui-d2-resource-refcount.md)
 
@@ -6748,9 +6748,9 @@ instruction, and edition differences.
 
 ### [Event bar expand toggle](machines/ui/ui-d2-event-bar-toggle.md)
 
-- When selected < 0 the function returns before the event bar block (0x00528de2, d2_RefreshTownView.c:420), so neither the flag nor last_count changes.
+- When selected < 0 the function returns before the event bar block (0x00528de2, d2_RefreshTownView.c:421), so neither the flag nor last_count changes.
 - No other function reads or writes d2_EventBarExpanded or d2_EventBarLastCount.
-- d2_RefreshTownView was SIZE_MISMATCH when this was read, so the transitions were read from native GOLDTL 0x00528ddb-0x00528fb8 (count limit 3 in edi from 0x0052802f). The C at d2_RefreshTownView.c:420-459 has the same logic; native stores last_count only on the relayout path (0x00528f41), where the C stores it on both paths, which gives the same value because the skip path requires an unchanged count.
+- d2_RefreshTownView was SIZE_MISMATCH when this was read, so the transitions were read from native GOLDTL 0x00528ddb-0x00528fb8 (count limit 3 in edi from 0x0052802f). The C at d2_RefreshTownView.c:421-460 has the same logic; native stores last_count only on the relayout path (0x00528f41), where the C stores it on both paths, which gives the same value because the skip path requires an unchanged count.
 
 ### [Fest (feast at the residence) invitation](machines/ui/ui-d2-fest-invitation.md)
 
@@ -7081,7 +7081,7 @@ instruction, and edition differences.
 
 - The click is handled in main_RunFrameLoop (game/main_RunFrameLoop.c:689), see app-hud-button-dispatch.
 - d2_SetHudVisibility and d2_UpdateHudVisibility enable or hide the existing button without changing its id.
-- d2_RefreshTownView was SIZE_MISMATCH when this was read, so the refresh transitions cite native GOLDTL code: rebuild destroy at 0x0052806c (refreshFlags mask 1 tested at 0x00528034), building test at 0x00528a66, create at 0x00528a80-0x00528b6e, help text from 0x00528b74, destroy at 0x00528c3f. The C (d2_RefreshTownView.c:159, 343-376) has the same logic.
+- d2_RefreshTownView was SIZE_MISMATCH when this was read, so the refresh transitions cite native GOLDTL code: rebuild destroy at 0x0052806c (refreshFlags mask 1 tested at 0x00528034), building test at 0x00528a66, create at 0x00528a80-0x00528b6e, help text from 0x00528b74, destroy at 0x00528c3f. The C (d2_RefreshTownView.c:160, 344-377) has the same logic.
 
 ### [HUD click rectangle slots](machines/ui/ui-d2-hud-rect-slots.md)
 
@@ -7242,7 +7242,7 @@ instruction, and edition differences.
 
 - The slot pointer is stored at 0x005d03e4 before the callback test, so the function also returns the last picked slot when a callback is used and the dialog is later closed by a right click.
 - Candidate collection read from native: word rec+0x25 (0x005cff5e), word rec+0x27 if different (0x005cff7c), category 1 or 2 slots with field +0x170 equal to rec (0x005cffde), categories 4 to 9, 11 to 14, 16 and 18 to 22 slots with field +0x16c equal to rec (0x005d004d). The row construction between 0x005d0158 and 0x005d036d was checked by its calls and branches, not every operand.
-- Disabled rows (filter failed but filter word 0 nonzero) stay outside the radio group and get control field +0x5c = 0 (d2_RunLawTargetSelectDialog.c:231). d2_HitTestGui only makes a control current when +0x5c, +0x58, kind 0x41 or the aux field is set, and d2_ProcessMouseInput only sets d2_DialogButtonAction for a control with +0x58 or +0x5c set; d2_CreateElementCore does not set +0x58. So a click on a disabled row produces no button action.
+- Disabled rows (filter failed but filter word 0 nonzero) stay outside the radio group and get control field +0x5c = 0 (d2_RunLawTargetSelectDialog.c:228). d2_HitTestGui only makes a control current when +0x5c, +0x58, kind 0x41 or the aux field is set, and d2_ProcessMouseInput only sets d2_DialogButtonAction for a control with +0x58 or +0x5c set; d2_CreateElementCore does not set +0x58. So a click on a disabled row produces no button action.
 - GOLDDETL 0x005b1930 was read: its 413 instructions equal GOLDTL after masking addresses. GOLD has the same dialog at 0x005c3d00 (1357 bytes, no inventory entry; called from d2_DispatchLawTargetDialog at 0x005c4291) with the same call order, using the GOLD counterparts d2_CenterDialogWindows, d2_AddWindowValueGauge, d2_SetElementEnabled, d2_MoveElement and d2_DestroyForm.
 
 ### [Load network game dialog](machines/ui/ui-d2-load-network-game-dialog.md)
@@ -7793,7 +7793,7 @@ instruction, and edition differences.
 
 - GOLD frees the window slot with d2_DestroyForm instead of d2_DestroyForm.
 - d2_QuickChatLastTick starts at -1 (never).
-- Writers of d2_QuickChatLastTick: cm_ex_handlers.c:67 stamps gm_GameTicks when a chat line arrives, and d2_RunChatConsole.c:71 sets it to 0, so a line read in the console is not shown again in the box afterwards. When d2_LoadForm returns -1 the box stays absent and the load is retried next frame.
+- Writers of d2_QuickChatLastTick: cm_ex_handlers.c:67 stamps gm_GameTicks when a chat line arrives, and d2_RunChatConsole.c:69 sets it to 0, so a line read in the console is not shown again in the box afterwards. When d2_LoadForm returns -1 the box stays absent and the load is retried next frame.
 
 ### [Radio group selection update](machines/ui/ui-radio-group-update.md)
 

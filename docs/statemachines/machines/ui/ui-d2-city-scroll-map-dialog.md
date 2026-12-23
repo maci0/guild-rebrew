@@ -47,15 +47,15 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not open | open |  | Map shown | The game calls the function, which starts this dialog. | `ret = 0` | `d2_InitLandkarteDialog` `d2_BuildCityScrollMap` | `d2_RunCityScrollMapDialog.c:70` |
-| 1 | Map shown | click-special | `(flags & 4) && has_object && has_cb` | Map shown | The map is hidden while the callback runs. | `ret = value` | `d2_SetFormVisibility` `d2_SetSlotVisibility` `cb` | `d2_RunCityScrollMapDialog.c:83` |
-| 2 | Map shown | click-special | `flags & 4` | Returned v | The clicked marker has no target or no callback exists, so the map closes with that result. | `ret = has_object ? value : 0` |  | `d2_RunCityScrollMapDialog.c:91` |
-| 3 | Map shown | click-object | `!(flags & 4) && (flags & 8)` | Returned v | The player picks a building or object on the map. | `ret = value` |  | `d2_RunCityScrollMapDialog.c:101` |
-| 4 | Map shown | click-item | `(flags & 1) && value != 0 && !has_cb` | Returned v | The player picks a list entry and the map closes with it. | `ret = value` |  | `d2_RunCityScrollMapDialog.c:127` |
-| 5 | Map shown | click-item | `(flags & 1) && value != 0` | Map shown | With bit 2 also set the callback is skipped (line 130). | `ret = value` | `d2_SetFormVisibility` `d2_SetSlotVisibility` `cb` | `d2_RunCityScrollMapDialog.c:135` |
-| 6 | Map shown | click-item | `!(flags & 1) && (flags & 2) && law_result != 0 && !has_cb` | Returned v | The nested law dialog produced a target and the map closes with it. | `ret = law_result` | `d2_DispatchLawTargetDialog` | `d2_RunCityScrollMapDialog.c:119` |
-| 7 | Map shown | click-item | `!(flags & 1) && (flags & 2)` | Map shown | The player opens the law target dialog for the entry. The map is hidden while it runs; with a callback the result is kept in v but the callback is not called (line 130). | `ret = law_result` | `d2_SetFormVisibility` `d2_SetSlotVisibility` `d2_DispatchLawTargetDialog` | `d2_RunCityScrollMapDialog.c:119` |
-| 8 | Map shown | right-click |  | Returned v | The player right clicks, which dismisses the dialog. The return value is the current v, which may still hold the result of an earlier callback or law dialog click. |  |  | `d2_RunCityScrollMapDialog.c:73` |
+| 0 | Not open | open |  | Map shown | The game calls the function, which starts this dialog. | `ret = 0` | `d2_InitLandkarteDialog` `d2_BuildCityScrollMap` | `d2_RunCityScrollMapDialog.c:74` |
+| 1 | Map shown | click-special | `(flags & 4) && has_object && has_cb` | Map shown | The map is hidden while the callback runs. | `ret = value` | `d2_SetFormVisibility` `d2_SetSlotVisibility` `cb` | `d2_RunCityScrollMapDialog.c:87` |
+| 2 | Map shown | click-special | `flags & 4` | Returned v | The clicked marker has no target or no callback exists, so the map closes with that result. | `ret = has_object ? value : 0` |  | `d2_RunCityScrollMapDialog.c:95` |
+| 3 | Map shown | click-object | `!(flags & 4) && (flags & 8)` | Returned v | The player picks a building or object on the map. | `ret = value` |  | `d2_RunCityScrollMapDialog.c:105` |
+| 4 | Map shown | click-item | `(flags & 1) && value != 0 && !has_cb` | Returned v | The player picks a list entry and the map closes with it. | `ret = value` |  | `d2_RunCityScrollMapDialog.c:131` |
+| 5 | Map shown | click-item | `(flags & 1) && value != 0` | Map shown | With bit 2 also set the callback is skipped (line 130). | `ret = value` | `d2_SetFormVisibility` `d2_SetSlotVisibility` `cb` | `d2_RunCityScrollMapDialog.c:139` |
+| 6 | Map shown | click-item | `!(flags & 1) && (flags & 2) && law_result != 0 && !has_cb` | Returned v | The nested law dialog produced a target and the map closes with it. | `ret = law_result` | `d2_DispatchLawTargetDialog` | `d2_RunCityScrollMapDialog.c:123` |
+| 7 | Map shown | click-item | `!(flags & 1) && (flags & 2)` | Map shown | The player opens the law target dialog for the entry. The map is hidden while it runs; with a callback the result is kept in v but the callback is not called (line 130). | `ret = law_result` | `d2_SetFormVisibility` `d2_SetSlotVisibility` `d2_DispatchLawTargetDialog` | `d2_RunCityScrollMapDialog.c:123` |
+| 8 | Map shown | right-click |  | Returned v | The player right clicks, which dismisses the dialog. The return value is the current v, which may still hold the result of an earlier callback or law dialog click. |  |  | `d2_RunCityScrollMapDialog.c:77` |
 
 ## Events
 

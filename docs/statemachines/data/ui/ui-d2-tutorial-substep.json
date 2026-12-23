@@ -129,7 +129,7 @@
       "to": "s0",
       "event": "page",
       "src": "0x0057e0a0",
-      "doc": "Every new lesson page starts the counter at 0 (d2_StepTutorialStateMachine.c:76, state 1 case)."
+      "doc": "Every new lesson page starts the counter at 0 (d2_StepTutorialStateMachine.c:79, state 1 case)."
     },
     {
       "from": "*",

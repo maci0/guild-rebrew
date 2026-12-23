@@ -1075,6 +1075,12 @@
     "reason": "Allocates a bitmap element at a screen position and creates and fills its own 16-bit surface from the given pixels."
   },
   {
+    "file": "src/Develop/Units/d2.v1/d2_CreateBitmapElementGold.c",
+    "verdict": "part-of",
+    "machine": "ui-element-lifecycle",
+    "reason": "DirectDraw clients: allocates a bitmap element at a screen position and copies the given 16-bit pixels to its own memory block."
+  },
+  {
     "file": "src/Develop/Units/d2.v1/d2_CreateCannonControls.c",
     "verdict": "part-of",
     "machine": "ui-d2-kanone-ui",

@@ -50,7 +50,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | page |  | 0 start | Every new lesson page starts the counter at 0 (d2_StepTutorialStateMachine.c:76, state 1 case). |  |  | `0x0057e0a0` |
+| 0 | any state | page |  | 0 start | Every new lesson page starts the counter at 0 (d2_StepTutorialStateMachine.c:79, state 1 case). |  |  | `0x0057e0a0` |
 | 1 | any state | build-event | `msg == 0x25 && element == 0x155` | 1 first click | The player used control 0x155, the first step of the build lesson. Any later repeat sets the counter back to 1. | `ret = 1` |  | `d2_CheckTutCh3Cat0aBuildGate.c:14` |
 | 2 | 1 first click | build-event | `msg == 0x24 && category == 0x0a` | 2 second step | The player placed the asked-for building. | `ret = 1` |  | `d2_CheckTutCh3Cat0aBuildGate.c:19` |
 | 3 | 2 second step | build-event | `msg == 0x24 && category == 0x0a` | 2 second step | Another building of the right category keeps the step at 2. | `ret = 1` |  | `d2_CheckTutCh3Cat0aBuildGate.c:19` |

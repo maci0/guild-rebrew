@@ -181,7 +181,7 @@
         "m_FreeTracked"
       ],
       "doc": "Scene teardown frees the table whatever slots are set.",
-      "src": "d3_ClearScene.c:41"
+      "src": "d3_ClearScene.c:45"
     }
   ],
   "notes": [

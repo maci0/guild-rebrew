@@ -119,7 +119,7 @@
     "d2_BuildCityScrollMap"
    ],
    "doc": "The game calls the function, which starts this dialog.",
-   "src": "d2_RunCityScrollMapDialog.c:70"
+   "src": "d2_RunCityScrollMapDialog.c:74"
   },
   {
    "from": "map",
@@ -135,7 +135,7 @@
     "cb"
    ],
    "doc": "The map is hidden while the callback runs.",
-   "src": "d2_RunCityScrollMapDialog.c:83"
+   "src": "d2_RunCityScrollMapDialog.c:87"
   },
   {
    "from": "map",
@@ -146,7 +146,7 @@
     "ret = has_object ? value : 0"
    ],
    "doc": "The clicked marker has no target or no callback exists, so the map closes with that result.",
-   "src": "d2_RunCityScrollMapDialog.c:91"
+   "src": "d2_RunCityScrollMapDialog.c:95"
   },
   {
    "from": "map",
@@ -157,7 +157,7 @@
     "ret = value"
    ],
    "doc": "The player picks a building or object on the map.",
-   "src": "d2_RunCityScrollMapDialog.c:101"
+   "src": "d2_RunCityScrollMapDialog.c:105"
   },
   {
    "from": "map",
@@ -168,7 +168,7 @@
     "ret = value"
    ],
    "doc": "The player picks a list entry and the map closes with it.",
-   "src": "d2_RunCityScrollMapDialog.c:127"
+   "src": "d2_RunCityScrollMapDialog.c:131"
   },
   {
    "from": "map",
@@ -184,7 +184,7 @@
     "cb"
    ],
    "doc": "With bit 2 also set the callback is skipped (line 130).",
-   "src": "d2_RunCityScrollMapDialog.c:135"
+   "src": "d2_RunCityScrollMapDialog.c:139"
   },
   {
    "from": "map",
@@ -198,7 +198,7 @@
     "d2_DispatchLawTargetDialog"
    ],
    "doc": "The nested law dialog produced a target and the map closes with it.",
-   "src": "d2_RunCityScrollMapDialog.c:119"
+   "src": "d2_RunCityScrollMapDialog.c:123"
   },
   {
    "from": "map",
@@ -214,14 +214,14 @@
     "d2_DispatchLawTargetDialog"
    ],
    "doc": "The player opens the law target dialog for the entry. The map is hidden while it runs; with a callback the result is kept in v but the callback is not called (line 130).",
-   "src": "d2_RunCityScrollMapDialog.c:119"
+   "src": "d2_RunCityScrollMapDialog.c:123"
   },
   {
    "from": "map",
    "to": "closed",
    "event": "right-click",
    "doc": "The player right clicks, which dismisses the dialog. The return value is the current v, which may still hold the result of an earlier callback or law dialog click.",
-   "src": "d2_RunCityScrollMapDialog.c:73"
+   "src": "d2_RunCityScrollMapDialog.c:77"
   }
  ],
  "notes": [

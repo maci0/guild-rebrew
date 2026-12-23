@@ -63,21 +63,21 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Entry check | call | `talent >= 5` | Returned: talent index >= 5 | An invalid talent index was passed. |  |  | `d2_RunTalenteDialog.c:93` |
-| 1 | Entry check | call |  | Cost computed | The talent sheet opens and the training price in action points is worked out from the current talent level. | `cost = (value < 0x2a ? 1 : value < 0x54 ? 2 : value < 0x7e ? 4 : value < 0xa8 ? 6 : value < 0xd2 ? 9 : 12) - (privilege ? 1 : 0)` | `gm_CheckPrivilege` `d2_LoadForm` `d2_DrawSegmentedBar` | `d2_RunTalenteDialog.c:106` |
-| 2 | Cost computed | automatic | `training` | Open: training in progress | The character is already training a talent, so the sheet only shows the progress. | `textId = 0x16b3` |  | `d2_RunTalenteDialog.c:149` |
-| 3 | Cost computed | automatic | `value >= 0xfc` | Open: talent at maximum | The talent is at its maximum and cannot be trained further. | `textId = 0x16b2` |  | `d2_RunTalenteDialog.c:152` |
-| 4 | Cost computed | automatic | `points >= cost` | Open: training affordable | The player has enough action points, so training is offered. | `textId = privilege ? 0x16b0 : 0x16b1` |  | `d2_RunTalenteDialog.c:158` |
-| 5 | Cost computed | automatic |  | Open: not enough action points | The player lacks the action points for this training. | `textId = 0x16b4` |  | `d2_RunTalenteDialog.c:200` |
-| 6 | Open: training affordable | btn2 |  | Form destroyed | Charges the cost, sends command 0x60 with the talent index and reports tutorial input 0x2c. | `started = 1` | `cm_RequestModifyHealth` `cm_SendCopyEntityData` `d2_DispatchTutorialInput` `d3_EndCameraAndUiMode` `d2_DestroyForm` | `d2_RunTalenteDialog.c:216` |
-| 7 | Open: training in progress | btn1 |  | Form destroyed | The player closes the sheet. |  | `d3_EndCameraAndUiMode` `d2_DestroyForm` | `d2_RunTalenteDialog.c:232` |
-| 8 | Open: talent at maximum | btn1 |  | Form destroyed | The player closes the sheet. |  | `d3_EndCameraAndUiMode` `d2_DestroyForm` | `d2_RunTalenteDialog.c:232` |
-| 9 | Open: training affordable | btn1 |  | Form destroyed | The player closes the sheet without training. |  | `d3_EndCameraAndUiMode` `d2_DestroyForm` | `d2_RunTalenteDialog.c:232` |
-| 10 | Open: not enough action points | btn1 |  | Form destroyed | The player closes the sheet. |  | `d3_EndCameraAndUiMode` `d2_DestroyForm` | `d2_RunTalenteDialog.c:232` |
-| 11 | Open: training in progress | rmb | `!dragging` | Form destroyed | A right click closes the sheet unless a control is being dragged. |  | `d3_EndCameraAndUiMode` `d2_DestroyForm` | `d2_RunTalenteDialog.c:213` |
-| 12 | Open: talent at maximum | rmb | `!dragging` | Form destroyed | A right click closes the sheet unless a control is being dragged. |  | `d3_EndCameraAndUiMode` `d2_DestroyForm` | `d2_RunTalenteDialog.c:213` |
-| 13 | Open: training affordable | rmb | `!dragging` | Form destroyed | A right click closes the sheet unless a control is being dragged. |  | `d3_EndCameraAndUiMode` `d2_DestroyForm` | `d2_RunTalenteDialog.c:213` |
-| 14 | Open: not enough action points | rmb | `!dragging` | Form destroyed | A right click closes the sheet unless a control is being dragged. |  | `d3_EndCameraAndUiMode` `d2_DestroyForm` | `d2_RunTalenteDialog.c:213` |
+| 0 | Entry check | call | `talent >= 5` | Returned: talent index >= 5 | An invalid talent index was passed. |  |  | `d2_RunTalenteDialog.c:104` |
+| 1 | Entry check | call |  | Cost computed | The talent sheet opens and the training price in action points is worked out from the current talent level. | `cost = (value < 0x2a ? 1 : value < 0x54 ? 2 : value < 0x7e ? 4 : value < 0xa8 ? 6 : value < 0xd2 ? 9 : 12) - (privilege ? 1 : 0)` | `gm_CheckPrivilege` `d2_LoadForm` `d2_DrawSegmentedBar` | `d2_RunTalenteDialog.c:117` |
+| 2 | Cost computed | automatic | `training` | Open: training in progress | The character is already training a talent, so the sheet only shows the progress. | `textId = 0x16b3` |  | `d2_RunTalenteDialog.c:160` |
+| 3 | Cost computed | automatic | `value >= 0xfc` | Open: talent at maximum | The talent is at its maximum and cannot be trained further. | `textId = 0x16b2` |  | `d2_RunTalenteDialog.c:163` |
+| 4 | Cost computed | automatic | `points >= cost` | Open: training affordable | The player has enough action points, so training is offered. | `textId = privilege ? 0x16b0 : 0x16b1` |  | `d2_RunTalenteDialog.c:169` |
+| 5 | Cost computed | automatic |  | Open: not enough action points | The player lacks the action points for this training. | `textId = 0x16b4` |  | `d2_RunTalenteDialog.c:211` |
+| 6 | Open: training affordable | btn2 |  | Form destroyed | Charges the cost, sends command 0x60 with the talent index and reports tutorial input 0x2c. | `started = 1` | `cm_RequestModifyHealth` `cm_SendCopyEntityData` `d2_DispatchTutorialInput` `d3_EndCameraAndUiMode` `d2_DestroyForm` | `d2_RunTalenteDialog.c:227` |
+| 7 | Open: training in progress | btn1 |  | Form destroyed | The player closes the sheet. |  | `d3_EndCameraAndUiMode` `d2_DestroyForm` | `d2_RunTalenteDialog.c:243` |
+| 8 | Open: talent at maximum | btn1 |  | Form destroyed | The player closes the sheet. |  | `d3_EndCameraAndUiMode` `d2_DestroyForm` | `d2_RunTalenteDialog.c:243` |
+| 9 | Open: training affordable | btn1 |  | Form destroyed | The player closes the sheet without training. |  | `d3_EndCameraAndUiMode` `d2_DestroyForm` | `d2_RunTalenteDialog.c:243` |
+| 10 | Open: not enough action points | btn1 |  | Form destroyed | The player closes the sheet. |  | `d3_EndCameraAndUiMode` `d2_DestroyForm` | `d2_RunTalenteDialog.c:243` |
+| 11 | Open: training in progress | rmb | `!dragging` | Form destroyed | A right click closes the sheet unless a control is being dragged. |  | `d3_EndCameraAndUiMode` `d2_DestroyForm` | `d2_RunTalenteDialog.c:224` |
+| 12 | Open: talent at maximum | rmb | `!dragging` | Form destroyed | A right click closes the sheet unless a control is being dragged. |  | `d3_EndCameraAndUiMode` `d2_DestroyForm` | `d2_RunTalenteDialog.c:224` |
+| 13 | Open: training affordable | rmb | `!dragging` | Form destroyed | A right click closes the sheet unless a control is being dragged. |  | `d3_EndCameraAndUiMode` `d2_DestroyForm` | `d2_RunTalenteDialog.c:224` |
+| 14 | Open: not enough action points | rmb | `!dragging` | Form destroyed | A right click closes the sheet unless a control is being dragged. |  | `d3_EndCameraAndUiMode` `d2_DestroyForm` | `d2_RunTalenteDialog.c:224` |
 
 ## Events
 

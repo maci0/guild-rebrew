@@ -1071,7 +1071,7 @@ Game functions cited as the source of a machine.
 | `d2_RunChooseMissionDialogGold` | [Mission choice dialog (GOLD)](machines/ui/ui-d2-choose-mission-dialog-gold.md) | source | RELOC |
 | `d2_RunChooseMissionWarning` | [Mission pick with multiplayer warning](machines/ui/ui-d2-choose-mission-warning.md) | source | RELOC |
 | `d2_RunChooseOpponentsDialog` | [New game: opponent starting bonus](machines/ui/ui-d2-choose-opponents-dialog.md) | source | RELOC |
-| `d2_RunChoosePlayerDialog` | [New game: player data wizard](machines/ui/ui-d2-choose-player-dialog.md) | native | SIZE_MISMATCH |
+| `d2_RunChoosePlayerDialog` | [New game: player data wizard](machines/ui/ui-d2-choose-player-dialog.md) | native | RELOC |
 | `d2_RunChooseRoutingGoodDialog` | [Trade route: choose good](machines/ui/ui-d2-choose-routing-good-dialog.md) | source | RELOC |
 | `d2_RunChooseTalentDialog` | [New game: distribute talent points](machines/ui/ui-d2-choose-talent-dialog.md) | native | SIZE_MISMATCH |
 | `d2_RunChurchSermonDialog` | [Church sermon dialog](machines/ui/ui-d2-church-sermon-dialog.md) | source | RELOC |
