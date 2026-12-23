@@ -38,7 +38,7 @@ void d2_InsertControlAfterWindow(int slot, void* parent);
 int d2_CreateElement(short x, short y, int type);
 /* ADDRESS: GOLD 0x00473340 */
 /* ADDRESS: GOLDDE 0x00473350 */
-int d2_AddWindowImage(int x, int y, int image, int window_id, int context)
+int d2_AddWindowImage(short x, short y, int image, int window_id, int context)
 {
 	GOLD_GUI_WINDOW* window;
 	int element;
@@ -64,9 +64,9 @@ int d2_AddWindowImage(int x, int y, int image, int window_id, int context)
 		*(int*) ((char*) &d2_Controls[element] + 0x38) = *(int*) ((char*) &d2_Controls[window->id] + 0x38);
 		d2_SetElementScale(element, context);
 		window->count++;
-		d2_GetWindowBorderSize((void*) window, &x, &window_id);
-		if ((short) y + d2_Controls[element].f16 > *(int*) ((char*) window + 0x244)) {
-			*(int*) ((char*) window + 0x244) = (short) y + x * 2 + d2_Controls[element].f16;
+		d2_GetWindowBorderSize((void*) window, (int*) &x, &window_id);
+		if (y + d2_Controls[element].f16 > *(int*) ((char*) window + 0x244)) {
+			*(int*) ((char*) window + 0x244) = y + *(int*) &x * 2 + d2_Controls[element].f16;
 		}
 	}
 	return element;

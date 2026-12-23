@@ -3,6 +3,7 @@
 #include <float.h>
 #include "Develop/Units/m_alloc/m_alloc.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_float_to_int.h"
 #include "Develop/Units/d3/d3_object.h"
 /* clang-format on */
 extern double dbl_0_0;
@@ -16,12 +17,11 @@ extern float d3_FloorLightFalloffTable[1024];
 char d3_CollectObjectPointLighting(char* object, char* context)
 {
 	char *mesh, *light, *vertex, *node, *tail, *entry;
-	float delta[3];
+	float delta[4];
 	float range_squared, attenuation, strength, distance_squared;
-	float dot, factor, red, green, blue, maximum;
-	volatile float scaled;
-	volatile int index;
-	char* volatile index_ptr;
+	float dot, factor, maximum;
+	float color[4];
+	int index;
 	int i, count, normals;
 	mesh = *(char**) (object + 0x1cc);
 	if (mesh == 0) {
@@ -62,11 +62,9 @@ char d3_CollectObjectPointLighting(char* object, char* context)
 			if (!(dot < dbl_0_0)) {
 				continue;
 			}
-			index_ptr = (char*) &index;
 			vertex[0x4c] |= 0x80;
-			scaled = dot * (-1023.0f);
-			*(int*) index_ptr = scaled;
-			factor = 1.0f / (distance_squared * attenuation);
+			d3_FloatToInt(&index, dot * -1023.0f);
+			factor = 1.0f / (attenuation * distance_squared);
 			factor *= strength;
 			factor *= 10.0f;
 			factor *= d3_FloorLightFalloffTable[index];
@@ -86,7 +84,7 @@ char d3_CollectObjectPointLighting(char* object, char* context)
 			distance_squared = delta[2] * delta[2] + delta[1] * delta[1] + delta[0] * delta[0];
 			if (distance_squared < range_squared) {
 				vertex[0x4c] |= 0x80;
-				factor = 1.0f / (distance_squared * attenuation);
+				factor = 1.0f / (attenuation * distance_squared);
 				factor *= strength;
 				factor *= 10.0f;
 				++count;
@@ -120,29 +118,29 @@ char d3_CollectObjectPointLighting(char* object, char* context)
 			continue;
 		}
 		*(char**) entry = vertex;
-		red = *(float*) (vertex + 0x30);
-		green = *(float*) (vertex + 0x34);
-		blue = *(float*) (vertex + 0x38);
-		maximum = red;
-		if (green > maximum) {
-			maximum = green;
+		color[0] = *(float*) (vertex + 0x30);
+		color[1] = *(float*) (vertex + 0x34);
+		color[2] = *(float*) (vertex + 0x38);
+		maximum = color[0];
+		if (color[1] > maximum) {
+			maximum = color[1];
 		}
-		if (blue > maximum) {
-			maximum = blue;
+		if (color[2] > maximum) {
+			maximum = color[2];
 		}
 		if (maximum > 255.0f) {
 			factor = 255.0f / maximum;
-			red *= factor;
-			green *= factor;
-			blue *= factor;
+			color[0] *= factor;
+			color[1] *= factor;
+			color[2] *= factor;
 		}
 		if (*(unsigned char*) 0x633450) {
-			entry[6] = (int) red;
-			entry[5] = (int) green;
-			entry[4] = (int) blue;
+			entry[6] = (int) color[0];
+			entry[5] = (int) color[1];
+			entry[4] = (int) color[2];
 		}
 		else {
-			entry[6] = (int) ((blue * 0.11f + green * 0.59f) + red * 0.3f);
+			entry[6] = (int) ((color[2] * 0.11f + color[1] * 0.59f) + color[0] * 0.3f);
 		}
 		entry += 8;
 	}

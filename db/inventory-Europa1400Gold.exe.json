@@ -35179,7 +35179,7 @@
   },
   {
     "va": 5879680,
-    "size": 592,
+    "size": 581,
     "name": "d2_RunBorrowerKrediteDialog",
     "extent_history": [
       {
@@ -35188,6 +35188,13 @@
         "reason": "Rizin full analysis finds a function entry on a code boundary inside this row; split the wrapped span into its owning routine and the hidden entries",
         "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
         "changed_at": "2026-10-23T18:41:27.375148+00:00"
+      },
+      {
+        "old_size": 592,
+        "new_size": 581,
+        "reason": "Last instruction of the function at this address; the rest is padding or the next function",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-23T10:08:49.987652+00:00"
       }
     ]
   },

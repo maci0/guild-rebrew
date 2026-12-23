@@ -137,7 +137,7 @@ extern void d3snd_UpdateVoiceQueue();
 extern void msx_StopOutdoorTrackOnSeason();
 extern void d3_UpdateLightningAndThunder();
 /* takes Lines*; void* keeps this header-free view; caller passes d3_ActiveRain */
-extern void d3_RenderRainLines(void*);
+extern void d3_RenderRainLines();
 extern void d3_UpdateSelectionBoxCharacters();
 extern void d3_UpdateCharacterBoxSelection();
 extern void d3_DrawSelectionBox();

@@ -56,7 +56,11 @@ extern char str_d3t_SnowInfo[];
 extern char str_d3t_SnowFlakeList[];
 extern char str_Schneeflocke[];
 int d3_LoadOrReuseTexture(char* name, LoadFlags style, int flags, int control);
+#ifdef REBREW_GOLD
+void d3_LoadTextureSurface(int texture, int flags);
+#else
 void d3_LoadTextureSurfaceTl(int texture);
+#endif
 
 /* ADDRESS: GOLD 0x004148f0 */
 /* ADDRESS: GOLDDE 0x004148f0 */
@@ -176,7 +180,11 @@ Snow* d3_CreateSnowEffect(int count)
 	flags.b2 |= 2;
 	s->handle = d3_LoadOrReuseTexture(str_Schneeflocke, flags, 0, 0);
 	if (s->handle != 0) {
+#ifdef REBREW_GOLD
+		d3_LoadTextureSurface(s->handle, 0);
+#else
 		d3_LoadTextureSurfaceTl(s->handle);
+#endif
 	}
 	return s;
 }

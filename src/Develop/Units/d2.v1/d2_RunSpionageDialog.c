@@ -9,12 +9,7 @@
 #include "Develop/Units/d3/d3_object.h"
 extern int io_RightButtonReleased;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern int g_14b5e04;
-extern int g_14b5e08;
-extern int g_14b5e0c;
-extern int g_14b5e10;
-extern int g_14b5e14;
-extern int g_14b5e18;
+extern char* txt_TextEntries[];
 
 HE_ACTION_RECORD* he_StartHandlungSearch(int, int, int, int, int);
 HE_ACTION_RECORD* he_fn_Handlung(void);
@@ -41,6 +36,8 @@ void cm_SendTraceEnd(char*);
 void cm_SendCopyEntityData(void*);
 
 /* ADDRESS: GOLDTL 0x005bf580 */
+/* ADDRESS: GOLD 0x005b3c20 */
+/* ADDRESS: GOLDDE 0x005b3ad0 */
 /* ADDRESS: GOLDDETL 0x005a19c0 */
 int d2_RunSpionageDialog(char* rec)
 {
@@ -91,15 +88,26 @@ int d2_RunSpionageDialog(char* rec)
 	d2_SetForm((int) h, 0);
 	d2_InitWindowBounds(d2_CurrentWindowId);
 	d2_SetForm((int) h, 2);
-	row = d2_ShowTxt(0, 3, (char*) g_14b5e18, d2_CurrentWindowId);
+	row = d2_ShowTxt(0, 3, txt_TextEntries[0x42be], d2_CurrentWindowId);
+#if defined(REBREW_GOLD)
+	((D2_CONTROL_GOLD*) d2_Controls)[row].value_05c = 1;
+	((D2_CONTROL_GOLD*) d2_Controls)[row].width = d2_Windows[d2_CurrentWindowId].width;
+#else
 	*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[row].value_06c)) = 1;
 	*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[row].width)) = ((D2_WIN*) d2_Windows)[d2_CurrentWindowId].width;
+#endif
 	d2_SetElementFont(row, 0x54);
 	row2 = d2_AddWindowValueGauge(0x57, 0x14, 0xc8, 0, 0x64, 0x7b, 0x82, d2_CurrentWindowId);
 	d2_SetElementValue(row2, 0, 2, 0, 1);
-	d2_SetValueGaugeStepLabels(row2, 3, g_14b5e0c, g_14b5e10, g_14b5e14);
+	d2_SetValueGaugeStepLabels(
+		row2,
+		3,
+		(int) txt_TextEntries[0x42bb],
+		(int) txt_TextEntries[0x42bc],
+		(int) txt_TextEntries[0x42bd]
+	);
 	d2_SetForm((int) h, 3);
-	d2_CreateButtonRow(d2_CurrentWindowId, 0, sel, 2, g_14b5e04, g_14b5e08);
+	d2_CreateButtonRow(d2_CurrentWindowId, 0, sel, 2, (int) txt_TextEntries[0x42b9], (int) txt_TextEntries[0x42ba]);
 	while (main_RunFrameLoop((void*) d2_RunSpionageDialog, 0x677c7) != 0) {
 		if (io_RightButtonReleased != 0 || *(unsigned short*) p == 0xffff) {
 			d2_DialogCloseRequested = 1;

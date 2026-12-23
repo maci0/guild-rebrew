@@ -38,6 +38,7 @@ void d2_RunWorldHudLoop(void);
 #define ENTER_BUILDING_HUD ((void*) d2_RunWorldHudLoop)
 
 /* ADDRESS: GOLDTL 0x00526920 */
+/* ADDRESS: GOLD 0x00521990 */
 /* ADDRESS: GOLDDETL 0x0050fbe0 */
 /* ADDRESS: GOLDDE 0x00521960 */
 void d2_EnterBuildingObjekt(char* buildingRecord, int objektId, char* entryText)
@@ -55,13 +56,11 @@ void d2_EnterBuildingObjekt(char* buildingRecord, int objektId, char* entryText)
 	if (d2_InsideBuildingActive != zero) {
 		return;
 	}
-#if !defined(REBREW_GOLDDETL)
-#if !defined(REBREW_GOLDDETL)
-	/* German 0x0050fbe0 has no main_LoopFlags test before gm_LocalPlayerSlot. */
+#if !defined(REBREW_GOLDDETL) && !defined(REBREW_GOLDDE)
+	/* The German clients have no main_LoopFlags test here. */
 	if ((main_LoopFlags & 0x10000) != 0) {
 		return;
 	}
-#endif
 #endif
 	if (gm_LocalPlayerSlot != 0xffff && gm_EntityBlockedField[(int) gm_LocalPlayerSlot * 540] != zero) {
 		row = &((BUILDING_PROTO_VIEW*) lpGebaeudePROT)[(unsigned char) *buildingRecord];

@@ -19,6 +19,26 @@ typedef struct {
 	char pad30[4];
 } CARD_PLAYER_SLOT;
 
+#if defined(REBREW_GOLD)
+/* SIZE 0x3c4 */
+typedef struct {
+	char pad0[8];
+	short w;
+	short h;
+	char padc[0x3b8];
+} D2_CARD_WIN;
+
+/* SIZE 0x2ec */
+typedef struct {
+	char pad0[0x14];
+	short w;
+	char pad16[0x3a];
+	int x60;
+	char pad54[8];
+	int x6c;
+	char pad60[0x28c];
+} D2_CARD_CTL;
+#else
 /* SIZE 0x3cc */
 typedef struct {
 	char pad0[0xc];
@@ -37,6 +57,7 @@ typedef struct {
 	int x6c;
 	char pad70[0x284];
 } D2_CARD_CTL;
+#endif
 
 /* SIZE 0x54 */
 typedef struct {
@@ -59,6 +80,9 @@ extern CARD_PLAYER_SLOT d2_CardGameState[];
 extern Win_1015f40 d2_Windows[0x60];
 extern short g_776658;
 extern int d2_CardSpriteBaseOffset;
+#if defined(REBREW_GOLD)
+extern char* txt_TextEntries[];
+#endif
 
 int io_AppendText(char*, ...);
 /* clang-format off */
@@ -68,6 +92,8 @@ void d2_SetElementFont(int, int);
 int d2_AddElementToWindow(int x, int y, int gfx, int win);
 
 /* ADDRESS: GOLDTL 0x005e7b70 */
+/* ADDRESS: GOLD 0x005daf40 */
+/* ADDRESS: GOLDDE 0x005dadf0 */
 
 /* Lays out one row of the panel: caption, icon, then one button per item. */
 /* ADDRESS: GOLDDETL 0x005c8e20 */

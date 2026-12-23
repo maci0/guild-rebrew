@@ -7,7 +7,7 @@ extern unsigned int d3_ModelDetailMode;
 
 char d3_FormatModelVariantName(char* baseName, int altName, int mode, char* key, char* val);
 void d3_AddObjectDrawData(char*);
-void d3_AttachModelPart(char*, int, char*);
+void d3_AttachModelPart();
 
 /* ADDRESS: GOLD 0x0044c5d0 */
 /* ADDRESS: GOLDDE 0x0044c5d0 */

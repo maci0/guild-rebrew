@@ -19,6 +19,8 @@ extern char d3_QuadtreeLinkPool[];
 
 void m_pool_free(void*, void*);
 
+/* ADDRESS: GOLD 0x004586c0 */
+/* ADDRESS: GOLDDE 0x004586d0 */
 /* ADDRESS: GOLDDETL 0x0044a8b0 */
 char d3_RemoveObjectFromCellTree(char* e, Cell* c)
 {
@@ -58,6 +60,10 @@ char d3_RemoveObjectFromCellTree(char* e, Cell* c)
 			}
 		}
 	}
+#ifdef REBREW_GOLD
+	e[0x213] &= ~4;
+#else
 	e[0x217] &= ~1;
+#endif
 	return 1;
 }

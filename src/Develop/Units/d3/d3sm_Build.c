@@ -49,7 +49,7 @@ void d3_ProjectObjectToSupermap(void);
 void d3_ResampleTerrainSupermap(unsigned char* terrain, int* map);
 void d3_RadixSortRenderEntries(int count, int short_keys);
 void d3_RelabelMatchingCells(int*, int, int);
-int d3_RasterizeHeightTriangle(
+void d3_RasterizeHeightTriangle(
 	float* uvs,
 	unsigned char* depths,
 	int heights,

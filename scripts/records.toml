@@ -1114,6 +1114,7 @@ seed_params = [
 "0x34" = "positionY"
 "0x38" = "positionZ"
 
+# Do not regenerate the header with --apply: its Gold padding (fields 8 bytes lower) is kept by hand.
 [records.d3_particle_emitter]
 seed_locals = ["d3_UpdateDriftEmitter:emitter"]
 access_views = true

@@ -9,7 +9,7 @@ extern char* d3_ModelListTail;
 
 char* d3_AppendVfsAssetPath(char* s, char* sub);
 void d3_LoadTextureSet(char* name, int* a, int* b, int* c);
-char* d3_LoadAGF(char* buf, char* name, int a, int b, int c);
+char* d3_LoadAGF();
 void m_FreeTracked(int p);
 void d3_ComputeNodeBoundsBox(void);
 

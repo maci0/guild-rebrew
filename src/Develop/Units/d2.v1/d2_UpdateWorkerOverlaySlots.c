@@ -1,3 +1,82 @@
+#if defined(REBREW_GOLD)
+typedef struct D2_CONTROL_GOLD {
+	char pad_000[0x4c];
+	int field_004c;
+	char pad_0050[0x1c0 - 0x50];
+	int field_01c0;
+	char pad_01c4[0x2e8 - 0x1c4];
+	char* field_02e8;
+} D2_CONTROL_GOLD;
+
+extern int g_6f40a0;
+extern char* g_6f40a4[3];
+extern int g_6f40b0[3];
+extern int g_6f40bc[3];
+extern int d2_CurrentWindowId;
+extern int d2_CurrentElementId;
+extern int d2_DialogButtonAction;
+extern char* gm_MarketEntity;
+extern D2_CONTROL_GOLD* d2_Controls;
+extern char* txt_TextEntries[];
+extern char str_empty[];
+
+int d2_AddElementToWindow(short x, short y, int image, int window);
+unsigned short* gm_StartFilteredEntitySearch(int arg_count, ...);
+int gm_EntityAccumulate(void* entity);
+void io_FormatTextBuffer(char* output, int format_selector, ...);
+void d2_SetLabelText(int element, char* text);
+void d2_SetElementFont(int id, int value);
+void d2_SetControlText(int id, char* text);
+void d2_EnterBuildingObjekt(char* buildingRecord, int objektId, char* entryText);
+
+/* ADDRESS: GOLD 0x005aaaf0 */
+/* ADDRESS: GOLDDE 0x005aa9a0 */
+void d2_UpdateWorkerOverlaySlots(char* window_context, char* building)
+{
+	char label_text[512];
+	int cart_index;
+	char* display_entity;
+	int element_id;
+
+	for (cart_index = 0; cart_index < g_6f40a0; cart_index++) {
+		if (*(int*) (g_6f40a4[cart_index] + 0x24) != 0) {
+			display_entity =
+				(char*) gm_StartFilteredEntitySearch(1, 1, *(int*) (*(int*) (g_6f40a4[cart_index] + 0x24) + 0xb4));
+			if (display_entity != 0) {
+				io_FormatTextBuffer(label_text, 0x1a3e, display_entity);
+			}
+		}
+		else {
+			display_entity = (char*) gm_EntityAccumulate(g_6f40a4[cart_index]);
+			if (*display_entity == 'D') {
+				display_entity = gm_MarketEntity;
+			}
+			io_FormatTextBuffer(label_text, 0x1a3f, display_entity);
+		}
+		if (g_6f40bc[cart_index] != -1) {
+			d2_SetLabelText(g_6f40bc[cart_index], label_text);
+			if (building != display_entity && g_6f40b0[cart_index] == -1) {
+				element_id = d2_AddElementToWindow(0, cart_index * 0x78 + 0x5a, 5, d2_CurrentWindowId);
+				g_6f40b0[cart_index] = element_id;
+				d2_Controls[element_id].field_004c = 1;
+				d2_Controls[g_6f40b0[cart_index]].field_02e8 = display_entity;
+				d2_SetElementFont(g_6f40b0[cart_index], 0x56);
+				d2_Controls[g_6f40b0[cart_index]].field_01c0 = 3;
+			}
+			if (g_6f40b0[cart_index] != -1) {
+				d2_SetControlText(g_6f40b0[cart_index], txt_TextEntries[0x1a3d]);
+			}
+		}
+	}
+	if (window_context[0x270] == 2 && d2_DialogButtonAction == 5) {
+		for (cart_index = 0; cart_index < 3; cart_index++) {
+			if (g_6f40b0[cart_index] != -1 && d2_CurrentElementId == g_6f40b0[cart_index]) {
+				d2_EnterBuildingObjekt(d2_Controls[g_6f40b0[cart_index]].field_02e8, -1, str_empty);
+			}
+		}
+	}
+}
+#else
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int g_14abc14; /* 0x14abc14 */
 
@@ -18,16 +97,6 @@ char* gm_EntityAccumulate(int entity);
 void io_FormatTextBuffer(char* buf, char* fmt, ...);
 void d2_EnterBuildingObjekt(char* buildingRecord, int objektId, char* entryText);
 #include "Develop/Units/d2.v1/d2_gui.h"
-#ifdef REBREW_GOLD
-typedef struct D2_CONTROL_TL {
-	char pad00[0x5c];
-	int value_05c;
-	char pad60[0x1d0 - 0x60];
-	int flags_1d0;
-	char pad1d4[0x2f0 - 0x1d4];
-	void* associated_object;
-} D2_CONTROL_TL;
-#endif
 extern char str_empty[];
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x598930: addresses read from its body (D18) */
 #define ADDR_777CC4 0x720264
@@ -111,3 +180,4 @@ void d2_UpdateWorkerOverlaySlots(int book_window, int current_building)
 		} while ((int) overlay_id_cursor < (int) (D2_WORKER_OVERLAY_STATE.labels));
 	}
 }
+#endif

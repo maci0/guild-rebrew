@@ -46,8 +46,8 @@ void d2_RestoreOwnerDirtyRects(struct D2_DIRTY_OWNER* e)
 	if (!e->f198) {
 		return;
 	}
-	for (i = 0; i < 0x3c00; i += 0x14) {
-		s = (struct D2_DIRTY_SLOT*) (*(unsigned char**) &d2_DirtyRects + i);
+	for (i = 0; i < 0x300; i++) {
+		s = &((struct D2_DIRTY_SLOT*) d2_DirtyRects)[i];
 		if (s->owner == e) {
 			d2_BlitSurfaceToSurface(s->f0, s->f4, s->fc, s->f10, e->background_surface, s->f0, s->f4, e->surface);
 			memset(s, 0, 0x14);

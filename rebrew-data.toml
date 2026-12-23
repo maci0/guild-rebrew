@@ -161984,3 +161984,827 @@ section = ".data"
 kind = "DATA"
 updated_by = "data"
 updated_at = "2026-12-23T08:41:07+00:00"
+
+["GOLD.0x005eb9a8"]
+type = "double"
+name = "dbl_4_0"
+size = 8
+updated_by = "data"
+updated_at = "2026-12-23T10:13:31+00:00"
+
+["GOLD.0x005ed1bc"]
+type = "int"
+name = "d2_CardSpriteBaseOffset"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-23T10:13:31+00:00"
+
+["GOLD.0x005eeb30"]
+type = "float"
+name = "flt_0_1591549"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-23T10:13:31+00:00"
+
+["GOLD.0x00631214"]
+type = "void*"
+name = "dd_WindowClipper"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-23T10:13:31+00:00"
+
+["GOLD.0x00633450"]
+type = "unsigned char"
+name = "g_633450"
+size = 1
+updated_by = "data"
+updated_at = "2026-12-23T10:13:31+00:00"
+
+["GOLD.0x00633454"]
+type = "unsigned int"
+name = "d3_ClipOutputCount"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-23T10:13:31+00:00"
+
+["GOLD.0x00633458"]
+type = "unsigned int"
+name = "d3_ClipInputCount"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-23T10:13:31+00:00"
+
+["GOLD.0x0063345d"]
+type = "unsigned char"
+name = "d3_TexturingDisabled"
+size = 1
+updated_by = "data"
+updated_at = "2026-12-23T10:13:31+00:00"
+
+["GOLD.0x0063346c"]
+type = "int"
+name = "d3_ClippedTriangleCount"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-23T10:13:31+00:00"
+
+["GOLD.0x00633b18"]
+type = "float"
+name = "d3_MorphLightRadius"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-23T10:13:31+00:00"
+
+["GOLD.0x006f2364"]
+type = "int"
+name = "d2_EventBarExpanded"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-23T10:13:31+00:00"
+
+["GOLD.0x006f3500"]
+type = "CARD_PLAYER_SLOT[]"
+name = "d2_CardGameState"
+updated_by = "data"
+updated_at = "2026-12-23T10:13:31+00:00"
+
+["GOLD.0x006f35b8"]
+type = "short"
+name = "g_776658"
+size = 2
+updated_by = "data"
+updated_at = "2026-12-23T10:13:31+00:00"
+
+["GOLD.0x006f40a0"]
+type = "int"
+name = "g_6f40a0"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-23T10:13:31+00:00"
+
+["GOLD.0x006f40a4"]
+type = "char*[3]"
+name = "g_6f40a4"
+size = 12
+updated_by = "data"
+updated_at = "2026-12-23T10:13:31+00:00"
+
+["GOLD.0x006f40b0"]
+type = "int[3]"
+name = "g_6f40b0"
+size = 12
+updated_by = "data"
+updated_at = "2026-12-23T10:13:31+00:00"
+
+["GOLD.0x006f40bc"]
+type = "int[3]"
+name = "g_6f40bc"
+size = 12
+updated_by = "data"
+updated_at = "2026-12-23T10:13:31+00:00"
+
+["GOLD.0x006f5e78"]
+type = "int*"
+name = "d2_LobbyLocalPlayerEntry"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-23T10:13:31+00:00"
+
+["GOLD.0x006f5ea4"]
+type = "int*"
+name = "tp_d3_SceneState"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-23T10:13:31+00:00"
+
+["GOLD.0x0076fa84"]
+type = "char*"
+name = "g_7f3b24"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-23T10:13:31+00:00"
+
+["GOLD.0x00f8a670"]
+type = "char*"
+name = "tp_d2_HoveredControl"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-23T10:13:31+00:00"
+
+["GOLD.0x00fb91e0"]
+type = "char*[8]"
+name = "d3_FlaggedObjects"
+size = 32
+updated_by = "data"
+updated_at = "2026-12-23T10:13:31+00:00"
+
+["GOLD.0x00fb9264"]
+type = "int"
+name = "d3_FlaggedObjectCount"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-23T10:13:31+00:00"
+
+["GOLD.0x00fb926c"]
+type = "int"
+name = "d3_RasterGridRadius"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-23T10:13:31+00:00"
+
+["GOLD.0x00fb9270"]
+type = "int"
+name = "d3_RasterHeightGrid"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-23T10:13:31+00:00"
+
+["GOLD.0x00fbac60"]
+type = "unsigned int[256]"
+name = "d3_FloorBlueTable"
+size = 1024
+updated_by = "data"
+updated_at = "2026-12-23T10:13:31+00:00"
+
+["GOLD.0x00fbb060"]
+type = "unsigned int[256]"
+name = "d3_FloorGreenTable"
+size = 1024
+updated_by = "data"
+updated_at = "2026-12-23T10:13:31+00:00"
+
+["GOLD.0x00fbb460"]
+type = "unsigned int[256]"
+name = "d3_FloorRedTable"
+size = 1024
+updated_by = "data"
+updated_at = "2026-12-23T10:13:31+00:00"
+
+["GOLD.0x00fbb874"]
+type = "int"
+name = "d3_FloorOutputPitch"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-23T10:13:31+00:00"
+
+["GOLD.0x00fbbd10"]
+type = "int"
+name = "d3_FloorSourcePitch"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-23T10:13:31+00:00"
+
+["GOLD.0x00fc0d40"]
+type = "int"
+name = "d3_FloorTexelBytes"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-23T10:13:31+00:00"
+
+["GOLD.0x00fc2560"]
+type = "int"
+name = "d3_FloorWeightPitch"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-23T10:13:31+00:00"
+
+["GOLD.0x00fc26ec"]
+type = "float"
+name = "d3_TriangleOffsetV"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-23T10:13:31+00:00"
+
+["GOLD.0x00fc2940"]
+type = "int"
+name = "d3_RasterRowOffset"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-23T10:13:31+00:00"
+
+["GOLD.0x00fc2dc0"]
+type = "int"
+name = "d3_FrameTextureBytes"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-23T10:13:31+00:00"
+
+["GOLD.0x00fc2de4"]
+type = "int"
+name = "d3_RasterLeftXStep"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-23T10:13:31+00:00"
+
+["GOLD.0x00fc2df8"]
+type = "int"
+name = "d3_RasterRightXStep"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-23T10:13:31+00:00"
+
+["GOLD.0x00fc3020"]
+type = "D3_CLIP_PLANE_SET[64]"
+name = "d3_FrustumPlaneSets"
+size = 6656
+updated_by = "data"
+updated_at = "2026-12-23T10:13:31+00:00"
+
+["GOLD.0x00fc4c60"]
+type = "pointer[2][128]"
+name = "d3_ClipVertexLists"
+size = 1024
+updated_by = "data"
+updated_at = "2026-12-23T10:13:31+00:00"
+
+["GOLD.0x00fc532c"]
+type = "float"
+name = "d3_DepthScale"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-23T10:13:31+00:00"
+
+["GOLD.0x00fc533c"]
+type = "int"
+name = "d3_RasterRightX"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-23T10:13:31+00:00"
+
+["GOLD.0x00fc7b64"]
+type = "float"
+name = "d3_TriangleDepthOffset"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-23T10:13:31+00:00"
+
+["GOLD.0x00fe73ac"]
+type = "float"
+name = "d3_TriangleOffsetU"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-23T10:13:31+00:00"
+
+["GOLD.0x00fe73b8"]
+type = "int"
+name = "d3_RasterSpanZStep"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-23T10:13:31+00:00"
+
+["GOLD.0x00fe75b0"]
+type = "int"
+name = "g_fe75b0"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-23T10:13:31+00:00"
+
+["GOLD.0x00fe75b4"]
+type = "int"
+name = "d3_TextureSwitchCount"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-23T10:13:31+00:00"
+
+["GOLD.0x00fe75e0"]
+type = "function pointer[6]"
+name = "d3_SoftwareRasterizers"
+size = 24
+updated_by = "data"
+updated_at = "2026-12-23T10:13:31+00:00"
+
+["GOLD.0x00fe7671"]
+type = "unsigned char"
+name = "g_fe7671"
+size = 1
+updated_by = "data"
+updated_at = "2026-12-23T10:13:31+00:00"
+
+["GOLD.0x01463570"]
+type = "unsigned char"
+name = "dd_RedBits"
+size = 1
+updated_by = "data"
+updated_at = "2026-12-23T10:13:31+00:00"
+
+["GOLD.0x01463574"]
+type = "HWND"
+name = "dd_Window"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-23T10:13:31+00:00"
+
+["GOLD.0x01463580"]
+type = "unsigned char"
+name = "dd_GreenBits"
+size = 1
+updated_by = "data"
+updated_at = "2026-12-23T10:13:31+00:00"
+
+["GOLD.0x014635a8"]
+type = "unsigned int"
+name = "dd_HalfMaskHigh"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-23T10:13:31+00:00"
+
+["GOLD.0x01464fb8"]
+type = "unsigned int"
+name = "dd_HalfMaskPair"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-23T10:13:31+00:00"
+
+["GOLD.0x01464fbd"]
+type = "unsigned char"
+name = "dd_BlueBits"
+size = 1
+updated_by = "data"
+updated_at = "2026-12-23T10:13:31+00:00"
+
+["GOLD.0x01464fe0"]
+type = "unsigned char[256]"
+name = "dd_GlyphIndexTable"
+size = 256
+updated_by = "data"
+updated_at = "2026-12-23T10:13:31+00:00"
+
+["GOLD.0x014650e0"]
+type = "HBITMAP"
+name = "dd_DibSection"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-23T10:13:31+00:00"
+
+["GOLD.0x00623e98"]
+type = "int"
+name = "d2_EventBarLastCount"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-23T10:13:31+00:00"
+
+["GOLD.0x00624100"]
+type = "char[10]"
+name = "str_02i_02i"
+size = 10
+updated_by = "data"
+updated_at = "2026-12-23T10:13:31+00:00"
+
+["GOLD.0x0062410c"]
+type = "char[10]"
+name = "str_s_A_D_i"
+size = 10
+updated_by = "data"
+updated_at = "2026-12-23T10:13:31+00:00"
+
+["GOLDDE.0x005eb9a8"]
+type = "double"
+name = "dbl_4_0"
+size = 8
+updated_by = "data"
+updated_at = "2026-12-23T10:13:37+00:00"
+
+["GOLDDE.0x005ed1bc"]
+type = "int"
+name = "d2_CardSpriteBaseOffset"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-23T10:13:37+00:00"
+
+["GOLDDE.0x005eeb30"]
+type = "float"
+name = "flt_0_1591549"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-23T10:13:37+00:00"
+
+["GOLDDE.0x00631214"]
+type = "void*"
+name = "dd_WindowClipper"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-23T10:13:37+00:00"
+
+["GOLDDE.0x00633450"]
+type = "unsigned char"
+name = "g_633450"
+size = 1
+updated_by = "data"
+updated_at = "2026-12-23T10:13:37+00:00"
+
+["GOLDDE.0x00633454"]
+type = "unsigned int"
+name = "d3_ClipOutputCount"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-23T10:13:37+00:00"
+
+["GOLDDE.0x00633458"]
+type = "unsigned int"
+name = "d3_ClipInputCount"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-23T10:13:37+00:00"
+
+["GOLDDE.0x0063345d"]
+type = "unsigned char"
+name = "d3_TexturingDisabled"
+size = 1
+updated_by = "data"
+updated_at = "2026-12-23T10:13:37+00:00"
+
+["GOLDDE.0x0063346c"]
+type = "int"
+name = "d3_ClippedTriangleCount"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-23T10:13:37+00:00"
+
+["GOLDDE.0x00633b18"]
+type = "float"
+name = "d3_MorphLightRadius"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-23T10:13:37+00:00"
+
+["GOLDDE.0x006f2364"]
+type = "int"
+name = "d2_EventBarExpanded"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-23T10:13:37+00:00"
+
+["GOLDDE.0x006f3500"]
+type = "CARD_PLAYER_SLOT[]"
+name = "d2_CardGameState"
+updated_by = "data"
+updated_at = "2026-12-23T10:13:37+00:00"
+
+["GOLDDE.0x006f35b8"]
+type = "short"
+name = "g_776658"
+size = 2
+updated_by = "data"
+updated_at = "2026-12-23T10:13:37+00:00"
+
+["GOLDDE.0x006f40a0"]
+type = "int"
+name = "g_6f40a0"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-23T10:13:37+00:00"
+
+["GOLDDE.0x006f40a4"]
+type = "char*[3]"
+name = "g_6f40a4"
+size = 12
+updated_by = "data"
+updated_at = "2026-12-23T10:13:37+00:00"
+
+["GOLDDE.0x006f40b0"]
+type = "int[3]"
+name = "g_6f40b0"
+size = 12
+updated_by = "data"
+updated_at = "2026-12-23T10:13:37+00:00"
+
+["GOLDDE.0x006f40bc"]
+type = "int[3]"
+name = "g_6f40bc"
+size = 12
+updated_by = "data"
+updated_at = "2026-12-23T10:13:37+00:00"
+
+["GOLDDE.0x006f5e78"]
+type = "int*"
+name = "d2_LobbyLocalPlayerEntry"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-23T10:13:37+00:00"
+
+["GOLDDE.0x006f5ea4"]
+type = "int*"
+name = "tp_d3_SceneState"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-23T10:13:37+00:00"
+
+["GOLDDE.0x0076fa84"]
+type = "char*"
+name = "g_7f3b24"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-23T10:13:37+00:00"
+
+["GOLDDE.0x00f8a670"]
+type = "char*"
+name = "tp_d2_HoveredControl"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-23T10:13:37+00:00"
+
+["GOLDDE.0x00fb91e0"]
+type = "char*[8]"
+name = "d3_FlaggedObjects"
+size = 32
+updated_by = "data"
+updated_at = "2026-12-23T10:13:37+00:00"
+
+["GOLDDE.0x00fb9264"]
+type = "int"
+name = "d3_FlaggedObjectCount"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-23T10:13:37+00:00"
+
+["GOLDDE.0x00fb926c"]
+type = "int"
+name = "d3_RasterGridRadius"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-23T10:13:37+00:00"
+
+["GOLDDE.0x00fb9270"]
+type = "int"
+name = "d3_RasterHeightGrid"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-23T10:13:37+00:00"
+
+["GOLDDE.0x00fbac60"]
+type = "unsigned int[256]"
+name = "d3_FloorBlueTable"
+size = 1024
+updated_by = "data"
+updated_at = "2026-12-23T10:13:37+00:00"
+
+["GOLDDE.0x00fbb060"]
+type = "unsigned int[256]"
+name = "d3_FloorGreenTable"
+size = 1024
+updated_by = "data"
+updated_at = "2026-12-23T10:13:37+00:00"
+
+["GOLDDE.0x00fbb460"]
+type = "unsigned int[256]"
+name = "d3_FloorRedTable"
+size = 1024
+updated_by = "data"
+updated_at = "2026-12-23T10:13:37+00:00"
+
+["GOLDDE.0x00fbb874"]
+type = "int"
+name = "d3_FloorOutputPitch"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-23T10:13:37+00:00"
+
+["GOLDDE.0x00fbbd10"]
+type = "int"
+name = "d3_FloorSourcePitch"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-23T10:13:37+00:00"
+
+["GOLDDE.0x00fc0d40"]
+type = "int"
+name = "d3_FloorTexelBytes"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-23T10:13:37+00:00"
+
+["GOLDDE.0x00fc2560"]
+type = "int"
+name = "d3_FloorWeightPitch"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-23T10:13:37+00:00"
+
+["GOLDDE.0x00fc26ec"]
+type = "float"
+name = "d3_TriangleOffsetV"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-23T10:13:37+00:00"
+
+["GOLDDE.0x00fc2940"]
+type = "int"
+name = "d3_RasterRowOffset"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-23T10:13:37+00:00"
+
+["GOLDDE.0x00fc2dc0"]
+type = "int"
+name = "d3_FrameTextureBytes"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-23T10:13:37+00:00"
+
+["GOLDDE.0x00fc2de4"]
+type = "int"
+name = "d3_RasterLeftXStep"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-23T10:13:37+00:00"
+
+["GOLDDE.0x00fc2df8"]
+type = "int"
+name = "d3_RasterRightXStep"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-23T10:13:37+00:00"
+
+["GOLDDE.0x00fc3020"]
+type = "D3_CLIP_PLANE_SET[64]"
+name = "d3_FrustumPlaneSets"
+size = 6656
+updated_by = "data"
+updated_at = "2026-12-23T10:13:37+00:00"
+
+["GOLDDE.0x00fc4c60"]
+type = "pointer[2][128]"
+name = "d3_ClipVertexLists"
+size = 1024
+updated_by = "data"
+updated_at = "2026-12-23T10:13:37+00:00"
+
+["GOLDDE.0x00fc532c"]
+type = "float"
+name = "d3_DepthScale"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-23T10:13:37+00:00"
+
+["GOLDDE.0x00fc533c"]
+type = "int"
+name = "d3_RasterRightX"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-23T10:13:37+00:00"
+
+["GOLDDE.0x00fc7b64"]
+type = "float"
+name = "d3_TriangleDepthOffset"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-23T10:13:37+00:00"
+
+["GOLDDE.0x00fe73ac"]
+type = "float"
+name = "d3_TriangleOffsetU"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-23T10:13:37+00:00"
+
+["GOLDDE.0x00fe73b8"]
+type = "int"
+name = "d3_RasterSpanZStep"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-23T10:13:37+00:00"
+
+["GOLDDE.0x00fe75b0"]
+type = "int"
+name = "g_fe75b0"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-23T10:13:37+00:00"
+
+["GOLDDE.0x00fe75b4"]
+type = "int"
+name = "d3_TextureSwitchCount"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-23T10:13:37+00:00"
+
+["GOLDDE.0x00fe75e0"]
+type = "function pointer[6]"
+name = "d3_SoftwareRasterizers"
+size = 24
+updated_by = "data"
+updated_at = "2026-12-23T10:13:37+00:00"
+
+["GOLDDE.0x00fe7671"]
+type = "unsigned char"
+name = "g_fe7671"
+size = 1
+updated_by = "data"
+updated_at = "2026-12-23T10:13:37+00:00"
+
+["GOLDDE.0x01463570"]
+type = "unsigned char"
+name = "dd_RedBits"
+size = 1
+updated_by = "data"
+updated_at = "2026-12-23T10:13:37+00:00"
+
+["GOLDDE.0x01463574"]
+type = "HWND"
+name = "dd_Window"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-23T10:13:37+00:00"
+
+["GOLDDE.0x01463580"]
+type = "unsigned char"
+name = "dd_GreenBits"
+size = 1
+updated_by = "data"
+updated_at = "2026-12-23T10:13:37+00:00"
+
+["GOLDDE.0x014635a8"]
+type = "unsigned int"
+name = "dd_HalfMaskHigh"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-23T10:13:37+00:00"
+
+["GOLDDE.0x01464fb8"]
+type = "unsigned int"
+name = "dd_HalfMaskPair"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-23T10:13:37+00:00"
+
+["GOLDDE.0x01464fbd"]
+type = "unsigned char"
+name = "dd_BlueBits"
+size = 1
+updated_by = "data"
+updated_at = "2026-12-23T10:13:37+00:00"
+
+["GOLDDE.0x01464fe0"]
+type = "unsigned char[256]"
+name = "dd_GlyphIndexTable"
+size = 256
+updated_by = "data"
+updated_at = "2026-12-23T10:13:37+00:00"
+
+["GOLDDE.0x014650e0"]
+type = "HBITMAP"
+name = "dd_DibSection"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-23T10:13:37+00:00"
+
+["GOLDDE.0x00623e90"]
+type = "int"
+name = "d2_EventBarLastCount"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-23T10:13:37+00:00"
+
+["GOLDDE.0x006240f8"]
+type = "char[10]"
+name = "str_02i_02i"
+size = 10
+updated_by = "data"
+updated_at = "2026-12-23T10:13:37+00:00"
+
+["GOLDDE.0x00624104"]
+type = "char[10]"
+name = "str_s_A_D_i"
+size = 10
+updated_by = "data"
+updated_at = "2026-12-23T10:13:37+00:00"

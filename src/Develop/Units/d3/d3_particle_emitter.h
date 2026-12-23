@@ -2,9 +2,10 @@
 #ifndef D3_PARTICLE_EMITTER_H
 #define D3_PARTICLE_EMITTER_H
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_SERVER)
+#if !defined(REBREW_SERVER)
 #pragma pack(push, 1)
-/* SIZE 0xe8 */
+/* SIZE 0xe8. The offsets are those of the T&L clients; the Gold clients keep
+ * fadeInReciprocal through f_dc 8 bytes lower. */
 typedef struct D3_PARTICLE_EMITTER {
 	float f_0;  /* +0x000 */
 	float f_4;  /* +0x004 */
@@ -22,8 +23,12 @@ typedef struct D3_PARTICLE_EMITTER {
 		int s32;
 		unsigned int u32;
 	} tickOrColor;
-	char* particles;             /* +0x028 */
-	unsigned char pad_2c[0xc];   /* +0x02c */
+	char* particles; /* +0x028 */
+#ifdef REBREW_GOLD
+	unsigned char pad_2c[0x4]; /* +0x02c */
+#else
+	unsigned char pad_2c[0xc]; /* +0x02c */
+#endif
 	float fadeInReciprocal;      /* +0x038 */
 	float fadeOutReciprocal;     /* +0x03c */
 	float f_40;                  /* +0x040 */
@@ -74,8 +79,12 @@ typedef struct D3_PARTICLE_EMITTER {
 	unsigned char pad_d6[0x2]; /* +0x0d6 */
 	int particleCapacity;      /* +0x0d8 */
 	unsigned char* f_dc;       /* +0x0dc */
+#ifdef REBREW_GOLD
+	unsigned char pad_e0[0xc];
+#else
 	unsigned char pad_e0[0x4]; /* +0x0e0 */
-	union {                    /* +0x0e4 */
+#endif
+	union { /* +0x0e4 */
 		float f32;
 		int s32;
 	} f_e4;

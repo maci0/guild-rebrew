@@ -12,6 +12,21 @@ extern char d2_PlayerFamilyName[]; /* family name buffer (0x20) */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 /* clang-format on */
+struct NT_SESSION_INFO {
+	short a;
+	short b;
+	short record_size;
+	char player_name[0x20];
+	unsigned char player_count;
+	char pad;
+	short server_port;
+	char rest[0x40];
+};
+struct NT_PUBLISHED_SESSION_SLOT {
+	struct NT_SESSION_INFO info;
+	int slot_state;
+};
+extern struct NT_PUBLISHED_SESSION_SLOT nt_PublishedSessionSlot;
 extern int* lb_LobbyPlayerList;       /* entity list head */
 extern int* d2_LobbyLocalPlayerEntry; /* rejected entity */
 extern char* tp_d2_HoveredControl;    /* element of the current player */
@@ -35,7 +50,11 @@ int io_AppendText(char*, ...);
 int d2_GetWindowListItem(int, int, int);
 void d2_CreateButtonRow(int, int, int*, int, ...);
 int d2_CreateRadioGroup(int, ...);
+#if defined(REBREW_GOLD)
+int d2_AddElementToWindow(short, short, int, int);
+#else
 int d2_AddElementToWindow(int, int, int, int);
+#endif
 char* d2_GetControlValue(int);
 void d2_DestroyForm(int);
 void d2_UpdateRadioGroup(int);
@@ -47,10 +66,21 @@ int main_RunFrameLoop(int (*)(void), int);
 char* itoa(int, char*, int);
 
 #if defined(REBREW_GOLD)
+#include "Develop/Units/d2.v1/gold_window.h"
+#include "Develop/client_types.h"
+extern char io_LastKeyScancode;
+extern signed char gm_SelectedMissionIndex;
+#define d2_PlayerFirstName (d2_MenuPlayerSetup + 0x0a)
+#define d2_PlayerFamilyName (d2_MenuPlayerSetup + 0x2a)
+#define d2_PlayerCoatOfArms (*(int*) (d2_MenuPlayerSetup + 0x04))
+#define d2_PlayerGender (d2_MenuPlayerSetup[0x08])
+#define d2_PlayerFaith (d2_MenuPlayerSetup[0x09])
+#define D2_RADIO_CONTROL(g)                                                                                            \
+	(((D2_RADIO_GROUP*) (d2_RadioGroups + 4))[(g)].ids[((D2_RADIO_GROUP*) (d2_RadioGroups + 4))[(g)].sel])
 #define D2_CENTER_DIALOG_WINDOWS d2_CenterDialogWindows
 #define D2_SET_SLOT_VISIBILITY d2_SetSlotVisibility
 #define D2_DESTROY_FORM d2_DestroyForm
-#define D2_WIN_WIDTH_VIEW(id) (*(short*) ((id) * 0x3c4 + (int) d2_WindowMetricsView))
+#define D2_WIN_WIDTH_VIEW(id) (d2_Windows[(id)].width)
 #define D2_CTL_PTR(idx) ((char*) &((D2_CONTROL_GOLD*) d2_Controls)[(idx)])
 #define D2_CTL_V008(idx) (((D2_CONTROL_GOLD*) d2_Controls)[(idx)].resource_id)
 #define D2_CTL_V038(idx) (((D2_CONTROL_GOLD*) d2_Controls)[(idx)].value_028)
@@ -60,6 +90,7 @@ char* itoa(int, char*, int);
 #define D2_CTL_V060(idx) (*(int*) &((D2_CONTROL_GOLD*) d2_Controls)[(idx)].unk_050[0])
 #define D2_CTL_FLAGS1D0(idx) (((D2_CONTROL_GOLD*) d2_Controls)[(idx)].flags_1c0)
 #else
+#define D2_RADIO_CONTROL(g) (g_102cbcc[(g) * 35 + d2_RadioGroupItems[(g) * 35]])
 #define D2_CENTER_DIALOG_WINDOWS d2_CenterDialogWindows
 #define D2_SET_SLOT_VISIBILITY d2_SetSlotVisibility
 #define D2_DESTROY_FORM d2_DestroyForm
@@ -77,14 +108,9 @@ char* itoa(int, char*, int);
 /* Player name editor: loads the stored name, religion, sex and crest, lays out
  * the eight crest buttons and runs the modal edit loop until the dialog
  * closes, then writes the selected name back to the ini file. */
-#if defined(REBREW_GOLD)
-#define ADDR_9BAA76 0x936476
-#elif defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x5793a0: addresses read from its body (D18) */
-#define ADDR_9BAA76 0x962636
-#else
-#define ADDR_9BAA76 0x9baa76
-#endif
 /* ADDRESS: GOLDTL 0x005936f0 */
+/* ADDRESS: GOLD 0x0058b220 */
+/* ADDRESS: GOLDDE 0x0058af50 */
 /* ADDRESS: GOLDDETL 0x005793a0 */
 int d2_RunPlayerEditorDialog(int msg, int param)
 {
@@ -123,7 +149,7 @@ int d2_RunPlayerEditorDialog(int msg, int param)
 	d2_PlayerFaith = GetPrivateProfileIntA("Network", "Glauben", 0, io_GameIniPath);
 	h = d2_LoadForm(0, 0, "Menu\\CHOOSEPLAYER");
 	D2_CENTER_DIALOG_WINDOWS(h);
-	txt_GetCitySelectInfo((char*) ADDR_9BAA76, text);
+	txt_GetCitySelectInfo(nt_PublishedSessionSlot.info.player_name, text);
 	d2_SetForm(h, 1);
 	io_AppendText((char*) (0x1acf), text);
 	first = d2_GetWindowListItem(h, 1, io_AppendText((char*) (0x1ad0), 0x1ad2));
@@ -179,7 +205,7 @@ int d2_RunPlayerEditorDialog(int msg, int param)
 		if (ent != 0) {
 			n = d3_GetSceneEntry((int) ent);
 			if (n != 0) {
-				if (((D3_OBJECT_VIEW_TL*) n)->f_0.s32 != 0 && (int*) n != d2_LobbyLocalPlayerEntry) {
+				if (*(int*) n != 0 && (int*) n != d2_LobbyLocalPlayerEntry) {
 					D2_CTL_DISABLED(ids[*(int*) (n + 0xc)]) = 1;
 					if (D2_CTL_V038(ids[*(int*) (n + 0xc)]) != 0) {
 						D2_CTL_V038(ids[*(int*) (n + 0xc)]) = 0;
@@ -205,7 +231,7 @@ int d2_RunPlayerEditorDialog(int msg, int param)
 				if (ent != 0) {
 					n = d3_GetSceneEntry((int) ent);
 					if (n != 0) {
-						if (((D3_OBJECT_VIEW_TL*) n)->f_0.s32 != 0 && (int*) n != d2_LobbyLocalPlayerEntry) {
+						if (*(int*) n != 0 && (int*) n != d2_LobbyLocalPlayerEntry) {
 							D2_CTL_DISABLED(ids[*(int*) (n + 0xc)]) = 1;
 							D2_CTL_V038(ids[*(int*) (n + 0xc)]) = 0;
 						}
@@ -310,7 +336,7 @@ int d2_RunPlayerEditorDialog(int msg, int param)
 			d2_MenuPlayerSetup[0] = 0;
 			d2_MenuPlayerSetup[1] = 0;
 			d2_MenuPlayerSetup[2] = 0x12;
-			d2_PlayerCoatOfArms = D2_CTL_V008(g_102cbcc[group * 35 + d2_RadioGroupItems[group * 35]]);
+			d2_PlayerCoatOfArms = D2_CTL_V008(D2_RADIO_CONTROL(group));
 			/* NOLINTNEXTLINE(bugprone-branch-clone): identical branches reproduce the native code */
 			if (gm_SelectedMissionIndex != -1 && param != 0) {
 				result = 1;

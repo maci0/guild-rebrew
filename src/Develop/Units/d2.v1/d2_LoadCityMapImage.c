@@ -11,7 +11,7 @@ extern char d2_ResourceBaseDir[];
 extern char str_fmt_s_bmp_maps_s_bmp[];
 extern float flt_5_33;
 
-int* d2_LoadBmp24Surface(char*);
+int d2_LoadBmp24Surface(char*);
 int d2_CreateTiledSurface(int, int, int, int, int*, int);
 #if !defined(REBREW_GOLD)
 void d2_ReleaseSurface(int*);
@@ -67,7 +67,7 @@ void d2_LoadCityMapImage(void)
 		d2_CityMapPreviewSurface = 0;
 	}
 	sprintf(path, str_fmt_s_bmp_maps_s_bmp, d2_ResourceBaseDir, gm_TownTable + gm_ActiveTownIndex * 756);
-	img = d2_LoadBmp24Surface(path);
+	img = (int*) d2_LoadBmp24Surface(path);
 	if (img != 0) {
 		d2_CityMapPreviewSurface = d2_CreateTiledSurface(0, 0, img[1], img[2], img, 0x100);
 		d2_CityMapWidth = img[1];

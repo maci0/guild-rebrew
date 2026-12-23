@@ -10,8 +10,13 @@ void d2_SetForm(int, int);
 int gm_CollectBuildingStock(char*, void*, int);
 HE_ACTION_RECORD* he_StartHandlungSearch(int, int, int, int, int);
 HE_ACTION_RECORD* he_fn_Handlung(void);
+#if defined(REBREW_GOLD)
+int d2_CreateChildWindow(short, short, short, short, int, int);
+int d2_AddElementToWindow(short, short, int, int);
+#else
 int d2_CreateChildWindow(int, int, int, int, int, int);
 int d2_AddElementToWindow(int, int, int, int);
+#endif
 void d2_SetControlText(int, int);
 void d2_SetElementFont(int, int);
 int io_AppendText(char*, ...);
@@ -20,7 +25,12 @@ int gm_GetSeason(int*);
 #include "Develop/client_types.h"
 
 #include <stdlib.h>
+#if defined(REBREW_GOLD)
+#include "Develop/Units/d2.v1/gold_window.h"
+#define lpObjektePROT g_item_def_table
+#else
 extern Win_1015f40 d2_Windows[0x60];
+#endif
 extern const double dbl_1_0_alt;
 extern int gm_GameTime;
 
@@ -45,7 +55,7 @@ extern Panel d2_ProductionPanels[16];
 
 #if defined(REBREW_GOLD)
 extern int gm_GameTimeHour;
-#define D2_WIN_FONT(idx) (*(short*) ((idx) * 0x3c4 + 0xf8f39c))
+#define D2_WIN_FONT(idx) (d2_Windows[(idx)].font)
 #define D2_CTL_V008(i) (*&((D2_CONTROL_GOLD*) d2_Controls)[(i)].resource_id)
 #define D2_CTL_V03C(i) (*&((D2_CONTROL_GOLD*) d2_Controls)[(i)].value_02c)
 #define D2_CTL_V05C(i) (*&((D2_CONTROL_GOLD*) d2_Controls)[(i)].value_04c)
@@ -82,6 +92,8 @@ extern char str_C_i_ii_1s_A_1S[20];
 #define PANEL_PROTO(i) (((OBJECT_PROTOTYPE*) lpObjektePROT)[d2_ProductionPanels[i].product_id])
 
 /* ADDRESS: GOLDTL 0x00595330 */
+/* ADDRESS: GOLD 0x0058ccf0 */
+/* ADDRESS: GOLDDE 0x0058cc10 */
 /* ADDRESS: GOLDDETL 0x0057adf0 */
 void d2_RenderProduktionStockRows(int windowId, int formId, int rowCount, int filterId, int mode)
 {

@@ -1,4 +1,29 @@
+#ifdef REBREW_GOLD
+/* SIZE 0x20c */
+typedef struct FAST_CHUNK_MESH {
+	unsigned char pad_0[0x40];
+	int f_40;
+	int vertexCount;
+	int f_48;
+	int triangleCount;
+	unsigned char pad_50[0x24];
+	unsigned char pad_74[0x160];
+	float f_1d4;
+	unsigned char pad_1d8[8];
+	int f_1e4;
+	union {
+		int s32;
+		unsigned int u32;
+	} f_1e8;
+	unsigned char pad_1e8[0x1c];
+	void* f_200;
+	char f_2a0;
+	unsigned char pad_209[3];
+} FAST_CHUNK_MESH;
+#else
 #include "Develop/Units/d3/d3_mesh.h"
+typedef D3_MESH FAST_CHUNK_MESH;
+#endif
 typedef struct {
 	unsigned char alpha;
 	unsigned char b;
@@ -11,7 +36,11 @@ typedef struct {
 #include "Develop/Units/m_alloc/m_alloc.h"
 #include "Develop/Units/vfs/vfs.h"
 void* vfs_OpenFastChunk(unsigned int asset_path);
+#ifdef REBREW_GOLD
+#define vfs_ReadDwordTL vfs_ReadDword
+#else
 void vfs_ReadDwordTL(void* file, void* destination);
+#endif
 void* d3_LoadOrReuseTexture(void* name, unsigned int style, unsigned char flags, unsigned char control);
 
 extern char* d3_TextureBank;
@@ -37,7 +66,11 @@ typedef struct {
 
 /* One slot of d3_TextureBank. */
 typedef struct {
+#ifdef REBREW_GOLD
+	char bytes[0x80];
+#else
 	char bytes[0x70];
+#endif
 } D3_FAST_CHUNK_BANK_ENTRY;
 
 /* One texture record of the stream, as unpacked on the stack. */
@@ -59,6 +92,8 @@ typedef struct {
 } D3_FAST_CHUNK_TEXTURE;
 
 /* ADDRESS: GOLDTL 0x0044f250 */
+/* ADDRESS: GOLD 0x00450850 */
+/* ADDRESS: GOLDDE 0x00450860 */
 /* ADDRESS: GOLDDETL 0x00444e70 */
 int d3_LoadFastChunk(
 	unsigned int chunkPath,
@@ -68,7 +103,7 @@ int d3_LoadFastChunk(
 	int texture_name_count
 )
 {
-	D3_MESH* chunk;
+	FAST_CHUNK_MESH* chunk;
 	void* inputStream;
 	int i;
 	int j;
@@ -83,7 +118,7 @@ int d3_LoadFastChunk(
 	uses_shared_texture_names = 0;
 	inputStream = vfs_OpenFastChunk(chunkPath);
 	if (inputStream != 0) {
-		chunk = m_alloc(0x2a4, "d3_io_fl:LoadFastChunk(obj)");
+		chunk = m_alloc(sizeof(FAST_CHUNK_MESH), "d3_io_fl:LoadFastChunk(obj)");
 		strncpy((char*) chunk, (char*) chunkName, 0x3f);
 		vfs_ReadDwordTL(inputStream, &chunk->f_1e4);
 		vfs_ReadDwordTL(inputStream, &chunk->vertexCount);

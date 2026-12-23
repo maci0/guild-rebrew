@@ -6,6 +6,35 @@
 #include "Develop/Units/d3/d3_object_view_tl.h"
 
 #include <string.h>
+#ifdef REBREW_GOLD
+typedef union SLOT_RECORD_FIELD {
+	char* p;
+	int s32;
+	unsigned int u32;
+} SLOT_RECORD_FIELD;
+
+/* SIZE 0x228 */
+typedef struct SLOT_RECORD_VIEW {
+	char pad000[0x48];
+	SLOT_RECORD_FIELD f_48;
+	char pad04c[0x180];
+	SLOT_RECORD_FIELD kontext;
+	char pad1d0[0x1c];
+	SLOT_RECORD_FIELD zeichendaten;
+	char pad1f0[8];
+	SLOT_RECORD_FIELD eltern;
+	char pad1fc[4];
+	SLOT_RECORD_FIELD item_instance;
+	char pad204[0x14];
+	SLOT_RECORD_FIELD flags2;
+	char pad21c[8];
+	SLOT_RECORD_FIELD pick_mask;
+} SLOT_RECORD_VIEW;
+#define SLOT_ITEM item_instance
+#else
+typedef D3_OBJECT_VIEW_TL SLOT_RECORD_VIEW;
+#define SLOT_ITEM f_204
+#endif
 extern char* g_7f3b24;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
@@ -20,6 +49,8 @@ extern int evt_CallScriptFunction(char* handle, int a, ...);
 extern void SelectTextureSet(char* record, int target, char mode, int flag);
 
 /* ADDRESS: GOLDTL 0x005156a0 */
+/* ADDRESS: GOLD 0x00511f50 */
+/* ADDRESS: GOLDDE 0x00511f20 */
 /* ADDRESS: GOLDDETL 0x00500110 */
 void d3_UpdateBuildingSlotVisibility(char* record)
 {
@@ -37,7 +68,7 @@ void d3_UpdateBuildingSlotVisibility(char* record)
 	float buf[4];
 
 	slot = 0;
-	id = ((D3_OBJECT_VIEW_TL*) record)->f_48.u32 & 0xffffff;
+	id = ((SLOT_RECORD_VIEW*) record)->f_48.u32 & 0xffffff;
 	k0 = record[0x4b];
 	if (g_7f3b24 != 0) {
 		list = (char*) *(int*) (g_7f3b24 + 0x14);
@@ -61,9 +92,9 @@ void d3_UpdateBuildingSlotVisibility(char* record)
 			goto query_slot_entity;
 		}
 		slot->f_18.u32 = 0;
-		table = ((D3_OBJECT_VIEW_TL*) record)->eltern.p;
+		table = ((SLOT_RECORD_VIEW*) record)->eltern.p;
 		if (table != 0) {
-			id2 = ((D3_OBJECT_VIEW_TL*) table)->f_48.u32 & 0xffffff;
+			id2 = ((SLOT_RECORD_VIEW*) table)->f_48.u32 & 0xffffff;
 			k1 = table[0x4b];
 			if (k1 == 1) {
 				unsigned short* other;
@@ -71,8 +102,8 @@ void d3_UpdateBuildingSlotVisibility(char* record)
 				other = gm_QueryEntities((int) list, 1, 0, id2);
 				if (other != 0) {
 					d3_SetSubtreeVisible(record, 1);
-					((D3_OBJECT_VIEW_TL*) record)->f_204.p = (char*) slot;
-					((D3_OBJECT_VIEW_TL*) record)->pick_mask.u32 = 0;
+					((SLOT_RECORD_VIEW*) record)->SLOT_ITEM.p = (char*) slot;
+					((SLOT_RECORD_VIEW*) record)->pick_mask.u32 = 0;
 					slot->f_18.p = record;
 					if (gm_IsRawItem(slot->type.u16) != 0) {
 						item = gm_QueryEntities((int) list, 1, 4, *entry);
@@ -122,13 +153,13 @@ void d3_UpdateBuildingSlotVisibility(char* record)
 				}
 				else {
 					d3_SetSubtreeVisible(record, 0);
-					((D3_OBJECT_VIEW_TL*) record)->f_204.u32 = 0;
+					((SLOT_RECORD_VIEW*) record)->SLOT_ITEM.u32 = 0;
 				}
 			}
 			else {
 				d3_SetSubtreeVisible(record, 1);
-				((D3_OBJECT_VIEW_TL*) record)->f_204.p = (char*) slot;
-				((D3_OBJECT_VIEW_TL*) record)->pick_mask.u32 = 0;
+				((SLOT_RECORD_VIEW*) record)->SLOT_ITEM.p = (char*) slot;
+				((SLOT_RECORD_VIEW*) record)->pick_mask.u32 = 0;
 				slot->f_18.p = record;
 				if (gm_IsRawItem(slot->type.u16) != 0) {
 					item = gm_QueryEntities((int) list, 1, 4, *entry);
@@ -144,9 +175,9 @@ void d3_UpdateBuildingSlotVisibility(char* record)
 		else {
 			proto = (unsigned char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[id];
 			d3_SetSubtreeVisible(record, 1);
-			((D3_OBJECT_VIEW_TL*) record)->f_204.p = (char*) slot;
+			((SLOT_RECORD_VIEW*) record)->SLOT_ITEM.p = (char*) slot;
 			if (*proto != 0x1d) {
-				((D3_OBJECT_VIEW_TL*) record)->pick_mask.u32 = 0;
+				((SLOT_RECORD_VIEW*) record)->pick_mask.u32 = 0;
 			}
 			slot->f_18.p = record;
 			if (gm_IsRawItem(slot->type.u16) != 0) {
@@ -165,18 +196,18 @@ void d3_UpdateBuildingSlotVisibility(char* record)
 			slot = gm_QueryEntities((int) *(void**) (d3_ViewedBuildingRecord + 0x5d), 2, 6, 0, id);
 			if (slot != 0) {
 				d3_SetSubtreeVisible(record, 1);
-				((D3_OBJECT_VIEW_TL*) record)->f_204.p = (char*) slot;
+				((SLOT_RECORD_VIEW*) record)->SLOT_ITEM.p = (char*) slot;
 				if ((*entry == 6 || *entry == 2) && d2_InteriorBuilding != 0) {
 					if (((int (*)(int a, void* table, void* record, int mode))
 							 gm_GetEntityUiFlags)(gm_LocalPlayerSlot, d3_ViewedBuildingRecord, slot, 0) &
 						0x4000) {
-						((D3_OBJECT_VIEW_TL*) record)->pick_mask.u32 = 1;
+						((SLOT_RECORD_VIEW*) record)->pick_mask.u32 = 1;
 						slot->f_18.p = record;
 						goto play_slot_upgrade_effect;
 					}
 				}
 				else {
-					((D3_OBJECT_VIEW_TL*) record)->pick_mask.u32 = 0;
+					((SLOT_RECORD_VIEW*) record)->pick_mask.u32 = 0;
 				}
 				slot->f_18.p = record;
 				goto play_slot_upgrade_effect;
@@ -185,14 +216,19 @@ void d3_UpdateBuildingSlotVisibility(char* record)
 	hide_unoccupied_slot:
 		if (((OBJECT_PROTOTYPE*) lpObjektePROT)[id].kind != 0x1d &&
 			((OBJECT_PROTOTYPE*) lpObjektePROT)[id].kind != 0x21) {
-			((D3_OBJECT_VIEW_TL*) record)->f_204.u32 = 0;
-			if (((D3_OBJECT_VIEW_TL*) record)->flags2.s32 != 1) {
+			((SLOT_RECORD_VIEW*) record)->SLOT_ITEM.u32 = 0;
+			if (((SLOT_RECORD_VIEW*) record)->flags2.s32 != 1) {
 				d3_SetSubtreeVisible(record, 0);
 			}
 		}
 	play_slot_upgrade_effect:
 		if (slot != 0 && (slot->f_13.u8 & 0xa0) != 0) {
-			if (((D3_OBJECT_VIEW_TL*) record)->zeichendaten.s32 != 0) {
+#ifdef REBREW_GOLD
+			if (((SLOT_RECORD_VIEW*) record)->kontext.s32 == 0) {
+				d3_InflateObject(record);
+			}
+#endif
+			if (((SLOT_RECORD_VIEW*) record)->zeichendaten.s32 != 0) {
 				float value;
 				int scaled;
 				char* handle;
@@ -239,10 +275,10 @@ void d3_UpdateBuildingSlotVisibility(char* record)
 		}
 	}
 	else if (strncmp(record, "pfl_", 4) == 0 || strncmp(record, "vg_", 3) == 0) {
-		if (((D3_OBJECT_VIEW_TL*) record)->kontext.s32 != 0) {
-			SelectTextureSet(record, ((D3_OBJECT_VIEW_TL*) record)->kontext.s32, d3_CurrentSeason, 1);
+		if (((SLOT_RECORD_VIEW*) record)->kontext.s32 != 0) {
+			SelectTextureSet(record, ((SLOT_RECORD_VIEW*) record)->kontext.s32, d3_CurrentSeason, 1);
 			return;
 		}
-		SelectTextureSet(record, ((D3_OBJECT_VIEW_TL*) record)->zeichendaten.s32 + 0xf4, d3_CurrentSeason, 1);
+		SelectTextureSet(record, ((SLOT_RECORD_VIEW*) record)->zeichendaten.s32 + 0xf4, d3_CurrentSeason, 1);
 	}
 }

@@ -9,7 +9,7 @@ extern int g_fc4a40;
 
 char* d3_AppendVfsAssetPath(int, char*);
 void d3_LoadTextureSet(char* name, char** tex, int* width, int* height);
-int d3_LoadAGF(char*, int, int, int, int);
+char* d3_LoadAGF();
 void m_FreeTracked(int);
 /* ADDRESS: GOLD 0x0044df40 */
 /* ADDRESS: GOLDDE 0x0044df40 */
@@ -35,7 +35,8 @@ int d3_LoadCachedModel(int model_asset_name, int texture_asset_name)
 			d3_LoadTextureSet((char*) model_asset_name, (char**) &texture_set, &texture_width, &texture_height);
 		}
 		loaded_texture_set = texture_set;
-		model_template = d3_LoadAGF(model_path_buffer, texture_asset_name, texture_set, texture_width, texture_height);
+		model_template =
+			(int) d3_LoadAGF(model_path_buffer, texture_asset_name, texture_set, texture_width, texture_height);
 		if (model_template != 0) {
 			if ((loaded_texture_set != 0) && (*(int*) (model_template + 0x204) != loaded_texture_set)) {
 				m_FreeTracked(loaded_texture_set);

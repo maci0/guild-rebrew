@@ -1,3 +1,4 @@
+#include "Develop/Units/d3/d3_float_to_int.h"
 #include "Develop/Units/d3/d3_floor_gold.h"
 #include "Develop/Units/d3/d3_floor_material.h"
 #include "Develop/Units/d3/d3_floor_spec.h"
@@ -565,36 +566,10 @@ float* d3_BuildFloorChunkBounds(char* floor, char* chunk, int gridX, int gridY)
 	return (float*) 0x6334b8;
 }
 
-#include <float.h>
 #include <math.h>
 
-/* Native water lighting converts a stored float with the current FISTP mode. */
-static int d3_RoundWaterChannel(float value)
-{
-	unsigned int mode;
-	double base, fraction;
-	int result;
-	if (!(value >= -2147483648.0 && value < 2147483648.0)) {
-		return (-2147483647 - 1);
-	}
-	mode = _controlfp(0, 0) & _MCW_RC;
-	if (mode == _RC_DOWN) {
-		return floor(value);
-	}
-	if (mode == _RC_UP) {
-		return ceil(value);
-	}
-	if (mode == _RC_CHOP) {
-		return value;
-	}
-	base = floor(value);
-	result = base;
-	fraction = (double) value - base;
-	if (fraction > 0.5 || (fraction == 0.5 && (result & 1))) {
-		++result;
-	}
-	return result;
-}
+#define MAX(a, b) ((a) > (b) ? (a) : (b))
+#define MIN(a, b) ((a) < (b) ? (a) : (b))
 
 extern float d3_ProjectionDist;
 extern float d3_ViewportCenterY;
@@ -605,30 +580,30 @@ extern float d3_UnitAxisVectors[];
 /* ADDRESS: GOLDDE 0x004430c0 */
 void d3_PrepareFloorWaterBatch(char* floor, char* chunk)
 {
-	float base[3];
-	float level, direction, alphaValue, channel, inverse;
-	volatile float shade;
+	float base[4];
+	float normal[4];
+	float level, direction, alphaValue, inverse;
+	float shade;
 	double fog;
 	unsigned int packed;
 	char *vertex, *material, *face, *texture, *state, *heightBase, *lightBase;
 	int* span;
 	int* volatile cursor;
 	int count, faces, n, mask, row, x, i, offset, sample, limit, rowOffset;
-	volatile int conv;
+	int channel;
 	unsigned int temp;
 	unsigned char light, alpha;
 	unsigned int masked;
-	int* convp;
-	volatile float point[3];
+	float point[4];
 	float height;
 
 	if (!floor || !chunk || chunk[0x5e] == 0 || chunk[0x60] == 0) {
 		return;
 	}
 
-	base[0] = *(float*) 0xfbbd00;
-	base[1] = *(float*) 0xfbbd04;
-	base[2] = *(float*) 0xfbbd08;
+	normal[0] = *(float*) 0xfbbd00;
+	normal[1] = *(float*) 0xfbbd04;
+	normal[2] = *(float*) 0xfbbd08;
 	d3_NormalizeVector(base);
 
 	count = *(int*) (chunk + 0x14);
@@ -641,8 +616,8 @@ void d3_PrepareFloorWaterBatch(char* floor, char* chunk)
 	span = *(int**) (chunk + 0x34);
 
 	direction = *(float*) 0x5eb7ac - (float) fabs(
-										 base[2] * *(float*) 0x5ebb7c + base[1] * *(float*) 0x5ebb78 +
-										 base[0] * (*(float*) d3_UnitAxisVectors)
+										 normal[2] * *(float*) 0x5ebb7c + normal[1] * *(float*) 0x5ebb78 +
+										 normal[0] * (*(float*) d3_UnitAxisVectors)
 									 );
 
 	cursor = span + 2;
@@ -684,14 +659,7 @@ void d3_PrepareFloorWaterBatch(char* floor, char* chunk)
 
 					alphaValue = level + ((D3_FLOOR_MATERIAL*) material)->wave_output[(x & 3) + (row & 3) * 4][3];
 
-					if (0.0f > alphaValue) {
-						alphaValue = 0.0f;
-					}
-					else if (alphaValue > 255.0f) {
-						alphaValue = 255.0f;
-					}
-
-					alpha = (unsigned char) (int) alphaValue;
+					alpha = (unsigned char) (int) MIN(255.0f, MAX(0.0f, alphaValue));
 
 					if ((material[0xa] & 1) != 0) {
 						temp = alpha;
@@ -706,50 +674,51 @@ void d3_PrepareFloorWaterBatch(char* floor, char* chunk)
 						shade = (float) (masked & 0xff) * 2.0f;
 
 						if ((char) light < 0) {
-							convp = &conv;
-							channel = *(float*) 0xfbb860 * shade + *(float*) 0xfbbd20 + *(float*) 0xfbb880;
-							*convp = channel;
-							if (255 <= (*convp) - 1) {
-								*convp = 255;
+							d3_FloatToInt(
+								&channel,
+								*(float*) 0xfbb860 * shade + *(float*) 0xfbbd20 + *(float*) 0xfbb880
+							);
+							if (channel > 255) {
+								channel = 255;
 							}
-							*(unsigned char*) (vertex + 0x42) = (unsigned char) *convp;
+							*(unsigned char*) (vertex + 0x42) = (unsigned char) channel;
 
-							channel = *(float*) 0xfbb864 * shade + *(float*) 0xfbbd24 + *(float*) 0xfbb884;
-							*convp = channel;
-							if (*convp > 255) {
-								*convp = 255;
+							d3_FloatToInt(
+								&channel,
+								*(float*) 0xfbb864 * shade + *(float*) 0xfbbd24 + *(float*) 0xfbb884
+							);
+							if (channel > 255) {
+								channel = 255;
 							}
-							*(unsigned char*) (vertex + 0x41) = (unsigned char) *convp;
+							*(unsigned char*) (vertex + 0x41) = (unsigned char) channel;
 
-							channel = *(float*) 0xfbb868 * shade + *(float*) 0xfbbd28 + *(float*) 0xfbb888;
-							*convp = channel;
-							if (*convp > 255) {
-								*convp = 255;
+							d3_FloatToInt(
+								&channel,
+								*(float*) 0xfbb868 * shade + *(float*) 0xfbbd28 + *(float*) 0xfbb888
+							);
+							if (channel > 255) {
+								channel = 255;
 							}
-							*(unsigned char*) (vertex + 0x40) = (unsigned char) *convp;
+							*(unsigned char*) (vertex + 0x40) = (unsigned char) channel;
 						}
 						else {
-							convp = &conv;
-							channel = *(float*) 0xfbb860 * shade + *(float*) 0xfbbd20;
-							*convp = channel;
-							if (*convp > 255) {
-								*convp = 255;
+							d3_FloatToInt(&channel, *(float*) 0xfbb860 * shade + *(float*) 0xfbbd20);
+							if (channel > 255) {
+								channel = 255;
 							}
-							*(unsigned char*) (vertex + 0x42) = (unsigned char) *convp;
+							*(unsigned char*) (vertex + 0x42) = (unsigned char) channel;
 
-							channel = *(float*) 0xfbb864 * shade + *(float*) 0xfbbd24;
-							*convp = channel;
-							if (*convp > 255) {
-								*convp = 255;
+							d3_FloatToInt(&channel, *(float*) 0xfbb864 * shade + *(float*) 0xfbbd24);
+							if (channel > 255) {
+								channel = 255;
 							}
-							*(unsigned char*) (vertex + 0x41) = (unsigned char) *convp;
+							*(unsigned char*) (vertex + 0x41) = (unsigned char) channel;
 
-							channel = *(float*) 0xfbb868 * shade + *(float*) 0xfbbd28;
-							*convp = channel;
-							if (*convp > 255) {
-								*convp = 255;
+							d3_FloatToInt(&channel, *(float*) 0xfbb868 * shade + *(float*) 0xfbbd28);
+							if (channel > 255) {
+								channel = 255;
 							}
-							*(unsigned char*) (vertex + 0x40) = (unsigned char) *convp;
+							*(unsigned char*) (vertex + 0x40) = (unsigned char) channel;
 						}
 
 						*(unsigned char*) (vertex + 0x43) = alpha;

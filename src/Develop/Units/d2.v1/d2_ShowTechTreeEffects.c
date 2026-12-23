@@ -27,7 +27,7 @@ void d2_SetElementValue(int, ...);
 #include "Develop/Units/d2.v1/gold_window.h"
 #define CURRENT_WINDOW_HEIGHT (((GOLD_GUI_WINDOW*) d2_CurrentWindow)->height)
 #define EFFECT_LABEL_IMAGE 0
-#define EFFECT_LABEL_Y (top + step * count)
+#define EFFECT_LABEL_Y (top + count * step)
 #else
 #define CURRENT_WINDOW_HEIGHT (*(int*) (d2_CurrentWindow + 0x10))
 #define EFFECT_LABEL_IMAGE 2
@@ -75,19 +75,23 @@ void d2_ShowTechTreeEffects(unsigned char* building)
 	d2_SetForm(window, 3);
 	elem = d2_GetWindowListItem(window, 3, io_AppendText((char*) (0x17e1)));
 	d2_SetForm(window, 2);
-	entry = table[0];
 	count = 0;
-	for (type = entry, i = 0; type != 0; type = table[++i]) {
-		if (gm_SumBuildingComponentValues(building[0], type) != 0) {
+	for (i = 0; table[i] != 0; i++) {
+		if (gm_SumBuildingComponentValues(building[0], table[i]) != 0) {
 			count++;
 		}
 	}
 	step = (10.0f / count * 24.0f);
-	height = (CURRENT_WINDOW_HEIGHT - step * count) / 2 + 0xe;
 #if defined(REBREW_GOLD)
-	top = height;
+	top = (CURRENT_WINDOW_HEIGHT - step * count) / 2 + 0xe;
+	height = top;
+#else
+	height = (CURRENT_WINDOW_HEIGHT - step * count) / 2 + 0xe;
+#endif
+#if defined(REBREW_GOLD)
 	count = 0;
 #endif
+	entry = table[0];
 	for (i = 0; entry != 0; i++) {
 		if (gm_SumBuildingComponentValues(building[0], entry) != 0) {
 			label = d2_AddElementToWindow(0, EFFECT_LABEL_Y, EFFECT_LABEL_IMAGE, d2_CurrentWindowId);
@@ -109,10 +113,10 @@ void d2_ShowTechTreeEffects(unsigned char* building)
 			gauge = d2_AddWindowValueGauge(0x140, height, 0x82, 0, type, 0x6f, 0x56, d2_CurrentWindowId);
 			elems[i] = gauge;
 			d2_SetElementValue(gauge, 0, type, 0, 0);
-			height += step;
 #if defined(REBREW_GOLD)
 			count++;
 #endif
+			height += step;
 			entry = table[i + 1];
 		}
 		else {
@@ -120,7 +124,6 @@ void d2_ShowTechTreeEffects(unsigned char* building)
 			entry = table[i + 1];
 		}
 	}
-	entry = table[0];
 	d2_DialogButtonAction = -1;
 	for (;;) {
 		found = (int) gm_SearchTable67(id);
@@ -162,7 +165,6 @@ void d2_ShowTechTreeEffects(unsigned char* building)
 				}
 			}
 		}
-		entry = table[0];
 		if (main_RunFrameLoop((void*) d2_ShowTechTreeEffects, 0x677c7) == 0) {
 			d2_DestroyForm(window);
 			return;

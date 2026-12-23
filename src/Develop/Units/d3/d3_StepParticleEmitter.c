@@ -4,6 +4,11 @@
 #include <math.h>
 #include <stdlib.h>
 #define PARTICLE_STRIDE 0x54
+#ifdef REBREW_GOLD
+#define TEXTURE_FRAME_COUNT 0x70
+#else
+#define TEXTURE_FRAME_COUNT 0x5c
+#endif
 #define RAND_TO_UNIT_FLOAT 0.000030518509447574615f
 #define TWO_PI_FLOAT 6.2831855f
 #define TWO_PI_DOUBLE 6.2831854820251465
@@ -14,6 +19,8 @@
    expired slots, replenish the pool up to the wanted count and write the
    transformed positions. Returns 0 once the slot budget is filled. */
 /* ADDRESS: GOLDTL 0x00453d80 */
+/* ADDRESS: GOLD 0x00457450 */
+/* ADDRESS: GOLDDE 0x00457460 */
 /* ADDRESS: GOLDDETL 0x00449630 */
 unsigned char d3_StepParticleEmitter(void* emitterArg, unsigned int tick)
 {
@@ -45,8 +52,8 @@ unsigned char d3_StepParticleEmitter(void* emitterArg, unsigned int tick)
 	else {
 		spawn_limit = emitter->particleCapacity;
 	}
-	if (emitter->f_dc != 0 && *(unsigned char*) (emitter->f_dc + 0x5c) > 0) {
-		frame_count = *(unsigned char*) (emitter->f_dc + 0x5c);
+	if (emitter->f_dc != 0 && *(unsigned char*) (emitter->f_dc + TEXTURE_FRAME_COUNT) > 0) {
+		frame_count = *(unsigned char*) (emitter->f_dc + TEXTURE_FRAME_COUNT);
 	}
 	emitter->fadeInReciprocal = 1.0f / (float) emitter->fadeInEndAge;
 	emitter->fadeOutReciprocal = 1.0f / (float) (emitter->lifetimeEndAge - emitter->fadeOutStartAge);

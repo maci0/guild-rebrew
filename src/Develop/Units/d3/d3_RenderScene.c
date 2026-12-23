@@ -42,7 +42,7 @@ extern int g_633b08, d3_FrameUpdatedObjectCount, g_633498, g_633494;
 extern int g_fb9904, g_fb9908;
 extern float g_fc5338, d3_FrameMinDepth, d3_SceneFogEnd, d3_SceneFogStart;
 extern int g_633470, g_633488, g_633474, g_633484, g_633478, d3_LastFramePolyCount, g_633480;
-extern int g_fc2dcc, g_fe75b0, g_fc7b60, g_fc2dc4, g_fe75b4, g_fc2dc0;
+extern int g_fc2dcc, g_fe75b0, g_fc7b60, g_fc2dc4, d3_TextureSwitchCount, d3_FrameTextureBytes;
 /* ADDRESS: GOLD 0x0043e200 */
 /* ADDRESS: GOLDDE 0x0043e200 */
 void d3_RenderScene(unsigned int pass, int overlay)
@@ -125,8 +125,8 @@ void d3_RenderScene(unsigned int pass, int overlay)
 	object = *(char**) ((char*) g_633448 + 0x1cc);
 	g_633478 = *(int*) (object + 0xc);
 	d3_FlushRenderQueues();
-	g_633480 = g_fc2dc0;
-	d3_LastFramePolyCount = g_fe75b4;
+	g_633480 = d3_FrameTextureBytes;
+	d3_LastFramePolyCount = d3_TextureSwitchCount;
 	--d3_SceneRenderLock;
 }
 #else

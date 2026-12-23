@@ -1,4 +1,5 @@
 #include "Develop/Units/d3/d3_camera.h"
+#include "Develop/Units/d3/d3_float_to_int.h"
 #include "Develop/Units/d3/d3_floor_chunk_gold.h"
 #include "Develop/Units/d3/d3_floor_gold.h"
 #include "Develop/Units/d3/d3_object.h"
@@ -136,34 +137,34 @@ int d3_RenderFloor(void)
 					*(float*) (q + 4) = f1 * *(float*) 0xfbbd04;
 					*(float*) (q + 8) = f1 * *(float*) 0xfbbd08;
 					if ((char) q[0] < 0) {
-						tmp2 = (int) ((f2 * *(float*) 0xfbb860 + *(float*) 0xfbb880) + *(float*) 0xfbbd20);
+						d3_FloatToInt(&tmp2, (f2 * *(float*) 0xfbb860 + *(float*) 0xfbb880) + *(float*) 0xfbbd20);
 						if (tmp2 > 255) {
 							tmp2 = 255;
 						}
 						q[0x42] = (char) tmp2;
-						tmp2 = (int) ((f2 * *(float*) 0xfbb864 + *(float*) 0xfbb884) + *(float*) 0xfbbd24);
+						d3_FloatToInt(&tmp2, (f2 * *(float*) 0xfbb864 + *(float*) 0xfbb884) + *(float*) 0xfbbd24);
 						if (tmp2 > 255) {
 							tmp2 = 255;
 						}
 						q[0x41] = (char) tmp2;
-						tmp2 = (int) ((f2 * *(float*) 0xfbb868 + *(float*) 0xfbb888) + *(float*) 0xfbbd28);
+						d3_FloatToInt(&tmp2, (f2 * *(float*) 0xfbb868 + *(float*) 0xfbb888) + *(float*) 0xfbbd28);
 						if (tmp2 > 255) {
 							tmp2 = 255;
 						}
 						q[0x40] = (char) tmp2;
 					}
 					else {
-						tmp2 = (int) (f2 * *(float*) 0xfbb860 + *(float*) 0xfbbd20);
+						d3_FloatToInt(&tmp2, f2 * *(float*) 0xfbb860 + *(float*) 0xfbbd20);
 						if (tmp2 > 255) {
 							tmp2 = 255;
 						}
 						q[0x42] = (char) tmp2;
-						tmp2 = (int) (f2 * *(float*) 0xfbb864 + *(float*) 0xfbbd24);
+						d3_FloatToInt(&tmp2, f2 * *(float*) 0xfbb864 + *(float*) 0xfbbd24);
 						if (tmp2 > 255) {
 							tmp2 = 255;
 						}
 						q[0x41] = (char) tmp2;
-						tmp2 = (int) (f2 * *(float*) 0xfbb868 + *(float*) 0xfbbd28);
+						d3_FloatToInt(&tmp2, f2 * *(float*) 0xfbb868 + *(float*) 0xfbbd28);
 						if (tmp2 > 255) {
 							tmp2 = 255;
 						}

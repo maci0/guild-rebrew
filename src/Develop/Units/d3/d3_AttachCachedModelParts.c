@@ -17,7 +17,7 @@ typedef struct {
 /* clang-format on */
 
 void d3_AddObjectDrawData(char* o);
-void d3_AttachModelPart(char* o, void* part, char* name);
+void d3_AttachModelPart();
 
 /* ADDRESS: GOLDTL 0x00449f90 */
 /* ADDRESS: GOLDDETL 0x00440670 */

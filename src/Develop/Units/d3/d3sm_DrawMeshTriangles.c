@@ -88,7 +88,7 @@ typedef struct {
 /* clang-format on */
 
 int d3_CalculateTriangleNormal(D3SM_XFORM_POINT* a, D3SM_XFORM_POINT* b, D3SM_XFORM_POINT* c, float* plane);
-int d3_RasterizeHeightTriangle(
+void d3_RasterizeHeightTriangle(
 	float* uvs,
 	unsigned char* depths,
 	int arg2,

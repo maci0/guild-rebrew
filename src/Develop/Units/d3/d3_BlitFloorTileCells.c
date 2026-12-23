@@ -3,7 +3,7 @@
 /* clang-format on */
 typedef void (*BLIT_FN)(short*, int*, int**, unsigned int);
 extern int g_fbb900, g_fbbd40, g_fbcd40;
-extern unsigned int g_fbb870, g_fc0d40, g_fc2560, g_fbbd10, g_fbb874;
+extern unsigned int g_fbb870, d3_FloorTexelBytes, d3_FloorWeightPitch, d3_FloorSourcePitch, d3_FloorOutputPitch;
 extern BLIT_FN g_5fb970;
 extern unsigned char g_631220;
 /* ADDRESS: GOLD 0x0043eef0 */
@@ -35,10 +35,10 @@ void d3_BlitFloorTileCells(char* buffer, char* desc)
 	lut = (int*) (*(char**) desc + (2 - (s >> 5)) * 32);
 	off = *(unsigned int*) (desc + 16) * s * 4 / *(unsigned int*) (desc + 12);
 	y = 0;
-	g_fc0d40 = off;
-	g_fc2560 = off * s;
-	g_fbbd10 = off << 6;
-	g_fbb874 = *(unsigned int*) (desc + 12) * 2;
+	d3_FloorTexelBytes = off;
+	d3_FloorWeightPitch = off * s;
+	d3_FloorSourcePitch = off << 6;
+	d3_FloorOutputPitch = *(unsigned int*) (desc + 12) * 2;
 	for (; y < *(unsigned int*) (desc + 16); y++) {
 		m = (unsigned char*) desc + 21 + y * 5;
 		for (x = 0; x < *(unsigned int*) (desc + 16); x++) {

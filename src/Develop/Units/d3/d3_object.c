@@ -2,6 +2,7 @@
 
 #include "../m_alloc/m_alloc.h"
 #include "d3_camera.h"
+#include "d3_float_to_int.h"
 
 #ifdef REBREW_GOLD
 #else
@@ -62,12 +63,13 @@ int d3_ClipVertexList(unsigned int* a0)
 	D3_CLIP_VERTEX* v;
 	D3_CLIP_VERTEX* n;
 	float dc;
-	volatile float dn;
-	volatile float t;
-	volatile float db0, db1, db2, db3, db4;
-	volatile int inside;
-	volatile int next_inside;
-	volatile unsigned char bc;
+	float dn;
+	float t;
+	float delta[4];
+	float alpha_delta;
+	int inside;
+	int next_inside;
+	int channel;
 
 	*(int*) 0x633454 = 0;
 	if (((unsigned int) a0 + 8 | *a0 | (unsigned int) a0) == 0) {
@@ -88,46 +90,48 @@ int d3_ClipVertexList(unsigned int* a0)
 			k = 0;
 			if (k < *(unsigned int*) 0x633458) {
 				do {
-					{
-						v = cur[0];
-						n = cur[1];
-						dn = pl[-1] * n->x + n->z * pl[1] + n->y * pl[0];
-						next_inside = dn >= pl[2];
-						if (inside) {
-							*out++ = v;
-							*(int*) 0x633454 = *(int*) 0x633454 + 1;
-						}
-						if (inside != next_inside) {
-							t = (pl[2] - dc) / (dn - dc);
-							tmp->x = (n->x - v->x) * t + v->x;
-							tmp->y = (n->y - v->y) * t + v->y;
-							tmp->z = (n->z - v->z) * t + v->z;
-							tmp->w = (n->w - v->w) * t + v->w;
-							tmp->f2c = (n->f2c - v->f2c) * t + v->f2c;
-							db0 = (float) ((int) n->b40 - (int) v->b40);
-							db1 = (float) ((int) n->b41 - (int) v->b41);
-							db2 = (float) ((int) n->b42 - (int) v->b42);
-							db3 = (float) ((int) n->b43 - (int) v->b43);
-							db4 = (float) ((int) n->b4f - (int) v->b4f);
-							bc = db0 * t + v->b40;
-							tmp->b40 = bc;
-							bc = db1 * t + v->b41;
-							tmp->b41 = bc;
-							bc = db2 * t + v->b42;
-							tmp->b42 = bc;
-							bc = db3 * t + v->b43;
-							tmp->b43 = bc;
-							bc = db4 * t + v->b4f;
-							tmp->b4f = bc;
-							*out++ = tmp;
-							tmp++;
-							*(int*) 0x633454 = *(int*) 0x633454 + 1;
-						}
-						dc = dn;
-						inside = next_inside;
-						k++;
-						cur++;
+					v = cur[0];
+					n = cur[1];
+					dn = n->y * pl[0] + (n->z * pl[1] + n->x * pl[-1]);
+					next_inside = dn >= pl[2] ? 1 : 0;
+					if (inside) {
+						*out++ = v;
+						*(int*) 0x633454 = *(int*) 0x633454 + 1;
 					}
+					if (inside != next_inside) {
+						t = (pl[2] - dc) / (dn - dc);
+						delta[0] = n->x - v->x;
+						delta[1] = n->y - v->y;
+						delta[2] = n->z - v->z;
+						delta[3] = n->w - v->w;
+						tmp->x = delta[0] * t + v->x;
+						tmp->y = delta[1] * t + v->y;
+						tmp->z = delta[2] * t + v->z;
+						tmp->w = delta[3] * t + v->w;
+						tmp->f2c = (n->f2c - v->f2c) * t + v->f2c;
+						delta[0] = (float) ((int) n->b40 - (int) v->b40);
+						delta[1] = (float) ((int) n->b41 - (int) v->b41);
+						delta[2] = (float) ((int) n->b42 - (int) v->b42);
+						delta[3] = (float) ((int) n->b43 - (int) v->b43);
+						alpha_delta = (float) ((int) n->b4f - (int) v->b4f);
+						d3_FloatToInt(&channel, delta[0] * t + v->b40);
+						tmp->b40 = (unsigned char) channel;
+						d3_FloatToInt(&channel, delta[1] * t + v->b41);
+						tmp->b41 = (unsigned char) channel;
+						d3_FloatToInt(&channel, delta[2] * t + v->b42);
+						tmp->b42 = (unsigned char) channel;
+						d3_FloatToInt(&channel, delta[3] * t + v->b43);
+						tmp->b43 = (unsigned char) channel;
+						d3_FloatToInt(&channel, alpha_delta * t + v->b4f);
+						tmp->b4f = (unsigned char) channel;
+						*out++ = tmp;
+						tmp++;
+						*(int*) 0x633454 = *(int*) 0x633454 + 1;
+					}
+					dc = dn;
+					inside = next_inside;
+					k++;
+					cur++;
 				} while (k < *(unsigned int*) 0x633458);
 			}
 			*(int*) 0x633458 = *(int*) 0x633454;

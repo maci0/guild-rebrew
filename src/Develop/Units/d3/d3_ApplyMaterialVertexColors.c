@@ -1,3 +1,5 @@
+#include "Develop/Units/d3/d3_float_to_int.h"
+
 /* ADDRESS: GOLD 0x00452f90 */
 /* ADDRESS: GOLDDE 0x00452fa0 */
 void d3_ApplyMaterialVertexColors(char* mesh, char* obj)
@@ -10,15 +12,14 @@ void d3_ApplyMaterialVertexColors(char* mesh, char* obj)
 	register int i;
 	char* p;
 	unsigned int col;
-	volatile float scale;
-	volatile float bias;
+	float scale;
+	float bias;
 	float v;
 	int c;
 	char* dst;
 	int out;
 	unsigned char bc;
 	unsigned int rep;
-	int* volatile pout;
 
 	flags = *(unsigned char*) (mesh + 0x212);
 	b211 = *(unsigned char*) (mesh + 0x211);
@@ -45,7 +46,6 @@ void d3_ApplyMaterialVertexColors(char* mesh, char* obj)
 					col = *(unsigned int*) (obj + 0x190);
 				}
 				if (((unsigned char*) &col)[2] & 1) {
-					pout = &out;
 					bias = (float) ((unsigned char*) &col)[1];
 					scale = (float) ((unsigned char*) &col)[0];
 					for (c = 0; c < 3; c++) {
@@ -54,11 +54,8 @@ void d3_ApplyMaterialVertexColors(char* mesh, char* obj)
 							 bias) *
 							0.00390625f;
 						v *= scale;
-						if (255.0f < v) {
-							v = 255.0f;
-						}
-						*pout = v;
-						bc = (unsigned char) *pout;
+						d3_FloatToInt(&out, 255.0f < v ? 255.0f : v);
+						bc = (unsigned char) out;
 						((unsigned char*) &rep)[3] = bc;
 						((unsigned char*) &rep)[0] = bc;
 						((unsigned char*) &rep)[1] = bc;

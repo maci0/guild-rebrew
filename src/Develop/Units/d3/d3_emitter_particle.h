@@ -2,7 +2,7 @@
 #ifndef D3_EMITTER_PARTICLE_H
 #define D3_EMITTER_PARTICLE_H
 
-#if !defined(REBREW_GOLD) && !defined(REBREW_SERVER)
+#if !defined(REBREW_SERVER)
 #pragma pack(push, 1)
 /* SIZE 0x54 */
 typedef struct D3_EMITTER_PARTICLE {

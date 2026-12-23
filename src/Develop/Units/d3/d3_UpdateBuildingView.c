@@ -36,7 +36,7 @@ void* gm_NextEntityQueryMatch(void);
 void ch_UpdateAttachedModelPosition(char*, int);
 void d3_ApplyVegetationTextureSet(void);
 void d3_ApplySeasonTextureSet(void);
-void d3_UpdateBuildingSlotVisibility(void);
+void d3_UpdateBuildingSlotVisibility();
 void d3_InitGateNodeFlags(void);
 
 /* ADDRESS: GOLD 0x00513080 */

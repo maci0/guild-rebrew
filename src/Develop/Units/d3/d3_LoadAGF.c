@@ -5,6 +5,19 @@
 #include <string.h>
 extern char* d3_TextureBank;
 extern int vfs_RootDir;
+#ifdef REBREW_GOLD
+#define str_rb "rb"
+#define str_d3_io_LoadAGI_obj "d3_io:LoadAGI(obj)"
+#define str_d3_io_LoadAGF_poi "d3_io:LoadAGF(poi)"
+#define str_d3_io_RemoveDoubleMaterials "d3_io:RemoveDoubleMaterials"
+#define str_d3_io_RemoveUnusedMaterials "d3_io:RemoveUnusedMaterials"
+#define str_d3_io_LoadAGF_pol "d3_io:LoadAGF(pol)"
+#define str_d3_io_Materials_bool "d3_io:Materials(bool)"
+#define str_d3_io_TempMat_ReOrder "d3_io:TempMat[ReOrder]"
+#define str_d3_io_LoadAGF_texset "d3_io:LoadAGF(texset)"
+#define str_d3_io_LoadAGF_texref "d3_io:LoadAGF(texref)"
+#define str_BGF ".BGF"
+#else
 extern char str_rb[3];
 extern char str_d3_io_LoadAGI_obj[19];
 extern char str_d3_io_LoadAGF_poi[19];
@@ -16,6 +29,7 @@ extern char str_d3_io_TempMat_ReOrder[23];
 extern char str_d3_io_LoadAGF_texset[22];
 extern char str_d3_io_LoadAGF_texref[22];
 extern char str_BGF[5];
+#endif
 
 void* vfs_Tfopen(const char*, const char*, void*);
 void CloseVfsStream(void*);
@@ -86,7 +100,7 @@ typedef struct BGF_HEADER {
 	BGF_TEIL teil[4];
 } BGF_HEADER;
 
-/* Object built by this loader, native size 0x2a4. */
+/* Object built by this loader, native size 0x2a4 (Gold 0x20c). */
 typedef struct BGF_OBJ {
 	char name[0x40];
 	float* punkte;
@@ -95,6 +109,14 @@ typedef struct BGF_OBJ {
 	int anzahl_polys;
 	char unbekannt_050[0x24];
 	BGF_TEIL teile[4];
+#ifdef REBREW_GOLD
+	char unbekannt_1d4[0x0c];
+	int anzahl_texnamen;
+	int tex_stride;
+	char unbekannt_1e8[0x1c];
+	char* texnamen;
+	char unbekannt_208[4];
+#else
 	char unbekannt_1d4[0x10];
 	int anzahl_texnamen;
 	int tex_stride;
@@ -103,11 +125,22 @@ typedef struct BGF_OBJ {
 	char unbekannt_204[0x9d];
 	unsigned char flags;
 	char unbekannt_2a2[2];
+#endif
 } BGF_OBJ;
 
-BGF_OBJ* d3_LoadFastChunk(char*, char*, char*, int, int);
+int d3_LoadFastChunk();
 
-#if defined(REBREW_GOLDDETL)
+#if defined(REBREW_GOLD)
+void d3_RecalculateAndSmoothMesh(int, char);
+#define AGF_STREAM ((int) &vfs_RootDir)
+#define AGF_SIN_B sin(-1.5707963705062866)
+#define AGF_COS_B cos(-1.5707963705062866)
+#define AGF_SIN_A sin(3.1415927410125732)
+#define AGF_COS_A cos(3.1415927410125732)
+#define AGF_TEXTURES ((int) &d3_TextureBank)
+#define FINALIZE_MESH(mesh, flag) d3_RecalculateAndSmoothMesh((int) (mesh), (flag))
+#define TEXTURE_RECORD_SIZE 0x80
+#elif defined(REBREW_GOLDDETL)
 #define AGF_STREAM ((int) &vfs_RootDir)
 #define AGF_ANGLE_B 0x615c08
 #define AGF_ANGLE_A 0x615bc8
@@ -119,12 +152,27 @@ BGF_OBJ* d3_LoadFastChunk(char*, char*, char*, int, int);
 #define AGF_TEXTURES ((int) &d3_TextureBank)
 #endif
 
+#ifndef REBREW_GOLD
+#define AGF_SIN_B sin(*(double*) AGF_ANGLE_B)
+#define AGF_COS_B cos(*(double*) AGF_ANGLE_B)
+#define AGF_SIN_A sin(*(double*) AGF_ANGLE_A)
+#define AGF_COS_A cos(*(double*) AGF_ANGLE_A)
+#define FINALIZE_MESH d3_FinalizeStockObjectMesh
+#define TEXTURE_RECORD_SIZE 0x70
+#endif
+
 #pragma optimize("y", off)
 /* ADDRESS: GOLDTL 0x0044b480 */
+/* ADDRESS: GOLD 0x0044d330 */
+/* ADDRESS: GOLDDE 0x0044d330 */
 /* ADDRESS: GOLDDETL 0x00441920 */
-BGF_OBJ* d3_LoadAGF(char* name, char* objectName, char* nametab, int namestep, int namecount)
+char* d3_LoadAGF(char* name, char* objectName, char* nametab, int namestep, int namecount)
 {
+#ifdef REBREW_GOLD
+	char buf[0x100];
+#else
 	char buf[0x120];
+#endif
 	BGF_HEADER hdr;
 	BGF_OBJ* obj;
 	BGF_TEX* tex;
@@ -135,7 +183,9 @@ BGF_OBJ* d3_LoadAGF(char* name, char* objectName, char* nametab, int namestep, i
 	char* list;
 	char* dst;
 	char* p;
+#ifndef REBREW_GOLD
 	char ok;
+#endif
 	int res;
 	int i;
 	int j;
@@ -173,18 +223,33 @@ BGF_OBJ* d3_LoadAGF(char* name, char* objectName, char* nametab, int namestep, i
 	if (!strstr(buf, str_BGF)) {
 		goto done;
 	}
+#ifdef REBREW_GOLD
+	obj = (BGF_OBJ*) d3_LoadFastChunk(buf, objectName, nametab, namestep, namecount);
+	if (obj != 0) {
+		FINALIZE_MESH(obj, 0);
+		return (char*) obj;
+	}
+	d3_AddFLChunk(buf, d3_CheckVfsHeaderFlag(buf));
+	obj = (BGF_OBJ*) d3_LoadFastChunk(buf, objectName, nametab, namestep, namecount);
+	res = (int) obj;
+	if (obj != 0) {
+		FINALIZE_MESH(obj, 0);
+		return (char*) obj;
+	}
+#else
 	ok = d3_CheckVfsHeaderFlag(buf);
-	obj = d3_LoadFastChunk(buf, objectName, nametab, namestep, namecount);
+	obj = (BGF_OBJ*) d3_LoadFastChunk(buf, objectName, nametab, namestep, namecount);
 	if (obj == 0) {
 		d3_AddFLChunk(buf, ok);
-		obj = d3_LoadFastChunk(buf, objectName, nametab, namestep, namecount);
+		obj = (BGF_OBJ*) d3_LoadFastChunk(buf, objectName, nametab, namestep, namecount);
 		res = (int) obj;
 	}
 	if (obj != 0) {
 		obj->flags ^= (obj->flags ^ ((ok == 0) << 1)) & 2;
-		d3_FinalizeStockObjectMesh(obj, 0);
-		return obj;
+		FINALIZE_MESH(obj, 0);
+		return (char*) obj;
 	}
+#endif
 	copy_dst = &hdr;
 	copy_size = sizeof(hdr);
 #ifdef NOASM
@@ -232,11 +297,13 @@ BGF_OBJ* d3_LoadAGF(char* name, char* objectName, char* nametab, int namestep, i
 	if (hdr.anzahl_pol <= 0 || hdr.anzahl_poi <= 0) {
 		goto cleanup;
 	}
-	obj = m_alloc(0x2a4, str_d3_io_LoadAGI_obj);
+	obj = m_alloc(sizeof(BGF_OBJ), str_d3_io_LoadAGI_obj);
 	res = (int) obj;
 	strncpy(obj->name, objectName, 0x3f);
 	obj->name[0x3f] = 0;
+#ifndef REBREW_GOLD
 	obj->flags = (obj->flags & 0xfd) | ((hdr.flags & 1) << 1);
+#endif
 
 	/* Drop duplicate points and renumber every polygon corner. */
 	if (hdr.flags == 0) {
@@ -278,10 +345,10 @@ BGF_OBJ* d3_LoadAGF(char* name, char* objectName, char* nametab, int namestep, i
 	/* Build the transformed point array, three floats per point. */
 	obj->anzahl_punkte = hdr.anzahl_poi;
 	obj->punkte = m_alloc((hdr.anzahl_poi * 3 + 0x18) * 8, str_d3_io_LoadAGF_poi);
-	sb = sin(*(double*) AGF_ANGLE_B);
-	cb = cos(*(double*) AGF_ANGLE_B);
-	sa = sin(*(double*) AGF_ANGLE_A);
-	ca = cos(*(double*) AGF_ANGLE_A);
+	sb = AGF_SIN_B;
+	cb = AGF_COS_B;
+	sa = AGF_SIN_A;
+	ca = AGF_COS_A;
 	for (i = 0; i < obj->anzahl_punkte; i++) {
 		off = i * 0x18;
 		ay = *(float*) ((char*) hdr.poi + off + 4);
@@ -569,7 +636,7 @@ BGF_OBJ* d3_LoadAGF(char* name, char* objectName, char* nametab, int namestep, i
 		loaded_texture =
 			(void*) d3_LoadOrReuseTexture(obj->texnamen + i * 0x40, texture_style, texture_load_flags, texture_control);
 		if (loaded_texture != 0) {
-			idx = ((int) loaded_texture - *(int*) AGF_TEXTURES) / 0x70;
+			idx = ((int) loaded_texture - *(int*) AGF_TEXTURES) / TEXTURE_RECORD_SIZE;
 		}
 		else {
 			idx = -1;
@@ -593,7 +660,7 @@ BGF_OBJ* d3_LoadAGF(char* name, char* objectName, char* nametab, int namestep, i
 		obj->teile[i].wert[5] = hdr.teil[i].wert[5];
 		obj->teile[i].wert[4] = hdr.teil[i].wert[4];
 	}
-	d3_FinalizeStockObjectMesh(obj, 1);
+	FINALIZE_MESH(obj, 1);
 
 cleanup:
 	if (hdr.anzahl_tex > 0 && hdr.tex != 0) {
@@ -606,6 +673,6 @@ cleanup:
 		m_FreeTracked(hdr.poi);
 	}
 done:
-	return (BGF_OBJ*) res;
+	return (char*) res;
 }
 #pragma optimize("", on)

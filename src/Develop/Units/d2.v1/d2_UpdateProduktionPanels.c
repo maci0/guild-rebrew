@@ -32,17 +32,22 @@ extern char gm_GameTime[];
 
 int d2_SetForm(int k, int i);
 int gm_CollectBuildingStock(char* o, void* out, int producers);
+#if defined(REBREW_GOLD)
+int d2_CreateChildWindow(short x, short y, short width, short height, int flags, int parent);
+int d2_AddElementToWindow(short x, short y, int image, int window);
+#else
 int d2_CreateChildWindow(int x, int y, int cx, int cy, int flags, int win);
 int d2_AddElementToWindow(int x, int y, int a3, int win);
-int d2_AddWindowImage(int x, int y, int a3, int win, int a5);
+#endif
 int gm_GetElapsedMinutes(void* a, void* b);
 HE_ACTION_RECORD* he_StartHandlungSearch(int n, ...);
 HE_ACTION_RECORD* he_fn_Handlung(void);
 int io_AppendText(char*, ...);
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern Win_1015f40 d2_Windows[0x60];
 #if defined(REBREW_GOLD)
-#define D2_WIN_FONT(w) (*(short*) (0xf8f39c + (w) * 0x3c4))
+#include "Develop/Units/d2.v1/gold_window.h"
+#define lpObjektePROT g_item_def_table
+#define D2_WIN_FONT(w) (d2_Windows[(w)].font)
 #define D2_CTL_V05C(i) (((D2_CONTROL_GOLD*) (d2_Controls))[(i)].value_04c)
 #define D2_CTL_OVERLAY_SPRITE_RESOURCE_ID(i) (((D2_CONTROL_GOLD*) (d2_Controls))[(i)].overlay_sprite_resource_id)
 #define D2_CTL_OVERLAY_SPRITE_OFFSET_X(i) (((D2_CONTROL_GOLD*) (d2_Controls))[(i)].overlay_sprite_offset_x)
@@ -51,6 +56,7 @@ extern Win_1015f40 d2_Windows[0x60];
 #define D2_CTL_V1F4_BITS(i) (((D2_CONTROL_GOLD*) (d2_Controls))[(i)].value_1e4.bits)
 #define D2_DESTROY_ELEM d2_DestroyElement
 #else
+extern Win_1015f40 d2_Windows[0x60];
 #if defined(REBREW_GOLDDETL)
 #define D2_WIN_FONT(w) (*(int*) (((int) d2_Windows + 0x28c) + (w) * 0x3cc))
 #else
@@ -67,8 +73,10 @@ extern int g_10161cc[];
 #endif
 #define PANEL_PROTO(i) (((OBJECT_PROTOTYPE*) lpObjektePROT)[d2_ProductionPanels[i].product_id])
 /* ADDRESS: GOLDTL 0x00594de0 */
+/* ADDRESS: GOLD 0x0058c760 */
+/* ADDRESS: GOLDDE 0x0058c680 */
 /* ADDRESS: GOLDDETL 0x0057a8a0 */
-void d2_UpdateProduktionPanels(int formIdArg, int formTabArg, int panelCountArg)
+void d2_UpdateProduktionPanels(int formIdArg, int formTabArg, int panelCountArg, char* unusedArg)
 {
 	Stock stock;
 	unsigned char* obj;

@@ -5,7 +5,7 @@
 
 void* m_alloc(int size, char* tag);
 void m_FreeTracked(void* block);
-unsigned char d3_IsMirroredObjectVisible(char* object, unsigned int resource);
+unsigned char d3_IsMirroredObjectVisible(char* object, char* context);
 
 extern unsigned int d3_CurrentTick;
 extern float flt_1em7;
@@ -49,7 +49,7 @@ char d3_RenderMirroredObject(char* object, char* context)
 	if (mesh == 0 || object == g_633448) {
 		return 1;
 	}
-	object[0x211] ^= ((d3_IsMirroredObjectVisible(object, (unsigned int) context) << 6) ^ object[0x211]) & 0x40;
+	object[0x211] ^= ((d3_IsMirroredObjectVisible(object, context) << 6) ^ object[0x211]) & 0x40;
 	if (!(object[0x211] & 0x40)) {
 		return 1;
 	}

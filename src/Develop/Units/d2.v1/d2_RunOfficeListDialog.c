@@ -59,7 +59,7 @@ char* d2_RunOfficeListDialog(int officeKind, int arg1, int titleId, int fallback
 	register char* q;
 	int count = 0;
 	int again;
-	register int sel;
+	register int sel = 0;
 	int i;
 	int j;
 	float f;
@@ -68,7 +68,6 @@ char* d2_RunOfficeListDialog(int officeKind, int arg1, int titleId, int fallback
 	p = 0;
 	dlg = d2_LoadForm(0, 0, "special\\amt2");
 	d2_CenterDialogWindows(dlg);
-	sel = 0;
 	again = 1;
 	for (;;) {
 		if (again) {

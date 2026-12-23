@@ -6,7 +6,7 @@ void d3_SetEffectDirection(char*, int, int);
 char* d3_CreateParticleSystem(unsigned int, char*, unsigned int, int, int, int);
 /* GOLD 0x00456340, 0x00456b50, 0x00457450; GOLDDE 0x10 higher */
 void d3_UpdateDirectedEmitter();
-void d3_UpdateDriftEmitter();
+char d3_UpdateDriftEmitter();
 unsigned char d3_StepParticleEmitter(void*, unsigned int);
 
 #pragma optimize("y", off)

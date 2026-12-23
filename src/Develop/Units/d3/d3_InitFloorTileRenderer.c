@@ -1,7 +1,7 @@
 extern unsigned int g_fe79fc;
 extern unsigned int g_fe7a00;
 extern unsigned int g_fe7a04;
-extern unsigned int g_fbac60;
+extern unsigned int d3_FloorBlueTable;
 extern unsigned char g_63373c;
 extern unsigned char g_63373d;
 extern float g_fbb8a0;
@@ -26,7 +26,7 @@ extern void d3_BuildFloorTileAtlasCoordinates(float* coords);
 /* ADDRESS: GOLDDE 0x0043fe00 */
 void d3_InitFloorTileRenderer(int count, unsigned int resolution, unsigned char mode, unsigned char option)
 {
-	dd_BuildPixelChannelTables(g_fe79fc, g_fe7a00, g_fe7a04, &g_fbac60);
+	dd_BuildPixelChannelTables(g_fe79fc, g_fe7a00, g_fe7a04, &d3_FloorBlueTable);
 	d3_InitFloorTileCache(count);
 	d3_SetFloorTextureResolution(resolution);
 	g_63373c = mode;

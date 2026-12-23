@@ -8,6 +8,8 @@ int gm_CollectStockEntries(void*, void*, int);
 void d3snd_PlaySoundEffect(int, int, int, int);
 
 /* ADDRESS: GOLDTL 0x004c3800 */
+/* ADDRESS: GOLD 0x004c2f30 */
+/* ADDRESS: GOLDDE 0x004c2f30 */
 /* ADDRESS: GOLDDETL 0x004b12b0 */
 void d3snd_PlayShopFavorGreeting(void* arg)
 {
@@ -21,7 +23,11 @@ void d3snd_PlayShopFavorGreeting(void* arg)
 
 	stock_has_no_entries = 0;
 	greeting_variant = gm_RandomMod(3);
+#ifdef REBREW_GOLD
+	obj = *(void**) (*(int*) ((char*) arg + 0x34) + 0x200);
+#else
 	obj = *(void**) (*(int*) ((char*) arg + 0x34) + 0x204);
+#endif
 	if (obj != 0) {
 		shop_entity = *(unsigned char**) ((char*) obj + 0x16c);
 		favor_tier = (int) gm_CalcEntityFavor(gm_LocalPlayerSlot, *(unsigned short*) (shop_entity + 0x27), 1) / 33;
@@ -38,10 +44,20 @@ void d3snd_PlayShopFavorGreeting(void* arg)
 
 		if (favor_tier == 0) {
 			if (stock_has_no_entries) {
-				d3snd_PlaySoundEffect(*(unsigned short*) obj, d3snd_ShopGreetingSampleBank, (int) "_SCHLECHTE_GUNST", 3);
+				d3snd_PlaySoundEffect(
+					*(unsigned short*) obj,
+					d3snd_ShopGreetingSampleBank,
+					(int) "_SCHLECHTE_GUNST",
+					3
+				);
 			}
 			else {
-				d3snd_PlaySoundEffect(*(unsigned short*) obj, d3snd_ShopGreetingSampleBank, (int) "_SCHLECHTE_GUNST", greeting_variant);
+				d3snd_PlaySoundEffect(
+					*(unsigned short*) obj,
+					d3snd_ShopGreetingSampleBank,
+					(int) "_SCHLECHTE_GUNST",
+					greeting_variant
+				);
 			}
 		}
 		else if (favor_tier == 1) {
@@ -49,7 +65,12 @@ void d3snd_PlayShopFavorGreeting(void* arg)
 				d3snd_PlaySoundEffect(*(unsigned short*) obj, d3snd_ShopGreetingSampleBank, (int) "_MITTLERE_GUNST", 3);
 			}
 			else {
-				d3snd_PlaySoundEffect(*(unsigned short*) obj, d3snd_ShopGreetingSampleBank, (int) "_MITTLERE_GUNST", greeting_variant);
+				d3snd_PlaySoundEffect(
+					*(unsigned short*) obj,
+					d3snd_ShopGreetingSampleBank,
+					(int) "_MITTLERE_GUNST",
+					greeting_variant
+				);
 			}
 		}
 		else if (favor_tier >= 2) {
@@ -57,7 +78,12 @@ void d3snd_PlayShopFavorGreeting(void* arg)
 				d3snd_PlaySoundEffect(*(unsigned short*) obj, d3snd_ShopGreetingSampleBank, (int) "_GUTE_GUNST", 3);
 			}
 			else {
-				d3snd_PlaySoundEffect(*(unsigned short*) obj, d3snd_ShopGreetingSampleBank, (int) "_GUTE_GUNST", greeting_variant);
+				d3snd_PlaySoundEffect(
+					*(unsigned short*) obj,
+					d3snd_ShopGreetingSampleBank,
+					(int) "_GUTE_GUNST",
+					greeting_variant
+				);
 			}
 		}
 	}

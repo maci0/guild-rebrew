@@ -1,5 +1,6 @@
 /* clang-format off */
 #include "Develop/Units/d3/client_lighting.h"
+#include "Develop/Units/d3/d3_float_to_int.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 /* clang-format on */
@@ -8,6 +9,8 @@ extern volatile int gm_GameTicks;
 /* clang-format off */
 #include "Develop/client_types.h"
 /* clang-format on */
+
+extern float d3_MorphLightRadius;
 
 typedef struct D3_OBJECT_LIGHT_QUERY {
 	char* ref;
@@ -38,10 +41,9 @@ char d3_UpdateObjectLighting(char* o)
 	D3_LIGHT_COLOR color;
 	int i;
 	int tmp;
-	float v[3];
+	float v[4];
 	float m;
 	float s;
-	float lum;
 
 	if (*(int*) (o + 0x1cc) == 0) {
 		*(char**) (o + 0x1cc) = d3_SelectObjectLod(o);
@@ -54,7 +56,7 @@ char d3_UpdateObjectLighting(char* o)
 	color.b[0] = 0xff;
 	d3_SceneRenderLock++;
 	d3_UpdateObjectLodAndLighting(o);
-	*(int*) 0x633b18 = 0;
+	d3_MorphLightRadius = 0.0f;
 	p = *(char**) mesh;
 	for (i = 0; i < *(int*) (mesh + 8); i++, p += 0x50) {
 		*(int*) (p + 0x30) = *(int*) &d3_SceneAmbientColor.x;
@@ -75,7 +77,7 @@ char d3_UpdateObjectLighting(char* o)
 		q.list = 0;
 	}
 	p = *(char**) mesh;
-	if (*(char*) 0x633450 != 0) {
+	if (*(unsigned char*) 0x633450) {
 		for (i = 0; i < *(int*) (mesh + 8); i++, p += 0x50) {
 			v[0] = *(float*) (p + 0x30);
 			v[1] = *(float*) (p + 0x34);
@@ -93,11 +95,11 @@ char d3_UpdateObjectLighting(char* o)
 				v[1] = v[1] * s;
 				v[2] = v[2] * s;
 			}
-			tmp = v[0];
+			d3_FloatToInt(&tmp, v[0]);
 			p[0x46] = tmp;
-			tmp = v[1];
+			d3_FloatToInt(&tmp, v[1]);
 			p[0x45] = tmp;
-			tmp = v[2];
+			d3_FloatToInt(&tmp, v[2]);
 			p[0x44] = tmp;
 			*(int*) (p + 0x40) = *(int*) (p + 0x44);
 		}
@@ -107,18 +109,14 @@ char d3_UpdateObjectLighting(char* o)
 			v[0] = *(float*) (p + 0x30);
 			v[1] = *(float*) (p + 0x34);
 			v[2] = *(float*) (p + 0x38);
-			lum = v[0] * 0.3f + v[1] * 0.59f + v[2] * 0.11f;
-			tmp = lum;
-			if ((unsigned int) tmp >= 0xff) {
-				tmp = 0xff;
-			}
-			p[0x46] = tmp;
+			d3_FloatToInt(&tmp, v[0] * 0.3f + v[1] * 0.59f + v[2] * 0.11f);
+			p[0x46] = (unsigned int) tmp < 0xff ? tmp : 0xff;
 			*(int*) (p + 0x40) = *(int*) (p + 0x44);
 		}
 	}
 	d3_ApplyMaterialVertexColors(o, mesh, 0, color.u);
 	d3_VisitSceneObjects(*(char**) (o + 0x208), 0, 4, d3_UpdateChildObjectLightCallback, o);
-	*(int*) 0x633b18 = 0;
+	d3_MorphLightRadius = 0.0f;
 	o[0x210] |= 4;
 	*(int*) (o + 0x44) = gm_GameTicks;
 	*(int*) (*(char**) (o + 0x1ec) + 0x95c) = LightingUpdateCount;

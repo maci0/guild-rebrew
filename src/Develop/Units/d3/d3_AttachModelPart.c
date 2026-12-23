@@ -4,6 +4,216 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
 /* clang-format on */
 
+#ifdef REBREW_GOLD
+#include "Develop/Units/d3/client_scene_resources.h"
+
+#include <stdio.h>
+
+typedef struct D3_PART_VERTEX D3_PART_VERTEX;
+
+/* SIZE 0x38 */
+typedef struct {
+	char p0[0x18];
+	int vertex_index[3];
+	int texture_id;
+	int texture_slot;
+	char p2c[0x0c];
+} D3_MODEL_FACE;
+
+/* SIZE 0x18 */
+typedef struct {
+	char p0[0x18];
+} D3_MODEL_VERTEX;
+
+typedef struct {
+	char name[0x40];
+	D3_MODEL_VERTEX* vertices;
+	int vertex_count;
+	D3_MODEL_FACE* faces;
+	int face_count;
+	char p50[0x18c];
+	int refs;
+	int count;
+	char p1e4[0x20];
+	char (*texture_names)[0x40];
+} Mesh;
+
+/* SIZE 0x50 */
+struct D3_PART_VERTEX {
+	char p0[0x40];
+	int diffuse;
+	int specular;
+	D3_MODEL_VERTEX* source;
+	unsigned char flags;
+	unsigned char translucent;
+	char p4e[2];
+};
+
+/* SIZE 0x28 */
+typedef struct {
+	D3_PART_VERTEX* vertices[3];
+	char pc[4];
+	D3_MODEL_FACE* source;
+	SCENE_RESOURCE* texture;
+	int x18;
+	int x1c;
+	int x20;
+	char x24;
+	char p25;
+	unsigned char hidden : 1;
+	unsigned char unused : 2;
+	unsigned char translucent : 1;
+	unsigned char rest : 4;
+	char p27;
+} D3_PART_FACE;
+
+/* SIZE 0x198 */
+typedef struct {
+	D3_PART_VERTEX* vertices;
+	D3_PART_FACE* faces;
+	int vertex_count;
+	int face_count;
+	Mesh* mesh;
+	SCENE_RESOURCE** cur;
+	char p18[0x17c];
+	char b194;
+	char b195;
+	char p196[2];
+} Obj;
+
+typedef struct {
+	char p0[0xf4];
+	Obj subs[3];
+	Obj obj;
+	char p754[0x218];
+	unsigned char count;
+} Set;
+
+typedef struct {
+	char p0[0x1cc];
+	void* cur;
+	char p1d0[0x1c];
+	Set* set;
+	char p1f0[0x24];
+	int x214;
+} Ent;
+
+void d3_AddRefTexture(void* texture, char all);
+void d3_AllocObjectGeometry(int part);
+void* d3_SelectObjectLod(Ent*);
+
+/* ADDRESS: GOLD 0x0044c610 */
+/* ADDRESS: GOLDDE 0x0044c610 */
+void d3_AttachModelPart(Ent* e, Obj* o, int id)
+{
+	char buf[0x100];
+	Mesh* m;
+	D3_PART_FACE* face;
+	SCENE_RESOURCE* texture;
+	unsigned char color[4];
+	int i;
+	int k;
+
+	m = (Mesh*) d3_FindCachedModel((char*) id);
+	if (m == 0) {
+		return;
+	}
+	o->vertex_count = m->vertex_count;
+	o->face_count = m->face_count;
+	o->mesh = m;
+	o->b194 = 0;
+	d3_AllocObjectGeometry((int) o);
+	*(int*) color = -1;
+	if (o->vertex_count > 0) {
+		for (i = 0; i < o->vertex_count + 8; i++) {
+			o->vertices[i].source = &m->vertices[i];
+			o->vertices[i].flags = 0;
+			o->vertices[i].diffuse = -1;
+			o->vertices[i].specular = -1;
+		}
+	}
+	face = o->faces;
+	for (i = 0; i < o->face_count; i++, face++) {
+		face->hidden = 0;
+		face->x20 = 0;
+		face->x1c = 0;
+		face->x18 = 0;
+		face->source = &m->faces[i];
+		for (k = 0; k < 3; k++) {
+			face->vertices[k] = &o->vertices[face->source->vertex_index[k]];
+			face->vertices[k]->flags |= 0x80;
+		}
+		face->x24 = 0;
+		if (face->source->texture_id >= 0) {
+			texture = face->texture = &d3_TextureBank[face->source->texture_id];
+			if (texture->alpha < 0xff || (texture->color_flags & 3)) {
+				color[3] = texture->alpha;
+				if (texture->color_flags & 1) {
+					color[0] = texture->alpha;
+					color[1] = texture->alpha;
+					color[2] = texture->alpha;
+				}
+				else {
+					color[0] = 0xff;
+					color[1] = 0xff;
+					color[2] = 0xff;
+				}
+				for (k = 0; k < 3; k++) {
+					face->vertices[k]->diffuse = *(int*) color;
+					face->vertices[k]->specular = *(int*) color;
+				}
+			}
+			face->translucent = texture->flags;
+			for (k = 0; k < 3; k++) {
+				face->vertices[k]->translucent = texture->flags & 1;
+			}
+		}
+		else {
+			face->texture = 0;
+		}
+	}
+	o->b195 = 0;
+	o->cur = m_alloc(m->count * 4, "d3_io:CurTexSet");
+	for (i = 0; i < m->count; i++) {
+		for (k = 0; k < o->face_count; k++) {
+			if (o->faces[k].source != 0 && o->faces[k].source->texture_slot == i) {
+				if (o->faces[k].texture != 0) {
+					o->cur[i] = o->faces[k].texture;
+					d3_AddRefTexture(o->cur[i], 1);
+				}
+				else {
+					sprintf(buf, "stock object %s, texture %s not found", m->name, m->texture_names[i]);
+				}
+				break;
+			}
+		}
+	}
+	for (i = 0; i < m->count; i++) {
+		if (o->cur[i] == 0) {
+			strcpy(buf, "Error attaching Stock-Object \"");
+			strcat(buf, m->name);
+			strcat(buf, "\": Not all Textures used/found!");
+			break;
+		}
+	}
+	if (o != &e->set->obj) {
+		e->set->count++;
+		e->x214 = 4;
+		if (e->cur == 0) {
+			e->cur = d3_SelectObjectLod(e);
+			if (e->cur == 0) {
+				for (i = 0; e->cur == 0 && i < 3; i++) {
+					if (e->set->subs[i].face_count > 0 && e->set->subs[i].vertex_count > 0 &&
+						e->set->subs[i].mesh != 0) {
+						e->cur = &e->set->subs[i];
+					}
+				}
+			}
+		}
+	}
+	m->refs++;
+}
+#else
 /* SIZE 0x288 */
 typedef struct {
 	char name[0x44];
@@ -160,3 +370,4 @@ void d3_AttachModelPart(Ent* e, Obj* o, int id)
 	}
 	m->refs++;
 }
+#endif

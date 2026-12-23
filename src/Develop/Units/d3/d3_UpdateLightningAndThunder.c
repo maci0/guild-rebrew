@@ -12,8 +12,8 @@ extern float d3snd_AmbientVolumeScale;
 extern float flt_127_0;
 extern char str_DonnerMittel_s[];
 
-void d3_RenderRainLines(int);
-void d3_RenderSnowLines(int);
+void d3_RenderRainLines();
+void d3_RenderSnowLines();
 unsigned short gm_RandomMod(int);
 int sb_PlayVoice(int, char*, int, int, int, int, int);
 /* clang-format off */

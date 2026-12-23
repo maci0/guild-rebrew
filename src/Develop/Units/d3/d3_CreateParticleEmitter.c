@@ -1,6 +1,6 @@
 #include "Develop/Units/d3/d3_particle_system.h"
 void d3_UpdateDirectedEmitter();
-void d3_UpdateDriftEmitter();
+char d3_UpdateDriftEmitter();
 #include "Develop/Units/d3/d3_object.h"
 
 #include <string.h>

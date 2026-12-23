@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_float_to_int.h"
 #include "Develop/Units/d3/d3_floor_gold.h"
 #include "Develop/Units/d3/d3_object.h"
 
@@ -19,14 +20,12 @@ void d3_UpdateFloorLighting(D3_FLOOR_GOLD* self)
 	char* context[2];
 	char* light;
 	unsigned char *heights, *mask, *output, *previous, *next, *corners;
-	float direction[3];
+	float direction[4];
+	float normal[4];
 	float strength, gradient, vertical, horizontal, vertical_squared;
-	float slope_x, slope_y, inverse_length, dot, channel;
-	volatile float normal_x, normal_y;
+	float slope_x, slope_y, inverse_length, dot;
 	int slope_x_int, slope_y_int;
-	volatile int channel_int;
-	volatile int* volatile channel_ptr;
-	unsigned int channel_u;
+	int channel;
 	int channel_index;
 	unsigned char corner0, corner2, corner3;
 	volatile unsigned char corner1;
@@ -103,30 +102,25 @@ void d3_UpdateFloorLighting(D3_FLOOR_GOLD* self)
 		horizontal += horizontal;
 		vertical_squared = vertical * vertical;
 		row = 0;
-		for (y = 1; y <= width; ++y) {
-			previous = heights + ((y - 2) & (width - 1)) * width;
-			next = heights + (y & (width - 1)) * width;
-			for (x = 1; width >= x; ++x) {
-				slope_x_int = heights[row + (x & (width - 1))];
-				slope_x_int -= heights[row + ((x - 2) & (width - 1))];
+		for (y = 0; y < width; ++y) {
+			previous = heights + ((y - 1) & (width - 1)) * width;
+			next = heights + ((y + 1) & (width - 1)) * width;
+			for (x = 0; x < width; ++x) {
+				slope_x_int = heights[row + ((x + 1) & (width - 1))];
+				slope_x_int -= heights[row + ((x - 1) & (width - 1))];
 				slope_x = (float) slope_x_int * gradient;
-				slope_y_int = next[x - 1];
-				slope_y_int -= previous[x - 1];
+				slope_y_int = next[x];
+				slope_y_int -= previous[x];
 				slope_y = (float) slope_y_int * horizontal;
 				inverse_length = 1.0f / (float) sqrt(slope_y * slope_y + slope_x * slope_x + vertical_squared);
-				normal_x = inverse_length * slope_x;
-				normal_y = vertical * inverse_length;
-				dot = (direction[2] * (inverse_length * slope_y) + direction[1] * normal_y) + direction[0] * normal_x;
+				normal[0] = inverse_length * slope_x;
+				normal[1] = vertical * inverse_length;
+				normal[2] = inverse_length * slope_y;
+				dot = direction[2] * normal[2] + direction[1] * normal[1] + direction[0] * normal[0];
 				if (dot < 0.0f) {
-					channel_ptr = &channel_int;
-					channel_index = (int) (dot * (-1023.0));
-					channel = strength * d3_FloorLightFalloffTable[-channel_index];
-					*channel_ptr = (int) channel;
-					channel_u = *channel_ptr;
-					if (channel_u > 127) {
-						channel_u = 127;
-					}
-					mask[row + x - 1] |= (unsigned char) channel_u;
+					channel_index = -(int) (dot * -1023.0);
+					d3_FloatToInt(&channel, strength * d3_FloorLightFalloffTable[-channel_index]);
+					mask[row + x] |= (unsigned char) ((unsigned int) channel > 127 ? 127 : channel);
 				}
 			}
 			row += width;

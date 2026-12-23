@@ -30358,7 +30358,11 @@ updated_by = "test"
 ["GOLD.0x00414590"]
 size = 854
 updated_by = "rehome"
-updated_at = "2026-10-24T13:58:37+00:00"
+updated_at = "2026-12-23T10:01:42+00:00"
+file = "src/Develop/Units/d3/d3_RenderRainLines.c"
+name = "d3_RenderRainLines"
+symbol = "_d3_RenderRainLines"
+kind = "FUNCTION"
 
 ["GOLD.0x00414590".verification]
 source_hash = "1bf7f7eb959e3930033fff070822e19ba39574832b219e4f89d8c37829249d9e"
@@ -30411,6 +30415,38 @@ measured_at = "2026-10-22T08:35:52+00:00"
 
 ["GOLD.0x00414590".binding_history.replacement]
 
+
+[["GOLD.0x00414590".binding_history]]
+action = "rebind"
+reason = "Native body at this address compared with the compiled C over 300 emulated runs and by instruction listing"
+changed_at = "2026-12-23T10:01:42.739190+00:00"
+counterpart_va = 0
+
+["GOLD.0x00414590".binding_history.previous]
+size = 854
+
+["GOLD.0x00414590".binding_history.previous.verification]
+source_hash = "1bf7f7eb959e3930033fff070822e19ba39574832b219e4f89d8c37829249d9e"
+reference_hash = "ff600992508631dc8bcfef8bffa6949a0afdf66140513ba40f4c03d51d102752"
+reference_size = "854"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x414590"
+context_hash = ""
+defines = "[\"REBREW_GOLD\"]"
+input_hash = "50bcb197813a359917c762e9140bf5cd753cf61eb08e9b795b69feff2a1dcba1"
+writer = "verify"
+status = "STUB"
+measured_at = "2026-10-22T08:35:52+00:00"
+
+["GOLD.0x00414590".binding_history.replacement]
+file = "src/Develop/Units/d3/d3_RenderRainLines.c"
+name = "d3_RenderRainLines"
+symbol = "_d3_RenderRainLines"
+kind = "FUNCTION"
 ["GOLD.0x004148f0"]
 size = 607
 status = "SIZE_MISMATCH"
@@ -30888,7 +30924,11 @@ updated_by = "test"
 ["GOLD.0x00415380"]
 size = 793
 updated_by = "rehome"
-updated_at = "2026-10-24T13:58:37+00:00"
+updated_at = "2026-12-23T10:01:56+00:00"
+file = "src/Develop/Units/d3/d3_RenderSnowLines.c"
+name = "d3_RenderSnowLines"
+symbol = "_d3_RenderSnowLines"
+kind = "FUNCTION"
 
 ["GOLD.0x00415380".verification]
 source_hash = "ae7b4d4df4248fba8c3547976116bdbda3d63b0fb319c3d220eeba749e5451a9"
@@ -30941,6 +30981,38 @@ measured_at = "2026-10-22T08:35:52+00:00"
 
 ["GOLD.0x00415380".binding_history.replacement]
 
+
+[["GOLD.0x00415380".binding_history]]
+action = "rebind"
+reason = "Native body at this address compared with the compiled C over 300 emulated runs and by instruction listing"
+changed_at = "2026-12-23T10:01:56.642604+00:00"
+counterpart_va = 0
+
+["GOLD.0x00415380".binding_history.previous]
+size = 793
+
+["GOLD.0x00415380".binding_history.previous.verification]
+source_hash = "ae7b4d4df4248fba8c3547976116bdbda3d63b0fb319c3d220eeba749e5451a9"
+reference_hash = "123b17fde776db248ef8d1fe9c235ff057f265d801177db9c93676107857815f"
+reference_size = "793"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x415380"
+context_hash = ""
+defines = "[\"REBREW_GOLD\"]"
+input_hash = "19d41d2c827e73a4f013715a72da034ea3e6b2fb28e1cbfb9a6b7089110c5a38"
+writer = "verify"
+status = "STUB"
+measured_at = "2026-10-22T08:35:52+00:00"
+
+["GOLD.0x00415380".binding_history.replacement]
+file = "src/Develop/Units/d3/d3_RenderSnowLines.c"
+name = "d3_RenderSnowLines"
+symbol = "_d3_RenderSnowLines"
+kind = "FUNCTION"
 ["GOLD.0x004156a0"]
 size = 1065
 status = "NEAR_MATCHING"
@@ -37652,7 +37724,11 @@ updated_by = "test"
 ["GOLD.0x0041d2e0"]
 size = 2768
 updated_by = "rehome"
-updated_at = "2026-10-24T13:58:37+00:00"
+updated_at = "2026-12-23T10:03:32+00:00"
+file = "src/Develop/Units/dd_vesa/dd_InitDisplayMode.c"
+name = "dd_InitDisplayMode"
+symbol = "_dd_InitDisplayMode"
+kind = "FUNCTION"
 
 ["GOLD.0x0041d2e0".verification]
 source_hash = "90527c507bd011ea1366f04754504458ea45734da55bdb79622c2d1177bf803b"
@@ -37705,6 +37781,38 @@ measured_at = "2026-10-22T08:35:52+00:00"
 
 ["GOLD.0x0041d2e0".binding_history.replacement]
 
+
+[["GOLD.0x0041d2e0".binding_history]]
+action = "rebind"
+reason = "Native body at this address compared with the compiled C over 300 emulated runs and by instruction listing"
+changed_at = "2026-12-23T10:03:32.967188+00:00"
+counterpart_va = 0
+
+["GOLD.0x0041d2e0".binding_history.previous]
+size = 2768
+
+["GOLD.0x0041d2e0".binding_history.previous.verification]
+source_hash = "90527c507bd011ea1366f04754504458ea45734da55bdb79622c2d1177bf803b"
+reference_hash = "fc4bd04d597ec84d9ebf3ca7b31c410640a9ab3c9e23184578d422c640072b8a"
+reference_size = "2768"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x41d2e0"
+context_hash = ""
+defines = "[\"REBREW_GOLD\"]"
+input_hash = "eef2f9186cb1f63f6b568b7191582d7d88d65bda49995f4eb065e8a220e159c3"
+writer = "verify"
+status = "STUB"
+measured_at = "2026-10-22T08:35:52+00:00"
+
+["GOLD.0x0041d2e0".binding_history.replacement]
+file = "src/Develop/Units/dd_vesa/dd_InitDisplayMode.c"
+name = "dd_InitDisplayMode"
+symbol = "_dd_InitDisplayMode"
+kind = "FUNCTION"
 ["GOLD.0x0041ddb0"]
 size = 119
 status = "RELOC"
@@ -64759,7 +64867,11 @@ updated_by = "test"
 ["GOLD.0x0043a7d0"]
 size = 2211
 updated_by = "rehome"
-updated_at = "2026-10-24T13:58:39+00:00"
+updated_at = "2026-12-23T10:02:08+00:00"
+file = "src/Develop/Units/d3/d3_RenderSortedTrianglesHW.c"
+name = "d3_RenderSortedTrianglesHW"
+symbol = "_d3_RenderSortedTrianglesHW"
+kind = "FUNCTION"
 
 ["GOLD.0x0043a7d0".verification]
 source_hash = "37755721afc38966002684fef474e7b7aabe7a56675af18f5797233d7a69ff50"
@@ -64812,10 +64924,46 @@ measured_at = "2026-10-22T08:35:52+00:00"
 
 ["GOLD.0x0043a7d0".binding_history.replacement]
 
+
+[["GOLD.0x0043a7d0".binding_history]]
+action = "rebind"
+reason = "Native body at this address compared with the compiled C over 300 emulated runs and by instruction listing"
+changed_at = "2026-12-23T10:02:08.749242+00:00"
+counterpart_va = 0
+
+["GOLD.0x0043a7d0".binding_history.previous]
+size = 2211
+
+["GOLD.0x0043a7d0".binding_history.previous.verification]
+source_hash = "37755721afc38966002684fef474e7b7aabe7a56675af18f5797233d7a69ff50"
+reference_hash = "0c7cce0f568e273d7c30a29e80cab162c801facf054ba56a169ef7afb7bcf7c5"
+reference_size = "2211"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x43a7d0"
+context_hash = ""
+defines = "[\"REBREW_GOLD\"]"
+input_hash = "06348969305d0f5cb1c0aac52358610ae0456377261043aa5d682e70f5795828"
+writer = "verify"
+status = "STUB"
+measured_at = "2026-10-22T08:35:52+00:00"
+
+["GOLD.0x0043a7d0".binding_history.replacement]
+file = "src/Develop/Units/d3/d3_RenderSortedTrianglesHW.c"
+name = "d3_RenderSortedTrianglesHW"
+symbol = "_d3_RenderSortedTrianglesHW"
+kind = "FUNCTION"
 ["GOLD.0x0043b080"]
 size = 636
 updated_by = "rehome"
-updated_at = "2026-10-24T13:58:39+00:00"
+updated_at = "2026-12-23T10:02:19+00:00"
+file = "src/Develop/Units/d3/d3_RenderSortedTrianglesSW.c"
+name = "d3_RenderSortedTrianglesSW"
+symbol = "_d3_RenderSortedTrianglesSW"
+kind = "FUNCTION"
 
 ["GOLD.0x0043b080".verification]
 source_hash = "44384a758a1818d61531f3011cc67a6b19e25882f822542c659e14c4b0cba85c"
@@ -64868,6 +65016,38 @@ measured_at = "2026-10-22T08:35:52+00:00"
 
 ["GOLD.0x0043b080".binding_history.replacement]
 
+
+[["GOLD.0x0043b080".binding_history]]
+action = "rebind"
+reason = "Native body at this address compared with the compiled C over 300 emulated runs and by instruction listing"
+changed_at = "2026-12-23T10:02:19.314553+00:00"
+counterpart_va = 0
+
+["GOLD.0x0043b080".binding_history.previous]
+size = 636
+
+["GOLD.0x0043b080".binding_history.previous.verification]
+source_hash = "44384a758a1818d61531f3011cc67a6b19e25882f822542c659e14c4b0cba85c"
+reference_hash = "d4b670820af5817c7f770c48d0a74527f2a9edd4bf0e3b9012dc9579d8026ac9"
+reference_size = "636"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x43b080"
+context_hash = ""
+defines = "[\"REBREW_GOLD\"]"
+input_hash = "9a7e67b75d698ced03052421ddf684aa8079434233d11097f5aeaee60846d2b8"
+writer = "verify"
+status = "STUB"
+measured_at = "2026-10-22T08:35:52+00:00"
+
+["GOLD.0x0043b080".binding_history.replacement]
+file = "src/Develop/Units/d3/d3_RenderSortedTrianglesSW.c"
+name = "d3_RenderSortedTrianglesSW"
+symbol = "_d3_RenderSortedTrianglesSW"
+kind = "FUNCTION"
 ["GOLD.0x0043b300"]
 size = 767
 status = "SIZE_MISMATCH"
@@ -69934,7 +70114,11 @@ kind = "FUNCTION"
 ["GOLD.0x0043eab0"]
 size = 704
 updated_by = "rehome"
-updated_at = "2026-10-24T13:58:39+00:00"
+updated_at = "2026-12-23T10:00:20+00:00"
+file = "src/Develop/Units/d3/d3_BlitWeightedFloorRows16NoMMX.c"
+name = "d3_BlitWeightedFloorRows16NoMMX"
+symbol = "_d3_BlitWeightedFloorRows16NoMMX"
+kind = "FUNCTION"
 
 ["GOLD.0x0043eab0".verification]
 source_hash = "50f2032eba2955fdd42611ebcb1ee950b3d62637cc2cfa2768af5babbf27050b"
@@ -69987,6 +70171,38 @@ measured_at = "2026-10-22T08:35:53+00:00"
 
 ["GOLD.0x0043eab0".binding_history.replacement]
 
+
+[["GOLD.0x0043eab0".binding_history]]
+action = "rebind"
+reason = "Native body at this address compared with the compiled C over 300 emulated runs and by instruction listing"
+changed_at = "2026-12-23T10:00:20.921374+00:00"
+counterpart_va = 0
+
+["GOLD.0x0043eab0".binding_history.previous]
+size = 704
+
+["GOLD.0x0043eab0".binding_history.previous.verification]
+source_hash = "50f2032eba2955fdd42611ebcb1ee950b3d62637cc2cfa2768af5babbf27050b"
+reference_hash = "6f9a0d5dcdb53c9e16f3f3f4f38e2e256682863d695cb167e710faf70611e0d4"
+reference_size = "704"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x43eab0"
+context_hash = ""
+defines = "[\"REBREW_GOLD\"]"
+input_hash = "04514989fc225463192706c4854b154799705344b0fb5f38c9542e885253d108"
+writer = "verify"
+status = "STUB"
+measured_at = "2026-10-22T08:35:53+00:00"
+
+["GOLD.0x0043eab0".binding_history.replacement]
+file = "src/Develop/Units/d3/d3_BlitWeightedFloorRows16NoMMX.c"
+name = "d3_BlitWeightedFloorRows16NoMMX"
+symbol = "_d3_BlitWeightedFloorRows16NoMMX"
+kind = "FUNCTION"
 ["GOLD.0x0043ed70"]
 size = 382
 status = "SIZE_MISMATCH"
@@ -78541,7 +78757,11 @@ kind = "FUNCTION"
 ["GOLD.0x0044c610"]
 size = 949
 updated_by = "rehome"
-updated_at = "2026-10-24T13:58:40+00:00"
+updated_at = "2026-12-23T10:00:10+00:00"
+file = "src/Develop/Units/d3/d3_AttachModelPart.c"
+name = "d3_AttachModelPart"
+symbol = "_d3_AttachModelPart"
+kind = "FUNCTION"
 
 ["GOLD.0x0044c610".verification]
 source_hash = "e03accbf66c0a63a1d81d520bb512264a6697c0a8bc99c58774f7f3039e13c0f"
@@ -78594,6 +78814,38 @@ measured_at = "2026-10-22T08:35:53+00:00"
 
 ["GOLD.0x0044c610".binding_history.replacement]
 
+
+[["GOLD.0x0044c610".binding_history]]
+action = "rebind"
+reason = "Native body at this address compared with the compiled C over 300 emulated runs and by instruction listing"
+changed_at = "2026-12-23T10:00:10.250165+00:00"
+counterpart_va = 0
+
+["GOLD.0x0044c610".binding_history.previous]
+size = 949
+
+["GOLD.0x0044c610".binding_history.previous.verification]
+source_hash = "e03accbf66c0a63a1d81d520bb512264a6697c0a8bc99c58774f7f3039e13c0f"
+reference_hash = "d48fc0ba6b2e3f776036f9e9d163e2a6ad7ffa3d46faa61ee209eff2f9266890"
+reference_size = "949"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x44c610"
+context_hash = ""
+defines = "[\"REBREW_GOLD\"]"
+input_hash = "f0e880cc62fd16601ae3763e96005a7547ad8e3569a435a1e379680bd7689724"
+writer = "verify"
+status = "STUB"
+measured_at = "2026-10-22T08:35:53+00:00"
+
+["GOLD.0x0044c610".binding_history.replacement]
+file = "src/Develop/Units/d3/d3_AttachModelPart.c"
+name = "d3_AttachModelPart"
+symbol = "_d3_AttachModelPart"
+kind = "FUNCTION"
 ["GOLD.0x0044c9d0"]
 size = 480
 status = "RELOC"
@@ -79223,8 +79475,12 @@ kind = "FUNCTION"
 
 ["GOLD.0x0044d330"]
 size = 3054
-updated_by = "fix-sizes"
-updated_at = "2026-12-22T12:29:49+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-23T10:00:56+00:00"
+file = "src/Develop/Units/d3/d3_LoadAGF.c"
+name = "d3_LoadAGF"
+symbol = "_d3_LoadAGF"
+kind = "FUNCTION"
 
 ["GOLD.0x0044d330".verification]
 source_hash = "b8ed3ffed20ab5b23cdd000f0230aac30728b4161566c9b4fd1ff3ca899c6325"
@@ -79277,6 +79533,38 @@ measured_at = "2026-10-22T08:35:53+00:00"
 
 ["GOLD.0x0044d330".binding_history.replacement]
 
+
+[["GOLD.0x0044d330".binding_history]]
+action = "rebind"
+reason = "Native body at this address compared with the compiled C over 300 emulated runs and by instruction listing"
+changed_at = "2026-12-23T10:00:56.266723+00:00"
+counterpart_va = 0
+
+["GOLD.0x0044d330".binding_history.previous]
+size = 3054
+
+["GOLD.0x0044d330".binding_history.previous.verification]
+source_hash = "b8ed3ffed20ab5b23cdd000f0230aac30728b4161566c9b4fd1ff3ca899c6325"
+reference_hash = "28bf644fa2b041e0faa6561dd9b14e3390c8978ddeef2c3fef5b6f23dfc40a99"
+reference_size = "3088"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x44d330"
+context_hash = ""
+defines = "[\"REBREW_GOLD\"]"
+input_hash = "31060938a55d7c87c15e301edfdb27df6d7c5bcb28e63b595aa6ab7012a15c95"
+writer = "verify"
+status = "STUB"
+measured_at = "2026-10-22T08:35:53+00:00"
+
+["GOLD.0x0044d330".binding_history.replacement]
+file = "src/Develop/Units/d3/d3_LoadAGF.c"
+name = "d3_LoadAGF"
+symbol = "_d3_LoadAGF"
+kind = "FUNCTION"
 ["GOLD.0x0044df40"]
 size = 307
 status = "RELOC"
@@ -84064,7 +84352,11 @@ updated_by = "test"
 ["GOLD.0x00450850"]
 size = 1369
 updated_by = "rehome"
-updated_at = "2026-10-24T13:58:40+00:00"
+updated_at = "2026-12-23T10:01:06+00:00"
+file = "src/Develop/Units/d3/d3_LoadFastChunk.c"
+name = "d3_LoadFastChunk"
+symbol = "_d3_LoadFastChunk"
+kind = "FUNCTION"
 
 ["GOLD.0x00450850".verification]
 source_hash = "0bc265ebac90e3f9c8a284d542f7406b4da598700f2a5f200826788c24abfef1"
@@ -84117,6 +84409,38 @@ measured_at = "2026-10-22T08:35:53+00:00"
 
 ["GOLD.0x00450850".binding_history.replacement]
 
+
+[["GOLD.0x00450850".binding_history]]
+action = "rebind"
+reason = "Native body at this address compared with the compiled C over 300 emulated runs and by instruction listing"
+changed_at = "2026-12-23T10:01:06.237581+00:00"
+counterpart_va = 0
+
+["GOLD.0x00450850".binding_history.previous]
+size = 1369
+
+["GOLD.0x00450850".binding_history.previous.verification]
+source_hash = "0bc265ebac90e3f9c8a284d542f7406b4da598700f2a5f200826788c24abfef1"
+reference_hash = "1f7dc26417254f795e10425fb2fc86fdbca8929e64dd4a418d580c97f6b8da58"
+reference_size = "1369"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x450850"
+context_hash = ""
+defines = "[\"REBREW_GOLD\"]"
+input_hash = "cedc29d1c86e2b4c58c8afc9d83d678f35d6ef2900f1a9727abaa587e1400685"
+writer = "verify"
+status = "STUB"
+measured_at = "2026-10-22T08:35:53+00:00"
+
+["GOLD.0x00450850".binding_history.replacement]
+file = "src/Develop/Units/d3/d3_LoadFastChunk.c"
+name = "d3_LoadFastChunk"
+symbol = "_d3_LoadFastChunk"
+kind = "FUNCTION"
 ["GOLD.0x00450db0"]
 size = 244
 status = "RELOC"
@@ -84425,7 +84749,11 @@ kind = "FUNCTION"
 ["GOLD.0x00451f00"]
 size = 924
 updated_by = "rehome"
-updated_at = "2026-10-24T13:58:40+00:00"
+updated_at = "2026-12-23T09:59:56+00:00"
+file = "src/Develop/Units/d3/d3_ApplyLightFlicker.c"
+name = "d3_ApplyLightFlicker"
+symbol = "_d3_ApplyLightFlicker"
+kind = "FUNCTION"
 
 ["GOLD.0x00451f00".verification]
 source_hash = "242cc3b479c0b79849ca48ac25b81efcf4a7c8a57faee01d718475b9337891cc"
@@ -84478,6 +84806,38 @@ measured_at = "2026-10-22T08:35:53+00:00"
 
 ["GOLD.0x00451f00".binding_history.replacement]
 
+
+[["GOLD.0x00451f00".binding_history]]
+action = "rebind"
+reason = "Native body at this address compared with the compiled C over 300 emulated runs and by instruction listing"
+changed_at = "2026-12-23T09:59:56.806590+00:00"
+counterpart_va = 0
+
+["GOLD.0x00451f00".binding_history.previous]
+size = 924
+
+["GOLD.0x00451f00".binding_history.previous.verification]
+source_hash = "242cc3b479c0b79849ca48ac25b81efcf4a7c8a57faee01d718475b9337891cc"
+reference_hash = "717203f0a0fb3c8db70fb5170df6ac3017219f7714d9bf895267120596062fb2"
+reference_size = "924"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x451f00"
+context_hash = ""
+defines = "[\"REBREW_GOLD\"]"
+input_hash = "36ee0d7a5f904eebe51410f0721fd1e70b6a5a00090b4479a2cbfeed81895b63"
+writer = "verify"
+status = "STUB"
+measured_at = "2026-10-22T08:35:53+00:00"
+
+["GOLD.0x00451f00".binding_history.replacement]
+file = "src/Develop/Units/d3/d3_ApplyLightFlicker.c"
+name = "d3_ApplyLightFlicker"
+symbol = "_d3_ApplyLightFlicker"
+kind = "FUNCTION"
 ["GOLD.0x004522a0"]
 size = 1673
 status = "SIZE_MISMATCH"
@@ -85384,7 +85744,11 @@ measured_at = "2026-12-22T17:24:29+00:00"
 ["GOLD.0x004535a0"]
 size = 739
 updated_by = "rehome"
-updated_at = "2026-10-24T13:58:41+00:00"
+updated_at = "2026-12-23T10:03:02+00:00"
+file = "src/Develop/Units/d3/d3_UpdateAnimatedObjectLighting.c"
+name = "d3_UpdateAnimatedObjectLighting"
+symbol = "_d3_UpdateAnimatedObjectLighting"
+kind = "FUNCTION"
 
 ["GOLD.0x004535a0".verification]
 source_hash = "7f133ccbb1c4470b2fb452e5b3fe7d1c8eedc17c093d6190c763c34344edd176"
@@ -85437,6 +85801,38 @@ measured_at = "2026-10-22T08:35:53+00:00"
 
 ["GOLD.0x004535a0".binding_history.replacement]
 
+
+[["GOLD.0x004535a0".binding_history]]
+action = "rebind"
+reason = "Native body at this address compared with the compiled C over 300 emulated runs and by instruction listing"
+changed_at = "2026-12-23T10:03:02.436961+00:00"
+counterpart_va = 0
+
+["GOLD.0x004535a0".binding_history.previous]
+size = 739
+
+["GOLD.0x004535a0".binding_history.previous.verification]
+source_hash = "7f133ccbb1c4470b2fb452e5b3fe7d1c8eedc17c093d6190c763c34344edd176"
+reference_hash = "43e201f4959fc34597e1676cfe5f73ccb6ede9b81a9213322e00366e8324d85e"
+reference_size = "739"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x4535a0"
+context_hash = ""
+defines = "[\"REBREW_GOLD\"]"
+input_hash = "c2df874bd0f392e2602c77c1468af21d898dbc5440b829ce995d75e8bc25b687"
+writer = "verify"
+status = "STUB"
+measured_at = "2026-10-22T08:35:53+00:00"
+
+["GOLD.0x004535a0".binding_history.replacement]
+file = "src/Develop/Units/d3/d3_UpdateAnimatedObjectLighting.c"
+name = "d3_UpdateAnimatedObjectLighting"
+symbol = "_d3_UpdateAnimatedObjectLighting"
+kind = "FUNCTION"
 ["GOLD.0x00453890"]
 size = 128
 status = "RELOC"
@@ -87065,7 +87461,11 @@ kind = "FUNCTION"
 ["GOLD.0x00454880"]
 size = 844
 updated_by = "rehome"
-updated_at = "2026-10-24T13:58:41+00:00"
+updated_at = "2026-12-23T10:00:31+00:00"
+file = "src/Develop/Units/d3/d3_CreateOutline.c"
+name = "d3_CreateOutline"
+symbol = "_d3_CreateOutline"
+kind = "FUNCTION"
 
 ["GOLD.0x00454880".verification]
 source_hash = "fec35a0bf25329903831c937d0e2110a74bbf8d9838b8126e77025446cd811e4"
@@ -87118,10 +87518,46 @@ measured_at = "2026-10-22T08:35:53+00:00"
 
 ["GOLD.0x00454880".binding_history.replacement]
 
+
+[["GOLD.0x00454880".binding_history]]
+action = "rebind"
+reason = "Native body at this address compared with the compiled C over 300 emulated runs and by instruction listing"
+changed_at = "2026-12-23T10:00:31.665282+00:00"
+counterpart_va = 0
+
+["GOLD.0x00454880".binding_history.previous]
+size = 844
+
+["GOLD.0x00454880".binding_history.previous.verification]
+source_hash = "fec35a0bf25329903831c937d0e2110a74bbf8d9838b8126e77025446cd811e4"
+reference_hash = "2773ed9484836f13f1168857331f6615e78f60691e5c2c4a1cab4b084ec6dcdc"
+reference_size = "848"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x454880"
+context_hash = ""
+defines = "[\"REBREW_GOLD\"]"
+input_hash = "dbd81184982f324958a37ca5b2497dd42756193d315d55ef0d5e248146b23cc8"
+writer = "verify"
+status = "STUB"
+measured_at = "2026-10-22T08:35:53+00:00"
+
+["GOLD.0x00454880".binding_history.replacement]
+file = "src/Develop/Units/d3/d3_CreateOutline.c"
+name = "d3_CreateOutline"
+symbol = "_d3_CreateOutline"
+kind = "FUNCTION"
 ["GOLD.0x00454bd0"]
 size = 721
 updated_by = "rehome"
-updated_at = "2026-10-24T13:58:41+00:00"
+updated_at = "2026-12-23T09:59:43+00:00"
+file = "src/Develop/Units/d3/d3_AllocMaterialClipBuffer.c"
+name = "d3_AllocMaterialClipBuffer"
+symbol = "_d3_AllocMaterialClipBuffer"
+kind = "FUNCTION"
 
 ["GOLD.0x00454bd0".verification]
 source_hash = "3d883c7c9fab49358e2dd1548b431657ae4024fa70dffab51182f1d9eb2a9a33"
@@ -87174,6 +87610,38 @@ measured_at = "2026-10-22T08:35:53+00:00"
 
 ["GOLD.0x00454bd0".binding_history.replacement]
 
+
+[["GOLD.0x00454bd0".binding_history]]
+action = "rebind"
+reason = "Native body at this address compared with the compiled C over 300 emulated runs and by instruction listing"
+changed_at = "2026-12-23T09:59:43.722324+00:00"
+counterpart_va = 0
+
+["GOLD.0x00454bd0".binding_history.previous]
+size = 721
+
+["GOLD.0x00454bd0".binding_history.previous.verification]
+source_hash = "3d883c7c9fab49358e2dd1548b431657ae4024fa70dffab51182f1d9eb2a9a33"
+reference_hash = "e8c8672be99d52cf78a87fcc1346486233750c61b7859854d9990decd9da904d"
+reference_size = "736"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x454bd0"
+context_hash = ""
+defines = "[\"REBREW_GOLD\"]"
+input_hash = "edd5160706b5e7362b27c5258821de8b7ccbe3884189139e17523d714d8ba4b5"
+writer = "verify"
+status = "STUB"
+measured_at = "2026-10-22T08:35:53+00:00"
+
+["GOLD.0x00454bd0".binding_history.replacement]
+file = "src/Develop/Units/d3/d3_AllocMaterialClipBuffer.c"
+name = "d3_AllocMaterialClipBuffer"
+symbol = "_d3_AllocMaterialClipBuffer"
+kind = "FUNCTION"
 ["GOLD.0x00454eb0"]
 size = 165
 status = "RELOC"
@@ -87277,7 +87745,11 @@ kind = "FUNCTION"
 ["GOLD.0x00454f60"]
 size = 358
 updated_by = "rehome"
-updated_at = "2026-10-24T13:58:41+00:00"
+updated_at = "2026-12-23T10:00:45+00:00"
+file = "src/Develop/Units/d3/d3_IsMirroredObjectVisible.c"
+name = "d3_IsMirroredObjectVisible"
+symbol = "_d3_IsMirroredObjectVisible"
+kind = "FUNCTION"
 
 ["GOLD.0x00454f60".verification]
 source_hash = "d32a79fe2d0196e8bff5416e6b8609c9be3699c1e4c31e3ddc0d80cd60cb2917"
@@ -87330,6 +87802,38 @@ measured_at = "2026-10-22T08:35:53+00:00"
 
 ["GOLD.0x00454f60".binding_history.replacement]
 
+
+[["GOLD.0x00454f60".binding_history]]
+action = "rebind"
+reason = "Native body at this address compared with the compiled C over 300 emulated runs and by instruction listing"
+changed_at = "2026-12-23T10:00:45.752629+00:00"
+counterpart_va = 0
+
+["GOLD.0x00454f60".binding_history.previous]
+size = 358
+
+["GOLD.0x00454f60".binding_history.previous.verification]
+source_hash = "d32a79fe2d0196e8bff5416e6b8609c9be3699c1e4c31e3ddc0d80cd60cb2917"
+reference_hash = "77e9feaa8dcd629217d22e0ae3b7f3c67b4f45fcfcbe2743ade0494f059ed922"
+reference_size = "368"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x454f60"
+context_hash = ""
+defines = "[\"REBREW_GOLD\"]"
+input_hash = "a03640b9f994732801f74b161b8c14f5006c30169e239fb28f94a4746fc468c7"
+writer = "verify"
+status = "STUB"
+measured_at = "2026-10-22T08:35:53+00:00"
+
+["GOLD.0x00454f60".binding_history.replacement]
+file = "src/Develop/Units/d3/d3_IsMirroredObjectVisible.c"
+name = "d3_IsMirroredObjectVisible"
+symbol = "_d3_IsMirroredObjectVisible"
+kind = "FUNCTION"
 ["GOLD.0x004550d0"]
 size = 974
 status = "SIZE_MISMATCH"
@@ -88238,8 +88742,12 @@ updated_by = "test"
 
 ["GOLD.0x00456b50"]
 size = 2302
-updated_by = "fix-sizes"
-updated_at = "2026-12-22T12:29:49+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-23T10:03:23+00:00"
+file = "src/Develop/Units/d3/d3_particle_emitters.c"
+name = "d3_UpdateDriftEmitter"
+symbol = "_d3_UpdateDriftEmitter"
+kind = "FUNCTION"
 
 ["GOLD.0x00456b50".verification]
 source_hash = "4d0f8514eed68d8e59731f8094dda527fbdf9c63e7e1b02fc635717b71f770c6"
@@ -88292,6 +88800,38 @@ measured_at = "2026-10-22T08:35:53+00:00"
 
 ["GOLD.0x00456b50".binding_history.replacement]
 
+
+[["GOLD.0x00456b50".binding_history]]
+action = "rebind"
+reason = "Native body at this address compared with the compiled C over 300 emulated runs and by instruction listing"
+changed_at = "2026-12-23T10:03:23.193221+00:00"
+counterpart_va = 0
+
+["GOLD.0x00456b50".binding_history.previous]
+size = 2302
+
+["GOLD.0x00456b50".binding_history.previous.verification]
+source_hash = "4d0f8514eed68d8e59731f8094dda527fbdf9c63e7e1b02fc635717b71f770c6"
+reference_hash = "1397741c2f6170be282b49db3f3b4e05c2facbdcc65c5520b769548503542ce6"
+reference_size = "4048"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x456b50"
+context_hash = ""
+defines = "[\"REBREW_GOLD\"]"
+input_hash = "fe343456c2d0965ea684a0fe0475cd3623cba94a8e3f88da392f9c6cc4a34c54"
+writer = "verify"
+status = "STUB"
+measured_at = "2026-10-22T08:35:53+00:00"
+
+["GOLD.0x00456b50".binding_history.replacement]
+file = "src/Develop/Units/d3/d3_particle_emitters.c"
+name = "d3_UpdateDriftEmitter"
+symbol = "_d3_UpdateDriftEmitter"
+kind = "FUNCTION"
 ["GOLD.0x00457b20"]
 size = 248
 status = "RELOC"
@@ -88884,7 +89424,11 @@ measured_at = "2026-12-22T23:57:31+00:00"
 ["GOLD.0x004586c0"]
 size = 161
 updated_by = "rehome"
-updated_at = "2026-10-24T13:58:41+00:00"
+updated_at = "2026-12-23T10:01:28+00:00"
+file = "src/Develop/Units/d3/d3_RemoveObjectFromCellTree.c"
+name = "d3_RemoveObjectFromCellTree"
+symbol = "_d3_RemoveObjectFromCellTree"
+kind = "FUNCTION"
 
 ["GOLD.0x004586c0".verification]
 source_hash = "76276ce470a4baacda9ec7cb0eb5f7df0f2794cdd52987aa304e0d0da194e151"
@@ -88942,6 +89486,38 @@ measured_at = "2026-10-23T15:32:03+00:00"
 
 ["GOLD.0x004586c0".binding_history.replacement]
 
+
+[["GOLD.0x004586c0".binding_history]]
+action = "rebind"
+reason = "Native body at this address compared with the compiled C over 300 emulated runs and by instruction listing"
+changed_at = "2026-12-23T10:01:28.063519+00:00"
+counterpart_va = 0
+
+["GOLD.0x004586c0".binding_history.previous]
+size = 161
+
+["GOLD.0x004586c0".binding_history.previous.verification]
+source_hash = "76276ce470a4baacda9ec7cb0eb5f7df0f2794cdd52987aa304e0d0da194e151"
+reference_hash = "9a1ee48cbea33a02318cdbfb25fe0ef4f2537fc47e4096a757f7ffc40dccc6b9"
+reference_size = "161"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "bbace514d0961f0a01a420c8b9646cf8a7abfa75a970971fe52a732b0d369791"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x4586c0"
+context_hash = ""
+defines = "[\"REBREW_GOLD\"]"
+input_hash = "efa856e9dd17583bc393ed43db3597ba2ca399fb3f4fc292640f8df0cd7fd500"
+status = "RELOC"
+writer = "test"
+measured_at = "2026-10-23T15:32:03+00:00"
+
+["GOLD.0x004586c0".binding_history.replacement]
+file = "src/Develop/Units/d3/d3_RemoveObjectFromCellTree.c"
+name = "d3_RemoveObjectFromCellTree"
+symbol = "_d3_RemoveObjectFromCellTree"
+kind = "FUNCTION"
 ["GOLD.0x00458770"]
 size = 48
 status = "RELOC"
@@ -90116,7 +90692,11 @@ updated_by = "test"
 ["GOLD.0x00459970"]
 size = 303
 updated_by = "rehome"
-updated_at = "2026-10-24T13:58:41+00:00"
+updated_at = "2026-12-23T10:02:52+00:00"
+file = "src/Develop/Units/d3/d3_TransformMorphNormalsToView.c"
+name = "d3_TransformMorphNormalsToView"
+symbol = "_d3_TransformMorphNormalsToView"
+kind = "FUNCTION"
 
 ["GOLD.0x00459970".verification]
 source_hash = "da790780eef770960ec43550f0806c3f94be2f3d1b7617e3d2ddc4b4103918b7"
@@ -90169,6 +90749,38 @@ measured_at = "2026-10-22T08:35:53+00:00"
 
 ["GOLD.0x00459970".binding_history.replacement]
 
+
+[["GOLD.0x00459970".binding_history]]
+action = "rebind"
+reason = "Native body at this address compared with the compiled C over 300 emulated runs and by instruction listing"
+changed_at = "2026-12-23T10:02:52.871067+00:00"
+counterpart_va = 0
+
+["GOLD.0x00459970".binding_history.previous]
+size = 303
+
+["GOLD.0x00459970".binding_history.previous.verification]
+source_hash = "da790780eef770960ec43550f0806c3f94be2f3d1b7617e3d2ddc4b4103918b7"
+reference_hash = "2ad9d263c38884a242d51b1495b852ea2000509a2252a94a71741e90d28da73a"
+reference_size = "304"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x459970"
+context_hash = ""
+defines = "[\"REBREW_GOLD\"]"
+input_hash = "83151f684b9115de79f097d38fdba2124f4f83a033cc04c3aeda1f3f792d3c8e"
+writer = "verify"
+status = "STUB"
+measured_at = "2026-10-22T08:35:53+00:00"
+
+["GOLD.0x00459970".binding_history.replacement]
+file = "src/Develop/Units/d3/d3_TransformMorphNormalsToView.c"
+name = "d3_TransformMorphNormalsToView"
+symbol = "_d3_TransformMorphNormalsToView"
+kind = "FUNCTION"
 ["GOLD.0x00459aa0"]
 size = 711
 status = "SIZE_MISMATCH"
@@ -90283,7 +90895,11 @@ updated_by = "test"
 ["GOLD.0x00459d70"]
 size = 204
 updated_by = "rehome"
-updated_at = "2026-10-24T13:58:41+00:00"
+updated_at = "2026-12-23T10:02:32+00:00"
+file = "src/Develop/Units/d3/d3_SetupRightEdgeStep.c"
+name = "d3_SetupRightEdgeStep"
+symbol = "_d3_SetupRightEdgeStep"
+kind = "FUNCTION"
 
 ["GOLD.0x00459d70".verification]
 source_hash = "f67ba8d2a94d9f3ca83b187732533da61928157c9b6e5f71e96390fde15f6a50"
@@ -90336,6 +90952,38 @@ measured_at = "2026-10-23T18:23:07+00:00"
 
 ["GOLD.0x00459d70".binding_history.replacement]
 
+
+[["GOLD.0x00459d70".binding_history]]
+action = "rebind"
+reason = "Native body at this address compared with the compiled C over 300 emulated runs and by instruction listing"
+changed_at = "2026-12-23T10:02:32.756667+00:00"
+counterpart_va = 0
+
+["GOLD.0x00459d70".binding_history.previous]
+size = 204
+
+["GOLD.0x00459d70".binding_history.previous.verification]
+source_hash = "f67ba8d2a94d9f3ca83b187732533da61928157c9b6e5f71e96390fde15f6a50"
+reference_hash = "3ded4b64b05bb37e3cac736e3fe0d2d6ef68922e13c51f6cdafe813b476966f0"
+reference_size = "204"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "bbace514d0961f0a01a420c8b9646cf8a7abfa75a970971fe52a732b0d369791"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x459d70"
+context_hash = ""
+defines = "[\"REBREW_GOLD\"]"
+input_hash = "b2a25c8cb98276fda995f0852d82e8ef95991441ee5790d07e99f4e790d3fc04"
+status = "STUB"
+writer = "test"
+measured_at = "2026-10-23T18:23:07+00:00"
+
+["GOLD.0x00459d70".binding_history.replacement]
+file = "src/Develop/Units/d3/d3_SetupRightEdgeStep.c"
+name = "d3_SetupRightEdgeStep"
+symbol = "_d3_SetupRightEdgeStep"
+kind = "FUNCTION"
 ["GOLD.0x00459e40"]
 size = 312
 status = "SIZE_MISMATCH"
@@ -90635,7 +91283,11 @@ kind = "FUNCTION"
 ["GOLD.0x0045a2d0"]
 size = 905
 updated_by = "rehome"
-updated_at = "2026-10-24T13:58:41+00:00"
+updated_at = "2026-12-23T10:01:16+00:00"
+file = "src/Develop/Units/d3/d3_RasterizeHeightTriangle.c"
+name = "d3_RasterizeHeightTriangle"
+symbol = "_d3_RasterizeHeightTriangle"
+kind = "FUNCTION"
 
 ["GOLD.0x0045a2d0".verification]
 source_hash = "5b827dc5d261826d89f08bca687b010eeaef644104271a8bb90534321918e3be"
@@ -90688,10 +91340,46 @@ measured_at = "2026-10-22T08:35:53+00:00"
 
 ["GOLD.0x0045a2d0".binding_history.replacement]
 
+
+[["GOLD.0x0045a2d0".binding_history]]
+action = "rebind"
+reason = "Native body at this address compared with the compiled C over 300 emulated runs and by instruction listing"
+changed_at = "2026-12-23T10:01:16.531161+00:00"
+counterpart_va = 0
+
+["GOLD.0x0045a2d0".binding_history.previous]
+size = 905
+
+["GOLD.0x0045a2d0".binding_history.previous.verification]
+source_hash = "5b827dc5d261826d89f08bca687b010eeaef644104271a8bb90534321918e3be"
+reference_hash = "cebfa3ac64a8c484950d916348a1bbdd05e8dc5ac81887e2f059e097ac774580"
+reference_size = "905"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x45a2d0"
+context_hash = ""
+defines = "[\"REBREW_GOLD\"]"
+input_hash = "559ca92e505b995df72cc1266d054eebb84835751c234e669a7b24d8a9881146"
+writer = "verify"
+status = "STUB"
+measured_at = "2026-10-22T08:35:53+00:00"
+
+["GOLD.0x0045a2d0".binding_history.replacement]
+file = "src/Develop/Units/d3/d3_RasterizeHeightTriangle.c"
+name = "d3_RasterizeHeightTriangle"
+symbol = "_d3_RasterizeHeightTriangle"
+kind = "FUNCTION"
 ["GOLD.0x0045a660"]
 size = 204
 updated_by = "rehome"
-updated_at = "2026-10-24T13:58:41+00:00"
+updated_at = "2026-12-23T10:02:43+00:00"
+file = "src/Develop/Units/d3/d3_SetupShadowLeftEdgeStep.c"
+name = "d3_SetupShadowLeftEdgeStep"
+symbol = "_d3_SetupShadowLeftEdgeStep"
+kind = "FUNCTION"
 
 ["GOLD.0x0045a660".verification]
 source_hash = "f89b7d5bfe222a96b309dd6212db908ff7303738a8730f8310c5822290318bb7"
@@ -90744,6 +91432,38 @@ measured_at = "2026-10-23T18:22:56+00:00"
 
 ["GOLD.0x0045a660".binding_history.replacement]
 
+
+[["GOLD.0x0045a660".binding_history]]
+action = "rebind"
+reason = "Native body at this address compared with the compiled C over 300 emulated runs and by instruction listing"
+changed_at = "2026-12-23T10:02:43.154265+00:00"
+counterpart_va = 0
+
+["GOLD.0x0045a660".binding_history.previous]
+size = 204
+
+["GOLD.0x0045a660".binding_history.previous.verification]
+source_hash = "f89b7d5bfe222a96b309dd6212db908ff7303738a8730f8310c5822290318bb7"
+reference_hash = "0d3b02a8094164281e00366cf960edcd203f2cab66d1c7ff96b81f49a61ac5cb"
+reference_size = "204"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "bbace514d0961f0a01a420c8b9646cf8a7abfa75a970971fe52a732b0d369791"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x45a660"
+context_hash = ""
+defines = "[\"REBREW_GOLD\"]"
+input_hash = "4e43cd7cdd0017d45ee06af65d8a57dbeebcc123df190fbb235dcf720c8bdb2e"
+status = "STUB"
+writer = "test"
+measured_at = "2026-10-23T18:22:56+00:00"
+
+["GOLD.0x0045a660".binding_history.replacement]
+file = "src/Develop/Units/d3/d3_SetupShadowLeftEdgeStep.c"
+name = "d3_SetupShadowLeftEdgeStep"
+symbol = "_d3_SetupShadowLeftEdgeStep"
+kind = "FUNCTION"
 ["GOLD.0x0045a730"]
 size = 318
 status = "SIZE_MISMATCH"
@@ -120886,7 +121606,11 @@ kind = "FUNCTION"
 ["GOLD.0x00478b40"]
 size = 122
 updated_by = "rehome"
-updated_at = "2026-10-24T13:58:42+00:00"
+updated_at = "2026-12-23T09:59:29+00:00"
+file = "src/Develop/Units/d2.v1/d2_bmp24_loader.c"
+name = "d2_LoadBmp24Surface"
+symbol = "_d2_LoadBmp24Surface"
+kind = "FUNCTION"
 
 ["GOLD.0x00478b40".verification]
 source_hash = "9872cf57ac747a1845992687bca1b93e567f8faeeaaab52bd9736f24ee4d2b6c"
@@ -120939,6 +121663,38 @@ measured_at = "2026-10-22T08:35:54+00:00"
 
 ["GOLD.0x00478b40".binding_history.replacement]
 
+
+[["GOLD.0x00478b40".binding_history]]
+action = "rebind"
+reason = "Native body at this address compared with the compiled C over 300 emulated runs and by instruction listing"
+changed_at = "2026-12-23T09:59:29.547024+00:00"
+counterpart_va = 0
+
+["GOLD.0x00478b40".binding_history.previous]
+size = 122
+
+["GOLD.0x00478b40".binding_history.previous.verification]
+source_hash = "9872cf57ac747a1845992687bca1b93e567f8faeeaaab52bd9736f24ee4d2b6c"
+reference_hash = "6424ad04eddaf13025e5c246f930d2ea878cf3bce500fb3de69db7b4e4aceb4b"
+reference_size = "128"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x478b40"
+context_hash = ""
+defines = "[\"REBREW_GOLD\"]"
+input_hash = "bed4f93191ee8f65a8e4d57a77257889e9ecf8582f24e1cc59d9c3c138ac3f79"
+writer = "verify"
+status = "STUB"
+measured_at = "2026-10-22T08:35:54+00:00"
+
+["GOLD.0x00478b40".binding_history.replacement]
+file = "src/Develop/Units/d2.v1/d2_bmp24_loader.c"
+name = "d2_LoadBmp24Surface"
+symbol = "_d2_LoadBmp24Surface"
+kind = "FUNCTION"
 ["GOLD.0x00478bc0"]
 size = 122
 status = "RELOC"
@@ -251705,7 +252461,11 @@ updated_by = "test"
 ["GOLD.0x00511f50"]
 size = 1450
 updated_by = "rehome"
-updated_at = "2026-10-24T13:58:47+00:00"
+updated_at = "2026-12-23T10:03:13+00:00"
+file = "src/Develop/Units/d3/d3_UpdateBuildingSlotVisibility.c"
+name = "d3_UpdateBuildingSlotVisibility"
+symbol = "_d3_UpdateBuildingSlotVisibility"
+kind = "FUNCTION"
 
 ["GOLD.0x00511f50".verification]
 source_hash = "2a6d76e8ef0e562c7bffc6d02aa15c3d0b433e96f643a5bfa9e528e6cbf2d6c9"
@@ -251758,6 +252518,38 @@ measured_at = "2026-10-22T08:35:57+00:00"
 
 ["GOLD.0x00511f50".binding_history.replacement]
 
+
+[["GOLD.0x00511f50".binding_history]]
+action = "rebind"
+reason = "Native body at this address compared with the compiled C over 300 emulated runs and by instruction listing"
+changed_at = "2026-12-23T10:03:13.264851+00:00"
+counterpart_va = 0
+
+["GOLD.0x00511f50".binding_history.previous]
+size = 1450
+
+["GOLD.0x00511f50".binding_history.previous.verification]
+source_hash = "2a6d76e8ef0e562c7bffc6d02aa15c3d0b433e96f643a5bfa9e528e6cbf2d6c9"
+reference_hash = "3f32520eca07f0fa19efa607e8610d1b9d742a748dc9e81899aaca12e05c1ed1"
+reference_size = "1456"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x511f50"
+context_hash = ""
+defines = "[\"REBREW_GOLD\"]"
+input_hash = "c7beb074f2d27816124dbdc3ec9fc0096c5b1248eb40f22601db8e4d494ad858"
+writer = "verify"
+status = "STUB"
+measured_at = "2026-10-22T08:35:57+00:00"
+
+["GOLD.0x00511f50".binding_history.replacement]
+file = "src/Develop/Units/d3/d3_UpdateBuildingSlotVisibility.c"
+name = "d3_UpdateBuildingSlotVisibility"
+symbol = "_d3_UpdateBuildingSlotVisibility"
+kind = "FUNCTION"
 ["GOLD.0x00512500"]
 size = 26
 status = "RELOC"
@@ -258603,7 +259395,11 @@ measured_at = "2026-12-12T00:56:31+00:00"
 ["GOLD.0x00522f50"]
 size = 4351
 updated_by = "rehome"
-updated_at = "2026-10-24T13:58:47+00:00"
+updated_at = "2026-12-23T09:57:47+00:00"
+file = "src/Develop/Units/d2.v1/d2_RefreshTownView.c"
+name = "d2_RefreshTownView"
+symbol = "_d2_RefreshTownView"
+kind = "FUNCTION"
 
 ["GOLD.0x00522f50".verification]
 source_hash = "05ed09143cef1278216674a5f259578119b25199a6a88574e24b8f726b98dd40"
@@ -258656,6 +259452,38 @@ measured_at = "2026-10-22T08:35:58+00:00"
 
 ["GOLD.0x00522f50".binding_history.replacement]
 
+
+[["GOLD.0x00522f50".binding_history]]
+action = "rebind"
+reason = "Native body at this address compared with the compiled C over 300 emulated runs and by instruction listing"
+changed_at = "2026-12-23T09:57:47.679112+00:00"
+counterpart_va = 0
+
+["GOLD.0x00522f50".binding_history.previous]
+size = 4351
+
+["GOLD.0x00522f50".binding_history.previous.verification]
+source_hash = "05ed09143cef1278216674a5f259578119b25199a6a88574e24b8f726b98dd40"
+reference_hash = "ea5038a996cd7de04a8446b91d4e3029b3bfb402fff1b1050b5c496eab657f25"
+reference_size = "4351"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x522f50"
+context_hash = ""
+defines = "[\"REBREW_GOLD\"]"
+input_hash = "cadd3fcf07691f2e7384c2646870ab741e665d1e5e4da82bc9ac45071c811bae"
+writer = "verify"
+status = "STUB"
+measured_at = "2026-10-22T08:35:58+00:00"
+
+["GOLD.0x00522f50".binding_history.replacement]
+file = "src/Develop/Units/d2.v1/d2_RefreshTownView.c"
+name = "d2_RefreshTownView"
+symbol = "_d2_RefreshTownView"
+kind = "FUNCTION"
 ["GOLD.0x00524050"]
 size = 229
 status = "RELOC"
@@ -310597,7 +311425,11 @@ kind = "FUNCTION"
 ["GOLD.0x0058b220"]
 size = 2347
 updated_by = "rehome"
-updated_at = "2026-12-03T12:14:33+00:00"
+updated_at = "2026-12-23T09:58:29+00:00"
+file = "src/Develop/Units/d2.v1/d2_RunPlayerEditorDialog.c"
+name = "d2_RunPlayerEditorDialog"
+symbol = "_d2_RunPlayerEditorDialog"
+kind = "FUNCTION"
 
 ["GOLD.0x0058b220".verification]
 source_hash = "152729224d53a9a8318553dbfeeeeb649d30929db7c62d2f1ecf75891133cc2f"
@@ -310655,6 +311487,7 @@ measured_at = "2026-10-22T08:36:00+00:00"
 
 ["GOLD.0x0058b220".binding_history.replacement]
 
+
 [["GOLD.0x0058b220".binding_history]]
 action = "rebind"
 reason = "GOLD twin of d2_RunPlayerEditorDialog"
@@ -310686,6 +311519,7 @@ file = "src/Develop/Units/d2.v1/d2_RunPlayerEditorDialog.c"
 name = "d2_RunPlayerEditorDialog"
 symbol = "_d2_RunPlayerEditorDialog"
 kind = "FUNCTION"
+
 
 [["GOLD.0x0058b220".binding_history]]
 action = "retire"
@@ -310726,6 +311560,43 @@ measured_at = "2026-12-03T11:21:27+00:00"
 
 ["GOLD.0x0058b220".binding_history.replacement]
 
+
+[["GOLD.0x0058b220".binding_history]]
+action = "rebind"
+reason = "Native body at this address compared with the compiled C over 300 emulated runs and by instruction listing"
+changed_at = "2026-12-23T09:58:29.449548+00:00"
+counterpart_va = 0
+
+["GOLD.0x0058b220".binding_history.previous]
+size = 2347
+
+["GOLD.0x0058b220".binding_history.previous.verification]
+source_hash = "152729224d53a9a8318553dbfeeeeb649d30929db7c62d2f1ecf75891133cc2f"
+reference_hash = "f6d99c9ae672119380921be4785f7000772a3b53a88e66792804d085a95ab80c"
+reference_size = "2347"
+headers_hash = "30e37c520868e1fc5d115916535f74bdd15dc6c104325698b52f54b067b76080"
+compiler_hash = "a8771bdfa7f2a9950fb13d6b5e0a3f80b6c3ef04cb01c18280d61a55f332a70e"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x58b220"
+context_hash = ""
+defines = "REBREW_GOLD"
+input_hash = "8629650c378b8f74b34e460409a11fe99acf3fe03c7f7af9d0fa9bb996f4bd84"
+aligned_pairs = 626
+target_instructions = 671
+candidate_instructions = 671
+hunks = 28
+similarity = 93.2935916542474
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-03T11:21:27+00:00"
+
+["GOLD.0x0058b220".binding_history.replacement]
+file = "src/Develop/Units/d2.v1/d2_RunPlayerEditorDialog.c"
+name = "d2_RunPlayerEditorDialog"
+symbol = "_d2_RunPlayerEditorDialog"
+kind = "FUNCTION"
 ["GOLD.0x0058bb50"]
 size = 348
 status = "RELOC"
@@ -311192,7 +312063,11 @@ updated_by = "test"
 ["GOLD.0x0058c760"]
 size = 1421
 updated_by = "rehome"
-updated_at = "2026-12-03T12:14:39+00:00"
+updated_at = "2026-12-23T09:58:43+00:00"
+file = "src/Develop/Units/d2.v1/d2_UpdateProduktionPanels.c"
+name = "d2_UpdateProduktionPanels"
+symbol = "_d2_UpdateProduktionPanels"
+kind = "FUNCTION"
 
 ["GOLD.0x0058c760".verification]
 source_hash = "0630dd1150bca09cdb045c636f4243fc699393bc5a17f88de8ed5e01260ba747"
@@ -311250,6 +312125,7 @@ measured_at = "2026-10-22T08:36:00+00:00"
 
 ["GOLD.0x0058c760".binding_history.replacement]
 
+
 [["GOLD.0x0058c760".binding_history]]
 action = "rebind"
 reason = "round-2 GOLD D2_CTRL/GuiEnt branch for GOLD.0x0058c760 d2_UpdateProduktionPanels (twin of GOLDTL.0x00594de0 / GOLDDETL.0x0057a8a0); SIZE_MISMATCH (140/1421)"
@@ -311281,6 +312157,7 @@ file = "src/Develop/Units/d2.v1/d2_UpdateProduktionPanels.c"
 name = "d2_UpdateProduktionPanels"
 symbol = "_d2_UpdateProduktionPanels"
 kind = "FUNCTION"
+
 
 [["GOLD.0x0058c760".binding_history]]
 action = "retire"
@@ -311321,6 +312198,7 @@ measured_at = "2026-11-30T02:50:51+00:00"
 
 ["GOLD.0x0058c760".binding_history.replacement]
 
+
 [["GOLD.0x0058c760".binding_history]]
 action = "rebind"
 reason = "GOLD twin of d2_UpdateProduktionPanels"
@@ -311357,6 +312235,7 @@ file = "src/Develop/Units/d2.v1/d2_UpdateProduktionPanels.c"
 name = "d2_UpdateProduktionPanels"
 symbol = "_d2_UpdateProduktionPanels"
 kind = "FUNCTION"
+
 
 [["GOLD.0x0058c760".binding_history]]
 action = "retire"
@@ -311397,10 +312276,51 @@ measured_at = "2026-12-03T11:29:05+00:00"
 
 ["GOLD.0x0058c760".binding_history.replacement]
 
+
+[["GOLD.0x0058c760".binding_history]]
+action = "rebind"
+reason = "Native body at this address compared with the compiled C over 300 emulated runs and by instruction listing"
+changed_at = "2026-12-23T09:58:43.354970+00:00"
+counterpart_va = 0
+
+["GOLD.0x0058c760".binding_history.previous]
+size = 1421
+
+["GOLD.0x0058c760".binding_history.previous.verification]
+source_hash = "0630dd1150bca09cdb045c636f4243fc699393bc5a17f88de8ed5e01260ba747"
+reference_hash = "a405e40983d9c593dcd149772ea7f4af220747ae435c71dab5352d320751401c"
+reference_size = "1421"
+headers_hash = "f2b172a0e2ae294cac2fefd8b9147bb0b4df6c9962c4f12a7a2a429044ff3e06"
+compiler_hash = "a8771bdfa7f2a9950fb13d6b5e0a3f80b6c3ef04cb01c18280d61a55f332a70e"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x58c760"
+context_hash = ""
+defines = "REBREW_GOLD"
+input_hash = "d2c9ccbd917ae15753998d3b6d05100a601d361a93dd9eb5e2285e7d3ed6f149"
+aligned_pairs = 272
+target_instructions = 406
+candidate_instructions = 392
+hunks = 66
+similarity = 68.1704260651629
+writer = "verify"
+status = "SIZE_MISMATCH"
+measured_at = "2026-12-03T11:29:05+00:00"
+
+["GOLD.0x0058c760".binding_history.replacement]
+file = "src/Develop/Units/d2.v1/d2_UpdateProduktionPanels.c"
+name = "d2_UpdateProduktionPanels"
+symbol = "_d2_UpdateProduktionPanels"
+kind = "FUNCTION"
 ["GOLD.0x0058ccf0"]
 size = 2827
 updated_by = "rehome"
-updated_at = "2026-12-03T12:14:43+00:00"
+updated_at = "2026-12-23T09:58:01+00:00"
+file = "src/Develop/Units/d2.v1/d2_RenderProduktionStockRows.c"
+name = "d2_RenderProduktionStockRows"
+symbol = "_d2_RenderProduktionStockRows"
+kind = "FUNCTION"
 
 ["GOLD.0x0058ccf0".verification]
 source_hash = "ea1b4469c1850f3c99c47616bfd8bb00cdae2b3c19dcaaf4cdd45fda0614c252"
@@ -311458,6 +312378,7 @@ measured_at = "2026-10-22T08:36:00+00:00"
 
 ["GOLD.0x0058ccf0".binding_history.replacement]
 
+
 [["GOLD.0x0058ccf0".binding_history]]
 action = "rebind"
 reason = "GOLD twin of d2_RenderProduktionStockRows"
@@ -311489,6 +312410,7 @@ file = "src/Develop/Units/d2.v1/d2_RenderProduktionStockRows.c"
 name = "d2_RenderProduktionStockRows"
 symbol = "_d2_RenderProduktionStockRows"
 kind = "FUNCTION"
+
 
 [["GOLD.0x0058ccf0".binding_history]]
 action = "retire"
@@ -311529,6 +312451,43 @@ measured_at = "2026-12-03T11:33:03+00:00"
 
 ["GOLD.0x0058ccf0".binding_history.replacement]
 
+
+[["GOLD.0x0058ccf0".binding_history]]
+action = "rebind"
+reason = "Native body at this address compared with the compiled C over 300 emulated runs and by instruction listing"
+changed_at = "2026-12-23T09:58:01.964193+00:00"
+counterpart_va = 0
+
+["GOLD.0x0058ccf0".binding_history.previous]
+size = 2827
+
+["GOLD.0x0058ccf0".binding_history.previous.verification]
+source_hash = "ea1b4469c1850f3c99c47616bfd8bb00cdae2b3c19dcaaf4cdd45fda0614c252"
+reference_hash = "0c2a628476953cfef52a3be4f2552a0a603d09703e3bd87149fce48a55828156"
+reference_size = "2827"
+headers_hash = "542d8f44ea8a4efa222f5e840edf73455c100e2ce0bc7215f03864758036239d"
+compiler_hash = "a8771bdfa7f2a9950fb13d6b5e0a3f80b6c3ef04cb01c18280d61a55f332a70e"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x58ccf0"
+context_hash = ""
+defines = "REBREW_GOLD"
+input_hash = "95130323340857beb2ad70101e9b0bfdba69720aa72805308f2ad89c2b8972eb"
+aligned_pairs = 314
+target_instructions = 794
+candidate_instructions = 723
+hunks = 137
+similarity = 41.397495056031644
+writer = "verify"
+status = "SIZE_MISMATCH"
+measured_at = "2026-12-03T11:33:03+00:00"
+
+["GOLD.0x0058ccf0".binding_history.replacement]
+file = "src/Develop/Units/d2.v1/d2_RenderProduktionStockRows.c"
+name = "d2_RenderProduktionStockRows"
+symbol = "_d2_RenderProduktionStockRows"
+kind = "FUNCTION"
 ["GOLD.0x0058d800"]
 size = 1491
 status = "RELOC"
@@ -317848,9 +318807,13 @@ changed_at = "2026-12-23T08:46:48.625139+00:00"
 updated_by = "test"
 
 ["GOLD.0x0059b780"]
-size = 592
-updated_by = "rehome"
-updated_at = "2026-10-24T13:58:49+00:00"
+size = 581
+updated_by = "fix-sizes"
+updated_at = "2026-12-23T10:08:53+00:00"
+file = "src/Develop/Units/d2.v1/d2_RunBorrowerKrediteDialog.c"
+name = "d2_RunBorrowerKrediteDialog"
+symbol = "_d2_RunBorrowerKrediteDialog"
+kind = "FUNCTION"
 
 [["GOLD.0x0059b780".binding_history]]
 action = "retire"
@@ -317867,6 +318830,21 @@ kind = "FUNCTION"
 
 ["GOLD.0x0059b780".binding_history.replacement]
 
+
+[["GOLD.0x0059b780".binding_history]]
+action = "rebind"
+reason = "Native body at this address compared with the compiled C over 300 emulated runs and by instruction listing"
+changed_at = "2026-12-23T09:58:15.939204+00:00"
+counterpart_va = 0
+
+["GOLD.0x0059b780".binding_history.previous]
+size = 592
+
+["GOLD.0x0059b780".binding_history.replacement]
+file = "src/Develop/Units/d2.v1/d2_RunBorrowerKrediteDialog.c"
+name = "d2_RunBorrowerKrediteDialog"
+symbol = "_d2_RunBorrowerKrediteDialog"
+kind = "FUNCTION"
 ["GOLD.0x0059b9d0"]
 size = 587
 status = "RELOC"
@@ -327955,7 +328933,11 @@ updated_by = "test"
 ["GOLD.0x005aaaf0"]
 size = 476
 updated_by = "rehome"
-updated_at = "2026-12-03T12:15:03+00:00"
+updated_at = "2026-12-23T09:59:02+00:00"
+file = "src/Develop/Units/d2.v1/d2_UpdateWorkerOverlaySlots.c"
+name = "d2_UpdateWorkerOverlaySlots"
+symbol = "_d2_UpdateWorkerOverlaySlots"
+kind = "FUNCTION"
 
 ["GOLD.0x005aaaf0".verification]
 source_hash = "d4b9e2f8c02020ca12cde7f9e1753fda1998d3f07114adc9655381e0be399043"
@@ -328013,6 +328995,7 @@ measured_at = "2026-10-22T08:36:00+00:00"
 
 ["GOLD.0x005aaaf0".binding_history.replacement]
 
+
 [["GOLD.0x005aaaf0".binding_history]]
 action = "rebind"
 reason = "GOLD twin of GOLDTL 0x005b6130 (d2_UpdateWorkerOverlaySlots); verified by native order and disassembly"
@@ -328044,6 +329027,7 @@ file = "src/Develop/Units/d2.v1/d2_UpdateWorkerOverlaySlots.c"
 name = "d2_UpdateWorkerOverlaySlots"
 symbol = "_d2_UpdateWorkerOverlaySlots"
 kind = "FUNCTION"
+
 
 [["GOLD.0x005aaaf0".binding_history]]
 action = "retire"
@@ -328077,6 +329061,7 @@ measured_at = "2026-10-22T08:36:00+00:00"
 
 ["GOLD.0x005aaaf0".binding_history.replacement]
 
+
 [["GOLD.0x005aaaf0".binding_history]]
 action = "rebind"
 reason = "GOLD twin of GOLDTL 0x005b6130 (d2_UpdateWorkerOverlaySlots); verified by native order and disassembly"
@@ -328108,6 +329093,7 @@ file = "src/Develop/Units/d2.v1/d2_UpdateWorkerOverlaySlots.c"
 name = "d2_UpdateWorkerOverlaySlots"
 symbol = "_d2_UpdateWorkerOverlaySlots"
 kind = "FUNCTION"
+
 
 [["GOLD.0x005aaaf0".binding_history]]
 action = "retire"
@@ -328148,6 +329134,43 @@ measured_at = "2026-12-03T10:58:16+00:00"
 
 ["GOLD.0x005aaaf0".binding_history.replacement]
 
+
+[["GOLD.0x005aaaf0".binding_history]]
+action = "rebind"
+reason = "Native body at this address compared with the compiled C over 300 emulated runs and by instruction listing"
+changed_at = "2026-12-23T09:59:02.611712+00:00"
+counterpart_va = 0
+
+["GOLD.0x005aaaf0".binding_history.previous]
+size = 476
+
+["GOLD.0x005aaaf0".binding_history.previous.verification]
+source_hash = "d4b9e2f8c02020ca12cde7f9e1753fda1998d3f07114adc9655381e0be399043"
+reference_hash = "9788cedafc0fed2e3e716d12d651b8b4194d707cfd56a14ecab80561dcb465a1"
+reference_size = "476"
+headers_hash = "eafb6872c445ad33b4ebb70cd403d1ccf84453a0d4af9deecdfe4e347cb7c7c5"
+compiler_hash = "a8771bdfa7f2a9950fb13d6b5e0a3f80b6c3ef04cb01c18280d61a55f332a70e"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x5aaaf0"
+context_hash = ""
+defines = "REBREW_GOLD"
+input_hash = "58b2aaf4188bbbf8ff3e548e195808be0ddcacbc8059ac51739d47a8a201c460"
+aligned_pairs = 83
+target_instructions = 131
+candidate_instructions = 122
+hunks = 27
+similarity = 65.61264822134387
+writer = "verify"
+status = "SIZE_MISMATCH"
+measured_at = "2026-12-03T10:58:16+00:00"
+
+["GOLD.0x005aaaf0".binding_history.replacement]
+file = "src/Develop/Units/d2.v1/d2_UpdateWorkerOverlaySlots.c"
+name = "d2_UpdateWorkerOverlaySlots"
+symbol = "_d2_UpdateWorkerOverlaySlots"
+kind = "FUNCTION"
 ["GOLD.0x005aacd0"]
 size = 5511
 status = "SIZE_MISMATCH"
@@ -350318,7 +351341,11 @@ kind = "FUNCTION"
 ["GOLD.0x005daf40"]
 size = 789
 updated_by = "rehome"
-updated_at = "2026-10-24T13:58:54+00:00"
+updated_at = "2026-12-23T09:57:32+00:00"
+file = "src/Develop/Units/d2.v1/d2_LayoutCardGameRow.c"
+name = "d2_LayoutCardGameRow"
+symbol = "_d2_LayoutCardGameRow"
+kind = "FUNCTION"
 
 ["GOLD.0x005daf40".verification]
 source_hash = "1f2e7c2aa48e34a861e8e54844fce7b755198868ecd9756d90bd9c9c2276b42b"
@@ -350371,6 +351398,38 @@ measured_at = "2026-10-22T08:36:01+00:00"
 
 ["GOLD.0x005daf40".binding_history.replacement]
 
+
+[["GOLD.0x005daf40".binding_history]]
+action = "rebind"
+reason = "Native body at this address compared with the compiled C over 300 emulated runs and by instruction listing"
+changed_at = "2026-12-23T09:57:32.990562+00:00"
+counterpart_va = 0
+
+["GOLD.0x005daf40".binding_history.previous]
+size = 789
+
+["GOLD.0x005daf40".binding_history.previous.verification]
+source_hash = "1f2e7c2aa48e34a861e8e54844fce7b755198868ecd9756d90bd9c9c2276b42b"
+reference_hash = "e13f30ed3abf2f4093e04ad6430622bdb9eb850f85702831c40b33f62f663f9d"
+reference_size = "789"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x5daf40"
+context_hash = ""
+defines = "[\"REBREW_GOLD\"]"
+input_hash = "577ade7f086c6db15de0dca9b85f78c9c5bb7d0f241255d163942df967579227"
+writer = "verify"
+status = "STUB"
+measured_at = "2026-10-22T08:36:01+00:00"
+
+["GOLD.0x005daf40".binding_history.replacement]
+file = "src/Develop/Units/d2.v1/d2_LayoutCardGameRow.c"
+name = "d2_LayoutCardGameRow"
+symbol = "_d2_LayoutCardGameRow"
+kind = "FUNCTION"
 ["GOLD.0x005db260"]
 size = 2806
 status = "RELOC"
@@ -398535,6 +399594,10 @@ measured_at = "2026-12-22T22:06:22+00:00"
 size = 3054
 updated_by = "fix-sizes"
 updated_at = "2026-12-22T12:30:03+00:00"
+file = "src/Develop/Units/d3/d3_LoadAGF.c"
+name = "d3_LoadAGF"
+kind = "FUNCTION"
+symbol = "_d3_LoadAGF"
 
 ["GOLDDE.0x0044df40"]
 size = 307
@@ -402349,6 +403412,10 @@ updated_by = "test"
 size = 2302
 updated_by = "fix-sizes"
 updated_at = "2026-12-22T12:30:03+00:00"
+file = "src/Develop/Units/d3/d3_particle_emitters.c"
+name = "d3_UpdateDriftEmitter"
+kind = "FUNCTION"
+symbol = "_d3_UpdateDriftEmitter"
 
 ["GOLDDE.0x00457b30"]
 size = 248
@@ -408984,6 +410051,9 @@ file = "src/Develop/Units/d2.v1/d2_ClearOwnerDirtyRects.c"
 name = "d2_RestoreOwnerDirtyRects"
 kind = "FUNCTION"
 symbol = "_d2_RestoreOwnerDirtyRects"
+size = 115
+updated_by = "fix-sizes"
+updated_at = "2026-12-23T10:09:05+00:00"
 
 ["GOLDDE.0x00468cf0"]
 size = 311
@@ -1358036,6 +1359106,13 @@ evidence = "Inference: very likely original inline assembly at the reviewed nati
 source_hash = "f6d59fa6513e2e10ebdf8b6404752d29550f89e4390669a36de7ded7cf6bdc52"
 evidence = "Shared inline helper with GOLDTL. GOLDDETL rows in this file that measure EXACT/RELOC (rebrew test 2026-11-27; 0x00440280) reproduce the German native bytes including this core, so the GOLDTL evidence applies to them. GOLDTL evidence: Inference: very likely original inline assembly at the reviewed native GOLDTL core sites 0x449c6f. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md. The later formatting change leaves the reviewed instruction block intact."
 
+[source.definitions."src/Develop/Units/d3/d3_AttachModelPart.c".copy0.GOLD]
+source_hash = "f6d59fa6513e2e10ebdf8b6404752d29550f89e4390669a36de7ded7cf6bdc52"
+evidence = "Compiled only for the T&L clients (#else of REBREW_GOLD); the native GOLDTL and GOLDDETL bodies of d3_AttachModelPart carry the block-copy prelude (docs/handwritten-asm.md). The Gold body has no assembly."
+
+[source.definitions."src/Develop/Units/d3/d3_AttachModelPart.c".copy0.GOLDDE]
+source_hash = "f6d59fa6513e2e10ebdf8b6404752d29550f89e4390669a36de7ded7cf6bdc52"
+evidence = "Compiled only for the T&L clients (#else of REBREW_GOLD); the native GOLDTL and GOLDDETL bodies of d3_AttachModelPart carry the block-copy prelude (docs/handwritten-asm.md). The Gold body has no assembly."
 [source.definitions."src/Develop/Units/d3/d3_CreateTexture.c".d3_CreateTexture.GOLDTL]
 source_hash = "4b10eea89ddecebea464349c16d115693a0e44e4fc6f30dc5591fa8888c95ba2"
 evidence = "Reviewed fixed-EBX inline fill core (LEA ECX,[EDI+EDI*2]; AND ECX,3; SUB EBX,ECX; REP STOSB/STOSD/STOSB, operands homed from locals) at native 0x45d106 (Europa1400Gold_TL.exe, rebrew binary asm show), the documented original-assembly family (725 native sites in the TL client; see vfs_AddFile and d3_LoadFloorPatch). GOLDTL 0x0045d0d0 and GOLDDETL 0x00452080 share this definition (German anchor added 2026-12-01 by lane 180; German core 0x4520b6..0x4520ce matches TL 0x45d106..0x45d11e). Only this block is assembly; the rest of the definition is C. The C changes reorder texture initialization and revise the flag expression. The original fill block is unchanged. Rechecked 2026-12-17 after the GOLDDE to GOLDDETL rename and formatting: only module names, preprocessor guards, comments and inline qualifier order changed; no __asm instruction changed. Rechecked 2026-12-21 (slice18): only the operand locals changed (mov edi,p / mov ebx,n became mov edi,fd / mov ebx,fn; native homes EDI from [ebp-8] and EBX from [ebp-4]); no __asm instruction changed. Rechecked 2026-12-22 after sweep round 7 (the texture count macro now names d3_TextureCount in the C statement after the asm block): no __asm instruction changed."
@@ -1358432,19 +1359509,19 @@ source_hash = "ccfb47584d634dc7f8b7cdcf8296310c57bce0193483c5f93bb9f05cad3f823e"
 evidence = "GoldTL native 0x440105-0x440132 uses the reviewed nonzero fill sequence: fixed EBX count, LEA(3*EDI)&3 alignment and REP stores. Reviewed 2026-12-21 after slice17 C reorder (fill count computed before destination, obj[0] reloads, separate texture-name pointer): no __asm line changed, and rebrew diff 0x004400b0 shows the homing stores at +0x31..+0x3e and the fill core through +0x82 equal instruction for instruction. d506760c2 moves the obj[0x1c] and obj[0x1d] stores, outside the __asm block; its instructions are unchanged."
 
 [source.definitions."src/Develop/Units/d3/d3_CreateSnowEffect.c".d3_CreateSnowEffect.GOLDTL]
-source_hash = "68e4d1c42aea5436d5baaa7062581c40e5d6a63e666ddad32ed0252fa77ecd8a"
+source_hash = "c190501ed7ef3ed4739ebc8bbc5f041cdbae99b00ae48a25daa7b82c3bbbfe50"
 evidence = "Reviewed fixed-EBX inline fill core at native GOLDTL 0x416269..0x416281 (LEA ECX,[EDI+EDI*2]; AND ECX,3; SUB EBX,ECX; REP STOSB/STOSD/STOSB, count homed from local n=4, destination homed from local fill): native 0x416269 lea ecx,[edi+edi*2], 0x41626c and ecx,3, 0x41626f sub ebx,ecx, 0x416273 rep stosb, 0x41627d rep stosd, 0x416281 rep stosb. Same documented original-assembly inline fill family as fill0_42e180 (725 native sites; docs/codegen-walls.md 6b): MSVC6 memset/C spelling never emits the fixed-EBX three-pass alignment core. Only this block is assembly; rest is C. Blocker previously noted same core."
 
 [source.definitions."src/Develop/Units/d3/d3_CreateSnowEffect.c".d3_CreateSnowEffect.GOLDDETL]
-source_hash = "68e4d1c42aea5436d5baaa7062581c40e5d6a63e666ddad32ed0252fa77ecd8a"
+source_hash = "c190501ed7ef3ed4739ebc8bbc5f041cdbae99b00ae48a25daa7b82c3bbbfe50"
 evidence = "Shared definition with GOLDTL. GOLDDETL row measures RELOC with same reviewed fixed-EBX inline fill core, native GOLDDETL core at 0x414669 lea ecx,[edi+edi*2] (verified via rebrew binary asm show 0x414460). GOLDTL evidence: Reviewed fixed-EBX inline fill core at native GOLDTL 0x416269..0x416281 (LEA ECX,[EDI+EDI*2]; AND ECX,3; SUB EBX,ECX; REP STOSB/STOSD/STOSB, count homed from local n=4, destination homed from local fill). Same documented original-assembly inline fill family as fill0_42e180 (725 native sites; docs/codegen-walls.md 6b): MSVC6 memset/C spelling never emits the fixed-EBX three-pass alignment core. Only this block is assembly; rest is C."
 
 [source.definitions."src/Develop/Units/d3/d3_CreateSnowEffect.c".d3_CreateSnowEffect.GOLD]
-source_hash = "68e4d1c42aea5436d5baaa7062581c40e5d6a63e666ddad32ed0252fa77ecd8a"
+source_hash = "c190501ed7ef3ed4739ebc8bbc5f041cdbae99b00ae48a25daa7b82c3bbbfe50"
 evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x414af9, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/Units/d3/d3_CreateSnowEffect.c".d3_CreateSnowEffect.GOLDDE]
-source_hash = "68e4d1c42aea5436d5baaa7062581c40e5d6a63e666ddad32ed0252fa77ecd8a"
+source_hash = "c190501ed7ef3ed4739ebc8bbc5f041cdbae99b00ae48a25daa7b82c3bbbfe50"
 evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x414af9, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 [source.definitions."src/Develop/Units/d3/d3_floor_grid.c".fill0.GOLDTL]
 source_hash = "470b0aaa753518251510ef4a5475a7146be3869ec9916714b1fff80d759a3dbe"
@@ -1358662,11 +1359739,11 @@ source_hash = "496120cbed53a77852995d8e2c4078702a52d04af756fd80cb23e711b5d84ac3"
 evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x43b33a, 0x43b3f0, 0x43b4b3, 0x43b569, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/Units/d3/d3_RebuildFloorLightMask.c".d3_UpdateFloorLighting.GOLD]
-source_hash = "a5397bf24a28b9c49ebf785f6a834e850b6d82b443e499bedd9b189b8857d133"
+source_hash = "77c3ce3b81c16c37423758fa50f2b2d75ccc18a43417ea1e59d49cc395a7ce5d"
 evidence = "The native GOLD body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x4418a8, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/Units/d3/d3_RebuildFloorLightMask.c".d3_UpdateFloorLighting.GOLDDE]
-source_hash = "a5397bf24a28b9c49ebf785f6a834e850b6d82b443e499bedd9b189b8857d133"
+source_hash = "77c3ce3b81c16c37423758fa50f2b2d75ccc18a43417ea1e59d49cc395a7ce5d"
 evidence = "The native GOLDDE body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x4418a8, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
 
 [source.definitions."src/Develop/Units/d3/d3_RebuildFloorTextureLayer.c".d3_LoadFloorPatchFromSpec.GOLD]
@@ -1358863,6 +1359940,30 @@ evidence = "The native GOLDDETL body has the block fill/copy prelude lea ecx,[ed
 [source.definitions."src/Develop/Units/d3/d3_ClearSceneState.c".d3_ClearSceneState.GOLDTL]
 source_hash = "97e943e61a6db256a0915b7533563159e50ca9499417587aad691e65f3d11e79"
 evidence = "The native GOLDTL body has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x442f8a, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block fill and copy)."
+
+[source.definitions."src/Develop/Units/d3/d3_float_to_int.h".d3_FloatToInt.GOLDTL]
+source_hash = "6a5936cd7b24a8ed57802b709b6f5593fc81b62aaa2f4281f75657467a4e098a"
+evidence = "Inlined fld, mov edx, fistp [edx] beside _ftol calls in the same functions; no cast or /QIfist produces it (docs/handwritten-asm.md)"
+
+[source.definitions."src/Develop/Units/d3/d3_float_to_int.h".d3_FloatToInt.GOLD]
+source_hash = "6a5936cd7b24a8ed57802b709b6f5593fc81b62aaa2f4281f75657467a4e098a"
+evidence = "Inlined fld, mov edx, fistp [edx] beside _ftol calls in the same functions; no cast or /QIfist produces it (docs/handwritten-asm.md)"
+
+[source.definitions."src/Develop/Units/d3/d3_float_to_int.h".d3_FloatToInt.GOLDDE]
+source_hash = "6a5936cd7b24a8ed57802b709b6f5593fc81b62aaa2f4281f75657467a4e098a"
+evidence = "Inlined fld, mov edx, fistp [edx] beside _ftol calls in the same functions; no cast or /QIfist produces it (docs/handwritten-asm.md)"
+
+[source.definitions."src/Develop/Units/d3/d3_float_to_int.h".d3_FloatToInt.GOLDDETL]
+source_hash = "6a5936cd7b24a8ed57802b709b6f5593fc81b62aaa2f4281f75657467a4e098a"
+evidence = "Inlined fld, mov edx, fistp [edx] beside _ftol calls in the same functions; no cast or /QIfist produces it (docs/handwritten-asm.md)"
+
+[source.definitions."src/Develop/Units/d3/d3_LoadAGF.c".d3_LoadAGF.GOLD]
+source_hash = "666d1a4bad3f934312cc17f7eaab45543152050d74383b7e3c830aaed9e6f721"
+evidence = "The native GOLD body of d3_LoadAGF has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x44d420, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block-fill and block-copy prelude)."
+
+[source.definitions."src/Develop/Units/d3/d3_LoadAGF.c".d3_LoadAGF.GOLDDE]
+source_hash = "666d1a4bad3f934312cc17f7eaab45543152050d74383b7e3c830aaed9e6f721"
+evidence = "The native GOLDDE body of d3_LoadAGF has the block fill/copy prelude lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx at 0x44d420, followed by rep byte, dword and byte string instructions. No MSVC 6 memset or memcpy spelling emits this sequence (docs/handwritten-asm.md, Block-fill and block-copy prelude)."
 [source.files."src/crt_region/data_restore.c".SERVER]
 purpose = "Historical raw .data gap blob for the retired postlink experiment; excluded from the current server build."
 
@@ -1358929,3 +1360030,407 @@ purpose = "Historical raw .rdata blob for the retired postlink experiment; exclu
 [source.files."src/crt_region/section_spans.c".SERVER]
 purpose = "Historical span declarations, excluded from current builds; extern only, no storage owner."
 
+["GOLDDE.0x005dadf0"]
+file = "src/Develop/Units/d2.v1/d2_LayoutCardGameRow.c"
+name = "d2_LayoutCardGameRow"
+kind = "FUNCTION"
+symbol = "_d2_LayoutCardGameRow"
+size = 789
+updated_by = "fix-sizes"
+updated_at = "2026-12-23T10:09:05+00:00"
+
+["GOLDDE.0x00522f10"]
+file = "src/Develop/Units/d2.v1/d2_RefreshTownView.c"
+name = "d2_RefreshTownView"
+kind = "FUNCTION"
+symbol = "_d2_RefreshTownView"
+size = 4351
+updated_by = "fix-sizes"
+updated_at = "2026-12-23T10:09:05+00:00"
+
+["GOLDDE.0x0058cc10"]
+file = "src/Develop/Units/d2.v1/d2_RenderProduktionStockRows.c"
+name = "d2_RenderProduktionStockRows"
+kind = "FUNCTION"
+symbol = "_d2_RenderProduktionStockRows"
+size = 2827
+updated_by = "fix-sizes"
+updated_at = "2026-12-23T10:09:05+00:00"
+
+["GOLDDE.0x0059b630"]
+file = "src/Develop/Units/d2.v1/d2_RunBorrowerKrediteDialog.c"
+name = "d2_RunBorrowerKrediteDialog"
+kind = "FUNCTION"
+symbol = "_d2_RunBorrowerKrediteDialog"
+size = 581
+updated_by = "fix-sizes"
+updated_at = "2026-12-23T10:09:05+00:00"
+
+["GOLD.0x005b4970"]
+file = "src/Develop/Units/d2.v1/d2_RunPaymentTargetDialog.c"
+name = "d2_RunPaymentTargetDialog"
+kind = "FUNCTION"
+symbol = "_d2_RunPaymentTargetDialog"
+size = 969
+updated_by = "fix-sizes"
+updated_at = "2026-12-23T10:08:53+00:00"
+
+["GOLDDE.0x005b4820"]
+file = "src/Develop/Units/d2.v1/d2_RunPaymentTargetDialog.c"
+name = "d2_RunPaymentTargetDialog"
+kind = "FUNCTION"
+symbol = "_d2_RunPaymentTargetDialog"
+size = 969
+updated_by = "fix-sizes"
+updated_at = "2026-12-23T10:09:05+00:00"
+
+["GOLDDE.0x0058af50"]
+file = "src/Develop/Units/d2.v1/d2_RunPlayerEditorDialog.c"
+name = "d2_RunPlayerEditorDialog"
+kind = "FUNCTION"
+symbol = "_d2_RunPlayerEditorDialog"
+size = 2347
+updated_by = "fix-sizes"
+updated_at = "2026-12-23T10:09:05+00:00"
+
+["GOLD.0x005b3c20"]
+file = "src/Develop/Units/d2.v1/d2_RunSpionageDialog.c"
+name = "d2_RunSpionageDialog"
+kind = "FUNCTION"
+symbol = "_d2_RunSpionageDialog"
+size = 1117
+updated_by = "fix-sizes"
+updated_at = "2026-12-23T10:08:53+00:00"
+
+["GOLDDE.0x005b3ad0"]
+file = "src/Develop/Units/d2.v1/d2_RunSpionageDialog.c"
+name = "d2_RunSpionageDialog"
+kind = "FUNCTION"
+symbol = "_d2_RunSpionageDialog"
+size = 1117
+updated_by = "fix-sizes"
+updated_at = "2026-12-23T10:09:05+00:00"
+
+["GOLDDE.0x0058c680"]
+file = "src/Develop/Units/d2.v1/d2_UpdateProduktionPanels.c"
+name = "d2_UpdateProduktionPanels"
+kind = "FUNCTION"
+symbol = "_d2_UpdateProduktionPanels"
+size = 1421
+updated_by = "fix-sizes"
+updated_at = "2026-12-23T10:09:05+00:00"
+
+["GOLDDE.0x005aa9a0"]
+file = "src/Develop/Units/d2.v1/d2_UpdateWorkerOverlaySlots.c"
+name = "d2_UpdateWorkerOverlaySlots"
+kind = "FUNCTION"
+symbol = "_d2_UpdateWorkerOverlaySlots"
+size = 476
+updated_by = "fix-sizes"
+updated_at = "2026-12-23T10:09:05+00:00"
+
+["GOLDDE.0x00478b50"]
+file = "src/Develop/Units/d2.v1/d2_bmp24_loader.c"
+name = "d2_LoadBmp24Surface"
+kind = "FUNCTION"
+symbol = "_d2_LoadBmp24Surface"
+size = 122
+updated_by = "fix-sizes"
+updated_at = "2026-12-23T10:09:05+00:00"
+
+["GOLDDE.0x00454be0"]
+file = "src/Develop/Units/d3/d3_AllocMaterialClipBuffer.c"
+name = "d3_AllocMaterialClipBuffer"
+kind = "FUNCTION"
+symbol = "_d3_AllocMaterialClipBuffer"
+size = 721
+updated_by = "fix-sizes"
+updated_at = "2026-12-23T10:09:05+00:00"
+
+["GOLDDE.0x00451f10"]
+file = "src/Develop/Units/d3/d3_ApplyLightFlicker.c"
+name = "d3_ApplyLightFlicker"
+kind = "FUNCTION"
+symbol = "_d3_ApplyLightFlicker"
+size = 924
+updated_by = "fix-sizes"
+updated_at = "2026-12-23T10:09:05+00:00"
+
+["GOLDDE.0x0044c610"]
+file = "src/Develop/Units/d3/d3_AttachModelPart.c"
+name = "d3_AttachModelPart"
+kind = "FUNCTION"
+symbol = "_d3_AttachModelPart"
+size = 949
+updated_by = "fix-sizes"
+updated_at = "2026-12-23T10:09:05+00:00"
+
+["GOLDDE.0x0043eab0"]
+file = "src/Develop/Units/d3/d3_BlitWeightedFloorRows16NoMMX.c"
+name = "d3_BlitWeightedFloorRows16NoMMX"
+kind = "FUNCTION"
+symbol = "_d3_BlitWeightedFloorRows16NoMMX"
+size = 704
+updated_by = "fix-sizes"
+updated_at = "2026-12-23T10:09:05+00:00"
+
+["GOLD.0x0045c9b0"]
+file = "src/Develop/Units/d3/d3_CollectFlaggedObjectCallback.c"
+name = "d3_CollectFlaggedObjectCallback"
+kind = "FUNCTION"
+symbol = "_d3_CollectFlaggedObjectCallback"
+size = 48
+updated_by = "fix-sizes"
+updated_at = "2026-12-23T10:08:53+00:00"
+
+["GOLDDE.0x0045c9c0"]
+file = "src/Develop/Units/d3/d3_CollectFlaggedObjectCallback.c"
+name = "d3_CollectFlaggedObjectCallback"
+kind = "FUNCTION"
+symbol = "_d3_CollectFlaggedObjectCallback"
+size = 48
+updated_by = "fix-sizes"
+updated_at = "2026-12-23T10:09:05+00:00"
+
+["GOLDDE.0x00454890"]
+file = "src/Develop/Units/d3/d3_CreateOutline.c"
+name = "d3_CreateOutline"
+kind = "FUNCTION"
+symbol = "_d3_CreateOutline"
+size = 844
+updated_by = "fix-sizes"
+updated_at = "2026-12-23T10:09:05+00:00"
+
+["GOLD.0x0044df20"]
+file = "src/Develop/Units/d3/d3_GetModelRadius.c"
+name = "d3_GetModelRadius"
+kind = "FUNCTION"
+symbol = "_d3_GetModelRadius"
+size = 29
+updated_by = "fix-sizes"
+updated_at = "2026-12-23T10:08:53+00:00"
+
+["GOLDDE.0x0044df20"]
+file = "src/Develop/Units/d3/d3_GetModelRadius.c"
+name = "d3_GetModelRadius"
+kind = "FUNCTION"
+symbol = "_d3_GetModelRadius"
+size = 29
+updated_by = "fix-sizes"
+updated_at = "2026-12-23T10:09:05+00:00"
+
+["GOLD.0x004cd600"]
+file = "src/Develop/Units/d3/d3_GetSceneState.c"
+name = "d3_GetSceneState"
+kind = "FUNCTION"
+symbol = "_d3_GetSceneState"
+size = 6
+updated_by = "fix-sizes"
+updated_at = "2026-12-23T10:08:53+00:00"
+
+["GOLDDE.0x004cd600"]
+file = "src/Develop/Units/d3/d3_GetSceneState.c"
+name = "d3_GetSceneState"
+kind = "FUNCTION"
+symbol = "_d3_GetSceneState"
+size = 6
+updated_by = "fix-sizes"
+updated_at = "2026-12-23T10:09:05+00:00"
+
+["GOLDDE.0x00454f70"]
+file = "src/Develop/Units/d3/d3_IsMirroredObjectVisible.c"
+name = "d3_IsMirroredObjectVisible"
+kind = "FUNCTION"
+symbol = "_d3_IsMirroredObjectVisible"
+size = 358
+updated_by = "fix-sizes"
+updated_at = "2026-12-23T10:09:05+00:00"
+
+["GOLDDE.0x00450860"]
+file = "src/Develop/Units/d3/d3_LoadFastChunk.c"
+name = "d3_LoadFastChunk"
+kind = "FUNCTION"
+symbol = "_d3_LoadFastChunk"
+size = 1369
+updated_by = "fix-sizes"
+updated_at = "2026-12-23T10:09:05+00:00"
+
+["GOLDDE.0x0045a2e0"]
+file = "src/Develop/Units/d3/d3_RasterizeHeightTriangle.c"
+name = "d3_RasterizeHeightTriangle"
+kind = "FUNCTION"
+symbol = "_d3_RasterizeHeightTriangle"
+size = 905
+updated_by = "fix-sizes"
+updated_at = "2026-12-23T10:09:05+00:00"
+
+["GOLDDE.0x004586d0"]
+file = "src/Develop/Units/d3/d3_RemoveObjectFromCellTree.c"
+name = "d3_RemoveObjectFromCellTree"
+kind = "FUNCTION"
+symbol = "_d3_RemoveObjectFromCellTree"
+size = 161
+updated_by = "fix-sizes"
+updated_at = "2026-12-23T10:09:05+00:00"
+
+["GOLDDE.0x00414590"]
+file = "src/Develop/Units/d3/d3_RenderRainLines.c"
+name = "d3_RenderRainLines"
+kind = "FUNCTION"
+symbol = "_d3_RenderRainLines"
+size = 854
+updated_by = "fix-sizes"
+updated_at = "2026-12-23T10:09:05+00:00"
+
+["GOLDDE.0x00415380"]
+file = "src/Develop/Units/d3/d3_RenderSnowLines.c"
+name = "d3_RenderSnowLines"
+kind = "FUNCTION"
+symbol = "_d3_RenderSnowLines"
+size = 793
+updated_by = "fix-sizes"
+updated_at = "2026-12-23T10:09:05+00:00"
+
+["GOLDDE.0x0043a7d0"]
+file = "src/Develop/Units/d3/d3_RenderSortedTrianglesHW.c"
+name = "d3_RenderSortedTrianglesHW"
+kind = "FUNCTION"
+symbol = "_d3_RenderSortedTrianglesHW"
+size = 2211
+updated_by = "fix-sizes"
+updated_at = "2026-12-23T10:09:05+00:00"
+
+["GOLDDE.0x0043b080"]
+file = "src/Develop/Units/d3/d3_RenderSortedTrianglesSW.c"
+name = "d3_RenderSortedTrianglesSW"
+kind = "FUNCTION"
+symbol = "_d3_RenderSortedTrianglesSW"
+size = 636
+updated_by = "fix-sizes"
+updated_at = "2026-12-23T10:09:05+00:00"
+
+["GOLDDE.0x00459d80"]
+file = "src/Develop/Units/d3/d3_SetupRightEdgeStep.c"
+name = "d3_SetupRightEdgeStep"
+kind = "FUNCTION"
+symbol = "_d3_SetupRightEdgeStep"
+size = 204
+updated_by = "fix-sizes"
+updated_at = "2026-12-23T10:09:05+00:00"
+
+["GOLDDE.0x0045a670"]
+file = "src/Develop/Units/d3/d3_SetupShadowLeftEdgeStep.c"
+name = "d3_SetupShadowLeftEdgeStep"
+kind = "FUNCTION"
+symbol = "_d3_SetupShadowLeftEdgeStep"
+size = 204
+updated_by = "fix-sizes"
+updated_at = "2026-12-23T10:09:05+00:00"
+
+["GOLD.0x00457450"]
+file = "src/Develop/Units/d3/d3_StepParticleEmitter.c"
+name = "d3_StepParticleEmitter"
+kind = "FUNCTION"
+symbol = "_d3_StepParticleEmitter"
+size = 1739
+updated_by = "fix-sizes"
+updated_at = "2026-12-23T10:08:53+00:00"
+
+["GOLDDE.0x00457460"]
+file = "src/Develop/Units/d3/d3_StepParticleEmitter.c"
+name = "d3_StepParticleEmitter"
+kind = "FUNCTION"
+symbol = "_d3_StepParticleEmitter"
+size = 1739
+updated_by = "fix-sizes"
+updated_at = "2026-12-23T10:09:05+00:00"
+
+["GOLDDE.0x00459980"]
+file = "src/Develop/Units/d3/d3_TransformMorphNormalsToView.c"
+name = "d3_TransformMorphNormalsToView"
+kind = "FUNCTION"
+symbol = "_d3_TransformMorphNormalsToView"
+size = 303
+updated_by = "fix-sizes"
+updated_at = "2026-12-23T10:09:05+00:00"
+
+["GOLDDE.0x004535b0"]
+file = "src/Develop/Units/d3/d3_UpdateAnimatedObjectLighting.c"
+name = "d3_UpdateAnimatedObjectLighting"
+kind = "FUNCTION"
+symbol = "_d3_UpdateAnimatedObjectLighting"
+size = 739
+updated_by = "fix-sizes"
+updated_at = "2026-12-23T10:09:05+00:00"
+
+["GOLD.0x00415bb0"]
+file = "src/Develop/Units/d3/d3_UpdateBloodSprayParticles.c"
+name = "d3_UpdateBloodSprayParticles"
+kind = "FUNCTION"
+symbol = "_d3_UpdateBloodSprayParticles"
+size = 723
+updated_by = "fix-sizes"
+updated_at = "2026-12-23T10:08:53+00:00"
+
+["GOLDDE.0x00415bb0"]
+file = "src/Develop/Units/d3/d3_UpdateBloodSprayParticles.c"
+name = "d3_UpdateBloodSprayParticles"
+kind = "FUNCTION"
+symbol = "_d3_UpdateBloodSprayParticles"
+size = 723
+updated_by = "fix-sizes"
+updated_at = "2026-12-23T10:09:05+00:00"
+
+["GOLDDE.0x00511f20"]
+file = "src/Develop/Units/d3/d3_UpdateBuildingSlotVisibility.c"
+name = "d3_UpdateBuildingSlotVisibility"
+kind = "FUNCTION"
+symbol = "_d3_UpdateBuildingSlotVisibility"
+size = 1450
+updated_by = "fix-sizes"
+updated_at = "2026-12-23T10:09:05+00:00"
+
+["GOLD.0x00456340"]
+file = "src/Develop/Units/d3/d3_particle_emitters.c"
+name = "d3_UpdateDirectedEmitter"
+kind = "FUNCTION"
+symbol = "_d3_UpdateDirectedEmitter"
+size = 2054
+updated_by = "fix-sizes"
+updated_at = "2026-12-23T10:08:53+00:00"
+
+["GOLDDE.0x00456350"]
+file = "src/Develop/Units/d3/d3_particle_emitters.c"
+name = "d3_UpdateDirectedEmitter"
+kind = "FUNCTION"
+symbol = "_d3_UpdateDirectedEmitter"
+size = 2054
+updated_by = "fix-sizes"
+updated_at = "2026-12-23T10:09:05+00:00"
+
+["GOLD.0x004c2f30"]
+file = "src/Develop/Units/d3/d3snd_PlayShopFavorGreeting.c"
+name = "d3snd_PlayShopFavorGreeting"
+kind = "FUNCTION"
+symbol = "_d3snd_PlayShopFavorGreeting"
+size = 417
+updated_by = "fix-sizes"
+updated_at = "2026-12-23T10:08:53+00:00"
+
+["GOLDDE.0x004c2f30"]
+file = "src/Develop/Units/d3/d3snd_PlayShopFavorGreeting.c"
+name = "d3snd_PlayShopFavorGreeting"
+kind = "FUNCTION"
+symbol = "_d3snd_PlayShopFavorGreeting"
+size = 417
+updated_by = "fix-sizes"
+updated_at = "2026-12-23T10:09:05+00:00"
+
+["GOLDDE.0x0041d2e0"]
+file = "src/Develop/Units/dd_vesa/dd_InitDisplayMode.c"
+name = "dd_InitDisplayMode"
+kind = "FUNCTION"
+symbol = "_dd_InitDisplayMode"
+size = 2768
+updated_by = "fix-sizes"
+updated_at = "2026-12-23T10:09:05+00:00"

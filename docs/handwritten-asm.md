@@ -137,6 +137,20 @@ assembler parser, used by clang-tidy, has no `$`).
   code with a negative count runs `rep stosb` with a huge count; NOASM does
   nothing.
 
+## d3_FloatToInt
+
+- 64 places in 12 Gold functions and 20 in 3 GoldTL functions of the renderer,
+  among them d3_RenderFloor (Gold 0x4439e0, 30), d3_UpdateFloorLighting (GoldTL
+  0x43ef20, 13) and d3_ApplyLightFlicker (Gold 0x451f00, 7).
+- Native: `fld value; mov edx, out; fistp dword ptr [edx]`, with both operands
+  homed to stack slots. The same functions call `_ftol` for other
+  conversions, so this is neither a cast nor `/QIfist`. It rounds to nearest
+  where a cast truncates.
+- Reconstruction: the inline helper in
+  `src/Develop/Units/d3/d3_float_to_int.h`, used at 58 places in 13 files and
+  in d3_RasterizeHeightTriangle. 24 places in d3_RenderFloor have no C yet.
+- NOASM: rounds half to even with `floor`.
+
 ## d2_ShowHistoryScrollDialog
 
 - Gold 0x4b36d0, GoldTL 0x4b3810, GoldDETL 0x4a1b30.

@@ -24137,8 +24137,17 @@
   },
   {
     "va": 5879344,
-    "size": 592,
-    "name": "d2_RunBorrowerKrediteDialog"
+    "size": 581,
+    "name": "d2_RunBorrowerKrediteDialog",
+    "extent_history": [
+      {
+        "old_size": 592,
+        "new_size": 581,
+        "reason": "Last instruction of the function at this address; the rest is padding or the next function",
+        "binary_hash": "d6f20fda136cd7ced612b96094e527a137f129543753f0fec0e357f6aecb3074",
+        "changed_at": "2026-12-23T10:09:00.798449+00:00"
+      }
+    ]
   },
   {
     "va": 5879936,

@@ -1,9 +1,14 @@
+#include "Develop/Units/d3/d3_float_to_int.h"
 #include "Develop/Units/d3/d3_floor_cell.h"
 #include "Develop/Units/d3/d3_floor_material.h"
 #include "Develop/Units/d3/d3_floor_tl.h"
 #include "Develop/client_types.h"
 
 #include <math.h>
+
+#define MAX(a, b) ((a) > (b) ? (a) : (b))
+#define MIN(a, b) ((a) < (b) ? (a) : (b))
+
 extern float d3_FloorCellAxisZ[3];
 extern int d3_FrameFaceCount;
 extern int d3_FrameVertexCount;
@@ -40,7 +45,13 @@ extern float d3_SceneAmbientColorG;
 extern float d3_SceneAmbientColorB;
 extern VECTOR3 d3_SceneLightingVec;
 extern void* d3_Direct3DDevice8;
-void d3_SetRenderMaterialState(int, int, int, int, int);
+void d3_SetRenderMaterialState(
+	unsigned char alpha,
+	unsigned char flags,
+	int color,
+	unsigned char test,
+	unsigned char cull
+);
 
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x439230: addresses read from its body (D18) */
 #define FLOOR_CELL_AXIS_Z_X_VA ((int) d3_FloorCellAxisZ)
@@ -108,16 +119,17 @@ void d3_RenderFloorCellWater(char* o, D3_FLOOR_CELL* cell)
 	char lighting_sample;
 	int patch_row_index;
 	int last_column;
-	volatile unsigned int red;
-	volatile unsigned int green;
-	volatile unsigned int blue;
+	int red;
+	int green;
+	int blue;
 	unsigned int col;
-	float vertex_position[3];
+	float cell_normal[4];
+	float vertex_position[4];
 	float h2;
-	unsigned int height_sample;
+	int height_sample;
 	float f;
-	float cell_normal[3];
 	float d;
+	float shade;
 
 	floor = o;
 	if (floor == 0 || cell == 0 || cell->waterSurfaceEnabled == 0 || cell->waterCellEnabled == 0 ||
@@ -169,15 +181,12 @@ void d3_RenderFloorCellWater(char* o, D3_FLOOR_CELL* cell)
 					*(float*) (o + 8) =
 						vertex_position[2] +
 						((D3_FLOOR_MATERIAL*) patch_record)->wave_output[(span_column & 3) + patch_row_index * 4][2];
-					f = h2 +
-						((D3_FLOOR_MATERIAL*) patch_record)->wave_output[(span_column & 3) + patch_row_index * 4][3];
-					if (0.0f > f) {
-						f = 0.0f;
-					}
-					else if (f > flt_255_0) {
-						f = flt_255_0;
-					}
-					col = (int) f;
+					col = (int) MIN(
+						255.0f,
+						MAX(0.0f,
+							h2 + ((D3_FLOOR_MATERIAL*) patch_record)
+									 ->wave_output[(span_column & 3) + patch_row_index * 4][3])
+					);
 					*(unsigned int*) (o + 0xc) = ((col | 0xffffff00) << 8 | (col & 0xff)) << 8 | (col & 0xff);
 					*(float*) (o + 0x10) = (float) span_column + ((D3_FLOOR_MATERIAL*) patch_record)->u_scroll;
 					*(float*) (o + 0x14) = (float) span_end_field[-2] + ((D3_FLOOR_MATERIAL*) patch_record)->v_scroll;
@@ -200,53 +209,47 @@ void d3_RenderFloorCellWater(char* o, D3_FLOOR_CELL* cell)
 					*(float*) (o + 8) =
 						vertex_position[2] +
 						((D3_FLOOR_MATERIAL*) patch_record)->wave_output[(span_column & 3) + patch_row_index * 4][2];
-					f = h2 +
-						((D3_FLOOR_MATERIAL*) patch_record)->wave_output[(span_column & 3) + patch_row_index * 4][3];
-					if (0.0f > f) {
-						f = 0.0f;
-					}
-					else if (f > flt_255_0) {
-						f = flt_255_0;
-					}
-					col = (int) f;
+					col = (int) MIN(
+						255.0f,
+						MAX(0.0f,
+							h2 + ((D3_FLOOR_MATERIAL*) patch_record)
+									 ->wave_output[(span_column & 3) + patch_row_index * 4][3])
+					);
 					lighting_sample = *((unsigned char*) ((D3_FLOOR_TL*) floor)->lightMask + idx);
-					d = (float) (unsigned char) (lighting_sample & 0x7f) * 2.0f;
+					shade = (float) (unsigned char) (lighting_sample & 0x7f) * 2.0f;
 					if (lighting_sample < 0) {
-						f = d * *(float*) (floor + 0x90) + d3_SceneAmbientColor.x + d3_SceneLightingVec.x;
-						red = (int) f;
-						if (red > 0xff) {
+						d3_FloatToInt(
+							&red,
+							d3_SceneLightingVec.x + (shade * *(float*) (floor + 0x90) + d3_SceneAmbientColor.x)
+						);
+						if ((unsigned int) red > 0xff) {
 							red = 0xff;
 						}
-						f = d * *(float*) (floor + 0x94) + d3_SceneAmbientColorG + d3_SceneLightingVec.y;
-						green = (int) f;
-						if (green > 0xff) {
+						d3_FloatToInt(
+							&green,
+							d3_SceneLightingVec.y + (shade * *(float*) (floor + 0x94) + d3_SceneAmbientColorG)
+						);
+						if ((unsigned int) green > 0xff) {
 							green = 0xff;
 						}
-						f = d * *(float*) (floor + 0x98) + d3_SceneAmbientColorB + d3_SceneLightingVec.z;
-						blue = (int) f;
-						if (blue > 0xff) {
+						d3_FloatToInt(
+							&blue,
+							d3_SceneLightingVec.z + (shade * *(float*) (floor + 0x98) + d3_SceneAmbientColorB)
+						);
+						if ((unsigned int) blue > 0xff) {
 							blue = 0xff;
 						}
 					}
 					else {
-						f = d * *(float*) (floor + 0x90) + d3_SceneAmbientColor.x;
-						red = (int) f;
-						if (red > 0xff) {
-							red = 0xff;
-						}
-						f = d * *(float*) (floor + 0x94) + d3_SceneAmbientColorG;
-						green = (int) f;
-						if (green > 0xff) {
-							green = 0xff;
-						}
-						f = d * *(float*) (floor + 0x98) + d3_SceneAmbientColorB;
-						blue = (int) f;
-						if (blue > 0xff) {
-							blue = 0xff;
-						}
+						d3_FloatToInt(&red, shade * *(float*) (floor + 0x90) + d3_SceneAmbientColor.x);
+						red = ((unsigned int) red > 0xff ? 0xff : red) & 0xff;
+						d3_FloatToInt(&green, shade * *(float*) (floor + 0x94) + d3_SceneAmbientColorG);
+						green = ((unsigned int) green > 0xff ? 0xff : green) & 0xff;
+						d3_FloatToInt(&blue, shade * *(float*) (floor + 0x98) + d3_SceneAmbientColorB);
+						blue = ((unsigned int) blue > 0xff ? 0xff : blue) & 0xff;
 					}
-					*(float*) (o + 0x10) = (float) span_column + ((D3_FLOOR_MATERIAL*) patch_record)->u_scroll;
 					*(unsigned int*) (o + 0xc) = ((col << 8 | (red & 0xff)) << 8 | (green & 0xff)) << 8 | (blue & 0xff);
+					*(float*) (o + 0x10) = (float) span_column + ((D3_FLOOR_MATERIAL*) patch_record)->u_scroll;
 					*(float*) (o + 0x14) = (float) span_end_field[-2] + ((D3_FLOOR_MATERIAL*) patch_record)->v_scroll;
 					vertex_position[0] = vertex_position[0] + *(float*) (floor + 0x60);
 					o += 0x18;

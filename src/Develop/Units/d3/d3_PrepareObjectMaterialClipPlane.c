@@ -50,7 +50,7 @@ extern char* g_fc2dec;
 
 void m_FreeTracked(void*);
 void d3_TransformDirectionToView(Object*, char*, Vec3*, Vec3*);
-void* d3_AllocMaterialClipBuffer(Object*, char*);
+void* d3_AllocMaterialClipBuffer(char* object, char* material);
 void d3_ProjectPointsToScreen(void);
 
 /* ADDRESS: GOLD 0x004554a0 */
@@ -134,7 +134,7 @@ found_material:
 			point = *(Vec3**) selected_face;
 			x = normal->x;
 			context->distance = point->z * context->normal.z + point->y * context->normal.y + x * point->x;
-			context->buffer = d3_AllocMaterialClipBuffer(owner, selected_material);
+			context->buffer = d3_AllocMaterialClipBuffer((char*) owner, selected_material);
 		}
 	}
 	if (context->buffer != 0) {

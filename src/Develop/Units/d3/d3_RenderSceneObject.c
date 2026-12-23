@@ -1,6 +1,7 @@
 /* clang-format off */
 #include "Develop/Units/d3/client_lighting.h"
 #include "Develop/Units/d3/client_scene_resources.h"
+#include "Develop/Units/d3/d3_float_to_int.h"
 #include "Develop/Units/d3/d3_object.h"
 /* clang-format on */
 
@@ -51,7 +52,6 @@ char d3_RenderSceneObject(char* object, void* context)
 	int sort_base;
 	int visible;
 	float depth;
-	float key;
 
 	g_633494++;
 	mesh = d3_SelectObjectLod(object);
@@ -64,7 +64,7 @@ char d3_RenderSceneObject(char* object, void* context)
 	flags = (unsigned char) object[0x210] & 0xef;
 	object[0x210] = flags;
 	lod_changed = (flags >> 2) & 1;
-	flags = (lod_changed << 3) ^ (flags & 0xf3);
+	flags = ((lod_changed & 1) << 3) ^ (flags & 0xf3);
 	object[0x210] = flags;
 	if (*(unsigned int*) (bounds + 0xb0) == d3_CurrentTick) {
 		bounds[0x96d] |= 0x40;
@@ -90,12 +90,9 @@ char d3_RenderSceneObject(char* object, void* context)
 			object[0x210] &= 0xbf;
 		}
 		else if (!(flags & 4)) {
-			if (!(*(float*) (bounds + 0x88) > d3_FrameMinDepth)) {
-				d3_FrameMinDepth = *(float*) (bounds + 0x88);
-			}
-			if (!(*(float*) (bounds + 0x8c) < g_fc5338)) {
-				g_fc5338 = *(float*) (bounds + 0x8c);
-			}
+			d3_FrameMinDepth =
+				*(float*) (bounds + 0x88) > d3_FrameMinDepth ? d3_FrameMinDepth : *(float*) (bounds + 0x88);
+			g_fc5338 = *(float*) (bounds + 0x8c) < g_fc5338 ? g_fc5338 : *(float*) (bounds + 0x8c);
 		}
 		if (((unsigned char) object[0x211] >> 2) & g_fe7671 & g_633450 & 1) {
 			SHADOWS_DRAWN = 0;
@@ -171,8 +168,7 @@ char d3_RenderSceneObject(char* object, void* context)
 				if (depth < *(float*) (*(char**) (face + 8) + 8)) {
 					depth = *(float*) (*(char**) (face + 8) + 8);
 				}
-				key = d3_InvViewportZFar * 16777216.0f * depth * 3.0f;
-				*g_fc2dc8 = (int) key;
+				d3_FloatToInt(g_fc2dc8, d3_InvViewportZFar * 16777216.0f * depth * 3.0f);
 				resource = *(char**) (face + 0x14);
 				if (resource) {
 					*(unsigned int*) (resource + 0x54) = d3_CurrentTick;
