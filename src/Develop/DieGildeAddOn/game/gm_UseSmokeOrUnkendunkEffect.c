@@ -134,7 +134,9 @@ int gm_UseSmokeOrUnkendunkEffect(char* entity, int* target)
 	buf[4] = 0x77;
 	((HE_MESSAGE_HEADER*) buf)->f_c.s32 = -1;
 	((HE_MESSAGE_HEADER*) buf)->game_time_tail.u16 = gm_GameTimeTailWord;
+	((HE_MESSAGE_HEADER*) buf)->game_time_hour.s32 = gm_GameTimeHour;
 	buf[0x36] = 1;
+	((HE_MESSAGE_HEADER*) buf)->game_time_slice = gm_GameTimeSliceDword;
 	*(int*) (buf + 0x58) = ((BUILDING_RECORD*) pkt)->entity_id.s32;
 	cm_SendCopyEntityData(buf);
 

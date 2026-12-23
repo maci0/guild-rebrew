@@ -126,7 +126,7 @@ void d3_BuildTerrainTileMeshes(Tile* tile)
 			if (tile->material_ptr[y * tile->W + x] != tile->material_ptr[row_end * tile->W + x + 1]) {
 				tile->flags[y * tile->W + x] |= 0x80;
 			}
-			else if (tile->material_ptr[y * tile->W + x + 1] != tile->material_ptr[row_end * tile->W + x]) {
+			else if (tile->material_ptr[row_end * tile->W + x] != tile->material_ptr[y * tile->W + x + 1]) {
 				tile->flags[y * tile->W + x] &= 0x7f;
 			}
 		}

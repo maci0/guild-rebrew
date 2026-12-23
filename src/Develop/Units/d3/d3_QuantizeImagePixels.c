@@ -12,9 +12,9 @@ extern COLOR_OCTREE_NODE* d3_OctreeLevels[6];
 unsigned int d3_QuantizeImagePixels(unsigned char* input, char* output, int width, int height, int dither)
 {
 	volatile int _t_29;
-	unsigned int i;
 	unsigned int count;
-	unsigned char* map;
+	int step;
+	unsigned int i;
 	unsigned char* clamp;
 	short* cache;
 	int entries;
@@ -24,7 +24,7 @@ unsigned int d3_QuantizeImagePixels(unsigned char* input, char* output, int widt
 	char* error;
 	int row;
 	int reverse;
-	int step;
+	unsigned char* map = 0;
 	short* down;
 	short* up;
 	int x;

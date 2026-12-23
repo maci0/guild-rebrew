@@ -17,6 +17,7 @@ struct D3_CAMERA_TRANSPOSE_BLK {
 
 void d3_CalcCameraViewOffset(float* out, float amount)
 {
+	unsigned char eye_offset = 4;
 	float cam[3];
 	struct D3_CAMERA_TRANSPOSE_BLK blk;
 	float neg;
@@ -40,7 +41,7 @@ void d3_CalcCameraViewOffset(float* out, float amount)
 	a = a + blk.m[5] * scale;
 	a = a + blk.m[1] * *(float*) (blk.hole + 4);
 	*(volatile float*) (blk.hole + 0x18) = a;
-	x = blk.m[10] * neg + blk.m[6] * scale + blk.m[2] * *(volatile float*) (blk.hole + 4);
+	x = blk.m[2] * *(volatile float*) (blk.hole + eye_offset) + (blk.m[10] * neg + blk.m[6] * scale);
 	out[0] = *(volatile float*) (blk.hole + 0x14) + cam[0];
 	out[1] = *(volatile float*) (blk.hole + 0x18) + cam[1];
 	out[2] = x + cam[2];

@@ -3,15 +3,15 @@
 void d3_UpsampleSurface16(unsigned int* destination, unsigned int* source)
 {
 	unsigned int bits;
-	unsigned int rs;
 	unsigned int gs;
 	unsigned int bs;
-	unsigned int row;
+	unsigned int rs;
 	unsigned int column;
 	unsigned int first_y;
 	unsigned int end_y;
 	unsigned int first_x;
 	unsigned int end_x;
+	unsigned int row;
 	unsigned int width;
 	unsigned int height;
 	unsigned int next_row;
@@ -78,6 +78,7 @@ L_65:
 		end_y = destination[2] * (row + 1) / source[2];
 		first_x = 0;
 		input = (unsigned short*) (source[9] + source[4] * row);
+		end_y = destination[2] * (row + 1) / source[2];
 		height = end_y - first_y;
 		for (column = 0; column < source[3]; column++) {
 			end_x = destination[3] * (column + 1) / source[3];
@@ -232,6 +233,7 @@ void d3_UpsampleSurface24(unsigned int* destination, unsigned int* source)
 			lb = 0;
 			rr = 0;
 			rg = 0;
+			rr = 0;
 			rb = 0;
 			lg = 0;
 			dlr = cr - ar;
@@ -284,13 +286,13 @@ void d3_UpsampleSurface24(unsigned int* destination, unsigned int* source)
 void d3_UpsampleSurface32(unsigned int* destination, unsigned int* source)
 {
 	unsigned int bits;
-	unsigned int rs;
 	unsigned int gs;
 	unsigned int bs;
 	unsigned int row;
 	unsigned int column;
 	unsigned int first_y;
 	unsigned int end_y;
+	unsigned int rs = 0;
 	unsigned int first_x = 0;
 	unsigned int end_x;
 	unsigned int width;
@@ -410,6 +412,7 @@ L_330:
 	left_r = ar + lr / height;
 	left_g = ag + lg / height;
 	left_b = ab + lb / height;
+	left_g = ag + lg / height;
 	right_r = br + rr / height;
 	right_g = bg + rg / height;
 	right_b = bb + rb / height;
@@ -439,10 +442,10 @@ L_495:
 	lg += dlg;
 	rr += drr;
 	lb += dlb;
-	lr += dlr;
+	y++;
 	rg += drg;
 	rb += drb;
-	y++;
+	lr += dlr;
 	if (y < height) {
 		goto L_330;
 	}

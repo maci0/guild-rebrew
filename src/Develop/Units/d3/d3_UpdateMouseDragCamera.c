@@ -20,11 +20,11 @@ void d3_SetNodePosition(char*, float*);
 int d3_UpdateMouseDragCamera(void)
 {
 	float m[16];
-	float d[4];
 	float b[4];
+	float y;
 	float v[4];
 	double sc;
-	float y;
+	float d[4];
 	short my;
 	short mx;
 	char* p;
@@ -142,6 +142,8 @@ int d3_UpdateMouseDragCamera(void)
 		*(int*) 0x773e08 = i;
 		d3_CameraDragLastX = *(short*) io_PolledCursorState;
 		*(int*) 0x773e04 = *(int*) v;
+		d3_CameraDragLastX = *(short*) io_PolledCursorState;
+		*(int*) 0x773e0c = r;
 		d3_CameraDragLastY = io_PolledCursorY;
 		*(int*) 0x773e10 = *(int*) &v[3];
 		*(int*) 0x773e0c = r;

@@ -21,16 +21,17 @@ extern const float d3_UnitAxisVectors[3];
 int d3_StepObjectBasisTransform(D3_OBJECT_VIEW_TL* self, float* dir, float* pos, void* view, float* outA, float* outB)
 {
 	float x;
-	float y;
+	float t[3];
 	float z;
 	float len;
-	unsigned char flag;
+	unsigned char same;
 	float ang;
 	unsigned char valid;
 	unsigned char written;
-	unsigned char same;
-	float t[3];
 	float m[16];
+	float y = flt_0_0;
+	unsigned char flag;
+	unsigned char axis_z = 2;
 	float v[4];
 	float p[16];
 	float q[16];
@@ -74,7 +75,7 @@ int d3_StepObjectBasisTransform(D3_OBJECT_VIEW_TL* self, float* dir, float* pos,
 					ang = -d3_WrapYawDelta((float*) d3_UnitAxisVectors, t);
 					t[2] = dir[1];
 					t[0] = dir[0];
-					x = (float) cos(ang) * t[0] + (float) sin(ang) * t[2];
+					x = (float) cos(ang) * t[0] + (float) sin(ang) * t[axis_z];
 					z = (float) cos(ang) * t[2] - (float) sin(ang) * t[0];
 				}
 				written = 1;

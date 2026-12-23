@@ -74,10 +74,10 @@ void d3_CalcMorphFrameWeights(unsigned char* blend, float* w1, float* w0);
 /* ADDRESS: GOLDDETL 0x0042ee30 */
 void d3_BlendMeshVertices(int entity, int* vertexCounts, Vertex* vertices, float* bounds)
 {
-	unsigned char* first;
+	unsigned char* layer = 0;
 	D3_MESH* layout;
 	int* id_paare;
-	unsigned char* layer;
+	int vertex_zahl;
 	Rec* r0;
 	Rec* r1;
 	unsigned char* tapA[3][2];
@@ -85,7 +85,7 @@ void d3_BlendMeshVertices(int entity, int* vertexCounts, Vertex* vertices, float
 	float m[3][2];
 	float wC[3][2][3];
 	float wA[3][2][3];
-	int vertex_zahl;
+	unsigned char* first = 0;
 	int schicht_zahl;
 	int entity_i;
 	int element;
@@ -157,10 +157,12 @@ void d3_BlendMeshVertices(int entity, int* vertexCounts, Vertex* vertices, float
 			wC[entity_i][0][0] = m[entity_i][0] * t3;
 			wC[entity_i][0][1] = m[entity_i][0] * t4;
 			wC[entity_i][0][2] = m[entity_i][0] * t5;
+			wC[entity_i][0][1] = m[entity_i][0] * t4;
 			wA[entity_i][1][0] = m[entity_i][1] * t6;
 			wA[entity_i][1][1] = m[entity_i][1] * t7;
 			wA[entity_i][1][2] = m[entity_i][1] * t8;
 			wC[entity_i][1][0] = m[entity_i][1] * t9;
+			wA[entity_i][1][2] = m[entity_i][1] * t8;
 			wC[entity_i][1][1] = m[entity_i][1] * t10;
 			wC[entity_i][1][2] = m[entity_i][1] * t11;
 
@@ -184,7 +186,7 @@ void d3_BlendMeshVertices(int entity, int* vertexCounts, Vertex* vertices, float
 	case 3:
 		v = vertices;
 		o = 0;
-		for (element = 0; element < *(int*) ((unsigned char*) entity + 0x310); element++) {
+		for (schicht_zahl = 0; schicht_zahl < *(int*) ((unsigned char*) entity + 0x310); schicht_zahl++) {
 			o2 = o + 2;
 			o1 = o + 1;
 			p0 = &v->f[0];
@@ -242,7 +244,7 @@ void d3_BlendMeshVertices(int entity, int* vertexCounts, Vertex* vertices, float
 	case 2:
 		v = vertices;
 		o = 0;
-		for (element = 0; element < *(int*) ((unsigned char*) entity + 0x310); element++) {
+		for (schicht_zahl = 0; *(int*) ((unsigned char*) entity + 0x310) > schicht_zahl; schicht_zahl++) {
 			o2 = o + 2;
 			o1 = o + 1;
 			p0 = &v->f[0];
@@ -294,7 +296,8 @@ void d3_BlendMeshVertices(int entity, int* vertexCounts, Vertex* vertices, float
 	case 1:
 		v = vertices;
 		o = 0;
-		for (element = 0; element < *(int*) ((unsigned char*) entity + 0x310); element++) {
+		for (schicht_zahl = 0; schicht_zahl < *(int*) ((unsigned char*) entity + 0x310); schicht_zahl++) {
+			o = (0) + schicht_zahl * CELL_STRIDE;
 			o2 = o + 2;
 			o1 = o + 1;
 			p0 = &v->f[0];
@@ -328,8 +331,8 @@ void d3_BlendMeshVertices(int entity, int* vertexCounts, Vertex* vertices, float
 				v->f[1] = *p1;
 				v->f[2] = *p2;
 				v->f[3] = *p3;
-				v->f[4] = *p4;
 				v->f[5] = *p5;
+				v->f[4] = *p4;
 				v->id[0] = id_paare[0];
 				v->id[1] = id_paare[1];
 				v++;

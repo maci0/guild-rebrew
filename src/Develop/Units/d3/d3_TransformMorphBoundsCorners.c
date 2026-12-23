@@ -3,15 +3,16 @@
 /* ADDRESS: GOLDDE 0x00459ab0 */
 char* d3_ComputeNodeBoundsBox(char* object, char* mesh, float* matrix)
 {
-	float low[4];
+	unsigned char row2_y = 9;
 	float high[4];
+	int i;
 	float corners[8][4];
 	float* point;
 	char* slot;
 	char* frame;
 	char* chain_ptr;
 	char* output;
-	int i;
+	float low[4];
 
 	(void) object;
 	if (*(int*) (mesh + 8) == 0) {
@@ -71,36 +72,44 @@ char* d3_ComputeNodeBoundsBox(char* object, char* mesh, float* matrix)
 		corners[2][1] = high[1];
 		corners[3][1] = high[1];
 		corners[2][2] = low[2];
-		corners[1][2] = low[2];
-		corners[3][2] = low[2];
-		corners[0][2] = low[2];
-		corners[4][0] = low[0];
-		corners[4][1] = low[1];
-		corners[4][2] = high[2];
-		corners[5][0] = high[0];
-		corners[5][2] = high[2];
-		corners[6][2] = high[2];
-		corners[7][2] = high[2];
-		corners[5][1] = low[1];
-		corners[6][0] = low[0];
-		corners[7][0] = high[0];
-		corners[7][1] = high[1];
-		corners[6][1] = high[1];
-		point = corners[0];
-		output = *(char**) mesh + *(int*) (mesh + 8) * 0x50;
-		for (i = 8; i != 0; i--, point += 4, output += 0x50) {
-			*(float*) output = point[1] * matrix[4] + point[0] * matrix[0] + point[2] * matrix[8] + matrix[12];
-			*(float*) (output + 4) = point[0] * matrix[1] + point[1] * matrix[5] + point[2] * matrix[9] + matrix[13];
-			*(float*) (output + 8) = point[0] * matrix[2] + point[1] * matrix[6] + point[2] * matrix[10] + matrix[14];
+		{
+			corners[1][2] = low[2];
+			corners[3][1] = high[1];
+			corners[3][2] = low[2];
+			corners[0][2] = low[2];
+			corners[4][0] = low[0];
+			corners[4][1] = low[1];
+			corners[4][0] = low[0];
+			corners[4][2] = high[2];
+			corners[5][0] = high[0];
+			corners[5][2] = high[2];
+			corners[6][2] = high[2];
+			corners[7][2] = high[2];
+			corners[5][1] = low[1];
+			corners[6][0] = low[0];
+			corners[7][0] = high[0];
+			corners[7][1] = high[1];
+			point = corners[0];
+			output = *(char**) mesh + *(int*) (mesh + 8) * 0x50;
+			corners[6][1] = high[1];
+		}
+		slot = *(char**) mesh + *(int*) (mesh + 8) * 0x50;
+		for (i = 8;; i--, point += 4, slot += 0x50) {
+			if (!(i != 0)) {
+				break;
+			}
+			*(float*) slot = point[1] * matrix[4] + point[0] * matrix[0] + point[2] * matrix[8] + matrix[12];
+			*(float*) (slot + 4) = point[0] * matrix[1] + point[1] * matrix[5] + point[2] * matrix[row2_y] + matrix[13];
+			*(float*) (slot + 8) = point[0] * matrix[2] + point[1] * matrix[6] + point[2] * matrix[10] + matrix[14];
 		}
 	}
 	else {
-		output = *(char**) mesh + *(int*) (mesh + 8) * 0x50;
-		for (i = 8; i > 0; i--, output += 0x50) {
-			point = *(float**) (output + 0x48);
-			*(float*) output = point[1] * matrix[4] + matrix[0] * point[0] + matrix[8] * point[2] + matrix[12];
-			*(float*) (output + 4) = matrix[1] * point[0] + point[1] * matrix[5] + point[2] * matrix[9] + matrix[13];
-			*(float*) (output + 8) = matrix[2] * point[0] + point[1] * matrix[6] + point[2] * matrix[10] + matrix[14];
+		slot = *(char**) mesh + *(int*) (mesh + 8) * 0x50;
+		for (i = 8; 0 != i; i--, slot += 0x50) {
+			point = *(float**) (slot + 0x48);
+			*(float*) slot = point[1] * matrix[4] + matrix[0] * point[0] + matrix[8] * point[2] + matrix[12];
+			*(float*) (slot + 4) = matrix[1] * point[0] + point[1] * matrix[5] + point[2] * matrix[9] + matrix[13];
+			*(float*) (slot + 8) = matrix[2] * point[0] + point[1] * matrix[6] + point[2] * matrix[10] + matrix[14];
 		}
 	}
 	return *(char**) mesh + *(int*) (mesh + 8) * 0x50;

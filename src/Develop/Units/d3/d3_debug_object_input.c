@@ -168,7 +168,7 @@ check:
 	}
 transform:
 	if (h == d3_MegaCamera) {
-		if (io_ShiftKeyDown == 0 && io_LeftControlKeyDown == 0) {
+		if ((io_LeftControlKeyDown == 0) && (io_ShiftKeyDown == 0)) {
 			p28[1] = f14;
 			p28[0] = f10;
 			goto both;

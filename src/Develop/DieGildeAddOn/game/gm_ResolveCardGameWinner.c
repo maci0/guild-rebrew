@@ -111,7 +111,7 @@ short gm_ResolveCardGameWinner(void)
 		*(int*) (tbl + 0xbc) = res[i];
 		{
 			result = i;
-			goto done;
+			return result;
 		}
 	}
 	if (res[i] == 0 && r2 == 0) {
@@ -157,18 +157,20 @@ short gm_ResolveCardGameWinner(void)
 						goto done;
 					}
 				}
-				else if (b[i] <= b[2]) {
-					*(int*) (tbl + 0xbc) = r2;
-					{
-						result = 2;
-						goto done;
-					}
-				}
 				else {
-					*(int*) (tbl + 0xbc) = res[i];
-					{
-						result = i;
-						goto done;
+					if (b[i] > b[2]) {
+						*(int*) (tbl + 0xbc) = res[i];
+						{
+							result = i;
+							goto done;
+						}
+					}
+					else {
+						*(int*) (tbl + 0xbc) = r2;
+						{
+							result = 2;
+							goto done;
+						}
 					}
 				}
 			case 2:

@@ -14,10 +14,10 @@ extern int d3_RasterLeftX;
 /* ADDRESS: GOLDDE 0x0045a740 */
 void d3_FillFlatTriangleRows(int rows)
 {
-	int left, width, i, count;
 	unsigned short* output;
-	int color;
+	int left, width, i, count;
 	unsigned char* output8;
+	int color;
 
 	if (*(unsigned char*) 0xfb9268) {
 		count = rows;
@@ -59,9 +59,9 @@ void d3_FillFlatTriangleRows(int rows)
 					}
 					output = *(unsigned short**) 0xfe73b0;
 				}
-				d3_RasterLeftX = ADD32(d3_RasterLeftX, *(int*) 0xfc2de4);
+				output = (*(int*) 0x14661a0) + output;
 				RIGHT_X = ADD32(RIGHT_X, *(int*) 0xfc2df8);
-				output += *(int*) 0x14661a0;
+				d3_RasterLeftX = ADD32(d3_RasterLeftX, *(int*) 0xfc2de4);
 				*(unsigned short**) 0xfe73b0 = output;
 			} while (--count);
 		}

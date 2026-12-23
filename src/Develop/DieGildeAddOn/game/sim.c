@@ -526,10 +526,16 @@ char* gm_FindAvailableResidence(int unused, int nearEntity)
 						*(int*) (candidate_building + 0x61) + 0x4c,
 						building_position
 					);
-					d3_TransformPoint(*(int*) (nearEntity + 0x61), *(int*) (nearEntity + 0x61) + 0x4c, near_position);
-					building_position[0] = building_position[0] - near_position[0];
-					building_position[1] = building_position[1] - near_position[1];
-					building_position[2] = building_position[2] - near_position[2];
+					{
+						d3_TransformPoint(
+							*(int*) (nearEntity + 0x61),
+							*(int*) (nearEntity + 0x61) + 0x4c,
+							near_position
+						);
+						building_position[2] = building_position[2] - near_position[2];
+						building_position[0] = building_position[0] - near_position[0];
+						building_position[1] = building_position[1] - near_position[1];
+					}
 					distance = sqrt(
 						building_position[0] * building_position[0] + building_position[1] * building_position[1] +
 						building_position[2] * building_position[2]

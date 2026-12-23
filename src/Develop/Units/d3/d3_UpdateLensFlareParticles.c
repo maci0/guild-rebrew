@@ -64,8 +64,8 @@ unsigned char d3_UpdateLensFlareParticles(LENS_FLARE_EMITTER* emitter, unsigned 
 				particle->velocity_z = (float) ((float) rand() * flt_inv_32767 * dbl_9_6) - 4.8f;
 				particle->alpha_level = ((rand() & 0x7f) + 0x7f);
 				particle->point_size = (float) rand() * flt_inv_32767 + flt_1_0;
+				particle->flags |= 1;
 				particle->last_update_tick = current_tick;
-				particle->flags = particle->flags | 1;
 			}
 		}
 	}

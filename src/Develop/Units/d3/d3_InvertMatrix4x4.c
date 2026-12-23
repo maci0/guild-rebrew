@@ -7,11 +7,12 @@
 /* ADDRESS: GOLDDE 0x00454070 */
 void d3_InvertMatrix4x4(float* a, float* out)
 {
+	unsigned char row3_z = 14;
 	double p, q, r, s, t;
 	float u;
 	float first, determinant, scale;
 
-	q = a[6] * a[15] - a[14] * a[7];
+	q = a[6] * a[15] - a[row3_z] * a[7];
 	p = a[10] * a[15] - a[14] * a[11];
 	r = a[6] * a[11] - a[7] * a[10];
 	first = a[5] * p - a[9] * q + a[13] * r;
@@ -38,10 +39,10 @@ void d3_InvertMatrix4x4(float* a, float* out)
 		   (a[7] * a[2] - a[3] * a[6]) * a[9]) *
 		  scale);
 	out[4] =
-		-(((a[10] * a[15] - a[14] * a[11]) * a[4] - (a[6] * a[15] - a[14] * a[7]) * a[8] +
+		-(((a[15] * a[10] - a[14] * a[11]) * a[4] - (a[6] * a[15] - a[14] * a[7]) * a[8] +
 		   (a[6] * a[11] - a[7] * a[10]) * a[12]) *
 		  scale);
-	out[5] = ((a[10] * a[15] - a[14] * a[11]) * a[0] - (a[15] * a[2] - a[14] * a[3]) * a[8] +
+	out[5] = ((a[15] * a[10] - a[14] * a[11]) * a[0] - (a[15] * a[2] - a[14] * a[3]) * a[8] +
 			  (a[11] * a[2] - a[3] * a[10]) * a[12]) *
 			 scale;
 	out[6] =

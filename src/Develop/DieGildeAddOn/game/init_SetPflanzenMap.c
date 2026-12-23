@@ -76,12 +76,12 @@ void init_SetPflanzenMap(char* slot, int mode)
 	pos[1] = *(float*) (mat + FLOOR_GRID + 0x4);
 	pos[2] = *(float*) (mat + FLOOR_GRID + 0x8);
 	axis_value = (unsigned char) slot[8];
-	pos[0] += axis_value * *(float*) (mat + FLOOR_GRID + 0x10);
+	pos[0] = pos[0] + (axis_value * *(float*) (mat + FLOOR_GRID + 0x10));
 	pos[1] += axis_value * *(float*) (mat + FLOOR_GRID + 0x14);
 	pos[2] += axis_value * *(float*) (mat + FLOOR_GRID + 0x18);
 	axis_value = (unsigned char) slot[9];
 	pos[0] += axis_value * *(float*) (mat + FLOOR_GRID + 0x20);
-	pos[1] += axis_value * *(float*) (mat + FLOOR_GRID + 0x24);
+	pos[1] = (axis_value * *(float*) (mat + FLOOR_GRID + 0x24)) + pos[1];
 	pos[2] += axis_value * *(float*) (mat + FLOOR_GRID + 0x28);
 	axis_value =
 		*(unsigned char*) (*(int*) mat * (unsigned char) slot[9] + *(int*) (mat + 0x10) + (unsigned char) slot[8]);

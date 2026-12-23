@@ -6,11 +6,12 @@
 /* ADDRESS: GOLDDE 0x004439e0 */
 int d3_RenderFloor(void)
 {
-	int* fp;
+	char* ecx;
 	char* edi;
 	char* eax;
 	char* edx;
-	char* ecx;
+	int* fp;
+	unsigned char* p;
 	int i;
 	int j;
 	int k;
@@ -20,7 +21,6 @@ int d3_RenderFloor(void)
 	float f1;
 	float f2;
 	float f3;
-	unsigned char* p;
 	unsigned char* q;
 	extern int d3_SceneAmbientColor;
 	extern int d3_SceneAmbientColorG;
@@ -219,16 +219,15 @@ int d3_RenderFloor(void)
 				q = *(unsigned char**) edx;
 				p = *(unsigned char**) (edx + 4);
 				ecx = *(char**) (edx + 8);
+				p = *(unsigned char**) (edx + 4);
 				if (((int) q[0x4c] | (int) p[0x4c] | (int) ecx[0x4c]) & 0x10) {
 					edx[0x24] = (char) (edx[0x24] | 0x40);
 				}
 				else if (
-					(*(float*) (q + 0x10) - *(float*) (p + 0x10)) * (*(float*) (q + 0x14) - *(float*) (ecx + 0x14)) ==
+					(*(float*) (q + 0x10) - *(float*) (p + 0x10)) * (*(float*) (q + 0x14) - *(float*) (ecx + 0x14)) !=
 					(*(float*) (q + 0x10) - *(float*) (ecx + 0x10)) * (*(float*) (q + 0x14) - *(float*) (p + 0x14))
 				) {
 					edx[0x24] = (char) (edx[0x24] & 0x7f);
-				}
-				else {
 					edx[0x24] = (char) (edx[0x24] & 0xbf);
 				}
 			}

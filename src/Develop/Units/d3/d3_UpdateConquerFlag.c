@@ -70,7 +70,7 @@ void d3_UpdateConquerFlag(int* orderRecord)
 			if (mode != 0 && *(int*) ((char*) mode + 0x54) != 0 &&
 				(*((char*) mode + 2) == 5 || *((char*) mode + 2) == 6 || *((char*) mode + 2) == 7)) {
 				lod = mode->f_54 + 0x67;
-				if (lod != 0) {
+				if ((unsigned) lod >= 1) {
 					mode = (BUILDING_RECORD*) *(void**) (obj + 0x1cc);
 					SelectTextureSet(obj, (void*) mode, lod, 1);
 				}

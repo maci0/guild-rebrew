@@ -76,34 +76,41 @@ void gm_EvaluateCardGameBoard(void)
 		state = gm_CardGameState;
 		stateByte = *(unsigned char*) (state + 0xb5);
 		value = 2;
-		if (stateByte < 5 && duplicateRows <= 1 && maxRowCount < value) {
-			*(int*) (state + 0x30 + off) = 3;
-		}
-		else if (stateByte == best) {
-			*(int*) (state + 0x30 + off) = value;
-		}
-		else if (*(int*) state < 6 && stateByte - best <= 1) {
-			for (c = 0; c < 6; c++) {
-				if (((int*) CARD_TABLE_C)[bestColumn * 4 + c * 16 - 1] != i &&
-					((int*) CARD_TABLE_C)[bestColumn * 4 + c * 16] == 0) {
-					break;
-				}
+		if (stateByte >= 5 || maxRowCount >= 2 || duplicateRows > 1) {
+			if (best == stateByte) {
+				*(int*) (state + 0x30 + off) = 3;
 			}
-			if (c == 6) {
+			else if (stateByte == best) {
 				*(int*) (state + 0x30 + off) = value;
 			}
-			else if (stateByte == 5 && maxRowCount < value) {
-				*(int*) (state + 0x30 + off) = 0;
-			}
 			else {
-				*(int*) (state + 0x30 + off) = 1;
+				if (*(int*) state < 6 && stateByte - best <= 1) {
+					for (c = 0; c < 6; c++) {
+						if (((int*) CARD_TABLE_C)[bestColumn * 4 + c * 16 - 1] != i &&
+							((int*) CARD_TABLE_C)[bestColumn * 4 + c * 16] == 0) {
+							break;
+						}
+					}
+					if (c == 6) {
+						*(int*) (state + 0x30 + off) = value;
+					}
+					else if (stateByte == 5 && maxRowCount < value) {
+						*(int*) (state + 0x30 + off) = 0;
+					}
+					else {
+						*(int*) (state + 0x30 + off) = 1;
+					}
+				}
+				else if (stateByte == 5 && maxRowCount < value) {
+					*(int*) (state + 0x30 + off) = 0;
+				}
+				else {
+					*(int*) (state + 0x30 + off) = 1;
+				}
 			}
-		}
-		else if (stateByte == 5 && maxRowCount < value) {
-			*(int*) (state + 0x30 + off) = 0;
 		}
 		else {
-			*(int*) (state + 0x30 + off) = 1;
+			*(int*) (state + 0x30 + off) = 3;
 		}
 		off += 0x34;
 		i++;

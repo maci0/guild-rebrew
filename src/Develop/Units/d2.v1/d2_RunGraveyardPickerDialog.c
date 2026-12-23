@@ -155,26 +155,29 @@ void d2_RunGraveyardPickerDialog(
 	flags = 0;
 
 	for (;;) {
-		flags = 0;
+		dlg = 0;
 		saved = st.type;
 		found = 0;
 		cur = selft;
 		if ((unsigned int) gm_GameTicks > deadline) {
-			flags = 7;
+			dlg = 7;
 		}
 		if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;
 		}
 		else if (d2_DialogButtonAction != -1) {
-			for (i = 0, ip = st.ids; !found && i < 4; i++, ip++) {
+			i = 0, ip = st.ids;
+			found = 0;
+			while (!found && i < 4) {
 				if (*ip == d2_CurrentElementId && i != st.type) {
 					selft = 0;
 					st.type = i;
 					st.selected = 0;
 					cur = -1;
 					found = 1;
-					flags |= 7;
+					dlg |= 7;
 				}
+				i++, ip++;
 			}
 			for (i = 0, ep = st.entries; !found && i < 16; i++, ep++) {
 				if (d2_CurrentElementId == ep->btn && i != selft) {
@@ -235,15 +238,15 @@ void d2_RunGraveyardPickerDialog(
 				}
 			}
 		}
-		if (flags & 4) {
+		if (dlg & 4) {
 			d2_InitGraveyardSelectionList(graveyard, (SelDlg*) &st);
 			selft = st.selected;
 		}
-		if (flags & 2) {
+		if (dlg & 2) {
 			d2_PopulateBuildingSlotList(graveyard, &st, saved);
 			selft = st.selected;
 		}
-		if (flags & 1) {
+		if (dlg & 1) {
 			d2_PopulateHireCandidateRows((unsigned int) graveyard, (unsigned int*) &st, cur, mode);
 			selft = st.selected;
 		}

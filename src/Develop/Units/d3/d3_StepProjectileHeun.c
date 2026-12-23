@@ -22,14 +22,14 @@ int d3_TraceTerrainSegment(int, float*, float*, int, int, int*, int*);
 /* ADDRESS: GOLDDE 0x005dc9d0 */
 int d3_StepProjectileHeun(D3_PROJECTILE_ENTRY* obj)
 {
-	float inv;
+	float pf[3];
 	float step;
 	float f[3];
+	float inv;
 	float q[3];
 	float m[3];
 	float r[3];
 	float t[3];
-	float pf[3];
 	float v[3];
 	float a[3];
 	float d[3];
@@ -108,9 +108,9 @@ int d3_StepProjectileHeun(D3_PROJECTILE_ENTRY* obj)
 		d[1] = obj->velocityY;
 		obj->velocityZ = a[2] + obj->velocityZ;
 		d[2] = obj->velocityZ;
-		pf[0] += (d[0] * 39.37008f) * flt_inv_148;
+		pf[0] = pf[0] + ((d[0] * 39.37008f) * flt_inv_148);
 		pf[1] = ((d[1] * 39.37008f) * flt_inv_148) + pf[1];
-		pf[2] += (d[2] * 39.37008f) * flt_inv_148;
+		pf[2] = pf[2] + ((d[2] * 39.37008f) * flt_inv_148);
 		if (d3_TraceTerrainSegment(map, (float*) (((char*) obj) + 0x30), pf, ox, oy, &nx, &ny) == 0 ||
 			obj->f_64.u32 <= 0x32) {
 			obj->positionX = pf[0];

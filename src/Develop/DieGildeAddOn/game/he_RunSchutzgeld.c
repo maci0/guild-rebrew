@@ -130,11 +130,11 @@ void he_RunSchutzgeld(char* self)
 			return;
 		}
 		memset(&msg, 0, sizeof(msg));
-		msg.id = p->entity_id.s32;
 		msg.seed = *(int*) (slotofs + SCHUTZGELD_OWNER_FIELD);
+		msg.value = ((HE_ACTION_RECORD*) self)->serial;
+		msg.id = p->entity_id.s32;
 		msg.type = 0x63;
 		msg.code = 9;
-		msg.value = ((HE_ACTION_RECORD*) self)->serial;
 		msg.pos = (*&gm_GameTime);
 		cm_SendCopyEntityData((char*) &msg);
 		*(pos14_7f4c00*) (self + 0x52) = (*&gm_GameTime);

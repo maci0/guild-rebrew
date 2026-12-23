@@ -27,7 +27,8 @@ void ch_ApplyCharacterSeparation(char* character)
 	char* s;
 	int type;
 
-	if ((*(unsigned short*) (character + 0x8c) & 0x18) != 0) {
+	if ((((*(unsigned short*) (character + 0x8c)) & 0x10) != 0) ||
+		(((*(unsigned short*) (character + 0x8c)) & 0x8) != 0)) {
 		return;
 	}
 	if (*(int*) (character + 0x124) != 0) {

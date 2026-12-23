@@ -13,10 +13,10 @@ void d3_BuildFloorTileAtlasCoordinates(float* output)
 	float inset, extent;
 	float x1, y1, scale1;
 	float x2, y2, scale2;
-	float x3, y3, scale3;
 	float x4, y4, scale4;
-	float angle1[3], matrix[16];
+	float x3, y3, scale3;
 	float angle2[3];
+	float angle1[3], matrix[16];
 	float angle3[3];
 	float angle4[3];
 	float prod1, prod2, sum1, sum2;
@@ -80,7 +80,7 @@ void d3_BuildFloorTileAtlasCoordinates(float* output)
 		sum1 = prod1 + prod2 + matrix[0];
 		prod2 = matrix[5] * 0.0f;
 		prod1 = matrix[9] * 0.0f;
-		sum2 = prod1 + prod2 + matrix[1];
+		sum2 = (prod1 + prod2) + matrix[1];
 		out[-8] = sum1 * scale1 + x1;
 		out[-7] = sum2 * scale1 + y1;
 		prod1 = matrix[4] * 0.0f;

@@ -49,6 +49,7 @@ extern char str_Panel_Gebaeude_Verkaufen_pergament[35];
 /* ADDRESS: GOLDDETL 0x005a5a10 */
 void d2_RunSellGebaeudeDialog(BUILDING_RECORD* e)
 {
+	int list_text;
 	char pkt[0xf8];
 	int w;
 	int ctl;
@@ -67,7 +68,8 @@ void d2_RunSellGebaeudeDialog(BUILDING_RECORD* e)
 	x = gm_CalculateGebaeudeValue((char*) e, e->condition_percent.s8);
 	w = gm_AmountToUnits(x, gm_ActiveTownIndex);
 	d2_SetForm(dlg, 2);
-	ctl = d2_GetWindowListItem(dlg, 2, io_AppendText((char*) (0x17de), e->owner_slot_index.u16, e, gm_ActiveTownIndex));
+	list_text = io_AppendText((char*) (0x17de), e->owner_slot_index.u16, e, gm_ActiveTownIndex);
+	ctl = d2_GetWindowListItem(dlg, 2, list_text);
 	x = ((double) w * 10.0);
 	y = ((double) w * 0.5);
 	SELL_SET_VALUES(ctl, y, x, w);
@@ -92,6 +94,7 @@ void d2_RunSellGebaeudeDialog(BUILDING_RECORD* e)
 				((HE_MESSAGE_HEADER*) pkt)->f_8.s32 = *(int*) (gm_EntityIdField + e->owner_slot_index.u16 * 0x21c);
 				pkt[0x36] = 9;
 				((HE_MESSAGE_HEADER*) pkt)->f_c.s32 = -1;
+				pkt[0x36] = 9;
 				*(int*) (pkt + 0x58) = e->entity_id.s32;
 				*(int*) (pkt + 0x5c) = gm_ConvertUnitsToAmount(d2_GetControlValue(ctl), gm_ActiveTownIndex);
 				*(int*) (pkt + 0x60) = *(int*) (gm_EntityIdField + gm_LocalPlayerSlot * 0x21c);

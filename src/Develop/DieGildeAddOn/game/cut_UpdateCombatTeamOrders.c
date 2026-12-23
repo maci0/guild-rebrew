@@ -66,7 +66,19 @@ void cut_UpdateCombatTeamOrders(char* a0)
 		e = gm_LookupEntityRecordIn32SlotTable(base[i]);
 		gm_FindOrCreateEntitySlot((char*) self, e);
 		v = (gm_GetEntityHealthRatio(e) * 100.0);
-		if (v >= 20 || (unsigned short) gm_RandomMod(100) <= 0x1e) {
+		/* NOLINTNEXTLINE(bugprone-branch-clone): identical branches reproduce the native code */
+		if (v >= 20) {
+			t = cut_FindCombatTarget(e);
+			if (t == 0) {
+				continue;
+			}
+			x = gm_FindOrCreateEntitySlot((char*) self, e);
+			x[0] = ((ENTITY_SLOT*) e)->entity_id.s32;
+			x[1] = 2;
+			x[4] = *(int*) (t + 4);
+			goto next_iter;
+		}
+		else if ((unsigned short) gm_RandomMod(100) <= 0x1e) {
 			t = cut_FindCombatTarget(e);
 			if (t == 0) {
 				continue;

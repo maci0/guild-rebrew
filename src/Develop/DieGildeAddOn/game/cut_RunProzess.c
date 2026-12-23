@@ -81,15 +81,15 @@ int cut_RunProzess(int event)
 		char c[0x2d];
 	} gesetz_daten;
 	char namen_buf[0x100];
+	float gesetz_faktor = 0.0f;
 	int straftat_liste[0x20];
 	int straftat_auswahl[0x20];
 	char format_buf[0x100];
-	char datei_buf[0x200];
 	int i;
 	int j;
 	int straftat_zahl;
 	int auswahl_zahl;
-	float gesetz_faktor;
+	char datei_buf[0x200];
 	float anklage_summe;
 	ENTITY_SLOT* angeklagter;
 	ENTITY_SLOT* anklaeger;
@@ -115,7 +115,7 @@ int cut_RunProzess(int event)
 	char* ketten_ende;
 	char* text_ende;
 	char* name_zeiger;
-	char* beisitzer_rec;
+	char* beisitzer_rec = 0;
 	char vergleich_byte;
 
 	msg.hnd[7] = 0;

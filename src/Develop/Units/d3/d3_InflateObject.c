@@ -68,7 +68,8 @@ void d3_InflateObject(char* object)
 	int fill;
 	int len;
 
-	if (object == 0 || *(void**) (object + 0x1ec) == 0) {
+	count = (object == 0 || *(void**) (object + 0x1ec) == 0);
+	if (count) {
 		return;
 	}
 	object[0x210] |= 4;
@@ -80,7 +81,7 @@ void d3_InflateObject(char* object)
 			continue;
 		}
 		fresh_faces = 0;
-		if (bank->faces == 0 && (count = *(int*) (source + 0x4c)) > 0) {
+		if (bank->faces == 0 && 0 < (count = *(int*) (source + 0x4c))) {
 			bank->face_count = count;
 			bank->faces = m_alloc(count * 0x28, "d3:InflateObject(allpolys)");
 			fresh_faces = 1;
@@ -151,7 +152,7 @@ void d3_InflateObject(char* object)
 			face->field20 = 0;
 			face->flags &= 0xfe;
 			face->field1c = 0;
-			face->field18 = 0;
+			face->field18 = face->field1c;
 			face->source = *(char**) (source + 0x48) + i * 0x38;
 			for (j = 0; j < 3; j++) {
 				face->vertex[j] = bank->vertices + *(int*) (face->source + 0x18 + j * 4);

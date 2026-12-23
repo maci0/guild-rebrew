@@ -35,12 +35,13 @@ int sbs_FreeSampleBank(char* set_name)
 		}
 	}
 	else {
-		for (sample_set = ((SBS_SET_RECORD*) sbs_BankManager)->next_set.p; sample_set != 0;
-			 sample_set = ((SBS_SET_RECORD*) sbs_BankManager)->next_set.p) {
+		sample_set = ((SBS_SET_RECORD*) sbs_BankManager)->next_set.p;
+		while (sample_set != 0) {
 			if (sbs_FreeSampleBank(sample_set) != 0) {
 				result = -1;
 				break;
 			}
+			sample_set = ((SBS_SET_RECORD*) sbs_BankManager)->next_set.p;
 			sbs_BankCount++;
 		}
 	}

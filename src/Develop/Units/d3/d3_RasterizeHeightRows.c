@@ -22,12 +22,12 @@ void d3_RasterizeHeightRows(int rows, int stride, unsigned char flags, char capT
 {
 	char capped;
 	char mark;
-	int lastX;
 	int capValue;
 	int row;
+	unsigned char* destination;
 	int testY;
 	int value;
-	unsigned char* destination;
+	int lastX;
 	unsigned int carry;
 	unsigned int height;
 	int gridStep;
@@ -114,7 +114,9 @@ L_100:
 		if (testY > 0) {
 			growth = RADIUS - k;
 			x = left - growth;
-			x = x <= 0 ? 0 : x;
+			if (x <= 0) {
+				x = 0;
+			}
 			span = ROW_WIDTH + growth * 2;
 			if (span >= remaining) {
 				span = remaining;

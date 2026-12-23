@@ -90,13 +90,13 @@ void ai_UpdateMeisterBuilding(Master47de* master)
 	Bld* bld;
 	char name[0x100];
 	int order[0x20];
-	Req put;
 	int craft;
 	int i;
 	int j;
 	int prod;
-	int r;
+	Req put;
 	int n;
+	int r;
 	PRODUCTION_GOODS_RECORD* rec;
 	char* goods;
 
@@ -304,11 +304,11 @@ done:
 	if (ai_MeisterDebugState.owner == bld->building_context) {
 		i = 0;
 		rec = &(ai_ProductionGoodsPlans)[0];
-		while (*(volatile int*) &ai_TrackedGoodPlanCount < 4) {
+		while (*(int*) &ai_TrackedGoodPlanCount < 4) {
 			if (i >= ai_ProductionGoodsCount) {
 				break;
 			}
-			((PRODUCTION_GOODS_RECORD*) ai_TrackedMeisterGoodsPlans)[*(volatile int*) &ai_TrackedGoodPlanCount] = *rec;
+			((PRODUCTION_GOODS_RECORD*) ai_TrackedMeisterGoodsPlans)[*(int*) &ai_TrackedGoodPlanCount] = *rec;
 			for (j = 0; j < 4; j++) {
 				if (rec->building_indices[j] >= 0) {
 					memcpy(

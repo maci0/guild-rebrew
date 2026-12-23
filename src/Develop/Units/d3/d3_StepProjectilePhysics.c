@@ -76,7 +76,7 @@ int d3_StepProjectilePhysics(D3_PROJECTILE_ENTRY* obj)
 		obj->velocityZ = step[2] + obj->velocityZ + initial[2];
 		disp[0] = obj->velocityX * flt_inches_per_meter * flt_inv_74;
 		disp[1] = obj->velocityY * flt_inches_per_meter * flt_inv_74;
-		disp[2] = (obj->velocityZ * flt_inches_per_meter) * flt_inv_74;
+		disp[2] = obj->velocityZ * flt_inches_per_meter * flt_inv_74;
 		next[0] = disp[0] + next[0];
 		next[1] = disp[1] + next[1];
 		next[2] = disp[2] + next[2];

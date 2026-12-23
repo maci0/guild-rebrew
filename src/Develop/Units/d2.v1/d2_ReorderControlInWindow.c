@@ -32,7 +32,9 @@ void d2_ReorderControlInWindow(int index, char* owner)
 			break;
 		}
 	}
-	if (i < 0) {
+	if (i >= 0) {
+	}
+	else {
 		ReportMessage("Toby, wir haben ein Problem...");
 		return;
 	}

@@ -9,13 +9,14 @@ void cm_SendRandomMarktSlotDelta(int);
 /* ADDRESS: GOLDDE 0x004ff550 */
 void gm_UpdateCityMarketAndPrices(int town_index, int* time_source)
 {
+	unsigned char item_kind;
 	char calendar[10];
 	int* p;
 	int market_row_offset;
 	int _sr_i;
 	int year, month, curve_row_offset, last_curve_index, year_index, lo, curve_year, population_demand, previousYear,
 		slot_index;
-	unsigned char item_kind;
+	int curve_step_base = 0x7e3ff8;
 	gm_PackGameTime(time_source, calendar);
 	year = *(short*) (calendar + 2);
 	last_curve_index = 0;
@@ -115,11 +116,12 @@ void gm_UpdateCityMarketAndPrices(int town_index, int* time_source)
 		}
 		else {
 			previousYear = *(int*) (curve_row_offset + 0x7e3fec + year_index * 8);
-			*(int*) (market_row_offset + 0x7d6a68) = (month + (year - previousYear) * 12) *
-														 (*(int*) (curve_row_offset + 0x7e3ff8 + year_index * 8) -
-														  *(int*) (curve_row_offset + 0x7e3ff0 + year_index * 8)) /
-														 ((curve_year - previousYear) * 12) +
-													 *(int*) (curve_row_offset + 0x7e3ff0 + year_index * 8);
+			*(int*) (market_row_offset + 0x7d6a68) =
+				(month + (year - previousYear) * 12) *
+					(*(int*) (curve_row_offset + curve_step_base + year_index * 8) -
+					 *(int*) (curve_row_offset + 0x7e3ff0 + year_index * 8)) /
+					((curve_year - previousYear) * 12) +
+				*(int*) (curve_row_offset + 0x7e3ff0 + year_index * 8);
 		}
 	}
 	*(int*) (market_row_offset + 0x7d6a68) =

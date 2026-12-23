@@ -200,6 +200,7 @@ city:
 	}
 	res = 0;
 	it = gm_StartFilteredEntitySearch(1, 6);
+	res = 0;
 	while (it != 0) {
 		if ((*(int*) (it + 0x61) != 0) && (gm_PosToStatsGrid(*(int*) (it + 0x61) + 0x4c, &idx1, &idx2) != 0) &&
 			(cand == (char*) ((idx2 + idx1 * 8) * 0x18 + WACHE_PATROL_GRID))) {

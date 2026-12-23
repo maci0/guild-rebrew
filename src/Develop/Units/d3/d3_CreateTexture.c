@@ -120,6 +120,7 @@ int* d3_CreateTexture(
 	t->frame_delay_control = frameDelay;
 	t->is_alias = 0;
 	t->mip_enabled = noMipmaps == 0;
+	t->texture_handle = 0;
 	CREATE_TEXTURE_COUNT++;
 	d3_CreateTextureSurface((char*) p, format, mipFlag);
 	return p;
