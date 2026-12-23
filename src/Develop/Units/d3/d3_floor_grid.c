@@ -94,6 +94,7 @@ __inline static void fill0(char* dst, int size)
 #endif
 }
 
+extern unsigned char d3_FloorMipmapEnabled;
 /* ADDRESS: GOLDTL 0x0043f6b0 */
 /* ADDRESS: GOLDDETL 0x00438260 */
 void d3_InitFloorGrid(Grid* g)
@@ -171,13 +172,17 @@ __inline static void copy_43fa10(void* dst, const void* src, int size)
 
 /* ADDRESS: GOLDTL 0x0043fa10 */
 /* ADDRESS: GOLDDETL 0x00438580 */
-int* d3_LoadFloorPatch(D3_FLOOR_SPEC* floorSpec)
+int * d3_LoadFloorPatch(void* floorSpecArg)
 {
 #if defined(REBREW_GOLDDETL)
 #define FLOOR_PATCH_VALUE(tl, de) (de)
 #else
 #define FLOOR_PATCH_VALUE(tl, de) (tl)
 #endif
+	typedef struct {
+		int x;
+		int y;
+	} FloorMask;
 	char path[256];
 	char prefix[256];
 	char msg[256];
@@ -185,7 +190,6 @@ int* d3_LoadFloorPatch(D3_FLOOR_SPEC* floorSpec)
 	int height;
 	int n;
 	int i;
-	int count;
 	int minv;
 	int maxv;
 	int value;
@@ -194,22 +198,23 @@ int* d3_LoadFloorPatch(D3_FLOOR_SPEC* floorSpec)
 	void* dst;
 	char* name;
 	char* slot;
-	int* cell;
+	FloorMask* mask;
 
 	floor_patch = (int*) m_alloc(0x8038, str_d3_fl_Floor);
 	raw = (char*) floor_patch;
-	strcpy(raw + 0x7da4, (char*) floorSpec->height_map_basename);
-	name = (char*) floorSpec->texture_map_basename;
-	strcpy(raw + 0x7de4, name);
-	*(unsigned char*) (raw + 0x8037) =
-		(*(unsigned char*) (raw + 0x8037) ^ *(unsigned char*) FLOOR_PATCH_VALUE(0x6b8305, 0x661625)) & 0xf ^
-		*(unsigned char*) (raw + 0x8037);
-	if (floorSpec->height_map_data && floorSpec->grid_size > 0) {
-		n = floorSpec->grid_size;
+	strcpy(raw + 0x7da4, (char*) ((D3_FLOOR_SPEC*) floorSpecArg)->height_map_basename);
+	strcpy(raw + 0x7de4, (char*) ((D3_FLOOR_SPEC*) floorSpecArg)->texture_map_basename);
+	((struct {
+		unsigned char lo : 4;
+		unsigned char hi : 4;
+	}*) (raw + 0x8037))
+		->lo = FLOOR_PATCH_VALUE((&d3_FloorMipmapEnabled)[1], *(unsigned char*) 0x661625);
+	if (((D3_FLOOR_SPEC*) floorSpecArg)->height_map_data && ((D3_FLOOR_SPEC*) floorSpecArg)->grid_size > 0) {
+		n = ((D3_FLOOR_SPEC*) floorSpecArg)->grid_size;
 		*floor_patch = n;
 		dst = m_alloc(n * n, str_d3_fl_Height);
 		floor_patch[4] = (int) dst;
-		copy_43fa10(dst, floorSpec->height_map_data, *floor_patch * *floor_patch);
+		copy_43fa10(dst, ((D3_FLOOR_SPEC*) floorSpecArg)->height_map_data, *floor_patch * *floor_patch);
 	}
 	else {
 		vfs_BuildDirPath(
@@ -219,12 +224,12 @@ int* d3_LoadFloorPatch(D3_FLOOR_SPEC* floorSpec)
 		);
 		strcat(path, "boden/");
 		{
-			int j = 0;
+			n = 0;
 			do {
-				prefix[j] = path[j];
-			} while (path[j++]);
+				prefix[n] = path[n];
+			} while (path[n++]);
 		}
-		strcat(path, (char*) floorSpec->height_map_basename);
+		strcat(path, (char*) ((D3_FLOOR_SPEC*) floorSpecArg)->height_map_basename);
 		strcat(path, ".bmp");
 		if (vfs_ReadBmpInfo(path, &width, &height, 0) && width == height) {
 			*floor_patch = width;
@@ -236,24 +241,23 @@ int* d3_LoadFloorPatch(D3_FLOOR_SPEC* floorSpec)
 			sprintf(msg, "Could not open HeightMap-File %s or HeightMap has wrong size!!!", path);
 		}
 	}
-	n = *floor_patch;
-	value = n - 1;
-	floor_patch[2] = (n * n - 1) | value;
-	((D3_FLOOR_TL*) floor_patch)->gridWrapMask = value;
-	if (floorSpec->water_record_count.s32 > 0 && floorSpec->water_records) {
-		if (floorSpec->water_height_map_data && floorSpec->grid_size > 0) {
+	mask = (FloorMask*) (raw + 8);
+	mask->x = (*floor_patch * *floor_patch - 1) | (*floor_patch - 1);
+	mask->y = mask[-1].x - 1;
+	if (((D3_FLOOR_SPEC*) floorSpecArg)->water_record_count.s32 > 0 && ((D3_FLOOR_SPEC*) floorSpecArg)->water_records) {
+		if (((D3_FLOOR_SPEC*) floorSpecArg)->water_height_map_data && ((D3_FLOOR_SPEC*) floorSpecArg)->grid_size > 0) {
 			dst = m_alloc(*floor_patch * *floor_patch, str_d3_fl_Water_height);
 			floor_patch[6] = (int) dst;
-			copy_43fa10(dst, floorSpec->water_height_map_data, *floor_patch * *floor_patch);
+			copy_43fa10(dst, ((D3_FLOOR_SPEC*) floorSpecArg)->water_height_map_data, *floor_patch * *floor_patch);
 		}
 		else {
 			{
-				int j = 0;
+				n = 0;
 				do {
-					path[j] = prefix[j];
-				} while (prefix[j++]);
+					path[n] = prefix[n];
+				} while (prefix[n++]);
 			}
-			strcat(path, (char*) floorSpec->height_map_basename);
+			strcat(path, (char*) ((D3_FLOOR_SPEC*) floorSpecArg)->height_map_basename);
 			strcat(path, "_w.bmp");
 			if (vfs_ReadBmpInfo(path, &width, &height, 0) && width == height && width == *floor_patch) {
 				dst = m_alloc(*floor_patch * *floor_patch, str_d3_fl_Water_height);
@@ -264,93 +268,89 @@ int* d3_LoadFloorPatch(D3_FLOOR_SPEC* floorSpec)
 				sprintf(msg, "Could not open WaterMap-File %s or WaterMap has wrong size!!!", path);
 			}
 		}
-		*(unsigned char*) (raw + 0x8035) = floorSpec->water_record_count.u8;
-		dst = m_alloc((unsigned int) *(unsigned char*) (raw + 0x8035) * 0x158, (char*) "d3_fl:Water(regions)");
+		*(unsigned char*) (raw + 0x8035) = ((D3_FLOOR_SPEC*) floorSpecArg)->water_record_count.u8;
+		dst = m_alloc(
+			(unsigned int) *(unsigned char*) (raw + 0x8035) * 0x158,
+			(char*) FLOOR_PATCH_VALUE(0x67a88c, 0x62546c)
+		);
 		floor_patch[0x1f68] = (int) dst;
-		copy_43fa10(dst, floorSpec->water_records, (unsigned int) *(unsigned char*) (raw + 0x8035) * 0x158);
+		copy_43fa10(dst, ((D3_FLOOR_SPEC*) floorSpecArg)->water_records, (unsigned int) *(unsigned char*) (raw + 0x8035) * 0x158);
 	}
-	cell = (int*) floorSpec;
-	if (((D3_FLOOR_SPEC*) cell)->texture_map_data && ((D3_FLOOR_SPEC*) cell)->grid_size > 0) {
+	if (((D3_FLOOR_SPEC*) floorSpecArg)->texture_map_data && ((D3_FLOOR_SPEC*) floorSpecArg)->grid_size > 0) {
 		dst = m_alloc(*floor_patch * *floor_patch, str_d3_fl_Texture);
 		floor_patch[5] = (int) dst;
-		copy_43fa10(dst, ((D3_FLOOR_SPEC*) cell)->texture_map_data, *floor_patch * *floor_patch);
-		i = 0;
+		copy_43fa10(dst, ((D3_FLOOR_SPEC*) floorSpecArg)->texture_map_data, *floor_patch * *floor_patch);
 	}
 	else {
 		{
-			int j = 0;
+			n = 0;
 			do {
-				path[j] = prefix[j];
-			} while (prefix[j++]);
+				path[n] = prefix[n];
+			} while (prefix[n++]);
 		}
-		strcat(path, name);
+		strcat(path, (char*) ((D3_FLOOR_SPEC*) floorSpecArg)->texture_map_basename);
 		strcat(path, ".bmp");
-		if (vfs_ReadBmpInfo(path, &width, &height, i) && width == height && width == *floor_patch) {
+		if (vfs_ReadBmpInfo(path, &width, &height, 0)&& width == height && width == *floor_patch) {
 			dst = m_alloc(*floor_patch * *floor_patch, str_d3_fl_Texture);
 			floor_patch[5] = (int) dst;
-			vfs_LoadBmpBuffer(path, dst, (unsigned char*) i, 5);
+			vfs_LoadBmpBuffer(path, dst, 0, 5);
 		}
 		else {
 			sprintf(msg, "Could not open Texture-Information-File %s or Texture-Information has wrong size!!!", path);
 		}
 	}
-	if (floor_patch[5] == i || floor_patch[4] == i) {
+	if (floor_patch[5] == 0 || floor_patch[4] == 0) {
 		d3_ReleaseRenderDeviceContext(floor_patch);
 		return 0;
 	}
-	slot = ((D3_FLOOR_TL*) raw)->textureNames;
-	count = 8;
-	*(float*) (raw + 0x50) =
-		(float) (-*floor_patch) * floorSpec->horizontal_cell_size * FLOOR_PATCH_VALUE(flt_0_5, *(float*) &flt_0_5);
-	*(float*) (raw + 0x54) = floorSpec->height_unit_scale * -64.0f;
-	*(float*) (raw + 0x58) =
-		(float) *floor_patch * floorSpec->horizontal_cell_size * FLOOR_PATCH_VALUE(flt_0_5, *(float*) &flt_0_5);
-	*(int*) (raw + 0x68) = i;
-	*(float*) (raw + 0x60) = floorSpec->horizontal_cell_size;
-	*(int*) (raw + 0x64) = i;
-	*(int*) (raw + 0x70) = i;
-	*(int*) (raw + 0x74) = i;
-	*(float*) (raw + 0x78) = -floorSpec->horizontal_cell_size;
-	*(int*) (raw + 0x80) = i;
-	floor_patch[1] = *floor_patch / 8;
-	value = ((D3_FLOOR_TL*) raw)->renderFlags & 0xe1;
-	*(float*) (raw + 0x84) = floorSpec->height_unit_scale;
-	*(int*) (raw + 0x88) = i;
-	*(float*) (raw + 0x8024) = 20.0f;
-	*(float*) (raw + 0x8028) = 40.0f;
-	((D3_FLOOR_TL*) raw)->renderFlags = value;
-	name = ((char*) floorSpec) + 0xa4;
-	do {
+	i = 0;
+#define m ((float(*)[4])((float*) floor_patch + 0x14 + i))
+	m[0][0] =
+		(float) (-*floor_patch) * ((D3_FLOOR_SPEC*) floorSpecArg)->horizontal_cell_size * FLOOR_PATCH_VALUE(0.5f, *(float*) &flt_0_5);
+	m[0][1] = ((D3_FLOOR_SPEC*) floorSpecArg)->height_unit_scale * -64.0f;
+	m[0][2] =
+		(float) *floor_patch * ((D3_FLOOR_SPEC*) floorSpecArg)->horizontal_cell_size * FLOOR_PATCH_VALUE(0.5f, *(float*) &flt_0_5);
+	{
+		float cell = ((D3_FLOOR_SPEC*) floorSpecArg)->horizontal_cell_size;
+		m[1][0] = cell;
+	}
+	m[1][1] = 0.0f;
+	m[1][2] = 0.0f;
+	m[2][0] = 0.0f;
+	m[2][1] = 0.0f;
+	m[2][2] = -((D3_FLOOR_SPEC*) floorSpecArg)->horizontal_cell_size;
+	m[3][0] = 0.0f;
+	{
+		float scale = ((D3_FLOOR_SPEC*) floorSpecArg)->height_unit_scale;
+		m[3][1] = scale;
+	}
+	m[3][2] = 0.0f;
+#undef m
+	floor_patch[i + 1] = floor_patch[i] / 8;
+	*(float*) ((char*) (floor_patch + i) + 0x8024) = 20.0f;
+	*(float*) ((char*) (floor_patch + i) + 0x8028) = 40.0f;
+	((D3_FLOOR_TL*) (floor_patch + i))->renderFlags &= 0xe1;
+	name = (char*) ((D3_FLOOR_SPEC*) floorSpecArg) + 0xa4;
+	for (i = 0; i < 8; i++, name += 0x40) {
+		slot = ((D3_FLOOR_TL*) raw)->textureNames + i * 0x40;
 		*slot = FLOOR_PATCH_VALUE(str_empty[0], *(char*) str_empty);
 		if (name && *name) {
 			d3_LoadFloorTexture(floor_patch, name, -1);
 		}
-		slot += 0x40;
-		name += 0x40;
-		count--;
-	} while (count);
-	count = *floor_patch * *floor_patch;
+	}
 	minv = 0xff;
 	maxv = 0;
-	i = 0;
-	if (count > 0) {
-		do {
-			value = *(unsigned char*) (floor_patch[5] + i);
-			if (maxv <= value) {
-				maxv = value;
-			}
-			if (minv >= value) {
-				minv = value;
-			}
-			i++;
-		} while (i < count);
+	for (i = 0; i < *floor_patch * *floor_patch; i++) {
+		value = ((unsigned char*) floor_patch[5])[i];
+		if (maxv <= value) {
+			maxv = value;
+		}
+		if (minv >= value) {
+			minv = value;
+		}
 	}
-	n = 0;
-	if (count > 0) {
-		do {
-			*(unsigned char*) (floor_patch[5] + n) = *(unsigned char*) (floor_patch[5] + n) - (char) minv;
-			n++;
-		} while (n < *floor_patch * *floor_patch);
+	for (n = 0; n < *floor_patch * *floor_patch; n++) {
+		((unsigned char*) n)[floor_patch[5]] = ((unsigned char*) n)[floor_patch[5]] - (char) minv;
 	}
 	d3_InitFloorGrid((Grid*) floor_patch);
 	return floor_patch;

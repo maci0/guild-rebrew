@@ -1,129 +1,140 @@
+#define MIN(a, b) ((a) < (b) ? (a) : (b))
+#define MAX(a, b) ((a) > (b) ? (a) : (b))
+
+typedef struct {
+	float x, y, z;
+} D3_BOUNDS_VEC3;
+
+typedef struct {
+	float x, y, z, w;
+} D3_BOUNDS_VEC4;
+
+typedef struct {
+	D3_BOUNDS_VEC4 lo;
+	D3_BOUNDS_VEC4 hi;
+} D3_BOUNDS_BOX;
+
+typedef struct {
+	float x, y, z;
+	char pad_0c[0x44];
+} D3_BOUNDS_VERTEX;
+
+typedef struct {
+	char pad_00[0x3c];
+	D3_BOUNDS_VEC3 lo;
+	D3_BOUNDS_VEC3 hi;
+	char pad_54[0x6c];
+} D3_BOUNDS_FRAME;
+
+typedef struct {
+	char pad_00[0x15c];
+	D3_BOUNDS_FRAME* frames;
+} D3_BOUNDS_ANIM;
+
+typedef struct {
+	int frame_a;
+	int frame_b;
+	char pad_08[0x60];
+	D3_BOUNDS_ANIM* anim;
+	char pad_6c[0x10];
+} D3_BOUNDS_CHANNEL;
+
+typedef struct {
+	char pad_00[0x204];
+	D3_BOUNDS_VEC3 corners[8];
+} D3_BOUNDS_MESH;
+
+typedef struct {
+	D3_BOUNDS_VERTEX vertices[8];
+	char pad_280[0x90];
+	int has_mesh;
+	int pad_314;
+	D3_BOUNDS_MESH* mesh;
+	char pad_31c[0xc];
+	D3_BOUNDS_CHANNEL channels[3];
+	int pad_49c;
+	char animated;
+} D3_BOUNDS_NODE;
+
 /* ADDRESS: GOLDTL 0x00455910 */
 /* ADDRESS: GOLDDETL 0x0044b0d0 */
 int d3_ComputeNodeBoundsBox(int unused, int node, float* matrix)
 {
-	float corners[32];
-	float mn[4];
-	float mx[4];
+	D3_BOUNDS_VEC4 corners[8];
+	D3_BOUNDS_BOX box;
+	D3_BOUNDS_FRAME* frame;
+	D3_BOUNDS_NODE* n;
+	D3_BOUNDS_VERTEX* vertex;
+	int i;
 
-	if (*(int*) (node + 0x310) == 0) {
+	n = (D3_BOUNDS_NODE*) node;
+	if (n->has_mesh == 0) {
 		return 0;
 	}
-	if (*(char*) (node + 0x4a0) != 0) {
-		int* slot;
-		int i;
-		int rec;
-		int base;
-		mn[0] = 1e10f;
-		mn[1] = 1e10f;
-		mn[2] = 1e10f;
-		mx[0] = -1e10f;
-		mx[1] = -1e10f;
-		mx[2] = -1e10f;
-		slot = (int*) (node + 0x390);
-		i = 3;
-		do {
-			if (*slot != 0) {
-				rec = *(int*) (*slot + 0x15c);
-				base = slot[-0x1a] * 0xc0 + rec;
-				if (!(*(float*) (base + 0x3c) > mn[0])) {
-					mn[0] = (float) *(float*) (base + 0x3c);
-				}
-				if (!(*(float*) (base + 0x40) > mn[1])) {
-					mn[1] = (float) *(float*) (base + 0x40);
-				}
-				if (!(*(float*) (base + 0x44) > mn[2])) {
-					mn[2] = (float) *(float*) (base + 0x44);
-				}
-				if (!(*(float*) (base + 0x48) < mx[0])) {
-					mx[0] = (float) *(float*) (base + 0x48);
-				}
-				if (!(*(float*) (base + 0x4c) < mx[1])) {
-					mx[1] = (float) *(float*) (base + 0x4c);
-				}
-				if (!(*(float*) (base + 0x50) < mx[2])) {
-					mx[2] = (float) *(float*) (base + 0x50);
-				}
-				base = slot[-0x19] * 0xc0 + rec;
-				if (!(*(float*) (base + 0x3c) > mn[0])) {
-					mn[0] = (float) *(float*) (base + 0x3c);
-				}
-				if (!(*(float*) (base + 0x40) > mn[1])) {
-					mn[1] = (float) *(float*) (base + 0x40);
-				}
-				if (!(*(float*) (base + 0x44) > mn[2])) {
-					mn[2] = (float) *(float*) (base + 0x44);
-				}
-				if (!(*(float*) (base + 0x48) < mx[0])) {
-					mx[0] = (float) *(float*) (base + 0x48);
-				}
-				if (!(*(float*) (base + 0x4c) < mx[1])) {
-					mx[1] = (float) *(float*) (base + 0x4c);
-				}
-				if (!(*(float*) (base + 0x50) < mx[2])) {
-					mx[2] = (float) *(float*) (base + 0x50);
-				}
+	if (n->animated) {
+		box.lo.x = 1e10f;
+		box.lo.y = 1e10f;
+		box.lo.z = 1e10f;
+		box.hi.x = -1e10f;
+		box.hi.y = -1e10f;
+		box.hi.z = -1e10f;
+		for (i = 0; i < 3; i++) {
+			if (n->channels[i].anim != 0) {
+				frame = &n->channels[i].anim->frames[n->channels[i].frame_a];
+				box.lo.x = MIN(box.lo.x, frame->lo.x);
+				box.lo.y = MIN(box.lo.y, frame->lo.y);
+				box.lo.z = MIN(box.lo.z, frame->lo.z);
+				box.hi.x = MAX(box.hi.x, frame->hi.x);
+				box.hi.y = MAX(box.hi.y, frame->hi.y);
+				box.hi.z = MAX(box.hi.z, frame->hi.z);
+				frame = &n->channels[i].anim->frames[n->channels[i].frame_b];
+				box.lo.x = MIN(box.lo.x, frame->lo.x);
+				box.lo.y = MIN(box.lo.y, frame->lo.y);
+				box.lo.z = MIN(box.lo.z, frame->lo.z);
+				box.hi.x = MAX(box.hi.x, frame->hi.x);
+				box.hi.y = MAX(box.hi.y, frame->hi.y);
+				box.hi.z = MAX(box.hi.z, frame->hi.z);
 			}
-			slot += 0x1f;
-			i--;
-		} while (i != 0);
-		corners[0] = mn[0];
-		corners[1] = mn[1];
-		corners[2] = mn[2];
-		corners[4] = mx[0];
-		corners[5] = mn[1];
-		corners[6] = mn[2];
-		corners[8] = mn[0];
-		corners[9] = mx[1];
-		corners[10] = mn[2];
-		corners[12] = mx[0];
-		corners[13] = mx[1];
-		corners[14] = mn[2];
-		corners[16] = mn[0];
-		corners[17] = mn[1];
-		corners[20] = mx[0];
-		corners[21] = mn[1];
-		corners[24] = mn[0];
-		corners[25] = mx[1];
-		corners[28] = mx[0];
-		corners[29] = mx[1];
-		corners[18] = mx[2];
-		corners[22] = mx[2];
-		corners[26] = mx[2];
-		corners[30] = mx[2];
-		{
-			float* p;
-			float* q;
-			p = (float*) (node + 8);
-			q = corners;
-			i = 8;
-			do {
-				p[0] = q[1] * matrix[4] + q[2] * matrix[8] + q[0] * matrix[0] + matrix[0xc];
-				p[1] = q[1] * matrix[5] + q[2] * matrix[9] + q[0] * matrix[1] + matrix[0xd];
-				p[2] = q[1] * matrix[6] + q[2] * matrix[10] + q[0] * matrix[2] + matrix[0xe];
-				q += 4;
-				p = (float*) ((char*) p + 0x50);
-				i--;
-			} while (i != 0);
 		}
-		return node;
-	}
-	{
-		int i;
-		int rec;
-		float* p;
-		p = (float*) (node + 8);
-		for (i = 0; i < 0x60; i += 0xc) {
-			rec = *(int*) (node + 0x318);
-			p[0] = *(float*) (rec + i + 0x204) * matrix[0] + *(float*) (rec + i + 0x20c) * matrix[8] +
-				   *(float*) (rec + i + 0x208) * matrix[4] + matrix[0xc];
-			rec = *(int*) (node + 0x318);
-			p[1] = *(float*) (rec + i + 0x204) * matrix[1] + *(float*) (rec + i + 0x20c) * matrix[9] +
-				   *(float*) (rec + i + 0x208) * matrix[5] + matrix[0xd];
-			rec = *(int*) (node + 0x318);
-			p[2] = *(float*) (rec + i + 0x204) * matrix[2] + *(float*) (rec + i + 0x20c) * matrix[10] +
-				   *(float*) (rec + i + 0x208) * matrix[6] + matrix[0xe];
-			p = (float*) ((char*) p + 0x50);
+		corners[0].x = box.lo.x;
+		corners[0].y = box.lo.y;
+		corners[0].z = box.lo.z;
+		corners[1].x = box.hi.x;
+		corners[1].y = box.lo.y;
+		corners[1].z = box.lo.z;
+		corners[2].x = box.lo.x;
+		corners[2].y = box.hi.y;
+		corners[2].z = box.lo.z;
+		corners[3].x = box.hi.x;
+		corners[3].y = box.hi.y;
+		corners[3].z = box.lo.z;
+		corners[4].x = box.lo.x;
+		corners[4].y = box.lo.y;
+		corners[4].z = box.hi.z;
+		corners[5].x = box.hi.x;
+		corners[5].y = box.lo.y;
+		corners[5].z = box.hi.z;
+		corners[6].x = box.lo.x;
+		corners[6].y = box.hi.y;
+		corners[6].z = box.hi.z;
+		corners[7].x = box.hi.x;
+		corners[7].y = box.hi.y;
+		corners[7].z = box.hi.z;
+		vertex = n->vertices;
+		for (i = 0; i < 8; i++, vertex++) {
+			vertex->x = corners[i].x * matrix[0] + corners[i].y * matrix[4] + corners[i].z * matrix[8] + matrix[12];
+			vertex->y = corners[i].x * matrix[1] + corners[i].y * matrix[5] + corners[i].z * matrix[9] + matrix[13];
+			vertex->z = corners[i].x * matrix[2] + corners[i].y * matrix[6] + corners[i].z * matrix[10] + matrix[14];
+		}
+	} else {
+		vertex = n->vertices;
+		for (i = 0; i < 8; i++, vertex++) {
+			vertex->x = n->mesh->corners[i].x * matrix[0] + n->mesh->corners[i].y * matrix[4] +
+						n->mesh->corners[i].z * matrix[8] + matrix[12];
+			vertex->y = n->mesh->corners[i].x * matrix[1] + n->mesh->corners[i].y * matrix[5] +
+						n->mesh->corners[i].z * matrix[9] + matrix[13];
+			vertex->z = n->mesh->corners[i].x * matrix[2] + n->mesh->corners[i].y * matrix[6] +
+						n->mesh->corners[i].z * matrix[10] + matrix[14];
 		}
 	}
 	return node;

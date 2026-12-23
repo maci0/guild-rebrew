@@ -1,3 +1,5 @@
+extern int g_7e1fc0[11];
+extern int g_7e1fd8[6];
 #if defined(REBREW_GOLD)
 #include <string.h>
 
@@ -295,8 +297,8 @@ int d2_RunChooseTalentDialog(void)
 {
 	int v_len;
 	int v_id;
-	int v_first;
 	int dlg;
+	int v_first;
 	int v_ret;
 	int id;
 	int st[11];
@@ -308,10 +310,10 @@ int d2_RunChooseTalentDialog(void)
 	int act;
 
 	v_ret = 0;
-	memset((void*) ADDR_7E1FD8, 0, 24);
+	memset((void*) g_7e1fd8, 0, 24);
 	v_first = 1;
 	v_len = 0x7e;
-	memcpy(st, (void*) ADDR_7E1FC0, 44);
+	memcpy(st, (void*) g_7e1fc0, 44);
 	v_id = -1;
 	for (i = 4; i < 6; i++) {
 		if (i < 4) {
@@ -321,7 +323,7 @@ int d2_RunChooseTalentDialog(void)
 			st[6 + st[i]] = (st[6 + st[i]] + 63.0);
 		}
 	}
-	memcpy((void*) ADDR_7E1FC0, st, 44);
+	memcpy((void*) g_7e1fc0, st, 44);
 	dlg = d2_LoadForm(0, 0, s_6a3bd4);
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 0);
@@ -336,9 +338,8 @@ int d2_RunChooseTalentDialog(void)
 			if (v_first != 0) {
 				d2_SetForm(dlg, 1);
 				io_AppendText((char*) ((int) s_6a3bcc));
-				i = 0;
-				y = 0x1c;
-				for (; i < 5; i++, y += 0x25) {
+				for (i = 0; i < 5; i++) {
+					y = i * 0x25 + 0x1c;
 					io_AppendText((char*) ((int) s_6a3bc4), i + 0x16b7);
 					d2_DrawSegmentedBar(0xd2, y, st[6 + i], 0x4d9);
 					id = d2_AddElementToWindow(TALENT_WINDOW_WIDTH - 0x2c, y, 0x519, d2_CurrentWindowId);
@@ -354,7 +355,7 @@ int d2_RunChooseTalentDialog(void)
 				d2_DrawSegmentedBar(0xd2, 0xec, v_len, 0x4d9);
 				v_id = d2_GetWindowListItem(dlg, 1, io_AppendText((char*) (0x1ae4)));
 				for (i = 0; i < 5; i++) {
-					if (st[6 + i] > ((int*) ADDR_7E1FD8)[i]) {
+					if (st[6 + i] > g_7e1fd8[i]) {
 						id = ids[2 * i];
 						TALENT_CONTROL_DISABLED(id) = 0;
 						TALENT_CONTROL_STATE(id) = 0;
@@ -425,15 +426,16 @@ int d2_RunChooseTalentDialog(void)
 						break;
 					}
 					d2_DialogCloseRequested = 1;
-					memcpy((void*) ADDR_7E1FC0, st, 44);
+					memcpy((void*) g_7e1fc0, st, 44);
 				}
 				else if (act == 1) {
 					d2_DialogCloseRequested = 1;
 					continue;
 				}
 				if (act == 0x519 || act == 0x51a) {
+					j = 0;
 					v_first = 1;
-					for (j = 0; j < 0xc; j++) {
+					for (; j < 0xc; j++) {
 						if (d2_CurrentElementId != ids[j]) {
 							continue;
 						}
@@ -444,7 +446,7 @@ int d2_RunChooseTalentDialog(void)
 								v_len = (v_len - 21.0f);
 							}
 						}
-						else if (st[6 + k] > ((int*) ADDR_7E1FD8)[k]) {
+						else if (st[6 + k] > g_7e1fd8[k]) {
 							st[6 + k] = (st[6 + k] - 21.0f);
 							v_len = (v_len + 21.0f);
 						}

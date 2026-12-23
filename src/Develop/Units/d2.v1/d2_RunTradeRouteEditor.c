@@ -104,7 +104,7 @@ void d2_RunTradeRouteEditor(char* obj)
 	d2_InitLandkarteDialog(town);
 	d2_BuildCityScrollMap(town);
 #ifdef REBREW_GOLD
-	ROUTE_MAP_BACKUP = d2_CloneSurface(d2_CityMapPreviewSurface);
+	ROUTE_MAP_BACKUP = d2_CloneSurface((void*) d2_CityMapPreviewSurface);
 #endif
 	d2_RouteRadioSlotCount = 0;
 	for (i = 0; i < 8; i++) {
@@ -213,19 +213,24 @@ void d2_RunTradeRouteEditor(char* obj)
 	}
 #ifdef REBREW_GOLD
 	d2_DestroyControlPanel(town);
-	if (ROUTE_MAP_BACKUP != 0) {
-		d2_BlitSurfaceToSurface(
-			0,
-			0,
-			d2_CityMapPreviewSurface[1],
-			d2_CityMapPreviewSurface[2],
-			ROUTE_MAP_BACKUP,
-			0,
-			0,
-			d2_CityMapPreviewSurface
-		);
-		d2_ReleaseSurface(ROUTE_MAP_BACKUP);
-		ROUTE_MAP_BACKUP = 0;
+	{
+		void* backup;
+
+		backup = (void*) ROUTE_MAP_BACKUP;
+		if (backup != 0) {
+			d2_BlitSurfaceToSurface(
+				0,
+				0,
+				((int*) d2_CityMapPreviewSurface)[1],
+				((int*) d2_CityMapPreviewSurface)[2],
+				backup,
+				0,
+				0,
+				(void*) d2_CityMapPreviewSurface
+			);
+			d2_ReleaseSurface(ROUTE_MAP_BACKUP);
+			ROUTE_MAP_BACKUP = 0;
+		}
 	}
 #else
 	d2_DestroyMapDialog(town);

@@ -40,7 +40,6 @@ extern char* gm_CityEntity;
 extern char* lpObjektePROT;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
-extern float flt_0_8;
 
 extern double dbl_0_75;
 extern double dbl_0_33;
@@ -55,7 +54,7 @@ char* gm_FindCityItemHolder(int);
 unsigned short* gm_QueryEntities(int, int, int, ...);
 int gm_GetMsgField(void*, void*);
 int gm_RandomMod(unsigned short);
-float gm_RandomFloat01(void);
+double gm_RandomFloat01(void);
 int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 int cm_SendMarktSlotDelta(MarktSlot*, unsigned char);
 char* gm_FindKind47ByOwner(int);
@@ -91,18 +90,14 @@ void he_RunMarktSupervisor(char* action)
 	} up;
 	double d;
 	int v;
-	char* lager;
 	int t;
 	int units;
 	MarktSlot rec;
-	char scratch[0x100];
 	MarktSlot* slot;
 	char* ent;
 	char* q;
-	unsigned char kind;
+	int menge;
 	unsigned char* kindp;
-	char* bar;
-	char* pat;
 	char* hall;
 
 	if (gm_MarketEntity == 0) {
@@ -118,10 +113,8 @@ void he_RunMarktSupervisor(char* action)
 		return;
 	}
 	*(GAME_TIMESTAMP*) (action + 0x60) = *(GAME_TIMESTAMP*) &gm_GameTime;
-	if (((HE_ACTION_RECORD*) action)->action_state < -2) {
-		return;
-	}
-	if (((HE_ACTION_RECORD*) action)->action_state == 0) {
+	switch (((HE_ACTION_RECORD*) action)->action_state) {
+	case 0:
 		if (gm_GetSeasonTreasury((int) gm_CityEntity, gm_ActiveTownIndex) < 0x4e2000) {
 			cm_RequestMoveCredits(*(int*) (gm_CityEntity + 4), -1, gm_ActiveTownIndex, 0x4e2000);
 		}
@@ -132,17 +125,18 @@ void he_RunMarktSupervisor(char* action)
 				continue;
 			}
 			kindp = &((OBJECT_PROTOTYPE*) lpObjektePROT)[((MARKET_STOCK_SLOT*) slot)->objekt_id].kind;
-			kind = *kindp;
 			memcpy(&rec, slot, 0x80);
 			if (((MARKET_STOCK_SLOT*) slot)->active == 0) {
 				continue;
 			}
-			if (kind != 0x25 && kind != 0x17) {
+			if (*kindp != 0x25 && *kindp != 0x17) {
 				continue;
 			}
 			ent = gm_FindCityItemHolder(rec.id);
 			if (ent == 0) {
-				sprintf(scratch, "Could not find markt-lager:%s", *(char**) ((char*) d2_ObjektNameTable + rec.id * 8));
+				char scratch[0x100];
+
+				sprintf(scratch, "he_RunMarktSupervisor(): Could not find markt-lager:%s", *(char**) ((char*) d2_ObjektNameTable + rec.id * 8));
 				continue;
 			}
 			q = (char*) gm_QueryEntities(((OBJECT_INSTANCE*) ent)->children, 2, 6, 0, rec.id);
@@ -155,8 +149,7 @@ void he_RunMarktSupervisor(char* action)
 			gm_RandomMod(10);
 			d = (double) v * dbl_inv_60;
 			umlauf_faktor = (rec.f34 * 0.0714285746f * d);
-			up.n = gm_RandomMod(100) & 0xffff;
-			umlauf_faktor = (up.n + 80.0f) * umlauf_faktor * 0.01f;
+			umlauf_faktor = ((gm_RandomMod(100) & 0xffff) + 80.0f) * umlauf_faktor * 0.01f;
 			if (umlauf_faktor != flt_0_0) {
 				if (flt_1_0 > umlauf_faktor) {
 					umlauf_faktor = 1.0f;
@@ -174,11 +167,12 @@ void he_RunMarktSupervisor(char* action)
 						0
 					);
 				}
-				rec.f24 = rec.f34 * 0.0714285746f * d * flt_0_8 + rec.f24;
+				umlauf_faktor = rec.f34 * 0.0714285746f * d;
+				rec.f24 = umlauf_faktor * 0.8f + rec.f24;
 			}
 			else if (ub.n > rec.f34 * dbl_0_75) {
-				rec.f24 = rec.f24 - (umlauf_faktor = (rec.f34 * 0.0714285746f * d)) * flt_0_6;
-				rec.f24 = rec.f24 < rec.f20 * 0.25 ? rec.f20 * 0.25 : rec.f24;
+				rec.f24 = rec.f24 - (umlauf_faktor = (rec.f34 * 0.0714285746f * d)) * 0.6f;
+				rec.f24 = rec.f24 > rec.f20 * 0.25 ? rec.f24 : rec.f20 * 0.25;
 				if (flt_1_0 > rec.f24) {
 					rec.f24 = 1.0f;
 				}
@@ -217,11 +211,10 @@ void he_RunMarktSupervisor(char* action)
 				continue;
 			}
 			kindp = &((OBJECT_PROTOTYPE*) lpObjektePROT)[((MARKET_STOCK_SLOT*) slot)->objekt_id].kind;
-			kind = *kindp;
 			if (((MARKET_STOCK_SLOT*) slot)->active == 0) {
 				continue;
 			}
-			if (kind == 0x25 || kind == 0x17) {
+			if (*kindp == 0x25 || *kindp == 0x17) {
 				continue;
 			}
 			memcpy(&rec, slot, 0x80);
@@ -231,10 +224,10 @@ void he_RunMarktSupervisor(char* action)
 			}
 			q = (char*) gm_QueryEntities(((OBJECT_INSTANCE*) ent)->children, 1, 0, rec.id);
 			if (q != 0) {
-				ub.n = gm_GetMsgField(ent, q);
+				menge = gm_GetMsgField(ent, q);
 			}
 			else {
-				ub.n = 0;
+				menge = 0;
 			}
 			gm_RandomMod(10);
 			gewichtung = (rec.f20 * 0.0714285746f * ((double) v * dbl_inv_60));
@@ -242,32 +235,30 @@ void he_RunMarktSupervisor(char* action)
 				rec.f2c = rec.f2c + gewichtung;
 			}
 			if (rec.f2c >= flt_1_0) {
-				t = rec.f2c;
-				rec.f2c = rec.f2c - (float) t;
+				up.n = rec.f2c;
+				rec.f2c = rec.f2c - (float) up.n;
 			}
 			else {
-				t = 0;
+				up.n = 0;
 			}
-			if ((float) t != (float) ub.n) {
-				t = ub.n;
+			units = (int) (float) menge;
+			if (menge != up.n) {
+				up.n = menge;
 			}
-			if ((float) ub.n < (float) t) {
-				t = (int) (float) ub.n;
-			}
-			if (t != 0) {
-				rec.f14 = rec.f14 + t;
-				rec.f24 = rec.f24 - gewichtung * flt_0_6;
-				rec.f24 = rec.f24 < 1.0 ? 1.0 : rec.f24;
-				ub.n = (t * dbl_0_33);
-				if (ub.n < 1) {
-					ub.n = 1;
+			menge = units < up.n ? units : up.n;
+			if (menge != 0) {
+				rec.f14 = rec.f14 + menge;
+				rec.f24 = rec.f24 - gewichtung * 0.6f > 1.0 ? rec.f24 - gewichtung * 0.6f : 1.0;
+				units = (menge * dbl_0_33);
+				if (units < 1) {
+					units = 1;
 				}
-				if ((signed char) gm_ClientModeFlags >= 0) {
-					cm_SendSellObjekt(-1, ((OBJECT_INSTANCE*) ent)->entity_id.s32, rec.id, ub.n, gm_ActiveTownIndex, 0);
+				if ((gm_ClientModeFlags & 0x80) == 0) {
+					cm_SendSellObjekt(-1, ((OBJECT_INSTANCE*) ent)->entity_id.s32, rec.id, units, gm_ActiveTownIndex, 0);
 				}
 			}
 			else {
-				rec.f24 = rec.f24 + gewichtung * flt_0_8;
+				rec.f24 = rec.f24 + gewichtung * 0.8f;
 				if (gm_RandomFloat01() < 0.25) {
 					units = (gm_RandomMod(3) & 0xffff) + 1;
 					cm_SendSellObjekt(
@@ -278,18 +269,18 @@ void he_RunMarktSupervisor(char* action)
 						gm_ActiveTownIndex,
 						0
 					);
-					rec.f24 = units * gewichtung * flt_0_6 + rec.f24;
+					rec.f24 = units * gewichtung * 0.6f + rec.f24;
 				}
-				rec.f24 = rec.f20 * dbl_3_0 < rec.f24 ? rec.f20 * dbl_3_0 : rec.f24;
+				rec.f24 = rec.f24 < rec.f20 * dbl_3_0 ? rec.f24 : rec.f20 * dbl_3_0;
 			}
 			if (rec.f20 * 1.5f < rec.f24) {
 				if (gm_RandomFloat01() > (rec.f20 * 1.5f) / rec.f24) {
-					rec.f24 = (float) t > rec.f20 * dbl_0_5 ? rec.f20 * 0.400000006f : rec.f20 * flt_0_8;
+					rec.f24 = menge > rec.f20 * dbl_0_5 ? rec.f20 * 0.400000006f : rec.f20 * 0.8f;
 				}
 			}
 			else if (rec.f20 * 0.400000006f > rec.f24) {
 				if (gm_RandomFloat01() > rec.f24 / (rec.f20 * 0.400000006f)) {
-					if (t == 0) {
+					if (menge == 0) {
 						rec.f24 = rec.f20 * 1.5f;
 					}
 					else {
@@ -303,25 +294,20 @@ void he_RunMarktSupervisor(char* action)
 			cm_SendMarktSlotDelta(&rec, gm_ActiveTownIndex);
 		}
 		/* pass 3: the three trade lagers next to each market hall */
-		i = 1;
-		lager = gm_MarketStockTable + 0x2a90;
-		bar = (char*) ADDR_868354;
-		do {
-			if (*bar == 0) {
+		for (i = 1; i < 4; i++) {
+			if (gm_TownTable[i * 0x2f4] == 0) {
 				break;
 			}
-			q = gm_FindKind47ByOwner(i);
-			if (q == 0) {
-				goto next_lager;
+			hall = gm_FindKind47ByOwner(i);
+			if (hall == 0) {
+				continue;
 			}
-			hall = q + 0x5d;
-			ent = (char*) gm_QueryEntities(*(int*) hall, 2, 0, 0x1db, 6);
+			ent = (char*) gm_QueryEntities(*(int*) (hall + 0x5d), 2, 0, 0x1db, 6);
 			if (ent == 0) {
-				goto next_lager;
+				continue;
 			}
-			pat = lager;
-			for (t = 0; t < 0x55; t++, pat += 0x80) {
-				memcpy(&rec, pat, 0x80);
+			for (t = 0; t < 0x55; t++) {
+				memcpy(&rec, &((MARKET_STOCK_SLOT*) (gm_MarketStockTable + i * 0x2a90))[t], 0x80);
 				if (rec.id == 0) {
 					continue;
 				}
@@ -329,7 +315,7 @@ void he_RunMarktSupervisor(char* action)
 				if (q == 0) {
 					continue;
 				}
-				ub.n = gm_GetMsgField(ent, q);
+				menge = gm_GetMsgField(ent, q);
 				gewichtung = (rec.f20 * 0.0714285746f * ((double) v * dbl_inv_60));
 				rec.f2c = rec.f2c + gewichtung;
 				if (rec.f2c >= flt_1_0) {
@@ -339,42 +325,42 @@ void he_RunMarktSupervisor(char* action)
 				else {
 					up.n = 0;
 				}
-				if (ub.n != 0) {
-					if (up.n < ub.n) {
-						ub.n = up.n;
+				if (menge != 0) {
+					if (up.n < menge) {
+						menge = up.n;
 					}
-					if (ub.n > 0) {
-						if (ub.n < 1) {
-							ub.n = 1;
+					if (menge > 0) {
+						if (menge < 1) {
+							menge = 1;
 						}
 						cm_SendSellObjekt(
 							-1,
 							((OBJECT_INSTANCE*) ent)->entity_id.s32,
 							rec.id,
-							ub.n,
+							menge,
 							gm_ActiveTownIndex,
 							0
 						);
 					}
 				}
-				if (ub.n < gewichtung) {
-					rec.f24 = rec.f24 + (gewichtung - ub.n) * 0.4;
-					rec.f24 = rec.f24 > rec.f20 * dbl_3_0 ? rec.f20 * dbl_3_0 : rec.f24;
+				if (menge < gewichtung) {
+					rec.f24 = rec.f24 + (gewichtung - menge) * 0.4;
+					rec.f24 = rec.f24 < rec.f20 * dbl_3_0 ? rec.f24 : rec.f20 * dbl_3_0;
 				}
 				else {
 					rec.f24 = rec.f24 - gewichtung * dbl_0_5;
-					rec.f24 = rec.f20 * 0.25 > rec.f24 ? rec.f20 * 0.25 : rec.f24;
+					rec.f24 = rec.f24 > rec.f20 * 0.25 ? rec.f24 : rec.f20 * 0.25;
 					if (flt_1_0 > rec.f24) {
 						rec.f24 = 1.0f;
 					}
 				}
 				if (rec.f20 * 2.5f < rec.f24) {
-					if (gm_RandomFloat01() > rec.f20 * 2.5f / rec.f24) {
-						rec.f24 = rec.f20 * flt_0_8;
+					if (gm_RandomFloat01() > (rec.f20 * 2.5f) / rec.f24) {
+						rec.f24 = rec.f20 * 0.8f;
 					}
 				}
-				else if (rec.f20 * flt_0_8 > rec.f24) {
-					if (gm_RandomFloat01() > rec.f24 / (rec.f20 * flt_0_8)) {
+				else if (rec.f20 * 0.8f > rec.f24) {
+					if (gm_RandomFloat01() > rec.f24 / (rec.f20 * 0.8f)) {
 						rec.f24 = rec.f20 * 2.5f;
 					}
 				}
@@ -383,72 +369,67 @@ void he_RunMarktSupervisor(char* action)
 				}
 				cm_SendMarktSlotDelta(&rec, i);
 			}
-			ent = (char*) gm_QueryEntities(*(int*) hall, 2, 0, 0x1dc, 6);
+			ent = (char*) gm_QueryEntities(*(int*) (hall + 0x5d), 2, 0, 0x1dc, 6);
 			if (ent == 0) {
-				goto next_lager;
+				continue;
 			}
-			pat = lager;
-			for (t = 0; t < 0x55; t++, pat += 0x80) {
-				memcpy(scratch, pat, 0x80);
-				if (((MarktSlot*) scratch)->id == 0) {
+			for (t = 0; t < 0x55; t++) {
+				MarktSlot posten;
+
+				memcpy(&posten,&((MARKET_STOCK_SLOT*) (gm_MarketStockTable + i * 0x2a90))[t], 0x80);
+				if (posten.id == 0) {
 					continue;
 				}
-				q = (char*) gm_QueryEntities(((OBJECT_INSTANCE*) ent)->children, 1, 0, ((MarktSlot*) scratch)->id);
+				q = (char*) gm_QueryEntities(((OBJECT_INSTANCE*) ent)->children, 1, 0, posten.id);
 				if (q == 0) {
 					continue;
 				}
-				gewichtung = (((MarktSlot*) scratch)->f20 * 0.0714285746f * ((double) v * dbl_inv_60));
+				gewichtung = (posten.f20 * 0.0714285746f * ((double) v * dbl_inv_60));
 				umlauf_faktor = (float) (gm_RandomMod(3) & 0xffff) + gewichtung;
-				if (flt_1_0 > umlauf_faktor) {
-					umlauf_faktor = 1.0f;
-				}
-				ub.n = gm_eval_SlotVoll(ent, ((MarktSlot*) scratch)->id, umlauf_faktor);
-				umlauf_faktor = ub.n;
-				ub.n = gm_GetMsgField(ent, q);
-				if (ub.n < ((MarktSlot*) scratch)->f20 * dbl_0_5) {
+				umlauf_faktor = gm_eval_SlotVoll(
+					ent, posten.id, flt_1_0 > umlauf_faktor ? flt_1_0 : umlauf_faktor
+				);
+				if (gm_GetMsgField(ent, q) < posten.f20 * dbl_0_5) {
 					cm_SendSellObjekt(
 						((OBJECT_INSTANCE*) ent)->entity_id.s32,
 						-1,
-						((MarktSlot*) scratch)->id,
+						posten.id,
 						umlauf_faktor,
 						gm_ActiveTownIndex,
 						0
 					);
-					((MarktSlot*) scratch)->f24 = gewichtung * dbl_0_5 + ((MarktSlot*) scratch)->f24;
-					((MarktSlot*) scratch)->f24 = ((MarktSlot*) scratch)->f20 * dbl_3_0 < ((MarktSlot*) scratch)->f24
-													  ? ((MarktSlot*) scratch)->f20 * dbl_3_0
-													  : ((MarktSlot*) scratch)->f24;
+					posten.f24 = posten.f24 + (gewichtung * 0.5);
+					posten.f24 = posten.f24 < posten.f20 * dbl_3_0
+													  ? posten.f24
+													  : posten.f20 * dbl_3_0;
 				}
 				else {
-					((MarktSlot*) scratch)->f24 = ((MarktSlot*) scratch)->f24 - gewichtung * 0.1;
-					((MarktSlot*) scratch)->f24 = ((MarktSlot*) scratch)->f20 * 0.25 > ((MarktSlot*) scratch)->f24
-													  ? ((MarktSlot*) scratch)->f20 * 0.25
-													  : ((MarktSlot*) scratch)->f24;
-					if (flt_1_0 > ((MarktSlot*) scratch)->f24) {
-						((MarktSlot*) scratch)->f24 = 1.0f;
+					posten.f24 = posten.f24 - gewichtung * 0.1;
+					posten.f24 = posten.f24 > posten.f20 * 0.25
+													  ? posten.f24
+													  : posten.f20 * 0.25;
+					if (flt_1_0 > posten.f24) {
+						posten.f24 = 1.0f;
 					}
 				}
 				if ((unsigned short) gm_RandomMod(100) > 0x4b) {
-					((MarktSlot*) scratch)->f38 = gm_CalcMarketSlotPrice(i, t);
+					posten.f38 = gm_CalcMarketSlotPrice(i, t);
 				}
-				cm_SendMarktSlotDelta((MarktSlot*) scratch, i);
+				cm_SendMarktSlotDelta(&posten, i);
 			}
-		next_lager:
-			i++;
-			bar += 0x2f4;
-			lager += 0x2a90;
-		} while ((int) bar < (int) (char*) ADDR_868C30);
-		if (!((unsigned short) gm_GameTime.b >= 0x16)) {
+		}
+		if ((unsigned short) gm_GameTime.b < 0x16) {
 			*(GAME_TIMESTAMP*) (action + 0x52) = *(GAME_TIMESTAMP*) &gm_GameTime;
 			gm_AddTime(action + 0x52, 1, 0, 0);
 			((HE_ACTION_RECORD*) action)->action_state = 0;
+			return;
 		}
-		else {
-			he_FreeAction(action);
-		}
-	}
-	else if (((HE_ACTION_RECORD*) action)->action_state < 0) {
+		he_FreeAction(action);
+		return;
+	case -2:
+	case -1:
 		he_SetActionSubject(action, *(unsigned short*) gm_CityEntity);
 		((HE_ACTION_RECORD*) action)->action_state = 0;
+		return;
 	}
 }

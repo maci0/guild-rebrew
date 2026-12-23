@@ -6,11 +6,31 @@
 #include "Develop/client_types.h"
 extern VECTOR3 d3_SceneLightingVec;
 extern Pal_1041d20 d3_ActiveFogPalette[6];
+extern int g_67a95c;
+typedef struct {
+	unsigned char c0;
+	unsigned char c1;
+	unsigned char c2;
+	unsigned char c3;
+	float f4;
+	float f8;
+} Pal;
 typedef struct {
 	VECTOR3 a;
 	VECTOR3 b;
-	Pal_1041d20 pal[6];
+	Pal pal[6];
 } Slot445f50;
+typedef struct {
+	unsigned char c0;
+	unsigned char c1;
+	unsigned char c2;
+	unsigned char c3;
+} Col;
+typedef struct {
+	int f0;
+	int f4;
+	Col color;
+} Sky445f50;
 
 void d3_VisitSceneObjects(int scene, int node, int flags, void* cb, void* context);
 void UpdateSceneLighting(int a);
@@ -20,10 +40,8 @@ void UpdateSceneLighting(int a);
 char d3_BlendSceneLightingPreset(unsigned int slot, float t, float scale, int updateLighting)
 {
 	float pos;
-	Pal_1041d20* pc;
-	Pal_1041d20* pn;
-	Pal_1041d20* dst;
-	unsigned char* rows;
+	int i;
+	VECTOR3* light;
 	float inv;
 	float c[4];
 	unsigned int n;
@@ -57,34 +75,32 @@ char d3_BlendSceneLightingPreset(unsigned int slot, float t, float scale, int up
 	c[0] = ((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[n].b.x - ((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[slot].b.x;
 	c[1] = ((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[n].b.y - ((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[slot].b.y;
 	c[2] = ((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[n].b.z - ((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[slot].b.z;
-	d3_SceneLightingVec.x = c[0] * t + ((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[slot].b.x;
-	d3_SceneLightingVec.y = c[1] * t + ((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[slot].b.y;
-	d3_SceneLightingVec.z = c[2] * t + ((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[slot].b.z;
+	light = &d3_SceneLightingVec;
+	light->x = c[0] * t + ((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[slot].b.x;
+	light->y = c[1] * t + ((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[slot].b.y;
+	light->z = c[2] * t + ((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[slot].b.z;
 	inv = flt_1_0 - t;
-	pc = (Pal_1041d20*) ((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[slot].pal;
-	pn = (Pal_1041d20*) ((D3_SCENE_SLOT*) d3_CurrentLightingPreset)[n].pal;
-	for (dst = d3_ActiveFogPalette; (int) dst < (int) (d3_ActiveFogPalette + 6); dst++) {
-		((unsigned char*) &dst->color)[2] =
-			(int) (((unsigned char*) &pc->color)[2] * inv + ((unsigned char*) &pn->color)[2] * t);
-		((unsigned char*) &dst->color)[1] =
-			(int) (((unsigned char*) &pn->color)[1] * t + ((unsigned char*) &pc->color)[1] * inv);
-		((unsigned char*) &dst->color)[0] =
-			(int) (((unsigned char*) &pc->color)[0] * inv + ((unsigned char*) &pn->color)[0] * t);
-		dst->f4 = inv * pc->f4 + t * pn->f4;
-		dst->f8 = inv * pc->f8 + t * pn->f8;
-		pc++;
-		pn++;
+	for (i = 0; i < 6; i++) {
+		((Pal*) d3_ActiveFogPalette)[i].c2 = (int) (((Slot445f50*) d3_CurrentLightingPreset)[slot].pal[i].c2 * inv +
+													((Slot445f50*) d3_CurrentLightingPreset)[n].pal[i].c2 * t);
+		((Pal*) d3_ActiveFogPalette)[i].c1 = (int) (((Slot445f50*) d3_CurrentLightingPreset)[slot].pal[i].c1 * inv +
+													((Slot445f50*) d3_CurrentLightingPreset)[n].pal[i].c1 * t);
+		((Pal*) d3_ActiveFogPalette)[i].c0 = (int) (((Slot445f50*) d3_CurrentLightingPreset)[slot].pal[i].c0 * inv +
+													((Slot445f50*) d3_CurrentLightingPreset)[n].pal[i].c0 * t);
+		((Pal*) d3_ActiveFogPalette)[i].f4 = ((Slot445f50*) d3_CurrentLightingPreset)[slot].pal[i].f4 * inv +
+											 ((Slot445f50*) d3_CurrentLightingPreset)[n].pal[i].f4 * t;
+		((Pal*) d3_ActiveFogPalette)[i].f8 = ((Slot445f50*) d3_CurrentLightingPreset)[slot].pal[i].f8 * inv +
+											 ((Slot445f50*) d3_CurrentLightingPreset)[n].pal[i].f8 * t;
 	}
 	UpdateSceneLighting(updateLighting);
-	rows = (unsigned char*) d3_ActiveSky;
-	*(int*) 0x67a95c = slot;
-	if (rows != 0) {
-		rows[0x0a] = (int) (((unsigned char*) d3_SceneLightingColors)[slot * 4 + 2] * inv +
-							((unsigned char*) d3_SceneLightingColors)[n * 4 + 2] * t);
-		rows[0x09] = (int) (((unsigned char*) d3_SceneLightingColors)[slot * 4 + 1] * inv +
-							((unsigned char*) d3_SceneLightingColors)[n * 4 + 1] * t);
-		rows[0x08] = (int) (((unsigned char*) d3_SceneLightingColors)[slot * 4 + 0] * inv +
-							((unsigned char*) d3_SceneLightingColors)[n * 4 + 0] * t);
+	g_67a95c = slot;
+	if (d3_ActiveSky != 0) {
+		((Sky445f50*) d3_ActiveSky)->color.c2 = (int) (((Col*) d3_SceneLightingColors)[slot].c2 * inv +
+													   ((Col*) d3_SceneLightingColors)[n].c2 * t);
+		((Sky445f50*) d3_ActiveSky)->color.c1 = (int) (((Col*) d3_SceneLightingColors)[slot].c1 * inv +
+													   ((Col*) d3_SceneLightingColors)[n].c1 * t);
+		((Sky445f50*) d3_ActiveSky)->color.c0 = (int) (((Col*) d3_SceneLightingColors)[slot].c0 * inv +
+													   ((Col*) d3_SceneLightingColors)[n].c0 * t);
 	}
 	return 1;
 }

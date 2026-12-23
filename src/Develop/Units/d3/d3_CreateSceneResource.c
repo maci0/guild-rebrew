@@ -16,6 +16,12 @@ typedef union ResourceStyle {
 	} bits;
 } ResourceStyle;
 
+extern float g_5f9430;
+extern float g_5f9434;
+extern float g_5f9438;
+extern float g_5f943c;
+extern float g_5f9440;
+extern float g_5f9444;
 /* ADDRESS: GOLD 0x00448200 */
 /* ADDRESS: GOLDDE 0x00448200 */
 SCENE_RESOURCE* d3_CreateSceneResource(const char* name, unsigned char flag)
@@ -51,25 +57,15 @@ typedef struct D3_TEXTURE_QUAD_VERTEX {
 /* Inferred: draw a rotated texture quad and restore the caller's viewport. */
 /* ADDRESS: GOLD 0x00448270 */
 /* ADDRESS: GOLDDE 0x00448270 */
-char d3_DrawRotatedTextureQuad(
-	SCENE_RESOURCE* texture,
-	int centerX,
-	int centerY,
-	float angle,
-	float width,
-	float height,
-	float alpha
-)
+char d3_DrawRotatedTextureQuad(void* textureArg, int centerX, int centerY, int angleArg, float width, float height, float alpha)
 {
-	float angle_local = angle;
+	SCENE_RESOURCE* texture = (SCENE_RESOURCE*) textureArg;
 	D3_TEXTURE_QUAD_VERTEX vertices[4];
 	float corners[4][4];
-	unsigned char blendHigh;
 	float sine, cosine;
 	unsigned int color;
 	unsigned char opacity;
-	unsigned char blendLow;
-	float oldWidth, oldHeight, oldX, oldY, halfWidth, halfHeight, textureSize;
+	float oldWidth, oldHeight, oldX, oldY, textureSize;
 	int i;
 	int zero;
 	int vertexBytes;
@@ -81,25 +77,23 @@ char d3_DrawRotatedTextureQuad(
 	}
 
 	++d3_SceneRenderLock;
-	oldWidth = *(float*) 0x5f9430;
-	oldHeight = *(float*) 0x5f9434;
-	oldX = *(float*) 0x5f9438;
-	oldY = *(float*) 0x5f943c;
+	oldWidth = g_5f9430;
+	oldHeight = g_5f9434;
+	oldX = g_5f9438;
+	oldY = g_5f943c;
 
 	d3d_SetViewportProjection(
 		(float) d3_ScreenWidth,
 		(float) d3_ScreenHeight,
 		0,
 		0,
-		*(float*) 0x5f9440,
-		*(float*) 0x5f9444
+		g_5f9440,
+		g_5f9444
 	);
 	d3d_BeginScene(0, 0, 0);
 
-	vertexPointer = vertices;
 	vertexBytes = sizeof vertices;
-	*(int*) &alpha = vertexBytes;
-	vertexBytes = *(int*) &alpha;
+	vertexPointer = vertices;
 	{
 #ifdef NOASM
 		{
@@ -137,7 +131,7 @@ char d3_DrawRotatedTextureQuad(
 		/* clang-format on */
 #endif
 	}
-	zero = *(int*) vertexPointer;
+	zero = 0;
 
 	d3d_LastResult = ((D3_QUAD_TEXTURE_METHOD) (*(void***) d3d_Device)[38])(d3d_Device, zero, texture->com64);
 	if (d3d_LastResult != zero) {
@@ -148,37 +142,36 @@ char d3_DrawRotatedTextureQuad(
 		);
 	}
 
-	blendLow = ((unsigned char*) texture)[0x6e];
-	blendHigh = blendLow;
-	blendLow &= 1;
-	blendHigh >>= 1;
-	blendHigh &= 1;
-	d3d_SetBlendAndAlphaState(((unsigned char*) texture)[0x6c] < 0xff, blendLow, blendHigh);
+	((void (*)(unsigned char, unsigned char, unsigned char)) d3d_SetBlendAndAlphaState)(
+		texture->alpha < 0xff,
+		texture->color_flags & 1,
+		(texture->color_flags >> 1) & 1
+	);
 
-	textureSize = texture->shifted;
-	halfWidth = width * 0.5f * textureSize;
-	halfHeight = height * 0.5f * textureSize;
+	width *= 0.5f;
+	height *= 0.5f;
+	textureSize = (float) texture->shifted;
 
-	corners[0][1] = halfHeight;
-	corners[0][0] = halfWidth;
+	corners[0][0] = textureSize * width;
+	corners[0][1] = textureSize * height;
 	corners[0][2] = 1;
 	corners[0][3] = 1;
-	corners[1][0] = -halfWidth;
-	corners[1][1] = halfHeight;
+	corners[1][0] = -(textureSize * width);
+	corners[1][1] = textureSize * height;
 	corners[1][2] = 0;
 	corners[1][3] = 1;
-	corners[2][0] = -halfWidth;
-	corners[2][1] = -halfHeight;
+	corners[2][0] = -(textureSize * width);
+	corners[2][1] = -(textureSize * height);
 	corners[2][2] = 0;
 	corners[2][3] = 0;
+	corners[3][0] = textureSize * width;
+	corners[3][1] = -(textureSize * height);
 	corners[3][2] = 1;
 	corners[3][3] = 0;
-	corners[3][0] = halfWidth;
-	corners[3][1] = -halfHeight;
 
 	color = ((unsigned int) opacity << 24) | 0xffffff;
-	sine = sin(angle_local);
-	cosine = cos(angle_local);
+	sine = sin((*(float*) &angleArg));
+	cosine = cos((*(float*) &angleArg));
 
 	for (i = 0; i < 4; ++i) {
 		vertices[i].x = cosine * corners[i][0] - sine * corners[i][1] + centerX;
@@ -201,7 +194,7 @@ char d3_DrawRotatedTextureQuad(
 	}
 
 	d3d_EndScene();
-	d3d_SetViewportProjection(oldWidth, oldHeight, oldX, oldY, *(float*) 0x5f9440, *(float*) 0x5f9444);
+	d3d_SetViewportProjection(oldWidth, oldHeight, oldX, oldY, g_5f9440, g_5f9444);
 	--d3_SceneRenderLock;
 	return 1;
 }

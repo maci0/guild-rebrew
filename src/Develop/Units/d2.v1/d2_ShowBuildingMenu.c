@@ -201,8 +201,11 @@ void d2_ShowBuildingMenu(void)
 	i = 1;
 	count = 0;
 	flag = 0;
-	for (; i < 10; i++) {
+	while (i < 10) {
+		int disabled;
+
 		if (i == 2 || i == 5) {
+			i++;
 			continue;
 		}
 		if (i == 3) {
@@ -221,23 +224,27 @@ void d2_ShowBuildingMenu(void)
 				}
 			}
 		}
+		disabled = flag;
 		id = d2_AddElementToWindow((count % 2) * 0x46 + 0x30, (count / 2) * 0x5a + 0x0f, i + 0x6d4, d2_CurrentWindowId);
 		ids[i] = id;
-		if (flag == 0) {
+		if (disabled == 0) {
 			D2_CTL_V05C(id) = 1;
 			strcpy(D2_CTL_NAME(id), g_14a7898[i]);
 			D2_CTL_FLAGS1D0(id) = 3;
 			D2_CTL_V1CC(id) = 0x54;
 			D2_CTL_V1E0(id) = -1;
+			count++;
+			flag = 0;
+			i++;
 		}
 		else {
 			D2_CTL_DISABLED(id) = 1;
 			D2_CTL_V060(id) = 1;
+			count++;
+			flag = 0;
+			i++;
 		}
-		count++;
-		flag = 0;
 	}
-	flag = i - 10;
 	i = 1;
 	D2_CTL_V038(ids[d2_BuildMenuSelectedCategory]) = i;
 	while (1) {
@@ -249,8 +256,6 @@ void d2_ShowBuildingMenu(void)
 			}
 		}
 		if (d2_BuildMenuSelectedCategory != prev) {
-			char* rec;
-
 			d2_SetForm(hwnd, 3);
 			d2_ClearWindowChildren(d2_CurrentWindowId, i);
 			mode = flag;
@@ -263,11 +268,10 @@ void d2_ShowBuildingMenu(void)
 			}
 			count = 0;
 			off = 0;
-			rec = (char*) BUILD_MENU_NAMES;
-			idx = 0;
+			idx = flag;
 			do {
 				if (gm_GetBuildingTypeCategory(idx) == d2_BuildMenuSelectedCategory) {
-					p = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[idx];
+					p = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[off];
 					avail = GM_CAN_BUILD(idx, gm_LocalPlayerSlot);
 					if (avail == 1) {
 						if (p->category != 0x0f && p->category != 6) {
@@ -278,7 +282,7 @@ void d2_ShowBuildingMenu(void)
 								d2_CurrentWindowId
 							);
 							D2_CTL_V058(id) = 1;
-							strcpy(D2_CTL_NAME(id), *(char**) rec);
+							strcpy(D2_CTL_NAME(id), *(char**) (BUILD_MENU_NAMES + off * 0x38));
 							D2_CTL_FLAGS1D0(id) = 3;
 							D2_CTL_V1CC(id) = 0x54;
 							d2_FormatCurrencyString(
@@ -318,10 +322,9 @@ void d2_ShowBuildingMenu(void)
 					}
 				}
 				idx++;
-				off += 0x24d;
-				rec += 0x38;
-			} while ((int) rec < (int) BUILD_MENU_NAMES_END);
-			flag = 0;
+				off++;
+			} while (off < 88);
+			flag = off - 88;
 			prev = d2_BuildMenuSelectedCategory;
 		}
 		if (0x427 <= d2_DialogButtonAction && d2_DialogButtonAction <= 0x47f) {
@@ -331,7 +334,7 @@ void d2_ShowBuildingMenu(void)
 				D2_CTL_V03C(prevIdx) = flag;
 			}
 			prevIdx = d2_CurrentElementId;
-			if (mode != 0) {
+			if ((int) mode != flag) {
 				if (d2_CheckFundsAndNotify(
 						(int) mode,
 						((OBJECT_INSTANCE*) mode)->children,
@@ -386,7 +389,7 @@ void d2_ShowBuildingMenu(void)
 		}
 	skip_place:
 		i = 1;
-		if (io_RightButtonReleased != 0) {
+		if (io_RightButtonReleased != flag) {
 			d2_DialogCloseRequested = i;
 		}
 		if (main_RunFrameLoop(d2_ShowBuildingMenu, 0x657c7) == 0) {

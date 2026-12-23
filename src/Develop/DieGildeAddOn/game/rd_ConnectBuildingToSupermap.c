@@ -5,6 +5,8 @@
 
 extern int* rd_SupermapSceneSource;
 extern int g_1043698;
+extern char g_fd7f78;
+extern char str_dummy_TUER[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char s_681664[];
 extern char s_681658[];
@@ -17,6 +19,7 @@ int d3_TransformPoint(char* object, char* pos, float* result);
 char d3_VisitSceneObjects(char* scene, char* node, unsigned int flags, char (*cb)(char*, char*), char* ctx);
 char* d3_FindSceneObject(char* rootObj, int flags, char* ptr, char* name);
 char d3sm_3D2SuperMap(char* map, float* pos, int* x, int* y, int* z);
+void d3_BuildFloorGeometry(char* scene);
 
 /* One map cell (stride 0x1c). */
 typedef struct SupermapCell {
@@ -37,10 +40,10 @@ typedef struct SupermapContext {
 } SupermapContext;
 
 #define SUPERMAP ((SupermapContext*) &rd_SupermapScenePtr)
-
 /* ADDRESS: GOLDTL 0x004bd4e0 */
 /* ADDRESS: GOLDDETL 0x004ab060 */
 /* ADDRESS: GOLDDE 0x004bcc20 */
+/* ADDRESS: GOLD 0x004bcc20 */
 int rd_ConnectBuildingToSupermap(int sceneObjectArg, int typeIdArg)
 {
 	char name[0x40];
@@ -80,7 +83,11 @@ int rd_ConnectBuildingToSupermap(int sceneObjectArg, int typeIdArg)
 	SUPERMAP->nodeKindA = -1;
 	SUPERMAP->nodeKindB = -1;
 	for (k = 0; k < 8; k++) {
+#if defined(REBREW_GOLD)
+		strcpy(name, (char*) SUPERMAP->scene + 0x1a64 + k * 0x40);
+#else
 		strcpy(name, (char*) SUPERMAP->scene + 0x7e24 + k * 0x40);
+#endif
 		_strupr(name);
 		if (strstr(name, s_681664) != 0) {
 			SUPERMAP->nodeKindB = k;
@@ -115,18 +122,34 @@ int rd_ConnectBuildingToSupermap(int sceneObjectArg, int typeIdArg)
 		d3sm_Destroy(SUPERMAP->map);
 		return 0;
 	}
+#if defined(REBREW_GOLD)
+	t = *(float*) (SUPERMAP->scene + 0x28) + *(float*) (box + 0x40);
+#else
 	t = *(float*) (SUPERMAP->scene + 0x18) + *(float*) (box + 0x40);
+#endif
 	pos[0] = t;
 	t = *(float*) (box + 0x44);
 	pos[1] = t;
+#if defined(REBREW_GOLD)
+	t = *(float*) (SUPERMAP->scene + 0x2e) + *(float*) (box + 0x48);
+#else
 	t = *(float*) (SUPERMAP->scene + 0x1e) + *(float*) (box + 0x48);
+#endif
 	pos[2] = t;
 	rd_ProjectWorldToSupermap(&oy1, &ox1, pos, *(char**) (ctx + 0x50), (char**) &rd_SupermapScenePtr);
+#if defined(REBREW_GOLD)
+	t = *(float*) (box + 0x50) - *(float*) (SUPERMAP->scene + 0x28);
+#else
 	t = *(float*) (box + 0x50) - *(float*) (SUPERMAP->scene + 0x18);
+#endif
 	pos[0] = t;
 	t = *(float*) (box + 0x44);
 	pos[1] = t;
+#if defined(REBREW_GOLD)
+	t = *(float*) (SUPERMAP->scene + 0x2e) + *(float*) (box + 0x48);
+#else
 	t = *(float*) (SUPERMAP->scene + 0x1e) + *(float*) (box + 0x48);
+#endif
 	pos[2] = t;
 	rd_ProjectWorldToSupermap(&oy2, &ox2, pos, *(char**) (ctx + 0x50), (char**) &rd_SupermapScenePtr);
 	if (ai_FindPathFromNearestWalkable((int) &rd_SupermapScenePtr, oy1, ox1, -1, -1) == 0) {
@@ -183,7 +206,11 @@ int rd_ConnectBuildingToSupermap(int sceneObjectArg, int typeIdArg)
 			pz += step;
 		}
 	}
+#if defined(REBREW_GOLD)
+	dst = d3_FindSceneObject((char*) sceneObjectArg, 0x100, 0, str_dummy_TUER);
+#else
 	dst = d3_FindSceneObject((char*) sceneObjectArg, 0x100, 0, s_68149c);
+#endif
 	if (dst == 0) {
 		dst = (char*) sceneObjectArg;
 	}
@@ -240,9 +267,15 @@ int rd_ConnectBuildingToSupermap(int sceneObjectArg, int typeIdArg)
 				} while (n < SUPERMAP->subpathLength);
 			}
 		}
+#if defined(REBREW_GOLD)
+		if ((g_fd7f78 & 2) == 0) {
+			d3_BuildFloorGeometry((char*) SUPERMAP->scene);
+		}
+#else
 		if ((g_1043698 & 2) == 0) {
 			d3_FloorGeometryDirty = 1;
 		}
+#endif
 		return 1;
 	}
 }

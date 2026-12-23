@@ -85,7 +85,8 @@ typedef struct FL_INFO {
 	FL_BONE bone[4];
 } FL_INFO;
 
-/* SIZE 0x2a4 - chunk object: 0x40-byte header followed by the model arrays */
+/* SIZE 0x2a4 (GOLD: 0x20c) - chunk object: 0x40-byte header followed by the
+ * model arrays. In GOLD the material count sits 4 bytes earlier. */
 typedef struct FL_OBJ {
 	char kopf[0x40];
 	FL_POI* poi;
@@ -94,10 +95,17 @@ typedef struct FL_OBJ {
 	int anzahl_pol;
 	char pad50[0x184];
 	float radius;
+#ifdef REBREW_GOLD
+	char pad1d8[0x8];
+	int anzahl_mat;
+	int f1e8;
+	char pad1e8[0x24];
+#else
 	char pad1d8[0xc];
 	int anzahl_mat;
 	int f1e8;
 	char pad1ec[0xb8];
+#endif
 } FL_OBJ;
 
 /* SIZE 0x10 */
@@ -114,6 +122,7 @@ typedef struct FL_VEC {
  * and face-corner data through the material transforms, then writes the
  * chunk back through the 0x4012xx bit-stream helpers. */
 #pragma optimize("y", off)
+/* ADDRESS: GOLD 0x00451240 */
 /* ADDRESS: GOLDTL 0x0044fc70 */
 /* ADDRESS: GOLDDETL 0x00445890 */
 /* ADDRESS: GOLDDE 0x00451250 */
@@ -187,7 +196,7 @@ void d3_AddFLChunk(char* name, char flag)
 	}
 	d3_LoadFlInfoChunks(stream, &info);
 	if (info.anzahl_pol > 0 && info.anzahl_poi > 0) {
-		obj = m_alloc(0x2a4, "d3_io_fl:AddFLChunk(obj)");
+		obj = m_alloc(sizeof(FL_OBJ),"d3_io_fl:AddFLChunk(obj)");
 		if (info.f01 == 0 && flag != 0) {
 			for (i = 0; i < info.anzahl_poi; i++) {
 				for (j = 0; j < info.anzahl_poi;) {

@@ -52,6 +52,12 @@ extern int d2_PrevSelectedCount;
 #else
 #define ADDR_774790 0x774790
 #endif
+#if defined(REBREW_GOLDDETL) || defined(REBREW_GOLD)
+#define SNAP_774790 (*(int*) ADDR_774790)
+#else
+extern int g_774790;
+#define SNAP_774790 g_774790
+#endif
 /* ADDRESS: GOLDTL 0x0052f7b0 */
 /* ADDRESS: GOLDDETL 0x00518130 */
 /* ADDRESS: GOLDDE 0x0052a050 */
@@ -171,112 +177,85 @@ refresh:
 		sv_SelectedBuilding == *(char**) ((int) &d2_PrevSelectedBuilding) &&
 		d2_SelectedItem == *(int**) ((int) &d2_LastSelectedItem) &&
 		d2_SelectedPerson == *(int*) ((int) &d2_PrevSelectedPerson) &&
-		(*(int*) &sv_SelectionGuardFlag & 0xff) == *(int*) ADDR_774790 &&
+		(*(int*) &sv_SelectionGuardFlag & 0xff) == SNAP_774790 &&
 		sv_SelectedPersonCount == *(int*) ((int) &d2_PrevSelectedCount) && d2_SelectionPanelDirty == 0) {
 		return;
 	}
-	d2_SelectionPanelDirty &= 0;
+	d2_SelectionPanelDirty = 0;
 	d2_DestroySelectionPanel();
-	item = (unsigned short*) d2_SelectedItem;
-	focus = d2_SelectedPerson;
-	count = sv_SelectedPersonCount;
-	if (item != 0 && ((OBJECT_PROTOTYPE*) lpObjektePROT)[*item].kind == 0x1d && count == 0 && focus == 0) {
-		d2_OpenTransporterInfoPanel(item);
-		goto reload;
+	if (d2_SelectedItem != 0 &&
+		((OBJECT_PROTOTYPE*) lpObjektePROT)[*(unsigned short*) d2_SelectedItem].kind == 0x1d &&
+		sv_SelectedPersonCount == 0 && d2_SelectedPerson == 0) {
+		d2_OpenTransporterInfoPanel((unsigned short*) d2_SelectedItem);
 	}
-	if (!sv_SelectionGuardFlag && (!d3_FocusedEntityObject)) {
-		if (count == 0) {
-			record = sv_SelectedBuilding;
-			if (record == 0 && focus == 0) {
-				d2_OpenBuildingInfoPanel();
-				goto reload;
-			}
-			goto snapshot;
+	else if (d3_FocusedEntityObject == 0 && sv_SelectionGuardFlag == 0 && sv_SelectedPersonCount == 0) {
+		if (sv_SelectedBuilding == 0 && d2_SelectedPerson == 0) {
+			d2_OpenBuildingInfoPanel();
 		}
 	}
-	else if (count == 0) {
-		goto snapshot_load;
+	else if (sv_SelectedPersonCount != 0 &&
+		(d2_SelectedPerson != d2_PrevSelectedPerson || d2_PrevSelectedCount != sv_SelectedPersonCount)) {
+		if (sv_SelectedPersonCount > 1) {
+			d2_OpenPersonInfoPanel(0);
+		}
+		else {
+			d2_OpenPersonInfoPanel((char*) d2_SelectedPerson);
+			d2_PrevSelectedPerson = d2_SelectedPerson;
+			d2_UpdateSelectionPanel();
+		}
 	}
-person_check:
-	if (focus == *(int*) ((int) &d2_PrevSelectedPerson) && *(int*) ((int) &d2_PrevSelectedCount) == count) {
-		goto snapshot_load;
-	}
-	if (count > 1) {
-		d2_OpenPersonInfoPanel(0);
-	}
-	else {
-		d2_OpenPersonInfoPanel((char*) focus);
-		*(int*) ((int) &d2_PrevSelectedPerson) = d2_SelectedPerson;
-		d2_UpdateSelectionPanel();
-	}
-	goto reload;
-reload:
-	item = (unsigned short*) d2_SelectedItem;
-	focus = d2_SelectedPerson;
-	count = sv_SelectedPersonCount;
-snapshot_load:
-	record = sv_SelectedBuilding;
-snapshot:
-	kind = *(int*) &sv_SelectionGuardFlag & 0xff;
-	*(int*) ADDR_774790 = kind;
-	*(int*) ((int) &d2_PrevSelectedCount) = count;
-	selected = d2_SelectedBuilding;
-	kind = (int) d2_InteriorBuilding;
-	if (*(char* volatile*) &d3_FocusedEntityObject == 0 && kind == 0 && d2_VisitedBuilding == 0) {
-		*(unsigned short**) ((int) &d2_LastSelectedItem) = item;
-		selected = d2_SelectedBuilding;
-		*(u8**) ((int) &d2_PrevInteriorBuilding) = 0;
-		*(char**) ((int) &d2_PrevVisitedBuilding) = 0;
-		*(char**) ((int) &d2_LastFocusedEntityObject) = 0;
-		*(char**) ((int) &d2_PrevSelectedBuilding) = record;
-		*(int*) ((int) &d2_PrevSelectedPerson) = focus;
-		*(char**) ((int) &d2_LastSelectedBuilding) = selected;
+	SNAP_774790 = *(int*) &sv_SelectionGuardFlag & 0xff;
+	d2_PrevSelectedCount = sv_SelectedPersonCount;
+	if (d3_FocusedEntityObject == 0 && d2_InteriorBuilding == 0 && d2_VisitedBuilding == 0) {
+		d2_PrevInteriorBuilding = 0;
+		d2_PrevVisitedBuilding = 0;
+		d2_LastFocusedEntityObject = 0;
+		d2_PrevSelectedBuilding = sv_SelectedBuilding;
+		d2_PrevSelectedPerson = d2_SelectedPerson;
+		d2_LastSelectedItem = (unsigned short*) d2_SelectedItem;
+		d2_LastSelectedBuilding = d2_SelectedBuilding;
 		return;
 	}
-	*(char**) ((int) &d2_PrevVisitedBuilding) = d2_VisitedBuilding;
-	*(char**) ((int) &d2_PrevSelectedBuilding) = record;
-	*(int*) ((int) &d2_PrevSelectedPerson) = focus;
-	*(unsigned short**) ((int) &d2_LastSelectedItem) = item;
-	*(char**) ((int) &d2_LastSelectedBuilding) = selected;
-	*(u8**) ((int) &d2_PrevInteriorBuilding) = (u8*) kind;
-	if ((item != 0 || record != 0) && d2_InfoPanelFormId == -1) {
-		*(u8**) ((int) &d2_PrevInteriorBuilding) = (u8*) kind;
-		*(char**) ((int) &d2_PrevVisitedBuilding) = d2_VisitedBuilding;
-		*(char**) ((int) &d2_LastFocusedEntityObject) = *(char* volatile*) &d3_FocusedEntityObject;
-		*(char**) ((int) &d2_PrevSelectedBuilding) = record;
-		if (item != 0) {
-			{
-				char* v;
-				v = *(char* volatile*) &d3_FocusedEntityObject;
-				*(char**) ((int) &d2_LastFocusedEntityObject) = v;
-			}
-			*(unsigned short**) ((int) &d2_LastSelectedItem) = item;
-			d2_ShowGebaeudeItemInfoPanel(item);
+	d2_PrevInteriorBuilding = d2_InteriorBuilding;
+	d2_PrevVisitedBuilding = d2_VisitedBuilding;
+	d2_PrevSelectedBuilding = sv_SelectedBuilding;
+	d2_PrevSelectedPerson = d2_SelectedPerson;
+	d2_LastSelectedItem = (unsigned short*) d2_SelectedItem;
+	d2_LastSelectedBuilding = d2_SelectedBuilding;
+	if ((d2_SelectedItem != 0 || sv_SelectedBuilding != 0) && d2_InfoPanelFormId == -1) {
+		d2_PrevInteriorBuilding = d2_InteriorBuilding;
+		d2_PrevVisitedBuilding = d2_VisitedBuilding;
+		d2_LastFocusedEntityObject = d3_FocusedEntityObject;
+		d2_PrevSelectedBuilding = sv_SelectedBuilding;
+		if (d2_SelectedItem != 0) {
+			d2_LastFocusedEntityObject = d3_FocusedEntityObject;
+			d2_LastSelectedItem = (unsigned short*) d2_SelectedItem;
+			d2_ShowGebaeudeItemInfoPanel((unsigned short*) d2_SelectedItem);
 			d2_UpdateSelectionPanel();
 			return;
 		}
-		if (record != 0) {
-			*(void**) ((int) &d2_PrevSelectedBuilding) = record;
-			d2_ShowGebaeudeItemInfoPanel((unsigned short*) record);
+		if (sv_SelectedBuilding != 0) {
+			d2_PrevSelectedBuilding = sv_SelectedBuilding;
+			d2_ShowGebaeudeItemInfoPanel((unsigned short*) sv_SelectedBuilding);
 			d2_UpdateSelectionPanel();
 			return;
 		}
 		return;
 	}
-	if (selected == 0 && kind == 0) {
-		*(char**) ((int) &d2_LastFocusedEntityObject) = 0;
+	if (d2_SelectedBuilding == 0 && d2_InteriorBuilding == 0) {
+		d2_LastFocusedEntityObject = 0;
 		return;
 	}
-	*(u8**) ((int) &d2_PrevInteriorBuilding) = (u8*) kind;
-	*(void**) ((int) &d2_PrevSelectedBuilding) = record;
-	*(char**) ((int) &d2_PrevVisitedBuilding) = d2_VisitedBuilding;
-	*(char**) ((int) &d2_LastFocusedEntityObject) = *(char* volatile*) &d3_FocusedEntityObject;
-	*(char**) ((int) &d2_LastSelectedBuilding) = selected;
-	if (selected != 0) {
-		pick = selected;
+	d2_PrevInteriorBuilding = d2_InteriorBuilding;
+	d2_PrevVisitedBuilding = d2_VisitedBuilding;
+	d2_PrevSelectedBuilding = sv_SelectedBuilding;
+	d2_LastFocusedEntityObject = d3_FocusedEntityObject;
+	d2_LastSelectedBuilding = d2_SelectedBuilding;
+	if (d2_SelectedBuilding != 0) {
+		pick = d2_SelectedBuilding;
 	}
-	else if (kind != 0) {
-		pick = (char*) kind;
+	else if (d2_InteriorBuilding != 0) {
+		pick = (char*) d2_InteriorBuilding;
 	}
 	d2_ShowBuildingInfoPanel((u8*) pick);
 	d2_UpdateSelectionPanel();

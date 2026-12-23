@@ -30,19 +30,21 @@ typedef struct {
 } GUI_ROW_5893D0;
 int d2_CreateElement(int x, int y, int resourceId);
 #if defined(REBREW_GOLD)
-int d2_PositionControl(int x, int y, int win);
+void d2_PositionControl(short x, short y, int id);
+int d2_AddElementToWindow(short x, short y, int image, int window);
+int d2_LoadForm(short x, short y, char* name);
 #else
 int d2_PositionControl(short x, short y, short win);
-#endif
 int d2_AddElementToWindow(int x, int y, int a3, int win);
 int d2_LoadForm(int a0, int a1, char* text);
+#endif
 void d2_CenterForm(int k, int flags);
 void d2_SetFormVisibility(int k, int flag);
 int d2_SetForm(int k, int i);
 void d2_SetValueGaugeLabel(int id, int value);
 void d2_SetValueGaugeStepLabels(int slot, int n, ...);
 int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int win);
-float gm_GetNormalizedWeatherStrength(int a0);
+float gm_GetNormalizedWeatherStrength(void);
 extern int gm_GameTicks;
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x56f090: addresses read from its body (D18) */
 #define ADDR_9A9214 0xb08689
@@ -84,6 +86,7 @@ extern int gm_GameTicks;
 #define CANNON_LABEL_14B54BC ((int) txt_TextEntries + 0x1019c)
 #endif
 
+/* ADDRESS: GOLD 0x00580d50 */
 /* ADDRESS: GOLDTL 0x005893d0 */
 /* ADDRESS: GOLDDETL 0x0056f090 */
 /* ADDRESS: GOLDDE 0x00580a90 */
@@ -95,7 +98,11 @@ void d2_CreateCannonControls(D2_CANNON_STATE* w, int a1)
 	int v;
 	int id;
 	int id2;
+#if defined(REBREW_GOLD)
+	GOLD_GUI_WINDOW* win;
+#else
 	int tmp;
+#endif
 
 	height = d2_ScreenHeight;
 	half = (height - (d2_ViewportWidth >> 4) * 9) >> 1;
@@ -112,18 +119,28 @@ void d2_CreateCannonControls(D2_CANNON_STATE* w, int a1)
 		id = 0x7cd;
 		id2 = 0x7d0;
 	}
+#if defined(REBREW_GOLD)
+	w->f_d4 = ((int (*)(short, short, int)) d2_CreateElement)(0, 0, id);
+	w->f_d8 = ((int (*)(short, short, int)) d2_CreateElement)(0, d2_ScreenHeight - ((D2_BILD_GROESSE*) d2_FileObjTable)[id2].hoehe, id2);
+#else
 	w->f_d4 = d2_CreateElement(0, 0, id);
 	tmp = d2_ScreenHeight - (int) ((D2_BILD_GROESSE*) d2_FileObjTable)[id2].hoehe;
 	w->f_d8 = d2_CreateElement(0, tmp, id2);
+#endif
 	w->f_a4 = d2_LoadForm(0, 0, (char*) CANNON_MAIN_FORM);
 	one = 1;
 	d2_CenterForm(w->f_a4, one);
 	d2_SetForm(w->f_a4, 0);
+#if defined(REBREW_GOLD)
+	win = &d2_Windows[d2_CurrentWindowId];
+	d2_PositionControl(win->x, v - 0x19, win->id);
+#else
 	d2_PositionControl(
 		((int*) d2_Windows)[d2_CurrentWindowId * 243 + 1],
 		v - 0x19,
 		((D2_WIN*) d2_Windows)[d2_CurrentWindowId].slot
 	);
+#endif
 	d2_SetForm(w->f_a4, 2);
 	w->f_b8 = d2_AddElementToWindow(0x59, 0xf, 0x7d5, *&d2_CurrentWindowId);
 	(*&((D2_CONTROL_TL*) d2_Controls)[w->f_b8].value_05c) = one;
@@ -159,18 +176,22 @@ void d2_CreateCannonControls(D2_CANNON_STATE* w, int a1)
 	w->f_c0 = d2_LoadForm(0, 0, (char*) CANNON_WEATHER_FORM);
 	d2_CenterForm(w->f_c0, one);
 	d2_SetForm(w->f_c0, 0);
+#if defined(REBREW_GOLD)
+	win = &d2_Windows[d2_CurrentWindowId];
+	d2_PositionControl(win->x, half - 0x4b, win->id);
+#else
 	d2_PositionControl(
 		((int*) d2_Windows)[d2_CurrentWindowId * 243 + 1],
 		half + -0x4b,
 		((D2_WIN*) d2_Windows)[d2_CurrentWindowId].slot
 	);
+#endif
 	d2_SetForm(w->f_c0, one);
 	w->f_a8 = d2_AddWindowValueGauge(0x96, 0xb, 200, 0, 100, 0x75, 0x4c2, *&d2_CurrentWindowId);
-	d2_SetElementValue(w->f_a8, 0, 100, (int) (gm_GetNormalizedWeatherStrength(one) * 100.0f));
+	d2_SetElementValue(w->f_a8, 0, 100, (int) (gm_GetNormalizedWeatherStrength() * 100.0f), one);
 	d2_SetValueGaugeLabel(w->f_a8, *(int*) CANNON_LABEL_14B5498);
-	tmp = d2_AddWindowValueGauge(0x96, 0x1f, 200, 0, 100, 0x75, 0x4c2, *&d2_CurrentWindowId);
-	w->f_ac = tmp;
-	d2_SetElementValue(w->f_ac, 0, 100, (int) (gm_GetNormalizedWeatherStrength(one) * 100.0f));
+	w->f_ac = d2_AddWindowValueGauge(0x96, 0x1f, 200, 0, 100, 0x75, 0x4c2, *&d2_CurrentWindowId);
+	d2_SetElementValue(w->f_ac, 0, 100, (int) (gm_GetNormalizedWeatherStrength() * 100.0f), one);
 	d2_SetValueGaugeLabel(w->f_ac, *(int*) CANNON_LABEL_14B549C);
 	w->f_c4 = d2_AddWindowValueGauge(0x96, 0x33, 200, 0, 100, 0x75, 0x4c2, *&d2_CurrentWindowId);
 	d2_SetElementValue(w->f_c4, 0, 100, (int) (*(float*) (a1 + w->f_a0 * 4 + 8) * 100.0f), one);
