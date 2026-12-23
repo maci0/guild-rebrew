@@ -123,7 +123,7 @@
     {
       "id": "call",
       "label": "nt_ListenForServerAnnouncements(0x3039, 3000, hosts, 8)",
-      "doc": "The server browser refreshes its list (d2_ShowServerBrowser.c:190)."
+      "doc": "The server browser refreshes its list (d2_ShowServerBrowser.c:198)."
     },
     {
       "id": "poll",

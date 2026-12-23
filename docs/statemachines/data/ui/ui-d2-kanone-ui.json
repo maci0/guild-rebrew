@@ -193,14 +193,14 @@
         "shots = 0"
       ],
       "doc": "The player opens the aiming screen of a cannon.",
-      "src": "d2_RunKanoneUI.c:145"
+      "src": "d2_RunKanoneUI.c:128"
     },
     {
       "from": "c-scene",
       "to": "refused",
       "guard": "!has_scene_object",
       "doc": "The cannon has no scene object, so there is nothing to aim with and the screen does not open.",
-      "src": "d2_RunKanoneUI.c:151"
+      "src": "d2_RunKanoneUI.c:134"
     },
     {
       "from": "c-scene",
@@ -215,7 +215,7 @@
         "d2_StartScreenFade"
       ],
       "doc": "The cannon is known; a slot callback is installed, the object selection and UI input are cleared and the fade starts.",
-      "src": "d2_RunKanoneUI.c:171"
+      "src": "d2_RunKanoneUI.c:154"
     },
     {
       "from": "c-scene",
@@ -226,7 +226,7 @@
         "gm_LookupSlot170ByKey"
       ],
       "doc": "The slot request could not be queued; the game skips the wait and looks the slot record up again at once.",
-      "src": "d2_RunKanoneUI.c:157"
+      "src": "d2_RunKanoneUI.c:140"
     },
     {
       "from": "c-scene",
@@ -235,7 +235,7 @@
         "cm_SendSlotAddNCta"
       ],
       "doc": "The cannon has no slot record yet, so one is requested.",
-      "src": "d2_RunKanoneUI.c:156"
+      "src": "d2_RunKanoneUI.c:139"
     },
     {
       "from": "wait-slot",
@@ -245,7 +245,7 @@
         "gm_LookupSlot170ByKey"
       ],
       "doc": "The command finished; the slot record is looked up again.",
-      "src": "d2_RunKanoneUI.c:165"
+      "src": "d2_RunKanoneUI.c:148"
     },
     {
       "from": "c-slot",
@@ -256,13 +256,13 @@
         "d2_StartScreenFade"
       ],
       "doc": "The record was created; the fade starts.",
-      "src": "d2_RunKanoneUI.c:171"
+      "src": "d2_RunKanoneUI.c:154"
     },
     {
       "from": "c-slot",
       "to": "refused",
       "doc": "The record could not be created.",
-      "src": "d2_RunKanoneUI.c:167"
+      "src": "d2_RunKanoneUI.c:150"
     },
     {
       "from": "fade-out",
@@ -283,21 +283,21 @@
         "d3_UpdateCannonAimMatrices"
       ],
       "doc": "The view becomes a band with 75 pixel bars above and below, the base, three barrel models and the pennant are created, the real cannon is hidden and the controls appear. The model starts at barrel 0; the game restores the last choice for the same cannon.",
-      "src": "d2_RunKanoneUI.c:220"
+      "src": "d2_RunKanoneUI.c:203"
     },
     {
       "from": "aiming",
       "to": "locked",
       "event": "busy-start",
       "doc": "The cannon is marked busy, so the player can look around but not fire, change barrels or leave. The mark is the dword at +4 of its slot record; what sets it is unknown here.",
-      "src": "d2_RunKanoneUI.c:326"
+      "src": "d2_RunKanoneUI.c:309"
     },
     {
       "from": "locked",
       "to": "aiming",
       "event": "busy-end",
       "doc": "The cannon is free again, so the player can fire, change barrels and leave.",
-      "src": "d2_RunKanoneUI.c:335"
+      "src": "d2_RunKanoneUI.c:318"
     },
     {
       "from": "aiming",
@@ -310,7 +310,7 @@
         "d2_SwitchKanoneMode"
       ],
       "doc": "The single barrel is shown and selected.",
-      "src": "d2_RunKanoneUI.c:338"
+      "src": "d2_RunKanoneUI.c:321"
     },
     {
       "from": "aiming",
@@ -323,7 +323,7 @@
         "d2_SwitchKanoneMode"
       ],
       "doc": "The double barrel is shown and selected.",
-      "src": "d2_RunKanoneUI.c:341"
+      "src": "d2_RunKanoneUI.c:324"
     },
     {
       "from": "aiming",
@@ -336,7 +336,7 @@
         "d2_SwitchKanoneMode"
       ],
       "doc": "The triple barrel is shown and selected.",
-      "src": "d2_RunKanoneUI.c:344"
+      "src": "d2_RunKanoneUI.c:327"
     },
     {
       "from": "aiming",
@@ -350,7 +350,7 @@
         "d2_FireKanone"
       ],
       "doc": "The cannon fires and the three hit table entries are reset to -1.",
-      "src": "d2_RunKanoneUI.c:348"
+      "src": "d2_RunKanoneUI.c:331"
     },
     {
       "from": "aiming",
@@ -361,7 +361,7 @@
         "d2_StartScreenFade"
       ],
       "doc": "The player leaves with the exit button.",
-      "src": "d2_RunKanoneUI.c:328"
+      "src": "d2_RunKanoneUI.c:311"
     },
     {
       "from": "aiming",
@@ -372,7 +372,7 @@
         "d2_StartScreenFade"
       ],
       "doc": "The player right clicks, which dismisses the dialog.",
-      "src": "d2_RunKanoneUI.c:328"
+      "src": "d2_RunKanoneUI.c:311"
     },
     {
       "from": "fade-back",
@@ -387,7 +387,7 @@
         "gm_SetSlotCallback"
       ],
       "doc": "Everything created for the cannon view is removed and the town view returns with a fade in.",
-      "src": "d2_RunKanoneUI.c:363"
+      "src": "d2_RunKanoneUI.c:346"
     }
   ],
   "notes": [

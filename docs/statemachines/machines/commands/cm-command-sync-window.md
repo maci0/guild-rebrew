@@ -55,8 +55,8 @@ stateDiagram-v2
 | 2 | Done, at least one failed | begin |  | Window open | A caller starts a new batch after a failed one. | `pending = 0`<br>`failed = 0` |  | `cm_BeginCommandSync.c:11` |
 | 3 | Window open | request |  | Window open | A command is queued inside the batch. | `pending++` |  | `cm_EnqueueClientPacket.c:57` |
 | 4 | Window open | end |  | Window sealed, waiting | The caller has queued everything and closes the batch. |  |  | `cm_EndCommandSync.c:11` |
-| 5 | Window sealed, waiting | reply-ok | `pending > 0` | Window sealed, waiting | One command of the batch came back and was applied. | `pending--` |  | `cm_IsQueuedCommandComplete.c:155` |
-| 6 | Window sealed, waiting | reply-fail | `pending > 0` | Window sealed, waiting | One command of the batch came back refused. | `pending--`<br>`failed = 1` |  | `cm_IsQueuedCommandComplete.c:156` |
+| 5 | Window sealed, waiting | reply-ok | `pending > 0` | Window sealed, waiting | One command of the batch came back and was applied. | `pending--` |  | `cm_IsQueuedCommandComplete.c:148` |
+| 6 | Window sealed, waiting | reply-fail | `pending > 0` | Window sealed, waiting | One command of the batch came back refused. | `pending--`<br>`failed = 1` |  | `cm_IsQueuedCommandComplete.c:149` |
 | 7 | Window sealed, waiting | query | `pending > 0` | Window sealed, waiting | The caller asks and is told to keep waiting. | `ret = 0` |  | `cm_AreQueuedCommandsDone.c:23` |
 | 8 | Window sealed, waiting | query | `failed` | Done, at least one failed | The caller asks. Everything is back but something was refused. | `ret = -1` |  | `cm_AreQueuedCommandsDone.c:26` |
 | 9 | Window sealed, waiting | query |  | All done | The caller asks. Everything is back and was applied. | `ret = 1` |  | `cm_AreQueuedCommandsDone.c:33` |

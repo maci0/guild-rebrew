@@ -57,7 +57,7 @@
     {
       "id": "init",
       "label": "nt_InitBroadcastSocket(0x3039)",
-      "doc": "Called when the client started the local server (main_RunGameLoop.c:270)."
+      "doc": "Called when the client started the local server (main_RunGameLoop.c:277)."
     },
     {
       "id": "send",

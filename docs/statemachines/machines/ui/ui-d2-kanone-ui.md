@@ -70,24 +70,24 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not open | open |  | Cannon usable? | The player opens the aiming screen of a cannon. | `shots = 0` |  | `d2_RunKanoneUI.c:145` |
-| 1 | Cannon usable? | automatic | `!has_scene_object` | Not opened | The cannon has no scene object, so there is nothing to aim with and the screen does not open. |  |  | `d2_RunKanoneUI.c:151` |
-| 2 | Cannon usable? | automatic | `slot_found` | Fading out | The cannon is known; a slot callback is installed, the object selection and UI input are cleared and the fade starts. |  | `gm_SetSlotCallback` `d2_SetOverlayAnimation` `sv_ClearObjectSelection` `ResetDisplayCounters` `d2_ResetUiInputAndBounds` `d2_StartScreenFade` | `d2_RunKanoneUI.c:171` |
-| 3 | Cannon usable? | automatic | `cmd_failed` | Slot record there now? | The slot request could not be queued; the game skips the wait and looks the slot record up again at once. |  | `cm_SendSlotAddNCta` `gm_LookupSlot170ByKey` | `d2_RunKanoneUI.c:157` |
-| 4 | Cannon usable? | automatic |  | Creating slot record | The cannon has no slot record yet, so one is requested. |  | `cm_SendSlotAddNCta` | `d2_RunKanoneUI.c:156` |
-| 5 | Creating slot record | command-done |  | Slot record there now? | The command finished; the slot record is looked up again. |  | `gm_LookupSlot170ByKey` | `d2_RunKanoneUI.c:165` |
-| 6 | Slot record there now? | automatic | `slot_after_cmd` | Fading out | The record was created; the fade starts. |  | `gm_SetSlotCallback` `d2_StartScreenFade` | `d2_RunKanoneUI.c:171` |
-| 7 | Slot record there now? | automatic |  | Not opened | The record could not be created. |  |  | `d2_RunKanoneUI.c:167` |
-| 8 | Fading out | fade-done |  | Aiming | The view becomes a band with 75 pixel bars above and below, the base, three barrel models and the pennant are created, the real cannon is hidden and the controls appear. The model starts at barrel 0; the game restores the last choice for the same cannon. | `barrel = 0` | `d3_SetViewport` `d3_SelectSceneContext` `d3_CreateSceneModelObject` `d2_CreateCannonControls` `d2_UpdateKanoneDialog` `d3_SetObjectVisible` `d3_SetSubtreeVisible` `he_SetGfxInfoEnabledByKey` `d3_UpdateCannonAimMatrices` | `d2_RunKanoneUI.c:220` |
-| 9 | Aiming | busy-start |  | Aiming, input locked | The cannon is marked busy, so the player can look around but not fire, change barrels or leave. The mark is the dword at +4 of its slot record; what sets it is unknown here. |  |  | `d2_RunKanoneUI.c:326` |
-| 10 | Aiming, input locked | busy-end |  | Aiming | The cannon is free again, so the player can fire, change barrels and leave. |  |  | `d2_RunKanoneUI.c:335` |
-| 11 | Aiming | click-barrel-0 |  | Aiming | The single barrel is shown and selected. | `barrel = 0` | `d2_SwitchKanoneMode` | `d2_RunKanoneUI.c:338` |
-| 12 | Aiming | click-barrel-1 |  | Aiming | The double barrel is shown and selected. | `barrel = 1` | `d2_SwitchKanoneMode` | `d2_RunKanoneUI.c:341` |
-| 13 | Aiming | click-barrel-2 |  | Aiming | The triple barrel is shown and selected. | `barrel = 2` | `d2_SwitchKanoneMode` | `d2_RunKanoneUI.c:344` |
-| 14 | Aiming | fire |  | Aiming | The cannon fires and the three hit table entries are reset to -1. | `shots++` | `d2_CheckKanoneFireInput` `d2_FireKanone` | `d2_RunKanoneUI.c:348` |
-| 15 | Aiming | click-exit |  | Fading back | The player leaves with the exit button. |  | `d2_ShowStatusBanner` `d2_StartScreenFade` | `d2_RunKanoneUI.c:328` |
-| 16 | Aiming | right-click |  | Fading back | The player right clicks, which dismisses the dialog. |  | `d2_ShowStatusBanner` `d2_StartScreenFade` | `d2_RunKanoneUI.c:328` |
-| 17 | Fading back | fade-done |  | Closed | Everything created for the cannon view is removed and the town view returns with a fade in. |  | `d2_DestroyForm` `d3_DestroyObject` `d3_SetViewport` `d2_RestoreHudPanels` `d3_SelectSceneContext` `gm_SetSlotCallback` | `d2_RunKanoneUI.c:363` |
+| 0 | Not open | open |  | Cannon usable? | The player opens the aiming screen of a cannon. | `shots = 0` |  | `d2_RunKanoneUI.c:128` |
+| 1 | Cannon usable? | automatic | `!has_scene_object` | Not opened | The cannon has no scene object, so there is nothing to aim with and the screen does not open. |  |  | `d2_RunKanoneUI.c:134` |
+| 2 | Cannon usable? | automatic | `slot_found` | Fading out | The cannon is known; a slot callback is installed, the object selection and UI input are cleared and the fade starts. |  | `gm_SetSlotCallback` `d2_SetOverlayAnimation` `sv_ClearObjectSelection` `ResetDisplayCounters` `d2_ResetUiInputAndBounds` `d2_StartScreenFade` | `d2_RunKanoneUI.c:154` |
+| 3 | Cannon usable? | automatic | `cmd_failed` | Slot record there now? | The slot request could not be queued; the game skips the wait and looks the slot record up again at once. |  | `cm_SendSlotAddNCta` `gm_LookupSlot170ByKey` | `d2_RunKanoneUI.c:140` |
+| 4 | Cannon usable? | automatic |  | Creating slot record | The cannon has no slot record yet, so one is requested. |  | `cm_SendSlotAddNCta` | `d2_RunKanoneUI.c:139` |
+| 5 | Creating slot record | command-done |  | Slot record there now? | The command finished; the slot record is looked up again. |  | `gm_LookupSlot170ByKey` | `d2_RunKanoneUI.c:148` |
+| 6 | Slot record there now? | automatic | `slot_after_cmd` | Fading out | The record was created; the fade starts. |  | `gm_SetSlotCallback` `d2_StartScreenFade` | `d2_RunKanoneUI.c:154` |
+| 7 | Slot record there now? | automatic |  | Not opened | The record could not be created. |  |  | `d2_RunKanoneUI.c:150` |
+| 8 | Fading out | fade-done |  | Aiming | The view becomes a band with 75 pixel bars above and below, the base, three barrel models and the pennant are created, the real cannon is hidden and the controls appear. The model starts at barrel 0; the game restores the last choice for the same cannon. | `barrel = 0` | `d3_SetViewport` `d3_SelectSceneContext` `d3_CreateSceneModelObject` `d2_CreateCannonControls` `d2_UpdateKanoneDialog` `d3_SetObjectVisible` `d3_SetSubtreeVisible` `he_SetGfxInfoEnabledByKey` `d3_UpdateCannonAimMatrices` | `d2_RunKanoneUI.c:203` |
+| 9 | Aiming | busy-start |  | Aiming, input locked | The cannon is marked busy, so the player can look around but not fire, change barrels or leave. The mark is the dword at +4 of its slot record; what sets it is unknown here. |  |  | `d2_RunKanoneUI.c:309` |
+| 10 | Aiming, input locked | busy-end |  | Aiming | The cannon is free again, so the player can fire, change barrels and leave. |  |  | `d2_RunKanoneUI.c:318` |
+| 11 | Aiming | click-barrel-0 |  | Aiming | The single barrel is shown and selected. | `barrel = 0` | `d2_SwitchKanoneMode` | `d2_RunKanoneUI.c:321` |
+| 12 | Aiming | click-barrel-1 |  | Aiming | The double barrel is shown and selected. | `barrel = 1` | `d2_SwitchKanoneMode` | `d2_RunKanoneUI.c:324` |
+| 13 | Aiming | click-barrel-2 |  | Aiming | The triple barrel is shown and selected. | `barrel = 2` | `d2_SwitchKanoneMode` | `d2_RunKanoneUI.c:327` |
+| 14 | Aiming | fire |  | Aiming | The cannon fires and the three hit table entries are reset to -1. | `shots++` | `d2_CheckKanoneFireInput` `d2_FireKanone` | `d2_RunKanoneUI.c:331` |
+| 15 | Aiming | click-exit |  | Fading back | The player leaves with the exit button. |  | `d2_ShowStatusBanner` `d2_StartScreenFade` | `d2_RunKanoneUI.c:311` |
+| 16 | Aiming | right-click |  | Fading back | The player right clicks, which dismisses the dialog. |  | `d2_ShowStatusBanner` `d2_StartScreenFade` | `d2_RunKanoneUI.c:311` |
+| 17 | Fading back | fade-done |  | Closed | Everything created for the cannon view is removed and the town view returns with a fade in. |  | `d2_DestroyForm` `d3_DestroyObject` `d3_SetViewport` `d2_RestoreHudPanels` `d3_SelectSceneContext` `gm_SetSlotCallback` | `d2_RunKanoneUI.c:346` |
 
 ## Events
 

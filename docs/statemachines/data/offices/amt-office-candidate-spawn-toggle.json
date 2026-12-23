@@ -71,7 +71,7 @@
         "passed = 0"
       ],
       "doc": "The first candidate of the session gets a random 0 and the next one will get 1.",
-      "src": "aemter.c:2870"
+      "src": "aemter.c:2865"
     },
     {
       "from": "unseeded",
@@ -81,7 +81,7 @@
         "passed = 1"
       ],
       "doc": "The first candidate of the session gets a random 1 and the next one will get 0.",
-      "src": "aemter.c:2870"
+      "src": "aemter.c:2865"
     },
     {
       "from": "zero",
@@ -91,7 +91,7 @@
         "passed = 0"
       ],
       "doc": "This candidate gets 0 and the value flips for the next one.",
-      "src": "aemter.c:2886"
+      "src": "aemter.c:2881"
     },
     {
       "from": "one",
@@ -101,7 +101,7 @@
         "passed = 1"
       ],
       "doc": "This candidate gets 1 and the value flips for the next one.",
-      "src": "aemter.c:2886"
+      "src": "aemter.c:2881"
     }
   ],
   "notes": [

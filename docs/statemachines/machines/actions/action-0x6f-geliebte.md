@@ -134,7 +134,7 @@ stateDiagram-v2
 | `days` | internal | int | 0 | 0.. | f_b4 (+0xb4): days the relationship has lasted. |
 | `upkeep_days` | output | int | 0 |  | Number of days on which the affair has cost action points (f_b8 per day, set to 2 at creation). |
 | `favor_penalty` | output | int | 0 |  | Favor change applied to the lover toward the owner by cm_RequestCopyEntityData when the affair ends. |
-| `creator` | input | bool | 1 |  | flags & 2 (+0x78): this peer created the action. Set only on the peer that issued the create request. Requesters put bit 2 in the request (for example amt_SendAction0x45.c:51); cm_ExCreateEvent.c:38-41 replaces it by bit 4 (replica) on a networked client that runs the create command without a status cell, and cm_ExecCommand passes a status cell only for commands this client queued itself (cm_IsQueuedCommandComplete.c:149-154). Without a network socket (cm_ExCreateEvent.c:29) the bit stays as requested. he_AbortActionIfFlag2 sends the end of the affair only when it is set. |
+| `creator` | input | bool | 1 |  | flags & 2 (+0x78): this peer created the action. Set only on the peer that issued the create request. Requesters put bit 2 in the request (for example amt_SendAction0x45.c:51); cm_ExCreateEvent.c:38-41 replaces it by bit 4 (replica) on a networked client that runs the create command without a status cell, and cm_ExecCommand passes a status cell only for commands this client queued itself (cm_IsQueuedCommandComplete.c:142-147). Without a network socket (cm_ExCreateEvent.c:29) the bit stays as requested. he_AbortActionIfFlag2 sends the end of the affair only when it is set. |
 
 ## Sources
 

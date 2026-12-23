@@ -53,7 +53,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `init` | nt_InitBroadcastSocket(0x3039) | Called when the client started the local server (main_RunGameLoop.c:270). |
+| `init` | nt_InitBroadcastSocket(0x3039) | Called when the client started the local server (main_RunGameLoop.c:277). |
 | `send` | nt_SendBroadcast(buf, len) | he_BroadcastLeaderboard sends a header record and one record per ranked dynasty (he_BroadcastLeaderboard.c:64). |
 | `close` | nt_CloseBroadcastSocket() | Called at game shutdown (gm_ShutdownGameRuntime.c:141). |
 

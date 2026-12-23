@@ -119,7 +119,7 @@
       "actions": [
         "ret = 1"
       ],
-      "doc": "Type 7 nodes report complete but cm_ExecCommand never runs them (cm_IsQueuedCommandComplete.c:134).",
+      "doc": "Type 7 nodes report complete but cm_ExecCommand never runs them (cm_IsQueuedCommandComplete.c:127).",
       "src": "cm_IsQueuedCommandComplete.c:16"
     },
     {

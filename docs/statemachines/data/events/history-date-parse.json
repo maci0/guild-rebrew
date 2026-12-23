@@ -134,7 +134,7 @@
       "guard": "!enabled || !label_ok",
       "returns": "0",
       "doc": "No history text is loaded, or the label is missing or too long.",
-      "src": "hst_ParseDate.c:165"
+      "src": "hst_ParseDate.c:146"
     },
     {
       "from": "check",
@@ -142,13 +142,13 @@
       "guard": "length != 10",
       "returns": "0",
       "doc": "The label is ordinary text. The message 'Label is not a <<DATE>>' is formatted but not shown anywhere.",
-      "src": "hst_ParseDate.c:364"
+      "src": "hst_ParseDate.c:340"
     },
     {
       "from": "check",
       "to": "output",
       "doc": "Day, month and year are cut out of the label at positions 0, 3 and 6; 0x578 is the year 1400.",
-      "src": "hst_ParseDate.c:202"
+      "src": "hst_ParseDate.c:183"
     },
     {
       "from": "output",
@@ -158,7 +158,7 @@
         "style = 3"
       ],
       "doc": "The caller wants the label unchanged, to compare it with another date.",
-      "src": "hst_ParseDate.c:203"
+      "src": "hst_ParseDate.c:184"
     },
     {
       "from": "output",
@@ -168,7 +168,7 @@
         "style = 4"
       ],
       "doc": "The caller only needs the year.",
-      "src": "hst_ParseDate.c:248"
+      "src": "hst_ParseDate.c:229"
     },
     {
       "from": "output",
@@ -181,7 +181,7 @@
         "io_FormatTextBuffer"
       ],
       "doc": "Only the year is known: the line reads town name and year.",
-      "src": "hst_ParseDate.c:253"
+      "src": "hst_ParseDate.c:232"
     },
     {
       "from": "output",
@@ -194,7 +194,7 @@
         "io_FormatTextBuffer"
       ],
       "doc": "The day is unknown: the line reads town name, month name and year.",
-      "src": "hst_ParseDate.c:261"
+      "src": "hst_ParseDate.c:237"
     },
     {
       "from": "output",
@@ -206,7 +206,7 @@
         "io_FormatTextBuffer"
       ],
       "doc": "The full date is known and is written with the town name in front.",
-      "src": "hst_ParseDate.c:270"
+      "src": "hst_ParseDate.c:246"
     },
     {
       "from": "remember",
@@ -217,14 +217,14 @@
       ],
       "returns": "1",
       "doc": "The date becomes the key of the current event for the KOMMENTARE (commentary) command.",
-      "src": "hst_ParseDate.c:279"
+      "src": "hst_ParseDate.c:255"
     },
     {
       "from": "remember",
       "to": "done",
       "returns": "1",
       "doc": "The date is only used by the caller.",
-      "src": "hst_ParseDate.c:362"
+      "src": "hst_ParseDate.c:338"
     }
   ],
   "notes": [

@@ -174,7 +174,7 @@
       "actions": [
         "pending--"
       ],
-      "src": "cm_IsQueuedCommandComplete.c:155",
+      "src": "cm_IsQueuedCommandComplete.c:148",
       "doc": "One command of the batch came back and was applied."
     },
     {
@@ -186,7 +186,7 @@
         "pending--",
         "failed = 1"
       ],
-      "src": "cm_IsQueuedCommandComplete.c:156",
+      "src": "cm_IsQueuedCommandComplete.c:149",
       "doc": "One command of the batch came back refused."
     },
     {

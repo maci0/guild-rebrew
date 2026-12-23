@@ -181,14 +181,14 @@
         "outcome = 0"
       ],
       "doc": "The review of one guild starts.",
-      "src": "aemter.c:4010"
+      "src": "aemter.c:3997"
     },
     {
       "from": "params",
       "to": "done",
       "guard": "kind < 0x1e || kind > 0x21",
       "doc": "The office is not that of a guild master, so there is nothing to choose.",
-      "src": "aemter.c:4039"
+      "src": "aemter.c:4026"
     },
     {
       "from": "params",
@@ -203,21 +203,21 @@
         "gm_FindNextFilteredEntity"
       ],
       "doc": "The trade, guild house type and profession range of the guild are chosen from its office role.",
-      "src": "aemter.c:4010"
+      "src": "aemter.c:3997"
     },
     {
       "from": "count",
       "to": "done",
       "guard": "!any_building",
       "doc": "The town has no workshop of this trade, so there is no guild.",
-      "src": "aemter.c:4045"
+      "src": "aemter.c:4032"
     },
     {
       "from": "count",
       "to": "done",
       "guard": "total < 3 || candidates == 0",
       "doc": "Fewer than three workshops or no owner of the right profession: the guild is too small for a master.",
-      "src": "aemter.c:4069"
+      "src": "aemter.c:4056"
     },
     {
       "from": "count",
@@ -226,21 +226,21 @@
         "gm_StartFilteredEntitySearch"
       ],
       "doc": "The guild is large enough. Its guild house is looked for.",
-      "src": "aemter.c:4070"
+      "src": "aemter.c:4057"
     },
     {
       "from": "house",
       "to": "build",
       "guard": "guild_house == 0",
       "doc": "No guild house stands yet, so one is ordered before a master can be named.",
-      "src": "aemter.c:4071"
+      "src": "aemter.c:4058"
     },
     {
       "from": "house",
       "to": "done",
       "guard": "guild_house == 2",
       "doc": "The guild house exists but is still under construction, so no master is named.",
-      "src": "aemter.c:4117"
+      "src": "aemter.c:4104"
     },
     {
       "from": "house",
@@ -249,7 +249,7 @@
         "gm_CalcPersonWealth"
       ],
       "doc": "The guild house stands. The master is chosen by wealth.",
-      "src": "aemter.c:4119"
+      "src": "aemter.c:4106"
     },
     {
       "from": "build",
@@ -264,7 +264,7 @@
         "cm_SendCopyEntityData"
       ],
       "doc": "A random unused plot is taken, falling back to the first nonzero entry. A message of type 0xd asks to build the prototype for the city character at the plot position and yaw.",
-      "src": "aemter.c:4110"
+      "src": "aemter.c:4097"
     },
     {
       "from": "build",
@@ -276,7 +276,7 @@
         "ReportClientMessage"
       ],
       "doc": "Text: amt_calc_zuenfte(): could not find a free place...",
-      "src": "aemter.c:4113"
+      "src": "aemter.c:4100"
     },
     {
       "from": "select",
@@ -291,7 +291,7 @@
         "amt_NotifyOfficeAppointed"
       ],
       "doc": "A richer member replaces the current guild master. Players are told who lost and who got the office.",
-      "src": "aemter.c:4149"
+      "src": "aemter.c:4136"
     },
     {
       "from": "select",
@@ -305,13 +305,13 @@
         "amt_NotifyOfficeAppointed"
       ],
       "doc": "The seat was empty and the richest member becomes guild master. Players are told.",
-      "src": "aemter.c:4154"
+      "src": "aemter.c:4141"
     },
     {
       "from": "select",
       "to": "done",
       "doc": "The current guild master is still the richest member, so nothing changes.",
-      "src": "aemter.c:4147"
+      "src": "aemter.c:4134"
     }
   ],
   "notes": [

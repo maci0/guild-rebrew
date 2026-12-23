@@ -77,7 +77,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `call` | nt_ListenForServerAnnouncements(0x3039, 3000, hosts, 8) | The server browser refreshes its list (d2_ShowServerBrowser.c:190). |
+| `call` | nt_ListenForServerAnnouncements(0x3039, 3000, hosts, 8) | The server browser refreshes its list (d2_ShowServerBrowser.c:198). |
 | `poll` | recvfrom returns | One pass of the listen loop. |
 | `timeout` | 3000 ms passed | timeGetTime() - startTick reached the timeout. |
 

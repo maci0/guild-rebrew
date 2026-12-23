@@ -50,7 +50,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Queued, not yet checked | check | `type == 7 \|\| next_tick == 0` | Complete, no chain | Type 7 nodes report complete but cm_ExecCommand never runs them (cm_IsQueuedCommandComplete.c:134). | `ret = 1` |  | `cm_IsQueuedCommandComplete.c:16` |
+| 0 | Queued, not yet checked | check | `type == 7 \|\| next_tick == 0` | Complete, no chain | Type 7 nodes report complete but cm_ExecCommand never runs them (cm_IsQueuedCommandComplete.c:127). | `ret = 1` |  | `cm_IsQueuedCommandComplete.c:16` |
 | 1 | Queued, not yet checked | check | `present < needed` | Chain incomplete | First fragment missing, or a later link missing (cm_IsQueuedCommandComplete.c:40). | `ret = 0` |  | `cm_IsQueuedCommandComplete.c:27` |
 | 2 | Queued, not yet checked | check |  | Complete, chain present | All pieces are already there on the first look. | `ret = 1` |  | `cm_IsQueuedCommandComplete.c:44` |
 | 3 | Queued, not yet checked | fragment |  | Queued, not yet checked | Another piece of the attachment arrives from the network. | `present++` |  | `cm_EnqueueCommand.c:29` |

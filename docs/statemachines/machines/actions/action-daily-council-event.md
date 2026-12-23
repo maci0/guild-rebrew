@@ -84,7 +84,7 @@ stateDiagram-v2
 | `cmd_done` | input | bool | 1 |  | pending_command_id (+0x84) is -1 or cm_GetCommandStatus(pending_command_id) != 0. |
 | `search_arg` | internal | int | 27 |  | +0xb0: argument of amt_FindOfficeWantingApplicants. Every writer in these two functions stores 0x1b. |
 | `office_found` | input | bool | 1 |  | amt_FindOfficeWantingApplicants(+0xb0) returned a nonzero office (stored at +0xac). |
-| `second_candidate` | input | bool | 1 |  | gm_RandomMod(3) != 0: a second candidate is spawned. amt_SpawnOfficeCandidate returns -1 instead of a command id when amt_GetRankLimits fails (aemter.c:2866); the slot then counts as resolved, which the model ignores (slot1 = 1 always). |
+| `second_candidate` | input | bool | 1 |  | gm_RandomMod(3) != 0: a second candidate is spawned. amt_SpawnOfficeCandidate returns -1 instead of a command id when amt_GetRankLimits fails (aemter.c:2861); the slot then counts as resolved, which the model ignores (slot1 = 1 always). |
 | `status1` | input | int | 1 | 0 = pending, 1 = done, 2 = failed | cm_GetCommandStatus of the first spawn command (+0xb4). |
 | `status2` | input | int | 1 | 0 = pending, 1 = done, 2 = failed | cm_GetCommandStatus of the second spawn command (+0xb8). |
 | `slot1` | internal | bool | 0 |  | +0xb4 != -1: first spawn command outstanding. |

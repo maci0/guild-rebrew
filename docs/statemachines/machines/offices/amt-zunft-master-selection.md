@@ -59,20 +59,20 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | run |  | Parameters by role | The review of one guild starts. | `outcome = 0` |  | `aemter.c:4010` |
-| 1 | Parameters by role | automatic | `kind < 0x1e \|\| kind > 0x21` | Done | The office is not that of a guild master, so there is nothing to choose. |  |  | `aemter.c:4039` |
-| 2 | Parameters by role | automatic |  | Count buildings and candidates | The trade, guild house type and profession range of the guild are chosen from its office role. | `trade_category = kind == 0x1e ? 0xe : (kind == 0x1f ? 0x12 : (kind == 0x20 ? 0x14 : 0x15))`<br>`house_category = kind - 7`<br>`house_proto = kind == 0x1e ? 0x38 : (kind == 0x1f ? 0x3b : (kind == 0x20 ? 0x3e : 0x41))` | `gm_StartFilteredEntitySearch` `gm_FindNextFilteredEntity` | `aemter.c:4010` |
-| 3 | Count buildings and candidates | automatic | `!any_building` | Done | The town has no workshop of this trade, so there is no guild. |  |  | `aemter.c:4045` |
-| 4 | Count buildings and candidates | automatic | `total < 3 \|\| candidates == 0` | Done | Fewer than three workshops or no owner of the right profession: the guild is too small for a master. |  |  | `aemter.c:4069` |
-| 5 | Count buildings and candidates | automatic |  | Guild house | The guild is large enough. Its guild house is looked for. |  | `gm_StartFilteredEntitySearch` | `aemter.c:4070` |
-| 6 | Guild house | automatic | `guild_house == 0` | Order guild house | No guild house stands yet, so one is ordered before a master can be named. |  |  | `aemter.c:4071` |
-| 7 | Guild house | automatic | `guild_house == 2` | Done | The guild house exists but is still under construction, so no master is named. |  |  | `aemter.c:4117` |
-| 8 | Guild house | automatic |  | Compare wealth | The guild house stands. The master is chosen by wealth. |  | `gm_CalcPersonWealth` | `aemter.c:4119` |
-| 9 | Order guild house | automatic | `plot_found` | Done | A random unused plot is taken, falling back to the first nonzero entry. A message of type 0xd asks to build the prototype for the city character at the plot position and yaw. | `outcome = 1` | `lc_GetBauplatzPrefix` `d3_CollectUnusedSceneObjects` `cm_SendCopyEntityData` | `aemter.c:4110` |
-| 10 | Order guild house | automatic |  | Done | Text: amt_calc_zuenfte(): could not find a free place... | `outcome = 2` | `ReportClientMessage` | `aemter.c:4113` |
-| 11 | Compare wealth | automatic | `richer_candidate && has_master` | Done | A richer member replaces the current guild master. Players are told who lost and who got the office. | `outcome = 3` | `amt_SendOfficeCommand` `amt_NotifyOfficeLost` `amt_NotifyOfficeAppointed` | `aemter.c:4149` |
-| 12 | Compare wealth | automatic | `richer_candidate` | Done | The seat was empty and the richest member becomes guild master. Players are told. | `outcome = 3` | `amt_SendOfficeCommand` `amt_NotifyOfficeAppointed` | `aemter.c:4154` |
-| 13 | Compare wealth | automatic |  | Done | The current guild master is still the richest member, so nothing changes. |  |  | `aemter.c:4147` |
+| 0 | Idle | run |  | Parameters by role | The review of one guild starts. | `outcome = 0` |  | `aemter.c:3997` |
+| 1 | Parameters by role | automatic | `kind < 0x1e \|\| kind > 0x21` | Done | The office is not that of a guild master, so there is nothing to choose. |  |  | `aemter.c:4026` |
+| 2 | Parameters by role | automatic |  | Count buildings and candidates | The trade, guild house type and profession range of the guild are chosen from its office role. | `trade_category = kind == 0x1e ? 0xe : (kind == 0x1f ? 0x12 : (kind == 0x20 ? 0x14 : 0x15))`<br>`house_category = kind - 7`<br>`house_proto = kind == 0x1e ? 0x38 : (kind == 0x1f ? 0x3b : (kind == 0x20 ? 0x3e : 0x41))` | `gm_StartFilteredEntitySearch` `gm_FindNextFilteredEntity` | `aemter.c:3997` |
+| 3 | Count buildings and candidates | automatic | `!any_building` | Done | The town has no workshop of this trade, so there is no guild. |  |  | `aemter.c:4032` |
+| 4 | Count buildings and candidates | automatic | `total < 3 \|\| candidates == 0` | Done | Fewer than three workshops or no owner of the right profession: the guild is too small for a master. |  |  | `aemter.c:4056` |
+| 5 | Count buildings and candidates | automatic |  | Guild house | The guild is large enough. Its guild house is looked for. |  | `gm_StartFilteredEntitySearch` | `aemter.c:4057` |
+| 6 | Guild house | automatic | `guild_house == 0` | Order guild house | No guild house stands yet, so one is ordered before a master can be named. |  |  | `aemter.c:4058` |
+| 7 | Guild house | automatic | `guild_house == 2` | Done | The guild house exists but is still under construction, so no master is named. |  |  | `aemter.c:4104` |
+| 8 | Guild house | automatic |  | Compare wealth | The guild house stands. The master is chosen by wealth. |  | `gm_CalcPersonWealth` | `aemter.c:4106` |
+| 9 | Order guild house | automatic | `plot_found` | Done | A random unused plot is taken, falling back to the first nonzero entry. A message of type 0xd asks to build the prototype for the city character at the plot position and yaw. | `outcome = 1` | `lc_GetBauplatzPrefix` `d3_CollectUnusedSceneObjects` `cm_SendCopyEntityData` | `aemter.c:4097` |
+| 10 | Order guild house | automatic |  | Done | Text: amt_calc_zuenfte(): could not find a free place... | `outcome = 2` | `ReportClientMessage` | `aemter.c:4100` |
+| 11 | Compare wealth | automatic | `richer_candidate && has_master` | Done | A richer member replaces the current guild master. Players are told who lost and who got the office. | `outcome = 3` | `amt_SendOfficeCommand` `amt_NotifyOfficeLost` `amt_NotifyOfficeAppointed` | `aemter.c:4136` |
+| 12 | Compare wealth | automatic | `richer_candidate` | Done | The seat was empty and the richest member becomes guild master. Players are told. | `outcome = 3` | `amt_SendOfficeCommand` `amt_NotifyOfficeAppointed` | `aemter.c:4141` |
+| 13 | Compare wealth | automatic |  | Done | The current guild master is still the richest member, so nothing changes. |  |  | `aemter.c:4134` |
 
 ## Events
 
