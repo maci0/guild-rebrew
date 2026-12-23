@@ -155,7 +155,7 @@
       "to": "s1",
       "event": "step",
       "guard": "abort || !owner_ok",
-      "src": "he_RunTaschendieb.c:99",
+      "src": "he_RunTaschendieb.c:97",
       "doc": "The order was aborted or the building's owner no longer exists: the round ends at once."
     },
     {
@@ -164,7 +164,7 @@
       "event": "step",
       "guard": "!thief_found",
       "doc": "Cursor reached 6 without a thief: it is reset to 0 and the call returns before the time check and without moving the due time. If none of the six actor ids resolves any more, every call ends here, so the round never reaches state 1; only an abort (-2) or a missing owner ends it.",
-      "src": "he_RunTaschendieb.c:83"
+      "src": "he_RunTaschendieb.c:81"
     },
     {
       "from": "s0",
@@ -174,7 +174,7 @@
       "calls": [
         "gm_AddTime"
       ],
-      "src": "he_RunTaschendieb.c:93",
+      "src": "he_RunTaschendieb.c:91",
       "doc": "Eight game hours (0x1e0 minutes) of roaming are over: time to go home and count the loot."
     },
     {
@@ -198,7 +198,7 @@
         "gm_AddTime"
       ],
       "doc": "If the thief is idle and has a previous target: up to 0x20 random slots are tried for a victim. A victim whose skill byte +0x82 exceeds the thief's by more than a roll below 0x7e notices the attempt (text 0x19f3), otherwise the amount is taken from it and goes to nobody (cm_RequestTransferCurrencyNoKill with destination -1; text 0x19f2). Only a victim of slot kind 6 or 7 gets the text. The attempt counter drops even when no victim was found in the 0x20 tries. The thief then walks to a random building of type 10, 5, 7, 0x16 or 0xf.",
-      "src": "he_RunTaschendieb.c:146"
+      "src": "he_RunTaschendieb.c:144"
     },
     {
       "from": "s0",
@@ -212,7 +212,7 @@
         "gm_AddTime"
       ],
       "doc": "No attempts left, or first walk of this thief: only the walk to the next building.",
-      "src": "he_RunTaschendieb.c:214"
+      "src": "he_RunTaschendieb.c:212"
     },
     {
       "from": "s1",
@@ -237,7 +237,7 @@
         "he_FreeAction"
       ],
       "doc": "Each thief rolls 3 to 6 takes, walks home and is released. The sum, raised by building tech effect 1, goes to the owner and is added to the building field +0x4d. For a human owner (state 6) it is also added to field +0x18 of his entity table entry, and he gets text 0x19f4 unless gm_FindBuildingOwner returns a record with bit 0x01 at +0x1b4 set.",
-      "src": "he_RunTaschendieb.c:301"
+      "src": "he_RunTaschendieb.c:299"
     },
     {
       "from": "s1",
@@ -245,7 +245,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunTaschendieb.c:301",
+      "src": "he_RunTaschendieb.c:299",
       "doc": "Building or owner is gone: the record is released without paying anything out."
     }
   ],

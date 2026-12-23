@@ -141,21 +141,21 @@
         "d2_CenterDialogWindows"
       ],
       "doc": "The player picked an office building in the chamber overview. The card grid frame is loaded and centered.",
-      "src": "d2_RunAmtCandidatesDialog.c:77"
+      "src": "d2_RunAmtCandidatesDialog.c:74"
     },
     {
       "from": "rebuild",
       "to": "closed",
       "guard": "!((office > 0 && office < 7) || office == 8 || office == 7)",
       "doc": "The office group number is not one the game knows (1 to 8). Nothing is shown.",
-      "src": "d2_RunAmtCandidatesDialog.c:118"
+      "src": "d2_RunAmtCandidatesDialog.c:115"
     },
     {
       "from": "rebuild",
       "to": "closed",
       "guard": "candidate_count == 0",
       "doc": "Nobody holds or applies for an office in this group. Nothing is shown.",
-      "src": "d2_RunAmtCandidatesDialog.c:121"
+      "src": "d2_RunAmtCandidatesDialog.c:118"
     },
     {
       "from": "rebuild",
@@ -173,7 +173,7 @@
         "d2_DrawPersonCardGrid"
       ],
       "doc": "The cards are filled with the current holders and candidates and their status lines.",
-      "src": "d2_RunAmtCandidatesDialog.c:223"
+      "src": "d2_RunAmtCandidatesDialog.c:220"
     },
     {
       "from": "shown",
@@ -185,7 +185,7 @@
         "refresh = 1"
       ],
       "doc": "The player holds the right button on a card. The grid is redrawn to show how that person stands towards the others.",
-      "src": "d2_RunAmtCandidatesDialog.c:239"
+      "src": "d2_RunAmtCandidatesDialog.c:236"
     },
     {
       "from": "shown",
@@ -197,7 +197,7 @@
         "refresh = 1"
       ],
       "doc": "The player lets go of the right button. The grid switches back to the player's own point of view.",
-      "src": "d2_RunAmtCandidatesDialog.c:253"
+      "src": "d2_RunAmtCandidatesDialog.c:250"
     },
     {
       "from": "shown",
@@ -208,7 +208,7 @@
         "d2_ShowAmtInfo"
       ],
       "doc": "The player clicks a card's info element. The grid is hidden and the office info dialog for that seat opens.",
-      "src": "d2_RunAmtCandidatesDialog.c:267"
+      "src": "d2_RunAmtCandidatesDialog.c:264"
     },
     {
       "from": "info",
@@ -221,7 +221,7 @@
         "d2_SetFormVisibility"
       ],
       "doc": "The office info dialog closed. The grid is shown again and refreshed.",
-      "src": "d2_RunAmtCandidatesDialog.c:278"
+      "src": "d2_RunAmtCandidatesDialog.c:275"
     },
     {
       "from": "shown",
@@ -231,7 +231,7 @@
         "refresh = 1"
       ],
       "doc": "The player clicked something else in the grid. The grid is refreshed.",
-      "src": "d2_RunAmtCandidatesDialog.c:278"
+      "src": "d2_RunAmtCandidatesDialog.c:275"
     },
     {
       "from": "shown",
@@ -241,7 +241,7 @@
         "close_requested = 1"
       ],
       "doc": "The player right-clicks to dismiss the dialog. It closes at the end of this frame.",
-      "src": "d2_RunAmtCandidatesDialog.c:225"
+      "src": "d2_RunAmtCandidatesDialog.c:222"
     },
     {
       "from": "shown",
@@ -251,7 +251,7 @@
         "d2_DestroyForm"
       ],
       "doc": "The card grid is removed and the chamber overview comes back.",
-      "src": "d2_RunAmtCandidatesDialog.c:282"
+      "src": "d2_RunAmtCandidatesDialog.c:279"
     }
   ],
   "notes": [

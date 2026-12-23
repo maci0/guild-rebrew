@@ -44,10 +44,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | run | `o1_kind == 1 && o2_kind == 0x12 && amount_positive && resolved` | Money moved to the guild | The character pays into the guild fund. | `ret = 0x39`<br>`msg = 0`<br>returns `0x39` | `cm_RequestMoveCredits` | `ai_RunUpgradeZunft.c:28` |
-| 1 | any state | run | `o1_kind == 1 && o2_kind == 0x12 && amount_positive` | Rejected | The character keeps its donation, because the guild fund named in the order no longer exists. | `ret = 0`<br>returns `0` |  | `ai_RunUpgradeZunft.c:31` |
-| 2 | any state | run | `o1_kind == 4 && o2_kind == 1 && resolved` | Guild house upgrade ordered | The guild house is extended. | `ret = 0x39`<br>`msg = 0x1e`<br>returns `0x39` | `gm_GetTypeProductValue` `cm_SendLogAction` `cm_RequestMoveCredits` `cm_SendCopyEntityData` `cm_SendTraceEnd` | `ai_RunUpgradeZunft.c:41` |
-| 3 | any state | run |  | Rejected | The orders fit neither case or an object is gone. | `ret = 0`<br>returns `0` |  | `ai_RunUpgradeZunft.c:71` |
+| 0 | any state | run | `o1_kind == 1 && o2_kind == 0x12 && amount_positive && resolved` | Money moved to the guild | The character pays into the guild fund. | `ret = 0x39`<br>`msg = 0`<br>returns `0x39` | `cm_RequestMoveCredits` | `ai_RunUpgradeZunft.c:27` |
+| 1 | any state | run | `o1_kind == 1 && o2_kind == 0x12 && amount_positive` | Rejected | The character keeps its donation, because the guild fund named in the order no longer exists. | `ret = 0`<br>returns `0` |  | `ai_RunUpgradeZunft.c:30` |
+| 2 | any state | run | `o1_kind == 4 && o2_kind == 1 && resolved` | Guild house upgrade ordered | The guild house is extended. | `ret = 0x39`<br>`msg = 0x1e`<br>returns `0x39` | `gm_GetTypeProductValue` `cm_SendLogAction` `cm_RequestMoveCredits` `cm_SendCopyEntityData` `cm_SendTraceEnd` | `ai_RunUpgradeZunft.c:40` |
+| 3 | any state | run |  | Rejected | The orders fit neither case or an object is gone. | `ret = 0`<br>returns `0` |  | `ai_RunUpgradeZunft.c:70` |
 
 ## Events
 
@@ -61,7 +61,7 @@ stateDiagram-v2
 | --- | --- | --- | ---: | --- | --- |
 | `o1_kind` | input | int | 1 | 0..32 | Kind of the first order: 1 a fund record, 4 the guild building. |
 | `o2_kind` | input | int | 18 | 0..32 | Kind of the second order: 0x12 an amount, 1 a fund record. |
-| `amount_positive` | input | bool | 1 |  | The amount in the second order is nonzero. The compare is unsigned (ai_RunUpgradeZunft.c:28), so a negative amount also passes. |
+| `amount_positive` | input | bool | 1 |  | The amount in the second order is nonzero. The compare is unsigned (ai_RunUpgradeZunft.c:27), so a negative amount also passes. |
 | `resolved` | input | bool | 1 |  | Every object named in the orders resolves. |
 | `msg` | output | int | 0 |  | Kind byte (+4) of the action message sent with cm_SendCopyEntityData, 0 when none was sent. |
 | `ret` | output | int | 0 |  | Value returned to ai_RunSelectedMethod: the id of the method that was executed, or 0 when nothing was done. |

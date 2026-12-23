@@ -38,10 +38,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Bit clear | call | `hour % 2 == 1` | Bit set | Odd hour and bit clear: the bit is set. Every object of prototype kind 0x1d owned by the building that is on no trade action (0x0b) or action 0x0f of the owner and resolves to a foreign building is sent as a kind 0x0f message with the object, that building and the home building. | `checked = 1` |  | `ai_MeisterCollectTrans.c:73` |
-| 1 | Bit set | call | `hour % 2 == 1` | Bit set | Odd hour and bit set: the routine returns at once. | `checked = 0` |  | `ai_MeisterCollectTrans.c:70` |
-| 2 | Bit clear | call |  | Bit clear | Even hour: the bit is cleared. | `checked = 0` |  | `ai_MeisterCollectTrans.c:281` |
-| 3 | Bit set | call |  | Bit clear | Even hour: the latch is released so that the next odd hour checks again. | `checked = 0` |  | `ai_MeisterCollectTrans.c:281` |
+| 0 | Bit clear | call | `hour % 2 == 1` | Bit set | Odd hour and bit clear: the bit is set. Every object of prototype kind 0x1d owned by the building that is on no trade action (0x0b) or action 0x0f of the owner and resolves to a foreign building is sent as a kind 0x0f message with the object, that building and the home building. | `checked = 1` |  | `ai_MeisterCollectTrans.c:69` |
+| 1 | Bit set | call | `hour % 2 == 1` | Bit set | Odd hour and bit set: the routine returns at once. | `checked = 0` |  | `ai_MeisterCollectTrans.c:66` |
+| 2 | Bit clear | call |  | Bit clear | Even hour: the bit is cleared. | `checked = 0` |  | `ai_MeisterCollectTrans.c:277` |
+| 3 | Bit set | call |  | Bit clear | Even hour: the latch is released so that the next odd hour checks again. | `checked = 0` |  | `ai_MeisterCollectTrans.c:277` |
 
 ## Events
 

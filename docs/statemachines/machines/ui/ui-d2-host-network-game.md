@@ -47,11 +47,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Main menu | host |  | Choose player count | The player chose to host a network game. |  | `d2_ChoosePlayerCount` | `d2_HostNetworkGame.c:46` |
-| 1 | Choose player count | closed | `count_ok` | Choose city and character | The player count was confirmed. |  | `d2_ClearBackdropResource` `d2_RunChooseCityDialog` | `d2_HostNetworkGame.c:48` |
-| 2 | Choose player count | closed |  | Back to the menu | The player count dialog was cancelled. | `ret = 0` | `d2_ClearSurface` `d2_SetBackdropResource` | `d2_HostNetworkGame.c:74` |
-| 3 | Choose city and character | closed | `city_ok` | Session prepared | City and character were confirmed. The host address is set to 127.0.0.1, client mode flag 0x10 (hosting) is set and the 3D viewport is restored. | `ret = 1` | `d3_SetViewport` | `d2_HostNetworkGame.c:49` |
-| 4 | Choose city and character | closed |  | Back to the menu | The city choice was cancelled. | `ret = 0` | `d2_ClearSurface` `d2_SetBackdropResource` | `d2_HostNetworkGame.c:74` |
+| 0 | Main menu | host |  | Choose player count | The player chose to host a network game. |  | `d2_ChoosePlayerCount` | `d2_HostNetworkGame.c:51` |
+| 1 | Choose player count | closed | `count_ok` | Choose city and character | The player count was confirmed. |  | `d2_ClearBackdropResource` `d2_RunChooseCityDialog` | `d2_HostNetworkGame.c:53` |
+| 2 | Choose player count | closed |  | Back to the menu | The player count dialog was cancelled. | `ret = 0` | `d2_ClearSurface` `d2_SetBackdropResource` | `d2_HostNetworkGame.c:79` |
+| 3 | Choose city and character | closed | `city_ok` | Session prepared | City and character were confirmed. The host address is set to 127.0.0.1, client mode flag 0x10 (hosting) is set and the 3D viewport is restored. | `ret = 1` | `d3_SetViewport` | `d2_HostNetworkGame.c:54` |
+| 4 | Choose city and character | closed |  | Back to the menu | The city choice was cancelled. | `ret = 0` | `d2_ClearSurface` `d2_SetBackdropResource` | `d2_HostNetworkGame.c:79` |
 
 ## Events
 

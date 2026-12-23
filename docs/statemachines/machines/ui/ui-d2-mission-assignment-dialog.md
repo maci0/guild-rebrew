@@ -41,10 +41,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter |  | Dialog loop | Text id is spec +8 plus 1. Buttons are texts 0x7d and 0x7e. | `result = 0`<br>`close_requested = 0`<br>`voice_stopped = 0` | `gm_LookupMissionSpec` `d2_LoadForm` `d2_CenterDialogWindows` `d2_SetForm` `io_AppendText` `d3snd_PlaySoundEffect` | `d2_RunMissionAssignmentDialog.c:30` |
-| 1 | Dialog loop | accept |  | Dialog loop | The player accepts the mission order. | `result = 1`<br>`close_requested = 1` |  | `d2_RunMissionAssignmentDialog.c:46` |
-| 2 | Dialog loop | decline |  | Dialog loop | The player refuses the mission order. | `close_requested = 1` |  | `d2_RunMissionAssignmentDialog.c:43` |
-| 3 | Dialog loop | frame | `close_requested` | Closed | The sheet is removed. If the spoken briefing is still playing it is faded out. | `voice_stopped = voice_playing` | `d2_DestroyForm` `sb_CheckVoicePlaying` `sb_StopVoice` | `d2_RunMissionAssignmentDialog.c:52` |
+| 0 | Not running | enter |  | Dialog loop | Text id is spec +8 plus 1. Buttons are texts 0x7d and 0x7e. | `result = 0`<br>`close_requested = 0`<br>`voice_stopped = 0` | `gm_LookupMissionSpec` `d2_LoadForm` `d2_CenterDialogWindows` `d2_SetForm` `io_AppendText` `d3snd_PlaySoundEffect` | `d2_RunMissionAssignmentDialog.c:29` |
+| 1 | Dialog loop | accept |  | Dialog loop | The player accepts the mission order. | `result = 1`<br>`close_requested = 1` |  | `d2_RunMissionAssignmentDialog.c:45` |
+| 2 | Dialog loop | decline |  | Dialog loop | The player refuses the mission order. | `close_requested = 1` |  | `d2_RunMissionAssignmentDialog.c:42` |
+| 3 | Dialog loop | frame | `close_requested` | Closed | The sheet is removed. If the spoken briefing is still playing it is faded out. | `voice_stopped = voice_playing` | `d2_DestroyForm` `sb_CheckVoicePlaying` `sb_StopVoice` | `d2_RunMissionAssignmentDialog.c:51` |
 
 ## Events
 

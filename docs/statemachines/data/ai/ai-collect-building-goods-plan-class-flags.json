@@ -173,7 +173,7 @@
         "bit40 = is_ingredient",
         "flags = (bit4 << 2) | (bit20 << 5) | (bit40 << 6) | (bit200 << 9) | (bit400 << 10)"
       ],
-      "src": "ai_CollectBuildingGoodsPlan.c:87",
+      "src": "ai_CollectBuildingGoodsPlan.c:86",
       "doc": "The row is created with flags 0, then tagged from the goods id lists and, when the good is also an ingredient here, with 0x40."
     },
     {

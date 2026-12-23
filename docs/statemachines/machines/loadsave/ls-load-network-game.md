@@ -56,16 +56,16 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Wait for role | step | `sync_flags == 0` | Wait for role | The server has not sent the start command yet. |  | `main_PumpWindowMessages` `cm_StepCommandQueue` | `ls_LoadNetworkGame.c:38` |
-| 1 | Wait for role | step | `sync_flags & 1` | Upload server save | This client is the host and provides the server's part of the save. |  | `d2_ShowNetworkLoadStatus` | `ls_LoadNetworkGame.c:42` |
-| 2 | Wait for role | step |  | Wait for go | A joining client has nothing to upload. |  |  | `ls_LoadNetworkGame.c:53` |
-| 3 | Upload server save | step | `!send_ok` | Upload failed | The .SRV file is missing or unreadable. | `ret = 1` | `ls_SendGame` | `ls_LoadNetworkGame.c:45` |
-| 4 | Upload server save | step |  | Wait for go | The upload is done and the host tells everyone the player count (system message 6). |  | `ls_SendGame` `cm_RequestSysMessage` | `ls_LoadNetworkGame.c:48` |
-| 5 | Wait for go | step | `(sync_flags & 4) == 0` | Wait for go | The server has not released the start yet. |  | `main_PumpWindowMessages` `cm_StepCommandQueue` | `ls_LoadNetworkGame.c:53` |
-| 6 | Wait for go | step |  | Load local save | The server holds the world and lets the clients load. |  |  | `ls_LoadNetworkGame.c:57` |
-| 7 | Load local save | step |  | Sync and local data | The local save is read into the client. |  | `ls_LoadSavegame` | `ls_LoadNetworkGame.c:57` |
-| 8 | Sync and local data | step | `!synced` | Sync and local data | Not every client finished loading. |  | `sv_WaitForNetworkSync` | `ls_LoadNetworkGame.c:58` |
-| 9 | Sync and local data | step |  | Game continued | All clients loaded the same save and build their local data. | `ret = 0` | `d2_ShowNetworkLoadStatus` `init_LocalData` | `ls_LoadNetworkGame.c:59` |
+| 0 | Wait for role | step | `sync_flags == 0` | Wait for role | The server has not sent the start command yet. |  | `main_PumpWindowMessages` `cm_StepCommandQueue` | `ls_LoadNetworkGame.c:36` |
+| 1 | Wait for role | step | `sync_flags & 1` | Upload server save | This client is the host and provides the server's part of the save. |  | `d2_ShowNetworkLoadStatus` | `ls_LoadNetworkGame.c:40` |
+| 2 | Wait for role | step |  | Wait for go | A joining client has nothing to upload. |  |  | `ls_LoadNetworkGame.c:51` |
+| 3 | Upload server save | step | `!send_ok` | Upload failed | The .SRV file is missing or unreadable. | `ret = 1` | `ls_SendGame` | `ls_LoadNetworkGame.c:43` |
+| 4 | Upload server save | step |  | Wait for go | The upload is done and the host tells everyone the player count (system message 6). |  | `ls_SendGame` `cm_RequestSysMessage` | `ls_LoadNetworkGame.c:46` |
+| 5 | Wait for go | step | `(sync_flags & 4) == 0` | Wait for go | The server has not released the start yet. |  | `main_PumpWindowMessages` `cm_StepCommandQueue` | `ls_LoadNetworkGame.c:51` |
+| 6 | Wait for go | step |  | Load local save | The server holds the world and lets the clients load. |  |  | `ls_LoadNetworkGame.c:55` |
+| 7 | Load local save | step |  | Sync and local data | The local save is read into the client. |  | `ls_LoadSavegame` | `ls_LoadNetworkGame.c:55` |
+| 8 | Sync and local data | step | `!synced` | Sync and local data | Not every client finished loading. |  | `sv_WaitForNetworkSync` | `ls_LoadNetworkGame.c:56` |
+| 9 | Sync and local data | step |  | Game continued | All clients loaded the same save and build their local data. | `ret = 0` | `d2_ShowNetworkLoadStatus` `init_LocalData` | `ls_LoadNetworkGame.c:57` |
 
 ## Events
 
@@ -90,5 +90,5 @@ stateDiagram-v2
 
 ## Notes
 
-- The .SRV and .SAV files are written as a pair by ls_SaveNetworkGame with flags 6 and 5 (ls-save-network-game). Flag 4 in the uploaded header is what makes the server skip the relay (server.c:489).
+- The .SRV and .SAV files are written as a pair by ls_SaveNetworkGame with flags 6 and 5 (ls-save-network-game). Flag 4 in the uploaded header is what makes the server skip the relay (server.c:488).
 - GOLD 0x00511300 and GOLDDETL 0x004ff4c0 build the same body, status RELOC.

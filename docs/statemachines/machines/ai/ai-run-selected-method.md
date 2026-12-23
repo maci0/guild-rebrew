@@ -43,9 +43,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | run | `saved_method != 0 && run_ok && current_method == saved_method` | Goal method executed | The executed method is the goal itself. | `drive_d_bonus = 500`<br>`attr215 = watched ? 2 : 0`<br>`ret = 1`<br>returns `1` | `cm_BeginSecondaryPacketDelta` `cm_AppendDesireDelta` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldValue` `cm_RequestChangeAttribute` `cm_SendChangeDesire` | `ai_RunSelectedMethod.c:46` |
-| 1 | any state | run | `saved_method != 0 && run_ok` | Prerequisite executed | The executed method only prepares the goal. | `drive_d_bonus = 250`<br>`attr215 = watched ? 1 : 0`<br>`ret = 1`<br>returns `1` | `cm_BeginSecondaryPacketDelta` `cm_AppendDesireDelta` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldValue` `cm_RequestChangeAttribute` `cm_SendChangeDesire` | `ai_RunSelectedMethod.c:55` |
-| 2 | any state | run |  | Nothing executed | The run routine returned zero. The loan callback can request a transfer and still return zero. The dispatcher skips the drive adjustments and adds 3 to the feud counter of a watched entity. | `drive_d_bonus = 0`<br>`attr215 = watched ? 3 : 0`<br>`ret = 0`<br>returns `0` | `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldValue` `cm_RequestChangeAttribute` | `ai_RunSelectedMethod.c:74` |
+| 0 | any state | run | `saved_method != 0 && run_ok && current_method == saved_method` | Goal method executed | The executed method is the goal itself. | `drive_d_bonus = 500`<br>`attr215 = watched ? 2 : 0`<br>`ret = 1`<br>returns `1` | `cm_BeginSecondaryPacketDelta` `cm_AppendDesireDelta` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldValue` `cm_RequestChangeAttribute` `cm_SendChangeDesire` | `ai_RunSelectedMethod.c:45` |
+| 1 | any state | run | `saved_method != 0 && run_ok` | Prerequisite executed | The executed method only prepares the goal. | `drive_d_bonus = 250`<br>`attr215 = watched ? 1 : 0`<br>`ret = 1`<br>returns `1` | `cm_BeginSecondaryPacketDelta` `cm_AppendDesireDelta` `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldValue` `cm_RequestChangeAttribute` `cm_SendChangeDesire` | `ai_RunSelectedMethod.c:54` |
+| 2 | any state | run |  | Nothing executed | The run routine returned zero. The loan callback can request a transfer and still return zero. The dispatcher skips the drive adjustments and adds 3 to the feud counter of a watched entity. | `drive_d_bonus = 0`<br>`attr215 = watched ? 3 : 0`<br>`ret = 0`<br>returns `0` | `cm_BeginPacketFieldDelta` `cm_AppendPacketFieldValue` `cm_RequestChangeAttribute` | `ai_RunSelectedMethod.c:68` |
 
 ## Events
 
@@ -74,6 +74,6 @@ stateDiagram-v2
 ## Notes
 
 - Run routines scale am_Methods[n].saved_effects before returning (for example ai_RunBeatUp, ai_RunSabotieren, the use object routines). ai_RunSelectedMethod applies saved_effects of the executed method and then copies effects back over saved_effects (0x20 bytes), so the scaling lasts for one run.
-- The second loop tests effects[i].type < 0xe but sends saved_effects[i] (ai_RunSelectedMethod.c:39).
+- The second loop tests effects[i].type < 0xe but sends saved_effects[i] (ai_RunSelectedMethod.c:38).
 - Drive 0xd is TRAEGHEIT (inertia): amt_GetDesireByName returns 13 for that name (amt_GetDesireByName.c:77), and drives[13] is the focus score described in ai-entity-drives. Byte +0x215 is the feud progress counter of ai_UpdateEntityFeud (ai-entity-feud). cm_AppendPacketFieldValue sends the byte as is and cm_ExChangeAttribute adds it to the field (command.c:5141), so a watched entity's counter grows by 2 (goal), 1 (prerequisite) or 3 (nothing done); ai_UpdateEntityFeud escalates the feud once the counter passes 3. Watched means the entity has the relationship_id of ai_FeudTargetEntity, the published feud target.
 - Run routines of this part are documented in the ai-run-* machines; ai-run-unconditional-methods collects those without any branch.

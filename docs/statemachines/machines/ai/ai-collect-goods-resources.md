@@ -39,9 +39,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | call |  | Weapon requests added | The weapon list is walked. A good without a request row gets one: no supplier, nothing requested, rank 0x81, flags 0. | `request_count = new_weapon_ids`<br>`incoming_counted = 0` | `gm_GetSeasonPrice` `gm_GetMsgObjektField` `gm_eval_SlotVoll` | `ai_CollectGoodsResources.c:56` |
-| 1 | Weapon requests added | step |  | Armor requests added | The armor list is walked the same way. | `request_count += new_armor_ids` | `gm_GetSeasonPrice` `gm_GetMsgObjektField` `gm_eval_SlotVoll` | `ai_CollectGoodsResources.c:80` |
-| 2 | Armor requests added | step |  | Not running | For each running kind 0x0b action of the building, the carrier's cargo (except goods listed at +0xd0) and the ordered goods at +0xd6 are added to the allocated amount of the matching request. | `incoming_counted = 1` | `he_StartHandlungSearch` `he_fn_Handlung` `gm_FindRecordById` `gm_CalcEntityInventoryStats` | `ai_CollectGoodsResources.c:104` |
+| 0 | Not running | call |  | Weapon requests added | The weapon list is walked. A good without a request row gets one: no supplier, nothing requested, rank 0x81, flags 0. | `request_count = new_weapon_ids`<br>`incoming_counted = 0` | `gm_GetSeasonPrice` `gm_GetMsgObjektField` `gm_eval_SlotVoll` | `ai_CollectGoodsResources.c:48` |
+| 1 | Weapon requests added | step |  | Armor requests added | The armor list is walked the same way. | `request_count += new_armor_ids` | `gm_GetSeasonPrice` `gm_GetMsgObjektField` `gm_eval_SlotVoll` | `ai_CollectGoodsResources.c:72` |
+| 2 | Armor requests added | step |  | Not running | For each running kind 0x0b action of the building, the carrier's cargo (except goods listed at +0xd0) and the ordered goods at +0xd6 are added to the allocated amount of the matching request. | `incoming_counted = 1` | `he_StartHandlungSearch` `he_fn_Handlung` `gm_FindRecordById` `gm_CalcEntityInventoryStats` | `ai_CollectGoodsResources.c:96` |
 
 ## Events
 

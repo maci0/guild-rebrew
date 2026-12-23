@@ -137,7 +137,7 @@
         "m_FreeTracked"
       ],
       "doc": "The name is copied in, the header (count, first id, last id), the offset table, the 0x50 byte records, the variant kinds and the string block are read, and txt_TextEntries is pointed into the new buffer. txt_EntryCount becomes last id + 1 when the last id exceeds txt_EntryCount + 1.",
-      "src": "txt_loadTextFile.c:79"
+      "src": "txt_loadTextFile.c:73"
     },
     {
       "from": "free",
@@ -149,7 +149,7 @@
         "ReportClientMessage"
       ],
       "doc": "The file cannot be opened: \"Could not open textfile:<path>\" is reported and 0 is returned before the name is stored.",
-      "src": "txt_loadTextFile.c:70"
+      "src": "txt_loadTextFile.c:64"
     },
     {
       "from": "loaded",
@@ -243,7 +243,7 @@
   ],
   "notes": [
     "txt_FindTextBank (vfs_text.c:42) matches names without case and skips empty names, so a free slot is never found by name; release and reload of an unknown name do nothing (reload returns 0).",
-    "txt_ResetHistoryTextBanks also re-enables the 4 hst_HistoryGroups and clears their 4 entries each (entity -1, context 0xffff); main_OpenEngine calls it after loading the text definition file (main_OpenEngine.c:285).",
+    "txt_ResetHistoryTextBanks also re-enables the 4 hst_HistoryGroups and clears their 4 entries each (entity -1, context 0xffff); main_OpenEngine calls it after loading the text definition file (main_OpenEngine.c:283).",
     "txt_LoadTextFileDefinition collects at most 0x80 #include names and stops at the first bank that fails to load, returning 0.",
     "txt_ReloadTextFile always uses the \"german\" folder (native string confirmed at GOLDTL 0x0042d6ef); txt_loadTextFile uses main_IniLanguage. The GOLD loader txt_LoadTextPointerTable also uses \"german\".",
     "txt_TextEntries (txt_text_entries.c) is the shared id to string pointer table that the slots fill."

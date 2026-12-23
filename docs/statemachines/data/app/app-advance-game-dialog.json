@@ -5,7 +5,7 @@
   "parent": "app-frame-hotkeys",
   "subsystem": "app",
   "kind": "fsm",
-  "summary": "In a local game in the world HUD, the End key (0xcf) or a click on the HUD clock opens a small dialog (main_RunFrameLoop.c:626; when gm_AllEntitiesControllable is set the same input requests the round end instead) that runs the game at speed 0x2ee until any key or mouse button is pressed or a cutscene starts. main_AdvanceDialogActive marks the mode; the previous game speed is restored on close.",
+  "summary": "In a local game in the world HUD, the End key (0xcf) or a click on the HUD clock opens a small dialog (main_RunFrameLoop.c:621; when gm_AllEntitiesControllable is set the same input requests the round end instead) that runs the game at speed 0x2ee until any key or mouse button is pressed or a cutscene starts. main_AdvanceDialogActive marks the mode; the previous game speed is restored on close.",
   "sources": [
     {
       "file": "src/Develop/DieGildeAddOn/game/main_RunAdvanceGameDialog.c",
@@ -131,14 +131,14 @@
         "io_AppendText"
       ],
       "doc": "The player pressed End: time now runs at top speed and a small notice is shown.",
-      "src": "main_RunAdvanceGameDialog.c:27"
+      "src": "main_RunAdvanceGameDialog.c:25"
     },
     {
       "from": "closed",
       "to": "closed",
       "event": "open",
       "doc": "The tutorial forbids the dialog.",
-      "src": "main_RunAdvanceGameDialog.c:27"
+      "src": "main_RunAdvanceGameDialog.c:25"
     },
     {
       "from": "running",
@@ -148,7 +148,7 @@
         "close_req = 1"
       ],
       "doc": "Any key or mouse button stops the fast-forward.",
-      "src": "main_RunAdvanceGameDialog.c:37"
+      "src": "main_RunAdvanceGameDialog.c:35"
     },
     {
       "from": "running",
@@ -158,7 +158,7 @@
         "close_req = 1"
       ],
       "doc": "Only in the world HUD, outside buildings, without flag 0x10000.",
-      "src": "main_RunFrameLoop.c:340"
+      "src": "main_RunFrameLoop.c:335"
     },
     {
       "from": "closing",
@@ -174,7 +174,7 @@
         "d2_DispatchTutorialInput"
       ],
       "doc": "The game runs again at the speed the player had before the fast-forward. ch_GameWalkSpeedScale = saved * 0.00625 + 0.25.",
-      "src": "main_RunAdvanceGameDialog.c:41"
+      "src": "main_RunAdvanceGameDialog.c:39"
     }
   ],
   "notes": [

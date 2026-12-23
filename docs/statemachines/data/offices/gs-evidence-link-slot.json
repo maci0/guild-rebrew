@@ -178,7 +178,7 @@
       ],
       "returns": "1",
       "doc": "The first free pair is filled with the witness and the crime id.",
-      "src": "gs_AddBeweis.c:21"
+      "src": "gs_AddBeweis.c:20"
     },
     {
       "from": "linked",
@@ -202,7 +202,7 @@
       "to": "free",
       "event": "culprit-killed",
       "doc": "The evidence disappears together with the crimes of the dead culprit.",
-      "src": "spiel.c:4139"
+      "src": "spiel.c:4140"
     },
     {
       "from": "*",

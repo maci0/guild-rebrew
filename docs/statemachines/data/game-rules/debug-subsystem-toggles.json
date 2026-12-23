@@ -124,7 +124,7 @@
       "to": "key",
       "event": "key",
       "doc": "A key arrives while the subsystem toggle set is selected.",
-      "src": "gm_DispatchDebugSubsystemKeys.c:34"
+      "src": "gm_DispatchDebugSubsystemKeys.c:18"
     },
     {
       "from": "key",
@@ -137,7 +137,7 @@
         "d2_ShowStatusBanner"
       ],
       "doc": "Key H switches the action (Handlung) update on or off. A banner on screen shows the new state ('Update He on' or 'off').",
-      "src": "gm_DispatchDebugSubsystemKeys.c:42"
+      "src": "gm_DispatchDebugSubsystemKeys.c:26"
     },
     {
       "from": "key",
@@ -150,7 +150,7 @@
         "d2_ShowStatusBanner"
       ],
       "doc": "Key I switches the population simulation on or off. A banner on screen shows the new state ('main update sim on' or 'off').",
-      "src": "gm_DispatchDebugSubsystemKeys.c:59"
+      "src": "gm_DispatchDebugSubsystemKeys.c:43"
     },
     {
       "from": "key",
@@ -163,7 +163,7 @@
         "d2_ShowStatusBanner"
       ],
       "doc": "Key A switches the AI of computer persons on or off. A banner on screen shows the new state ('main update ai on' or 'off').",
-      "src": "gm_DispatchDebugSubsystemKeys.c:67"
+      "src": "gm_DispatchDebugSubsystemKeys.c:51"
     },
     {
       "from": "key",
@@ -176,7 +176,7 @@
         "d2_ShowStatusBanner"
       ],
       "doc": "Key D switches the 2D interface update (flag at 0x006a343c) on or off. A banner on screen shows the new state ('main update d2 on' or 'off').",
-      "src": "gm_DispatchDebugSubsystemKeys.c:75"
+      "src": "gm_DispatchDebugSubsystemKeys.c:59"
     },
     {
       "from": "key",
@@ -189,7 +189,7 @@
         "d2_ShowStatusBanner"
       ],
       "doc": "Key C switches the movement and animation of characters on or off. A banner on screen shows the new state ('update character on' or 'off').",
-      "src": "gm_DispatchDebugSubsystemKeys.c:83"
+      "src": "gm_DispatchDebugSubsystemKeys.c:67"
     },
     {
       "from": "key",
@@ -202,7 +202,7 @@
         "d2_ShowStatusBanner"
       ],
       "doc": "Key E switches the scene scripts (flag at 0x006a2c10) on or off. A banner on screen shows the new state ('update script on' or 'off').",
-      "src": "gm_DispatchDebugSubsystemKeys.c:103"
+      "src": "gm_DispatchDebugSubsystemKeys.c:87"
     },
     {
       "from": "key",
@@ -215,7 +215,7 @@
         "d2_ShowStatusBanner"
       ],
       "doc": "Key 3 switches the drawing of the 3D scene on or off. A banner on screen shows the new state ('update d3 on' or 'off').",
-      "src": "gm_DispatchDebugSubsystemKeys.c:111"
+      "src": "gm_DispatchDebugSubsystemKeys.c:95"
     },
     {
       "from": "key",
@@ -228,7 +228,7 @@
         "d2_ShowStatusBanner"
       ],
       "doc": "Key P switches the drawing of the interface panels on or off. A banner on screen shows the new state ('update panel on' or 'off').",
-      "src": "gm_DispatchDebugSubsystemKeys.c:119"
+      "src": "gm_DispatchDebugSubsystemKeys.c:103"
     },
     {
       "from": "key",
@@ -238,7 +238,7 @@
         "d2_BroadcastCutscene0xa2"
       ],
       "doc": "Key K sends cutscene message 0xa2 for the selected object. What that cutscene shows was not read.",
-      "src": "gm_DispatchDebugSubsystemKeys.c:38"
+      "src": "gm_DispatchDebugSubsystemKeys.c:22"
     },
     {
       "from": "key",
@@ -249,7 +249,7 @@
         "gm_QueryEntities"
       ],
       "doc": "Key R opens the trade route editor for the selected object, or for the first matching object when nothing is selected.",
-      "src": "gm_DispatchDebugSubsystemKeys.c:52"
+      "src": "gm_DispatchDebugSubsystemKeys.c:36"
     },
     {
       "from": "key",
@@ -259,7 +259,7 @@
         "gm_ApplyEntityHealthDelta"
       ],
       "doc": "Key T takes 1000 health from the local player's character, which kills it. Used to test death and inheritance.",
-      "src": "gm_DispatchDebugSubsystemKeys.c:91"
+      "src": "gm_DispatchDebugSubsystemKeys.c:75"
     },
     {
       "from": "key",
@@ -269,17 +269,17 @@
         "cm_RequestSysMessage"
       ],
       "doc": "In a network game key Y sends system message 0x11 with a 31 dword record whose first dword is -1 and the rest 0. Its effect on the host was not read.",
-      "src": "gm_DispatchDebugSubsystemKeys.c:99"
+      "src": "gm_DispatchDebugSubsystemKeys.c:83"
     },
     {
       "from": "key",
       "to": "idle",
       "doc": "Other keys do nothing in this set.",
-      "src": "gm_DispatchDebugSubsystemKeys.c:120"
+      "src": "gm_DispatchDebugSubsystemKeys.c:104"
     }
   ],
   "notes": [
-    "All eight flags start at 1: their initialised .data words in Europa1400Gold_TL.exe hold 1 (ai 0x006a3430, sim 0x006a3434, he 0x006a3438, d2 0x006a343c, chars 0x006a2c04, d3 0x006a2c08, panel 0x006a2c0c, script 0x006a2c10). Besides these keys, d2_ShowSupermap clears and restores the characters flag (d2_ShowSupermap.c:52, 112); that dialog is probably unused, since nothing outside it refers to 0x005b5290.",
+    "All eight flags start at 1: their initialised .data words in Europa1400Gold_TL.exe hold 1 (ai 0x006a3430, sim 0x006a3434, he 0x006a3438, d2 0x006a343c, chars 0x006a2c04, d3 0x006a2c08, panel 0x006a2c0c, script 0x006a2c10). Besides these keys, d2_ShowSupermap clears and restores the characters flag (d2_ShowSupermap.c:51, 111); that dialog is probably unused, since nothing outside it refers to 0x005b5290.",
     "Key letters are the US layout names of the scancodes."
   ]
 }

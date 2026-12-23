@@ -361,7 +361,7 @@
         "evt_WaitAndCancelScript",
         "cut_CleanupCombatScene"
       ],
-      "src": "cut_RunCombatFlightOutro.c:19",
+      "src": "cut_RunCombatFlightOutro.c:18",
       "doc": "The ambient battle track is stopped, the outro script cutscenes\\kampf\\Kampf_outro_flug.esc is played and the scene is torn down."
     },
     {
@@ -382,7 +382,7 @@
     "Symbol names and roles disagree: cut_CombatDefenderEntity is the party at cutscene +0x34 whose team list is +0xc0, spawns at dummy_OFFENSE_ENTRY and receives the plunder, so it acts as the aggressor. cut_CombatAttackerEntity (+0x38, team list +0x80, dummy_DEFENSE_ENTRY) is the party under attack. The machines call them party one (aggressor) and party two (attacked).",
     "GOLDTL is the documented edition. GOLD and GOLDDETL use other offsets for the arena timer, team dummy tables and the night flag (CUT_*_OFS macros) but the same sequence.",
     "In skip mode the second gear wear loop looks up list_a[i] while testing list_b[i] (cut_RunCombatCutscene.c:242). The function is RELOC in GOLDTL, so this is the shipped behavior.",
-    "The outro script name cutscenes\\kampf\\Kampf_outro_flug.esc is the string at 0x68bd78 pushed by cut_RunCombatFlightOutro (0x004d2f23). Texts 0x1144 to 0x1146 were read from the game's text data (Text_K_Kampf keys _K_B2A_EVENT_ANGREIFER_FLUCHT_GELINGT and _MISSLINGT); object 0x116 is the Storage Area (Lagerflaeche_Allgemein) in the object prototype data. The message box is reached only with cut_CombatResolved set and a negative cut_PlunderedAmount for 0x1146; the only negative write in the C (-1, cut_RunCombatStartDialog.c:349) leaves cut_CombatResolved clear, so no path to 0x1146 was found.",
+    "The outro script name cutscenes\\kampf\\Kampf_outro_flug.esc is the string at 0x68bd78 pushed by cut_RunCombatFlightOutro (0x004d2f23). Texts 0x1144 to 0x1146 were read from the game's text data (Text_K_Kampf keys _K_B2A_EVENT_ANGREIFER_FLUCHT_GELINGT and _MISSLINGT); object 0x116 is the Storage Area (Lagerflaeche_Allgemein) in the object prototype data. The message box is reached only with cut_CombatResolved set and a negative cut_PlunderedAmount for 0x1146; the only negative write in the C (-1, cut_RunCombatStartDialog.c:347) leaves cut_CombatResolved clear, so no path to 0x1146 was found.",
     "cut_NotifyCombatCutscene (the type 3 check callback that mails both parties, NEAR_MATCHING in GOLDTL) is not modelled here."
   ]
 }

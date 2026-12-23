@@ -42,10 +42,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter |  | Menu loop | The player enters the mine and the hotspot list is cleared. | `opened = 0` | `d2_ClearStatusTextSlots` | `d2_RunMineInteriorHud.c:21` |
-| 1 | Menu loop | click-suchen-erz | `ui_flag_200` | Menu loop | The player clicks the ore search hotspot and the production dialog opens. | `opened = 1` | `d2_ShowProductionDialog` | `d2_RunMineInteriorHud.c:31` |
-| 2 | Menu loop | click-abbauen | `ui_flag_200` | Menu loop | The player clicks the mining hotspot and the production trade dialog opens. | `opened = 2` | `d2_RunProductionTradeDialog` | `d2_RunMineInteriorHud.c:34` |
-| 3 | Menu loop | loop-end |  | Closed | The player leaves the room or the frame loop is ended from outside. The menu function returns to its caller. |  |  | `d2_RunMineInteriorHud.c:24` |
+| 0 | Not running | enter |  | Menu loop | The player enters the mine and the hotspot list is cleared. | `opened = 0` | `d2_ClearStatusTextSlots` | `d2_RunMineInteriorHud.c:19` |
+| 1 | Menu loop | click-suchen-erz | `ui_flag_200` | Menu loop | The player clicks the ore search hotspot and the production dialog opens. | `opened = 1` | `d2_ShowProductionDialog` | `d2_RunMineInteriorHud.c:29` |
+| 2 | Menu loop | click-abbauen | `ui_flag_200` | Menu loop | The player clicks the mining hotspot and the production trade dialog opens. | `opened = 2` | `d2_RunProductionTradeDialog` | `d2_RunMineInteriorHud.c:32` |
+| 3 | Menu loop | loop-end |  | Closed | The player leaves the room or the frame loop is ended from outside. The menu function returns to its caller. |  |  | `d2_RunMineInteriorHud.c:22` |
 
 ## Events
 

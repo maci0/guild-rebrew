@@ -87,7 +87,7 @@
       "calls": [
         "d2_DestroyForm"
       ],
-      "src": "d2_RunStudiumOfferDialog.c:110",
+      "src": "d2_RunStudiumOfferDialog.c:107",
       "doc": "The player right clicks to back out. The dialog closes and nothing is sent or changed."
     },
     {
@@ -97,7 +97,7 @@
       "calls": [
         "d2_DestroyForm"
       ],
-      "src": "d2_RunStudiumOfferDialog.c:114",
+      "src": "d2_RunStudiumOfferDialog.c:111",
       "doc": "The player declines. The dialog closes without doing anything."
     },
     {
@@ -113,7 +113,7 @@
         "cm_RequestChangeBits",
         "d2_DestroyForm"
       ],
-      "src": "d2_RunStudiumOfferDialog.c:119",
+      "src": "d2_RunStudiumOfferDialog.c:116",
       "doc": "The player sends the child to the first offered university course."
     },
     {
@@ -129,7 +129,7 @@
         "cm_RequestChangeBits",
         "d2_DestroyForm"
       ],
-      "src": "d2_RunStudiumOfferDialog.c:119",
+      "src": "d2_RunStudiumOfferDialog.c:116",
       "doc": "The player sends the child to the second offered university course."
     },
     {
@@ -145,7 +145,7 @@
         "cm_RequestChangeBits",
         "d2_DestroyForm"
       ],
-      "src": "d2_RunStudiumOfferDialog.c:119",
+      "src": "d2_RunStudiumOfferDialog.c:116",
       "doc": "The player sends the child to the third offered university course."
     }
   ],

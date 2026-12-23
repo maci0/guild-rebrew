@@ -50,14 +50,14 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not open | open |  | Guild master? | The player clicks the treasury chest in the guild house. |  | `gm_QueryEntities` `gm_SumQueryEntryValues` `gm_AccumulateTyped2` `d2_LoadForm` `io_AppendText` | `d2_RunGildenkasseDialog.c:58` |
-| 1 | Guild master? | automatic | `is_master` | Balance and slider | The guild master gets the amount slider. |  | `io_AppendText` `d2_ClampAmountToRange` `gm_AmountToUnits` `d2_SetElementValue` | `d2_RunGildenkasseDialog.c:92` |
-| 2 | Guild master? | automatic |  | Balance only | Everyone else only reads the balance. |  |  | `d2_RunGildenkasseDialog.c:109` |
-| 3 | Balance only | right-click |  | Closed | The player right clicks, which dismisses the dialog. |  |  | `d2_RunGildenkasseDialog.c:111` |
-| 4 | Balance and slider | right-click |  | Closed | The player right clicks, which dismisses the dialog. |  |  | `d2_RunGildenkasseDialog.c:111` |
-| 5 | Balance and slider | click-pay | `has_stock` | Closed | The chosen amount is taken from the guild master and added to the treasury by network command. |  | `d2_GetControlValue` `gm_ConvertUnitsToAmount` `gm_CheckEntityStock` `cm_RequestMoveCredits` | `d2_RunGildenkasseDialog.c:123` |
-| 6 | Balance and slider | click-pay |  | Balance and slider | The player holds less money than the chosen amount. gm_CheckEntityStock shows text 0x75 in a message box, nothing is paid and the dialog stays open. |  | `d2_GetControlValue` `gm_ConvertUnitsToAmount` `gm_CheckEntityStock` | `d2_RunGildenkasseDialog.c:118` |
-| 7 | Balance and slider | click-cancel |  | Closed | The player presses the cancel button. |  |  | `d2_RunGildenkasseDialog.c:133` |
+| 0 | Not open | open |  | Guild master? | The player clicks the treasury chest in the guild house. |  | `gm_QueryEntities` `gm_SumQueryEntryValues` `gm_AccumulateTyped2` `d2_LoadForm` `io_AppendText` | `d2_RunGildenkasseDialog.c:57` |
+| 1 | Guild master? | automatic | `is_master` | Balance and slider | The guild master gets the amount slider. |  | `io_AppendText` `d2_ClampAmountToRange` `gm_AmountToUnits` `d2_SetElementValue` | `d2_RunGildenkasseDialog.c:91` |
+| 2 | Guild master? | automatic |  | Balance only | Everyone else only reads the balance. |  |  | `d2_RunGildenkasseDialog.c:108` |
+| 3 | Balance only | right-click |  | Closed | The player right clicks, which dismisses the dialog. |  |  | `d2_RunGildenkasseDialog.c:110` |
+| 4 | Balance and slider | right-click |  | Closed | The player right clicks, which dismisses the dialog. |  |  | `d2_RunGildenkasseDialog.c:110` |
+| 5 | Balance and slider | click-pay | `has_stock` | Closed | The chosen amount is taken from the guild master and added to the treasury by network command. |  | `d2_GetControlValue` `gm_ConvertUnitsToAmount` `gm_CheckEntityStock` `cm_RequestMoveCredits` | `d2_RunGildenkasseDialog.c:122` |
+| 6 | Balance and slider | click-pay |  | Balance and slider | The player holds less money than the chosen amount. gm_CheckEntityStock shows text 0x75 in a message box, nothing is paid and the dialog stays open. |  | `d2_GetControlValue` `gm_ConvertUnitsToAmount` `gm_CheckEntityStock` | `d2_RunGildenkasseDialog.c:117` |
+| 7 | Balance and slider | click-cancel |  | Closed | The player presses the cancel button. |  |  | `d2_RunGildenkasseDialog.c:132` |
 
 ## Events
 

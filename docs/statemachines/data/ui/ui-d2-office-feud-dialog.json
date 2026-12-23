@@ -103,7 +103,7 @@
         "close_requested = 0",
         "sent = 0"
       ],
-      "src": "d2_RunOfficeFeudDialog.c:55",
+      "src": "d2_RunOfficeFeudDialog.c:54",
       "calls": [
         "d2_LoadForm",
         "d2_CenterDialogWindows",
@@ -121,7 +121,7 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunOfficeFeudDialog.c:71",
+      "src": "d2_RunOfficeFeudDialog.c:70",
       "doc": "The player dismisses the question with the right mouse button; nothing is sent."
     },
     {
@@ -132,7 +132,7 @@
         "sent = 1",
         "close_requested = 2"
       ],
-      "src": "d2_RunOfficeFeudDialog.c:74",
+      "src": "d2_RunOfficeFeudDialog.c:73",
       "calls": [
         "amt_HandleOfficeAction"
       ],
@@ -146,7 +146,7 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunOfficeFeudDialog.c:80",
+      "src": "d2_RunOfficeFeudDialog.c:79",
       "doc": "The player presses the decline button; nothing is sent."
     },
     {
@@ -154,7 +154,7 @@
       "to": "closed",
       "event": "frame",
       "guard": "close_requested != 0",
-      "src": "d2_RunOfficeFeudDialog.c:83",
+      "src": "d2_RunOfficeFeudDialog.c:82",
       "calls": [
         "d2_DestroyForm"
       ],
@@ -164,7 +164,7 @@
       "from": "open",
       "to": "open",
       "event": "frame",
-      "src": "d2_RunOfficeFeudDialog.c:83",
+      "src": "d2_RunOfficeFeudDialog.c:82",
       "doc": "No answer yet; the dialog stays on screen."
     }
   ],

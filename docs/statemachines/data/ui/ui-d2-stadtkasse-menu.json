@@ -76,7 +76,7 @@
       "actions": [
         "opened = 0"
       ],
-      "src": "d2_RunStadtkasseMenu.c:22",
+      "src": "d2_RunStadtkasseMenu.c:21",
       "calls": [
         "d2_ClearStatusTextSlots"
       ],
@@ -90,7 +90,7 @@
       "actions": [
         "opened = 1"
       ],
-      "src": "d2_RunStadtkasseMenu.c:31",
+      "src": "d2_RunStadtkasseMenu.c:30",
       "calls": [
         "RegisterStatusText",
         "d2_ShowGildenkasseDialog"
@@ -101,7 +101,7 @@
       "from": "menu",
       "to": "closed",
       "event": "loop-end",
-      "src": "d2_RunStadtkasseMenu.c:23",
+      "src": "d2_RunStadtkasseMenu.c:22",
       "doc": "The player leaves the treasury spot."
     }
   ],

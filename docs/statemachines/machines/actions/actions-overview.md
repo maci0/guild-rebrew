@@ -72,7 +72,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `he_CreateEventFromRequest` | C source | RELOC | GOLDTL `0x00545fe0` | [`he_CreateEventFromRequest.c`](../../../../src/Develop/DieGildeAddOn/game/he_CreateEventFromRequest.c) |
 | `he_HandleMedicusRequest` | C source | RELOC | GOLDTL `0x004f7460` | [`he_HandleMedicusRequest.c`](../../../../src/Develop/DieGildeAddOn/game/he_HandleMedicusRequest.c) |
-| `he_TickEventDeals` | C source | EXACT | GOLDTL `0x00546ed0` | [`he_TickEventDeals.c`](../../../../src/Develop/DieGildeAddOn/game/he_TickEventDeals.c) |
+| `he_TickEventDeals` | C source | RELOC | GOLDTL `0x00546ed0` | [`he_TickEventDeals.c`](../../../../src/Develop/DieGildeAddOn/game/he_TickEventDeals.c) |
 | `he_TickApEvents` | C source | RELOC | GOLDTL `0x00546f80` | [`he_TickApEvents.c`](../../../../src/Develop/DieGildeAddOn/game/he_TickApEvents.c) |
 
 ## Sub-machines

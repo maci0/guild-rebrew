@@ -88,7 +88,7 @@
         "d2_ClearStatusTextSlots"
       ],
       "doc": "The player enters the confessional view. The status texts are cleared.",
-      "src": "d2_RunBeichtstuhlMenu.c:20"
+      "src": "d2_RunBeichtstuhlMenu.c:19"
     },
     {
       "from": "menu",
@@ -99,14 +99,14 @@
         "d2_OpenBeichteDialog"
       ],
       "doc": "The player clicks the confessional as a visitor. The confession dialog opens.",
-      "src": "d2_RunBeichtstuhlMenu.c:25"
+      "src": "d2_RunBeichtstuhlMenu.c:24"
     },
     {
       "from": "confession",
       "to": "menu",
       "event": "dialog-closed",
       "doc": "The confession dialog closed. The room becomes clickable again.",
-      "src": "d2_RunBeichtstuhlMenu.c:26"
+      "src": "d2_RunBeichtstuhlMenu.c:25"
     },
     {
       "from": "menu",
@@ -114,7 +114,7 @@
       "event": "frame",
       "guard": "!frame_loop_alive",
       "doc": "The frame loop ended, for example because the player left the room. The confessional view closes.",
-      "src": "d2_RunBeichtstuhlMenu.c:21"
+      "src": "d2_RunBeichtstuhlMenu.c:20"
     }
   ]
 }

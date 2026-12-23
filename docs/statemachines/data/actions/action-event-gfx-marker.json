@@ -136,14 +136,14 @@
         "he_CreateAnimatedEntityMarker"
       ],
       "doc": "The player has building info switched on and this action has something to point at, so an icon is attached: coin (he_muenze) for a building offered for sale 0x1b, golden hammer for repair 0x1c, saw and hammer for 0x1e, plus and hammer for extensions 0x1f and 2, spyglass for the local player's own building spying 0x40, blows icon for a beating 0x1a, exclamation mark at the notice board (SCHWARZES_BRETT) for a pamphlet 0x35 against the local player, at the stage (TRIBUENE) for a bard performance 0x6b in state 2 while the local player's flag 0x20000 is clear, and at the workshop for a production 4 with field +0xc8 set.",
-      "src": "he_CreateEventGfxInfo.c:44"
+      "src": "he_CreateEventGfxInfo.c:35"
     },
     {
       "from": "none",
       "to": "none",
       "event": "due-pass",
       "doc": "No icon is created: the option is off, the kind has no icon, the target is not visible to this player, or all 64 marker entries are used.",
-      "src": "he_CreateEventGfxInfo.c:41"
+      "src": "he_CreateEventGfxInfo.c:32"
     },
     {
       "from": "shown",
@@ -199,7 +199,7 @@
   ],
   "notes": [
     "he_RunBardeEvent is cited as one example of a handler that releases the marker; other handlers do the same with d3_FreeEventGfxSlot.",
-    "The 'stale' state follows from the code: d3_FreeEventGfxSlot (also called from d3_PruneEventGfxSlots 0x00546b40 and d3_ReleaseSceneSlotById) resets the marker entry but never the record, and he_CreateEventGfxInfo.c:41 returns while event_gfx_slot is nonzero. Only he_RunBardeEvent.c:120-123/143-145 and he_RunProduktion.c:379-381 read the field, and only to free it and zero it, so no handler depends on the stale pointer. A record of any other kind left stale gets no new icon until it is freed.",
+    "The 'stale' state follows from the code: d3_FreeEventGfxSlot (also called from d3_PruneEventGfxSlots 0x00546b40 and d3_ReleaseSceneSlotById) resets the marker entry but never the record, and he_CreateEventGfxInfo.c:32 returns while event_gfx_slot is nonzero. Only he_RunBardeEvent.c:120-123/143-145 and he_RunProduktion.c:379-381 read the field, and only to free it and zero it, so no handler depends on the stale pointer. A record of any other kind left stale gets no new icon until it is freed.",
     "Marker entry layout (16 bytes): +0 record serial, +4 record pointer, +8 parent object, +0xc icon object."
   ]
 }

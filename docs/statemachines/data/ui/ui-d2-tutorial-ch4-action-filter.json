@@ -154,6 +154,6 @@
   "notes": [
     "The three files differ only in building category, panel event id and action id list.",
     "A panel-open event after the action was started keeps the resume state and only refreshes state[0] and the timer.",
-    "Event 0x2b is raised only by d2_RunTechTreeDialog (0x0059adfe; one call among the 60 GOLDTL calls to d2_DispatchTutorialInput), so the listed ids are Objekt (upgrade) ids, not he_ActionNames indexes. Names are the English texts 0x9a8 + id * 2 (_OBJ_*_NAME in Text_E_Objekte.res), the title text the dialog itself formats. Category 2 is the category ai_wohnsitz_kaufen.c:114 tests for residences, which fits the Chimney, Lawn and Portal upgrades. Category 0x12 was not named; its listed upgrades are Wall, Shutters, Water Tub, Apron and Tongs."
+    "Event 0x2b is raised only by d2_RunTechTreeDialog (0x0059adfe; one call among the 60 GOLDTL calls to d2_DispatchTutorialInput), so the listed ids are Objekt (upgrade) ids, not he_ActionNames indexes. Names are the English texts 0x9a8 + id * 2 (_OBJ_*_NAME in Text_E_Objekte.res), the title text the dialog itself formats. Category 2 is the category ai_wohnsitz_kaufen.c:113 tests for residences, which fits the Chimney, Lawn and Portal upgrades. Category 0x12 was not named; its listed upgrades are Wall, Shutters, Water Tub, Apron and Tongs."
   ]
 }

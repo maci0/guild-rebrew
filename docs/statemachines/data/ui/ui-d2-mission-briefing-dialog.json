@@ -129,7 +129,7 @@
       "actions": [
         "page = 1"
       ],
-      "src": "d2_RunMissionBriefingDialog.c:33",
+      "src": "d2_RunMissionBriefingDialog.c:30",
       "calls": [
         "d3snd_StopTrackedVoices",
         "d2_LoadForm",
@@ -146,13 +146,13 @@
       "actions": [
         "page = 2"
       ],
-      "src": "d2_RunMissionBriefingDialog.c:43",
+      "src": "d2_RunMissionBriefingDialog.c:40",
       "doc": "Sound is on but the narration for page 1 did not start, so the page is passed over at once."
     },
     {
       "from": "p1-start",
       "to": "p1",
-      "src": "d2_RunMissionBriefingDialog.c:41",
+      "src": "d2_RunMissionBriefingDialog.c:38",
       "calls": [
         "sbs_IsReady",
         "d3snd_PlaySoundEffect",
@@ -167,7 +167,7 @@
       "actions": [
         "page = 2"
       ],
-      "src": "d2_RunMissionBriefingDialog.c:46",
+      "src": "d2_RunMissionBriefingDialog.c:43",
       "calls": [
         "sb_StopVoice"
       ],
@@ -181,7 +181,7 @@
       "actions": [
         "page = 2"
       ],
-      "src": "d2_RunMissionBriefingDialog.c:52",
+      "src": "d2_RunMissionBriefingDialog.c:49",
       "doc": "The narrator has finished page 1 and the next page follows."
     },
     {
@@ -192,7 +192,7 @@
       "actions": [
         "page = 2"
       ],
-      "src": "d2_RunMissionBriefingDialog.c:64",
+      "src": "d2_RunMissionBriefingDialog.c:61",
       "doc": "Without sound the page was shown for 0xfa game ticks and the next page follows."
     },
     {
@@ -202,13 +202,13 @@
       "actions": [
         "page = 3"
       ],
-      "src": "d2_RunMissionBriefingDialog.c:71",
+      "src": "d2_RunMissionBriefingDialog.c:68",
       "doc": "Sound is on but the narration for page 2 did not start, so the page is passed over at once."
     },
     {
       "from": "p2-start",
       "to": "p2",
-      "src": "d2_RunMissionBriefingDialog.c:69",
+      "src": "d2_RunMissionBriefingDialog.c:66",
       "calls": [
         "sbs_IsReady",
         "d3snd_PlaySoundEffect",
@@ -223,7 +223,7 @@
       "actions": [
         "page = 3"
       ],
-      "src": "d2_RunMissionBriefingDialog.c:74",
+      "src": "d2_RunMissionBriefingDialog.c:71",
       "calls": [
         "sb_StopVoice"
       ],
@@ -237,7 +237,7 @@
       "actions": [
         "page = 3"
       ],
-      "src": "d2_RunMissionBriefingDialog.c:80",
+      "src": "d2_RunMissionBriefingDialog.c:77",
       "doc": "The narrator has finished page 2 and the next page follows."
     },
     {
@@ -248,7 +248,7 @@
       "actions": [
         "page = 3"
       ],
-      "src": "d2_RunMissionBriefingDialog.c:92",
+      "src": "d2_RunMissionBriefingDialog.c:89",
       "doc": "Without sound the page was shown for 0xfa game ticks and the next page follows."
     },
     {
@@ -258,13 +258,13 @@
       "actions": [
         "page = 4"
       ],
-      "src": "d2_RunMissionBriefingDialog.c:99",
+      "src": "d2_RunMissionBriefingDialog.c:96",
       "doc": "Sound is on but the narration for page 3 did not start, so the page is passed over at once."
     },
     {
       "from": "p3-start",
       "to": "p3",
-      "src": "d2_RunMissionBriefingDialog.c:97",
+      "src": "d2_RunMissionBriefingDialog.c:94",
       "calls": [
         "sbs_IsReady",
         "d3snd_PlaySoundEffect",
@@ -279,7 +279,7 @@
       "actions": [
         "page = 4"
       ],
-      "src": "d2_RunMissionBriefingDialog.c:102",
+      "src": "d2_RunMissionBriefingDialog.c:99",
       "calls": [
         "sb_StopVoice"
       ],
@@ -293,7 +293,7 @@
       "actions": [
         "page = 4"
       ],
-      "src": "d2_RunMissionBriefingDialog.c:108",
+      "src": "d2_RunMissionBriefingDialog.c:105",
       "doc": "The narrator has finished page 3 and the next page follows."
     },
     {
@@ -304,7 +304,7 @@
       "actions": [
         "page = 4"
       ],
-      "src": "d2_RunMissionBriefingDialog.c:120",
+      "src": "d2_RunMissionBriefingDialog.c:117",
       "doc": "Without sound the page was shown for 0xfa game ticks and the next page follows."
     },
     {
@@ -314,13 +314,13 @@
       "actions": [
         "page = 0"
       ],
-      "src": "d2_RunMissionBriefingDialog.c:130",
+      "src": "d2_RunMissionBriefingDialog.c:127",
       "doc": "Sound is on but the mission narration did not start, so the briefing ends at once."
     },
     {
       "from": "p4-start",
       "to": "p4",
-      "src": "d2_RunMissionBriefingDialog.c:127",
+      "src": "d2_RunMissionBriefingDialog.c:124",
       "calls": [
         "sbs_IsReady",
         "sprintf",
@@ -336,7 +336,7 @@
       "actions": [
         "page = 0"
       ],
-      "src": "d2_RunMissionBriefingDialog.c:137",
+      "src": "d2_RunMissionBriefingDialog.c:134",
       "calls": [
         "sb_StopVoice",
         "d2_DestroyForm"
@@ -351,7 +351,7 @@
       "actions": [
         "page = 0"
       ],
-      "src": "d2_RunMissionBriefingDialog.c:133",
+      "src": "d2_RunMissionBriefingDialog.c:130",
       "calls": [
         "d2_DestroyForm"
       ],
@@ -365,7 +365,7 @@
       "actions": [
         "page = 0"
       ],
-      "src": "d2_RunMissionBriefingDialog.c:151",
+      "src": "d2_RunMissionBriefingDialog.c:148",
       "calls": [
         "d2_DestroyForm"
       ],

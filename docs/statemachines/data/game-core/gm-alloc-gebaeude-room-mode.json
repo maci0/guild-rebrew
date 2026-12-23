@@ -112,7 +112,7 @@
       "event": "component",
       "guard": "comp_end || i >= 0x40",
       "doc": "A zero entry or the 64th entry ends the prototype's component list.",
-      "src": "spiel.c:3219"
+      "src": "spiel.c:3220"
     },
     {
       "from": "no-room",
@@ -123,7 +123,7 @@
         "i++"
       ],
       "doc": "A 0xffff entry is an unused slot in the prototype and is skipped.",
-      "src": "spiel.c:3222"
+      "src": "spiel.c:3223"
     },
     {
       "from": "no-room",
@@ -138,7 +138,7 @@
         "gm_AllocRaum"
       ],
       "doc": "The first room of the building. If it is flagged for automatic creation it is built now, and all later furnishings fall under rooms.",
-      "src": "spiel.c:3230"
+      "src": "spiel.c:3231"
     },
     {
       "from": "no-room",
@@ -152,7 +152,7 @@
         "gm_AllocObjekt"
       ],
       "doc": "A plain furnishing or good in a building without rooms so far. If flagged, it is created directly in the building.",
-      "src": "spiel.c:3240"
+      "src": "spiel.c:3241"
     },
     {
       "from": "room-seen",
@@ -160,7 +160,7 @@
       "event": "component",
       "guard": "comp_end || i >= 0x40",
       "doc": "A zero entry or the 64th entry ends the prototype's component list.",
-      "src": "spiel.c:3219"
+      "src": "spiel.c:3220"
     },
     {
       "from": "room-seen",
@@ -171,7 +171,7 @@
         "i++"
       ],
       "doc": "A 0xffff entry is an unused slot in the prototype and is skipped.",
-      "src": "spiel.c:3222"
+      "src": "spiel.c:3223"
     },
     {
       "from": "room-seen",
@@ -185,7 +185,7 @@
         "gm_AllocRaum"
       ],
       "doc": "A further room is built when flagged. Plain components are passed over here: gm_AllocRaum creates the flagged ones that follow a flagged room, and those after an unflagged room are not created at all.",
-      "src": "spiel.c:3234"
+      "src": "spiel.c:3235"
     }
   ],
   "notes": [

@@ -133,7 +133,7 @@
         "vfs_Tfopen"
       ],
       "doc": "The asset file cannot be opened.",
-      "src": "vfs_OpenFastChunk.c:28"
+      "src": "vfs_OpenFastChunk.c:27"
     },
     {
       "from": "idle",
@@ -147,7 +147,7 @@
         "vfs_ReadData"
       ],
       "doc": "The file is open. Its first four bytes (a file header value that is not checked) are read.",
-      "src": "vfs_OpenFastChunk.c:31"
+      "src": "vfs_OpenFastChunk.c:30"
     },
     {
       "from": "scanning",
@@ -164,7 +164,7 @@
         "CloseVfsStream"
       ],
       "doc": "Offset query: the position taken before the tag is the answer and the file is closed.",
-      "src": "vfs_SeekFastChunkOffset.c:30"
+      "src": "vfs_SeekFastChunkOffset.c:29"
     },
     {
       "from": "scanning",
@@ -175,7 +175,7 @@
         "ret = 1"
       ],
       "doc": "The stream is handed to the caller, positioned behind the chunk id.",
-      "src": "vfs_OpenFastChunk.c:38",
+      "src": "vfs_OpenFastChunk.c:37",
       "calls": [
         "vfs_ReadStreamToken",
         "vfs_ReadDwordTL"
@@ -194,7 +194,7 @@
         "vfs_fseek"
       ],
       "doc": "A chunk with another id is skipped by its size minus the 4 id bytes already read.",
-      "src": "vfs_OpenFastChunk.c:40"
+      "src": "vfs_OpenFastChunk.c:39"
     },
     {
       "from": "scanning",
@@ -208,7 +208,7 @@
         "CloseVfsStream"
       ],
       "doc": "End of the file or an end tag was reached without meeting the fast chunk. The file is closed.",
-      "src": "vfs_OpenFastChunk.c:44"
+      "src": "vfs_OpenFastChunk.c:43"
     },
     {
       "from": "scanning",
@@ -222,13 +222,13 @@
         "vfs_fseek"
       ],
       "doc": "Any other tag is followed by a size, and that many bytes are skipped.",
-      "src": "vfs_OpenFastChunk.c:48"
+      "src": "vfs_OpenFastChunk.c:47"
     }
   ],
   "notes": [
     "vfs_ReadStreamToken returns 0x2b when no byte could be read and maps bytes below 0 or from 0x3b up to 0x27 (vfs_ReadStreamToken.c:10 to vfs_ReadStreamToken.c:16).",
-    "The same loop is in vfs_SeekFastChunkOffset.c:23 to vfs_SeekFastChunkOffset.c:42, with failure value -1.",
+    "The same loop is in vfs_SeekFastChunkOffset.c:22 to vfs_SeekFastChunkOffset.c:41, with failure value -1.",
     "vfs_OpenFastChunk has exactly one call reference, at 0x0044f26a in d3_LoadFastChunk (Units/m_alloc/d3_LoadFastChunk.c:119). The tag bytes are the token ids of the binary chunk format; the generic reader d3_DispatchBinaryChunks (0x0044d7e0, RELOC) treats 0x27 as end of block (also returned for bytes outside 0 to 0x3a), 0x2b as end of file, 0x2f as a stop and 0x28 as a final entry, and looks every other id up in a handler table. No string or table names the ids, so their names remain unknown.",
-    "vfs_SeekFastChunkOffset takes vfs_TellStream before every tag read, so the returned offset points at the tag byte of the fast chunk (vfs_SeekFastChunkOffset.c:24)."
+    "vfs_SeekFastChunkOffset takes vfs_TellStream before every tag read, so the returned offset points at the tag byte of the fast chunk (vfs_SeekFastChunkOffset.c:23)."
   ]
 }

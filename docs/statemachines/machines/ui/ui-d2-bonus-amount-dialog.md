@@ -49,13 +49,13 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not open | open |  | Stock check | The game calls the function, which starts this dialog. | `ret = 0` | `gm_CheckEntityStock` | `d2_RunBonusAmountDialog.c:36` |
-| 1 | Stock check | automatic | `!can_pay` | Returned 0 | The player holds less than 0x140 of the town currency. gm_CheckEntityStock shows text 0x75 (not enough money) in a message box, no form is created and 0 is returned. |  |  | `d2_RunBonusAmountDialog.c:41` |
-| 2 | Stock check | automatic |  | Slider shown | The player has enough money, so the slider box appears. |  | `d2_LoadForm` `d2_SetElementValue` `d2_CenterDialogWindows` `main_RunFrameLoop` | `d2_RunBonusAmountDialog.c:44` |
-| 3 | Slider shown | click-accept |  | Amount returned | The player confirms the amount shown on the slider. | `ret = slider` | `d2_ShowModalMessageBox` `d2_GetControlValue` `d2_DestroyForm` | `d2_RunBonusAmountDialog.c:81` |
-| 4 | Slider shown | click-cancel |  | Returned 0 | The player presses the cancel button. | `ret = 0` | `d2_DestroyForm` | `d2_RunBonusAmountDialog.c:70` |
-| 5 | Slider shown | key-esc |  | Returned 0 | The player presses Esc (key byte at io_RightButtonReleased + 0x1070 equals scancode 1). The dialog closes and no bonus is paid. | `ret = 0` | `d2_DestroyForm` | `d2_RunBonusAmountDialog.c:73` |
-| 6 | Slider shown | right-click |  | Returned 0 | The player right clicks, which dismisses the dialog. |  | `d2_DestroyForm` | `d2_RunBonusAmountDialog.c:85` |
+| 0 | Not open | open |  | Stock check | The game calls the function, which starts this dialog. | `ret = 0` | `gm_CheckEntityStock` | `d2_RunBonusAmountDialog.c:35` |
+| 1 | Stock check | automatic | `!can_pay` | Returned 0 | The player holds less than 0x140 of the town currency. gm_CheckEntityStock shows text 0x75 (not enough money) in a message box, no form is created and 0 is returned. |  |  | `d2_RunBonusAmountDialog.c:40` |
+| 2 | Stock check | automatic |  | Slider shown | The player has enough money, so the slider box appears. |  | `d2_LoadForm` `d2_SetElementValue` `d2_CenterDialogWindows` `main_RunFrameLoop` | `d2_RunBonusAmountDialog.c:43` |
+| 3 | Slider shown | click-accept |  | Amount returned | The player confirms the amount shown on the slider. | `ret = slider` | `d2_ShowModalMessageBox` `d2_GetControlValue` `d2_DestroyForm` | `d2_RunBonusAmountDialog.c:80` |
+| 4 | Slider shown | click-cancel |  | Returned 0 | The player presses the cancel button. | `ret = 0` | `d2_DestroyForm` | `d2_RunBonusAmountDialog.c:69` |
+| 5 | Slider shown | key-esc |  | Returned 0 | The player presses Esc (key byte at io_RightButtonReleased + 0x1070 equals scancode 1). The dialog closes and no bonus is paid. | `ret = 0` | `d2_DestroyForm` | `d2_RunBonusAmountDialog.c:72` |
+| 6 | Slider shown | right-click |  | Returned 0 | The player right clicks, which dismisses the dialog. |  | `d2_DestroyForm` | `d2_RunBonusAmountDialog.c:84` |
 
 ## Events
 

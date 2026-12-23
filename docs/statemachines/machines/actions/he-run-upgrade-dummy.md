@@ -44,11 +44,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 Start | step |  | 1 Wait for due time | The order is taken up; from now on the action only watches the completion time. |  |  | `he_RunUpgradeDummy.c:76` |
-| 1 | 1 Wait for due time | step | `due && !building_found` | Freed | The building disappeared during construction, so the order is dropped. |  | `he_FreeAction` | `he_RunUpgradeDummy.c:81` |
-| 2 | 1 Wait for due time | step | `due` | 2 Wait for sell command | Construction time is over: one item of the upgrade type is delivered to object +0xb0 of the building. cm_SendSellObjekt(+0xb0, -1, word +0xac, 1, active town, 0); the command id goes to +0xb4. |  | `gm_QueryEntities` `cm_SendSellObjekt` | `he_RunUpgradeDummy.c:86` |
-| 3 | 2 Wait for sell command | step | `cmd_done && (!building_found \|\| !cmd_result)` | Freed | The building or the placeholder is gone, so nothing is completed. |  | `he_FreeAction` | `he_RunUpgradeDummy.c:103` |
-| 4 | 2 Wait for sell command | step | `cmd_done` | Freed | The extension is complete: a new section of the building becomes usable where the item calls for one, and the owner is told. When the owner slot type is 6 a message box is posted (text 0x1c2b or 0x1c2d, code 0x606, or 0x60b when a type 1 owner with bit 0x01 of +0x1b4 exists and +0xb8 is nonzero) and bits 0xa0 are set in result +0x13. System message 4 for the Gebaeude follows in every case. | `section = item == 0x1f9 ? 1 : item == 0x1fd ? 2 : item == 0x201 ? 3 : 0`<br>`done = 1` | `gv_RequestActivateSection` `cm_SendCopyEntityData` `he_MessageBoxQuickjump` `cm_RequestSysMessage` `he_FreeAction` | `he_RunUpgradeDummy.c:107` |
+| 0 | 0 Start | step |  | 1 Wait for due time | The order is taken up; from now on the action only watches the completion time. |  |  | `he_RunUpgradeDummy.c:73` |
+| 1 | 1 Wait for due time | step | `due && !building_found` | Freed | The building disappeared during construction, so the order is dropped. |  | `he_FreeAction` | `he_RunUpgradeDummy.c:78` |
+| 2 | 1 Wait for due time | step | `due` | 2 Wait for sell command | Construction time is over: one item of the upgrade type is delivered to object +0xb0 of the building. cm_SendSellObjekt(+0xb0, -1, word +0xac, 1, active town, 0); the command id goes to +0xb4. |  | `gm_QueryEntities` `cm_SendSellObjekt` | `he_RunUpgradeDummy.c:83` |
+| 3 | 2 Wait for sell command | step | `cmd_done && (!building_found \|\| !cmd_result)` | Freed | The building or the placeholder is gone, so nothing is completed. |  | `he_FreeAction` | `he_RunUpgradeDummy.c:100` |
+| 4 | 2 Wait for sell command | step | `cmd_done` | Freed | The extension is complete: a new section of the building becomes usable where the item calls for one, and the owner is told. When the owner slot type is 6 a message box is posted (text 0x1c2b or 0x1c2d, code 0x606, or 0x60b when a type 1 owner with bit 0x01 of +0x1b4 exists and +0xb8 is nonzero) and bits 0xa0 are set in result +0x13. System message 4 for the Gebaeude follows in every case. | `section = item == 0x1f9 ? 1 : item == 0x1fd ? 2 : item == 0x201 ? 3 : 0`<br>`done = 1` | `gv_RequestActivateSection` `cm_SendCopyEntityData` `he_MessageBoxQuickjump` `cm_RequestSysMessage` `he_FreeAction` | `he_RunUpgradeDummy.c:104` |
 
 ## Events
 
@@ -77,5 +77,5 @@ stateDiagram-v2
 ## Notes
 
 - The function has no case for -1 or -2; a cancelled record is not freed here.
-- Registered with he_StartUpgradeDummy (he_InitAction0x02.c) for kind 2 in he_RegisterActionHandlers.c:108. The starter is not covered by this machine.
+- Registered with he_StartUpgradeDummy (he_InitAction0x02.c) for kind 2 in he_RegisterActionHandlers.c:130. The starter is not covered by this machine.
 - RELOC in GOLD 0x005540e0, GOLDTL 0x0055c270 and GOLDDETL 0x005424c0.

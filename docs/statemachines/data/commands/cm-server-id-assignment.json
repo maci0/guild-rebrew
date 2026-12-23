@@ -148,7 +148,7 @@
         "used_id = packet_id",
         "local_next = packet_id"
       ],
-      "doc": "The command arrives at a client that is connected to a server. Also command.c:6409 (cutscene), command.c:6660 (sermon topic object), command.c:7363 (building).",
+      "doc": "The command arrives at a client that is connected to a server. Also command.c:6409 (cutscene), command.c:6660 (sermon topic object), command.c:7355 (building).",
       "src": "command.c:6287"
     },
     {

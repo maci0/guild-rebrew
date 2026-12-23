@@ -79,7 +79,7 @@
       "actions": [
         "opened = 0"
       ],
-      "src": "d2_RunKontorTradeHud.c:23",
+      "src": "d2_RunKontorTradeHud.c:21",
       "calls": [
         "d2_ClearStatusTextSlots"
       ],
@@ -92,7 +92,7 @@
       "actions": [
         "opened = 1"
       ],
-      "src": "d2_RunKontorTradeHud.c:30",
+      "src": "d2_RunKontorTradeHud.c:28",
       "calls": [
         "d2_OpenShopTradePanel"
       ],
@@ -105,7 +105,7 @@
       "actions": [
         "opened = 2"
       ],
-      "src": "d2_RunKontorTradeHud.c:33",
+      "src": "d2_RunKontorTradeHud.c:31",
       "calls": [
         "d2_OpenLagerTradeMode2"
       ],
@@ -115,7 +115,7 @@
       "from": "menu",
       "to": "closed",
       "event": "loop-end",
-      "src": "d2_RunKontorTradeHud.c:24",
+      "src": "d2_RunKontorTradeHud.c:22",
       "doc": "The player leaves the room or the frame loop is ended from outside. The menu function returns to its caller."
     }
   ]

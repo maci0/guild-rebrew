@@ -185,7 +185,7 @@
         "d2_AddToRadioGroup"
       ],
       "doc": "The game calls the function, which starts this dialog.",
-      "src": "d2_RunChooseHistoryMenu.c:68"
+      "src": "d2_RunChooseHistoryMenu.c:62"
     },
     {
       "from": "list",
@@ -202,28 +202,28 @@
         "d2_RunChoosePlayerDialog"
       ],
       "doc": "Script Startmenu/B_Persoenliches.esc plays with loop flags 0x12d6.",
-      "src": "d2_RunChooseHistoryMenu.c:106"
+      "src": "d2_RunChooseHistoryMenu.c:100"
     },
     {
       "from": "list",
       "to": "cancelled",
       "event": "click-cancel",
       "doc": "The player presses the cancel button.",
-      "src": "d2_RunChooseHistoryMenu.c:102"
+      "src": "d2_RunChooseHistoryMenu.c:96"
     },
     {
       "from": "list",
       "to": "cancelled",
       "event": "key-esc",
       "doc": "The player presses Esc to leave the dialog.",
-      "src": "d2_RunChooseHistoryMenu.c:102"
+      "src": "d2_RunChooseHistoryMenu.c:96"
     },
     {
       "from": "list",
       "to": "cancelled",
       "event": "right-click",
       "doc": "The player right clicks, which dismisses the dialog.",
-      "src": "d2_RunChooseHistoryMenu.c:102"
+      "src": "d2_RunChooseHistoryMenu.c:96"
     },
     {
       "from": "player",
@@ -235,7 +235,7 @@
         "d2_SetFormVisibility"
       ],
       "doc": "The player backed out of the player data; the list returns.",
-      "src": "d2_RunChooseHistoryMenu.c:136"
+      "src": "d2_RunChooseHistoryMenu.c:130"
     },
     {
       "from": "player",
@@ -245,7 +245,7 @@
         "d2_RunChooseCharacterIntroDialog"
       ],
       "doc": "The player data is complete.",
-      "src": "d2_RunChooseHistoryMenu.c:142"
+      "src": "d2_RunChooseHistoryMenu.c:136"
     },
     {
       "from": "intro",
@@ -256,7 +256,7 @@
         "d2_RunParentProfessionSelection"
       ],
       "doc": "The player wants to choose parents.",
-      "src": "d2_RunChooseHistoryMenu.c:143"
+      "src": "d2_RunChooseHistoryMenu.c:137"
     },
     {
       "from": "intro",
@@ -266,7 +266,7 @@
         "d2_ShowChooseProfessionDialog"
       ],
       "doc": "The player wants to pick a profession directly.",
-      "src": "d2_RunChooseHistoryMenu.c:151"
+      "src": "d2_RunChooseHistoryMenu.c:145"
     },
     {
       "from": "intro",
@@ -277,7 +277,7 @@
         "d2_RunChoosePlayerDialog"
       ],
       "doc": "The player backed out of the creation mode, so the player data wizard opens again. retry_selection makes the next frame run the accept path again.",
-      "src": "d2_RunChooseHistoryMenu.c:163"
+      "src": "d2_RunChooseHistoryMenu.c:157"
     },
     {
       "from": "parents",
@@ -288,7 +288,7 @@
         "ret = 1"
       ],
       "doc": "Both results end here: a failed selection only sets retry_selection and leaves accepted_selection nonzero.",
-      "src": "d2_RunChooseHistoryMenu.c:169"
+      "src": "d2_RunChooseHistoryMenu.c:163"
     },
     {
       "from": "profession",
@@ -303,7 +303,7 @@
         "gm_FindHeadIconIndex"
       ],
       "doc": "A profession was picked; the setup is complete.",
-      "src": "d2_RunChooseHistoryMenu.c:152"
+      "src": "d2_RunChooseHistoryMenu.c:146"
     },
     {
       "from": "profession",
@@ -315,7 +315,7 @@
         "d2_RunChoosePlayerDialog"
       ],
       "doc": "The player backed out of the profession choice.",
-      "src": "d2_RunChooseHistoryMenu.c:158"
+      "src": "d2_RunChooseHistoryMenu.c:152"
     }
   ],
   "notes": [

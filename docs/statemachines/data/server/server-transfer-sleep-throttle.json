@@ -110,7 +110,7 @@
       "actions": [
         "count = 0"
       ],
-      "src": "server.c:486",
+      "src": "server.c:485",
       "doc": "A new transfer phase starts counting from zero."
     },
     {
@@ -120,7 +120,7 @@
       "actions": [
         "count = 0"
       ],
-      "src": "server.c:486",
+      "src": "server.c:485",
       "doc": "A new transfer phase starts counting from zero."
     }
   ],

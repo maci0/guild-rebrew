@@ -274,7 +274,7 @@
       "from": "selected",
       "to": "r-item",
       "event": "run",
-      "src": "ai_StartEducationObject.c:59",
+      "src": "ai_StartEducationObject.c:58",
       "doc": "The decision loop executes the stored method for the entity."
     },
     {
@@ -403,7 +403,7 @@
         "gm_QueryEntities"
       ],
       "returns": "0",
-      "src": "ai_StartEducationObject.c:77",
+      "src": "ai_StartEducationObject.c:76",
       "doc": "The object is no longer in the actor's inventory, so nothing is used."
     },
     {
@@ -415,7 +415,7 @@
         "gm_LookupSpecialObject"
       ],
       "returns": "0",
-      "src": "ai_StartEducationObject.c:80",
+      "src": "ai_StartEducationObject.c:79",
       "doc": "The object has no special object definition, so nothing is used."
     },
     {
@@ -425,7 +425,7 @@
         "gm_QueryEntities",
         "gm_LookupSpecialObject"
       ],
-      "src": "ai_StartEducationObject.c:81",
+      "src": "ai_StartEducationObject.c:80",
       "doc": "Object and definition are present, so the actor uses the object."
     },
     {
@@ -436,7 +436,7 @@
         "gm_UseSpecialObject"
       ],
       "returns": "0",
-      "src": "ai_StartEducationObject.c:86",
+      "src": "ai_StartEducationObject.c:85",
       "doc": "The object could not be used, so the action fails."
     },
     {
@@ -451,7 +451,7 @@
         "gm_UseSpecialObject"
       ],
       "returns": "0x1d",
-      "src": "ai_StartEducationObject.c:87",
+      "src": "ai_StartEducationObject.c:86",
       "doc": "The use succeeded with the result-text flag set (always for 0x173 and 0x15b), so g_1009658 gets g_1009638 times the object value for the desire update."
     },
     {
@@ -466,7 +466,7 @@
         "gm_UseSpecialObject"
       ],
       "returns": "0x1d",
-      "src": "ai_StartEducationObject.c:91",
+      "src": "ai_StartEducationObject.c:90",
       "doc": "Branch for a flag value of -1. No known writer sets -1, so this path is not reached by the recovered handlers; it would store a negative half value."
     },
     {
@@ -480,12 +480,12 @@
         "gm_UseSpecialObject"
       ],
       "returns": "0x1d",
-      "src": "ai_StartEducationObject.c:95",
+      "src": "ai_StartEducationObject.c:94",
       "doc": "The use succeeded with the result-text flag clear, so g_1009658 is left unchanged. The action still counts as executed."
     }
   ],
   "notes": [
     "Both functions exist in GOLDTL and GOLDDETL. ai_RunUseObjectAps lives in ai_StartEducationObject.c.",
-    "The negative scale is read from 0x6628cc in GOLDTL and is flt_0_5 in GOLDDETL (ai_StartEducationObject.c:61..67)."
+    "The negative scale is read from 0x6628cc in GOLDTL and is flt_0_5 in GOLDDETL (ai_StartEducationObject.c:60..66)."
   ]
 }

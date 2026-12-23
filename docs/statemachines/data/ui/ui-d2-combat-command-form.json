@@ -79,7 +79,7 @@
         "d2_LoadForm"
       ],
       "doc": "The unit is visible, so the popup is loaded next to it.",
-      "src": "d2_ShowCombatCommandForm.c:19"
+      "src": "d2_ShowCombatCommandForm.c:18"
     },
     {
       "from": "none",
@@ -87,7 +87,7 @@
       "event": "show",
       "guard": "!on_screen",
       "doc": "The unit has no screen rectangle, so no popup appears.",
-      "src": "d2_ShowCombatCommandForm.c:19"
+      "src": "d2_ShowCombatCommandForm.c:18"
     },
     {
       "from": "shown",
@@ -103,7 +103,7 @@
         "d2_LoadForm"
       ],
       "doc": "The old popup is destroyed and a new one is loaded next to the unit, so it follows the newly chosen unit.",
-      "src": "d2_ShowCombatCommandForm.c:14"
+      "src": "d2_ShowCombatCommandForm.c:13"
     },
     {
       "from": "shown",
@@ -117,7 +117,7 @@
         "d2_DestroyForm"
       ],
       "doc": "The old popup is destroyed and, because the unit is not on screen, none replaces it.",
-      "src": "d2_ShowCombatCommandForm.c:14"
+      "src": "d2_ShowCombatCommandForm.c:13"
     },
     {
       "from": "shown",

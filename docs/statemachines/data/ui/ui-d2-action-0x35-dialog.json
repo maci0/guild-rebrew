@@ -134,14 +134,14 @@
       "to": "check",
       "event": "enter",
       "doc": "The player chose to have a pamphlet (action 0x35) written about another person.",
-      "src": "d2_RunAction0x35Dialog.c:54"
+      "src": "d2_RunAction0x35Dialog.c:53"
     },
     {
       "from": "check",
       "to": "closed",
       "guard": "!target_valid",
       "doc": "The target is missing, has no dynasty slot or is the player's own character. Nothing happens.",
-      "src": "d2_RunAction0x35Dialog.c:54"
+      "src": "d2_RunAction0x35Dialog.c:53"
     },
     {
       "from": "check",
@@ -154,7 +154,7 @@
         "d2_ShowModalMessageBox"
       ],
       "doc": "The action count lookup for this target fails. Message 0x190f is shown (wording not in this file) and nothing starts.",
-      "src": "d2_RunAction0x35Dialog.c:63"
+      "src": "d2_RunAction0x35Dialog.c:62"
     },
     {
       "from": "check",
@@ -167,7 +167,7 @@
         "d2_ShowModalMessageBox"
       ],
       "doc": "The player already runs a Heimsuchung (haunting, action 0x88) against the target. Message 0x409f is shown and nothing starts.",
-      "src": "d2_RunAction0x35Dialog.c:72"
+      "src": "d2_RunAction0x35Dialog.c:71"
     },
     {
       "from": "check",
@@ -180,14 +180,14 @@
         "d2_ShowModalMessageBox"
       ],
       "doc": "More than three such actions already exist. Message 0x190e is shown and nothing starts.",
-      "src": "d2_RunAction0x35Dialog.c:80"
+      "src": "d2_RunAction0x35Dialog.c:79"
     },
     {
       "from": "check",
       "to": "closed",
       "guard": "!blocker_ok",
       "doc": "The player lacks the 1 action point the order costs. The blocker check shows its own message.",
-      "src": "d2_RunAction0x35Dialog.c:85"
+      "src": "d2_RunAction0x35Dialog.c:84"
     },
     {
       "from": "check",
@@ -197,7 +197,7 @@
         "d2_DrawLawCandidateStatus"
       ],
       "doc": "All checks pass. The scroll appears with the target's status drawn on it.",
-      "src": "d2_RunAction0x35Dialog.c:89"
+      "src": "d2_RunAction0x35Dialog.c:88"
     },
     {
       "from": "open",
@@ -213,7 +213,7 @@
         "cm_SendCopyEntityData"
       ],
       "doc": "The player accepts. A kind 0x35 message is sent with the local player as both actor fields (+8 and +0xc), the target's id (+0x68), the current game time and a random byte 0 to 0x1c at +0x6d, whose use is not in this file; the scroll closes. The gm_StartFilteredEntitySearch(1, 5, 0xa) call before it has its result discarded.",
-      "src": "d2_RunAction0x35Dialog.c:108"
+      "src": "d2_RunAction0x35Dialog.c:107"
     },
     {
       "from": "open",
@@ -223,7 +223,7 @@
         "close_requested = 1"
       ],
       "doc": "The player declines. Nothing is sent and the scroll closes.",
-      "src": "d2_RunAction0x35Dialog.c:135"
+      "src": "d2_RunAction0x35Dialog.c:134"
     },
     {
       "from": "open",
@@ -233,7 +233,7 @@
         "close_requested = 1"
       ],
       "doc": "The player right-clicks to dismiss the dialog. It closes at the end of this frame.",
-      "src": "d2_RunAction0x35Dialog.c:104"
+      "src": "d2_RunAction0x35Dialog.c:103"
     },
     {
       "from": "open",
@@ -243,7 +243,7 @@
         "d2_DestroyForm"
       ],
       "doc": "The frame loop sees the close request. The dialog is removed from the screen and control returns to the caller.",
-      "src": "d2_RunAction0x35Dialog.c:139"
+      "src": "d2_RunAction0x35Dialog.c:138"
     }
   ],
   "notes": [

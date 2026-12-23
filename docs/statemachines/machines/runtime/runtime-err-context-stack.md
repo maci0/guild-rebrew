@@ -50,11 +50,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | No buffer | alloc | `count == 0` | No buffer | A request for zero frames is refused. | `ret = -1`<br>`trap = 0` |  | `tr_AllocTraceBuffer.c:24` |
-| 1 | No buffer | alloc | `!alloc_ok` | No buffer | The allocator has no memory for the frames, so the game runs without a context stack. | `ret = -3`<br>`trap = 0` |  | `tr_AllocTraceBuffer.c:31` |
-| 2 | No buffer | alloc |  | Buffer allocated | Every frame is filled from a template that carries a guard string at offset 0 and at offset 0x74. | `capacity = count`<br>`depth = 0`<br>`ret = 0`<br>`trap = 0` | `m_alloc` | `tr_AllocTraceBuffer.c:34` |
-| 3 | Buffer allocated | alloc | `count == 0` | Buffer allocated | A request for zero frames is refused, also when a stack already exists. | `ret = -1`<br>`trap = 0` |  | `tr_AllocTraceBuffer.c:24` |
-| 4 | Buffer allocated | alloc |  | Buffer allocated | A second allocation is refused. The existing stack stays in use. | `ret = -2`<br>`trap = 0` |  | `tr_AllocTraceBuffer.c:27` |
+| 0 | No buffer | alloc | `count == 0` | No buffer | A request for zero frames is refused. | `ret = -1`<br>`trap = 0` |  | `tr_AllocTraceBuffer.c:23` |
+| 1 | No buffer | alloc | `!alloc_ok` | No buffer | The allocator has no memory for the frames, so the game runs without a context stack. | `ret = -3`<br>`trap = 0` |  | `tr_AllocTraceBuffer.c:30` |
+| 2 | No buffer | alloc |  | Buffer allocated | Every frame is filled from a template that carries a guard string at offset 0 and at offset 0x74. | `capacity = count`<br>`depth = 0`<br>`ret = 0`<br>`trap = 0` | `m_alloc` | `tr_AllocTraceBuffer.c:33` |
+| 3 | Buffer allocated | alloc | `count == 0` | Buffer allocated | A request for zero frames is refused, also when a stack already exists. | `ret = -1`<br>`trap = 0` |  | `tr_AllocTraceBuffer.c:23` |
+| 4 | Buffer allocated | alloc |  | Buffer allocated | A second allocation is refused. The existing stack stays in use. | `ret = -2`<br>`trap = 0` |  | `tr_AllocTraceBuffer.c:26` |
 | 5 | No buffer | push |  | No buffer | Top and end are both 0, so the full check fires. | `trap = 1` |  | `ErrorContext.c:9` |
 | 6 | Buffer allocated | push | `depth >= capacity` | Buffer allocated | More than the reserved number of notes are open at once. This is a programming error and stops in the debugger. | `trap = 1` |  | `ErrorContext.c:9` |
 | 7 | Buffer allocated | push |  | Buffer allocated | The game notes what it is about to do. Stores line at +0x70, up to 0x2f bytes of msg at +0xe and of module at +0x3e. | `depth++`<br>`trap = 0` |  | `ErrorContext.c:30` |
@@ -63,9 +63,9 @@ stateDiagram-v2
 | 10 | Buffer allocated | pop |  | Buffer allocated | A pop without a matching push is a programming error and stops in the debugger. | `trap = 1` |  | `ErrorContext.c:99` |
 | 11 | No buffer | dump |  | No buffer | With no stack there is nothing to write to the tracker log. | `dumped = 0`<br>`trap = 0` |  | `ErrorContext.c:112` |
 | 12 | Buffer allocated | dump |  | Buffer allocated | Walks from the top frame down to the base and logs each one at severity 0x400 (___tracker.log). | `dumped = depth`<br>`trap = 0` | `LogMessageInternal` | `ErrorContext.c:114` |
-| 13 | No buffer | free |  | No buffer | Freeing a stack that was never allocated is a programming error and stops in the debugger. | `trap = 1` |  | `tr_AllocTraceBuffer.c:93` |
-| 14 | Buffer allocated | free | `depth == 0` | No buffer | At client exit all notes are closed, so the stack memory is returned to the allocator. | `capacity = 0`<br>`trap = 0` | `m_FreeTracked` | `tr_AllocTraceBuffer.c:87` |
-| 15 | Buffer allocated | free |  | Buffer allocated | Frames are still pushed (base < top). Nothing is freed. | `trap = 1` |  | `tr_AllocTraceBuffer.c:93` |
+| 13 | No buffer | free |  | No buffer | Freeing a stack that was never allocated is a programming error and stops in the debugger. | `trap = 1` |  | `tr_AllocTraceBuffer.c:92` |
+| 14 | Buffer allocated | free | `depth == 0` | No buffer | At client exit all notes are closed, so the stack memory is returned to the allocator. | `capacity = 0`<br>`trap = 0` | `m_FreeTracked` | `tr_AllocTraceBuffer.c:86` |
+| 15 | Buffer allocated | free |  | Buffer allocated | Frames are still pushed (base < top). Nothing is freed. | `trap = 1` |  | `tr_AllocTraceBuffer.c:92` |
 
 ## Events
 

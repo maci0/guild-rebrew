@@ -63,7 +63,7 @@ stateDiagram-v2
 | 1 | Player or computer? | automatic | `!is_player` | Computer attempt | The character is computer controlled. |  | `gm_LookupEntityRecordById` | `d2_RunErpressungDialog.c:108` |
 | 2 | Player or computer? | automatic |  | Victim list shown | The player sees who can be blackmailed. |  | `d2_LoadForm` `gm_CollectEntityCrimesByGroup` `d2_BuildPersonStatusDesc` `d2_DrawPersonCard` | `d2_RunErpressungDialog.c:139` |
 | 3 | Computer attempt | automatic | `!target_ok` | Returned 0x60 | The person to be blackmailed does not exist, so the computer character's attempt ends at once. | `ret = 0x60` |  | `d2_RunErpressungDialog.c:110` |
-| 4 | Computer attempt | automatic | `ai_roll_ok` | Returned 0x10 | Enough evidence: action 0x45, HE_ERPRESSUNG (blackmail), is requested with the current game time. The dialog also computes now + 96 hours with gm_AddTime but never uses it; the 96-hour wait comes from the action's start handler he_StartDuellChallenge (he_StartDuellChallenge.c:66). | `ret = 0x10` | `gs_CollectEvidenceForTarget` `gm_RandomMod` `gm_AddTime` `cm_SendCopyEntityData` | `d2_RunErpressungDialog.c:131` |
+| 4 | Computer attempt | automatic | `ai_roll_ok` | Returned 0x10 | Enough evidence: action 0x45, HE_ERPRESSUNG (blackmail), is requested with the current game time. The dialog also computes now + 96 hours with gm_AddTime but never uses it; the 96-hour wait comes from the action's start handler he_StartDuellChallenge (he_StartDuellChallenge.c:64). | `ret = 0x10` | `gs_CollectEvidenceForTarget` `gm_RandomMod` `gm_AddTime` `cm_SendCopyEntityData` | `d2_RunErpressungDialog.c:131` |
 | 5 | Computer attempt | automatic |  | Returned 0x10 | Too little evidence: the attempt only costs 0x1a favour with the victim. | `ret = 0x10` | `cm_RequestCopyEntityData` | `d2_RunErpressungDialog.c:135` |
 | 6 | Victim list shown | click-person | `!can_act` | Victim list shown | The player lacks the 2 action points; nothing happens. |  |  | `d2_RunErpressungDialog.c:186` |
 | 7 | Victim list shown | click-person | `victim_immune` | Victim list shown | This person cannot be blackmailed right now; text 0x1d52. |  | `d2_ShowModalMessageBox` | `d2_RunErpressungDialog.c:188` |
@@ -102,4 +102,4 @@ stateDiagram-v2
 ## Notes
 
 - A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.
-- Mask 0x200 at +0x1c8 marks a person who is already being blackmailed (set on the victim by he_StartDuellChallenge, the start handler registered for action 0x45 at he_RegisterEventHandlers.c:142). GOLD differs by 3 bytes in size and uses ERPRESSUNG_ macros for form and message. Loop flags 0x657c7.
+- Mask 0x200 at +0x1c8 marks a person who is already being blackmailed (set on the victim by he_StartDuellChallenge, the start handler registered for action 0x45 at he_RegisterEventHandlers.c:190). GOLD differs by 3 bytes in size and uses ERPRESSUNG_ macros for form and message. Loop flags 0x657c7.

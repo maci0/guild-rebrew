@@ -94,7 +94,7 @@
         "io_AppendText"
       ],
       "doc": "The player's evidence against the victim is collected and the dialog is shown.",
-      "src": "gm_HandleErpressung.c:77"
+      "src": "gm_HandleErpressung.c:75"
     },
     {
       "from": "open",
@@ -116,7 +116,7 @@
         "d2_DestroyForm"
       ],
       "doc": "The evidence holds: action 0x45 is sent with the player as blackmailer (+0xac) and the picked person as victim (+0xb0), and the client waits for it. When the player's flag 0x100 is set, text 0x1d5a tells how long the hold lasts (now + 96 hours).",
-      "src": "gm_HandleErpressung.c:96"
+      "src": "gm_HandleErpressung.c:94"
     },
     {
       "from": "open",
@@ -134,7 +134,7 @@
         "d2_DestroyForm"
       ],
       "doc": "The evidence is too weak: the favor between the two drops by 26, the player loses 2 action points and text 0x1d59 reports the failure.",
-      "src": "gm_HandleErpressung.c:123"
+      "src": "gm_HandleErpressung.c:121"
     },
     {
       "from": "open",
@@ -147,7 +147,7 @@
         "d2_DestroyForm"
       ],
       "doc": "The player takes the second answer and nothing happens.",
-      "src": "gm_HandleErpressung.c:131"
+      "src": "gm_HandleErpressung.c:129"
     },
     {
       "from": "open",
@@ -157,7 +157,7 @@
         "d2_DestroyForm"
       ],
       "doc": "The dialog is dismissed without a decision.",
-      "src": "gm_HandleErpressung.c:136"
+      "src": "gm_HandleErpressung.c:134"
     }
   ],
   "notes": [

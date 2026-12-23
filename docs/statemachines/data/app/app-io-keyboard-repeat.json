@@ -110,7 +110,7 @@
         "last_key = key"
       ],
       "doc": "A key press is reported to the frame and becomes the repeat candidate. The stamp is set 9 ticks ahead, which lengthens the first wait.",
-      "src": "io_PollKeyboardInput.c:89"
+      "src": "io_PollKeyboardInput.c:86"
     },
     {
       "from": "idle",
@@ -120,7 +120,7 @@
         "last_key = 0"
       ],
       "doc": "Input is suspended, so the press is discarded.",
-      "src": "io_PollKeyboardInput.c:77"
+      "src": "io_PollKeyboardInput.c:74"
     },
     {
       "from": "delay",
@@ -133,7 +133,7 @@
         "last_key = 0"
       ],
       "doc": "The key was released before it repeated.",
-      "src": "io_PollKeyboardInput.c:106"
+      "src": "io_PollKeyboardInput.c:103"
     },
     {
       "from": "repeating",
@@ -146,7 +146,7 @@
         "last_key = 0"
       ],
       "doc": "The key was released; repeating stops.",
-      "src": "io_PollKeyboardInput.c:106"
+      "src": "io_PollKeyboardInput.c:103"
     },
     {
       "from": "delay",
@@ -158,7 +158,7 @@
         "stamp = now"
       ],
       "doc": "The key was held long enough: it is reported again and the fast repeat begins.",
-      "src": "io_PollKeyboardInput.c:101"
+      "src": "io_PollKeyboardInput.c:98"
     },
     {
       "from": "repeating",
@@ -170,7 +170,7 @@
         "stamp = now"
       ],
       "doc": "Another repeat of the held key.",
-      "src": "io_PollKeyboardInput.c:101"
+      "src": "io_PollKeyboardInput.c:98"
     },
     {
       "from": "delay",
@@ -180,7 +180,7 @@
         "last_key = 0"
       ],
       "doc": "Still waiting; this frame sees no key.",
-      "src": "io_PollKeyboardInput.c:64"
+      "src": "io_PollKeyboardInput.c:61"
     },
     {
       "from": "repeating",
@@ -190,7 +190,7 @@
         "last_key = 0"
       ],
       "doc": "Between two repeats; this frame sees no key.",
-      "src": "io_PollKeyboardInput.c:64"
+      "src": "io_PollKeyboardInput.c:61"
     },
     {
       "from": "idle",
@@ -200,7 +200,7 @@
         "last_key = 0"
       ],
       "doc": "No key is pressed or held, so the game gets no key in this frame.",
-      "src": "io_PollKeyboardInput.c:64"
+      "src": "io_PollKeyboardInput.c:61"
     }
   ],
   "notes": [

@@ -146,7 +146,7 @@ stateDiagram-v2
 | 11 | 5 reseed RNG | return |  | Idle | The message is handled. The queue walker continues. |  |  | `0x004c98e9` |
 | 12 | Idle | exec-client | `sub == 6` | 6 store byte 0x6a375c | A one byte setting is distributed. Its game meaning is unknown. | `status = 1` |  | `0x004c9713` |
 | 13 | 6 store byte 0x6a375c | return |  | Idle | The message is handled. The queue walker continues. |  |  | `0x004c98e9` |
-| 14 | Idle | exec-client | `sub == 7` | 7 store dword 0x14cbcb4 | The server sends each connected player its index in the connection loop at game start (server.c:422). What the client uses the value for was not traced. | `status = 1` |  | `0x004c9704` |
+| 14 | Idle | exec-client | `sub == 7` | 7 store dword 0x14cbcb4 | The server sends each connected player its index in the connection loop at game start (server.c:421). What the client uses the value for was not traced. | `status = 1` |  | `0x004c9704` |
 | 15 | 7 store dword 0x14cbcb4 | return |  | Idle | The message is handled. The queue walker continues. |  |  | `0x004c98e9` |
 | 16 | Idle | exec-client | `sub == 8 && !mission_active && entity_ok` | 8 begin mission entity | A mission begins for one character. Only one mission can be active. | `status = 1` | `gm_LookupEntityRecordById` | `0x004c971e` |
 | 17 | 8 begin mission entity | return |  | Idle | The message is handled. The queue walker continues. |  |  | `0x004c98e9` |

@@ -86,7 +86,7 @@
         "UpdateSceneLighting"
       ],
       "doc": "Hardware rendering is switched on. Object aux slots are cleaned when the engine is up, the floor tile cache and the active sky's dome vertices are reset, and because the value changed the scene cache, textures and lighting are rebuilt when the engine is initialised.",
-      "src": "d3_SetHardwareRendering.c:27"
+      "src": "d3_SetHardwareRendering.c:28"
     },
     {
       "from": "hardware",
@@ -99,7 +99,7 @@
         "d3_ResetSkyDomeVertices"
       ],
       "doc": "A repeated request still cleans the aux slots and resets the floor tile and sky dome caches, but textures are not reloaded because the value did not change.",
-      "src": "d3_SetHardwareRendering.c:25"
+      "src": "d3_SetHardwareRendering.c:26"
     },
     {
       "from": "hardware",
@@ -115,7 +115,7 @@
         "UpdateSceneLighting"
       ],
       "doc": "Hardware rendering is switched off, or no device exists. When the engine is initialised the scene cache, textures and lighting are rebuilt for the software path.",
-      "src": "d3_SetHardwareRendering.c:37"
+      "src": "d3_SetHardwareRendering.c:38"
     },
     {
       "from": "software",
@@ -123,11 +123,11 @@
       "event": "set",
       "guard": "!(device && enabled)",
       "doc": "Software rendering stays on; nothing is rebuilt.",
-      "src": "d3_SetHardwareRendering.c:39"
+      "src": "d3_SetHardwareRendering.c:40"
     }
   ],
   "notes": [
-    "The rebuild at d3_SetHardwareRendering.c:39 to 42 runs only when d3_Initialized is set; before init a change only stores the byte.",
+    "The rebuild at d3_SetHardwareRendering.c:40 to 42 runs only when d3_Initialized is set; before init a change only stores the byte.",
     "0x00633450 lies past the raw data of GOLD's .data section (raw bytes end at 0x00631000), so it is zero at load and the machine starts in software. The only writers are d3_SetHardwareRendering (0x0043bb93 stores 1, 0x0043bbd0 stores 0). Its caller at 0x0043c0ae is the GOLD engine init (GOLD 0x0043bc20, C in GOLD.d3_Init.c; the inventory names that address d2_RunCharacterDebugDialog), which passes the device byte g_63345c after d3d_SelectRenderDevice and d3d_CreateRenderDevice and before it sets d3_Initialized (0x0043c0c7). So GOLD draws through Direct3D whenever a render device was created, and the init call triggers no rebuild."
   ],
   "findings": []

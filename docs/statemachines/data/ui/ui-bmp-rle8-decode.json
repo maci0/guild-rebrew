@@ -168,7 +168,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "d2_GetBMPData.c:101",
+      "src": "d2_GetBMPData.c:100",
       "doc": "The file could not be opened: return 0 without touching the buffer."
     },
     {
@@ -187,7 +187,7 @@
         "fread"
       ],
       "doc": "Header: 0x28 bytes from offset 0x0e. biClrUsed 0 counts as 0x100. The pixel data starts at biClrUsed * 4 + 0x36.",
-      "src": "d2_GetBMPData.c:30"
+      "src": "d2_GetBMPData.c:29"
     },
     {
       "from": "idle",
@@ -202,7 +202,7 @@
         "fread"
       ],
       "doc": "Not RLE8: one fread of biWidth items of biHeight bytes.",
-      "src": "d2_GetBMPData.c:77"
+      "src": "d2_GetBMPData.c:76"
     },
     {
       "from": "decoding",
@@ -216,7 +216,7 @@
         "memset"
       ],
       "doc": "Encoded run: count bytes of color code at buffer[width * row + col].",
-      "src": "d2_GetBMPData.c:71"
+      "src": "d2_GetBMPData.c:70"
     },
     {
       "from": "decoding",
@@ -228,7 +228,7 @@
         "row++"
       ],
       "doc": "The current row of the picture is complete and decoding goes on with the next row. This is escape 0, end of line.",
-      "src": "d2_GetBMPData.c:37"
+      "src": "d2_GetBMPData.c:36"
     },
     {
       "from": "decoding",
@@ -239,7 +239,7 @@
         "row = height"
       ],
       "doc": "Escape 1, end of bitmap: in d2_GetBMPData rowIndex jumps to the signed biHeight. vfs_LoadBmpBuffer sets the column to 0 and the row to abs(biHeight) instead (0x0040194a).",
-      "src": "d2_GetBMPData.c:41"
+      "src": "d2_GetBMPData.c:40"
     },
     {
       "from": "decoding",
@@ -254,7 +254,7 @@
         "fread"
       ],
       "doc": "Escape 2, delta: a second pair gives the column and row offsets.",
-      "src": "d2_GetBMPData.c:44"
+      "src": "d2_GetBMPData.c:43"
     },
     {
       "from": "decoding",
@@ -267,19 +267,19 @@
         "fread"
       ],
       "doc": "Escape 3 to 255, literal run: code bytes are read into the buffer. An odd code reads code + 1 bytes to consume the pad byte.",
-      "src": "d2_GetBMPData.c:49"
+      "src": "d2_GetBMPData.c:48"
     },
     {
       "from": "row-check",
       "to": "decoding",
       "guard": "row < abs(height)",
-      "src": "d2_GetBMPData.c:33",
+      "src": "d2_GetBMPData.c:32",
       "doc": "More rows remain: read the next pair."
     },
     {
       "from": "row-check",
       "to": "post",
-      "src": "d2_GetBMPData.c:33",
+      "src": "d2_GetBMPData.c:32",
       "doc": "All rows are done or end of bitmap was read: leave the loop."
     },
     {
@@ -297,7 +297,7 @@
         "m_FreeTracked"
       ],
       "doc": "Row i is swapped with row height - 1 - i for the first height / 2 rows through a temporary row allocated with tag str_gfx_tGetBMPData.",
-      "src": "d2_GetBMPData.c:80"
+      "src": "d2_GetBMPData.c:79"
     },
     {
       "from": "post",
@@ -308,7 +308,7 @@
       "calls": [
         "fclose"
       ],
-      "src": "d2_GetBMPData.c:99",
+      "src": "d2_GetBMPData.c:98",
       "doc": "No flip requested or the height is not positive: close the file and return 1."
     }
   ],

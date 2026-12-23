@@ -107,7 +107,7 @@
       "to": "branch",
       "event": "start",
       "doc": "An office holder starts Gegenspionage (counter espionage) to uncover spies.",
-      "src": "gm_HandleGegenspionage.c:71"
+      "src": "gm_HandleGegenspionage.c:70"
     },
     {
       "from": "branch",
@@ -117,7 +117,7 @@
         "ret = 0x20"
       ],
       "doc": "The AI person has fewer than the 4 action points needed. The AI person cannot afford the action. Code 0x20 reports that to the AI caller; the exact meaning of the bit was not established.",
-      "src": "gm_HandleGegenspionage.c:86"
+      "src": "gm_HandleGegenspionage.c:85"
     },
     {
       "from": "branch",
@@ -135,7 +135,7 @@
         "cm_SendCopyEntityData"
       ],
       "doc": "The AI person spends 4 points and every spying action against it is ended early. The result tells the AI whether a spy was found (0x12) or not (2).",
-      "src": "gm_HandleGegenspionage.c:95"
+      "src": "gm_HandleGegenspionage.c:94"
     },
     {
       "from": "branch",
@@ -146,7 +146,7 @@
         "d2_GetWindowListItem"
       ],
       "doc": "The human player is asked to confirm the counter espionage.",
-      "src": "gm_HandleGegenspionage.c:108"
+      "src": "gm_HandleGegenspionage.c:107"
     },
     {
       "from": "dialog",
@@ -168,7 +168,7 @@
         "d2_ShowModalMessageBox"
       ],
       "doc": "The player confirms: 4 points are spent, spying actions against the player end, and a box lists each spy (text 0x1db9) or says none was found (text 0x1dba).",
-      "src": "gm_HandleGegenspionage.c:118"
+      "src": "gm_HandleGegenspionage.c:117"
     },
     {
       "from": "dialog",
@@ -180,7 +180,7 @@
         "d2_ShowModalMessageBox"
       ],
       "doc": "The player confirms with fewer than 4 action points: message 0x74 says so, nothing is spent and the form stays open.",
-      "src": "gm_HandleGegenspionage.c:119"
+      "src": "gm_HandleGegenspionage.c:118"
     },
     {
       "from": "dialog",
@@ -190,7 +190,7 @@
         "ret = 2"
       ],
       "doc": "The player cancels. Nothing is spent.",
-      "src": "gm_HandleGegenspionage.c:148"
+      "src": "gm_HandleGegenspionage.c:147"
     },
     {
       "from": "dialog",
@@ -200,11 +200,11 @@
         "ret = 2"
       ],
       "doc": "A right click closes the form like cancel.",
-      "src": "gm_HandleGegenspionage.c:152"
+      "src": "gm_HandleGegenspionage.c:151"
     }
   ],
   "notes": [
-    "The player path always returns 2 (gm_HandleGegenspionage.c:157).",
-    "The two paths end a spying action differently. The AI path sets both time fields +0x52 and +0xc8 of the action to the current game time and sends it with cm_SendSetHE(action +0x70, action) (gm_HandleGegenspionage.c:99-101); the player path sets only +0x52 and sends cm_SendSetHE(0, action) (lines 131-133)."
+    "The player path always returns 2 (gm_HandleGegenspionage.c:156).",
+    "The two paths end a spying action differently. The AI path sets both time fields +0x52 and +0xc8 of the action to the current game time and sends it with cm_SendSetHE(action +0x70, action) (gm_HandleGegenspionage.c:98-100); the player path sets only +0x52 and sends cm_SendSetHE(0, action) (lines 131-133)."
   ]
 }

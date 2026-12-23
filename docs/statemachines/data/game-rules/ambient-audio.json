@@ -124,7 +124,7 @@
       "event": "frame",
       "guard": "!outdoor",
       "doc": "Inside a building or with ambient sound off: all timers are reset so nothing fires right after coming back out.",
-      "src": "gm_UpdateAmbientAudio.c:289"
+      "src": "gm_UpdateAmbientAudio.c:305"
     },
     {
       "from": "crickets",
@@ -138,7 +138,7 @@
         "sb_StopVoice"
       ],
       "doc": "The player went indoors or the season changed: the cricket voice stops.",
-      "src": "gm_UpdateAmbientAudio.c:82"
+      "src": "gm_UpdateAmbientAudio.c:62"
     },
     {
       "from": "crickets-full",
@@ -153,7 +153,7 @@
         "sb_StopVoice"
       ],
       "doc": "The player went indoors or the season changed: both loops stop.",
-      "src": "gm_UpdateAmbientAudio.c:87"
+      "src": "gm_UpdateAmbientAudio.c:67"
     },
     {
       "from": "crickets",
@@ -167,7 +167,7 @@
         "sb_StopVoice"
       ],
       "doc": "Heavy rain or winter silences the crickets.",
-      "src": "gm_UpdateAmbientAudio.c:132"
+      "src": "gm_UpdateAmbientAudio.c:112"
     },
     {
       "from": "crickets-full",
@@ -182,7 +182,7 @@
         "sb_StopVoice"
       ],
       "doc": "Heavy rain or winter silences both loops.",
-      "src": "gm_UpdateAmbientAudio.c:132"
+      "src": "gm_UpdateAmbientAudio.c:112"
     },
     {
       "from": "silent",
@@ -239,7 +239,7 @@
         "sb_StopVoice"
       ],
       "doc": "Outside summer the endless loop is dropped when the timer fires. Not reachable in practice, because a season change already stops both voices; the original code would also write through the cleared pointer here.",
-      "src": "gm_UpdateAmbientAudio.c:210"
+      "src": "gm_UpdateAmbientAudio.c:214"
     },
     {
       "from": "crickets",
@@ -250,7 +250,7 @@
         "sb_PlayVoice"
       ],
       "doc": "The timer fires again and the current playback has at most 2 loops left: a new Grillen_l playback starts. The old voice is not stopped; only the pointer is replaced, so it plays out its remaining loops.",
-      "src": "gm_UpdateAmbientAudio.c:168"
+      "src": "gm_UpdateAmbientAudio.c:163"
     },
     {
       "from": "crickets",
@@ -260,7 +260,7 @@
         "sb_SetVoiceVolume"
       ],
       "doc": "Between timers only the volume is adjusted to the camera height.",
-      "src": "gm_UpdateAmbientAudio.c:149"
+      "src": "gm_UpdateAmbientAudio.c:144"
     },
     {
       "from": "crickets-full",
@@ -270,7 +270,7 @@
         "sb_SetVoiceVolume"
       ],
       "doc": "Between timers only the volumes are adjusted to the camera height.",
-      "src": "gm_UpdateAmbientAudio.c:149"
+      "src": "gm_UpdateAmbientAudio.c:144"
     },
     {
       "from": "silent",
@@ -298,7 +298,7 @@
         "sb_StopVoice"
       ],
       "doc": "The player went indoors, the season changed or heavy rain began: the endless loop stops.",
-      "src": "gm_UpdateAmbientAudio.c:133"
+      "src": "gm_UpdateAmbientAudio.c:113"
     },
     {
       "from": "base-only",
@@ -323,14 +323,14 @@
         "sb_SetVoiceVolume"
       ],
       "doc": "The endless loop volume follows the camera height.",
-      "src": "gm_UpdateAmbientAudio.c:149"
+      "src": "gm_UpdateAmbientAudio.c:144"
     },
     {
       "from": "silent",
       "to": "silent",
       "event": "frame",
       "doc": "The player hears no crickets, and it is not yet time for them to start.",
-      "src": "gm_UpdateAmbientAudio.c:76"
+      "src": "gm_UpdateAmbientAudio.c:56"
     }
   ],
   "notes": [

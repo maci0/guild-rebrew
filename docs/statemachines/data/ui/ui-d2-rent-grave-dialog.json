@@ -134,7 +134,7 @@
       "to": "closing",
       "event": "frame",
       "guard": "right_click",
-      "src": "d2_RefreshRentAGraveOptions.c:162",
+      "src": "d2_RefreshRentAGraveOptions.c:160",
       "doc": "Right click closes without a choice."
     },
     {
@@ -149,7 +149,7 @@
         "d2_RefreshRentAGraveOptions",
         "d2_UpdateRentGraveOptions"
       ],
-      "src": "d2_RefreshRentAGraveOptions.c:182",
+      "src": "d2_RefreshRentAGraveOptions.c:180",
       "doc": "The option row is rebuilt with the clicked option selected; the menu variant recomputes the enabled options and the button."
     },
     {
@@ -175,7 +175,7 @@
       "calls": [
         "d2_SetFormVisibility"
       ],
-      "src": "d2_RefreshRentAGraveOptions.c:166",
+      "src": "d2_RefreshRentAGraveOptions.c:164",
       "doc": "The form is hidden and the sub dialog runs with sel."
     },
     {
@@ -188,7 +188,7 @@
       "calls": [
         "d2_SetFormVisibility"
       ],
-      "src": "d2_RefreshRentAGraveOptions.c:168",
+      "src": "d2_RefreshRentAGraveOptions.c:166",
       "doc": "The sub dialog succeeded; the form is shown again and closes on the next frame."
     },
     {
@@ -198,7 +198,7 @@
       "calls": [
         "d2_SetFormVisibility"
       ],
-      "src": "d2_RefreshRentAGraveOptions.c:172",
+      "src": "d2_RefreshRentAGraveOptions.c:170",
       "doc": "The sub dialog was cancelled or failed; the form is shown again."
     },
     {
@@ -208,7 +208,7 @@
       "calls": [
         "d2_DestroyForm"
       ],
-      "src": "d2_RefreshRentAGraveOptions.c:188",
+      "src": "d2_RefreshRentAGraveOptions.c:186",
       "doc": "The form is destroyed and d2_RunRentGraveDialog returns result."
     }
   ],

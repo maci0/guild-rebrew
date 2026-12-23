@@ -124,7 +124,7 @@
         "d2_CreateActionPopupSlot",
         "he_FreeAction"
       ],
-      "src": "he_RunMeisterpruefungNoticePrompt.c:38",
+      "src": "he_RunMeisterpruefungNoticePrompt.c:37",
       "doc": "No popup could be opened, so the message is dropped and the action ends without asking the player."
     },
     {
@@ -138,7 +138,7 @@
         "d2_SetForm",
         "io_AppendText"
       ],
-      "src": "he_RunMeisterpruefungNoticePrompt.c:45",
+      "src": "he_RunMeisterpruefungNoticePrompt.c:44",
       "doc": "The player is shown the offer."
     },
     {
@@ -150,7 +150,7 @@
         "d2_CloseActionPopup",
         "he_FreeAction"
       ],
-      "src": "he_RunMeisterpruefungNoticePrompt.c:48",
+      "src": "he_RunMeisterpruefungNoticePrompt.c:47",
       "doc": "The player did not answer within two hours. The popup closes and the offer counts as not accepted."
     },
     {
@@ -158,7 +158,7 @@
       "to": "s0",
       "event": "tick",
       "guard": "!slot_alive",
-      "src": "he_RunMeisterpruefungNoticePrompt.c:54",
+      "src": "he_RunMeisterpruefungNoticePrompt.c:53",
       "doc": "The popup window disappeared without an answer, so the action goes back and opens it again."
     },
     {
@@ -166,7 +166,7 @@
       "to": "s1",
       "event": "tick",
       "guard": "!prompt_active || button == -1",
-      "src": "he_RunMeisterpruefungNoticePrompt.c:57",
+      "src": "he_RunMeisterpruefungNoticePrompt.c:56",
       "doc": "The player has not answered this popup yet, or another popup has the input. The action keeps waiting."
     },
     {
@@ -182,7 +182,7 @@
         "d2_CloseActionPopup",
         "he_FreeAction"
       ],
-      "src": "he_RunMeisterpruefungNoticePrompt.c:60",
+      "src": "he_RunMeisterpruefungNoticePrompt.c:59",
       "doc": "The player accepts. The kind 0x7f record that asked is marked as accepted (f_b0 = 1) and pays out when it comes due."
     },
     {
@@ -194,14 +194,14 @@
         "d2_CloseActionPopup",
         "he_FreeAction"
       ],
-      "src": "he_RunMeisterpruefungNoticePrompt.c:67",
+      "src": "he_RunMeisterpruefungNoticePrompt.c:66",
       "doc": "The player declines and the popup closes. The kind 0x7f record stays unmarked."
     },
     {
       "from": "s1",
       "to": "s1",
       "event": "tick",
-      "src": "he_RunMeisterpruefungNoticePrompt.c:71",
+      "src": "he_RunMeisterpruefungNoticePrompt.c:70",
       "doc": "A button value this action does not know is ignored and the popup stays open."
     },
     {
@@ -212,21 +212,21 @@
         "d2_CloseActionPopup",
         "he_FreeAction"
       ],
-      "src": "he_RunMeisterpruefungNoticePrompt.c:78",
+      "src": "he_RunMeisterpruefungNoticePrompt.c:77",
       "doc": "The ended action is cleaned up: an open popup is closed and the record is released."
     },
     {
       "from": "s0",
       "to": "cancelled",
       "event": "cancel",
-      "src": "he_RunMeisterpruefungNoticePrompt.c:31",
+      "src": "he_RunMeisterpruefungNoticePrompt.c:30",
       "doc": "Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action."
     },
     {
       "from": "s1",
       "to": "cancelled",
       "event": "cancel",
-      "src": "he_RunMeisterpruefungNoticePrompt.c:31",
+      "src": "he_RunMeisterpruefungNoticePrompt.c:30",
       "doc": "Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action."
     }
   ],

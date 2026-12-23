@@ -43,12 +43,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Linked in scene | unlink |  | Detached | The siblings are joined around the object. If it was the first child, the parent's child pointer moves to the next sibling. |  |  | `d3_object.c:241` |
-| 1 | Linked in scene | remove-from-list |  | Detached | For object kinds 1 to 8 the neighbours are joined; other kinds only lose mask 2. If the removed object is the active camera, the engine is left without a camera. The object's own sibling pointers are not cleared. | `camera_cleared = is_camera` |  | `d3_object.c:149` |
-| 2 | Linked in scene | cleanup-draw |  | Linked in scene | The model parts are released: transparency reset, textures and animations given back, model released. The object stays in the tree without anything to draw. | `has_draw = 0` | `d3_ReleaseObjectResources` `m_FreeTracked` | `d3_object.c:215` |
-| 3 | Detached | cleanup-draw |  | Detached | The draw data of an already detached object is released. | `has_draw = 0` | `d3_ReleaseObjectResources` `m_FreeTracked` | `d3_object.c:215` |
-| 4 | Linked in scene | destroy |  | Disposed | The object is unlinked and disposed in one call, which returns 1. |  | `d3_UnlinkObject` `d3_DisposeObject` | `d3_object.c:271` |
-| 5 | Detached | destroy |  | Disposed | A detached object is disposed. The unlink step runs again: harmless on pointers cleared by d3_UnlinkObject, but after d3_RemoveObjectFromList the old sibling pointers are still set and are written through again. |  | `d3_UnlinkObject` `d3_DisposeObject` | `d3_object.c:271` |
+| 0 | Linked in scene | unlink |  | Detached | The siblings are joined around the object. If it was the first child, the parent's child pointer moves to the next sibling. |  |  | `d3_object.c:236` |
+| 1 | Linked in scene | remove-from-list |  | Detached | For object kinds 1 to 8 the neighbours are joined; other kinds only lose mask 2. If the removed object is the active camera, the engine is left without a camera. The object's own sibling pointers are not cleared. | `camera_cleared = is_camera` |  | `d3_object.c:152` |
+| 2 | Linked in scene | cleanup-draw |  | Linked in scene | The model parts are released: transparency reset, textures and animations given back, model released. The object stays in the tree without anything to draw. | `has_draw = 0` | `d3_ReleaseObjectResources` `m_FreeTracked` | `d3_object.c:218` |
+| 3 | Detached | cleanup-draw |  | Detached | The draw data of an already detached object is released. | `has_draw = 0` | `d3_ReleaseObjectResources` `m_FreeTracked` | `d3_object.c:218` |
+| 4 | Linked in scene | destroy |  | Disposed | The object is unlinked and disposed in one call, which returns 1. |  | `d3_UnlinkObject` `d3_DisposeObject` | `d3_object.c:266` |
+| 5 | Detached | destroy |  | Disposed | A detached object is disposed. The unlink step runs again: harmless on pointers cleared by d3_UnlinkObject, but after d3_RemoveObjectFromList the old sibling pointers are still set and are written through again. |  | `d3_UnlinkObject` `d3_DisposeObject` | `d3_object.c:266` |
 
 ## Events
 

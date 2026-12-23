@@ -49,7 +49,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Decision made | round-change |  | Not decided yet | The new round clears the latch; the master judges its workers again. | `checked = 0` |  | `gm_RunRoundUpdate.c:105` |
+| 0 | Decision made | round-change |  | Not decided yet | The new round clears the latch; the master judges its workers again. | `checked = 0` |  | `gm_RunRoundUpdate.c:112` |
 | 1 | Decision made | flag-fighters | `checked` | Decision made | The master already judged its workers. |  |  | `ai_FlagIdleWorkersForRecovery.c:34` |
 | 2 | Not decided yet | flag-fighters | `weak && roll < 0x20` | Decision made | A fighter is poorly trained, but in one of four cases the master lets it pass. | `checked = 1` | `gm_RandomMod` | `ai_FlagIdleWorkersForRecovery.c:48` |
 | 3 | Not decided yet | flag-fighters |  | Decision made | All idle fighters are chosen for training. | `checked = 1`<br>`marked = idle` |  | `ai_FlagIdleWorkersForRecovery.c:55` |

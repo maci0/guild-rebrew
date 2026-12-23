@@ -100,8 +100,8 @@
       "from": "idle",
       "to": "check",
       "event": "enter",
-      "doc": "The player asks to hire mercenaries from the Soeldnerbuch (d2_RunSoeldnerbuchDialog.c:340) or the Personalbuch (d2_ShowPersonalbuch.c:498).",
-      "src": "d2_PromptSoeldnerAmountDialog.c:64"
+      "doc": "The player asks to hire mercenaries from the Soeldnerbuch (d2_RunSoeldnerbuchDialog.c:321) or the Personalbuch (d2_ShowPersonalbuch.c:489).",
+      "src": "d2_PromptSoeldnerAmountDialog.c:62"
     },
     {
       "from": "check",
@@ -117,7 +117,7 @@
         "d2_ShowModalMessageBox"
       ],
       "doc": "The store holds too little: gm_CheckEntityStock shows message 0x75 with the goods id in a message box, no prompt appears and 0 is returned.",
-      "src": "d2_PromptSoeldnerAmountDialog.c:64"
+      "src": "d2_PromptSoeldnerAmountDialog.c:62"
     },
     {
       "from": "check",
@@ -133,7 +133,7 @@
         "main_RunFrameLoop"
       ],
       "doc": "The stock suffices. The prompt appears; the control's maximum is the stock of the town's goods type, capped at 0x12c0 (4800), divided by 32.",
-      "src": "d2_PromptSoeldnerAmountDialog.c:67"
+      "src": "d2_PromptSoeldnerAmountDialog.c:65"
     },
     {
       "from": "open",
@@ -148,7 +148,7 @@
         "d2_GetControlValue"
       ],
       "doc": "The player accepts. A message box confirms the hiring and the chosen amount is returned to the roster book.",
-      "src": "d2_PromptSoeldnerAmountDialog.c:84"
+      "src": "d2_PromptSoeldnerAmountDialog.c:82"
     },
     {
       "from": "open",
@@ -159,7 +159,7 @@
         "close_requested = 1"
       ],
       "doc": "The player presses cancel or Escape. Nothing is spent and 0 is returned.",
-      "src": "d2_PromptSoeldnerAmountDialog.c:78"
+      "src": "d2_PromptSoeldnerAmountDialog.c:76"
     },
     {
       "from": "open",
@@ -169,7 +169,7 @@
         "close_requested = 1"
       ],
       "doc": "The player right-clicks to dismiss the dialog. It closes at the end of this frame.",
-      "src": "d2_PromptSoeldnerAmountDialog.c:88"
+      "src": "d2_PromptSoeldnerAmountDialog.c:86"
     },
     {
       "from": "open",
@@ -179,7 +179,7 @@
         "d2_DestroyForm"
       ],
       "doc": "The frame loop sees the close request. The dialog is removed from the screen and control returns to the caller.",
-      "src": "d2_PromptSoeldnerAmountDialog.c:91"
+      "src": "d2_PromptSoeldnerAmountDialog.c:89"
     }
   ],
   "notes": [

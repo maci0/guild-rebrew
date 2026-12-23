@@ -43,9 +43,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not shown | enter |  | Lay out the nodes | The diagram form opens in the screen center. The game tick is remembered and the title names the building or the good. |  | `d2_LoadForm` `d2_CenterDialogWindows` `io_AppendText` `d2_BuildDependencyDiagram` | `d2_OpenDependencyDiagram.c:62` |
-| 1 | Lay out the nodes | automatic | `build_failed` | No diagram | The node layout cannot be built, for example because nothing depends on the item. The form is removed at once. | `ret = -1` | `d2_DestroyForm` | `d2_OpenDependencyDiagram.c:75` |
-| 2 | Lay out the nodes | automatic |  | Diagram shown | The node states are refreshed and a line is drawn from each node to the nodes that list it as first or second parent. |  | `d2_UpdateDependencyDiagram` `d2_DrawDependencyLine` | `d2_OpenDependencyDiagram.c:104` |
+| 0 | Not shown | enter |  | Lay out the nodes | The diagram form opens in the screen center. The game tick is remembered and the title names the building or the good. |  | `d2_LoadForm` `d2_CenterDialogWindows` `io_AppendText` `d2_BuildDependencyDiagram` | `d2_OpenDependencyDiagram.c:61` |
+| 1 | Lay out the nodes | automatic | `build_failed` | No diagram | The node layout cannot be built, for example because nothing depends on the item. The form is removed at once. | `ret = -1` | `d2_DestroyForm` | `d2_OpenDependencyDiagram.c:74` |
+| 2 | Lay out the nodes | automatic |  | Diagram shown | The node states are refreshed and a line is drawn from each node to the nodes that list it as first or second parent. |  | `d2_UpdateDependencyDiagram` `d2_DrawDependencyLine` | `d2_OpenDependencyDiagram.c:103` |
 
 ## Events
 

@@ -38,7 +38,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Visits remain | init |  | Visits remain | A new evidence hunt starts with 5 to 8 planned building visits and no evidence. | `visits_left = visits_init`<br>`evidence = 0` |  | `he_InitDunkleEcke.c:39` |
+| 0 | Visits remain | init |  | Visits remain | A new evidence hunt starts with 5 to 8 planned building visits and no evidence. | `visits_left = visits_init`<br>`evidence = 0` |  | `he_InitDunkleEcke.c:38` |
 | 1 | Visits remain | visit | `evidence + (evidence < 1 ? 1 : skill_roll) > 2 \|\| visits_left - 1 <= 0` | Tour over | The first visit always yields one piece (0x0055779a). Later visits add one on a successful roll (0x005577c1). More than 2 pieces zero the visit counter (0x005577d0). | `visits_left--`<br>`evidence += evidence < 1 ? 1 : skill_roll`<br>`visits_left = evidence > 2 ? 0 : visits_left` |  | `0x005577c7` |
 | 2 | Visits remain | visit |  | Visits remain | The informant finished one visit and has more to do. The first visit always yields a piece of evidence, later ones depend on a skill roll. | `visits_left--`<br>`evidence += evidence < 1 ? 1 : skill_roll` |  | `0x005577c1` |
 

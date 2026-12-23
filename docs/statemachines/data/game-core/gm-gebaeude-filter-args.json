@@ -147,7 +147,7 @@
         "f_type = value & 0xff"
       ],
       "doc": "The caller restricts the search to one building prototype.",
-      "src": "spiel.c:2894"
+      "src": "spiel.c:2895"
     },
     {
       "from": "parse",
@@ -158,7 +158,7 @@
         "f_id = value"
       ],
       "doc": "The caller looks for one building by id.",
-      "src": "spiel.c:2898"
+      "src": "spiel.c:2899"
     },
     {
       "from": "parse",
@@ -166,7 +166,7 @@
       "event": "arg",
       "guard": "tag == 2",
       "doc": "The caller passes a text. As written the copy targets a null pointer, so this tag is unusable.",
-      "src": "spiel.c:2902"
+      "src": "spiel.c:2903"
     },
     {
       "from": "parse",
@@ -177,7 +177,7 @@
         "f_owner = value & 0xffff"
       ],
       "doc": "The caller restricts the search by the owner field.",
-      "src": "spiel.c:2906"
+      "src": "spiel.c:2907"
     },
     {
       "from": "parse",
@@ -188,7 +188,7 @@
         "f_slot = value & 0xffff"
       ],
       "doc": "The caller restricts the search to one character slot's buildings.",
-      "src": "spiel.c:2910"
+      "src": "spiel.c:2911"
     },
     {
       "from": "parse",
@@ -199,7 +199,7 @@
         "f_cat = value & 0xff"
       ],
       "doc": "The caller restricts the search to one building category.",
-      "src": "spiel.c:2914"
+      "src": "spiel.c:2915"
     },
     {
       "from": "parse",
@@ -210,66 +210,66 @@
         "allow_any = 1"
       ],
       "doc": "The caller wants all buildings.",
-      "src": "spiel.c:2918"
+      "src": "spiel.c:2919"
     },
     {
       "from": "parse",
       "to": "ignored",
       "event": "arg",
       "doc": "The caller passed an unknown search condition (tag above 6), which is ignored.",
-      "src": "spiel.c:2921"
+      "src": "spiel.c:2922"
     },
     {
       "from": "t0",
       "to": "parse",
       "doc": "Back to the argument loop for the next tag.",
-      "src": "spiel.c:2897"
+      "src": "spiel.c:2898"
     },
     {
       "from": "t1",
       "to": "parse",
       "doc": "Back to the argument loop for the next tag.",
-      "src": "spiel.c:2901"
+      "src": "spiel.c:2902"
     },
     {
       "from": "t2",
       "to": "parse",
       "doc": "Back to the argument loop for the next tag.",
-      "src": "spiel.c:2905"
+      "src": "spiel.c:2906"
     },
     {
       "from": "t3",
       "to": "parse",
       "doc": "Back to the argument loop for the next tag.",
-      "src": "spiel.c:2909"
+      "src": "spiel.c:2910"
     },
     {
       "from": "t4",
       "to": "parse",
       "doc": "Back to the argument loop for the next tag.",
-      "src": "spiel.c:2913"
+      "src": "spiel.c:2914"
     },
     {
       "from": "t5",
       "to": "parse",
       "doc": "Back to the argument loop for the next tag.",
-      "src": "spiel.c:2917"
+      "src": "spiel.c:2918"
     },
     {
       "from": "t6",
       "to": "parse",
       "doc": "Back to the argument loop for the next tag.",
-      "src": "spiel.c:2920"
+      "src": "spiel.c:2921"
     },
     {
       "from": "ignored",
       "to": "parse",
       "doc": "Back to the argument loop for the next tag.",
-      "src": "spiel.c:2922"
+      "src": "spiel.c:2923"
     }
   ],
   "notes": [
     "Tag 2 would copy through a null pointer as written. No caller in spiel.c or sim.c passes tag 2.",
-    "When the building prototype table (g_entity_type_table) is not loaded the function returns 0 before the reset, so the filters of the previous search stay set (spiel.c:2870)."
+    "When the building prototype table (g_entity_type_table) is not loaded the function returns 0 before the reset, so the filters of the previous search stay set (spiel.c:2871)."
   ]
 }

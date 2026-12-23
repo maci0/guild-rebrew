@@ -142,14 +142,14 @@
       "to": "route",
       "event": "order",
       "guard": "fit",
-      "src": "cut_AssignCombatUnitOrder.c:32",
+      "src": "cut_AssignCombatUnitOrder.c:31",
       "doc": "The fighter is able to act."
     },
     {
       "from": "wait",
       "to": "kept",
       "event": "order",
-      "src": "cut_AssignCombatUnitOrder.c:32",
+      "src": "cut_AssignCombatUnitOrder.c:31",
       "doc": "The fighter is dead or lies on the ground."
     },
     {
@@ -159,7 +159,7 @@
       "calls": [
         "gm_GetEquippedCombatGear"
       ],
-      "src": "cut_AssignCombatUnitOrder.c:34",
+      "src": "cut_AssignCombatUnitOrder.c:33",
       "doc": "Task: attack."
     },
     {
@@ -173,7 +173,7 @@
         "d3_FindNearestEscapeNode",
         "gm_IssueEscapeOrder"
       ],
-      "src": "cut_AssignCombatUnitOrder.c:75",
+      "src": "cut_AssignCombatUnitOrder.c:68",
       "doc": "Task: run for the nearest exit."
     },
     {
@@ -187,7 +187,7 @@
         "d3_FindNearestEnemyWare",
         "he_QueueTradeWareCommand"
       ],
-      "src": "cut_AssignCombatUnitOrder.c:82",
+      "src": "cut_AssignCombatUnitOrder.c:75",
       "doc": "Task: carry off the nearest goods of the enemy."
     },
     {
@@ -201,7 +201,7 @@
         "d3_FindNearestConquerNode",
         "cut_AssignConquerTarget"
       ],
-      "src": "cut_AssignCombatUnitOrder.c:89",
+      "src": "cut_AssignCombatUnitOrder.c:82",
       "doc": "Task: take the nearest conquest point."
     },
     {
@@ -214,7 +214,7 @@
       "calls": [
         "cut_AssignGuardOrder"
       ],
-      "src": "cut_AssignCombatUnitOrder.c:94",
+      "src": "cut_AssignCombatUnitOrder.c:87",
       "doc": "Task: guard. The fighter steps back (order 7) to a good place near the current position."
     },
     {
@@ -227,20 +227,20 @@
       "calls": [
         "cut_SendExitSlotCommand"
       ],
-      "src": "cut_AssignCombatUnitOrder.c:97",
+      "src": "cut_AssignCombatUnitOrder.c:90",
       "doc": "Task: cheer. The fighter gets order 8 and cheers."
     },
     {
       "from": "route",
       "to": "kept",
-      "src": "cut_AssignCombatUnitOrder.c:78",
+      "src": "cut_AssignCombatUnitOrder.c:71",
       "doc": "There is no exit, no goods, no conquest point or no tile to guard within reach. A guard order is not sent when gm_FindBestBalancedTile finds no tile (cut_AssignGuardOrder returns -1)."
     },
     {
       "from": "attack",
       "to": "kept",
       "guard": "weapon != 0 && ammo <= 0",
-      "src": "cut_AssignCombatUnitOrder.c:37",
+      "src": "cut_AssignCombatUnitOrder.c:36",
       "doc": "The weapon is empty."
     },
     {
@@ -254,7 +254,7 @@
         "gm_FindBestCombatCell",
         "cut_AssignTargetOrder"
       ],
-      "src": "cut_AssignCombatUnitOrder.c:59",
+      "src": "cut_AssignCombatUnitOrder.c:52",
       "doc": "A thrown weapon is aimed at the nearby cell with the most enemies and the fewest comrades close to it."
     },
     {
@@ -268,13 +268,13 @@
         "cut_FindCombatTarget",
         "cut_AssignTargetOrder"
       ],
-      "src": "cut_AssignCombatUnitOrder.c:67",
+      "src": "cut_AssignCombatUnitOrder.c:60",
       "doc": "The fighter goes for a chosen enemy."
     },
     {
       "from": "attack",
       "to": "kept",
-      "src": "cut_AssignCombatUnitOrder.c:71",
+      "src": "cut_AssignCombatUnitOrder.c:64",
       "doc": "No worthwhile target was found."
     }
   ],

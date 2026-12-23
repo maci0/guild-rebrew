@@ -328,7 +328,7 @@
         "he_StartHandlungSearch",
         "gm_BuyBuilding"
       ],
-      "src": "ai_wohnsitz_kaufen.c:213",
+      "src": "ai_wohnsitz_kaufen.c:212",
       "doc": "The sale offer for the ordered building is still there, so the building is bought at the offered price."
     },
     {
@@ -339,7 +339,7 @@
       "actions": [
         "run_ret = 0"
       ],
-      "src": "ai_wohnsitz_kaufen.c:211",
+      "src": "ai_wohnsitz_kaufen.c:210",
       "doc": "The order is not a purchase or the offer has gone, so nothing is bought."
     }
   ],

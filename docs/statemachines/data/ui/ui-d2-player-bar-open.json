@@ -84,21 +84,21 @@
         "d2_AddWindowImage"
       ],
       "doc": "The bar is loaded in the size for the screen resolution. The info panel is hidden, all 32 worker slots are emptied and selection marks of grouped entities are cleared.",
-      "src": "d2_OpenPlayerBar.c:64"
+      "src": "d2_OpenPlayerBar.c:62"
     },
     {
       "from": "closed",
       "to": "closed",
       "event": "open",
       "doc": "The form could not be loaded. The filter is stored and control fields are written through the invalid id before the test, but the info panel stays and no slot is touched.",
-      "src": "d2_OpenPlayerBar.c:81"
+      "src": "d2_OpenPlayerBar.c:79"
     },
     {
       "from": "open",
       "to": "open",
       "event": "open",
       "doc": "The bar is already on screen, so the call does nothing. The filter is not changed.",
-      "src": "d2_OpenPlayerBar.c:61"
+      "src": "d2_OpenPlayerBar.c:59"
     }
   ],
   "notes": [

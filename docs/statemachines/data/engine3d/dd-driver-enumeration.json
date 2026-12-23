@@ -107,7 +107,7 @@
         "count = 0",
         "cont = 1"
       ],
-      "src": "dd_Dd_vesa.c:1015",
+      "src": "dd_Dd_vesa.c:1014",
       "doc": "The driver table is emptied before DirectDraw lists the drivers again. With no driver stored afterwards the selection fails."
     }
   ],

@@ -126,28 +126,28 @@
         "gm_FindBuildingOwner"
       ],
       "doc": "The owner of the visited building is looked up.",
-      "src": "evt_StartShopIntroScript.c:37"
+      "src": "evt_StartShopIntroScript.c:36"
     },
     {
       "from": "checks",
       "to": "skipped",
       "guard": "!owner_present",
       "doc": "The shopkeeper is not in the scene, so nobody can greet.",
-      "src": "evt_StartShopIntroScript.c:51"
+      "src": "evt_StartShopIntroScript.c:50"
     },
     {
       "from": "checks",
       "to": "skipped",
       "guard": "!owner_ready",
       "doc": "The owner's character state byte is 0 or 1. What these two values stand for is not visible here.",
-      "src": "evt_StartShopIntroScript.c:55"
+      "src": "evt_StartShopIntroScript.c:54"
     },
     {
       "from": "checks",
       "to": "skipped",
       "guard": "!visitor_match",
       "doc": "The owner is busy with a different visitor.",
-      "src": "evt_StartShopIntroScript.c:58"
+      "src": "evt_StartShopIntroScript.c:57"
     },
     {
       "from": "checks",
@@ -156,7 +156,7 @@
         "gm_CheckEntityType"
       ],
       "doc": "The script name comes from the building prototype when the first argument is a building, otherwise from the visitor's object prototype.",
-      "src": "evt_StartShopIntroScript.c:73"
+      "src": "evt_StartShopIntroScript.c:72"
     },
     {
       "from": "locate",
@@ -166,7 +166,7 @@
         "vfs_LookupPath"
       ],
       "doc": "This shop type has no greeting script.",
-      "src": "evt_StartShopIntroScript.c:91"
+      "src": "evt_StartShopIntroScript.c:90"
     },
     {
       "from": "locate",
@@ -175,7 +175,7 @@
         "evt_LoadScript"
       ],
       "doc": "The script file is there and gets loaded.",
-      "src": "evt_StartShopIntroScript.c:95"
+      "src": "evt_StartShopIntroScript.c:94"
     },
     {
       "from": "load",
@@ -185,7 +185,7 @@
         "shop_script = 0"
       ],
       "doc": "Loading failed, so the greeting id is marked empty.",
-      "src": "evt_StartShopIntroScript.c:115"
+      "src": "evt_StartShopIntroScript.c:114"
     },
     {
       "from": "load",
@@ -200,7 +200,7 @@
         "evt_CallScriptFunction"
       ],
       "doc": "The owner was still playing another script. That one is ended first, then the greeting starts.",
-      "src": "evt_StartShopIntroScript.c:101"
+      "src": "evt_StartShopIntroScript.c:100"
     },
     {
       "from": "load",
@@ -212,7 +212,7 @@
         "evt_CallScriptFunction"
       ],
       "doc": "The greeting starts with two arguments: the owner's scene record and the function d3snd_PlayShopFavorGreeting.",
-      "src": "evt_StartShopIntroScript.c:104"
+      "src": "evt_StartShopIntroScript.c:103"
     }
   ],
   "notes": [

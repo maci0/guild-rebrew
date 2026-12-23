@@ -144,7 +144,7 @@
       "to": "ignored",
       "guard": "argc > 7",
       "doc": "Lines with eight or more tokens are dropped without a message.",
-      "src": "evt_RunScriptLine.c:90"
+      "src": "evt_RunScriptLine.c:89"
     },
     {
       "from": "split",
@@ -154,7 +154,7 @@
         "evt_CallScriptFunction"
       ],
       "doc": "Zero tokens start main without arguments; one to seven pass the converted values on.",
-      "src": "evt_RunScriptLine.c:65"
+      "src": "evt_RunScriptLine.c:64"
     },
     {
       "from": "check",

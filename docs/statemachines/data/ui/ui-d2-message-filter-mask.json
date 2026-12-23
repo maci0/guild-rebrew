@@ -180,7 +180,7 @@
         "mask = ini_value"
       ],
       "doc": "The saved filter settings replace the whole mask, 0 (no type set) when the ini has no entry.",
-      "src": "main_LoadMessageFilterMask.c:32"
+      "src": "main_LoadMessageFilterMask.c:30"
     },
     {
       "from": "idle",

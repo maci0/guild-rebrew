@@ -71,6 +71,6 @@ stateDiagram-v2
 
 ## Notes
 
-- The click is handled in main_RunFrameLoop (game/main_RunFrameLoop.c:689), see app-hud-button-dispatch.
+- The click is handled in main_RunFrameLoop (game/main_RunFrameLoop.c:684), see app-hud-button-dispatch.
 - d2_SetHudVisibility and d2_UpdateHudVisibility enable or hide the existing button without changing its id.
-- d2_RefreshTownView was SIZE_MISMATCH when this was read, so the refresh transitions cite native GOLDTL code: rebuild destroy at 0x0052806c (refreshFlags mask 1 tested at 0x00528034), building test at 0x00528a66, create at 0x00528a80-0x00528b6e, help text from 0x00528b74, destroy at 0x00528c3f. The C (d2_RefreshTownView.c:214, 407-443) has the same logic.
+- d2_RefreshTownView was SIZE_MISMATCH when this was read, so the refresh transitions cite native GOLDTL code: rebuild destroy at 0x0052806c (refreshFlags mask 1 tested at 0x00528034), building test at 0x00528a66, create at 0x00528a80-0x00528b6e, help text from 0x00528b74, destroy at 0x00528c3f. The C (d2_RefreshTownView.c:205, 396-432) has the same logic.

@@ -117,7 +117,7 @@
         "sent = 0"
       ],
       "doc": "The new round lifts the block; the master may spend again.",
-      "src": "gm_RunRoundUpdate.c:105"
+      "src": "gm_RunRoundUpdate.c:112"
     },
     {
       "from": "spent",
@@ -128,7 +128,7 @@
         "sent = 0"
       ],
       "doc": "The master already spent; no further upgrade.",
-      "src": "ai_RequestAusbauUpgrade.c:28"
+      "src": "ai_RequestAusbauUpgrade.c:27"
     },
     {
       "from": "open",
@@ -143,7 +143,7 @@
         "he_StartHandlungSearch"
       ],
       "doc": "No store, the random test says not now, an upgrade is already under way, the store is at level 3, or the budget is below 38400 (0x9600).",
-      "src": "ai_RequestAusbauUpgrade.c:25"
+      "src": "ai_RequestAusbauUpgrade.c:24"
     },
     {
       "from": "open",
@@ -162,7 +162,7 @@
         "cm_SendTraceEnd"
       ],
       "doc": "The upgrade is ordered and paid: 12800 leaves the owner's purse and the master's budget.",
-      "src": "ai_RequestAusbauUpgrade.c:43"
+      "src": "ai_RequestAusbauUpgrade.c:42"
     }
   ],
   "notes": [

@@ -77,7 +77,7 @@ stateDiagram-v2
 | `exists` | input | bool | 0 |  | A report 0xca on this spied building is already in the home building's object list. |
 | `alloc_ok` | input | bool | 1 |  | gm_AllocObjekt succeeded. |
 | `delta` | input | int | 30 | 0..255 | Byte at +0x33: knowledge gained by this spying run: number of spies * their average skill 2 (at least 42) * 0.25 / the spied building's protection level, plus a random -2..1, kept within 2..100 (he_RunGebSpionage). |
-| `level` | internal | int | 0 | 0..100 | Object byte +0x37: how well the building is scouted, in percent. The AI attacks only when it reaches a random 50 to 99 (ai_CalcAngriff.c:179), otherwise it spies again; the thieves' guild dialog shows it (d2_RunDiebesgildeInfoDialog.c:137). |
+| `level` | internal | int | 0 | 0..100 | Object byte +0x37: how well the building is scouted, in percent. The AI attacks only when it reaches a random 50 to 99 (ai_CalcAngriff.c:164), otherwise it spies again; the thieves' guild dialog shows it (d2_RunDiebesgildeInfoDialog.c:136). |
 | `ret` | output | int | 0 |  | Return value. |
 
 ## Sources
@@ -89,6 +89,6 @@ stateDiagram-v2
 
 ## Notes
 
-- Server twin cm_ExAllocWarEvent: command.c:7939-7992, same steps. It also writes gm_NextObjectId into the packet at +0x10 so that clients allocate the same id.
+- Server twin cm_ExAllocWarEvent: command.c:7931-7984, same steps. It also writes gm_NextObjectId into the packet at +0x10 so that clients allocate the same id.
 - The level byte is added as an unsigned 8 bit value and then capped, so a sum above 255 wraps before the cap.
 - The only sender is he_RunGebSpionage (GOLDTL 0x0056aef0, NEAR_MATCHING; C read, not compared with native) through cm_RequestAllocWarEvent, after spies return from a building: +0x14 is the spies' home building, +0x18 the date, +0x26 the spied building, +0x2a a tenth of its owner's wealth (capped at 160000), +0x2e the goods value of its store, +0x32 its technology effect 7 and +0x33 the knowledge gained. The handler never stores the wealth figure at +0x2a: object +0x2e stays unwritten on both server and client. The names war event, attacker and target are inherited.

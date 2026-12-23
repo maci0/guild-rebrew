@@ -66,11 +66,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not started | init-runtime |  | Error handler started | Client start: logging and the crash dump filter come first so that every later start step can report problems. |  | `InitializeLogAndErrorHandler` | `main_InitRuntime.c:24` |
-| 1 | Error handler started | automatic |  | Allocator ready | The game gets a memory manager that notices forgotten memory. It has room for 48000 live blocks. |  | `m_init` | `main_InitRuntime.c:30` |
-| 2 | Allocator ready | automatic |  | Error context stack allocated | Reserves the 128 frame stack on which game code notes what it is doing, for the tracker log. |  | `tr_AllocTraceBuffer` | `main_InitRuntime.c:31` |
-| 3 | Error context stack allocated | automatic |  | VFS mounted | Creates the Screenshots folder and indexes the game data tree and its archives, so that later code can open game files by name. |  | `CreateDirectoryA` `vfs_init` | `main_InitRuntime.c:34` |
-| 4 | VFS mounted | automatic |  | Timer running | Starts the 14 ms clock that drives game ticks and timed callbacks. The start function reports success from here. | `ret = 1` | `tb_StartTimer` | `main_InitRuntime.c:35` |
+| 0 | Not started | init-runtime |  | Error handler started | Client start: logging and the crash dump filter come first so that every later start step can report problems. |  | `InitializeLogAndErrorHandler` | `main_InitRuntime.c:30` |
+| 1 | Error handler started | automatic |  | Allocator ready | The game gets a memory manager that notices forgotten memory. It has room for 48000 live blocks. |  | `m_init` | `main_InitRuntime.c:36` |
+| 2 | Allocator ready | automatic |  | Error context stack allocated | Reserves the 128 frame stack on which game code notes what it is doing, for the tracker log. |  | `tr_AllocTraceBuffer` | `main_InitRuntime.c:37` |
+| 3 | Error context stack allocated | automatic |  | VFS mounted | Creates the Screenshots folder and indexes the game data tree and its archives, so that later code can open game files by name. |  | `CreateDirectoryA` `vfs_init` | `main_InitRuntime.c:40` |
+| 4 | VFS mounted | automatic |  | Timer running | Starts the 14 ms clock that drives game ticks and timed callbacks. The start function reports success from here. | `ret = 1` | `tb_StartTimer` | `main_InitRuntime.c:41` |
 | 5 | Timer running | shutdown |  | Timer stopped | Client exit begins by stopping the game clock so nothing ticks during teardown. |  | `tb_ShutdownTimer` | `main_ShutdownClientSubsystems.c:17` |
 | 6 | Timer stopped | automatic |  | VFS closed | The game files are closed, with a warning about any file that was left open. |  | `vfs_exit` | `main_ShutdownClientSubsystems.c:18` |
 | 7 | VFS closed | automatic |  | Error context stack freed | Releases the error context stack, which must be empty at this point. |  | `tr_FreeStartupBuffer` | `main_ShutdownClientSubsystems.c:19` |
@@ -109,5 +109,5 @@ stateDiagram-v2
 ## Notes
 
 - main_InitRuntime ignores the return values of tr_AllocTraceBuffer, vfs_init and tb_StartTimer.
-- main_CreateGameWindowAndDevice runs a partial teardown of its own when the Direct3D device cannot be created: m_ShutdownAllocator and ShutdownClientLogAndErrorHandler only (main_CreateGameWindowAndDevice.c:333). See runtime-display-setup.
+- main_CreateGameWindowAndDevice runs a partial teardown of its own when the Direct3D device cannot be created: m_ShutdownAllocator and ShutdownClientLogAndErrorHandler only (main_CreateGameWindowAndDevice.c:327). See runtime-display-setup.
 - The files main_InitRuntime.c and main_ShutdownClientSubsystems.c sit under Units/m_alloc and Units/vfs because of their address, they are client start code.

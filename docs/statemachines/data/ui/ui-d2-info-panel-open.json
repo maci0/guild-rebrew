@@ -133,7 +133,7 @@
         "d2_CreateWindowTextButton"
       ],
       "doc": "The player is on the town map and in no building. The standard panel with the build button and the picker button appears.",
-      "src": "d2_OpenBuildingInfoPanel.c:58"
+      "src": "d2_OpenBuildingInfoPanel.c:55"
     },
     {
       "from": "none",
@@ -148,14 +148,14 @@
         "d2_CreateWindowTextButton"
       ],
       "doc": "The player is inside one of their own buildings. The panel shows owner, building name, picture and a mood gauge. Building type 0x1e gets a planting button, others the picker button.",
-      "src": "d2_OpenBuildingInfoPanel.c:68"
+      "src": "d2_OpenBuildingInfoPanel.c:65"
     },
     {
       "from": "none",
       "to": "none",
       "event": "open-building",
       "doc": "The player visits a foreign building or one without interior data. No panel is shown.",
-      "src": "d2_OpenBuildingInfoPanel.c:56"
+      "src": "d2_OpenBuildingInfoPanel.c:53"
     },
     {
       "from": "none",
@@ -169,7 +169,7 @@
         "d2_AddElementToWindow"
       ],
       "doc": "The player selected one or more persons. For a single person the panel shows name, health in percent, a relation gauge and the portrait. For several it shows only the count.",
-      "src": "d2_OpenPersonInfoPanel.c:133"
+      "src": "d2_OpenPersonInfoPanel.c:130"
     },
     {
       "from": "none",
@@ -183,35 +183,35 @@
         "d2_CreateWindowTextButton"
       ],
       "doc": "The player selected a cart. The panel shows its owner, type picture and a condition gauge. The owner also gets a trade route button.",
-      "src": "d2_OpenTransporterInfoPanel.c:63"
+      "src": "d2_OpenTransporterInfoPanel.c:61"
     },
     {
       "from": "none",
       "to": "none",
       "event": "open-transporter",
       "doc": "The cart has no owning building record, so no panel is shown.",
-      "src": "d2_OpenTransporterInfoPanel.c:62"
+      "src": "d2_OpenTransporterInfoPanel.c:60"
     },
     {
       "from": "standard",
       "to": "standard",
       "event": "open-building",
       "doc": "A panel is already on screen (the outdoor build panel), so the request is ignored.",
-      "src": "d2_OpenBuildingInfoPanel.c:51"
+      "src": "d2_OpenBuildingInfoPanel.c:48"
     },
     {
       "from": "standard",
       "to": "standard",
       "event": "open-person",
       "doc": "A panel is already on screen (the outdoor build panel), so the request is ignored.",
-      "src": "d2_OpenPersonInfoPanel.c:130"
+      "src": "d2_OpenPersonInfoPanel.c:127"
     },
     {
       "from": "standard",
       "to": "standard",
       "event": "open-transporter",
       "doc": "A panel is already on screen (the outdoor build panel), so the request is ignored.",
-      "src": "d2_OpenTransporterInfoPanel.c:60"
+      "src": "d2_OpenTransporterInfoPanel.c:58"
     },
     {
       "from": "standard",
@@ -229,21 +229,21 @@
       "to": "building",
       "event": "open-building",
       "doc": "A panel is already on screen (the building panel), so the request is ignored.",
-      "src": "d2_OpenBuildingInfoPanel.c:51"
+      "src": "d2_OpenBuildingInfoPanel.c:48"
     },
     {
       "from": "building",
       "to": "building",
       "event": "open-person",
       "doc": "A panel is already on screen (the building panel), so the request is ignored.",
-      "src": "d2_OpenPersonInfoPanel.c:130"
+      "src": "d2_OpenPersonInfoPanel.c:127"
     },
     {
       "from": "building",
       "to": "building",
       "event": "open-transporter",
       "doc": "A panel is already on screen (the building panel), so the request is ignored.",
-      "src": "d2_OpenTransporterInfoPanel.c:60"
+      "src": "d2_OpenTransporterInfoPanel.c:58"
     },
     {
       "from": "building",
@@ -261,21 +261,21 @@
       "to": "person",
       "event": "open-building",
       "doc": "A panel is already on screen (the person panel), so the request is ignored.",
-      "src": "d2_OpenBuildingInfoPanel.c:51"
+      "src": "d2_OpenBuildingInfoPanel.c:48"
     },
     {
       "from": "person",
       "to": "person",
       "event": "open-person",
       "doc": "A panel is already on screen (the person panel), so the request is ignored.",
-      "src": "d2_OpenPersonInfoPanel.c:130"
+      "src": "d2_OpenPersonInfoPanel.c:127"
     },
     {
       "from": "person",
       "to": "person",
       "event": "open-transporter",
       "doc": "A panel is already on screen (the person panel), so the request is ignored.",
-      "src": "d2_OpenTransporterInfoPanel.c:60"
+      "src": "d2_OpenTransporterInfoPanel.c:58"
     },
     {
       "from": "person",
@@ -293,21 +293,21 @@
       "to": "transporter",
       "event": "open-building",
       "doc": "A panel is already on screen (the transporter panel), so the request is ignored.",
-      "src": "d2_OpenBuildingInfoPanel.c:51"
+      "src": "d2_OpenBuildingInfoPanel.c:48"
     },
     {
       "from": "transporter",
       "to": "transporter",
       "event": "open-person",
       "doc": "A panel is already on screen (the transporter panel), so the request is ignored.",
-      "src": "d2_OpenPersonInfoPanel.c:130"
+      "src": "d2_OpenPersonInfoPanel.c:127"
     },
     {
       "from": "transporter",
       "to": "transporter",
       "event": "open-transporter",
       "doc": "A panel is already on screen (the transporter panel), so the request is ignored.",
-      "src": "d2_OpenTransporterInfoPanel.c:60"
+      "src": "d2_OpenTransporterInfoPanel.c:58"
     },
     {
       "from": "transporter",

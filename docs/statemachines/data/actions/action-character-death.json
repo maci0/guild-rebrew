@@ -284,7 +284,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunCharacterDeath.c:48",
+      "src": "he_RunCharacterDeath.c:47",
       "doc": "The cancelled action is removed and its record slot released."
     },
     {
@@ -295,7 +295,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunCharacterDeath.c:52",
+      "src": "he_RunCharacterDeath.c:51",
       "doc": "The dying entity has already disappeared, so there is nothing left to do."
     },
     {
@@ -307,7 +307,7 @@
         "gm_AddTime"
       ],
       "doc": "The dying character still appears in a cutscene, so the death waits before the character is stopped. entity+0x20c != -1: due time = now + 5 minutes.",
-      "src": "he_RunCharacterDeath.c:56"
+      "src": "he_RunCharacterDeath.c:55"
     },
     {
       "from": "s1",
@@ -318,7 +318,7 @@
         "gm_AddTime"
       ],
       "doc": "The dying character still appears in a cutscene, so the wait for its script goes on. entity+0x20c != -1: due time = now + 5 minutes.",
-      "src": "he_RunCharacterDeath.c:56"
+      "src": "he_RunCharacterDeath.c:55"
     },
     {
       "from": "s2",
@@ -329,7 +329,7 @@
         "gm_AddTime"
       ],
       "doc": "The dying character still appears in a cutscene and cannot collapse yet. entity+0x20c != -1: due time = now + 5 minutes.",
-      "src": "he_RunCharacterDeath.c:56"
+      "src": "he_RunCharacterDeath.c:55"
     },
     {
       "from": "s3",
@@ -340,7 +340,7 @@
         "gm_AddTime"
       ],
       "doc": "The dead character still appears in another cutscene, so its own death scene has to wait. entity+0x20c != -1: due time = now + 5 minutes.",
-      "src": "he_RunCharacterDeath.c:56"
+      "src": "he_RunCharacterDeath.c:55"
     },
     {
       "from": "s4",
@@ -351,7 +351,7 @@
         "gm_AddTime"
       ],
       "doc": "The dead character still appears in a cutscene, so the heirs have to wait. entity+0x20c != -1: due time = now + 5 minutes.",
-      "src": "he_RunCharacterDeath.c:56"
+      "src": "he_RunCharacterDeath.c:55"
     },
     {
       "from": "s5",
@@ -362,7 +362,7 @@
         "gm_AddTime"
       ],
       "doc": "The dead character still appears in a cutscene, so the city does not get the buildings yet. entity+0x20c != -1: due time = now + 5 minutes.",
-      "src": "he_RunCharacterDeath.c:56"
+      "src": "he_RunCharacterDeath.c:55"
     },
     {
       "from": "s7",
@@ -373,7 +373,7 @@
         "gm_AddTime"
       ],
       "doc": "The character is still shown in the cutscene, so nobody is declared dead yet. entity+0x20c != -1: due time = now + 5 minutes.",
-      "src": "he_RunCharacterDeath.c:56"
+      "src": "he_RunCharacterDeath.c:55"
     },
     {
       "from": "sm2",
@@ -384,7 +384,7 @@
         "gm_AddTime"
       ],
       "doc": "The death was called off, but the character still appears in a cutscene, so the cleanup waits. entity+0x20c != -1: due time = now + 5 minutes.",
-      "src": "he_RunCharacterDeath.c:56"
+      "src": "he_RunCharacterDeath.c:55"
     },
     {
       "from": "sm2",
@@ -393,7 +393,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunCharacterDeath.c:62",
+      "src": "he_RunCharacterDeath.c:61",
       "doc": "The cancelled action is removed and its record slot released."
     },
     {
@@ -404,7 +404,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_RunCharacterDeath.c:67",
+      "src": "he_RunCharacterDeath.c:66",
       "doc": "No visible character on a peer that does not own the action: nothing to animate here, the copy is dropped."
     },
     {
@@ -413,7 +413,7 @@
       "event": "tick",
       "guard": "!has_character",
       "doc": "No character model: skip the animation.",
-      "src": "he_RunCharacterDeath.c:69"
+      "src": "he_RunCharacterDeath.c:68"
     },
     {
       "from": "s0",
@@ -426,21 +426,21 @@
         "he_MessageBoxQuickjump"
       ],
       "doc": "The dying character drops all work and the employer learns of the loss. Stops the character's script, clears the entity's assigned action, and with flags & 2 sends text 0x42f4 to the owner of the workplace (entity+0x16c) when that owner has entity state 6 or 7. Then entity+0x16c = 0.",
-      "src": "he_RunCharacterDeath.c:106"
+      "src": "he_RunCharacterDeath.c:105"
     },
     {
       "from": "s1",
       "to": "s1",
       "event": "tick",
       "guard": "has_character && script_running",
-      "src": "he_RunCharacterDeath.c:111",
+      "src": "he_RunCharacterDeath.c:110",
       "doc": "The character's script is still winding down."
     },
     {
       "from": "s1",
       "to": "s2",
       "event": "tick",
-      "src": "he_RunCharacterDeath.c:113",
+      "src": "he_RunCharacterDeath.c:112",
       "doc": "The character is idle now and can play the collapse animation."
     },
     {
@@ -454,7 +454,7 @@
         "he_FreeAction"
       ],
       "doc": "A replica plays the collapse animation and frees its copy.",
-      "src": "he_RunCharacterDeath.c:128"
+      "src": "he_RunCharacterDeath.c:127"
     },
     {
       "from": "s2",
@@ -466,7 +466,7 @@
         "gm_AddTime"
       ],
       "doc": "Queues character action 0x36 with the animation bewegung zu boden sinken. Due time = now + 30 minutes.",
-      "src": "he_RunCharacterDeath.c:126"
+      "src": "he_RunCharacterDeath.c:125"
     },
     {
       "from": "s3",
@@ -478,7 +478,7 @@
         "gm_AddTime"
       ],
       "doc": "A player's character has died, so a death cutscene is ordered for 30 minutes later. Stages a packet (byte 8 = 8, byte 0x26 = 0xa0) for the dying entity and stores the command id in +0xb4. Due time += 1 minute.",
-      "src": "he_RunCharacterDeath.c:152"
+      "src": "he_RunCharacterDeath.c:151"
     },
     {
       "from": "s3",
@@ -488,14 +488,14 @@
         "gm_AddTime"
       ],
       "doc": "The dead character is not a player, so there is no death cutscene and the estate is settled at once. Due time += 2 minutes.",
-      "src": "he_RunCharacterDeath.c:135"
+      "src": "he_RunCharacterDeath.c:134"
     },
     {
       "from": "s4",
       "to": "s5",
       "event": "tick",
       "guard": "!heir_found",
-      "src": "he_RunCharacterDeath.c:157",
+      "src": "he_RunCharacterDeath.c:156",
       "doc": "No heir was found. The estate goes to the city on the next dispatch."
     },
     {
@@ -515,7 +515,7 @@
         "he_FreeAction"
       ],
       "doc": "Buildings go to the heir. For entity type 5, 6 or 7 the byte at +0xd is copied to the heir when the heir's is lower.",
-      "src": "he_RunCharacterDeath.c:168"
+      "src": "he_RunCharacterDeath.c:167"
     },
     {
       "from": "s5",
@@ -532,14 +532,14 @@
         "he_FreeAction"
       ],
       "doc": "No heir: buildings go to gm_CityEntity.",
-      "src": "he_RunCharacterDeath.c:173"
+      "src": "he_RunCharacterDeath.c:172"
     },
     {
       "from": "s6",
       "to": "s6",
       "event": "tick",
       "guard": "cmd_status == 0",
-      "src": "he_RunCharacterDeath.c:178",
+      "src": "he_RunCharacterDeath.c:177",
       "doc": "The cutscene request has not been answered yet."
     },
     {
@@ -548,7 +548,7 @@
       "event": "tick",
       "guard": "cmd_status == 2",
       "doc": "Command failed: due time = now.",
-      "src": "he_RunCharacterDeath.c:182"
+      "src": "he_RunCharacterDeath.c:181"
     },
     {
       "from": "s6",
@@ -559,7 +559,7 @@
         "gm_AddTime"
       ],
       "doc": "The death cutscene has been created and the estate waits until it has been shown. +0xb0 = cutscene id from the command result. Due time = now + 2 hours.",
-      "src": "he_RunCharacterDeath.c:188"
+      "src": "he_RunCharacterDeath.c:187"
     },
     {
       "from": "s7",
@@ -570,7 +570,7 @@
         "he_FreeAction"
       ],
       "doc": "entity+8 (health) > 0: the record is dropped without a kill.",
-      "src": "he_RunCharacterDeath.c:193"
+      "src": "he_RunCharacterDeath.c:192"
     },
     {
       "from": "s7",
@@ -578,7 +578,7 @@
       "event": "tick",
       "guard": "!cutscene_running",
       "doc": "The death cutscene is over and the estate can be settled. +0xb4 = -1, +0xb0 = -1, due time = now.",
-      "src": "he_RunCharacterDeath.c:199"
+      "src": "he_RunCharacterDeath.c:198"
     },
     {
       "from": "s7",
@@ -588,12 +588,12 @@
         "gm_AddTime"
       ],
       "doc": "Cutscene still exists: due time = now + 2 hours.",
-      "src": "he_RunCharacterDeath.c:203"
+      "src": "he_RunCharacterDeath.c:202"
     }
   ],
   "notes": [
     "State changes are direct writes; the handler never calls cm_SendSetHE.",
-    "State -2 is freed only after the entity lookup and the +0x20c check (he_RunCharacterDeath.c:54 to 60), so a busy entity delays it.",
+    "State -2 is freed only after the entity lookup and the +0x20c check (he_RunCharacterDeath.c:53 to 60), so a busy entity delays it.",
     "Entity field +0x20c (labelled in_cutscene here) is the id of the cutscene the person is in, -1 for none: command 0x59 joins and 0x58 ends it (see cm-cutscene-entity-lock). The meaning of the staged packet bytes 8 and 0xa0 is inferred from use, not from a header.",
     "Kind 0x71 (he_AllocDiePlayer, he_RunDeathAnimation) is a separate action handled by another fork."
   ]

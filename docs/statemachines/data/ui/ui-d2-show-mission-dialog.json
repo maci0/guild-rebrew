@@ -71,7 +71,7 @@
     "d2_DestroyForm",
     "main_ExitToGameLoop"
    ],
-   "src": "d2_ShowMissionDialog.c:40",
+   "src": "d2_ShowMissionDialog.c:39",
    "doc": "The mission is over and the game was told to quit the running game loop, so the dialog hands control back to the menu level."
   },
   {
@@ -84,7 +84,7 @@
    "calls": [
     "d2_DestroyForm"
    ],
-   "src": "d2_ShowMissionDialog.c:34",
+   "src": "d2_ShowMissionDialog.c:33",
    "doc": "The mission is over and the briefing text disappears."
   }
  ]

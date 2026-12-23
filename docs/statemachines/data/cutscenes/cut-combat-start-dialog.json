@@ -234,13 +234,13 @@
         "d2_LoadForm",
         "d2_DrawCombatParticipants"
       ],
-      "src": "cut_RunCombatStartDialog.c:94",
+      "src": "cut_RunCombatStartDialog.c:92",
       "doc": "A human aggressor must confirm first."
     },
     {
       "from": "open",
       "to": "route",
-      "src": "cut_RunCombatStartDialog.c:167",
+      "src": "cut_RunCombatStartDialog.c:165",
       "doc": "A computer aggressor never backs out.",
       "calls": [
         "d2_LoadForm",
@@ -255,7 +255,7 @@
       "actions": [
         "answer = 1"
       ],
-      "src": "cut_RunCombatStartDialog.c:154",
+      "src": "cut_RunCombatStartDialog.c:152",
       "doc": "The aggressor wants to fight."
     },
     {
@@ -266,7 +266,7 @@
         "resolved = 1",
         "answer = 0"
       ],
-      "src": "cut_RunCombatStartDialog.c:158",
+      "src": "cut_RunCombatStartDialog.c:156",
       "doc": "The aggressor backs out; the fight is marked resolved."
     },
     {
@@ -283,14 +283,14 @@
         "gm_GetSeasonPrice",
         "d2_SetSlotVisibility"
       ],
-      "src": "cut_RunCombatStartDialog.c:167",
+      "src": "cut_RunCombatStartDialog.c:165",
       "doc": "A raided human cart owner may try to escape."
     },
     {
       "from": "route",
       "to": "ai-victim",
       "guard": "flags & 1",
-      "src": "cut_RunCombatStartDialog.c:310",
+      "src": "cut_RunCombatStartDialog.c:308",
       "doc": "A raided computer cart owner decides by dice.",
       "calls": [
         "gm_RandomMod"
@@ -302,7 +302,7 @@
       "calls": [
         "d2_DestroyForm"
       ],
-      "src": "cut_RunCombatStartDialog.c:355",
+      "src": "cut_RunCombatStartDialog.c:353",
       "doc": "Building attacks and ambushes have no escape choice."
     },
     {
@@ -312,7 +312,7 @@
       "actions": [
         "offer = 10"
       ],
-      "src": "cut_RunCombatStartDialog.c:275",
+      "src": "cut_RunCombatStartDialog.c:273",
       "doc": "The victim drops a tenth of the goods."
     },
     {
@@ -322,7 +322,7 @@
       "actions": [
         "offer = 50"
       ],
-      "src": "cut_RunCombatStartDialog.c:278",
+      "src": "cut_RunCombatStartDialog.c:276",
       "doc": "The victim drops half of the goods."
     },
     {
@@ -332,7 +332,7 @@
       "actions": [
         "offer = 90"
       ],
-      "src": "cut_RunCombatStartDialog.c:281",
+      "src": "cut_RunCombatStartDialog.c:279",
       "doc": "The victim drops the largest share. The page shows 80 percent, the code hands over 90."
     },
     {
@@ -343,7 +343,7 @@
       "actions": [
         "answer = 1"
       ],
-      "src": "cut_RunCombatStartDialog.c:268",
+      "src": "cut_RunCombatStartDialog.c:266",
       "doc": "The victim chooses to fight."
     },
     {
@@ -353,7 +353,7 @@
       "actions": [
         "answer = 0"
       ],
-      "src": "cut_RunCombatStartDialog.c:262",
+      "src": "cut_RunCombatStartDialog.c:260",
       "doc": "The page is closed by right click without a choice. The return value is 0, but cut_CombatResolved stays clear, so the battle is fought."
     },
     {
@@ -363,7 +363,7 @@
       "actions": [
         "offer = 10"
       ],
-      "src": "cut_RunCombatStartDialog.c:327",
+      "src": "cut_RunCombatStartDialog.c:325",
       "doc": "No escorts, or the 0..4 roll is above the escort level: drop 10 percent."
     },
     {
@@ -373,7 +373,7 @@
       "actions": [
         "offer = 90"
       ],
-      "src": "cut_RunCombatStartDialog.c:330",
+      "src": "cut_RunCombatStartDialog.c:328",
       "doc": "Same test, roll 1: drop 90 percent."
     },
     {
@@ -383,7 +383,7 @@
       "actions": [
         "offer = 50"
       ],
-      "src": "cut_RunCombatStartDialog.c:333",
+      "src": "cut_RunCombatStartDialog.c:331",
       "doc": "Same test, roll 2 or 3: drop 50 percent."
     },
     {
@@ -392,7 +392,7 @@
       "actions": [
         "answer = 1"
       ],
-      "src": "cut_RunCombatStartDialog.c:324",
+      "src": "cut_RunCombatStartDialog.c:322",
       "doc": "The computer owner trusts its escort and fights."
     },
     {
@@ -411,7 +411,7 @@
         "d2_ShowMessageBox",
         "cut_PlunderBuildingCarts"
       ],
-      "src": "cut_RunCombatStartDialog.c:283",
+      "src": "cut_RunCombatStartDialog.c:281",
       "doc": "The escape works. The carts lose the dropped share to the aggressor and a human victim reads 0x1142 \"The escape is successful!\"."
     },
     {
@@ -426,13 +426,13 @@
         "io_FormatTextBuffer",
         "d2_ShowMessageBox"
       ],
-      "src": "cut_RunCombatStartDialog.c:298",
+      "src": "cut_RunCombatStartDialog.c:296",
       "doc": "The escape fails and the fight follows. A human victim reads 0x1143 \"The load is too heavy!\"; for a computer victim the amount is set to -1."
     }
   ],
   "notes": [
     "Symbol names and roles disagree: cut_CombatDefenderEntity is the party at cutscene +0x34 whose team list is +0xc0, spawns at dummy_OFFENSE_ENTRY and receives the plunder, so it acts as the aggressor. cut_CombatAttackerEntity (+0x38, team list +0x80, dummy_DEFENSE_ENTRY) is the party under attack. The machines call them party one (aggressor) and party two (attacked).",
-    "The escape page prints 10, 50 and 80 percent of the goods value (cut_RunCombatStartDialog.c:242) but the third line hands over 90 percent (line 281). Acceptance chances are 1 in 90, 41 in 90 and 81 in 90.",
+    "The escape page prints 10, 50 and 80 percent of the goods value (cut_RunCombatStartDialog.c:240) but the third line hands over 90 percent (line 281). Acceptance chances are 1 in 90, 41 in 90 and 81 in 90.",
     "After a right click on the escape page the function returns 0 without setting cut_CombatResolved, so the caller still runs the battle round; the model sends this path to the battle state.",
     "The return value is ignored by cut_RunCombatCutscene; only cut_CombatResolved and cut_PlunderedAmount are read.",
     "Texts 0x112e to 0x1143 were read from the game's text data (Text_K_Kampf, keys _K_B1_EVENT_* for the aggressor and _K_B2A_* for the victim). The victim's choices are worded as leaving goods behind to escape, not as a ransom; 0x1131 and 0x113e name the escort training from 0x1128..0x112c (very poorly .. excellently).",

@@ -51,11 +51,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Mode 4 active | release |  | Mode 3 released | The objects at 0x631210, 0x631204 and 0x631200 are released. Before its release, method 20 of the object at 0x631204 is called with the object at 0x1463574 and 8, and a failure is logged. | `mode = 3` | `Release` `m_FreeTracked` `d3d_LogResultError` | `dd_Dd_vesa.c:309` |
-| 1 | Mode 3 released | release |  | Mode 3 released | Releasing again is harmless: every pointer is tested before use. |  | `Release` `m_FreeTracked` | `dd_Dd_vesa.c:318` |
-| 2 | Mode 2 active | release |  | Mode 1 released | The objects at 0x631214, 0x631210, 0x631208, 0x631204 and 0x631200 are released in that order and the tracked buffer at 0x1463584 freed. | `mode = 1` | `Release` `m_FreeTracked` | `dd_Dd_vesa.c:313` |
-| 3 | Mode 1 released | release |  | Mode 1 released | Releasing again is harmless: every pointer is tested before use. |  | `Release` `m_FreeTracked` | `dd_Dd_vesa.c:349` |
-| 4 | Mode 0 | release |  | Mode 0 | The GDI object at 0x14650e0 is deleted. |  | `DeleteObject` | `dd_Dd_vesa.c:380` |
+| 0 | Mode 4 active | release |  | Mode 3 released | The objects at 0x631210, 0x631204 and 0x631200 are released. Before its release, method 20 of the object at 0x631204 is called with the object at 0x1463574 and 8, and a failure is logged. | `mode = 3` | `Release` `m_FreeTracked` `d3d_LogResultError` | `dd_Dd_vesa.c:308` |
+| 1 | Mode 3 released | release |  | Mode 3 released | Releasing again is harmless: every pointer is tested before use. |  | `Release` `m_FreeTracked` | `dd_Dd_vesa.c:317` |
+| 2 | Mode 2 active | release |  | Mode 1 released | The objects at 0x631214, 0x631210, 0x631208, 0x631204 and 0x631200 are released in that order and the tracked buffer at 0x1463584 freed. | `mode = 1` | `Release` `m_FreeTracked` | `dd_Dd_vesa.c:312` |
+| 3 | Mode 1 released | release |  | Mode 1 released | Releasing again is harmless: every pointer is tested before use. |  | `Release` `m_FreeTracked` | `dd_Dd_vesa.c:348` |
+| 4 | Mode 0 | release |  | Mode 0 | The GDI object at 0x14650e0 is deleted. |  | `DeleteObject` | `dd_Dd_vesa.c:379` |
 | 5 | any state | enter-mode-4 |  | Mode 4 active | dd-gold-display-mode-setup stores mode 4 at the start of the setup. This machine only releases it. | `mode = 4` |  | `0x0041d30c` |
 | 6 | any state | enter-mode-2 |  | Mode 2 active | dd-gold-display-mode-setup stores mode 2 at the start of the setup. This machine only releases it. | `mode = 2` |  | `0x0041d30c` |
 | 7 | any state | enter-mode-0 |  | Mode 0 | dd-gold-display-mode-setup stores mode 0 at the start of the setup. This machine only releases it. | `mode = 0` |  | `0x0041d30c` |

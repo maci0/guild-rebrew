@@ -116,7 +116,7 @@
         "d2_RunLoadNetworkGameDialog"
       ],
       "doc": "The host wants to continue a saved network game and sees the list of saves.",
-      "src": "ls_LoadNetworkSaveHeader.c:57"
+      "src": "ls_LoadNetworkSaveHeader.c:54"
     },
     {
       "from": "dialog",
@@ -126,7 +126,7 @@
         "ret = 0"
       ],
       "doc": "The player closed the list without choosing a save.",
-      "src": "ls_LoadNetworkSaveHeader.c:108"
+      "src": "ls_LoadNetworkSaveHeader.c:105"
     },
     {
       "from": "dialog",
@@ -135,7 +135,7 @@
         "vfs_Tfopen"
       ],
       "doc": "The player chose a save, whose header is read next.",
-      "src": "ls_LoadNetworkSaveHeader.c:58"
+      "src": "ls_LoadNetworkSaveHeader.c:55"
     },
     {
       "from": "open",
@@ -145,7 +145,7 @@
         "ret = 0"
       ],
       "doc": "The chosen file cannot be opened.",
-      "src": "ls_LoadNetworkSaveHeader.c:108"
+      "src": "ls_LoadNetworkSaveHeader.c:105"
     },
     {
       "from": "open",
@@ -157,7 +157,7 @@
         "ls_LoadSavegameHeader"
       ],
       "doc": "The header is read and the session record is filled from it.",
-      "src": "ls_LoadNetworkSaveHeader.c:61"
+      "src": "ls_LoadNetworkSaveHeader.c:58"
     },
     {
       "from": "names",
@@ -170,7 +170,7 @@
         "CloseVfsStream"
       ],
       "doc": "A current save also restores the player's family name, faith (+0x63) and coat of arms (+0x64).",
-      "src": "ls_LoadNetworkSaveHeader.c:94"
+      "src": "ls_LoadNetworkSaveHeader.c:91"
     },
     {
       "from": "names",
@@ -182,12 +182,12 @@
         "CloseVfsStream"
       ],
       "doc": "An older save restores the first name, profession (+0x60) and gender (+0x6c) only. The family name, faith and coat of arms stay 0: the memset of 0x30 bytes at lb_SavedPlayerFirstName (GOLDTL 0x9bada0) also clears lb_SavedPlayerLastName and the four lb_NetSession* dwords at 0x9badb0 to 0x9badcf.",
-      "src": "ls_LoadNetworkSaveHeader.c:104"
+      "src": "ls_LoadNetworkSaveHeader.c:101"
     }
   ],
   "notes": [
     "The result of ls_LoadSavegameHeader is not checked.",
-    "lb_NetSessionFlags, lb_NetSessionDifficulty, lb_NetSessionMapOrSpeed and lb_NetSessionStartYear (GOLDTL 0x9badc0, 0x9badc4, 0x9badc8, 0x9badcc) are not session settings. Their only reader, d2_RunNetLobbySetup (0x005928b8 to 0x005928e6, d2_RunNetLobbySetup.c:181-188), copies them into the local player's lobby entry when the published slot state is 0x7f, in place of the values it reads from the [Network] section of the ini file: header +0x60 to Beruf (profession, entry +0xb), +0x6c to Geschlecht (gender, +0x10), +0x63 to Glauben (faith, +0x11) and +0x64 minus 0x59a to Wappen (coat of arms, +0xc), together with the saved first and family names. A loaded network game thus re-creates the saved player character in the lobby. The names are inherited and misleading.",
+    "lb_NetSessionFlags, lb_NetSessionDifficulty, lb_NetSessionMapOrSpeed and lb_NetSessionStartYear (GOLDTL 0x9badc0, 0x9badc4, 0x9badc8, 0x9badcc) are not session settings. Their only reader, d2_RunNetLobbySetup (0x005928b8 to 0x005928e6, d2_RunNetLobbySetup.c:195-202), copies them into the local player's lobby entry when the published slot state is 0x7f, in place of the values it reads from the [Network] section of the ini file: header +0x60 to Beruf (profession, entry +0xb), +0x6c to Geschlecht (gender, +0x10), +0x63 to Glauben (faith, +0x11) and +0x64 minus 0x59a to Wappen (coat of arms, +0xc), together with the saved first and family names. A loaded network game thus re-creates the saved player character in the lobby. The names are inherited and misleading.",
     "GOLD 0x00532ae0 and GOLDDETL 0x00520e00 build the same body, status RELOC."
   ]
 }

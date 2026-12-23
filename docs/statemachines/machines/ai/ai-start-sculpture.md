@@ -56,7 +56,7 @@ stateDiagram-v2
 | Building exists? |  | choice | An existing building is upgraded. Without one a new building of type 0x54 is planned. |  |
 | Upgrade: site and funds? |  | choice | The build site must be prepared and the price is compared with 50% of the actor's stock value. |  |
 | New building: site and funds? |  | choice | The build site must be prepared and the price is compared with 50% of the actor's stock value. |  |
-| Ask for a loan |  | choice | ai_StartKreditNehmen is called directly with parent id 0x43 and a shortfall request (out1 = {type 0x12, +8 shortfall}). Its answer becomes the answer of this callback, but it accepts only parent ids 0x33, 0x13, 0x10 and 0x11 (ai_StartKreditNehmen.c:75), so it always returns 0 here. | [AI method 0x33 Kredit Nehmen (pick)](ai-start-kredit-nehmen.md) |
+| Ask for a loan |  | choice | ai_StartKreditNehmen is called directly with parent id 0x43 and a shortfall request (out1 = {type 0x12, +8 shortfall}). Its answer becomes the answer of this callback, but it accepts only parent ids 0x33, 0x13, 0x10 and 0x11 (ai_StartKreditNehmen.c:59), so it always returns 0 here. | [AI method 0x33 Kredit Nehmen (pick)](ai-start-kredit-nehmen.md) |
 | Selected (returns 0x43) |  | normal | The method is a candidate: its id and the two request records can be stored on the entity (saved_method, +0x134, +0x14c) for the run callback. |  |
 
 ## Transitions
@@ -112,4 +112,4 @@ stateDiagram-v2
 ## Notes
 
 - Status is SIZE_MISMATCH in every edition. The transitions were read from the GOLDTL decompile at 0x0048e850. The C body in ai_StartSculpture.c (lines 35..101) shows the same control flow.
-- The native call at 0x0048e9a0 pushes 0x43 as parent id for ai_StartKreditNehmen (RELOC), whose test at ai_StartKreditNehmen.c:75 accepts only 0x33, 0x13, 0x10 and 0x11. The loan path therefore never succeeds in this matched code.
+- The native call at 0x0048e9a0 pushes 0x43 as parent id for ai_StartKreditNehmen (RELOC), whose test at ai_StartKreditNehmen.c:59 accepts only 0x33, 0x13, 0x10 and 0x11. The loan path therefore never succeeds in this matched code.

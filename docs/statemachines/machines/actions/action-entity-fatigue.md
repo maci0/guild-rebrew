@@ -79,6 +79,6 @@ stateDiagram-v2
 ## Notes
 
 - GOLDTL 0x0056fcb0 and GOLDDETL 0x00555c70 are RELOC. There is no GOLD row for this function in functions.tsv.
-- The function is registered for kind 0x7c (he_RegisterActionHandlers.c:272). Kind 0x25 is registered to he_InitMeisterpruefungNotice / he_RunMeisterpruefungNotice (he_RegisterActionHandlers.c:180). The comment about dozing in the C file does not match the code.
+- The function is registered for kind 0x7c (he_RegisterActionHandlers.c:294). Kind 0x25 is registered to he_InitMeisterpruefungNotice / he_RunMeisterpruefungNotice (he_RegisterActionHandlers.c:202). The comment about dozing in the C file does not match the code.
 - Bit 31 of slot +0x1c8 is cleared in he_RunMeisterpruefungPassed. The event bit-cleared stands for it.
 - action_state values above 0 and below -2 make the handler return without doing anything. he_InitAction0x7c sets +0x52 to now + 20 minutes (he_InitAction0x7c.c:11).

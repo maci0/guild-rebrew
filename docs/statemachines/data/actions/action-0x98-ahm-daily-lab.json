@@ -43,7 +43,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "f_ac (+0xac) != 0: a lab incident happened on the previous roll. he_TriggerAhmLabEvent.c:151 stores the incident number (1 to 4) there; the handler clears it after use."
+      "doc": "f_ac (+0xac) != 0: a lab incident happened on the previous roll. he_TriggerAhmLabEvent.c:150 stores the incident number (1 to 4) there; the handler clears it after use."
     },
     {
       "name": "event_roll",
@@ -221,6 +221,6 @@
     }
   ],
   "notes": [
-    "he_TriggerAhmLabEvent (RELOC in all three clients) writes +0xac directly with the number of the incident it chose (he_TriggerAhmLabEvent.c:151); it returns without writing when the building is not of category 0x1e, and incident 3 is always possible, so on this path (+0xac was 0) every incident sets it. he_StartAhmAction0x98 clears it at creation, so only an incident leads to the reset roll."
+    "he_TriggerAhmLabEvent (RELOC in all three clients) writes +0xac directly with the number of the incident it chose (he_TriggerAhmLabEvent.c:150); it returns without writing when the building is not of category 0x1e, and incident 3 is always possible, so on this path (+0xac was 0) every incident sets it. he_StartAhmAction0x98 clears it at creation, so only an incident leads to the reset roll."
   ]
 }

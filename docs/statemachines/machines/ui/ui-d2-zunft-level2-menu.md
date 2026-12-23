@@ -41,9 +41,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Frame loop: hotspots registered | click-level2 | `canTier2` | In d2_StartZunftLevel2Action | The player clicked contact_ZUNFTLEVEL2 while it is offered, so the game opens d2_StartZunftLevel2Action on top of the room view. | `opened = 1` | `d2_StartZunftLevel2Action` | `d2_RunZunftLevel2Menu.c:33` |
-| 1 | In d2_StartZunftLevel2Action | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunZunftLevel2Menu.c:33` |
-| 2 | Frame loop: hotspots registered | exit |  | HUD loop ended | The frame loop reports that the room view is finished, for example because the player walked out or another screen took over. |  |  | `d2_RunZunftLevel2Menu.c:27` |
+| 0 | Frame loop: hotspots registered | click-level2 | `canTier2` | In d2_StartZunftLevel2Action | The player clicked contact_ZUNFTLEVEL2 while it is offered, so the game opens d2_StartZunftLevel2Action on top of the room view. | `opened = 1` | `d2_StartZunftLevel2Action` | `d2_RunZunftLevel2Menu.c:32` |
+| 1 | In d2_StartZunftLevel2Action | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunZunftLevel2Menu.c:32` |
+| 2 | Frame loop: hotspots registered | exit |  | HUD loop ended | The frame loop reports that the room view is finished, for example because the player walked out or another screen took over. |  |  | `d2_RunZunftLevel2Menu.c:26` |
 
 ## Events
 

@@ -133,14 +133,14 @@
         "msgbox = 0",
         "close_requested = 0"
       ],
-      "src": "d2_RunStadtwacheDispatchDialog.c:70",
+      "src": "d2_RunStadtwacheDispatchDialog.c:69",
       "doc": "The order starts with nothing sent yet."
     },
     {
       "from": "precheck",
       "to": "rejected",
       "guard": "!has_target",
-      "src": "d2_RunStadtwacheDispatchDialog.c:71",
+      "src": "d2_RunStadtwacheDispatchDialog.c:70",
       "doc": "There is no target, so the order is dropped silently."
     },
     {
@@ -150,7 +150,7 @@
       "actions": [
         "msgbox = 1"
       ],
-      "src": "d2_RunStadtwacheDispatchDialog.c:79",
+      "src": "d2_RunStadtwacheDispatchDialog.c:78",
       "calls": [
         "d2_ShowModalMessageBox"
       ],
@@ -159,7 +159,7 @@
     {
       "from": "precheck",
       "to": "open",
-      "src": "d2_RunStadtwacheDispatchDialog.c:83",
+      "src": "d2_RunStadtwacheDispatchDialog.c:82",
       "calls": [
         "d2_LoadForm",
         "d2_CenterDialogWindows",
@@ -177,7 +177,7 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunStadtwacheDispatchDialog.c:93",
+      "src": "d2_RunStadtwacheDispatchDialog.c:92",
       "doc": "The player backs out with the right mouse button. Nothing is sent to the game."
     },
     {
@@ -190,7 +190,7 @@
         "msgbox = selected > 6 ? 2 : msgbox",
         "close_requested = 2"
       ],
-      "src": "d2_RunStadtwacheDispatchDialog.c:108",
+      "src": "d2_RunStadtwacheDispatchDialog.c:107",
       "calls": [
         "cm_SendCopyEntityData",
         "d3snd_PlayWorkerOrderVoice",
@@ -206,7 +206,7 @@
       "actions": [
         "close_requested = 2"
       ],
-      "src": "d2_RunStadtwacheDispatchDialog.c:128",
+      "src": "d2_RunStadtwacheDispatchDialog.c:127",
       "doc": "The selection became empty while the question was open, so nothing is sent. No slot is selected any more. Nothing is sent but the dialog still closes with 2."
     },
     {
@@ -216,7 +216,7 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunStadtwacheDispatchDialog.c:131",
+      "src": "d2_RunStadtwacheDispatchDialog.c:130",
       "doc": "The player cancels the dispatch."
     },
     {
@@ -224,7 +224,7 @@
       "to": "closed",
       "event": "frame",
       "guard": "close_requested != 0",
-      "src": "d2_RunStadtwacheDispatchDialog.c:135",
+      "src": "d2_RunStadtwacheDispatchDialog.c:134",
       "calls": [
         "d2_DestroyForm"
       ],
@@ -234,7 +234,7 @@
       "from": "open",
       "to": "open",
       "event": "frame",
-      "src": "d2_RunStadtwacheDispatchDialog.c:134",
+      "src": "d2_RunStadtwacheDispatchDialog.c:133",
       "doc": "Nothing was decided this frame; the dialog stays on screen."
     }
   ],

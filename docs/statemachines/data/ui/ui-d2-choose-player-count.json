@@ -120,7 +120,7 @@
         "io_AppendText"
       ],
       "doc": "The dialog opens. A stored count below 2 is raised to 2 and shown as the start value.",
-      "src": "d2_ChoosePlayerCount.c:50"
+      "src": "d2_ChoosePlayerCount.c:48"
     },
     {
       "from": "open",
@@ -136,7 +136,7 @@
         "d2_SetFormVisibility"
       ],
       "doc": "The player accepts. The chosen number is stored and the dialog is hidden.",
-      "src": "d2_ChoosePlayerCount.c:72"
+      "src": "d2_ChoosePlayerCount.c:70"
     },
     {
       "from": "open",
@@ -144,21 +144,21 @@
       "event": "frame",
       "guard": "action == 1 || right_click",
       "doc": "The player cancels with the button or a right click.",
-      "src": "d2_ChoosePlayerCount.c:69"
+      "src": "d2_ChoosePlayerCount.c:67"
     },
     {
       "from": "open",
       "to": "open",
       "event": "frame",
       "doc": "The player has not decided yet, so the dialog stays open.",
-      "src": "d2_ChoosePlayerCount.c:64"
+      "src": "d2_ChoosePlayerCount.c:62"
     },
     {
       "from": "closing",
       "to": "closing",
       "event": "frame",
       "doc": "A late frame after the close request repeats the same checks. The model keeps the request.",
-      "src": "d2_ChoosePlayerCount.c:64"
+      "src": "d2_ChoosePlayerCount.c:62"
     },
     {
       "from": "closing",
@@ -168,7 +168,7 @@
         "d2_DestroyForm"
       ],
       "doc": "The dialog disappears and the caller goes on with the number in gm_PlayerCount.",
-      "src": "d2_ChoosePlayerCount.c:78"
+      "src": "d2_ChoosePlayerCount.c:76"
     },
     {
       "from": "open",
@@ -178,7 +178,7 @@
         "d2_DestroyForm"
       ],
       "doc": "The loop was ended from outside, for example by a jump to an outer handler.",
-      "src": "d2_ChoosePlayerCount.c:78"
+      "src": "d2_ChoosePlayerCount.c:76"
     }
   ],
   "notes": [

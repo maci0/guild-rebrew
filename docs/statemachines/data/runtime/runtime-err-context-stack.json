@@ -154,7 +154,7 @@
         "ret = -1",
         "trap = 0"
       ],
-      "src": "tr_AllocTraceBuffer.c:24",
+      "src": "tr_AllocTraceBuffer.c:23",
       "doc": "A request for zero frames is refused."
     },
     {
@@ -166,7 +166,7 @@
         "ret = -3",
         "trap = 0"
       ],
-      "src": "tr_AllocTraceBuffer.c:31",
+      "src": "tr_AllocTraceBuffer.c:30",
       "doc": "The allocator has no memory for the frames, so the game runs without a context stack."
     },
     {
@@ -183,7 +183,7 @@
         "m_alloc"
       ],
       "doc": "Every frame is filled from a template that carries a guard string at offset 0 and at offset 0x74.",
-      "src": "tr_AllocTraceBuffer.c:34"
+      "src": "tr_AllocTraceBuffer.c:33"
     },
     {
       "from": "ready",
@@ -194,7 +194,7 @@
         "ret = -1",
         "trap = 0"
       ],
-      "src": "tr_AllocTraceBuffer.c:24",
+      "src": "tr_AllocTraceBuffer.c:23",
       "doc": "A request for zero frames is refused, also when a stack already exists."
     },
     {
@@ -205,7 +205,7 @@
         "ret = -2",
         "trap = 0"
       ],
-      "src": "tr_AllocTraceBuffer.c:27",
+      "src": "tr_AllocTraceBuffer.c:26",
       "doc": "A second allocation is refused. The existing stack stays in use."
     },
     {
@@ -304,7 +304,7 @@
       "actions": [
         "trap = 1"
       ],
-      "src": "tr_AllocTraceBuffer.c:93",
+      "src": "tr_AllocTraceBuffer.c:92",
       "doc": "Freeing a stack that was never allocated is a programming error and stops in the debugger."
     },
     {
@@ -319,7 +319,7 @@
       "calls": [
         "m_FreeTracked"
       ],
-      "src": "tr_AllocTraceBuffer.c:87",
+      "src": "tr_AllocTraceBuffer.c:86",
       "doc": "At client exit all notes are closed, so the stack memory is returned to the allocator."
     },
     {
@@ -330,7 +330,7 @@
         "trap = 1"
       ],
       "doc": "Frames are still pushed (base < top). Nothing is freed.",
-      "src": "tr_AllocTraceBuffer.c:93"
+      "src": "tr_AllocTraceBuffer.c:92"
     }
   ],
   "notes": [

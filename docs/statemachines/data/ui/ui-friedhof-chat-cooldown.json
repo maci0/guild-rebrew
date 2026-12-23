@@ -77,7 +77,7 @@
       "event": "frame",
       "guard": "elapsed < 4500",
       "doc": "The cooldown is still running.",
-      "src": "d3_TriggerFriedhofChatScript.c:35"
+      "src": "d3_TriggerFriedhofChatScript.c:33"
     },
     {
       "from": "cooldown",
@@ -86,33 +86,33 @@
       "guard": "elapsed >= 4500",
       "actions": ["elapsed = 0"],
       "doc": "The cooldown is over; the current tick is stored so the next attempt is 4500 ticks away whatever happens now.",
-      "src": "d3_TriggerFriedhofChatScript.c:38"
+      "src": "d3_TriggerFriedhofChatScript.c:36"
     },
     {
       "from": "attempt",
       "to": "cooldown",
       "guard": "!all_controllable && roll_skip",
       "doc": "The random roll skips this attempt.",
-      "src": "d3_TriggerFriedhofChatScript.c:39"
+      "src": "d3_TriggerFriedhofChatScript.c:37"
     },
     {
       "from": "attempt",
       "to": "cooldown",
       "guard": "speakers == 0",
       "doc": "No suitable character stands in the scene, so nobody talks.",
-      "src": "d3_TriggerFriedhofChatScript.c:49"
+      "src": "d3_TriggerFriedhofChatScript.c:47"
     },
     {
       "from": "attempt",
       "to": "cooldown",
       "calls": ["gm_RandomMod", "evt_LoadGfxScript", "evt_CallScriptFunction(s, 3, object, va, vb)"],
       "doc": "One or two different speakers are drawn at random and the chat script runs. A speaker with byte +9 equal to 1 gets voice code 3 or 4 from bit 0 of its id; others get id modulo 3. The second code is -1 when only one speaker exists. When evt_LoadGfxScript returns 0 the speakers are still drawn but no script function runs.",
-      "src": "d3_TriggerFriedhofChatScript.c:78"
+      "src": "d3_TriggerFriedhofChatScript.c:76"
     }
   ],
   "notes": [
     "The script is locations\\friedhof\\gespraeche.esc (push 0x00653b68 at 0x005762ca in GOLDDETL). Counterparts (RELOC): GOLD 0x00587f60, GOLDTL 0x00590500.",
-    "The 4500 tick compare is unsigned (d3_TriggerFriedhofChatScript.c:35).",
+    "The 4500 tick compare is unsigned (d3_TriggerFriedhofChatScript.c:33).",
     "Both menu loops pass an argument that the function does not take; the C body has no parameters. The function is cdecl and ends with a plain ret (GOLDDETL 0x005762f9), so the caller removes the extra argument and it is ignored."
   ],
   "findings": []

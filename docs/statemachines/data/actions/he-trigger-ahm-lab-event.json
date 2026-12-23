@@ -125,7 +125,7 @@
       "event": "trigger",
       "guard": "!is_lab",
       "doc": "Not an alchemist building: return.",
-      "src": "he_TriggerAhmLabEvent.c:41"
+      "src": "he_TriggerAhmLabEvent.c:40"
     },
     {
       "from": "idle",
@@ -135,7 +135,7 @@
         "gm_QueryEntities",
         "gm_RandomMod"
       ],
-      "src": "he_TriggerAhmLabEvent.c:69",
+      "src": "he_TriggerAhmLabEvent.c:68",
       "doc": "The building is an alchemist laboratory, so one random laboratory incident is rolled."
     },
     {
@@ -151,7 +151,7 @@
         "ahm_RequestSetMatchingSlotValue",
         "he_NotifyDomizilSkillGain"
       ],
-      "src": "he_TriggerAhmLabEvent.c:129",
+      "src": "he_TriggerAhmLabEvent.c:128",
       "doc": "The roll landed on the recipe mishap and the alchemist has a recipe slot that can lose quality."
     },
     {
@@ -168,7 +168,7 @@
         "cm_RequestChangeAttribute",
         "he_NotifyAlchemistDiscovery"
       ],
-      "src": "he_TriggerAhmLabEvent.c:78",
+      "src": "he_TriggerAhmLabEvent.c:77",
       "doc": "The roll (or the fallback after an impossible outcome) gives a discovery: one of the special laboratory objects is unlocked and the owner is told."
     },
     {
@@ -185,7 +185,7 @@
         "cm_RequestChangeAttribute",
         "he_NotifyDomizilAccident"
       ],
-      "src": "he_TriggerAhmLabEvent.c:102",
+      "src": "he_TriggerAhmLabEvent.c:101",
       "doc": "The laboratory is in good enough condition to be damaged, so the incident is an accident that damages the building."
     },
     {
@@ -199,7 +199,7 @@
         "gm_IncreaseEntityStat",
         "he_NotifyDomizilEvent"
       ],
-      "src": "he_TriggerAhmLabEvent.c:121",
+      "src": "he_TriggerAhmLabEvent.c:120",
       "doc": "Fallback that is always possible: the alchemist simply gains a stat point and gets a message."
     }
   ],

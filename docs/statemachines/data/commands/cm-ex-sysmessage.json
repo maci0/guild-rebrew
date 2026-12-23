@@ -381,7 +381,7 @@
         "status = 1"
       ],
       "src": "0x004c9704",
-      "doc": "The server sends each connected player its index in the connection loop at game start (server.c:422). What the client uses the value for was not traced."
+      "doc": "The server sends each connected player its index in the connection loop at game start (server.c:421). What the client uses the value for was not traced."
     },
     {
       "from": "t7",

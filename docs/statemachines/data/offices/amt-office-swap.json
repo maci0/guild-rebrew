@@ -164,7 +164,7 @@
       "to": "precheck",
       "event": "request",
       "doc": "The initiator asks for two holders to trade places.",
-      "src": "aemter.c:1253"
+      "src": "aemter.c:1250"
     },
     {
       "from": "precheck",
@@ -175,7 +175,7 @@
       ],
       "returns": "0",
       "doc": "A character is missing or one of the two holds no office.",
-      "src": "aemter.c:1254"
+      "src": "aemter.c:1251"
     },
     {
       "from": "precheck",
@@ -186,7 +186,7 @@
       ],
       "returns": "0",
       "doc": "Only seats of the same group and level may be exchanged.",
-      "src": "aemter.c:1262"
+      "src": "aemter.c:1259"
     },
     {
       "from": "precheck",
@@ -198,7 +198,7 @@
         "cm_StepCommandQueue"
       ],
       "doc": "The command is sent and the player's dialog waits for its result.",
-      "src": "aemter.c:1269"
+      "src": "aemter.c:1266"
     },
     {
       "from": "precheck",
@@ -210,14 +210,14 @@
         "cm_SendSwapOfficeOccupants"
       ],
       "doc": "For an AI initiator the command is sent and the caller reports success without waiting.",
-      "src": "aemter.c:1269"
+      "src": "aemter.c:1266"
     },
     {
       "from": "sent",
       "to": "exec",
       "event": "execute",
       "doc": "The command runs on all machines.",
-      "src": "aemter.c:1357"
+      "src": "aemter.c:1354"
     },
     {
       "from": "exec",
@@ -228,7 +228,7 @@
       ],
       "returns": "0",
       "doc": "The initiator cannot pay the 6 action points.",
-      "src": "aemter.c:1361"
+      "src": "aemter.c:1358"
     },
     {
       "from": "exec",
@@ -239,7 +239,7 @@
       ],
       "returns": "0",
       "doc": "A seat or its holder vanished since the request.",
-      "src": "aemter.c:1371"
+      "src": "aemter.c:1368"
     },
     {
       "from": "exec",
@@ -252,13 +252,13 @@
       ],
       "returns": "1",
       "doc": "The two holders exchange office bytes and slots. The first holder of type 6, if any, gets text 0x1dcc naming the initiator and the other holder. If neither holder is of type 6 and the initiator is not either, only the local player gets text 0x1dcd naming all three (class 0x5fe). An initiator of type 6 gets no text.",
-      "src": "aemter.c:1392"
+      "src": "aemter.c:1389"
     }
   ],
   "notes": [
     "amt_SendAndWaitOfficeCommand returns cm_GetCommandStatus(handle) != 2 for the local player, so a command status of 2 means the swap was refused.",
     "The swap changes only +0x166 of both holders and the two slot holder ids. Status, applicant count and the highest office byte +0x167 are not touched.",
-    "The server body amt_SwapOfficeHolders (aemter.c:1276) does the same without the notification.",
+    "The server body amt_SwapOfficeHolders (aemter.c:1273) does the same without the notification.",
     "The calling dialog d2_RunGegenspionageDialog (GOLDTL 0x005d7640) is the privilege \"change seats\": it loads the form privillegien\\sessel_vertauschen (0x005d7778), so the source name is misleading (see ui-d2-gegenspionage-dialog)."
   ]
 }

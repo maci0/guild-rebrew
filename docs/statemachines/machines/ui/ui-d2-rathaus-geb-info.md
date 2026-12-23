@@ -47,14 +47,14 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter |  | Rebuild rows | The player opens the building sale list in the Rathaus (town hall). The empty list frame is centered on screen. |  | `d2_LoadForm` `d2_CenterDialogWindows` | `d2_OpenRathausGebInfo.c:63` |
-| 1 | Rebuild rows | automatic |  | List shown | The rows are filled with every building that is flagged for sale, so the list matches the current market. | `refresh = 0` | `d2_ClearWindowChildren` `gm_StartFilteredEntitySearch` `he_StartHandlungSearch` `d2_GetWindowListItem` | `d2_OpenRathausGebInfo.c:76` |
-| 2 | List shown | flags-changed |  | Rebuild rows | A listed building changed its state, for example it was sold. The list is rebuilt so the player never sees stale rows. | `refresh = 1` |  | `d2_OpenRathausGebInfo.c:110` |
-| 3 | List shown | row-click | `!own_building && stock_ok` | List shown | The player clicks a building that belongs to someone else and has enough money for it. The game takes the player into that building. | `entered = 1` | `gm_CheckEntityStock` `d2_EnterBuildingObjekt` | `d2_OpenRathausGebInfo.c:121` |
-| 4 | List shown | row-click | `!own_building` | List shown | The player clicks a foreign building but has less money than its price (action +0xb0). gm_CheckEntityStock shows message 0x75 and the list stays. |  | `gm_CheckEntityStock` | `d2_OpenRathausGebInfo.c:123` |
-| 5 | List shown | row-click |  | List shown | The player clicks one of their own buildings. Nothing happens. |  |  | `d2_OpenRathausGebInfo.c:122` |
-| 6 | List shown | right-click |  | List shown | The player right-clicks to leave the list. The camera and UI mode are restored and the list closes at the end of this frame. | `close_requested = 1` | `d3_EndCameraAndUiMode` | `d2_OpenRathausGebInfo.c:115` |
-| 7 | List shown | automatic | `close_requested` | Closed | The frame loop sees the close request. The dialog is removed from the screen and control returns to the caller. |  | `d2_DestroyForm` | `d2_OpenRathausGebInfo.c:132` |
+| 0 | Not running | enter |  | Rebuild rows | The player opens the building sale list in the Rathaus (town hall). The empty list frame is centered on screen. |  | `d2_LoadForm` `d2_CenterDialogWindows` | `d2_OpenRathausGebInfo.c:61` |
+| 1 | Rebuild rows | automatic |  | List shown | The rows are filled with every building that is flagged for sale, so the list matches the current market. | `refresh = 0` | `d2_ClearWindowChildren` `gm_StartFilteredEntitySearch` `he_StartHandlungSearch` `d2_GetWindowListItem` | `d2_OpenRathausGebInfo.c:74` |
+| 2 | List shown | flags-changed |  | Rebuild rows | A listed building changed its state, for example it was sold. The list is rebuilt so the player never sees stale rows. | `refresh = 1` |  | `d2_OpenRathausGebInfo.c:108` |
+| 3 | List shown | row-click | `!own_building && stock_ok` | List shown | The player clicks a building that belongs to someone else and has enough money for it. The game takes the player into that building. | `entered = 1` | `gm_CheckEntityStock` `d2_EnterBuildingObjekt` | `d2_OpenRathausGebInfo.c:119` |
+| 4 | List shown | row-click | `!own_building` | List shown | The player clicks a foreign building but has less money than its price (action +0xb0). gm_CheckEntityStock shows message 0x75 and the list stays. |  | `gm_CheckEntityStock` | `d2_OpenRathausGebInfo.c:121` |
+| 5 | List shown | row-click |  | List shown | The player clicks one of their own buildings. Nothing happens. |  |  | `d2_OpenRathausGebInfo.c:120` |
+| 6 | List shown | right-click |  | List shown | The player right-clicks to leave the list. The camera and UI mode are restored and the list closes at the end of this frame. | `close_requested = 1` | `d3_EndCameraAndUiMode` | `d2_OpenRathausGebInfo.c:113` |
+| 7 | List shown | automatic | `close_requested` | Closed | The frame loop sees the close request. The dialog is removed from the screen and control returns to the caller. |  | `d2_DestroyForm` | `d2_OpenRathausGebInfo.c:130` |
 
 ## Events
 

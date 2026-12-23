@@ -89,7 +89,7 @@
       "calls": [
         "ahm_GetCommandPayloadSize"
       ],
-      "src": "server.c:1544",
+      "src": "server.c:1543",
       "doc": "The first received command is stored for execution."
     },
     {
@@ -105,7 +105,7 @@
       "calls": [
         "ahm_GetCommandPayloadSize"
       ],
-      "src": "server.c:1535",
+      "src": "server.c:1534",
       "doc": "Another received command is appended behind the waiting ones."
     },
     {
@@ -116,7 +116,7 @@
         "ret = -1"
       ],
       "doc": "Log \"Commandbuffer full!\". srv_LoadBuf returns -1.",
-      "src": "server.c:1527"
+      "src": "server.c:1526"
     },
     {
       "from": "pending",
@@ -127,7 +127,7 @@
         "queued = 0",
         "free_nodes++"
       ],
-      "src": "server.c:1672",
+      "src": "server.c:1671",
       "doc": "The last waiting command is executed and the queue is empty again."
     },
     {
@@ -138,12 +138,12 @@
         "queued--",
         "free_nodes++"
       ],
-      "src": "server.c:1672",
+      "src": "server.c:1671",
       "doc": "One waiting command is executed and its node is reused."
     }
   ],
   "notes": [
-    "srv_LoadBuf writes the slot index into byte 3 of the command before it queues it (server.c:1415, server.c:1422). The handlers and the reply routing use that byte as the sender.",
+    "srv_LoadBuf writes the slot index into byte 3 of the command before it queues it (server.c:1414, server.c:1421). The handlers and the reply routing use that byte as the sender.",
     "Nodes that belong to an open command group stay queued (see cm-server-process-command-queue)."
   ]
 }

@@ -148,4 +148,4 @@ Native code differs from the recovered C source here.
 - The answer check returns at once when the slot pointer +0x74 is 0 (0x0055fa0e). That case is not modelled because state 1 is only entered with a slot.
 - Two modal tests exist in the native code and in he_event_messagebox.c:208-238, which agree: for no button (-1) the box closes only when d2_UiActionModalActive is set and tp_d2_ActiveHudSlot is this popup (0x0055fa47-0x0055fa51, input modal); for a button value other than -1, 1 and 2 only the flag is tested (0x0055fa67, input modal_any), so a modal action on another popup also closes this box.
 - In the button 2 path of a cutscene box the native code dereferences the cutscene record without a null test (0x0055fbc8).
-- he_StartEventMessagebox is RELOC and taken from the C source. Registered in he_RegisterActionHandlers.c:123.
+- he_StartEventMessagebox is RELOC and taken from the C source. Registered in he_RegisterActionHandlers.c:145.

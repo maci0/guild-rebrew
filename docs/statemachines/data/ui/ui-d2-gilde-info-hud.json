@@ -93,7 +93,7 @@
         "d2_ClearStatusTextSlots"
       ],
       "doc": "The game calls the function, which starts this dialog.",
-      "src": "d2_RunGildeInfoHud.c:23"
+      "src": "d2_RunGildeInfoHud.c:20"
     },
     {
       "from": "menu",
@@ -103,7 +103,7 @@
         "d2_RunDiebesgildeInfoDialog"
       ],
       "doc": "The player clicks this contact in the room and its dialog opens.",
-      "src": "d2_RunGildeInfoHud.c:35"
+      "src": "d2_RunGildeInfoHud.c:32"
     },
     {
       "from": "menu",
@@ -113,7 +113,7 @@
         "d2_OpenMeisterbriefDialog"
       ],
       "doc": "The player clicks this contact in the room and its dialog opens.",
-      "src": "d2_RunGildeInfoHud.c:29"
+      "src": "d2_RunGildeInfoHud.c:26"
     },
     {
       "from": "menu",
@@ -123,35 +123,35 @@
         "d2_ShowPersonalbuch"
       ],
       "doc": "The player clicks this contact in the room and its dialog opens.",
-      "src": "d2_RunGildeInfoHud.c:32"
+      "src": "d2_RunGildeInfoHud.c:29"
     },
     {
       "from": "in-info",
       "to": "menu",
       "event": "sub-closed",
       "doc": "The nested dialog has ended and the menu reacts to clicks again.",
-      "src": "d2_RunGildeInfoHud.c:23"
+      "src": "d2_RunGildeInfoHud.c:20"
     },
     {
       "from": "in-meisterbrief",
       "to": "menu",
       "event": "sub-closed",
       "doc": "The nested dialog has ended and the menu reacts to clicks again.",
-      "src": "d2_RunGildeInfoHud.c:23"
+      "src": "d2_RunGildeInfoHud.c:20"
     },
     {
       "from": "in-personalbuch",
       "to": "menu",
       "event": "sub-closed",
       "doc": "The nested dialog has ended and the menu reacts to clicks again.",
-      "src": "d2_RunGildeInfoHud.c:23"
+      "src": "d2_RunGildeInfoHud.c:20"
     },
     {
       "from": "menu",
       "to": "left",
       "event": "leave",
       "doc": "The frame loop ends, for example because the player left the room.",
-      "src": "d2_RunGildeInfoHud.c:23"
+      "src": "d2_RunGildeInfoHud.c:20"
     }
   ],
   "notes": [

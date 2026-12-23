@@ -40,11 +40,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Form open with three offers | rmb |  | Form destroyed | The player right clicks to back out. The dialog closes and nothing is sent or changed. |  | `d2_DestroyForm` | `d2_RunStudiumOfferDialog.c:110` |
-| 1 | Form open with three offers | pick-close |  | Form destroyed | The player declines. The dialog closes without doing anything. |  | `d2_DestroyForm` | `d2_RunStudiumOfferDialog.c:114` |
-| 2 | Form open with three offers | pick0 |  | Form destroyed | The player sends the child to the first offered university course. | `picked = 0`<br>`result = 1` | `cm_SendCopyEntityData` `cm_RequestChangeBits` `d2_DestroyForm` | `d2_RunStudiumOfferDialog.c:119` |
-| 3 | Form open with three offers | pick1 |  | Form destroyed | The player sends the child to the second offered university course. | `picked = 1`<br>`result = 1` | `cm_SendCopyEntityData` `cm_RequestChangeBits` `d2_DestroyForm` | `d2_RunStudiumOfferDialog.c:119` |
-| 4 | Form open with three offers | pick2 |  | Form destroyed | The player sends the child to the third offered university course. | `picked = 2`<br>`result = 1` | `cm_SendCopyEntityData` `cm_RequestChangeBits` `d2_DestroyForm` | `d2_RunStudiumOfferDialog.c:119` |
+| 0 | Form open with three offers | rmb |  | Form destroyed | The player right clicks to back out. The dialog closes and nothing is sent or changed. |  | `d2_DestroyForm` | `d2_RunStudiumOfferDialog.c:107` |
+| 1 | Form open with three offers | pick-close |  | Form destroyed | The player declines. The dialog closes without doing anything. |  | `d2_DestroyForm` | `d2_RunStudiumOfferDialog.c:111` |
+| 2 | Form open with three offers | pick0 |  | Form destroyed | The player sends the child to the first offered university course. | `picked = 0`<br>`result = 1` | `cm_SendCopyEntityData` `cm_RequestChangeBits` `d2_DestroyForm` | `d2_RunStudiumOfferDialog.c:116` |
+| 3 | Form open with three offers | pick1 |  | Form destroyed | The player sends the child to the second offered university course. | `picked = 1`<br>`result = 1` | `cm_SendCopyEntityData` `cm_RequestChangeBits` `d2_DestroyForm` | `d2_RunStudiumOfferDialog.c:116` |
+| 4 | Form open with three offers | pick2 |  | Form destroyed | The player sends the child to the third offered university course. | `picked = 2`<br>`result = 1` | `cm_SendCopyEntityData` `cm_RequestChangeBits` `d2_DestroyForm` | `d2_RunStudiumOfferDialog.c:116` |
 
 ## Events
 

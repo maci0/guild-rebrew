@@ -255,7 +255,7 @@
       "event": "create",
       "guard": "replica",
       "doc": "This peer only holds a copy of the hunt, so it hires no informant. The create handler returns at once.",
-      "src": "he_InitDunkleEcke.c:33"
+      "src": "he_InitDunkleEcke.c:32"
     },
     {
       "from": "created",
@@ -275,7 +275,7 @@
         "gm_QueryEntities",
         "cm_SendSetHE"
       ],
-      "src": "he_InitDunkleEcke.c:70",
+      "src": "he_InitDunkleEcke.c:69",
       "doc": "This building already has a running evidence hunt, or its Dunkle Ecke object is missing, so the new action ends at once."
     },
     {
@@ -302,7 +302,7 @@
         "cm_SendTraceEnd"
       ],
       "doc": "The owner of the Dunkle Ecke (dark corner) hires an informant, who appears at the home building. +0xc4 = random start slot, +0xc8 = random stride, +0xb8 = -1, start time +0x44 = now, due in 1 minute. Stamps the current day into the corner object (+0x28) and requests a character of type 0xe; the command id goes to +0xac.",
-      "src": "he_InitDunkleEcke.c:64"
+      "src": "he_InitDunkleEcke.c:63"
     },
     {
       "from": "*",

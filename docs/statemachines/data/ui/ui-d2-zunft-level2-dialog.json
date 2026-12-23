@@ -101,7 +101,7 @@
       "actions": [
         "result = 0"
       ],
-      "src": "d2_RunZunftLevel2Dialog.c:64",
+      "src": "d2_RunZunftLevel2Dialog.c:62",
       "doc": "The player lacks the money for this guild action."
     },
     {
@@ -114,7 +114,7 @@
       "calls": [
         "d2_LoadForm"
       ],
-      "src": "d2_RunZunftLevel2Dialog.c:71",
+      "src": "d2_RunZunftLevel2Dialog.c:69",
       "doc": "The offer is shown with the price and the target building."
     },
     {
@@ -127,7 +127,7 @@
       "calls": [
         "d2_DestroyForm"
       ],
-      "src": "d2_RunZunftLevel2Dialog.c:90",
+      "src": "d2_RunZunftLevel2Dialog.c:88",
       "doc": "The player right clicks to decline."
     },
     {
@@ -144,7 +144,7 @@
         "d2_DestroyForm"
       ],
       "doc": "Request kind 2 with the target id and the cost.",
-      "src": "d2_RunZunftLevel2Dialog.c:94"
+      "src": "d2_RunZunftLevel2Dialog.c:92"
     },
     {
       "from": "open",
@@ -156,7 +156,7 @@
       "calls": [
         "d2_DestroyForm"
       ],
-      "src": "d2_RunZunftLevel2Dialog.c:109",
+      "src": "d2_RunZunftLevel2Dialog.c:107",
       "doc": "The player declines. The dialog closes without doing anything."
     }
   ],

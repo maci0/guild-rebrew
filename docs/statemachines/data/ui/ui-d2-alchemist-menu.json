@@ -329,7 +329,7 @@
   ],
   "notes": [
     "The hotspot handles are locals that keep their value from earlier frames. A hotspot registered once can still match after its UI flag was cleared. The guards model the registration frame only.",
-    "d2_RunAlchemistCreatureHud (d2_RunAlchemistCreatureHud.c:20-30) is a second loop of the same pattern with flags 0x67fff: with UI flag 0x200 it registers ob_FLIEGENGLAS, ob_TERRARIUM and ob_TEICH, and a click on ob_TEICH calls d2_RunHandelSuchenDialog. It has no right click exit. The click test has no nonzero check: when ob_TEICH is not in the scene, RegisterStatusText returns 0, so a frame without any click (sv_ClickedObjekt 0) also opens d2_RunHandelSuchenDialog.",
+    "d2_RunAlchemistCreatureHud (d2_RunAlchemistCreatureHud.c:17-27) is a second loop of the same pattern with flags 0x67fff: with UI flag 0x200 it registers ob_FLIEGENGLAS, ob_TERRARIUM and ob_TEICH, and a click on ob_TEICH calls d2_RunHandelSuchenDialog. It has no right click exit. The click test has no nonzero check: when ob_TEICH is not in the scene, RegisterStatusText returns 0, so a frame without any click (sv_ClickedObjekt 0) also opens d2_RunHandelSuchenDialog.",
     "With the cabinet occupied (room +0x1c), a click on any object other than the transport and Lager hotspots opens the Domizil cabinet dialog, also on objects this menu did not register (line 63)."
   ]
 }

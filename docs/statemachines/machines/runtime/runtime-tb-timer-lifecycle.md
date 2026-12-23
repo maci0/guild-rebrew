@@ -79,5 +79,5 @@ stateDiagram-v2
 ## Notes
 
 - tb_StartTimer has no guard against a second start. It would arm another event and overwrite the id.
-- In one-shot mode tb_TimerCallback arms the next event itself and stores the new id in tb_TimerId (tb_TimerCallback.c:72). If timeSetEvent fails there the id becomes 0 and the clock stops; the client starts the timer periodic (main_InitRuntime.c:35), so this path is not used.
+- In one-shot mode tb_TimerCallback arms the next event itself and stores the new id in tb_TimerId (tb_TimerCallback.c:72). If timeSetEvent fails there the id becomes 0 and the clock stops; the client starts the timer periodic (main_InitRuntime.c:41), so this path is not used.
 - tb_StartTimer.c carries only a GOLDDETL address annotation. functions.tsv lists the GOLDTL copy at 0x0042dde0 with status RELOC.

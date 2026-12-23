@@ -41,12 +41,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | start-location |  | 1 Active | The group becomes the current music. It gains 30 points when it is tied to something the player owns, 20 otherwise, which makes it easier to interrupt later. | `score += owned ? 0x1e : 0x14` |  | `msx_StartLocationTrack.c:87` |
+| 0 | any state | start-location |  | 1 Active | The group becomes the current music. It gains 30 points when it is tied to something the player owns, 20 otherwise, which makes it easier to interrupt later. | `score += owned ? 0x1e : 0x14` |  | `msx_StartLocationTrack.c:85` |
 | 1 | any state | start-outdoor |  | 1 Active | The outdoor group becomes the current music and gains 30 points. | `score += 0x1e` |  | `msx_SelectOutdoorTrack.c:40` |
-| 2 | 1 Active | replaced-by-location |  | 0 Inactive | A building's music is about to start, so the current group is no longer current and gives back its start points: 30 when the player owns one of its ids, 20 otherwise. The outdoor group (first id 0x2694) always loses 30. | `score -= owned ? 0x1e : 0x14` |  | `msx_StartLocationTrack.c:60` |
+| 2 | 1 Active | replaced-by-location |  | 0 Inactive | A building's music is about to start, so the current group is no longer current and gives back its start points: 30 when the player owns one of its ids, 20 otherwise. The outdoor group (first id 0x2694) always loses 30. | `score -= owned ? 0x1e : 0x14` |  | `msx_StartLocationTrack.c:58` |
 | 3 | 1 Active | replaced-by-outdoor |  | 0 Inactive | Outdoor music takes over. The group loses 30 points and is no longer current. | `score -= 0x1e` |  | `msx_SelectOutdoorTrack.c:30` |
-| 4 | 1 Active | season-stop |  | 0 Inactive | The seasonal outdoor piece is stopped because the season changed. The outdoor group loses 30 points. | `score -= 0x1e` |  | `msx_StopOutdoorTrackOnSeason.c:72` |
-| 5 | 1 Active | track-ended |  | 0 Inactive | No score change, so a group whose track plays to its end keeps the points it got at the start. |  |  | `msx_StopOutdoorTrackOnSeason.c:101` |
+| 4 | 1 Active | season-stop |  | 0 Inactive | The seasonal outdoor piece is stopped because the season changed. The outdoor group loses 30 points. | `score -= 0x1e` |  | `msx_StopOutdoorTrackOnSeason.c:65` |
+| 5 | 1 Active | track-ended |  | 0 Inactive | No score change, so a group whose track plays to its end keeps the points it got at the start. |  |  | `msx_StopOutdoorTrackOnSeason.c:94` |
 
 ## Events
 

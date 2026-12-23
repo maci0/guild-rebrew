@@ -493,7 +493,7 @@
       "guard": "!label_ok",
       "returns": "0",
       "doc": "Command lines are switched off, or the label is missing or too long, so the entry has no effects.",
-      "src": "hst_ParseCommandline_1st_Pass.c:276"
+      "src": "hst_ParseCommandline_1st_Pass.c:284"
     },
     {
       "from": "idle",
@@ -502,21 +502,21 @@
       "guard": "group_given && !group_ok",
       "returns": "0",
       "doc": "The line refers to a person group that does not exist or was never filled, so none of its commands run.",
-      "src": "hst_ParseCommandline_1st_Pass.c:288"
+      "src": "hst_ParseCommandline_1st_Pass.c:296"
     },
     {
       "from": "idle",
       "to": "scan",
       "event": "parse",
       "doc": "The group is found (or none is needed) and the commands are read.",
-      "src": "hst_ParseCommandline_1st_Pass.c:288"
+      "src": "hst_ParseCommandline_1st_Pass.c:296"
     },
     {
       "from": "scan",
       "to": "lookup",
       "event": "word",
       "doc": "A complete word is looked up in the command table.",
-      "src": "hst_ParseCommandline_1st_Pass.c:288"
+      "src": "hst_ParseCommandline_1st_Pass.c:296"
     },
     {
       "from": "scan",
@@ -524,7 +524,7 @@
       "event": "end",
       "returns": "1",
       "doc": "All effects of the chronicle entry have been started.",
-      "src": "hst_ParseCommandline_1st_Pass.c:288"
+      "src": "hst_ParseCommandline_1st_Pass.c:296"
     },
     {
       "from": "lookup",
@@ -881,177 +881,177 @@
       "from": "lookup",
       "to": "scan",
       "doc": "An unknown word is skipped without an error.",
-      "src": "hst_ParseCommandline_1st_Pass.c:288"
+      "src": "hst_ParseCommandline_1st_Pass.c:296"
     },
     {
       "from": "fest",
       "to": "scan",
       "doc": "The handler for FEST has returned. Its result is ignored and the next word is read.",
-      "src": "hst_ParseCommandline_1st_Pass.c:288"
+      "src": "hst_ParseCommandline_1st_Pass.c:296"
     },
     {
       "from": "belagerung-start",
       "to": "scan",
       "doc": "The handler for BELAGERUNG_START has returned. Its result is ignored and the next word is read.",
-      "src": "hst_ParseCommandline_1st_Pass.c:288"
+      "src": "hst_ParseCommandline_1st_Pass.c:296"
     },
     {
       "from": "aufstand",
       "to": "scan",
       "doc": "The handler for AUFSTAND has returned. Its result is ignored and the next word is read.",
-      "src": "hst_ParseCommandline_1st_Pass.c:288"
+      "src": "hst_ParseCommandline_1st_Pass.c:296"
     },
     {
       "from": "brand",
       "to": "scan",
       "doc": "The handler for BRAND has returned. Its result is ignored and the next word is read.",
-      "src": "hst_ParseCommandline_1st_Pass.c:288"
+      "src": "hst_ParseCommandline_1st_Pass.c:296"
     },
     {
       "from": "wirbelsturm",
       "to": "scan",
       "doc": "The handler for WIRBELSTURM has returned. Its result is ignored and the next word is read.",
-      "src": "hst_ParseCommandline_1st_Pass.c:288"
+      "src": "hst_ParseCommandline_1st_Pass.c:296"
     },
     {
       "from": "stadtkasse",
       "to": "scan",
       "doc": "The handler for STADTKASSE has returned. Its result is ignored and the next word is read.",
-      "src": "hst_ParseCommandline_1st_Pass.c:288"
+      "src": "hst_ParseCommandline_1st_Pass.c:296"
     },
     {
       "from": "vermoegen-steuer",
       "to": "scan",
       "doc": "The handler for VERMOEGEN_STEUER has returned. Its result is ignored and the next word is read.",
-      "src": "hst_ParseCommandline_1st_Pass.c:288"
+      "src": "hst_ParseCommandline_1st_Pass.c:296"
     },
     {
       "from": "vermoegen",
       "to": "scan",
       "doc": "The handler for VERMOEGEN has returned. Its result is ignored and the next word is read.",
-      "src": "hst_ParseCommandline_1st_Pass.c:288"
+      "src": "hst_ParseCommandline_1st_Pass.c:296"
     },
     {
       "from": "ansehen-amtstraeger",
       "to": "scan",
       "doc": "The handler for ANSEHEN_BEI_AMTSTRAEGERN has returned. Its result is ignored and the next word is read.",
-      "src": "hst_ParseCommandline_1st_Pass.c:288"
+      "src": "hst_ParseCommandline_1st_Pass.c:296"
     },
     {
       "from": "kill-player",
       "to": "scan",
       "doc": "The handler for KILL_PLAYER has returned. Its result is ignored and the next word is read.",
-      "src": "hst_ParseCommandline_1st_Pass.c:288"
+      "src": "hst_ParseCommandline_1st_Pass.c:296"
     },
     {
       "from": "strafe-hinrichtung",
       "to": "scan",
       "doc": "The handler for STRAFE_HINRICHTUNG has returned. Its result is ignored and the next word is read.",
-      "src": "hst_ParseCommandline_1st_Pass.c:288"
+      "src": "hst_ParseCommandline_1st_Pass.c:296"
     },
     {
       "from": "strafe-kerker",
       "to": "scan",
       "doc": "The handler for STRAFE_KERKER has returned. Its result is ignored and the next word is read.",
-      "src": "hst_ParseCommandline_1st_Pass.c:288"
+      "src": "hst_ParseCommandline_1st_Pass.c:296"
     },
     {
       "from": "amtstraeger-inventar",
       "to": "scan",
       "doc": "The handler for AMTSTRAEGER_INVENTAR_PLUS has returned. Its result is ignored and the next word is read.",
-      "src": "hst_ParseCommandline_1st_Pass.c:288"
+      "src": "hst_ParseCommandline_1st_Pass.c:296"
     },
     {
       "from": "gesetz",
       "to": "scan",
       "doc": "The handler for GESETZ has returned. Its result is ignored and the next word is read.",
-      "src": "hst_ParseCommandline_1st_Pass.c:288"
+      "src": "hst_ParseCommandline_1st_Pass.c:296"
     },
     {
       "from": "gesetz-rel",
       "to": "scan",
       "doc": "The handler for GESETZ_REL has returned. Its result is ignored and the next word is read.",
-      "src": "hst_ParseCommandline_1st_Pass.c:288"
+      "src": "hst_ParseCommandline_1st_Pass.c:296"
     },
     {
       "from": "glaubenswechsel",
       "to": "scan",
       "doc": "The handler for GLAUBENSWECHSEL has returned. Its result is ignored and the next word is read.",
-      "src": "hst_ParseCommandline_1st_Pass.c:288"
+      "src": "hst_ParseCommandline_1st_Pass.c:296"
     },
     {
       "from": "aufruhr",
       "to": "scan",
       "doc": "The handler for AUFRUHR has returned. Its result is ignored and the next word is read.",
-      "src": "hst_ParseCommandline_1st_Pass.c:288"
+      "src": "hst_ParseCommandline_1st_Pass.c:296"
     },
     {
       "from": "gildensitze-brach",
       "to": "scan",
       "doc": "The handler for GILDENSITZE_BRACH has returned. Its result is ignored and the next word is read.",
-      "src": "hst_ParseCommandline_1st_Pass.c:288"
+      "src": "hst_ParseCommandline_1st_Pass.c:296"
     },
     {
       "from": "nachfrage",
       "to": "scan",
       "doc": "The handler for NACHFRAGE has returned. Its result is ignored and the next word is read.",
-      "src": "hst_ParseCommandline_1st_Pass.c:288"
+      "src": "hst_ParseCommandline_1st_Pass.c:296"
     },
     {
       "from": "soeldner-pluendern",
       "to": "scan",
       "doc": "The handler for SOELDNER_PLUENDERN has returned. Its result is ignored and the next word is read.",
-      "src": "hst_ParseCommandline_1st_Pass.c:288"
+      "src": "hst_ParseCommandline_1st_Pass.c:296"
     },
     {
       "from": "soeldner-marodieren",
       "to": "scan",
       "doc": "The handler for SOELDNER_MARODIEREN has returned. Its result is ignored and the next word is read.",
-      "src": "hst_ParseCommandline_1st_Pass.c:288"
+      "src": "hst_ParseCommandline_1st_Pass.c:296"
     },
     {
       "from": "raubritter",
       "to": "scan",
       "doc": "The handler for FERNHANDEL_RAUBRITTER has returned. Its result is ignored and the next word is read.",
-      "src": "hst_ParseCommandline_1st_Pass.c:288"
+      "src": "hst_ParseCommandline_1st_Pass.c:296"
     },
     {
       "from": "spende",
       "to": "scan",
       "doc": "The handler for SPENDE_ANSEHEN has returned. Its result is ignored and the next word is read.",
-      "src": "hst_ParseCommandline_1st_Pass.c:288"
+      "src": "hst_ParseCommandline_1st_Pass.c:296"
     },
     {
       "from": "beteiligung",
       "to": "scan",
       "doc": "The handler for BETEILIGUNG has returned. Its result is ignored and the next word is read.",
-      "src": "hst_ParseCommandline_1st_Pass.c:288"
+      "src": "hst_ParseCommandline_1st_Pass.c:296"
     },
     {
       "from": "kommentare",
       "to": "scan",
       "doc": "The handler for KOMMENTARE has returned. Its result is ignored and the next word is read.",
-      "src": "hst_ParseCommandline_1st_Pass.c:288"
+      "src": "hst_ParseCommandline_1st_Pass.c:296"
     },
     {
       "from": "pest",
       "to": "scan",
       "doc": "The handler for PEST has returned. Its result is ignored and the next word is read.",
-      "src": "hst_ParseCommandline_1st_Pass.c:288"
+      "src": "hst_ParseCommandline_1st_Pass.c:296"
     },
     {
       "from": "inventar-plus",
       "to": "scan",
       "doc": "The handler for INVENTAR_PLUS has returned. Its result is ignored and the next word is read.",
-      "src": "hst_ParseCommandline_1st_Pass.c:288"
+      "src": "hst_ParseCommandline_1st_Pass.c:296"
     }
   ],
   "notes": [
     "The handler table (GOLDTL 0x00680798, 27 pointers) was read from the binary and matched to function names.",
     "Names are compared by prefix in table order. VERMOEGEN_STEUER stands before VERMOEGEN, so it is found. GESETZ stands before GESETZ_REL, so the word GESETZ_REL-... matches GESETZ first, whose handler rejects it because the next character is not a dash. STRAFE_KERKER and AMTSTRAEGER_INVENTAR_PLUS are not affected.",
-    "The event kinds 0x7d, 0x7f, 0x80 and 0x81 have no entry in the 115 entry name table he_ActionNames. he_RegisterEventHandlers.c:273-288 (GOLDTL 0x0055b3e0, RELOC) registers them as kind 125 he_InitOfficeAudit/he_RunOfficeAudit (machine action-office-audit, the variant byte +0x36 is the audit kind), kind 127 he_AllocAction0x7f/he_RunAction0x7f (action-0x7f-offer), kind 128 he_StartCountdownAction/he_RunCountdownAction (action-countdown) and kind 129 he_StartSideChange/he_RunSideChange (he-run-side-change). cm_ExCreateEvent (0x004c9160) passes the request to he_CreateEventFromRequest (0x00545fe0), which indexes these tables with byte +4.",
+    "The event kinds 0x7d, 0x7f, 0x80 and 0x81 have no entry in the 115 entry name table he_ActionNames. he_RegisterEventHandlers.c:321-336 (GOLDTL 0x0055b3e0, RELOC) registers them as kind 125 he_InitOfficeAudit/he_RunOfficeAudit (machine action-office-audit, the variant byte +0x36 is the audit kind), kind 127 he_AllocAction0x7f/he_RunAction0x7f (action-0x7f-offer), kind 128 he_StartCountdownAction/he_RunCountdownAction (action-countdown) and kind 129 he_StartSideChange/he_RunSideChange (he-run-side-change). cm_ExCreateEvent (0x004c9160) passes the request to he_CreateEventFromRequest (0x00545fe0), which indexes these tables with byte +4.",
     "hst_HandleStadtkasse is not this command: it fills the STADTKASSE placeholder in texts (see history-context-dispatch).",
     "This machine has 30 states because the table has 27 handlers.",
-    "A word without the _USE tag at characters 1 to 4 is compared from its third character on (start = buf + 2) and gets slot 8; a tagged word is compared from its ninth character (hst_ParseCommandline_1st_Pass.c:288-288)."
+    "A word without the _USE tag at characters 1 to 4 is compared from its third character on (start = buf + 2) and gets slot 8; a tagged word is compared from its ninth character (hst_ParseCommandline_1st_Pass.c:296-296)."
   ]
 }

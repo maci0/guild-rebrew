@@ -151,7 +151,7 @@
       "event": "create",
       "guard": "!authority",
       "doc": "This peer does not drive the blackmail (kind 0x45 is HE_ERPRESSUNG, blackmail, in he_ActionNames), so it marks nobody and posts nothing. Only due_time = now and action_state = 2 are written.",
-      "src": "he_StartDuellChallenge.c:44"
+      "src": "he_StartDuellChallenge.c:42"
     },
     {
       "from": "created",
@@ -164,7 +164,7 @@
         "gm_AddTime",
         "cm_SendSetHE"
       ],
-      "src": "he_StartDuellChallenge.c:54"
+      "src": "he_StartDuellChallenge.c:52"
     },
     {
       "from": "created",
@@ -185,7 +185,7 @@
         "cm_RequestChangeBits",
         "cm_RequestModifyHealth"
       ],
-      "src": "he_StartDuellChallenge.c:57"
+      "src": "he_StartDuellChallenge.c:55"
     },
     {
       "from": "created",
@@ -212,7 +212,7 @@
         "cm_RequestChangeBits",
         "cm_RequestModifyHealth"
       ],
-      "src": "he_StartDuellChallenge.c:67"
+      "src": "he_StartDuellChallenge.c:65"
     },
     {
       "from": "s2",

@@ -109,7 +109,7 @@
         "as_attacker = 1"
       ],
       "doc": "A cannon fires. The setter is not covered by this machine; line 91 is where the update loop reads the bit.",
-      "src": "d3_UpdateCannonProjectiles.c:92"
+      "src": "d3_UpdateCannonProjectiles.c:91"
     },
     {
       "from": "volley",
@@ -121,7 +121,7 @@
         "volleys++"
       ],
       "doc": "The volley is over and a release was requested: d3_ReleaseLightSlot frees the slot (id -1, flags 0). When all three entries were already idle at the start of the update the call runs twice (lines 104 and 177).",
-      "src": "d3_UpdateCannonProjectiles.c:176",
+      "src": "d3_UpdateCannonProjectiles.c:175",
       "calls": [
         "d3_ReleaseLightSlot"
       ]
@@ -136,7 +136,7 @@
         "volleys++"
       ],
       "doc": "All three balls have landed or were never fired, so the volley is over and masks 1 and 2 are cleared.",
-      "src": "d3_UpdateCannonProjectiles.c:176"
+      "src": "d3_UpdateCannonProjectiles.c:175"
     },
     {
       "from": "volley",
@@ -151,7 +151,7 @@
         "gm_ApplyCannonImpact"
       ],
       "doc": "Balls are still in the air: each one is advanced and its model moved. The slot mode picks the simple ballistic stepper (0) or the Heun integrator. A ball that lands (state 2) loses its model, goes to gm_ApplyCannonImpact and the slot callback and counts as at rest. A ball that ends in state 3 loses its model and fires the callback with no impact; it counts as at rest only from the next update.",
-      "src": "d3_UpdateCannonProjectiles.c:98"
+      "src": "d3_UpdateCannonProjectiles.c:97"
     },
     {
       "from": "ready",
@@ -169,7 +169,7 @@
       "to": "ready",
       "event": "update",
       "doc": "Nothing to do for this slot besides the reload values.",
-      "src": "d3_UpdateCannonProjectiles.c:92"
+      "src": "d3_UpdateCannonProjectiles.c:91"
     },
     {
       "from": "unassigned",

@@ -46,13 +46,13 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Choosing | frame | `right_click` | Close requested | Right click closes without a choice. |  |  | `d2_RefreshRentAGraveOptions.c:162` |
-| 1 | Choosing | frame | `!right_click && clicked >= 0 && clicked != sel && available` | Choosing | The option row is rebuilt with the clicked option selected; the menu variant recomputes the enabled options and the button. | `sel = clicked` | `d2_RefreshRentAGraveOptions` `d2_UpdateRentGraveOptions` | `d2_RefreshRentAGraveOptions.c:182` |
+| 0 | Choosing | frame | `right_click` | Close requested | Right click closes without a choice. |  |  | `d2_RefreshRentAGraveOptions.c:160` |
+| 1 | Choosing | frame | `!right_click && clicked >= 0 && clicked != sel && available` | Choosing | The option row is rebuilt with the clicked option selected; the menu variant recomputes the enabled options and the button. | `sel = clicked` | `d2_RefreshRentAGraveOptions` `d2_UpdateRentGraveOptions` | `d2_RefreshRentAGraveOptions.c:180` |
 | 2 | Choosing | frame | `!right_click && clicked >= 0 && clicked != sel && !available` | Choosing | The clicked option is not offered by the graveyard, so option 0 is selected instead. In the menu variant d2_UpdateRentGraveOptions then moves the selection to the first enabled option above the current one when option 0 is disabled. | `sel = 0` | `d2_RefreshRentAGraveOptions` `d2_UpdateRentGraveOptions` | `d2_RefreshRentAGraveOptions.c:81` |
-| 3 | Choosing | frame | `!right_click && button` | Sub dialog open | The form is hidden and the sub dialog runs with sel. |  | `d2_SetFormVisibility` | `d2_RefreshRentAGraveOptions.c:166` |
-| 4 | Sub dialog open | automatic | `confirmed` | Close requested | The sub dialog succeeded; the form is shown again and closes on the next frame. | `result = 1` | `d2_SetFormVisibility` | `d2_RefreshRentAGraveOptions.c:168` |
-| 5 | Sub dialog open | automatic | `!confirmed` | Choosing | The sub dialog was cancelled or failed; the form is shown again. |  | `d2_SetFormVisibility` | `d2_RefreshRentAGraveOptions.c:172` |
-| 6 | Close requested | closed |  | Closed | The form is destroyed and d2_RunRentGraveDialog returns result. |  | `d2_DestroyForm` | `d2_RefreshRentAGraveOptions.c:188` |
+| 3 | Choosing | frame | `!right_click && button` | Sub dialog open | The form is hidden and the sub dialog runs with sel. |  | `d2_SetFormVisibility` | `d2_RefreshRentAGraveOptions.c:164` |
+| 4 | Sub dialog open | automatic | `confirmed` | Close requested | The sub dialog succeeded; the form is shown again and closes on the next frame. | `result = 1` | `d2_SetFormVisibility` | `d2_RefreshRentAGraveOptions.c:166` |
+| 5 | Sub dialog open | automatic | `!confirmed` | Choosing | The sub dialog was cancelled or failed; the form is shown again. |  | `d2_SetFormVisibility` | `d2_RefreshRentAGraveOptions.c:170` |
+| 6 | Close requested | closed |  | Closed | The form is destroyed and d2_RunRentGraveDialog returns result. |  | `d2_DestroyForm` | `d2_RefreshRentAGraveOptions.c:186` |
 
 ## Events
 

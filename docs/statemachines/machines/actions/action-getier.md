@@ -47,14 +47,14 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 Send workers | tick |  | 1 Waiting | For each worker with a home building (+0x16c): cancel its actions and walk it there (tag str_Getier). Next call at now + 2 hours and 0 to 29 minutes. |  | `gm_LookupEntityRecordById` `cm_SendCancelCharacterActions` `ch_StartMovement` `gm_RandomMod` `gm_AddTime` | `he_RunGetier.c:69` |
-| 1 | 1 Waiting | tick | `!due` | 1 Waiting | The catching delay has not passed yet. |  |  | `he_RunGetier.c:92` |
-| 2 | 1 Waiting | tick | `due && !building_found` | -1 / -2 Ending | The home building no longer exists, so the catch is dropped and the action ends. |  | `gm_StartFilteredEntitySearch` | `he_RunGetier.c:97` |
-| 3 | 1 Waiting | tick | `due && building_found && !storage_found` | -1 / -2 Ending | The building has no storage object for the catch, so nothing is delivered and the action ends. |  | `gm_QueryEntities` `gm_FindBuildingPrimarySlot` | `he_RunGetier.c:105` |
-| 4 | 1 Waiting | tick | `due && building_found && storage_found` | -1 / -2 Ending | The catch is brought into the building's storage and the owner is told. cm_SendSellObjekt(object, -1, goods at +0xae, quantity, town, 0), then the message when notify holds. | `quantity = roll + 5`<br>`message_shown = notify` | `gm_FindBuildingOwner` `gm_GetBuildingTechEffect` `gm_RandomMod` `cm_SendSellObjekt` `io_FormatTextBuffer` `he_MessageBoxQuickjump` | `he_RunGetier.c:136` |
-| 5 | -1 / -2 Ending | tick |  | Freed | Release every listed worker from the action slot, then free. |  | `gm_LookupEntityRecordById` `he_AssignActionSlot` `he_FreeAction` | `he_RunGetier.c:86` |
-| 6 | 0 Send workers | cancel |  | -1 / -2 Ending | The hunt is called off before the workers set out. Other code writes -1 or -2. |  |  | `he_RunGetier.c:73` |
-| 7 | 1 Waiting | cancel |  | -1 / -2 Ending | The hunt is called off while the workers are out, so there is no catch. Other code writes -1 or -2. |  |  | `he_RunGetier.c:73` |
+| 0 | 0 Send workers | tick |  | 1 Waiting | For each worker with a home building (+0x16c): cancel its actions and walk it there (tag str_Getier). Next call at now + 2 hours and 0 to 29 minutes. |  | `gm_LookupEntityRecordById` `cm_SendCancelCharacterActions` `ch_StartMovement` `gm_RandomMod` `gm_AddTime` | `he_RunGetier.c:67` |
+| 1 | 1 Waiting | tick | `!due` | 1 Waiting | The catching delay has not passed yet. |  |  | `he_RunGetier.c:90` |
+| 2 | 1 Waiting | tick | `due && !building_found` | -1 / -2 Ending | The home building no longer exists, so the catch is dropped and the action ends. |  | `gm_StartFilteredEntitySearch` | `he_RunGetier.c:95` |
+| 3 | 1 Waiting | tick | `due && building_found && !storage_found` | -1 / -2 Ending | The building has no storage object for the catch, so nothing is delivered and the action ends. |  | `gm_QueryEntities` `gm_FindBuildingPrimarySlot` | `he_RunGetier.c:103` |
+| 4 | 1 Waiting | tick | `due && building_found && storage_found` | -1 / -2 Ending | The catch is brought into the building's storage and the owner is told. cm_SendSellObjekt(object, -1, goods at +0xae, quantity, town, 0), then the message when notify holds. | `quantity = roll + 5`<br>`message_shown = notify` | `gm_FindBuildingOwner` `gm_GetBuildingTechEffect` `gm_RandomMod` `cm_SendSellObjekt` `io_FormatTextBuffer` `he_MessageBoxQuickjump` | `he_RunGetier.c:134` |
+| 5 | -1 / -2 Ending | tick |  | Freed | Release every listed worker from the action slot, then free. |  | `gm_LookupEntityRecordById` `he_AssignActionSlot` `he_FreeAction` | `he_RunGetier.c:84` |
+| 6 | 0 Send workers | cancel |  | -1 / -2 Ending | The hunt is called off before the workers set out. Other code writes -1 or -2. |  |  | `he_RunGetier.c:71` |
+| 7 | 1 Waiting | cancel |  | -1 / -2 Ending | The hunt is called off while the workers are out, so there is no catch. Other code writes -1 or -2. |  |  | `he_RunGetier.c:71` |
 
 ## Events
 
@@ -84,5 +84,5 @@ stateDiagram-v2
 
 ## Notes
 
-- The jump target object is looked up with gm_QueryEntities(list, 1, 0, 0xdd), falling back to gm_FindBuildingPrimarySlot. When it is found the message box gets -1 as the second jump id; when it is null the native code at 0x560c80 still reads its +2 field (comment at he_RunGetier.c:139).
+- The jump target object is looked up with gm_QueryEntities(list, 1, 0, 0xdd), falling back to gm_FindBuildingPrimarySlot. When it is found the message box gets -1 as the second jump id; when it is null the native code at 0x560c80 still reads its +2 field (comment at he_RunGetier.c:137).
 - GOLD has no he_RunGetier entry in functions.tsv; GOLDDETL 0x00546b90 and GOLDTL 0x005609c0 are RELOC.

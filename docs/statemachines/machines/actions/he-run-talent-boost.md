@@ -47,14 +47,14 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 0 Boost pending | abort |  | -2 Abort requested | The game aborts the boost, for example when the house is removed. |  |  | `he_RunTalentBoost.c:44` |
-| 1 | 0 Boost pending | cancel |  | -1 or other value | A plain cancel (-1) arrives. The handler has no branch for it. |  |  | `he_RunTalentBoost.c:45` |
-| 2 | -1 or other value | abort |  | -2 Abort requested | An abort still works on a record stuck after a cancel. |  |  | `he_RunTalentBoost.c:44` |
-| 3 | -1 or other value | step |  | -1 or other value | Nothing happens: the handler returns for every state except 0 and -2, so the record stays allocated. |  |  | `he_RunTalentBoost.c:46` |
-| 4 | -2 Abort requested | step |  | Freed | Aborted: the record is released, the talent is unchanged. |  | `he_FreeAction` | `he_RunTalentBoost.c:131` |
-| 5 | 0 Boost pending | step | `human && level_up` | Freed | Packet kind 0x6a, sub kind 9, with the talent index and the new level. | `notice = 1` | `gm_RandomMod` `cm_RequestModifyEntityLevel` `cm_SendCopyEntityData` `cm_RequestUpdateResidenceDecor` `he_FreeAction` | `he_RunTalentBoost.c:113` |
-| 6 | 0 Boost pending | step | `human` | Freed | Text 0x16f2 with the talent name 0x16f3 + index, icon 0x5fd. | `notice = 2` | `gm_RandomMod` `cm_RequestModifyEntityLevel` `he_PostEntityMessage` `cm_RequestUpdateResidenceDecor` `he_FreeAction` | `he_RunTalentBoost.c:124` |
-| 7 | 0 Boost pending | step |  | Freed | A computer house gets the talent gain without any message. |  | `gm_RandomMod` `cm_RequestModifyEntityLevel` `cm_RequestUpdateResidenceDecor` `he_FreeAction` | `he_RunTalentBoost.c:128` |
+| 0 | 0 Boost pending | abort |  | -2 Abort requested | The game aborts the boost, for example when the house is removed. |  |  | `he_RunTalentBoost.c:42` |
+| 1 | 0 Boost pending | cancel |  | -1 or other value | A plain cancel (-1) arrives. The handler has no branch for it. |  |  | `he_RunTalentBoost.c:43` |
+| 2 | -1 or other value | abort |  | -2 Abort requested | An abort still works on a record stuck after a cancel. |  |  | `he_RunTalentBoost.c:42` |
+| 3 | -1 or other value | step |  | -1 or other value | Nothing happens: the handler returns for every state except 0 and -2, so the record stays allocated. |  |  | `he_RunTalentBoost.c:44` |
+| 4 | -2 Abort requested | step |  | Freed | Aborted: the record is released, the talent is unchanged. |  | `he_FreeAction` | `he_RunTalentBoost.c:124` |
+| 5 | 0 Boost pending | step | `human && level_up` | Freed | Packet kind 0x6a, sub kind 9, with the talent index and the new level. | `notice = 1` | `gm_RandomMod` `cm_RequestModifyEntityLevel` `cm_SendCopyEntityData` `cm_RequestUpdateResidenceDecor` `he_FreeAction` | `he_RunTalentBoost.c:111` |
+| 6 | 0 Boost pending | step | `human` | Freed | Text 0x16f2 with the talent name 0x16f3 + index, icon 0x5fd. | `notice = 2` | `gm_RandomMod` `cm_RequestModifyEntityLevel` `he_PostEntityMessage` `cm_RequestUpdateResidenceDecor` `he_FreeAction` | `he_RunTalentBoost.c:117` |
+| 7 | 0 Boost pending | step |  | Freed | A computer house gets the talent gain without any message. |  | `gm_RandomMod` `cm_RequestModifyEntityLevel` `cm_RequestUpdateResidenceDecor` `he_FreeAction` | `he_RunTalentBoost.c:121` |
 
 ## Events
 

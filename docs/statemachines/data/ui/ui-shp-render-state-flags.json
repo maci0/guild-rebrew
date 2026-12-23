@@ -119,14 +119,14 @@
         "blits++"
       ],
       "doc": "The draw call goes on to the type switch.",
-      "src": "shp_ShowScaledShapeFromBank.c:30"
+      "src": "shp_ShowScaledShapeFromBank.c:29"
     },
     {
       "from": "suppressed",
       "to": "suppressed",
       "event": "draw",
       "doc": "The blit is skipped. Only d2_LastDrawnShapeWidth and Height are written.",
-      "src": "shp_ShowScaledShapeFromBank.c:51"
+      "src": "shp_ShowScaledShapeFromBank.c:50"
     }
   ],
   "notes": [

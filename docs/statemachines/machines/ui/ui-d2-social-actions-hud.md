@@ -43,11 +43,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter |  | Menu loop | The old status texts are cleared and the three hotspots appear. | `opened = 0`<br>`ui_mode_ended = 0` | `d2_ClearStatusTextSlots` | `d2_RunSocialActionsHud.c:23` |
-| 1 | Menu loop | click-festgeben |  | Menu loop | The player invites this person to a feast; the invitation screen opens. | `opened = 1` | `d2_ShowFestInvitation` | `d2_RunSocialActionsHud.c:30` |
-| 2 | Menu loop | click-kampf |  | Menu loop | The Talente (talents) dialog opens on its page 3 for this person, which this menu uses for the Kampf (fight) talents. The click itself starts no fight. | `opened = 2` | `d2_RunTalenteDialog` | `d2_RunSocialActionsHud.c:33` |
-| 3 | Menu loop | click-anschwaerzen |  | Menu loop | The player denounces this person; the Anschwaerzen dialog opens and the camera and UI mode ends afterwards. | `opened = 3`<br>`ui_mode_ended = 1` | `d2_ShowAnschwaerzenDialog` `d3_EndCameraAndUiMode` | `d2_RunSocialActionsHud.c:36` |
-| 4 | Menu loop | loop-end |  | Closed | The player leaves the social actions. |  |  | `d2_RunSocialActionsHud.c:24` |
+| 0 | Not running | enter |  | Menu loop | The old status texts are cleared and the three hotspots appear. | `opened = 0`<br>`ui_mode_ended = 0` | `d2_ClearStatusTextSlots` | `d2_RunSocialActionsHud.c:20` |
+| 1 | Menu loop | click-festgeben |  | Menu loop | The player invites this person to a feast; the invitation screen opens. | `opened = 1` | `d2_ShowFestInvitation` | `d2_RunSocialActionsHud.c:27` |
+| 2 | Menu loop | click-kampf |  | Menu loop | The Talente (talents) dialog opens on its page 3 for this person, which this menu uses for the Kampf (fight) talents. The click itself starts no fight. | `opened = 2` | `d2_RunTalenteDialog` | `d2_RunSocialActionsHud.c:30` |
+| 3 | Menu loop | click-anschwaerzen |  | Menu loop | The player denounces this person; the Anschwaerzen dialog opens and the camera and UI mode ends afterwards. | `opened = 3`<br>`ui_mode_ended = 1` | `d2_ShowAnschwaerzenDialog` `d3_EndCameraAndUiMode` | `d2_RunSocialActionsHud.c:33` |
+| 4 | Menu loop | loop-end |  | Closed | The player leaves the social actions. |  |  | `d2_RunSocialActionsHud.c:21` |
 
 ## Events
 

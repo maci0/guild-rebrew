@@ -58,7 +58,7 @@ stateDiagram-v2
 | 6 | Dice table empty | open | `roll < chance && hour > 11 && wealth >= 10000` | Guest offers a game | A later visit with a successful draw. It needs the chance to be above the draw, which in practice means a new round has reset it to 1.0. | `offered = 1`<br>`chance = chance * 66 / 100 - 100` |  | `0x005a14ef` |
 | 7 | Dice table empty | open | `hour > 11` | Dice table empty | Another empty visit after 11:00 lowers the chance further; it tends to -0.0588. | `chance = chance * 66 / 100 - 20` |  | `0x005a15a6` |
 | 8 | Dice table empty | open |  | Dice table empty | Another visit before noon. |  |  | `0x005a1597` |
-| 9 | any state | new-game |  | Dialog opened | A new game clears the dynasty records, so the chance of every dynasty starts at 0. | `chance = 0`<br>`offered = 0` |  | `spiel.c:4221` |
+| 9 | any state | new-game |  | Dialog opened | A new game clears the dynasty records, so the chance of every dynasty starts at 0. | `chance = 0`<br>`offered = 0` |  | `spiel.c:4222` |
 | 10 | any state | round-start |  | Dialog opened | Every round start makes the next visit from 12:00 on certain to find a guest, as long as the player has at least 10000. | `chance = 1000`<br>`offered = 0` |  | `0x005400bc` |
 | 11 | any state | load |  | same state | The saved chance replaces the current one (savegame version 0x10014 or later; older savegames keep the cleared value). |  |  | `loadsave.c:1967` |
 

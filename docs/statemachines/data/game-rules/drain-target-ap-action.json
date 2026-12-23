@@ -152,7 +152,7 @@
         "result = 2"
       ],
       "doc": "An office holder starts the privilege that takes action points from another person. Its texts (0x1dd6 to 0x1dda, key _PA_UNIQUE_VERHOER in the game's text data) name it Verhoer, 'Interrogate someone'.",
-      "src": "gm_HandleDrainTargetAP.c:42"
+      "src": "gm_HandleDrainTargetAP.c:40"
     },
     {
       "from": "branch",
@@ -161,8 +161,8 @@
       "actions": [
         "ret = 0x20"
       ],
-      "doc": "The AI person has fewer than the 2 action points needed. Code 0x20 is a failure bit: AI callers treat any result with a bit of 0x60 set as not carried out (ai_DispatchPrivilege.c:73, ai_ExecuteAmtAction.c:87).",
-      "src": "gm_HandleDrainTargetAP.c:55"
+      "doc": "The AI person has fewer than the 2 action points needed. Code 0x20 is a failure bit: AI callers treat any result with a bit of 0x60 set as not carried out (ai_DispatchPrivilege.c:67, ai_ExecuteAmtAction.c:87).",
+      "src": "gm_HandleDrainTargetAP.c:53"
     },
     {
       "from": "branch",
@@ -172,7 +172,7 @@
         "ret = 0x20"
       ],
       "doc": "The AI person already used this privilege. The same failure code 0x20 as for missing points is returned.",
-      "src": "gm_HandleDrainTargetAP.c:58"
+      "src": "gm_HandleDrainTargetAP.c:56"
     },
     {
       "from": "branch",
@@ -182,7 +182,7 @@
         "ret = 0x60"
       ],
       "doc": "The chosen victim no longer exists. Code 0x60 sets both failure bits, so the AI caller treats the request as not carried out.",
-      "src": "gm_HandleDrainTargetAP.c:62",
+      "src": "gm_HandleDrainTargetAP.c:60",
       "calls": [
         "gm_LookupEntityRecordById"
       ]
@@ -204,7 +204,7 @@
         "he_PostEntityMessage"
       ],
       "doc": "The AI person spends 2 points, the victim loses 3 and the privilege is marked used. A victim who is a player character (kind 6 or 7) also gets message 0x1dda. Code 0x10 tells the AI caller the action was carried out.",
-      "src": "gm_HandleDrainTargetAP.c:65"
+      "src": "gm_HandleDrainTargetAP.c:63"
     },
     {
       "from": "branch",
@@ -218,7 +218,7 @@
         "d2_ShowModalMessageBox"
       ],
       "doc": "The player already used this privilege. A message box (text 0x1ce0, 'You have already used this privilege here...') says so.",
-      "src": "gm_HandleDrainTargetAP.c:76"
+      "src": "gm_HandleDrainTargetAP.c:74"
     },
     {
       "from": "branch",
@@ -228,7 +228,7 @@
         "d2_OpenTargetPicker"
       ],
       "doc": "The player is shown the list of persons to choose a victim.",
-      "src": "gm_HandleDrainTargetAP.c:85"
+      "src": "gm_HandleDrainTargetAP.c:83"
     },
     {
       "from": "picker",
@@ -238,7 +238,7 @@
         "ret = 2"
       ],
       "doc": "The player left the picker. Nothing is spent.",
-      "src": "gm_HandleDrainTargetAP.c:86"
+      "src": "gm_HandleDrainTargetAP.c:84"
     },
     {
       "from": "picker",
@@ -250,7 +250,7 @@
         "d2_GetWindowListItem"
       ],
       "doc": "A victim is chosen. The player sees a confirmation form.",
-      "src": "gm_HandleDrainTargetAP.c:89"
+      "src": "gm_HandleDrainTargetAP.c:87"
     },
     {
       "from": "dialog",
@@ -273,7 +273,7 @@
         "he_PostEntityMessage"
       ],
       "doc": "The player confirms: 2 points are spent, the victim loses 3 and the privilege is marked used. The game waits for the flag change command, shows result box 0x1dd9 and, when the victim is a player character (kind 6 or 7), posts message 0x1dda to the victim.",
-      "src": "gm_HandleDrainTargetAP.c:99"
+      "src": "gm_HandleDrainTargetAP.c:97"
     },
     {
       "from": "dialog",
@@ -285,21 +285,21 @@
         "d2_ShowModalMessageBox"
       ],
       "doc": "The player confirms with fewer than 2 action points: message 0x74 says so, nothing is spent and the form stays open.",
-      "src": "gm_HandleDrainTargetAP.c:100"
+      "src": "gm_HandleDrainTargetAP.c:98"
     },
     {
       "from": "dialog",
       "to": "closed",
       "event": "cancel",
       "doc": "The player backs out with the cancel button. Nothing is spent.",
-      "src": "gm_HandleDrainTargetAP.c:125"
+      "src": "gm_HandleDrainTargetAP.c:123"
     },
     {
       "from": "dialog",
       "to": "closed",
       "event": "right-click",
       "doc": "A right click closes the dialog like cancel. Nothing is spent.",
-      "src": "gm_HandleDrainTargetAP.c:129"
+      "src": "gm_HandleDrainTargetAP.c:127"
     },
     {
       "from": "closed",
@@ -311,7 +311,7 @@
         "d2_DestroyForm"
       ],
       "doc": "The form is removed and the privilege handler learns whether the action was carried out.",
-      "src": "gm_HandleDrainTargetAP.c:133"
+      "src": "gm_HandleDrainTargetAP.c:131"
     }
   ],
   "notes": [

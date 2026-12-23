@@ -36,7 +36,7 @@
       "role": "input",
       "type": "bool",
       "init": 0,
-      "doc": "f_b0 (+0xb0): set to 1 by he_RunMeisterpruefungNoticePrompt.c:62 on the record found by house and serial."
+      "doc": "f_b0 (+0xb0): set to 1 by he_RunMeisterpruefungNoticePrompt.c:61 on the record found by house and serial."
     },
     {
       "name": "paid",

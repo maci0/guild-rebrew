@@ -139,7 +139,7 @@ stateDiagram-v2
 
 Native code differs from the recovered C source here.
 
-- main_RunGameLoop.c:706-709 leaves the wait after cm_EnqueueStagedPacket after one cm_StepCommandQueue (break inside the loop); native GoldTL 0x0054468c to 0x005446a8 loops on cm_GetCommandStatus until the command is done.
+- main_RunGameLoop.c:703-706 leaves the wait after cm_EnqueueStagedPacket after one cm_StepCommandQueue (break inside the loop); native GoldTL 0x0054468c to 0x005446a8 loops on cm_GetCommandStatus until the command is done.
 
 ## Notes
 

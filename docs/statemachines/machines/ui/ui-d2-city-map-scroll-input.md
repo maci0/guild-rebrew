@@ -40,11 +40,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Map shown | drag | `drag_enabled` | Map shown | The map moves with the mouse and the time of the movement is remembered. | `rested = 0` | `d2_UpdateWindowDrag` `d2_ScrollMapViewport` | `d2_UpdateCityScrollMap.c:132` |
-| 1 | Map shown | hold-right | `rested && owner_ok` | Person sheet open | The player asks who owns the building, and the owner's sheet opens. |  | `d2_RunPersonDialog` | `d2_UpdateCityScrollMap.c:140` |
-| 2 | Map shown | hold-right |  | Map shown | The map was just moved or the building has no owner to show. |  |  | `d2_UpdateCityScrollMap.c:140` |
-| 3 | Map shown | arrow-key |  | Map shown | The map scrolls 4 pixels in the key's direction. Only one direction counts per frame, in the order up, down, left, right. |  | `d2_ScrollWindow` | `d2_UpdateCityScrollMap.c:269` |
-| 4 | Person sheet open | sheet-closed |  | Map shown | The player is back on the map. |  |  | `d2_UpdateCityScrollMap.c:150` |
+| 0 | Map shown | drag | `drag_enabled` | Map shown | The map moves with the mouse and the time of the movement is remembered. | `rested = 0` | `d2_UpdateWindowDrag` `d2_ScrollMapViewport` | `d2_UpdateCityScrollMap.c:122` |
+| 1 | Map shown | hold-right | `rested && owner_ok` | Person sheet open | The player asks who owns the building, and the owner's sheet opens. |  | `d2_RunPersonDialog` | `d2_UpdateCityScrollMap.c:130` |
+| 2 | Map shown | hold-right |  | Map shown | The map was just moved or the building has no owner to show. |  |  | `d2_UpdateCityScrollMap.c:130` |
+| 3 | Map shown | arrow-key |  | Map shown | The map scrolls 4 pixels in the key's direction. Only one direction counts per frame, in the order up, down, left, right. |  | `d2_ScrollWindow` | `d2_UpdateCityScrollMap.c:259` |
+| 4 | Person sheet open | sheet-closed |  | Map shown | The player is back on the map. |  |  | `d2_UpdateCityScrollMap.c:140` |
 
 ## Events
 

@@ -83,7 +83,7 @@
         "rows = masters",
         "ret_valid = 0"
       ],
-      "src": "d2_RunMeisterListeDialog.c:60",
+      "src": "d2_RunMeisterListeDialog.c:57",
       "calls": [
         "d2_LoadForm",
         "d2_CenterDialogWindows",
@@ -98,7 +98,7 @@
       "from": "built",
       "to": "empty",
       "guard": "rows == 0",
-      "src": "d2_RunMeisterListeDialog.c:117",
+      "src": "d2_RunMeisterListeDialog.c:114",
       "calls": [
         "d2_DestroyForm"
       ],
@@ -110,7 +110,7 @@
       "actions": [
         "ret_valid = 1"
       ],
-      "src": "d2_RunMeisterListeDialog.c:121",
+      "src": "d2_RunMeisterListeDialog.c:118",
       "doc": "At least one master is listed and the panel stays open."
     }
   ],

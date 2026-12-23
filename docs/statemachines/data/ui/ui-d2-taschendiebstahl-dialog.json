@@ -118,7 +118,7 @@
       "calls": [
         "d2_DestroyForm"
       ],
-      "src": "d2_RunTaschendiebstahlDialog.c:88",
+      "src": "d2_RunTaschendiebstahlDialog.c:87",
       "doc": "The player right clicks to back out. The dialog closes and nothing is sent or changed."
     },
     {
@@ -137,7 +137,7 @@
         "he_AssignActionSlot",
         "d2_DestroyForm"
       ],
-      "src": "d2_RunTaschendiebstahlDialog.c:154",
+      "src": "d2_RunTaschendiebstahlDialog.c:153",
       "doc": "An attack on this target is already running, so the selected men join it."
     },
     {
@@ -150,7 +150,7 @@
         "he_fn_Handlung",
         "d2_ShowModalMessageBox"
       ],
-      "src": "d2_RunTaschendiebstahlDialog.c:132",
+      "src": "d2_RunTaschendiebstahlDialog.c:131",
       "doc": "The player confirmed without having anyone selected."
     },
     {
@@ -170,7 +170,7 @@
         "d3snd_PlayWorkerOrderVoice",
         "d2_ShowModalMessageBox"
       ],
-      "src": "d2_RunTaschendiebstahlDialog.c:147",
+      "src": "d2_RunTaschendiebstahlDialog.c:146",
       "doc": "More than six men were selected; the first six are sent and the player is told about the limit."
     },
     {
@@ -189,7 +189,7 @@
         "d3snd_PlayWorkerOrderVoice",
         "d2_DestroyForm"
       ],
-      "src": "d2_RunTaschendiebstahlDialog.c:135",
+      "src": "d2_RunTaschendiebstahlDialog.c:134",
       "doc": "The selected men are sent to attack the target and acknowledge the order."
     },
     {
@@ -202,7 +202,7 @@
       "calls": [
         "d2_DestroyForm"
       ],
-      "src": "d2_RunTaschendiebstahlDialog.c:165",
+      "src": "d2_RunTaschendiebstahlDialog.c:164",
       "doc": "The player declines. The dialog closes without doing anything."
     },
     {
@@ -210,7 +210,7 @@
       "to": "open",
       "event": "ok",
       "doc": "The form stays open; no close is requested.",
-      "src": "d2_RunTaschendiebstahlDialog.c:132"
+      "src": "d2_RunTaschendiebstahlDialog.c:131"
     },
     {
       "from": "msg-six",
@@ -219,7 +219,7 @@
       "calls": [
         "d2_DestroyForm"
       ],
-      "src": "d2_RunTaschendiebstahlDialog.c:150",
+      "src": "d2_RunTaschendiebstahlDialog.c:149",
       "doc": "The player closes the notice and the order dialog disappears."
     }
   ],

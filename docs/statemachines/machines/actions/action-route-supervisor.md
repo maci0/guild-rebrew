@@ -49,11 +49,11 @@ stateDiagram-v2
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Not created | create |  | 0 Supervising | The supervisor is set up once at game start with no command pending and its first sweep time. |  |  | `he_StartTradeCartRoutes.c:11` |
 | 1 | any state | cancel |  | -2 Cancelled | The owning character no longer exists, so the framework calls the action off before the handler runs. Kind 0xa6 is not checked for a dead owner. |  |  | `he_CancelInvalidBuildingAction.c:75` |
-| 2 | 0 Supervising | tick | `!in_world` | 0 Supervising | Nothing happens outside the world view. |  |  | `he_ProcessTradeCartRoute.c:175` |
-| 3 | 0 Supervising | tick | `!cmd_done` | 0 Supervising | A cart step stored a cm_SendSetAttribute id in +0x84; the supervisor waits for it. |  |  | `he_ProcessTradeCartRoute.c:178` |
-| 4 | 0 Supervising | tick |  | 0 Supervising | Every 15 minutes the supervisor moves each cart on a trade route one step along. he_TradeCartSearchList = gm_StartFilteredEntitySearch(1, 0, 0x44). he_ProcessTradeCartRoute is called for every entity from gm_QueryEntities(0, 2, 7, 4, 0x1d) with route_points != 0, (+0x20 & 1) == 0, (+0x13 & 0x20) == 0 and +0x33 != 0. Then due_time = now + 15 minutes. | `sweeps++` | `gm_StartFilteredEntitySearch` `gm_QueryEntities` `he_ProcessTradeCartRoute` `gm_NextEntityQueryMatch` `gm_AddTime` | `he_ProcessTradeCartRoute.c:187` |
-| 5 | -2 Cancelled | tick | `!in_world \|\| !cmd_done` | -2 Cancelled | A command sent earlier has not been confirmed yet, so the handler waits and changes nothing. |  |  | `he_ProcessTradeCartRoute.c:175` |
-| 6 | -2 Cancelled | tick |  | Freed | The ended action is removed: its data is released and the slot is cleared. |  | `he_FreeAction` | `he_ProcessTradeCartRoute.c:203` |
+| 2 | 0 Supervising | tick | `!in_world` | 0 Supervising | Nothing happens outside the world view. |  |  | `he_ProcessTradeCartRoute.c:174` |
+| 3 | 0 Supervising | tick | `!cmd_done` | 0 Supervising | A cart step stored a cm_SendSetAttribute id in +0x84; the supervisor waits for it. |  |  | `he_ProcessTradeCartRoute.c:177` |
+| 4 | 0 Supervising | tick |  | 0 Supervising | Every 15 minutes the supervisor moves each cart on a trade route one step along. he_TradeCartSearchList = gm_StartFilteredEntitySearch(1, 0, 0x44). he_ProcessTradeCartRoute is called for every entity from gm_QueryEntities(0, 2, 7, 4, 0x1d) with route_points != 0, (+0x20 & 1) == 0, (+0x13 & 0x20) == 0 and +0x33 != 0. Then due_time = now + 15 minutes. | `sweeps++` | `gm_StartFilteredEntitySearch` `gm_QueryEntities` `he_ProcessTradeCartRoute` `gm_NextEntityQueryMatch` `gm_AddTime` | `he_ProcessTradeCartRoute.c:186` |
+| 5 | -2 Cancelled | tick | `!in_world \|\| !cmd_done` | -2 Cancelled | A command sent earlier has not been confirmed yet, so the handler waits and changes nothing. |  |  | `he_ProcessTradeCartRoute.c:174` |
+| 6 | -2 Cancelled | tick |  | Freed | The ended action is removed: its data is released and the slot is cleared. |  | `he_FreeAction` | `he_ProcessTradeCartRoute.c:202` |
 
 ## Events
 

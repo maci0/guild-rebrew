@@ -39,7 +39,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "The amount in the second order is nonzero. The compare is unsigned (ai_RunUpgradeZunft.c:28), so a negative amount also passes."
+      "doc": "The amount in the second order is nonzero. The compare is unsigned (ai_RunUpgradeZunft.c:27), so a negative amount also passes."
     },
     {
       "name": "resolved",
@@ -108,7 +108,7 @@
       ],
       "returns": "0x39",
       "doc": "The character pays into the guild fund.",
-      "src": "ai_RunUpgradeZunft.c:28"
+      "src": "ai_RunUpgradeZunft.c:27"
     },
     {
       "from": "*",
@@ -120,7 +120,7 @@
       ],
       "returns": "0",
       "doc": "The character keeps its donation, because the guild fund named in the order no longer exists.",
-      "src": "ai_RunUpgradeZunft.c:31"
+      "src": "ai_RunUpgradeZunft.c:30"
     },
     {
       "from": "*",
@@ -140,7 +140,7 @@
       ],
       "returns": "0x39",
       "doc": "The guild house is extended.",
-      "src": "ai_RunUpgradeZunft.c:41"
+      "src": "ai_RunUpgradeZunft.c:40"
     },
     {
       "from": "*",
@@ -151,7 +151,7 @@
       ],
       "returns": "0",
       "doc": "The orders fit neither case or an object is gone.",
-      "src": "ai_RunUpgradeZunft.c:71"
+      "src": "ai_RunUpgradeZunft.c:70"
     }
   ],
   "notes": [

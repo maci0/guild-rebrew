@@ -42,11 +42,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter |  | Dialog loop | The notice form is loaded and filled with the mission text and its button. | `close_requested = 0` | `d2_LoadForm` `d2_CenterDialogWindows` `d2_SetForm` `io_AppendText` | `d2_RunSpecialMissionDialog.c:20` |
-| 1 | Dialog loop | right-click |  | Dialog loop | The player dismisses the notice with the right mouse button. | `close_requested = 1` |  | `d2_RunSpecialMissionDialog.c:30` |
-| 2 | Dialog loop | button-2 |  | Dialog loop | The player dismisses the notice with its button. | `close_requested = 1` |  | `d2_RunSpecialMissionDialog.c:33` |
-| 3 | Dialog loop | frame | `close_requested` | Closed | The notice closes after the player dismissed it. |  | `d2_DestroyForm` | `d2_RunSpecialMissionDialog.c:37` |
-| 4 | Dialog loop | frame |  | Dialog loop | Nothing was decided this frame; the dialog stays on screen. |  |  | `d2_RunSpecialMissionDialog.c:28` |
+| 0 | Not running | enter |  | Dialog loop | The notice form is loaded and filled with the mission text and its button. | `close_requested = 0` | `d2_LoadForm` `d2_CenterDialogWindows` `d2_SetForm` `io_AppendText` | `d2_RunSpecialMissionDialog.c:18` |
+| 1 | Dialog loop | right-click |  | Dialog loop | The player dismisses the notice with the right mouse button. | `close_requested = 1` |  | `d2_RunSpecialMissionDialog.c:28` |
+| 2 | Dialog loop | button-2 |  | Dialog loop | The player dismisses the notice with its button. | `close_requested = 1` |  | `d2_RunSpecialMissionDialog.c:31` |
+| 3 | Dialog loop | frame | `close_requested` | Closed | The notice closes after the player dismissed it. |  | `d2_DestroyForm` | `d2_RunSpecialMissionDialog.c:35` |
+| 4 | Dialog loop | frame |  | Dialog loop | Nothing was decided this frame; the dialog stays on screen. |  |  | `d2_RunSpecialMissionDialog.c:26` |
 
 ## Events
 

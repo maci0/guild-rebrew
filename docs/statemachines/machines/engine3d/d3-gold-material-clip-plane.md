@@ -33,7 +33,7 @@ stateDiagram-v2
 
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
-| No clip plane object this frame | `0` | initial | No object has claimed the slot; the pass that needs the plane (d3_RenderScene.c:115) is skipped if this stays so. |  |
+| No clip plane object this frame | `0` | initial | No object has claimed the slot; the pass that needs the plane (d3_RenderScene.c:114) is skipped if this stays so. |  |
 | Clip plane object chosen |  | normal | One object owns the plane for this frame; all later objects are ignored. |  |
 
 ## Transitions
@@ -44,8 +44,8 @@ stateDiagram-v2
 | 1 | No clip plane object this frame | prepare | `!has_material` | No clip plane object this frame | The object has no mesh, no model or no flagged material. |  |  | `d3_PrepareObjectMaterialClipPlane.c:91` |
 | 2 | No clip plane object this frame | prepare | `refresh ? has_face && clip_ok : buffer` | Clip plane object chosen | The object qualifies. When it is flagged for refresh the old buffer is freed, the plane normal is taken from the first matching face and turned into view space, the plane distance is computed from the face's first vertex and a new clipping buffer is built for the visible mirror faces. Otherwise the buffer from an earlier frame is reused. | `active = refresh ? 1 : active`<br>`buffer = 1` | `d3_TransformDirectionToView` `d3_AllocMaterialClipBuffer` | `d3_PrepareObjectMaterialClipPlane.c:141` |
 | 3 | No clip plane object this frame | prepare |  | No clip plane object this frame | The material is present but no plane buffer results: no face is marked 0x80 after a refresh, the clipping buffer could not be built (the plane flag stays set), or there never was a buffer. | `active = refresh ? has_face : active`<br>`buffer = refresh ? 0 : buffer` |  | `d3_PrepareObjectMaterialClipPlane.c:120` |
-| 4 | Clip plane object chosen | frame-start |  | No clip plane object this frame | A new frame starts and the slot is cleared. |  |  | `d3_RenderScene.c:92` |
-| 5 | No clip plane object this frame | frame-start |  | No clip plane object this frame | A new frame starts with the slot already empty. |  |  | `d3_RenderScene.c:92` |
+| 4 | Clip plane object chosen | frame-start |  | No clip plane object this frame | A new frame starts and the slot is cleared. |  |  | `d3_RenderScene.c:91` |
+| 5 | No clip plane object this frame | frame-start |  | No clip plane object this frame | A new frame starts with the slot already empty. |  |  | `d3_RenderScene.c:91` |
 
 ## Events
 
@@ -74,6 +74,6 @@ stateDiagram-v2
 
 ## Notes
 
-- Material flag 0x20 marks a mirror: d3_AllocMaterialClipBuffer, which builds the clip data for that material, names its allocations "d3_mir:CrClippingPolys", "d3_mir:CrClippingPoints" and "d3_mir:CrClippingPlanesFinal" (strings at 0x005fcd3c, 0x005fcd24, 0x005fcd04), and the pass at d3_RenderScene.c:115 that needs the plane visits the scene with d3_RenderMirroredObject.
+- Material flag 0x20 marks a mirror: d3_AllocMaterialClipBuffer, which builds the clip data for that material, names its allocations "d3_mir:CrClippingPolys", "d3_mir:CrClippingPoints" and "d3_mir:CrClippingPlanesFinal" (strings at 0x005fcd3c, 0x005fcd24, 0x005fcd04), and the pass at d3_RenderScene.c:114 that needs the plane visits the scene with d3_RenderMirroredObject.
 - The function is declared to return an object but falls off its end on the non-claiming paths; callers must not use the result there.
 - d3_AllocMaterialClipBuffer (GOLD 0x00454bd0, 721 bytes, no C body) was read natively; its return-0 paths are modelled by clip_ok.

@@ -79,14 +79,14 @@
       "calls": [
         "ch_SetBodyAttachment"
       ],
-      "src": "ch_UpdateHeldObjectAttachment.c:34",
+      "src": "ch_UpdateHeldObjectAttachment.c:33",
       "doc": "The person equipped gear, so its model is attached to the body."
     },
     {
       "from": "empty",
       "to": "empty",
       "event": "sync",
-      "src": "ch_UpdateHeldObjectAttachment.c:37",
+      "src": "ch_UpdateHeldObjectAttachment.c:36",
       "doc": "The person has no model or no gear, so nothing is attached."
     },
     {
@@ -97,7 +97,7 @@
       "actions": [
         "swapped = 0"
       ],
-      "src": "ch_UpdateHeldObjectAttachment.c:29",
+      "src": "ch_UpdateHeldObjectAttachment.c:28",
       "doc": "The equipped gear is already the one shown."
     },
     {
@@ -111,7 +111,7 @@
       "calls": [
         "ch_SetBodyAttachment"
       ],
-      "src": "ch_UpdateHeldObjectAttachment.c:32",
+      "src": "ch_UpdateHeldObjectAttachment.c:31",
       "doc": "The person equipped different gear, so the shown model is replaced."
     },
     {
@@ -125,14 +125,14 @@
       "calls": [
         "ch_SetBodyAttachment"
       ],
-      "src": "ch_UpdateHeldObjectAttachment.c:38",
+      "src": "ch_UpdateHeldObjectAttachment.c:37",
       "doc": "The person no longer has gear equipped, so the shown model is removed."
     },
     {
       "from": "attached",
       "to": "attached",
       "event": "sync",
-      "src": "ch_UpdateHeldObjectAttachment.c:23",
+      "src": "ch_UpdateHeldObjectAttachment.c:22",
       "doc": "The person has no model, so the attachment is left alone."
     }
   ],

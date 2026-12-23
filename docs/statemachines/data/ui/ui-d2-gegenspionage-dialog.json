@@ -163,7 +163,7 @@
       "to": "c-cmd",
       "event": "open",
       "doc": "An office holder uses the change seats privilege.",
-      "src": "d2_RunGegenspionageDialog.c:52"
+      "src": "d2_RunGegenspionageDialog.c:50"
     },
     {
       "from": "c-cmd",
@@ -173,7 +173,7 @@
         "ret = 0x60"
       ],
       "doc": "The command carries neither type 3 nor type 4 with a target.",
-      "src": "d2_RunGegenspionageDialog.c:59"
+      "src": "d2_RunGegenspionageDialog.c:57"
     },
     {
       "from": "c-cmd",
@@ -183,13 +183,13 @@
         "ret = 0x20"
       ],
       "doc": "This office rank has no subordinate ranks whose seats could be swapped.",
-      "src": "d2_RunGegenspionageDialog.c:74"
+      "src": "d2_RunGegenspionageDialog.c:72"
     },
     {
       "from": "c-cmd",
       "to": "c-who",
       "doc": "All 768 entity slots are scanned for the two lower ranks.",
-      "src": "d2_RunGegenspionageDialog.c:76"
+      "src": "d2_RunGegenspionageDialog.c:74"
     },
     {
       "from": "c-who",
@@ -202,7 +202,7 @@
         "amt_SendAndWaitOfficeCommand"
       ],
       "doc": "The computer character has the two officials swap seats.",
-      "src": "d2_RunGegenspionageDialog.c:93"
+      "src": "d2_RunGegenspionageDialog.c:91"
     },
     {
       "from": "c-who",
@@ -212,7 +212,7 @@
         "ret = 0x20"
       ],
       "doc": "The computer character lacks the points or the officials, or the swap failed.",
-      "src": "d2_RunGegenspionageDialog.c:91"
+      "src": "d2_RunGegenspionageDialog.c:89"
     },
     {
       "from": "c-who",
@@ -226,7 +226,7 @@
         "d2_ShowModalMessageBox"
       ],
       "doc": "An office is vacant; text 0x1dcb says the swap cannot be made.",
-      "src": "d2_RunGegenspionageDialog.c:96"
+      "src": "d2_RunGegenspionageDialog.c:94"
     },
     {
       "from": "c-who",
@@ -235,7 +235,7 @@
         "d2_LoadForm"
       ],
       "doc": "The player is asked to confirm.",
-      "src": "d2_RunGegenspionageDialog.c:100"
+      "src": "d2_RunGegenspionageDialog.c:98"
     },
     {
       "from": "ask",
@@ -251,14 +251,14 @@
         "d2_ShowModalMessageBox"
       ],
       "doc": "The swap is sent. Text 0x1dca reports success, 0x1dcb failure.",
-      "src": "d2_RunGegenspionageDialog.c:112"
+      "src": "d2_RunGegenspionageDialog.c:110"
     },
     {
       "from": "ask",
       "to": "ask",
       "event": "click-yes",
       "doc": "The player lacks the 6 action points; nothing happens.",
-      "src": "d2_RunGegenspionageDialog.c:111"
+      "src": "d2_RunGegenspionageDialog.c:109"
     },
     {
       "from": "ask",
@@ -268,7 +268,7 @@
         "ret = 1"
       ],
       "doc": "The player declines, so the seats stay as they are.",
-      "src": "d2_RunGegenspionageDialog.c:122"
+      "src": "d2_RunGegenspionageDialog.c:120"
     },
     {
       "from": "ask",
@@ -278,7 +278,7 @@
         "ret = 1"
       ],
       "doc": "The player right clicks, which dismisses the dialog.",
-      "src": "d2_RunGegenspionageDialog.c:126"
+      "src": "d2_RunGegenspionageDialog.c:124"
     }
   ],
   "notes": [

@@ -48,7 +48,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | collect |  | Not in production | Every pass starts from a fresh row without marks. | `fetch_instead = 0`<br>`action = 0` |  | `ai_CollectBuildingGoodsPlan.c:87` |
+| 0 | any state | collect |  | Not in production | Every pass starts from a fresh row without marks. | `fetch_instead = 0`<br>`action = 0` |  | `ai_CollectBuildingGoodsPlan.c:86` |
 | 1 | Not in production | choose | `graveyard` | Produce now | Graveyard pass: remembered product (0x004835ab, 0x004836de), owner wish (0x00483811) or random scan (0x00483aad). |  |  | `0x004835ab` |
 | 2 | Not in production | choose |  | Produce now | Resource pass: owner wish (0x0047fbdf) or ranked scan (0x0047fc4e). |  |  | `0x0047fbdf` |
 | 3 | Not in production | needed-as-ingredient |  | Produce now | A chosen product needs this good, its stock is under a quarter of capacity and capacity exceeds one batch. |  |  | `0x00486a87` |

@@ -58,14 +58,14 @@ stateDiagram-v2
 | 1 | Free | alloc | `!slot_free` | Free | Servers log 'Kein Platz mehr'. | `ret = 0` |  | `spiel.c:2244` |
 | 2 | Free | alloc |  | Type specific init | List head is building +0x5d, object +0x14 or character slot +0x178. The id comes from gm_NextObjectId, which is then incremented. | `amount = req`<br>`count++`<br>`ret = 1` | `gm_ResolveEntityById` `gm_AllocateObjectSlot` | `spiel.c:2275` |
 | 3 | Free | add | `parent_found && slot_free` | Linked | No entry of this type in the parent list: gm_AddObjekt falls through to gm_AllocObjekt. Type 0 is rejected. | `amount = req`<br>`count++`<br>`ret = 1` | `gm_AllocObjekt` | `spiel.c:2525` |
-| 4 | Free | sub-no-kill | `parent_found && slot_free && req != 0` | Linked | A missing entry is created with amount 0 and then lowered, so the amount goes negative. | `amount = 0 - req`<br>`count++`<br>`ret = 1` | `gm_AllocObjekt` | `spiel.c:2672` |
+| 4 | Free | sub-no-kill | `parent_found && slot_free && req != 0` | Linked | A missing entry is created with amount 0 and then lowered, so the amount goes negative. | `amount = 0 - req`<br>`count++`<br>`ret = 1` | `gm_AllocObjekt` | `spiel.c:2673` |
 | 5 | Type specific init | automatic |  | Linked | The object is fully set up and usable. |  |  | `spiel.c:2482` |
 | 6 | Linked | add |  | Linked | The stock of an existing entry grows by the given amount. | `amount += req`<br>`ret = 1` |  | `spiel.c:2527` |
-| 7 | Linked | sub | `amount < req` | Linked | Not enough stock: nothing is taken and the caller is told so. | `ret = 0` |  | `spiel.c:2616` |
-| 8 | Linked | sub | `amount - req > 0` | Linked | The stock shrinks and some is left. | `amount -= req`<br>`ret = 1` |  | `spiel.c:2619` |
-| 9 | Linked | sub |  | Free | The last units are taken and the entry disappears from the store. | `amount = 0`<br>`count--`<br>`ret = 1` | `gm_RemoveObjectByType` | `spiel.c:2621` |
-| 10 | Linked | sub-no-kill | `amount - req == 0` | Free | The stock reaches exactly zero and the entry disappears. | `amount = 0`<br>`count--`<br>`ret = 1` | `gm_RemoveObjectByType` | `spiel.c:2677` |
-| 11 | Linked | sub-no-kill |  | Linked | No lower bound test. The entry survives with a negative amount. | `amount -= req`<br>`ret = 1` |  | `spiel.c:2675` |
+| 7 | Linked | sub | `amount < req` | Linked | Not enough stock: nothing is taken and the caller is told so. | `ret = 0` |  | `spiel.c:2617` |
+| 8 | Linked | sub | `amount - req > 0` | Linked | The stock shrinks and some is left. | `amount -= req`<br>`ret = 1` |  | `spiel.c:2620` |
+| 9 | Linked | sub |  | Free | The last units are taken and the entry disappears from the store. | `amount = 0`<br>`count--`<br>`ret = 1` | `gm_RemoveObjectByType` | `spiel.c:2622` |
+| 10 | Linked | sub-no-kill | `amount - req == 0` | Free | The stock reaches exactly zero and the entry disappears. | `amount = 0`<br>`count--`<br>`ret = 1` | `gm_RemoveObjectByType` | `spiel.c:2678` |
+| 11 | Linked | sub-no-kill |  | Linked | No lower bound test. The entry survives with a negative amount. | `amount -= req`<br>`ret = 1` |  | `spiel.c:2676` |
 | 12 | Linked | remove |  | Free | Children are unlinked first. Returns -1 for an empty list and -2 when the type or id is not in the list. | `amount = 0`<br>`count--` | `gm_FreeObjectListRecursive` `gm_ClearObjektResources` | `spiel.c:2031` |
 | 13 | Linked | free-list |  | Unlinked, type kept | The parent's whole inventory is dropped. The record is unlinked but not yet marked free. |  | `gm_ClearObjektResources` | `spiel.c:2114` |
 | 14 | Linked | wipe |  | Free | The world reset deletes the object. | `amount = 0`<br>`count--` |  | `spiel.c:1093` |

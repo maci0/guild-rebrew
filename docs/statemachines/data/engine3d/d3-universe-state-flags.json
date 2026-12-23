@@ -143,7 +143,7 @@
         "d3_FreeObjectInflatedBanks"
       ],
       "doc": "GOLDTL and GOLDDETL: with a floor, bit 2 calls d3_UniverseCleanupNoop and d3_ReleaseTerrainSurfaces always runs. GOLD: bit 2 with a floor calls d3_ReleaseFloorGeometryBuffers, bit 1 visits all nodes (mask 0x1ff) with d3_FreeObjectInflatedBanks (d3_SetSceneVisitFlags.c:26-32). The argument is stored unmasked.",
-      "src": "d3_DeinitUniverse.c:45"
+      "src": "d3_DeinitUniverse.c:44"
     },
     {
       "from": "*",
@@ -162,7 +162,7 @@
         "d3sm_Rebuild"
       ],
       "doc": "GOLDTL and GOLDDETL: with a floor d3_RebuildFloorMeshes runs and bit 2 adds d3_UniverseFloorInitNoop. GOLD: bit 2 with a floor calls d3_InitFloorGeometryBuffers, bit 1 visits all nodes with d3_InflateObject (d3_RefreshSceneForFlags.c:29-37). If the result is 0, a supermap exists and there is no floor, the supermap is rebuilt (d3sm_Rebuild in GOLDTL and GOLDDETL, d3sm_Rebuild in GOLD, d3_RefreshSceneForFlags.c:39-40).",
-      "src": "d3_InitUniverse.c:32"
+      "src": "d3_InitUniverse.c:31"
     },
     {
       "from": "*",
@@ -179,28 +179,28 @@
       "to": "s0",
       "guard": "f == 0",
       "doc": "Nothing is released any more; the scene can be drawn.",
-      "src": "d3_InitUniverse.c:32"
+      "src": "d3_InitUniverse.c:31"
     },
     {
       "from": "route",
       "to": "s1",
       "guard": "f == 1",
       "doc": "Only the object render banks are marked released.",
-      "src": "d3_DeinitUniverse.c:45"
+      "src": "d3_DeinitUniverse.c:44"
     },
     {
       "from": "route",
       "to": "s2",
       "guard": "f == 2",
       "doc": "Only the floor geometry is marked released.",
-      "src": "d3_DeinitUniverse.c:45"
+      "src": "d3_DeinitUniverse.c:44"
     },
     {
       "from": "route",
       "to": "s3",
       "guard": "f == 3",
       "doc": "Objects and floor are both marked released.",
-      "src": "d3_DeinitUniverse.c:45"
+      "src": "d3_DeinitUniverse.c:44"
     }
   ],
   "notes": [

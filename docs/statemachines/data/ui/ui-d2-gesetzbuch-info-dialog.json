@@ -59,7 +59,7 @@
     "io_AppendText"
    ],
    "doc": "A law line was clicked in the law book.",
-   "src": "d2_RunGesetzbuchInfoDialog.c:20"
+   "src": "d2_RunGesetzbuchInfoDialog.c:19"
   },
   {
    "from": "shown",
@@ -69,7 +69,7 @@
     "d2_DestroyForm"
    ],
    "doc": "The player right clicks, which dismisses the dialog.",
-   "src": "d2_RunGesetzbuchInfoDialog.c:27"
+   "src": "d2_RunGesetzbuchInfoDialog.c:26"
   }
  ],
  "notes": [

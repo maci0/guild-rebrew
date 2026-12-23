@@ -62,20 +62,20 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | 2D layer not started | enter |  | Allocate tables | The engine starts the UI layer. Tables are allocated and cleared and the largest usable texture size is taken from the 3D device. |  | `m_alloc` `d2_CreateRenderToSurface` `d2_InitQuadVertexBuffer` | `d2_Open.c:314` |
-| 1 | Allocate tables | automatic | `resource_file_open` | Start-up failed | The resource file handle is still set from an earlier start, so a second start is refused. |  |  | `d2_Open.c:350` |
-| 2 | Allocate tables | automatic |  | Read resource index | The path of the resource index is built from the project name and remembered together with its directory. |  | `sprintf` `fopen` | `d2_Open.c:369` |
-| 3 | Read resource index | automatic | `!index_opened` | Start-up failed | The resource index file cannot be opened. An error text is formatted and start-up stops. |  |  | `d2_Open.c:372` |
-| 4 | Read resource index | automatic | `resource_count > 0x800` | Start-up failed | The index claims more than 2048 resources, more than the table can hold. The player gets an error message and start-up stops. |  | `fclose` `ReportClientMessage` | `d2_Open.c:378` |
-| 5 | Read resource index | automatic |  | Read excluded shapes | All index entries are read into the resource table. |  | `fread` `fclose` | `d2_Open.c:381` |
-| 6 | Read excluded shapes | automatic |  | Pick resolution tier | The quoted names of the excluded shape list are counted and stored when the file exists. Then every resource with flag mask 1 at byte +0x44 and a nonzero field +0x38 is loaded up front with d2_Show (the meaning of that field is unknown). |  | `fopen` `fgets` `m_alloc` `shp_InitRenderState` `d2_Show` | `d2_Open.c:436` |
-| 7 | Pick resolution tier | automatic | `screen_width == 0x320` | Create helper surfaces | The game runs at 800x600, so the smallest UI art is used. | `tier = 0` |  | `d2_Open.c:445` |
-| 8 | Pick resolution tier | automatic | `screen_width == 0x400` | Create helper surfaces | The game runs at 1024x768, so the middle UI art is used. | `tier = 1` |  | `d2_Open.c:448` |
-| 9 | Pick resolution tier | automatic | `screen_width == 0x480` | Create helper surfaces | The game runs at 1152x864, so the largest UI art is used. | `tier = 2` |  | `d2_Open.c:451` |
-| 10 | Pick resolution tier | automatic |  | Create helper surfaces | Any other width keeps the tier that was set before. The UI scale factor still follows the width (width / 800). |  |  | `d2_Open.c:453` |
-| 11 | Create helper surfaces | automatic | `!screen_surface_ok` | Start-up failed | The screen sized surface cannot be created, usually for lack of video memory. Start-up stops. |  |  | `d2_Open.c:473` |
-| 12 | Create helper surfaces | automatic | `!white_surface_ok` | Start-up failed | The white helper surface cannot be created. Start-up stops. |  |  | `d2_Open.c:488` |
-| 13 | Create helper surfaces | automatic |  | UI layer ready | Both surfaces exist. The screen surface is cleared, the white one filled, the default font selected and the standard art ids resolved. | `result = 1` | `d2_ClearSurface` `d2_WriteSurfacePixel` `d2_SelectFont` `d3_LoadTextureWithDefaultTint` `d2_FindResourceByName` | `d2_Open.c:512` |
+| 0 | 2D layer not started | enter |  | Allocate tables | The engine starts the UI layer. Tables are allocated and cleared and the largest usable texture size is taken from the 3D device. |  | `m_alloc` `d2_CreateRenderToSurface` `d2_InitQuadVertexBuffer` | `d2_Open.c:287` |
+| 1 | Allocate tables | automatic | `resource_file_open` | Start-up failed | The resource file handle is still set from an earlier start, so a second start is refused. |  |  | `d2_Open.c:323` |
+| 2 | Allocate tables | automatic |  | Read resource index | The path of the resource index is built from the project name and remembered together with its directory. |  | `sprintf` `fopen` | `d2_Open.c:342` |
+| 3 | Read resource index | automatic | `!index_opened` | Start-up failed | The resource index file cannot be opened. An error text is formatted and start-up stops. |  |  | `d2_Open.c:345` |
+| 4 | Read resource index | automatic | `resource_count > 0x800` | Start-up failed | The index claims more than 2048 resources, more than the table can hold. The player gets an error message and start-up stops. |  | `fclose` `ReportClientMessage` | `d2_Open.c:351` |
+| 5 | Read resource index | automatic |  | Read excluded shapes | All index entries are read into the resource table. |  | `fread` `fclose` | `d2_Open.c:354` |
+| 6 | Read excluded shapes | automatic |  | Pick resolution tier | The quoted names of the excluded shape list are counted and stored when the file exists. Then every resource with flag mask 1 at byte +0x44 and a nonzero field +0x38 is loaded up front with d2_Show (the meaning of that field is unknown). |  | `fopen` `fgets` `m_alloc` `shp_InitRenderState` `d2_Show` | `d2_Open.c:409` |
+| 7 | Pick resolution tier | automatic | `screen_width == 0x320` | Create helper surfaces | The game runs at 800x600, so the smallest UI art is used. | `tier = 0` |  | `d2_Open.c:418` |
+| 8 | Pick resolution tier | automatic | `screen_width == 0x400` | Create helper surfaces | The game runs at 1024x768, so the middle UI art is used. | `tier = 1` |  | `d2_Open.c:421` |
+| 9 | Pick resolution tier | automatic | `screen_width == 0x480` | Create helper surfaces | The game runs at 1152x864, so the largest UI art is used. | `tier = 2` |  | `d2_Open.c:424` |
+| 10 | Pick resolution tier | automatic |  | Create helper surfaces | Any other width keeps the tier that was set before. The UI scale factor still follows the width (width / 800). |  |  | `d2_Open.c:426` |
+| 11 | Create helper surfaces | automatic | `!screen_surface_ok` | Start-up failed | The screen sized surface cannot be created, usually for lack of video memory. Start-up stops. |  |  | `d2_Open.c:446` |
+| 12 | Create helper surfaces | automatic | `!white_surface_ok` | Start-up failed | The white helper surface cannot be created. Start-up stops. |  |  | `d2_Open.c:461` |
+| 13 | Create helper surfaces | automatic |  | UI layer ready | Both surfaces exist. The screen surface is cleared, the white one filled, the default font selected and the standard art ids resolved. | `result = 1` | `d2_ClearSurface` `d2_WriteSurfacePixel` `d2_SelectFont` `d3_LoadTextureWithDefaultTint` `d2_FindResourceByName` | `d2_Open.c:485` |
 
 ## Events
 

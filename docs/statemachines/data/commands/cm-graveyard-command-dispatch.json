@@ -139,7 +139,7 @@
       "calls": [
         "AssignProductionSlot"
       ],
-      "src": "command.c:8015",
+      "src": "command.c:8007",
       "doc": "Server: the same slot of the server's switch. A dead character is buried in a grave. The server's callee names differ for slots 0 and 1."
     },
     {
@@ -171,7 +171,7 @@
       "calls": [
         "gv_HireProductionWorker"
       ],
-      "src": "command.c:8018",
+      "src": "command.c:8010",
       "doc": "Server: the same slot of the server's switch. A grave plot is rented. The server's callee names differ for slots 0 and 1."
     },
     {
@@ -203,7 +203,7 @@
       "calls": [
         "gv_ExtendProductionTime"
       ],
-      "src": "command.c:8021",
+      "src": "command.c:8013",
       "doc": "Server: the same slot of the server's switch. A rental or production period is extended. The exact object is not established. The server's callee names differ for slots 0 and 1."
     },
     {
@@ -235,7 +235,7 @@
       "calls": [
         "gv_SetGraveHolder"
       ],
-      "src": "command.c:8024",
+      "src": "command.c:8016",
       "doc": "Server: the same slot of the server's switch. The holder of a grave is set. The server's callee names differ for slots 0 and 1."
     },
     {
@@ -267,7 +267,7 @@
       "calls": [
         "gv_ActivateSection"
       ],
-      "src": "command.c:8027",
+      "src": "command.c:8019",
       "doc": "Server: the same slot of the server's switch. A section of the graveyard is opened for use. The server's callee names differ for slots 0 and 1."
     },
     {
@@ -299,7 +299,7 @@
       "calls": [
         "gv_UpdateGraveCondition"
       ],
-      "src": "command.c:8030",
+      "src": "command.c:8022",
       "doc": "Server: the same slot of the server's switch. The condition of a grave is updated (upkeep or decay). The server's callee names differ for slots 0 and 1."
     },
     {
@@ -331,7 +331,7 @@
       "calls": [
         "gv_ValidateEntityAction"
       ],
-      "src": "command.c:8033",
+      "src": "command.c:8025",
       "doc": "Server: the same slot of the server's switch. An action on a graveyard entity is validated. Its purpose beyond the name is unknown. The server's callee names differ for slots 0 and 1."
     },
     {
@@ -360,7 +360,7 @@
       "to": "invalid",
       "event": "exec-server",
       "guard": "sub > 6",
-      "src": "command.c:8037",
+      "src": "command.c:8029",
       "doc": "The server does not know this sub command."
     },
     {
@@ -373,7 +373,7 @@
   ],
   "notes": [
     "The server names for sub commands 0 and 1 (AssignProductionSlot, gv_HireProductionWorker) and the function name cm_DispatchProduction are inherited labels for the same slots.",
-    "Client: online it copies the id at +0x27 into gm_NextEntityId, offline it writes rand() to +0x2b (cm_graveyard_war_commands.c:85-90). Server: writes gm_NextObjectId to +0x27 and rand() to +0x2b (command.c:8010-8012).",
+    "Client: online it copies the id at +0x27 into gm_NextEntityId, offline it writes rand() to +0x2b (cm_graveyard_war_commands.c:85-90). Server: writes gm_NextObjectId to +0x27 and rand() to +0x2b (command.c:8002-8004).",
     "cm_DispatchGraveyardCommand does not exist in GOLD (cm_graveyard_war_commands.c:70). GOLD slot 0x60 points at a function without an inventory name.",
     "The graveyard callees themselves belong to another slice."
   ]

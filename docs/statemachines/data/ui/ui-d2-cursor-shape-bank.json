@@ -61,7 +61,7 @@
     {
       "id": "draw",
       "label": "d2_DrawMouseCursor(x, y)",
-      "doc": "Called once per rendered frame from d2_RenderAllElements.c:994 with the cursor hotspot offsets."
+      "doc": "Called once per rendered frame from d2_RenderAllElements.c:989 with the cursor hotspot offsets."
     }
   ],
   "initial": "unloaded",
@@ -92,7 +92,7 @@
         "d2_GetResourceData",
         "d2_DrawCursorAndCounters"
       ],
-      "src": "d2_DrawMouseCursor.c:50",
+      "src": "d2_DrawMouseCursor.c:49",
       "doc": "First draw after a reset: the bank is looked up by its resource name, loaded on demand by the resource cache and kept, then the cursor is drawn: frames 6/6, or 7/5 shifted one pixel when the left button is already held. If the lookup yields 0 the pointer stays 0 and the next draw tries again."
     },
     {
@@ -103,7 +103,7 @@
       "calls": [
         "d2_DrawCursorAndCounters"
       ],
-      "src": "d2_DrawMouseCursor.c:59",
+      "src": "d2_DrawMouseCursor.c:58",
       "doc": "The cursor is drawn at the mouse position plus the offsets with frames 6/6."
     },
     {
@@ -114,7 +114,7 @@
       "calls": [
         "d2_DrawCursorAndCounters"
       ],
-      "src": "d2_DrawMouseCursor.c:53",
+      "src": "d2_DrawMouseCursor.c:52",
       "doc": "While the left button is held the cursor moves one pixel left and one down and uses frames 7/5, which gives a pressed look."
     },
     {

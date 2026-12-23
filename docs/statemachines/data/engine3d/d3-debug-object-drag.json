@@ -190,7 +190,7 @@
         "d3_SetObjectRotation"
       ],
       "doc": "Rotation and movement are applied in one transform step.",
-      "src": "d3_debug_object_input.c:199"
+      "src": "d3_debug_object_input.c:197"
     },
     {
       "from": "settle",
@@ -242,7 +242,7 @@
         "d3_HandleDebugCameraHotkeys"
       ],
       "doc": "Both buttons are still down.",
-      "src": "d3_debug_object_input.c:221"
+      "src": "d3_debug_object_input.c:219"
     }
   ],
   "notes": [

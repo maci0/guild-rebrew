@@ -68,7 +68,7 @@
       "id": "v2",
       "label": "2 Stand-ins on (option 0)",
       "value": "2",
-      "doc": "Every character has a low poly stand-in. ch_Updatelowpoly treats values other than 1 differently from 1 (ch_Updatelowpoly.c:274); the exact visual difference was not read."
+      "doc": "Every character has a low poly stand-in. ch_Updatelowpoly treats values other than 1 differently from 1 (ch_Updatelowpoly.c:279); the exact visual difference was not read."
     },
     {
       "id": "v1",
@@ -95,7 +95,7 @@
         "ch_Updatelowpoly"
       ],
       "doc": "Lowest character detail: each character without a stand-in gets one built in its own scene context.",
-      "src": "ch_SetLowPolyMode.c:35"
+      "src": "ch_SetLowPolyMode.c:40"
     },
     {
       "from": "*",
@@ -108,7 +108,7 @@
         "ch_Updatelowpoly"
       ],
       "doc": "Medium character detail: stand-ins are built the same way, only the stored mode differs.",
-      "src": "ch_SetLowPolyMode.c:35"
+      "src": "ch_SetLowPolyMode.c:40"
     },
     {
       "from": "*",
@@ -121,7 +121,7 @@
         "d3_DestroyObject"
       ],
       "doc": "Highest character detail: each character's stand-in object (+0x22c) loses its animation and is destroyed.",
-      "src": "ch_SetLowPolyMode.c:28"
+      "src": "ch_SetLowPolyMode.c:33"
     },
     {
       "from": "v2",

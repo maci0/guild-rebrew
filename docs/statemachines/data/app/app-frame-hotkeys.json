@@ -195,7 +195,7 @@
         "d2_RunPauseOptionsMenu"
       ],
       "doc": "Esc opens the pause and options menu; the sound is turned down while it is open.",
-      "src": "main_RunFrameLoop.c:609"
+      "src": "main_RunFrameLoop.c:604"
     },
     {
       "from": "idle",
@@ -206,7 +206,7 @@
         "d2_RunChatConsole"
       ],
       "doc": "Enter opens the chat console, only in a network game and when no text field has the focus.",
-      "src": "main_RunFrameLoop.c:622"
+      "src": "main_RunFrameLoop.c:617"
     },
     {
       "from": "idle",
@@ -218,7 +218,7 @@
         "main_ExitToFrameHandler"
       ],
       "doc": "End (or a click on the HUD clock) ends the round or starts the fast-forward. Not available in network games, and ignored while the fast-forward dialog is already open (main_AdvanceDialogActive).",
-      "src": "main_RunFrameLoop.c:626"
+      "src": "main_RunFrameLoop.c:621"
     },
     {
       "from": "idle",
@@ -229,7 +229,7 @@
         "d2_PauseGameLoop"
       ],
       "doc": "Space pauses a single player game, unless the pause menu is already open.",
-      "src": "main_RunFrameLoop.c:639"
+      "src": "main_RunFrameLoop.c:634"
     },
     {
       "from": "idle",
@@ -294,28 +294,28 @@
       "to": "idle",
       "event": "done",
       "doc": "The pause menu closed; the previous volume is restored.",
-      "src": "main_RunFrameLoop.c:616"
+      "src": "main_RunFrameLoop.c:611"
     },
     {
       "from": "chat",
       "to": "idle",
       "event": "done",
       "doc": "The chat line has closed and keys work as shortcuts again.",
-      "src": "main_RunFrameLoop.c:623"
+      "src": "main_RunFrameLoop.c:618"
     },
     {
       "from": "end-round",
       "to": "idle",
       "event": "done",
       "doc": "The round end was requested or the fast-forward dialog closed.",
-      "src": "main_RunFrameLoop.c:636"
+      "src": "main_RunFrameLoop.c:631"
     },
     {
       "from": "pause",
       "to": "idle",
       "event": "done",
       "doc": "The player resumed the game.",
-      "src": "main_RunFrameLoop.c:641"
+      "src": "main_RunFrameLoop.c:636"
     },
     {
       "from": "screenshot",

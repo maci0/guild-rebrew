@@ -156,11 +156,11 @@
       "calls": [
         "FindPath"
       ],
-      "src": "ch_BuildWalkPath.c:166",
+      "src": "ch_BuildWalkPath.c:161",
       "doc": "When a walk finds no route the glide is cancelled at once. Offset and target position are left as they are."
     }
   ],
   "notes": [
-    "ch_StepToTargetPosition exists as a separate function only in GOLDTL. No caller and no writer that arms the counter was found in the reconstructed C; the only other writer, ch_BuildWalkPath.c:166, clears it. gm_EquipDuelist.c:21 writes an int to +0x110 of a different object type. A byte scan of GoldTL finds no call, jump or data reference to 0x00405760 either, so the function is probably unused."
+    "ch_StepToTargetPosition exists as a separate function only in GOLDTL. No caller and no writer that arms the counter was found in the reconstructed C; the only other writer, ch_BuildWalkPath.c:161, clears it. gm_EquipDuelist.c:21 writes an int to +0x110 of a different object type. A byte scan of GoldTL finds no call, jump or data reference to 0x00405760 either, so the function is probably unused."
   ]
 }

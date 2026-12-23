@@ -128,14 +128,14 @@
         "d2_ShowPersonalbuch"
       ],
       "doc": "The player clicked staff book (string 0x6aa34c) while it is offered, so the game opens d2_ShowPersonalbuch on top of the room view.",
-      "src": "d2_RunZollamtMenu.c:54"
+      "src": "d2_RunZollamtMenu.c:48"
     },
     {
       "from": "in-personal",
       "to": "idle",
       "event": "returned",
       "doc": "That screen has closed and the room hotspots react to clicks again.",
-      "src": "d2_RunZollamtMenu.c:54"
+      "src": "d2_RunZollamtMenu.c:48"
     },
     {
       "from": "idle",
@@ -149,14 +149,14 @@
         "d2_ShowProductionSelection"
       ],
       "doc": "The player clicked hotspot at string 0x6ab3a0 while it is offered, so the game opens d2_ShowProductionSelection on top of the room view.",
-      "src": "d2_RunZollamtMenu.c:57"
+      "src": "d2_RunZollamtMenu.c:51"
     },
     {
       "from": "in-a",
       "to": "idle",
       "event": "returned",
       "doc": "That screen has closed and the room hotspots react to clicks again.",
-      "src": "d2_RunZollamtMenu.c:57"
+      "src": "d2_RunZollamtMenu.c:51"
     },
     {
       "from": "idle",
@@ -170,14 +170,14 @@
         "d2_SelectPatrolTarget"
       ],
       "doc": "The player clicked hotspot at string 0x6ab394 while it is offered, so the game opens d2_SelectPatrolTarget on top of the room view.",
-      "src": "d2_RunZollamtMenu.c:60"
+      "src": "d2_RunZollamtMenu.c:54"
     },
     {
       "from": "in-b",
       "to": "idle",
       "event": "returned",
       "doc": "That screen has closed and the room hotspots react to clicks again.",
-      "src": "d2_RunZollamtMenu.c:60"
+      "src": "d2_RunZollamtMenu.c:54"
     },
     {
       "from": "idle",
@@ -191,14 +191,14 @@
         "d2_StartZollkasseTargetSelect"
       ],
       "doc": "The player clicked Zollkasse (customs cash box) while it is offered, so the game opens d2_StartZollkasseTargetSelect on top of the room view.",
-      "src": "d2_RunZollamtMenu.c:63"
+      "src": "d2_RunZollamtMenu.c:57"
     },
     {
       "from": "in-kasse",
       "to": "idle",
       "event": "returned",
       "doc": "That screen has closed and the room hotspots react to clicks again.",
-      "src": "d2_RunZollamtMenu.c:63"
+      "src": "d2_RunZollamtMenu.c:57"
     },
     {
       "from": "idle",
@@ -212,21 +212,21 @@
         "d2_OpenMeisterbriefDialog"
       ],
       "doc": "The player clicked master certificate (string 0x6a9924) while it is offered, so the game opens d2_OpenMeisterbriefDialog on top of the room view.",
-      "src": "d2_RunZollamtMenu.c:66"
+      "src": "d2_RunZollamtMenu.c:60"
     },
     {
       "from": "in-meister",
       "to": "idle",
       "event": "returned",
       "doc": "That screen has closed and the room hotspots react to clicks again.",
-      "src": "d2_RunZollamtMenu.c:66"
+      "src": "d2_RunZollamtMenu.c:60"
     },
     {
       "from": "idle",
       "to": "closed",
       "event": "exit",
       "doc": "The frame loop reports that the room view is finished, for example because the player walked out or another screen took over.",
-      "src": "d2_RunZollamtMenu.c:38"
+      "src": "d2_RunZollamtMenu.c:32"
     }
   ],
   "notes": [

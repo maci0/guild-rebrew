@@ -1626,7 +1626,7 @@ Game functions cited as the source of a machine.
 | `d3_Init` | [3D engine overview](machines/engine3d/engine3d-overview.md) | source | RELOC |
 | `d3_Init` | [Display device and options](machines/engine3d/map-engine3d-device.md) | source | RELOC |
 | `d3_InitFloorGeometryBuffers` | [Floor geometry dirty bit](machines/engine3d/d3-floor-geometry-dirty.md) | source | RELOC |
-| `d3_InitFloorTileCache` | [GOLD floor tile texture cache](machines/engine3d/d3-gold-floor-tile-cache.md) | native | NEAR_MATCHING |
+| `d3_InitFloorTileCache` | [GOLD floor tile texture cache](machines/engine3d/d3-gold-floor-tile-cache.md) | native | RELOC |
 | `d3_InitializeFloorGrid` | [Floor geometry dirty bit](machines/engine3d/d3-floor-geometry-dirty.md) | source | SIZE_MISMATCH |
 | `d3_InitRenderVertexBuffer` | [Effects and battle objects](machines/engine3d/map-engine3d-effects.md) | source | RELOC |
 | `d3_InitRenderVertexBuffer` | [Particle vertex buffer write cursor](machines/engine3d/d3-render-vertex-buffer-cursor.md) | source | RELOC |
@@ -1761,7 +1761,7 @@ Game functions cited as the source of a machine.
 | `d3_StartChildAnimByName` | [Attach point binding and child pose](machines/engine3d/d3-child-anim-pose.md) | source | RELOC |
 | `d3_StepAnimFrame` | [Model animation slot playback](machines/engine3d/d3-anim-slot-playback.md) | source | EXACT |
 | `d3_StepAnimFrame` | [Object path animation playback](machines/engine3d/d3-path-anim-playback.md) | source | EXACT |
-| `d3_StepBallisticProjectile` | [Cannonball flight state](machines/engine3d/d3-projectile-flight.md) | native | NEAR_MATCHING |
+| `d3_StepBallisticProjectile` | [Cannonball flight state](machines/engine3d/d3-projectile-flight.md) | native | SIZE_MISMATCH |
 | `d3_StepObjectBasisTransform` | [Scene editor free camera input](machines/engine3d/d3-free-camera-input.md) | source | SIZE_MISMATCH |
 | `d3_StepParticleEmitter` | [Emitter particle slot life](machines/engine3d/d3-emitter-particle-slot.md) | source | RELOC |
 | `d3_StepProjectile` | [Cannonball flight state](machines/engine3d/d3-projectile-flight.md) | native | NEAR_MATCHING |
@@ -1841,8 +1841,8 @@ Game functions cited as the source of a machine.
 | `d3_UpdateObjectAnimPose` | [Attach point binding and child pose](machines/engine3d/d3-child-anim-pose.md) | native | RELOC |
 | `d3_UpdateObjectCameraTransform` | [Object world and camera matrix cache](machines/engine3d/d3-object-view-matrix-cache.md) | source | RELOC |
 | `d3_UpdateObjectHierarchyLighting` | [GOLD per object vertex relighting](machines/engine3d/d3-object-lighting-update.md) | source | RELOC |
-| `d3_UpdateObjectLighting` | [GOLD per object vertex relighting](machines/engine3d/d3-object-lighting-update.md) | native | SIZE_MISMATCH |
-| `d3_UpdateObjectLighting` | [Scene render lock counter](machines/engine3d/d3-scene-render-lock.md) | native | SIZE_MISMATCH |
+| `d3_UpdateObjectLighting` | [GOLD per object vertex relighting](machines/engine3d/d3-object-lighting-update.md) | native | RELOC |
+| `d3_UpdateObjectLighting` | [Scene render lock counter](machines/engine3d/d3-scene-render-lock.md) | native | RELOC |
 | `d3_UpdateObjectLodAndLighting` | [GOLD per object vertex relighting](machines/engine3d/d3-object-lighting-update.md) | source | RELOC |
 | `d3_UpdateObjectLodAndLighting` | [Object LOD page selection](machines/engine3d/d3-object-lod-select.md) | source | RELOC |
 | `d3_UpdateObjectLodMesh` | [Object LOD page selection](machines/engine3d/d3-object-lod-select.md) | source | RELOC |
@@ -1931,7 +1931,7 @@ Game functions cited as the source of a machine.
 | `dd_EnumDevicesCallback` | [Runtime services overview](machines/runtime/runtime-overview.md) | native | SIZE_MISMATCH |
 | `dd_EnumDriversCallback` | [DirectDraw driver enumeration limit (Gold)](machines/engine3d/dd-driver-enumeration.md) | native | SIZE_MISMATCH |
 | `dd_EnumerateDisplayModes` | [GOLD DirectDraw display mode probe](machines/runtime/runtime-dd-display-mode-enum.md) | source | RELOC |
-| `dd_EnumVideoModesCallback` | [GOLD DirectDraw display mode probe](machines/runtime/runtime-dd-display-mode-enum.md) | source | EXACT |
+| `dd_EnumVideoModesCallback` | [GOLD DirectDraw display mode probe](machines/runtime/runtime-dd-display-mode-enum.md) | source | RELOC |
 | `dd_InitDisplayMode` | [Display mode setup (GOLD)](machines/engine3d/dd-gold-display-mode-setup.md) | source | SIZE_MISMATCH |
 | `dd_Line` | [2D line batch](machines/runtime/runtime-dd-line-batch.md) | source | RELOC |
 | `dd_LockDrawingBuffer` | [Drawing buffer lock (GOLD)](machines/engine3d/dd-gold-drawing-buffer.md) | source | RELOC |
@@ -2342,9 +2342,9 @@ Game functions cited as the source of a machine.
 | `gm_SabotageHandlungItem` | [Random turn event handlers 0x1d to 0x2c, 0x31 and 0x36 to 0x38](machines/game-rules/entity-turn-event-handlers-1d-38.md) | source | RELOC |
 | `gm_SabotageHandlungShipment` | [Random turn event handlers 0x1d to 0x2c, 0x31 and 0x36 to 0x38](machines/game-rules/entity-turn-event-handlers-1d-38.md) | source | RELOC |
 | `gm_SearchStruct` | [Gebaeude (building) record lifecycle](machines/game-core/gm-gebaeude-lifecycle.md) | source | RELOC |
-| `gm_SelectEntityHeadSet` | [Characters overview](machines/characters/characters-overview.md) | native | NEAR_MATCHING |
-| `gm_SelectEntityHeadSet` | [Custom portrait head set ring](machines/characters/gm-portrait-scratch-ring.md) | native | NEAR_MATCHING |
-| `gm_SelectEntityHeadSet` | [Custom portrait head set ring](machines/characters/gm-portrait-scratch-ring.md) | native | NEAR_MATCHING |
+| `gm_SelectEntityHeadSet` | [Characters overview](machines/characters/characters-overview.md) | native | RELOC |
+| `gm_SelectEntityHeadSet` | [Custom portrait head set ring](machines/characters/gm-portrait-scratch-ring.md) | native | RELOC |
+| `gm_SelectEntityHeadSet` | [Custom portrait head set ring](machines/characters/gm-portrait-scratch-ring.md) | native | RELOC |
 | `gm_SendPlayerMorningEvents` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | RELOC |
 | `gm_SendRandomTurnEvents` | [Random turn event dispatcher](machines/game-rules/entity-turn-event-dispatch.md) | source | RELOC |
 | `gm_SetBuildingWorkerLimits` | [gm_AllocGebaeude setup sequence](machines/game-core/gm-alloc-gebaeude-sequence.md) | source | RELOC |
@@ -2835,8 +2835,8 @@ Game functions cited as the source of a machine.
 | `he_StepTransportEntry` | [Transport tick counter, loss roll and wear roll](machines/actions/he-run-transport-wear-check.md) | source | RELOC |
 | `he_TickApEvents` | [Actions (Handlungen) overview](machines/actions/actions-overview.md) | source | RELOC |
 | `he_TickApEvents` | [Event slot countdown for action points and money (he_ApEvents)](machines/actions/he-tick-ap-events.md) | source | RELOC |
-| `he_TickEventDeals` | [Actions (Handlungen) overview](machines/actions/actions-overview.md) | source | EXACT |
-| `he_TickEventDeals` | [Event deal countdown](machines/actions/he-tick-event-deals.md) | source | EXACT |
+| `he_TickEventDeals` | [Actions (Handlungen) overview](machines/actions/actions-overview.md) | source | RELOC |
+| `he_TickEventDeals` | [Event deal countdown](machines/actions/he-tick-event-deals.md) | source | RELOC |
 | `he_TransportStadtStadt` | [Transport stepper, Stadt to Stadt (type 3)](machines/actions/he-transport-stadt-stadt.md) | native | RELOC |
 | `he_TriggerAhmLabEvent` | [Alchemist laboratory event picker](machines/actions/he-trigger-ahm-lab-event.md) | source | RELOC |
 | `he_UpdateErnten` | [Ernten (harvest) action](machines/actions/he-update-ernten.md) | native | RELOC |
@@ -2921,7 +2921,7 @@ Game functions cited as the source of a machine.
 | `init_LoadGebaeudeScene` | [Client program overview](machines/app/app-overview.md) | source | RELOC |
 | `init_LoadGebaeudeScene` | [Interior scene loading per building and Objekt type](machines/app/app-init-scene-context.md) | source | RELOC |
 | `init_LoadObjektScene` | [Interior scene loading per building and Objekt type](machines/app/app-init-scene-context.md) | source | RELOC |
-| `init_SetPflanzenMap` | [Plant model load (init_SetPflanzenMap)](machines/plants/plant-model-select.md) | native | SIZE_MISMATCH |
+| `init_SetPflanzenMap` | [Plant model load (init_SetPflanzenMap)](machines/plants/plant-model-select.md) | native | RELOC |
 | `InitializeLogAndErrorHandler` | [Log and error handler lifecycle](machines/runtime/runtime-err-handler-lifecycle.md) | source | RELOC |
 | `io_AcquireKeyboard` | [DirectInput device setup and acquisition](machines/app/app-io-directinput-devices.md) | source | RELOC |
 | `io_AcquireMouse` | [DirectInput device setup and acquisition](machines/app/app-io-directinput-devices.md) | source | RELOC |

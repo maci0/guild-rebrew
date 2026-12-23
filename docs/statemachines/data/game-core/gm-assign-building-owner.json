@@ -146,7 +146,7 @@
       "event": "step",
       "guard": "is_client",
       "doc": "Clients also keep the player's production settings list in step with ownership.",
-      "src": "spiel.c:3754"
+      "src": "spiel.c:3755"
     },
     {
       "from": "set-owner",
@@ -154,7 +154,7 @@
       "event": "step",
       "guard": "!is_client",
       "doc": "Servers have no production settings list.",
-      "src": "spiel.c:3587"
+      "src": "spiel.c:3588"
     },
     {
       "from": "prod-settings",
@@ -165,7 +165,7 @@
         "hp_AddProdSetting"
       ],
       "doc": "A building leaving the local player's hands drops out of the production overview, one coming in is added.",
-      "src": "spiel.c:3762"
+      "src": "spiel.c:3763"
     },
     {
       "from": "unlink-old",
@@ -173,7 +173,7 @@
       "event": "step",
       "guard": "is_residence",
       "doc": "The building is a residence, so it may become the owner's main residence.",
-      "src": "spiel.c:3766"
+      "src": "spiel.c:3767"
     },
     {
       "from": "unlink-old",
@@ -181,7 +181,7 @@
       "event": "step",
       "guard": "!is_residence",
       "doc": "Workshops and other buildings do not affect the owner's residence.",
-      "src": "spiel.c:3775"
+      "src": "spiel.c:3776"
     },
     {
       "from": "residence",
@@ -194,7 +194,7 @@
         "gm_UpdateResidenceOwnerDecor"
       ],
       "doc": "The owner's main residence is the residence with the highest prototype index, so a better house replaces a worse one.",
-      "src": "spiel.c:3769"
+      "src": "spiel.c:3770"
     },
     {
       "from": "release-master",
@@ -205,7 +205,7 @@
         "gm_FindEntityByOwner"
       ],
       "doc": "The master who ran the building is released from duty when a player dynasty takes over.",
-      "src": "spiel.c:3786"
+      "src": "spiel.c:3787"
     },
     {
       "from": "retag-carts",
@@ -218,7 +218,7 @@
         "SelectTextureSet"
       ],
       "doc": "Carts based at this building now belong to the new owner and are repainted in the owner's colour.",
-      "src": "spiel.c:3813"
+      "src": "spiel.c:3814"
     },
     {
       "from": "retag-carts",
@@ -226,7 +226,7 @@
       "event": "step",
       "guard": "!is_client",
       "doc": "Carts based at this building now belong to the new owner.",
-      "src": "spiel.c:3623"
+      "src": "spiel.c:3624"
     },
     {
       "from": "pennant",
@@ -240,13 +240,13 @@
         "d3_CreateEntityFlagPennant"
       ],
       "doc": "The building's old pennant is always removed. A new pennant in the owner's colours is raised only for a placed building owned by a slot in state 5, 6 or 7 that is not the town entity (gm_CityEntity). The model approximates the state test with slot_is_dynasty and does not model the town entity test.",
-      "src": "spiel.c:3814"
+      "src": "spiel.c:3815"
     }
   ],
   "notes": [
-    "Server body: spiel.c:3574..3571. Client body: spiel.c:3738..3772. The server has no production setting, texture or pennant step."
+    "Server body: spiel.c:3575..3571. Client body: spiel.c:3739..3772. The server has no production setting, texture or pennant step."
   ],
   "findings": [
-    "spiel.c:3769 writes the second argument to +0x25. GoldTL loads the third argument at 0x005059dc and stores its low word at 0x005059e1. The same slot argument goes to +0x27 at 0x00505a68 when it is not 0xffff."
+    "spiel.c:3770 writes the second argument to +0x25. GoldTL loads the third argument at 0x005059dc and stores its low word at 0x005059e1. The same slot argument goes to +0x27 at 0x00505a68 when it is not 0xffff."
   ]
 }

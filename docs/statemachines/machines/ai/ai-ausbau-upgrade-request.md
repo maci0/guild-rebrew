@@ -38,10 +38,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Spent this round | round-change |  | May spend | The new round lifts the block; the master may spend again. | `spent = 0`<br>`sent = 0` |  | `gm_RunRoundUpdate.c:105` |
-| 1 | Spent this round | visit | `spent` | Spent this round | The master already spent; no further upgrade. | `sent = 0` |  | `ai_RequestAusbauUpgrade.c:28` |
-| 2 | May spend | visit | `!store \|\| roll < chance \|\| upgrade_running \|\| level >= 3 \|\| budget < 0x9600` | May spend | No store, the random test says not now, an upgrade is already under way, the store is at level 3, or the budget is below 38400 (0x9600). | `sent = 0` | `gm_RandomMod` `he_StartHandlungSearch` | `ai_RequestAusbauUpgrade.c:25` |
-| 3 | May spend | visit |  | Spent this round | The upgrade is ordered and paid: 12800 leaves the owner's purse and the master's budget. | `sent = 1`<br>`spent = 1` | `gm_RandomMod` `he_StartHandlungSearch` `cm_SendLogAction` `cm_SendCopyEntityData` `cm_RequestMoveCredits` `cm_SendTraceEnd` | `ai_RequestAusbauUpgrade.c:43` |
+| 0 | Spent this round | round-change |  | May spend | The new round lifts the block; the master may spend again. | `spent = 0`<br>`sent = 0` |  | `gm_RunRoundUpdate.c:112` |
+| 1 | Spent this round | visit | `spent` | Spent this round | The master already spent; no further upgrade. | `sent = 0` |  | `ai_RequestAusbauUpgrade.c:27` |
+| 2 | May spend | visit | `!store \|\| roll < chance \|\| upgrade_running \|\| level >= 3 \|\| budget < 0x9600` | May spend | No store, the random test says not now, an upgrade is already under way, the store is at level 3, or the budget is below 38400 (0x9600). | `sent = 0` | `gm_RandomMod` `he_StartHandlungSearch` | `ai_RequestAusbauUpgrade.c:24` |
+| 3 | May spend | visit |  | Spent this round | The upgrade is ordered and paid: 12800 leaves the owner's purse and the master's budget. | `sent = 1`<br>`spent = 1` | `gm_RandomMod` `he_StartHandlungSearch` `cm_SendLogAction` `cm_SendCopyEntityData` `cm_RequestMoveCredits` `cm_SendTraceEnd` | `ai_RequestAusbauUpgrade.c:42` |
 
 ## Events
 

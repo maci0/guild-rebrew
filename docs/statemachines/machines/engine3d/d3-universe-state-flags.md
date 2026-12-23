@@ -48,13 +48,13 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | deinit |  | Store new value | GOLDTL and GOLDDETL: with a floor, bit 2 calls d3_UniverseCleanupNoop and d3_ReleaseTerrainSurfaces always runs. GOLD: bit 2 with a floor calls d3_ReleaseFloorGeometryBuffers, bit 1 visits all nodes (mask 0x1ff) with d3_FreeObjectInflatedBanks (d3_SetSceneVisitFlags.c:26-32). The argument is stored unmasked. | `f = arg` | `d3_UniverseCleanupNoop` `d3_ReleaseTerrainSurfaces` `d3_ReleaseFloorGeometryBuffers` `d3_TraverseSceneObjects` `d3_FreeObjectInflatedBanks` | `d3_DeinitUniverse.c:45` |
-| 1 | any state | init |  | Store new value | GOLDTL and GOLDDETL: with a floor d3_RebuildFloorMeshes runs and bit 2 adds d3_UniverseFloorInitNoop. GOLD: bit 2 with a floor calls d3_InitFloorGeometryBuffers, bit 1 visits all nodes with d3_InflateObject (d3_RefreshSceneForFlags.c:29-37). If the result is 0, a supermap exists and there is no floor, the supermap is rebuilt (d3sm_Rebuild in GOLDTL and GOLDDETL, d3sm_Rebuild in GOLD, d3_RefreshSceneForFlags.c:39-40). | `f = ~arg & 3` | `d3_RebuildFloorMeshes` `d3_UniverseFloorInitNoop` `d3sm_Rebuild` `d3_InitFloorGeometryBuffers` `d3_TraverseSceneObjects` `d3_InflateObject` `d3sm_Rebuild` | `d3_InitUniverse.c:32` |
+| 0 | any state | deinit |  | Store new value | GOLDTL and GOLDDETL: with a floor, bit 2 calls d3_UniverseCleanupNoop and d3_ReleaseTerrainSurfaces always runs. GOLD: bit 2 with a floor calls d3_ReleaseFloorGeometryBuffers, bit 1 visits all nodes (mask 0x1ff) with d3_FreeObjectInflatedBanks (d3_SetSceneVisitFlags.c:26-32). The argument is stored unmasked. | `f = arg` | `d3_UniverseCleanupNoop` `d3_ReleaseTerrainSurfaces` `d3_ReleaseFloorGeometryBuffers` `d3_TraverseSceneObjects` `d3_FreeObjectInflatedBanks` | `d3_DeinitUniverse.c:44` |
+| 1 | any state | init |  | Store new value | GOLDTL and GOLDDETL: with a floor d3_RebuildFloorMeshes runs and bit 2 adds d3_UniverseFloorInitNoop. GOLD: bit 2 with a floor calls d3_InitFloorGeometryBuffers, bit 1 visits all nodes with d3_InflateObject (d3_RefreshSceneForFlags.c:29-37). If the result is 0, a supermap exists and there is no floor, the supermap is rebuilt (d3sm_Rebuild in GOLDTL and GOLDDETL, d3sm_Rebuild in GOLD, d3_RefreshSceneForFlags.c:39-40). | `f = ~arg & 3` | `d3_RebuildFloorMeshes` `d3_UniverseFloorInitNoop` `d3sm_Rebuild` `d3_InitFloorGeometryBuffers` `d3_TraverseSceneObjects` `d3_InflateObject` `d3sm_Rebuild` | `d3_InitUniverse.c:31` |
 | 2 | any state | clear |  | 0 Everything live | Also d3_DisposeSceneContext.c:75. | `f = 0` |  | `d3_ClearSceneState.c:154` |
-| 3 | Store new value | automatic | `f == 0` | 0 Everything live | Nothing is released any more; the scene can be drawn. |  |  | `d3_InitUniverse.c:32` |
-| 4 | Store new value | automatic | `f == 1` | 1 Object banks released | Only the object render banks are marked released. |  |  | `d3_DeinitUniverse.c:45` |
-| 5 | Store new value | automatic | `f == 2` | 2 Floor buffers released | Only the floor geometry is marked released. |  |  | `d3_DeinitUniverse.c:45` |
-| 6 | Store new value | automatic | `f == 3` | 3 Objects and floor released | Objects and floor are both marked released. |  |  | `d3_DeinitUniverse.c:45` |
+| 3 | Store new value | automatic | `f == 0` | 0 Everything live | Nothing is released any more; the scene can be drawn. |  |  | `d3_InitUniverse.c:31` |
+| 4 | Store new value | automatic | `f == 1` | 1 Object banks released | Only the object render banks are marked released. |  |  | `d3_DeinitUniverse.c:44` |
+| 5 | Store new value | automatic | `f == 2` | 2 Floor buffers released | Only the floor geometry is marked released. |  |  | `d3_DeinitUniverse.c:44` |
+| 6 | Store new value | automatic | `f == 3` | 3 Objects and floor released | Objects and floor are both marked released. |  |  | `d3_DeinitUniverse.c:44` |
 
 ## Events
 

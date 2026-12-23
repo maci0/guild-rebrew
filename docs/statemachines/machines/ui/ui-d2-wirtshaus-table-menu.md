@@ -53,15 +53,15 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Frame loop: hotspots registered | click-transport | `(uiFlags & 0x200) != 0` | In d2_OpenTransportPanel | The player clicked contact_TRANSPORT while it is offered, so the game opens d2_OpenTransportPanel on top of the room view. | `opened = 1` | `d2_OpenTransportPanel` | `d2_RunWirtshausTableMenu.c:108` |
-| 1 | In d2_OpenTransportPanel | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunWirtshausTableMenu.c:108` |
-| 2 | Frame loop: hotspots registered | click-lager | `(uiFlags & 0x200) != 0` | In d2_ShowLagerOptions | The player clicked contact_LAGER (storage) while it is offered, so the game opens d2_ShowLagerOptions on top of the room view. | `opened = 2` | `d2_ShowLagerOptions` | `d2_RunWirtshausTableMenu.c:112` |
-| 3 | In d2_ShowLagerOptions | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunWirtshausTableMenu.c:112` |
-| 4 | Frame loop: hotspots registered | click-meister | `(uiFlags & 0x200) != 0` | In d2_OpenMeisterbriefDialog | The player clicked ob_MEISTERBRIEF (master certificate) while it is offered, so the game opens d2_OpenMeisterbriefDialog on top of the room view. | `opened = 3` | `d2_OpenMeisterbriefDialog` | `d2_RunWirtshausTableMenu.c:115` |
-| 5 | In d2_OpenMeisterbriefDialog | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunWirtshausTableMenu.c:115` |
-| 6 | Frame loop: hotspots registered | click-tisch | `(uiFlags & 0x200) != 0` | In d3_SelectTavernCardTableCity | The player clicked ob_KARTENTISCH (card table) while it is offered, so the game opens d3_SelectTavernCardTableCity on top of the room view. | `opened = 4` | `d3_SelectTavernCardTableCity` | `d2_RunWirtshausTableMenu.c:119` |
-| 7 | In d3_SelectTavernCardTableCity | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunWirtshausTableMenu.c:119` |
-| 8 | Frame loop: hotspots registered | exit |  | HUD loop ended | The frame loop reports that the room view is finished, for example because the player walked out or another screen took over. |  |  | `d2_RunWirtshausTableMenu.c:123` |
+| 0 | Frame loop: hotspots registered | click-transport | `(uiFlags & 0x200) != 0` | In d2_OpenTransportPanel | The player clicked contact_TRANSPORT while it is offered, so the game opens d2_OpenTransportPanel on top of the room view. | `opened = 1` | `d2_OpenTransportPanel` | `d2_RunWirtshausTableMenu.c:107` |
+| 1 | In d2_OpenTransportPanel | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunWirtshausTableMenu.c:107` |
+| 2 | Frame loop: hotspots registered | click-lager | `(uiFlags & 0x200) != 0` | In d2_ShowLagerOptions | The player clicked contact_LAGER (storage) while it is offered, so the game opens d2_ShowLagerOptions on top of the room view. | `opened = 2` | `d2_ShowLagerOptions` | `d2_RunWirtshausTableMenu.c:111` |
+| 3 | In d2_ShowLagerOptions | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunWirtshausTableMenu.c:111` |
+| 4 | Frame loop: hotspots registered | click-meister | `(uiFlags & 0x200) != 0` | In d2_OpenMeisterbriefDialog | The player clicked ob_MEISTERBRIEF (master certificate) while it is offered, so the game opens d2_OpenMeisterbriefDialog on top of the room view. | `opened = 3` | `d2_OpenMeisterbriefDialog` | `d2_RunWirtshausTableMenu.c:114` |
+| 5 | In d2_OpenMeisterbriefDialog | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunWirtshausTableMenu.c:114` |
+| 6 | Frame loop: hotspots registered | click-tisch | `(uiFlags & 0x200) != 0` | In d3_SelectTavernCardTableCity | The player clicked ob_KARTENTISCH (card table) while it is offered, so the game opens d3_SelectTavernCardTableCity on top of the room view. | `opened = 4` | `d3_SelectTavernCardTableCity` | `d2_RunWirtshausTableMenu.c:118` |
+| 7 | In d3_SelectTavernCardTableCity | returned |  | Frame loop: hotspots registered | That screen has closed and the room hotspots react to clicks again. |  |  | `d2_RunWirtshausTableMenu.c:118` |
+| 8 | Frame loop: hotspots registered | exit |  | HUD loop ended | The frame loop reports that the room view is finished, for example because the player walked out or another screen took over. |  |  | `d2_RunWirtshausTableMenu.c:122` |
 
 ## Events
 

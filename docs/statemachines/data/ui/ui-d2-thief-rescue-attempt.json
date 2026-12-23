@@ -118,7 +118,7 @@
         "d2_ShowModalMessageBox"
       ],
       "doc": "The player asks to break out. A yes/no box states the cost of the attempt.",
-      "src": "d2_AttemptThiefRescue.c:42"
+      "src": "d2_AttemptThiefRescue.c:41"
     },
     {
       "from": "confirm",
@@ -131,7 +131,7 @@
         "d3_EndCameraAndUiMode"
       ],
       "doc": "The player answers no, so nothing is attempted.",
-      "src": "d2_AttemptThiefRescue.c:44"
+      "src": "d2_AttemptThiefRescue.c:43"
     },
     {
       "from": "confirm",
@@ -141,7 +141,7 @@
         "d2_CheckActionBlocker"
       ],
       "doc": "The player answers yes and the cost check follows.",
-      "src": "d2_AttemptThiefRescue.c:47"
+      "src": "d2_AttemptThiefRescue.c:46"
     },
     {
       "from": "check",
@@ -154,7 +154,7 @@
         "d3_EndCameraAndUiMode"
       ],
       "doc": "The player lacks the action points for the attempt, so it is dropped without a roll.",
-      "src": "d2_AttemptThiefRescue.c:47"
+      "src": "d2_AttemptThiefRescue.c:46"
     },
     {
       "from": "check",
@@ -165,7 +165,7 @@
         "gm_RandomFloat01"
       ],
       "doc": "The player can pay, so the action points are taken and the breakout is rolled. cm_RequestModifyHealth(player, -cost) is sent before the roll, so the cost is paid on failure too.",
-      "src": "d2_AttemptThiefRescue.c:54"
+      "src": "d2_AttemptThiefRescue.c:53"
     },
     {
       "from": "roll",
@@ -184,7 +184,7 @@
         "d3_EndCameraAndUiMode"
       ],
       "doc": "The breakout works: the player's character is free and walks home. Field +0x65 of the building (the prisoner) is set to -1, the character is unblocked and the type 0x3d action (kidnapping) ends. The player gets message 0x3feb, the owner of the building 0x3fed.",
-      "src": "d2_AttemptThiefRescue.c:55"
+      "src": "d2_AttemptThiefRescue.c:54"
     },
     {
       "from": "roll",
@@ -197,7 +197,7 @@
         "d3_EndCameraAndUiMode"
       ],
       "doc": "The breakout fails and the player's character stays in the cell. The player gets message 0x3fec, the owner of the building 0x3fee.",
-      "src": "d2_AttemptThiefRescue.c:84"
+      "src": "d2_AttemptThiefRescue.c:83"
     }
   ],
   "notes": [

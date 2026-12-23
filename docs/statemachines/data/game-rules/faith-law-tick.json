@@ -93,21 +93,21 @@
       "to": "gate",
       "event": "call",
       "doc": "The authorities turn to the religion of the townspeople. Law 2 is evaluated.",
-      "src": "gm_ApplyFaithLaw.c:58"
+      "src": "gm_ApplyFaithLaw.c:55"
     },
     {
       "from": "done",
       "to": "gate",
       "event": "call",
       "doc": "The faith law is evaluated again in a later round.",
-      "src": "gm_ApplyFaithLaw.c:58"
+      "src": "gm_ApplyFaithLaw.c:55"
     },
     {
       "from": "gate",
       "to": "done",
       "guard": "year % 4 != 0",
       "doc": "Not a fourth year. Nothing happens.",
-      "src": "gm_ApplyFaithLaw.c:59"
+      "src": "gm_ApplyFaithLaw.c:56"
     },
     {
       "from": "gate",
@@ -120,7 +120,7 @@
         "gm_GetLawEntry"
       ],
       "doc": "The law grants free choice of faith.",
-      "src": "gm_ApplyFaithLaw.c:63"
+      "src": "gm_ApplyFaithLaw.c:60"
     },
     {
       "from": "gate",
@@ -132,7 +132,7 @@
         "gm_GetLawEntry"
       ],
       "doc": "The law prescribes a faith: value 0 outlaws faith 1 (crime type 1), value 1 outlaws faith 0 (crime type 0).",
-      "src": "gm_ApplyFaithLaw.c:88"
+      "src": "gm_ApplyFaithLaw.c:85"
     },
     {
       "from": "free-choice",
@@ -147,7 +147,7 @@
         "cm_StepCommandQueue"
       ],
       "doc": "Each adult AI townsman (age 12 or more, kinds 1 to 9 without 6, 7, 8) whose piety is below a random value up to 0.2 switches to the other faith and gains a random 0.25 to 0.75 piety. cm_RequestChangeFloat adds its value to the field (cm_ExChangeFloat), so the new piety is the old one plus that amount.",
-      "src": "gm_ApplyFaithLaw.c:85"
+      "src": "gm_ApplyFaithLaw.c:82"
     },
     {
       "from": "state-religion",
@@ -161,7 +161,7 @@
         "cm_StepCommandQueue"
       ],
       "doc": "Each adult AI townsman of the outlawed faith is recorded as an offender (crime class 2) at their home building and loses 0.1 piety while above 0.1.",
-      "src": "gm_ApplyFaithLaw.c:120"
+      "src": "gm_ApplyFaithLaw.c:117"
     }
   ],
   "notes": [

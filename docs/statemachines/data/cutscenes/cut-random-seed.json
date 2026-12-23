@@ -146,7 +146,7 @@
       "actions": [
         "result = 0"
       ],
-      "src": "cut_RandMod.c:14",
+      "src": "cut_RandMod.c:13",
       "doc": "A draw over an empty range returns 0 and leaves the seed alone."
     },
     {
@@ -158,7 +158,7 @@
         "raw15 = ((seed >> 16) & 0xffff) % 0x7fff",
         "result = raw15 % n"
       ],
-      "src": "cut_RandMod.c:17",
+      "src": "cut_RandMod.c:16",
       "doc": "The seed advances one step and the caller gets a number below n taken from its high half."
     },
     {
@@ -169,7 +169,7 @@
         "seed = seed * 0x41c64e6d + 0x3039",
         "raw15 = ((seed >> 16) & 0xffff) % 0x7fff"
       ],
-      "src": "cut_RandFloat.c:15",
+      "src": "cut_RandFloat.c:14",
       "doc": "The seed advances one step and the caller gets raw15 / 32767 as a fraction."
     },
     {

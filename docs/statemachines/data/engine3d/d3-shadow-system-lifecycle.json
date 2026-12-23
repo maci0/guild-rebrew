@@ -103,7 +103,7 @@
         "d3sm_Destroy"
       ],
       "doc": "Both buffers and the texture cache are freed, the limits zeroed, and the software shadow mesh destroyed if one exists.",
-      "src": "d3_shadow_textures.c:230"
+      "src": "d3_shadow_textures.c:222"
     }
   ],
   "notes": [

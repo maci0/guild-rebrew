@@ -53,13 +53,13 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | spawn |  | Requested kind? | A node is allocated and initialised. Kinds 5 and above also get the extension block that holds their extra parameters. | `has_ext = kind >= 5` | `m_alloc` `d3_InitSceneObject` | `d3_SpawnObject.c:77` |
-| 1 | Requested kind? | automatic | `kind < 5` | Kind as requested | Plain nodes, cameras and models keep the kind the caller asked for. | `node_kind = kind` |  | `d3_SpawnObject.c:103` |
-| 2 | Requested kind? | automatic | `letter == 1` | Kind 7 (name p...) | The name starts with p: the node becomes kind 7. | `node_kind = 7` |  | `d3_SpawnObject.c:86` |
-| 3 | Requested kind? | automatic | `letter == 2 && !editor` | Kind 6 (name r...) | The name starts with r and the game is not in editor mode: the node becomes kind 6, the variant that d3_SetHighlightMode can switch. | `node_kind = 6` |  | `d3_SpawnObject.c:89` |
-| 4 | Requested kind? | automatic | `letter == 2` | Kind 5 | Editor mode turns kind 6 back into 5. | `node_kind = 5` |  | `d3_SpawnObject.c:99` |
-| 5 | Requested kind? | automatic | `letter == 3` | Kind 8 (name s...) | The name starts with s: the node becomes kind 8 and is marked as a shadow relevant light source (bit 0 of +0x215 is the bit the shadow code tests). | `node_kind = 8` |  | `d3_SpawnObject.c:92` |
-| 6 | Requested kind? | automatic |  | Kind 5 | Any other name: the node stays the generic kind 5. | `node_kind = 5` |  | `d3_SpawnObject.c:95` |
+| 0 | any state | spawn |  | Requested kind? | A node is allocated and initialised. Kinds 5 and above also get the extension block that holds their extra parameters. | `has_ext = kind >= 5` | `m_alloc` `d3_InitSceneObject` | `d3_SpawnObject.c:73` |
+| 1 | Requested kind? | automatic | `kind < 5` | Kind as requested | Plain nodes, cameras and models keep the kind the caller asked for. | `node_kind = kind` |  | `d3_SpawnObject.c:99` |
+| 2 | Requested kind? | automatic | `letter == 1` | Kind 7 (name p...) | The name starts with p: the node becomes kind 7. | `node_kind = 7` |  | `d3_SpawnObject.c:82` |
+| 3 | Requested kind? | automatic | `letter == 2 && !editor` | Kind 6 (name r...) | The name starts with r and the game is not in editor mode: the node becomes kind 6, the variant that d3_SetHighlightMode can switch. | `node_kind = 6` |  | `d3_SpawnObject.c:85` |
+| 4 | Requested kind? | automatic | `letter == 2` | Kind 5 | Editor mode turns kind 6 back into 5. | `node_kind = 5` |  | `d3_SpawnObject.c:95` |
+| 5 | Requested kind? | automatic | `letter == 3` | Kind 8 (name s...) | The name starts with s: the node becomes kind 8 and is marked as a shadow relevant light source (bit 0 of +0x215 is the bit the shadow code tests). | `node_kind = 8` |  | `d3_SpawnObject.c:88` |
+| 6 | Requested kind? | automatic |  | Kind 5 | Any other name: the node stays the generic kind 5. | `node_kind = 5` |  | `d3_SpawnObject.c:91` |
 
 ## Events
 

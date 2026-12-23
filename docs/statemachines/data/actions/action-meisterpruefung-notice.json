@@ -134,7 +134,7 @@
       "to": "s0",
       "event": "tick",
       "guard": "!due",
-      "src": "he_RunMeisterpruefungNotice.c:39",
+      "src": "he_RunMeisterpruefungNotice.c:38",
       "doc": "It is too early for this action; it does nothing until its time has come."
     },
     {
@@ -142,7 +142,7 @@
       "to": "s1",
       "event": "tick",
       "guard": "!due",
-      "src": "he_RunMeisterpruefungNotice.c:39",
+      "src": "he_RunMeisterpruefungNotice.c:38",
       "doc": "It is too early for this action; it does nothing until its time has come."
     },
     {
@@ -151,7 +151,7 @@
       "event": "tick",
       "guard": "!due",
       "doc": "The time gate runs before the state switch.",
-      "src": "he_RunMeisterpruefungNotice.c:39"
+      "src": "he_RunMeisterpruefungNotice.c:38"
     },
     {
       "from": "s0",
@@ -162,7 +162,7 @@
         "d2_CreateActionPopupSlot",
         "he_FreeAction"
       ],
-      "src": "he_RunMeisterpruefungNotice.c:46",
+      "src": "he_RunMeisterpruefungNotice.c:45",
       "doc": "No popup could be opened, so the message is dropped and the action ends without asking the player."
     },
     {
@@ -178,14 +178,14 @@
         "io_AppendText"
       ],
       "doc": "Sound bank by gender and job range (BERUF_TRAINING_SPIELER_MAENNLICH / WEIBLICH, ADDON_ prefix for job index above 12).",
-      "src": "he_RunMeisterpruefungNotice.c:74"
+      "src": "he_RunMeisterpruefungNotice.c:73"
     },
     {
       "from": "s1",
       "to": "s1",
       "event": "tick",
       "guard": "!prompt_active || button == -1",
-      "src": "he_RunMeisterpruefungNotice.c:77",
+      "src": "he_RunMeisterpruefungNotice.c:76",
       "doc": "The player has not answered this popup yet, or another popup has the input. The action keeps waiting."
     },
     {
@@ -203,7 +203,7 @@
         "d2_CloseActionPopup",
         "he_FreeAction"
       ],
-      "src": "he_RunMeisterpruefungNotice.c:80",
+      "src": "he_RunMeisterpruefungNotice.c:79",
       "doc": "The player accepts and is taken into the building where the character is, to start the training there."
     },
     {
@@ -216,13 +216,13 @@
         "he_FreeAction"
       ],
       "doc": "Falls through into the -1 / -2 case.",
-      "src": "he_RunMeisterpruefungNotice.c:93"
+      "src": "he_RunMeisterpruefungNotice.c:92"
     },
     {
       "from": "s1",
       "to": "s1",
       "event": "tick",
-      "src": "he_RunMeisterpruefungNotice.c:90",
+      "src": "he_RunMeisterpruefungNotice.c:89",
       "doc": "A button value this action does not know is ignored and the popup stays open."
     },
     {
@@ -233,7 +233,7 @@
         "d2_CloseActionPopup",
         "he_FreeAction"
       ],
-      "src": "he_RunMeisterpruefungNotice.c:93",
+      "src": "he_RunMeisterpruefungNotice.c:92",
       "doc": "The ended action is cleaned up: an open popup is closed and the record is released."
     },
     {
@@ -259,8 +259,8 @@
   ],
   "notes": [
     "In GOLD the accept value is 0 instead of 2 (compile time constant in the source).",
-    "State 1 reads the slot pointer at +0x74 without a null check. On accept it also uses the character record and the object 0x13 query result without null checks (he_RunMeisterpruefungNotice.c:81-84).",
-    "When the character at +0xac is not found in state 0 the popup is still opened and action_state still becomes 1, but no sound plays and no text is added (he_RunMeisterpruefungNotice.c:50-74).",
+    "State 1 reads the slot pointer at +0x74 without a null check. On accept it also uses the character record and the object 0x13 query result without null checks (he_RunMeisterpruefungNotice.c:80-83).",
+    "When the character at +0xac is not found in state 0 the popup is still opened and action_state still becomes 1, but no sound plays and no text is added (he_RunMeisterpruefungNotice.c:49-73).",
     "Hand-off: creating the passed diploma (action 0x26, machine action-meisterpruefung-passed) cancels a pending notice.",
     "GOLD 0x0055ce90 and GOLDDETL 0x0054b250 have the same size (492 bytes)."
   ]

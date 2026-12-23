@@ -116,7 +116,7 @@
         "m_alloc"
       ],
       "doc": "The first set allocates the table and stores the handler and the name, truncated to 0x7f characters.",
-      "src": "d3e_RegisterSceneEvent.c:28"
+      "src": "d3e_RegisterSceneEvent.c:26"
     },
     {
       "from": "allocated",
@@ -127,7 +127,7 @@
         "used = used + 1"
       ],
       "doc": "An empty slot of the existing table gets a handler and name.",
-      "src": "d3e_RegisterSceneEvent.c:32"
+      "src": "d3e_RegisterSceneEvent.c:30"
     },
     {
       "from": "allocated",
@@ -135,7 +135,7 @@
       "event": "set",
       "guard": "idx != 0 && id != 0",
       "doc": "A set slot is overwritten with the new handler and name.",
-      "src": "d3e_RegisterSceneEvent.c:32"
+      "src": "d3e_RegisterSceneEvent.c:30"
     },
     {
       "from": "allocated",
@@ -146,7 +146,7 @@
         "used = used - 1"
       ],
       "doc": "Clearing a slot while other slots stay set only zeroes the handler; the name is kept.",
-      "src": "d3e_RegisterSceneEvent.c:38"
+      "src": "d3e_RegisterSceneEvent.c:36"
     },
     {
       "from": "allocated",
@@ -160,7 +160,7 @@
         "m_FreeTracked"
       ],
       "doc": "Clearing the last set slot frees the table.",
-      "src": "d3e_RegisterSceneEvent.c:45"
+      "src": "d3e_RegisterSceneEvent.c:43"
     },
     {
       "from": "none",
@@ -168,7 +168,7 @@
       "event": "set",
       "guard": "idx == 0 || id == 0",
       "doc": "Slot 0 and clears without a table are ignored; the function returns 1 (0 only for a null owner).",
-      "src": "d3e_RegisterSceneEvent.c:25"
+      "src": "d3e_RegisterSceneEvent.c:23"
     },
     {
       "from": "allocated",
@@ -181,7 +181,7 @@
         "m_FreeTracked"
       ],
       "doc": "Scene teardown frees the table whatever slots are set.",
-      "src": "d3_ClearScene.c:45"
+      "src": "d3_ClearScene.c:47"
     }
   ],
   "notes": [

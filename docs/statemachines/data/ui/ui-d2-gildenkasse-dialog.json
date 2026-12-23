@@ -97,7 +97,7 @@
     "io_AppendText"
    ],
    "doc": "The player clicks the treasury chest in the guild house.",
-   "src": "d2_RunGildenkasseDialog.c:58"
+   "src": "d2_RunGildenkasseDialog.c:57"
   },
   {
    "from": "c-role",
@@ -110,27 +110,27 @@
     "d2_SetElementValue"
    ],
    "doc": "The guild master gets the amount slider.",
-   "src": "d2_RunGildenkasseDialog.c:92"
+   "src": "d2_RunGildenkasseDialog.c:91"
   },
   {
    "from": "c-role",
    "to": "view",
    "doc": "Everyone else only reads the balance.",
-   "src": "d2_RunGildenkasseDialog.c:109"
+   "src": "d2_RunGildenkasseDialog.c:108"
   },
   {
    "from": "view",
    "to": "closed",
    "event": "right-click",
    "doc": "The player right clicks, which dismisses the dialog.",
-   "src": "d2_RunGildenkasseDialog.c:111"
+   "src": "d2_RunGildenkasseDialog.c:110"
   },
   {
    "from": "deposit",
    "to": "closed",
    "event": "right-click",
    "doc": "The player right clicks, which dismisses the dialog.",
-   "src": "d2_RunGildenkasseDialog.c:111"
+   "src": "d2_RunGildenkasseDialog.c:110"
   },
   {
    "from": "deposit",
@@ -144,7 +144,7 @@
     "cm_RequestMoveCredits"
    ],
    "doc": "The chosen amount is taken from the guild master and added to the treasury by network command.",
-   "src": "d2_RunGildenkasseDialog.c:123"
+   "src": "d2_RunGildenkasseDialog.c:122"
   },
   {
    "from": "deposit",
@@ -156,14 +156,14 @@
     "gm_CheckEntityStock"
    ],
    "doc": "The player holds less money than the chosen amount. gm_CheckEntityStock shows text 0x75 in a message box, nothing is paid and the dialog stays open.",
-   "src": "d2_RunGildenkasseDialog.c:118"
+   "src": "d2_RunGildenkasseDialog.c:117"
   },
   {
    "from": "deposit",
    "to": "closed",
    "event": "click-cancel",
    "doc": "The player presses the cancel button.",
-   "src": "d2_RunGildenkasseDialog.c:133"
+   "src": "d2_RunGildenkasseDialog.c:132"
   }
  ],
  "notes": [

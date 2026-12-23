@@ -339,7 +339,7 @@
         "flag = 0"
       ],
       "doc": "When a dynasty takes over the building, the character found for it loses its role byte +0x165 and stops running the business; for building classes 5 and 9 its +0x16c link is also cleared.",
-      "src": "spiel.c:3788"
+      "src": "spiel.c:3789"
     },
     {
       "from": "clear",
@@ -401,7 +401,7 @@
         "ch_AttachEntityGfxScript"
       ],
       "doc": "The player thrashes the idling assistant: the flag is cleared, a copy-entity request with code -5 goes out and the FRIEDHOF schlag gfx script is attached to him.",
-      "src": "he_DispatchEntityInteractReturn.c:18"
+      "src": "he_DispatchEntityInteractReturn.c:17"
     },
     {
       "from": "set",

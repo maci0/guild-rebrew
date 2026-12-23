@@ -182,7 +182,7 @@
         "ret = 0"
       ],
       "doc": "An office holder invokes the interrogation privilege.",
-      "src": "gm_HandleVerhoer.c:55"
+      "src": "gm_HandleVerhoer.c:53"
     },
     {
       "from": "done",
@@ -192,7 +192,7 @@
         "ret = 0"
       ],
       "doc": "The interrogation privilege is invoked again.",
-      "src": "gm_HandleVerhoer.c:55"
+      "src": "gm_HandleVerhoer.c:53"
     },
     {
       "from": "*",
@@ -202,7 +202,7 @@
         "used = 0"
       ],
       "doc": "A new round begins: the mask 0x3d31ffc7 on +0x1cc clears mask 0x40000, so the person may interrogate again.",
-      "src": "gm_RunRoundUpdate.c:106"
+      "src": "gm_RunRoundUpdate.c:113"
     },
     {
       "from": "entry",
@@ -213,7 +213,7 @@
       ],
       "returns": "0x20",
       "doc": "The AI person already interrogated someone this round; the request is refused.",
-      "src": "gm_HandleVerhoer.c:70"
+      "src": "gm_HandleVerhoer.c:68"
     },
     {
       "from": "entry",
@@ -224,7 +224,7 @@
       ],
       "returns": "0x20",
       "doc": "The AI person has fewer than 8 points and cannot afford it.",
-      "src": "gm_HandleVerhoer.c:73"
+      "src": "gm_HandleVerhoer.c:71"
     },
     {
       "from": "entry",
@@ -235,7 +235,7 @@
       ],
       "returns": "0x60",
       "doc": "The AI target does not exist or holds no office; 0x60 reports a bad target.",
-      "src": "gm_HandleVerhoer.c:77",
+      "src": "gm_HandleVerhoer.c:75",
       "calls": [
         "gm_LookupEntityRecordById"
       ]
@@ -249,7 +249,7 @@
       ],
       "returns": "0x40",
       "doc": "No office seat matches the target office class; 0x40 reports the failure.",
-      "src": "gm_HandleVerhoer.c:83",
+      "src": "gm_HandleVerhoer.c:81",
       "calls": [
         "amt_FindOfficeSlotByType"
       ]
@@ -273,7 +273,7 @@
       ],
       "returns": "0x10",
       "doc": "The AI person orders the interrogation: the office command removes the target from his seat, 8 points are paid and the round flag is set. A target of kind 6 or 7 is told by message 0x1e10.",
-      "src": "gm_HandleVerhoer.c:92"
+      "src": "gm_HandleVerhoer.c:90"
     },
     {
       "from": "entry",
@@ -287,7 +287,7 @@
       ],
       "returns": "0x81",
       "doc": "The player already interrogated someone this round; a message box says so.",
-      "src": "gm_HandleVerhoer.c:98"
+      "src": "gm_HandleVerhoer.c:96"
     },
     {
       "from": "entry",
@@ -296,7 +296,7 @@
         "d2_OpenTargetPicker"
       ],
       "doc": "The player is asked to choose whom to interrogate.",
-      "src": "gm_HandleVerhoer.c:103"
+      "src": "gm_HandleVerhoer.c:101"
     },
     {
       "from": "picker",
@@ -307,14 +307,14 @@
       ],
       "returns": "2",
       "doc": "No target was chosen; the privilege stays available.",
-      "src": "gm_HandleVerhoer.c:105"
+      "src": "gm_HandleVerhoer.c:103"
     },
     {
       "from": "picker",
       "to": "picked",
       "event": "pick-target",
       "doc": "A person was chosen; the game looks up the office seat.",
-      "src": "gm_HandleVerhoer.c:107"
+      "src": "gm_HandleVerhoer.c:105"
     },
     {
       "from": "picked",
@@ -325,7 +325,7 @@
       ],
       "returns": "0x40",
       "doc": "The chosen person holds no office that can be summoned.",
-      "src": "gm_HandleVerhoer.c:108",
+      "src": "gm_HandleVerhoer.c:106",
       "calls": [
         "amt_FindOfficeSlotByType"
       ]
@@ -343,7 +343,7 @@
         "d2_GetWindowListItem"
       ],
       "doc": "The confirmation form opens with the name of the target.",
-      "src": "gm_HandleVerhoer.c:110"
+      "src": "gm_HandleVerhoer.c:108"
     },
     {
       "from": "dialog",
@@ -369,14 +369,14 @@
       ],
       "returns": "0x91",
       "doc": "The player confirms and can afford it: the office command removes the target from his seat, 8 points are paid, the round flag is set and the game waits for the flag change before the dialog closes. A target of kind 6 or 7 gets message 0x1e10.",
-      "src": "gm_HandleVerhoer.c:128"
+      "src": "gm_HandleVerhoer.c:126"
     },
     {
       "from": "dialog",
       "to": "dialog",
       "event": "click-ok",
       "doc": "The player confirms but has fewer than 8 points; message 0x74 says so and the dialog stays open.",
-      "src": "gm_HandleVerhoer.c:120",
+      "src": "gm_HandleVerhoer.c:118",
       "guard": "!blocker_ok",
       "calls": [
         "d2_CheckActionBlocker",
@@ -392,7 +392,7 @@
       ],
       "returns": "2",
       "doc": "The player cancels; nothing is spent.",
-      "src": "gm_HandleVerhoer.c:134"
+      "src": "gm_HandleVerhoer.c:132"
     },
     {
       "from": "dialog",
@@ -403,7 +403,7 @@
       ],
       "returns": "2",
       "doc": "A right click dismisses the confirmation without ordering anything.",
-      "src": "gm_HandleVerhoer.c:138"
+      "src": "gm_HandleVerhoer.c:136"
     }
   ],
   "notes": [
@@ -411,6 +411,6 @@
     "The player branch looks the office up from the picked person without testing that the person holds an office.",
     "The source names the cost call gm_ModifyHealth, but the command changes the action points at +0x194, the field the AI branch tests against 8 first.",
     "gm_HandleVerhoerPrivilege tests flag 0x40000 at +0x1c8, while this function sets 0x40000 at +0x1cc. Both offsets are as written in the source.",
-    "The office command removes the target from his seat. gm_HandleVerhoer sends amt_SendOfficeCommand(seat, 0, 0, 3 or 0xff, 0xff) with no new holder and no setter. amt_ApplyOfficeAssignment (aemter.c:1003, GoldTL 0x004e8360 RELOC) then clears the seat's office from the holder's byte +0x166 or +0x169 (or bits 0x200, 0x400, 0x800 of +0x1cc for seats 0x23 to 0x25), sets the seat holder and setter to -1 and its state byte to 3 (before hour 14) or 0xff, with countdown 0 for state 3. The last argument 0xff makes the server skip amt_ValidateCommand (aemter.c:676)."
+    "The office command removes the target from his seat. gm_HandleVerhoer sends amt_SendOfficeCommand(seat, 0, 0, 3 or 0xff, 0xff) with no new holder and no setter. amt_ApplyOfficeAssignment (aemter.c:1000, GoldTL 0x004e8360 RELOC) then clears the seat's office from the holder's byte +0x166 or +0x169 (or bits 0x200, 0x400, 0x800 of +0x1cc for seats 0x23 to 0x25), sets the seat holder and setter to -1 and its state byte to 3 (before hour 14) or 0xff, with countdown 0 for state 3. The last argument 0xff makes the server skip amt_ValidateCommand (aemter.c:673)."
   ]
 }

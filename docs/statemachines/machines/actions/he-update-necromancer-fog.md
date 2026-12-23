@@ -84,4 +84,4 @@ stateDiagram-v2
 - action_state is written once (0) and never read by this handler; the working state is the script id in +0xb0.
 - When the stored id resolves to a script with a different tag or owner, +0xb0 is reset to -1 before reloading. When the id does not resolve at all, +0xb0 keeps the stale id until a load succeeds.
 - The source file carries an ADDRESS annotation for GOLDDETL only; functions.tsv lists GOLDTL 0x0057ae50 as RELOC.
-- Registered in he_RegisterFriedhofHandlers.c:49.
+- Registered in he_RegisterFriedhofHandlers.c:56.

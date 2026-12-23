@@ -282,5 +282,5 @@ stateDiagram-v2
 - The source of ls_LoadSavegame uses address named globals. g_623658 is read as the save format version in every gate, g_76f920 is the header buffer and g_76f924 its flag byte. ls_WaitAndLoadNetSave uses ls_SaveVersion in the same gates.
 - The loaders are opaque steps here. ls_LoadCharacter and ls_LoadActionsAndEvents (SIZE_MISMATCH), ls_LoadCommandQueue (NEAR_MATCHING) and ls_LoadRenderSlots (SIZE_MISMATCH, reached through ls_LoadTabAndWeatherState) were not used as evidence beyond their call sites.
 - On the short save path the file is closed twice when gm_RebuildLoadedReferences fails (ls_LoadSavegame.c:157, ls_LoadSavegame.c:161).
-- ls_LoadNetworkGame calls this function with a second argument 5 through a cast (ls_LoadNetworkGame.c:57). The function takes one parameter.
+- ls_LoadNetworkGame calls this function with a second argument 5 through a cast (ls_LoadNetworkGame.c:55). The function takes one parameter.
 - GOLD 0x0051c980 and GOLDDETL 0x0050abf0 build the same body, status RELOC.

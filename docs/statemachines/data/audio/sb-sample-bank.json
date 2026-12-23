@@ -229,7 +229,7 @@
         "ret = 0"
       ],
       "doc": "The handle is not in the list; nothing happens.",
-      "src": "sb_FindVoiceBySample.c:170"
+      "src": "sb_FindVoiceBySample.c:166"
     },
     {
       "from": "loaded",
@@ -240,7 +240,7 @@
         "ret = 1"
       ],
       "doc": "Without a sound effect driver release does nothing and reports 1.",
-      "src": "sb_FindVoiceBySample.c:152"
+      "src": "sb_FindVoiceBySample.c:148"
     },
     {
       "from": "loaded",
@@ -252,7 +252,7 @@
         "ret = 0"
       ],
       "doc": "Another user still holds the bank, so only the reference count drops.",
-      "src": "sb_FindVoiceBySample.c:172"
+      "src": "sb_FindVoiceBySample.c:168"
     },
     {
       "from": "loaded",
@@ -270,7 +270,7 @@
         "m_FreeTracked"
       ],
       "doc": "The last user lets go: the bank leaves the list, every voice attached to one of its loaded samples, playing or not, is ended with sb_StopVoice(voice, 0) and detached, all loaded sound data and the record are freed and MemUsed drops.",
-      "src": "sb_FindVoiceBySample.c:176"
+      "src": "sb_FindVoiceBySample.c:172"
     },
     {
       "from": "loaded",
@@ -287,7 +287,7 @@
         "m_FreeTracked"
       ],
       "doc": "At shutdown each bank is freed whatever its reference count, after stopping its voices and freeing its sound data; the list head is cleared.",
-      "src": "sb_FindVoiceBySample.c:241"
+      "src": "sb_FindVoiceBySample.c:237"
     },
     {
       "from": "loaded",

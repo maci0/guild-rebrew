@@ -124,7 +124,7 @@
         "ret = -4"
       ],
       "doc": "The tutorial is not running, so there is nothing to attach a popup to.",
-      "src": "d2_OpenTutorialMainDialog.c:25"
+      "src": "d2_OpenTutorialMainDialog.c:23"
     },
     {
       "from": "closed",
@@ -134,7 +134,7 @@
         "d2_CreateActionPopupSlot"
       ],
       "doc": "The tutorial asks for its explanation popup.",
-      "src": "d2_OpenTutorialMainDialog.c:30"
+      "src": "d2_OpenTutorialMainDialog.c:28"
     },
     {
       "from": "create",
@@ -144,7 +144,7 @@
         "ret = -1"
       ],
       "doc": "The popup could not be created. The script gets -1.",
-      "src": "d2_OpenTutorialMainDialog.c:33"
+      "src": "d2_OpenTutorialMainDialog.c:31"
     },
     {
       "from": "create",
@@ -159,7 +159,7 @@
         "d2_GetWindowListItem"
       ],
       "doc": "The popup is centered on screen and the continue button is added and remembered.",
-      "src": "d2_OpenTutorialMainDialog.c:42"
+      "src": "d2_OpenTutorialMainDialog.c:40"
     },
     {
       "from": "waiting",
@@ -169,7 +169,7 @@
         "ret = -4"
       ],
       "doc": "A popup is already shown. A second one is refused.",
-      "src": "d2_OpenTutorialMainDialog.c:28"
+      "src": "d2_OpenTutorialMainDialog.c:26"
     },
     {
       "from": "closed",

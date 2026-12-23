@@ -92,7 +92,7 @@
         "visits_left = visits_init",
         "evidence = 0"
       ],
-      "src": "he_InitDunkleEcke.c:39",
+      "src": "he_InitDunkleEcke.c:38",
       "doc": "A new evidence hunt starts with 5 to 8 planned building visits and no evidence."
     },
     {

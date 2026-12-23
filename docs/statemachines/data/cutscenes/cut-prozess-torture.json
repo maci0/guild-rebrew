@@ -238,7 +238,7 @@
       "from": "rounds-run",
       "to": "weigh",
       "event": "round",
-      "src": "cut_EvaluateTortureStep.c:36",
+      "src": "cut_EvaluateTortureStep.c:35",
       "doc": "The defendant suffers one more round."
     },
     {
@@ -249,7 +249,7 @@
         "total = (total + pain) * (lucky ? 3 : 4) / 4",
         "confessed = 1"
       ],
-      "src": "cut_EvaluateTortureStep.c:38",
+      "src": "cut_EvaluateTortureStep.c:37",
       "doc": "The pain is more than the defendant can bear in total."
     },
     {
@@ -260,7 +260,7 @@
         "total = total + limit",
         "confessed = 1"
       ],
-      "src": "cut_EvaluateTortureStep.c:46",
+      "src": "cut_EvaluateTortureStep.c:45",
       "doc": "This one round was too much for him."
     },
     {
@@ -271,7 +271,7 @@
         "total = total + pain",
         "round++"
       ],
-      "src": "cut_EvaluateTortureStep.c:54",
+      "src": "cut_EvaluateTortureStep.c:53",
       "doc": "He has survived all rounds without a word."
     },
     {
@@ -282,7 +282,7 @@
         "round++",
         "limit = limit * 4 / 5"
       ],
-      "src": "cut_EvaluateTortureStep.c:51",
+      "src": "cut_EvaluateTortureStep.c:50",
       "doc": "He grits his teeth, but the next round will be harder to bear."
     }
   ],

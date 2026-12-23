@@ -48,13 +48,13 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter |  | Formula playback | The spirit's voice is selected and the incantation starts. | `outcome = -1`<br>`close_requested = 0` | `d3snd_SelectVoiceCode` `d2_RunSeance` | `d2_RunSeanceTreasureDialog.c:62` |
-| 1 | Formula playback | ritual-done |  | Outcome roll | The game rolls for the spirit's appearance. This ritual has the hardest roll of the three. |  | `gv_CalcSeanceBonus` `gm_RandomFloat01` | `d2_RunSeanceTreasureDialog.c:64` |
-| 2 | Outcome roll | automatic | `roll_fail` | Result shown | The spirit does not come. The player gets nothing. | `outcome = 2` | `d2_LoadForm` `d3snd_QueueSound` `io_AppendText` | `d2_RunSeanceTreasureDialog.c:66` |
-| 3 | Outcome roll | automatic |  | Result shown | The spirit reveals a treasure worth a quarter of the player's wealth within fixed limits. The purpose of the 0x8e event message is not established here. gm_IncreaseEntityStat(local slot, 3). The money and the message are sent before the form is loaded. | `outcome = 0` | `gm_CalcPersonWealth` `cm_RequestMoveCredits` `cm_SendCopyEntityData` `gm_IncreaseEntityStat` `d2_LoadForm` `d3snd_QueueSound` `io_AppendText` | `d2_RunSeanceTreasureDialog.c:71` |
-| 4 | Result shown | right-click |  | Result shown | The player dismisses the result with the right mouse button. | `close_requested = 1` |  | `d2_RunSeanceTreasureDialog.c:107` |
-| 5 | Result shown | frame | `close_requested` | Closed | The close request takes effect: the form is removed and the caller continues. |  | `d2_DestroyForm` `evt_RequestScriptExit` | `d2_RunSeanceTreasureDialog.c:111` |
-| 6 | Result shown | frame |  | Result shown | Nothing was decided in this frame, so the dialog stays open. |  |  | `d2_RunSeanceTreasureDialog.c:110` |
+| 0 | Not running | enter |  | Formula playback | The spirit's voice is selected and the incantation starts. | `outcome = -1`<br>`close_requested = 0` | `d3snd_SelectVoiceCode` `d2_RunSeance` | `d2_RunSeanceTreasureDialog.c:59` |
+| 1 | Formula playback | ritual-done |  | Outcome roll | The game rolls for the spirit's appearance. This ritual has the hardest roll of the three. |  | `gv_CalcSeanceBonus` `gm_RandomFloat01` | `d2_RunSeanceTreasureDialog.c:61` |
+| 2 | Outcome roll | automatic | `roll_fail` | Result shown | The spirit does not come. The player gets nothing. | `outcome = 2` | `d2_LoadForm` `d3snd_QueueSound` `io_AppendText` | `d2_RunSeanceTreasureDialog.c:63` |
+| 3 | Outcome roll | automatic |  | Result shown | The spirit reveals a treasure worth a quarter of the player's wealth within fixed limits. The purpose of the 0x8e event message is not established here. gm_IncreaseEntityStat(local slot, 3). The money and the message are sent before the form is loaded. | `outcome = 0` | `gm_CalcPersonWealth` `cm_RequestMoveCredits` `cm_SendCopyEntityData` `gm_IncreaseEntityStat` `d2_LoadForm` `d3snd_QueueSound` `io_AppendText` | `d2_RunSeanceTreasureDialog.c:68` |
+| 4 | Result shown | right-click |  | Result shown | The player dismisses the result with the right mouse button. | `close_requested = 1` |  | `d2_RunSeanceTreasureDialog.c:104` |
+| 5 | Result shown | frame | `close_requested` | Closed | The close request takes effect: the form is removed and the caller continues. |  | `d2_DestroyForm` `evt_RequestScriptExit` | `d2_RunSeanceTreasureDialog.c:108` |
+| 6 | Result shown | frame |  | Result shown | Nothing was decided in this frame, so the dialog stays open. |  |  | `d2_RunSeanceTreasureDialog.c:107` |
 
 ## Events
 

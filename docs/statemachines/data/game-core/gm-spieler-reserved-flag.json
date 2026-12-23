@@ -93,21 +93,21 @@
         "reserved = 1"
       ],
       "doc": "The first suitable citizen in slot order is reserved and returned to the caller.",
-      "src": "sim.c:707"
+      "src": "sim.c:703"
     },
     {
       "from": "unreserved",
       "to": "unreserved",
       "event": "claim",
       "doc": "This citizen does not fit the job and is passed over.",
-      "src": "sim.c:671"
+      "src": "sim.c:667"
     },
     {
       "from": "reserved",
       "to": "reserved",
       "event": "claim",
       "doc": "A reserved citizen is never offered again.",
-      "src": "sim.c:672"
+      "src": "sim.c:668"
     },
     {
       "from": "reserved",
@@ -117,7 +117,7 @@
         "reserved = 0"
       ],
       "doc": "The citizen starts work and the reservation ends.",
-      "src": "command.c:7085"
+      "src": "command.c:7077"
     },
     {
       "from": "reserved",
@@ -127,19 +127,19 @@
         "reserved = 0"
       ],
       "doc": "The whole flag word is cleared.",
-      "src": "spiel.c:5809"
+      "src": "spiel.c:5810"
     },
     {
       "from": "unreserved",
       "to": "unreserved",
       "event": "employ",
       "doc": "Hiring a citizen that was not reserved leaves the flag clear.",
-      "src": "command.c:7085"
+      "src": "command.c:7077"
     }
   ],
   "notes": [
     "The client employ command cm_ClientExEmployWorker (GOLDTL 0x004cbde0, RELOC) was read in full. It clears the bit at cm_ClientExEmployWorker.c:134 on the citizen it employs. When the requested citizen no longer exists or already has a workplace (+0x16c set), it creates a new citizen through sim_CreateCitizen instead (lines 47-55) and clears the bit on that one, so the originally reserved citizen keeps bit 0x2000.",
     "No path that releases a reservation when the hire does not happen was found in spiel.c or sim.c.",
-    "sim_ClaimResident (sim.c:613) is the server shaped twin without a row in functions.tsv."
+    "sim_ClaimResident (sim.c:609) is the server shaped twin without a row in functions.tsv."
   ]
 }

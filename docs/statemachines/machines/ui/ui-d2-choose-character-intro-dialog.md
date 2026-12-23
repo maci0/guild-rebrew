@@ -49,12 +49,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not open | open |  | Options shown | The game calls the function, which starts this dialog. | `ret = 0` | `d2_LoadForm` `d2_CreateRadioGroup` | `d2_RunChooseCharacterIntroDialog.c:42` |
-| 1 | Options shown | click-accept |  | Returned 1 | The player confirms with the accept button. | `ret = 1` |  | `d2_RunChooseCharacterIntroDialog.c:59` |
-| 2 | Options shown | key-enter |  | Returned 1 | The player confirms with Enter. | `ret = 1` |  | `d2_RunChooseCharacterIntroDialog.c:59` |
-| 3 | Options shown | click-cancel |  | Returned 0 | The player presses the cancel button. |  |  | `d2_RunChooseCharacterIntroDialog.c:63` |
-| 4 | Options shown | key-esc |  | Returned -1 | The player presses Esc to leave the dialog. | `ret = -1` |  | `d2_RunChooseCharacterIntroDialog.c:54` |
-| 5 | Options shown | right-click |  | Returned -1 | The player right clicks, which dismisses the dialog. | `ret = -1` |  | `d2_RunChooseCharacterIntroDialog.c:54` |
+| 0 | Not open | open |  | Options shown | The game calls the function, which starts this dialog. | `ret = 0` | `d2_LoadForm` `d2_CreateRadioGroup` | `d2_RunChooseCharacterIntroDialog.c:41` |
+| 1 | Options shown | click-accept |  | Returned 1 | The player confirms with the accept button. | `ret = 1` |  | `d2_RunChooseCharacterIntroDialog.c:58` |
+| 2 | Options shown | key-enter |  | Returned 1 | The player confirms with Enter. | `ret = 1` |  | `d2_RunChooseCharacterIntroDialog.c:58` |
+| 3 | Options shown | click-cancel |  | Returned 0 | The player presses the cancel button. |  |  | `d2_RunChooseCharacterIntroDialog.c:62` |
+| 4 | Options shown | key-esc |  | Returned -1 | The player presses Esc to leave the dialog. | `ret = -1` |  | `d2_RunChooseCharacterIntroDialog.c:53` |
+| 5 | Options shown | right-click |  | Returned -1 | The player right clicks, which dismisses the dialog. | `ret = -1` |  | `d2_RunChooseCharacterIntroDialog.c:53` |
 
 ## Events
 

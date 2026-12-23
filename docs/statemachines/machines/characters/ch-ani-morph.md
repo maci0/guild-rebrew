@@ -68,20 +68,20 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Clip playing | check | `cur_finished && !anim_event` | No clip | The clip played to its end, so the character keeps the clip's final position and the clip is removed. |  | `d3_ApplyAnimDelta` `d3_RemoveObjectAnimation` | `ch_CheckAniMorph.c:57` |
-| 1 | Clip playing | check |  | Clip playing | The character goes on with the movement it is making, because the clip has not ended. |  |  | `ch_CheckAniMorph.c:135` |
-| 2 | Clip playing, next stream pending | check | `cur_finished && !anim_event && attach_ok` | Clip playing | The ended clip is removed and the pending stream attached in the same call, without a morph. |  | `d3_RemoveObjectAnimation` `d3_LoadAnimStream` `d3_AttachAnimationToContext` | `ch_CheckAniMorph.c:153` |
-| 3 | Clip playing, next stream pending | check | `cur_finished && !anim_event` | No clip | The clip ended on its own before the waiting animation took over, so the slots are cleared. |  | `d3_RemoveObjectAnimation` | `ch_CheckAniMorph.c:171` |
-| 4 | Clip playing, next stream pending | check | `morph_ok` | Morph running toward the pending stream | Morph length: half of the summed remaining time of the old clip and start time of the new one. |  | `d3_CreateMorphAnimation` `d3_AttachAnimationToContext` `d3_ApplyAnimDelta` `d3_RemoveObjectAnimation` | `ch_CheckAniMorph.c:91` |
-| 5 | Clip playing, next stream pending | check |  | Pending stream waits for attach | The playing clip is cut off so that the waiting animation can start. |  | `d3_RemoveObjectAnimation` | `ch_CheckAniMorph.c:119` |
-| 6 | Morph running toward the pending stream | check | `morph_finished && attach_ok` | Clip playing | The new clip starts at the stream's start frame (+0x150) when that is not -1. |  | `d3_RemoveObjectAnimation` `d3_ReleaseAnim` `d3_AttachAnimationToContext` `d3_UpdateObjectAnimPose` | `ch_CheckAniMorph.c:67` |
-| 7 | Morph running toward the pending stream | check | `morph_finished` | No clip | The blend finished and the blend clip is released. |  | `d3_RemoveObjectAnimation` `d3_ReleaseAnim` | `ch_CheckAniMorph.c:171` |
-| 8 | Morph running toward the pending stream | check |  | Morph running toward the pending stream | The blend toward the waiting animation is still running. |  |  | `ch_CheckAniMorph.c:76` |
-| 9 | Pending stream waits for attach | check | `attach_ok` | Clip playing | The waiting animation is attached and becomes the playing clip. |  | `d3_LoadAnimStream` `d3_AttachAnimationToContext` | `ch_CheckAniMorph.c:153` |
-| 10 | Pending stream waits for attach | check |  | No clip | The waiting animation could not be attached, so the character ends up without a clip. |  |  | `ch_CheckAniMorph.c:171` |
-| 11 | Morph to standing pose | check | `morph_finished` | No clip | The blend to the standing pose finished and the character is at rest. |  | `d3_RemoveObjectAnimation` `d3_ReleaseAnim` | `ch_CheckAniMorph.c:67` |
-| 12 | Morph to standing pose | check |  | Morph to standing pose | The blend to the standing pose is still running. |  |  | `ch_CheckAniMorph.c:76` |
-| 13 | No clip | check |  | No clip | Nothing plays and nothing waits, so the check has nothing to do. |  |  | `ch_CheckAniMorph.c:135` |
+| 0 | Clip playing | check | `cur_finished && !anim_event` | No clip | The clip played to its end, so the character keeps the clip's final position and the clip is removed. |  | `d3_ApplyAnimDelta` `d3_RemoveObjectAnimation` | `ch_CheckAniMorph.c:53` |
+| 1 | Clip playing | check |  | Clip playing | The character goes on with the movement it is making, because the clip has not ended. |  |  | `ch_CheckAniMorph.c:131` |
+| 2 | Clip playing, next stream pending | check | `cur_finished && !anim_event && attach_ok` | Clip playing | The ended clip is removed and the pending stream attached in the same call, without a morph. |  | `d3_RemoveObjectAnimation` `d3_LoadAnimStream` `d3_AttachAnimationToContext` | `ch_CheckAniMorph.c:149` |
+| 3 | Clip playing, next stream pending | check | `cur_finished && !anim_event` | No clip | The clip ended on its own before the waiting animation took over, so the slots are cleared. |  | `d3_RemoveObjectAnimation` | `ch_CheckAniMorph.c:167` |
+| 4 | Clip playing, next stream pending | check | `morph_ok` | Morph running toward the pending stream | Morph length: half of the summed remaining time of the old clip and start time of the new one. |  | `d3_CreateMorphAnimation` `d3_AttachAnimationToContext` `d3_ApplyAnimDelta` `d3_RemoveObjectAnimation` | `ch_CheckAniMorph.c:87` |
+| 5 | Clip playing, next stream pending | check |  | Pending stream waits for attach | The playing clip is cut off so that the waiting animation can start. |  | `d3_RemoveObjectAnimation` | `ch_CheckAniMorph.c:115` |
+| 6 | Morph running toward the pending stream | check | `morph_finished && attach_ok` | Clip playing | The new clip starts at the stream's start frame (+0x150) when that is not -1. |  | `d3_RemoveObjectAnimation` `d3_ReleaseAnim` `d3_AttachAnimationToContext` `d3_UpdateObjectAnimPose` | `ch_CheckAniMorph.c:63` |
+| 7 | Morph running toward the pending stream | check | `morph_finished` | No clip | The blend finished and the blend clip is released. |  | `d3_RemoveObjectAnimation` `d3_ReleaseAnim` | `ch_CheckAniMorph.c:167` |
+| 8 | Morph running toward the pending stream | check |  | Morph running toward the pending stream | The blend toward the waiting animation is still running. |  |  | `ch_CheckAniMorph.c:72` |
+| 9 | Pending stream waits for attach | check | `attach_ok` | Clip playing | The waiting animation is attached and becomes the playing clip. |  | `d3_LoadAnimStream` `d3_AttachAnimationToContext` | `ch_CheckAniMorph.c:149` |
+| 10 | Pending stream waits for attach | check |  | No clip | The waiting animation could not be attached, so the character ends up without a clip. |  |  | `ch_CheckAniMorph.c:167` |
+| 11 | Morph to standing pose | check | `morph_finished` | No clip | The blend to the standing pose finished and the character is at rest. |  | `d3_RemoveObjectAnimation` `d3_ReleaseAnim` | `ch_CheckAniMorph.c:63` |
+| 12 | Morph to standing pose | check |  | Morph to standing pose | The blend to the standing pose is still running. |  |  | `ch_CheckAniMorph.c:72` |
+| 13 | No clip | check |  | No clip | Nothing plays and nothing waits, so the check has nothing to do. |  |  | `ch_CheckAniMorph.c:131` |
 | 14 | No clip | queue-anim |  | Pending stream waits for attach | An animation is queued for a character that plays nothing. |  |  | `ch_LoadCharacterMotion.c:33` |
 | 15 | Clip playing | queue-anim |  | Clip playing, next stream pending | An animation is queued while another clip still plays. |  |  | `ch_LoadCharacterMotion.c:33` |
 | 16 | Morph to standing pose | queue-anim |  | Morph running toward the pending stream | An animation is queued while the character blends back to standing. |  |  | `ch_LoadCharacterMotion.c:33` |
@@ -129,7 +129,7 @@ stateDiagram-v2
 
 - ch_CheckAniMorph is RELOC for GOLD (1082 bytes) and GOLDDETL (1085 bytes) and SIZE_MISMATCH for GOLDTL (1085 bytes). The GOLDDETL body is the evidence.
 - The morph clip is named morph_<character pointer>. ch_FinishAni does nothing when a clip of that name already exists (ch_character_motions.c:37).
-- The pending stream layer depends on byte +0x84: 1 selects layer 0x18, anything else 0x08; values of 1 or more are also used as attach mode (ch_CheckAniMorph.c:141).
+- The pending stream layer depends on byte +0x84: 1 selects layer 0x18, anything else 0x08; values of 1 or more are also used as attach mode (ch_CheckAniMorph.c:137).
 - ch_StartLoopingAnimation attaches a clip into the seat slot (+0x74) and clears +0x70 (ch_StartLoopingAnimation.c:11). The seat slot is not part of this machine.
 - ch_AttachAni loads walking and cart pulling streams as looping; GOLD reads the attach frame from 0x5f12a0.
-- ch_LoadCharacterMotion (ch_LoadCharacterMotion.c:21-42) is the writer of +0x80 and +0x84. ch_BuildWalkPath (GOLDTL 0x004094c0, ch_BuildWalkPath.c:63-73) releases the morph and clears +0x70, +0x7c and +0x80 like the walk start; it is not modelled as a separate event.
+- ch_LoadCharacterMotion (ch_LoadCharacterMotion.c:21-42) is the writer of +0x80 and +0x84. ch_BuildWalkPath (GOLDTL 0x004094c0, ch_BuildWalkPath.c:58-68) releases the morph and clears +0x70, +0x7c and +0x80 like the walk start; it is not modelled as a separate event.

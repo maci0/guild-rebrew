@@ -92,14 +92,14 @@
         "d2_RunSoeldnerbuchDialog"
       ],
       "doc": "The player clicked ob_SOELDNERBUCH (mercenary book) while it is offered, so the game opens d2_RunSoeldnerbuchDialog on top of the room view.",
-      "src": "d2_RunWacheInteriorHud.c:31"
+      "src": "d2_RunWacheInteriorHud.c:29"
     },
     {
       "from": "in-soeldner",
       "to": "idle",
       "event": "returned",
       "doc": "That screen has closed and the room hotspots react to clicks again.",
-      "src": "d2_RunWacheInteriorHud.c:31"
+      "src": "d2_RunWacheInteriorHud.c:29"
     },
     {
       "from": "idle",
@@ -114,21 +114,21 @@
         "d2_RunEquipmentDialog"
       ],
       "doc": "The player clicked ub_STAENDER_WAFFEN (weapon rack) while it is offered, so the game opens d2_RunEquipmentDialog on top of the room view.",
-      "src": "d2_RunWacheInteriorHud.c:34"
+      "src": "d2_RunWacheInteriorHud.c:32"
     },
     {
       "from": "in-waffen",
       "to": "idle",
       "event": "returned",
       "doc": "That screen has closed and the room hotspots react to clicks again.",
-      "src": "d2_RunWacheInteriorHud.c:34"
+      "src": "d2_RunWacheInteriorHud.c:32"
     },
     {
       "from": "idle",
       "to": "closed",
       "event": "exit",
       "doc": "The frame loop reports that the room view is finished, for example because the player walked out or another screen took over.",
-      "src": "d2_RunWacheInteriorHud.c:24"
+      "src": "d2_RunWacheInteriorHud.c:22"
     }
   ],
   "notes": [

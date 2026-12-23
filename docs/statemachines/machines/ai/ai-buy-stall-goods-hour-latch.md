@@ -40,11 +40,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Bit clear | call | `done` | Bit clear | The master is done for this round; the latch is not touched. | `ran = 0` |  | `ai_BuyStallGoods.c:68` |
-| 1 | Bit set | call | `done` | Bit set | The master is done for this round; the latch is not touched. | `ran = 0` |  | `ai_BuyStallGoods.c:68` |
-| 2 | any state | call | `hour != 7 && hour != 0xc && hour != 0x12` | Bit clear | Outside 07:00, 12:00 and 18:00 the latch is released. | `ran = 0` |  | `ai_BuyStallGoods.c:72` |
-| 3 | Bit set | call |  | Bit set | The check already ran in this hour. | `ran = 0` |  | `ai_BuyStallGoods.c:75` |
-| 4 | Bit clear | call |  | Bit set | The first call in a purchase hour runs the check and sets the latch. | `ran = 1` |  | `ai_BuyStallGoods.c:79` |
+| 0 | Bit clear | call | `done` | Bit clear | The master is done for this round; the latch is not touched. | `ran = 0` |  | `ai_BuyStallGoods.c:66` |
+| 1 | Bit set | call | `done` | Bit set | The master is done for this round; the latch is not touched. | `ran = 0` |  | `ai_BuyStallGoods.c:66` |
+| 2 | any state | call | `hour != 7 && hour != 0xc && hour != 0x12` | Bit clear | Outside 07:00, 12:00 and 18:00 the latch is released. | `ran = 0` |  | `ai_BuyStallGoods.c:70` |
+| 3 | Bit set | call |  | Bit set | The check already ran in this hour. | `ran = 0` |  | `ai_BuyStallGoods.c:73` |
+| 4 | Bit clear | call |  | Bit set | The first call in a purchase hour runs the check and sets the latch. | `ran = 1` |  | `ai_BuyStallGoods.c:77` |
 
 ## Events
 

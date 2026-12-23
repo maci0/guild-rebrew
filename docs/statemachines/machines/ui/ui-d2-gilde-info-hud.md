@@ -52,14 +52,14 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | open |  | Menu loop | The game calls the function, which starts this dialog. |  | `d2_ClearStatusTextSlots` | `d2_RunGildeInfoHud.c:23` |
-| 1 | Menu loop | click-info |  | d2_RunDiebesgildeInfoDialog | The player clicks this contact in the room and its dialog opens. |  | `d2_RunDiebesgildeInfoDialog` | `d2_RunGildeInfoHud.c:35` |
-| 2 | Menu loop | click-meisterbrief |  | d2_OpenMeisterbriefDialog | The player clicks this contact in the room and its dialog opens. |  | `d2_OpenMeisterbriefDialog` | `d2_RunGildeInfoHud.c:29` |
-| 3 | Menu loop | click-personalbuch |  | d2_ShowPersonalbuch | The player clicks this contact in the room and its dialog opens. |  | `d2_ShowPersonalbuch` | `d2_RunGildeInfoHud.c:32` |
-| 4 | d2_RunDiebesgildeInfoDialog | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunGildeInfoHud.c:23` |
-| 5 | d2_OpenMeisterbriefDialog | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunGildeInfoHud.c:23` |
-| 6 | d2_ShowPersonalbuch | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunGildeInfoHud.c:23` |
-| 7 | Menu loop | leave |  | Loop ended | The frame loop ends, for example because the player left the room. |  |  | `d2_RunGildeInfoHud.c:23` |
+| 0 | Not running | open |  | Menu loop | The game calls the function, which starts this dialog. |  | `d2_ClearStatusTextSlots` | `d2_RunGildeInfoHud.c:20` |
+| 1 | Menu loop | click-info |  | d2_RunDiebesgildeInfoDialog | The player clicks this contact in the room and its dialog opens. |  | `d2_RunDiebesgildeInfoDialog` | `d2_RunGildeInfoHud.c:32` |
+| 2 | Menu loop | click-meisterbrief |  | d2_OpenMeisterbriefDialog | The player clicks this contact in the room and its dialog opens. |  | `d2_OpenMeisterbriefDialog` | `d2_RunGildeInfoHud.c:26` |
+| 3 | Menu loop | click-personalbuch |  | d2_ShowPersonalbuch | The player clicks this contact in the room and its dialog opens. |  | `d2_ShowPersonalbuch` | `d2_RunGildeInfoHud.c:29` |
+| 4 | d2_RunDiebesgildeInfoDialog | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunGildeInfoHud.c:20` |
+| 5 | d2_OpenMeisterbriefDialog | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunGildeInfoHud.c:20` |
+| 6 | d2_ShowPersonalbuch | sub-closed |  | Menu loop | The nested dialog has ended and the menu reacts to clicks again. |  |  | `d2_RunGildeInfoHud.c:20` |
+| 7 | Menu loop | leave |  | Loop ended | The frame loop ends, for example because the player left the room. |  |  | `d2_RunGildeInfoHud.c:20` |
 
 ## Events
 

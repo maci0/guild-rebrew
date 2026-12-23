@@ -150,7 +150,7 @@
         "result = 0"
       ],
       "doc": "An office holder starts Frieden stiften (making peace between two persons).",
-      "src": "gm_HandleFriedenStiften.c:41"
+      "src": "gm_HandleFriedenStiften.c:40"
     },
     {
       "from": "branch",
@@ -160,7 +160,7 @@
         "ret = 0x20"
       ],
       "doc": "The AI person has fewer than the 3 action points needed. The AI person cannot afford the action. Code 0x20 reports that to the AI caller; the exact meaning of the bit was not established.",
-      "src": "gm_HandleFriedenStiften.c:58"
+      "src": "gm_HandleFriedenStiften.c:57"
     },
     {
       "from": "branch",
@@ -170,7 +170,7 @@
         "ret = 0x60"
       ],
       "doc": "The first person to reconcile no longer exists. The AI sent a request the action cannot carry out. Code 0x60 reports the rejection to the AI caller; the meaning of its two bits was not established.",
-      "src": "gm_HandleFriedenStiften.c:62"
+      "src": "gm_HandleFriedenStiften.c:61"
     },
     {
       "from": "branch",
@@ -180,7 +180,7 @@
         "ret = 0x60"
       ],
       "doc": "The second person to reconcile no longer exists. The AI sent a request the action cannot carry out. Code 0x60 reports the rejection to the AI caller; the meaning of its two bits was not established.",
-      "src": "gm_HandleFriedenStiften.c:66"
+      "src": "gm_HandleFriedenStiften.c:65"
     },
     {
       "from": "branch",
@@ -196,7 +196,7 @@
         "he_PostEntityMessage"
       ],
       "doc": "The AI person reconciles the two: each gains favor toward the other, and each of them who belongs to a player (kind 6 or 7) gets message 0x1de8. Code 0x10 tells the AI caller the action was carried out.",
-      "src": "gm_HandleFriedenStiften.c:69"
+      "src": "gm_HandleFriedenStiften.c:68"
     },
     {
       "from": "branch",
@@ -205,7 +205,7 @@
         "d2_OpenTargetPicker"
       ],
       "doc": "The player is asked for the first person.",
-      "src": "gm_HandleFriedenStiften.c:88"
+      "src": "gm_HandleFriedenStiften.c:87"
     },
     {
       "from": "pick1",
@@ -215,7 +215,7 @@
         "ret = 0"
       ],
       "doc": "The player left the first picker. Nothing is spent.",
-      "src": "gm_HandleFriedenStiften.c:89"
+      "src": "gm_HandleFriedenStiften.c:88"
     },
     {
       "from": "pick1",
@@ -225,7 +225,7 @@
         "d2_OpenTargetPicker"
       ],
       "doc": "The first person is chosen. The picker opens again for the second.",
-      "src": "gm_HandleFriedenStiften.c:93"
+      "src": "gm_HandleFriedenStiften.c:92"
     },
     {
       "from": "pick2",
@@ -235,7 +235,7 @@
         "ret = 0"
       ],
       "doc": "The player left the second picker. Nothing is spent.",
-      "src": "gm_HandleFriedenStiften.c:94"
+      "src": "gm_HandleFriedenStiften.c:93"
     },
     {
       "from": "pick2",
@@ -245,7 +245,7 @@
         "d2_LoadForm"
       ],
       "doc": "Both persons are chosen. The player sees a confirmation form.",
-      "src": "gm_HandleFriedenStiften.c:97"
+      "src": "gm_HandleFriedenStiften.c:96"
     },
     {
       "from": "dialog",
@@ -263,21 +263,21 @@
         "he_PostEntityMessage"
       ],
       "doc": "The player confirms: 3 points are spent, the two persons gain favor toward each other, a box reports the result, and each reconciled person who belongs to a player (kind 6 or 7) gets message 0x1de8.",
-      "src": "gm_HandleFriedenStiften.c:107"
+      "src": "gm_HandleFriedenStiften.c:106"
     },
     {
       "from": "dialog",
       "to": "closed",
       "event": "cancel",
       "doc": "The player backs out with the cancel button. Nothing is spent.",
-      "src": "gm_HandleFriedenStiften.c:128"
+      "src": "gm_HandleFriedenStiften.c:127"
     },
     {
       "from": "dialog",
       "to": "closed",
       "event": "right-click",
       "doc": "A right click closes the dialog like cancel. Nothing is spent.",
-      "src": "gm_HandleFriedenStiften.c:132"
+      "src": "gm_HandleFriedenStiften.c:131"
     },
     {
       "from": "closed",
@@ -289,7 +289,7 @@
         "d2_DestroyForm"
       ],
       "doc": "The form is removed and the privilege handler learns whether the action was carried out.",
-      "src": "gm_HandleFriedenStiften.c:136"
+      "src": "gm_HandleFriedenStiften.c:135"
     }
   ],
   "notes": [

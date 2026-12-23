@@ -56,16 +56,16 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | call | `!listen_valid` | Nothing accepted | Without a listen socket the server cannot take players, so the call gives up at once. | `ret = -1` |  | `server.c:1019` |
-| 1 | Idle | call |  | Find free slot | The search for a free player seat starts. |  |  | `server.c:1023` |
-| 2 | Find free slot | automatic | `free_index < 8` | accept() | A free seat exists and the new player will get it. | `slot = free_index` |  | `server.c:1035` |
-| 3 | Find free slot | automatic |  | No more slots | All eight seats are taken, so the server falls back to the spare slot used to turn clients away. |  | `LogMessageInternal` | `server.c:1041` |
-| 4 | No more slots | automatic | `overflow_busy` | Nothing accepted | The spare slot is still busy with an earlier refused client, so this client must wait. | `ret = -1` |  | `server.c:1042` |
-| 5 | No more slots | automatic |  | accept() | The spare slot is free and takes the client so that it can be answered and dropped. | `slot = 8` |  | `server.c:1045` |
-| 6 | accept() | automatic | `!accept_ok` | Nothing accepted | No client was waiting to connect. | `ret = -1`<br>`slot = -1` |  | `server.c:1050` |
-| 7 | accept() | automatic |  | Initialize slot | A client connected and its socket buffers are sized. |  | `accept` `setsockopt` | `server.c:1054` |
-| 8 | Initialize slot | automatic | `slot == 0` | Connection accepted | Slot index 0 becomes the host. | `flags = 0x2103 \| 0x400`<br>`ret = 1` | `GetTickCount` `sprintf` `LogMessageInternal` | `server.c:1071` |
-| 9 | Initialize slot | automatic |  | Connection accepted | A normal player seat is prepared and waits for the client's hello. | `flags = 0x2103`<br>`ret = 1` | `GetTickCount` `sprintf` `LogMessageInternal` | `server.c:1066` |
+| 0 | Idle | call | `!listen_valid` | Nothing accepted | Without a listen socket the server cannot take players, so the call gives up at once. | `ret = -1` |  | `server.c:1018` |
+| 1 | Idle | call |  | Find free slot | The search for a free player seat starts. |  |  | `server.c:1022` |
+| 2 | Find free slot | automatic | `free_index < 8` | accept() | A free seat exists and the new player will get it. | `slot = free_index` |  | `server.c:1034` |
+| 3 | Find free slot | automatic |  | No more slots | All eight seats are taken, so the server falls back to the spare slot used to turn clients away. |  | `LogMessageInternal` | `server.c:1040` |
+| 4 | No more slots | automatic | `overflow_busy` | Nothing accepted | The spare slot is still busy with an earlier refused client, so this client must wait. | `ret = -1` |  | `server.c:1041` |
+| 5 | No more slots | automatic |  | accept() | The spare slot is free and takes the client so that it can be answered and dropped. | `slot = 8` |  | `server.c:1044` |
+| 6 | accept() | automatic | `!accept_ok` | Nothing accepted | No client was waiting to connect. | `ret = -1`<br>`slot = -1` |  | `server.c:1049` |
+| 7 | accept() | automatic |  | Initialize slot | A client connected and its socket buffers are sized. |  | `accept` `setsockopt` | `server.c:1053` |
+| 8 | Initialize slot | automatic | `slot == 0` | Connection accepted | Slot index 0 becomes the host. | `flags = 0x2103 \| 0x400`<br>`ret = 1` | `GetTickCount` `sprintf` `LogMessageInternal` | `server.c:1070` |
+| 9 | Initialize slot | automatic |  | Connection accepted | A normal player seat is prepared and waits for the client's hello. | `flags = 0x2103`<br>`ret = 1` | `GetTickCount` `sprintf` `LogMessageInternal` | `server.c:1065` |
 
 ## Events
 

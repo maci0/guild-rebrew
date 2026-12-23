@@ -37,9 +37,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Deal active | round | `countdown - 1 == 0` | Deal expired | The deal's last round is over. Its id field is zeroed, which marks the offer as gone. | `countdown--` |  | `he_TickEventDeals.c:24` |
-| 1 | Deal active | round |  | Deal active | A round passes and the deal offer stays valid for one round less. | `countdown--` |  | `he_TickEventDeals.c:23` |
-| 2 | Deal expired | round | `countdown > -128` | Deal expired | The byte keeps counting down below zero; nothing is cleared. | `countdown--` |  | `he_TickEventDeals.c:23` |
+| 0 | Deal active | round | `countdown - 1 == 0` | Deal expired | The deal's last round is over. Its id field is zeroed, which marks the offer as gone. | `countdown--` |  | `he_TickEventDeals.c:18` |
+| 1 | Deal active | round |  | Deal active | A round passes and the deal offer stays valid for one round less. | `countdown--` |  | `he_TickEventDeals.c:17` |
+| 2 | Deal expired | round | `countdown > -128` | Deal expired | The byte keeps counting down below zero; nothing is cleared. | `countdown--` |  | `he_TickEventDeals.c:17` |
 
 ## Events
 
@@ -57,7 +57,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_TickEventDeals` | C source | EXACT | GOLDTL `0x00546ed0` | [`he_TickEventDeals.c`](../../../../src/Develop/DieGildeAddOn/game/he_TickEventDeals.c) |
+| `he_TickEventDeals` | C source | RELOC | GOLDTL `0x00546ed0` | [`he_TickEventDeals.c`](../../../../src/Develop/DieGildeAddOn/game/he_TickEventDeals.c) |
 
 ## Notes
 

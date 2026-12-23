@@ -174,7 +174,7 @@
       "actions": [
         "ticks = 0"
       ],
-      "src": "he_StepTransportEntry.c:226",
+      "src": "he_StepTransportEntry.c:204",
       "doc": "The walk into a building was restarted, so the tick count starts over."
     },
     {
@@ -184,7 +184,7 @@
       "actions": [
         "ticks = 0"
       ],
-      "src": "he_StepTransportEntry.c:226",
+      "src": "he_StepTransportEntry.c:204",
       "doc": "The walk into a building was restarted, so the tick count starts over."
     },
     {
@@ -194,7 +194,7 @@
       "actions": [
         "ticks = 0"
       ],
-      "src": "he_StepTransportEntry.c:226",
+      "src": "he_StepTransportEntry.c:204",
       "doc": "The walk into a building was restarted, so the tick count starts over."
     }
   ],

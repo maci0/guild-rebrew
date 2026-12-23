@@ -52,9 +52,9 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Empty | open |  | Registered | First entry whose function is 0. Period stored, pause flag cleared. | `ret = 1` |  | `tb_OpenFunction.c:19` |
-| 1 | Registered | open | `table_full` | Registered | With no empty entry the search index ends at 32, the error test i > 32 is false and entry 31 is overwritten. | `ret = 1` |  | `tb_OpenFunction.c:18` |
-| 2 | Registered, paused | open | `table_full` | Registered | Same overflow case for a paused entry: the new routine replaces it and runs unpaused. | `ret = 1` |  | `tb_OpenFunction.c:21` |
+| 0 | Empty | open |  | Registered | First entry whose function is 0. Period stored, pause flag cleared. | `ret = 1` |  | `tb_OpenFunction.c:18` |
+| 1 | Registered | open | `table_full` | Registered | With no empty entry the search index ends at 32, the error test i > 32 is false and entry 31 is overwritten. | `ret = 1` |  | `tb_OpenFunction.c:17` |
+| 2 | Registered, paused | open | `table_full` | Registered | Same overflow case for a paused entry: the new routine replaces it and runs unpaused. | `ret = 1` |  | `tb_OpenFunction.c:20` |
 | 3 | Registered | close |  | Empty | Only the function pointer is cleared. | `ret = 1` |  | `tb_CloseFunction.c:14` |
 | 4 | Registered, paused | close |  | Empty | A paused routine is removed from the table. | `ret = 1` |  | `tb_CloseFunction.c:14` |
 | 5 | Empty | close |  | Empty | The routine to stop was not registered, so nothing changes. | `ret = 0` |  | `tb_CloseFunction.c:18` |
@@ -101,7 +101,7 @@ stateDiagram-v2
 
 ## Notes
 
-- The message "tb_OpenFunction: Too many TimeBaseProcs" cannot be reached: the loop stops at i == 32 and the test is i > 32 (tb_OpenFunction.c:12 to tb_OpenFunction.c:14).
+- The message "tb_OpenFunction: Too many TimeBaseProcs" cannot be reached: the loop stops at i == 32 and the test is i > 32 (tb_OpenFunction.c:11 to tb_OpenFunction.c:13).
 - tb_CloseFunction leaves the pause flag as it is. tb_OpenFunction clears it when the entry is reused.
 - tb_OpenFunction.c carries only a GOLDDETL address annotation. functions.tsv lists the GOLDTL copy at 0x0042de90 with status RELOC.
 - tb_CloseFunction.c and tb_SetCallbackPaused.c live under DieGildeAddOn/game and are used here because they write the same table.

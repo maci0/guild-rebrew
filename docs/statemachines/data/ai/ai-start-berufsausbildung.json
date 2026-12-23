@@ -157,7 +157,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartBerufsausbildung.c:19",
+      "src": "ai_StartBerufsausbildung.c:18",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -167,7 +167,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartBerufsausbildung.c:19",
+      "src": "ai_StartBerufsausbildung.c:18",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -177,7 +177,7 @@
       "actions": [
         "ret = 0"
       ],
-      "src": "ai_StartBerufsausbildung.c:19",
+      "src": "ai_StartBerufsausbildung.c:18",
       "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
     },
     {
@@ -185,13 +185,13 @@
       "to": "rejected",
       "guard": "pending != 0 || busy != 0",
       "returns": "0",
-      "src": "ai_StartBerufsausbildung.c:30",
+      "src": "ai_StartBerufsausbildung.c:29",
       "doc": "Only the top-level decision loop may start this method. A nested request from another method is refused."
     },
     {
       "from": "c-top",
       "to": "c-spouse",
-      "src": "ai_StartBerufsausbildung.c:30",
+      "src": "ai_StartBerufsausbildung.c:29",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -203,7 +203,7 @@
         "gm_IsNpcEntityState"
       ],
       "returns": "0",
-      "src": "ai_StartBerufsausbildung.c:39",
+      "src": "ai_StartBerufsausbildung.c:38",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -213,7 +213,7 @@
         "gm_LookupEntityRecordById",
         "gm_IsNpcEntityState"
       ],
-      "src": "ai_StartBerufsausbildung.c:39",
+      "src": "ai_StartBerufsausbildung.c:38",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -225,7 +225,7 @@
         "he_StartHandlungSearch"
       ],
       "returns": "0",
-      "src": "ai_StartBerufsausbildung.c:68",
+      "src": "ai_StartBerufsausbildung.c:67",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -235,7 +235,7 @@
         "gm_LookupEntityRecordById",
         "he_StartHandlungSearch"
       ],
-      "src": "ai_StartBerufsausbildung.c:68",
+      "src": "ai_StartBerufsausbildung.c:67",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -247,7 +247,7 @@
         "gm_GetSeasonTreasury"
       ],
       "returns": "0",
-      "src": "ai_StartBerufsausbildung.c:72",
+      "src": "ai_StartBerufsausbildung.c:71",
       "doc": "This test fails, so the action is not available to the actor this turn."
     },
     {
@@ -258,7 +258,7 @@
         "gm_CalcPersonWealth",
         "gm_GetSeasonTreasury"
       ],
-      "src": "ai_StartBerufsausbildung.c:75",
+      "src": "ai_StartBerufsausbildung.c:74",
       "doc": "This test is passed and the evaluation moves on to the next question."
     },
     {
@@ -276,7 +276,7 @@
       ],
       "returns": "0x3a",
       "doc": "Probes 16 slots at table entry +0x74 from a random start for a nonzero index with a zero byte; keeps the random 1..15 value when none is found.",
-      "src": "ai_StartBerufsausbildung.c:77"
+      "src": "ai_StartBerufsausbildung.c:76"
     },
     {
       "from": "c-prof",
@@ -291,7 +291,7 @@
         "gm_GetRangeStatId"
       ],
       "returns": "0x3a",
-      "src": "ai_StartBerufsausbildung.c:89",
+      "src": "ai_StartBerufsausbildung.c:88",
       "doc": "The parent has a profession and the child is trained in the same field."
     },
     {
@@ -305,7 +305,7 @@
         "gm_GetRangeStatId"
       ],
       "returns": "0x3a",
-      "src": "ai_StartBerufsausbildung.c:92",
+      "src": "ai_StartBerufsausbildung.c:91",
       "doc": "The parent has no profession, so a random one is chosen."
     }
   ]

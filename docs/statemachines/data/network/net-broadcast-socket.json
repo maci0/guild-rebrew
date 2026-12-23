@@ -57,7 +57,7 @@
     {
       "id": "init",
       "label": "nt_InitBroadcastSocket(0x3039)",
-      "doc": "Called when the client started the local server (main_RunGameLoop.c:277)."
+      "doc": "Called when the client started the local server (main_RunGameLoop.c:276)."
     },
     {
       "id": "send",
@@ -67,7 +67,7 @@
     {
       "id": "close",
       "label": "nt_CloseBroadcastSocket()",
-      "doc": "Called at game shutdown (gm_ShutdownGameRuntime.c:141)."
+      "doc": "Called at game shutdown (gm_ShutdownGameRuntime.c:146)."
     }
   ],
   "initial": "closed",

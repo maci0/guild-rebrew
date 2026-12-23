@@ -194,7 +194,7 @@
       "to": "pick",
       "event": "apply",
       "doc": "The character asks to apply for an office.",
-      "src": "amt_ApplyForOffice.c:35"
+      "src": "amt_ApplyForOffice.c:34"
     },
     {
       "from": "pick",
@@ -205,7 +205,7 @@
       ],
       "returns": "-1",
       "doc": "The character already has a pending application and cannot apply for a second office.",
-      "src": "amt_ApplyForOffice.c:36"
+      "src": "amt_ApplyForOffice.c:35"
     },
     {
       "from": "pick",
@@ -216,7 +216,7 @@
       ],
       "returns": "-1",
       "doc": "No city office with that role exists, so nothing is sent.",
-      "src": "amt_ApplyForOffice.c:44"
+      "src": "amt_ApplyForOffice.c:43"
     },
     {
       "from": "pick",
@@ -231,7 +231,7 @@
         "cm_SendAssignOffice"
       ],
       "doc": "Two seat role: an open first seat becomes the primary seat and an open second seat the alternate. If only the second seat is open it becomes the primary.",
-      "src": "amt_ApplyForOffice.c:77"
+      "src": "amt_ApplyForOffice.c:76"
     },
     {
       "from": "pick",
@@ -242,7 +242,7 @@
       ],
       "returns": "-1",
       "doc": "Neither seat of this office is open, so the character cannot apply.",
-      "src": "amt_ApplyForOffice.c:83"
+      "src": "amt_ApplyForOffice.c:82"
     },
     {
       "from": "pick",
@@ -257,7 +257,7 @@
         "cm_SendAssignOffice"
       ],
       "doc": "The office has one seat and it is vacant and open, so the application is sent.",
-      "src": "amt_ApplyForOffice.c:94"
+      "src": "amt_ApplyForOffice.c:93"
     },
     {
       "from": "pick",
@@ -267,7 +267,7 @@
       ],
       "returns": "-1",
       "doc": "The seat is held, closed or already has 4 applicants, so the application is not sent.",
-      "src": "amt_ApplyForOffice.c:83"
+      "src": "amt_ApplyForOffice.c:82"
     },
     {
       "from": "sent",
@@ -343,7 +343,7 @@
         "applied = 0"
       ],
       "doc": "The applicant got the office, so the application is settled. amt_ApplyOfficeAssignment clears +0x168 when it equals the new role.",
-      "src": "aemter.c:1083"
+      "src": "aemter.c:1080"
     },
     {
       "from": "registered",
@@ -353,13 +353,13 @@
         "applied = 0"
       ],
       "doc": "The application is dropped without an appointment. Done by amt_ClearEntityOffices, amt_ReleaseEntityOffices or the attribute change sent by amt_SyncAllOfficeSlots.",
-      "src": "aemter.c:1587"
+      "src": "aemter.c:1584"
     }
   ],
   "notes": [
     "amt_ValidateOfficeApplication is SIZE_MISMATCH in C. The checks and writes were read from GoldTL 0x004e7ff0 and agree with the C body.",
     "amt_ApplyForOffice (GOLD 0x004e6180) is the Gold twin of amt_ApplyForOffice with the same decisions.",
-    "The server uses amt_ValidateAndAssignOffice (aemter.c:395) with the same tests and writes. amt_ValidateOfficeCandidate (aemter.c:342) is a read only pre-check used by cm_ValidateOfficeCandidateCmd and cm_ChkOfficeCandidateGold: it also requires the alternate seat to have status 3.",
+    "The server uses amt_ValidateAndAssignOffice (aemter.c:392) with the same tests and writes. amt_ValidateOfficeCandidate (aemter.c:339) is a read only pre-check used by cm_ValidateOfficeCandidateCmd and cm_ChkOfficeCandidateGold: it also requires the alternate seat to have status 3.",
     "In amt_ApplyForOffice, when a two seat role has no second slot, the loop index ends at 30 and the fallthrough test at lines 82 to 90 reads slot 30. With the fixed table every two seat role (1, 4 and 7) has two slots, so this path needs both seats closed and then tests the second seat again.",
     "Callers: d2_RunAmtsbewerbungDialog, ai_RunAmtsbewerbung, d2_RunTutorialOfficeStep and amt_PurchaseOfficeApplication.",
     "A character whose application is pending cannot apply again until +0x168 is cleared."

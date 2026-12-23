@@ -51,15 +51,15 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | option |  | Opcode | The next change to the rain is read from the option list. |  |  | `d3_SetRainEffectOptions.c:64` |
-| 1 | Opcode | automatic | `op < 0 \|\| op > 2` | Between entries | Unknown opcodes are ignored. |  |  | `d3_SetRainEffectOptions.c:65` |
-| 2 | Opcode | automatic | `op == 2` | Between entries | The entry sets new wind targets that are reached after the given time (the only caller passes wind components). Three operands: size_start = a / 1000, size_end = b / 1000, the wind end values become the wind start values, and the tick pair +0x38, +0x3c is set to +0x2c and +0x2c + c. |  |  | `d3_SetRainEffectOptions.c:67` |
-| 3 | Opcode | automatic |  | Capacity check | The entry changes the number of rain drops. |  |  | `d3_SetRainEffectOptions.c:77` |
-| 4 | Capacity check | automatic | `value >= cap && !alloc_ok` | Aborted | More drops are wanted than fit and no memory is available, so the whole call gives up. |  |  | `d3_SetRainEffectOptions.c:80` |
-| 5 | Capacity check | automatic | `value >= cap` | Apply count | More drops are wanted than fit, so the list is enlarged with 100 spare places and filled with new random drops. | `cap = value + 100` | `m_alloc` `m_FreeTracked` `rand` | `d3_SetRainEffectOptions.c:78` |
-| 6 | Capacity check | automatic |  | Apply count | The requested number fits into the existing list. |  |  | `d3_SetRainEffectOptions.c:102` |
-| 7 | Apply count | automatic | `op == 0` | Between entries | The rain switches to the new number of drops immediately. | `count = value` |  | `d3_SetRainEffectOptions.c:103` |
-| 8 | Apply count | automatic |  | Between entries | The rain gets heavier or lighter gradually from the current number of drops to the requested one. Start tick +0x30 = +0x2c, end tick +0x34 = +0x2c + the second operand. | `count_from = count`<br>`count_to = value` |  | `d3_SetRainEffectOptions.c:106` |
+| 0 | any state | option |  | Opcode | The next change to the rain is read from the option list. |  |  | `d3_SetRainEffectOptions.c:62` |
+| 1 | Opcode | automatic | `op < 0 \|\| op > 2` | Between entries | Unknown opcodes are ignored. |  |  | `d3_SetRainEffectOptions.c:63` |
+| 2 | Opcode | automatic | `op == 2` | Between entries | The entry sets new wind targets that are reached after the given time (the only caller passes wind components). Three operands: size_start = a / 1000, size_end = b / 1000, the wind end values become the wind start values, and the tick pair +0x38, +0x3c is set to +0x2c and +0x2c + c. |  |  | `d3_SetRainEffectOptions.c:65` |
+| 3 | Opcode | automatic |  | Capacity check | The entry changes the number of rain drops. |  |  | `d3_SetRainEffectOptions.c:75` |
+| 4 | Capacity check | automatic | `value >= cap && !alloc_ok` | Aborted | More drops are wanted than fit and no memory is available, so the whole call gives up. |  |  | `d3_SetRainEffectOptions.c:78` |
+| 5 | Capacity check | automatic | `value >= cap` | Apply count | More drops are wanted than fit, so the list is enlarged with 100 spare places and filled with new random drops. | `cap = value + 100` | `m_alloc` `m_FreeTracked` `rand` | `d3_SetRainEffectOptions.c:76` |
+| 6 | Capacity check | automatic |  | Apply count | The requested number fits into the existing list. |  |  | `d3_SetRainEffectOptions.c:100` |
+| 7 | Apply count | automatic | `op == 0` | Between entries | The rain switches to the new number of drops immediately. | `count = value` |  | `d3_SetRainEffectOptions.c:101` |
+| 8 | Apply count | automatic |  | Between entries | The rain gets heavier or lighter gradually from the current number of drops to the requested one. Start tick +0x30 = +0x2c, end tick +0x34 = +0x2c + the second operand. | `count_from = count`<br>`count_to = value` |  | `d3_SetRainEffectOptions.c:104` |
 
 ## Events
 

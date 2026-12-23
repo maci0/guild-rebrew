@@ -102,7 +102,7 @@
       "actions": [
         "opened = 0"
       ],
-      "src": "d2_RunRhetoricActionsHud.c:29",
+      "src": "d2_RunRhetoricActionsHud.c:26",
       "calls": [
         "d2_ClearStatusTextSlots"
       ],
@@ -115,7 +115,7 @@
       "actions": [
         "opened = 1"
       ],
-      "src": "d2_RunRhetoricActionsHud.c:43",
+      "src": "d2_RunRhetoricActionsHud.c:40",
       "calls": [
         "d2_OpenStraftatAccusePicker",
         "d3_EndCameraAndUiMode"
@@ -129,7 +129,7 @@
       "actions": [
         "opened = 2"
       ],
-      "src": "d2_RunRhetoricActionsHud.c:47",
+      "src": "d2_RunRhetoricActionsHud.c:44",
       "calls": [
         "d2_OpenDuelTargetPicker"
       ],
@@ -142,7 +142,7 @@
       "actions": [
         "opened = 3"
       ],
-      "src": "d2_RunRhetoricActionsHud.c:50",
+      "src": "d2_RunRhetoricActionsHud.c:47",
       "calls": [
         "d2_RunTalenteDialog"
       ],
@@ -156,7 +156,7 @@
       "actions": [
         "opened = 2"
       ],
-      "src": "d2_RunRhetoricActionsHud.c:35",
+      "src": "d2_RunRhetoricActionsHud.c:32",
       "calls": [
         "d2_OpenDuelTargetPicker"
       ],
@@ -170,7 +170,7 @@
       "actions": [
         "opened = 1"
       ],
-      "src": "d2_RunRhetoricActionsHud.c:38",
+      "src": "d2_RunRhetoricActionsHud.c:35",
       "calls": [
         "d2_OpenStraftatAccusePicker"
       ],
@@ -180,7 +180,7 @@
       "from": "menu",
       "to": "closed",
       "event": "loop-end",
-      "src": "d2_RunRhetoricActionsHud.c:30",
+      "src": "d2_RunRhetoricActionsHud.c:27",
       "doc": "The menu ends and the caller continues."
     }
   ],

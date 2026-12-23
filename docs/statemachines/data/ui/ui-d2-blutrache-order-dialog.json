@@ -100,7 +100,7 @@
         "d2_CreateButtonRow"
       ],
       "doc": "The player clicked the begging contact point. The HUD switches to the player bar and the two button scroll appears.",
-      "src": "d2_OpenBlutracheDialog.c:72"
+      "src": "d2_OpenBlutracheDialog.c:70"
     },
     {
       "from": "open",
@@ -115,7 +115,7 @@
         "cm_SendCopyEntityData"
       ],
       "doc": "The player confirms with at least one character selected. The order for up to four characters is sent to the game server and the dialog closes.",
-      "src": "d2_OpenBlutracheDialog.c:99"
+      "src": "d2_OpenBlutracheDialog.c:97"
     },
     {
       "from": "open",
@@ -128,7 +128,7 @@
         "d2_ShowModalMessageBox"
       ],
       "doc": "The player confirms without any character selected. A message box says nobody is selected and the dialog stays open so the player can select someone.",
-      "src": "d2_OpenBlutracheDialog.c:112"
+      "src": "d2_OpenBlutracheDialog.c:110"
     },
     {
       "from": "open",
@@ -138,7 +138,7 @@
         "close_requested = 1"
       ],
       "doc": "The player presses the cancel button. Nothing is ordered and the dialog closes at the end of this frame.",
-      "src": "d2_OpenBlutracheDialog.c:116"
+      "src": "d2_OpenBlutracheDialog.c:114"
     },
     {
       "from": "open",
@@ -148,7 +148,7 @@
         "close_requested = 1"
       ],
       "doc": "The player right-clicks to dismiss the dialog. It closes at the end of this frame.",
-      "src": "d2_OpenBlutracheDialog.c:84"
+      "src": "d2_OpenBlutracheDialog.c:82"
     },
     {
       "from": "open",
@@ -161,7 +161,7 @@
         "d3_EndCameraAndUiMode"
       ],
       "doc": "The frame loop sees the close request. The dialog is removed from the screen and control returns to the caller.",
-      "src": "d2_OpenBlutracheDialog.c:120"
+      "src": "d2_OpenBlutracheDialog.c:118"
     }
   ],
   "notes": [

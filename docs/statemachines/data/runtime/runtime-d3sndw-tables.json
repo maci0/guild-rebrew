@@ -31,7 +31,7 @@
       "init": 48,
       "min": 0,
       "max": 65535,
-      "doc": "Requested number of slots. The engine start passes 0x30 (main_OpenEngine.c:127)."
+      "doc": "Requested number of slots. The engine start passes 0x30 (main_OpenEngine.c:126)."
     },
     {
       "name": "fail_alloc",
@@ -98,7 +98,7 @@
         "ret = 0"
       ],
       "doc": "Fewer than five slots are refused.",
-      "src": "d3sndw_Init.c:23"
+      "src": "d3sndw_Init.c:22"
     },
     {
       "from": "down",
@@ -113,7 +113,7 @@
         "m_alloc"
       ],
       "doc": "No memory for the sine table. The slot count was already stored.",
-      "src": "d3sndw_Init.c:28"
+      "src": "d3sndw_Init.c:27"
     },
     {
       "from": "down",
@@ -129,7 +129,7 @@
         "m_FreeTracked"
       ],
       "doc": "No memory for the water id table. The sine table is freed again.",
-      "src": "d3sndw_Init.c:89"
+      "src": "d3sndw_Init.c:88"
     },
     {
       "from": "down",
@@ -145,7 +145,7 @@
         "m_FreeTracked"
       ],
       "doc": "No memory for the state table. The two earlier tables are freed again.",
-      "src": "d3sndw_Init.c:82"
+      "src": "d3sndw_Init.c:81"
     },
     {
       "from": "down",
@@ -160,7 +160,7 @@
         "sin"
       ],
       "doc": "All tables are allocated and the sine table filled in steps of 2 pi / n.",
-      "src": "d3sndw_Init.c:80"
+      "src": "d3sndw_Init.c:79"
     },
     {
       "from": "ready",
@@ -175,7 +175,7 @@
         "m_alloc"
       ],
       "doc": "A second init has no guard: it allocates new tables and the old ones are leaked.",
-      "src": "d3sndw_Init.c:27"
+      "src": "d3sndw_Init.c:26"
     },
     {
       "from": "ready",
@@ -186,7 +186,7 @@
         "ret = 0"
       ],
       "doc": "A second init with fewer than five slots is refused and the old tables stay.",
-      "src": "d3sndw_Init.c:23"
+      "src": "d3sndw_Init.c:22"
     },
     {
       "from": "ready",
@@ -201,7 +201,7 @@
         "m_FreeTracked"
       ],
       "doc": "A failed second init: the failed m_alloc result (0) overwrites the old table pointer and the cleanup clears the others, so no tables are left and the old ones are leaked.",
-      "src": "d3sndw_Init.c:27"
+      "src": "d3sndw_Init.c:26"
     },
     {
       "from": "ready",
@@ -223,6 +223,6 @@
   ],
   "notes": [
     "d3sndw_Shutdown does not reset d3sndw_SlotCount.",
-    "The cleanup after a failed state table allocation writes d3sndw_SlotWaterIds = 0 twice and d3snd_ProbeSinTable = 0 once (d3sndw_Init.c:83 to d3sndw_Init.c:86), as in the binary."
+    "The cleanup after a failed state table allocation writes d3sndw_SlotWaterIds = 0 twice and d3snd_ProbeSinTable = 0 once (d3sndw_Init.c:82 to d3sndw_Init.c:85), as in the binary."
   ]
 }

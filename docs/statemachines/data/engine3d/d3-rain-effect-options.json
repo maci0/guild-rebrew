@@ -126,14 +126,14 @@
       "from": "*",
       "to": "route",
       "event": "option",
-      "src": "d3_SetRainEffectOptions.c:64",
+      "src": "d3_SetRainEffectOptions.c:62",
       "doc": "The next change to the rain is read from the option list."
     },
     {
       "from": "route",
       "to": "idle",
       "guard": "op < 0 || op > 2",
-      "src": "d3_SetRainEffectOptions.c:65",
+      "src": "d3_SetRainEffectOptions.c:63",
       "doc": "Unknown opcodes are ignored."
     },
     {
@@ -141,19 +141,19 @@
       "to": "idle",
       "guard": "op == 2",
       "doc": "The entry sets new wind targets that are reached after the given time (the only caller passes wind components). Three operands: size_start = a / 1000, size_end = b / 1000, the wind end values become the wind start values, and the tick pair +0x38, +0x3c is set to +0x2c and +0x2c + c.",
-      "src": "d3_SetRainEffectOptions.c:67"
+      "src": "d3_SetRainEffectOptions.c:65"
     },
     {
       "from": "route",
       "to": "grow",
-      "src": "d3_SetRainEffectOptions.c:77",
+      "src": "d3_SetRainEffectOptions.c:75",
       "doc": "The entry changes the number of rain drops."
     },
     {
       "from": "grow",
       "to": "aborted",
       "guard": "value >= cap && !alloc_ok",
-      "src": "d3_SetRainEffectOptions.c:80",
+      "src": "d3_SetRainEffectOptions.c:78",
       "doc": "More drops are wanted than fit and no memory is available, so the whole call gives up."
     },
     {
@@ -168,13 +168,13 @@
         "m_FreeTracked",
         "rand"
       ],
-      "src": "d3_SetRainEffectOptions.c:78",
+      "src": "d3_SetRainEffectOptions.c:76",
       "doc": "More drops are wanted than fit, so the list is enlarged with 100 spare places and filled with new random drops."
     },
     {
       "from": "grow",
       "to": "apply-count",
-      "src": "d3_SetRainEffectOptions.c:102",
+      "src": "d3_SetRainEffectOptions.c:100",
       "doc": "The requested number fits into the existing list."
     },
     {
@@ -184,7 +184,7 @@
       "actions": [
         "count = value"
       ],
-      "src": "d3_SetRainEffectOptions.c:103",
+      "src": "d3_SetRainEffectOptions.c:101",
       "doc": "The rain switches to the new number of drops immediately."
     },
     {
@@ -195,7 +195,7 @@
         "count_to = value"
       ],
       "doc": "The rain gets heavier or lighter gradually from the current number of drops to the requested one. Start tick +0x30 = +0x2c, end tick +0x34 = +0x2c + the second operand.",
-      "src": "d3_SetRainEffectOptions.c:106"
+      "src": "d3_SetRainEffectOptions.c:104"
     }
   ],
   "notes": [

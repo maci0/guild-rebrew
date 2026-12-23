@@ -43,11 +43,11 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Before load | load-begins |  | Unseen | Every slot is marked so that missing records can be found afterwards. | `state = 0xff` |  | `ls_LoadAvatarStates.c:34` |
-| 1 | Unseen | record-matches |  | Restored | The save names this preset character and its state is taken over. | `state = saved_state` |  | `ls_LoadAvatarStates.c:45` |
-| 2 | Restored | record-matches |  | Restored | A second record with the same key overwrites the first. | `state = saved_state` |  | `ls_LoadAvatarStates.c:45` |
+| 0 | Before load | load-begins |  | Unseen | Every slot is marked so that missing records can be found afterwards. | `state = 0xff` |  | `ls_LoadAvatarStates.c:30` |
+| 1 | Unseen | record-matches |  | Restored | The save names this preset character and its state is taken over. | `state = saved_state` |  | `ls_LoadAvatarStates.c:41` |
+| 2 | Restored | record-matches |  | Restored | A second record with the same key overwrites the first. | `state = saved_state` |  | `ls_LoadAvatarStates.c:41` |
 | 3 | Unseen | records-done |  | Defaulted | The savegame does not mention this preset character, so nobody uses it yet (state 0). | `state = 0` |  | `ls_LoadAvatarStates.c:61` |
-| 4 | Restored | records-done |  | Restored | A restored slot is left alone. |  |  | `ls_LoadAvatarStates.c:59` |
+| 4 | Restored | records-done |  | Restored | A restored slot is left alone. |  |  | `ls_LoadAvatarStates.c:55` |
 
 ## Events
 
@@ -73,5 +73,5 @@ stateDiagram-v2
 ## Notes
 
 - State values: 0 means the preset character is still free, 1 means it is in use. gm_PickUnusedPresetCharacter (GOLDTL 0x004eef70, RELOC) starts at a random slot, takes the first one with state 0 and sets it to 1; its only GOLDTL caller is gm_AllocClientSpieler (0x0050a99f) when it creates an entity of type 0x10. gm_CountUnusedPresetCharacters (0x004eefe0, RELOC) counts the slots with state 0. The static table at 0x68e020 starts with every state at 0. 0xff exists only during loading. No other value is written.
-- A saved record whose key matches no slot only produces a formatted text (ls_LoadAvatarStates.c:55). A count other than 32 does the same (ls_LoadAvatarStates.c:31). Both texts are built with sprintf and not passed on.
-- A read failure in the middle returns 0 and leaves the remaining slots at 0xff (ls_LoadAvatarStates.c:37).
+- A saved record whose key matches no slot only produces a formatted text (ls_LoadAvatarStates.c:51). A count other than 32 does the same (ls_LoadAvatarStates.c:27). Both texts are built with sprintf and not passed on.
+- A read failure in the middle returns 0 and leaves the remaining slots at 0xff (ls_LoadAvatarStates.c:33).

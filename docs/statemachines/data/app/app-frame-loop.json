@@ -200,7 +200,7 @@
         "d2_UpdateBuildingCameraAndUi"
       ],
       "doc": "Windows messages and the oldest queued mouse snapshot are taken in, so the frame works on fresh input.",
-      "src": "main_RunFrameLoop.c:244"
+      "src": "main_RunFrameLoop.c:239"
     },
     {
       "from": "handlers",
@@ -210,7 +210,7 @@
         "result = handler_ok"
       ],
       "doc": "The handler stack decided whether the calling loop may continue.",
-      "src": "main_RunFrameLoop.c:293"
+      "src": "main_RunFrameLoop.c:288"
     },
     {
       "from": "simulate",
@@ -226,7 +226,7 @@
         "cm_ExecCommand"
       ],
       "doc": "Game logic that must run every frame has run: queued character actions, cutscenes and network commands.",
-      "src": "main_RunFrameLoop.c:328"
+      "src": "main_RunFrameLoop.c:323"
     },
     {
       "from": "overlay-count",
@@ -240,7 +240,7 @@
         "ProcessActiveContexts"
       ],
       "doc": "The draw permission for this frame is fixed.",
-      "src": "main_RunFrameLoop.c:353"
+      "src": "main_RunFrameLoop.c:348"
     },
     {
       "from": "scene",
@@ -256,7 +256,7 @@
         "d3_RenderDefaultFrame"
       ],
       "doc": "The town or interior was rendered, unless drawing is blocked.",
-      "src": "main_RunFrameLoop.c:359"
+      "src": "main_RunFrameLoop.c:354"
     },
     {
       "from": "world",
@@ -286,7 +286,7 @@
         "sb_UpdateVoices"
       ],
       "doc": "Characters moved, weather and sound were updated.",
-      "src": "main_RunFrameLoop.c:378"
+      "src": "main_RunFrameLoop.c:373"
     },
     {
       "from": "picking",
@@ -305,7 +305,7 @@
         "d2_UpdateSceneTooltip"
       ],
       "doc": "The object under the mouse was determined and clicks on the scene were handled.",
-      "src": "main_RunFrameLoop.c:461"
+      "src": "main_RunFrameLoop.c:456"
     },
     {
       "from": "draw",
@@ -328,7 +328,7 @@
         "d2_SweepFadeOverlays"
       ],
       "doc": "With a positive modal count or without bit 0x80 nothing is drawn; d2_SweepFadeOverlays runs instead when inside a building.",
-      "src": "main_RunFrameLoop.c:550"
+      "src": "main_RunFrameLoop.c:545"
     },
     {
       "from": "mouse",
@@ -339,7 +339,7 @@
         "d2_UpdateViewportCenter"
       ],
       "doc": "New mouse movement and button events were read from DirectInput for the next frame.",
-      "src": "main_RunFrameLoop.c:599"
+      "src": "main_RunFrameLoop.c:594"
     },
     {
       "from": "present",
@@ -352,7 +352,7 @@
         "d3_PresentFrame"
       ],
       "doc": "The frame is complete and is shown to the player.",
-      "src": "main_RunFrameLoop.c:606"
+      "src": "main_RunFrameLoop.c:601"
     },
     {
       "from": "present",
@@ -361,7 +361,7 @@
         "presented = 0"
       ],
       "doc": "Drawing was blocked or not requested, so the screen keeps its old picture.",
-      "src": "main_RunFrameLoop.c:605"
+      "src": "main_RunFrameLoop.c:600"
     },
     {
       "from": "hotkeys",
@@ -380,7 +380,7 @@
         "main_ProcessGameHotkeys"
       ],
       "doc": "Keyboard shortcuts and HUD button clicks were handled.",
-      "src": "main_RunFrameLoop.c:609"
+      "src": "main_RunFrameLoop.c:604"
     },
     {
       "from": "round-end",
@@ -393,7 +393,7 @@
         "d2_HandleMissionTurnEnd"
       ],
       "doc": "The frame counter went up and the checks for round end and mission end ran.",
-      "src": "main_RunFrameLoop.c:712"
+      "src": "main_RunFrameLoop.c:707"
     },
     {
       "from": "saves",
@@ -407,7 +407,7 @@
         "cm_SaveGameAndWait"
       ],
       "doc": "Pending saves were written and the caller learns whether its loop goes on.",
-      "src": "main_RunFrameLoop.c:741"
+      "src": "main_RunFrameLoop.c:736"
     }
   ],
   "notes": [

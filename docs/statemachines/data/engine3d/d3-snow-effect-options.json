@@ -133,14 +133,14 @@
       "from": "*",
       "to": "route",
       "event": "option",
-      "src": "d3_SetSnowEffectOptions.c:83",
+      "src": "d3_SetSnowEffectOptions.c:78",
       "doc": "The next change to the snow is read from the option list."
     },
     {
       "from": "route",
       "to": "grow",
       "guard": "op == 0 || op == 1",
-      "src": "d3_SetSnowEffectOptions.c:85",
+      "src": "d3_SetSnowEffectOptions.c:80",
       "doc": "The entry changes the number of flakes."
     },
     {
@@ -148,7 +148,7 @@
       "to": "idle",
       "guard": "op == 2",
       "doc": "The entry sets new wind targets that are reached after the given time (the only caller passes wind components). Three operands: +0x4c = a / 1000, +0x50 = b / 1000, the current values +0x44 and +0x48 become the start values +0x3c and +0x40, start tick +0x68 = +0x5c, end tick +0x6c = +0x5c + c.",
-      "src": "d3_SetSnowEffectOptions.c:122"
+      "src": "d3_SetSnowEffectOptions.c:117"
     },
     {
       "from": "route",
@@ -157,20 +157,20 @@
       "actions": [
         "limit = max(limit, value * 2500)"
       ],
-      "src": "d3_SetSnowEffectOptions.c:130",
+      "src": "d3_SetSnowEffectOptions.c:125",
       "doc": "The entry raises a limit value. It never lowers it. What the limit bounds is unknown."
     },
     {
       "from": "route",
       "to": "idle",
       "doc": "Unknown opcodes are ignored. Any other opcode consumes no operand.",
-      "src": "d3_SetSnowEffectOptions.c:135"
+      "src": "d3_SetSnowEffectOptions.c:130"
     },
     {
       "from": "grow",
       "to": "aborted",
       "guard": "value >= cap && !alloc_ok",
-      "src": "d3_SetSnowEffectOptions.c:90",
+      "src": "d3_SetSnowEffectOptions.c:85",
       "doc": "More flakes are wanted than fit and no memory is available, so the whole call gives up."
     },
     {
@@ -186,12 +186,12 @@
         "rand"
       ],
       "doc": "More flakes are wanted than fit, so the list is enlarged with 100 spare places. Old flakes are copied. Slots from the active count upward get new random flakes.",
-      "src": "d3_SetSnowEffectOptions.c:88"
+      "src": "d3_SetSnowEffectOptions.c:83"
     },
     {
       "from": "grow",
       "to": "apply-count",
-      "src": "d3_SetSnowEffectOptions.c:112",
+      "src": "d3_SetSnowEffectOptions.c:107",
       "doc": "The requested number fits into the existing list."
     },
     {
@@ -201,7 +201,7 @@
       "actions": [
         "count = value"
       ],
-      "src": "d3_SetSnowEffectOptions.c:113",
+      "src": "d3_SetSnowEffectOptions.c:108",
       "doc": "The snowfall switches to the new number of flakes immediately."
     },
     {
@@ -212,7 +212,7 @@
         "count_to = value"
       ],
       "doc": "The snowfall thickens or thins gradually from the current number to the requested one. Start tick +0x60 = +0x5c, end tick +0x64 = +0x5c + the second operand.",
-      "src": "d3_SetSnowEffectOptions.c:116"
+      "src": "d3_SetSnowEffectOptions.c:111"
     }
   ],
   "notes": [

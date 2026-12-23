@@ -153,7 +153,7 @@
       "calls": [
         "he_FreeAction"
       ],
-      "src": "he_StartAction0x1b.c:83",
+      "src": "he_StartAction0x1b.c:87",
       "doc": "The building is missing or of a kind that cannot be sold (prototype categories 0xb to 0xd), so no offer is opened."
     },
     {
@@ -173,7 +173,7 @@
         "cm_RequestMoveCredits"
       ],
       "doc": "Due time = now + gm_RandomMod(3) + 4 hours. Sets bit 2 at building+0x5a. With flags & 2 and a building type other than 0x27 it sends text 0x17f4 (owner, building, price +0xb0) to every other entity of state 6 or 7. For prototype category 5 with a non-player owner it moves the container credits to the owner.",
-      "src": "he_StartAction0x1b.c:79"
+      "src": "he_StartAction0x1b.c:83"
     },
     {
       "from": "*",

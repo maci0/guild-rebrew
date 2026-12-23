@@ -188,7 +188,7 @@
         "resolved_groups = 0"
       ],
       "doc": "The daily election round begins with the highest office group.",
-      "src": "aemter.c:3253"
+      "src": "aemter.c:3247"
     },
     {
       "from": "scanning",
@@ -199,7 +199,7 @@
         "flags |= 1"
       ],
       "doc": "Someone wants an office holder dismissed, and both are alive, so the group has to vote.",
-      "src": "aemter.c:3261"
+      "src": "aemter.c:3255"
     },
     {
       "from": "scanning",
@@ -212,7 +212,7 @@
         "cm_StepCommandQueue"
       ],
       "doc": "Holder dead or missing: status 4 command empties and closes the slot. The function waits for the command.",
-      "src": "aemter.c:3264"
+      "src": "aemter.c:3258"
     },
     {
       "from": "scanning",
@@ -225,7 +225,7 @@
         "cm_StepCommandQueue"
       ],
       "doc": "The person who asked for the dismissal is dead or missing, so the motion is dropped and the holder stays. Sends a status 1 command with the holder.",
-      "src": "aemter.c:3270"
+      "src": "aemter.c:3264"
     },
     {
       "from": "scanning",
@@ -236,7 +236,7 @@
         "flags |= 3"
       ],
       "doc": "A vacant office has a human applicant, so the players must attend the session for this group.",
-      "src": "aemter.c:3280"
+      "src": "aemter.c:3274"
     },
     {
       "from": "scanning",
@@ -247,14 +247,14 @@
         "flags |= 1"
       ],
       "doc": "A vacant office has only AI applicants and can be decided without the players.",
-      "src": "aemter.c:3280"
+      "src": "aemter.c:3274"
     },
     {
       "from": "scanning",
       "to": "scanning",
       "event": "scan-slot",
       "doc": "Held, closed or empty of applicants: nothing to do.",
-      "src": "aemter.c:3276"
+      "src": "aemter.c:3270"
     },
     {
       "from": "scanning",
@@ -265,14 +265,14 @@
         "flags |= 2"
       ],
       "doc": "Something is to be decided and a human holder of the group can vote.",
-      "src": "aemter.c:3290"
+      "src": "aemter.c:3284"
     },
     {
       "from": "scanning",
       "to": "group-end",
       "event": "end-group",
       "doc": "No human can vote in this group, so its decisions stay with the AI.",
-      "src": "aemter.c:3299"
+      "src": "aemter.c:3293"
     },
     {
       "from": "group-end",
@@ -282,7 +282,7 @@
         "result = 1"
       ],
       "doc": "A human player applies or votes in this group: the council session must be played.",
-      "src": "aemter.c:3300"
+      "src": "aemter.c:3294"
     },
     {
       "from": "group-end",
@@ -295,20 +295,20 @@
         "amt_ResolveOfficeApplications"
       ],
       "doc": "Only AI characters are involved and no session is needed so far: the group is decided at once.",
-      "src": "aemter.c:3303"
+      "src": "aemter.c:3297"
     },
     {
       "from": "group-end",
       "to": "next",
       "doc": "Nothing to decide, or a higher group already needs a session: the group is left for the session.",
-      "src": "aemter.c:3302"
+      "src": "aemter.c:3296"
     },
     {
       "from": "ai-resolve",
       "to": "next",
       "event": "resolved",
       "doc": "The group's seats were decided by AI votes and the round goes on.",
-      "src": "aemter.c:3303"
+      "src": "aemter.c:3297"
     },
     {
       "from": "next",
@@ -319,7 +319,7 @@
       ],
       "returns": "result",
       "doc": "All six groups were handled. The caller either starts the council session or runs the daily clean-up.",
-      "src": "aemter.c:3306"
+      "src": "aemter.c:3300"
     },
     {
       "from": "next",
@@ -329,13 +329,13 @@
         "flags = 0"
       ],
       "doc": "The round continues with the next lower office group.",
-      "src": "aemter.c:3253"
+      "src": "aemter.c:3247"
     }
   ],
   "notes": [
     "Groups are processed in the fixed order 6, 5, 4, 3, 2, 1. Once one group needs a session, lower groups are no longer resolved by AI in this call, even if no human is involved in them.",
-    "The applicant scan walks the character table from its type byte (+2), so the tested byte is +0x168 (applied office) and the blocking byte is +0x1b1. Byte +0x1b1 is the block counter of a jailed or kidnapped character, changed by cm_SendBlockCharacter and applied by cm_ExModifyStamina (command.c:7818; set by cut_ExecuteProzessPunishment.c:101-119 and he_RunEntfuehren.c:259). A nonzero value excludes the character from voting and from the human test.",
-    "amt_GetOfficeGroupHumanFlags (GoldTL 0x004ea130, SIZE_MISMATCH in C, verified in the native code) computes the same two bits for one group and returns bit 2. It is stricter for motions: the setter must be alive with +0x1b1 zero, the holder alive, and the setter must hold a slot of the same group. cut_RunOfficeSessions uses it to skip groups without humans. The source also has a server-only twin amt_GetGroupVacancyFlags (aemter.c:3311) without an address. Neither server.dll nor the German server.dll contains it: a byte search for the displacement 0x1b1 finds only cm_ExModifyStamina, ls_LoadEntities and srv_RecvGame (SERVER 0x10010030, 0x10013888, 0x100143bc), and 0x1af occurs only in ls_LoadGraveyardData. No transition here cites it.",
+    "The applicant scan walks the character table from its type byte (+2), so the tested byte is +0x168 (applied office) and the blocking byte is +0x1b1. Byte +0x1b1 is the block counter of a jailed or kidnapped character, changed by cm_SendBlockCharacter and applied by cm_ExModifyStamina (command.c:7810; set by cut_ExecuteProzessPunishment.c:100-118 and he_RunEntfuehren.c:252). A nonzero value excludes the character from voting and from the human test.",
+    "amt_GetOfficeGroupHumanFlags (GoldTL 0x004ea130, SIZE_MISMATCH in C, verified in the native code) computes the same two bits for one group and returns bit 2. It is stricter for motions: the setter must be alive with +0x1b1 zero, the holder alive, and the setter must hold a slot of the same group. cut_RunOfficeSessions uses it to skip groups without humans. The source also has a server-only twin amt_GetGroupVacancyFlags (aemter.c:3305) without an address. Neither server.dll nor the German server.dll contains it: a byte search for the displacement 0x1b1 finds only cm_ExModifyStamina, ls_LoadEntities and srv_RecvGame (SERVER 0x10010030, 0x10013888, 0x100143bc), and 0x1af occurs only in ls_LoadGraveyardData. No transition here cites it.",
     "amt_IsCandidateInOffice(group, slot) applies that motion test to a single slot.",
     "This function exists in GoldTL and GoldDETL. Gold has no body at this address range in aemter.c."
   ]

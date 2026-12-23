@@ -256,7 +256,7 @@
         "gm_AllocObjekt"
       ],
       "doc": "A missing entry is created with amount 0 and then lowered, so the amount goes negative.",
-      "src": "spiel.c:2672"
+      "src": "spiel.c:2673"
     },
     {
       "from": "initializing",
@@ -284,7 +284,7 @@
         "ret = 0"
       ],
       "doc": "Not enough stock: nothing is taken and the caller is told so.",
-      "src": "spiel.c:2616"
+      "src": "spiel.c:2617"
     },
     {
       "from": "live",
@@ -296,7 +296,7 @@
         "ret = 1"
       ],
       "doc": "The stock shrinks and some is left.",
-      "src": "spiel.c:2619"
+      "src": "spiel.c:2620"
     },
     {
       "from": "live",
@@ -311,7 +311,7 @@
         "gm_RemoveObjectByType"
       ],
       "doc": "The last units are taken and the entry disappears from the store.",
-      "src": "spiel.c:2621"
+      "src": "spiel.c:2622"
     },
     {
       "from": "live",
@@ -327,7 +327,7 @@
         "gm_RemoveObjectByType"
       ],
       "doc": "The stock reaches exactly zero and the entry disappears.",
-      "src": "spiel.c:2677"
+      "src": "spiel.c:2678"
     },
     {
       "from": "live",
@@ -338,7 +338,7 @@
         "ret = 1"
       ],
       "doc": "No lower bound test. The entry survives with a negative amount.",
-      "src": "spiel.c:2675"
+      "src": "spiel.c:2676"
     },
     {
       "from": "live",

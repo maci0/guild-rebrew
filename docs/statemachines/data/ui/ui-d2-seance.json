@@ -135,7 +135,7 @@
         "close_requested = 0",
         "script_running = script_loaded"
       ],
-      "src": "d2_RunSeance.c:61",
+      "src": "d2_RunSeance.c:57",
       "calls": [
         "d2_RollSeanceAudioPairs",
         "d2_LoadForm",
@@ -152,7 +152,7 @@
       "from": "setup",
       "to": "voice-wait",
       "guard": "sound_ready",
-      "src": "d2_RunSeance.c:85",
+      "src": "d2_RunSeance.c:81",
       "calls": [
         "sbs_IsReady",
         "d3snd_QueueSound"
@@ -162,7 +162,7 @@
     {
       "from": "setup",
       "to": "timed",
-      "src": "d2_RunSeance.c:103",
+      "src": "d2_RunSeance.c:99",
       "doc": "Sound is not available, so the lines are paced by game ticks."
     },
     {
@@ -172,7 +172,7 @@
       "actions": [
         "lines_shown++"
       ],
-      "src": "d2_RunSeance.c:95",
+      "src": "d2_RunSeance.c:91",
       "calls": [
         "d2_SetForm",
         "io_AppendText"
@@ -187,7 +187,7 @@
       "actions": [
         "line++"
       ],
-      "src": "d2_RunSeance.c:97",
+      "src": "d2_RunSeance.c:93",
       "doc": "The line is finished and the next one is awaited."
     },
     {
@@ -197,7 +197,7 @@
       "actions": [
         "line++"
       ],
-      "src": "d2_RunSeance.c:128",
+      "src": "d2_RunSeance.c:124",
       "calls": [
         "d2_DestroyForm"
       ],
@@ -212,7 +212,7 @@
         "line++",
         "lines_shown++"
       ],
-      "src": "d2_RunSeance.c:122",
+      "src": "d2_RunSeance.c:118",
       "calls": [
         "d2_SetForm",
         "io_AppendText"
@@ -226,7 +226,7 @@
       "actions": [
         "close_requested = 1"
       ],
-      "src": "d2_RunSeance.c:118",
+      "src": "d2_RunSeance.c:114",
       "doc": "All eight lines were shown and the last pause is over, so the screen is marked to close."
     },
     {
@@ -234,7 +234,7 @@
       "to": "closed",
       "event": "frame",
       "guard": "close_requested",
-      "src": "d2_RunSeance.c:128",
+      "src": "d2_RunSeance.c:124",
       "calls": [
         "d2_DestroyForm"
       ],
@@ -244,7 +244,7 @@
       "from": "timed",
       "to": "timed",
       "event": "frame",
-      "src": "d2_RunSeance.c:126",
+      "src": "d2_RunSeance.c:122",
       "doc": "The screen stays up while the timer runs."
     }
   ],

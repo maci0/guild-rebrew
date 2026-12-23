@@ -90,7 +90,7 @@
       ],
       "returns": "0x17",
       "doc": "The character sends saboteurs to damage a rival's building. Action 0x19 (HE_SABOTAGE) is sent.",
-      "src": "ai_RunSabotieren.c:30"
+      "src": "ai_RunSabotieren.c:29"
     },
     {
       "from": "*",
@@ -101,7 +101,7 @@
       ],
       "returns": "0",
       "doc": "No sabotage takes place, because the order names no building or the building no longer exists.",
-      "src": "ai_RunSabotieren.c:23"
+      "src": "ai_RunSabotieren.c:22"
     }
   ],
   "notes": [

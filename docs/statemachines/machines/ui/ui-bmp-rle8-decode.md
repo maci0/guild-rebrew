@@ -51,18 +51,18 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | load | `!fileOk` | Idle | The file could not be opened: return 0 without touching the buffer. | `ret = 0` |  | `d2_GetBMPData.c:101` |
-| 1 | Idle | load | `compression == 1` | Loop test | Header: 0x28 bytes from offset 0x0e. biClrUsed 0 counts as 0x100. The pixel data starts at biClrUsed * 4 + 0x36. | `row = 0`<br>`col = 0`<br>`flipped = 0` | `fopen` `fseek` `fread` | `d2_GetBMPData.c:30` |
-| 2 | Idle | load |  | Close and flip | Not RLE8: one fread of biWidth items of biHeight bytes. | `flipped = 0` | `fopen` `fseek` `fread` | `d2_GetBMPData.c:77` |
-| 3 | RLE8 decode loop | pair | `count != 0` | Loop test | Encoded run: count bytes of color code at buffer[width * row + col]. | `col += count` | `memset` | `d2_GetBMPData.c:71` |
-| 4 | RLE8 decode loop | pair | `code == 0` | Loop test | The current row of the picture is complete and decoding goes on with the next row. This is escape 0, end of line. | `col = 0`<br>`row++` |  | `d2_GetBMPData.c:37` |
-| 5 | RLE8 decode loop | pair | `code == 1` | Loop test | Escape 1, end of bitmap: in d2_GetBMPData rowIndex jumps to the signed biHeight. vfs_LoadBmpBuffer sets the column to 0 and the row to abs(biHeight) instead (0x0040194a). | `row = height` |  | `d2_GetBMPData.c:41` |
-| 6 | RLE8 decode loop | pair | `code == 2` | Loop test | Escape 2, delta: a second pair gives the column and row offsets. | `col += dx`<br>`row += dy` | `fread` | `d2_GetBMPData.c:44` |
-| 7 | RLE8 decode loop | pair |  | Loop test | Escape 3 to 255, literal run: code bytes are read into the buffer. An odd code reads code + 1 bytes to consume the pad byte. | `col += code` | `fread` | `d2_GetBMPData.c:49` |
-| 8 | Loop test | automatic | `row < abs(height)` | RLE8 decode loop | More rows remain: read the next pair. |  |  | `d2_GetBMPData.c:33` |
-| 9 | Loop test | automatic |  | Close and flip | All rows are done or end of bitmap was read: leave the loop. |  |  | `d2_GetBMPData.c:33` |
-| 10 | Close and flip | automatic | `flipRows && height > 0` | Idle | Row i is swapped with row height - 1 - i for the first height / 2 rows through a temporary row allocated with tag str_gfx_tGetBMPData. | `flipped = 1`<br>`ret = 1` | `fclose` `m_alloc` `memcpy` `m_FreeTracked` | `d2_GetBMPData.c:80` |
-| 11 | Close and flip | automatic |  | Idle | No flip requested or the height is not positive: close the file and return 1. | `ret = 1` | `fclose` | `d2_GetBMPData.c:99` |
+| 0 | Idle | load | `!fileOk` | Idle | The file could not be opened: return 0 without touching the buffer. | `ret = 0` |  | `d2_GetBMPData.c:100` |
+| 1 | Idle | load | `compression == 1` | Loop test | Header: 0x28 bytes from offset 0x0e. biClrUsed 0 counts as 0x100. The pixel data starts at biClrUsed * 4 + 0x36. | `row = 0`<br>`col = 0`<br>`flipped = 0` | `fopen` `fseek` `fread` | `d2_GetBMPData.c:29` |
+| 2 | Idle | load |  | Close and flip | Not RLE8: one fread of biWidth items of biHeight bytes. | `flipped = 0` | `fopen` `fseek` `fread` | `d2_GetBMPData.c:76` |
+| 3 | RLE8 decode loop | pair | `count != 0` | Loop test | Encoded run: count bytes of color code at buffer[width * row + col]. | `col += count` | `memset` | `d2_GetBMPData.c:70` |
+| 4 | RLE8 decode loop | pair | `code == 0` | Loop test | The current row of the picture is complete and decoding goes on with the next row. This is escape 0, end of line. | `col = 0`<br>`row++` |  | `d2_GetBMPData.c:36` |
+| 5 | RLE8 decode loop | pair | `code == 1` | Loop test | Escape 1, end of bitmap: in d2_GetBMPData rowIndex jumps to the signed biHeight. vfs_LoadBmpBuffer sets the column to 0 and the row to abs(biHeight) instead (0x0040194a). | `row = height` |  | `d2_GetBMPData.c:40` |
+| 6 | RLE8 decode loop | pair | `code == 2` | Loop test | Escape 2, delta: a second pair gives the column and row offsets. | `col += dx`<br>`row += dy` | `fread` | `d2_GetBMPData.c:43` |
+| 7 | RLE8 decode loop | pair |  | Loop test | Escape 3 to 255, literal run: code bytes are read into the buffer. An odd code reads code + 1 bytes to consume the pad byte. | `col += code` | `fread` | `d2_GetBMPData.c:48` |
+| 8 | Loop test | automatic | `row < abs(height)` | RLE8 decode loop | More rows remain: read the next pair. |  |  | `d2_GetBMPData.c:32` |
+| 9 | Loop test | automatic |  | Close and flip | All rows are done or end of bitmap was read: leave the loop. |  |  | `d2_GetBMPData.c:32` |
+| 10 | Close and flip | automatic | `flipRows && height > 0` | Idle | Row i is swapped with row height - 1 - i for the first height / 2 rows through a temporary row allocated with tag str_gfx_tGetBMPData. | `flipped = 1`<br>`ret = 1` | `fclose` `m_alloc` `memcpy` `m_FreeTracked` | `d2_GetBMPData.c:79` |
+| 11 | Close and flip | automatic |  | Idle | No flip requested or the height is not positive: close the file and return 1. | `ret = 1` | `fclose` | `d2_GetBMPData.c:98` |
 
 ## Events
 

@@ -38,10 +38,10 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Waypoints left | visit | `wp < waypoints` | Waypoints left | The patrol heads for the next building on its round. | `wp++` |  | `he_UpdateRobberyAction.c:235` |
-| 1 | Waypoints left | visit |  | Lap done | All buildings of the round were visited. The patrol starts a new lap from its main target. | `wp = 0`<br>`laps++` |  | `he_UpdateRobberyAction.c:276` |
-| 2 | Lap done | visit | `wp < waypoints` | Waypoints left | A new lap is under way and the patrol heads for the first building of the round again. | `wp++` |  | `he_UpdateRobberyAction.c:235` |
-| 3 | Lap done | visit |  | Lap done | The round has no usable buildings, so each visit only counts another lap. | `wp = 0`<br>`laps++` |  | `he_UpdateRobberyAction.c:276` |
+| 0 | Waypoints left | visit | `wp < waypoints` | Waypoints left | The patrol heads for the next building on its round. | `wp++` |  | `he_UpdateRobberyAction.c:224` |
+| 1 | Waypoints left | visit |  | Lap done | All buildings of the round were visited. The patrol starts a new lap from its main target. | `wp = 0`<br>`laps++` |  | `he_UpdateRobberyAction.c:265` |
+| 2 | Lap done | visit | `wp < waypoints` | Waypoints left | A new lap is under way and the patrol heads for the first building of the round again. | `wp++` |  | `he_UpdateRobberyAction.c:224` |
+| 3 | Lap done | visit |  | Lap done | The round has no usable buildings, so each visit only counts another lap. | `wp = 0`<br>`laps++` |  | `he_UpdateRobberyAction.c:265` |
 
 ## Events
 

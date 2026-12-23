@@ -78,4 +78,4 @@ stateDiagram-v2
 ## Notes
 
 - Create handler registered for action kind 0x89; the per-step handler is he_RunHauchDesVerfalls, which owns the states after this decision.
-- Registered in he_RegisterFriedhofHandlers.c:32.
+- Registered in he_RegisterFriedhofHandlers.c:39.

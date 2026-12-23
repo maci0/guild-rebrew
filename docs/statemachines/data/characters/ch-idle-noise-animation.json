@@ -100,7 +100,7 @@
     {
       "id": "disabled",
       "label": "Disabled (0x1000 clear)",
-      "doc": "The character stands or sits still when it has nothing to do. ch_Update never sets 0x1000 again; only ch_CreateMesh and the debug hotkey handler (d2_DispatchDebugHotkey.c:177) set it. Coming from the attached state, flag 0x2000 stays set.",
+      "doc": "The character stands or sits still when it has nothing to do. ch_Update never sets 0x1000 again; only ch_CreateMesh and the debug hotkey handler (d2_DispatchDebugHotkey.c:176) set it. Coming from the attached state, flag 0x2000 stays set.",
       "value": "0"
     }
   ],
@@ -117,7 +117,7 @@
       "calls": [
         "d3_RemoveObjectAnimation"
       ],
-      "src": "ch_Update.c:71",
+      "src": "ch_Update.c:68",
       "doc": "The character got an action, so the idle animation is removed to make room for the action's own animation."
     },
     {
@@ -131,7 +131,7 @@
       "calls": [
         "ch_AttachAni"
       ],
-      "src": "ch_Update.c:115",
+      "src": "ch_Update.c:112",
       "doc": "The idle animation could not be attached, so the feature is switched off for this character."
     },
     {
@@ -145,7 +145,7 @@
       "calls": [
         "ch_AttachAni"
       ],
-      "src": "ch_Update.c:126",
+      "src": "ch_Update.c:123",
       "doc": "The idle animation could not be attached again, so the feature is switched off for this character. Flag 0x2000 is not cleared on this path."
     },
     {
@@ -160,7 +160,7 @@
       "calls": [
         "ch_AttachAni"
       ],
-      "src": "ch_Update.c:108",
+      "src": "ch_Update.c:105",
       "doc": "An idle character that sits gets the seated idle animation."
     },
     {
@@ -175,7 +175,7 @@
       "calls": [
         "ch_AttachAni"
       ],
-      "src": "ch_Update.c:119",
+      "src": "ch_Update.c:116",
       "doc": "An idle character that stands gets the standing idle animation."
     },
     {
@@ -191,7 +191,7 @@
         "ch_AttachAni"
       ],
       "doc": "Re-attached after the previous clip ended.",
-      "src": "ch_Update.c:108"
+      "src": "ch_Update.c:105"
     },
     {
       "from": "attached",
@@ -205,7 +205,7 @@
       "calls": [
         "ch_AttachAni"
       ],
-      "src": "ch_Update.c:119",
+      "src": "ch_Update.c:116",
       "doc": "The idle animation is missing although the flag says attached, so the standing idle animation is attached again."
     },
     {
@@ -219,12 +219,12 @@
       "calls": [
         "ch_CheckAniMorph"
       ],
-      "src": "ch_CheckAniMorph.c:57",
+      "src": "ch_CheckAniMorph.c:53",
       "doc": "The idle animation played to its end and the morph check cleared it. The flag stays set and the next frame attaches it again."
     }
   ],
   "notes": [
-    "The attached clip gets started = 0 at +0x6c and its bit 0x10 at +0x6d cleared (ch_Update.c:110).",
-    "Flag 0x2000 is only cleared on the path that removes the clip before an action runs (ch_Update.c:77)."
+    "The attached clip gets started = 0 at +0x6c and its bit 0x10 at +0x6d cleared (ch_Update.c:107).",
+    "Flag 0x2000 is only cleared on the path that removes the clip before an action runs (ch_Update.c:74)."
   ]
 }

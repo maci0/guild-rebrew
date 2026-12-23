@@ -103,7 +103,7 @@
     "d2_DestroyForm"
    ],
    "doc": "The player right clicks; all changes on the page are thrown away.",
-   "src": "d2_ShowGameOptions.c:168"
+   "src": "d2_ShowGameOptions.c:167"
   },
   {
    "from": "open",
@@ -113,7 +113,7 @@
     "d2_DestroyForm"
    ],
    "doc": "The player presses Escape; all changes on the page are thrown away.",
-   "src": "d2_ShowGameOptions.c:168"
+   "src": "d2_ShowGameOptions.c:167"
   },
   {
    "from": "open",
@@ -123,7 +123,7 @@
     "d2_DestroyForm"
    ],
    "doc": "The player cancels; all changes on the page are thrown away.",
-   "src": "d2_ShowGameOptions.c:177"
+   "src": "d2_ShowGameOptions.c:176"
   },
   {
    "from": "open",
@@ -136,7 +136,7 @@
     "d2_GetControlValue"
    ],
    "doc": "The player accepts the settings. Invert mouse is always stored as off.",
-   "src": "d2_ShowGameOptions.c:173"
+   "src": "d2_ShowGameOptions.c:172"
   },
   {
    "from": "commit",
@@ -156,7 +156,7 @@
     "d2_DestroyForm"
    ],
    "doc": "The panel layout changed while in the town view, so the HUD panels are rebuilt with the new layout and the ground plan is marked for redraw before the options are saved to the ini file.",
-   "src": "d2_ShowGameOptions.c:194"
+   "src": "d2_ShowGameOptions.c:193"
   },
   {
    "from": "commit",
@@ -170,7 +170,7 @@
     "d2_DestroyForm"
    ],
    "doc": "The options are written to the ini file and applied to the running game.",
-   "src": "d2_ShowGameOptions.c:204"
+   "src": "d2_ShowGameOptions.c:203"
   }
  ],
  "notes": [

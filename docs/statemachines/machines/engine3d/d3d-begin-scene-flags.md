@@ -36,17 +36,17 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | No fog, no depth |  | initial | A pass without fog or depth: nothing fades with distance and draw order decides what is on top. Callers in the source are d3_CreateSceneResource (0, 0, 0) and the sky dome pass when fog is off. |  |
 | Depth only |  | normal | A 3D pass without fog. |  |
-| Fog only |  | normal | Fog without depth testing. The sky dome pass uses it when fog is on: d3_RenderSky calls d3d_BeginScene(d3_FogEnabled, colour, 0) (d3_RenderSky.c:82). |  |
+| Fog only |  | normal | Fog without depth testing. The sky dome pass uses it when fog is on: d3_RenderSky calls d3d_BeginScene(d3_FogEnabled, colour, 0) (d3_RenderSky.c:83). |  |
 | Fog and depth |  | normal | The normal outdoor 3D pass: far objects fade into the fog colour and the depth buffer sorts the scene. |  |
 
 ## Transitions
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | any state | begin | `fog_arg && depth_arg` | Fog and depth | The fog colour (state 0x22) is set, fog (0x1c) switched on and the depth buffer (state 7) set to the device's depth mode g_fe79a0. | `fog = 1`<br>`depth = 1`<br>`zwrite = !no_zwrite` | `BeginScene` `SetTexture` `SetRenderState` `d3d_LogResultError` | `d3_d3d.c:2736` |
-| 1 | any state | begin | `fog_arg` | Fog only | Fog is switched on, depth testing and depth writes are switched off. | `fog = 1`<br>`depth = 0`<br>`zwrite = 0` | `BeginScene` `SetTexture` `SetRenderState` `d3d_LogResultError` | `d3_d3d.c:2750` |
-| 2 | any state | begin | `depth_arg` | Depth only | Fog is switched off and the fog colour left as it was. The depth buffer is on. | `fog = 0`<br>`depth = 1`<br>`zwrite = !no_zwrite` | `BeginScene` `SetTexture` `SetRenderState` `d3d_LogResultError` | `d3_d3d.c:2761` |
-| 3 | any state | begin |  | No fog, no depth | The frame is drawn flat, without fog and without depth: later drawing covers earlier drawing. | `fog = 0`<br>`depth = 0`<br>`zwrite = 0` | `BeginScene` `SetTexture` `SetRenderState` `d3d_LogResultError` | `d3_d3d.c:2784` |
+| 0 | any state | begin | `fog_arg && depth_arg` | Fog and depth | The fog colour (state 0x22) is set, fog (0x1c) switched on and the depth buffer (state 7) set to the device's depth mode g_fe79a0. | `fog = 1`<br>`depth = 1`<br>`zwrite = !no_zwrite` | `BeginScene` `SetTexture` `SetRenderState` `d3d_LogResultError` | `d3_d3d.c:2921` |
+| 1 | any state | begin | `fog_arg` | Fog only | Fog is switched on, depth testing and depth writes are switched off. | `fog = 1`<br>`depth = 0`<br>`zwrite = 0` | `BeginScene` `SetTexture` `SetRenderState` `d3d_LogResultError` | `d3_d3d.c:2935` |
+| 2 | any state | begin | `depth_arg` | Depth only | Fog is switched off and the fog colour left as it was. The depth buffer is on. | `fog = 0`<br>`depth = 1`<br>`zwrite = !no_zwrite` | `BeginScene` `SetTexture` `SetRenderState` `d3d_LogResultError` | `d3_d3d.c:2946` |
+| 3 | any state | begin |  | No fog, no depth | The frame is drawn flat, without fog and without depth: later drawing covers earlier drawing. | `fog = 0`<br>`depth = 0`<br>`zwrite = 0` | `BeginScene` `SetTexture` `SetRenderState` `d3d_LogResultError` | `d3_d3d.c:2969` |
 
 ## Events
 

@@ -141,7 +141,7 @@
     {
       "id": "c-loan",
       "label": "Ask for a loan",
-      "doc": "ai_StartKreditNehmen is called directly with parent id 0x43 and a shortfall request (out1 = {type 0x12, +8 shortfall}). Its answer becomes the answer of this callback, but it accepts only parent ids 0x33, 0x13, 0x10 and 0x11 (ai_StartKreditNehmen.c:75), so it always returns 0 here.",
+      "doc": "ai_StartKreditNehmen is called directly with parent id 0x43 and a shortfall request (out1 = {type 0x12, +8 shortfall}). Its answer becomes the answer of this callback, but it accepts only parent ids 0x33, 0x13, 0x10 and 0x11 (ai_StartKreditNehmen.c:59), so it always returns 0 here.",
       "kind": "choice",
       "machine": "ai-start-kredit-nehmen"
     },
@@ -320,6 +320,6 @@
   ],
   "notes": [
     "Status is SIZE_MISMATCH in every edition. The transitions were read from the GOLDTL decompile at 0x0048e850. The C body in ai_StartSculpture.c (lines 35..101) shows the same control flow.",
-    "The native call at 0x0048e9a0 pushes 0x43 as parent id for ai_StartKreditNehmen (RELOC), whose test at ai_StartKreditNehmen.c:75 accepts only 0x33, 0x13, 0x10 and 0x11. The loan path therefore never succeeds in this matched code."
+    "The native call at 0x0048e9a0 pushes 0x43 as parent id for ai_StartKreditNehmen (RELOC), whose test at ai_StartKreditNehmen.c:59 accepts only 0x33, 0x13, 0x10 and 0x11. The loan path therefore never succeeds in this matched code."
   ]
 }

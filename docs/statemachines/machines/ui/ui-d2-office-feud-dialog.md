@@ -43,12 +43,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not running | enter |  | Dialog loop | The confirmation dialog opens and addresses the local player by title. | `close_requested = 0`<br>`sent = 0` | `d2_LoadForm` `d2_CenterDialogWindows` `d2_SetOverlayAnimation` `d2_SetForm` `d2_InitWindowBounds` `io_AppendText` | `d2_RunOfficeFeudDialog.c:55` |
-| 1 | Dialog loop | right-click |  | Dialog loop | The player dismisses the question with the right mouse button; nothing is sent. | `close_requested = 1` |  | `d2_RunOfficeFeudDialog.c:71` |
-| 2 | Dialog loop | press-accept |  | Dialog loop | The player confirms and tries to win the favour of the chosen office group. Office action 4 is sent with the caller's argument, the same code as in the discord dialog (request x0 = 4 on the local player's entity slot). For this guild master amt_HandleOfficeAction rolls for success (random value above 0.3) and then raises the relation to the holders. The player loses 8 health either way. Close code 2 also closes the chamber menu. | `sent = 1`<br>`close_requested = 2` | `amt_HandleOfficeAction` | `d2_RunOfficeFeudDialog.c:74` |
-| 3 | Dialog loop | press-cancel | `accept_code != 1` | Dialog loop | The player presses the decline button; nothing is sent. | `close_requested = 1` |  | `d2_RunOfficeFeudDialog.c:80` |
-| 4 | Dialog loop | frame | `close_requested != 0` | Closed | An answer was given (or the frame loop closed the level for a cutscene or round end), so the dialog window is removed. main_RunFrameLoop decrements d2_DialogCloseRequested by one. |  | `d2_DestroyForm` | `d2_RunOfficeFeudDialog.c:83` |
-| 5 | Dialog loop | frame |  | Dialog loop | No answer yet; the dialog stays on screen. |  |  | `d2_RunOfficeFeudDialog.c:83` |
+| 0 | Not running | enter |  | Dialog loop | The confirmation dialog opens and addresses the local player by title. | `close_requested = 0`<br>`sent = 0` | `d2_LoadForm` `d2_CenterDialogWindows` `d2_SetOverlayAnimation` `d2_SetForm` `d2_InitWindowBounds` `io_AppendText` | `d2_RunOfficeFeudDialog.c:54` |
+| 1 | Dialog loop | right-click |  | Dialog loop | The player dismisses the question with the right mouse button; nothing is sent. | `close_requested = 1` |  | `d2_RunOfficeFeudDialog.c:70` |
+| 2 | Dialog loop | press-accept |  | Dialog loop | The player confirms and tries to win the favour of the chosen office group. Office action 4 is sent with the caller's argument, the same code as in the discord dialog (request x0 = 4 on the local player's entity slot). For this guild master amt_HandleOfficeAction rolls for success (random value above 0.3) and then raises the relation to the holders. The player loses 8 health either way. Close code 2 also closes the chamber menu. | `sent = 1`<br>`close_requested = 2` | `amt_HandleOfficeAction` | `d2_RunOfficeFeudDialog.c:73` |
+| 3 | Dialog loop | press-cancel | `accept_code != 1` | Dialog loop | The player presses the decline button; nothing is sent. | `close_requested = 1` |  | `d2_RunOfficeFeudDialog.c:79` |
+| 4 | Dialog loop | frame | `close_requested != 0` | Closed | An answer was given (or the frame loop closed the level for a cutscene or round end), so the dialog window is removed. main_RunFrameLoop decrements d2_DialogCloseRequested by one. |  | `d2_DestroyForm` | `d2_RunOfficeFeudDialog.c:82` |
+| 5 | Dialog loop | frame |  | Dialog loop | No answer yet; the dialog stays on screen. |  |  | `d2_RunOfficeFeudDialog.c:82` |
 
 ## Events
 

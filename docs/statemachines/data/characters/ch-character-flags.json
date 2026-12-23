@@ -404,7 +404,7 @@
       "actions": [
         "walk_debug = 1"
       ],
-      "src": "ch_WalkOnPath.c:87",
+      "src": "ch_WalkOnPath.c:74",
       "doc": "A debug marker records that a walk ended on this character."
     },
     {
@@ -414,7 +414,7 @@
       "actions": [
         "walk_debug = 0"
       ],
-      "src": "ch_BuildWalkPath.c:76",
+      "src": "ch_BuildWalkPath.c:71",
       "doc": "A new walk clears the debug marker."
     },
     {
@@ -425,7 +425,7 @@
         "walk_debug = 0"
       ],
       "doc": "Only when the idle avoidance branch does not apply.",
-      "src": "ch_Update.c:94"
+      "src": "ch_Update.c:91"
     },
     {
       "from": "live",
@@ -444,7 +444,7 @@
       "actions": [
         "hidden = 1"
       ],
-      "src": "ch_SetVisible.c:64",
+      "src": "ch_SetVisible.c:63",
       "doc": "The character disappears from the player's view, because it is not drawn while the bit is set."
     },
     {
@@ -454,7 +454,7 @@
       "actions": [
         "hidden = 0"
       ],
-      "src": "ch_SetVisible.c:61",
+      "src": "ch_SetVisible.c:60",
       "doc": "The character is drawn again."
     },
     {
@@ -484,7 +484,7 @@
       "actions": [
         "lowpoly_failed = 1"
       ],
-      "src": "character_c/ch_Updatelowpoly.c:349",
+      "src": "character_c/ch_Updatelowpoly.c:354",
       "doc": "The simple model gets no walk clip for the rest of this character's life."
     },
     {
@@ -494,7 +494,7 @@
       "actions": [
         "noise_attached = 1"
       ],
-      "src": "ch_Update.c:112",
+      "src": "ch_Update.c:109",
       "doc": "The character plays its idle animation."
     },
     {
@@ -504,7 +504,7 @@
       "actions": [
         "noise_attached = 0"
       ],
-      "src": "ch_Update.c:77",
+      "src": "ch_Update.c:74",
       "doc": "The idle animation made room for an action."
     },
     {
@@ -514,7 +514,7 @@
       "actions": [
         "noise_enabled = 0"
       ],
-      "src": "ch_Update.c:115",
+      "src": "ch_Update.c:112",
       "doc": "The character will not get idle animations any more."
     },
     {
@@ -539,11 +539,11 @@
     }
   ],
   "notes": [
-    "Bit 0x0200 forces the low poly model (ch_Updatelowpoly.c:264) and bit 0x8000 blocks the idle avoidance walk (ch_Update.c:83). cut_SpawnCombatActor.c:52 sets 0x8000. The script command SetLowPoly sets 0x0200 (SetLowPoly.c:20) and clears it (SetLowPoly.c:23).",
+    "Bit 0x0200 forces the low poly model (ch_Updatelowpoly.c:269) and bit 0x8000 blocks the idle avoidance walk (ch_Update.c:80). cut_SpawnCombatActor.c:52 sets 0x8000. The script command SetLowPoly sets 0x0200 (SetLowPoly.c:19) and clears it (SetLowPoly.c:22).",
     "Mask 0x0400 is set by d3_UpdateConquerFlag.c:52 on the character of the entity that conquered a flag; no reader of it was found in the reconstructed C, so its effect is unknown.",
-    "Other writers outside this slice's candidate list: d2_DispatchDebugHotkey.c:177 sets 0x1000 on a debug-spawned character, d2_ChooseCharacterModel.c:221 sets 0x0008 on the model shown in the character choice screen, and ch_WalkOnPath58.c:86 clears 0x0008 when that walk starts.",
+    "Other writers outside this slice's candidate list: d2_DispatchDebugHotkey.c:176 sets 0x1000 on a debug-spawned character, d2_ChooseCharacterModel.c:221 sets 0x0008 on the model shown in the character choice screen, and ch_WalkOnPath58.c:86 clears 0x0008 when that walk starts.",
     "Bit 0x0002 is also set and cleared by ch_ExecPlayAnimation.c:18 and :24 and set by ch_ExecuteAttachAnimation.c:31, bit 0x0004 by ch_SetObjectAnimationPaused.c:20. Those files are outside this slice's candidate list.",
-    "Bit 0x0008 is set at every walk removal path while ch_SceneDebugSwitch is nonzero: ch_WalkOnPath.c:87, :156, :185, ch_UpdateWalkOnPath.c:122, :202, ch_StartWalkAnimation.c:71, ch_BuildWalkPath.c:101, :168, ch_WalkOnPath58.c:163, :296, :460.",
+    "Bit 0x0008 is set at every walk removal path while ch_SceneDebugSwitch is nonzero: ch_WalkOnPath.c:74, :143, :172, ch_UpdateWalkOnPath.c:122, :202, ch_StartWalkAnimation.c:71, ch_BuildWalkPath.c:96, :163, ch_WalkOnPath58.c:163, :296, :460.",
     "ch_ApplyCharacterSeparation is SIZE_MISMATCH; the set (0x00402f62) and clear (0x00402fcd) of bit 0x0001 were read from the disassembly.",
     "GOLD ch_SetVisible also refreshes object lighting when showing.",
     "ch_ApplyCharacterSeparation (0x00402d00), the only setter of bit 0x0001 listed here, has no call, jump or data reference in GoldTL (byte scan; a computed pointer is not ruled out), so it is probably unused in the shipped game."

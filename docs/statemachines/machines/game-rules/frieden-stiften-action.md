@@ -59,20 +59,20 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | start |  | NPC or player | An office holder starts Frieden stiften (making peace between two persons). | `result = 0` |  | `gm_HandleFriedenStiften.c:41` |
-| 1 | NPC or player | automatic | `!is_local && ap < 3` | Returned | The AI person has fewer than the 3 action points needed. The AI person cannot afford the action. Code 0x20 reports that to the AI caller; the exact meaning of the bit was not established. | `ret = 0x20` |  | `gm_HandleFriedenStiften.c:58` |
-| 2 | NPC or player | automatic | `!is_local && !first_found` | Returned | The first person to reconcile no longer exists. The AI sent a request the action cannot carry out. Code 0x60 reports the rejection to the AI caller; the meaning of its two bits was not established. | `ret = 0x60` |  | `gm_HandleFriedenStiften.c:62` |
-| 3 | NPC or player | automatic | `!is_local && !second_found` | Returned | The second person to reconcile no longer exists. The AI sent a request the action cannot carry out. Code 0x60 reports the rejection to the AI caller; the meaning of its two bits was not established. | `ret = 0x60` |  | `gm_HandleFriedenStiften.c:66` |
-| 4 | NPC or player | automatic | `!is_local` | Returned | The AI person reconciles the two: each gains favor toward the other, and each of them who belongs to a player (kind 6 or 7) gets message 0x1de8. Code 0x10 tells the AI caller the action was carried out. | `ap -= 3`<br>`ret = 0x10` | `cm_RequestCopyEntityData` `cm_RequestModifyHealth` `he_PostEntityMessage` | `gm_HandleFriedenStiften.c:69` |
-| 5 | NPC or player | automatic |  | Pick first person | The player is asked for the first person. |  | `d2_OpenTargetPicker` | `gm_HandleFriedenStiften.c:88` |
-| 6 | Pick first person | picker-cancelled |  | Returned | The player left the first picker. Nothing is spent. | `ret = 0` |  | `gm_HandleFriedenStiften.c:89` |
-| 7 | Pick first person | picked |  | Pick second person | The first person is chosen. The picker opens again for the second. |  | `d2_OpenTargetPicker` | `gm_HandleFriedenStiften.c:93` |
-| 8 | Pick second person | picker-cancelled |  | Returned | The player left the second picker. Nothing is spent. | `ret = 0` |  | `gm_HandleFriedenStiften.c:94` |
-| 9 | Pick second person | picked |  | Modal dialog open | Both persons are chosen. The player sees a confirmation form. |  | `d2_LoadForm` | `gm_HandleFriedenStiften.c:97` |
-| 10 | Modal dialog open | ok | `blocker_ok` | Dialog closing | The player confirms: 3 points are spent, the two persons gain favor toward each other, a box reports the result, and each reconciled person who belongs to a player (kind 6 or 7) gets message 0x1de8. | `ap -= 3`<br>`result = 1` | `cm_RequestCopyEntityData` `cm_RequestModifyHealth` `d2_ShowModalMessageBox` `he_PostEntityMessage` | `gm_HandleFriedenStiften.c:107` |
-| 11 | Modal dialog open | cancel |  | Dialog closing | The player backs out with the cancel button. Nothing is spent. |  |  | `gm_HandleFriedenStiften.c:128` |
-| 12 | Modal dialog open | right-click |  | Dialog closing | A right click closes the dialog like cancel. Nothing is spent. |  |  | `gm_HandleFriedenStiften.c:132` |
-| 13 | Dialog closing | automatic |  | Returned | The form is removed and the privilege handler learns whether the action was carried out. | `ret = result` | `d2_DestroyForm` | `gm_HandleFriedenStiften.c:136` |
+| 0 | Idle | start |  | NPC or player | An office holder starts Frieden stiften (making peace between two persons). | `result = 0` |  | `gm_HandleFriedenStiften.c:40` |
+| 1 | NPC or player | automatic | `!is_local && ap < 3` | Returned | The AI person has fewer than the 3 action points needed. The AI person cannot afford the action. Code 0x20 reports that to the AI caller; the exact meaning of the bit was not established. | `ret = 0x20` |  | `gm_HandleFriedenStiften.c:57` |
+| 2 | NPC or player | automatic | `!is_local && !first_found` | Returned | The first person to reconcile no longer exists. The AI sent a request the action cannot carry out. Code 0x60 reports the rejection to the AI caller; the meaning of its two bits was not established. | `ret = 0x60` |  | `gm_HandleFriedenStiften.c:61` |
+| 3 | NPC or player | automatic | `!is_local && !second_found` | Returned | The second person to reconcile no longer exists. The AI sent a request the action cannot carry out. Code 0x60 reports the rejection to the AI caller; the meaning of its two bits was not established. | `ret = 0x60` |  | `gm_HandleFriedenStiften.c:65` |
+| 4 | NPC or player | automatic | `!is_local` | Returned | The AI person reconciles the two: each gains favor toward the other, and each of them who belongs to a player (kind 6 or 7) gets message 0x1de8. Code 0x10 tells the AI caller the action was carried out. | `ap -= 3`<br>`ret = 0x10` | `cm_RequestCopyEntityData` `cm_RequestModifyHealth` `he_PostEntityMessage` | `gm_HandleFriedenStiften.c:68` |
+| 5 | NPC or player | automatic |  | Pick first person | The player is asked for the first person. |  | `d2_OpenTargetPicker` | `gm_HandleFriedenStiften.c:87` |
+| 6 | Pick first person | picker-cancelled |  | Returned | The player left the first picker. Nothing is spent. | `ret = 0` |  | `gm_HandleFriedenStiften.c:88` |
+| 7 | Pick first person | picked |  | Pick second person | The first person is chosen. The picker opens again for the second. |  | `d2_OpenTargetPicker` | `gm_HandleFriedenStiften.c:92` |
+| 8 | Pick second person | picker-cancelled |  | Returned | The player left the second picker. Nothing is spent. | `ret = 0` |  | `gm_HandleFriedenStiften.c:93` |
+| 9 | Pick second person | picked |  | Modal dialog open | Both persons are chosen. The player sees a confirmation form. |  | `d2_LoadForm` | `gm_HandleFriedenStiften.c:96` |
+| 10 | Modal dialog open | ok | `blocker_ok` | Dialog closing | The player confirms: 3 points are spent, the two persons gain favor toward each other, a box reports the result, and each reconciled person who belongs to a player (kind 6 or 7) gets message 0x1de8. | `ap -= 3`<br>`result = 1` | `cm_RequestCopyEntityData` `cm_RequestModifyHealth` `d2_ShowModalMessageBox` `he_PostEntityMessage` | `gm_HandleFriedenStiften.c:106` |
+| 11 | Modal dialog open | cancel |  | Dialog closing | The player backs out with the cancel button. Nothing is spent. |  |  | `gm_HandleFriedenStiften.c:127` |
+| 12 | Modal dialog open | right-click |  | Dialog closing | A right click closes the dialog like cancel. Nothing is spent. |  |  | `gm_HandleFriedenStiften.c:131` |
+| 13 | Dialog closing | automatic |  | Returned | The form is removed and the privilege handler learns whether the action was carried out. | `ret = result` | `d2_DestroyForm` | `gm_HandleFriedenStiften.c:135` |
 
 ## Events
 

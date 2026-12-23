@@ -74,31 +74,31 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | request-tier1 |  | Tier 1 check | A guild master wants to manipulate prices. |  |  | `aemter.c:4366` |
-| 1 | Tier 1 check | automatic | `office < 0x1e \|\| office > 0x21` | Denied | The character is not a guild master, so the privilege does not exist for him. | `check = 0`<br>returns `0` |  | `aemter.c:4367` |
-| 2 | Tier 1 check | automatic | `used & 0x4000000` | Denied | Price manipulation was already used and is still marked. | `check = -1`<br>returns `-1` |  | `aemter.c:4370` |
-| 3 | Tier 1 check | automatic | `points < 3` | Denied | The character has fewer than 3 points left. | `check = -2`<br>returns `-2` |  | `aemter.c:4374` |
-| 4 | Tier 1 check | automatic |  | Tier 1: price manipulation | Price manipulation is allowed and its dialog or AI action may run. | `check = 1`<br>returns `1` |  | `aemter.c:4377` |
-| 5 | Idle | request-tier2 |  | Tier 2 check | A guild master wants to use the level 2 privilege. |  |  | `aemter.c:4431` |
-| 6 | Tier 2 check | automatic | `office < 0x1e \|\| office > 0x21` | Denied | The character is not a guild master. | `check = 0`<br>returns `0` |  | `aemter.c:4432` |
-| 7 | Tier 2 check | automatic | `house_level < 2` | Denied | The guild house is missing, still under construction (mask 1 of +0x5a) or below level 2. Guild house category by office: 0x1e 0x17, 0x1f 0x18, 0x20 0x19, 0x21 0x1a. | `check = 0`<br>returns `0` |  | `aemter.c:4454` |
-| 8 | Tier 2 check | automatic | `used & 0x8000000` | Denied | The level 2 privilege was already used and is still marked. | `check = -1`<br>returns `-1` |  | `aemter.c:4457` |
-| 9 | Tier 2 check | automatic | `points < 5` | Denied | The character has fewer than 5 points left. | `check = -2`<br>returns `-2` |  | `aemter.c:4460` |
-| 10 | Tier 2 check | automatic |  | Tier 2: unrest | The level 2 privilege is allowed. | `check = 1`<br>returns `1` |  | `aemter.c:4460` |
-| 11 | Idle | request-tier3 |  | Tier 3 check | A guild master wants to use the level 3 privilege. |  |  | `aemter.c:4514` |
-| 12 | Tier 3 check | automatic | `office < 0x1e \|\| office > 0x21` | Denied | The character is not a guild master. | `check = 0`<br>returns `0` |  | `aemter.c:4515` |
-| 13 | Tier 3 check | automatic | `house_level < 3` | Denied | The guild house is missing, still under construction (mask 1 of +0x5a) or below level 3. | `check = 0`<br>returns `0` |  | `aemter.c:4537` |
-| 14 | Tier 3 check | automatic | `used & 0x10000000` | Denied | The level 3 privilege was already used and is still marked. | `check = -1`<br>returns `-1` |  | `aemter.c:4540` |
-| 15 | Tier 3 check | automatic | `points < 8` | Denied | The character has fewer than 8 points left. | `check = -2`<br>returns `-2` |  | `aemter.c:4543` |
-| 16 | Tier 3 check | automatic |  | Tier 3: office intrigue | The level 3 privilege is allowed. | `check = 1`<br>returns `1` |  | `aemter.c:4543` |
-| 17 | Denied | finished |  | Idle | The menu returns without running the privilege. |  |  | `aemter.c:4367` |
-| 18 | Tier 1: price manipulation | finished | `!executed` | Idle | The dialog was closed or gm_ExecZunftPreismanipulation refused the request (no building, recipe or market slot), so nothing is marked. |  |  | `aemter.c:4577` |
-| 19 | Tier 2: unrest | finished | `!executed` | Idle | The dialog was closed or gm_ExecZunftAufruhr refused the target (no building, own or ownerless building), so nothing is marked. |  |  | `aemter.c:4698` |
-| 20 | Tier 3: office intrigue | finished | `!executed` | Idle | The dialog was closed or amt_HandleOfficeAction refused the target, so nothing is marked. |  |  | `aemter.c:4800` |
-| 21 | Tier 1: price manipulation | finished |  | Privilege marked as used | Price manipulation ran and set its used mark. |  |  | `aemter.c:4662` |
-| 22 | Tier 2: unrest | finished |  | Privilege marked as used | The unrest ran and set its used mark. |  |  | `aemter.c:4740` |
-| 23 | Tier 3: office intrigue | finished |  | Privilege marked as used | The office intrigue ran and set its used mark. |  |  | `aemter.c:4821` |
-| 24 | Privilege marked as used | automatic |  | Idle | Control returns to the caller. The mark stays on the character. |  |  | `aemter.c:4662` |
+| 0 | Idle | request-tier1 |  | Tier 1 check | A guild master wants to manipulate prices. |  |  | `aemter.c:4358` |
+| 1 | Tier 1 check | automatic | `office < 0x1e \|\| office > 0x21` | Denied | The character is not a guild master, so the privilege does not exist for him. | `check = 0`<br>returns `0` |  | `aemter.c:4359` |
+| 2 | Tier 1 check | automatic | `used & 0x4000000` | Denied | Price manipulation was already used and is still marked. | `check = -1`<br>returns `-1` |  | `aemter.c:4362` |
+| 3 | Tier 1 check | automatic | `points < 3` | Denied | The character has fewer than 3 points left. | `check = -2`<br>returns `-2` |  | `aemter.c:4366` |
+| 4 | Tier 1 check | automatic |  | Tier 1: price manipulation | Price manipulation is allowed and its dialog or AI action may run. | `check = 1`<br>returns `1` |  | `aemter.c:4369` |
+| 5 | Idle | request-tier2 |  | Tier 2 check | A guild master wants to use the level 2 privilege. |  |  | `aemter.c:4423` |
+| 6 | Tier 2 check | automatic | `office < 0x1e \|\| office > 0x21` | Denied | The character is not a guild master. | `check = 0`<br>returns `0` |  | `aemter.c:4424` |
+| 7 | Tier 2 check | automatic | `house_level < 2` | Denied | The guild house is missing, still under construction (mask 1 of +0x5a) or below level 2. Guild house category by office: 0x1e 0x17, 0x1f 0x18, 0x20 0x19, 0x21 0x1a. | `check = 0`<br>returns `0` |  | `aemter.c:4446` |
+| 8 | Tier 2 check | automatic | `used & 0x8000000` | Denied | The level 2 privilege was already used and is still marked. | `check = -1`<br>returns `-1` |  | `aemter.c:4449` |
+| 9 | Tier 2 check | automatic | `points < 5` | Denied | The character has fewer than 5 points left. | `check = -2`<br>returns `-2` |  | `aemter.c:4452` |
+| 10 | Tier 2 check | automatic |  | Tier 2: unrest | The level 2 privilege is allowed. | `check = 1`<br>returns `1` |  | `aemter.c:4452` |
+| 11 | Idle | request-tier3 |  | Tier 3 check | A guild master wants to use the level 3 privilege. |  |  | `aemter.c:4506` |
+| 12 | Tier 3 check | automatic | `office < 0x1e \|\| office > 0x21` | Denied | The character is not a guild master. | `check = 0`<br>returns `0` |  | `aemter.c:4507` |
+| 13 | Tier 3 check | automatic | `house_level < 3` | Denied | The guild house is missing, still under construction (mask 1 of +0x5a) or below level 3. | `check = 0`<br>returns `0` |  | `aemter.c:4529` |
+| 14 | Tier 3 check | automatic | `used & 0x10000000` | Denied | The level 3 privilege was already used and is still marked. | `check = -1`<br>returns `-1` |  | `aemter.c:4532` |
+| 15 | Tier 3 check | automatic | `points < 8` | Denied | The character has fewer than 8 points left. | `check = -2`<br>returns `-2` |  | `aemter.c:4535` |
+| 16 | Tier 3 check | automatic |  | Tier 3: office intrigue | The level 3 privilege is allowed. | `check = 1`<br>returns `1` |  | `aemter.c:4535` |
+| 17 | Denied | finished |  | Idle | The menu returns without running the privilege. |  |  | `aemter.c:4359` |
+| 18 | Tier 1: price manipulation | finished | `!executed` | Idle | The dialog was closed or gm_ExecZunftPreismanipulation refused the request (no building, recipe or market slot), so nothing is marked. |  |  | `aemter.c:4569` |
+| 19 | Tier 2: unrest | finished | `!executed` | Idle | The dialog was closed or gm_ExecZunftAufruhr refused the target (no building, own or ownerless building), so nothing is marked. |  |  | `aemter.c:4690` |
+| 20 | Tier 3: office intrigue | finished | `!executed` | Idle | The dialog was closed or amt_HandleOfficeAction refused the target, so nothing is marked. |  |  | `aemter.c:4792` |
+| 21 | Tier 1: price manipulation | finished |  | Privilege marked as used | Price manipulation ran and set its used mark. |  |  | `aemter.c:4654` |
+| 22 | Tier 2: unrest | finished |  | Privilege marked as used | The unrest ran and set its used mark. |  |  | `aemter.c:4732` |
+| 23 | Tier 3: office intrigue | finished |  | Privilege marked as used | The office intrigue ran and set its used mark. |  |  | `aemter.c:4813` |
+| 24 | Privilege marked as used | automatic |  | Idle | Control returns to the caller. The mark stays on the character. |  |  | `aemter.c:4654` |
 
 ## Events
 
@@ -137,7 +137,7 @@ stateDiagram-v2
 
 ## Notes
 
-- The source has server-only bodies amt_CanUpgradeBuildingTier1, Tier2 and Tier3 with the same tests (aemter.c:4338, 4382, 4465); the client names are gm_CheckZunftPreismanipulation, amt_CanUpgradeBuildingTier2 and amt_CheckHighOfficeEligibility. Tier 1 and tier 3 carry no address and are absent from both server binaries: the test dword [reg+0x1c8], 0x4000000 encoding (f7 81 c8 01 00 00 00 00 00 04, GoldTL 0x004eb232) does not occur there, and the displacement 0x169 occurs only in amt_ApplyOfficeAssignment, amt_ClearEntityOffices, amt_ReleaseEntityOffices and ls_LoadEntities (SERVER 0x1000b58a to 0x10013681). No transition here cites them.
+- The source has server-only bodies amt_CanUpgradeBuildingTier1, Tier2 and Tier3 with the same tests (aemter.c:4330, 4374, 4457); the client names are gm_CheckZunftPreismanipulation, amt_CanUpgradeBuildingTier2 and amt_CheckHighOfficeEligibility. Tier 1 and tier 3 carry no address and are absent from both server binaries: the test dword [reg+0x1c8], 0x4000000 encoding (f7 81 c8 01 00 00 00 00 00 04, GoldTL 0x004eb232) does not occur there, and the displacement 0x169 occurs only in amt_ApplyOfficeAssignment, amt_ClearEntityOffices, amt_ReleaseEntityOffices and ls_LoadEntities (SERVER 0x1000b58a to 0x10013681). No transition here cites them.
 - Which execution function follows which check is taken from the used bit each one sets: gm_ExecZunftPreismanipulation sets 0x4000000, gm_ExecZunftAufruhr sets 0x8000000, amt_HandleOfficeAction sets 0x10000000. The checks themselves do not start the execution. The dialogs and AI methods of the ui and ai slices do.
-- The three checks only compare the action points at +0x194. The execution functions take them off with gm_ModifyHealth: 3 for price manipulation, 5 for the unrest and 8 for the office intrigue (aemter.c:4663, 4739, 4820).
+- The three checks only compare the action points at +0x194. The execution functions take them off with gm_ModifyHealth: 3 for price manipulation, 5 for the unrest and 8 for the office intrigue (aemter.c:4655, 4731, 4812).
 - Callers: d2_RunZunftPreismanipMenu, d2_RunZunftPreismanipulationDialog, ai_StartZunftPreismanipulation (tier 1). d2_StartZunftLevel2Action, d2_RunZunftLevel2Menu, ai_StartZunftAufruhr (tier 2). d2_RunZunftMenu, d2_RunHighOfficePrivilegeDialog, ai_StartZunftLevel3 (tier 3).

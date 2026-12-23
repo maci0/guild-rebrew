@@ -104,7 +104,7 @@
         "d2_SetElementFont",
         "d2_LayoutEntityList"
       ],
-      "src": "d2_PopulateInventoryGrid.c:75",
+      "src": "d2_PopulateInventoryGrid.c:74",
       "doc": "The row is claimed for the goods type: an icon field (image key + 0xdf) and a label are created at row height 76, the icon is disabled in selection mode until the enable pass, and the list is re-sorted."
     },
     {
@@ -116,7 +116,7 @@
         "d2_SetElementValue",
         "d2_SetLabelText"
       ],
-      "src": "d2_PopulateInventoryGrid.c:122",
+      "src": "d2_PopulateInventoryGrid.c:121",
       "doc": "The slider range is set to 0 to the stored amount and the label to amount and goods name."
     },
     {
@@ -130,7 +130,7 @@
         "d2_AddDisplayCounter",
         "d2_SetElementEnabled"
       ],
-      "src": "d2_PopulateInventoryGrid.c:139",
+      "src": "d2_PopulateInventoryGrid.c:138",
       "doc": "The player moved the slider. In selection mode the goods are shown at the cursor with the chosen amount and all other rows are disabled."
     },
     {
@@ -138,7 +138,7 @@
       "to": "selected",
       "event": "populate",
       "guard": "in_store != 0 && ent != 0",
-      "src": "d2_PopulateInventoryGrid.c:139",
+      "src": "d2_PopulateInventoryGrid.c:138",
       "doc": "The chosen amount stays; in selection mode the other rows stay disabled after the enable pass at the start re-enabled them."
     },
     {
@@ -149,7 +149,7 @@
       "calls": [
         "d2_SetElementEnabled"
       ],
-      "src": "d2_PopulateInventoryGrid.c:108",
+      "src": "d2_PopulateInventoryGrid.c:107",
       "doc": "The slider is back at 0; in selection mode every row is enabled again."
     },
     {
@@ -164,7 +164,7 @@
         "d2_DestroyElement",
         "d2_LayoutEntityList"
       ],
-      "src": "d2_PopulateInventoryGrid.c:131",
+      "src": "d2_PopulateInventoryGrid.c:130",
       "doc": "The goods are gone from the store: label and icon are destroyed, the row is cleared and the list is re-sorted."
     },
     {
@@ -180,7 +180,7 @@
         "d2_AddDisplayCounter",
         "d2_LayoutEntityList"
       ],
-      "src": "d2_PopulateInventoryGrid.c:131",
+      "src": "d2_PopulateInventoryGrid.c:130",
       "doc": "The row is freed, but the slider value read before the destroy is still used: in selection mode a counter with image 0xdf (key 0) and the old amount is added and the freed row's index is returned."
     }
   ],

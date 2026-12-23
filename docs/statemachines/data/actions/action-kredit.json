@@ -149,7 +149,7 @@
         "cm_GetCommandStatus"
       ],
       "doc": "A state change sent earlier has not been confirmed yet, so no interest is collected in this call.",
-      "src": "he_RunKredit.c:40"
+      "src": "he_RunKredit.c:38"
     },
     {
       "from": "ending",
@@ -160,7 +160,7 @@
         "cm_GetCommandStatus"
       ],
       "doc": "The end of the loan has not been confirmed yet; wait before freeing the record.",
-      "src": "he_RunKredit.c:40"
+      "src": "he_RunKredit.c:38"
     },
     {
       "from": "s0",
@@ -173,7 +173,7 @@
         "he_FreeAction"
       ],
       "doc": "Formats \"he_RunKredit: Could not find GebaeudeId\" into a local buffer and frees.",
-      "src": "he_RunKredit.c:89"
+      "src": "he_RunKredit.c:87"
     },
     {
       "from": "s0",
@@ -186,7 +186,7 @@
         "cm_SendSetHE"
       ],
       "doc": "Borrower gone: text 0x18e7 with the principal to the lender slot (message 0x5ff), cm_SendSetHE(-1).",
-      "src": "he_RunKredit.c:59"
+      "src": "he_RunKredit.c:57"
     },
     {
       "from": "s0",
@@ -205,7 +205,7 @@
         "he_PostEntityMessage"
       ],
       "doc": "Interest = principal * rate * 0.01. If the borrower has less, gm_CollectPaymentOrLiquidate takes it and, when the lender building's owner is a human player (state 6 or 7), the borrower (+0xb0) receives text 0x18e8 as message 0x5ff; otherwise cm_RequestTransferCurrencyNoKill moves it.",
-      "src": "he_RunKredit.c:96"
+      "src": "he_RunKredit.c:94"
     },
     {
       "from": "s0",
@@ -225,7 +225,7 @@
         "he_FreeAction"
       ],
       "doc": "Last interest payment, then the principal: text 0x18ea (sound str_NACHRICHTEN_HS_69) when the borrower has less than the principal, else 0x18e9; a player lender also gets text 0x18d8. Free.",
-      "src": "he_RunKredit.c:153"
+      "src": "he_RunKredit.c:151"
     },
     {
       "from": "s0",
@@ -236,7 +236,7 @@
         "term_left--"
       ],
       "doc": "Inactive loan: only the term counts down.",
-      "src": "he_RunKredit.c:96"
+      "src": "he_RunKredit.c:94"
     },
     {
       "from": "s0",
@@ -251,7 +251,7 @@
         "he_FreeAction"
       ],
       "doc": "Term over on an inactive loan: free without collecting.",
-      "src": "he_RunKredit.c:153"
+      "src": "he_RunKredit.c:151"
     },
     {
       "from": "ending",
@@ -266,19 +266,19 @@
         "he_FreeAction"
       ],
       "doc": "If the lender exists and the borrower does not, post text 0x18e7 to the lender slot again. Free.",
-      "src": "he_RunKredit.c:153"
+      "src": "he_RunKredit.c:151"
     },
     {
       "from": "s0",
       "to": "ending",
       "event": "cancel",
       "doc": "The loan is ended from outside before its term is up, so the rest is not collected. he_CancelEntityActions0x23 sends -1 when the borrower's actions are cleaned up; the scheduler writes -2 when the acting house is gone.",
-      "src": "he_RunKredit.c:142"
+      "src": "he_RunKredit.c:140"
     }
   ],
   "notes": [
-    "he_RunKredit does not reschedule +0x52 and does not need to: both creators, d2_ChooseNewLoan.c:244 and ai_RunKreditNehmen.c:52, set the request flags to 0x12, which he_CreateEventFromRequest.c:105 copies to +0x78. Bit 0x10 keeps the record out of he_RunDueActions (flags & 0x18) and makes he_DispatchFlaggedEvents call it once per round from gm_RunRoundUpdate.c:113 (main_RunGameLoop.c:718); bit 8 is clear, so he_RunQueuedActions never sees it. The term at +0xbc therefore counts rounds.",
-    "At the end of the term the lender building is searched again (he_RunKredit.c:98). If it is missing the record is freed without collecting; the machine folds this into lender_found being checked once per call.",
+    "he_RunKredit does not reschedule +0x52 and does not need to: both creators, d2_ChooseNewLoan.c:243 and ai_RunKreditNehmen.c:51, set the request flags to 0x12, which he_CreateEventFromRequest.c:105 copies to +0x78. Bit 0x10 keeps the record out of he_RunDueActions (flags & 0x18) and makes he_DispatchFlaggedEvents call it once per round from gm_RunRoundUpdate.c:120 (main_RunGameLoop.c:715); bit 8 is clear, so he_RunQueuedActions never sees it. The term at +0xbc therefore counts rounds.",
+    "At the end of the term the lender building is searched again (he_RunKredit.c:96). If it is missing the record is freed without collecting; the machine folds this into lender_found being checked once per call.",
     "The interest is computed in float and truncated; the simulator uses integer division.",
     "Readers of the same records outside this slice file set: he_GetActiveKrediteByBorrower and he_GetActiveKrediteByLender (he_handlung_a.c) and the d2 Kredit dialogs list active loans; they were not modeled.",
     "action_state values below -2 or above 0 return after clearing pending_command_id (lines 43 to 48).",

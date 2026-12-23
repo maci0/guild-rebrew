@@ -222,7 +222,7 @@
         "ret = 0"
       ],
       "doc": "All persons stand still, because character updates are switched off. ch_UpdateTime is stamped and ch_FootstepVoicesThisFrame reset before the test.",
-      "src": "ch_Update.c:50"
+      "src": "ch_Update.c:47"
     },
     {
       "from": "idle",
@@ -232,14 +232,14 @@
         "ch_BackupGrid"
       ],
       "doc": "Backs up the path grid and the render context grid when their cached scene differs from d3_ActiveScene.",
-      "src": "ch_Update.c:53"
+      "src": "ch_Update.c:50"
     },
     {
       "from": "slot-check",
       "to": "slot-next",
       "event": "next",
       "guard": "!slot_used || paused",
-      "src": "ch_Update.c:65",
+      "src": "ch_Update.c:62",
       "doc": "Empty slots and paused characters are skipped."
     },
     {
@@ -249,7 +249,7 @@
       "calls": [
         "ch_CheckAniMorph"
       ],
-      "src": "ch_Update.c:69",
+      "src": "ch_Update.c:66",
       "doc": "A live character starts its frame with the animation and morph check."
     },
     {
@@ -266,7 +266,7 @@
         "ch_ExecuteAction"
       ],
       "doc": "The idle noise animation is removed before the action runs.",
-      "src": "ch_Update.c:71"
+      "src": "ch_Update.c:68"
     },
     {
       "from": "ani-morph",
@@ -276,7 +276,7 @@
       "calls": [
         "ch_ExecuteAction"
       ],
-      "src": "ch_Update.c:79",
+      "src": "ch_Update.c:76",
       "doc": "The character has a queued action, so its handler runs."
     },
     {
@@ -284,7 +284,7 @@
       "to": "idle-avoid",
       "event": "next",
       "guard": "in_active_scene && !avoid_blocked",
-      "src": "ch_Update.c:82",
+      "src": "ch_Update.c:79",
       "doc": "An idle character in the visible scene is checked for standing too close to others."
     },
     {
@@ -294,14 +294,14 @@
       "actions": [
         "debug_flag8 = 0"
       ],
-      "src": "ch_Update.c:94",
+      "src": "ch_Update.c:91",
       "doc": "An idle character outside the visible scene, or one that is in an animation event, sits, is hidden, carries a model or has flag 0x8000, gets no crowd check, and its debug walk marker is cleared."
     },
     {
       "from": "run-action",
       "to": "attached-model",
       "event": "next",
-      "src": "ch_Update.c:96",
+      "src": "ch_Update.c:93",
       "doc": "The action handler returned and the pass goes on with the carried object."
     },
     {
@@ -318,7 +318,7 @@
         "d3sm_3D2SuperMap",
         "ch_CreateAction"
       ],
-      "src": "ch_Update.c:89",
+      "src": "ch_Update.c:86",
       "doc": "Other characters stand too close, so the idle character gets a short walk to a free cell nearby."
     },
     {
@@ -330,7 +330,7 @@
         "ch_SelectNearbyPosition",
         "d3sm_3D2SuperMap"
       ],
-      "src": "ch_Update.c:85",
+      "src": "ch_Update.c:82",
       "doc": "Nobody is too close or no free cell was found, so the character stays where it is."
     },
     {
@@ -341,14 +341,14 @@
       "calls": [
         "ch_UpdateAttachedModelPosition"
       ],
-      "src": "ch_Update.c:97",
+      "src": "ch_Update.c:94",
       "doc": "The character carries an object, which is moved along with it."
     },
     {
       "from": "attached-model",
       "to": "lowpoly",
       "event": "next",
-      "src": "ch_Update.c:96",
+      "src": "ch_Update.c:93",
       "doc": "The character carries nothing."
     },
     {
@@ -359,14 +359,14 @@
       "calls": [
         "ch_Updatelowpoly"
       ],
-      "src": "ch_Update.c:100",
+      "src": "ch_Update.c:97",
       "doc": "The character has a simple model, so the detail switch is evaluated."
     },
     {
       "from": "lowpoly",
       "to": "idle-noise",
       "event": "next",
-      "src": "ch_Update.c:99",
+      "src": "ch_Update.c:96",
       "doc": "The character has no simple model."
     },
     {
@@ -376,7 +376,7 @@
       "calls": [
         "ch_AttachAni"
       ],
-      "src": "ch_Update.c:102",
+      "src": "ch_Update.c:99",
       "doc": "The idle animation step runs and the pass goes on to the debug check."
     },
     {
@@ -388,13 +388,13 @@
         "ReportClientMessage"
       ],
       "doc": "Reports \"ch_Update(): invalid c->universe!\".",
-      "src": "ch_Update.c:132"
+      "src": "ch_Update.c:129"
     },
     {
       "from": "universe-check",
       "to": "slot-next",
       "event": "next",
-      "src": "ch_Update.c:131",
+      "src": "ch_Update.c:128",
       "doc": "The debug check is done and the pass leaves this character."
     },
     {
@@ -402,7 +402,7 @@
       "to": "slot-check",
       "event": "next",
       "guard": "more_slots",
-      "src": "ch_Update.c:64",
+      "src": "ch_Update.c:61",
       "doc": "More character slots remain in this pass."
     },
     {
@@ -412,7 +412,7 @@
       "calls": [
         "ch_UpdateFades"
       ],
-      "src": "ch_Update.c:135",
+      "src": "ch_Update.c:132",
       "doc": "All slots were visited, so the pass ends with the global fades."
     },
     {
@@ -423,7 +423,7 @@
         "ret = 1"
       ],
       "doc": "Every person has been moved for this frame. ch_LastUpdateTime is stamped and the function returns 1.",
-      "src": "ch_Update.c:137"
+      "src": "ch_Update.c:134"
     }
   ],
   "notes": [

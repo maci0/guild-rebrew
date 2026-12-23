@@ -87,7 +87,7 @@
     "d2_InitWindowBounds"
    ],
    "doc": "The game calls the function, which starts this dialog.",
-   "src": "d2_RunDeathPactDialog.c:60"
+   "src": "d2_RunDeathPactDialog.c:59"
   },
   {
    "from": "offer",
@@ -101,7 +101,7 @@
     "cm_SendCopyEntityData"
    ],
    "doc": "The player accepts the pact and a victim exists.",
-   "src": "d2_RunDeathPactDialog.c:99"
+   "src": "d2_RunDeathPactDialog.c:98"
   },
   {
    "from": "offer",
@@ -111,21 +111,21 @@
     "d2_ShowModalMessageBox"
    ],
    "doc": "No person is selected, so the message box txt_TextEntries[0x4093] (pointer 0x14b556c, named txt_NoWorkerSelectedMsg) is shown and the offer stays open.",
-   "src": "d2_RunDeathPactDialog.c:96"
+   "src": "d2_RunDeathPactDialog.c:95"
   },
   {
    "from": "offer",
    "to": "closed",
    "event": "click-decline",
    "doc": "The player declines the pact.",
-   "src": "d2_RunDeathPactDialog.c:111"
+   "src": "d2_RunDeathPactDialog.c:110"
   },
   {
    "from": "offer",
    "to": "closed",
    "event": "right-click",
    "doc": "The player right clicks, which dismisses the dialog.",
-   "src": "d2_RunDeathPactDialog.c:75"
+   "src": "d2_RunDeathPactDialog.c:74"
   }
  ],
  "notes": [

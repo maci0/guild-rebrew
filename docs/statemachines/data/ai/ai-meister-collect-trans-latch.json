@@ -66,7 +66,7 @@
       "actions": [
         "checked = 1"
       ],
-      "src": "ai_MeisterCollectTrans.c:73",
+      "src": "ai_MeisterCollectTrans.c:69",
       "doc": "Odd hour and bit clear: the bit is set. Every object of prototype kind 0x1d owned by the building that is on no trade action (0x0b) or action 0x0f of the owner and resolves to a foreign building is sent as a kind 0x0f message with the object, that building and the home building."
     },
     {
@@ -77,7 +77,7 @@
       "actions": [
         "checked = 0"
       ],
-      "src": "ai_MeisterCollectTrans.c:70",
+      "src": "ai_MeisterCollectTrans.c:66",
       "doc": "Odd hour and bit set: the routine returns at once."
     },
     {
@@ -87,7 +87,7 @@
       "actions": [
         "checked = 0"
       ],
-      "src": "ai_MeisterCollectTrans.c:281",
+      "src": "ai_MeisterCollectTrans.c:277",
       "doc": "Even hour: the bit is cleared."
     },
     {
@@ -97,7 +97,7 @@
       "actions": [
         "checked = 0"
       ],
-      "src": "ai_MeisterCollectTrans.c:281",
+      "src": "ai_MeisterCollectTrans.c:277",
       "doc": "Even hour: the latch is released so that the next odd hour checks again."
     }
   ],

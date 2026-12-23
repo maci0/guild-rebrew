@@ -688,13 +688,13 @@
       "calls": [
         "ai_BuyStallGoods"
       ],
-      "src": "ai_BuyStallGoods.c:45",
+      "src": "ai_BuyStallGoods.c:43",
       "doc": "A building master checks repair and components during its pass."
     },
     {
       "from": "stall-goods",
       "to": "idle",
-      "src": "ai_BuyStallGoods.c:218",
+      "src": "ai_BuyStallGoods.c:216",
       "doc": "The building has been repaired and completed as far as the master's budget and the goods on sale permit. The master returns to other work."
     }
   ],

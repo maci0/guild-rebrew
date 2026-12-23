@@ -126,7 +126,7 @@
       "actions": [
         "ret = -1"
       ],
-      "src": "sbs_PlaySample.c:35",
+      "src": "sbs_PlaySample.c:34",
       "doc": "No sample handle is free on the wave driver, so nothing plays."
     },
     {
@@ -148,7 +148,7 @@
         "msx_SetSampleData",
         "msx_StartSample"
       ],
-      "src": "sbs_PlaySample.c:69",
+      "src": "sbs_PlaySample.c:68",
       "doc": "The first preview allocates the handle, loads the file and starts it."
     },
     {
@@ -163,7 +163,7 @@
         "msx_AllocateSampleHandle",
         "msx_InitSample"
       ],
-      "src": "sbs_PlaySample.c:74",
+      "src": "sbs_PlaySample.c:73",
       "doc": "The handle is kept but the file could not be loaded; the loaded bytes are freed."
     },
     {
@@ -184,7 +184,7 @@
         "msx_SetSampleData",
         "msx_StartSample"
       ],
-      "src": "sbs_PlaySample.c:69",
+      "src": "sbs_PlaySample.c:68",
       "doc": "The old bytes are freed and the new file is loaded and started on the same handle."
     },
     {
@@ -205,7 +205,7 @@
         "msx_SetSampleData",
         "msx_StartSample"
       ],
-      "src": "sbs_PlaySample.c:39",
+      "src": "sbs_PlaySample.c:38",
       "doc": "A new preview cuts off the running one: msx_InitSample resets the handle before the new file starts."
     },
     {
@@ -216,7 +216,7 @@
       "actions": [
         "ret = -1"
       ],
-      "src": "sbs_PlaySample.c:88",
+      "src": "sbs_PlaySample.c:87",
       "doc": "The file could not be loaded; nothing plays."
     },
     {
@@ -228,7 +228,7 @@
         "ret = -1",
         "playing = 0"
       ],
-      "src": "sbs_PlaySample.c:39",
+      "src": "sbs_PlaySample.c:38",
       "doc": "The running preview is reset before the load fails, so it falls silent."
     },
     {
@@ -242,8 +242,8 @@
         "sbs_FindSet",
         "sbs_PlaySample"
       ],
-      "src": "sbs_PlaySample.c:93",
-      "doc": "A set name picks a random member with rand() modulo the set size and plays it by a recursive call, which then takes one of the file paths. A missing set returns -1. When the member walk runs past the end of the list the call returns 0 without playing anything (sbs_PlaySample.c:107). A set with no entries divides by zero in rand() % size."
+      "src": "sbs_PlaySample.c:92",
+      "doc": "A set name picks a random member with rand() modulo the set size and plays it by a recursive call, which then takes one of the file paths. A missing set returns -1. When the member walk runs past the end of the list the call returns 0 without playing anything (sbs_PlaySample.c:106). A set with no entries divides by zero in rand() % size."
     },
     {
       "from": "playing",

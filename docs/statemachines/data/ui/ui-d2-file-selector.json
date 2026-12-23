@@ -83,7 +83,7 @@
     {
       "id": "open-name",
       "label": "Open, name field and OK",
-      "doc": "The player would see the file list plus a name field and an OK button. No caller uses this mode: all four callers (d2_AddStatusTextButton.c:703 and 726, d2_AddStatusTextButton.c:280 and 303) pass mode 1 to pick a city INI file."
+      "doc": "The player would see the file list plus a name field and an OK button. No caller uses this mode: all four callers (d2_AddStatusTextButton.c:674 and 690, d2_AddStatusTextButton.c:275 and 291) pass mode 1 to pick a city INI file."
     },
     {
       "id": "closed",
@@ -103,7 +103,7 @@
         "vfs_ListFilesByExtension"
       ],
       "doc": "The caller asked for pick mode. The list of files with the requested extension is shown without a name field.",
-      "src": "d2_OpenFileSelector.c:233"
+      "src": "d2_OpenFileSelector.c:229"
     },
     {
       "from": "idle",
@@ -115,7 +115,7 @@
         "d2_GetWindowListItem"
       ],
       "doc": "The caller asked for name entry. The file list is shown together with an edit field and an OK button.",
-      "src": "d2_OpenFileSelector.c:234"
+      "src": "d2_OpenFileSelector.c:230"
     },
     {
       "from": "open-pick",
@@ -129,7 +129,7 @@
         "sprintf"
       ],
       "doc": "The player clicks a file in pick mode. That file's path is returned to the caller and the dialog closes.",
-      "src": "d2_OpenFileSelector.c:259"
+      "src": "d2_OpenFileSelector.c:255"
     },
     {
       "from": "open-name",
@@ -142,7 +142,7 @@
         "d2_SetElementValue"
       ],
       "doc": "The player clicks a file in name mode. Its name is copied into the edit field so it can be reused or edited.",
-      "src": "d2_OpenFileSelector.c:265"
+      "src": "d2_OpenFileSelector.c:261"
     },
     {
       "from": "open-name",
@@ -157,7 +157,7 @@
         "sprintf"
       ],
       "doc": "The player presses OK. The text in the name field becomes the returned path and the dialog closes.",
-      "src": "d2_OpenFileSelector.c:271"
+      "src": "d2_OpenFileSelector.c:267"
     },
     {
       "from": "open-pick",
@@ -167,7 +167,7 @@
         "close_requested = 1"
       ],
       "doc": "The player right-clicks to dismiss the dialog. It closes at the end of this frame.",
-      "src": "d2_OpenFileSelector.c:253"
+      "src": "d2_OpenFileSelector.c:249"
     },
     {
       "from": "open-name",
@@ -177,7 +177,7 @@
         "close_requested = 1"
       ],
       "doc": "The player right-clicks to dismiss the dialog. It closes at the end of this frame.",
-      "src": "d2_OpenFileSelector.c:253"
+      "src": "d2_OpenFileSelector.c:249"
     },
     {
       "from": "open-pick",
@@ -187,7 +187,7 @@
         "d2_DestroyForm"
       ],
       "doc": "The frame loop sees the close request. The dialog is removed from the screen and control returns to the caller.",
-      "src": "d2_OpenFileSelector.c:252"
+      "src": "d2_OpenFileSelector.c:248"
     },
     {
       "from": "open-name",
@@ -197,7 +197,7 @@
         "d2_DestroyForm"
       ],
       "doc": "The frame loop sees the close request. The dialog is removed from the screen and control returns to the caller.",
-      "src": "d2_OpenFileSelector.c:252"
+      "src": "d2_OpenFileSelector.c:248"
     }
   ],
   "notes": [

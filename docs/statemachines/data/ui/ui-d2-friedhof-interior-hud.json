@@ -91,7 +91,7 @@
         "d2_ClearStatusTextSlots"
       ],
       "doc": "The game calls the function, which starts this dialog.",
-      "src": "d2_RunFriedhofInteriorHud.c:23"
+      "src": "d2_RunFriedhofInteriorHud.c:21"
     },
     {
       "from": "menu",
@@ -102,7 +102,7 @@
         "d2_RunFriedhofUpgradeWorkerDialog"
       ],
       "doc": "The player clicks this contact in the room and its dialog opens.",
-      "src": "d2_RunFriedhofInteriorHud.c:30"
+      "src": "d2_RunFriedhofInteriorHud.c:28"
     },
     {
       "from": "menu",
@@ -113,28 +113,28 @@
         "d2_OpenFriedhofFogDialog"
       ],
       "doc": "The player clicks this contact in the room and its dialog opens.",
-      "src": "d2_RunFriedhofInteriorHud.c:33"
+      "src": "d2_RunFriedhofInteriorHud.c:31"
     },
     {
       "from": "in-gehilfen-verbessern",
       "to": "menu",
       "event": "sub-closed",
       "doc": "The nested dialog has ended and the menu reacts to clicks again.",
-      "src": "d2_RunFriedhofInteriorHud.c:23"
+      "src": "d2_RunFriedhofInteriorHud.c:21"
     },
     {
       "from": "in-nebel",
       "to": "menu",
       "event": "sub-closed",
       "doc": "The nested dialog has ended and the menu reacts to clicks again.",
-      "src": "d2_RunFriedhofInteriorHud.c:23"
+      "src": "d2_RunFriedhofInteriorHud.c:21"
     },
     {
       "from": "menu",
       "to": "left",
       "event": "leave",
       "doc": "The frame loop ends, for example because the player left the room.",
-      "src": "d2_RunFriedhofInteriorHud.c:23"
+      "src": "d2_RunFriedhofInteriorHud.c:21"
     }
   ],
   "notes": [

@@ -130,7 +130,7 @@
       "event": "create",
       "guard": "replica",
       "doc": "This peer only mirrors the action. It announces nothing and waits for the driving peer.",
-      "src": "he_StartAction0x4b.c:22"
+      "src": "he_StartAction0x4b.c:21"
     },
     {
       "from": "unborn",
@@ -143,7 +143,7 @@
         "cm_SendSetHE"
       ],
       "doc": "One of the two characters does not exist, so the action is called off before anything is announced.",
-      "src": "he_StartAction0x4b.c:30"
+      "src": "he_StartAction0x4b.c:29"
     },
     {
       "from": "unborn",
@@ -161,7 +161,7 @@
         "cm_SendSetHE"
       ],
       "doc": "The affected character, if it belongs to a player (entity_state 6 or 7), is told who acts against it and until when: due_time = now + 24 hours, message 0x1d64 (icon 0x5fb), cm_SendSetHE(0).",
-      "src": "he_StartAction0x4b.c:35"
+      "src": "he_StartAction0x4b.c:34"
     },
     {
       "from": "unborn",
@@ -172,7 +172,7 @@
         "cm_SendSetHE"
       ],
       "doc": "The action is scheduled 24 hours ahead without an announcement from this peer.",
-      "src": "he_StartAction0x4b.c:40"
+      "src": "he_StartAction0x4b.c:39"
     },
     {
       "from": "*",

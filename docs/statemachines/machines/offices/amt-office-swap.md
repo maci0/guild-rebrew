@@ -53,15 +53,15 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Idle | request |  | Client pre-check | The initiator asks for two holders to trade places. |  |  | `aemter.c:1253` |
-| 1 | Client pre-check | automatic | `!args_ok \|\| !both_hold_office` | Refused | A character is missing or one of the two holds no office. | `ret = 0`<br>returns `0` |  | `aemter.c:1254` |
-| 2 | Client pre-check | automatic | `!same_group_level` | Refused | Only seats of the same group and level may be exchanged. | `ret = 0`<br>returns `0` |  | `aemter.c:1262` |
-| 3 | Client pre-check | automatic | `initiator_is_local_player` | Swap command sent | The command is sent and the player's dialog waits for its result. |  | `cm_SendSwapOfficeOccupants` `cm_GetCommandStatus` `cm_StepCommandQueue` | `aemter.c:1269` |
-| 4 | Client pre-check | automatic |  | Swap command sent | For an AI initiator the command is sent and the caller reports success without waiting. | `ret = 1` | `cm_SendSwapOfficeOccupants` | `aemter.c:1269` |
-| 5 | Swap command sent | execute |  | Execution check | The command runs on all machines. |  |  | `aemter.c:1357` |
-| 6 | Execution check | automatic | `points < 6` | Refused | The initiator cannot pay the 6 action points. | `ret = initiator_is_local_player ? 0 : ret`<br>returns `0` |  | `aemter.c:1361` |
-| 7 | Execution check | automatic | `!holders_alive` | Refused | A seat or its holder vanished since the request. | `ret = initiator_is_local_player ? 0 : ret`<br>returns `0` |  | `aemter.c:1371` |
-| 8 | Execution check | automatic |  | Seats exchanged | The two holders exchange office bytes and slots. The first holder of type 6, if any, gets text 0x1dcc naming the initiator and the other holder. If neither holder is of type 6 and the initiator is not either, only the local player gets text 0x1dcd naming all three (class 0x5fe). An initiator of type 6 gets no text. | `ret = 1`<br>returns `1` | `amt_NotifyOfficeSwap` | `aemter.c:1392` |
+| 0 | Idle | request |  | Client pre-check | The initiator asks for two holders to trade places. |  |  | `aemter.c:1250` |
+| 1 | Client pre-check | automatic | `!args_ok \|\| !both_hold_office` | Refused | A character is missing or one of the two holds no office. | `ret = 0`<br>returns `0` |  | `aemter.c:1251` |
+| 2 | Client pre-check | automatic | `!same_group_level` | Refused | Only seats of the same group and level may be exchanged. | `ret = 0`<br>returns `0` |  | `aemter.c:1259` |
+| 3 | Client pre-check | automatic | `initiator_is_local_player` | Swap command sent | The command is sent and the player's dialog waits for its result. |  | `cm_SendSwapOfficeOccupants` `cm_GetCommandStatus` `cm_StepCommandQueue` | `aemter.c:1266` |
+| 4 | Client pre-check | automatic |  | Swap command sent | For an AI initiator the command is sent and the caller reports success without waiting. | `ret = 1` | `cm_SendSwapOfficeOccupants` | `aemter.c:1266` |
+| 5 | Swap command sent | execute |  | Execution check | The command runs on all machines. |  |  | `aemter.c:1354` |
+| 6 | Execution check | automatic | `points < 6` | Refused | The initiator cannot pay the 6 action points. | `ret = initiator_is_local_player ? 0 : ret`<br>returns `0` |  | `aemter.c:1358` |
+| 7 | Execution check | automatic | `!holders_alive` | Refused | A seat or its holder vanished since the request. | `ret = initiator_is_local_player ? 0 : ret`<br>returns `0` |  | `aemter.c:1368` |
+| 8 | Execution check | automatic |  | Seats exchanged | The two holders exchange office bytes and slots. The first holder of type 6, if any, gets text 0x1dcc naming the initiator and the other holder. If neither holder is of type 6 and the initiator is not either, only the local player gets text 0x1dcd naming all three (class 0x5fe). An initiator of type 6 gets no text. | `ret = 1`<br>returns `1` | `amt_NotifyOfficeSwap` | `aemter.c:1389` |
 
 ## Events
 
@@ -97,5 +97,5 @@ stateDiagram-v2
 
 - amt_SendAndWaitOfficeCommand returns cm_GetCommandStatus(handle) != 2 for the local player, so a command status of 2 means the swap was refused.
 - The swap changes only +0x166 of both holders and the two slot holder ids. Status, applicant count and the highest office byte +0x167 are not touched.
-- The server body amt_SwapOfficeHolders (aemter.c:1276) does the same without the notification.
+- The server body amt_SwapOfficeHolders (aemter.c:1273) does the same without the notification.
 - The calling dialog d2_RunGegenspionageDialog (GOLDTL 0x005d7640) is the privilege "change seats": it loads the form privillegien\sessel_vertauschen (0x005d7778), so the source name is misleading (see ui-d2-gegenspionage-dialog).

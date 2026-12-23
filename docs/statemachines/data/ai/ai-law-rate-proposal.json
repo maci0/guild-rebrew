@@ -96,7 +96,7 @@
       "role": "input",
       "type": "int",
       "init": 1,
-      "doc": "Random number. The treasury raise of the target draws 0..2 for both laws; the proposal step draws 0..2 for law 9 and 0..1 for law 10 (ai_EvaluateLaw0x0a.c:70, 73, 78).",
+      "doc": "Random number. The treasury raise of the target draws 0..2 for both laws; the proposal step draws 0..2 for law 9 and 0..1 for law 10 (ai_EvaluateLaw0x0a.c:69, 72, 77).",
       "min": 0,
       "max": 2
     },
@@ -168,7 +168,7 @@
       ],
       "returns": "0",
       "doc": "In the first three years law 9 is left alone.",
-      "src": "ai_EvaluateLaw0x09.c:36"
+      "src": "ai_EvaluateLaw0x09.c:31"
     },
     {
       "from": "*",
@@ -188,7 +188,7 @@
       ],
       "returns": "1",
       "doc": "The current value is well above what the town needs.",
-      "src": "ai_EvaluateLaw0x09.c:59"
+      "src": "ai_EvaluateLaw0x09.c:54"
     },
     {
       "from": "*",
@@ -206,7 +206,7 @@
       ],
       "returns": "1",
       "doc": "The current value is well below what the town needs, for example because the treasury cannot pay the salaries.",
-      "src": "ai_EvaluateLaw0x09.c:64"
+      "src": "ai_EvaluateLaw0x09.c:59"
     },
     {
       "from": "*",
@@ -217,7 +217,7 @@
       ],
       "returns": "0",
       "doc": "Law 9 is within 3 of the target.",
-      "src": "ai_EvaluateLaw0x09.c:70"
+      "src": "ai_EvaluateLaw0x09.c:65"
     },
     {
       "from": "*",
@@ -229,7 +229,7 @@
       ],
       "returns": "0",
       "doc": "Law 10 is not touched before year 10 or while none of the four building types exists.",
-      "src": "ai_EvaluateLaw0x0a.c:37"
+      "src": "ai_EvaluateLaw0x0a.c:36"
     },
     {
       "from": "*",
@@ -249,7 +249,7 @@
       ],
       "returns": "1",
       "doc": "The current value is well above the target.",
-      "src": "ai_EvaluateLaw0x0a.c:72"
+      "src": "ai_EvaluateLaw0x0a.c:71"
     },
     {
       "from": "*",
@@ -267,7 +267,7 @@
       ],
       "returns": "1",
       "doc": "The current value is well below the target.",
-      "src": "ai_EvaluateLaw0x0a.c:77"
+      "src": "ai_EvaluateLaw0x0a.c:76"
     },
     {
       "from": "*",
@@ -278,7 +278,7 @@
       ],
       "returns": "0",
       "doc": "Law 10 is within 3 of the target.",
-      "src": "ai_EvaluateLaw0x0a.c:84"
+      "src": "ai_EvaluateLaw0x0a.c:83"
     }
   ],
   "notes": [

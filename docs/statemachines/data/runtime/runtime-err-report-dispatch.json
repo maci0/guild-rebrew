@@ -119,7 +119,7 @@
     {
       "id": "report-error",
       "label": "ReportError(module, line, msg)",
-      "doc": "Reports a recoverable error with source module and line. No function in src/Develop calls it, and it is absent from the GOLD program (Error.c:1454-1458)."
+      "doc": "Reports a recoverable error with source module and line. No function in src/Develop calls it, and it is absent from the GOLD program (Error.c:1456-1460)."
     },
     {
       "id": "report-message",
@@ -134,7 +134,7 @@
     {
       "id": "log-message",
       "label": "LogClientMessage(msg)",
-      "doc": "Server name: LogMessage. No client function in src/Develop calls LogClientMessage (Error.c:1566-1568)."
+      "doc": "Server name: LogMessage. No client function in src/Develop calls LogClientMessage (Error.c:1568-1570)."
     }
   ],
   "initial": "idle",
@@ -164,7 +164,7 @@
         "formatted = 0",
         "box = 1"
       ],
-      "src": "Error.c:1427",
+      "src": "Error.c:1429",
       "doc": "The error handler was never started, so the game can only show the warning box \"ERROR-Handler has not been started...\" and drop the report."
     },
     {
@@ -177,7 +177,7 @@
         "logged = 0",
         "formatted = 0"
       ],
-      "src": "Error.c:1432",
+      "src": "Error.c:1434",
       "doc": "All output channels are switched off, so the report is dropped without a trace."
     },
     {
@@ -198,7 +198,7 @@
         "exit"
       ],
       "doc": "Text \"FATAL ERROR (%s:%lu):\\n%s\\n\" at level 1, then the Yes/No box with style 0x124. Yes runs the panic callback and exits with code 0xf.",
-      "src": "Error.c:1450"
+      "src": "Error.c:1452"
     },
     {
       "from": "idle",
@@ -215,7 +215,7 @@
         "MessageBoxA"
       ],
       "doc": "Any answer other than Yes returns to the caller.",
-      "src": "Error.c:1447"
+      "src": "Error.c:1449"
     },
     {
       "from": "idle",
@@ -229,7 +229,7 @@
       "calls": [
         "DispatchLogOutput"
       ],
-      "src": "Error.c:1443",
+      "src": "Error.c:1445",
       "doc": "Fatal error with message boxes switched off: the text goes to the enabled log channels and the game keeps running, because only the box can end the process."
     },
     {
@@ -243,7 +243,7 @@
         "formatted = 0",
         "box = 1"
       ],
-      "src": "Error.c:1462",
+      "src": "Error.c:1464",
       "doc": "The error handler was never started, so the game can only show the warning box \"ERROR-Handler has not been started...\" and drop the report."
     },
     {
@@ -256,7 +256,7 @@
         "logged = 0",
         "formatted = 0"
       ],
-      "src": "Error.c:1466",
+      "src": "Error.c:1468",
       "doc": "All output channels are switched off, so the report is dropped without a trace."
     },
     {
@@ -273,7 +273,7 @@
         "MessageBoxA"
       ],
       "doc": "Text \"ERROR (%s:%lu):\\n%s\\n\" at level 1. The box uses style 0x10030.",
-      "src": "Error.c:1469"
+      "src": "Error.c:1471"
     },
     {
       "from": "idle",
@@ -286,7 +286,7 @@
         "formatted = 0",
         "box = 1"
       ],
-      "src": "Error.c:1511",
+      "src": "Error.c:1513",
       "doc": "The error handler was never started, so the game can only show the warning box \"ERROR-Handler has not been started...\" and drop the report."
     },
     {
@@ -299,7 +299,7 @@
         "logged = 0",
         "formatted = 0"
       ],
-      "src": "Error.c:1515",
+      "src": "Error.c:1517",
       "doc": "All output channels are switched off, so the report is dropped without a trace."
     },
     {
@@ -316,7 +316,7 @@
         "MessageBoxA"
       ],
       "doc": "Text \"MESSAGE: %s\\n\" at level 1. The box shows the raw message with style 0x1030.",
-      "src": "Error.c:1518"
+      "src": "Error.c:1520"
     },
     {
       "from": "idle",
@@ -329,7 +329,7 @@
         "formatted = 0",
         "box = 1"
       ],
-      "src": "Error.c:1543",
+      "src": "Error.c:1545",
       "doc": "The error handler was never started, so the game can only show the warning box \"ERROR-Handler has not been started...\" and drop the report."
     },
     {
@@ -347,7 +347,7 @@
         "DispatchLogOutput"
       ],
       "doc": "Formats \"Time:%8lu\\tModule '%s':\\tLine:%lu:\\t%s\" when flag 0x20 is set, otherwise \"tModule '%s':\\tLine:%lu:\\t%s\", and dispatches it at the caller's severity.",
-      "src": "Error.c:1548"
+      "src": "Error.c:1550"
     },
     {
       "from": "idle",
@@ -358,7 +358,7 @@
         "logged = 0",
         "formatted = 0"
       ],
-      "src": "Error.c:1548",
+      "src": "Error.c:1550",
       "doc": "Log files are switched off, so the log line is discarded."
     },
     {
@@ -372,7 +372,7 @@
         "formatted = 0",
         "box = 1"
       ],
-      "src": "Error.c:1585",
+      "src": "Error.c:1587",
       "doc": "The error handler was never started, so the game can only show the warning box \"ERROR-Handler has not been started...\" and drop the report."
     },
     {
@@ -389,7 +389,7 @@
         "DispatchLogOutput"
       ],
       "doc": "The text is passed through unformatted at level 1.",
-      "src": "Error.c:1589"
+      "src": "Error.c:1591"
     },
     {
       "from": "idle",
@@ -400,15 +400,15 @@
         "logged = 0",
         "formatted = 0"
       ],
-      "src": "Error.c:1589",
+      "src": "Error.c:1591",
       "doc": "Log files are switched off, so the message is discarded."
     }
   ],
   "notes": [
     "The not-started box uses style 0x30 in ReportFatalError and 0x10030 in the other four functions.",
     "LogMessageInternal and LogClientMessage do not test flags == 0 separately and never show a report box.",
-    "The format string without timestamp starts with a literal 't' (\"tModule\"), as stored in the binary (Error.c:1560).",
+    "The format string without timestamp starts with a literal 't' (\"tModule\"), as stored in the binary (Error.c:1562).",
     "SERVER builds call ReportFatalError from the allocator and the pool code. The client build compiles those calls out (m_alloc.c:515, m_alloc.c:583, m_alloc.c:683, m_alloc.c:797 inside the server-only m_FreeTracked body, m_alloc.c:1323), so no client function in src/Develop calls ReportFatalError.",
-    "GOLD has no LogClientMessage (Error.c:1581)."
+    "GOLD has no LogClientMessage (Error.c:1583)."
   ]
 }

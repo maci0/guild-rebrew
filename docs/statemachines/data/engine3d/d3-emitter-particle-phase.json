@@ -88,7 +88,7 @@
       "actions": [
         "phase = rnd"
       ],
-      "src": "d3_particle_emitters.c:207",
+      "src": "d3_particle_emitters.c:189",
       "doc": "A new particle starts each of its waves at a random point, so particles do not pulse in step."
     },
     {
@@ -99,7 +99,7 @@
       "actions": [
         "phase = (phase + elapsed * rate) % 6283"
       ],
-      "src": "d3_particle_emitters.c:281",
+      "src": "d3_particle_emitters.c:263",
       "doc": "The wave completed a cycle and continues from the start of the next one."
     },
     {
@@ -109,12 +109,12 @@
       "actions": [
         "phase = phase + elapsed * rate"
       ],
-      "src": "d3_particle_emitters.c:277",
+      "src": "d3_particle_emitters.c:259",
       "doc": "Time passed, so the wave moves on."
     }
   ],
   "notes": [
     "fmod keeps the sign of the dividend, so a negative rate leaves a negative phase. The integer % used here behaves the same way.",
-    "The same statements appear for the drift emitter at d3_particle_emitters.c:530 to 513."
+    "The same statements appear for the drift emitter at d3_particle_emitters.c:512 to 513."
   ]
 }

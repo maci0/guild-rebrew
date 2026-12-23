@@ -301,6 +301,6 @@
   "notes": [
     "Gold edition: accept button value is 0 instead of 2 and the popup uses the Gold control layout (he_RunDuellIntro.c:56-62). The state logic is the same.",
     "Any action_state other than 0, 1, -1, -2 returns without action (default case).",
-    "The flags value 9 comes from the create request built in he_StartDuellCutscene.c:135; bit 8 puts the record in he_ActiveActions, which he_RunQueuedActions walks without a due time check."
+    "The flags value 9 comes from the create request built in he_StartDuellCutscene.c:134; bit 8 puts the record in he_ActiveActions, which he_RunQueuedActions walks without a due time check."
   ]
 }

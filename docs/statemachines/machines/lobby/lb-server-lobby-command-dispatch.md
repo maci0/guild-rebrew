@@ -86,7 +86,7 @@ stateDiagram-v2
 
 | Event | Label | Notes |
 | --- | --- | --- |
-| `request` | 0x5f packet from a lobby connection | srv_LoadBuf calls the dispatcher for a connection with flag 0x200 (server.c:1354). |
+| `request` | 0x5f packet from a lobby connection | srv_LoadBuf calls the dispatcher for a connection with flag 0x200 (server.c:1353). |
 | `return` | handler returns | The handler has sent its answers. |
 
 ## Variables
@@ -114,7 +114,7 @@ stateDiagram-v2
 
 ## Notes
 
-- The caller only dispatches when the connection has flag 0x200 and the packet type is 0x5f (server.c:1351-1354). A return of -1 means a send failed and ends srv_LoadBuf with -1.
+- The caller only dispatches when the connection has flag 0x200 and the packet type is 0x5f (server.c:1350-1353). A return of -1 means a send failed and ends srv_LoadBuf with -1.
 - Every request is logged as 'lb_ExLobbyServerCommand: <n>' (lobbycommands.c:526-529, not in SERVERDE).
 - Clients receive the answers as command 0x5f and apply them in d3_ApplyLobbySceneUpdate, see lb-client-lobby-update-dispatch.
 - During the game the server's command table maps 0x5f to a no-op, so lobby requests have no effect after the start.

@@ -84,7 +84,7 @@ stateDiagram-v2
 | `cmd_done` | input | bool | 1 |  | pending_command_id (+0x84) is -1 or cm_GetCommandStatus(pending_command_id) != 0. |
 | `search_arg` | internal | int | 27 |  | +0xb0: argument of amt_FindOfficeWantingApplicants. Every writer in these two functions stores 0x1b. |
 | `office_found` | input | bool | 1 |  | amt_FindOfficeWantingApplicants(+0xb0) returned a nonzero office (stored at +0xac). |
-| `second_candidate` | input | bool | 1 |  | gm_RandomMod(3) != 0: a second candidate is spawned. amt_SpawnOfficeCandidate returns -1 instead of a command id when amt_GetRankLimits fails (aemter.c:2861); the slot then counts as resolved, which the model ignores (slot1 = 1 always). |
+| `second_candidate` | input | bool | 1 |  | gm_RandomMod(3) != 0: a second candidate is spawned. amt_SpawnOfficeCandidate returns -1 instead of a command id when amt_GetRankLimits fails (aemter.c:2858); the slot then counts as resolved, which the model ignores (slot1 = 1 always). |
 | `status1` | input | int | 1 | 0 = pending, 1 = done, 2 = failed | cm_GetCommandStatus of the first spawn command (+0xb4). |
 | `status2` | input | int | 1 | 0 = pending, 1 = done, 2 = failed | cm_GetCommandStatus of the second spawn command (+0xb8). |
 | `slot1` | internal | bool | 0 |  | +0xb4 != -1: first spawn command outstanding. |
@@ -107,4 +107,4 @@ stateDiagram-v2
 
 - he_RunDailyCouncilEvent and he_AllocDailyCouncilEvent are RELOC in GOLDTL; the C bodies are the evidence.
 - The name DailyCouncilEvent is the reconstruction's. The code only shows office applicant handling through amt_FindOfficeWantingApplicants, amt_SpawnOfficeCandidate and amt_PurchaseOfficeApplication.
-- 0x1b is the highest office type the search covers. amt_FindOfficeWantingApplicants (aemter.c:2757, RELOC) clamps its argument to 0x1b and walks the office types downward to 1, returning the first whose slot (amt_FindOfficeSlotByType) has status 3 and field +0xc at most 1, or 0. Office types 0x1c and above, which include the Zunft offices 0x1e to 0x21, are never filled this way. +0xb0 is never lowered, so every pass starts again at type 0x1b.
+- 0x1b is the highest office type the search covers. amt_FindOfficeWantingApplicants (aemter.c:2754, RELOC) clamps its argument to 0x1b and walks the office types downward to 1, returning the first whose slot (amt_FindOfficeSlotByType) has status 3 and field +0xc at most 1, or 0. Office types 0x1c and above, which include the Zunft offices 0x1e to 0x21, are never filled this way. +0xb0 is never lowered, so every pass starts again at type 0x1b.

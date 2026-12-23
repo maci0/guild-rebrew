@@ -56,19 +56,19 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Waiting for an order | order | `fit` | Understanding the task | The fighter is able to act. |  |  | `cut_AssignCombatUnitOrder.c:32` |
-| 1 | Waiting for an order | order |  | No new order | The fighter is dead or lies on the ground. |  |  | `cut_AssignCombatUnitOrder.c:32` |
-| 2 | Understanding the task | automatic | `task == 0` | Looking for a target | Task: attack. |  | `gm_GetEquippedCombatGear` | `cut_AssignCombatUnitOrder.c:34` |
-| 3 | Understanding the task | automatic | `task == 5 && found` | Order sent | Task: run for the nearest exit. | `order = 3` | `d3_FindNearestEscapeNode` `gm_IssueEscapeOrder` | `cut_AssignCombatUnitOrder.c:75` |
-| 4 | Understanding the task | automatic | `task == 1 && found` | Order sent | Task: carry off the nearest goods of the enemy. | `order = 6` | `d3_FindNearestEnemyWare` `he_QueueTradeWareCommand` | `cut_AssignCombatUnitOrder.c:82` |
-| 5 | Understanding the task | automatic | `task == 2 && found` | Order sent | Task: take the nearest conquest point. | `order = 4` | `d3_FindNearestConquerNode` `cut_AssignConquerTarget` | `cut_AssignCombatUnitOrder.c:89` |
-| 6 | Understanding the task | automatic | `task == 4 && found` | Order sent | Task: guard. The fighter steps back (order 7) to a good place near the current position. | `order = 7` | `cut_AssignGuardOrder` | `cut_AssignCombatUnitOrder.c:94` |
-| 7 | Understanding the task | automatic | `task == 3` | Order sent | Task: cheer. The fighter gets order 8 and cheers. | `order = 8` | `cut_SendExitSlotCommand` | `cut_AssignCombatUnitOrder.c:97` |
-| 8 | Understanding the task | automatic |  | No new order | There is no exit, no goods, no conquest point or no tile to guard within reach. A guard order is not sent when gm_FindBestBalancedTile finds no tile (cut_AssignGuardOrder returns -1). |  |  | `cut_AssignCombatUnitOrder.c:78` |
-| 9 | Looking for a target | automatic | `weapon != 0 && ammo <= 0` | No new order | The weapon is empty. |  |  | `cut_AssignCombatUnitOrder.c:37` |
-| 10 | Looking for a target | automatic | `weapon == 2 && found` | Order sent | A thrown weapon is aimed at the nearby cell with the most enemies and the fewest comrades close to it. | `order = 2` | `gm_FindBestCombatCell` `cut_AssignTargetOrder` | `cut_AssignCombatUnitOrder.c:59` |
-| 11 | Looking for a target | automatic | `weapon != 2 && found` | Order sent | The fighter goes for a chosen enemy. | `order = 2` | `cut_FindCombatTarget` `cut_AssignTargetOrder` | `cut_AssignCombatUnitOrder.c:67` |
-| 12 | Looking for a target | automatic |  | No new order | No worthwhile target was found. |  |  | `cut_AssignCombatUnitOrder.c:71` |
+| 0 | Waiting for an order | order | `fit` | Understanding the task | The fighter is able to act. |  |  | `cut_AssignCombatUnitOrder.c:31` |
+| 1 | Waiting for an order | order |  | No new order | The fighter is dead or lies on the ground. |  |  | `cut_AssignCombatUnitOrder.c:31` |
+| 2 | Understanding the task | automatic | `task == 0` | Looking for a target | Task: attack. |  | `gm_GetEquippedCombatGear` | `cut_AssignCombatUnitOrder.c:33` |
+| 3 | Understanding the task | automatic | `task == 5 && found` | Order sent | Task: run for the nearest exit. | `order = 3` | `d3_FindNearestEscapeNode` `gm_IssueEscapeOrder` | `cut_AssignCombatUnitOrder.c:68` |
+| 4 | Understanding the task | automatic | `task == 1 && found` | Order sent | Task: carry off the nearest goods of the enemy. | `order = 6` | `d3_FindNearestEnemyWare` `he_QueueTradeWareCommand` | `cut_AssignCombatUnitOrder.c:75` |
+| 5 | Understanding the task | automatic | `task == 2 && found` | Order sent | Task: take the nearest conquest point. | `order = 4` | `d3_FindNearestConquerNode` `cut_AssignConquerTarget` | `cut_AssignCombatUnitOrder.c:82` |
+| 6 | Understanding the task | automatic | `task == 4 && found` | Order sent | Task: guard. The fighter steps back (order 7) to a good place near the current position. | `order = 7` | `cut_AssignGuardOrder` | `cut_AssignCombatUnitOrder.c:87` |
+| 7 | Understanding the task | automatic | `task == 3` | Order sent | Task: cheer. The fighter gets order 8 and cheers. | `order = 8` | `cut_SendExitSlotCommand` | `cut_AssignCombatUnitOrder.c:90` |
+| 8 | Understanding the task | automatic |  | No new order | There is no exit, no goods, no conquest point or no tile to guard within reach. A guard order is not sent when gm_FindBestBalancedTile finds no tile (cut_AssignGuardOrder returns -1). |  |  | `cut_AssignCombatUnitOrder.c:71` |
+| 9 | Looking for a target | automatic | `weapon != 0 && ammo <= 0` | No new order | The weapon is empty. |  |  | `cut_AssignCombatUnitOrder.c:36` |
+| 10 | Looking for a target | automatic | `weapon == 2 && found` | Order sent | A thrown weapon is aimed at the nearby cell with the most enemies and the fewest comrades close to it. | `order = 2` | `gm_FindBestCombatCell` `cut_AssignTargetOrder` | `cut_AssignCombatUnitOrder.c:52` |
+| 11 | Looking for a target | automatic | `weapon != 2 && found` | Order sent | The fighter goes for a chosen enemy. | `order = 2` | `cut_FindCombatTarget` `cut_AssignTargetOrder` | `cut_AssignCombatUnitOrder.c:60` |
+| 12 | Looking for a target | automatic |  | No new order | No worthwhile target was found. |  |  | `cut_AssignCombatUnitOrder.c:64` |
 
 ## Events
 

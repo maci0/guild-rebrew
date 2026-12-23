@@ -123,7 +123,7 @@
         "d2_GetWindowListItem"
       ],
       "doc": "The player picked a target on the city map for an Angriff (attack) order. The two button scroll appears.",
-      "src": "d2_OpenTaschendiebstahlDialog.c:72"
+      "src": "d2_OpenTaschendiebstahlDialog.c:71"
     },
     {
       "from": "open",
@@ -138,7 +138,7 @@
         "he_AssignActionSlot"
       ],
       "doc": "The building already has an attack running against this target. The selected characters join that action instead of starting a second one. There is no selection check on this path: with nobody selected the dialog still closes and returns 1.",
-      "src": "d2_OpenTaschendiebstahlDialog.c:135"
+      "src": "d2_OpenTaschendiebstahlDialog.c:134"
     },
     {
       "from": "open",
@@ -152,7 +152,7 @@
         "d2_ShowModalMessageBox"
       ],
       "doc": "The player confirms without any character selected. A message box says nobody is selected and the dialog stays open.",
-      "src": "d2_OpenTaschendiebstahlDialog.c:125"
+      "src": "d2_OpenTaschendiebstahlDialog.c:124"
     },
     {
       "from": "open",
@@ -168,7 +168,7 @@
         "d3snd_PlayWorkerOrderVoice"
       ],
       "doc": "The player confirms with characters selected and no existing action. A new attack order is sent and a worker voice acknowledges.",
-      "src": "d2_OpenTaschendiebstahlDialog.c:129"
+      "src": "d2_OpenTaschendiebstahlDialog.c:128"
     },
     {
       "from": "open",
@@ -178,7 +178,7 @@
         "close_requested = 1"
       ],
       "doc": "The player presses the cancel button. Nothing is ordered and the dialog closes at the end of this frame.",
-      "src": "d2_OpenTaschendiebstahlDialog.c:147"
+      "src": "d2_OpenTaschendiebstahlDialog.c:146"
     },
     {
       "from": "open",
@@ -188,7 +188,7 @@
         "close_requested = 1"
       ],
       "doc": "The player right-clicks to dismiss the dialog without ordering anything.",
-      "src": "d2_OpenTaschendiebstahlDialog.c:81"
+      "src": "d2_OpenTaschendiebstahlDialog.c:80"
     },
     {
       "from": "open",
@@ -198,7 +198,7 @@
         "d2_DestroyForm"
       ],
       "doc": "The dialog is removed after a confirm or a cancel. The caller learns from the result whether an order was placed.",
-      "src": "d2_OpenTaschendiebstahlDialog.c:151"
+      "src": "d2_OpenTaschendiebstahlDialog.c:150"
     }
   ],
   "notes": [

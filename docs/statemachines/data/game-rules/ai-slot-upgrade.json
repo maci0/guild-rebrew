@@ -117,21 +117,21 @@
       "to": "gate",
       "event": "try",
       "doc": "A computer dynasty wants more room in its home, and the conditions for that are checked.",
-      "src": "gm_TryAutoUpgradeBuildingSlots.c:46"
+      "src": "gm_TryAutoUpgradeBuildingSlots.c:45"
     },
     {
       "from": "ordered",
       "to": "gate",
       "event": "try",
       "doc": "The AI asks again, for the same or another building.",
-      "src": "gm_TryAutoUpgradeBuildingSlots.c:46"
+      "src": "gm_TryAutoUpgradeBuildingSlots.c:45"
     },
     {
       "from": "gate",
       "to": "idle",
       "guard": "!has_building || used || roll < chance",
       "doc": "No building, already upgraded this round, or the roll failed.",
-      "src": "gm_TryAutoUpgradeBuildingSlots.c:65",
+      "src": "gm_TryAutoUpgradeBuildingSlots.c:64",
       "calls": [
         "gm_RandomMod"
       ]
@@ -141,7 +141,7 @@
       "to": "idle",
       "guard": "(room_x <= 0 && room_y <= 0) || budget < 24000",
       "doc": "The home is at its size limit, counting extensions already under way, or the dynasty cannot afford it.",
-      "src": "gm_TryAutoUpgradeBuildingSlots.c:82",
+      "src": "gm_TryAutoUpgradeBuildingSlots.c:81",
       "calls": [
         "he_StartHandlungSearch",
         "he_fn_Handlung"
@@ -165,7 +165,7 @@
         "cm_SendTraceEnd"
       ],
       "doc": "The extension is ordered in each direction that has room. 0x1f40 (8000) is moved from the home owner, the budget drops by 8000 per direction and the round latch is set.",
-      "src": "gm_TryAutoUpgradeBuildingSlots.c:139"
+      "src": "gm_TryAutoUpgradeBuildingSlots.c:138"
     }
   ],
   "notes": [

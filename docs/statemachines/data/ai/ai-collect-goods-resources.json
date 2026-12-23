@@ -119,7 +119,7 @@
         "gm_GetMsgObjektField",
         "gm_eval_SlotVoll"
       ],
-      "src": "ai_CollectGoodsResources.c:56",
+      "src": "ai_CollectGoodsResources.c:48",
       "doc": "The weapon list is walked. A good without a request row gets one: no supplier, nothing requested, rank 0x81, flags 0."
     },
     {
@@ -134,7 +134,7 @@
         "gm_GetMsgObjektField",
         "gm_eval_SlotVoll"
       ],
-      "src": "ai_CollectGoodsResources.c:80",
+      "src": "ai_CollectGoodsResources.c:72",
       "doc": "The armor list is walked the same way."
     },
     {
@@ -150,7 +150,7 @@
         "gm_FindRecordById",
         "gm_CalcEntityInventoryStats"
       ],
-      "src": "ai_CollectGoodsResources.c:104",
+      "src": "ai_CollectGoodsResources.c:96",
       "doc": "For each running kind 0x0b action of the building, the carrier's cargo (except goods listed at +0xd0) and the ordered goods at +0xd6 are added to the allocated amount of the matching request."
     }
   ],

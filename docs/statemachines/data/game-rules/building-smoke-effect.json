@@ -145,13 +145,13 @@
         "evt_RequestScriptExit"
       ],
       "doc": "The building is destroyed: its smoke script is asked to exit and the id is cleared.",
-      "src": "command.c:6976"
+      "src": "command.c:6971"
     }
   ],
   "notes": [
     "Buildings of category 7 and buildings without a scene object (+0x61 is null) are skipped.",
     "The same field +0x95 gates the workshop ambience track in interior-ambient-track.",
     "The opening hours are only checked when starting. Smoke that is running at closing time stops when the worker leaves work state 4.",
-    "+0x95 is also set to -1 when a building record is initialised (spiel.c:3163) and after loading a save (loadsave.c:1850), so smoke always restarts from off."
+    "+0x95 is also set to -1 when a building record is initialised (spiel.c:3164) and after loading a save (loadsave.c:1850), so smoke always restarts from off."
   ]
 }

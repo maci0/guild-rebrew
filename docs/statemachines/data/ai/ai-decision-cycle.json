@@ -174,7 +174,7 @@
         "executed = pick"
       ],
       "doc": "The action was sent to the game. The character's drives are relieved by half of the goal and executed methods' effects, drive 0xd rises by 500 or 250, and a watched entity's feud counter grows by 2 or 1.",
-      "src": "ai_RunSelectedMethod.c:71"
+      "src": "ai_RunSelectedMethod.c:65"
     },
     {
       "from": "running",
@@ -184,7 +184,7 @@
         "executed = 0"
       ],
       "doc": "The stored method has no run routine or the run routine returned 0. No request is sent, but a watched entity's feud counter (+0x215) grows by 3.",
-      "src": "ai_RunSelectedMethod.c:80"
+      "src": "ai_RunSelectedMethod.c:74"
     }
   ],
   "notes": [

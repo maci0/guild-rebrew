@@ -54,7 +54,7 @@ stateDiagram-v2
 
 | Variable | Role | Type | Initial | Range or values | Notes |
 | --- | --- | --- | ---: | --- | --- |
-| `spawn` | input | bool | 1 |  | Slot gets a spawn command this round: +0xb4 always asks, +0xb8 only when gm_RandomMod(3) != 0. amt_SpawnOfficeCandidate (aemter.c:2861) returns -1 when amt_GetRankLimits fails for the office, and the slot then stays empty. |
+| `spawn` | input | bool | 1 |  | Slot gets a spawn command this round: +0xb4 always asks, +0xb8 only when gm_RandomMod(3) != 0. amt_SpawnOfficeCandidate (aemter.c:2858) returns -1 when amt_GetRankLimits fails for the office, and the slot then stays empty. |
 | `status` | input | int | 1 | 0 = pending, 1 = done, 2 = failed | cm_GetCommandStatus(slot). |
 | `applied` | output | int | 0 |  | amt_PurchaseOfficeApplication calls made for this slot. |
 

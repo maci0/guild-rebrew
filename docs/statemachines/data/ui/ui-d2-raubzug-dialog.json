@@ -120,14 +120,14 @@
       "to": "check",
       "event": "enter",
       "doc": "The player chose the raid action on a building.",
-      "src": "d2_OpenRaubzugDialog.c:57"
+      "src": "d2_OpenRaubzugDialog.c:56"
     },
     {
       "from": "check",
       "to": "closed",
       "guard": "!valid_target",
       "doc": "The target does not exist or has no owner, so there is nothing to raid and no dialog appears.",
-      "src": "d2_OpenRaubzugDialog.c:57"
+      "src": "d2_OpenRaubzugDialog.c:56"
     },
     {
       "from": "check",
@@ -141,7 +141,7 @@
         "d2_ShowModalMessageBox"
       ],
       "doc": "The building is already under a protection money action (0x62) with the answer field set. A message box says so and no dialog opens.",
-      "src": "d2_OpenRaubzugDialog.c:60"
+      "src": "d2_OpenRaubzugDialog.c:59"
     },
     {
       "from": "check",
@@ -151,7 +151,7 @@
         "d2_GetWindowListItem"
       ],
       "doc": "The target can be raided. The two button scroll appears.",
-      "src": "d2_OpenRaubzugDialog.c:65"
+      "src": "d2_OpenRaubzugDialog.c:64"
     },
     {
       "from": "open",
@@ -168,7 +168,7 @@
         "d3snd_PlayWorkerOrderVoice"
       ],
       "doc": "The player confirms with characters selected. The raid order is sent, the player loses 1 action point and a worker voice acknowledges.",
-      "src": "d2_OpenRaubzugDialog.c:94"
+      "src": "d2_OpenRaubzugDialog.c:93"
     },
     {
       "from": "open",
@@ -182,7 +182,7 @@
         "d2_ShowModalMessageBox"
       ],
       "doc": "The player confirms without any character selected. A message box says nobody is selected and the dialog closes.",
-      "src": "d2_OpenRaubzugDialog.c:99"
+      "src": "d2_OpenRaubzugDialog.c:98"
     },
     {
       "from": "open",
@@ -192,7 +192,7 @@
         "close_requested = 1"
       ],
       "doc": "The player presses the cancel button. Nothing is ordered and the dialog closes at the end of this frame.",
-      "src": "d2_OpenRaubzugDialog.c:104"
+      "src": "d2_OpenRaubzugDialog.c:103"
     },
     {
       "from": "open",
@@ -202,7 +202,7 @@
         "close_requested = 1"
       ],
       "doc": "The player right-clicks to dismiss the dialog. It closes at the end of this frame.",
-      "src": "d2_OpenRaubzugDialog.c:74"
+      "src": "d2_OpenRaubzugDialog.c:73"
     },
     {
       "from": "open",
@@ -213,10 +213,10 @@
         "sv_ClearObjectSelection"
       ],
       "doc": "The frame loop sees the close request. The dialog is removed from the screen and control returns to the caller.",
-      "src": "d2_OpenRaubzugDialog.c:108"
+      "src": "d2_OpenRaubzugDialog.c:107"
     }
   ],
   "notes": [
-    "The id list of packet 0x75 holds 8 entries, but d2_OpenRaubzugDialog.c:88-93 copies every selected entity without a limit. A ninth selected entity overwrites the target building id (+0x58) and a tenth the interior building id (+0x5c) of the packet."
+    "The id list of packet 0x75 holds 8 entries, but d2_OpenRaubzugDialog.c:87-92 copies every selected entity without a limit. A ninth selected entity overwrites the target building id (+0x58) and a tenth the interior building id (+0x5c) of the packet."
   ]
 }

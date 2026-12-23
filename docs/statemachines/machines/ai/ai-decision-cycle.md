@@ -52,8 +52,8 @@ stateDiagram-v2
 | 3 | Score and plan all methods | step | `pick == 0` | Nothing to decide | No method could produce a plan; the turn ends without an action. |  |  | `ai_UpdateEntityTurn.c:111` |
 | 4 | Score and plan all methods | step | `!changed` | Nothing to decide | The method to execute is the same as before the selection and its record lacks flag 0x200, so it is not executed a second time. |  |  | `ai_UpdateEntityTurn.c:112` |
 | 5 | Score and plan all methods | step |  | Execute the stored method | A new plan exists and is carried out now. |  | `ai_RunSelectedMethod` | `ai_UpdateEntityTurn.c:114` |
-| 6 | Execute the stored method | step | `run_ok` | Nothing to decide | The action was sent to the game. The character's drives are relieved by half of the goal and executed methods' effects, drive 0xd rises by 500 or 250, and a watched entity's feud counter grows by 2 or 1. | `executed = pick` |  | `ai_RunSelectedMethod.c:71` |
-| 7 | Execute the stored method | step |  | Nothing to decide | The stored method has no run routine or the run routine returned 0. No request is sent, but a watched entity's feud counter (+0x215) grows by 3. | `executed = 0` |  | `ai_RunSelectedMethod.c:80` |
+| 6 | Execute the stored method | step | `run_ok` | Nothing to decide | The action was sent to the game. The character's drives are relieved by half of the goal and executed methods' effects, drive 0xd rises by 500 or 250, and a watched entity's feud counter grows by 2 or 1. | `executed = pick` |  | `ai_RunSelectedMethod.c:65` |
+| 7 | Execute the stored method | step |  | Nothing to decide | The stored method has no run routine or the run routine returned 0. No request is sent, but a watched entity's feud counter (+0x215) grows by 3. | `executed = 0` |  | `ai_RunSelectedMethod.c:74` |
 
 ## Events
 
