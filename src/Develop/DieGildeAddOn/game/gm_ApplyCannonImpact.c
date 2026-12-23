@@ -1,37 +1,23 @@
-#include "Develop/DieGildeAddOn/game/he_message_envelope.h"
-#include "Develop/Units/d3/d3_object.h"
 #include "Develop/client_types.h"
 
 #include <math.h>
-extern float flt_0_6;
-extern float flt_0_0002;
-extern float flt_0_005;
-extern float flt_0_03;
-extern float flt_0_1;
-extern float flt_0_2;
-extern float flt_0_25;
-extern float flt_10_0;
-extern float flt_100_0;
 
+/* A named constant: the native code loads it from memory for each use. */
+static const float one = 1.0f;
+
+#if defined(REBREW_GOLD)
+extern unsigned char* g_entity_ptr;
+#define CANNON_BUILDINGS ((char*) g_entity_ptr)
+#else
+extern unsigned char* lpGebaeudeINST;
+#define CANNON_BUILDINGS ((char*) lpGebaeudeINST)
+#endif
+extern char* gm_CityEntity;
 extern pos14_7f4c00 gm_GameTime;
 extern int gm_GameTimeHour;
 extern int gm_GameTimeSliceDword;
 extern short gm_GameTimeTailWord;
-extern unsigned char* g_entity_ptr;
-extern char* gm_CityEntity;
-extern char gm_EntityIdField[];
-extern char str_Explosion[];
-#define CANNON_SND_NAME str_Explosion
-#if defined(REBREW_GOLD)
-#define CANNON_FLT_662D34 ((int) &flt_0_6)
-#define CANNON_FLT_66414C 0x5ebb30
-#elif defined(REBREW_GOLDDETL)
-#define CANNON_FLT_662D34 ((int) &flt_0_6)
-#define CANNON_FLT_66414C 0x61703c
-#else
-#define CANNON_FLT_662D34 ((int) &flt_0_6)
-#define CANNON_FLT_66414C 0x66414c
-#endif
+extern int gm_EntityIdField[];
 
 typedef struct CANNON_HIT_SLOT {
 	int id;
@@ -53,105 +39,85 @@ typedef struct CANNON_FX_COLOR {
 	unsigned char a;
 } CANNON_FX_COLOR;
 
-typedef struct CANNON_VEC3 {
-	float x;
-	float y;
-	float z;
-} CANNON_VEC3;
-
-int d3_TransformPoint(char* src, char* pos, float* out);
+void d3_TransformPoint(char* obj, float* in, float* out);
+void d3_CalcObjectWorldBounds(float* minBounds, float* maxBounds, char* obj);
 int d3_CreateSmokeEmitter(
-	int attached_scene_object,
-	float* emitter_position,
-	int particle_count,
-	float base_particle_scale,
-	float unused_particle_parameter,
-	float vertical_peak_reference,
-	float initial_vertical_direction,
-	float intensity_scale,
-	float direction_jitter_width,
-	float* direction,
-	int duration_ticks,
-	int spawn_interval_ticks,
-	int color
+	int a1,
+	float* pos,
+	int n,
+	float a4,
+	float a5,
+	float a6,
+	float a7,
+	float a8,
+	float a9,
+	float* a10,
+	int a11,
+	int a12,
+	CANNON_FX_COLOR a13
 );
 int d3_SpawnRockDebrisEffect(
-	int attached_scene_object,
-	float* emitter_position,
-	int particle_count,
-	float base_particle_scale,
-	float particle_scale_variation,
-	float gravity,
-	float opacity_fade_rate,
-	float bounce_floor_height,
-	float horizontal_launch_speed,
-	float minimum_vertical_launch_speed,
-	float vertical_launch_speed_spread,
-	int packed_particle_color
+	int a1,
+	float* pos,
+	int n,
+	float a4,
+	float a5,
+	float a6,
+	float a7,
+	float a8,
+	float a9,
+	float a10,
+	float a11,
+	CANNON_FX_COLOR a12
 );
-int* d3_CreateExplosionEmitter(
-	int attached_scene_object,
-	float* emitter_position,
-	int particle_count,
-	float radial_extent,
-	float vertical_extent,
-	float third_shape_parameter,
-	float base_particle_scale,
-	int duration_ticks
-);
-int sb_PrepareVoice(int a1, char* name);
+int* d3_CreateExplosionEmitter(int a1, float* pos, int n, float a4, float a5, float a6, float a7, int a8);
+char* sb_PrepareVoice(int bank, char* name);
 void d3snd_PlayObjectSound(int a1, int a2, int a3, float a4);
-int gm_ResolveEntityById(char** out, int existing, int static_ptr, int entity_id);
-void cm_BeginPacketFieldDelta(char* a1, int a2);
-void cm_AppendPacketFieldValue(int a1, int a2, int a3, void* a4);
+int gm_ResolveEntityById(char** dynamic, int a2, int a3, int entity_id);
+void cm_SendCopyEntityData(char* packet);
+void cm_BeginPacketFieldDelta(char* src, int id);
+int cm_AppendPacketFieldValue(unsigned char type, unsigned char count, short id, void* data);
 void cm_RequestChangeAttribute(void);
-void cm_SendCopyEntityData(char* msg);
-
 /* ADDRESS: GOLD 0x004ee360 */
 /* ADDRESS: GOLDTL 0x004f01c0 */
 /* ADDRESS: GOLDDETL 0x004dc530 */
 /* ADDRESS: GOLDDE 0x004ee360 */
-void gm_ApplyCannonImpact(int applyDamage, int impactId, int projectilePtr, int* resultOut)
+void gm_ApplyCannonImpact(int applyDamage, int impactId, char* projectilePtr, int* resultOut)
 {
+	char msg[0xf8];
+	float va[4];
 	CANNON_HIT_RESULT out;
-	CANNON_VEC3 pv;
-	CANNON_VEC3 va;
-	CANNON_VEC3 vb;
-	char* in;
-	char* rec;
+	float lo[4];
+	float s1;
+	float pv[4];
+	float vb[4];
+	float hi[4];
+	float s2;
 	char* best;
-	char* p;
-	CANNON_VEC3 cp;
+	float cp[4];
+	float bestdist;
+	int off;
+	int count;
+	char neg;
+	float rr;
+	float dist;
 	float dx;
 	float dy;
 	float dz;
-	float xlo;
-	float xhi;
-	float ylo;
-	float yhi;
-	float zlo;
-	float zhi;
-	float rr;
-	float bestdist;
-	float dist;
-	float s1;
-	float s2;
-	float scale;
-	float tmp;
-	float f3;
-	int count;
-	int off;
-	int type;
+	float shape;
+	float vertical;
+	float radial;
+	CANNON_FX_COLOR color;
+	char* rec;
 	int k;
+	int type;
 	int i;
-	char neg;
-	CANNON_FX_COLOR col;
-	char msg[0x110];
+	float scale;
+	char* p;
 
-	in = (char*) projectilePtr;
+	out.h1 = impactId;
 	count = 0;
 	best = 0;
-	out.h1 = impactId;
 	bestdist = 100000.0f;
 	for (i = 0; i < 3; i++) {
 		out.slot[i].id = -1;
@@ -159,15 +125,14 @@ void gm_ApplyCannonImpact(int applyDamage, int impactId, int projectilePtr, int*
 		out.slot[i].type = 0;
 		out.slot[i].strength = 0.0f;
 	}
-	cp.x = *(float*) (in + 0x30);
-	cp.y = *(float*) (in + 0x34);
-	cp.z = *(float*) (in + 0x38);
-	for (off = 0; off < 0xa900; off += 0xa9) {
-		k = -1;
+	cp[0] = *(float*) (projectilePtr + 0x30);
+	cp[1] = *(float*) (projectilePtr + 0x34);
+	cp[2] = *(float*) (projectilePtr + 0x38);
+	for (off = 0; off < 0x100; off++) {
 		type = 0;
-		rr = *(float*) (in + 0x58);
-		rr *= flt_0_1;
-		rec = (char*) g_entity_ptr + off;
+		k = -1;
+		rr = *(float*) (projectilePtr + 0x58) * 0.1f;
+		rec = CANNON_BUILDINGS + off * 0xa9;
 		if (*(int*) (rec + 1) == -1) {
 			continue;
 		}
@@ -177,38 +142,39 @@ void gm_ApplyCannonImpact(int applyDamage, int impactId, int projectilePtr, int*
 		if (*(int*) (rec + 0x61) == 0) {
 			continue;
 		}
-		d3_TransformPoint(*(char**) (rec + 0x61), *(char**) (rec + 0x61) + 0x4c, &pv.x);
-		dz = cp.z - pv.z;
-		dy = cp.y - pv.y;
-		dx = cp.x - pv.x;
-		dist = sqrt(dx * dx + dy * dy + dz * dz);
+		d3_TransformPoint((char*) *(int*) (rec + 0x61), (float*) ((char*) *(int*) (rec + 0x61) + 0x4c), pv);
+		dx = cp[0] - pv[0];
+		dy = cp[1] - pv[1];
+		dz = cp[2] - pv[2];
+		dx = sqrt(dz * dz + dy * dy + dx * dx);
+		dist = dx;
 		if (best == 0 || bestdist > dist) {
 			bestdist = dist;
 			best = rec;
 		}
-		s1 = 1.0f / (dist * flt_0_005 + 1.0f);
-		s2 = 1.0f / ((dist * flt_0_0002 + flt_0_005) * dist + 1.0f);
-		d3_CalcObjectWorldBounds(&va.x, &vb.x, *(char**) (rec + 0x61));
-		vb.x -= va.x;
-		vb.y -= va.y;
-		vb.z -= va.z;
-		vb.x *= 0.5f;
-		vb.y *= 0.5f;
-		vb.z *= 0.5f;
-		xlo = pv.x - vb.x;
-		xhi = pv.x + vb.x;
-		ylo = pv.y - vb.y;
-		zlo = pv.z - vb.z;
-		yhi = pv.y + vb.y;
-		zhi = pv.z + vb.z;
-		if (cp.x >= xlo && cp.x <= xhi && cp.y >= ylo && cp.y <= yhi && cp.z >= zlo && cp.z <= zhi) {
+		s1 = one / (dist * 0.005f + one);
+		s2 = 1.0f / ((dist * 0.0002f + 0.005f) * dist + 1.0f);
+		d3_CalcObjectWorldBounds(va, vb, (char*) *(int*) (rec + 0x61));
+		vb[0] -= va[0];
+		vb[1] -= va[1];
+		vb[2] -= va[2];
+		vb[0] *= 0.5f;
+		vb[1] *= 0.5f;
+		vb[2] *= 0.5f;
+		lo[0] = pv[0] - vb[0];
+		lo[1] = pv[1] - vb[1];
+		lo[2] = pv[2] - vb[2];
+		hi[0] = pv[0] + vb[0];
+		hi[1] = pv[1] + vb[1];
+		hi[2] = pv[2] + vb[2];
+		if (cp[0] >= lo[0] && cp[0] <= hi[0] && cp[1] >= lo[1] && cp[1] <= hi[1] && cp[2] >= lo[2] && cp[2] <= hi[2]) {
 			type = 1;
 			scale = s1;
 		}
 		else {
 			rr += rr;
-			if (rr + cp.x >= xlo && cp.x - rr <= xhi && rr + cp.y >= ylo && cp.y - rr <= yhi && rr + cp.z >= zlo &&
-				cp.z - rr <= zhi) {
+			if (rr + cp[0] >= lo[0] && cp[0] - rr <= hi[0] && rr + cp[1] >= lo[1] && cp[1] - rr <= hi[1] &&
+				rr + cp[2] >= lo[2] && cp[2] - rr <= hi[2]) {
 				type = 2;
 				scale = s2;
 			}
@@ -216,125 +182,114 @@ void gm_ApplyCannonImpact(int applyDamage, int impactId, int projectilePtr, int*
 				continue;
 			}
 		}
-		scale = scale * *(float*) (in + 0x58);
-		if (!(scale <= flt_100_0)) {
-			count = count + 1;
-			tmp = scale;
-			tmp *= 0.01f;
-			if (!(tmp < flt_100_0)) {
-				tmp = flt_100_0;
+		scale *= *(float*) (projectilePtr + 0x58);
+		if (!(scale <= 100.0f)) {
+			count++;
+			scale *= 0.01f;
+			if (!(scale < 100.0f)) {
+				scale = 100.0f;
 			}
 			best = rec;
 			for (i = 0; i < 3; i++) {
 				if (out.slot[i].id == -1) {
-					break;
+					goto found;
 				}
 			}
-			if (i == 3) {
-				for (i = 0; i < 3; i++) {
-					if (tmp > out.slot[i].strength) {
-						if (k == -1) {
-							k = i;
-						}
-						else if (out.slot[i].strength < out.slot[k].strength) {
-							k = i;
-						}
+			for (i = 0; i < 3; i++) {
+				if (scale > out.slot[i].strength) {
+					/* NOLINTNEXTLINE(bugprone-branch-clone): identical branches reproduce the native code */
+					if (k == -1) {
+						k = i;
+					}
+					else if (out.slot[i].strength < out.slot[k].strength) {
+						k = i;
 					}
 				}
-				if (k != -1) {
-					out.slot[k].strength = tmp;
-					out.slot[k].type = type;
-					out.slot[k].id = *(int*) (rec + 1);
-					out.slot[k].dist = dist;
-				}
 			}
-			else {
-				out.slot[i].strength = tmp;
-				out.slot[i].type = type;
-				out.slot[i].id = *(int*) (rec + 1);
-				out.slot[i].dist = dist;
+			if (k != -1) {
+				CANNON_HIT_RESULT* r;
+
+				r = &out;
+				r->slot[k].id = *(int*) (rec + 1);
+				r->slot[k].strength = scale;
+				r->slot[k].dist = dist;
+				r->slot[k].type = type;
+			}
+			continue;
+		found:
+			{
+				CANNON_HIT_RESULT* r;
+
+				r = &out;
+				r->slot[i].strength = scale;
+				r->slot[i].id = *(int*) (rec + 1);
+				r->slot[i].dist = dist;
+				r->slot[i].type = type;
 			}
 		}
 	}
-	rr = *(float*) (in + 0x58);
-	rr *= flt_0_1;
-	bestdist = *(float*) (in + 0x4c);
-	col.b = 0xc0;
-	col.g = 0xc0;
-	col.r = 0xc0;
-	col.a = 0x7f;
-	xhi = bestdist * *(float*) (in + 0x40);
-	zhi = bestdist * *(float*) (in + 0x48);
-	yhi = 0.0f;
-	cp.y = cp.y + flt_10_0;
-	d3_CreateSmokeEmitter(
-		0,
-		&cp.x,
-		200,
-		25.0f,
-		70.0f,
-		rr * flt_0_25,
-		900.0f,
-		100.0f,
-		70.0f,
-		&xhi,
-		0x5dc,
-		7,
-		*(int*) &col
-	);
-	d3_SpawnRockDebrisEffect(0, &cp.x, 100, 5.0f, 2.5f, 1.0f, 3.0f, -3.0f, 4.0f, 7.0f, 8.0f, *(int*) &col);
+	dist = *(float*) (projectilePtr + 0x58) * 0.1f;
+	hi[0] = *(float*) (projectilePtr + 0x40);
+	hi[2] = *(float*) (projectilePtr + 0x48);
+	hi[3] = *(float*) (projectilePtr + 0x4c);
+	color.b = 0xc0;
+	color.g = 0xc0;
+	color.r = 0xc0;
+	color.a = 0x7f;
+	hi[0] *= hi[3];
+	hi[2] *= hi[3];
+	hi[1] = 0.0f;
+	cp[1] += 10.0f;
+	d3_CreateSmokeEmitter(0, cp, 200, 25.0f, 70.0f, dist * 0.25f, 900.0f, 100.0f, 70.0f, hi, 1500, 7, color);
+	d3_SpawnRockDebrisEffect(0, cp, 100, 5.0f, 2.5f, 1.0f, 3.0f, -3.0f, 4.0f, 7.0f, 8.0f, color);
 	if (count != 0) {
-		bestdist = rr;
-		bestdist *= flt_0_03;
-		ylo = rr;
-		ylo *= *(float*) CANNON_FLT_662D34;
-		f3 = rr;
-		f3 *= flt_0_2;
+		shape = dist * 0.03f;
+		vertical = dist * 0.6f;
+		radial = dist * 0.2f;
 	}
 	else {
-		bestdist = rr;
-		bestdist *= 0.01f;
-		ylo = rr;
-		ylo *= *(float*) CANNON_FLT_66414C;
-		f3 = rr;
-		f3 *= flt_0_1;
+		shape = dist * 0.01f;
+		vertical = dist * 0.3f;
+		radial = dist * 0.1f;
 	}
-	d3_CreateExplosionEmitter(0, &cp.x, 0x96, f3, ylo, bestdist, 80.0f, 200);
-	p = (char*) sb_PrepareVoice(0, CANNON_SND_NAME);
+	d3_CreateExplosionEmitter(0, cp, 0x96, radial, vertical, shape, 80.0f, 200);
+	p = sb_PrepareVoice(0, "Explosion");
 	if (p != 0) {
 		d3snd_PlayObjectSound((int) p, *(int*) (best + 0x61), 0x6b, 12200.0f);
 	}
 	if (applyDamage) {
+		char* ent;
+
 		for (i = 0; i < 3; i++) {
 			if (out.slot[i].id == -1) {
 				continue;
 			}
-			gm_ResolveEntityById(&p, 0, 0, out.slot[i].id);
+			gm_ResolveEntityById(&ent, 0, 0, out.slot[i].id);
+			p = ent;
 			if (p == 0) {
 				continue;
 			}
 			if (out.slot[i].type == 1) {
 				msg[4] = 0x4f;
 				if (*(unsigned short*) (p + 0x27) == 0xffff) {
-					((HE_MESSAGE_ENVELOPE*) msg)->f_8 = *(int*) (gm_CityEntity + 4);
+					*(int*) (msg + 8) = *(int*) (gm_CityEntity + 4);
 				}
 				else {
-					((HE_MESSAGE_ENVELOPE*) msg)->f_8 =
-						((int*) gm_EntityIdField)[(*(unsigned short*) (p + 0x27) & 0xffff) * 0x87];
+					*(int*) (msg + 8) = gm_EntityIdField[(*(unsigned short*) (p + 0x27) & 0xffff) * 0x87];
 				}
-				((HE_MESSAGE_ENVELOPE*) msg)->f_c = *(int*) (p + 1);
-				((HE_MESSAGE_ENVELOPE*) msg)->game_time = *(int*) &gm_GameTime;
-				((HE_MESSAGE_ENVELOPE*) msg)->game_time_hour = gm_GameTimeHour;
-				((HE_MESSAGE_ENVELOPE*) msg)->game_time_slice = gm_GameTimeSliceDword;
-				((HE_MESSAGE_ENVELOPE*) msg)->game_time_tail = gm_GameTimeTailWord;
-				msg[0x36] = 2;
-				*(int*) (msg + 0x58) = *(int*) (p + 1);
-				*(int*) (msg + 0x5c) = out.slot[i].strength;
-				msg[0xb0] = 1;
+				*(int*) (msg + 12) = *(int*) (p + 1);
+				*(int*) (msg + 40) = *(int*) &gm_GameTime;
+				*(int*) (msg + 44) = gm_GameTimeHour;
+				*(int*) (msg + 48) = gm_GameTimeSliceDword;
+				*(short*) (msg + 52) = gm_GameTimeTailWord;
+				msg[54] = 2;
+				*(int*) (msg + 88) = *(int*) (p + 1);
+				*(int*) (msg + 92) = (int) out.slot[i].strength;
+				msg[176] = 1;
 				cm_SendCopyEntityData(msg);
 			}
 			else if (out.slot[i].type == 2) {
-				neg = (int) -out.slot[i].strength;
+				neg = (char) (int) -out.slot[i].strength;
 				cm_BeginPacketFieldDelta(p, *(int*) (p + 1));
 				cm_AppendPacketFieldValue(1, 1, 0x5c, &neg);
 				cm_RequestChangeAttribute();

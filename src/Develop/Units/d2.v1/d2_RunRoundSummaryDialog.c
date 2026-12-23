@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_table_entry.h"
-#include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/client_types.h"
 
 #include <string.h>
 extern int gm_LocalPlayerSlot;
@@ -21,6 +21,7 @@ extern char gm_EntitySlotTable[];
 extern char gm_EntityIdField[];
 
 int io_AppendText(char*, ...);
+#ifndef REBREW_GOLD
 char* d2_StartScreenFade(
 	int left,
 	int top,
@@ -30,6 +31,7 @@ char* d2_StartScreenFade(
 	int duration_ticks,
 	int fade_flags
 );
+#endif
 void d2_ReleaseOverlaySprite(void* sprite);
 int main_RunFrameLoop(int, int);
 ENTITY_TABLE_ENTRY* gm_GetEntityTableEntry(int);
@@ -60,20 +62,16 @@ void gm_ResetDynastySlot(int);
  * and unit counters, then runs the modal 0x24087 message loop. */
 #if defined(REBREW_GOLD)
 void d2_CenterDialogWindows(int);
-#define d2_ReleaseOverlaySprite ((void (*)(unsigned char*)) d2_ReleaseOverlaySprite)
-#define d2_SetBackdropResource ((void (*)(int)) d2_SetBackdropResource)
 #define gm_GameTime ((char*) &gm_CurrentYear)
 extern char str_BLACK[6];
 extern char str_RollenKurz_s_01[16];
-extern unsigned char g_slot_table[];
-#define gm_EntitySlotTable ((char*) g_slot_table)
-#define gm_EntityIdField ((char*) (g_slot_table + 4))
+#define gm_EntityIdField (gm_EntitySlotTable + 4)
 #define SUMMARY_BLACK str_BLACK
 #define SUMMARY_VOICE str_RollenKurz_s_01
 #define SUMMARY_WINDOW_STRIDE 0x3c4
 #define SUMMARY_SCROLL_FIELD ((int) d2_Windows + 0x264)
 #define SUMMARY_ACCEPT_ACTION 0
-#define SUMMARY_TAX_FORMAT 0x6253b8
+#define SUMMARY_TAX_FORMAT "$L%s %i%%:$R-%T$A"
 #else
 extern char str_L_s_i_R_T_A[18];
 #define SUMMARY_BLACK "BLACK"
@@ -96,9 +94,10 @@ extern char str_L_s_i_R_T_A[18];
 #define ADDR_7F4E09 ((int) (gm_EntitySlotTable + 0x169))
 /* Keep this include here to preserve compiler declaration order. */
 #include "Develop/DieGildeAddOn/game/tax_slots.h"
-#include "Develop/client_types.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 extern Win_1015f40 d2_Windows[0x60];
 extern int gm_CurrentYear;
+extern char* d2_StartScreenFade(int, int, int, int, char*, int, int);
 /* ADDRESS: GOLD 0x00539ad0 */
 /* ADDRESS: GOLDTL 0x00541620 */
 /* ADDRESS: GOLDDETL 0x00527eb0 */
@@ -110,12 +109,14 @@ void d2_RunRoundSummaryDialog(void)
 
 	int dlg;
 	int info[0x15];
-	int v1d0[10];
-	int stamp[6];
+	int v1d0[9];
+	int priv[4];
+	char date[10];
 	unsigned char* win;
 	char* ent;
 
 	int runningTotal;
+	int owed;
 	int b200;
 	int c1fc;
 	int d1f8;
@@ -131,7 +132,7 @@ void d2_RunRoundSummaryDialog(void)
 	double dbl;
 
 	b200 = 0;
-	runningTotal = 0;
+	owed = 0;
 	e1ec = 0;
 	f1e8 = 0;
 	g1f4 = 0;
@@ -166,17 +167,24 @@ void d2_RunRoundSummaryDialog(void)
 	d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, SUMMARY_BLACK, 0x1e, 10);
 	d2_SetForm(dlg, 2);
 	io_AppendText((char*) (0x7d));
-	gm_PackGameTime(gm_GameTime, stamp);
+	gm_PackGameTime(gm_GameTime, date);
 	d2_SetForm(dlg, 1);
 	io_AppendText((char*) (0x2007));
-	k = (((unsigned short) gm_LocalPlayerSlot) & 0xffff) * 0x21c;
-	runningTotal = *(int*) (k + SUMMARY_RECEIVED) - *(int*) (k + SUMMARY_PAID);
-	c1fc = runningTotal;
-	if (*(int*) (k + SUMMARY_RECEIVED) != 0) {
-		io_AppendText((char*) (0x2008), *(int*) (k + SUMMARY_RECEIVED));
+	runningTotal = *(int*) ((((unsigned short) gm_LocalPlayerSlot) & 0xffff) * 0x21c + SUMMARY_RECEIVED) -
+				   *(int*) ((((unsigned short) gm_LocalPlayerSlot) & 0xffff) * 0x21c + SUMMARY_PAID);
+	c1fc = *(int*) ((((unsigned short) gm_LocalPlayerSlot) & 0xffff) * 0x21c + SUMMARY_RECEIVED) -
+		   *(int*) ((((unsigned short) gm_LocalPlayerSlot) & 0xffff) * 0x21c + SUMMARY_PAID);
+	if (*(int*) ((((unsigned short) gm_LocalPlayerSlot) & 0xffff) * 0x21c + SUMMARY_RECEIVED) != 0) {
+		io_AppendText(
+			(char*) (0x2008),
+			*(int*) ((((unsigned short) gm_LocalPlayerSlot) & 0xffff) * 0x21c + SUMMARY_RECEIVED)
+		);
 	}
-	if (*(int*) (k + SUMMARY_PAID) != 0) {
-		io_AppendText((char*) (0x2009), *(int*) (k + SUMMARY_PAID));
+	if (*(int*) ((((unsigned short) gm_LocalPlayerSlot) & 0xffff) * 0x21c + SUMMARY_PAID) != 0) {
+		io_AppendText(
+			(char*) (0x2009),
+			*(int*) ((((unsigned short) gm_LocalPlayerSlot) & 0xffff) * 0x21c + SUMMARY_PAID)
+		);
 	}
 	if (sel->f_40 != 0) {
 		io_AppendText((char*) (0x2014), sel->f_40);
@@ -253,12 +261,12 @@ void d2_RunRoundSummaryDialog(void)
 		if (*(short*) (ent + 0x27) == (short) (((unsigned short) gm_LocalPlayerSlot) & 0xffff) ||
 			*(short*) (ent + 0x25) == (short) (((unsigned short) gm_LocalPlayerSlot) & 0xffff)) {
 			kind = gm_GetBuildingTypeCategory(*(unsigned char*) ent);
-			n = gm_CalcBuildingRoundBalance(ent, (((unsigned short) gm_LocalPlayerSlot) & 0xffff), info);
-			if (n != 0 || (kind != 5 && kind != 6)) {
-				c1fc += *(int*) ((char*) info + 0x44);
-				e1ec += *(int*) ((char*) info + 0xc);
-				b200 += *(int*) ((char*) info + 0x40);
-				d1f8 += *(int*) ((char*) info + 0x50);
+			if (gm_CalcBuildingRoundBalance(ent, (((unsigned short) gm_LocalPlayerSlot) & 0xffff), info) != 0 ||
+				(kind != 5 && kind != 6)) {
+				e1ec += info[3];
+				b200 += info[0x10];
+				c1fc += info[0x11];
+				d1f8 += info[0x14];
 			}
 		}
 		ent = (char*) gm_FindNextFilteredEntity();
@@ -281,21 +289,21 @@ void d2_RunRoundSummaryDialog(void)
 	}
 	k = (((unsigned short) gm_LocalPlayerSlot) & 0xffff) * 0x21c;
 	if (*(char*) (k + SUMMARY_TITLE_A) != 0 || *(char*) (k + ADDR_7F4E09) != 0) {
-		amt_ProcessPrivilegeIncome((gm_LocalPlayerSlot), 0, v1d0);
+		amt_ProcessPrivilegeIncome((gm_LocalPlayerSlot), 0, priv);
 		k = (((unsigned short) gm_LocalPlayerSlot) & 0xffff) * 0x21c;
 		h1f0 = (*(char*) (k + SUMMARY_GENDER) != 0 ? 0x28 : 0) + 0x253;
 		if (*(unsigned char*) (k + SUMMARY_TITLE_A) != 0) {
-			io_AppendText((char*) (0x2049), *(unsigned char*) (k + SUMMARY_TITLE_A) + h1f0, v1d0[1]);
+			io_AppendText((char*) (0x2049), *(unsigned char*) (k + SUMMARY_TITLE_A) + h1f0, priv[1]);
 		}
 		if (*(unsigned char*) ((((unsigned short) gm_LocalPlayerSlot) & 0xffff) * 0x21c + ADDR_7F4E09) != 0) {
 			io_AppendText(
 				(char*) (0x2049),
 				*(unsigned char*) ((((unsigned short) gm_LocalPlayerSlot) & 0xffff) * 0x21c + ADDR_7F4E09) + h1f0,
-				v1d0[2]
+				priv[2]
 			);
 		}
-		d1f8 += v1d0[1] + v1d0[2];
-		c1fc += v1d0[1] + v1d0[2];
+		d1f8 += priv[1] + priv[2];
+		c1fc += priv[1] + priv[2];
 	}
 	n = gm_CalcEntityTaxSlots((gm_LocalPlayerSlot), (int*) &revenue, 0);
 	if (n != 0) {
@@ -317,31 +325,31 @@ void d2_RunRoundSummaryDialog(void)
 		io_AppendText((char*) (0x204a), e1ec);
 	}
 	n = he_GetActiveKrediteByBorrower(((unsigned short) gm_LocalPlayerSlot) & 0xffff, 0, v1d0);
-	runningTotal = 0;
+	owed = 0;
 	i = 0;
 	if (n > 0) {
 		do {
 			dbl = (double) *(int*) ((char*) v1d0[i] + 0xc0) * 0.01;
 			dbl *= *(int*) ((char*) v1d0[i] + 0xb4);
 			b200 = (b200 + dbl);
-			runningTotal = (runningTotal + dbl);
+			owed = (owed + dbl);
 			d1f8 = (d1f8 - dbl);
 			i++;
 		} while (i < n);
 	}
-	if (b200 != 0 && runningTotal != 0) {
-		io_AppendText((char*) (0x204b), runningTotal);
+	if (b200 != 0 && owed != 0) {
+		io_AppendText((char*) (0x204b), owed);
 	}
 	io_AppendText((char*) (0x204c), d1f8);
-	c1fc -= b200;
-	if (c1fc > 0) {
-		io_AppendText((char*) (0x204d), c1fc);
+	n = c1fc - b200;
+	if (n > 0) {
+		io_AppendText((char*) (0x204d), n);
 	}
-	else if (c1fc < 0) {
-		io_AppendText((char*) (0x204e), c1fc);
+	else if (n < 0) {
+		io_AppendText((char*) (0x204e), n);
 	}
 	n = gm_AccumulateTyped2((int) &gm_EntitySlotTable[(((unsigned short) gm_LocalPlayerSlot) & 0xffff) * 0x21c]);
-	io_AppendText((char*) (0x2029), ((n - f1e8) - e1ec) - runningTotal);
+	io_AppendText((char*) (0x2029), ((n - e1ec) - f1e8) - owed);
 	d2_ToggleActionPopupBar(0xffff);
 	d2_ClearSurface(d2_ScreenSurface);
 	d2_SetBackdropResource(0x79d);
@@ -389,7 +397,7 @@ fold:
 	}
 	n = gm_CheckAndCollectEntityDebt(
 		gm_EntitySlotTable + (((unsigned short) gm_LocalPlayerSlot) & 0xffff) * 0x21c,
-		-(e1ec + f1e8 + runningTotal)
+		-(f1e8 + e1ec + owed)
 	);
 	if (n != 0) {
 		memset(panel, 0, 0x114);

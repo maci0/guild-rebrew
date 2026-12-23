@@ -40,77 +40,50 @@ extern int d2_InitNetLobbyScrollbar(void);
 extern int d3_FlushLoadAndPreloadQueue(void);
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern unsigned char d2_NetLobbyPlayerProfile[87];
-extern char d2_MenuPlayerSetup[];
-extern char lb_SavedPlayerFirstName[];
-extern char lb_SavedPlayerLastName[];
-extern char txt_TextRecords[][0x50];
-extern int lb_NetSessionDifficulty;
-extern int lb_NetSessionFlags;
-extern int lb_NetSessionMapOrSpeed;
 extern char str_empty[];
 
-#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x5783a0: addresses read from its body (D18) */
-#define ADDR_779C60 ((int) d2_NetLobbyPlayerProfile)
-#define ADDR_6A3FF4 ((int) "Network")
-#define ADDR_6A1E4C ((int) d2_NetLobbyPlayerProfile + 0x10)
-#define ADDR_779C6B ((int) d2_MenuPlayerSetup + 0x2)
-#define ADDR_68D714 "misc\\Messagebox_NONE_PERGA"
-#define ADDR_102D168 0xfd25c8
-#define ADDR_14CBCA0 ((int) &d2_DialogCloseRequested)
-#define ADDR_7E240A ((int) d2_MenuPlayerSetup + 0x8)
-#define ADDR_100F1DC 0x722064
-#define ADDR_7E22C0 ((int) d2_MenuPlayerSetup + 0x2a)
-#define ADDR_7E23EA ((int) "Familienname")
-#define ADDR_6A1E54 ((int) "Network")
-#define ADDR_6A81D8 ((int) "Wappen")
-#elif defined(REBREW_GOLD)
+#if defined(REBREW_GOLD)
 #define d2_Controls ((char*) d2_Controls)
-#define ADDR_779C60 0x6f5e20
-#define ADDR_6A3FF4 "Glauben"
-#define ADDR_6A1E4C "Network"
-#define ADDR_779C6B 0x6f5e2b
-#define ADDR_68D714 "misc\\Messagebox_NONE_PERGA"
-#define ADDR_102D168 0x102d168
-#define ADDR_14CBCA0 ((int) ch_GridBackupLayerB + 0x21280)
-#define ADDR_7E240A ((int) d2_MenuPlayerSetup + 0x2a)
-#define ADDR_100F1DC ((int) &d2_DialogButtonAction)
-#define ADDR_7E22C0 ((int) io_GameIniPath)
-#define ADDR_7E23EA ((int) d2_MenuPlayerSetup + 0xa)
-#define ADDR_6A1E54 "Name"
-#define ADDR_6A81D8 0x6a81d8
-#else
-#define ADDR_779C60 ((int) d2_NetLobbyPlayerProfile)
-#define ADDR_6A3FF4 "Glauben"
-#define ADDR_6A1E4C "Network"
-#define ADDR_779C6B ((int) d2_NetLobbyPlayerProfile + 0xb)
-#define ADDR_68D714 "misc\\Messagebox_NONE_PERGA"
-#define ADDR_102D168 0x102d168
-#define ADDR_14CBCA0 ((int) &nt_ClientSocket)
-#define ADDR_7E240A ((int) d2_MenuPlayerSetup + 0x2a)
-#define ADDR_100F1DC ((int) &d2_DialogButtonAction)
-#define ADDR_7E22C0 ((int) io_GameIniPath)
-#define ADDR_7E23EA ((int) d2_MenuPlayerSetup + 0xa)
-#define ADDR_6A1E54 "Name"
-#define ADDR_6A81D8 "%d"
 #endif
 extern int d2_LobbyPlayerSlotButtons[];
 extern int d2_NetLobbyLeaveBtnId;
 extern int d2_NetLobbyReadyButtonId;
 extern int d2_NetLobbyEditCharBtnId;
 extern int d2_NetLobbySelectedPlayerIdx;
-
+extern unsigned char d2_NetLobbyPlayerProfile[87];
+extern char d2_MenuPlayerSetup[];
+/* The unnamed list fields carry their GOLDTL address; the other editions map them to their own. */
+#if defined(REBREW_GOLDDETL)
+#define g_102d150 g_fd25b0
+#define g_102d168 g_fd25c8
+#define g_102d29c g_fd26fc
+#elif defined(REBREW_GOLD)
+#define g_102d150 g_fa6030
+#define g_102d168 g_fa6048
+#define g_102d29c g_fa617c
+#endif
+extern char g_102d150[];
+extern char g_102d168[];
+extern char g_102d29c[];
+extern struct netslot nt_PublishedSessionSlot; /* slot_state at +0x6c */
+extern int lb_NetSessionFlags;
+extern int lb_NetSessionDifficulty;
+extern int lb_NetSessionMapOrSpeed;
 extern int lb_NetSessionStartYear;
+extern char lb_SavedPlayerFirstName[16];
+extern char lb_SavedPlayerLastName[16];
+
 /* ADDRESS: GOLDTL 0x005926f0 */
 /* ADDRESS: GOLDDETL 0x005783a0 */
 /* ADDRESS: GOLDDE 0x00589f10 */
 int d2_RunNetLobbySetup(void)
 {
-	int flag;
 	char v11[0x100];
 	char profileText[0x100];
 	char inputText[0x48];
 	int ret = 0;
 	int n;
+	int flag;
 	void* h;
 	int d;
 
@@ -120,7 +93,7 @@ int d2_RunNetLobbySetup(void)
 	 * the destination immediate and homed count also match native. */
 #ifdef NOASM
 	{
-		char* fill_dst_ = (char*) (ADDR_779C60);
+		char* fill_dst_ = (char*) d2_NetLobbyPlayerProfile;
 		int fill_len_ = (int) (n);
 
 		while (fill_len_-- > 0) {
@@ -158,10 +131,10 @@ int d2_RunNetLobbySetup(void)
 	d2_NetLobbySelectedPlayerId = -1;
 	tp_d3_SceneState = d3_GetSceneState();
 	if (tp_d3_SceneState == 0) {
-		h = d2_LoadForm(0, 0, (char*) ADDR_68D714);
+		h = d2_LoadForm(0, 0, "misc\\Messagebox_NONE_PERGA");
 		d2_CenterDialogWindows(h);
 		io_AppendText((char*) (0x87));
-		(*(int*) ADDR_100F1DC) = -1;
+		d2_DialogButtonAction = -1;
 		do {
 			if (io_RightButtonReleased != 0 || io_LastKeyScancode == 1) {
 				d2_DialogCloseRequested = 1;
@@ -174,49 +147,46 @@ int d2_RunNetLobbySetup(void)
 	}
 
 	GetPrivateProfileStringA(
-		(char*) ADDR_6A1E4C,
-		(char*) ADDR_6A1E54,
+		"Network",
+		"Name",
 		"Vorname",
-		(char*) ((char*) d2_NetLobbyPlayerProfile + 0x12),
+		(char*) d2_NetLobbyPlayerProfile + 0x12,
 		0x20,
-		(char*) ADDR_7E22C0
+		io_GameIniPath
 	);
 	GetPrivateProfileStringA(
-		(char*) ADDR_6A1E4C,
+		"Network",
 		"Familienname",
 		"Nachname",
-		(char*) ((char*) d2_NetLobbyPlayerProfile + 0x22),
+		(char*) d2_NetLobbyPlayerProfile + 0x22,
 		0x20,
-		(char*) ADDR_7E22C0
+		io_GameIniPath
 	);
-	*(int*) ((char*) d2_NetLobbyPlayerProfile + 0xc) =
-		GetPrivateProfileIntA((char*) ADDR_6A1E4C, "Wappen", 0, (char*) ADDR_7E22C0);
-	*(unsigned char*) ((char*) d2_NetLobbyPlayerProfile + 0x10) =
-		GetPrivateProfileIntA((char*) ADDR_6A1E4C, "Geschlecht", 0, (char*) ADDR_7E22C0);
-	*(unsigned char*) ((char*) d2_NetLobbyPlayerProfile + 0x11) =
-		GetPrivateProfileIntA((char*) ADDR_6A1E4C, (char*) ADDR_6A3FF4, 0, (char*) ADDR_7E22C0);
-	*(unsigned char*) ADDR_779C6B = GetPrivateProfileIntA((char*) ADDR_6A1E4C, "Beruf", 0, (char*) ADDR_7E22C0);
-	d = gm_MapEntityStatRange(*(unsigned char*) ADDR_779C6B);
-	*(unsigned char*) ADDR_779C6B = gm_GetRangeStatId(d, 1);
+	*(int*) (d2_NetLobbyPlayerProfile + 0xc) = GetPrivateProfileIntA("Network", "Wappen", 0, io_GameIniPath);
+	d2_NetLobbyPlayerProfile[0x10] = GetPrivateProfileIntA("Network", "Geschlecht", 0, io_GameIniPath);
+	d2_NetLobbyPlayerProfile[0x11] = GetPrivateProfileIntA("Network", "Glauben", 0, io_GameIniPath);
+	d2_NetLobbyPlayerProfile[0xb] = GetPrivateProfileIntA("Network", "Beruf", 0, io_GameIniPath);
+	d = gm_MapEntityStatRange(d2_NetLobbyPlayerProfile[0xb]);
+	d2_NetLobbyPlayerProfile[0xb] = gm_GetRangeStatId(d, 1);
 
-	*(unsigned char*) ((char*) d2_MenuPlayerSetup + 0x2) = 0x10;
-	*(unsigned char*) ((char*) d2_NetLobbyPlayerProfile + 0xa) = 0x10;
-	*(unsigned char*) ((char*) d2_NetLobbyPlayerProfile + 0x37) = 0x46;
-	*(unsigned char*) ((char*) d2_NetLobbyPlayerProfile + 0x39) = 0x46;
-	*(unsigned char*) ((char*) d2_NetLobbyPlayerProfile + 0x36) = 0x5a;
-	*(int*) ((char*) d2_NetLobbyPlayerProfile + 0x32) = -1;
-	*(unsigned char*) ((char*) d2_NetLobbyPlayerProfile + 0x38) = 0x78;
-	*(unsigned char*) ((char*) d2_NetLobbyPlayerProfile + 0x3a) = 0x5a;
-	if (*(int*) 0x9baadc == 0x7f) {
-		*(unsigned char*) ADDR_779C6B = *(unsigned char*) &lb_NetSessionFlags;
-		*(unsigned char*) ((char*) d2_NetLobbyPlayerProfile + 0x10) = *(unsigned char*) &lb_NetSessionDifficulty;
-		*(int*) ((char*) d2_NetLobbyPlayerProfile + 0xc) = lb_NetSessionStartYear - 0x59a;
-		*(unsigned char*) ((char*) d2_NetLobbyPlayerProfile + 0x11) = *(unsigned char*) &lb_NetSessionMapOrSpeed;
-		strcpy((char*) ((char*) d2_NetLobbyPlayerProfile + 0x12), (char*) lb_SavedPlayerFirstName);
-		strcpy((char*) ((char*) d2_NetLobbyPlayerProfile + 0x22), (char*) lb_SavedPlayerLastName);
+	d2_MenuPlayerSetup[2] = 0x10;
+	d2_NetLobbyPlayerProfile[0xa] = 0x10;
+	*(int*) (d2_NetLobbyPlayerProfile + 0x32) = -1;
+	d2_NetLobbyPlayerProfile[0x36] = 0x5a;
+	d2_NetLobbyPlayerProfile[0x37] = 0x46;
+	d2_NetLobbyPlayerProfile[0x38] = 0x78;
+	d2_NetLobbyPlayerProfile[0x39] = 0x46;
+	d2_NetLobbyPlayerProfile[0x3a] = 0x5a;
+	if (*(int*) ((char*) &nt_PublishedSessionSlot + 0x6c) == 0x7f) {
+		d2_NetLobbyPlayerProfile[0xb] = lb_NetSessionFlags;
+		d2_NetLobbyPlayerProfile[0x10] = lb_NetSessionDifficulty;
+		d2_NetLobbyPlayerProfile[0x11] = lb_NetSessionMapOrSpeed;
+		*(int*) (d2_NetLobbyPlayerProfile + 0xc) = lb_NetSessionStartYear - 0x59a;
+		strcpy((char*) d2_NetLobbyPlayerProfile + 0x12, lb_SavedPlayerFirstName);
+		strcpy((char*) d2_NetLobbyPlayerProfile + 0x22, lb_SavedPlayerLastName);
 	}
 
-	d = cm_SendSyncStamp0x5f((void*) ADDR_779C60);
+	d = cm_SendSyncStamp0x5f(d2_NetLobbyPlayerProfile);
 	if (d == -1) {
 		return -1;
 	}
@@ -238,10 +208,10 @@ int d2_RunNetLobbySetup(void)
 	d2_SetBackdropResource(0x7d6);
 	d2_LobbyLocalPlayerEntry = (char*) d3_GetLocalSceneEntry();
 	if (d2_LobbyLocalPlayerEntry == 0) {
-		h = d2_LoadForm(0, 0, (char*) ADDR_68D714);
+		h = d2_LoadForm(0, 0, "misc\\Messagebox_NONE_PERGA");
 		d2_CenterDialogWindows(h);
 		io_AppendText((char*) (0x87));
-		(*(int*) ADDR_100F1DC) = -1;
+		d2_DialogButtonAction = -1;
 		do {
 			if (io_RightButtonReleased != 0 || io_LastKeyScancode == 1) {
 				d2_DialogCloseRequested = 1;
@@ -267,12 +237,10 @@ int d2_RunNetLobbySetup(void)
 	flag = 0;
 	d2_SetElementValue((int) h, str_empty);
 	*(int*) ((char*) d2_Controls + (int) h * 0x2f4 + 0x18) = 0x26c;
-	*(int*) ((char*) ADDR_102D168 + *(int*) ((char*) d2_Controls + (int) h * 0x2f4 + 0x88) * 0x220) |= 0x200;
-	*(int*) ((char*) ((char*) txt_TextRecords + 0x35250) +
-			 *(int*) ((char*) d2_Controls + (int) h * 0x2f4 + 0x88) * 0x220) = 0x26c;
-	*(int*) ((char*) ((char*) txt_TextRecords + 0x3539c) +
-			 *(int*) ((char*) d2_Controls + (int) h * 0x2f4 + 0x88) * 0x220) = 0x26c;
-	(*(int*) ADDR_100F1DC) = -1;
+	*(int*) (g_102d168 + *(int*) ((char*) d2_Controls + (int) h * 0x2f4 + 0x88) * 0x160) |= 0x200;
+	*(int*) (g_102d150 + *(int*) ((char*) d2_Controls + (int) h * 0x2f4 + 0x88) * 0x160) = 0x26c;
+	*(int*) (g_102d29c + *(int*) ((char*) d2_Controls + (int) h * 0x2f4 + 0x88) * 0x160) = 0x26c;
+	d2_DialogButtonAction = -1;
 
 	do {
 		if (flag == 0) {
@@ -300,7 +268,7 @@ int d2_RunNetLobbySetup(void)
 			}
 		}
 
-		if (*(int*) ADDR_14CBCA0 == -1) {
+		if (nt_ClientSocket == -1) {
 			ret = -1;
 			d2_DialogCloseRequested = 1;
 			goto next;
@@ -309,9 +277,8 @@ int d2_RunNetLobbySetup(void)
 			d2_DialogCloseRequested = 1;
 			goto next;
 		}
-		if ((*(int*) ADDR_100F1DC) != -1) {
-			int key = d2_CurrentElementId;
-			if (key == d2_NetLobbyLeaveBtnId) {
+		if (d2_DialogButtonAction != -1) {
+			if (d2_CurrentElementId == d2_NetLobbyLeaveBtnId) {
 				d = lb_RequestLeaveLobby();
 				while (cm_GetCommandStatus(d) == 0) {
 					cm_StepCommandQueue();
@@ -320,7 +287,7 @@ int d2_RunNetLobbySetup(void)
 				ret = -1;
 				goto next;
 			}
-			if (key == d2_NetLobbyReadyButtonId) {
+			if (d2_CurrentElementId == d2_NetLobbyReadyButtonId) {
 				d = lb_RequestToggleReady(*(int*) (d2_LobbyLocalPlayerEntry + 4) == 0);
 				while (cm_GetCommandStatus(d) == 0) {
 					cm_StepCommandQueue();
@@ -331,7 +298,7 @@ int d2_RunNetLobbySetup(void)
 					d2_DialogCloseRequested = 1;
 				}
 			}
-			else if (key == d2_NetLobbyEditCharBtnId) {
+			else if (d2_CurrentElementId == d2_NetLobbyEditCharBtnId) {
 				if (*(int*) (d2_LobbyLocalPlayerEntry + 4) != 0) {
 					d = lb_RequestToggleReady(0);
 					while (cm_GetCommandStatus(d) == 0) {
@@ -341,21 +308,18 @@ int d2_RunNetLobbySetup(void)
 						*(int*) (d2_LobbyLocalPlayerEntry + 4);
 				}
 				if (*(int*) (d2_LobbyLocalPlayerEntry + 4) == 0 && d2_RunPlayerEditorDialog(0x24087, 1)) {
-					strcpy((char*) ((char*) d2_NetLobbyPlayerProfile + 0x12), (char*) ADDR_7E23EA);
-					strcpy((char*) ((char*) d2_NetLobbyPlayerProfile + 0x22), (char*) ADDR_7E240A);
-					*(unsigned char*) ((char*) d2_NetLobbyPlayerProfile + 0x10) =
-						*(unsigned char*) ((char*) d2_MenuPlayerSetup + 0x8);
-					*(int*) ((char*) d2_NetLobbyPlayerProfile + 0xc) =
-						*(int*) ((char*) d2_MenuPlayerSetup + 0x4) - 0x59a;
-					*(unsigned char*) ((char*) d2_NetLobbyPlayerProfile + 0x11) =
-						*(unsigned char*) ((char*) d2_MenuPlayerSetup + 0x9);
-					d = cm_SendUpdateSceneEntry((void*) ADDR_779C60);
+					strcpy((char*) d2_NetLobbyPlayerProfile + 0x12, d2_MenuPlayerSetup + 0xa);
+					strcpy((char*) d2_NetLobbyPlayerProfile + 0x22, d2_MenuPlayerSetup + 0x2a);
+					*(int*) (d2_NetLobbyPlayerProfile + 0xc) = *(int*) (d2_MenuPlayerSetup + 4) - 0x59a;
+					d2_NetLobbyPlayerProfile[0x10] = d2_MenuPlayerSetup[8];
+					d2_NetLobbyPlayerProfile[0x11] = d2_MenuPlayerSetup[9];
+					d = cm_SendUpdateSceneEntry(d2_NetLobbyPlayerProfile);
 					while (cm_GetCommandStatus(d) == 0) {
 						cm_StepCommandQueue();
 					}
 					if (d2_ChooseProfession(0x24087)) {
-						*(unsigned char*) ADDR_779C6B = *(unsigned char*) ((char*) d2_MenuPlayerSetup + 0x3);
-						d = cm_SendUpdateSceneEntry((void*) ADDR_779C60);
+						d2_NetLobbyPlayerProfile[0xb] = d2_MenuPlayerSetup[3];
+						d = cm_SendUpdateSceneEntry(d2_NetLobbyPlayerProfile);
 						while (cm_GetCommandStatus(d) == 0) {
 							cm_StepCommandQueue();
 						}
@@ -364,35 +328,32 @@ int d2_RunNetLobbySetup(void)
 			}
 			else {
 				int i;
-				int sel = d2_NetLobbySelectedPlayerIdx;
+				int sel;
 				for (i = 0; i < *lb_LobbyPlayerList; i++) {
-					if (i != sel && key == d2_LobbyPlayerSlotButtons[i]) {
-						break;
-					}
-				}
-				if (*lb_LobbyPlayerList > i) {
-					int id = d2_LobbyPlayerSlotButtons[i];
-					*(int*) ((char*) d2_Controls + id * 0x2f4 + 0x38) =
-						(*(int*) ((char*) d2_Controls + id * 0x2f4 + 0x38) == 0);
-					if (*(int*) ((char*) d2_Controls + id * 0x2f4 + 0x38) != 0) {
-						d2_NetLobbySelectedPlayerId = lb_LobbyPlayerList[i + 1];
-					}
-					else {
-						d2_NetLobbySelectedPlayerId = -1;
-					}
-					if (i >= 0) {
-						int k;
-						for (k = 0; k < *lb_LobbyPlayerList; k++) {
-							if (k != i) {
-								*(int*) ((char*) d2_Controls + d2_LobbyPlayerSlotButtons[k] * 0x2f4 + 0x38) = 0;
+					if (i != d2_NetLobbySelectedPlayerIdx && d2_CurrentElementId == d2_LobbyPlayerSlotButtons[i]) {
+						*(int*) ((char*) d2_Controls + d2_LobbyPlayerSlotButtons[i] * 0x2f4 + 0x38) =
+							(*(int*) ((char*) d2_Controls + d2_LobbyPlayerSlotButtons[i] * 0x2f4 + 0x38) == 0);
+						sel = i;
+						if (*(int*) ((char*) d2_Controls + d2_LobbyPlayerSlotButtons[i] * 0x2f4 + 0x38) != 0) {
+							d2_NetLobbySelectedPlayerId = lb_LobbyPlayerList[i + 1];
+						}
+						else {
+							d2_NetLobbySelectedPlayerId = -1;
+						}
+						if (sel >= 0) {
+							for (i = 0; i < *lb_LobbyPlayerList; i++) {
+								if (sel != i) {
+									*(int*) ((char*) d2_Controls + d2_LobbyPlayerSlotButtons[i] * 0x2f4 + 0x38) = 0;
+								}
 							}
 						}
+						break;
 					}
 				}
 			}
 		}
 	next:
-		(*(int*) ADDR_100F1DC) = -1;
+		d2_DialogButtonAction = -1;
 		if (tp_d3_SceneState[1] != 0) {
 			if (gm_AreAllMultiplayerReady()) {
 				d2_DialogCloseRequested = 1;
@@ -412,23 +373,23 @@ int d2_RunNetLobbySetup(void)
 	} while (main_RunFrameLoop((void*) d2_RunNetLobbySetup, 0x24087) != 0);
 
 	d2_DestroyForm(d2_NetLobbyForm);
-	*(unsigned char*) ((char*) d2_MenuPlayerSetup + 0x2) = 0x12;
-	*(unsigned char*) ((char*) d2_MenuPlayerSetup + 0x3) = *(unsigned char*) (d2_LobbyLocalPlayerEntry + 0xb);
-	*(unsigned char*) ((char*) d2_MenuPlayerSetup + 0x8) = *(unsigned char*) (d2_LobbyLocalPlayerEntry + 0x10);
-	*(unsigned char*) ((char*) d2_MenuPlayerSetup + 0x9) = *(unsigned char*) (d2_LobbyLocalPlayerEntry + 0x11);
-	*(int*) ((char*) d2_MenuPlayerSetup + 0x4) = *(int*) (d2_LobbyLocalPlayerEntry + 0xc);
-	strcpy((char*) ADDR_7E240A, (d2_LobbyLocalPlayerEntry + 0x22));
-	strcpy((char*) ADDR_7E23EA, (d2_LobbyLocalPlayerEntry + 0x12));
-	WritePrivateProfileStringA((char*) ADDR_6A1E4C, (char*) ADDR_6A1E54, (char*) ADDR_7E23EA, (char*) ADDR_7E22C0);
-	WritePrivateProfileStringA((char*) ADDR_6A1E4C, "Familienname", (char*) ADDR_7E240A, (char*) ADDR_7E22C0);
-	sprintf(profileText, (char*) ADDR_6A81D8, *(int*) ((char*) d2_MenuPlayerSetup + 0x4));
-	WritePrivateProfileStringA((char*) ADDR_6A1E4C, "Wappen", profileText, (char*) ADDR_7E22C0);
-	sprintf(profileText, (char*) ADDR_6A81D8, *(int*) ((char*) d2_MenuPlayerSetup + 0x8) & 0xff);
-	WritePrivateProfileStringA((char*) ADDR_6A1E4C, "Geschlecht", profileText, (char*) ADDR_7E22C0);
-	sprintf(profileText, (char*) ADDR_6A81D8, *(int*) ((char*) d2_MenuPlayerSetup + 0x8) >> 8 & 0xff);
-	WritePrivateProfileStringA((char*) ADDR_6A1E4C, (char*) ADDR_6A3FF4, profileText, (char*) ADDR_7E22C0);
-	sprintf(profileText, (char*) ADDR_6A81D8, *(unsigned char*) ((char*) d2_MenuPlayerSetup + 0x3));
-	WritePrivateProfileStringA((char*) ADDR_6A1E4C, "Beruf", profileText, (char*) ADDR_7E22C0);
+	d2_MenuPlayerSetup[2] = 0x12;
+	d2_MenuPlayerSetup[3] = d2_LobbyLocalPlayerEntry[0xb];
+	d2_MenuPlayerSetup[8] = d2_LobbyLocalPlayerEntry[0x10];
+	d2_MenuPlayerSetup[9] = d2_LobbyLocalPlayerEntry[0x11];
+	*(int*) (d2_MenuPlayerSetup + 4) = *(int*) (d2_LobbyLocalPlayerEntry + 0xc);
+	strcpy(d2_MenuPlayerSetup + 0x2a, d2_LobbyLocalPlayerEntry + 0x22);
+	strcpy(d2_MenuPlayerSetup + 0xa, d2_LobbyLocalPlayerEntry + 0x12);
+	WritePrivateProfileStringA("Network", "Name", d2_MenuPlayerSetup + 0xa, io_GameIniPath);
+	WritePrivateProfileStringA("Network", "Familienname", d2_MenuPlayerSetup + 0x2a, io_GameIniPath);
+	sprintf(profileText, "%d", *(int*) (d2_MenuPlayerSetup + 4));
+	WritePrivateProfileStringA("Network", "Wappen", profileText, io_GameIniPath);
+	sprintf(profileText, "%d", *(int*) (d2_MenuPlayerSetup + 8) & 0xff);
+	WritePrivateProfileStringA("Network", "Geschlecht", profileText, io_GameIniPath);
+	sprintf(profileText, "%d", *(unsigned char*) (d2_MenuPlayerSetup + 9));
+	WritePrivateProfileStringA("Network", "Glauben", profileText, io_GameIniPath);
+	sprintf(profileText, "%d", *(unsigned char*) (d2_MenuPlayerSetup + 3));
+	WritePrivateProfileStringA("Network", "Beruf", profileText, io_GameIniPath);
 	d2_ClearBackdropResource();
 	return ret;
 }

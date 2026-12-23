@@ -11,6 +11,14 @@ extern int tp_d2_ActiveHudSlot;
 /* clang-format on */
 extern char str_empty[];
 
+/* SIZE 0x10 */
+struct tutorial_step {
+	unsigned int time;
+	int kind;
+	int text;
+	int sound;
+};
+
 int sb_CheckVoicePlaying(int);
 int sb_StopVoice(int, int);
 void d2_SetElementEnabled(int, int);
@@ -28,11 +36,6 @@ void d2_ShowTutorialStep(void);
 int d2_StepTutorialStateMachine(void)
 {
 	void (*cb)(int);
-	int* cues;
-	unsigned int deadline;
-	int cue_ready;
-	unsigned int cue_time;
-	unsigned int start_time;
 
 	if (d2_TutorialActive == 0) {
 		return -4;
@@ -161,26 +164,21 @@ int d2_StepTutorialStateMachine(void)
 		d2_TutorialState[10] = 0;
 		d2_HideTutorialHint();
 		d2_TutorialState[0xf] = 2;
-		if (*(unsigned int*) (d2_TutorialState[6] + 0x50) <= 0) {
-			goto label7;
+		if (*(unsigned int*) (d2_TutorialState[6] + 0x50) > 0) {
+			d2_TutorialState[0x10] = 0;
+			d2_TutorialState[0] = 6;
+			d2_TutorialState[1] = 6;
+			d2_ShowTutorialStep();
+			return 0;
 		}
-		d2_TutorialState[0x10] = 0;
-		d2_TutorialState[0] = 6;
-		d2_TutorialState[1] = 6;
-		d2_ShowTutorialStep();
-		return 0;
-	label7:
 		d2_TutorialState[0] = 7;
 		d2_TutorialState[1] = 7;
 		return 0;
 	case 6:
-		start_time = d2_TutorialState[3];
-		cues = *(int**) (d2_TutorialState[6] + 0x58);
-		cue_time = cues[d2_TutorialState[0x10] * 4];
-		deadline = cue_time + start_time;
-		cue_ready = (unsigned int) gm_GameTicks >= deadline;
-		tb_TimerPaused = cue_ready;
-		d2_SetElementEnabled(d2_TutorialState[0x13], cue_ready);
+		*(int*) &tb_TimerPaused =
+			(unsigned int) gm_GameTicks >=
+			(*(struct tutorial_step**) (d2_TutorialState[6] + 0x58))[d2_TutorialState[0x10]].time + d2_TutorialState[3];
+		d2_SetElementEnabled(d2_TutorialState[0x13], *(int*) &tb_TimerPaused);
 		if (d2_CheckTutorialCueClicked() != 1) {
 			break;
 		}
@@ -191,7 +189,9 @@ int d2_StepTutorialStateMachine(void)
 			d2_ShowTutorialStep();
 			return 0;
 		}
-		goto label7;
+		d2_TutorialState[0] = 7;
+		d2_TutorialState[1] = 7;
+		return 0;
 	case 7:
 		d2_TutorialState[0xf] = 3;
 		d2_TutorialState[3] = ((unsigned int) gm_GameTicks);

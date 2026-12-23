@@ -22,8 +22,6 @@ typedef List8c_102cbc8 List8c;
 
 extern char d2_MessageBoxActiveLock;
 extern char* d2_CurrentWindow;
-#ifndef REBREW_GOLD
-#endif
 extern char io_LastKeyScancode;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern List8c_102cbc8 d2_RadioGroupItems[];
@@ -113,11 +111,13 @@ int d2_ShowMessageBox(char* text, unsigned int flags)
 	d2_CenterDialogWindows(h);
 	d2_MessageBoxActiveLock = 1;
 	list = d2_CreateRadioGroup(0);
+#if defined(REBREW_GOLD)
+	for (i = 0; i < ((GuiWin*) d2_CurrentWindow)->count; i++) {
+		k = ((GuiWin*) d2_CurrentWindow)->list[i];
+		if (d2_Controls[k].kind != d2_CONTROL_WINDOW) {
+#else
 	for (i = 0; i < ((Screen*) d2_CurrentWindow)->count; i++) {
 		k = ((Screen*) d2_CurrentWindow)->ids[i];
-#if defined(REBREW_GOLD)
-		if (((Obj2f4*) d2_Controls)[k].kind != 0x40) {
-#else
 		if (((D2_CONTROL_TL*) d2_Controls)[k].kind != d2_CONTROL_WINDOW) {
 #endif
 			d2_AddToRadioGroup(list, k);
@@ -125,12 +125,21 @@ int d2_ShowMessageBox(char* text, unsigned int flags)
 	}
 	d2_SelectRadioGroup(list, 0);
 	d2_SetForm(h, 0);
+#if !defined(REBREW_GOLD)
 	f80 = flags & 0x80;
 	if (f80) {
+#else
+	if (flags & 0x80) {
+#endif
 		id = d2_AddWindowValueGauge(
 			0x1c,
+#if defined(REBREW_GOLD)
+			((GuiWin*) d2_CurrentWindow)->height - 0x18,
+			((GuiWin*) d2_CurrentWindow)->width - 0x40,
+#else
 			((Screen*) d2_CurrentWindow)->h - 0x18,
 			((Screen*) d2_CurrentWindow)->w - 0x40,
+#endif
 			0,
 			500,
 			0x83,
@@ -143,7 +152,11 @@ int d2_ShowMessageBox(char* text, unsigned int flags)
 		if (flags & 0x40) {
 			d2_BringFormToFront(h);
 		}
+#if defined(REBREW_GOLD)
+		if (d2_DialogButtonAction == 0 && d2_HoveredWindow == me) {
+#else
 		if (d2_DialogButtonAction == 2 && d2_HoveredWindow == me) {
+#endif
 			result = d2_RadioGroupItems[list].n + 1;
 			d2_DialogCloseRequested = 1;
 		}
@@ -154,7 +167,11 @@ int d2_ShowMessageBox(char* text, unsigned int flags)
 		if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;
 		}
+#if defined(REBREW_GOLD)
+		if ((flags & 0x80) && id != -1) {
+#else
 		if (f80 && id != -1) {
+#endif
 			d2_SetElementValue(id, 0, 500, (int) ((*(unsigned int*) &gm_GameTicks) - start));
 		}
 		if ((flags & 4) && (*(unsigned int*) &gm_GameTicks) > start + 500) {

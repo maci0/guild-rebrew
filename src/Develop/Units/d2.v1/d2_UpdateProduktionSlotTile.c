@@ -27,20 +27,25 @@ typedef struct {
 
 #include "Develop/Units/d2.v1/d2_win.h"
 
-/* g_1038144 is the page index table; g_1015f40 the window pool. */
 extern int d2_FormPageWindows[];
 extern char d2_Windows[];
 extern int d2_ObjektNameTable[];
-extern char* g_14b52c0;
+extern char* txt_TextEntries[];
 
 int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int win);
 int d2_AddWindowField(int, int, int, int, int);
+#if defined(REBREW_GOLD)
+int d2_AddElementToWindow(short, short, int, int);
+#else
 int d2_AddElementToWindow(int, int, int, int);
+#endif
 void d2_SetForm(int, int);
 void d2_SetElementFont(int, int);
 void d2_CloseWindow(int);
 void d2_SetLabelText(int, char*);
-#ifndef REBREW_GOLD
+#if defined(REBREW_GOLD)
+int d2_ShowTxt(short, short, char*, int);
+#else
 int d2_ShowTxt(int, int, char*, int);
 #endif
 float gm_GetSeasonPrice(int, unsigned char);
@@ -49,7 +54,11 @@ HE_ACTION_RECORD* he_StartHandlungSearch(int, int, int, int, int);
 HE_ACTION_RECORD* he_fn_Handlung(void);
 int d2_GetControlValue(int);
 void d2_SetElementValue(int, ...);
+#if defined(REBREW_GOLD)
+void d2_PositionControl(short, short, int);
+#else
 void d2_PositionControl(int, int, int);
+#endif
 int sprintf(char*, const char*, ...);
 #include "Develop/Units/d2.v1/d2_gui.h"
 #if defined(REBREW_GOLD)
@@ -64,7 +73,7 @@ int d2_AddWindowValueGauge(
 	int windowId
 );
 void d2_SetElementFont(int, int);
-void d2_PositionControl(int, int, int);
+void d2_PositionControl(short, short, int);
 #define D2_WIN_TYPE GuiWin
 #define D2_WIN_LEFT(w) ((w)->x)
 #define D2_WIN_TOP(w) ((w)->y)
@@ -108,18 +117,12 @@ void d2_PositionControl(int, int, int);
 #define D2_CTL_NAME(i) ((char*) &((D2_CONTROL_TL*) d2_Controls)[(i)] + 0xcc)
 #endif
 /* ADDRESS: GOLDTL 0x00596d70 */
-/* ADDRESS: GOLD 0x0058e780 */
 /* ADDRESS: GOLDDE 0x0058e6a0 */
 /* ADDRESS: GOLDDETL 0x0057c830 */
-void d2_UpdateProduktionSlotTile(
-	int dialog,
-	int form,
-	PRODUKTION_SLOT_ROW* r,
-	int makeIcon,
-	unsigned char flags,
-	unsigned char* p
-)
+/* ADDRESS: GOLD 0x0058e780 */
+void d2_UpdateProduktionSlotTile(int dialog, int form, void* rArg, int makeIcon, unsigned char flags, unsigned char* p)
 {
+	PRODUKTION_SLOT_ROW* r = (PRODUKTION_SLOT_ROW*) rArg;
 	D2_WIN_TYPE* w;
 	char text[0x20];
 	HE_ACTION_RECORD* obj;
@@ -214,10 +217,12 @@ void d2_UpdateProduktionSlotTile(
 		}
 		if (obj != 0 && (obj->f_14 != 0 || obj->f_18 != 0)) {
 			if (obj->kind.c == 4) {
-				D2_CTL_V1F4_REAL(r->icon) = 1.0 - obj->f_b4.f32 / *(float*) (((char*) obj) + 0xb8);
+				f = obj->f_b4.f32 / *(float*) (((char*) obj) + 0xb8);
+				D2_CTL_V1F4_REAL(r->icon) = 1.0 - f;
 			}
 			else if (obj->kind.c == 3) {
-				D2_CTL_V1F4_REAL(r->icon) = 1.0 - obj->f_b0 / obj->f_b4.f32;
+				f = obj->f_b0 / obj->f_b4.f32;
+				D2_CTL_V1F4_REAL(r->icon) = 1.0 - f;
 			}
 		}
 		else if (r->icon != -1) {
@@ -232,8 +237,7 @@ void d2_UpdateProduktionSlotTile(
 			if (!(d2_SelectedEntityUiFlags & 0x200)) {
 				n -= r->f2c;
 			}
-			n = n < 0 ? 0 : n;
-			d2_SetElementValue(r->icon, 0, n, v);
+			d2_SetElementValue(r->icon, 0, n < 0 ? 0 : n, v);
 			if (r->item_quantity) {
 				D2_CTL_V060(r->icon) = 0;
 			}
@@ -261,7 +265,7 @@ void d2_UpdateProduktionSlotTile(
 			"%s~ %li %s",
 			((unsigned int*) d2_ObjektNameTable)[r->item_type_id * 2],
 			r->item_quantity,
-			g_14b52c0
+			txt_TextEntries[16360]
 		);
 		if (r->icon >= 0) {
 			D2_POS_CONTROL(D2_WIN_LEFT(w) + r->x + 0xf, D2_WIN_TOP(w) + r->y + 6, r->icon);

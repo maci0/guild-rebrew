@@ -31,11 +31,6 @@ void d2_BringFormToFront(int);
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d2.v1/d2_gui_window.h"
 void d2_DestroyForm(int);
-
-/* Modal message box: flags pick the layout (2, 0x10, 0x20, 0x100), 8 the
- * wait value, 0x80 a progress bar, 4 closes after 0x1f4 ticks of g_6b7fac,
- * 0x40 calls d2_BringFormToFront each frame.
- * Returns the chosen entry + 1, or 0. */
 /* ADDRESS: GOLDTL 0x00526120 */
 /* ADDRESS: GOLD 0x00521180 */
 /* ADDRESS: GOLDDE 0x00521150 */
@@ -46,7 +41,9 @@ int d2_ShowModalMessageBox(char* text, int flags)
 	int result;
 	unsigned int start;
 	int timer;
+#if !defined(REBREW_GOLD)
 	int bar;
+#endif
 	int dlg;
 	int list;
 	int screen;
@@ -92,6 +89,20 @@ int d2_ShowModalMessageBox(char* text, int flags)
 	}
 	d2_SelectRadioGroup(list, 0);
 	d2_SetForm(dlg, 0);
+#if defined(REBREW_GOLD)
+	if (flags & 0x80) {
+		timer = d2_AddWindowValueGauge(
+			0x1c,
+			((D2_GUI_WINDOW*) d2_CurrentWindow)->height - 0x18,
+			((D2_GUI_WINDOW*) d2_CurrentWindow)->width - 0x40,
+			0,
+			0x1f4,
+			0x83,
+			0x42,
+			d2_CurrentWindowId
+		);
+	}
+#else
 	bar = flags & 0x80;
 	if (bar) {
 		timer = d2_AddWindowValueGauge(
@@ -105,6 +116,7 @@ int d2_ShowModalMessageBox(char* text, int flags)
 			d2_CurrentWindowId
 		);
 	}
+#endif
 	while (main_RunFrameLoop((void*) d2_ShowModalMessageBox, wait) != 0) {
 		d2_UpdateRadioGroup(list);
 		if (flags & 0x40) {
@@ -121,7 +133,11 @@ int d2_ShowModalMessageBox(char* text, int flags)
 		if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;
 		}
+#if defined(REBREW_GOLD)
+		if ((flags & 0x80) && timer != -1) {
+#else
 		if (bar && timer != -1) {
+#endif
 			d2_SetElementValue(timer, 0, 0x1f4, (int) ((*(unsigned int*) &gm_GameTicks) - start));
 		}
 		if ((flags & 4) && (*(unsigned int*) &gm_GameTicks) > start + 0x1f4) {

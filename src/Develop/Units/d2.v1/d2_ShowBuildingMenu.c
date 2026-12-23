@@ -46,7 +46,6 @@ extern int gm_GameTimeHour;
 extern int gm_GameTimeSliceDword;
 extern short gm_GameTimeTailWord;
 extern char gm_EntitySlotTable[];
-extern char* g_14a7898[];
 extern char str_empty[];
 
 void d2_DispatchTutorialInput(int, int, int, int);
@@ -88,7 +87,6 @@ int d2_SetElementFont(int, int);
 #define ADDR_10162F4 ((int) d2_Windows + 0x3a4)
 #define ADDR_7F4E06 ((int) gm_EntitySlotTable + 0x166)
 #define BUILD_MENU_NAMES ((int) txt_TextEntries + 0x1238)
-#define BUILD_MENU_NAMES_END 0x143c738
 #define D2_WIN_STRIDE 0x3c4
 #define D2_CENTER_DLG d2_CenterDialogWindows
 #define D2_GET_FORM_WIN d2_GetFormWindow
@@ -117,7 +115,6 @@ int d2_SetElementFont(int, int);
 #define ADDR_10162F4 ((int) d2_Windows + 0x3b4)
 #define ADDR_7F4E06 ((int) gm_EntitySlotTable + 0x166)
 #define BUILD_MENU_NAMES ((int) txt_TextEntries + 0x1238)
-#define BUILD_MENU_NAMES_END 0x144c7f8
 #else
 #define ADDR_6AA298 "BAUEN\\GEB_BAUEN"
 #define ADDR_10162E8 ((int) d2_Windows + 0x3a8)
@@ -126,7 +123,6 @@ int d2_SetElementFont(int, int);
 #define ADDR_10162F4 ((int) d2_Windows + 0x3b4)
 #define ADDR_7F4E06 ((int) gm_EntitySlotTable + 0x166)
 #define BUILD_MENU_NAMES ((int) txt_TextEntries + 0x1238)
-#define BUILD_MENU_NAMES_END 0x14a7898
 #endif
 #define D2_WIN_STRIDE 0x3cc
 #define D2_CENTER_DLG d2_CenterDialogWindows
@@ -201,8 +197,11 @@ void d2_ShowBuildingMenu(void)
 	i = 1;
 	count = 0;
 	flag = 0;
-	for (; i < 10; i++) {
+	while (i < 10) {
+		int disabled;
+
 		if (i == 2 || i == 5) {
+			i++;
 			continue;
 		}
 		if (i == 3) {
@@ -221,23 +220,27 @@ void d2_ShowBuildingMenu(void)
 				}
 			}
 		}
+		disabled = flag;
 		id = d2_AddElementToWindow((count % 2) * 0x46 + 0x30, (count / 2) * 0x5a + 0x0f, i + 0x6d4, d2_CurrentWindowId);
 		ids[i] = id;
-		if (flag == 0) {
+		if (disabled == 0) {
 			D2_CTL_V05C(id) = 1;
-			strcpy(D2_CTL_NAME(id), g_14a7898[i]);
+			strcpy(D2_CTL_NAME(id), txt_TextEntries[2398 + i]);
 			D2_CTL_FLAGS1D0(id) = 3;
 			D2_CTL_V1CC(id) = 0x54;
 			D2_CTL_V1E0(id) = -1;
+			count++;
+			flag = 0;
+			i++;
 		}
 		else {
 			D2_CTL_DISABLED(id) = 1;
 			D2_CTL_V060(id) = 1;
+			count++;
+			flag = 0;
+			i++;
 		}
-		count++;
-		flag = 0;
 	}
-	flag = i - 10;
 	i = 1;
 	D2_CTL_V038(ids[d2_BuildMenuSelectedCategory]) = i;
 	while (1) {
@@ -249,8 +252,6 @@ void d2_ShowBuildingMenu(void)
 			}
 		}
 		if (d2_BuildMenuSelectedCategory != prev) {
-			char* rec;
-
 			d2_SetForm(hwnd, 3);
 			d2_ClearWindowChildren(d2_CurrentWindowId, i);
 			mode = flag;
@@ -263,11 +264,10 @@ void d2_ShowBuildingMenu(void)
 			}
 			count = 0;
 			off = 0;
-			rec = (char*) BUILD_MENU_NAMES;
-			idx = 0;
+			idx = flag;
 			do {
 				if (gm_GetBuildingTypeCategory(idx) == d2_BuildMenuSelectedCategory) {
-					p = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[idx];
+					p = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[off];
 					avail = GM_CAN_BUILD(idx, gm_LocalPlayerSlot);
 					if (avail == 1) {
 						if (p->category != 0x0f && p->category != 6) {
@@ -278,7 +278,7 @@ void d2_ShowBuildingMenu(void)
 								d2_CurrentWindowId
 							);
 							D2_CTL_V058(id) = 1;
-							strcpy(D2_CTL_NAME(id), *(char**) rec);
+							strcpy(D2_CTL_NAME(id), *(char**) (BUILD_MENU_NAMES + off * 0x38));
 							D2_CTL_FLAGS1D0(id) = 3;
 							D2_CTL_V1CC(id) = 0x54;
 							d2_FormatCurrencyString(
@@ -318,10 +318,9 @@ void d2_ShowBuildingMenu(void)
 					}
 				}
 				idx++;
-				off += 0x24d;
-				rec += 0x38;
-			} while ((int) rec < (int) BUILD_MENU_NAMES_END);
-			flag = 0;
+				off++;
+			} while (off < 88);
+			flag = off - 88;
 			prev = d2_BuildMenuSelectedCategory;
 		}
 		if (0x427 <= d2_DialogButtonAction && d2_DialogButtonAction <= 0x47f) {
@@ -331,7 +330,7 @@ void d2_ShowBuildingMenu(void)
 				D2_CTL_V03C(prevIdx) = flag;
 			}
 			prevIdx = d2_CurrentElementId;
-			if (mode != 0) {
+			if ((int) mode != flag) {
 				if (d2_CheckFundsAndNotify(
 						(int) mode,
 						((OBJECT_INSTANCE*) mode)->children,
@@ -386,7 +385,7 @@ void d2_ShowBuildingMenu(void)
 		}
 	skip_place:
 		i = 1;
-		if (io_RightButtonReleased != 0) {
+		if (io_RightButtonReleased != flag) {
 			d2_DialogCloseRequested = i;
 		}
 		if (main_RunFrameLoop(d2_ShowBuildingMenu, 0x657c7) == 0) {

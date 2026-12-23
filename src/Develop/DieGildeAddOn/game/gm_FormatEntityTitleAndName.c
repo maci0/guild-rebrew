@@ -13,12 +13,10 @@ char* io_SelectDelimitedString(char*, int, int);
 #define ENDS_APOSTROPHE(x)                                                                                             \
 	((x)[strlen(x) - 1] == 's' || (x)[strlen(x) - 1] == 'z' || (unsigned char) (x)[strlen(x) - 1] == -0x21 ||          \
 	 (x)[strlen(x) - 1] == 'x')
-
 /* ADDRESS: GOLDTL 0x00517c00 */
 /* ADDRESS: GOLDDETL 0x00502670 */
 int gm_FormatEntityTitleAndName(int entityIndex, unsigned char a2, int a3, char* nameOut)
 {
-	char* nameOut_local = nameOut;
 	unsigned char b1[0x100];
 	unsigned char b3[0x100];
 	unsigned char b2[0x100];
@@ -32,10 +30,10 @@ int gm_FormatEntityTitleAndName(int entityIndex, unsigned char a2, int a3, char*
 	b2[0] = str_empty[0];
 	memset(&b2[1], 0, 255);
 	if (entityIndex < 0 || entityIndex == 0xffff) {
-		strcpy(nameOut_local, txt_NoEntityName);
+		strcpy(nameOut, txt_NoEntityName);
 		return 0;
 	}
-	if (!(entityIndex == 0xfffe)) {
+	if (entityIndex != 0xfffe) {
 		p = gm_EntitySlotTable + entityIndex * 0x21c;
 	}
 	else {
@@ -44,33 +42,31 @@ int gm_FormatEntityTitleAndName(int entityIndex, unsigned char a2, int a3, char*
 		strcpy(p + 0x30, txt_TextEntries_view_at_1104[2]);
 	}
 	if (p == gm_CityEntity) {
-		strcpy(nameOut_local, gm_TownTable + gm_ActiveTownIndex * 0x2f4);
-		if (a2 != 2) {
-			return 1;
+		strcpy(nameOut, gm_TownTable + gm_ActiveTownIndex * 0x2f4);
+		if (a2 == 2) {
+			strcat(nameOut, "'s");
 		}
-		strcat(nameOut_local, "'s");
 		return 1;
 	}
 	switch (a3 & 0xff) {
 	case 1:
-		strcpy(nameOut_local, p + 0x30);
+		strcpy(nameOut, p + 0x30);
 		if (a2 != 2) {
 			break;
 		}
-		if (nameOut_local[strlen(nameOut_local) - 1] == 's' || nameOut_local[strlen(nameOut_local) - 1] == 'z' ||
-			(unsigned char) nameOut_local[strlen(nameOut_local) - 1] == 0xdf ||
-			nameOut_local[strlen(nameOut_local) - 1] == 'x') {
-			strcat(nameOut_local, "'");
+		if (nameOut[strlen(nameOut) - 1] == 's' || nameOut[strlen(nameOut) - 1] == 'z' ||
+			(unsigned char) nameOut[strlen(nameOut) - 1] == 0xdf || nameOut[strlen(nameOut) - 1] == 'x') {
+			strcat(nameOut, "'");
 		}
 		else {
-			strcat(nameOut_local, "s");
+			strcat(nameOut, "s");
 		}
-		return 1;
+		break;
 	case 2:
 		if (((ENTITY_SLOT*) p)->is_active.u8) {
 			if (!p[0x40]) {
 				sprintf(
-					nameOut_local,
+					nameOut,
 					"%s %s",
 					io_SelectDelimitedString(
 						txt_TextEntries[(p[9] != 0 ? 0x11e : 0x114) + ((ENTITY_SLOT*) p)->is_active.u8],
@@ -82,7 +78,7 @@ int gm_FormatEntityTitleAndName(int entityIndex, unsigned char a2, int a3, char*
 			}
 			else {
 				sprintf(
-					nameOut_local,
+					nameOut,
 					"%s %s %s",
 					io_SelectDelimitedString(
 						txt_TextEntries[(p[9] != 0 ? 0x11e : 0x114) + ((ENTITY_SLOT*) p)->is_active.u8],
@@ -95,14 +91,14 @@ int gm_FormatEntityTitleAndName(int entityIndex, unsigned char a2, int a3, char*
 			}
 		}
 		else {
-			sprintf(nameOut_local, "%s", p + 0x30);
+			sprintf(nameOut, "%s", p + 0x30);
 		}
-		return 1;
+		break;
 	case 3:
 		if (((ENTITY_SLOT*) p)->f_166.u8) {
 			if (p[0x40]) {
 				sprintf(
-					nameOut_local,
+					nameOut,
 					"%s %s %s",
 					io_SelectDelimitedString(
 						txt_TextEntries[(p[9] != 0 ? 0x27b : 0x253) + ((ENTITY_SLOT*) p)->f_166.u8],
@@ -115,7 +111,7 @@ int gm_FormatEntityTitleAndName(int entityIndex, unsigned char a2, int a3, char*
 			}
 			else {
 				sprintf(
-					nameOut_local,
+					nameOut,
 					"%s %s",
 					io_SelectDelimitedString(
 						txt_TextEntries[(p[9] != 0 ? 0x27b : 0x253) + ((ENTITY_SLOT*) p)->f_166.u8],
@@ -127,40 +123,33 @@ int gm_FormatEntityTitleAndName(int entityIndex, unsigned char a2, int a3, char*
 			}
 		}
 		else if (p[0x40]) {
-			sprintf(nameOut_local, "%s %s", p + 0x30, p + 0x40);
+			sprintf(nameOut, "%s %s", p + 0x30, p + 0x40);
 		}
 		else {
-			sprintf(nameOut_local, "%s", p + 0x30);
+			sprintf(nameOut, "%s", p + 0x30);
 		}
 		if (a2 != 2) {
 			break;
 		}
 		if (ENDS_APOSTROPHE((char*) p + 0x40)) {
-			strcat(nameOut_local, "'");
+			strcat(nameOut, "'");
 		}
 		else {
-			strcat(nameOut_local, "s");
+			strcat(nameOut, "s");
 		}
-		goto ret_one;
+		break;
 	case 4:
 		if (((ENTITY_SLOT*) p)->occupation_code.u8) {
-			sprintf(
-				nameOut_local,
-				"%s %s",
-				io_SelectDelimitedString(
-					txt_TextEntries[(p[9] != 0 ? 0x18f : 0x130) + ((ENTITY_SLOT*) p)->occupation_code.u8],
-					1,
-					4
-				),
-				p + 0x30
-			);
+			i = ((ENTITY_SLOT*) p)->occupation_code.u8;
+			i += p[9] != 0 ? 0x18f : 0x130;
+			sprintf(nameOut, "%s %s", io_SelectDelimitedString(txt_TextEntries[i], 1, 4), p + 0x30);
 		}
 		else if (((ENTITY_SLOT*) p)->role_id.u8) {
 			sprintf(
-				nameOut_local,
+				nameOut,
 				"%s %s",
 				io_SelectDelimitedString(
-					txt_TextEntries[(p[9] != 0 ? 0x230 : 0x20d) + ((ENTITY_SLOT*) p)->role_id.u8],
+					txt_TextEntries[((ENTITY_SLOT*) p)->role_id.u8 + (p[9] != 0 ? 0x230 : 0x20d)],
 					1,
 					4
 				),
@@ -168,57 +157,77 @@ int gm_FormatEntityTitleAndName(int entityIndex, unsigned char a2, int a3, char*
 			);
 		}
 		else {
-			sprintf(nameOut_local, "%s", p + 0x30);
+			sprintf(nameOut, "%s", p + 0x30);
 		}
 		if (a2 != 2) {
 			break;
 		}
 		if (ENDS_APOSTROPHE((char*) p + 0x30)) {
-			strcat(nameOut_local, "'");
+			strcat(nameOut, "'");
 		}
 		else {
-			strcat(nameOut_local, "s");
+			strcat(nameOut, "s");
 		}
-		return 1;
+		break;
 	case 5:
 		sprintf(
-			nameOut_local,
+			nameOut,
 			"%s",
 			io_SelectDelimitedString(txt_TextEntries[(p[9] != 0 ? 0x27b : 0x253) + ((ENTITY_SLOT*) p)->f_166.u8], 1, 4)
 		);
-		return 1;
+		break;
 	case 6:
 		if (p[0x40]) {
-			strcpy(nameOut_local, p + 0x40);
+			char* name;
+			char c;
+			unsigned int delta;
+
+			name = p + 0x40;
+			delta = (unsigned int) nameOut - (unsigned int) name;
+			do {
+				c = *name;
+				*(delta + name) = c;
+				name++;
+			} while (c != 0);
 		}
 		else {
-			strcpy(nameOut_local, p + 0x30);
+			char* name;
+			char c;
+			unsigned int delta;
+
+			name = p + 0x30;
+			delta = (unsigned int) nameOut - (unsigned int) name;
+			do {
+				c = *name;
+				*(delta + name) = c;
+				name++;
+			} while (c != 0);
 		}
-		return 1;
+		break;
 	case 7:
 		if (a2 == 2) {
 			if (ENDS_APOSTROPHE((char*) p + 0x40)) {
 				if (p[0x40]) {
-					sprintf(nameOut_local, "%s %s'", p + 0x30, p + 0x40);
+					sprintf(nameOut, "%s %s'", p + 0x30, p + 0x40);
 				}
 				else {
-					sprintf(nameOut_local, "%s'", p + 0x30);
+					sprintf(nameOut, "%s'", p + 0x30);
 				}
 			}
 			else if (p[0x40]) {
-				sprintf(nameOut_local, "%s %ss", p + 0x30, p + 0x40);
+				sprintf(nameOut, "%s %ss", p + 0x30, p + 0x40);
 			}
 			else {
-				sprintf(nameOut_local, "%ss", p + 0x30);
+				sprintf(nameOut, "%ss", p + 0x30);
 			}
 		}
 		else if (p[0x40]) {
-			sprintf(nameOut_local, "%s %s", p + 0x30, p + 0x40);
+			sprintf(nameOut, "%s %s", p + 0x30, p + 0x40);
 		}
 		else {
-			sprintf(nameOut_local, "%s", p + 0x30);
+			sprintf(nameOut, "%s", p + 0x30);
 		}
-		goto ret_one;
+		break;
 	case 8:
 		if (((ENTITY_SLOT*) p)->is_active.u8) {
 			strcpy(
@@ -252,13 +261,12 @@ int gm_FormatEntityTitleAndName(int entityIndex, unsigned char a2, int a3, char*
 			strcpy((char*) b1, p + 0x30);
 		}
 		if (((ENTITY_SLOT*) p)->f_166.u8) {
-			sprintf(nameOut_local, "%s %s", (char*) b2, (char*) b1);
-			return 1;
+			sprintf(nameOut, "%s %s", (char*) b2, (char*) b1);
 		}
 		else {
-			sprintf(nameOut_local, "%s %s", (char*) b3, (char*) b1);
-			return 1;
+			sprintf(nameOut, "%s %s", (char*) b3, (char*) b1);
 		}
+		break;
 	case 9:
 		if (((ENTITY_SLOT*) p)->entity_flags.u32 & 0x3e00) {
 			if (((ENTITY_SLOT*) p)->entity_flags.u32 & 0x1000) {
@@ -304,10 +312,14 @@ int gm_FormatEntityTitleAndName(int entityIndex, unsigned char a2, int a3, char*
 		else {
 			strcpy((char*) b1, p + 0x30);
 		}
-		sprintf(nameOut_local, "%s %s", (char*) (i != 0 ? b2 : b3), (char*) b1);
-		return 1;
+		if (i != 0) {
+			sprintf(nameOut, "%s %s", (char*) b2, (char*) b1);
+		}
+		else {
+			sprintf(nameOut, "%s %s", (char*) b3, (char*) b1);
+		}
+		break;
 	}
-ret_one:
 	return 1;
 }
 unsigned char _dpad_149d188[33176];

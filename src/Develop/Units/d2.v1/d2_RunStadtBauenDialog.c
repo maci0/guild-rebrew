@@ -1,7 +1,6 @@
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/Units/d2.v1/client_dialog_helpers.h"
 #include "Develop/client_types.h"
-extern char str_BAUEN_STADT_BAUEN[18];
 typedef struct {
 	unsigned char kind, unknown01[0x24c];
 } D2_STADT_BAUEN_PROTO;
@@ -30,18 +29,30 @@ typedef struct {
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern short gm_GameTimeTailWord;
 extern char* gm_CityEntity;
+extern int d2_CurrentWindowId;
+extern int d2_DialogButtonAction;
 extern int io_RightButtonReleased;
 extern int d2_HudTreasuryCitySlot;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern int str_empty;
+#ifndef REBREW_GOLD
+extern char* d2_Controls;
+#endif
+extern char str_empty[1];
+extern int d2_CurrentElementId;
+typedef struct {
+	char pad0[0x3a8];
+	int sz[4];
+	char pad3b8[0x3cc - 0x3b8];
+} D2_WIN_3CC;
+extern D2_WIN_3CC d2_Windows[];
 
-int gm_GetGuildHall(int a);
-int gm_QueryEntities(int, int, ...);
+void* gm_GetGuildHall(int building_slot);
+unsigned short* gm_QueryEntities(int container_id, int arg_count, ...);
 void d2_CenterDialogWindows(int dlg);
-int gm_CalcBuildingCost(int a, int b);
+int gm_CalcBuildingCost(unsigned char* p, int k);
 int d2_AddElementToWindow(int a, int b, int c, int d);
 void d2_SetElementFont(int a, int b);
-void d2_SetLabelText(int a, int b);
+void d2_SetLabelText(int a, const char* b);
 int d2_CheckFundsAndNotify(int, int, int, char);
 int lc_GebaeudeAusrichten(int, char*);
 void d3_TransformPoint(int a, int b, void* c);
@@ -50,26 +61,24 @@ void cm_SendCopyEntityData(void* a);
 void d2_FormatCurrencyString(int value, unsigned char mode, char* dst);
 void d2_ScrollWindow(int a, int b, int c);
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern Win_1015f40 d2_Windows[0x60];
 extern char* txt_TextEntries[];
 /* ADDRESS: GOLDTL 0x00599b00 */
 void d2_RunStadtBauenDialog(void)
 {
 	int cats[5];
+	int i;
 	char name[260];
 	char key[128];
 	D2_STADT_BAUEN_MSG msg;
 	int query, cost, selected;
 	int raw;
 	int dlg;
-	int i;
 	int row;
 	int ofs;
 	int cat;
 	int last;
 	int ent;
 	D2_STADT_BAUEN_PROTO* rec;
-	unsigned char kind;
 	char* src;
 	char* dst;
 	char c;
@@ -81,40 +90,38 @@ void d2_RunStadtBauenDialog(void)
 	cats[2] = 10;
 	cats[3] = 1;
 	cats[4] = 0;
-	raw = gm_GetGuildHall(1);
-	raw = *(int*) (raw + 0x5d);
-	query = gm_QueryEntities(raw, 2, 6, 0, 0x115);
-	dlg = (int) d2_LoadForm(0, 0, str_BAUEN_STADT_BAUEN);
+	raw = (int) gm_GetGuildHall(1);
+	query = (int) gm_QueryEntities(*(int*) (raw + 0x5d), 2, 6, 0, 0x115);
+	dlg = (int) d2_LoadForm(0, 0, "BAUEN\\STADT_BAUEN");
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 0);
-	i = d2_CurrentWindowId * 3;
+	ofs = d2_CurrentWindowId;
 	d2_HudTreasuryCitySlot = 1;
-	i = i * 9 * 9 * 4;
-	*(int*) (i + ((int) d2_Windows + 0x3a8)) = 0x18;
-	*(int*) (i + ((int) d2_Windows + 0x3ac)) = 0x18;
-	*(int*) (i + ((int) d2_Windows + 0x3b0)) = 0x18;
-	*(int*) (i + ((int) d2_Windows + 0x3b4)) = 0x18;
+	d2_Windows[ofs].sz[0] = 0x18;
+	d2_Windows[ofs].sz[1] = 0x18;
+	d2_Windows[ofs].sz[2] = 0x18;
+	d2_Windows[ofs].sz[3] = 0x18;
 	d2_SetForm(dlg, 1);
 	io_AppendText((void*) 0x17f3);
 	d2_SetForm(dlg, 2);
 	ofs = 0;
-	row = 0x40;
+	row = 0;
 	for (i = 0; cats[i] != 0; i++) {
-		cat = cats[i];
-		kind = *(unsigned char*) ((char*) lpGebaeudePROT + cat * sizeof(D2_STADT_BAUEN_PROTO));
-		rec = (D2_STADT_BAUEN_PROTO*) ((char*) lpGebaeudePROT + cat * sizeof(D2_STADT_BAUEN_PROTO));
-		if (last != kind && last != -1) {
+		rec = &((D2_STADT_BAUEN_PROTO*) lpGebaeudePROT)[cats[i]];
+		if (rec->kind != last && last != -1) {
 			row += 0x50;
 			ofs = 0;
 		}
-		cost =
-			gm_CalcBuildingCost((int) ((char*) gm_EntitySlotTable + gm_LocalPlayerSlot * sizeof(ENTITY_RECORD)), cat);
+		cost = gm_CalcBuildingCost(
+			(unsigned char*) gm_EntitySlotTable + gm_LocalPlayerSlot * sizeof(ENTITY_RECORD),
+			cats[i]
+		);
 		last = rec->kind;
-		raw = d2_AddElementToWindow(ofs + 0x30, row - 0x30, cat + 0x427, d2_CurrentWindowId);
+		raw = d2_AddElementToWindow(ofs + 0x30, row + 0x10, cats[i] + 0x427, d2_CurrentWindowId);
 		/* raw is the control index. */
 		((D2_CONTROL_TL*) d2_Controls)[raw].value_05c = 1;
 		((D2_CONTROL_TL*) d2_Controls)[raw].flags_1d0 = 3;
-		src = *(char**) (cat * 0x38 + ((int) txt_TextEntries + 0x1238));
+		src = *(char**) (cats[i] * 0x38 + ((int) txt_TextEntries + 0x1238));
 		dst = ((char*) &((D2_CONTROL_TL*) d2_Controls)[raw] + 0xcc);
 		do {
 			c = *src++;
@@ -122,16 +129,16 @@ void d2_RunStadtBauenDialog(void)
 		} while (c != 0);
 		((D2_CONTROL_TL*) d2_Controls)[raw].value_1cc = 0x54;
 		d2_FormatCurrencyString(cost, gm_ActiveTownIndex, key);
-		ent = d2_ShowTxt(ofs + 2, row, (char*) &str_empty, d2_CurrentWindowId);
+		ent = d2_ShowTxt(ofs + 2, row + 0x40, str_empty, d2_CurrentWindowId);
 		d2_SetElementFont(ent, 0x54);
-		d2_SetLabelText(ent, (int) key);
+		d2_SetLabelText(ent, key);
 		ofs += 0x60;
 		((D2_CONTROL_TL*) (d2_Controls))[ent].width = 0x8c;
 		((D2_CONTROL_TL*) (d2_Controls))[ent].value_06c = 1;
 	}
 	for (;;) {
 		if (d2_DialogButtonAction >= 0x427 && d2_DialogButtonAction <= 0x47f) {
-			i = d2_DialogButtonAction - 0x427;
+			cat = d2_DialogButtonAction - 0x427;
 			if (selected != -1) {
 				((D2_CONTROL_TL*) (d2_Controls))[selected].value_038 = 0;
 				((D2_CONTROL_TL*) (d2_Controls))[selected].value_03c = 0;
@@ -140,12 +147,15 @@ void d2_RunStadtBauenDialog(void)
 			ent = d2_CheckFundsAndNotify(
 				query,
 				((OBJECT_INSTANCE*) query)->children,
-				gm_CalcBuildingCost((int) ((char*) gm_EntitySlotTable + gm_LocalPlayerSlot * sizeof(ENTITY_RECORD)), i),
+				gm_CalcBuildingCost(
+					(unsigned char*) gm_EntitySlotTable + gm_LocalPlayerSlot * sizeof(ENTITY_RECORD),
+					cat
+				),
 				gm_ActiveTownIndex
 			);
 			if (ent != 0) {
 				d2_SetFormVisibility(dlg, 0);
-				ent = lc_GebaeudeAusrichten(i, name);
+				ent = lc_GebaeudeAusrichten(cat, name);
 				if (ent != 0) {
 					msg.kind = 0x0d;
 					msg.actor = *(int*) ((char*) gm_EntitySlotTable + gm_LocalPlayerSlot * sizeof(ENTITY_RECORD) + 4);
@@ -156,10 +166,10 @@ void d2_RunStadtBauenDialog(void)
 					msg.pos.d = gm_GameTimeTailWord;
 					msg.mode = 2;
 					msg.owner = *(int*) (gm_CityEntity + 4);
-					msg.category = i;
+					msg.category = cat;
 					msg.cost = gm_CalcBuildingCost(
-						(int) ((char*) gm_EntitySlotTable + gm_LocalPlayerSlot * sizeof(ENTITY_RECORD)),
-						i
+						(unsigned char*) gm_EntitySlotTable + gm_LocalPlayerSlot * sizeof(ENTITY_RECORD),
+						cat
 					);
 					d3_TransformPoint(ent, ent + 0x4c, msg.location);
 					d3_ComputeObjectYawToTarget(msg.rotation, ent);

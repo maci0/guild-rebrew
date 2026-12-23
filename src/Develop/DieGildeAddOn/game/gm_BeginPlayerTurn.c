@@ -88,9 +88,6 @@ extern int d3_ViewportLeft_2;
 extern int d3_ViewportTop_2;
 extern int d3_ViewportRight_2;
 extern int d3_ViewportBottom_2;
-extern int str_Beamed_home;
-extern int g_6a42fc;
-extern int g_6a4300;
 extern int d2_DialogButtonAction;
 extern unsigned char io_LastKeyScancode[];
 
@@ -153,7 +150,7 @@ int ai_IsEntityTurnActive(void*);
 unsigned short gm_RandomMod(int);
 int gm_GetEntityMood(void*);
 int gm_CalculateGebaeudeValue(void*, int);
-int gm_IsNpcEntityState(void*);
+int gm_CanEvaluateMaster(void*);
 void* evt_FindScriptById(int);
 void evt_RequestScriptExit(void*);
 void ch_CancelActionQueue(void*);
@@ -183,10 +180,9 @@ extern char str_renovieren[11];
 #define TURN_PAUSED_CALLBACK ((int) gm_AdvanceGameClock)
 #define TURN_TRACE_NAME ((int) str_renovieren)
 #define d2_ClearBackdropResource d2_NoOp
-#define gm_IsNpcEntityState gm_CanEvaluateMaster
 #define TURN_ACCEPT_ACTION 0
 #define TURN_WINDOW_STRIDE 0x3c4
-#define TURN_SUMMARY_BYTES 0x210
+#define TURN_SUMMARY_BYTES 0x220
 #define ADDR_10161B4 ((int) d2_Windows + 0x264)
 #else
 void gm_BeginPlayerTurn(void);
@@ -211,11 +207,7 @@ extern char str_renovieren[11];
 void gm_BeginPlayerTurn(void)
 {
 	int i;
-	int alters_bits;
-	int kandidat;
-	int verbleibend;
 	Pos uhr_pos;
-	Ev ereignisse[2];
 	Ev timer_msg;
 	unsigned char zusammenfassung[TURN_SUMMARY_BYTES];
 	ENTITY_TABLE_ENTRY* lokaler_spieler;
@@ -225,7 +217,6 @@ void gm_BeginPlayerTurn(void)
 	void* objekt;
 	int anzahl;
 	int breite;
-	unsigned short zufalls_wurf;
 
 	lokaler_spieler =
 		(ENTITY_TABLE_ENTRY*) gm_GetEntityTableEntry(SLOTPTR(*(unsigned int*) &gm_LocalPlayerSlot & 0xffff));
@@ -280,6 +271,8 @@ void gm_BeginPlayerTurn(void)
 
 	if ((gm_ClientModeFlags & 0x80) == 0) {
 		if (he_StartHandlungSearch(1, 0, 0x66) == 0) {
+			Ev ereignisse[2];
+
 			memset(ereignisse, 0, sizeof(ereignisse));
 			ereignisse[0].entity_id_feld = SLOT4(gm_LocalPlayerSlot & 0xffff);
 			ereignisse[0].year = gm_GameTime.a;
@@ -292,6 +285,8 @@ void gm_BeginPlayerTurn(void)
 			cm_SendCopyEntityData(&ereignisse[0]);
 		}
 		if (he_StartHandlungSearch(1, 0, 0x70) == 0) {
+			Ev ereignisse[2];
+
 			memset(ereignisse, 0, sizeof(ereignisse));
 			ereignisse[0].entity_id_feld = SLOT4(gm_LocalPlayerSlot & 0xffff);
 			ereignisse[0].year = gm_GameTime.a;
@@ -304,6 +299,8 @@ void gm_BeginPlayerTurn(void)
 			cm_SendCopyEntityData(&ereignisse[0]);
 		}
 		if (he_StartHandlungSearch(1, 0, 0x68) == 0) {
+			Ev ereignisse[2];
+
 			memset(ereignisse, 0, sizeof(ereignisse));
 			ereignisse[0].entity_id_feld = SLOT4(gm_LocalPlayerSlot & 0xffff);
 			ereignisse[0].year = gm_GameTime.a;
@@ -318,6 +315,8 @@ void gm_BeginPlayerTurn(void)
 	}
 	if (he_Event0x85Enabled != 0) {
 		if (he_StartHandlungSearch(1, 0, 0x85) == 0) {
+			Ev ereignisse[2];
+
 			memset(ereignisse, 0, sizeof(ereignisse));
 			ereignisse[0].entity_id_feld = SLOT4(gm_LocalPlayerSlot & 0xffff);
 			ereignisse[0].year = gm_GameTime.a;
@@ -331,6 +330,8 @@ void gm_BeginPlayerTurn(void)
 		}
 	}
 	if (he_StartHandlungSearch(1, 0, 0x7c) == 0) {
+		Ev ereignisse[2];
+
 		memset(ereignisse, 0, sizeof(ereignisse));
 		ereignisse[0].entity_id_feld = SLOT4(gm_LocalPlayerSlot & 0xffff);
 		ereignisse[0].year = gm_GameTime.a;
@@ -343,6 +344,8 @@ void gm_BeginPlayerTurn(void)
 		cm_SendCopyEntityData(&ereignisse[0]);
 	}
 	if (he_StartHandlungSearch(1, 0, 0x93) == 0) {
+		Ev ereignisse[2];
+
 		memset(ereignisse, 0, sizeof(ereignisse));
 		ereignisse[0].entity_id_feld = SLOT4(gm_LocalPlayerSlot & 0xffff);
 		ereignisse[0].year = gm_GameTime.a;
@@ -355,6 +358,8 @@ void gm_BeginPlayerTurn(void)
 		cm_SendCopyEntityData(&ereignisse[0]);
 	}
 	if (he_StartHandlungSearch(1, 0, 0x84) == 0 && io_OptHints != 0) {
+		Ev ereignisse[2];
+
 		memset(ereignisse, 0, sizeof(ereignisse));
 		ereignisse[0].entity_id_feld = SLOT4(gm_LocalPlayerSlot & 0xffff);
 		ereignisse[0].year = gm_GameTime.a;
@@ -454,6 +459,8 @@ void gm_BeginPlayerTurn(void)
 	}
 	if (gm_SelectedMissionIndex != 5 && gm_SelectedMissionIndex > -1) {
 		if (he_StartHandlungSearch(2, 0, 0x4c, 2, gm_LocalPlayerSlot & 0xffff) == 0) {
+			Ev ereignisse[2];
+
 			memset(ereignisse, 0, sizeof(ereignisse));
 			ereignisse[0].id = 0x4c;
 			ereignisse[0].entity_id_feld = SLOT4(gm_LocalPlayerSlot & 0xffff);
@@ -502,7 +509,6 @@ void gm_BeginPlayerTurn(void)
 			continue;
 		}
 		rest_breite = gm_AccumulateTyped2(SLOTPTR(i)) * 75;
-		verbleibend = rest_breite;
 		anzahl = 0;
 		objekt = gm_StartFilteredEntitySearch(1, 4, i);
 		if (objekt != 0) {
@@ -523,34 +529,34 @@ void gm_BeginPlayerTurn(void)
 					}
 				}
 				if (ai_IsEntityTurnActive(SLOTPTR(i)) != 0 || *(unsigned char*) (SLOTPTR(i) + 2) == 1) {
-					zufalls_wurf = gm_RandomMod(0x5a);
-
-					if (gm_GetEntityMood(objekt) < zufalls_wurf) {
+					if (gm_GetEntityMood(objekt) < (gm_RandomMod(0x5a) & 0x1ffff)) {
 						ENTITY_TABLE_ENTRY* entity_id_feld;
+						float kosten;
+						float guthaben;
 
-						kandidat = gm_CalculateGebaeudeValue(objekt, 0x64);
-						*(float*) &alters_bits = (float) kandidat * flt_0_005;
-						if (32.0f > *(float*) &alters_bits) {
-							*(float*) &alters_bits = 32.0f;
+						kosten = (float) gm_CalculateGebaeudeValue(objekt, 0x64) * flt_0_005;
+						if (32.0f > kosten) {
+							kosten = 32.0f;
 						}
-						if ((*(float*) & kandidat = verbleibend) * flt_0_75 > *(float*) &alters_bits) {
+						if ((guthaben = rest_breite) * flt_0_75 > kosten) {
+							Ev ereignisse[2];
+
 							memset(ereignisse, 0, sizeof(ereignisse));
 							ereignisse[0].id = 0x1c;
 							ereignisse[0].kind = -1;
 							ereignisse[0].visible = 1;
 							ereignisse[0].f5c = 0xa;
-							ereignisse[0].entity_id_feld = SLOT4(i);
-							ereignisse[0].f58 = *(int*) ((char*) objekt + 1);
+							*(int*) ((char*) ereignisse + 8) = SLOT4(i);
+							*(int*) ((char*) ereignisse + 0x58) = *(int*) ((char*) objekt + 1);
 							cm_SendLogAction(TURN_TRACE_NAME);
-							cm_RequestMoveCredits(-1, SLOT4(i), gm_ActiveTownIndex, (*(float*) &alters_bits));
+							cm_RequestMoveCredits(-1, SLOT4(i), gm_ActiveTownIndex, kosten);
 							cm_SendCopyEntityData(&ereignisse[0]);
 							cm_SendTraceEnd(TURN_TRACE_NAME);
 							entity_id_feld = (ENTITY_TABLE_ENTRY*) gm_GetEntityTableEntry(SLOTPTR(i));
 							if (entity_id_feld != 0) {
-								entity_id_feld->f_44 = ((float) entity_id_feld->f_44 + *(float*) &alters_bits);
+								entity_id_feld->f_44 = ((float) entity_id_feld->f_44 + kosten);
 							}
-							rest_breite = (*(float*) &kandidat - *(float*) &alters_bits);
-							verbleibend = rest_breite;
+							rest_breite = guthaben - kosten;
 						}
 					}
 				}
@@ -622,14 +628,16 @@ void gm_BeginPlayerTurn(void)
 			continue;
 		}
 		((int*) (SLOTPTR(i) + 0x1c8))[0] &= 0xffffe7ff;
-		if (gm_IsNpcEntityState(SLOTPTR(i)) != 0) {
+		if (gm_CanEvaluateMaster(SLOTPTR(i)) != 0) {
 			*(int*) (SLOTPTR(i) + 0x1b8) = *(int*) (*(int*) (SLOTPTR(i) + 0x16c) + 0x39);
 		}
 	}
 
-	kandidat = -1;
-	alters_bits = -1;
 	for (i = 0; i < 0x300; i++) {
+		int alters_bits;
+		int kandidat;
+		int verbleibend;
+
 		kandidat = -1;
 		alters_bits = -1;
 #if defined(REBREW_GOLD)
@@ -648,10 +656,7 @@ void gm_BeginPlayerTurn(void)
 				char* r = ch_CreateAction(*(char**) (SLOTPTR(i) + 0x184), 0x33, verbleibend, kandidat, alters_bits);
 
 				if (r != 0) {
-					r += 0x70;
-					*(int*) r = str_Beamed_home;
-					*(int*) (r + 4) = g_6a42fc;
-					*(int*) (r + 8) = g_6a4300;
+					strcpy((char*) (r + 0x70), "Beamed home");
 				}
 			}
 		}
