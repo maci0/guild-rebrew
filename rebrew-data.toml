@@ -3607,16 +3607,16 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x00770ae0"]
 file = "src/Develop/rebrew_globals.h"
-name = "gm_CurrentYear"
-kind = "GLOBAL"
-type = "int"
+name = "gm_GameTime"
+kind = "DATA"
+type = "pos14_7f4c00"
 size = 14
 section = ".data"
 storage_kind = "object"
 link_symbol = "_gm_CurrentYear"
 note = "gm_CurrentYear: four-byte year view at GOLD calendar base 0x770ae0; extent corrected 4->14 so hour/slice/tail alias views at +4/+8/+0xc are contained, matching GOLDTL/GOLDDETL gm_GameTime pos14_7f4c00 (14 bytes). Four remains measured year access width, not complete backing allocation; owner unresolved, no storage or data verdict."
 updated_by = "data"
-updated_at = "2026-12-19T03:16:19+00:00"
+updated_at = "2026-12-23T08:10:46+00:00"
 
 ["GOLD.0x00770ae0".verification]
 status = "DISPLACED"
@@ -3842,15 +3842,15 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x007e3f30"]
 file = "src/Develop/rebrew_globals.h"
-name = "g_entity_type_table"
-kind = "GLOBAL"
-type = "char*"
+name = "lpGebaeudePROT"
+kind = "DATA"
+type = "unsigned char *"
 size = 4
 section = ".data"
 storage_kind = "object"
 note = "Declaration-only native binding for the shared building-prototype table pointer. Complete Gold bodies 0x004ef3c0/0x004eff50/0x00502520 and matching canonical users agree on this word; native allocation at 0x004fe5ba-0x004fe5d3 passes f3_gm:lpGebaeudePROT and requests 0xca78 bytes (88 records of stride 0x24d). Four-byte word lies in the zero-filled virtual tail of .data. Storage owner and any containing backing allocation remain unresolved; no storage definition or native linker-symbol claim. Evidence: .scratch/goal-gold-prototype-sharing/extent-audit.json and allocation-witness.json."
 updated_by = "data"
-updated_at = "2026-12-19T03:16:26+00:00"
+updated_at = "2026-12-23T08:10:46+00:00"
 
 ["GOLD.0x007e3f30".verification]
 status = "DISPLACED"
@@ -3919,15 +3919,15 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x00889f74"]
 file = "src/Develop/rebrew_globals.h"
-name = "g_entity_ptr"
-kind = "GLOBAL"
-type = "unsigned char*"
+name = "lpGebaeudeINST"
+kind = "DATA"
+type = "unsigned char *"
 size = 4
 section = ".data"
 storage_kind = "object"
 note = "Declaration-only native address binding for the shared entity-query table pointer. Gold 0x005012b0 and 0x00502020 complete bodies, independently supported by 0x004fe7f0/0x004fe9c0 and native allocation/zeroing at 0x004fe5e2-0x004fe60c (0xa900 bytes). Pointer word is in the zero-filled virtual tail of .data. Storage owner and any containing backing allocation remain unresolved; this row allocates no storage and does not claim a native linker symbol. Evidence: .scratch/goal-gold-query-bindings/extent-audit.json and allocation-witness.json."
 updated_by = "data"
-updated_at = "2026-12-19T03:16:33+00:00"
+updated_at = "2026-12-23T08:10:46+00:00"
 
 ["GOLD.0x00889f74".verification]
 status = "DISPLACED"
@@ -3939,13 +3939,13 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x0091aaf0"]
 file = "src/Develop/rebrew_globals.h"
-name = "g_item_def_table"
-kind = "GLOBAL"
+name = "lpObjektePROT"
+kind = "DATA"
 type = "char *"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-19T03:16:37+00:00"
+updated_at = "2026-12-23T08:10:46+00:00"
 storage_kind = "object"
 note = "Declaration-only client view; storage owner and backing unresolved. Native allocation/access evidence: .scratch/goal-tl-callee-identities/resolver-native-witness.json."
 
@@ -28213,12 +28213,12 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLDTL.0x009b0e30"]
 storage_kind = "object"
-size = 36120
+size = 13760
 section = ".bss"
 kind = "GLOBAL"
-note = "Unattested vote-record array: 42 records of 0x35c bytes at 0x9b0e30 (=0x8d18). Stride proven by native search base 0x9b0e30 at 0x4dd7f9,0x4dda21,0x4de0f5,0x4de2b9,0x4de886,0x4debc0 with add edx,0x35c (e.g. 0x4dd803). Field +0x84 read through 0x9b0eb4. 43 records end at 0x9b9e8c and overlap the next recorded BSS object g_9b9e40, so 42 is the maximum fit."
-updated_by = "rename"
-updated_at = "2026-11-28T12:08:53+00:00"
+note = "Unattested vote-record array: records of 0x35c bytes. Stride proven by native search base 0x9b0e30 at 0x4dd7f9,0x4dda21,0x4de0f5,0x4de2b9,0x4de886,0x4debc0 with add edx,0x35c (e.g. 0x4dd803). Field +0x84 read through 0x9b0eb4. d3_CollectedNodes starts at 0x9b46c0, so 16 records is the maximum fit."
+updated_by = "data"
+updated_at = "2026-12-23T08:11:17+00:00"
 name = "cut_TrialVoteRecords"
 type = "char[]"
 
@@ -158012,15 +158012,15 @@ updated_by = "data"
 updated_at = "2026-12-22T13:02:14+00:00"
 
 ["GOLDDE.0x00770ae0"]
-name = "gm_CurrentYear"
-type = "int"
+name = "gm_GameTime"
+type = "pos14_7f4c00"
 size = 14
 section = ".data"
-kind = "GLOBAL"
+kind = "DATA"
 storage_kind = "object"
 link_symbol = "_gm_CurrentYear"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-23T08:10:47+00:00"
 
 ["GOLDDE.0x00770ae4"]
 name = "gm_GameTimeHour"
@@ -158166,14 +158166,14 @@ updated_by = "data"
 updated_at = "2026-12-22T13:02:14+00:00"
 
 ["GOLDDE.0x007e3f30"]
-name = "g_entity_type_table"
-type = "char*"
+name = "lpGebaeudePROT"
+type = "unsigned char *"
 size = 4
 section = ".data"
-kind = "GLOBAL"
+kind = "DATA"
 storage_kind = "object"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-23T08:10:47+00:00"
 
 ["GOLDDE.0x007e3f34"]
 name = "g_query_base"
@@ -158235,14 +158235,14 @@ updated_by = "data"
 updated_at = "2026-12-22T13:02:14+00:00"
 
 ["GOLDDE.0x00889f74"]
-name = "g_entity_ptr"
-type = "unsigned char*"
+name = "lpGebaeudeINST"
+type = "unsigned char *"
 size = 4
 section = ".data"
-kind = "GLOBAL"
+kind = "DATA"
 storage_kind = "object"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-23T08:10:47+00:00"
 
 ["GOLDDE.0x00889f80"]
 name = "gm_RelationDeltaMatrix"
@@ -158254,14 +158254,14 @@ updated_by = "data"
 updated_at = "2026-12-22T13:02:14+00:00"
 
 ["GOLDDE.0x0091aaf0"]
-name = "g_item_def_table"
+name = "lpObjektePROT"
 type = "char *"
 size = 4
 section = ".data"
-kind = "GLOBAL"
+kind = "DATA"
 storage_kind = "object"
 updated_by = "data"
-updated_at = "2026-12-22T13:02:14+00:00"
+updated_at = "2026-12-23T08:10:47+00:00"
 
 ["GOLDDE.0x0091aaf4"]
 name = "gm_CityPopulationSlope"
@@ -161579,3 +161579,282 @@ size = 544
 section = ".data"
 updated_by = "data"
 updated_at = "2026-12-23T07:39:56+00:00"
+
+["GOLD.0x00935a00"]
+type = "Slot4cf450[32]"
+name = "cut_BombThrowSlots"
+size = 512
+section = ".data"
+kind = "DATA"
+updated_by = "data"
+updated_at = "2026-12-23T08:10:46+00:00"
+
+["GOLD.0x006f0d14"]
+type = "int"
+name = "cut_BombSampleBank"
+size = 4
+section = ".data"
+kind = "DATA"
+updated_by = "data"
+updated_at = "2026-12-23T08:10:46+00:00"
+
+["GOLD.0x00601ad0"]
+type = "char[5]"
+name = "str_NEW"
+size = 5
+section = ".data"
+kind = "DATA"
+updated_by = "data"
+updated_at = "2026-12-23T08:10:46+00:00"
+
+["GOLD.0x005fb5b4"]
+type = "int"
+name = "d3_DefaultRenderStateFlags"
+size = 4
+section = ".data"
+kind = "DATA"
+updated_by = "data"
+updated_at = "2026-12-23T08:10:46+00:00"
+
+["GOLD.0x0062d7b8"]
+type = "unsigned int[6]"
+name = "io_IniResolutionDimensions"
+size = 24
+section = ".data"
+kind = "DATA"
+updated_by = "data"
+updated_at = "2026-12-23T08:10:46+00:00"
+
+["GOLD.0x00631225"]
+type = "unsigned char"
+name = "dd_HasMode800x600"
+size = 1
+section = ".data"
+kind = "DATA"
+updated_by = "data"
+updated_at = "2026-12-23T08:10:46+00:00"
+
+["GOLD.0x00631226"]
+type = "unsigned char"
+name = "dd_HasMode1024x768"
+size = 1
+section = ".data"
+kind = "DATA"
+updated_by = "data"
+updated_at = "2026-12-23T08:10:46+00:00"
+
+["GOLD.0x00631227"]
+type = "unsigned char"
+name = "dd_HasMode1152x864"
+size = 1
+section = ".data"
+kind = "DATA"
+updated_by = "data"
+updated_at = "2026-12-23T08:10:46+00:00"
+
+["GOLD.0x006333b8"]
+type = "int"
+name = "txt_EntryCount"
+size = 4
+section = ".data"
+kind = "DATA"
+updated_by = "data"
+updated_at = "2026-12-23T08:10:46+00:00"
+
+["GOLD.0x006339e4"]
+type = "unsigned char"
+name = "d3_MissingLodFlag"
+size = 1
+section = ".data"
+kind = "DATA"
+updated_by = "data"
+updated_at = "2026-12-23T08:10:46+00:00"
+
+["GOLD.0x0063342c"]
+type = "unsigned char"
+name = "d3_TextureMipSkip"
+size = 1
+section = ".data"
+kind = "DATA"
+updated_by = "data"
+updated_at = "2026-12-23T08:10:46+00:00"
+
+["GOLD.0x006f22d4"]
+type = "float"
+name = "d3_CameraHeightFraction"
+size = 4
+section = ".data"
+kind = "DATA"
+updated_by = "data"
+updated_at = "2026-12-23T08:10:46+00:00"
+
+["GOLD.0x00fc5338"]
+type = "float"
+name = "d3_FrameMaxDepth"
+size = 4
+section = ".data"
+kind = "DATA"
+updated_by = "data"
+updated_at = "2026-12-23T08:10:46+00:00"
+
+["GOLD.0x005eba80"]
+type = "D3_TRIANGLE_NEIGHBORS[3]"
+name = "d3_TriangleVertexNeighbors"
+size = 24
+section = ".rdata"
+kind = "DATA"
+updated_by = "data"
+updated_at = "2026-12-23T08:10:46+00:00"
+
+["GOLDDE.0x00935a00"]
+type = "Slot4cf450[32]"
+name = "cut_BombThrowSlots"
+size = 512
+section = ".data"
+kind = "DATA"
+updated_by = "data"
+updated_at = "2026-12-23T08:10:47+00:00"
+
+["GOLDDE.0x006f0d14"]
+type = "int"
+name = "cut_BombSampleBank"
+size = 4
+section = ".data"
+kind = "DATA"
+updated_by = "data"
+updated_at = "2026-12-23T08:10:47+00:00"
+
+["GOLDDE.0x00601af0"]
+type = "char[5]"
+name = "str_NEW"
+size = 5
+section = ".data"
+kind = "DATA"
+updated_by = "data"
+updated_at = "2026-12-23T08:10:47+00:00"
+
+["GOLDDE.0x005fb5b4"]
+type = "int"
+name = "d3_DefaultRenderStateFlags"
+size = 4
+section = ".data"
+kind = "DATA"
+updated_by = "data"
+updated_at = "2026-12-23T08:10:47+00:00"
+
+["GOLDDE.0x0062d7b8"]
+type = "unsigned int[6]"
+name = "io_IniResolutionDimensions"
+size = 24
+section = ".data"
+kind = "DATA"
+updated_by = "data"
+updated_at = "2026-12-23T08:10:47+00:00"
+
+["GOLDDE.0x00631225"]
+type = "unsigned char"
+name = "dd_HasMode800x600"
+size = 1
+section = ".data"
+kind = "DATA"
+updated_by = "data"
+updated_at = "2026-12-23T08:10:47+00:00"
+
+["GOLDDE.0x00631226"]
+type = "unsigned char"
+name = "dd_HasMode1024x768"
+size = 1
+section = ".data"
+kind = "DATA"
+updated_by = "data"
+updated_at = "2026-12-23T08:10:47+00:00"
+
+["GOLDDE.0x00631227"]
+type = "unsigned char"
+name = "dd_HasMode1152x864"
+size = 1
+section = ".data"
+kind = "DATA"
+updated_by = "data"
+updated_at = "2026-12-23T08:10:47+00:00"
+
+["GOLDDE.0x006333b8"]
+type = "int"
+name = "txt_EntryCount"
+size = 4
+section = ".data"
+kind = "DATA"
+updated_by = "data"
+updated_at = "2026-12-23T08:10:47+00:00"
+
+["GOLDDE.0x006339e4"]
+type = "unsigned char"
+name = "d3_MissingLodFlag"
+size = 1
+section = ".data"
+kind = "DATA"
+updated_by = "data"
+updated_at = "2026-12-23T08:10:47+00:00"
+
+["GOLDDE.0x0063342c"]
+type = "unsigned char"
+name = "d3_TextureMipSkip"
+size = 1
+section = ".data"
+kind = "DATA"
+updated_by = "data"
+updated_at = "2026-12-23T08:10:47+00:00"
+
+["GOLDDE.0x006f22d4"]
+type = "float"
+name = "d3_CameraHeightFraction"
+size = 4
+section = ".data"
+kind = "DATA"
+updated_by = "data"
+updated_at = "2026-12-23T08:10:47+00:00"
+
+["GOLDDE.0x00fc5338"]
+type = "float"
+name = "d3_FrameMaxDepth"
+size = 4
+section = ".data"
+kind = "DATA"
+updated_by = "data"
+updated_at = "2026-12-23T08:10:47+00:00"
+
+["GOLDDE.0x005eba80"]
+type = "D3_TRIANGLE_NEIGHBORS[3]"
+name = "d3_TriangleVertexNeighbors"
+size = 24
+section = ".rdata"
+kind = "DATA"
+updated_by = "data"
+updated_at = "2026-12-23T08:10:47+00:00"
+
+["GOLDTL.0x006b7f98"]
+type = "int"
+name = "txt_EntryCount"
+size = 4
+section = ".data"
+kind = "DATA"
+updated_by = "data"
+updated_at = "2026-12-23T08:10:49+00:00"
+
+["GOLDTL.0x009b46c0"]
+type = "char *[32]"
+name = "d3_CollectedNodes"
+size = 128
+section = ".data"
+kind = "DATA"
+updated_by = "data"
+updated_at = "2026-12-23T08:10:49+00:00"
+
+["GOLDDETL.0x006612b8"]
+type = "int"
+name = "txt_EntryCount"
+size = 4
+section = ".data"
+kind = "DATA"
+updated_by = "data"
+updated_at = "2026-12-23T08:10:51+00:00"
