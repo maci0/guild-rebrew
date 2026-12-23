@@ -3376,7 +3376,6 @@ unsigned int amt_GetOfficeGroupHumanFlags(unsigned int officeKind)
 	int n;
 	int i;
 	int j;
-	int id;
 	char* obj;
 	char* obj2;
 	char* p;
@@ -3388,15 +3387,14 @@ unsigned int amt_GetOfficeGroupHumanFlags(unsigned int officeKind)
 	}
 	for (i = 0; i < n; i++) {
 		if ((char) args[i].type == 2) {
-			id = args[i].ref;
-			obj = gm_LookupEntityRecordById(id);
+			obj = gm_LookupEntityRecordById(args[i].ref);
 			obj2 = gm_LookupEntityRecordById(args[i].id);
 			if (obj == 0 || (unsigned char) obj[8] <= 0 || obj[0x1b1] != 0 || obj2 == 0 ||
 				(unsigned char) obj2[8] <= 0) {
 				continue;
 			}
 			for (j = 0; j < n; j++) {
-				if (args[j].id == id) {
+				if (args[j].id == args[i].ref) {
 					flag = flag | 1;
 					break;
 				}

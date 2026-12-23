@@ -8,6 +8,30 @@ void d3_TransformPoint(char*, char*, float*);
 char d3sm_3D2SuperMap(char*, float*, int*, int*, float*);
 void d3_GridPointToWorld(char*, int, int, float*);
 
+/* ADDRESS: GOLDDETL 0x004bc340 */
+/* ADDRESS: GOLDDE 0x004cdfe0 */
+int gm_IsMapTileWalkable(int x, int y)
+{
+	char* m;
+	int n;
+	int v;
+
+	m = *(char**) (((char*) d3_ActiveScene) + 0xb0);
+	n = *(int*) (m + 0x20);
+	if (x > n || x < 0 || y < 0 || y > n) {
+		return 0;
+	}
+	if (x >= n || y >= n) {
+		return 0;
+	}
+	v = *(int*) (*(char**) (m + 0x24) + (y * n + x) * 28);
+	if (v == 0 || v == 0xd) {
+		return 0;
+	}
+	return 1;
+}
+
+#if !defined(REBREW_GOLD) && !defined(REBREW_GOLDDETL)
 /* ADDRESS: GOLDTL 0x004cecf0 */
 unsigned int d3_FindGridCellOutsideRadius(char* originNode, int* outColumn, int* outRow, int selectFarthest)
 {
@@ -48,24 +72,12 @@ unsigned int d3_FindGridCellOutsideRadius(char* originNode, int* outColumn, int*
 		return 0;
 	}
 	do {
-		maxy = *(int*) (m + 0x20) - 1;
-		if (maxy >= row + i) {
-			maxy = row + i;
-		}
-		miny = row - i;
-		if (miny < 0) {
-			miny = 0;
-		}
+		maxy = __min(*(int*) (m + 0x20) - 1, row + i);
+		miny = __max(0, row - i);
 		for (y = miny; y <= maxy; y++) {
 			span = i - abs(row - y);
-			maxx = *(int*) (m + 0x20) - 1;
-			if (maxx >= span + col) {
-				maxx = span + col;
-			}
-			minx = col - span;
-			if (minx < 0) {
-				minx = 0;
-			}
+			maxx = __min(*(int*) (m + 0x20) - 1, span + col);
+			minx = __max(0, col - span);
 			for (x = minx; x <= maxx; x++) {
 				if (!gm_IsMapTileWalkable(x, y)) {
 					continue;
@@ -103,3 +115,4 @@ unsigned int d3_FindGridCellOutsideRadius(char* originNode, int* outColumn, int*
 	*outRow = y2;
 	return 1;
 }
+#endif

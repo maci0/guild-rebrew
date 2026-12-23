@@ -38,7 +38,7 @@ int gm_LoadCityIniData(char* name, int idx)
 	sprintf(datei, "%s%s/%s.ini", "\\project\\gfx\\", "gamedata/cities", name);
 	GetPrivateProfileStringA("A - ALLGEMEIN", "Stadtname", "Unknown", buf, 0x100, datei);
 	strcpy(p, buf);
-	GetPrivateProfileStringA("A - ALLGEMEIN", "KartenPosition", "", buf, 0x100, datei);
+	GetPrivateProfileStringA("A - ALLGEMEIN", "KartenPosition", "0,0", buf, 0x100, datei);
 	io_ParseCsvIntList(buf, (int*) (p + 0x40), 2);
 	GetPrivateProfileStringA("A - ALLGEMEIN", "Glaube", "0", buf, 0x100, datei);
 	p[0x49] = (unsigned char) atoi(buf);

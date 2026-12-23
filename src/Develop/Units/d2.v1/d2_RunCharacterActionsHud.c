@@ -28,8 +28,8 @@ void d2_RunCharacterActionsHud(char* e, int mode)
 	int suicide;
 	int verhandeln;
 	int beweis;
-	int spionage;
 	int meister;
+	int spionage;
 
 	d2_ClearStatusTextSlots();
 	while (main_RunFrameLoop((void*) d2_RunCharacterActionsHud, 0x67fff) != 0) {
@@ -43,14 +43,14 @@ void d2_RunCharacterActionsHud(char* e, int mode)
 		}
 		if (d2_IsTutorialInactive() == 1) {
 			beweis = RegisterStatusText("contact_BEWEISBUCH", g_14ab018, 0xc);
-			meister = RegisterStatusText("contact_MEISTERPRUEFUNG", g_14aaf00, 0x17);
-			spionage = RegisterStatusText("contact_SPIONAGE", g_14ad2f0, 0xc);
+			spionage = RegisterStatusText("contact_SPIONAGE", g_14aaf00, 0x17);
+			meister = RegisterStatusText("contact_MEISTERPRUEFUNG", g_14ad2f0, 0xc);
 			suicide = RegisterStatusText("contact_SELBSTMORD", g_14b5e70, 0x24);
 		}
 		else {
 			beweis = 0;
-			meister = 0;
 			spionage = 0;
+			meister = 0;
 		}
 		if (sv_ClickedObjekt != 0) {
 			if (sv_ClickedObjekt == verhandeln) {
@@ -62,10 +62,10 @@ void d2_RunCharacterActionsHud(char* e, int mode)
 			else if (sv_ClickedObjekt == beweis) {
 				d2_RunOwnBeweiseSichtenDialog(e);
 			}
-			else if (sv_ClickedObjekt == spionage) {
+			else if (sv_ClickedObjekt == meister) {
 				d2_RunMeisterpruefungDialog(e);
 			}
-			else if (sv_ClickedObjekt == meister) {
+			else if (sv_ClickedObjekt == spionage) {
 				d2_OpenSpionageTargetPicker(e);
 			}
 			else if (sv_ClickedObjekt == suicide) {

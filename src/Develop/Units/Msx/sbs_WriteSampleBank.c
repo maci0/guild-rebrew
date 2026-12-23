@@ -28,7 +28,7 @@ int sbs_WriteSampleBank(const char* output_path)
 			}
 			fprintf(output_file, "%s\n", sample_entry);
 		}
-		fprintf(output_file, "{EndOfSamples}");
+		fprintf(output_file, "{EndOfSamples}\n");
 		for (variation_set = ((SBS_SET_RECORD*) sbs_BankManager)->next_set.p; variation_set != 0;
 			 variation_set = ((SBS_SET_RECORD*) variation_set)->next_set.p) {
 			for (space = strstr(variation_set, " "); space != 0; space = strstr(space, " ")) {
@@ -42,9 +42,9 @@ int sbs_WriteSampleBank(const char* output_path)
 				}
 				fprintf(output_file, "%s\n", sample_entry);
 			}
-			fprintf(output_file, "{EndOfVariation}");
+			fprintf(output_file, "{EndOfVariation}\n");
 		}
-		fprintf(output_file, "{EndOfSampleBank}");
+		fprintf(output_file, "{EndOfSampleBank}\n");
 		fclose(output_file);
 		sbs_BankCount = 0;
 	}

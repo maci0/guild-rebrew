@@ -112,7 +112,7 @@ int d2_CreateSurface(void* pSrcArg, int flags)
 	loc.ddck.dwColorSpaceLowValue = 0;
 	loc.ddck.dwColorSpaceHighValue = 0;
 
-	s = (GFXSurface*) m_alloc(0x40, "gfx:d2_CreateSurface:s");
+	s = (GFXSurface*) m_alloc(0x40, "gfx:gfx_CreateSurface:s");
 	if (s == 0) {
 		return 0;
 	}
@@ -127,7 +127,7 @@ int d2_CreateSurface(void* pSrcArg, int flags)
 	}
 
 	if (s->f_20 == 0 && s->f_38 == 0 && (flags & 2) == 0) {
-		s->f_1c = m_alloc(s->f_8 * (s->f_c = ((unsigned char) s->f_14 >> 3) * s->f_4), "gfx:d2_CreateSurface:s->data");
+		s->f_1c = m_alloc(s->f_8 * (s->f_c = ((unsigned char) s->f_14 >> 3) * s->f_4), "gfx:gfx_CreateSurface:s->data");
 	}
 
 	if (s->f_38 != 0 && s->f_20 != 0) {
@@ -199,7 +199,7 @@ int d2_CreateSurface(void* pSrcArg, int flags)
 			);
 		}
 
-		dd_SetSurfaceStringTag(loc.dd_DDSOne, "d2_CreateSurface", 0);
+		dd_SetSurfaceStringTag(loc.dd_DDSOne, "gfx_CreateSurface", 0);
 		s->f_20 = loc.dd_DDSOne;
 
 		loc.dd_DDSOne->lpVtbl->SetColorKey(loc.dd_DDSOne, 8, &loc.ddck);

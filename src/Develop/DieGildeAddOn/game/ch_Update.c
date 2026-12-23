@@ -1,7 +1,8 @@
 /* clang-format off */
 #include "Develop/Units/d3/d3_object.h"
 /* clang-format on */
-int d3_ActiveScene = 17052352;
+extern char d3_Universes[];
+int d3_ActiveScene = (int) d3_Universes;
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */

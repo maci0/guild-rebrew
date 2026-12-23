@@ -46,7 +46,7 @@ int d3_AcquireFloorTileTexture(
 	}
 	slot = (int*) d3_AcquireFloorTextureCacheSlot();
 	if (slot != 0) {
-		char names[5][7] = {"0", "*fltx1", "*fltx2", "0", "*fltx4"};
+		char names[5][7] = {"*", "*fltx1", "*fltx2", "*", "*fltx4"};
 		unsigned int j;
 		unsigned int i;
 		unsigned int mask;

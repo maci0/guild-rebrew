@@ -9,6 +9,12 @@ extern Win_1015f40 d2_Windows[0x60];
 #else
 #define WEALTH_VA(tl, de) (tl)
 #endif
+/* Offset of the four window insets. */
+#ifdef REBREW_GOLD
+#define WINDOW_INSETS 0x398
+#else
+#define WINDOW_INSETS 0x3a8
+#endif
 int gm_CalcPersonWealth(unsigned short);
 int gm_AccumulateTyped2(int);
 int d2_LoadForm(int, int, int);
@@ -57,10 +63,10 @@ int d2_ShowWealthOverviewDialog(unsigned short* subjectRecord)
 	d2_SetForm(dialogWindow, 0);
 
 	g = d2_CurrentWindowId;
-	*(int*) (((int) d2_Windows + 0x3a8) + g * 0x3cc) = 0xc;
-	*(int*) (((int) d2_Windows + 0x3ac) + g * 0x3cc) = 0x14;
-	*(int*) (((int) d2_Windows + 0x3b0) + g * 0x3cc) = 0xc;
-	*(int*) (((int) d2_Windows + 0x3b4) + g * 0x3cc) = 0xc;
+	*(int*) (((int) d2_Windows + WINDOW_INSETS) + g * 0x3cc) = 0xc;
+	*(int*) (((int) d2_Windows + WINDOW_INSETS + 4) + g * 0x3cc) = 0x14;
+	*(int*) (((int) d2_Windows + WINDOW_INSETS + 8) + g * 0x3cc) = 0xc;
+	*(int*) (((int) d2_Windows + WINDOW_INSETS + 12) + g * 0x3cc) = 0xc;
 
 	d2_SetForm(dialogWindow, 1);
 	io_AppendText((char*) (0x18ed));

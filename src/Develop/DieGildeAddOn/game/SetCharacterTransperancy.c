@@ -22,7 +22,11 @@ int SetCharacterTransperancy(char** character, unsigned char* transparency)
 	int scene_object;
 
 	if (*character == 0) {
-		evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "invalid object");
+		evt_LogScriptError(
+			evt_CurrentScript,
+			*(int*) (evt_CurrentScript + 0x118),
+			"PlayCharacterAni(): invalid character or dummy"
+		);
 		return 1;
 	}
 	scene_object = *(int*) (*character + 0x34);

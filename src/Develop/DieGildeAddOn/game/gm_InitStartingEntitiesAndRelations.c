@@ -101,15 +101,6 @@ int lc_GetBauplatzPrefix(int, char*);
 int d3_CollectUnusedSceneObjects(char*, char**);
 void d3_ComputeObjectYawToTarget(float*, int);
 
-/* gm_EntitySlotTable + 0x65402: native compares against the folded constant. */
-#if defined(REBREW_GOLDDETL)
-#define ENTITY_SLOTS_END_ID 0x802142
-#elif defined(REBREW_GOLD)
-#define ENTITY_SLOTS_END_ID 0x7d5f82
-#else
-#define ENTITY_SLOTS_END_ID 0x85a0a2
-#endif
-
 /* ADDRESS: GOLDTL 0x00512ee0 */
 /* ADDRESS: GOLDDETL 0x004fda80 */
 /* ADDRESS: GOLDDE 0x0050f910 */
@@ -131,9 +122,7 @@ void gm_InitStartingEntitiesAndRelations(void)
 	int done;
 	int outer;
 	int building_instance_offset;
-	int building_value;
 	int worker_kind;
-	unsigned short unassigned_slot;
 	unsigned int building_kind;
 	unsigned short resident_slot;
 	{
@@ -148,18 +137,14 @@ void gm_InitStartingEntitiesAndRelations(void)
 		memset(building_counts_by_category, 0, sizeof(building_counts_by_category));
 		memset(initial_entity_records, 0, sizeof(initial_entity_records));
 		memset(debug_created_worker_records, 0, sizeof(debug_created_worker_records));
-		entity_zeiger = gm_EntitySlotTable + 2;
-		do {
-			if (gesamt >= 8) {
-				break;
-			}
-			if (*(unsigned short*) (entity_zeiger - 2) != 0xffff &&
-				(*entity_zeiger == 6 || *entity_zeiger == 7 || *entity_zeiger == 5)) {
-				initial_entity_records[gesamt] = (int) (entity_zeiger - 2);
+		for (i = 0; i < 0x300 && gesamt < 8; i++) {
+			entity_zeiger = gm_EntitySlotTable + i * sizeof(ENTITY_RECORD);
+			if (*(unsigned short*) entity_zeiger != 0xffff &&
+				(entity_zeiger[2] == 6 || entity_zeiger[2] == 7 || entity_zeiger[2] == 5)) {
+				initial_entity_records[gesamt] = (int) entity_zeiger;
 				gesamt++;
 			}
-			entity_zeiger += sizeof(ENTITY_RECORD);
-		} while ((int) entity_zeiger < ENTITY_SLOTS_END_ID);
+		}
 		for (i = 0; i < gesamt; i++) {
 			entity_zeiger = (char*) initial_entity_records[i];
 			if (entity_zeiger == 0) {
@@ -284,6 +269,8 @@ void gm_InitStartingEntitiesAndRelations(void)
 
 		d2_SetProgressPercent(0, 0x5a);
 		for (k = 0xb; k <= 0xd; k++) {
+			int building_value;
+
 			entity_zeiger = (char*) gm_StartFilteredEntitySearch(2, 4, 0xffff, 5, k);
 			if (entity_zeiger == 0) {
 				continue;
@@ -473,12 +460,11 @@ void gm_InitStartingEntitiesAndRelations(void)
 
 		cm_BeginCommandSync();
 		building_instance_offset = 0;
-		unassigned_slot = 0xffff;
 		for (; building_instance_offset < 0xa900; building_instance_offset += 0xa9) {
 			player_building = (Player*) (lpGebaeudeINST + building_instance_offset);
 			building_prototype = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[player_building->office];
 			resident_slot = player_building->slot;
-			if (resident_slot != unassigned_slot) {
+			if (resident_slot != 0xffff) {
 				if (kategorie_modus[building_prototype->category] == 2 ||
 					kategorie_modus[building_prototype->category] == 1) {
 					entity_zeiger = (char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[resident_slot];
@@ -507,7 +493,7 @@ void gm_InitStartingEntitiesAndRelations(void)
 					}
 				}
 			}
-			if (kategorie_modus[building_prototype->category] == 0 && resident_slot == unassigned_slot) {
+			if (kategorie_modus[building_prototype->category] == 0 && resident_slot == 0xffff) {
 				cm_SendSetGebBesitzer(player_building->id, *(int*) (gm_CityEntity + 4), *(int*) (gm_CityEntity + 4));
 			}
 		}
@@ -521,8 +507,8 @@ void gm_InitStartingEntitiesAndRelations(void)
 		gm_UpdateEconomyStats();
 		entity_zeiger = (char*) gm_StartFilteredEntitySearch(1, 6);
 		while (entity_zeiger) {
-			if (*(short*) (entity_zeiger + 0x25) == (short) unassigned_slot && *entity_zeiger != 'E' &&
-				*entity_zeiger != 'D' && *entity_zeiger != 'F') {
+			if (*(unsigned short*) (entity_zeiger + 0x25) == 0xffff && *entity_zeiger != 'E' && *entity_zeiger != 'D' &&
+				*entity_zeiger != 'F') {
 				msg.b4 = 0x1b;
 				msg.fc = -1;
 				msg.f8 = *(int*) (gm_CityEntity + 4);
@@ -539,15 +525,11 @@ void gm_InitStartingEntitiesAndRelations(void)
 			entity_zeiger = (char*) gm_FindNextFilteredEntity();
 		}
 		if (gm_SelectedMissionIndex == 5) {
-			k = 0;
-			entity_zeiger = gm_EntitySlotTable + 2;
-			do {
-				if (*entity_zeiger == 6) {
+			for (k = 0; k < 0x300; k++) {
+				if (gm_EntitySlotTable[k * sizeof(ENTITY_RECORD) + 2] == 6) {
 					break;
 				}
-				entity_zeiger += sizeof(ENTITY_RECORD);
-				k++;
-			} while ((int) entity_zeiger < ENTITY_SLOTS_END_ID);
+			}
 			memset(&msg, 0, sizeof(msg));
 			msg.b4 = 0x4c;
 			msg.f8 = *(int*) ((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[k].entity_id);
@@ -562,40 +544,34 @@ void gm_InitStartingEntitiesAndRelations(void)
 		he_EnsureAction0x6b();
 		he_EnsureAction0x7a();
 		he_EnsureCityBuilding0x2bActions();
-		outer = 0;
-		entity_zeiger = gm_EntitySlotTable + 2;
-		do {
-			if (*entity_zeiger == 6 || *entity_zeiger == 7 || *entity_zeiger == 5 || *entity_zeiger == 3 ||
-				*entity_zeiger == 4 || *entity_zeiger == 2) {
+		for (i = 0; i < 0x300 - 1; i++) {
+			entity_zeiger = gm_EntitySlotTable + i * sizeof(ENTITY_RECORD);
+			if (entity_zeiger[2] == 6 || entity_zeiger[2] == 7 || entity_zeiger[2] == 5 || entity_zeiger[2] == 3 ||
+				entity_zeiger[2] == 4 || entity_zeiger[2] == 2) {
 				gesamt = 0;
-				if (outer + 1 < 0x300) {
-					favor_zeiger = entity_zeiger + sizeof(ENTITY_RECORD);
-					do {
-						if (*favor_zeiger == 6 || *favor_zeiger == 7 || *favor_zeiger == 5 || *favor_zeiger == 3 ||
-							*favor_zeiger == 4 || *favor_zeiger == 2) {
-							cm_RequestCopyEntityData(
-								*(int*) (entity_zeiger + 2),
-								*(int*) (favor_zeiger + 2),
-								(gm_RandomMod(0x40) & 0xffff) - 0x20,
-								0
-							);
-							res = cm_RequestCopyEntityData(
-								*(int*) (favor_zeiger + 2),
-								*(int*) (entity_zeiger + 2),
-								(gm_RandomMod(0x40) & 0xffff) - 0x20,
-								0
-							);
-							gesamt += 2;
-							while (res != -1 && gesamt % 10 == 0 && cm_GetCommandStatus(res) == 0) {
-								cm_StepCommandQueue();
-							}
+				for (j = i + 1; j < 0x300; j++) {
+					favor_zeiger = gm_EntitySlotTable + j * sizeof(ENTITY_RECORD);
+					if (favor_zeiger[2] == 6 || favor_zeiger[2] == 7 || favor_zeiger[2] == 5 || favor_zeiger[2] == 3 ||
+						favor_zeiger[2] == 4 || favor_zeiger[2] == 2) {
+						cm_RequestCopyEntityData(
+							*(int*) (entity_zeiger + 4),
+							*(int*) (favor_zeiger + 4),
+							(gm_RandomMod(0x40) & 0xffff) - 0x20,
+							0
+						);
+						res = cm_RequestCopyEntityData(
+							*(int*) (favor_zeiger + 4),
+							*(int*) (entity_zeiger + 4),
+							(gm_RandomMod(0x40) & 0xffff) - 0x20,
+							0
+						);
+						gesamt += 2;
+						while (res != -1 && gesamt % 10 == 0 && cm_GetCommandStatus(res) == 0) {
+							cm_StepCommandQueue();
 						}
-						favor_zeiger += sizeof(ENTITY_RECORD);
-					} while ((int) favor_zeiger < ENTITY_SLOTS_END_ID);
+					}
 				}
 			}
-			outer++;
-			entity_zeiger += sizeof(ENTITY_RECORD);
-		} while ((int) entity_zeiger < ENTITY_SLOTS_END_ID - (int) sizeof(ENTITY_RECORD));
+		}
 	}
 }

@@ -275,7 +275,7 @@ char d3_ProjectObjectToSupermap(void* obj, void* smap)
 			vertex_c = 2 [face];
 			vertex_b = face[1];
 			d3_CalculateTriangleNormal((void*) vertex_a, (void*) vertex_b, (void*) vertex_c, invScale);
-			if (fabs(invScale[1]) < 0.05 && ((((unsigned char*) obj)[0x212] & 0x40) == 0)) {
+			if (fabs(invScale[1]) < 0.05f && ((((unsigned char*) obj)[0x212] & 0x40) == 0)) {
 				((D3_FACE_FLAGS*) face)[0x24].upright = 1;
 				((D3_FACE_FLAGS*) face)[0x24].visible = 1;
 			}

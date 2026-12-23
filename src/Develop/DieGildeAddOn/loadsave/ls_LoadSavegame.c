@@ -109,8 +109,8 @@ int ls_LoadSavegame(char* savegamePath)
 		ls_ReadVfsDataChecked(&g_6f1bcc, 4, 1, stream);
 	}
 	ls_ReadVfsDataChecked(&g_f89580, 0x18, 1, stream);
-	g_75e134 = g_770ae4;
 	g_75e130 = g_770ae0;
+	g_75e134 = g_770ae4;
 	g_75e138 = g_770ae8;
 	g_75e13c = g_770aec;
 	if ((g_76f924 & 2) == 0) {

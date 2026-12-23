@@ -51,9 +51,9 @@ int d2_UpdateWindowDrag(char* w)
 	}
 	else if (g_14673a8 == 0) {
 		if (d2_GoldWindowDragActive != 0) {
+			io_GoldMouseRightBound = d2_GoldDragSavedMouseRightBound;
 			io_GoldMouseBottomBound = d2_GoldDragSavedMouseBottomBound;
 			io_GoldMouseLeftBound = d2_GoldDragSavedMouseLeftBound;
-			io_GoldMouseRightBound = d2_GoldDragSavedMouseRightBound;
 			d2_GoldDragStartCursorX = 0;
 			d2_GoldDragStartCursorY = 0;
 			io_GoldMouseTopBound = d2_GoldDragSavedMouseTopBound;

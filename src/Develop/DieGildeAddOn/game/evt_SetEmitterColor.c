@@ -8,7 +8,11 @@ int evt_SetEmitterColor(char** a, char* r, char* g, char* b, char* al)
 
 	e = *a;
 	if (!m_is_tracked(e)) {
-		evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "invalid object");
+		evt_LogScriptError(
+			evt_CurrentScript,
+			*(int*) (evt_CurrentScript + 0x118),
+			"SetEmitterColor: invalid handle..."
+		);
 		return 0;
 	}
 	e[0xca] = *r;

@@ -35,7 +35,7 @@ typedef struct {
 } Cfg;
 
 extern VECTOR3 d3_SceneLightingVec;
-VECTOR3 d3_SceneAmbientColor = {200.0f};
+VECTOR3 d3_SceneAmbientColor = {200.0f, 200.0f, 200.0f};
 extern Pal_1041d20 d3_ActiveFogPalette[6];
 extern char* d3_MegaCamera;
 extern char* d3_SideViewCamera;

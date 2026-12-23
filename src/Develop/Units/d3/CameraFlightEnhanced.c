@@ -35,7 +35,11 @@ int CameraFlightEnhanced(
 			*waypoint_name_5,
 			*waypoint_name_6
 		)) {
-		evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "call failed");
+		evt_LogScriptError(
+			evt_CurrentScript,
+			*(int*) (evt_CurrentScript + 0x118),
+			"CameraFlight(): Could not find one or few dummies"
+		);
 	}
 	return 1;
 }

@@ -76,10 +76,10 @@ int ch_CreateMesh(char* model, char* resource, float* position)
 		return 0;
 	}
 	strcpy(name, resource);
-	part = strchr(name, '_');
+	part = strrchr(name, '_');
 	if (part != NULL) {
 		part++;
-		end = strchr(part, '_');
+		end = strrchr(part, '_');
 		if (end != NULL) {
 			*end = 0;
 		}

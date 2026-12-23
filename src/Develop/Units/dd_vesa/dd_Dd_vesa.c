@@ -1248,6 +1248,8 @@ char dd_LockDrawingBuffer(void)
 /* ADDRESS: GOLDDE 0x0041df80 */
 char dd_LockDrawingBufferWithWait(void)
 {
+	void* buffer;
+
 	switch (g_14635ac) {
 	case 2:
 	case 4:
@@ -1256,24 +1258,26 @@ char dd_LockDrawingBufferWithWait(void)
 		g_14661a0 = g_1463598;
 		return 1;
 	case 0:
-		break;
+		buffer = g_14635a0;
+		if (buffer == 0) {
+			g_1463590 = g_1463584;
+			g_1463588 = g_1464fac;
+			g_14661a0 = g_1463598;
+		}
+		else {
+			g_1463590 = buffer;
+			g_1463588 = -g_1464fac;
+			g_14661a0 = -g_1463598;
+		}
+		return 1;
 	case 1:
 	case 3:
-		g_1463590 = d3_LockSurface((void*) g_631208, 0);
-		return g_1463590 != 0;
+		buffer = d3_LockSurface((void*) g_631208, 0);
+		g_1463590 = buffer;
+		return buffer != 0;
 	default:
 		return 0;
 	}
-	if (g_14635a0 == 0) {
-		g_1463588 = g_1464fac;
-		g_1463590 = g_1463584;
-		g_14661a0 = g_1463598;
-		return 1;
-	}
-	g_1463590 = g_14635a0;
-	g_1463588 = -g_1464fac;
-	g_14661a0 = -g_1463598;
-	return 1;
 }
 
 /* Inferred name: releases the active drawing buffer for valid display modes. */

@@ -18,7 +18,6 @@ void d3_BuildViewMatrix(char* source, char* view, int flags, float* out);
 void d3_TransformMorphNormalsToView(char* object, char* mesh, char* morph_frame)
 {
 	D3_LIT_VERTEX* vertex;
-	unsigned char* packed;
 	float x;
 	float y;
 	float z;
@@ -32,10 +31,9 @@ void d3_TransformMorphNormalsToView(char* object, char* mesh, char* morph_frame)
 	d3_BuildViewMatrix(object, (object[0x210] & 0x80) ? 0 : d3_ActiveCamera, 1, m);
 	vertex = *(D3_LIT_VERTEX**) mesh;
 	for (i = 0; i < *(int*) (mesh + 8); i++) {
-		packed = &(*(unsigned char**) (morph_frame + 0xb8))[3 * i];
-		x = (packed[0] - 128.0f) * (1.0f / 127.5f);
-		y = (packed[1] - 128.0f) * (1.0f / 127.5f);
-		z = (packed[2] - 128.0f) * (1.0f / 127.5f);
+		x = ((*(unsigned char**) (morph_frame + 0xb8))[3 * i] - 128.0f) * (1.0f / 127.5f);
+		y = ((*(unsigned char**) (morph_frame + 0xb8))[3 * i + 1] - 128.0f) * (1.0f / 127.5f);
+		z = ((*(unsigned char**) (morph_frame + 0xb8))[3 * i + 2] - 128.0f) * (1.0f / 127.5f);
 		vertex->nx = x * m[0] + y * m[4] + z * m[8];
 		vertex->ny = x * m[1] + y * m[5] + z * m[9];
 		vertex->nz = x * m[2] + y * m[6] + z * m[10];

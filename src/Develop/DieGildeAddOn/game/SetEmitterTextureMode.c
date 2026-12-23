@@ -28,7 +28,11 @@ int SetEmitterTextureMode(char** objectRef, unsigned char* textureMode)
 
 	emitter = *objectRef;
 	if (!m_is_tracked(emitter)) {
-		evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "invalid object");
+		evt_LogScriptError(
+			evt_CurrentScript,
+			*(int*) (evt_CurrentScript + 0x118),
+			"SetEmitterTextureMode: invalid handle..."
+		);
 		return 0;
 	}
 	((EMITTER_MODE_FLAGS*) (emitter + TEXTURE_MODE_BITS))->textureMode = *textureMode;

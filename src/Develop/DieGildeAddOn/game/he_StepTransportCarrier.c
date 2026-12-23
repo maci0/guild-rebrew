@@ -102,7 +102,7 @@ void he_StepTransportCarrier(char* e)
 					c->entity_id.s32,
 					-1,
 					0,
-					"_NACHRICHTEN_HS_60"
+					"_NACHRICHTEN_HS_59"
 				);
 			}
 		}
@@ -128,7 +128,7 @@ void he_StepTransportCarrier(char* e)
 					c->entity_id.s32,
 					-1,
 					0,
-					"_NACHRICHTEN_HS_59"
+					"_NACHRICHTEN_HS_60"
 				);
 			}
 		}

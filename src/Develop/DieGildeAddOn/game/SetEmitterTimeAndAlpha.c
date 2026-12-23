@@ -21,7 +21,11 @@ int SetEmitterTimeAndAlpha(char** objectRef, int* positionX, int* positionY, int
 
 	emitter = *objectRef;
 	if (!m_is_tracked(emitter)) {
-		evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "invalid object");
+		evt_LogScriptError(
+			evt_CurrentScript,
+			*(int*) (evt_CurrentScript + 0x118),
+			"SetEmitterTimeAndAlpha: invalid handle..."
+		);
 		return 0;
 	}
 	((EMITTER_TIME_ALPHA*) emitter)->positionX = *positionX;

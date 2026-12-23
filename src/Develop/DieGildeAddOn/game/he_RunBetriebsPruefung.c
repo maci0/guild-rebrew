@@ -72,7 +72,15 @@ void he_RunBetriebsPruefung(char* event)
 		((void (*)(char* e, int a, int id, char* rec))
 			 he_AssignActionSlot)((char*) e, 0, record->entity_index.u16, event);
 		cm_SendCancelCharacterActions(record->entity_id.s32);
-		ch_StartMovement(record->entity_id.s32, e->entity_id.s32, -1, 0, 1, "BetriebsPr");
+		ch_StartMovement(
+			record->entity_id.s32,
+			e->entity_id.s32,
+			-1,
+			0,
+			1,
+			"BetriebsPr\xfc"
+			"fung"
+		);
 		*(pos14_7f4c00*) (event + 0x52) = *(pos14_7f4c00*) &gm_GameTime;
 		gm_AddTime((int*) (event + 0x52), 0, 10, 0);
 		((HE_ACTION_RECORD*) event)->action_state = 1;
@@ -133,7 +141,8 @@ void he_RunBetriebsPruefung(char* event)
 			((HE_ACTION_RECORD*) event)->f_b8,
 			0,
 			0,
-			"BetriebsPr"
+			"BetriebsPr\xfc"
+			"fung"
 		);
 		he_FreeAction(event);
 		return;

@@ -88,7 +88,7 @@ int cut_UpdateActiveBombs(void)
 				v[5] = 0.0f;
 				v[6] = 38.0f;
 				*(int*) &v[7] = e;
-				sb_PlayVoice(cut_BombSampleBank, "kampf/bauch_greifen", 1, 0x3f, 0x7f, e, e);
+				sb_PlayVoice(cut_BombSampleBank, "Explosion_s", 1, 0x3f, 0x7f, e, e);
 				obj = *p;
 				v[0] = *(float*) (obj + 0x4c);
 				v[1] = *(float*) (obj + 0x50);
@@ -138,7 +138,7 @@ int cut_UpdateActiveBombs(void)
 									d3_ScheduleActionTimer((char*) *q, t, 2);
 								}
 								if (!cut_HandleUnitDefeat((char*) e)) {
-									ch_QueuePlayAnimation((char*) m, "Explosion_s", 1);
+									ch_QueuePlayAnimation((char*) m, "kampf/bauch_greifen", 1);
 								}
 							}
 						}

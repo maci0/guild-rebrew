@@ -91,7 +91,7 @@ int d2_ShowTabbedSelectionDialog(void* ent, char* name, int tab, int callback)
 			}
 		}
 	}
-	h = d2_LoadForm(0, 0, "panel\\geb_liste");
+	h = d2_LoadForm(0, 0, "special\\amt3");
 	d2_CenterDialogWindows(h);
 	d2_SetForm(h, 2);
 	win = d2_CurrentWindowId;

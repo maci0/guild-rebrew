@@ -77,9 +77,9 @@ void d2_InitHudPanels(int resource_id)
 		d2_GoldGroundplanElements[i] = -1;
 	}
 
+	d2_GoldDirtyMinX = d3_GoldViewportRight;
 	d2_GoldDirtyMaxX = d3_GoldViewportLeft;
 	d2_GoldDirtyMaxY = d3_GoldViewportTop;
-	d2_GoldDirtyMinX = d3_GoldViewportRight;
 
 	for (i = 0; i < 16; i++) {
 		surface_description[i] = 0;

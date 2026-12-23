@@ -1,5 +1,7 @@
 #include "Develop/Units/d3/d3_object.h"
 
+#include <stdlib.h>
+
 extern float g_fc5338;
 
 typedef struct D3_MIRROR_PLANE {
@@ -72,15 +74,15 @@ unsigned char d3_IsMirroredObjectVisible(char* object, char* context)
 	}
 	plane = (D3_MIRROR_PLANE*) (context + 0x18);
 	for (i = 0; i < 8; i++, box++) {
-		offset = (plane->x * box->x + box->y * plane->y + plane->z * box->z - plane->distance) * -2.0f;
+		offset = (plane->x * box->x + plane->y * box->y + (box->z) * plane->z - plane->distance) * -2.0f;
 		corners[i].x = offset * plane->x + box->x;
 		corners[i].y = offset * plane->y + box->y;
 		corners[i].z = offset * plane->z + box->z;
 	}
 	for (i = 0; i < clip->count; i++) {
 		for (k = 0; k < 8; k++) {
-			if (clip->planes[i].y * corners[k].y + corners[k].x * clip->planes[i].x +
-					corners[k].z * clip->planes[i].z >=
+			if (clip->planes[i].x * corners[k].x + clip->planes[i].y * corners[k].y +
+					(corners[k].z) * clip->planes[i].z >=
 				clip->planes[i].distance) {
 				break;
 			}
@@ -90,8 +92,8 @@ unsigned char d3_IsMirroredObjectVisible(char* object, char* context)
 		}
 	}
 	for (i = 0; i < 8; i++) {
-		d3_FrameMinDepth = corners[i].z > d3_FrameMinDepth ? d3_FrameMinDepth : corners[i].z;
-		g_fc5338 = corners[i].z < g_fc5338 ? g_fc5338 : corners[i].z;
+		d3_FrameMinDepth = min(d3_FrameMinDepth, corners[i].z);
+		g_fc5338 = max(g_fc5338, corners[i].z);
 	}
 	return 1;
 }

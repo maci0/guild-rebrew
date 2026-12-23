@@ -21,7 +21,7 @@ int ch_DeclareAction(int idx, int handler, unsigned char kind, const char* name,
 		return 0;
 	}
 	if (ch_ActionDefinitions[idx].handler != 0) {
-		ReportMessage("slot already in use");
+		ReportMessage("ch_DeclareAction:Function already declared!");
 		return 0;
 	}
 	ch_ActionDefinitions[idx].handler = handler;

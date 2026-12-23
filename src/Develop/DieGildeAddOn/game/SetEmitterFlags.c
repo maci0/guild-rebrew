@@ -26,7 +26,11 @@ int SetEmitterFlags(
 
 	emitter = *objectRef;
 	if (!m_is_tracked(emitter)) {
-		evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "invalid object");
+		evt_LogScriptError(
+			evt_CurrentScript,
+			*(int*) (evt_CurrentScript + 0x118),
+			"SetEmitterFlags: invalid handle..."
+		);
 		return 0;
 	}
 	*(float*) (emitter + 0xb4) = *scalePercent * 0.01f;

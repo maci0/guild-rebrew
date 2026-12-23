@@ -38,10 +38,10 @@ D3SM* d3sm_CreateMap(int src, int n, int flag)
 			d3sm_Rebuild(sm, src);
 		}
 		if (n < 0) {
-			OutputDebugStringA("d3sm_Create(shadow)");
+			OutputDebugStringA("d3sm_Create(shadow)\n");
 		}
 		else {
-			OutputDebugStringA("d3sm_Create");
+			OutputDebugStringA("d3sm_Create\n");
 		}
 	}
 	return sm;

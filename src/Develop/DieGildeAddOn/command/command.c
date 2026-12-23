@@ -2051,6 +2051,7 @@ int cm_ChkCutsceneReady();
 /* clang-format on */
 #endif
 
+#if defined(REBREW_SERVER)
 int (*cm_CommandDispatchTable[106])(unsigned char* pkt, int param) = {
 	(int (*)(unsigned char*, int)) cm_ChkCommandType,
 	(int (*)(unsigned char*, int)) cm_MarkAndReturn,
@@ -2085,11 +2086,7 @@ int (*cm_CommandDispatchTable[106])(unsigned char* pkt, int param) = {
 	(int (*)(unsigned char*, int)) cm_ChainNoop,
 	(int (*)(unsigned char*, int)) cm_ChainNoop,
 	(int (*)(unsigned char*, int)) cm_ExSysMessage,
-#if defined(REBREW_SERVER) || defined(REBREW_GOLD)
 	(int (*)(unsigned char*, int)) cm_ExKillSpieler,
-#else
-	(int (*)(unsigned char*, int)) cm_ExRemoveSpieler,
-#endif
 	(int (*)(unsigned char*, int)) cm_ExAddStraftat,
 	(int (*)(unsigned char*, int)) cm_ChainNoop,
 	(int (*)(unsigned char*, int)) cm_ChainNoop,
@@ -2272,6 +2269,325 @@ dispatch_fn cm_CommandChainHandlerTable[106] = {
 	(dispatch_fn) cm_ChainNoop,
 	(dispatch_fn) cm_ChainNoop,
 };
+#else
+/* The client runs its own handler for each packet. */
+int ahm_DispatchCommand();
+int cm_AllocateLoadBuffer();
+int cm_AppendLoadChunk();
+int cm_ApplyFieldDeltaPacket();
+int cm_ChkClientElectionOrTrade();
+int cm_ChkClientSellObjekt();
+int cm_ChkGraveyardTransfer();
+int cm_ChkOfficeCandidateGold();
+int cm_ClientExAllocAlchemist();
+int cm_ClientExChangeFloat();
+int cm_ClientExElectionOrTrade();
+int cm_ClientExEmployWorker();
+int cm_ClientExExecuteOffice();
+int cm_ClientExJoinLeaveElection();
+int cm_ClientExMoveCredits();
+int cm_CreateGebaeude();
+int cm_DispatchGraveyardCommand();
+int cm_ExAddCutsceneParticipant();
+int cm_ExAdjustResourceSlots();
+int cm_ExAdvanceGameTick();
+int cm_ExAllocObjektCmd();
+int cm_ExAssignResidence();
+int cm_ExBlockCharacter();
+int cm_ExBroadcastChatMessage();
+int cm_ExCancelCharacterActions();
+int cm_ExChangePlayerHe();
+int cm_ExChrGotoBuilding();
+int cm_ExChrGotoSceneObject();
+int cm_ExChrWalkToDummy();
+int cm_ExClearEvidenceLink();
+int cm_ExClearObjektResources();
+int cm_ExClearStorageSlot();
+int cm_ExCreateAction0x38();
+int cm_ExCreateCutsceneCharAction();
+int cm_ExCreateCutsceneEntry();
+int cm_ExCreateEvent();
+int cm_ExDestroyEntityCharacter();
+int cm_ExDisasterCommand();
+int cm_ExDispatchCutsceneAction();
+int cm_ExDispatchSlotNCt();
+int cm_ExExitToFrameLoop();
+int cm_ExExitToMainFrame();
+int cm_ExFreeEntity();
+int cm_ExGebUpgrade();
+int cm_ExLinkEvidence();
+int cm_ExMarktSlotDelta();
+int cm_ExModifyEntityFieldBits();
+int cm_ExModifyEntityLevel();
+int cm_ExPlayCharacterAnimation();
+int cm_ExReduceLifespan();
+int cm_ExRemoveCutsceneParticipant();
+int cm_ExRemoveStraftat();
+int cm_ExReplaceCharacterModel();
+int cm_ExSendCutCommand51();
+int cm_ExSendCutInfo();
+int cm_ExSetCutsceneState();
+int cm_ExSetEntityLevel();
+int cm_ExSetEntityRoute();
+int cm_ExSetLaw();
+int cm_ExSetMarktSlot();
+int cm_ExSpawnBuildingCharacter();
+int cm_ExStopEntityScript();
+int cm_ExSwapEntityModel();
+int cm_ExTransferCurrency();
+int cm_ExUpdateBuildingSmoke();
+int cm_ExUpdateCharacterSubRecord();
+int cm_ExUpdateCityEconomy();
+int cm_ExUpdateCutsceneEntitySlot();
+int cm_ExUpdateRelationMatrix();
+int cm_ExUpdateResidenceDecor();
+int cm_ExUpdateStraftatState();
+int cm_ExUpdateWarEvent();
+int cm_ExUpgradeBuilding();
+int cm_ExUseGate();
+int cm_ExWalkToDummyAction();
+int cm_OrCommandFlags();
+int cm_SetCharacterPosition();
+int cm_ValidateAttributeDelta();
+int cm_ValidateOfficeCandidateCmd();
+int cut_RemoveCutsceneCommand();
+int lb_DispatchLobbyCommand();
+int plt_ExecutePlantSlotCommand();
+
+int (*cm_CommandDispatchTable[106])(unsigned char* pkt, int param) = {
+	(int (*)(unsigned char*, int)) cm_ChkCommandType,
+	(int (*)(unsigned char*, int)) cm_MarkAndReturn,
+	(int (*)(unsigned char*, int)) cm_RejectCommand,
+	(int (*)(unsigned char*, int)) cm_ChkCommandType,
+	(int (*)(unsigned char*, int)) cm_OrCommandFlags,
+	(int (*)(unsigned char*, int)) cm_ChkCommandType,
+	(int (*)(unsigned char*, int)) cm_ChkCommandType,
+	(int (*)(unsigned char*, int)) cm_ChkCommandType,
+	(int (*)(unsigned char*, int)) cm_AllocateLoadBuffer,
+	(int (*)(unsigned char*, int)) cm_AppendLoadChunk,
+	(int (*)(unsigned char*, int)) cm_CreateGebaeude,
+	(int (*)(unsigned char*, int)) cm_ExAllocSpieler,
+	(int (*)(unsigned char*, int)) cm_ExAllocClientSpieler,
+	(int (*)(unsigned char*, int)) cm_ExChangePlayerIdentity,
+	(int (*)(unsigned char*, int)) cm_ExFreeEntity,
+	(int (*)(unsigned char*, int)) cm_ClientExMoveCredits,
+	(int (*)(unsigned char*, int)) cm_ExTransferCurrency,
+	(int (*)(unsigned char*, int)) cm_ExSellObjekt,
+	(int (*)(unsigned char*, int)) cm_ExProdObjekt,
+	(int (*)(unsigned char*, int)) cm_ExMoveObjekt,
+	(int (*)(unsigned char*, int)) cm_ExClearStorageSlot,
+	(int (*)(unsigned char*, int)) cm_ExAllocObjektCmd,
+	(int (*)(unsigned char*, int)) cm_ApplyFieldDeltaPacket,
+	(int (*)(unsigned char*, int)) cm_ExSetAttribute,
+	(int (*)(unsigned char*, int)) cm_ExChangeDesire,
+	(int (*)(unsigned char*, int)) cm_ExModifyEntityFieldBits,
+	(int (*)(unsigned char*, int)) cm_ClientExChangeFloat,
+	(int (*)(unsigned char*, int)) cm_ExUpdateRelationMatrix,
+	(int (*)(unsigned char*, int)) cm_ExCreateEvent,
+	(int (*)(unsigned char*, int)) cm_ExSetHE,
+	(int (*)(unsigned char*, int)) cm_ExAdvanceGameTick,
+#if defined(REBREW_GOLD)
+	(int (*)(unsigned char*, int)) cm_ExExitToFrameLoop,
+#else
+	(int (*)(unsigned char*, int)) cm_ExExitToMainFrame,
+#endif
+	(int (*)(unsigned char*, int)) cm_ExSysMessage,
+	(int (*)(unsigned char*, int)) cm_ExRemoveSpieler,
+	(int (*)(unsigned char*, int)) cm_ExAddStraftat,
+	(int (*)(unsigned char*, int)) cm_ExRemoveStraftat,
+	(int (*)(unsigned char*, int)) cm_ExLinkEvidence,
+	(int (*)(unsigned char*, int)) cm_ExClearEvidenceLink,
+	(int (*)(unsigned char*, int)) cm_ExSendCutInfo,
+	(int (*)(unsigned char*, int)) cm_ExAllocCutscene,
+	(int (*)(unsigned char*, int)) cm_ExCreateCutsceneEntry,
+	(int (*)(unsigned char*, int)) cm_ExAddCutsceneParticipant,
+	(int (*)(unsigned char*, int)) cm_ExRemoveCutsceneParticipant,
+	(int (*)(unsigned char*, int)) cm_ExRemoveLinkedObject,
+	(int (*)(unsigned char*, int)) plt_ExecutePlantSlotCommand,
+	(int (*)(unsigned char*, int)) cm_ExAllocThemaPredigt,
+	(int (*)(unsigned char*, int)) cm_ExWalkToDummyAction,
+	(int (*)(unsigned char*, int)) cm_ExChrWalkToDummy,
+	(int (*)(unsigned char*, int)) cm_ExChrGotoSceneObject,
+	(int (*)(unsigned char*, int)) cm_ExCancelCharacterActions,
+	(int (*)(unsigned char*, int)) cm_SetCharacterPosition,
+	(int (*)(unsigned char*, int)) cm_ExCreateAction0x38,
+	(int (*)(unsigned char*, int)) cm_ExSpawnBuildingCharacter,
+	(int (*)(unsigned char*, int)) cm_ExChrGotoBuilding,
+	(int (*)(unsigned char*, int)) cm_ExUseGate,
+	(int (*)(unsigned char*, int)) cm_ExPlayCharacterAnimation,
+	(int (*)(unsigned char*, int)) cm_ExSetGebBesitzer,
+	(int (*)(unsigned char*, int)) cm_ExAssignResidence,
+#if defined(REBREW_GOLD)
+	(int (*)(unsigned char*, int)) cm_ExUpgradeBuilding,
+#else
+	(int (*)(unsigned char*, int)) cm_ExGebUpgrade,
+#endif
+	(int (*)(unsigned char*, int)) cm_ExDestroyBuilding,
+	(int (*)(unsigned char*, int)) cm_ExUpdateStraftatState,
+	(int (*)(unsigned char*, int)) cm_ClientExEmployWorker,
+#if defined(REBREW_GOLD)
+	(int (*)(unsigned char*, int)) cm_ExReplaceCharacterModel,
+#else
+	(int (*)(unsigned char*, int)) cm_ExSwapEntityModel,
+#endif
+	(int (*)(unsigned char*, int)) cm_ExSetMarktSlot,
+	(int (*)(unsigned char*, int)) cm_ExMarktSlotDelta,
+	(int (*)(unsigned char*, int)) cm_ExUpdateCityEconomy,
+	(int (*)(unsigned char*, int)) cm_ExUpdateBuildingSmoke,
+	(int (*)(unsigned char*, int)) cm_ExUpdateResidenceDecor,
+	(int (*)(unsigned char*, int)) cm_ExAssignOffice,
+	(int (*)(unsigned char*, int)) cm_ClientExExecuteOffice,
+	(int (*)(unsigned char*, int)) cm_ExSetLaw,
+	(int (*)(unsigned char*, int)) cm_ExChangePlayerHe,
+	(int (*)(unsigned char*, int)) cm_ExSetEntityLevel,
+	(int (*)(unsigned char*, int)) cm_ExAllocCharacter,
+	(int (*)(unsigned char*, int)) cm_ExKillTransporter,
+	(int (*)(unsigned char*, int)) cm_ExBroadcastChatMessage,
+	(int (*)(unsigned char*, int)) cm_ExCreateGeb,
+	(int (*)(unsigned char*, int)) cm_ExStopEntityScript,
+	(int (*)(unsigned char*, int)) cm_ExCreateCutsceneCharAction,
+	(int (*)(unsigned char*, int)) cm_ExUpdateCharacterSubRecord,
+	(int (*)(unsigned char*, int)) cm_ExUpdateCutsceneEntitySlot,
+	(int (*)(unsigned char*, int)) cm_ExSendCutCommand51,
+	(int (*)(unsigned char*, int)) cm_ExReduceLifespan,
+	(int (*)(unsigned char*, int)) cm_ClientExElectionOrTrade,
+	(int (*)(unsigned char*, int)) cm_ClientExJoinLeaveElection,
+	(int (*)(unsigned char*, int)) cm_ExDispatchCutsceneAction,
+	(int (*)(unsigned char*, int)) cm_ExDisasterCommand,
+	(int (*)(unsigned char*, int)) cm_ExDestroyEntityCharacter,
+	(int (*)(unsigned char*, int)) cut_RemoveCutsceneCommand,
+	(int (*)(unsigned char*, int)) cm_ExCutsceneReady,
+	(int (*)(unsigned char*, int)) cm_ExModifyHealth,
+	(int (*)(unsigned char*, int)) cm_ExBlockCharacter,
+	(int (*)(unsigned char*, int)) cm_ExSimCommand,
+	(int (*)(unsigned char*, int)) cm_ExModifyEntityLevel,
+	(int (*)(unsigned char*, int)) cm_ExUpdateWarEvent,
+	(int (*)(unsigned char*, int)) lb_DispatchLobbyCommand,
+	(int (*)(unsigned char*, int)) cm_DispatchGraveyardCommand,
+	(int (*)(unsigned char*, int)) cm_ChkGraveyardTransfer,
+	(int (*)(unsigned char*, int)) cm_ExAllocGraveyardWorker,
+	(int (*)(unsigned char*, int)) cm_ClientExAllocAlchemist,
+	(int (*)(unsigned char*, int)) ahm_DispatchCommand,
+	(int (*)(unsigned char*, int)) cm_ExSetCutsceneState,
+	(int (*)(unsigned char*, int)) cm_ExDispatchSlotNCt,
+	(int (*)(unsigned char*, int)) cm_ExAdjustResourceSlots,
+	(int (*)(unsigned char*, int)) cm_ExSetEntityRoute,
+	(int (*)(unsigned char*, int)) cm_ExClearObjektResources,
+};
+
+dispatch_fn cm_CommandChainHandlerTable[106] = {
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChkMoveCredits,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChkClientSellObjekt,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ValidateAttributeDelta,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChkChangeBits,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChkSetGebBesitzer,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+#if defined(REBREW_GOLD)
+	(dispatch_fn) cm_ChkOfficeCandidateGold,
+#else
+	(dispatch_fn) cm_ValidateOfficeCandidateCmd,
+#endif
+	(dispatch_fn) cm_ValidateGeneric,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChkClientElectionOrTrade,
+	(dispatch_fn) cm_ChkJoinLeaveElection,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChkCutsceneReady,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+	(dispatch_fn) cm_ChainNoop,
+};
+#endif
 
 typedef unsigned long DWORD;
 

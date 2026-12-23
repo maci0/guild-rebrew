@@ -41,7 +41,11 @@ int evt_SetEmitterTriggerOnce(char** emitterRef, unsigned char* triggerOnce)
 
 	emitter = *emitterRef;
 	if (!m_is_tracked(emitter)) {
-		evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "invalid object");
+		evt_LogScriptError(
+			evt_CurrentScript,
+			*(int*) (evt_CurrentScript + 0x118),
+			"SetEmitterTriggerOnce: invalid handle..."
+		);
 		return 0;
 	}
 	((EMITTER_MODE_FLAGS*) (emitter + 0xcc))->triggerOnce = *triggerOnce;

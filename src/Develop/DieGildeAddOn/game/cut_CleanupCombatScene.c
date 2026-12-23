@@ -2,7 +2,7 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/Units/Msx/msx.h"
 /* clang-format on */
-extern char g_9b8f44[];
+extern int d3_CombatFlagObjects[];
 extern char g_1043378[];
 extern char g_9b4bc4[];
 extern float d3_CameraPanSpeedScale;
@@ -56,7 +56,7 @@ void cut_CleanupCombatScene(int dlg)
 		sb_ReleaseSampleBank(*(int*) &cut_DefenderPainSampleBank);
 	}
 	for (i = 0; i < cut_CombatUnitCount; i++) {
-		d3_DestroyObject(*(int*) (((int) &g_9b8f44 + 0xefc) + i * 4));
+		d3_DestroyObject(d3_CombatFlagObjects[i]);
 	}
 	v = *(int*) ((int) &cut_CombatUnitCount + 0x4);
 	if (v) {
@@ -77,7 +77,7 @@ void cut_CleanupCombatScene(int dlg)
 			*q = 0;
 		}
 		q = (int*) ((char*) q + 0x21c);
-	} while ((int) q < (int) &g_9b8f44);
+	} while ((int) q < (int) &g_9b4bc4 + 32 * 0x21c);
 	v = d3_CurrentFloor;
 	*(float*) &d3_CameraPanSpeedScale = 1.0f;
 	if (v) {

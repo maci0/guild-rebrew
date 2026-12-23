@@ -4,18 +4,6 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* clang-format on */
 
-typedef struct {
-	char pad0[0x18];
-	int w;
-	int h;
-	char pad20[0x60];
-	int f80;
-	char pad84[0x270];
-} D2_ELEMENT_SCALE_SLOT;
-/* SIZE 0x2f4 */
-
-int d2_GetElementResourceSize(int, int*, int*);
-
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00475e70 */
 /* ADDRESS: GOLDDE 0x00475e80 */
@@ -49,6 +37,36 @@ void d2_SetElementScale(int id, int scale)
 	}
 }
 #else
+/* ADDRESS: GOLDTL 0x00472050 */
+/* ADDRESS: GOLDDETL 0x00465450 */
+int d2_GetElementResourceSize(int slot, int* w, int* h)
+{
+	D2_CONTROL_TL* s;
+	char* f;
+	char* g;
+
+	if (slot != -1) {
+		s = &((D2_CONTROL_TL*) d2_Controls)[slot];
+		if (s->kind == 1 || s->kind == 8 || s->kind == 5) {
+			f = d2_GetResourceData(s->value_008);
+			if (f) {
+				if (s->kind != 8 && s->kind != 5) {
+					*w = *(unsigned short*) (f + 6);
+					*h = *(unsigned short*) (f + 8);
+					return 1;
+				}
+				g = ((char**) *(char**) (f + 0x18))[s->value_088];
+				if (g) {
+					*w = *(unsigned short*) (g + 2);
+					*h = *(unsigned short*) (g + 6);
+				}
+				return 1;
+			}
+		}
+	}
+	return 0;
+}
+
 /* ADDRESS: GOLDTL 0x00472680 */
 /* ADDRESS: GOLDDETL 0x00465870 */
 void d2_SetElementScale(int id, int scale)

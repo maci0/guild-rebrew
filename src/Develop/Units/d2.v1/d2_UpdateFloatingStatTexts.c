@@ -51,7 +51,7 @@ void d2_UpdateFloatingStatTexts(void)
 				sprintf(buf, "%c-%i%c", 0x5e, d3_ActionTimers[i].ticks, 0x5f);
 			}
 			else {
-				sprintf(buf, "%i", d3_ActionTimers[i].ticks);
+				sprintf(buf, "-%i", d3_ActionTimers[i].ticks);
 			}
 			d3_ActionTimers[i].handle = d2_CreateShowTxtElement(px, ((float) py + d3_ActionTimers[i].speed), buf);
 		}

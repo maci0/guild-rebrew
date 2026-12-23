@@ -15,7 +15,11 @@ int LookAtObject(char** character, char** target_object)
 	float yaw_degrees;
 
 	if (*character == 0 || *target_object == 0) {
-		evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "invalid object");
+		evt_LogScriptError(
+			evt_CurrentScript,
+			*(int*) (evt_CurrentScript + 0x118),
+			"LookAtObject(): invalid dest- or targetobject"
+		);
 		return 1;
 	}
 	d3_TransformPoint(*target_object, *target_object + 0x4c, target_position);

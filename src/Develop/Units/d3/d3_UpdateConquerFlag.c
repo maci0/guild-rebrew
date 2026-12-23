@@ -49,7 +49,7 @@ void d3_UpdateConquerFlag(int* orderRecord)
 	info = d3_FindSceneObject(0, 0x40, 0, (char*) orderRecord + 0x10);
 	if (orderRecord[0] != -1) {
 		ent = (ENTITY_SLOT*) gm_LookupEntityRecordIn32SlotTable(orderRecord[0]);
-		*((unsigned char*) ent->character_instance.s32 + 0x8d) |= 4;
+		*(unsigned short*) (ent->character_instance.s32 + 0x8c) |= 0x400;
 		io_FormatTextBuffer(buf, 0x11b8, ent->entity_index.u16);
 		d2_ShowStatusBanner(buf);
 	}
@@ -70,10 +70,12 @@ void d3_UpdateConquerFlag(int* orderRecord)
 			if (mode != 0 && *(int*) ((char*) mode + 0x54) != 0 &&
 				(*((char*) mode + 2) == 5 || *((char*) mode + 2) == 6 || *((char*) mode + 2) == 7)) {
 				lod = mode->f_54 + 0x67;
-				if ((unsigned) lod >= 1) {
-					mode = (BUILDING_RECORD*) *(void**) (obj + 0x1cc);
-					SelectTextureSet(obj, (void*) mode, lod, 1);
-				}
+			}
+			else {
+				lod = 0;
+			}
+			if (lod != 0) {
+				SelectTextureSet(obj, *(void**) (obj + 0x1cc), lod, 1);
 			}
 			sprintf(obj, "CONQUER_FLAG");
 			*(int*) (obj + FLAG_OWNER_OFF) = 0;

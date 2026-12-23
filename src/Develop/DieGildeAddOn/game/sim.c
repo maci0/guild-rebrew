@@ -18,11 +18,32 @@
 extern unsigned char gm_EntityOccupationCode[1];
 extern int gm_RandomMod(unsigned short range);
 unsigned int gm_AllocSpieler(int p1, int p2, int p3, int p4, int p5, int p6, int p7, int p8);
-int gm_GetBuildingSlotLimits(int, int*);
 extern unsigned char g_slot_table[];
 /* Worker role byte in each entity slot. */
 #define SIM_WORKER_ROLE_IDS ((unsigned char*) g_slot_table + 0x165)
 unsigned short* gm_QueryEntities(int, int, ...);
+extern int plt_PairTable[][2];
+
+#if defined(REBREW_SERVER)
+int gm_GetBuildingSlotLimits(int, int*);
+#else
+/* Copies pair index of the table to out; returns 0 past its end. The clients
+ * have it in this file (gm_FindAvailableResidence is compiled with its body
+ * known), the servers in plant_pairs.c, their own object. */
+/* ADDRESS: GOLD 0x004f8890 */
+/* ADDRESS: GOLDDE 0x004f8890 */
+/* ADDRESS: GOLDDETL 0x004e6a60 */
+/* ADDRESS: GOLDTL 0x004fac80 */
+int gm_GetBuildingSlotLimits(int index, int* out)
+{
+	if (index >= 0x58) {
+		return 0;
+	}
+	*out = *(int*) ((int) plt_PairTable + index * 8);
+	*(int*) ((char*) out + 4) = *(int*) ((int) plt_PairTable + 4 + index * 8);
+	return 1;
+}
+#endif
 
 #if !defined(REBREW_SERVER)
 #if defined(REBREW_GOLD)
@@ -498,27 +519,21 @@ char* gm_FindAvailableResidence(int unused, int nearEntity)
 	char* list[0x10];
 	QUERY_LIMIT selected;
 	float near_position[4];
-	float building_position[3];
+	float building_position[4];
 	float bestd;
 	float distance;
-	int capacity;
-	int currentExtra;
-	int best_capacity;
+	int count;
 
 	best = 0;
 	bestd = 1e8f;
 	gm_GetBuildingSlotLimits(1, selected.word);
 	candidate_building = gm_StartFilteredEntitySearch(1, 5, 1);
 	if (candidate_building != 0) {
-		best_capacity = selected.word[0];
 		do {
-			{
-				QUERY_LIMIT current;
-				gm_GetBuildingSlotLimits(*(unsigned char*) candidate_building, current.word);
-				capacity = current.word[0];
-				currentExtra = current.word[1];
-			}
-			if ((unsigned short) *(unsigned char*) (candidate_building + 0x65) < (unsigned short) capacity &&
+			QUERY_LIMIT current;
+
+			gm_GetBuildingSlotLimits(*(unsigned char*) candidate_building, current.word);
+			if ((unsigned short) *(unsigned char*) (candidate_building + 0x65) < (unsigned short) current.word[0] &&
 				(*(unsigned char*) (candidate_building + 0x5a) & 1) == 0) {
 				if (nearEntity != 0 && *(int*) (nearEntity + 0x61) != 0 && *(int*) (candidate_building + 0x61) != 0) {
 					d3_TransformPoint(
@@ -526,35 +541,27 @@ char* gm_FindAvailableResidence(int unused, int nearEntity)
 						*(int*) (candidate_building + 0x61) + 0x4c,
 						building_position
 					);
-					{
-						d3_TransformPoint(
-							*(int*) (nearEntity + 0x61),
-							*(int*) (nearEntity + 0x61) + 0x4c,
-							near_position
-						);
-						building_position[2] = building_position[2] - near_position[2];
-						building_position[0] = building_position[0] - near_position[0];
-						building_position[1] = building_position[1] - near_position[1];
-					}
+					d3_TransformPoint(*(int*) (nearEntity + 0x61), *(int*) (nearEntity + 0x61) + 0x4c, near_position);
+					building_position[0] -= near_position[0];
+					building_position[1] -= near_position[1];
+					building_position[2] -= near_position[2];
 					distance = sqrt(
 						building_position[0] * building_position[0] + building_position[1] * building_position[1] +
 						building_position[2] * building_position[2]
 					);
 					if (distance < bestd) {
 						best = candidate_building;
-						best_capacity = capacity;
-						selected.word[1] = currentExtra;
+						selected = current;
 						bestd = distance;
 					}
 				}
 				else if (best == 0) {
 					best = candidate_building;
-					best_capacity = capacity;
-					selected.word[1] = currentExtra;
+					selected = current;
 				}
 				else {
-					if ((float) *(unsigned char*) (candidate_building + 0x65) / (float) (capacity & 0xffff) <
-						(float) *(unsigned char*) (best + 0x65) / (float) (best_capacity & 0xffff)) {
+					if ((float) *(unsigned char*) (candidate_building + 0x65) / (float) (current.word[0] & 0xffff) <
+						(float) *(unsigned char*) (best + 0x65) / (float) (selected.word[0] & 0xffff)) {
 						best = candidate_building;
 					}
 				}
@@ -565,13 +572,13 @@ char* gm_FindAvailableResidence(int unused, int nearEntity)
 	if (best == 0) {
 		candidate_building = gm_StartFilteredEntitySearch(1, 5, 0x16);
 		memset(list, 0, sizeof(list));
-		capacity = 0;
-		while (candidate_building != 0 && (*(unsigned char*) (candidate_building + 0x5a) & 1) == 0 && capacity < 0x10) {
-			list[capacity] = candidate_building;
+		count = 0;
+		while (candidate_building != 0 && (*(unsigned char*) (candidate_building + 0x5a) & 1) == 0 && count < 0x10) {
+			list[count] = candidate_building;
 			candidate_building = gm_FindNextFilteredEntity();
-			capacity++;
+			count++;
 		}
-		return list[gm_RandomMod((unsigned short) capacity) & 0xffff];
+		return list[gm_RandomMod((unsigned short) count) & 0xffff];
 	}
 	return best;
 }

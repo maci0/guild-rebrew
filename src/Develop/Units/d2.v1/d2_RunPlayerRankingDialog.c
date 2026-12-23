@@ -1,7 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-#include <stdio.h>
-
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 
@@ -44,6 +42,7 @@ void d2_SetOverlayAnimation(int, int);
 void d2_CenterDialogWindows(int);
 void d2_SetForm(int, int);
 int io_AppendText(char*, ...);
+void io_FormatTextBuffer(void*, int, ...);
 int d2_AddElementToWindow(int, int, int, int);
 void d2_ShowCenteredText(char*, int, int, int, int);
 int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int win);
@@ -102,7 +101,7 @@ void d2_RunPlayerRankingDialog(void)
 		(*&((D2_CONTROL_TL*) d2_Controls)[h].value_05c) = 1;
 		(*&((D2_CONTROL_TL*) d2_Controls)[h].flags_1d0) = 3;
 		(*(House**) &((D2_CONTROL_TL*) d2_Controls)[h].associated_object) = &((House*) gm_EntitySlotTable)[list[i].id];
-		sprintf(text, s_6a9680, list[i].id);
+		io_FormatTextBuffer(text, (int) s_6a9680, list[i].id);
 		d2_ShowCenteredText(text, 0x36, (count <= 4 ? 0x50 : 0x3a) * i + (count <= 4 ? 0x14 : 2) + 0x22, 0x12c, 0x56);
 		v = MIN(MAX(((House*) gm_EntitySlotTable)[list[i].id].f54 - 0x59a, 0), 7);
 		h = d2_AddWindowValueGauge(
@@ -116,7 +115,7 @@ void d2_RunPlayerRankingDialog(void)
 			d2_CurrentWindowId
 		);
 		d2_SetElementValue(h, 0, 0x64, fl);
-		sprintf(text, s_67d444, list[i].f20);
+		io_FormatTextBuffer(text, (int) s_67d444, list[i].f20);
 		d2_ShowCenteredText(text, 0x1f4, (count <= 4 ? 0x50 : 0x3a) * i + (count <= 4 ? 0x14 : 2), 0xc8, 0x55);
 	}
 	d2_DialogButtonAction = -1;

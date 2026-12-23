@@ -17,7 +17,7 @@ int SitDownAtOnce(char** character, char** animation_name)
 		return 0;
 	}
 	if (*character == 0) {
-		evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "invalid object");
+		evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "SitDown(): Invalid character");
 		return 1;
 	}
 	action = CreateAnimationEvent(*character, *animation_name);

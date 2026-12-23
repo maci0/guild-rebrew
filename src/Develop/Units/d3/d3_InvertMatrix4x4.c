@@ -21,7 +21,7 @@ void d3_InvertMatrix4x4(float* a, float* out)
 	u = a[7] * a[2] - a[3] * a[6];
 	determinant = first * a[0] - (a[1] * p - a[9] * s + a[13] * t) * a[4] + (a[1] * q - a[5] * s + a[13] * u) * a[8] -
 				  (a[1] * r - a[5] * t + a[9] * u) * a[12];
-	if (fabs(determinant) < 1.0e-7) {
+	if (fabs(determinant) < 1.0e-7f) {
 		d3_TransposeMatrix4x4((int*) a, (int*) out);
 		return;
 	}

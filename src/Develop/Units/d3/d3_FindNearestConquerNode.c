@@ -14,6 +14,15 @@ void d3_TransformPoint(char*, char*, float*);
 #else
 #define CONQUER_NODE_OWNER_OFF 0x204
 #endif
+#define CONQUER_NODE_OWNER(node) (*(char**) ((node) + CONQUER_NODE_OWNER_OFF))
+
+/* ADDRESS: GOLDTL 0x004cf0f0 */
+/* ADDRESS: GOLDDETL 0x004bc5d0 */
+/* ADDRESS: GOLDDE 0x004ce270 */
+int gm_EntitiesDifferByOwnerPtr(char* a, char* b)
+{
+	return *(int*) (a + 0x16c) != *(int*) (b + 0x16c);
+}
 
 /* ADDRESS: GOLDTL 0x004d36e0 */
 /* ADDRESS: GOLDDETL 0x004c09d0 */
@@ -24,7 +33,6 @@ char* d3_FindNearestConquerNode(char* e)
 	float pos[4];
 	char* res;
 	char* c;
-	char* parent;
 	float dx;
 	float dy;
 	float dz;
@@ -43,29 +51,25 @@ char* d3_FindNearestConquerNode(char* e)
 		dx = pos[0] - *(float*) (c + 0x4c);
 		dy = pos[1] - *(float*) (c + 0x50);
 		dz = pos[2] - *(float*) (c + 0x54);
-		parent = *(char**) (c + CONQUER_NODE_OWNER_OFF);
 		d = sqrt(dz * dz + dy * dy + dx * dx);
-		if (parent != 0) {
-			if (gm_EntitiesDifferByOwnerPtr(e, parent) != 0) {
-				d = d * 10.0;
-			}
-			else if (parent != 0) {
-				if (gm_EntitiesDifferByOwnerPtr(e, parent) != 0 || parent == e) {
-					if (parent != 0) {
-						d = d * dbl_25_0;
-					}
-				}
-				else {
-					d = d * dbl_15_0;
-				}
-			}
+		if (CONQUER_NODE_OWNER(c) != 0 && gm_EntitiesDifferByOwnerPtr(e, CONQUER_NODE_OWNER(c))) {
+			d = d * 10.0;
+		}
+		else if (
+			CONQUER_NODE_OWNER(c) != 0 && !gm_EntitiesDifferByOwnerPtr(e, CONQUER_NODE_OWNER(c)) &&
+			CONQUER_NODE_OWNER(c) != e
+		) {
+			d = d * dbl_15_0;
+		}
+		else if (CONQUER_NODE_OWNER(c) != 0) {
+			d = d * dbl_25_0;
 		}
 		if (d < best) {
 			best = d;
 			res = c;
 		}
 	}
-	if (*(char**) (res + CONQUER_NODE_OWNER_OFF) == e) {
+	if (CONQUER_NODE_OWNER(res) == e) {
 		res = 0;
 	}
 	return res;

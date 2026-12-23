@@ -10,11 +10,11 @@ extern DISPLAY_ADAPTER_INFO* d3_DisplayAdapterTable;
 /* ADDRESS: GOLDDETL 0x00418000 */
 void d3_RemoveDisplayAdapter(int idx)
 {
-	m_FreeTracked(d3_DisplayAdapterTable[idx].data);
-	d3_DisplayAdapterTable[idx].data = 0;
+	m_FreeTracked(d3_DisplayAdapterTable[idx].modes);
+	d3_DisplayAdapterTable[idx].modes = 0;
 	if (--d3_DisplayAdapterCount != 0) {
-		m_FreeTracked(d3_DisplayAdapterTable[idx].data);
-		d3_DisplayAdapterTable[idx].data = 0;
+		m_FreeTracked(d3_DisplayAdapterTable[idx].modes);
+		d3_DisplayAdapterTable[idx].modes = 0;
 		memmove(
 			&d3_DisplayAdapterTable[idx],
 			&d3_DisplayAdapterTable[idx + 1],

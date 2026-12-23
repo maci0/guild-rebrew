@@ -25,14 +25,9 @@ extern pos14_7f4c00 gm_GameTime;
 extern Player gm_EntitySlotTable[];
 extern unsigned char* lpGebaeudePROT;
 extern char str_empty[];
-extern float flt_100_0;
-extern float g_665370;
-extern float g_66430c;
-extern float g_6628ac;
-extern double dbl_25_0;
 
 int gm_RandomMod(unsigned short);
-double gm_RandomFloat01(void);
+float gm_RandomFloat01(void);
 void gm_AddTime(pos14_7f4c00*, int, int, int);
 int gm_GetBuildingTechEffect(char*, int, int);
 int gm_ApplyRandomDisease(char* entity, unsigned int* selectionOut, float* valueOut);
@@ -105,20 +100,22 @@ void RunSimKrankheiten(char* s)
 	do {
 		p = &gm_EntitySlotTable[idx];
 		if (he_IsEntityEligibleForIllness((unsigned short*) p) != 0) {
-			f = gm_RandomFloat01() * flt_100_0;
+			f = gm_RandomFloat01() * 100.0f;
 			home = gm_EntitySlotTable[idx].home;
 			y = 0.0f;
 			x = 0.0f;
 			if (home != 0) {
 				if (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) home].category == 2) {
-					x = (float) gm_GetBuildingTechEffect(home, 8, 1) * g_665370 * g_66430c;
+					x = (float) gm_GetBuildingTechEffect(home, 8, 1) * 0.0125f;
+					x *= 20.0f;
 				}
 				else {
-					x = (float) gm_GetBuildingTechEffect(home, 8, 1) * g_6628ac * g_66430c;
+					x = (float) gm_GetBuildingTechEffect(home, 8, 1) * 0.02f;
+					x *= 20.0f;
 				}
 			}
 			else {
-				y = dbl_25_0 - gm_RandomFloat01() * g_66430c * 0.5;
+				y = 25.0 - (gm_RandomFloat01() * 20.0f) / 2.0;
 			}
 			m = gm_HasActiveSpecialObject((char*) p, 0x2b3) != 0 ? y * 0.75f : y;
 			if (f < m - x) {

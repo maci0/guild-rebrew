@@ -54,7 +54,7 @@ void gm_MaintainNpcPopulation(void)
 		if (*(unsigned short*) e == 0xffff || !e[8] || e[2] != 3) {
 			goto cont2;
 		}
-		if (*(unsigned short*) (e + 10) < ((gm_RandomMod(4) & 0xffff) + 0x2c) && (float) active < 652.8f) {
+		if (*(unsigned short*) (e + 10) < ((gm_RandomMod(4) & 0xffff) + 0x2c) && (float) active < 0x300 * 0.85f) {
 			goto cont2;
 		}
 		if (!e[0x166] && !e[0x168] && !e[0x169] && gm_IsEntityOrphaned(e)) {
@@ -72,7 +72,7 @@ void gm_MaintainNpcPopulation(void)
 		if (*(unsigned short*) e == 0xffff || e[8] <= 1) {
 			goto cont3;
 		}
-		if ((float) active > 652.8f) {
+		if ((float) active > 0x300 * 0.85f) {
 			if (e[2] == 8) {
 				p = gm_LookupEntityRecordById(*(int*) (e + 0x60));
 				q = gm_LookupEntityRecordById(*(int*) (e + 0x64));
@@ -133,7 +133,7 @@ void gm_MaintainNpcPopulation(void)
 			cm_RequestTransferCurrencyNoKill(*(int*) (handle + 4), -1, g_773d75, val);
 		}
 	}
-	if (!((float) active > 652.8f)) {
+	if (!((float) active > 0x300 * 0.85f)) {
 		if (count < 30) {
 			val = (0x28 - count) / 2;
 		}

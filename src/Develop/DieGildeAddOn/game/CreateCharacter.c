@@ -15,7 +15,11 @@ char* CreateCharacter(char** resource, float* x, float* y, float* z)
 	position[2] = *z;
 	character = ch_CreateAtPosition(*resource, position);
 	if (character == 0) {
-		evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "object not created");
+		evt_LogScriptError(
+			evt_CurrentScript,
+			*(int*) (evt_CurrentScript + 0x118),
+			"CreateCharacter(): Could not load character"
+		);
 	}
 	else {
 		((CH_CHARACTER_RECORD*) character)->f_30 = *(int*) (evt_CurrentScript + 0x104);

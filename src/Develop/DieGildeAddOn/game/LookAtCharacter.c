@@ -17,7 +17,11 @@ int LookAtCharacter(char** character, char** target_character)
 	char* actor;
 
 	if (*character == 0 || *target_character == 0) {
-		evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "invalid object");
+		evt_LogScriptError(
+			evt_CurrentScript,
+			*(int*) (evt_CurrentScript + 0x118),
+			"LookAtCharacter(): invalid dest- or targetcharacter"
+		);
 		return 1;
 	}
 	yaw_radians = d3_ComputeYawToTarget(*(int*) (*character + 0x34), *(char**) (*target_character + 0x34) + 0x4c);

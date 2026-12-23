@@ -16,7 +16,11 @@ int PlayAnimation(char** character, char** name, int* param)
 		return 0;
 	}
 	if (*character == 0) {
-		evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "invalid object");
+		evt_LogScriptError(
+			evt_CurrentScript,
+			*(int*) (evt_CurrentScript + 0x118),
+			"PlayCharacterAni(): invalid character or dummy"
+		);
 		return 1;
 	}
 	ch_QueuePlayAnimation(*character, *name, *param);

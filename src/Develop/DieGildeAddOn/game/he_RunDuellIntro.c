@@ -104,7 +104,7 @@ void he_RunDuellIntro(char* o)
 			he_FreeAction(o);
 			return;
 		case 0:
-			d2_CreateActionPopupSlot(o, 0, 0, "_DUELL_INTRO_EVENT_DUELLANTEN_HS_00", 0x5ec);
+			d2_CreateActionPopupSlot(o, 0, 0, "Special\\Beleidigung", 0x5ec);
 			if (*(int*) (o + 0x74) != 0) {
 				if (gm_InWorldHud != 2) {
 					sb_PlayVoice(d3snd_SystemSampleBank, "NeueMessage_s_01", 1, 0x3f, 0x7f, 0, 0);

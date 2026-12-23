@@ -75,9 +75,9 @@ void txt_GenerateTextIndexHeader(void)
 			}
 			value = txt_FindLabelIndex(name);
 			if (value == -1) {
-				printf("Textlabel nicht gefunden: %s", name);
+				printf("Textlabel nicht gefunden: %s\n", name);
 			}
-			sprintf(tmp, "#define %s %i", name, value);
+			sprintf(tmp, "#define %s %i\n", name, value);
 			fputs(tmp, out);
 		}
 	}
@@ -112,9 +112,9 @@ void txt_GenerateTextIndexHeader(void)
 			}
 			value = txt_FindLabelIndex(name);
 			if (value == -1) {
-				printf("Textlabel nicht gefunden: %s", name);
+				printf("Textlabel nicht gefunden: %s\n", name);
 			}
-			sprintf(tmp, "#define %s %i", name, value);
+			sprintf(tmp, "#define %s %i\n", name, value);
 			fputs(tmp, out);
 		}
 	}

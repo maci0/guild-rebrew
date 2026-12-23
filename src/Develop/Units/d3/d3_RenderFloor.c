@@ -57,62 +57,54 @@ int d3_RenderFloor(void)
 		*(int*) 0xfbb880 = 0;
 		*(int*) 0xfbb884 = 0;
 		*(int*) 0xfbb888 = 0;
-		*(int*) 0xfbb868 = 0x3f800000;
-		*(int*) 0xfbb864 = 0x3f800000;
 		*(int*) 0xfbb860 = 0x3f800000;
+		*(int*) 0xfbb864 = 0x3f800000;
+		*(int*) 0xfbb868 = 0x3f800000;
 	}
 	else {
-		tmp2 = d3_SceneAmbientColor;
-		tmp = d3_SceneAmbientColorG;
 		*(int*) 0xfbbd20 = d3_SceneAmbientColor;
-		tmp2 = d3_SceneAmbientColorB;
 		*(int*) 0xfbbd24 = d3_SceneAmbientColorG;
-		tmp = *(int*) 0x633b1c;
 		*(int*) 0xfbbd28 = d3_SceneAmbientColorB;
-		tmp2 = *(int*) 0x633b20;
 		*(int*) 0xfbb880 = *(int*) 0x633b1c;
-		tmp = *(int*) 0x633b24;
 		*(int*) 0xfbb884 = *(int*) 0x633b20;
 		*(int*) 0xfbb888 = *(int*) 0x633b24;
-		tmp2 = *(int*) (edi + 0xd0);
 		*(int*) 0xfbb860 = *(int*) (edi + 0xd0);
-		tmp = *(int*) (edi + 0xd4);
 		*(int*) 0xfbb864 = *(int*) (edi + 0xd4);
 		*(int*) 0xfbb868 = *(int*) (edi + 0xd8);
 	}
 	f1 = *(float*) (edi + 0x90) - *(float*) (eax + 0x4c);
 	f2 = *(float*) (edi + 0x94) - *(float*) (eax + 0x50);
 	f3 = *(float*) (edi + 0x98) - *(float*) (eax + 0x54);
-	*(float*) 0xfbbd30 = f3 * *(float*) (eax + 0x1ac) + f2 * *(float*) (eax + 0x19c) + f1 * *(float*) (eax + 0x18c);
-	*(float*) 0xfbbd34 = f1 * *(float*) (eax + 0x190) + f3 * *(float*) (eax + 0x1b0) + f2 * *(float*) (eax + 0x1a0);
-	*(float*) 0xfbbd38 = f3 * *(float*) (eax + 0x1b4) + f2 * *(float*) (eax + 0x1a4) + f1 * *(float*) (eax + 0x194);
-	*(float*) 0xfc0d50 = *(float*) (edi + 0xa4) * *(float*) (eax + 0x19c) +
-						 *(float*) (edi + 0xa8) * *(float*) (eax + 0x1ac) +
-						 *(float*) (edi + 0xa0) * *(float*) (eax + 0x18c);
-	*(float*) 0xfc0d54 = *(float*) (edi + 0xa0) * *(float*) (eax + 0x190) +
-						 *(float*) (edi + 0xa4) * *(float*) (eax + 0x1a0) +
-						 *(float*) (edi + 0xa8) * *(float*) (eax + 0x1b0);
-	*(float*) 0xfc0d58 = *(float*) (edi + 0xa4) * *(float*) (eax + 0x1a4) +
-						 *(float*) (edi + 0xa8) * *(float*) (eax + 0x1b4) +
-						 *(float*) (edi + 0xa0) * *(float*) (eax + 0x194);
-	*(float*) 0xfbb8e0 = *(float*) (edi + 0xb4) * *(float*) (eax + 0x19c) +
-						 *(float*) (edi + 0xb8) * *(float*) (eax + 0x1ac) +
-						 *(float*) (edi + 0xb0) * *(float*) (eax + 0x18c);
-	*(float*) 0xfbb8e4 = *(float*) (edi + 0xb0) * *(float*) (eax + 0x190) +
-						 *(float*) (edi + 0xb4) * *(float*) (eax + 0x1a0) +
-						 *(float*) (edi + 0xb8) * *(float*) (eax + 0x1b0);
-	*(float*) 0xfbb8e8 = *(float*) (edi + 0xb4) * *(float*) (eax + 0x1a4) +
-						 *(float*) (edi + 0xb8) * *(float*) (eax + 0x1b4) +
-						 *(float*) (edi + 0xb0) * *(float*) (eax + 0x194);
-	*(float*) 0xfbbd00 = *(float*) (edi + 0xc4) * *(float*) (eax + 0x19c) +
-						 *(float*) (edi + 0xc8) * *(float*) (eax + 0x1ac) +
-						 *(float*) (edi + 0xc0) * *(float*) (eax + 0x18c);
-	*(float*) 0xfbbd04 = *(float*) (edi + 0xc0) * *(float*) (eax + 0x190) +
-						 *(float*) (edi + 0xc4) * *(float*) (eax + 0x1a0) +
-						 *(float*) (edi + 0xc8) * *(float*) (eax + 0x1b0);
-	*(float*) 0xfbbd08 = *(float*) (edi + 0xc4) * *(float*) (eax + 0x1a4) +
-						 *(float*) (edi + 0xc8) * *(float*) (eax + 0x1b4) +
-						 *(float*) (edi + 0xc0) * *(float*) (eax + 0x194);
+	d3_FloorOrigin[0] = f3 * *(float*) (eax + 0x1ac) + f2 * *(float*) (eax + 0x19c) + f1 * *(float*) (eax + 0x18c);
+	d3_FloorOrigin[1] = f1 * *(float*) (eax + 0x190) + f3 * *(float*) (eax + 0x1b0) + f2 * *(float*) (eax + 0x1a0);
+	d3_FloorOrigin[2] = f3 * *(float*) (eax + 0x1b4) + f2 * *(float*) (eax + 0x1a4) + f1 * *(float*) (eax + 0x194);
+	d3_FloorAxisX[0] = *(float*) (edi + 0xa4) * *(float*) (eax + 0x19c) +
+					   *(float*) (edi + 0xa8) * *(float*) (eax + 0x1ac) +
+					   *(float*) (edi + 0xa0) * *(float*) (eax + 0x18c);
+	d3_FloorAxisX[1] = *(float*) (edi + 0xa0) * *(float*) (eax + 0x190) +
+					   *(float*) (edi + 0xa4) * *(float*) (eax + 0x1a0) +
+					   *(float*) (edi + 0xa8) * *(float*) (eax + 0x1b0);
+	d3_FloorAxisX[2] = *(float*) (edi + 0xa4) * *(float*) (eax + 0x1a4) +
+					   *(float*) (edi + 0xa8) * *(float*) (eax + 0x1b4) +
+					   *(float*) (edi + 0xa0) * *(float*) (eax + 0x194);
+	d3_FloorAxisY[0] = *(float*) (edi + 0xb4) * *(float*) (eax + 0x19c) +
+					   *(float*) (edi + 0xb8) * *(float*) (eax + 0x1ac) +
+					   *(float*) (edi + 0xb0) * *(float*) (eax + 0x18c);
+	d3_FloorAxisY[1] = *(float*) (edi + 0xb0) * *(float*) (eax + 0x190) +
+					   *(float*) (edi + 0xb4) * *(float*) (eax + 0x1a0) +
+					   *(float*) (edi + 0xb8) * *(float*) (eax + 0x1b0);
+	d3_FloorAxisY[2] = *(float*) (edi + 0xb4) * *(float*) (eax + 0x1a4) +
+					   *(float*) (edi + 0xb8) * *(float*) (eax + 0x1b4) +
+					   *(float*) (edi + 0xb0) * *(float*) (eax + 0x194);
+	d3_FloorAxisZ[0] = *(float*) (edi + 0xc4) * *(float*) (eax + 0x19c) +
+					   *(float*) (edi + 0xc8) * *(float*) (eax + 0x1ac) +
+					   *(float*) (edi + 0xc0) * *(float*) (eax + 0x18c);
+	d3_FloorAxisZ[1] = *(float*) (edi + 0xc0) * *(float*) (eax + 0x190) +
+					   *(float*) (edi + 0xc4) * *(float*) (eax + 0x1a0) +
+					   *(float*) (edi + 0xc8) * *(float*) (eax + 0x1b0);
+	d3_FloorAxisZ[2] = *(float*) (edi + 0xc4) * *(float*) (eax + 0x1a4) +
+					   *(float*) (edi + 0xc8) * *(float*) (eax + 0x1b4) +
+					   *(float*) (edi + 0xc0) * *(float*) (eax + 0x194);
 	if ((((D3_FLOOR_GOLD*) edi)->renderFlags.c & 1) != 0) {
 		for (i = 0; i < 8; i++) {
 			for (j = 0; j < 8; j++) {
@@ -133,9 +125,9 @@ int d3_RenderFloor(void)
 					tmp2 = (unsigned char) (q[0] & 0x7f);
 					f2 = (float) tmp2;
 					f2 = f2 + f2;
-					*(float*) (q + 0) = f1 * *(float*) 0xfbbd00;
-					*(float*) (q + 4) = f1 * *(float*) 0xfbbd04;
-					*(float*) (q + 8) = f1 * *(float*) 0xfbbd08;
+					*(float*) (q + 0) = f1 * d3_FloorAxisZ[0];
+					*(float*) (q + 4) = f1 * d3_FloorAxisZ[1];
+					*(float*) (q + 8) = f1 * d3_FloorAxisZ[2];
 					if ((char) q[0] < 0) {
 						d3_FloatToInt(&tmp2, (f2 * *(float*) 0xfbb860 + *(float*) 0xfbb880) + *(float*) 0xfbbd20);
 						if (tmp2 > 255) {

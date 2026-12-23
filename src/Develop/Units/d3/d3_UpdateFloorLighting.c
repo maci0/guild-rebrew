@@ -50,14 +50,12 @@ void d3_UpdateFloorLighting(char* floor_data)
 	int c2;
 	int d1;
 	int d2;
-	int red;
-	int grn;
-	int blu;
 	int idx;
 	unsigned int texel;
 	unsigned int t;
 	int val;
-	float u[3];
+	float u[4];
+	float n[4];
 	float f27;
 	float grad;
 	float ka;
@@ -136,12 +134,10 @@ void d3_UpdateFloorLighting(char* floor_data)
 			if (w > 0) {
 				kaa = ka * ka;
 				rowOff = 0;
-				y = 1;
-				do {
-					curRow = (char*) ((y & (w - 1)) * w) + (int) lum;
-					prevRow = (char*) (((y - 2) & (w - 1)) * w) + (int) lum;
-					x = 0;
-					do {
+				for (y = 0; y < w; y++) {
+					curRow = (char*) (((y + 1) & (w - 1)) * w) + (int) lum;
+					prevRow = (char*) (((y - 1) & (w - 1)) * w) + (int) lum;
+					for (x = 0; x < w; x++) {
 						c1 = (unsigned char) lum[rowOff + ((x - 1) & (w - 1))];
 						c2 = (unsigned char) lum[rowOff + ((x + 1) & (w - 1))];
 						d1 = c2 - c1;
@@ -149,7 +145,10 @@ void d3_UpdateFloorLighting(char* floor_data)
 						s1 = (float) d1 * grad;
 						s2 = (float) d2 * kb;
 						nrm = flt_1_0 / (float) sqrt(s2 * s2 + s1 * s1 + kaa);
-						tot = u[0] * (nrm * s1) + u[1] * (ka * nrm) + u[2] * (nrm * s2);
+						n[0] = s1 * nrm;
+						n[1] = ka * nrm;
+						n[2] = s2 * nrm;
+						tot = u[2] * n[2] + u[1] * n[1] + u[0] * n[0];
 						if (tot < flt_0_0) {
 							idx = (int) (tot * -1023.0);
 							d3_FloatToInt(&val, f27 * d3_FloorLightFalloffTable[idx]);
@@ -158,11 +157,9 @@ void d3_UpdateFloorLighting(char* floor_data)
 							}
 							bmp[rowOff + x] = bmp[rowOff + x] | (unsigned char) val;
 						}
-						x++;
-					} while (x < w);
+					}
 					rowOff += w;
-					y++;
-				} while (y - 1 < w);
+				}
 			}
 		}
 		else {
@@ -183,6 +180,10 @@ void d3_UpdateFloorLighting(char* floor_data)
 						t = 0;
 						if (*(unsigned int*) curRow > 0) {
 							do {
+								int red;
+								int grn;
+								int blu;
+
 								texel = *(unsigned int*) (*(int*) (curRow - 0x1c) + (int) t * 4) & 0xffffff;
 								*(float*) floor_data =
 									(float) (texel % *(unsigned int*) self) * *(float*) (self + 0x60);
@@ -252,6 +253,10 @@ void d3_UpdateFloorLighting(char* floor_data)
 						t = 0;
 						if (*(unsigned int*) (curRow + 4) > 0) {
 							do {
+								int red;
+								int grn;
+								int blu;
+
 								texel = *(unsigned int*) (*(int*) (curRow - 0x18) + (int) t * 4) & 0xffffff;
 								*(float*) floor_data =
 									(float) (texel % *(unsigned int*) self) * *(float*) (self + 0x60);

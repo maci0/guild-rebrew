@@ -15,7 +15,9 @@ void main_FormatGameVersion(char* out)
 	char* p;
 	int i;
 
-#ifdef REBREW_GOLD
+#if defined(REBREW_GOLDDETL) || defined(REBREW_GOLDDE)
+	strcpy(date, "Oct  1 2003");
+#elif defined(REBREW_GOLD)
 	strcpy(date, "Jan  8 2004");
 #else
 	strcpy(date, "Jan  9 2004");
@@ -31,8 +33,10 @@ void main_FormatGameVersion(char* out)
 			break;
 		}
 	}
-#if defined(REBREW_GOLDDETL) || defined(REBREW_GOLDDE)
-	/* The German build has no language switch here. */
+	/* The German builds have no language switch here. */
+#ifdef REBREW_GOLDDE
+	sprintf(out, "Europa 1400 - Gold Edition - 2.06");
+#elif defined(REBREW_GOLDDETL)
 	sprintf(out, "Die Gilde - Gold Edition - 2.06");
 #else
 	if (main_GetLanguage() == 1) {

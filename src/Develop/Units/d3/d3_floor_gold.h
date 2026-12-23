@@ -85,4 +85,19 @@ typedef struct D3_FLOOR_GOLD {
 typedef char D3_FLOOR_GOLD_size_check[(sizeof(D3_FLOOR_GOLD) == 0x1c78) ? 1 : -1];
 #endif
 
+/* The floor's origin and its three axes in view space. */
+extern float d3_FloorOrigin[4];
+extern float d3_FloorAxisX[4];
+extern float d3_FloorAxisY[4];
+extern float d3_FloorAxisZ[4];
+
+/* SIZE 0x50 */
+typedef struct D3_FLOOR_BOX_VERTEX {
+	float x;
+	float y;
+	float z;
+	char pad0c[0x44];
+} D3_FLOOR_BOX_VERTEX;
+extern D3_FLOOR_BOX_VERTEX d3_FloorBoxVertices[8];
+
 #endif /* D3_FLOOR_GOLD_H */

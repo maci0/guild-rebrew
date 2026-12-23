@@ -40,14 +40,13 @@ int d3_StepBallisticProjectile(Sefde0Entry* entry)
 	char* obj;
 	float step;
 	float inv;
-	float f[3];
-	float q[3];
-	float m[3];
-	float r[3];
-	float t[3];
-	float pf[3];
-	float v[3];
-	float sum[3];
+	float f[4];
+	float q[4];
+	float m[4];
+	float t[4];
+	float pf[4];
+	float v[4];
+	float sum[4];
 	float h;
 	int remain;
 	int n;
@@ -92,45 +91,49 @@ int d3_StepBallisticProjectile(Sefde0Entry* entry)
 			   v[1] * v[1] * 0.5f;
 		q[2] = ((v[2] > 0.0f ? 1.0f : -1.0f) * ((D3_PROJECTILE_ENTRY*) obj)->f_50 * d3_ProjectileTimeScale * 1.2f) *
 			   v[2] * v[2] * 0.5f;
-		sum[0] = q[0] + f[0];
-		sum[1] = q[1] + f[1];
-		sum[2] = q[2] + f[2];
-		m[0] = sum[0] * inv;
-		m[1] = sum[1] * inv;
-		m[2] = sum[2] * inv;
+		m[0] = q[0] + f[0];
+		m[1] = q[1] + f[1];
+		m[2] = q[2] + f[2];
+		m[0] *= inv;
+		m[1] *= inv;
+		m[2] *= inv;
 		m[1] -= step;
 		v[0] += m[0];
 		v[1] += m[1];
 		v[2] += m[2];
-		r[0] = ((v[0] > 0.0f ? 1.0f : -1.0f) * ((D3_PROJECTILE_ENTRY*) obj)->f_50 * d3_ProjectileTimeScale * 1.2f) *
+		q[0] = ((v[0] > 0.0f ? 1.0f : -1.0f) * ((D3_PROJECTILE_ENTRY*) obj)->f_50 * d3_ProjectileTimeScale * 1.2f) *
 			   v[0] * v[0] * 0.5f;
-		r[1] = ((v[1] > 0.0f ? 1.0f : -1.0f) * ((D3_PROJECTILE_ENTRY*) obj)->f_50 * d3_ProjectileTimeScale * 1.2f) *
+		q[1] = ((v[1] > 0.0f ? 1.0f : -1.0f) * ((D3_PROJECTILE_ENTRY*) obj)->f_50 * d3_ProjectileTimeScale * 1.2f) *
 			   v[1] * v[1] * 0.5f;
-		r[2] = ((v[2] > 0.0f ? 1.0f : -1.0f) * ((D3_PROJECTILE_ENTRY*) obj)->f_50 * d3_ProjectileTimeScale * 1.2f) *
+		q[2] = ((v[2] > 0.0f ? 1.0f : -1.0f) * ((D3_PROJECTILE_ENTRY*) obj)->f_50 * d3_ProjectileTimeScale * 1.2f) *
 			   v[2] * v[2] * 0.5f;
 		pf[0] = ((D3_PROJECTILE_ENTRY*) obj)->positionX;
 		pf[1] = ((D3_PROJECTILE_ENTRY*) obj)->positionY;
 		pf[2] = ((D3_PROJECTILE_ENTRY*) obj)->positionZ;
 		((D3_PROJECTILE_ENTRY*) obj)->f_60 += 1;
 		((D3_PROJECTILE_ENTRY*) obj)->f_64.s32 += 1;
-		sum[0] = r[0] + f[0];
-		sum[1] = r[1] + f[1];
-		sum[2] = r[2] + f[2];
-		t[0] = sum[0] * inv;
-		t[1] = sum[1] * inv;
-		t[2] = sum[2] * inv;
+		t[0] = q[0] + f[0];
+		t[1] = q[1] + f[1];
+		t[2] = q[2] + f[2];
+		t[0] *= inv;
+		t[1] *= inv;
+		t[2] *= inv;
 		t[1] -= step;
-		v[0] = (t[0] + m[0]) * 0.5f;
-		v[1] = (t[1] + m[1]) * 0.5f;
-		v[2] = (t[2] + m[2]) * 0.5f;
+		v[0] = t[0] + m[0];
+		v[1] = t[1] + m[1];
+		v[2] = t[2] + m[2];
+		v[0] *= 0.5f;
+		v[1] *= 0.5f;
+		v[2] *= 0.5f;
 		((D3_PROJECTILE_ENTRY*) obj)->velocityX = v[0] + ((D3_PROJECTILE_ENTRY*) obj)->velocityX;
 		((D3_PROJECTILE_ENTRY*) obj)->velocityY = v[1] + ((D3_PROJECTILE_ENTRY*) obj)->velocityY;
 		((D3_PROJECTILE_ENTRY*) obj)->velocityZ = v[2] + ((D3_PROJECTILE_ENTRY*) obj)->velocityZ;
-		pf[0] += ((D3_PROJECTILE_ENTRY*) obj)->velocityX * 39.37008f * *(float*) PROJECTILE_TIME_STEP;
-		pf[1] += ((D3_PROJECTILE_ENTRY*) obj)->velocityY * 39.37008f * *(float*) PROJECTILE_TIME_STEP;
-		nx = ox;
-		pf[2] = (((D3_PROJECTILE_ENTRY*) obj)->velocityZ * 39.37008f * *(float*) PROJECTILE_TIME_STEP) + pf[2];
-		ny = oy;
+		sum[0] = ((D3_PROJECTILE_ENTRY*) obj)->velocityX * 39.37008f * *(float*) PROJECTILE_TIME_STEP;
+		sum[1] = ((D3_PROJECTILE_ENTRY*) obj)->velocityY * 39.37008f * *(float*) PROJECTILE_TIME_STEP;
+		sum[2] = ((D3_PROJECTILE_ENTRY*) obj)->velocityZ * 39.37008f * *(float*) PROJECTILE_TIME_STEP;
+		pf[0] += sum[0];
+		pf[1] += sum[1];
+		pf[2] += sum[2];
 		if (d3_TraceTerrainSegment(map, (float*) (obj + 0x30), pf, ox, oy, &nx, &ny) != 0 &&
 			((D3_PROJECTILE_ENTRY*) obj)->f_64.u32 > 0x32) {
 			((D3_PROJECTILE_ENTRY*) obj)->positionX = pf[0];

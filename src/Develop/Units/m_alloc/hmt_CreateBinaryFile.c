@@ -74,9 +74,9 @@ unsigned int hmt_CreateBinaryFile(void)
 		sprintf(key, "k_%i", i);
 		GetPrivateProfileStringA(key, "begin", "-1", buf, 0x100, path);
 		hist.r1[i].begin = atoi(buf);
-		GetPrivateProfileStringA(key, "nname", str_empty, buf, 0x100, path);
-		strncpy(hist.r1[i].nname, buf, 0xf);
 		GetPrivateProfileStringA(key, "vname", str_empty, buf, 0x100, path);
+		strncpy(hist.r1[i].nname, buf, 0xf);
+		GetPrivateProfileStringA(key, "nname", str_empty, buf, 0x100, path);
 		strncpy(hist.r1[i].vname, buf, 0xf);
 		GetPrivateProfileStringA(key, "end", "-1", buf, 0x100, path);
 		hist.r1[i].end = atoi(buf);
@@ -87,9 +87,9 @@ unsigned int hmt_CreateBinaryFile(void)
 		sprintf(key, "p_%i", i);
 		GetPrivateProfileStringA(key, "begin", "-1", buf, 0x100, path);
 		hist.r0[i].begin = atoi(buf);
-		GetPrivateProfileStringA(key, "nname", str_empty, buf, 0x100, path);
-		strncpy(hist.r0[i].nname, buf, 0xf);
 		GetPrivateProfileStringA(key, "vname", str_empty, buf, 0x100, path);
+		strncpy(hist.r0[i].nname, buf, 0xf);
+		GetPrivateProfileStringA(key, "nname", str_empty, buf, 0x100, path);
 		strncpy(hist.r0[i].vname, buf, 0xf);
 		GetPrivateProfileStringA(key, "end", "-1", buf, 0x100, path);
 		hist.r0[i].end = atoi(buf);

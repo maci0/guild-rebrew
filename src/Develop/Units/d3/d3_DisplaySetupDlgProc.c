@@ -10,20 +10,13 @@ extern char d3_DisplaySetupAdapterCombo[];
 extern int d3_DisplaySetupLastAdapter;
 extern unsigned char d3_WindowedModeFlag;
 typedef struct {
-	int a;
-	int b;
-	int c;
-} T41b1c0;
-
-typedef struct {
 	unsigned long d1;
 	unsigned short d2;
 	unsigned short d3;
 	unsigned char d4[8];
 } Guid;
 
-T41b1c0* d3_GetFormatName(int a1);
-int d3_GetFormatBpp(int a1, int a2);
+char* d3_GetFormatName(int format);
 char* d3_FormatGuid(Guid* g, char* out);
 char* d3_FormatDisplayMode(int* v, char* buf);
 int sprintf(char* buf, const char* fmt, ...);
@@ -34,12 +27,26 @@ int sprintf(char* buf, const char* fmt, ...);
 extern HWND d3_DisplaySetupModeCombo;
 extern unsigned int d3_DisplayAdapterCount;
 extern char str_d8_vesa[8];
+/* ADDRESS: GOLDTL 0x0041a950 */
+/* ADDRESS: GOLDDETL 0x00418690 */
+int d3_GetFormatBpp(int format)
+{
+	if (format < 0x14 || format > 0x1f) {
+		return 0;
+	}
+#if defined(REBREW_GOLDDETL)
+	return ((int*) 0x615aa8)[format];
+#else
+	return ((int*) 0x662ba8)[format];
+#endif
+}
+
 /* ADDRESS: GOLDTL 0x0041adc0 */
 /* ADDRESS: GOLDDETL 0x00418b00 */
 int CALLBACK d3_DisplaySetupDlgProc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lparam)
 {
 	unsigned int i;
-	char buf[0x104];
+	char buf[0x100];
 	char text[0x200];
 	int r;
 	int h;
@@ -56,26 +63,17 @@ int CALLBACK d3_DisplaySetupDlgProc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM l
 			}
 			d3_DisplaySetupLastAdapter = h;
 			SendMessageA(d3_DisplaySetupModeCombo, 0x14b, 0, 0);
-			h = h * 0x508;
-			for (i = 0; i < *(unsigned int*) (*(char**) &d3_DisplayAdapterTable + h + 0x500); i++) {
-				v = d3_GetFormatBpp(
-					*(int*) (*(char**) &d3_DisplayAdapterTable + h + i * 0x10 + 0xc),
-					(int) d3_GetFormatName(*(int*) (*(char**) &d3_DisplayAdapterTable + h + i * 0x10 + 0xc))
-				);
+			for (i = 0; i < d3_DisplayAdapterTable[h].mode_count; i++) {
 				sprintf(
 					text,
 					str_i_x_i_x_i_s,
-					*(int*) (*(char**) &d3_DisplayAdapterTable + h + i * 0x10),
-					*(int*) (*(char**) &d3_DisplayAdapterTable + h + i * 0x10 + 4),
-					v
+					d3_DisplayAdapterTable[h].modes[i].width,
+					d3_DisplayAdapterTable[h].modes[i].height,
+					d3_GetFormatBpp(d3_DisplayAdapterTable[h].modes[i].format),
+					d3_GetFormatName(d3_DisplayAdapterTable[h].modes[i].format)
 				);
 				v = (int) SendMessageA(d3_DisplaySetupModeCombo, 0x143, 0, (LPARAM) text);
-				SendMessageA(
-					d3_DisplaySetupModeCombo,
-					0x151,
-					v,
-					*(int*) (*(char**) &d3_DisplayAdapterTable + h + 0x504) + i * 0x10
-				);
+				SendMessageA(d3_DisplaySetupModeCombo, 0x151, v, (LPARAM) &d3_DisplayAdapterTable[h].modes[i]);
 			}
 			SendMessageA(d3_DisplaySetupModeCombo, 0x14e, 0, 0);
 			return 1;

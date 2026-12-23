@@ -191,7 +191,7 @@ void d3_WriteSceneNodeTree(int stream, Node* n)
 		}
 		break;
 	default:
-		ReportMessage("unknown object type");
+		ReportMessage("Unknown Object-Type in wr_object()!");
 		break;
 	}
 tail:

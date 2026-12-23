@@ -102,15 +102,11 @@ PLANT_PAIR plt_PairTable[0x58] = {
 };
 int plt_PlantPairsEnabled = 1;
 
-/* Simple lookup into a global table by index. Returns value
- * through out-pointer. Returns 0 if index out of range. */
-
+#if defined(REBREW_SERVER)
+/* Copies pair index of the table to out; returns 0 past its end. The clients
+ * have it in sim.c. */
 /* ADDRESS: SERVER 0x100151b0 */
 /* ADDRESS: SERVERDE 0x10013c30 */
-/* ADDRESS: GOLD 0x004f8890 */
-/* ADDRESS: GOLDDE 0x004f8890 */
-/* ADDRESS: GOLDDETL 0x004e6a60 */
-/* ADDRESS: GOLDTL 0x004fac80 */
 int gm_GetBuildingSlotLimits(int index, int* out)
 {
 	if (index >= 0x58) {
@@ -120,4 +116,5 @@ int gm_GetBuildingSlotLimits(int index, int* out)
 	*(int*) ((char*) out + 4) = *(int*) ((int) plt_PairTable + 4 + index * 8);
 	return 1;
 }
+#endif
 unsigned char _dpad_1002da30[704];

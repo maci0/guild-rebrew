@@ -17,17 +17,14 @@ unsigned char d3_UpdateFloorChunkLods(char* floor)
 	int count;
 	unsigned char changed;
 	float sum;
-	float cx;
-	float cy;
-	float cz;
+	float center[4];
 	int k;
 	int minLod;
 
-	cell = floor + 0x130;
-	changed = 0;
-	count = 0;
 	sum = 0.0f;
-	for (y = 0; y < 8; y++) {
+	count = 0;
+	changed = 0;
+	for (y = 0, cell = floor + 0x130; y < 8; y++) {
 		for (x = 0; x < 8; x++) {
 			box = d3_BuildFloorChunkBounds(floor, cell - 0x50, x, y);
 			cell[0x12] = d3_TestBoxAgainstFrustum(box, (float*) cell, (float*) (cell + 4));
@@ -38,22 +35,23 @@ unsigned char d3_UpdateFloorChunkLods(char* floor)
 				*(float*) cell += 16.0f;
 				cell[0x0e] = 1;
 				*(float*) (cell + 4) += 16.0f;
-				cx = box[0];
-				cy = box[1];
-				cz = box[2];
+				center[0] = box[0];
+				center[1] = box[1];
+				center[2] = box[2];
 				for (k = 1; k < 8; k++) {
-					cx += box[k * 20 + 0];
-					cy += box[k * 20 + 1];
-					cz += box[k * 20 + 2];
+					center[0] += box[k * 20 + 0];
+					center[1] += box[k * 20 + 1];
+					center[2] += box[k * 20 + 2];
 				}
-				cx *= 0.125f;
+				center[0] *= 0.125f;
 				count++;
-				cy *= 0.125f;
-				cz *= 0.125f;
-				*(float*) (cell - 0x50) = cx;
-				*(float*) (cell - 0x4c) = cy;
-				*(float*) (cell - 0x48) = cz;
-				*(float*) (cell - 4) = (float) sqrt(cz * cz + cy * cy + cx * cx);
+				center[1] *= 0.125f;
+				center[2] *= 0.125f;
+				*(float*) (cell - 0x50) = center[0];
+				*(float*) (cell - 0x4c) = center[1];
+				*(float*) (cell - 0x48) = center[2];
+				*(float*) (cell - 4) =
+					(float) sqrt(center[2] * center[2] + center[1] * center[1] + center[0] * center[0]);
 				sum += *(float*) (cell - 4);
 			}
 			cell += 0x64;

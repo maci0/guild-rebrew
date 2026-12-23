@@ -37,8 +37,8 @@ float d3_ComputeYawToTarget(char* obj, float* target)
 	y = td[1] * a[1];
 	dot = (td[0] * a[0] + td[2] * a[2]) + y;
 	ang = (float) acos(((-1.0f > dot ? -1.0f : dot) < 1.0f) ? (-1.0f > dot ? -1.0f : dot) : 1.0f);
-	s = (float) sin(1.5707963267948966);
-	c = (float) cos(1.5707963267948966);
+	s = (float) sin(1.5707964f);
+	c = (float) cos(1.5707964f);
 	r[0] = s * a[2] + c * a[0];
 	r[2] = c * a[2] - s * a[0];
 	if ((td[2] * r[2] + td[0] * r[0]) + y > 0.0f) {

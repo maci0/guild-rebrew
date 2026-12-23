@@ -1,48 +1,34 @@
 #include "Develop/Units/d3/d3_camera.h"
-extern float flt_0_0;
 
 float* __stdcall D3DXMatrixTranspose(float* out, const float* in);
 
-/* 0x24 bytes between the camera vector and the matrix keep the matrix
- * at [esp+0x30] inside a 0x70-byte frame. */
-/* SIZE 0x64 */
-struct D3_CAMERA_TRANSPOSE_BLK {
-	char hole[0x24];
-	float m[16];
-};
-
-/* Camera position plus the view matrix at +0x18c applied to
- * (scale, scale, -amount), with scale = -amount * the float at 0x6628a8. */
+/* Camera position plus a step of -amount along the view axis. */
 /* ADDRESS: GOLDTL 0x004131e0 */
 
 void d3_CalcCameraViewOffset(float* out, float amount)
 {
-	unsigned char eye_offset = 4;
-	float cam[3];
-	struct D3_CAMERA_TRANSPOSE_BLK blk;
-	float neg;
-	float scale;
-	float a, x;
+	float eye[4];
+	float dir[4];
+	float step[4];
+	float m[16];
 	char* base;
 
 	base = d3_ActiveCamera;
-	cam[0] = *(float*) (base + 0x4c);
-	cam[1] = *(float*) (base + 0x50);
-	cam[2] = *(float*) (base + 0x54);
-	D3DXMatrixTranspose(blk.m, (float*) (base + 0x18c));
-	neg = -amount;
-	scale = neg * flt_0_0;
-	*(volatile float*) (blk.hole + 4) = scale;
-	a = blk.m[8] * neg;
-	a = a + blk.m[4] * scale;
-	a = a + blk.m[0] * *(float*) (blk.hole + 4);
-	*(volatile float*) (blk.hole + 0x14) = a;
-	a = blk.m[9] * neg;
-	a = a + blk.m[5] * scale;
-	a = a + blk.m[1] * *(float*) (blk.hole + 4);
-	*(volatile float*) (blk.hole + 0x18) = a;
-	x = blk.m[2] * *(volatile float*) (blk.hole + eye_offset) + (blk.m[10] * neg + blk.m[6] * scale);
-	out[0] = *(volatile float*) (blk.hole + 0x14) + cam[0];
-	out[1] = *(volatile float*) (blk.hole + 0x18) + cam[1];
-	out[2] = x + cam[2];
+	eye[0] = *(float*) (base + 0x4c);
+	eye[1] = *(float*) (base + 0x50);
+	eye[2] = *(float*) (base + 0x54);
+	D3DXMatrixTranspose(m, (float*) (base + 0x18c));
+	amount = -amount;
+	dir[0] = 0.0f;
+	dir[1] = 0.0f;
+	dir[2] = 1.0f;
+	dir[0] *= amount;
+	dir[1] *= amount;
+	dir[2] *= amount;
+	step[0] = m[0] * dir[0] + m[4] * dir[1] + m[8] * dir[2];
+	step[1] = m[1] * dir[0] + m[5] * dir[1] + m[9] * dir[2];
+	step[2] = m[2] * dir[0] + m[6] * dir[1] + m[10] * dir[2];
+	out[0] = step[0] + eye[0];
+	out[1] = step[1] + eye[1];
+	out[2] = step[2] + eye[2];
 }

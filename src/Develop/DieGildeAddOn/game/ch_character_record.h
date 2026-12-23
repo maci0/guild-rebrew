@@ -16,8 +16,8 @@ typedef struct CH_CHARACTER_RECORD {
 	} f_34;
 	unsigned char pad_38[0x50]; /* +0x038 */
 	int f_88;                   /* +0x088 */
-	unsigned char f_8c;         /* +0x08c */
-	unsigned char pad_8d[0x97]; /* +0x08d */
+	unsigned short f_8c;        /* +0x08c */
+	unsigned char pad_8e[0x96]; /* +0x08e */
 	int f_124;                  /* +0x124 */
 	union {                     /* +0x128 */
 		char* p;

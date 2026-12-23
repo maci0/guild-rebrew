@@ -4,48 +4,30 @@
 void d3_BuildFloorBlendWeights(unsigned char* output, unsigned int size)
 {
 	int step;
-	step = 256U / size;
-	if (size > 0) {
-		int y;
-		unsigned char* pixel;
-		unsigned int row;
-		y = 0;
-		pixel = output;
-		row = size;
-		do {
-			int bottom;
-			int top;
-			int right_bottom;
-			int right_top;
-			int top_step;
-			int bottom_step;
-			int neg_top_step;
-			int neg_bottom_step;
-			unsigned char* p;
-			unsigned int column;
-			bottom = y << 8;
-			top = 65535 - bottom;
-			right_bottom = 0;
-			right_top = 0;
-			top_step = (top >> 8) * step;
-			neg_top_step = -top_step;
-			bottom_step = (bottom >> 8) * step;
-			neg_bottom_step = -bottom_step;
-			p = pixel;
-			column = size;
-			do {
-				p[0] = (top >> 8);
-				p[1] = (right_top >> 8);
-				p[2] = (bottom >> 8);
-				p[3] = (right_bottom >> 8);
-				top += neg_top_step;
-				right_bottom = bottom_step + right_bottom;
-				p += 4;
-				right_top = top_step + right_top;
-				bottom = (-bottom_step) + bottom;
-			} while (--column != 0);
-			y += step;
-			pixel += size * 4;
-		} while (--row != 0);
+	unsigned int row;
+	unsigned int column;
+	int value[4];
+	int delta[4];
+
+	step = (int) (256 / size);
+	for (row = 0; row < size; row++) {
+		value[3] = 0;
+		value[2] = (row * step) << 8;
+		value[1] = 0;
+		value[0] = 65535 - value[2];
+		delta[1] = (value[0] >> 8) * step;
+		delta[0] = -delta[1];
+		delta[3] = (value[2] >> 8) * step;
+		delta[2] = -delta[3];
+		for (column = 0; column < size; column++) {
+			output[(row * size + column) * 4 + 0] = (value[0] >> 8);
+			output[(row * size + column) * 4 + 1] = (value[1] >> 8);
+			output[(row * size + column) * 4 + 2] = (value[2] >> 8);
+			output[(row * size + column) * 4 + 3] = (value[3] >> 8);
+			value[0] += delta[0];
+			value[1] += delta[1];
+			value[2] += delta[2];
+			value[3] += delta[3];
+		}
 	}
 }

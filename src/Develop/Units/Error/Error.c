@@ -838,7 +838,7 @@ int WINAPI CrashDumpClientUnhandledExceptionFilter(EXCEPTION_POINTERS* pExceptio
 					ReadFile(hDbgFile, pDbgBuf, dwDbgFileSize, &dwBytesRead, 0);
 					if (dwDbgFileSize == dwBytesRead) {
 						/* Open crash log for append */
-						hCrashLog = CreateFileA("__crashdump.log", 0x40000000, 0, 0, 4, 0x80, 0);
+						hCrashLog = CreateFileA("_crashdump.log", 0x40000000, 0, 0, 4, 0x80, 0);
 
 						/* Decrypt dbg: rotate-XOR each dword.  The counter is dwDbgFileSize
 						 * (dead after the size check): the reference keeps it in that

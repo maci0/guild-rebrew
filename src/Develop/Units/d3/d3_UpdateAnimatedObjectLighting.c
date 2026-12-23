@@ -95,17 +95,17 @@ void d3_UpdateAnimatedObjectLighting(char* object, char* morph_frame)
 		m_FreeTracked(query.list);
 		query.list = 0;
 	}
-	vertex = *(D3_LIT_VERTEX**) mesh;
 	if (g_633450) {
+		vertex = *(D3_LIT_VERTEX**) mesh;
 		for (i = 0; i < *(int*) (mesh + 8); i++, vertex++) {
 			color[0] = vertex->color.r;
 			color[1] = vertex->color.g;
 			color[2] = vertex->color.b;
 			peak = color[0];
-			if (color[0] <= color[1]) {
+			if (!(color[0] > color[1])) {
 				peak = color[1];
 			}
-			if (peak <= color[2]) {
+			if (!(peak > color[2])) {
 				peak = color[2];
 			}
 			if (peak > 255.0) {
@@ -123,8 +123,12 @@ void d3_UpdateAnimatedObjectLighting(char* object, char* morph_frame)
 		}
 	}
 	else {
+		vertex = *(D3_LIT_VERTEX**) mesh;
 		for (i = 0; i < *(int*) (mesh + 8); i++, vertex++) {
-			d3_FloatToInt(&grey, vertex->color.r * 0.3f + vertex->color.g * 0.59f + vertex->color.b * 0.11f);
+			color[0] = vertex->color.r;
+			color[1] = vertex->color.g;
+			color[2] = vertex->color.b;
+			d3_FloatToInt(&grey, color[0] * 0.3f + color[1] * 0.59f + color[2] * 0.11f);
 			vertex->red = (unsigned char) ((unsigned int) grey < 0xff ? grey : 0xff);
 		}
 	}

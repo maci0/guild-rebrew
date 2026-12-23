@@ -236,7 +236,7 @@ int* d3_LoadFloorPatchFromSpec(D3_FLOOR_SPEC* floorSpec)
 				} while (prefix[j++]);
 			}
 			strcat(path, (char*) floorSpec->height_map_basename);
-			strcat(path, "_h.bmp");
+			strcat(path, "_w.bmp");
 			if (vfs_ReadBmpInfo(path, &width, &height, 0) && width == height && width == *floor_patch) {
 				dst = (char*) m_alloc(*floor_patch * *floor_patch, "d3_fl:Water(height)");
 				floor_patch[6] = (int) dst;
@@ -475,95 +475,101 @@ int* d3_LoadFloorPatchFromSpec(D3_FLOOR_SPEC* floorSpec)
 	return floor_patch;
 }
 
+float d3_FloorOrigin[4];
+float d3_FloorAxisX[4];
+float d3_FloorAxisY[4];
+float d3_FloorAxisZ[4];
+D3_FLOOR_BOX_VERTEX d3_FloorBoxVertices[8];
+
 /* Inferred Gold layout: eight projected floor-chunk box corners. */
 /* ADDRESS: GOLD 0x00442ac0 */
 /* ADDRESS: GOLDDE 0x00442ac0 */
 float* d3_BuildFloorChunkBounds(char* floor, char* chunk, int gridX, int gridY)
 {
-	int n, x0, x1, y0, y1, index, zi;
+	int n;
 	float fx0, fx1, fy0, fy1, z;
-	float left[3], q[3], t[3], zv[3];
+	float edge[4];
+	float base[4];
 	n = *(int*) (floor + 4);
-	x0 = n * gridX;
-	fx0 = (float) x0;
-	x1 = (gridX + 1) * n;
-	fx1 = (float) x1;
-	y0 = n * gridY;
-	fy0 = (float) y0;
-	y1 = (gridY + 1) * n;
-	fy1 = (float) y1;
-	zi = *(unsigned char*) (chunk + 0x5c);
-	z = (float) zi;
-	left[0] = *(float*) 0xfc0d50 * fx0 + *(float*) 0xfbbd30;
-	left[1] = *(float*) 0xfc0d54 * fx0 + *(float*) 0xfbbd34;
-	left[2] = *(float*) 0xfc0d58 * fx0 + *(float*) 0xfbbd38;
-	t[0] = *(float*) 0xfbb8e0 * fy0 + left[0];
-	t[1] = *(float*) 0xfbb8e4 * fy0 + left[1];
-	t[2] = *(float*) 0xfbb8e8 * fy0 + left[2];
-	zv[1] = *(float*) 0xfbbd04 * z;
-	zv[0] = *(float*) 0xfbbd00 * z;
-	*(float*) 0x6334b8 = zv[0] + t[0];
-	zv[2] = *(float*) 0xfbbd08 * z;
-	*(float*) 0x6334c0 = zv[2] + t[2];
-	*(float*) 0x6334bc = zv[1] + t[1];
-	q[0] = *(float*) 0xfc0d50 * fx1 + *(float*) 0xfbbd30;
-	q[1] = *(float*) 0xfc0d54 * fx1 + *(float*) 0xfbbd34;
-	q[2] = *(float*) 0xfc0d58 * fx1 + *(float*) 0xfbbd38;
-	t[0] = *(float*) 0xfbb8e0 * fy0 + q[0];
-	t[1] = *(float*) 0xfbb8e4 * fy0 + q[1];
-	*(float*) 0x63350c = zv[1] + t[1];
-	t[2] = *(float*) 0xfbb8e8 * fy0 + q[2];
-	*(float*) 0x633508 = zv[0] + t[0];
-	t[0] = *(float*) 0xfbb8e0 * fy1 + q[0];
-	*(float*) 0x633510 = zv[2] + t[2];
-	t[1] = *(float*) 0xfbb8e4 * fy1 + q[1];
-	t[2] = *(float*) 0xfbb8e8 * fy1 + q[2];
-	*(float*) 0x633558 = zv[0] + t[0];
-	*(float*) 0x63355c = zv[1] + t[1];
-	*(float*) 0x633560 = zv[2] + t[2];
-	t[0] = *(float*) 0xfbb8e0 * fy1 + left[0];
-	t[1] = *(float*) 0xfbb8e4 * fy1 + left[1];
-	t[2] = *(float*) 0xfbb8e8 * fy1 + left[2];
-	*(float*) 0x6335a8 = zv[0] + t[0];
-	*(float*) 0x6335ac = zv[1] + t[1];
-	*(float*) 0x6335b0 = zv[2] + t[2];
-	index = (gridX + gridY * 8) * 25;
-	zi = *(unsigned char*) (floor + 0x13d + index * 4);
-	q[1] = *(float*) 0xfc0d54 * fx0 + *(float*) 0xfbbd34;
-	z = (float) zi;
-	q[0] = *(float*) 0xfc0d50 * fx0 + *(float*) 0xfbbd30;
-	t[1] = *(float*) 0xfbb8e4 * fy0 + q[1];
-	t[0] = *(float*) 0xfbb8e0 * fy0 + q[0];
-	q[2] = *(float*) 0xfc0d58 * fx0 + *(float*) 0xfbbd38;
-	t[2] = *(float*) 0xfbb8e8 * fy0 + q[2];
-	zv[0] = *(float*) 0xfbbd00 * z;
-	zv[1] = *(float*) 0xfbbd04 * z;
-	zv[2] = *(float*) 0xfbbd08 * z;
-	*(float*) 0x6335f8 = zv[0] + t[0];
-	*(float*) 0x6335fc = zv[1] + t[1];
-	q[0] = *(float*) 0xfc0d50 * fx1 + *(float*) 0xfbbd30;
-	*(float*) 0x633600 = zv[2] + t[2];
-	q[2] = *(float*) 0xfc0d58 * fx1 + *(float*) 0xfbbd38;
-	q[1] = *(float*) 0xfc0d54 * fx1 + *(float*) 0xfbbd34;
-	t[0] = *(float*) 0xfbb8e0 * fy0 + q[0];
-	t[1] = *(float*) 0xfbb8e4 * fy0 + q[1];
-	t[2] = *(float*) 0xfbb8e8 * fy0 + q[2];
-	*(float*) 0x633650 = zv[2] + t[2];
-	*(float*) 0x633648 = zv[0] + t[0];
-	*(float*) 0x63364c = zv[1] + t[1];
-	t[0] = *(float*) 0xfbb8e0 * fy1 + q[0];
-	t[1] = *(float*) 0xfbb8e4 * fy1 + q[1];
-	t[2] = *(float*) 0xfbb8e8 * fy1 + q[2];
-	*(float*) 0x633698 = zv[0] + t[0];
-	*(float*) 0x63369c = zv[1] + t[1];
-	*(float*) 0x6336a0 = zv[2] + t[2];
-	t[0] = *(float*) 0xfbb8e0 * fy1 + left[0];
-	t[1] = *(float*) 0xfbb8e4 * fy1 + left[1];
-	*(float*) 0x6336e8 = zv[0] + t[0];
-	t[2] = *(float*) 0xfbb8e8 * fy1 + left[2];
-	*(float*) 0x6336ec = zv[1] + t[1];
-	*(float*) 0x6336f0 = zv[2] + t[2];
-	return (float*) 0x6334b8;
+	fx0 = (float) (n * gridX);
+	fx1 = (float) ((gridX + 1) * n);
+	fy0 = (float) (gridY * n);
+	fy1 = (float) ((gridY + 1) * n);
+	z = (float) *(unsigned char*) (chunk + 0x5c);
+	edge[0] = d3_FloorAxisX[0] * fx0 + d3_FloorOrigin[0];
+	edge[1] = d3_FloorAxisX[1] * fx0 + d3_FloorOrigin[1];
+	edge[2] = d3_FloorAxisX[2] * fx0 + d3_FloorOrigin[2];
+	base[0] = d3_FloorAxisY[0] * fy0 + edge[0];
+	base[1] = d3_FloorAxisY[1] * fy0 + edge[1];
+	base[2] = d3_FloorAxisY[2] * fy0 + edge[2];
+	d3_FloorBoxVertices[0].x = d3_FloorAxisZ[0] * z + base[0];
+	d3_FloorBoxVertices[0].y = d3_FloorAxisZ[1] * z + base[1];
+	d3_FloorBoxVertices[0].z = d3_FloorAxisZ[2] * z + base[2];
+	edge[0] = d3_FloorAxisX[0] * fx1 + d3_FloorOrigin[0];
+	edge[1] = d3_FloorAxisX[1] * fx1 + d3_FloorOrigin[1];
+	edge[2] = d3_FloorAxisX[2] * fx1 + d3_FloorOrigin[2];
+	base[0] = d3_FloorAxisY[0] * fy0 + edge[0];
+	base[1] = d3_FloorAxisY[1] * fy0 + edge[1];
+	base[2] = d3_FloorAxisY[2] * fy0 + edge[2];
+	d3_FloorBoxVertices[1].x = d3_FloorAxisZ[0] * z + base[0];
+	d3_FloorBoxVertices[1].y = d3_FloorAxisZ[1] * z + base[1];
+	d3_FloorBoxVertices[1].z = d3_FloorAxisZ[2] * z + base[2];
+	edge[0] = d3_FloorAxisX[0] * fx1 + d3_FloorOrigin[0];
+	edge[1] = d3_FloorAxisX[1] * fx1 + d3_FloorOrigin[1];
+	edge[2] = d3_FloorAxisX[2] * fx1 + d3_FloorOrigin[2];
+	base[0] = d3_FloorAxisY[0] * fy1 + edge[0];
+	base[1] = d3_FloorAxisY[1] * fy1 + edge[1];
+	base[2] = d3_FloorAxisY[2] * fy1 + edge[2];
+	d3_FloorBoxVertices[2].x = d3_FloorAxisZ[0] * z + base[0];
+	d3_FloorBoxVertices[2].y = d3_FloorAxisZ[1] * z + base[1];
+	d3_FloorBoxVertices[2].z = d3_FloorAxisZ[2] * z + base[2];
+	edge[0] = d3_FloorAxisX[0] * fx0 + d3_FloorOrigin[0];
+	edge[1] = d3_FloorAxisX[1] * fx0 + d3_FloorOrigin[1];
+	edge[2] = d3_FloorAxisX[2] * fx0 + d3_FloorOrigin[2];
+	base[0] = d3_FloorAxisY[0] * fy1 + edge[0];
+	base[1] = d3_FloorAxisY[1] * fy1 + edge[1];
+	base[2] = d3_FloorAxisY[2] * fy1 + edge[2];
+	d3_FloorBoxVertices[3].x = d3_FloorAxisZ[0] * z + base[0];
+	d3_FloorBoxVertices[3].y = d3_FloorAxisZ[1] * z + base[1];
+	d3_FloorBoxVertices[3].z = d3_FloorAxisZ[2] * z + base[2];
+	z = (float) *(unsigned char*) (floor + 0x13d + (gridX + gridY * 8) * 100);
+	edge[0] = d3_FloorAxisX[0] * fx0 + d3_FloorOrigin[0];
+	edge[1] = d3_FloorAxisX[1] * fx0 + d3_FloorOrigin[1];
+	edge[2] = d3_FloorAxisX[2] * fx0 + d3_FloorOrigin[2];
+	base[0] = d3_FloorAxisY[0] * fy0 + edge[0];
+	base[1] = d3_FloorAxisY[1] * fy0 + edge[1];
+	base[2] = d3_FloorAxisY[2] * fy0 + edge[2];
+	d3_FloorBoxVertices[4].x = d3_FloorAxisZ[0] * z + base[0];
+	d3_FloorBoxVertices[4].y = d3_FloorAxisZ[1] * z + base[1];
+	d3_FloorBoxVertices[4].z = d3_FloorAxisZ[2] * z + base[2];
+	edge[0] = d3_FloorAxisX[0] * fx1 + d3_FloorOrigin[0];
+	edge[1] = d3_FloorAxisX[1] * fx1 + d3_FloorOrigin[1];
+	edge[2] = d3_FloorAxisX[2] * fx1 + d3_FloorOrigin[2];
+	base[0] = d3_FloorAxisY[0] * fy0 + edge[0];
+	base[1] = d3_FloorAxisY[1] * fy0 + edge[1];
+	base[2] = d3_FloorAxisY[2] * fy0 + edge[2];
+	d3_FloorBoxVertices[5].x = d3_FloorAxisZ[0] * z + base[0];
+	d3_FloorBoxVertices[5].y = d3_FloorAxisZ[1] * z + base[1];
+	d3_FloorBoxVertices[5].z = d3_FloorAxisZ[2] * z + base[2];
+	edge[0] = d3_FloorAxisX[0] * fx1 + d3_FloorOrigin[0];
+	edge[1] = d3_FloorAxisX[1] * fx1 + d3_FloorOrigin[1];
+	edge[2] = d3_FloorAxisX[2] * fx1 + d3_FloorOrigin[2];
+	base[0] = d3_FloorAxisY[0] * fy1 + edge[0];
+	base[1] = d3_FloorAxisY[1] * fy1 + edge[1];
+	base[2] = d3_FloorAxisY[2] * fy1 + edge[2];
+	d3_FloorBoxVertices[6].x = d3_FloorAxisZ[0] * z + base[0];
+	d3_FloorBoxVertices[6].y = d3_FloorAxisZ[1] * z + base[1];
+	d3_FloorBoxVertices[6].z = d3_FloorAxisZ[2] * z + base[2];
+	edge[0] = d3_FloorAxisX[0] * fx0 + d3_FloorOrigin[0];
+	edge[1] = d3_FloorAxisX[1] * fx0 + d3_FloorOrigin[1];
+	edge[2] = d3_FloorAxisX[2] * fx0 + d3_FloorOrigin[2];
+	base[0] = d3_FloorAxisY[0] * fy1 + edge[0];
+	base[1] = d3_FloorAxisY[1] * fy1 + edge[1];
+	base[2] = d3_FloorAxisY[2] * fy1 + edge[2];
+	d3_FloorBoxVertices[7].x = d3_FloorAxisZ[0] * z + base[0];
+	d3_FloorBoxVertices[7].y = d3_FloorAxisZ[1] * z + base[1];
+	d3_FloorBoxVertices[7].z = d3_FloorAxisZ[2] * z + base[2];
+	return &d3_FloorBoxVertices[0].x;
 }
 
 #include <math.h>
@@ -601,10 +607,10 @@ void d3_PrepareFloorWaterBatch(char* floor, char* chunk)
 		return;
 	}
 
-	normal[0] = *(float*) 0xfbbd00;
-	normal[1] = *(float*) 0xfbbd04;
-	normal[2] = *(float*) 0xfbbd08;
-	d3_NormalizeVector(base);
+	normal[0] = d3_FloorAxisZ[0];
+	normal[1] = d3_FloorAxisZ[1];
+	normal[2] = d3_FloorAxisZ[2];
+	d3_NormalizeVector(normal);
 
 	count = *(int*) (chunk + 0x14);
 	vertex = *(char**) (chunk + 0x1c);
@@ -629,13 +635,13 @@ void d3_PrepareFloorWaterBatch(char* floor, char* chunk)
 			x = cursor[0];
 			rowOffset = (row & mask) * n;
 
-			base[0] = (float) row * *(float*) 0xfbb8e0 + *(float*) 0xfbbd30;
-			base[1] = (float) row * *(float*) 0xfbb8e4 + *(float*) 0xfbbd34;
-			base[2] = (float) row * *(float*) 0xfbb8e8 + *(float*) 0xfbbd38;
+			base[0] = (float) row * d3_FloorAxisY[0] + d3_FloorOrigin[0];
+			base[1] = (float) row * d3_FloorAxisY[1] + d3_FloorOrigin[1];
+			base[2] = (float) row * d3_FloorAxisY[2] + d3_FloorOrigin[2];
 
-			base[0] = (float) x * *(float*) 0xfc0d50 + base[0];
-			base[1] = (float) x * *(float*) 0xfc0d54 + base[1];
-			base[2] = (float) x * *(float*) 0xfc0d58 + base[2];
+			base[0] = (float) x * d3_FloorAxisX[0] + base[0];
+			base[1] = (float) x * d3_FloorAxisX[1] + base[1];
+			base[2] = (float) x * d3_FloorAxisX[2] + base[2];
 
 			temp = ((D3_FLOOR_MATERIAL*) material)->brightness_base;
 			level = direction * ((D3_FLOOR_MATERIAL*) material)->brightness_scale + (float) temp;
@@ -646,9 +652,9 @@ void d3_PrepareFloorWaterBatch(char* floor, char* chunk)
 					sample = (x & mask) + rowOffset;
 					height = (float) (unsigned char) heightBase[sample];
 
-					point[0] = height * *(float*) 0xfbbd00;
-					point[1] = height * *(float*) 0xfbbd04;
-					point[2] = height * *(float*) 0xfbbd08;
+					point[0] = height * d3_FloorAxisZ[0];
+					point[1] = height * d3_FloorAxisZ[1];
+					point[2] = height * d3_FloorAxisZ[2];
 					point[0] = (((D3_FLOOR_MATERIAL*) material)->wave_output[(x & 3) + (row & 3) * 4][0]) + point[0];
 					point[1] += ((D3_FLOOR_MATERIAL*) material)->wave_output[(x & 3) + (row & 3) * 4][1];
 					point[2] += ((D3_FLOOR_MATERIAL*) material)->wave_output[(x & 3) + (row & 3) * 4][2];
@@ -727,9 +733,9 @@ void d3_PrepareFloorWaterBatch(char* floor, char* chunk)
 						*(unsigned int*) (vertex + 0x44) = temp;
 					}
 
-					base[0] = *(float*) 0xfc0d50 + base[0];
-					base[1] = *(float*) 0xfc0d54 + base[1];
-					base[2] = *(float*) 0xfc0d58 + base[2];
+					base[0] = d3_FloorAxisX[0] + base[0];
+					base[1] = d3_FloorAxisX[1] + base[1];
+					base[2] = d3_FloorAxisX[2] + base[2];
 
 					++x;
 					vertex += 0x50;

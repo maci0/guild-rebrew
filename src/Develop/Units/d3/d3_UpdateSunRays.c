@@ -141,7 +141,7 @@ void d3_UpdateSunRays(char* obj)
 		light = d3_FindSceneObject(0, 8, 0, "pLicht");
 		if (light != 0) {
 			a = light->rotationY.f32 - *(float*) (obj + 0x88);
-			if (fabs(a) >= 0.01) {
+			if (fabs(a) >= 0.01f) {
 				a = (a > 0.0f ? 0.0002f : -0.0002f) + *(float*) (obj + 0x88);
 				pos[0] = 0.0f;
 				pos[1] = a;

@@ -64,7 +64,7 @@ void he_RunMeisterpruefungExam(char* u)
 		v = (t * 0.05f);
 		((HE_ACTION_RECORD*) u)->f_b0 = v;
 		if (*(char**) (u + 0x74) == 0) {
-			d2_CreateActionPopupSlot(u, 0, 0, "Berufe\\Messagebox_Meisterpruef", 0x5ec);
+			d2_CreateActionPopupSlot(u, 0, 0, "Berufe\\Messagebox_Meisterpruefung", 0x5ec);
 		}
 		if (*(char**) (u + 0x74) == 0) {
 			he_FreeAction(u);

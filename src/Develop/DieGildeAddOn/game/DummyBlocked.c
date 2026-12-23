@@ -17,7 +17,7 @@ char* DummyBlocked(char** dummy, int* range)
 
 	blocking_character = 0;
 	if (*dummy == 0) {
-		evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "invalid object");
+		evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "DummyBlocked(): invalid dummy");
 		return 0;
 	}
 	slot_index = 0;

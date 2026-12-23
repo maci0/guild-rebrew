@@ -13,7 +13,7 @@ int SetParticlePos(char** a, int* x, int* y, int* z)
 
 	e = *a;
 	if (!m_is_tracked(e)) {
-		evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "invalid object");
+		evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "SetParticlePos: invalid handle...");
 		return 0;
 	}
 	v[0] = *x;

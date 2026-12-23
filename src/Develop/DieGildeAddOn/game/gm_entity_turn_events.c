@@ -23,7 +23,7 @@ ENTITY_SLOT* gm_LookupEntityRecordById(int);
 
 extern int gm_LocalPrngState;
 
-__declspec(dllimport) unsigned long __stdcall GetTickCount(void);
+__declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 void cm_SendCopyEntityData(void*);
 
 /* ADDRESS: GOLDTL 0x004bbbd0 */
@@ -60,7 +60,7 @@ int gm_SendRandomTurnEvents(int maxExtra, int entityId)
 	int i;
 
 	count = gm_NextRandMod(maxExtra + 1);
-	gm_LocalPrngState = GetTickCount();
+	gm_LocalPrngState = timeGetTime();
 	memset(packet, 0, sizeof(packet));
 	packet[4] = 0x42;
 	((HE_MESSAGE_HEADER*) packet)->f_8.s32 = entityId;

@@ -1,4 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+
+#include <math.h>
+
 extern float d3_ProjectionDist;
 extern float d3_ViewportCenterY;
 /* ADDRESS: GOLD 0x0045f160 */
@@ -44,72 +47,74 @@ void d3_TransposeMatrix4x4(float*, float*);
 
 extern float d3_ProjectionScaleY;
 
+typedef struct {
+	float x;
+	float y;
+	float z;
+	float w;
+} d3sm_Vec4;
+
 /* ADDRESS: GOLDDE 0x0045f2b0 */
 char d3sm_RaycastScreenPoint(float* smap, int sx, int sy, int* outX, int* outY)
 {
-	float* cam;
+	char* cam;
 	float m[16];
-	float px, py, pz;
-	float nx, ny;
-	float dx, dy, dz;
-	double adx, adz;
-	float invMax;
-	float minBound, maxBound, mapSizeF;
+	d3sm_Vec4 p;
+	d3sm_Vec4 o;
+	d3sm_Vec4 uv;
+	float t;
+	int ix;
+	int iz;
 	int mapSize;
-	int ix, iz;
-	float hval;
 
 	if (smap == 0) {
 		return 0;
 	}
-	cam = d3_ActiveCamera;
-	px = (*(float*) ((char*) cam + 0x4c) - smap[0]) / smap[4];
-	py = (*(float*) ((char*) cam + 0x50) - smap[1]) / smap[5];
-	pz = (*(float*) ((char*) cam + 0x54) - smap[2]) / smap[6];
-	nx = ((float) sx - d3_ViewportCenterX) / d3_ProjectionDist;
-	ny = ((float) sy - d3_ViewportCenterY) / d3_ProjectionScaleY;
-	d3_TransposeMatrix4x4((float*) ((char*) cam + 0x18c), m);
-	dx = (m[0] * nx + m[4] * ny + m[8]) / smap[4];
-	mapSize = ((int*) smap)[8];
-	dz = (m[2] * nx + m[6] * ny + m[10]) / smap[6];
-	dy = (m[1] * nx + m[5] * ny + m[9]) / smap[5];
-	adx = dx < 0.0 ? -dx : dx;
-	adz = dz < 0.0 ? -dz : dz;
-	if (adx < 0.0001 && adz < 0.0001) {
-		ix = (int) px;
-		iz = (int) pz;
-		hval = (float) ((unsigned char**) smap)[10][mapSize * iz + ix];
-		if (py <= hval) {
-			*outX = ix;
-			*outY = iz;
-			return 1;
+	cam = (char*) d3_ActiveCamera;
+	o.x = *(float*) (cam + 0x4c) - smap[0];
+	o.y = *(float*) (cam + 0x50) - smap[1];
+	o.z = *(float*) (cam + 0x54) - smap[2];
+	o.x = o.x / smap[4];
+	o.y = o.y / smap[5];
+	o.z = o.z / smap[6];
+	uv.x = ((float) sx - d3_ViewportCenterX) / d3_ProjectionDist;
+	uv.y = ((float) sy - d3_ViewportCenterY) / d3_ProjectionScaleY;
+	d3_TransposeMatrix4x4((float*) (cam + 0x18c), m);
+	p.x = m[4] * uv.y + m[0] * uv.x + m[8];
+	p.y = m[5] * uv.y + m[1] * uv.x + m[9];
+	p.z = m[6] * uv.y + m[2] * uv.x + m[10];
+	p.x = p.x / smap[4];
+	p.y = p.y / smap[5];
+	p.z = p.z / smap[6];
+	if (fabs(p.x) < 0.0001f && fabs(p.z) < 0.0001f) {
+		ix = (int) o.x;
+		iz = (int) o.z;
+		if (p.y > 0.0f) {
+			if ((float) ((unsigned char**) smap)[10][((int*) smap)[8] * iz + ix] < o.y) {
+				return 0;
+			}
 		}
-		return 0;
+		*outX = ix;
+		*outY = iz;
+		return 1;
 	}
-	invMax = 1.0f / ((adx >= adz) ? adx : adz);
-	dx = invMax * dx;
-	dy = invMax * dy;
-	dz = invMax * dz;
-	minBound = (float) (-mapSize) * 0.75f;
-	if (px < minBound) {
-		return 0;
-	}
-	mapSizeF = (float) mapSize;
-	maxBound = mapSizeF * 1.75f;
-	while (maxBound > px && -maxBound < pz && pz < maxBound && minBound <= px) {
-		if (px >= 0.0f && px < mapSizeF && pz >= 0.0f && pz < mapSizeF) {
-			iz = (int) (pz + 0.5f);
-			ix = (int) (px + 0.5f);
-			hval = (float) ((unsigned char**) smap)[10][iz * mapSize + ix];
-			if (py <= hval) {
-				*outX = (int) (px + 0.5f);
-				*outY = (int) (pz + 0.5f);
+	t = 1.0f / (float) (fabs(p.x) > fabs(p.z) ? fabs(p.x) : fabs(p.z));
+	p.x = p.x * t;
+	p.y = p.y * t;
+	p.z = p.z * t;
+	mapSize = ((int*) smap)[8];
+	while (o.x >= (float) -mapSize * 0.75f && o.x < (float) mapSize * 1.75f && o.z >= (float) -mapSize * 1.75f &&
+		   o.z < (float) mapSize * 1.75f) {
+		if (o.x >= 0.0f && o.x < (float) mapSize && o.z >= 0.0f && o.z < (float) mapSize) {
+			if ((float) ((unsigned char**) smap)[10][(int) (o.z + 0.5f) * mapSize + (int) (o.x + 0.5f)] >= o.y) {
+				*outX = (int) (o.x + 0.5f);
+				*outY = (int) (o.z + 0.5f);
 				return 1;
 			}
 		}
-		px += dx;
-		py += dy;
-		pz += dz;
+		o.x = o.x + p.x;
+		o.y = o.y + p.y;
+		o.z = o.z + p.z;
 	}
 	return 0;
 }

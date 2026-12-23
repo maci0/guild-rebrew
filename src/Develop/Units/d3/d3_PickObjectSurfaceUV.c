@@ -135,7 +135,7 @@ unsigned char d3_PickObjectSurfaceUV(float x, float y, int obj, int index, float
 	d[1] = -(y - d3_ViewportCenterY);
 	d[2] = d3_ProjectionDist;
 	den = d[2] * n3 + d[1] * n2 + d[0] * n1;
-	if (!(fabs(den) > 1e-7)) {
+	if (!(fabs(den) > 1e-7f)) {
 		return 0;
 	}
 	t = n1 * a[0];
@@ -170,7 +170,7 @@ unsigned char d3_PickObjectSurfaceUV(float x, float y, int obj, int index, float
 		r = e2[0] * e1[1];
 		n3 = w - r;
 		den = d[2] * n3 + d[1] * n2 + d[0] * n1;
-		if (!(fabs(den) > 1e-7)) {
+		if (!(fabs(den) > 1e-7f)) {
 			return 0;
 		}
 		t = n1 * a[0];

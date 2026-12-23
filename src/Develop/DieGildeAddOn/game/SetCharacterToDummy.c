@@ -17,7 +17,11 @@ int SetCharacterToDummy(char** character, char** dummy)
 	float position[4];
 
 	if (*character == 0 || *dummy == 0) {
-		evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "invalid object");
+		evt_LogScriptError(
+			evt_CurrentScript,
+			*(int*) (evt_CurrentScript + 0x118),
+			"SetCharacterToDummy(): invalid character or dummy"
+		);
 		return 1;
 	}
 	d3_TransformPoint(*dummy, *dummy + 0x4c, position);

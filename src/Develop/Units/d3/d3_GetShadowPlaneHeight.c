@@ -190,15 +190,13 @@ void d3_RenderObjectShadowMap(
 	int tex;
 	float planeY;
 	float minX, maxX, minZ, maxZ;
-	float pt[3];
+	float pt[4];
 	float* v;
 	int i;
 	double t;
 	double step;
-	int bx0, bx1, by0, by1, by, count;
-	unsigned char* cellPtr;
+	int bx0, bx1, by0, by1, bx, by;
 	int maxStep;
-	int mask;
 	float scaleX, scaleZ;
 	char* facePtr;
 
@@ -294,26 +292,21 @@ void d3_RenderObjectShadowMap(
 				decal[0x1b] = by0 / lodMap[1];
 				decal[0x1d] = by1 / lodMap[1];
 				for (by = decal[0x1b]; by <= decal[0x1d]; by++) {
-					if (decal[0x1c] <= decal[0x1e]) {
-						cellPtr = (unsigned char*) lodMap + (decal[0x1c] + by * 8) * 100 + 0x13e;
-						for (count = decal[0x1e] - decal[0x1c] + 1; count != 0; count--) {
-							if (maxStep <= *cellPtr) {
-								maxStep = *cellPtr;
-							}
-							cellPtr += 100;
+					for (bx = decal[0x1c]; bx <= decal[0x1e]; bx++) {
+						if (maxStep <= ((unsigned char*) lodMap)[(bx + by * 8) * 100 + 0x13e]) {
+							maxStep = ((unsigned char*) lodMap)[(bx + by * 8) * 100 + 0x13e];
 						}
 					}
 				}
 				decal[5] = maxStep;
 				if (maxStep > 1) {
-					mask = ~(maxStep - 1);
-					decal[0x17] &= mask;
+					decal[0x17] &= ~(maxStep - 1);
 					if (decal[0x18] & (maxStep - 1)) {
-						decal[0x18] = (decal[0x18] + maxStep) & mask;
+						decal[0x18] = (decal[0x18] + maxStep) & ~(maxStep - 1);
 					}
-					decal[0x19] &= mask;
+					decal[0x19] &= ~(maxStep - 1);
 					if (decal[0x1a] & (maxStep - 1)) {
-						decal[0x1a] = (decal[0x1a] + maxStep) & mask;
+						decal[0x1a] = (decal[0x1a] + maxStep) & ~(maxStep - 1);
 					}
 				}
 				decal[3] = lodMap[4];

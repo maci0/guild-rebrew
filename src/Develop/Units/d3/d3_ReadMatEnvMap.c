@@ -6,7 +6,7 @@ typedef struct {
 } D3_BIN_MAT_ENV_CTX;
 
 char* vfs_ReadCString(void* stream, char* text);
-char* strchr(const char* s, int c);
+char* strrchr(const char* s, int c);
 
 /* ADDRESS: GOLD 0x0044f090 */
 /* ADDRESS: GOLDTL 0x0044d9c0 */
@@ -21,7 +21,7 @@ void d3_ReadMatEnvMap(void* stream, D3_BIN_MAT_ENV_CTX* c)
 	char ch;
 
 	vfs_ReadCString(stream, buf);
-	dot = strchr(buf, '.');
+	dot = strrchr(buf, '.');
 	if (dot != 0) {
 		*dot = 0;
 	}

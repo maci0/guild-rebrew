@@ -16,7 +16,7 @@ int ecmd_GetSubObjectHandle(int* parent, char** name)
 
 	handle = (int) d3_FindSceneObject(*parent, 0x140, 0, *name);
 	if (handle == 0) {
-		sprintf(buf, "unknown object %s", *name);
+		sprintf(buf, "GetSubObjectHandle: Could not find object '%s'", *name);
 		evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), buf);
 	}
 	return handle;
